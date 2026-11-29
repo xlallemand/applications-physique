@@ -6,7 +6,8 @@
      - PLAN de l'application et navigation commune (assets/sommaire.js),
        bouton « ⚙ Réglages » ajouté au sommaire et au bandeau du téléphone ;
      - réglages de l'élève (panneau latéral) : sa classe (2de, 1re, Terminale :
-       compétences proposées) et les compétences travaillées ;
+       compétences proposées), les compétences travaillées et les textes
+       d'explication de l'éditeur (affichés ou masqués) ;
      - suivi : chaque question enregistrée avec sa compétence, historique
        des notes, statut de chaque compétence, priorités et choix
        automatique et progressif des compétences d'une séance ;
@@ -18,7 +19,7 @@
 
    Stockage (localStorage, toujours dans un try/catch) :
      equations-physique-mobile-progression  (SOM) { derniere, pages: { <page>: { fait, note } } }
-     equations-physique-mobile-reglages     { auto, comps: { <id>: true }, classe: '2de' | '1re' | 'tle' }
+     equations-physique-mobile-reglages     { auto, comps: { <id>: true }, classe: '2de' | '1re' | 'tle', textes: true | false }
      equations-physique-mobile-suivi        { v: 1, r: { <id>: [[t, ok], …] }, notes: [[t, 's', note], …] }
                                             t : date en ms (unique), ok : 1 juste du premier coup, 0,5 juste après erreur, 0 solution affichée
      equations-physique-mobile-decouverte   { faits: [<numéro de l'équation>, …] }
@@ -43,7 +44,7 @@
 
   /* ---------- Plan de l'application (sommaire, accueil, index de recherche du portail) ---------- */
   const PLAN = [
-    { n: 1, titre: 'Découverte des méthodes', desc: '17 équations dans l’ordre, une méthode à la fois : à faire en premier.',
+    { n: 1, titre: 'Découverte des méthodes', desc: '19 équations dans l’ordre, une méthode à la fois : à faire en premier.',
       parties: [{ nom: 'Découverte des méthodes', cours: 'decouverte', noms: { cours: 'Découverte des méthodes' } }] },
     { n: 2, titre: 'Séance de résolution', desc: '5 équations choisies d’après ton suivi, à résoudre en déplaçant les grandeurs, avec des aides.',
       parties: [{ nom: 'Séance de résolution', questions: 'seance', noms: { questions: 'Séance de 5 questions' } }] },
@@ -93,7 +94,7 @@
      Réglages de l'élève
      ===================================================================== */
   const CLE_REG = APP + '-reglages';
-  const S = { auto: true, comps: {}, classe: 'tle' };
+  const S = { auto: true, comps: {}, classe: 'tle', textes: true };
   C.liste.forEach(c => { if (c.niveau === 1) S.comps[c.id] = true; });
   (function charger() {
     const v = lire(CLE_REG);
@@ -101,7 +102,11 @@
     if (typeof v.auto === 'boolean') S.auto = v.auto;
     if (v.comps && typeof v.comps === 'object') { S.comps = {}; Object.keys(v.comps).forEach(k => { if (R[k] && v.comps[k] === true) S.comps[k] = true; }); }
     if (['2de', '1re', 'tle'].indexOf(v.classe) >= 0) S.classe = v.classe;
+    if (typeof v.textes === 'boolean') S.textes = v.textes;
   })();
+  // textes d'explication de l'éditeur (« Déplace… », « Réserve : glisse… ») : masqués par une classe sur <html>
+  const appliquerTextes = () => document.documentElement.classList.toggle('pm-sans-textes', !S.textes);
+  appliquerTextes();
   const ecoutes = [];
   function changer(cle, val) {
     S[cle] = val;
@@ -138,8 +143,8 @@
     const s0 = el('div', 'pm-sect');
     s0.appendChild(el('h4', '', 'Ma classe'));
     s0.appendChild(segment(C.CLASSES, S.classe, v => { changer('classe', v); contenuReglages(z); }, 'Ma classe'));
-    s0.appendChild(el('p', 'pm-petit', S.classe === '2de' ? 'Sans puissance n, log, ln ni 1/x : ces compétences sont vues en 1re et en Terminale.'
-      : S.classe === '1re' ? 'Toutes les compétences sauf ln et e<sup>x</sup>, vues en Terminale.' : 'Toutes les compétences.'));
+    s0.appendChild(el('p', 'pm-petit', S.classe === '2de' ? 'Sans puissance n, log, ln ni 1/x, et en combinant deux équations au plus : le reste est vu en 1re et en Terminale.'
+      : S.classe === '1re' ? 'Toutes les compétences sauf ln et e<sup>x</sup> et les combinaisons de Terminale (jusqu’à quatre équations).' : 'Toutes les compétences.'));
     z.appendChild(s0);
     // ce que l'élève travaille
     const s1 = el('div', 'pm-sect');
@@ -192,7 +197,26 @@
       s1.appendChild(cpt);
     }
     z.appendChild(s1);
+    // textes d'explication de l'éditeur : inutiles quand on a l'habitude
+    const s2 = el('div', 'pm-sect');
+    s2.appendChild(el('h4', '', 'Textes d’explication de l’éditeur'));
+    s2.appendChild(segment([[1, 'Affichés'], [0, 'Masqués']], S.textes ? 1 : 0, v => { changer('textes', !!+v); appliquerTextes(); contenuReglages(z); }, 'Textes d’explication de l’éditeur'));
+    s2.appendChild(el('p', 'pm-petit', 'Les phrases au-dessus de l’équation et de la réserve (« Déplace les éléments… », « Réserve : glisse un élément… »). Le changement s’applique tout de suite.'));
+    z.appendChild(s2);
     z.appendChild(el('p', 'pm-petit', EPM.noteReglages || 'Un changement de classe ou de compétences s’applique à la prochaine séance.'));
+    // visite guidée (modules/tutoriel.js, chargé sur l'accueil) : ouverte sur place, ou depuis l'accueil (index.html#visite)
+    const s3 = el('div', 'pm-sect');
+    s3.appendChild(el('h4', '', 'Visite guidée'));
+    const rv = el('a', 'btn-small', 'Revoir la visite guidée');
+    rv.href = (/\/modules\/[^/]*$/.test(location.pathname) ? '../' : '') + 'index.html#visite';
+    rv.addEventListener('click', e => {
+      if (typeof EPM.ouvrirVisite !== 'function') return;          // autre page : on va sur l'accueil
+      e.preventDefault();
+      fermerReglages();
+      EPM.ouvrirVisite(true);
+    });
+    s3.appendChild(rv);
+    z.appendChild(s3);
   }
   function ouvrirReglages() {
     fermerSommaire();
@@ -311,7 +335,8 @@
     memo[id] = st;
     return st;
   }
-  function prerequisOk(id, memo) { return R[id].prerequis.every(p => statut(p, memo) === 'm'); }
+  // prérequis maîtrisés (ceux de la classe choisie seulement : CO8, proposée en 1re, n'attend pas CO7, de Terminale)
+  function prerequisOk(id, memo) { return R[id].prerequis.every(p => !permise(p) || statut(p, memo) === 'm'); }
   const taux = id => stats(id).taux;
   // 3 compétences prioritaires (de la classe choisie) : à travailler ou fragiles, prérequis maîtrisés
   function priorites() {
@@ -390,7 +415,7 @@
   function accueil(zone) {
     zone.innerHTML = '';
     // conseil : la Découverte d'abord, puis les séances
-    const nf = decouverteFaits().length, nd = EPM.DECOUVERTE ? EPM.DECOUVERTE.length : 17;
+    const nf = decouverteFaits().length, nd = EPM.DECOUVERTE ? EPM.DECOUVERTE.length : 19;
     const conseil = el('div', 'callout callout-accent pm-conseil');
     conseil.innerHTML = nf >= nd ? '<b>Découverte terminée.</b> Entraîne-toi maintenant avec les séances de résolution : l’application choisit les compétences à travailler.'
       : '<b>Par où commencer ?</b> Fais d’abord la <b>Découverte des méthodes</b> : chaque équation montre une règle, une à la fois. Entraîne-toi ensuite avec les <b>séances de résolution</b>.';
@@ -555,7 +580,7 @@
         const a = el('a', 'btn-secondary pm-pt', 'M’entraîner sur cette compétence →');
         a.href = 'seance.html#comp=' + c.id;
         r.appendChild(a);
-        const k = EPM.DECOUVERTE ? EPM.DECOUVERTE.findIndex(p => EPM.B.parCle[p.cle] && EPM.B.parCle[p.cle].cible.comp === c.id) : -1;
+        const k = EPM.DECOUVERTE ? EPM.DECOUVERTE.findIndex(p => (p.co ? p.comp === c.id : EPM.B.parCle[p.cle] && EPM.B.parCle[p.cle].cible.comp === c.id)) : -1;
         if (k >= 0) { const b = el('a', 'btn-small', 'Voir dans la Découverte'); b.href = 'decouverte.html#' + (k + 1); r.appendChild(b); }
         x.appendChild(r);
         d.appendChild(x);

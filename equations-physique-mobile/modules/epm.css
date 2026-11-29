@@ -8,6 +8,16 @@
    Couleurs : variables du thème uniquement.
    ============================================================ */
 
+/* ---------- lettre ν (nu) : dessinée pour ne pas ressembler à un v ----------
+   police d'un seul caractère (U+03BD), produite par docs/outils/police-nu.py,
+   placée en tête de la police de l'application : seul ν en profite */
+@font-face { font-family: 'Nu physique'; font-weight: 1 549; unicode-range: U+03BD;
+  src: url(data:font/ttf;base64,AAEAAAAKAIAAAwAgT1MvMmRQXpIAAACsAAAAYGNtYXAADAPwAAABDAAAACxnbHlmQtJFPgAAATgAAAUQaGVhZGErQwoAAAZIAAAANmhoZWEFkgFXAAAGgAAAACRobXR4BGAAAAAABqQAAAAIbG9jYQAABRAAAAasAAAADG1heHAABAECAAAGuAAAACBuYW1lECgi2QAABtgAAADWcG9zdP+fADIAAAewAAAAIAAEAjABkAAFAAACigJYAAAASwKKAlgAAAFeADIBBAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAABOVVBIAEADvQO9AyD/OAAAA4QA3AAAAAEAAAAAAggCvAAAACAAAQAAAAEAAwABAAAADAAEACAAAAAEAAQAAQAAA73//wAAA73///xEAAEAAAAAAAEAAP/sAgwCOAD/AAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAsABgAIAAcACAAJAAgACQAJAAoACgAKAAoACwALAAoACwAKAAkACAAIAAcABgAFAAYABAADAAQAAwAEAAQAAwAEAAQABAADAAQABAADAAQAAwAEAAMABAADAAMAAwADAAIAAgACAAIAAgACAAEAAgACAAEAAgABAAEAAQACAAEAAgABAAIAAwACAAMAAwADAAMACAAIAAgABwAHAAcABwAGAAYABQAGAAQABAAEAAMAAwACAAIAAQAAAAAAAP/+//7////////////+/////v////7////+/////v////7////+//7//v/9//7//f/8//z/8f/0//n//gAFAAkADgAQAAUABwAHAAYABwAGAAcABgAGAAYABgAGAAUABQAEAAUABAADAAMAAwADAAIAAgACAAIAAQABAAAAAP/+/////f/9//z//P/7//v/+v/6//r/+f/5//j/+P/4//f/9//3//r/+v/4//n/9//3//f/9v/2//b/9v/1//b/9v/3//f/+P/4//n/+f/7//v//P/9//3//f/8//3//f/8//3//P/9//z//P/9//z//P/8//3//P/8//3//P/8//3//P/9/////f/9//7//f/+//7////+/////v/+//7//f/9//3//P/8//z//P/7//z/+//7//P/8f/x//P/9v/9AAMB8QAHAAcABwAGAAYABQAFAAMABAACAAIAAAAA//7//f/7//v/+f/4//f/9v/2//T/8v/t//D/7//v/+7/7//u/+7/7v/u/+7/7//u/+//8P/w//D/8f/y//P/9P/0//b/9v/7//v//f/9//3//v////7//wAA//8AAAAAAAAAAAABAAEAAQABAAIAAwADAAQABQAOAA0ADgAPAA4AEAAPABAADwAQABAAEAAQABAAEAAQAA8ADwAPAA8ADgAOAA0ADQAFAAYABAAFAAQAAwADAAIAAwACAAEAAgABAAEAAQABAAEAAQABAAAAAQAAAAEAAAAFAAkADgAQAA8ADAAHAAL////////////+//7//f/9//z//P/8//v/+//6//r/+v/5//n/+P/5//j/+P/3//f/8P/v/+//7//u/+7/7v/u/+7/7v/u/+7/7v/u/+7/7//u/+//7//w//D/8P/w//L/9//3//j/+f/5//r/+//9//3/////AAEAAgADAAQABQAHAAYACAAJAAkACQALAAoACgAMAAwADQAOAA4AEAAPABEAEAASABEAEgARABIAEgASABIAEgARABIAEAARAA0ABQAGAAQABAADAAIAAQABAAAAAQAAAAAAAAAA///////+//7//v/9//z//P/8//v/9v/9AAMACAANAA8ADwAAAAEAAAABAABhaklHXw889QALA+gAAAAAAAAAAAAAAAAAAAAAAAD/7AIMAjgAAAAIAAIAAQAAAAAAAQAAA4T/JAAAAjAAAAAAAgwAAQAAAAAAAAAAAAAAAAAAAAICMAAAAjAAAAAAAAAAAAAAAAAFEAABAAAAAgEAAAEAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAABQBCAAMAAQQJAAEAFgAAAAMAAQQJAAIADgAWAAMAAQQJAAMAJgAkAAMAAQQJAAQAJgBKAAMAAQQJAAYAJABwAE4AdQAgAHAAaAB5AHMAaQBxAHUAZQBSAGUAZwB1AGwAYQByAE4AdQAgAHAAaAB5AHMAaQBxAHUAZQAgAFIAZQBnAHUAbABhAHIATgB1ACAAcABoAHkAcwBpAHEAdQBlACAAUgBlAGcAdQBsAGEAcgBOAHUAUABoAHkAcwBpAHEAdQBlAC0AUgBlAGcAdQBsAGEAcgAAAAMAAAAAAAD/nAAyAAAAAAAAAAAAAAAAAAAAAAAAAAA=) format('truetype'); }
+@font-face { font-family: 'Nu physique'; font-weight: 550 1000; unicode-range: U+03BD;
+  src: url(data:font/ttf;base64,AAEAAAAKAIAAAwAgT1MvMmV8XnIAAACsAAAAYGNtYXAADAPwAAABDAAAACxnbHlmrmKVxgAAATgAAATQaGVhZGEsQwoAAAYIAAAANmhoZWEFpgFEAAAGQAAAACRobXR4BGD/7QAABmQAAAAIbG9jYQAABNAAAAZsAAAADG1heHAABAD1AAAGeAAAACBuYW1lDKAg4QAABpgAAAC+cG9zdP+fADIAAAdYAAAAIAAEAjACvAAFAAACigJYAAAASwKKAlgAAAFeADIBBAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAABOVVBIACADvQO9AyD/OAAAA4QA3AAAAAEAAAAAAggCvAAAACAAAQAAAAEAAwABAAAADAAEACAAAAAEAAQAAQAAA73//wAAA73///xEAAEAAAAAAAH/7f/ZAh8CSwDyAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH//QAHAAgACAAJAAkACgAKAAoACwAMAAwADAANAA0ADQAMAAwACwAKAAkACAAHAAYABgAEAAQAAwAEAAMABAAEAAQAAwAEAAQABAADAAQABAADAAMABAADAAMAAwADAAMAAwABAAEAAQABAAEAAQAA/////////////wABAAEAAQACAAIAAwAIAAgABwAHAAcABwAGAAYABgAFAAUABQAEAAQAAwACAAIAAgABAAAAAAAA/////v///////////////v//AAD///////8AAP//AAD////////////+/////v/9//z/6v/v//X//QAHAA4AFQAXAAYABwAHAAgABwAIAAcACAAHAAcABwAHAAYABgAFAAUABAAEAAQAAwADAAIAAgACAAMAAQABAAAAAP/+//7//v/9//z/+//8//r/+v/6//r/+P/5//j/+P/3//f/9//3//r/+P/4//f/9v/2//X/9P/0//T/8//0//P/9f/0//b/9v/2//j/+f/5//v/+//8//3//f/9//3//P/9//z//f/8//3//P/8//z//f/8//z//P/9//z//P/9//z//f/9/////v/+/////gABAAH///////7//f/9//3//f/8//z//f/7/+3/6v/p/+z/8//7AAQB/wAHAAcACAAGAAcABgAFAAQABAADAAIAAAAA//3//f/6//n/+P/3//X/9f/0//T/7//s//D/7//v/+7/7v/v/+7/7v/u/+7/7//u/+//8P/w//D/8v/y//L/9P/1//b/9//7//3//v/+//8AAP//AAEAAAAAAAAAAAAAAAEAAgACAAIABQANAA0ADgAOAA4ADwAPAA8AEAAPABAADwAQAA8AEAAPAA8ADgAOAA4ADQANAAwADQAEAAUABAADAAMAAwACAAEAAgABAAAAAQAAAAEAAAABAAAAAAABAAAAAQAAAAAABwAOABUAFwAWABEACwAD//////////7//v/9//3//f/8//v/+//6//r/+f/5//n/+P/4//j/9//3//f/9//2/+//7//u/+3/7v/u/+3/7f/u/+3/7v/t/+7/7f/u/+7/7v/v/+7/7//w//D/8P/x//b/9v/3//f/+P/6//r//P/8/////wABAAMAAwAFAAcABwAIAAkACgAKAAwACwALAAsADAAMAA4ADQAPAA8AEAARABAAEgARABIAEgASABIAEgARABIAEgARABAAEQAMAAIABQADAAIAAgAA//8AAAAA///////+/////f/9//3//f/6//P/+wAEAAwAEwAWABcAAAAAAQAAAAEAAI7Vr31fDzz1AAsD6AAAAAAAAAAAAAAAAAAAAAD/7f/ZAh8CSwABAAgAAgABAAAAAAABAAADhP8kAAACMAAA/+0CHwABAAAAAAAAAAAAAAAAAAAAAgIwAAACMP/tAAAAAAAAAAAAAATQAAEAAAACAPMAAQAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAFAEIAAwABBAkAAQAWAAAAAwABBAkAAgAIABYAAwABBAkAAwAgAB4AAwABBAkABAAgAD4AAwABBAkABgAeAF4ATgB1ACAAcABoAHkAcwBpAHEAdQBlAEIAbwBsAGQATgB1ACAAcABoAHkAcwBpAHEAdQBlACAAQgBvAGwAZABOAHUAIABwAGgAeQBzAGkAcQB1AGUAIABCAG8AbABkAE4AdQBQAGgAeQBzAGkAcQB1AGUALQBCAG8AbABkAAAAAwAAAAAAAP+cADIAAAAAAAAAAAAAAAAAAAAAAAAAAA==) format('truetype'); }
+/* sur body : le thème déclare --font-sans sur html:root, plus prioritaire qu'un :root */
+body { --font-sans: 'Nu physique', 'Hanken Grotesk', system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+
 /* ---------- question : aides, retours ---------- */
 .pm-entete-q .pm-score { margin: 8px 0 !important; }
 .pm-aides { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 2px; }
@@ -81,6 +91,25 @@
 .sauv-aide p { margin: 0; }
 .sauv-aide p + p { margin-top: 6px; }
 .sauv-ou { margin: 10px 0 0 !important; }
+/* marche à suivre pour installer (zone Sauvegarde, fenêtre « L'installation n'a pas fonctionné », visite guidée) */
+.sauv-aide ol, .sauv-aide ul { margin: 6px 0 0; padding-left: 22px; }
+.sauv-aide li + li { margin-top: 4px; }
+.sauv-aide .sauv-sit { margin-top: 8px; color: var(--accent-ink); }
+.sauv-aide .sauv-note { margin-top: 8px; font-weight: 700; color: var(--accent-ink); }
+.sauv-fen-intro { margin: 14px 0 0; font-size: .92rem; color: var(--ink-2); }
+.sauv-fen .pm-sect { padding: 12px 0; }
+.sauv-sits { display: grid; gap: 6px; }
+.sauv-sit-b {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 8px 14px; border: none; border-radius: 14px;
+  background: var(--paper); color: var(--ink); font-size: .9rem; font-weight: 700; text-align: left; line-height: 1.25; cursor: pointer; transition: background .15s;
+}
+.sauv-sit-b small { flex: none; font-size: .72rem; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: var(--cle-bg); color: var(--accent-ink); }
+.sauv-sit-b[aria-pressed="true"] { background: var(--accent); color: var(--sheet); }
+.sauv-sit-b[aria-pressed="true"] small { background: var(--sheet); }
+@media (hover: hover) { .sauv-sit-b:hover:not([aria-pressed="true"]) { background: var(--paper-2); } }
+.sauv-fen .sauv-marche { margin: 0 0 6px; scroll-margin: 70px 0 16px; box-shadow: inset 0 0 0 1.5px var(--accent); }
+.sauv-fen .sauv-sit { display: none; }              /* le nom est déjà sur le bouton juste au-dessus */
+.sauv-fen .sauv-verif { margin-top: 10px; background: var(--paper); }
 .sauv-carte button, .sauv-toast button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; font-family: var(--font-sans); }
 .sauv-carte button:focus-visible, .sauv-toast button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* bandeau en bas de l'écran : message, rappel de sauvegarde */
@@ -249,3 +278,80 @@ html.pm-tiroir-ouvert { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) { .pm-chev, .pm-zone-chev { transition: none; } }
 .pm-regle .cours-titre { margin-top: 0; }
+
+/* ---------- combiner des équations (modules/question-co.js, préfixe pmc-) ---------- */
+/* bandeau d'objectif (difficulté 1) */
+/* réglage « textes d'explication de l'éditeur : masqués » (modules/epm.js) */
+.pm-sans-textes .ed-aide-t, .pm-sans-textes .ed-pal-t { display: none; }
+.pm-sans-textes .ed-palette { margin-top: 10px; }
+/* objectif en haut du cadre de l'équation : le cadre pointillé englobe l'objectif et l'équation */
+.pmc-ed .ed-cadre { border: 1.5px dashed var(--cle-line); border-radius: 16px; background: var(--paper); }
+.pmc-ed .ed-isoler { position: static; display: block; padding: 8px 12px 0; font-size: .9rem; line-height: 1.8; color: var(--ink-2); pointer-events: none; }
+.pmc-ed .ed-isoler b { font-size: 1rem; }
+.pmc-obj-l { display: block; }
+.pmc-ed .ed-cadre .ed-zone { border: 0; background: transparent; padding-top: 10px; }
+.pmc-ed .ed-cadre .ed-zone.drag-over { background: var(--paper-2); }
+.pmc-lab { font-size: .72rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); margin-right: 4px; }
+.pmc-g { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; padding: 0 7px; border-radius: 999px; background: var(--cle-bg); color: var(--accent-ink); font-weight: 800; font-style: italic; font-size: .9rem; }
+.pmc-g.pmc-elim { background: var(--sheet); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink-3); }
+.pmc-g.pmc-fait { text-decoration: line-through; color: var(--ink-2); }
+.pmc-ok { color: var(--success-text); font-weight: 800; margin: 0 4px 0 2px; }
+/* formulaire du chapitre (CO8) */
+.pmc-form { margin: 8px 0 4px; }
+.pmc-titre { font-size: .75rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); margin: 10px 0 6px !important; }
+.pmc-form-l { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; border: 1px solid var(--line-strong); border-radius: 12px; padding: 6px 10px; margin: 0 0 6px; }
+.pmc-form-l.pris { background: var(--cle-bg); border-color: var(--cle-line); }
+.pmc-form-eq { overflow-x: auto; max-width: 100%; font-size: .88rem; }
+.pmc-form-nom { flex: 1; font-size: .82rem; color: var(--ink-2); min-width: 8rem; }
+/* résumé des équations (A2) */
+.pmc-resume { margin: 10px 0 6px; }
+.pmc-res-l { display: flex; align-items: center; gap: 10px; width: 100%; box-sizing: border-box; text-align: left; font: inherit; color: var(--ink); background: var(--paper); border: 0; border-radius: 12px; padding: 6px 10px; margin: 0 0 6px; cursor: pointer; overflow-x: auto; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.pmc-res-l.ici { box-shadow: inset 0 0 0 1.5px var(--accent); background: var(--cle-bg); }
+.pmc-res-l.pmc-rep { color: var(--ink-2); background: var(--sheet); box-shadow: inset 0 0 0 1.5px var(--paper-3); border-style: dashed; }
+.pmc-res-l.pmc-rep.ici { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.pmc-res-l:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pmc-num { flex: none; font-size: .72rem; font-weight: 800; color: var(--ink-2); text-transform: uppercase; white-space: nowrap; }
+.pmc-res-eq { flex: 1; min-width: 0; }
+.pmc-res-eq .eq-line-static, .pmc-form-eq .eq-line-static, .pmc-ex-l .eq-line-static { justify-content: flex-start; padding: 0; margin: 0; }
+.pmc-etat { flex: none; font-size: .78rem; font-weight: 700; color: var(--success-text); white-space: nowrap; }
+/* téléphone : seul l'éditeur choisi dans le résumé est affiché */
+.pmc-ed { display: none; }
+.pmc-ed.pmc-actif { display: block; }
+/* ordinateur (A4) : tous les éditeurs, côte à côte, 2 par ligne */
+@media (min-width: 900px) {
+  .pmc-eds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+  .pmc-ed, .pmc-ed.pmc-actif { display: block; min-width: 0; }
+}
+/* résolution détaillée : une étape par ligne */
+.pmc-sol { margin: 8px 0; padding: 6px 12px 10px; border-left: 3px solid var(--cle-line); background: var(--sheet); border-radius: 0 12px 12px 0; overflow-x: auto; }
+.pmc-sol-t { margin: 8px 0 2px !important; font-size: .85rem; color: var(--ink-2); }
+.pmc-sol-l .eq-line-static { justify-content: flex-start; white-space: nowrap; font-size: 1.05rem; }
+.pmc-sol-l.pmc-final .eq-line-static { font-weight: 700; }
+.pmc-ex-eqs { margin: 6px 0; }
+.pmc-ex-l { display: flex; align-items: center; gap: 10px; overflow-x: auto; }
+.pmc-inutile { margin: 8px 0 !important; }
+.pm-msg .pmc-res-eq { display: block; margin: 6px 0; overflow-x: auto; }
+/* ---------- version papier de la séance (modules/seance.js) ---------- */
+.pm-a-droite { margin-left: auto; }
+.pm-pap-tete { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.pm-pap .progress-bar { margin: 8px 0 4px; }
+.pm-pap-rappel { margin: 6px 0 !important; }
+/* énoncé plus compact : la question doit tenir sur un écran */
+.pm-pap .pm-contexte { padding: 10px 12px; }
+.pm-pap .pm-intro-q { margin-bottom: 6px !important; line-height: 1.4; }
+.pm-pap .pm-leg { font-size: .76rem; line-height: 1.35; margin-top: 6px !important; }
+.pm-pap-eqs { padding: 4px; }
+.pm-pap-eqs .eq-tile-static { font-size: 1rem; }
+.pm-pap-eqs .frac-wrap { margin: 0 4px; gap: 6px; }
+.pm-pap-eqs .frac-line { height: 2px; }
+.pm-pap .er-q-nom { margin-top: 4px !important; }
+.pm-pap-eqs .pmc-ex-l { padding: 2px 6px; }
+.pm-pap-eqs .pmc-ex-l .eq-line-static { justify-content: flex-start; padding: 0; margin: 0; }
+.pm-pap-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 8px; }
+.pm-pap-form .eq-line-static { overflow-x: auto; }
+/* équations plus serrées : la question doit tenir sur un écran */
+.pm-pap-eqs .eq-sign { margin: 0 8px; font-size: 1.4rem; }
+.pm-pap-eqs .eq-tile-static { margin: 0 2px; }
+.pm-pap-rep .pmc-sol-l .eq-line-static { justify-content: center; }
+.pm-pap-q { margin: 12px 0 0 !important; font-weight: 700; }
+.pm-pap-choix { margin-top: 8px; }

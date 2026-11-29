@@ -6,7 +6,11 @@
    ------------------------------------------------------------
    Rôle :
      - application installable sur l'écran d'accueil (PWA) : manifeste,
-       service worker (sw.js), bouton « Installer l'application » ;
+       service worker (sw.js), bouton « Installer l'application » quand le
+       navigateur le permet ; sinon la marche à suivre pour l'appareil détecté ;
+       bouton « L'installation n'a pas fonctionné » : fenêtre où l'élève choisit
+       sa situation (téléphone / ordinateur, système, navigateur) et lit la
+       marche à suivre correspondante ;
      - sauvegarde automatique : la progression est gardée dans le navigateur
        à chaque question (localStorage) ; on demande au navigateur de la
        protéger (navigator.storage.persist) pour qu'il ne l'efface pas de
@@ -30,7 +34,8 @@
    avant que cn.js ne lise le stockage.
 
    Stockage :
-     calcul-numerique-progression, -reglages, -suivi, -decouverte, -test, -defi, -succes : enregistrés dans la copie
+     calcul-numerique-progression, -reglages, -suivi, -decouverte, -test, -defi, -succes, -tutoriel : enregistrés dans la copie
+                                   (-tutoriel : seulement « visite guidée terminée », modules/tutoriel.js)
      calcul-numerique-sauvegarde  { n, seuil, derniere } : séances depuis la dernière copie,
                                    prochain rappel, date de la dernière copie (jamais copié,
                                    ni par la sauvegarde du portail)
@@ -39,7 +44,14 @@
      CN.carteSauvegarde()   zone dépliable « Sauvegarde » de l'accueil (élément)
      CN.ouvrirSauvegarde()  ouvre cette zone et l'amène à l'écran (lien du sommaire, index.html#sauvegarde)
      CN.apresSeance()       appelé par CN.enregistrer à chaque séance notée
-     CN.sauvegarde : { enregistrer(), restaurer(), installer(), paquet(), importer(paquet), fichier(paquet) }
+     CN.sauvegarde : { enregistrer(), restaurer(), installer(), paquet(), importer(paquet), fichier(paquet),
+                        etatInstall(), surInstall(fn), situation(), marcheInstall(id, avecNote), aideInstall() }
+       etatInstall()  { installee, invite, ios, android, surLeWeb } : l'application est-elle installée (ou vient-elle
+                      de l'être), le navigateur propose-t-il sa fenêtre d'installation (invite) ; sert à la visite guidée
+       surInstall(fn) fn() appelée à chaque changement de cet état
+       situation()    situation détectée (clé de SITUATIONS : 'ios-safari', 'and-chrome', 'pc-edge'…)
+       marcheInstall(id, avecNote)  marche à suivre de cette situation (HTML : nom, étapes, note éventuelle)
+       aideInstall()  ouvre la fenêtre « L'installation n'a pas fonctionné »
    ============================================================ */
 (function () {
   'use strict';
@@ -53,8 +65,8 @@
   const MAX_ENTREES = 1000;
   const APP = 'calcul-numerique';
   const CLE_PROG = APP + '-progression', CLE_REG = APP + '-reglages',
-    CLE_SUIVI = APP + '-suivi', CLE_DEC = APP + '-decouverte', CLE_TEST = APP + '-test', CLE_DEFI = APP + '-defi', CLE_SUC = APP + '-succes', CLE_SAUV = APP + '-sauvegarde', CLE_MSG = APP + '-message';
-  const TYPES = { [CLE_PROG]: 'progression', [CLE_REG]: 'reglages', [CLE_SUIVI]: 'suivi', [CLE_DEC]: 'decouverte', [CLE_TEST]: 'test', [CLE_DEFI]: 'defi', [CLE_SUC]: 'succes' };
+    CLE_SUIVI = APP + '-suivi', CLE_DEC = APP + '-decouverte', CLE_TEST = APP + '-test', CLE_DEFI = APP + '-defi', CLE_SUC = APP + '-succes', CLE_TUTO = APP + '-tutoriel', CLE_SAUV = APP + '-sauvegarde', CLE_MSG = APP + '-message';
+  const TYPES = { [CLE_PROG]: 'progression', [CLE_REG]: 'reglages', [CLE_SUIVI]: 'suivi', [CLE_DEC]: 'decouverte', [CLE_TEST]: 'test', [CLE_DEFI]: 'defi', [CLE_SUC]: 'succes', [CLE_TUTO]: 'tutoriel' };
 
   // pages des modules dans modules/, accueil à la racine
   const RACINE = /\/modules\/[^/]*$/.test(location.pathname) ? '../' : '';
@@ -196,6 +208,11 @@
         r.j.sort();
         return r;
       }
+      // visite guidée (modules/tutoriel.js) : seule « terminée » est copiée (l'écran en cours reste sur l'appareil)
+      case 'tutoriel': {
+        if (!ok(estObjet(v))) return undefined;
+        return v.fini === true ? { fini: true } : {};
+      }
       // réglages de l'élève (modules/cn.js) : on ne garde que les champs connus, cn.js revérifie les valeurs
       case 'reglages': {
         if (!ok(estObjet(v))) return undefined;
@@ -219,6 +236,7 @@
     if (type === 'test') return cles(v.themes).length > 0 || cles(v.acquis).length > 0;
     if (type === 'defi') return v.n > 0 || !!v.meilleur;
     if (type === 'succes') return cles(v.c).length > 0 || v.j.length > 0 || cles(v.o).length > 0;
+    if (type === 'tutoriel') return v.fini === true;
     return cles(v).length > 0;
   }
 
@@ -303,6 +321,12 @@
         });
         return r;
       }
+      case 'tutoriel': {
+        // terminée d'un côté ou de l'autre
+        const r = estObjet(a) ? copie(a) : {};
+        if (b.fini) r.fini = true;
+        return r;
+      }
       default: return a;          // réglages : on garde ceux de cet appareil
     }
   }
@@ -337,7 +361,7 @@
         const v = nettoyer(TYPES[cle], p.donnees[cle], true);
         if (significatif(TYPES[cle], v)) lu.push({ cle, type: TYPES[cle], valeur: v });
       });
-      if (!lu.some(x => x.type !== 'reglages')) throw new Error('vide');
+      if (!lu.some(x => x.type !== 'reglages' && x.type !== 'tutoriel')) throw new Error('vide');
     } catch (e) { return { etat: 'abime' }; }
     const ecritures = [];
     lu.forEach(x => {
@@ -357,7 +381,7 @@
     // la copie restaurée compte comme la dernière copie (si elle est plus récente)
     const e = lireEtat(), d = Date.parse(p.date);
     if (!isNaN(d) && (!e.derniere || Date.parse(e.derniere) < d)) { e.derniere = new Date(d).toISOString(); e.n = 0; e.seuil = RAPPEL; ecrireEtat(e); }
-    return { etat: ecritures.some(x => x.cle !== CLE_REG) ? 'ok' : 'rien', date: p.date };
+    return { etat: ecritures.some(x => x.cle !== CLE_REG && x.cle !== CLE_TUTO) ? 'ok' : 'rien', date: p.date };
   }
 
   /* ---------- Codage dans l'adresse : JSON → UTF-8 → base64url ---------- */
@@ -447,8 +471,13 @@
     document.head.appendChild(l);
     if ('serviceWorker' in navigator) addEventListener('load', () => { navigator.serviceWorker.register(RACINE + 'sw.js').catch(() => { /* hors ligne impossible : l'application marche quand même */ }); });
   }
-  addEventListener('beforeinstallprompt', e => { e.preventDefault(); invite = e; majCarte(); });
-  addEventListener('appinstalled', () => { invite = null; proteger(); });
+  let installeeIci = false;   // installée depuis cette page (la page reste ouverte dans le navigateur)
+  const ecoutesInstall = [];
+  // changement de l'état d'installation : zone « Sauvegarde » et visite guidée mises à jour
+  function signalerInstall() { majCarte(); ecoutesInstall.forEach(fn => { try { fn(); } catch (e) { /* écouteur en erreur : les autres continuent */ } }); }
+  const etatInstall = () => ({ installee: installee() || installeeIci, invite: !!invite, ios, android, surLeWeb });
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); invite = e; signalerInstall(); });
+  addEventListener('appinstalled', () => { invite = null; installeeIci = true; proteger(); signalerInstall(); });
 
   // demande de protection : accordée sans question à l'application installée (Chrome, Safari) ;
   // Firefox pose la question : on ne la pose qu'après un geste de l'élève (Enregistrer)
@@ -466,15 +495,149 @@
       const i = invite;
       invite = null;
       i.prompt();
-      if (i.userChoice) i.userChoice.then(r => { if (r && r.outcome !== 'accepted') invite = i; majCarte(); }, () => { /* rien */ });
-      majCarte();
+      if (i.userChoice) i.userChoice.then(r => { if (r && r.outcome === 'accepted') installeeIci = true; else invite = i; signalerInstall(); }, () => { /* rien */ });
+      signalerInstall();
       return;
     }
-    // pas d'invitation (iPhone, Firefox…) : marche à suivre dans la carte
-    aideInstall = !aideInstall;
-    majCarte();
+    // pas d'invitation (iPhone, Firefox…) : fenêtre de la marche à suivre
+    aideInstall();
   }
-  let aideInstall = false;
+
+  /* ---------- Installer à la main : marche à suivre selon la situation ----------
+     groupe : rangée de boutons dans la fenêtre ; etapes : liste numérotée ;
+     note : avertissement (stockage séparé de l'application installée sur iPhone, iPad et Mac) */
+  const NOTE_SEPAREE = 'L’application installée ne reprend pas ce que tu as fait dans le navigateur : enregistre d’abord une copie ici, puis, dans l’application, touche « Restaurer une copie ».';
+  const SITUATIONS = {
+    'ios-safari': { groupe: 'Téléphone ou tablette', nom: 'iPhone / iPad · Safari', note: NOTE_SEPAREE, etapes: [
+      'Touche le bouton <b>Partager</b> (carré avec une flèche vers le haut). Tu ne le vois pas ? Touche d’abord <b>⋯</b> à côté de l’adresse.',
+      'Fais défiler et choisis « <b>Sur l’écran d’accueil</b> ».',
+      'Touche « <b>Ajouter</b> », puis ouvre l’application depuis son icône.'] },
+    'ios-autre': { groupe: 'Téléphone ou tablette', nom: 'iPhone / iPad · Chrome, Edge ou Firefox', note: NOTE_SEPAREE, etapes: [
+      'Touche le bouton <b>Partager</b> (carré avec une flèche vers le haut), dans la barre d’adresse ou dans le menu <b>⋯</b>.',
+      'Choisis « <b>Sur l’écran d’accueil</b> », puis « <b>Ajouter</b> ».',
+      'Tu ne trouves pas « Sur l’écran d’accueil » ? Ouvre cette page dans <b>Safari</b> et suis la marche à suivre de Safari.'] },
+    'and-chrome': { groupe: 'Téléphone ou tablette', nom: 'Android · Chrome', etapes: [
+      'Touche le menu <b>⋮</b> en haut à droite.',
+      'Choisis « <b>Installer l’application</b> » ou « <b>Ajouter à l’écran d’accueil</b> ».',
+      'Confirme avec « <b>Installer</b> », puis ouvre l’application depuis son icône.'] },
+    'and-samsung': { groupe: 'Téléphone ou tablette', nom: 'Android · Samsung Internet', etapes: [
+      'Touche l’icône <b>⤓</b> dans la barre d’adresse, si elle est là. Sinon, touche le menu <b>☰</b> en bas à droite.',
+      'Choisis « <b>Ajouter la page à</b> », puis « <b>Écran d’accueil</b> ».',
+      'Confirme avec « <b>Ajouter</b> » ou « <b>Installer</b> ».'] },
+    'and-firefox': { groupe: 'Téléphone ou tablette', nom: 'Android · Firefox', etapes: [
+      'Touche le menu <b>⋮</b> (en haut ou en bas à droite).',
+      'Choisis « <b>Ajouter à l’écran d’accueil</b> » (parfois « <b>Installer</b> »).',
+      'Confirme avec « <b>Ajouter</b> ».'] },
+    'and-edge': { groupe: 'Téléphone ou tablette', nom: 'Android · Edge', etapes: [
+      'Touche le menu <b>☰</b> en bas de l’écran.',
+      'Choisis « <b>Ajouter au téléphone</b> » (ou « <b>Ajouter à l’écran d’accueil</b> »).',
+      'Confirme avec « <b>Installer</b> ».'] },
+    'pc-chrome': { groupe: 'Ordinateur', nom: 'Chrome (Windows, Mac, Linux, Chromebook)', etapes: [
+      'Clique sur l’icône d’installation (un écran avec une flèche vers le bas), à droite de la barre d’adresse.',
+      'Pas d’icône ? Menu <b>⋮</b>, puis « <b>Caster, enregistrer et partager</b> », puis « <b>Installer la page en tant qu’application</b> ».',
+      'Clique sur « <b>Installer</b> » : l’application s’ouvre dans sa propre fenêtre.'] },
+    'pc-edge': { groupe: 'Ordinateur', nom: 'Edge (Windows, Mac)', etapes: [
+      'Clique sur l’icône « <b>Application disponible</b> » (trois carrés et un +), dans la barre d’adresse.',
+      'Pas d’icône ? Menu <b>⋯</b>, puis « <b>Applications</b> », puis « <b>Installer ce site en tant qu’application</b> ».',
+      'Clique sur « <b>Installer</b> ».'] },
+    'mac-safari': { groupe: 'Ordinateur', nom: 'Mac · Safari', note: NOTE_SEPAREE, etapes: [
+      'Dans la barre des menus, ouvre le menu « <b>Fichier</b> ».',
+      'Choisis « <b>Ajouter au Dock…</b> », puis « <b>Ajouter</b> ».',
+      'Pas de « Ajouter au Dock » ? Il faut macOS 14 ou plus récent : sinon, utilise Chrome ou Edge.'] },
+    'pc-firefox': { groupe: 'Ordinateur', nom: 'Firefox (Windows, Mac, Linux)', etapes: [
+      'Firefox ne propose pas d’installer les applications sur ordinateur.',
+      'Ouvre cette page avec <b>Chrome</b> ou <b>Edge</b> et suis leur marche à suivre.',
+      'Ou garde la page dans tes marque-pages (<b>Ctrl + D</b>, ou <b>⌘ + D</b> sur Mac) : l’application marche aussi dans le navigateur.'] },
+    'integre': { groupe: 'Autre', nom: 'Lien ouvert dans une application (ENT, Pronote, messagerie, réseau social)', etapes: [
+      'Ces fenêtres ne permettent pas d’installer : il faut ouvrir la page dans ton navigateur.',
+      'Touche le menu (<b>⋯</b> ou <b>⋮</b>) et choisis « <b>Ouvrir dans le navigateur</b> » (ou « Ouvrir dans Safari », « Ouvrir dans Chrome »).',
+      'Puis suis la marche à suivre de ton navigateur.'] }
+  };
+  // situation de cet appareil, d'après le navigateur
+  function situation() {
+    if (/FBAN|FBAV|Instagram|Snapchat|Line\/|MicroMessenger|; wv\)/.test(ua)) return 'integre';
+    if (ios) return /CriOS|FxiOS|EdgiOS|OPiOS/.test(ua) ? 'ios-autre' : /Safari\//.test(ua) ? 'ios-safari' : 'integre';
+    if (android) return /SamsungBrowser/.test(ua) ? 'and-samsung' : /Firefox/.test(ua) ? 'and-firefox' : /EdgA/.test(ua) ? 'and-edge' : 'and-chrome';
+    if (/Firefox/.test(ua)) return 'pc-firefox';
+    if (/Edg\//.test(ua)) return 'pc-edge';
+    if (/Macintosh/.test(ua) && /Safari\//.test(ua) && !/Chrome|Chromium/.test(ua)) return 'mac-safari';
+    return 'pc-chrome';
+  }
+  function marcheInstall(id, avecNote) {
+    const S = SITUATIONS[id] || SITUATIONS['pc-chrome'];
+    return '<p class="sauv-sit"><b>' + S.nom + '</b></p><ol>' + S.etapes.map(t => '<li>' + t + '</li>').join('') + '</ol>' +
+      (avecNote && S.note ? '<p class="sauv-note">' + S.note + '</p>' : '');
+  }
+
+  /* ---------- Fenêtre « L'installation n'a pas fonctionné » ----------
+     un bouton par situation (rangées : téléphone ou tablette, ordinateur, autre), celle de l'appareil
+     déjà choisie ; la marche à suivre s'affiche dessous ; quelques vérifications pour finir */
+  let fen = null, fenVoile = null, fenRetour = null;
+  function aideInstall() {
+    if (fen) return;
+    fenRetour = document.activeElement;
+    const ici = situation();
+    fenVoile = el('div', 'cn-voile');
+    fenVoile.addEventListener('click', fermerAideInstall);
+    fen = el('aside', 'cn-tiroir sauv-fen');
+    fen.setAttribute('role', 'dialog');
+    fen.setAttribute('aria-modal', 'true');
+    fen.setAttribute('aria-labelledby', 'sauv-fen-t');
+    const h = el('div', 'cn-tiroir-t');
+    const ht = el('b', '', 'Installer l’application à la main');
+    ht.id = 'sauv-fen-t';
+    const f = bouton('btn-small', 'Fermer ✕', fermerAideInstall);
+    h.appendChild(ht); h.appendChild(f);
+    const c = el('div', 'cn-tiroir-c');
+    c.appendChild(el('p', 'sauv-fen-intro', 'Choisis ta situation : la marche à suivre s’affiche juste en dessous.'));
+    const marche = el('div', 'sauv-aide sauv-marche');
+    marche.setAttribute('aria-live', 'polite');
+    const boutons = [];
+    // la marche à suivre s'affiche juste sous le bouton choisi, et vient à l'écran
+    const choisir = (id, doux) => {
+      boutons.forEach(x => {
+        x.setAttribute('aria-pressed', String(x.dataset.sit === id));
+        if (x.dataset.sit === id) x.insertAdjacentElement('afterend', marche);
+      });
+      marche.innerHTML = marcheInstall(id, true);
+      if (marche.scrollIntoView) marche.scrollIntoView({ block: 'nearest', behavior: doux && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' });
+    };
+    const groupes = {};
+    cles(SITUATIONS).forEach(id => {
+      const g = SITUATIONS[id].groupe;
+      if (!groupes[g]) {
+        const sec = el('div', 'cn-sect sauv-fen-g');
+        sec.appendChild(el('h4', '', g));
+        groupes[g] = el('div', 'sauv-sits');
+        sec.appendChild(groupes[g]);
+        c.appendChild(sec);
+      }
+      const x = bouton('sauv-sit-b', SITUATIONS[id].nom, () => choisir(id, true));
+      x.dataset.sit = id;
+      if (id === ici) x.appendChild(el('small', '', 'ton appareil'));
+      boutons.push(x);
+      groupes[g].appendChild(x);
+    });
+    const v = el('div', 'sauv-aide sauv-verif');
+    v.innerHTML = '<p><b>Toujours bloqué ?</b></p><ul>' +
+      '<li>Ouvre l’application depuis son adresse en ligne, pas depuis un fichier enregistré.</li>' +
+      '<li>Quitte la navigation privée.</li>' +
+      '<li>Déjà installée ? Cherche l’icône <b>×10ⁿ</b> sur ton écran d’accueil ou dans tes applications.</li>' +
+      '<li>Mets ton navigateur à jour, puis recharge la page.</li></ul>';
+    c.appendChild(v);
+    fen.appendChild(h); fen.appendChild(c);
+    document.body.appendChild(fenVoile); document.body.appendChild(fen);
+    document.documentElement.classList.add('cn-tiroir-ouvert');
+    choisir(ici, false);
+    f.focus({ preventScroll: true });
+  }
+  function fermerAideInstall() {
+    if (!fen) return;
+    fen.remove(); fenVoile.remove(); fen = fenVoile = null;
+    document.documentElement.classList.remove('cn-tiroir-ouvert');
+    if (fenRetour && fenRetour.focus) fenRetour.focus({ preventScroll: true });
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && fen) fermerAideInstall(); });
 
   /* =====================================================================
      Enregistrer une copie, restaurer une copie
@@ -662,21 +825,20 @@
     const envoyer = android && !firefox && !!navigator.canShare;
     if (envoyer) r.appendChild(bouton('btn-secondary sauv-pt', 'Envoyer (Drive, mail…)', () => enregistrer('partage')));
     r.appendChild(bouton('btn-secondary sauv-pt', 'Restaurer une copie', restaurer));
-    const peutInstaller = surLeWeb && !inst && (invite || ios || android);
-    if (peutInstaller) {
-      const bi = bouton('btn-secondary sauv-pt', 'Installer l’application', installer);
-      if (!invite) bi.setAttribute('aria-expanded', String(aideInstall));
-      r.appendChild(bi);
-    }
+    const peutInstaller = surLeWeb && !inst;
+    if (peutInstaller && invite) r.appendChild(bouton('btn-secondary sauv-pt', 'Installer l’application', installer));
     carteC.appendChild(r);
-    // marche à suivre pour installer (pas d'invitation du navigateur)
-    if (peutInstaller && !invite && aideInstall) {
-      const a = el('div', 'sauv-aide');
-      if (ios) {
-        a.appendChild(el('p', '', 'Dans Safari : touche le bouton Partager (le carré avec une flèche vers le haut), puis « Sur l’écran d’accueil », puis « Ajouter ».'));
-        if (p && aDuContenu(p)) a.appendChild(el('p', '', 'Sur iPhone et iPad, l’application installée ne reprend pas ce que tu as fait dans Safari : enregistre d’abord une copie ici, puis, dans l’application, touche « Restaurer une copie ».'));
-      } else a.appendChild(el('p', '', 'Ouvre le menu du navigateur (⋮), puis « Installer l’application » ou « Ajouter à l’écran d’accueil ».'));
-      carteC.appendChild(a);
+    if (peutInstaller) {
+      // pas d'installation automatique : marche à suivre pour l'appareil détecté
+      if (!invite) {
+        const a = el('div', 'sauv-aide sauv-marche');
+        a.innerHTML = '<p><b>Installer l’application</b> (conseillé : elle marche sans réseau et ta progression est protégée)</p>' +
+          marcheInstall(situation(), p && aDuContenu(p));
+        carteC.appendChild(a);
+      }
+      const r2 = el('div', 'sauv-boutons');
+      r2.appendChild(bouton('btn-small', 'L’installation n’a pas fonctionné', aideInstall));
+      carteC.appendChild(r2);
     }
     // où va la copie
     const ou = ios ? 'La copie : choisis « Enregistrer dans Fichiers », puis iCloud Drive. Pour la reprendre : « Restaurer une copie », puis le fichier le plus récent.'
@@ -711,6 +873,7 @@
 
   Object.assign(CN, {
     carteSauvegarde, apresSeance, ouvrirSauvegarde,
-    sauvegarde: { enregistrer, restaurer, installer, paquet, importer, fichier, depuisFichier }
+    sauvegarde: { enregistrer, restaurer, installer, paquet, importer, fichier, depuisFichier, etatInstall, surInstall: fn => ecoutesInstall.push(fn),
+      situation, marcheInstall, aideInstall }
   });
 })();
