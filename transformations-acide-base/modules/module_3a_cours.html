@@ -18,7 +18,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 3 · COURS 1 / 2</span>
+    <span class="er-badge">MODULE 3 · COURS 1 / 2</span>
     <h2 class="er-titre">Électronégativité et polarisation</h2>
     <p class="er-contexte">Avant d'expliquer pourquoi une espèce est un acide ou une base, il faut savoir dessiner un <b>schéma de Lewis</b> et repérer les <b>liaisons polarisées</b>, grâce à l'<b>électronégativité</b>.</p>
   </div>
@@ -56,8 +56,8 @@ function etape1(c) {
       indices: { a: 'O a 6 électrons de valence : 2 servent aux liaisons, les 4 autres forment 2 doublets.', b: 'C\'est l\'atome d\'azote N qui forme 3 liaisons.' },
       solution: '<p>O : 2 liaisons, 2 doublets non liants (8 électrons autour de O : règle de l\'octet).</p>' }] },
     { parties: [{ type: 'choix', q: 'Quel est le schéma de Lewis de l\'ammoniac NH<sub>3</sub> ?', melanger: false,
-      options: [o('ok', lewis(LEWIS.ammoniac, { u: 40 })), o('a', lewis({ atomes: LEWIS.ammoniac.atomes.map(a => Object.assign({}, a, { d: [] })), liaisons: LEWIS.ammoniac.liaisons }, { u: 40 })),
-        o('b', lewis({ atomes: [{ t: 'N', x: 0, y: 0, d: [90, 180] }, { t: 'H', x: 1, y: 0 }, { t: 'H', x: 0, y: -1 }], liaisons: [[0, 1, 1], [0, 2, 1]] }, { u: 40 }))], bonne: 'ok',
+      options: [o('ok', lewis(LEWIS.ammoniac)), o('a', lewis({ atomes: LEWIS.ammoniac.atomes.map(a => Object.assign({}, a, { d: [] })), liaisons: LEWIS.ammoniac.liaisons })),
+        o('b', lewis({ atomes: [{ t: 'N', x: 0, y: 0, d: [90, 180] }, { t: 'H', x: 1, y: 0 }, { t: 'H', x: 0, y: -1 }], liaisons: [[0, 1, 1], [0, 2, 1]] }))], bonne: 'ok',
       indices: { a: 'Il manque le doublet non liant de N : N a 5 électrons de valence, 3 pour les liaisons, 2 forment un doublet.', b: 'Il faut trois H : N forme 3 liaisons.' },
       solution: '<p>N forme 3 liaisons avec les H et porte un doublet non liant.</p>' }] },
   ]);
@@ -74,12 +74,17 @@ function etape2(c) {
         <tbody><tr><td>χ</td><td>0,93</td><td>1,31</td><td>2,20</td><td>2,55</td><td>2,96</td><td>3,04</td><td>3,16</td><td>3,44</td><td>3,98</td></tr></tbody></table></div>
       <div class="cle"><p><b class="cle-titre">À retenir.</b> O, N et les halogènes (F, Cl, Br) sont plus électronégatifs que C et que H. C et H ont des électronégativités proches.</p></div>
     </div>
-    ${exemple('<p>Dans la liaison O–H, O (3,44) attire davantage les électrons que H (2,20). Dans la liaison C–H, C (2,55) et H (2,20) les attirent presque autant.</p>')}`);
+    ${exemple(`<p>Liaison O–H :</p>
+      <p class="crs-calc">χ(O) = 3,44 &gt; χ(H) = 2,20</p>
+      <p>O attire davantage les électrons de la liaison que H.</p>
+      <p>Liaison C–H :</p>
+      <p class="crs-calc">χ(C) = 2,55 ≈ χ(H) = 2,20</p>
+      <p>C et H les attirent presque autant.</p>`)}`);
   c.aToi(carte, [
     { parties: [{ type: 'choix', q: 'Le plus électronégatif des deux atomes N et C est :', melanger: false, options: [o('N', 'N'), o('C', 'C')], bonne: 'N',
-      indice: 'Regarde le tableau : χ(N) = 3,04 et χ(C) = 2,55.', solution: '<p>N : χ(N) = 3,04 &gt; χ(C) = 2,55.</p>' }] },
+      indice: 'Regarde le tableau : χ(N) = 3,04 et χ(C) = 2,55.', solution: '<p>N : χ(N) = 3,04 &gt; χ(C) = 2,55.</p>' }] },
     { parties: [{ type: 'choix', q: 'Le plus électronégatif des deux atomes Mg et C est :', melanger: false, options: [o('Mg', 'Mg'), o('C', 'C')], bonne: 'C',
-      indice: 'Le magnésium est un métal, très peu électronégatif : χ(Mg) = 1,31.', solution: '<p>C : χ(C) = 2,55 &gt; χ(Mg) = 1,31.</p>' }] },
+      indice: 'Le magnésium est un métal, très peu électronégatif : χ(Mg) = 1,31.', solution: '<p>C : χ(C) = 2,55 &gt; χ(Mg) = 1,31.</p>' }] },
   ]);
   return carte;
 }
@@ -93,7 +98,13 @@ function etape3(c) {
         <p>La liaison C–H est considérée comme <b>non polarisée</b>.</p></div>
     </div>
     ${exemple(`<div class="tab-lw-figs">${fig('ethanol', 'H–O–CH<sub>2</sub>–CH<sub>3</sub>')}${fig('grignard', 'Br–Mg–CH<sub>2</sub>')}${fig('hclDelta', 'HCl')}</div>
-      <p>Éthanol : O est plus électronégatif que H et que C : H<sup>δ+</sup>–O<sup>δ−</sup> et O<sup>δ−</sup>–CH<sub>2</sub><sup>δ+</sup>. Avec le magnésium (très peu électronégatif) : Br<sup>δ−</sup>–Mg<sup>δ+</sup> et Mg<sup>δ+</sup>–C<sup>δ−</sup>.</p>`, 'Exemples du cours')}`);
+      <p><b>Éthanol</b> : O est plus électronégatif que H et que C.</p>
+      <p class="crs-calc">H<sup>δ+</sup>–O<sup>δ−</sup></p>
+      <p class="crs-calc">O<sup>δ−</sup>–CH<sub>2</sub><sup>δ+</sup></p>
+      <p><b>Avec le magnésium</b>, très peu électronégatif :</p>
+      <p class="crs-calc">Br<sup>δ−</sup>–Mg<sup>δ+</sup></p>
+      <p class="crs-calc">Mg<sup>δ+</sup>–C<sup>δ−</sup></p>
+      <p><b>Chlorure d'hydrogène</b> : H<sup>δ+</sup>–Cl<sup>δ−</sup>.</p>`, 'Exemples du cours')}`);
   const liaison = (a, b, xa, xb, ok) => ({ parties: [{ type: 'choix', q: `Liaison ${a}–${b} (χ(${a}) = ${xa} ; χ(${b}) = ${xb}) :`, melanger: false,
     options: [o('ab', `${a}<sup>δ+</sup>–${b}<sup>δ−</sup>`), o('ba', `${a}<sup>δ−</sup>–${b}<sup>δ+</sup>`), o('np', 'non polarisée')], bonne: ok,
     indice: 'L\'atome le plus électronégatif attire le doublet de la liaison : il porte δ<sup>−</sup>. C–H est non polarisée.',

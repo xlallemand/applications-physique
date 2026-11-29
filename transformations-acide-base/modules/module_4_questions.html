@@ -87,7 +87,7 @@ function role() {
 function geste() {
   const [a, b] = hasard(PAIRES.filter(p => !(p[0][0] === 'eau' && p[1][0] === 'eau'))), iA = Math.random() < .5 ? 0 : 1;
   const L = iA === 0 ? [a, b] : [b, a];
-  return { theme: 'Faire passer le proton', consigne: `${fx(L[0])} réagit avec ${fx(L[1])}. Fais passer le proton H<sup>+</sup> de l'acide sur le doublet non liant de la base.`,
+  return { theme: 'Faire passer le proton', consigne: `${fx(L[0])} réagit avec ${fx(L[1])}. Fais passer le proton H<sup>+</sup> de l'acide sur l'atome de la base qui le capte.`,
     parties: [TAB.partieGeste({ especes: L.map(x => ({ id: x[0], n: x[1] })), but: 'transfert', acide: iA, base: 1 - iA, taille: 24, aide: false,
       solution: `<p class="tab-f-ligne">${equation(L[0], L[1], iA)}</p>` })] };
 }

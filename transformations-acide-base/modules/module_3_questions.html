@@ -76,14 +76,14 @@ function lewisIon() {
     const deux = { atomes: m.atomes.map((a, i) => (i === 3 ? Object.assign({}, a, { d: [90, -90] }) : a)), liaisons: m.liaisons };
     const acide = m === LEWIS.ethanoate ? LEWIS.ethanoique : LEWIS.palmitique;
     return { theme: 'Schéma de Lewis d\'un ion carboxylate', parties: [{ type: 'choix', q: `Quel est le schéma de Lewis de la base conjuguée de ${m === LEWIS.ethanoate ? 'l\'acide éthanoïque' : 'l\'acide palmitique (exercice 10)'} ?`,
-      options: [o('ok', lewis(m, { u: 40 })), o('q', lewis(sansCharge(m), { u: 40 })), o('d', lewis(deux, { u: 40 })), o('a', lewis(acide, { u: 40 }))], bonne: 'ok',
+      options: [o('ok', lewis(m)), o('q', lewis(sansCharge(m))), o('d', lewis(deux)), o('a', lewis(acide))], bonne: 'ok',
       indices: { q: 'Il manque la charge ⊖.', d: 'L\'O qui a perdu H garde le doublet de la liaison : 3 doublets non liants.', a: 'C\'est l\'acide lui-même : sa base conjuguée a perdu H<sup>+</sup>.' },
       solution: '<p>Ion carboxylate : l\'O qui a perdu H porte 3 doublets non liants et la charge ⊖.</p>' }] };
   }
   const m = LEWIS.methylammonium;
   const avecDoublet = { atomes: m.atomes.map((a, i) => (i === 1 ? Object.assign({}, a, { d: [135] }) : a)), liaisons: m.liaisons };
   return { theme: 'Schéma de Lewis d\'un ion ammonium', parties: [{ type: 'choix', q: 'Quel est le schéma de Lewis de l\'acide conjugué de la méthylamine ?',
-    options: [o('ok', lewis(m, { u: 40 })), o('q', lewis(sansCharge(m), { u: 40 })), o('d', lewis(avecDoublet, { u: 40 })), o('a', lewis(LEWIS.methylamine, { u: 40 }))], bonne: 'ok',
+    options: [o('ok', lewis(m)), o('q', lewis(sansCharge(m))), o('d', lewis(avecDoublet)), o('a', lewis(LEWIS.methylamine))], bonne: 'ok',
     indices: { q: 'Il manque la charge ⊕ de N.', d: 'Le doublet non liant de N est devenu la liaison avec H<sup>+</sup>.', a: 'C\'est la méthylamine elle-même : son acide conjugué a capté H<sup>+</sup>.' },
     solution: '<p>Ion méthylammonium : N forme 4 liaisons, sans doublet non liant, charge ⊕.</p>' }] };
 }

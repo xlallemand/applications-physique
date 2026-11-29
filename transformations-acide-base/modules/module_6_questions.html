@@ -43,7 +43,7 @@ const G1 = [
         { id: 'b', label: eq('pH = - log([c0|c])') },
         { id: 'c', label: eq('pH = p10(- [c|c0])') }],
       bonne: 'ok', indice: 'Le pH est positif pour des concentrations plus petites que 1 mol·L<sup>−1</sup> : il faut un signe − devant log.',
-      solution: `pH = ${M}log(${H3O} / c°), avec c° = 1 ${UNITE}.` }] };
+      solution: `pH = ${M}log(${H3O} / c°), avec c° = 1 ${UNITE}.` }] };
   },
   function formuleH() {
     return { theme: 'Définition', parties: [{ type: 'choix', q: `Quelle relation permet de calculer ${H3O} à partir du pH ?`, colonne: true,
@@ -53,38 +53,38 @@ const G1 = [
         { id: 'b', label: eq('c = - c0 log(pH)') },
         { id: 'c', label: eq('c = pH p10(- c0)') }],
       bonne: 'ok', indice: '10<sup>x</sup> est la fonction réciproque de log, et le pH apparaît avec un signe −.',
-      solution: `pH = ${M}log(${H3O} / c°) ⇔ ${H3O} = c° × 10<sup>${M}pH</sup>.` }] };
+      solution: `pH = ${M}log(${H3O} / c°) ⇔ ${H3O} = c° × 10<sup>${M}pH</sup>.` }] };
   },
   function c0() {
     return { theme: 'La concentration standard', parties: [{ type: 'choix', q: 'Dans la définition du pH, c° est :', colonne: true,
       options: [
-        { id: 'ok', label: `la concentration standard, c° = 1 ${UNITE}` },
+        { id: 'ok', label: `la concentration standard, c° = 1 ${UNITE}` },
         { id: 'a', label: 'la concentration de la solution avant dilution' },
         { id: 'b', label: `la concentration en ions oxonium de l'eau pure, 10<sup>${M}7</sup> ${UNITE}` },
         { id: 'c', label: 'la concentration en acide apporté' }],
       bonne: 'ok', indice: 'C\'est une valeur fixe, qui sert à obtenir un nombre sans unité.',
-      solution: `c° = 1 ${UNITE} est la concentration standard : diviser par c° donne un nombre sans unité, dont on peut calculer le log.` }] };
+      solution: `c° = 1 ${UNITE} est la concentration standard : diviser par c° donne un nombre sans unité, dont on peut calculer le log.` }] };
   },
   function unite() {
     return { theme: 'Définition', parties: [{ type: 'choix', q: 'Quelle est l\'unité du pH ?', melanger: false,
       options: [{ id: 'ok', label: 'aucune : le pH est sans dimension' }, { id: 'a', label: UNITE }, { id: 'b', label: 'mol' }, { id: 'c', label: 'g·L<sup>−1</sup>' }],
-      bonne: 'ok', indice: `On divise ${H3O} par c° avant de calculer le log.`, solution: `${H3O} / c° n'a pas d'unité, donc le pH non plus.` }] };
+      bonne: 'ok', indice: `On divise ${H3O} par c° avant de calculer le log.`, solution: `${H3O} / c° n'a pas d'unité, donc le pH non plus.` }] };
   },
   function validite() {
-    return { theme: 'Validité', parties: [{ type: 'choix', q: `La relation pH = ${M}log(${H3O} / c°) est valable :`, colonne: true,
+    return { theme: 'Validité', parties: [{ type: 'choix', q: `La relation pH = ${M}log(${H3O} / c°) est valable :`, colonne: true,
       options: [
         { id: 'ok', label: 'dans un certain domaine de concentrations : pas pour les concentrations trop élevées ou trop faibles' },
         { id: 'a', label: 'pour toutes les solutions aqueuses, sans exception' },
         { id: 'b', label: 'seulement pour les solutions très concentrées' }],
-      bonne: 'ok', indice: 'Rappelle-toi le graphique pH mesuré / pH théorique du cours.',
+      bonne: 'ok', indice: 'Rappelle-toi le graphique pH mesuré / pH théorique du cours.',
       solution: 'La relation n\'est pas valable pour les concentrations trop élevées ou trop faibles. Dans les exercices, on la considère toujours valable.' }] };
   },
   function sens() {
     const plus = Math.random() < .5;
     return { theme: 'pH et concentration', parties: [{ type: 'choix', q: `Plus la concentration en ions oxonium ${H3O} est ${plus ? 'grande' : 'petite'} :`, melanger: false,
       options: [{ id: 'p', label: 'plus le pH est petit' }, { id: 'g', label: 'plus le pH est grand' }, { id: 'm', label: 'le pH ne change pas' }],
-      bonne: plus ? 'p' : 'g', indice: `Compare : ${H3O} = 10<sup>${M}2</sup> donne pH = 2 ; ${H3O} = 10<sup>${M}5</sup> donne pH = 5.`,
-      solution: `À cause du signe − devant log : plus ${H3O} est grande, plus le pH est petit (10<sup>${M}2</sup> → pH = 2 ; 10<sup>${M}5</sup> → pH = 5).` }] };
+      bonne: plus ? 'p' : 'g', indice: `Compare : ${H3O} = 10<sup>${M}2</sup> donne pH = 2 ; ${H3O} = 10<sup>${M}5</sup> donne pH = 5.`,
+      solution: `À cause du signe − devant log : plus ${H3O} est grande, plus le pH est petit (10<sup>${M}2</sup> → pH = 2 ; 10<sup>${M}5</sup> → pH = 5).` }] };
   },
 ];
 
@@ -92,33 +92,33 @@ const G1 = [
 const G2 = [
   function pHpuissance() {
     const n = entre(1, 13);
-    return { theme: 'Calculer un pH', consigne: `Sans calculatrice : ${H3O} = 1,0 × 10<sup>${M}${n}</sup> ${UNITE}.`, parties: [{ type: 'nombre', label: 'pH =', valeur: n, tol: .051,
-      diag: v => diagPH(v, n, Math.pow(10, -n)), indice: `pH = ${M}log(10<sup>${M}${n}</sup>) et log(10<sup>a</sup>) = a.`,
-      solution: `pH = ${M}log(1,0 × 10<sup>${M}${n}</sup> / 1) = ${M}(${M}${n}) = ${n},0` }] };
+    return { theme: 'Calculer un pH', consigne: `Sans calculatrice : ${H3O} = 1,0 × 10<sup>${M}${n}</sup> ${UNITE}.`, parties: [{ type: 'nombre', label: 'pH =', valeur: n, tol: .051,
+      diag: v => diagPH(v, n, Math.pow(10, -n)), indice: `pH = ${M}log(10<sup>${M}${n}</sup>) et log(10<sup>a</sup>) = a.`,
+      solution: `pH = ${M}log(1,0 × 10<sup>${M}${n}</sup> / 1) = ${M}(${M}${n}) = ${n},0` }] };
   },
   function pHcalc() {
     const c = concentration(), ph = pHde(c);
     return { theme: 'Calculer un pH', consigne: `${H3O} = ${sci(c, 2)} ${UNITE}. Donne le pH avec une décimale.`, parties: [{ type: 'nombre', calc: true, label: 'pH =', valeur: ph, tol: .051,
-      diag: v => diagPH(v, ph, c), indice: `pH = ${M}log(${H3O} / c°) : tape ${M}log(${fmt(TAB.decomposer(c, 2).m, 1)}×10^(${TAB.decomposer(c, 2).e})).`,
-      solution: `pH = ${M}log(${sci(c, 2)} / 1) = ${fmt(ph, 1)}` }] };
+      diag: v => diagPH(v, ph, c), indice: `pH = ${M}log(${H3O} / c°) : tape ${M}log(${fmt(TAB.decomposer(c, 2).m, 1)}×10^(${TAB.decomposer(c, 2).e})).`,
+      solution: `pH = ${M}log(${sci(c, 2)} / 1) = ${fmt(ph, 1)}` }] };
   },
   function mmol() {
     const k = hasard([2.5, 4.0, 6.3, 1.6, 3.2]), c = k * 1e-3, ph = pHde(c);
     return { theme: 'Calculer un pH', consigne: `${H3O} = ${fmt(k)} mmol·L<sup>−1</sup>. Donne le pH avec une décimale.`, parties: [{ type: 'nombre', calc: true, label: 'pH =', valeur: ph, tol: .051,
-      diag: v => (Math.abs(v - pHde(k)) < .06 ? `Convertis d'abord en ${UNITE} : ${fmt(k)} mmol·L<sup>−1</sup> = ${fmt(k)} × 10<sup>${M}3</sup> ${UNITE}.` : diagPH(v, ph, c)),
-      indice: `1 mmol = 10<sup>${M}3</sup> mol.`, solution: `${fmt(k)} mmol·L<sup>−1</sup> = ${fmt(k)} × 10<sup>${M}3</sup> ${UNITE} ; pH = ${M}log(${fmt(k)} × 10<sup>${M}3</sup>) = ${fmt(ph, 1)}` }] };
+      diag: v => (Math.abs(v - pHde(k)) < .06 ? `Convertis d'abord en ${UNITE} : ${fmt(k)} mmol·L<sup>−1</sup> = ${fmt(k)} × 10<sup>${M}3</sup> ${UNITE}.` : diagPH(v, ph, c)),
+      indice: `1 mmol = 10<sup>${M}3</sup> mol.`, solution: `${fmt(k)} mmol·L<sup>−1</sup> = ${fmt(k)} × 10<sup>${M}3</sup> ${UNITE} ; pH = ${M}log(${fmt(k)} × 10<sup>${M}3</sup>) = ${fmt(ph, 1)}` }] };
   },
   function Hentier() {
     const n = entre(1, 13);
-    return { theme: `Calculer ${H3O}`, consigne: `Sans calculatrice : pH = ${n}. Calcule ${H3O}.`, parties: [{ type: 'sci', sansCalculatrice: true, label: `${H3O} =`, unite: UNITE, valeur: Math.pow(10, -n),
-      diag: v => diagC(v, Math.pow(10, -n), n), indice: `${H3O} = c° × 10<sup>${M}pH</sup>.`,
-      solution: `${H3O} = c° × 10<sup>${M}${n}</sup> = 1,0 × 10<sup>${M}${n}</sup> ${UNITE}` }] };
+    return { theme: `Calculer ${H3O}`, consigne: `Sans calculatrice : pH = ${n}. Calcule ${H3O}.`, parties: [{ type: 'sci', sansCalculatrice: true, label: `${H3O} =`, unite: UNITE, valeur: Math.pow(10, -n),
+      diag: v => diagC(v, Math.pow(10, -n), n), indice: `${H3O} = c° × 10<sup>${M}pH</sup>.`,
+      solution: `${H3O} = c° × 10<sup>${M}${n}</sup> = 1,0 × 10<sup>${M}${n}</sup> ${UNITE}` }] };
   },
   function Hcalc() {
     const ph = entre(10, 130) / 10, c = Math.pow(10, -ph);
     return { theme: `Calculer ${H3O}`, consigne: `pH = ${fmt(ph, 1)}. Calcule ${H3O} (deux chiffres significatifs).`, parties: [{ type: 'sci', label: `${H3O} =`, unite: UNITE, valeur: c,
-      diag: v => diagC(v, c, ph), indice: `${H3O} = c° × 10<sup>${M}pH</sup> : touche 10<sup>x</sup>, puis ${M}${fmt(ph, 1)}.`,
-      solution: `${H3O} = c° × 10<sup>${M}${fmt(ph, 1)}</sup> = ${sci(c, 2)} ${UNITE}` }] };
+      diag: v => diagC(v, c, ph), indice: `${H3O} = c° × 10<sup>${M}pH</sup> : touche 10<sup>x</sup>, puis ${M}${fmt(ph, 1)}.`,
+      solution: `${H3O} = c° × 10<sup>${M}${fmt(ph, 1)}</sup> = ${sci(c, 2)} ${UNITE}` }] };
   },
   function plusAcide() {
     // trois solutions : pH donnés, ou concentrations données
@@ -135,8 +135,8 @@ const G2 = [
     const ph = entre(15, 50) / 10;
     return { theme: 'Dilution', consigne: `On dilue 10 fois une solution acide de pH = ${fmt(ph, 1)} : ${H3O} est divisée par 10. Quel est le nouveau pH ?`, parties: [{ type: 'nombre', label: 'pH =', valeur: ph + 1, tol: .051,
       diag: v => (Math.abs(v - (ph - 1)) < .06 ? 'Une solution moins concentrée en ions oxonium a un pH plus grand.' : null),
-      indice: `pH' = ${M}log(${H3O} / (10 c°)) : utilise log(a / b) = log a − log b.`,
-      solution: `pH' = ${M}log(${H3O} / (10 c°)) = ${M}[log(${H3O} / c°) − log 10] = pH + 1 = ${fmt(ph + 1, 1)}` }] };
+      indice: `pH' = ${M}log(${H3O} / (10 c°)) : utilise log(a / b) = log a − log b.`,
+      solution: `pH' = ${M}log(${H3O} / (10 c°)) = ${M}[log(${H3O} / c°) − log 10] = pH + 1 = ${fmt(ph + 1, 1)}` }] };
   },
 ];
 
@@ -148,14 +148,14 @@ function valeursPH() {
 const DEMO_H = [
   { eq: 'pH = - log([c|c0])' },
   { op: '×(−1)', eq: '- pH = log([c|c0])' },
-  { op: '10<sup>x</sup>', eq: 'p10(- pH) = [c|c0]', texte: '10<sup>log a</sup> = a' },
+  { op: '10<sup>x</sup>', eq: 'p10(- pH) = [c|c0]', texte: '10<sup>log a</sup> = a' },
   { op: '× c°', eq: 'c0 p10(- pH) = c' },
   { centre: '⇄', eq: 'c = c0 p10(- pH)', final: true },
 ];
 const DEMO_PH = [
   { eq: 'c = c0 p10(- pH)' },
   { op: '÷ c°', eq: '[c|c0] = p10(- pH)' },
-  { op: 'log', eq: 'log([c|c0]) = - pH', texte: 'log(10<sup>a</sup>) = a' },
+  { op: 'log', eq: 'log([c|c0]) = - pH', texte: 'log(10<sup>a</sup>) = a' },
   { op: '×(−1)', eq: '- log([c|c0]) = pH' },
   { centre: '⇄', eq: 'pH = - log([c|c0])', final: true },
 ];
@@ -163,12 +163,12 @@ const G3 = [
   function exprimerH() {
     return { theme: 'Manipuler la relation', consigne: `Exprime ${H3O} en fonction du pH, avec l'éditeur d'équations.`, parties: [{ type: 'equation',
       eq: EQ.exercice({ eq: 'pH = - log([c|c0])', g: G, cible: 'c', valeurs: valeursPH, outils: ['log', 'pow10'] }), etapes: DEMO_H, g: G }],
-      bilan: `${H3O} = c° × 10<sup>${M}pH</sup>` };
+      bilan: `${H3O} = c° × 10<sup>${M}pH</sup>` };
   },
   function exprimerPH() {
     return { theme: 'Manipuler la relation', consigne: `Exprime le pH en fonction de ${H3O}, avec l'éditeur d'équations.`, parties: [{ type: 'equation',
       eq: EQ.exercice({ eq: 'c = c0 p10(- pH)', g: G, cible: 'pH', valeurs: valeursPH, outils: ['log', 'pow10'] }), etapes: DEMO_PH, g: G }],
-      bilan: `pH = ${M}log(${H3O} / c°)` };
+      bilan: `pH = ${M}log(${H3O} / c°)` };
   },
 ];
 

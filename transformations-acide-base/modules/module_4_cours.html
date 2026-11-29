@@ -54,7 +54,7 @@ function etape1(c) {
     ${exemple(`<p>Acide éthanoïque et eau :</p>${ex(['ethanoique', 1], ['eau', 2], 0)}
       <p>Ion ammonium et eau :</p>${ex(['ammonium', 4], ['eau', 2], 0)}`, 'Exemples du cours')}`);
   c.aToi(carte, [
-    { titre: 'Avec le geste', enonce: '<p class="er-consigne">L\'acide éthanoïque réagit avec l\'ammoniac. Fais passer le proton H<sup>+</sup> de l\'acide sur le doublet non liant de la base (glisse le H, ou touche le H puis le doublet).</p>',
+    { titre: 'Avec le geste', enonce: '<p class="er-consigne">L\'acide éthanoïque réagit avec l\'ammoniac. Fais passer le proton H<sup>+</sup> de l\'acide sur l\'atome de la base qui le capte : glisse le H (l\'atome qui peut le recevoir est mis en évidence), ou touche le H puis cet atome.</p>',
       parties: [TAB.partieGeste({ especes: [{ id: 'ethanoique', n: 1, role: 'acide' }, { id: 'ammonium', n: 3, role: 'base' }], but: 'transfert', acide: 0, base: 1, taille: 24,
         solution: `<p class="crs-calc">${equation(['ethanoique', 1], ['ammonium', 3], 0)}</p>` })] },
     { parties: [{ type: 'choix', q: 'Quelle est l\'équation de la réaction entre l\'ion ammonium NH<sub>4</sub><sup>+</sup> et l\'ion hydroxyde HO<sup>−</sup> ?', colonne: true,
@@ -71,7 +71,9 @@ function etape2(c) {
   c.ajouter(carte, `<div class="cours-bloc">
       <p><b>Méthode 2.</b> On écrit les deux couples l'un sous l'autre. On entoure l'<b>acide</b> de l'un et la <b>base</b> de l'autre : ce sont les réactifs. Leurs conjugués sont les produits.</p>
     </div>
-    ${exemple(`<p>Acide éthanoïque et eau. On choisit le couple de l'eau où l'eau est une base : H<sub>3</sub>O<sup>+</sup>/H<sub>2</sub>O, et pas H<sub>2</sub>O/HO<sup>−</sup>, car l'acide CH<sub>3</sub>COOH doit réagir avec une <b>base</b>.</p>
+    ${exemple(`<p>Acide éthanoïque et eau.</p>
+      <p>On choisit le couple de l'eau où l'eau est une base : H<sub>3</sub>O<sup>+</sup> / H<sub>2</sub>O,</p>
+      <p>et pas H<sub>2</sub>O / HO<sup>−</sup>, car l'acide CH<sub>3</sub>COOH doit réagir avec une <b>base</b>.</p>
       ${ex(['ethanoique', 1], ['eau', 2], 0, { m1: false, m2: true })}
       <p>Acide éthanoïque et ammoniac :</p>${ex(['ethanoique', 1], ['ammonium', 3], 0, { m1: false, m2: true })}`, 'Exemples du cours')}`);
   c.aToi(carte, [
@@ -95,12 +97,13 @@ function etape3(c) {
       <div class="cle"><p><b class="cle-titre">Autoprotolyse ♡.</b> L'eau, amphotère, réagit avec elle-même : une molécule d'eau (acide) cède un proton à une autre molécule d'eau (base).</p>
         <p class="crs-formule">H<sub>2</sub>O + H<sub>2</sub>O → HO<sup>−</sup> + H<sub>3</sub>O<sup>+</sup> &nbsp; soit &nbsp; 2 H<sub>2</sub>O → H<sub>3</sub>O<sup>+</sup> + HO<sup>−</sup></p></div>
     </div>
-    ${exemple(`<p>L'eau joue le rôle d'acide face à une base :</p>${ex(['eau', 2], ['ethanoique', 0], 0)}${ex(['eau', 2], ['ammonium', 3], 0)}
-      <p class="er-petit">Le cours écrit ces deux réactions en mettant la base en premier : CH<sub>3</sub>COO<sup>−</sup> + H<sub>2</sub>O → CH<sub>3</sub>COOH + HO<sup>−</sup> et NH<sub>3</sub> + H<sub>2</sub>O → NH<sub>4</sub><sup>+</sup> + HO<sup>−</sup>.</p>`, 'Exemples du cours')}`);
+    ${exemple(`<p>L'eau joue le rôle d'acide face à une base.</p>
+      <p>Ion éthanoate et eau :</p>${ex(['ethanoique', 0], ['eau', 2], 1)}
+      <p>Ammoniac et eau :</p>${ex(['ammonium', 3], ['eau', 2], 1)}`, 'Exemples du cours')}`);
   c.aToi(carte, [
     { titre: 'Avec le geste', enonce: '<p class="er-consigne">Autoprotolyse : fais passer un proton d\'une molécule d\'eau à l\'autre.</p>',
       parties: [TAB.partieGeste({ especes: [{ id: 'eau', n: 2, role: 'acide' }, { id: 'eau', n: 2, role: 'base' }], but: 'transfert', acide: 0, base: 1, taille: 26,
-        diagBase: 'Les deux molécules sont identiques : prends le H de la première (à gauche) et dépose-le sur un doublet non liant de la seconde.',
+        diagBase: 'Les deux molécules sont identiques : prends le H de la première (à gauche) et dépose-le sur l\'atome O de la seconde.',
         solution: '<p class="crs-calc">H<sub>2</sub>O + H<sub>2</sub>O → HO<sup>−</sup> + H<sub>3</sub>O<sup>+</sup></p>' })] },
     { parties: [{ type: 'choix', q: 'Dans la réaction NH<sub>3</sub> + H<sub>2</sub>O → NH<sub>4</sub><sup>+</sup> + HO<sup>−</sup>, l\'eau joue le rôle :', melanger: false,
       options: [o('a', 'd\'un acide'), o('b', 'd\'une base')], bonne: 'a', indices: { b: 'L\'eau devient HO<sup>−</sup> : elle a perdu un H<sup>+</sup>, elle l\'a donné à NH<sub>3</sub>.' },

@@ -18,7 +18,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 1 · COURS 1 / 2</span>
+    <span class="er-badge">MODULE 1 · COURS 1 / 2</span>
     <h2 class="er-titre">Acide, base et couple</h2>
     <p class="er-contexte">Selon Brönsted, un <b>acide</b> libère un <b>proton H<sup>+</sup></b> et une <b>base</b> le capte. Un acide et sa base forment un <b>couple</b>, décrit par une <b>demi-équation</b>.</p>
   </div>
@@ -47,7 +47,8 @@ function etape1(c) {
       <p>Dans l'eau, H<sup>+</sup> n'existe pas seul : il se fixe aussitôt sur une molécule d'eau et forme l'ion oxonium. On se permet pourtant de raisonner avec H<sup>+</sup>, c'est plus simple.</p>
     </div>
     ${exemple(`<p class="crs-formule">H<sup>+</sup> + H<sub>2</sub>O → H<sub>3</sub>O<sup>+</sup></p>
-      <p>Le proton apporte un H <b>et</b> sa charge + : l'eau (charge 0) devient H<sub>3</sub>O<sup>+</sup> (charge +1).</p>`)}
+      <p>Le proton apporte un H <b>et</b> sa charge + :</p>
+      ${TAB.demo(['H<sub>2</sub>O : charge 0', '> devient', 'H<sub>3</sub>O<sup>+</sup> : charge 0 + 1 = +1'])}`)}
     <div class="callout"><p><b>Un peu d'histoire.</b> Boyle (1650) définissait les acides par leur saveur aigre, Arrhenius (1884) par les ions qu'ils libèrent dans l'eau. La définition de <b>Brönsted</b> (1923), celle de la Terminale, parle d'échange de <b>protons</b> (exercice 1).</p></div>`);
   c.aToi(carte, [
     { parties: [{ type: 'choix', q: 'L\'ion H<sup>+</sup> est :', colonne: true, melanger: false,
@@ -70,9 +71,10 @@ function etape2(c) {
         <p>Une <b>base</b> est une espèce chimique capable de <b>capter</b> un proton H<sup>+</sup> : A<sup>−</sup> + H<sup>+</sup> → AH.</p></div>
       <div class="cle"><p><b class="cle-titre">Attention à la charge.</b> Le proton H<sup>+</sup>, c'est un H <b>et</b> une charge +. Un acide qui le libère perd un H et une charge + ; une base qui le capte gagne un H et une charge +.</p></div>
     </div>
-    ${exemple(`<p class="crs-calc">CH<sub>3</sub>COOH (charge 0) → CH<sub>3</sub>COO<sup>−</sup> (charge 0 − 1 = −1) + H<sup>+</sup></p>
-      <p class="crs-calc">NH<sub>3</sub> (charge 0) + H<sup>+</sup> → NH<sub>4</sub><sup>+</sup> (charge 0 + 1 = +1)</p>
-      <p>L'acide éthanoïque CH<sub>3</sub>COOH est un acide ; l'ammoniac NH<sub>3</sub> est une base.</p>`)}
+    ${exemple(`<p>L'acide éthanoïque CH<sub>3</sub>COOH est un acide : il libère H<sup>+</sup>.</p>
+      ${TAB.demo(['CH<sub>3</sub>COOH → CH<sub>3</sub>COO<sup>−</sup> + H<sup>+</sup>', '> charge de l\'acide : 0', '> charge de sa base : 0 − 1 = −1'])}
+      <p>L'ammoniac NH<sub>3</sub> est une base : il capte H<sup>+</sup>.</p>
+      ${TAB.demo(['NH<sub>3</sub> + H<sup>+</sup> → NH<sub>4</sub><sup>+</sup>', '> charge de la base : 0', '> charge de son acide : 0 + 1 = +1'])}`)}
     ${LIEN_MANIP}`);
   c.aToi(carte, [
     { titre: 'Avec le geste', enonce: '<p class="er-consigne">L\'acide méthanoïque HCOOH est un acide. Détache son proton H<sup>+</sup> : touche (ou glisse) le H qui part. Un H lié à C ne part pas.</p>',
@@ -96,13 +98,19 @@ function etape3(c) {
         <p class="crs-formule">AH ⇄ A<sup>−</sup> + H<sup>+</sup></p>
         <p>La double flèche (parfois notée =) indique que l'échange peut se faire dans les deux sens. H<sup>+</sup> est du côté de la base.</p></div>
     </div>
-    ${exemple(`<p class="crs-calc">couple ${couple('ethanoique', 1)} : ${demi('ethanoique', 1)}</p>
-      <p class="crs-calc">couple ${couple('ammonium', 4)} : ${demi('ammonium', 4)}</p>
-      <p>Des deux côtés de la demi-équation, même nombre de H et même charge : à droite de la première, 3 + 1 = 4 H et −1 + 1 = 0.</p>`)}`);
+    ${exemple(`<p>Couple ${couple('ethanoique', 1)} :</p>
+      ${TAB.demo([demi('ethanoique', 1),
+        '> Des deux côtés de la demi-équation, même nombre de H et même charge :',
+        '> à gauche : 4 H ; charge 0',
+        '> à droite : 3 + 1 = 4 H ; charge −1 + 1 = 0'])}
+      <p>Couple ${couple('ammonium', 4)} :</p>
+      ${TAB.demo([demi('ammonium', 4),
+        '> à gauche : 4 H ; charge +1',
+        '> à droite : 3 + 1 = 4 H ; charge 0 + 1 = +1'])}`)}`);
   c.aToi(carte, [
     { parties: [{ type: 'choix', q: 'Quelle est la demi-équation du couple HNO<sub>3</sub>/NO<sub>3</sub><sup>−</sup> ?', colonne: true,
       options: [o('ok', `${F('nitrique', 1)} ⇄ ${F('nitrique', 0)} + H<sup>+</sup>`), o('cote', `${F('nitrique', 1)} + H<sup>+</sup> ⇄ ${F('nitrique', 0)}`), o('ch', `${F('nitrique', 1)} ⇄ NO<sub>3</sub> + H<sup>+</sup>`)], bonne: 'ok',
-      indices: { cote: 'H<sup>+</sup> est du mauvais côté : l\'acide le libère, il apparaît du côté de la base. Compte les H : à gauche 1 + 1 = 2, à droite 0.', ch: 'NO<sub>3</sub> sans charge : en partant, H<sup>+</sup> emporte une charge +, HNO<sub>3</sub> (0) devient NO<sub>3</sub><sup>−</sup> (−1).' },
+      indices: { cote: 'H<sup>+</sup> est du mauvais côté : l\'acide le libère, il apparaît du côté de la base. Compte les H : à gauche 1 + 1 = 2, à droite 0.', ch: 'NO<sub>3</sub> sans charge : en partant, H<sup>+</sup> emporte une charge +, HNO<sub>3</sub> (0) devient NO<sub>3</sub><sup>−</sup> (−1).' },
       solution: `<p>${demi('nitrique', 1)}</p>` }] },
     { parties: [TAB.partieFormule({ id: 'hypochloreux', n: 1, vers: 'base', q: 'Écris la base conjuguée de l\'acide hypochloreux ClOH.' })] },
     { parties: [{ type: 'choix', q: 'L\'ion hydrogénosulfure HS<sup>−</sup> est la base d\'un couple. Lequel ?', melanger: false,

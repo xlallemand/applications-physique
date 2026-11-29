@@ -85,6 +85,10 @@ Cours : K<sub>a</sub>, pK<sub>a</sub>, échelle des pK<sub>a</sub>, comparer des
 - Lien facultatif : `equations-en-physique/` (équation du second degré, si un module existe ; sinon `calcul-numerique/`).
 - Série : pH d'acides et bases forts et faibles, concentrations des espèces, τ à partir du pH.
 
+### Lien à ajouter dans « Transformations acide-base » (demande du professeur)
+
+- Le cours `transformations-acide-base/modules/module_6a_cours.html`, étape « 3. La concentration c d'un acide », précise que [H<sub>3</sub>O<sup>+</sup>] = c pour un **acide fort** et renvoie au cours « Force des acides et des bases » (phrase « Acide fort, acide faible : voir le cours « Force des acides et des bases ». »). Remplace cette phrase par un lien de rappel facultatif (`00-commun.md` §6, type 1, encadré `ph-lien-app`, nouvelle fenêtre) vers la page de cette application qui définit un acide fort (module 1), et fais de même dans la fiche `fiche_6.html` de « Transformations acide-base » si elle en parle.
+
 ### Module 5 : Exercices
 
 Ex. 1 à 18 de la feuille : 1 pH après dilution ; 2 concentration en ions hydroxyde ; 3 solution d'hydroxyde de sodium ; 4 vitamine C ; 5 couple de l'ammoniac ; 6 acide éthanoïque ; 7 espèce prédominante ; 8 déterminer une constante d'acidité ; 9 estimer la force d'un acide ; 10 comparer la force de deux acides ; 11 comparer la force de deux bases ; 12 acide fort ou faible ; 13 un acide aminé ; 14 zone de virage du BBT ; 15 acide phosphorique ; 16 tampon ammoniacal ; 17 acide faible et équation du second degré ; 18 conservateur alimentaire.

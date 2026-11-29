@@ -78,7 +78,7 @@ function completerCouple() {
 }
 /* ---------- Groupe 3 : couples à connaître, amphotère ---------- */
 function nomCouple() {
-  const L = [['eau', 2, 'eau / ion hydroxyde'], ['eau', 3, 'ion oxonium / eau'], ['carbonique', 2, 'acide carbonique / ion hydrogénocarbonate'], ['ethanoique', 1, 'acide éthanoïque / ion éthanoate'], ['ammonium', 4, 'ion ammonium / ammoniac']];
+  const L = [['eau', 2, 'eau / ion hydroxyde'], ['eau', 3, 'ion oxonium / eau'], ['carbonique', 2, 'acide carbonique / ion hydrogénocarbonate'], ['ethanoique', 1, 'acide éthanoïque / ion éthanoate'], ['ammonium', 4, 'ion ammonium / ammoniac']];
   const x = hasard(L), autres = melanger(L.filter(y => y !== x)).slice(0, 3);
   return { theme: 'Couples à connaître', parties: [{ type: 'choix', q: `Quel est le couple ${x[2]} ?`, options: melanger([o('ok', couple(x[0], x[1]))].concat(autres.map((y, k) => o('a' + k, couple(y[0], y[1]))))), melanger: false, bonne: 'ok',
     indice: 'Revois le tableau des couples à connaître (cours 2).', solution: `<p>${couple(x[0], x[1])} : ${x[2]}</p>` }] };

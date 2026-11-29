@@ -25,7 +25,21 @@
   function texte(t) {
     return String(t).replace(/(\d+)/g, '<tspan class="tab-lw-ind" dy="5">$1</tspan><tspan dy="-5"></tspan>');
   }
-  const largeur = t => String(t).replace(/\d/g, '').length * 11 + String(t).replace(/\D/g, '').length * 7;
+  // largeur du texte d'un atome (px, police du thème : 20 px, indices 13 px), mesurée sur un canevas
+  let ctx = null;
+  function largeur(t) {
+    const prin = String(t).replace(/\d/g, ''), ind = String(t).replace(/\D/g, '');
+    try {
+      if (!ctx) ctx = document.createElement('canvas').getContext('2d');
+      const pol = (getComputedStyle(document.documentElement).getPropertyValue('--font-sans') || '').trim() || 'sans-serif';
+      ctx.font = '700 20px ' + pol;
+      let w = ctx.measureText(prin).width;
+      ctx.font = '700 13px ' + pol;
+      return w + ctx.measureText(ind).width;
+    } catch (e) {
+      return prin.length * 12 + ind.length * 7;       // sans canevas : estimation
+    }
+  }
 
   function lewis(m, o) {
     o = o || {};
@@ -35,14 +49,19 @@
     const marge = 34 + (o.marge || 0);
     const W = (x1 - x0) * u + 2 * marge + 30, H = (y1 - y0) * u + 2 * marge;
     const P = a => ({ x: marge + 15 + (a.x - x0) * u, y: marge + (y1 - a.y) * u });
-    const demi = a => Math.max(R - 4, largeur(a.t) / 2 + 2);
+    const demi = a => Math.max(6, largeur(a.t) / 2 + 1);    // demi-largeur du texte de l'atome
+    const HT = 9;                                             // demi-hauteur des lettres
+    // distance du centre de l'atome au bord de son texte, dans la direction (ux, uy) : la liaison s'arrête là
+    const bord = (a, ux, uy) => Math.min(Math.abs(ux) > 1e-6 ? demi(a) / Math.abs(ux) : 1e9, Math.abs(uy) > 1e-6 ? HT / Math.abs(uy) : 1e9) + 3;
+    // point autour de l'atome dans la direction ang (degrés), à l'écart e du texte
+    const autour = (p, a, ang, e) => ({ x: p.x + Math.cos(ang * RAD) * (demi(a) + e), y: p.y - Math.sin(ang * RAD) * (HT + e) });
     let s = '';
     // liaisons : raccourcies au bord du texte de chaque atome
     m.liaisons.forEach(([i, j, n]) => {
       const a = P(m.atomes[i]), b = P(m.atomes[j]);
       const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
-      const ra = Math.abs(ux) > .5 ? demi(m.atomes[i]) : R - 2, rb = Math.abs(ux) > .5 ? demi(m.atomes[j]) : R - 2;
-      const ax = a.x + ux * (ra + 2), ay = a.y + uy * (ra + 2), bx = b.x - ux * (rb + 2), by = b.y - uy * (rb + 2);
+      const ra = bord(m.atomes[i], ux, uy), rb = bord(m.atomes[j], ux, uy);
+      const ax = a.x + ux * ra, ay = a.y + uy * ra, bx = b.x - ux * rb, by = b.y - uy * rb;
       const off = n === 2 ? [-3.5, 3.5] : n === 3 ? [-6, 0, 6] : [0];
       off.forEach(k => { s += `<line x1="${ax - uy * k}" y1="${ay + ux * k}" x2="${bx - uy * k}" y2="${by + ux * k}" class="tab-lw-l"/>`; });
     });
@@ -54,29 +73,34 @@
         ${touche ? `<circle cx="${p.x}" cy="${p.y}" r="17" class="tab-lw-cible"/>` : ''}
         <text x="${p.x}" y="${p.y + 6}" text-anchor="middle" class="tab-lw-t">${texte(a.t)}</text></g>`;
       (a.d || []).forEach(ang => {
-        const r = demi(a) + 5, cx = p.x + Math.cos(ang * RAD) * Math.max(r, R + 3), cy = p.y - Math.sin(ang * RAD) * (R + 4);
+        const { x: cx, y: cy } = autour(p, a, ang, 6);
         const tx = -Math.sin(ang * RAD), ty = -Math.cos(ang * RAD);
         s += `<line x1="${cx - tx * 7}" y1="${cy - ty * 7}" x2="${cx + tx * 7}" y2="${cy + ty * 7}" class="tab-lw-d"/>`;
       });
       if (a.q) {
-        const ang = a.qa == null ? 45 : a.qa, cx = p.x + Math.cos(ang * RAD) * (demi(a) + 15), cy = p.y - Math.sin(ang * RAD) * (R + 13);
+        const ang = a.qa == null ? 45 : a.qa, { x: cx, y: cy } = autour(p, a, ang, 17);
         s += `<circle cx="${cx}" cy="${cy}" r="8" class="tab-lw-q"/><line x1="${cx - 4.5}" y1="${cy}" x2="${cx + 4.5}" y2="${cy}" class="tab-lw-qs"/>${a.q === '+' ? `<line x1="${cx}" y1="${cy - 4.5}" x2="${cx}" y2="${cy + 4.5}" class="tab-lw-qs"/>` : ''}`;
       }
       if (a.delta) {
-        const ang = a.da == null ? 90 : a.da, cx = p.x + Math.cos(ang * RAD) * (demi(a) + 18), cy = p.y - Math.sin(ang * RAD) * (R + 20) + 5;
+        const ang = a.da == null ? 90 : a.da, pt = autour(p, a, ang, 19), cx = pt.x, cy = pt.y + 5;
         s += `<text x="${cx}" y="${cy}" text-anchor="middle" class="tab-lw-delta">δ<tspan dy="-6" class="tab-lw-ind">${a.delta === '+' ? '+' : '−'}</tspan></text>`;
       }
     });
-    // flèche courbe : le doublet de la liaison part vers l'atome le plus électronégatif
+    // flèche courbe : le doublet de la liaison part vers l'atome le plus électronégatif ;
+    // la pointe (triangle plein) suit la direction de la courbe à son extrémité
     (m.fleches || []).forEach(f => {
       const a = P(m.atomes[f.de[0]]), b = P(m.atomes[f.de[1]]), c = P(m.atomes[f.vers]);
       const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
-      const k = f.cote || 1, nx = -(b.y - a.y), ny = b.x - a.x, L = Math.hypot(nx, ny) || 1;
-      const cx = (mx + c.x) / 2 + nx / L * 34 * k, cy = (my + c.y) / 2 + ny / L * 34 * k;
-      const ex = c.x + (mx - c.x) * .3 + nx / L * 17 * k, ey = c.y + (my - c.y) * .3 + ny / L * 17 * k;
-      s += `<path d="M${mx + nx / L * 5 * k},${my + ny / L * 5 * k} Q${cx},${cy} ${ex},${ey}" class="tab-lw-fl"/>`;
-      const ang = Math.atan2(ey - cy, ex - cx);
-      s += `<path d="M${ex - 9 * Math.cos(ang - .45)},${ey - 9 * Math.sin(ang - .45)} L${ex},${ey} L${ex - 9 * Math.cos(ang + .45)},${ey - 9 * Math.sin(ang + .45)}" class="tab-lw-fl"/>`;
+      const k = f.cote || 1, L = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+      const nx = -(b.y - a.y) / L * k, ny = (b.x - a.x) / L * k;          // normale à la liaison, du côté de la flèche
+      const vx = (mx - c.x) / L, vy = (my - c.y) / L;                       // de l'atome vers le milieu de la liaison
+      const sx = mx + nx * 6, sy = my + ny * 6;                             // départ : sur la liaison
+      const ex = c.x + vx * 10 + nx * 20, ey = c.y + vy * 10 + ny * 20;     // arrivée : contre l'atome
+      const qx = (sx + ex) / 2 + nx * 28, qy = (sy + ey) / 2 + ny * 28;     // point de contrôle
+      const tl = Math.hypot(ex - qx, ey - qy) || 1, tx = (ex - qx) / tl, ty = (ey - qy) / tl;   // tangente à l'arrivée
+      const bx = ex - tx * 11, by = ey - ty * 11;
+      s += `<path d="M${sx},${sy} Q${qx},${qy} ${bx},${by}" class="tab-lw-fl"/>`;
+      s += `<path d="M${ex},${ey} L${bx - ty * 5.5},${by + tx * 5.5} L${bx + ty * 5.5},${by - tx * 5.5} Z" class="tab-lw-flp"/>`;
     });
     const lab = o.label || 'Schéma de Lewis';
     return `<svg viewBox="0 0 ${W} ${H}" class="tab-lw${o.classe ? ' ' + o.classe : ''}" role="img" aria-label="${lab}" style="max-width:${Math.round(W * (o.echelle || 1))}px">${s}</svg>`;
@@ -121,7 +145,7 @@
     palmitique: { atomes: [A('CH3–(CH2)14', 0, 0), A('C', 1.6, 0), A('O', 1.6, 1, [45, 135]), A('O', 2.6, 0, [90, -90]), A('H', 3.6, 0)], liaisons: [[0, 1, 1], [1, 2, 2], [1, 3, 1], [3, 4, 1]] },
     palmitate: { atomes: [A('CH3–(CH2)14', 0, 0), A('C', 1.6, 0), A('O', 1.6, 1, [45, 135]), A('O', 2.6, 0, [90, 0, -90], { q: '−', qa: 50 })], liaisons: [[0, 1, 1], [1, 2, 2], [1, 3, 1]] },
     // ion hydrogénoxalate (ex. 8)
-    hydrogenoxalate: { atomes: [A('O', 0, 1, [45, 135]), A('C', 0, 0), A('C', 1, 0), A('O', 1, 1, [45, 135]), A('O', -1, -.6, [110, -80]), A('H', -2, -.6), A('O', 2, -.6, [90, 0, -90], { q: '−', qa: 45 })],
+    hydrogenoxalate: { atomes: [A('O', 0, 1, [45, 135]), A('C', 0, 0), A('C', 1.2, 0), A('O', 1.2, 1, [45, 135]), A('O', -.8, -.8, [90, -90]), A('H', -1.8, -.8), A('O', 2, -.8, [45, -45, -135], { q: '−', qa: 0 })],
       liaisons: [[0, 1, 2], [1, 2, 1], [2, 3, 2], [1, 4, 1], [4, 5, 1], [2, 6, 1]] },
     // acide lactique : un H d'alcool et un H acide
     lactique: { atomes: [A('CH3', 0, 0), A('C', 1, 0), A('O', 1, -1, [180, -90]), A('H', 2, -1), A('C', 2, 0), A('O', 2, 1, [45, 135]), A('O', 3, 0, [90, -90]), A('H', 4, 0), A('H', 1, 1)],

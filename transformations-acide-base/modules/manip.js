@@ -6,7 +6,7 @@
    TAB.cadre(zone, cfg) → { $, zone, onglet, message, fig, tel() }
      ordinateur : figure à gauche, panneau à onglets à droite ; téléphone : figure en haut, panneau dessous.
    TAB.manip(zone)  la page : trois situations (onglets au-dessus de la figure, dans n'importe quel ordre),
-     réponse « par le geste » ou « au clavier », compteur de réussites ; page faite après
+     réponse par le geste (glisser ou toucher), compteur de réussites ; page faite après
      3 réussites dans chaque situation, ou à l'affichage du bilan.
      1. Demi-équation d'un couple : un acide → sa base conjuguée (ou l'inverse), puis la demi-équation ;
      2. Réaction entre deux couples : le H⁺ passe de l'acide à la base ; équation (méthode 1 : H entouré
@@ -96,17 +96,16 @@
       { id: 'amph', nom: 'Amphotère', court: 'Espèce amphotère' },
     ];
     const reussites = { demi: 0, reac: 0, amph: 0 };
-    let sit = 'demi', mode = 'geste', marque = false, precedente = {};
+    let sit = 'demi', marque = false, precedente = {};
     const C = cadre(zone, {
       badge: 'MODULE 2 · MANIPULATION', titre: 'L\'échange du proton H<sup>+</sup>',
       bande: `<div class="tab-sits" role="tablist" aria-label="Situations">${SITS.map((s, k) => `<button type="button" role="tab" data-sit="${s.id}" aria-selected="false">${k + 1}. ${s.nom} <small data-n="${s.id}">0/3</small></button>`).join('')}</div>`,
-      onglets: [{ id: 'situation', nom: 'Situation', sections: ['mode', 'travail'] }, { id: 'bilan', nom: 'Bilan', sections: ['bilan'] }],
+      onglets: [{ id: 'situation', nom: 'Situation', sections: ['travail'] }, { id: 'bilan', nom: 'Bilan', sections: ['bilan'] }],
       sections: [
-        { id: 'mode', html: `<div class="tab-sim-ligne"><span class="tab-lab">Réponse :</span> <span class="tab-seg" data-a="mode"><button type="button" data-m="geste" aria-pressed="true">par le geste</button><button type="button" data-m="clavier" aria-pressed="false">au clavier</button></span></div>` },
         { id: 'travail', html: '<p class="tab-consigne" data-a="consigne"></p><div class="tab-etapes" data-a="etapes"></div><div data-a="bilanSit"></div><div class="tab-suite" data-a="suite"></div>' },
         { id: 'bilan', html: `<div class="tab-bilan">
-          <div class="cle"><p><b>Un acide libère un proton H<sup>+</sup></b> : il perd un H <b>et</b> une charge +.</p><p>CH<sub>3</sub>COOH (charge 0) → CH<sub>3</sub>COO<sup>−</sup> (charge 0 − 1 = −1)</p></div>
-          <div class="cle"><p><b>Une base capte un proton H<sup>+</sup></b> avec un doublet non liant : elle gagne un H <b>et</b> une charge +.</p><p>NH<sub>3</sub> (charge 0) → NH<sub>4</sub><sup>+</sup> (charge 0 + 1 = +1)</p></div>
+          <div class="cle"><p><b>Un acide libère un proton H<sup>+</sup></b> : il perd un H <b>et</b> une charge +.</p><p>CH<sub>3</sub>COOH (charge 0) → CH<sub>3</sub>COO<sup>−</sup> (charge 0 − 1 = −1)</p></div>
+          <div class="cle"><p><b>Une base capte un proton H<sup>+</sup></b> : elle gagne un H <b>et</b> une charge +.</p><p>NH<sub>3</sub> (charge 0) → NH<sub>4</sub><sup>+</sup> (charge 0 + 1 = +1)</p></div>
           <div class="cle"><p><b>Demi-équation :</b> AH ⇄ A<sup>−</sup> + H<sup>+</sup> (H<sup>+</sup> du côté de la base). Seul un H change : les autres atomes restent.</p></div>
           <div class="cle"><p><b>Réaction acide-base :</b> la base d'un couple capte le proton libéré par l'acide d'un autre couple.</p></div>
           <div class="cle"><p><b>Espèce amphotère :</b> acide d'un couple et base d'un autre (H<sub>2</sub>O, HCO<sub>3</sub><sup>−</sup>, HS<sup>−</sup>). Autoprotolyse : 2 H<sub>2</sub>O → H<sub>3</sub>O<sup>+</sup> + HO<sup>−</sup>.</p></div></div>` },
@@ -121,9 +120,6 @@
     let sc = null, actif = null;     // scène en cours ; partie « geste » qui reçoit les gestes de la scène
 
     zone.querySelectorAll('[data-sit]').forEach(b => { b.onclick = () => { sit = b.dataset.sit; nouvelle(); }; });
-    C.$('mode').querySelectorAll('[data-m]').forEach(b => {
-      b.onclick = () => { mode = b.dataset.m; C.$('mode').querySelectorAll('[data-m]').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); nouvelle(true); };
-    });
     function compteurs() {
       SITS.forEach(s => {
         const b = zone.querySelector(`[data-sit="${s.id}"]`);
@@ -146,22 +142,21 @@
       if (sc) sc.detruire();
       zScene.innerHTML = '';
       sc = TAB.scene(zScene, {
-        especes, reservoir, taille: C.tel() ? 30 : 48, hauteur: () => Math.max(110, C.fig.clientHeight - (C.tel() ? 70 : 120)),
+        especes, reservoir, taille: C.tel() ? 30 : 48, hauteur: () => Math.max(90, C.fig.clientHeight - Math.max(C.tel() ? 40 : 110, eqs.offsetHeight + 14)),     // place laissée aux équations
         message(h, t) {
           if (t === 'refus' && actif && actif.refus) { actif.refus(h); return; }
           C.message(h, t);
         },
-        autoriser: g => (actif && actif.autoriser ? actif.autoriser(g) : (mode === 'clavier' ? 'Réponds d\'abord au clavier, dans le panneau.' : null)),
+        autoriser: g => (actif && actif.autoriser ? actif.autoriser(g) : null),
         apres: g => { if (actif && actif.apres) actif.apres(g); },
       });
-      if (mode === 'clavier') sc.figer();
     }
     // partie « geste » d'une question : la figure reçoit les gestes ; montrer() fait le geste tout seul
     function partieGeste(q, regles) {
       return {
         type: 'perso', q, aide: false,
         monter(z, api) {
-          z.insertAdjacentHTML('beforeend', '<p class="er-petit">Touche ou glisse le H, puis touche le doublet non liant qui le capte.</p>');
+          z.insertAdjacentHTML('beforeend', '<p class="er-petit">Glisse le H sur l\'atome qui le capte (mis en évidence pendant le geste), ou touche le H, puis cet atome.</p>');
           actif = {
             refus(h) { api.erreur(h); },
             autoriser(g) { return regles.autoriser ? regles.autoriser(g) : null; },
@@ -174,18 +169,6 @@
         },
       };
     }
-    // partie « clavier » : écrire le conjugué ; une fois juste, le geste se fait tout seul dans la figure
-    function partieClavier(depart, vers, q, apresJuste) {
-      const p = TAB.partieFormule({ id: depart[0], n: depart[1], vers, q });
-      const monter = p.monter;
-      p.monter = (z, api) => {
-        const api2 = Object.assign({}, api, { reussi() { apresJuste(); api.reussi(); } });
-        const r = monter(z, api2);
-        return { montrer() { r.montrer(); apresJuste(); } };
-      };
-      return p;
-    }
-
     /* ---------- 1. Demi-équation d'un couple ---------- */
     function sitDemi() {
       const cp = tirer(TAB.COUPLES, 'demi');
@@ -194,17 +177,15 @@
       monterScene([{ id: dep[0], n: dep[1], role: versBase ? 'acide' : 'base' }], !versBase);
       const nomD = fam(dep[0]).etats[dep[1]].nom;
       consigne.innerHTML = versBase
-        ? `${fx(acide)} (${nomD}) est un acide. ${mode === 'geste' ? 'Détache son proton H<sup>+</sup> : touche ou glisse un H acide.' : 'Écris sa base conjuguée.'}`
-        : `${fx(base)} (${nomD}) est une base. ${mode === 'geste' ? 'Fais-lui capter le proton H<sup>+</sup> disponible : glisse-le sur un doublet non liant (ou touche-le, puis touche le doublet).' : 'Écris son acide conjugué.'}`;
+        ? `${fx(acide)} (${nomD}) est un acide. Détache son proton H<sup>+</sup> : touche ou glisse un H acide.`
+        : `${fx(base)} (${nomD}) est une base. Fais-lui capter le proton H<sup>+</sup> disponible : glisse-le sur l'atome qui le capte (ou touche-le, puis touche cet atome).`;
       const auto = () => (versBase ? sc.auto(0) : sc.auto(-1, 0));
-      const p1 = mode === 'geste'
-        ? partieGeste(versBase ? 'Obtiens la base conjuguée.' : 'Obtiens l\'acide conjugué.', {
+      const p1 = partieGeste(versBase ? 'Obtiens la base conjuguée.' : 'Obtiens l\'acide conjugué.', {
           autoriser: g => (versBase ? (g.type === 'deposer' ? 'Ici, on cherche la base conjuguée : le proton quitte l\'acide.' : null)
             : (g.type === 'detacher' ? `Ici, ${fx(base)} joue le rôle de la base : elle <b>capte</b> le proton H<sup>+</sup> disponible, elle ne le libère pas.` : null)),
           fini: g => (versBase ? g.type === 'detacher' : g.type === 'deposer'),
           auto,
-        })
-        : partieClavier(dep, versBase ? 'base' : 'acide', `${versBase ? 'Base conjuguée' : 'Acide conjugué'} de ${fx(dep)} (formule et charge) :`, () => { if (!sc.jeton && sc.nH(0) === dep[1]) auto(); });
+        });
       // la demi-équation : où placer H⁺ ?
       const p2 = { type: 'choix', q: 'Choisis la demi-équation du couple :', colonne: true,
         options: melanger([o('ok', `${fx(acide)} ⇄ ${fx(base)} + H<sup>+</sup>`), o('cote', `${fx(acide)} + H<sup>+</sup> ⇄ ${fx(base)}`), o('inv', `${fx(base)} ⇄ ${fx(acide)} + H<sup>+</sup>`)]),
@@ -231,31 +212,18 @@
       const iA = Math.random() < .5 ? 0 : 1, iB = 1 - iA;
       const L = iA === 0 ? [a, b] : [b, a];
       monterScene(L.map((x, k) => ({ id: x[0], n: x[1], role: k === iA ? 'acide' : 'base' })), false);
-      consigne.innerHTML = `${fx(L[0])} réagit avec ${fx(L[1])}. ${mode === 'geste' ? 'Fais passer le proton H<sup>+</sup> de l\'acide à la base : glisse le H acide sur le doublet non liant de la base (ou touche le H, puis le doublet).' : 'Trouve l\'acide, puis écris les produits.'}`;
+      consigne.innerHTML = `${fx(L[0])} réagit avec ${fx(L[1])}. Fais passer le proton H<sup>+</sup> de l'acide à la base : glisse le H acide sur l'atome de la base qui le capte (ou touche le H, puis cet atome).`;
       const auto = () => sc.auto(iA, iB);
       const fin = () => ecrireReaction(L[0], L[1], iA);
-      let parties;
-      if (mode === 'geste') {
-        parties = [partieGeste('Fais passer le proton de l\'acide à la base.', {
+      const parties = [partieGeste('Fais passer le proton de l\'acide à la base.', {
           autoriser(g) {
-            if (g.type === 'detacher' && g.i !== iA) return `${fx(L[g.i])} est ici la base : c'est elle qui capte le proton, avec un doublet non liant. Cherche l'acide, l'espèce qui le libère.`;
-            if (g.type === 'deposer' && g.i !== iB) return 'Le proton passe sur l\'autre espèce : la base, qui le capte avec un doublet non liant.';
+            if (g.type === 'detacher' && g.i !== iA) return `${fx(L[g.i])} est ici la base : c'est elle qui capte le proton. Cherche l'acide, l'espèce qui le libère.`;
+            if (g.type === 'deposer' && g.i !== iB) return 'Le proton passe sur l\'autre espèce : la base, qui le capte.';
             return null;
           },
           fini: g => g.type === 'deposer' && g.i === iB,
           auto,
         })];
-      } else {
-        const pb = [b[0], b[1] + 1];
-        let fait = 0;
-        const animer = () => { if (++fait === 2) auto(); };
-        parties = [
-          { type: 'choix', q: 'Quel réactif est l\'acide (celui qui libère H<sup>+</sup>) ?', melanger: false, options: [o('0', fx(L[0])), o('1', fx(L[1]))], bonne: String(iA),
-            indice: `L'acide possède un H<sup>+</sup> de plus que sa base conjuguée ; la base capte H<sup>+</sup> avec un doublet non liant. ${fx(b)} est la base du couple ${TAB.couple(pb[0], pb[1])}.` },
-          partieClavier(a, 'base', `Produit formé par l'acide ${fx(a)} (sa base conjuguée) :`, animer),
-          partieClavier(b, 'acide', `Produit formé par la base ${fx(b)} (son acide conjugué) :`, animer),
-        ];
-      }
       return { parties, fin };
     }
 
@@ -267,8 +235,8 @@
       monterScene([{ id: x.a[0], n: x.a[1] }, { id: x.p[0], n: x.p[1] }], false);
       const iA = x.role === 'acide' ? 0 : 1;        // espèce qui libère le proton (pour « deux », l'une ou l'autre)
       consigne.innerHTML = deux
-        ? `${fx(x.a)} (${nomA}) est amphotère : elle peut réagir avec elle-même. ${mode === 'geste' ? 'Fais passer un proton d\'une espèce à l\'autre.' : ''}`
-        : `${fx(x.a)} (${nomA}) est amphotère. Face à ${fx(x.p)}, donne-t-elle ou capte-t-elle le proton H<sup>+</sup> ? ${mode === 'geste' ? 'Fais passer le H<sup>+</sup> dans le bon sens.' : ''}`;
+        ? `${fx(x.a)} (${nomA}) est amphotère : elle peut réagir avec elle-même. Fais passer un proton d'une espèce à l'autre.`
+        : `${fx(x.a)} (${nomA}) est amphotère. Face à ${fx(x.p)}, donne-t-elle ou capte-t-elle le proton H<sup>+</sup> ? Fais passer le H<sup>+</sup> dans le bon sens.`;
       let sens = null;     // espèce qui a libéré le proton (geste)
       const fin = () => ecrireReaction(x.a, x.p, sens == null ? iA : sens);
       const role = {
@@ -283,33 +251,23 @@
         solution: deux ? `<p>${fx(x.a)} est à la fois l'acide et la base : c'est une espèce amphotère${x.a[0] === 'eau' ? ' (autoprotolyse de l\'eau)' : ''}.</p>`
           : `<p>${fx(x.a)} est ${x.role === 'acide' ? 'l\'acide' : 'la base'} du couple ${x.role === 'acide' ? TAB.couple(x.a[0], x.a[1]) : TAB.couple(x.a[0], x.a[1] + 1)} ; avec un autre partenaire, elle serait ${x.role === 'acide' ? 'la base' : 'l\'acide'} de l'autre couple.</p>`,
       };
-      let parties;
-      if (mode === 'geste') {
-        parties = [partieGeste('Fais passer le proton dans le bon sens.', {
+      const parties = [partieGeste('Fais passer le proton dans le bon sens.', {
           autoriser(g) {
             if (deux) return null;
             if (g.type === 'detacher' && g.i !== iA) return iA === 1
               ? `${fx(x.p)} est un acide : c'est lui qui libère le proton. Ici, ${fx(x.a)} joue le rôle de base et le capte.`
               : `${fx(x.p)} est une base : elle capte le proton. Ici, c'est ${fx(x.a)} qui joue le rôle d'acide et le libère.`;
-            if (g.type === 'deposer' && g.i === iA) return 'Le proton passe sur l\'autre espèce, qui le capte avec un doublet non liant.';
+            if (g.type === 'deposer' && g.i === iA) return 'Le proton passe sur l\'autre espèce, qui le capte.';
             return null;
           },
           fini(g) { if (g.type === 'detacher') sens = g.i; return g.type === 'deposer' && g.i !== sens; },
           auto() { sens = iA; sc.auto(iA, 1 - iA); },
         }), role];
-      } else {
-        const animer = () => { sens = iA; sc.auto(iA, 1 - iA); };
-        parties = deux
-          ? [role, TAB.partieFormule({ id: x.a[0], n: x.a[1], vers: 'base', q: `L'espèce qui libère H<sup>+</sup> devient sa base conjuguée : écris-la.` }),
-            partieClavier(x.a, 'acide', 'L\'espèce qui capte H<sup>+</sup> devient son acide conjugué : écris-le.', animer)]
-          : [role, partieClavier(x.a, x.role === 'acide' ? 'base' : 'acide', `Ce que devient ${fx(x.a)} dans cette réaction (${x.role === 'acide' ? 'sa base conjuguée' : 'son acide conjugué'}) :`, animer)];
-      }
       return { parties, fin };
     }
 
     /* ---------- Une situation : étapes dans le panneau ---------- */
-    function nouvelle(garderSit) {
-      void garderSit;
+    function nouvelle() {
       actif = null;
       C.message('');
       etapes.innerHTML = ''; suite.innerHTML = ''; bilanSit.innerHTML = ''; eqs.innerHTML = '';
@@ -321,6 +279,7 @@
           actif = null;
           sc.figer();
           s.fin();
+          sc.ajuster();            // les équations écrites prennent de la place : la scène se resserre
           if (points > 0) reussites[sit]++;
           compteurs();
           bilanSit.innerHTML = points > 0
@@ -333,7 +292,6 @@
       }, 'cours');
       suite.innerHTML = '<button type="button" class="btn-small" data-a="autre">↺ Une autre situation</button>';
       suite.querySelector('button').onclick = () => nouvelle();
-      if (mode === 'clavier') sc.figer();
     }
     nouvelle();
     return { nouvelle };

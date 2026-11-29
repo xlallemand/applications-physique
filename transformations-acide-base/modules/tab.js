@@ -87,15 +87,15 @@
      ============================================================ */
   // pH attendu ph, valeur proposée v, concentration c (mol/L) qui a servi au calcul
   function diagPH(v, ph, c) {
-    if (Math.abs(v + ph) < .06 && Math.abs(ph) > .06) return `Attention au signe : pH = ${MOINS}log(${H3O}/c°). Le log d'un nombre plus petit que 1 est négatif, le signe ${MOINS} rend le pH positif.`;
+    if (Math.abs(v + ph) < .06 && Math.abs(ph) > .06) return `Attention au signe : pH = ${MOINS}log(${H3O}/c°). Le log d'un nombre plus petit que 1 est négatif, le signe ${MOINS} rend le pH positif.`;
     if (c && Math.abs(v - (-Math.log(c))) < .06) return 'Tu as utilisé la touche <b>ln</b> : le pH se calcule avec <b>log</b>, le logarithme décimal.';
     if (Math.abs(v - Math.round(ph)) < 1e-9 && Math.abs(ph - Math.round(ph)) > .05) return 'Donne le pH avec <b>une décimale</b> (au dixième près).';
     return null;
   }
   // concentration attendue c (mol/L), valeur proposée v, pH qui a servi au calcul
   function diagC(v, c, ph) {
-    if (ph != null && proche(v, Math.pow(10, ph), .03)) return `L'exposant doit être <b>négatif</b> : ${H3O} = c° × 10<sup>${MOINS}pH</sup>.`;
-    if (ph != null && (Math.abs(v - ph) < .01 || Math.abs(v + ph) < .01)) return `Tu as écrit le pH : la concentration se calcule avec la fonction 10<sup>x</sup> : ${H3O} = c° × 10<sup>${MOINS}pH</sup>.`;
+    if (ph != null && proche(v, Math.pow(10, ph), .03)) return `L'exposant doit être <b>négatif</b> : ${H3O} = c° × 10<sup>${MOINS}pH</sup>.`;
+    if (ph != null && (Math.abs(v - ph) < .01 || Math.abs(v + ph) < .01)) return `Tu as écrit le pH : la concentration se calcule avec la fonction 10<sup>x</sup> : ${H3O} = c° × 10<sup>${MOINS}pH</sup>.`;
     if (ph != null && proche(v, Math.exp(-ph), .03)) return 'Tu as utilisé la touche <b>e<sup>x</sup></b> : il faut la touche <b>10<sup>x</sup></b>.';
     const r = v / c, k = Math.round(Math.log10(r));
     if (k !== 0 && proche(r, Math.pow(10, k), .03)) return 'Le nombre devant la puissance de 10 est juste, mais pas l\'exposant : vérifie la puissance de 10.';
@@ -248,7 +248,7 @@
     };
   }
   function pSci(zone, p, api) {
-    const d = el('div', 'ph-valeur');
+    const d = el('div', 'ph-valeur ph-valeur-sci');      // place réservée à l'exposant, au-dessus du champ
     if (p.label) d.appendChild(el('span', 'ph-lab', p.label));
     const s = champsSci(true);
     d.appendChild(s.el);
@@ -494,7 +494,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : relis le cours, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${score} / ${max}</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${score} / ${max}</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${opts.revoir ? `<a class="btn-secondary" style="text-decoration:none" href="${opts.revoir.href}">${opts.revoir.label}</a>` : ''}
@@ -551,7 +551,7 @@
         { nom: 'Définition et courbe', slug: 'definition', cours: 'module_5a_cours', noms: { cours: 'Cours : définition et courbe' } },
         { nom: 'Propriétés', slug: 'proprietes', cours: 'module_5b_cours', noms: { cours: 'Cours : propriétés du logarithme' } },
         { nom: 'La fonction log', questions: 'module_5_questions' }] },
-    { n: 6, titre: 'Définition du pH', desc: 'pH = −log([H₃O⁺]/c°), passer du pH à la concentration et inversement, dilution', fiche: 'fiche_6', sousModules: true,
+    { n: 6, titre: 'Définition du pH', desc: 'pH = −log([H₃O⁺]/c°), passer du pH à la concentration et inversement, dilution', fiche: 'fiche_6', sousModules: true,
       parties: [
         { nom: 'Définition du pH', slug: 'definition', cours: 'module_6a_cours', noms: { cours: 'Cours : définition du pH' } },
         { nom: 'Du pH à la concentration', slug: 'reciproque', cours: 'module_6b_cours', noms: { cours: 'Cours : du pH à la concentration' } },
@@ -624,6 +624,40 @@
     return o;
   }
 
+
+  /* ============================================================
+     PAS DE RETOUR À LA LIGNE AUTOUR DE « = » ET DE « / »
+     Les espaces qui entourent = et / dans les textes affichés (y compris ceux
+     produits pendant les réponses : messages, corrections) deviennent des espaces
+     insécables. Les sources sont déjà écrites ainsi ; ceci rattrape le reste.
+     ============================================================ */
+  // toute espace ordinaire juste avant ou juste après = ou / (début ou fin de ligne de calcul, étiquette « pH = »…)
+  const R_TEST = / [=\/]|[=\/] /;
+  const corriger = t => t.replace(/ (?=[=\/])/g, '\u00a0').replace(/([=\/]) /g, '$1\u00a0');
+  function insecables(racine) {
+    if (!racine) return;
+    if (racine.nodeType === 3) {
+      const t = racine.nodeValue;
+      if (R_TEST.test(t)) racine.nodeValue = corriger(t);
+      return;
+    }
+    if (racine.nodeType !== 1 || /^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(racine.nodeName)) return;
+    const w = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT);
+    let n;
+    while ((n = w.nextNode())) {
+      if (R_TEST.test(n.nodeValue) && !/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)) n.nodeValue = corriger(n.nodeValue);
+    }
+  }
+  if (window.MutationObserver) {
+    const surveiller = () => {
+      insecables(document.body);
+      new MutationObserver(ms => ms.forEach(m => {
+        if (m.type === 'characterData') insecables(m.target);
+        else m.addedNodes.forEach(insecables);
+      })).observe(document.body, { childList: true, subtree: true, characterData: true });
+    };
+    if (document.body) surveiller(); else document.addEventListener('DOMContentLoaded', surveiller);
+  }
 
   window.TAB = Object.assign(window.TAB || {}, {
     fmt, cs, sci, p10, lire, proche, decomposer, H3O, C0, UNITE, MOINS, diagPH, diagC, CALC, G, eq, demo,

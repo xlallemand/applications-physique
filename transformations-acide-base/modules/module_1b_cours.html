@@ -18,7 +18,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 1 · COURS 2 / 2</span>
+    <span class="er-badge">MODULE 1 · COURS 2 / 2</span>
     <h2 class="er-titre">Les couples à connaître</h2>
     <p class="er-contexte">Quelques couples reviennent sans cesse : ceux de l'<b>eau</b>, de l'<b>acide carbonique</b>, des <b>acides carboxyliques</b> et des <b>amines</b>. L'eau est une espèce <b>amphotère</b>.</p>
   </div>
@@ -44,12 +44,17 @@ function etape1(c) {
       <p>L'eau appartient à deux couples ${COEUR} :</p>
       <div class="crs-defile"><table class="crs-tab">
         <thead><tr><th>Couple</th><th>Noms</th><th>Demi-équation</th></tr></thead>
-        <tbody><tr><td>${couple('eau', 2)}</td><td>eau / ion hydroxyde</td><td>${demi('eau', 2)}</td></tr>
-          <tr><td>${couple('eau', 3)}</td><td>ion oxonium / eau</td><td>${demi('eau', 3)}</td></tr></tbody></table></div>
+        <tbody><tr><td>${couple('eau', 2)}</td><td>eau / ion hydroxyde</td><td>${demi('eau', 2)}</td></tr>
+          <tr><td>${couple('eau', 3)}</td><td>ion oxonium / eau</td><td>${demi('eau', 3)}</td></tr></tbody></table></div>
       <div class="cle"><p><b class="cle-titre">Espèce amphotère.</b> Une espèce qui est l'<b>acide d'un couple</b> et la <b>base d'un autre couple</b> est dite amphotère (ou ampholyte). L'eau est amphotère.</p></div>
     </div>
-    ${exemple(`<p>Dans H<sub>2</sub>O/HO<sup>−</sup>, l'eau est l'<b>acide</b> : elle peut libérer un H<sup>+</sup>. Dans H<sub>3</sub>O<sup>+</sup>/H<sub>2</sub>O, elle est la <b>base</b> : elle peut capter un H<sup>+</sup>.</p>
-      <p>Autre espèce amphotère : l'ion hydrogénocarbonate HCO<sub>3</sub><sup>−</sup>, base du couple ${couple('carbonique', 2)} et acide du couple ${couple('carbonique', 1)}.</p>`)}`);
+    ${exemple(`<p>Dans le couple ${couple('eau', 2)}, l'eau est l'<b>acide</b> :</p>
+      ${TAB.demo([demi('eau', 2), '> elle peut libérer un H<sup>+</sup>.'])}
+      <p>Dans le couple ${couple('eau', 3)}, l'eau est la <b>base</b> :</p>
+      ${TAB.demo([demi('eau', 3), '> elle peut capter un H<sup>+</sup>.'])}
+      <p>Autre espèce amphotère : l'ion hydrogénocarbonate HCO<sub>3</sub><sup>−</sup>,</p>
+      <p>base du couple ${couple('carbonique', 2)},</p>
+      <p>acide du couple ${couple('carbonique', 1)}.</p>`)}`);
   c.aToi(carte, [
     { parties: [{ type: 'choix', q: 'Quel est l\'acide conjugué de l\'ion hydroxyde HO<sup>−</sup> ?', melanger: false,
       options: [o('ok', 'H<sub>2</sub>O'), o('h3o', 'H<sub>3</sub>O<sup>+</sup>'), o('o2', 'O<sup>2−</sup>')], bonne: 'ok',
@@ -72,11 +77,11 @@ function etape2(c) {
       <div class="crs-defile"><table class="crs-tab">
         <thead><tr><th>Couple</th><th>Demi-équation</th></tr></thead>
         <tbody><tr><td>${couple('carbonique', 2)}</td><td>${demi('carbonique', 2)}</td></tr>
-          <tr><td>(CO<sub>2</sub>, H<sub>2</sub>O) / HCO<sub>3</sub><sup>−</sup></td><td>(CO<sub>2</sub>, H<sub>2</sub>O) ⇄ HCO<sub>3</sub><sup>−</sup> + H<sup>+</sup></td></tr></tbody></table></div>
+          <tr><td>(CO<sub>2</sub>, H<sub>2</sub>O) / HCO<sub>3</sub><sup>−</sup></td><td>(CO<sub>2</sub>, H<sub>2</sub>O) ⇄ HCO<sub>3</sub><sup>−</sup> + H<sup>+</sup></td></tr></tbody></table></div>
       <div class="cle"><p>H<sub>2</sub>CO<sub>3</sub> : <b>acide carbonique</b> ; HCO<sub>3</sub><sup>−</sup> : <b>ion hydrogénocarbonate</b> (le « bicarbonate » des comprimés effervescents) ; CO<sub>3</sub><sup>2−</sup> : ion carbonate.</p></div>
     </div>
-    ${exemple(`<p class="crs-calc">${demi('carbonique', 1)} (couple ${couple('carbonique', 1)})</p>
-      <p>HCO<sub>3</sub><sup>−</sup> (charge −1) perd un H et une charge + : CO<sub>3</sub><sup>2−</sup> (charge −1 − 1 = −2).</p>`, 'Exemple (exercice 2)')}`);
+    ${exemple(`<p>Couple ${couple('carbonique', 1)} :</p>
+      ${TAB.demo([demi('carbonique', 1), '> HCO<sub>3</sub><sup>−</sup> perd un H et une charge + :', '> charge de HCO<sub>3</sub><sup>−</sup> : −1', '> charge de CO<sub>3</sub><sup>2−</sup> : −1 − 1 = −2'])}`, 'Exemple (exercice 2)')}`);
   c.aToi(carte, [
     { parties: [TAB.partieFormule({ id: 'carbonique', n: 2, vers: 'base', q: 'Écris la base conjuguée de l\'acide carbonique H<sub>2</sub>CO<sub>3</sub>.' })] },
     { parties: [TAB.partieFormule({ id: 'carbonique', n: 1, vers: 'base', q: 'Écris la base conjuguée de l\'ion hydrogénocarbonate HCO<sub>3</sub><sup>−</sup> (attention à la charge).' })] },
@@ -88,18 +93,21 @@ function etape2(c) {
 function etape3(c) {
   const carte = c.carte('3. Acides carboxyliques et amines');
   c.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p><b class="cle-titre">Acide carboxylique</b> R–COOH (groupe <b>carboxyle</b> –COOH, par exemple l'acide 3-méthylbutanoïque) : couple R–COOH / R–COO<sup>−</sup> (ion <b>carboxylate</b>).</p>
-        <p>${COEUR} ${couple('ethanoique', 1)} : acide éthanoïque / ion éthanoate.</p></div>
-      <div class="cle"><p><b class="cle-titre">Amine</b> R–NH<sub>2</sub> (par exemple la pentan-1-amine) : c'est une <b>base</b>. Couple R–NH<sub>3</sub><sup>+</sup> / R–NH<sub>2</sub> (ion de type ammonium / amine).</p>
-        <p>${COEUR} ${couple('ammonium', 4)} : ion ammonium / ammoniac.</p></div>
+      <div class="cle"><p><b class="cle-titre">Acide carboxylique</b> R–COOH (groupe <b>carboxyle</b> –COOH, par exemple l'acide 3-méthylbutanoïque) : couple R–COOH / R–COO<sup>−</sup> (ion <b>carboxylate</b>).</p>
+        <p>${COEUR} ${couple('ethanoique', 1)} : acide éthanoïque / ion éthanoate.</p></div>
+      <div class="cle"><p><b class="cle-titre">Amine</b> R–NH<sub>2</sub> (par exemple la pentan-1-amine) : c'est une <b>base</b>. Couple R–NH<sub>3</sub><sup>+</sup> / R–NH<sub>2</sub> (ion de type ammonium / amine).</p>
+        <p>${COEUR} ${couple('ammonium', 4)} : ion ammonium / ammoniac.</p></div>
       <div class="ph-lien-app"><p>Revois les groupes carboxyle et amine, et les noms des molécules :</p>
         <a class="btn-small" href="../../nomenclature/index.html" target="_blank" rel="noopener">Nomenclature ↗</a></div>
     </div>
-    ${exemple(`<p class="crs-calc">${demi('ethanoique', 1)}</p><p class="crs-calc">${demi('methylamine', 3)}</p>`)}`);
+    ${exemple(`<p>Acide éthanoïque et ion éthanoate :</p>
+      ${TAB.demo([demi('ethanoique', 1)])}
+      <p>Ion méthylammonium et méthylamine :</p>
+      ${TAB.demo([demi('methylamine', 3)])}`)}`);
   c.aToi(carte, [
     { parties: [{ type: 'choix', q: 'Quelle est la base conjuguée de l\'acide éthanoïque ?', colonne: true, melanger: false,
       options: [o('ok', 'l\'ion éthanoate CH<sub>3</sub>COO<sup>−</sup>'), o('a', 'CH<sub>3</sub>COO (sans charge)'), o('b', 'l\'ion CH<sub>3</sub>COOH<sub>2</sub><sup>+</sup>')], bonne: 'ok',
-      indices: { a: 'Tu as enlevé H mais pas la charge + : un proton H<sup>+</sup> emporte une charge +. CH<sub>3</sub>COOH (charge 0) devient CH<sub>3</sub>COO<sup>−</sup> (charge 0 − 1 = −1).', b: 'Tu as ajouté H<sup>+</sup> : c\'est la base qui capte H<sup>+</sup>, l\'acide le libère.' },
+      indices: { a: 'Tu as enlevé H mais pas la charge + : un proton H<sup>+</sup> emporte une charge +. CH<sub>3</sub>COOH (charge 0) devient CH<sub>3</sub>COO<sup>−</sup> (charge 0 − 1 = −1).', b: 'Tu as ajouté H<sup>+</sup> : c\'est la base qui capte H<sup>+</sup>, l\'acide le libère.' },
       solution: `<p>${demi('ethanoique', 1)}</p>` }] },
     { parties: [TAB.partieFormule({ id: 'methylamine', n: 2, vers: 'acide', q: 'La méthylamine CH<sub>3</sub>NH<sub>2</sub> est une base. Écris son acide conjugué.' })] },
     { parties: [TAB.partieFormule({ id: 'ammonium', n: 4, vers: 'base', q: 'Écris la base conjuguée de l\'ion ammonium NH<sub>4</sub><sup>+</sup>.' })] },
@@ -112,11 +120,11 @@ function aRetenir(c) {
   const carte = c.carte('À retenir');
   c.ajouter(carte, `<div class="cle"><p><b class="cle-titre">Couples à connaître ${COEUR}</b></p>
       <div class="crs-defile"><table class="crs-tab"><tbody>
-        <tr><td>${couple('eau', 2)}</td><td>eau / ion hydroxyde</td></tr>
-        <tr><td>${couple('eau', 3)}</td><td>ion oxonium / eau</td></tr>
-        <tr><td>${couple('carbonique', 2)} ou (CO<sub>2</sub>, H<sub>2</sub>O) / HCO<sub>3</sub><sup>−</sup></td><td>acide carbonique / ion hydrogénocarbonate</td></tr>
-        <tr><td>R–COOH / R–COO<sup>−</sup> ; ${couple('ethanoique', 1)}</td><td>acide carboxylique / ion carboxylate ; acide éthanoïque / ion éthanoate</td></tr>
-        <tr><td>R–NH<sub>3</sub><sup>+</sup> / R–NH<sub>2</sub> ; ${couple('ammonium', 4)}</td><td>ion ammonium / amine ; ion ammonium / ammoniac</td></tr>
+        <tr><td>${couple('eau', 2)}</td><td>eau / ion hydroxyde</td></tr>
+        <tr><td>${couple('eau', 3)}</td><td>ion oxonium / eau</td></tr>
+        <tr><td>${couple('carbonique', 2)} ou (CO<sub>2</sub>, H<sub>2</sub>O) / HCO<sub>3</sub><sup>−</sup></td><td>acide carbonique / ion hydrogénocarbonate</td></tr>
+        <tr><td>R–COOH / R–COO<sup>−</sup> ; ${couple('ethanoique', 1)}</td><td>acide carboxylique / ion carboxylate ; acide éthanoïque / ion éthanoate</td></tr>
+        <tr><td>R–NH<sub>3</sub><sup>+</sup> / R–NH<sub>2</sub> ; ${couple('ammonium', 4)}</td><td>ion ammonium / amine ; ion ammonium / ammoniac</td></tr>
       </tbody></table></div></div>
     <div class="cle"><p><b class="cle-titre">Amphotère.</b> Acide d'un couple et base d'un autre : H<sub>2</sub>O, HCO<sub>3</sub><sup>−</sup>, HS<sup>−</sup>.</p></div>
     <div class="er-actions">

@@ -20,7 +20,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 6 · COURS 2 / 3</span>
+    <span class="er-badge">MODULE 6 · COURS 2 / 3</span>
     <h2 class="er-titre">Du pH à la concentration</h2>
     <p class="er-contexte">Pour calculer [H<sub>3</sub>O<sup>+</sup>] à partir du pH, on isole [H<sub>3</sub>O<sup>+</sup>] dans la définition du pH avec la fonction 10<sup>x</sup>, réciproque de log, puis on calcule.</p>
   </div>
@@ -44,14 +44,14 @@ const DEMO_H = [
   { op: '×(−1)', eq: '- pH = log([c|c0])', texte: 'On multiplie les deux membres par (−1) : le signe − devant log disparaît.' },
   { centre: '⇄', eq: 'log([c|c0]) = - pH', texte: 'On inverse le sens de l\'égalité.' },
   { op: '10<sup>x</sup>', eq: 'p10(log([c|c0])) = p10(- pH)', texte: 'On applique aux deux membres la fonction 10<sup>x</sup>, réciproque de log.' },
-  { centre: 'car 10<sup>log a</sup> = a', eq: '[c|c0] = p10(- pH)', texte: '10<sup>x</sup> annule log.' },
+  { centre: 'car 10<sup>log a</sup> = a', eq: '[c|c0] = p10(- pH)', texte: '10<sup>x</sup> annule log.' },
   { op: '× c°', eq: 'c = c0 p10(- pH)', final: true, texte: 'On multiplie les deux membres par c° : c° qui divisait passe de l\'autre côté en multipliant.' },
 ];
 // et dans l'autre sens : de [H3O+] vers le pH
 const DEMO_PH = [
   { eq: 'c = c0 p10(- pH)' },
   { op: '÷ c°', eq: '[c|c0] = p10(- pH)', texte: 'On divise les deux membres par c° : c° qui multipliait passe de l\'autre côté en divisant.' },
-  { op: 'log', eq: 'log([c|c0]) = - pH', texte: 'On applique log aux deux membres : log(10<sup>a</sup>) = a.' },
+  { op: 'log', eq: 'log([c|c0]) = - pH', texte: 'On applique log aux deux membres : log(10<sup>a</sup>) = a.' },
   { op: '×(−1)', eq: '- log([c|c0]) = pH', texte: 'On multiplie les deux membres par (−1).' },
   { centre: '⇄', eq: 'pH = - log([c|c0])', final: true, texte: 'On inverse le sens de l\'égalité : on retrouve la définition du pH.' },
 ];
@@ -78,7 +78,7 @@ new COURS.Cours(document.getElementById('etapes'), [
       etapes: DEMO_H, g: G,
       onFini: () => {
         cours.ajouter(c, `<div class="cle"><p><b class="cle-titre">À retenir : les deux formules</b></p>
-            <p class="ph-formule">pH = ${M}log(${H3O} / c°) &nbsp;⇔&nbsp; ${H3O} = c° × 10<sup>${M}pH</sup></p></div>
+            <p class="ph-formule">pH = ${M}log(${H3O} / c°) &nbsp;⇔&nbsp; ${H3O} = c° × 10<sup>${M}pH</sup></p></div>
           ${LIEN_EQ}`);
         cours.aToi(c, [{ titre: 'Refais la manipulation', enonce: `<p class="er-consigne">Exprime ${H3O} à partir de la définition du pH.</p>${MODE_EMPLOI}${GAGNER}`,
           parties: [EQ.partie(EQ.exercice({ eq: 'pH = - log([c|c0])', g: G, cible: 'c', valeurs: valeursPH, outils: ['log', 'pow10'],
@@ -87,7 +87,7 @@ new COURS.Cours(document.getElementById('etapes'), [
               'Applique aux deux membres la fonction réciproque de log : glisse l\'outil 10<sup>x</sup> à gauche, puis à droite.',
               'c° divise ' + H3O + ' : glisse le dénominateur c° de l\'autre côté du signe =, il multipliera.',
               'Inverse le sens de l\'équation avec ⇄ pour avoir ' + H3O + ' à gauche.',
-            ] }), { solution: `<p>${H3O} = c° × 10<sup>${M}pH</sup></p>`, etapes: DEMO_H, g: G })] }]);
+            ] }), { solution: `<p>${H3O} = c° × 10<sup>${M}pH</sup></p>`, etapes: DEMO_H, g: G })] }]);
       },
     });
     return c;
@@ -96,18 +96,18 @@ new COURS.Cours(document.getElementById('etapes'), [
   // ---------- 5. Dans l'autre sens ----------
   (cours) => {
     const c = cours.carte('2. Et dans l\'autre sens : exprimer le pH');
-    cours.ajouter(c, `<div class="cours-bloc"><p>Ce n'est pas demandé dans les exercices, mais c'est un bon entraînement : partir de ${H3O} = c° × 10<sup>${M}pH</sup> et retrouver la définition du pH. Cette fois, c'est la fonction <b>log</b> qui annule 10<sup>x</sup>.</p></div>`);
+    cours.ajouter(c, `<div class="cours-bloc"><p>Ce n'est pas demandé dans les exercices, mais c'est un bon entraînement : partir de ${H3O} = c° × 10<sup>${M}pH</sup> et retrouver la définition du pH. Cette fois, c'est la fonction <b>log</b> qui annule 10<sup>x</sup>.</p></div>`);
     EQ.demo(cours.ajouter(c, ''), {
       etapes: DEMO_PH, g: G,
       onFini: () => {
-        cours.aToi(c, [{ titre: 'À toi', enonce: `<p class="er-consigne">Exprime le pH à partir de ${H3O} = c° × 10<sup>${M}pH</sup>.</p>${GAGNER}`,
+        cours.aToi(c, [{ titre: 'À toi', enonce: `<p class="er-consigne">Exprime le pH à partir de ${H3O} = c° × 10<sup>${M}pH</sup>.</p>${GAGNER}`,
           parties: [EQ.partie(EQ.exercice({ eq: 'c = c0 p10(- pH)', g: G, cible: 'pH', valeurs: valeursPH, outils: ['log', 'pow10'],
             aides: [
               'c° multiplie 10<sup>−pH</sup> : glisse-le de l\'autre côté du signe =, il divisera ' + H3O + '.',
               'Applique log, la réciproque de 10<sup>x</sup>, aux deux membres.',
               'Enlève le signe − devant pH avec l\'outil ×(−1), sur les deux membres.',
               'Inverse le sens de l\'équation avec ⇄.',
-            ] }), { solution: `<p>pH = ${M}log(${H3O} / c°)</p>`, etapes: DEMO_PH, g: G })] }]);
+            ] }), { solution: `<p>pH = ${M}log(${H3O} / c°)</p>`, etapes: DEMO_PH, g: G })] }]);
       },
     });
     return c;
@@ -117,19 +117,22 @@ new COURS.Cours(document.getElementById('etapes'), [
   (cours) => {
     const c = cours.carte('3. Calculer ' + H3O + ' à partir du pH');
     cours.ajouter(c, `<div class="cours-bloc">
-        <div class="cle"><p><b class="cle-titre">Méthode.</b> ${H3O} = c° × 10<sup>${M}pH</sup> avec c° = 1 ${UNITE}. À la calculatrice : touche <b>10<sup>x</sup></b>, puis ${M}pH. On donne le résultat en ${UNITE}, en écriture scientifique avec <b>deux chiffres significatifs</b>.</p></div>
+        <div class="cle"><p><b class="cle-titre">Méthode.</b> ${H3O} = c° × 10<sup>${M}pH</sup> avec c° = 1 ${UNITE}. À la calculatrice : touche <b>10<sup>x</sup></b>, puis ${M}pH. On donne le résultat en ${UNITE}, en écriture scientifique avec <b>deux chiffres significatifs</b>.</p></div>
       </div>
       <div class="cours-exemple">
         <p class="cours-exemple-t">Exemples du cours</p>
-        <p class="ph-calc">pH = 10,8 : ${H3O} = c° × 10<sup>${M}10,8</sup> = 1 × 10<sup>${M}10,8</sup> = 1,58 × 10<sup>${M}11</sup> ≈ <span class="c">1,6 × 10<sup>${M}11</sup> ${UNITE}</span><br>
-          pH = 3 : ${H3O} = 10<sup>${M}3</sup> ${UNITE} (sans calculatrice)<br>
-          pH = 5,2 : ${H3O} = 10<sup>${M}5,2</sup> = <span class="c">6,3 × 10<sup>${M}6</sup> ${UNITE}</span></p>
+        <p>pH = 10,8 :</p>
+        ${TAB.demo([`${H3O} = c° × 10<sup>${M}10,8</sup>`, `= 1 × 10<sup>${M}10,8</sup>`, `= 1,58 × 10<sup>${M}11</sup>`, `≈ <span class="c">1,6 × 10<sup>${M}11</sup> ${UNITE}</span>`])}
+        <p>pH = 3 (sans calculatrice) :</p>
+        ${TAB.demo([`${H3O} = 10<sup>${M}3</sup> ${UNITE}`])}
+        <p>pH = 5,2 :</p>
+        ${TAB.demo([`${H3O} = 10<sup>${M}5,2</sup>`, `= <span class="c">6,3 × 10<sup>${M}6</sup> ${UNITE}</span>`])}
       </div>`);
     const conc = (ph, opts) => ({ parties: [Object.assign({ type: 'sci', q: `pH = ${fmt(ph, 1)}`, label: `${H3O} =`, unite: UNITE + ' ' + TAB.CALC, valeur: Math.pow(10, -ph),
       diag: v => diagC(v, Math.pow(10, -ph), ph),
-      solution: `${H3O} = c° × 10<sup>${M}${fmt(ph, 1)}</sup> = ${sci(Math.pow(10, -ph), 2)} ${UNITE}` }, opts)] });
+      solution: `${H3O} = c° × 10<sup>${M}${fmt(ph, 1)}</sup> = ${sci(Math.pow(10, -ph), 2)} ${UNITE}` }, opts)] });
     cours.aToi(c, [
-      conc(4, { titre: 'Sans calculatrice', sansCalculatrice: true, indice: `10<sup>${M}4</sup> = 1,0 × 10<sup>${M}4</sup>.` }),
+      conc(4, { titre: 'Sans calculatrice', sansCalculatrice: true, indice: `10<sup>${M}4</sup> = 1,0 × 10<sup>${M}4</sup>.` }),
       conc(2.5),
       conc(9.3),
       conc(12.4),
@@ -140,7 +143,7 @@ new COURS.Cours(document.getElementById('etapes'), [
   // ---------- À retenir ----------
   (cours) => {
     const c = cours.carte('À retenir');
-    cours.ajouter(c, `<div class="cle"><p><b class="cle-titre">Réciproque.</b> ${H3O} = c° × 10<sup>${M}pH</sup> : on l'obtient en multipliant par (${M}1), puis en appliquant 10<sup>x</sup> aux deux membres, enfin en multipliant par c°.</p></div>
+    cours.ajouter(c, `<div class="cle"><p><b class="cle-titre">Réciproque.</b> ${H3O} = c° × 10<sup>${M}pH</sup> : on l'obtient en multipliant par (${M}1), puis en appliquant 10<sup>x</sup> aux deux membres, enfin en multipliant par c°.</p></div>
       <div class="cle"><p><b class="cle-titre">Calcul.</b> ${H3O} en ${UNITE}, en écriture scientifique avec deux chiffres significatifs.</p></div>
       <div class="er-actions">
         <a class="btn-primary" style="text-decoration:none" href="module_6c_cours.html">Cours : dilution et validité →</a>

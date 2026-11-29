@@ -18,7 +18,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 3 · COURS 2 / 2</span>
+    <span class="er-badge">MODULE 3 · COURS 2 / 2</span>
     <h2 class="er-titre">Caractère acide ou basique</h2>
     <p class="er-contexte">Une liaison polarisée peut se <b>rompre</b>. On en déduit pourquoi un <b>acide carboxylique</b> libère un proton H<sup>+</sup> et pourquoi une <b>amine</b> le capte.</p>
   </div>
@@ -45,7 +45,11 @@ function etape1(c) {
       <div class="cle"><p><b class="cle-titre">Caractère acide.</b> Un acide possède un atome H lié à un atome plus électronégatif que lui (O, N, halogène) : la liaison est polarisée, elle peut se rompre et libérer H<sup>+</sup>.</p></div>
     </div>
     ${exemple(`<div class="tab-lw-figs">${fig('ethanoiqueFleche', 'CH<sub>3</sub>–COOH', { u: 78 })}<span class="tab-f-ligne">→</span>${fig('ethanoate', 'CH<sub>3</sub>–COO<sup>−</sup>')}<span class="tab-f-ligne">+ H<sup>+</sup></span></div>
-      <p><b>Ce qu'il faut répondre à la question « Expliquer pourquoi CH<sub>3</sub>COOH est un acide » :</b> O est plus électronégatif que H, la liaison O–H est polarisée (O<sup>δ−</sup>, H<sup>δ+</sup>). Elle peut se rompre : O garde le doublet de la liaison (il a gagné un électron : ⊖) et H part sans son électron, sous forme de H<sup>+</sup> (il a perdu un électron : ⊕). CH<sub>3</sub>COOH peut donc libérer un proton H<sup>+</sup> : c'est un acide.</p>`, 'Exemple du cours')}`);
+      <p><b>Ce qu'il faut répondre à la question « Expliquer pourquoi CH<sub>3</sub>COOH est un acide » :</b></p>
+      <p>• O est plus électronégatif que H : la liaison O–H est polarisée (O<sup>δ−</sup>, H<sup>δ+</sup>).</p>
+      <p>• Elle peut se rompre : O garde le doublet de la liaison (il a gagné un électron : ⊖).</p>
+      <p>• H part sans son électron, sous forme de H<sup>+</sup> (il a perdu un électron : ⊕).</p>
+      <p>• CH<sub>3</sub>COOH peut donc libérer un proton H<sup>+</sup> : c'est un acide.</p>`, 'Exemple du cours')}`);
   c.aToi(carte, [
     { titre: 'Toucher le H acide', enonce: '<p class="er-consigne">L\'acide lactique contient un groupe hydroxyle –OH et un groupe carboxyle –COOH.</p>',
       parties: [TAB.partieHAcide('lactique', { bon: 7, label: 'Schéma de Lewis de l\'acide lactique',
@@ -67,7 +71,8 @@ function etape2(c) {
         <p>Dans l'ion obtenu, N porte une charge ⊕ : il met en commun son doublet avec H, il « a perdu un électron ».</p></div>
     </div>
     ${exemple(`<div class="tab-lw-figs">${fig('methylamine', 'CH<sub>3</sub>–NH<sub>2</sub>')}<span class="tab-f-ligne">+ H<sup>+</sup> →</span>${fig('methylammonium', 'CH<sub>3</sub>–NH<sub>3</sub><sup>+</sup>')}</div>
-      <p class="er-petit">Question de bac (non posée en devoir en début d'année) : « Expliquer pourquoi une amine est une base » : le doublet non liant de N peut capter un proton H<sup>+</sup>.</p>`)}`);
+      <p class="er-petit">Question de bac (non posée en devoir en début d'année) : « Expliquer pourquoi une amine est une base ».</p>
+      <p>Réponse : le doublet non liant de N peut capter un proton H<sup>+</sup>.</p>`)}`);
   c.aToi(carte, [
     { parties: [{ type: 'choix', q: 'Ce qui permet à l\'ammoniac NH<sub>3</sub> de capter un proton H<sup>+</sup>, c\'est :', colonne: true, melanger: false,
       options: [o('ok', 'le doublet non liant de l\'atome d\'azote'), o('a', 'ses trois atomes H'), o('b', 'la charge + de l\'azote')], bonne: 'ok',
@@ -95,11 +100,11 @@ function etape3(c) {
   const avecDoublet = { atomes: LEWIS.methylammonium.atomes.map((a, i) => (i === 1 ? Object.assign({}, a, { d: [135] }) : a)), liaisons: LEWIS.methylammonium.liaisons };
   c.aToi(carte, [
     { parties: [{ type: 'choix', q: 'Quel est le schéma de Lewis de l\'ion éthanoate CH<sub>3</sub>–COO<sup>−</sup> ?', melanger: true,
-      options: [o('ok', lewis(LEWIS.ethanoate, { u: 40 })), o('q', lewis(sansCharge(LEWIS.ethanoate), { u: 40 })), o('d', lewis(deuxDoublets, { u: 40 }))], bonne: 'ok',
+      options: [o('ok', lewis(LEWIS.ethanoate)), o('q', lewis(sansCharge(LEWIS.ethanoate))), o('d', lewis(deuxDoublets))], bonne: 'ok',
       indices: { q: 'Il manque la charge ⊖ : l\'ion porte une charge −.', d: 'L\'O qui a perdu H a gardé le doublet de la liaison : il porte trois doublets non liants.' },
       solution: '<p>L\'O qui a perdu H porte 3 doublets non liants et la charge ⊖.</p>' }] },
     { parties: [{ type: 'choix', q: 'Quel est le schéma de Lewis de l\'ion méthylammonium CH<sub>3</sub>–NH<sub>3</sub><sup>+</sup> ?', melanger: true,
-      options: [o('ok', lewis(LEWIS.methylammonium, { u: 40 })), o('q', lewis(sansCharge(LEWIS.methylammonium), { u: 40 })), o('d', lewis(avecDoublet, { u: 40 }))], bonne: 'ok',
+      options: [o('ok', lewis(LEWIS.methylammonium)), o('q', lewis(sansCharge(LEWIS.methylammonium))), o('d', lewis(avecDoublet))], bonne: 'ok',
       indices: { q: 'Il manque la charge ⊕ portée par N.', d: 'Le doublet non liant de N a servi à capter H<sup>+</sup> : il est devenu la liaison N–H.' },
       solution: '<p>N forme 4 liaisons, n\'a plus de doublet non liant et porte la charge ⊕.</p>' }] },
   ]);
