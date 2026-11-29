@@ -14,8 +14,10 @@
        onDrop: (item, zone, evt) => { ... },  // zone est null si déposé hors zone valide
        onCancel: (item) => { ... },       // geste interrompu (pointercancel), sans dépôt
        fantome: (item) => el,             // facultatif : élément à copier pour le fantôme (par défaut, item)
-       racine: el                         // facultatif : élément où chercher les zones (plusieurs éditeurs
+       racine: el,                        // facultatif : élément où chercher les zones (plusieurs éditeurs
                                           // dans la page : le défilement automatique suit le sien)
+       seuil: 8                           // facultatif : le glisser ne commence (fantôme, onStart) qu'après
+                                          // ce déplacement en px ; un simple appui ne bouge rien
      });
 
    Pendant le glisser, un "fantôme" (clone de l'élément) suit le
@@ -50,6 +52,7 @@
     const onCancel = options.onCancel;
     const fantome = options.fantome;
     const racine = options.racine || document;
+    const seuil = options.seuil || 0;
 
     let ghost = null;
     let currentZone = null;
@@ -57,6 +60,7 @@
     let scrollContainer = null;
     let scrollRAF = null;
     let lastX = 0, lastY = 0;
+    let enAttente = false, x0 = 0, y0 = 0;   // appui en cours, glisser pas encore commencé (seuil)
 
     function findZoneAt(x, y) {
       if (ghost) ghost.style.display = 'none';
@@ -119,6 +123,7 @@
     }
 
     function cleanup() {
+      enAttente = false;
       if (ghost) { ghost.remove(); ghost = null; }
       setZoneHighlight(null);
       item.classList.remove('dragging');
@@ -132,15 +137,13 @@
     item.style.webkitUserSelect = 'none';
     item.style.userSelect = 'none';
 
-    item.addEventListener('pointerdown', function (e) {
-      if (e.pointerType === 'mouse' && e.button !== 0) return;
-      if (pointerId !== null) return; // un glisser est déjà en cours sur cet élément
-      pointerId = e.pointerId;
-      try { item.setPointerCapture(pointerId); } catch (err) { /* ignore */ }
+    // début du glisser : fantôme, classes, défilement automatique
+    function demarrer(x, y) {
+      enAttente = false;
       item.classList.add('dragging');
       document.body.classList.add('dnd-active');
-      createGhost(e.clientX, e.clientY);
-      lastX = e.clientX; lastY = e.clientY;
+      createGhost(x, y);
+      lastX = x; lastY = y;
       // l'element glisse peut lui-meme se trouver hors de la zone qui
       // defile (ex. un outil pris dans la palette, a cote de l'equation) :
       // a defaut, on repere le conteneur qui defile via une zone de depot
@@ -148,11 +151,27 @@
       scrollContainer = findHScrollAncestor(item) || findHScrollAncestor(racine.querySelector(zoneSelector));
       scrollRAF = requestAnimationFrame(autoScrollTick);
       if (onStart) onStart(item);
+    }
+
+    item.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (pointerId !== null) return; // un glisser est déjà en cours sur cet élément
+      pointerId = e.pointerId;
+      try { item.setPointerCapture(pointerId); } catch (err) { /* ignore */ }
+      x0 = lastX = e.clientX; y0 = lastY = e.clientY;
+      // avec un seuil : rien ne bouge tant que le pointeur n'a pas assez bougé
+      if (seuil) enAttente = true;
+      else demarrer(e.clientX, e.clientY);
       e.preventDefault();
     });
 
     item.addEventListener('pointermove', function (e) {
-      if (e.pointerId !== pointerId || !ghost) return;
+      if (e.pointerId !== pointerId) return;
+      if (enAttente) {
+        if (Math.hypot(e.clientX - x0, e.clientY - y0) < seuil) return;
+        demarrer(e.clientX, e.clientY);
+      }
+      if (!ghost) return;
       lastX = e.clientX; lastY = e.clientY;
       moveGhost(e.clientX, e.clientY);
       setZoneHighlight(findZoneAt(e.clientX, e.clientY));
@@ -166,10 +185,18 @@
     }
 
     item.addEventListener('pointerup', finish);
+    // un élément glissable qui contient celui-ci (dénominateur entier autour de sa grandeur…)
+    // a pris le pointeur : ce glisser-ci s'arrête, sans laisser de fantôme
+    // (l'événement remonte : seul celui de l'élément lui-même compte)
+    item.addEventListener('lostpointercapture', function (e) {
+      if (e.target !== item || e.pointerId !== pointerId) return;
+      cleanup();
+    });
     item.addEventListener('pointercancel', function (e) {
       if (e.pointerId !== pointerId) return;
+      const commence = !enAttente;
       cleanup();
-      if (onCancel) onCancel(item);
+      if (onCancel && commence) onCancel(item);
     });
   }
 

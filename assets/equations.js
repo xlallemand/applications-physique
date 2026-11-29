@@ -1189,6 +1189,7 @@
         el.addEventListener('pointerdown', e => { startX = e.clientX; startY = e.clientY; });
         DragDrop.enable(el, {
             racine: part('ed-zone') || racine,   // défilement automatique : la ligne de l'équation de cet éditeur
+            seuil: 8,                            // un appui (sélection) ne déplace rien : le glisser commence après 8 px
             zoneSelector: '.eq-tile, .eq-tile-locked[data-path], .sqrt-wrap[data-func-path], .slot-simple, .insert-zone, .eq-side, .sum-term',
             dragOverClass: 'drag-over',
             onStart: () => {

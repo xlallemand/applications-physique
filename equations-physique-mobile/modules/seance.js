@@ -10,7 +10,10 @@
        la difficulté (progressive d'après le suivi, ajustée à chaque question) ;
        résolution dans l'éditeur à tuiles, aides toujours disponibles (EPM.Q) ;
      - points : 2 sans erreur, 1 après erreur, 0 solution affichée ;
-       note sur 20 ; suivi enregistré à chaque question (EPM.enregistrer).
+       note sur 20 ; suivi enregistré à chaque question (EPM.enregistrer) ;
+     - version papier (bouton de l'intro) : les mêmes questions, sans éditeur ;
+       l'élève répond sur une feuille, affiche la réponse et dit s'il a trouvé ;
+       rien n'est enregistré dans le suivi des compétences.
    Dépend de : epm.js, question.js, equations.js, competences.js, editeur.js ;
    combiner.js et question-co.js (famille CO : combiner des équations).
    API : EPM.seance(zone)
@@ -53,6 +56,7 @@
       const r = el('div', 'er-actions');
       r.appendChild(bouton('btn-primary', 'Commencer →', () => question()));
       r.appendChild(bouton('btn-small', '⚙ Changer les compétences', EPM.ouvrirReglages));
+      r.appendChild(bouton('btn-small pm-a-droite', '📄 Version papier', () => papier()));
       c.appendChild(r);
       zone.appendChild(c);
     }
@@ -103,6 +107,102 @@
           act.appendChild(b);
         },
       });
+    }
+
+    /* ---------- version papier : réponse sur une feuille, autocorrection ---------- */
+    function papier() {
+      k = 0; points = 0; res = [];
+      // la question doit tenir sur un écran : l'en-tête de la page est masqué
+      const ent = document.getElementById('entete');
+      if (ent) ent.hidden = true;
+      questionPapier();
+      EPM.versVue(zone.firstChild, 'start');
+    }
+    // une ligne d'équation figée (écriture compacte de la banque)
+    const ligneP = (txt, g) => { const [a, b] = EPM.P.htmlEq(txt, g); return '<div class="fi-calc"><div class="fi-l"><span>' + a + '</span><span>' + b + '</span></div></div>'; };
+    function questionPapier() {
+      const p = plan[k], niv = niveau(p.comp);
+      const co = EPM.CO && EPM.CO.estCO(p.comp);
+      const q = co ? EPM.CO.choisir(p.comp, niv, res.map(x => x.cle)) : EPM.Q.choisir(p.comp, niv, res.map(x => x.cle));
+      EPM.questionEnCours = q;                     // question affichée (tests automatiques)
+      zone.innerHTML = '';
+      const c = el('div', 'er-card pm-pap');
+      const trouvees = res.filter(x => x.pts).length;
+      c.appendChild(el('div', 'pm-pap-tete', '<span class="er-badge">VERSION PAPIER · ' + (k + 1) + '/' + NB + '</span><span class="pm-petit">Trouvées : ' + trouvees + '/' + k + '</span>'));
+      c.appendChild(el('div', 'progress-bar', '<div class="progress-fill" style="width:' + (100 * k / NB) + '%"></div>'));
+      c.appendChild(el('p', 'pm-petit pm-pap-rappel', 'Sur ta feuille, écris la grandeur demandée <b>seule, à gauche</b> du signe =, puis compare avec la réponse.'));
+      c.appendChild(el('p', 'er-q-nom', C.R[p.comp].titre));
+      // énoncé : contexte, équation(s), légende, consigne
+      const ctx = el('div', 'pm-contexte');
+      let rep, detail;
+      if (co) {
+        const eqs = q.form
+          ? '<p class="pmc-titre">Formulaire : ' + q.form.titre + '</p><div class="pm-pap-form">' + q.eqs.map((e, j) => '<div aria-label="' + q.form.noms[j] + '">' + EQ.ligne(e.G, e.D) + '</div>').join('') + '</div>'
+          : q.eqs.map((e, j) => '<div class="pmc-ex-l"><span class="pmc-num">Éq. ' + (j + 1) + '</span>' + EQ.ligne(e.G, e.D) + '</div>').join('');
+        ctx.innerHTML = '<p class="pm-intro-q">' + q.ctx + '</p><div class="pm-enonce pm-pap-eqs">' + eqs + '</div><p class="pm-leg">' + q.leg + '</p>';
+        c.appendChild(ctx);
+        c.appendChild(el('p', 'er-consigne pm-consigne', q.consigne.replace(/<i>/g, '<b class="pm-cible">').replace(/<\/i>/g, '</b>')));
+        const f = q.res && q.res.lignes.filter(l => l.final)[0];
+        rep = f ? '<div class="pmc-sol-l pmc-final">' + EQ.ligne(EQ.lire(f.eq, q.g).left, EQ.lire(f.eq, q.g).right) + '</div>' : '';
+        detail = () => EPM.QC.solutionHTML(q);
+      } else {
+        ctx.innerHTML = '<p class="pm-intro-q">' + q.eq.intro + '</p><div class="pm-enonce">' + q.enonce() + '</div><p class="pm-leg">' + q.eq.leg + '</p>';
+        c.appendChild(ctx);
+        c.appendChild(el('p', 'er-consigne pm-consigne', 'Exprime <b class="pm-cible">' + q.nom + '</b>.'));
+        const E = q.cible.etapes;
+        rep = '<div class="fi-bloc pm-sol">' + ligneP(E.length ? E[E.length - 1][2] : q.depart, q.g) + '</div>';
+        detail = () => EPM.Q.solutionHTML(q);
+      }
+      // réponse, puis autocorrection
+      const zRep = el('div', 'pm-pap-rep');
+      const act = el('div', 'er-actions');
+      const bRep = bouton('btn-primary', 'Afficher la réponse', () => {
+        act.innerHTML = '';
+        zRep.innerHTML = '<p class="pmc-titre">Réponse</p>' + rep;
+        const voir = bouton('btn-small', 'Voir la résolution détaillée', () => { const d = el('div', '', detail()); voir.replaceWith(d); EQ.finir(d); EPM.monterCalc(d); });
+        zRep.appendChild(voir);
+        zRep.appendChild(el('p', 'pm-pap-q', 'As-tu trouvé cette réponse ?'));
+        const choix = el('div', 'er-actions pm-pap-choix');
+        const suite = ok => {
+          res.push({ comp: p.comp, niv: q.diff, pts: ok ? 2 : 0, cle: q.cle });
+          zone.style.pointerEvents = 'none';
+          setTimeout(() => { zone.style.pointerEvents = ''; }, 350);
+          k++;
+          if (k >= NB) finPapier(); else questionPapier();
+          EPM.versVue(zone.firstChild, 'start');
+        };
+        const bOui = bouton('btn-primary', '✓ J’ai trouvé', () => suite(true));
+        const bNon = bouton('btn-secondary', '✗ Je n’ai pas trouvé', () => suite(false));
+        // un double appui ne doit pas sauter une question
+        [bOui, bNon].forEach(b => { b.disabled = true; choix.appendChild(b); });
+        setTimeout(() => { bOui.disabled = bNon.disabled = false; }, 450);
+        zRep.appendChild(choix);
+        EQ.finir(zRep);
+        EPM.monterCalc(zRep);
+        setTimeout(() => EPM.versVue(choix), 40);
+      });
+      act.appendChild(bRep);
+      c.appendChild(zRep);
+      c.appendChild(act);
+      zone.appendChild(c);
+      EQ.finir(c);
+    }
+    function finPapier() {
+      zone.innerHTML = '';
+      const n = res.filter(x => x.pts).length;
+      const c = el('div', 'er-card er-fin');
+      const msg = n === NB ? 'Tout trouvé ! Bravo.' : n >= 3 ? 'Très bien : continue comme ça.' : 'Relis les fiches de ces compétences, puis refais une séance.';
+      c.innerHTML = '<span class="er-badge">VERSION PAPIER TERMINÉE</span><p class="er-trophee">' + msg + '</p><div class="er-score">' + n + '<small>/' + NB + '</small></div><p class="er-score-pct">' + (n > 1 ? 'questions trouvées' : 'question trouvée') + '</p>';
+      const g = el('div', 'er-recap');
+      res.forEach((x, i) => g.appendChild(el('div', x.pts ? 'ok' : 'ko', '<b>Q' + (i + 1) + '</b>' + (x.pts ? '✓' : '✗'))));
+      c.appendChild(g);
+      c.appendChild(el('p', 'pm-petit', 'La version papier ne compte pas dans le suivi de tes compétences : fais une séance à l’écran pour le mettre à jour.'));
+      const a = el('div', 'er-actions');
+      a.appendChild(bouton('btn-primary', 'Nouvelle séance →', () => { if (demande) history.replaceState(null, '', location.pathname); location.reload(); }));
+      const s = el('a', 'btn-secondary', 'Mon suivi'); s.href = 'suivi.html'; a.appendChild(s);
+      const f = el('a', 'btn-secondary', 'Fiches des compétences'); f.href = 'fiches.html'; a.appendChild(f);
+      c.appendChild(a);
+      zone.appendChild(c);
     }
 
     function fin() {

@@ -181,7 +181,7 @@
       case 'reglages': {
         if (!ok(estObjet(v))) return undefined;
         const r = {}, simple = x => ['string', 'number', 'boolean'].indexOf(typeof x) >= 0 && String(x).length <= 300;
-        ['auto', 'classe'].forEach(k => { if (propre(v, k) && simple(v[k])) r[k] = v[k]; });
+        ['auto', 'classe', 'textes'].forEach(k => { if (propre(v, k) && simple(v[k])) r[k] = v[k]; });
         if (propre(v, 'comps') && estObjet(v.comps) && cles(v.comps).length <= 200) {
           r.comps = {};
           cles(v.comps).forEach(id => { if (/^[A-Z]{2}\d{1,2}$/.test(id) && v.comps[id] === true) r.comps[id] = true; });

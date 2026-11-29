@@ -4,13 +4,13 @@
    ------------------------------------------------------------
    Carte de la question (maquette validée : A2 + A4, B1, C1, D1/D3, F2, G1, E1) :
      - contexte physique et légende des grandeurs, consigne « Exprime … en fonction de … » ;
-     - difficulté 1 : bandeau d'objectif (grandeurs permises, grandeurs à éliminer,
-       barrées une fois éliminées) ; difficultés 2 et 3 : consigne seule ;
+     - objectif « Exprimer … en fonction de … » en haut du cadre de chaque équation ;
+       difficulté 1 : en plus, les grandeurs à éliminer (barrées une fois éliminées) ;
      - aides toujours disponibles : rappel, indices successifs, exemple (autre question
        de la même compétence, résolue), solution (0 point) ;
      - CO8 : formulaire du chapitre, « + Utiliser » (4 équations au plus) ;
-     - résumé de toutes les équations (état en cours, « ✓ reportée dans l'éq. 2 »),
-       puis un onglet par équation (téléphone) ; à partir de 900 px, les éditeurs
+     - résumé de toutes les équations (état en cours, « ✓ reportée dans l'éq. 2 ») :
+       toucher une ligne ouvre son éditeur (téléphone) ; à partir de 900 px, les éditeurs
        côte à côte, 2 par ligne ;
      - un éditeur à tuiles par équation (assets/equations.js) : dès qu'une grandeur est
        seule à gauche d'une équation (étape vérifiée), l'outil « grandeur = expression »
@@ -75,18 +75,21 @@
     ctx.innerHTML = '<p class="pm-intro-q">' + q.ctx + '</p><p class="pm-leg">' + q.leg + '</p>';
     carte.appendChild(ctx);
     carte.appendChild(el('p', 'er-consigne pm-consigne', q.consigne.replace(/<i>/g, '<b class="pm-cible">').replace(/<\/i>/g, '</b>') + ' Écris-la <b>seule, à gauche</b> du signe =, sans rien à simplifier.'));
-    // difficulté 1 : bandeau d'objectif (D1)
-    let obj = null;
-    if (q.diff === 1) {
-      obj = el('div', 'pmc-obj');
-      carte.appendChild(obj);
+    // objectif, en haut du cadre de chaque équation : toujours affiché ;
+    // difficulté 1 (D1) : les grandeurs à éliminer, barrées une fois éliminées
+    const objectif = q.consigne.replace(/^Exprime /, 'Exprimer ').replace(/\.$/, '').replace(/<i>/g, '<b>').replace(/<\/i>/g, '</b>');
+    function objectifHTML() {
+      let h = '<span class="pmc-obj-l">' + objectif + '</span>';
+      if (q.diff === 1 && q.elim.length) {
+        const etats = actifs().map(e => idsDe(e.ed.ops.etat()));
+        const elimine = x => etats.some(s => s.has(q.cible) && !s.has(x));
+        h += '<span class="pmc-obj-l"><span class="pmc-lab">À éliminer</span> ' + q.elim.map(x => pastille(x, q, 'pmc-elim' + (elimine(x) ? ' pmc-fait' : '')) + (elimine(x) ? '<span class="pmc-ok" aria-label="éliminée">✓</span>' : '')).join(' ') + '</span>';
+      }
+      return h;
     }
     function majObjectif() {
-      if (!obj) return;
-      const etats = actifs().map(e => idsDe(e.ed.ops.etat()));
-      const elimine = x => etats.some(s => s.has(q.cible) && !s.has(x));
-      obj.innerHTML = '<p><span class="pmc-lab">Objectif</span> ' + pastille(q.cible, q, 'pmc-cible') + ' = … avec ' + q.avecSansNb.map(x => pastille(x, q)).join(' ') + '</p>' +
-        (q.elim.length ? '<p><span class="pmc-lab">À éliminer</span> ' + q.elim.map(x => pastille(x, q, 'pmc-elim' + (elimine(x) ? ' pmc-fait' : '')) + (elimine(x) ? '<span class="pmc-ok" aria-label="éliminée">✓</span>' : '')).join(' ') + '</p>' : '');
+      const h = objectifHTML();
+      actifs().forEach(x => { const o = x.ed.racine.querySelector('.ed-isoler'); if (o && o.innerHTML !== h) o.innerHTML = h; });
     }
     // aides
     const barre = el('div', 'pm-aides');
@@ -177,15 +180,11 @@
       EQ.finir(form);
     }
 
-    /* ---------- résumé, onglets, éditeurs (A2 + A4) ---------- */
+    /* ---------- résumé, éditeurs (A2 + A4) ---------- */
     const resume = el('div', 'pmc-resume');
     resume.setAttribute('aria-label', 'Tes équations');
-    const onglets = el('div', 'pmc-onglets');
-    onglets.setAttribute('role', 'tablist');
-    onglets.setAttribute('aria-label', 'Équations');
     const grille = el('div', 'pmc-eds');
     carte.appendChild(resume);
-    carte.appendChild(onglets);
     carte.appendChild(grille);
     const bilan = el('div', 'pm-retour');
     bilan.setAttribute('aria-live', 'polite');
@@ -211,7 +210,6 @@
       if (eds[k] || fini || actifs().length >= MAX) return;
       const e = q.eqs[k];
       const zone = el('div', 'pmc-ed');
-      zone.setAttribute('role', 'tabpanel');
       grille.appendChild(zone);
       const exo = {
         tiles: EQ.tuilesDe({ left: e.G, right: e.D }),
@@ -219,7 +217,7 @@
         targetId: q.cible, sample: tirage, funcTools: q.outils.slice(), needsParenTool: /[+\-]/.test(e.txt),
         remplacements: [], racineOuverte: q.racineOuverte, simplifier: true, simplifierMembres: true,
         controle: st => CO.controle(q, st),
-        objectif: ' ', consigne: 'Déplace, remplace une grandeur (outil « grandeur = … » de la réserve), simplifie, puis vérifie l’étape.',
+        objectif: objectifHTML(), consigne: 'Déplace, remplace une grandeur (outil « grandeur = … » de la réserve), simplifie, puis vérifie l’étape.',
         messages: {
           BULLE_CHOIX: '<b>Simplifier</b> : touche maintenant {g} de l’autre côté du trait de fraction, ou dans l’autre membre. Les deux se barrent.',
           MSG_SIMPL: 'On simplifie une grandeur du numérateur avec la même au dénominateur d’une même fraction, ou une grandeur qui multiplie chacun des deux membres, à la même place (en haut des deux côtés, ou en bas).',
@@ -272,21 +270,17 @@
         if (cle !== j.outils) { j.outils = cle; j.ed.ops.remplacements(outils); }
       });
     }
-    // résumé (état en cours de chaque équation) et onglets
+    // résumé (état en cours de chaque équation) : toucher une ligne ouvre son éditeur
     function majResume() {
       resume.innerHTML = '';
-      onglets.innerHTML = '';
       if (!actifs().length) { resume.appendChild(el('p', 'pm-petit', 'Choisis tes équations dans le formulaire.')); return; }
       resume.appendChild(el('p', 'pmc-titre', 'Tes équations'));
       actifs().forEach(x => {
         const st = x.ed.ops.etat(), n = numero(x.k), rep = utilisee(x.k);
         const b = bouton('pmc-res-l' + (rep ? ' pmc-rep' : '') + (x.k === active ? ' ici' : ''), '<span class="pmc-num">Éq. ' + n + '</span><span class="pmc-res-eq">' + EQ.ligne(st.left, st.right) + '</span>' +
           (rep ? '<span class="pmc-etat">✓ reportée dans l’éq. ' + numero(reportee[x.k]) + '</span>' : ''), () => { choisirOnglet(x.k); EPM.versVue(x.zone); }, 'Équation ' + n + (rep ? ', reportée' : '') + ' : ouvrir');
+        b.setAttribute('aria-pressed', String(x.k === active));
         resume.appendChild(b);
-        const o = bouton('pmc-onglet', 'Équation ' + n + (rep ? ' ✓' : ''), () => choisirOnglet(x.k));
-        o.setAttribute('role', 'tab');
-        o.setAttribute('aria-selected', String(x.k === active));
-        onglets.appendChild(o);
       });
       EQ.finir(resume);
     }

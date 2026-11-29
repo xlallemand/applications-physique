@@ -6,7 +6,8 @@
      - PLAN de l'application et navigation commune (assets/sommaire.js),
        bouton « ⚙ Réglages » ajouté au sommaire et au bandeau du téléphone ;
      - réglages de l'élève (panneau latéral) : sa classe (2de, 1re, Terminale :
-       compétences proposées) et les compétences travaillées ;
+       compétences proposées), les compétences travaillées et les textes
+       d'explication de l'éditeur (affichés ou masqués) ;
      - suivi : chaque question enregistrée avec sa compétence, historique
        des notes, statut de chaque compétence, priorités et choix
        automatique et progressif des compétences d'une séance ;
@@ -18,7 +19,7 @@
 
    Stockage (localStorage, toujours dans un try/catch) :
      equations-physique-mobile-progression  (SOM) { derniere, pages: { <page>: { fait, note } } }
-     equations-physique-mobile-reglages     { auto, comps: { <id>: true }, classe: '2de' | '1re' | 'tle' }
+     equations-physique-mobile-reglages     { auto, comps: { <id>: true }, classe: '2de' | '1re' | 'tle', textes: true | false }
      equations-physique-mobile-suivi        { v: 1, r: { <id>: [[t, ok], …] }, notes: [[t, 's', note], …] }
                                             t : date en ms (unique), ok : 1 juste du premier coup, 0,5 juste après erreur, 0 solution affichée
      equations-physique-mobile-decouverte   { faits: [<numéro de l'équation>, …] }
@@ -93,7 +94,7 @@
      Réglages de l'élève
      ===================================================================== */
   const CLE_REG = APP + '-reglages';
-  const S = { auto: true, comps: {}, classe: 'tle' };
+  const S = { auto: true, comps: {}, classe: 'tle', textes: true };
   C.liste.forEach(c => { if (c.niveau === 1) S.comps[c.id] = true; });
   (function charger() {
     const v = lire(CLE_REG);
@@ -101,7 +102,11 @@
     if (typeof v.auto === 'boolean') S.auto = v.auto;
     if (v.comps && typeof v.comps === 'object') { S.comps = {}; Object.keys(v.comps).forEach(k => { if (R[k] && v.comps[k] === true) S.comps[k] = true; }); }
     if (['2de', '1re', 'tle'].indexOf(v.classe) >= 0) S.classe = v.classe;
+    if (typeof v.textes === 'boolean') S.textes = v.textes;
   })();
+  // textes d'explication de l'éditeur (« Déplace… », « Réserve : glisse… ») : masqués par une classe sur <html>
+  const appliquerTextes = () => document.documentElement.classList.toggle('pm-sans-textes', !S.textes);
+  appliquerTextes();
   const ecoutes = [];
   function changer(cle, val) {
     S[cle] = val;
@@ -192,6 +197,12 @@
       s1.appendChild(cpt);
     }
     z.appendChild(s1);
+    // textes d'explication de l'éditeur : inutiles quand on a l'habitude
+    const s2 = el('div', 'pm-sect');
+    s2.appendChild(el('h4', '', 'Textes d’explication de l’éditeur'));
+    s2.appendChild(segment([[1, 'Affichés'], [0, 'Masqués']], S.textes ? 1 : 0, v => { changer('textes', !!+v); appliquerTextes(); contenuReglages(z); }, 'Textes d’explication de l’éditeur'));
+    s2.appendChild(el('p', 'pm-petit', 'Les phrases au-dessus de l’équation et de la réserve (« Déplace les éléments… », « Réserve : glisse un élément… »). Le changement s’applique tout de suite.'));
+    z.appendChild(s2);
     z.appendChild(el('p', 'pm-petit', EPM.noteReglages || 'Un changement de classe ou de compétences s’applique à la prochaine séance.'));
   }
   function ouvrirReglages() {
