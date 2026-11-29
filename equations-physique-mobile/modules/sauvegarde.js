@@ -29,7 +29,8 @@
    avant que epm.js ne lise le stockage.
 
    Stockage :
-     equations-physique-mobile-progression, -reglages, -suivi, -decouverte, -succes : enregistrés dans la copie
+     equations-physique-mobile-progression, -reglages, -suivi, -decouverte, -succes, -tutoriel : enregistrés dans la copie
+                                   (-tutoriel : seulement « visite guidée terminée », modules/tutoriel.js)
      equations-physique-mobile-sauvegarde  { n, seuil, derniere } : séances depuis la dernière copie,
                                    prochain rappel, date de la dernière copie (jamais copié,
                                    ni par la sauvegarde du portail)
@@ -38,7 +39,11 @@
      EPM.carteSauvegarde()   zone dépliable « Sauvegarde » de l'accueil (élément)
      EPM.ouvrirSauvegarde()  ouvre cette zone et l'amène à l'écran (lien du sommaire, index.html#sauvegarde)
      EPM.apresSeance()       appelé par EPM.enregistrer à chaque séance notée
-     EPM.sauvegarde : { enregistrer(), restaurer(), installer(), paquet(), importer(paquet), fichier(paquet) }
+     EPM.sauvegarde : { enregistrer(), restaurer(), installer(), paquet(), importer(paquet), fichier(paquet),
+                        etatInstall(), surInstall(fn) }
+       etatInstall()  { installee, invite, ios, android, surLeWeb } : l'application est-elle installée (ou vient-elle
+                      de l'être), le navigateur propose-t-il sa fenêtre d'installation (invite) ; sert à la visite guidée
+       surInstall(fn) fn() appelée à chaque changement de cet état
    ============================================================ */
 (function () {
   'use strict';
@@ -52,8 +57,8 @@
   const MAX_ENTREES = 1000;
   const APP = 'equations-physique-mobile';
   const CLE_PROG = APP + '-progression', CLE_REG = APP + '-reglages',
-    CLE_SUIVI = APP + '-suivi', CLE_DEC = APP + '-decouverte', CLE_SUC = APP + '-succes', CLE_SAUV = APP + '-sauvegarde', CLE_MSG = APP + '-message';
-  const TYPES = { [CLE_PROG]: 'progression', [CLE_REG]: 'reglages', [CLE_SUIVI]: 'suivi', [CLE_DEC]: 'decouverte', [CLE_SUC]: 'succes' };
+    CLE_SUIVI = APP + '-suivi', CLE_DEC = APP + '-decouverte', CLE_SUC = APP + '-succes', CLE_TUTO = APP + '-tutoriel', CLE_SAUV = APP + '-sauvegarde', CLE_MSG = APP + '-message';
+  const TYPES = { [CLE_PROG]: 'progression', [CLE_REG]: 'reglages', [CLE_SUIVI]: 'suivi', [CLE_DEC]: 'decouverte', [CLE_SUC]: 'succes', [CLE_TUTO]: 'tutoriel' };
 
   // pages des modules dans modules/, accueil à la racine
   const RACINE = /\/modules\/[^/]*$/.test(location.pathname) ? '../' : '';
@@ -177,6 +182,11 @@
         r.j.sort();
         return r;
       }
+      // visite guidée (modules/tutoriel.js) : seule « terminée » est copiée (l'écran en cours reste sur l'appareil)
+      case 'tutoriel': {
+        if (!ok(estObjet(v))) return undefined;
+        return v.fini === true ? { fini: true } : {};
+      }
       // réglages de l'élève (modules/epm.js) : on ne garde que les champs connus, epm.js revérifie les valeurs
       case 'reglages': {
         if (!ok(estObjet(v))) return undefined;
@@ -198,6 +208,7 @@
     if (type === 'suivi') return cles(v.r).length > 0 || v.notes.length > 0;
     if (type === 'decouverte') return v.faits.length > 0;
     if (type === 'succes') return cles(v.c).length > 0 || v.j.length > 0 || cles(v.o).length > 0;
+    if (type === 'tutoriel') return v.fini === true;
     return cles(v).length > 0;
   }
 
@@ -265,6 +276,12 @@
         });
         return r;
       }
+      case 'tutoriel': {
+        // terminée d'un côté ou de l'autre
+        const r = estObjet(a) ? copie(a) : {};
+        if (b.fini) r.fini = true;
+        return r;
+      }
       default: return a;          // réglages : on garde ceux de cet appareil
     }
   }
@@ -299,7 +316,7 @@
         const v = nettoyer(TYPES[cle], p.donnees[cle], true);
         if (significatif(TYPES[cle], v)) lu.push({ cle, type: TYPES[cle], valeur: v });
       });
-      if (!lu.some(x => x.type !== 'reglages')) throw new Error('vide');
+      if (!lu.some(x => x.type !== 'reglages' && x.type !== 'tutoriel')) throw new Error('vide');
     } catch (e) { return { etat: 'abime' }; }
     const ecritures = [];
     lu.forEach(x => {
@@ -319,7 +336,7 @@
     // la copie restaurée compte comme la dernière copie (si elle est plus récente)
     const e = lireEtat(), d = Date.parse(p.date);
     if (!isNaN(d) && (!e.derniere || Date.parse(e.derniere) < d)) { e.derniere = new Date(d).toISOString(); e.n = 0; e.seuil = RAPPEL; ecrireEtat(e); }
-    return { etat: ecritures.some(x => x.cle !== CLE_REG) ? 'ok' : 'rien', date: p.date };
+    return { etat: ecritures.some(x => x.cle !== CLE_REG && x.cle !== CLE_TUTO) ? 'ok' : 'rien', date: p.date };
   }
 
   /* ---------- Codage dans l'adresse : JSON → UTF-8 → base64url ---------- */
@@ -409,8 +426,13 @@
     document.head.appendChild(l);
     if ('serviceWorker' in navigator) addEventListener('load', () => { navigator.serviceWorker.register(RACINE + 'sw.js').catch(() => { /* hors ligne impossible : l'application marche quand même */ }); });
   }
-  addEventListener('beforeinstallprompt', e => { e.preventDefault(); invite = e; majCarte(); });
-  addEventListener('appinstalled', () => { invite = null; proteger(); });
+  let installeeIci = false;   // installée depuis cette page (la page reste ouverte dans le navigateur)
+  const ecoutesInstall = [];
+  // changement de l'état d'installation : zone « Sauvegarde » et visite guidée mises à jour
+  function signalerInstall() { majCarte(); ecoutesInstall.forEach(fn => { try { fn(); } catch (e) { /* écouteur en erreur : les autres continuent */ } }); }
+  const etatInstall = () => ({ installee: installee() || installeeIci, invite: !!invite, ios, android, surLeWeb });
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); invite = e; signalerInstall(); });
+  addEventListener('appinstalled', () => { invite = null; installeeIci = true; proteger(); signalerInstall(); });
 
   // demande de protection : accordée sans question à l'application installée (Chrome, Safari) ;
   // Firefox pose la question : on ne la pose qu'après un geste de l'élève (Enregistrer)
@@ -428,8 +450,8 @@
       const i = invite;
       invite = null;
       i.prompt();
-      if (i.userChoice) i.userChoice.then(r => { if (r && r.outcome !== 'accepted') invite = i; majCarte(); }, () => { /* rien */ });
-      majCarte();
+      if (i.userChoice) i.userChoice.then(r => { if (r && r.outcome === 'accepted') installeeIci = true; else invite = i; signalerInstall(); }, () => { /* rien */ });
+      signalerInstall();
       return;
     }
     // pas d'invitation (iPhone, Firefox…) : marche à suivre dans la carte
@@ -673,6 +695,6 @@
 
   Object.assign(EPM, {
     carteSauvegarde, apresSeance, ouvrirSauvegarde,
-    sauvegarde: { enregistrer, restaurer, installer, paquet, importer, fichier, depuisFichier }
+    sauvegarde: { enregistrer, restaurer, installer, paquet, importer, fichier, depuisFichier, etatInstall, surInstall: fn => ecoutesInstall.push(fn) }
   });
 })();

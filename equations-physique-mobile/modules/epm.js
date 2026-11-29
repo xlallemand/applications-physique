@@ -204,6 +204,19 @@
     s2.appendChild(el('p', 'pm-petit', 'Les phrases au-dessus de l’équation et de la réserve (« Déplace les éléments… », « Réserve : glisse un élément… »). Le changement s’applique tout de suite.'));
     z.appendChild(s2);
     z.appendChild(el('p', 'pm-petit', EPM.noteReglages || 'Un changement de classe ou de compétences s’applique à la prochaine séance.'));
+    // visite guidée (modules/tutoriel.js, chargé sur l'accueil) : ouverte sur place, ou depuis l'accueil (index.html#visite)
+    const s3 = el('div', 'pm-sect');
+    s3.appendChild(el('h4', '', 'Visite guidée'));
+    const rv = el('a', 'btn-small', 'Revoir la visite guidée');
+    rv.href = (/\/modules\/[^/]*$/.test(location.pathname) ? '../' : '') + 'index.html#visite';
+    rv.addEventListener('click', e => {
+      if (typeof EPM.ouvrirVisite !== 'function') return;          // autre page : on va sur l'accueil
+      e.preventDefault();
+      fermerReglages();
+      EPM.ouvrirVisite(true);
+    });
+    s3.appendChild(rv);
+    z.appendChild(s3);
   }
   function ouvrirReglages() {
     fermerSommaire();
