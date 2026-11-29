@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 4 : réactions acide-base — Transformations acide-base</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="tab.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="tab.js"></script>
+<script src="proton.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 4 · COURS</span>
+    <h2 class="er-titre">Réactions acide-base</h2>
+    <p class="er-contexte">Dans une <b>réaction acide-base</b>, le proton H<sup>+</sup> passe de l'acide d'un couple à la base d'un autre couple. Deux méthodes pour écrire l'équation, puis l'<b>autoprotolyse</b> de l'eau.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours par étapes (assets/cours.js) ; les gestes reprennent l'outil
+   du module 2 (TAB.partieGeste, partie « perso »).
+   1. Réaction acide-base, méthode 1 (H entouré et flèche)
+   2. Méthode 2 (les deux couples l'un sous l'autre)
+   3. Autoprotolyse de l'eau, autres exemples · À retenir
+   ============================================================ */
+const { exemple } = COURS;
+const { F, fx, couple, equation, melanger } = TAB;
+const o = (id, label) => ({ id, label });
+// équation écrite avec la méthode 1 (et la méthode 2 si m2) dans un exemple
+let nEx = 0;
+function ex(gauche, droite, iA, opts) {
+  const id = 'ex' + (++nEx);
+  setTimeout(() => { const z = document.getElementById(id); if (z && !z.firstChild) TAB.reaction(z, gauche, droite, iA, opts); }, 0);
+  return `<div id="${id}"></div>`;
+}
+
+/* ---------- 1. Réaction acide-base : méthode 1 ---------- */
+function etape1(c) {
+  const carte = c.carte('1. Une réaction acide-base : méthode 1');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Définition.</b> Au cours d'une réaction acide-base, <b>la base d'un couple capte le proton libéré par l'acide d'un autre couple</b>.</p></div>
+      <p><b>Méthode 1.</b> On entoure le H qui part de l'acide et on le fait passer, par une flèche, sur la base. L'acide devient sa base conjuguée (un H et une charge + en moins), la base devient son acide conjugué (un H et une charge + en plus).</p>
+    </div>
+    ${exemple(`<p>Acide éthanoïque et eau :</p>${ex(['ethanoique', 1], ['eau', 2], 0)}
+      <p>Ion ammonium et eau :</p>${ex(['ammonium', 4], ['eau', 2], 0)}`, 'Exemples du cours')}`);
+  c.aToi(carte, [
+    { titre: 'Avec le geste', enonce: '<p class="er-consigne">L\'acide éthanoïque réagit avec l\'ammoniac. Fais passer le proton H<sup>+</sup> de l\'acide sur l\'atome de la base qui le capte : glisse le H (l\'atome qui peut le recevoir est mis en évidence), ou touche le H puis cet atome.</p>',
+      parties: [TAB.partieGeste({ especes: [{ id: 'ethanoique', n: 1, role: 'acide' }, { id: 'ammonium', n: 3, role: 'base' }], but: 'transfert', acide: 0, base: 1, taille: 24,
+        solution: `<p class="crs-calc">${equation(['ethanoique', 1], ['ammonium', 3], 0)}</p>` })] },
+    { parties: [{ type: 'choix', q: 'Quelle est l\'équation de la réaction entre l\'ion ammonium NH<sub>4</sub><sup>+</sup> et l\'ion hydroxyde HO<sup>−</sup> ?', colonne: true,
+      options: [o('ok', equation(['ammonium', 4], ['eau', 1], 0)), o('a', `NH<sub>4</sub><sup>+</sup> + HO<sup>−</sup> → NH<sub>3</sub> + H<sub>3</sub>O<sup>+</sup>`), o('b', `NH<sub>4</sub><sup>+</sup> + HO<sup>−</sup> → NH<sub>5</sub><sup>2+</sup> + O<sup>2−</sup>`)], bonne: 'ok',
+      indices: { a: 'HO<sup>−</sup> capte <b>un</b> H<sup>+</sup> : il devient H<sub>2</sub>O, pas H<sub>3</sub>O<sup>+</sup>. Vérifie : les H et les charges doivent se conserver.', b: 'NH<sub>4</sub><sup>+</sup> est l\'acide : il libère H<sup>+</sup>, il ne le capte pas.' },
+      solution: `<p class="crs-calc">${equation(['ammonium', 4], ['eau', 1], 0)}</p>` }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Méthode 2 ---------- */
+function etape2(c) {
+  const carte = c.carte('2. Méthode 2 : les deux couples l\'un sous l\'autre');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <p><b>Méthode 2.</b> On écrit les deux couples l'un sous l'autre. On entoure l'<b>acide</b> de l'un et la <b>base</b> de l'autre : ce sont les réactifs. Leurs conjugués sont les produits.</p>
+    </div>
+    ${exemple(`<p>Acide éthanoïque et eau.</p>
+      <p>On choisit le couple de l'eau où l'eau est une base : H<sub>3</sub>O<sup>+</sup> / H<sub>2</sub>O,</p>
+      <p>et pas H<sub>2</sub>O / HO<sup>−</sup>, car l'acide CH<sub>3</sub>COOH doit réagir avec une <b>base</b>.</p>
+      ${ex(['ethanoique', 1], ['eau', 2], 0, { m1: false, m2: true })}
+      <p>Acide éthanoïque et ammoniac :</p>${ex(['ethanoique', 1], ['ammonium', 3], 0, { m1: false, m2: true })}`, 'Exemples du cours')}`);
+  c.aToi(carte, [
+    { parties: [{ type: 'choix', q: `On dispose des couples ${couple('methanoique', 1)} et ${couple('ammonium', 4)}. Quelle réaction se produit entre l'acide méthanoïque et l'ammoniac ?`, colonne: true,
+      options: [o('ok', equation(['methanoique', 1], ['ammonium', 3], 0)), o('a', `HCOO<sup>−</sup> + NH<sub>4</sub><sup>+</sup> → HCOOH + NH<sub>3</sub>`), o('b', `HCOOH + NH<sub>4</sub><sup>+</sup> → HCOO<sup>−</sup> + NH<sub>3</sub>`)], bonne: 'ok',
+      indices: { a: 'Les réactifs sont l\'acide méthanoïque HCOOH et l\'ammoniac NH<sub>3</sub> : entoure l\'acide d\'un couple et la base de l\'autre.', b: 'NH<sub>4</sub><sup>+</sup> est un acide : deux acides ne réagissent pas ensemble. Il faut l\'acide d\'un couple et la <b>base</b> de l\'autre.' },
+      solution: `<p class="crs-calc">${equation(['methanoique', 1], ['ammonium', 3], 0)}</p>` }] },
+    { titre: 'Exercice 6 : le comprimé effervescent', enonce: '<p class="er-consigne">L\'acide ascorbique AH (couple AH/A<sup>−</sup>) réagit avec l\'ion hydrogénocarbonate HCO<sub>3</sub><sup>−</sup> (couple H<sub>2</sub>CO<sub>3</sub>/HCO<sub>3</sub><sup>−</sup>).</p>',
+      parties: [{ type: 'choix', q: 'Équation de la réaction :', colonne: true,
+        options: [o('ok', equation(['ascorbique', 1], ['carbonique', 1], 0)), o('a', 'AH + HCO<sub>3</sub><sup>−</sup> → A<sup>−</sup> + CO<sub>3</sub><sup>2−</sup> + 2 H<sup>+</sup>'), o('b', 'A<sup>−</sup> + H<sub>2</sub>CO<sub>3</sub> → AH + HCO<sub>3</sub><sup>−</sup>')], bonne: 'ok',
+        indices: { a: 'Dans une réaction acide-base, H<sup>+</sup> n\'apparaît pas : il passe de l\'acide à la base. HCO<sub>3</sub><sup>−</sup> est ici la base, il capte H<sup>+</sup>.', b: 'Les réactifs sont AH et HCO<sub>3</sub><sup>−</sup>, présents dans le comprimé.' },
+        solution: `<p class="crs-calc">${equation(['ascorbique', 1], ['carbonique', 1], 0)}</p>` }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 3. Autoprotolyse de l'eau ---------- */
+function etape3(c) {
+  const carte = c.carte('3. L\'autoprotolyse de l\'eau');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Autoprotolyse ♡.</b> L'eau, amphotère, réagit avec elle-même : une molécule d'eau (acide) cède un proton à une autre molécule d'eau (base).</p>
+        <p class="crs-formule">H<sub>2</sub>O + H<sub>2</sub>O → HO<sup>−</sup> + H<sub>3</sub>O<sup>+</sup> &nbsp; soit &nbsp; 2 H<sub>2</sub>O → H<sub>3</sub>O<sup>+</sup> + HO<sup>−</sup></p></div>
+    </div>
+    ${exemple(`<p>L'eau joue le rôle d'acide face à une base.</p>
+      <p>Ion éthanoate et eau :</p>${ex(['ethanoique', 0], ['eau', 2], 1)}
+      <p>Ammoniac et eau :</p>${ex(['ammonium', 3], ['eau', 2], 1)}`, 'Exemples du cours')}`);
+  c.aToi(carte, [
+    { titre: 'Avec le geste', enonce: '<p class="er-consigne">Autoprotolyse : fais passer un proton d\'une molécule d\'eau à l\'autre.</p>',
+      parties: [TAB.partieGeste({ especes: [{ id: 'eau', n: 2, role: 'acide' }, { id: 'eau', n: 2, role: 'base' }], but: 'transfert', acide: 0, base: 1, taille: 26,
+        diagBase: 'Les deux molécules sont identiques : prends le H de la première (à gauche) et dépose-le sur l\'atome O de la seconde.',
+        solution: '<p class="crs-calc">H<sub>2</sub>O + H<sub>2</sub>O → HO<sup>−</sup> + H<sub>3</sub>O<sup>+</sup></p>' })] },
+    { parties: [{ type: 'choix', q: 'Dans la réaction NH<sub>3</sub> + H<sub>2</sub>O → NH<sub>4</sub><sup>+</sup> + HO<sup>−</sup>, l\'eau joue le rôle :', melanger: false,
+      options: [o('a', 'd\'un acide'), o('b', 'd\'une base')], bonne: 'a', indices: { b: 'L\'eau devient HO<sup>−</sup> : elle a perdu un H<sup>+</sup>, elle l\'a donné à NH<sub>3</sub>.' },
+      solution: '<p>H<sub>2</sub>O libère H<sup>+</sup> (couple H<sub>2</sub>O/HO<sup>−</sup>) : c\'est l\'acide.</p>' }] },
+  ]);
+  return carte;
+}
+
+/* ---------- À retenir ---------- */
+function aRetenir(c) {
+  const carte = c.carte('À retenir');
+  c.ajouter(carte, `<div class="cle"><p><b class="cle-titre">Réaction acide-base.</b> La base d'un couple capte le proton libéré par l'acide d'un autre couple : acide<sub>1</sub> + base<sub>2</sub> → base<sub>1</sub> + acide<sub>2</sub>.</p></div>
+    <div class="cle"><p><b class="cle-titre">Méthode 1.</b> Entourer le H qui part de l'acide et le faire passer, par une flèche, sur la base. <b>Méthode 2.</b> Écrire les deux couples l'un sous l'autre, entourer l'acide de l'un et la base de l'autre.</p></div>
+    <div class="cle"><p><b class="cle-titre">Autoprotolyse ♡.</b> 2 H<sub>2</sub>O → H<sub>3</sub>O<sup>+</sup> + HO<sup>−</sup>.</p></div>
+    <div class="er-actions">
+      <a class="btn-primary" style="text-decoration:none" href="module_4_questions.html">Questions sur les réactions acide-base →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="module_5a_cours.html">Module 5 : la fonction logarithme</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_4.html">Fiche récapitulative</a>
+    </div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+TAB.menu('module_4_cours');
+</script>
+</body>
+</html>

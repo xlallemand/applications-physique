@@ -69,8 +69,12 @@
       s += '<path d="M' + a + ' 42 Q' + m + ' 20 ' + b + ' 42" class="cn-sv-arc"/>';
       s += '<text x="' + m + '" y="17" class="cn-sv-n">' + (j + 1) + '</text>';
       if (j === Math.abs(n) - 1) {
-        // pointe dans le prolongement de l'arc : direction de la tangente en bout de courbe (point de contrôle → extrémité)
-        const dx = b - m, dy = 42 - 20, l = Math.hypot(dx, dy), ux = dx / l, uy = dy / l, L0 = 8, l0 = 4;
+        // pointe dans le prolongement de l'arc : direction prise entre l'extrémité et le point de l'arc
+        // situé à une longueur de pointe en arrière (la fin visible du trait, pas la seule tangente au bout)
+        const L0 = 8, l0 = 4, Q = t => [(1 - t) * (1 - t) * a + 2 * t * (1 - t) * m + t * t * b, (1 - t) * (1 - t) * 42 + 2 * t * (1 - t) * 20 + t * t * 42];
+        let t = 1, q = Q(1);
+        while (t > 0 && Math.hypot(b - q[0], 42 - q[1]) < L0) { t -= 0.005; q = Q(t); }
+        const dx = b - q[0], dy = 42 - q[1], l = Math.hypot(dx, dy), ux = dx / l, uy = dy / l;
         const bx = b - L0 * ux, by = 42 - L0 * uy;
         s += '<path d="M' + b + ' 42 L' + (bx - l0 * uy).toFixed(2) + ' ' + (by + l0 * ux).toFixed(2) + ' L' + (bx + l0 * uy).toFixed(2) + ' ' + (by - l0 * ux).toFixed(2) + ' Z" class="cn-sv-pt"/>';
       }

@@ -6,9 +6,9 @@
 
    Utilisation :
      SOM.init({
-       nom: 'pH',                    nom de l'application
-       id: 'ph',                     clé de progression : localStorage « ph-progression »
-       cleEx: 'ph-exercices',        (facultatif) résultats des exercices { id: { pts, max } }
+       nom: 'Transformations acide-base',              nom de l'application
+       id: 'transformations-acide-base',               clé de progression : localStorage « transformations-acide-base-progression »
+       cleEx: 'transformations-acide-base-exercices',  (facultatif) résultats des exercices { id: { pts, max } }
        spa: false,                   true : application en une seule page, les pages sont des ancres (#cle)
        coches: true,                 (facultatif) false : le sommaire n'affiche pas l'avancement (coches, compteurs, notes des pages)
        liensDirects: false,          (facultatif) true : un module d'une seule page (ni fiche ni exercices) est un lien direct

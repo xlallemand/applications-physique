@@ -10,7 +10,7 @@
    mêmes aides et messages, « ↶ Annuler », « ↺ Recommencer », « ✓ Vérifier
    l'étape » (l'équation obtenue est testée avec des valeurs tirées au hasard) ;
    la question est finie quand la grandeur cherchée est seule, à gauche, sans 1
-   inutile. Il remplace l'ancien éditeur ph/modules/eq.js (PH.Editeur, PH.demo).
+   inutile. Il remplace l'ancien éditeur eq.js de l'application « pH », supprimée (PH.Editeur, PH.demo).
    Différence : l'outil se monte en PLUSIEURS EXEMPLAIRES dans une page (état
    propre à chaque éditeur, aucun id, aucun code dans le HTML) : « Afficher tout
    le cours » peut déplier tous les « À toi » d'un cours.
@@ -2506,7 +2506,8 @@
      Chaque ligne est alignée sur le signe = ; l'opération faite sur les deux
      membres est écrite à gauche et à droite avec une flèche courbe.
      ============================================================ */
-  const FLECHE = '<svg viewBox="0 0 60 46" class="eqd-svg" aria-hidden="true"><path d="M46,4 Q12,10 16,38" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><path d="M16,38 L7,26 M16,38 L25,29" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const FLECHE = '<svg viewBox="0 0 60 46" class="eqd-svg" aria-hidden="true"><path d="M46,4 Q12,10 16,38" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><path d="M8,27 L16,38 L24,27" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  // (pointe symétrique autour de la direction de la fin du trait, prise sur la longueur de la pointe : alignée avec le trait)
   const FLECHE_D = FLECHE.replace('class="eqd-svg"', 'class="eqd-svg eqd-svg-d"');
   // membres d'une étape : nœuds donnés, ou écriture compacte
   function membres(e, g) {

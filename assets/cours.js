@@ -1,7 +1,7 @@
 /* ============================================================
    Moteur de cours commun : cours par étapes « notion → exemple → À toi »
    (même présentation et même fonctionnement que les cours des
-   applications « Cinématique » et « pH », voir docs/charte-applications.md §4 et §6)
+   applications « Cinématique » et de l'ancienne application « pH », voir docs/charte-applications.md §4 et §6)
 
    À charger après assets/sommaire.js (le cours terminé est noté avec SOM.marquer),
    avec assets/cours.css et equilibrer-reactions/modules/er.css.

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : manipulation, l'échange du proton H⁺ — Transformations acide-base</title>
+<meta name="description" content="Détacher le proton H⁺ d'un acide, le déposer sur l'atome d'une base qui le capte : le H et la charge + partent ensemble. Demi-équations, réactions, espèces amphotères.">
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="tab.css">
+<link rel="stylesheet" href="../../assets/plein-ecran.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/plein-ecran.js"></script>
+<script src="tab.js"></script>
+<script src="proton.js"></script>
+<script src="manip.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<!-- Écran unique : la figure à gauche, le panneau à onglets à droite -->
+<div class="er-page tab-sim-page" id="zone"></div>
+
+<script>
+TAB.menu('module_2_manip');
+TAB.manip(document.getElementById('zone'));
+PLEIN.bouton();
+</script>
+</body>
+</html>

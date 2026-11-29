@@ -289,8 +289,12 @@
       const cx = (xa + xb) / 2, cy = y + 2 * k;
       const g = svgEl('g', { class: 'cp-arc' }, gArcs);
       const p = svgEl('path', { d: `M${r1(xa)} ${r1(y)} Q${r1(cx)} ${r1(cy)} ${r1(xb)} ${r1(y)}`, class: 'cp-arc-t' }, g);
-      // pointe de la flèche, dans la direction de la tangente à l'arrivée
-      const tx = xb - cx, ty = y - cy, tn = Math.hypot(tx, ty) || 1, ux = tx / tn, uy = ty / tn, L = 9, W = 5.5;
+      // pointe de la flèche, alignée sur la fin du trait : direction prise entre l'arrivée et le point
+      // de l'arc situé à une longueur de pointe en arrière (et non la seule tangente au bout)
+      const L = 9, W = 5.5, Q = t => [(1 - t) * (1 - t) * xa + 2 * t * (1 - t) * cx + t * t * xb, (1 - t) * (1 - t) * y + 2 * t * (1 - t) * cy + t * t * y];
+      let tq = 1, q = Q(1);
+      while (tq > 0 && Math.hypot(xb - q[0], y - q[1]) < L) { tq -= 0.005; q = Q(tq); }
+      const tx = xb - q[0], ty = y - q[1], tn = Math.hypot(tx, ty) || 1, ux = tx / tn, uy = ty / tn;
       svgEl('path', { d: `M${r1(xb)} ${r1(y)} L${r1(xb - ux * L - uy * W)} ${r1(y - uy * L + ux * W)} L${r1(xb - ux * L + uy * W)} ${r1(y - uy * L - ux * W)} Z`, class: 'cp-arc-p' }, g);
       // numéro du saut au sommet de la flèche
       const mx = (xa + xb) / 2, my = y + k;

@@ -289,6 +289,6 @@ button.ab-gam-e:focus-visible { outline: 2px solid var(--accent); outline-offset
 /* encart « Revois… » vers une autre application */
 .ph-lien-app .btn-small { white-space: nowrap; }
 
-/* consigne de l'éditeur d'équation (EQ), reprise de ph/modules/ph.css */
+/* consigne de l'éditeur d'équation (EQ), reprise de l'ancienne application « pH » (feuille ph.css) */
 .eq-consigne { font-size: .92rem; color: var(--ink-2); line-height: 1.5; margin-bottom: 10px !important; }
 .eq-consigne b { color: var(--ink); }

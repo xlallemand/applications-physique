@@ -424,7 +424,9 @@
           <path class="mt-pale" transform="rotate(120)" d="M0 -3 C 6 -12, 5 -28, 0 -31 C -5 -28, -6 -12, 0 -3 Z"/>
           <path class="mt-pale" transform="rotate(240)" d="M0 -3 C 6 -12, 5 -28, 0 -31 C -5 -28, -6 -12, 0 -3 Z"/>
           <circle class="mt-moyeu" r="5"/></g></g>
-        ${o.tourne ? `<path class="mt-sens" d="${o.tourne > 0 ? 'M 86 18 A 34 34 0 0 1 92 40' : 'M 26 18 A 34 34 0 0 0 20 40'}" marker-end="url(#mt-fl-sens)"/>` : ''}`);
+        ${o.tourne ? `<path class="mt-sens" d="${o.tourne > 0 ? 'M 86 18 A 34 34 0 0 1 92 40' : 'M 26 18 A 34 34 0 0 0 20 40'}"/>` +
+          // pointe alignée sur la fin du trait (corde des 11 derniers pixels de l'arc, et non la tangente au bout)
+          `<path class="mt-sens-pointe" d="${o.tourne > 0 ? 'M92.5 45.5 L86 35 L97 34 Z' : 'M19.5 45.5 L15 34 L26 35 Z'}"/>` : ''}`);
     },
     // oscilloscope à deux voies (sans bornes : ses entrées sont les deux fiches, objets « fiche » posés dessus) ;
     // o.u : tensions des voies CH1 et CH2 (V), o.sens : sensibilités (V/div) ; boutons sans réglage
@@ -579,8 +581,7 @@
       const W = scene.W, H = scene.H;
       svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
       svg.setAttribute('class', 'mt-svg mt-rendu-' + opt.rendu);
-      let s = '<defs><marker id="mt-fl-sens" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="mt-sens-pointe"/></marker></defs>';
-      s += `<rect class="mt-plateau" x="0" y="0" width="${W}" height="${H}" rx="14"/>`;
+      let s = `<rect class="mt-plateau" x="0" y="0" width="${W}" height="${H}" rx="14"/>`;
       scene.materiel.forEach(m => {
         const d = descMat(m);
         s += `<g class="mt-mat mt-${m.type}" transform="translate(${m.x} ${m.y})">${d.svg}`;

@@ -14,9 +14,12 @@ Elle décrit le style, la présentation des pages, la navigation (sommaire de to
 
 - Réponses et textes de l'interface en français, tutoiement, ton direct.
 - Espace insécable (U+00A0) avant les ponctuations doubles ( : ; ? ! ) et à l'intérieur des guillemets « », y compris dans les textes produits par JavaScript ; avant de livrer, `python3 docs/outils/typo.py --corriger DOSSIER` puis contrôle des pages rendues avec `docs/outils/verif-typo.js` (charte §7 et §10).
+- Espace insécable (U+00A0) aussi de part et d'autre des signes `=` et `/` dans les textes affichés (y compris produits par JavaScript) : jamais de retour à la ligne autour d'eux (charte §7).
+- Exemples, démonstrations et corrections : retours à la ligne pour que ce soit lisible d'un coup d'œil, un calcul ou une étape par ligne, jamais une suite d'égalités ou de justifications sur une seule ligne (charte §7, « Démonstrations »).
 - Police sans empattement, couleurs uniquement via les variables de `assets/theme.css`.
 - Code commenté en français.
 - Fonctionnement à la souris et sur tout écran tactile.
+- Flèches dessinées (SVG, canvas) : la pointe est toujours alignée avec le trait, symétrique de part et d'autre de la direction de la fin visible du trait (pour une courbe : de l'extrémité vers le point de la courbe situé à une longueur de pointe en arrière, pas la seule tangente au bout), jamais tracée à un angle fixe ; un trait ondulé s'amortit sur sa fin pour arriver dans l'axe de la pointe (charte §7).
 - Icône calculatrice (`calc-icone`, charte §7) à côté de tout champ dont la valeur se calcule à la calculatrice.
 - Après une validation, jamais besoin de remonter dans la page pour répondre à la question suivante (défilement automatique, charte §8).
 - Portail : après l'ajout d'une application ou tout changement d'un `PLAN`, relancer `python3 docs/outils/index-recherche.py` (index de recherche `assets/recherche-index.js`, jamais modifié à la main) ; une nouvelle application reçoit aussi ses mots-clés `mots` dans `APPS` (charte §2 et §4).

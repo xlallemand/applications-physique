@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 4 : questions, réactions acide-base — Transformations acide-base</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="tab.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="tab.js"></script>
+<script src="proton.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div id="app"></div>
+</div>
+
+<script>
+/* ============================================================
+   10 questions tirées au hasard : écrire une réaction (couples donnés),
+   produits au clavier, couples d'une réaction (exercice 3), comprimé
+   effervescent (exercice 6), rôle d'une espèce amphotère, geste du
+   proton (outil du module 2).
+   ============================================================ */
+const { F, fx, couple, equation, hasard, melanger, nomEsp } = TAB;
+const NB = ' ';
+const o = (id, label) => ({ id, label });
+const PAIRES = [[['ethanoique', 1], ['ammonium', 3]], [['ethanoique', 1], ['eau', 1]], [['methanoique', 1], ['eau', 1]], [['eau', 3], ['sulfure', 1]],
+  [['ascorbique', 1], ['carbonique', 1]], [['ammonium', 4], ['phosphorique', 0]], [['benzoique', 1], ['ammonium', 3]], [['eau', 3], ['eau', 1]],
+  [['eau', 3], ['ethanoique', 0]], [['oxalique', 2], ['ammonium', 3]], [['methylamine', 3], ['eau', 1]], [['chlorhydrique', 1], ['eau', 2]],
+  [['nitrique', 1], ['eau', 2]], [['aspirine', 1], ['eau', 2]], [['eau', 2], ['ammonium', 3]], [['eau', 2], ['ethanoique', 0]], [['lactique', 1], ['carbonique', 1]]];
+const nom = x => nomEsp(x[0], x[1]);
+
+// écrire l'équation à partir des deux couples (méthode 2)
+function ecrire() {
+  const [a, b] = hasard(PAIRES), iA = Math.random() < .5 ? 0 : 1;
+  const g = iA === 0 ? a : b, d = iA === 0 ? b : a;
+  const pa = [a[0], a[1] - 1], pb = [b[0], b[1] + 1];
+  const juste = equation(g, d, iA);
+  const inverse = iA === 0 ? `${fx(pa)} + ${fx(pb)} → ${fx(a)} + ${fx(b)}` : `${fx(pb)} + ${fx(pa)} → ${fx(b)} + ${fx(a)}`;
+  const deuxAcides = `${fx(a)} + ${fx(pb)} → ${fx(pa)} + ${fx(b)}`;
+  const sansCharge = `${fx(a)} + ${fx(b)} → ${fx(pa).replace(/<sup>[^<]*<\/sup>$/, '')} + ${fx(pb).replace(/<sup>[^<]*<\/sup>$/, '')}`;
+  const opts = [o('ok', juste), o('inv', inverse), o('aa', deuxAcides)];
+  if (sansCharge !== `${fx(a)} + ${fx(b)} → ${fx(pa)} + ${fx(pb)}`) opts.push(o('ch', sansCharge));
+  return { theme: 'Écrire une réaction (méthode 2)', enonce: `<p>Couples : ${couple(a[0], a[1])} et ${couple(b[0], b[1] + 1)}.</p>`,
+    parties: [{ type: 'choix', q: `Équation de la réaction entre ${fx(g)} (${nom(g)}) et ${fx(d)} (${nom(d)}) :`, colonne: true, options: melanger(opts), melanger: false, bonne: 'ok',
+      indices: { inv: `Les réactifs sont ${fx(g)} et ${fx(d)} : ils s'écrivent à gauche de la flèche.`, aa: `${fx(pb)} est un acide : la réaction met en jeu l'acide d'un couple et la <b>base</b> de l'autre.`, ch: 'Les charges ne sont pas écrites : un acide qui perd H<sup>+</sup> perd aussi une charge +, une base qui le capte en gagne une.' },
+      solution: `<p>${fx(a)} libère H<sup>+</sup>, ${fx(b)} le capte :</p><p class="tab-f-ligne">${juste}</p>` }] };
+}
+// produits au clavier
+function produits() {
+  const [a, b] = hasard(PAIRES), iA = Math.random() < .5 ? 0 : 1;
+  const g = iA === 0 ? a : b, d = iA === 0 ? b : a;
+  return { theme: 'Les produits d\'une réaction', enonce: `<p class="tab-f-ligne">${fx(g)} + ${fx(d)} → … + …</p>`,
+    parties: [
+      TAB.partieFormule({ id: a[0], n: a[1], vers: 'base', q: `L'acide ${fx(a)} libère H<sup>+</sup>. Écris le produit qu'il forme.` }),
+      TAB.partieFormule({ id: b[0], n: b[1], vers: 'acide', q: `La base ${fx(b)} capte H<sup>+</sup>. Écris le produit qu'elle forme.` })],
+    bilan: equation(g, d, iA) };
+}
+// couples d'une réaction (exercices 3 et 5)
+function couplesDe() {
+  const [a, b] = hasard(PAIRES), iA = Math.random() < .5 ? 0 : 1;
+  const g = iA === 0 ? a : b, d = iA === 0 ? b : a;
+  const cA = couple(a[0], a[1]), cB = couple(b[0], b[1] + 1);
+  const inv = x => x.split(NB + '/' + NB).reverse().join(NB + '/' + NB);
+  return { theme: 'Couples d\'une réaction (exercices 3 et 5)', enonce: `<p class="tab-f-ligne">${equation(g, d, iA)}</p>`,
+    parties: [{ type: 'choix', q: 'Quels sont les couples acide/base mis en jeu ?', colonne: true, melanger: false,
+      options: melanger([o('ok', `${cA} et ${cB}`), o('ord', `${inv(cA)} et ${inv(cB)}`), o('mel', `${fx(a)}${NB}/${NB}${fx(b)} et ${fx([b[0], b[1] + 1])}${NB}/${NB}${fx([a[0], a[1] - 1])}`)]), bonne: 'ok',
+      indices: { ord: 'On écrit l\'acide en premier dans un couple.', mel: 'Un couple réunit une espèce et celle qu\'elle devient : ils ne diffèrent que d\'un H<sup>+</sup>.' },
+      solution: `<p>${cA} et ${cB}</p>` }] };
+}
+// rôle de l'eau ou d'une espèce amphotère
+function role() {
+  const L = [[['eau', 2], ['ethanoique', 1], 'base'], [['eau', 2], ['ammonium', 4], 'base'], [['eau', 2], ['ammonium', 3], 'acide'], [['eau', 2], ['ethanoique', 0], 'acide'],
+    [['carbonique', 1], ['eau', 3], 'base'], [['carbonique', 1], ['eau', 1], 'acide'], [['sulfure', 1], ['eau', 1], 'acide'], [['eau', 2], ['chlorhydrique', 1], 'base']];
+  const [x, p, r] = hasard(L);
+  const eq = r === 'acide' ? equation(x, p, 0) : equation(p, x, 0);
+  return { theme: 'Espèce amphotère', enonce: `<p class="tab-f-ligne">${eq}</p>`, parties: [{ type: 'choix', q: `Dans cette réaction, ${fx(x)} joue le rôle :`, melanger: false,
+    options: [o('acide', 'd\'un acide'), o('base', 'd\'une base')], bonne: r,
+    indice: `Regarde ce que devient ${fx(x)} : un H<sup>+</sup> de moins, c'est un acide ; un H<sup>+</sup> de plus, c'est une base.`,
+    solution: `<p>${fx(x)} ${r === 'acide' ? `libère H<sup>+</sup> (couple ${couple(x[0], x[1])})` : `capte H<sup>+</sup> (couple ${couple(x[0], x[1] + 1)})`}.</p>` }] };
+}
+// geste : faire passer le proton
+function geste() {
+  const [a, b] = hasard(PAIRES.filter(p => !(p[0][0] === 'eau' && p[1][0] === 'eau'))), iA = Math.random() < .5 ? 0 : 1;
+  const L = iA === 0 ? [a, b] : [b, a];
+  return { theme: 'Faire passer le proton', consigne: `${fx(L[0])} réagit avec ${fx(L[1])}. Fais passer le proton H<sup>+</sup> de l'acide sur l'atome de la base qui le capte.`,
+    parties: [TAB.partieGeste({ especes: L.map(x => ({ id: x[0], n: x[1] })), but: 'transfert', acide: iA, base: 1 - iA, taille: 24, aide: false,
+      solution: `<p class="tab-f-ligne">${equation(L[0], L[1], iA)}</p>` })] };
+}
+function autoprotolyse() {
+  return { theme: 'Autoprotolyse de l\'eau', parties: [{ type: 'choix', q: 'Quelle est l\'équation de l\'autoprotolyse de l\'eau ?', colonne: true,
+    options: melanger([o('ok', '2 H<sub>2</sub>O → H<sub>3</sub>O<sup>+</sup> + HO<sup>−</sup>'), o('a', 'H<sub>2</sub>O → H<sub>2</sub> + O'), o('b', '2 H<sub>2</sub>O → 2 H<sub>3</sub>O<sup>+</sup>'), o('c', 'H<sub>3</sub>O<sup>+</sup> + HO<sup>−</sup> → H<sub>2</sub>O')]), melanger: false, bonne: 'ok',
+    indices: { a: 'L\'autoprotolyse est une réaction acide-base : un proton passe d\'une molécule d\'eau à une autre.', b: 'Les charges ne se conservent pas : une molécule perd H<sup>+</sup> (HO<sup>−</sup>), l\'autre le gagne (H<sub>3</sub>O<sup>+</sup>).', c: 'C\'est la réaction inverse, et elle donne 2 H<sub>2</sub>O.' },
+    solution: '<p>H<sub>2</sub>O + H<sub>2</sub>O → HO<sup>−</sup> + H<sub>3</sub>O<sup>+</sup>, soit 2 H<sub>2</sub>O → H<sub>3</sub>O<sup>+</sup> + HO<sup>−</sup>.</p>' }] };
+}
+function tirage() {
+  return [ecrire(), ecrire(), produits(), couplesDe(), couplesDe(), role(), geste(), geste(), melanger([ecrire, autoprotolyse])[0](), produits()];
+}
+TAB.serie({
+  app: document.getElementById('app'),
+  badge: 'MODULE 4 · QUESTIONS', titre: 'Réactions acide-base',
+  intro: '<p class="er-contexte">10 questions : écrire une réaction à partir de deux couples, trouver les produits (au clavier de formules), reconnaître les couples, le rôle d\'une espèce amphotère, faire passer le proton d\'un acide à une base.</p>',
+  questions: tirage,
+  revoir: { href: 'module_4_cours.html', label: 'Revoir le cours' },
+  suite: { href: 'module_5a_cours.html', label: 'Module 5 : la fonction logarithme →' },
+});
+TAB.menu('module_4_questions');
+</script>
+</body>
+</html>

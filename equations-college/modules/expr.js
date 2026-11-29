@@ -508,7 +508,7 @@
   }
 
   // flèche courbe « même opération » (même dessin que dans « Équations en physique », module 3)
-  const FLECHE = '<svg viewBox="0 0 60 46" aria-hidden="true"><path d="M46,4 Q12,10 16,38" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><path d="M16,38 L7,26 M16,38 L25,29" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const FLECHE = '<svg viewBox="0 0 60 46" aria-hidden="true"><path d="M46,4 Q12,10 16,38" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><path d="M8,27 L16,38 L24,27" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   // un membre avec des marques : { debut, fin, cls } (éléments debut…fin−1 regroupés et encadrés ou colorés),
   // { debut, den: true, cls } (dénominateur de la fraction n° debut) ; arcDe / arcVers : extrémités d'une flèche de raccourci
   function htmlMarque(l, marques) {
@@ -573,20 +573,27 @@
         if (!b) return;
         const r = c.getBoundingClientRect(), ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
         const x1 = ra.left + ra.width / 2 - r.left, y1 = ra.bottom - r.top + 2;
-        let x2 = rb.left + rb.width / 2 - r.left, y2, d, cx, cy;
+        let x2 = rb.left + rb.width / 2 - r.left, y2, d, cx, cy, pts;
         if (b.classList.contains('eq-d') || b.closest('.eq-d')) {
           // vers un dénominateur : la flèche contourne la ligne d'arrivée par la gauche et par-dessous
           y2 = rb.bottom - r.top + 2;
           const bas = y2 + 22;
           cx = x2 - 20; cy = bas + 18;
           d = 'M' + x1 + ',' + y1 + ' C' + (x1 - 75) + ',' + (y1 + 45) + ' ' + cx + ',' + cy + ' ' + x2 + ',' + y2;
+          pts = [[x1, y1], [x1 - 75, y1 + 45], [cx, cy], [x2, y2]];
         } else {
           y2 = rb.top - r.top - 2;
           cx = (x1 + x2) / 2; cy = Math.max(y1, y2) + 4;
           d = 'M' + x1 + ',' + y1 + ' Q' + cx + ',' + cy + ' ' + x2 + ',' + y2;
+          pts = [[x1, y1], [cx, cy], [x2, y2]];
         }
-        // pointe orientée selon la tangente en fin de courbe
-        const ang = Math.atan2(y2 - cy, x2 - cx), P = 8;
+        // pointe alignée sur la fin visible de la courbe : direction prise entre la pointe et le point
+        // de la courbe situé à une longueur de pointe en arrière (et non la seule tangente au bout)
+        const P = 8;
+        const B = t => { let q = pts; while (q.length > 1) q = q.slice(1).map((v, k) => [q[k][0] + (v[0] - q[k][0]) * t, q[k][1] + (v[1] - q[k][1]) * t]); return q[0]; };
+        let q = B(1);
+        for (let t = 1; t > 0; t -= 0.005) { q = B(t); if (Math.hypot(x2 - q[0], y2 - q[1]) >= P) break; }
+        const ang = Math.atan2(y2 - q[1], x2 - q[0]);
         const p1 = [x2 - P * Math.cos(ang - 0.5), y2 - P * Math.sin(ang - 0.5)], p2 = [x2 - P * Math.cos(ang + 0.5), y2 - P * Math.sin(ang + 0.5)];
         const sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
         sv.setAttribute('class', 'eq-mo-arc');

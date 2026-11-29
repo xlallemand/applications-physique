@@ -688,7 +688,10 @@
       function arcFleche(cx, cy, r, a1, a2, a) {
         ctx.globalAlpha = a; ctx.lineWidth = 2.5;
         ctx.beginPath(); ctx.arc(cx, cy, r, a1, a2, a2 < a1); ctx.stroke();
-        const s = a2 > a1 ? 1 : -1, x = cx + r * Math.cos(a2), y = cy + r * Math.sin(a2), tx = -Math.sin(a2) * s, ty = Math.cos(a2) * s, t = 11;
+        // pointe alignée sur la fin du trait : direction de la corde entre le point de l'arc situé à une
+        // longueur de pointe en arrière et l'extrémité (et non la seule tangente au bout)
+        const s = a2 > a1 ? 1 : -1, x = cx + r * Math.cos(a2), y = cy + r * Math.sin(a2), t = 11, ap = a2 - s * t / r;
+        const xp = cx + r * Math.cos(ap), yp = cy + r * Math.sin(ap), n = Math.hypot(x - xp, y - yp) || 1, tx = (x - xp) / n, ty = (y - yp) / n;
         ctx.beginPath(); ctx.moveTo(x + tx * 4, y + ty * 4);
         ctx.lineTo(x - tx * t - ty * t * .45, y - ty * t + tx * t * .45);
         ctx.lineTo(x - tx * t + ty * t * .45, y - ty * t - tx * t * .45); ctx.closePath(); ctx.fill();

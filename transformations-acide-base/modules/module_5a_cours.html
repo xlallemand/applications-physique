@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 5 : définition et courbe du logarithme — Transformations acide-base</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="tab.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="tab.js"></script>
+<script src="../../assets/cours.js"></script>
+<style>
+  /* accolade « n fois » sous un calcul */
+  .ph-accolade { display: inline-flex; flex-direction: column; align-items: center; vertical-align: top; }
+  .ph-accolade > span:first-child { border-bottom: 2px solid var(--accent); border-radius: 0 0 10px 10px; padding: 0 6px 4px; }
+  .ph-accolade > small { font-size: .78rem; font-weight: 700; color: var(--accent-ink); line-height: 1.6; }
+</style>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 5 · COURS 1 / 2</span>
+    <h2 class="er-titre">La fonction logarithme décimal</h2>
+    <p class="er-contexte">Le pH se calcule avec la fonction <b>log</b>. Avant de l'utiliser en chimie, voici ce qu'il faut savoir sur cette fonction : sa définition et sa courbe. Après chaque notion, un exemple, puis à toi de jouer.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours par étapes (assets/cours.js) : notion → exemple → « À toi ».
+   Contenu repris de l'application « pH » (module 1), découpé en deux sous-modules.
+   ============================================================ */
+const { fmt, p10 } = TAB;
+const M = TAB.MOINS;
+// petites fabriques de parties « À toi »
+const nombre = (label, valeur, opts) => ({ parties: [Object.assign({ type: 'nombre', label, valeur, tol: 1e-9, entier: Number.isInteger(valeur) }, opts)] });
+const choix = (q, options, bonne, opts) => ({ parties: [Object.assign({ type: 'choix', q, options, bonne }, opts)] });
+
+new COURS.Cours(document.getElementById('etapes'), [
+
+  // ---------- 1. Définition ----------
+  (cours) => {
+    const c = cours.carte('1. Le logarithme décimal, réciproque de 10<sup>x</sup>');
+    cours.ajouter(c, `<div class="cours-bloc">
+        <p>Tu connais les puissances de 10 : 10<sup>2</sup> = 100, 10<sup>3</sup> = 1 000, 10<sup>${M}2</sup> = 0,01… La fonction <b>logarithme décimal</b>, notée <b>log</b>, fait le chemin inverse : à partir du nombre, elle redonne l'<b>exposant</b>.</p>
+        <div class="ph-machine" aria-hidden="true">
+          <span class="val">3</span><span class="fct"><span>10<sup>x</sup></span><span>→</span></span>
+          <span class="val">1 000</span><span class="fct"><span>log</span><span>→</span></span>
+          <span class="val">3</span>
+        </div>
+        <div class="cle">
+          <p><b class="cle-titre">Définition.</b> log est la fonction réciproque de la fonction 10<sup>x</sup> :</p>
+          <p class="ph-formule">y = log(x) &nbsp;⇔&nbsp; x = 10<sup>y</sup></p>
+          <p>Donc, pour tout nombre a :</p>
+          <p class="ph-formule">log(10<sup>a</sup>) = a &nbsp; et &nbsp; 10<sup>log a</sup> = a</p>
+        </div>
+      </div>
+      <div class="cours-exemple">
+        <p class="cours-exemple-t">Exemples</p>
+        ${TAB.demo(['log(1 000) = log(10<sup>3</sup>)', '= <span class="c">3</span>',
+          `log(0,01) = log(10<sup>${M}2</sup>)`, `= <span class="c">${M}2</span>`,
+          'log(10<sup>4,7</sup>) = <span class="c">4,7</span>',
+          '10<sup>log 7</sup> = <span class="c">7</span>'])}
+        <p class="er-petit">À la calculatrice : touche <b>log</b>.</p>
+        <p class="er-petit">La fonction 10<sup>x</sup> est souvent sur la même touche (« 2nde » ou « shift », puis « log »).</p>
+      </div>`);
+    cours.aToi(c, [
+      nombre('log(100) =', 2, { indice: '100 = 10<sup>2</sup>, et log(10<sup>a</sup>) = a.', solution: 'log(100) = log(10<sup>2</sup>) = 2' }),
+      nombre('log(0,001) =', -3, { indice: `0,001 = 10<sup>${M}3</sup>. Utilise le bouton ± pour un nombre négatif.`, solution: `log(0,001) = log(10<sup>${M}3</sup>) = ${M}3` }),
+      nombre(`log(10<sup>${M}5,2</sup>) =`, -5.2, { tol: 1e-6, indice: 'log(10<sup>a</sup>) = a, même si a n\'est pas un nombre entier.', solution: `log(10<sup>${M}5,2</sup>) = ${M}5,2` }),
+      nombre('10<sup>log 2,5</sup> =', 2.5, { tol: 1e-6, indice: '10<sup>log a</sup> = a : les deux fonctions s\'annulent.', solution: '10<sup>log 2,5</sup> = 2,5' }),
+      nombre('h =', 6, { q: 'Résoudre l\'équation 10<sup>h</sup> = 1 000 000.', indice: 'y = log(x) ⇔ x = 10<sup>y</sup> : ici h = log(1 000 000), et 1 000 000 = 10<sup>6</sup>.', solution: '10<sup>h</sup> = 1 000 000 ⇔ h = log(1 000 000) = log(10<sup>6</sup>) = 6' }),
+    ]);
+    return c;
+  },
+
+  // ---------- 2. Courbe, valeur en 1, limites ----------
+  (cours) => {
+    const c = cours.carte('2. La courbe de la fonction log');
+    // repère plus « haut » sur smartphone pour garder des graduations lisibles
+    const g = TAB.courbeLog(innerWidth < 560 ? { reperes: true, w: 380, h: 300 } : { reperes: true });
+    cours.ajouter(c, `<div class="cours-bloc">
+        <p>10<sup>y</sup> est toujours positif : la fonction log n'est donc définie que pour <b>x &gt; 0</b>. Déplace le curseur pour parcourir la courbe.</p>
+        <div data-x="graphe">${g.svg}</div>
+        <div class="ph-curseur"><input type="range" min="0" max="1000" value="620" aria-label="Valeur de x"><span class="ph-lecture-txt" data-x="lecture"></span></div>
+        <div class="cle">
+          <p><b class="cle-titre">À retenir sur la courbe</b></p>
+          <ul class="er-liste">
+            <li>log 1 = log(10<sup>0</sup>) = <b>0</b> &nbsp;et&nbsp; log 10 = <b>1</b></li>
+            <li>la fonction log est <b>croissante</b> ; log x &lt; 0 si 0 &lt; x &lt; 1, et log x &gt; 0 si x &gt; 1</li>
+            <li>log x → <b>${M}∞</b> quand x → 0<sup>+</sup> (x se rapproche de 0 en restant positif)</li>
+            <li>log x → <b>+∞</b> quand x → +∞ (lentement), on écrit lim<sub>x→+∞</sub> log x = +∞</li>
+          </ul>
+        </div>
+      </div>
+      <div class="cours-exemple">
+        <p class="cours-exemple-t">Exemple : les limites avec les puissances de 10</p>
+        <div class="ph-defile"><table class="ph-tableau">
+          <tr><th>x</th><td>10<sup>${M}6</sup></td><td>0,001</td><td>0,01</td><td>0,1</td><td>1</td><td>10</td><td>100</td><td>1 000</td><td>10<sup>6</sup></td></tr>
+          <tr><th>log x</th><td>${M}6</td><td>${M}3</td><td>${M}2</td><td>${M}1</td><td>0</td><td>1</td><td>2</td><td>3</td><td>6</td></tr>
+        </table></div>
+        <p>Plus x se rapproche de 0, plus log x est négatif, aussi négatif qu'on veut : log x tend vers ${M}∞.</p>
+        <p>Vers la droite, log x augmente sans fin, mais très lentement (il faut x = 10<sup>6</sup> pour atteindre 6) : il tend vers +∞.</p>
+      </div>
+      <div class="cle">
+        <p><b class="cle-titre">Pourquoi le log est-il si utilisé en physique ?</b></p>
+        <p>Dans le tableau, des nombres aussi différents que 10<sup>${M}6</sup> = 0,000 001 et 10<sup>6</sup> = 1 000 000 donnent des log compris seulement entre ${M}6 et 6. Sur une <b>échelle logarithmique</b> (on place log x au lieu de x), on peut donc voir <b>en même temps</b> des valeurs très petites, proches de 0, et des valeurs très grandes : chaque puissance de 10 occupe la même place.</p>
+        <div data-x="echelle"></div>
+        <p>C'est pour cette raison que la fonction logarithme est très utilisée en physique et en chimie : l'échelle de pH, le niveau sonore en décibels, les échelles des graphiques de fréquences…</p>
+      </div>`);
+    // échelle logarithmique : une graduation par puissance de 10
+    (function () {
+      const W = 600, H = 96, x0 = 24, pas = (W - 48) / 12;
+      let e = `<line x1="${x0}" y1="40" x2="${W - 24}" y2="40" class="ph-axe"/>`;
+      for (let n = -6; n <= 6; n++) {
+        const x = x0 + (n + 6) * pas;
+        e += `<line x1="${x}" y1="32" x2="${x}" y2="48" class="ph-axe"/>`;
+        if (n % 2 === 0) e += `<text x="${x}" y="78" text-anchor="middle" class="ph-graduation" style="font-size:22px">10</text><text x="${x + 13}" y="62" class="ph-graduation" style="font-size:15px">${String(n).replace('-', M)}</text>`;
+      }
+      e += `<text x="${x0 - 10}" y="20" class="ph-txt-bleu" style="font-size:19px">0,000 001</text><text x="${W - 8}" y="20" text-anchor="end" class="ph-txt-bleu" style="font-size:19px">1 000 000</text>`;
+      c.querySelector('[data-x="echelle"]').innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="ph-graphe" role="img" aria-label="Échelle logarithmique de 10 puissance −6 à 10 puissance 6">${e}</svg>`;
+    })();
+    // point mobile sur la courbe
+    const dyn = c.querySelector('[data-x="dyn"]'), lect = c.querySelector('[data-x="lecture"]'), curseur = c.querySelector('input[type="range"]');
+    const tmin = -2, tmax = Math.log10(11);
+    function lire() {
+      const t = tmin + (tmax - tmin) * curseur.value / 1000, x = Math.pow(10, t), y = Math.log10(x);
+      dyn.innerHTML = `<line x1="${g.px(x)}" y1="${g.py(y)}" x2="${g.px(x)}" y2="${g.py(0)}" class="ph-lecture"/>
+        <line x1="${g.px(x)}" y1="${g.py(y)}" x2="${g.px(0)}" y2="${g.py(y)}" class="ph-lecture"/>
+        <circle cx="${g.px(x)}" cy="${g.py(y)}" r="7" class="ph-point-mobile"/>`;
+      const xs = x < 1 ? fmt(+x.toPrecision(2)) : fmt(Math.round(x * 100) / 100);
+      lect.innerHTML = `x = ${xs} &nbsp;→&nbsp; log(x) = ${fmt(y, 2)}<br><span class="er-petit">car 10<sup>${fmt(y, 2)}</sup> ≈ ${xs}</span>`;
+    }
+    curseur.addEventListener('input', lire);
+    lire();
+    cours.aToi(c, [
+      choix('log(1) = ?', [{ id: '0', label: '0' }, { id: '1', label: '1' }, { id: '10', label: '10' }, { id: 'x', label: 'n\'existe pas' }], '0',
+        { melanger: false, indice: '1 = 10<sup>0</sup>.', solution: 'log 1 = log(10<sup>0</sup>) = 0 : la courbe coupe l\'axe des abscisses en x = 1.' }),
+      choix('Le nombre log(0,2) est :', [{ id: 'p', label: 'positif' }, { id: 'n', label: 'négatif' }, { id: 'z', label: 'nul' }], 'n',
+        { melanger: false, indice: 'Regarde la courbe : que vaut log x quand x est entre 0 et 1 ?', solution: '0,2 est compris entre 0 et 1, donc log(0,2) &lt; 0 (à la calculatrice : log(0,2) ≈ −0,70).' }),
+      choix('Quand x se rapproche de 0 (en restant positif), log(x) :', [
+        { id: 'moins', label: `devient de plus en plus négatif : il tend vers ${M}∞` },
+        { id: 'zero', label: 'se rapproche de 0' },
+        { id: 'un', label: 'se rapproche de 1' },
+        { id: 'plus', label: 'tend vers +∞' }], 'moins',
+        { colonne: true, indice: 'Pense au tableau : log(0,1) = −1, log(0,01) = −2, log(0,001) = −3…', solution: `log x → ${M}∞ quand x → 0<sup>+</sup>.` }),
+      choix(`Que vaut log(${M}3) ?`, [
+        { id: 'x', label: 'il n\'existe pas' }, { id: 'a', label: `${M}0,48` }, { id: 'b', label: '0' }], 'x',
+        { indice: '10<sup>y</sup> est toujours positif : peut-on avoir 10<sup>y</sup> = −3 ?', solution: 'log n\'est défini que pour x &gt; 0 : log(−3) n\'existe pas (la calculatrice affiche une erreur).' }),
+    ]);
+    return c;
+  },
+
+  // ---------- À retenir ----------
+  (cours) => {
+    const c = cours.carte('À retenir');
+    cours.ajouter(c, `<div class="cle"><p><b class="cle-titre">Définition.</b> log est la réciproque de 10<sup>x</sup> : y = log(x) ⇔ x = 10<sup>y</sup>, donc log(10<sup>a</sup>) = a et 10<sup>log a</sup> = a.</p></div>
+      <div class="cle"><p><b class="cle-titre">Courbe.</b> log est définie pour x &gt; 0, croissante ; log 1 = 0, log 10 = 1 ; log x → ${M}∞ quand x → 0<sup>+</sup> et log x → +∞ quand x → +∞.</p></div>
+      <div class="er-actions">
+        <a class="btn-primary" style="text-decoration:none" href="module_5b_cours.html">Cours : propriétés du logarithme →</a>
+        <a class="btn-secondary" style="text-decoration:none" href="fiche_5.html#definition">Fiche récapitulative</a>
+      </div>`);
+    return c;
+  },
+]);
+
+TAB.menu('module_5a_cours');
+</script>
+</body>
+</html>

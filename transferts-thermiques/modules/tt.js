@@ -768,12 +768,13 @@
         [62, 92, 122].map(x => `<line x1="${x}" y1="48" x2="${x + 20}" y2="48" class="tt-md-fl"/>${pointe(x + 22, 48, 0)}`).join('') },
       { t: 'Convection', d: ['déplacement d\'un fluide', '(l\'air chaud monte)'], s:
         `<rect x="34" y="100" width="66" height="30" rx="4" class="tt-md-bloc"/>${[44, 56, 68, 80, 90].map(x => `<line x1="${x}" y1="104" x2="${x}" y2="126" class="tt-md-trait"/>`).join('')}` +
-        `<path d="M58,94 C54,60 62,34 96,30 C130,26 152,46 150,82" class="tt-md-fl"/>${pointe(150, 86, 92)}` +
-        `<path d="M150,96 C148,122 128,134 108,130" class="tt-md-fl tirets"/>${pointe(104, 129, 190)}` +
+        `<path d="M58,94 C54,60 62,34 96,30 C130,26 152,46 150,82" class="tt-md-fl"/>${pointe(149.9, 86, 91)}` +
+        `<path d="M150,96 C148,122 128,134 108,130" class="tt-md-fl tirets"/>${pointe(104, 130.5, 186.5)}` +
         `<text x="96" y="22" text-anchor="middle" class="tt-md-mot">air chaud</text><text x="160" y="118" class="tt-md-mot">froid</text>` },
       { t: 'Rayonnement', d: ['sans support matériel', '(Soleil, feu)'], s:
         `<circle cx="42" cy="66" r="17" class="tt-md-soleil"/>${Array.from({ length: 8 }, (_, k) => { const a = k * Math.PI / 4; return `<line x1="${42 + 22 * Math.cos(a)}" y1="${66 + 22 * Math.sin(a)}" x2="${42 + 30 * Math.cos(a)}" y2="${66 + 30 * Math.sin(a)}" class="tt-md-trait"/>`; }).join('')}` +
-        [44, 66, 88].map(y => { let d = `M80,${y}`; for (let x = 80; x < 136; x += 4) d += ` L${x + 4},${(y + 4 * Math.sin((x + 4 - 80) / 28 * 2 * Math.PI)).toFixed(1)}`; return `<path d="${d}" class="tt-md-fl"/>${pointe(142, y, 0)}`; }).join('') + main(150, 54) },
+        // onde amortie sur sa fin : le trait arrive horizontal, dans l'axe de la pointe
+        [44, 66, 88].map(y => { let d = `M80,${y}`; for (let x = 80; x < 136; x += 4) d += ` L${x + 4},${(y + 4 * Math.min(1, (132 - x) / 10) * Math.sin((x + 4 - 80) / 28 * 2 * Math.PI)).toFixed(1)}`; return `<path d="${d}" class="tt-md-fl"/>${pointe(142, y, 0)}`; }).join('') + main(150, 54) },
     ];
     return fig(W => {
       const large = W >= 540, n = cases.length;

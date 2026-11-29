@@ -6,7 +6,7 @@ Lis d'abord `docs/prompts-tspe/00-commun.md` (sources, charte, structure, outils
 
 - Dossier `force-acides-bases/`, nom « Force des acides et des bases », `data-matiere="chimie"`, préfixe `fab`, espace de noms `FAB`.
 - Portail : `desc: "Taux d'avancement, acides et bases forts ou faibles, Ka et pKa, diagrammes de prédominance, calcul du pH, tampons."` ; `mots` : acide fort, base forte, acide faible, équilibre, ⇄, taux d'avancement, xf, constante d'acidité, Ka, pKa, Ke, produit ionique, 10^-14, prédominance, distribution, pH = pKa + log, indicateur coloré, zone de virage, solution tampon, acide aminé, zwitterion, second degré, discriminant…
-- Dessin d'en-tête : celui de « Transformations acide-base » ou de `ph/`.
+- Dessin d'en-tête : celui de « Transformations acide-base » (`formules:ph`).
 - **Prérequis** : `outils-communs.md` (outil `EQ`) et `chapitre-04.md` (outil d'échange du proton de « Transformations acide-base », à réutiliser en partie `perso`). Outils : `EQ`, `TITRAGE` (indicateurs colorés, si utile), `LG`, `ORGA` (acides α-aminés), `BULLE`, `PLEIN`.
 
 ## Sources (`10- Force des acides et des bases/`)
@@ -84,6 +84,10 @@ Cours : K<sub>a</sub>, pK<sub>a</sub>, échelle des pK<sub>a</sub>, comparer des
 - **Atelier : pH d'un acide faible** (dans le cours ou page `simulation`) : tableau d'avancement (outil existant), concentrations en fonction de h, expression de K<sub>a</sub>, mise sous la forme h² + K<sub>a</sub>h − K<sub>a</sub>c = 0 dans `EQ`, Δ et racine positive (calculatrice : icône), pH ; diagnostics : racine négative gardée, c − h remplacé par c sans justification (accepté en remarque si h ≪ c, avec la comparaison), K<sub>a</sub> confondu avec pK<sub>a</sub>.
 - Lien facultatif : `equations-en-physique/` (équation du second degré, si un module existe ; sinon `calcul-numerique/`).
 - Série : pH d'acides et bases forts et faibles, concentrations des espèces, τ à partir du pH.
+
+### Lien à ajouter dans « Transformations acide-base » (demande du professeur)
+
+- Le cours `transformations-acide-base/modules/module_6a_cours.html`, étape « 3. La concentration c d'un acide », précise que [H<sub>3</sub>O<sup>+</sup>] = c pour un **acide fort** et renvoie au cours « Force des acides et des bases » (phrase « Acide fort, acide faible : voir le cours « Force des acides et des bases ». »). Remplace cette phrase par un lien de rappel facultatif (`00-commun.md` §6, type 1, encadré `ph-lien-app`, nouvelle fenêtre) vers la page de cette application qui définit un acide fort (module 1), et fais de même dans la fiche `fiche_6.html` de « Transformations acide-base » si elle en parle.
 
 ### Module 5 : Exercices
 

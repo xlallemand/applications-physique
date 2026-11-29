@@ -5,7 +5,7 @@
    (son contenu passe dans « Transformations acide-base »). Fonctionnement
    inchangé : même espace de noms PH, mêmes classes ph-… (styles :
    pa-moteur.css, copie de modules/ph.css du même dossier). Seule différence : la partie
-   'equation' (éditeur PH.Editeur de ph/modules/eq.js) est retirée, Puissance
+   'equation' (éditeur PH.Editeur de l'ancienne application « pH », eq.js) est retirée, Puissance
    active ne s'en sert pas.
    ------------------------------------------------------------
    Moteur de l'application « pH » (Terminale)

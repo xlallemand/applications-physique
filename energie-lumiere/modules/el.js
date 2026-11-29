@@ -1308,7 +1308,8 @@
       [[60, 30, 150, 160], [120, 30, 210, 160], [180, 30, 270, 160]].forEach(([x1, y1, x2, y2]) => {
         let d = '';
         const n = 40, L = Math.hypot(x2 - x1, y2 - y1) - 12, a = Math.atan2(y2 - y1, x2 - x1);
-        for (let k = 0; k <= n; k++) { const t = k / n, u = t * L, v = 6 * Math.sin(t * Math.PI * 7); d += (k ? 'L' : 'M') + f1(x1 + u * Math.cos(a) - v * Math.sin(a)) + ',' + f1(y1 + u * Math.sin(a) + v * Math.cos(a)); }
+        // onde amortie sur sa fin : le trait arrive dans l'axe de la pointe
+        for (let k = 0; k <= n; k++) { const t = k / n, u = t * L, v = 6 * Math.min(1, (L - u) / 10) * Math.sin(t * Math.PI * 7); d += (k ? 'L' : 'M') + f1(x1 + u * Math.cos(a) - v * Math.sin(a)) + ',' + f1(y1 + u * Math.sin(a) + v * Math.cos(a)); }
         s += `<path d="${d}" class="el-photon" fill="none"/>` + fl(x2 - 14 * Math.cos(a), y2 - 14 * Math.sin(a), x2, y2, 'el-f-photon', 11);
       });
       s += txt(70, 22, 'photons (onde électromagnétique)', 'el-t-a');

@@ -27,7 +27,7 @@
   'use strict';
 
   // flèche courbe « même opération » (même dessin que dans les pages de méthode)
-  const FLECHE = '<svg viewBox="0 0 60 46" aria-hidden="true"><path d="M46,4 Q12,10 16,38" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><path d="M16,38 L7,26 M16,38 L25,29" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const FLECHE = '<svg viewBox="0 0 60 46" aria-hidden="true"><path d="M46,4 Q12,10 16,38" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><path d="M8,27 L16,38 L24,27" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   // ── racine carrée : crochet à la hauteur du contenu, relié au trait du haut (dessin : fiches.css) ──
   // repère retourné : y = 0 en bas ; le petit trait part de la gauche, le grand monte jusqu'au trait

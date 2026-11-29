@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 4 : fiche récapitulative — Transformations acide-base</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="tab.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="tab.js"></script>
+<script src="proton.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche">
+</div>
+
+<script>
+/* ============================================================
+   Fiche récapitulative du module 4 : Réactions acide-base. Que du contenu à retenir.
+   ============================================================ */
+setTimeout(() => { TAB.reaction(document.getElementById('m1'), ['ethanoique', 1], ['eau', 2], 0); TAB.reaction(document.getElementById('m2'), ['ethanoique', 1], ['eau', 2], 0, { m1: false, m2: true }); }, 0);
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card">
+    <span class="er-badge">MODULE 4 · FICHE RÉCAPITULATIVE</span>
+    <h2 class="er-titre">Réactions acide-base</h2>
+  </div>
+
+  <section class="er-card">
+    <h3 class="cours-titre">Réaction acide-base</h3>
+    <div class="cle"><p>La base d'un couple capte le proton libéré par l'acide d'un autre couple : acide<sub>1</sub> + base<sub>2</sub> → base<sub>1</sub> + acide<sub>2</sub>.</p></div>
+    <p><b>Méthode 1</b> : entourer le H qui part de l'acide et le faire passer, par une flèche, sur la base.</p>
+    <div id="m1"></div>
+    <p><b>Méthode 2</b> : écrire les deux couples l'un sous l'autre, entourer l'acide de l'un et la base de l'autre (les réactifs) ; leurs conjugués sont les produits.</p>
+    <div id="m2"></div>
+  </section>
+  <section class="er-card">
+    <h3 class="cours-titre">Exemples du cours</h3>
+    <p class="som-formule">CH<sub>3</sub>COOH + H<sub>2</sub>O → CH<sub>3</sub>COO<sup>−</sup> + H<sub>3</sub>O<sup>+</sup></p>
+    <p class="som-formule">NH<sub>4</sub><sup>+</sup> + H<sub>2</sub>O → NH<sub>3</sub> + H<sub>3</sub>O<sup>+</sup></p>
+    <p class="som-formule">CH<sub>3</sub>COOH + NH<sub>3</sub> → CH<sub>3</sub>COO<sup>−</sup> + NH<sub>4</sub><sup>+</sup></p>
+    <p class="som-formule">CH<sub>3</sub>COO<sup>−</sup> + H<sub>2</sub>O → CH<sub>3</sub>COOH + HO<sup>−</sup></p>
+    <p class="som-formule">NH<sub>3</sub> + H<sub>2</sub>O → NH<sub>4</sub><sup>+</sup> + HO<sup>−</sup></p>
+  </section>
+  <section class="er-card">
+    <h3 class="cours-titre">Autoprotolyse de l'eau ♡</h3>
+    <div class="cle"><p class="som-formule">H<sub>2</sub>O + H<sub>2</sub>O → HO<sup>−</sup> + H<sub>3</sub>O<sup>+</sup> &nbsp; soit &nbsp; 2 H<sub>2</sub>O → H<sub>3</sub>O<sup>+</sup> + HO<sup>−</sup></p></div>
+  </section>
+  <div class="er-actions som-fiche-liens">
+    <a class="btn-secondary" href="module_4_cours.html">Revoir le cours</a>
+    <a class="btn-secondary" href="module_4_questions.html">Questions sur les réactions acide-base</a>
+  </div>`;
+TAB.menu('fiche_4');
+</script>
+</body>
+</html>
