@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maquette : tutoriel — Équations en physique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<style>
+/* ============================================================
+   Maquette du tutoriel de première ouverture (Équations en physique, smartphone)
+   ------------------------------------------------------------
+   À gauche (ou en haut sur téléphone) : le tutoriel tel qu'il apparaîtrait,
+   dans un cadre de téléphone (390 px). À droite : les notes de la maquette
+   (choix proposés, comportement, questions).
+   Les pages de l'application sont redessinées en miniature (pas de capture) :
+   les zones expliquées sont entourées (accent) et numérotées, la légende
+   reprend les mêmes numéros.
+   ============================================================ */
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); font-family: var(--font-sans); color: var(--ink); }
+.mq { max-width: 1180px; margin: 0 auto; padding: 24px 16px 60px; display: grid; grid-template-columns: 420px minmax(0, 1fr); gap: 28px; align-items: start; }
+@media (max-width: 900px) { .mq { grid-template-columns: minmax(0, 1fr); padding: 12px 10px 40px; } }
+.mq h1 { font-size: 1.5rem; letter-spacing: -.02em; margin: 0 0 6px; }
+.mq-notes .er-card h2 { font-size: 1.1rem; margin: 0 0 8px; letter-spacing: -.01em; }
+.mq-notes p, .mq-notes li { line-height: 1.5; font-size: .95rem; }
+.mq-notes ul { padding-left: 20px; margin: 6px 0; }
+.mq-q { counter-reset: q; list-style: none; padding: 0 !important; }
+.mq-q li { counter-increment: q; position: relative; padding: 10px 12px 10px 44px; margin: 8px 0; background: var(--paper); border-radius: 12px; }
+.mq-q li::before { content: counter(q); position: absolute; left: 10px; top: 9px; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: var(--sheet); font-weight: 800; font-size: .8rem; display: grid; place-items: center; }
+.mq-q li b:first-child { display: block; }
+.mq-sim { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; }
+.mq-sim button { border: none; border-radius: 999px; padding: 7px 12px; font: 600 .85rem var(--font-sans); background: var(--paper-2); color: var(--ink-2); cursor: pointer; }
+.mq-sim button[aria-pressed="true"] { background: var(--ink); color: var(--sheet); }
+.mq-etapes { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.mq-etapes button { border: none; border-radius: 999px; padding: 6px 11px; font: 600 .82rem var(--font-sans); background: var(--paper-2); color: var(--ink-2); cursor: pointer; }
+.mq-etapes button[aria-current="step"] { background: var(--cle-bg); color: var(--accent-ink); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.mq-icones { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+.mq-icones figure { margin: 0; text-align: center; font-size: .82rem; color: var(--ink-2); }
+.mq-icone { width: 120px; height: 120px; border-radius: 26px; background: var(--accent); color: var(--sheet); display: grid; place-items: center; }
+.mq-icone svg { width: 100%; height: 100%; }
+
+/* ---------- Cadre du téléphone ---------- */
+.tel { position: sticky; top: 12px; width: 100%; max-width: 410px; margin: 0 auto; border-radius: 40px; padding: 10px; background: var(--ink); }
+@media (max-width: 900px) { .tel { position: static; } }
+.tel-ecran { position: relative; height: 780px; max-height: calc(100vh - 44px); min-height: 600px; border-radius: 30px; overflow: hidden; background: var(--paper); }
+/* la page d'accueil derrière le tutoriel (floutée) */
+.tel-fond { position: absolute; inset: 0; padding: 70px 14px; filter: blur(2px); opacity: .55; }
+.tel-fond div { height: 60px; border-radius: 18px; background: var(--paper-2); margin-bottom: 12px; }
+
+/* =====================================================================
+   Le tutoriel (classes tu-) : c'est ce qui sera recopié dans l'application
+   ===================================================================== */
+.tu { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--sheet); }
+/* en-tête : progression et « Passer » */
+.tu-tete { display: flex; align-items: center; gap: 10px; padding: 14px 14px 10px; border-bottom: 1px solid var(--line); }
+.tu-points { display: flex; gap: 5px; flex: 1; }
+.tu-points i { flex: 1; height: 5px; border-radius: 999px; background: var(--paper-3); }
+.tu-points i.fait { background: var(--accent); }
+.tu-points i.ici { background: var(--accent-ink); }
+.tu-n { font-size: .8rem; font-weight: 700; color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tu-passer { border: none; background: var(--paper-2); color: var(--ink); border-radius: 999px; padding: 7px 13px; font: 700 .82rem var(--font-sans); cursor: pointer; white-space: nowrap; touch-action: manipulation; }
+/* corps défilant */
+.tu-corps { flex: 1; overflow-y: auto; padding: 16px 16px 8px; }
+.tu-badge { display: inline-block; background: var(--cle-bg); color: var(--accent-ink); font-size: .72rem; font-weight: 800; padding: 4px 11px; border-radius: 999px; letter-spacing: .04em; margin-bottom: 8px; }
+.tu h2 { margin: 0 0 6px; font-size: 1.45rem; letter-spacing: -.02em; line-height: 1.15; }
+.tu-texte { margin: 0 0 12px; color: var(--ink-2); line-height: 1.45; font-size: .96rem; }
+/* bas : précédent / suivant */
+.tu-pied { display: flex; justify-content: space-between; gap: 10px; padding: 12px 14px 16px; border-top: 1px solid var(--line); background: var(--sheet); }
+.tu-pied .btn-primary, .tu-pied .btn-secondary { min-height: 46px; }
+
+/* ---------- Écran 1 : bienvenue ---------- */
+.tu-logo { width: 96px; height: 96px; border-radius: 22px; background: var(--accent); margin: 8px auto 16px; display: grid; place-items: center; }
+.tu-logo svg { width: 100%; height: 100%; }
+.tu-centre { text-align: center; }
+.tu-sommaire { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 6px; text-align: left; }
+.tu-sommaire li { display: flex; gap: 10px; align-items: center; padding: 9px 12px; border-radius: 14px; background: var(--paper); font-size: .92rem; font-weight: 600; }
+.tu-sommaire li span { width: 26px; height: 26px; border-radius: 50%; background: var(--cle-bg); color: var(--accent-ink); display: grid; place-items: center; font-size: .85rem; flex: none; }
+
+/* ---------- Écran 2 : la classe ---------- */
+.tu-classes { display: grid; gap: 10px; margin: 6px 0 14px; }
+.tu-classe { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; border: none; border-radius: 16px; padding: 14px 16px; min-height: 64px; background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--paper-3); cursor: pointer; font-family: var(--font-sans); color: var(--ink); touch-action: manipulation; }
+.tu-classe b { font-size: 1.1rem; display: block; }
+.tu-classe small { color: var(--ink-2); font-size: .84rem; line-height: 1.3; display: block; margin-top: 2px; }
+.tu-classe .tu-rond { width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--paper-3); flex: none; background: var(--sheet); }
+.tu-classe[aria-pressed="true"] { background: var(--cle-bg); box-shadow: inset 0 0 0 2px var(--accent); }
+.tu-classe[aria-pressed="true"] .tu-rond { box-shadow: inset 0 0 0 7px var(--accent); }
+.tu-info { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; background: var(--paper); font-size: .88rem; color: var(--ink-2); line-height: 1.4; }
+.tu-info .tu-ic { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--sheet); box-shadow: inset 0 0 0 1.5px var(--paper-3); display: grid; place-items: center; font-size: .95rem; color: var(--ink); }
+
+/* ---------- Miniatures des pages (dessin simplifié) ---------- */
+.mi { position: relative; border-radius: 18px; background: var(--paper); border: 1px solid var(--line); padding: 10px; margin: 4px 0 12px; font-size: .72rem; line-height: 1.3; overflow: hidden; user-select: none; }
+.mi-bandeau { display: flex; gap: 6px; align-items: center; margin-bottom: 8px; }
+.mi-ou { flex: 1; display: flex; align-items: center; gap: 6px; background: var(--cle-bg); border-radius: 999px; padding: 4px 8px 4px 4px; min-width: 0; }
+.mi-ou .mi-pas { width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: var(--sheet); display: grid; place-items: center; font-weight: 800; font-size: .7rem; flex: none; }
+.mi-ou small { display: block; color: var(--accent-ink); font-size: .6rem; }
+.mi-ou b { display: block; font-size: .72rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mi-rond { width: 30px; height: 30px; border-radius: 50%; background: var(--paper-2); display: grid; place-items: center; font-size: .9rem; flex: none; }
+.mi-carte { background: var(--sheet); border: 1px solid var(--line); border-radius: 12px; padding: 8px; margin-bottom: 7px; }
+.mi-titre { font-weight: 800; font-size: .82rem; margin: 0 0 4px; letter-spacing: -.01em; }
+.mi-ligne { height: 6px; border-radius: 3px; background: var(--paper-3); margin: 4px 0; }
+.mi-ligne.c { width: 60%; } .mi-ligne.m { width: 80%; }
+.mi-pil { display: inline-block; border-radius: 999px; padding: 3px 8px; background: var(--sheet); box-shadow: inset 0 0 0 1px var(--paper-3); font-weight: 700; font-size: .66rem; margin: 2px 2px 2px 0; white-space: nowrap; }
+.mi-pil.noir { background: var(--ink); color: var(--sheet); box-shadow: none; }
+.mi-pil.acc { background: var(--cle-bg); color: var(--accent-ink); box-shadow: none; }
+.mi-seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; padding: 2px; border-radius: 9px; background: var(--cle-bg); margin: 3px 0 2px; }
+.mi-seg span { text-align: center; padding: 4px 2px; border-radius: 7px; color: var(--accent-ink); font-weight: 600; font-size: .64rem; }
+.mi-seg span.on { background: var(--accent); color: var(--sheet); }
+.mi-h { font-weight: 800; font-size: .72rem; margin: 2px 0; }
+.mi-zone { background: var(--cle-bg); border-radius: 10px; padding: 6px 8px; margin-bottom: 6px; }
+.mi-zone b { color: var(--accent-ink); }
+.mi-tuiles { display: flex; gap: 5px; align-items: center; justify-content: center; padding: 8px 4px; background: var(--paper); border: 1px dashed var(--paper-3); border-radius: 10px; }
+.mi-tuile { min-width: 26px; padding: 5px 6px; text-align: center; border-radius: 7px; background: var(--sheet); box-shadow: inset 0 0 0 1px var(--paper-3), 0 2px 0 var(--paper-3); font-weight: 700; font-style: italic; }
+.mi-tuile.n { font-style: normal; font-family: var(--font-sans); }
+.mi-reserve { display: flex; gap: 5px; justify-content: center; margin-top: 5px; }
+.mi-reserve span { min-width: 30px; padding: 4px 6px; border-radius: 7px; border: 1px dashed var(--accent); color: var(--accent-ink); text-align: center; font-weight: 700; }
+.mi-nums { display: flex; gap: 4px; }
+.mi-nums span { width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--paper-3); display: grid; place-items: center; font-weight: 700; font-size: .62rem; background: var(--sheet); }
+.mi-nums span.on { background: var(--ink); color: var(--sheet); box-shadow: none; }
+.mi-nums span.ok { background: var(--success-bg); color: var(--success-text); box-shadow: none; }
+.mi-barre { height: 5px; border-radius: 3px; background: var(--paper-3); margin: 4px 0; overflow: hidden; }
+.mi-barre i { display: block; height: 100%; background: var(--accent); }
+.mi-fam { display: flex; align-items: center; gap: 6px; padding: 4px 0; border-top: 1px solid var(--line); }
+.mi-fam b { flex: 1; }
+.mi-pile { width: 60px; height: 6px; border-radius: 3px; background: var(--paper-3); overflow: hidden; display: flex; }
+.mi-pile i { display: block; height: 100%; }
+.mi-pile .m { background: var(--success); } .mi-pile .f { background: var(--accent); } .mi-pile .t { background: var(--danger); }
+.mi-med { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; color: var(--sheet); font-weight: 800; font-size: .6rem; margin-right: 3px; }
+.mi-voile { position: absolute; inset: 0; background: rgba(22, 24, 29, .35); }
+.mi-tiroir { position: absolute; left: 0; right: 0; bottom: 0; background: var(--sheet); border-radius: 16px 16px 0 0; padding: 8px 10px; }
+
+/* zones expliquées : entourées et numérotées (même numéro dans la légende) */
+.z { position: relative; outline: 2.5px solid var(--accent); outline-offset: 2px; border-radius: 10px; }
+.z::after { content: attr(data-n); position: absolute; top: -11px; right: -11px; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: var(--sheet); font: 800 .68rem/20px var(--font-sans); text-align: center; z-index: 2; }
+.z.g::after { right: auto; left: -11px; }
+.z.pulse { animation: tu-pulse 1.6s ease-in-out infinite; }
+@keyframes tu-pulse { 50% { outline-color: var(--cle-line); } }
+@media (prefers-reduced-motion: reduce) { .z.pulse { animation: none; } }
+/* légende numérotée */
+.tu-legende { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 8px; }
+.tu-legende li { display: flex; gap: 10px; align-items: flex-start; font-size: .92rem; line-height: 1.4; }
+.tu-legende li > span:first-child { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: var(--sheet); font-weight: 800; font-size: .74rem; display: grid; place-items: center; margin-top: 1px; }
+
+/* ---------- Écran Sauvegarde : encadré d'installation ---------- */
+.tu-install { border-radius: 16px; background: var(--cle-bg); padding: 12px 14px; margin: 4px 0 8px; }
+.tu-install h3 { margin: 0 0 4px; font-size: 1rem; color: var(--accent-ink); }
+.tu-install p { margin: 0 0 8px; font-size: .9rem; line-height: 1.4; }
+.tu-install ol { margin: 4px 0 8px; padding-left: 20px; font-size: .9rem; line-height: 1.45; }
+.tu-install .tu-boutons { display: flex; flex-wrap: wrap; gap: 8px; }
+.tu-ok { display: flex; gap: 8px; align-items: center; font-weight: 700; color: var(--success-text); background: var(--success-bg); border-radius: 12px; padding: 8px 10px; font-size: .9rem; }
+</style>
+</head>
+<body>
+<div class="mq">
+
+  <!-- =================== le tutoriel, dans un cadre de téléphone =================== -->
+  <div>
+    <div class="tel">
+      <div class="tel-ecran">
+        <div class="tel-fond" aria-hidden="true"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+        <div class="tu" id="tu" role="dialog" aria-modal="true" aria-label="Visite guidée de l’application"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================== notes de la maquette =================== -->
+  <div class="mq-notes">
+    <h1>Maquette : visite guidée à la première ouverture</h1>
+    <p style="color:var(--ink-2);margin:0 0 14px">Équations en physique (smartphone). Le téléphone à gauche se manipule : boutons, choix de la classe, installation simulée.</p>
+
+    <div class="er-card">
+      <h2>Aller à un écran</h2>
+      <div class="mq-etapes" id="mq-etapes"></div>
+      <h2 style="margin-top:12px">Simuler l’appareil (écran Sauvegarde)</h2>
+      <div class="mq-sim" id="mq-sim" role="group" aria-label="Appareil simulé">
+        <button type="button" data-a="android" aria-pressed="true">Android (Chrome)</button>
+        <button type="button" data-a="ios" aria-pressed="false">iPhone (Safari)</button>
+        <button type="button" data-a="installee" aria-pressed="false">Application déjà installée</button>
+        <button type="button" data-a="fichier" aria-pressed="false">Ordinateur, fichier ouvert</button>
+      </div>
+    </div>
+
+    <div class="er-card">
+      <h2>Fonctionnement proposé</h2>
+      <ul>
+        <li><b>Quand</b> : à la première ouverture de l’<b>accueil</b>, par-dessus la page (plein écran sur téléphone, fenêtre centrée de 440 px sur ordinateur).</li>
+        <li><b>8 écrans</b> : bienvenue, classe, réglages, sauvegarde (+ installation), découverte, séance, suivi, fin. Barre de progression en haut, « Passer » toujours visible, « ← Précédent » / « Suivant → » en bas ; balayage gauche / droite au doigt.</li>
+        <li><b>Classe</b> : un appui la règle tout de suite (même réglage que ⚙ Réglages). « Suivant » n’est actif qu’après un choix ; « Passer » laisse Terminale (réglage actuel par défaut).</li>
+        <li><b>Pages expliquées</b> : chaque page est <b>redessinée en miniature</b>, zones entourées en couleur d’accent et numérotées ; la légende en dessous reprend les numéros.</li>
+        <li><b>Mémorisation</b> : l’écran atteint est gardé (clé <code>equations-physique-mobile-tutoriel</code>, copiée avec la sauvegarde). Si la page se recharge ou si l’application installée s’ouvre (Android : même stockage que Chrome), la visite <b>reprend à l’écran Sauvegarde</b>, avec « ✓ Application installée ».</li>
+        <li><b>iPhone</b> : l’application installée a son propre stockage (elle ne voit rien de Safari). La visite y recommence donc depuis le début, mais sans l’étape d’installation (« ✓ Tu utilises l’application installée »). L’encadré le dit avant l’installation.</li>
+        <li><b>Fin</b> : « Commencer la Découverte → » ou « Fermer ». La visite reste disponible dans ⚙ Réglages : « Revoir la visite guidée ».</li>
+      </ul>
+    </div>
+
+    <div class="er-card">
+      <h2>Modification du logo</h2>
+      <p>Tu as écrit « t = v/t → Δt = v/t » ; le logo actuel est <b>t = d/v</b>. Je pense que tu veux <b>Δt = d/v</b> (à confirmer, question 9). Les 5 icônes PNG seront refaites avec Python et PIL ; la version maskable garde le motif dans les 80 % centraux.</p>
+      <div class="mq-icones">
+        <figure><div class="mq-icone" id="ic-avant"></div><figcaption>Actuel</figcaption></figure>
+        <figure><div class="mq-icone" id="ic-apres"></div><figcaption>Proposé</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="er-card">
+      <h2>Questions</h2>
+      <ol class="mq-q">
+        <li><b>Miniatures ou vraies pages ?</b> Je propose des pages redessinées en miniature (toujours lisibles, rien à mettre à jour si une page change un peu). Autre possibilité : la visite se déroule sur les vraies pages (on change de page et les zones sont entourées sur la page elle-même), plus réaliste mais plus fragile.</li>
+        <li><b>Élèves qui ont déjà utilisé l’application</b> : leur montrer la visite à la prochaine ouverture, ou seulement aux nouveaux (aucune séance ni équation de la Découverte faite) ? Je propose : seulement aux nouveaux.</li>
+        <li><b>Fiches des compétences</b> : pas dans ta liste. Je les mentionne dans l’écran Séance (le 📖 Rappel ouvre la fiche) ; un écran à part ?</li>
+        <li><b>Succès</b> : présentés dans l’écran Suivi (zone 4). Ça te va ?</li>
+        <li><b>Revoir la visite</b> : bouton « Revoir la visite guidée » dans ⚙ Réglages (non demandé, mais sinon on ne peut plus la revoir). D’accord ?</li>
+        <li><b>Classe par défaut</b> si l’élève passe la visite sans choisir : Terminale (comme aujourd’hui) ?</li>
+        <li><b>Sur ordinateur</b> : la visite aussi (fenêtre centrée), ou seulement sur téléphone ?</li>
+        <li><b>Textes</b> : les écrans te conviennent-ils (longueur, ton) ? Tu peux corriger directement les phrases.</li>
+        <li><b>Logo</b> : « Δt = d/v » ? (le reste de l’icône inchangé)</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   Maquette : déroulé du tutoriel (écrans, classe, installation simulée)
+   ============================================================ */
+(function () {
+  'use strict';
+  const tu = document.getElementById('tu');
+  const etat = { i: 0, classe: null, appareil: 'android', installee: false, aideIos: false };
+
+  // dessin du logo (t ou Δt = d / v), blanc sur fond accent
+  function logo(delta) {
+    return '<svg viewBox="0 0 120 120" aria-hidden="true"><g fill="#fff" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-style="italic">' +
+      '<text x="' + (delta ? 50 : 40) + '" y="72" font-size="40" text-anchor="end">' + (delta ? '<tspan font-style="normal">Δ</tspan>t' : 't') + '</text>' +
+      '<text x="' + (delta ? 64 : 54) + '" y="70" font-size="34" font-style="normal" text-anchor="middle">=</text>' +
+      '<text x="' + (delta ? 90 : 80) + '" y="52" font-size="34" text-anchor="middle">d</text>' +
+      '<rect x="' + (delta ? 75 : 65) + '" y="58" width="30" height="4"/>' +
+      '<text x="' + (delta ? 90 : 80) + '" y="90" font-size="34" text-anchor="middle">v</text></g></svg>';
+  }
+  document.getElementById('ic-avant').innerHTML = logo(false);
+  document.getElementById('ic-apres').innerHTML = logo(true);
+
+  // bandeau « où suis-je » miniature (n : numéro du module, z : numéro de zone sur ⚙)
+  const bandeau = (n, mod, page, zReg) => '<div class="mi-bandeau"><div class="mi-ou"><span class="mi-pas">' + n + '</span><span><small>' + mod + '</small><b>' + page + '</b></span></div>' +
+    '<span class="mi-rond' + (zReg ? ' z pulse' : '') + '"' + (zReg ? ' data-n="' + zReg + '"' : '') + '>⚙</span></div>';
+  const legende = l => '<ol class="tu-legende">' + l.map((t, k) => '<li><span>' + (k + 1) + '</span><span>' + t + '</span></li>').join('') + '</ol>';
+
+  /* ---------- Les écrans ---------- */
+  const ECRANS = [
+    { nom: 'Bienvenue', rendu: () =>
+      '<div class="tu-centre"><div class="tu-logo">' + logo(true) + '</div>' +
+      '<h2>Bienvenue dans Équations en physique</h2>' +
+      '<p class="tu-texte">Tu vas apprendre à isoler une grandeur dans une formule de physique, en déplaçant ses éléments du bout du doigt.</p>' +
+      '<p class="tu-texte">Une visite rapide (1 minute) pour découvrir l’application :</p></div>' +
+      '<ul class="tu-sommaire"><li><span>1</span>Ta classe</li><li><span>2</span>Les réglages</li><li><span>3</span>La sauvegarde et l’installation</li>' +
+      '<li><span>4</span>La découverte des méthodes</li><li><span>5</span>La séance de résolution</li><li><span>6</span>Ton suivi</li></ul>',
+      suivant: 'Commencer la visite →' },
+
+    { nom: 'Classe', rendu: () => {
+      const c = [['2de', 'Seconde', 'Sans puissance n, log, ln ni 1/x ; deux équations à combiner au plus.'],
+                 ['1re', 'Première', 'Tout sauf ln et e<sup>x</sup> ; jusqu’à quatre équations à combiner.'],
+                 ['tle', 'Terminale', 'Toutes les compétences.']];
+      return '<span class="tu-badge">ÉTAPE 1 · TA CLASSE</span><h2>En quelle classe es-tu ?</h2>' +
+        '<p class="tu-texte">L’application te propose seulement les compétences de ton programme.</p>' +
+        '<div class="tu-classes" role="group" aria-label="Ma classe">' + c.map(x => '<button type="button" class="tu-classe" data-c="' + x[0] + '" aria-pressed="' + (etat.classe === x[0]) + '">' +
+          '<span class="tu-rond" aria-hidden="true"></span><span><b>' + x[1] + '</b><small>' + x[2] + '</small></span></button>').join('') + '</div>' +
+        '<div class="tu-info"><span class="tu-ic" aria-hidden="true">⚙</span><span>Tu pourras la modifier à tout moment dans les <b>Réglages</b> (bouton ⚙ en haut à droite).</span></div>';
+    }, bloque: () => !etat.classe },
+
+    { nom: 'Réglages', rendu: () =>
+      '<span class="tu-badge">ÉTAPE 2 · RÉGLAGES</span><h2>Les réglages</h2>' +
+      '<p class="tu-texte">Le bouton ⚙ est en haut à droite de chaque page.</p>' +
+      '<div class="mi" style="height:270px">' + bandeau(2, 'Séance de résolution', 'Séance de 5 questions', 1) +
+        '<div class="mi-carte"><div class="mi-ligne m"></div><div class="mi-ligne c"></div></div>' +
+        '<div class="mi-voile"></div><div class="mi-tiroir"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><b style="font-size:.8rem">⚙ Réglages</b><span class="mi-pil">Fermer ✕</span></div>' +
+          '<div class="z g" data-n="2" style="padding:3px"><div class="mi-h">Ma classe</div><div class="mi-seg"><span' + (etat.classe === '2de' ? ' class="on"' : '') + '>2de</span><span' + (etat.classe === '1re' ? ' class="on"' : '') + '>1re</span><span' + (etat.classe === 'tle' || !etat.classe ? ' class="on"' : '') + '>Terminale</span></div></div>' +
+          '<div class="z g" data-n="3" style="padding:3px;margin-top:9px"><div class="mi-h">Ce que tu travailles</div><div class="mi-seg"><span class="on">Automatique (conseillé)</span><span>Je choisis</span></div></div>' +
+          '<div class="z g" data-n="4" style="padding:3px;margin-top:9px"><div class="mi-h">Textes d’explication de l’éditeur</div><div class="mi-seg"><span class="on">Affichés</span><span>Masqués</span></div></div>' +
+        '</div></div>' +
+      legende(['Le bouton <b>⚙</b> ouvre les réglages (sur ordinateur : « ⚙ Réglages » dans le sommaire à gauche).',
+               '<b>Ta classe</b>, celle que tu viens de choisir.',
+               '<b>Automatique</b> : l’application choisit les compétences d’après ton suivi. <b>Je choisis</b> : tu coches celles que tu veux travailler.',
+               'Les phrases d’aide de l’éditeur : tu peux les masquer quand tu as l’habitude.']) },
+
+    { nom: 'Sauvegarde', rendu: ecranSauvegarde },
+
+    { nom: 'Découverte', rendu: () =>
+      '<span class="tu-badge">ÉTAPE 4 · MODULE 1</span><h2>La découverte des méthodes</h2>' +
+      '<p class="tu-texte">À faire en premier : 19 équations dans l’ordre, chacune montre <b>une règle</b>.</p>' +
+      '<div class="mi">' + bandeau(1, 'Découverte des méthodes', 'Découverte des méthodes') +
+        '<div class="mi-carte"><div class="mi-titre">Une grandeur qui multiplie</div><div class="z g" data-n="1" style="padding:4px"><div class="mi-barre"><i style="width:16%"></i></div><div class="mi-nums"><span class="ok">1</span><span class="ok">2</span><span class="on">3</span><span>4</span><span>5</span><span>6</span><span>7</span></div></div></div>' +
+        '<div class="mi-carte z g" data-n="2"><div class="mi-titre" style="color:var(--accent-ink)">La règle</div><div class="mi-ligne"></div><div class="mi-ligne m"></div><div class="mi-zone" style="margin:5px 0 0;text-align:center"><b style="font-style:italic">P = U × I</b>  ⟶  <b style="font-style:italic">I = P / U</b></div></div>' +
+        '<div class="mi-carte z g" data-n="3"><div class="mi-tuiles"><span class="mi-tuile">P</span><b>=</b><span class="mi-tuile">U</span><span>×</span><span class="mi-tuile">I</span></div><div class="mi-reserve"><span>÷</span><span>×</span><span>√</span></div></div>' +
+      '</div>' +
+      legende(['Les 19 équations : celles que tu as faites sont cochées. Tu peux revenir sur n’importe laquelle.',
+               '<b>La règle</b> de l’équation, avec un exemple illustré.',
+               'L’<b>éditeur</b> : glisse les éléments de l’équation (ou les outils de la réserve) pour isoler la grandeur demandée, puis vérifie l’étape.']) },
+
+    { nom: 'Séance', rendu: () =>
+      '<span class="tu-badge">ÉTAPE 5 · MODULE 2</span><h2>La séance de résolution</h2>' +
+      '<p class="tu-texte">5 équations choisies d’après ton suivi, notées sur 20.</p>' +
+      '<div class="mi">' + bandeau(2, 'Séance de résolution', 'Séance de 5 questions') +
+        '<div class="mi-carte z g" data-n="1" style="padding:6px 8px">Question 2/5 · Score : 2 pts<div class="mi-barre"><i style="width:40%"></i></div></div>' +
+        '<div class="mi-carte"><div style="margin-bottom:4px"><b style="color:var(--accent);font-size:.74rem">Une grandeur qui multiplie</b> <span class="mi-pil">nouvelle</span></div>' +
+          '<div class="mi-zone" style="text-align:center"><b style="font-style:italic;color:var(--ink)">P = m × g</b></div>' +
+          '<div class="mi-h" style="font-size:.74rem">Exprime <b style="color:var(--accent)">m</b></div>' +
+          '<div class="z g" data-n="2" style="padding:3px;margin:6px 0 8px"><span class="mi-pil">📖 Rappel</span><span class="mi-pil">💡 Indice</span><span class="mi-pil">✎ Exemple</span><span class="mi-pil">Afficher la solution</span></div>' +
+          '<div class="z g" data-n="3" style="padding:3px"><div class="mi-tuiles"><span class="mi-tuile">P</span><b>=</b><span class="mi-tuile">m</span><span>×</span><span class="mi-tuile">g</span></div><div class="mi-reserve"><span>÷</span><span>×</span><span>⇄</span></div>' +
+          '<div style="text-align:center;margin-top:6px"><span class="mi-pil noir">Vérifier l’étape</span></div></div>' +
+        '</div></div>' +
+      legende(['La question en cours et ton score. <b>2 points</b> sans erreur, <b>1 point</b> après une erreur, <b>0</b> si tu affiches la solution.',
+               'Les <b>aides</b>, gratuites : 📖 le rappel de la méthode (et sa fiche), 💡 des indices, ✎ un autre exemple.',
+               'Tu résous comme dans la Découverte. Chaque étape est vérifiée ; en cas d’erreur, un message t’explique quoi corriger.']) },
+
+    { nom: 'Suivi', rendu: () =>
+      '<span class="tu-badge">ÉTAPE 6 · MODULE 3</span><h2>Ton suivi</h2>' +
+      '<p class="tu-texte">L’application note chaque question avec sa compétence : tu vois tes progrès.</p>' +
+      '<div class="mi">' + bandeau(3, 'Mon suivi', 'Mon suivi') +
+        '<div class="mi-carte z g" data-n="1" style="box-shadow:inset 0 0 0 1px var(--accent)"><div class="mi-titre">À travailler en priorité</div><div style="margin:3px 0">1. Une grandeur qui divise <span style="color:var(--ink-2)">· fragile · 60 %</span></div><span class="mi-pil noir">Séance sur ces compétences →</span> <span style="color:var(--ink-2)">12 · 14 · 16,5 /20</span></div>' +
+        '<div class="mi-carte"><div class="mi-titre">Mes compétences</div>' +
+          '<div class="z g" data-n="2" style="padding:2px 4px">' +
+            '<div class="mi-fam"><b>Produits et quotients</b><span class="mi-pile"><i class="m" style="width:50%"></i><i class="f" style="width:25%"></i></span><span>2/4</span></div>' +
+            '<div class="mi-fam"><b>Termes additifs</b><span class="mi-pile"><i class="m" style="width:25%"></i><i class="t" style="width:25%"></i></span><span>1/4</span></div>' +
+            '<div class="mi-fam"><b>Fonctions réciproques</b><span class="mi-pile"></span><span>0/8</span></div></div>' +
+          '<div class="z g" data-n="3" style="padding:3px;margin-top:6px;color:var(--ink-2)"><b style="color:var(--success)">●</b> Maîtrisée <b style="color:var(--success)">○</b> En bonne voie <b style="color:var(--accent)">●</b> Fragile <b style="color:var(--danger)">●</b> À travailler</div></div>' +
+        '<div class="mi-carte z g" data-n="4"><div class="mi-titre">Mes succès</div><span class="mi-med" style="background:var(--med-bronze)">B</span><span class="mi-med" style="background:var(--med-argent)">A</span><span class="mi-med" style="background:var(--med-or)">O</span> <span style="color:var(--ink-2)">3 paliers obtenus</span></div>' +
+      '</div>' +
+      legende(['Les <b>3 compétences à retravailler</b> en premier, avec une séance prête, et l’évolution de tes notes.',
+               'Toutes les compétences, par famille : la barre montre celles que tu maîtrises.',
+               'Le <b>statut</b> de chaque compétence, calculé sur tes 10 dernières questions.',
+               'Tes <b>succès</b> : bronze, argent, or, platine.']) },
+
+    { nom: 'Fin', rendu: () =>
+      '<div class="tu-centre"><div class="tu-logo">' + logo(true) + '</div><h2>C’est parti !</h2>' +
+      '<p class="tu-texte">Commence par la <b>Découverte des méthodes</b>, puis entraîne-toi avec les <b>séances</b>.</p></div>' +
+      '<div class="tu-info"><span class="tu-ic" aria-hidden="true">⚙</span><span>Pour revoir cette visite : <b>Réglages</b>, puis « Revoir la visite guidée ».</span></div>' +
+      '<div style="display:grid;gap:10px;margin-top:16px"><button type="button" class="btn-primary" style="min-height:48px">Commencer la Découverte →</button>' +
+      '<button type="button" class="btn-secondary" style="min-height:46px" data-fermer>Aller à l’accueil</button></div>',
+      sansPied: true }
+  ];
+
+  /* ---------- Écran Sauvegarde, selon l'appareil ---------- */
+  function ecranSauvegarde() {
+    const a = etat.appareil;
+    let inst;
+    if (a === 'installee' || etat.installee) inst = '<div class="tu-ok">✓ ' + (a === 'installee' ? 'Tu utilises l’application installée.' : 'Application installée. Tu peux continuer la visite ici ou dans l’application.') + '</div>';
+    else if (a === 'fichier') inst = '<div class="tu-install"><h3>Installer l’application</h3><p>Ouverte depuis un fichier de l’ordinateur, l’application ne s’installe pas : ouvre-la depuis son adresse en ligne pour pouvoir l’installer.</p></div>';
+    else if (a === 'ios') inst = '<div class="tu-install"><h3>Installer l’application (conseillé)</h3><p>Elle s’ouvre comme une vraie application, marche sans réseau, et ta progression est protégée.</p>' +
+      (etat.aideIos ? '<ol><li>Touche le bouton <b>Partager</b> (carré avec une flèche) en bas de Safari.</li><li>Choisis « <b>Sur l’écran d’accueil</b> », puis « <b>Ajouter</b> ».</li><li>Ouvre l’application depuis l’écran d’accueil : la visite y reprendra (sans cette étape).</li></ol>' : '') +
+      '<div class="tu-boutons"><button type="button" class="btn-secondary" data-inst>' + (etat.aideIos ? 'Masquer la marche à suivre' : 'Comment l’installer ?') + '</button><button type="button" class="btn-small" data-suiv>Plus tard</button></div></div>';
+    else inst = '<div class="tu-install"><h3>Installer l’application (conseillé)</h3><p>Elle s’ouvre comme une vraie application, marche sans réseau, et ta progression est protégée.</p>' +
+      '<div class="tu-boutons"><button type="button" class="btn-primary" data-inst>Installer maintenant</button><button type="button" class="btn-small" data-suiv>Plus tard</button></div></div>';
+    return '<span class="tu-badge">ÉTAPE 3 · SAUVEGARDE</span><h2>Ta progression est gardée</h2>' +
+      '<p class="tu-texte">La zone « Sauvegarde » est en bas de l’accueil (sur ordinateur : « ⤓ Sauvegarde » dans le sommaire).</p>' +
+      '<div class="mi"><div class="mi-zone" style="background:var(--cle-bg);padding:8px 10px"><div style="display:flex;justify-content:space-between"><b>Sauvegarde</b><b>›</b></div>' +
+        '<div class="z g" data-n="1" style="padding:3px;margin:6px 0">• Ta progression s’enregistre toute seule sur cet appareil, à chaque question.<br>• Dernière copie : le 12 novembre.</div>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:3px"><span class="mi-pil z g" data-n="2">Enregistrer une copie</span><span class="mi-pil">Restaurer une copie</span><span class="mi-pil z" data-n="3">Installer l’application</span></div></div></div>' +
+      legende(['Tout est <b>enregistré automatiquement</b> sur ton téléphone, à chaque question.',
+               '<b>Enregistrer une copie</b> : un fichier de secours (changement de téléphone, nettoyage du navigateur). Un rappel apparaît toutes les 5 séances. « Restaurer une copie » la reprend.',
+               '<b>Installer l’application</b> sur l’écran d’accueil.']) + inst;
+  }
+
+  /* ---------- Affichage d'un écran ---------- */
+  function afficher() {
+    const E = ECRANS[etat.i], n = ECRANS.length;
+    tu.innerHTML = '';
+    const tete = document.createElement('div');
+    tete.className = 'tu-tete';
+    tete.innerHTML = '<div class="tu-points" aria-hidden="true">' + ECRANS.map((x, k) => '<i class="' + (k < etat.i ? 'fait' : k === etat.i ? 'ici' : '') + '"></i>').join('') + '</div>' +
+      '<span class="tu-n">' + (etat.i + 1) + '/' + n + '</span>' + (etat.i < n - 1 ? '<button type="button" class="tu-passer" data-passer>Passer la visite</button>' : '');
+    const corps = document.createElement('div');
+    corps.className = 'tu-corps';
+    corps.innerHTML = E.rendu();
+    tu.appendChild(tete); tu.appendChild(corps);
+    if (!E.sansPied) {
+      const pied = document.createElement('div');
+      pied.className = 'tu-pied';
+      const bloque = E.bloque && E.bloque();
+      pied.innerHTML = (etat.i ? '<button type="button" class="btn-secondary" data-prec>← Précédent</button>' : '<span></span>') +
+        '<button type="button" class="btn-primary" data-suiv' + (bloque ? ' disabled' : '') + '>' + (E.suivant || 'Suivant →') + '</button>';
+      tu.appendChild(pied);
+    }
+    corps.scrollTop = 0;
+    // boutons de la maquette « Aller à un écran »
+    document.querySelectorAll('#mq-etapes button').forEach((b, k) => b.setAttribute('aria-current', k === etat.i ? 'step' : 'false'));
+  }
+  tu.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.c) { etat.classe = b.dataset.c; afficher(); return; }
+    if (b.hasAttribute('data-suiv') && etat.i < ECRANS.length - 1) { etat.i++; afficher(); return; }
+    if (b.hasAttribute('data-prec')) { etat.i--; afficher(); return; }
+    if (b.hasAttribute('data-passer') || b.hasAttribute('data-fermer')) { etat.i = 0; afficher(); alert('Visite fermée : l’accueil de l’application s’affiche (dans la maquette, retour au début).'); return; }
+    if (b.hasAttribute('data-inst')) {
+      if (etat.appareil === 'ios') etat.aideIos = !etat.aideIos;
+      else if (confirm('Simulation de la fenêtre du navigateur : « Installer Équations physique ? »\nOK = installer, Annuler = refuser')) etat.installee = true;
+      afficher();
+    }
+  });
+  // balayage au doigt : gauche = suivant, droite = précédent
+  let x0 = null;
+  tu.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  tu.addEventListener('touchend', e => {
+    if (x0 == null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    const E = ECRANS[etat.i];
+    if (dx < -60 && etat.i < ECRANS.length - 1 && !(E.bloque && E.bloque()) && !E.sansPied) { etat.i++; afficher(); }
+    else if (dx > 60 && etat.i > 0) { etat.i--; afficher(); }
+  });
+
+  // notes : aller à un écran, appareil simulé
+  const et = document.getElementById('mq-etapes');
+  ECRANS.forEach((E, k) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = (k + 1) + '. ' + E.nom;
+    b.addEventListener('click', () => { if (k > 1 && !etat.classe) etat.classe = 'tle'; etat.i = k; afficher(); });
+    et.appendChild(b);
+  });
+  document.querySelectorAll('#mq-sim button').forEach(b => b.addEventListener('click', () => {
+    etat.appareil = b.dataset.a; etat.installee = false; etat.aideIos = false;
+    document.querySelectorAll('#mq-sim button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    etat.i = 3; if (!etat.classe) etat.classe = 'tle';
+    afficher();
+  }));
+  afficher();
+})();
+</script>
+</body>
+</html>
