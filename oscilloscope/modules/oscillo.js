@@ -162,8 +162,9 @@
      ============================================================ */
   function fleche(x, y) {
     // petite flèche circulaire (↻) : le curseur se règle avec le bouton de réglage
-    return `<path d="M${x + 2.2},${y - 1.3} A2.6,2.6 0 1 1 ${x - 1.6},${y - 2.1}" fill="none" stroke="currentColor" stroke-width=".7"/>
-      <path d="M${x + 3.3},${y - 2.9} l-.2,2.5 l-2.3,-.9z" fill="currentColor"/>`;
+    // pointe dans le prolongement de l'arc (corde de sa fin, pas d'angle fixe) ; l'arc part sous la pointe
+    return `<path d="M${x + 2.49},${y - 0.51} A2.6,2.6 0 1 1 ${x - 1.6},${y - 2.1}" fill="none" stroke="currentColor" stroke-width=".7"/>
+      <path d="M${x + 1.47},${y - 2.11} L${x + 3.3},${y - 0.11} L${x + 1.86},${y + 0.58}z" fill="currentColor"/>`;
   }
   // ligne i du menu : titre, case (valeur ou flèche ↻ des curseurs)
   function ligneMenu(i, nom, val, coul) {

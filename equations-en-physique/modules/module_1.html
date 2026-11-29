@@ -198,7 +198,7 @@ const eqStat = (g, d) => `<div class="eq-line-static">${renderStatic(g)}<span cl
 
 // schéma « on divise / multiplie les deux côtés par… » au-dessus de l'éditeur
 function schemaOperation(gauche, droite, od) {
-    const fleche = miroir => `<svg viewBox="0 0 60 46" class="op-arrow-svg${miroir ? ' miroir' : ''}" aria-hidden="true"><path d="M46,4 Q12,10 16,38" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><path d="M16,38 L7,26 M16,38 L25,29" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    const fleche = miroir => `<svg viewBox="0 0 60 46" class="op-arrow-svg${miroir ? ' miroir' : ''}" aria-hidden="true"><path d="M46,4 Q12,10 16,38" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><path d="M8,27 L16,38 L24,27" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
     return `<div class="op-diagram">
         <div class="op-arrow-row op-arrow-row-left">
             <span class="op-arrow-label">${od.label}${od.noteLeft ? `<span class="op-arrow-note">${od.noteLeft}</span>` : ''}</span>${fleche(false)}

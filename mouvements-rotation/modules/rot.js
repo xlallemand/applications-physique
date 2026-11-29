@@ -798,8 +798,12 @@
   // flèche courbe (sens de rotation) : arc de a1 à a2, pointe au bout (a2)
   function arcFleche(cx, cy, r, a1, a2, cls) {
     const x2 = cx + r * Math.cos(rad(a2)), y2 = cy - r * Math.sin(rad(a2));
-    const dir = a2 > a1 ? 1 : -1, at = rad(a2), tx = -Math.sin(at) * dir, ty = -Math.cos(at) * dir;
-    const t = 9, bx = x2 - t * tx, by = y2 - t * ty, l = t * .5;
+    // pointe alignée sur la fin du trait : direction de la corde entre le point de l'arc situé à une
+    // longueur de pointe en arrière et l'extrémité (et non la seule tangente au bout)
+    const dir = a2 > a1 ? 1 : -1, t = 9, ap = a2 - dir * (t / r) * 180 / Math.PI;
+    const xp = cx + r * Math.cos(rad(ap)), yp = cy - r * Math.sin(rad(ap)), n = Math.hypot(x2 - xp, y2 - yp) || 1;
+    const tx = (x2 - xp) / n, ty = (y2 - yp) / n;
+    const bx = x2 - t * tx, by = y2 - t * ty, l = t * .5;
     // l'arc s'arrête à la base de la pointe
     return `<g class="${cls || 'rot-sens'}"><path d="${arc(cx, cy, r, a1, a2 - dir * (t * .8 / r) * 180 / Math.PI)}" fill="none"/>` +
       `<path d="M${f1(x2)},${f1(y2)} L${f1(bx - l * ty)},${f1(by + l * tx)} L${f1(bx + l * ty)},${f1(by - l * tx)} Z" class="rot-sens-p"/></g>`;

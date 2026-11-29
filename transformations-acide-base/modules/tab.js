@@ -659,9 +659,47 @@
     if (document.body) surveiller(); else document.addEventListener('DOMContentLoaded', surveiller);
   }
 
+  /* ---------- Flèches courbes : pointe alignée sur la fin du trait ----------
+     flecheCourbe(pts, o) : pts = points de contrôle d'une courbe de Bézier ({x, y}, 2 = segment,
+     3 = quadratique, 4 = cubique), la pointe est à pts[pts.length − 1].
+     La direction de la pointe est celle du trait sur la longueur de la pointe (de l'extrémité au point
+     de la courbe situé à la distance L), jamais un angle fixe : la pointe prolonge le trait.
+     o = { L : longueur de la pointe (10), w : demi-largeur (5), plein : triangle plein (le trait s'arrête
+     alors à sa base) } ; renvoie { trait, pointe } : attributs d de deux <path>. */
+  function bezier(pts, t) {
+    let p = pts.slice();
+    while (p.length > 1) p = p.slice(1).map((q, k) => ({ x: p[k].x + (q.x - p[k].x) * t, y: p[k].y + (q.y - p[k].y) * t }));
+    return p[0];
+  }
+  // sous-courbe de 0 à t (algorithme de De Casteljau)
+  function couper(pts, t) {
+    const res = [pts[0]];
+    let p = pts.slice();
+    while (p.length > 1) {
+      p = p.slice(1).map((q, k) => ({ x: p[k].x + (q.x - p[k].x) * t, y: p[k].y + (q.y - p[k].y) * t }));
+      res.push(p[0]);
+    }
+    return res;
+  }
+  function flecheCourbe(pts, o) {
+    o = o || {};
+    const L = o.L || 10, w = o.w || 5, f = pts[pts.length - 1];
+    // point de la courbe à la distance L de l'extrémité (recherche en reculant le long de la courbe)
+    let t = 1, p = f;
+    while (t > 0 && Math.hypot(p.x - f.x, p.y - f.y) < L) { t -= 0.002; p = bezier(pts, Math.max(t, 0)); }
+    const d = Math.hypot(f.x - p.x, f.y - p.y) || 1, ux = (f.x - p.x) / d, uy = (f.y - p.y) / d;
+    const bx = f.x - ux * L, by = f.y - uy * L;
+    const r = v => Math.round(v * 10) / 10;
+    const pointe = `M${r(bx - uy * w)},${r(by + ux * w)} L${r(f.x)},${r(f.y)} L${r(bx + uy * w)},${r(by - ux * w)}` + (o.plein ? ' Z' : '');
+    const c = o.plein ? couper(pts, Math.max(t + (1 - t) * 0.2, 0)) : pts;     // trait raccourci sous une pointe pleine
+    const lettre = { 2: 'L', 3: 'Q', 4: 'C' }[c.length];
+    const trait = `M${r(c[0].x)},${r(c[0].y)} ${lettre}` + c.slice(1).map(q => `${r(q.x)},${r(q.y)}`).join(' ');
+    return { trait, pointe };
+  }
+
   window.TAB = Object.assign(window.TAB || {}, {
     fmt, cs, sci, p10, lire, proche, decomposer, H3O, C0, UNITE, MOINS, diagPH, diagC, CALC, G, eq, demo,
     el, secouer, melanger, hasard, entre, champ, champsSci, PARTIES, question, serie, menu, accueil, PLAN, confettis,
-    repere, courbeLog,
+    repere, courbeLog, flecheCourbe,
   });
 })();

@@ -2506,8 +2506,8 @@
      Chaque ligne est alignée sur le signe = ; l'opération faite sur les deux
      membres est écrite à gauche et à droite avec une flèche courbe.
      ============================================================ */
-  const FLECHE = '<svg viewBox="0 0 60 46" class="eqd-svg" aria-hidden="true"><path d="M46,4 Q12,10 16,38" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><path d="M7.7,29.1 L16,38 L21.5,27.1" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  // (pointe symétrique autour de la tangente de la courbe à son extrémité, direction (4, 28) : alignée avec le trait)
+  const FLECHE = '<svg viewBox="0 0 60 46" class="eqd-svg" aria-hidden="true"><path d="M46,4 Q12,10 16,38" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><path d="M8,27 L16,38 L24,27" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  // (pointe symétrique autour de la direction de la fin du trait, prise sur la longueur de la pointe : alignée avec le trait)
   const FLECHE_D = FLECHE.replace('class="eqd-svg"', 'class="eqd-svg eqd-svg-d"');
   // membres d'une étape : nœuds donnés, ou écriture compacte
   function membres(e, g) {

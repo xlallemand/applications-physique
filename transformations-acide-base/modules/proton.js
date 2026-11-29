@@ -415,7 +415,9 @@
       const a = { x: de.left + de.width / 2 - r0.left, y: de.top - r0.top }, b = { x: vers.left + vers.width / 2 - r0.left, y: vers.top - r0.top };
       const hy = Math.min(a.y, b.y) - 26;
       svg.setAttribute('viewBox', `0 0 ${r0.width} ${r0.height}`);
-      svg.innerHTML = `<path d="M${a.x},${a.y} C${a.x},${hy} ${b.x},${hy} ${b.x},${b.y - 4}" class="tab-fl"/><path d="M${b.x - 6},${b.y - 13} L${b.x},${b.y - 3} L${b.x + 6},${b.y - 13}" class="tab-fl"/>`;
+      // pointe alignée sur la fin du trait (TAB.flecheCourbe)
+      const f = TAB.flecheCourbe([a, { x: a.x, y: hy }, { x: b.x, y: hy }, { x: b.x, y: b.y - 3 }], { L: 10, w: 6 });
+      svg.innerHTML = `<path d="${f.trait}" class="tab-fl"/><path d="${f.pointe}" class="tab-fl"/>`;
     }
 
     rendre();
@@ -630,7 +632,9 @@
     if (!r0.width) return;
     const ax = p.left + p.width / 2 - r0.left, ay = p.top - r0.top, bx = q.left + q.width / 2 - r0.left, by = q.top - r0.top + 2;
     svg.setAttribute('viewBox', `0 0 ${r0.width} ${r0.height}`);
-    svg.innerHTML = `<path class="tab-fl" d="M${ax},${ay} C${ax},2 ${bx},2 ${bx},${by}"/><path class="tab-fl" d="M${bx - 5},${by - 8} L${bx},${by} L${bx + 5},${by - 8}"/>`;
+    // pointe alignée sur la fin du trait (TAB.flecheCourbe)
+    const f = TAB.flecheCourbe([{ x: ax, y: ay }, { x: ax, y: 2 }, { x: bx, y: 2 }, { x: bx, y: by }], { L: 8, w: 5 });
+    svg.innerHTML = `<path class="tab-fl" d="${f.trait}"/><path class="tab-fl" d="${f.pointe}"/>`;
   }
   function reaction(zone, gauche, droite, iA, o) {
     o = o || {};

@@ -55,7 +55,8 @@
     const pastille = (x, y, num, mot) => `<circle cx="${x}" cy="${y}" r="15" fill="${ACC}"/><text x="${x}" y="${y + 6}" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">${num}</text>` +
       `<text x="${x + 20}" y="${y + 6}" font-size="19" font-weight="800" fill="${ACC2}">${mot}</text>`;
     // ondes du rayonnement
-    const onde = y => { let d = `M244,${y}`; for (let x = 244; x < 320; x += 4) d += ` L${x + 4},${(y + 4 * Math.sin((x + 4 - 244) / 19 * 2 * Math.PI)).toFixed(1)}`; return fl(d) + pointe(326, y, 0); };
+    // onde amortie sur sa fin : le trait arrive horizontal, dans l'axe de la pointe
+    const onde = y => { let d = `M244,${y}`; for (let x = 244; x < 320; x += 4) d += ` L${x + 4},${(y + 4 * Math.min(1, (316 - x) / 10) * Math.sin((x + 4 - 244) / 19 * 2 * Math.PI)).toFixed(1)}`; return fl(d) + pointe(326, y, 0); };
     const s =
       // bûches
       `<rect x="132" y="224" width="120" height="12" rx="6" fill="${PAP3}" stroke="${ENC2}" stroke-width="1.5" transform="rotate(-12 192 230)"/>` +
@@ -65,8 +66,8 @@
       `<line x1="198" y1="198" x2="290" y2="70" stroke="${ENC2}" stroke-width="10" stroke-linecap="round"/><line x1="198" y1="198" x2="290" y2="70" stroke="${PAP3}" stroke-width="6" stroke-linecap="round"/>` +
       mainTige('translate(294,68) rotate(-54) scale(.85)') + fl('M232,124 L256,91') + pointe(261, 84, -54) +
       // ② convection : l'air chauffé monte (trait plein), l'air froid revient vers le feu (tirets)
-      fl('M186,128 C182,86 150,58 104,54') + pointe(98, 54, 182) + mainOuverte('translate(56,50) scale(.9)') +
-      fl('M48,82 C34,150 70,214 128,222', true) + pointe(136, 223, 6) +
+      fl('M186,128 C182,86 150,58 104,54') + pointe(98, 53.3, 186.5) + mainOuverte('translate(56,50) scale(.9)') +
+      fl('M48,82 C34,150 70,214 128,222', true) + pointe(135.9, 223.4, 10) +
       // ③ rayonnement vers des mains tendues
       onde(168) + onde(192) + onde(216) + mainOuverte('translate(368,192) scale(-.9,.9)') +
       pastille(274, 128, '1', 'conduction') + pastille(58, 150, '2', 'convection') + pastille(232, 246, '3', 'rayonnement');

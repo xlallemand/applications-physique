@@ -97,10 +97,10 @@
       const sx = mx + nx * 6, sy = my + ny * 6;                             // départ : sur la liaison
       const ex = c.x + vx * 10 + nx * 20, ey = c.y + vy * 10 + ny * 20;     // arrivée : contre l'atome
       const qx = (sx + ex) / 2 + nx * 28, qy = (sy + ey) / 2 + ny * 28;     // point de contrôle
-      const tl = Math.hypot(ex - qx, ey - qy) || 1, tx = (ex - qx) / tl, ty = (ey - qy) / tl;   // tangente à l'arrivée
-      const bx = ex - tx * 11, by = ey - ty * 11;
-      s += `<path d="M${sx},${sy} Q${qx},${qy} ${bx},${by}" class="tab-lw-fl"/>`;
-      s += `<path d="M${ex},${ey} L${bx - ty * 5.5},${by + tx * 5.5} L${bx + ty * 5.5},${by - tx * 5.5} Z" class="tab-lw-flp"/>`;
+      // pointe pleine alignée sur la fin du trait (TAB.flecheCourbe)
+      const fl = TAB.flecheCourbe([{ x: sx, y: sy }, { x: qx, y: qy }, { x: ex, y: ey }], { L: 11, w: 5.5, plein: true });
+      s += `<path d="${fl.trait}" class="tab-lw-fl"/>`;
+      s += `<path d="${fl.pointe}" class="tab-lw-flp"/>`;
     });
     const lab = o.label || 'Schéma de Lewis';
     return `<svg viewBox="0 0 ${W} ${H}" class="tab-lw${o.classe ? ' ' + o.classe : ''}" role="img" aria-label="${lab}" style="max-width:${Math.round(W * (o.echelle || 1))}px">${s}</svg>`;

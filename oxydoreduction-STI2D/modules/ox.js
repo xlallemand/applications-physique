@@ -742,10 +742,16 @@
     const t = (x, y, h, opt) => `<text x="${x}" y="${y}" text-anchor="${(opt && opt.a) || 'middle'}" font-size="${(opt && opt.s) || 14}" font-weight="${(opt && opt.w) || 700}" fill="${(opt && opt.c) || INK}">${svgTxt(h, (opt && opt.s) || 14)}</text>`;
     const fl = (x1, y, x2, col, m) => `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${col}" stroke-width="2.5" marker-end="url(#${id}-${m})"/>`;
     // flèche de rotation (3/4 de tour, ouverte en bas) avec le signe des charges au centre
+    // pointe alignée sur la fin du trait : direction de la corde entre le point de l'arc situé à une longueur
+    // de pointe en arrière et l'extrémité (sur ce petit cercle, la tangente au bout ferait un angle visible) ;
+    // l'arc s'arrête sous la pointe
     const rot = (cx, cy, r, horaire, col, m, signe) => {
-      const a0 = (horaire ? 150 : 30) * Math.PI / 180, a1 = a0 + (horaire ? 1 : -1) * 1.5 * Math.PI;
-      const p = a => `${(cx + r * Math.cos(a)).toFixed(1)} ${(cy + r * Math.sin(a)).toFixed(1)}`;
-      return `<path d="M${p(a0)} A${r} ${r} 0 1 ${horaire ? 1 : 0} ${p(a1)}" fill="none" stroke="${col}" stroke-width="2.5" marker-end="url(#${id}-${m})"/>` +
+      const sg = horaire ? 1 : -1, a0 = (horaire ? 150 : 30) * Math.PI / 180, a1 = a0 + sg * 1.5 * Math.PI, L = 11, l = 5;
+      const P = a => [cx + r * Math.cos(a), cy + r * Math.sin(a)], p = a => P(a).map(v => v.toFixed(1)).join(' ');
+      const [x2, y2] = P(a1), [xp, yp] = P(a1 - sg * L / r), n = Math.hypot(x2 - xp, y2 - yp), ux = (x2 - xp) / n, uy = (y2 - yp) / n;
+      const bx = x2 - L * ux, by = y2 - L * uy, f = v => v.toFixed(1);
+      return `<path d="M${p(a0)} A${r} ${r} 0 1 ${horaire ? 1 : 0} ${p(a1 - sg * 7 / r)}" fill="none" stroke="${col}" stroke-width="2.5"/>` +
+        `<path d="M${f(x2)} ${f(y2)} L${f(bx - l * uy)} ${f(by + l * ux)} L${f(bx + l * uy)} ${f(by - l * ux)} Z" fill="${col}"/>` +
         t(cx, cy + 6, signe, { s: 18, w: 800, c: col });
     };
     const xa = 48, xc = 312, yFil = 34, yPont = 216;          // abscisses des électrodes, hauteurs des fils et du pont salin
