@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : questions, acides et bases de Brönsted — Transformations acide-base</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="tab.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="tab.js"></script>
+<script src="proton.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div id="app"></div>
+</div>
+
+<script>
+/* ============================================================
+   10 questions tirées au hasard : demi-équations (H⁺ du bon côté),
+   base ou acide conjugué au clavier (diagnostics sur la charge et les H),
+   couples à connaître, espèces amphotères, couples d'une réaction
+   (exercices 2 et 3).
+   ============================================================ */
+const { F, demi, couple, nomEsp, hasard, melanger, COUPLES } = TAB;
+const NB = ' ';
+const o = (id, label) => ({ id, label });
+const fx = (id, n) => F(id, n);
+// couples « faciles » (une seule fonction acide) et couples d'espèces à plusieurs H
+const SIMPLES = COUPLES.filter(c => ['ethanoique', 'methanoique', 'benzoique', 'lactique', 'ascorbique', 'hypochloreux', 'chlorhydrique', 'nitrique', 'ammonium', 'methylamine'].indexOf(c.id) >= 0);
+const PLUSIEURS = COUPLES.filter(c => ['eau', 'carbonique', 'sulfure', 'oxalique', 'phosphorique'].indexOf(c.id) >= 0);
+
+/* ---------- Groupe 1 : demi-équation ---------- */
+function demiEquation() {
+  const c = hasard(COUPLES), A = fx(c.id, c.n), B = fx(c.id, c.n - 1);
+  const sansCh = B.replace(/<sup>[^<]*<\/sup>$/, '');
+  const opts = [o('ok', `${A} ⇄ ${B} + H<sup>+</sup>`), o('cote', `${A} + H<sup>+</sup> ⇄ ${B}`), o('inv', `${B} ⇄ ${A} + H<sup>+</sup>`)];
+  if (sansCh !== B) opts.push(o('ch', `${A} ⇄ ${sansCh} + H<sup>+</sup>`));
+  return { theme: 'Demi-équation', parties: [{ type: 'choix', q: `Quelle est la demi-équation du couple ${couple(c.id, c.n)} ?`, colonne: true, options: opts, bonne: 'ok',
+    indices: {
+      cote: `H<sup>+</sup> est du mauvais côté : l'acide ${A} <b>libère</b> H<sup>+</sup>, qui apparaît du côté de sa base ${B}. Vérifie : même nombre de H et même charge des deux côtés.`,
+      inv: `L'acide s'écrit à gauche : AH ⇄ A<sup>−</sup> + H<sup>+</sup>. Ici, l'acide est ${A}.`,
+      ch: `La base est écrite sans sa charge : en partant, H<sup>+</sup> emporte une charge +.`,
+    },
+    solution: `<p>${demi(c.id, c.n)}</p>` }] };
+}
+/* ---------- Groupe 2 : conjugué au clavier ---------- */
+const baseConj = liste => () => { const c = hasard(liste); return { theme: 'Base conjuguée', parties: [TAB.partieFormule({ id: c.id, n: c.n, vers: 'base', q: `Écris la base conjuguée de ${fx(c.id, c.n)} (${nomEsp(c.id, c.n)}) : formule et charge.` })], bilan: demi(c.id, c.n) }; };
+const acideConj = liste => () => { const c = hasard(liste); return { theme: 'Acide conjugué', parties: [TAB.partieFormule({ id: c.id, n: c.n - 1, vers: 'acide', q: `Écris l'acide conjugué de ${fx(c.id, c.n - 1)} (${nomEsp(c.id, c.n - 1)}) : formule et charge.` })], bilan: demi(c.id, c.n) }; };
+// ex. 2 : compléter un couple (choix parmi des erreurs classiques)
+function completerCouple() {
+  const c = hasard(PLUSIEURS.concat(SIMPLES)), versBase = Math.random() < .5;
+  const A = fx(c.id, c.n), B = fx(c.id, c.n - 1);
+  const dep = versBase ? A : B, bon = versBase ? B : A;
+  // erreurs : H enlevé sans la charge, charge enlevée sans le H, H ajouté au lieu d'enlevé
+  const sansChargeB = B.replace(/<sup>[^<]*<\/sup>$/, '');
+  const opts = [o('ok', bon)];
+  if (versBase) {
+    if (sansChargeB !== B) opts.push(o('ch', sansChargeB));
+    if (c.n + 1 in TAB.fam(c.id).etats) opts.push(o('sens', fx(c.id, c.n + 1)));
+    if (c.n - 2 in TAB.fam(c.id).etats) opts.push(o('deux', fx(c.id, c.n - 2)));
+  } else {
+    if (c.n - 2 in TAB.fam(c.id).etats) opts.push(o('sens', fx(c.id, c.n - 2)));
+    if (c.n + 1 in TAB.fam(c.id).etats) opts.push(o('deux', fx(c.id, c.n + 1)));
+  }
+  if (opts.length < 3) opts.push(o('ch2', A.replace(/<sup>[^<]*<\/sup>$/, '') === A ? A + '<sup>−</sup>' : A.replace(/<sup>[^<]*<\/sup>$/, '')));
+  return { theme: 'Couples acide/base (exercice 2)', parties: [{ type: 'choix', q: `Complète le couple : ${versBase ? `${A}${NB}/${NB}?` : `?${NB}/${NB}${B}`}`, options: opts, bonne: 'ok',
+    indices: {
+      ch: 'Tu as enlevé H mais pas la charge + : un proton H<sup>+</sup> emporte une charge +.',
+      ch2: 'Seul un H<sup>+</sup> (un H et une charge +) sépare l\'acide de sa base.',
+      sens: versBase ? 'C\'est l\'acide conjugué de ' + A + ', pas sa base : la base a un H<sup>+</sup> de <b>moins</b>.' : 'C\'est la base conjuguée de ' + B + ' : l\'acide a un H<sup>+</sup> de <b>plus</b>.',
+      deux: 'Un seul proton H<sup>+</sup> sépare les deux espèces d\'un couple.',
+    },
+    solution: `<p>${couple(c.id, c.n)} : ${demi(c.id, c.n)}</p>` }] };
+}
+/* ---------- Groupe 3 : couples à connaître, amphotère ---------- */
+function nomCouple() {
+  const L = [['eau', 2, 'eau / ion hydroxyde'], ['eau', 3, 'ion oxonium / eau'], ['carbonique', 2, 'acide carbonique / ion hydrogénocarbonate'], ['ethanoique', 1, 'acide éthanoïque / ion éthanoate'], ['ammonium', 4, 'ion ammonium / ammoniac']];
+  const x = hasard(L), autres = melanger(L.filter(y => y !== x)).slice(0, 3);
+  return { theme: 'Couples à connaître', parties: [{ type: 'choix', q: `Quel est le couple ${x[2]} ?`, options: melanger([o('ok', couple(x[0], x[1]))].concat(autres.map((y, k) => o('a' + k, couple(y[0], y[1]))))), melanger: false, bonne: 'ok',
+    indice: 'Revois le tableau des couples à connaître (cours 2).', solution: `<p>${couple(x[0], x[1])} : ${x[2]}</p>` }] };
+}
+function conjHO() {
+  return { theme: 'Les couples de l\'eau', parties: [{ type: 'choix', q: 'Quel est l\'acide conjugué de l\'ion hydroxyde HO<sup>−</sup> ?', melanger: false,
+    options: melanger([o('ok', 'H<sub>2</sub>O'), o('h3o', 'H<sub>3</sub>O<sup>+</sup>'), o('o2', 'O<sup>2−</sup>'), o('ho', 'HO')]), bonne: 'ok',
+    indices: { h3o: 'H<sub>3</sub>O<sup>+</sup> est l\'acide conjugué de H<sub>2</sub>O, pas de HO<sup>−</sup> : HO<sup>−</sup> + H<sup>+</sup> → H<sub>2</sub>O.', o2: 'O<sup>2−</sup> a un H de moins que HO<sup>−</sup> : l\'acide conjugué en a un de plus.', ho: 'La charge a disparu mais le H n\'a pas été ajouté : HO<sup>−</sup> + H<sup>+</sup> gagne un H <b>et</b> une charge +.' },
+    solution: `<p>${couple('eau', 2)} : ${demi('eau', 2)}</p>` }] };
+}
+function amphotere() {
+  const L = [['H<sub>2</sub>O', true, 'H<sub>3</sub>O<sup>+</sup>/H<sub>2</sub>O et H<sub>2</sub>O/HO<sup>−</sup>'], ['HCO<sub>3</sub><sup>−</sup>', true, 'H<sub>2</sub>CO<sub>3</sub>/HCO<sub>3</sub><sup>−</sup> et HCO<sub>3</sub><sup>−</sup>/CO<sub>3</sub><sup>2−</sup>'],
+    ['HS<sup>−</sup>', true, 'H<sub>2</sub>S/HS<sup>−</sup> et HS<sup>−</sup>/S<sup>2−</sup>'], ['C<sub>2</sub>HO<sub>4</sub><sup>−</sup>', true, 'C<sub>2</sub>H<sub>2</sub>O<sub>4</sub>/C<sub>2</sub>HO<sub>4</sub><sup>−</sup> et C<sub>2</sub>HO<sub>4</sub><sup>−</sup>/C<sub>2</sub>O<sub>4</sub><sup>2−</sup>'],
+    ['NH<sub>4</sub><sup>+</sup>', false, 'NH<sub>4</sub><sup>+</sup>/NH<sub>3</sub> seulement : c\'est un acide'], ['CH<sub>3</sub>COO<sup>−</sup>', false, 'CH<sub>3</sub>COOH/CH<sub>3</sub>COO<sup>−</sup> seulement : c\'est une base'], ['Cl<sup>−</sup>', false, 'HCl/Cl<sup>−</sup> seulement']];
+  const x = hasard(L);
+  return { theme: 'Espèce amphotère', parties: [{ type: 'choix', q: `L'espèce ${x[0]} est-elle amphotère ?`, melanger: false, options: [o('oui', 'oui'), o('non', 'non')], bonne: x[1] ? 'oui' : 'non',
+    indice: 'Une espèce amphotère est l\'acide d\'un couple <b>et</b> la base d\'un autre couple.', solution: `<p>${x[0]} : ${x[2]}.</p>` }] };
+}
+// ex. 3 : couples d'une réaction donnée
+function couplesReaction() {
+  const [a, b] = hasard(TAB.REACTIONS_COURS);
+  const iA = Math.random() < .5 ? 0 : 1, g = iA === 0 ? a : b, d = iA === 0 ? b : a;
+  const eqTxt = TAB.equation(g, d, iA);
+  const cA = couple(a[0], a[1]), cB = couple(b[0], b[1] + 1);
+  const faux1 = `${fx(a[0], a[1])}${NB}/${NB}${fx(b[0], b[1])}`, faux2 = `${fx(b[0], b[1] + 1)}${NB}/${NB}${fx(a[0], a[1] - 1)}`;
+  return { theme: 'Couples d\'une réaction (exercice 3)', enonce: `<p class="tab-f-ligne">${eqTxt}</p>`, parties: [{ type: 'choix', q: 'Quels couples acide/base interviennent ?', colonne: true,
+    options: melanger([o('ok', `${cA} et ${cB}`), o('a', `${faux1} et ${faux2}`), o('b', `${couple(a[0], a[1]).split(NB + '/' + NB).reverse().join(NB + '/' + NB)} et ${cB.split(NB + '/' + NB).reverse().join(NB + '/' + NB)}`)]), melanger: false, bonne: 'ok',
+    indices: { a: 'Un couple réunit un acide et <b>sa</b> base conjuguée : ils ne diffèrent que d\'un H<sup>+</sup>. Un réactif et le produit qu\'il donne forment un couple.', b: 'Dans un couple, on écrit l\'acide en premier.' },
+    solution: `<p>${fx(a[0], a[1])} libère H<sup>+</sup> et devient ${fx(a[0], a[1] - 1)} : couple ${cA}. ${fx(b[0], b[1])} capte H<sup>+</sup> et devient ${fx(b[0], b[1] + 1)} : couple ${cB}.</p>` }] };
+}
+TAB.REACTIONS_COURS = [[['methanoique', 1], ['eau', 1]], [['eau', 3], ['sulfure', 1]], [['ethanoique', 1], ['ammonium', 3]], [['ammonium', 4], ['phosphorique', 0]],
+  [['aspirine', 1], ['eau', 2]], [['ascorbique', 1], ['carbonique', 1]], [['chlorhydrique', 1], ['eau', 2]], [['ammonium', 4], ['eau', 2]]];
+
+function tirage() {
+  const pris = (g, n) => melanger(g).slice(0, n).map(f => f());
+  return [demiEquation(), demiEquation()].concat(
+    pris([baseConj(SIMPLES), baseConj(PLUSIEURS)], 1), pris([acideConj(SIMPLES), acideConj(PLUSIEURS)], 1),
+    [completerCouple(), completerCouple()], pris([nomCouple, conjHO], 2), [amphotere(), couplesReaction()]);
+}
+
+TAB.serie({
+  app: document.getElementById('app'),
+  badge: 'MODULE 1 · QUESTIONS', titre: 'Acides et bases de Brönsted',
+  intro: `<p class="er-contexte">10 questions tirées au hasard : demi-équations, base ou acide conjugué (au clavier de formules : formule <b>et</b> charge), couples à connaître, espèces amphotères, couples d'une réaction.</p>`,
+  questions: tirage,
+  revoir: { href: 'module_1a_cours.html', label: 'Revoir le cours' },
+  suite: { href: 'module_2_manip.html', label: 'Module 2 : l\'échange du proton →' },
+});
+TAB.menu('module_1_questions');
+</script>
+</body>
+</html>

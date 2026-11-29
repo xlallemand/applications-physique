@@ -3,31 +3,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 2 : questions sur le pH — pH</title>
+<title>Module 6 : questions, définition du pH — Transformations acide-base</title>
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
-<link rel="stylesheet" href="ph.css">
+<link rel="stylesheet" href="tab.css">
+<link rel="stylesheet" href="../../assets/equations.css">
 <link rel="stylesheet" href="../../assets/sommaire.css">
 <script src="../../assets/sommaire.js"></script>
 <script src="../../assets/dragdrop.js"></script>
-<script src="ph.js"></script>
-<script src="eq.js"></script>
+<script src="tab.js"></script>
+<script src="../../assets/equations.js"></script>
 </head>
 <body>
 <div id="app-nav"></div>
-<div class="er-page" id="app"></div>
+<div class="er-page">
+  <div id="app"></div>
+</div>
 
 <script>
 /* ============================================================
    10 questions tirées au hasard : 3 sur la définition, 5 calculs
-   (pH ↔ [H3O+]), 2 manipulations de la relation au glisser-déposer.
+   (pH ↔ [H3O+]), 2 manipulations de la relation avec l'éditeur commun EQ.
    ============================================================ */
-const { fmt, sci, hasard, entre, melanger, H3O, UNITE, diagPH, diagC } = PH;
-const M = PH.MOINS;
-const { T, S, P, F, FN, statique } = PH.EQ;
-const tH = T('c', H3O), t0 = T('c0', 'c°'), tp = T('pH', 'pH');
-const fracH = () => F(S(tH), S(t0));
-const eq = (L, R) => PH.EQ.ligne(L, R);
+const { fmt, sci, hasard, entre, melanger, H3O, UNITE, diagPH, diagC, G } = TAB;
+const M = TAB.MOINS;
+// équations figées : écriture compacte de l'éditeur commun EQ (assets/equations.js)
+const eq = t => TAB.eq(t);
 const pHde = c => -Math.log10(c);
 // concentration « jolie » : k × 10⁻ⁿ avec k à deux chiffres significatifs
 const concentration = () => hasard([1.5, 2.0, 2.5, 3.2, 4.0, 5.0, 6.3, 7.9, 8.4]) * Math.pow(10, -entre(2, 11));
@@ -37,20 +38,20 @@ const G1 = [
   function formulePH() {
     return { theme: 'Définition', parties: [{ type: 'choix', q: 'Quelle est la définition du pH ?', colonne: true,
       options: [
-        { id: 'ok', label: eq(P(S(tp)), P(FN('log', fracH()), true)) },
-        { id: 'a', label: eq(P(S(tp)), P(FN('log', fracH()))) },
-        { id: 'b', label: eq(P(S(tp)), P(FN('log', F(S(t0), S(tH))), true)) },
-        { id: 'c', label: eq(P(S(tp)), P(FN('p10', P(fracH(), true)))) }],
+        { id: 'ok', label: eq('pH = - log([c|c0])') },
+        { id: 'a', label: eq('pH = log([c|c0])') },
+        { id: 'b', label: eq('pH = - log([c0|c])') },
+        { id: 'c', label: eq('pH = p10(- [c|c0])') }],
       bonne: 'ok', indice: 'Le pH est positif pour des concentrations plus petites que 1 mol·L<sup>−1</sup> : il faut un signe − devant log.',
       solution: `pH = ${M}log(${H3O} / c°), avec c° = 1 ${UNITE}.` }] };
   },
   function formuleH() {
     return { theme: 'Définition', parties: [{ type: 'choix', q: `Quelle relation permet de calculer ${H3O} à partir du pH ?`, colonne: true,
       options: [
-        { id: 'ok', label: eq(P(S(tH)), P([S(t0), FN('p10', P(S(tp), true))])) },
-        { id: 'a', label: eq(P(S(tH)), P([S(t0), FN('p10', P(S(tp)))])) },
-        { id: 'b', label: eq(P(S(tH)), P([S(t0), FN('log', P(S(tp)))], true)) },
-        { id: 'c', label: eq(P(S(tH)), P([S(tp), FN('p10', P(S(t0), true))])) }],
+        { id: 'ok', label: eq('c = c0 p10(- pH)') },
+        { id: 'a', label: eq('c = c0 p10(pH)') },
+        { id: 'b', label: eq('c = - c0 log(pH)') },
+        { id: 'c', label: eq('c = pH p10(- c0)') }],
       bonne: 'ok', indice: '10<sup>x</sup> est la fonction réciproque de log, et le pH apparaît avec un signe −.',
       solution: `pH = ${M}log(${H3O} / c°) ⇔ ${H3O} = c° × 10<sup>${M}pH</sup>.` }] };
   },
@@ -97,13 +98,13 @@ const G2 = [
   },
   function pHcalc() {
     const c = concentration(), ph = pHde(c);
-    return { theme: 'Calculer un pH', consigne: `${H3O} = ${sci(c, 2)} ${UNITE}. Donne le pH avec une décimale.`, parties: [{ type: 'nombre', label: 'pH =', valeur: ph, tol: .051,
-      diag: v => diagPH(v, ph, c), indice: `pH = ${M}log(${H3O} / c°) : tape ${M}log(${fmt(PH.decomposer(c, 2).m, 1)}×10^(${PH.decomposer(c, 2).e})).`,
+    return { theme: 'Calculer un pH', consigne: `${H3O} = ${sci(c, 2)} ${UNITE}. Donne le pH avec une décimale.`, parties: [{ type: 'nombre', calc: true, label: 'pH =', valeur: ph, tol: .051,
+      diag: v => diagPH(v, ph, c), indice: `pH = ${M}log(${H3O} / c°) : tape ${M}log(${fmt(TAB.decomposer(c, 2).m, 1)}×10^(${TAB.decomposer(c, 2).e})).`,
       solution: `pH = ${M}log(${sci(c, 2)} / 1) = ${fmt(ph, 1)}` }] };
   },
   function mmol() {
     const k = hasard([2.5, 4.0, 6.3, 1.6, 3.2]), c = k * 1e-3, ph = pHde(c);
-    return { theme: 'Calculer un pH', consigne: `${H3O} = ${fmt(k)} mmol·L<sup>−1</sup>. Donne le pH avec une décimale.`, parties: [{ type: 'nombre', label: 'pH =', valeur: ph, tol: .051,
+    return { theme: 'Calculer un pH', consigne: `${H3O} = ${fmt(k)} mmol·L<sup>−1</sup>. Donne le pH avec une décimale.`, parties: [{ type: 'nombre', calc: true, label: 'pH =', valeur: ph, tol: .051,
       diag: v => (Math.abs(v - pHde(k)) < .06 ? `Convertis d'abord en ${UNITE} : ${fmt(k)} mmol·L<sup>−1</sup> = ${fmt(k)} × 10<sup>${M}3</sup> ${UNITE}.` : diagPH(v, ph, c)),
       indice: `1 mmol = 10<sup>${M}3</sup> mol.`, solution: `${fmt(k)} mmol·L<sup>−1</sup> = ${fmt(k)} × 10<sup>${M}3</sup> ${UNITE} ; pH = ${M}log(${fmt(k)} × 10<sup>${M}3</sup>) = ${fmt(ph, 1)}` }] };
   },
@@ -145,28 +146,28 @@ function valeursPH() {
   return { c, c0, pH: -Math.log10(c / c0) };
 }
 const DEMO_H = [
-  { L: P(S(tp)), R: P(FN('log', fracH()), true) },
-  { op: '×(−1)', L: P(S(tp), true), R: P(FN('log', fracH())) },
-  { op: '10<sup>x</sup>', L: P(FN('p10', P(S(tp), true))), R: P(fracH()), texte: '10<sup>log a</sup> = a' },
-  { op: '× c°', L: P([S(t0), FN('p10', P(S(tp), true))]), R: P(S(tH)) },
-  { centre: '⇄', L: P(S(tH)), R: P([S(t0), FN('p10', P(S(tp), true))]), final: true },
+  { eq: 'pH = - log([c|c0])' },
+  { op: '×(−1)', eq: '- pH = log([c|c0])' },
+  { op: '10<sup>x</sup>', eq: 'p10(- pH) = [c|c0]', texte: '10<sup>log a</sup> = a' },
+  { op: '× c°', eq: 'c0 p10(- pH) = c' },
+  { centre: '⇄', eq: 'c = c0 p10(- pH)', final: true },
 ];
 const DEMO_PH = [
-  { L: P(S(tH)), R: P([S(t0), FN('p10', P(S(tp), true))]) },
-  { op: '÷ c°', L: P(fracH()), R: P(FN('p10', P(S(tp), true))) },
-  { op: 'log', L: P(FN('log', fracH())), R: P(S(tp), true), texte: 'log(10<sup>a</sup>) = a' },
-  { op: '×(−1)', L: P(FN('log', fracH()), true), R: P(S(tp)) },
-  { centre: '⇄', L: P(S(tp)), R: P(FN('log', fracH()), true), final: true },
+  { eq: 'c = c0 p10(- pH)' },
+  { op: '÷ c°', eq: '[c|c0] = p10(- pH)' },
+  { op: 'log', eq: 'log([c|c0]) = - pH', texte: 'log(10<sup>a</sup>) = a' },
+  { op: '×(−1)', eq: '- log([c|c0]) = pH' },
+  { centre: '⇄', eq: 'pH = - log([c|c0])', final: true },
 ];
 const G3 = [
   function exprimerH() {
-    return { theme: 'Manipuler la relation', consigne: `Exprime ${H3O} en fonction du pH, par glisser-déposer.`, parties: [{ type: 'equation', eq: {
-      tuiles: [tp, tH, t0], cible: 'c', valeurs: valeursPH, gauche: () => P(S(tp)), droite: () => P(FN('log', fracH()), true), solution: DEMO_H } }],
+    return { theme: 'Manipuler la relation', consigne: `Exprime ${H3O} en fonction du pH, avec l'éditeur d'équations.`, parties: [{ type: 'equation',
+      eq: EQ.exercice({ eq: 'pH = - log([c|c0])', g: G, cible: 'c', valeurs: valeursPH, outils: ['log', 'pow10'] }), etapes: DEMO_H, g: G }],
       bilan: `${H3O} = c° × 10<sup>${M}pH</sup>` };
   },
   function exprimerPH() {
-    return { theme: 'Manipuler la relation', consigne: `Exprime le pH en fonction de ${H3O}, par glisser-déposer.`, parties: [{ type: 'equation', eq: {
-      tuiles: [tp, tH, t0], cible: 'pH', valeurs: valeursPH, gauche: () => P(S(tH)), droite: () => P([S(t0), FN('p10', P(S(tp), true))]), solution: DEMO_PH } }],
+    return { theme: 'Manipuler la relation', consigne: `Exprime le pH en fonction de ${H3O}, avec l'éditeur d'équations.`, parties: [{ type: 'equation',
+      eq: EQ.exercice({ eq: 'c = c0 p10(- pH)', g: G, cible: 'pH', valeurs: valeursPH, outils: ['log', 'pow10'] }), etapes: DEMO_PH, g: G }],
       bilan: `pH = ${M}log(${H3O} / c°)` };
   },
 ];
@@ -176,16 +177,16 @@ function tirage() {
   return pris(G1, 3).concat(pris(G2, 5), melanger(G3).map(f => f()));
 }
 
-PH.serie({
+TAB.serie({
   app: document.getElementById('app'),
-  badge: 'MODULE 2 · QUESTIONS', titre: 'Définition du pH',
-  intro: `<p class="er-contexte">10 questions tirées au hasard : la définition du pH, des calculs de pH et de ${H3O} (garde ta <b>calculatrice</b> à portée de main), puis deux manipulations de la relation par glisser-déposer.</p>
+  badge: 'MODULE 6 · QUESTIONS', titre: 'Définition du pH',
+  intro: `<p class="er-contexte">10 questions tirées au hasard : la définition du pH, des calculs de pH et de ${H3O} (garde ta <b>calculatrice</b> à portée de main), puis deux manipulations de la relation avec l'éditeur d'équations.</p>
     <p class="er-petit" style="margin-top:8px">Glisser-déposer : glisse un outil (×(−1), 10<sup>x</sup>, log) sur un membre puis sur l'autre, la barre de fraction sur une case, une grandeur pour la déplacer (touche-la pour la supprimer) ; ⇄ inverse les deux membres.</p>`,
   questions: tirage,
-  revoir: { href: 'module_2_cours.html', label: 'Revoir le cours' },
+  revoir: { href: 'module_6a_cours.html', label: 'Revoir le cours' },
   suite: { href: 'module_3.html', label: 'Module 3 : exercices →' },
 });
-PH.menu('module_2_questions');
+TAB.menu('module_6_questions');
 </script>
 </body>
 </html>

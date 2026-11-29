@@ -25,7 +25,7 @@ Ne change ni le contenu scientifique ni les fonctionnalités propres à une appl
 <application>/                    dossier au nom court, minuscules, tirets (ex. cinematique, equilibrer-reactions)
   index.html                      accueil de l'application
   modules/
-    <pref>.css                    styles propres à l'application (pref = 2 à 3 lettres : cin, ph, er, av, co)
+    <pref>.css                    styles propres à l'application (pref = 2 à 3 lettres : cin, tab, er, av, co)
     <pref>.js                     moteur : questions, cours par étapes, navigation, accueil
     module_N_cours.html           cours du module N
     module_N_questions.html       série de questions du module N
@@ -143,7 +143,7 @@ Toute page de simulation ou de manipulation (et toute nouvelle page de ce type) 
 
 ### Cours
 
-Cours **par étapes**, écrit avec le **moteur de cours commun** `assets/cours.js` (objet `COURS`, styles `assets/cours.css`, classes préfixées `crs-`) ; seules `cinematique/` (moteur `CIN`), `transport-electricite/` (`TE`), `ph/` (`PH`) et `puissance-active/` (`PH`, copie dans `puissance-active/modules/pa-moteur.js`) gardent leur propre moteur, de même présentation.
+Cours **par étapes**, écrit avec le **moteur de cours commun** `assets/cours.js` (objet `COURS`, styles `assets/cours.css`, classes préfixées `crs-`) ; seules `cinematique/` (moteur `CIN`), `transport-electricite/` (`TE`) et `puissance-active/` (`PH`, copie du moteur de l'ancienne application « pH » dans `puissance-active/modules/pa-moteur.js`) gardent leur propre moteur, de même présentation.
 
 ```js
 const cours = new COURS.Cours(zone, [etape1, etape2, aRetenir], { cle });   // cle : clé du PLAN (application en une seule page)
@@ -256,7 +256,7 @@ const PLAN = [
               { nom: 'Bilan des forces', questions: 'module_2_questions' }] },              // la série, après tous les cours
   { n: 3, titre: 'Exercices d\'entraînement', exercices: 'module_3', exNom: 'Exercices', nbEx: 20 },
 ];
-SOM.init({ nom: 'pH', id: 'ph', cleEx: 'ph-exercices', plan: PLAN });
+SOM.init({ nom: 'Transformations acide-base', id: 'transformations-acide-base', cleEx: 'transformations-acide-base-exercices', plan: PLAN });
 ```
 
 - Types de pages d'une partie, dans cet ordre : `simulation`, `cours`, `exemple`, `questions`, `entrainement` (icônes `▸`, `C`, `Ex`, `Q`, `E`) ; fiche `≡`, exercices `#`. Chaque type vaut la clé de la page (nom du fichier sans `.html`).
@@ -264,7 +264,7 @@ SOM.init({ nom: 'pH', id: 'ph', cleEx: 'ph-exercices', plan: PLAN });
 - `SOM.menu(cle)` dans chaque page : `'accueil'` → bandeau avec le lien vers le portail ; sinon le sommaire, page `cle` encadrée.
 - `SOM.accueil(zone)` sur l'accueil : lignes dépliables, carte « Reprendre ».
 - `SOM.marquer({ fait: true })` en fin de cours, `SOM.marquer({ note })` en fin de série (note sur 20, la meilleure est gardée).
-- `SOM.init` remet la configuration à zéro : un moteur partagé entre applications (ex. `ph.js` chargé par Puissance active) est donc suivi du moteur de l'application, qui rappelle `SOM.init` avec son propre plan.
+- `SOM.init` remet la configuration à zéro : un moteur partagé entre applications (ex. `bilan-forces/modules/bf.js` chargé par Lois de Newton) est donc suivi du moteur de l'application, qui rappelle `SOM.init` avec son propre plan.
 - **Application en une seule page** (`spa: true`) : les clés du plan sont des ancres (`#cours-1`, `#fiche-1`…). L'application appelle `SOM.menu(cle)` à chaque changement d'écran, met l'adresse à jour (`history.pushState`) et ouvre l'écran demandé au chargement et sur `hashchange` : le retour arrière du navigateur reste correct. `SOM.marquer(info, cle)` y prend la clé explicitement.
 - Application d'un seul écran sans cours (simulation) : `SOM.init({ nom, id, plan: [] }); SOM.menu('accueil');` (bandeau vers le portail seul).
 
@@ -394,7 +394,7 @@ Variantes de l'exemple trouvé par l'élève : quand l'exemple est donné sous f
 - **Racines carrées** : toujours avec une fonction `rac(x)` qui dessine le signe √ en SVG étiré à la hauteur du contenu et **relié à la barre** posée sur le contenu, sans espace entre le signe et la barre (modèle : `EC.rac` de `energie-cinetique/modules/ec.js` et ses styles `.racine`, `.racine-signe`, `.racine-sous`, `.racine-lu` de `ec.css`). Jamais de « √(…) » écrit en texte, ni de caractère √ suivi d'un `border-top` (il laisse un espace entre le signe et la barre) ; dans un texte SVG, où `rac` n'est pas utilisable, éviter la formule. Règle valable dans toutes les nouvelles applications, quel que soit le niveau.
 - **Démonstrations et résolutions d'équations : une étape par ligne.** Toute démonstration de cours (encadrés gris), tout exemple traité et toute correction où l'on enchaîne des égalités ou où l'on isole une grandeur s'écrit ligne par ligne, jamais en une seule ligne avec des « ⟺ » à la suite : la relation de départ sur la première ligne ; chaque transformation sur sa propre ligne, commençant par « ⟺ » (ou « = » pour une suite de calcul, « ≈ » pour un arrondi), décalée vers la droite ; l'application numérique et le résultat (en `.c`) sur des lignes à part ; les remarques (« avec v<sub>A</sub> = 0 : », « donc ») sur une ligne de commentaire plus discrète (couleur `--ink-2`, plus petite). Caractères assez grands (≈ 1,1 rem), bon interligne, fond distinct du bloc qui l'entoure (`--sheet` dans un `.cours-bloc`, `--paper` dans un exemple ou une correction), filet à gauche ; une égalité ne se coupe pas (`white-space: nowrap`, le bloc défile horizontalement sur téléphone s'il le faut). Modèle : `ET.demo(lignes)` de `energie-travail/modules/et.js` et la classe `.et-demo` de `et.css`. Une seule égalité courte (formule = application numérique = résultat) peut rester sur une ligne `.crs-calc`. Règle valable dans toutes les nouvelles applications, quel que soit le niveau.
 - Ne jamais insérer de `${…}` dans du HTML « statique » : seuls les gabarits JavaScript (backticks) les évaluent.
-- Saisie d'un nombre : champ `.crs-champ` (moteur commun ; `.ph-champ` dans Cinématique et pH) + bouton **±** (le clavier numérique des téléphones n'a pas toujours de « − »), `inputmode="decimal"`, `autocomplete="off"`, `spellcheck="false"`. Tolérance relative par défaut 0,5 % (ou absolue `tol`). L'unité est dans l'étiquette du champ ; préciser le nombre de chiffres significatifs attendu.
+- Saisie d'un nombre : champ `.crs-champ` (moteur commun ; `.ph-champ` dans Cinématique et dans les séries de Transformations acide-base) + bouton **±** (le clavier numérique des téléphones n'a pas toujours de « − »), `inputmode="decimal"`, `autocomplete="off"`, `spellcheck="false"`. Tolérance relative par défaut 0,5 % (ou absolue `tol`). L'unité est dans l'étiquette du champ ; préciser le nombre de chiffres significatifs attendu.
 - **Icône calculatrice** : à côté d'un champ dont la valeur se **calcule à la calculatrice** (résultat pas évident de tête : 1 / T, quotient ou produit de nombres décimaux, racine, logarithme…), placer après l'unité l'icône `<span class="calc-icone" role="img" aria-label="À calculer à la calculatrice" title="À calculer à la calculatrice"></span>` (classe de `assets/theme.css`, couleur `--ink-2`). Pas d'icône pour une valeur qui se lit, se recopie, se compte ou se calcule de tête (conversion par une puissance de 10, différence de deux graduations, 8 × 0,5…). Règle valable dans toutes les applications, quel que soit le niveau.
 
 ## 8. Tactile, smartphone, souris
@@ -457,7 +457,7 @@ Limite connue : Safari iOS n'est pas testable dans cet environnement ; le dire e
 | Cartes, écrans de fin, confettis | `equilibrer-reactions/modules/er.css` |
 | Sommaire, accueil en lignes, progression, fiches (module commun `SOM`) | `assets/sommaire.js`, `assets/sommaire.css` |
 | Enregistrer / reprendre la progression | `assets/progression.js` (+ `assets/progression.css`) |
-| Exemple de `PLAN` (pages séparées / une seule page) | `ph/modules/ph.js` / `puissances-10/index.html` |
+| Exemple de `PLAN` (pages séparées / une seule page) | `transformations-acide-base/modules/tab.js` / `puissances-10/index.html` |
 | Cours par étapes, « À toi », « Afficher tout le cours » (moteur commun `COURS`) | `assets/cours.js`, `assets/cours.css` |
 | Exemple de cours avec le moteur commun (pages séparées / une seule page / outils `perso`) | `combustions/modules/module_3_cours.html` / `puissances-10/index.html` / `equilibrer-reactions/modules/module_2.html` |
 | Questions, graphiques, exercices | `cinematique/modules/cin.css` |

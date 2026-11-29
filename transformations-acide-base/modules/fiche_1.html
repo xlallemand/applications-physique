@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : fiche récapitulative — Transformations acide-base</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="tab.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="tab.js"></script>
+<script src="proton.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche">
+</div>
+
+<script>
+/* ============================================================
+   Fiche récapitulative du module 1 : Acides et bases de Brönsted. Que du contenu à retenir.
+   ============================================================ */
+const { couple, demi } = TAB;
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card">
+    <span class="er-badge">MODULE 1 · FICHE RÉCAPITULATIVE</span>
+    <h2 class="er-titre">Acides et bases de Brönsted</h2>
+  </div>
+
+  <section class="er-card" id="couple">
+    <h3 class="cours-titre">Proton et ion oxonium</h3>
+    <div class="cle"><p>H<sup>+</sup> : ion hydrogène ou <b>proton</b> (atome H sans son électron). H<sub>3</sub>O<sup>+</sup> : ion <b>oxonium</b>. Dans l'eau : H<sup>+</sup> + H<sub>2</sub>O → H<sub>3</sub>O<sup>+</sup>.</p></div>
+  </section>
+  <section class="er-card">
+    <h3 class="cours-titre">Acide, base, couple</h3>
+    <div class="cle"><p><b>Acide</b> : espèce capable de <b>libérer</b> un proton H<sup>+</sup>. <b>Base</b> : espèce capable de <b>capter</b> un proton H<sup>+</sup>.</p>
+      <p>Le proton, c'est un H <b>et</b> une charge + : un acide qui le libère perd un H et une charge + ; une base qui le capte gagne un H et une charge +.</p>
+      <p class="som-formule">CH<sub>3</sub>COOH (charge 0) → CH<sub>3</sub>COO<sup>−</sup> (charge −1) + H<sup>+</sup></p></div>
+    <div class="cle"><p><b>Couple</b> AH/A<sup>−</sup> (acide et base conjugués, l'acide en premier) ; <b>demi-équation</b> :</p>
+      <p class="som-formule">AH ⇄ A<sup>−</sup> + H<sup>+</sup></p></div>
+  </section>
+  <section class="er-card" id="couples">
+    <h3 class="cours-titre">Couples à connaître ♡</h3>
+    <div class="som-defile"><table class="som-tab">
+      <thead><tr><th>Couple</th><th>Noms</th><th>Demi-équation</th></tr></thead>
+      <tbody>
+        <tr><td>${couple('eau', 2)}</td><td>eau / ion hydroxyde</td><td>${demi('eau', 2)}</td></tr>
+        <tr><td>${couple('eau', 3)}</td><td>ion oxonium / eau</td><td>${demi('eau', 3)}</td></tr>
+        <tr><td>${couple('carbonique', 2)}</td><td>acide carbonique / ion hydrogénocarbonate</td><td>${demi('carbonique', 2)}</td></tr>
+        <tr><td>(CO<sub>2</sub>, H<sub>2</sub>O) / HCO<sub>3</sub><sup>−</sup></td><td>dioxyde de carbone dissous / ion hydrogénocarbonate</td><td>(CO<sub>2</sub>, H<sub>2</sub>O) ⇄ HCO<sub>3</sub><sup>−</sup> + H<sup>+</sup></td></tr>
+        <tr><td>R–COOH / R–COO<sup>−</sup></td><td>acide carboxylique / ion carboxylate</td><td>R–COOH ⇄ R–COO<sup>−</sup> + H<sup>+</sup></td></tr>
+        <tr><td>${couple('ethanoique', 1)}</td><td>acide éthanoïque / ion éthanoate</td><td>${demi('ethanoique', 1)}</td></tr>
+        <tr><td>R–NH<sub>3</sub><sup>+</sup> / R–NH<sub>2</sub></td><td>ion ammonium / amine</td><td>R–NH<sub>3</sub><sup>+</sup> ⇄ R–NH<sub>2</sub> + H<sup>+</sup></td></tr>
+        <tr><td>${couple('ammonium', 4)}</td><td>ion ammonium / ammoniac</td><td>${demi('ammonium', 4)}</td></tr>
+      </tbody></table></div>
+  </section>
+  <section class="er-card">
+    <h3 class="cours-titre">Espèce amphotère</h3>
+    <div class="cle"><p>Acide d'un couple <b>et</b> base d'un autre couple : H<sub>2</sub>O (H<sub>3</sub>O<sup>+</sup>/H<sub>2</sub>O et H<sub>2</sub>O/HO<sup>−</sup>), HCO<sub>3</sub><sup>−</sup>, HS<sup>−</sup>.</p></div>
+  </section>
+  <div class="er-actions som-fiche-liens">
+    <a class="btn-secondary" href="module_1a_cours.html">Revoir le cours</a>
+    <a class="btn-secondary" href="module_1_questions.html">Questions sur les acides et les bases</a>
+  </div>`;
+TAB.menu('fiche_1');
+</script>
+</body>
+</html>

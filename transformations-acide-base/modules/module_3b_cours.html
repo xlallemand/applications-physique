@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : caractère acide ou basique — Transformations acide-base</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="tab.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="tab.js"></script>
+<script src="lewis.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 3 · COURS 2 / 2</span>
+    <h2 class="er-titre">Caractère acide ou basique</h2>
+    <p class="er-contexte">Une liaison polarisée peut se <b>rompre</b>. On en déduit pourquoi un <b>acide carboxylique</b> libère un proton H<sup>+</sup> et pourquoi une <b>amine</b> le capte.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+const { exemple } = COURS;
+const { lewis, LEWIS } = TAB;
+const o = (id, label) => ({ id, label });
+const fig = (cle, nom, opts) => `<figure>${lewis(LEWIS[cle], Object.assign({ label: nom }, opts))}<figcaption>${nom}</figcaption></figure>`;
+
+/* ============================================================
+   Cours par étapes (assets/cours.js)
+   1. Rupture d'une liaison polarisée ; pourquoi CH₃COOH est un acide
+   2. Pourquoi une amine est une base
+   3. Schémas de Lewis : acide carboxylique, ion carboxylate, amine, ion ammonium · À retenir
+   ============================================================ */
+/* ---------- 1. Rupture ; caractère acide ---------- */
+function etape1(c) {
+  const carte = c.carte('1. Rupture d\'une liaison polarisée : le caractère acide');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <p>Une liaison polarisée peut se rompre : l'atome le plus électronégatif <b>récupère les deux électrons</b> du doublet de liaison (il gagne un électron : charge −), l'autre <b>perd son électron</b> (charge +).</p>
+      <div class="cle"><p><b class="cle-titre">Caractère acide.</b> Un acide possède un atome H lié à un atome plus électronégatif que lui (O, N, halogène) : la liaison est polarisée, elle peut se rompre et libérer H<sup>+</sup>.</p></div>
+    </div>
+    ${exemple(`<div class="tab-lw-figs">${fig('ethanoiqueFleche', 'CH<sub>3</sub>–COOH', { u: 78 })}<span class="tab-f-ligne">→</span>${fig('ethanoate', 'CH<sub>3</sub>–COO<sup>−</sup>')}<span class="tab-f-ligne">+ H<sup>+</sup></span></div>
+      <p><b>Ce qu'il faut répondre à la question « Expliquer pourquoi CH<sub>3</sub>COOH est un acide » :</b> O est plus électronégatif que H, la liaison O–H est polarisée (O<sup>δ−</sup>, H<sup>δ+</sup>). Elle peut se rompre : O garde le doublet de la liaison (il a gagné un électron : ⊖) et H part sans son électron, sous forme de H<sup>+</sup> (il a perdu un électron : ⊕). CH<sub>3</sub>COOH peut donc libérer un proton H<sup>+</sup> : c'est un acide.</p>`, 'Exemple du cours')}`);
+  c.aToi(carte, [
+    { titre: 'Toucher le H acide', enonce: '<p class="er-consigne">L\'acide lactique contient un groupe hydroxyle –OH et un groupe carboxyle –COOH.</p>',
+      parties: [TAB.partieHAcide('lactique', { bon: 7, label: 'Schéma de Lewis de l\'acide lactique',
+        diag: { 3: 'Ce H est lié à un O, mais c\'est celui du groupe hydroxyle d\'un alcool : il ne part pas. Le H acide est celui du groupe carboxyle –COOH.' },
+        solution: '<p>Le H du groupe carboxyle –COOH : la liaison O–H est polarisée et le groupe carboxyle libère H<sup>+</sup> facilement.</p>' })] },
+    { parties: [{ type: 'choix', q: 'Lors de la rupture de la liaison O<sup>δ−</sup>–H<sup>δ+</sup> :', colonne: true, melanger: false,
+      options: [o('ok', 'O garde les deux électrons de la liaison et devient ⊖ ; H part sous forme de H<sup>+</sup>'), o('a', 'H garde les deux électrons et devient H<sup>−</sup>'), o('b', 'chaque atome garde un électron')], bonne: 'ok',
+      indices: { a: 'C\'est l\'atome le plus électronégatif qui récupère le doublet : ici O.', b: 'La liaison polarisée se rompt en laissant le doublet à l\'atome le plus électronégatif.' },
+      solution: '<p>O, plus électronégatif, récupère le doublet (⊖) ; H perd son électron : H<sup>+</sup>.</p>' }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Caractère basique d'une amine ---------- */
+function etape2(c) {
+  const carte = c.carte('2. Pourquoi une amine est une base');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Caractère basique.</b> L'atome d'azote d'une amine porte un <b>doublet non liant</b>. Ce doublet peut capter un proton H<sup>+</sup> en formant une liaison N–H : R–NH<sub>2</sub> + H<sup>+</sup> → R–NH<sub>3</sub><sup>+</sup>.</p>
+        <p>Dans l'ion obtenu, N porte une charge ⊕ : il met en commun son doublet avec H, il « a perdu un électron ».</p></div>
+    </div>
+    ${exemple(`<div class="tab-lw-figs">${fig('methylamine', 'CH<sub>3</sub>–NH<sub>2</sub>')}<span class="tab-f-ligne">+ H<sup>+</sup> →</span>${fig('methylammonium', 'CH<sub>3</sub>–NH<sub>3</sub><sup>+</sup>')}</div>
+      <p class="er-petit">Question de bac (non posée en devoir en début d'année) : « Expliquer pourquoi une amine est une base » : le doublet non liant de N peut capter un proton H<sup>+</sup>.</p>`)}`);
+  c.aToi(carte, [
+    { parties: [{ type: 'choix', q: 'Ce qui permet à l\'ammoniac NH<sub>3</sub> de capter un proton H<sup>+</sup>, c\'est :', colonne: true, melanger: false,
+      options: [o('ok', 'le doublet non liant de l\'atome d\'azote'), o('a', 'ses trois atomes H'), o('b', 'la charge + de l\'azote')], bonne: 'ok',
+      indices: { a: 'Les H ne captent rien : ce sont eux qui partent d\'un acide.', b: 'NH<sub>3</sub> n\'est pas chargé.' },
+      solution: '<p>Le doublet non liant de N forme une liaison avec H<sup>+</sup> : NH<sub>3</sub> + H<sup>+</sup> → NH<sub>4</sub><sup>+</sup>.</p>' }] },
+    { parties: [{ type: 'choix', q: 'La pyridine (exercice 9) ne possède que des H liés à des atomes de carbone, et un atome N avec un doublet non liant. Elle peut avoir un caractère :', colonne: true, melanger: false,
+      options: [o('b', 'basique seulement'), o('a', 'acide seulement'), o('ab', 'acide et basique')], bonne: 'b',
+      indices: { a: 'Ses H sont tous liés à C : les liaisons C–H ne sont pas polarisées, aucun H<sup>+</sup> ne peut partir.', ab: 'Ses H sont tous liés à C : aucun ne peut partir.' },
+      solution: '<p>Aucun H acide (tous liés à C) ; le doublet non liant de N peut capter H<sup>+</sup> : caractère basique.</p>' }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 3. Schémas de Lewis à connaître ---------- */
+function etape3(c) {
+  const carte = c.carte('3. Schémas de Lewis à savoir représenter');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <p>Un ion se dessine comme une molécule, avec sa <b>charge</b> (⊕ ou ⊖) sur l'atome qui la porte, et tous ses doublets non liants.</p>
+      <div class="tab-lw-figs">${fig('ethanoique', 'acide carboxylique : CH<sub>3</sub>–COOH')}${fig('ethanoate', 'ion carboxylate : CH<sub>3</sub>–COO<sup>−</sup>')}</div>
+      <div class="tab-lw-figs">${fig('methylamine', 'amine : CH<sub>3</sub>–NH<sub>2</sub>')}${fig('methylammonium', 'ion ammonium : CH<sub>3</sub>–NH<sub>3</sub><sup>+</sup>')}</div>
+      <div class="cle"><p>Dans l'ion carboxylate, l'O qui a perdu H porte <b>trois</b> doublets non liants et la charge ⊖. Dans l'ion ammonium, N n'a <b>plus</b> de doublet non liant et porte la charge ⊕.</p></div>
+    </div>`);
+  const sansCharge = m => ({ atomes: m.atomes.map(a => Object.assign({}, a, { q: null })), liaisons: m.liaisons });
+  const deuxDoublets = { atomes: LEWIS.ethanoate.atomes.map((a, i) => (i === 3 ? Object.assign({}, a, { d: [90, -90] }) : a)), liaisons: LEWIS.ethanoate.liaisons };
+  const avecDoublet = { atomes: LEWIS.methylammonium.atomes.map((a, i) => (i === 1 ? Object.assign({}, a, { d: [135] }) : a)), liaisons: LEWIS.methylammonium.liaisons };
+  c.aToi(carte, [
+    { parties: [{ type: 'choix', q: 'Quel est le schéma de Lewis de l\'ion éthanoate CH<sub>3</sub>–COO<sup>−</sup> ?', melanger: true,
+      options: [o('ok', lewis(LEWIS.ethanoate, { u: 40 })), o('q', lewis(sansCharge(LEWIS.ethanoate), { u: 40 })), o('d', lewis(deuxDoublets, { u: 40 }))], bonne: 'ok',
+      indices: { q: 'Il manque la charge ⊖ : l\'ion porte une charge −.', d: 'L\'O qui a perdu H a gardé le doublet de la liaison : il porte trois doublets non liants.' },
+      solution: '<p>L\'O qui a perdu H porte 3 doublets non liants et la charge ⊖.</p>' }] },
+    { parties: [{ type: 'choix', q: 'Quel est le schéma de Lewis de l\'ion méthylammonium CH<sub>3</sub>–NH<sub>3</sub><sup>+</sup> ?', melanger: true,
+      options: [o('ok', lewis(LEWIS.methylammonium, { u: 40 })), o('q', lewis(sansCharge(LEWIS.methylammonium), { u: 40 })), o('d', lewis(avecDoublet, { u: 40 }))], bonne: 'ok',
+      indices: { q: 'Il manque la charge ⊕ portée par N.', d: 'Le doublet non liant de N a servi à capter H<sup>+</sup> : il est devenu la liaison N–H.' },
+      solution: '<p>N forme 4 liaisons, n\'a plus de doublet non liant et porte la charge ⊕.</p>' }] },
+  ]);
+  return carte;
+}
+
+/* ---------- À retenir ---------- */
+function aRetenir(c) {
+  const carte = c.carte('À retenir');
+  c.ajouter(carte, `<div class="cle"><p><b class="cle-titre">Caractère acide.</b> Un H lié à un atome plus électronégatif (O, N…) : la liaison polarisée peut se rompre, l'atome électronégatif garde le doublet (⊖), H part sous forme de H<sup>+</sup>.</p></div>
+    <div class="cle"><p><b class="cle-titre">Caractère basique.</b> Un doublet non liant (celui de N dans une amine) capte H<sup>+</sup> : R–NH<sub>2</sub> + H<sup>+</sup> → R–NH<sub>3</sub><sup>+</sup>, N devient ⊕.</p></div>
+    <div class="cle"><p><b class="cle-titre">Schémas de Lewis</b> d'un acide carboxylique, d'un ion carboxylate (O ⊖ avec 3 doublets), d'une amine (N avec 1 doublet), d'un ion ammonium (N ⊕, sans doublet).</p></div>
+    <div class="er-actions">
+      <a class="btn-primary" style="text-decoration:none" href="module_3_questions.html">Questions sur la polarisation →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#caractere">Fiche récapitulative</a>
+    </div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+TAB.menu('module_3b_cours');
+</script>
+</body>
+</html>

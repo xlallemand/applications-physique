@@ -3,31 +3,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 1 : fiche récapitulative — pH</title>
+<title>Module 5 : fiche récapitulative — Transformations acide-base</title>
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
-<link rel="stylesheet" href="ph.css">
+<link rel="stylesheet" href="tab.css">
 <link rel="stylesheet" href="../../assets/sommaire.css">
 <script src="../../assets/sommaire.js"></script>
-<script src="ph.js"></script>
+<script src="tab.js"></script>
 </head>
 <body>
 <div id="app-nav"></div>
-<div class="er-page som-fiche" id="fiche"></div>
+<div class="er-page som-fiche" id="fiche">
+</div>
 
 <script>
 /* ============================================================
-   Fiche récapitulative du module 1 : définition de log,
+   Fiche récapitulative du module 5 (reprise de l'application « pH ») : définition de log,
    courbe, propriétés.
    ============================================================ */
-const M = PH.MOINS;
+const M = TAB.MOINS;
 document.getElementById('fiche').innerHTML = `
   <div class="er-card">
-    <span class="er-badge">MODULE 1 · FICHE RÉCAPITULATIVE</span>
+    <span class="er-badge">MODULE 5 · FICHE RÉCAPITULATIVE</span>
     <h2 class="er-titre">La fonction logarithme décimal</h2>
   </div>
 
-  <section class="er-card">
+  <section class="er-card" id="definition">
     <h3 class="cours-titre">Définition</h3>
     <div class="cle"><p><b class="cle-titre">log, réciproque de 10<sup>x</sup>.</b></p>
       <p class="ph-formule">y = log(x) &nbsp;⇔&nbsp; x = 10<sup>y</sup></p>
@@ -38,7 +39,7 @@ document.getElementById('fiche').innerHTML = `
 
   <section class="er-card">
     <h3 class="cours-titre">La courbe</h3>
-    ${PH.courbeLog(innerWidth < 560 ? { reperes: true, w: 380, h: 300 } : { reperes: true }).svg}
+    ${TAB.courbeLog(innerWidth < 560 ? { reperes: true, w: 380, h: 300 } : { reperes: true }).svg}
     <div class="cle"><ul class="er-liste" style="margin:0">
       <li>log est définie pour <b>x &gt; 0</b> et <b>croissante</b> ;</li>
       <li>log 1 = <b>0</b> et log 10 = <b>1</b> ; log x &lt; 0 si 0 &lt; x &lt; 1, log x &gt; 0 si x &gt; 1 ;</li>
@@ -47,7 +48,7 @@ document.getElementById('fiche').innerHTML = `
     <p>Sur une <b>échelle logarithmique</b>, chaque puissance de 10 occupe la même place : on voit en même temps des valeurs très petites et très grandes (pH, décibels…).</p>
   </section>
 
-  <section class="er-card">
+  <section class="er-card" id="proprietes">
     <h3 class="cours-titre">Propriétés (a &gt; 0, b &gt; 0, n entier)</h3>
     <div class="cle">
       <p class="ph-formule">log(a × b) = log a + log b</p>
@@ -59,10 +60,10 @@ document.getElementById('fiche').innerHTML = `
   </section>
 
   <div class="er-actions som-fiche-liens">
-    <a class="btn-secondary" href="module_1_cours.html">Revoir le cours</a>
-    <a class="btn-secondary" href="module_1_questions.html">Questions sur la fonction log</a>
+    <a class="btn-secondary" href="module_5a_cours.html">Revoir le cours</a>
+    <a class="btn-secondary" href="module_5_questions.html">Questions sur la fonction log</a>
   </div>`;
-PH.menu('fiche_1');
+TAB.menu('fiche_5');
 </script>
 </body>
 </html>

@@ -1,20 +1,33 @@
 /* ============================================================
-   Moteur de l'application « pH » (Terminale)
+   Moteur de l'application « Transformations acide-base » (Terminale spécialité)
 
-   PH.fmt, PH.sci, PH.lire    écriture et lecture des nombres (virgule, × 10ⁿ)
-   PH.H3O, PH.C0, PH.UNITE    écritures communes ([H₃O⁺], c°, mol·L⁻¹)
-   PH.PARTIES                 parties de question : 'choix', 'nombre', 'sci',
-                              'tableau', 'equation' (glisser-déposer, voir eq.js)
-   PH.question(zone, q, cb)   question en plusieurs parties
-   PH.serie(opts)             série de questions notée sur 20 (questions des modules 1 et 2)
-   PH.aToi(zone, parties)     « À toi » dans les cours : il faut réussir pour continuer
-   PH.Cours                   cours par étapes (une étape réussie fait apparaître la suivante)
-   PH.diagPH, PH.diagC        erreurs fréquentes sur un pH ou une concentration
-   PH.menu(cle)               sommaire de toute l'application (assets/sommaire.js)
-   PH.accueil(zone)           accueil : une ligne dépliable par module
+   Repris du moteur de l'application « pH » (ph.js ; application supprimée :
+   son contenu est maintenant dans les modules 5, 6 et 7 de cette application).
+   Les cours utilisent le moteur commun assets/cours.js (COURS) ; les équations
+   à manipuler, l'éditeur commun assets/equations.js (EQ) à la place de
+   l'ancien éditeur eq.js de « pH ».
 
+   TAB.fmt, TAB.cs, TAB.sci, TAB.lire, TAB.proche   écriture et lecture des nombres
+   TAB.H3O, TAB.C0, TAB.UNITE  écritures communes ([H₃O⁺], c°, mol·L⁻¹)
+   TAB.G                       libellés des grandeurs pour EQ ({ pH, c, c0 })
+   TAB.eq(texte, g)            équation figée (HTML) à partir de l'écriture compacte de EQ (puis EQ.finir)
+   TAB.demo(lignes)            démonstration, une étape par ligne (« = », « ⟺ » décalés, « > » commentaire)
+   TAB.CALC                    icône calculatrice (charte §7)
+   TAB.PARTIES                 parties de question : 'choix', 'nombre' (p.calc : icône calculatrice),
+                               'sci' (icône calculatrice sauf p.sansCalculatrice), 'tableau' (exercice 11),
+                               'equation' (éditeur EQ : p.eq = EQ.exercice(…), p.etapes, p.g),
+                               'perso' (p.monter(zone, api) : outils de proton.js, lewis.js, EQ.partie)
+   TAB.question(zone, q, cb, mode)   question en plusieurs parties (série, exercice)
+   TAB.serie(opts)             série de questions notée sur 20
+   TAB.diagPH, TAB.diagC       erreurs fréquentes sur un pH ou une concentration
+   TAB.repere, TAB.courbeLog   repère et courbe de la fonction log (SVG)
+   TAB.PLAN, TAB.menu(cle), TAB.accueil(zone)   navigation (assets/sommaire.js)
+
+   Autres fichiers du moteur : proton.js (espèces, manipulation de l'échange
+   du proton H⁺, clavier de formules), lewis.js (schémas de Lewis, polarisation).
    Les styles des cartes, boutons et écrans de fin viennent de
-   equilibrer-reactions/modules/er.css (même présentation).
+   equilibrer-reactions/modules/er.css ; ceux des questions de tab.css
+   (classes ph-… reprises de l'application « pH », classes tab-… propres).
    ============================================================ */
 (function () {
   'use strict';
@@ -178,6 +191,7 @@
     const ch = champ({ entier: p.entier, signe: p.signe });
     d.appendChild(ch.el);
     if (p.unite) d.appendChild(el('span', 'ph-unite', p.unite));
+    if (p.calc) d.insertAdjacentHTML('beforeend', CALC);
     zone.appendChild(d);
     const bVal = boutonValider(zone);
     ch.input.addEventListener('input', () => api.effacer());
@@ -239,6 +253,7 @@
     const s = champsSci(true);
     d.appendChild(s.el);
     if (p.unite) d.appendChild(el('span', 'ph-unite', p.unite));
+    if (!p.sansCalculatrice) d.insertAdjacentHTML('beforeend', CALC);
     zone.appendChild(d);
     const bVal = boutonValider(zone);
     [s.a.input, s.n.input].forEach(i => {
@@ -265,6 +280,7 @@
   // Tableau [H₃O⁺] / pH (exercice 11) : p.cols [{ c, ph, trouver: 'c' | 'ph' }]
   // Une colonne par case du tableau du cours ; sur smartphone, les colonnes passent à la ligne.
   function pTableau(zone, p, api) {
+    if (p.calc) zone.appendChild(el('p', 'er-petit', `${CALC} Avec la calculatrice.`));
     const g = el('div', 'ph-tab');
     zone.appendChild(g);
     const cases = p.cols.map((col, k) => {
@@ -324,19 +340,15 @@
     };
   }
 
-  // Manipulation d'une équation par glisser-déposer (eq.js) : p.eq = configuration de PH.Editeur
+  // Manipulation d'une équation avec l'éditeur commun EQ (assets/equations.js) :
+  // p.eq = EQ.exercice({ eq, g, cible, valeurs, outils, aides }), p.etapes (correction : étapes de EQ.demo), p.g
   function pEquation(zone, p, api) {
-    const d = el('div');
-    zone.appendChild(d);
-    let fini = false;
-    const ed = new window.PH.Editeur(d, Object.assign({}, p.eq, {
-      onErreur: () => { if (!fini) api.compterErreur(); },
-      onResolu: () => { fini = true; api.reussi(true); },
-    }));
-    return { montrer() { fini = true; ed.montrerSolution(); } };
+    return window.EQ.partie(p.eq, { etapes: p.etapes, g: p.g }).monter(zone, api);
   }
+  // Outil propre à l'application (manipulation du proton, schéma de Lewis…) : p.monter(zone, api) → { montrer() }
+  function pPerso(zone, p, api) { return p.monter(zone, api); }
 
-  const PARTIES = { choix: pChoix, nombre: pNombre, sci: pSci, tableau: pTableau, equation: pEquation };
+  const PARTIES = { choix: pChoix, nombre: pNombre, sci: pSci, tableau: pTableau, equation: pEquation, perso: pPerso };
 
   /* ============================================================
      UNE QUESTION : parties successives
@@ -348,7 +360,7 @@
      cb.fin(points) : 2 sans erreur, 1 après au moins une erreur, 0 si une réponse est affichée
      ============================================================ */
   // « Afficher tout le cours » : les questions et les « À toi » en cours s'inscrivent ici ;
-  // quand l'élève demande tout le cours, chacun se déplie (PH.tout reste vrai ensuite)
+  // quand l'élève demande tout le cours, chacun se déplie (TAB.tout reste vrai ensuite)
   const vivants = new Set();
   function question(zone, q, cb, mode) {
     mode = mode || 'serie';
@@ -367,7 +379,7 @@
     };
     function partie() {
       const p = q.parties[rendues++];
-      window.PH.partieEnCours = p;          // partie en cours (utile pour vérifier l'application)
+      window.TAB.partieEnCours = p;          // partie en cours (utile pour vérifier l'application)
       const d = el('div', 'ph-partie', `${p.q ? `<p class="ph-partie-q">${p.q}</p>` : ''}<div class="ph-partie-zone"></div><div class="ph-partie-retour"></div>
         <div class="ph-partie-aide${mode === 'cours' && !deplie ? ' hidden' : ''}"><button type="button" class="btn-small">${libAide}</button></div>`);
       zone.appendChild(d);
@@ -386,6 +398,7 @@
         reussi(silencieux) { terminer(false, silencieux); },
       };
       const ctx = PARTIES[p.type](d.querySelector('.ph-partie-zone'), p, api);
+      if (window.EQ) window.EQ.finir(d);
       bRep.onclick = () => { if (finie) return; ctx.montrer(); etat.vue = true; terminer(true); };
       function terminer(vue, silencieux) {
         finie = true;
@@ -415,7 +428,7 @@
     }
     if (mode === 'cours') vivants.add(inst);
     partie();
-    if (mode === 'cours' && window.PH.tout) inst.deplier();
+    if (mode === 'cours' && window.TAB.tout) inst.deplier();
   }
 
   /* ============================================================
@@ -442,7 +455,7 @@
       if (window.DragDrop) window.DragDrop.cleanupGhosts();
       if (idx >= qs.length) return fin();
       const q = qs[idx];
-      window.PH.questionEnCours = q;          // question en cours (utile pour vérifier l'application)
+      window.TAB.questionEnCours = q;          // question en cours (utile pour vérifier l'application)
       app.innerHTML = `<div class="er-card"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">${opts.titre}</h2>
           <p class="er-meta">Question ${idx + 1}/${qs.length} · Score : <b data-a="score">${pts(score)}</b></p>
           <div class="progress-bar"><div class="progress-fill" style="width:${Math.round(idx / qs.length * 100)}%"></div></div></div>
@@ -493,144 +506,60 @@
     intro();
   }
 
-  /* ============================================================
-     « À TOI » DANS LES COURS
-     Une suite de petites questions sans points ; onFini() quand
-     toutes sont réussies (ou leur réponse affichée).
-     items = [{ titre, parties: [p] }]
-     ============================================================ */
-  function aToi(zone, items, onFini) {
-    const box = el('div', 'ph-atoi');
-    box.innerHTML = '<div class="ph-atoi-tete"><p class="ph-atoi-t">À toi</p></div>';
-    zone.appendChild(box);
-    let i = 0, deplie = false, termine = false;
-    // « Afficher tout le cours » : toutes les questions restantes, puis la suite du cours
-    const inst = {
-      deplier() {
-        if (deplie) return;
-        deplie = true;
-        while (i < items.length) rendre(i++);
-        finir();
-      },
-    };
-    function finir() {
-      if (termine) return;
-      termine = true;
-      vivants.delete(inst);
-      if (onFini) onFini();
-    }
-    function rendre(k) {
-      const it = items[k];
-      const d = el('div', 'ph-atoi-q', `${it.titre ? `<p class="ph-atoi-titre">${it.titre}</p>` : ''}<div></div>`);
-      box.appendChild(d);
-      question(d.lastElementChild, it, { fin() { if (!deplie) suivant(); } }, 'cours');
-      if (k > 0 && !deplie) setTimeout(() => d.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
-    }
-    function suivant() {
-      if (i >= items.length) { finir(); return; }
-      rendre(i++);
-    }
-    vivants.add(inst);
-    suivant();
-    if (window.PH.tout) inst.deplier();
-    return box;
-  }
 
   /* ============================================================
-     COURS PAR ÉTAPES (modèle : module 1 de « Équilibrer une réaction »)
-     const cours = new PH.Cours(zone, [ (c) => { … }, … ]);
-     Chaque étape reçoit l'objet cours et construit sa carte avec
-     cours.carte(titre), cours.ajouter(carte, html), puis appelle
-     cours.continuer(carte) pour proposer l'étape suivante.
+     ÉCRITURES ET ÉQUATIONS (éditeur commun EQ)
      ============================================================ */
-  function Cours(zone, etapes) {
-    this.zone = zone; this.etapes = etapes; this.n = 0; this.attente = null; this.bouton = null;
-    vivants.add(this);
-    this.lancer(0);
-    this.boutonTout();
+  // icône calculatrice après l'unité d'un champ (charte §7)
+  const CALC = '<span class="calc-icone" role="img" aria-label="À calculer à la calculatrice" title="À calculer à la calculatrice"></span>';
+  // grandeurs de la relation du pH pour EQ : [H₃O⁺] et c° en caractères droits (espèce chimique, constante)
+  const G = { pH: 'pH', c: '<span class="eq-droit">' + H3O + '</span>', c0: '<span class="eq-droit">c°</span>', cc: 'c' };
+  /* Démonstration ou résolution d'équation : une étape par ligne (repris de energie-travail, ET.demo).
+     lignes : tableau de chaînes HTML ; une ligne qui commence par « = », « ⟺ », « ⟹ » ou « ≈ » est décalée,
+     une ligne qui commence par « > » est un commentaire */
+  const demo = lignes => `<div class="tab-demo">${lignes.filter(Boolean).map(l => {
+    const t = String(l).trim();
+    if (t[0] === '>') return `<p class="tab-demo-com">${t.slice(1).trim()}</p>`;
+    return /^(=|⟺|⟹|≈)/.test(t) ? `<p class="tab-demo-suite">${t}</p>` : `<p>${t}</p>`;
+  }).join('')}</div>`;
+  // équation figée à partir de l'écriture compacte de EQ : eq('pH = - log([c|c0])')
+  function eq(texte, g) {
+    const q = window.EQ.lire(texte, g || G);
+    return `<span class="tab-eq">${window.EQ.ligne(q.left, q.right)}</span>`;
   }
-  Cours.prototype.carte = function (titre) {
-    const c = el('section', 'er-card er-etape');
-    c.innerHTML = `<h3 class="cours-titre">${titre}</h3>`;
-    this.zone.appendChild(c);
-    return c;
-  };
-  Cours.prototype.ajouter = function (parent, html) {
-    const d = el('div', null, html);
-    parent.appendChild(d);
-    return d;
-  };
-  Cours.prototype.lancer = function (n) {
-    this.n = n;
-    const c = this.etapes[n](this);
-    // dernière étape atteinte : cours terminé (sommaire, accueil)
-    if (n === this.etapes.length - 1) { this.toutEstAffiche(); SOM.marquer({ fait: true }); }
-    return c;
-  };
-  // bouton « Continuer » : affiche l'étape suivante et la fait défiler à l'écran
-  // (quand tout le cours est affiché, l'étape suivante apparaît directement)
-  Cours.prototype.continuer = function (parent, texte) {
-    if (this.n + 1 >= this.etapes.length) return;
-    if (window.PH.tout) { this.lancer(this.n + 1); return; }
-    const d = this.ajouter(parent, `<div class="er-suite"><button type="button" class="btn-primary">${texte || 'Continuer →'}</button></div>`);
-    this.attente = d;
-    d.querySelector('button').onclick = () => this.suivante(true);
-  };
-  Cours.prototype.suivante = function (defiler) {
-    const d = this.attente;
-    if (!d) return;
-    this.attente = null;
-    d.remove();
-    if (defiler) {
-      // évite qu'un double appui sur « Continuer » réponde à l'étape suivante
-      this.zone.style.pointerEvents = 'none';
-      setTimeout(() => { this.zone.style.pointerEvents = ''; }, 400);
-    }
-    const c = this.lancer(this.n + 1);
-    if (c && defiler) setTimeout(() => c.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
-  };
-  Cours.prototype.deplier = function () { this.suivante(false); };
-
-  // bouton « Afficher tout le cours », dans le premier « À toi », près de la première question
-  Cours.prototype.boutonTout = function () {
-    const tete = this.zone.querySelector('.ph-atoi-tete');
-    if (!tete) return;
-    const b = el('button', 'btn-small ph-tout', 'Afficher tout le cours');
-    b.type = 'button';
-    b.title = 'Affiche toutes les parties du cours sans avoir à répondre aux questions (tu peux toujours y répondre)';
-    tete.appendChild(b);
-    this.bouton = b;
-    if (this.n === this.etapes.length - 1) this.toutEstAffiche();
-    b.onclick = () => this.toutAfficher();
-  };
-  Cours.prototype.toutAfficher = function () {
-    const b = this.bouton;
-    if (!b || b.disabled) return;
-    // la position de la page ne bouge pas : on garde le bouton au même endroit à l'écran
-    const avant = b.getBoundingClientRect().top;
-    window.PH.tout = true;
-    Array.from(vivants).forEach(x => x.deplier());
-    this.toutEstAffiche();
-    window.scrollBy(0, b.getBoundingClientRect().top - avant);
-  };
-  Cours.prototype.toutEstAffiche = function () {
-    if (!this.bouton) return;
-    this.bouton.disabled = true;
-    this.bouton.textContent = 'Tout le cours est affiché';
-  };
 
   /* ============================================================
      PLAN DE L'APPLICATION ET NAVIGATION (voir assets/sommaire.js)
-     Sommaire de toute l'application : modules → parties → pages (Cours, Questions, Fiche).
      ============================================================ */
   const PLAN = [
-    { n: 1, titre: 'La fonction logarithme décimal', desc: 'Courbe, fonction réciproque 10<sup>x</sup>, propriétés de log', fiche: 'fiche_1',
-      parties: [{ nom: 'La fonction log', cours: 'module_1_cours', questions: 'module_1_questions' }] },
-    { n: 2, titre: 'Définition du pH', desc: 'pH = −log([H₃O⁺]/c°), passer du pH à la concentration et inversement', fiche: 'fiche_2',
-      parties: [{ nom: 'Définition du pH', cours: 'module_2_cours', questions: 'module_2_questions' }] },
-    { n: 3, titre: 'Exercices d\'entraînement', desc: 'Exercices du cours et exercices supplémentaires, correction détaillée', exercices: 'module_3', exNom: 'Exercices', nbEx: 17 },
+    { n: 1, titre: 'Acides et bases de Brönsted', desc: 'Proton H⁺, acide, base, couple, demi-équation ; couples à connaître, espèce amphotère', fiche: 'fiche_1', sousModules: true,
+      parties: [
+        { nom: 'Acide, base et couple', slug: 'couple', cours: 'module_1a_cours', noms: { cours: 'Cours : acide, base et couple' } },
+        { nom: 'Les couples à connaître', slug: 'couples', cours: 'module_1b_cours', noms: { cours: 'Cours : les couples à connaître' } },
+        { nom: 'Acides et bases de Brönsted', questions: 'module_1_questions' }] },
+    { n: 2, titre: 'L\'échange du proton H⁺', desc: 'Un acide perd un H et une charge + ; une base gagne un H et une charge +',
+      parties: [{ nom: 'L\'échange du proton', entrainement: 'module_2_manip', noms: { entrainement: 'Manipulation : l\'échange du proton H⁺' } }] },
+    { n: 3, titre: 'Polarisation et caractère acide', desc: 'Électronégativité, liaison polarisée ; pourquoi un acide carboxylique est un acide et une amine une base', fiche: 'fiche_3', sousModules: true,
+      parties: [
+        { nom: 'Électronégativité et polarisation', slug: 'polarisation', cours: 'module_3a_cours', noms: { cours: 'Cours : électronégativité et polarisation' } },
+        { nom: 'Caractère acide ou basique', slug: 'caractere', cours: 'module_3b_cours', noms: { cours: 'Cours : caractère acide ou basique' } },
+        { nom: 'Polarisation et caractère acide', questions: 'module_3_questions' }] },
+    { n: 4, titre: 'Réactions acide-base', desc: 'La base d\'un couple capte le proton libéré par l\'acide d\'un autre couple ; autoprotolyse de l\'eau', fiche: 'fiche_4',
+      parties: [{ nom: 'Réactions acide-base', cours: 'module_4_cours', questions: 'module_4_questions' }] },
+    { n: 5, titre: 'La fonction logarithme décimal', desc: 'Courbe, fonction réciproque 10<sup>x</sup>, propriétés de log', fiche: 'fiche_5', sousModules: true,
+      parties: [
+        { nom: 'Définition et courbe', slug: 'definition', cours: 'module_5a_cours', noms: { cours: 'Cours : définition et courbe' } },
+        { nom: 'Propriétés', slug: 'proprietes', cours: 'module_5b_cours', noms: { cours: 'Cours : propriétés du logarithme' } },
+        { nom: 'La fonction log', questions: 'module_5_questions' }] },
+    { n: 6, titre: 'Définition du pH', desc: 'pH = −log([H₃O⁺]/c°), passer du pH à la concentration et inversement, dilution', fiche: 'fiche_6', sousModules: true,
+      parties: [
+        { nom: 'Définition du pH', slug: 'definition', cours: 'module_6a_cours', noms: { cours: 'Cours : définition du pH' } },
+        { nom: 'Du pH à la concentration', slug: 'reciproque', cours: 'module_6b_cours', noms: { cours: 'Cours : du pH à la concentration' } },
+        { nom: 'Dilution et validité', slug: 'dilution', cours: 'module_6c_cours', noms: { cours: 'Cours : dilution et validité' } },
+        { nom: 'Définition du pH', questions: 'module_6_questions' }] },
+    { n: 7, titre: 'Exercices', desc: 'Exercices 1 à 18 de la feuille et exercices supplémentaires, correction détaillée', exercices: 'module_7', exNom: 'Exercices 1 à 18', nbEx: 27 },
   ];
-  window.SOM.init({ nom: 'pH', id: 'ph', cleEx: 'ph-exercices', plan: PLAN });     // (remplacé par l'application qui réutilise ce moteur)
+  window.SOM.init({ nom: 'Transformations acide-base', id: 'transformations-acide-base', cleEx: 'transformations-acide-base-exercices', plan: PLAN });
   const menu = cle => window.SOM.menu(cle);
   const accueil = zone => window.SOM.accueil(zone);
 
@@ -695,10 +624,10 @@
     return o;
   }
 
-  window.PH = Object.assign(window.PH || {}, {
-    fmt, cs, sci, p10, lire, proche, decomposer, H3O, C0, UNITE, MOINS, diagPH, diagC,
-    el, secouer, melanger, hasard, entre, champ, champsSci, PARTIES, question, serie, aToi, Cours, menu, accueil, PLAN, confettis,
-    vivant: x => vivants.add(x), oublier: x => vivants.delete(x),
+
+  window.TAB = Object.assign(window.TAB || {}, {
+    fmt, cs, sci, p10, lire, proche, decomposer, H3O, C0, UNITE, MOINS, diagPH, diagC, CALC, G, eq, demo,
+    el, secouer, melanger, hasard, entre, champ, champsSci, PARTIES, question, serie, menu, accueil, PLAN, confettis,
     repere, courbeLog,
   });
 })();

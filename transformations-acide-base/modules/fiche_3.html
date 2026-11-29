@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : fiche récapitulative — Transformations acide-base</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="tab.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="tab.js"></script>
+<script src="lewis.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche">
+</div>
+
+<script>
+/* ============================================================
+   Fiche récapitulative du module 3 : Polarisation et caractère acide. Que du contenu à retenir.
+   ============================================================ */
+const { lewis, LEWIS } = TAB;
+const fig = (cle, nom, opts) => `<figure>${lewis(LEWIS[cle], Object.assign({ label: nom.replace(/<[^>]+>/g, '') }, opts))}<figcaption>${nom}</figcaption></figure>`;
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card">
+    <span class="er-badge">MODULE 3 · FICHE RÉCAPITULATIVE</span>
+    <h2 class="er-titre">Polarisation et caractère acide</h2>
+  </div>
+
+  <section class="er-card" id="polarisation">
+    <h3 class="cours-titre">Schémas de Lewis</h3>
+    <div class="cle"><p>H : 1 liaison ; C : 4 liaisons ; N : 3 liaisons et 1 doublet non liant ; O : 2 liaisons et 2 doublets non liants ; halogènes : 1 liaison et 3 doublets non liants.</p></div>
+    <div class="tab-lw-figs">${fig('eau', 'H<sub>2</sub>O')}${fig('co2', 'CO<sub>2</sub>')}${fig('ammoniac', 'NH<sub>3</sub>')}</div>
+  </section>
+  <section class="er-card">
+    <h3 class="cours-titre">Électronégativité et polarisation</h3>
+    <div class="cle"><p><b>Électronégativité</b> χ : capacité d'un atome à attirer le doublet d'une liaison (échelle de Pauling : H 2,20 ; C 2,55 ; N 3,04 ; O 3,44 ; Cl 3,16 ; Br 2,96 ; Mg 1,31).</p>
+      <p>O, N et les halogènes sont plus électronégatifs que C et H.</p></div>
+    <div class="cle"><p><b>Liaison polarisée</b> : si χ(B) &gt; χ(A), A<sup>δ+</sup>–B<sup>δ−</sup>. La liaison C–H est non polarisée.</p></div>
+    <div class="tab-lw-figs">${fig('ethanol', 'H–O–CH<sub>2</sub>–CH<sub>3</sub>')}${fig('hclDelta', 'HCl')}</div>
+  </section>
+  <section class="er-card" id="caractere">
+    <h3 class="cours-titre">Caractère acide, caractère basique</h3>
+    <div class="cle"><p><b>Acide</b> : un H lié à un atome plus électronégatif (O–H) ; la liaison polarisée se rompt, O garde le doublet (⊖), H part en H<sup>+</sup>.</p></div>
+    <div class="tab-lw-figs">${fig('ethanoiqueFleche', 'CH<sub>3</sub>–COOH', { u: 70 })}</div>
+    <div class="cle"><p><b>Base</b> : le doublet non liant de N d'une amine capte H<sup>+</sup> : R–NH<sub>2</sub> + H<sup>+</sup> → R–NH<sub>3</sub><sup>+</sup> (N devient ⊕).</p></div>
+  </section>
+  <section class="er-card">
+    <h3 class="cours-titre">Schémas de Lewis à savoir représenter</h3>
+    <div class="tab-lw-figs">${fig('ethanoique', 'acide carboxylique')}${fig('ethanoate', 'ion carboxylate')}${fig('methylamine', 'amine')}${fig('methylammonium', 'ion ammonium')}</div>
+  </section>
+  <div class="er-actions som-fiche-liens">
+    <a class="btn-secondary" href="module_3a_cours.html">Revoir le cours</a>
+    <a class="btn-secondary" href="module_3_questions.html">Questions sur la polarisation</a>
+  </div>`;
+TAB.menu('fiche_3');
+</script>
+</body>
+</html>

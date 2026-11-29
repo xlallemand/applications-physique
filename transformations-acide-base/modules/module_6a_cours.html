@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 6 : définition du pH — Transformations acide-base</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="tab.css">
+<link rel="stylesheet" href="../../assets/equations.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="tab.js"></script>
+<script src="../../assets/equations.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 6 · COURS 1 / 3</span>
+    <h2 class="er-titre">Définition du pH</h2>
+    <p class="er-contexte">Le pH d'une solution se calcule à partir de la concentration en ions oxonium H<sub>3</sub>O<sup>+</sup>, avec la fonction log du module 5. Tu vas apprendre la définition et l'utiliser.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours par étapes (assets/cours.js) : notion → exemple → « À toi ».
+   Contenu repris de l'application « pH » (module 2) ; les manipulations
+   de la relation se font avec l'éditeur d'équations commun EQ
+   (assets/equations.js : démonstration EQ.demo, puis « À toi » EQ.partie).
+   ============================================================ */
+const { fmt, sci, H3O, UNITE, diagPH, diagC, G } = TAB;
+const M = TAB.MOINS;
+const choix = (q, options, bonne, opts) => ({ parties: [Object.assign({ type: 'choix', q, options, bonne }, opts)] });
+
+new COURS.Cours(document.getElementById('etapes'), [
+
+  // ---------- 1. Définition ----------
+  (cours) => {
+    const c = cours.carte('1. La définition du pH');
+    cours.ajouter(c, `<div class="cours-bloc">
+        <p>Jusqu'ici, le pH a été présenté comme une <b>échelle d'acidité</b>, sans savoir à quoi l'acidité était due. L'acidité est en fait liée à la présence des <b>ions oxonium H<sub>3</sub>O<sup>+</sup></b>. C'est cohérent avec ce que fait un acide AH dans l'eau : il réagit en formant des ions H<sub>3</sub>O<sup>+</sup>.</p>
+        <p class="ph-formule" style="font-size:1.1rem">AH + H<sub>2</sub>O → A<sup>${M}</sup> + H<sub>3</sub>O<sup>+</sup></p>
+        <p style="margin-bottom:12px">Le pH représente la concentration des ions H<sub>3</sub>O<sup>+</sup> dans la solution.</p>
+        <div class="cle">
+          <p>Le pH d'une solution est une grandeur <b>sans dimension</b> définie par :</p>
+          <p class="ph-formule grand">${TAB.eq('pH = - log([c|c0])').replace('<span class="tab-eq">', '<span class="tab-eq" style="font-size:.9em">')}</p>
+          <p>avec &nbsp;<b>${H3O}</b> la concentration en <b>ions oxonium</b>, en ${UNITE} ;<br>
+            &nbsp;<b>c° = 1 ${UNITE}</b> la <b>concentration standard</b>.</p>
+        </div>
+        <p style="margin-top:12px"><b>Pourquoi diviser par c° ?</b> On ne peut calculer le log que d'un <b>nombre sans unité</b>. ${H3O} a une unité, le ${UNITE}. En la divisant par c° = 1 ${UNITE}, l'unité disparaît et la valeur ne change pas : c'est pour cela que le pH n'a pas d'unité.</p>
+      </div>
+      <div class="cours-exemple">
+        <p class="cours-exemple-t">Exemple</p>
+        <p class="ph-calc">${H3O} = 5,0 × 10<sup>${M}3</sup> ${UNITE} &nbsp;donne&nbsp;
+          <span class="som-fr"><span>${H3O}</span><span>c°</span></span> =
+          <span class="som-fr"><span>5,0 × 10<sup>${M}3</sup> ${UNITE}</span><span>1 ${UNITE}</span></span> = <span class="c">5,0 × 10<sup>${M}3</sup></span> (sans unité)</p>
+      </div>
+      <div class="callout"><p><b>Remarque.</b> On peut voir écrit pH = ${M}log[H<sub>3</sub>O<sup>+</sup>] : c'est une simplification où on n'écrit pas la division par c° = 1. D'après le module 5 : log(${H3O} / c°) = log${H3O} − log 1 = log${H3O} − 0.</p></div>`);
+    EQ.finir(c);
+    cours.aToi(c, [
+      choix('Quelle est l\'unité du pH ?', [{ id: 's', label: 'le pH n\'a pas d\'unité' }, { id: 'm', label: UNITE }, { id: 'mol', label: 'mol' }, { id: 'l', label: 'L' }], 's',
+        { melanger: false, indice: 'On calcule le log d\'un nombre sans unité.', solution: 'Le pH est une grandeur sans dimension : il n\'a pas d\'unité.' }),
+      choix('Que vaut la concentration standard c° ?', [{ id: '1', label: `1 ${UNITE}` }, { id: 'mol', label: '1 mol' }, { id: '7', label: `10<sup>${M}7</sup> ${UNITE}` }, { id: 'd', label: 'cela dépend de la solution' }], '1',
+        { indice: 'C\'est une valeur fixe, la même pour toutes les solutions.', solution: `c° = 1 ${UNITE}, pour toutes les solutions.` }),
+      choix(`Pourquoi divise-t-on ${H3O} par c° dans la définition du pH ?`, [
+        { id: 'u', label: 'pour obtenir un nombre sans unité : on ne calcule le log que d\'un nombre sans unité' },
+        { id: 'v', label: 'pour changer la valeur de la concentration' },
+        { id: 'c', label: 'pour convertir la concentration en mmol·L<sup>−1</sup>' }], 'u',
+        { colonne: true, indice: 'c° = 1 mol·L<sup>−1</sup> : diviser par 1 ne change pas la valeur…', solution: 'Diviser par c° = 1 mol·L<sup>−1</sup> enlève l\'unité sans changer la valeur.' }),
+      choix(`L'écriture pH = ${M}log[H<sub>3</sub>O<sup>+</sup>] :`, [
+        { id: 's', label: 'est une écriture simplifiée qui donne la même valeur, car c° = 1 mol·L<sup>−1</sup>' },
+        { id: 'f', label: 'est fausse et donne une autre valeur' },
+        { id: 'a', label: 'ne s\'utilise que pour les solutions acides' }], 's',
+        { colonne: true, indice: 'log(a / 1) = log a − log 1 = log a.', solution: 'On n\'écrit pas la division par c° = 1 : la valeur est la même.' }),
+    ]);
+    return c;
+  },
+
+  // ---------- 2. Calculer un pH ----------
+  (cours) => {
+    const c = cours.carte('2. Calculer un pH à partir de ' + H3O);
+    cours.ajouter(c, `<div class="cours-bloc">
+        <div class="cle"><p><b class="cle-titre">Méthode.</b> On écrit pH = ${M}log(${H3O} / c°) avec la concentration en <b>${UNITE}</b>, et c° = 1 ${UNITE}. À la calculatrice : <b>${M}log(</b>valeur<b>)</b>. On donne le pH avec <b>une décimale</b>.</p></div>
+      </div>
+      <div class="cours-exemple">
+        <p class="cours-exemple-t">Exemples du cours</p>
+        <p class="ph-calc">${H3O} = 5,0 × 10<sup>${M}3</sup> ${UNITE} : pH = ${M}log(5,0 × 10<sup>${M}3</sup> / 1) = <span class="c">2,3</span><br>
+          ${H3O} = 10<sup>${M}3</sup> ${UNITE} : pH = ${M}log(10<sup>${M}3</sup>) = <span class="c">3</span><br>
+          ${H3O} = 10<sup>${M}2</sup> ${UNITE} : pH = ${M}log(10<sup>${M}2</sup>) = <span class="c">2</span></p>
+        <p>Pour une puissance de 10, pas besoin de calculatrice : pH = ${M}log(10<sup>${M}n</sup>) = n.</p>
+        <p>Remarque : la concentration la plus grande (10<sup>${M}2</sup>) donne le pH le plus petit (2). <b>Plus ${H3O} est grande, plus le pH est petit.</b></p>
+      </div>`);
+    const pHde = v => -Math.log10(v);
+    const calcul = (cTxt, cv, opts) => ({ parties: [Object.assign({ type: 'nombre', q: `${H3O} = ${cTxt}`, label: 'pH =', unite: TAB.CALC, valeur: pHde(cv), tol: .051,
+      diag: v => diagPH(v, pHde(cv), cv),
+      solution: `pH = ${M}log(${cTxt.replace(' ' + UNITE, '')} / 1) = ${fmt(pHde(cv), 1)}` }, opts)] });
+    cours.aToi(c, [
+      calcul(`1,0 × 10<sup>${M}4</sup> ${UNITE}`, 1e-4, { titre: 'Sans calculatrice', solution: `pH = ${M}log(10<sup>${M}4</sup>) = 4,0`, indice: `${M}log(10<sup>${M}n</sup>) = n.` }),
+      calcul(`2,0 × 10<sup>${M}3</sup> ${UNITE}`, 2e-3),
+      calcul(`6,3 × 10<sup>${M}9</sup> ${UNITE}`, 6.3e-9),
+      { parties: [{ type: 'nombre', q: `${H3O} = 4,0 mmol·L<sup>−1</sup> (attention à l'unité)`, label: 'pH =', unite: TAB.CALC, valeur: pHde(4e-3), tol: .051,
+        diag: v => (Math.abs(v - pHde(4)) < .06 ? `La concentration doit être en ${UNITE} : 4,0 mmol·L<sup>−1</sup> = 4,0 × 10<sup>${M}3</sup> ${UNITE}.` : diagPH(v, pHde(4e-3), 4e-3)),
+        indice: `1 mmol = 10<sup>${M}3</sup> mol.`,
+        solution: `4,0 mmol·L<sup>−1</sup> = 4,0 × 10<sup>${M}3</sup> ${UNITE}, donc pH = ${M}log(4,0 × 10<sup>${M}3</sup>) = 2,4` }] },
+    ]);
+    return c;
+  },
+
+  // ---------- 3. La concentration c d'un acide ----------
+  (cours) => {
+    const c = cours.carte('3. La concentration c d\'un acide');
+    cours.ajouter(c, `<div class="cours-bloc">
+        <p>Dans les exercices, on note souvent <b>c</b> la concentration d'un acide (concentration en acide apporté). Ici, chaque molécule d'acide AH réagit avec l'eau en libérant <b>un</b> ion H<sub>3</sub>O<sup>+</sup> :</p>
+        <p class="ph-formule" style="font-size:1.1rem">AH + H<sub>2</sub>O → A<sup>${M}</sup> + H<sub>3</sub>O<sup>+</sup></p>
+        <div class="cle"><p>Dans ce cas, <b>${H3O} = c</b>, et donc pH = ${M}log(c / c°). C'est le cas dans l'exercice 14 (chlorure d'hydrogène) ou l'exercice 17 (acide iodhydrique).</p></div>
+        <div class="callout" style="margin-top:12px"><p><b>Le seul contre-exemple</b> de nos exercices est l'acide sulfurique H<sub>2</sub>SO<sub>4</sub> (exercice 16) : il libère <b>deux</b> ions H<sub>3</sub>O<sup>+</sup> à la fois, 2 H<sub>2</sub>O + H<sub>2</sub>SO<sub>4</sub> → 2 H<sub>3</sub>O<sup>+</sup> + SO<sub>4</sub><sup>2${M}</sup>, donc ${H3O} = 2c.</p></div>
+      </div>
+      <div class="cours-exemple">
+        <p class="cours-exemple-t">Exemple</p>
+        <p class="ph-calc">Acide nitrique de concentration c = 5,0 × 10<sup>${M}2</sup> ${UNITE} : ${H3O} = c, donc<br>pH = ${M}log(c / c°) = ${M}log(5,0 × 10<sup>${M}2</sup>) = <span class="c">1,3</span></p>
+      </div>`);
+    const acide = (nom, cTxt, cv) => ({ parties: [{ type: 'nombre', q: `Solution d'${nom} de concentration c = ${cTxt} ${UNITE}. Calcule son pH.`, label: 'pH =', unite: TAB.CALC, valeur: -Math.log10(cv), tol: .051,
+      diag: v => diagPH(v, -Math.log10(cv), cv), indice: `Ici ${H3O} = c : pH = ${M}log(c / c°).`,
+      solution: `${H3O} = c = ${cTxt} ${UNITE}, donc pH = ${M}log(${cTxt} / 1) = ${fmt(-Math.log10(cv), 1)}` }] });
+    cours.aToi(c, [
+      acide('acide chlorhydrique', `2,5 × 10<sup>${M}3</sup>`, 2.5e-3),
+      acide('acide bromhydrique', `4,0 × 10<sup>${M}4</sup>`, 4e-4),
+    ]);
+    return c;
+  },
+
+  // ---------- À retenir ----------
+  (cours) => {
+    const c = cours.carte('À retenir');
+    cours.ajouter(c, `<div class="cle"><p><b class="cle-titre">Définition.</b> pH = ${M}log(${H3O} / c°), sans unité, avec ${H3O} en ${UNITE} et c° = 1 ${UNITE}, la concentration standard.</p></div>
+      <div class="cle"><p><b class="cle-titre">Calcul.</b> pH avec une décimale. Plus ${H3O} est grande, plus le pH est petit.</p></div>
+      <div class="cle"><p><b class="cle-titre">Concentration c d'un acide.</b> En général ${H3O} = c, donc pH = ${M}log(c / c°) ; contre-exemple : l'acide sulfurique, ${H3O} = 2c.</p></div>
+      <div class="er-actions">
+        <a class="btn-primary" style="text-decoration:none" href="module_6b_cours.html">Cours : du pH à la concentration →</a>
+        <a class="btn-secondary" style="text-decoration:none" href="fiche_6.html#definition">Fiche récapitulative</a>
+      </div>`);
+    return c;
+  },
+]);
+
+TAB.menu('module_6a_cours');
+</script>
+</body>
+</html>

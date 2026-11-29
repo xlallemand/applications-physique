@@ -10,7 +10,7 @@
    mêmes aides et messages, « ↶ Annuler », « ↺ Recommencer », « ✓ Vérifier
    l'étape » (l'équation obtenue est testée avec des valeurs tirées au hasard) ;
    la question est finie quand la grandeur cherchée est seule, à gauche, sans 1
-   inutile. Il remplace l'ancien éditeur ph/modules/eq.js (PH.Editeur, PH.demo).
+   inutile. Il remplace l'ancien éditeur eq.js de l'application « pH », supprimée (PH.Editeur, PH.demo).
    Différence : l'outil se monte en PLUSIEURS EXEMPLAIRES dans une page (état
    propre à chaque éditeur, aucun id, aucun code dans le HTML) : « Afficher tout
    le cours » peut déplier tous les « À toi » d'un cours.

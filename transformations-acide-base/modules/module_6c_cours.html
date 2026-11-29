@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 6 : dilution et validité — Transformations acide-base</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="tab.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="tab.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 6 · COURS 3 / 3</span>
+    <h2 class="er-titre">Dilution et validité</h2>
+    <p class="er-contexte">Que devient le pH d'une solution acide quand on la <b>dilue</b> ? Et jusqu'où la relation pH = −log([H<sub>3</sub>O<sup>+</sup>]/c°) est-elle <b>valable</b> ?</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours par étapes (assets/cours.js) : notion → exemple → « À toi ».
+   Contenu repris de l'application « pH » (module 2) ; les manipulations
+   de la relation se font avec l'éditeur d'équations commun EQ
+   (assets/equations.js : démonstration EQ.demo, puis « À toi » EQ.partie).
+   ============================================================ */
+const { fmt, sci, H3O, UNITE, diagPH, diagC, G } = TAB;
+const M = TAB.MOINS;
+const choix = (q, options, bonne, opts) => ({ parties: [Object.assign({ type: 'choix', q, options, bonne }, opts)] });
+
+new COURS.Cours(document.getElementById('etapes'), [
+
+  // ---------- 1. Diluer une solution acide (ajout : compétence « effet d'une dilution sur le pH ») ----------
+  (cours) => {
+    const c = cours.carte('1. Diluer une solution acide');
+    cours.ajouter(c, `<div class="cours-bloc">
+        <p>Diluer une solution acide 10 fois divise sa concentration, et donc ${H3O}, par 10 (pour un acide qui libère un ion H<sub>3</sub>O<sup>+</sup> par molécule). Que devient le pH ?</p>
+        ${TAB.demo([
+          `pH' = ${M}log(${H3O}' / c°)`,
+          `= ${M}log(${H3O} / (10 × c°))`,
+          '> propriété log(a / b) = log a − log b :',
+          `= ${M}[log(${H3O} / c°) ${M} log 10]`,
+          `= ${M}log(${H3O} / c°) + 1`,
+          `= <span class="c">pH + 1</span>`])}
+        <div class="cle"><p><b class="cle-titre">À retenir.</b> Diluer 10 fois une solution acide augmente son pH d'<b>une unité</b> (100 fois : de deux unités…). En diluant de plus en plus, le pH augmente et <b>tend vers 7</b>, le pH de l'eau pure : la solution reste acide.</p></div>
+      </div>
+      <div class="cours-exemple">
+        <p class="cours-exemple-t">Exemple (exercice 14)</p>
+        ${TAB.demo([`c = 2,8 × 10<sup>${M}2</sup> ${UNITE} : pH = ${M}log(2,8 × 10<sup>${M}2</sup>) = <span class="c">1,6</span>`,
+          '> dilution au dixième :',
+          `c' = c / 10 = 2,8 × 10<sup>${M}3</sup> ${UNITE} : pH' = ${M}log(2,8 × 10<sup>${M}3</sup>) = <span class="c">2,6</span> = 1,6 + 1`])}
+      </div>`);
+    cours.aToi(c, [
+      { parties: [{ type: 'nombre', q: 'Une solution d\'acide chlorhydrique a un pH de 2,3. On la dilue 10 fois.', label: 'nouveau pH =', valeur: 3.3, tol: .051,
+        diag: v => (Math.abs(v - 1.3) < .06 ? 'Diluer rend la solution <b>moins</b> acide : le pH augmente.' : Math.abs(v - 23) < .1 ? 'Le pH n\'est pas multiplié par 10 : il augmente d\'une unité.' : null),
+        indice: 'Diluer 10 fois : pH + 1.', solution: '<p>pH\' = 2,3 + 1 = 3,3</p>' }] },
+      { parties: [{ type: 'nombre', q: 'Une solution acide de pH 1,8 est diluée 100 fois.', label: 'nouveau pH =', valeur: 3.8, tol: .051,
+        diag: v => (Math.abs(v - 2.8) < .06 ? '100 = 10 × 10 : deux dilutions par 10 à la suite, donc deux unités.' : null),
+        indice: '100 fois = 10<sup>2</sup> : log(100) = 2.', solution: '<p>pH\' = pH + log(100) = 1,8 + 2 = 3,8</p>' }] },
+      choix('On dilue une solution acide de plus en plus. Son pH :', [
+        { id: 'ok', label: 'augmente et se rapproche de 7' }, { id: 'a', label: 'augmente sans limite' }, { id: 'b', label: 'diminue' }, { id: 'c', label: 'ne change pas' }], 'ok',
+        { colonne: true, melanger: false, indices: { a: 'Une solution acide très diluée ressemble de plus en plus à de l\'eau pure, de pH 7.', b: 'Diluer divise ' + H3O + ' : le pH augmente.', c: H3O + ' change, donc le pH aussi.' },
+          solution: '<p>Le pH tend vers 7 : une solution acide diluée reste acide.</p>' }),
+    ]);
+    return c;
+  },
+
+  // ---------- 7. Limite de validité ----------
+  (cours) => {
+    const c = cours.carte('2. Limite de validité de cette relation');
+    cours.ajouter(c, `<div class="cours-bloc">
+        <p>Cette relation est valable dans un certain domaine de concentration en ions H<sub>3</sub>O<sup>+</sup> : elle n'est <b>pas valable pour les concentrations trop élevées</b> ou <b>trop faibles</b>.</p>
+        <div class="ph-defile"><table class="ph-tableau">
+          <tr><th></th><th>S<sub>0</sub></th><th>S<sub>1</sub></th><th>S<sub>2</sub></th><th>S<sub>3</sub></th><th>S<sub>4</sub></th><th>S<sub>5</sub></th></tr>
+          <tr><th>${H3O} en ${UNITE}</th><td>1,0</td><td>1,0 × 10<sup>${M}1</sup></td><td>1,0 × 10<sup>${M}2</sup></td><td>1,0 × 10<sup>${M}3</sup></td><td>1,0 × 10<sup>${M}4</sup></td><td>1,0 × 10<sup>${M}5</sup></td></tr>
+        </table></div>
+        <div data-x="graphe"></div>
+        <p>Pour les solutions les plus concentrées (zone rouge), le pH mesuré au pH-mètre s'écarte du pH calculé avec la formule.</p>
+        <div class="cle"><p><b class="cle-titre">Dans les exercices</b>, on considère toujours que la relation pH = ${M}log(${H3O} / c°) est valable.</p></div>
+      </div>`);
+    // pH mesuré et pH théorique en fonction de −log([H3O+]/c°)
+    const o = TAB.repere({ xmin: 0, xmax: 5.6, ymin: 0, ymax: 7, w: 560, h: 330, m: { g: 40, d: 24, h: 40, b: 46 } });
+    const { px, py } = o;
+    let s = `<rect x="${px(0)}" y="${py(7)}" width="${px(1) - px(0)}" height="${py(0) - py(7)}" class="ph-zone-rouge"/>`;
+    for (let x = 1; x <= 5; x++) s += `<line x1="${px(x)}" y1="${py(0)}" x2="${px(x)}" y2="${py(7)}" class="ph-grille"/><text x="${px(x)}" y="${py(0) + 18}" text-anchor="middle" class="ph-graduation">${x}</text>`;
+    for (let y = 1; y <= 7; y++) s += `<line x1="${px(0)}" y1="${py(y)}" x2="${px(5.6)}" y2="${py(y)}" class="ph-grille"/><text x="${px(0) - 8}" y="${py(y) + 4}" text-anchor="end" class="ph-graduation">${y}</text>`;
+    s += `<text x="${px(0) - 8}" y="${py(0) + 4}" text-anchor="end" class="ph-graduation">0</text>`;
+    s += `<line x1="${px(0)}" y1="${py(0)}" x2="${px(5.6) + 6}" y2="${py(0)}" class="ph-axe"/><line x1="${px(0)}" y1="${py(0)}" x2="${px(0)}" y2="${py(7) - 10}" class="ph-axe"/>`;
+    s += `<line x1="${px(0)}" y1="${py(0)}" x2="${px(5.5)}" y2="${py(5.5)}" class="ph-theo"/>`;
+    s += `<path d="M${px(0)},${py(.32)} Q${px(.55)},${py(.55)} ${px(1)},${py(1)} L${px(5.5)},${py(5.5)}" class="ph-mesure"/>`;
+    [[0, .32], [1, 1], [2, 2], [3, 3], [4, 4], [5, 5]].forEach(([x, y]) => {
+      s += `<path d="M${px(x) - 6},${py(y) - 6} L${px(x) + 6},${py(y) + 6} M${px(x) - 6},${py(y) + 6} L${px(x) + 6},${py(y) - 6}" class="ph-croix"/>`;
+    });
+    s += `<text x="${px(0)}" y="${py(7) - 22}" class="ph-txt-bleu">pH mesuré (×)</text><text x="${px(2.3)}" y="${py(7) - 22}" class="ph-txt-rouge">pH théorique (- - -)</text>`;
+    s += `<text x="${px(5.6)}" y="${py(0) + 38}" text-anchor="end" class="ph-axe-nom">${M}log([H₃O⁺] / c°)</text>`;
+    s += `<text x="${(px(0) + px(1)) / 2}" y="${py(6.4)}" text-anchor="middle" class="ph-txt-rouge" style="font-size:11px">non</text><text x="${(px(0) + px(1)) / 2}" y="${py(6.4) + 13}" text-anchor="middle" class="ph-txt-rouge" style="font-size:11px">valable</text>`;
+    c.querySelector('[data-x="graphe"]').innerHTML = `<svg viewBox="0 0 ${o.w} ${o.h}" class="ph-graphe" role="img" aria-label="pH mesuré et pH théorique">${s}</svg>`;
+    cours.aToi(c, [
+      choix('Pour quelle solution la relation pH = −log([H<sub>3</sub>O<sup>+</sup>] / c°) risque-t-elle de ne pas être valable ?', [
+        { id: 'a', label: `${H3O} = 2,0 ${UNITE}` }, { id: 'b', label: `${H3O} = 1,0 × 10<sup>${M}3</sup> ${UNITE}` }, { id: 'c', label: `${H3O} = 3,0 × 10<sup>${M}5</sup> ${UNITE}` }], 'a',
+        { indice: 'Regarde la zone rouge : quelles concentrations ?', solution: `2,0 ${UNITE} est une concentration trop élevée : −log(2,0) ≈ −0,3, en dehors du domaine de validité.` }),
+    ], () => cours.continuer(c, 'Ce qu\'il faut retenir →'));
+    return c;
+  },
+
+  // ---------- À retenir ----------
+  (cours) => {
+    const c = cours.carte('À retenir');
+    cours.ajouter(c, `<div class="cle"><p><b class="cle-titre">Dilution.</b> Diluer 10 fois une solution acide : pH + 1 ; le pH tend vers 7 quand on dilue de plus en plus.</p></div>
+      <div class="cle"><p><b class="cle-titre">Validité.</b> La relation n'est pas valable pour des concentrations trop élevées ou trop faibles ; dans les exercices, on la considère toujours valable.</p></div>
+      <div class="er-actions">
+        <a class="btn-primary" style="text-decoration:none" href="module_6_questions.html">Questions sur le pH →</a>
+        <a class="btn-secondary" style="text-decoration:none" href="module_7.html">Module 7 : exercices</a>
+        <a class="btn-secondary" style="text-decoration:none" href="fiche_6.html#dilution">Fiche récapitulative</a>
+      </div>`);
+    return c;
+  },
+]);
+
+TAB.menu('module_6c_cours');
+</script>
+</body>
+</html>

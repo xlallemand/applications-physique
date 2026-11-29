@@ -1,0 +1,419 @@
+/* ============================================================
+   Styles de l'application « Transformations acide-base »
+   Complète assets/theme.css et le fichier er.css de l'application
+   « Équilibrer une réaction » (cartes, boutons, écran de fin).
+   Classes ph-… : reprises de l'application « pH » (questions, graphiques,
+   exercices) ; classes tab-… : propres à cette application (espèces,
+   manipulation du proton, clavier de formules, schémas de Lewis).
+   L'éditeur d'équations a ses styles dans assets/equations.css.
+   ============================================================ */
+
+.er-page button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.er-page p { margin: 0; }
+sub, sup { font-size: .7em; line-height: 0; }
+/* (décalage des défilements sous le bandeau : voir assets/sommaire.css) */
+.er-page.ph-large { max-width: 60rem; }
+
+/* ---------- Cours ---------- */
+.er-etape .cle { margin: 12px 0; }
+.cle p + p, .cours-bloc p + p, .cours-exemple p + p { margin-top: 8px; }
+.cours-bloc { margin: 0 0 12px; }
+.cours-bloc .cle { margin: 12px 0 0; }
+.cours-exemple { line-height: 1.6; }
+.cours-exemple-t { font-size: .8rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px !important; }
+.ph-formule { text-align: center; font-size: 1.35rem; font-weight: 700; margin: 10px 0 !important; color: var(--ink); line-height: 1.5; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.ph-formule.grand { font-size: 1.6rem; }
+@media (max-width: 480px) { .ph-formule { font-size: 1.12rem; } .ph-formule.grand { font-size: 1.3rem; } }
+.ph-calc { font-size: 1.1rem; line-height: 2.1; font-variant-numeric: tabular-nums; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.ph-calc .c { color: var(--accent-ink); font-weight: 800; }
+@media (max-width: 480px) { .ph-calc { font-size: 1rem; } }
+.ph-r { color: var(--accent-ink); font-weight: 800; }
+.ph-lien-app {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  background: var(--cle-bg); border-radius: 16px; padding: 10px 12px 10px 16px; margin: 14px 0;
+}
+.ph-lien-app p { font-size: .92rem; color: var(--ink); font-weight: 600; }
+.ph-lien-app a { text-decoration: none; }
+.ph-grille2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 640px) { .ph-grille2 { grid-template-columns: 1fr; } }
+.ph-tableau { border-collapse: collapse; margin: 10px auto; font-variant-numeric: tabular-nums; }
+.ph-tableau th, .ph-tableau td { border: 1.5px solid var(--paper-3); padding: 6px 12px; text-align: center; white-space: nowrap; }
+.ph-tableau th { background: var(--paper); font-weight: 700; }
+.ph-defile { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+@media (max-width: 480px) { .ph-tableau th, .ph-tableau td { padding: 5px 7px; font-size: .9rem; } }
+
+/* Machine x → log → 10ˣ */
+.ph-machine { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; margin: 10px 0; font-size: 1.1rem; font-weight: 700; }
+.ph-machine .val { background: var(--sheet); border-radius: 12px; padding: 6px 12px; min-width: 52px; text-align: center; }
+.ph-machine .fct { display: flex; flex-direction: column; align-items: center; color: var(--accent-ink); font-size: .95rem; line-height: 1.1; }
+.ph-machine .fct span:last-child { font-size: 1.4rem; line-height: 1; color: var(--accent); }
+
+/* ---------- « À toi » ---------- */
+.ph-atoi { margin-top: 16px; border: 1.5px solid var(--paper-3); border-radius: 20px; padding: 14px 16px 16px; }
+.ph-atoi-tete { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 10px; margin-bottom: 4px; }
+.ph-atoi-t { color: var(--accent); font-weight: 800; font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; }
+/* « Afficher tout le cours » */
+.ph-tout { color: var(--ink-2); }
+.ph-tout:disabled { opacity: .6; cursor: default; }
+.ph-atoi-q + .ph-atoi-q { border-top: 1.5px dashed var(--paper-3); margin-top: 14px; padding-top: 12px; }
+.ph-atoi-titre { font-weight: 800; color: var(--accent-ink); margin-bottom: 6px !important; }
+@media (max-width: 480px) { .ph-atoi { padding: 10px 8px 12px; border-radius: 16px; } }
+
+/* ---------- Questions ---------- */
+.ph-enonce { margin-bottom: 12px; line-height: 1.55; }
+.ph-partie + .ph-partie { margin-top: 16px; padding-top: 14px; border-top: 1.5px dashed var(--paper-3); }
+.ph-partie-q { font-weight: 700; color: var(--ink); margin-bottom: 10px !important; line-height: 1.5; }
+.ph-partie-aide { margin-top: 10px; }
+.ph-partie-aide .btn-small { color: var(--ink-2); }
+.ph-msg { margin-top: 10px !important; font-size: .92rem; color: var(--ink-2); font-weight: 600; }
+.ph-ok { margin-top: 8px !important; color: var(--success-text); font-weight: 800; }
+.ph-actions-partie { margin-top: 10px; }
+.ph-bilan { margin-top: 16px; }
+.ph-solution { line-height: 1.6; }
+.ph-solution .ph-calc { font-size: 1.02rem; line-height: 1.9; }
+.ph-question .er-consigne { margin-bottom: 8px !important; }
+
+/* Choix */
+.ph-choix { display: flex; flex-wrap: wrap; gap: 8px; }
+.ph-choix-col { flex-direction: column; align-items: stretch; }
+.ph-choix button { min-height: 46px; text-align: left; line-height: 1.4; border-radius: 16px; padding: 10px 18px; }
+.ph-choix button:disabled { cursor: default; opacity: 1; }
+.ph-choix button.juste { box-shadow: inset 0 0 0 2px var(--success); background: var(--success-bg); color: var(--success-text); }
+.ph-choix button.faux { box-shadow: inset 0 0 0 2px var(--danger); background: var(--danger-bg); color: var(--danger-text); }
+.ph-choix svg { display: block; width: 150px; max-width: 100%; height: auto; }
+
+/* Valeur numérique */
+.ph-valeur { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.ph-lab { font-size: 1.15rem; font-weight: 800; color: var(--ink); white-space: nowrap; }
+.ph-unite { font-size: 1.1rem; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.ph-champ-box { display: inline-flex; align-items: center; gap: 4px; }
+.ph-champ {
+  width: 120px; font: inherit; font-size: 1.15rem; font-weight: 800; text-align: center; padding: 9px 8px;
+  border: none; border-radius: 12px; box-shadow: inset 0 0 0 1.5px var(--paper-3); background: var(--sheet); color: var(--ink);
+  -webkit-appearance: none; appearance: none;
+}
+.ph-champ:focus { outline: none; box-shadow: inset 0 0 0 2px var(--accent); }
+.ph-champ:disabled { background: var(--paper); color: var(--ink); -webkit-text-fill-color: var(--ink); opacity: 1; }
+.ph-champ-box.petit .ph-champ { width: 78px; font-size: 1.05rem; padding: 8px 6px; }
+.ph-pm {
+  width: 38px; height: 42px; flex-shrink: 0; border: none; border-radius: 12px; cursor: pointer;
+  background: var(--paper); color: var(--ink); font: inherit; font-size: 1.1rem; font-weight: 800;
+}
+.ph-pm:disabled { opacity: .35; cursor: default; }
+.ph-champ-box.petit .ph-pm { width: 32px; height: 38px; font-size: 1rem; }
+.ph-sci { display: inline-flex; align-items: flex-start; flex-wrap: nowrap; gap: 3px; max-width: 100%; }
+.ph-sci .ph-champ-box.petit .ph-champ { width: 74px; }
+.ph-x10 { font-size: 1.15rem; font-weight: 800; align-self: center; white-space: nowrap; }
+.ph-exposant { margin-top: -16px; }
+.ph-exposant .ph-champ { width: 58px; font-size: 16px; padding: 6px 4px; }
+.ph-exposant .ph-pm { width: 30px; height: 34px; font-size: .95rem; }
+@media (max-width: 400px) {
+  .ph-champ-box.petit .ph-champ, .ph-sci .ph-champ-box.petit .ph-champ { width: 64px; }
+  .ph-exposant .ph-champ { width: 48px; }
+  .ph-champ-box.petit .ph-pm { width: 28px; }
+  .ph-exposant .ph-pm { width: 26px; }
+  .ph-x10 { font-size: 1.05rem; }
+}
+
+/* Tableau [H3O+] / pH (exercice 11) */
+.ph-tab { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+.ph-tab-col { background: var(--paper); border-radius: 16px; padding: 10px 12px; border: 2px solid transparent; }
+.ph-tab-col.ok { background: var(--success-bg); border-color: var(--success); }
+.ph-tab-col.ko { background: var(--danger-bg); border-color: var(--danger); }
+.ph-tab-l + .ph-tab-l { margin-top: 8px; padding-top: 8px; border-top: 1.5px solid var(--paper-3); }
+.ph-tab-t { display: block; font-size: .8rem; font-weight: 700; color: var(--ink-2); margin-bottom: 4px; }
+.ph-tab-v { min-height: 40px; display: flex; align-items: center; font-size: 1.12rem; }
+.ph-tab-v .ph-exposant { margin-top: -12px; }
+
+/* ---------- Graphiques ---------- */
+.ph-graphe { display: block; width: 100%; height: auto; max-width: 640px; margin: 8px auto; touch-action: pan-y; }
+.ph-grille { stroke: var(--paper-3); stroke-width: 1; stroke-dasharray: 3 4; }
+.ph-axe { stroke: var(--ink); stroke-width: 1.6; }
+.ph-fleche { fill: var(--ink); }
+.ph-graduation { font: 600 13px var(--font-sans); fill: var(--ink-2); }
+.ph-axe-nom { font: 700 14px var(--font-sans); fill: var(--ink); }
+.ph-courbe { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; clip-path: url(#ph-clip); }
+.ph-pointille { stroke: var(--accent-ink); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.ph-point { fill: var(--accent-ink); }
+.ph-point-mobile { fill: var(--sheet); stroke: var(--accent-ink); stroke-width: 3; }
+.ph-lecture { stroke: var(--accent-ink); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.ph-zone-rouge { fill: var(--danger-bg); }
+.ph-theo { stroke: var(--danger); stroke-width: 2; stroke-dasharray: 7 5; fill: none; }
+.ph-mesure { fill: none; stroke: var(--accent-ink); stroke-width: 2.5; }
+.ph-croix { stroke: var(--accent-ink); stroke-width: 2.5; }
+.ph-txt-rouge { font: 700 13px var(--font-sans); fill: var(--danger-text); }
+.ph-txt-bleu { font: 700 13px var(--font-sans); fill: var(--accent-ink); }
+.ph-curseur { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
+.ph-curseur input[type="range"] { flex: 1; min-width: 200px; accent-color: var(--accent); height: 32px; }
+.ph-lecture-txt { background: var(--sheet); border-radius: 14px; padding: 8px 14px; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 220px; text-align: center; }
+.ph-mini-graphe { display: block; }
+
+
+/* ---------- Exercices (module 3) ---------- */
+.ph-ex-groupe { margin-bottom: 18px; }
+.ph-ex-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
+.ph-ex-carte {
+  display: flex; align-items: center; gap: 12px; text-align: left; width: 100%;
+  background: var(--paper); border: none; border-radius: 18px; padding: 14px 16px; cursor: pointer; font: inherit; color: var(--ink);
+  transition: background .15s;
+}
+.ph-ex-carte:hover { background: var(--paper-2); }
+.ph-ex-num { flex-shrink: 0; min-width: 40px; height: 40px; border-radius: 999px; display: grid; place-items: center; background: var(--cle-bg); color: var(--accent-ink); font-weight: 800; font-size: .85rem; padding: 0 6px; }
+.ph-ex-carte.fait .ph-ex-num { background: var(--success-bg); color: var(--success-text); }
+.ph-ex-titre { font-weight: 800; line-height: 1.25; }
+.ph-ex-desc { font-size: .85rem; color: var(--ink-2); margin-top: 2px; line-height: 1.35; }
+.ph-ex-score { font-size: .78rem; font-weight: 700; color: var(--success-text); margin-top: 3px; }
+.ph-contexte { background: var(--cle-bg); border-color: var(--cle-line); }
+.ph-contexte .er-contexte { color: var(--ink); }
+.ph-donnees { margin-top: 8px !important; font-size: .92rem; color: var(--ink-2); line-height: 1.55; }
+.ph-ex-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }
+.ph-retour-liste { border: none; background: none; font: 700 .9rem var(--font-sans); color: var(--ink-2); cursor: pointer; padding: 6px 0; }
+.ph-retour-liste:hover { color: var(--ink); }
+
+/* ============================================================
+   PROPRE À L'APPLICATION
+   ============================================================ */
+.tab-eq { display: inline-block; vertical-align: middle; }
+.ph-choix .tab-eq { font-size: .95em; }
+.tab-f-ligne { font-size: 1.15rem; font-weight: 700; text-align: center; margin: 8px 0 !important; overflow-x: auto; white-space: nowrap; }
+/* H qui part, entouré (méthode 1) ; espèce entourée (méthode 2) */
+.tab-hcercle { display: inline-block; border: 2px solid var(--accent); border-radius: 50%; padding: 0 .14em; line-height: 1.05; font-weight: inherit; }
+.tab-entoure { display: inline-block; border: 2px solid var(--accent-ink); border-radius: 999px; padding: 0 .35em; }
+
+/* ---------- Espèce écrite atome par atome, case de charge ---------- */
+.tab-scene { position: relative; -webkit-user-select: none; user-select: none; }
+.tab-scene-l { --tab-fs: 30px; display: flex; align-items: stretch; justify-content: center; gap: 10px; font-size: var(--tab-fs); padding: 2px 0; }
+.tab-esp { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: .12em; background: var(--paper); border-radius: 16px; padding: 6px .45em 8px; min-width: 0; }
+.tab-esp-tete { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
+.tab-esp-nom { font-size: 13px; font-weight: 700; color: var(--ink-2); line-height: 1.2; }
+.tab-q { display: inline-flex; flex-direction: column; align-items: center; flex-shrink: 0; border: 2px solid var(--ink); border-radius: 10px; background: var(--sheet); padding: 1px 10px 2px; line-height: 1.05; }
+.tab-q small { font-size: 10px; font-weight: 700; color: var(--ink-2); }
+.tab-q b { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.tab-q-change { animation: tab-q-change 1s ease; }
+@keyframes tab-q-change { 0%, 30% { background: var(--cle-bg); border-color: var(--accent); } 100% { background: var(--sheet); border-color: var(--ink); } }
+.tab-esp-f { font-size: 15px; font-weight: 700; color: var(--ink); }
+.tab-f { display: flex; align-items: center; font-weight: 700; line-height: 1; color: var(--ink); }
+.tab-n { display: inline-grid; grid-template-rows: 1.55em auto 1.55em; justify-items: center; align-items: center; }
+.tab-n-h, .tab-n-b { display: flex; flex-direction: column; align-items: center; height: 1.55em; }
+.tab-n-h { justify-content: flex-end; }
+.tab-n-b { justify-content: flex-start; }
+.tab-n-m { display: flex; align-items: center; white-space: nowrap; }
+.tab-at { white-space: nowrap; }
+.tab-at sub { font-size: .6em; }
+.tab-l { padding: 0 .04em; }
+.tab-l-v { display: block; width: 2px; height: .42em; background: var(--ink); padding: 0; }
+/* H acide : bouton à toucher ou à glisser (cible élargie au doigt) */
+.tab-h, .tab-hc, .tab-dnl, .tab-jeton { position: relative; font: inherit; font-weight: 800; border: none; cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent; }
+.tab-h::after, .tab-hc::after, .tab-dnl::after { content: ''; position: absolute; inset: -7px; }
+.tab-h { color: var(--accent-ink); background: var(--cle-bg); border-radius: .25em; padding: .04em .14em; line-height: 1.05; cursor: grab; }
+.tab-h:hover { box-shadow: inset 0 0 0 2px var(--accent); }
+.tab-hf { color: var(--ink); background: transparent; }
+.tab-hc { color: var(--ink); background: transparent; padding: 0; line-height: 1; touch-action: manipulation; }
+.tab-hc sub { font-size: .6em; }
+.tab-glisse { opacity: .35; }
+/* doublet non liant : un trait, cible du proton */
+.tab-dnl { display: inline-flex; align-items: center; justify-content: center; background: transparent; padding: 0; border-radius: .3em; }
+.tab-dnl-v { width: .55em; height: 1.05em; }
+.tab-dnl-h { width: 1.05em; height: .55em; }
+.tab-dnl i { display: block; background: var(--ink); border-radius: 2px; }
+.tab-dnl-v i { width: 3px; height: .62em; }
+.tab-dnl-h i { width: .62em; height: 3px; }
+.tab-scene.attente .tab-dnl { outline: 2px dashed var(--accent); outline-offset: 1px; border-radius: 3px; }
+.tab-scene.attente .tab-dnl i { background: var(--accent-ink); }
+.tab-dnl.tab-survol { background: var(--cle-bg) !important; outline-style: solid !important; }
+/* zone du proton et jeton H⁺ (H et ⊕ séparés) */
+.tab-zoneh { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 2.6em; padding: 4px; border: 2px dashed var(--paper-3); border-radius: 16px; }
+.tab-zoneh.plein { border-color: var(--accent); }
+.tab-zoneh.choisi { background: var(--cle-bg); }
+.tab-zoneh-vide { font-size: .7em; font-weight: 800; color: var(--paper-3); }
+.tab-zoneh-t { font-size: 11px; font-weight: 700; color: var(--ink-2); text-align: center; line-height: 1.15; }
+.tab-jeton { display: inline-flex; align-items: center; gap: .12em; background: var(--sheet); border-radius: 999px; box-shadow: inset 0 0 0 2px var(--accent); padding: .08em .3em; font-size: .85em; line-height: 1.1; cursor: grab; }
+.tab-jeton-h { color: var(--ink); }
+.tab-jeton-p { color: var(--accent-ink); padding-left: .12em; border-left: 2px solid var(--paper-3); }
+.tab-fantome { position: fixed; z-index: 1000; pointer-events: none; font-size: 26px; font-weight: 800; box-shadow: inset 0 0 0 2px var(--accent), 0 6px 16px rgba(0, 0, 0, .18); }
+.tab-vol { position: fixed; z-index: 999; pointer-events: none; font: 800 26px var(--font-sans); color: var(--accent-ink); line-height: 1; }
+.tab-vol-p { color: var(--accent); font-size: 30px; }
+.tab-scene.fige .tab-h, .tab-scene.fige .tab-jeton, .tab-scene.fige .tab-dnl { cursor: default; }
+/* flèche de la méthode 1 */
+.tab-fl-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.tab-fl { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+/* messages d'un geste dans une question */
+.tab-geste-msg p { margin-top: 8px !important; font-size: .92rem; line-height: 1.4; }
+.tab-refus { color: var(--danger-text); font-weight: 600; }
+.tab-info { color: var(--ink-2); font-weight: 600; }
+
+/* ---------- Clavier de formules ---------- */
+.tab-clavier { display: flex; flex-direction: column; gap: 8px; max-width: 420px; }
+.tab-cl-ecran { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--sheet); border-radius: 12px; box-shadow: inset 0 0 0 1.5px var(--paper-3); padding: 5px 6px 5px 12px; min-height: 54px; }
+.tab-cl-f { font-size: 1.45rem; font-weight: 800; color: var(--ink); min-width: 0; overflow-x: auto; white-space: nowrap; }
+.tab-cl-vide { font-size: .82rem; font-weight: 600; color: var(--ink-2); white-space: normal; }
+.tab-cl-q { display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0; border: 2px solid var(--ink); border-radius: 12px; padding: 2px 3px; }
+.tab-cl-q small { font-size: 10px; font-weight: 700; color: var(--ink-2); writing-mode: vertical-rl; transform: rotate(180deg); }
+.tab-cl-q b { min-width: 2em; text-align: center; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.tab-cl-qb { width: 40px; height: 40px; border: none; border-radius: 999px; background: var(--paper); color: var(--ink); font: 800 1.2rem var(--font-sans); cursor: pointer; touch-action: manipulation; }
+.tab-cl-touches { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 5px; }
+.tab-cl-touches button { min-height: 44px; border: none; border-radius: 12px; background: var(--paper); color: var(--ink); font: 800 1.05rem var(--font-sans); cursor: pointer; touch-action: manipulation; padding: 0; }
+.tab-cl-touches .tab-cl-el { background: var(--cle-bg); color: var(--accent-ink); }
+.tab-cl-ind { color: var(--ink-2) !important; }
+.tab-clavier.off .tab-cl-touches, .tab-clavier.off .tab-cl-qb { opacity: .45; }
+.tab-clavier button:focus-visible, .tab-h:focus-visible, .tab-dnl:focus-visible, .tab-jeton:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- Équations de la manipulation ---------- */
+.tab-eqs { display: flex; flex-direction: column; gap: 4px; align-items: center; font-size: 1.05rem; font-weight: 700; }
+.tab-eqs:empty { display: none; }
+.tab-reac { position: relative; white-space: nowrap; padding-top: 4px; }
+.tab-reac.m1 { padding-top: 24px; }
+.tab-m2 { display: inline-grid; grid-template-columns: auto auto auto; gap: 2px 6px; align-items: center; font-size: .95rem; }
+.tab-m2-t { font-size: .78rem; font-weight: 800; color: var(--ink-2); text-transform: uppercase; letter-spacing: .03em; }
+
+/* ---------- Page sur un écran (repris de energie-travail/modules/et.css) ---------- */
+.er-page.tab-sim-page { max-width: none; padding: 10px; }
+.tab-sim { display: flex; flex-direction: column; gap: 10px; height: calc(100vh - 36px); height: calc(100dvh - 36px); min-height: 560px; }
+.tab-sim-tete { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0; padding: 8px 16px; }
+.tab-sim-titre { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 14px; min-width: 0; }
+.tab-sim-titre .er-badge { margin: 0; }
+.tab-sim-titre .er-titre { margin: 0; font-size: 1.15rem; }
+.tab-sim-corps { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 10px; }
+.tab-sim-scene { margin: 0; padding: 10px 12px; min-height: 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.tab-sim-bande { font-size: .88rem; color: var(--ink-2); line-height: 1.35; }
+.tab-sim-bande b { color: var(--ink); }
+.tab-sim-fig { position: relative; flex: 1 1 0; min-height: 150px; min-width: 0; }
+.tab-sim-fig > svg { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.tab-sim-bas { display: flex; flex-direction: column; gap: 4px; }
+.tab-sim-msg:empty { display: none; }
+.tab-sim-msg-in { padding: 6px 12px; border-radius: 14px; font-size: .88rem; line-height: 1.4; }
+.tab-sim-panneau { margin: 0; padding: 10px 12px; min-height: 0; display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+.tab-sim-onglets { display: flex; gap: 4px; padding: 3px; background: var(--paper-2); border-radius: 999px; flex-shrink: 0; }
+.tab-sim-onglets button[role="tab"] { flex: 1 1 0; min-width: 0; min-height: 38px; border: none; border-radius: 999px; background: transparent; font: inherit; font-size: .85rem; font-weight: 800; color: var(--ink-2); cursor: pointer; padding: 2px 4px; }
+.tab-sim-onglets button[aria-selected="true"] { background: var(--sheet); color: var(--accent-ink); box-shadow: inset 0 0 0 2px var(--accent); }
+.tab-sim-onglets button[data-tel] { display: none; }
+.tab-sim-onglets .pe-bouton { flex: 0 0 auto; min-height: 38px; padding: 0 10px; }
+.tab-sim-blocs { flex: 1 1 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+.tab-sim-bloc { display: none; flex-direction: column; gap: 8px; }
+.tab-sim-bloc.actif { display: flex; }
+.tab-sim-bloc.actif + .tab-sim-bloc.actif { border-top: 1px solid var(--line); padding-top: 10px; }
+.tab-sim button, .tab-sim a { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+/* boutons à choix (segments) */
+.tab-seg { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.tab-seg button { min-height: 44px; padding: 4px 12px; border: none; border-radius: 999px; background: var(--paper); color: var(--ink-2); font: 800 .85rem var(--font-sans); cursor: pointer; }
+.tab-seg button[aria-pressed="true"] { background: var(--cle-bg); color: var(--accent-ink); box-shadow: inset 0 0 0 2px var(--accent); }
+.tab-bilan .cle { margin: 0; padding: 8px 12px; }
+.tab-bilan .cle p + p { margin-top: 4px; }
+
+/* écran d'ordinateur peu haut : tout se resserre */
+@media (min-width: 900px) and (max-height: 760px) {
+  .tab-sim { gap: 8px; }
+  .tab-sim-tete { padding: 5px 14px; }
+  .tab-sim-corps { gap: 8px; }
+  .tab-sim-scene { padding: 8px 10px; gap: 4px; }
+  .tab-sim-panneau { padding: 8px 10px; gap: 6px; }
+  .tab-sim-msg-in { padding: 5px 10px; font-size: .84rem; }
+}
+
+/* téléphone et tablette : figure en haut, panneau à onglets dessous */
+@media (max-width: 899px) {
+  .er-page.tab-sim-page { padding: 8px; }
+  .tab-sim { height: calc(100vh - 54px - 32px); height: calc(100dvh - 54px - 32px); min-height: 600px; gap: 6px; }   /* 54 px : bandeau du sommaire */
+  .tab-sim-tete { display: none; }
+  .tab-sim-corps { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) 300px; gap: 6px; }
+  .tab-sim-scene { padding: 6px 8px; gap: 4px; }
+  .tab-sim-bande { font-size: .76rem; line-height: 1.3; }
+  .tab-sim-fig { min-height: 140px; }
+  .tab-sim-msg-in { padding: 4px 9px; font-size: .8rem; line-height: 1.32; }
+  .tab-sim-panneau { padding: 6px 8px; gap: 6px; }
+  .tab-sim-onglets button[role="tab"] { min-height: 36px; font-size: .8rem; }
+  .tab-sim-onglets button[data-tel] { display: block; }
+  .tab-sim-onglets button[data-ordi] { display: none; }
+  .tab-anim-ctrl { gap: 4px; }
+  .tab-anim-ctrl .btn-primary, .tab-anim-ctrl .btn-secondary { min-height: 40px; padding: 4px 10px; font-size: .84rem; }
+  .tab-lire { min-width: 96px; }
+  .tab-seg button { min-height: 40px; padding: 4px 10px; font-size: .8rem; }
+  .tab-anim-mvt { font-size: .8rem; }
+  .tab-defi-t { font-size: .8rem; }
+  .tab-bilan { font-size: .74rem; gap: 4px; line-height: 1.3; }
+  .tab-bilan .cle { padding: 5px 9px; }
+  .tab-sim:has([data-s="bilan"].actif) .tab-sim-msg { display: none; }
+}
+@media (max-width: 899px) {
+  html.pe-actif .tab-sim { height: calc(100vh - 32px); height: calc(100dvh - 32px); }
+}
+.tab-bilan { display: flex; flex-direction: column; gap: 8px; font-size: .88rem; line-height: 1.4; }
+/* manipulation : situations (onglets au-dessus de la figure), étapes dans le panneau */
+.tab-sits { display: flex; flex-wrap: wrap; gap: 4px; }
+.tab-sits button { flex: 1 1 0; min-width: 0; min-height: 42px; border: none; border-radius: 999px; background: var(--paper); color: var(--ink-2); font: 800 .82rem var(--font-sans); cursor: pointer; padding: 3px 8px; line-height: 1.15; }
+.tab-sits button[aria-selected="true"] { background: var(--cle-bg); color: var(--accent-ink); box-shadow: inset 0 0 0 2px var(--accent); }
+.tab-sits button.fait { color: var(--success-text); }
+.tab-sits small { font-weight: 700; }
+.tab-manip-fig { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 10px; overflow: hidden; }
+.tab-consigne { font-size: .9rem; line-height: 1.4; color: var(--ink); }
+.tab-etapes .ph-partie + .ph-partie { margin-top: 10px; padding-top: 10px; }
+.tab-etapes .ph-partie-q { font-size: .92rem; margin-bottom: 6px !important; }
+.tab-etapes .ph-choix button { min-height: 44px; padding: 8px 12px; font-size: .92rem; }
+.tab-etapes .callout-danger, .tab-etapes .callout-success, .tab-etapes .callout { padding: 8px 12px; font-size: .88rem; }
+.tab-suite { display: flex; flex-wrap: wrap; gap: 6px; }
+@media (max-width: 899px) {
+  .tab-sits button { min-height: 38px; font-size: .74rem; padding: 2px 4px; }
+  .tab-eqs { font-size: .9rem; }
+  .tab-m2 { font-size: .82rem; }
+  .tab-consigne { font-size: .82rem; }
+}
+
+/* ---------- Schémas de Lewis (lewis.js) ---------- */
+.tab-lw { display: block; width: 100%; height: auto; margin: 6px auto; overflow: visible; }
+.tab-lw-l { stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; }
+.tab-lw-d { stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; }
+.tab-lw-t { font: 700 20px var(--font-sans); fill: var(--ink); }
+.tab-lw-ind { font-size: 13px; }
+.tab-lw-q { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.6; }
+.tab-lw-qs { stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; }
+.tab-lw-delta { font: 700 15px var(--font-sans); fill: var(--accent-ink); }
+.tab-lw-fl { fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.tab-lw-zone { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.tab-lw-touche { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.tab-lw-touche:focus-visible { outline: 2px solid var(--accent); }
+.tab-lw-cible { fill: var(--cle-bg); stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.tab-lw-touche.juste .tab-lw-cible { fill: var(--success-bg); stroke: var(--success); stroke-dasharray: none; }
+.tab-lw-touche.faux .tab-lw-cible { fill: var(--danger-bg); stroke: var(--danger); stroke-dasharray: none; }
+.tab-lw-figs { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 18px; }
+.tab-lw-figs figure { margin: 0; text-align: center; }
+.tab-lw-figs figcaption { font-size: .85rem; font-weight: 700; color: var(--ink-2); }
+.ph-choix .tab-lw { width: 170px; max-width: 100%; margin: 0; }
+.tab-cl-boite { display: inline-block; width: .6em; height: .75em; border: 1.5px dashed var(--ink-2); border-radius: 2px; vertical-align: -.05em; }
+.tab-cl-ind sub { font-size: .85em; }
+
+/* ---------- Démonstration, une étape par ligne (repris de energie-travail : ET.demo) ---------- */
+.tab-demo { margin: 10px 0; padding: 10px 16px; border-left: 4px solid var(--cle-line); border-radius: 4px 12px 12px 4px;
+  background: var(--sheet); font-size: 1.1rem; line-height: 1.55; font-variant-numeric: tabular-nums; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.cours-exemple .tab-demo, .crs-solution .tab-demo, .som-fiche .tab-demo { background: var(--paper); }
+.er-etape .tab-demo p, .tab-demo p { margin: 0; padding: 4px 0; }
+.tab-demo .tab-demo-suite { padding-left: 1.8em; }
+.tab-demo p:not(.tab-demo-com) { white-space: nowrap; }   /* une égalité ne se coupe pas : le bloc défile s'il le faut */
+.tab-demo .tab-demo-com { color: var(--ink-2); font-size: .95rem; padding-top: 8px; }
+.tab-demo .c { color: var(--accent-ink); font-weight: 800; }
+.tab-demo .fr { font-size: .95em; }
+@media (max-width: 480px) { .tab-demo { font-size: 1rem; padding: 8px 10px; } .tab-demo .tab-demo-suite { padding-left: 1.1em; } }
+/* le H et le jeton se glissent au doigt : pas de défilement de la page pendant le geste
+   (plus précis que « .er-page button » et « .tab-sim button », qui laissent défiler) */
+.tab-scene .tab-h, .tab-scene .tab-jeton { touch-action: none; }
+/* téléphone : la manipulation laisse plus de place au panneau (clavier de formules, questions) */
+@media (max-width: 899px) {
+  .tab-sim-corps { grid-template-rows: minmax(190px, 38%) minmax(0, 1fr); }
+}
+/* espèce sans case en haut ni en bas : pas de lignes vides au-dessus et au-dessous */
+.tab-f-plat .tab-n { grid-template-rows: 0 auto 0; }
+.tab-f-plat .tab-n-h, .tab-f-plat .tab-n-b { height: 0; }
+/* écran étroit, deux espèces : l'une sous l'autre, la charge à droite de la formule */
+.tab-scene.etroit .tab-scene-l { flex-direction: column; align-items: stretch; gap: 4px; }
+.tab-scene.etroit .tab-esp { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "f tete" "ef tete"; align-items: center; column-gap: 8px; row-gap: 0; padding: 4px 8px; }
+.tab-scene.etroit .tab-f { grid-area: f; justify-self: center; }
+.tab-scene.etroit .tab-esp-f { grid-area: ef; justify-self: center; font-size: 13px; }
+.tab-scene.etroit .tab-esp-tete { grid-area: tete; width: auto; }
+.tab-scene.etroit .tab-esp-nom { display: none; }
+.tab-scene.etroit .tab-zoneh { flex-direction: row; justify-content: center; min-height: 34px; padding: 2px 8px; }
+@media (max-width: 899px) {
+  .tab-sim-corps { grid-template-rows: minmax(230px, 46%) minmax(0, 1fr); }
+}
+/* le doublet reste touchable même collé à un H voisin */
+.tab-dnl { z-index: 2; }
+.tab-h { z-index: 1; }
+.tab-dnl-h { height: .7em; }

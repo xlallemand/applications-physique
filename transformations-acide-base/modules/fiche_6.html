@@ -3,31 +3,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 2 : fiche récapitulative — pH</title>
+<title>Module 6 : fiche récapitulative — Transformations acide-base</title>
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
-<link rel="stylesheet" href="ph.css">
+<link rel="stylesheet" href="tab.css">
 <link rel="stylesheet" href="../../assets/sommaire.css">
 <script src="../../assets/sommaire.js"></script>
-<script src="ph.js"></script>
+<script src="tab.js"></script>
 </head>
 <body>
 <div id="app-nav"></div>
-<div class="er-page som-fiche" id="fiche"></div>
+<div class="er-page som-fiche" id="fiche">
+</div>
 
 <script>
 /* ============================================================
-   Fiche récapitulative du module 2 : définition du pH,
+   Fiche récapitulative du module 6 (reprise de l'application « pH », avec la dilution) : définition du pH,
    formule réciproque, méthodes de calcul, validité.
    ============================================================ */
-const M = PH.MOINS, H3O = PH.H3O, UNITE = PH.UNITE;
+const M = TAB.MOINS, H3O = TAB.H3O, UNITE = TAB.UNITE;
 document.getElementById('fiche').innerHTML = `
   <div class="er-card">
-    <span class="er-badge">MODULE 2 · FICHE RÉCAPITULATIVE</span>
+    <span class="er-badge">MODULE 6 · FICHE RÉCAPITULATIVE</span>
     <h2 class="er-titre">Définition du pH</h2>
   </div>
 
-  <section class="er-card">
+  <section class="er-card" id="definition">
     <h3 class="cours-titre">Définition</h3>
     <div class="cle"><p>Le pH d'une solution est une grandeur <b>sans dimension</b> :</p>
       <p class="ph-formule">pH = ${M}log(${H3O} / c°)</p>
@@ -35,7 +36,7 @@ document.getElementById('fiche').innerHTML = `
     <p>On divise par c° car on ne calcule le log que d'un nombre <b>sans unité</b> ; la valeur ne change pas.</p>
   </section>
 
-  <section class="er-card">
+  <section class="er-card" id="reciproque">
     <h3 class="cours-titre">Formule réciproque</h3>
     <div class="cle"><p class="ph-formule">pH = ${M}log(${H3O} / c°) &nbsp;⇔&nbsp; ${H3O} = c° × 10<sup>${M}pH</sup></p>
       <p>On l'obtient en multipliant par (${M}1), puis en appliquant 10<sup>x</sup> aux deux membres, enfin en multipliant par c°.</p></div>
@@ -51,16 +52,22 @@ document.getElementById('fiche').innerHTML = `
     <div class="cle"><p><b class="cle-titre">Acide de concentration c.</b> Si chaque molécule d'acide libère un ion H<sub>3</sub>O<sup>+</sup> (AH + H<sub>2</sub>O → A<sup>${M}</sup> + H<sub>3</sub>O<sup>+</sup>), alors <b>${H3O} = c</b>. Contre-exemple : l'acide sulfurique H<sub>2</sub>SO<sub>4</sub> libère deux ions, ${H3O} = 2c.</p></div>
   </section>
 
+  <section class="er-card" id="dilution">
+    <h3 class="cours-titre">Dilution d'une solution acide</h3>
+    <div class="cle"><p>Diluer 10 fois une solution acide divise ${H3O} par 10 : <b>pH' = pH + 1</b> (100 fois : pH + 2…). En diluant de plus en plus, le pH augmente et <b>tend vers 7</b>.</p></div>
+    ${TAB.demo([`pH' = ${M}log(${H3O} / (10 × c°)) = ${M}[log(${H3O} / c°) ${M} log 10]`, '= pH + 1'])}
+  </section>
+
   <section class="er-card">
     <h3 class="cours-titre">Limite de validité</h3>
     <div class="cle"><p>La relation n'est <b>pas valable</b> pour des concentrations en ions H<sub>3</sub>O<sup>+</sup> trop élevées ou trop faibles. Dans les exercices, on la considère toujours valable.</p></div>
   </section>
 
   <div class="er-actions som-fiche-liens">
-    <a class="btn-secondary" href="module_2_cours.html">Revoir le cours</a>
-    <a class="btn-secondary" href="module_2_questions.html">Questions sur le pH</a>
+    <a class="btn-secondary" href="module_6a_cours.html">Revoir le cours</a>
+    <a class="btn-secondary" href="module_6_questions.html">Questions sur le pH</a>
   </div>`;
-PH.menu('fiche_2');
+TAB.menu('fiche_6');
 </script>
 </body>
 </html>

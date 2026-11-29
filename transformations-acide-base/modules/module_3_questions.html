@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : questions, polarisation et caractère acide — Transformations acide-base</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="tab.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="tab.js"></script>
+<script src="lewis.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div id="app"></div>
+</div>
+
+<script>
+/* ============================================================
+   10 questions tirées au hasard : électronégativité, δ⁺ / δ⁻ sur une
+   liaison, H acide à toucher, justification du caractère acide ou
+   basique, schéma de Lewis d'un ion carboxylate ou ammonium.
+   ============================================================ */
+const { lewis, LEWIS, hasard, melanger } = TAB;
+const o = (id, label) => ({ id, label });
+const CHI = { H: 2.20, C: 2.55, N: 3.04, O: 3.44, F: 3.98, Cl: 3.16, Br: 2.96, Mg: 1.31, Na: 0.93 };
+const chi = x => TAB.fmt(CHI[x], 2);
+
+function plusElectro() {
+  const [a, b] = melanger(Object.keys(CHI)).slice(0, 2);
+  const bon = CHI[a] > CHI[b] ? a : b;
+  return { theme: 'Électronégativité', parties: [{ type: 'choix', q: `Quel atome est le plus électronégatif : ${a} ou ${b} ? (χ(${a}) = ${chi(a)} ; χ(${b}) = ${chi(b)})`, melanger: false, options: [o(a, a), o(b, b)], bonne: bon,
+    indice: 'L\'électronégativité la plus grande désigne l\'atome qui attire le plus le doublet d\'une liaison.', solution: `<p>${bon} : χ(${bon}) = ${chi(bon)}.</p>` }] };
+}
+function polarite() {
+  const L = [['O', 'H'], ['C', 'O'], ['N', 'H'], ['C', 'Cl'], ['C', 'H'], ['Mg', 'C'], ['H', 'Cl'], ['C', 'N'], ['H', 'F'], ['Mg', 'Br'], ['C', 'Br'], ['Na', 'O']];
+  const [a, b] = hasard(L);
+  const np = (a === 'C' && b === 'H');
+  const ok = np ? 'np' : CHI[b] > CHI[a] ? 'ab' : 'ba';
+  return { theme: 'Liaison polarisée', parties: [{ type: 'choix', q: `Liaison ${a}–${b} (χ(${a}) = ${chi(a)} ; χ(${b}) = ${chi(b)}) :`, melanger: false,
+    options: [o('ab', `${a}<sup>δ+</sup>–${b}<sup>δ−</sup>`), o('ba', `${a}<sup>δ−</sup>–${b}<sup>δ+</sup>`), o('np', 'non polarisée')], bonne: ok,
+    indices: { ab: np ? 'C et H ont des électronégativités proches : C–H est considérée comme non polarisée.' : 'C\'est l\'atome le <b>plus</b> électronégatif qui porte δ<sup>−</sup>.',
+      ba: np ? 'C et H ont des électronégativités proches : C–H est considérée comme non polarisée.' : 'C\'est l\'atome le <b>plus</b> électronégatif qui porte δ<sup>−</sup>.',
+      np: 'Les électronégativités sont assez différentes : la liaison est polarisée. Seule C–H est considérée comme non polarisée.' },
+    solution: np ? '<p>C–H : non polarisée.</p>' : `<p>${CHI[b] > CHI[a] ? `${a}<sup>δ+</sup>–${b}<sup>δ−</sup>` : `${a}<sup>δ−</sup>–${b}<sup>δ+</sup>`}</p>` }] };
+}
+function hAcide() {
+  const L = [['propanoique', 5, 'l\'acide propanoïque'], ['lactique', 7, 'l\'acide lactique'], ['ethanoique', 4, 'l\'acide éthanoïque'], ['palmitique', 4, 'l\'acide palmitique']];
+  const [cle, bon, nom] = hasard(L);
+  return { theme: 'H acide', parties: [TAB.partieHAcide(cle, { bon, q: `Touche l'atome H responsable du caractère acide de ${nom}.`, label: 'Schéma de Lewis de ' + nom,
+    diag: cle === 'lactique' ? { 3: 'Ce H appartient au groupe hydroxyle d\'un alcool : il ne part pas. Le H acide est celui du groupe carboxyle –COOH.' } : null,
+    solution: '<p>Le H du groupe carboxyle –COOH, lié à O plus électronégatif que lui : la liaison O–H est polarisée et peut se rompre.</p>' })] };
+}
+function justifAcide() {
+  const x = hasard([['CH<sub>3</sub>COOH', 'O–H', 'O'], ['HCl', 'H–Cl', 'Cl'], ['HCOOH', 'O–H', 'O']]);
+  return { theme: 'Justifier le caractère acide', parties: [{ type: 'choix', q: `Pourquoi ${x[0]} est-il un acide ?`, colonne: true,
+    options: [o('ok', `${x[2]} est plus électronégatif que H : la liaison ${x[1]} est polarisée, elle peut se rompre en libérant H<sup>+</sup>.`),
+      o('a', `${x[0]} contient des atomes H.`), o('b', `H est plus électronégatif que ${x[2]} : il garde le doublet de la liaison.`), o('c', 'Il possède un doublet non liant qui capte H<sup>+</sup>.')], bonne: 'ok',
+    indices: { a: 'Une molécule peut contenir des H sans être acide (CH<sub>4</sub>) : il faut un H lié à un atome plus électronégatif.', b: `χ(H) = 2,20, plus petit que χ(${x[2]}) : c'est ${x[2]} qui garde le doublet.`, c: 'Capter H<sup>+</sup> avec un doublet non liant, c\'est le caractère basique.' },
+    solution: `<p>${x[2]}<sup>δ−</sup>–H<sup>δ+</sup> : à la rupture, ${x[2]} garde le doublet (⊖) et H part sous forme de H<sup>+</sup>.</p>` }] };
+}
+function justifBase() {
+  return { theme: 'Justifier le caractère basique', parties: [{ type: 'choix', q: 'Pourquoi la méthylamine CH<sub>3</sub>–NH<sub>2</sub> est-elle une base ?', colonne: true,
+    options: [o('ok', 'Le doublet non liant de l\'atome N peut capter un proton H<sup>+</sup>.'), o('a', 'Ses liaisons N–H sont polarisées : elle libère H<sup>+</sup>.'), o('b', 'Elle contient un atome de carbone.')], bonne: 'ok',
+    indices: { a: 'Libérer H<sup>+</sup>, c\'est le caractère acide. Une amine capte H<sup>+</sup>.', b: 'Le carbone n\'y est pour rien : c\'est l\'azote et son doublet non liant.' },
+    solution: '<p>CH<sub>3</sub>–NH<sub>2</sub> + H<sup>+</sup> → CH<sub>3</sub>–NH<sub>3</sub><sup>+</sup> : le doublet non liant de N forme la liaison avec H<sup>+</sup>.</p>' }] };
+}
+function lewisIon() {
+  const carbo = Math.random() < .5;
+  const sansCharge = m => ({ atomes: m.atomes.map(a => Object.assign({}, a, { q: null })), liaisons: m.liaisons });
+  if (carbo) {
+    const m = hasard([LEWIS.ethanoate, LEWIS.palmitate]);
+    const deux = { atomes: m.atomes.map((a, i) => (i === 3 ? Object.assign({}, a, { d: [90, -90] }) : a)), liaisons: m.liaisons };
+    const acide = m === LEWIS.ethanoate ? LEWIS.ethanoique : LEWIS.palmitique;
+    return { theme: 'Schéma de Lewis d\'un ion carboxylate', parties: [{ type: 'choix', q: `Quel est le schéma de Lewis de la base conjuguée de ${m === LEWIS.ethanoate ? 'l\'acide éthanoïque' : 'l\'acide palmitique (exercice 10)'} ?`,
+      options: [o('ok', lewis(m, { u: 40 })), o('q', lewis(sansCharge(m), { u: 40 })), o('d', lewis(deux, { u: 40 })), o('a', lewis(acide, { u: 40 }))], bonne: 'ok',
+      indices: { q: 'Il manque la charge ⊖.', d: 'L\'O qui a perdu H garde le doublet de la liaison : 3 doublets non liants.', a: 'C\'est l\'acide lui-même : sa base conjuguée a perdu H<sup>+</sup>.' },
+      solution: '<p>Ion carboxylate : l\'O qui a perdu H porte 3 doublets non liants et la charge ⊖.</p>' }] };
+  }
+  const m = LEWIS.methylammonium;
+  const avecDoublet = { atomes: m.atomes.map((a, i) => (i === 1 ? Object.assign({}, a, { d: [135] }) : a)), liaisons: m.liaisons };
+  return { theme: 'Schéma de Lewis d\'un ion ammonium', parties: [{ type: 'choix', q: 'Quel est le schéma de Lewis de l\'acide conjugué de la méthylamine ?',
+    options: [o('ok', lewis(m, { u: 40 })), o('q', lewis(sansCharge(m), { u: 40 })), o('d', lewis(avecDoublet, { u: 40 })), o('a', lewis(LEWIS.methylamine, { u: 40 }))], bonne: 'ok',
+    indices: { q: 'Il manque la charge ⊕ de N.', d: 'Le doublet non liant de N est devenu la liaison avec H<sup>+</sup>.', a: 'C\'est la méthylamine elle-même : son acide conjugué a capté H<sup>+</sup>.' },
+    solution: '<p>Ion méthylammonium : N forme 4 liaisons, sans doublet non liant, charge ⊕.</p>' }] };
+}
+function doubletsAtome() {
+  const x = hasard([['O', 2, 2], ['N', 3, 1], ['C', 4, 0], ['Cl', 1, 3]]);
+  return { theme: 'Schéma de Lewis', parties: [{ type: 'choix', q: `Dans une molécule, combien de doublets non liants porte un atome ${x[0]} qui forme ${x[1]} liaison${x[1] > 1 ? 's' : ''} ?`, melanger: false,
+    options: [0, 1, 2, 3].map(k => o(String(k), String(k))), bonne: String(x[2]), indice: 'Liaisons et doublets non liants : 4 doublets en tout (règle de l\'octet).', solution: `<p>${x[0]} : ${x[1]} liaison${x[1] > 1 ? 's' : ''} et ${x[2]} doublet${x[2] > 1 ? 's' : ''} non liant${x[2] > 1 ? 's' : ''}.</p>` }] };
+}
+
+function tirage() {
+  return [doubletsAtome(), plusElectro(), polarite(), polarite(), hAcide(), hAcide(), justifAcide(), justifBase(), lewisIon(), lewisIon()];
+}
+TAB.serie({
+  app: document.getElementById('app'),
+  badge: 'MODULE 3 · QUESTIONS', titre: 'Polarisation et caractère acide',
+  intro: '<p class="er-contexte">10 questions : électronégativité, liaisons polarisées (δ<sup>+</sup>, δ<sup>−</sup>), H acide à toucher sur un schéma de Lewis, justifications et schémas de Lewis d\'ions.</p>',
+  questions: tirage,
+  revoir: { href: 'module_3a_cours.html', label: 'Revoir le cours' },
+  suite: { href: 'module_4_cours.html', label: 'Module 4 : réactions acide-base →' },
+});
+TAB.menu('module_3_questions');
+</script>
+</body>
+</html>

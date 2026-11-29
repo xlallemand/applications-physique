@@ -6,7 +6,7 @@ Lis d'abord `docs/prompts-tspe/00-commun.md` (sources, charte, structure, outils
 
 - Dossier `force-acides-bases/`, nom « Force des acides et des bases », `data-matiere="chimie"`, préfixe `fab`, espace de noms `FAB`.
 - Portail : `desc: "Taux d'avancement, acides et bases forts ou faibles, Ka et pKa, diagrammes de prédominance, calcul du pH, tampons."` ; `mots` : acide fort, base forte, acide faible, équilibre, ⇄, taux d'avancement, xf, constante d'acidité, Ka, pKa, Ke, produit ionique, 10^-14, prédominance, distribution, pH = pKa + log, indicateur coloré, zone de virage, solution tampon, acide aminé, zwitterion, second degré, discriminant…
-- Dessin d'en-tête : celui de « Transformations acide-base » ou de `ph/`.
+- Dessin d'en-tête : celui de « Transformations acide-base » (`formules:ph`).
 - **Prérequis** : `outils-communs.md` (outil `EQ`) et `chapitre-04.md` (outil d'échange du proton de « Transformations acide-base », à réutiliser en partie `perso`). Outils : `EQ`, `TITRAGE` (indicateurs colorés, si utile), `LG`, `ORGA` (acides α-aminés), `BULLE`, `PLEIN`.
 
 ## Sources (`10- Force des acides et des bases/`)

@@ -336,6 +336,6 @@ sub, sup { font-size: .7em; line-height: 0; }
 .rad-lien { margin: 12px 0; }
 
 
-/* consigne de l'éditeur d'équation (EQ), reprise de ph/modules/ph.css */
+/* consigne de l'éditeur d'équation (EQ), reprise de l'ancienne application « pH » (feuille ph.css) */
 .eq-consigne { font-size: .92rem; color: var(--ink-2); line-height: 1.5; margin-bottom: 10px !important; }
 .eq-consigne b { color: var(--ink); }
