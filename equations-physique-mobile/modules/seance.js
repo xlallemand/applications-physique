@@ -13,7 +13,8 @@
        note sur 20 ; suivi enregistré à chaque question (EPM.enregistrer) ;
      - version papier (bouton de l'intro) : les mêmes questions, sans éditeur ;
        l'élève répond sur une feuille, affiche la réponse et dit s'il a trouvé ;
-       rien n'est enregistré dans le suivi des compétences.
+       rien n'est enregistré dans le suivi des compétences ; succès « Version papier »
+       (EPM.succesPapier, modules/mes-succes.js).
    Dépend de : epm.js, question.js, equations.js, competences.js, editeur.js ;
    combiner.js et question-co.js (famille CO : combiner des équations).
    API : EPM.seance(zone)
@@ -197,6 +198,11 @@
       res.forEach((x, i) => g.appendChild(el('div', x.pts ? 'ok' : 'ko', '<b>Q' + (i + 1) + '</b>' + (x.pts ? '✓' : '✗'))));
       c.appendChild(g);
       c.appendChild(el('p', 'pm-petit', 'La version papier ne compte pas dans le suivi de tes compétences : fais une séance à l’écran pour le mettre à jour.'));
+      // succès « Version papier » (modules/mes-succes.js)
+      if (EPM.succesPapier) {
+        const ns = EPM.blocSucces(EPM.succesPapier(n, NB));
+        if (ns) c.appendChild(ns);
+      }
       const a = el('div', 'er-actions');
       a.appendChild(bouton('btn-primary', 'Nouvelle séance →', () => { if (demande) history.replaceState(null, '', location.pathname); location.reload(); }));
       const s = el('a', 'btn-secondary', 'Mon suivi'); s.href = 'suivi.html'; a.appendChild(s);

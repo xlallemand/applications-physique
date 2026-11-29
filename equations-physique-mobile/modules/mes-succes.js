@@ -12,14 +12,18 @@
      autonome     équations résolues sans erreur et sans aide (rappel, indice, exemple)
      tenace       équations réussies après une erreur (1 point)
      difficiles   équations de difficulté 3 résolues sans erreur
+     papier       séances papier terminées     papier5     séances papier à 5/5 (déclaré par l'élève)
    Jours : jours avec au moins une séance terminée.
    Ensembles : « maitrisees » : compétences maîtrisées au moins une fois ;
      « toutMaitrise » : jours ('AAAA-MM-JJ') où, après une question, toutes les
-     compétences de la classe étaient maîtrisées en même temps (succès « Le défi d'Isaac »).
+     compétences de la classe étaient maîtrisées en même temps (succès « Le défi d'Isaac ») ;
+     « joursPapier » : jours ('AAAA-MM-JJ') avec une séance papier terminée.
+   Version papier : ses séances ne comptent que pour les succès « Version papier ».
 
    API :
      EPM.succesApres(occasions, note)  appelé par EPM.enregistrer (séances) et par la Découverte ; occasion : { r, ok, diff, aide } ;
                                        renvoie les nouveaux succès et les ajoute à EPM.nouveauxSucces
+     EPM.succesPapier(trouvees, nb)    fin d'une séance papier (trouvees questions sur nb) ; renvoie les nouveaux succès
      EPM.nouveauxSucces                nouveaux succès depuis le chargement de la page
      EPM.carteSucces()                 carte « Mes succès » (page Mon suivi)
      EPM.blocSucces(liste)             bloc « Nouveaux succès » avec le lien vers Mon suivi (ou null)
@@ -82,6 +86,11 @@
     ] },
     { nom: 'Découverte', succes: [
       { id: 'explorateur', ic: '🧭', nom: 'Explorateur', cond: 'Équations de la Découverte résolues', seuils: () => [4, 8, 12, nbDecouverte()], val: () => EPM.decouverteFaits().length }
+    ] },
+    { nom: 'Version papier', succes: [
+      { id: 'papiercrayon', ic: '📄', nom: 'Papier-crayon', cond: 'Séances papier terminées', seuils: [5, 20, 50, 100], val: E => E.c.papier || 0 },
+      { id: 'horsecran', ic: '🗓️', nom: 'Hors écran', cond: 'Jours différents avec une séance papier terminée', seuils: [3, 10, 25, 50], u: 'j', val: E => (E.e.joursPapier || []).length },
+      { id: 'copiepropre', ic: '📝', nom: 'Copie propre', cond: 'Séances papier terminées avec toutes les réponses trouvées', seuils: [3, 10, 30, 60], val: E => E.c.papier5 || 0 }
     ] }
   ];
 
@@ -140,12 +149,23 @@
     noterMaitrisees();
     // toutes les compétences de la classe maîtrisées en même temps : le jour compte (défi d'Isaac)
     if (occasions.length && permises().length && !pasMaitrisees().length) SUC.reunir('toutMaitrise', [SUC.jourDe(Date.now())]);
+    return nouveaux();
+  }
+  // nouveaux niveaux atteints, ajoutés à EPM.nouveauxSucces
+  function nouveaux() {
     const n = SUC.verifier();
     n.forEach(x => {
       const i = nouveauxSucces.findIndex(y => y.s === x.s);
       if (i < 0) nouveauxSucces.push(x); else if (x.niv > nouveauxSucces[i].niv) nouveauxSucces[i] = x;
     });
     return n;
+  }
+  // fin d'une séance papier : seulement les succès « Version papier »
+  function succesPapier(trouvees, nb) {
+    SUC.ajouter('papier');
+    if (trouvees === nb) SUC.ajouter('papier5');
+    SUC.reunir('joursPapier', [SUC.jourDe(Date.now())]);
+    return nouveaux();
   }
 
   // carte « Mes succès » : niveaux à jour (compétences maîtrisées, classe, copie restaurée)
@@ -157,5 +177,5 @@
 
   const blocSucces = liste => SUC.blocNouveaux(liste, 'suivi.html#succes');
 
-  Object.assign(EPM, { succesApres, nouveauxSucces, carteSucces, blocSucces });
+  Object.assign(EPM, { succesApres, succesPapier, nouveauxSucces, carteSucces, blocSucces });
 })();
