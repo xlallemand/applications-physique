@@ -188,16 +188,28 @@ sub, sup { font-size: .7em; line-height: 0; }
 .tab-esp-nom { font-size: 13px; font-weight: 700; color: var(--ink-2); line-height: 1.2; }
 .tab-q { display: inline-flex; flex-direction: column; align-items: center; flex-shrink: 0; border: 2px solid var(--ink); border-radius: 10px; background: var(--sheet); padding: 1px 10px 2px; line-height: 1.05; }
 .tab-q small { font-size: 10px; font-weight: 700; color: var(--ink-2); }
-.tab-q b { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; }
-.tab-q-change { animation: tab-q-change 1s ease; }
-@keyframes tab-q-change { 0%, 30% { background: var(--cle-bg); border-color: var(--accent); } 100% { background: var(--sheet); border-color: var(--ink); } }
+.tab-q b { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 25px; }
+.tab-q-change { animation: tab-q-change 1.6s ease; }
+@keyframes tab-q-change { 0%, 50% { background: var(--cle-bg); border-color: var(--accent); } 100% { background: var(--sheet); border-color: var(--ink); } }
+/* endroit qui a changé (atome, H, proton libéré) : surbrillance un instant, sans déplacement */
+.tab-change { animation: tab-change 1.6s ease; }
+@keyframes tab-change { 0%, 50% { background: var(--cle-bg); box-shadow: 0 0 0 3px var(--accent); } 100% { box-shadow: 0 0 0 3px transparent; } }
+/* formule centrée verticalement dans la carte : la ligne des atomes est à la même hauteur pour toutes les espèces */
+.tab-esp > .tab-f { flex: 1 0 auto; }
 .tab-esp-f { font-size: 15px; font-weight: 700; color: var(--ink); }
 .tab-f { display: flex; align-items: center; font-weight: 700; line-height: 1; color: var(--ink); }
-.tab-n { display: inline-grid; grid-template-rows: 1.55em auto 1.55em; justify-items: center; align-items: center; }
-.tab-n-h, .tab-n-b { display: flex; flex-direction: column; align-items: center; height: 1.55em; }
-.tab-n-h { justify-content: flex-end; }
-.tab-n-b { justify-content: flex-start; }
-.tab-n-m { display: flex; align-items: center; white-space: nowrap; }
+.tab-n { display: inline-grid; grid-template-columns: auto auto auto; grid-template-rows: 1.55em auto 1.55em; align-items: center; }
+/* H du haut et du bas dans la colonne de l'atome : centrés sur lui, pas sur l'ensemble atome + H latéraux */
+/* largeur nulle : la colonne garde la largeur de l'atome (liaisons latérales symétriques), le H déborde également des deux côtés */
+.tab-n-h, .tab-n-b { grid-column: 2; justify-self: center; width: 0; display: flex; flex-direction: column; align-items: center; height: 1.55em; }
+.tab-n-h { grid-row: 1; justify-content: flex-end; }
+.tab-n-b { grid-row: 3; justify-content: flex-start; }
+.tab-n-g, .tab-n-d { grid-row: 2; display: flex; align-items: center; white-space: nowrap; }
+.tab-n-g { grid-column: 1; justify-content: flex-end; }
+.tab-n-d { grid-column: 3; }
+.tab-n > .tab-at { grid-row: 2; grid-column: 2; }
+/* liaison entre deux groupes : une seule colonne */
+.tab-n.tab-n-l { grid-template-columns: auto; justify-items: center; }
 .tab-at { white-space: nowrap; }
 .tab-at sub { font-size: .6em; }
 .tab-l { padding: 0 .04em; }
@@ -231,8 +243,6 @@ sub, sup { font-size: .7em; line-height: 0; }
 .tab-jeton-h { color: var(--ink); }
 .tab-jeton-p { color: var(--accent-ink); padding-left: .12em; border-left: 2px solid var(--paper-3); }
 .tab-fantome { position: fixed; z-index: 1000; pointer-events: none; font-size: 26px; font-weight: 800; box-shadow: inset 0 0 0 2px var(--accent), 0 6px 16px rgba(0, 0, 0, .18); }
-.tab-vol { position: fixed; z-index: 999; pointer-events: none; font: 800 26px var(--font-sans); color: var(--accent-ink); line-height: 1; }
-.tab-vol-p { color: var(--accent); font-size: 30px; }
 .tab-scene.fige .tab-h, .tab-scene.fige .tab-jeton, .tab-scene.fige .tab-dnl { cursor: default; }
 /* flèche de la méthode 1 */
 .tab-fl-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }

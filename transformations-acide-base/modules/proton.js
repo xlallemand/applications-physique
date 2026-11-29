@@ -27,7 +27,8 @@
         mis en évidence pendant le geste (la charge gagne un +). Les doublets non liants ne
         sont pas dessinés ; le calcul de la charge reste écrit (0 − 1 = −1, 0 + 1 = +1).
         Un H lié à C est refusé. H glissé directement sur l'autre espèce : rien ne passe
-        par la zone centrale (seul le + va d'une case de charge à l'autre).
+        par la zone centrale. Aucune animation de déplacement : les endroits qui ont changé
+        (atome, H, charge, proton libéré) sont mis en surbrillance un instant.
         cfg = { especes: [{ id, n, role }], reservoir (un H⁺ disponible au départ),
                 autoriser(geste) → message de refus ou null, apres(geste), message(h, type),
                 taille (police de base en px) }
@@ -164,9 +165,10 @@
     const noeuds = f.struct.map((nd, k) => {
       if (nd === '–') return '<span class="tab-n tab-n-l"><span></span><span class="tab-l">–</span><span></span></span>';
       const hc = x => `<button type="button" class="tab-hc" data-hc="${i}|${k}" aria-label="H liés à C">${x}</button>`;
+      // grille 3 × 3 : les H du haut et du bas sont dans la colonne de l'atome, centrés sur lui
       return `<span class="tab-n">
         <span class="tab-n-h">${nd.s && nd.s.h ? caseHTML(sp, i, k, 'h') : ''}</span>
-        <span class="tab-n-m">${nd.s && nd.s.g ? caseHTML(sp, i, k, 'g') : ''}<span class="tab-at"${nd.s ? ` data-at="${i}|${k}"` : ''}>${nd.hcAv ? hc(nd.hcAv) : ''}${nd.t}${nd.hc ? hc(nd.hc) : ''}${nd.mid || ''}</span>${nd.s && nd.s.d ? caseHTML(sp, i, k, 'd') : ''}${nd.apres || ''}</span>
+        <span class="tab-n-g">${nd.s && nd.s.g ? caseHTML(sp, i, k, 'g') : ''}</span><span class="tab-at"${nd.s ? ` data-at="${i}|${k}"` : ''}>${nd.hcAv ? hc(nd.hcAv) : ''}${nd.t}${nd.hc ? hc(nd.hc) : ''}${nd.mid || ''}</span><span class="tab-n-d">${nd.s && nd.s.d ? caseHTML(sp, i, k, 'd') : ''}${nd.apres || ''}</span>
         <span class="tab-n-b">${nd.s && nd.s.b ? caseHTML(sp, i, k, 'b') : ''}</span></span>`;
     }).join('');
     return `<div class="tab-esp${opts.role ? ' tab-' + opts.role : ''}" data-esp="${i}">
@@ -189,7 +191,6 @@
     const st = { jeton: cfg.reservoir ? { de: -1 } : null, choisi: false, dernier: null };
     const racine = TAB.el('div', 'tab-scene');
     zone.appendChild(racine);
-    const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const message = (h, t) => { if (cfg.message) cfg.message(h, t); };
 
     function rendre() {
@@ -216,18 +217,13 @@
       while (trop() && t > 13 && garde++ < 40) { t -= 1.5; l.style.setProperty('--tab-fs', t + 'px'); }
     }
 
-    // animation d'un élément fantôme d'un rectangle à un autre
-    function voler(html, cls, de, vers, duree) {
-      if (reduit || !de || !vers || !document.body.animate) return;
-      const g = TAB.el('span', 'tab-vol ' + cls, html);
-      document.body.appendChild(g);
-      g.style.left = de.left + 'px'; g.style.top = de.top + 'px';
-      const dx = vers.left + vers.width / 2 - (de.left + de.width / 2), dy = vers.top + vers.height / 2 - (de.top + de.height / 2);
-      const a = g.animate([{ transform: 'translate(0,0)', opacity: 1 }, { transform: `translate(${dx}px,${dy}px)`, opacity: 1 }], { duration: duree || 650, easing: 'ease-in-out' });
-      a.onfinish = () => g.remove();
-      setTimeout(() => g.remove(), (duree || 650) + 200);
+    // pas d'animation de déplacement : les endroits qui ont changé sont mis en surbrillance un instant
+    function eclairer(sel, cls) {
+      const e = racine.querySelector(sel);
+      if (!e) return;
+      cls = cls || 'tab-change';
+      e.classList.remove(cls); void e.offsetWidth; e.classList.add(cls);
     }
-    const rect = sel => { const e = racine.querySelector(sel); return e ? e.getBoundingClientRect() : null; };
 
     function refuser(h, el) {
       message(h, 'refus');
@@ -245,21 +241,15 @@
       const geste = { type: 'detacher', i, cle };
       const refus = cfg.autoriser ? cfg.autoriser(geste) : null;
       if (refus) { refuser(refus, bouton); return false; }
-      const deH = bouton ? bouton.getBoundingClientRect() : null, deQ = rect(`[data-q="${i}"]`);
       sp.cases[cle] = 'D';
-      st.jeton = { de: i, cle, deQ, direct: !!direct };
+      st.jeton = { de: i, cle, direct: !!direct };
       st.choisi = false;
       st.dernier = geste;
       rendre();
-      // le H va dans la zone du proton, et le + quitte la case de charge avec lui
-      // (H glissé directement sur l'autre espèce : aucun mouvement vers la zone centrale)
-      if (!direct) {
-        const versJ = rect('[data-jeton]');
-        voler('H', 'tab-vol-h', deH, versJ);
-        voler('+', 'tab-vol-p', deQ, versJ, 800);
-      }
-      const q = racine.querySelector(`[data-q="${i}"]`);
-      if (q && !reduit) { q.classList.remove('tab-q-change'); void q.offsetWidth; q.classList.add('tab-q-change'); }
+      // surbrillance : l'atome qui a perdu son H, sa charge et le proton libéré
+      eclairer(`[data-at="${i}|${cle.split('.')[0]}"]`);
+      eclairer(`[data-q="${i}"]`, 'tab-q-change');
+      if (!direct) eclairer('[data-jeton]');
       if (!silencieux) message('');
       if (cfg.apres) cfg.apres(geste);
       return true;
@@ -270,8 +260,8 @@
       if (st.jeton && st.jeton.de === i && +st.jeton.cle.split('.')[0] === k) return st.jeton.cle;
       return ['d', 'h', 'b', 'g'].map(c => k + '.' + c).find(c => sp.cases[c] === 'D') || null;
     }
-    // déposer le H⁺ sur l'atome k de l'espèce i : la charge gagne un + ; depart : rectangle d'où part le H (lâcher)
-    function deposer(i, k, depart) {
+    // déposer le H⁺ sur l'atome k de l'espèce i : la charge gagne un +
+    function deposer(i, k) {
       const sp = especes[i], f = fam(sp.id);
       const cible = racine.querySelector(`[data-at="${i}|${k}"]`) || racine.querySelector(`[data-esp="${i}"]`);
       if (!st.jeton) { refuser('Il n\'y a pas de proton H<sup>+</sup> à déposer : détache d\'abord le H d\'un acide.', cible); return false; }
@@ -284,18 +274,17 @@
       const retour = st.jeton.de === i && st.jeton.cle === cle;
       const refus = !retour && cfg.autoriser ? cfg.autoriser(geste) : null;
       if (refus) { refuser(refus, cible); return false; }
-      const direct = st.jeton.direct, deQ = st.jeton.deQ, deJ = depart || rect('[data-jeton]');
+      // H glissé directement d'une espèce à l'autre : l'acide reste aussi en surbrillance
+      const src = st.jeton.direct ? { i: st.jeton.de, k: st.jeton.cle.split('.')[0] } : null;
       sp.cases[cle] = 'H';
       st.jeton = null;
       st.choisi = false;
       st.dernier = geste;
       rendre();
-      const versH = rect(`[data-h="${i}|${cle}"]`), versQ = rect(`[data-q="${i}"]`);
-      voler('H', 'tab-vol-h', deJ, versH, direct ? 300 : 650);
-      // le + va de la case de charge de l'acide (geste direct) ou de la zone du proton à la case de la base
-      voler('+', 'tab-vol-p', direct ? deQ : deJ, versQ, 800);
-      const q = racine.querySelector(`[data-q="${i}"]`);
-      if (q && !reduit) { q.classList.remove('tab-q-change'); void q.offsetWidth; q.classList.add('tab-q-change'); }
+      // surbrillance : le H qui vient de se fixer et la charge qui a gagné un +
+      eclairer(`[data-h="${i}|${cle}"]`);
+      eclairer(`[data-q="${i}"]`, 'tab-q-change');
+      if (src) { eclairer(`[data-at="${src.i}|${src.k}"]`); eclairer(`[data-q="${src.i}"]`, 'tab-q-change'); }
       message('');
       if (cfg.apres) cfg.apres(Object.assign({ retour }, geste));
       return true;
@@ -371,17 +360,16 @@
       if (!d.bouge) return;            // simple appui : traité par « click »
       d.ghost && d.ghost.remove();
       const c = cibleSous(ev.clientX, ev.clientY);
-      const lache = { left: ev.clientX - 15, top: ev.clientY - 15, width: 30, height: 30 };
       if (d.h) {
         const [i, cle] = d.h.split('|');
         // H glissé directement sur l'autre espèce : il se détache et s'y fixe, sans passer par la zone centrale
         if (c && c.esp != null && c.esp !== +i) {
-          if (detacher(+i, cle, true, true) && !deposer(c.esp, c.at ? +c.at.split('|')[1] : -1, lache)) {
+          if (detacher(+i, cle, true, true) && !deposer(c.esp, c.at ? +c.at.split('|')[1] : -1)) {
             especes[+i].cases[cle] = 'H'; st.jeton = null; rendre();      // refusé : le H reste à sa place
           }
         } else if (!c || c.zone) detacher(+i, cle);
       } else if (d.jeton && c && c.esp != null) {
-        deposer(c.esp, c.at ? +c.at.split('|')[1] : -1, lache);
+        deposer(c.esp, c.at ? +c.at.split('|')[1] : -1);
       }
       racine.dataset.glisse = '1';
       setTimeout(() => { delete racine.dataset.glisse; }, 50);
