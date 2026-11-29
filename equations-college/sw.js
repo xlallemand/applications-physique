@@ -20,11 +20,11 @@
    changer VERSION pour que l'ancien cache soit remplacé.
    ============================================================ */
 'use strict';
-const VERSION = 'equations-v1.1';
+const VERSION = 'equations-v1.2';
 const FICHIERS = [
   './', './index.html', './manifest.webmanifest',
   './modules/seance.html', './modules/suivi.html', './modules/fiches.html',
-  './modules/sauvegarde.js', './modules/expr.js', './modules/competences.js', './modules/eq.js', './modules/seance.js', './modules/mes-succes.js', './modules/eq.css',
+  './modules/sauvegarde.js', './modules/expr.js', './modules/competences.js', './modules/eq.js', './modules/seance.js', './modules/mes-succes.js', './modules/tutoriel.js', './modules/eq.css', './modules/tutoriel.css',
   './icones/apple-touch-icon.png', './icones/favicon-32.png', './icones/icone-192.png', './icones/icone-512.png', './icones/icone-maskable-512.png',
   '../assets/theme.css', '../assets/sommaire.css', '../assets/sommaire.js', '../assets/hero.js',
   '../assets/succes.js', '../assets/succes.css',

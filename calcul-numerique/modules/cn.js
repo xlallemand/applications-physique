@@ -213,6 +213,19 @@
     s3.appendChild(r);
     z.appendChild(s3);
     z.appendChild(el('p', 'cn-petit', CN.noteReglages || 'Un changement de compétences s’applique à la prochaine séance.'));
+    // visite guidée (modules/tutoriel.js, chargé sur l'accueil) : ouverte sur place, ou depuis l'accueil (index.html#visite)
+    const sv = el('div', 'cn-sect');
+    sv.appendChild(el('h4', '', 'Visite guidée'));
+    const rv = el('a', 'btn-small', 'Revoir la visite guidée');
+    rv.href = (/\/modules\/[^/]*$/.test(location.pathname) ? '../' : '') + 'index.html#visite';
+    rv.addEventListener('click', e => {
+      if (typeof CN.ouvrirVisite !== 'function') return;          // autre page : on va sur l'accueil
+      e.preventDefault();
+      fermerReglages();
+      CN.ouvrirVisite(true);
+    });
+    sv.appendChild(rv);
+    z.appendChild(sv);
   }
   function ouvrirReglages() {
     fermerSommaire();

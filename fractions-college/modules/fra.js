@@ -194,6 +194,19 @@
     s3.appendChild(el('p', 'fra-petit', 'Sur un écran tactile, le pavé est toujours affiché. ' + X.AIDE_CLAVIER));
     z.appendChild(s3);
     z.appendChild(el('p', 'fra-petit', FRA.noteReglages || 'Un changement de compétences ou de nombres s’applique à la prochaine séance.'));
+    // visite guidée (modules/tutoriel.js, chargé sur l'accueil) : ouverte sur place, ou depuis l'accueil (index.html#visite)
+    const sv = el('div', 'fra-sect');
+    sv.appendChild(el('h4', '', 'Visite guidée'));
+    const rv = el('a', 'btn-small', 'Revoir la visite guidée');
+    rv.href = (/\/modules\/[^/]*$/.test(location.pathname) ? '../' : '') + 'index.html#visite';
+    rv.addEventListener('click', e => {
+      if (typeof FRA.ouvrirVisite !== 'function') return;          // autre page : on va sur l'accueil
+      e.preventDefault();
+      fermerReglages();
+      FRA.ouvrirVisite(true);
+    });
+    sv.appendChild(rv);
+    z.appendChild(sv);
   }
   function ouvrirReglages() {
     fermerSommaire();
