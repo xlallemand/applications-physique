@@ -130,7 +130,7 @@
       const trouvees = res.filter(x => x.pts).length;
       c.appendChild(el('div', 'pm-pap-tete', '<span class="er-badge">VERSION PAPIER · ' + (k + 1) + '/' + NB + '</span><span class="pm-petit">Trouvées : ' + trouvees + '/' + k + '</span>'));
       c.appendChild(el('div', 'progress-bar', '<div class="progress-fill" style="width:' + (100 * k / NB) + '%"></div>'));
-      c.appendChild(el('p', 'pm-petit pm-pap-rappel', 'Sur ta feuille, écris la grandeur demandée <b>seule, à gauche</b> du signe =, puis compare avec la réponse.'));
+      c.appendChild(el('p', 'pm-petit pm-pap-rappel', 'Sur ta feuille, écris la grandeur demandée <b>seule, à gauche</b>, puis compare.'));
       c.appendChild(el('p', 'er-q-nom', C.R[p.comp].titre));
       // énoncé : contexte, équation(s), légende, consigne
       const ctx = el('div', 'pm-contexte');
