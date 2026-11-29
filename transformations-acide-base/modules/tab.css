@@ -414,7 +414,8 @@ sub, sup { font-size: .7em; line-height: 0; }
 .tab-f-plat .tab-n-h, .tab-f-plat .tab-n-b { height: 0; }
 /* écran étroit, deux espèces : l'une sous l'autre, la charge à droite de la formule */
 .tab-scene.etroit .tab-scene-l { flex-direction: column; align-items: stretch; gap: 4px; }
-.tab-scene.etroit .tab-esp { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "f tete" "ef tete"; align-items: center; column-gap: 8px; row-gap: 0; padding: 4px 8px; }
+/* row-gap : l'indice de la formule (CH₃) ne touche pas la formule brute en dessous */
+.tab-scene.etroit .tab-esp { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "f tete" "ef tete"; align-items: center; column-gap: 8px; row-gap: .25em; padding: 4px 8px; }
 .tab-scene.etroit .tab-f { grid-area: f; justify-self: center; }
 .tab-scene.etroit .tab-esp-f { grid-area: ef; justify-self: center; font-size: 13px; }
 .tab-scene.etroit .tab-esp-tete { grid-area: tete; width: auto; }
