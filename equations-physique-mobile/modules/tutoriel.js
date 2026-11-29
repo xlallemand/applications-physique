@@ -101,8 +101,7 @@
     { id: 'classe', bloque: () => !etat.choisie,
       vig: () => vignette('Ma classe', [['2de', '2de'], ['1re', '1re'], ['tle', 'Terminale']], etat.choisie ? EPM.reglages().classe : null, 'data-classe'),
       rendu: () => titre('Ta classe') +
-        texte(etat.choisie ? 'Tu travailles seulement les compétences de ton programme. Tu pourras changer de classe dans les réglages.'
-          : '<b>Touche ta classe</b> ci-dessus : tu travailleras seulement les compétences de ton programme. Tu pourras la changer dans les réglages.') },
+        texte('Sélectionne ta classe. Tu travailleras seulement les compétences de ton programme. Tu pourras changer de classe dans les réglages.') },
 
     { id: 'automatique',
       vig: () => vignette('Ce que tu travailles', [[1, 'Automatique (conseillé)'], [0, 'Je choisis']], EPM.reglages().auto ? 1 : 0),
@@ -116,7 +115,7 @@
 
     { id: 'decouverte', zone: 'decouverte', rendu: () =>
       titre('La découverte des méthodes') +
-      texte('Apprends à manipuler les équations : <b>les règles</b>, et comment les appliquer en <b>glissant les éléments du doigt</b>.') +
+      texte('Apprends à manipuler les équations : <b>les règles</b>, et comment les appliquer en <b>glissant les éléments au doigt</b>.') +
       '<p class="tu-note">À faire en premier.</p>' },
 
     { id: 'seance', zone: 'seance', rendu: () =>
@@ -137,27 +136,20 @@
 
     { id: 'installation', zone: 'installation', dernier: true, rendu: () =>
       titre('Installe l’application') +
-      texte('Une icône sur ton écran d’accueil, l’application marche sans réseau et ta progression est protégée.') +
+      texte('Tu auras une icône sur ton écran d’accueil. L’application fonctionnera sans réseau et ta progression sera protégée.') +
       '<div class="tu-install-z" aria-live="polite">' + blocInstall() + '</div>' }
   ];
 
   /* ---------- Installation (dernier écran), selon l'appareil ---------- */
-  let aideInstall = false;
   function blocInstall() {
     const st = etatInstall();
     if (standalone()) return '<div class="tu-ok">✓ Tu utilises l’application installée.</div>';
     if (st.installee) return '<div class="tu-ok">✓ Application installée. Tu peux finir la visite ici ou dans l’application.</div>';
     if (!st.surLeWeb) return '<div class="tu-install"><p>Ouverte depuis un fichier de l’ordinateur, l’application ne s’installe pas : ouvre-la depuis son adresse en ligne.</p></div>';
     if (st.invite) return '<div class="tu-install"><button type="button" class="btn-primary" data-installer>Installer l’application</button></div>';
-    if (st.ios || st.android) {
-      const etapes = st.ios
-        ? '<ol><li>Touche le bouton <b>Partager</b> (carré avec une flèche) de Safari.</li><li>Choisis « <b>Sur l’écran d’accueil</b> », puis « <b>Ajouter</b> ».</li>' +
-          '<li>Ouvre l’application depuis l’écran d’accueil.</li></ol>'
-        : '<ol><li>Ouvre le menu du navigateur (<b>⋮</b>).</li><li>Choisis « <b>Installer l’application</b> » ou « <b>Ajouter à l’écran d’accueil</b> ».</li>' +
-          '<li>Ouvre l’application : la visite reprendra à cet écran.</li></ol>';
-      return '<div class="tu-install">' + (aideInstall ? etapes : '') + '<button type="button" class="btn-secondary" data-aide aria-expanded="' + aideInstall + '">' +
-        (aideInstall ? 'Masquer la marche à suivre' : 'Comment l’installer ?') + '</button></div>';
-    }
+    // pas d'installation automatique : marche à suivre pour cet appareil et ce navigateur (modules/sauvegarde.js)
+    const S = EPM.sauvegarde;
+    if (S && S.marcheInstall) return '<div class="tu-install"><p>Ton navigateur n’a pas de bouton d’installation : voici comment faire.</p>' + S.marcheInstall(S.situation(), false) + '</div>';
     return '<div class="tu-install"><p>Ce navigateur ne propose pas d’installer l’application. Avec Chrome ou Edge, un bouton « Installer » apparaît ici.</p></div>';
   }
   function majInstall() {
@@ -267,7 +259,6 @@
       if (b.hasAttribute('data-passer') || b.hasAttribute('data-fermer')) { fermer(); return; }
       if (b.hasAttribute('data-terminer')) { garder(true); return; }          // le lien ouvre la Découverte
       if (b.hasAttribute('data-installer')) { EPM.sauvegarde.installer(); majInstall(); return; }
-      if (b.hasAttribute('data-aide')) { aideInstall = !aideInstall; majInstall(); }
     });
     // balayage au doigt : vers la gauche = suivant, vers la droite = précédent
     let x0 = null, y0 = null;

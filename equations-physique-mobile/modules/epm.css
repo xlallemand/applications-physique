@@ -91,6 +91,25 @@ body { --font-sans: 'Nu physique', 'Hanken Grotesk', system-ui, -apple-system, "
 .sauv-aide p { margin: 0; }
 .sauv-aide p + p { margin-top: 6px; }
 .sauv-ou { margin: 10px 0 0 !important; }
+/* marche à suivre pour installer (zone Sauvegarde, fenêtre « L'installation n'a pas fonctionné », visite guidée) */
+.sauv-aide ol, .sauv-aide ul { margin: 6px 0 0; padding-left: 22px; }
+.sauv-aide li + li { margin-top: 4px; }
+.sauv-aide .sauv-sit { margin-top: 8px; color: var(--accent-ink); }
+.sauv-aide .sauv-note { margin-top: 8px; font-weight: 700; color: var(--accent-ink); }
+.sauv-fen-intro { margin: 14px 0 0; font-size: .92rem; color: var(--ink-2); }
+.sauv-fen .pm-sect { padding: 12px 0; }
+.sauv-sits { display: grid; gap: 6px; }
+.sauv-sit-b {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 8px 14px; border: none; border-radius: 14px;
+  background: var(--paper); color: var(--ink); font-size: .9rem; font-weight: 700; text-align: left; line-height: 1.25; cursor: pointer; transition: background .15s;
+}
+.sauv-sit-b small { flex: none; font-size: .72rem; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: var(--cle-bg); color: var(--accent-ink); }
+.sauv-sit-b[aria-pressed="true"] { background: var(--accent); color: var(--sheet); }
+.sauv-sit-b[aria-pressed="true"] small { background: var(--sheet); }
+@media (hover: hover) { .sauv-sit-b:hover:not([aria-pressed="true"]) { background: var(--paper-2); } }
+.sauv-fen .sauv-marche { margin: 0 0 6px; scroll-margin: 70px 0 16px; box-shadow: inset 0 0 0 1.5px var(--accent); }
+.sauv-fen .sauv-sit { display: none; }              /* le nom est déjà sur le bouton juste au-dessus */
+.sauv-fen .sauv-verif { margin-top: 10px; background: var(--paper); }
 .sauv-carte button, .sauv-toast button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; font-family: var(--font-sans); }
 .sauv-carte button:focus-visible, .sauv-toast button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* bandeau en bas de l'écran : message, rappel de sauvegarde */

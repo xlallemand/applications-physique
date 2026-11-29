@@ -110,3 +110,4 @@ html.tu-ouvert { overflow: hidden; }
 .tu-install ol { margin: 0 0 10px; padding-left: 20px; font-size: .92rem; line-height: 1.45; }
 .tu-install .btn-primary, .tu-install .btn-secondary { min-height: 46px; }
 .tu-ok { font-weight: 700; color: var(--success-text); background: var(--success-bg); border-radius: 12px; padding: 10px 12px; margin: 4px 0 8px; font-size: .92rem; line-height: 1.4; }
+.tu-install .sauv-sit { margin: 8px 0 2px; color: var(--accent-ink); }
