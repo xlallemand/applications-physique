@@ -155,6 +155,9 @@
     'avancement-reaction': { pages: [
       'module_1', 'module_2', 'module_3', 'module_4', 'module_5', 'module_6', 'module_7',
       'module_7_entrainement'] },
+    'rappels-chimie': { ex: 9, pages: [
+      'module_1_carte', 'module_2_cours', 'module_2_questions', 'module_3_cours', 'module_3_manip', 'module_3_questions',
+      'module_4_cours', 'module_4_simulation', 'module_4_questions', 'module_5_cours', 'module_5_questions'] },
     'nomenclature': { ex: 9, pages: [
       'module_1a_cours', 'module_1b_cours', 'module_1c_cours', 'module_1_dessin', 'module_1_libre', 'module_1_conversion', 'module_1_questions',
       'module_2a_cours', 'module_2b_cours', 'module_2c_cours', 'module_2d_cours', 'module_2_nommer', 'module_2_dessiner', 'module_2_questions',

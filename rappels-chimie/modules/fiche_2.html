@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : fiche récapitulative — Rappels de chimie</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="rc.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="rc.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 2 : que du contenu à retenir. */
+const { fr, demo } = RC;
+const i = (g, x) => `${g}<sub>${x}</sub>`;
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 2 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Formules et pourcentage massique</h2></div>
+  <section class="er-card"><h3 class="cours-titre">Indices et grandeur isolée</h3>
+    <div class="cle"><p class="som-formule">${i('n', 'Fe')} = ${fr(i('m', 'Fe'), i('M', 'Fe'))} &nbsp;⟺&nbsp; ${i('m', 'Fe')} = ${i('n', 'Fe')} × ${i('M', 'Fe')}</p>
+      <p>Trois façons : par cœur ; avec les unités (M en g/mol, donc M = m / n) ; en isolant la grandeur cherchée. Même unité à gauche et à droite.</p></div>
+    <div class="som-defile"><table class="som-tab"><thead><tr><th>Formule</th><th>Unités</th></tr></thead><tbody>
+      <tr><td>n = m / M</td><td>mol ; g ; g/mol</td></tr><tr><td>n = V / V<sub>m</sub></td><td>mol ; L ; L/mol</td></tr>
+      <tr><td>c = n / V<sub>solution</sub></td><td>mol/L ; mol ; L</td></tr><tr><td>c<sub>m</sub> = m / V<sub>solution</sub></td><td>g/L ; g ; L</td></tr>
+      <tr><td>c<sub>m</sub> = c × M ; c = c<sub>m</sub> / M</td><td>g/L ; mol/L ; g/mol</td></tr><tr><td>ρ = m / V</td><td>g/mL (= g/cm³), g/L, kg/m³</td></tr>
+      <tr><td>d = ρ / ρ<sub>eau</sub></td><td>sans unité</td></tr><tr><td>t = m<sub>espèce</sub> / m<sub>solution</sub></td><td>sans unité (× 100 en %)</td></tr></tbody></table></div></section>
+  <section class="er-card"><h3 class="cours-titre">Pourcentage massique : la bonne méthode</h3>
+    ${demo(['t = ' + fr(i('m', 'espèce'), i('m', 'solution')), '> pour un volume V quelconque : m<sub>espèce</sub> = c<sub>m</sub> × V et m<sub>solution</sub> = ρ<sub>solution</sub> × V', '= ' + fr('c<sub>m</sub> × V', 'ρ<sub>solution</sub> × V'), '= ' + fr('c<sub>m</sub>', 'ρ<sub>solution</sub>'), '= ' + fr('c × M', 'ρ<sub>solution</sub>')])}
+    <div class="cle"><p>Dans l'autre sens : c<sub>m</sub> = t × ρ<sub>solution</sub>, puis c = c<sub>m</sub> / M. c<sub>m</sub> et ρ<sub>solution</sub> en g/L ; d = 0,95 donne ρ = 950 g/L ; 28 % ⟺ t = 0,28.</p></div>
+    <p>Exercice 8 (ammoniaque 28 %, d = 0,95) : c<sub>m</sub> = 0,28 × 950 = 266 g/L ; c = 266 / 17 ≈ 15,6 mol/L.</p>
+    <p>Si tu as du mal : la méthode « 1 L de solution » (le pourcentage ne dépend pas du volume) : 1 L pèse 950 g, dont 0,28 × 950 = 266 g de NH<sub>3</sub>, soit 266 / 17 = 15,6 mol.</p></section>
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" href="module_2_cours.html">Revoir le cours</a><a class="btn-secondary" href="module_2_questions.html">Questions sur les formules</a></div>`;
+RC.menu('fiche_2');
+</script>
+</body>
+</html>

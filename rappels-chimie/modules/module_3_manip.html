@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : manipulation, la dilution — Rappels de chimie</title>
+<meta name="description" content="Choisir la pipette jaugée et la fiole jaugée, placer les données de l'énoncé sur le schéma, calculer le facteur de dilution, rédiger le protocole ; gestes de la fiche méthode.">
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="rc.css">
+<link rel="stylesheet" href="../../assets/paillasse.css">
+<link rel="stylesheet" href="../../assets/dilution.css">
+<link rel="stylesheet" href="../../assets/plein-ecran.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/plein-ecran.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="../../assets/etapes.js"></script>
+<script src="../../assets/paillasse.js"></script>
+<script src="../../assets/dilution.js"></script>
+<script src="rc.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<!-- Écran unique : la figure à gauche, le panneau à onglets à droite (outil partagé DILUTION) -->
+<div class="er-page dil-page" id="zone"></div>
+
+<script>
+/* ============================================================
+   Manipulation de dilution (module 3) avec l'outil partagé DILUTION :
+   situations des exercices 2 et 3, protocole du cours, trois situations
+   tirées au hasard ; concentrations molaires et massiques ; gestes de la
+   fiche méthode facultatifs (onglet Gestes). Page faite quand toutes les
+   situations sont réussies, ou à l'affichage du bilan.
+   ============================================================ */
+const MOL = 'mol/L';
+DILUTION.manip(document.getElementById('zone'), {
+  badge: 'MODULE 3 · MANIPULATION', titre: 'La dilution',
+  concentration: 'les deux', gestes: 'facultatifs', aleatoires: 3,
+  situations: [
+    { nom: 'Exercice 2', unite: MOL, cherche: 'VM', f: 10,
+      enonce: '<p>On dispose d\'une solution de concentration c = 1,0 × 10<sup>−2</sup> mol/L. On veut obtenir V′ = 50 mL d\'une solution <b>dix fois moins concentrée</b> (c′ = c / 10).</p><p><b>Quel matériel faut-il ? Quel volume V prélever ?</b></p>',
+      materiel: ['eprouvette-50', 'eprouvette-10', 'pipette-5', 'pipette-10', 'pipette-20', 'erlenmeyer-100', 'erlenmeyer-50', 'fiole-50', 'fiole-100'],
+      mere: { c: 1.0e-2, V: null, noms: { c: 'c', V: 'V' }, vrai: { c: 1.0e-2, V: 5 } },
+      fille: { c: 1.0e-3, V: 50, noms: { c: 'c′', V: 'V′' } } },
+    { nom: 'Exercice 3, 1.', unite: MOL, cherche: 'cF',
+      enonce: '<p>On prélève à la pipette jaugée V = 10,0 mL d\'une solution de saccharose de concentration c = 1,0 × 10<sup>−2</sup> mol/L. On la verse dans une fiole jaugée de volume V<sub>fiole</sub> = 250 mL et on complète avec de l\'eau.</p><p><b>Quelle est la concentration c′ de la solution obtenue ?</b></p>',
+      mere: { c: 1.0e-2, V: 10, noms: { c: 'c', V: 'V' } },
+      fille: { c: null, V: 250, noms: { c: 'c′', V: 'V<sub>fiole</sub>' }, vrai: { c: 4.0e-4, V: 250 } } },
+    { nom: 'Exercice 3, 2.', unite: MOL, cherche: 'VM', f: 20,
+      enonce: '<p>On veut obtenir une solution de concentration c<sub>2</sub> = 5,0 × 10<sup>−4</sup> mol/L à partir de la solution de saccharose de concentration c = 1,0 × 10<sup>−2</sup> mol/L.</p><p><b>Quel matériel, quel volume prélever ?</b></p>',
+      mere: { c: 1.0e-2, V: null, noms: { c: 'c', V: 'V' }, vrai: { c: 1.0e-2, V: 10 } },
+      fille: { c: 5.0e-4, V: null, noms: { c: 'c<sub>2</sub>', V: 'V<sub>2</sub>' }, vrai: { c: 5.0e-4, V: 200 } } },
+    { nom: 'Protocole du cours', unite: MOL, cherche: 'cF',
+      enonce: '<p>On prélève à l\'aide d\'une pipette jaugée 10,0 mL d\'une solution mère de concentration c<sub>mère</sub> = 0,20 mol/L, on les introduit dans une fiole jaugée de 50,0 mL et on complète avec de l\'eau distillée jusqu\'au trait de jauge.</p><p><b>Quelle est la concentration c<sub>fille</sub> ?</b></p>',
+      mere: { c: 0.20, V: 10, noms: { c: 'c<sub>mère</sub>', V: 'V<sub>mère</sub>' } },
+      fille: { c: null, V: 50, noms: { c: 'c<sub>fille</sub>', V: 'V<sub>fille</sub>' }, vrai: { c: 0.040, V: 50 } } },
+  ],
+  fait: () => SOM.marquer({ fait: true }),
+});
+RC.menu('module_3_manip');
+PLEIN.bouton();
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : carte des grandeurs — Rappels de chimie</title>
+<meta name="description" content="Carte mentale des grandeurs de la chimie : quantité de matière, masse, volume d'un gaz, concentrations, masse volumique, densité, pourcentage massique, dilution, dissolution, avancement, reliées par leurs formules.">
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="rc.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="rc.js"></script>
+<script src="../../assets/cours.js"></script>
+<script src="carte.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<!-- Écran unique : la carte à gauche, le panneau à droite (dessous sur téléphone) -->
+<div class="er-page rc-carte-page" id="zone"></div>
+
+<script>
+// Carte des grandeurs : toucher une grandeur ou une formule (voir carte.js)
+RC.carte(document.getElementById('zone'));
+RC.menu('module_1_carte');
+</script>
+</body>
+</html>
