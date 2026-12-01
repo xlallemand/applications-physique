@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : équilibre chimique et taux d'avancement — Force des acides et des bases</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../transformations-acide-base/modules/tab.css">
+<link rel="stylesheet" href="fab.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../transformations-acide-base/modules/tab.js"></script>
+<script src="fab.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 1 · COURS 2 / 2</span>
+    <h2 class="er-titre">Équilibre chimique et taux d'avancement</h2>
+    <p class="er-contexte">Une réaction n'est pas toujours totale : à l'état final, réactifs et produits peuvent <b>coexister</b>. Le <b>taux d'avancement τ</b> mesure jusqu'où la réaction est allée ; avec le pH, on le calcule pour la réaction d'un acide avec l'eau.</p>
+  </div>
+  <div class="cours-bloc" style="margin:0 0 16px"><p class="ph-lien-app" style="margin:0"><span>Besoin de revoir le tableau d'avancement et le réactif limitant ?</span>
+    <a class="btn-small" href="../../rappels-chimie/modules/module_6_cours.html" target="_blank" rel="noopener">Revois : tableau d'avancement ↗</a></p></div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours par étapes (assets/cours.js) : notion → exemple → « À toi ».
+   1. Transformation non totale, état d'équilibre, taux d'avancement τ
+   2. τ à partir du pH : tableau d'avancement à trois lignes (FAB.partieTableau),
+      x_f = [H3O+] × V ; « À toi » : exemples 1 (acide éthanoïque, τ = 0,040)
+      et 2 (acide nitrique, τ = 1) du cours · À retenir
+   ============================================================ */
+const { fmt, sci, demo } = TAB;
+const { H3O, UNITE, CALC, ETIQ } = FAB;
+const M = TAB.MOINS;
+const o = (id, label) => ({ id, label });
+const choix = (q, options, bonne, opts) => Object.assign({ type: 'choix', q, options, bonne }, opts);
+const H3Op = 'H<sub>3</sub>O<sup>+</sup>';
+const xf = 'x<sub>f</sub>', xm = 'x<sub>max</sub>';
+const fleche = (tau, opts) => choix(`τ = ${tau}. Quelle flèche écris-tu dans l'équation ?`, [o('eq', '⇄ : réaction équilibrée'), o('tot', '→ : réaction totale')], tau === '1' ? 'tot' : 'eq',
+  Object.assign({ melanger: false, indices: { eq: 'τ = 1 : l\'avancement final est l\'avancement maximal, la réaction est totale.', tot: 'τ < 1 : la réaction s\'arrête avant que le réactif limitant ait disparu, elle est équilibrée.' },
+    solution: tau === '1' ? 'τ = 1 : réaction totale, flèche →.' : 'τ < 1 : réaction équilibrée, flèche ⇄.' }, opts));
+
+// tableau d'avancement de la réaction d'un acide avec l'eau, quantité n0 (texte)
+function lignes(n0) {
+  return [
+    { etat: 'initial', x: '0', cases: [n0, 'excès', '0', '0'] },
+    { etat: 'final (équilibre)', x: xf, cases: [`${n0} ${M} ${xf}`, 'excès', xf, xf] },
+    { etat: 'final si la réaction était totale', x: xm, cases: [`${n0} ${M} ${xm}`, 'excès', xm, xm] }];
+}
+// le même tableau à compléter : étiquettes de la quantité n0 donnée
+function aCompleter(r, p, n0, fl) {
+  const E = { n0: o('n0', n0), n0xf: o('n0xf', `${n0} ${M} ${xf}`), n0xm: o('n0xm', `${n0} ${M} ${xm}`), zero: ETIQ.zero, exces: ETIQ.exces, xf: ETIQ.xf, xm: o('xmax', xm) };
+  const t = id => ({ bonne: id });
+  return FAB.partieTableau({
+    q: 'Complète le tableau d\'avancement.', r, p, fleche: fl,
+    lignes: [
+      { etat: 'initial', x: '0', cases: [t('n0'), 'excès', t('zero'), t('zero')] },
+      { etat: 'final (équilibre)', x: xf, cases: [t('n0xf'), 'excès', t('xf'), t('xf')] },
+      { etat: 'final si la réaction était totale', x: xm, cases: [t('n0xm'), 'excès', t('xmax'), t('xmax')] }],
+    etiquettes: [E.n0, E.zero, E.xf, E.xm, E.n0xf, E.n0xm, E.exces],
+    diag: faux => {
+      if (faux.some(f => f.i === 1 && /xmax|n0xm/.test(f.choix))) return 'Ligne « final (équilibre) » : l\'avancement final est x<sub>f</sub>, pas x<sub>max</sub>.';
+      if (faux.some(f => f.i === 2 && /^xf$|n0xf/.test(f.choix))) return 'Ligne « si la réaction était totale » : l\'avancement serait x<sub>max</sub>.';
+      return FAB.diagTableau(faux);
+    },
+    solution: FAB.tableau({ r, p, fleche: fl, lignes: lignes(n0) }),
+  });
+}
+
+new COURS.Cours(document.getElementById('etapes'), [
+
+  // ---------- 1. Transformation non totale ----------
+  (cours) => {
+    const c = cours.carte('1. Transformation non totale et taux d\'avancement');
+    cours.ajouter(c, `<div class="cours-bloc">
+        <p>Dans certaines réactions, le réactif limitant <b>ne disparaît pas totalement</b> à l'état final : la réaction est <b>non totale</b>. L'avancement final est noté <b>${xf}</b>, avec ${xf} < ${xm}.</p>
+        <p>À l'état final :</p>
+        <ul class="er-liste"><li>tous les réactifs et tous les produits <b>coexistent</b> ;</li>
+          <li>leurs quantités ne varient plus : le système est dans un <b>état d'équilibre</b> (${xf} = x<sub>éq</sub>), la réaction est <b>équilibrée</b>. On l'écrit avec le symbole <b>⇄</b>.</li></ul>
+        <div class="cle"><p><b class="cle-titre">Taux d'avancement final</b> (sans unité) :</p>
+          <p class="ph-formule">τ = <span class="som-fr"><span>${xf}</span><span>${xm}</span></span></p></div>
+        <div class="crs-defile"><table class="crs-tab">
+          <thead><tr><th></th><th>Avancement final</th><th>Taux d'avancement</th><th>Flèche</th></tr></thead>
+          <tbody><tr><td><b>Réaction équilibrée</b></td><td>${xf} < ${xm}</td><td>τ < 1</td><td>⇄</td></tr>
+            <tr><td><b>Réaction totale</b> (ou quasi totale)</td><td>${xf} = ${xm}</td><td>τ = 1</td><td>→</td></tr></tbody></table></div>
+        <p>Si <b>τ ≪ 1</b>, la réaction est très peu avancée : les réactifs disparaissent très peu.</p>
+      </div>
+      ${COURS.exemple(`<p>Une réaction a pour avancement maximal ${xm} = 5,0 mmol ; à l'état final, ${xf} = 2,0 mmol.</p>
+        ${demo([`τ = <span class="som-fr"><span>${xf}</span><span>${xm}</span></span>`, '= <span class="som-fr"><span>2,0 mmol</span><span>5,0 mmol</span></span>', '= <span class="c">0,40</span>', '> τ < 1 : la réaction est équilibrée, on écrit ⇄.'])}`)}`);
+    cours.aToi(c, [
+      { parties: [{ type: 'nombre', q: `${xm} = 8,0 mmol et ${xf} = 2,0 mmol. Calcule τ.`, label: 'τ =', valeur: .25, tol: .0051,
+        diag: v => (Math.abs(v - 4) < .01 ? `Tu as calculé ${xm} / ${xf} : c'est l'inverse. τ = ${xf} / ${xm}, toujours inférieur ou égal à 1.` : null),
+        solution: 'τ = 2,0 / 8,0 = 0,25' }, fleche('0,25')] },
+      { parties: [{ type: 'nombre', q: `${xm} = 3,0 × 10<sup>${M}2</sup> mol et ${xf} = 3,0 × 10<sup>${M}2</sup> mol. Calcule τ.`, label: 'τ =', valeur: 1, tol: .001,
+        solution: 'τ = 1 : tout le réactif limitant a réagi.' }, fleche('1')] },
+      { parties: [choix('À l\'état d\'équilibre d\'une réaction équilibrée :', [
+        o('ok', 'réactifs et produits coexistent, leurs quantités ne varient plus'), o('fin', 'la réaction est terminée parce que le réactif limitant a disparu'), o('prod', 'il ne reste que les produits')], 'ok',
+        { colonne: true, indices: { fin: 'Dans une réaction équilibrée, le réactif limitant ne disparaît pas totalement.', prod: 'C\'est le cas d\'une réaction totale.' },
+          solution: 'Réactifs et produits coexistent, en quantités constantes : c\'est l\'état d\'équilibre.' })] },
+    ]);
+    return c;
+  },
+
+  // ---------- 2. τ à partir du pH ----------
+  (cours) => {
+    const c = cours.carte('2. Calculer τ pour la réaction d\'un acide avec l\'eau');
+    const r = ['CH<sub>3</sub>CH(OH)COOH', 'H<sub>2</sub>O'], p = [`CH<sub>3</sub>CH(OH)COO<sup>${M}</sup>`, H3Op];
+    cours.ajouter(c, `<div class="cours-bloc">
+        <div class="cle"><p><b class="cle-titre">Méthode.</b></p>
+          <ol class="er-liste"><li>Tableau d'avancement à <b>trois lignes</b> : état initial, état final (équilibre, avancement ${xf}), état final si la réaction était totale (${xm}). L'eau, le solvant, est en excès.</li>
+            <li>${xm} : l'acide est le réactif limitant, ${xm} = n<sub>0</sub>.</li>
+            <li><b>Point clé</b> : ${xf} = n(${H3Op}) à l'équilibre = ${H3O} × V, avec ${H3O} = c° × 10<sup>${M}pH</sup> (le pH mesuré donne ${H3O}).</li>
+            <li>τ = ${xf} / ${xm} ; on conclut : τ < 1 (⇄) ou τ = 1 (→).</li></ol></div>
+      </div>
+      ${COURS.exemple(`<p>On introduit n<sub>0</sub> = 1,0 × 10<sup>${M}3</sup> mol d'acide lactique dans V = 100 mL d'eau. Le pH mesuré vaut 3,0.</p>
+        ${FAB.tableau({ r, p, fleche: '⇄', lignes: lignes('1,0 × 10<sup>−3</sup>') })}
+        ${demo([`${xm} = n<sub>0</sub> = <span class="c">1,0 × 10<sup>${M}3</sup> mol</span>`, '> l\'acide lactique est limitant (l\'eau est en excès)',
+          `${H3O} = c° × 10<sup>${M}pH</sup> = 10<sup>${M}3,0</sup> = 1,0 × 10<sup>${M}3</sup> ${UNITE}`,
+          `${xf} = ${H3O} × V`, `= 1,0 × 10<sup>${M}3</sup> × 0,100`, `= <span class="c">1,0 × 10<sup>${M}4</sup> mol</span>`,
+          `τ = <span class="som-fr"><span>${xf}</span><span>${xm}</span></span> = <span class="som-fr"><span>1,0 × 10<sup>${M}4</sup></span><span>1,0 × 10<sup>${M}3</sup></span></span>`, '= <span class="c">0,10</span>',
+          '> τ < 1 : réaction équilibrée.'])}
+        <p class="crs-calc">CH<sub>3</sub>CH(OH)COOH + H<sub>2</sub>O ⇄ CH<sub>3</sub>CH(OH)COO<sup>${M}</sup> + ${H3Op}</p>`)}`);
+    // exemples 1 et 2 du cours
+    const r1 = ['CH<sub>3</sub>COOH', 'H<sub>2</sub>O'], p1 = [`CH<sub>3</sub>COO<sup>${M}</sup>`, H3Op];
+    const r2 = ['HNO<sub>3</sub>', 'H<sub>2</sub>O'], p2 = [`NO<sub>3</sub><sup>${M}</sup>`, H3Op];
+    const xf1 = Math.pow(10, -3.4) * .050, tau1 = xf1 / 5e-4;
+    const diagXf = (v, ph) => {
+      if (TAB.proche(v, Math.pow(10, -ph), .03)) return `Tu as calculé ${H3O} : multiplie-la par le volume V = 0,050 L pour avoir la quantité de matière.`;
+      if (TAB.proche(v, Math.pow(10, -ph) * 50, .03)) return 'Le volume doit être en litres : V = 50 mL = 0,050 L.';
+      if (TAB.proche(v, Math.pow(10, ph) * .05, .03)) return `${H3O} = 10<sup>${M}pH</sup> : l'exposant est négatif.`;
+      return null;
+    };
+    cours.aToi(c, [
+      { titre: 'Exemple 1 : acide éthanoïque', enonce: `<p>On introduit n<sub>0</sub> = 5,0 × 10<sup>${M}4</sup> mol d'acide éthanoïque dans V = 50 mL d'eau. Le pH mesuré vaut 3,4.</p>`,
+        parties: [aCompleter(r1, p1, '5,0 × 10<sup>−4</sup>', '⇄'),
+          { type: 'sci', q: `Calcule ${xm}.`, label: `${xm} =`, unite: 'mol', valeur: 5e-4, sansCalculatrice: true, cs: 2, solution: `L'acide éthanoïque est limitant : ${xm} = n<sub>0</sub> = 5,0 × 10<sup>${M}4</sup> mol.` },
+          { type: 'sci', q: `Calcule ${xf} (2 chiffres significatifs).`, label: `${xf} =`, unite: `mol ${CALC}`, valeur: xf1, cs: 2, diag: v => diagXf(v, 3.4),
+            solution: demo([`${xf} = ${H3O} × V = 10<sup>${M}3,4</sup> × 50 × 10<sup>${M}3</sup>`, `= <span class="c">2,0 × 10<sup>${M}5</sup> mol</span>`]) },
+          { type: 'nombre', q: 'Calcule le taux d\'avancement τ.', label: 'τ =', valeur: tau1, rel: .03, affiche: '0,040', unite: CALC,
+            diag: v => (Math.abs(v * tau1 - 1) < .05 ? `C'est l'inverse : τ = ${xf} / ${xm}.` : null), solution: `τ = 2,0 × 10<sup>${M}5</sup> / 5,0 × 10<sup>${M}4</sup> = 0,040 < 1 : réaction non totale.` },
+          fleche('0,040', { solution: 'CH<sub>3</sub>COOH + H<sub>2</sub>O ⇄ CH<sub>3</sub>COO<sup>−</sup> + H<sub>3</sub>O<sup>+</sup> : réaction équilibrée.' })] },
+      { titre: 'Exemple 2 : acide nitrique', enonce: `<p>On introduit n<sub>0</sub> = 5,0 × 10<sup>${M}4</sup> mol d'acide nitrique pur dans V = 50 mL d'eau. Le pH mesuré vaut 2,0.</p>`,
+        parties: [{ type: 'sci', q: `Calcule ${xf}.`, label: `${xf} =`, unite: 'mol', valeur: 5e-4, cs: 2, diag: v => diagXf(v, 2),
+            solution: demo([`${xf} = ${H3O} × V = 10<sup>${M}2</sup> × 50 × 10<sup>${M}3</sup>`, `= <span class="c">5,0 × 10<sup>${M}4</sup> mol</span>`]) },
+          { type: 'nombre', q: `Avec ${xm} = 5,0 × 10<sup>${M}4</sup> mol, calcule τ.`, label: 'τ =', valeur: 1, tol: .01, solution: 'τ = 5,0 × 10<sup>−4</sup> / 5,0 × 10<sup>−4</sup> = 1' },
+          fleche('1', { solution: 'τ = 1 : réaction totale, HNO<sub>3</sub> + H<sub>2</sub>O → NO<sub>3</sub><sup>−</sup> + H<sub>3</sub>O<sup>+</sup>. L\'acide nitrique est un acide fort.' })] },
+    ]);
+    return c;
+  },
+
+  // ---------- À retenir ----------
+  (cours) => {
+    const c = cours.carte('À retenir');
+    cours.ajouter(c, `<div class="cle"><p><b class="cle-titre">Réaction non totale.</b> ${xf} < ${xm} ; à l'état final, réactifs et produits coexistent en quantités constantes : état d'équilibre, réaction équilibrée, symbole ⇄.</p></div>
+      <div class="cle"><p><b class="cle-titre">Taux d'avancement.</b> τ = ${xf} / ${xm}, sans unité. τ < 1 : équilibrée (⇄) ; τ = 1 : totale (→) ; τ ≪ 1 : très peu avancée.</p></div>
+      <div class="cle"><p><b class="cle-titre">Acide + eau.</b> Tableau à trois lignes ; ${xm} = n<sub>0</sub> (acide limitant) ; <b>${xf} = ${H3O} × V = 10<sup>${M}pH</sup> × V</b>. Acide fort : τ = 1 ; acide faible : τ < 1.</p></div>
+      <div class="er-actions">
+        <a class="btn-primary" style="text-decoration:none" href="module_1_questions.html">Questions du module 1 →</a>
+        <a class="btn-secondary" style="text-decoration:none" href="module_2a_cours.html">Cours suivant : Ka et pKa</a>
+        <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#equilibre">Fiche récapitulative</a>
+      </div>`);
+    return c;
+  },
+]);
+
+FAB.menu('module_1b_cours');
+</script>
+</body>
+</html>

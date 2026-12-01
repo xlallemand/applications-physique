@@ -167,6 +167,10 @@
       'module_1a_cours', 'module_1b_cours', 'module_1_questions', 'module_2_manip',
       'module_3a_cours', 'module_3b_cours', 'module_3_questions', 'module_4_cours', 'module_4_questions',
       'module_5a_cours', 'module_5b_cours', 'module_5_questions', 'module_6a_cours', 'module_6b_cours', 'module_6c_cours', 'module_6_questions'] },
+    'force-acides-bases': { ex: 18, pages: [
+      'module_1a_cours', 'module_1b_cours', 'module_1_questions', 'module_2a_cours', 'module_2b_cours', 'module_2_questions',
+      'module_3a_cours', 'module_3b_cours', 'module_3c_cours', 'module_3d_cours', 'module_3_simulation', 'module_3_questions',
+      'module_4a_cours', 'module_4b_cours', 'module_4_questions'] },
     'nomenclature-1re': { ex: 5, pages: [
       'module_1a_cours', 'module_1b_cours', 'module_1_dessin', 'module_1_libre', 'module_1_conversion', 'module_1_questions',
       'module_2a_cours', 'module_2b_cours', 'module_2c_cours', 'module_2d_cours', 'module_2_nommer', 'module_2_dessiner', 'module_2_questions',

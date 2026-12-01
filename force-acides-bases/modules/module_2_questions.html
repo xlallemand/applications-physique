@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : questions, Ka, pKa, Ke — Force des acides et des bases</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../transformations-acide-base/modules/tab.css">
+<link rel="stylesheet" href="fab.css">
+<link rel="stylesheet" href="../../assets/equations.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="../../transformations-acide-base/modules/tab.js"></script>
+<script src="fab.js"></script>
+<script src="../../assets/equations.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div id="app"></div>
+</div>
+
+<script>
+/* ============================================================
+   10 questions tirées au hasard : Ka ↔ pKa, comparer des acides et
+   des bases, expression de Ka, Ke et [HO−], une manipulation avec EQ.
+   ============================================================ */
+const { fmt, sci, hasard, entre, melanger, demo, diagPH } = TAB;
+const { H3O, HO, KA, PKA, KE, UNITE, CALC, G, ceq, diagKa, diagPKa } = FAB;
+const M = TAB.MOINS;
+const o = (id, label) => ({ id, label });
+const H3Op = 'H<sub>3</sub>O<sup>+</sup>';
+
+// couples acide faible / base faible (pKa à 25 °C)
+const COUPLES = [
+  { a: 'HCOOH', b: `HCOO<sup>${M}</sup>`, pKa: 3.8 }, { a: 'CH<sub>3</sub>COOH', b: `CH<sub>3</sub>COO<sup>${M}</sup>`, pKa: 4.8 },
+  { a: 'NH<sub>4</sub><sup>+</sup>', b: 'NH<sub>3</sub>', pKa: 9.2 }, { a: 'HClO', b: `ClO<sup>${M}</sup>`, pKa: 7.4 },
+  { a: 'HNO<sub>2</sub>', b: `NO<sub>2</sub><sup>${M}</sup>`, pKa: 3.3 }, { a: 'C<sub>6</sub>H<sub>5</sub>COOH', b: `C<sub>6</sub>H<sub>5</sub>COO<sup>${M}</sup>`, pKa: 4.2 },
+  { a: 'HF', b: `F<sup>${M}</sup>`, pKa: 3.2 }, { a: 'HCN', b: `CN<sup>${M}</sup>`, pKa: 9.3 },
+];
+const coupleTxt = k => `${k.a} / ${k.b}`;
+
+function pkaDeKa() {
+  const k = hasard(COUPLES), Ka = +(Math.pow(10, -k.pKa)).toPrecision(2), pKa = -Math.log10(Ka);
+  return { theme: 'Du K<sub>a</sub> au pK<sub>a</sub>', parties: [{ type: 'nombre', q: `Le couple ${coupleTxt(k)} a pour ${KA} = ${sci(Ka, 2)}. Calcule son ${PKA} (une décimale).`,
+    label: `${PKA} =`, valeur: pKa, tol: .051, unite: CALC, diag: v => diagPKa(v, pKa, Ka), solution: `${PKA} = ${M}log(${sci(Ka, 2)}) = ${fmt(pKa, 1)}` }] };
+}
+function kaDePka() {
+  const k = hasard(COUPLES), Ka = Math.pow(10, -k.pKa);
+  return { theme: 'Du pK<sub>a</sub> au K<sub>a</sub>', parties: [{ type: 'sci', q: `Le couple ${coupleTxt(k)} a pour ${PKA} = ${fmt(k.pKa, 1)}. Calcule son ${KA}.`,
+    label: `${KA} =`, valeur: Ka, cs: 2, diag: v => diagKa(v, Ka, k.pKa), solution: `${KA} = 10<sup>${M}${fmt(k.pKa, 1)}</sup> = ${sci(Ka, 2)}` }] };
+}
+// comparer deux acides, données en Ka pour l'un et en pKa pour l'autre
+function comparerAcides() {
+  const [k1, k2] = melanger(COUPLES.filter(k => k.pKa !== 9.2)).slice(0, 2);
+  const fort = k1.pKa < k2.pKa ? k1 : k2;
+  return { theme: 'Comparer deux acides', parties: [{ type: 'choix', melanger: false,
+    q: `${k1.a} : ${PKA} = ${fmt(k1.pKa, 1)} ; ${k2.a} : ${KA} = ${sci(Math.pow(10, -k2.pKa), 2)}. Quel est l'acide le plus fort ?`,
+    options: [o('1', k1.a), o('2', k2.a)], bonne: fort === k1 ? '1' : '2',
+    indice: `Compare des grandeurs de même nature : calcule le ${PKA} manquant (${PKA} = ${M}log ${KA}). Le plus fort a le plus petit ${PKA}.`,
+    solution: `${PKA}(${k2.a}) = ${fmt(k2.pKa, 1)} ; le ${PKA} le plus petit est celui de ${fort.a} : c'est l'acide le plus fort.` }] };
+}
+function comparerBases() {
+  const kk = melanger(COUPLES).slice(0, 2);
+  const fortB = kk[0].pKa > kk[1].pKa ? kk[0] : kk[1];
+  return { theme: 'Comparer deux bases', parties: [{ type: 'choix', melanger: false,
+    q: `${coupleTxt(kk[0])} : ${PKA} = ${fmt(kk[0].pKa, 1)} ; ${coupleTxt(kk[1])} : ${PKA} = ${fmt(kk[1].pKa, 1)}. Quelle est la base la plus forte ?`,
+    options: [o('0', kk[0].b), o('1', kk[1].b)], bonne: fortB === kk[0] ? '0' : '1',
+    indice: 'Plus l\'acide est fort (pK<sub>a</sub> petit), plus sa base conjuguée est faible. La base la plus forte est celle du couple au plus grand pK<sub>a</sub>.',
+    solution: `Le couple de plus grand ${PKA} a l'acide le plus faible, donc la base la plus forte : ${fortB.b}.` }] };
+}
+function expressionKa() {
+  const k = hasard(COUPLES);
+  return { theme: 'Expression de K<sub>a</sub>', parties: [{ type: 'choix', colonne: true, q: `Quelle est l'expression de ${KA} pour le couple ${coupleTxt(k)} ?`,
+    options: [o('ok', `${ceq(H3Op)} × ${ceq(k.b)} / ${ceq(k.a)}`), o('inv', `${ceq(k.a)} / (${ceq(H3Op)} × ${ceq(k.b)})`),
+      o('eau', `${ceq(H3Op)} × ${ceq(k.b)} / (${ceq(k.a)} × ${ceq('H<sub>2</sub>O')})`), o('ho', `${ceq('HO<sup>' + M + '</sup>')} × ${ceq(k.a)} / ${ceq(k.b)}`)], bonne: 'ok',
+    indices: { inv: 'Produits de la réaction de l\'acide avec l\'eau au numérateur.', eau: 'L\'eau, le solvant, n\'apparaît pas.', ho: `${KA} est la constante de la réaction de l'acide avec l'eau, qui forme ${H3Op}.` },
+    solution: `${k.a} + H<sub>2</sub>O ⇄ ${k.b} + ${H3Op} : ${KA} = ${ceq(H3Op)} × ${ceq(k.b)} / ${ceq(k.a)}.` }] };
+}
+function hoDeH() {
+  const h = hasard([1.5, 2.0, 2.5, 4.0, 5.0, 8.0]) * Math.pow(10, -entre(3, 11)), ho = 1e-14 / h;
+  return { theme: 'Produit ionique de l\'eau', parties: [{ type: 'sci', q: `${H3O} = ${sci(h, 2)} ${UNITE}. Calcule ${HO}.`, label: `${HO} =`, unite: UNITE, valeur: ho, cs: 2,
+    diag: v => (TAB.proche(v, h, .03) ? `${HO} = ${KE} / ${H3O}, pas ${H3O}.` : TAB.proche(v, 1e-14 * h, .03) ? 'On divise K<sub>e</sub> par [H<sub>3</sub>O<sup>+</sup>], on ne multiplie pas.' : null),
+    solution: `${HO} = 1,0 × 10<sup>${M}14</sup> / ${sci(h, 2)} = ${sci(ho, 2)} ${UNITE}` }] };
+}
+function hoDePH() {
+  const ph = entre(15, 125) / 10, h = Math.pow(10, -ph), ho = 1e-14 / h;
+  return { theme: 'Produit ionique de l\'eau', parties: [{ type: 'sci', q: `pH = ${fmt(ph, 1)}. Calcule ${HO}.`, label: `${HO} =`, unite: UNITE, valeur: ho, cs: 2,
+    diag: v => (TAB.proche(v, h, .03) ? `Tu as calculé ${H3O} = 10<sup>${M}pH</sup> : il reste ${HO} = ${KE} / ${H3O}.` : null),
+    solution: demo([`${H3O} = 10<sup>${M}${fmt(ph, 1)}</sup> = ${sci(h, 2)} ${UNITE}`, `${HO} = 10<sup>${M}14</sup> / ${H3O} = <span class="c">${sci(ho, 2)} ${UNITE}</span>`]) }] };
+}
+function phDeHO() {
+  const ho = hasard([1.0, 2.0, 2.5, 4.0, 5.0]) * Math.pow(10, -entre(2, 6)), h = 1e-14 / ho, ph = -Math.log10(h);
+  return { theme: 'pH d\'une solution basique', parties: [{ type: 'nombre', q: `${HO} = ${sci(ho, 2)} ${UNITE}. Calcule le pH (une décimale).`, label: 'pH =', valeur: ph, tol: .051, unite: CALC,
+    diag: v => (Math.abs(v + Math.log10(ho)) < .06 ? `Tu as calculé ${M}log ${HO} : calcule d'abord ${H3O} = ${KE} / ${HO}.` : diagPH(v, ph, h)),
+    solution: demo([`${H3O} = 10<sup>${M}14</sup> / ${sci(ho, 2)} = ${sci(h, 2)} ${UNITE}`, `pH = ${M}log(${sci(h, 2)}) = <span class="c">${fmt(ph, 1)}</span>`]) }] };
+}
+// manipulation avec l'éditeur d'équations
+function manipulation() {
+  if (Math.random() < .5) {
+    const val = () => { const Ka = Math.pow(10, -1 - 10 * Math.random()); return { Ka, pKa: -Math.log10(Ka) }; };
+    return { theme: 'Manipuler une équation', consigne: `Exprime ${KA} à partir de ${PKA} = ${M}log ${KA}.`, parties: [{ type: 'equation',
+      eq: EQ.exercice({ eq: 'pKa = - log(Ka)', g: G, cible: 'Ka', valeurs: val, outils: ['log', 'pow10'] }), g: G,
+      etapes: [{ eq: 'pKa = - log(Ka)' }, { op: '×(−1)', eq: '- pKa = log(Ka)' }, { op: '10<sup>x</sup>', eq: 'p10(- pKa) = Ka' }, { centre: '⇄', eq: 'Ka = p10(- pKa)', final: true }],
+      solution: `${KA} = 10<sup>${M}${PKA}</sup>` }] };
+  }
+  const val = () => { const h = Math.pow(10, -1 - 12 * Math.random()), ho = Math.pow(10, -1 - 12 * Math.random()); return { h, ho, Ke: h * ho }; };
+  return { theme: 'Manipuler une équation', consigne: `Exprime ${HO} à partir de ${KE} = ${H3O} × ${HO}.`, parties: [{ type: 'equation',
+    eq: EQ.exercice({ eq: 'Ke = h ho', g: G, cible: 'ho', valeurs: val, outils: [] }), g: G,
+    etapes: [{ eq: 'Ke = h ho' }, { centre: '⇄', eq: 'h ho = Ke' }, { op: `÷ ${H3O}`, eq: 'ho = [Ke|h]', final: true }],
+    solution: `${HO} = ${KE} / ${H3O}` }] };
+}
+
+TAB.serie({
+  app: document.getElementById('app'), badge: 'MODULE 2 · QUESTIONS', titre: 'K<sub>a</sub>, pK<sub>a</sub>, K<sub>e</sub>',
+  intro: '<p class="er-contexte">Passer de K<sub>a</sub> à pK<sub>a</sub>, comparer des acides et des bases, écrire K<sub>a</sub>, utiliser K<sub>e</sub>. Garde ta calculatrice à portée de main.</p>',
+  questions: () => [pkaDeKa(), kaDePka(), expressionKa(), comparerAcides(), comparerBases(), hoDeH(), hoDePH(), phDeHO(), manipulation(), comparerAcides()],
+  revoir: { href: 'module_2a_cours.html', label: 'Revoir le cours' },
+  suite: { href: 'fiche_2.html', label: 'Fiche récapitulative →' },
+});
+FAB.menu('module_2_questions');
+</script>
+</body>
+</html>

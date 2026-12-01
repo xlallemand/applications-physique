@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : acides forts et bases fortes — Force des acides et des bases</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../transformations-acide-base/modules/tab.css">
+<link rel="stylesheet" href="fab.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../transformations-acide-base/modules/tab.js"></script>
+<script src="../../transformations-acide-base/modules/proton.js"></script>
+<script src="fab.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 1 · COURS 1 / 2</span>
+    <h2 class="er-titre">Acides forts et bases fortes</h2>
+    <p class="er-contexte">Certains acides et certaines bases réagissent <b>totalement</b> avec l'eau. Conséquence à retenir une fois pour toutes : dans l'eau, un <b>acide fort</b> est toujours sous forme de <b>H<sub>3</sub>O<sup>+</sup></b> et une <b>base forte</b> sous forme de <b>HO<sup>−</sup></b>.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours par étapes (assets/cours.js) : notion → exemple → « À toi ».
+   1. Acide fort (réaction totale avec l'eau, manipulation du proton de
+      « Transformations acide-base », TAB.partieGeste)
+   2. Base forte · 3. Réactions écrites avec H3O+ et HO− · À retenir
+   ============================================================ */
+const M = TAB.MOINS;
+const o = (id, label) => ({ id, label });
+const choix = (q, options, bonne, opts) => ({ parties: [Object.assign({ type: 'choix', q, options, bonne, colonne: true }, opts)] });
+const H3Op = 'H<sub>3</sub>O<sup>+</sup>', HOm = `HO<sup>${M}</sup>`;
+
+new COURS.Cours(document.getElementById('etapes'), [
+
+  // ---------- 1. Acide fort ----------
+  (cours) => {
+    const c = cours.carte('1. Un acide fort réagit totalement avec l\'eau');
+    cours.ajouter(c, `<div class="cours-bloc">
+        <p>Un acide AH cède un proton H<sup>+</sup> à l'eau. Pour un <b>acide fort</b>, la réaction avec l'eau est <b>totale</b> : tout l'acide disparaît (flèche simple →).</p>
+        <p class="ph-formule">AH + H<sub>2</sub>O → A<sup>${M}</sup> + ${H3Op}</p>
+        <p>L'ion A<sup>${M}</sup> formé ne peut pas reprendre de proton dans l'eau : <b>un acide fort n'a pas de base conjuguée</b> dans l'eau. A<sup>${M}</sup> est un ion <b>spectateur</b>.</p>
+        <div class="cle"><p><b class="cle-titre">À retenir absolument.</b> En solution, un acide fort est <b>TOUJOURS</b> sous forme de <b>${H3Op}</b> (noté aussi H<sup>+</sup>), accompagné d'ions spectateurs A<sup>${M}</sup>.</p>
+          <p class="ph-formule">acide fort dans l'eau = ${H3Op}</p></div>
+      </div>
+      ${COURS.exemple(`<p><b>Acide chlorhydrique.</b> Le chlorure d'hydrogène HCl est un gaz. Dissous dans l'eau, il réagit totalement :</p>
+        <p class="crs-calc">HCl + H<sub>2</sub>O → Cl<sup>${M}</sup> + ${H3Op}</p>
+        <p>La solution obtenue, l'acide chlorhydrique, contient des ions ${H3Op} et Cl<sup>${M}</sup> : on la note <b>(${H3Op}, Cl<sup>${M}</sup>)</b>. Il n'y a plus de molécules HCl.</p>
+        <p><b>Acide nitrique.</b> HNO<sub>3</sub> + H<sub>2</sub>O → NO<sub>3</sub><sup>${M}</sup> + ${H3Op} ; la solution se note (${H3Op}, NO<sub>3</sub><sup>${M}</sup>).</p>`)}`);
+    cours.aToi(c, [
+      { titre: 'Fais réagir le chlorure d\'hydrogène avec l\'eau', parties: [TAB.partieGeste({ especes: [{ id: 'chlorhydrique', n: 1, role: 'acide' }, { id: 'eau', n: 2, role: 'base' }], but: 'transfert', acide: 0, base: 1, taille: 26,
+        q: 'Fais passer le proton H<sup>+</sup> de l\'acide HCl à la molécule d\'eau.',
+        solution: `<p class="crs-calc">HCl + H<sub>2</sub>O → Cl<sup>${M}</sup> + ${H3Op}</p><p>Bilan : la réaction est totale, il ne reste que ${H3Op} et Cl<sup>${M}</sup>.</p>` })] },
+      choix('Quelles espèces trouve-t-on dans une solution d\'acide chlorhydrique ?', [
+        o('ok', `des ions ${H3Op} et des ions Cl<sup>${M}</sup>`), o('hcl', 'des molécules HCl dissoutes'), o('tout', `des molécules HCl, des ions ${H3Op} et des ions Cl<sup>${M}</sup>`)], 'ok',
+        { indices: { hcl: 'HCl est un acide fort : il a réagi totalement avec l\'eau, il n\'en reste plus.', tout: 'La réaction est totale : tout HCl a disparu, il ne coexiste pas avec ses produits.' },
+          solution: `Acide fort dans l'eau = ${H3Op} : la solution contient ${H3Op} et Cl<sup>${M}</sup> (spectateur).` }),
+      choix('Quelle est l\'équation de la réaction de l\'acide nitrique HNO<sub>3</sub> (acide fort) avec l\'eau ?', [
+        o('ok', `HNO<sub>3</sub> + H<sub>2</sub>O → NO<sub>3</sub><sup>${M}</sup> + ${H3Op}`), o('eq', `HNO<sub>3</sub> + H<sub>2</sub>O ⇄ NO<sub>3</sub><sup>${M}</sup> + ${H3Op}`),
+        o('ho', `HNO<sub>3</sub> + H<sub>2</sub>O → H<sub>2</sub>NO<sub>3</sub><sup>+</sup> + ${HOm}`)], 'ok',
+        { indices: { eq: 'Un acide fort réagit <b>totalement</b> avec l\'eau : flèche simple →, pas ⇄.', ho: 'L\'acide <b>cède</b> son proton à l\'eau : l\'eau devient H<sub>3</sub>O<sup>+</sup>.' },
+          solution: `HNO<sub>3</sub> + H<sub>2</sub>O → NO<sub>3</sub><sup>${M}</sup> + ${H3Op}, réaction totale.` }),
+      choix('Un acide fort a-t-il une base conjuguée dans l\'eau ?', [o('non', `non : A<sup>${M}</sup> ne peut pas capter de proton dans l'eau, il est spectateur`), o('oui', `oui : A<sup>${M}</sup> reprend un proton à ${H3Op}`)], 'non',
+        { melanger: false, indices: { oui: 'Si A<sup>−</sup> reprenait un proton, la réaction ne serait pas totale.' }, solution: 'Non : un acide fort n\'a pas de base conjuguée dans l\'eau.' }),
+    ]);
+    return c;
+  },
+
+  // ---------- 2. Base forte ----------
+  (cours) => {
+    const c = cours.carte('2. Une base forte réagit totalement avec l\'eau');
+    cours.ajouter(c, `<div class="cours-bloc">
+        <p>Une base B<sup>${M}</sup> capte un proton H<sup>+</sup> de l'eau. Pour une <b>base forte</b>, la réaction est <b>totale</b> :</p>
+        <p class="ph-formule">B<sup>${M}</sup> + H<sub>2</sub>O → BH + ${HOm}</p>
+        <p>BH ne peut pas céder de proton dans l'eau : <b>une base forte n'a pas d'acide conjugué</b> dans l'eau.</p>
+        <div class="cle"><p><b class="cle-titre">À retenir absolument.</b> En solution, une base forte est <b>TOUJOURS</b> sous forme de <b>${HOm}</b> (ion hydroxyde).</p>
+          <p class="ph-formule">base forte dans l'eau = ${HOm}</p></div>
+      </div>
+      ${COURS.exemple(`<p><b>La soude.</b> L'hydroxyde de sodium NaOH est un solide blanc. Dans l'eau, il se dissout totalement en ions :</p>
+        <p class="crs-calc">NaOH(s) → Na<sup>+</sup>(aq) + ${HOm}(aq)</p>
+        <p>La solution d'hydroxyde de sodium (la soude) se note <b>(Na<sup>+</sup>, ${HOm})</b> : <b>NaOH n'existe pas dans l'eau</b>. Na<sup>+</sup> est spectateur : seule ${HOm} réagit.</p>`)}`);
+    cours.aToi(c, [
+      choix('Quelles espèces trouve-t-on dans une solution d\'hydroxyde de sodium (soude) ?', [
+        o('ok', `des ions Na<sup>+</sup> et des ions ${HOm}`), o('naoh', 'des molécules NaOH dissoutes'), o('h3o', `des ions Na<sup>+</sup> et des ions ${H3Op}`)], 'ok',
+        { indices: { naoh: 'NaOH n\'existe pas dans l\'eau : la soude est une base forte, elle est sous forme d\'ions HO<sup>−</sup>.', h3o: `Base forte dans l'eau = ${HOm}, pas ${H3Op}.` },
+          solution: `La soude est une solution (Na<sup>+</sup>, ${HOm}).` }),
+      { parties: [{ type: 'texte', q: 'Écris la formule de l\'espèce qui représente n\'importe quelle base forte dans l\'eau.', label: 'Formule :',
+        reponses: ['HO-', 'HO−', 'OH-', 'OH−', 'HO–'], affiche: 'HO−',
+        diag: t => /h3o/i.test(t) ? 'H<sub>3</sub>O<sup>+</sup> représente un acide fort. Pour une base forte, c\'est l\'ion hydroxyde.' : /naoh/i.test(t) ? 'NaOH n\'existe pas dans l\'eau : écris l\'ion qui réagit.' : null,
+        indice: 'C\'est l\'ion hydroxyde. Écris le signe − avec la touche « - ».',
+        solution: `Base forte dans l'eau = ${HOm}, l'ion hydroxyde.` }] },
+      choix('Dans l\'équation B<sup>−</sup> + H<sub>2</sub>O → BH + HO<sup>−</sup>, quel est le rôle de l\'eau ?', [o('a', 'un acide : elle cède un proton à la base'), o('b', 'une base : elle capte un proton')], 'a',
+        { melanger: false, indices: { b: 'L\'eau devient HO<sup>−</sup> : elle a perdu un H<sup>+</sup>.' }, solution: 'L\'eau cède un proton : elle joue le rôle d\'un acide (couple H<sub>2</sub>O / HO<sup>−</sup>).' }),
+    ]);
+    return c;
+  },
+
+  // ---------- 3. Réactions avec un acide fort ou une base forte ----------
+  (cours) => {
+    const c = cours.carte('3. Écrire une réaction avec un acide fort ou une base forte');
+    cours.ajouter(c, `<div class="cours-bloc">
+        <div class="cle"><p><b class="cle-titre">Méthode.</b> Dans une équation de réaction, on écrit l'espèce qui réagit vraiment : <b>${H3Op}</b> pour un acide fort (acide chlorhydrique, acide nitrique…), <b>${HOm}</b> pour une base forte (soude…). Jamais HCl, HNO<sub>3</sub> ni NaOH.</p></div>
+      </div>
+      ${COURS.exemple(`<p>Acide chlorhydrique + soude :</p><p class="crs-calc">${H3Op} + ${HOm} → 2 H<sub>2</sub>O</p>
+        <p>Acide chlorhydrique + ammoniac :</p><p class="crs-calc">${H3Op} + NH<sub>3</sub> → NH<sub>4</sub><sup>+</sup> + H<sub>2</sub>O</p>
+        <p>Soude + acide éthanoïque :</p><p class="crs-calc">CH<sub>3</sub>COOH + ${HOm} → CH<sub>3</sub>COO<sup>${M}</sup> + H<sub>2</sub>O</p>
+        <p>Soude + ion ammonium :</p><p class="crs-calc">NH<sub>4</sub><sup>+</sup> + ${HOm} → NH<sub>3</sub> + H<sub>2</sub>O</p>`)}`);
+    cours.aToi(c, [
+      choix('On verse de la soude dans de l\'acide nitrique. Quelle équation écrit-on ?', [
+        o('ok', `${H3Op} + ${HOm} → 2 H<sub>2</sub>O`), o('naoh', `HNO<sub>3</sub> + NaOH → NaNO<sub>3</sub> + H<sub>2</sub>O`), o('mix', `HNO<sub>3</sub> + ${HOm} → NO<sub>3</sub><sup>${M}</sup> + H<sub>2</sub>O`)], 'ok',
+        { indices: { naoh: 'NaOH et HNO<sub>3</sub> n\'existent pas dans l\'eau : écris HO<sup>−</sup> et H<sub>3</sub>O<sup>+</sup>.', mix: 'L\'acide nitrique est un acide fort : dans l\'eau, il est sous forme de H<sub>3</sub>O<sup>+</sup>.' },
+          solution: `${H3Op} + ${HOm} → 2 H<sub>2</sub>O : les ions Na<sup>+</sup> et NO<sub>3</sub><sup>${M}</sup> sont spectateurs.` }),
+      choix('On verse de l\'acide chlorhydrique dans une solution d\'ammoniac NH<sub>3</sub>. Quelle équation écrit-on ?', [
+        o('ok', `${H3Op} + NH<sub>3</sub> → NH<sub>4</sub><sup>+</sup> + H<sub>2</sub>O`), o('hcl', 'HCl + NH<sub>3</sub> → NH<sub>4</sub><sup>+</sup> + Cl<sup>−</sup>'), o('ho', `NH<sub>3</sub> + H<sub>2</sub>O → NH<sub>4</sub><sup>+</sup> + ${HOm}`)], 'ok',
+        { indices: { hcl: 'HCl n\'existe pas dans l\'eau : l\'acide chlorhydrique est sous forme de H<sub>3</sub>O<sup>+</sup>.', ho: 'C\'est la réaction de l\'ammoniac avec l\'eau, pas avec l\'acide chlorhydrique.' },
+          solution: `${H3Op} + NH<sub>3</sub> → NH<sub>4</sub><sup>+</sup> + H<sub>2</sub>O` }),
+      choix('On verse de la soude dans une solution d\'acide éthanoïque CH<sub>3</sub>COOH. Quelle équation écrit-on ?', [
+        o('ok', `CH<sub>3</sub>COOH + ${HOm} → CH<sub>3</sub>COO<sup>${M}</sup> + H<sub>2</sub>O`), o('naoh', 'CH<sub>3</sub>COOH + NaOH → CH<sub>3</sub>COONa + H<sub>2</sub>O'), o('h3o', `CH<sub>3</sub>COOH + H<sub>2</sub>O → CH<sub>3</sub>COO<sup>${M}</sup> + ${H3Op}`)], 'ok',
+        { indices: { naoh: 'NaOH n\'existe pas dans l\'eau : écris HO<sup>−</sup>.', h3o: 'C\'est la réaction de l\'acide éthanoïque avec l\'eau ; ici la base est l\'ion hydroxyde de la soude.' },
+          solution: `CH<sub>3</sub>COOH + ${HOm} → CH<sub>3</sub>COO<sup>${M}</sup> + H<sub>2</sub>O` }),
+    ]);
+    return c;
+  },
+
+  // ---------- À retenir ----------
+  (cours) => {
+    const c = cours.carte('À retenir');
+    cours.ajouter(c, `<div class="cle"><p><b class="cle-titre">Acide fort.</b> Réaction totale avec l'eau : AH + H<sub>2</sub>O → A<sup>${M}</sup> + ${H3Op}. Pas de base conjuguée dans l'eau. <b>Acide fort dans l'eau = ${H3Op}</b> (acide chlorhydrique (${H3Op}, Cl<sup>${M}</sup>), acide nitrique).</p></div>
+      <div class="cle"><p><b class="cle-titre">Base forte.</b> Réaction totale avec l'eau : B<sup>${M}</sup> + H<sub>2</sub>O → BH + ${HOm}. Pas d'acide conjugué dans l'eau. <b>Base forte dans l'eau = ${HOm}</b> (soude (Na<sup>+</sup>, ${HOm})).</p></div>
+      <div class="cle"><p><b class="cle-titre">Équations.</b> On écrit ${H3Op} et ${HOm}, jamais HCl, HNO<sub>3</sub> ou NaOH : ${H3Op} + ${HOm} → 2 H<sub>2</sub>O.</p></div>
+      <div class="er-actions">
+        <a class="btn-primary" style="text-decoration:none" href="module_1b_cours.html">Cours : équilibre chimique et taux d'avancement →</a>
+        <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#forts">Fiche récapitulative</a>
+      </div>`);
+    return c;
+  },
+]);
+
+FAB.menu('module_1a_cours');
+</script>
+</body>
+</html>

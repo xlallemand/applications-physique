@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : fiche récapitulative — Force des acides et des bases</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../transformations-acide-base/modules/tab.css">
+<link rel="stylesheet" href="fab.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../transformations-acide-base/modules/tab.js"></script>
+<script src="fab.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* ============================================================
+   Fiche récapitulative du module 2 : Ka, pKa, comparaison des forces, Ke.
+   ============================================================ */
+const M = TAB.MOINS, { H3O, HO, KA, PKA, KE, UNITE, ceq } = FAB;
+const H3Op = 'H<sub>3</sub>O<sup>+</sup>', HOm = `HO<sup>${M}</sup>`;
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · FICHE RÉCAPITULATIVE</span>
+    <h2 class="er-titre">K<sub>a</sub>, pK<sub>a</sub>, K<sub>e</sub></h2>
+  </div>
+
+  <section class="er-card" id="ka">
+    <h3 class="cours-titre">Acides faibles et constante d'acidité</h3>
+    <div class="cle"><p><b class="cle-titre">Acide faible.</b> Réaction équilibrée avec l'eau ; sa base conjuguée est une base faible.</p>
+      <p class="som-formule">AH + H<sub>2</sub>O ⇄ A<sup>${M}</sup> + ${H3Op}</p></div>
+    <div class="cle"><p class="som-formule">${KA} = <span class="som-fr"><span>${ceq(H3Op)} × ${ceq('A<sup>' + M + '</sup>')}</span><span>${ceq('AH')}</span></span></p>
+      <p>Sans dimension (concentrations en ${UNITE}, divisées par c°), ne dépend que de la température ; l'eau n'apparaît pas.</p>
+      <p class="som-formule">${PKA} = ${M}log ${KA} &nbsp;⇔&nbsp; ${KA} = 10<sup>${M}${PKA}</sup></p></div>
+    <p>Manipulations : ${H3O} = ${KA} × [AH] / [A<sup>${M}</sup>].</p>
+  </section>
+
+  <section class="er-card">
+    <h3 class="cours-titre">Comparer la force</h3>
+    <div class="cle"><p>${KA} grande, ${PKA} petit : <b>acide plus fort</b>, base conjuguée plus faible.</p></div>
+    <div class="som-defile"><table class="som-tab">
+      <thead><tr><th>Couple</th><th>${PKA}</th><th>${KA}</th></tr></thead>
+      <tbody><tr><td>H<sub>2</sub>O / ${HOm}</td><td>14</td><td>10<sup>${M}14</sup></td></tr>
+        <tr><td>NH<sub>4</sub><sup>+</sup> / NH<sub>3</sub></td><td>9,2</td><td>6,3 × 10<sup>${M}10</sup></td></tr>
+        <tr><td>CH<sub>3</sub>COOH / CH<sub>3</sub>COO<sup>${M}</sup></td><td>4,8</td><td>1,6 × 10<sup>${M}5</sup></td></tr>
+        <tr><td>${H3Op} / H<sub>2</sub>O</td><td>0</td><td>1</td></tr></tbody></table></div>
+    <p class="fab-sens">↓ acide de plus en plus fort · ↑ base de plus en plus forte</p>
+  </section>
+
+  <section class="er-card" id="ke">
+    <h3 class="cours-titre">Produit ionique de l'eau</h3>
+    <div class="cle"><p class="som-formule">2 H<sub>2</sub>O ⇄ ${H3Op} + ${HOm}</p>
+      <p class="som-formule">${KE} = ${H3O}<sub>éq</sub> × ${HO}<sub>éq</sub> = 1,0 × 10<sup>${M}14</sup> à 25 °C &nbsp;(pK<sub>e</sub> = 14)</p></div>
+    <p>${HO} = ${KE} / ${H3O} ; ${H3O} = ${KE} / ${HO} = 10<sup>${M}pH</sup>.</p>
+    <p>Exemples : ${H3O} = 1,0 × 10<sup>${M}8</sup> → ${HO} = 1,0 × 10<sup>${M}6</sup> ${UNITE} ; pH = 3,0 → ${HO} = 1,0 × 10<sup>${M}11</sup> ${UNITE} ; ${HO} = 1,0 × 10<sup>${M}4</sup> → pH = 10.</p>
+  </section>
+
+  <div class="er-actions som-fiche-liens">
+    <a class="btn-secondary" style="text-decoration:none" href="module_2a_cours.html">Revoir le cours</a>
+    <a class="btn-primary" style="text-decoration:none" href="module_2_questions.html">Questions sur le module 2</a>
+  </div>`;
+FAB.menu('fiche_2');
+</script>
+</body>
+</html>

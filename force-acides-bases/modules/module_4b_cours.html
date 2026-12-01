@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 4 : pH d'un acide faible — Force des acides et des bases</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../transformations-acide-base/modules/tab.css">
+<link rel="stylesheet" href="fab.css">
+<link rel="stylesheet" href="../../assets/equations.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="../../transformations-acide-base/modules/tab.js"></script>
+<script src="fab.js"></script>
+<script src="../../assets/equations.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 4 · COURS 2 / 2</span>
+    <h2 class="er-titre">pH d'un acide faible</h2>
+    <p class="er-contexte">Un acide faible ne réagit pas totalement avec l'eau : [H<sub>3</sub>O<sup>+</sup>] n'est pas égale à c. On la trouve avec la <b>méthode</b> : tableau d'avancement, concentrations en fonction de <b>h = [H<sub>3</sub>O<sup>+</sup>]</b>, expression de K<sub>a</sub>, <b>équation du second degré</b>. Chaque étape est un atelier : l'exemple du cours, puis le même travail pour toi avec l'acide méthanoïque.</p>
+  </div>
+  <div class="ph-lien-app"><p>Besoin de revoir comment déplacer un terme d'un côté à l'autre d'une équation ?</p>
+    <a class="btn-small" href="../../equations-en-physique/modules/module_3.html" target="_blank" rel="noopener">Équations : les + et les − ↗</a></div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours par étapes (assets/cours.js), en atelier : chaque étape de la
+   méthode est montrée sur l'exemple du cours (acide éthanoïque
+   c = 3,0 × 10⁻⁴ mol·L⁻¹, pKa = 4,8), puis refaite par l'élève avec
+   l'acide méthanoïque (c = 1,0 × 10⁻² mol·L⁻¹, pKa = 3,8).
+   1. Tableau d'avancement (FAB.partieTableau), concentrations en fonction de h,
+      expression de Ka
+   2. Équation du second degré avec l'éditeur commun EQ (outil « développer »)
+   3. Δ, racine positive, pH ; diagnostics : racine négative gardée,
+      c − h remplacé par c, Ka confondu avec pKa · À retenir
+   ============================================================ */
+const { fmt, sci, cs, demo } = TAB;
+const { H3O, KA, PKA, UNITE, CALC, ETIQ, rac } = FAB;
+const M = TAB.MOINS;
+const o = (id, label) => ({ id, label });
+const H3Op = 'H<sub>3</sub>O<sup>+</sup>';
+const xf = 'x<sub>f</sub>';
+// grandeurs de l'éditeur : h = [H3O+] (écrite h, comme dans le cours), c, Ka
+const G = { h: 'h', c: 'c', Ka: KA, zero: '0' };
+// acide de l'élève : acide méthanoïque
+const c2 = 1.0e-2, Ka2 = Math.pow(10, -3.8);
+const D2 = Ka2 * Ka2 + 4 * Ka2 * c2, h2 = (-Ka2 + Math.sqrt(D2)) / 2, hNeg = (-Ka2 - Math.sqrt(D2)) / 2;
+// exemple du cours : acide éthanoïque
+const c1 = 3.0e-4, Ka1 = Math.pow(10, -4.8), D1 = Ka1 * Ka1 + 4 * Ka1 * c1, h1 = (-Ka1 + Math.sqrt(D1)) / 2;
+const valeurs = () => { const c = Math.random() + .1, h = c * (.05 + .9 * Math.random()); return { c, h, Ka: h * h / (c - h) }; };
+// fin de l'exercice : un membre vaut 0, l'autre est une somme de trois termes (l'équation est juste : l'éditeur l'a vérifiée)
+const plat = n => { while (n.kind === 'seq' && n.slots.length === 1) n = n.slots[0]; return n; };
+const zero = n => { n = plat(n); return n.kind === 'sum' && n.terms.length === 0; };
+const trois = n => { n = plat(n); return n.kind === 'sum' && n.terms.length === 3; };
+const controle = st => (zero(st.left) && trois(st.right)) || (zero(st.right) && trois(st.left)) ? { fini: true }
+  : { message: 'Étape correcte, continue : le but est un membre égal à 0, l\'autre avec trois termes.' };
+const DEMO = [
+  { eq: 'Ka = [h^2|c - h]' },
+  { op: '× (c − h)', eq: 'Ka (c - h) = h^2', texte: 'Le dénominateur (c − h) passe de l\'autre côté : il multiplie.' },
+  { centre: 'on développe', eq: 'Ka c - Ka h = h^2', texte: `${KA} × (c ${M} h) = ${KA} c ${M} ${KA} h.` },
+  { centre: 'on fait tout passer à droite', eq: 'h^2 + Ka h - Ka c = zero', texte: `Chaque terme change de signe en changeant de côté ; on inverse le sens de l'égalité.`, final: true },
+];
+
+new COURS.Cours(document.getElementById('etapes'), [
+
+  // ---------- 1. Tableau et concentrations ----------
+  (cours) => {
+    const c = cours.carte('1. Tableau d\'avancement et concentrations en fonction de h');
+    cours.ajouter(c, `<div class="cours-bloc">
+        <div class="cle"><p><b class="cle-titre">Méthode (acide faible de concentration apportée c).</b></p>
+          <ol class="er-liste"><li>Tableau d'avancement de la réaction de l'acide avec l'eau.</li>
+            <li>Relations entre les concentrations à l'équilibre : <b>on exprime tout en fonction de ${H3O}, notée h</b>.</li>
+            <li>Expression de ${KA} avec une seule inconnue, h.</li>
+            <li>Équation du second degré, racine positive, pH = ${M}log h.</li></ol></div>
+      </div>
+      ${COURS.exemple(`<p>Acide éthanoïque, c = 3,0 × 10<sup>${M}4</sup> ${UNITE}, ${PKA} = 4,8, volume V :</p>
+        ${FAB.tableau({ r: ['CH<sub>3</sub>COOH', 'H<sub>2</sub>O'], p: [`CH<sub>3</sub>COO<sup>${M}</sup>`, H3Op], fleche: '⇄', lignes: [
+          { etat: 'initial', x: '0', cases: ['c × V', 'excès', '0', '0'] }, { etat: 'final (équilibre)', x: xf, cases: [`c × V ${M} ${xf}`, 'excès', xf, xf] }] })}
+        ${demo([`${H3O} = ${xf} / V = h`, `[CH<sub>3</sub>COO<sup>${M}</sup>] = ${xf} / V = <span class="c">h</span>`, `[CH<sub>3</sub>COOH] = (c × V ${M} ${xf}) / V = <span class="c">c ${M} h</span>`,
+          `${KA} = <span class="som-fr"><span>${H3O} × [CH<sub>3</sub>COO<sup>${M}</sup>]</span><span>[CH<sub>3</sub>COOH]</span></span> = <span class="som-fr"><span>h<sup>2</sup></span><span>c ${M} h</span></span>`])}`)}`);
+    const r = ['HCOOH', 'H<sub>2</sub>O'], p = [`HCOO<sup>${M}</sup>`, H3Op], t = id => ({ bonne: id });
+    cours.aToi(c, [
+      { titre: 'Atelier : acide méthanoïque', enonce: `<p>Solution d'acide méthanoïque HCOOH, c = 1,0 × 10<sup>${M}2</sup> ${UNITE}, ${PKA} = 3,8, volume V.</p>`,
+        parties: [FAB.partieTableau({ q: 'Complète le tableau d\'avancement de la réaction de l\'acide avec l\'eau.', r, p, fleche: '⇄',
+            lignes: [{ etat: 'initial', x: '0', cases: [t('cV'), 'excès', t('zero'), t('zero')] }, { etat: 'final (équilibre)', x: xf, cases: [t('cVxf'), 'excès', t('xf'), t('xf')] }],
+            etiquettes: [ETIQ.cV, ETIQ.zero, ETIQ.xf, ETIQ.xmax, ETIQ.cVxf, ETIQ.cVxmax, ETIQ.exces], diag: FAB.diagTableau,
+            solution: `État final : c × V ${M} ${xf} d'acide, ${xf} de HCOO<sup>${M}</sup> et de ${H3Op}.` }),
+          { type: 'choix', q: `Avec h = ${H3O}, que vaut [HCOO<sup>${M}</sup>] à l'équilibre ?`, melanger: false, options: [o('h', 'h'), o('c', 'c'), o('ch', `c ${M} h`)], bonne: 'h',
+            indices: { c: 'La réaction est équilibrée : l\'acide ne réagit pas totalement.', ch: `c ${M} h, c'est ce qui reste d'acide.` }, solution: `[HCOO<sup>${M}</sup>] = ${xf} / V = ${H3O} = h.` },
+          { type: 'choix', q: 'Que vaut [HCOOH] à l\'équilibre ?', melanger: false, options: [o('ch', `c ${M} h`), o('c', 'c'), o('h', 'h')], bonne: 'ch',
+            indices: { c: `Une partie de l'acide a réagi : (c × V ${M} ${xf}) / V = c ${M} h. Remplacer c ${M} h par c demande une justification (h ≪ c).`, h: 'h est la concentration des produits.' },
+            solution: `[HCOOH] = (c × V ${M} ${xf}) / V = c ${M} h.` },
+          { type: 'choix', q: `Quelle expression de ${KA} n'a plus que h comme inconnue ?`, colonne: true,
+            options: [o('ok', `${KA} = h<sup>2</sup> / (c ${M} h)`), o('c', `${KA} = h<sup>2</sup> / c`), o('h', `${KA} = h / (c ${M} h)`), o('inv', `${KA} = (c ${M} h) / h<sup>2</sup>`)], bonne: 'ok',
+            indices: { c: `[HCOOH] = c ${M} h, pas c (sauf si on justifie que h ≪ c).`, h: `${H3O} × [HCOO<sup>${M}</sup>] = h × h = h<sup>2</sup>.`, inv: 'Les produits (ions) sont au numérateur.' },
+            solution: `${KA} = ${H3O} × [HCOO<sup>${M}</sup>] / [HCOOH] = h<sup>2</sup> / (c ${M} h).` }] },
+    ]);
+    return c;
+  },
+
+  // ---------- 2. Équation du second degré ----------
+  (cours) => {
+    const c = cours.carte('2. L\'équation du second degré');
+    cours.ajouter(c, `<div class="cours-bloc">
+        <p>On transforme ${KA} = h<sup>2</sup> / (c ${M} h) en une équation de la forme a h<sup>2</sup> + b h + c' = 0 :</p>
+        <div class="cle"><p class="ph-formule">h<sup>2</sup> + ${KA} h ${M} ${KA} c = 0</p><p>a = 1 ; b = ${KA} ; c' = ${M}${KA} × c.</p></div>
+      </div>
+      ${COURS.exemple('<p>La transformation, étape par étape :</p>')}`);
+    EQ.demo(cours.ajouter(c, ''), {
+      etapes: DEMO, g: G,
+      onFini: () => {
+        cours.aToi(c, [
+          { titre: 'Atelier : à toi de transformer l\'équation', enonce: `<p class="er-consigne">Transforme ${KA} = h<sup>2</sup> / (c ${M} h) pour obtenir une équation de la forme « … = 0 ».</p>
+              <p class="er-petit">L'outil « k(a − b) » de la réserve développe un produit par une somme entre parenthèses ; déposé sur un membre.</p>`,
+            parties: [EQ.partie(EQ.exercice({ eq: 'Ka = [h^2|c - h]', g: G, cible: 'h', valeurs, outils: ['developper'], controle,
+              objectif: 'À obtenir : <b>h<sup>2</sup> + K<sub>a</sub> h − K<sub>a</sub> c = 0</b>',
+              aides: ['Glisse le dénominateur (c − h) de l\'autre côté du signe = : il multipliera K<sub>a</sub>. Efface ensuite le dénominateur vide (touche-le, puis sa croix ✕).',
+                'Développe K<sub>a</sub> × (c − h) : dépose l\'outil « k(a − b) » sur ce membre.',
+                'Fais passer les termes de gauche à droite un par un (glisse-les par leur signe) : il restera 0 à gauche.',
+                'Fais passer l\'autre terme : il restera 0 d\'un côté.', 'Vérifie l\'étape.'] }),
+              { solution: `<p>h<sup>2</sup> + ${KA} h ${M} ${KA} c = 0</p>`, etapes: DEMO, g: G })] },
+          { parties: [{ type: 'choix', q: 'Dans h<sup>2</sup> + K<sub>a</sub> h − K<sub>a</sub> c = 0, quels sont les coefficients a, b et c\' ?', colonne: true,
+            options: [o('ok', `a = 1 ; b = ${KA} ; c' = ${M}${KA} × c`), o('s', `a = 1 ; b = ${KA} ; c' = ${KA} × c`), o('p', `a = 1 ; b = ${PKA} ; c' = ${M}${PKA} × c`)], bonne: 'ok',
+            indices: { s: 'Le signe fait partie du coefficient : c\' = −K<sub>a</sub> × c.', p: 'C\'est K<sub>a</sub> qui apparaît dans l\'équation, pas pK<sub>a</sub>.' },
+            solution: `a = 1, b = ${KA}, c' = ${M}${KA} c : Δ = b<sup>2</sup> ${M} 4ac' = ${KA}<sup>2</sup> + 4 ${KA} c > 0.` }] },
+        ]);
+      },
+    });
+    return c;
+  },
+
+  // ---------- 3. Résoudre et calculer le pH ----------
+  (cours) => {
+    const c = cours.carte('3. Résoudre l\'équation et calculer le pH');
+    cours.ajouter(c, `<div class="cours-bloc">
+        <div class="cle"><p>Δ = b<sup>2</sup> ${M} 4ac' = ${KA}<sup>2</sup> + 4 ${KA} c > 0 : deux racines. Une concentration est positive : on garde la <b>racine positive</b>.</p>
+          <p class="ph-formule">h = <span class="som-fr"><span>${M}${KA} + ${rac('Δ')}</span><span>2</span></span> &nbsp;;&nbsp; pH = ${M}log h</p></div>
+        <p>${KA} se calcule à partir du ${PKA} : ${KA} = 10<sup>${M}${PKA}</sup>.</p>
+      </div>
+      ${COURS.exemple(`<p>Acide éthanoïque, c = 3,0 × 10<sup>${M}4</sup> ${UNITE}, ${KA} = 10<sup>${M}4,8</sup> = 1,6 × 10<sup>${M}5</sup> :</p>
+        ${demo([`Δ = ${KA}<sup>2</sup> + 4 ${KA} c`, `= (10<sup>${M}4,8</sup>)<sup>2</sup> + 4 × 10<sup>${M}4,8</sup> × 3,0 × 10<sup>${M}4</sup>`, `= <span class="c">1,92 × 10<sup>${M}8</sup></span>`,
+          `h = (${M}${KA} + ${rac('Δ')}) / 2`, `= <span class="c">${sci(h1, 2)} ${UNITE}</span>`, '> la racine négative est impossible pour une concentration',
+          `[CH<sub>3</sub>COOH] = c ${M} h = 3,0 × 10<sup>${M}4</sup> ${M} 6,1 × 10<sup>${M}5</sup> = <span class="c">2,4 × 10<sup>${M}4</sup> ${UNITE}</span>`,
+          `pH = ${M}log(${sci(h1, 2)}) = <span class="c">${fmt(-Math.log10(h1), 1)}</span>`])}`)}`);
+    const diagH = v => {
+      if (TAB.proche(v, -hNeg, .03) || v < 0) return `C'est la racine négative (au signe près) : une concentration est positive, garde h = (−K<sub>a</sub> + ${rac('Δ')}) / 2.`;
+      if (TAB.proche(v, Math.sqrt(Ka2 * c2), .03)) return `Tu as remplacé c ${M} h par c (h = ${rac('K<sub>a</sub> c')}) : ici h n'est pas négligeable devant c (environ 12 % de c), il faut résoudre l'équation du second degré.`;
+      if (TAB.proche(v, c2, .05)) return `On dirait que tu as utilisé le ${PKA} (3,8) à la place de ${KA} = 10<sup>${M}3,8</sup>.`;
+      if (TAB.proche(v, Math.sqrt(D2), .03)) return `Tu as calculé ${rac('Δ')} : il reste h = (−K<sub>a</sub> + ${rac('Δ')}) / 2.`;
+      return null;
+    };
+    cours.aToi(c, [
+      { titre: 'Atelier : pH de l\'acide méthanoïque', enonce: `<p>c = 1,0 × 10<sup>${M}2</sup> ${UNITE}, ${PKA} = 3,8.</p>`,
+        parties: [{ type: 'sci', q: `Calcule ${KA}.`, label: `${KA} =`, unite: CALC, valeur: Ka2, cs: 2, diag: v => FAB.diagKa(v, Ka2, 3.8), solution: `${KA} = 10<sup>${M}3,8</sup> = ${sci(Ka2, 2)}` },
+          { type: 'sci', q: `Calcule Δ = ${KA}<sup>2</sup> + 4 ${KA} c.`, label: 'Δ =', unite: CALC, valeur: D2, cs: 3,
+            diag: v => (TAB.proche(v, Ka2 * Ka2 - 4 * Ka2 * c2, .03) || v < 0 ? 'Attention au signe : c\' = −K<sub>a</sub> c, donc −4ac\' = +4 K<sub>a</sub> c.' : TAB.proche(v, 4 * Ka2 * c2, .01) ? null : null),
+            rel: .02, solution: `Δ = (${sci(Ka2, 2)})<sup>2</sup> + 4 × ${sci(Ka2, 2)} × 1,0 × 10<sup>${M}2</sup> = ${sci(D2, 3)}` },
+          { type: 'sci', q: 'Calcule la racine positive h.', label: 'h =', unite: `${UNITE} ${CALC}`, valeur: h2, cs: 2, diag: diagH,
+            solution: demo([`h = (${M}${KA} + ${rac('Δ')}) / 2`, `= (${M}${sci(Ka2, 2)} + ${sci(Math.sqrt(D2), 2)}) / 2`, `= <span class="c">${sci(h2, 2)} ${UNITE}</span>`, `> l'autre racine, ${sci(hNeg, 2)}, est négative : impossible.`]) },
+          { type: 'nombre', q: 'Calcule le pH (une décimale).', label: 'pH =', unite: CALC, valeur: -Math.log10(h2), tol: .051,
+            diag: v => (Math.abs(v - 2) < .06 ? `pH = 2,0 serait celui d'un acide fort ([H<sub>3</sub>O<sup>+</sup>] = c). Utilise h = ${sci(h2, 2)}.` : TAB.diagPH(v, -Math.log10(h2), h2)),
+            solution: `pH = ${M}log(${sci(h2, 2)}) = ${fmt(-Math.log10(h2), 1)}` },
+          { type: 'choix', q: 'Le pH obtenu est-il cohérent ?', colonne: true, options: [o('ok', 'oui : plus grand que celui d\'un acide fort de même concentration (2,0), car l\'acide faible ne réagit pas totalement'), o('non', 'non : il devrait être égal à 2,0')], bonne: 'ok',
+            indices: { non: 'pH = 2,0 correspondrait à une réaction totale, celle d\'un acide fort.' }, solution: `pH = ${fmt(-Math.log10(h2), 1)} > 2,0 : τ = h / c = ${fmt(h2 / c2, 2)} < 1, l'acide est faible.` }] },
+    ]);
+    return c;
+  },
+
+  // ---------- À retenir ----------
+  (cours) => {
+    const c = cours.carte('À retenir');
+    cours.ajouter(c, `<div class="cle"><p><b class="cle-titre">Méthode.</b> Tableau d'avancement ; <b>tout en fonction de h = ${H3O}</b> : [A<sup>${M}</sup>] = h, [AH] = c ${M} h ; ${KA} = h<sup>2</sup> / (c ${M} h).</p></div>
+      <div class="cle"><p><b class="cle-titre">Équation.</b> h<sup>2</sup> + ${KA} h ${M} ${KA} c = 0 ; Δ = ${KA}<sup>2</sup> + 4 ${KA} c ; racine positive h = (${M}${KA} + ${rac('Δ')}) / 2 ; pH = ${M}log h.</p></div>
+      <div class="cle"><p><b class="cle-titre">Pièges.</b> Garder la racine positive ; ${KA} = 10<sup>${M}${PKA}</sup>, pas le ${PKA} ; ne remplacer c ${M} h par c que si h ≪ c, en le vérifiant.</p></div>
+      <div class="er-actions">
+        <a class="btn-primary" style="text-decoration:none" href="module_4_questions.html">Questions du module 4 →</a>
+        <a class="btn-secondary" style="text-decoration:none" href="module_5.html">Exercices</a>
+        <a class="btn-secondary" style="text-decoration:none" href="fiche_4.html#faible">Fiche récapitulative</a>
+      </div>`);
+    return c;
+  },
+]);
+
+FAB.menu('module_4b_cours');
+</script>
+</body>
+</html>

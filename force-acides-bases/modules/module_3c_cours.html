@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : diagramme de distribution — Force des acides et des bases</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../transformations-acide-base/modules/tab.css">
+<link rel="stylesheet" href="fab.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../transformations-acide-base/modules/tab.js"></script>
+<script src="fab.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 3 · COURS 3 / 4</span>
+    <h2 class="er-titre">Diagramme de distribution</h2>
+    <p class="er-contexte">Un <b>diagramme de distribution</b> donne les proportions des formes acide et basique d'un couple en fonction du pH. On y lit le <b>pK<sub>a</sub></b> et, avec la concentration apportée, les <b>concentrations</b> de chaque forme.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours par étapes (assets/cours.js) : notion → exemple → « À toi ».
+   1. Lire un diagramme de distribution (FAB.distrib) : pKa à 50 %,
+      %AH + %A− = 100 %
+   2. Concentrations : [AH] + [A−] = c (concentration apportée) · À retenir
+   ============================================================ */
+const { fmt, sci, demo } = TAB;
+const { PKA, UNITE, CALC } = FAB;
+const M = TAB.MOINS;
+const o = (id, label) => ({ id, label });
+const AH = 'AH', A = `A<sup>${M}</sup>`;
+const pct = (pH, pKa) => FAB.fractions(pH, [pKa])[0] * 100;   // % de la forme acide
+
+new COURS.Cours(document.getElementById('etapes'), [
+
+  // ---------- 1. Lire un diagramme ----------
+  (cours) => {
+    const c = cours.carte('1. Lire un diagramme de distribution');
+    cours.ajouter(c, `<div class="cours-bloc">
+        <p>Le diagramme de distribution indique les proportions (souvent en %) de la forme acide et de la forme basique d'un couple en fonction du pH.</p>
+        <div class="cle"><ul class="er-liste"><li>À l'<b>intersection des deux courbes</b>, [AH] = [${A}], donc <b>pH = ${PKA}</b> (chaque forme : 50 %).</li>
+          <li>À tout pH : <b>%AH + %${A} = 100 %</b>.</li></ul></div>
+        ${FAB.distrib({ pKa: [4.8], noms: ['AH (acide)', `${A} (base)`], xmax: 10, lectures: [{ x: 4.8, y: 50 }], aria: 'Diagramme de distribution d\'un couple de pKa 4,8' })}
+      </div>
+      ${COURS.exemple(`<p>Sur le diagramme ci-dessus (couple CH<sub>3</sub>COOH / CH<sub>3</sub>COO<sup>${M}</sup>) :</p>
+        ${demo(['> les courbes se croisent à 50 % pour pH = 4,8 :', `${PKA} = <span class="c">4,8</span>`, '> à pH = 4,0, on lit 86 % de forme acide :', `%${A} = 100 % ${M} 86 %`, '= <span class="c">14 %</span>'])}`)}`);
+    cours.aToi(c, [
+      { enonce: FAB.distrib({ pKa: [3.9], noms: ['acide lactique', 'ion lactate'], xmax: 8, aria: 'Diagramme de distribution du couple acide lactique / ion lactate' }),
+        parties: [{ type: 'nombre', q: `Lis le ${PKA} du couple acide lactique / ion lactate.`, label: `${PKA} =`, valeur: 3.9, tol: .15, affiche: '3,9',
+          diag: v => (Math.abs(v - 50) < 5 ? 'C\'est l\'ordonnée de l\'intersection. Le pK<sub>a</sub> est son abscisse, une valeur de pH.' : null),
+          solution: 'Les courbes se croisent pour pH = 3,9 : pK<sub>a</sub> = 3,9.' },
+        { type: 'nombre', q: 'À pH = 3,0, quel est le pourcentage d\'acide lactique ? (lecture, à 5 % près)', label: '% =', valeur: pct(3, 3.9), tol: 5, affiche: fmt(Math.round(pct(3, 3.9))),
+          diag: v => (Math.abs(v - (100 - pct(3, 3.9))) < 5 ? 'Tu as lu la courbe de l\'ion lactate : à pH < pK<sub>a</sub>, l\'acide est majoritaire.' : null),
+          solution: `On lit environ ${fmt(Math.round(pct(3, 3.9)))} % d'acide lactique (l'acide prédomine : pH < ${PKA}).` },
+        { type: 'nombre', q: 'Alors, quel est le pourcentage d\'ion lactate ?', label: '% =', valeur: 100 - pct(3, 3.9), tol: 5, affiche: fmt(Math.round(100 - pct(3, 3.9))),
+          solution: `%lactate = 100 % ${M} ${fmt(Math.round(pct(3, 3.9)))} % = ${fmt(Math.round(100 - pct(3, 3.9)))} %` }] },
+      { parties: [{ type: 'choix', q: 'À quel pH a-t-on 50 % de forme acide et 50 % de forme basique ?', melanger: false, options: [o('pk', `pH = ${PKA}`), o('7', 'pH = 7'), o('0', 'pH = 0')], bonne: 'pk',
+        indices: { 7: 'pH = 7 n\'a rien de particulier pour un couple : seul le pK<sub>a</sub> compte.', 0: 'À l\'intersection : [AH] = [A<sup>−</sup>], donc pH = pK<sub>a</sub>.' }, solution: `[AH] = [${A}] ⇔ pH = ${PKA}.` }] },
+    ]);
+    return c;
+  },
+
+  // ---------- 2. Concentrations ----------
+  (cours) => {
+    const c = cours.carte('2. Des pourcentages aux concentrations');
+    cours.ajouter(c, `<div class="cours-bloc">
+        <div class="cle"><p>Si c est la <b>concentration apportée</b> (en acide ou en base), toutes les formes du couple représentent ce qui a été apporté :</p>
+          <p class="ph-formule">[AH] + [${A}] = c</p>
+          <p>D'où [AH] = %AH × c et [${A}] = %${A} × c. Pour un diacide (trois formes), on additionne les trois concentrations.</p></div>
+        <p>Le diagramme peut aussi être donné directement en concentrations : la somme des deux courbes vaut alors c.</p>
+      </div>
+      ${COURS.exemple(`<p>Acide éthanoïque apporté c = 1,0 × 10<sup>${M}2</sup> ${UNITE} ; à pH = 4,0 on lit 86 % de CH<sub>3</sub>COOH :</p>
+        ${demo([`[CH<sub>3</sub>COOH] = <span class="som-fr"><span>86</span><span>100</span></span> × 1,0 × 10<sup>${M}2</sup>`, `= <span class="c">8,6 × 10<sup>${M}3</sup> ${UNITE}</span>`,
+          `[CH<sub>3</sub>COO<sup>${M}</sup>] = c ${M} [CH<sub>3</sub>COOH]`, `= 1,0 × 10<sup>${M}2</sup> ${M} 8,6 × 10<sup>${M}3</sup>`, `= <span class="c">1,4 × 10<sup>${M}3</sup> ${UNITE}</span>`])}`)}`);
+    cours.aToi(c, [
+      { enonce: '<p>Acide lactique apporté c = 2,0 × 10<sup>−2</sup> mol·L<sup>−1</sup> ; à pH = 4,5 on lit 20 % d\'acide lactique et 80 % d\'ion lactate.</p>',
+        parties: [{ type: 'sci', q: 'Calcule la concentration en acide lactique.', label: '[acide] =', unite: UNITE, valeur: 4e-3, cs: 2,
+          diag: v => (TAB.proche(v, 1.6e-2, .03) ? 'Tu as pris le pourcentage de l\'ion lactate.' : TAB.proche(v, .4, .03) ? 'Un pourcentage de 20 % vaut 20 / 100 = 0,20.' : null),
+          solution: `[acide] = 20 / 100 × 2,0 × 10<sup>${M}2</sup> = 4,0 × 10<sup>${M}3</sup> ${UNITE}` },
+        { type: 'sci', q: 'Calcule la concentration en ion lactate.', label: '[lactate] =', unite: UNITE, valeur: 1.6e-2, cs: 2,
+          solution: `[lactate] = c ${M} [acide] = 2,0 × 10<sup>${M}2</sup> ${M} 4,0 × 10<sup>${M}3</sup> = 1,6 × 10<sup>${M}2</sup> ${UNITE}` }] },
+      { parties: [{ type: 'choix', q: 'Pour l\'acide phosphorique H<sub>3</sub>A (trois acidités) apporté à la concentration c, quelle relation est juste ?', colonne: true,
+        options: [o('ok', '[H<sub>3</sub>A] + [H<sub>2</sub>A<sup>−</sup>] + [HA<sup>2−</sup>] + [A<sup>3−</sup>] = c'), o('2', '[H<sub>3</sub>A] + [A<sup>3−</sup>] = c'), o('100', '[H<sub>3</sub>A] + [H<sub>2</sub>A<sup>−</sup>] + [HA<sup>2−</sup>] + [A<sup>3−</sup>] = 100 %')], bonne: 'ok',
+        indices: { 2: 'Toutes les formes représentent ce qui a été apporté : il y en a quatre.', 100: 'Avec des concentrations, la somme vaut c (ce sont les pourcentages qui font 100 %).' },
+        solution: 'L\'ensemble des formes représente tout ce qui a été apporté : leur somme vaut c.' }] },
+    ]);
+    return c;
+  },
+
+  // ---------- À retenir ----------
+  (cours) => {
+    const c = cours.carte('À retenir');
+    cours.ajouter(c, `<div class="cle"><p><b class="cle-titre">Diagramme de distribution.</b> Proportions des formes en fonction du pH ; intersection des courbes (50 %) : <b>pH = ${PKA}</b>.</p></div>
+      <div class="cle"><p><b class="cle-titre">Relations.</b> %AH + %${A} = 100 % ; avec c la concentration apportée, <b>[AH] + [${A}] = c</b> ; [AH] = %AH × c.</p></div>
+      <div class="er-actions">
+        <a class="btn-primary" style="text-decoration:none" href="module_3d_cours.html">Cours : indicateurs colorés, tampons, acides α-aminés →</a>
+        <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#distribution">Fiche récapitulative</a>
+      </div>`);
+    return c;
+  },
+]);
+
+FAB.menu('module_3c_cours');
+</script>
+</body>
+</html>

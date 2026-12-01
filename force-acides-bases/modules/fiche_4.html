@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 4 : fiche récapitulative — Force des acides et des bases</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../transformations-acide-base/modules/tab.css">
+<link rel="stylesheet" href="fab.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../transformations-acide-base/modules/tab.js"></script>
+<script src="fab.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* ============================================================
+   Fiche récapitulative du module 4 : calculer le pH d'un acide fort,
+   d'une base forte, d'un acide faible.
+   ============================================================ */
+const M = TAB.MOINS, { H3O, HO, KA, PKA, KE, UNITE, rac } = FAB;
+const H3Op = 'H<sub>3</sub>O<sup>+</sup>', xf = 'x<sub>f</sub>';
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card">
+    <span class="er-badge">MODULE 4 · FICHE RÉCAPITULATIVE</span>
+    <h2 class="er-titre">Calculer un pH</h2>
+  </div>
+
+  <section class="er-card" id="forts">
+    <h3 class="cours-titre">Acide fort, base forte</h3>
+    <div class="cle"><p><b class="cle-titre">Acide fort</b> (concentration c) : ${H3O} = c ; <b>pH = ${M}log c</b>. Ex. : HCl à 1,0 × 10<sup>${M}3</sup> ${UNITE} : pH = 3,0.</p>
+      <p>Acide sulfurique : H<sub>2</sub>SO<sub>4</sub> + 2 H<sub>2</sub>O → 2 ${H3Op} + SO<sub>4</sub><sup>2${M}</sup>, donc <b>${H3O} = 2c</b>.</p></div>
+    <div class="cle"><p><b class="cle-titre">Base forte</b> (concentration c) : ${HO} = c ; <b>pH = ${M}log(${KE} / ${HO})</b>. Ex. : soude à 1,0 × 10<sup>${M}3</sup> ${UNITE} : pH = 11.</p></div>
+  </section>
+
+  <section class="er-card" id="faible">
+    <h3 class="cours-titre">Acide faible</h3>
+    <div class="cle"><p><b class="cle-titre">Méthode.</b></p>
+      <ol class="er-liste"><li>Tableau d'avancement de la réaction AH + H<sub>2</sub>O ⇄ A<sup>${M}</sup> + ${H3Op}.</li>
+        <li>Tout en fonction de <b>h = ${H3O}</b> : [A<sup>${M}</sup>] = h ; [AH] = c ${M} h.</li>
+        <li>${KA} = h<sup>2</sup> / (c ${M} h).</li>
+        <li>h<sup>2</sup> + ${KA} h ${M} ${KA} c = 0 ; Δ = ${KA}<sup>2</sup> + 4 ${KA} c ; racine <b>positive</b> h = (${M}${KA} + ${rac('Δ')}) / 2 ; pH = ${M}log h.</li></ol></div>
+    ${FAB.tableau({ r: ['AH', 'H<sub>2</sub>O'], p: [`A<sup>${M}</sup>`, H3Op], fleche: '⇄', lignes: [
+      { etat: 'initial', x: '0', cases: ['c × V', 'excès', '0', '0'] }, { etat: 'final (équilibre)', x: xf, cases: [`c × V ${M} ${xf}`, 'excès', xf, xf] }] })}
+    <p>Exemple : acide éthanoïque, c = 3,0 × 10<sup>${M}4</sup> ${UNITE}, ${PKA} = 4,8 : Δ = 1,92 × 10<sup>${M}8</sup> ; h = 6,1 × 10<sup>${M}5</sup> ${UNITE} ; [CH<sub>3</sub>COOH] = 2,4 × 10<sup>${M}4</sup> ${UNITE} ; pH = 4,2.</p>
+    <p><b>Pièges</b> : garder la racine positive ; ${KA} = 10<sup>${M}${PKA}</sup> ; ne remplacer c ${M} h par c que si h ≪ c (à vérifier).</p>
+  </section>
+
+  <div class="er-actions som-fiche-liens">
+    <a class="btn-secondary" style="text-decoration:none" href="module_4a_cours.html">Revoir le cours</a>
+    <a class="btn-primary" style="text-decoration:none" href="module_4_questions.html">Questions sur le module 4</a>
+  </div>`;
+FAB.menu('fiche_4');
+</script>
+</body>
+</html>

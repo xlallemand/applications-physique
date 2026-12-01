@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : questions, prédominance et distribution — Force des acides et des bases</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../transformations-acide-base/modules/tab.css">
+<link rel="stylesheet" href="fab.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../transformations-acide-base/modules/tab.js"></script>
+<script src="fab.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div id="app"></div>
+</div>
+
+<script>
+/* ============================================================
+   10 questions tirées au hasard : forme prédominante, diagramme à
+   compléter, pH et pKa, lecture d'un diagramme de distribution,
+   pourcentages et concentrations, acide α-aminé, indicateur adapté, tampon.
+   ============================================================ */
+const { fmt, sci, hasard, entre, melanger, demo } = TAB;
+const { PKA, UNITE, CALC } = FAB;
+const M = TAB.MOINS;
+const o = (id, label) => ({ id, label });
+
+const COUPLES = [
+  { a: 'CH<sub>3</sub>COOH', b: `CH<sub>3</sub>COO<sup>${M}</sup>`, pKa: 4.8, nom: 'l\'acide éthanoïque' },
+  { a: 'NH<sub>4</sub><sup>+</sup>', b: 'NH<sub>3</sub>', pKa: 9.2, nom: 'l\'ion ammonium' },
+  { a: 'HCOOH', b: `HCOO<sup>${M}</sup>`, pKa: 3.8, nom: 'l\'acide méthanoïque' },
+  { a: 'HNO<sub>2</sub>', b: `NO<sub>2</sub><sup>${M}</sup>`, pKa: 3.3, nom: 'l\'acide nitreux' },
+  { a: 'CH<sub>3</sub>CH(OH)COOH', b: `CH<sub>3</sub>CH(OH)COO<sup>${M}</sup>`, pKa: 3.9, nom: 'l\'acide lactique' },
+  { a: 'HClO', b: `ClO<sup>${M}</sup>`, pKa: 7.5, nom: 'l\'acide hypochloreux' },
+  { a: 'C<sub>6</sub>H<sub>5</sub>COOH', b: `C<sub>6</sub>H<sub>5</sub>COO<sup>${M}</sup>`, pKa: 4.2, nom: 'l\'acide benzoïque' },
+];
+
+function predominante() {
+  const k = hasard(COUPLES);
+  let ph;
+  do { ph = entre(10, 130) / 10; } while (Math.abs(ph - k.pKa) < .5);
+  const acide = ph < k.pKa;
+  return { theme: 'Forme prédominante', parties: [{ type: 'choix', melanger: false, q: `Couple ${k.a} / ${k.b}, ${PKA} = ${fmt(k.pKa, 1)}. Quelle forme prédomine dans une solution de pH = ${fmt(ph, 1)} ?`,
+    options: [o('a', k.a), o('b', k.b), o('e', 'aucune : les deux à égalité')], bonne: acide ? 'a' : 'b',
+    indices: { a: `pH = ${fmt(ph, 1)} > ${PKA} : on est à droite du ${PKA}, c'est la forme basique.`, b: `pH = ${fmt(ph, 1)} < ${PKA} : on est à gauche du ${PKA}, c'est la forme acide.`, e: `Égalité seulement si pH = ${PKA}.` },
+    solution: `pH ${acide ? '<' : '>'} ${PKA} : ${acide ? k.a : k.b} prédomine.` }] };
+}
+function diagramme() {
+  const k = hasard(COUPLES);
+  return { theme: 'Diagramme de prédominance', parties: [FAB.partiePredo({ pKa: [k.pKa], esp: [k.a, k.b], q: `Complète le diagramme de prédominance du couple ${k.a} / ${k.b} (${PKA} = ${fmt(k.pKa, 1)}).`,
+    solution: `${k.a} pour pH < ${fmt(k.pKa, 1)}, ${k.b} pour pH > ${fmt(k.pKa, 1)}.` })] };
+}
+function rapport() {
+  const r = hasard([[10, 'dix fois plus de A<sup>−</sup> que de AH', 'sup'], [.1, 'dix fois plus de AH que de A<sup>−</sup>', 'inf'], [1, 'autant de AH que de A<sup>−</sup>', 'eg'], [3, 'trois fois plus de A<sup>−</sup> que de AH', 'sup'], [.25, 'quatre fois plus de AH que de A<sup>−</sup>', 'inf']]);
+  return { theme: 'pH et pK<sub>a</sub>', parties: [{ type: 'choix', melanger: false, q: `Une solution contient ${r[1]}. Compare son pH au ${PKA} du couple.`,
+    options: [o('inf', `pH < ${PKA}`), o('eg', `pH = ${PKA}`), o('sup', `pH > ${PKA}`)], bonne: r[2],
+    indice: `pH = ${PKA} + log([A<sup>${M}</sup>] / [AH]) : regarde le signe du log de ce rapport.`,
+    solution: `[A<sup>${M}</sup>] / [AH] = ${fmt(r[0])} ; log(${fmt(r[0])}) ${r[0] > 1 ? '> 0' : r[0] < 1 ? '< 0' : '= 0'}, donc pH ${r[2] === 'inf' ? '<' : r[2] === 'sup' ? '>' : '='} ${PKA}.` }] };
+}
+function phRapport() {
+  const k = hasard(COUPLES), r = hasard([.1, .2, .5, 2, 5, 10]), ph = k.pKa + Math.log10(r);
+  return { theme: 'Calculer un pH avec le pK<sub>a</sub>', parties: [{ type: 'nombre', q: `Couple ${k.a} / ${k.b}, ${PKA} = ${fmt(k.pKa, 1)}. Dans une solution, [${k.b}] / [${k.a}] = ${fmt(r)}. Calcule le pH (une décimale).`,
+    label: 'pH =', valeur: ph, tol: .051, unite: CALC,
+    diag: v => (Math.abs(v - (k.pKa - Math.log10(r))) < .06 ? `pH = ${PKA} + log([base] / [acide]) : la base est au numérateur.` : Math.abs(v - (k.pKa + r)) < .06 ? 'Calcule le log du rapport.' : null),
+    solution: demo([`pH = ${PKA} + log([${k.b}] / [${k.a}])`, `= ${fmt(k.pKa, 1)} + log ${fmt(r)}`, `= <span class="c">${fmt(ph, 1)}</span>`]) }] };
+}
+function lirePKa() {
+  const k = hasard(COUPLES);
+  return { theme: 'Diagramme de distribution', enonce: FAB.distrib({ pKa: [k.pKa], noms: [k.a, k.b] }), parties: [{ type: 'nombre', q: `Lis le ${PKA} du couple ${k.a} / ${k.b} sur ce diagramme de distribution.`,
+    label: `${PKA} =`, valeur: k.pKa, tol: .2, affiche: fmt(k.pKa, 1), diag: v => (Math.abs(v - 50) < 5 ? `Le ${PKA} est une valeur de pH : l'abscisse de l'intersection.` : null),
+    solution: `Les courbes se croisent (50 %) pour pH = ${fmt(k.pKa, 1)} : ${PKA} = ${fmt(k.pKa, 1)}.` }] };
+}
+function pourcentage() {
+  const k = hasard(COUPLES), ph = Math.round((k.pKa + hasard([-1, -.6, .6, 1])) * 10) / 10, f = FAB.fractions(ph, [k.pKa]);
+  const base = Math.random() < .5, v = (base ? f[1] : f[0]) * 100, esp = base ? k.b : k.a;
+  return { theme: 'Diagramme de distribution', enonce: FAB.distrib({ pKa: [k.pKa], noms: [k.a, k.b], lectures: [{ x: ph, y: v }] }), parties: [
+    { type: 'nombre', q: `Lis le pourcentage de ${esp} à pH = ${fmt(ph, 1)} (à 5 % près).`, label: '% =', valeur: v, tol: 5, affiche: fmt(Math.round(v)),
+      diag: x => (Math.abs(x - (100 - v)) < 5 ? 'Tu as lu l\'autre courbe : repère bien celle de l\'espèce demandée (légende).' : null),
+      solution: `On lit environ ${fmt(Math.round(v))} % de ${esp}.` },
+    { type: 'nombre', q: `En déduis le pourcentage de ${base ? k.a : k.b}.`, label: '% =', valeur: 100 - v, tol: 5, affiche: fmt(Math.round(100 - v)),
+      solution: `100 % ${M} ${fmt(Math.round(v))} % = ${fmt(Math.round(100 - v))} %` }] };
+}
+function concentration() {
+  const k = hasard(COUPLES), p = hasard([10, 20, 25, 40, 75, 80, 90]), c = hasard([1.0, 2.0, 5.0]) * Math.pow(10, -entre(2, 3)), v = p / 100 * c;
+  return { theme: 'Pourcentage et concentration', parties: [{ type: 'sci', q: `${k.nom[0].toUpperCase() + k.nom.slice(1)} est apporté à c = ${sci(c, 2)} ${UNITE}. À un certain pH, on lit ${p} % de ${k.b}. Calcule [${k.b}].`,
+    label: `[${k.b}] =`, unite: UNITE, valeur: v, cs: 2,
+    diag: x => (TAB.proche(x, (100 - p) / 100 * c, .03) ? `C'est la concentration de ${k.a} : prends le pourcentage de ${k.b}.` : TAB.proche(x, p * c, .03) ? `${p} % = ${p} / 100.` : null),
+    solution: `[${k.b}] = ${p} / 100 × ${sci(c, 2)} = ${sci(v, 2)} ${UNITE}` }] };
+}
+function amine() {
+  const aa = hasard([{ nom: 'la glycine', p1: 2.3, p2: 9.6 }, { nom: 'l\'alanine', p1: 2.3, p2: 9.7 }, { nom: 'la valine', p1: 2.2, p2: 9.1 }, { nom: 'la leucine', p1: 2.4, p2: 9.6 }]);
+  const ph = hasard([1.0, 1.5, 6.0, 7.0, 7.4, 11.0, 12.0]);
+  const bonne = ph < aa.p1 ? 'c' : ph > aa.p2 ? 'a' : 'z';
+  return { theme: 'Acide α-aminé', parties: [{ type: 'choix', melanger: false, q: `${aa.nom[0].toUpperCase() + aa.nom.slice(1)} : ${PKA}<sub>1</sub> = ${fmt(aa.p1, 1)}, ${PKA}<sub>2</sub> = ${fmt(aa.p2, 1)}. Sous quelle forme prédomine-t-elle à pH = ${fmt(ph, 1)} ?`,
+    options: [o('c', 'cation <sup>+</sup>H<sub>3</sub>N–CHR–COOH'), o('z', `zwitterion <sup>+</sup>H<sub>3</sub>N–CHR–COO<sup>${M}</sup>`), o('a', `anion H<sub>2</sub>N–CHR–COO<sup>${M}</sup>`)], bonne,
+    indice: `Place le pH sur le diagramme à trois domaines : cation | ${fmt(aa.p1, 1)} | zwitterion | ${fmt(aa.p2, 1)} | anion.`,
+    solution: { c: `pH < ${fmt(aa.p1, 1)} : cation.`, z: `${fmt(aa.p1, 1)} < pH < ${fmt(aa.p2, 1)} : zwitterion.`, a: `pH > ${fmt(aa.p2, 1)} : anion.` }[bonne] }] };
+}
+function indicateur() {
+  const cas = hasard([
+    { q: 'On veut repérer le passage d\'une solution de pH 5 à une solution de pH 9.', bonne: 'bbt', sol: 'La zone de virage du BBT (6,0 – 7,6) est entre 5 et 9.' },
+    { q: 'On veut repérer le passage d\'une solution de pH 2 à une solution de pH 6.', bonne: 'hel', sol: 'La zone de virage de l\'hélianthine (3,0 – 4,0) est entre 2 et 6.' },
+    { q: 'On veut repérer le passage d\'une solution de pH 7 à une solution de pH 11.', bonne: 'phe', sol: 'La zone de virage de la phénolphtaléine (8,2 – 10,0) est entre 7 et 11.' }]);
+  return { theme: 'Indicateur coloré', enonce: `<div class="crs-defile ph-defile"><table class="ph-tableau"><thead><tr><th>Indicateur</th><th>Zone de virage</th><th>Couleurs</th></tr></thead>
+      <tbody><tr><td>hélianthine</td><td>3,0 – 4,0</td><td>rouge / jaune</td></tr><tr><td>BBT</td><td>6,0 – 7,6</td><td>jaune / bleu</td></tr><tr><td>phénolphtaléine</td><td>8,2 – 10,0</td><td>incolore / rose</td></tr></tbody></table></div>`,
+    parties: [{ type: 'choix', melanger: false, q: `${cas.q} Quel indicateur choisir ?`, options: [o('hel', 'hélianthine'), o('bbt', 'BBT'), o('phe', 'phénolphtaléine')], bonne: cas.bonne,
+      indice: 'Il faut que la zone de virage soit comprise entre les deux pH : la couleur change alors.', solution: cas.sol }] };
+}
+function tampon() {
+  return hasard([
+    { theme: 'Solution tampon', parties: [{ type: 'choix', colonne: true, q: 'Quelle propriété caractérise une solution tampon ?',
+      options: [o('ok', 'son pH varie peu par ajout modéré d\'acide, de base ou par dilution'), o('7', 'son pH vaut toujours 7'), o('fort', 'elle contient un acide fort et une base forte')], bonne: 'ok',
+      indices: { 7: 'Son pH est voisin du pK<sub>a</sub> du couple utilisé, pas forcément 7.', fort: 'Elle contient un acide faible et sa base conjuguée.' }, solution: 'Son pH varie peu par ajout modéré d\'acide, de base ou par dilution.' }] },
+    { theme: 'Diacide', parties: [{ type: 'choix', melanger: false, q: `CO<sub>2</sub> dissous : ${PKA}<sub>1</sub> = 6,4 et ${PKA}<sub>2</sub> = 10,3. Quelle forme prédomine dans une eau de pH = 8,3 ?`,
+      options: [o('a', 'H<sub>2</sub>CO<sub>3</sub>'), o('b', `HCO<sub>3</sub><sup>${M}</sup>`), o('c', `CO<sub>3</sub><sup>2${M}</sup>`)], bonne: 'b',
+      indice: 'Place 8,3 sur le diagramme à trois domaines.', solution: `6,4 < 8,3 < 10,3 : HCO<sub>3</sub><sup>${M}</sup> prédomine.` }] }]);
+}
+
+TAB.serie({
+  app: document.getElementById('app'), badge: 'MODULE 3 · QUESTIONS', titre: 'Diagrammes de prédominance et de distribution',
+  intro: '<p class="er-contexte">Forme prédominante, diagrammes à compléter et à lire, pourcentages et concentrations, acides α-aminés, indicateurs colorés.</p>',
+  questions: () => [predominante(), diagramme(), rapport(), phRapport(), lirePKa(), pourcentage(), concentration(), amine(), indicateur(), tampon()],
+  revoir: { href: 'module_3a_cours.html', label: 'Revoir le cours' },
+  suite: { href: 'fiche_3.html', label: 'Fiche récapitulative →' },
+});
+FAB.menu('module_3_questions');
+</script>
+</body>
+</html>
