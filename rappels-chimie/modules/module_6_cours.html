@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 6 : tableau d'avancement — Rappels de chimie</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/molecules.css">
+<link rel="stylesheet" href="../../avancement-reaction/modules/av.css">
+<link rel="stylesheet" href="rc.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/molecules.js"></script>
+<script src="../../avancement-reaction/modules/av.js"></script>
+<script src="rc.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 6 · COURS</span>
+    <h2 class="er-titre">Tableau d'avancement</h2>
+    <p class="er-contexte">Un rappel rapide : construire le <b>tableau d'avancement</b>, trouver le <b>réactif limitant</b> et x<sub>max</sub>, en déduire l'<b>état final</b> ; le <b>mélange stœchiométrique</b>.</p>
+    <div class="ph-lien-app"><p>Besoin de revoir les bases ?</p>
+      <span><a class="btn-small" href="../../equilibrer-reactions/index.html" target="_blank" rel="noopener">Revois : Équilibrer une réaction ↗</a>
+      <a class="btn-small" href="../../avancement-reaction/index.html" target="_blank" rel="noopener">Revois : Avancement d'une réaction ↗</a></span></div>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours en deux étapes (assets/cours.js). 1. Tableau d'avancement de
+   2 H₂ + O₂ → 2 H₂O (1 mol et 2 mol), flèches des quantités de l'énoncé
+   vers la ligne « initial » comme dans le cours ; hypothèses, x_max,
+   état final, mélange stœchiométrique. « À toi » : tableau guidé et
+   parties toutes faites de l'application « Avancement d'une réaction » (AV).
+   2. Facultatif : rédaction sans tableau (rapports n_i / a_i, puis la dernière ligne de tête).
+   ============================================================ */
+const { exemple } = COURS;
+const { fr, demo, CALC, NB } = RC;
+const o = (id, label) => ({ id, label });
+
+// tableau du cours, avec les flèches des quantités initiales (énoncé → ligne « initial »)
+function tableauCours() {
+  return `<div class="rc-tav-zone" id="tav">
+    <p class="rc-tav-enonce">On fait réagir <span class="rc-entoure" data-f="a">1 mol</span> de dihydrogène avec <span class="rc-entoure" data-f="b">2 mol</span> de dioxygène. Le produit obtenu est de l'eau.</p>
+    <div class="crs-defile"><table class="crs-tab rc-tav">
+      <thead><tr><th>État</th><th>Avancement</th><th><span data-c="2">2</span> H<sub>2</sub></th><th>+ O<sub>2</sub></th><th>→ 2 H<sub>2</sub>O</th></tr></thead>
+      <tbody><tr><td>initial</td><td>0</td><td data-t="a">1</td><td data-t="b">2</td><td>0</td></tr>
+        <tr><td>intermédiaire</td><td>x</td><td>1 − 2x</td><td>2 − x</td><td>0 + 2x</td></tr>
+        <tr><td>final</td><td>x<sub>max</sub></td><td>1 − 2x<sub>max</sub></td><td>2 − x<sub>max</sub></td><td>2x<sub>max</sub></td></tr>
+        <tr><td></td><td colspan="4" class="rc-tav-unite">en mol</td></tr></tbody>
+    </table></div><svg class="rc-tav-fl" aria-hidden="true"></svg></div>`;
+}
+// flèches courbes des quantités entourées vers leurs cases (pointe alignée sur la fin du trait)
+function fleches() {
+  const z = document.getElementById('tav');
+  if (!z) return;
+  const svg = z.querySelector('.rc-tav-fl'), R = z.getBoundingClientRect();
+  svg.setAttribute('viewBox', `0 0 ${R.width} ${R.height}`);
+  svg.setAttribute('width', R.width); svg.setAttribute('height', R.height);
+  let h = '';
+  ['a', 'b'].forEach(k => {
+    const s = z.querySelector(`[data-f="${k}"]`).getBoundingClientRect(), c = z.querySelector(`[data-t="${k}"]`).getBoundingClientRect();
+    const p0 = { x: s.left + s.width / 2 - R.left, y: s.bottom - R.top + 2 }, p2 = { x: c.left + c.width / 2 - R.left - 8, y: c.top - R.top + 8 };
+    const p1 = { x: (p0.x + p2.x) / 2 + 30, y: p0.y + (p2.y - p0.y) * .3 };
+    const f = RC.flecheCourbe([p0, p1, p2], { L: 9, w: 4.5 });
+    h += `<path d="${f.trait}" class="rc-tav-trait"/><path d="${f.pointe}" class="rc-tav-pointe"/>`;
+  });
+  svg.innerHTML = h;
+}
+addEventListener('resize', fleches);
+
+function etape1(c) {
+  const carte = c.carte('1. Le tableau d\'avancement');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <p>L'<b>avancement</b> x, en mol, suit l'évolution de la transformation : il décrit la quantité de réactif disparu et de produit formé.</p>
+      <div class="cle"><p><b class="cle-titre">Construire le tableau.</b> Colonne avancement : 0, x, x<sub>max</sub>. Ligne « initial » : les quantités de l'énoncé (calculées à partir des masses, volumes… ; les produits sont le plus souvent à 0). Ligne « intermédiaire » : réactif : n<sub>initial</sub> − nombre stœchiométrique × x ; produit : n<sub>initial</sub> + nombre stœchiométrique × x. Ligne « final » : x remplacé par x<sub>max</sub>.</p></div>
+      <div class="cle"><p><b class="cle-titre">Réactif limitant.</b> <b>Une hypothèse par réactif</b> : s'il est limitant, sa quantité finale est nulle, ce qui donne une valeur de x<sub>max</sub>. <b>x<sub>max</sub> est la plus petite</b> de ces valeurs.</p></div>
+      <div class="cle"><p><b class="cle-titre">Mélange stœchiométrique.</b> Pour a A + b B → …, les réactifs sont dans les proportions stœchiométriques si ${fr('n<sub>A</sub>', 'a')} = ${fr('n<sub>B</sub>', 'b')} : ils sont tous les deux épuisés à la fin.</p></div>
+    </div>
+    ${exemple(`${tableauCours()}
+      ${demo(['> si c\'est H₂ :', '1 − 2x<sub>max</sub> = 0 ⟺ x<sub>max</sub> = ' + fr('1', '2') + ' = 0,5 mol', '> si c\'est O₂ :', '2 − x<sub>max</sub> = 0 ⟺ x<sub>max</sub> = 2 mol', '> x<sub>max</sub> est la plus petite valeur :', 'x<sub>max</sub> = <span class="c">0,5 mol</span> ; le réactif limitant est H<sub>2</sub>',
+        '> état final :', 'n<sub>H₂</sub> = 1 − 2 × 0,5 = 0 mol', 'n<sub>O₂</sub> = 2 − 0,5 = 1,5 mol', 'n<sub>H₂O</sub> = 2 × 0,5 = 1 mol'])}
+      <p>Mélange stœchiométrique : pour 2 H<sup>+</sup> + Mg → H<sub>2</sub> + Mg<sup>2+</sup>, 2 mol de Mg demandent n<sub>H⁺</sub> = 2 × 2 = 4 mol de H<sup>+</sup> (${fr('n<sub>H⁺</sub>', '2')} = ${fr('n<sub>Mg</sub>', '1')}).</p>`, 'Exemple du cours')}`);
+  setTimeout(fleches, 0); setTimeout(fleches, 300);
+  c.aToi(carte, [
+    { titre: 'Un tableau complet', enonce: '<p class="er-consigne">Combustion du méthane : CH<sub>4</sub> + 2 O<sub>2</sub> → CO<sub>2</sub> + 2 H<sub>2</sub>O, avec 1,0 mol de méthane et 3,0 mol de dioxygène.</p>',
+      parties: [AV.partieExercice({ r: ['CH4', 'O2'], p: ['CO2', 'H2O'], c: [1, 2, 1, 2], n0: [1.0, 3.0, 0, 0], unite: 'mol', mode: 'decimal', etapes: ['initial', 'cours', 'hyp', 'concl', 'final'] }, 'Complète le tableau étape par étape.')] },
+    { titre: 'Mélange stœchiométrique', parties: [{ type: 'nombre', q: 'N<sub>2</sub> + 3 H<sub>2</sub> → 2 NH<sub>3</sub>. Quelle quantité de dihydrogène faut-il pour 0,50 mol de diazote, dans les proportions stœchiométriques ?',
+      label: 'n<sub>H₂</sub> =', valeur: 1.5, unite: 'mol', rel: .01,
+      diag: v => (Math.abs(v - .5 / 3) < .01 ? `${fr('n<sub>H₂</sub>', '3')} = ${fr('n<sub>N₂</sub>', '1')}, donc n<sub>H₂</sub> = 3 × n<sub>N₂</sub>.` : Math.abs(v - .5) < .01 ? 'Il faut 3 H<sub>2</sub> pour 1 N<sub>2</sub>.' : null),
+      solution: demo([`${fr('n<sub>H₂</sub>', '3')} = ${fr('n<sub>N₂</sub>', '1')}`, '⟺ n<sub>H₂</sub> = 3 × 0,50 = <span class="c">1,5 mol</span>']) }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Facultatif : rédiger sans tableau d'avancement ---------- */
+function etape2(c) {
+  const carte = c.carte('2. Facultatif, pour les élèves très à l\'aise : rédiger sans tableau');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <p>Quand le tableau d'avancement est bien compris, on peut rédiger plus vite, <b>sans le tableau</b> :</p>
+      <div class="cle"><p><b class="cle-titre">1. Réactif limitant.</b> Pour chaque réactif, on calcule le rapport ${fr('n<sub>i</sub>', 'a<sub>i</sub>')} (quantité initiale / nombre stœchiométrique). Le <b>plus petit</b> rapport donne le réactif limitant, et x<sub>max</sub> est ce rapport.</p></div>
+      <div class="cle"><p><b class="cle-titre">2. État final.</b> On utilise les formules de la <b>dernière ligne</b> du tableau, écrites de tête : réactif n<sub>i</sub> − a<sub>i</sub> × x<sub>max</sub> ; produit n<sub>i</sub> + a<sub>i</sub> × x<sub>max</sub>.</p></div>
+    </div>
+    ${exemple(`<p>2 H<sub>2</sub> + O<sub>2</sub> → 2 H<sub>2</sub>O avec 1 mol de H<sub>2</sub> et 2 mol de O<sub>2</sub>.</p>
+      ${demo(['Recherche du réactif limitant :', `- ${fr('n<sub>i</sub>(H<sub>2</sub>)', '2')} = ${fr('1', '2')} = 0,5 mol`, `- ${fr('n<sub>i</sub>(O<sub>2</sub>)', '1')} = ${fr('2', '1')} = 2 mol`,
+        'H<sub>2</sub> est donc le réactif limitant, avec x<sub>max</sub> = <span class="c">0,5 mol</span>.',
+        'À l\'état final :', '- n<sub>f</sub>(H<sub>2</sub>) = 1 − 2 × 0,5 = 0 mol', '- n<sub>f</sub>(O<sub>2</sub>) = 2 − 0,5 = 1,5 mol', '- n<sub>f</sub>(H<sub>2</sub>O) = 0 + 2 × 0,5 = 1 mol'])}`, 'Le même exemple, sans tableau')}`);
+  c.aToi(carte, [
+    { titre: 'Sans tableau', enonce: '<p class="er-consigne">CH<sub>4</sub> + 2 O<sub>2</sub> → CO<sub>2</sub> + 2 H<sub>2</sub>O, avec 1,0 mol de méthane et 3,0 mol de dioxygène.</p>', parties: [
+      { type: 'champs', q: 'Calcule le rapport n<sub>i</sub> / a<sub>i</sub> de chaque réactif.', champs: [{ label: `${fr('n<sub>i</sub>(CH<sub>4</sub>)', '1')} =`, valeur: 1.0, unite: 'mol', rel: .01 }, { label: `${fr('n<sub>i</sub>(O<sub>2</sub>)', '2')} =`, valeur: 1.5, unite: 'mol', rel: .01 }],
+        diag: vs => (Math.abs(vs[1] - 3) < .01 ? 'Divise par le nombre stœchiométrique de O<sub>2</sub> : 3,0 / 2.' : Math.abs(vs[1] - 6) < .01 ? 'On divise par le nombre stœchiométrique (3,0 / 2), on ne multiplie pas.' : null),
+        solution: demo(['Recherche du réactif limitant :', `- ${fr('n<sub>i</sub>(CH<sub>4</sub>)', '1')} = ${fr('1,0', '1')} = 1,0 mol`, `- ${fr('n<sub>i</sub>(O<sub>2</sub>)', '2')} = ${fr('3,0', '2')} = 1,5 mol`]) },
+      { type: 'choix', q: 'Réactif limitant et x<sub>max</sub> :', options: [o('ok', 'CH<sub>4</sub>, x<sub>max</sub> = 1,0 mol'), o('o2', 'O<sub>2</sub>, x<sub>max</sub> = 1,5 mol')], bonne: 'ok', melanger: false,
+        indices: { o2: 'Le réactif limitant a le <b>plus petit</b> rapport : 1,0 mol pour CH<sub>4</sub>.' }, solution: demo(['CH<sub>4</sub> est donc le réactif limitant (plus petit rapport), avec x<sub>max</sub> = 1,0 mol.']) },
+      { type: 'champs', q: 'État final, de tête avec la dernière ligne du tableau :', champs: [{ label: 'n<sub>f</sub>(O<sub>2</sub>) =', valeur: 1.0, unite: 'mol', rel: .01 }, { label: 'n<sub>f</sub>(CO<sub>2</sub>) =', valeur: 1.0, unite: 'mol', rel: .01 }, { label: 'n<sub>f</sub>(H<sub>2</sub>O) =', valeur: 2.0, unite: 'mol', rel: .01 }],
+        diag: vs => (Math.abs(vs[0] - 2) < .01 ? 'O<sub>2</sub> : 3,0 − <b>2</b> × x<sub>max</sub> (nombre stœchiométrique 2).' : Math.abs(vs[2] - 1) < .01 ? 'H<sub>2</sub>O : 0 + <b>2</b> × x<sub>max</sub>.' : null),
+        solution: demo(['À l\'état final :', '- n<sub>f</sub>(CH<sub>4</sub>) = 1,0 − 1,0 = 0 mol', '- n<sub>f</sub>(O<sub>2</sub>) = 3,0 − 2 × 1,0 = 1,0 mol', '- n<sub>f</sub>(CO<sub>2</sub>) = 0 + 1,0 = 1,0 mol', '- n<sub>f</sub>(H<sub>2</sub>O) = 0 + 2 × 1,0 = 2,0 mol']) }] },
+  ]);
+  return carte;
+}
+
+function aRetenir(c) {
+  const carte = c.carte('À retenir');
+  c.ajouter(carte, `<div class="cle"><p><b class="cle-titre">Tableau.</b> Réactif : n<sub>i</sub> − a x ; produit : n<sub>i</sub> + a x (en mol).</p></div>
+    <div class="cle"><p><b class="cle-titre">Réactif limitant.</b> Une hypothèse par réactif (n<sub>i</sub> − a x<sub>max</sub> = 0) ; x<sub>max</sub> est la plus petite valeur. Puis les quantités finales.</p></div>
+    <div class="cle"><p><b class="cle-titre">Mélange stœchiométrique.</b> n<sub>A</sub> / a = n<sub>B</sub> / b.</p></div>
+    <div class="cle"><p><b class="cle-titre">Facultatif, sans tableau.</b> Le plus petit rapport n<sub>i</sub> / a<sub>i</sub> donne le réactif limitant et x<sub>max</sub> ; puis l'état final avec la dernière ligne du tableau, de tête.</p></div>
+    <div class="er-actions">
+      <a class="btn-primary" style="text-decoration:none" href="module_6_questions.html">Questions sur le tableau d'avancement →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="module_7.html">Module 7 : exercices</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_6.html">Fiche récapitulative</a>
+    </div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+RC.menu('module_6_cours');
+</script>
+</body>
+</html>

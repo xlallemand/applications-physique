@@ -44,6 +44,8 @@
      atome      noyau au centre (protons et neutrons), trois couches en pointillés avec leurs électrons (la couche
                 externe entourée) et, à droite, les cases 1s 2s 2p 3s 3p remplies le long d'une flèche « Énergie »
                 (atome et ions, classification périodique)
+     verrerie   fiole jaugée avec son trait de jauge, pipette jaugée à deux traits au-dessus d'un bécher et tubes
+                d'une échelle de teinte de plus en plus foncés, en traits fins (solutions, dilution, rappels de chimie)
      formules:physique | formules:redox | formules:pile | formules:combustion | formules:ph | formules:algebre
    ============================================================ */
 (function () {
@@ -1205,6 +1207,73 @@
       ctx.fillText('H₃O⁺ + HO⁻ → 2 H₂O', w * .06, h * .46);
       ctx.font = `500 15px ${police()}`; ctx.globalAlpha = .14;
       ctx.fillText('pH = − log [H₃O⁺]', w * .3, h * .52);
+    },
+
+    // Verrerie : fiole jaugée avec son trait de jauge, pipette jaugée à deux traits au-dessus d'un bécher,
+    // tubes d'une échelle de teinte de plus en plus foncés, en traits fins (solutions, dilution)
+    verrerie(ctx, w, h, c) {
+      const hb = h / (1 + (reduit ? 0 : F));          // hauteur visible de l'en-tête
+      ctx.strokeStyle = c; ctx.fillStyle = c; ctx.lineWidth = 1;
+      // papier quadrillé discret
+      for (let x = 0, i = 0; x <= w; x += 26, i++) { ctx.globalAlpha = i % 5 ? .04 : .09; trait(ctx, x, 0, x, h); }
+      for (let y = 0, i = 0; y <= h; y += 26, i++) { ctx.globalAlpha = i % 5 ? .04 : .09; trait(ctx, 0, y, w, y); }
+      const etroit = w < 700, sol = hb * .9;
+      // ---- fiole jaugée : panse en poire, long col, trait de jauge, solution jusqu'au trait ----
+      const fx = etroit ? w * .82 : w * .62, R = Math.min(hb * .2, 70), col = 9, haut = sol - hb * .78;
+      const panse = (rempli) => {
+        ctx.beginPath();
+        ctx.moveTo(fx - col, haut);
+        ctx.lineTo(fx - col, sol - R * 1.7);
+        ctx.bezierCurveTo(fx - col, sol - R * 1.2, fx - R * 1.15, sol - R * .9, fx - R * 1.15, sol - R * .25);
+        ctx.quadraticCurveTo(fx - R * 1.15, sol, fx - R * .7, sol);
+        ctx.lineTo(fx + R * .7, sol);
+        ctx.quadraticCurveTo(fx + R * 1.15, sol, fx + R * 1.15, sol - R * .25);
+        ctx.bezierCurveTo(fx + R * 1.15, sol - R * .9, fx + col, sol - R * 1.2, fx + col, sol - R * 1.7);
+        ctx.lineTo(fx + col, haut);
+        rempli ? ctx.fill() : ctx.stroke();
+      };
+      const jauge = haut + (sol - R * 1.7 - haut) * .35;
+      ctx.save(); ctx.beginPath(); ctx.rect(0, jauge, w, h); ctx.clip();
+      ctx.globalAlpha = .13; panse(true); ctx.restore();
+      ctx.globalAlpha = .5; ctx.lineWidth = 1.8; panse(false);
+      ctx.lineWidth = 1.4; trait(ctx, fx - col - 5, jauge, fx + col + 5, jauge);
+      ctx.globalAlpha = .4; ctx.fillRect(fx - col - 2, haut - 12, col * 2 + 4, 12);
+      // ---- pipette jaugée à deux traits, au-dessus d'un bécher ----
+      if (!etroit || w > 420) {
+        const px = etroit ? w * .58 : w * .42, py0 = hb * .05, renfl = hb * .3, py1 = hb * .62;
+        ctx.globalAlpha = .45; ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(px - 2.5, py0); ctx.lineTo(px - 2.5, renfl - 22); ctx.quadraticCurveTo(px - 11, renfl - 14, px - 11, renfl);
+        ctx.lineTo(px - 11, renfl + 26); ctx.quadraticCurveTo(px - 11, renfl + 36, px - 2.5, renfl + 44); ctx.lineTo(px - 1, py1);
+        ctx.moveTo(px + 2.5, py0); ctx.lineTo(px + 2.5, renfl - 22); ctx.quadraticCurveTo(px + 11, renfl - 14, px + 11, renfl);
+        ctx.lineTo(px + 11, renfl + 26); ctx.quadraticCurveTo(px + 11, renfl + 36, px + 2.5, renfl + 44); ctx.lineTo(px + 1, py1);
+        ctx.stroke();
+        ctx.lineWidth = 1.2; trait(ctx, px - 7, renfl - 34, px + 7, renfl - 34); trait(ctx, px - 7, renfl + 56, px + 7, renfl + 56);
+        ctx.globalAlpha = .12; ctx.fillRect(px - 2, renfl - 34, 4, 22); ctx.fillRect(px - 10, renfl - 12, 20, 40);
+        // bécher
+        const bw = 64, bh = hb * .2, by = sol - bh;
+        ctx.globalAlpha = .45; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(px - bw / 2 - 5, by - 3); ctx.lineTo(px - bw / 2, by); ctx.lineTo(px - bw / 2, sol); ctx.lineTo(px + bw / 2, sol); ctx.lineTo(px + bw / 2, by); ctx.stroke();
+        ctx.globalAlpha = .12; ctx.fillRect(px - bw / 2 + 2, by + bh * .45, bw - 4, bh * .55 - 2);
+      }
+      // ---- tubes d'une échelle de teinte ----
+      if (!etroit) {
+        const t0 = w * .74, ty = sol - hb * .42;
+        for (let k = 0; k < 5; k++) {
+          const tx = t0 + k * 30;
+          ctx.globalAlpha = .45; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.moveTo(tx - 8, ty); ctx.lineTo(tx - 8, sol - 8); ctx.arc(tx, sol - 8, 8, Math.PI, 0, true); ctx.lineTo(tx + 8, ty); ctx.stroke();
+          ctx.globalAlpha = .06 + k * .07;
+          ctx.beginPath(); ctx.moveTo(tx - 7, ty + hb * .14); ctx.lineTo(tx - 7, sol - 8); ctx.arc(tx, sol - 8, 7, Math.PI, 0, true); ctx.lineTo(tx + 7, ty + hb * .14); ctx.fill();
+        }
+        ctx.globalAlpha = .35; ctx.lineWidth = 1.2; ctx.strokeRect(t0 - 16, ty + 18, 150, 8);
+      }
+      // formules en filigrane
+      ctx.font = `600 18px ${police()}`; ctx.globalAlpha = .18;
+      ctx.fillText('c₀ × V₀ = c₁ × V₁', w * .06, h * .44);
+      ctx.font = `500 15px ${police()}`; ctx.globalAlpha = .14;
+      ctx.fillText('n = m / M', w * .1, h * .58);
+      ctx.fillText('f = V₁ / V₀', w * .26, h * .3);
     },
 
     // Atome : noyau, couches n = 1, 2, 3 en pointillés avec leurs électrons (sodium : 2, 8, 1), couche externe

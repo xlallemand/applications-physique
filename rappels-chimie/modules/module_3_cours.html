@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : titre massique — Rappels de chimie</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="rc.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="rc.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 3 · COURS</span>
+    <h2 class="er-titre">Titre massique</h2>
+    <p class="er-contexte">Le <b>titre massique</b> (ou <b>pourcentage massique</b>) d'une solution, et le lien avec sa concentration : un calcul <b>fondamental</b>, utilisé tout au long de l'année. On ne retient pas de formule : on retient la <b>méthode</b>.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours par étapes (assets/cours.js)
+   1. Définition ; la bonne méthode : un volume V quelconque de solution
+      (la relation entre t, c_m et ρ est redémontrée à chaque fois)
+   2. Si tu as du mal : la méthode « 1 L de solution » (substitution)
+   · À retenir
+   ============================================================ */
+const { exemple } = COURS;
+const { fr, demo, CALC } = RC;
+const o = (id, label) => ({ id, label });
+const i = (g, x) => `${g}<sub>${x}</sub>`;
+const rho = x => i('ρ', x);
+const cm = x => `c<sub>m${x ? ' ' + x : ''}</sub>`;
+const mE = i('m', 'espèce'), mS = i('m', 'solution'), rS = rho('solution');
+
+/* ---------- 1. Définition et méthode avec un volume V quelconque ---------- */
+function etape1(c) {
+  const carte = c.carte('1. Définition et méthode');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Définition.</b> Le <b>titre massique</b> t (ou <b>pourcentage massique</b>) est la part de la masse de l'espèce dans la masse de la solution :</p>
+        <p class="rc-formule">t = ${fr(mE, mS)}</p>
+        <p>t n'a pas d'unité ; en pourcentage, on multiplie par 100 (28 % ⟺ t = 0,28).</p></div>
+      <p><b>Méthode avec un volume V quelconque</b> <span class="rc-bonne">la bonne méthode</span> : on prend un volume V de solution, sans lui donner de valeur, et on exprime les deux masses.</p>
+      ${demo(['t = ' + fr(mE, mS), `> pour le même volume V de solution :`, `> ${mE} = ${cm()} × V &nbsp;et&nbsp; ${mS} = ${rS} × V`,
+        `t = ${fr(`${cm()} × V`, `${rS} × V`)}`, `> V se simplifie :`, `= ${fr(cm(), rS)}`])}
+      <p>Cette relation <b>se redémontre à chaque fois</b> : on ne l'apprend pas, on refait ces lignes. Si on connaît c plutôt que ${cm()}, on écrit ${mE} = n × M = c × V × M.</p>
+      <div class="crs-attention callout-danger"><p><b class="cle-titre">Attention aux unités.</b> ${cm()} et ${rS} dans la <b>même unité</b> (g/L) ; t n'a pas d'unité. Avec une densité d = 0,95 : ${rS} = 0,95 g/mL = 950 g/L (pas 0,95 g/L).</p></div>
+    </div>
+    ${exemple(`<p>Exercice 8 : une solution commerciale d'ammoniac NH<sub>3</sub> a une densité d = 0,95 et un pourcentage massique de 28 %. M<sub>H</sub> = 1 g/mol, M<sub>N</sub> = 14 g/mol. Concentration molaire ?</p>
+      ${demo([`> densité : ${rS} = 0,95 g/mL = 950 g/L ; t = 0,28 ; M<sub>NH₃</sub> = 14 + 3 × 1 = 17 g/mol`,
+        '> pour un volume V de solution :', `${i('m', 'NH₃')} = t × ${mS}`, `⟺ ${i('n', 'NH₃')} × ${i('M', 'NH₃')} = t × ${rS} × V`, `⟺ ${i('c', 'NH₃')} × V × ${i('M', 'NH₃')} = t × ${rS} × V`,
+        '> V se simplifie :', `${i('c', 'NH₃')} = ${fr(`t × ${rS}`, i('M', 'NH₃'))}`, `= ${fr('0,28 × 950', '17')}`, '≈ <span class="c">15,6 mol/L</span>'])}`, 'Exemple : la bonne méthode')}`);
+  c.aToi(carte, [
+    { titre: 'La bonne méthode, étape par étape', parties: [
+      { type: 'choix', q: 'Quelle est la définition du titre massique t ?', options: [o('ok', `t = ${fr(mE, mS)}`), o('inv', `t = ${fr(mS, mE)}`), o('fois', `t = ${mE} × ${mS}`)], bonne: 'ok',
+        indices: { inv: 'Les masses sont inversées : t est la part de l\'espèce dans la solution, la masse de l\'espèce est au numérateur (t est plus petit que 1).', fois: 'Un titre massique est un quotient de deux masses, sans unité.' },
+        solution: `<p>t = ${fr(mE, mS)}</p>` },
+      { type: 'choix', q: `Exprime ${mE} avec la concentration massique ${cm()} et le volume V de solution.`, options: [o('ok', `${mE} = ${cm()} × V`), o('div', `${mE} = ${fr(cm(), 'V')}`), o('n', `${mE} = c × V`)], bonne: 'ok',
+        indices: { div: `${cm()} = ${fr('m', 'V')}, donc m = ${cm()} × V (et pas ${cm()} / V).`, n: 'c × V est une quantité de matière n (en mol), pas une masse.' },
+        solution: `<p>${mE} = ${cm()} × V</p>` },
+      { type: 'choix', q: `Exprime ${mS} avec la masse volumique ${rS} et le même volume V.`, options: [o('ok', `${mS} = ${rS} × V`), o('div', `${mS} = ${fr(rS, 'V')}`), o('inv', `${mS} = ${fr('V', rS)}`)], bonne: 'ok',
+        indices: { div: `ρ = ${fr('m', 'V')}, donc m = ρ × V (et pas ρ / V).`, inv: `ρ = ${fr('m', 'V')}, donc m = ρ × V.` },
+        solution: `<p>${mS} = ${rS} × V</p>` },
+      { type: 'choix', q: 'Remplace les deux masses dans t et simplifie.', colonne: true,
+        options: [o('ok', `t = ${fr(`${cm()} × V`, `${rS} × V`)} = ${fr(cm(), rS)}`), o('fois', `t = ${fr(`${cm()} × V`, `${rS} × V`)} = ${cm()} × ${rS}`), o('inv', `t = ${fr(`${cm()} × V`, `${rS} × V`)} = ${fr(rS, cm())}`)], bonne: 'ok',
+        indices: { fois: `Seul V se simplifie : ${cm()} reste au numérateur et ${rS} au dénominateur.`, inv: `Seul V se simplifie : ${cm()} reste au numérateur et ${rS} au dénominateur.` },
+        solution: `<p>t = ${fr(cm(), rS)}</p>` }] },
+    { titre: 'Acide chlorhydrique commercial', enonce: '<p>L\'étiquette d\'une solution commerciale d\'acide chlorhydrique (chlorure d\'hydrogène HCl dissous) indique : 37 %, d = 1,19. M<sub>HCl</sub> = 36,5 g/mol.</p>', parties: [
+      { type: 'nombre', q: 'Calcule la concentration massique en HCl.', label: `${cm('HCl')} =`, valeur: 0.37 * 1190, unite: `g/L ${CALC}`, rel: .01,
+        diag: v => (Math.abs(v - 0.37 * 1.19) < .01 ? `${rS} doit être en g/L, comme ${cm()} : d = 1,19 donne ${rS} = 1,19 g/mL = 1 190 g/L.`
+          : Math.abs(v - 37 * 1190) < 50 ? '37 % s\'écrit t = 0,37 (pas 37).' : Math.abs(v - 1190 / 0.37) < 10 ? `${i('m', 'HCl')} = t × ${mS} : on multiplie.` : null),
+        solution: demo(['> pour un volume V de solution :', `${i('m', 'HCl')} = t × ${mS}`, `⟺ ${cm('HCl')} × V = t × ${rS} × V`, '> V se simplifie :', `${cm('HCl')} = t × ${rS}`, '= 0,37 × 1 190', '≈ <span class="c">440 g/L</span>']) },
+      { type: 'nombre', q: 'Calcule la concentration molaire en HCl.', label: `${i('c', 'HCl')} =`, valeur: 0.37 * 1190 / 36.5, unite: `mol/L ${CALC}`, rel: .015,
+        diag: v => (Math.abs(v - 0.37 * 1190 * 36.5) < 100 ? `Tu as multiplié : ${cm()} = c × M, donc c = ${cm()} / M.` : null),
+        solution: demo([`${cm('HCl')} = ${i('c', 'HCl')} × ${i('M', 'HCl')}`, `⟺ ${i('c', 'HCl')} = ${fr(cm('HCl'), i('M', 'HCl'))}`, `= ${fr('440', '36,5')}`, '≈ <span class="c">12 mol/L</span>']) }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. La méthode « 1 L de solution » ---------- */
+function etape2(c) {
+  const carte = c.carte('2. Si tu as du mal : la méthode « 1 L de solution »');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <p>Méthode de substitution, pas la meilleure. Comme le titre massique ne dépend pas du volume de la solution, on peut en choisir un comme on veut : <b>on prend 1 L</b>.</p>
+      <div class="rc-chaine">
+        <div class="rc-maillon"><b>1 L</b><small>de solution</small></div><div class="rc-par">× ρ →</div>
+        <div class="rc-maillon"><b>950 g</b><small>de solution</small></div><div class="rc-par">× t →</div>
+        <div class="rc-maillon"><b>266 g</b><small>de NH<sub>3</sub></small></div><div class="rc-par">÷ M →</div>
+        <div class="rc-maillon"><b>15,6 mol</b><small>de NH<sub>3</sub></small></div><div class="rc-par">dans 1 L →</div>
+        <div class="rc-maillon"><b>c = 15,6 mol/L</b><small>c<sub>m</sub> = 266 g/L</small></div>
+      </div>
+      ${demo([`${mS} = ${rS} × V`, '= 950 × 1', '= 950 g', `${i('m', 'NH₃')} = t × ${mS}`, '= 0,28 × 950', `= 266 g, donc ${cm('NH₃')} = 266 g/L`, `${i('n', 'NH₃')} = ${fr(i('m', 'NH₃'), i('M', 'NH₃'))}`, `= ${fr('266', '17')}`, '≈ 15,6 mol dans 1 L, donc c ≈ 15,6 mol/L'])}
+    </div>`);
+  c.aToi(carte, [
+    { titre: 'Avec la méthode « 1 L de solution »', enonce: `<p>Acide sulfurique commercial : 96 %, d = 1,84 ; M<sub>H₂SO₄</sub> = 98,1 g/mol. On prend 1 L de solution.</p>
+        <div class="rc-chaine"><div class="rc-maillon"><b>1 L</b><small>de solution</small></div><div class="rc-par">× ρ →</div><div class="rc-maillon"><b>?</b><small>g de solution</small></div><div class="rc-par">× t →</div>
+        <div class="rc-maillon"><b>?</b><small>g de H<sub>2</sub>SO<sub>4</sub></small></div><div class="rc-par">÷ M →</div><div class="rc-maillon"><b>?</b><small>mol dans 1 L</small></div></div>`, parties: [
+      { type: 'champs', q: 'Complète la chaîne.', champs: [
+        { label: `${mS} =`, valeur: 1840, unite: 'g', rel: .005 },
+        { label: `${i('m', 'H₂SO₄')} =`, valeur: 0.96 * 1840, unite: `g ${CALC}`, rel: .01 },
+        { label: `${i('c', 'H₂SO₄')} =`, valeur: 0.96 * 1840 / 98.1, unite: `mol/L ${CALC}`, rel: .015 }],
+        diag: vs => (Math.abs(vs[0] - 1.84) < .01 ? 'Pour 1 L = 1 000 mL de solution : m = 1,84 g/mL × 1 000 mL = 1 840 g.' : Math.abs(vs[1] - 96 * 1840) < 100 ? '96 % s\'écrit 0,96.' : null),
+        solution: demo([`${mS} = ${rS} × V = 1 840 × 1 = 1 840 g`, `${i('m', 'H₂SO₄')} = 0,96 × 1 840 ≈ 1 766 g`, `${i('n', 'H₂SO₄')} = ${fr('1 766', '98,1')} ≈ 18,0 mol dans 1 L`, `donc ${i('c', 'H₂SO₄')} ≈ <span class="c">18,0 mol/L</span>`]) }] },
+  ]);
+  return carte;
+}
+
+/* ---------- À retenir ---------- */
+function aRetenir(c) {
+  const carte = c.carte('À retenir');
+  c.ajouter(carte, `<div class="cle"><p><b class="cle-titre">Définition.</b> t = ${mE} / ${mS}, sans unité (× 100 pour un pourcentage : 28 % ⟺ t = 0,28).</p></div>
+    <div class="cle"><p><b class="cle-titre">La méthode, à refaire à chaque fois.</b> Pour un volume V quelconque de solution : ${mE} = ${cm()} × V (ou c × V × M) et ${mS} = ${rS} × V ; on remplace dans t et V se simplifie.</p></div>
+    <div class="cle"><p><b class="cle-titre">Unités.</b> ${cm()} et ${rS} en g/L ; d = 0,95 donne ${rS} = 950 g/L.</p></div>
+    <div class="er-actions">
+      <a class="btn-primary" style="text-decoration:none" href="module_3_questions.html">Questions sur le titre massique →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="module_4_cours.html">Module 4 : dilution</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html">Fiche récapitulative</a>
+    </div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+RC.menu('module_3_cours');
+</script>
+</body>
+</html>

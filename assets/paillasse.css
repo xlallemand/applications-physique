@@ -1,0 +1,29 @@
+/* ============================================================
+   Styles de l'outil partagé PAILLASSE (assets/paillasse.js) :
+   verrerie dessinée en SVG, sobre (contours --ink-2, verre --sheet,
+   liquide --cle-bg), objets à glisser ou à toucher.
+   ============================================================ */
+.pa-scene { display: block; width: 100%; height: 100%; touch-action: none; -webkit-user-select: none; user-select: none; }
+.pa-verre { fill: var(--sheet); stroke: none; }
+.pa-trait { fill: none; stroke: var(--ink-2); stroke-width: 1.6; stroke-linejoin: round; }
+.pa-liquide { fill: var(--cle-bg); }
+.pa-surface { stroke: var(--cle-line); stroke-width: 1.4; }
+.pa-jauge { stroke: var(--ink); stroke-width: 1.6; }
+.pa-grad { stroke: var(--ink-3); stroke-width: 1; }
+.pa-pied { fill: var(--paper-2); stroke: var(--ink-2); stroke-width: 1.2; }
+.pa-bouchon { fill: var(--paper-3); stroke: var(--ink-2); stroke-width: 1.2; }
+.pa-poire { fill: var(--paper-3); stroke: var(--ink-2); stroke-width: 1.2; }
+.pa-tube { fill: none; stroke: var(--ink-2); stroke-width: 2.4; stroke-linecap: round; }
+.pa-etiquette { fill: var(--sheet); stroke: var(--ink-3); stroke-width: 1; }
+.pa-txt { font: 700 11px var(--font-sans); fill: var(--ink-2); }
+.pa-sol { stroke: var(--paper-3); stroke-width: 3; stroke-linecap: round; }
+.pa-cible { fill: transparent; stroke: none; }
+.pa-objet { cursor: grab; outline: none; }
+.pa-objet.glisse { cursor: grabbing; opacity: .85; }
+.pa-objet.choisi .pa-cible, .pa-objet:focus-visible .pa-cible { fill: var(--cle-bg); stroke: var(--accent); stroke-width: 2; stroke-dasharray: 5 4; }
+.pa-objet.survol .pa-cible { fill: var(--cle-bg); stroke: var(--accent); stroke-width: 2.5; }
+.pa-in { transform-box: fill-box; transform-origin: 50% 100%; }
+.pa-in.pa-agite { animation: pa-agite .7s ease-in-out; }
+@keyframes pa-agite { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-9deg); } 45% { transform: rotate(8deg); } 70% { transform: rotate(-5deg); } }
+@media (prefers-reduced-motion: reduce) { .pa-in.pa-agite { animation: none; } }
+.pa-icone { display: block; margin: 0 auto; overflow: visible; }

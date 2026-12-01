@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : questions, utiliser les formules — Rappels de chimie</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="rc.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="rc.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div id="app"></div>
+</div>
+
+<script>
+/* ============================================================
+   10 questions tirées au hasard : formule avec ses indices ; isoler la
+   grandeur cherchée (entourée) ; retrouver une formule avec les unités ;
+   n, m, M ; volume d'un gaz ; c ↔ cm (seule la valeur compte) ; c à partir
+   de m et V (V en mL) ; ρ et densité ; masse à peser.
+   Diagnostics : V en mL, fraction renversée, ρ confondue avec cm, d utilisée
+   comme ρ en g/L, cm = c / M, masse molaire mal calculée.
+   ============================================================ */
+const { f, fr, demo, CALC, NB, fmt, cs, hasard, melanger, entre } = RC;
+const o = (id, label) => ({ id, label });
+const i = (g, x) => `${g}<sub>${x}</sub>`;
+const cm = x => `c<sub>m${x ? ' ' + x : ''}</sub>`;
+const r = (v, n) => +v.toPrecision(n);                 // arrondi à n chiffres significatifs
+const E = x => `<span class="rc-entoure">${x}</span>`;   // grandeur cherchée, entourée
+const pres = (a, b, t) => Math.abs(a - b) <= (t || .02) * Math.abs(b);
+
+// espèces : formule, nom, masse molaire calculée par RC.M
+const ESP = [['NaCl', 'chlorure de sodium'], ['KCl', 'chlorure de potassium'], ['NaOH', 'hydroxyde de sodium'], ['CuSO4', 'sulfate de cuivre'],
+  ['KMnO4', 'permanganate de potassium'], ['C6H12O6', 'glucose'], ['C12H22O11', 'saccharose'], ['C2H6O', 'éthanol'], ['CaCl2', 'chlorure de calcium'], ['Na2SO4', 'sulfate de sodium']]
+  .map(([F, nom]) => ({ F, nom, M: r(RC.M(F), 4), h: f(F) }));
+const espece = () => hasard(ESP);
+// masse molaire calculée sans les indices (erreur classique : coefficient de l'atome oublié)
+const Msans = F => Object.keys(RC.atomes(F)).reduce((s, e) => s + RC.MA[e], 0);
+const Mtxt = e => `M<sub>${e.h}</sub> = ${RC.Mdetail(e.F)} = ${fmt(e.M)} g/mol`;
+// diagnostic : la première variante proche de v donne son message
+const diag = (v, variantes) => { const x = variantes.find(x => x && isFinite(x[0]) && pres(v, x[0])); return x ? x[1] : null; };
+
+
+/* ---------- 1. Formule avec ses indices ---------- */
+function indices() {
+  const e = espece(), g = hasard(['c', 'cm', 'n']);
+  const ok = { c: `${i('c', e.h)} = ${fr(i('n', e.h), i('V', 'solution'))}`, cm: `${cm(e.h)} = ${fr(i('m', e.h), i('V', 'solution'))}`, n: `${i('n', e.h)} = ${fr(i('m', e.h), i('M', e.h))}` }[g];
+  const sans = { c: `c = ${fr('n', 'V')}`, cm: `${cm()} = ${fr('m', 'V')}`, n: `n = ${fr('m', 'M')}` }[g];
+  const faux1 = { c: `${i('c', e.h)} = ${fr(i('n', e.h), i('V', e.h))}`, cm: `${cm(e.h)} = ${fr(i('m', e.h), i('V', e.h))}`, n: `${i('n', e.h)} = ${fr(i('M', e.h), i('m', e.h))}` }[g];
+  const faux2 = { c: `${i('c', e.h)} = ${i('n', e.h)} × ${i('V', 'solution')}`, cm: `ρ<sub>${e.h}</sub> = ${fr(i('m', e.h), i('V', 'solution'))}`, n: `${i('n', e.h)} = ${i('m', e.h)} × ${i('M', e.h)}` }[g];
+  const nomG = { c: 'la concentration molaire', cm: 'la concentration massique', n: 'la quantité de matière' }[g];
+  return { theme: 'Formule avec ses indices', enonce: `<p>On dissout ${RC.du(e.nom)} ${e.h} dans de l'eau.</p>`,
+    parties: [{ type: 'choix', q: `Quelle écriture de ${nomG} ${RC.du(e.nom)} est juste sur une copie ?`, colonne: true,
+      options: [o('ok', ok), o('sans', sans), o('f1', faux1), o('f2', faux2)], bonne: 'ok',
+      indices: { sans: 'La relation est juste, mais <b>sans indice</b> : sur une copie, on précise l\'espèce et le volume.',
+        f1: g === 'n' ? 'La fraction est renversée : n = m / M (g divisés par g/mol).' : 'Le volume est celui de la <b>solution</b>, pas celui de l\'espèce dissoute.',
+        f2: g === 'cm' ? 'ρ est une masse volumique (masse d\'une espèce / volume de cette espèce) : ici c\'est la concentration massique.' : 'Vérifie avec les unités : ce produit ne donne pas la bonne unité.' },
+      solution: `<p>${ok}</p>` }] };
+}
+
+/* ---------- 2. Isoler la grandeur cherchée (entourée) ---------- */
+// formule de base A = B / C : on isole B (B = A × C) ou C (C = B / A)
+function isoler() {
+  const F = hasard([
+    { A: i('c', 'NaCl'), B: i('n', 'NaCl'), C: i('V', 'solution'), nB: 'la quantité de matière', nC: 'le volume de la solution' },
+    { A: i('ρ', 'éthanol'), B: i('m', 'éthanol'), C: i('V', 'éthanol'), nB: 'la masse', nC: 'le volume' },
+    { A: i('n', 'O₂'), B: i('V', 'O₂'), C: 'V<sub>m</sub>', nB: 'le volume du gaz', nC: 'le volume molaire' },
+    { A: cm('glucose'), B: i('m', 'glucose'), C: i('V', 'solution'), nB: 'la masse', nC: 'le volume de la solution' },
+    { A: i('n', 'Fe'), B: i('m', 'Fe'), C: i('M', 'Fe'), nB: 'la masse', nC: 'la masse molaire' }]);
+  const surB = hasard([true, false]), X = surB ? F.B : F.C;
+  const depart = surB ? `${F.A} = ${fr(E(F.B), F.C)}` : `${F.A} = ${fr(F.B, E(F.C))}`;
+  const options = surB ? [o('ok', `${E(F.B)} = ${F.A} × ${F.C}`), o('div', `${E(F.B)} = ${fr(F.A, F.C)}`), o('inv', `${E(F.B)} = ${fr(F.C, F.A)}`)]
+    : [o('ok', `${E(F.C)} = ${fr(F.B, F.A)}`), o('div', `${E(F.C)} = ${F.A} × ${F.B}`), o('inv', `${E(F.C)} = ${fr(F.A, F.B)}`)];
+  return { theme: 'Isoler la grandeur cherchée', enonce: `<p>On cherche ${surB ? F.nB : F.nC} ${X}. On part de la formule de base et on entoure la grandeur cherchée :</p><p class="rc-formule">${depart}</p>`,
+    parties: [{ type: 'choix', q: 'Isole la grandeur entourée.', options, bonne: 'ok',
+      indices: { div: 'Vérifie avec les unités : cette expression ne donne pas la bonne unité. Multiplie les deux membres par le dénominateur.', inv: 'Vérifie avec les unités : cette expression ne donne pas la bonne unité.' },
+      solution: demo(surB ? [depart, `⟺ ${E(F.B)} = ${F.A} × ${F.C}`, '> on a multiplié les deux membres par ' + F.C]
+        : [depart, `⟺ ${E(F.C)} × ${F.A} = ${F.B}`, `⟺ ${E(F.C)} = ${fr(F.B, F.A)}`]) }] };
+}
+
+/* ---------- 3. Retrouver la formule avec les unités ---------- */
+function unites() {
+  const U_ = hasard([
+    { g: 'M', nom: 'La masse molaire M', u: 'g/mol', a: 'm', b: 'n', ua: 'g', ub: 'mol' },
+    { g: 'c', nom: 'La concentration molaire c', u: 'mol/L', a: 'n', b: `V<sub>solution</sub>`, ua: 'mol', ub: 'L' },
+    { g: cm(), nom: `La concentration massique ${cm()}`, u: 'g/L', a: 'm', b: `V<sub>solution</sub>`, ua: 'g', ub: 'L' },
+    { g: 'V<sub>m</sub>', nom: 'Le volume molaire V<sub>m</sub>', u: 'L/mol', a: 'V', b: 'n', ua: 'L', ub: 'mol' },
+    { g: 'ρ', nom: 'La masse volumique ρ', u: 'g/mL', a: 'm', b: 'V', ua: 'g', ub: 'mL' }]);
+  return { theme: 'Retrouver une formule avec les unités', enonce: `<p>${U_.nom} s'exprime en ${U_.u}.</p>`,
+    parties: [{ type: 'choix', q: 'Retrouve la formule avec les unités.', options: [o('ok', `${U_.g} = ${fr(U_.a, U_.b)}`), o('inv', `${U_.g} = ${fr(U_.b, U_.a)}`), o('fois', `${U_.g} = ${U_.a} × ${U_.b}`)], bonne: 'ok',
+      indices: { inv: `${U_.u} : des ${U_.ua} divisés par des ${U_.ub}, donc ${U_.a} au numérateur.`, fois: `${U_.u} : des ${U_.ua} <b>divisés</b> par des ${U_.ub}.` },
+      solution: `<p>${U_.u} : des ${U_.ua} divisés par des ${U_.ub}, donc ${U_.g} = ${fr(U_.a, U_.b)}.</p>` }] };
+}
+
+/* ---------- 4. n, m, M ---------- */
+function nmM() {
+  const e = espece(), n = hasard([0.020, 0.050, 0.10, 0.15, 0.25, 0.40]), m = n * e.M, cas = hasard(['n', 'm', 'M']);
+  if (cas === 'n') return { theme: 'Quantité de matière', enonce: `<p>On pèse m = ${cs(m, 3)} g ${RC.de(e.nom)} ${e.h}. ${Mtxt(e)}.</p>`,
+    parties: [{ type: 'nombre', q: `Quelle est la quantité de matière ${RC.de(e.nom)} ?`, label: `${i('n', e.h)} =`, valeur: n, unite: `mol ${CALC}`, rel: .015,
+      diag: v => diag(v, [[m * e.M, 'Tu as multiplié : n = m / M (g divisés par g/mol : des mol).'], [e.M / m, 'Tu as calculé M / m : c\'est m qu\'on divise par M.'], [m / Msans(e.F), 'La masse molaire est fausse : chaque atome compte autant de fois que son indice.']]),
+      solution: demo([`${E(i('n', e.h))} = ${fr(i('m', e.h), i('M', e.h))}`, `= ${fr(cs(m, 3), fmt(e.M))}`, `≈ <span class="c">${cs(n, 2)} mol</span>`]) }] };
+  if (cas === 'm') return { theme: 'Masse', enonce: `<p>On veut ${cs(n, 2)} mol ${RC.de(e.nom)} ${e.h}. ${Mtxt(e)}.</p>`,
+    parties: [{ type: 'nombre', q: 'Quelle masse faut-il peser ?', label: `${i('m', e.h)} =`, valeur: m, unite: `g ${CALC}`, rel: .015,
+      diag: v => diag(v, [[n / e.M, 'Tu as divisé : n = m / M ⟺ m = n × M.'], [e.M / n, 'm = n × M : on multiplie.'], [n * Msans(e.F), 'La masse molaire est fausse : chaque atome compte autant de fois que son indice.']]),
+      solution: demo([`${i('n', e.h)} = ${fr(E(i('m', e.h)), i('M', e.h))}`, `⟺ ${E(i('m', e.h))} = ${i('n', e.h)} × ${i('M', e.h)}`, `= ${cs(n, 2)} × ${fmt(e.M)}`, `≈ <span class="c">${cs(m, 3)} g</span>`]) }] };
+  return { theme: 'Masse molaire', enonce: `<p>${cs(n, 2)} mol d'une espèce ont une masse de ${cs(m, 3)} g.</p>`,
+    parties: [{ type: 'nombre', q: 'Quelle est sa masse molaire ?', label: 'M =', valeur: e.M, unite: `g/mol ${CALC}`, rel: .015,
+      diag: v => diag(v, [[n / m, 'Avec les unités : M est en g/mol, donc M = m / n.'], [m * n, 'Avec les unités : M est en g/mol, donc M = m / n (on divise).']]),
+      solution: demo(['> avec les unités (g/mol) :', E('M') + ' = ' + fr('m', 'n'), `= ${fr(cs(m, 3), cs(n, 2))}`, `≈ <span class="c">${fmt(e.M)} g/mol</span>`, `> c'est celle ${RC.du(e.nom)} ${e.h}.`]) }] };
+}
+
+/* ---------- 5. Volume d'un gaz ---------- */
+function gaz() {
+  const G = hasard([['O2', 'dioxygène'], ['CO2', 'dioxyde de carbone'], ['H2', 'dihydrogène'], ['N2', 'diazote'], ['CH4', 'méthane']]);
+  const Vm = hasard([24, 22.4]), n = hasard([0.050, 0.10, 0.20, 0.25, 0.50, 1.5]), V = n * Vm, cas = hasard(['V', 'n']);
+  const vm = `V<sub>m</sub> = ${fmt(Vm)} L/mol`;
+  if (cas === 'V') return { theme: 'Volume d\'un gaz', enonce: `<p>Une réaction produit ${cs(n, 2)} mol de ${G[1]} ${f(G[0])}. ${vm}.</p>`,
+    parties: [{ type: 'nombre', q: 'Quel volume de gaz est produit ?', label: `${i('V', f(G[0]))} =`, valeur: V, unite: `L ${CALC}`, rel: .015,
+      diag: v => diag(v, [[n / Vm, `V<sub>m</sub> = V / n ⟺ V = n × V<sub>m</sub> : on multiplie.`], [Vm / n, 'V = n × V<sub>m</sub> (mol × L/mol = L).']]),
+      solution: demo([`${i('n', f(G[0]))} = ${fr(E(i('V', f(G[0]))), 'V<sub>m</sub>')}`, `⟺ ${E(i('V', f(G[0])))} = ${i('n', f(G[0]))} × V<sub>m</sub>`, `= ${cs(n, 2)} × ${fmt(Vm)}`, `= <span class="c">${cs(V, 2)} L</span>`]) }] };
+  const VmL = V * 1000;
+  return { theme: 'Volume d\'un gaz', enonce: `<p>On recueille ${fmt(r(VmL, 3))} mL de ${G[1]} ${f(G[0])}. ${vm}.</p>`,
+    parties: [{ type: 'nombre', q: 'Quelle quantité de matière de gaz a été recueillie ?', label: `${i('n', f(G[0]))} =`, valeur: n, unite: `mol ${CALC}`, rel: .015,
+      diag: v => diag(v, [[VmL / Vm, 'V<sub>m</sub> est en L/mol : convertis le volume en L.'], [V * Vm, 'n = V / V<sub>m</sub> : on divise.']]),
+      solution: demo([`${i('n', f(G[0]))} = ${fr(i('V', f(G[0])), 'V<sub>m</sub>')}`, `> ${fmt(r(VmL, 3))} mL = ${cs(V, 3)} L`, `= ${fr(cs(V, 3), fmt(Vm))}`, `≈ <span class="c">${cs(n, 2)} mol</span>`]) }] };
+}
+
+/* ---------- 6. c ↔ cm ---------- */
+function cCm() {
+  const e = espece(), c = hasard([0.010, 0.020, 0.050, 0.10, 0.20, 0.50]), m_ = c * e.M, sens = hasard(['vers', 'depuis']);
+  if (sens === 'vers') return { theme: 'Concentration molaire → massique', enonce: `<p>Une solution ${RC.de(e.nom)} a une concentration ${i('c', e.h)} = ${cs(c, 2)} mol/L. ${Mtxt(e)}.</p>`,
+    parties: [{ type: 'nombre', q: 'Quelle est sa concentration massique ?', label: `${cm(e.h)} =`, valeur: m_, unite: `g/L ${CALC}`, rel: .015,
+      diag: v => diag(v, [[c / e.M, `c<sub>m</sub> = c × M (mol/L × g/mol = g/L) : on multiplie.`], [c * Msans(e.F), 'La masse molaire est fausse : chaque atome compte autant de fois que son indice.']]),
+      solution: `<p>Avec les unités (mol/L × g/mol = g/L), ou « c m » à gauche, « c M » à droite :</p>${demo([`${cm(e.h)} = ${i('c', e.h)} × ${i('M', e.h)}`, `= ${cs(c, 2)} × ${fmt(e.M)}`, `≈ <span class="c">${cs(m_, 3)} g/L</span>`])}` }] };
+  return { theme: 'Concentration massique → molaire', enonce: `<p>Une solution ${RC.de(e.nom)} a une concentration massique ${cm(e.h)} = ${cs(m_, 3)} g/L. ${Mtxt(e)}.</p>`,
+    parties: [{ type: 'nombre', q: 'Quelle est sa concentration molaire ?', label: `${i('c', e.h)} =`, valeur: c, unite: `mol/L ${CALC}`, rel: .015,
+      diag: v => diag(v, [[m_ * e.M, `c = c<sub>m</sub> / M : avec les unités, g/L ÷ g/mol = mol/L.`], [m_ / Msans(e.F), 'La masse molaire est fausse : chaque atome compte autant de fois que son indice.']]),
+      solution: demo([`${cm(e.h)} = ${E(i('c', e.h))} × ${i('M', e.h)}`, `⟺ ${E(i('c', e.h))} = ${fr(cm(e.h), i('M', e.h))}`, `= ${fr(cs(m_, 3), fmt(e.M))}`, `≈ <span class="c">${cs(c, 2)} mol/L</span>`]) }] };
+}
+
+/* ---------- 7. Concentration à partir de m et V (V en mL) ---------- */
+function concentration() {
+  const e = espece(), VmL = hasard([50, 100, 200, 250, 500]), c = hasard([0.010, 0.020, 0.040, 0.050, 0.10, 0.20]);
+  const V = VmL / 1000, n = c * V, m = n * e.M;
+  return { theme: 'Préparer une solution', enonce: `<p>On dissout m = ${cs(m, 3)} g ${RC.de(e.nom)} ${e.h} dans une fiole jaugée de ${VmL},0 mL. ${Mtxt(e)}.</p>`,
+    parties: [
+      { type: 'nombre', q: `Calcule la quantité de matière ${RC.de(e.nom)} dissous.`, label: `${i('n', e.h)} =`, valeur: n, unite: `mol ${CALC}`, rel: .015,
+        diag: v => diag(v, [[m * e.M, 'n = m / M : on divise.'], [m / Msans(e.F), 'La masse molaire est fausse : chaque atome compte autant de fois que son indice.']]),
+        solution: demo([`${i('n', e.h)} = ${fr(i('m', e.h), i('M', e.h))} = ${fr(cs(m, 3), fmt(e.M))} ≈ <span class="c">${RC.sci(n, 2)} mol</span>`]) },
+      { type: 'nombre', q: 'Calcule la concentration molaire de la solution.', label: `${i('c', e.h)} =`, valeur: c, unite: `mol/L ${CALC}`, rel: .015,
+        diag: v => diag(v, [[n / VmL, `Le volume doit être en L : ${VmL} mL = ${fmt(V)} L.`], [n * V, 'c = n / V : on divise par le volume.'], [m / V, 'Tu as divisé la masse : c\'est la concentration massique (en g/L). Pour c, on divise n.']]),
+        solution: demo([`${i('c', e.h)} = ${fr(i('n', e.h), i('V', 'solution'))}`, `> ${VmL} mL = ${fmt(V)} L`, `= ${fr(RC.sci(n, 2), fmt(V))}`, `= <span class="c">${cs(c, 2)} mol/L</span>`]) }] };
+}
+
+/* ---------- 8. Masse volumique et densité ---------- */
+function densite() {
+  const L = hasard([['cyclohexane', 0.78], ['éthanol', 0.79], ['acétone', 0.79], ['huile', 0.92], ['eau salée', 1.03], ['glycérol', 1.26], ['dichlorométhane', 1.33]]);
+  const d = L[1], VmL = hasard([20, 25, 50, 100]), m = d * VmL, cas = hasard(['rho', 'm']);
+  if (cas === 'rho') return { theme: 'Densité et masse volumique', enonce: `<p>La densité du ${L[0]} est d = ${fmt(d)}. ρ<sub>eau</sub> = 1 g/mL = 1 000 g/L.</p>`,
+    parties: [{ type: 'nombre', q: `Quelle est la masse volumique du ${L[0]}, en g/L ?`, label: `ρ<sub>${L[0]}</sub> =`, valeur: d * 1000, unite: 'g/L', rel: .005,
+      diag: v => diag(v, [[d, `${fmt(d)} est la masse volumique en g/mL (ou g/cm³) : en g/L, 1 mL = 10<sup>−3</sup> L, donc ρ = ${fmt(d * 1000)} g/L.`], [1000 / d, 'd = ρ / ρ<sub>eau</sub> ⟺ ρ = d × ρ<sub>eau</sub>.']]),
+      solution: demo([`d<sub>${L[0]}</sub> = ${fr(E(`ρ<sub>${L[0]}</sub>`), 'ρ<sub>eau</sub>')}`, `⟺ ${E(`ρ<sub>${L[0]}</sub>`)} = d × ρ<sub>eau</sub>`, `= ${fmt(d)} × 1 000`, `= <span class="c">${fmt(d * 1000)} g/L</span> (= ${fmt(d)} g/mL)`]) }] };
+  return { theme: 'Masse volumique', enonce: `<p>La densité du ${L[0]} est d = ${fmt(d)}. On en prélève ${VmL} mL.</p>`,
+    parties: [{ type: 'nombre', q: 'Quelle masse a-t-on prélevée ?', label: `m<sub>${L[0]}</sub> =`, valeur: m, unite: `g ${CALC}`, rel: .015,
+      diag: v => diag(v, [[VmL / d, 'ρ = m / V ⟺ m = ρ × V.'], [d * VmL / 1000, `ρ = ${fmt(d)} g/mL et V = ${VmL} mL : pas de conversion, m = ${fmt(d)} × ${VmL}.`], [d * VmL * 1000, `ρ = ${fmt(d)} g/mL et V en mL.`]]),
+      solution: demo([`> d = ${fmt(d)}, donc ρ<sub>${L[0]}</sub> = ${fmt(d)} g/mL`, `ρ<sub>${L[0]}</sub> = ${fr(E(`m<sub>${L[0]}</sub>`), `V<sub>${L[0]}</sub>`)}`, `⟺ ${E(`m<sub>${L[0]}</sub>`)} = ρ<sub>${L[0]}</sub> × V<sub>${L[0]}</sub>`, `= ${fmt(d)} × ${VmL}`, `= <span class="c">${cs(m, 3)} g</span>`]) }] };
+}
+
+/* ---------- 9. Masse à peser pour préparer une solution ---------- */
+function peser() {
+  const e = espece(), VmL = hasard([100, 250, 500]), c = hasard([0.020, 0.050, 0.10, 0.20]), m = c * VmL / 1000 * e.M;
+  return { theme: 'Masse à peser', enonce: `<p>On veut préparer ${VmL},0 mL d'une solution ${RC.de(e.nom)} ${e.h} à c = ${cs(c, 2)} mol/L. ${Mtxt(e)}.</p>`,
+    parties: [{ type: 'nombre', q: 'Quelle masse de solide faut-il peser ?', label: `${i('m', e.h)} =`, valeur: m, unite: `g ${CALC}`, rel: .015,
+      diag: v => diag(v, [[c * VmL * e.M, `Le volume doit être en L : ${VmL} mL = ${fmt(VmL / 1000)} L.`], [c * VmL / 1000 / e.M, 'n = c × V, puis m = n × M (on multiplie par M).'], [c * VmL / 1000, 'c × V donne la quantité de matière n (en mol) : il reste à calculer m = n × M.']]),
+      solution: demo([`${i('n', e.h)} = ${i('c', e.h)} × ${i('V', 'solution')} = ${cs(c, 2)} × ${fmt(VmL / 1000)} = ${RC.sci(c * VmL / 1000, 2)} mol`,
+        `${i('m', e.h)} = ${i('n', e.h)} × ${i('M', e.h)}`, `= ${RC.sci(c * VmL / 1000, 2)} × ${fmt(e.M)}`, `≈ <span class="c">${cs(m, 3)} g</span>`]) }] };
+}
+
+RC.serie({
+  app: document.getElementById('app'), badge: 'MODULE 2 · QUESTIONS', titre: 'Utiliser les formules',
+  intro: '<p class="er-contexte">Dix questions : indices, formule retrouvée avec les unités, grandeur isolée, puis des calculs de quantité de matière, masse, volume d\'un gaz, concentrations et masse volumique. Garde ta calculatrice.</p>',
+  questions: () => [indices(), isoler(), unites(), nmM(), gaz(), cCm(), concentration(), densite(), peser(), hasard([nmM, cCm, concentration, gaz])()],
+  revoir: { href: 'module_2_cours.html', label: 'Revoir le cours' },
+  suite: { href: 'module_3_cours.html', label: 'Module 3 : titre massique →' },
+});
+RC.menu('module_2_questions');
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : fiche récapitulative — Rappels de chimie</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="rc.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="rc.js"></script>
+<script src="carte.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 1 : que du contenu à retenir. */
+const { fr, demo } = RC;
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 1 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Carte des grandeurs</h2></div>
+  <section class="er-card"><h3 class="cours-titre">La carte</h3>
+    <div class="rc-fiche-carte">${RC.carteSVG({ statique: true })}</div>
+    <p>Au centre, la quantité de matière n (mol). Quatre zones :</p>${RC.carteZones()}</section>
+  <section class="er-card"><h3 class="cours-titre">Toutes les formules</h3>${RC.carteRecap()}</section>
+  <section class="er-card"><h3 class="cours-titre">À connaître</h3>
+    <div class="cle"><p>Sur une copie, <b>mettre des indices</b> : ρ<sub>espèce</sub> = m<sub>espèce</sub> / V<sub>espèce</sub> ; c<sub>espèce</sub> = n<sub>espèce</sub> / V<sub>solution</sub> ; [Cu<sup>2+</sup>] pour un ion.</p></div>
+    <div class="cle"><p>ρ<sub>eau</sub> = 1 g/mL = 1 g/cm³ = 1 kg/L = 1 000 kg/m³ (g/mL = g/cm³ ; 1 m³ = 1 000 L). V<sub>m</sub> = 24 L/mol à 20 °C (22,4 L/mol à 0 °C).</p></div>
+    <div class=\"cle\"><p><b>Titre massique</b> : pas de formule à retenir entre t, c<sub>m</sub> et ρ<sub>solution</sub>. On refait la méthode à chaque fois : pour un volume V quelconque de solution, m<sub>espèce</sub> = c<sub>m</sub> × V et m<sub>solution</sub> = ρ<sub>solution</sub> × V, puis t = m<sub>espèce</sub> / m<sub>solution</sub> (V se simplifie).</p></div>
+    <p><b>Concentration massique et molaire</b> : moyen mnémotechnique.</p>${RC.mnemo()}</section>
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" href="module_1_carte.html">Revoir la carte</a><a class="btn-secondary" href="module_2_questions.html">Questions sur les formules</a></div>`;
+RC.menu('fiche_1');
+</script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+/* ============================================================
+   Styles de l'outil partagé DILUTION (assets/dilution.js) :
+   page sur un écran (cadre repris de transformations-acide-base et
+   energie-travail), schéma pipette → fiole, étagère du matériel,
+   étiquettes à placer, protocole à compléter, fiche des gestes.
+   La verrerie est dessinée par PAILLASSE (assets/paillasse.css).
+   ============================================================ */
+.er-page.dil-page { max-width: none; padding: 10px; }
+.dil-sim { display: flex; flex-direction: column; gap: 10px; height: calc(100vh - 36px); height: calc(100dvh - 36px); min-height: 560px; }
+.dil-sim p { margin: 0; }
+.dil-sim-tete { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0; padding: 8px 16px; }
+.dil-sim-titre { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 14px; min-width: 0; }
+.dil-sim-titre .er-badge { margin: 0; }
+.dil-sim-titre .er-titre { margin: 0; font-size: 1.15rem; }
+.dil-sim-corps { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 10px; }
+.dil-sim-scene { margin: 0; padding: 10px 12px; min-height: 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.dil-sim-fig { position: relative; flex: 1 1 0; min-height: 150px; min-width: 0; overflow: auto; }
+.dil-sim-msg:empty { display: none; }
+.dil-sim-msg-in { padding: 6px 12px; border-radius: 14px; font-size: .88rem; line-height: 1.4; }
+.dil-sim-panneau { margin: 0; padding: 10px 12px; min-height: 0; display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+.dil-sim-onglets { display: flex; gap: 3px; padding: 3px; background: var(--paper-2); border-radius: 999px; flex-shrink: 0; }
+.dil-sim-onglets button[role="tab"] { flex: 1 1 0; min-width: 0; min-height: 40px; border: none; border-radius: 999px; background: transparent; font: inherit; font-size: .8rem; font-weight: 800; color: var(--ink-2); cursor: pointer; padding: 2px 3px; }
+.dil-sim-onglets button[aria-selected="true"] { background: var(--sheet); color: var(--accent-ink); box-shadow: inset 0 0 0 2px var(--accent); }
+.dil-sim-onglets .pe-bouton { flex: 0 0 auto; min-height: 38px; padding: 0 10px; }
+.dil-coche { color: var(--success-text); font-size: .9em; }
+.dil-coche:empty { display: none; }
+.dil-sim-blocs { flex: 1 1 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; font-size: .92rem; line-height: 1.45; }
+.dil-sim button, .dil-sim a, .dil-sim select { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.dil-sim-onglets button:focus-visible, .dil-sits button:focus-visible, .dil-mat:focus-visible, .dil-chip:focus-visible, .dil-case:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* situations : pastilles au-dessus de la figure */
+.dil-sits { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 4px; flex-shrink: 0; }
+.dil-sits button { min-width: 0; min-height: 40px; border: none; border-radius: 999px; background: var(--paper); color: var(--ink-2); font: 800 .8rem var(--font-sans); cursor: pointer; padding: 3px 10px; line-height: 1.15; }
+.dil-sits button[aria-selected="true"] { background: var(--cle-bg); color: var(--accent-ink); box-shadow: inset 0 0 0 2px var(--accent); }
+.dil-sits button.fait { color: var(--success-text); }
+
+/* panneau */
+.dil-enonce { background: var(--cle-bg); border-radius: 14px; padding: 8px 12px; }
+.dil-enonce p + p { margin-top: 4px; }
+.dil-q { font-weight: 700; }
+.dil-petit { font-size: .84rem; color: var(--ink-2); }
+.dil-gris { color: var(--ink-3); }
+.dil-choix { font-weight: 700; }
+.dil-ok { padding: 8px 12px; font-size: .9rem; }
+.dil-ok p + p { margin-top: 4px; }
+.dil-msg { color: var(--ink-2); font-weight: 600; }
+.dil-suite { color: var(--ink-2); }
+.dil-sim .er-actions { margin-top: 0; gap: 6px; }
+
+/* étagère du matériel */
+.dil-etagere { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px; align-content: start; }
+.dil-mat { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; min-height: 112px; padding: 6px 4px; border: none; border-radius: 14px; background: var(--paper); cursor: pointer; font: 600 .74rem var(--font-sans); color: var(--ink-2); line-height: 1.15; text-align: center; }
+.dil-mat b { color: var(--ink); font-size: .82rem; }
+.dil-mat.choisi { background: var(--cle-bg); box-shadow: inset 0 0 0 2px var(--accent); color: var(--accent-ink); }
+
+/* schéma pipette → fiole */
+.dil-fig-schema { display: flex; flex-direction: column; justify-content: center; min-height: 100%; gap: 8px; }
+.dil-schema { display: flex; align-items: flex-end; justify-content: center; gap: 8px; flex-wrap: nowrap; }
+.dil-sol { display: flex; align-items: flex-end; gap: 6px; min-width: 0; }
+.dil-dessin svg { display: block; height: 150px; width: auto; }
+.dil-etiq { display: flex; flex-direction: column; gap: 5px; min-width: 150px; padding-bottom: 6px; }
+.dil-etiq-t { font-weight: 800; color: var(--accent-ink); font-size: .9rem; line-height: 1.2; }
+.dil-etiq-t small { display: block; font-weight: 600; color: var(--ink-2); font-size: .76rem; }
+.dil-case { min-height: 40px; min-width: 150px; display: flex; align-items: center; padding: 4px 10px; border-radius: 12px; border: 2px dashed var(--paper-3); background: var(--sheet); font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dil-case.pose { border-style: solid; border-color: var(--cle-line); background: var(--cle-bg); color: var(--ink); }
+.dil-case.survol, .dil-case:not(.pose):hover { border-color: var(--accent); }
+.dil-vide { color: var(--ink-3); font-weight: 600; font-size: .85rem; }
+.dil-fl { display: flex; flex-direction: column; align-items: center; align-self: center; width: 96px; flex-shrink: 0; text-align: center; }
+.dil-fl svg { width: 70px; height: 40px; }
+.dil-fl small { font-size: .72rem; color: var(--ink-2); line-height: 1.2; }
+.dil-trait { stroke: var(--ink-2); stroke-width: 2.4; fill: none; }
+.dil-trait-pointe { fill: var(--ink-2); }
+.dil-formule { text-align: center; font-size: 1.12rem; font-weight: 700; line-height: 1.8; font-variant-numeric: tabular-nums; }
+.dil-formule p { white-space: nowrap; overflow-x: auto; }
+.dil-reserve { display: flex; flex-wrap: wrap; gap: 6px; }
+.dil-chip { min-height: 44px; padding: 6px 12px; border: none; border-radius: 999px; background: var(--sheet); box-shadow: inset 0 0 0 1.5px var(--paper-3); font: 700 .9rem var(--font-sans); color: var(--ink); cursor: grab; touch-action: none; white-space: nowrap; }
+.dil-chip.choisie { background: var(--cle-bg); box-shadow: inset 0 0 0 2px var(--accent); color: var(--accent-ink); }
+.dil-chip.dragging { opacity: .4; }
+
+/* calcul */
+.dil-calc { display: flex; flex-direction: column; gap: 6px; padding-top: 8px; border-top: 1.5px dashed var(--paper-3); }
+.dil-valeur { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-weight: 800; }
+.dil-lab { white-space: nowrap; }
+.dil-champ { width: 96px; font: 800 16px var(--font-sans); text-align: center; padding: 8px 6px; border: none; border-radius: 12px; box-shadow: inset 0 0 0 1.5px var(--paper-3); background: var(--sheet); color: var(--ink); -webkit-appearance: none; appearance: none; }
+.dil-champ.petit { width: 52px; padding: 6px 4px; }
+.dil-champ:focus { outline: none; box-shadow: inset 0 0 0 2px var(--accent); }
+.dil-champ:disabled { background: var(--paper); -webkit-text-fill-color: var(--ink); opacity: 1; }
+.dil-sci { display: inline-flex; align-items: flex-start; gap: 3px; padding-top: 16px; }
+.dil-sci > span:not(.dil-exp) { align-self: center; }
+.dil-exp { display: inline-flex; gap: 2px; margin-top: -16px; }
+.dil-pm { width: 30px; height: 34px; border: none; border-radius: 10px; background: var(--paper); font: 800 .95rem var(--font-sans); cursor: pointer; }
+
+/* protocole */
+.dil-protocole { line-height: 2.3; }
+.dil-select { font: 700 16px var(--font-sans); min-height: 40px; padding: 4px 6px; border: none; border-radius: 10px; box-shadow: inset 0 0 0 1.5px var(--paper-3); background: var(--sheet); color: var(--ink); max-width: 100%; }
+.dil-select:focus { outline: 2px solid var(--accent); }
+.dil-select:disabled { background: var(--cle-bg); color: var(--ink); opacity: 1; }
+
+/* gestes */
+.dil-paillasse { position: absolute; inset: 0; }
+.dil-cour { font-weight: 700; color: var(--accent-ink); }
+.dil-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.dil-actions .btn-secondary { min-height: 44px; font-size: .85rem; padding: 6px 12px; }
+.dil-fiche { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: .86rem; }
+.dil-fiche li { display: flex; gap: 8px; align-items: flex-start; color: var(--ink-2); line-height: 1.35; }
+.dil-fiche li.fait { color: var(--success-text); }
+.dil-fiche li.encours { color: var(--ink); font-weight: 700; }
+.dil-num { flex-shrink: 0; width: 24px; height: 24px; border-radius: 999px; display: grid; place-items: center; background: var(--paper); font-weight: 800; font-size: .8rem; }
+.dil-fiche li.fait .dil-num { background: var(--success-bg); }
+.dil-bilan { display: flex; flex-direction: column; gap: 8px; font-size: .88rem; }
+.dil-bilan .cle { margin: 0; padding: 8px 12px; }
+
+/* écran d'ordinateur peu haut : tout se resserre */
+@media (min-width: 900px) and (max-height: 760px) {
+  .dil-sim { gap: 8px; }
+  .dil-sim-tete { padding: 5px 14px; }
+  .dil-sim-scene, .dil-sim-panneau { padding: 8px 10px; gap: 6px; }
+  .dil-dessin svg { height: 130px; }
+}
+/* téléphone et tablette : figure en haut, panneau à onglets dessous */
+@media (max-width: 899px) {
+  .er-page.dil-page { padding: 8px; }
+  .dil-sim { height: calc(100vh - 54px - 32px); height: calc(100dvh - 54px - 32px); min-height: 600px; gap: 6px; }
+  .dil-sim-tete { display: none; }
+  .dil-sim-corps { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1.15fr); gap: 6px; }
+  .dil-sim-scene { padding: 6px 8px; gap: 5px; }
+  .dil-sim-panneau { padding: 6px 8px; gap: 6px; }
+  .dil-sim-onglets button[role="tab"] { min-height: 38px; font-size: .72rem; }
+  .dil-sits { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .dil-sits button { min-height: 34px; font-size: .68rem; padding: 2px 4px; }
+  .dil-sim-msg-in { padding: 4px 9px; font-size: .8rem; line-height: 1.32; }
+  .dil-sim-blocs { font-size: .85rem; }
+  .dil-etagere { grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 4px; }
+  .dil-mat { min-height: 84px; font-size: .64rem; padding: 4px 2px; }
+  .dil-mat .pa-icone { height: 44px; width: auto; }
+  .dil-mat b { font-size: .72rem; }
+  .dil-schema { gap: 2px; }
+  .dil-sol { flex-direction: column; align-items: center; gap: 2px; }
+  .dil-dessin svg { height: 64px; }
+  .dil-etiq { min-width: 0; padding-bottom: 0; }
+  .dil-etiq-t { font-size: .78rem; text-align: center; }
+  .dil-case { min-width: 118px; min-height: 36px; font-size: .82rem; padding: 2px 6px; }
+  .dil-fl { width: 46px; }
+  .dil-fl svg { width: 40px; }
+  .dil-fl small { display: none; }
+  .dil-formule { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 0 16px; font-size: .92rem; line-height: 1.4; }
+  .dil-case { min-height: 32px; }
+  .dil-fig-schema { gap: 4px; }
+  .dil-chip { min-height: 40px; font-size: .82rem; padding: 4px 10px; }
+  .dil-protocole { line-height: 2.1; }
+}
+@media (max-width: 899px) {
+  html.pe-actif .dil-sim { height: calc(100vh - 32px); height: calc(100dvh - 32px); }
+}

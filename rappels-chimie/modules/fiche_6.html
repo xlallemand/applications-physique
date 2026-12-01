@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 6 : fiche récapitulative — Rappels de chimie</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="rc.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="rc.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 6 : que du contenu à retenir. */
+const { fr, demo } = RC;
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 6 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Tableau d'avancement</h2></div>
+  <section class="er-card"><h3 class="cours-titre">Le tableau</h3>
+    <div class="som-defile"><table class="som-tab"><thead><tr><th>État</th><th>Avancement</th><th>2 H<sub>2</sub></th><th>+ O<sub>2</sub></th><th>→ 2 H<sub>2</sub>O</th></tr></thead><tbody>
+      <tr><td>initial</td><td>0</td><td>1</td><td>2</td><td>0</td></tr><tr><td>intermédiaire</td><td>x</td><td>1 − 2x</td><td>2 − x</td><td>0 + 2x</td></tr>
+      <tr><td>final</td><td>x<sub>max</sub></td><td>1 − 2x<sub>max</sub></td><td>2 − x<sub>max</sub></td><td>2x<sub>max</sub></td></tr></tbody></table></div>
+    <div class="cle"><p>Réactif : n<sub>initial</sub> − nombre stœchiométrique × x ; produit : n<sub>initial</sub> + nombre stœchiométrique × x (en mol).</p></div></section>
+  <section class="er-card"><h3 class="cours-titre">Réactif limitant et état final</h3>
+    ${demo(['> une hypothèse par réactif :', 'si c\'est H₂ : 1 − 2x<sub>max</sub> = 0 ⟺ x<sub>max</sub> = 0,5 mol', 'si c\'est O₂ : 2 − x<sub>max</sub> = 0 ⟺ x<sub>max</sub> = 2 mol', '> x<sub>max</sub> est la plus petite valeur : 0,5 mol, H₂ est limitant', 'n<sub>H₂</sub> = 0 ; n<sub>O₂</sub> = 1,5 mol ; n<sub>H₂O</sub> = 1 mol'])}
+    <div class="cle"><p><b>Mélange stœchiométrique</b> (a A + b B → …) : ${fr('n<sub>A</sub>', 'a')} = ${fr('n<sub>B</sub>', 'b')} ; tous les réactifs sont épuisés.</p></div>
+    <div class="cle"><p><b>Facultatif, sans tableau</b> : le plus petit rapport ${fr('n<sub>i</sub>', 'a<sub>i</sub>')} donne le réactif limitant et x<sub>max</sub> (n<sub>i</sub>(H<sub>2</sub>) / 2 = 1 / 2 = 0,5 mol ; n<sub>i</sub>(O<sub>2</sub>) / 1 = 2 / 1 = 2 mol : H<sub>2</sub> est donc le réactif limitant, avec x<sub>max</sub> = 0,5 mol) ; puis l'état final avec la dernière ligne du tableau, de tête.</p></div>
+    <p>Pour aller plus loin : m = n × M, V<sub>gaz</sub> = n × V<sub>m</sub>.</p></section>
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" href="module_6_cours.html">Revoir le cours</a><a class="btn-secondary" href="module_6_questions.html">Questions sur le tableau d'avancement</a></div>`;
+RC.menu('fiche_6');
+</script>
+</body>
+</html>

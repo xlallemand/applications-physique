@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : fiche récapitulative — Rappels de chimie</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="rc.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="rc.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 2 : que du contenu à retenir. */
+const { fr, demo } = RC;
+const i = (g, x) => `${g}<sub>${x}</sub>`;
+const E = x => `<span class="rc-entoure">${x}</span>`;
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 2 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Utiliser les formules</h2></div>
+  <section class="er-card"><h3 class="cours-titre">1. Mettre les indices</h3>
+    <div class="cle"><p class="som-formule">${i('n', 'Fe')} = ${fr(i('m', 'Fe'), i('M', 'Fe'))} &nbsp;&nbsp; ${i('c', 'NaCl')} = ${fr(i('n', 'NaCl'), i('V', 'solution'))} &nbsp;&nbsp; ${i('ρ', 'eau')} = ${fr(i('m', 'eau'), i('V', 'eau'))}</p>
+      <p>Masse de l'espèce ou de la solution ; volume de la solution (concentration) ou de l'espèce (masse volumique) ; [Cu<sup>2+</sup>] pour un ion.</p></div></section>
+  <section class="er-card"><h3 class="cours-titre">2. Formule de base, puis on isole</h3>
+    <p>On connaît la formule de base, ou on la <b>retrouve avec les unités</b> (M en g/mol : M = m / n). On <b>entoure</b> la grandeur cherchée, dans la formule de départ aussi, et on l'<b>isole</b>. Jamais les trois formes apprises par cœur.</p>
+    ${demo([`${i('n', 'Fe')} = ${fr(E(i('m', 'Fe')), i('M', 'Fe'))}`, `⟺ ${E(i('m', 'Fe'))} = ${i('n', 'Fe')} × ${i('M', 'Fe')}`])}
+    <div class="som-defile"><table class="som-tab"><thead><tr><th>Formule de base</th><th>Unités</th></tr></thead><tbody>
+      <tr><td>n = m / M</td><td>mol ; g ; g/mol</td></tr><tr><td>n = V / V<sub>m</sub></td><td>mol ; L ; L/mol</td></tr>
+      <tr><td>c = n / V<sub>solution</sub></td><td>mol/L ; mol ; L</td></tr><tr><td>c<sub>m</sub> = m / V<sub>solution</sub></td><td>g/L ; g ; L</td></tr>
+      <tr><td>c<sub>m</sub> = c × M</td><td>g/L ; mol/L ; g/mol</td></tr><tr><td>ρ = m / V</td><td>g/mL (= g/cm³), g/L, kg/m³</td></tr>
+      <tr><td>d = ρ / ρ<sub>eau</sub></td><td>sans unité</td></tr></tbody></table></div>
+    ${RC.mnemo()}</section>
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" href="module_2_cours.html">Revoir le cours</a><a class="btn-secondary" href="module_2_questions.html">Questions sur les formules</a></div>`;
+RC.menu('fiche_2');
+</script>
+</body>
+</html>

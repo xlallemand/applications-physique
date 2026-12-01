@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : fiche récapitulative — Rappels de chimie</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="rc.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="rc.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 3 : que du contenu à retenir. */
+const { fr, demo } = RC;
+const i = (g, x) => `${g}<sub>${x}</sub>`;
+const mE = i('m', 'espèce'), mS = i('m', 'solution'), rS = i('ρ', 'solution'), cm = 'c<sub>m</sub>';
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 3 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Titre massique</h2></div>
+  <section class="er-card"><h3 class="cours-titre">Définition</h3>
+    <div class="cle"><p class="som-formule">t = ${fr(mE, mS)}</p><p>Sans unité ; × 100 pour un pourcentage (28 % ⟺ t = 0,28). La masse de la solution comprend celle de l'eau.</p></div></section>
+  <section class="er-card"><h3 class="cours-titre">La méthode, à refaire à chaque fois</h3>
+    <p>On ne retient pas de formule entre t, ${cm} et ρ : on prend un <b>volume V quelconque</b> de solution et on exprime les deux masses.</p>
+    ${demo(['t = ' + fr(mE, mS), `> pour un volume V de solution : ${mE} = ${cm} × V (ou c × V × M) et ${mS} = ${rS} × V`, '= ' + fr(`${cm} × V`, `${rS} × V`), '> V se simplifie, puis on isole la grandeur cherchée'])}
+    <div class="cle"><p>${cm} et ${rS} dans la même unité (g/L) : d = 0,95 donne ${rS} = 0,95 g/mL = 950 g/L.</p></div>
+    <p>Exercice 8 (ammoniaque 28 %, d = 0,95, M = 17 g/mol) : pour un volume V, ${i('c', 'NH₃')} × V × M = 0,28 × 950 × V, donc ${i('c', 'NH₃')} = 0,28 × 950 / 17 ≈ 15,6 mol/L.</p>
+    <p>Si tu as du mal : la méthode « 1 L de solution » (le titre ne dépend pas du volume) : 1 L pèse 950 g, dont 0,28 × 950 = 266 g de NH<sub>3</sub>, soit 266 / 17 ≈ 15,6 mol.</p></section>
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" href="module_3_cours.html">Revoir le cours</a><a class="btn-secondary" href="module_3_questions.html">Questions sur le titre massique</a></div>`;
+RC.menu('fiche_3');
+</script>
+</body>
+</html>

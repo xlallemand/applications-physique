@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : utiliser les formules — Rappels de chimie</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="rc.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="rc.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · COURS</span>
+    <h2 class="er-titre">Utiliser les formules</h2>
+    <p class="er-contexte">Deux réflexes pour tous les calculs de chimie : <b>mettre les indices</b>, puis partir de la <b>formule de base</b>, <b>entourer</b> la grandeur cherchée et l'<b>isoler</b>.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours par étapes (assets/cours.js)
+   1. Premier point : mettre les indices
+   2. Deuxième point : connaître la formule de base (ou la retrouver avec les
+      unités), entourer la grandeur cherchée (dans la formule de départ aussi)
+      et l'isoler ; ou trouver directement avec les unités ; c ↔ cm et son
+      moyen mnémotechnique. Jamais les trois formes apprises par cœur.
+   · À retenir
+   ============================================================ */
+const { exemple } = COURS;
+const { fr, demo, CALC } = RC;
+const o = (id, label) => ({ id, label });
+const i = (g, x) => `${g}<sub>${x}</sub>`;            // grandeur avec son indice : i('m', 'Fe')
+const rho = x => i('ρ', x);
+const cm = x => `c<sub>m${x ? ' ' + x : ''}</sub>`;
+const E = x => `<span class="rc-entoure">${x}</span>`; // grandeur cherchée, entourée
+
+/* ---------- 1. Les indices ---------- */
+function etape1(c) {
+  const carte = c.carte('1. Premier point : mettre les indices');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Sur une copie, chaque grandeur porte un indice</b> : l'espèce ou la solution dont elle parle.</p>
+        <p class="rc-formule">${i('n', 'Fe')} = ${fr(i('m', 'Fe'), i('M', 'Fe'))} &nbsp;&nbsp; ${i('c', 'NaCl')} = ${fr(i('n', 'NaCl'), i('V', 'solution'))} &nbsp;&nbsp; ${rho('eau')} = ${fr(i('m', 'eau'), i('V', 'eau'))}</p></div>
+      <p>Les indices évitent de mélanger des grandeurs qui portent la même lettre :</p>
+      <ul>
+        <li>la masse de l'espèce ${i('m', 'espèce')} et la masse de la solution ${i('m', 'solution')} ;</li>
+        <li>le volume de la solution ${i('V', 'solution')} (dans une concentration) et le volume d'une espèce ${i('V', 'espèce')} (dans une masse volumique) ;</li>
+        <li>pour un ion, on écrit sa concentration entre crochets : [Cu<sup>2+</sup>].</li>
+      </ul>
+    </div>
+    ${exemple(`<p>On dissout 2,0 g de glucose dans une fiole jaugée de 250 mL.</p>
+      ${demo([`${cm('glucose')} = ${fr(i('m', 'glucose'), i('V', 'solution'))}`, '> la masse du glucose, le volume de la solution (250 mL = 0,250 L) :', `= ${fr('2,0', '0,250')}`, '= <span class="c">8,0 g/L</span>'])}`)}`);
+  c.aToi(carte, [
+    { parties: [{ type: 'choix', q: 'On dissout du glucose dans de l\'eau. Quelle écriture de la concentration massique du glucose est juste sur une copie ?', colonne: true,
+      options: [o('ok', `${cm('glucose')} = ${fr(i('m', 'glucose'), i('V', 'solution'))}`), o('sans', `${cm()} = ${fr('m', 'V')}`),
+        o('vesp', `${cm('glucose')} = ${fr(i('m', 'glucose'), i('V', 'glucose'))}`), o('rho', `${rho('glucose')} = ${fr(i('m', 'glucose'), i('V', 'solution'))}`)], bonne: 'ok',
+      indices: { sans: 'La formule est juste, mais <b>sans indice</b> : sur une copie, on précise de quelle espèce et de quel volume on parle.',
+        vesp: 'Le volume est celui de la <b>solution</b>, pas celui du glucose : c<sub>m espèce</sub> = m<sub>espèce</sub> / V<sub>solution</sub>.',
+        rho: 'ρ est une masse volumique : masse d\'une espèce divisée par le volume de <b>cette même espèce</b>. Ici, on cherche la concentration massique c<sub>m</sub>.' },
+      solution: `<p>${cm('glucose')} = ${fr(i('m', 'glucose'), i('V', 'solution'))} : la masse de l'espèce dissoute par le volume de la solution.</p>` }] },
+    { parties: [{ type: 'choix', q: 'On verse 50 mL d\'éthanol pur dans un bécher. Quelle écriture de sa masse volumique est juste ?', colonne: true,
+      options: [o('ok', `${rho('éthanol')} = ${fr(i('m', 'éthanol'), i('V', 'éthanol'))}`), o('sol', `${rho('éthanol')} = ${fr(i('m', 'éthanol'), i('V', 'solution'))}`), o('sans', `ρ = ${fr('m', 'V')}`)], bonne: 'ok',
+      indices: { sol: 'Une masse volumique : la masse d\'une espèce divisée par le volume de <b>cette même espèce</b>.', sans: 'La formule est juste, mais <b>sans indice</b>.' },
+      solution: `<p>${rho('éthanol')} = ${fr(i('m', 'éthanol'), i('V', 'éthanol'))}</p>` }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Retrouver la formule, entourer, isoler ---------- */
+function etape2(c) {
+  const carte = c.carte('2. Deuxième point : retrouver la formule, puis isoler la grandeur');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <p><b>a. Connaître chaque formule de base</b>, ou la <b>retrouver avec les unités</b> :</p>
+      <div class="crs-defile"><table class="crs-tab rc-tab-base"><thead><tr><th>Formule de base</th><th>Retrouvée avec les unités</th></tr></thead><tbody>
+        <tr><td>n = ${fr('m', 'M')}</td><td>M en g/mol : M = ${fr('m', 'n')} (des g divisés par des mol)</td></tr>
+        <tr><td>c = ${fr('n', `${i('V', 'solution')}`)}</td><td>c en mol/L : des mol divisées par des L</td></tr>
+        <tr><td>${cm()} = ${fr('m', `${i('V', 'solution')}`)}</td><td>${cm()} en g/L : des g divisés par des L</td></tr>
+        <tr><td>ρ = ${fr('m', 'V')}</td><td>ρ en g/mL : des g divisés par des mL</td></tr>
+        <tr><td>n = ${fr('V', 'V<sub>m</sub>')}</td><td>V<sub>m</sub> en L/mol : V<sub>m</sub> = ${fr('V', 'n')}</td></tr>
+      </tbody></table></div>
+      <p><b>b. On entoure la grandeur cherchée</b>, dans la formule de départ aussi, <b>puis on l'isole</b>.</p>
+      <div class="crs-attention callout-danger"><p><b class="cle-titre">Surtout pas</b> apprendre par cœur toutes les formes d'une formule (n = m / M, m = n × M, M = m / n) : on les mélange. Une seule formule de base, puis on isole.</p></div>
+      <p><b>c. On peut aussi trouver directement avec les unités</b> : une masse en g s'obtient avec des mol × g/mol, donc m = n × M.</p>
+      <p>Lors de l'application numérique, on vérifie les unités : la même à gauche et à droite.</p>
+    </div>
+    ${exemple(`<p>Quelle masse de fer contiennent 0,25 mol de fer ? M<sub>Fe</sub> = 55,8 g/mol.</p>
+      ${demo(['> on cherche la masse : on l\'entoure dans la formule de base', `${i('n', 'Fe')} = ${fr(E(i('m', 'Fe')), i('M', 'Fe'))}`, '> on l\'isole :', `⟺ ${E(i('m', 'Fe'))} = ${i('n', 'Fe')} × ${i('M', 'Fe')}`, '> application numérique (mol × g/mol = g) :', '= 0,25 × 55,8', '≈ <span class="c">14 g</span> (2 chiffres significatifs, comme 0,25)'])}`)}
+    <div class="cours-bloc">
+      <p><b>Concentration molaire ↔ massique</b> : on passe par la masse molaire.</p>
+      <div class="rc-trois">
+        <div><h4>Avec les maths</h4>${demo([`${cm()} = ${fr('m', 'V')}`, '> or m = n × M, donc :', `${cm()} = ${fr('n × M', 'V')}`, '= c × M'])}</div>
+        <div><h4>Avec les unités</h4><p>mol/L → g/L : M est en g/mol, donc on multiplie par M (les mol s'en vont, les g arrivent) :</p><p class="rc-formule">c × M = ${cm()}</p></div>
+        <div><h4>Moyen mnémotechnique</h4>${RC.mnemo()}</div>
+      </div>
+      <p>Pour c, on entoure c dans ${cm()} = ${E('c')} × M et on l'isole : ${E('c')} = ${fr(cm(), 'M')}.</p>
+    </div>`);
+  c.aToi(carte, [
+    { parties: [{ type: 'choix', q: `On cherche le volume de solution. On l'entoure : ${i('c', 'NaCl')} = ${fr(i('n', 'NaCl'), E(i('V', 'solution')))}. On l'isole : ${E(i('V', 'solution'))} = ?`,
+      options: [o('ok', fr(i('n', 'NaCl'), i('c', 'NaCl'))), o('fois', `${i('c', 'NaCl')} × ${i('n', 'NaCl')}`), o('inv', fr(i('c', 'NaCl'), i('n', 'NaCl')))], bonne: 'ok',
+      indices: { fois: 'Vérifie avec les unités : mol/L × mol ne donne pas des litres.', inv: 'Vérifie avec les unités : (mol/L) / mol = 1/L, pas des litres. Il faut mol / (mol/L) = L.' },
+      solution: demo([`${i('c', 'NaCl')} = ${fr(i('n', 'NaCl'), E(i('V', 'solution')))}`, `⟺ ${E(i('V', 'solution'))} × ${i('c', 'NaCl')} = ${i('n', 'NaCl')}`, `⟺ ${E(i('V', 'solution'))} = ${fr(i('n', 'NaCl'), i('c', 'NaCl'))}`, '> unités : mol divisées par des mol/L, des L']) }] },
+    { parties: [{ type: 'nombre', q: 'Quelle quantité de matière de chlorure de sodium contiennent 5,85 g de NaCl (M = 58,5 g/mol) ?',
+      label: `${i('n', 'NaCl')} =`, valeur: 0.100, unite: `mol ${CALC}`, rel: .01,
+      diag: v => (Math.abs(v - 5.85 * 58.5) < 1 ? 'Tu as multiplié : n = m / M (g divisés par g/mol : des mol).' : Math.abs(v - 10) < .1 ? 'Tu as calculé M / m : c\'est m qu\'on divise par M.' : null),
+      solution: demo([`${E(i('n', 'NaCl'))} = ${fr(i('m', 'NaCl'), i('M', 'NaCl'))}`, `= ${fr('5,85', '58,5')}`, '= <span class="c">0,100 mol</span>']) }] },
+    { parties: [{ type: 'nombre', q: `Une solution de glucose C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> (M = 180 g/mol) a une concentration c = 0,050 mol/L. Calcule sa concentration massique.`,
+      label: `${cm('glucose')} =`, valeur: 9.0, unite: `g/L ${CALC}`, rel: .01,
+      diag: v => (Math.abs(v - 0.05 / 180) < 1e-5 ? `Tu as divisé : ${cm()} = c × M (« c m » à gauche, « c M » à droite).` : Math.abs(v - 9000) < 1 ? 'Vérifie la place de la virgule : 0,050 × 180.' : null),
+      solution: demo([`${cm('glucose')} = ${i('c', 'glucose')} × ${i('M', 'glucose')}`, '= 0,050 × 180', `= <span class="c">9,0 g/L</span>`]) }] },
+  ]);
+  return carte;
+}
+
+/* ---------- À retenir ---------- */
+function aRetenir(c) {
+  const carte = c.carte('À retenir');
+  c.ajouter(carte, `<div class="cle"><p><b class="cle-titre">1. Indices.</b> Sur une copie : ${i('n', 'Fe')} = ${i('m', 'Fe')} / ${i('M', 'Fe')}, ${cm('espèce')} = ${i('m', 'espèce')} / ${i('V', 'solution')}, ${i('c', 'espèce')} = ${i('n', 'espèce')} / ${i('V', 'solution')}.</p></div>
+    <div class="cle"><p><b class="cle-titre">2. Formule de base, puis on isole.</b> On connaît la formule de base (ou on la retrouve avec les unités), on entoure la grandeur cherchée et on l'isole. On vérifie les unités.</p></div>
+    <div class="cle"><p><b class="cle-titre">Molaire ↔ massique.</b> ${cm()} = c × M : « c m » à gauche, « c M » à droite.</p></div>
+    <div class="er-actions">
+      <a class="btn-primary" style="text-decoration:none" href="module_2_questions.html">Questions sur les formules →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="module_3_cours.html">Module 3 : titre massique</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html">Fiche récapitulative</a>
+    </div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+RC.menu('module_2_cours');
+</script>
+</body>
+</html>
