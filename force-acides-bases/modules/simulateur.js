@@ -93,13 +93,16 @@
       majPrec = { c: k, i: maj };
       // tube de l'indicateur
       $f('tube').innerHTML = k.ind ? `<span class="fab-sd-forme" style="display:inline-flex;align-items:center;gap:6px">${FAB.tube(FAB.couleurInd(k.ind, E.pH), { h: 60, w: 22, aria: 'tube : ' + FAB.teinte(k.ind, E.pH) })}<small style="display:inline">teinte : ${FAB.teinte(k.ind, E.pH)}</small></span>` : '';
-      // diagramme de prédominance
-      $f('predo').innerHTML = FAB.predo({ pKa: k.pKa, esp: k.esp, pH: E.pH, noms: E.montrer ? null : k.pKa.map(() => '?') });
-      // diagramme de distribution à la taille disponible
-      const g = $f('graphe'), w = Math.max(280, g.clientWidth), hh = Math.max(120, g.clientHeight);
-      g.innerHTML = FAB.distrib({ pKa: k.pKa, xmin: 0, xmax: 14, pH: E.pH, w, h: hh, pasY: hh < 170 ? 25 : 10, aria: 'Diagramme de distribution du couple choisi' });
       // proportions en direct
       $f('props').innerHTML = k.esp.map((e, i) => `<span><svg viewBox="0 0 26 10" width="26" height="10" aria-hidden="true"><line x1="1" y1="5" x2="25" y2="5" style="${FAB.STYLES[i]}"/></svg> ${e} : <b>${fmt(f[i] * 100, f[i] > .995 || f[i] < .005 ? 1 : 0)} %</b></span>`).join('');
+      // diagramme de distribution à la taille disponible, et diagramme de prédominance au-dessus,
+      // sur la même échelle de pH (mêmes marges, en proportion de la largeur du graphique)
+      // (le SVG est dessiné à la taille exacte du cadre, sans mise à l'échelle : la hauteur n'est
+      // mesurée qu'une fois en place tout ce qui l'entoure, dont la hauteur peut changer)
+      const g = $f('graphe'), w = g.clientWidth || 280;
+      $f('predo').innerHTML = FAB.predo({ pKa: k.pKa, esp: k.esp, pH: E.pH, noms: E.montrer ? null : k.pKa.map(() => '?'), aligne: w });
+      const hh = g.clientHeight || 120;
+      g.innerHTML = FAB.distrib({ pKa: k.pKa, xmin: 0, xmax: 14, pH: E.pH, w, h: hh, aligne: true, pasY: hh < 170 ? 25 : 10, aria: 'Diagramme de distribution du couple choisi' });
       zone.querySelector('[data-a="valeurs"]').innerHTML = E.montrer ? k.pKa.map((p, i) => `${PKA}${k.pKa.length > 1 ? '<sub>' + (i + 1) + '</sub>' : ''} = <b>${fmt(p, 1)}</b>`).join(' ; ')
         : `${PKA} à trouver : lis-le sur le diagramme de distribution (intersection des courbes).`;
       zone.querySelectorAll('[data-c]').forEach(b => b.setAttribute('aria-pressed', COUPLES[+b.dataset.c] === k ? 'true' : 'false'));

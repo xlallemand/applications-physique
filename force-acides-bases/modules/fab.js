@@ -27,11 +27,13 @@
         { bonne: id } ; o.etiquettes [{ id, label }], o.q, o.solution, o.diag(faux) → diagnostic
 
    DIAGRAMMES
-     FAB.predo(o) → HTML : diagramme de prédominance ; o = { pKa: [..], esp: [HTML], pH, min, max, marques }
+     FAB.predo(o) → HTML : diagramme de prédominance ; o = { pKa: [..], esp: [HTML], pH, min, max, marques,
+        aligne (largeur du diagramme de distribution placé dessous, lui-même avec aligne: true) }
      FAB.partiePredo(o) → partie 'perso' : placer les espèces dans leurs domaines (o.pKa, o.esp, o.q, o.solution)
      FAB.distrib(o) → HTML (SVG) : diagramme de distribution ; o = { pKa: [..], noms: [HTML], k (pente, 1),
         xmin, xmax, conc (concentration totale, en unité de l'axe : courbes en concentration au lieu de %),
-        uniteY, numeros (①②…), pH (droite verticale), lectures [{ x, y }] (pointillés) }
+        uniteY, numeros (①②…), pH (droite verticale), lectures [{ x, y }] (pointillés),
+        aligne (marges communes avec un diagramme de prédominance placé au-dessus) }
      FAB.fractions(pH, pKa, k) → proportions des formes (de la plus acide à la plus basique)
      FAB.alanine(n) → HTML (SVG) de l'alanine : n = 2 cation, 1 zwitterion, 0 anion
      FAB.INDICATEURS, FAB.couleurInd(id, pH), FAB.teinte(id, pH), FAB.tube(couleur, o)   indicateurs colorés
@@ -173,10 +175,15 @@
   /* ============================================================
      DIAGRAMME DE PRÉDOMINANCE (HTML : formules avec indices et exposants)
      ============================================================ */
+  // marges horizontales (px du repère du diagramme de distribution) partagées par les deux
+  // diagrammes quand l'un est au-dessus de l'autre : l'axe des pH occupe la même largeur
+  const MARGES = { g: 46, d: 36 };
   // position (en %) d'un pH sur l'axe
   const posPH = (pH, o) => (pH - o.min) / (o.max - o.min) * 100;
   function predo(o) {
     o = Object.assign({ min: 0, max: 14 }, o);
+    // o.aligne = largeur (px) du diagramme de distribution placé dessous : marges en % de cette largeur
+    const style = o.aligne ? ` style="margin-left:${MARGES.g / o.aligne * 100}%;margin-right:${MARGES.d / o.aligne * 100}%;min-width:0"` : '';
     const bornes = [o.min].concat(o.pKa, [o.max]);
     const doms = o.esp.map((f, i) => {
       const g = posPH(bornes[i], o), d = posPH(bornes[i + 1], o);
@@ -186,7 +193,7 @@
     const marques = (o.marques || []).map(p => `<span class="fab-predo-tick fab-predo-marque" style="left:${posPH(p, o)}%"><span>${fmt(p)}</span></span>`).join('');
     const ph = o.pH != null ? `<span class="fab-predo-ph" style="left:${posPH(o.pH, o)}%"><span>pH${NB}=${NB}${fmt(o.pH, 1)}</span></span>` : '';
     const plus = o.plusH ? o.pKa.map(p => `<span class="fab-predo-h" style="left:${posPH(p, o)}%">↶ + H<sup>+</sup></span>`).join('') : '';
-    return `<div class="fab-predo-box"><div class="fab-predo" role="img" aria-label="Diagramme de prédominance">
+    return `<div class="fab-predo-box${o.aligne ? ' fab-aligne' : ''}"><div class="fab-predo"${style} role="img" aria-label="Diagramme de prédominance">
       <div class="fab-predo-doms">${doms}</div>
       <div class="fab-predo-axe"><span class="fab-predo-trait"></span><svg class="fab-predo-fl" viewBox="0 0 12 12" aria-hidden="true"><path d="M0,1 L11,6 L0,11 Z"/></svg><span class="fab-predo-nom">pH</span>${ticks}${marques}${ph}${plus}</div>
     </div></div>`;
@@ -256,7 +263,8 @@
   function distrib(o) {
     o = Object.assign({ xmin: 0, xmax: 14, k: 1, w: 640, h: 300 }, o);
     const conc = o.conc != null, ymax = o.ymax || (conc ? o.conc * 1.1 : 100);
-    const m = { g: 46, d: 16, h: 18, b: 34 }, L = o.w - m.g - m.d, H = o.h - m.h - m.b;
+    // o.aligne : marge droite élargie pour la flèche et le nom « pH » du diagramme de prédominance du dessus
+    const m = { g: MARGES.g, d: o.aligne ? MARGES.d : 16, h: 18, b: 34 }, L = o.w - m.g - m.d, H = o.h - m.h - m.b;
     const px = x => m.g + (x - o.xmin) / (o.xmax - o.xmin) * L, py = y => m.h + (ymax - y) / ymax * H;
     let g = '';
     // quadrillage et graduations
