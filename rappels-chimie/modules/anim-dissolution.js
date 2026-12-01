@@ -5,7 +5,8 @@
    Le cristal (empilement d'ions positifs et négatifs) est au fond du bécher ;
    lentement, une « unité » du solide après l'autre (par exemple 1 Cu²⁺ et 2 Cl⁻
    pour CuCl₂) se détache et ses ions se dispersent séparément dans l'eau.
-   Des compteurs suivent le nombre d'unités dissoutes et le nombre de chaque ion :
+   À droite du bécher, des barres verticales (hauteur proportionnelle au nombre, nombre
+   écrit au-dessus) suivent le nombre d'unités dissoutes et le nombre de chaque ion :
    on voit qu'il y a toujours 2 fois plus d'ions Cl⁻ que de CuCl₂ dissous, d'où
    [Cl⁻] = 2 × c dans le même volume de solution.
    Commandes : Lecture / Pause, Pas à pas (une unité), Recommencer ; choix du solide
@@ -25,6 +26,8 @@
   const LISTE = ['NaCl', 'CuCl2', 'Na2SO4', 'FeCl3', 'Al2(SO4)3'];
   const DUREE = 2600, ECART = 450, PAUSE = 900;      // ms : trajet d'un ion, décalage entre ions d'une unité, pause entre unités
   const reduit = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // barres : colonnes de COL de large à droite du bécher ; haut des barres YH, ligne de base YB
+  const X0B = 600, COL = 104, YH = 128, YB = 340, LARG = X0B + 3 * COL;
 
   // écriture SVG d'un ion ou d'une formule : chiffres en indice, charge en exposant (caractères Unicode)
   const IND = { 0: '₀', 1: '₁', 2: '₂', 3: '₃', 4: '₄', 5: '₅', 6: '₆', 7: '₇', 8: '₈', 9: '₉' };
@@ -58,7 +61,7 @@
     zone.innerHTML = `<div class="rc-ad">
         ${o.choix ? `<div class="rc-ad-choix" role="group" aria-label="Choisir le solide">${LISTE.map(F => `<button type="button" class="rc-ad-sol" data-f="${F}">${f(F)}</button>`).join('')}</div>` : ''}
         <p class="rc-ad-eq" data-a="eq"></p>
-        <div class="rc-ad-scene"><svg viewBox="0 0 600 360" class="rc-ad-svg" role="img" aria-label="Un solide ionique se dissout dans l'eau : ses ions se dispersent" data-a="svg"></svg></div>
+        <div class="rc-ad-scene"><svg viewBox="0 0 ${LARG} 360" class="rc-ad-svg" role="img" aria-label="Un solide ionique se dissout dans l'eau : ses ions se dispersent ; à droite, des barres comptent le solide dissous et chaque ion" data-a="svg"></svg></div>
         <div class="rc-ad-compte" data-a="compte" aria-live="polite"></div>
         <div class="rc-ad-cmd">
           <button type="button" class="btn-primary" data-a="lire">⏸ Pause</button>
@@ -116,9 +119,34 @@
       $('svg').innerHTML = `<path d="M60 26 L60 338 Q60 350 72 350 L528 350 Q540 350 540 338 L540 26" class="rc-ad-becher"/>
         <rect x="62" y="70" width="476" height="278" rx="10" class="rc-ad-eau"/><line x1="62" y1="70" x2="538" y2="70" class="rc-ad-surface"/>
         <text x="526" y="92" text-anchor="end" class="rc-ad-leg">eau</text>
+        ${barresSVG()}
         ${ions.map((i, n) => `<g class="rc-ad-ion ${i.q > 0 ? 'pos' : 'neg'}" data-i="${n}" transform="translate(${i.px} ${i.py})"><circle r="${r(i.x)}"/><text y="${uni(i.x).length > 4 ? 3.5 : 4.5}" text-anchor="middle" style="font-size:${uni(i.x).length > 4 ? 9.5 : uni(i.x).length > 2 ? 11 : 13}px">${uni(i.x)}</text></g>`).join('')}`;
     }
+    // barres : une pour le solide dissous, une par ion ; hauteur ∝ nombre (maximum : toutes les unités dissoutes)
+    function barres() {
+      return [{ cl: 'sol', nom: uni(s.F), sous: 'dissous', n: 1 }].concat(s.ions.map(i => ({ cl: charge(i.x) > 0 ? 'pos' : 'neg', nom: uni(i.x), sous: 'ions', n: i.n })));
+    }
+    function barresSVG() {
+      const B = barres(), w = 46;
+      return `<line x1="${X0B + 6}" y1="${YB}" x2="${X0B + B.length * COL - 6}" y2="${YB}" class="rc-ad-base"/>` + B.map((b, k) => {
+        const cx = X0B + k * COL + COL / 2;
+        return `<g class="rc-ad-barre ${b.cl}">
+          <text x="${cx}" y="30" text-anchor="middle" class="rc-ad-bnom"${b.nom.length > 6 ? ' style="font-size:18px"' : ''}>${b.nom}</text>
+          <text x="${cx}" y="52" text-anchor="middle" class="rc-ad-bsous">${b.sous}</text>
+          <text x="${cx}" y="106" text-anchor="middle" class="rc-ad-bnb" data-b="${k}">0</text>
+          <rect x="${cx - w / 2}" y="${YH}" width="${w}" height="${YB - YH}" rx="4" data-r="${k}" style="transform:scaleY(0)"/></g>`;
+      }).join('');
+    }
+    function majBarres() {
+      const B = barres(), max = unites * Math.max(...B.map(b => b.n));
+      B.forEach((b, k) => {
+        const nb = faites * b.n, t = zone.querySelector(`[data-b="${k}"]`), r = zone.querySelector(`[data-r="${k}"]`);
+        if (t) t.textContent = nb;
+        if (r) r.style.transform = `scaleY(${(nb / max).toFixed(4)})`;
+      });
+    }
     function compter() {
+      majBarres();
       const lib = s.ions.map(i => `<span class="rc-ad-c ${charge(i.x) > 0 ? 'pos' : 'neg'}">ions ${f(i.x)} : <b>${faites * i.n}</b></span>`).join('');
       $('compte').innerHTML = `<span class="rc-ad-c sol">${f(s.F)} dissous : <b>${faites}</b> / ${unites}</span>${lib}`;
       if (faites === unites && !fini) { fini = true; if (o.surFin) o.surFin(s); zone.querySelector('.rc-ad').classList.add('fini'); }

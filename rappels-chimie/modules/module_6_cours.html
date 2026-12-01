@@ -108,18 +108,19 @@ function etape2(c) {
       <div class="cle"><p><b class="cle-titre">2. État final.</b> On utilise les formules de la <b>dernière ligne</b> du tableau, écrites de tête : réactif n<sub>i</sub> − a<sub>i</sub> × x<sub>max</sub> ; produit n<sub>i</sub> + a<sub>i</sub> × x<sub>max</sub>.</p></div>
     </div>
     ${exemple(`<p>2 H<sub>2</sub> + O<sub>2</sub> → 2 H<sub>2</sub>O avec 1 mol de H<sub>2</sub> et 2 mol de O<sub>2</sub>.</p>
-      ${demo(['> rapports n<sub>i</sub> / a<sub>i</sub> :', `H<sub>2</sub> : ${fr('1', '2')} = 0,5 mol`, `O<sub>2</sub> : ${fr('2', '1')} = 2 mol`, '> le plus petit :', 'H<sub>2</sub> est le réactif limitant, x<sub>max</sub> = <span class="c">0,5 mol</span>',
-        '> état final (dernière ligne du tableau) :', 'n<sub>H₂</sub> = 1 − 2 × 0,5 = 0 mol', 'n<sub>O₂</sub> = 2 − 0,5 = 1,5 mol', 'n<sub>H₂O</sub> = 0 + 2 × 0,5 = 1 mol'])}`, 'Le même exemple, sans tableau')}`);
+      ${demo(['Recherche du réactif limitant :', `- ${fr('n<sub>i</sub>(H<sub>2</sub>)', '2')} = ${fr('1', '2')} = 0,5 mol`, `- ${fr('n<sub>i</sub>(O<sub>2</sub>)', '1')} = ${fr('2', '1')} = 2 mol`,
+        'H<sub>2</sub> est donc le réactif limitant, avec x<sub>max</sub> = <span class="c">0,5 mol</span>.',
+        'À l\'état final :', '- n<sub>f</sub>(H<sub>2</sub>) = 1 − 2 × 0,5 = 0 mol', '- n<sub>f</sub>(O<sub>2</sub>) = 2 − 0,5 = 1,5 mol', '- n<sub>f</sub>(H<sub>2</sub>O) = 0 + 2 × 0,5 = 1 mol'])}`, 'Le même exemple, sans tableau')}`);
   c.aToi(carte, [
     { titre: 'Sans tableau', enonce: '<p class="er-consigne">CH<sub>4</sub> + 2 O<sub>2</sub> → CO<sub>2</sub> + 2 H<sub>2</sub>O, avec 1,0 mol de méthane et 3,0 mol de dioxygène.</p>', parties: [
-      { type: 'champs', q: 'Calcule le rapport n<sub>i</sub> / a<sub>i</sub> de chaque réactif.', champs: [{ label: 'CH<sub>4</sub> :', valeur: 1.0, unite: 'mol', rel: .01 }, { label: 'O<sub>2</sub> :', valeur: 1.5, unite: 'mol', rel: .01 }],
+      { type: 'champs', q: 'Calcule le rapport n<sub>i</sub> / a<sub>i</sub> de chaque réactif.', champs: [{ label: `${fr('n<sub>i</sub>(CH<sub>4</sub>)', '1')} =`, valeur: 1.0, unite: 'mol', rel: .01 }, { label: `${fr('n<sub>i</sub>(O<sub>2</sub>)', '2')} =`, valeur: 1.5, unite: 'mol', rel: .01 }],
         diag: vs => (Math.abs(vs[1] - 3) < .01 ? 'Divise par le nombre stœchiométrique de O<sub>2</sub> : 3,0 / 2.' : Math.abs(vs[1] - 6) < .01 ? 'On divise par le nombre stœchiométrique (3,0 / 2), on ne multiplie pas.' : null),
-        solution: demo([`CH<sub>4</sub> : ${fr('1,0', '1')} = 1,0 mol`, `O<sub>2</sub> : ${fr('3,0', '2')} = 1,5 mol`]) },
+        solution: demo(['Recherche du réactif limitant :', `- ${fr('n<sub>i</sub>(CH<sub>4</sub>)', '1')} = ${fr('1,0', '1')} = 1,0 mol`, `- ${fr('n<sub>i</sub>(O<sub>2</sub>)', '2')} = ${fr('3,0', '2')} = 1,5 mol`]) },
       { type: 'choix', q: 'Réactif limitant et x<sub>max</sub> :', options: [o('ok', 'CH<sub>4</sub>, x<sub>max</sub> = 1,0 mol'), o('o2', 'O<sub>2</sub>, x<sub>max</sub> = 1,5 mol')], bonne: 'ok', melanger: false,
-        indices: { o2: 'Le réactif limitant a le <b>plus petit</b> rapport : 1,0 mol pour CH<sub>4</sub>.' }, solution: '<p>Le plus petit rapport : CH<sub>4</sub> est limitant, x<sub>max</sub> = 1,0 mol.</p>' },
-      { type: 'champs', q: 'État final, de tête avec la dernière ligne du tableau :', champs: [{ label: 'n<sub>O₂</sub> =', valeur: 1.0, unite: 'mol', rel: .01 }, { label: 'n<sub>CO₂</sub> =', valeur: 1.0, unite: 'mol', rel: .01 }, { label: 'n<sub>H₂O</sub> =', valeur: 2.0, unite: 'mol', rel: .01 }],
+        indices: { o2: 'Le réactif limitant a le <b>plus petit</b> rapport : 1,0 mol pour CH<sub>4</sub>.' }, solution: demo(['CH<sub>4</sub> est donc le réactif limitant (plus petit rapport), avec x<sub>max</sub> = 1,0 mol.']) },
+      { type: 'champs', q: 'État final, de tête avec la dernière ligne du tableau :', champs: [{ label: 'n<sub>f</sub>(O<sub>2</sub>) =', valeur: 1.0, unite: 'mol', rel: .01 }, { label: 'n<sub>f</sub>(CO<sub>2</sub>) =', valeur: 1.0, unite: 'mol', rel: .01 }, { label: 'n<sub>f</sub>(H<sub>2</sub>O) =', valeur: 2.0, unite: 'mol', rel: .01 }],
         diag: vs => (Math.abs(vs[0] - 2) < .01 ? 'O<sub>2</sub> : 3,0 − <b>2</b> × x<sub>max</sub> (nombre stœchiométrique 2).' : Math.abs(vs[2] - 1) < .01 ? 'H<sub>2</sub>O : 0 + <b>2</b> × x<sub>max</sub>.' : null),
-        solution: demo(['n<sub>O₂</sub> = 3,0 − 2 × 1,0 = 1,0 mol', 'n<sub>CO₂</sub> = 0 + 1,0 = 1,0 mol', 'n<sub>H₂O</sub> = 0 + 2 × 1,0 = 2,0 mol']) }] },
+        solution: demo(['À l\'état final :', '- n<sub>f</sub>(CH<sub>4</sub>) = 1,0 − 1,0 = 0 mol', '- n<sub>f</sub>(O<sub>2</sub>) = 3,0 − 2 × 1,0 = 1,0 mol', '- n<sub>f</sub>(CO<sub>2</sub>) = 0 + 1,0 = 1,0 mol', '- n<sub>f</sub>(H<sub>2</sub>O) = 0 + 2 × 1,0 = 2,0 mol']) }] },
   ]);
   return carte;
 }

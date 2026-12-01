@@ -105,7 +105,7 @@
       onglets: [{ id: 'calculs', nom: 'Calculs', sections: ['travail'] }, { id: 'anim', nom: 'Animation', sections: ['anim'] }, { id: 'bilan', nom: 'Bilan', sections: ['bilan'] }],
       sections: [
         { id: 'travail', html: '<div class="rc-etapes" data-a="etapes"></div><div class="rc-suite" data-a="suite"></div>' },
-        { id: 'anim', html: '<p class="rc-p-t">Le solide se sépare lentement en ses ions : compte-les sous le bécher.</p><div data-a="animTexte"></div>' },
+        { id: 'anim', html: '<p class="rc-p-t">Le solide se sépare lentement en ses ions : compte-les avec les barres à droite du bécher.</p><div data-a="animTexte"></div>' },
         { id: 'bilan', html: `<div class="rc-bilan">
           <div class="cle"><p><b>Dissolution</b> : solide (s) → ions (aq), sans eau dans les réactifs. Atomes et charges conservés.</p></div>
           <div class="cle"><p>Plusieurs ions identiques : le nombre <b>devant</b> l'ion. CuCl<sub>2</sub>(s) → Cu<sup>2+</sup>(aq) + 2 Cl<sup>−</sup>(aq), pas Cl<sub>2</sub><sup>−</sup>.</p></div>

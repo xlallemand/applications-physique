@@ -139,10 +139,11 @@
   const CALC = '<span class="calc-icone" role="img" aria-label="À calculer à la calculatrice" title="À calculer à la calculatrice"></span>';
   /* Démonstration ou résolution : une étape par ligne (repris de energie-travail, ET.demo).
      Une ligne qui commence par « = », « ⟺ », « ⟹ » ou « ≈ » est décalée, une ligne qui commence
-     par « > » est un commentaire. */
+     par « > » est un commentaire, une ligne qui commence par « - » est un point d'une liste (décalé, puce). */
   const demo = lignes => `<div class="rc-demo">${lignes.filter(Boolean).map(l => {
     const t = String(l).trim();
     if (t[0] === '>') return `<p class="rc-demo-com">${t.slice(1).trim()}</p>`;
+    if (t.slice(0, 2) === '- ') return `<p class="rc-demo-pt">• ${t.slice(2)}</p>`;
     return /^(=|⟺|⟹|≈)/.test(t) ? `<p class="rc-demo-suite">${t}</p>` : `<p>${t}</p>`;
   }).join('')}</div>`;
   // unités usuelles

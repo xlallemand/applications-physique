@@ -46,7 +46,13 @@
   /* ---------- formule d'une pastille : « A = B / C » dessiné en vraie fraction (barre droite) ----------
      renvoie { w, h, svg(x, y) } ; f2 : deuxième ligne (formule longue sur deux lignes) */
   const TP = 14;                                       // taille du texte des pastilles
-  function formuleSVG(f, f2) {
+  // tag : étiquette en petit au-dessus de la formule (ex. « dissolution »)
+  function formuleSVG(f, f2, tag) {
+    if (tag) {
+      const F = formuleSVG(f, f2), d = 9;
+      return { w: Math.max(F.w, largeurTxt(tag, 11.5)), h: F.h + 2 * d,
+        svg: (x, y) => `<text x="${x}" y="${y - F.h / 2 - d + 13}" class="rc-tag" text-anchor="middle">${tag}</text>${F.svg(x, y + d)}` };
+    }
     if (f2) {
       const w = Math.max(largeurTxt(f, TP), largeurTxt(f2, TP));
       return { w, h: 46, svg: (x, y) => `<text x="${x}" y="${y - 4}" text-anchor="middle">${svgTxt(f)}</text><text x="${x}" y="${y + 15}" text-anchor="middle">${svgTxt(f2)}</text>` };
@@ -78,7 +84,7 @@
      ============================================================ */
   const ZONES = [
     { id: 'gmol', x: 16, y: 16, w: 324, h: 236, t: 'g/mol', c: 1, d: 'masse molaire : la masse ↔ la quantité de matière' },
-    { id: 'reac', x: 500, y: 16, w: 324, h: 236, t: 'réaction', c: 2, d: 'proportions stœchiométriques, réactif limitant' },
+    { id: 'reac', x: 500, y: 16, w: 324, h: 246, t: 'réaction', c: 2, d: 'proportions stœchiométriques, réactif limitant' },
     { id: 'gL', x: 16, y: 300, w: 324, h: 564, t: 'g/L', c: 3, d: 'masse volumique, densité, concentration massique, titre massique' },
     { id: 'molL', x: 500, y: 300, w: 324, h: 564, t: 'mol/L', c: 4, d: 'concentrations, dilution, ions ; volume molaire d\'un gaz (L/mol)' },
   ];
@@ -114,8 +120,8 @@
           diag: v => (Math.abs(v - 0.2 / 18) < .001 ? 'm = n × M : on multiplie.' : null), solution: demo([`${i('n', 'H₂O')} = ${fr(`<span class="rc-entoure">${i('m', 'H₂O')}</span>`, i('M', 'H₂O'))}`, `⟺ <span class="rc-entoure">${i('m', 'H₂O')}</span> = ${i('n', 'H₂O')} × ${i('M', 'H₂O')}`, '= 0,20 × 18', '= <span class="c">3,6 g</span>']) },
         { type: 'choix', q: 'Avec les unités : M = ?', options: [o('ok', fr('m', 'n')), o('a', fr('n', 'm')), o('b', 'm × n')], bonne: 'ok',
           indices: { a: 'g/mol : des grammes divisés par des moles, donc m / n.', b: 'g/mol : des grammes <b>divisés</b> par des moles.' }, solution: '<p>M = m / n (g/mol).</p>' }] }] },
-    { id: 'nreac', a: 'n', b: 'nB', p: 0.56, f: 'n_{A} / a = n_{B} / b', html: `${fr('n<sub>A</sub>', 'a')} = ${fr('n<sub>B</sub>', 'b')}`,
-      formes: ['proportions stœchiométriques', `sinon : le plus petit ${fr('n<sub>i</sub>', 'a<sub>i</sub>')} donne x<sub>max</sub>`],
+    { id: 'nreac', a: 'n', b: 'nB', p: 0.6, tag: 'proportions stœchiométriques', f: 'n_{A} / a = n_{B} / b', html: `${fr('n<sub>A</sub>', 'a')} = ${fr('n<sub>B</sub>', 'b')}`,
+      formes: [`sinon : le plus petit ${fr('n<sub>i</sub>', 'a<sub>i</sub>')} donne x<sub>max</sub>`],
       methodes: `<p>Pour a A + b B → …, les réactifs sont dans les <b>proportions stœchiométriques</b> si ${fr('n<sub>A</sub>', 'a')} = ${fr('n<sub>B</sub>', 'b')} : ils sont tous épuisés à la fin.</p>
         <div class="cle"><p><b class="cle-titre">Avancement maximal x<sub>max</sub>.</b> Sinon, un réactif est limitant. Une hypothèse par réactif (nombre stœchiométrique a<sub>i</sub>) : s'il est limitant, sa quantité finale est nulle, n<sub>i</sub> − a<sub>i</sub> x<sub>max</sub> = 0, donc x<sub>max</sub> = ${fr('n<sub>i</sub>', 'a<sub>i</sub>')}. Le réactif limitant donne la <b>plus petite</b> valeur : c'est x<sub>max</sub>. Puis l'état final.</p></div>`,
       exemple: `<p>Mélange stœchiométrique : 2 H<sup>+</sup> + Mg → H<sub>2</sub> + Mg<sup>2+</sup> avec 2 mol de Mg :</p>${demo([`${fr('n<sub>H⁺</sub>', '2')} = ${fr('n<sub>Mg</sub>', '1')}`, '⟺ n<sub>H⁺</sub> = 2 × 2', '= <span class="c">4 mol</span>'])}
@@ -140,7 +146,7 @@
       aToi: () => [{ parties: [{ type: 'nombre', q: 'On dissout 0,020 mol de soluté dans une fiole de 250 mL. Concentration ?', label: 'c =', valeur: 0.080, unite: 'mol/L', rel: .01,
         diag: v => (Math.abs(v - 0.02 / 250) < 1e-6 ? 'Le volume doit être en L : 250 mL = 0,250 L.' : Math.abs(v - 5) < .01 ? 'Tu as calculé V / n : c = n / V.' : null),
         solution: demo([`c = ${fr('n', 'V')} = ${fr('0,020', '0,250')} = <span class="c">0,080 mol/L</span>`]) }] }] },
-    { id: 'cion', a: 'c', b: 'ion', p: 0.57, f: '[ion] = a × c', html: '[ion] = a × c<sub>soluté</sub>',
+    { id: 'cion', a: 'c', b: 'ion', p: 0.57, tag: 'dissolution', f: '[ion] = a × c', html: '[ion] = a × c<sub>soluté</sub>',
       formes: ['CuCl<sub>2</sub>(s) → Cu<sup>2+</sup>(aq) + <b>2</b> Cl<sup>−</sup>(aq)', '[Cu<sup>2+</sup>] = c ; [Cl<sup>−</sup>] = <b>2</b> × c'],
       methodes: '<p>On écrit l\'équation de dissolution (l\'eau n\'y figure pas). Un ion a pour concentration son nombre stœchiométrique × la concentration en soluté apporté. Pour un ion, on écrit [Cu<sup>2+</sup>], pas c<sub>Cu²⁺</sub>.</p>',
       exemple: demo(['Na<sub>2</sub>SO<sub>4</sub>(s) → 2 Na<sup>+</sup>(aq) + SO<sub>4</sub><sup>2−</sup>(aq)', '> avec c = 2,1 mol/L :', '[Na<sup>+</sup>] = 2 × 2,1 = <span class="c">4,2 mol/L</span>', '[SO<sub>4</sub><sup>2−</sup>] = <span class="c">2,1 mol/L</span>']),
@@ -225,7 +231,7 @@
   const zone = id => ZONES.find(z => z.id === id);
   // position et taille de la pastille d'un lien
   function pastille(l) {
-    const a = noeud(l.a), b = noeud(l.b), p = l.p || .5, F = formuleSVG(l.f, l.f2);
+    const a = noeud(l.a), b = noeud(l.b), p = l.p || .5, F = formuleSVG(l.f, l.f2, l.tag);
     return { x: a.x + (b.x - a.x) * p, y: a.y + (b.y - a.y) * p, w: Math.max(64, F.w + 22), h: F.h, F };
   }
   function carteSVG(o) {
@@ -265,7 +271,7 @@
   // récapitulatif de toutes les formules (sert aussi de fiche)
   function carteRecap() {
     return `<div class="crs-defile"><table class="som-tab rc-recap"><thead><tr><th>Formule de base</th><th>Grandeur isolée, méthode</th><th>Unités</th></tr></thead><tbody>
-      ${LIENS.map(l => `<tr><td><b>${l.html}</b></td><td>${l.formes.join('<br>')}</td><td>${[noeud(l.a), noeud(l.b)].map(n => `${svgHtml(n.s)} en ${n.u}`).join('<br>')}</td></tr>`).join('')}
+      ${LIENS.map(l => `<tr><td>${l.tag ? `<span class="rc-tag-h">${l.tag}</span><br>` : ''}<b>${l.html}</b></td><td>${l.formes.join('<br>')}</td><td>${[noeud(l.a), noeud(l.b)].map(n => `${svgHtml(n.s)} en ${n.u}`).join('<br>')}</td></tr>`).join('')}
       </tbody></table></div>`;
   }
   const svgHtml = s => String(s).replace(/_\{([^}]*)\}/g, '<sub>$1</sub>').replace(/\^\{([^}]*)\}/g, '<sup>$1</sup>');
@@ -331,7 +337,7 @@
         <p><b>Unités</b> : ${F.unites}</p>
         <p><b>Indices à écrire</b> : ${F.indices}</p>
         ${F.attention ? `<div class="callout-danger rc-piege"><p><b>Attention.</b> ${F.attention}</p></div>` : ''}
-        <p><b>Formules</b> : ${liens.map(l => `<button type="button" class="rc-lienf" data-go="${l.id}">${l.methode ? 'méthode (titre massique)' : l.html}</button>`).join(' ')}</p>
+        <p><b>Formules</b> : ${liens.map(l => `<button type="button" class="rc-lienf" data-go="${l.id}">${l.methode ? 'méthode (titre massique)' : (l.tag ? l.tag + ' : ' : '') + l.html}</button>`).join(' ')}</p>
         <p class="rc-p-mod">S'entraîner : <a href="${F.module[1]}">module ${F.module[0]}</a></p>
         <div class="er-actions"><button type="button" class="btn-small" data-a="retour">← Toute la carte</button></div>`;
       pan.querySelectorAll('[data-go]').forEach(b => { b.onclick = () => ouvrirLien(b.dataset.go); });
@@ -344,7 +350,7 @@
       dessiner();
       const l = LIENS.find(x => x.id === id);
       pan.innerHTML = `<p class="rc-p-kick">${l.methode ? 'Méthode' : 'Formule'} · ${noeud(l.a).nom} ↔ ${noeud(l.b).nom}</p>
-        <p class="rc-formule">${l.html}</p>
+        ${l.tag ? `<p class="rc-tag-p">${l.tag}</p>` : ''}<p class="rc-formule">${l.html}</p>
         <p class="rc-formes">${l.formes.map(f => `<span>${f}</span>`).join('')}</p>
         ${l.methodes}
         ${COURS.exemple(l.exemple)}

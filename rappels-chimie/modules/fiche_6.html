@@ -28,7 +28,7 @@ document.getElementById('fiche').innerHTML = `
   <section class="er-card"><h3 class="cours-titre">Réactif limitant et état final</h3>
     ${demo(['> une hypothèse par réactif :', 'si c\'est H₂ : 1 − 2x<sub>max</sub> = 0 ⟺ x<sub>max</sub> = 0,5 mol', 'si c\'est O₂ : 2 − x<sub>max</sub> = 0 ⟺ x<sub>max</sub> = 2 mol', '> x<sub>max</sub> est la plus petite valeur : 0,5 mol, H₂ est limitant', 'n<sub>H₂</sub> = 0 ; n<sub>O₂</sub> = 1,5 mol ; n<sub>H₂O</sub> = 1 mol'])}
     <div class="cle"><p><b>Mélange stœchiométrique</b> (a A + b B → …) : ${fr('n<sub>A</sub>', 'a')} = ${fr('n<sub>B</sub>', 'b')} ; tous les réactifs sont épuisés.</p></div>
-    <div class="cle"><p><b>Facultatif, sans tableau</b> : le plus petit rapport ${fr('n<sub>i</sub>', 'a<sub>i</sub>')} donne le réactif limitant et x<sub>max</sub> (H<sub>2</sub> : 1 / 2 = 0,5 mol ; O<sub>2</sub> : 2 / 1 = 2 mol) ; puis l'état final avec la dernière ligne du tableau, de tête.</p></div>
+    <div class="cle"><p><b>Facultatif, sans tableau</b> : le plus petit rapport ${fr('n<sub>i</sub>', 'a<sub>i</sub>')} donne le réactif limitant et x<sub>max</sub> (n<sub>i</sub>(H<sub>2</sub>) / 2 = 1 / 2 = 0,5 mol ; n<sub>i</sub>(O<sub>2</sub>) / 1 = 2 / 1 = 2 mol : H<sub>2</sub> est donc le réactif limitant, avec x<sub>max</sub> = 0,5 mol) ; puis l'état final avec la dernière ligne du tableau, de tête.</p></div>
     <p>Pour aller plus loin : m = n × M, V<sub>gaz</sub> = n × V<sub>m</sub>.</p></section>
   <div class="er-actions som-fiche-liens"><a class="btn-secondary" href="module_6_cours.html">Revoir le cours</a><a class="btn-secondary" href="module_6_questions.html">Questions sur le tableau d'avancement</a></div>`;
 RC.menu('fiche_6');

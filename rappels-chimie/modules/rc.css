@@ -212,6 +212,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .cours-exemple .rc-demo, .crs-solution .rc-demo, .som-fiche .rc-demo { background: var(--paper); }
 .er-etape .rc-demo p, .rc-demo p { margin: 0; padding: 4px 0; }
 .rc-demo .rc-demo-suite { padding-left: 1.8em; }
+.rc-demo p.rc-demo-pt, .er-etape .rc-demo p.rc-demo-pt { padding-left: 1.2em; }   /* point d'une liste dans une rédaction */
 .rc-demo p:not(.rc-demo-com) { white-space: nowrap; }   /* une égalité ne se coupe pas : le bloc défile s'il le faut */
 .rc-demo .rc-demo-com { color: var(--ink-2); font-size: .95rem; padding-top: 8px; }
 .rc-demo .c { color: var(--accent-ink); font-weight: 800; }
@@ -309,6 +310,10 @@ sub, sup { font-size: .7em; line-height: 0; }
 .rc-formule-l rect { fill: var(--sheet); stroke: var(--line-strong); stroke-width: 1.2; }
 .rc-formule-l text { font: 600 14px var(--font-sans); fill: var(--ink-2); }
 .rc-formule-l.methode text { font-style: italic; }
+/* étiquette d'une formule (« proportions stœchiométriques », « dissolution ») : pastille, panneau, récapitulatif */
+.rc-formule-l text.rc-tag { font: italic 600 11.5px var(--font-sans); fill: var(--ink-3); }
+.rc-tag-p { text-align: center; font-style: italic; font-weight: 600; color: var(--ink-2); margin: 8px 0 -6px !important; }
+.rc-tag-h { font-style: italic; font-size: .9em; color: var(--ink-2); }
 .rc-barre { stroke: var(--ink-2); stroke-width: 1.3; }
 .rc-formule-l.choisi .rc-barre { stroke: var(--accent-ink); }
 .rc-formule-l.vu rect { fill: var(--cle-bg); }
@@ -407,7 +412,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .rc-ad-sol[aria-pressed="true"] { background: var(--cle-bg); box-shadow: inset 0 0 0 2px var(--accent); color: var(--accent-ink); }
 .rc-ad-eq { text-align: center; font-size: 1.15rem; font-weight: 700; margin: 0; }
 .rc-ad-scene { flex: 1 1 auto; min-height: 0; display: flex; justify-content: center; }
-.rc-ad-svg { display: block; width: 100%; max-width: 640px; height: auto; max-height: 100%; }
+.rc-ad-svg { display: block; width: 100%; max-width: 900px; height: auto; max-height: 100%; }
 .rc-ad-becher { fill: none; stroke: var(--ink-2); stroke-width: 3; stroke-linejoin: round; }
 .rc-ad-eau { fill: color-mix(in srgb, var(--orga-ram-3) 9%, var(--sheet)); }
 .rc-ad-surface { stroke: color-mix(in srgb, var(--orga-ram-3) 45%, var(--sheet)); stroke-width: 2; }
@@ -416,11 +421,20 @@ sub, sup { font-size: .7em; line-height: 0; }
 .rc-ad-ion.pos circle { fill: var(--orga-ram-4); }
 .rc-ad-ion.neg circle { fill: var(--orga-ram-1); }
 .rc-ad-ion text { font-family: var(--font-sans); font-weight: 800; fill: var(--sheet); }
-.rc-ad-compte { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; font-size: .92rem; }
-.rc-ad-c { border-radius: 999px; padding: 3px 10px; background: var(--paper); }
-.rc-ad-c.pos { box-shadow: inset 0 0 0 2px var(--orga-ram-4); }
-.rc-ad-c.neg { box-shadow: inset 0 0 0 2px var(--orga-ram-1); }
-.rc-ad-c.sol { box-shadow: inset 0 0 0 2px var(--ink-3); }
+/* barres à droite du bécher : nom, nombre en gros, barre qui grandit depuis la ligne de base */
+.rc-ad-base { stroke: var(--ink-2); stroke-width: 2; }
+.rc-ad-bnom { font: 800 23px var(--font-sans); fill: var(--ink); }
+.rc-ad-bsous { font: 600 17px var(--font-sans); fill: var(--ink-3); }
+.rc-ad-bnb { font: 800 46px var(--font-sans); fill: var(--ink); }
+.rc-ad-barre rect { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .6s ease-out; }
+.rc-ad-barre.sol rect { fill: var(--ink-3); }
+.rc-ad-barre.pos rect { fill: var(--orga-ram-4); }
+.rc-ad-barre.neg rect { fill: var(--orga-ram-1); }
+.rc-ad-barre.pos .rc-ad-bnb { fill: var(--orga-ram-4); }
+.rc-ad-barre.neg .rc-ad-bnb { fill: var(--orga-ram-1); }
+@media (prefers-reduced-motion: reduce) { .rc-ad-barre rect { transition: none; } }
+/* compteurs en texte : lus par les lecteurs d'écran seulement (les barres les montrent) */
+.rc-ad-compte { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .rc-ad-cmd { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .rc-ad-cmd button[disabled] { opacity: .45; cursor: default; }
 .rc-ad-expl { background: var(--paper); border-radius: 14px; padding: 10px 14px; line-height: 1.6; }
@@ -436,7 +450,6 @@ sub, sup { font-size: .7em; line-height: 0; }
 @media (max-width: 899px) {
   .rc-sim .rc-ad { gap: 5px; }
   .rc-sim .rc-ad-eq { font-size: 1rem; }
-  .rc-sim .rc-ad-compte { font-size: .8rem; gap: 4px; }
   .rc-sim .rc-ad-cmd { flex-wrap: nowrap; gap: 6px; }
   .rc-sim .rc-ad-cmd button { min-height: 40px; padding: 6px 10px; font-size: .85rem; }
 }
