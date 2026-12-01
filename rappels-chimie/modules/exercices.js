@@ -1,5 +1,5 @@
 /* ============================================================
-   Exercices du module 6 (application « Rappels de chimie ») : les
+   Exercices du module 7 (application « Rappels de chimie ») : les
    exercices 1 à 8 de la feuille, même ordre, même numérotation, puis
    l'exercice à questions complexes (lettre A, « Magnésium et montgolfière »).
 

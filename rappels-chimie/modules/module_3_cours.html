@@ -3,18 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 3 : dilution — Rappels de chimie</title>
+<title>Module 3 : titre massique — Rappels de chimie</title>
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
 <link rel="stylesheet" href="rc.css">
-<link rel="stylesheet" href="../../assets/paillasse.css">
-<link rel="stylesheet" href="../../assets/dilution.css">
 <link rel="stylesheet" href="../../assets/sommaire.css">
 <link rel="stylesheet" href="../../assets/cours.css">
 <script src="../../assets/sommaire.js"></script>
-<script src="../../assets/dragdrop.js"></script>
-<script src="../../assets/paillasse.js"></script>
-<script src="../../assets/dilution.js"></script>
 <script src="rc.js"></script>
 <script src="../../assets/cours.js"></script>
 </head>
@@ -23,90 +18,115 @@
 <div class="er-page">
   <div class="er-card">
     <span class="er-badge">MODULE 3 · COURS</span>
-    <h2 class="er-titre">Dilution</h2>
-    <p class="er-contexte">On prélève la <b>solution mère</b> à la <b>pipette jaugée</b>, on la verse dans une <b>fiole jaugée</b> que l'on complète avec de l'eau distillée : c'est la <b>solution fille</b>. Deux méthodes de calcul, un protocole à savoir par cœur.</p>
+    <h2 class="er-titre">Titre massique</h2>
+    <p class="er-contexte">Le <b>titre massique</b> (ou <b>pourcentage massique</b>) d'une solution, et le lien avec sa concentration : un calcul <b>fondamental</b>, utilisé tout au long de l'année. On ne retient pas de formule : on retient la <b>méthode</b>.</p>
   </div>
   <div id="etapes"></div>
 </div>
 
 <script>
 /* ============================================================
-   Cours en une étape (assets/cours.js) : schéma pipette → fiole
-   (outil partagé DILUTION), facteur de dilution OU conservation de la
-   quantité de matière, protocole ♡, notations des énoncés.
+   Cours par étapes (assets/cours.js)
+   1. Définition ; la bonne méthode : un volume V quelconque de solution
+      (la relation entre t, c_m et ρ est redémontrée à chaque fois)
+   2. Si tu as du mal : la méthode « 1 L de solution » (substitution)
+   · À retenir
    ============================================================ */
 const { exemple } = COURS;
 const { fr, demo, CALC } = RC;
 const o = (id, label) => ({ id, label });
-let nSch = 0;
-// schéma de dilution (DILUTION.schema) placé dans le texte du cours
-function sch(cfg) {
-  const id = 'sch' + (++nSch);
-  setTimeout(() => { const z = document.getElementById(id); if (z && !z.firstChild) DILUTION.schema(z, cfg); }, 0);
-  return `<div class="rc-schema" id="${id}"></div>`;
-}
-const N = { c: 'c<sub>mère</sub>', V: 'V<sub>mère</sub>' }, NF = { c: 'c<sub>fille</sub>', V: 'V<sub>fille</sub>' };
+const i = (g, x) => `${g}<sub>${x}</sub>`;
+const rho = x => i('ρ', x);
+const cm = x => `c<sub>m${x ? ' ' + x : ''}</sub>`;
+const mE = i('m', 'espèce'), mS = i('m', 'solution'), rS = rho('solution');
 
+/* ---------- 1. Définition et méthode avec un volume V quelconque ---------- */
 function etape1(c) {
-  const carte = c.carte('1. Diluer une solution');
+  const carte = c.carte('1. Définition et méthode');
   c.ajouter(carte, `<div class="cours-bloc">
-      <p>On prélève un volume V<sub>mère</sub> de solution mère avec une <b>pipette jaugée</b>, on le verse dans une <b>fiole jaugée</b> de volume V<sub>fille</sub> et on complète avec de l'eau distillée jusqu'au trait de jauge.</p>
-      ${sch({ mere: { c: 0.20, V: 10, noms: N }, fille: { c: 0.040, V: 50, noms: NF }, unite: 'mol/L' })}
-      <p><b>Deux méthodes</b> :</p>
-      <div class="rc-trois" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-        <div><h4>Facteur de dilution</h4><p class="rc-formule">f = ${fr('c<sub>mère</sub>', 'c<sub>fille</sub>')} = ${fr('V<sub>fille</sub>', 'V<sub>mère</sub>')}</p><p>f est plus grand que 1 : la concentration est <b>divisée</b> par f, le volume <b>multiplié</b> par f.</p></div>
-        <div><h4>OU conservation de la quantité de matière</h4><p class="rc-formule">c<sub>mère</sub> × V<sub>mère</sub> = c<sub>fille</sub> × V<sub>fille</sub></p><p>n<sub>mère</sub> = n<sub>fille</sub> : la quantité de soluté prélevée est celle de la fiole.</p></div>
-      </div>
-      <div class="cle"><p><b class="cle-titre">Protocole ♡ (à savoir par cœur).</b> « Prélever à l'aide d'une <b>pipette jaugée</b> 10,0 mL de la solution mère, les introduire dans une <b>fiole jaugée</b> de 50,0 mL et <b>compléter</b> avec de l'eau distillée jusqu'au trait de jauge. »</p></div>
-      <p><b>Schéma d'abord.</b> Les notations changent d'un énoncé à l'autre (c et c′, c<sub>0</sub> et c<sub>1</sub>, c<sub>mère</sub> et c<sub>fille</sub>, V et V<sub>fiole</sub>…) : écris sur la pipette et sur la fiole les <b>noms de l'énoncé</b> avec leurs valeurs ; la formule s'écrit alors toute seule avec ces noms. En concentration massique, c'est la même chose (c<sub>m mère</sub> × V<sub>mère</sub> = c<sub>m fille</sub> × V<sub>fille</sub>).</p>
+      <div class="cle"><p><b class="cle-titre">Définition.</b> Le <b>titre massique</b> t (ou <b>pourcentage massique</b>) est la part de la masse de l'espèce dans la masse de la solution :</p>
+        <p class="rc-formule">t = ${fr(mE, mS)}</p>
+        <p>t n'a pas d'unité ; en pourcentage, on multiplie par 100 (28 % ⟺ t = 0,28).</p></div>
+      <p><b>Méthode avec un volume V quelconque</b> <span class="rc-bonne">la bonne méthode</span> : on prend un volume V de solution, sans lui donner de valeur, et on exprime les deux masses.</p>
+      ${demo(['t = ' + fr(mE, mS), `> pour le même volume V de solution :`, `> ${mE} = ${cm()} × V &nbsp;et&nbsp; ${mS} = ${rS} × V`,
+        `t = ${fr(`${cm()} × V`, `${rS} × V`)}`, `> V se simplifie :`, `= ${fr(cm(), rS)}`])}
+      <p>Cette relation <b>se redémontre à chaque fois</b> : on ne l'apprend pas, on refait ces lignes. Si on connaît c plutôt que ${cm()}, on écrit ${mE} = n × M = c × V × M.</p>
+      <div class="crs-attention callout-danger"><p><b class="cle-titre">Attention aux unités.</b> ${cm()} et ${rS} dans la <b>même unité</b> (g/L) ; t n'a pas d'unité. Avec une densité d = 0,95 : ${rS} = 0,95 g/mL = 950 g/L (pas 0,95 g/L).</p></div>
     </div>
-    ${exemple(`<p>Exercice 3 : on prélève V = 10,0 mL d'une solution de saccharose de concentration c = 1,0 × 10<sup>−2</sup> mol/L, on la verse dans une fiole jaugée de V<sub>fiole</sub> = 250 mL et on complète avec de l'eau. Concentration c′ de la solution obtenue ?</p>
-      ${sch({ mere: { c: 1.0e-2, V: 10, noms: { c: 'c', V: 'V' } }, fille: { c: null, V: 250, noms: { c: 'c′', V: 'V<sub>fiole</sub>' } }, unite: 'mol/L' })}
-      ${demo(['f = ' + fr('V<sub>fiole</sub>', 'V') + ' = ' + fr('250', '10,0') + ' = 25', 'c′ = ' + fr('c', 'f'), '= ' + fr('1,0 × 10<sup>−2</sup>', '25'), '= <span class="c">4,0 × 10<sup>−4</sup> mol/L</span>',
-        '> OU : c × V = c′ × V<sub>fiole</sub> ⟺ c′ = c × V / V<sub>fiole</sub> = 1,0 × 10<sup>−2</sup> × 10,0 / 250 = 4,0 × 10<sup>−4</sup> mol/L'])}`, 'Exemple')}`);
+    ${exemple(`<p>Exercice 8 : une solution commerciale d'ammoniac NH<sub>3</sub> a une densité d = 0,95 et un pourcentage massique de 28 %. M<sub>H</sub> = 1 g/mol, M<sub>N</sub> = 14 g/mol. Concentration molaire ?</p>
+      ${demo([`> densité : ${rS} = 0,95 g/mL = 950 g/L ; t = 0,28 ; M<sub>NH₃</sub> = 14 + 3 × 1 = 17 g/mol`,
+        '> pour un volume V de solution :', `${i('m', 'NH₃')} = t × ${mS}`, `⟺ ${i('n', 'NH₃')} × ${i('M', 'NH₃')} = t × ${rS} × V`, `⟺ ${i('c', 'NH₃')} × V × ${i('M', 'NH₃')} = t × ${rS} × V`,
+        '> V se simplifie :', `${i('c', 'NH₃')} = ${fr(`t × ${rS}`, i('M', 'NH₃'))}`, `= ${fr('0,28 × 950', '17')}`, '≈ <span class="c">15,6 mol/L</span>'])}`, 'Exemple : la bonne méthode')}`);
   c.aToi(carte, [
-    { titre: 'Le schéma avec les noms de l\'énoncé', enonce: '<p class="er-consigne">On prélève V<sub>0</sub> = 20,0 mL d\'une solution S<sub>0</sub> de concentration c<sub>0</sub> = 0,50 mol/L, qu\'on dilue dans une fiole jaugée de V<sub>1</sub> = 100,0 mL. On cherche la concentration c<sub>1</sub> de S<sub>1</sub>.</p>',
-      parties: [
-        { type: 'perso', q: 'Place les données sur le schéma : touche une étiquette puis sa case, ou glisse-la.',
-          monter(zone, api) {
-            const s = DILUTION.schema(zone, { aPlacer: true, unite: 'mol/L', mere: { c: 0.50, V: 20, noms: { c: 'c<sub>0</sub>', V: 'V<sub>0</sub>' } }, fille: { c: null, V: 100, noms: { c: 'c<sub>1</sub>', V: 'V<sub>1</sub>' } },
-              onRefus: m => api.erreur(m), onPlace: () => api.effacer(), onFini: () => api.reussi() });
-            return { montrer: () => s.montrer() };
-          },
-          solution: '<p>La formule s\'écrit avec les noms de l\'énoncé : c<sub>0</sub> × V<sub>0</sub> = c<sub>1</sub> × V<sub>1</sub>, et f = V<sub>1</sub> / V<sub>0</sub> = c<sub>0</sub> / c<sub>1</sub>.</p>' },
-        { type: 'nombre', q: 'Calcule le facteur de dilution.', label: 'f =', valeur: 5, rel: .001,
-          diag: v => (Math.abs(v - 0.2) < .01 ? 'f = V<sub>1</sub> / V<sub>0</sub> (grand V / petit V) : f est plus grand que 1.' : null),
-          solution: demo(['f = ' + fr('V<sub>1</sub>', 'V<sub>0</sub>') + ' = ' + fr('100,0', '20,0') + ' = <span class="c">5</span>']) },
-        { type: 'nombre', q: 'Calcule c<sub>1</sub>.', label: 'c<sub>1</sub> =', valeur: 0.10, unite: 'mol/L', rel: .01,
-          diag: v => (Math.abs(v - 2.5) < .01 ? 'Diluer, c\'est diminuer la concentration : c<sub>1</sub> = c<sub>0</sub> / f.' : null),
-          solution: demo(['c<sub>1</sub> = ' + fr('c<sub>0</sub>', 'f') + ' = ' + fr('0,50', '5') + ' = <span class="c">0,10 mol/L</span>']) }] },
-    { titre: 'Préparer une solution diluée (exercice 3)', enonce: '<p class="er-consigne">À partir de la solution de saccharose à c = 1,0 × 10<sup>−2</sup> mol/L, on veut une solution à c<sub>2</sub> = 5,0 × 10<sup>−4</sup> mol/L.</p>',
-      parties: [
-        { type: 'nombre', q: 'Facteur de dilution :', label: 'f =', valeur: 20, rel: .001, unite: CALC,
-          diag: v => (Math.abs(v - 0.05) < .01 ? 'f = c / c<sub>2</sub> (grande c / petite c) : f est plus grand que 1.' : null),
-          solution: demo(['f = ' + fr('c', 'c<sub>2</sub>') + ' = ' + fr('1,0 × 10<sup>−2</sup>', '5,0 × 10<sup>−4</sup>') + ' = <span class="c">20</span>']) },
-        { type: 'choix', q: 'Quel matériel convient ?', colonne: true,
-          options: [o('ok', 'pipette jaugée de 10,0 mL et fiole jaugée de 200,0 mL'), o('ep', 'éprouvette graduée de 10 mL et fiole jaugée de 200,0 mL'), o('inv', 'pipette jaugée de 20,0 mL et fiole jaugée de 100,0 mL'), o('bech', 'pipette jaugée de 10,0 mL et bécher de 200 mL')], bonne: 'ok',
-          indices: { ep: 'Une éprouvette graduée n\'est pas assez précise : pour prélever un volume précis, on utilise une pipette jaugée.', inv: 'f = V<sub>fiole</sub> / V<sub>pipette</sub> = 100 / 20 = 5, pas 20.', bech: 'Un bécher n\'est pas précis : pour un volume précis de solution, on utilise une fiole jaugée.' },
-          solution: '<p>f = 200 / 10 = 20. Autre choix possible : pipette jaugée de 5,0 mL et fiole jaugée de 100,0 mL.</p><p>Protocole : prélever à l\'aide d\'une pipette jaugée 10,0 mL de la solution de concentration c, les introduire dans une fiole jaugée de 200,0 mL et compléter avec de l\'eau distillée jusqu\'au trait de jauge.</p>' }] },
+    { titre: 'La bonne méthode, étape par étape', parties: [
+      { type: 'choix', q: 'Quelle est la définition du titre massique t ?', options: [o('ok', `t = ${fr(mE, mS)}`), o('inv', `t = ${fr(mS, mE)}`), o('fois', `t = ${mE} × ${mS}`)], bonne: 'ok',
+        indices: { inv: 'Les masses sont inversées : t est la part de l\'espèce dans la solution, la masse de l\'espèce est au numérateur (t est plus petit que 1).', fois: 'Un titre massique est un quotient de deux masses, sans unité.' },
+        solution: `<p>t = ${fr(mE, mS)}</p>` },
+      { type: 'choix', q: `Exprime ${mE} avec la concentration massique ${cm()} et le volume V de solution.`, options: [o('ok', `${mE} = ${cm()} × V`), o('div', `${mE} = ${fr(cm(), 'V')}`), o('n', `${mE} = c × V`)], bonne: 'ok',
+        indices: { div: `${cm()} = ${fr('m', 'V')}, donc m = ${cm()} × V (et pas ${cm()} / V).`, n: 'c × V est une quantité de matière n (en mol), pas une masse.' },
+        solution: `<p>${mE} = ${cm()} × V</p>` },
+      { type: 'choix', q: `Exprime ${mS} avec la masse volumique ${rS} et le même volume V.`, options: [o('ok', `${mS} = ${rS} × V`), o('div', `${mS} = ${fr(rS, 'V')}`), o('inv', `${mS} = ${fr('V', rS)}`)], bonne: 'ok',
+        indices: { div: `ρ = ${fr('m', 'V')}, donc m = ρ × V (et pas ρ / V).`, inv: `ρ = ${fr('m', 'V')}, donc m = ρ × V.` },
+        solution: `<p>${mS} = ${rS} × V</p>` },
+      { type: 'choix', q: 'Remplace les deux masses dans t et simplifie.', colonne: true,
+        options: [o('ok', `t = ${fr(`${cm()} × V`, `${rS} × V`)} = ${fr(cm(), rS)}`), o('fois', `t = ${fr(`${cm()} × V`, `${rS} × V`)} = ${cm()} × ${rS}`), o('inv', `t = ${fr(`${cm()} × V`, `${rS} × V`)} = ${fr(rS, cm())}`)], bonne: 'ok',
+        indices: { fois: `Seul V se simplifie : ${cm()} reste au numérateur et ${rS} au dénominateur.`, inv: `Seul V se simplifie : ${cm()} reste au numérateur et ${rS} au dénominateur.` },
+        solution: `<p>t = ${fr(cm(), rS)}</p>` }] },
+    { titre: 'Acide chlorhydrique commercial', enonce: '<p>L\'étiquette d\'une solution commerciale d\'acide chlorhydrique (chlorure d\'hydrogène HCl dissous) indique : 37 %, d = 1,19. M<sub>HCl</sub> = 36,5 g/mol.</p>', parties: [
+      { type: 'nombre', q: 'Calcule la concentration massique en HCl.', label: `${cm('HCl')} =`, valeur: 0.37 * 1190, unite: `g/L ${CALC}`, rel: .01,
+        diag: v => (Math.abs(v - 0.37 * 1.19) < .01 ? `${rS} doit être en g/L, comme ${cm()} : d = 1,19 donne ${rS} = 1,19 g/mL = 1 190 g/L.`
+          : Math.abs(v - 37 * 1190) < 50 ? '37 % s\'écrit t = 0,37 (pas 37).' : Math.abs(v - 1190 / 0.37) < 10 ? `${i('m', 'HCl')} = t × ${mS} : on multiplie.` : null),
+        solution: demo(['> pour un volume V de solution :', `${i('m', 'HCl')} = t × ${mS}`, `⟺ ${cm('HCl')} × V = t × ${rS} × V`, '> V se simplifie :', `${cm('HCl')} = t × ${rS}`, '= 0,37 × 1 190', '≈ <span class="c">440 g/L</span>']) },
+      { type: 'nombre', q: 'Calcule la concentration molaire en HCl.', label: `${i('c', 'HCl')} =`, valeur: 0.37 * 1190 / 36.5, unite: `mol/L ${CALC}`, rel: .015,
+        diag: v => (Math.abs(v - 0.37 * 1190 * 36.5) < 100 ? `Tu as multiplié : ${cm()} = c × M, donc c = ${cm()} / M.` : null),
+        solution: demo([`${cm('HCl')} = ${i('c', 'HCl')} × ${i('M', 'HCl')}`, `⟺ ${i('c', 'HCl')} = ${fr(cm('HCl'), i('M', 'HCl'))}`, `= ${fr('440', '36,5')}`, '≈ <span class="c">12 mol/L</span>']) }] },
   ]);
   return carte;
 }
 
+/* ---------- 2. La méthode « 1 L de solution » ---------- */
+function etape2(c) {
+  const carte = c.carte('2. Si tu as du mal : la méthode « 1 L de solution »');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <p>Méthode de substitution, pas la meilleure. Comme le titre massique ne dépend pas du volume de la solution, on peut en choisir un comme on veut : <b>on prend 1 L</b>.</p>
+      <div class="rc-chaine">
+        <div class="rc-maillon"><b>1 L</b><small>de solution</small></div><div class="rc-par">× ρ →</div>
+        <div class="rc-maillon"><b>950 g</b><small>de solution</small></div><div class="rc-par">× t →</div>
+        <div class="rc-maillon"><b>266 g</b><small>de NH<sub>3</sub></small></div><div class="rc-par">÷ M →</div>
+        <div class="rc-maillon"><b>15,6 mol</b><small>de NH<sub>3</sub></small></div><div class="rc-par">dans 1 L →</div>
+        <div class="rc-maillon"><b>c = 15,6 mol/L</b><small>c<sub>m</sub> = 266 g/L</small></div>
+      </div>
+      ${demo([`${mS} = ${rS} × V`, '= 950 × 1', '= 950 g', `${i('m', 'NH₃')} = t × ${mS}`, '= 0,28 × 950', `= 266 g, donc ${cm('NH₃')} = 266 g/L`, `${i('n', 'NH₃')} = ${fr(i('m', 'NH₃'), i('M', 'NH₃'))}`, `= ${fr('266', '17')}`, '≈ 15,6 mol dans 1 L, donc c ≈ 15,6 mol/L'])}
+    </div>`);
+  c.aToi(carte, [
+    { titre: 'Avec la méthode « 1 L de solution »', enonce: `<p>Acide sulfurique commercial : 96 %, d = 1,84 ; M<sub>H₂SO₄</sub> = 98,1 g/mol. On prend 1 L de solution.</p>
+        <div class="rc-chaine"><div class="rc-maillon"><b>1 L</b><small>de solution</small></div><div class="rc-par">× ρ →</div><div class="rc-maillon"><b>?</b><small>g de solution</small></div><div class="rc-par">× t →</div>
+        <div class="rc-maillon"><b>?</b><small>g de H<sub>2</sub>SO<sub>4</sub></small></div><div class="rc-par">÷ M →</div><div class="rc-maillon"><b>?</b><small>mol dans 1 L</small></div></div>`, parties: [
+      { type: 'champs', q: 'Complète la chaîne.', champs: [
+        { label: `${mS} =`, valeur: 1840, unite: 'g', rel: .005 },
+        { label: `${i('m', 'H₂SO₄')} =`, valeur: 0.96 * 1840, unite: `g ${CALC}`, rel: .01 },
+        { label: `${i('c', 'H₂SO₄')} =`, valeur: 0.96 * 1840 / 98.1, unite: `mol/L ${CALC}`, rel: .015 }],
+        diag: vs => (Math.abs(vs[0] - 1.84) < .01 ? 'Pour 1 L = 1 000 mL de solution : m = 1,84 g/mL × 1 000 mL = 1 840 g.' : Math.abs(vs[1] - 96 * 1840) < 100 ? '96 % s\'écrit 0,96.' : null),
+        solution: demo([`${mS} = ${rS} × V = 1 840 × 1 = 1 840 g`, `${i('m', 'H₂SO₄')} = 0,96 × 1 840 ≈ 1 766 g`, `${i('n', 'H₂SO₄')} = ${fr('1 766', '98,1')} ≈ 18,0 mol dans 1 L`, `donc ${i('c', 'H₂SO₄')} ≈ <span class="c">18,0 mol/L</span>`]) }] },
+  ]);
+  return carte;
+}
+
+/* ---------- À retenir ---------- */
 function aRetenir(c) {
   const carte = c.carte('À retenir');
-  c.ajouter(carte, `<div class="cle"><p><b class="cle-titre">Facteur de dilution.</b> f = c<sub>mère</sub> / c<sub>fille</sub> = V<sub>fille</sub> / V<sub>mère</sub> (f &gt; 1) &nbsp; OU &nbsp; c<sub>mère</sub> × V<sub>mère</sub> = c<sub>fille</sub> × V<sub>fille</sub>.</p></div>
-    <div class="cle"><p><b class="cle-titre">Protocole ♡.</b> Prélever à l'aide d'une pipette jaugée 10,0 mL de la solution mère, les introduire dans une fiole jaugée de 50,0 mL et compléter avec de l'eau distillée jusqu'au trait de jauge.</p></div>
-    <div class="cle"><p><b class="cle-titre">Schéma d'abord.</b> Les noms de l'énoncé sur la pipette et sur la fiole, puis la formule avec ces noms.</p></div>
+  c.ajouter(carte, `<div class="cle"><p><b class="cle-titre">Définition.</b> t = ${mE} / ${mS}, sans unité (× 100 pour un pourcentage : 28 % ⟺ t = 0,28).</p></div>
+    <div class="cle"><p><b class="cle-titre">La méthode, à refaire à chaque fois.</b> Pour un volume V quelconque de solution : ${mE} = ${cm()} × V (ou c × V × M) et ${mS} = ${rS} × V ; on remplace dans t et V se simplifie.</p></div>
+    <div class="cle"><p><b class="cle-titre">Unités.</b> ${cm()} et ${rS} en g/L ; d = 0,95 donne ${rS} = 950 g/L.</p></div>
     <div class="er-actions">
-      <a class="btn-primary" style="text-decoration:none" href="module_3_manip.html">Manipulation : la dilution →</a>
-      <a class="btn-secondary" style="text-decoration:none" href="module_3_questions.html">Questions sur la dilution</a>
-      <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#dilution">Fiche récapitulative</a>
+      <a class="btn-primary" style="text-decoration:none" href="module_3_questions.html">Questions sur le titre massique →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="module_4_cours.html">Module 4 : dilution</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html">Fiche récapitulative</a>
     </div>`);
   return carte;
 }
 
-new COURS.Cours(document.getElementById('etapes'), [etape1, aRetenir]);
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
 RC.menu('module_3_cours');
 </script>
 </body>

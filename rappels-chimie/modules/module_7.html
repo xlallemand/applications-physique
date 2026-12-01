@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 7 : exercices — Transformations acide-base</title>
+<title>Module 7 : exercices — Rappels de chimie</title>
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
 <link rel="stylesheet" href="../../assets/molecules.css">
@@ -56,7 +56,7 @@ function noterResultat(id, pts, max) {
 function liste() {
   if (window.DragDrop) DragDrop.cleanupGhosts();
   const res = lireResultats();
-  app.innerHTML = `<div class="er-card"><span class="er-badge">MODULE 6</span><h2 class="er-titre">Exercices</h2>
+  app.innerHTML = `<div class="er-card"><span class="er-badge">MODULE 7</span><h2 class="er-titre">Exercices</h2>
       <div class="cle" style="margin:8px 0 12px"><p><b class="cle-titre">Les exercices 1 à 8 de la feuille</b>, avec la même numérotation, puis l'exercice à questions complexes « Magnésium et montgolfière ».</p></div>
       <p class="er-contexte">Choisis un exercice. Garde ta calculatrice à portée de main : tableaux d'avancement à compléter, réactions à équilibrer, schémas de dilution à remplir avec les noms de l'énoncé. La <b>correction détaillée</b> de chaque question est toujours disponible.</p>
       <p class="er-petit" style="margin-top:8px">Barème de chaque question : 2 points juste du premier coup, 1 point après une erreur, 0 point si tu regardes la correction.</p></div>
@@ -74,7 +74,7 @@ function liste() {
 function exercice(i) {
   if (window.DragDrop) DragDrop.cleanupGhosts();
   const e = EX[i], max = e.parties.length * 2;
-  app.innerHTML = `<div class="er-card"><div class="ph-ex-nav"><span class="er-badge" style="margin:0">MODULE 6 · EXERCICE ${e.id.slice(1)}</span>
+  app.innerHTML = `<div class="er-card"><div class="ph-ex-nav"><span class="er-badge" style="margin:0">MODULE 7 · EXERCICE ${e.id.slice(1)}</span>
       <button type="button" class="ph-retour-liste" data-a="liste">← Liste des exercices</button></div>
       <h2 class="er-titre" style="margin-top:8px">${e.titre}</h2></div>
     <div class="er-card ph-contexte">${e.contexte}</div>
@@ -105,7 +105,7 @@ function exercice(i) {
 }
 
 liste();
-RC.menu('module_6');
+RC.menu('module_7');
 </script>
 </body>
 </html>

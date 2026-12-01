@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 5 : animation, un solide ionique se dissout — Rappels de chimie</title>
+<meta name="description" content="Animation lente : un solide ionique se sépare en ses ions dans l'eau ; on compte les ions pour comprendre pourquoi [ion] = nombre stœchiométrique × c.">
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="rc.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="rc.js"></script>
+<script src="atelier.js"></script>
+<script src="anim-dissolution.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 5 · ANIMATION</span>
+    <h2 class="er-titre">Un solide ionique se dissout</h2>
+    <p class="er-contexte">Pourquoi la concentration d'un ion vaut-elle son <b>nombre stœchiométrique</b> × la concentration en soluté apporté ? Regarde le solide se séparer en ions, et compte.</p>
+  </div>
+  <div class="er-card">
+    <div class="rc-ad-etapes">
+      <div><h4>1. Le solide</h4><p>Un <b>empilement</b> d'ions positifs et négatifs, en proportions fixées par sa formule : CuCl<sub>2</sub> contient <b>1</b> ion Cu<sup>2+</sup> pour <b>2</b> ions Cl<sup>−</sup>.</p></div>
+      <div><h4>2. Dans l'eau</h4><p>Les ions se <b>détachent</b> et se dispersent <b>séparément</b> : chaque CuCl<sub>2</sub> dissous donne 1 ion Cu<sup>2+</sup> et 2 ions Cl<sup>−</sup>.</p></div>
+      <div><h4>3. On compte</h4><p>Les compteurs sous le bécher : il y a toujours <b>2 fois plus</b> d'ions Cl<sup>−</sup> que de CuCl<sub>2</sub> dissous.</p></div>
+    </div>
+    <div id="anim" class="rc-ad-page"></div>
+    <div class="er-actions"><a class="btn-secondary" href="module_5_cours.html">← Retour au cours</a><a class="btn-secondary" href="module_5_simulation.html">Atelier : dissolution</a></div>
+  </div>
+</div>
+
+<script>
+/* Page facultative, ouverte depuis le cours (« Voir l'animation ») : animation de RC.animDissolution
+   avec le choix du solide et l'explication sous le bécher. */
+RC.menu('module_5_cours');
+RC.animDissolution(document.getElementById('anim'), { solide: 'CuCl2', choix: true, texte: true });
+</script>
+</body>
+</html>

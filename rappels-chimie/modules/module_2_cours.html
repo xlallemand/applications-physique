@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 2 : formules et pourcentage massique — Rappels de chimie</title>
+<title>Module 2 : utiliser les formules — Rappels de chimie</title>
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
 <link rel="stylesheet" href="rc.css">
@@ -18,8 +18,8 @@
 <div class="er-page">
   <div class="er-card">
     <span class="er-badge">MODULE 2 · COURS</span>
-    <h2 class="er-titre">Formules et pourcentage massique</h2>
-    <p class="er-contexte">Écrire une formule <b>avec ses indices</b>, isoler la grandeur cherchée, puis calculer un <b>pourcentage massique</b> à partir de la concentration, de la masse molaire et de la masse volumique : un calcul très utilisé ensuite.</p>
+    <h2 class="er-titre">Utiliser les formules</h2>
+    <p class="er-contexte">Deux réflexes pour tous les calculs de chimie : <b>mettre les indices</b>, puis partir de la <b>formule de base</b>, <b>entourer</b> la grandeur cherchée et l'<b>isoler</b>.</p>
   </div>
   <div id="etapes"></div>
 </div>
@@ -27,40 +27,36 @@
 <script>
 /* ============================================================
    Cours par étapes (assets/cours.js)
-   1. Mettre les indices et isoler la grandeur (trois façons ; c ↔ cm)
-   2. Pourcentage massique : la bonne méthode (volume V quelconque),
-      puis la méthode « 1 L de solution » pour qui a du mal
+   1. Premier point : mettre les indices
+   2. Deuxième point : connaître la formule de base (ou la retrouver avec les
+      unités), entourer la grandeur cherchée (dans la formule de départ aussi)
+      et l'isoler ; ou trouver directement avec les unités ; c ↔ cm et son
+      moyen mnémotechnique. Jamais les trois formes apprises par cœur.
    · À retenir
    ============================================================ */
 const { exemple } = COURS;
-const { f, fr, demo, CALC, NB } = RC;
+const { fr, demo, CALC } = RC;
 const o = (id, label) => ({ id, label });
 const i = (g, x) => `${g}<sub>${x}</sub>`;            // grandeur avec son indice : i('m', 'Fe')
 const rho = x => i('ρ', x);
 const cm = x => `c<sub>m${x ? ' ' + x : ''}</sub>`;
+const E = x => `<span class="rc-entoure">${x}</span>`; // grandeur cherchée, entourée
 
-/* ---------- 1. Indices et grandeur isolée ---------- */
+/* ---------- 1. Les indices ---------- */
 function etape1(c) {
-  const carte = c.carte('1. Mettre les indices et isoler la grandeur');
+  const carte = c.carte('1. Premier point : mettre les indices');
   c.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p><b class="cle-titre">Sur une copie, mettre des indices.</b> Chaque grandeur porte l'indice de l'espèce ou de la solution dont elle parle :</p>
+      <div class="cle"><p><b class="cle-titre">Sur une copie, chaque grandeur porte un indice</b> : l'espèce ou la solution dont elle parle.</p>
         <p class="rc-formule">${i('n', 'Fe')} = ${fr(i('m', 'Fe'), i('M', 'Fe'))} &nbsp;&nbsp; ${i('c', 'NaCl')} = ${fr(i('n', 'NaCl'), i('V', 'solution'))} &nbsp;&nbsp; ${rho('eau')} = ${fr(i('m', 'eau'), i('V', 'eau'))}</p></div>
-      <p>Pour <b>isoler</b> la grandeur cherchée, trois façons :</p>
-      <div class="rc-trois">
-        <div><h4>Par cœur</h4><p>n = m / M, m = n × M, M = m / n.</p></div>
-        <div><h4>Avec les unités</h4><p>M est en g/mol, donc M = m / n (des grammes divisés par des moles).</p></div>
-        <div><h4>Avec les maths</h4><p>On entoure la grandeur cherchée et on l'isole :</p>${demo([`${i('n', 'Fe')} = ${fr(i('m', 'Fe'), i('M', 'Fe'))}`, `⟺ <span class="rc-entoure">${i('m', 'Fe')}</span> = ${i('n', 'Fe')} × ${i('M', 'Fe')}`])}</div>
-      </div>
-      <p>Vérifie les unités lors de l'application numérique : même unité à gauche et à droite.</p>
-      <p><b>Concentration molaire ↔ massique</b> : on utilise la masse molaire, encore de trois façons.</p>
-      <div class="rc-trois">
-        <div><h4>Avec les maths</h4>${demo([`${cm()} = ${fr('m', 'V')}`, '> or m = n × M, donc :', `${cm()} = ${fr('n × M', 'V')}`, '= c × M'])}</div>
-        <div><h4>Avec les unités</h4><p>g/L → mol/L : M est en g/mol, donc on divise par M (on enlève les g, on ajoute les mol) :</p><p class="rc-formule">${cm()} × ${fr('1', 'M')} = c</p></div>
-        <div><h4>Par cœur ♡</h4><p class="rc-formule">${cm()} = c × M</p><p class="rc-formule">c = ${fr(cm(), 'M')}</p></div>
-      </div>
+      <p>Les indices évitent de mélanger des grandeurs qui portent la même lettre :</p>
+      <ul>
+        <li>la masse de l'espèce ${i('m', 'espèce')} et la masse de la solution ${i('m', 'solution')} ;</li>
+        <li>le volume de la solution ${i('V', 'solution')} (dans une concentration) et le volume d'une espèce ${i('V', 'espèce')} (dans une masse volumique) ;</li>
+        <li>pour un ion, on écrit sa concentration entre crochets : [Cu<sup>2+</sup>].</li>
+      </ul>
     </div>
-    ${exemple(`<p>Quelle masse de fer contiennent 0,25 mol de fer ? M<sub>Fe</sub> = 55,8 g/mol.</p>
-      ${demo([`${i('n', 'Fe')} = ${fr(i('m', 'Fe'), i('M', 'Fe'))}`, `⟺ ${i('m', 'Fe')} = ${i('n', 'Fe')} × ${i('M', 'Fe')}`, '> application numérique (mol × g/mol = g) :', '= 0,25 × 55,8', '≈ <span class="c">14 g</span> (2 chiffres significatifs, comme 0,25)'])}`)}`);
+    ${exemple(`<p>On dissout 2,0 g de glucose dans une fiole jaugée de 250 mL.</p>
+      ${demo([`${cm('glucose')} = ${fr(i('m', 'glucose'), i('V', 'solution'))}`, '> la masse du glucose, le volume de la solution (250 mL = 0,250 L) :', `= ${fr('2,0', '0,250')}`, '= <span class="c">8,0 g/L</span>'])}`)}`);
   c.aToi(carte, [
     { parties: [{ type: 'choix', q: 'On dissout du glucose dans de l\'eau. Quelle écriture de la concentration massique du glucose est juste sur une copie ?', colonne: true,
       options: [o('ok', `${cm('glucose')} = ${fr(i('m', 'glucose'), i('V', 'solution'))}`), o('sans', `${cm()} = ${fr('m', 'V')}`),
@@ -69,83 +65,55 @@ function etape1(c) {
         vesp: 'Le volume est celui de la <b>solution</b>, pas celui du glucose : c<sub>m espèce</sub> = m<sub>espèce</sub> / V<sub>solution</sub>.',
         rho: 'ρ est une masse volumique : masse d\'une espèce divisée par le volume de <b>cette même espèce</b>. Ici, on cherche la concentration massique c<sub>m</sub>.' },
       solution: `<p>${cm('glucose')} = ${fr(i('m', 'glucose'), i('V', 'solution'))} : la masse de l'espèce dissoute par le volume de la solution.</p>` }] },
-    { parties: [{ type: 'choix', q: `${i('c', 'NaCl')} = ${fr(i('n', 'NaCl'), i('V', 'solution'))} &nbsp;⟺&nbsp; ${i('V', 'solution')} = ?`,
-      options: [o('ok', fr(i('n', 'NaCl'), i('c', 'NaCl'))), o('fois', `${i('c', 'NaCl')} × ${i('n', 'NaCl')}`), o('inv', fr(i('c', 'NaCl'), i('n', 'NaCl')))], bonne: 'ok',
-      indices: { fois: 'Vérifie avec les unités : mol/L × mol ne donne pas des litres.', inv: 'Vérifie avec les unités : (mol/L) / mol = 1/L, pas des litres. Il faut mol / (mol/L) = L.' },
-      solution: `<p>${i('V', 'solution')} = ${fr(i('n', 'NaCl'), i('c', 'NaCl'))} (mol divisées par des mol/L : des L).</p>` }] },
-    { parties: [{ type: 'nombre', q: `Une solution de glucose C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> (M = 180 g/mol) a une concentration c = 0,050 mol/L. Calcule sa concentration massique.`,
-      label: `${cm('glucose')} =`, valeur: 9.0, unite: `g/L ${CALC}`, rel: .01,
-      diag: v => (Math.abs(v - 0.05 / 180) < 1e-5 ? `Tu as divisé : ${cm()} = c × M (mol/L × g/mol = g/L).` : Math.abs(v - 9000) < 1 ? 'Vérifie la place de la virgule : 0,050 × 180.' : null),
-      solution: demo([`${cm('glucose')} = ${i('c', 'glucose')} × ${i('M', 'glucose')}`, '= 0,050 × 180', `= <span class="c">9,0 g/L</span>`]) }] },
-    { parties: [{ type: 'nombre', q: 'Quelle quantité de matière de chlorure de sodium contiennent 5,85 g de NaCl (M = 58,5 g/mol) ?',
-      label: `${i('n', 'NaCl')} =`, valeur: 0.100, unite: `mol ${CALC}`, rel: .01,
-      diag: v => (Math.abs(v - 5.85 * 58.5) < 1 ? 'Tu as multiplié : n = m / M (g divisés par g/mol : des mol).' : Math.abs(v - 10) < .1 ? 'Tu as calculé M / m : c\'est m qu\'on divise par M.' : null),
-      solution: demo([`${i('n', 'NaCl')} = ${fr(i('m', 'NaCl'), i('M', 'NaCl'))}`, `= ${fr('5,85', '58,5')}`, '= <span class="c">0,100 mol</span>']) }] },
+    { parties: [{ type: 'choix', q: 'On verse 50 mL d\'éthanol pur dans un bécher. Quelle écriture de sa masse volumique est juste ?', colonne: true,
+      options: [o('ok', `${rho('éthanol')} = ${fr(i('m', 'éthanol'), i('V', 'éthanol'))}`), o('sol', `${rho('éthanol')} = ${fr(i('m', 'éthanol'), i('V', 'solution'))}`), o('sans', `ρ = ${fr('m', 'V')}`)], bonne: 'ok',
+      indices: { sol: 'Une masse volumique : la masse d\'une espèce divisée par le volume de <b>cette même espèce</b>.', sans: 'La formule est juste, mais <b>sans indice</b>.' },
+      solution: `<p>${rho('éthanol')} = ${fr(i('m', 'éthanol'), i('V', 'éthanol'))}</p>` }] },
   ]);
   return carte;
 }
 
-/* ---------- 2. Pourcentage massique ---------- */
+/* ---------- 2. Retrouver la formule, entourer, isoler ---------- */
 function etape2(c) {
-  const carte = c.carte('2. Le pourcentage massique (titre massique)');
-  const mE = i('m', 'espèce'), mS = i('m', 'solution'), rS = rho('solution');
+  const carte = c.carte('2. Deuxième point : retrouver la formule, puis isoler la grandeur');
   c.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p><b class="cle-titre">Définition.</b> Le <b>pourcentage massique</b> (aussi appelé <b>titre massique</b>, noté t) est le pourcentage de la masse de l'espèce par rapport à la masse totale :</p>
-        <p class="rc-formule">t = ${fr(mE, mS)}</p>
-        <p>t n'a pas d'unité ; en pourcentage, on multiplie par 100 (28 % ⟺ t = 0,28). On le calcule souvent à partir de la masse volumique ρ<sub>solution</sub> : c'est <b>fondamental</b>, on s'en sert tout au long de l'année.</p></div>
-      <p><b>Méthode avec un volume V quelconque</b> <span class="rc-bonne">la bonne méthode</span> : on prend un volume V de solution, sans lui donner de valeur.</p>
-      ${demo(['t = ' + fr(mE, mS), `> la masse de l'espèce et la masse de la solution, pour le même volume V :`, `> ${mE} = ${cm()} × V &nbsp;et&nbsp; ${mS} = ${rS} × V`,
-        `t = ${fr(`${cm()} × V`, `${rS} × V`)}`, `> V se simplifie :`, `= ${fr(cm(), rS)}`, `> et avec ${cm()} = c × M :`, `= ${fr('c × M', rS)}`])}
-      <p>Dans l'autre sens : ${cm()} = t × ${rS}, puis c = ${fr(cm(), 'M')}.</p>
-      <div class="crs-attention callout-danger"><p><b class="cle-titre">Attention aux unités.</b> ${cm()} et ${rS} dans la <b>même unité</b> (g/L) ; t n'a pas d'unité. Avec une densité d = 0,95 : ${rS} = 0,95 g/mL = 950 g/L (pas 0,95 g/L).</p></div>
+      <p><b>a. Connaître chaque formule de base</b>, ou la <b>retrouver avec les unités</b> :</p>
+      <div class="crs-defile"><table class="crs-tab rc-tab-base"><thead><tr><th>Formule de base</th><th>Retrouvée avec les unités</th></tr></thead><tbody>
+        <tr><td>n = ${fr('m', 'M')}</td><td>M en g/mol : M = ${fr('m', 'n')} (des g divisés par des mol)</td></tr>
+        <tr><td>c = ${fr('n', `${i('V', 'solution')}`)}</td><td>c en mol/L : des mol divisées par des L</td></tr>
+        <tr><td>${cm()} = ${fr('m', `${i('V', 'solution')}`)}</td><td>${cm()} en g/L : des g divisés par des L</td></tr>
+        <tr><td>ρ = ${fr('m', 'V')}</td><td>ρ en g/mL : des g divisés par des mL</td></tr>
+        <tr><td>n = ${fr('V', 'V<sub>m</sub>')}</td><td>V<sub>m</sub> en L/mol : V<sub>m</sub> = ${fr('V', 'n')}</td></tr>
+      </tbody></table></div>
+      <p><b>b. On entoure la grandeur cherchée</b>, dans la formule de départ aussi, <b>puis on l'isole</b>.</p>
+      <div class="crs-attention callout-danger"><p><b class="cle-titre">Surtout pas</b> apprendre par cœur toutes les formes d'une formule (n = m / M, m = n × M, M = m / n) : on les mélange. Une seule formule de base, puis on isole.</p></div>
+      <p><b>c. On peut aussi trouver directement avec les unités</b> : une masse en g s'obtient avec des mol × g/mol, donc m = n × M.</p>
+      <p>Lors de l'application numérique, on vérifie les unités : la même à gauche et à droite.</p>
     </div>
-    ${exemple(`<p>Exercice 8 : une solution commerciale d'ammoniac NH<sub>3</sub> a une densité d = 0,95 et un pourcentage massique de 28 %. M<sub>H</sub> = 1 g/mol, M<sub>N</sub> = 14 g/mol.</p>
-      ${demo([`> densité : ${rho('solution')} = 0,95 g/mL = 950 g/L ; t = 0,28 ; M<sub>NH₃</sub> = 14 + 3 × 1 = 17 g/mol`,
-        `${cm('NH₃')} = t × ${rS}`, '= 0,28 × 950', '= <span class="c">266 g/L</span>',
-        `${i('c', 'NH₃')} = ${fr(cm('NH₃'), i('M', 'NH₃'))}`, `= ${fr('266', '17')}`, '≈ <span class="c">15,6 mol/L</span>'])}`, 'Exemple : la bonne méthode')}
+    ${exemple(`<p>Quelle masse de fer contiennent 0,25 mol de fer ? M<sub>Fe</sub> = 55,8 g/mol.</p>
+      ${demo(['> on cherche la masse : on l\'entoure dans la formule de base', `${i('n', 'Fe')} = ${fr(E(i('m', 'Fe')), i('M', 'Fe'))}`, '> on l\'isole :', `⟺ ${E(i('m', 'Fe'))} = ${i('n', 'Fe')} × ${i('M', 'Fe')}`, '> application numérique (mol × g/mol = g) :', '= 0,25 × 55,8', '≈ <span class="c">14 g</span> (2 chiffres significatifs, comme 0,25)'])}`)}
     <div class="cours-bloc">
-      <p><b>Si tu as du mal : la méthode « 1 L de solution »</b> (méthode de substitution, pas la meilleure). Comme le pourcentage massique ne dépend pas du volume de la solution, on peut en choisir un comme on veut : <b>on prend 1 L</b>.</p>
-      <div class="rc-chaine">
-        <div class="rc-maillon"><b>1 L</b><small>de solution</small></div><div class="rc-par">× ρ →</div>
-        <div class="rc-maillon"><b>950 g</b><small>de solution</small></div><div class="rc-par">× t →</div>
-        <div class="rc-maillon"><b>266 g</b><small>de NH<sub>3</sub></small></div><div class="rc-par">÷ M →</div>
-        <div class="rc-maillon"><b>15,6 mol</b><small>de NH<sub>3</sub></small></div><div class="rc-par">dans 1 L →</div>
-        <div class="rc-maillon"><b>c = 15,6 mol/L</b><small>c<sub>m</sub> = 266 g/L</small></div>
+      <p><b>Concentration molaire ↔ massique</b> : on passe par la masse molaire.</p>
+      <div class="rc-trois">
+        <div><h4>Avec les maths</h4>${demo([`${cm()} = ${fr('m', 'V')}`, '> or m = n × M, donc :', `${cm()} = ${fr('n × M', 'V')}`, '= c × M'])}</div>
+        <div><h4>Avec les unités</h4><p>mol/L → g/L : M est en g/mol, donc on multiplie par M (les mol s'en vont, les g arrivent) :</p><p class="rc-formule">c × M = ${cm()}</p></div>
+        <div><h4>Moyen mnémotechnique</h4>${RC.mnemo()}</div>
       </div>
-      ${demo([`${mS} = ${rS} × V = 950 × 1 = 950 g`, `${i('m', 'NH₃')} = 0,28 × 950 = 266 g, donc ${cm('NH₃')} = 266 g/L`, `${i('c', 'NH₃')} = ${fr(cm('NH₃'), i('M', 'NH₃'))} = ${fr('266', '17')} ≈ 15,6 mol/L`])}
+      <p>Pour c, on entoure c dans ${cm()} = ${E('c')} × M et on l'isole : ${E('c')} = ${fr(cm(), 'M')}.</p>
     </div>`);
   c.aToi(carte, [
-    { titre: 'La bonne méthode, étape par étape', parties: [
-      { type: 'choix', q: 'Quelle est la définition du titre massique t ?', options: [o('ok', `t = ${fr(mE, mS)}`), o('inv', `t = ${fr(mS, mE)}`), o('fois', `t = ${mE} × ${mS}`)], bonne: 'ok',
-        indices: { inv: 'Les masses sont inversées : t est la part de l\'espèce dans la solution, la masse de l\'espèce est au numérateur (t est plus petit que 1).', fois: 'Un titre massique est un quotient de deux masses, sans unité.' },
-        solution: `<p>t = ${fr(mE, mS)}</p>` },
-      { type: 'choix', q: `Exprime ${mE} avec la concentration massique ${cm()} et le volume V de solution.`, options: [o('ok', `${mE} = ${cm()} × V`), o('div', `${mE} = ${fr(cm(), 'V')}`), o('n', `${mE} = c × V`)], bonne: 'ok',
-        indices: { div: `${cm()} = ${fr('m', 'V')}, donc m = ${cm()} × V (et pas ${cm()} / V).`, n: 'c × V est une quantité de matière n (en mol), pas une masse.' },
-        solution: `<p>${mE} = ${cm()} × V</p>` },
-      { type: 'choix', q: `Exprime ${mS} avec la masse volumique ${rS} et le même volume V.`, options: [o('ok', `${mS} = ${rS} × V`), o('div', `${mS} = ${fr(rS, 'V')}`), o('inv', `${mS} = ${fr('V', rS)}`)], bonne: 'ok',
-        indices: { div: `ρ = ${fr('m', 'V')}, donc m = ρ × V (et pas ρ / V).`, inv: `ρ = ${fr('m', 'V')}, donc m = ρ × V.` },
-        solution: `<p>${mS} = ${rS} × V</p>` },
-      { type: 'choix', q: 'Remplace les deux masses dans t et simplifie.', colonne: true,
-        options: [o('ok', `t = ${fr(`${cm()} × V`, `${rS} × V`)} = ${fr(cm(), rS)}`), o('fois', `t = ${fr(`${cm()} × V`, `${rS} × V`)} = ${cm()} × ${rS}`), o('inv', `t = ${fr(`${cm()} × V`, `${rS} × V`)} = ${fr(rS, cm())}`)], bonne: 'ok',
-        indices: { fois: `Seul V se simplifie : ${cm()} reste au numérateur et ${rS} au dénominateur.`, inv: `Seul V se simplifie : ${cm()} reste au numérateur et ${rS} au dénominateur.` },
-        solution: `<p>t = ${fr(cm(), rS)} = ${fr('c × M', rS)}</p>` }] },
-    { titre: 'Acide chlorhydrique commercial', enonce: '<p>L\'étiquette d\'une solution commerciale d\'acide chlorhydrique (chlorure d\'hydrogène HCl dissous) indique : 37 %, d = 1,19. M<sub>HCl</sub> = 36,5 g/mol.</p>', parties: [
-      { type: 'nombre', q: 'Calcule la concentration massique en HCl.', label: `${cm('HCl')} =`, valeur: 0.37 * 1190, unite: `g/L ${CALC}`, rel: .01,
-        diag: v => (Math.abs(v - 0.37 * 1.19) < .01 ? `${rS} doit être en g/L, comme ${cm()} : d = 1,19 donne ${rS} = 1,19 g/mL = 1 190 g/L.`
-          : Math.abs(v - 37 * 1190) < 50 ? '37 % s\'écrit t = 0,37 (pas 37).' : Math.abs(v - 1190 / 0.37) < 10 ? `${cm()} = t × ${rS} : on multiplie.` : null),
-        solution: demo([`${cm('HCl')} = t × ${rS}`, '= 0,37 × 1 190', '≈ <span class="c">440 g/L</span>']) },
-      { type: 'nombre', q: 'Calcule la concentration molaire en HCl.', label: `${i('c', 'HCl')} =`, valeur: 0.37 * 1190 / 36.5, unite: `mol/L ${CALC}`, rel: .015,
-        diag: v => (Math.abs(v - 0.37 * 1190 * 36.5) < 100 ? `Tu as multiplié : c = ${cm()} / M (g/L divisés par g/mol : des mol/L).` : null),
-        solution: demo([`${i('c', 'HCl')} = ${fr(cm('HCl'), i('M', 'HCl'))}`, `= ${fr('440', '36,5')}`, '≈ <span class="c">12 mol/L</span>']) }] },
-    { titre: 'Avec la méthode « 1 L de solution »', enonce: `<p>Acide sulfurique commercial : 96 %, d = 1,84 ; M<sub>H₂SO₄</sub> = 98,1 g/mol. On prend 1 L de solution.</p>
-        <div class="rc-chaine"><div class="rc-maillon"><b>1 L</b><small>de solution</small></div><div class="rc-par">× ρ →</div><div class="rc-maillon"><b>?</b><small>g de solution</small></div><div class="rc-par">× t →</div>
-        <div class="rc-maillon"><b>?</b><small>g de H<sub>2</sub>SO<sub>4</sub></small></div><div class="rc-par">÷ M →</div><div class="rc-maillon"><b>?</b><small>mol dans 1 L</small></div></div>`, parties: [
-      { type: 'champs', q: 'Complète la chaîne.', champs: [
-        { label: `${mS} =`, valeur: 1840, unite: 'g', rel: .005 },
-        { label: `${i('m', 'H₂SO₄')} =`, valeur: 0.96 * 1840, unite: `g ${CALC}`, rel: .01 },
-        { label: `${i('c', 'H₂SO₄')} =`, valeur: 0.96 * 1840 / 98.1, unite: `mol/L ${CALC}`, rel: .015 }],
-        diag: vs => (Math.abs(vs[0] - 1.84) < .01 ? 'Pour 1 L = 1 000 mL de solution : m = 1,84 g/mL × 1 000 mL = 1 840 g.' : Math.abs(vs[1] - 96 * 1840) < 100 ? '96 % s\'écrit 0,96.' : null),
-        solution: demo([`${mS} = ${rS} × V = 1 840 × 1 = 1 840 g`, `${i('m', 'H₂SO₄')} = 0,96 × 1 840 ≈ 1 766 g`, `${i('n', 'H₂SO₄')} = ${fr('1 766', '98,1')} ≈ 18,0 mol dans 1 L`, `donc ${i('c', 'H₂SO₄')} ≈ <span class="c">18,0 mol/L</span>`]) }] },
+    { parties: [{ type: 'choix', q: `On cherche le volume de solution. On l'entoure : ${i('c', 'NaCl')} = ${fr(i('n', 'NaCl'), E(i('V', 'solution')))}. On l'isole : ${E(i('V', 'solution'))} = ?`,
+      options: [o('ok', fr(i('n', 'NaCl'), i('c', 'NaCl'))), o('fois', `${i('c', 'NaCl')} × ${i('n', 'NaCl')}`), o('inv', fr(i('c', 'NaCl'), i('n', 'NaCl')))], bonne: 'ok',
+      indices: { fois: 'Vérifie avec les unités : mol/L × mol ne donne pas des litres.', inv: 'Vérifie avec les unités : (mol/L) / mol = 1/L, pas des litres. Il faut mol / (mol/L) = L.' },
+      solution: demo([`${i('c', 'NaCl')} = ${fr(i('n', 'NaCl'), E(i('V', 'solution')))}`, `⟺ ${E(i('V', 'solution'))} × ${i('c', 'NaCl')} = ${i('n', 'NaCl')}`, `⟺ ${E(i('V', 'solution'))} = ${fr(i('n', 'NaCl'), i('c', 'NaCl'))}`, '> unités : mol divisées par des mol/L, des L']) }] },
+    { parties: [{ type: 'nombre', q: 'Quelle quantité de matière de chlorure de sodium contiennent 5,85 g de NaCl (M = 58,5 g/mol) ?',
+      label: `${i('n', 'NaCl')} =`, valeur: 0.100, unite: `mol ${CALC}`, rel: .01,
+      diag: v => (Math.abs(v - 5.85 * 58.5) < 1 ? 'Tu as multiplié : n = m / M (g divisés par g/mol : des mol).' : Math.abs(v - 10) < .1 ? 'Tu as calculé M / m : c\'est m qu\'on divise par M.' : null),
+      solution: demo([`${E(i('n', 'NaCl'))} = ${fr(i('m', 'NaCl'), i('M', 'NaCl'))}`, `= ${fr('5,85', '58,5')}`, '= <span class="c">0,100 mol</span>']) }] },
+    { parties: [{ type: 'nombre', q: `Une solution de glucose C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> (M = 180 g/mol) a une concentration c = 0,050 mol/L. Calcule sa concentration massique.`,
+      label: `${cm('glucose')} =`, valeur: 9.0, unite: `g/L ${CALC}`, rel: .01,
+      diag: v => (Math.abs(v - 0.05 / 180) < 1e-5 ? `Tu as divisé : ${cm()} = c × M (« c m » à gauche, « c M » à droite).` : Math.abs(v - 9000) < 1 ? 'Vérifie la place de la virgule : 0,050 × 180.' : null),
+      solution: demo([`${cm('glucose')} = ${i('c', 'glucose')} × ${i('M', 'glucose')}`, '= 0,050 × 180', `= <span class="c">9,0 g/L</span>`]) }] },
   ]);
   return carte;
 }
@@ -153,12 +121,12 @@ function etape2(c) {
 /* ---------- À retenir ---------- */
 function aRetenir(c) {
   const carte = c.carte('À retenir');
-  c.ajouter(carte, `<div class="cle"><p><b class="cle-titre">Indices.</b> Sur une copie : ${i('n', 'Fe')} = ${i('m', 'Fe')} / ${i('M', 'Fe')}, ${cm('espèce')} = ${i('m', 'espèce')} / ${i('V', 'solution')}, ${i('c', 'espèce')} = ${i('n', 'espèce')} / ${i('V', 'solution')}. On isole la grandeur cherchée ; on vérifie les unités.</p></div>
-    <div class="cle"><p><b class="cle-titre">Molaire ↔ massique ♡.</b> ${cm()} = c × M &nbsp;et&nbsp; c = ${cm()} / M.</p></div>
-    <div class="cle"><p><b class="cle-titre">Pourcentage massique.</b> t = ${i('m', 'espèce')} / ${i('m', 'solution')} = ${cm()} / ρ<sub>solution</sub> = c × M / ρ<sub>solution</sub> ; ${cm()} et ρ<sub>solution</sub> en g/L ; t sans unité (× 100 pour un pourcentage).</p></div>
+  c.ajouter(carte, `<div class="cle"><p><b class="cle-titre">1. Indices.</b> Sur une copie : ${i('n', 'Fe')} = ${i('m', 'Fe')} / ${i('M', 'Fe')}, ${cm('espèce')} = ${i('m', 'espèce')} / ${i('V', 'solution')}, ${i('c', 'espèce')} = ${i('n', 'espèce')} / ${i('V', 'solution')}.</p></div>
+    <div class="cle"><p><b class="cle-titre">2. Formule de base, puis on isole.</b> On connaît la formule de base (ou on la retrouve avec les unités), on entoure la grandeur cherchée et on l'isole. On vérifie les unités.</p></div>
+    <div class="cle"><p><b class="cle-titre">Molaire ↔ massique.</b> ${cm()} = c × M : « c m » à gauche, « c M » à droite.</p></div>
     <div class="er-actions">
       <a class="btn-primary" style="text-decoration:none" href="module_2_questions.html">Questions sur les formules →</a>
-      <a class="btn-secondary" style="text-decoration:none" href="module_3_cours.html">Module 3 : dilution</a>
+      <a class="btn-secondary" style="text-decoration:none" href="module_3_cours.html">Module 3 : titre massique</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html">Fiche récapitulative</a>
     </div>`);
   return carte;

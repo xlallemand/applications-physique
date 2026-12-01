@@ -69,7 +69,7 @@ EXCEPTIONS = {
     'periode-frequence/module_2_manip': 'atelier',            # mesurer T et calculer f
     'titrage-ph/module_3a_equivalence': 'atelier',            # repérer le volume équivalent
     'transformations-acide-base/module_2_manip': 'atelier',   # manipulation de l'échange du proton H⁺
-    'rappels-chimie/module_3_manip': 'atelier',               # manipulation de la dilution (outil DILUTION)
+    'rappels-chimie/module_4_manip': 'atelier',               # manipulation de la dilution (outil DILUTION)
 }
 
 # Libellés par défaut des pages (mêmes que NOMS de assets/sommaire.js)

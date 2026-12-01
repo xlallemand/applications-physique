@@ -3,14 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 4 : questions, dissolution et concentration des ions — Rappels de chimie</title>
+<title>Module 4 : questions, dilution — Rappels de chimie</title>
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
 <link rel="stylesheet" href="rc.css">
+<link rel="stylesheet" href="../../assets/paillasse.css">
+<link rel="stylesheet" href="../../assets/dilution.css">
 <link rel="stylesheet" href="../../assets/sommaire.css">
 <script src="../../assets/sommaire.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="../../assets/paillasse.js"></script>
+<script src="../../assets/dilution.js"></script>
 <script src="rc.js"></script>
-<script src="atelier.js"></script>
 </head>
 <body>
 <div id="app-nav"></div>
@@ -20,107 +24,138 @@
 
 <script>
 /* ============================================================
-   10 questions tirées au hasard (banque de solides de atelier.js) :
-   équation de dissolution, concentration en soluté apporté, concentration
-   des ions, soluté à partir d'un ion, notation, masse à dissoudre,
-   chlorure de magnésium ([Cl⁻] = 2c).
-   Diagnostics : ion mal formé, eau dans les réactifs, charges, volume en mL,
-   coefficient oublié, notation [CuSO₄].
+   10 questions tirées au hasard : schéma avec les noms de l'énoncé
+   (DILUTION.schema), facteur de dilution, concentration de la solution
+   fille, volume à prélever, matériel, protocole, concentration massique
+   après dilution (exercice 3 : saccharose), dilution d'une solution
+   commerciale (lien avec le module 3).
+   Diagnostics : f inversé, c multipliée par f, éprouvette ou bécher
+   choisis, V_pipette et V_fiole échangés.
    ============================================================ */
-const { f, fr, demo, CALC, NB, fmt, cs, hasard, melanger } = RC;
+const { fr, demo, CALC, NB, fmt, cs, sci, hasard, melanger } = RC;
 const o = (id, label) => ({ id, label });
 const pres = (a, b, t) => Math.abs(a - b) <= (t || .02) * Math.abs(b);
 const diag = (v, l) => { const x = l.find(x => x && pres(v, x[0])); return x ? x[1] : null; };
-const aq = x => `${f(x)}(aq)`;
-const eq = s => `${f(s.F)}(s) → ${s.ions.map(i => `${i.n > 1 ? i.n + ' ' : ''}${aq(i.x)}`).join(' + ')}`;
-const avecCoef = () => hasard(RC.SOLIDES.filter(s => s.ions.some(i => i.n > 1)));
-const solide = () => hasard(RC.SOLIDES);
-const ionMult = s => s.ions.find(i => i.n > 1) || s.ions[1];
-
-/* ---------- équation de dissolution ---------- */
-function equation() {
-  const s = avecCoef(), im = ionMult(s), autre = s.ions.find(i => i !== im);
-  const [corps, ch] = im.x.split('^');
-  const mal = `${f(s.F)}(s) → ${s.ions.map(i => i === im ? aq(`${/\d/.test(corps) ? `(${corps})` : corps}${im.n}^${ch}`) : `${i.n > 1 ? i.n + ' ' : ''}${aq(i.x)}`).join(' + ')}`;
-  const eau = `${f(s.F)}(s) + H<sub>2</sub>O → ${s.ions.map(i => `${i.n > 1 ? i.n + ' ' : ''}${aq(i.x)}`).join(' + ')}`;
-  const sansCoef = `${f(s.F)}(s) → ${s.ions.map(i => aq(i.x)).join(' + ')}`;
-  return { theme: 'Équation de dissolution', enonce: `<p>On dissout ${RC.du(s.nom)} ${f(s.F)} dans l'eau.</p>`,
-    parties: [{ type: 'choix', q: 'Quelle est l\'équation de dissolution ?', colonne: true,
-      options: [o('ok', eq(s)), o('mal', mal), o('eau', eau), o('sc', sansCoef)], bonne: 'ok',
-      indices: { mal: `Le nombre d'ions s'écrit <b>devant</b> l'ion : ${im.n} ${f(im.x)}. L'ion ${f(im.x)} garde sa formule.`, eau: 'L\'eau n\'est pas un réactif de la dissolution (on peut l\'écrire au-dessus de la flèche).',
-        sc: `Compte les atomes et les charges : ${f(s.F)} contient ${im.n} ions ${f(im.x)} pour ${autre.n > 1 ? autre.n + ' ions' : 'un ion'} ${f(autre.x)}.` },
-      solution: `<p class="rc-formule">${eq(s)}</p>` }] };
+const C = v => DILUTION.texteC(v);
+// notations des énoncés : mère, fille
+const NOTA = [
+  ['c<sub>0</sub>', 'V<sub>0</sub>', 'c<sub>1</sub>', 'V<sub>1</sub>', 'S<sub>0</sub>', 'S<sub>1</sub>'], ['c', 'V', 'c′', 'V<sub>fiole</sub>', 'S', 'S′'],
+  ['c<sub>mère</sub>', 'V<sub>mère</sub>', 'c<sub>fille</sub>', 'V<sub>fille</sub>', 'S<sub>mère</sub>', 'S<sub>fille</sub>'], ['c<sub>i</sub>', 'V<sub>i</sub>', 'c<sub>f</sub>', 'V<sub>f</sub>', 'S<sub>i</sub>', 'S<sub>f</sub>'],
+  ['c<sub>A</sub>', 'V<sub>A</sub>', 'c<sub>B</sub>', 'V<sub>B</sub>', 'A', 'B']];
+const COUPLES = [[5, 50], [10, 100], [20, 200], [25, 250], [5, 100], [10, 200], [10, 50], [20, 100], [25, 100], [10, 250], [5, 250], [25, 50], [5, 200]];
+function situation() {
+  const [VM, VF] = hasard(COUPLES), f = VF / VM, n = hasard(NOTA);
+  let cM, essai = 0;
+  // c mère et c fille s'écrivent exactement avec 2 chiffres significatifs
+  do { cM = +(hasard([1.0, 2.0, 5.0, 1.5, 4.0, 2.5, 3.0, 6.0, 8.0]) * Math.pow(10, hasard([-3, -2, -1]))).toPrecision(2); }
+  while (Math.abs(+(cM / f).toPrecision(2) - cM / f) > 1e-9 * cM / f && ++essai < 200);
+  return { VM, VF, f, cM, cF: cM / f, n, u: 'mol/L' };
 }
 
-/* ---------- concentration en soluté apporté ---------- */
-function solute() {
-  const s = solide(), c = hasard([0.050, 0.10, 0.20, 0.25]), V = hasard([100, 200, 250, 500]), m = +(c * V / 1000 * s.M).toPrecision(3), cv = m / s.M / (V / 1000);
-  return { theme: 'Concentration en soluté apporté', enonce: `<p>On dissout ${fmt(m)} g ${RC.de(s.nom)} ${f(s.F)} dans une fiole jaugée de ${V},0 mL. M<sub>${f(s.F)}</sub> = ${fmt(s.M)} g/mol.</p>`,
-    parties: [{ type: 'nombre', q: 'Concentration en soluté apporté :', label: `c<sub>${f(s.F)}</sub> =`, valeur: cv, unite: `mol/L ${CALC}`, rel: .02,
-      diag: v => diag(v, [[m / s.M / V, `Le volume doit être en L : ${V} mL = ${fmt(V / 1000)} L.`], [m / (V / 1000), 'Tu as calculé la concentration massique : divise d\'abord la masse par M.'], [m * s.M / (V / 1000), 'n = m / M : on divise par M.']]),
-      solution: demo([`c<sub>${f(s.F)}</sub> = ${fr('m', 'M × V')}`, `= ${fr(fmt(m), `${fmt(s.M)} × ${fmt(V / 1000)}`)}`, `≈ <span class="c">${cs(cv, 2)} mol/L</span>`]) }] };
+/* ---------- schéma avec les noms de l'énoncé ---------- */
+function schema() {
+  const s = situation(), [cM, VM, cF, VF, SM, SF] = s.n;
+  return { theme: 'Schéma de la dilution', enonce: `<p>On prélève ${VM} = ${fmt(s.VM, 1)} mL d'une solution ${SM} de concentration ${cM} = ${C(s.cM)} mol/L, qu'on verse dans une fiole jaugée de ${VF} = ${fmt(s.VF, 1)} mL complétée avec de l'eau distillée. On cherche ${cF}.</p>`,
+    parties: [{ type: 'perso', q: 'Place les données sur le schéma : touche une étiquette puis sa case, ou glisse-la.',
+      monter(zone, api) {
+        const d = DILUTION.schema(zone, { aPlacer: true, unite: s.u, mere: { c: s.cM, V: s.VM, noms: { c: cM, V: VM } }, fille: { c: null, V: s.VF, noms: { c: cF, V: VF } },
+          intrus: hasard([[`M = ${fmt(hasard([58.5, 342, 180]))} g/mol`], [`m = ${fmt(hasard([1.2, 2.5, 5.0]), 1)} g`], []]),
+          onRefus: m => api.erreur(m), onPlace: () => api.effacer(), onFini: () => api.reussi() });
+        return { montrer: () => d.montrer() };
+      },
+      solution: `<p>Formule avec les noms de l'énoncé : ${cM} × ${VM} = ${cF} × ${VF}.</p>` },
+    { type: 'nombre', q: `Calcule ${cF}.`, label: `${cF} =`, valeur: s.cF, unite: `mol/L ${CALC}`, rel: .02,
+      diag: v => diag(v, [[s.cM * s.f, `Diluer, c'est diminuer la concentration : ${cF} = ${cM} / f.`], [s.cM * s.VM * s.VF, `${cF} = ${cM} × ${VM} / ${VF} : ${VF} est au dénominateur.`]]),
+      solution: demo([`${cM} × ${VM} = ${cF} × ${VF}`, `⟺ ${cF} = ${fr(`${cM} × ${VM}`, VF)}`, `= ${fr(`${C(s.cM)} × ${fmt(s.VM, 1)}`, fmt(s.VF, 1))}`, `= <span class="c">${C(s.cF)} mol/L</span>`]) }] };
 }
 
-/* ---------- concentration des ions ---------- */
-function ions() {
-  const s = avecCoef(), c = hasard([0.010, 0.020, 0.050, 0.10, 0.15, 0.20]);
-  return { theme: 'Concentration des ions', enonce: `<p>Solution ${RC.de(s.nom)} ${f(s.F)} à c = ${fmt(c)} mol/L.</p><p class="rc-formule">${eq(s)}</p>`,
-    parties: [{ type: 'champs', q: 'Concentration de chaque ion :', champs: s.ions.map(i => ({ label: `[${f(i.x)}] =`, valeur: i.n * c, unite: 'mol/L', rel: .01 })),
-      diag: vs => { const k = s.ions.findIndex((i, j) => !pres(vs[j], i.n * c, .01)); if (k < 0) return null; const i = s.ions[k];
-        return i.n > 1 && pres(vs[k], c, .01) ? `Une mole de ${f(s.F)} donne ${i.n} moles de ${f(i.x)} : [${f(i.x)}] = ${i.n} × c.` : `[${f(i.x)}] = ${i.n > 1 ? i.n + ' × ' : ''}c (nombre devant l'ion dans l'équation).`; },
-      solution: demo(s.ions.map(i => `[${f(i.x)}] = ${i.n > 1 ? i.n + ' × ' : ''}c = <span class="c">${fmt(+(i.n * c).toPrecision(3))} mol/L</span>`)) }] };
+/* ---------- facteur de dilution ---------- */
+function facteur() {
+  const s = situation(), [cM, VM, cF, VF] = s.n, parC = Math.random() < .5;
+  if (parC) return { theme: 'Facteur de dilution', enonce: `<p>Une solution de concentration ${cM} = ${C(s.cM)} mol/L est diluée ; la solution obtenue a une concentration ${cF} = ${C(s.cF)} mol/L.</p>`,
+    parties: [{ type: 'nombre', q: 'Quel est le facteur de dilution ?', label: 'f =', valeur: s.f, unite: CALC, rel: .01,
+      diag: v => diag(v, [[1 / s.f, `f = ${cM} / ${cF} (grande c / petite c) : f est plus grand que 1.`]]),
+      solution: demo([`f = ${fr(cM, cF)}`, `= ${fr(C(s.cM), C(s.cF))}`, `= <span class="c">${fmt(s.f)}</span>`]) }] };
+  return { theme: 'Facteur de dilution', enonce: `<p>On prélève ${VM} = ${fmt(s.VM, 1)} mL de solution mère, que l'on dilue dans une fiole jaugée de ${VF} = ${fmt(s.VF, 1)} mL.</p>`,
+    parties: [{ type: 'nombre', q: 'Quel est le facteur de dilution ?', label: 'f =', valeur: s.f, rel: .01,
+      diag: v => diag(v, [[1 / s.f, `f = ${VF} / ${VM} (grand V / petit V) : f est plus grand que 1.`]]),
+      solution: demo([`f = ${fr(VF, VM)}`, `= ${fr(fmt(s.VF, 1), fmt(s.VM, 1))}`, `= <span class="c">${fmt(s.f)}</span>`]) }] };
 }
 
-/* ---------- soluté à partir d'un ion ---------- */
-function versSolute() {
-  const s = avecCoef(), im = ionMult(s), c = hasard([0.010, 0.020, 0.050, 0.10, 0.15]), ci = im.n * c;
-  return { theme: 'Du ion au soluté', enonce: `<p>Une solution ${RC.de(s.nom)} ${f(s.F)} contient des ions ${f(im.x)} à [${f(im.x)}] = ${fmt(+ci.toPrecision(3))} mol/L.</p>`,
-    parties: [{ type: 'nombre', q: 'Concentration en soluté apporté :', label: `c<sub>${f(s.F)}</sub> =`, valeur: c, unite: 'mol/L', rel: .01,
-      diag: v => diag(v, [[ci * im.n, `[${f(im.x)}] = ${im.n} × c, donc c = [${f(im.x)}] / ${im.n}.`], [ci, `Il y a ${im.n} fois plus d'ions ${f(im.x)} que de ${f(s.F)} dissous.`]]),
-      solution: demo([eq(s), `[${f(im.x)}] = ${im.n} × c`, `⟺ c = ${fr(`[${f(im.x)}]`, im.n)} = <span class="c">${fmt(c)} mol/L</span>`]) }] };
+/* ---------- concentration de la solution fille ---------- */
+function fille() {
+  const s = situation(), [cM, VM, cF, VF, SM, SF] = s.n;
+  return { theme: 'Concentration après dilution', enonce: `<p>La solution ${SM} (${cM} = ${C(s.cM)} mol/L) est diluée ${fmt(s.f)} fois pour obtenir ${SF}.</p>`,
+    parties: [{ type: 'sci', q: `Concentration ${cF} de ${SF} :`, label: `${cF} =`, valeur: s.cF, unite: 'mol/L', cs: 2,
+      diag: v => diag(v, [[s.cM * s.f, `Diluer, c'est diminuer la concentration : ${cF} = ${cM} / f.`], [s.cM, 'La concentration change : divise par f.']]),
+      solution: demo([`${cF} = ${fr(cM, 'f')}`, `= ${fr(C(s.cM), fmt(s.f))}`, `= <span class="c">${C(s.cF)} mol/L</span>`]) }] };
 }
 
-/* ---------- notation ---------- */
-function notation() {
-  const s = solide(), i = hasard(s.ions);
-  return { theme: 'Notations', enonce: `<p>On dissout ${RC.du(s.nom)} ${f(s.F)} dans l'eau.</p>`,
-    parties: [{ type: 'choix', q: `Comment écrit-on la concentration des ions ${f(i.x)} ?`, options: [o('ok', `[${f(i.x)}]`), o('c', `c<sub>${f(i.x)}</sub>`), o('s', `[${f(s.F)}]`)], bonne: 'ok',
-      indices: { c: 'Pour un ion, la concentration s\'écrit entre crochets.', s: `${f(s.F)} est dissous : il n'existe plus en solution. On écrit c<sub>${f(s.F)}</sub> pour le soluté apporté, des crochets pour un ion.` },
-      solution: `<p>[${f(i.x)}] pour l'ion ; c<sub>${f(s.F)}</sub> pour le soluté apporté.</p>` }] };
+/* ---------- volume à prélever ---------- */
+function prelever() {
+  const s = situation(), [cM, VM, cF, VF] = s.n;
+  return { theme: 'Volume à prélever', enonce: `<p>On dispose d'une solution de concentration ${cM} = ${C(s.cM)} mol/L. On veut préparer ${VF} = ${fmt(s.VF, 1)} mL de solution à ${cF} = ${C(s.cF)} mol/L.</p>`,
+    parties: [{ type: 'nombre', q: `Quel volume ${VM} faut-il prélever ?`, label: `${VM} =`, valeur: s.VM, unite: `mL ${CALC}`, rel: .01,
+      diag: v => diag(v, [[s.VF * s.f, `Le volume prélevé est plus petit que celui de la fiole : ${VM} = ${VF} / f.`], [s.VF, `${fmt(s.VF, 1)} mL est le volume de la fiole : on n'en prélève qu'une partie.`]]),
+      solution: demo([`${cM} × ${VM} = ${cF} × ${VF}`, `⟺ ${VM} = ${fr(`${cF} × ${VF}`, cM)}`, `= ${fr(`${C(s.cF)} × ${fmt(s.VF, 1)}`, C(s.cM))}`, `= <span class="c">${fmt(s.VM, 1)} mL</span>`, `> OU : f = ${fr(cM, cF)} = ${fmt(s.f)}, puis ${VM} = ${VF} / f.`]) }] };
 }
 
-/* ---------- masse à dissoudre pour une concentration d'ion ---------- */
-function masse() {
-  const s = avecCoef(), im = ionMult(s), c = hasard([0.050, 0.10, 0.20]), ci = im.n * c, V = hasard([100, 250, 500]), m = c * V / 1000 * s.M;
-  return { theme: 'Masse à dissoudre', enonce: `<p>On veut préparer ${V},0 mL d'une solution où [${f(im.x)}] = ${fmt(+ci.toPrecision(3))} mol/L, en dissolvant ${RC.du(s.nom)} ${f(s.F)} (M = ${fmt(s.M)} g/mol).</p>`,
+/* ---------- matériel ---------- */
+function materiel() {
+  const f = hasard([5, 10, 20, 25, 50]), V = { 5: [10, 50], 10: [10, 100], 20: [10, 200], 25: [10, 250], 50: [5, 250] }[f];
+  return { theme: 'Choisir le matériel', enonce: `<p>On veut diluer ${f} fois une solution, pour en préparer ${V[1]} mL.</p>`,
+    parties: [{ type: 'choix', q: 'Quel matériel faut-il ?', colonne: true,
+      options: [o('ok', `pipette jaugée de ${V[0]} mL et fiole jaugée de ${V[1]} mL`), o('ep', `éprouvette graduée de ${V[0]} mL et fiole jaugée de ${V[1]} mL`), o('be', `pipette jaugée de ${V[0]} mL et bécher de ${V[1]} mL`),
+        o('ech', `pipette jaugée de ${hasard([5, 10, 20, 25].filter(x => x !== V[0]))} mL et fiole jaugée de ${V[1]} mL`)], bonne: 'ok',
+      indices: { ep: 'Une éprouvette graduée n\'est pas assez précise : pour prélever un volume précis, on utilise une pipette jaugée.', be: 'Un bécher n\'est pas précis : pour préparer un volume précis de solution, on utilise une fiole jaugée.',
+        ech: `f = V<sub>fiole</sub> / V<sub>pipette</sub> doit valoir ${f} : V<sub>pipette</sub> = ${V[1]} / ${f} = ${V[0]} mL.` },
+      solution: `<p>V<sub>pipette</sub> = V<sub>fiole</sub> / f = ${V[1]} / ${f} = ${V[0]} mL : pipette jaugée de ${V[0]},0 mL et fiole jaugée de ${V[1]},0 mL.</p>` }] };
+}
+
+/* ---------- protocole ---------- */
+function protocole() {
+  const [p, F] = hasard([[10, 50], [10, 100], [5, 100], [20, 100], [25, 250], [10, 200]]);
+  return { theme: 'Protocole de dilution', enonce: `<p>On veut diluer ${F / p} fois une solution S<sub>0</sub> pour obtenir ${F},0 mL de solution S<sub>1</sub>.</p>`,
+    parties: [{ type: 'choix', q: 'Quel protocole est juste ?', colonne: true,
+      options: [o('ok', `Prélever à l'aide d'une pipette jaugée ${p},0 mL de S<sub>0</sub>, les introduire dans une fiole jaugée de ${F},0 mL et compléter avec de l'eau distillée jusqu'au trait de jauge.`),
+        o('inv', `Prélever à l'aide d'une pipette jaugée ${p},0 mL d'eau distillée, les introduire dans une fiole jaugée de ${F},0 mL et compléter avec S<sub>0</sub> jusqu'au trait de jauge.`),
+        o('ep', `Prélever à l'aide d'une éprouvette graduée ${p} mL de S<sub>0</sub>, les introduire dans un bécher de ${F} mL et compléter avec de l'eau distillée.`),
+        o('vol', `Prélever à l'aide d'une pipette jaugée ${p},0 mL de S<sub>0</sub>, les introduire dans une fiole jaugée de ${F},0 mL et ajouter ${F},0 mL d'eau distillée.`)], bonne: 'ok',
+      indices: { inv: 'On prélève la solution mère (S<sub>0</sub>) et on complète avec de l\'eau.', ep: 'Ni éprouvette ni bécher : pipette jaugée pour prélever, fiole jaugée pour la solution fille.',
+        vol: `On complète jusqu'au trait de jauge : le volume total est ${F},0 mL (on ajoute moins de ${F} mL d'eau).` },
+      solution: `<p>Prélever à l'aide d'une pipette jaugée ${p},0 mL de S<sub>0</sub>, les introduire dans une fiole jaugée de ${F},0 mL et compléter avec de l'eau distillée jusqu'au trait de jauge.</p>` }] };
+}
+
+/* ---------- concentration massique après dilution (exercice 3) ---------- */
+function massique() {
+  const E = hasard([['C12H22O11', 'saccharose'], ['C6H12O6', 'glucose'], ['NaCl', 'chlorure de sodium'], ['CuSO4', 'sulfate de cuivre']]);
+  const M = +RC.M(E[0]).toPrecision(4), c2 = hasard([5.0e-4, 2.0e-3, 1.0e-3, 4.0e-3, 2.5e-3]), cm = c2 * M;
+  return { theme: 'Concentration massique après dilution', enonce: `<p>Après dilution, une solution de ${E[1]} ${RC.f(E[0])} a une concentration c<sub>2</sub> = ${sci(c2, 2)} mol/L. M<sub>${RC.f(E[0])}</sub> = ${RC.Mdetail(E[0])} = ${fmt(M)} g/mol.</p>`,
+    parties: [{ type: 'nombre', q: 'Quelle est sa concentration massique ?', label: 'c<sub>m2</sub> =', valeur: cm, unite: `g/L ${CALC}`, rel: .02,
+      diag: v => diag(v, [[c2 / M, 'c<sub>m</sub> = c × M (mol/L × g/mol = g/L).']]),
+      solution: demo([`c<sub>m2</sub> = c<sub>2</sub> × M<sub>${RC.f(E[0])}</sub>`, `= ${sci(c2, 2)} × ${fmt(M)}`, `≈ <span class="c">${cs(cm, 2)} g/L</span>`]) }] };
+}
+
+/* ---------- solution commerciale diluée (lien avec le module 3) ---------- */
+function commerciale() {
+  const S = hasard([['HCl', 'acide chlorhydrique', 12.1], ['NH3', 'ammoniaque', 15.6], ['H2SO4', 'acide sulfurique', 18.0]]);
+  const f = hasard([100, 50, 20]), V = hasard([500, 1000]), Vp = V / f, c1 = S[2] / f;
+  return { theme: 'Diluer une solution commerciale', enonce: `<p>La solution commerciale d'${S[1]} a une concentration c<sub>0</sub> = ${fmt(S[2])} mol/L (calculée avec son pourcentage massique et sa densité). On la dilue ${f} fois pour préparer ${V} mL de solution.</p>`,
     parties: [
-      { type: 'nombre', q: 'Concentration en soluté apporté nécessaire :', label: `c<sub>${f(s.F)}</sub> =`, valeur: c, unite: 'mol/L', rel: .01,
-        diag: v => diag(v, [[ci, `Il y a ${im.n} ions ${f(im.x)} par ${f(s.F)} : c = [${f(im.x)}] / ${im.n}.`], [ci * im.n, `c = [${f(im.x)}] / ${im.n} : on divise.`]]),
-        solution: demo([`c = ${fr(`[${f(im.x)}]`, im.n)} = <span class="c">${fmt(c)} mol/L</span>`]) },
-      { type: 'nombre', q: 'Masse de solide à peser :', label: 'm =', valeur: m, unite: `g ${CALC}`, rel: .02,
-        diag: v => diag(v, [[c * V * s.M, `Le volume doit être en L : ${V} mL = ${fmt(V / 1000)} L.`], [ci * V / 1000 * s.M, `C'est la concentration en soluté, ${fmt(c)} mol/L, qui sert ici.`]]),
-        solution: demo([`n = c × V = ${fmt(c)} × ${fmt(V / 1000)} = ${fmt(+(c * V / 1000).toPrecision(3))} mol`, `m = n × M = ${fmt(+(c * V / 1000).toPrecision(3))} × ${fmt(s.M)} ≈ <span class="c">${cs(m, 3)} g</span>`]) }] };
-}
-
-/* ---------- chlorure de magnésium ---------- */
-function magnesium() {
-  const ci = hasard([0.020, 0.040, 0.060, 0.10, 0.12]), V = hasard([100, 200, 250]), M = +RC.M('MgCl2').toPrecision(4), c = ci / 2;
-  return { theme: 'Chlorure de magnésium', enonce: `<p>Une mesure donne la concentration des ions chlorure d'une solution de chlorure de magnésium MgCl<sub>2</sub> : [Cl<sup>−</sup>] = ${fmt(ci)} mol/L. M<sub>MgCl₂</sub> = ${fmt(M)} g/mol.</p>`,
-    parties: [
-      { type: 'nombre', q: 'Concentration en soluté apporté :', label: 'c<sub>MgCl₂</sub> =', valeur: c, unite: 'mol/L', rel: .01,
-        diag: v => diag(v, [[ci, 'MgCl<sub>2</sub>(s) → Mg<sup>2+</sup>(aq) + 2 Cl<sup>−</sup>(aq) : [Cl<sup>−</sup>] = 2c.'], [2 * ci, 'c = [Cl<sup>−</sup>] / 2 : on divise.']]),
-        solution: demo(['MgCl<sub>2</sub>(s) → Mg<sup>2+</sup>(aq) + 2 Cl<sup>−</sup>(aq)', '[Cl<sup>−</sup>] = 2c', `⟺ c = ${fr(fmt(ci), 2)} = <span class="c">${fmt(c)} mol/L</span>`]) },
-      { type: 'nombre', q: `Masse de chlorure de magnésium dissoute dans ${V} mL :`, label: 'm =', valeur: c * V / 1000 * M, unite: `g ${CALC}`, rel: .02,
-        diag: v => diag(v, [[c * V * M, `${V} mL = ${fmt(V / 1000)} L.`], [ci * V / 1000 * M, 'Utilise c<sub>MgCl₂</sub>, pas [Cl<sup>−</sup>].']]),
-        solution: demo([`m = c × V × M = ${fmt(c)} × ${fmt(V / 1000)} × ${fmt(M)} ≈ <span class="c">${cs(c * V / 1000 * M, 3)} g</span>`]) }] };
+      { type: 'nombre', q: 'Concentration de la solution diluée :', label: 'c<sub>1</sub> =', valeur: c1, unite: `mol/L ${CALC}`, rel: .02,
+        diag: v => diag(v, [[S[2] * f, 'Diluer, c\'est diminuer la concentration : c<sub>1</sub> = c<sub>0</sub> / f.']]),
+        solution: demo([`c<sub>1</sub> = ${fr('c<sub>0</sub>', 'f')} = ${fr(fmt(S[2]), f)} = <span class="c">${cs(c1, 3)} mol/L</span>`]) },
+      { type: 'nombre', q: 'Volume de solution commerciale à prélever :', label: 'V<sub>0</sub> =', valeur: Vp, unite: 'mL', rel: .01,
+        diag: v => diag(v, [[V * f, 'V<sub>0</sub> = V<sub>1</sub> / f : on prélève un petit volume.']]),
+        solution: demo([`V<sub>0</sub> = ${fr('V<sub>1</sub>', 'f')} = ${fr(V, f)} = <span class="c">${fmt(Vp, 1)} mL</span>`]) }] };
 }
 
 RC.serie({
-  app: document.getElementById('app'), badge: 'MODULE 4 · QUESTIONS', titre: 'Dissolution et concentration des ions',
-  intro: '<p class="er-contexte">Dix questions : équations de dissolution, concentration en soluté apporté, concentration des ions et l\'inverse, notations, masse à dissoudre.</p>',
-  questions: () => [equation(), solute(), ions(), versSolute(), notation(), equation(), ions(), masse(), magnesium(), hasard([solute, versSolute, masse])()],
+  app: document.getElementById('app'), badge: 'MODULE 4 · QUESTIONS', titre: 'Dilution',
+  intro: '<p class="er-contexte">Dix questions : schéma avec les noms de l\'énoncé, facteur de dilution, concentration et volume, matériel, protocole, concentration massique, solution commerciale. Les notations changent comme dans les énoncés.</p>',
+  questions: () => [schema(), facteur(), fille(), prelever(), materiel(), protocole(), massique(), commerciale(), hasard([fille, prelever, schema])(), hasard([facteur, materiel])()],
   revoir: { href: 'module_4_cours.html', label: 'Revoir le cours' },
-  suite: { href: 'module_5_cours.html', label: 'Module 5 : tableau d\'avancement →' },
+  suite: { href: 'module_5_cours.html', label: 'Module 5 : dissolution →' },
 });
 RC.menu('module_4_questions');
 </script>

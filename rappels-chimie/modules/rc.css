@@ -97,7 +97,7 @@ sub, sup { font-size: .7em; line-height: 0; }
   .ph-x10 { font-size: 1.05rem; }
 }
 
-/* ---------- Exercices (module 3) ---------- */
+/* ---------- Exercices (module 4) ---------- */
 .ph-ex-groupe { margin-bottom: 18px; }
 .ph-ex-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
 .ph-ex-carte {
@@ -241,6 +241,12 @@ sub, sup { font-size: .7em; line-height: 0; }
 .rc-trois h4 { margin: 0 0 6px; font-size: .82rem; text-transform: uppercase; letter-spacing: .04em; color: var(--accent-ink); }
 @media (max-width: 760px) { .rc-trois { grid-template-columns: 1fr; } }
 .rc-video { font-size: .9rem; color: var(--ink-2); margin: 8px 0 !important; }
+.rc-mnemo { background: var(--cle-bg); border-radius: 14px; padding: 10px 14px; margin: 10px 0; }
+.rc-mnemo p { margin: 0; }
+.rc-mnemo-f { text-align: center; font-size: 1.6rem; line-height: 1.6; }
+.rc-mnemo-g, .rc-mnemo-d { border: 2px solid var(--accent); border-radius: 12px; padding: 0 10px; }
+.rc-mnemo-f b { color: var(--accent-ink); }
+.rc-mnemo-t { font-size: .92rem; text-align: center; }
 .rc-bonne { display: inline-block; font-size: .78rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; background: var(--cle-bg); color: var(--accent-ink); border-radius: 999px; padding: 2px 10px; margin-left: 6px; }
 
 /* chaîne de calcul « 1 L de solution → … → c » (méthode de substitution) */
@@ -271,6 +277,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .rc-carte-zoom { display: none; position: absolute; right: 10px; top: 10px; z-index: 2; gap: 6px; }
 .rc-carte-zoom .btn-small { min-width: 44px; min-height: 44px; font-size: 1.2rem; font-weight: 800; }
 .rc-carte-panneau { margin: 0; padding: 12px 14px; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; font-size: .94rem; line-height: 1.5; }
+.rc-carte-panneau > * { flex-shrink: 0; }
 .rc-carte-panneau .cle, .rc-carte-panneau .cours-exemple { margin: 0; }
 .rc-carte-panneau .crs-atoi { margin-top: 0; }
 .rc-p-t { color: var(--ink); }
@@ -278,29 +285,40 @@ sub, sup { font-size: .7em; line-height: 0; }
 .rc-carte-panneau .cours-titre { margin: 0; }
 .rc-piege { padding: 8px 12px; }
 .rc-formes { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
-.rc-formes span { background: var(--paper); border-radius: 12px; padding: 4px 10px; font-weight: 700; }
+.rc-formes > span { background: var(--paper); border-radius: 12px; padding: 4px 10px; font-weight: 700; }
 .rc-lienf { border: none; background: var(--cle-bg); color: var(--accent-ink); border-radius: 12px; padding: 4px 10px; font: 700 .9rem var(--font-sans); cursor: pointer; min-height: 40px; margin: 2px 0; }
 .rc-p-mod a { font-weight: 700; color: var(--accent-ink); }
 .rc-recap td { white-space: normal; text-align: left; vertical-align: top; line-height: 1.5; }
-/* dessin de la carte */
-.rc-terr { fill: var(--paper); stroke: var(--paper-3); stroke-width: 1.5; }
-.rc-terr-t { font: 800 17px var(--font-sans); fill: var(--accent-ink); }
-.rc-terr-st { font: 600 12px var(--font-sans); fill: var(--ink-2); }
+/* dessin de la carte : couleur de chaque zone (--zc), grandeurs très visibles, formules discrètes */
+.rc-z1 { --zc: var(--orga-ram-1); }
+.rc-z2 { --zc: var(--orga-ram-2); }
+.rc-z3 { --zc: var(--orga-ram-3); }
+.rc-z4 { --zc: var(--orga-ram-4); }
+.rc-zone rect { fill: color-mix(in srgb, var(--zc) 7%, var(--sheet)); stroke: color-mix(in srgb, var(--zc) 45%, var(--sheet)); stroke-width: 2; }
+.rc-zone-t { font: 800 32px var(--font-sans); fill: var(--zc); }
+.rc-zone-eq { font: 600 14px var(--font-sans); fill: var(--ink-2); }
 .rc-lien { stroke: var(--ink-3); stroke-width: 2; }
 .rc-lien.choisi { stroke: var(--accent); stroke-width: 3.5; }
-.rc-noeud rect { fill: var(--sheet); stroke: var(--ink-2); stroke-width: 1.8; }
-.rc-noeud.centre rect { fill: var(--cle-bg); stroke: var(--accent); stroke-width: 2.5; }
-.rc-noeud.choisi rect { stroke: var(--accent); stroke-width: 3.5; }
-.rc-noeud-s { font: 800 24px var(--font-sans); fill: var(--ink); }
-.rc-noeud.centre .rc-noeud-s { font-size: 28px; }
-.rc-noeud-u { font: 600 11.5px var(--font-sans); fill: var(--ink-2); }
+.rc-noeud rect { fill: var(--sheet); stroke: var(--zc, var(--ink-2)); stroke-width: 3.5; }
+.rc-noeud.centre rect { fill: var(--cle-bg); stroke: var(--accent); stroke-width: 4; }
+.rc-noeud.choisi rect { stroke: var(--accent); stroke-width: 5; }
+.rc-noeud-s { font: 800 34px var(--font-sans); fill: var(--ink); }
+.rc-noeud.centre .rc-noeud-s { font-size: 40px; }
+.rc-noeud-u { font: 700 13px var(--font-sans); fill: var(--ink-2); }
 .rc-ct-ind { font-size: .68em; }
-.rc-formule-l rect { fill: var(--sheet); stroke: var(--cle-line); stroke-width: 1.5; }
-.rc-formule-l text { font: 700 15px var(--font-sans); fill: var(--accent-ink); }
+.rc-formule-l rect { fill: var(--sheet); stroke: var(--line-strong); stroke-width: 1.2; }
+.rc-formule-l text { font: 600 14px var(--font-sans); fill: var(--ink-2); }
+.rc-formule-l.methode text { font-style: italic; }
+.rc-barre { stroke: var(--ink-2); stroke-width: 1.3; }
+.rc-formule-l.choisi .rc-barre { stroke: var(--accent-ink); }
 .rc-formule-l.vu rect { fill: var(--cle-bg); }
 .rc-formule-l.reussi rect { fill: var(--cle-bg); stroke: var(--accent); }
-.rc-formule-l.choisi rect { stroke: var(--accent); stroke-width: 3; }
+.rc-formule-l.choisi rect { stroke: var(--accent); stroke-width: 2.5; }
+.rc-formule-l.choisi text { fill: var(--accent-ink); }
 .rc-coche { font: 800 13px var(--font-sans) !important; fill: var(--success-text) !important; }
+.rc-zones-l { margin: 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.rc-zones-l li { border-left: 5px solid var(--zc); padding-left: 8px; }
+.rc-zones-l b { color: var(--zc); font-size: 1.05rem; }
 .rc-noeud, .rc-formule-l { cursor: pointer; outline: none; }
 .rc-noeud:focus-visible rect, .rc-formule-l:focus-visible rect { stroke: var(--accent); stroke-width: 3.5; stroke-dasharray: 5 4; }
 .rc-noeud:hover rect, .rc-formule-l:hover rect { stroke: var(--accent); }
@@ -381,3 +399,44 @@ sub, sup { font-size: .7em; line-height: 0; }
 .rc-complexe .er-actions { margin-top: 10px; gap: 8px; }
 .rc-complexe-etapes { margin-top: 12px; padding: 10px 12px; border-left: 4px solid var(--cle-line); border-radius: 4px 12px 12px 4px; background: var(--paper); }
 .rc-fiche-carte svg { display: block; width: 100%; max-width: 720px; margin: 0 auto; height: auto; }
+
+/* ---------- Animation : un solide ionique se dissout (anim-dissolution.js) ---------- */
+.rc-ad { display: flex; flex-direction: column; gap: 8px; min-height: 0; height: 100%; }
+.rc-ad-choix { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.rc-ad-sol { min-height: 40px; padding: 4px 12px; border: none; border-radius: 999px; background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--paper-3); font: 700 .92rem var(--font-sans); color: var(--ink); cursor: pointer; }
+.rc-ad-sol[aria-pressed="true"] { background: var(--cle-bg); box-shadow: inset 0 0 0 2px var(--accent); color: var(--accent-ink); }
+.rc-ad-eq { text-align: center; font-size: 1.15rem; font-weight: 700; margin: 0; }
+.rc-ad-scene { flex: 1 1 auto; min-height: 0; display: flex; justify-content: center; }
+.rc-ad-svg { display: block; width: 100%; max-width: 640px; height: auto; max-height: 100%; }
+.rc-ad-becher { fill: none; stroke: var(--ink-2); stroke-width: 3; stroke-linejoin: round; }
+.rc-ad-eau { fill: color-mix(in srgb, var(--orga-ram-3) 9%, var(--sheet)); }
+.rc-ad-surface { stroke: color-mix(in srgb, var(--orga-ram-3) 45%, var(--sheet)); stroke-width: 2; }
+.rc-ad-leg { font: 600 13px var(--font-sans); fill: var(--ink-3); }
+.rc-ad-ion circle { stroke: var(--sheet); stroke-width: 1.5; }
+.rc-ad-ion.pos circle { fill: var(--orga-ram-4); }
+.rc-ad-ion.neg circle { fill: var(--orga-ram-1); }
+.rc-ad-ion text { font-family: var(--font-sans); font-weight: 800; fill: var(--sheet); }
+.rc-ad-compte { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; font-size: .92rem; }
+.rc-ad-c { border-radius: 999px; padding: 3px 10px; background: var(--paper); }
+.rc-ad-c.pos { box-shadow: inset 0 0 0 2px var(--orga-ram-4); }
+.rc-ad-c.neg { box-shadow: inset 0 0 0 2px var(--orga-ram-1); }
+.rc-ad-c.sol { box-shadow: inset 0 0 0 2px var(--ink-3); }
+.rc-ad-cmd { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.rc-ad-cmd button[disabled] { opacity: .45; cursor: default; }
+.rc-ad-expl { background: var(--paper); border-radius: 14px; padding: 10px 14px; line-height: 1.6; }
+.rc-ad.fini .rc-ad-expl { background: var(--cle-bg); }
+.rc-ad-expl p { margin: 0 0 6px; }
+.rc-ad-etapes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+.rc-ad-etapes > div { background: var(--paper); border-radius: 14px; padding: 10px 12px; line-height: 1.55; }
+.rc-ad-etapes h4 { margin: 0 0 4px; font-size: .82rem; text-transform: uppercase; letter-spacing: .04em; color: var(--accent-ink); }
+.rc-ad-etapes p { margin: 0; }
+@media (max-width: 760px) { .rc-ad-etapes { grid-template-columns: 1fr; } }
+.rc-ad-page .rc-ad { height: auto; }
+.rc-ad-page .rc-ad-svg { max-height: 60vh; }
+@media (max-width: 899px) {
+  .rc-sim .rc-ad { gap: 5px; }
+  .rc-sim .rc-ad-eq { font-size: 1rem; }
+  .rc-sim .rc-ad-compte { font-size: .8rem; gap: 4px; }
+  .rc-sim .rc-ad-cmd { flex-wrap: nowrap; gap: 6px; }
+  .rc-sim .rc-ad-cmd button { min-height: 40px; padding: 6px 10px; font-size: .85rem; }
+}

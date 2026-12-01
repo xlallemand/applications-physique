@@ -12,6 +12,7 @@
    RC.Mdetail(formule)    calcul de la masse molaire écrit (« 2 × 23,0 + 32,1 + 4 × 16,0 »)
    RC.fr(a, b)            fraction (trait de la longueur du plus long terme)
    RC.demo(lignes)        démonstration, une étape par ligne (« = », « ⟺ » décalés, « > » commentaire)
+   RC.mnemo()             moyen mnémotechnique de c_m = c × M (« c m » à gauche, « c M » à droite)
    RC.CALC                icône calculatrice (charte §7)
    RC.PARTIES             parties de question : 'choix', 'nombre' (p.calc : icône calculatrice),
                           'champs' (plusieurs nombres validés ensemble), 'sci' (a × 10ⁿ, icône
@@ -21,7 +22,7 @@
    RC.PLAN, RC.menu(cle), RC.accueil(zone)   navigation (assets/sommaire.js)
 
    Autres fichiers : carte.js (carte des grandeurs, module 1), atelier.js
-   (atelier de dissolution, module 4), exercices.js (module 6) ; outils
+   (atelier de dissolution, module 5), exercices.js (module 7) ; outils
    partagés assets/dilution.js (DILUTION) et assets/paillasse.js (PAILLASSE).
    Styles : rc.css (classes ph-… reprises des applications de chimie, classes rc-… propres).
    ============================================================ */
@@ -515,23 +516,25 @@
      PLAN DE L'APPLICATION ET NAVIGATION (voir assets/sommaire.js)
      ============================================================ */
   const PLAN = [
-    { n: 1, titre: 'Carte des grandeurs', desc: 'Les grandeurs reliées par leurs formules : g ↔ mol, g ↔ mL, mL ↔ mol', fiche: 'fiche_1',
+    { n: 1, titre: 'Carte des grandeurs', desc: 'Les grandeurs reliées par leurs formules, en quatre zones : g/mol, g/L, mol/L, réaction', fiche: 'fiche_1',
       parties: [{ nom: 'Carte des grandeurs', cours: 'module_1_carte', noms: { cours: 'Carte des grandeurs' } }] },
-    { n: 2, titre: 'Formules et pourcentage massique', desc: 'Indices, grandeur isolée ; pourcentage massique à partir de c, M et ρ', fiche: 'fiche_2',
-      parties: [{ nom: 'Formules et pourcentage massique', cours: 'module_2_cours', questions: 'module_2_questions' }] },
-    { n: 3, titre: 'Dilution', desc: 'Matériel, schéma pipette → fiole, facteur de dilution, protocole', fiche: 'fiche_3', sousModules: true,
+    { n: 2, titre: 'Utiliser les formules', desc: 'Mettre les indices, retrouver une formule avec les unités, entourer et isoler la grandeur cherchée', fiche: 'fiche_2',
+      parties: [{ nom: 'Utiliser les formules', cours: 'module_2_cours', questions: 'module_2_questions' }] },
+    { n: 3, titre: 'Titre massique', desc: 'Pourcentage massique : la méthode avec un volume V quelconque, à partir de c, M et ρ', fiche: 'fiche_3',
+      parties: [{ nom: 'Titre massique', cours: 'module_3_cours', questions: 'module_3_questions' }] },
+    { n: 4, titre: 'Dilution', desc: 'Schéma pipette → fiole, matériel, facteur de dilution, protocole', fiche: 'fiche_4', sousModules: true,
       parties: [
-        { nom: 'Dilution', slug: 'dilution', cours: 'module_3_cours', noms: { cours: 'Cours : dilution' } },
-        { nom: 'Manipulation', entrainement: 'module_3_manip', noms: { entrainement: 'Manipulation : la dilution' } },
-        { nom: 'Dilution', questions: 'module_3_questions' }] },
-    { n: 4, titre: 'Dissolution et concentration des ions', desc: 'Équation de dissolution, concentration en soluté apporté, [ion]', fiche: 'fiche_4', sousModules: true,
+        { nom: 'Dilution', slug: 'dilution', cours: 'module_4_cours', noms: { cours: 'Cours : dilution' } },
+        { nom: 'Manipulation', entrainement: 'module_4_manip', noms: { entrainement: 'Manipulation : la dilution' } },
+        { nom: 'Dilution', questions: 'module_4_questions' }] },
+    { n: 5, titre: 'Dissolution et concentration des ions', desc: 'Équation de dissolution, concentration en soluté apporté, [ion]', fiche: 'fiche_5', sousModules: true,
       parties: [
-        { nom: 'Dissolution', slug: 'dissolution', cours: 'module_4_cours', noms: { cours: 'Cours : dissolution et concentration des ions' } },
-        { nom: 'Atelier', simulation: 'module_4_simulation', noms: { simulation: 'Atelier : dissolution' } },
-        { nom: 'Dissolution', questions: 'module_4_questions' }] },
-    { n: 5, titre: 'Tableau d\'avancement', desc: 'Réactif limitant, x<sub>max</sub>, état final, mélange stœchiométrique', fiche: 'fiche_5',
-      parties: [{ nom: 'Tableau d\'avancement', cours: 'module_5_cours', questions: 'module_5_questions' }] },
-    { n: 6, titre: 'Exercices', desc: 'Exercices 1 à 8 de la feuille et exercice à questions complexes, correction détaillée', exercices: 'module_6', exNom: 'Exercices 1 à 8', nbEx: 9 },
+        { nom: 'Dissolution', slug: 'dissolution', cours: 'module_5_cours', noms: { cours: 'Cours : dissolution et concentration des ions' } },
+        { nom: 'Atelier', simulation: 'module_5_simulation', noms: { simulation: 'Atelier : dissolution' } },
+        { nom: 'Dissolution', questions: 'module_5_questions' }] },
+    { n: 6, titre: 'Tableau d\'avancement', desc: 'Réactif limitant, x<sub>max</sub>, état final, mélange stœchiométrique', fiche: 'fiche_6',
+      parties: [{ nom: 'Tableau d\'avancement', cours: 'module_6_cours', questions: 'module_6_questions' }] },
+    { n: 7, titre: 'Exercices', desc: 'Exercices 1 à 8 de la feuille et exercice à questions complexes, correction détaillée', exercices: 'module_7', exNom: 'Exercices 1 à 8', nbEx: 9 },
   ];
   window.SOM.init({ nom: 'Rappels de chimie', id: 'rappels-chimie', cleEx: 'rappels-chimie-exercices', plan: PLAN });
   const menu = cle => window.SOM.menu(cle);
@@ -597,9 +600,14 @@
     return { trait: `M${r(c[0].x)},${r(c[0].y)} ${lettre}` + c.slice(1).map(q => `${r(q.x)},${r(q.y)}`).join(' '), pointe };
   }
 
+  /* Moyen mnémotechnique de c_m = c × M : les mêmes lettres de chaque côté,
+     « c m » à gauche (m minuscule : masse), « c M » à droite (M majuscule : masse molaire). */
+  const mnemo = () => `<div class="rc-mnemo"><p class="rc-mnemo-f"><span class="rc-mnemo-g"><b>c</b><sub><b>m</b></sub></span> = <span class="rc-mnemo-d"><b>c</b> × <b>M</b></span></p>
+    <p class="rc-mnemo-t">À gauche, « <b>c m</b> » ; à droite, « <b>c M</b> » : les mêmes lettres de chaque côté, m minuscule (masse) à gauche, M majuscule (masse molaire) à droite.</p></div>`;
+
   window.RC = Object.assign(window.RC || {}, {
     NB, MOINS, fmt, cs, sci, decomposer, lire, proche, MA, f, atomes, M, Mdetail, charge, fr, CALC, demo, U,
     el, secouer, melanger, hasard, entre, tirer, de, du, champ, champsSci, PARTIES, question, serie, confettis,
-    menu, accueil, PLAN, flecheCourbe,
+    menu, accueil, PLAN, flecheCourbe, mnemo,
   });
 })();

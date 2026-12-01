@@ -121,7 +121,7 @@
       cases.forEach(k => {
         const c = zone.querySelector(`[data-case="${k}"]`), [sol, g] = k.split('-');
         c.classList.toggle('pose', !!places[k]);
-        c.innerHTML = places[k] ? val(sol, g) : `<span class="dil-vide">${g === 'c' ? 'concentration' : 'volume'}${NB}=${NB}…</span>`;
+        c.innerHTML = places[k] ? `<span class="dil-val">${val(sol, g)}</span>` : `<span class="dil-vide">${g === 'c' ? 'concentration' : 'volume'}${NB}=${NB}…</span>`;
         c.setAttribute('role', o.aPlacer && !places[k] ? 'button' : 'note');
         if (o.aPlacer && !places[k]) { c.tabIndex = 0; c.setAttribute('aria-label', `Case ${g === 'c' ? 'concentration' : 'volume'} de la ${sol === 'mere' ? 'solution mère' : 'solution fille'}`); }
         else c.removeAttribute('tabindex');
@@ -267,7 +267,7 @@
       return s;
     }
     const gestesOn = opts.gestes !== false && window.PAILLASSE && window.ETAPES;
-    const onglets = [{ id: 'materiel', nom: 'Matériel' }, { id: 'schema', nom: 'Schéma' }, { id: 'protocole', nom: 'Protocole' }]
+    const onglets = [{ id: 'schema', nom: 'Schéma' }, { id: 'materiel', nom: 'Matériel' }, { id: 'protocole', nom: 'Protocole' }]
       .concat(gestesOn ? [{ id: 'gestes', nom: 'Gestes' }] : []).concat([{ id: 'bilan', nom: 'Bilan' }]);
     zone.innerHTML = `<div class="dil-sim">
       <div class="er-card dil-sim-tete">
@@ -288,7 +288,7 @@
     const $ = a => zone.querySelector(`[data-a="${a}"]`);
     const fig = $('fig'), pan = $('panneau'), msgZ = $('msg');
     const mq = matchMedia('(max-width: 899px)');
-    let sit = sits[0], onglet = 'materiel', marque = false, paillasse = null, selection = [];
+    let sit = sits[0], onglet = 'schema', marque = false, paillasse = null, selection = [];
 
     function message(h, type) {
       if (!h) { msgZ.innerHTML = ''; return; }
@@ -360,7 +360,7 @@
       const sel = selection.map(id => sit.liste.find(m => m.id === id));
       pan.innerHTML = `${enonce()}<p class="dil-q">Choisis la verrerie : de quoi <b>prélever</b> la solution mère et de quoi <b>préparer</b> la solution fille (touche deux objets).</p>
         <p class="dil-choix">${sel.length ? sel.map(nomMat).join(' + ') : '<span class="dil-gris">Aucun objet choisi</span>'}</p>
-        ${sit.etat.materielOk ? `<div class="callout-success dil-ok"><p><b>Juste !</b> ${solMateriel()}</p></div>` : '<div class="er-actions"><button type="button" class="btn-primary" data-a="valMat">Valider</button></div>'}`;
+        ${sit.etat.materielOk ? `<div class="callout-success dil-ok"><p><b>Juste !</b> ${solMateriel()}</p></div><p class="dil-suite">${sit.etat.calculOk ? 'Ensuite : rédige le protocole (onglet <b>Protocole</b>).' : 'Ensuite : reviens au schéma pour finir le calcul (onglet <b>Schéma</b>).'}</p>` : '<div class="er-actions"><button type="button" class="btn-primary" data-a="valMat">Valider</button></div>'}`;
       const v = $('valMat');
       if (v) v.onclick = validerMateriel;
     }
@@ -392,7 +392,7 @@
     function ongletSchema() {
       const v = volumes();
       const mere = Object.assign({}, sit.mere, { V: sit.cherche === 'VM' ? null : v.VM });
-      const fille = Object.assign({}, sit.fille, { V: v.VF });
+      const fille = Object.assign({}, sit.fille, { V: sit.fille.V == null && !sit.etat.materielOk ? null : v.VF });
       pan.innerHTML = `${enonce()}<p class="dil-q">Place les données sur le schéma, avec les noms de l'énoncé : touche une étiquette puis sa case, ou glisse-la.</p><div class="dil-reserve" data-a="reserve"></div><div data-a="calcul"></div>`;
       fig.innerHTML = '<div class="dil-fig-schema"></div>';
       const sch = schema(fig.firstChild, {
@@ -414,7 +414,9 @@
         diag: x => (proche(x, cM * sit.f) ? `Diluer, c'est diminuer la concentration : ${n.cF} = ${n.cM} / f.` : proche(x, cM) ? 'La concentration change : divise par f.' : null) });
       if (sit.cherche === 'cM') qs.push({ id: 'cM', label: `${n.cM} =`, valeur: cM, unite: sit.unite, sci: cM < .01, sol: `${n.cM} = f × ${n.cF} = ${fmt(sit.f)} × ${texteC(cF)} = ${texteC(cM)}${NB}${sit.unite}`,
         diag: x => (proche(x, cF / sit.f) ? `La solution mère est la plus concentrée : ${n.cM} = f × ${n.cF}.` : null) });
-      if (sit.cherche === 'VM') qs.push({ id: 'VM', label: `${n.VM} =`, valeur: v.VF / sit.f, unite: 'mL', sol: `${n.VM} = ${fr(n.VF, 'f')} = ${fr(texteV(v.VF), fmt(sit.f))} = ${texteV(v.VF / sit.f)}${NB}mL`,
+      // volume à prélever : il dépend de la fiole si l'énoncé ne la donne pas (matériel à choisir d'abord)
+      if (sit.cherche === 'VM' && sit.fille.V == null && !sit.etat.materielOk) qs.push({ attente: true });
+      else if (sit.cherche === 'VM') qs.push({ id: 'VM', label: `${n.VM} =`, valeur: v.VF / sit.f, unite: 'mL', sol: `${n.VM} = ${fr(n.VF, 'f')} = ${fr(texteV(v.VF), fmt(sit.f))} = ${texteV(v.VF / sit.f)}${NB}mL`,
         diag: x => (proche(x, v.VF * sit.f) ? `Le volume prélevé est plus petit que celui de la fiole : ${n.VM} = ${n.VF} / f.` : proche(x, v.VF) ? `${texteV(v.VF)}${NB}mL est le volume de la fiole : on n'en prélève qu'une partie.` : null) });
       return qs;
     }
@@ -425,6 +427,7 @@
       z.innerHTML = '';
       qs.forEach((q, k) => {
         if (k > sit.etat.calcul) return;
+        if (q.attente) { const n = N(); z.insertAdjacentHTML('beforeend', `<p class="dil-suite">${n.VF} dépend de la fiole jaugée : choisis le matériel (onglet <b>Matériel</b>), puis reviens au schéma pour calculer ${n.VM}.</p>`); return; }
         const d = el('div', 'dil-calc');
         const fait = k < sit.etat.calcul;
         d.innerHTML = `<p class="dil-q">${k === 0 ? 'Calcule le facteur de dilution.' : 'Calcule la grandeur cherchée.'}</p>
@@ -452,7 +455,7 @@
         d.querySelector('[data-x="rep"]').onclick = () => { remplir(); sit.etat.calcul = k + 1; if (sit.etat.calcul >= qs.length) sit.etat.calculOk = true; calcul(); reussite(); defiler(); };
         d.querySelectorAll('input').forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); valider(); } }));
       });
-      if (sit.etat.calculOk) z.insertAdjacentHTML('beforeend', '<p class="dil-suite">Ensuite : rédige le protocole (onglet <b>Protocole</b>).</p>');
+      if (sit.etat.calculOk) z.insertAdjacentHTML('beforeend', sit.etat.materielOk ? '<p class="dil-suite">Ensuite : rédige le protocole (onglet <b>Protocole</b>).</p>' : '<p class="dil-suite">Ensuite : choisis le matériel (onglet <b>Matériel</b>).</p>');
     }
     // après une réponse, la suite est amenée à l'écran dans le panneau (jamais remonter)
     function defiler() {
@@ -620,11 +623,11 @@
       fig.innerHTML = '<div class="dil-fig-schema"></div>';
       schema(fig.firstChild, { mere: Object.assign({}, sit.mere, { V: v.VM, c: sit.mere.vrai.c }), fille: Object.assign({}, sit.fille, { V: v.VF, c: sit.fille.vrai.c }), unite: sit.unite, noms: textes });
       pan.innerHTML = opts.bilan || `<div class="dil-bilan">
+        <div class="cle"><p><b>Schéma d'abord</b> : écris sur la pipette et sur la fiole les noms et les valeurs de l'énoncé ; la formule s'écrit alors avec ces noms.</p></div>
         <div class="cle"><p><b>Facteur de dilution</b> : f = ${fr('c<sub>mère</sub>', 'c<sub>fille</sub>')} = ${fr('V<sub>fille</sub>', 'V<sub>mère</sub>')} (plus grand que 1).</p></div>
         <div class="cle"><p><b>OU conservation de la quantité de matière</b> : c<sub>mère</sub> × V<sub>mère</sub> = c<sub>fille</sub> × V<sub>fille</sub>.</p></div>
         <div class="cle"><p><b>Matériel</b> : pipette jaugée pour prélever, fiole jaugée pour la solution fille ; ni bécher, ni éprouvette, ni erlenmeyer (pas assez précis).</p></div>
-        <div class="cle"><p><b>Protocole ♡</b> : prélever à l'aide d'une pipette jaugée 10,0 mL de la solution mère, les introduire dans une fiole jaugée de 50,0 mL et compléter avec de l'eau distillée jusqu'au trait de jauge.</p></div>
-        <div class="cle"><p><b>Schéma d'abord</b> : écris sur la pipette et sur la fiole les noms et les valeurs de l'énoncé ; la formule s'écrit alors avec ces noms.</p></div></div>`;
+        <div class="cle"><p><b>Protocole ♡</b> : prélever à l'aide d'une pipette jaugée 10,0 mL de la solution mère, les introduire dans une fiole jaugée de 50,0 mL et compléter avec de l'eau distillée jusqu'au trait de jauge.</p></div></div>`;
     }
 
     afficher();

@@ -3,13 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 4 : dissolution et concentration des ions — Rappels de chimie</title>
+<title>Module 4 : dilution — Rappels de chimie</title>
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
 <link rel="stylesheet" href="rc.css">
+<link rel="stylesheet" href="../../assets/paillasse.css">
+<link rel="stylesheet" href="../../assets/dilution.css">
 <link rel="stylesheet" href="../../assets/sommaire.css">
 <link rel="stylesheet" href="../../assets/cours.css">
 <script src="../../assets/sommaire.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="../../assets/paillasse.js"></script>
+<script src="../../assets/dilution.js"></script>
 <script src="rc.js"></script>
 <script src="../../assets/cours.js"></script>
 </head>
@@ -18,105 +23,90 @@
 <div class="er-page">
   <div class="er-card">
     <span class="er-badge">MODULE 4 · COURS</span>
-    <h2 class="er-titre">Dissolution et concentration des ions</h2>
-    <p class="er-contexte">Un solide ionique se dissout dans l'eau en libérant ses ions : on écrit l'<b>équation de dissolution</b>, puis on calcule la <b>concentration en soluté apporté</b> et la <b>concentration de chaque ion</b>.</p>
+    <h2 class="er-titre">Dilution</h2>
+    <p class="er-contexte">On prélève la <b>solution mère</b> à la <b>pipette jaugée</b>, on la verse dans une <b>fiole jaugée</b> que l'on complète avec de l'eau distillée : c'est la <b>solution fille</b>. Deux méthodes de calcul, un protocole à savoir par cœur.</p>
   </div>
   <div id="etapes"></div>
 </div>
 
 <script>
 /* ============================================================
-   Cours par étapes (assets/cours.js)
-   1. Équation de dissolution (l'eau n'est pas un réactif ; atomes et charges conservés)
-   2. Concentration en soluté apporté et concentration de chaque ion
-   · À retenir
+   Cours en une étape (assets/cours.js) : schéma pipette → fiole
+   (outil partagé DILUTION), facteur de dilution OU conservation de la
+   quantité de matière, protocole ♡, notations des énoncés.
    ============================================================ */
 const { exemple } = COURS;
-const { f, fr, demo, CALC } = RC;
+const { fr, demo, CALC } = RC;
 const o = (id, label) => ({ id, label });
-const aq = x => `${f(x)}(aq)`;
-const eqD = (s, ions) => `${f(s)}(s) → ${ions.map(([n, x]) => `${n > 1 ? n + ' ' : ''}${aq(x)}`).join(' + ')}`;
-
-/* ---------- 1. Équation de dissolution ---------- */
-function etape1(c) {
-  const carte = c.carte('1. L\'équation de dissolution');
-  c.ajouter(carte, `<div class="cours-bloc">
-      <p>Un <b>solide ionique</b> est un empilement d'ions positifs et négatifs ; il est électriquement neutre. Dans l'eau, il se <b>dissout</b> : ses ions se dispersent dans la solution.</p>
-      <div class="cle"><p><b class="cle-titre">Équation de dissolution.</b> Le solide (s) à gauche, les ions (aq) à droite. <b>L'eau n'intervient pas</b> comme réactif (on peut l'écrire au-dessus de la flèche). Les atomes et les charges se conservent.</p>
-        <p class="rc-formule">CuSO<sub>4</sub>(s) <span class="rc-fleche-eau"><small>eau</small>→</span> Cu<sup>2+</sup>(aq) + SO<sub>4</sub><sup>2−</sup>(aq)</p></div>
-      <p>Quand le solide contient plusieurs ions identiques, on écrit leur nombre <b>devant</b> l'ion (nombre stœchiométrique) : chaque ion garde sa formule.</p>
-    </div>
-    ${exemple(`<p class="rc-formule">${eqD('CuCl2', [[1, 'Cu^2+'], [2, 'Cl^-']])}</p>
-      ${demo(['> atomes : 1 Cu et 2 Cl de chaque côté', '> charges : 0 à gauche ; à droite 1 × (+2) + 2 × (−1) = 0', '> 2 Cl<sup>−</sup> (deux ions chlorure), et pas Cl<sub>2</sub><sup>−</sup> (qui n\'existe pas)'])}`, 'Exemple du cours')}`);
-  c.aToi(carte, [
-    { parties: [{ type: 'choix', q: 'Équation de dissolution du sulfate de sodium Na<sub>2</sub>SO<sub>4</sub> :', colonne: true,
-      options: [o('ok', eqD('Na2SO4', [[2, 'Na^+'], [1, 'SO4^2-']])), o('mal', `${f('Na2SO4')}(s) → ${aq('Na2^+')} + ${aq('SO4^2-')}`),
-        o('eau', `${f('Na2SO4')}(s) + H<sub>2</sub>O → 2 ${aq('Na^+')} + ${aq('SO4^2-')}`), o('ch', `${f('Na2SO4')}(s) → 2 ${aq('Na^+')} + ${aq('SO4^-')}`)], bonne: 'ok',
-      indices: { mal: 'Na<sub>2</sub><sup>+</sup> n\'existe pas : le solide libère deux ions sodium, 2 Na<sup>+</sup> (le 2 devant).', eau: 'L\'eau n\'est pas un réactif de la dissolution : on peut l\'écrire au-dessus de la flèche.',
-        ch: 'Les charges ne se compensent pas : 2 × (+1) + (−1) ≠ 0. L\'ion sulfate est SO<sub>4</sub><sup>2−</sup>.' },
-      solution: `<p class="rc-formule">${eqD('Na2SO4', [[2, 'Na^+'], [1, 'SO4^2-']])}</p>` }] },
-    { parties: [{ type: 'choix', q: 'Équation de dissolution du chlorure de fer (III) FeCl<sub>3</sub> :', colonne: true,
-      options: [o('ok', eqD('FeCl3', [[1, 'Fe^3+'], [3, 'Cl^-']])), o('mal', `${f('FeCl3')}(s) → ${aq('Fe^3+')} + ${aq('Cl3^3-')}`), o('c2', `${f('FeCl3')}(s) → ${aq('Fe^2+')} + 3 ${aq('Cl^-')}`)], bonne: 'ok',
-      indices: { mal: 'Cl<sub>3</sub><sup>3−</sup> n\'existe pas : trois ions chlorure, 3 Cl<sup>−</sup>.', c2: 'Les charges ne se compensent pas : +2 + 3 × (−1) ≠ 0. C\'est le fer (III) : Fe<sup>3+</sup>.' },
-      solution: `<p class="rc-formule">${eqD('FeCl3', [[1, 'Fe^3+'], [3, 'Cl^-']])}</p>` }] },
-    { parties: [{ type: 'choix', q: 'Équation de dissolution du sulfate d\'aluminium Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> :', colonne: true,
-      options: [o('ok', eqD('Al2(SO4)3', [[2, 'Al^3+'], [3, 'SO4^2-']])), o('a', `${f('Al2(SO4)3')}(s) → 3 ${aq('Al^3+')} + 2 ${aq('SO4^2-')}`), o('b', `${f('Al2(SO4)3')}(s) → 2 ${aq('Al^3+')} + ${aq('S3O12^6-')}`)], bonne: 'ok',
-      indices: { a: 'Compte les atomes : Al<sub>2</sub> donne 2 Al<sup>3+</sup>, et (SO<sub>4</sub>)<sub>3</sub> donne 3 SO<sub>4</sub><sup>2−</sup>.', b: 'Le groupe SO<sub>4</sub> reste entier : c\'est l\'ion sulfate SO<sub>4</sub><sup>2−</sup>, trois fois.' },
-      solution: `<p class="rc-formule">${eqD('Al2(SO4)3', [[2, 'Al^3+'], [3, 'SO4^2-']])}</p><p>Charges : 2 × (+3) + 3 × (−2) = 0.</p>` }] },
-  ]);
-  return carte;
+let nSch = 0;
+// schéma de dilution (DILUTION.schema) placé dans le texte du cours
+function sch(cfg) {
+  const id = 'sch' + (++nSch);
+  setTimeout(() => { const z = document.getElementById(id); if (z && !z.firstChild) DILUTION.schema(z, cfg); }, 0);
+  return `<div class="rc-schema" id="${id}"></div>`;
 }
+const N = { c: 'c<sub>mère</sub>', V: 'V<sub>mère</sub>' }, NF = { c: 'c<sub>fille</sub>', V: 'V<sub>fille</sub>' };
 
-/* ---------- 2. Concentrations ---------- */
-function etape2(c) {
-  const carte = c.carte('2. Concentration en soluté apporté et concentration des ions');
+function etape1(c) {
+  const carte = c.carte('1. Diluer une solution');
   c.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p><b class="cle-titre">Concentration en soluté apporté.</b> c<sub>CuSO₄</sub> = ${fr('n<sub>CuSO₄</sub>', 'V<sub>solution</sub>')} : la quantité de solide dissous par litre de solution.</p>
-        <p><b class="cle-titre">Concentration d'un ion</b> : entre crochets, [Cu<sup>2+</sup>] (et pas c<sub>Cu²⁺</sub>). Elle vaut le <b>nombre stœchiométrique</b> de l'ion × la concentration en soluté apporté.</p></div>
+      <p>On prélève un volume V<sub>mère</sub> de solution mère avec une <b>pipette jaugée</b>, on le verse dans une <b>fiole jaugée</b> de volume V<sub>fille</sub> et on complète avec de l'eau distillée jusqu'au trait de jauge.</p>
+      ${sch({ mere: { c: 0.20, V: 10, noms: N }, fille: { c: 0.040, V: 50, noms: NF }, unite: 'mol/L' })}
+      <p><b>Deux méthodes</b> :</p>
       <div class="rc-trois" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-        <div><h4>Coefficient 1</h4><p>CuSO<sub>4</sub>(s) → Cu<sup>2+</sup>(aq) + SO<sub>4</sub><sup>2−</sup>(aq)</p><p>[Cu<sup>2+</sup>] = [SO<sub>4</sub><sup>2−</sup>] = c<sub>CuSO₄</sub></p></div>
-        <div><h4>Coefficient différent de 1</h4><p>CuCl<sub>2</sub>(s) → Cu<sup>2+</sup>(aq) + <b>2</b> Cl<sup>−</sup>(aq)</p><p>[Cl<sup>−</sup>] = <b>2</b> × c<sub>CuCl₂</sub> : une mole de CuCl<sub>2</sub> donne deux moles de Cl<sup>−</sup>.</p></div>
+        <div><h4>Facteur de dilution</h4><p class="rc-formule">f = ${fr('c<sub>mère</sub>', 'c<sub>fille</sub>')} = ${fr('V<sub>fille</sub>', 'V<sub>mère</sub>')}</p><p>f est plus grand que 1 : la concentration est <b>divisée</b> par f, le volume <b>multiplié</b> par f.</p></div>
+        <div><h4>OU conservation de la quantité de matière</h4><p class="rc-formule">c<sub>mère</sub> × V<sub>mère</sub> = c<sub>fille</sub> × V<sub>fille</sub></p><p>n<sub>mère</sub> = n<sub>fille</sub> : la quantité de soluté prélevée est celle de la fiole.</p></div>
       </div>
+      <div class="cle"><p><b class="cle-titre">Protocole ♡ (à savoir par cœur).</b> « Prélever à l'aide d'une <b>pipette jaugée</b> 10,0 mL de la solution mère, les introduire dans une <b>fiole jaugée</b> de 50,0 mL et <b>compléter</b> avec de l'eau distillée jusqu'au trait de jauge. »</p></div>
+      <p><b>Schéma d'abord.</b> Les notations changent d'un énoncé à l'autre (c et c′, c<sub>0</sub> et c<sub>1</sub>, c<sub>mère</sub> et c<sub>fille</sub>, V et V<sub>fiole</sub>…) : écris sur la pipette et sur la fiole les <b>noms de l'énoncé</b> avec leurs valeurs ; la formule s'écrit alors toute seule avec ces noms. En concentration massique, c'est la même chose (c<sub>m mère</sub> × V<sub>mère</sub> = c<sub>m fille</sub> × V<sub>fille</sub>).</p>
     </div>
-    ${exemple(`<p>On dissout 3,0 g de sulfate de sodium Na<sub>2</sub>SO<sub>4</sub> dans 10 mL de solution. M<sub>Na₂SO₄</sub> = 142 g/mol.</p>
-      <p class="rc-formule">${eqD('Na2SO4', [[2, 'Na^+'], [1, 'SO4^2-']])}</p>
-      ${demo(['c<sub>Na₂SO₄</sub> = ' + fr('n<sub>Na₂SO₄</sub>', 'V') + ' = ' + fr('m', 'M × V'), '= ' + fr('3,0', '142 × 10 × 10<sup>−3</sup>'), '≈ <span class="c">2,1 mol/L</span> (2 chiffres significatifs)',
-        '[Na<sup>+</sup>] = 2 × c<sub>Na₂SO₄</sub> = <span class="c">4,2 mol/L</span>', '[SO<sub>4</sub><sup>2−</sup>] = c<sub>Na₂SO₄</sub> = <span class="c">2,1 mol/L</span>'])}`, 'Application corrigée')}`);
+    ${exemple(`<p>Exercice 3 : on prélève V = 10,0 mL d'une solution de saccharose de concentration c = 1,0 × 10<sup>−2</sup> mol/L, on la verse dans une fiole jaugée de V<sub>fiole</sub> = 250 mL et on complète avec de l'eau. Concentration c′ de la solution obtenue ?</p>
+      ${sch({ mere: { c: 1.0e-2, V: 10, noms: { c: 'c', V: 'V' } }, fille: { c: null, V: 250, noms: { c: 'c′', V: 'V<sub>fiole</sub>' } }, unite: 'mol/L' })}
+      ${demo(['f = ' + fr('V<sub>fiole</sub>', 'V') + ' = ' + fr('250', '10,0') + ' = 25', 'c′ = ' + fr('c', 'f'), '= ' + fr('1,0 × 10<sup>−2</sup>', '25'), '= <span class="c">4,0 × 10<sup>−4</sup> mol/L</span>',
+        '> OU : c × V = c′ × V<sub>fiole</sub> ⟺ c′ = c × V / V<sub>fiole</sub> = 1,0 × 10<sup>−2</sup> × 10,0 / 250 = 4,0 × 10<sup>−4</sup> mol/L'])}`, 'Exemple')}`);
   c.aToi(carte, [
-    { titre: 'Chlorure de cuivre (II)', enonce: '<p class="er-consigne">Solution de chlorure de cuivre (II) CuCl<sub>2</sub> à c = 0,050 mol/L.</p>', parties: [
-      { type: 'champs', q: 'Concentration de chaque ion :', champs: [{ label: '[Cu<sup>2+</sup>] =', valeur: 0.050, unite: 'mol/L', rel: .01 }, { label: '[Cl<sup>−</sup>] =', valeur: 0.10, unite: 'mol/L', rel: .01 }],
-        diag: vs => (Math.abs(vs[1] - .05) < 1e-4 ? 'CuCl<sub>2</sub> → Cu<sup>2+</sup> + <b>2</b> Cl<sup>−</sup> : [Cl<sup>−</sup>] = 2 × c.' : Math.abs(vs[0] - .1) < 1e-4 ? 'Un seul ion Cu<sup>2+</sup> par CuCl<sub>2</sub> : [Cu<sup>2+</sup>] = c.' : null),
-        solution: demo(['CuCl<sub>2</sub>(s) → Cu<sup>2+</sup>(aq) + 2 Cl<sup>−</sup>(aq)', '[Cu<sup>2+</sup>] = c = 0,050 mol/L', '[Cl<sup>−</sup>] = 2 × c = 0,10 mol/L']) }] },
-    { titre: 'Permanganate de potassium', enonce: '<p class="er-consigne">On dissout 1,58 g de permanganate de potassium KMnO<sub>4</sub> (M = 158 g/mol) dans une fiole jaugée de 500,0 mL.</p>', parties: [
-      { type: 'nombre', q: 'Concentration en soluté apporté :', label: 'c<sub>KMnO₄</sub> =', valeur: 0.020, unite: `mol/L ${CALC}`, rel: .01,
-        diag: v => (Math.abs(v - 2e-5) < 1e-6 ? 'Le volume doit être en L : 500,0 mL = 0,5000 L.' : Math.abs(v - 1.58 / 0.5) < .01 ? 'c = n / V avec n = m / M : il faut d\'abord diviser la masse par M (sinon c\'est la concentration massique).' : null),
-        solution: demo(['n = ' + fr('1,58', '158') + ' = 0,0100 mol', 'c<sub>KMnO₄</sub> = ' + fr('0,0100', '0,5000') + ' = <span class="c">0,0200 mol/L</span>']) },
-      { type: 'champs', q: 'KMnO<sub>4</sub>(s) → K<sup>+</sup>(aq) + MnO<sub>4</sub><sup>−</sup>(aq). Concentrations des ions :', champs: [{ label: '[K<sup>+</sup>] =', valeur: 0.020, unite: 'mol/L', rel: .01 }, { label: '[MnO<sub>4</sub><sup>−</sup>] =', valeur: 0.020, unite: 'mol/L', rel: .01 }],
-        solution: '<p>Coefficients 1 : [K<sup>+</sup>] = [MnO<sub>4</sub><sup>−</sup>] = c = 0,020 mol/L.</p>' }] },
-    { titre: 'Dans l\'autre sens', enonce: '<p class="er-consigne">Une solution de chlorure de calcium CaCl<sub>2</sub> contient des ions chlorure à [Cl<sup>−</sup>] = 0,30 mol/L.</p>', parties: [
-      { type: 'nombre', q: 'Concentration en soluté apporté :', label: 'c<sub>CaCl₂</sub> =', valeur: 0.15, unite: 'mol/L', rel: .01,
-        diag: v => (Math.abs(v - .6) < .001 ? 'CaCl<sub>2</sub> → Ca<sup>2+</sup> + 2 Cl<sup>−</sup> : [Cl<sup>−</sup>] = 2 c, donc c = [Cl<sup>−</sup>] / 2.' : Math.abs(v - .3) < .001 ? 'Il y a deux fois plus d\'ions Cl<sup>−</sup> que de CaCl<sub>2</sub> dissous.' : null),
-        solution: demo(['[Cl<sup>−</sup>] = 2 × c<sub>CaCl₂</sub>', '⟺ c<sub>CaCl₂</sub> = ' + fr('[Cl<sup>−</sup>]', '2') + ' = <span class="c">0,15 mol/L</span>']) }] },
-    { parties: [{ type: 'choix', q: 'Comment note-t-on, sur une copie, la concentration des ions cuivre (II) ?', options: [o('ok', '[Cu<sup>2+</sup>]'), o('c', 'c<sub>Cu²⁺</sub>'), o('s', '[CuSO<sub>4</sub>]')], bonne: 'ok',
-      indices: { c: 'Pour un ion, on écrit sa concentration entre crochets : [Cu<sup>2+</sup>].', s: 'CuSO<sub>4</sub> n\'existe pas en solution (il est dissous) : on écrit c<sub>CuSO₄</sub> pour le soluté apporté, [Cu<sup>2+</sup>] pour l\'ion.' },
-      solution: '<p>[Cu<sup>2+</sup>] pour un ion ; c<sub>CuSO₄</sub> pour le soluté apporté.</p>' }] },
+    { titre: 'Le schéma avec les noms de l\'énoncé', enonce: '<p class="er-consigne">On prélève V<sub>0</sub> = 20,0 mL d\'une solution S<sub>0</sub> de concentration c<sub>0</sub> = 0,50 mol/L, qu\'on dilue dans une fiole jaugée de V<sub>1</sub> = 100,0 mL. On cherche la concentration c<sub>1</sub> de S<sub>1</sub>.</p>',
+      parties: [
+        { type: 'perso', q: 'Place les données sur le schéma : touche une étiquette puis sa case, ou glisse-la.',
+          monter(zone, api) {
+            const s = DILUTION.schema(zone, { aPlacer: true, unite: 'mol/L', mere: { c: 0.50, V: 20, noms: { c: 'c<sub>0</sub>', V: 'V<sub>0</sub>' } }, fille: { c: null, V: 100, noms: { c: 'c<sub>1</sub>', V: 'V<sub>1</sub>' } },
+              onRefus: m => api.erreur(m), onPlace: () => api.effacer(), onFini: () => api.reussi() });
+            return { montrer: () => s.montrer() };
+          },
+          solution: '<p>La formule s\'écrit avec les noms de l\'énoncé : c<sub>0</sub> × V<sub>0</sub> = c<sub>1</sub> × V<sub>1</sub>, et f = V<sub>1</sub> / V<sub>0</sub> = c<sub>0</sub> / c<sub>1</sub>.</p>' },
+        { type: 'nombre', q: 'Calcule le facteur de dilution.', label: 'f =', valeur: 5, rel: .001,
+          diag: v => (Math.abs(v - 0.2) < .01 ? 'f = V<sub>1</sub> / V<sub>0</sub> (grand V / petit V) : f est plus grand que 1.' : null),
+          solution: demo(['f = ' + fr('V<sub>1</sub>', 'V<sub>0</sub>') + ' = ' + fr('100,0', '20,0') + ' = <span class="c">5</span>']) },
+        { type: 'nombre', q: 'Calcule c<sub>1</sub>.', label: 'c<sub>1</sub> =', valeur: 0.10, unite: 'mol/L', rel: .01,
+          diag: v => (Math.abs(v - 2.5) < .01 ? 'Diluer, c\'est diminuer la concentration : c<sub>1</sub> = c<sub>0</sub> / f.' : null),
+          solution: demo(['c<sub>1</sub> = ' + fr('c<sub>0</sub>', 'f') + ' = ' + fr('0,50', '5') + ' = <span class="c">0,10 mol/L</span>']) }] },
+    { titre: 'Préparer une solution diluée (exercice 3)', enonce: '<p class="er-consigne">À partir de la solution de saccharose à c = 1,0 × 10<sup>−2</sup> mol/L, on veut une solution à c<sub>2</sub> = 5,0 × 10<sup>−4</sup> mol/L.</p>',
+      parties: [
+        { type: 'nombre', q: 'Facteur de dilution :', label: 'f =', valeur: 20, rel: .001, unite: CALC,
+          diag: v => (Math.abs(v - 0.05) < .01 ? 'f = c / c<sub>2</sub> (grande c / petite c) : f est plus grand que 1.' : null),
+          solution: demo(['f = ' + fr('c', 'c<sub>2</sub>') + ' = ' + fr('1,0 × 10<sup>−2</sup>', '5,0 × 10<sup>−4</sup>') + ' = <span class="c">20</span>']) },
+        { type: 'choix', q: 'Quel matériel convient ?', colonne: true,
+          options: [o('ok', 'pipette jaugée de 10,0 mL et fiole jaugée de 200,0 mL'), o('ep', 'éprouvette graduée de 10 mL et fiole jaugée de 200,0 mL'), o('inv', 'pipette jaugée de 20,0 mL et fiole jaugée de 100,0 mL'), o('bech', 'pipette jaugée de 10,0 mL et bécher de 200 mL')], bonne: 'ok',
+          indices: { ep: 'Une éprouvette graduée n\'est pas assez précise : pour prélever un volume précis, on utilise une pipette jaugée.', inv: 'f = V<sub>fiole</sub> / V<sub>pipette</sub> = 100 / 20 = 5, pas 20.', bech: 'Un bécher n\'est pas précis : pour un volume précis de solution, on utilise une fiole jaugée.' },
+          solution: '<p>f = 200 / 10 = 20. Autre choix possible : pipette jaugée de 5,0 mL et fiole jaugée de 100,0 mL.</p><p>Protocole : prélever à l\'aide d\'une pipette jaugée 10,0 mL de la solution de concentration c, les introduire dans une fiole jaugée de 200,0 mL et compléter avec de l\'eau distillée jusqu\'au trait de jauge.</p>' }] },
   ]);
   return carte;
 }
 
 function aRetenir(c) {
   const carte = c.carte('À retenir');
-  c.ajouter(carte, `<div class="cle"><p><b class="cle-titre">Dissolution.</b> Solide (s) → ions (aq), sans eau dans les réactifs ; atomes et charges conservés ; 2 Cl<sup>−</sup> et pas Cl<sub>2</sub><sup>−</sup>.</p></div>
-    <div class="cle"><p><b class="cle-titre">Concentrations.</b> c<sub>soluté</sub> = n<sub>soluté</sub> / V<sub>solution</sub> ; [ion] = nombre stœchiométrique × c<sub>soluté</sub>. Crochets pour un ion : [Cu<sup>2+</sup>].</p></div>
+  c.ajouter(carte, `<div class="cle"><p><b class="cle-titre">Facteur de dilution.</b> f = c<sub>mère</sub> / c<sub>fille</sub> = V<sub>fille</sub> / V<sub>mère</sub> (f &gt; 1) &nbsp; OU &nbsp; c<sub>mère</sub> × V<sub>mère</sub> = c<sub>fille</sub> × V<sub>fille</sub>.</p></div>
+    <div class="cle"><p><b class="cle-titre">Protocole ♡.</b> Prélever à l'aide d'une pipette jaugée 10,0 mL de la solution mère, les introduire dans une fiole jaugée de 50,0 mL et compléter avec de l'eau distillée jusqu'au trait de jauge.</p></div>
+    <div class="cle"><p><b class="cle-titre">Schéma d'abord.</b> Les noms de l'énoncé sur la pipette et sur la fiole, puis la formule avec ces noms.</p></div>
     <div class="er-actions">
-      <a class="btn-primary" style="text-decoration:none" href="module_4_simulation.html">Atelier : dissolution →</a>
-      <a class="btn-secondary" style="text-decoration:none" href="module_4_questions.html">Questions sur la dissolution</a>
-      <a class="btn-secondary" style="text-decoration:none" href="fiche_4.html#dissolution">Fiche récapitulative</a>
+      <a class="btn-primary" style="text-decoration:none" href="module_4_manip.html">Manipulation : la dilution →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="module_4_questions.html">Questions sur la dilution</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_4.html#dilution">Fiche récapitulative</a>
     </div>`);
   return carte;
 }
 
-new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+new COURS.Cours(document.getElementById('etapes'), [etape1, aRetenir]);
 RC.menu('module_4_cours');
 </script>
 </body>

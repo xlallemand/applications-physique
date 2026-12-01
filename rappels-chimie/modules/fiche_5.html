@@ -19,17 +19,14 @@
 /* Fiche récapitulative du module 5 : que du contenu à retenir. */
 const { fr, demo } = RC;
 document.getElementById('fiche').innerHTML = `
-  <div class="er-card"><span class="er-badge">MODULE 5 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Tableau d'avancement</h2></div>
-  <section class="er-card"><h3 class="cours-titre">Le tableau</h3>
-    <div class="som-defile"><table class="som-tab"><thead><tr><th>État</th><th>Avancement</th><th>2 H<sub>2</sub></th><th>+ O<sub>2</sub></th><th>→ 2 H<sub>2</sub>O</th></tr></thead><tbody>
-      <tr><td>initial</td><td>0</td><td>1</td><td>2</td><td>0</td></tr><tr><td>intermédiaire</td><td>x</td><td>1 − 2x</td><td>2 − x</td><td>0 + 2x</td></tr>
-      <tr><td>final</td><td>x<sub>max</sub></td><td>1 − 2x<sub>max</sub></td><td>2 − x<sub>max</sub></td><td>2x<sub>max</sub></td></tr></tbody></table></div>
-    <div class="cle"><p>Réactif : n<sub>initial</sub> − nombre stœchiométrique × x ; produit : n<sub>initial</sub> + nombre stœchiométrique × x (en mol).</p></div></section>
-  <section class="er-card"><h3 class="cours-titre">Réactif limitant et état final</h3>
-    ${demo(['> une hypothèse par réactif :', 'si c\'est H₂ : 1 − 2x<sub>max</sub> = 0 ⟺ x<sub>max</sub> = 0,5 mol', 'si c\'est O₂ : 2 − x<sub>max</sub> = 0 ⟺ x<sub>max</sub> = 2 mol', '> x<sub>max</sub> est la plus petite valeur : 0,5 mol, H₂ est limitant', 'n<sub>H₂</sub> = 0 ; n<sub>O₂</sub> = 1,5 mol ; n<sub>H₂O</sub> = 1 mol'])}
-    <div class="cle"><p><b>Mélange stœchiométrique</b> (a A + b B → …) : ${fr('n<sub>A</sub>', 'a')} = ${fr('n<sub>B</sub>', 'b')} ; tous les réactifs sont épuisés.</p></div>
-    <p>Pour aller plus loin : m = n × M, V<sub>gaz</sub> = n × V<sub>m</sub>.</p></section>
-  <div class="er-actions som-fiche-liens"><a class="btn-secondary" href="module_5_cours.html">Revoir le cours</a><a class="btn-secondary" href="module_5_questions.html">Questions sur le tableau d'avancement</a></div>`;
+  <div class="er-card"><span class="er-badge">MODULE 5 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Dissolution et concentration des ions</h2></div>
+  <section class="er-card" id="dissolution"><h3 class="cours-titre">Équation de dissolution</h3>
+    <div class="cle"><p class="som-formule">CuCl<sub>2</sub>(s) → Cu<sup>2+</sup>(aq) + 2 Cl<sup>−</sup>(aq)</p><p>Solide (s) → ions (aq) ; l'eau n'est pas un réactif (au-dessus de la flèche) ; atomes et charges conservés ; 2 Cl<sup>−</sup> et pas Cl<sub>2</sub><sup>−</sup>.</p></div></section>
+  <section class="er-card"><h3 class="cours-titre">Concentrations</h3>
+    <div class="cle"><p class="som-formule">c<sub>soluté</sub> = ${fr('n<sub>soluté</sub>', 'V<sub>solution</sub>')} &nbsp; ; &nbsp; [ion] = nombre stœchiométrique × c<sub>soluté</sub></p>
+      <p>CuSO<sub>4</sub> : [Cu<sup>2+</sup>] = [SO<sub>4</sub><sup>2−</sup>] = c ; CuCl<sub>2</sub> : [Cl<sup>−</sup>] = 2 c. Ion entre crochets : [Cu<sup>2+</sup>], pas c<sub>Cu²⁺</sub>.</p></div>
+    <p>Exemple : 3,0 g de Na<sub>2</sub>SO<sub>4</sub> dans 10 mL : c = 3,0 / (142 × 10 × 10<sup>−3</sup>) = 2,1 mol/L ; [Na<sup>+</sup>] = 4,2 mol/L ; [SO<sub>4</sub><sup>2−</sup>] = 2,1 mol/L.</p></section>
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" href="module_5_cours.html">Revoir le cours</a><a class="btn-secondary" href="module_5_questions.html">Questions sur la dissolution</a></div>`;
 RC.menu('fiche_5');
 </script>
 </body>

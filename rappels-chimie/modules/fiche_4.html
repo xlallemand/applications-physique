@@ -6,9 +6,13 @@
 <title>Module 4 : fiche récapitulative — Rappels de chimie</title>
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/paillasse.css">
+<link rel="stylesheet" href="../../assets/dilution.css">
 <link rel="stylesheet" href="rc.css">
 <link rel="stylesheet" href="../../assets/sommaire.css">
 <script src="../../assets/sommaire.js"></script>
+<script src="../../assets/paillasse.js"></script>
+<script src="../../assets/dilution.js"></script>
 <script src="rc.js"></script>
 </head>
 <body>
@@ -19,14 +23,17 @@
 /* Fiche récapitulative du module 4 : que du contenu à retenir. */
 const { fr, demo } = RC;
 document.getElementById('fiche').innerHTML = `
-  <div class="er-card"><span class="er-badge">MODULE 4 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Dissolution et concentration des ions</h2></div>
-  <section class="er-card" id="dissolution"><h3 class="cours-titre">Équation de dissolution</h3>
-    <div class="cle"><p class="som-formule">CuCl<sub>2</sub>(s) → Cu<sup>2+</sup>(aq) + 2 Cl<sup>−</sup>(aq)</p><p>Solide (s) → ions (aq) ; l'eau n'est pas un réactif (au-dessus de la flèche) ; atomes et charges conservés ; 2 Cl<sup>−</sup> et pas Cl<sub>2</sub><sup>−</sup>.</p></div></section>
-  <section class="er-card"><h3 class="cours-titre">Concentrations</h3>
-    <div class="cle"><p class="som-formule">c<sub>soluté</sub> = ${fr('n<sub>soluté</sub>', 'V<sub>solution</sub>')} &nbsp; ; &nbsp; [ion] = nombre stœchiométrique × c<sub>soluté</sub></p>
-      <p>CuSO<sub>4</sub> : [Cu<sup>2+</sup>] = [SO<sub>4</sub><sup>2−</sup>] = c ; CuCl<sub>2</sub> : [Cl<sup>−</sup>] = 2 c. Ion entre crochets : [Cu<sup>2+</sup>], pas c<sub>Cu²⁺</sub>.</p></div>
-    <p>Exemple : 3,0 g de Na<sub>2</sub>SO<sub>4</sub> dans 10 mL : c = 3,0 / (142 × 10 × 10<sup>−3</sup>) = 2,1 mol/L ; [Na<sup>+</sup>] = 4,2 mol/L ; [SO<sub>4</sub><sup>2−</sup>] = 2,1 mol/L.</p></section>
-  <div class="er-actions som-fiche-liens"><a class="btn-secondary" href="module_4_cours.html">Revoir le cours</a><a class="btn-secondary" href="module_4_questions.html">Questions sur la dissolution</a></div>`;
+  <div class="er-card"><span class="er-badge">MODULE 4 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Dilution</h2></div>
+  <section class="er-card" id="dilution"><h3 class="cours-titre">Schéma et formules</h3>
+    <div class="rc-schema" id="sch"></div>
+    <div class="cle"><p class="som-formule">f = ${fr('c<sub>mère</sub>', 'c<sub>fille</sub>')} = ${fr('V<sub>fille</sub>', 'V<sub>mère</sub>')}</p><p>f est plus grand que 1 : la concentration est divisée par f.</p></div>
+    <div class="cle"><p class="som-formule">OU c<sub>mère</sub> × V<sub>mère</sub> = c<sub>fille</sub> × V<sub>fille</sub></p><p>Conservation de la quantité de matière (n<sub>mère</sub> = n<sub>fille</sub>). Les noms changent avec l'énoncé : écris-les sur le schéma.</p></div></section>
+  <section class="er-card"><h3 class="cours-titre">Matériel et protocole ♡</h3>
+    <div class="cle"><p>Prélever à l'aide d'une <b>pipette jaugée</b> 10,0 mL de la solution mère, les introduire dans une <b>fiole jaugée</b> de 50,0 mL et <b>compléter</b> avec de l'eau distillée jusqu'au trait de jauge.</p></div>
+    <p>Ni éprouvette, ni bécher, ni erlenmeyer : pas assez précis. V<sub>fiole</sub> / V<sub>pipette</sub> = f.</p>
+    <p><b>Gestes</b> : réserve dans un bécher ; rincer la pipette à l'eau puis avec la solution ; prélever (œil au niveau du trait) et verser dans la fiole ; compléter à moitié ; agiter ; compléter sous le trait ; ajuster au trait, œil au niveau du trait ; boucher et agiter.</p></section>
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" href="module_4_cours.html">Revoir le cours</a><a class="btn-secondary" href="module_4_questions.html">Questions sur la dilution</a></div>`;
+DILUTION.schema(document.getElementById('sch'), { unite: 'mol/L', mere: { c: 0.20, V: 10, noms: { c: 'c<sub>mère</sub>', V: 'V<sub>mère</sub>' } }, fille: { c: 0.040, V: 50, noms: { c: 'c<sub>fille</sub>', V: 'V<sub>fille</sub>' } } });
 RC.menu('fiche_4');
 </script>
 </body>

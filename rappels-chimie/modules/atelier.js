@@ -1,5 +1,5 @@
 /* ============================================================
-   Atelier : dissolution (module 4 de « Rappels de chimie »), page sur un écran
+   Atelier : dissolution (module 5 de « Rappels de chimie »), page sur un écran
    À charger après rc.js ; styles rc-sim… et rc-at… de rc.css
    (cadre repris de transformations-acide-base/modules/manip.js, modèle atome-ions/).
 
@@ -97,22 +97,35 @@
      L'ATELIER
      ============================================================ */
   function atelier(zone) {
+    let anim = null;                              // animation de la dissolution (onglet Animation)
     let reussites = 0, marque = false, s = null, etape = 0, prec = null, prep = null, choix = [null, null], coefs = [1, 1], slot = 0, palette = [], notation = null;
     const C = cadre(zone, {
-      badge: 'MODULE 4 · ATELIER', titre: 'Dissolution : équation et concentrations',
+      badge: 'MODULE 5 · ATELIER', titre: 'Dissolution : équation et concentrations',
       bande: '<span data-a="solide"></span><span class="rc-at-compte" data-a="compte"></span>',
-      onglets: [{ id: 'calculs', nom: 'Calculs', sections: ['travail'] }, { id: 'bilan', nom: 'Bilan', sections: ['bilan'] }],
+      onglets: [{ id: 'calculs', nom: 'Calculs', sections: ['travail'] }, { id: 'anim', nom: 'Animation', sections: ['anim'] }, { id: 'bilan', nom: 'Bilan', sections: ['bilan'] }],
       sections: [
         { id: 'travail', html: '<div class="rc-etapes" data-a="etapes"></div><div class="rc-suite" data-a="suite"></div>' },
+        { id: 'anim', html: '<p class="rc-p-t">Le solide se sépare lentement en ses ions : compte-les sous le bécher.</p><div data-a="animTexte"></div>' },
         { id: 'bilan', html: `<div class="rc-bilan">
           <div class="cle"><p><b>Dissolution</b> : solide (s) → ions (aq), sans eau dans les réactifs. Atomes et charges conservés.</p></div>
           <div class="cle"><p>Plusieurs ions identiques : le nombre <b>devant</b> l'ion. CuCl<sub>2</sub>(s) → Cu<sup>2+</sup>(aq) + 2 Cl<sup>−</sup>(aq), pas Cl<sub>2</sub><sup>−</sup>.</p></div>
           <div class="cle"><p><b>Soluté apporté</b> : c = n / V<sub>solution</sub> = m / (M × V<sub>solution</sub>), V en L.</p></div>
           <div class="cle"><p><b>Ion</b> : [ion] = nombre stœchiométrique × c ; [Cl<sup>−</sup>] = 2 c pour CuCl<sub>2</sub>. Crochets pour un ion, pas c<sub>Cl⁻</sub>.</p></div></div>` },
       ],
-      surOnglet(id) { if (id === 'bilan') marquer(); },
+      surOnglet(id) {
+        if (id === 'bilan') marquer();
+        // onglet Animation : le solide de l'atelier se dissout dans la figure ; en le quittant, l'équation revient
+        if (id === 'anim') animer();
+        else if (anim) { anim.arreter(); anim = null; dessiner(); }
+      },
     });
     function marquer() { if (!marque) { marque = true; window.SOM.marquer({ fait: true }); } }
+    function animer() {
+      if (!s || !RC.animDissolution) return;
+      if (anim) anim.arreter();
+      anim = RC.animDissolution(C.fig, { solide: s.F, texte: false });
+      $('animTexte').innerHTML = `<div class="rc-ad-expl">${RC.explicationIons(s)}</div>`;
+    }
     const $ = C.$;
 
     function nouveau() {
@@ -130,7 +143,8 @@
       palette = melanger(Array.from(p));
       $('solide').innerHTML = `On dissout <b>${fmt(prep.m)} g</b> ${RC.de(s.nom).replace(s.nom, '<b>' + s.nom + '</b>')} ${f(s.F)}(s) dans une fiole jaugée de <b>${prep.V},0 mL</b>. M<sub>${f(s.F)}</sub> = ${fmt(s.M)} g/mol.`;
       C.message('');
-      dessiner(); panneau();
+      if (anim) animer(); else dessiner();
+      panneau();
     }
 
     /* ---------- figure : l'équation à construire et les ions dispersés ---------- */
