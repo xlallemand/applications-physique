@@ -83,8 +83,7 @@ function etape2(c_) {
       <p>Si l'on connaît la force et la surface, on retrouve la pression : P = ${fr('F', 'S')}.</p>
     </div>
     ${exemple(`<p>Un piston de surface S = 0,050 m² subit une force pressante de 2,0 × 10<sup>3</sup> N. Quelle est la pression du gaz ?</p>
-      ${demo(['F = P × S', `⟺ P = ${fr('F', 'S')}`, `= ${fr('2,0 × 10<sup>3</sup>', '0,050')}`, `= ${c('4,0 × 10<sup>4</sup> Pa')}`])}`)}
-    <div class="ph-lien-app"><p>Revoir la pression, la force pressante et la statique des fluides (STI2D) :</p><a class="btn-small" href="../../statique-fluides/index.html" target="_blank" rel="noopener">Statique des fluides ↗</a></div>`);
+      ${demo(['F = P × S', `⟺ P = ${fr('F', 'S')}`, `= ${fr('2,0 × 10<sup>3</sup>', '0,050')}`, `= ${c('4,0 × 10<sup>4</sup> Pa')}`])}`)}`);
   const F = hasard([600, 900, 1500]), S = hasard([0.030, 0.050, 0.060]);
   c_.aToi(carte, [
     { titre: 'La paroi d\'un bécher', enonce: '<p>Un bécher est rempli d\'eau. On s\'intéresse à la force pressante exercée par l\'eau sur une paroi verticale du bécher.</p>',

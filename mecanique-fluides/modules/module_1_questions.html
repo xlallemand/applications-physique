@@ -86,15 +86,15 @@ function immerge() {
   const [obj, ro] = hasard([['bois de pin', 500], ['bois de chêne', 750], ['liège', 240]]), V_ = hasard([2.0, 5.0, 8.0]), vi = ro * V_ / 1000;
   return { theme: 'Volume immergé', enonce: `<p>Un bloc de ${obj} (ρ = ${ro} kg·m<sup>−3</sup>) de volume ${fmt(V_)} dm<sup>3</sup> flotte sur l'eau (ρ<sub>eau</sub> = 1 000 kg·m<sup>−3</sup>).</p>`,
     parties: [nb('Calcule son volume immergé (2 chiffres significatifs).', 'V<sub>immergé</sub> =', vi, 'dm<sup>3</sup>', { rel: .02,
-      diag: x => (proche(x, V_ * 1000 / ro, .03) ? 'V<sub>immergé</sub> = ρ<sub>corps</sub> V / ρ<sub>fluide</sub> (le rapport est plus petit que 1).' : proche(x, V_ - vi, .03) ? 'Ça, c\'est le volume qui dépasse.' : 'À l\'équilibre, π = P : ρ<sub>eau</sub> V<sub>immergé</sub> g = ρ<sub>corps</sub> V g.'),
-      solution: demo(['π = P', '⟺ ρ<sub>eau</sub> V<sub>immergé</sub> g = ρ<sub>corps</sub> V g', `⟺ V<sub>immergé</sub> = ${fr('ρ<sub>corps</sub> × V', 'ρ<sub>eau</sub>')}`, `= ${fr(`${ro} × ${fmt(V_)}`, '1 000')}`, `= ${fmt(+vi.toPrecision(2))} dm<sup>3</sup>`]) })] };
+      diag: x => (proche(x, V_ * 1000 / ro, .03) ? 'V<sub>immergé</sub> × ρ<sub>eau</sub> = ρ<sub>corps</sub> × V : ρ<sub>eau</sub> multiplie V<sub>immergé</sub> (le volume immergé est plus petit que V).' : proche(x, V_ - vi, .03) ? 'Ça, c\'est le volume qui dépasse.' : 'À l\'équilibre, π = P : V<sub>immergé</sub> × ρ<sub>eau</sub> = ρ<sub>corps</sub> × V.'),
+      solution: demo(['π = P', '⟺ ρ<sub>eau</sub> × V<sub>immergé</sub> × g = ρ<sub>corps</sub> × V × g', '⟺ V<sub>immergé</sub> × ρ<sub>eau</sub> = ρ<sub>corps</sub> × V', `⟺ V<sub>immergé</sub> = ${fr('ρ<sub>corps</sub> × V', 'ρ<sub>eau</sub>')}`, `= ${fr(`${ro} × ${fmt(V_)}`, '1 000')}`, `= ${fmt(+vi.toPrecision(2))} dm<sup>3</sup>`]) })] };
 }
 function iceberg() {
   const [fl, rf] = hasard([['l\'eau de mer', 1025], ['l\'eau douce', 1000], ['une eau très salée', 1100]]), p = 917 / rf * 100;
   return { theme: 'Iceberg', enonce: `<p>Un bloc de glace (ρ<sub>glace</sub> = 917 kg·m<sup>−3</sup>) flotte dans ${fl} (ρ = ${fmt(rf)} kg·m<sup>−3</sup>).</p>`,
     parties: [nb('Quel pourcentage de son volume est immergé ? (3 chiffres significatifs)', 'V<sub>immergé</sub> / V =', p, '%', {
-      diag: x => (proche(x, 100 - p, .03) ? 'Ça, c\'est la partie émergée.' : proche(x, rf / 917 * 100, .02) ? 'Le rapport est ρ<sub>glace</sub> / ρ<sub>fluide</sub>.' : 'V<sub>immergé</sub> / V = ρ<sub>glace</sub> / ρ<sub>fluide</sub>.'),
-      solution: demo([`${fr('V<sub>immergé</sub>', 'V')} = ${fr('ρ<sub>glace</sub>', 'ρ<sub>fluide</sub>')}`, `= ${fr('917', fmt(rf))}`, `≈ ${r3(p)} %`]) })] };
+      diag: x => (proche(x, 100 - p, .03) ? 'Ça, c\'est la partie émergée.' : proche(x, rf / 917 * 100, .02) ? 'Le rapport est ρ<sub>glace</sub> / ρ<sub>fluide</sub>.' : 'V<sub>immergé</sub> × ρ<sub>fluide</sub> = ρ<sub>glace</sub> × V : divise par V et par ρ<sub>fluide</sub>.'),
+      solution: demo(['V<sub>immergé</sub> × ρ<sub>fluide</sub> = ρ<sub>glace</sub> × V', `⟺ ${fr('V<sub>immergé</sub>', 'V')} = ${fr('ρ<sub>glace</sub>', 'ρ<sub>fluide</sub>')}`, `= ${fr('917', fmt(rf))}`, `≈ ${r3(p)} %`]) })] };
 }
 function montgolfiere() {
   const V_ = hasard([1500, 2200, 2800]), pi = 1.23 * V_ * g, mt = 1.23 * V_;

@@ -35,9 +35,8 @@
    1. Exemple du cours : réservoir de hauteur H = 10 m, trou à mi-hauteur
       (z_A − z_B = 5 m) : v_B = √(2 g (z_A − z_B)) ≈ 9,9 m·s⁻¹ ; astuce :
       P_A = P_B = P₀ ; « À toi » : isoler v_B dans l'éditeur d'équations
-      (EQ), calculer v_B, effet de la hauteur
-   2. Trou au fond (h = H = 10 m) : v ≈ 14 m·s⁻¹ ; hauteur d'eau à partir
-      de la vitesse : h = v² / (2 g) ; « À toi »
+      (EQ), calculer v_B, effet de la hauteur, trou au fond d'une cuve de hauteur
+      d'eau H
    Valeurs vérifiées par un script.
    ============================================================ */
 const { exemple, hasard } = COURS;
@@ -59,6 +58,7 @@ function etape1(c_) {
       ${demo(['> D\'après la relation de Bernoulli entre A et B :', '½ ρ v<sub>A</sub>² + ρ g z<sub>A</sub> + P<sub>A</sub> = ½ ρ v<sub>B</sub>² + ρ g z<sub>B</sub> + P<sub>B</sub>', '> avec v<sub>A</sub> ≈ 0 et P<sub>A</sub> = P<sub>B</sub> = P<sub>0</sub> :',
         'ρ g z<sub>A</sub> = ½ ρ v<sub>B</sub>² + ρ g z<sub>B</sub>', '⟺ ½ ρ v<sub>B</sub>² = ρ g (z<sub>A</sub> − z<sub>B</sub>)', `⟺ ${vB} = ${rac('2 g (z<sub>A</sub> − z<sub>B</sub>)')}`, `= ${rac('2 × 9,81 × 5,0')}`, `≈ ${c('9,9 ' + MS)}`])}
       <p>En notant h = z<sub>A</sub> − z<sub>B</sub> la hauteur d'eau au-dessus du trou : ${vB} = ${rac('2 g h')} (formule de Torricelli).</p>`)}`);
+  const H = hasard([0.80, 1.5, 2.0]), vH = Math.sqrt(2 * g * H);
   const h = hasard([1.2, 2.5, 3.2, 4.5]), v = Math.sqrt(2 * g * h);
   c_.aToi(carte, [
     { titre: 'Isoler la vitesse', enonce: '<p>Après simplification, la relation de Bernoulli entre A et B donne : ½ ρ v<sub>B</sub>² = ρ g h.</p>',
@@ -74,26 +74,10 @@ function etape1(c_) {
           options: [{ id: '2', label: '2 fois plus grande' }, { id: '4', label: '4 fois plus grande' }, { id: '16', label: '16 fois plus grande' }], bonne: '2',
           indices: { 4: `La vitesse est proportionnelle à la <b>racine</b> de h : ${rac('4')} = 2.`, 16: 'C\'est v² qui est proportionnel à h, pas v au carré de h.' },
           solution: `<p>${vB} = ${rac('2 g h')} : h × 4 donne v × ${rac('4')} = v × 2.</p>` }] },
-  ]);
-  return carte;
-}
-
-/* ---------- 2. Trou au fond ; hauteur à partir de la vitesse ---------- */
-function etape2(c_) {
-  const carte = c_.carte('2. Trou au fond, hauteur d\'eau');
-  c_.ajouter(carte, `<div class="cours-bloc">
-      ${figVidange({ hTrou: 'bas' })}
-      <p>Si le trou est au fond du réservoir, la hauteur d'eau au-dessus du trou est toute la hauteur H : ${vB} = ${rac('2 g H')}. Inversement, on retrouve une hauteur à partir d'une vitesse :</p>
-      ${demo([`${vB} = ${rac('2 g h')}`, `⟺ ${vB}² = 2 g h`, `⟺ h = ${fr(`${vB}²`, '2 g')}`])}
-    </div>
-    ${exemple(`<p>Même réservoir (H = 10 m), trou percé au fond :</p>
-      ${demo([`${vB} = ${rac('2 g H')}`, `= ${rac('2 × 9,81 × 10')}`, `≈ ${c('14 ' + MS)}`, '> plus le trou est bas, plus l\'eau sort vite.'])}`)}`);
-  const v = hasard([4.0, 6.0, 8.0]), h = v * v / (2 * g);
-  c_.aToi(carte, [
-    { titre: 'Quelle hauteur d\'eau ?', enonce: `<p>L'eau sort d'un trou au fond d'une cuve à ${fmt(v, 1)} ${MS} (g = 9,81 N·kg<sup>−1</sup>).</p>`,
-      parties: [{ type: 'nombre', q: 'Calcule la hauteur d\'eau dans la cuve (3 chiffres significatifs).', label: 'h =', valeur: h, rel: .01, signe: false, unite: 'm' + CALC,
-        diag: x => (proche(x, v * v / g, .02) ? 'h = v² / (2 g) : n\'oublie pas le 2.' : proche(x, v / (2 * g), .02) ? 'La vitesse est au carré.' : `h = ${fr('v<sub>B</sub>²', '2 g')}.`),
-        solution: demo([`h = ${fr(`${vB}²`, '2 g')}`, `= ${fr(`${fmt(v, 1)}²`, '2 × 9,81')}`, `≈ ${c(r3(h) + ' m')}`]) }] },
+    { titre: 'Un trou au fond', enonce: `<p>Une cuve contient une hauteur d'eau H = ${fmt(H, H < 1 ? 2 : 1)} m. On perce un trou B au fond de la cuve (g = 9,81 N·kg<sup>−1</sup>).</p>${figVidange({ hTrou: 'bas', h: 'H' })}`,
+      parties: [{ type: 'nombre', q: 'Calcule la vitesse de l\'eau à la sortie du trou (2 chiffres significatifs).', label: `${vB} =`, valeur: vH, rel: .02, signe: false, unite: MS + CALC,
+          diag: x => (proche(x, Math.sqrt(g * H), .03) ? `N'oublie pas le 2 : ${vB} = ${rac('2 g H')}.` : proche(x, 2 * g * H, .03) ? 'Tu as calculé v<sub>B</sub>² : prends la racine carrée.' : 'Le trou est au fond : la hauteur d\'eau au-dessus du trou est toute la hauteur H.'),
+          solution: demo(['> le trou est au fond : la hauteur d\'eau au-dessus du trou est H', `${vB} = ${rac('2 g H')}`, `= ${rac(`2 × 9,81 × ${fmt(H, H < 1 ? 2 : 1)}`)}`, `≈ ${c(r2(vH) + ' ' + MS)}`]) }] },
   ]);
   return carte;
 }
@@ -107,7 +91,7 @@ function aRetenir(c_) {
   return carte;
 }
 
-new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+new COURS.Cours(document.getElementById('etapes'), [etape1, aRetenir]);
 MF.menu('module_2c_cours');
 </script>
 </body>

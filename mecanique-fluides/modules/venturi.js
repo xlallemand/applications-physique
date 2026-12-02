@@ -8,19 +8,28 @@
      réglable, vitesse v_A réglable ; particules qui suivent les lignes de
      courant (resserrées et rapides dans le rétrécissement) ; tubes
      verticaux dont le niveau baisse en B ; vitesses et pressions en continu.
-   - Pulvérisateur : on presse la poire (plus ou moins fort) : l'air passe
-     vite en B, au-dessus du tube plongeur ; P_B < P_atm, le liquide monte
+   - Pulvérisateur de parfum : on appuie sur la poire avec le doigt (on le
+     fait glisser vers le bas, plus ou moins fort) : la poire s'écrase de
+     haut en bas et s'allonge vers l'arrière, l'air passe vite en B,
+     au-dessus du tube plongeur ; P_B < P_atm, le liquide monte
      (h = (P_atm − P_B) / (ρ g)) et, s'il atteint B, il est pulvérisé.
-   - Trompe à eau : l'eau du robinet accélère dans le rétrécissement B ; si
-     P_B est plus faible que la pression de la fiole, l'air de la fiole est
-     aspiré (bulles) et la pression de la fiole baisse.
-   - Aile d'avion : écoulement potentiel autour d'un profil de Joukowski
-     (transformation conforme z = ζ + 1/ζ, circulation fixée par la
-     condition de Kutta) ; incidence et vitesse de l'avion réglables ;
+   - Trompe à eau : on lève plus ou moins la manette du robinet ; l'eau
+     accélère dans le rétrécissement B ; si P_B est plus faible que la
+     pression de la fiole à vide (entonnoir Büchner dessus, sortie latérale
+     reliée à la trompe), l'air de la fiole est aspiré (bulles) et sa
+     pression baisse.
+   Poire et manette : à la souris ou au doigt sur la figure, ou au clavier
+   (curseurs invisibles qui reçoivent le focus, cadre pointillé sur la figure).
+   - Aile d'avion : écoulement potentiel autour d'un profil de
+     Kármán-Trefftz (transformation conforme qui généralise celle de
+     Joukowski : bord d'attaque arrondi, bord de fuite en angle et non
+     effilé ; circulation fixée par la condition de Kutta) ; incidence et vitesse de l'avion réglables ;
      lignes de marqueurs lâchées ensemble en amont (comme en soufflerie) :
      celles qui passent au-dessus arrivent avant ; vitesses et pressions
-     dessus / dessous ; portance F = ½ ρ V² S C_L (C_L du profil de
-     Joukowski), comparée au poids de l'avion.
+     dessus / dessous ; portance F = ½ ρ V² S C_L (C_L du profil),
+     comparée au poids de l'avion. Quand l'incidence change, les marqueurs
+     sont reclassés (dessus / dessous) et un marqueur ne peut pas entrer
+     dans l'aile.
    La chaîne « débit constant + section ↘ → v ↗ (conservation du débit)
    → P ↘ (Bernoulli) » s'allume étape par étape sous la figure.
    Particules dessinées dans un canvas (≈ 60 images par seconde, moins de
@@ -51,22 +60,43 @@
     mul: (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]],
     div: (a, b) => { const d = b[0] * b[0] + b[1] * b[1]; return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d]; },
     exp: t => [Math.cos(t), Math.sin(t)], abs: a => Math.hypot(a[0], a[1]),
-    sqrt: a => { const r = Math.sqrt(Math.hypot(a[0], a[1])), t = Math.atan2(a[1], a[0]) / 2; return [r * Math.cos(t), r * Math.sin(t)]; },
+    // puissance réelle p de a, l'argument de a étant imposé (choix de la branche)
+    pw: (a, p, arg) => { const r = Math.pow(Math.hypot(a[0], a[1]), p); return [r * Math.cos(arg * p), r * Math.sin(arg * p)]; },
   };
-  // profil de Joukowski : cercle de centre MU passant par ζ = 1 (bord de fuite en z = 2)
-  const MU = [-0.09, 0.10], RC = cx.abs(cx.sub([1, 0], MU)), BETA = Math.atan2(MU[1], 1 - MU[0]);
-  const versZ = zt => cx.add(zt, cx.div([1, 0], zt));
-  // z → ζ (racine à l'extérieur du cercle)
+  // profil de Kármán-Trefftz : cercle de centre MU passant par ζ = 1 (bord de fuite en z = KN) ;
+  // z = KN × (1 + t^KN) / (1 − t^KN), avec t = (ζ − 1) / (ζ + 1) ; KN = 2 redonne Joukowski (z = ζ + 1/ζ),
+  // KN < 2 donne un bord de fuite en angle (180° × (2 − KN)) et un profil plus épais
+  const MU = [-0.10, 0.09], KN = 1.92, RC = cx.abs(cx.sub([1, 0], MU)), BETA = Math.atan2(MU[1], 1 - MU[0]);
+  // à l'extérieur du cercle, l'argument de t reste à moins de π/2 de −β : c'est la branche choisie
+  const TH0 = -BETA;
+  const argT = t => { let a = Math.atan2(t[1], t[0]); while (a > TH0 + Math.PI) a -= 2 * Math.PI; while (a <= TH0 - Math.PI) a += 2 * Math.PI; return a; };
+  const tDe = zt => cx.div(cx.sub(zt, [1, 0]), cx.add(zt, [1, 0]));
+  function versZ(zt) { const t = tDe(zt), tk = cx.pw(t, KN, argT(t)); return cx.mul([KN, 0], cx.div(cx.add([1, 0], tk), cx.sub([1, 0], tk))); }
+  // z → ζ à l'extérieur du cercle : (z − KN) / (z + KN) = t^KN, puis ζ = (1 + t) / (1 − t)
   function versZeta(z) {
-    const s = cx.sqrt(cx.sub(cx.mul(z, z), [4, 0]));
-    const a = cx.mul(cx.add(z, s), [.5, 0]), b = cx.mul(cx.sub(z, s), [.5, 0]);
-    return cx.abs(cx.sub(a, MU)) >= cx.abs(cx.sub(b, MU)) ? a : b;
+    const w = cx.div(cx.sub(z, [KN, 0]), cx.add(z, [KN, 0])), aw = Math.atan2(w[1], w[0]), r = Math.pow(cx.abs(w), 1 / KN);
+    let a = aw / KN;
+    for (const m of [-1, 1]) { const b = (aw + 2 * Math.PI * m) / KN; if (Math.abs(b - TH0) < Math.abs(a - TH0)) a = b; }
+    const t = [r * Math.cos(a), r * Math.sin(a)];
+    return cx.div(cx.add([1, 0], t), cx.sub([1, 0], t));
+  }
+  // dz/dζ = 4 KN² t^(KN−1) / ((1 − t^KN)² (ζ + 1)²)
+  function derivee(zt) {
+    const t = tDe(zt), a = argT(t), u = cx.sub([1, 0], cx.pw(t, KN, a)), zp = cx.add(zt, [1, 0]);
+    return cx.div(cx.mul([4 * KN * KN, 0], cx.pw(t, KN - 1, a)), cx.mul(cx.mul(u, u), cx.mul(zp, zp)));
+  }
+  // un point z est-il dans l'aile ? (son image ζ est alors dans le cercle)
+  const dansAile = z => cx.abs(cx.sub(versZeta(z), MU)) < RC;
+  // ramène un point entré dans l'aile juste à l'extérieur, du même côté (projection dans le plan ζ)
+  function horsAile(z) {
+    const d = cx.sub(versZeta(z), MU), n = cx.abs(d) || 1;
+    return versZ(cx.add(MU, cx.mul(d, [RC * 1.01 / n, 0])));
   }
   // vitesse (vitesse loin de l'aile = 1, incidence al en radians) au point z du plan de l'aile
   function vitesse(z, al) {
     const zt = versZeta(z), d = cx.sub(zt, MU), G = 4 * Math.PI * RC * Math.sin(al + BETA);
     const W = cx.add(cx.sub(cx.exp(-al), cx.div(cx.mul([RC * RC, 0], cx.exp(al)), cx.mul(d, d))), cx.div([0, G / (2 * Math.PI)], d));
-    const J = cx.sub([1, 0], cx.div([1, 0], cx.mul(zt, zt)));
+    const J = derivee(zt);
     if (cx.abs(J) < 1e-3) return [0, 0];
     const w = cx.div(W, J);
     let u = w[0], v = -w[1];
@@ -80,12 +110,14 @@
     const w = cx.add(cx.mul(d, cx.exp(-al)), cx.div(cx.mul([RC * RC, 0], cx.exp(al)), d));
     return w[1] + G / (2 * Math.PI) * Math.log(cx.abs(d));
   }
+  // valeur de la fonction de courant sur l'aile (|ζ − MU| = RC) : ligne qui sépare le dessus du dessous
+  const psiAile = al => 2 * RC * Math.sin(al + BETA) * Math.log(RC);
   const PROFIL = [];
   for (let k = 0; k <= 180; k++) PROFIL.push(versZ(cx.add(MU, cx.mul([RC, 0], cx.exp(k * Math.PI / 90)))));
   const XS = PROFIL.map(p => p[0]), CORDE = Math.max(...XS) - Math.min(...XS);
-  const S_AILE = 16, MASSE = 1000;
+  const S_AILE = 16, MASSE = 1000;                 // surface des ailes (m²), masse de l'avion (kg)
   // positions des particules d'air dans la fiole (tirées une fois pour toutes)
-  const AIR_FIOLE = Array.from({ length: 40 }, () => [Math.random(), Math.random()]);                 // surface des ailes (m²), masse de l'avion (kg)
+  const AIR_FIOLE = Array.from({ length: 40 }, () => [Math.random(), Math.random()]);
 
   /* ============================================================
      SITUATIONS : géométrie (unités du dessin, y vers le haut) et modèle
@@ -97,10 +129,13 @@
   const VT = { SA: 12, hA: 1.0, rA: 9, monde: [-4, 104, -16, 60] };
   VT.r = (x, SB) => { const rB = VT.rA * Math.sqrt(SB / VT.SA); return x < 50 ? trans(x, 32, 44, VT.rA, rB) : trans(x, 56, 70, rB, VT.rA); };
   /* ---------- Pulvérisateur ---------- */
-  const PV = { rA: 4, rB: 2, Ht: 0.04, RHO: 1000, monde: [-2, 128, -42, 38] };
+  // poire : raccord au tube en xj, demi-axes rx et ry au repos, a0 : angle où commence le raccord ;
+  // yLiq : surface du liquide dans le flacon ; vMax : vitesse de l'air en B quand on appuie à fond
+  const PV = { rA: 4, rB: 2, Ht: 0.04, RHO: 1000, vMax: 40, yLiq: -30, poire: { xj: 24, a0: .55, rx: 13, ry: 11 }, monde: [-18, 126, -46, 46] };
   PV.r = x => (x < 60 ? trans(x, 52, 60, PV.rA, PV.rB) : x < 68 ? PV.rB : trans(x, 68, 84, PV.rB, PV.rA));
   /* ---------- Trompe à eau (axe vertical) ---------- */
-  const TR = { rA: 6, rB: 2.5, rS: 5, monde: [-4, 104, -6, 102] };
+  // pivot et longueur de la manette du robinet ; fiole : abscisse de l'axe de la fiole à vide ; vMax : v_A robinet ouvert en grand
+  const TR = { rA: 6, rB: 2.5, rS: 5, vMax: 2, pivot: [11, 106], manette: 9, fiole: 80, monde: [-6, 104, -6, 117] };
   TR.r = y => (y > 56 ? trans(-y, -74, -62, TR.rA, TR.rB) : trans(-y, -52, -40, TR.rB, TR.rS));   // y vers le haut : on parcourt l'axe de haut en bas
   /* ---------- Aile (plan de l'aile, corde ≈ 4) ---------- */
   const AI = { monde: [-4.2, 4.2, -1.9, 1.9] };
@@ -121,7 +156,7 @@
     const E = {
       sit: 'venturi', joue: !reduit, facteur: 1,
       vA: 0.5, SB: 12,                              // tube de Venturi
-      presse: false, vP: 20, liq: 0, pulverise: false,       // pulvérisateur (liq : hauteur atteinte, m)
+      pr: 0, liq: 0, pulverise: false,              // pulvérisateur (pr : appui sur la poire, de 0 à 1 ; liq : hauteur atteinte, m)
       vT: 0, Pf: PATM, aspire: false,               // trompe
       alpha: 4, V: 30,                              // aile
       qAile: false,                                 // défi 4 : bonne réponse donnée
@@ -141,7 +176,7 @@
             <button type="button" class="btn-secondary" data-a="pas">Pas à pas</button>
             <div class="mf-seg" role="group" aria-label="Vitesse de l'animation">${[[.5, '× 0,5'], [1, '× 1'], [2, '× 2']].map(([f, n]) => `<button type="button" data-f="${f}" aria-pressed="${f === 1}">${n}</button>`).join('')}</div>
             <button type="button" class="btn-secondary" data-a="re" aria-label="Recommencer">↺</button>
-            ${window.BULLE ? window.BULLE.info(`<b>Un modèle.</b> Fluide parfait (sans frottements) et incompressible, en régime permanent. Dans les conduites, la vitesse est la même dans toute une section : D<sub>V</sub>${NB}=${NB}S${NB}×${NB}v. Pour l'aile, l'écoulement est calculé autour d'un profil de Joukowski (transformation conforme, circulation fixée pour que l'air quitte l'aile par le bord de fuite) : la forme du profil et les valeurs sont simplifiées, mais le modèle montre correctement que l'air va plus vite au-dessus et que la pression y est plus faible.`, 'Le modèle utilisé') : ''}</div>` },
+            ${window.BULLE ? window.BULLE.info(`<b>Un modèle.</b> Fluide parfait (sans frottements) et incompressible, en régime permanent. Dans les conduites, la vitesse est la même dans toute une section : D<sub>V</sub>${NB}=${NB}S${NB}×${NB}v. Pour l'aile, l'écoulement est calculé autour d'un profil de Kármán-Trefftz (transformation conforme, circulation fixée pour que l'air quitte l'aile par le bord de fuite) : la forme du profil et les valeurs sont simplifiées, mais le modèle montre correctement que l'air va plus vite au-dessus et que la pression y est plus faible.`, 'Le modèle utilisé') : ''}</div>` },
         { id: 'reg', html: '<div class="mf-reg" data-a="reg"></div>' },
         { id: 'val', html: '<div class="mf-valeurs" data-a="val"></div>' },
         { id: 'defis', html: '<div data-a="defis"></div>' },
@@ -163,6 +198,7 @@
     C.fig.appendChild(cv);
     const ctx = cv.getContext('2d');
     let W = 0, H = 0, dpr = 1, police = 'sans-serif';
+    let prise = null, focus = null;                 // poire ou manette en cours de glissement ; commande qui a le focus clavier
     function taille() {
       const r = C.fig.getBoundingClientRect();
       W = Math.max(50, r.width); H = Math.max(50, r.height); dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -266,7 +302,7 @@
         return { vB, PA, PB, DV: VT.SA * 1e-4 * E.vA, hB: (PB - PATM) / (RHO_EAU * g) };
       }
       if (E.sit === 'pulverisateur') {
-        const vB = E.presse ? E.vP : 0, vA = vB * Math.pow(PV.rB / PV.rA, 2), dP = .5 * RHO_AIR * (vB * vB - vA * vA);
+        const vB = E.pr * PV.vMax, vA = vB * Math.pow(PV.rB / PV.rA, 2), dP = .5 * RHO_AIR * (vB * vB - vA * vA);
         return { vB, vA, dP, h: dP / (PV.RHO * g) };
       }
       if (E.sit === 'trompe') {
@@ -280,12 +316,17 @@
 
     // lâcher d'une ligne de marqueurs (aile), en amont
     function lacher() {
-      const a = al(), ps = psi([2, 0], a), ligne = [];
+      const a = al(), ps = psiAile(a), ligne = [];
       for (let k = 0; k <= 26; k++) {
         const y = -1.7 + 3.4 * k / 26, z = [-4.1, y];
         ligne.push({ z, dessus: psi(z, a) > ps, vivant: true });
       }
       marqueurs.push(ligne);
+    }
+    // l'incidence a changé : chaque marqueur est reclassé (dessus / dessous) dans le nouvel écoulement
+    function reclasser() {
+      const a = al(), ps = psiAile(a);
+      marqueurs.forEach(l => l.forEach(m => { if (m.vivant) m.dessus = psi(m.z, a) > ps; }));
     }
     // lignes de courant de fond (aile), recalculées quand l'incidence change
     function tracerLignes() {
@@ -321,7 +362,7 @@
         // le liquide monte dans le tube plongeur (ou redescend) vers la hauteur d'équilibre
         const cible = Math.min(PV.Ht * 1.02, G.h);
         E.liq += (cible - E.liq) * Math.min(1, dt * 3);
-        E.pulverise = E.presse && G.h >= PV.Ht && E.liq >= PV.Ht * .99;
+        E.pulverise = E.pr > 0 && G.h >= PV.Ht && E.liq >= PV.Ht * .99;
         if (E.pulverise && Math.random() < dt * 40) for (let k = 0; k < 2; k++) gouttes.push({ x: 64, y: 18, vx: 1.3 * G.vB * (.25 + Math.random() * .2), vy: (Math.random() - .5) * 8, t: 0 });
         gouttes.forEach(d => {
           // la goutte suit l'air dans le tube, puis s'étale en sortant
@@ -356,6 +397,7 @@
           for (let s = 0; s < 3; s++) {
             const h = dtm / 3, v1 = vitesse(m.z, a), zm = [m.z[0] + v1[0] * h / 2, m.z[1] + v1[1] * h / 2], v2 = vitesse(zm, a);
             m.z = [m.z[0] + v2[0] * h, m.z[1] + v2[1] * h];
+            if (dansAile(m.z)) m.z = horsAile(m.z);       // jamais à l'intérieur de l'aile
           }
           if (m.z[0] > 4.4 || Math.abs(m.z[1]) > 2.3) m.vivant = false;
         }));
@@ -407,74 +449,165 @@
       cv.setAttribute('aria-label', `Tube de Venturi : v_A = ${n3(E.vA)} m/s, v_B = ${n3(G.vB)} m/s ; le niveau du tube vertical est plus bas en B qu'en A`);
     }
 
+    /* ---------- Petits outils de dessin en unités du monde ---------- */
+    // rectangle aux coins arrondis (r en unités du monde)
+    function boite(x0, y0, x1, y1, r, rempl, trait, ep) {
+      const [a, b] = px(x0, y1), [c, d] = px(x1, y0), rr = Math.min(r * T.k, (c - a) / 2, (d - b) / 2);
+      ctx.beginPath();
+      ctx.moveTo(a + rr, b); ctx.lineTo(c - rr, b); ctx.quadraticCurveTo(c, b, c, b + rr); ctx.lineTo(c, d - rr); ctx.quadraticCurveTo(c, d, c - rr, d);
+      ctx.lineTo(a + rr, d); ctx.quadraticCurveTo(a, d, a, d - rr); ctx.lineTo(a, b + rr); ctx.quadraticCurveTo(a, b, a + rr, b); ctx.closePath();
+      if (rempl) { ctx.fillStyle = rempl; ctx.fill(); }
+      if (trait) { ctx.strokeStyle = trait; ctx.lineWidth = ep || 2; ctx.stroke(); }
+    }
+    // tuyau épais (bordé) le long d'un chemin du monde : pts = [[x, y], …], e = épaisseur en unités du monde
+    function tuyauCourbe(pts, e, coul) {
+      const trace = () => { ctx.beginPath(); pts.forEach((p, i) => (i ? ctx.lineTo(...px(...p)) : ctx.moveTo(...px(...p)))); };
+      ctx.lineCap = 'butt'; ctx.lineJoin = 'round';
+      trace(); ctx.strokeStyle = COUL.paroi; ctx.lineWidth = e * T.k + 3; ctx.stroke();
+      trace(); ctx.strokeStyle = coul; ctx.lineWidth = e * T.k; ctx.stroke();
+    }
+    // points d'une courbe de Bézier quadratique (pour les tuyaux)
+    const bez = (a, c, b, n) => Array.from({ length: (n || 16) + 1 }, (_, i) => { const t = i / (n || 16); return [(1 - t) * (1 - t) * a[0] + 2 * t * (1 - t) * c[0] + t * t * b[0], (1 - t) * (1 - t) * a[1] + 2 * t * (1 - t) * c[1] + t * t * b[1]]; });
+    // cadre pointillé autour d'une commande qui a le focus clavier
+    function cadreFocus(x0, y0, x1, y1) {
+      const [a, b] = px(x0, y1), [c, d] = px(x1, y0);
+      ctx.setLineDash([5, 4]); ctx.strokeStyle = COUL.pi; ctx.lineWidth = 2; ctx.strokeRect(a, b, c - a, d - b); ctx.setLineDash([]);
+    }
+
+    /* ---------- Pulvérisateur de parfum ---------- */
+    // poire : écrasée de haut en bas et allongée vers l'arrière quand on appuie (s de 0 à 1) ;
+    // son raccord au tube d'air (à droite) ne bouge pas
+    function formePoire(s) {
+      const rx = PV.poire.rx * (1 + .35 * s), ry = PV.poire.ry * (1 - .42 * s);
+      return { rx, ry, cx: PV.poire.xj - rx * Math.cos(PV.poire.a0) };
+    }
     function dessinPulve(G) {
       cadrer(PV.monde);
-      // flacon et liquide
-      const [f1x, f1y] = px(48, -6), [f2x, f2y] = px(80, -40), [, ls] = px(0, -20);
-      ctx.fillStyle = COUL.eau; ctx.fillRect(f1x + 2, ls, f2x - f1x - 4, f2y - ls - 2);
-      ctx.strokeStyle = COUL.paroi; ctx.lineWidth = 2.4; ctx.strokeRect(f1x, f1y, f2x - f1x, f2y - f1y);
+      const s = E.pr, k = T.k, yl = PV.yLiq + (20 - PV.rB - PV.yLiq) * Math.min(1, E.liq / PV.Ht);
+      // flacon de parfum : corps plus large que haut, épaules presque plates, col court
+      const flacon = () => {
+        ctx.beginPath();
+        ctx.moveTo(...px(59, -6)); ctx.lineTo(...px(59, -11)); ctx.lineTo(...px(48, -11)); ctx.quadraticCurveTo(...px(44, -11), ...px(44, -15));
+        ctx.lineTo(...px(44, -40)); ctx.quadraticCurveTo(...px(44, -44), ...px(48, -44)); ctx.lineTo(...px(80, -44));
+        ctx.quadraticCurveTo(...px(84, -44), ...px(84, -40)); ctx.lineTo(...px(84, -15)); ctx.quadraticCurveTo(...px(84, -11), ...px(80, -11)); ctx.lineTo(...px(69, -11)); ctx.lineTo(...px(69, -6));
+      };
+      flacon(); ctx.fillStyle = COUL.air; ctx.fill();
+      ctx.save(); flacon(); ctx.clip();
+      const [lx1, ly1] = px(40, PV.yLiq), [lx2, ly2] = px(90, -46);
+      ctx.fillStyle = COUL.eau; ctx.fillRect(lx1, ly1, lx2 - lx1, ly2 - ly1);
+      ctx.restore();
+      ctx.strokeStyle = COUL.eauBord; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(...px(44.5, PV.yLiq)); ctx.lineTo(...px(83.5, PV.yLiq)); ctx.stroke();
+      flacon(); ctx.strokeStyle = COUL.paroi; ctx.lineWidth = 2.6; ctx.lineJoin = 'round'; ctx.stroke();
+      // fond épais et reflet du verre
+      ctx.strokeStyle = COUL.paroi; ctx.globalAlpha = .45; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(...px(46, -41.5)); ctx.lineTo(...px(82, -41.5)); ctx.stroke(); ctx.globalAlpha = 1;
+      ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(...px(47.5, -16)); ctx.lineTo(...px(47.5, -37)); ctx.stroke();
+      // bague métallique et tête du vaporisateur (le tube plongeur la traverse)
+      boite(56, -7, 72, -1, 1.2, '#cfcac0', COUL.paroi, 1.8);
+      boite(60.2, -1, 67.8, 16.5, .8, '#e8e5df', COUL.paroi, 1.6);
       // tube plongeur et liquide qui y monte
-      const [t1x, tb] = px(62.6, -37), [t2x, th] = px(65.4, PV.rB * -1 + 20), [, tl] = px(0, -20 + 38 * Math.min(1, E.liq / PV.Ht));
-      ctx.fillStyle = COUL.eau; ctx.fillRect(t1x, Math.min(tl, tb), t2x - t1x, Math.abs(tb - tl));
-      ctx.strokeStyle = COUL.paroi; ctx.lineWidth = 1.8; ctx.strokeRect(t1x, th, t2x - t1x, tb - th);
+      const [t1x, tb] = px(62.6, -42), [t2x, th] = px(65.4, 20 - PV.rB), [, tl] = px(0, yl);
+      ctx.fillStyle = COUL.eau; ctx.fillRect(t1x, tl, t2x - t1x, tb - tl);
+      ctx.strokeStyle = COUL.paroi; ctx.lineWidth = 1.6; ctx.strokeRect(t1x, th, t2x - t1x, tb - th);
       ctx.strokeStyle = COUL.eauBord; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(t1x, tl); ctx.lineTo(t2x, tl); ctx.stroke();
-      // tube d'air (axe y = 20) et poire
-      ctx.save(); ctx.translate(0, 0);
-      const r = PV.r;
-      const pts = [];
+      // tube d'air (axe y = 20), qui se resserre en B, au-dessus du tube plongeur
+      const r = PV.r, pts = [];
       for (let x = 28; x <= 84; x += .5) pts.push(x);
       ctx.beginPath(); pts.forEach((x, i) => { const p = px(x, 20 + r(x)); i ? ctx.lineTo(...p) : ctx.moveTo(...p); }); pts.slice().reverse().forEach(x => ctx.lineTo(...px(x, 20 - r(x)))); ctx.closePath();
       ctx.fillStyle = COUL.air; ctx.fill();
       ctx.strokeStyle = COUL.paroi; ctx.lineWidth = 2.2;
-      [1, -1].forEach(s => { ctx.beginPath(); pts.forEach((x, i) => { const p = px(x, 20 + s * r(x)); if (s < 0 && x > 62.6 && x < 65.4) { ctx.moveTo(...p); return; } i ? ctx.lineTo(...p) : ctx.moveTo(...p); }); ctx.stroke(); });
-      ctx.restore();
-      const [pcx, pcy] = px(15, 20), k = T.k, sq = E.presse ? .78 : 1;
-      ctx.beginPath(); ctx.ellipse(pcx, pcy, 13 * k * sq, 12 * k * (E.presse ? 1.08 : 1), 0, 0, 7);
+      [1, -1].forEach(sg => { ctx.beginPath(); pts.forEach((x, i) => { const p = px(x, 20 + sg * r(x)); if (sg < 0 && x > 62.6 && x < 65.4) { ctx.moveTo(...p); return; } i ? ctx.lineTo(...p) : ctx.moveTo(...p); }); ctx.stroke(); });
+      // poire, raccordée au tube d'air
+      const f = formePoire(s), a0 = PV.poire.a0;
+      ctx.beginPath(); ctx.moveTo(...px(28.5, 20 + PV.rA));
+      for (let i = 0; i <= 48; i++) { const a = a0 + (2 * Math.PI - 2 * a0) * i / 48; ctx.lineTo(...px(f.cx + f.rx * Math.cos(a), 20 + f.ry * Math.sin(a))); }
+      ctx.lineTo(...px(28.5, 20 - PV.rA));
       ctx.fillStyle = '#e7e2ef'; ctx.fill(); ctx.strokeStyle = MF.ENCRE2; ctx.lineWidth = 2; ctx.stroke();
-      texte('poire', pcx, pcy + 4, { t: 12, c: MF.ENCRE2, a: 'center' });
-      if (E.presse) { fleche(pcx - 24 * k, pcy, pcx - 15 * k * sq, pcy, MF.ENCRE2, 2, 8); fleche(pcx, pcy - 22 * k, pcx, pcy - 13 * k, MF.ENCRE2, 2, 8); }
+      texte('poire', ...px(f.cx, 18.6), { t: 12, c: MF.ENCRE2, a: 'center' });
+      // doigt qui appuie sur le haut de la poire (on le fait glisser vers le bas)
+      const yd = 20 + f.ry;
+      boite(f.cx - 4.2, yd, f.cx + 4.2, yd + 15, 4, '#efd5bd', MF.ENCRE2, 1.6);
+      boite(f.cx - 2.4, yd + 1.4, f.cx + 2.4, yd + 5.4, 1.6, '#f8ebdf', MF.ENCRE3, 1);
+      if (s < .02 && !prise) texte('appuie ↓', ...px(f.cx - 6, yd + 9), { t: 12, c: COUL.pi, g: 800, a: 'right' });
+      else if (s > 0) {
+        fleche(...px(f.cx - 7.5, yd + 12), ...px(f.cx - 7.5, yd + 4), MF.ENCRE2, 1.8, 7);      // on appuie vers le bas
+        fleche(...px(f.cx - f.rx - 1, 20), ...px(f.cx - f.rx - 7, 20), MF.ENCRE3, 1.6, 6);       // la poire s'allonge vers l'arrière
+      }
+      if (focus === 'poire') cadreFocus(f.cx - f.rx - 2, 20 - f.ry - 2, PV.poire.xj + 5, yd + 16);
       // air et gouttes
       ctx.fillStyle = MF.ENCRE3;
       parts.forEach(p => { const [a, b] = px(p.x, 20 + p.e * r(p.x)); ctx.fillRect(a - 1.3, b - 1.3, 2.6, 2.6); });
-      ctx.fillStyle = COUL.eauBord;
       gouttes.forEach(d => { const [a, b] = px(d.x, d.y); rond(a, b, d.x > 84 ? 2.2 : 1.6, COUL.eauBord); });
       // vitesses en A et B, pressions
       if (G.vB > 0) {
-        const [a, b] = px(40, 20), [b2x] = px(40 + Math.min(14, G.vA * .9), 20), [c1, c2] = px(64, 20), [c3] = px(64 + Math.min(20, G.vB * .5), 20);
+        const [a, b] = px(36, 20), [b2x] = px(36 + Math.min(14, G.vA * .9), 20), [c1, c2] = px(64, 20), [c3] = px(64 + Math.min(20, G.vB * .5), 20);
         fleche(a, b, b2x, b, COUL.v, 2.6, 9); texteI('v', 'A', '', a, b - 12, { c: COUL.v, g: 800, t: 12 });
         fleche(c1, c2, c3, c2, COUL.v, 3, 11); texteI('v', 'B', '', c1 + 10, c2 - 14, { c: COUL.v, g: 800, t: 12 });
       }
-      point(64, 20, 'B', { dx: -10, dy: 26 });
-      const [ta, tb2] = px(82, -12);
+      point(64, 20, 'B', { dx: -12, dy: 24 });
+      const [ta, tb2] = px(86, -16);
       texteI('P', 'atm', '', ta + 4, tb2, { c: COUL.pres, g: 800, t: 12 });
-      texteM([['P'], ['B', 1], [E.presse && G.dP > 1 ? `${NB}<${NB}P` : `${NB}=${NB}P`], ['atm', 1]], ...px(64, 31), { c: COUL.pres, g: 800, t: 12, a: 'center' });
-      cv.setAttribute('aria-label', `Pulvérisateur : ${E.presse ? `l'air passe en B à ${n3(G.vB)} m/s` : 'la poire n\'est pas pressée'} ; le liquide monte de ${fmt(E.liq * 100, 1)} cm dans le tube plongeur${E.pulverise ? ' et il est pulvérisé' : ''}`);
+      texteM([['P'], ['B', 1], [s > 0 && G.dP > 1 ? `${NB}<${NB}P` : `${NB}=${NB}P`], ['atm', 1]], ...px(64, 31), { c: COUL.pres, g: 800, t: 12, a: 'center' });
+      cv.setAttribute('aria-label', `Pulvérisateur de parfum : ${s > 0 ? `on appuie sur la poire, l'air passe en B à ${n3(G.vB)} m/s` : 'on n\'appuie pas sur la poire'} ; le liquide monte de ${fmt(E.liq * 100, 1)} cm dans le tube plongeur${E.pulverise ? ' et il est pulvérisé' : ''}`);
     }
 
+    /* ---------- Trompe à eau ---------- */
     function dessinTrompe(G) {
       cadrer(TR.monde);
-      // robinet
-      const [r1, r2] = px(10, 98), [r3, r4] = px(23, 92);
-      ctx.fillStyle = COUL.paroi; ctx.fillRect(r1, r2, r3 - r1, 6); ctx.fillRect(r3 - 8, r2, 8, r4 - r2 + 4);
-      texte('robinet', ...px(26, 96), { t: 12, c: MF.ENCRE2 });
+      const ouv = E.vT / TR.vMax, METAL = '#cfcac0', TUYAU = '#b9b3a8';
+      // robinet : arrivée d'eau (à gauche), corps, bec recourbé vers le bas
+      tuyauCourbe([[-6, 100.5], [7, 100.5]], 4, METAL);
+      tuyauCourbe([[15, 100.5], [17.5, 100.5]].concat(bez([17.5, 100.5], [20, 100.5], [20, 97.5], 8)).concat([[20, 93.5]]), 4, METAL);
+      boite(5.5, 96.5, 16.5, 104.5, 2, METAL, COUL.paroi, 2);
+      boite(9.6, 104.2, 12.4, 106, .4, METAL, COUL.paroi, 1.6);
+      // manette : couchée vers la gauche (fermé), levée à la verticale (ouvert)
+      const phi = Math.PI - ouv * Math.PI / 2, [pa, pb] = px(...TR.pivot), L = TR.manette;
+      const [ma, mb] = px(TR.pivot[0] + L * Math.cos(phi), TR.pivot[1] + L * Math.sin(phi));
+      ctx.strokeStyle = MF.ENCRE2; ctx.lineWidth = 2.2 * T.k; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(pa, pb); ctx.lineTo(ma, mb); ctx.stroke();
+      rond(ma, mb, 2.2 * T.k, COUL.P); rond(pa, pb, 1.5 * T.k, MF.ENCRE2);
+      if (ouv < .02 && !prise) texte('lève la manette ↑', ...px(18, 108), { t: 12, c: COUL.pi, g: 800 });
+      else texte('robinet', ...px(23, 101.5), { t: 12, c: MF.ENCRE2 });
+      if (focus === 'robinet') cadreFocus(TR.pivot[0] - L - 3, 95, 18, TR.pivot[1] + L + 3);
+      // raccord en caoutchouc entre le bec et la trompe
+      const [k1, k2] = px(20 - 2.6, 93.8), [k3, k4] = px(20 + 2.6, 89.5);
+      ctx.beginPath(); ctx.moveTo(k1, k2); ctx.lineTo(k3, k2); ctx.lineTo(...px(20 + 6.8, 89.5)); ctx.lineTo(...px(20 - 6.8, 89.5)); ctx.closePath();
+      ctx.fillStyle = TUYAU; ctx.fill(); ctx.strokeStyle = COUL.paroi; ctx.lineWidth = 1.6; ctx.stroke();
       // corps vertical de la trompe
-      conduite(4, 90, TR.r, true, null, 20);
-      // bras latéral vers la fiole, tuyau, fiole
+      conduite(4, 89.5, TR.r, true, null, 20);
+      // bras latéral vers la fiole
       const [b1x, b1y] = px(22, 57.6), [b2x, b2y] = px(50, 54.4);
       ctx.fillStyle = COUL.air; ctx.fillRect(b1x, b1y, b2x - b1x, b2y - b1y);
       ctx.strokeStyle = COUL.paroi; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(b1x, b1y); ctx.lineTo(b2x, b1y); ctx.moveTo(b1x, b2y); ctx.lineTo(b2x, b2y); ctx.stroke();
-      ctx.strokeStyle = '#b9b3a8'; ctx.lineWidth = 7 * T.k / 2.2; ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(...px(50, 56)); ctx.quadraticCurveTo(...px(76, 58), ...px(76, 44)); ctx.stroke();
-      const F = [[76 - 3, 44], [76 - 3, 36], [64, 10], [88, 10], [76 + 3, 36], [76 + 3, 44]].map(p => px(...p));
+      // tuyau à vide jusqu'à la sortie latérale de la fiole
+      tuyauCourbe(bez([50, 56], [66, 56], [69, 39.5], 20), 3, TUYAU);
+      // fiole à vide : fond large, paroi conique, col, sortie latérale à gauche
+      const FX = TR.fiole;
+      const contour = () => {
+        ctx.beginPath(); ctx.moveTo(...px(FX - 4.5, 42)); ctx.lineTo(...px(FX - 4.5, 32)); ctx.lineTo(...px(FX - 15, 11));
+        ctx.quadraticCurveTo(...px(FX - 16.5, 8), ...px(FX - 13, 8)); ctx.lineTo(...px(FX + 13, 8)); ctx.quadraticCurveTo(...px(FX + 16.5, 8), ...px(FX + 15, 11));
+        ctx.lineTo(...px(FX + 4.5, 32)); ctx.lineTo(...px(FX + 4.5, 42));
+      };
       const vide = (PATM - E.Pf) / PATM;
-      ctx.beginPath(); F.forEach((p, i) => (i ? ctx.lineTo(...p) : ctx.moveTo(...p)));
-      ctx.fillStyle = `rgba(243, 241, 236, ${1 - vide * .9})`; ctx.fill(); ctx.strokeStyle = COUL.paroi; ctx.lineWidth = 2.2; ctx.stroke();
+      tuyauCourbe([[FX - 4.5, 38], [FX - 10.5, 39.5]], 2.6, '#f3f1ec');
+      contour(); ctx.fillStyle = `rgba(243, 241, 236, ${1 - vide * .9})`; ctx.fill(); ctx.strokeStyle = COUL.paroi; ctx.lineWidth = 2.4; ctx.lineJoin = 'round'; ctx.stroke();
       // particules d'air dans la fiole (moins nombreuses quand la pression baisse)
       ctx.fillStyle = MF.ENCRE3;
       const nAir = Math.round(40 * E.Pf / PATM);
-      for (let i = 0; i < nAir; i++) { const u = AIR_FIOLE[i][0], v = AIR_FIOLE[i][1], y = 12 + v * 22, demi = 3 + (12 - 3) * (1 - (y - 10) / 26); const [a, b] = px(76 + (u * 2 - 1) * demi * .85, y); ctx.fillRect(a - 1.2, b - 1.2, 2.4, 2.4); }
-      texte('fiole', ...px(76, 4), { t: 12, c: MF.ENCRE2, a: 'center' });
-      texteI('P', 'fiole', `${NB}=${NB}${kPa(E.Pf)} kPa`, ...px(76, -2.5), { t: 12, c: COUL.pres, g: 800, a: 'center' });
+      for (let i = 0; i < nAir; i++) { const u = AIR_FIOLE[i][0], v = AIR_FIOLE[i][1], y = 10.5 + v * 20, demi = 15 - 10.5 * (y - 8) / 24 - 2; const [a, b] = px(FX + (u * 2 - 1) * demi, y); ctx.fillRect(a - 1.2, b - 1.2, 2.4, 2.4); }
+      // entonnoir Büchner sur un bouchon conique, sa tige dans le col
+      const [s1, s2] = px(FX - 1.3, 50), [s3, s4] = px(FX + 1.3, 36);
+      ctx.fillStyle = '#fdfcf9'; ctx.fillRect(s1, s2, s3 - s1, s4 - s2); ctx.strokeStyle = COUL.paroi; ctx.lineWidth = 1.6; ctx.strokeRect(s1, s2, s3 - s1, s4 - s2);
+      ctx.beginPath(); ctx.moveTo(...px(FX - 4.2, 41)); ctx.lineTo(...px(FX + 4.2, 41)); ctx.lineTo(...px(FX + 5.8, 46.5)); ctx.lineTo(...px(FX - 5.8, 46.5)); ctx.closePath();
+      ctx.fillStyle = '#6f6a62'; ctx.fill();
+      ctx.beginPath(); ctx.moveTo(...px(FX - 1.3, 50)); ctx.lineTo(...px(FX - 10.5, 54)); ctx.lineTo(...px(FX - 10.5, 64)); ctx.lineTo(...px(FX + 10.5, 64)); ctx.lineTo(...px(FX + 10.5, 54)); ctx.lineTo(...px(FX + 1.3, 50)); ctx.closePath();
+      ctx.fillStyle = '#fdfcf9'; ctx.fill(); ctx.strokeStyle = COUL.paroi; ctx.lineWidth = 2; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(...px(FX - 10.5, 55.6)); ctx.lineTo(...px(FX + 10.5, 55.6)); ctx.strokeStyle = COUL.paroi; ctx.lineWidth = 1.4; ctx.stroke();
+      for (let i = -4; i <= 4; i++) rond(...px(FX + i * 2.1, 54.8), 1, MF.ENCRE3);
+      texte('entonnoir Büchner', ...px(FX, 67), { t: 11, c: MF.ENCRE2, a: 'center' });
+      texte('fiole à vide', ...px(FX, 3), { t: 12, c: MF.ENCRE2, a: 'center' });
+      texteI('P', 'fiole', `${NB}=${NB}${kPa(E.Pf)} kPa`, ...px(FX, -2.5), { t: 12, c: COUL.pres, g: 800, a: 'center' });
       // eau qui tombe dans l'évier sous la trompe
       if (G.vA > 0) {
         const [, e2] = px(0, 4), [, e4] = px(0, -6);
@@ -493,7 +626,7 @@
       point(20, 56, 'B', { dx: -14, dy: -6, a: 'right' });
       texteI('P', 'B', `${NB}=${NB}${kPa(G.PB)} kPa`, ...px(30, 62), { t: 12, c: COUL.pres, g: 800 });
       if (E.aspire) texte('air aspiré ←', ...px(30, 49), { t: 12, c: MF.ENCRE2 });
-      cv.setAttribute('aria-label', `Trompe à eau : P_B = ${kPa(G.PB)} kPa, pression dans la fiole ${kPa(E.Pf)} kPa${E.aspire ? ', l\'air de la fiole est aspiré' : ''}`);
+      cv.setAttribute('aria-label', `Trompe à eau : robinet ouvert à ${Math.round(ouv * 100)} %, P_B = ${kPa(G.PB)} kPa, pression dans la fiole à vide ${kPa(E.Pf)} kPa${E.aspire ? ', l\'air de la fiole est aspiré' : ''}`);
     }
 
     function dessinAile(G) {
@@ -510,7 +643,14 @@
         [true, false].forEach(dessus => {
           const g2 = l.filter(m => m.dessus === dessus && m.vivant);
           ctx.strokeStyle = dessus ? DESSUS : DESSOUS; ctx.globalAlpha = .55; ctx.lineWidth = 1.4;
-          ctx.beginPath(); g2.forEach((m, i) => (i ? ctx.lineTo(...px(...m.z)) : ctx.moveTo(...px(...m.z)))); ctx.stroke(); ctx.globalAlpha = 1;
+          // pas de trait entre deux marqueurs voisins si ce trait traverse l'aile
+          ctx.beginPath();
+          g2.forEach((m, i) => {
+            const p = px(...m.z), q = i ? g2[i - 1].z : null;
+            if (q && !dansAile([(q[0] + m.z[0]) / 2, (q[1] + m.z[1]) / 2]) && !dansAile([(3 * q[0] + m.z[0]) / 4, (3 * q[1] + m.z[1]) / 4]) && !dansAile([(q[0] + 3 * m.z[0]) / 4, (q[1] + 3 * m.z[1]) / 4])) ctx.lineTo(...p);
+            else ctx.moveTo(...p);
+          });
+          ctx.stroke(); ctx.globalAlpha = 1;
           g2.forEach(m => { const [a, b] = px(...m.z); rond(a, b, 2.8, dessus ? DESSUS : DESSOUS); });
         });
       });
@@ -519,11 +659,12 @@
       fleche(va + 46, vb, va, vb, COUL.v, 2.6, 10);
       texte('air', va + 23, vb - 8, { t: 12, c: COUL.v, a: 'center' });
       const [qa, qb] = px(-.9, .2), Lp = Math.min(1.5, 1.1 * G.F / G.P) * T.k, Lw = 1.1 * T.k;
-      fleche(qa, qb, qa, qb - Lp, COUL.pi, 3.2, 12); texte('portance', qa + 8, qb - Lp + 12, { t: 13, c: COUL.pi, g: 800 });
+      fleche(qa, qb, qa, qb - Lp, COUL.pi, 3.2, 12);
+      texte('portance', qa + 8, Math.min(qb - Lp + 12, px(0, .7)[1]), { t: 13, c: COUL.pi, g: 800 });   // toujours au-dessus de l'aile
       const [, qb2] = px(-.9, -.05);
       ctx.setLineDash([6, 4]); fleche(qa, qb2, qa, qb2 + Lw, COUL.P, 2.4, 10); ctx.setLineDash([]);
       texte('poids de l\'avion', qa + 8, qb2 + Lw - 2, { t: 12, c: COUL.P });
-      texte('bord de fuite', ...px(2.05, -.42), { t: 11, c: MF.ENCRE2, a: 'center' });
+      texte('bord de fuite', ...px(KN + .05, -.42), { t: 11, c: MF.ENCRE2, a: 'center' });
       texte('dessus', ...px(0, 1.0), { t: 12, c: DESSUS, g: 800, a: 'center' });
       texte('dessous', ...px(0, -.75), { t: 12, c: DESSOUS, g: 800, a: 'center' });
       cv.setAttribute('aria-label', `Aile d'avion : vitesse de l'air ${n3(G.vD)} m/s au-dessus et ${n3(G.vBb)} m/s en dessous ; portance ${n3(G.F)} N pour un poids de ${n3(G.P)} N`);
@@ -537,24 +678,21 @@
       const r = $('reg');
       if (E.sit === 'venturi') r.innerHTML = `<div class="mf-reglages">${champ('vA', 'Vitesse en A : v<sub>A</sub>', .2, 1, .05, E.vA)}${champ('SB', 'Section en B : S<sub>B</sub>', 3, 12, .5, E.SB)}</div>
         <p class="mf-petit">S<sub>A</sub>${NB}=${NB}12 cm² : resserre le tube en diminuant S<sub>B</sub>.</p>`;
-      else if (E.sit === 'pulverisateur') r.innerHTML = `<button type="button" class="btn-primary mf-presser" data-a="presse" aria-pressed="${E.presse}">${E.presse ? 'Relâcher la poire' : 'Presser la poire'}</button>
-        ${champ('vP', 'On presse plus ou moins fort : v<sub>B</sub>', 0, 40, 1, E.vP)}`;
-      else if (E.sit === 'trompe') r.innerHTML = `${champ('vT', 'Robinet : vitesse de l\'eau en A', 0, 2, .1, E.vT)}
+      else if (E.sit === 'pulverisateur') r.innerHTML = '<p class="mf-petit">Appuie sur la poire : fais glisser le doigt vers le bas, sur la figure. Plus tu appuies fort, plus l\'air va vite. Remonte le doigt pour relâcher.</p>';
+      else if (E.sit === 'trompe') r.innerHTML = `<p class="mf-petit">Ouvre le robinet : lève plus ou moins sa manette, sur la figure.</p>
         <button type="button" class="btn-secondary" data-a="fiole">Remettre l'air dans la fiole</button>`;
       else r.innerHTML = `<div class="mf-reglages">${champ('V', 'Vitesse de l\'avion : V', 10, 60, 1, E.V)}${champ('alpha', 'Incidence de l\'aile', -4, 12, 1, E.alpha)}</div>
         <p class="mf-petit">Les points sont lâchés ensemble, en ligne, à droite (en amont) : regarde lesquels arrivent les premiers au bord de fuite.</p>`;
       r.querySelectorAll('input[type="range"]').forEach(inp => {
-        inp.addEventListener('input', () => { E[inp.dataset.r] = +inp.value; if (inp.dataset.r === 'alpha') lignesAile = null; maj(); });
+        inp.addEventListener('input', () => { E[inp.dataset.r] = +inp.value; if (inp.dataset.r === 'alpha') { lignesAile = null; reclasser(); } maj(); });
       });
-      const bp = r.querySelector('[data-a="presse"]');
-      if (bp) bp.onclick = () => { E.presse = !E.presse; construireReglages(); maj(); };
       const bf = r.querySelector('[data-a="fiole"]');
       if (bf) bf.onclick = () => { E.Pf = PATM; bulles = []; maj(); };
       afficherReglages();
     }
     function afficherReglages() {
       const v = (id, t) => { const b = zone.querySelector(`[data-v="${id}"]`); if (b) b.textContent = t; };
-      v('vA', `${fmt(E.vA, 2)} m/s`); v('SB', `${fmt(E.SB, 1)} cm²`); v('vP', `${fmt(E.vP)} m/s`); v('vT', `${fmt(E.vT, 1)} m/s`);
+      v('vA', `${fmt(E.vA, 2)} m/s`); v('SB', `${fmt(E.SB, 1)} cm²`);
       v('V', `${fmt(E.V)} m/s (${fmt(Math.round(E.V * 3.6))} km/h)`); v('alpha', `${fmt(E.alpha)}°`);
     }
     const ligneV = (n, val) => `<p>${n}${NB}=${NB}<b>${val}</b></p>`;
@@ -563,7 +701,7 @@
       if (E.sit === 'venturi') z.innerHTML = ligneV(`D<sub>V</sub>${NB}=${NB}S<sub>A</sub>${NB}×${NB}v<sub>A</sub>`, `${fmt(G.DV * 1000, 2)} L/s`) +
         ligneV('v<sub>A</sub>', `${fmt(E.vA, 2)} m/s`) + ligneV(`v<sub>B</sub>${NB}=${NB}v<sub>A</sub>${NB}×${NB}S<sub>A</sub>${NB}/${NB}S<sub>B</sub>`, `${n3(G.vB)} m/s`) +
         ligneV('P<sub>A</sub>', `${kPa(G.PA)} kPa`) + ligneV('P<sub>B</sub>', `${kPa(G.PB)} kPa`) + ligneV(`P<sub>A</sub>${NB}−${NB}P<sub>B</sub>`, `${fmt(Math.round(G.PA - G.PB))} Pa`);
-      else if (E.sit === 'pulverisateur') z.innerHTML = ligneV('v<sub>B</sub> (air)', `${fmt(G.vB)} m/s`) + ligneV(`P<sub>atm</sub>${NB}−${NB}P<sub>B</sub>`, `${fmt(Math.round(G.dP))} Pa`) +
+      else if (E.sit === 'pulverisateur') z.innerHTML = ligneV('v<sub>B</sub> (air)', `${fmt(Math.round(G.vB))} m/s`) + ligneV(`P<sub>atm</sub>${NB}−${NB}P<sub>B</sub>`, `${fmt(Math.round(G.dP))} Pa`) +
         ligneV('Hauteur atteinte par le liquide', `${fmt(Math.min(G.h, PV.Ht) * 100, 1)} cm`) + `<p class="mf-petit">Le tube plongeur dépasse de 4,0 cm au-dessus du liquide${E.pulverise ? ' : le liquide arrive en B, il est <b>pulvérisé</b>.' : '.'}</p>`;
       else if (E.sit === 'trompe') z.innerHTML = ligneV('v<sub>A</sub>', `${fmt(G.vA, 1)} m/s`) + ligneV('v<sub>B</sub>', `${n3(G.vB)} m/s`) + ligneV('P<sub>B</sub>', `${kPa(G.PB)} kPa`) +
         ligneV('P<sub>fiole</sub>', `${kPa(E.Pf)} kPa`) + `<p class="mf-petit">${E.aspire ? 'P<sub>B</sub> < P<sub>fiole</sub> : l\'air de la fiole est <b>aspiré</b>.' : G.vA > 0 ? 'P<sub>B</sub> n\'est pas plus faible que la pression de la fiole : rien n\'est aspiré.' : 'Ouvre le robinet.'}</p>`;
@@ -575,7 +713,7 @@
     let allumees = 0, minuteur = null, chaineSit = null;
     function chaineActive() {
       if (E.sit === 'venturi') return E.SB < VT.SA - .01;
-      if (E.sit === 'pulverisateur') return E.presse && E.vP > 0;
+      if (E.sit === 'pulverisateur') return E.pr > 0;
       if (E.sit === 'trompe') return E.vT > 0;
       return grandeurs().F > 0;
     }
@@ -598,14 +736,14 @@
     const D = MF.defis($('defis'), [
       { t: `<b>Tube de Venturi.</b> Fais passer la vitesse dans le rétrécissement au <b>double</b> de v<sub>A</sub> : quelle section S<sub>B</sub> faut-il ?`,
         ok: () => E.sit === 'venturi' && Math.abs(E.SB - VT.SA / 2) < .01, preparer: () => { choisir('venturi'); E.SB = 12; construireReglages(); maj(); } },
-      { t: '<b>Pulvérisateur.</b> Presse la poire assez fort pour que le liquide monte jusqu\'en B et soit pulvérisé.',
-        ok: () => E.pulverise, preparer: () => { choisir('pulverisateur'); E.presse = false; E.vP = 10; E.liq = 0; construireReglages(); maj(); } },
+      { t: '<b>Pulvérisateur.</b> Appuie sur la poire assez fort pour que le liquide monte jusqu\'en B et soit pulvérisé.',
+        ok: () => E.pulverise, preparer: () => { choisir('pulverisateur'); E.pr = 0; E.liq = 0; construireReglages(); maj(); } },
       { t: '<b>Trompe à eau.</b> Ouvre le robinet et fais baisser la pression de la fiole sous 80 kPa.',
         ok: () => E.Pf < 80000, preparer: () => { choisir('trompe'); E.vT = 0; E.Pf = PATM; construireReglages(); maj(); } },
       { t: '<b>Aile d\'avion.</b> Les points d\'une même ligne sont lâchés ensemble. Lesquels arrivent les premiers au bord de fuite ?',
         ok: () => E.qAile, preparer: () => { choisir('aile'); } },
       { t: '<b>Aile d\'avion.</b> Règle la vitesse et l\'incidence pour que la portance compense le poids de l\'avion (1 000 kg).',
-        ok: () => E.sit === 'aile' && grandeurs().F >= MASSE * g, preparer: () => { choisir('aile'); E.V = 20; E.alpha = 2; lignesAile = null; construireReglages(); maj(); } },
+        ok: () => E.sit === 'aile' && grandeurs().F >= MASSE * g, preparer: () => { choisir('aile'); E.V = 20; E.alpha = 2; lignesAile = null; reclasser(); construireReglages(); maj(); } },
     ], {
       bilan: 'Tous les défis sont réussis ! Ouvre l\'onglet « Bilan ».',
       apres(i, z) {
@@ -641,6 +779,10 @@
       maj();
     }
     function maj() {
+      acces.poire.hidden = E.sit !== 'pulverisateur'; acces.robinet.hidden = E.sit !== 'trompe';
+      acces.poire.value = Math.round(E.pr * 100); acces.robinet.value = Math.round(E.vT / TR.vMax * 100);
+      // glisser sur la figure ne doit pas faire défiler la page (poire, manette)
+      cv.style.touchAction = E.sit === 'pulverisateur' || E.sit === 'trompe' ? 'none' : '';
       afficherReglages(); valeurs(); chaine(); D.verifier(E); dessiner();
       const bl = $('lire'); bl.textContent = E.joue ? '⏸ Pause' : '▶ Lecture';
     }
@@ -648,17 +790,57 @@
     $('lire').onclick = () => { E.joue = !E.joue; maj(); };
     $('pas').onclick = () => { for (let k = 0; k < 15; k++) pas(.02 * E.facteur); maj(); };
     $('re').onclick = () => {
-      Object.assign(E, { vA: .5, SB: 12, presse: false, vP: 20, liq: 0, pulverise: false, vT: 0, Pf: PATM, aspire: false, alpha: 4, V: 30 });
+      Object.assign(E, { vA: .5, SB: 12, pr: 0, liq: 0, pulverise: false, vT: 0, Pf: PATM, aspire: false, alpha: 4, V: 30 });
       initParticules(); construireReglages(); C.message(''); maj();
     };
     zone.querySelectorAll('[data-f]').forEach(b => {
       b.onclick = () => { E.facteur = +b.dataset.f; zone.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); };
     });
-    // toucher la poire (pulvérisateur) : presser / relâcher
-    cv.addEventListener('click', ev => {
-      if (E.sit !== 'pulverisateur') return;
-      const r = cv.getBoundingClientRect(), [pcx, pcy] = px(15, 20);
-      if (Math.hypot(ev.clientX - r.left - pcx, ev.clientY - r.top - pcy) < 15 * T.k) { E.presse = !E.presse; construireReglages(); maj(); }
+    /* ---------- Poire et manette du robinet : glisser sur la figure ---------- */
+    // pixels du canvas → unités du monde (sans miroir : pulvérisateur et trompe)
+    const monde = (a, b) => [T.m[0] + (a - T.ox) / T.k, T.m[3] - (b - T.oy) / T.k];
+    // commande sous le pointeur : 'poire', 'robinet' ou null
+    function cible(a, b) {
+      const [x, y] = monde(a, b);
+      if (E.sit === 'pulverisateur') { const f = formePoire(E.pr); return x > f.cx - f.rx - 3 && x < PV.poire.xj + 3 && y > 20 - f.ry - 2 && y < 20 + f.ry + 17 ? 'poire' : null; }
+      if (E.sit === 'trompe') { const [px0, py0] = TR.pivot; return Math.hypot(x - px0, y - py0) < TR.manette + 4 && y > py0 - 4 ? 'robinet' : null; }
+      return null;
+    }
+    const pos = ev => { const r = cv.getBoundingClientRect(); return [ev.clientX - r.left, ev.clientY - r.top]; };
+    function bouger(a, b) {
+      if (prise.quoi === 'poire') E.pr = Math.max(0, Math.min(1, prise.v0 + (b - prise.b0) / 70));   // 70 px vers le bas : appui à fond
+      else {
+        const [x, y] = monde(a, b), phi = Math.atan2(Math.max(0, y - TR.pivot[1]), x - TR.pivot[0]);
+        E.vT = TR.vMax * Math.max(0, Math.min(1, (Math.PI - phi) / (Math.PI / 2)));
+      }
+      maj();
+    }
+    cv.addEventListener('pointerdown', ev => {
+      const [a, b] = pos(ev), q = cible(a, b);
+      if (!q) return;
+      ev.preventDefault();
+      try { cv.setPointerCapture(ev.pointerId); } catch (e) { /* capture impossible : sans effet */ }
+      prise = { quoi: q, b0: b, v0: E.pr };
+      cv.style.cursor = 'grabbing';
+      if (q === 'robinet') bouger(a, b); else dessiner();
+    });
+    cv.addEventListener('pointermove', ev => {
+      const [a, b] = pos(ev);
+      if (prise) bouger(a, b); else cv.style.cursor = cible(a, b) ? 'grab' : '';
+    });
+    const lacherPrise = () => { if (!prise) return; prise = null; cv.style.cursor = ''; dessiner(); };
+    cv.addEventListener('pointerup', lacherPrise);
+    cv.addEventListener('pointercancel', lacherPrise);
+    // au clavier : curseurs invisibles, un par commande (flèches pour régler)
+    const acces = {};
+    [['poire', 'Appuyer sur la poire du pulvérisateur'], ['robinet', 'Ouvrir le robinet de la trompe à eau']].forEach(([id, n]) => {
+      const i = document.createElement('input');
+      Object.assign(i, { type: 'range', min: 0, max: 100, step: 5, className: 'mf-cache' });
+      i.setAttribute('aria-label', n);
+      i.addEventListener('input', () => { if (id === 'poire') E.pr = i.value / 100; else E.vT = TR.vMax * i.value / 100; maj(); });
+      i.addEventListener('focus', () => { focus = id; dessiner(); });
+      i.addEventListener('blur', () => { focus = null; dessiner(); });
+      C.fig.appendChild(i); acces[id] = i;
     });
 
     /* ---------- Boucle d'animation ---------- */

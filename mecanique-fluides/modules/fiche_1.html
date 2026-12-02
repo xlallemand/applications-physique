@@ -43,7 +43,7 @@ document.getElementById('fiche').innerHTML = `
   <section class="er-card" id="flotter">
     <h3 class="cours-titre">Flotter ou couler</h3>
     <div class="cle"><p>Corps totalement immergé : π > P (ρ<sub>corps</sub> < ρ<sub>fluide</sub>) : il remonte ; π < P : il coule.</p>
-      <p>Corps qui flotte, à l'équilibre : π = P, d'où</p><p class="som-formule">V<sub>immergé</sub> = ${fr('ρ<sub>corps</sub> × V', 'ρ<sub>fluide</sub>')}</p></div>
+      <p>Corps qui flotte, à l'équilibre : π = P, d'où</p><p class="som-formule">V<sub>immergé</sub> × ρ<sub>fluide</sub> = ρ<sub>corps</sub> × V</p></div>
     <div class="som-defile"><table class="som-tab"><thead><tr><th>Exemple : cylindre de peuplier dans l'eau de mer</th><th>Valeur</th></tr></thead>
       <tbody><tr><td>π (totalement immergé)</td><td>3,14 × 10<sup>3</sup> N</td></tr><tr><td>P</td><td>1,20 × 10<sup>3</sup> N : il remonte et flotte</td></tr><tr><td>V<sub>immergé</sub> à l'équilibre</td><td>0,119 m<sup>3</sup></td></tr></tbody></table></div>
     <div class="som-fiche-figs">${figBecher({ objet: 'cylindre', immerge: .6, pi: true, P: true, pres: false, aria: 'Cylindre qui flotte : la poussée d\'Archimède compense le poids' })}</div>
