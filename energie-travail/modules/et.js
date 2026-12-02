@@ -787,7 +787,7 @@
   /* ============================================================
      ÉCRITURES
      ============================================================ */
-  const V = (n, s) => `<span class="vet-nom">${n}</span>${s ? `<sub>${s}</sub>` : ''}`;
+  const V = (n, s) => `<span class="vec-nom">${n}</span>${s ? `<sub>${s}</sub>` : ''}`;
   const NUL = V('0');
   const col = (a, b) => `<span class="vcol"><span>${a}</span><span>${b}</span></span>`;
   // système avec une accolade à sa hauteur : sys('x(t) = 3t + 2', 'y(t) = 0', …)
@@ -1145,7 +1145,7 @@
     const lignes = (o.forces || ['P']).map(k => {
       const bon = angleDe(o, k), ind = {};
       [0, 90, 180].filter(a => a !== bon).forEach(a => {
-        ind[a] = k === 'f' ? 'Les frottements s\'opposent au mouvement : <span class="vet-nom">f</span> est dans le sens <b>contraire</b> du déplacement (α = 180°).'
+        ind[a] = k === 'f' ? 'Les frottements s\'opposent au mouvement : <span class="vec-nom">f</span> est dans le sens <b>contraire</b> du déplacement (α = 180°).'
           : k === 'Fm' ? 'La force motrice fait avancer le système : elle est dans le <b>même sens</b> que le déplacement (α = 0°).'
           : k === 'P' && vertical ? (a === 90 ? 'Le déplacement est vertical, comme le poids : ils ne sont pas perpendiculaires.'
             : bon === 0 ? 'Le système descend et le poids est dirigé vers le bas : <b>même sens</b> (α = 0°).' : 'Le système monte et le poids est dirigé vers le bas : sens <b>contraires</b> (α = 180°).')
