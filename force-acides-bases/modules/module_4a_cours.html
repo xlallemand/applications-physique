@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 4 : pH d'un acide fort ou d'une base forte — Force des acides et des bases</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../transformations-acide-base/modules/tab.css">
+<link rel="stylesheet" href="fab.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../transformations-acide-base/modules/tab.js"></script>
+<script src="fab.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 4 · COURS 1 / 2</span>
+    <h2 class="er-titre">pH d'un acide fort ou d'une base forte</h2>
+    <p class="er-contexte">Acide fort dans l'eau = H<sub>3</sub>O<sup>+</sup> : sa concentration apportée donne directement <b>[H<sub>3</sub>O<sup>+</sup>]</b>. Base forte dans l'eau = HO<sup>−</sup> : sa concentration donne <b>[HO<sup>−</sup>]</b>, puis K<sub>e</sub> donne [H<sub>3</sub>O<sup>+</sup>].</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours par étapes (assets/cours.js) : notion → exemple → « À toi ».
+   1. Acide fort : [H3O+] = c (acide sulfurique : 2c)
+   2. Base forte : [HO−] = c, pH = −log(Ke / [HO−]) · À retenir
+   ============================================================ */
+const { fmt, sci, demo, diagPH } = TAB;
+const { H3O, HO, KE, UNITE, CALC } = FAB;
+const M = TAB.MOINS;
+const H3Op = 'H<sub>3</sub>O<sup>+</sup>', HOm = `HO<sup>${M}</sup>`;
+const pHde = c => -Math.log10(c);
+
+new COURS.Cours(document.getElementById('etapes'), [
+
+  // ---------- 1. Acide fort ----------
+  (cours) => {
+    const c = cours.carte('1. pH d\'une solution d\'acide fort');
+    cours.ajouter(c, `<div class="cours-bloc">
+        <p>Un acide fort de concentration apportée c réagit totalement avec l'eau : chaque molécule d'acide donne un ion ${H3Op}.</p>
+        <div class="cle"><p class="ph-formule">${H3O} = c &nbsp;donc&nbsp; pH = ${M}log c</p>
+          <p>(c en ${UNITE}, divisée par c° = 1 ${UNITE}).</p></div>
+        <div class="crs-attention callout-danger"><p><b class="cle-titre">Attention : acide sulfurique.</b> H<sub>2</sub>SO<sub>4</sub> + 2 H<sub>2</sub>O → 2 ${H3Op} + SO<sub>4</sub><sup>2${M}</sup> : chaque molécule libère <b>deux</b> ions ${H3Op}, donc <b>${H3O} = 2c</b>.</p></div>
+      </div>
+      ${COURS.exemple(`<p>Acide chlorhydrique, c = 1,0 × 10<sup>${M}3</sup> ${UNITE} :</p>
+        ${demo([`${H3O} = c = 1,0 × 10<sup>${M}3</sup> ${UNITE}`, `pH = ${M}log(1,0 × 10<sup>${M}3</sup>)`, '= <span class="c">3,0</span>'])}
+        <p>Acide nitrique, c = 1,5 × 10<sup>${M}4</sup> ${UNITE} :</p>
+        ${demo([`pH = ${M}log(1,5 × 10<sup>${M}4</sup>)`, '= <span class="c">3,8</span>'])}
+        <p>Acide sulfurique, c = 5,0 × 10<sup>${M}3</sup> ${UNITE} :</p>
+        ${demo([`${H3O} = 2c = 1,0 × 10<sup>${M}2</sup> ${UNITE}`, `pH = ${M}log(1,0 × 10<sup>${M}2</sup>)`, '= <span class="c">2,0</span>'])}`)}`);
+    cours.aToi(c, [
+      { parties: [{ type: 'nombre', q: `Acide chlorhydrique de concentration c = 2,8 × 10<sup>${M}2</sup> ${UNITE}. Calcule le pH (deux décimales).`, label: 'pH =', valeur: pHde(2.8e-2), tol: .006, unite: CALC,
+        diag: v => diagPH(v, pHde(2.8e-2), 2.8e-2), solution: `pH = ${M}log(2,8 × 10<sup>${M}2</sup>) = 1,55` }] },
+      { parties: [{ type: 'nombre', q: `Acide nitrique de concentration c = 4,0 × 10<sup>${M}4</sup> ${UNITE}. Calcule le pH (une décimale).`, label: 'pH =', valeur: pHde(4e-4), tol: .051, unite: CALC,
+        diag: v => diagPH(v, pHde(4e-4), 4e-4), solution: `pH = ${M}log(4,0 × 10<sup>${M}4</sup>) = 3,4` }] },
+      { parties: [{ type: 'nombre', q: `Acide sulfurique de concentration c = 2,5 × 10<sup>${M}3</sup> ${UNITE}. Calcule le pH (une décimale).`, label: 'pH =', valeur: pHde(5e-3), tol: .051, unite: CALC,
+        diag: v => (Math.abs(v - pHde(2.5e-3)) < .06 ? `L'acide sulfurique libère deux ions ${H3Op} : ${H3O} = 2c = 5,0 × 10<sup>${M}3</sup> ${UNITE}.` : diagPH(v, pHde(5e-3), 5e-3)),
+        solution: demo([`${H3O} = 2c = 5,0 × 10<sup>${M}3</sup> ${UNITE}`, `pH = ${M}log(5,0 × 10<sup>${M}3</sup>) = <span class="c">2,3</span>`]) }] },
+    ]);
+    return c;
+  },
+
+  // ---------- 2. Base forte ----------
+  (cours) => {
+    const c = cours.carte('2. pH d\'une solution de base forte');
+    cours.ajouter(c, `<div class="cours-bloc">
+        <p>Une base forte de concentration c (soude…) donne ${HO} = c. Le produit ionique de l'eau donne ensuite ${H3O} = ${KE} / ${HO}.</p>
+        <div class="cle"><p class="ph-formule">pH = ${M}log ${H3O} = ${M}log<span class="som-fr"><span>${KE}</span><span>${HO}</span></span></p></div>
+      </div>
+      ${COURS.exemple(`<p>Soude, c = 1,0 × 10<sup>${M}3</sup> ${UNITE} :</p>
+        ${demo([`${HO} = c = 1,0 × 10<sup>${M}3</sup> ${UNITE}`, `pH = ${M}log(${KE} / ${HO})`, `= ${M}log(1,0 × 10<sup>${M}14</sup> / 1,0 × 10<sup>${M}3</sup>)`, '= <span class="c">11</span>'])}
+        <p>Concentration d'une soude de pH = 8,5 :</p>
+        ${demo([`${H3O} = 10<sup>${M}8,5</sup> = 3,2 × 10<sup>${M}9</sup> ${UNITE}`, `c = ${HO} = ${KE} / ${H3O}`, `= 1,0 × 10<sup>${M}14</sup> / 3,2 × 10<sup>${M}9</sup>`, `= <span class="c">3,2 × 10<sup>${M}6</sup> ${UNITE}</span>`])}`)}`);
+    cours.aToi(c, [
+      { parties: [{ type: 'nombre', q: `Soude de concentration c = 2,0 × 10<sup>${M}2</sup> ${UNITE}. Calcule le pH (une décimale).`, label: 'pH =', valeur: 14 + Math.log10(2e-2), tol: .051, unite: CALC,
+        diag: v => (Math.abs(v - pHde(2e-2)) < .06 ? `Tu as calculé ${M}log c, comme pour un acide. Ici c = ${HO} : calcule d'abord ${H3O} = ${KE} / ${HO}.` : null),
+        solution: demo([`${H3O} = 1,0 × 10<sup>${M}14</sup> / 2,0 × 10<sup>${M}2</sup> = 5,0 × 10<sup>${M}13</sup> ${UNITE}`, `pH = ${M}log(5,0 × 10<sup>${M}13</sup>) = <span class="c">12,3</span>`]) }] },
+      { parties: [{ type: 'sci', q: 'Une solution de soude a un pH de 10,8. Calcule sa concentration c.', label: 'c =', unite: `${UNITE} ${CALC}`, valeur: 1e-14 / Math.pow(10, -10.8), cs: 2,
+        diag: v => (TAB.proche(v, Math.pow(10, -10.8), .03) ? `C'est ${H3O}. Pour une base forte, c = ${HO} = ${KE} / ${H3O}.` : null),
+        solution: demo([`${H3O} = 10<sup>${M}10,8</sup> = 1,6 × 10<sup>${M}11</sup> ${UNITE}`, `c = ${HO} = 1,0 × 10<sup>${M}14</sup> / 1,6 × 10<sup>${M}11</sup> = <span class="c">6,3 × 10<sup>${M}4</sup> ${UNITE}</span>`]) }] },
+    ]);
+    return c;
+  },
+
+  // ---------- À retenir ----------
+  (cours) => {
+    const c = cours.carte('À retenir');
+    cours.ajouter(c, `<div class="cle"><p><b class="cle-titre">Acide fort.</b> ${H3O} = c ; pH = ${M}log c. Acide sulfurique : ${H3O} = 2c.</p></div>
+      <div class="cle"><p><b class="cle-titre">Base forte.</b> ${HO} = c ; ${H3O} = ${KE} / ${HO} ; pH = ${M}log(${KE} / ${HO}).</p></div>
+      <div class="er-actions">
+        <a class="btn-primary" style="text-decoration:none" href="module_4b_cours.html">Cours : pH d'un acide faible →</a>
+        <a class="btn-secondary" style="text-decoration:none" href="fiche_4.html#forts">Fiche récapitulative</a>
+      </div>`);
+    return c;
+  },
+]);
+
+FAB.menu('module_4a_cours');
+</script>
+</body>
+</html>

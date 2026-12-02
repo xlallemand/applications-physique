@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : flotter ou couler — Mouvements d'un fluide</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="mf.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="../../cinematique/modules/vecteurs.js"></script>
+<script src="mf.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 1 · COURS 3 / 3</span>
+    <h2 class="er-titre">Flotter ou couler</h2>
+    <p class="er-contexte">Un corps lâché dans un fluide <b>remonte</b> ou <b>coule</b> selon que la poussée d'Archimède est plus grande ou plus petite que son poids ; s'il flotte, une partie seulement est immergée : on calcule le <b>volume immergé</b> à l'équilibre.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 1c : flotter ou couler.
+   1. Corps totalement immergé : comparer π et P (ou ρ_corps et ρ_fluide) ;
+      exemple : cylindre de peuplier (P ≈ 1,20 × 10³ N < π ≈ 3,14 × 10³ N :
+      il remonte et flotte) ; « À toi » : objets qui flottent ou coulent,
+      comparaison chiffrée
+   2. Équilibre d'un corps qui flotte : π = P, V_immergé = ρ_corps V / ρ_fluide ;
+      exemple : le cylindre (V_immergé ≈ 0,119 m³) ; « À toi » : bouchon,
+      iceberg (fraction immergée)
+   Valeurs vérifiées par un script.
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { fmt, sci, proche, fr, demo, V, CALC, figBecher } = MF;
+const c = h => `<span class="c">${h}</span>`;
+const PI = V('π'), P = V('P'), G = V('g');
+const r3 = x => fmt(+x.toPrecision(3));
+
+/* ---------- 1. Comparer π et P ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Le corps remonte-t-il ou coule-t-il ?');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Un corps <b>totalement immergé</b> est soumis à son poids ${P} (vers le bas) et à la poussée d'Archimède ${PI} (vers le haut) :</p>
+      <div class="cle"><ul class="er-liste"><li>si π > P : il <b>remonte</b> (puis flotte à la surface) ;</li><li>si π < P : il <b>coule</b> ;</li><li>si π = P : il reste en équilibre à toute profondeur (comme un poisson ou un sous-marin).</li></ul>
+        <p>Comme π = ρ<sub>fluide</sub> V g et P = ρ<sub>corps</sub> V g (même volume V), cela revient à comparer les masses volumiques : <b>un corps moins dense que le fluide remonte et flotte</b> (ρ<sub>corps</sub> < ρ<sub>fluide</sub>).</p></div>
+    </div>
+    ${exemple(`<p>Le cylindre de peuplier (ρ<sub>bois</sub> = 390 kg·m<sup>−3</sup>, V = S × H = 0,3125 m<sup>3</sup>) est totalement immergé dans l'eau de mer : π ≈ 3,14 × 10<sup>3</sup> N. Flotte-t-il ?</p>
+      ${demo(['P = m<sub>cylindre</sub> × g = ρ<sub>bois</sub> × V<sub>cylindre</sub> × g', '= 390 × 0,250 × 1,25 × 9,81', `≈ ${c('1,20 × 10<sup>3</sup> N')}`, '> donc P < π : le cylindre remonte et flotte.'])}`)}`);
+  const o = hasard([['une brique', 1800, 'coule'], ['un glaçon', 917, 'flotte'], ['une bille d\'acier', 7800, 'coule'], ['une bûche de chêne', 750, 'flotte']]);
+  const Vb = hasard([2.0, 4.0, 5.0]), mb = hasard([1.5, 3.0, 6.5, 8.0]), pib = 1000 * Vb * 1e-3 * 9.81, Pb = mb * 9.81;
+  c_.aToi(carte, [
+    { titre: 'Dans l\'eau', enonce: `<p>On lâche ${o[0]} (ρ = ${fmt(o[1])} kg·m<sup>−3</sup>) totalement immergé dans l'eau (ρ<sub>eau</sub> = 1 000 kg·m<sup>−3</sup>).</p>`,
+      parties: [{ type: 'choix', q: 'Que se passe-t-il ?', melanger: false, options: [{ id: 'flotte', label: 'Il remonte et flotte' }, { id: 'coule', label: 'Il coule' }], bonne: o[2],
+        indices: { flotte: `ρ = ${fmt(o[1])} kg·m<sup>−3</sup> est plus grande que ρ<sub>eau</sub> : le poids l'emporte sur la poussée.`, coule: `ρ = ${fmt(o[1])} kg·m<sup>−3</sup> est plus petite que ρ<sub>eau</sub> : la poussée l'emporte sur le poids.` },
+        solution: `<p>ρ ${o[2] === 'coule' ? '>' : '<'} ρ<sub>eau</sub> : ${o[2] === 'coule' ? 'P > π, il coule' : 'π > P, il remonte et flotte'}.</p>` }] },
+    { titre: 'Un objet étanche', enonce: `<p>Un objet étanche de volume ${fmt(Vb)} L et de masse ${fmt(mb)} kg est maintenu au fond d'une piscine, puis lâché (g = 9,81 N·kg<sup>−1</sup>).</p>`,
+      parties: [{ type: 'nombre', q: 'Calcule la poussée d\'Archimède (3 chiffres significatifs).', label: 'π =', valeur: pib, rel: .01, signe: false, unite: 'N' + CALC,
+          diag: x => (proche(x, pib * 1000, .02) ? 'Le volume en m<sup>3</sup> : 1 L = 10<sup>−3</sup> m<sup>3</sup>.' : 'π = ρ<sub>eau</sub> × V × g.'),
+          solution: demo(['π = ρ<sub>eau</sub> × V × g', `= 1 000 × ${sci(Vb * 1e-3, 2)} × 9,81`, `= ${c(r3(pib) + ' N')}`]) },
+        { type: 'nombre', q: 'Calcule son poids (3 chiffres significatifs).', label: 'P =', valeur: Pb, rel: .01, signe: false, unite: 'N' + CALC,
+          diag: x => (proche(x, mb, .02) ? 'P = m × g : multiplie par g.' : 'P = m × g.'), solution: demo(['P = m × g', `= ${fmt(mb)} × 9,81`, `= ${c(r3(Pb) + ' N')}`]) },
+        { type: 'choix', q: 'Lâché, l\'objet :', melanger: false, options: [{ id: 'm', label: 'remonte' }, { id: 'c', label: 'reste au fond' }], bonne: pib > Pb ? 'm' : 'c',
+          indice: 'Compare π et P : la plus grande des deux forces l\'emporte.', solution: `<p>${pib > Pb ? 'π > P : il remonte.' : 'π < P : il reste au fond.'}</p>` }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Volume immergé à l'équilibre ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Volume immergé d\'un corps qui flotte');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      ${figBecher({ objet: 'cylindre', immerge: .6, pi: true, P: true, pres: false, aria: 'Cylindre qui flotte : une partie seulement est immergée ; la poussée d\'Archimède compense le poids' })}
+      <p>Un corps qui flotte est en équilibre : d'après le principe d'inertie, les forces se compensent, <b>π = P</b>. Seule une partie V<sub>immergé</sub> du corps est dans le fluide :</p>
+      ${demo(['π = P', '⟺ ρ<sub>fluide</sub> × V<sub>immergé</sub> × g = ρ<sub>corps</sub> × V × g', `⟺ V<sub>immergé</sub> = ${fr('ρ<sub>corps</sub> × V', 'ρ<sub>fluide</sub>')}`])}
+      <div class="cle"><p>À l'équilibre, π = P : la poussée d'Archimède est égale au poids du corps, et V<sub>immergé</sub> = ${fr('ρ<sub>corps</sub> × V', 'ρ<sub>fluide</sub>')}.</p></div>
+    </div>
+    ${exemple(`<p>On laisse flotter le cylindre de peuplier (P ≈ 1,20 × 10<sup>3</sup> N) dans l'eau de mer. Quelle poussée subit-il, et quel est son volume immergé ?</p>
+      ${demo(['> À l\'équilibre, π = P :', `π = ${c('1,20 × 10<sup>3</sup> N')}`, 'ρ<sub>mer</sub> × V<sub>immergé</sub> × g = P', `⟺ V<sub>immergé</sub> = ${fr('P', 'ρ<sub>mer</sub> × g')}`, `= ${fr('1 196', '1 025 × 9,81')}`, `≈ ${c('0,119 m<sup>3</sup>')}`, '> sur 0,3125 m<sup>3</sup> : un peu plus d\'un tiers du cylindre est immergé.'])}`)}`);
+  const Vc = hasard([10, 20, 30]), rc = hasard([240, 200, 300]), vi = rc * Vc / 1000;
+  const fl = hasard([['eau de mer', 1025], ['eau douce', 1000]]), fr_ = 917 / fl[1] * 100;
+  c_.aToi(carte, [
+    { titre: 'Un bouchon', enonce: `<p>Un bouchon de liège de volume ${Vc} cm<sup>3</sup> (ρ<sub>liège</sub> = ${rc} kg·m<sup>−3</sup>) flotte sur l'eau (ρ<sub>eau</sub> = 1 000 kg·m<sup>−3</sup>).</p>`,
+      parties: [{ type: 'nombre', q: 'Calcule son volume immergé (2 chiffres significatifs).', label: 'V<sub>immergé</sub> =', valeur: vi, rel: .02, signe: false, unite: 'cm<sup>3</sup>' + CALC,
+        diag: x => (proche(x, Vc * 1000 / rc, .03) ? 'V<sub>immergé</sub> = ρ<sub>corps</sub> × V / ρ<sub>fluide</sub> : la masse volumique du liège au numérateur.' : 'π = P : ρ<sub>eau</sub> V<sub>immergé</sub> g = ρ<sub>liège</sub> V g.'),
+        solution: demo([`V<sub>immergé</sub> = ${fr('ρ<sub>liège</sub> × V', 'ρ<sub>eau</sub>')}`, `= ${fr(`${rc} × ${Vc}`, '1 000')}`, `= ${c(fmt(+vi.toPrecision(2)) + ' cm<sup>3</sup>')}`, '> ici les volumes restent en cm<sup>3</sup> : le rapport des masses volumiques n\'a pas d\'unité.']) }] },
+    { titre: 'La partie cachée de l\'iceberg', enonce: `<p>Un iceberg (ρ<sub>glace</sub> = 917 kg·m<sup>−3</sup>) flotte dans l'${fl[0]} (ρ = ${fmt(fl[1])} kg·m<sup>−3</sup>).</p>`,
+      parties: [{ type: 'nombre', q: 'Quel pourcentage de son volume est immergé ? (3 chiffres significatifs)', label: `${fr('V<sub>immergé</sub>', 'V')} =`, valeur: fr_, rel: .01, signe: false, unite: '%' + CALC,
+        diag: x => (proche(x, 100 - fr_, .03) ? 'Ça, c\'est la partie qui dépasse : on cherche la partie immergée.' : proche(x, fl[1] / 917 * 100, .02) ? 'Le rapport est ρ<sub>glace</sub> / ρ<sub>fluide</sub>, inférieur à 1.' : `${fr('V<sub>immergé</sub>', 'V')} = ${fr('ρ<sub>glace</sub>', 'ρ<sub>fluide</sub>')}.`),
+        solution: demo([`${fr('V<sub>immergé</sub>', 'V')} = ${fr('ρ<sub>glace</sub>', 'ρ<sub>fluide</sub>')}`, `= ${fr('917', fmt(fl[1]))}`, `≈ ${c(r3(fr_) + ' %')}`, '> l\'essentiel de l\'iceberg est caché sous l\'eau.']) }] },
+  ]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Corps totalement immergé : π > P (ρ<sub>corps</sub> < ρ<sub>fluide</sub>) il remonte ; π < P il coule.</p></div>
+    <div class="cle"><p>Corps qui flotte, à l'équilibre : <b>π = P</b>, d'où V<sub>immergé</sub> = ${fr('ρ<sub>corps</sub> × V', 'ρ<sub>fluide</sub>')}.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1_questions.html">Questions sur la pression et la poussée →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="module_2a_cours.html">Module 2 : débit et relation de Bernoulli</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#flotter">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+MF.menu('module_1c_cours');
+</script>
+</body>
+</html>

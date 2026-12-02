@@ -19,6 +19,8 @@
      wagon      wagon tiré sur des rails par des cordes à différents angles (travail d'une force)
      rotation   engrenages, arcs de cercle et sens de rotation (mouvements de rotation)
      fluides    château d'eau et niveaux, hauteur h, forces pressantes sur les parois (statique des fluides)
+     ecoulement lignes de courant autour d'un profil d'aile (resserrées au-dessus) et tube de Venturi avec ses deux
+                tubes verticaux (mouvements d'un fluide)
      lumiere    soleil, rayons ondulés (photons) et panneau photovoltaïque incliné (énergie transportée par la lumière)
      spectre    signal périodique non sinusoïdal en haut, raies de son spectre en dessous (spectre d'un signal, ondes sonores)
      antenne    pylône d'antenne relais qui émet des ondes, onde modulée en amplitude (ondes électromagnétiques)
@@ -769,6 +771,53 @@
       ctx.font = `500 17px ${police()}`; ctx.globalAlpha = .16;
       ctx.fillText('1 bar = 10⁵ Pa', w * .5, h * .24);
       ctx.fillText('Prel = Pabs − Patm', w * .26, h * .7);
+    },
+
+    // Lignes de courant autour d'un profil d'aile (resserrées au-dessus, flèche de portance) et tube de
+    // Venturi avec ses deux tubes verticaux ; formules en filigrane
+    ecoulement(ctx, w, h, c) {
+      const p = 26;
+      ctx.strokeStyle = c; ctx.fillStyle = c; ctx.lineWidth = 1;
+      for (let x = 0, i = 0; x <= w; x += p, i++) { ctx.globalAlpha = i % 5 ? .05 : .11; trait(ctx, x, 0, x, h); }
+      for (let y = 0, i = 0; y <= h; y += p, i++) { ctx.globalAlpha = i % 5 ? .05 : .11; trait(ctx, 0, y, w, y); }
+      function fleche(x, y, dx, dy, a) {
+        const L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, t = 10;
+        ctx.globalAlpha = a; ctx.lineWidth = 2.5; trait(ctx, x, y, x + dx - ux * 4, y + dy - uy * 4);
+        ctx.beginPath(); ctx.moveTo(x + dx, y + dy);
+        ctx.lineTo(x + dx - ux * t - uy * t * .45, y + dy - uy * t + ux * t * .45);
+        ctx.lineTo(x + dx - ux * t + uy * t * .45, y + dy - uy * t - ux * t * .45); ctx.closePath(); ctx.fill();
+      }
+      // profil d'aile (bord d'attaque à droite) et lignes de courant, plus serrées au-dessus
+      const xa = w * .7, ya = h * .52, L = Math.min(w * .36, 460), e = L * .08;
+      const haut = t => ya - e * .9 * Math.sin(Math.PI * t) - e * 2.4 * Math.sqrt(t) * (1 - t), bas = t => ya - e * .3 * Math.sin(Math.PI * t) + e * .6 * Math.sqrt(t) * (1 - t);
+      ctx.globalAlpha = .16; ctx.beginPath();
+      for (let k = 0; k <= 40; k++) { const t = k / 40; ctx.lineTo(xa + L / 2 - L * t, haut(t)); }
+      for (let k = 40; k >= 0; k--) { const t = k / 40; ctx.lineTo(xa + L / 2 - L * t, bas(t)); }
+      ctx.closePath(); ctx.fill(); ctx.globalAlpha = .45; ctx.lineWidth = 2; ctx.stroke();
+      [-4, -3, -2, -1, 1, 2, 3].forEach(k => {
+        const y0 = ya + k * h * .075, dessus = k < 0, amp = dessus ? e * (1.6 - .25 * (-k - 1)) : e * .25;
+        ctx.globalAlpha = dessus ? .38 : .26; ctx.lineWidth = 1.6; ctx.beginPath();
+        for (let x = 0; x <= w; x += 6) { const b = Math.exp(-Math.pow((x - xa) / (L * .55), 2)); ctx.lineTo(x, y0 - b * amp * (dessus ? 1 : 1)); }
+        ctx.stroke();
+      });
+      fleche(xa - L * .05, ya - e * .6, 0, -h * .26, .5);
+      // tube de Venturi en haut à gauche, deux tubes verticaux (niveau plus bas dans le rétrécissement)
+      const x0 = w * .04, y0 = h * .24, Lt = Math.min(w * .3, 340), r1 = 16, r2 = 7;
+      const r = x => { const t = (x - x0) / Lt; return t < .35 ? r1 : t < .5 ? r1 + (r2 - r1) * (1 - Math.cos(Math.PI * (t - .35) / .15)) / 2 : t < .6 ? r2 : t < .8 ? r2 + (r1 - r2) * (1 - Math.cos(Math.PI * (t - .6) / .2)) / 2 : r1; };
+      ctx.globalAlpha = .45; ctx.lineWidth = 2;
+      [1, -1].forEach(s => { ctx.beginPath(); for (let x = x0; x <= x0 + Lt; x += 3) ctx.lineTo(x, y0 + s * r(x)); ctx.stroke(); });
+      [[x0 + Lt * .18, 60], [x0 + Lt * .55, 34]].forEach(([x, niv]) => {
+        ctx.globalAlpha = .4; trait(ctx, x - 5, y0 - r(x), x - 5, y0 - r(x) - 74); trait(ctx, x + 5, y0 - r(x), x + 5, y0 - r(x) - 74);
+        ctx.globalAlpha = .18; ctx.fillRect(x - 5, y0 - r(x) - niv, 10, niv);
+      });
+      fleche(x0 + Lt * .05, y0, Lt * .2, 0, .4); fleche(x0 + Lt * .5, y0, Lt * .3, 0, .5);
+      // formules en filigrane
+      ctx.font = `600 20px ${police()}`; ctx.globalAlpha = .22;
+      ctx.fillText('½ ρ v² + ρ g z + P = cste', w * .55, h * .14);
+      ctx.fillText('S₁ v₁ = S₂ v₂', w * .08, h * .86);
+      ctx.font = `500 17px ${police()}`; ctx.globalAlpha = .16;
+      ctx.fillText('π = ρ V g', w * .72, h * .88);
+      ctx.fillText('Dᵥ = S × v', w * .4, h * .93);
     },
 
     // Soleil et ses rayons, photons (traits ondulés) qui tombent sur un panneau

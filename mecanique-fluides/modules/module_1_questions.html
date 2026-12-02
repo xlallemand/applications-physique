@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : questions — Mouvements d'un fluide</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="mf.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="../../cinematique/modules/vecteurs.js"></script>
+<script src="mf.js"></script>
+<script src="figures.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* ============================================================
+   Série du module 1 : 10 questions (dans l'ordre des cours, valeurs tirées au hasard).
+   1. F = P × S (surface en cm²)    2. P = F / S
+   3. origine de la poussée (QCM)   4. caractéristiques de π⃗ (QCM)
+   5. π = ρ V g (volume en L ou cm³)
+   6. flotte ou coule (masses volumiques)   7. π et P comparés (corps lâché)
+   8. volume immergé    9. iceberg (fraction immergée)
+   10. montgolfière (poussée dans l'air, masse maximale, air chaud moins dense)
+   ============================================================ */
+const { o, fq, fmt, sci, proche, fr, demo, hasard, V, CALC } = MF;
+const PI = V('π'), G = V('g'), g = 9.81;
+const nb = (q, label, valeur, unite, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, rel: .01, calc: true, signe: false }, opts);
+const sc = (q, label, valeur, unite, opts) => Object.assign({ type: 'sci', q, label, valeur, unite, cs: 2, rel: .03, calc: true }, opts);
+const r3 = x => fmt(+x.toPrecision(3));
+
+function force() {
+  const S = hasard([25, 40, 60]), P = hasard([1.5, 2.0, 3.5]), F = P * 1e5 * S * 1e-4;
+  return { theme: 'Force pressante', enonce: `<p>Un gaz à la pression P = ${fmt(P)} × 10<sup>5</sup> Pa appuie sur un piston de surface S = ${S} cm².</p>`,
+    parties: [sc('Calcule la force pressante exercée par le gaz sur le piston.', 'F =', F, 'N', {
+      diag: x => (proche(x, P * 1e5 * S, .05) ? 'La surface en m² : 1 cm² = 10<sup>−4</sup> m².' : proche(x, P * 1e5 * S * 1e-2, .05) ? '1 cm² = 10<sup>−4</sup> m², pas 10<sup>−2</sup>.' : 'F = P × S, S en m².'),
+      solution: demo([`S = ${S} cm² = ${sci(S * 1e-4, 2)} m²`, 'F = P × S', `= ${fmt(P)} × 10<sup>5</sup> × ${sci(S * 1e-4, 2)}`, `= ${sci(F, 2)} N`]) })] };
+}
+function pression() {
+  const F = hasard([800, 1200, 2500]), S = hasard([0.020, 0.040, 0.050]), P = F / S;
+  return { theme: 'Pression', enonce: `<p>Une force pressante de ${fmt(F)} N s'exerce perpendiculairement à une surface de ${fmt(S)} m².</p>`,
+    parties: [sc('Calcule la pression.', 'P =', P, 'Pa', { diag: x => (proche(x, F * S, .05) ? 'P = F / S : on divise.' : 'P = F / S.'), solution: demo([`P = ${fr('F', 'S')}`, `= ${fr(fmt(F), fmt(S))}`, `= ${sci(P, 2)} Pa`]) })] };
+}
+function origine() {
+  return { theme: 'Origine de la poussée d\'Archimède', parties: [fq.choix('La poussée d\'Archimède sur un corps immergé existe parce que :', [
+      o('p', 'la pression du fluide augmente avec la profondeur'), o('l', 'le corps est moins dense que le fluide'), o('a', 'l\'air appuie sur la surface du fluide')], 'p',
+    { melanger: false, colonne: true, indices: { l: 'Une pierre qui coule subit aussi une poussée d\'Archimède (plus petite que son poids).', a: 'La pression de l\'air s\'ajoute partout ; c\'est la différence de pression entre le bas et le haut du corps qui compte.' },
+      solution: '<p>Les forces de pression sont plus grandes en bas qu\'en haut : leur résultante est vers le haut.</p>' })] };
+}
+function caracteristiques() {
+  const q = hasard([
+    ['La poussée d\'Archimède est l\'opposé :', [o('ok', 'du poids du fluide déplacé'), o('c', 'du poids du corps'), o('v', 'du volume du corps')], { c: 'C\'est le poids du fluide qui occupait la place du corps (fluide déplacé), pas celui du corps.', v: 'Une force est l\'opposé d\'une force : le poids du fluide déplacé.' }],
+    [`D'après ${PI} = −ρ<sub>fluide</sub> V<sub>immergé</sub> ${G}, le vecteur ${PI} est :`, [o('ok', 'vertical, vers le haut'), o('b', 'vertical, vers le bas'), o('h', 'horizontal')], { b: `Le signe − : ${PI} est de sens opposé à ${G}, qui est vers le bas.`, h: `${PI} est colinéaire à ${G} : verticale.` }],
+    ['Dans π = ρ<sub>fluide</sub> × V<sub>immergé</sub> × g, le volume s\'exprime en :', [o('ok', 'm<sup>3</sup>'), o('L', 'L'), o('cm', 'cm<sup>3</sup>')], { L: 'Avec ρ en kg·m<sup>−3</sup>, le volume doit être en m<sup>3</sup> (1 L = 10<sup>−3</sup> m<sup>3</sup>).', cm: 'Avec ρ en kg·m<sup>−3</sup>, le volume doit être en m<sup>3</sup> (1 cm<sup>3</sup> = 10<sup>−6</sup> m<sup>3</sup>).' }]]);
+  return { theme: 'La poussée d\'Archimède', parties: [fq.choix(q[0], q[1], 'ok', { melanger: false, colonne: true, indices: q[2], solution: `<p>${PI} = −ρ<sub>fluide</sub> V<sub>immergé</sub> ${G} : opposé du poids du fluide déplacé, verticale vers le haut, V en m<sup>3</sup>.</p>` })] };
+}
+function poussee() {
+  const [f, rf] = hasard([['eau', 1000], ['eau de mer', 1025], ['huile', 920]]), u = hasard(['L', 'cm3']), v = u === 'L' ? hasard([0.50, 1.2, 2.5]) : hasard([120, 300, 450]);
+  const V3 = u === 'L' ? v * 1e-3 : v * 1e-6, pi = rf * V3 * g, uu = u === 'L' ? 'L' : 'cm<sup>3</sup>';
+  return { theme: 'Valeur de la poussée d\'Archimède', enonce: `<p>Un objet de volume ${fmt(v)} ${uu} est totalement immergé dans l'${f} (ρ = ${fmt(rf)} kg·m<sup>−3</sup>, g = 9,81 N·kg<sup>−1</sup>).</p>`,
+    parties: [nb('Calcule la poussée d\'Archimède (3 chiffres significatifs).', 'π =', pi, 'N', {
+      diag: x => (proche(x, pi * 1000, .02) || proche(x, pi * 1e6, .02) || proche(x, pi * 1e3 * (u === 'L' ? 1 : 1), .02) ? `Le volume en m<sup>3</sup> : ${fmt(v)} ${uu} = ${sci(V3, 2)} m<sup>3</sup>.` : 'π = ρ<sub>fluide</sub> × V<sub>immergé</sub> × g.'),
+      solution: demo([`V = ${fmt(v)} ${uu} = ${sci(V3, 2)} m<sup>3</sup>`, 'π = ρ × V × g', `= ${fmt(rf)} × ${sci(V3, 2)} × 9,81`, `≈ ${r3(pi)} N`]) })] };
+}
+function flotte() {
+  const [obj, ro] = hasard([['du polystyrène', 30], ['de la paraffine', 900], ['de l\'aluminium', 2700], ['du PVC', 1380], ['du chêne sec', 750]]);
+  const [fl, rf] = hasard([['l\'eau', 1000], ['l\'eau de mer', 1025], ['l\'huile', 920]]);
+  const bon = ro < rf ? 'f' : 'c';
+  return { theme: 'Flotter ou couler', enonce: `<p>Un bloc ${obj} (ρ = ${fmt(ro)} kg·m<sup>−3</sup>) est maintenu au fond d'un récipient de ${fl} (ρ = ${fmt(rf)} kg·m<sup>−3</sup>), puis lâché.</p>`,
+    parties: [fq.choix('Que fait-il ?', [o('f', 'Il remonte et flotte'), o('c', 'Il reste au fond')], bon, { melanger: false,
+      indices: { f: `ρ<sub>corps</sub> > ρ<sub>fluide</sub> : son poids est plus grand que la poussée d'Archimède.`, c: `ρ<sub>corps</sub> < ρ<sub>fluide</sub> : la poussée d'Archimède est plus grande que son poids.` },
+      solution: `<p>π = ρ<sub>fluide</sub> V g et P = ρ<sub>corps</sub> V g : ${bon === 'f' ? 'ρ<sub>corps</sub> < ρ<sub>fluide</sub>, π > P, il remonte' : 'ρ<sub>corps</sub> > ρ<sub>fluide</sub>, P > π, il reste au fond'}.</p>` })] };
+}
+function compare() {
+  const V_ = hasard([3.0, 6.0, 8.0]), m = hasard([2.5, 5.0, 7.5, 9.0]), pi = 1000 * V_ * 1e-3 * g, P = m * g;
+  return { theme: 'Poussée et poids', enonce: `<p>Un objet étanche de volume ${fmt(V_)} L et de masse ${fmt(m)} kg est totalement immergé dans l'eau (ρ = 1 000 kg·m<sup>−3</sup>, g = 9,81 N·kg<sup>−1</sup>).</p>`,
+    parties: [nb('a) Calcule la poussée d\'Archimède (3 chiffres significatifs).', 'π =', pi, 'N', { diag: x => (proche(x, pi * 1000, .02) ? '1 L = 10<sup>−3</sup> m<sup>3</sup>.' : 'π = ρ<sub>eau</sub> V g.'), solution: demo(['π = ρ<sub>eau</sub> × V × g', `= 1 000 × ${sci(V_ * 1e-3, 2)} × 9,81`, `≈ ${r3(pi)} N`]) }),
+      fq.choix('b) Lâché, l\'objet :', [o('m', 'remonte'), o('c', 'coule')], pi > P ? 'm' : 'c', { melanger: false, indice: `Compare π au poids P = m g = ${r3(P)} N.`, solution: `<p>P = m g = ${r3(P)} N ${pi > P ? '<' : '>'} π : il ${pi > P ? 'remonte' : 'coule'}.</p>` })] };
+}
+function immerge() {
+  const [obj, ro] = hasard([['bois de pin', 500], ['bois de chêne', 750], ['liège', 240]]), V_ = hasard([2.0, 5.0, 8.0]), vi = ro * V_ / 1000;
+  return { theme: 'Volume immergé', enonce: `<p>Un bloc de ${obj} (ρ = ${ro} kg·m<sup>−3</sup>) de volume ${fmt(V_)} dm<sup>3</sup> flotte sur l'eau (ρ<sub>eau</sub> = 1 000 kg·m<sup>−3</sup>).</p>`,
+    parties: [nb('Calcule son volume immergé (2 chiffres significatifs).', 'V<sub>immergé</sub> =', vi, 'dm<sup>3</sup>', { rel: .02,
+      diag: x => (proche(x, V_ * 1000 / ro, .03) ? 'V<sub>immergé</sub> = ρ<sub>corps</sub> V / ρ<sub>fluide</sub> (le rapport est plus petit que 1).' : proche(x, V_ - vi, .03) ? 'Ça, c\'est le volume qui dépasse.' : 'À l\'équilibre, π = P : ρ<sub>eau</sub> V<sub>immergé</sub> g = ρ<sub>corps</sub> V g.'),
+      solution: demo(['π = P', '⟺ ρ<sub>eau</sub> V<sub>immergé</sub> g = ρ<sub>corps</sub> V g', `⟺ V<sub>immergé</sub> = ${fr('ρ<sub>corps</sub> × V', 'ρ<sub>eau</sub>')}`, `= ${fr(`${ro} × ${fmt(V_)}`, '1 000')}`, `= ${fmt(+vi.toPrecision(2))} dm<sup>3</sup>`]) })] };
+}
+function iceberg() {
+  const [fl, rf] = hasard([['l\'eau de mer', 1025], ['l\'eau douce', 1000], ['une eau très salée', 1100]]), p = 917 / rf * 100;
+  return { theme: 'Iceberg', enonce: `<p>Un bloc de glace (ρ<sub>glace</sub> = 917 kg·m<sup>−3</sup>) flotte dans ${fl} (ρ = ${fmt(rf)} kg·m<sup>−3</sup>).</p>`,
+    parties: [nb('Quel pourcentage de son volume est immergé ? (3 chiffres significatifs)', 'V<sub>immergé</sub> / V =', p, '%', {
+      diag: x => (proche(x, 100 - p, .03) ? 'Ça, c\'est la partie émergée.' : proche(x, rf / 917 * 100, .02) ? 'Le rapport est ρ<sub>glace</sub> / ρ<sub>fluide</sub>.' : 'V<sub>immergé</sub> / V = ρ<sub>glace</sub> / ρ<sub>fluide</sub>.'),
+      solution: demo([`${fr('V<sub>immergé</sub>', 'V')} = ${fr('ρ<sub>glace</sub>', 'ρ<sub>fluide</sub>')}`, `= ${fr('917', fmt(rf))}`, `≈ ${r3(p)} %`]) })] };
+}
+function montgolfiere() {
+  const V_ = hasard([1500, 2200, 2800]), pi = 1.23 * V_ * g, mt = 1.23 * V_;
+  return { theme: 'Montgolfière', enonce: `<p>Une montgolfière a un volume V = ${fmt(V_)} m<sup>3</sup> ; elle est dans l'air de masse volumique ρ<sub>air</sub> = 1,23 kg·m<sup>−3</sup> (g = 9,81 N·kg<sup>−1</sup>). Son volume immergé dans l'air est tout son volume.</p>`,
+    parties: [sc('a) Calcule la poussée d\'Archimède exercée par l\'air sur la montgolfière.', 'π =', pi, 'N', { diag: x => (proche(x, 1.23 * V_, .03) ? 'Multiplie aussi par g.' : 'π = ρ<sub>air</sub> × V × g.'), solution: demo(['π = ρ<sub>air</sub> × V × g', `= 1,23 × ${fmt(V_)} × 9,81`, `≈ ${sci(pi, 3)} N`]) }),
+      nb('b) Pour qu\'elle reste en équilibre en l\'air, quelle masse totale (enveloppe, nacelle, passagers et air chaud) doit-elle avoir ? (3 chiffres significatifs)', 'm =', mt, 'kg', { diag: x => (proche(x, pi * g, .03) ? 'P = m g ⟺ m = P / g : on divise par g.' : 'À l\'équilibre, P = π, donc m = π / g.'), solution: demo(['P = π', '⟺ m g = ρ<sub>air</sub> V g', '⟺ m = ρ<sub>air</sub> × V', `= 1,23 × ${fmt(V_)}`, `≈ ${fmt(+mt.toPrecision(3))} kg`]) }),
+      fq.choix('c) Pourquoi chauffe-t-on l\'air de l\'enveloppe ?', [o('ok', 'L\'air chaud est moins dense : la masse de la montgolfière diminue, son poids devient plus petit que la poussée'), o('pi', 'L\'air chaud augmente la poussée d\'Archimède exercée par l\'air extérieur'), o('p', 'L\'air chaud pousse l\'enveloppe vers le haut par sa pression')], 'ok',
+        { melanger: false, colonne: true, indices: { pi: 'La poussée dépend de l\'air extérieur (ρ<sub>air</sub>) et du volume : elle ne change pas quand on chauffe.', p: 'La pression de l\'air chaud s\'exerce dans toutes les directions sur l\'enveloppe ; ce qui compte ici, c\'est la masse de l\'air chaud.' },
+          solution: '<p>À la même pression, l\'air chaud a une masse volumique plus faible (voir le gaz parfait en thermodynamique) : la masse totale diminue, P < π, la montgolfière monte.</p>' })] };
+}
+
+MF.serie({
+  app: document.getElementById('app'),
+  badge: 'MODULE 1 · QUESTIONS', titre: 'Pression et poussée d\'Archimède',
+  intro: '<p class="er-contexte">Force pressante, origine et valeur de la poussée d\'Archimède, flotter ou couler, volume immergé. Les valeurs changent à chaque série.</p>',
+  questions: () => [force(), pression(), origine(), caracteristiques(), poussee(), flotte(), compare(), immerge(), iceberg(), montgolfiere()],
+  revoir: { href: 'module_1a_cours.html', label: 'Revoir les cours' },
+  suite: { href: 'module_2a_cours.html', label: 'Module 2 : débit et Bernoulli →' },
+});
+MF.menu('module_1_questions');
+</script>
+</body>
+</html>

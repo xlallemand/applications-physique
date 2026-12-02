@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : relation de Bernoulli — Mouvements d'un fluide</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="mf.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="../../cinematique/modules/vecteurs.js"></script>
+<script src="mf.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · COURS 2 / 4</span>
+    <h2 class="er-titre">Relation de Bernoulli</h2>
+    <p class="er-contexte">Le long d'une <b>ligne de courant</b>, la <b>relation de Bernoulli</b> (fournie) relie vitesse, altitude et pression d'un fluide en écoulement : c'est la <b>conservation de l'énergie</b> pour un fluide.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 2b : relation de Bernoulli.
+   1. Ligne de courant ; ½ρv² + ρgz + P = constante (fluide parfait,
+      incompressible, régime permanent) ; entre A et B ; « À toi » :
+      conditions, écrire la relation entre A et B
+   2. Interprétation énergétique (énergies volumiques, lien avec E_m) ;
+      air : v ≪ v_son ; exemple : ½ ρ v² de l'eau à 2,0 m·s⁻¹ ; « À toi » :
+      associer les termes, air à 50 et 400 m·s⁻¹
+   3. Calculer une pression : conduite de section constante qui monte
+      (v_A = v_B) ; exemple : 3,0 × 10⁵ Pa en bas, 12 m plus haut
+      1,8 × 10⁵ Pa ; « À toi » : même calcul
+   Valeurs vérifiées par un script.
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { fmt, sci, proche, fr, demo, CALC, figLignes, figBernoulli } = MF;
+const c = h => `<span class="c">${h}</span>`;
+const MS = 'm·s<sup>−1</sup>';
+const B = (i, j) => `½ ρ v<sub>${i}</sub>² + ρ g z<sub>${i}</sub> + P<sub>${i}</sub> = ½ ρ v<sub>${j}</sub>² + ρ g z<sub>${j}</sub> + P<sub>${j}</sub>`;
+
+/* ---------- 1. La relation ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Ligne de courant et relation de Bernoulli');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Une <b>ligne de courant</b> est une ligne qui suit le mouvement du fluide : en chacun de ses points, la vitesse du fluide lui est tangente.</p>
+      ${figLignes()}
+      <div class="cle"><p><b class="cle-titre">Relation de Bernoulli</b> (fournie). Le long d'une ligne de courant, pour un <b>fluide parfait</b> (sans frottements) et <b>incompressible</b> qui s'écoule en <b>régime permanent</b> (indépendant du temps) :</p>
+        <p class="crs-formule">½ ρ v² + ρ g z + P = constante</p>
+        <p>ρ : masse volumique du fluide (kg·m<sup>−3</sup>) ; v : vitesse d'écoulement (m·s<sup>−1</sup>) ; g : intensité de la pesanteur (N·kg<sup>−1</sup>) ; z : altitude (m) ; P : pression du fluide (Pa).</p></div>
+      ${figBernoulli()}
+      <p>Entre deux points A et B d'une même ligne de courant :</p>
+      <p class="crs-formule">${B('A', 'B')}</p>
+    </div>`);
+  c_.aToi(carte, [
+    { titre: 'Les conditions', parties: [{ type: 'choix', q: 'La relation de Bernoulli s\'applique à un fluide :', colonne: true, melanger: false,
+      options: [{ id: 'ok', label: 'parfait, incompressible, en régime permanent, le long d\'une ligne de courant' }, { id: 'rep', label: 'au repos seulement' }, { id: 'vis', label: 'visqueux, dont l\'écoulement change au cours du temps' }], bonne: 'ok',
+      indices: { rep: 'Elle concerne un fluide en mouvement (v apparaît dans la relation) ; au repos, c\'est un cas particulier (v = 0).', vis: 'Un fluide parfait est sans frottements (non visqueux), et le régime doit être permanent (indépendant du temps).' },
+      solution: '<p>Fluide parfait (sans frottements), incompressible, régime permanent, le long d\'une ligne de courant.</p>' }] },
+    { titre: 'Entre deux points', enonce: '<p>Un fluide s\'écoule de C vers D le long d\'une ligne de courant.</p>', parties: [{ type: 'choix', q: 'La relation de Bernoulli entre C et D s\'écrit :', colonne: true, melanger: false,
+      options: [{ id: 'ok', label: B('C', 'D') }, { id: 'v', label: '½ ρ v<sub>C</sub> + ρ g z<sub>C</sub> + P<sub>C</sub> = ½ ρ v<sub>D</sub> + ρ g z<sub>D</sub> + P<sub>D</sub>' }, { id: 'P', label: '½ ρ v<sub>C</sub>² + ρ g z<sub>C</sub> = ½ ρ v<sub>D</sub>² + ρ g z<sub>D</sub>' }], bonne: 'ok',
+      indices: { v: 'La vitesse est au carré : ½ ρ v².', P: 'N\'oublie pas la pression P dans chaque membre.' },
+      solution: `<p>${B('C', 'D')}</p>` }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Interprétation énergétique ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Une conservation de l\'énergie');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Chaque terme est une énergie par unité de volume (en J·m<sup>−3</sup>, c'est-à-dire en Pa) :</p>
+      <div class="crs-defile"><table class="crs-tab mf-tab-g"><thead><tr><th>Terme</th><th>Énergie volumique</th></tr></thead>
+        <tbody><tr><td>½ ρ v²</td><td>énergie cinétique volumique (${fr('½ m v²', 'V')})</td></tr>
+          <tr><td>ρ g z</td><td>énergie potentielle de pesanteur volumique (${fr('m g z', 'V')})</td></tr>
+          <tr><td>P</td><td>énergie volumique liée aux forces de pression</td></tr></tbody></table></div>
+      <div class="cle"><p>La relation de Bernoulli traduit la <b>conservation de l'énergie</b> du fluide, comme la conservation de l'énergie mécanique d'un solide sans frottements.</p></div>
+      <p><b>Fluide compressible.</b> L'air est compressible ; on peut tout de même lui appliquer la relation de Bernoulli tant que sa vitesse d'écoulement reste petite devant la vitesse du son (v ≪ v<sub>son</sub> ≈ 340 ${MS}).</p>
+      <div class="ph-lien-app"><p>Revoir l'énergie mécanique et sa conservation :</p><a class="btn-small" href="../../energie-travail/modules/module_3b_cours.html" target="_blank" rel="noopener">Énergie et travail ↗</a></div>
+    </div>
+    ${exemple(`<p>Énergie cinétique volumique de l'eau (ρ = 1,00 × 10<sup>3</sup> kg·m<sup>−3</sup>) qui s'écoule à 2,0 ${MS} :</p>
+      ${demo(['½ ρ v² = 0,5 × 1,00 × 10<sup>3</sup> × 2,0²', `= ${c('2,0 × 10<sup>3</sup> J·m<sup>−3</sup>')}`, '> soit 2,0 × 10<sup>3</sup> Pa : une petite valeur devant la pression atmosphérique (10<sup>5</sup> Pa).'])}`)}`);
+  const v = hasard([50, 400]);
+  c_.aToi(carte, [
+    { titre: 'Les termes', parties: [{ type: 'choix', q: 'Dans la relation de Bernoulli, le terme ρ g z représente :', colonne: true, melanger: false,
+      options: [{ id: 'pp', label: 'l\'énergie potentielle de pesanteur volumique' }, { id: 'c', label: 'l\'énergie cinétique volumique' }, { id: 'p', label: 'la pression du fluide' }], bonne: 'pp',
+      indices: { c: 'L\'énergie cinétique fait intervenir la vitesse : ½ ρ v².', p: 'La pression est le terme P ; ρ g z fait intervenir l\'altitude z.' },
+      solution: '<p>ρ g z = m g z / V : énergie potentielle de pesanteur volumique.</p>' }] },
+    { titre: 'Et l\'air ?', enonce: `<p>De l'air s'écoule à ${v} ${MS} (vitesse du son : 340 ${MS}).</p>`, parties: [{ type: 'choix', q: 'Peut-on lui appliquer la relation de Bernoulli ?', melanger: false,
+      options: [{ id: 'o', label: 'Oui' }, { id: 'n', label: 'Non' }], bonne: v < 340 ? 'o' : 'n',
+      indices: { o: `${v} ${MS} n'est pas petit devant 340 ${MS} : l'air ne se comporte plus comme un fluide incompressible.`, n: `${v} ${MS} est petit devant 340 ${MS} : l'air peut être traité comme incompressible.` },
+      solution: `<p>${v < 340 ? `Oui : ${v} ${MS} ≪ 340 ${MS}.` : `Non : ${v} ${MS} est plus grand que la vitesse du son.`}</p>` }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 3. Calculer une pression ---------- */
+function etape3(c_) {
+  const carte = c_.carte('3. Calculer une pression');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p><b>Méthode</b> : choisir deux points A et B d'une même ligne de courant, écrire la relation de Bernoulli entre A et B, simplifier les termes égaux, isoler la grandeur cherchée, puis l'application numérique.</p>
+    </div>
+    ${exemple(`<p>De l'eau circule dans une conduite de section constante qui monte. En A (z<sub>A</sub> = 0), P<sub>A</sub> = 3,0 × 10<sup>5</sup> Pa ; B est 12 m plus haut. Pression en B ?</p>
+      ${demo(['> La section est constante : le débit étant conservé, v<sub>A</sub> = v<sub>B</sub>. D\'après la relation de Bernoulli entre A et B :', B('A', 'B'),
+        '⟺ ρ g z<sub>A</sub> + P<sub>A</sub> = ρ g z<sub>B</sub> + P<sub>B</sub>', '⟺ P<sub>B</sub> = P<sub>A</sub> − ρ g (z<sub>B</sub> − z<sub>A</sub>)', '= 3,0 × 10<sup>5</sup> − 1,00 × 10<sup>3</sup> × 9,81 × 12', `≈ ${c('1,8 × 10<sup>5</sup> Pa')}`])}`)}`);
+  const PA = hasard([2.5, 3.5, 4.0]), h = hasard([8.0, 15, 20]), PB = PA * 1e5 - 1000 * 9.81 * h;
+  c_.aToi(carte, [
+    { titre: 'L\'eau monte au 5e étage', enonce: `<p>L'eau d'un immeuble circule dans un tuyau de section constante. Au rez-de-chaussée, P<sub>A</sub> = ${fmt(PA)} × 10<sup>5</sup> Pa ; le robinet B est ${fmt(h)} m plus haut (ρ<sub>eau</sub> = 1,00 × 10<sup>3</sup> kg·m<sup>−3</sup>, g = 9,81 N·kg<sup>−1</sup>).</p>`,
+      parties: [{ type: 'choix', q: 'Comment se simplifie la relation de Bernoulli entre A et B ?', colonne: true, melanger: false,
+          options: [{ id: 'v', label: 'Les termes ½ ρ v² s\'éliminent (v<sub>A</sub> = v<sub>B</sub>)' }, { id: 'z', label: 'Les termes ρ g z s\'éliminent' }, { id: 'P', label: 'Les pressions s\'éliminent' }], bonne: 'v',
+          indices: { z: 'A et B ne sont pas à la même altitude.', P: 'C\'est justement la pression que l\'on cherche ; elle change avec l\'altitude.' },
+          solution: '<p>Section constante, débit conservé : v<sub>A</sub> = v<sub>B</sub>, les termes ½ ρ v² s\'éliminent.</p>' },
+        { type: 'sci', q: 'Calcule la pression P<sub>B</sub> au robinet.', label: 'P<sub>B</sub> =', valeur: PB, cs: 2, rel: .02, unite: 'Pa' + CALC,
+          diag: x => (proche(x, PA * 1e5 + 1000 * 9.81 * h, .02) ? 'En montant, la pression diminue : P<sub>B</sub> = P<sub>A</sub> − ρ g (z<sub>B</sub> − z<sub>A</sub>).' : 'P<sub>B</sub> = P<sub>A</sub> − ρ g (z<sub>B</sub> − z<sub>A</sub>).'),
+          solution: demo(['P<sub>B</sub> = P<sub>A</sub> − ρ g (z<sub>B</sub> − z<sub>A</sub>)', `= ${fmt(PA)} × 10<sup>5</sup> − 1,00 × 10<sup>3</sup> × 9,81 × ${fmt(h)}`, `≈ ${c(sci(PB, 2) + ' Pa')}`]) }] },
+  ]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Le long d'une ligne de courant, fluide parfait, incompressible, régime permanent :</p><p class="crs-formule">½ ρ v² + ρ g z + P = constante</p></div>
+    <div class="cle"><p>½ ρ v² : énergie cinétique volumique ; ρ g z : énergie potentielle de pesanteur volumique ; P : énergie volumique des forces de pression. C'est une <b>conservation de l'énergie</b>. Air : valable si v ≪ v<sub>son</sub>.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2c_cours.html">Cours suivant : vidange d'un réservoir →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#bernoulli">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+MF.menu('module_2b_cours');
+</script>
+</body>
+</html>

@@ -23,6 +23,11 @@
    TAB.repere, TAB.courbeLog   repère et courbe de la fonction log (SVG)
    TAB.PLAN, TAB.menu(cle), TAB.accueil(zone)   navigation (assets/sommaire.js)
 
+   Ce fichier (avec tab.css et proton.js) est aussi chargé par l'application
+   « Force des acides et des bases » (force-acides-bases/modules/fab.js), qui
+   rappelle ensuite SOM.init avec son propre plan : toute modification doit
+   rester compatible.
+
    Autres fichiers du moteur : proton.js (espèces, manipulation de l'échange
    du proton H⁺, clavier de formules), lewis.js (schémas de Lewis, polarisation).
    Les styles des cartes, boutons et écrans de fin viennent de

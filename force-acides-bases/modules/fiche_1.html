@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : fiche récapitulative — Force des acides et des bases</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../transformations-acide-base/modules/tab.css">
+<link rel="stylesheet" href="fab.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../transformations-acide-base/modules/tab.js"></script>
+<script src="fab.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* ============================================================
+   Fiche récapitulative du module 1 : acides forts, bases fortes,
+   équilibre chimique et taux d'avancement.
+   ============================================================ */
+const M = TAB.MOINS, { H3O } = FAB;
+const H3Op = 'H<sub>3</sub>O<sup>+</sup>', HOm = `HO<sup>${M}</sup>`, xf = 'x<sub>f</sub>', xm = 'x<sub>max</sub>';
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card">
+    <span class="er-badge">MODULE 1 · FICHE RÉCAPITULATIVE</span>
+    <h2 class="er-titre">Acides forts, bases fortes, équilibre chimique</h2>
+  </div>
+
+  <section class="er-card" id="forts">
+    <h3 class="cours-titre">Acides forts et bases fortes</h3>
+    <div class="cle"><p><b class="cle-titre">Acide fort.</b> Réaction <b>totale</b> avec l'eau ; pas de base conjuguée dans l'eau (A<sup>${M}</sup> spectateur).</p>
+      <p class="som-formule">AH + H<sub>2</sub>O → A<sup>${M}</sup> + ${H3Op}</p>
+      <p class="som-formule">acide fort dans l'eau = ${H3Op}</p></div>
+    <div class="cle"><p><b class="cle-titre">Base forte.</b> Réaction <b>totale</b> avec l'eau ; pas d'acide conjugué dans l'eau.</p>
+      <p class="som-formule">B<sup>${M}</sup> + H<sub>2</sub>O → BH + ${HOm}</p>
+      <p class="som-formule">base forte dans l'eau = ${HOm}</p></div>
+    <div class="som-defile"><table class="som-tab">
+      <thead><tr><th>Espèce</th><th>Avant dissolution</th><th>En solution</th></tr></thead>
+      <tbody><tr><td>acide chlorhydrique</td><td>HCl (gaz)</td><td>(${H3Op}, Cl<sup>${M}</sup>)</td></tr>
+        <tr><td>acide nitrique</td><td>HNO<sub>3</sub></td><td>(${H3Op}, NO<sub>3</sub><sup>${M}</sup>)</td></tr>
+        <tr><td>soude (hydroxyde de sodium)</td><td>NaOH (solide blanc)</td><td>(Na<sup>+</sup>, ${HOm})</td></tr></tbody></table></div>
+    <p><b>Équations</b> : on écrit ${H3Op} et ${HOm}, jamais HCl ni NaOH.</p>
+    <p class="ph-calc">${H3Op} + ${HOm} → 2 H<sub>2</sub>O<br>${H3Op} + NH<sub>3</sub> → NH<sub>4</sub><sup>+</sup> + H<sub>2</sub>O<br>CH<sub>3</sub>COOH + ${HOm} → CH<sub>3</sub>COO<sup>${M}</sup> + H<sub>2</sub>O<br>NH<sub>4</sub><sup>+</sup> + ${HOm} → NH<sub>3</sub> + H<sub>2</sub>O</p>
+  </section>
+
+  <section class="er-card" id="equilibre">
+    <h3 class="cours-titre">Équilibre chimique et taux d'avancement</h3>
+    <div class="cle"><p><b class="cle-titre">Réaction non totale.</b> ${xf} < ${xm} : à l'état final, réactifs et produits coexistent, leurs quantités ne varient plus : <b>état d'équilibre</b>, réaction équilibrée, symbole <b>⇄</b>.</p></div>
+    <div class="cle"><p class="som-formule">τ = <span class="som-fr"><span>${xf}</span><span>${xm}</span></span> (sans unité)</p>
+      <p>τ < 1 : réaction équilibrée (⇄) ; τ = 1 : totale ou quasi totale (→) ; τ ≪ 1 : très peu avancée.</p></div>
+    <p><b>Acide + eau</b> : tableau à trois lignes (initial, final (équilibre), final si totale) ; ${xm} = n<sub>0</sub> ; <b>${xf} = ${H3O} × V = 10<sup>${M}pH</sup> × V</b>.</p>
+    ${FAB.tableau({ r: ['CH<sub>3</sub>COOH', 'H<sub>2</sub>O'], p: [`CH<sub>3</sub>COO<sup>${M}</sup>`, H3Op], fleche: '⇄', lignes: [
+      { etat: 'initial', x: '0', cases: ['5,0 × 10<sup>−4</sup>', 'excès', '0', '0'] },
+      { etat: 'final (équilibre)', x: xf, cases: [`5,0 × 10<sup>−4</sup> ${M} ${xf}`, 'excès', xf, xf] },
+      { etat: 'final si totale', x: xm, cases: [`5,0 × 10<sup>−4</sup> ${M} ${xm}`, 'excès', xm, xm] }] })}
+    <p>Exemple (V = 50 mL, pH = 3,4) : ${xf} = 10<sup>${M}3,4</sup> × 0,050 = 2,0 × 10<sup>${M}5</sup> mol ; τ = 2,0 × 10<sup>${M}5</sup> / 5,0 × 10<sup>${M}4</sup> = 0,040 < 1 : CH<sub>3</sub>COOH + H<sub>2</sub>O ⇄ CH<sub>3</sub>COO<sup>${M}</sup> + ${H3Op}.</p>
+  </section>
+
+  <div class="er-actions som-fiche-liens">
+    <a class="btn-secondary" style="text-decoration:none" href="module_1a_cours.html">Revoir le cours</a>
+    <a class="btn-primary" style="text-decoration:none" href="module_1_questions.html">Questions sur le module 1</a>
+  </div>`;
+FAB.menu('fiche_1');
+</script>
+</body>
+</html>

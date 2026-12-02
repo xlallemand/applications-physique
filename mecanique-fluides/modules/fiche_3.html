@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : fiche récapitulative — Mouvements d'un fluide</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="mf.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="../../cinematique/modules/vecteurs.js"></script>
+<script src="mf.js"></script>
+<script src="figures.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 3 : une section par sous-module de cours (ancres du PLAN) */
+const { figVenturi, figPulve, figTrompe, figAile } = MF;
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 3 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Effet Venturi et ses applications</h2></div>
+
+  <section class="er-card" id="venturi">
+    <h3 class="cours-titre">Effet Venturi</h3>
+    <div class="cle"><p>Dans une conduite horizontale, si la section diminue, la vitesse du fluide augmente et sa pression diminue.</p>
+      <p class="mf-chaine-txt">débit constant + section ↘ → <b>v ↗</b> (conservation du débit) → <b>P ↘</b> (relation de Bernoulli)</p></div>
+    <div class="cle"><p>Démonstration : S<sub>A</sub> v<sub>A</sub> = S<sub>B</sub> v<sub>B</sub> avec S<sub>B</sub> < S<sub>A</sub>, donc v<sub>B</sub> > v<sub>A</sub> ; Bernoulli avec z<sub>A</sub> = z<sub>B</sub> :</p>
+      <p class="som-formule">P<sub>A</sub> − P<sub>B</sub> = ½ ρ (v<sub>B</sub>² − v<sub>A</sub>²) > 0</p><p>Tubes verticaux : P<sub>A</sub> − P<sub>B</sub> = ρ g Δh.</p></div>
+    <div class="som-fiche-figs">${figVenturi()}</div>
+  </section>
+
+  <section class="er-card" id="applications">
+    <h3 class="cours-titre">Les applications</h3>
+    <div class="cle"><p><b>Pulvérisateur</b> : l'air passe vite en B, P<sub>B</sub> < P<sub>atm</sub> ; le liquide, poussé par P<sub>atm</sub>, monte et est pulvérisé.</p>
+      <p><b>Trompe à eau</b> : l'eau accélère dans le rétrécissement, sa pression devient plus faible que celle de la fiole : l'air est aspiré.</p>
+      <p><b>Aile d'avion</b> : lignes de courant resserrées au-dessus, v plus grande, P plus faible qu'en dessous : portance vers le haut, F = (P<sub>dessous</sub> − P<sub>dessus</sub>) × S. Elle augmente avec la vitesse et l'incidence. Les particules du dessus arrivent avant celles du dessous au bord de fuite.</p></div>
+    <div class="som-fiche-figs">${figPulve()}${figTrompe()}${figAile()}</div>
+  </section>
+
+  <div class="er-actions som-fiche-liens">
+    <a class="btn-secondary" href="module_3a_cours.html">Revoir les cours</a>
+    <a class="btn-secondary" href="module_3_simulation.html">Simulateur : effet Venturi</a>
+    <a class="btn-primary" href="module_3_questions.html">Questions sur l'effet Venturi →</a>
+  </div>`;
+MF.menu('fiche_3');
+</script>
+</body>
+</html>

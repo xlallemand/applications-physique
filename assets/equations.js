@@ -68,6 +68,14 @@
                                         (combiner des équations : grandeurs permises, forme simplifiée)
           forme: 'v = sqrt([deux q U|m])'  forme finale attendue (ordre des facteurs indifférent) : fin de l'exercice
           reserveSeule, objectif, consigne : réserve réduite aux outils ; textes au-dessus de l'équation
+          definitions: [{ id, par }]    outils « grandeur = fonction » (par : écriture compacte, ex. pH = − log(c)),
+                                        à déposer sur un membre : la fonction (log(c)) y est remplacée par la
+                                        grandeur, avec le signe qu'il faut (log(c) devient − pH) ; les valeurs de
+                                        test (valeurs()) donnent aussi la grandeur (pH = − log c)
+        outils de la réserve propres au logarithme et au développement (dans outils, comme funcTools) :
+          'logprod'    log d'un produit : déposé sur un membre, log(a × b) y devient log a + log b
+                       (le membre entier, ou un terme d'une somme)
+          'developper' développer : déposé sur un membre, k × (a − b) y devient k a − k b
      EQ.partie(exercice, opts) → partie 'perso' du moteur de cours COURS (« À toi ») et des séries
         opts : { q, solution (HTML après la réponse), etapes (correction : étapes de EQ.demo), g }
         réussie quand la grandeur est isolée (api.reussi()), chaque erreur compte (api.compterErreur()).
@@ -541,6 +549,9 @@
     BULLE_BARRE: "Chaque paire barrée a sa couleur : simplifie d'autres paires si tu veux, puis touche « ✓ Vérifier l'étape » pour effacer les termes barrés.",
     MSG_ENTRER: "Seul un facteur qui multiplie la racine (dans le même membre) peut entrer sous la racine ; il y entre au carré.",
     MSG_SUBST: "Dépose cet outil sur la grandeur {g} de l'équation, pour la remplacer.",
+    MSG_LOGPROD: "Cet outil se dépose sur un membre qui contient le log d'un produit : log(a × b) = log a + log b.",
+    MSG_DEVELOPPER: "Cet outil se dépose sur un membre qui est un produit par une somme entre parenthèses : k × (a − b) = k a − k b.",
+    MSG_DEF: "Dépose cet outil sur le membre qui contient {e} : {e} y sera remplacé par {g}.",
     MSG_MOVE: REGLES.MSG_MOVE, MSG_MOVE_FRAC: REGLES.MSG_MOVE_FRAC, MSG_INSERT: REGLES.MSG_INSERT,
     MSG_SUMTERM: REGLES.MSG_SUMTERM, MSG_FRAC: REGLES.MSG_FRAC, MSG_FRACDEN: REGLES.MSG_FRACDEN,
     MSG_FONCTION: EPT.MSG_FONCTION, MSG_PAREN: EPT.MSG_PAREN,
@@ -591,7 +602,7 @@
         if (o.fn === 'pow') return 'x' + (EXP[o.n] || '<sup>' + o.n + '</sup>');
         if (o.fn === 'proot') return 'x<sup>1/' + o.n + '</sup>';
         return { sqrt:'√', sq:'x²', cube:'x³', cbrt:'∛', sin:'sin', asin:'Arcsin', cos:'cos', acos:'Arccos', tan:'tan', atan:'Arctan',
-            log:'log', pow10:'10ˣ', ln:'ln', exp:'eˣ', inv:'1/x' }[o.fn];
+            log:'log', pow10:'10ˣ', ln:'ln', exp:'eˣ', inv:'1/x', logprod:'log(a × b)', developper:'k(a − b)' }[o.fn];
     }
     // dans la réserve, sous l'outil : la fonction qu'il annule (sauf carré et racine carrée, bien connus)
     function noteOutil(t) {
@@ -600,7 +611,8 @@
         if (o.fn === 'proot') return 'réciproque de x' + (EXP[o.n] || '<sup>' + o.n + '</sup>');
         return { cube:'réciproque de ∛', cbrt:'réciproque de x³', sin:'réciproque de Arcsin', asin:'réciproque de sin',
             cos:'réciproque de Arccos', acos:'réciproque de cos', tan:'réciproque de Arctan', atan:'réciproque de tan',
-            log:'réciproque de 10ˣ', pow10:'réciproque de log', ln:'réciproque de eˣ', exp:'réciproque de ln', inv:'inverse les deux membres' }[o.fn] || '';
+            log:'réciproque de 10ˣ', pow10:'réciproque de log', ln:'réciproque de eˣ', exp:'réciproque de ln', inv:'inverse les deux membres',
+            logprod:'= log a + log b', developper:'= k a − k b' }[o.fn] || '';
     }
     // nom écrit devant les parenthèses d'une fonction
     const FUNC_NAME = { log:'log', ln:'ln', sin:'sin', asin:'Arcsin', cos:'cos', acos:'Arccos', tan:'tan', atan:'Arctan' };
@@ -1884,6 +1896,8 @@
         if (side !== 'left' && side !== 'right') return;
         if (barresEnAttente()) { showFeedback(msg('MSG_BARRES'), null); return; }
         if (tool === 'inv') { inverserMembre(side); return; }
+        if (tool === 'logprod') { logProduit(side); return; }
+        if (tool === 'developper') { developper(side); return; }
         const o = outil(tool);
         const s = getNode(side);
         // une grandeur seule (v, v², T⁴) : la puissance change sur la tuile elle-même,
@@ -1927,6 +1941,82 @@
     }
     function processSqrtDrop() {}
 
+    // facteurs d'un produit (log d'un produit, développement) : cases d'un produit, grandeurs d'une zone ;
+    // null si ce n'est pas un produit de plusieurs facteurs
+    function facteursDe(n) {
+        n = flattenSeq(n);
+        const deZone = z => z.items.filter(i => i.id !== 'one').map(i => simple([i]));
+        if (n.kind === 'simple') return n.items.length > 1 && !n.items.some(isOperatorTile) ? deZone(n) : null;
+        if (n.kind !== 'seq' || n.parenthesized) return null;
+        const f = [];
+        n.slots.forEach(sl => { sl = flattenSeq(sl); if (sl.kind === 'simple' && !sl.items.some(isOperatorTile)) f.push(...deZone(sl)); else f.push(sl); });
+        return f.length > 1 ? f : null;
+    }
+    // outil « log d'un produit » : log(a × b) devient log a + log b, dans un membre (le membre entier, ou un terme d'une somme)
+    function logProduit(side) {
+        if (barresEnAttente()) { showFeedback(msg('MSG_BARRES'), null); return; }
+        const s = getNode(side);
+        const logs = f => f.map(x => ({ sign: 1, node: seq([func('log', x)]) }));
+        if (s.slots.length === 1) {
+            const n = flattenSeq(s.slots[0]);
+            if (n.kind === 'func' && n.fn === 'log') {
+                const f = facteursDe(n.inner);
+                if (f) { s.slots = [ sumNode(logs(f)) ]; refreshView(); return; }
+            }
+            if (n.kind === 'sum') {
+                const i = n.terms.findIndex(t => { const x = flattenSeq(t.node); return x.kind === 'func' && x.fn === 'log' && facteursDe(x.inner); });
+                if (i >= 0) {
+                    const t = n.terms[i], f = facteursDe(flattenSeq(t.node).inner);
+                    n.terms.splice(i, 1, ...logs(f).map(x => ({ sign: t.sign, node: x.node })));
+                    s.slots = [n];
+                    refreshView(); return;
+                }
+            }
+        }
+        showFeedback(msg('MSG_LOGPROD'), false);
+    }
+    // outil « développer » : k × (a − b) devient k a − k b (le membre est un produit dont un facteur est une somme)
+    function developper(side) {
+        if (barresEnAttente()) { showFeedback(msg('MSG_BARRES'), null); return; }
+        const s = getNode(side);
+        const cases = s.slots.length === 1 && flattenSeq(s.slots[0]).kind === 'seq' ? flattenSeq(s.slots[0]).slots : s.slots;
+        const k = cases.findIndex(c => { c = flattenSeq(c); return c.kind === 'sum' && c.terms.length > 1; });
+        if (k < 0 || cases.length < 2) { showFeedback(msg('MSG_DEVELOPPER'), false); return; }
+        const somme = flattenSeq(cases[k]), autres = cases.filter((_, i) => i !== k);
+        const termes = somme.terms.map(t => {
+            const x = flattenSeq(t.node);
+            const fs = x.kind === 'seq' ? x.slots : [x];
+            return { sign: t.sign, node: aplatir(seq(JSON.parse(JSON.stringify(autres)).concat(JSON.parse(JSON.stringify(fs))))) };
+        }).map(t => ({ sign: t.sign, node: t.node.kind === 'seq' ? t.node : seq([t.node]) }));
+        s.slots = [ sumNode(termes) ];
+        delete s.parenthesized;
+        refreshView();
+    }
+    // outil « grandeur = fonction » (pH = − log(c)) déposé sur un membre : la fonction y devient la grandeur
+    function processDefinition(def, side) {
+        if (side !== 'left' && side !== 'right') return;
+        if (barresEnAttente()) { showFeedback(msg('MSG_BARRES'), null); return; }
+        // la définition : grandeur = signe × f
+        let D = flattenSeq(def.noeud), signe = 1;
+        if (D.kind === 'sum' && D.terms.length === 1) { signe = D.terms[0].sign; D = flattenSeq(D.terms[0].node); }
+        const cle = forme(D), s = getNode(side);
+        const tuileG = () => seq([simple([tile(def.id, def.label)])]);
+        const meme = n => { n = flattenSeq(n); return n.kind === 'func' && forme(n) === cle; };
+        let fait = false;
+        if (s.slots.length === 1 && meme(s.slots[0])) {
+            s.slots = signe === 1 ? [simple([tile(def.id, def.label)])] : [ sumNode([{ sign: -1, node: tuileG() }]) ];
+            fait = true;
+        } else if (s.slots.length === 1 && flattenSeq(s.slots[0]).kind === 'sum') {
+            const n = flattenSeq(s.slots[0]);
+            n.terms.forEach(t => { if (meme(t.node)) { t.sign *= signe; t.node = tuileG(); fait = true; } });
+            if (fait && n.terms.length === 1 && n.terms[0].sign === 1) s.slots = [simple([tile(def.id, def.label)])];
+            else if (fait) s.slots = [n];
+        }
+        if (!fait) { showFeedback(msg('MSG_DEF').replace(/\{e\}/g, renderStatic(D)).replace('{g}', def.label), false); return; }
+        showFeedback(`${renderStatic(D)} remplacé par ${signe === 1 ? '' : '−'}${def.label}.`, null);
+        refreshView();
+    }
+
     // ═══════════════════════════════════════════════════════════════
     // PALETTE
     // ═══════════════════════════════════════════════════════════════
@@ -1958,6 +2048,24 @@
         el.dataset.id = r.id;
         el.innerHTML = `<span class="eq-tile-static">${r.label}</span><span class="eq-sign">=</span>${renderStatic(r.noeud)}`;
         enableTileDrag(el, { type:'subst', id:r.id, nom:r.label, noeud:r.noeud });
+        pal.appendChild(el);
+    }
+    // outil « grandeur = fonction » (pH = − log(c)) : se dépose sur un membre
+    function addDefPaletteTile(d) {
+        const pal = part('ed-palette');
+        if (!pal) return;
+        const el = document.createElement('div');
+        el.className = 'palette-tile palette-subst palette-def';
+        el.innerHTML = `<span class="eq-tile-static">${d.label}</span><span class="eq-sign">=</span>${renderStatic(d.noeud)}`;
+        DragDrop.enable(el, {
+            racine: part('ed-zone') || racine,
+            zoneSelector: '.eq-side',
+            dragOverClass: 'drag-over',
+            onDrop: (item, zone) => {
+                const side = zone && racine.contains(zone) && zone.closest('.eq-side[data-path="left"], .eq-side[data-path="right"]');
+                if (side) processDefinition(d, side.dataset.path);
+            },
+        });
         pal.appendChild(el);
     }
     function addFracPaletteTile() {
@@ -2020,6 +2128,7 @@
         pal.innerHTML = '';
         // les grandeurs effacées reviennent dans la réserve ; le 1 y est toujours
         (currentExercise.remplacements || []).forEach(addSubstPaletteTile);
+        (currentExercise.definitions || []).forEach(addDefPaletteTile);
         // réserve réduite aux outils de l'exercice (simplification d'une expression)
         if (currentExercise.reserveSeule) { (currentExercise.funcTools || []).forEach(addFuncToolTile); crochets(pal); return; }
         const tuiles = (currentExercise.tiles || []).slice();
@@ -2339,6 +2448,8 @@
         forme,
         // outils « grandeur = expression » de la réserve, changés en cours de route ([{ id, label, noeud }])
         remplacements: liste => { if (!currentExercise) return; currentExercise.remplacements = liste; if (!resolved) buildPalette(); },
+        // outil « grandeur = fonction » k de la réserve déposé sur un membre (tests automatiques)
+        definir: (k, side) => processDefinition(currentExercise.definitions[k], side),
         // remplace l'équation affichée (tests automatiques)
         charger: st => { state = JSON.parse(JSON.stringify(st)); resolved = false; refreshView(); },
         juste: () => equationJuste(state),
@@ -2495,6 +2606,7 @@
       // simplification d'une expression : remplacements { id, par: 'écriture compacte' }, racine ouverte,
       // simplification num/den, forme finale attendue (écriture compacte), objectif et consigne affichés
       remplacements: (o.remplacements || []).map(r => ({ id: r.id, label: o.g[r.id], noeud: membre(r.par, o.g) })),
+      definitions: (o.definitions || []).map(r => ({ id: r.id, label: o.g[r.id], noeud: membre(r.par, o.g) })),
       racineOuverte: !!o.racineOuverte, simplifier: !!o.simplifier, reserveSeule: !!o.reserveSeule,
       simplifierMembres: !!o.simplifierMembres, controle: o.controle,
       forme: o.forme ? lire(o.forme, o.g) : null, objectif: o.objectif, consigne: o.consigne,

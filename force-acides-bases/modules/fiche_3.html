@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : fiche récapitulative — Force des acides et des bases</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../transformations-acide-base/modules/tab.css">
+<link rel="stylesheet" href="fab.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../transformations-acide-base/modules/tab.js"></script>
+<script src="fab.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* ============================================================
+   Fiche récapitulative du module 3 : relation pH / pKa, diagrammes de
+   prédominance et de distribution, indicateurs, tampons, acides α-aminés.
+   ============================================================ */
+const M = TAB.MOINS, { H3O, KA, PKA } = FAB;
+const A = `[A<sup>${M}</sup>]`;
+const CAT = '<sup>+</sup>H<sub>3</sub>N–CHR–COOH', ZW = `<sup>+</sup>H<sub>3</sub>N–CHR–COO<sup>${M}</sup>`, AN = `H<sub>2</sub>N–CHR–COO<sup>${M}</sup>`;
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card">
+    <span class="er-badge">MODULE 3 · FICHE RÉCAPITULATIVE</span>
+    <h2 class="er-titre">Diagrammes de prédominance et de distribution</h2>
+  </div>
+
+  <section class="er-card" id="relation">
+    <h3 class="cours-titre">Relation entre pH et pK<sub>a</sub></h3>
+    ${TAB.demo([`${KA} = ${H3O} × ${A} / [AH]`, `⟺ log ${KA} = log ${H3O} + log(${A} / [AH])`, '> log d\'un produit = somme des log', `⟺ ${M}${PKA} = ${M}pH + log(${A} / [AH])`, `⟺ pH = ${PKA} + log(${A} / [AH])`])}
+    <div class="cle"><p class="som-formule">pH = ${PKA} + log<span class="som-fr"><span>${A}</span><span>[AH]</span></span></p>
+      <p>[AH] > ${A} ⇔ pH < ${PKA} ; [AH] < ${A} ⇔ pH > ${PKA} ; [AH] = ${A} ⇔ pH = ${PKA}.</p></div>
+  </section>
+
+  <section class="er-card" id="predominance">
+    <h3 class="cours-titre">Diagramme de prédominance</h3>
+    ${FAB.predo({ pKa: [4.8], esp: ['AH', `A<sup>${M}</sup>`], noms: [PKA] })}
+    <p>Rédaction : placer le pH sur le diagramme, ou comparer pH et ${PKA} ; « A<sup>${M}</sup> prédomine » ou « l'acide est sous sa forme basique ».</p>
+    <p><b>Diacide</b> (CO<sub>2</sub>, H<sub>2</sub>O) :</p>
+    ${FAB.predo({ pKa: [6.4, 10.3], esp: ['H<sub>2</sub>CO<sub>3</sub>', `HCO<sub>3</sub><sup>${M}</sup>`, `CO<sub>3</sub><sup>2${M}</sup>`], plusH: true })}
+  </section>
+
+  <section class="er-card" id="distribution">
+    <h3 class="cours-titre">Diagramme de distribution</h3>
+    ${FAB.distrib({ pKa: [4.8], noms: ['AH', `A<sup>${M}</sup>`], xmax: 10, lectures: [{ x: 4.8, y: 50 }] })}
+    <div class="cle"><p>Intersection des courbes (50 %) : <b>pH = ${PKA}</b>. %AH + %A<sup>${M}</sup> = 100 % ; avec c la concentration apportée : <b>[AH] + ${A} = c</b> (toutes les formes, pour un polyacide).</p></div>
+  </section>
+
+  <section class="er-card" id="particuliers">
+    <h3 class="cours-titre">Couples particuliers</h3>
+    <div class="cle"><p><b class="cle-titre">Indicateur coloré.</b> IndH / Ind<sup>${M}</sup> de couleurs différentes ; couleur de IndH si [IndH] > 10 [Ind<sup>${M}</sup>] ; zone de virage ≈ ${PKA} ${M} 1 à ${PKA} + 1.</p>
+      <p>BBT : ${PKA} = 7,1, 6,0 – 7,6, jaune / bleu ; hélianthine : ${PKA} = 3,4, 3,0 – 4,0, rouge / jaune.</p></div>
+    <div class="cle"><p><b class="cle-titre">Solution tampon.</b> pH qui varie peu par ajout modéré d'acide, de base ou par dilution ; acide faible + base conjuguée à des concentrations voisines ; pH ≈ ${PKA}.</p></div>
+    <div class="cle"><p><b class="cle-titre">Acide α-aminé.</b> COOH / COO<sup>${M}</sup> : ${PKA}<sub>1</sub> ≈ 2 à 5 ; NH<sub>3</sub><sup>+</sup> / NH<sub>2</sub> : ${PKA}<sub>2</sub> ≈ 9 à 10. H<sub>2</sub>N–CHR–COOH n'existe pas (abus d'écriture).</p></div>
+    ${FAB.predo({ pKa: [2.3, 9.7], esp: [CAT, ZW, AN], noms: [`${PKA}<sub>1</sub>`, `${PKA}<sub>2</sub>`] })}
+    <div class="fab-figs"><figure>${FAB.alanine(2)}<figcaption>cation</figcaption></figure><figure>${FAB.alanine(1)}<figcaption>zwitterion (alanine)</figcaption></figure><figure>${FAB.alanine(0)}<figcaption>anion</figcaption></figure></div>
+  </section>
+
+  <div class="er-actions som-fiche-liens">
+    <a class="btn-secondary" style="text-decoration:none" href="module_3a_cours.html">Revoir le cours</a>
+    <a class="btn-primary" style="text-decoration:none" href="module_3_questions.html">Questions sur le module 3</a>
+  </div>`;
+FAB.menu('fiche_3');
+</script>
+</body>
+</html>

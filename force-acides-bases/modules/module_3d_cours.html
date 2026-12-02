@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : indicateurs colorés, tampons, acides α-aminés — Force des acides et des bases</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../transformations-acide-base/modules/tab.css">
+<link rel="stylesheet" href="fab.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../transformations-acide-base/modules/tab.js"></script>
+<script src="fab.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 3 · COURS 4 / 4</span>
+    <h2 class="er-titre">Indicateurs colorés, tampons, acides α-aminés</h2>
+    <p class="er-contexte">Trois couples particuliers, qui s'étudient avec le <b>diagramme de prédominance</b> : les <b>indicateurs colorés</b>, les <b>solutions tampons</b> et les <b>acides α-aminés</b>.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours par étapes (assets/cours.js) : notion → exemple → « À toi ».
+   1. Indicateurs colorés (zone de virage, tubes FAB.tube)
+   2. Solutions tampons
+   3. Acides α-aminés, zwitterion (FAB.alanine, FAB.partiePredo) · À retenir
+   ============================================================ */
+const { fmt, demo } = TAB;
+const { PKA } = FAB;
+const M = TAB.MOINS;
+const o = (id, label) => ({ id, label });
+const choix = (q, options, bonne, opts) => ({ parties: [Object.assign({ type: 'choix', q, options, bonne, colonne: true }, opts)] });
+const I = FAB.INDICATEURS;
+// une rangée de tubes de BBT (ou d'un autre indicateur) à différents pH
+const tubes = (id, pHs) => `<div class="fab-figs">${pHs.map(p => `<figure>${FAB.tube(FAB.couleurInd(id, p), { aria: `pH ${fmt(p)} : ${FAB.teinte(id, p)}` })}<figcaption>pH ${fmt(p)}<br>${FAB.teinte(id, p)}</figcaption></figure>`).join('')}</div>`;
+// formes d'un acide α-aminé (texte)
+const CAT = '<sup>+</sup>H<sub>3</sub>N–CHR–COOH', ZW = `<sup>+</sup>H<sub>3</sub>N–CHR–COO<sup>${M}</sup>`, AN = `H<sub>2</sub>N–CHR–COO<sup>${M}</sup>`;
+
+new COURS.Cours(document.getElementById('etapes'), [
+
+  // ---------- 1. Indicateurs colorés ----------
+  (cours) => {
+    const c = cours.carte('1. Les indicateurs colorés');
+    cours.ajouter(c, `<div class="cours-bloc">
+        <p>Un indicateur coloré est un couple IndH / Ind<sup>${M}</sup> dont les deux formes n'ont <b>pas la même couleur</b>.</p>
+        <div class="cle"><p>La solution prend la couleur de IndH si [IndH] > 10 [Ind<sup>${M}</sup>], celle de Ind<sup>${M}</sup> si [Ind<sup>${M}</sup>] > 10 [IndH]. Entre les deux, la <b>zone de virage</b> (teinte sensible, mélange des deux couleurs) s'étend <b>environ de ${PKA} ${M} 1 à ${PKA} + 1</b>.</p></div>
+        <div class="crs-defile"><table class="fab-echelle"><thead><tr><th>Indicateur</th><th>${PKA}</th><th>Zone de virage</th><th>Forme acide</th><th>Forme basique</th></tr></thead>
+          <tbody><tr><td>bleu de bromothymol (BBT)</td><td>7,1</td><td>6,0 – 7,6</td><td>jaune</td><td>bleu</td></tr>
+            <tr><td>hélianthine</td><td>3,4</td><td>3,0 – 4,0</td><td>rouge</td><td>jaune</td></tr></tbody></table></div>
+      </div>
+      ${COURS.exemple(`<p>Quelques gouttes de BBT dans des solutions de pH différents :</p>${tubes('bbt', [4, 6, 6.8, 7.6, 9])}
+        <p>pH = 4 < 6,0 : jaune (forme acide) ; pH = 9 > 7,6 : bleu (forme basique) ; entre les deux : vert, teinte sensible.</p>`)}`);
+    cours.aToi(c, [
+      choix('Quelle est la couleur d\'une solution de pH = 9,5 contenant du BBT ?', [o('b', 'bleu'), o('j', 'jaune'), o('v', 'vert')], 'b',
+        { melanger: false, indices: { j: '9,5 > 7,6 : c\'est la forme basique Ind<sup>−</sup> qui l\'emporte.', v: '9,5 est en dehors de la zone de virage 6,0 – 7,6.' }, solution: '9,5 > 7,6 : forme basique, bleu.' }),
+      choix('Quelle est la couleur d\'une solution de pH = 2,0 contenant de l\'hélianthine ?', [o('r', 'rouge'), o('j', 'jaune'), o('o', 'orange')], 'r',
+        { melanger: false, indices: { j: '2,0 < 3,0 : c\'est la forme acide.', o: '2,0 est en dehors de la zone de virage 3,0 – 4,0.' }, solution: '2,0 < 3,0 : forme acide, rouge.' }),
+      choix('On veut repérer le passage d\'une solution de pH 5 à pH 9. Quel indicateur choisir ?', [o('bbt', 'le BBT'), o('hel', 'l\'hélianthine')], 'bbt',
+        { melanger: false, indices: { hel: 'L\'hélianthine est déjà jaune à pH 5 et le reste à pH 9 : on ne verrait rien.' }, solution: 'La zone de virage du BBT (6,0 – 7,6) est comprise entre 5 et 9 : il passe du jaune au bleu.' }),
+    ]);
+    return c;
+  },
+
+  // ---------- 2. Solutions tampons ----------
+  (cours) => {
+    const c = cours.carte('2. Les solutions tampons');
+    cours.ajouter(c, `<div class="cours-bloc">
+        <div class="cle"><p><b class="cle-titre">Définition.</b> Une <b>solution tampon</b> a un pH qui varie <b>peu</b> par ajout modéré d'acide, de base, ou par dilution modérée.</p>
+          <p><b class="cle-titre">Composition.</b> Mélange d'un acide faible et de sa base conjuguée à des <b>concentrations voisines</b> : son pH est <b>proche du ${PKA}</b> du couple.</p></div>
+        <p>Le sang est une solution tampon (pH = 7,4), grâce au couple (CO<sub>2</sub>, H<sub>2</sub>O) / HCO<sub>3</sub><sup>${M}</sup>.</p>
+      </div>
+      ${COURS.exemple(`<p>Mélange de 0,010 mol de NH<sub>4</sub><sup>+</sup> et 0,010 mol de NH<sub>3</sub> (${PKA} = 9,2) :</p>
+        ${demo(['pH = pK<sub>a</sub> + log([NH<sub>3</sub>] / [NH<sub>4</sub><sup>+</sup>])', '= 9,2 + log 1', '= <span class="c">9,2</span>'])}
+        <p>On ajoute 1,0 × 10<sup>${M}4</sup> mol d'ions H<sub>3</sub>O<sup>+</sup> : ils transforment autant de NH<sub>3</sub> en NH<sub>4</sub><sup>+</sup>.</p>
+        ${demo(['pH = 9,2 + log(0,0099 / 0,0101)', '≈ <span class="c">9,2</span>', '> le pH n\'a presque pas changé ; dans 200 mL d\'eau pure, le même ajout ferait passer le pH de 7 à 3,3.'])}`)}`);
+    cours.aToi(c, [
+      choix('Lequel de ces mélanges est une solution tampon ?', [
+        o('ok', `CH<sub>3</sub>COOH et CH<sub>3</sub>COO<sup>${M}</sup> à la même concentration`), o('fort', 'acide chlorhydrique et chlorure de sodium'), o('seul', 'acide éthanoïque seul')], 'ok',
+        { indices: { fort: 'Il faut un acide faible et sa base conjuguée.', seul: 'Il faut aussi la base conjuguée, à une concentration voisine.' }, solution: 'Un acide faible et sa base conjuguée, à des concentrations voisines.' }),
+      { parties: [{ type: 'nombre', q: `Quel est le pH d'un mélange équimolaire d'acide éthanoïque et d'ion éthanoate (${PKA} = 4,8) ?`, label: 'pH =', valeur: 4.8, tol: .051,
+        diag: v => (Math.abs(v - 7) < .06 ? 'Une solution tampon n\'est pas forcément neutre : son pH est proche du pK<sub>a</sub>.' : null), solution: 'Concentrations égales : pH = pK<sub>a</sub> + log 1 = 4,8.' }] },
+      choix('On dilue une solution tampon 10 fois. Son pH :', [o('ok', 'ne change pratiquement pas'), o('1', 'augmente de 1'), o('7', 'devient 7')], 'ok',
+        { melanger: false, indices: { 1: 'C\'est le cas d\'un acide fort. Ici, [A<sup>−</sup>] et [AH] sont divisés tous les deux par 10 : leur rapport ne change pas.', 7: 'Le rapport [A<sup>−</sup>] / [AH] ne change pas par dilution.' },
+          solution: 'Le rapport [A<sup>−</sup>] / [AH] ne change pas : le pH = pK<sub>a</sub> + log([A<sup>−</sup>] / [AH]) ne change pas.' }),
+    ]);
+    return c;
+  },
+
+  // ---------- 3. Acides α-aminés ----------
+  (cours) => {
+    const c = cours.carte('3. Les acides α-aminés');
+    cours.ajouter(c, `<div class="cours-bloc">
+        <p>Un acide α-aminé s'écrit H<sub>2</sub>N–CHR–COOH : un groupe amine et un groupe carboxyle sur le même carbone, le <b>carbone α</b>. Ils forment les peptides et les protéines.</p>
+        <p>Il possède deux couples : COOH / COO<sup>${M}</sup> (${PKA}<sub>1</sub> ≈ 2 à 5) et NH<sub>3</sub><sup>+</sup> / NH<sub>2</sub> (${PKA}<sub>2</sub> ≈ 9 à 10).</p>
+        <div class="cle"><p>Diagramme à trois domaines : <b>cation</b>, <b>zwitterion</b> (ion portant une charge + et une charge −, globalement neutre), <b>anion</b>.</p>
+          ${FAB.predo({ pKa: [2.3, 9.7], esp: [CAT, ZW, AN], noms: [`${PKA}<sub>1</sub>`, `${PKA}<sub>2</sub>`] })}
+          <p>La forme H<sub>2</sub>N–CHR–COOH n'existe donc pas : c'est un abus d'écriture.</p></div>
+      </div>
+      ${COURS.exemple(`<p>L'alanine (R = CH<sub>3</sub>), ${PKA}<sub>1</sub> = 2,3 et ${PKA}<sub>2</sub> = 9,7 :</p>
+        <div class="fab-figs"><figure>${FAB.alanine(2)}<figcaption>cation, pH < 2,3</figcaption></figure><figure>${FAB.alanine(1)}<figcaption>zwitterion, 2,3 < pH < 9,7</figcaption></figure><figure>${FAB.alanine(0)}<figcaption>anion, pH > 9,7</figcaption></figure></div>
+        <p>À pH = 7 (2,3 < 7 < 9,7), l'alanine est sous forme de zwitterion. Le zwitterion est <b>amphotère</b> : acide du couple NH<sub>3</sub><sup>+</sup> / NH<sub>2</sub>, base du couple COOH / COO<sup>${M}</sup>.</p>`)}`);
+    cours.aToi(c, [
+      { parties: [FAB.partiePredo({ pKa: [2.2, 9.1], esp: [CAT, ZW, AN], q: `Complète le diagramme de prédominance de la valine (${PKA}<sub>1</sub> = 2,2 ; ${PKA}<sub>2</sub> = 9,1).`,
+        solution: 'Cation pour pH < 2,2 ; zwitterion entre 2,2 et 9,1 ; anion pour pH > 9,1.' })] },
+      choix('Pourquoi attribue-t-on le plus petit pK<sub>a</sub> au couple R–COOH / R–COO<sup>−</sup> ?', [
+        o('ok', 'les acides carboxyliques sont des acides plus forts que les ions ammonium R–NH<sub>3</sub><sup>+</sup> : le plus fort a le plus petit pK<sub>a</sub>'),
+        o('inv', 'les acides carboxyliques sont des acides plus faibles que les ions ammonium')], 'ok',
+        { indices: { inv: 'C\'est l\'inverse : R–COOH est l\'acide le plus fort.' }, solution: 'L\'acide le plus fort a le plus petit pK<sub>a</sub> : pK<sub>a</sub>(R–COOH) = 2,3, pK<sub>a</sub>(R–NH<sub>3</sub><sup>+</sup>) = 9,7 pour l\'alanine.' }),
+      choix('Sous quelle forme se trouve l\'alanine dans une solution de pH = 11 ?', [o('a', 'anion'), o('z', 'zwitterion'), o('c', 'cation')], 'a',
+        { melanger: false, indices: { z: '11 > 9,7 : on a dépassé la deuxième frontière.', c: 'Le cation prédomine aux pH inférieurs à 2,3.' }, solution: `11 > 9,7 : l'anion ${AN} prédomine.` }),
+    ]);
+    return c;
+  },
+
+  // ---------- À retenir ----------
+  (cours) => {
+    const c = cours.carte('À retenir');
+    cours.ajouter(c, `<div class="cle"><p><b class="cle-titre">Indicateur coloré.</b> Couple IndH / Ind<sup>${M}</sup> de couleurs différentes ; zone de virage ≈ ${PKA} ${M} 1 à ${PKA} + 1 (BBT : 6,0 – 7,6, jaune / bleu ; hélianthine : 3,0 – 4,0, rouge / jaune).</p></div>
+      <div class="cle"><p><b class="cle-titre">Solution tampon.</b> pH qui varie peu par ajout modéré d'acide, de base ou par dilution ; acide faible + base conjuguée à des concentrations voisines ; pH ≈ ${PKA}.</p></div>
+      <div class="cle"><p><b class="cle-titre">Acide α-aminé.</b> ${PKA}<sub>1</sub> (COOH / COO<sup>${M}</sup>) ≈ 2 à 5 ; ${PKA}<sub>2</sub> (NH<sub>3</sub><sup>+</sup> / NH<sub>2</sub>) ≈ 9 à 10 ; cation | zwitterion ${ZW} | anion.</p></div>
+      <div class="er-actions">
+        <a class="btn-primary" style="text-decoration:none" href="module_3_simulation.html">Simulateur : prédominance et distribution →</a>
+        <a class="btn-secondary" style="text-decoration:none" href="module_3_questions.html">Questions du module 3</a>
+        <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#particuliers">Fiche récapitulative</a>
+      </div>`);
+    return c;
+  },
+]);
+
+FAB.menu('module_3d_cours');
+</script>
+</body>
+</html>

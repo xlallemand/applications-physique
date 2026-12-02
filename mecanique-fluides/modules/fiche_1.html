@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : fiche récapitulative — Mouvements d'un fluide</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="mf.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="../../cinematique/modules/vecteurs.js"></script>
+<script src="mf.js"></script>
+<script src="figures.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 1 : une section par sous-module de cours (ancres du PLAN) */
+const { V, fr, figForce, figBecher } = MF;
+const PI = V('π'), G = V('g');
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 1 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Pression et poussée d'Archimède</h2></div>
+
+  <section class="er-card" id="force-pressante">
+    <h3 class="cours-titre">Force pressante</h3>
+    <div class="cle"><p class="som-formule">F = P × S</p><p>F en N ; P en Pa ; S en m² (1 cm² = 10<sup>−4</sup> m²). P<sub>atm</sub> ≈ 1,0 × 10<sup>5</sup> Pa = 1 bar.</p>
+      <p>La force pressante est perpendiculaire à la surface, dirigée du fluide vers la surface.</p></div>
+    <div class="som-fiche-figs">${figForce()}</div>
+  </section>
+
+  <section class="er-card" id="archimede">
+    <h3 class="cours-titre">Poussée d'Archimède</h3>
+    <div class="cle"><p><b>Origine</b> : la pression augmente avec la profondeur ; la résultante des forces de pression sur un corps immergé est vers le haut. Elle compense le poids du fluide qui occuperait la place du corps.</p></div>
+    <div class="cle"><p>La poussée d'Archimède est l'opposé du poids du fluide déplacé :</p><p class="som-formule">${PI} = −ρ<sub>fluide</sub> × V<sub>immergé</sub> × ${G}</p>
+      <p>Verticale, vers le haut, π = ρ<sub>fluide</sub> V<sub>immergé</sub> g ; ρ en kg·m<sup>−3</sup>, V en m<sup>3</sup> (1 L = 10<sup>−3</sup> m<sup>3</sup>, 1 cm<sup>3</sup> = 10<sup>−6</sup> m<sup>3</sup>), g en N·kg<sup>−1</sup>.</p></div>
+    <div class="som-fiche-figs">${figBecher({ pi: true })}</div>
+  </section>
+
+  <section class="er-card" id="flotter">
+    <h3 class="cours-titre">Flotter ou couler</h3>
+    <div class="cle"><p>Corps totalement immergé : π > P (ρ<sub>corps</sub> < ρ<sub>fluide</sub>) : il remonte ; π < P : il coule.</p>
+      <p>Corps qui flotte, à l'équilibre : π = P, d'où</p><p class="som-formule">V<sub>immergé</sub> = ${fr('ρ<sub>corps</sub> × V', 'ρ<sub>fluide</sub>')}</p></div>
+    <div class="som-defile"><table class="som-tab"><thead><tr><th>Exemple : cylindre de peuplier dans l'eau de mer</th><th>Valeur</th></tr></thead>
+      <tbody><tr><td>π (totalement immergé)</td><td>3,14 × 10<sup>3</sup> N</td></tr><tr><td>P</td><td>1,20 × 10<sup>3</sup> N : il remonte et flotte</td></tr><tr><td>V<sub>immergé</sub> à l'équilibre</td><td>0,119 m<sup>3</sup></td></tr></tbody></table></div>
+    <div class="som-fiche-figs">${figBecher({ objet: 'cylindre', immerge: .6, pi: true, P: true, pres: false, aria: 'Cylindre qui flotte : la poussée d\'Archimède compense le poids' })}</div>
+  </section>
+
+  <div class="er-actions som-fiche-liens">
+    <a class="btn-secondary" href="module_1a_cours.html">Revoir les cours</a>
+    <a class="btn-primary" href="module_1_questions.html">Questions sur la pression et la poussée →</a>
+  </div>`;
+MF.menu('fiche_1');
+</script>
+</body>
+</html>

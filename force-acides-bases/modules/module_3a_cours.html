@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : relation entre pH et pKa — Force des acides et des bases</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../transformations-acide-base/modules/tab.css">
+<link rel="stylesheet" href="fab.css">
+<link rel="stylesheet" href="../../assets/equations.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="../../transformations-acide-base/modules/tab.js"></script>
+<script src="fab.js"></script>
+<script src="../../assets/equations.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 3 · COURS 1 / 4</span>
+    <h2 class="er-titre">Relation entre pH et pK<sub>a</sub></h2>
+    <p class="er-contexte">Première étape à <b>maîtriser parfaitement</b> : à partir de l'expression de K<sub>a</sub>, exprimer le pH en fonction du pK<sub>a</sub>. La relation <b>pH = pK<sub>a</sub> + log([A<sup>−</sup>]/[AH])</b> dit ensuite quelle forme du couple l'emporte.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours par étapes (assets/cours.js) : notion → exemple → « À toi ».
+   1. Démonstration de pH = pKa + log([A−]/[AH]) dans l'éditeur commun EQ
+      (log aux deux membres, log d'un produit, définitions de pH et pKa,
+      ×(−1)) ; « À toi » : l'élève refait la démonstration
+   2. Les trois cas (signe de log x) · À retenir
+   ============================================================ */
+const { fmt, demo } = TAB;
+const { H3O, KA, PKA, CALC, G } = FAB;
+const M = TAB.MOINS;
+const o = (id, label) => ({ id, label });
+const choix = (q, options, bonne, opts) => ({ parties: [Object.assign({ type: 'choix', q, options, bonne, colonne: true }, opts)] });
+const A = `[A<sup>${M}</sup>]`, AH = '[AH]';
+const rapport = `log<span class="som-fr"><span>${A}</span><span>${AH}</span></span>`;
+// valeurs de test : pH et pKa cohérents avec [H3O+] et Ka
+const valeurs = () => { const h = Math.pow(10, -1 - 12 * Math.random()), b = Math.random() + .02, a = Math.random() + .02, Ka = h * b / a; return { h, b, a, Ka, pH: -Math.log10(h), pKa: -Math.log10(Ka) }; };
+
+const DEMO = [
+  { eq: 'Ka = h [b|a]' },
+  { op: 'log', eq: 'log(Ka) = log(h [b|a])', texte: 'On applique log aux deux membres.' },
+  { centre: 'log(a × b) = log a + log b', eq: 'log(Ka) = log(h) + log([b|a])', texte: 'Le log d\'un produit est la somme des log.' },
+  { centre: `log ${KA} = ${M}${PKA} ; log ${H3O} = ${M}pH`, eq: '- pKa = - pH + log([b|a])', texte: `Par définition, ${PKA} = ${M}log ${KA} et pH = ${M}log ${H3O}.` },
+  { op: '×(−1)', eq: 'pKa = pH - log([b|a])', texte: 'On multiplie les deux membres par (−1).' },
+  { centre: 'on isole pH', eq: 'pH = pKa + log([b|a])', texte: `${M}log(…) passe de l'autre côté du signe = et change de signe ; on inverse le sens de l'égalité.`, final: true },
+];
+
+new COURS.Cours(document.getElementById('etapes'), [
+
+  // ---------- 1. Démonstration ----------
+  (cours) => {
+    const c = cours.carte('1. Exprimer le pH en fonction du pK<sub>a</sub>');
+    cours.ajouter(c, `<div class="cours-bloc">
+        <p>On part de l'expression de ${KA}, écrite avec le produit de ${H3O} par le rapport ${A} / ${AH} :</p>
+        <p class="ph-formule">${KA} = ${H3O} × <span class="som-fr"><span>${A}</span><span>${AH}</span></span></p>
+        <p>Outils utilisés : log appliqué aux deux membres, <b>log d'un produit</b> (log(a × b) = log a + log b), les définitions <b>pH = ${M}log ${H3O}</b> et <b>${PKA} = ${M}log ${KA}</b>, la multiplication par (${M}1).</p>
+      </div>
+      ${COURS.exemple('<p>La démonstration, étape par étape :</p>')}`);
+    EQ.demo(cours.ajouter(c, ''), {
+      etapes: DEMO, g: G,
+      onFini: () => {
+        cours.ajouter(c, `<div class="cle"><p class="ph-formule">pH = ${PKA} + ${rapport}</p></div>`);
+        cours.aToi(c, [
+          { titre: 'Refais la démonstration', enonce: `<p class="er-consigne">Pars de ${KA} = ${H3O} × ${A} / ${AH} et arrive à pH = ${PKA} + log(${A} / ${AH}).</p>
+              <p class="er-petit">Dans la réserve : « log(a × b) » se dépose sur un membre qui contient le log d'un produit ; « pH = ${M}log ${H3O} » et « ${PKA} = ${M}log ${KA} » se déposent sur le membre où se trouve ${M}log ${H3O} ou log ${KA}.</p>`,
+            parties: [EQ.partie(EQ.exercice({ eq: 'Ka = h [b|a]', g: G, cible: 'pH', valeurs, outils: ['log', 'logprod'],
+              definitions: [{ id: 'pH', par: '- log(h)' }, { id: 'pKa', par: '- log(Ka)' }],
+              forme: 'pH = pKa + log([b|a])', objectif: 'À obtenir : <b>pH = pK<sub>a</sub> + log([A<sup>−</sup>] / [AH])</b>',
+              aides: [
+                'Applique log aux deux membres : glisse l\'outil log sur le membre de gauche, puis sur celui de droite, et vérifie l\'étape.',
+                'Le membre de droite est le log d\'un produit : dépose l\'outil « log(a × b) » dessus.',
+                `Remplace log ${KA} et log ${H3O} : dépose « ${PKA} = ${M}log ${KA} » sur le membre de gauche et « pH = ${M}log ${H3O} » sur celui de droite.`,
+                'Multiplie les deux membres par (−1) avec l\'outil ×(−1).',
+                'Fais passer le terme −log(…) de l\'autre côté du signe =, puis inverse le sens de l\'équation avec ⇄.',
+                'Inverse le sens de l\'équation avec ⇄ pour avoir pH à gauche.',
+              ] }), { solution: `<p>pH = ${PKA} + log(${A} / ${AH})</p>`, etapes: DEMO, g: G })] },
+        ]);
+      },
+    });
+    return c;
+  },
+
+  // ---------- 2. Les trois cas ----------
+  (cours) => {
+    const c = cours.carte('2. Quelle forme l\'emporte ? Les trois cas');
+    const lg = TAB.courbeLog({ xmax: 3.2, ymin: -1.2, ymax: .7, w: 420, h: 220, reperes: false });
+    cours.ajouter(c, `<div class="cours-bloc">
+        <p>Le signe de log x : <b>log x < 0 si x < 1</b>, <b>log 1 = 0</b>, <b>log x > 0 si x > 1</b>.</p>
+        <div style="max-width:420px;margin:6px auto">${lg.svg}</div>
+        <div class="cle"><ul class="er-liste">
+          <li>Si ${AH} > ${A} : ${A} / ${AH} < 1, donc ${rapport} < 0, donc <b>pH < ${PKA}</b>.</li>
+          <li>Si ${AH} < ${A} : ${A} / ${AH} > 1, donc ${rapport} > 0, donc <b>pH > ${PKA}</b>.</li>
+          <li>Si ${AH} = ${A} : pH = ${PKA} + log 1 = ${PKA} + 0, donc <b>pH = ${PKA}</b>.</li></ul></div>
+      </div>
+      ${COURS.exemple(`<p>Couple CH<sub>3</sub>COOH / CH<sub>3</sub>COO<sup>${M}</sup>, ${PKA} = 4,8. Une solution contient dix fois plus d'ions éthanoate que d'acide éthanoïque :</p>
+        ${demo([`pH = ${PKA} + log([CH<sub>3</sub>COO<sup>${M}</sup>] / [CH<sub>3</sub>COOH])`, '= 4,8 + log 10', '= 4,8 + 1', '= <span class="c">5,8</span>', '> pH > pK<sub>a</sub> : la base CH<sub>3</sub>COO<sup>−</sup> est la plus abondante.'])}`)}`);
+    cours.aToi(c, [
+      choix(`Dans une solution, ${AH} = 5 × ${A}. Que peut-on dire du pH ?`, [o('inf', `pH < ${PKA}`), o('eg', `pH = ${PKA}`), o('sup', `pH > ${PKA}`)], 'inf',
+        { melanger: false, indices: { sup: `${A} / ${AH} = 1/5 < 1 : son log est négatif.`, eg: `pH = ${PKA} seulement si ${AH} = ${A}.` }, solution: `${A} / ${AH} = 0,2 < 1, log 0,2 < 0 : pH < ${PKA}.` }),
+      choix(`Le pH d'une solution est égal au ${PKA} du couple AH / A<sup>${M}</sup>. Alors :`, [o('eg', `${AH} = ${A}`), o('ah', `${AH} > ${A}`), o('a', `${AH} < ${A}`)], 'eg',
+        { melanger: false, indices: { ah: 'log(…) = 0 : le rapport vaut 1.', a: 'log(…) = 0 : le rapport vaut 1.' }, solution: `pH = ${PKA} : log(${A} / ${AH}) = 0, donc ${A} = ${AH}.` }),
+      { parties: [{ type: 'nombre', q: `Couple NH<sub>4</sub><sup>+</sup> / NH<sub>3</sub> (${PKA} = 9,2) : [NH<sub>3</sub>] / [NH<sub>4</sub><sup>+</sup>] = 0,10. Calcule le pH.`, label: 'pH =', valeur: 8.2, tol: .051, unite: CALC,
+        diag: v => (Math.abs(v - 10.2) < .06 ? 'log 0,10 = −1 : le pH est plus petit que le pK<sub>a</sub>.' : Math.abs(v - 9.1) < .06 ? 'Calcule log(0,10), pas 0,10.' : null),
+        solution: demo(['pH = 9,2 + log 0,10', '= 9,2 − 1', '= 8,2']) }] },
+    ]);
+    return c;
+  },
+
+  // ---------- À retenir ----------
+  (cours) => {
+    const c = cours.carte('À retenir');
+    cours.ajouter(c, `<div class="cle"><p><b class="cle-titre">Relation.</b></p>
+        ${demo([`${KA} = ${H3O} × ${A} / ${AH}`, `⟺ log ${KA} = log ${H3O} + log(${A} / ${AH})`, `⟺ ${M}${PKA} = ${M}pH + log(${A} / ${AH})`, `⟺ pH = ${PKA} + log(${A} / ${AH})`])}
+        <p class="ph-formule">pH = ${PKA} + ${rapport}</p></div>
+      <div class="cle"><p><b class="cle-titre">Trois cas.</b> ${AH} > ${A} ⇔ pH < ${PKA} ; ${AH} < ${A} ⇔ pH > ${PKA} ; ${AH} = ${A} ⇔ pH = ${PKA}.</p></div>
+      <div class="er-actions">
+        <a class="btn-primary" style="text-decoration:none" href="module_3b_cours.html">Cours : diagramme de prédominance →</a>
+        <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#relation">Fiche récapitulative</a>
+      </div>`);
+    return c;
+  },
+]);
+
+FAB.menu('module_3a_cours');
+</script>
+</body>
+</html>

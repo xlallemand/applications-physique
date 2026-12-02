@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : produit ionique de l'eau Ke — Force des acides et des bases</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../transformations-acide-base/modules/tab.css">
+<link rel="stylesheet" href="fab.css">
+<link rel="stylesheet" href="../../assets/equations.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="../../transformations-acide-base/modules/tab.js"></script>
+<script src="fab.js"></script>
+<script src="../../assets/equations.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · COURS 2 / 2</span>
+    <h2 class="er-titre">Produit ionique de l'eau K<sub>e</sub></h2>
+    <p class="er-contexte">Dans toute solution aqueuse, les ions H<sub>3</sub>O<sup>+</sup> et HO<sup>−</sup> coexistent : leurs concentrations sont liées par le <b>produit ionique de l'eau K<sub>e</sub></b>. Connaissant [H<sub>3</sub>O<sup>+</sup>], [HO<sup>−</sup>] ou le pH, on calcule les deux autres.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours par étapes (assets/cours.js) : notion → exemple → « À toi ».
+   1. Autoprotolyse de l'eau, Ke ; [HO−] = Ke / [H3O+] avec l'éditeur EQ
+   2. Calculer [HO−], [H3O+] ou le pH (exemples du cours) · À retenir
+   ============================================================ */
+const { fmt, sci, demo, diagPH, diagC } = TAB;
+const { H3O, HO, KE, UNITE, CALC, G } = FAB;
+const M = TAB.MOINS;
+const o = (id, label) => ({ id, label });
+const H3Op = 'H<sub>3</sub>O<sup>+</sup>', HOm = `HO<sup>${M}</sup>`;
+const valeursKe = () => { const h = Math.pow(10, -1 - 12 * Math.random()), ho = Math.pow(10, -1 - 12 * Math.random()); return { h, ho, Ke: h * ho }; };
+const DEMO_HO = [
+  { eq: 'Ke = h ho' },
+  { centre: '⇄', eq: 'h ho = Ke', texte: 'On inverse le sens de l\'égalité.' },
+  { op: `÷ ${H3O}`, eq: 'ho = [Ke|h]', texte: `${H3O} multiplie : il passe de l'autre côté et divise.`, final: true },
+];
+// [HO−] attendue v, à partir de [H3O+] = h
+const diagHO = (v, ho, h) => {
+  if (TAB.proche(v, h, .03)) return `Tu as recopié ${H3O}. ${HO} = ${KE} / ${H3O}.`;
+  if (TAB.proche(v, 1e-14 * h, .03)) return `Tu as multiplié : ${HO} = ${KE} / ${H3O}, on divise.`;
+  if (TAB.proche(v, 1 / ho, .03)) return `C'est l'inverse : ${HO} = ${KE} / ${H3O} = 10<sup>${M}14</sup> / ${H3O}.`;
+  return null;
+};
+
+new COURS.Cours(document.getElementById('etapes'), [
+
+  // ---------- 1. Ke ----------
+  (cours) => {
+    const c = cours.carte('1. Le produit ionique de l\'eau');
+    cours.ajouter(c, `<div class="cours-bloc">
+        <p>L'eau est une espèce amphotère : deux molécules d'eau échangent un proton (autoprotolyse de l'eau), de façon très limitée et équilibrée.</p>
+        <p class="ph-formule">2 H<sub>2</sub>O ⇄ ${H3Op} + ${HOm}</p>
+        <div class="cle"><p>La constante de cet équilibre est le <b>produit ionique de l'eau</b> ; à 25 °C :</p>
+          <p class="ph-formule">${KE} = ${H3O}<sub>éq</sub> × ${HO}<sub>éq</sub> = 1,0 × 10<sup>${M}14</sup></p>
+          <p>pK<sub>e</sub> = ${M}log ${KE} = 14. Cette relation est vraie dans <b>toute solution aqueuse</b>.</p></div>
+      </div>
+      ${COURS.exemple(`<p>Pour calculer ${HO}, on isole ${HO} :</p>`)}`);
+    EQ.demo(cours.ajouter(c, ''), {
+      etapes: DEMO_HO, g: G,
+      onFini: () => {
+        cours.aToi(c, [
+          { titre: 'Refais la manipulation', enonce: `<p class="er-consigne">Exprime ${HO} à partir de ${KE}.</p>`,
+            parties: [EQ.partie(EQ.exercice({ eq: 'Ke = h ho', g: G, cible: 'ho', valeurs: valeursKe, outils: [],
+              aides: ['Inverse le sens de l\'équation avec ⇄.', `${H3O} multiplie ${HO} : glisse-le de l'autre côté du signe =, il divisera.`] }),
+              { solution: `<p>${HO} = ${KE} / ${H3O}</p>`, etapes: DEMO_HO, g: G })] },
+          { titre: 'Dans l\'autre sens', enonce: `<p class="er-consigne">Exprime ${H3O} à partir de ${KE}.</p>`,
+            parties: [EQ.partie(EQ.exercice({ eq: 'Ke = h ho', g: G, cible: 'h', valeurs: valeursKe, outils: [],
+              aides: ['Inverse le sens de l\'équation avec ⇄.', `${HO} multiplie ${H3O} : glisse-le de l'autre côté du signe =.`] }),
+              { solution: `<p>${H3O} = ${KE} / ${HO}</p>` })] },
+          { parties: [{ type: 'choix', q: `Dans une solution aqueuse, si ${H3O} augmente, alors ${HO} :`, melanger: false, options: [o('d', 'diminue'), o('a', 'augmente'), o('r', 'ne change pas')], bonne: 'd',
+            indices: { a: `Le produit ${H3O} × ${HO} reste égal à 10<sup>${M}14</sup>.`, r: `Le produit ${H3O} × ${HO} est constant : si l'un augmente, l'autre diminue.` },
+            solution: `${H3O} × ${HO} = 10<sup>${M}14</sup> : si ${H3O} augmente, ${HO} diminue.` }] },
+        ]);
+      },
+    });
+    return c;
+  },
+
+  // ---------- 2. Calculs ----------
+  (cours) => {
+    const c = cours.carte('2. Calculer [HO<sup>−</sup>], [H<sub>3</sub>O<sup>+</sup>] ou le pH');
+    cours.ajouter(c, `<div class="cours-bloc">
+        <div class="cle"><p><b class="cle-titre">Méthode.</b> Avec ${KE} = 1,0 × 10<sup>${M}14</sup> et pH = ${M}log ${H3O} (avec c° = 1 ${UNITE}) :</p>
+          <p class="ph-formule">${HO} = <span class="som-fr"><span>${KE}</span><span>${H3O}</span></span> &nbsp;;&nbsp; ${H3O} = <span class="som-fr"><span>${KE}</span><span>${HO}</span></span> = 10<sup>${M}pH</sup></p></div>
+      </div>
+      ${COURS.exemple(`<p>${H3O} = 1,0 × 10<sup>${M}8</sup> ${UNITE} :</p>
+        ${demo([`${HO} = <span class="som-fr"><span>${KE}</span><span>${H3O}</span></span> = <span class="som-fr"><span>1,0 × 10<sup>${M}14</sup></span><span>1,0 × 10<sup>${M}8</sup></span></span>`, `= <span class="c">1,0 × 10<sup>${M}6</sup> ${UNITE}</span>`])}
+        <p>pH = 3,0 :</p>
+        ${demo([`${H3O} = 10<sup>${M}pH</sup> = <span class="c">1,0 × 10<sup>${M}3</sup> ${UNITE}</span>`, `${HO} = <span class="som-fr"><span>1,0 × 10<sup>${M}14</sup></span><span>1,0 × 10<sup>${M}3</sup></span></span> = <span class="c">1,0 × 10<sup>${M}11</sup> ${UNITE}</span>`])}
+        <p>${HO} = 1,0 × 10<sup>${M}4</sup> ${UNITE} :</p>
+        ${demo([`${H3O} = <span class="som-fr"><span>1,0 × 10<sup>${M}14</sup></span><span>1,0 × 10<sup>${M}4</sup></span></span> = <span class="c">1,0 × 10<sup>${M}10</sup> ${UNITE}</span>`, `pH = ${M}log(1,0 × 10<sup>${M}10</sup>) = <span class="c">10</span>`])}`)}`);
+    cours.aToi(c, [
+      { parties: [{ type: 'sci', q: `${H3O} = 2,0 × 10<sup>${M}4</sup> ${UNITE}. Calcule ${HO}.`, label: `${HO} =`, unite: UNITE, valeur: 5e-11, cs: 2, diag: v => diagHO(v, 5e-11, 2e-4),
+        solution: `${HO} = 1,0 × 10<sup>${M}14</sup> / 2,0 × 10<sup>${M}4</sup> = 5,0 × 10<sup>${M}11</sup> ${UNITE}` }] },
+      { parties: [{ type: 'sci', q: `pH = 9,5. Calcule ${HO}.`, label: `${HO} =`, unite: UNITE, valeur: 1e-14 / Math.pow(10, -9.5), cs: 2,
+        diag: v => (TAB.proche(v, Math.pow(10, -9.5), .03) ? `Tu as calculé ${H3O} = 10<sup>${M}9,5</sup> : il reste à diviser ${KE} par cette valeur.` : diagHO(v, 1e-14 / Math.pow(10, -9.5), Math.pow(10, -9.5))),
+        solution: demo([`${H3O} = 10<sup>${M}9,5</sup>`, `${HO} = <span class="som-fr"><span>10<sup>${M}14</sup></span><span>10<sup>${M}9,5</sup></span></span> = <span class="c">3,2 × 10<sup>${M}5</sup> ${UNITE}</span>`]) }] },
+      { parties: [{ type: 'nombre', q: `${HO} = 2,5 × 10<sup>${M}3</sup> ${UNITE}. Calcule le pH (une décimale).`, label: 'pH =', valeur: -Math.log10(1e-14 / 2.5e-3), tol: .051, unite: CALC,
+        diag: v => (Math.abs(v - 2.6) < .06 ? `Tu as calculé ${M}log ${HO} : il faut d'abord ${H3O} = ${KE} / ${HO}.` : diagPH(v, -Math.log10(4e-12), 4e-12)),
+        solution: demo([`${H3O} = 1,0 × 10<sup>${M}14</sup> / 2,5 × 10<sup>${M}3</sup> = 4,0 × 10<sup>${M}12</sup> ${UNITE}`, `pH = ${M}log(4,0 × 10<sup>${M}12</sup>) = <span class="c">11,4</span>`]) }] },
+    ]);
+    return c;
+  },
+
+  // ---------- À retenir ----------
+  (cours) => {
+    const c = cours.carte('À retenir');
+    cours.ajouter(c, `<div class="cle"><p><b class="cle-titre">Produit ionique de l'eau.</b> 2 H<sub>2</sub>O ⇄ ${H3Op} + ${HOm} ; ${KE} = ${H3O}<sub>éq</sub> × ${HO}<sub>éq</sub> = 1,0 × 10<sup>${M}14</sup> à 25 °C (pK<sub>e</sub> = 14), dans toute solution aqueuse.</p></div>
+      <div class="cle"><p><b class="cle-titre">Calculs.</b> ${HO} = ${KE} / ${H3O} ; ${H3O} = ${KE} / ${HO} = 10<sup>${M}pH</sup> ; pH = ${M}log ${H3O}.</p></div>
+      <div class="er-actions">
+        <a class="btn-primary" style="text-decoration:none" href="module_2_questions.html">Questions du module 2 →</a>
+        <a class="btn-secondary" style="text-decoration:none" href="module_3a_cours.html">Cours suivant : pH et pKa</a>
+        <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#ke">Fiche récapitulative</a>
+      </div>`);
+    return c;
+  },
+]);
+
+FAB.menu('module_2b_cours');
+</script>
+</body>
+</html>

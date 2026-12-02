@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : questions — Mouvements d'un fluide</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="mf.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="../../cinematique/modules/vecteurs.js"></script>
+<script src="mf.js"></script>
+<script src="figures.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* ============================================================
+   Série du module 2 : 10 questions (valeurs tirées au hasard).
+   1. débit D_V = V / Δt         2. vitesse v = D_V / S
+   3. conservation du débit (QCM) 4. vitesse après un rétrécissement (sections)
+   5. vitesse avec les diamètres (diagnostic : rapport des diamètres au lieu des sections)
+   6. conditions de la relation de Bernoulli (QCM)
+   7. pression avec Bernoulli (conduite qui monte, section constante)
+   8. vidange : v = √(2 g h)      9. hauteur d'un jet : h = v² / (2 g)
+   10. Δp = ρ g h (profondeur)
+   ============================================================ */
+const { o, fq, fmt, sci, proche, fr, rac, demo, hasard, CALC, DV } = MF;
+const g = 9.81, MS = 'm·s<sup>−1</sup>', M3S = 'm<sup>3</sup>·s<sup>−1</sup>';
+const nb = (q, label, valeur, unite, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, rel: .01, calc: true, signe: false }, opts);
+const sc = (q, label, valeur, unite, opts) => Object.assign({ type: 'sci', q, label, valeur, unite, cs: 2, rel: .03, calc: true }, opts);
+const r2 = x => fmt(+x.toPrecision(2)), r3 = x => fmt(+x.toPrecision(3));
+
+function debit() {
+  const L = hasard([5.0, 8.0, 12]), s = hasard([4.0, 10, 16]), D = L * 1e-3 / s;
+  return { theme: 'Débit volumique', enonce: `<p>Une pompe remplit un récipient de ${fmt(L)} L en ${fmt(s)} s.</p>`,
+    parties: [sc(`Calcule le débit volumique en ${M3S}.`, `${DV} =`, D, M3S, { diag: x => (proche(x, L / s, .05) ? 'Le volume en m<sup>3</sup> : 1 L = 10<sup>−3</sup> m<sup>3</sup>.' : proche(x, s / L * 1e-3, .05) || proche(x, s / L, .05) ? `${DV} = V / Δt.` : `${DV} = V / Δt.`),
+      solution: demo([`${DV} = ${fr('V', 'Δt')}`, `= ${fr(sci(L * 1e-3, 2), fmt(s))}`, `= ${sci(D, 2)} ${M3S}`]) })] };
+}
+function vitesse() {
+  const D = hasard([1.5, 3.0, 4.5]), S = hasard([1.5, 2.5, 5.0]), v = D * 1e-4 / (S * 1e-4);
+  return { theme: 'Débit et vitesse', enonce: `<p>De l'eau circule avec un débit ${DV} = ${fmt(D)} × 10<sup>−4</sup> ${M3S} dans un tuyau de section ${fmt(S)} cm².</p>`,
+    parties: [nb('Calcule sa vitesse (2 chiffres significatifs).', 'v =', v, MS, { rel: .02, diag: x => (proche(x, v * 1e4, .03) || proche(x, v * 1e-4, .03) ? '1 cm² = 10<sup>−4</sup> m².' : `${DV} = S × v ⟺ v = ${DV} / S.`),
+      solution: demo([`v = ${fr(DV, 'S')}`, `= ${fr(`${fmt(D)} × 10<sup>−4</sup>`, `${fmt(S)} × 10<sup>−4</sup>`)}`, `= ${r2(v)} ${MS}`]) })] };
+}
+function conservation() {
+  return { theme: 'Conservation du débit', parties: [fq.choix('Le débit volumique est le même en tout point d\'une canalisation si le fluide :', [
+      o('ok', 'est incompressible et s\'écoule en régime permanent'), o('p', 'est parfait (sans frottements), même s\'il est compressible'), o('h', 'circule dans une canalisation horizontale')], 'ok',
+    { melanger: false, colonne: true, indices: { p: 'Un gaz que l\'on comprime change de volume : il faut un fluide incompressible (et un régime permanent).', h: 'L\'altitude n\'intervient pas dans la conservation du débit.' },
+      solution: '<p>Fluide incompressible, régime permanent : D<sub>V</sub> = S × v est constant.</p>' })] };
+}
+function sections() {
+  const SA = hasard([5.0, 8.0, 12]), k = hasard([2, 4]), SB = SA / k, vA = hasard([0.30, 0.50, 1.5]), vB = vA * k;
+  return { theme: 'Rétrécissement', enonce: `<p>Une conduite de section S<sub>A</sub> = ${fmt(SA)} cm², où l'eau circule à ${fmt(vA, 2)} ${MS}, se rétrécit jusqu'à S<sub>B</sub> = ${fmt(SB)} cm².</p>`,
+    parties: [nb('Calcule la vitesse dans la partie étroite.', 'v<sub>B</sub> =', vB, MS, { calc: false, diag: x => (proche(x, vA / k, .02) ? 'La section diminue : la vitesse augmente.' : 'S<sub>A</sub> v<sub>A</sub> = S<sub>B</sub> v<sub>B</sub>.'),
+      solution: demo([`v<sub>B</sub> = ${fr('S<sub>A</sub> × v<sub>A</sub>', 'S<sub>B</sub>')}`, `= ${fr(`${fmt(SA)} × ${fmt(vA, 2)}`, fmt(SB))}`, `= ${fmt(vB, 2)} ${MS}`]) })] };
+}
+function diametres() {
+  const k = hasard([2, 3, 4]), vA = hasard([0.50, 0.80, 1.2]), dA = hasard([12, 18, 24]), vB = vA * k * k;
+  return { theme: 'Rétrécissement et diamètres', enonce: `<p>De l'eau circule à ${fmt(vA, 2)} ${MS} dans un tuyau de diamètre ${dA} mm qui se termine par une buse de diamètre ${fmt(dA / k)} mm.</p>`,
+    parties: [nb('Calcule la vitesse de l\'eau dans la buse (2 chiffres significatifs).', 'v<sub>B</sub> =', vB, MS, { rel: .02,
+      diag: x => (proche(x, vA * k, .02) ? `Tu as utilisé le rapport des diamètres, pas des sections : S = π d² / 4, le rapport des sections est (d<sub>A</sub> / d<sub>B</sub>)² = ${k}² = ${k * k}.` : proche(x, vA / (k * k), .02) ? 'La section diminue : la vitesse augmente.' : 'S<sub>A</sub> v<sub>A</sub> = S<sub>B</sub> v<sub>B</sub>, avec S = π d² / 4.'),
+      solution: demo([`v<sub>B</sub> = ${fr('S<sub>A</sub>', 'S<sub>B</sub>')} × v<sub>A</sub>`, `= ${fr('π d<sub>A</sub>² / 4', 'π d<sub>B</sub>² / 4')} × v<sub>A</sub>`, `= (${fr(String(dA), fmt(dA / k))})² × ${fmt(vA, 2)}`, `= ${r2(vB)} ${MS}`]) })] };
+}
+function conditions() {
+  const q = hasard([
+    ['Le terme ½ ρ v² de la relation de Bernoulli est :', [o('ok', 'l\'énergie cinétique volumique'), o('pp', 'l\'énergie potentielle de pesanteur volumique'), o('P', 'la pression du fluide')], { pp: 'Celle-ci fait intervenir l\'altitude : ρ g z.', P: 'La pression est le terme P ; ½ ρ v² fait intervenir la vitesse.' }],
+    ['La relation de Bernoulli traduit :', [o('ok', 'la conservation de l\'énergie du fluide'), o('d', 'la conservation du débit'), o('m', 'la conservation de la masse volumique')], { d: 'La conservation du débit, c\'est S × v = constante. Bernoulli additionne des énergies volumiques.', m: 'ρ est constant (fluide incompressible), mais la relation additionne des énergies volumiques.' }],
+    ['On peut appliquer la relation de Bernoulli à l\'air :', [o('ok', 'si sa vitesse est petite devant celle du son'), o('j', 'jamais, car l\'air est compressible'), o('t', 'toujours')], { j: 'Tant que v ≪ v<sub>son</sub>, l\'air se comporte comme un fluide incompressible.', t: 'Pas pour un avion supersonique : il faut v ≪ v<sub>son</sub>.' }]]);
+  return { theme: 'Relation de Bernoulli', parties: [fq.choix(q[0], q[1], 'ok', { melanger: false, colonne: true, indices: q[2], solution: '<p>½ ρ v² + ρ g z + P = constante : conservation de l\'énergie (énergies cinétique, potentielle de pesanteur et de pression, par unité de volume), valable pour l\'air si v ≪ v<sub>son</sub>.</p>' })] };
+}
+function pressionB() {
+  const PA = hasard([2.0, 3.0, 4.5]), dz = hasard([6.0, 9.0, 14]), PB = PA * 1e5 - 1000 * g * dz;
+  return { theme: 'Pression avec la relation de Bernoulli', enonce: `<p>De l'eau monte dans une conduite de section constante. En A, P<sub>A</sub> = ${fmt(PA)} × 10<sup>5</sup> Pa ; le point B est ${fmt(dz)} m plus haut (ρ = 1,00 × 10<sup>3</sup> kg·m<sup>−3</sup>, g = 9,81 N·kg<sup>−1</sup>).</p>`,
+    parties: [sc('Calcule la pression en B.', 'P<sub>B</sub> =', PB, 'Pa', { diag: x => (proche(x, PA * 1e5 + 1000 * g * dz, .02) ? 'En montant, la pression diminue.' : 'Section constante : v<sub>A</sub> = v<sub>B</sub>, il reste ρ g z<sub>A</sub> + P<sub>A</sub> = ρ g z<sub>B</sub> + P<sub>B</sub>.'),
+      solution: demo(['> v<sub>A</sub> = v<sub>B</sub> (section constante, débit conservé) :', 'ρ g z<sub>A</sub> + P<sub>A</sub> = ρ g z<sub>B</sub> + P<sub>B</sub>', '⟺ P<sub>B</sub> = P<sub>A</sub> − ρ g (z<sub>B</sub> − z<sub>A</sub>)', `= ${fmt(PA)} × 10<sup>5</sup> − 1,00 × 10<sup>3</sup> × 9,81 × ${fmt(dz)}`, `≈ ${sci(PB, 2)} Pa`]) })] };
+}
+function vidange() {
+  const h = hasard([0.80, 1.5, 2.2, 3.0]), v = Math.sqrt(2 * g * h);
+  return { theme: 'Vidange d\'un réservoir', enonce: `<p>L'eau d'une cuve s'écoule par un petit trou situé ${fmt(h)} m sous la surface libre (g = 9,81 N·kg<sup>−1</sup>, vitesse de la surface négligeable).</p>`,
+    parties: [nb('Calcule la vitesse de l\'eau à la sortie du trou (2 chiffres significatifs).', 'v =', v, MS, { rel: .02,
+      diag: x => (proche(x, Math.sqrt(g * h), .03) ? `N'oublie pas le 2 : v = ${rac('2 g h')}.` : proche(x, 2 * g * h, .03) ? 'Tu as calculé v² : prends la racine.' : `Bernoulli entre la surface et le trou (même pression P<sub>0</sub>) : v = ${rac('2 g h')}.`),
+      solution: demo(['> Bernoulli entre A (surface, v<sub>A</sub> ≈ 0) et B (trou), P<sub>A</sub> = P<sub>B</sub> = P<sub>0</sub> :', '½ ρ v<sub>B</sub>² = ρ g h', `⟺ v<sub>B</sub> = ${rac('2 g h')}`, `= ${rac(`2 × 9,81 × ${fmt(h)}`)}`, `≈ ${r2(v)} ${MS}`]) })] };
+}
+function jet() {
+  const v = hasard([12, 18, 25]), h = v * v / (2 * g);
+  return { theme: 'Hauteur d\'un jet d\'eau', enonce: `<p>Un jet d'eau vertical sort d'une fontaine à ${v} ${MS} (g = 9,81 N·kg<sup>−1</sup>). Au sommet du jet, la vitesse de l'eau est nulle ; en bas et au sommet, l'eau est à la pression atmosphérique.</p>`,
+    parties: [nb('Quelle hauteur le jet peut-il atteindre ? (3 chiffres significatifs)', 'h =', h, 'm', {
+      diag: x => (proche(x, v * v / g, .02) ? 'h = v² / (2 g) : le 2.' : proche(x, v / (2 * g), .02) ? 'La vitesse est au carré.' : 'Bernoulli entre la sortie (z = 0, v) et le sommet (z = h, v = 0) : ½ ρ v² = ρ g h.'),
+      solution: demo(['½ ρ v<sub>1</sub>² + ρ g z<sub>1</sub> + P<sub>atm</sub> = ½ ρ v<sub>2</sub>² + ρ g z<sub>2</sub> + P<sub>atm</sub>', '> avec z<sub>1</sub> = 0 et v<sub>2</sub> = 0 :', '½ ρ v<sub>1</sub>² = ρ g h', `⟺ h = ${fr('v<sub>1</sub>²', '2 g')}`, `= ${fr(`${v}²`, '2 × 9,81')}`, `≈ ${r3(h)} m`]) })] };
+}
+function profondeur() {
+  const [fl, r] = hasard([['d\'un lac', 1000], ['de la mer', 1025]]), h = hasard([5.0, 12, 30]), dP = r * g * h;
+  return { theme: 'Fluide au repos', enonce: `<p>Un plongeur descend de ${fmt(h)} m sous la surface ${fl} (ρ = ${fmt(r)} kg·m<sup>−3</sup>, g = 9,81 N·kg<sup>−1</sup>).</p>`,
+    parties: [sc('De combien la pression augmente-t-elle ?', 'ΔP =', dP, 'Pa', { diag: x => (proche(x, dP + 1.013e5, .02) ? 'On demande l\'augmentation de pression, sans la pression atmosphérique.' : 'Si on descend de h, la pression augmente de ρ g h.'),
+      solution: demo(['ΔP = ρ g h', `= ${fmt(r)} × 9,81 × ${fmt(h)}`, `≈ ${sci(dP, 2)} Pa`]) })] };
+}
+
+MF.serie({
+  app: document.getElementById('app'),
+  badge: 'MODULE 2 · QUESTIONS', titre: 'Débit et relation de Bernoulli',
+  intro: '<p class="er-contexte">Débit volumique et sa conservation, relation de Bernoulli, vidange d\'un réservoir, fluides au repos. Les valeurs changent à chaque série.</p>',
+  questions: () => [debit(), vitesse(), conservation(), sections(), diametres(), conditions(), pressionB(), vidange(), jet(), profondeur()],
+  revoir: { href: 'module_2a_cours.html', label: 'Revoir les cours' },
+  suite: { href: 'module_3_simulation.html', label: 'Module 3 : effet Venturi →' },
+});
+MF.menu('module_2_questions');
+</script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : force pressante — Mouvements d'un fluide</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="mf.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="../../cinematique/modules/vecteurs.js"></script>
+<script src="mf.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 1 · COURS 1 / 3</span>
+    <h2 class="er-titre">Force pressante</h2>
+    <p class="er-contexte">Un fluide (liquide ou gaz) appuie sur toute surface qu'il touche : c'est la <b>force pressante</b>, <b>F = P × S</b>. Même l'air que l'on ne sent pas appuie très fort !</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 1a : force pressante.
+   1. F = P × S (unités, P_atm = 1,0 × 10⁵ Pa = 1 bar) ; exemple : force
+      de l'air sur 1 m² (10⁵ N, le poids de 10 tonnes) ; « À toi » :
+      vitre, fond d'un aquarium, masque de plongée (cm² → m²)
+   2. Direction et sens ; P = F / S ; « À toi » : direction sur une paroi,
+      pression à partir de F et S
+   Valeurs vérifiées par un script.
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { fmt, sci, proche, fr, demo, V, CALC, figForce } = MF;
+const c = h => `<span class="c">${h}</span>`;
+
+/* ---------- 1. F = P × S ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. La force pressante');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Les particules d'un fluide frappent sans cesse les parois : le fluide exerce une force sur toute surface qu'il touche.</p>
+      <div class="cle"><p><b class="cle-titre">Force pressante.</b> La force qu'un fluide à la pression P exerce sur une surface S est :</p>
+        <p class="crs-formule">F = P × S</p>
+        <p>F : force pressante en <b>newtons (N)</b> ; P : pression du fluide en <b>pascals (Pa)</b> ; S : surface en <b>m²</b>.</p></div>
+      <p>Pression atmosphérique : P<sub>atm</sub> ≈ 1,0 × 10<sup>5</sup> Pa = 1 bar.</p>
+      <p class="crs-attention"><b>Attention aux unités :</b> la surface en m² (1 cm² = 10<sup>−4</sup> m²) et la pression en Pa (1 bar = 10<sup>5</sup> Pa).</p>
+    </div>
+    ${exemple(`<p>Quelle force l'air exerce-t-il sur une surface de 1 m² ?</p>
+      ${demo(['F = P<sub>atm</sub> × S', '= 1,0 × 10<sup>5</sup> × 1', `= ${c('1,0 × 10<sup>5</sup> N')}`,
+        '> C\'est le poids d\'une masse m telle que m g = 10<sup>5</sup> N :', `m = ${fr('F', 'g')}`, `= ${fr('10<sup>5</sup>', '10')}`, `= ${c('10<sup>4</sup> kg, soit 10 tonnes !')}`])}
+      <p>On ne le sent pas car l'air appuie aussi de l'autre côté (et à l'intérieur de notre corps).</p>`)}`);
+  const Sv = hasard([1.5, 2.4, 0.80]), Pq = hasard([1.1, 1.2, 1.3]), Sq = hasard([0.20, 0.25, 0.40]), Sm = hasard([150, 120, 200]), Pm = hasard([2.0, 3.0, 4.0]);
+  c_.aToi(carte, [
+    { titre: 'Une vitre', enonce: `<p>L'air, à P<sub>atm</sub> = 1,0 × 10<sup>5</sup> Pa, appuie sur une vitre de surface S = ${fmt(Sv)} m².</p>`,
+      parties: [{ type: 'sci', q: 'Calcule la force pressante exercée par l\'air sur la vitre.', label: 'F =', valeur: 1e5 * Sv, cs: 2, unite: 'N' + CALC,
+        diag: x => (proche(x, Sv, .05) ? 'Multiplie la pression (en Pa) par la surface.' : proche(x, 1e5 / Sv, .05) ? 'F = P × S : on multiplie, on ne divise pas.' : 'F = P × S.'),
+        solution: demo(['F = P<sub>atm</sub> × S', `= 1,0 × 10<sup>5</sup> × ${fmt(Sv)}`, `= ${c(sci(1e5 * Sv, 2) + ' N')}`]) }] },
+    { titre: 'Le fond d\'un aquarium', enonce: `<p>Au fond d'un aquarium, la pression de l'eau vaut P = ${fmt(Pq)} × 10<sup>5</sup> Pa. Le fond a une surface S = ${fmt(Sq)} m².</p>`,
+      parties: [{ type: 'sci', q: 'Calcule la force pressante exercée par l\'eau sur le fond.', label: 'F =', valeur: Pq * 1e5 * Sq, cs: 2, unite: 'N' + CALC,
+        diag: x => (proche(x, Pq * Sq, .05) ? 'La pression doit être en Pa : P = ' + fmt(Pq) + ' × 10<sup>5</sup> Pa.' : 'F = P × S.'),
+        solution: demo(['F = P × S', `= ${fmt(Pq)} × 10<sup>5</sup> × ${fmt(Sq)}`, `= ${c(sci(Pq * 1e5 * Sq, 2) + ' N')}`]) }] },
+    { titre: 'Un masque de plongée', enonce: `<p>À quelques mètres de profondeur, l'eau est à la pression P = ${fmt(Pm)} × 10<sup>5</sup> Pa. La vitre d'un masque de plongée a une surface S = ${Sm} cm².</p>`,
+      parties: [{ type: 'sci', q: 'Calcule la force pressante exercée par l\'eau sur la vitre du masque.', label: 'F =', valeur: Pm * 1e5 * Sm * 1e-4, cs: 2, unite: 'N' + CALC,
+        diag: x => (proche(x, Pm * 1e5 * Sm, .05) ? `La surface doit être en m² : ${Sm} cm² = ${fmt(Sm)} × 10<sup>−4</sup> m².` : proche(x, Pm * 1e5 * Sm * 1e-2, .05) ? '1 cm² = 10<sup>−4</sup> m² (et pas 10<sup>−2</sup>) : 1 cm = 10<sup>−2</sup> m, donc 1 cm² = (10<sup>−2</sup>)² m².' : 'F = P × S, avec S en m².'),
+        solution: demo([`S = ${Sm} cm² = ${sci(Sm * 1e-4, 2)} m²`, 'F = P × S', `= ${fmt(Pm)} × 10<sup>5</sup> × ${sci(Sm * 1e-4, 2)}`, `= ${c(sci(Pm * 1e5 * Sm * 1e-4, 2) + ' N')}`]) }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Direction et sens ; P = F / S ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Direction de la force pressante');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      ${figForce()}
+      <div class="cle"><p><b class="cle-titre">Caractéristiques.</b> La force pressante ${V('F')} est <b>perpendiculaire à la surface</b>, dirigée <b>du fluide vers la surface</b>. Sa valeur est F = P × S.</p></div>
+      <p>Si l'on connaît la force et la surface, on retrouve la pression : P = ${fr('F', 'S')}.</p>
+    </div>
+    ${exemple(`<p>Un piston de surface S = 0,050 m² subit une force pressante de 2,0 × 10<sup>3</sup> N. Quelle est la pression du gaz ?</p>
+      ${demo(['F = P × S', `⟺ P = ${fr('F', 'S')}`, `= ${fr('2,0 × 10<sup>3</sup>', '0,050')}`, `= ${c('4,0 × 10<sup>4</sup> Pa')}`])}`)}
+    <div class="ph-lien-app"><p>Revoir la pression, la force pressante et la statique des fluides (STI2D) :</p><a class="btn-small" href="../../statique-fluides/index.html" target="_blank" rel="noopener">Statique des fluides ↗</a></div>`);
+  const F = hasard([600, 900, 1500]), S = hasard([0.030, 0.050, 0.060]);
+  c_.aToi(carte, [
+    { titre: 'La paroi d\'un bécher', enonce: '<p>Un bécher est rempli d\'eau. On s\'intéresse à la force pressante exercée par l\'eau sur une paroi verticale du bécher.</p>',
+      parties: [{ type: 'choix', q: 'Cette force pressante est :', colonne: true, melanger: false,
+        options: [{ id: 'h', label: 'horizontale, de l\'eau vers la paroi' }, { id: 'b', label: 'verticale, vers le bas (comme le poids de l\'eau)' }, { id: 'i', label: 'horizontale, de la paroi vers l\'eau' }], bonne: 'h',
+        indices: { b: 'La force pressante est perpendiculaire à la surface : la paroi est verticale, la force est donc horizontale.', i: 'C\'est le fluide qui appuie sur la surface : la force va du fluide vers la surface.' },
+        solution: '<p>Perpendiculaire à la paroi (horizontale), dirigée de l\'eau vers la paroi.</p>' }] },
+    { titre: 'Calculer une pression', enonce: `<p>Une force pressante de ${fmt(F)} N s'exerce sur une surface de ${fmt(S)} m².</p>`,
+      parties: [{ type: 'sci', q: 'Calcule la pression du fluide.', label: 'P =', valeur: F / S, cs: 2, unite: 'Pa' + CALC,
+        diag: x => (proche(x, F * S, .05) ? 'P = F / S : on divise la force par la surface.' : 'P = F / S.'),
+        solution: demo([`P = ${fr('F', 'S')}`, `= ${fr(fmt(F), fmt(S))}`, `= ${c(sci(F / S, 2) + ' Pa')}`]) }] },
+  ]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p class="crs-formule">F = P × S</p><p>F en N, P en Pa, S en m² ; P<sub>atm</sub> ≈ 1,0 × 10<sup>5</sup> Pa = 1 bar.</p></div>
+    <div class="cle"><p>La force pressante est <b>perpendiculaire</b> à la surface, dirigée <b>du fluide vers la surface</b>.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1b_cours.html">Cours suivant : poussée d'Archimède →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#force-pressante">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+MF.menu('module_1a_cours');
+</script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : fluides au repos — Mouvements d'un fluide</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="mf.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="../../cinematique/modules/vecteurs.js"></script>
+<script src="mf.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · COURS 4 / 4</span>
+    <h2 class="er-titre">Fluides au repos</h2>
+    <p class="er-contexte">Révision de 1<sup>re</sup> : pour un fluide <b>au repos</b> (v = 0), la relation de Bernoulli devient la <b>loi fondamentale de la statique des fluides</b> : quand on descend de h, la pression augmente de <b>ρ g h</b>.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 2d : fluides au repos (statique des fluides).
+   1. Bernoulli avec v = 0 : ρ g z + P = constante ; P₂ − P₁ = ρ g (z₁ − z₂) ;
+      exemple : plongeur à 10 m (+ 9,81 × 10⁴ Pa ≈ 1 bar) ; « À toi » :
+      pression à une profondeur dans l'eau de mer, profondeur à partir
+      d'une pression
+   2. Applications : surface libre horizontale, baromètre à mercure
+      (P_atm = ρ g h), manomètre, crève-tonneau de Pascal ; « À toi » :
+      hauteur d'un baromètre à mercure, puis à eau
+   Valeurs vérifiées par un script.
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { fmt, sci, proche, fr, demo, CALC, figStatique, figSurfaceLibre, figBarometre, figManometre } = MF;
+const c = h => `<span class="c">${h}</span>`;
+const r3 = x => fmt(+x.toPrecision(3));
+
+/* ---------- 1. La loi fondamentale ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. La loi fondamentale de la statique des fluides');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Pour un fluide au repos, la vitesse est nulle partout : ½ ρ v² + ρ g z + P = constante devient 0 + ρ g z + P = constante.</p>
+      ${figStatique()}
+      <div class="cle"><p><b class="cle-titre">Loi fondamentale de la statique des fluides.</b> Dans un fluide incompressible au repos :</p>
+        <p class="crs-formule">ρ g z + P = constante &nbsp; ou &nbsp; P<sub>2</sub> − P<sub>1</sub> = ρ g (z<sub>1</sub> − z<sub>2</sub>)</p>
+        <p>P en Pa ; ρ en kg·m<sup>−3</sup> ; g en N·kg<sup>−1</sup> ; z : altitude en m. En français : <b>si on descend de h dans un fluide incompressible, la pression augmente de ρ g h</b>.</p></div>
+    </div>
+    ${exemple(`<p>Un plongeur descend à 10 m sous la surface d'un lac (P<sub>atm</sub> = 1,0 × 10<sup>5</sup> Pa en surface). Quelle pression subit-il ?</p>
+      ${demo(['P<sub>2</sub> = P<sub>1</sub> + ρ g (z<sub>1</sub> − z<sub>2</sub>)', '= 1,0 × 10<sup>5</sup> + 1,00 × 10<sup>3</sup> × 9,81 × 10', `≈ ${c('2,0 × 10<sup>5</sup> Pa')}`, '> tous les 10 m d\'eau, la pression augmente d\'environ 1 bar.'])}`)}`);
+  const h = hasard([15, 25, 40]), P = 1.013e5 + 1025 * 9.81 * h, P2 = hasard([3.0, 5.0]), h2 = (P2 * 1e5 - 1.013e5) / (1025 * 9.81);
+  c_.aToi(carte, [
+    { titre: 'Sous la mer', enonce: `<p>Un sous-marin est à ${h} m sous la surface de la mer (ρ<sub>mer</sub> = 1 025 kg·m<sup>−3</sup> ; en surface, P<sub>atm</sub> = 1,013 × 10<sup>5</sup> Pa ; g = 9,81 N·kg<sup>−1</sup>).</p>`,
+      parties: [{ type: 'sci', q: 'Calcule la pression de l\'eau à cette profondeur (3 chiffres significatifs).', label: 'P =', valeur: P, cs: 3, rel: .01, unite: 'Pa' + CALC,
+        diag: x => (proche(x, 1025 * 9.81 * h, .02) ? 'Ajoute la pression en surface : P = P<sub>atm</sub> + ρ g h.' : proche(x, 1.013e5 - 1025 * 9.81 * h, .05) ? 'En descendant, la pression augmente : on ajoute ρ g h.' : 'P = P<sub>atm</sub> + ρ g h.'),
+        solution: demo(['P = P<sub>atm</sub> + ρ<sub>mer</sub> g h', `= 1,013 × 10<sup>5</sup> + 1 025 × 9,81 × ${h}`, `≈ ${c(sci(P, 3) + ' Pa')}`]) }] },
+    { titre: 'Quelle profondeur ?', enonce: `<p>Un plongeur lit P = ${fmt(P2)} × 10<sup>5</sup> Pa sur son manomètre (mêmes données).</p>`,
+      parties: [{ type: 'nombre', q: 'À quelle profondeur est-il ? (3 chiffres significatifs)', label: 'h =', valeur: h2, rel: .01, signe: false, unite: 'm' + CALC,
+        diag: x => (proche(x, P2 * 1e5 / (1025 * 9.81), .02) ? 'Retire d\'abord la pression en surface : ρ g h = P − P<sub>atm</sub>.' : `h = ${fr('P − P<sub>atm</sub>', 'ρ g')}.`),
+        solution: demo(['P = P<sub>atm</sub> + ρ g h', `⟺ h = ${fr('P − P<sub>atm</sub>', 'ρ g')}`, `= ${fr(`${fmt(P2)} × 10<sup>5</sup> − 1,013 × 10<sup>5</sup>`, '1 025 × 9,81')}`, `≈ ${c(r3(h2) + ' m')}`]) }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Applications ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Applications');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="mf-applis">
+        <div class="mf-appli"><p><b>Surface libre d'un liquide.</b> Tous les points de la surface sont à la pression de l'air : ils sont à la même altitude. La surface libre est <b>horizontale</b>, au même niveau dans des récipients qui communiquent.</p>${figSurfaceLibre()}</div>
+        <div class="mf-appli"><p><b>Baromètre à mercure.</b> Au sommet A du tube, il y a le vide (P<sub>A</sub> ≈ 0) ; en B, à la surface du bain, P<sub>B</sub> = P<sub>atm</sub> :</p>
+          ${demo(['P<sub>A</sub> + ρ g z<sub>A</sub> = P<sub>B</sub> + ρ g z<sub>B</sub>', '⟺ P<sub>atm</sub> = ρ g (z<sub>A</sub> − z<sub>B</sub>) = ρ g h'])}<p>Mesurer h, c'est mesurer P<sub>atm</sub>.</p>${figBarometre()}</div>
+        <div class="mf-appli"><p><b>Mesure de pression.</b> Dans un tube en U, la dénivellation h du liquide donne P − P<sub>atm</sub> = ρ g h.</p>${figManometre()}</div>
+        <div class="mf-appli"><p><b>Crève-tonneau de Pascal.</b> Un tube très fin et très haut est fixé sur un tonneau plein d'eau. Il suffit de quelques litres d'eau dans le tube pour faire éclater le tonneau : la pression ne dépend que de la <b>hauteur</b> d'eau (10 m d'eau : + 1 bar), pas de la quantité d'eau. Sur un couvercle de 0,20 m², cela fait une force de 2 × 10<sup>4</sup> N !</p></div>
+      </div>
+      <div class="ph-lien-app"><p>Revoir la statique des fluides (STI2D) :</p><a class="btn-small" href="../../statique-fluides/index.html" target="_blank" rel="noopener">Statique des fluides ↗</a></div>
+    </div>`);
+  const Patm = hasard([1.013, 1.000, 1.020]) * 1e5, hHg = Patm / (13.6e3 * 9.81), hEau = Patm / (1000 * 9.81);
+  c_.aToi(carte, [
+    { titre: 'Le baromètre', enonce: `<p>La pression atmosphérique vaut ${sci(Patm, 4)} Pa (ρ<sub>Hg</sub> = 13,6 × 10<sup>3</sup> kg·m<sup>−3</sup>, ρ<sub>eau</sub> = 1,00 × 10<sup>3</sup> kg·m<sup>−3</sup>, g = 9,81 N·kg<sup>−1</sup>).</p>`,
+      parties: [{ type: 'nombre', q: 'Quelle est la hauteur h de mercure dans le baromètre ? (3 chiffres significatifs)', label: 'h =', valeur: hHg, rel: .01, signe: false, unite: 'm' + CALC,
+          diag: x => (proche(x, hHg * 1000, .02) ? 'ρ<sub>Hg</sub> = 13,6 × 10<sup>3</sup> kg·m<sup>−3</sup> : attention à la puissance de 10.' : `P<sub>atm</sub> = ρ g h ⟺ h = ${fr('P<sub>atm</sub>', 'ρ g')}.`),
+          solution: demo([`h = ${fr('P<sub>atm</sub>', 'ρ<sub>Hg</sub> g')}`, `= ${fr(sci(Patm, 4), '13,6 × 10<sup>3</sup> × 9,81')}`, `≈ ${c(r3(hHg) + ' m')}`]) },
+        { type: 'nombre', q: 'Avec de l\'eau à la place du mercure, quelle serait la hauteur ? (3 chiffres significatifs)', label: 'h =', valeur: hEau, rel: .01, signe: false, unite: 'm' + CALC,
+          diag: () => `h = ${fr('P<sub>atm</sub>', 'ρ<sub>eau</sub> g')}.`,
+          solution: demo([`h = ${fr('P<sub>atm</sub>', 'ρ<sub>eau</sub> g')}`, `= ${fr(sci(Patm, 4), '1,00 × 10<sup>3</sup> × 9,81')}`, `≈ ${c(r3(hEau) + ' m')}`, '> plus de 10 m : on comprend pourquoi les baromètres sont au mercure !']) }] },
+  ]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Fluide incompressible au repos (Bernoulli avec v = 0) :</p><p class="crs-formule">P<sub>2</sub> − P<sub>1</sub> = ρ g (z<sub>1</sub> − z<sub>2</sub>)</p><p>Si on descend de h, la pression augmente de ρ g h.</p></div>
+    <div class="cle"><p>Surface libre horizontale ; baromètre : P<sub>atm</sub> = ρ<sub>Hg</sub> g h ; manomètre en U ; crève-tonneau de Pascal.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2_questions.html">Questions sur le débit et la relation de Bernoulli →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="module_3_simulation.html">Module 3 : simulateur de l'effet Venturi</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#repos">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+MF.menu('module_2d_cours');
+</script>
+</body>
+</html>

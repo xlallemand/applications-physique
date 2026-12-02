@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : constante d'acidité Ka et pKa — Force des acides et des bases</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../transformations-acide-base/modules/tab.css">
+<link rel="stylesheet" href="fab.css">
+<link rel="stylesheet" href="../../assets/equations.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="../../transformations-acide-base/modules/tab.js"></script>
+<script src="fab.js"></script>
+<script src="../../assets/equations.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · COURS 1 / 2</span>
+    <h2 class="er-titre">Constante d'acidité K<sub>a</sub> et pK<sub>a</sub></h2>
+    <p class="er-contexte">Un <b>acide faible</b> ne réagit pas totalement avec l'eau. Sa <b>constante d'acidité K<sub>a</sub></b>, ou son <b>pK<sub>a</sub></b>, mesure sa force : elle permet de <b>comparer</b> les acides et les bases.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours par étapes (assets/cours.js) : notion → exemple → « À toi ».
+   1. Acide faible, base faible (réactions équilibrées)
+   2. Ka et pKa ; manipulations avec l'éditeur commun EQ :
+      Ka = 10^(−pKa), [H3O+] à partir de Ka et du rapport [A−]/[AH]
+   3. Comparer la force des acides et des bases · À retenir
+   ============================================================ */
+const { fmt, sci, demo } = TAB;
+const { H3O, KA, PKA, UNITE, CALC, G, c: cr, ceq, diagKa, diagPKa } = FAB;
+const M = TAB.MOINS;
+const o = (id, label) => ({ id, label });
+const choix = (q, options, bonne, opts) => ({ parties: [Object.assign({ type: 'choix', q, options, bonne, colonne: true }, opts)] });
+const H3Op = 'H<sub>3</sub>O<sup>+</sup>', HOm = `HO<sup>${M}</sup>`;
+// lien vers les applications d'équations (rappel facultatif)
+const LIEN_EQ = `<p class="ph-lien-app"><span>Besoin de t'entraîner à manipuler des équations avec log et 10<sup>x</sup> ?</span>
+  <a class="btn-small" href="../../equations-physique-mobile/index.html" target="_blank" rel="noopener">Équations en physique ↗</a></p>`;
+const valeursPKa = () => { const Ka = Math.pow(10, -1 - 10 * Math.random()); return { Ka, pKa: -Math.log10(Ka) }; };
+const valeursKa = () => { const h = Math.pow(10, -2 - 8 * Math.random()), b = Math.random() + .05, a = Math.random() + .05; return { h, b, a, Ka: h * b / a }; };
+
+// démonstrations (écriture compacte de EQ)
+const DEMO_KA = [
+  { eq: 'pKa = - log(Ka)' },
+  { op: '×(−1)', eq: '- pKa = log(Ka)', texte: 'On multiplie les deux membres par (−1).' },
+  { centre: '⇄', eq: 'log(Ka) = - pKa', texte: 'On inverse le sens de l\'égalité.' },
+  { op: '10<sup>x</sup>', eq: 'Ka = p10(- pKa)', texte: '10<sup>x</sup>, réciproque de log, appliquée aux deux membres : 10<sup>log Ka</sup> = K<sub>a</sub>.', final: true },
+];
+const DEMO_H = [
+  { eq: 'Ka = h [b|a]' },
+  { centre: '⇄', eq: 'h [b|a] = Ka', texte: 'On inverse le sens de l\'égalité.' },
+  { op: '× [AH]', eq: 'h b = Ka a', texte: '[AH] divise : il passe de l\'autre côté et multiplie.' },
+  { op: '÷ [A<sup>−</sup>]', eq: 'h = [Ka a|b]', texte: '[A<sup>−</sup>] multiplie : il passe de l\'autre côté et divise.', final: true },
+];
+
+new COURS.Cours(document.getElementById('etapes'), [
+
+  // ---------- 1. Acide faible, base faible ----------
+  (cours) => {
+    const c = cours.carte('1. Acides faibles, bases faibles');
+    cours.ajouter(c, `<div class="cours-bloc">
+        <p>Un <b>acide faible</b> réagit avec l'eau de façon <b>équilibrée</b> (τ < 1) : à l'état final, l'acide AH coexiste avec sa base conjuguée A<sup>${M}</sup>.</p>
+        <p class="ph-formule">AH + H<sub>2</sub>O ⇄ A<sup>${M}</sup> + ${H3Op}</p>
+        <p>Sa base conjuguée A<sup>${M}</sup> est une <b>base faible</b> : elle réagit avec l'eau de façon équilibrée.</p>
+        <p class="ph-formule">A<sup>${M}</sup> + H<sub>2</sub>O ⇄ AH + ${HOm}</p>
+      </div>
+      ${COURS.exemple(`<p>Acide éthanoïque, acide faible (τ = 0,040 dans l'exemple du cours 1) :</p>
+        <p class="crs-calc">CH<sub>3</sub>COOH + H<sub>2</sub>O ⇄ CH<sub>3</sub>COO<sup>${M}</sup> + ${H3Op}</p>
+        <p>Ion éthanoate, sa base conjuguée, base faible :</p>
+        <p class="crs-calc">CH<sub>3</sub>COO<sup>${M}</sup> + H<sub>2</sub>O ⇄ CH<sub>3</sub>COOH + ${HOm}</p>`)}`);
+    cours.aToi(c, [
+      choix('L\'acide méthanoïque HCOOH est un acide faible. Quelle est l\'équation de sa réaction avec l\'eau ?', [
+        o('ok', `HCOOH + H<sub>2</sub>O ⇄ HCOO<sup>${M}</sup> + ${H3Op}`), o('tot', `HCOOH + H<sub>2</sub>O → HCOO<sup>${M}</sup> + ${H3Op}`), o('ho', `HCOOH + H<sub>2</sub>O ⇄ HCOOH<sub>2</sub><sup>+</sup> + ${HOm}`)], 'ok',
+        { indices: { tot: 'Acide faible : réaction équilibrée, flèche ⇄.', ho: 'L\'acide cède un proton à l\'eau : il devient HCOO<sup>−</sup>.' }, solution: `HCOOH + H<sub>2</sub>O ⇄ HCOO<sup>${M}</sup> + ${H3Op}` }),
+      choix('L\'ammoniac NH<sub>3</sub> est une base faible. Quelle est l\'équation de sa réaction avec l\'eau ?', [
+        o('ok', `NH<sub>3</sub> + H<sub>2</sub>O ⇄ NH<sub>4</sub><sup>+</sup> + ${HOm}`), o('tot', `NH<sub>3</sub> + H<sub>2</sub>O → NH<sub>4</sub><sup>+</sup> + ${HOm}`), o('h3o', `NH<sub>3</sub> + H<sub>2</sub>O ⇄ NH<sub>2</sub><sup>${M}</sup> + ${H3Op}`)], 'ok',
+        { indices: { tot: 'Base faible : réaction équilibrée, flèche ⇄.', h3o: 'Une base capte un proton : NH<sub>3</sub> devient NH<sub>4</sub><sup>+</sup>.' }, solution: `NH<sub>3</sub> + H<sub>2</sub>O ⇄ NH<sub>4</sub><sup>+</sup> + ${HOm}` }),
+      choix('La base conjuguée d\'un acide faible est :', [o('f', 'une base faible'), o('F', 'une base forte'), o('r', 'rien : un acide faible n\'a pas de base conjuguée')], 'f',
+        { melanger: false, indices: { F: 'Une base forte n\'a pas d\'acide conjugué dans l\'eau.', r: 'C\'est l\'acide fort qui n\'a pas de base conjuguée dans l\'eau.' }, solution: 'Une base faible : elle réagit avec l\'eau de façon équilibrée.' }),
+    ]);
+    return c;
+  },
+
+  // ---------- 2. Ka et pKa ----------
+  (cours) => {
+    const c = cours.carte('2. Constante d\'acidité K<sub>a</sub> et pK<sub>a</sub>');
+    cours.ajouter(c, `<div class="cours-bloc">
+        <p>À chaque couple acide faible / base faible AH / A<sup>${M}</sup> correspond une <b>constante d'acidité</b>, constante de la réaction AH + H<sub>2</sub>O ⇄ A<sup>${M}</sup> + ${H3Op} :</p>
+        <div class="cle"><p class="ph-formule">${KA} = <span class="som-fr"><span>${ceq(H3Op)} × ${ceq('A<sup>' + M + '</sup>')}</span><span>${ceq('AH')}</span></span></p>
+          <p>Concentrations <b>à l'équilibre</b>, en ${UNITE} (divisées par c° = 1 ${UNITE}) : ${KA} est <b>sans dimension</b>. Les produits sont au numérateur, les réactifs au dénominateur ; <b>l'eau, le solvant, n'apparaît pas</b>. ${KA} ne dépend que de la température.</p>
+          <p class="ph-formule">${PKA} = ${M}log ${KA} &nbsp;⇔&nbsp; ${KA} = 10<sup>${M}${PKA}</sup></p></div>
+      </div>
+      ${COURS.exemple(`<p>Couple CH<sub>3</sub>COOH / CH<sub>3</sub>COO<sup>${M}</sup> : ${KA} = ${ceq(H3Op)} × ${ceq('CH<sub>3</sub>COO<sup>' + M + '</sup>')} / ${ceq('CH<sub>3</sub>COOH')} = 1,6 × 10<sup>${M}5</sup>.</p>
+        ${demo([`${PKA} = ${M}log ${KA}`, `= ${M}log(1,6 × 10<sup>${M}5</sup>)`, '= <span class="c">4,8</span>'])}
+        <p>Réciproque, démontrée dans l'éditeur d'équations :</p>`)}`);
+    EQ.demo(cours.ajouter(c, ''), {
+      etapes: DEMO_KA, g: G,
+      onFini: () => {
+        cours.ajouter(c, LIEN_EQ);
+        cours.aToi(c, [
+          { titre: 'Refais la manipulation', enonce: '<p class="er-consigne">Exprime K<sub>a</sub> à partir de la définition du pK<sub>a</sub>.</p>',
+            parties: [EQ.partie(EQ.exercice({ eq: 'pKa = - log(Ka)', g: G, cible: 'Ka', valeurs: valeursPKa, outils: ['log', 'pow10'],
+              aides: ['Enlève le signe − devant log : glisse l\'outil ×(−1) sur chaque membre, puis vérifie l\'étape.', 'Inverse le sens de l\'équation avec ⇄.', 'Applique 10<sup>x</sup>, la réciproque de log, aux deux membres.'] }),
+              { solution: `<p>${KA} = 10<sup>${M}${PKA}</sup></p>`, etapes: DEMO_KA, g: G })] },
+          { titre: `${H3O} à partir de ${KA}`, enonce: `<p class="er-consigne">Exprime ${H3O} à partir de l'expression de ${KA}.</p>`,
+            parties: [EQ.partie(EQ.exercice({ eq: 'Ka = h [b|a]', g: G, cible: 'h', valeurs: valeursKa, outils: [],
+              aides: ['Inverse le sens de l\'équation avec ⇄ pour avoir [H<sub>3</sub>O<sup>+</sup>] à gauche.', '[AH] divise : glisse-le de l\'autre côté du signe =.', '[A<sup>−</sup>] multiplie : glisse-le de l\'autre côté, il divisera.'] }),
+              { solution: `<p>${H3O} = ${KA} × [AH] / [A<sup>${M}</sup>]</p>`, etapes: DEMO_H, g: G })] },
+          { parties: [{ type: 'nombre', q: `Le couple HCOOH / HCOO<sup>${M}</sup> a pour ${KA} = 1,7 × 10<sup>${M}4</sup>. Calcule son ${PKA} (une décimale).`, label: `${PKA} =`, valeur: -Math.log10(1.7e-4), tol: .051, unite: CALC,
+            diag: v => diagPKa(v, -Math.log10(1.7e-4), 1.7e-4), solution: `${PKA} = ${M}log(1,7 × 10<sup>${M}4</sup>) = 3,8` }] },
+          { parties: [{ type: 'sci', q: `Le couple NH<sub>4</sub><sup>+</sup> / NH<sub>3</sub> a pour ${PKA} = 9,2. Calcule son ${KA}.`, label: `${KA} =`, valeur: Math.pow(10, -9.2), cs: 2, unite: CALC,
+            diag: v => diagKa(v, Math.pow(10, -9.2), 9.2), solution: `${KA} = 10<sup>${M}9,2</sup> = 6,3 × 10<sup>${M}10</sup>` }] },
+          choix(`Quelle est l'expression de ${KA} pour le couple HNO<sub>2</sub> / NO<sub>2</sub><sup>${M}</sup> ?`, [
+            o('ok', `${KA} = ${ceq(H3Op)} × ${ceq('NO<sub>2</sub><sup>' + M + '</sup>')} / ${ceq('HNO<sub>2</sub>')}`),
+            o('inv', `${KA} = ${ceq('HNO<sub>2</sub>')} / (${ceq(H3Op)} × ${ceq('NO<sub>2</sub><sup>' + M + '</sup>')})`),
+            o('eau', `${KA} = ${ceq(H3Op)} × ${ceq('NO<sub>2</sub><sup>' + M + '</sup>')} / (${ceq('HNO<sub>2</sub>')} × ${ceq('H<sub>2</sub>O')})`)], 'ok',
+            { indices: { inv: 'Les produits de la réaction avec l\'eau (A<sup>−</sup> et H<sub>3</sub>O<sup>+</sup>) sont au numérateur.', eau: 'L\'eau est le solvant : elle n\'apparaît pas dans l\'expression de K<sub>a</sub>.' },
+              solution: `HNO<sub>2</sub> + H<sub>2</sub>O ⇄ NO<sub>2</sub><sup>${M}</sup> + ${H3Op} : produits au numérateur, l'eau n'apparaît pas.` }),
+        ]);
+      },
+    });
+    return c;
+  },
+
+  // ---------- 3. Comparer la force ----------
+  (cours) => {
+    const c = cours.carte('3. Comparer la force des acides et des bases');
+    cours.ajouter(c, `<div class="cours-bloc">
+        <div class="cle"><p>Plus ${KA} est <b>grande</b> (plus ${PKA} est <b>petit</b>), plus l'acide réagit avec l'eau : <b>plus l'acide est fort</b>, et <b>plus sa base conjuguée est faible</b>.</p></div>
+        <div class="crs-defile"><table class="fab-echelle">
+          <thead><tr><th>Couple</th><th>${PKA}</th><th>${KA}</th></tr></thead>
+          <tbody><tr><td>H<sub>2</sub>O / ${HOm}</td><td>14</td><td>10<sup>${M}14</sup></td></tr>
+            <tr><td>NH<sub>4</sub><sup>+</sup> / NH<sub>3</sub></td><td>9,2</td><td>6,3 × 10<sup>${M}10</sup></td></tr>
+            <tr><td>CH<sub>3</sub>COOH / CH<sub>3</sub>COO<sup>${M}</sup></td><td>4,8</td><td>1,6 × 10<sup>${M}5</sup></td></tr>
+            <tr><td>${H3Op} / H<sub>2</sub>O</td><td>0</td><td>1</td></tr></tbody></table></div>
+        <p class="fab-sens">↓ acide de plus en plus fort (vers le bas) · ↑ base de plus en plus forte (vers le haut)</p>
+      </div>
+      ${COURS.exemple(`<p>Acide méthanoïque HCOOH (${PKA} = 3,8) et acide éthanoïque CH<sub>3</sub>COOH (${PKA} = 4,8) :</p>
+        ${demo(['3,8 < 4,8', '> le pK<sub>a</sub> le plus petit est celui de l\'acide le plus fort :', 'HCOOH est un acide plus fort que CH<sub>3</sub>COOH', '> donc sa base conjuguée est plus faible :', `CH<sub>3</sub>COO<sup>${M}</sup> est une base plus forte que HCOO<sup>${M}</sup>`])}`)}`);
+    cours.aToi(c, [
+      choix(`Acide hypochloreux HClO : ${PKA} = 7,4 ; acide méthanoïque HCOOH : ${KA} = 1,7 × 10<sup>${M}4</sup>. Quel est l'acide le plus fort ?`, [o('m', 'HCOOH'), o('h', 'HClO')], 'm',
+        { melanger: false, indices: { h: `Compare des grandeurs de même nature : ${KA}(HClO) = 10<sup>${M}7,4</sup> = 4,0 × 10<sup>${M}8</sup>, bien plus petite que 1,7 × 10<sup>${M}4</sup>.` },
+          solution: `${KA}(HClO) = 10<sup>${M}7,4</sup> = 4,0 × 10<sup>${M}8</sup> < 1,7 × 10<sup>${M}4</sup> : HCOOH est l'acide le plus fort.` }),
+      choix(`HIO : ${KA} = 2,5 × 10<sup>${M}11</sup> ; HCN : ${KA} = 4,9 × 10<sup>${M}10</sup>. Quelle est la base la plus forte ?`, [o('io', `IO<sup>${M}</sup>`), o('cn', `CN<sup>${M}</sup>`)], 'io',
+        { melanger: false, indices: { cn: 'HCN a la plus grande K<sub>a</sub> : c\'est l\'acide le plus fort, donc sa base conjuguée est la plus faible.' },
+          solution: `${KA}(HCN) > ${KA}(HIO) : HCN est l'acide le plus fort, donc IO<sup>${M}</sup> est la base la plus forte.` }),
+      choix('Classe les acides du plus fort au plus faible : NH<sub>4</sub><sup>+</sup> (pK<sub>a</sub> = 9,2), CH<sub>3</sub>COOH (4,8), HCOOH (3,8).', [
+        o('ok', 'HCOOH, CH<sub>3</sub>COOH, NH<sub>4</sub><sup>+</sup>'), o('inv', 'NH<sub>4</sub><sup>+</sup>, CH<sub>3</sub>COOH, HCOOH')], 'ok',
+        { melanger: false, indices: { inv: 'Plus le pK<sub>a</sub> est petit, plus l\'acide est fort.' }, solution: 'Du pK<sub>a</sub> le plus petit au plus grand : HCOOH, CH<sub>3</sub>COOH, NH<sub>4</sub><sup>+</sup>.' }),
+    ]);
+    return c;
+  },
+
+  // ---------- À retenir ----------
+  (cours) => {
+    const c = cours.carte('À retenir');
+    cours.ajouter(c, `<div class="cle"><p><b class="cle-titre">Acide faible.</b> AH + H<sub>2</sub>O ⇄ A<sup>${M}</sup> + ${H3Op} (réaction équilibrée) ; sa base conjuguée est faible.</p></div>
+      <div class="cle"><p><b class="cle-titre">Constante d'acidité.</b> ${KA} = ${ceq(H3Op)} × ${ceq('A<sup>' + M + '</sup>')} / ${ceq('AH')}, sans dimension, ne dépend que de T ; l'eau n'apparaît pas.</p>
+        <p>${PKA} = ${M}log ${KA} ⇔ ${KA} = 10<sup>${M}${PKA}</sup> ; ${H3O} = ${KA} × [AH] / [A<sup>${M}</sup>].</p></div>
+      <div class="cle"><p><b class="cle-titre">Force.</b> ${KA} grande, ${PKA} petit : acide plus fort, base conjuguée plus faible.</p></div>
+      <div class="er-actions">
+        <a class="btn-primary" style="text-decoration:none" href="module_2b_cours.html">Cours : produit ionique de l'eau →</a>
+        <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#ka">Fiche récapitulative</a>
+      </div>`);
+    return c;
+  },
+]);
+
+FAB.menu('module_2a_cours');
+</script>
+</body>
+</html>

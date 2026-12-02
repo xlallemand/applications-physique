@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 4 : questions, calculer un pH — Force des acides et des bases</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../transformations-acide-base/modules/tab.css">
+<link rel="stylesheet" href="fab.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../transformations-acide-base/modules/tab.js"></script>
+<script src="fab.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div id="app"></div>
+</div>
+
+<script>
+/* ============================================================
+   10 questions tirées au hasard : pH d'acides et de bases forts,
+   acide sulfurique, acide faible (concentrations, τ, équation du second
+   degré, Ka à partir du pH), acide fort ou faible.
+   ============================================================ */
+const { fmt, sci, cs, hasard, entre, demo, diagPH } = TAB;
+const { H3O, HO, KA, PKA, KE, UNITE, CALC, rac } = FAB;
+const M = TAB.MOINS;
+const o = (id, label) => ({ id, label });
+const H3Op = 'H<sub>3</sub>O<sup>+</sup>';
+const conc = () => hasard([1.0, 1.5, 2.0, 2.5, 4.0, 5.0, 8.0]) * Math.pow(10, -entre(2, 4));
+const ACIDES = [
+  { a: 'HCOOH', b: `HCOO<sup>${M}</sup>`, nom: 'acide méthanoïque', pKa: 3.8 },
+  { a: 'CH<sub>3</sub>COOH', b: `CH<sub>3</sub>COO<sup>${M}</sup>`, nom: 'acide éthanoïque', pKa: 4.8 },
+  { a: 'C<sub>6</sub>H<sub>5</sub>COOH', b: `C<sub>6</sub>H<sub>5</sub>COO<sup>${M}</sup>`, nom: 'acide benzoïque', pKa: 4.2 },
+  { a: 'CH<sub>3</sub>CH(OH)COOH', b: `CH<sub>3</sub>CH(OH)COO<sup>${M}</sup>`, nom: 'acide lactique', pKa: 3.9 },
+];
+// [H3O+] d'un acide faible : racine positive de h² + Ka h − Ka c = 0
+const hFaible = (c, Ka) => (-Ka + Math.sqrt(Ka * Ka + 4 * Ka * c)) / 2;
+
+function acideFort() {
+  const a = hasard(['acide chlorhydrique', 'acide nitrique', 'acide bromhydrique']), c = conc(), ph = -Math.log10(c);
+  return { theme: 'pH d\'un acide fort', parties: [{ type: 'nombre', q: `Solution d'${a} de concentration c = ${sci(c, 2)} ${UNITE}. Calcule son pH (une décimale).`,
+    label: 'pH =', valeur: ph, tol: .051, unite: CALC, diag: v => diagPH(v, ph, c), indice: `Acide fort : ${H3O} = c.`,
+    solution: `Acide fort : ${H3O} = c, pH = ${M}log(${sci(c, 2)}) = ${fmt(ph, 1)}` }] };
+}
+function sulfurique() {
+  const c = conc(), ph = -Math.log10(2 * c);
+  return { theme: 'Acide sulfurique', parties: [{ type: 'nombre', q: `Solution d'acide sulfurique H<sub>2</sub>SO<sub>4</sub> de concentration c = ${sci(c, 2)} ${UNITE}. Calcule son pH (une décimale).`,
+    label: 'pH =', valeur: ph, tol: .051, unite: CALC,
+    diag: v => (Math.abs(v + Math.log10(c)) < .06 ? `H<sub>2</sub>SO<sub>4</sub> + 2 H<sub>2</sub>O → 2 ${H3Op} + SO<sub>4</sub><sup>2${M}</sup> : ${H3O} = 2c.` : diagPH(v, ph, 2 * c)),
+    solution: demo([`${H3O} = 2c = ${sci(2 * c, 2)} ${UNITE}`, `pH = ${M}log(${sci(2 * c, 2)}) = <span class="c">${fmt(ph, 1)}</span>`]) }] };
+}
+function baseForte() {
+  const c = conc(), h = 1e-14 / c, ph = -Math.log10(h);
+  return { theme: 'pH d\'une base forte', parties: [{ type: 'nombre', q: `Solution de soude de concentration c = ${sci(c, 2)} ${UNITE}. Calcule son pH (une décimale).`,
+    label: 'pH =', valeur: ph, tol: .051, unite: CALC,
+    diag: v => (Math.abs(v + Math.log10(c)) < .06 ? `Tu as calculé ${M}log c, comme pour un acide. Ici ${HO} = c, puis ${H3O} = ${KE} / ${HO}.` : diagPH(v, ph, h)),
+    solution: demo([`${HO} = c = ${sci(c, 2)} ${UNITE}`, `${H3O} = 1,0 × 10<sup>${M}14</sup> / ${sci(c, 2)} = ${sci(h, 2)} ${UNITE}`, `pH = <span class="c">${fmt(ph, 1)}</span>`]) }] };
+}
+function soudeC() {
+  const ph = entre(95, 125) / 10, h = Math.pow(10, -ph), c = 1e-14 / h;
+  return { theme: 'Concentration d\'une base forte', parties: [{ type: 'sci', q: `Une solution de soude a un pH de ${fmt(ph, 1)}. Calcule sa concentration c.`, label: 'c =', unite: UNITE + ' ' + CALC, valeur: c, cs: 2,
+    diag: v => (TAB.proche(v, h, .03) ? `C'est ${H3O}. Pour une base forte, c = ${HO} = ${KE} / ${H3O}.` : null),
+    solution: demo([`${H3O} = 10<sup>${M}${fmt(ph, 1)}</sup> = ${sci(h, 2)} ${UNITE}`, `c = ${HO} = 10<sup>${M}14</sup> / ${sci(h, 2)} = <span class="c">${sci(c, 2)} ${UNITE}</span>`]) }] };
+}
+// acide faible dont on connaît c et le pH (arrondi au dixième) : concentrations, τ, Ka
+function faibleAvecPH() {
+  const A = hasard(ACIDES), c = hasard([1.0, 2.0, 5.0]) * Math.pow(10, -entre(2, 3)), ph = +(-Math.log10(hFaible(c, Math.pow(10, -A.pKa)))).toFixed(1), h = Math.pow(10, -ph);
+  return { A, c, ph, h };
+}
+function concentrations() {
+  const { A, c, ph, h } = faibleAvecPH();
+  return { theme: 'Acide faible : concentrations', enonce: `<p>Solution d'${A.nom} ${A.a} de concentration apportée c = ${sci(c, 2)} ${UNITE} ; pH = ${fmt(ph, 1)}.</p>`, parties: [
+    { type: 'sci', q: `Calcule [${A.b}].`, label: `[${A.b}] =`, unite: UNITE, valeur: h, cs: 2, diag: v => (TAB.proche(v, c, .03) ? `L'acide est faible : [${A.b}] = ${H3O} = 10<sup>${M}pH</sup>, pas c.` : null),
+      solution: `D'après le tableau d'avancement, [${A.b}] = ${H3O} = 10<sup>${M}${fmt(ph, 1)}</sup> = ${sci(h, 2)} ${UNITE}` },
+    { type: 'sci', q: `Calcule [${A.a}].`, label: `[${A.a}] =`, unite: UNITE + ' ' + CALC, valeur: c - h, cs: 2, diag: v => (TAB.proche(v, h, .03) ? `[${A.a}] = c ${M} ${H3O}.` : null),
+      solution: `[${A.a}] = c ${M} ${H3O} = ${sci(c, 2)} ${M} ${sci(h, 2)} = ${sci(c - h, 2)} ${UNITE}` }] };
+}
+function tauPH() {
+  const { A, c, ph, h } = faibleAvecPH(), tau = h / c;
+  return { theme: 'Taux d\'avancement à partir du pH', parties: [{ type: 'nombre', q: `Solution d'${A.nom} de concentration c = ${sci(c, 2)} ${UNITE}, pH = ${fmt(ph, 1)}. Calcule τ = ${H3O} / c (deux chiffres significatifs).`,
+    label: 'τ =', valeur: tau, rel: .04, unite: CALC, affiche: cs(tau, 2), diag: v => (TAB.proche(v, 1 / tau, .05) ? 'C\'est l\'inverse : τ = x<sub>f</sub> / x<sub>max</sub> = [H<sub>3</sub>O<sup>+</sup>] / c.' : null),
+    solution: demo([`τ = <span class="som-fr"><span>x<sub>f</sub></span><span>x<sub>max</sub></span></span> = <span class="som-fr"><span>${H3O} × V</span><span>c × V</span></span>`, `= ${sci(h, 2)} / ${sci(c, 2)}`, `= <span class="c">${cs(tau, 2)}</span>`, '> τ < 1 : acide faible']) }] };
+}
+function kaPH() {
+  const { A, c, ph, h } = faibleAvecPH(), Ka = h * h / (c - h);
+  return { theme: 'Constante d\'acidité à partir du pH', parties: [{ type: 'sci', q: `Solution d'${A.nom} de concentration c = ${sci(c, 2)} ${UNITE}, pH = ${fmt(ph, 1)}. Calcule ${KA} = ${H3O}<sup>2</sup> / (c ${M} ${H3O}).`,
+    label: `${KA} =`, unite: CALC, valeur: Ka, cs: 2, rel: .04, diag: v => (TAB.proche(v, h * h / c, .02) ? `Tu as remplacé c ${M} ${H3O} par c : garde c ${M} ${H3O}.` : TAB.proche(v, h / (c - h), .03) ? `Au numérateur : ${H3O} × [A<sup>${M}</sup>] = ${H3O}<sup>2</sup>.` : null),
+    solution: demo([`${KA} = <span class="som-fr"><span>${H3O}<sup>2</sup></span><span>c ${M} ${H3O}</span></span>`, `= (${sci(h, 2)})<sup>2</sup> / (${sci(c, 2)} ${M} ${sci(h, 2)})`, `= <span class="c">${sci(Ka, 2)}</span>`]) }] };
+}
+function secondDegre() {
+  const A = hasard(ACIDES), c = hasard([1.0, 2.0, 5.0]) * Math.pow(10, -entre(2, 3)), Ka = Math.pow(10, -A.pKa), h = hFaible(c, Ka), neg = (-Ka - Math.sqrt(Ka * Ka + 4 * Ka * c)) / 2;
+  return { theme: 'Acide faible : équation du second degré', enonce: `<p>Solution d'${A.nom} de concentration c = ${sci(c, 2)} ${UNITE}, ${PKA} = ${fmt(A.pKa, 1)}. [H<sub>3</sub>O<sup>+</sup>] = h vérifie h<sup>2</sup> + ${KA} h ${M} ${KA} c = 0.</p>`, parties: [
+    { type: 'sci', q: 'Calcule h, la racine positive.', label: 'h =', unite: UNITE + ' ' + CALC, valeur: h, cs: 2,
+      diag: v => (v < 0 || TAB.proche(v, -neg, .03) ? 'C\'est (au signe près) la racine négative : garde la racine positive.' : TAB.proche(v, Math.sqrt(Ka * c), .02) && !TAB.proche(h, Math.sqrt(Ka * c), .03) ? `Tu as remplacé c ${M} h par c : ce n'est pas justifié ici, résous l'équation du second degré.` : null),
+      solution: demo([`${KA} = 10<sup>${M}${fmt(A.pKa, 1)}</sup> = ${sci(Ka, 2)}`, `Δ = ${KA}<sup>2</sup> + 4 ${KA} c = ${sci(Ka * Ka + 4 * Ka * c, 3)}`, `h = (${M}${KA} + ${rac('Δ')}) / 2`, `= <span class="c">${sci(h, 2)} ${UNITE}</span>`]) },
+    { type: 'nombre', q: 'Calcule le pH (une décimale).', label: 'pH =', unite: CALC, valeur: -Math.log10(h), tol: .051, diag: v => (Math.abs(v + Math.log10(c)) < .06 ? `C'est le pH d'un acide fort de même concentration : utilise h.` : diagPH(v, -Math.log10(h), h)),
+      solution: `pH = ${M}log(${sci(h, 2)}) = ${fmt(-Math.log10(h), 1)}` }] };
+}
+function fortOuFaible() {
+  const fort = Math.random() < .5, A = hasard(ACIDES), c = hasard([1.0, 2.0, 5.0]) * Math.pow(10, -entre(2, 3));
+  const ph = fort ? +(-Math.log10(c)).toFixed(1) : +(-Math.log10(hFaible(c, Math.pow(10, -A.pKa)))).toFixed(1);
+  return { theme: 'Acide fort ou faible ?', parties: [{ type: 'choix', melanger: false, colonne: true, q: `Une solution d'un acide AH de concentration c = ${sci(c, 2)} ${UNITE} a un pH de ${fmt(ph, 1)}. L'acide est-il fort ?`,
+    options: [o('f', `oui : pH = ${M}log c, ${H3O} = c`), o('fa', `non : pH > ${M}log c, ${H3O} < c`)], bonne: fort ? 'f' : 'fa',
+    indice: `Calcule le pH qu'aurait un acide fort : ${M}log c = ${fmt(-Math.log10(c), 1)}.`,
+    solution: `${M}log c = ${fmt(-Math.log10(c), 1)} ; ${fort ? 'le pH est égal : réaction totale, acide fort' : 'le pH est plus grand : la réaction n\'est pas totale, acide faible'}.` }] };
+}
+
+TAB.serie({
+  app: document.getElementById('app'), badge: 'MODULE 4 · QUESTIONS', titre: 'Calculer un pH',
+  intro: '<p class="er-contexte">pH d\'acides et de bases forts, acide sulfurique, acide faible : concentrations, taux d\'avancement, K<sub>a</sub>, équation du second degré. Calculatrice indispensable.</p>',
+  questions: () => [acideFort(), sulfurique(), baseForte(), soudeC(), fortOuFaible(), concentrations(), tauPH(), kaPH(), secondDegre(), acideFort()],
+  revoir: { href: 'module_4a_cours.html', label: 'Revoir le cours' },
+  suite: { href: 'fiche_4.html', label: 'Fiche récapitulative →' },
+});
+FAB.menu('module_4_questions');
+</script>
+</body>
+</html>

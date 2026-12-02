@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : simulateur, effet Venturi — Mouvements d'un fluide</title>
+<meta name="description" content="Tube de Venturi, pulvérisateur, trompe à eau et aile d'avion : particules, vitesses et pressions ; débit constant et section qui diminue, la vitesse augmente, la pression diminue.">
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/bulle.css">
+<link rel="stylesheet" href="mf.css">
+<link rel="stylesheet" href="../../assets/plein-ecran.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/plein-ecran.js"></script>
+<script src="../../assets/bulle.js"></script>
+<script src="../../cinematique/modules/vecteurs.js"></script>
+<script src="mf.js"></script>
+<script src="sim.js"></script>
+<script src="venturi.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<!-- Écran unique : la figure à gauche, le panneau à onglets à droite -->
+<div class="er-page mf-sim-page" id="zone"></div>
+
+<script>
+MF.menu('module_3_simulation');
+MF.simVenturi(document.getElementById('zone'));
+PLEIN.bouton();
+</script>
+</body>
+</html>
