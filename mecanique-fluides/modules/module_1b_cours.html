@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : poussée d'Archimède — Mouvements d'un fluide</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="mf.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="../../cinematique/modules/vecteurs.js"></script>
+<script src="mf.js"></script>
+<script src="figures.js"></script>
+<script src="archimede.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 1 · COURS 2 / 3</span>
+    <h2 class="er-titre">Poussée d'Archimède</h2>
+    <p class="er-contexte">Un corps plongé dans un fluide est poussé vers le haut : c'est la <b>poussée d'Archimède</b>. On voit d'où elle vient (les <b>forces de pression</b>), puis son <b>expression vectorielle</b> : <span class="vec-nom">π</span> = −ρ<sub>fluide</sub> V<sub>immergé</sub> <span class="vec-nom">g</span>.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 1b : poussée d'Archimède.
+   1. Origine : animation (modules/archimede.js) : la boule sort de l'eau,
+      la zone qu'elle occupait apparaît en pointillés, remplie d'eau en
+      équilibre ; « À toi » : pourquoi la résultante est vers le haut,
+      ce que compense π⃗
+   2. Expression π⃗ = −ρ_fluide V_immergé g⃗, caractéristiques, volumes en
+      m³ ; exemple : cylindre de peuplier dans l'eau de mer (3,14 × 10³ N) ;
+      « À toi » : boule de 2,0 L, caillou en cm³, sens de π⃗
+   Valeurs vérifiées par un script.
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { fmt, sci, proche, fr, demo, V, CALC, figBecher, figCylindre, archimede, rho } = MF;
+const c = h => `<span class="c">${h}</span>`;
+const PI = V('π'), G = V('g');
+
+/* ---------- 1. Origine ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. D\'où vient la poussée d\'Archimède ?');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Un corps immergé subit les forces de pression du fluide sur toute sa surface. La pression <b>augmente avec la profondeur</b> : les forces sur le bas du corps sont plus grandes que celles sur le haut.</p>
+      <div class="cle"><p><b class="cle-titre">Origine.</b> La résultante des forces de pression exercées par le fluide sur le corps est dirigée vers le haut : c'est la <b>poussée d'Archimède</b> ${PI}.</p></div>
+      <p>Pour trouver sa valeur, sors la boule de l'eau : à sa place, il y a de l'eau, et les forces de pression autour ne changent pas.</p>
+      ${archimede()}
+      <div class="cle"><p>La zone en pointillés (le <b>fluide déplacé</b>) est en équilibre : ${PI} compense son poids. La poussée d'Archimède est l'<b>opposé du poids du fluide déplacé</b>.</p></div>
+    </div>`);
+  c_.aToi(carte, [
+    { titre: 'Le sens de la poussée', parties: [{ type: 'choix', q: 'Pourquoi la résultante des forces de pression sur la boule est-elle dirigée vers le haut ?', colonne: true, melanger: false,
+      options: [{ id: 'p', label: 'La pression de l\'eau est plus grande en bas de la boule qu\'en haut.' }, { id: 'l', label: 'La boule est plus légère que l\'eau.' }, { id: 'c', label: 'L\'eau appuie seulement sous la boule.' }], bonne: 'p',
+      indices: { l: 'La poussée existe même pour un corps qui coule (une pierre) : elle vient des forces de pression.', c: 'L\'eau appuie sur toute la surface de la boule, perpendiculairement à la surface, mais plus fort en bas.' },
+      solution: '<p>La pression augmente avec la profondeur : les forces du bas l\'emportent, la résultante est vers le haut.</p>' }] },
+    { titre: 'Le fluide déplacé', parties: [{ type: 'choix', q: `L'eau de la zone en pointillés est en équilibre. La poussée ${PI} compense donc :`, colonne: true, melanger: false,
+      options: [{ id: 'e', label: 'le poids de l\'eau qui occupe la place de la boule' }, { id: 'b', label: 'le poids de la boule' }, { id: 'a', label: 'la force pressante de l\'air sur la surface de l\'eau' }], bonne: 'e',
+      indices: { b: 'La boule n\'est plus là : c\'est l\'eau de la zone en pointillés qui est en équilibre, soumise à son poids et à la poussée.', a: 'Regarde les deux forces dessinées sur la zone en pointillés : la poussée et le poids de cette eau.' },
+      solution: `<p>${PI} = −${V('P', 'eau')} : la poussée est l'opposé du poids du fluide déplacé.</p>` }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Expression ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Expression de la poussée d\'Archimède');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Le poids du fluide déplacé vaut m<sub>fluide</sub> ${G} = ρ<sub>fluide</sub> V<sub>immergé</sub> ${G}.</p>
+      <div class="cle"><p><b class="cle-titre">Poussée d'Archimède.</b> La poussée d'Archimède est l'opposé du poids du fluide déplacé par le corps :</p>
+        <p class="crs-formule">${PI} = −ρ<sub>fluide</sub> × V<sub>immergé</sub> × ${G}</p>
+        <p>ρ<sub>fluide</sub> : masse volumique du fluide en <b>kg·m<sup>−3</sup></b> ; V<sub>immergé</sub> : volume du corps immergé (volume de fluide déplacé) en <b>m<sup>3</sup></b> ; g en N·kg<sup>−1</sup>.</p>
+        <p>${PI} est <b>verticale</b>, dirigée <b>vers le haut</b> (sens opposé à ${G}), de valeur π = ρ<sub>fluide</sub> × V<sub>immergé</sub> × g (en N).</p></div>
+      <p class="crs-attention"><b>Volumes en m<sup>3</sup></b> : 1 m<sup>3</sup> = 1 000 L ; 1 L = 1 dm<sup>3</sup> = 10<sup>−3</sup> m<sup>3</sup> ; 1 cm<sup>3</sup> = 1 mL = 10<sup>−6</sup> m<sup>3</sup>. (Avec ρ en kg·L<sup>−1</sup> et V en L, les unités sont aussi compatibles.)</p>
+      ${figBecher({ pi: true, pres: false, aria: 'Corps immergé : la poussée d\'Archimède est verticale, vers le haut, appliquée au centre du corps' })}
+    </div>
+    ${exemple(`${figCylindre()}<p>Un cylindre de peuplier (H = 1,25 m, S = 0,250 m²) est totalement immergé dans l'eau de mer (ρ<sub>mer</sub> = 1 025 kg·m<sup>−3</sup>). Expression vectorielle et valeur de la poussée d'Archimède :</p>
+      ${demo([`${PI} = −m<sub>eau déplacée</sub> ${G} = −ρ<sub>mer</sub> V<sub>cylindre</sub> ${G}`, '> valeur (une valeur est positive), avec V<sub>cylindre</sub> = S × H :', 'π = ρ<sub>mer</sub> × S × H × g', '= 1 025 × 0,250 × 1,25 × 9,81',
+        `≈ ${c('3,14 × 10<sup>3</sup> N')}`, '> unités : kg·m<sup>−3</sup> × m² × m × N·kg<sup>−1</sup> = N'])}`)}`);
+  const L = hasard([2.0, 1.5, 3.0]), cm3 = hasard([150, 250, 80]);
+  c_.aToi(carte, [
+    { titre: 'Une boule dans l\'eau', enonce: `<p>Une boule de volume V = ${fmt(L)} L est totalement immergée dans l'eau (ρ<sub>eau</sub> = 1,00 × 10<sup>3</sup> kg·m<sup>−3</sup>, g = 9,81 N·kg<sup>−1</sup>).</p>`,
+      parties: [{ type: 'nombre', q: 'Calcule la valeur de la poussée d\'Archimède (3 chiffres significatifs).', label: 'π =', valeur: 1000 * L * 1e-3 * 9.81, rel: .01, signe: false, unite: 'N' + CALC,
+        diag: x => (proche(x, 1000 * L * 9.81, .02) ? `Le volume doit être en m<sup>3</sup> : ${fmt(L)} L = ${sci(L * 1e-3, 2)} m<sup>3</sup>.` : proche(x, L, .05) ? 'Multiplie aussi par g = 9,81 N·kg<sup>−1</sup>.' : 'π = ρ<sub>eau</sub> × V × g.'),
+        solution: demo([`V = ${fmt(L)} L = ${sci(L * 1e-3, 2)} m<sup>3</sup>`, 'π = ρ<sub>eau</sub> × V × g', `= 1,00 × 10<sup>3</sup> × ${sci(L * 1e-3, 2)} × 9,81`, `= ${c(fmt(+(L * 9.81).toPrecision(3)) + ' N')}`]) }] },
+    { titre: 'Un caillou', enonce: `<p>Un caillou de volume ${cm3} cm<sup>3</sup> repose au fond d'une rivière (ρ<sub>eau</sub> = 1,00 × 10<sup>3</sup> kg·m<sup>−3</sup>).</p>`,
+      parties: [{ type: 'nombre', q: 'Calcule la valeur de la poussée d\'Archimède qu\'il subit (3 chiffres significatifs).', label: 'π =', valeur: 1000 * cm3 * 1e-6 * 9.81, rel: .01, signe: false, unite: 'N' + CALC,
+        diag: x => (proche(x, 1000 * cm3 * 1e-3 * 9.81, .02) ? '1 cm<sup>3</sup> = 10<sup>−6</sup> m<sup>3</sup> (et pas 10<sup>−3</sup>).' : proche(x, 1000 * cm3 * 9.81, .02) ? `Le volume doit être en m<sup>3</sup> : ${cm3} cm<sup>3</sup> = ${sci(cm3 * 1e-6, 2)} m<sup>3</sup>.` : 'π = ρ<sub>eau</sub> × V × g, V en m<sup>3</sup>.'),
+        solution: demo([`V = ${cm3} cm<sup>3</sup> = ${sci(cm3 * 1e-6, 2)} m<sup>3</sup>`, 'π = ρ<sub>eau</sub> × V × g', `= 1,00 × 10<sup>3</sup> × ${sci(cm3 * 1e-6, 2)} × 9,81`, `= ${c(fmt(+(cm3 * 1e-3 * 9.81).toPrecision(3)) + ' N')}`]) },
+        { type: 'choix', q: `D'après ${PI} = −ρ<sub>eau</sub> V ${G}, le vecteur ${PI} est :`, colonne: true, melanger: false,
+          options: [{ id: 'h', label: 'vertical, vers le haut' }, { id: 'b', label: 'vertical, vers le bas' }, { id: 'n', label: 'de même sens que le vecteur g' }], bonne: 'h',
+          indices: { b: `Le signe « − » : ${PI} est de sens opposé à ${G}, qui est vers le bas.`, n: `Le signe « − » indique le sens opposé à ${G}.` },
+          solution: `<p>Le signe « − » : ${PI} est de sens opposé à ${G} : verticale, vers le haut.</p>` }] },
+  ]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p><b>Origine</b> : la pression augmente avec la profondeur ; la résultante des forces de pression sur un corps immergé est dirigée vers le haut.</p></div>
+    <div class="cle"><p>La poussée d'Archimède est l'<b>opposé du poids du fluide déplacé</b> :</p><p class="crs-formule">${PI} = −ρ<sub>fluide</sub> × V<sub>immergé</sub> × ${G}</p>
+      <p>verticale, vers le haut, π = ρ<sub>fluide</sub> V<sub>immergé</sub> g ; ρ en kg·m<sup>−3</sup>, V en m<sup>3</sup>.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1c_cours.html">Cours suivant : flotter ou couler →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#archimede">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+MF.menu('module_1b_cours');
+</script>
+</body>
+</html>

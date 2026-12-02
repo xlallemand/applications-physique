@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : les applications — Mouvements d'un fluide</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="mf.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="../../cinematique/modules/vecteurs.js"></script>
+<script src="mf.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 3 · COURS 2 / 2</span>
+    <h2 class="er-titre">Les applications de l'effet Venturi</h2>
+    <p class="er-contexte">Pulvérisateur de parfum, trompe à eau, aile d'avion : trois applications de l'effet Venturi, toutes expliquées par la <b>même chaîne</b> : débit constant + section ↘ → v ↗ → P ↘.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 3b : applications de l'effet Venturi.
+   1. Pulvérisateur et trompe à eau (figures du cours) ; « À toi » :
+      où la pression est-elle la plus faible, pourquoi le liquide monte,
+      pourquoi l'air est aspiré
+   2. Aile d'avion : lignes de courant resserrées au-dessus, v plus grande,
+      P plus faible : portance ; idée fausse des « temps de parcours égaux » ;
+      lien vers le simulateur (#aile) ; « À toi » : sens de la portance,
+      calcul d'une force F = ΔP × S
+   Valeurs vérifiées par un script.
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { fmt, sci, proche, fr, demo, CALC, figPulve, figTrompe, figAile } = MF;
+const c = h => `<span class="c">${h}</span>`;
+const MS = 'm·s<sup>−1</sup>';
+
+/* ---------- 1. Pulvérisateur et trompe à eau ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Pulvérisateur et trompe à eau');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="mf-applis">
+        <div class="mf-appli"><p><b>Pulvérisateur de parfum.</b> On presse la poire : l'air est poussé dans un tube qui se resserre en B, juste au-dessus du tube plongeur. Débit d'air constant + section ↘ → la vitesse de l'air augmente en B → sa pression y devient plus faible que P<sub>atm</sub>. Le liquide, poussé par la pression atmosphérique à sa surface, <b>monte</b> dans le tube et il est <b>pulvérisé</b> par le jet d'air.</p>${figPulve()}</div>
+        <div class="mf-appli"><p><b>Trompe à eau.</b> L'eau du robinet passe dans un rétrécissement B. Débit d'eau constant + section ↘ → la vitesse de l'eau augmente → sa pression devient plus faible que celle de l'air de la fiole. L'air de la fiole est <b>aspiré</b> et entraîné par l'eau : on fait le vide dans la fiole (filtration sous vide, au laboratoire).</p>${figTrompe()}</div>
+      </div>
+      <div class="ph-lien-app"><p>Presse la poire, ouvre le robinet : regarde le liquide monter et les bulles d'air aspirées.</p><a class="btn-small" href="module_3_simulation.html#pulverisateur">Simulateur : effet Venturi</a></div>
+    </div>`);
+  c_.aToi(carte, [
+    { titre: 'Le pulvérisateur', parties: [
+      { type: 'choix', q: 'Pourquoi le liquide monte-t-il dans le tube plongeur ?', colonne: true, melanger: false,
+        options: [{ id: 'ok', label: 'En B, l\'air va vite, sa pression est plus faible que la pression atmosphérique qui pousse sur le liquide.' }, { id: 'asp', label: 'L\'air pousse le liquide vers le haut en passant dans le tube plongeur.' }, { id: 'pl', label: 'En B, l\'air est comprimé, sa pression est plus grande.' }], bonne: 'ok',
+        indices: { asp: 'L\'air ne passe pas dans le tube plongeur : il passe au-dessus, très vite.', pl: 'Dans le rétrécissement, la vitesse augmente : d\'après la relation de Bernoulli, la pression diminue.' },
+        solution: '<p>P<sub>B</sub> < P<sub>atm</sub> : la pression atmosphérique sur la surface du liquide le pousse vers le haut.</p>' }] },
+    { titre: 'La trompe à eau', parties: [
+      { type: 'choix', q: 'Où la pression de l\'eau est-elle la plus faible dans la trompe ?', melanger: false,
+        options: [{ id: 'B', label: 'dans le rétrécissement B' }, { id: 'r', label: 'à l\'arrivée du robinet' }, { id: 's', label: 'à la sortie, en bas' }], bonne: 'B',
+        indices: { r: 'La section y est grande : la vitesse est faible, la pression plus grande.', s: 'La pression la plus faible est là où la vitesse est la plus grande : dans la partie la plus étroite.' },
+        solution: '<p>Dans le rétrécissement : la vitesse y est la plus grande, la pression la plus faible ; c\'est là que l\'air de la fiole est aspiré.</p>' }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Aile d'avion ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. La portance d\'une aile d\'avion');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      ${figAile()}
+      <p>Dans le référentiel de l'avion, l'air arrive sur l'aile. Au-dessus de l'aile (extrados), les lignes de courant se <b>resserrent</b> : entre deux lignes de courant, le débit est constant, donc l'air va <b>plus vite</b> au-dessus qu'en dessous (intrados). D'après la relation de Bernoulli, la pression est <b>plus faible au-dessus</b> : la différence de pression pousse l'aile vers le haut, c'est la <b>portance</b>.</p>
+      <div class="cle"><p>Débit constant entre deux lignes de courant + lignes resserrées au-dessus → v ↗ au-dessus → P ↘ au-dessus → <b>portance</b> vers le haut. Elle augmente avec la vitesse de l'avion et avec l'incidence de l'aile.</p></div>
+      <p class="crs-attention"><b>Idée fausse :</b> l'air du dessus ne va pas plus vite « pour rejoindre » l'air du dessous au bord de fuite. Dans le simulateur, les particules lâchées ensemble montrent que celles du dessus arrivent <b>avant</b> celles du dessous.</p>
+      <div class="ph-lien-app"><p>Suis les particules autour de l'aile, règle la vitesse et l'incidence.</p><a class="btn-small" href="module_3_simulation.html#aile">Simulateur : aile d'avion</a></div>
+    </div>
+    ${exemple(`<p>L'air passe à 70 ${MS} sur le dessus d'une aile et à 60 ${MS} dessous (ρ<sub>air</sub> = 1,2 kg·m<sup>−3</sup>, aile horizontale, de surface S = 16 m²). Différence de pression et force qui en résulte :</p>
+      ${demo(['P<sub>dessous</sub> − P<sub>dessus</sub> = ½ ρ<sub>air</sub> (v<sub>dessus</sub>² − v<sub>dessous</sub>²)', '= 0,5 × 1,2 × (70² − 60²)', `= ${c('7,8 × 10<sup>2</sup> Pa')}`,
+        'F = (P<sub>dessous</sub> − P<sub>dessus</sub>) × S', '= 780 × 16', `≈ ${c('1,2 × 10<sup>4</sup> N')}`, '> de quoi porter un avion d\'environ 1,3 tonne.'])}`)}`);
+  const vh = hasard([60, 80, 90]), vb = vh - hasard([10, 15]), S = hasard([12, 20]), dP = .6 * (vh * vh - vb * vb), F = dP * S;
+  c_.aToi(carte, [
+    { titre: 'Le sens de la portance', parties: [{ type: 'choix', q: 'Sur une aile d\'avion en vol, la pression de l\'air est :', colonne: true, melanger: false,
+      options: [{ id: 'ok', label: 'plus faible au-dessus qu\'en dessous' }, { id: 'inv', label: 'plus forte au-dessus qu\'en dessous' }, { id: 'eg', label: 'la même au-dessus et en dessous' }], bonne: 'ok',
+      indices: { inv: 'L\'air va plus vite au-dessus : d\'après la relation de Bernoulli, sa pression y est plus faible.', eg: 'Si les pressions étaient égales, il n\'y aurait pas de portance.' },
+      solution: '<p>Air plus rapide au-dessus → pression plus faible au-dessus → force vers le haut.</p>' }] },
+    { titre: 'Calculer la portance', enonce: `<p>L'air passe à ${vh} ${MS} sur le dessus d'une aile et à ${vb} ${MS} dessous ; ρ<sub>air</sub> = 1,2 kg·m<sup>−3</sup> ; surface des ailes S = ${S} m².</p>`,
+      parties: [{ type: 'nombre', q: 'Calcule la différence de pression P<sub>dessous</sub> − P<sub>dessus</sub> (2 chiffres significatifs).', label: 'ΔP =', valeur: dP, rel: .02, signe: false, unite: 'Pa' + CALC,
+          diag: x => (proche(x, .6 * (vh - vb) * (vh - vb), .03) ? 'Différence des carrés : v<sub>dessus</sub>² − v<sub>dessous</sub>².' : proche(x, 1.2 * (vh * vh - vb * vb), .03) ? 'N\'oublie pas le ½.' : 'ΔP = ½ ρ (v<sub>dessus</sub>² − v<sub>dessous</sub>²).'),
+          solution: demo(['ΔP = ½ ρ<sub>air</sub> (v<sub>dessus</sub>² − v<sub>dessous</sub>²)', `= 0,5 × 1,2 × (${vh}² − ${vb}²)`, `= ${c(fmt(+dP.toPrecision(2)) + ' Pa')}`]) },
+        { type: 'sci', q: 'En déduis la force qui pousse les ailes vers le haut.', label: 'F =', valeur: F, cs: 2, rel: .03, unite: 'N' + CALC,
+          diag: x => (proche(x, dP / S, .05) ? 'F = ΔP × S : on multiplie.' : 'F = ΔP × S.'),
+          solution: demo(['F = ΔP × S', `= ${fmt(Math.round(dP))} × ${S}`, `≈ ${c(sci(F, 2) + ' N')}`]) }] },
+  ]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Toutes les applications : <b>débit constant + section ↘ → v ↗ (conservation du débit) → P ↘ (Bernoulli)</b>.</p></div>
+    <div class="cle"><p><b>Pulvérisateur</b> : P<sub>B</sub> < P<sub>atm</sub>, le liquide monte. <b>Trompe à eau</b> : la pression de l'eau dans le rétrécissement est plus faible que celle de la fiole, l'air est aspiré. <b>Aile</b> : l'air va plus vite au-dessus, la pression y est plus faible : portance.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3_questions.html">Questions sur l'effet Venturi →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="module_4.html">Module 4 : exercices</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#applications">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+MF.menu('module_3b_cours');
+</script>
+</body>
+</html>

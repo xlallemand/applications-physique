@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : questions — Mouvements d'un fluide</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="mf.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="../../cinematique/modules/vecteurs.js"></script>
+<script src="mf.js"></script>
+<script src="figures.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* ============================================================
+   Série du module 3 : 10 questions.
+   1-2. sens de variation de v puis de P dans un rétrécissement (QCM)
+   3-4. explication d'une application : phrases à remettre dans l'ordre
+        (débit constant → section ↘ → v ↗ → P ↘ → conséquence) : pulvérisateur,
+        puis trompe à eau ou aile d'avion (outil propre : partieOrdre)
+   5. v_B avec les sections        6. P_A − P_B = ½ ρ (v_B² − v_A²)
+   7. dénivellation des tubes verticaux Δh = (P_A − P_B) / (ρ g)
+   8. aile : où la pression est-elle la plus grande (QCM)
+   9. aile : différence de pression puis force
+   10. toit soulevé par la tempête (QCM)
+   ============================================================ */
+const { o, fq, fmt, sci, proche, fr, demo, hasard, melanger, el, figVenturi } = MF;
+const g = 9.81, MS = 'm·s<sup>−1</sup>';
+const nb = (q, label, valeur, unite, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, rel: .02, calc: true, signe: false }, opts);
+const sc = (q, label, valeur, unite, opts) => Object.assign({ type: 'sci', q, label, valeur, unite, cs: 2, rel: .03, calc: true }, opts);
+const r2 = x => fmt(+x.toPrecision(2));
+
+/* ---------- Outil : phrases à remettre dans l'ordre ----------
+   On touche les phrases dans l'ordre (elles se numérotent) ; « Effacer » recommence. */
+function partieOrdre(q, phrases, solution) {
+  return { type: 'perso', q, solution, monter(zone, api) {
+    const d = el('div', 'mf-ordre');
+    d.innerHTML = `<ol class="mf-ordre-choisies" aria-label="Ton ordre"></ol><div class="mf-ordre-reste"></div>
+      <div class="er-actions"><button type="button" class="btn-primary" data-a="v">Valider</button><button type="button" class="btn-secondary" data-a="e">Effacer</button></div>`;
+    zone.appendChild(d);
+    const ch = d.querySelector('.mf-ordre-choisies'), reste = d.querySelector('.mf-ordre-reste');
+    let ordre = [], fini = false;
+    function rendre() {
+      ch.innerHTML = ordre.map(i => `<li>${phrases[i]}</li>`).join('');
+      reste.innerHTML = '';
+      melangees.filter(i => ordre.indexOf(i) < 0).forEach(i => {
+        const b = el('button', 'btn-secondary mf-ordre-b', phrases[i]); b.type = 'button';
+        b.onclick = () => { if (fini) return; ordre.push(i); api.effacer(); rendre(); };
+        reste.appendChild(b);
+      });
+    }
+    const melangees = melanger(phrases.map((_, i) => i));
+    d.querySelector('[data-a="e"]').onclick = () => { if (fini) return; ordre = []; api.effacer(); rendre(); };
+    d.querySelector('[data-a="v"]').onclick = () => {
+      if (fini || api.fini()) return;
+      if (ordre.length < phrases.length) { api.message(`Touche toutes les phrases, dans l'ordre (il en reste ${phrases.length - ordre.length}).`); return; }
+      const k = ordre.findIndex((x, i) => x !== i);
+      if (k < 0) { fini = true; d.querySelector('.er-actions').remove(); api.reussi(); return; }
+      api.erreur(`La phrase n<sup>o</sup> ${k + 1} n'est pas à sa place. Rappel : on part du débit constant, puis la section, la vitesse (conservation du débit), la pression (Bernoulli), et enfin la conséquence.`);
+    };
+    rendre();
+    return { montrer() { fini = true; ordre = phrases.map((_, i) => i); rendre(); const a = d.querySelector('.er-actions'); if (a) a.remove(); } };
+  } };
+}
+
+function sensV() {
+  const f = hasard(['de l\'eau', 'de l\'air', 'de l\'huile']);
+  return { theme: 'Effet Venturi', enonce: `<figure>${figVenturi({ tubes: false })}</figure><p>${f[0].toUpperCase() + f.slice(1)} s'écoule dans une conduite horizontale qui se rétrécit de A à B.</p>`,
+    parties: [fq.choix('Entre A et B, la vitesse du fluide :', [o('a', 'augmente'), o('d', 'diminue'), o('r', 'reste la même')], 'a', { melanger: false,
+      indices: { d: 'Le débit S × v est constant : si S diminue, v augmente.', r: 'Le débit S × v est constant : si la section change, la vitesse change.' }, solution: '<p>S<sub>A</sub> v<sub>A</sub> = S<sub>B</sub> v<sub>B</sub> avec S<sub>B</sub> < S<sub>A</sub> : v<sub>B</sub> > v<sub>A</sub>.</p>' })] };
+}
+function sensP() {
+  return { theme: 'Effet Venturi', enonce: '<p>Dans une conduite horizontale, de l\'eau passe d\'une partie large A à une partie étroite B.</p>',
+    parties: [fq.choix('Dans la partie étroite B, la pression de l\'eau est :', [o('f', 'plus faible qu\'en A'), o('g', 'plus grande qu\'en A'), o('e', 'la même qu\'en A')], 'f', { melanger: false,
+      indices: { g: 'Erreur fréquente : « c\'est plus serré, donc ça appuie plus ». D\'après Bernoulli (z constant), ½ ρ v² + P est constant : v augmente, donc P diminue.', e: 'À altitude constante, ½ ρ v² + P est constant : la vitesse change, la pression aussi.' },
+      solution: '<p>v<sub>B</sub> > v<sub>A</sub> et ½ ρ v<sub>A</sub>² + P<sub>A</sub> = ½ ρ v<sub>B</sub>² + P<sub>B</sub> : P<sub>B</sub> < P<sub>A</sub>.</p>' })] };
+}
+const ORDRES = {
+  pulve: { t: 'Pulvérisateur de parfum', q: 'Remets dans l\'ordre l\'explication : touche les phrases l\'une après l\'autre.',
+    p: ['En pressant la poire, on crée un débit d\'air constant.', 'Le tube se rétrécit en B, au-dessus du tube plongeur.', 'La vitesse de l\'air augmente en B (conservation du débit).', 'La pression de l\'air en B devient plus faible que P<sub>atm</sub> (relation de Bernoulli).', 'Le liquide, poussé par P<sub>atm</sub>, monte et est pulvérisé.'] },
+  trompe: { t: 'Trompe à eau', q: 'Remets dans l\'ordre l\'explication : touche les phrases l\'une après l\'autre.',
+    p: ['L\'eau du robinet s\'écoule avec un débit constant.', 'La trompe se rétrécit en B.', 'La vitesse de l\'eau augmente en B (conservation du débit).', 'La pression de l\'eau en B devient plus faible que celle de l\'air de la fiole (relation de Bernoulli).', 'L\'air de la fiole est aspiré : on y fait le vide.'] },
+  aile: { t: 'Aile d\'avion', q: 'Remets dans l\'ordre l\'explication : touche les phrases l\'une après l\'autre.',
+    p: ['Entre deux lignes de courant, le débit d\'air est constant.', 'Au-dessus de l\'aile, les lignes de courant se resserrent.', 'L\'air va plus vite au-dessus de l\'aile (conservation du débit).', 'La pression est plus faible au-dessus qu\'en dessous (relation de Bernoulli).', 'La différence de pression pousse l\'aile vers le haut : c\'est la portance.'] },
+};
+function ordre(cle) {
+  const x = ORDRES[cle];
+  return { theme: `Expliquer une application : ${x.t.toLowerCase()}`, parties: [partieOrdre(x.q, x.p, `<ol class="er-liste">${x.p.map(p => `<li>${p}</li>`).join('')}</ol>`)] };
+}
+function venturiV() {
+  const SA = hasard([12, 24]), k = hasard([2, 3, 4]), vA = hasard([0.50, 1.0, 1.5]), vB = vA * k;
+  return { theme: 'Vitesse dans le rétrécissement', enonce: `<p>Dans un tube de Venturi horizontal, l'eau arrive à ${fmt(vA, 2)} ${MS} dans la section S<sub>A</sub> = ${fmt(SA)} cm² ; le rétrécissement a une section S<sub>B</sub> = ${fmt(SA / k, 1)} cm².</p>`,
+    parties: [nb('Calcule v<sub>B</sub>.', 'v<sub>B</sub> =', vB, MS, { calc: false, diag: x => (proche(x, vA / k, .02) ? 'Section plus petite : vitesse plus grande.' : 'S<sub>A</sub> v<sub>A</sub> = S<sub>B</sub> v<sub>B</sub>.'),
+      solution: demo([`v<sub>B</sub> = ${fr('S<sub>A</sub> × v<sub>A</sub>', 'S<sub>B</sub>')}`, `= ${fr(`${fmt(SA)} × ${fmt(vA, 2)}`, fmt(SA / k, 1))}`, `= ${fmt(vB, 2)} ${MS}`]) })] };
+}
+function venturiP() {
+  const vA = hasard([0.50, 1.0, 2.0]), vB = vA * hasard([2, 3]), dP = 500 * (vB * vB - vA * vA);
+  return { theme: 'Différence de pression', enonce: `<p>De l'eau (ρ = 1,00 × 10<sup>3</sup> kg·m<sup>−3</sup>) passe de v<sub>A</sub> = ${fmt(vA, 2)} ${MS} à v<sub>B</sub> = ${fmt(vB, 2)} ${MS} dans le rétrécissement d'une conduite horizontale.</p>`,
+    parties: [nb('Calcule P<sub>A</sub> − P<sub>B</sub> (2 chiffres significatifs).', 'P<sub>A</sub> − P<sub>B</sub> =', dP, 'Pa', {
+      diag: x => (proche(x, 500 * (vB - vA) * (vB - vA), .03) ? 'Différence des carrés : v<sub>B</sub>² − v<sub>A</sub>², et non (v<sub>B</sub> − v<sub>A</sub>)².' : proche(x, 1000 * (vB * vB - vA * vA), .03) ? 'N\'oublie pas le ½.' : 'Bernoulli à z constant : P<sub>A</sub> − P<sub>B</sub> = ½ ρ (v<sub>B</sub>² − v<sub>A</sub>²).'),
+      solution: demo(['P<sub>A</sub> − P<sub>B</sub> = ½ ρ (v<sub>B</sub>² − v<sub>A</sub>²)', `= 0,5 × 1,00 × 10<sup>3</sup> × (${fmt(vB, 2)}² − ${fmt(vA, 2)}²)`, `= ${r2(dP)} Pa`]) })] };
+}
+function tubes() {
+  const dP = hasard([490, 980, 1960, 2450]), dh = dP / (1000 * g);
+  return { theme: 'Tubes verticaux', enonce: `<figure>${figVenturi()}</figure><p>Dans le tube de Venturi ci-dessus, parcouru par de l'eau (ρ = 1,00 × 10<sup>3</sup> kg·m<sup>−3</sup>, g = 9,81 N·kg<sup>−1</sup>), P<sub>A</sub> − P<sub>B</sub> = ${fmt(dP)} Pa.</p>`,
+    parties: [nb('Quelle est la dénivellation Δh entre les niveaux d\'eau des deux tubes verticaux ? (2 chiffres significatifs)', 'Δh =', dh, 'm', {
+      diag: x => (proche(x, dh * 100, .03) ? 'Le résultat est en mètres (pas en cm).' : proche(x, dP * 1000 * g, .05) ? 'Δh = (P<sub>A</sub> − P<sub>B</sub>) / (ρ g) : on divise.' : 'Statique des fluides dans les tubes : P<sub>A</sub> − P<sub>B</sub> = ρ g Δh.'),
+      solution: demo(['P<sub>A</sub> − P<sub>B</sub> = ρ g Δh', `⟺ Δh = ${fr('P<sub>A</sub> − P<sub>B</sub>', 'ρ g')}`, `= ${fr(fmt(dP), '1,00 × 10<sup>3</sup> × 9,81')}`, `≈ ${r2(dh)} m`]) })] };
+}
+function aileQ() {
+  const q = hasard([
+    ['Sur une aile en vol, la pression de l\'air est la plus grande :', [o('ok', 'sous l\'aile'), o('d', 'au-dessus de l\'aile'), o('e', 'la même partout')], { d: 'Au-dessus, l\'air va plus vite : sa pression est plus faible.', e: 'Sans différence de pression, pas de portance.' }],
+    ['Si l\'avion va plus vite, la portance :', [o('ok', 'augmente'), o('d', 'diminue'), o('r', 'ne change pas')], { d: 'Plus vite, l\'écart de vitesse entre le dessus et le dessous grandit, et l\'écart de pression aussi (il varie comme v²).', r: 'La différence de pression ½ ρ (v<sub>dessus</sub>² − v<sub>dessous</sub>²) augmente avec la vitesse.' }]]);
+  return { theme: 'Aile d\'avion', parties: [fq.choix(q[0], q[1], 'ok', { melanger: false, indices: q[2], solution: '<p>L\'air va plus vite au-dessus : la pression y est plus faible, plus grande dessous ; l\'écart grandit avec la vitesse.</p>' })] };
+}
+function aileF() {
+  const vh = hasard([65, 75, 85]), vb = vh - hasard([10, 12]), S = hasard([15, 25]), dP = .6 * (vh * vh - vb * vb), F = dP * S;
+  return { theme: 'Portance d\'une aile', enonce: `<p>L'air (ρ = 1,2 kg·m<sup>−3</sup>) passe à ${vh} ${MS} au-dessus d'une aile et à ${vb} ${MS} dessous. La surface des ailes vaut ${S} m².</p>`,
+    parties: [nb('a) Calcule P<sub>dessous</sub> − P<sub>dessus</sub> (2 chiffres significatifs).', 'ΔP =', dP, 'Pa', { diag: x => (proche(x, .6 * (vh - vb) * (vh - vb), .03) ? 'Différence des carrés.' : proche(x, 1.2 * (vh * vh - vb * vb), .03) ? 'Le ½.' : 'ΔP = ½ ρ (v<sub>dessus</sub>² − v<sub>dessous</sub>²).'),
+        solution: demo(['ΔP = ½ ρ (v<sub>dessus</sub>² − v<sub>dessous</sub>²)', `= 0,5 × 1,2 × (${vh}² − ${vb}²)`, `= ${r2(dP)} Pa`]) }),
+      sc('b) Calcule la force vers le haut qui en résulte.', 'F =', F, 'N', { diag: x => (proche(x, dP / S, .05) ? 'F = ΔP × S.' : 'F = ΔP × S.'), solution: demo(['F = ΔP × S', `= ${fmt(Math.round(dP))} × ${S}`, `≈ ${sci(F, 2)} N`]) })] };
+}
+function toit() {
+  return { theme: 'Toit soulevé par la tempête', enonce: '<p>Pendant une tempête, le vent souffle très vite au-dessus d\'un toit ; à l\'intérieur de la maison, l\'air est immobile.</p>',
+    parties: [fq.choix('Pourquoi le toit peut-il être arraché vers le haut ?', [o('ok', 'Au-dessus, l\'air rapide a une pression plus faible qu\'à l\'intérieur : la différence de pression pousse le toit vers le haut.'),
+      o('v', 'Le vent pousse le toit vers le haut en le frappant.'), o('i', 'L\'air de la maison est comprimé par le vent et sa pression augmente.')], 'ok', { melanger: false, colonne: true,
+      indices: { v: 'Le vent est horizontal : c\'est la différence de pression entre l\'intérieur et le dessus du toit qui donne une force vers le haut.', i: 'L\'air intérieur est immobile et garde sa pression ; c\'est la pression au-dessus du toit qui baisse.' },
+      solution: '<p>Air rapide → pression plus faible au-dessus (Bernoulli) ; pression intérieure plus grande : force vers le haut, comme la portance d\'une aile.</p>' })] };
+}
+
+MF.serie({
+  app: document.getElementById('app'),
+  badge: 'MODULE 3 · QUESTIONS', titre: 'Effet Venturi',
+  intro: '<p class="er-contexte">Vitesse et pression dans un rétrécissement, explication des applications (débit constant → v ↗ → P ↘), calculs de différences de pression.</p>',
+  questions: () => [sensV(), sensP(), ordre('pulve'), ordre(hasard(['trompe', 'aile'])), venturiV(), venturiP(), tubes(), aileQ(), aileF(), toit()],
+  revoir: { href: 'module_3a_cours.html', label: 'Revoir les cours' },
+  suite: { href: 'module_4.html', label: 'Module 4 : exercices →' },
+});
+MF.menu('module_3_questions');
+</script>
+</body>
+</html>

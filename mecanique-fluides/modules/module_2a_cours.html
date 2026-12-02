@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : débit volumique — Mouvements d'un fluide</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="mf.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="../../cinematique/modules/vecteurs.js"></script>
+<script src="mf.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · COURS 1 / 4</span>
+    <h2 class="er-titre">Débit volumique</h2>
+    <p class="er-contexte">Le <b>débit volumique</b> D<sub>V</sub> est le volume de fluide qui traverse une section par seconde. Pour un fluide incompressible en régime permanent, il est <b>constant</b> : là où la section diminue, la <b>vitesse augmente</b>.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 2a : débit volumique.
+   1. D_V = V / Δt (m³·s⁻¹) ; exemple : seau de 10 L en 20 s ;
+      « À toi » : baignoire (L et min → m³·s⁻¹)
+   2. D_V = S × v (démonstration : le volume S × v Δt traverse la section
+      pendant Δt) et conservation du débit ; exemple : tuyau de 2,0 cm² à
+      1,5 m·s⁻¹ ; « À toi » : vitesse à partir du débit
+   3. Changement de section : S_A v_A = S_B v_B ; exemple : 4,0 cm² → 1,0 cm² ;
+      « À toi » : sections, puis diamètres (S = π d² / 4 : le rapport des
+      sections est le carré du rapport des diamètres)
+   Valeurs vérifiées par un script.
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { fmt, sci, proche, fr, demo, CALC, DV, figDebit, figSections, figLignes } = MF;
+const c = h => `<span class="c">${h}</span>`;
+const M3S = 'm<sup>3</sup>·s<sup>−1</sup>', MS = 'm·s<sup>−1</sup>';
+const r3 = x => fmt(+x.toPrecision(3));
+
+/* ---------- 1. Définition ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Le débit volumique');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Définition.</b> Dans une canalisation, le débit volumique d'un fluide est :</p>
+        <p class="crs-formule">${DV} = ${fr('V', 'Δt')}</p>
+        <p>${DV} en <b>m<sup>3</sup>·s<sup>−1</sup></b> ; V : volume de fluide (en m<sup>3</sup>) qui traverse une section de la canalisation pendant la durée Δt (en s).</p></div>
+    </div>
+    ${exemple(`<p>Un robinet remplit un seau de 10 L en 20 s. Quel est son débit ?</p>
+      ${demo([`V = 10 L = 10 × 10<sup>−3</sup> m<sup>3</sup>`, `${DV} = ${fr('V', 'Δt')}`, `= ${fr('10 × 10<sup>−3</sup>', '20')}`, `= ${c('5,0 × 10<sup>−4</sup> ' + M3S)}`, '> soit 0,50 L par seconde.'])}`)}`);
+  const L = hasard([150, 180, 120]), mn = hasard([6, 8, 10]), D = L * 1e-3 / (mn * 60);
+  c_.aToi(carte, [
+    { titre: 'Une baignoire', enonce: `<p>Une baignoire de ${L} L se remplit en ${mn} min.</p>`,
+      parties: [{ type: 'sci', q: `Calcule le débit volumique du robinet en ${M3S}.`, label: `${DV} =`, valeur: D, cs: 2, unite: M3S + CALC,
+        diag: x => (proche(x, L / mn, .05) || proche(x, L / (mn * 60), .05) ? 'Convertis : le volume en m<sup>3</sup> (1 L = 10<sup>−3</sup> m<sup>3</sup>) et la durée en s (1 min = 60 s).'
+          : proche(x, L * 1e-3 / mn, .05) ? 'La durée en secondes : 1 min = 60 s.' : `${DV} = V / Δt.`),
+        solution: demo([`V = ${L} L = ${sci(L * 1e-3, 2)} m<sup>3</sup> ; Δt = ${mn} min = ${mn * 60} s`, `${DV} = ${fr('V', 'Δt')}`, `= ${fr(sci(L * 1e-3, 2), String(mn * 60))}`, `≈ ${c(sci(D, 2) + ' ' + M3S)}`]) }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. D_V = S × v et conservation ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Débit et vitesse');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      ${figDebit()}
+      <p><b>Démonstration.</b> Pendant Δt, le fluide avance de L = v × Δt (distance = vitesse × durée) : le volume qui traverse la section S est celui d'un cylindre de base S et de longueur L.</p>
+      ${demo([`${DV} = ${fr('V', 'Δt')}`, `= ${fr('S × v × Δt', 'Δt')}`, '= S × v'])}
+      <div class="cle"><p class="crs-formule">${DV} = S × v</p><p>${DV} en m<sup>3</sup>·s<sup>−1</sup> ; S : aire de la section en m<sup>2</sup> ; v : vitesse d'écoulement en m·s<sup>−1</sup> (pour retenir : m<sup>2</sup> × m·s<sup>−1</sup> = m<sup>3</sup>·s<sup>−1</sup>).</p></div>
+      <div class="cle"><p><b class="cle-titre">Conservation du débit.</b> Pour un fluide <b>incompressible</b> qui s'écoule en <b>régime permanent</b> (indépendant du temps), le débit volumique est <b>constant</b> tout au long d'une canalisation.</p></div>
+    </div>
+    ${exemple(`<p>De l'eau circule à 1,5 ${MS} dans un tuyau de section 2,0 cm². Quel est son débit ?</p>
+      ${demo(['S = 2,0 cm² = 2,0 × 10<sup>−4</sup> m²', `${DV} = S × v`, '= 2,0 × 10<sup>−4</sup> × 1,5', `= ${c('3,0 × 10<sup>−4</sup> ' + M3S)}`])}`)}`);
+  const D = hasard([2.4, 3.6, 6.0]), S = hasard([3.0, 4.0, 1.2]), v = D * 1e-4 / (S * 1e-4);
+  c_.aToi(carte, [
+    { titre: 'Vitesse dans un tuyau', enonce: `<p>Le débit dans un tuyau de section S = ${fmt(S)} cm² vaut ${DV} = ${fmt(D)} × 10<sup>−4</sup> ${M3S}.</p>`,
+      parties: [{ type: 'nombre', q: 'Calcule la vitesse de l\'eau (3 chiffres significatifs).', label: 'v =', valeur: v, rel: .01, signe: false, unite: MS + CALC,
+        diag: x => (proche(x, v * 1e-4, .02) || proche(x, v * 1e4, .02) ? 'Convertis la section en m² : 1 cm² = 10<sup>−4</sup> m².' : proche(x, D * S * 1e-8, .05) ? 'v = D<sub>V</sub> / S : on divise.' : `${DV} = S × v ⟺ v = ${DV} / S.`),
+        solution: demo([`${DV} = S × v`, `⟺ v = ${fr(DV, 'S')}`, `= ${fr(`${fmt(D)} × 10<sup>−4</sup>`, `${fmt(S)} × 10<sup>−4</sup>`)}`, `= ${c(r3(v) + ' ' + MS)}`]) }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 3. Changement de section ---------- */
+function etape3(c_) {
+  const carte = c_.carte('3. Quand la section change');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      ${figSections()}
+      <p>Le débit est le même en A et en B : ${DV}(A) = ${DV}(B).</p>
+      <div class="cle"><p class="crs-formule">S<sub>A</sub> × v<sub>A</sub> = S<sub>B</sub> × v<sub>B</sub></p><p>Donc si la <b>section diminue</b>, la <b>vitesse augmente</b>. C'est ce que l'on fait en pinçant le bout d'un tuyau d'arrosage : l'eau sort plus vite.</p></div>
+      ${figLignes()}
+      <p class="crs-attention"><b>Section circulaire</b> de diamètre d : S = ${fr('π d²', '4')}. Si le diamètre est divisé par 2, la section est divisée par 2² = 4 : la vitesse est multipliée par 4.</p>
+    </div>
+    ${exemple(`<p>De l'eau arrive à v<sub>A</sub> = 1,0 ${MS} dans une section S<sub>A</sub> = 4,0 cm², qui se rétrécit à S<sub>B</sub> = 1,0 cm². Vitesse en B ?</p>
+      ${demo(['S<sub>A</sub> × v<sub>A</sub> = S<sub>B</sub> × v<sub>B</sub>', `⟺ v<sub>B</sub> = ${fr('S<sub>A</sub> × v<sub>A</sub>', 'S<sub>B</sub>')}`, `= ${fr('4,0 × 1,0', '1,0')}`, `= ${c('4,0 ' + MS)}`, '> les sections étant toutes deux en cm², pas besoin de les convertir : seul leur rapport compte.'])}`)}`);
+  const SA = hasard([6.0, 8.0, 10]), SB = hasard([2.0, 2.5, 4.0]), vA = hasard([0.50, 0.80, 1.2]), vB = SA * vA / SB;
+  const k = hasard([2, 3]), dA = hasard([2.0, 3.0]), vA2 = hasard([0.40, 0.60]), vB2 = vA2 * k * k;
+  c_.aToi(carte, [
+    { titre: 'Avec les sections', enonce: `<p>Dans une conduite, v<sub>A</sub> = ${fmt(vA, 2)} ${MS} dans une section S<sub>A</sub> = ${fmt(SA)} cm² ; la conduite se rétrécit jusqu'à S<sub>B</sub> = ${fmt(SB)} cm².</p>`,
+      parties: [{ type: 'nombre', q: 'Calcule la vitesse v<sub>B</sub> (2 chiffres significatifs).', label: 'v<sub>B</sub> =', valeur: vB, rel: .02, signe: false, unite: MS + CALC,
+        diag: x => (proche(x, SB * vA / SA, .03) ? 'La section diminue : la vitesse doit augmenter. v<sub>B</sub> = S<sub>A</sub> v<sub>A</sub> / S<sub>B</sub>.' : 'S<sub>A</sub> v<sub>A</sub> = S<sub>B</sub> v<sub>B</sub>.'),
+        solution: demo([`v<sub>B</sub> = ${fr('S<sub>A</sub> × v<sub>A</sub>', 'S<sub>B</sub>')}`, `= ${fr(`${fmt(SA)} × ${fmt(vA, 2)}`, fmt(SB))}`, `= ${c(fmt(+vB.toPrecision(2)) + ' ' + MS)}`]) }] },
+    { titre: 'Avec les diamètres', enonce: `<p>Un tuyau de diamètre d<sub>A</sub> = ${fmt(dA, 1)} cm, où l'eau circule à ${fmt(vA2, 2)} ${MS}, se termine par un embout de diamètre d<sub>B</sub> = ${fmt(dA / k, 2)} cm (diamètre divisé par ${k}).</p>`,
+      parties: [{ type: 'nombre', q: 'Calcule la vitesse de l\'eau dans l\'embout (2 chiffres significatifs).', label: 'v<sub>B</sub> =', valeur: vB2, rel: .02, signe: false, unite: MS + CALC,
+        diag: x => (proche(x, vA2 * k, .03) ? `Tu as utilisé le rapport des diamètres, pas des sections : S = π d² / 4, donc si d est divisé par ${k}, S est divisée par ${k}² = ${k * k}.` : 'S<sub>A</sub> v<sub>A</sub> = S<sub>B</sub> v<sub>B</sub> avec S = π d² / 4.'),
+        solution: demo([`v<sub>B</sub> = ${fr('S<sub>A</sub>', 'S<sub>B</sub>')} × v<sub>A</sub>`, `= ${fr('d<sub>A</sub>²', 'd<sub>B</sub>²')} × v<sub>A</sub>`, `= ${k}² × ${fmt(vA2, 2)}`, `= ${c(fmt(+vB2.toPrecision(2)) + ' ' + MS)}`]) }] },
+  ]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p class="crs-formule">${DV} = ${fr('V', 'Δt')} = S × v</p><p>${DV} en m<sup>3</sup>·s<sup>−1</sup>, S en m², v en m·s<sup>−1</sup>.</p></div>
+    <div class="cle"><p>Fluide incompressible, régime permanent : le débit est <b>conservé</b> : S<sub>A</sub> v<sub>A</sub> = S<sub>B</sub> v<sub>B</sub>. <b>Si la section diminue, la vitesse augmente.</b> Section circulaire : S = π d² / 4.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2b_cours.html">Cours suivant : relation de Bernoulli →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#debit">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+MF.menu('module_2a_cours');
+</script>
+</body>
+</html>

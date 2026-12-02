@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : fiche récapitulative — Mouvements d'un fluide</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="mf.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="../../cinematique/modules/vecteurs.js"></script>
+<script src="mf.js"></script>
+<script src="figures.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 2 : une section par sous-module de cours (ancres du PLAN) */
+const { fr, rac, DV, figSections, figBernoulli, figVidange, figStatique } = MF;
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 2 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Débit et relation de Bernoulli</h2></div>
+
+  <section class="er-card" id="debit">
+    <h3 class="cours-titre">Débit volumique</h3>
+    <div class="cle"><p class="som-formule">${DV} = ${fr('V', 'Δt')} = S × v</p><p>${DV} en m<sup>3</sup>·s<sup>−1</sup> ; V en m<sup>3</sup> ; Δt en s ; S en m² ; v en m·s<sup>−1</sup>.</p></div>
+    <div class="cle"><p>Fluide incompressible, régime permanent : le débit est conservé, <b>S<sub>A</sub> v<sub>A</sub> = S<sub>B</sub> v<sub>B</sub></b>. Si la section diminue, la vitesse augmente. Section circulaire : S = π d² / 4 (d ÷ 2 → S ÷ 4 → v × 4).</p></div>
+    <div class="som-fiche-figs">${figSections()}</div>
+  </section>
+
+  <section class="er-card" id="bernoulli">
+    <h3 class="cours-titre">Relation de Bernoulli</h3>
+    <div class="cle"><p>Le long d'une ligne de courant, fluide parfait, incompressible, régime permanent :</p><p class="som-formule">½ ρ v² + ρ g z + P = constante</p>
+      <p class="som-formule">½ ρ v<sub>A</sub>² + ρ g z<sub>A</sub> + P<sub>A</sub> = ½ ρ v<sub>B</sub>² + ρ g z<sub>B</sub> + P<sub>B</sub></p>
+      <p>½ ρ v² : énergie cinétique volumique ; ρ g z : énergie potentielle de pesanteur volumique ; P : énergie volumique des forces de pression ; conservation de l'énergie. Air : valable si v ≪ v<sub>son</sub>.</p></div>
+    <div class="som-fiche-figs">${figBernoulli()}</div>
+  </section>
+
+  <section class="er-card" id="vidange">
+    <h3 class="cours-titre">Vidange d'un réservoir</h3>
+    <div class="cle"><p>Bernoulli entre A (surface libre, v<sub>A</sub> ≈ 0) et B (trou) ; <b>P<sub>A</sub> = P<sub>B</sub> = P<sub>0</sub></b> : les pressions s'éliminent.</p><p class="som-formule">v<sub>B</sub> = ${rac('2 g h')} &nbsp; ⟺ &nbsp; h = ${fr('v<sub>B</sub>²', '2 g')}</p><p>h = z<sub>A</sub> − z<sub>B</sub> : hauteur d'eau au-dessus du trou (formule de Torricelli). Exemple : 5,0 m → 9,9 m·s<sup>−1</sup> ; 10 m → 14 m·s<sup>−1</sup>.</p></div>
+    <div class="som-fiche-figs">${figVidange()}</div>
+  </section>
+
+  <section class="er-card" id="repos">
+    <h3 class="cours-titre">Fluides au repos</h3>
+    <div class="cle"><p>Bernoulli avec v = 0 : ρ g z + P = constante.</p><p class="som-formule">P<sub>2</sub> − P<sub>1</sub> = ρ g (z<sub>1</sub> − z<sub>2</sub>)</p><p>Si on descend de h, la pression augmente de ρ g h (10 m d'eau : + 1 bar).</p>
+      <p>Surface libre horizontale ; baromètre à mercure : P<sub>atm</sub> = ρ<sub>Hg</sub> g h (h ≈ 0,76 m) ; manomètre en U : P − P<sub>atm</sub> = ρ g h ; crève-tonneau de Pascal.</p></div>
+    <div class="som-fiche-figs">${figStatique()}</div>
+  </section>
+
+  <div class="er-actions som-fiche-liens">
+    <a class="btn-secondary" href="module_2a_cours.html">Revoir les cours</a>
+    <a class="btn-primary" href="module_2_questions.html">Questions sur le débit et Bernoulli →</a>
+  </div>`;
+MF.menu('fiche_2');
+</script>
+</body>
+</html>

@@ -1,0 +1,687 @@
+/* ============================================================
+   Simulateur « effet Venturi » (module 3 de l'application « Mouvements
+   d'un fluide »), page sur un écran. Chargé après mf.js, sim.js, assets/bulle.js.
+
+   MF.simVenturi(zone) : quatre situations (boutons au-dessus de la figure,
+   adresse #venturi, #pulverisateur, #trompe ou #aile pour en ouvrir une) :
+   - Tube de Venturi : conduite horizontale, section du rétrécissement S_B
+     réglable, vitesse v_A réglable ; particules qui suivent les lignes de
+     courant (resserrées et rapides dans le rétrécissement) ; tubes
+     verticaux dont le niveau baisse en B ; vitesses et pressions en continu.
+   - Pulvérisateur : on presse la poire (plus ou moins fort) : l'air passe
+     vite en B, au-dessus du tube plongeur ; P_B < P_atm, le liquide monte
+     (h = (P_atm − P_B) / (ρ g)) et, s'il atteint B, il est pulvérisé.
+   - Trompe à eau : l'eau du robinet accélère dans le rétrécissement B ; si
+     P_B est plus faible que la pression de la fiole, l'air de la fiole est
+     aspiré (bulles) et la pression de la fiole baisse.
+   - Aile d'avion : écoulement potentiel autour d'un profil de Joukowski
+     (transformation conforme z = ζ + 1/ζ, circulation fixée par la
+     condition de Kutta) ; incidence et vitesse de l'avion réglables ;
+     lignes de marqueurs lâchées ensemble en amont (comme en soufflerie) :
+     celles qui passent au-dessus arrivent avant ; vitesses et pressions
+     dessus / dessous ; portance F = ½ ρ V² S C_L (C_L du profil de
+     Joukowski), comparée au poids de l'avion.
+   La chaîne « débit constant + section ↘ → v ↗ (conservation du débit)
+   → P ↘ (Bernoulli) » s'allume étape par étape sous la figure.
+   Particules dessinées dans un canvas (≈ 60 images par seconde, moins de
+   particules sur téléphone). Lecture / Pause, Pas à pas, vitesse × 0,5
+   × 1 × 2, ↺ Recommencer ; prefers-reduced-motion : en pause au départ,
+   avance par « Pas à pas ».
+   Défis « À essayer », dans n'importe quel ordre (cochés tout seuls) :
+   doubler la vitesse dans le rétrécissement ; pulvériser ; aspirer avec la
+   trompe ; qui arrive en premier au bord de fuite (question) ; portance
+   égale au poids. Bilan ouvrable à tout moment.
+   ============================================================ */
+(function () {
+  'use strict';
+  const MF = window.MF;
+  const { fmt, COUL } = MF;
+  const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const NB = ' ';                         // espace insécable (autour de = et /, avant : ; ? !)
+  const g = 9.81, RHO_EAU = 1000, RHO_AIR = 1.2, PATM = 101300;
+  const n3 = v => fmt(+v.toPrecision(3));
+  const kPa = P => fmt(P / 1000, 1);
+  const DESSUS = '#c2570c', DESSOUS = '#0e7490';     // marqueurs de l'aile : au-dessus / au-dessous
+
+  /* ============================================================
+     NOMBRES COMPLEXES (écoulement autour de l'aile)
+     ============================================================ */
+  const cx = {
+    add: (a, b) => [a[0] + b[0], a[1] + b[1]], sub: (a, b) => [a[0] - b[0], a[1] - b[1]],
+    mul: (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]],
+    div: (a, b) => { const d = b[0] * b[0] + b[1] * b[1]; return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d]; },
+    exp: t => [Math.cos(t), Math.sin(t)], abs: a => Math.hypot(a[0], a[1]),
+    sqrt: a => { const r = Math.sqrt(Math.hypot(a[0], a[1])), t = Math.atan2(a[1], a[0]) / 2; return [r * Math.cos(t), r * Math.sin(t)]; },
+  };
+  // profil de Joukowski : cercle de centre MU passant par ζ = 1 (bord de fuite en z = 2)
+  const MU = [-0.09, 0.10], RC = cx.abs(cx.sub([1, 0], MU)), BETA = Math.atan2(MU[1], 1 - MU[0]);
+  const versZ = zt => cx.add(zt, cx.div([1, 0], zt));
+  // z → ζ (racine à l'extérieur du cercle)
+  function versZeta(z) {
+    const s = cx.sqrt(cx.sub(cx.mul(z, z), [4, 0]));
+    const a = cx.mul(cx.add(z, s), [.5, 0]), b = cx.mul(cx.sub(z, s), [.5, 0]);
+    return cx.abs(cx.sub(a, MU)) >= cx.abs(cx.sub(b, MU)) ? a : b;
+  }
+  // vitesse (vitesse loin de l'aile = 1, incidence al en radians) au point z du plan de l'aile
+  function vitesse(z, al) {
+    const zt = versZeta(z), d = cx.sub(zt, MU), G = 4 * Math.PI * RC * Math.sin(al + BETA);
+    const W = cx.add(cx.sub(cx.exp(-al), cx.div(cx.mul([RC * RC, 0], cx.exp(al)), cx.mul(d, d))), cx.div([0, G / (2 * Math.PI)], d));
+    const J = cx.sub([1, 0], cx.div([1, 0], cx.mul(zt, zt)));
+    if (cx.abs(J) < 1e-3) return [0, 0];
+    const w = cx.div(W, J);
+    let u = w[0], v = -w[1];
+    const n = Math.hypot(u, v);
+    if (n > 3) { u *= 3 / n; v *= 3 / n; }         // près du bord de fuite : vitesse bornée
+    return [u, v];
+  }
+  // fonction de courant : sert à savoir si un marqueur passe au-dessus ou au-dessous de l'aile
+  function psi(z, al) {
+    const zt = versZeta(z), d = cx.sub(zt, MU), G = 4 * Math.PI * RC * Math.sin(al + BETA);
+    const w = cx.add(cx.mul(d, cx.exp(-al)), cx.div(cx.mul([RC * RC, 0], cx.exp(al)), d));
+    return w[1] + G / (2 * Math.PI) * Math.log(cx.abs(d));
+  }
+  const PROFIL = [];
+  for (let k = 0; k <= 180; k++) PROFIL.push(versZ(cx.add(MU, cx.mul([RC, 0], cx.exp(k * Math.PI / 90)))));
+  const XS = PROFIL.map(p => p[0]), CORDE = Math.max(...XS) - Math.min(...XS);
+  const S_AILE = 16, MASSE = 1000;
+  // positions des particules d'air dans la fiole (tirées une fois pour toutes)
+  const AIR_FIOLE = Array.from({ length: 40 }, () => [Math.random(), Math.random()]);                 // surface des ailes (m²), masse de l'avion (kg)
+
+  /* ============================================================
+     SITUATIONS : géométrie (unités du dessin, y vers le haut) et modèle
+     ============================================================ */
+  // profil en cosinus entre deux demi-hauteurs
+  const trans = (x, a, b, ha, hb) => (x <= a ? ha : x >= b ? hb : ha + (hb - ha) * (1 - Math.cos(Math.PI * (x - a) / (b - a))) / 2);
+
+  /* ---------- Tube de Venturi (unités : cm du dessin ; S_A = 12 cm²) ---------- */
+  const VT = { SA: 12, hA: 1.0, rA: 9, monde: [-4, 104, -16, 60] };
+  VT.r = (x, SB) => { const rB = VT.rA * Math.sqrt(SB / VT.SA); return x < 50 ? trans(x, 32, 44, VT.rA, rB) : trans(x, 56, 70, rB, VT.rA); };
+  /* ---------- Pulvérisateur ---------- */
+  const PV = { rA: 4, rB: 2, Ht: 0.04, RHO: 1000, monde: [-2, 128, -42, 38] };
+  PV.r = x => (x < 60 ? trans(x, 52, 60, PV.rA, PV.rB) : x < 68 ? PV.rB : trans(x, 68, 84, PV.rB, PV.rA));
+  /* ---------- Trompe à eau (axe vertical) ---------- */
+  const TR = { rA: 6, rB: 2.5, rS: 5, monde: [-4, 104, -6, 102] };
+  TR.r = y => (y > 56 ? trans(-y, -74, -62, TR.rA, TR.rB) : trans(-y, -52, -40, TR.rB, TR.rS));   // y vers le haut : on parcourt l'axe de haut en bas
+  /* ---------- Aile (plan de l'aile, corde ≈ 4) ---------- */
+  const AI = { monde: [-4.2, 4.2, -1.9, 1.9] };
+
+  /* ============================================================
+     LE SIMULATEUR
+     ============================================================ */
+  function simVenturi(zone) {
+    const tel0 = matchMedia('(max-width: 899px)').matches;
+    const SITS = [['venturi', 'Tube de Venturi'], ['pulverisateur', 'Pulvérisateur'], ['trompe', 'Trompe à eau'], ['aile', 'Aile d\'avion']];
+    const COURTS = { venturi: 'Venturi', pulverisateur: 'Pulvérisateur', trompe: 'Trompe', aile: 'Aile' };
+    const CHAINES = {
+      venturi: ['Débit constant', 'Section ↘', 'v ↗ (conservation du débit)', 'P ↘ (Bernoulli)'],
+      pulverisateur: ['On presse : débit d\'air', 'Section ↘ en B', 'v ↗ (conservation du débit)', 'P ↘ (Bernoulli) : le liquide monte'],
+      trompe: ['Débit d\'eau', 'Section ↘ en B', 'v ↗ (conservation du débit)', 'P ↘ (Bernoulli) : l\'air est aspiré'],
+      aile: ['Débit constant entre deux lignes de courant', 'Lignes resserrées au-dessus', 'v ↗ au-dessus', 'P ↘ au-dessus (Bernoulli) : portance'],
+    };
+    const E = {
+      sit: 'venturi', joue: !reduit, facteur: 1,
+      vA: 0.5, SB: 12,                              // tube de Venturi
+      presse: false, vP: 20, liq: 0, pulverise: false,       // pulvérisateur (liq : hauteur atteinte, m)
+      vT: 0, Pf: PATM, aspire: false,               // trompe
+      alpha: 4, V: 30,                              // aile
+      qAile: false,                                 // défi 4 : bonne réponse donnée
+    };
+    const C = MF.cadre(zone, {
+      badge: 'MODULE 3 · SIMULATEUR', titre: 'Effet Venturi',
+      bande: `<div class="mf-seg mf-sits" role="group" aria-label="Situation">${SITS.map(([id, n]) => `<button type="button" data-sit="${id}" aria-pressed="false"><span class="mf-long">${n}</span><span class="mf-court" aria-hidden="true">${COURTS[id]}</span></button>`).join('')}</div>`,
+      bas: '<div class="mf-chaine" data-a="chaine" aria-live="polite"></div>',
+      onglets: [
+        { id: 'reg', nom: 'Réglages', sections: ['ctrl', 'reg'], sectionsOrdi: ['ctrl', 'reg', 'val'] },
+        { id: 'val', nom: 'Valeurs', sections: ['val'], tel: true },
+        { id: 'defis', nom: 'Défis', sections: ['defis'] },
+        { id: 'bilan', nom: 'Bilan', sections: ['bilan'] },
+      ],
+      sections: [
+        { id: 'ctrl', html: `<div class="mf-anim-ctrl"><button type="button" class="btn-primary mf-lire" data-a="lire"></button>
+            <button type="button" class="btn-secondary" data-a="pas">Pas à pas</button>
+            <div class="mf-seg" role="group" aria-label="Vitesse de l'animation">${[[.5, '× 0,5'], [1, '× 1'], [2, '× 2']].map(([f, n]) => `<button type="button" data-f="${f}" aria-pressed="${f === 1}">${n}</button>`).join('')}</div>
+            <button type="button" class="btn-secondary" data-a="re" aria-label="Recommencer">↺</button>
+            ${window.BULLE ? window.BULLE.info(`<b>Un modèle.</b> Fluide parfait (sans frottements) et incompressible, en régime permanent. Dans les conduites, la vitesse est la même dans toute une section : D<sub>V</sub>${NB}=${NB}S${NB}×${NB}v. Pour l'aile, l'écoulement est calculé autour d'un profil de Joukowski (transformation conforme, circulation fixée pour que l'air quitte l'aile par le bord de fuite) : la forme du profil et les valeurs sont simplifiées, mais le modèle montre correctement que l'air va plus vite au-dessus et que la pression y est plus faible.`, 'Le modèle utilisé') : ''}</div>` },
+        { id: 'reg', html: '<div class="mf-reg" data-a="reg"></div>' },
+        { id: 'val', html: '<div class="mf-valeurs" data-a="val"></div>' },
+        { id: 'defis', html: '<div data-a="defis"></div>' },
+        { id: 'bilan', html: `<div class="mf-bilan">
+            <div class="cle"><p><b>Effet Venturi.</b> Dans une conduite horizontale, là où la section diminue, la vitesse du fluide augmente et sa pression diminue.</p></div>
+            <div class="cle"><p><b>La chaîne à retenir :</b> débit constant + section ↘ → v ↗ (conservation du débit : S<sub>A</sub>${NB}v<sub>A</sub>${NB}=${NB}S<sub>B</sub>${NB}v<sub>B</sub>) → P ↘ (relation de Bernoulli à altitude constante).</p></div>
+            <div class="cle"><p><b>Pulvérisateur :</b> l'air passe vite au-dessus du tube plongeur, P<sub>B</sub>${NB}<${NB}P<sub>atm</sub> : le liquide, poussé par P<sub>atm</sub>, monte et est pulvérisé.</p></div>
+            <div class="cle"><p><b>Trompe à eau :</b> l'eau accélère dans le rétrécissement, sa pression devient plus faible que celle de la fiole : l'air de la fiole est aspiré.</p></div>
+            <div class="cle"><p><b>Aile d'avion :</b> l'air va plus vite au-dessus (lignes de courant resserrées), la pression y est plus faible qu'en dessous : la différence de pression donne la portance, qui augmente avec la vitesse et l'incidence.</p></div></div>` },
+      ],
+      surOnglet(id) { if (id === 'bilan' && !marque) { marque = true; window.SOM.marquer({ fait: true }); } },
+    });
+    let marque = false;
+    const $ = C.$;
+
+    /* ---------- Canvas ---------- */
+    const cv = document.createElement('canvas');
+    cv.setAttribute('role', 'img');
+    C.fig.appendChild(cv);
+    const ctx = cv.getContext('2d');
+    let W = 0, H = 0, dpr = 1, police = 'sans-serif';
+    function taille() {
+      const r = C.fig.getBoundingClientRect();
+      W = Math.max(50, r.width); H = Math.max(50, r.height); dpr = Math.min(2, window.devicePixelRatio || 1);
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      cv.style.width = W + 'px'; cv.style.height = H + 'px';
+      police = getComputedStyle(document.body).fontFamily || 'sans-serif';
+      dessiner();
+    }
+    if (window.ResizeObserver) new ResizeObserver(taille).observe(C.fig); else addEventListener('resize', taille);
+
+    // passage du monde (unités de la situation) aux pixels
+    let T = { k: 1, ox: 0, oy: 0 };
+    function cadrer(m, miroir) {
+      const k = Math.min(W / (m[1] - m[0]), H / (m[3] - m[2]));
+      T = { k, ox: (W - k * (m[1] - m[0])) / 2, oy: (H - k * (m[3] - m[2])) / 2, m, miroir };
+    }
+    const px = (x, y) => [T.miroir ? T.ox + (T.m[1] - x) * T.k : T.ox + (x - T.m[0]) * T.k, T.oy + (T.m[3] - y) * T.k];
+
+    /* ---------- Petits outils de dessin ---------- */
+    const fonte = (t, gr) => `${gr || 700} ${t}px ${police}`;
+    function texte(t, x, y, o) {
+      o = o || {};
+      ctx.font = fonte(o.t || 12, o.g); ctx.fillStyle = o.c || MF.ENCRE; ctx.textAlign = o.a || 'left'; ctx.textBaseline = o.b || 'alphabetic';
+      ctx.fillText(t, x, y);
+    }
+    // texte en morceaux, certains en indice : texteM([['P'], ['B', 1], [' < P'], ['atm', 1]], x, y, o)
+    function texteM(m, x, y, o) {
+      o = o || {};
+      const t = o.t || 12, a = o.a || 'left';
+      const larg = m.map(([s, ind]) => { ctx.font = fonte(ind ? t * .72 : t, o.g); return ctx.measureText(s).width; });
+      const tot = larg.reduce((u, v) => u + v, 0);
+      let x0 = a === 'center' ? x - tot / 2 : a === 'right' ? x - tot : x;
+      m.forEach(([s, ind], i) => { texte(s, x0, y + (ind ? t * .28 : 0), { t: ind ? t * .72 : t, c: o.c, g: o.g }); x0 += larg[i]; });
+    }
+    // grandeur avec indice : texteI('v', 'B', ' = 3 m/s', x, y)
+    function texteI(b, s, suite, x, y, o) {
+      o = o || {};
+      const t = o.t || 12, a = o.a || 'left';
+      ctx.font = fonte(t, o.g); const w1 = ctx.measureText(b).width;
+      ctx.font = fonte(t * .72, o.g); const w2 = ctx.measureText(s).width;
+      ctx.font = fonte(t, o.g); const w3 = ctx.measureText(suite || '').width;
+      let x0 = a === 'center' ? x - (w1 + w2 + w3) / 2 : a === 'right' ? x - (w1 + w2 + w3) : x;
+      texte(b, x0, y, { t, c: o.c, g: o.g });
+      texte(s, x0 + w1, y + t * .28, { t: t * .72, c: o.c, g: o.g });
+      if (suite) texte(suite, x0 + w1 + w2, y, { t, c: o.c, g: o.g });
+    }
+    // flèche droite : la pointe est dans l'axe du trait
+    function fleche(x1, y1, x2, y2, coul, ep, lt) {
+      const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy);
+      if (L < 2) return;
+      lt = Math.min(lt || 10, L * .6);
+      const ux = dx / L, uy = dy / L, bx = x2 - ux * lt, by = y2 - uy * lt, lw = lt * .45;
+      ctx.strokeStyle = coul; ctx.fillStyle = coul; ctx.lineWidth = ep || 2.4; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(bx + ux, by + uy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(bx - uy * lw, by + ux * lw); ctx.lineTo(bx + uy * lw, by - ux * lw); ctx.closePath(); ctx.fill();
+    }
+    // conduite horizontale ou verticale : remplissage et parois
+    function conduite(x0, x1, r, vertical, rempl, axe) {
+      axe = axe || 0;
+      const pts = [];
+      for (let s = x0; s <= x1 + 1e-9; s += (x1 - x0) / 120) pts.push(s);
+      const P = (s, e) => (vertical ? px(axe + e, s) : px(s, axe + e));
+      ctx.beginPath();
+      pts.forEach((s, i) => { const p = P(s, r(s)); i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); });
+      pts.slice().reverse().forEach(s => { const p = P(s, -r(s)); ctx.lineTo(p[0], p[1]); });
+      ctx.closePath(); ctx.fillStyle = rempl || COUL.eau; ctx.fill();
+      ctx.strokeStyle = COUL.paroi; ctx.lineWidth = 2.4; ctx.lineJoin = 'round';
+      [1, -1].forEach(sg => { ctx.beginPath(); pts.forEach((s, i) => { const p = P(s, sg * r(s)); i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); }); ctx.stroke(); });
+    }
+    function point(x, y, n, o) {
+      o = o || {};
+      const [a, b] = px(x, y);
+      ctx.strokeStyle = MF.ENCRE; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(a - 4, b - 4); ctx.lineTo(a + 4, b + 4); ctx.moveTo(a - 4, b + 4); ctx.lineTo(a + 4, b - 4); ctx.stroke();
+      if (n) texte(n, a + (o.dx || 0), b + (o.dy == null ? -9 : o.dy), { t: 13, g: 800, a: o.a || 'center' });
+    }
+    function rond(x, y, r, coul, plein) {
+      ctx.beginPath(); ctx.arc(x, y, r, 0, 7);
+      if (plein === false) { ctx.strokeStyle = coul; ctx.lineWidth = 1.2; ctx.stroke(); } else { ctx.fillStyle = coul; ctx.fill(); }
+    }
+
+    /* ============================================================
+       PARTICULES
+       ============================================================ */
+    const N_TUBE = tel0 ? 90 : 150;
+    let parts = [], bulles = [], gouttes = [], marqueurs = [], tRel = 0, lignesAile = null;
+    const hasardE = () => (Math.random() * 2 - 1) * .9;
+    function initParticules() {
+      parts = []; bulles = []; gouttes = []; marqueurs = []; tRel = 0;
+      if (E.sit === 'venturi') for (let i = 0; i < N_TUBE; i++) parts.push({ x: Math.random() * 100, e: hasardE() });
+      if (E.sit === 'pulverisateur') for (let i = 0; i < N_TUBE * .6; i++) parts.push({ x: 30 + Math.random() * 54, e: hasardE() });
+      if (E.sit === 'trompe') for (let i = 0; i < N_TUBE * .7; i++) parts.push({ y: 8 + Math.random() * 80, e: hasardE() });
+      if (E.sit === 'aile') { lignesAile = null; lacher(); }
+    }
+
+    /* ---------- Modèles : grandeurs de chaque situation ---------- */
+    const al = () => E.alpha * Math.PI / 180;
+    function grandeurs() {
+      if (E.sit === 'venturi') {
+        const vB = E.vA * VT.SA / E.SB, PA = PATM + RHO_EAU * g * VT.hA, PB = PA - .5 * RHO_EAU * (vB * vB - E.vA * E.vA);
+        return { vB, PA, PB, DV: VT.SA * 1e-4 * E.vA, hB: (PB - PATM) / (RHO_EAU * g) };
+      }
+      if (E.sit === 'pulverisateur') {
+        const vB = E.presse ? E.vP : 0, vA = vB * Math.pow(PV.rB / PV.rA, 2), dP = .5 * RHO_AIR * (vB * vB - vA * vA);
+        return { vB, vA, dP, h: dP / (PV.RHO * g) };
+      }
+      if (E.sit === 'trompe') {
+        const vA = E.vT, vB = vA * Math.pow(TR.rA / TR.rB, 2), vS = vA * Math.pow(TR.rA / TR.rS, 2), PB = PATM - .5 * RHO_EAU * (vB * vB - vS * vS);
+        return { vA, vB, vS, PB };
+      }
+      const a = al(), top = vitesse([0, .56], a), bot = vitesse([0, -.18], a);
+      const vD = Math.hypot(...top) * E.V, vBb = Math.hypot(...bot) * E.V, CL = 8 * Math.PI * RC * Math.sin(a + BETA) / CORDE;
+      return { vD, vBb, dP: .5 * RHO_AIR * (vD * vD - vBb * vBb), CL, F: .5 * RHO_AIR * E.V * E.V * S_AILE * CL, P: MASSE * g };
+    }
+
+    // lâcher d'une ligne de marqueurs (aile), en amont
+    function lacher() {
+      const a = al(), ps = psi([2, 0], a), ligne = [];
+      for (let k = 0; k <= 26; k++) {
+        const y = -1.7 + 3.4 * k / 26, z = [-4.1, y];
+        ligne.push({ z, dessus: psi(z, a) > ps, vivant: true });
+      }
+      marqueurs.push(ligne);
+    }
+    // lignes de courant de fond (aile), recalculées quand l'incidence change
+    function tracerLignes() {
+      const a = al(), L = [];
+      for (let k = 0; k < 13; k++) {
+        let z = [-4.2, -1.8 + 3.6 * k / 12];
+        const pts = [z];
+        for (let i = 0; i < 700 && z[0] < 4.3 && Math.abs(z[1]) < 2.2; i++) {
+          const v1 = vitesse(z, a), zm = [z[0] + v1[0] * .007, z[1] + v1[1] * .007], v2 = vitesse(zm, a);
+          z = [z[0] + v2[0] * .014, z[1] + v2[1] * .014];
+          if (i % 3 === 0) pts.push(z);
+        }
+        L.push(pts);
+      }
+      lignesAile = { a: E.alpha, L };
+    }
+
+    /* ---------- Un pas de simulation (dt en secondes de simulation) ---------- */
+    function pas(dt) {
+      const G = grandeurs();
+      if (E.sit === 'venturi') {
+        parts.forEach(p => {
+          const r = VT.r(p.x, E.SB), v = E.vA * Math.pow(VT.rA / r, 2);
+          p.x += 20 * v * dt;
+          if (p.x > 104) { p.x -= 108; p.e = hasardE(); }
+        });
+      } else if (E.sit === 'pulverisateur') {
+        parts.forEach(p => {
+          const v = G.vB * Math.pow(PV.rB / PV.r(p.x), 2);
+          p.x += 1.3 * v * dt;
+          if (p.x > 84) { p.x = 30 + (p.x - 84) % 4; p.e = hasardE(); }
+        });
+        // le liquide monte dans le tube plongeur (ou redescend) vers la hauteur d'équilibre
+        const cible = Math.min(PV.Ht * 1.02, G.h);
+        E.liq += (cible - E.liq) * Math.min(1, dt * 3);
+        E.pulverise = E.presse && G.h >= PV.Ht && E.liq >= PV.Ht * .99;
+        if (E.pulverise && Math.random() < dt * 40) for (let k = 0; k < 2; k++) gouttes.push({ x: 64, y: 18, vx: 1.3 * G.vB * (.25 + Math.random() * .2), vy: (Math.random() - .5) * 8, t: 0 });
+        gouttes.forEach(d => {
+          // la goutte suit l'air dans le tube, puis s'étale en sortant
+          if (d.x < 84) { d.x += d.vx * dt * (PV.rB / PV.r(d.x)) * 2; d.y = 20 + (d.y - 20) * .98; } else { d.x += d.vx * dt; d.y += d.vy * dt; d.vy -= 4 * dt; }
+          d.t += dt;
+        });
+        gouttes = gouttes.filter(d => d.x < 130 && d.t < 4);
+      } else if (E.sit === 'trompe') {
+        parts.forEach(p => {
+          const v = G.vA * Math.pow(TR.rA / TR.r(p.y), 2);
+          p.y -= 6 * v * dt;
+          if (p.y < -4) { p.y = 90 + Math.random() * 2; p.e = hasardE(); }
+        });
+        // aspiration de l'air de la fiole tant que P_B < P_fiole
+        E.aspire = G.vA > 0 && G.PB < E.Pf - 300;
+        if (E.aspire) {
+          E.Pf -= (E.Pf - G.PB) * Math.min(1, dt / 5);
+          if (Math.random() < dt * Math.min(30, (E.Pf - G.PB) / 1500)) bulles.push({ x: 50, y: 56, etape: 0 });
+        }
+        bulles.forEach(b => {
+          if (b.etape === 0) { b.x -= 30 * dt; if (b.x <= 22) { b.etape = 1; b.x = 20 + (Math.random() - .5) * 2; } }
+          else b.y -= 6 * G.vA * Math.pow(TR.rA / TR.r(b.y), 2) * dt;
+        });
+        bulles = bulles.filter(b => b.y > -4);
+      } else {
+        // aile : temps du modèle proportionnel à la vitesse de l'avion
+        const a = al(), dtm = dt * E.V / 30;
+        tRel += dtm;
+        if (tRel > 1.6) { tRel = 0; lacher(); }
+        marqueurs.forEach(l => l.forEach(m => {
+          if (!m.vivant) return;
+          for (let s = 0; s < 3; s++) {
+            const h = dtm / 3, v1 = vitesse(m.z, a), zm = [m.z[0] + v1[0] * h / 2, m.z[1] + v1[1] * h / 2], v2 = vitesse(zm, a);
+            m.z = [m.z[0] + v2[0] * h, m.z[1] + v2[1] * h];
+          }
+          if (m.z[0] > 4.4 || Math.abs(m.z[1]) > 2.3) m.vivant = false;
+        }));
+        marqueurs = marqueurs.filter(l => l.some(m => m.vivant));
+      }
+    }
+
+    /* ============================================================
+       DESSIN
+       ============================================================ */
+    function dessiner() {
+      if (!W) return;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      const G = grandeurs();
+      if (E.sit === 'venturi') dessinVenturi(G);
+      else if (E.sit === 'pulverisateur') dessinPulve(G);
+      else if (E.sit === 'trompe') dessinTrompe(G);
+      else dessinAile(G);
+    }
+
+    function dessinVenturi(G) {
+      cadrer(VT.monde);
+      const r = x => VT.r(x, E.SB);
+      conduite(0, 100, r);
+      // tubes verticaux en A et B : hauteur de la colonne d'eau au-dessus de l'axe (1 m ↔ 45 unités)
+      [[16, VT.hA, 'A'], [50, G.hB, 'B']].forEach(([x, h, n]) => {
+        const haut = 58, yEau = Math.max(r(x), h * 45);
+        const [a1, b1] = px(x - 2.2, haut), [a2, b2] = px(x + 2.2, r(x)), [, bE] = px(x, yEau);
+        ctx.fillStyle = COUL.eau; ctx.fillRect(a1, bE, a2 - a1, b2 - bE + 1);
+        ctx.strokeStyle = COUL.paroi; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.moveTo(a1, b1); ctx.lineTo(a1, b2); ctx.moveTo(a2, b1); ctx.lineTo(a2, b2); ctx.stroke();
+        ctx.strokeStyle = COUL.eauBord; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(a1, bE); ctx.lineTo(a2, bE); ctx.stroke();
+        texteI('P', n, '', a2 + 5, bE + 4, { c: COUL.pres, g: 800, t: 13 });
+      });
+      // particules
+      ctx.fillStyle = COUL.eauBord;
+      parts.forEach(p => { if (p.x < 0 || p.x > 100) return; const [a, b] = px(p.x, p.e * r(p.x)); ctx.fillRect(a - 1.6, b - 1.6, 3.2, 3.2); });
+      // vitesses en A et B (longueur proportionnelle, 1 m/s ↔ 7 unités)
+      [[16, E.vA, 'A'], [50, G.vB, 'B']].forEach(([x, v, n]) => {
+        const [a, b] = px(x, 0), [a2] = px(x + Math.min(30, 7 * v), 0);
+        fleche(a, b, a2, b, COUL.v, 3, 11);
+        texteI('v', n, '', (a + a2) / 2, b - 8, { c: COUL.v, g: 800, t: 13, a: 'center' });
+      });
+      point(16, 0, 'A', { dy: 22 }); point(50, 0, 'B', { dy: 22 });
+      const [sa, sb] = px(4, -VT.rA - 4), [sc, sd] = px(50, -VT.rA - 4);
+      texteI('S', 'A', `${NB}=${NB}12 cm²`, sa, sb + 10, { t: 12 });
+      texteI('S', 'B', `${NB}=${NB}${fmt(E.SB, 1)} cm²`, sc, sd + 10, { t: 12, a: 'center' });
+      cv.setAttribute('aria-label', `Tube de Venturi : v_A = ${n3(E.vA)} m/s, v_B = ${n3(G.vB)} m/s ; le niveau du tube vertical est plus bas en B qu'en A`);
+    }
+
+    function dessinPulve(G) {
+      cadrer(PV.monde);
+      // flacon et liquide
+      const [f1x, f1y] = px(48, -6), [f2x, f2y] = px(80, -40), [, ls] = px(0, -20);
+      ctx.fillStyle = COUL.eau; ctx.fillRect(f1x + 2, ls, f2x - f1x - 4, f2y - ls - 2);
+      ctx.strokeStyle = COUL.paroi; ctx.lineWidth = 2.4; ctx.strokeRect(f1x, f1y, f2x - f1x, f2y - f1y);
+      // tube plongeur et liquide qui y monte
+      const [t1x, tb] = px(62.6, -37), [t2x, th] = px(65.4, PV.rB * -1 + 20), [, tl] = px(0, -20 + 38 * Math.min(1, E.liq / PV.Ht));
+      ctx.fillStyle = COUL.eau; ctx.fillRect(t1x, Math.min(tl, tb), t2x - t1x, Math.abs(tb - tl));
+      ctx.strokeStyle = COUL.paroi; ctx.lineWidth = 1.8; ctx.strokeRect(t1x, th, t2x - t1x, tb - th);
+      ctx.strokeStyle = COUL.eauBord; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(t1x, tl); ctx.lineTo(t2x, tl); ctx.stroke();
+      // tube d'air (axe y = 20) et poire
+      ctx.save(); ctx.translate(0, 0);
+      const r = PV.r;
+      const pts = [];
+      for (let x = 28; x <= 84; x += .5) pts.push(x);
+      ctx.beginPath(); pts.forEach((x, i) => { const p = px(x, 20 + r(x)); i ? ctx.lineTo(...p) : ctx.moveTo(...p); }); pts.slice().reverse().forEach(x => ctx.lineTo(...px(x, 20 - r(x)))); ctx.closePath();
+      ctx.fillStyle = COUL.air; ctx.fill();
+      ctx.strokeStyle = COUL.paroi; ctx.lineWidth = 2.2;
+      [1, -1].forEach(s => { ctx.beginPath(); pts.forEach((x, i) => { const p = px(x, 20 + s * r(x)); if (s < 0 && x > 62.6 && x < 65.4) { ctx.moveTo(...p); return; } i ? ctx.lineTo(...p) : ctx.moveTo(...p); }); ctx.stroke(); });
+      ctx.restore();
+      const [pcx, pcy] = px(15, 20), k = T.k, sq = E.presse ? .78 : 1;
+      ctx.beginPath(); ctx.ellipse(pcx, pcy, 13 * k * sq, 12 * k * (E.presse ? 1.08 : 1), 0, 0, 7);
+      ctx.fillStyle = '#e7e2ef'; ctx.fill(); ctx.strokeStyle = MF.ENCRE2; ctx.lineWidth = 2; ctx.stroke();
+      texte('poire', pcx, pcy + 4, { t: 12, c: MF.ENCRE2, a: 'center' });
+      if (E.presse) { fleche(pcx - 24 * k, pcy, pcx - 15 * k * sq, pcy, MF.ENCRE2, 2, 8); fleche(pcx, pcy - 22 * k, pcx, pcy - 13 * k, MF.ENCRE2, 2, 8); }
+      // air et gouttes
+      ctx.fillStyle = MF.ENCRE3;
+      parts.forEach(p => { const [a, b] = px(p.x, 20 + p.e * r(p.x)); ctx.fillRect(a - 1.3, b - 1.3, 2.6, 2.6); });
+      ctx.fillStyle = COUL.eauBord;
+      gouttes.forEach(d => { const [a, b] = px(d.x, d.y); rond(a, b, d.x > 84 ? 2.2 : 1.6, COUL.eauBord); });
+      // vitesses en A et B, pressions
+      if (G.vB > 0) {
+        const [a, b] = px(40, 20), [b2x] = px(40 + Math.min(14, G.vA * .9), 20), [c1, c2] = px(64, 20), [c3] = px(64 + Math.min(20, G.vB * .5), 20);
+        fleche(a, b, b2x, b, COUL.v, 2.6, 9); texteI('v', 'A', '', a, b - 12, { c: COUL.v, g: 800, t: 12 });
+        fleche(c1, c2, c3, c2, COUL.v, 3, 11); texteI('v', 'B', '', c1 + 10, c2 - 14, { c: COUL.v, g: 800, t: 12 });
+      }
+      point(64, 20, 'B', { dx: -10, dy: 26 });
+      const [ta, tb2] = px(82, -12);
+      texteI('P', 'atm', '', ta + 4, tb2, { c: COUL.pres, g: 800, t: 12 });
+      texteM([['P'], ['B', 1], [E.presse && G.dP > 1 ? `${NB}<${NB}P` : `${NB}=${NB}P`], ['atm', 1]], ...px(64, 31), { c: COUL.pres, g: 800, t: 12, a: 'center' });
+      cv.setAttribute('aria-label', `Pulvérisateur : ${E.presse ? `l'air passe en B à ${n3(G.vB)} m/s` : 'la poire n\'est pas pressée'} ; le liquide monte de ${fmt(E.liq * 100, 1)} cm dans le tube plongeur${E.pulverise ? ' et il est pulvérisé' : ''}`);
+    }
+
+    function dessinTrompe(G) {
+      cadrer(TR.monde);
+      // robinet
+      const [r1, r2] = px(10, 98), [r3, r4] = px(23, 92);
+      ctx.fillStyle = COUL.paroi; ctx.fillRect(r1, r2, r3 - r1, 6); ctx.fillRect(r3 - 8, r2, 8, r4 - r2 + 4);
+      texte('robinet', ...px(26, 96), { t: 12, c: MF.ENCRE2 });
+      // corps vertical de la trompe
+      conduite(4, 90, TR.r, true, null, 20);
+      // bras latéral vers la fiole, tuyau, fiole
+      const [b1x, b1y] = px(22, 57.6), [b2x, b2y] = px(50, 54.4);
+      ctx.fillStyle = COUL.air; ctx.fillRect(b1x, b1y, b2x - b1x, b2y - b1y);
+      ctx.strokeStyle = COUL.paroi; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(b1x, b1y); ctx.lineTo(b2x, b1y); ctx.moveTo(b1x, b2y); ctx.lineTo(b2x, b2y); ctx.stroke();
+      ctx.strokeStyle = '#b9b3a8'; ctx.lineWidth = 7 * T.k / 2.2; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(...px(50, 56)); ctx.quadraticCurveTo(...px(76, 58), ...px(76, 44)); ctx.stroke();
+      const F = [[76 - 3, 44], [76 - 3, 36], [64, 10], [88, 10], [76 + 3, 36], [76 + 3, 44]].map(p => px(...p));
+      const vide = (PATM - E.Pf) / PATM;
+      ctx.beginPath(); F.forEach((p, i) => (i ? ctx.lineTo(...p) : ctx.moveTo(...p)));
+      ctx.fillStyle = `rgba(243, 241, 236, ${1 - vide * .9})`; ctx.fill(); ctx.strokeStyle = COUL.paroi; ctx.lineWidth = 2.2; ctx.stroke();
+      // particules d'air dans la fiole (moins nombreuses quand la pression baisse)
+      ctx.fillStyle = MF.ENCRE3;
+      const nAir = Math.round(40 * E.Pf / PATM);
+      for (let i = 0; i < nAir; i++) { const u = AIR_FIOLE[i][0], v = AIR_FIOLE[i][1], y = 12 + v * 22, demi = 3 + (12 - 3) * (1 - (y - 10) / 26); const [a, b] = px(76 + (u * 2 - 1) * demi * .85, y); ctx.fillRect(a - 1.2, b - 1.2, 2.4, 2.4); }
+      texte('fiole', ...px(76, 4), { t: 12, c: MF.ENCRE2, a: 'center' });
+      texteI('P', 'fiole', `${NB}=${NB}${kPa(E.Pf)} kPa`, ...px(76, -2.5), { t: 12, c: COUL.pres, g: 800, a: 'center' });
+      // eau qui tombe dans l'évier sous la trompe
+      if (G.vA > 0) {
+        const [, e2] = px(0, 4), [, e4] = px(0, -6);
+        ctx.fillStyle = COUL.eau; ctx.fillRect(px(20 - 4, 4)[0], e2, px(20 + 4, 4)[0] - px(20 - 4, 4)[0], e4 - e2);
+      }
+      // particules d'eau, bulles d'air aspirées
+      ctx.fillStyle = COUL.eauBord;
+      parts.forEach(p => { const [a, b] = px(20 + p.e * TR.r(p.y), p.y); ctx.fillRect(a - 1.5, b - 1.5, 3, 3); });
+      bulles.forEach(b => { const [a, c] = px(b.x, b.y); rond(a, c, 3.2, '#ffffff'); rond(a, c, 3.2, COUL.eauBord, false); });
+      // vitesses en A et B
+      if (G.vA > 0) {
+        const [a, b] = px(20, 84), [, b2] = px(20, 84 - Math.min(10, G.vA * 4)), [c, d] = px(20, 56), [, d2] = px(20, 56 - Math.min(26, G.vB * 2.2));
+        fleche(a, b, a, b2, COUL.v, 2.6, 9); texteI('v', 'A', '', a - 14, b + 6, { c: COUL.v, g: 800, t: 12, a: 'right' });
+        fleche(c, d, c, d2, COUL.v, 3, 11); texteI('v', 'B', '', c - 14, (d + d2) / 2 + 12, { c: COUL.v, g: 800, t: 12, a: 'right' });
+      }
+      point(20, 56, 'B', { dx: -14, dy: -6, a: 'right' });
+      texteI('P', 'B', `${NB}=${NB}${kPa(G.PB)} kPa`, ...px(30, 62), { t: 12, c: COUL.pres, g: 800 });
+      if (E.aspire) texte('air aspiré ←', ...px(30, 49), { t: 12, c: MF.ENCRE2 });
+      cv.setAttribute('aria-label', `Trompe à eau : P_B = ${kPa(G.PB)} kPa, pression dans la fiole ${kPa(E.Pf)} kPa${E.aspire ? ', l\'air de la fiole est aspiré' : ''}`);
+    }
+
+    function dessinAile(G) {
+      cadrer(AI.monde, true);
+      if (!lignesAile || lignesAile.a !== E.alpha) tracerLignes();
+      // lignes de courant de fond
+      ctx.strokeStyle = 'rgba(141,143,148,.45)'; ctx.lineWidth = 1.2;
+      lignesAile.L.forEach(l => { ctx.beginPath(); l.forEach((z, i) => (i ? ctx.lineTo(...px(...z)) : ctx.moveTo(...px(...z)))); ctx.stroke(); });
+      // profil
+      ctx.beginPath(); PROFIL.forEach((z, i) => (i ? ctx.lineTo(...px(...z)) : ctx.moveTo(...px(...z)))); ctx.closePath();
+      ctx.fillStyle = '#d7d3cc'; ctx.fill(); ctx.strokeStyle = MF.ENCRE2; ctx.lineWidth = 2; ctx.stroke();
+      // lignes de marqueurs : traits entre marqueurs voisins d'un même groupe, puis les points
+      marqueurs.forEach(l => {
+        [true, false].forEach(dessus => {
+          const g2 = l.filter(m => m.dessus === dessus && m.vivant);
+          ctx.strokeStyle = dessus ? DESSUS : DESSOUS; ctx.globalAlpha = .55; ctx.lineWidth = 1.4;
+          ctx.beginPath(); g2.forEach((m, i) => (i ? ctx.lineTo(...px(...m.z)) : ctx.moveTo(...px(...m.z)))); ctx.stroke(); ctx.globalAlpha = 1;
+          g2.forEach(m => { const [a, b] = px(...m.z); rond(a, b, 2.8, dessus ? DESSUS : DESSOUS); });
+        });
+      });
+      // flèche du vent relatif (l'air arrive de droite), portance et poids
+      const [va, vb] = px(-3.4, -1.55);
+      fleche(va + 46, vb, va, vb, COUL.v, 2.6, 10);
+      texte('air', va + 23, vb - 8, { t: 12, c: COUL.v, a: 'center' });
+      const [qa, qb] = px(-.9, .2), Lp = Math.min(1.5, 1.1 * G.F / G.P) * T.k, Lw = 1.1 * T.k;
+      fleche(qa, qb, qa, qb - Lp, COUL.pi, 3.2, 12); texte('portance', qa + 8, qb - Lp + 12, { t: 13, c: COUL.pi, g: 800 });
+      const [, qb2] = px(-.9, -.05);
+      ctx.setLineDash([6, 4]); fleche(qa, qb2, qa, qb2 + Lw, COUL.P, 2.4, 10); ctx.setLineDash([]);
+      texte('poids de l\'avion', qa + 8, qb2 + Lw - 2, { t: 12, c: COUL.P });
+      texte('bord de fuite', ...px(2.05, -.42), { t: 11, c: MF.ENCRE2, a: 'center' });
+      texte('dessus', ...px(0, 1.0), { t: 12, c: DESSUS, g: 800, a: 'center' });
+      texte('dessous', ...px(0, -.75), { t: 12, c: DESSOUS, g: 800, a: 'center' });
+      cv.setAttribute('aria-label', `Aile d'avion : vitesse de l'air ${n3(G.vD)} m/s au-dessus et ${n3(G.vBb)} m/s en dessous ; portance ${n3(G.F)} N pour un poids de ${n3(G.P)} N`);
+    }
+
+    /* ============================================================
+       PANNEAU : réglages et valeurs
+       ============================================================ */
+    const champ = (id, nom, min, max, pas, val) => MF.reglage({ id, nom, min, max, pas, val });
+    function construireReglages() {
+      const r = $('reg');
+      if (E.sit === 'venturi') r.innerHTML = `<div class="mf-reglages">${champ('vA', 'Vitesse en A : v<sub>A</sub>', .2, 1, .05, E.vA)}${champ('SB', 'Section en B : S<sub>B</sub>', 3, 12, .5, E.SB)}</div>
+        <p class="mf-petit">S<sub>A</sub>${NB}=${NB}12 cm² : resserre le tube en diminuant S<sub>B</sub>.</p>`;
+      else if (E.sit === 'pulverisateur') r.innerHTML = `<button type="button" class="btn-primary mf-presser" data-a="presse" aria-pressed="${E.presse}">${E.presse ? 'Relâcher la poire' : 'Presser la poire'}</button>
+        ${champ('vP', 'On presse plus ou moins fort : v<sub>B</sub>', 0, 40, 1, E.vP)}`;
+      else if (E.sit === 'trompe') r.innerHTML = `${champ('vT', 'Robinet : vitesse de l\'eau en A', 0, 2, .1, E.vT)}
+        <button type="button" class="btn-secondary" data-a="fiole">Remettre l'air dans la fiole</button>`;
+      else r.innerHTML = `<div class="mf-reglages">${champ('V', 'Vitesse de l\'avion : V', 10, 60, 1, E.V)}${champ('alpha', 'Incidence de l\'aile', -4, 12, 1, E.alpha)}</div>
+        <p class="mf-petit">Les points sont lâchés ensemble, en ligne, à droite (en amont) : regarde lesquels arrivent les premiers au bord de fuite.</p>`;
+      r.querySelectorAll('input[type="range"]').forEach(inp => {
+        inp.addEventListener('input', () => { E[inp.dataset.r] = +inp.value; if (inp.dataset.r === 'alpha') lignesAile = null; maj(); });
+      });
+      const bp = r.querySelector('[data-a="presse"]');
+      if (bp) bp.onclick = () => { E.presse = !E.presse; construireReglages(); maj(); };
+      const bf = r.querySelector('[data-a="fiole"]');
+      if (bf) bf.onclick = () => { E.Pf = PATM; bulles = []; maj(); };
+      afficherReglages();
+    }
+    function afficherReglages() {
+      const v = (id, t) => { const b = zone.querySelector(`[data-v="${id}"]`); if (b) b.textContent = t; };
+      v('vA', `${fmt(E.vA, 2)} m/s`); v('SB', `${fmt(E.SB, 1)} cm²`); v('vP', `${fmt(E.vP)} m/s`); v('vT', `${fmt(E.vT, 1)} m/s`);
+      v('V', `${fmt(E.V)} m/s (${fmt(Math.round(E.V * 3.6))} km/h)`); v('alpha', `${fmt(E.alpha)}°`);
+    }
+    const ligneV = (n, val) => `<p>${n}${NB}=${NB}<b>${val}</b></p>`;
+    function valeurs() {
+      const G = grandeurs(), z = $('val');
+      if (E.sit === 'venturi') z.innerHTML = ligneV(`D<sub>V</sub>${NB}=${NB}S<sub>A</sub>${NB}×${NB}v<sub>A</sub>`, `${fmt(G.DV * 1000, 2)} L/s`) +
+        ligneV('v<sub>A</sub>', `${fmt(E.vA, 2)} m/s`) + ligneV(`v<sub>B</sub>${NB}=${NB}v<sub>A</sub>${NB}×${NB}S<sub>A</sub>${NB}/${NB}S<sub>B</sub>`, `${n3(G.vB)} m/s`) +
+        ligneV('P<sub>A</sub>', `${kPa(G.PA)} kPa`) + ligneV('P<sub>B</sub>', `${kPa(G.PB)} kPa`) + ligneV(`P<sub>A</sub>${NB}−${NB}P<sub>B</sub>`, `${fmt(Math.round(G.PA - G.PB))} Pa`);
+      else if (E.sit === 'pulverisateur') z.innerHTML = ligneV('v<sub>B</sub> (air)', `${fmt(G.vB)} m/s`) + ligneV(`P<sub>atm</sub>${NB}−${NB}P<sub>B</sub>`, `${fmt(Math.round(G.dP))} Pa`) +
+        ligneV('Hauteur atteinte par le liquide', `${fmt(Math.min(G.h, PV.Ht) * 100, 1)} cm`) + `<p class="mf-petit">Le tube plongeur dépasse de 4,0 cm au-dessus du liquide${E.pulverise ? ' : le liquide arrive en B, il est <b>pulvérisé</b>.' : '.'}</p>`;
+      else if (E.sit === 'trompe') z.innerHTML = ligneV('v<sub>A</sub>', `${fmt(G.vA, 1)} m/s`) + ligneV('v<sub>B</sub>', `${n3(G.vB)} m/s`) + ligneV('P<sub>B</sub>', `${kPa(G.PB)} kPa`) +
+        ligneV('P<sub>fiole</sub>', `${kPa(E.Pf)} kPa`) + `<p class="mf-petit">${E.aspire ? 'P<sub>B</sub> < P<sub>fiole</sub> : l\'air de la fiole est <b>aspiré</b>.' : G.vA > 0 ? 'P<sub>B</sub> n\'est pas plus faible que la pression de la fiole : rien n\'est aspiré.' : 'Ouvre le robinet.'}</p>`;
+      else z.innerHTML = ligneV('v au-dessus', `${n3(G.vD)} m/s`) + ligneV('v au-dessous', `${n3(G.vBb)} m/s`) + ligneV(`P<sub>dessous</sub>${NB}−${NB}P<sub>dessus</sub>`, `${fmt(Math.round(G.dP))} Pa`) +
+        ligneV('Portance F', `${n3(G.F)} N`) + ligneV('Poids de l\'avion (1 000 kg)', `${n3(G.P)} N`);
+    }
+
+    /* ---------- Chaîne « débit constant + section ↘ → v ↗ → P ↘ » ---------- */
+    let allumees = 0, minuteur = null, chaineSit = null;
+    function chaineActive() {
+      if (E.sit === 'venturi') return E.SB < VT.SA - .01;
+      if (E.sit === 'pulverisateur') return E.presse && E.vP > 0;
+      if (E.sit === 'trompe') return E.vT > 0;
+      return grandeurs().F > 0;
+    }
+    function chaine() {
+      const c = $('chaine'), et = CHAINES[E.sit];
+      if (chaineSit !== E.sit) { chaineSit = E.sit; allumees = 0; clearInterval(minuteur); minuteur = null; }
+      const actif = chaineActive();
+      if (!actif) { allumees = 0; clearInterval(minuteur); minuteur = null; }
+      else if (allumees < et.length && !minuteur) {
+        if (reduit) allumees = et.length;
+        else minuteur = setInterval(() => { allumees++; rendreChaine(); if (allumees >= et.length) { clearInterval(minuteur); minuteur = null; } }, 450);
+      }
+      rendreChaine();
+      function rendreChaine() {
+        c.innerHTML = et.map((t, i) => `${i ? `<span class="mf-ch-f${i < allumees ? ' on' : ''}" aria-hidden="true">${i === 1 ? '+' : '→'}</span>` : ''}<span class="mf-ch-e${i < allumees ? ' on' : ''}">${t}</span>`).join('');
+      }
+    }
+
+    /* ---------- Défis ---------- */
+    const D = MF.defis($('defis'), [
+      { t: `<b>Tube de Venturi.</b> Fais passer la vitesse dans le rétrécissement au <b>double</b> de v<sub>A</sub> : quelle section S<sub>B</sub> faut-il ?`,
+        ok: () => E.sit === 'venturi' && Math.abs(E.SB - VT.SA / 2) < .01, preparer: () => { choisir('venturi'); E.SB = 12; construireReglages(); maj(); } },
+      { t: '<b>Pulvérisateur.</b> Presse la poire assez fort pour que le liquide monte jusqu\'en B et soit pulvérisé.',
+        ok: () => E.pulverise, preparer: () => { choisir('pulverisateur'); E.presse = false; E.vP = 10; E.liq = 0; construireReglages(); maj(); } },
+      { t: '<b>Trompe à eau.</b> Ouvre le robinet et fais baisser la pression de la fiole sous 80 kPa.',
+        ok: () => E.Pf < 80000, preparer: () => { choisir('trompe'); E.vT = 0; E.Pf = PATM; construireReglages(); maj(); } },
+      { t: '<b>Aile d\'avion.</b> Les points d\'une même ligne sont lâchés ensemble. Lesquels arrivent les premiers au bord de fuite ?',
+        ok: () => E.qAile, preparer: () => { choisir('aile'); } },
+      { t: '<b>Aile d\'avion.</b> Règle la vitesse et l\'incidence pour que la portance compense le poids de l\'avion (1 000 kg).',
+        ok: () => E.sit === 'aile' && grandeurs().F >= MASSE * g, preparer: () => { choisir('aile'); E.V = 20; E.alpha = 2; lignesAile = null; construireReglages(); maj(); } },
+    ], {
+      bilan: 'Tous les défis sont réussis ! Ouvre l\'onglet « Bilan ».',
+      apres(i, z) {
+        if (i !== 3 || E.qAile) return;
+        // question du défi 4, dans le panneau
+        const q = document.createElement('div');
+        q.className = 'mf-seg mf-q';
+        q.innerHTML = [['dessus', 'Ceux du dessus'], ['dessous', 'Ceux du dessous'], ['ensemble', 'En même temps']].map(([id, n]) => `<button type="button" data-r="${id}">${n}</button>`).join('');
+        z.appendChild(q);
+        const msg = document.createElement('div');
+        z.appendChild(msg);
+        q.querySelectorAll('button').forEach(b => {
+          b.onclick = () => {
+            if (b.dataset.r === 'dessus') { E.qAile = true; D.verifier(E); return; }
+            msg.innerHTML = `<div class="callout-danger mf-sim-msg-in"><b>Ce n'est pas ça.</b> ${b.dataset.r === 'ensemble' ? 'Regarde bien une ligne de points : elle se coupe en deux autour de l\'aile, et les deux morceaux ne se rejoignent pas au bord de fuite.' : 'Suis une ligne de points : la partie orange (dessus) est en avance sur la partie bleue (dessous).'}</div>`;
+          };
+        });
+      },
+      surReussite(nouveaux) {
+        const msgs = ['S<sub>B</sub> = S<sub>A</sub> / 2 : le débit étant constant, v<sub>B</sub> = 2 v<sub>A</sub>.', 'L\'air rapide en B a une pression plus faible que P<sub>atm</sub> : le liquide est poussé vers le haut.',
+          'L\'eau rapide en B a une pression plus faible que celle de la fiole : l\'air est aspiré.', 'Les points du dessus arrivent les premiers : l\'air va plus vite au-dessus de l\'aile (et pas « pour rejoindre » ceux du dessous).',
+          'La portance augmente avec la vitesse (comme v²) et avec l\'incidence.'];
+        C.message('<b>Réussi :</b> ' + msgs[nouveaux[nouveaux.length - 1]], 'ok');
+      },
+    });
+
+    /* ---------- Situation, mise à jour ---------- */
+    function choisir(sit) {
+      if (E.sit !== sit) { E.sit = sit; initParticules(); construireReglages(); }
+      zone.querySelectorAll('[data-sit]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sit === sit)));
+      C.message('');
+      try { history.replaceState(null, '', '#' + sit); } catch (e) { /* adresse inchangée */ }
+      maj();
+    }
+    function maj() {
+      afficherReglages(); valeurs(); chaine(); D.verifier(E); dessiner();
+      const bl = $('lire'); bl.textContent = E.joue ? '⏸ Pause' : '▶ Lecture';
+    }
+    zone.querySelectorAll('[data-sit]').forEach(b => { b.onclick = () => choisir(b.dataset.sit); });
+    $('lire').onclick = () => { E.joue = !E.joue; maj(); };
+    $('pas').onclick = () => { for (let k = 0; k < 15; k++) pas(.02 * E.facteur); maj(); };
+    $('re').onclick = () => {
+      Object.assign(E, { vA: .5, SB: 12, presse: false, vP: 20, liq: 0, pulverise: false, vT: 0, Pf: PATM, aspire: false, alpha: 4, V: 30 });
+      initParticules(); construireReglages(); C.message(''); maj();
+    };
+    zone.querySelectorAll('[data-f]').forEach(b => {
+      b.onclick = () => { E.facteur = +b.dataset.f; zone.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); };
+    });
+    // toucher la poire (pulvérisateur) : presser / relâcher
+    cv.addEventListener('click', ev => {
+      if (E.sit !== 'pulverisateur') return;
+      const r = cv.getBoundingClientRect(), [pcx, pcy] = px(15, 20);
+      if (Math.hypot(ev.clientX - r.left - pcx, ev.clientY - r.top - pcy) < 15 * T.k) { E.presse = !E.presse; construireReglages(); maj(); }
+    });
+
+    /* ---------- Boucle d'animation ---------- */
+    let avant = 0, compteur = 0;
+    function boucle(now) {
+      const dt = Math.min(.05, (now - (avant || now)) / 1000);
+      avant = now;
+      if (E.joue && document.visibilityState !== 'hidden') {
+        pas(dt * E.facteur);
+        dessiner();
+        // valeurs qui évoluent seules (pulvérisateur, trompe) : panneau rafraîchi 5 fois par seconde
+        if (++compteur % 12 === 0) { valeurs(); D.verifier(E); }
+      }
+      requestAnimationFrame(boucle);
+    }
+
+    const h = (location.hash || '').slice(1);
+    E.sit = SITS.some(s => s[0] === h) ? h : 'venturi';
+    initParticules(); construireReglages();
+    choisir(E.sit);
+    taille();
+    requestAnimationFrame(boucle);
+  }
+
+  MF.simVenturi = simVenturi;
+})();
