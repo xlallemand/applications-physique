@@ -25,6 +25,8 @@
      Kármán-Trefftz (transformation conforme qui généralise celle de
      Joukowski : bord d'attaque arrondi, bord de fuite en angle et non
      effilé ; circulation fixée par la condition de Kutta) ; incidence et vitesse de l'avion réglables ;
+     à l'écran l'air arrive toujours à l'horizontale et c'est l'aile qui tourne
+     avec l'incidence (calculs dans le repère de l'aile, changement de repère par rotation) ;
      lignes de marqueurs lâchées ensemble en amont (comme en soufflerie) :
      celles qui passent au-dessus arrivent avant ; vitesses et pressions
      dessus / dessous ; portance F = ½ ρ V² S C_L (C_L du profil),
@@ -113,6 +115,13 @@
   }
   // valeur de la fonction de courant sur l'aile (|ζ − MU| = RC) : ligne qui sépare le dessus du dessous
   const psiAile = al => 2 * RC * Math.sin(al + BETA) * Math.log(RC);
+  /* repère de l'écran (air horizontal, aile tournée de l'incidence) ↔ repère de l'aile (air incliné de al) :
+     rotation d'angle al autour de l'origine ; les fonctions « …E » prennent et rendent des points de l'écran */
+  const rot = (z, a) => [z[0] * Math.cos(a) - z[1] * Math.sin(a), z[0] * Math.sin(a) + z[1] * Math.cos(a)];
+  const vitesseE = (z, al) => rot(vitesse(rot(z, al), al), -al);
+  const psiE = (z, al) => psi(rot(z, al), al);
+  const dansAileE = (z, al) => dansAile(rot(z, al));
+  const horsAileE = (z, al) => rot(horsAile(rot(z, al)), -al);
   const PROFIL = [];
   for (let k = 0; k <= 180; k++) PROFIL.push(versZ(cx.add(MU, cx.mul([RC, 0], cx.exp(k * Math.PI / 90)))));
   const XS = PROFIL.map(p => p[0]), CORDE = Math.max(...XS) - Math.min(...XS);
@@ -321,14 +330,15 @@
       const a = al(), ps = psiAile(a), ligne = [];
       for (let k = 0; k <= 26; k++) {
         const y = -1.7 + 3.4 * k / 26, z = [-4.1, y];
-        ligne.push({ z, dessus: psi(z, a) > ps, vivant: true });
+        ligne.push({ z, dessus: psiE(z, a) > ps, vivant: true });
       }
       marqueurs.push(ligne);
     }
-    // l'incidence a changé : chaque marqueur est reclassé (dessus / dessous) dans le nouvel écoulement
+    // l'incidence a changé : l'aile a tourné ; un marqueur recouvert par l'aile est ramené juste à l'extérieur,
+    // puis chaque marqueur est reclassé (dessus / dessous) dans le nouvel écoulement
     function reclasser() {
       const a = al(), ps = psiAile(a);
-      marqueurs.forEach(l => l.forEach(m => { if (m.vivant) m.dessus = psi(m.z, a) > ps; }));
+      marqueurs.forEach(l => l.forEach(m => { if (!m.vivant) return; if (dansAileE(m.z, a)) m.z = horsAileE(m.z, a); m.dessus = psiE(m.z, a) > ps; }));
     }
     // lignes de courant de fond (aile), recalculées quand l'incidence change
     function tracerLignes() {
@@ -337,7 +347,7 @@
         let z = [-4.2, -1.8 + 3.6 * k / 12];
         const pts = [z];
         for (let i = 0; i < 700 && z[0] < 4.3 && Math.abs(z[1]) < 2.2; i++) {
-          const v1 = vitesse(z, a), zm = [z[0] + v1[0] * .007, z[1] + v1[1] * .007], v2 = vitesse(zm, a);
+          const v1 = vitesseE(z, a), zm = [z[0] + v1[0] * .007, z[1] + v1[1] * .007], v2 = vitesseE(zm, a);
           z = [z[0] + v2[0] * .014, z[1] + v2[1] * .014];
           if (i % 3 === 0) pts.push(z);
         }
@@ -403,9 +413,9 @@
         marqueurs.forEach(l => l.forEach(m => {
           if (!m.vivant) return;
           for (let s = 0; s < 3; s++) {
-            const h = dtm / 3, v1 = vitesse(m.z, a), zm = [m.z[0] + v1[0] * h / 2, m.z[1] + v1[1] * h / 2], v2 = vitesse(zm, a);
+            const h = dtm / 3, v1 = vitesseE(m.z, a), zm = [m.z[0] + v1[0] * h / 2, m.z[1] + v1[1] * h / 2], v2 = vitesseE(zm, a);
             m.z = [m.z[0] + v2[0] * h, m.z[1] + v2[1] * h];
-            if (dansAile(m.z)) m.z = horsAile(m.z);       // jamais à l'intérieur de l'aile
+            if (dansAileE(m.z, a)) m.z = horsAileE(m.z, a);       // jamais à l'intérieur de l'aile
           }
           if (m.z[0] > 4.4 || Math.abs(m.z[1]) > 2.3) m.vivant = false;
         }));
@@ -651,8 +661,9 @@
       // lignes de courant de fond
       ctx.strokeStyle = 'rgba(141,143,148,.45)'; ctx.lineWidth = 1.2;
       lignesAile.L.forEach(l => { ctx.beginPath(); l.forEach((z, i) => (i ? ctx.lineTo(...px(...z)) : ctx.moveTo(...px(...z)))); ctx.stroke(); });
-      // profil
-      ctx.beginPath(); PROFIL.forEach((z, i) => (i ? ctx.lineTo(...px(...z)) : ctx.moveTo(...px(...z)))); ctx.closePath();
+      // profil, tourné de l'incidence (bord d'attaque relevé quand l'incidence est positive)
+      const a = al(), dans = z => dansAileE(z, a);
+      ctx.beginPath(); PROFIL.forEach((z, i) => { const p = px(...rot(z, -a)); i ? ctx.lineTo(...p) : ctx.moveTo(...p); }); ctx.closePath();
       ctx.fillStyle = '#d7d3cc'; ctx.fill(); ctx.strokeStyle = MF.ENCRE2; ctx.lineWidth = 2; ctx.stroke();
       // lignes de marqueurs : traits entre marqueurs voisins d'un même groupe, puis les points
       marqueurs.forEach(l => {
@@ -663,7 +674,7 @@
           ctx.beginPath();
           g2.forEach((m, i) => {
             const p = px(...m.z), q = i ? g2[i - 1].z : null;
-            if (q && !dansAile([(q[0] + m.z[0]) / 2, (q[1] + m.z[1]) / 2]) && !dansAile([(3 * q[0] + m.z[0]) / 4, (3 * q[1] + m.z[1]) / 4]) && !dansAile([(q[0] + 3 * m.z[0]) / 4, (q[1] + 3 * m.z[1]) / 4])) ctx.lineTo(...p);
+            if (q && !dans([(q[0] + m.z[0]) / 2, (q[1] + m.z[1]) / 2]) && !dans([(3 * q[0] + m.z[0]) / 4, (3 * q[1] + m.z[1]) / 4]) && !dans([(q[0] + 3 * m.z[0]) / 4, (q[1] + 3 * m.z[1]) / 4])) ctx.lineTo(...p);
             else ctx.moveTo(...p);
           });
           ctx.stroke(); ctx.globalAlpha = 1;
@@ -680,7 +691,7 @@
       const [, qb2] = px(-.9, -.05);
       ctx.setLineDash([6, 4]); fleche(qa, qb2, qa, qb2 + Lw, COUL.P, 2.4, 10); ctx.setLineDash([]);
       texte('poids de l\'avion', qa + 8, qb2 + Lw - 2, { t: 12, c: COUL.P });
-      texte('bord de fuite', ...px(KN + .05, -.42), { t: 11, c: MF.ENCRE2, a: 'center' });
+      texte('bord de fuite', ...px(...rot([KN + .05, -.42], -a)), { t: 11, c: MF.ENCRE2, a: 'center' });
       texte('dessus', ...px(0, 1.0), { t: 12, c: DESSUS, g: 800, a: 'center' });
       texte('dessous', ...px(0, -.75), { t: 12, c: DESSOUS, g: 800, a: 'center' });
       cv.setAttribute('aria-label', `Aile d'avion : vitesse de l'air ${n3(G.vD)} m/s au-dessus et ${n3(G.vBb)} m/s en dessous ; portance ${n3(G.F)} N pour un poids de ${n3(G.P)} N`);
