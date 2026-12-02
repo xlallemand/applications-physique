@@ -28,6 +28,7 @@
    FIGURES SVG (couleurs : attributs de présentation, comme VEC.C)
    MF.COUL                    couleurs des grandeurs (eau, poids, poussée, forces pressantes, vitesse, pression…)
    MF.fl, MF.nom, MF.txt, MF.svg   flèche, nom de vecteur, texte, cadre de figure
+   MF.flaconRond(…)           contour d'un flacon de parfum rond à fond plat (figures et simulateur)
 
    NAVIGATION
    MF.PLAN, MF.menu(cle), MF.accueil(zone)
@@ -810,6 +811,20 @@
   const COUL = { eau: '#d9e6f5', eauBord: '#4a78b8', eauFonce: '#9db9df', air: '#f7f5f0', P: '#d9480f', pi: '#5a3fc4', F: '#b0177f',
     v: '#c2570c', pres: '#0e7490', ligne: '#8d8f94', paroi: '#55585f', bois: '#b98a4e', grille: '#dcd7e8' };
   const f1 = v => (Math.round(v * 10) / 10).toString();
+  /* contour d'un flacon de parfum rond à fond plat, y vers le bas (SVG) : liste de points [x, y]
+     cx, cy, R : centre et rayon du corps ; dc : demi-largeur du col ; yCol : haut du col ; yFond : fond plat
+     parcours : haut du col à droite → corps → fond (raccords arrondis) → haut du col à gauche */
+  function flaconRond(cx, cy, R, dc, yCol, yFond) {
+    const yN = cy - Math.sqrt(R * R - dc * dc), xF = Math.sqrt(R * R - (yFond - cy) * (yFond - cy));
+    const aD = Math.atan2(cy - yN, dc), a1 = -Math.atan2(yFond - cy, xF) + .18;
+    const d = [[cx + dc, yCol], [cx + dc, yN]];
+    for (let i = 1; i <= 30; i++) { const a = aD + (a1 - aD) * i / 30; d.push([cx + R * Math.cos(a), cy - R * Math.sin(a)]); }
+    // raccord arrondi : Bézier tangente au cercle puis au fond plat
+    const p0 = d[d.length - 1], ux = Math.sin(a1), uy = Math.cos(a1), k = (yFond - p0[1]) / uy;
+    const c = [p0[0] + ux * k, yFond], L = Math.hypot(c[0] - p0[0], c[1] - p0[1]), p2 = [c[0] - L, yFond];
+    for (let i = 1; i <= 8; i++) { const t = i / 8; d.push([(1 - t) * (1 - t) * p0[0] + 2 * t * (1 - t) * c[0] + t * t * p2[0], (1 - t) * (1 - t) * p0[1] + 2 * t * (1 - t) * c[1] + t * t * p2[1]]); }
+    return d.concat(d.map(([x, y]) => [2 * cx - x, y]).reverse());
+  }
   const POLICE = 'Hanken Grotesk, Arial, sans-serif';
   // flèche de (x1, y1) à (x2, y2) ; o.ep (épaisseur), o.lt (longueur de la pointe), o.tirets
   function fl(x1, y1, x2, y2, coul, o) {
@@ -872,7 +887,7 @@
     MOINS, fmt, cs, sci, lire, proche, fr, demo, unite, o, fq, el, secouer, melanger, hasard, entre, champ, PARTIES, versCours, boutonValider, CALC,
     question, serie, confettis, fig, monter, outil, cap,
     V, NUL, col, sys, rac, MS, MS2, KGM3, M3S, NKG, M2, M3, rho, vi, Pi, zi, Si, DV,
-    ENCRE, ENCRE2, ENCRE3, COUL, POLICE, f1, fl, nom, txt, svg, slot,
+    ENCRE, ENCRE2, ENCRE3, COUL, POLICE, f1, flaconRond, fl, nom, txt, svg, slot,
     PLAN, menu, accueil,
   });
 })();
