@@ -51,11 +51,11 @@ function etape1(c_) {
     ${exemple(`<p>Un skieur de 70 kg descend une piste de 800 m de long ; le dénivelé est h = 200 m.</p>
       ${calc(`${W('P')} = m × g × h = 70 kg × 9,81 N/kg × 200 m ≈ ${c('1,37 × 10<sup>5</sup> J')}`)}<p>Le skieur descend : le travail du poids est moteur. La longueur de la piste (800 m) ne sert pas.</p>`)}`);
   c_.aToi(carte, [
-    { titre: 'Une randonnée', enonce: '<p>Une randonneuse de 60 kg monte au sommet d\'une colline par un chemin de 3,0 km ; le dénivelé est de 500 m.</p>',
+    { titre: 'Une randonnée', enonce: '<p>Une randonneuse de 60 kg monte au sommet d\'une colline par un chemin de 3,0 km ; le dénivelé est de 500 m (g = 9,81 N/kg).</p>',
       parties: [{ type: 'sci', q: `Calcule le travail de son poids ${W('P')} (3 chiffres significatifs, avec son signe).`, label: `${W('P')} =`, valeur: -60 * 9.81 * 500, unite: 'J', cs: 3, rel: .01,
         diag: v => (proche(v, 60 * 9.81 * 500, .02) ? 'Elle <b>monte</b> : le travail du poids est négatif (bouton ± devant le nombre).' : proche(Math.abs(v), 60 * 9.81 * 3000, .02) ? 'h est le <b>dénivelé</b> (500 m), pas la longueur du chemin.' : '−m × g × h, avec h = 500 m.'),
         solution: calc(`${W('P')} = −m × g × h = −60 × 9,81 × 500 ≈ ${c('−2,94 × 10<sup>5</sup> J')}`) + '<p>À la montée, le poids s\'oppose au mouvement : travail résistant.</p>' }] },
-    { titre: 'Une chute', enonce: '<p>Une balle de 0,50 kg tombe d\'une hauteur de 2,0 m.</p>',
+    { titre: 'Une chute', enonce: '<p>Une balle de 0,50 kg tombe d\'une hauteur de 2,0 m (g = 9,81 N/kg).</p>',
       parties: [{ type: 'nombre', q: `Calcule le travail de son poids ${W('P')} (3 chiffres significatifs).`, label: `${W('P')} =`, valeur: .5 * 9.81 * 2, unite: 'J', rel: .01,
         diag: v => (proche(v, -9.81) ? 'Elle <b>descend</b> : le travail du poids est positif.' : proche(v, 9.81 * 2) ? 'N\'oublie pas la masse : m = 0,50 kg.' : 'm × g × h.'),
         solution: calc(`${W('P')} = 0,50 × 9,81 × 2,0 ≈ ${c('9,81 J')}`) }] },

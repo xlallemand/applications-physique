@@ -67,7 +67,7 @@ function qChute(g, avecEq) {
 function qChuteLancee() {
   const [va, h] = hasard([[5, 3.75], [6, 6.4], [10, 15], [4, 2.4]]);
   const v = Math.sqrt(va * va + 20 * h);
-  return { theme: 'Vitesse après une chute', enonce: `<p>On lance une balle vers le bas avec une vitesse ${vA} = ${va} m/s, d'une hauteur de ${fmt(h)} m (g = 10 m·s<sup>−2</sup>).</p>`,
+  return { theme: 'Vitesse après une chute', enonce: `<p>On lance une balle vers le bas avec une vitesse ${vA} = ${va} m/s, d'une hauteur de ${fmt(h)} m (g = 10 m·s<sup>−2</sup> ; on néglige l'air).</p>`,
     parties: [fq.nombre(`Calcule ${vB}, la vitesse en arrivant au sol (3 chiffres significatifs).`, `${vB} =`, v, 'm/s', { signe: false, rel: .01, affiche: fmt(r3(v)),
       diag: x => (proche(x, Math.sqrt(20 * h), .02) ? `${vA} n'est pas nulle ici : ½ m ${v2(vB)} − ½ m ${v2(vA)} = m g h.` : proche(x, va + Math.sqrt(20 * h), .02) ? 'On n\'ajoute pas les vitesses : ce sont les <b>carrés</b> qui s\'ajoutent.' : `${v2(vB)} = ${v2(vA)} + 2 g h.`),
       solution: calc(`½ m ${v2(vB)} − ½ m ${v2(vA)} = m g h donc ${v2(vB)} = ${v2(vA)} + 2 g h = ${va}<sup>2</sup> + 2 × 10 × ${fmt(h)} = ${fmt(r3(v * v))}`) + calc(`${vB} ≈ ${c(fmt(r3(v)) + ' m/s')}`) })] };
