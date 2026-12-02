@@ -81,7 +81,6 @@ function etape2(c_) {
         <div class="mf-appli"><p><b>Mesure de pression.</b> Dans un tube en U, la dénivellation h du liquide donne P − P<sub>atm</sub> = ρ g h.</p>${figManometre()}</div>
         <div class="mf-appli"><p><b>Crève-tonneau de Pascal.</b> Un tube très fin et très haut est fixé sur un tonneau plein d'eau. Il suffit de quelques litres d'eau dans le tube pour faire éclater le tonneau : la pression ne dépend que de la <b>hauteur</b> d'eau (10 m d'eau : + 1 bar), pas de la quantité d'eau. Sur un couvercle de 0,20 m², cela fait une force de 2 × 10<sup>4</sup> N !</p></div>
       </div>
-      <div class="ph-lien-app"><p>Revoir la statique des fluides (STI2D) :</p><a class="btn-small" href="../../statique-fluides/index.html" target="_blank" rel="noopener">Statique des fluides ↗</a></div>
     </div>`);
   const Patm = hasard([1.013, 1.000, 1.020]) * 1e5, hHg = Patm / (13.6e3 * 9.81), hEau = Patm / (1000 * 9.81);
   c_.aToi(carte, [

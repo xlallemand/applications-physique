@@ -41,7 +41,8 @@ document.getElementById('fiche').innerHTML = `
 
   <section class="er-card" id="vidange">
     <h3 class="cours-titre">Vidange d'un réservoir</h3>
-    <div class="cle"><p>Bernoulli entre A (surface libre, v<sub>A</sub> ≈ 0) et B (trou) ; <b>P<sub>A</sub> = P<sub>B</sub> = P<sub>0</sub></b> : les pressions s'éliminent.</p><p class="som-formule">v<sub>B</sub> = ${rac('2 g h')} &nbsp; ⟺ &nbsp; h = ${fr('v<sub>B</sub>²', '2 g')}</p><p>h = z<sub>A</sub> − z<sub>B</sub> : hauteur d'eau au-dessus du trou (formule de Torricelli). Exemple : 5,0 m → 9,9 m·s<sup>−1</sup> ; 10 m → 14 m·s<sup>−1</sup>.</p></div>
+    <div class="cle"><p>Relation de Bernoulli entre A (surface libre, v<sub>A</sub> ≈ 0) et B (trou).</p><p class="som-formule">Astuce : P<sub>A</sub> = P<sub>B</sub> = P<sub>0</sub></p><p>A et B sont tous les deux au contact de l'air (pression atmosphérique P<sub>0</sub>) : les pressions s'éliminent de la relation de Bernoulli.</p></div>
+    <div class="callout"><p><b>Remarque.</b> On obtient ainsi v<sub>B</sub> = ${rac('2 g h')}, où h = z<sub>A</sub> − z<sub>B</sub> est la hauteur d'eau au-dessus du trou (formule de Torricelli, pas à connaître).</p></div>
     <div class="som-fiche-figs">${figVidange()}</div>
   </section>
 

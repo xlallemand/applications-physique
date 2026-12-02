@@ -34,7 +34,7 @@
       exemple : cylindre de peuplier (P ≈ 1,20 × 10³ N < π ≈ 3,14 × 10³ N :
       il remonte et flotte) ; « À toi » : objets qui flottent ou coulent,
       comparaison chiffrée
-   2. Équilibre d'un corps qui flotte : π = P, V_immergé = ρ_corps V / ρ_fluide ;
+   2. Équilibre d'un corps qui flotte : π = P, V_immergé × ρ_fluide = ρ_corps × V ;
       exemple : le cylindre (V_immergé ≈ 0,119 m³) ; « À toi » : bouchon,
       iceberg (fraction immergée)
    Valeurs vérifiées par un script.
@@ -80,8 +80,8 @@ function etape2(c_) {
   c_.ajouter(carte, `<div class="cours-bloc">
       ${figBecher({ objet: 'cylindre', immerge: .6, pi: true, P: true, pres: false, aria: 'Cylindre qui flotte : une partie seulement est immergée ; la poussée d\'Archimède compense le poids' })}
       <p>Un corps qui flotte est en équilibre : d'après le principe d'inertie, les forces se compensent, <b>π = P</b>. Seule une partie V<sub>immergé</sub> du corps est dans le fluide :</p>
-      ${demo(['π = P', '⟺ ρ<sub>fluide</sub> × V<sub>immergé</sub> × g = ρ<sub>corps</sub> × V × g', `⟺ V<sub>immergé</sub> = ${fr('ρ<sub>corps</sub> × V', 'ρ<sub>fluide</sub>')}`])}
-      <div class="cle"><p>À l'équilibre, π = P : la poussée d'Archimède est égale au poids du corps, et V<sub>immergé</sub> = ${fr('ρ<sub>corps</sub> × V', 'ρ<sub>fluide</sub>')}.</p></div>
+      ${demo(['π = P', '⟺ ρ<sub>fluide</sub> × V<sub>immergé</sub> × g = ρ<sub>corps</sub> × V × g', '⟺ V<sub>immergé</sub> × ρ<sub>fluide</sub> = ρ<sub>corps</sub> × V'])}
+      <div class="cle"><p>À l'équilibre, π = P : la poussée d'Archimède est égale au poids du corps, et <b>V<sub>immergé</sub> × ρ<sub>fluide</sub> = ρ<sub>corps</sub> × V</b>.</p></div>
     </div>
     ${exemple(`<p>On laisse flotter le cylindre de peuplier (P ≈ 1,20 × 10<sup>3</sup> N) dans l'eau de mer. Quelle poussée subit-il, et quel est son volume immergé ?</p>
       ${demo(['> À l\'équilibre, π = P :', `π = ${c('1,20 × 10<sup>3</sup> N')}`, 'ρ<sub>mer</sub> × V<sub>immergé</sub> × g = P', `⟺ V<sub>immergé</sub> = ${fr('P', 'ρ<sub>mer</sub> × g')}`, `= ${fr('1 196', '1 025 × 9,81')}`, `≈ ${c('0,119 m<sup>3</sup>')}`, '> sur 0,3125 m<sup>3</sup> : un peu plus d\'un tiers du cylindre est immergé.'])}`)}`);
@@ -90,12 +90,12 @@ function etape2(c_) {
   c_.aToi(carte, [
     { titre: 'Un bouchon', enonce: `<p>Un bouchon de liège de volume ${Vc} cm<sup>3</sup> (ρ<sub>liège</sub> = ${rc} kg·m<sup>−3</sup>) flotte sur l'eau (ρ<sub>eau</sub> = 1 000 kg·m<sup>−3</sup>).</p>`,
       parties: [{ type: 'nombre', q: 'Calcule son volume immergé (2 chiffres significatifs).', label: 'V<sub>immergé</sub> =', valeur: vi, rel: .02, signe: false, unite: 'cm<sup>3</sup>' + CALC,
-        diag: x => (proche(x, Vc * 1000 / rc, .03) ? 'V<sub>immergé</sub> = ρ<sub>corps</sub> × V / ρ<sub>fluide</sub> : la masse volumique du liège au numérateur.' : 'π = P : ρ<sub>eau</sub> V<sub>immergé</sub> g = ρ<sub>liège</sub> V g.'),
-        solution: demo([`V<sub>immergé</sub> = ${fr('ρ<sub>liège</sub> × V', 'ρ<sub>eau</sub>')}`, `= ${fr(`${rc} × ${Vc}`, '1 000')}`, `= ${c(fmt(+vi.toPrecision(2)) + ' cm<sup>3</sup>')}`, '> ici les volumes restent en cm<sup>3</sup> : le rapport des masses volumiques n\'a pas d\'unité.']) }] },
+        diag: x => (proche(x, Vc * 1000 / rc, .03) ? 'V<sub>immergé</sub> × ρ<sub>eau</sub> = ρ<sub>liège</sub> × V : ρ<sub>eau</sub> multiplie V<sub>immergé</sub>, ρ<sub>liège</sub> multiplie V.' : 'π = P : V<sub>immergé</sub> × ρ<sub>eau</sub> = ρ<sub>liège</sub> × V.'),
+        solution: demo(['V<sub>immergé</sub> × ρ<sub>eau</sub> = ρ<sub>liège</sub> × V', `⟺ V<sub>immergé</sub> = ${fr('ρ<sub>liège</sub> × V', 'ρ<sub>eau</sub>')}`, `= ${fr(`${rc} × ${Vc}`, '1 000')}`, `= ${c(fmt(+vi.toPrecision(2)) + ' cm<sup>3</sup>')}`, '> ici les volumes restent en cm<sup>3</sup> : le rapport des masses volumiques n\'a pas d\'unité.']) }] },
     { titre: 'La partie cachée de l\'iceberg', enonce: `<p>Un iceberg (ρ<sub>glace</sub> = 917 kg·m<sup>−3</sup>) flotte dans l'${fl[0]} (ρ = ${fmt(fl[1])} kg·m<sup>−3</sup>).</p>`,
       parties: [{ type: 'nombre', q: 'Quel pourcentage de son volume est immergé ? (3 chiffres significatifs)', label: `${fr('V<sub>immergé</sub>', 'V')} =`, valeur: fr_, rel: .01, signe: false, unite: '%' + CALC,
-        diag: x => (proche(x, 100 - fr_, .03) ? 'Ça, c\'est la partie qui dépasse : on cherche la partie immergée.' : proche(x, fl[1] / 917 * 100, .02) ? 'Le rapport est ρ<sub>glace</sub> / ρ<sub>fluide</sub>, inférieur à 1.' : `${fr('V<sub>immergé</sub>', 'V')} = ${fr('ρ<sub>glace</sub>', 'ρ<sub>fluide</sub>')}.`),
-        solution: demo([`${fr('V<sub>immergé</sub>', 'V')} = ${fr('ρ<sub>glace</sub>', 'ρ<sub>fluide</sub>')}`, `= ${fr('917', fmt(fl[1]))}`, `≈ ${c(r3(fr_) + ' %')}`, '> l\'essentiel de l\'iceberg est caché sous l\'eau.']) }] },
+        diag: x => (proche(x, 100 - fr_, .03) ? 'Ça, c\'est la partie qui dépasse : on cherche la partie immergée.' : proche(x, fl[1] / 917 * 100, .02) ? 'Le rapport est ρ<sub>glace</sub> / ρ<sub>fluide</sub>, inférieur à 1.' : 'V<sub>immergé</sub> × ρ<sub>fluide</sub> = ρ<sub>glace</sub> × V : divise par V et par ρ<sub>fluide</sub>.'),
+        solution: demo(['V<sub>immergé</sub> × ρ<sub>fluide</sub> = ρ<sub>glace</sub> × V', `⟺ ${fr('V<sub>immergé</sub>', 'V')} = ${fr('ρ<sub>glace</sub>', 'ρ<sub>fluide</sub>')}`, `= ${fr('917', fmt(fl[1]))}`, `≈ ${c(r3(fr_) + ' %')}`, '> l\'essentiel de l\'iceberg est caché sous l\'eau.']) }] },
   ]);
   return carte;
 }
@@ -103,7 +103,7 @@ function etape2(c_) {
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
   c_.ajouter(carte, `<div class="cle"><p>Corps totalement immergé : π > P (ρ<sub>corps</sub> < ρ<sub>fluide</sub>) il remonte ; π < P il coule.</p></div>
-    <div class="cle"><p>Corps qui flotte, à l'équilibre : <b>π = P</b>, d'où V<sub>immergé</sub> = ${fr('ρ<sub>corps</sub> × V', 'ρ<sub>fluide</sub>')}.</p></div>
+    <div class="cle"><p>Corps qui flotte, à l'équilibre : <b>π = P</b>, d'où <b>V<sub>immergé</sub> × ρ<sub>fluide</sub> = ρ<sub>corps</sub> × V</b>.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1_questions.html">Questions sur la pression et la poussée →</a>
       <a class="btn-secondary" style="text-decoration:none" href="module_2a_cours.html">Module 2 : débit et relation de Bernoulli</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#flotter">Fiche récapitulative</a></div>`);

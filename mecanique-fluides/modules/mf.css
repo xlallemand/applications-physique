@@ -461,6 +461,8 @@ sub, sup { font-size: .7em; line-height: 0; }
 .mf-sits { width: 100%; }
 .mf-sits button { flex: 1 1 auto; }
 .mf-sim-fig > canvas { position: absolute; inset: 0; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+/* curseurs invisibles qui pilotent la poire et la manette au clavier (le focus est dessiné sur la figure) */
+.mf-cache { position: absolute; left: 0; top: 0; width: 1px; height: 1px; margin: 0; padding: 0; opacity: 0; overflow: hidden; pointer-events: none; }
 /* chaîne débit constant + section ↘ → v ↗ → P ↘ */
 .mf-chaine { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: .84rem; font-weight: 800; line-height: 1.25; }
 .mf-ch-e { padding: 4px 10px; border-radius: 999px; background: var(--paper); color: var(--ink-3); transition: background .15s, color .15s; }
@@ -468,7 +470,6 @@ sub, sup { font-size: .7em; line-height: 0; }
 .mf-ch-f { color: var(--ink-3); }
 .mf-ch-f.on { color: var(--accent); }
 .mf-reg { display: flex; flex-direction: column; gap: 8px; }
-.mf-presser { align-self: flex-start; min-height: 44px; }
 .mf-q { margin-top: 2px; }
 .mf-anim-ctrl .bul-info { margin-left: auto; }
 @media (max-width: 899px) {
