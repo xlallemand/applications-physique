@@ -69,7 +69,7 @@ const G1 = [
   },
   function eau() {
     const [qui, v, S, cx] = hasard([['Un nageur', 2, .1, .8], ['Un nageur', 1.5, .12, .7], ['Un plongeur', 1, .15, .9], ['Un kayak', 3, .08, .5]]), t = tr(1000, v, S, cx);
-    return { theme: 'Traînée dans l\'eau', enonce: `<p>${qui} avance à ${fmt(v)} m/s dans l'<b>eau</b> ; S = ${fmt(S)} m², ${CX} = ${fmt(cx)}.</p>`,
+    return { theme: 'Traînée dans l\'eau', enonce: `<p>${qui} avance à ${fmt(v)} m/s dans l'<b>eau</b> (ρ = 1 000 kg/m³) ; S = ${fmt(S)} m², ${CX} = ${fmt(cx)}.</p>`,
       parties: [fq.nombre(`Calcule la traînée ${FX} (3 chiffres significatifs).`, `${FX} =`, t, 'N', { signe: false, rel: .01, affiche: fmt(r3(t)),
         diag: x => diagFx(x, 1000, v, S, cx), solution: calc(`${FX} = 0,5 × 1 000 × ${fmt(v)}² × ${fmt(S)} × ${fmt(cx)} = ${c(fmt(r3(t)) + ' N')}`) })] };
   },
