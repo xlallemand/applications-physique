@@ -71,6 +71,7 @@ Lis d'abord `docs/prompts-tspe/00-commun.md` (sources, charte, structure, outils
   - défis dans n'importe quel ordre : doubler la vitesse dans le rétrécissement (section ÷ 2) ; faire monter le liquide du pulvérisateur ; aspirer avec la trompe ; montrer que les particules du dessus de l'aile arrivent en premier ; augmenter la portance.
 - Cours (après le simulateur) : l'effet Venturi démontré ; les trois applications expliquées avec la même chaîne.
 - Série : sens de variation de v et P dans un rétrécissement, explication d'une application (phrases à remettre dans l'ordre : débit constant → v ↗ → P ↘), calcul d'une différence de pression.
+- Faire un lien extérieur vers le simulateur aile d'avion depuis l'application "energie-cinetique" (module 1, activité "La trainé", document 2 "Traînée et portance")
 
 ### Module 4 : Exercices
 
