@@ -25,6 +25,8 @@
      Kármán-Trefftz (transformation conforme qui généralise celle de
      Joukowski : bord d'attaque arrondi, bord de fuite en angle et non
      effilé ; circulation fixée par la condition de Kutta) ; incidence et vitesse de l'avion réglables ;
+     à l'écran l'air arrive toujours à l'horizontale et c'est l'aile qui tourne
+     avec l'incidence (calculs dans le repère de l'aile, changement de repère par rotation) ;
      lignes de marqueurs lâchées ensemble en amont (comme en soufflerie) :
      celles qui passent au-dessus arrivent avant ; vitesses et pressions
      dessus / dessous ; portance F = ½ ρ V² S C_L (C_L du profil),
@@ -113,6 +115,13 @@
   }
   // valeur de la fonction de courant sur l'aile (|ζ − MU| = RC) : ligne qui sépare le dessus du dessous
   const psiAile = al => 2 * RC * Math.sin(al + BETA) * Math.log(RC);
+  /* repère de l'écran (air horizontal, aile tournée de l'incidence) ↔ repère de l'aile (air incliné de al) :
+     rotation d'angle al autour de l'origine ; les fonctions « …E » prennent et rendent des points de l'écran */
+  const rot = (z, a) => [z[0] * Math.cos(a) - z[1] * Math.sin(a), z[0] * Math.sin(a) + z[1] * Math.cos(a)];
+  const vitesseE = (z, al) => rot(vitesse(rot(z, al), al), -al);
+  const psiE = (z, al) => psi(rot(z, al), al);
+  const dansAileE = (z, al) => dansAile(rot(z, al));
+  const horsAileE = (z, al) => rot(horsAile(rot(z, al)), -al);
   const PROFIL = [];
   for (let k = 0; k <= 180; k++) PROFIL.push(versZ(cx.add(MU, cx.mul([RC, 0], cx.exp(k * Math.PI / 90)))));
   const XS = PROFIL.map(p => p[0]), CORDE = Math.max(...XS) - Math.min(...XS);
@@ -161,6 +170,7 @@
       vT: 0, Pf: PATM, aspire: false,               // trompe
       filtre: 1, goutte: 0,                         // trompe : liquide restant dans l'entonnoir (de 1 à 0), phase des gouttes
       alpha: 4, V: 30,                              // aile
+      carte: false,                                 // aile : carte de pression affichée
       qAile: false,                                 // défi 4 : bonne réponse donnée
     };
     const C = MF.cadre(zone, {
@@ -321,14 +331,15 @@
       const a = al(), ps = psiAile(a), ligne = [];
       for (let k = 0; k <= 26; k++) {
         const y = -1.7 + 3.4 * k / 26, z = [-4.1, y];
-        ligne.push({ z, dessus: psi(z, a) > ps, vivant: true });
+        ligne.push({ z, dessus: psiE(z, a) > ps, vivant: true });
       }
       marqueurs.push(ligne);
     }
-    // l'incidence a changé : chaque marqueur est reclassé (dessus / dessous) dans le nouvel écoulement
+    // l'incidence a changé : l'aile a tourné ; un marqueur recouvert par l'aile est ramené juste à l'extérieur,
+    // puis chaque marqueur est reclassé (dessus / dessous) dans le nouvel écoulement
     function reclasser() {
       const a = al(), ps = psiAile(a);
-      marqueurs.forEach(l => l.forEach(m => { if (m.vivant) m.dessus = psi(m.z, a) > ps; }));
+      marqueurs.forEach(l => l.forEach(m => { if (!m.vivant) return; if (dansAileE(m.z, a)) m.z = horsAileE(m.z, a); m.dessus = psiE(m.z, a) > ps; }));
     }
     // lignes de courant de fond (aile), recalculées quand l'incidence change
     function tracerLignes() {
@@ -337,7 +348,7 @@
         let z = [-4.2, -1.8 + 3.6 * k / 12];
         const pts = [z];
         for (let i = 0; i < 700 && z[0] < 4.3 && Math.abs(z[1]) < 2.2; i++) {
-          const v1 = vitesse(z, a), zm = [z[0] + v1[0] * .007, z[1] + v1[1] * .007], v2 = vitesse(zm, a);
+          const v1 = vitesseE(z, a), zm = [z[0] + v1[0] * .007, z[1] + v1[1] * .007], v2 = vitesseE(zm, a);
           z = [z[0] + v2[0] * .014, z[1] + v2[1] * .014];
           if (i % 3 === 0) pts.push(z);
         }
@@ -403,9 +414,9 @@
         marqueurs.forEach(l => l.forEach(m => {
           if (!m.vivant) return;
           for (let s = 0; s < 3; s++) {
-            const h = dtm / 3, v1 = vitesse(m.z, a), zm = [m.z[0] + v1[0] * h / 2, m.z[1] + v1[1] * h / 2], v2 = vitesse(zm, a);
+            const h = dtm / 3, v1 = vitesseE(m.z, a), zm = [m.z[0] + v1[0] * h / 2, m.z[1] + v1[1] * h / 2], v2 = vitesseE(zm, a);
             m.z = [m.z[0] + v2[0] * h, m.z[1] + v2[1] * h];
-            if (dansAile(m.z)) m.z = horsAile(m.z);       // jamais à l'intérieur de l'aile
+            if (dansAileE(m.z, a)) m.z = horsAileE(m.z, a);       // jamais à l'intérieur de l'aile
           }
           if (m.z[0] > 4.4 || Math.abs(m.z[1]) > 2.3) m.vivant = false;
         }));
@@ -645,14 +656,67 @@
       cv.setAttribute('aria-label', `Trompe à eau : robinet ouvert à ${Math.round(ouv * 100)} %, P_B = ${kPa(G.PB)} kPa, pression dans la fiole à vide ${kPa(E.Pf)} kPa${E.aspire ? ', l\'air de la fiole est aspiré' : ''}, liquide de l'entonnoir aspiré dans la fiole à ${Math.round((1 - E.filtre) * 100)} %`);
     }
 
+    /* ---------- Carte de pression autour de l'aile ----------
+       P − P_loin = ½ ρ V² (1 − (v / V)²) : on colore chaque point selon 1 − (v / V)²,
+       en bleu là où la pression est plus faible que loin de l'aile, en orange là où elle est plus forte.
+       Calcul sur une grille grossière (une case = PAS_CARTE pixels) dans une image hors écran,
+       agrandie avec lissage ; recalculée seulement quand l'incidence ou la taille changent. */
+    const PAS_CARTE = 4;
+    const rvb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+    const C_NEUTRE = rvb(COUL.air), C_FAIBLE = rvb('#2952c8'), C_FORTE = rvb(COUL.P);
+    // couleur d'un point : mélange du fond et de la couleur extrême, d'autant plus que l'écart de pression est grand
+    function couleurCarte(cp) {
+      const fin = cp < 0 ? C_FAIBLE : C_FORTE, m = .78 * Math.min(1, cp < 0 ? -cp / 1.6 : cp);
+      return C_NEUTRE.map((c, i) => Math.round(c + (fin[i] - c) * m));
+    }
+    let carte = null;                               // { cle, img } : image de la carte déjà calculée
+    function calculerCarte() {
+      const cle = `${E.alpha}|${W}|${H}`;
+      if (carte && carte.cle === cle) return carte.img;
+      const a = al(), nx = Math.ceil(W / PAS_CARTE) + 1, ny = Math.ceil(H / PAS_CARTE) + 1;
+      const img = document.createElement('canvas'); img.width = nx; img.height = ny;
+      const c2 = img.getContext('2d'), d = c2.createImageData(nx, ny);
+      for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+        // pixel de l'écran → point du monde (repère de l'écran, avec le miroir de l'aile)
+        // (centre de la case, l'image étant agrandie de PAS_CARTE)
+        let z = [T.m[1] - ((i + .5) * PAS_CARTE - T.ox) / T.k, T.m[3] - ((j + .5) * PAS_CARTE - T.oy) / T.k];
+        // dans l'aile : couleur du point voisin juste à l'extérieur (sinon le lissage laisse un liseré clair au bord de l'aile)
+        if (dansAileE(z, a)) z = horsAileE(z, a);
+        const o = 4 * (j * nx + i), v = vitesseE(z, a), col = couleurCarte(1 - (v[0] * v[0] + v[1] * v[1]));
+        d.data[o] = col[0]; d.data[o + 1] = col[1]; d.data[o + 2] = col[2]; d.data[o + 3] = 255;
+      }
+      c2.putImageData(d, 0, 0);
+      carte = { cle, img };
+      return img;
+    }
+    // légende de la carte, en haut à gauche
+    function legendeCarte() {
+      const x0 = 14, y0 = 22, L = Math.min(150, W * .32), h = 9;
+      texte('Pression de l\'air', x0, y0, { t: 12, c: MF.ENCRE2 });
+      const gr = ctx.createLinearGradient(x0, 0, x0 + L, 0);
+      [[0, -1.6], [.5, 0], [1, 1]].forEach(([t, cp]) => gr.addColorStop(t, `rgb(${couleurCarte(cp).join(',')})`));
+      ctx.fillStyle = gr; ctx.fillRect(x0, y0 + 6, L, h);
+      ctx.strokeStyle = MF.ENCRE3; ctx.lineWidth = 1; ctx.strokeRect(x0 + .5, y0 + 6.5, L - 1, h - 1);
+      texte('plus faible', x0, y0 + h + 20, { t: 11, c: MF.ENCRE2 });
+      texte('plus forte', x0 + L, y0 + h + 20, { t: 11, c: MF.ENCRE2, a: 'right' });
+    }
+
     function dessinAile(G) {
       cadrer(AI.monde, true);
       if (!lignesAile || lignesAile.a !== E.alpha) tracerLignes();
+      // carte de pression (sous tout le reste)
+      if (E.carte) {
+        ctx.imageSmoothingEnabled = true;
+        const img = calculerCarte();
+        ctx.drawImage(img, 0, 0, img.width * PAS_CARTE, img.height * PAS_CARTE);
+        legendeCarte();
+      }
       // lignes de courant de fond
       ctx.strokeStyle = 'rgba(141,143,148,.45)'; ctx.lineWidth = 1.2;
       lignesAile.L.forEach(l => { ctx.beginPath(); l.forEach((z, i) => (i ? ctx.lineTo(...px(...z)) : ctx.moveTo(...px(...z)))); ctx.stroke(); });
-      // profil
-      ctx.beginPath(); PROFIL.forEach((z, i) => (i ? ctx.lineTo(...px(...z)) : ctx.moveTo(...px(...z)))); ctx.closePath();
+      // profil, tourné de l'incidence (bord d'attaque relevé quand l'incidence est positive)
+      const a = al(), dans = z => dansAileE(z, a);
+      ctx.beginPath(); PROFIL.forEach((z, i) => { const p = px(...rot(z, -a)); i ? ctx.lineTo(...p) : ctx.moveTo(...p); }); ctx.closePath();
       ctx.fillStyle = '#d7d3cc'; ctx.fill(); ctx.strokeStyle = MF.ENCRE2; ctx.lineWidth = 2; ctx.stroke();
       // lignes de marqueurs : traits entre marqueurs voisins d'un même groupe, puis les points
       marqueurs.forEach(l => {
@@ -663,7 +727,7 @@
           ctx.beginPath();
           g2.forEach((m, i) => {
             const p = px(...m.z), q = i ? g2[i - 1].z : null;
-            if (q && !dansAile([(q[0] + m.z[0]) / 2, (q[1] + m.z[1]) / 2]) && !dansAile([(3 * q[0] + m.z[0]) / 4, (3 * q[1] + m.z[1]) / 4]) && !dansAile([(q[0] + 3 * m.z[0]) / 4, (q[1] + 3 * m.z[1]) / 4])) ctx.lineTo(...p);
+            if (q && !dans([(q[0] + m.z[0]) / 2, (q[1] + m.z[1]) / 2]) && !dans([(3 * q[0] + m.z[0]) / 4, (3 * q[1] + m.z[1]) / 4]) && !dans([(q[0] + 3 * m.z[0]) / 4, (q[1] + 3 * m.z[1]) / 4])) ctx.lineTo(...p);
             else ctx.moveTo(...p);
           });
           ctx.stroke(); ctx.globalAlpha = 1;
@@ -680,10 +744,10 @@
       const [, qb2] = px(-.9, -.05);
       ctx.setLineDash([6, 4]); fleche(qa, qb2, qa, qb2 + Lw, COUL.P, 2.4, 10); ctx.setLineDash([]);
       texte('poids de l\'avion', qa + 8, qb2 + Lw - 2, { t: 12, c: COUL.P });
-      texte('bord de fuite', ...px(KN + .05, -.42), { t: 11, c: MF.ENCRE2, a: 'center' });
+      texte('bord de fuite', ...px(...rot([KN + .05, -.42], -a)), { t: 11, c: MF.ENCRE2, a: 'center' });
       texte('dessus', ...px(0, 1.0), { t: 12, c: DESSUS, g: 800, a: 'center' });
       texte('dessous', ...px(0, -.75), { t: 12, c: DESSOUS, g: 800, a: 'center' });
-      cv.setAttribute('aria-label', `Aile d'avion : vitesse de l'air ${n3(G.vD)} m/s au-dessus et ${n3(G.vBb)} m/s en dessous ; portance ${n3(G.F)} N pour un poids de ${n3(G.P)} N`);
+      cv.setAttribute('aria-label', `Aile d'avion : vitesse de l'air ${n3(G.vD)} m/s au-dessus et ${n3(G.vBb)} m/s en dessous ; portance ${n3(G.F)} N pour un poids de ${n3(G.P)} N${E.carte ? ' ; carte de pression affichée : pression plus faible au-dessus de l\'aile, plus forte en dessous et devant le bord d\'attaque' : ''}`);
     }
 
     /* ============================================================
@@ -697,9 +761,16 @@
       else if (E.sit === 'pulverisateur') r.innerHTML = '<p class="mf-petit">Appuie sur la poire : fais glisser le doigt vers le bas, sur la figure. Plus tu appuies fort, plus l\'air va vite. Remonte le doigt pour relâcher.</p>';
       else if (E.sit === 'trompe') r.innerHTML = `<p class="mf-petit">Ouvre le robinet : lève plus ou moins sa manette, sur la figure.</p>`;
       else r.innerHTML = `<div class="mf-reglages">${champ('V', 'Vitesse de l\'avion : V', 10, 60, 1, E.V)}${champ('alpha', 'Incidence de l\'aile', -4, 12, 1, E.alpha)}</div>
+        <p><button type="button" class="btn-secondary" data-a="carte" aria-pressed="${E.carte}">${E.carte ? 'Masquer' : 'Afficher'} la carte de pression</button></p>
         <p class="mf-petit">Les points sont lâchés ensemble, en ligne, à droite (en amont) : regarde lesquels arrivent les premiers au bord de fuite.</p>`;
       r.querySelectorAll('input[type="range"]').forEach(inp => {
         inp.addEventListener('input', () => { E[inp.dataset.r] = +inp.value; if (inp.dataset.r === 'alpha') { lignesAile = null; reclasser(); } maj(); });
+      });
+      const bc = r.querySelector('[data-a="carte"]');
+      if (bc) bc.addEventListener('click', () => {
+        E.carte = !E.carte;
+        bc.setAttribute('aria-pressed', String(E.carte)); bc.textContent = `${E.carte ? 'Masquer' : 'Afficher'} la carte de pression`;
+        maj();
       });
       afficherReglages();
     }
