@@ -269,6 +269,16 @@
 
   /* ---------- Applications de l'effet Venturi ---------- */
   // tuyau bordé le long d'un chemin SVG (trait large de la couleur de la paroi, puis trait plus fin de la couleur du tuyau)
+  // partie d'un contour fermé située sous le niveau yl (y vers le bas) : surface d'un liquide
+  function sousNiveau(pts, yl) {
+    const res = [];
+    pts.forEach((p, i) => {
+      const q = pts[(i + 1) % pts.length];
+      if (p[1] >= yl) res.push(p);
+      if ((p[1] - yl) * (q[1] - yl) < 0) res.push([p[0] + (q[0] - p[0]) * (yl - p[1]) / (q[1] - p[1]), yl]);
+    });
+    return res;
+  }
   const tuyauSvg = (d, e, coul) => `<path d="${d}" fill="none" stroke="${COUL.paroi}" stroke-width="${e + 3}"/><path d="${d}" fill="none" stroke="${coul}" stroke-width="${e}"/>`;
   function figPulve() {
     // poire raccordée au tube d'air (forme en poire : ellipse prolongée par un col)
@@ -278,11 +288,15 @@
     // doigt qui appuie sur la poire
     s += `<rect x="42" y="8" width="16" height="34" rx="8" fill="#efd5bd" stroke="${ENCRE2}" stroke-width="1.6"/><rect x="45" y="30" width="10" height="9" rx="3" fill="#f8ebdf" stroke="${ENCRE3}"/>`;
     s += fl(30, 14, 30, 36, ENCRE2, { ep: 1.6, lt: 7 });
-    // flacon de parfum : corps plus large que haut, col court, bague, tête du vaporisateur
-    s += `<path d="M164,104 L164,118 L138,118 Q130,118 130,126 L130,188 Q130,196 138,196 L216,196 Q224,196 224,188 L224,126 Q224,118 216,118 L190,118 L190,104" fill="${COUL.air}"/>`;
-    s += `<path d="M130.5,160 L223.5,160 L223.5,188 Q223.5,195.5 216,195.5 L138,195.5 Q130.5,195.5 130.5,188 Z" ${EAU}/><line x1="131" y1="160" x2="223" y2="160" stroke="${COUL.eauBord}" stroke-width="1.6"/>`;
-    s += `<path d="M164,104 L164,118 L138,118 Q130,118 130,126 L130,188 Q130,196 138,196 L216,196 Q224,196 224,188 L224,126 Q224,118 216,118 L190,118 L190,104" ${PAROI}/>`;
-    s += `<line x1="134" y1="190" x2="220" y2="190" stroke="${COUL.paroi}" stroke-width="1.4" opacity=".45"/><line x1="136" y1="128" x2="136" y2="176" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>`;
+    // flacon de parfum rond à fond plat (centre (177 ; 160,8), rayon 44), col court, bague, tête du vaporisateur
+    const corps = MF.flaconRond(177, 160.8, 44, 13, 104, 196);
+    s += `<path d="${chemin(corps)}" fill="${COUL.air}"/>`;
+    // liquide : partie du contour sous la surface libre (y = 160)
+    s += `<path d="${chemin(sousNiveau(corps, 160))} Z" ${EAU}/><line x1="133.5" y1="160" x2="220.5" y2="160" stroke="${COUL.eauBord}" stroke-width="1.6"/>`;
+    s += `<path d="${chemin(corps)}" ${PAROI}/>`;
+    const reflet = [];
+    for (let a = 2.6; a <= 3.75; a += .05) reflet.push([177 + 36 * Math.cos(a), 160.8 - 36 * Math.sin(a)]);
+    s += `<line x1="152" y1="191" x2="202" y2="191" stroke="${COUL.paroi}" stroke-width="1.4" opacity=".45"/><path d="${chemin(reflet)}" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>`;
     s += `<rect x="158" y="96" width="38" height="12" rx="2" fill="#cfcac0" stroke="${COUL.paroi}" stroke-width="1.8"/><rect x="167" y="68" width="20" height="28" rx="2" fill="#e8e5df" stroke="${COUL.paroi}" stroke-width="1.6"/>`;
     // tube d'air qui se resserre en B, au-dessus du tube plongeur
     const h = x => (x < 176 ? profil(x, 140, 168, 8, 4) : profil(x, 184, 220, 4, 6)), haut = [], bas = [];
@@ -292,38 +306,65 @@
     s += `<rect x="172.5" y="66" width="9" height="126" fill="${COUL.eau}" stroke="${COUL.paroi}" stroke-width="1.6"/>`;
     s += fl(100, 62, 134, 62, COUL.v, { ep: 2.2 }) + nom(116, 48, 'v', 'A', COUL.v, { t: 13 }) + fl(184, 62, 230, 62, COUL.v, { ep: 2.8 }) + nom(208, 46, 'v', 'B', COUL.v, { t: 13 });
     s += croix(177, 62) + txt(164, 84, 'B', { c: ENCRE, g: 800, t: 12, a: 'end' });
-    s += fl(200, 156, 200, 126, COUL.eauBord, { ep: 2 }) + ti(130, 210, 'liquide (P', 'atm', { c: COUL.pres }, ')');
+    s += fl(196, 156, 196, 126, COUL.eauBord, { ep: 2 }) + ti(130, 210, 'liquide (P', 'atm', { c: COUL.pres }, ')');
     for (let k = 0; k < 9; k++) s += `<circle cx="${244 + (k % 3) * 14 + k * 2}" cy="${54 + ((k * 7) % 18)}" r="${2 + (k % 2)}" fill="${COUL.eauBord}" opacity=".6"/>`;
     return svg(300, 214, s, 'Pulvérisateur de parfum : en appuyant sur la poire, l\'air passe vite en B au-dessus du tube plongeur ; sa pression y devient plus faible que la pression atmosphérique : le liquide monte et est pulvérisé');
   }
   function figTrompe() {
-    // robinet : arrivée d'eau, corps, manette levée (ouvert), bec recourbé vers le bas
-    let s = tuyauSvg('M0,32 L28,32', 9, '#cfcac0') + tuyauSvg('M46,32 L52,32 Q60,32 60,40 L60,46', 9, '#cfcac0');
-    s += `<rect x="25" y="23" width="23" height="18" rx="4" fill="#cfcac0" stroke="${COUL.paroi}" stroke-width="2"/><rect x="33" y="18" width="7" height="6" fill="#cfcac0" stroke="${COUL.paroi}" stroke-width="1.6"/>`;
-    s += `<line x1="36.5" y1="17" x2="45" y2="5" stroke="${ENCRE2}" stroke-width="4.5" stroke-linecap="round"/><circle cx="45" cy="5" r="4" fill="${COUL.P}"/><circle cx="36.5" cy="17" r="3" fill="${ENCRE2}"/>`;
-    s += txt(68, 30, 'robinet', { c: ENCRE2, g: 700, t: 11 });
-    // raccord en caoutchouc, corps de la trompe : large, rétrécissement en B, puis tube de sortie
-    s += `<path d="M54,46 L66,46 L74,53 L46,53 Z" fill="#b9b3a8" stroke="${COUL.paroi}" stroke-width="1.6"/>`;
-    const h = y => (y < 90 ? profil(y, 60, 90, 14, 5) : profil(y, 100, 130, 5, 10));
-    const g = [], d = [];
-    for (let y = 53; y <= 201; y += 4) { g.push([60 - h(y), y]); d.push([60 + h(y), y]); }
-    s += `<path d="${chemin(g.concat(d.slice().reverse()))} Z" ${EAU}/><path d="${chemin(g)}" ${PAROI}/><path d="${chemin(d.filter(p => p[1] < 92))}" ${PAROI}/><path d="${chemin(d.filter(p => p[1] > 98))}" ${PAROI}/>`;
-    // bras latéral, tuyau à vide jusqu'à la sortie latérale de la fiole
-    s += `<rect x="65" y="92" width="36" height="6" fill="${COUL.air}"/><path d="M65,92 L101,92 M65,98 L101,98" stroke="${COUL.paroi}" stroke-width="1.8"/>`;
-    s += tuyauSvg('M100,95 Q140,95 152,141', 6, '#b9b3a8');
-    // fiole à vide : fond large, paroi conique, col, sortie latérale à gauche
-    s += tuyauSvg('M172,145 L153,141', 5, '#f3f1ec');
-    s += `<path d="M171,136 L171,152 L148,212 Q145,220 153,220 L207,220 Q215,220 212,212 L189,152 L189,136" fill="#f3f1ec" stroke="${COUL.paroi}" stroke-width="2.2" stroke-linejoin="round"/>`;
-    // entonnoir Büchner sur un bouchon conique, sa tige dans le col
-    s += `<rect x="177" y="112" width="6" height="40" fill="#fdfcf9" stroke="${COUL.paroi}" stroke-width="1.4"/><path d="M170,136 L190,136 L193,126 L167,126 Z" fill="#6f6a62"/>`;
-    s += `<path d="M177,114 L154,104 L154,82 L206,82 L206,104 L183,114 Z" fill="#fdfcf9" stroke="${COUL.paroi}" stroke-width="2" stroke-linejoin="round"/><line x1="154" y1="100" x2="206" y2="100" stroke="${COUL.paroi}" stroke-width="1.4"/>`;
-    for (let k = 0; k < 9; k++) s += `<circle cx="${160 + k * 5}" cy="102.5" r="1.2" fill="${ENCRE3}"/>`;
-    s += txt(180, 76, 'entonnoir Büchner', { c: ENCRE2, g: 700, t: 11, a: 'middle' }) + txt(180, 234, 'fiole à vide', { c: ENCRE2, g: 700, t: 11, a: 'middle' });
-    s += fl(60, 58, 60, 80, COUL.v, { ep: 2 }) + fl(60, 102, 60, 136, COUL.v, { ep: 2.8 }) + nom(44, 124, 'v', 'B', COUL.v, { t: 13 });
-    s += croix(60, 95) + txt(46, 99, 'B', { c: ENCRE, g: 800, t: 12, a: 'end' });
-    for (let k = 0; k < 4; k++) s += `<circle cx="${60 + (k % 2 ? 2.5 : -2.5)}" cy="${144 + k * 14}" r="3" fill="#fff" stroke="${COUL.eauBord}"/>`;
-    s += fl(100, 86, 72, 86, ENCRE2, { ep: 1.6 }) + txt(77, 79, 'air aspiré', { c: ENCRE2, g: 700, t: 11 });
-    return svg(240, 240, s, 'Trompe à eau branchée sur le robinet : l\'eau accélère dans le rétrécissement B, sa pression baisse sous la pression atmosphérique : l\'air de la fiole à vide (entonnoir Büchner sur le dessus, sortie latérale reliée à la trompe) est aspiré');
+    // même dessin que le simulateur (unités du monde du simulateur, y vers le haut) : X = (x + 6) × k, Y = (120 − y) × k
+    const k = 2.1, P = ([x, y]) => [(x + 6) * k, (120 - y) * k], C = pts => chemin(pts.map(P));
+    const METAL = '#cfcac0', TUYAU = '#b9b3a8', VERRE = '#f3f1ec';
+    const bz = (a, c, b, n) => Array.from({ length: n + 1 }, (_, i) => { const t = i / n; return [(1 - t) * (1 - t) * a[0] + 2 * t * (1 - t) * c[0] + t * t * b[0], (1 - t) * (1 - t) * a[1] + 2 * t * (1 - t) * c[1] + t * t * b[1]]; });
+    const tuyau = (pts, e, coul) => tuyauSvg(C(pts), e * k, coul);
+    const boite = (x0, y0, x1, y1, r, rempl, ep) => { const [a, b] = P([x0, y1]), [c, d] = P([x1, y0]); return `<rect x="${f1(a)}" y="${f1(b)}" width="${f1(c - a)}" height="${f1(d - b)}" rx="${f1(r * k)}" fill="${rempl}" stroke="${COUL.paroi}" stroke-width="${ep}"/>`; };
+    const rond = (x, y, r, rempl, o) => { const [a, b] = P([x, y]); return `<circle cx="${f1(a)}" cy="${f1(b)}" r="${r}" fill="${rempl}"${o || ''}/>`; };
+    // robinet : arrivée d'eau, corps, bec recourbé vers le bas
+    let s = tuyau([[-6, 100.5], [7, 100.5]], 4, METAL) + tuyau([[15, 100.5], [17.5, 100.5]].concat(bz([17.5, 100.5], [20, 100.5], [20, 97.5], 8), [[20, 93.5]]), 4, METAL);
+    s += boite(5.5, 96.5, 16.5, 104.5, 2, METAL, 2) + boite(9.6, 104.2, 12.4, 106, .4, METAL, 1.6);
+    // manette levée (robinet ouvert)
+    const phi = Math.PI - .75 * Math.PI / 2, [pa, pb] = P([11, 106]), [ma, mb] = P([11 + 9 * Math.cos(phi), 106 + 9 * Math.sin(phi)]);
+    s += `<line x1="${f1(pa)}" y1="${f1(pb)}" x2="${f1(ma)}" y2="${f1(mb)}" stroke="${ENCRE2}" stroke-width="${f1(2.2 * k)}" stroke-linecap="round"/>`;
+    s += `<circle cx="${f1(ma)}" cy="${f1(mb)}" r="${f1(2.2 * k)}" fill="${COUL.P}"/><circle cx="${f1(pa)}" cy="${f1(pb)}" r="${f1(1.5 * k)}" fill="${ENCRE2}"/>`;
+    s += txt(...P([23, 100]), 'robinet', { c: ENCRE2, g: 700, t: 11 });
+    // raccord en caoutchouc entre le bec et la trompe
+    s += `<path d="${C([[17.4, 93.8], [22.6, 93.8], [26.8, 89.5], [13.2, 89.5]])} Z" fill="${TUYAU}" stroke="${COUL.paroi}" stroke-width="1.6"/>`;
+    // corps de la trompe (axe x = 20) : large, rétrécissement en B (y = 56), puis tube de sortie
+    const r = y => (y > 56 ? profil(-y, -74, -62, 6, 2.5) : profil(-y, -52, -40, 2.5, 5)), g = [], d = [];
+    for (let y = 89.5; y >= 4 - 1e-9; y -= 1.5) { g.push([20 - r(y), y]); d.push([20 + r(y), y]); }
+    s += `<path d="${C(g.concat(d.slice().reverse()))} Z" ${EAU}/><path d="${C(g)}" ${PAROI}/><path d="${C(d.filter(p => p[1] > 57.6))}" ${PAROI}/><path d="${C(d.filter(p => p[1] < 54.4))}" ${PAROI}/>`;
+    // eau qui sort en bas
+    s += `<path d="${C([[16, 4], [24, 4], [24, -2], [16, -2]])} Z" ${EAU}/>`;
+    // bras latéral vers la fiole
+    s += `<path d="${C([[22.4, 57.6], [50, 57.6], [50, 54.4], [22.4, 54.4]])} Z" fill="${COUL.air}"/><path d="${C([[22.4, 57.6], [50, 57.6]])} M${C([[22.4, 54.4], [50, 54.4]]).slice(1)}" stroke="${COUL.paroi}" stroke-width="2"/>`;
+    // fiole à vide : sortie latérale horizontale (verre), tuyau à vide enfilé dessus (bout renforcé)
+    const FX = 80;
+    s += tuyau([[FX - 4.5, 38], [FX - 13, 38]], 2.2, VERRE);
+    s += tuyau(bz([50, 56], [58, 56], [58, 47], 10).concat(bz([58, 47], [58, 38], [66, 38], 10), [[FX - 8, 38]]), 3, TUYAU);
+    s += tuyau([[FX - 11.5, 38], [FX - 8, 38]], 3.8, TUYAU);
+    // contour de la fiole (fond large, paroi conique, col), liquide déjà filtré au fond
+    const fiole = [[FX - 4.5, 42], [FX - 4.5, 32], [FX - 15, 11]].concat(bz([FX - 15, 11], [FX - 16.5, 8], [FX - 13, 8], 6).slice(1), bz([FX + 13, 8], [FX + 16.5, 8], [FX + 15, 11], 6), [[FX + 4.5, 32], [FX + 4.5, 42]]);
+    s += `<path d="${C(fiole)}" fill="${VERRE}"/>`;
+    const filtrat = sousNiveau(fiole.map(P), P([0, 12])[1]);
+    s += `<path d="${chemin(filtrat)} Z" fill="${COUL.eauFonce}"/><path d="${C([[FX - 13.1, 12], [FX + 13.1, 12]])}" stroke="${COUL.eauBord}" stroke-width="2"/>`;
+    s += `<path d="${C(fiole)}" fill="none" stroke="${COUL.paroi}" stroke-width="2.4" stroke-linejoin="round"/>`;
+    // gouttes qui tombent de la tige de l'entonnoir
+    [32, 24, 16].forEach(y => { s += rond(FX, y, 2.2, COUL.eauBord); });
+    // entonnoir Büchner sur un bouchon conique, sa tige dans le col ; liquide au-dessus du filtre
+    s += boite(FX - 1.3, 36, FX + 1.3, 50, 0, '#fdfcf9', 1.6) + `<path d="${C([[FX - 4.2, 41], [FX + 4.2, 41], [FX + 5.8, 46.5], [FX - 5.8, 46.5]])} Z" fill="#6f6a62"/>`;
+    const entonnoir = C([[FX - 1.3, 50], [FX - 10.5, 54], [FX - 10.5, 64], [FX + 10.5, 64], [FX + 10.5, 54], [FX + 1.3, 50]]) + ' Z';
+    s += `<path d="${entonnoir}" fill="#fdfcf9"/><path d="${C([[FX - 10.5, 59.1], [FX + 10.5, 59.1], [FX + 10.5, 55.6], [FX - 10.5, 55.6]])} Z" fill="${COUL.eauFonce}"/>`;
+    s += `<path d="${C([[FX - 10.5, 59.1], [FX + 10.5, 59.1]])}" stroke="${COUL.eauBord}" stroke-width="2"/><path d="${entonnoir}" fill="none" stroke="${COUL.paroi}" stroke-width="2" stroke-linejoin="round"/>`;
+    s += `<path d="${C([[FX - 10.5, 55.6], [FX + 10.5, 55.6]])}" stroke="${COUL.paroi}" stroke-width="1.4"/>`;
+    for (let i = -4; i <= 4; i++) s += rond(FX + i * 2.1, 54.8, 1, ENCRE3);
+    s += txt(...P([FX, 67]), 'entonnoir Büchner', { c: ENCRE2, g: 700, t: 11, a: 'middle' }) + txt(...P([FX, 1]), 'fiole à vide', { c: ENCRE2, g: 700, t: 11, a: 'middle' });
+    // bulles d'air aspirées : dans le bras, puis entraînées par l'eau
+    [[44, 56], [34, 56], [20.8, 48], [19.2, 40], [20.8, 32], [19.6, 24], [20.6, 16]].forEach(([x, y]) => { s += rond(x, y, 3, '#ffffff', ` stroke="${COUL.eauBord}" stroke-width="1.2"`); });
+    // vitesses en A et en B, point B, air aspiré
+    s += fl(...P([20, 84]), ...P([20, 76]), COUL.v, { ep: 2.2 }) + nom(...P([11, 79]), 'v', 'A', COUL.v, { t: 13 });
+    s += fl(...P([20, 56]), ...P([20, 34]), COUL.v, { ep: 2.8 }) + nom(...P([11, 44]), 'v', 'B', COUL.v, { t: 13 });
+    s += croix(...P([20, 56])) + txt(...P([14, 54.5]), 'B', { c: ENCRE, g: 800, t: 12, a: 'end' });
+    s += fl(...P([48, 51]), ...P([33, 51]), ENCRE2, { ep: 1.6 }) + txt(...P([28, 46]), 'air aspiré', { c: ENCRE2, g: 700, t: 11 });
+    return svg(f1(110 * k), f1(122 * k), s, 'Trompe à eau branchée sur le robinet : l\'eau accélère dans le rétrécissement B, sa pression baisse sous la pression atmosphérique : l\'air de la fiole à vide (entonnoir Büchner sur le dessus, sortie latérale reliée à la trompe par un tuyau) est aspiré, et le liquide de l\'entonnoir est aspiré dans la fiole');
   }
   // profil d'aile (forme approchée, bord d'attaque à droite comme sur la figure du cours)
   function aile(x0, y0, L, e) {

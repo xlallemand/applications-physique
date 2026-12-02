@@ -392,7 +392,7 @@
         // le liquide de l'entonnoir est aspiré dans la fiole, d'autant plus vite que la fiole est en dépression
         const vide = (PATM - E.Pf) / PATM;
         if (vide > .01 && E.filtre > 0) {
-          E.filtre = Math.max(0, E.filtre - dt * vide / 50);
+          E.filtre = Math.max(0, E.filtre - dt * vide / 25);
           E.goutte = (E.goutte + dt * (.6 + 3 * vide)) % 1;
         }
       } else {
@@ -492,25 +492,21 @@
     function dessinPulve(G) {
       cadrer(PV.monde);
       const s = E.pr, k = T.k, yl = PV.yLiq + (20 - PV.rB - PV.yLiq) * Math.min(1, E.liq / PV.Ht);
-      // flacon de parfum : corps plus large que haut, épaules presque plates, col court
-      const flacon = () => {
-        ctx.beginPath();
-        ctx.moveTo(...px(59, -6)); ctx.lineTo(...px(59, -11)); ctx.lineTo(...px(48, -11)); ctx.quadraticCurveTo(...px(44, -11), ...px(44, -15));
-        ctx.lineTo(...px(44, -40)); ctx.quadraticCurveTo(...px(44, -44), ...px(48, -44)); ctx.lineTo(...px(80, -44));
-        ctx.quadraticCurveTo(...px(84, -44), ...px(84, -40)); ctx.lineTo(...px(84, -15)); ctx.quadraticCurveTo(...px(84, -11), ...px(80, -11)); ctx.lineTo(...px(69, -11)); ctx.lineTo(...px(69, -6));
-      };
+      // flacon de parfum rond à fond plat (centre (64 ; −28), rayon 20), col court
+      const FLACON = MF.flaconRond(64, 28, 20, 5, 6, 44).map(([x, y]) => [x, -y]);
+      const flacon = () => { ctx.beginPath(); FLACON.forEach((p, i) => (i ? ctx.lineTo(...px(...p)) : ctx.moveTo(...px(...p)))); };
       flacon(); ctx.fillStyle = COUL.air; ctx.fill();
       ctx.save(); flacon(); ctx.clip();
       const [lx1, ly1] = px(40, PV.yLiq), [lx2, ly2] = px(90, -46);
       ctx.fillStyle = COUL.eau; ctx.fillRect(lx1, ly1, lx2 - lx1, ly2 - ly1);
       ctx.restore();
-      ctx.strokeStyle = COUL.eauBord; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(...px(44.5, PV.yLiq)); ctx.lineTo(...px(83.5, PV.yLiq)); ctx.stroke();
+      ctx.strokeStyle = COUL.eauBord; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(...px(44.7, PV.yLiq)); ctx.lineTo(...px(83.3, PV.yLiq)); ctx.stroke();
       flacon(); ctx.strokeStyle = COUL.paroi; ctx.lineWidth = 2.6; ctx.lineJoin = 'round'; ctx.stroke();
       // fond épais et reflet du verre
       ctx.strokeStyle = COUL.paroi; ctx.globalAlpha = .45; ctx.lineWidth = 1.4;
-      ctx.beginPath(); ctx.moveTo(...px(46, -41.5)); ctx.lineTo(...px(82, -41.5)); ctx.stroke(); ctx.globalAlpha = 1;
+      ctx.beginPath(); ctx.moveTo(...px(52.5, -41.5)); ctx.lineTo(...px(75.5, -41.5)); ctx.stroke(); ctx.globalAlpha = 1;
       ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(...px(47.5, -16)); ctx.lineTo(...px(47.5, -37)); ctx.stroke();
+      ctx.beginPath(); for (let a = 2.6; a <= 3.75; a += .05) { const p = px(64 + 16.5 * Math.cos(a), -28 + 16.5 * Math.sin(a)); a > 2.6 ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.stroke();
       // bague métallique et tête du vaporisateur (le tube plongeur la traverse)
       boite(56, -7, 72, -1, 1.2, '#cfcac0', COUL.paroi, 1.8);
       boite(60.2, -1, 67.8, 16.5, .8, '#e8e5df', COUL.paroi, 1.6);
