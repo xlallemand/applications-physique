@@ -103,7 +103,9 @@
         const der = nouveaux[nouveaux.length - 1], suivant = faits.findIndex((f, i) => !f && i > der);
         choisir(suivant >= 0 ? suivant : faits.indexOf(false) >= 0 ? faits.indexOf(false) : der);
         if (opts.surReussite) opts.surReussite(nouveaux);
-      } else choisir(choisi);
+      }
+      // sinon rien n'est reconstruit : la vérification tourne en continu et recréer les boutons
+      // (Essayer, réponses du défi 4) entre l'appui et le relâchement ferait perdre le clic
       if (faits.every(Boolean)) {
         zone.querySelector('[data-a="bilanDefis"]').innerHTML = opts.bilan ? `<div class="callout-success mf-sim-msg-in">${opts.bilan}</div>` : '';
         if (!marque) { marque = true; window.SOM.marquer({ fait: true }); }

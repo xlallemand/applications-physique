@@ -17,7 +17,8 @@
      accélère dans le rétrécissement B ; si P_B est plus faible que la
      pression de la fiole à vide (entonnoir Büchner dessus, sortie latérale
      reliée à la trompe), l'air de la fiole est aspiré (bulles) et sa
-     pression baisse.
+     pression baisse ; le liquide de l'entonnoir est alors aspiré lentement
+     dans la fiole (gouttes).
    Poire et manette : à la souris ou au doigt sur la figure, ou au clavier
    (curseurs invisibles qui reçoivent le focus, cadre pointillé sur la figure).
    - Aile d'avion : écoulement potentiel autour d'un profil de
@@ -158,6 +159,7 @@
       vA: 0.5, SB: 12,                              // tube de Venturi
       pr: 0, liq: 0, pulverise: false,              // pulvérisateur (pr : appui sur la poire, de 0 à 1 ; liq : hauteur atteinte, m)
       vT: 0, Pf: PATM, aspire: false,               // trompe
+      filtre: 1, goutte: 0,                         // trompe : liquide restant dans l'entonnoir (de 1 à 0), phase des gouttes
       alpha: 4, V: 30,                              // aile
       qAile: false,                                 // défi 4 : bonne réponse donnée
     };
@@ -387,6 +389,12 @@
           else b.y -= 6 * G.vA * Math.pow(TR.rA / TR.r(b.y), 2) * dt;
         });
         bulles = bulles.filter(b => b.y > -4);
+        // le liquide de l'entonnoir est aspiré dans la fiole, d'autant plus vite que la fiole est en dépression
+        const vide = (PATM - E.Pf) / PATM;
+        if (vide > .01 && E.filtre > 0) {
+          E.filtre = Math.max(0, E.filtre - dt * vide / 50);
+          E.goutte = (E.goutte + dt * (.6 + 3 * vide)) % 1;
+        }
       } else {
         // aile : temps du modèle proportionnel à la vitesse de l'avion
         const a = al(), dtm = dt * E.V / 30;
@@ -580,8 +588,6 @@
       const [b1x, b1y] = px(22, 57.6), [b2x, b2y] = px(50, 54.4);
       ctx.fillStyle = COUL.air; ctx.fillRect(b1x, b1y, b2x - b1x, b2y - b1y);
       ctx.strokeStyle = COUL.paroi; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(b1x, b1y); ctx.lineTo(b2x, b1y); ctx.moveTo(b1x, b2y); ctx.lineTo(b2x, b2y); ctx.stroke();
-      // tuyau à vide jusqu'à la sortie latérale de la fiole
-      tuyauCourbe(bez([50, 56], [66, 56], [69, 39.5], 20), 3, TUYAU);
       // fiole à vide : fond large, paroi conique, col, sortie latérale à gauche
       const FX = TR.fiole;
       const contour = () => {
@@ -590,19 +596,33 @@
         ctx.lineTo(...px(FX + 4.5, 32)); ctx.lineTo(...px(FX + 4.5, 42));
       };
       const vide = (PATM - E.Pf) / PATM;
-      tuyauCourbe([[FX - 4.5, 38], [FX - 10.5, 39.5]], 2.6, '#f3f1ec');
-      contour(); ctx.fillStyle = `rgba(243, 241, 236, ${1 - vide * .9})`; ctx.fill(); ctx.strokeStyle = COUL.paroi; ctx.lineWidth = 2.4; ctx.lineJoin = 'round'; ctx.stroke();
-      // particules d'air dans la fiole (moins nombreuses quand la pression baisse)
+      // sortie latérale horizontale (verre), puis tuyau à vide enfilé dessus (bout renforcé)
+      tuyauCourbe([[FX - 4.5, 38], [FX - 13, 38]], 2.2, '#f3f1ec');
+      tuyauCourbe(bez([50, 56], [58, 56], [58, 47], 10).concat(bez([58, 47], [58, 38], [66, 38], 10)).concat([[FX - 8, 38]]), 3, TUYAU);
+      tuyauCourbe([[FX - 11.5, 38], [FX - 8, 38]], 3.8, TUYAU);
+      // niveau du liquide déjà passé dans la fiole
+      const yF = 8 + 8 * (1 - E.filtre);
+      contour(); ctx.fillStyle = `rgba(243, 241, 236, ${1 - vide * .9})`; ctx.fill();
+      if (E.filtre < 1) { ctx.save(); contour(); ctx.clip(); const [l1, l2] = px(FX - 16, yF), [l3, l4] = px(FX + 16, 6); ctx.fillStyle = COUL.eauFonce; ctx.fillRect(l1, l2, l3 - l1, l4 - l2);
+        ctx.strokeStyle = COUL.eauBord; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(l1, l2); ctx.lineTo(l3, l2); ctx.stroke(); ctx.restore(); }
+      contour(); ctx.strokeStyle = COUL.paroi; ctx.lineWidth = 2.4; ctx.lineJoin = 'round'; ctx.stroke();
+      // particules d'air dans la fiole, au-dessus du liquide (moins nombreuses quand la pression baisse)
       ctx.fillStyle = MF.ENCRE3;
       const nAir = Math.round(40 * E.Pf / PATM);
-      for (let i = 0; i < nAir; i++) { const u = AIR_FIOLE[i][0], v = AIR_FIOLE[i][1], y = 10.5 + v * 20, demi = 15 - 10.5 * (y - 8) / 24 - 2; const [a, b] = px(FX + (u * 2 - 1) * demi, y); ctx.fillRect(a - 1.2, b - 1.2, 2.4, 2.4); }
+      for (let i = 0; i < nAir; i++) { const u = AIR_FIOLE[i][0], v = AIR_FIOLE[i][1], y = yF + 2.5 + v * (30.5 - yF), demi = 15 - 10.5 * (y - 8) / 24 - 2; const [a, b] = px(FX + (u * 2 - 1) * demi, y); ctx.fillRect(a - 1.2, b - 1.2, 2.4, 2.4); }
       // entonnoir Büchner sur un bouchon conique, sa tige dans le col
       const [s1, s2] = px(FX - 1.3, 50), [s3, s4] = px(FX + 1.3, 36);
       ctx.fillStyle = '#fdfcf9'; ctx.fillRect(s1, s2, s3 - s1, s4 - s2); ctx.strokeStyle = COUL.paroi; ctx.lineWidth = 1.6; ctx.strokeRect(s1, s2, s3 - s1, s4 - s2);
       ctx.beginPath(); ctx.moveTo(...px(FX - 4.2, 41)); ctx.lineTo(...px(FX + 4.2, 41)); ctx.lineTo(...px(FX + 5.8, 46.5)); ctx.lineTo(...px(FX - 5.8, 46.5)); ctx.closePath();
       ctx.fillStyle = '#6f6a62'; ctx.fill();
-      ctx.beginPath(); ctx.moveTo(...px(FX - 1.3, 50)); ctx.lineTo(...px(FX - 10.5, 54)); ctx.lineTo(...px(FX - 10.5, 64)); ctx.lineTo(...px(FX + 10.5, 64)); ctx.lineTo(...px(FX + 10.5, 54)); ctx.lineTo(...px(FX + 1.3, 50)); ctx.closePath();
-      ctx.fillStyle = '#fdfcf9'; ctx.fill(); ctx.strokeStyle = COUL.paroi; ctx.lineWidth = 2; ctx.stroke();
+      const corpsB = () => { ctx.beginPath(); ctx.moveTo(...px(FX - 1.3, 50)); ctx.lineTo(...px(FX - 10.5, 54)); ctx.lineTo(...px(FX - 10.5, 64)); ctx.lineTo(...px(FX + 10.5, 64)); ctx.lineTo(...px(FX + 10.5, 54)); ctx.lineTo(...px(FX + 1.3, 50)); ctx.closePath(); };
+      corpsB(); ctx.fillStyle = '#fdfcf9'; ctx.fill();
+      // liquide au-dessus du filtre, qui baisse à mesure qu'il est aspiré
+      if (E.filtre > 0) { const [q1, q2] = px(FX - 10.5, 55.6 + 7 * E.filtre), [q3, q4] = px(FX + 10.5, 55.6); ctx.fillStyle = COUL.eauFonce; ctx.fillRect(q1, q2, q3 - q1, q4 - q2);
+        ctx.strokeStyle = COUL.eauBord; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(q1, q2); ctx.lineTo(q3, q2); ctx.stroke(); }
+      corpsB(); ctx.strokeStyle = COUL.paroi; ctx.lineWidth = 2; ctx.stroke();
+      // gouttes qui tombent de la tige dans la fiole pendant l'aspiration
+      if (E.filtre > 0 && vide > .01) for (let k = 0; k < 3; k++) { const u = (E.goutte + k / 3) % 1; rond(...px(FX, 36 - u * (36 - yF - .8)), 2.2, COUL.eauBord); }
       ctx.beginPath(); ctx.moveTo(...px(FX - 10.5, 55.6)); ctx.lineTo(...px(FX + 10.5, 55.6)); ctx.strokeStyle = COUL.paroi; ctx.lineWidth = 1.4; ctx.stroke();
       for (let i = -4; i <= 4; i++) rond(...px(FX + i * 2.1, 54.8), 1, MF.ENCRE3);
       texte('entonnoir Büchner', ...px(FX, 67), { t: 11, c: MF.ENCRE2, a: 'center' });
@@ -626,7 +646,7 @@
       point(20, 56, 'B', { dx: -14, dy: -6, a: 'right' });
       texteI('P', 'B', `${NB}=${NB}${kPa(G.PB)} kPa`, ...px(30, 62), { t: 12, c: COUL.pres, g: 800 });
       if (E.aspire) texte('air aspiré ←', ...px(30, 49), { t: 12, c: MF.ENCRE2 });
-      cv.setAttribute('aria-label', `Trompe à eau : robinet ouvert à ${Math.round(ouv * 100)} %, P_B = ${kPa(G.PB)} kPa, pression dans la fiole à vide ${kPa(E.Pf)} kPa${E.aspire ? ', l\'air de la fiole est aspiré' : ''}`);
+      cv.setAttribute('aria-label', `Trompe à eau : robinet ouvert à ${Math.round(ouv * 100)} %, P_B = ${kPa(G.PB)} kPa, pression dans la fiole à vide ${kPa(E.Pf)} kPa${E.aspire ? ', l\'air de la fiole est aspiré' : ''}, liquide de l'entonnoir aspiré dans la fiole à ${Math.round((1 - E.filtre) * 100)} %`);
     }
 
     function dessinAile(G) {
@@ -679,15 +699,12 @@
       if (E.sit === 'venturi') r.innerHTML = `<div class="mf-reglages">${champ('vA', 'Vitesse en A : v<sub>A</sub>', .2, 1, .05, E.vA)}${champ('SB', 'Section en B : S<sub>B</sub>', 3, 12, .5, E.SB)}</div>
         <p class="mf-petit">S<sub>A</sub>${NB}=${NB}12 cm² : resserre le tube en diminuant S<sub>B</sub>.</p>`;
       else if (E.sit === 'pulverisateur') r.innerHTML = '<p class="mf-petit">Appuie sur la poire : fais glisser le doigt vers le bas, sur la figure. Plus tu appuies fort, plus l\'air va vite. Remonte le doigt pour relâcher.</p>';
-      else if (E.sit === 'trompe') r.innerHTML = `<p class="mf-petit">Ouvre le robinet : lève plus ou moins sa manette, sur la figure.</p>
-        <button type="button" class="btn-secondary" data-a="fiole">Remettre l'air dans la fiole</button>`;
+      else if (E.sit === 'trompe') r.innerHTML = `<p class="mf-petit">Ouvre le robinet : lève plus ou moins sa manette, sur la figure.</p>`;
       else r.innerHTML = `<div class="mf-reglages">${champ('V', 'Vitesse de l\'avion : V', 10, 60, 1, E.V)}${champ('alpha', 'Incidence de l\'aile', -4, 12, 1, E.alpha)}</div>
         <p class="mf-petit">Les points sont lâchés ensemble, en ligne, à droite (en amont) : regarde lesquels arrivent les premiers au bord de fuite.</p>`;
       r.querySelectorAll('input[type="range"]').forEach(inp => {
         inp.addEventListener('input', () => { E[inp.dataset.r] = +inp.value; if (inp.dataset.r === 'alpha') { lignesAile = null; reclasser(); } maj(); });
       });
-      const bf = r.querySelector('[data-a="fiole"]');
-      if (bf) bf.onclick = () => { E.Pf = PATM; bulles = []; maj(); };
       afficherReglages();
     }
     function afficherReglages() {
@@ -739,7 +756,7 @@
       { t: '<b>Pulvérisateur.</b> Appuie sur la poire assez fort pour que le liquide monte jusqu\'en B et soit pulvérisé.',
         ok: () => E.pulverise, preparer: () => { choisir('pulverisateur'); E.pr = 0; E.liq = 0; construireReglages(); maj(); } },
       { t: '<b>Trompe à eau.</b> Ouvre le robinet et fais baisser la pression de la fiole sous 80 kPa.',
-        ok: () => E.Pf < 80000, preparer: () => { choisir('trompe'); E.vT = 0; E.Pf = PATM; construireReglages(); maj(); } },
+        ok: () => E.Pf < 80000, preparer: () => { choisir('trompe'); E.vT = 0; E.Pf = PATM; E.filtre = 1; construireReglages(); maj(); } },
       { t: '<b>Aile d\'avion.</b> Les points d\'une même ligne sont lâchés ensemble. Lesquels arrivent les premiers au bord de fuite ?',
         ok: () => E.qAile, preparer: () => { choisir('aile'); } },
       { t: '<b>Aile d\'avion.</b> Règle la vitesse et l\'incidence pour que la portance compense le poids de l\'avion (1 000 kg).',
@@ -790,7 +807,7 @@
     $('lire').onclick = () => { E.joue = !E.joue; maj(); };
     $('pas').onclick = () => { for (let k = 0; k < 15; k++) pas(.02 * E.facteur); maj(); };
     $('re').onclick = () => {
-      Object.assign(E, { vA: .5, SB: 12, pr: 0, liq: 0, pulverise: false, vT: 0, Pf: PATM, aspire: false, alpha: 4, V: 30 });
+      Object.assign(E, { vA: .5, SB: 12, pr: 0, liq: 0, pulverise: false, vT: 0, Pf: PATM, aspire: false, filtre: 1, alpha: 4, V: 30 });
       initParticules(); construireReglages(); C.message(''); maj();
     };
     zone.querySelectorAll('[data-f]').forEach(b => {
