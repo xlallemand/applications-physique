@@ -80,7 +80,7 @@
   const ex19 = {
     id: '19', groupe: 'p98', titre: 'Exercice 19 p. 98 : une pierre de curling', desc: 'Bilan des forces, travail des frottements, coefficient de glissement',
     contexte: `<p class="er-contexte">Au curling, les joueurs sont sensibles au frottement entre la pierre en granite et la surface de jeu glacée. La pierre quitte la main du joueur avec une vitesse <b>v<sub>i</sub> = 2,8 m·s<sup>−1</sup></b> et s'immobilise dans la « maison », <b>ℓ = 27,5 m</b> plus loin. Le but est de déterminer le coefficient de glissement μ entre la pierre et la glace. Masse de la pierre : <b>m = 18,52 kg</b>.</p>
-      <p class="ph-donnees">Donnée : intensité de la pesanteur g = 9,8 N·kg<sup>−1</sup>.</p>`,
+      <p class="ph-donnees">Données : intensité de la pesanteur g = 9,8 N·kg<sup>−1</sup> ; la force de frottement f et la réaction du support N sont liées par f = μ × N.</p>`,
     parties: () => [
       choix('a) Fais le bilan des forces qui s\'exercent sur la pierre de granite, pendant qu\'elle glisse.', [o('ok', `${nomV('P')}, ${nomV('N')} et ${nomV('f')} : le poids, la réaction de la glace et les frottements`), o('PN', `${nomV('P')} et ${nomV('N')} seulement`), o('main', `${nomV('P')}, ${nomV('N')}, ${nomV('f')} et la force de la main du joueur`), o('Pf', `${nomV('P')} et ${nomV('f')}`)], 'ok',
         `<p>Les forces qui s'exercent sur la pierre sont son poids ${nomV('P')}, la réaction de la glace ${nomV('N')} et les forces de frottement ${nomV('f')}.</p>`,
@@ -88,7 +88,7 @@
       partieAngles(PIERRE, { q: 'b) Pour calculer le travail du poids et de la réaction de la glace, choisis l\'angle α de chaque force avec le déplacement.',
         correction: `<p>${nomV('P')} et ${nomV('N')} sont perpendiculaires au déplacement : leurs travaux sont <b>nuls</b>. Les frottements sont opposés au mouvement (α = 180°).</p>` }),
       choix('c) Quelle est la relation entre la force de frottement f, la réaction du support N et le coefficient de glissement μ ?', [o('ok', 'f = μ × N'), o('div', 'f = N / μ'), o('m', 'f = μ × m'), o('plus', 'f = μ + N')], 'ok',
-        '<p class="ph-formule">f = μ × N</p><p>(relation donnée en marge de l\'exercice.)</p>',
+        '<p class="ph-formule">f = μ × N</p><p>(relation donnée dans l\'énoncé.)</p>',
         { indices: { div: 'μ est un coefficient sans unité : f est μ <b>fois</b> N.', m: 'f est une force : elle est proportionnelle à une autre force, N.', plus: 'On n\'additionne pas un coefficient sans unité et une force.' } }),
       choix(`d) En déduire l'expression du travail ${Wp('f')} des frottements en fonction de μ, m, g et ℓ.`, [o('ok', `${Wp('f')} = −${mgl}`), o('pos', `${Wp('f')} = ${mgl}`), o('sansmu', `${Wp('f')} = −m × g × ℓ`), o('sansl', `${Wp('f')} = −μ × m × g`)], 'ok',
         calc(`${Wp('f')} = f × ℓ × cos 180° = −f × ℓ = −μ × N × ℓ = ${c('−' + mgl)}`) + '<p>car N = P = m × g (la réaction de la glace compense le poids). Ce travail est <b>résistant</b>.</p>',
