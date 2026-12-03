@@ -92,11 +92,12 @@
   const fr = (h, b) => `<span class="fr"><span>${h}</span><span>${b}</span></span>`;
   /* Démonstration ou résolution d'équation : une étape par ligne.
      lignes : tableau de chaînes HTML ; une ligne qui commence par « = », « ⟺ » ou « ⟹ » est décalée
-     (suite du calcul) ; une ligne qui commence par « > » est un commentaire (« donc », « avec … ») */
+     (suite du calcul), de même qu'une ligne qui commence par « + » (suite d'une somme trop longue) ;
+     une ligne qui commence par « > » est un commentaire (« donc », « avec … ») */
   const demo = lignes => `<div class="ap-demo">${lignes.filter(Boolean).map(l => {
     const t = String(l).trim();
     if (t[0] === '>') return `<p class="ap-demo-com">${t.slice(1).trim()}</p>`;
-    return /^(=|⟺|⟹|≈)/.test(t) ? `<p class="ap-demo-suite">${t}</p>` : `<p>${t}</p>`;
+    return /^(=|⟺|⟹|≈|\+)/.test(t) ? `<p class="ap-demo-suite">${t}</p>` : `<p>${t}</p>`;
   }).join('')}</div>`;
 
   /* ============================================================
