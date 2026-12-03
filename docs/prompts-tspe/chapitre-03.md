@@ -6,7 +6,7 @@ Lis d'abord `docs/prompts-tspe/00-commun.md` (sources, charte, structure, outils
 
 - Dossier `analyse-physique/`, nom « Méthodes physiques d'analyse », `data-matiere="chimie"`, préfixe `ap`, espace de noms `AP`.
 - Portail : `desc: "Spectres IR et UV-visible, lois de Beer-Lambert et de Kohlrausch, dosage par étalonnage."` ; `mots` : infrarouge, IR, UV, spectre, nombre d'onde, transmittance, absorbance, bande, liaison hydrogène, couleur complémentaire, cercle chromatique, λmax, spectrophotomètre, conductivité, conductance, conductimètre, siemens, droite d'étalonnage, courbe d'étalonnage, coefficient directeur, domaine de linéarité…
-- Dessin d'en-tête : un spectre ; s'il n'existe rien d'approchant dans `assets/hero.js` (`spectre` existe pour les spectres de Fourier : regarde s'il convient), ajoute `spectre-ir` (bandes d'absorption en traits fins, quelques étiquettes C=O, O–H).
+- Dessin d'en-tête : une droite d'étalonnage et un spectre (bandes d'absorption en traits fins, quelques étiquettes C=O, O–H).
 - Outils : `ORGA` (molécules dessinées, groupes entourés), `LG` (`lecture-graphique/modules/lgtools.js`, lectures sur une droite d'étalonnage), `BULLE`, `PLEIN`.
 
 ## Sources (`03- Analyse par methodes physiques/`)

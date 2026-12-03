@@ -24,6 +24,7 @@ Le TP (ultrasons, oscilloscope) n'est pas repris.
 
 - **Double périodicité** : **lien vers l'application `double-periodicite/`** pour l'**inclure dans le parcours** sans la reprendre (page externe ↗, obligatoire).
 - **Manipulation des équations avec log** (L = 10 log(I/I<sub>0</sub>), I = I<sub>0</sub> × 10<sup>L/10</sup>) : **comme pour « Force des acides et des bases »** (outil commun `EQ`, démonstration puis « À toi »).
+- **Lien externe vers le simulateur « Passer un audiogramme »** (application `audiogramme/`) dans le cours « Intensité et niveau sonores » : voir le seuil d'audibilité sur sa propre oreille, et faire le lien avec le seuil d'audibilité et le seuil de douleur du simulateur « Sources et sonomètre ».
 - **Simulation de l'effet Doppler** pour la découverte et la compréhension : **visualisation des fronts d'onde** et **le son plus aigu ou plus grave** que l'on entend ; **intégrer aussi l'effet Doppler-Fizeau**.
 
 ## Contenu du cours (résumé)
@@ -69,6 +70,7 @@ Le TP (ultrasons, oscilloscope) n'est pas repris.
 ### Module 2 : Intensité et niveau sonores
 
 - Cours (sous-modules) : intensité ; niveau sonore avec **`EQ`** (démonstration L = 10 log(I/I<sub>0</sub>) ⟺ I = I<sub>0</sub> × 10<sup>L/10</sup>, puis « À toi » : isoler I, comme le pH dans « Transformations acide-base » et « Force des acides et des bases ») ; + 3 dB ; addition des intensités ; atténuations géométrique (distance doublée : 6 dB, à savoir refaire) et par absorption.
+  - **Lien externe vers le simulateur « Passer un audiogramme »** (application `audiogramme/`, un écran sans plan) : rappel du type 1 de `00-commun.md` §6, encadré `ph-lien-app` dans le sous-module sur l'intensité, juste après le seuil d'audibilité I<sub>0</sub> et le seuil de douleur ; lien `../../audiogramme/index.html` dans une **nouvelle fenêtre** (`target="_blank" rel="noopener"`). Texte : passer le test de l'ORL et tracer sa propre courbe du seuil d'audibilité ; le seuil dépend de la fréquence (plus haut dans les graves et les aigus) ; à 1 000 Hz il vaut environ 0 dB, soit I = I<sub>0</sub> = 10<sup>−12</sup> W·m<sup>−2</sup>. Lien avec le simulateur « Sources et sonomètre » : son seuil d'audibilité (0 dB, I<sub>0</sub>) est celui de l'audiogramme à 1 000 Hz, et son seuil de douleur (défi) est la borne haute de la zone d'audibilité, dont le seuil d'audibilité est la borne basse. Pas de page externe ↗ dans le `PLAN`, pas d'entrée dans `AVANCEMENT`.
 - **Simulateur : sources et sonomètre** (page `simulation`, un écran) : nombre de sources identiques, distance au sonomètre (I = P/(4πd²)), paroi absorbante ; I et L en direct ; défis : + 3 dB, + 10 dB (×10 sources), distance doublée (− 6 dB), seuil de douleur.
 - Série : L ↔ I, sources multiples, atténuations, diagnostics : niveaux additionnés, log oublié, I<sub>0</sub> mal écrit, 10<sup>L/10</sup> mal calculé.
 

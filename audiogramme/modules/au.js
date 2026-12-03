@@ -1,97 +1,6 @@
-<!DOCTYPE html>
-<html lang="fr" data-matiere="physique">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 4 : simulateur, passer un audiogramme — Chapitre 18 : Ondes sonores</title>
-<link rel="stylesheet" href="../../assets/theme.css">
-<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
-<link rel="stylesheet" href="os.css">
-<link rel="stylesheet" href="../../assets/sommaire.css">
-<link rel="stylesheet" href="../../assets/fourier.css">
-<script src="../../assets/sommaire.js"></script>
-<script src="os.js"></script>
-</head>
-<body>
-<div id="app-nav"></div>
-<div class="er-page">
-  <div class="er-card">
-    <span class="er-badge">MODULE 4 · SIMULATION</span>
-    <h2 class="er-titre">Passer un audiogramme</h2>
-    <p class="er-contexte">Chez l'<b>ORL</b>, un <b>audiogramme</b> mesure, pour chaque fréquence, le niveau sonore à partir duquel tu entends un son. Passe le test comme dans son cabinet : tu obtiendras ta courbe du <b>seuil d'audibilité</b>.</p>
-  </div>
-
-  <!-- ============ 1. Le test chez l'ORL ============ -->
-  <section class="er-card">
-    <h3 class="cours-titre" style="margin-top:0">1. Comment se passe le test chez l'ORL</h3>
-    <div class="os-au-orl">
-      <div id="illus"></div>
-      <ol class="os-au-pas">
-        <li>Tu es assis dans une <b>cabine insonorisée</b> : aucun bruit de l'extérieur ne te parvient.</li>
-        <li>Tu portes un <b>casque</b>. L'ORL envoie des <b>sons purs</b>, un à la fois, dans une oreille puis dans l'autre.</li>
-        <li>Pour chaque son, le <b>niveau sonore augmente</b> peu à peu. <b>Dès que tu l'entends</b>, tu appuies sur le bouton du côté de l'oreille qui entend.</li>
-        <li>L'ORL note ce niveau sur l'audiogramme, puis recommence avec un son <b>plus aigu</b>.</li>
-      </ol>
-    </div>
-    <div class="callout-accent" style="margin-top:14px">
-      <p><b class="cle-titre">Ici, c'est une simulation.</b> On ne distingue pas l'oreille droite et l'oreille gauche : un seul bouton, <b>« J'entends »</b>, sur lequel tu appuies dès que tu entends le son.</p>
-    </div>
-  </section>
-
-  <!-- ============ 2. Régler le son ============ -->
-  <section class="er-card" id="reglage">
-    <h3 class="cours-titre" style="margin-top:0">2. Régler le son</h3>
-    <p class="er-contexte">Ton ordinateur ou ton téléphone n'est pas réglé comme l'appareil de l'ORL : ce réglage adapte les sons du test à ton volume.</p>
-    <ol class="os-au-pas" style="margin-top:10px">
-      <li>Lance le son de réglage (un son de 1 000 Hz, joué en continu).</li>
-      <li>Fais glisser le curseur jusqu'à ce que le son soit <b>faible, mais que tu l'entendes bien</b>.</li>
-    </ol>
-    <div class="er-actions" style="margin-top:12px">
-      <button type="button" class="btn-secondary" id="reg-jouer">▶ Lancer le son de réglage</button>
-    </div>
-    <div class="os-au-reglage">
-      <button type="button" class="os-au-pm" id="reg-moins" aria-label="Plus faible" title="Plus faible">−</button>
-      <label class="fo-reglage"><input type="range" id="reg-curseur" min="0" max="100" step="1" value="30" aria-label="Volume du son de réglage"></label>
-      <button type="button" class="os-au-pm" id="reg-plus" aria-label="Plus fort" title="Plus fort">+</button>
-    </div>
-    <div class="os-au-bornes"><span>plus faible</span><span>plus fort</span></div>
-    <div class="er-actions os-au-valider">
-      <button type="button" class="btn-primary" id="reg-ok" disabled>C'est réglé ✓</button>
-      <span class="os-au-ok" id="reg-fait" hidden>✓ Son réglé</span>
-    </div>
-    <div class="callout-danger" id="reg-indispo" style="margin-top:12px" hidden>
-      <p><b class="cle-titre">Pas de son.</b> Ton navigateur ne peut pas jouer de sons : le test n'est pas possible ici. Ouvre la page dans un autre navigateur.</p>
-    </div>
-  </section>
-
-  <!-- ============ 3. Le test ============ -->
-  <section class="er-card" id="test">
-    <h3 class="cours-titre" style="margin-top:0">3. Le test</h3>
-    <p class="er-petit os-au-intro" id="au-intro" style="margin-bottom:8px">8 sons, de 50 Hz à 8 000 Hz, du plus grave au plus aigu. Le test dure moins d'une minute.</p>
-    <div class="os-au-tete-test" id="au-tete" hidden>
-      <span class="os-au-avance"><span id="au-avance">Son 1 / 8</span><span class="progress-bar"><span class="progress-fill" id="au-barre" style="width:0"></span></span></span>
-    </div>
-    <div class="os-au-mesures" id="au-mesures" hidden>
-      <div class="os-au-mesure"><small>Fréquence</small><b id="au-f" aria-live="polite">50 Hz</b></div>
-      <div class="os-au-mesure"><small>Niveau sonore</small><b id="au-L">−10 dB</b></div>
-    </div>
-    <div class="os-au-graphe" id="au-graphe"></div>
-    <div class="os-au-actions">
-      <button type="button" class="btn-primary os-au-entends" id="au-demarrer" disabled>▶ Démarrer le test</button>
-      <button type="button" class="btn-primary os-au-entends" id="au-entends" hidden>J'entends</button>
-      <p class="os-au-msg" id="au-msg" aria-live="polite">Règle d'abord le son (étape 2).</p>
-    </div>
-    <div class="os-au-fin" id="au-fin" hidden>
-      <button type="button" class="btn-secondary" id="au-refaire">↺ Refaire le test</button>
-      <a class="btn-primary" style="text-decoration:none" href="module_4a_cours.html">Le cours : l'audiogramme →</a>
-    </div>
-  </section>
-</div>
-
-<script>
 /* ============================================================
-   Simulateur « Passer un audiogramme » (module 4, avant le cours
-   sur l'audiogramme).
+   Application « Passer un audiogramme » (simulateur d'un seul écran,
+   physique : 1re spécialité, terminale spécialité et STI2D).
    1. Déroulé du test chez l'ORL (illustration : cabine insonorisée,
       casque, bouton, audiomètre).
    2. Réglage du son : un son pur de 1 000 Hz joué en continu ; l'élève
@@ -105,11 +14,10 @@
       Le premier son est affiché à 50 Hz mais joué à 80 Hz : un son
       de 50 Hz passe mal sur la plupart des haut-parleurs et casques.
       À la fin, la courbe du seuil d'audibilité se trace en passant
-      par les points, puis son nom apparaît ; la simulation est
-      marquée comme faite.
+      par les points, puis son nom apparaît.
    Son ÉMIS (sans rapport avec le niveau affiché) : silence tant que
    le niveau affiché est à plus de 4 dB sous le seuil d'audibilité
-   habituel S(f) (OS.seuil) ; ensuite le son apparaît faiblement et
+   habituel S(f) (seuil) ; ensuite le son apparaît faiblement et
    augmente vite : gain (dB) = réglage + correction(f) + 2,2 × (L − S),
    soit le niveau du réglage quand L = S. La correction(f) = S(fs) − S(1 000 Hz),
    où fs est la fréquence du son joué (80 Hz pour 50 Hz affichés), compense la moindre sensibilité de l'oreille aux graves et aux
@@ -120,7 +28,138 @@
    Durée : environ 40 s (montées silencieuses ≈ 19 s, plus une
    seconde de réaction et 1,6 s de pauses par son).
    ============================================================ */
-const { fmt, seuil, interpLog } = OS;
+(function () {
+'use strict';
+
+/* ============================================================
+   OUTILS (repris de ondes-sonores/modules/os.js)
+   ============================================================ */
+const MOINS = '−';
+// nombre écrit à la française : 2,3 ; −0,30 ; 1 000
+function fmt(v, dec) {
+  if (dec == null) {
+    const r = Math.round(v * 1e9) / 1e9;
+    let s = String(+r.toPrecision(6));
+    const neg = s[0] === '-';
+    if (neg) s = s.slice(1);
+    let [e, d] = s.split('.');
+    // milliers séparés par une espace insécable : 1 000 ne se coupe pas en fin de ligne
+    e = e.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+    return (neg ? MOINS : '') + (d ? e + ',' + d : e);
+  }
+  let s = (Math.abs(v) < Math.pow(10, -dec) / 2 ? 0 : v).toFixed(dec);
+  return s.replace('-', MOINS).replace('.', ',');
+}
+
+/* ---------- graphique à axe des fréquences logarithmique ---------- */
+const dans = (l, v) => l.some(x => Math.abs(x - v) < 1e-6 * Math.max(1, Math.abs(v)));
+// traits verticaux : 1, 2, … 9 × 10ᵏ entre fmin et fmax
+function lignesF(fmin, fmax) {
+  const l = [];
+  for (let k = 0; k <= 5; k++) for (let m = 1; m <= 9; m++) { const f = m * Math.pow(10, k); if (f >= fmin * .999 && f <= fmax * 1.001) l.push(f); }
+  return l;
+}
+function geomLog(o) {
+  const x0 = o.ml || 50, x1 = o.W - 18, y0 = 30, y1 = o.H - 46;
+  const a = Math.log10(o.fmin), b = Math.log10(o.fmax), kY = (y1 - y0) / (o.ymax - o.ymin);
+  return {
+    W: o.W, H: o.H, x0, x1, y0, y1,
+    X: f => x0 + (Math.log10(f) - a) / (b - a) * (x1 - x0),
+    Fx: x => Math.pow(10, a + (x - x0) / (x1 - x0) * (b - a)),
+    Y: v => (o.inverse ? y0 + (v - o.ymin) * kY : y1 - (v - o.ymin) * kY),
+    Vy: y => (o.inverse ? o.ymin + (y - y0) / kY : o.ymin + (y1 - y) / kY),
+    decade: (x1 - x0) / (b - a),
+  };
+}
+// interpolation linéaire en log f dans une table [[f, y]…]
+function interpLog(t, f) {
+  if (f <= t[0][0]) return t[0][1];
+  for (let i = 1; i < t.length; i++) {
+    if (f <= t[i][0]) {
+      const u = (Math.log10(f) - Math.log10(t[i - 1][0])) / (Math.log10(t[i][0]) - Math.log10(t[i - 1][0]));
+      return t[i - 1][1] + u * (t[i][1] - t[i - 1][1]);
+    }
+  }
+  return t[t.length - 1][1];
+}
+// courbe lisse (Catmull-Rom) passant par des points de l'écran
+function lisse(p) {
+  const r = v => v.toFixed(1);
+  let d = `M${r(p[0][0])},${r(p[0][1])}`;
+  for (let i = 0; i < p.length - 1; i++) {
+    const p0 = p[i - 1] || p[i], p1 = p[i], p2 = p[i + 1], p3 = p[i + 2] || p2;
+    d += `C${r(p1[0] + (p2[0] - p0[0]) / 6)},${r(p1[1] + (p2[1] - p0[1]) / 6)} ${r(p2[0] - (p3[0] - p1[0]) / 6)},${r(p2[1] - (p3[1] - p1[1]) / 6)} ${r(p2[0])},${r(p2[1])}`;
+  }
+  return d;
+}
+let nClipLog = 0;
+function svgLog(o) {
+  o = Object.assign({ H: 280, ml: 50 }, o);
+  const g = geomLog(o), s = [], id = 'au-clip-' + (++nClipLog);
+  const fmtF = f => fmt(f);
+  // traits verticaux (décades en trait plein) et fréquences écrites
+  const etiqF = o.etiqF || (g.decade >= 150 ? lignesF(o.fmin, o.fmax).filter(f => [1, 2, 5].indexOf(Math.round(f / Math.pow(10, Math.floor(Math.log10(f) + 1e-9)))) !== -1)
+    : lignesF(o.fmin, o.fmax).filter(f => Math.round(f / Math.pow(10, Math.floor(Math.log10(f) + 1e-9))) === 1));
+  lignesF(o.fmin, o.fmax).forEach(f => {
+    const x = g.X(f), dec = Math.abs(Math.log10(f) - Math.round(Math.log10(f))) < 1e-9;
+    if (x > g.x0 + .5) s.push(`<line class="${dec ? 'au-grille-dec' : 'fo-grille'}" x1="${x}" y1="${g.y0}" x2="${x}" y2="${g.y1}"/>`);
+    s.push(`<line class="fo-axe" x1="${x}" y1="${g.y1}" x2="${x}" y2="${g.y1 + 4}"/>`);
+  });
+  // sur un écran étroit (décades seules), la première fréquence est écrite aussi
+  if (!o.etiqF && g.decade < 150 && lignesF(o.fmin, o.fmin).length && !dans(etiqF, o.fmin)) etiqF.unshift(o.fmin);
+  etiqF.forEach(f => s.push(`<text class="fo-txt" x="${g.X(f)}" y="${g.y1 + 17}" text-anchor="middle">${fmtF(f)}</text>`));
+  // traits horizontaux
+  for (let v = o.ymin; v <= o.ymax + 1e-9; v += o.pasY) {
+    const y = g.Y(v);
+    if (Math.abs(v - (o.inverse ? o.ymax : o.ymin)) > 1e-9) s.push(`<line class="fo-grille" x1="${g.x0}" y1="${y}" x2="${g.x1}" y2="${y}"/>`);
+    if (!o.etiqY || dans(o.etiqY, v)) s.push(`<text class="fo-txt" x="${g.x0 - 6}" y="${y + 4}" text-anchor="end">${fmt(v)}</text>`);
+  }
+  // axes et titres
+  s.push(`<line class="fo-axe" x1="${g.x0}" y1="${g.y1}" x2="${g.x1 + 4}" y2="${g.y1}"/><path class="fo-pointe" d="M${g.x1 + 12},${g.y1}L${g.x1 + 3},${g.y1 - 4.5}L${g.x1 + 3},${g.y1 + 4.5}Z"/>`);
+  s.push(o.inverse
+    ? `<line class="fo-axe" x1="${g.x0}" y1="${g.y0 - 10}" x2="${g.x0}" y2="${g.y1 + 6}"/><path class="fo-pointe" d="M${g.x0},${g.y1 + 14}L${g.x0 - 4.5},${g.y1 + 5}L${g.x0 + 4.5},${g.y1 + 5}Z"/>`
+    : `<line class="fo-axe" x1="${g.x0}" y1="${g.y1}" x2="${g.x0}" y2="${g.y0 - 14}"/><path class="fo-pointe" d="M${g.x0},${g.y0 - 22}L${g.x0 - 4.5},${g.y0 - 13}L${g.x0 + 4.5},${g.y0 - 13}Z"/>`);
+  s.push(`<text class="fo-titre" x="${g.x0 + 9}" y="${g.y0 - 12}">${o.titreY || ''}</text>`);
+  s.push(`<text class="fo-titre" x="${g.x1 + 4}" y="${g.y1 + 36}" text-anchor="end">${o.titreF || 'f (en Hz) · échelle logarithmique'}</text>`);
+  // contenu limité à la zone du graphique
+  s.push(`<clipPath id="${id}"><rect x="${g.x0}" y="${g.y0 - 2}" width="${g.x1 - g.x0}" height="${g.y1 - g.y0 + 4}"/></clipPath><g clip-path="url(#${id})">`);
+  (o.ellipses || []).forEach(e => {
+    const p = [];
+    for (let k = 0; k < 64; k++) { const t = k / 64 * 2 * Math.PI; p.push([g.X(Math.pow(10, e.lf + e.rf * Math.cos(t))), g.Y(e.y + e.ry * Math.sin(t))]); }
+    s.push(`<path class="${e.cls || 'au-zone'}" d="M${p.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join('L')}Z"/>`);
+  });
+  (o.reperes || []).forEach(r => {
+    if (r.f != null) s.push(`<line class="au-repere" x1="${g.X(r.f)}" y1="${g.y0}" x2="${g.X(r.f)}" y2="${g.y1}"/>`);
+    if (r.y != null) s.push(`<line class="au-repere" x1="${g.x0}" y1="${g.Y(r.y)}" x2="${g.x1}" y2="${g.Y(r.y)}"/>`);
+  });
+  // courbe lisse, ou ligne brisée (c.droit) comme sur un audiogramme médical
+  (o.courbes || []).forEach(c => {
+    const p = c.pts.map(([f, v]) => [g.X(f), g.Y(v)]);
+    s.push(`<path class="${c.cls || 'au-c-seuil'}" d="${c.droit ? 'M' + p.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join('L') : lisse(p)}"/>`);
+  });
+  s.push('</g>');
+  // étiquettes des zones, des courbes, textes et points
+  (o.ellipses || []).forEach(e => { if (e.label) s.push(`<text class="au-txt-zone" x="${g.X(Math.pow(10, e.lf + (e.dlf || 0)))}" y="${g.Y(e.y + (e.dy || 0)) + 4}" text-anchor="middle">${e.label}</text>`); });
+  (o.courbes || []).forEach(c => {
+    if (!c.label) return;
+    const y = c.ly != null ? c.ly : interpLog(c.pts, c.lf);
+    s.push(`<text class="au-txt-courbe${c.clsT ? ' ' + c.clsT : ''}" x="${g.X(c.lf)}" y="${g.Y(y) + (c.dy || -6)}" text-anchor="${c.ancre || 'middle'}">${c.label}</text>`);
+  });
+  (o.textes || []).forEach(t => s.push(`<text class="${t.cls || 'au-txt-zone'}" x="${g.X(t.f)}" y="${g.Y(t.y)}" text-anchor="${t.ancre || 'middle'}">${t.t}</text>`));
+  (o.points || []).forEach(p => {
+    const x = g.X(p.f), y = g.Y(p.y);
+    s.push(`<circle class="${p.cls || 'au-pt'}" cx="${x}" cy="${y}" r="6"/>`);
+    if (p.label) s.push(`<text class="au-txt-pt" x="${x + (p.dx != null ? p.dx : 10)}" y="${y + (p.dy != null ? p.dy : -8)}" text-anchor="${p.ancre || 'start'}">${p.label}</text>`);
+  });
+  if (o.extra) s.push(o.extra(g));
+  return `<svg class="fo-svg au-log" viewBox="0 0 ${o.W} ${o.H}" width="${o.W}" height="${o.H}" role="img" aria-label="${o.aria || 'Graphique en fonction de la fréquence (échelle logarithmique)'}">${s.join('')}</svg>`;
+}
+
+/* ---------- seuil d'audibilité habituel (0 dB à 1 000 Hz) ---------- */
+const SEUIL = [[20, 74], [30, 59], [50, 43], [70, 34], [100, 27], [150, 20], [200, 15], [300, 10], [500, 5], [700, 2], [1000, 0], [1500, -1],
+  [2000, -2], [3000, -5], [4000, -5], [5000, -3], [6000, 0], [8000, 9], [10000, 13], [12000, 17], [15000, 28], [18000, 52], [20000, 72]];
+const seuil = f => interpLog(SEUIL, f);
+
 
 /* ---------- réglages du test ---------- */
 const FREQS = [50, 125, 250, 500, 1000, 2000, 4000, 8000];   // fréquences affichées, du plus grave au plus aigu (Hz)
@@ -196,39 +235,39 @@ const AUDIO = (function () {
       const xm = x0 + (x1 - x0) * u + (sens === 'h' ? 0 : 7 * (sens === 'd' ? -1 : 1)), ym = y0 + (y1 - y0) * u + (sens === 'h' ? 7 : 0);
       d += `L${xm.toFixed(1)},${ym.toFixed(1)}L${(x0 + (x1 - x0) * v).toFixed(1)},${(y0 + (y1 - y0) * v).toFixed(1)}`;
     }
-    return `<path class="os-au-mousse" d="${d}"/>`;
+    return `<path class="au-mousse" d="${d}"/>`;
   };
-  document.getElementById('illus').innerHTML = `<svg class="os-svg" viewBox="0 0 520 250" role="img" aria-label="Test chez l'ORL : la personne est assise dans une cabine insonorisée, un casque sur les oreilles et un bouton à la main ; l'ORL est derrière la vitre avec l'audiomètre">
+  document.getElementById('illus').innerHTML = `<svg class="au-svg" viewBox="0 0 520 250" role="img" aria-label="Test chez l'ORL : la personne est assise dans une cabine insonorisée, un casque sur les oreilles et un bouton à la main ; l'ORL est derrière la vitre avec l'audiomètre">
     <!-- cabine : parois épaisses, mousse, vitre -->
-    <rect class="os-paroi" x="16" y="30" width="300" height="200" rx="10"/>
-    <rect class="os-au-interieur" x="30" y="44" width="272" height="186"/>
-    <rect class="os-paroi-bord" x="16" y="30" width="300" height="200" rx="10"/>
+    <rect class="au-paroi" x="16" y="30" width="300" height="200" rx="10"/>
+    <rect class="au-interieur" x="30" y="44" width="272" height="186"/>
+    <rect class="au-paroi-bord" x="16" y="30" width="300" height="200" rx="10"/>
     ${dents(30, 44, 302, 44, 17, 'h')}${dents(30, 44, 30, 230, 12, 'g')}${dents(302, 44, 302, 120, 5, 'd')}${dents(302, 176, 302, 230, 3, 'd')}
-    <rect class="os-au-vitre" x="300" y="120" width="18" height="56"/>
-    <line class="os-paroi-bord" x1="16" y1="230" x2="510" y2="230"/>
+    <rect class="au-vitre" x="300" y="120" width="18" height="56"/>
+    <line class="au-paroi-bord" x1="16" y1="230" x2="510" y2="230"/>
     <!-- tabouret -->
-    <path class="os-au-pers" style="stroke-width:5" d="M120,182 L170,182 M132,182 L124,230 M158,182 L166,230"/>
+    <path class="au-pers" style="stroke-width:5" d="M120,182 L170,182 M132,182 L124,230 M158,182 L166,230"/>
     <!-- personne assise de profil, tournée vers la vitre -->
-    <path class="os-au-pers" style="stroke-width:16" d="M142,122 L146,176 L196,178 L198,224"/>
-    <path class="os-au-pers" style="stroke-width:10" d="M146,132 L176,152 L200,146"/>
-    <circle class="os-au-tete" cx="146" cy="96" r="22"/>
+    <path class="au-pers" style="stroke-width:16" d="M142,122 L146,176 L196,178 L198,224"/>
+    <path class="au-pers" style="stroke-width:10" d="M146,132 L176,152 L200,146"/>
+    <circle class="au-tete" cx="146" cy="96" r="22"/>
     <!-- casque et son pur dans l'écouteur -->
-    <path class="os-au-casque" d="M124,94 A23,26 0 0 1 168,92"/>
-    <rect class="os-au-ecouteur" x="137" y="84" width="16" height="26" rx="7"/>
-    <path class="os-ondule" style="stroke-width:2" d="M118,90 a8,8 0 0 0 0,14 M110,84 a14,14 0 0 0 0,26"/>
+    <path class="au-casque" d="M124,94 A23,26 0 0 1 168,92"/>
+    <rect class="au-ecouteur" x="137" y="84" width="16" height="26" rx="7"/>
+    <path class="au-ondule" style="stroke-width:2" d="M118,90 a8,8 0 0 0 0,14 M110,84 a14,14 0 0 0 0,26"/>
     <!-- bouton tenu en main -->
-    <rect class="os-au-appareil" x="198" y="138" width="22" height="16" rx="4"/>
-    <circle class="os-au-bouton" cx="209" cy="138" r="6"/>
+    <rect class="au-appareil" x="198" y="138" width="22" height="16" rx="4"/>
+    <circle class="au-bouton" cx="209" cy="138" r="6"/>
     <!-- audiomètre de l'ORL, relié au casque et au bouton -->
-    <path class="os-au-fil" d="M145,110 C150,130 136,200 100,226 L330,226 L420,206 M220,148 C250,170 300,200 330,226"/>
-    <rect class="os-au-appareil" x="360" y="160" width="130" height="50" rx="8"/>
-    <rect class="os-au-ecran" x="372" y="170" width="58" height="30" rx="4"/>
-    <circle class="os-au-bouton" cx="448" cy="185" r="7"/><circle class="os-au-tete" cx="472" cy="185" r="7"/>
+    <path class="au-fil" d="M145,110 C150,130 136,200 100,226 L330,226 L420,206 M220,148 C250,170 300,200 330,226"/>
+    <rect class="au-appareil" x="360" y="160" width="130" height="50" rx="8"/>
+    <rect class="au-ecran" x="372" y="170" width="58" height="30" rx="4"/>
+    <circle class="au-bouton" cx="448" cy="185" r="7"/><circle class="au-tete" cx="472" cy="185" r="7"/>
     <!-- légendes -->
-    <text class="os-au-leg" x="166" y="20" text-anchor="middle">cabine insonorisée</text>
-    <text class="os-au-leg" x="62" y="74" text-anchor="middle">casque</text><line class="os-au-trait" x1="80" y1="78" x2="130" y2="88"/>
-    <text class="os-au-leg" x="250" y="112" text-anchor="middle">bouton</text><line class="os-au-trait" x1="246" y1="117" x2="214" y2="134"/>
-    <text class="os-au-leg" x="425" y="148" text-anchor="middle">audiomètre (l'ORL)</text>
+    <text class="au-leg" x="166" y="20" text-anchor="middle">cabine insonorisée</text>
+    <text class="au-leg" x="62" y="74" text-anchor="middle">casque</text><line class="au-trait" x1="80" y1="78" x2="130" y2="88"/>
+    <text class="au-leg" x="250" y="112" text-anchor="middle">bouton</text><line class="au-trait" x1="246" y1="117" x2="214" y2="134"/>
+    <text class="au-leg" x="425" y="148" text-anchor="middle">audiomètre (l'ORL)</text>
   </svg>`;
 })();
 
@@ -302,7 +341,7 @@ function tracer() {
   if (!W) return;
   largeur = W;
   const o = Object.assign({ W: Math.min(W, 680), H: W < 480 ? 290 : 330 }, AXES);
-  geo = OS.geomLog(o);
+  geo = geomLog(o);
   const enTest = etat.phase === 'test', f = FREQS[etat.k];
   let courbes = [];
   if (etat.phase === 'fin' && etat.points.length >= 2) {
@@ -312,17 +351,17 @@ function tracer() {
     let haut = -Infinity;
     for (let i = 0; i <= 20; i++) haut = Math.max(haut, interpLog(pts, lf / demi * Math.pow(demi * demi, i / 20)));
     const parDB = (geo.y1 - geo.y0) / (AXES.ymax - AXES.ymin);
-    courbes = [{ pts, cls: 'os-c-seuil os-au-trace', label: 'seuil d\'audibilité', lf, ly: Math.min(AXES.ymax - 4, haut + 9 / parDB), dy: 0, clsT: 'os-au-nom' + (etat.trace ? ' visible' : '') }];
+    courbes = [{ pts, cls: 'au-c-seuil au-trace', label: 'seuil d\'audibilité', lf, ly: Math.min(AXES.ymax - 4, haut + 9 / parDB), dy: 0, clsT: 'au-nom' + (etat.trace ? ' visible' : '') }];
   }
-  zoneG.innerHTML = OS.svgLog(Object.assign(o, {
+  zoneG.innerHTML = svgLog(Object.assign(o, {
     points: etat.points.map(p => ({ f: p.f, y: p.L })),
     courbes,
     reperes: enTest ? [{ f }] : [],
-    extra: g => enTest && !etat.pause ? `<circle class="os-au-curseur" cx="${g.X(f)}" cy="${g.Y(etat.L)}" r="8"/>` : '',
+    extra: g => enTest && !etat.pause ? `<circle class="au-curseur" cx="${g.X(f)}" cy="${g.Y(etat.L)}" r="8"/>` : '',
     aria: 'Audiogramme : niveau sonore L (en dB) en fonction de la fréquence f (en Hz, échelle logarithmique)' +
       (etat.points.length ? ' ; points inscrits : ' + etat.points.map(p => `${fmt(p.f)} Hz et ${fmt(p.L)} dB`).join(', ') : ''),
   }));
-  rond = zoneG.querySelector('.os-au-curseur');
+  rond = zoneG.querySelector('.au-curseur');
 }
 if (window.ResizeObserver) new ResizeObserver(() => { if (Math.round(zoneG.clientWidth) !== largeur) tracer(); }).observe(zoneG);
 else addEventListener('resize', tracer);
@@ -441,8 +480,8 @@ function terminer() {
     : 'Trop peu de réponses pour tracer la courbe : vérifie le réglage du son, puis refais le test.');
   tracer();
   if (n < 2) return;
-  const chemin = zoneG.querySelector('.os-au-trace');
-  const montrerNom = () => { etat.trace = true; const x = zoneG.querySelector('.os-au-nom'); if (x) x.classList.add('visible'); };
+  const chemin = zoneG.querySelector('.au-trace');
+  const montrerNom = () => { etat.trace = true; const x = zoneG.querySelector('.au-nom'); if (x) x.classList.add('visible'); };
   if (bougerMoins || !chemin || !chemin.getTotalLength) montrerNom();
   else {
     const lg = chemin.getTotalLength();
@@ -453,7 +492,6 @@ function terminer() {
     chemin.style.strokeDashoffset = '0';
     setTimeout(montrerNom, 1600);
   }
-  OS.marquer({ fait: true });                                      // simulation faite (sommaire, accueil)
 }
 // test interrompu (page cachée, son impossible) : retour à l'écran de départ
 function interrompre() {
@@ -491,7 +529,8 @@ document.addEventListener('visibilitychange', () => {
 ecran('pret');
 tracer();
 if (!AUDIO.disponible()) sansSon();
-OS.menu('module_4_simulation');
-</script>
-</body>
-</html>
+// bandeau vers le portail (application sans plan : marquée « faite » dès son ouverture)
+SOM.init({ nom: 'Passer un audiogramme', id: 'audiogramme', plan: [] });
+SOM.menu('accueil');
+PLEIN.bouton();   // bouton plein écran commun (assets/plein-ecran.js), dans le bandeau du haut
+})();

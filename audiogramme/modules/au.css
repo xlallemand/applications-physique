@@ -1,0 +1,74 @@
+/* ============================================================
+   Styles de l'application « Passer un audiogramme » (préfixe au-)
+   (repris du simulateur de « Chapitre 18 : Ondes sonores » ;
+   axes et grille des graphiques : assets/fourier.css)
+   ============================================================ */
+/* figure SVG à viewBox fixe (illustration de la cabine) */
+.au-svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 6px auto; font-family: var(--font-sans); }
+.au-svg text { font-family: var(--font-sans); }
+/* parois de la cabine, son dans l'écouteur */
+.au-paroi { fill: var(--paper-2); }
+.au-paroi-bord { fill: none; stroke: var(--ink-2); stroke-width: 2; }
+.au-ondule { fill: none; stroke: var(--accent-ink); stroke-width: 2.4; stroke-linecap: round; }
+/* audiogramme : axe des fréquences logarithmique */
+.au-grille-dec { stroke: var(--paper-3); stroke-width: 1.4; }
+.au-c-seuil { fill: none; stroke: var(--accent); stroke-width: 3; }
+.au-txt-courbe { font-size: 12.5px; font-weight: 800; fill: var(--accent-ink); paint-order: stroke; stroke: var(--sheet); stroke-width: 4px; stroke-linejoin: round; }
+.au-pt { fill: var(--ink); stroke: var(--sheet); stroke-width: 2; }
+.au-repere { stroke: var(--accent-ink); stroke-width: 1.4; stroke-dasharray: 5 4; }
+
+/* déroulé du test chez l'ORL : illustration et étapes */
+.au-orl { display: grid; gap: 14px; align-items: center; }
+@media (min-width: 760px) { .au-orl { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.au-pas { margin: 0; padding-left: 22px; line-height: 1.55; }
+.au-pas li + li { margin-top: 6px; }
+.au-pers { fill: none; stroke: var(--ink-2); stroke-linecap: round; stroke-linejoin: round; }
+.au-tete { fill: var(--ink-2); }
+.au-casque { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
+.au-ecouteur { fill: var(--ink); }
+.au-mousse { fill: none; stroke: var(--ink-3); stroke-width: 1.4; stroke-linejoin: round; }
+.au-interieur { fill: var(--sheet); }
+.au-vitre { fill: var(--cle-bg); stroke: var(--ink-2); stroke-width: 1.5; }
+.au-fil { fill: none; stroke: var(--ink-3); stroke-width: 1.6; stroke-dasharray: 4 3; }
+.au-appareil { fill: var(--sheet); stroke: var(--ink-2); stroke-width: 2; }
+.au-ecran { fill: var(--cle-bg); stroke: var(--accent); stroke-width: 1.2; }
+.au-bouton { fill: var(--accent); stroke: var(--sheet); stroke-width: 1.5; }
+.au-leg { font-size: 13px; font-weight: 700; fill: var(--ink); }
+.au-trait { stroke: var(--ink-3); stroke-width: 1.2; }
+
+/* réglage du son : curseur large avec − et + (au doigt comme à la souris) */
+.au-reglage { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; margin: 10px 0 0; }
+.au-pm {
+  width: 46px; height: 46px; border-radius: 50%; border: none; background: var(--sheet); box-shadow: inset 0 0 0 1.5px var(--paper-3);
+  font: inherit; font-size: 1.3rem; font-weight: 800; color: var(--ink); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.au-pm:hover:not(:disabled) { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.au-pm:disabled { opacity: .4; cursor: not-allowed; }
+.au-pm:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.au-reglage .fo-reglage { min-height: 46px; }
+.au-bornes { display: flex; justify-content: space-between; font-size: .82rem; color: var(--ink-2); font-weight: 600; margin: -4px 56px 0; }
+.au-valider { justify-content: flex-end; }
+.au-ok { color: var(--success-text); font-weight: 800; }
+.au-valider [hidden], .au-actions [hidden] { display: none; }
+
+/* le test : avancement, fréquence et niveau affichés en continu, bouton « J'entends » */
+.au-tete-test { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin-bottom: 8px; }
+.au-avance { font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.au-avance .progress-bar { width: 140px; display: inline-block; vertical-align: middle; margin-left: 8px; }
+.au-avance .progress-fill { display: block; }
+.au-mesures { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 6px; }
+.au-mesure { background: var(--cle-bg); border-radius: 16px; padding: 8px 14px; }
+.au-mesure small { display: block; font-size: .8rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--accent-ink); }
+.au-mesure b { font-size: 1.7rem; font-weight: 800; letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 480px) { .au-mesure b { font-size: 1.35rem; } .au-mesure { padding: 7px 11px; } }
+.au-tete-test[hidden], .au-mesures[hidden], .au-fin[hidden], .au-intro[hidden] { display: none; }
+.au-graphe .fo-svg { display: block; margin: 0 auto; touch-action: pan-y; }
+.au-curseur { fill: var(--sheet); stroke: var(--accent); stroke-width: 3; }
+.au-actions { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 10px; }
+.au-entends { min-width: min(100%, 320px); min-height: 64px; font-size: 1.25rem !important; -webkit-user-select: none; user-select: none; }
+.au-msg { font-size: .92rem; font-weight: 600; color: var(--ink-2); text-align: center; min-height: 1.4em; }
+.au-fin { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }
+/* fin du test : la courbe se trace de gauche à droite, puis son nom apparaît */
+.au-nom { opacity: 0; transition: opacity .4s; }
+.au-nom.visible { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .au-nom { transition: none; } }

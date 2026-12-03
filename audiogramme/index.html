@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Passer un audiogramme</title>
+<meta name="description" content="Simulateur : passer un audiogramme comme chez l'ORL et obtenir sa courbe du seuil d'audibilité.">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../assets/fourier.css">
+<link rel="stylesheet" href="modules/au.css">
+<link rel="stylesheet" href="../assets/plein-ecran.css">
+<link rel="stylesheet" href="../assets/sommaire.css">
+<script src="../assets/sommaire.js"></script>
+<script src="../assets/plein-ecran.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">SIMULATEUR</span>
+    <h2 class="er-titre">Passer un audiogramme</h2>
+    <p class="er-contexte">Chez l'<b>ORL</b>, un <b>audiogramme</b> mesure, pour chaque fréquence, le niveau sonore à partir duquel tu entends un son. Passe le test comme dans son cabinet : tu obtiendras ta courbe du <b>seuil d'audibilité</b>.</p>
+  </div>
+
+  <!-- ============ 1. Le test chez l'ORL ============ -->
+  <section class="er-card">
+    <h3 class="cours-titre" style="margin-top:0">1. Comment se passe le test chez l'ORL</h3>
+    <div class="au-orl">
+      <div id="illus"></div>
+      <ol class="au-pas">
+        <li>Tu es assis dans une <b>cabine insonorisée</b> : aucun bruit de l'extérieur ne te parvient.</li>
+        <li>Tu portes un <b>casque</b>. L'ORL envoie des <b>sons purs</b>, un à la fois, dans une oreille puis dans l'autre.</li>
+        <li>Pour chaque son, le <b>niveau sonore augmente</b> peu à peu. <b>Dès que tu l'entends</b>, tu appuies sur le bouton du côté de l'oreille qui entend.</li>
+        <li>L'ORL note ce niveau sur l'audiogramme, puis recommence avec un son <b>plus aigu</b>.</li>
+      </ol>
+    </div>
+    <div class="callout-accent" style="margin-top:14px">
+      <p><b class="cle-titre">Ici, c'est une simulation.</b> On ne distingue pas l'oreille droite et l'oreille gauche : un seul bouton, <b>« J'entends »</b>, sur lequel tu appuies dès que tu entends le son.</p>
+    </div>
+  </section>
+
+  <!-- ============ 2. Régler le son ============ -->
+  <section class="er-card" id="reglage">
+    <h3 class="cours-titre" style="margin-top:0">2. Régler le son</h3>
+    <p class="er-contexte">Ton ordinateur ou ton téléphone n'est pas réglé comme l'appareil de l'ORL : ce réglage adapte les sons du test à ton volume.</p>
+    <ol class="au-pas" style="margin-top:10px">
+      <li>Lance le son de réglage (un son de 1 000 Hz, joué en continu).</li>
+      <li>Fais glisser le curseur jusqu'à ce que le son soit <b>faible, mais que tu l'entendes bien</b>.</li>
+    </ol>
+    <div class="er-actions" style="margin-top:12px">
+      <button type="button" class="btn-secondary" id="reg-jouer">▶ Lancer le son de réglage</button>
+    </div>
+    <div class="au-reglage">
+      <button type="button" class="au-pm" id="reg-moins" aria-label="Plus faible" title="Plus faible">−</button>
+      <label class="fo-reglage"><input type="range" id="reg-curseur" min="0" max="100" step="1" value="30" aria-label="Volume du son de réglage"></label>
+      <button type="button" class="au-pm" id="reg-plus" aria-label="Plus fort" title="Plus fort">+</button>
+    </div>
+    <div class="au-bornes"><span>plus faible</span><span>plus fort</span></div>
+    <div class="er-actions au-valider">
+      <button type="button" class="btn-primary" id="reg-ok" disabled>C'est réglé ✓</button>
+      <span class="au-ok" id="reg-fait" hidden>✓ Son réglé</span>
+    </div>
+    <div class="callout-danger" id="reg-indispo" style="margin-top:12px" hidden>
+      <p><b class="cle-titre">Pas de son.</b> Ton navigateur ne peut pas jouer de sons : le test n'est pas possible ici. Ouvre la page dans un autre navigateur.</p>
+    </div>
+  </section>
+
+  <!-- ============ 3. Le test ============ -->
+  <section class="er-card" id="test">
+    <h3 class="cours-titre" style="margin-top:0">3. Le test</h3>
+    <p class="er-petit au-intro" id="au-intro" style="margin-bottom:8px">8 sons, de 50 Hz à 8 000 Hz, du plus grave au plus aigu. Le test dure moins d'une minute.</p>
+    <div class="au-tete-test" id="au-tete" hidden>
+      <span class="au-avance"><span id="au-avance">Son 1 / 8</span><span class="progress-bar"><span class="progress-fill" id="au-barre" style="width:0"></span></span></span>
+    </div>
+    <div class="au-mesures" id="au-mesures" hidden>
+      <div class="au-mesure"><small>Fréquence</small><b id="au-f" aria-live="polite">50 Hz</b></div>
+      <div class="au-mesure"><small>Niveau sonore</small><b id="au-L">−10 dB</b></div>
+    </div>
+    <div class="au-graphe" id="au-graphe"></div>
+    <div class="au-actions">
+      <button type="button" class="btn-primary au-entends" id="au-demarrer" disabled>▶ Démarrer le test</button>
+      <button type="button" class="btn-primary au-entends" id="au-entends" hidden>J'entends</button>
+      <p class="au-msg" id="au-msg" aria-live="polite">Règle d'abord le son (étape 2).</p>
+    </div>
+    <div class="au-fin" id="au-fin" hidden>
+      <button type="button" class="btn-secondary" id="au-refaire">↺ Refaire le test</button>
+    </div>
+  </section>
+</div>
+
+
+<script src="modules/au.js"></script>
+</body>
+</html>

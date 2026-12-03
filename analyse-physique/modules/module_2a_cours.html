@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : cours, couleur d'une solution — Méthodes physiques d'analyse</title>
+<meta name="description" content="Domaine visible, absorbance, couleur perçue et couleur complémentaire, cercle chromatique interactif, espèce colorée ou incolore.">
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="ap.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="ap.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · COURS 1 / 2</span>
+    <h2 class="er-titre">Couleur d'une solution</h2>
+    <p class="er-contexte">Une solution de permanganate de potassium est violette, une solution de diiode est jaune-brun… Pourquoi ? Elles <b>absorbent</b> une partie de la lumière blanche : on voit ce qui n'est pas absorbé.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 2a : couleur d'une solution.
+   1. Domaine visible (400 – 800 nm), UV (200 – 400 nm) ; spectrophotomètre,
+      absorbance A (sans unité) ; « À toi » : domaine UV, unité de A
+   2. Couleur perçue = couleur complémentaire de la couleur absorbée ;
+      cercle chromatique interactif (toucher la couleur absorbée) ;
+      exemple : n'absorbe que le bleu → jaune ; « À toi » : couleur perçue (au hasard)
+   3. Espèce colorée ou incolore : une espèce qui n'absorbe que dans l'UV est incolore ;
+      « À toi » : propanone (absorbe vers 270 nm), espèce qui absorbe le vert
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { CERCLE, secteur, complementaire, svgCercle, svgVisible, figUV, gauss, fig } = AP;
+const c = h => `<span class="c">${h}</span>`;
+const nomC = k => CERCLE[k].nom;
+// « le bleu », « l'orange » ; « du bleu », « de l'orange »
+const le = k => (/^[aeiouy]/.test(nomC(k)) ? 'l\'' : 'le ') + nomC(k), du = k => (/^[aeiouy]/.test(nomC(k)) ? 'de l\'' : 'du ') + nomC(k);
+
+/* ---------- cercle chromatique interactif ---------- */
+function cercleActif(zone) {
+  let abs = null;
+  function rendre() {
+    const W = Math.min(340, Math.round(zone.clientWidth) || 300);
+    zone.innerHTML = `<div class="ap-cercle-zone">${svgCercle(W, { actif: true, absorbe: abs, percue: abs == null ? null : complementaire(abs) })}</div>
+      <p class="ap-cercle-l" aria-live="polite">${abs == null ? 'Touche la couleur <b>absorbée</b> par la solution.' : `Couleur absorbée : <b>${nomC(abs)}</b> → couleur perçue : <b>${nomC(complementaire(abs))}</b> <span class="ap-pastille" style="background:${CERCLE[complementaire(abs)].hex}"></span>`}</p>`;
+    zone.querySelectorAll('[data-sect]').forEach(p => {
+      const go = () => { abs = +p.dataset.sect; rendre(); const n = zone.querySelector(`[data-sect="${abs}"]`); if (n && document.activeElement === document.body) n.focus({ preventScroll: true }); };
+      p.addEventListener('click', go);
+      p.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+    });
+  }
+  rendre();
+}
+
+/* ---------- 1. Domaine visible, absorbance ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Lumière visible et absorbance');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>La lumière blanche contient toutes les radiations <b>visibles</b>, de longueur d'onde comprise entre 400 nm (violet) et 800 nm (rouge). En dessous de 400 nm : l'<b>ultraviolet</b> (UV, de 200 à 400 nm pour la spectroscopie) ; au-dessus de 800 nm : l'infrarouge.</p>
+      ${fig(W => svgVisible(W))}
+      <p>Un <b>spectrophotomètre</b> éclaire la solution avec une radiation de longueur d'onde λ choisie et mesure son <b>absorbance</b> A : plus la solution absorbe cette radiation, plus A est grande.</p>
+      <div class="cle"><p><b class="cle-titre">Absorbance.</b> L'absorbance A d'une solution est une grandeur <b>sans unité</b>, positive. Le <b>spectre d'absorption UV-visible</b> est la courbe A = f(λ).</p></div>
+    </div>
+    ${exemple(`<p>Spectre d'absorption d'une solution qui absorbe surtout vers 450 nm, dans le bleu :</p>
+      ${figUV({ f: l => gauss(l, 450, 55, 1.4), amax: 1.6, pasA: .4, arc: true, titre: 'Spectre d\'absorption : maximum vers 450 nm' })}`)}`);
+  c_.aToi(carte, [
+    { titre: 'Domaines et absorbance', parties: [
+      { type: 'choix', q: 'Le domaine de l\'ultraviolet utilisé en spectroscopie UV-visible correspond à :', options: [{ id: 'ok', label: '200 nm ≤ λ ≤ 400 nm' }, { id: 'cm', label: '200 cm<sup>−1</sup> ≤ λ ≤ 400 cm<sup>−1</sup>' }, { id: 'v', label: '400 nm ≤ λ ≤ 800 nm' }], bonne: 'ok', colonne: true,
+        indices: { cm: 'Une longueur d\'onde est une longueur (nm) ; le cm<sup>−1</sup> est l\'unité du nombre d\'onde, en IR.', v: 'De 400 à 800 nm, c\'est le visible. L\'UV est en dessous de 400 nm.' },
+        solution: '<p>UV : 200 – 400 nm ; visible : 400 – 800 nm.</p>' },
+      { type: 'choix', q: 'L\'absorbance A s\'exprime :', options: [{ id: 'ok', label: 'sans unité' }, { id: 'nm', label: 'en nm' }, { id: 'pc', label: 'en %' }], bonne: 'ok',
+        indices: { nm: 'Le nm est l\'unité de λ, en abscisse du spectre. L\'absorbance est en ordonnée.', pc: 'C\'est la transmittance (spectre IR) qu\'on donne souvent en %. L\'absorbance n\'a pas d\'unité.' },
+        solution: '<p>L\'absorbance est une grandeur sans unité.</p>' }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Couleur complémentaire, cercle chromatique ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Couleur perçue et couleur complémentaire');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Couleur perçue.</b> Une solution éclairée en lumière blanche absorbe certaines radiations ; l'œil reçoit les autres. Si la solution absorbe une seule couleur, sa couleur perçue est la <b>couleur complémentaire</b> de la couleur absorbée : celle qui lui est <b>diamétralement opposée</b> sur le cercle chromatique.</p></div>
+      ${AP.outil(cercleActif)}
+      <div class="cle"><p><b class="cle-titre">Pas de cercle chromatique fourni ?</b> Dessine le tien :</p>
+        <ul class="er-liste"><li>trace trois disques qui se chevauchent, colorés avec les trois couleurs primaires d'un écran, <b>rouge, vert, bleu</b> ;</li>
+          <li>dans la zone commune à deux disques, écris leur mélange : <b>jaune</b> (rouge + vert), <b>cyan</b> (vert + bleu), <b>magenta</b> (bleu + rouge) ; ce sont les couleurs primaires en peinture ; au centre, les trois donnent du blanc ;</li>
+          <li>deux couleurs diamétralement opposées (de part et d'autre du centre) sont complémentaires : rouge et cyan, vert et magenta, bleu et jaune.</li></ul>
+        <div class="ap-cercle-zone">${AP.svgCercleRVB(260)}</div></div>
+    </div>
+    ${exemple(`<p>Une solution n'absorbe que le bleu (vers 450 nm). Quelle est sa couleur ?</p>
+      ${AP.demo(['> le bleu est absorbé ;', '> sur le cercle, la couleur opposée au bleu est le jaune :', `la solution est ${c('jaune')}`])}`)}`);
+  const k = hasard([0, 3, 4, 8, 10]), p = complementaire(k);
+  const opts = AP.melanger([k, p, (k + 3) % 12, (k + 9) % 12]).map(i => ({ id: String(i), label: nomC(i) }));
+  c_.aToi(carte, [
+    { titre: 'Couleur perçue', enonce: `<p>Une solution, éclairée en lumière blanche, n'absorbe que <b>${le(k)}</b>${CERCLE[k].nm ? ` (vers ${CERCLE[k].nm} nm)` : ''}.</p>`,
+      parties: [{ type: 'choix', q: 'Quelle couleur perçois-tu ?' + AP.indicesCouleur(), options: opts, bonne: String(p),
+        indices: { [k]: 'C\'est la couleur absorbée : elle n\'arrive plus à l\'œil.', [(k + 3) % 12]: 'La couleur perçue est diamétralement opposée à la couleur absorbée sur le cercle (6 cases plus loin).', [(k + 9) % 12]: 'La couleur perçue est diamétralement opposée à la couleur absorbée sur le cercle (6 cases plus loin).' },
+        solution: `<p>La couleur complémentaire ${du(k)}, opposée sur le cercle, est ${c(le(p))}.</p>` }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 3. Colorée ou incolore ---------- */
+function etape3(c_) {
+  const carte = c_.carte('3. Espèce colorée ou incolore');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>Une espèce qui <b>n'absorbe aucune radiation visible</b> (elle absorbe seulement dans l'UV, ou rien du tout) laisse passer toute la lumière blanche : elle est <b>incolore</b>.</p></div>
+    </div>
+    ${exemple(`<p>Spectre d'absorption de la propanone : un seul maximum, vers 270 nm.</p>
+      ${figUV({ f: l => gauss(l, 270, 22, 2.0), lmin: 200, lmax: 800, amax: 2.4, pasA: .4, arc: true, titre: 'Spectre d\'absorption de la propanone : maximum vers 270 nm, rien dans le visible' })}
+      ${AP.demo(['> la propanone absorbe vers 270 nm, dans l\'UV ;', '> elle n\'absorbe rien entre 400 et 800 nm :', `la propanone est ${c('incolore')}`])}`)}`);
+  c_.aToi(carte, [
+    { titre: 'Colorée ou non ?', parties: [
+      { type: 'choix', q: 'Une espèce chimique incolore absorbe :', options: [{ id: 'uv', label: 'uniquement dans l\'ultraviolet (ou pas du tout)' }, { id: 'v', label: 'dans le visible' }], bonne: 'uv', colonne: true,
+        indices: { v: 'Si elle absorbait une partie du visible, on verrait la couleur complémentaire.' }, solution: '<p>Incolore : aucune absorption dans le visible.</p>' },
+      { type: 'choix', q: 'Une solution absorbe dans le vert (vers 530 nm) et nulle part ailleurs dans le visible. Elle est :' + AP.indicesCouleur(), options: [{ id: 'm', label: 'magenta' }, { id: 'v', label: 'verte' }, { id: 'i', label: 'incolore' }], bonne: 'm',
+        indices: { v: 'Le vert est absorbé : il n\'arrive plus à l\'œil.', i: 'Elle absorbe dans le visible : elle est colorée.' },
+        solution: '<p>La couleur opposée au vert sur le cercle est le magenta.</p>' }] },
+  ]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Visible : 400 – 800 nm ; UV : 200 – 400 nm. Le spectre d'absorption UV-visible est la courbe A = f(λ) ; l'absorbance A est <b>sans unité</b>.</p></div>
+    <div class="cle"><p>Une solution qui absorbe une couleur prend la <b>couleur complémentaire</b>, diamétralement opposée sur le cercle chromatique. Une espèce qui n'absorbe pas dans le visible est <b>incolore</b>.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2b_cours.html">Cours suivant : spectre d'absorption →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#couleur">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+AP.menu('module_2a_cours');
+</script>
+</body>
+</html>
