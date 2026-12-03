@@ -63,6 +63,7 @@ NBSP = ' '
 EXCEPTIONS = {
     'decroissance-radioactive': 'simulateur',
     'double-periodicite': 'simulateur',
+    'audiogramme': 'simulateur',
     'travail-force': 'simulateur',
     'banc-optique': 'simulateur',
     'montage-electrique/module_1a_manip': 'simulateur',       # prise en main du simulateur de montage

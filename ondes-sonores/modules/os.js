@@ -1183,7 +1183,7 @@
           phase = 2; dessiner();
           d.querySelector('.os-ag-fleches').hidden = true;
           ch = el('div', 'os-ag-ch');
-          ch.innerHTML = `<p class="ph-partie-q" style="margin:10px 0 8px !important">Ce son est-il audible ?</p>
+          ch.innerHTML = `<p class="ph-partie-q" style="margin:10px 0 8px !important">Ce son est-il audible ?</p>
             <div class="ph-choix"><button type="button" class="btn-secondary" data-r="1">Audible</button><button type="button" class="btn-secondary" data-r="0">Inaudible</button></div>`;
           d.appendChild(ch);
           ch.querySelectorAll('button').forEach(b => {
@@ -1363,10 +1363,11 @@
         { nom: 'Niveau sonore', slug: 'niveau', cours: 'module_3a_cours', noms: { cours: 'Cours : niveau sonore' } },
         { nom: 'Additionner des sons', slug: 'addition', cours: 'module_3b_cours', noms: { cours: 'Cours : additionner des sons' } },
         { nom: 'Intensité et niveau sonores', questions: 'module_3_questions' }] },
-    { n: 4, titre: 'Audiogramme et atténuation', desc: 'Seuil d\'audibilité, seuil de la douleur, échelle logarithmique, perte d\'auditivité, atténuation par une paroi', fiche: 'fiche_4',
+    { n: 4, titre: 'Audiogramme et atténuation', desc: 'À savoir faire : expliquer comment se passe un audiogramme chez l\'ORL et ce qu\'est la courbe du seuil d\'audibilité. Puis : seuil de la douleur, échelle logarithmique, perte d\'auditivité, atténuation par une paroi', fiche: 'fiche_4',
+      // le simulateur (application « Passer un audiogramme », page externe ↗) en tête, deux sous-modules de cours, puis les questions et la fiche
       sousModules: true,
       parties: [
-        { nom: 'Passer un audiogramme', simulation: 'module_4_simulation', noms: { simulation: 'Simulateur : passer un audiogramme' } },
+        { nom: 'Passer un audiogramme', externe: { app: 'audiogramme', page: 'index', nom: 'Simulateur : passer un audiogramme', appNom: 'Passer un audiogramme' } },
         { nom: 'L\'audiogramme', slug: 'audiogramme', cours: 'module_4a_cours', noms: { cours: 'Cours : l\'audiogramme' } },
         { nom: 'Atténuation par une paroi', slug: 'attenuation', cours: 'module_4b_cours', noms: { cours: 'Cours : atténuation par une paroi' } },
         { nom: 'Audiogramme et atténuation', questions: 'module_4_questions' }] },
