@@ -68,7 +68,7 @@
     s += fl(40, ya, 280, ya, ENCRE, { ep: 1.2, lt: 7 }) + txt(280, ya - 7, 'x', { g: 800, c: ENCRE, t: 12, a: 'end' }) + txt(xa - 6, ya + 16, o2.nomO || 'O', { g: 800, c: ENCRE, t: 12, a: 'end' });
     if (o2.noms) s += txt(xa - 10, 24, o2.noms[0], { g: 800, c: ENCRE, t: 12, a: 'end' }) + txt(xb + 10, 24, o2.noms[1], { g: 800, c: ENCRE, t: 12 });
     if (o2.E) s += fl(110, 112, 170, 112, COUL.E, { ep: 2.2 }) + nom(140, 104, 'E', '', COUL.E, { t: 12 });
-    if (o2.v0) s += fl(xa, ya - 10, xa + 40, ya - 10, COUL.v, { ep: 2.2 }) + nom(xa + 22, ya - 18, 'v', '0', COUL.v, { t: 12 });
+    if (o2.v0) s += fl(xa, ya, xa + 40, ya, COUL.v, { ep: 2.2 }) + nom(xa + 22, ya - 8, 'v', '0', COUL.v, { t: 12 });
     if (o2.d) s += `<line x1="${xa}" y1="8" x2="${xb}" y2="8" stroke="${ENCRE2}" stroke-dasharray="3 3"/>` + txt((xa + xb) / 2, 6, o2.d, { g: 800, c: ENCRE, t: 11, a: 'middle' });
     return svg(W, H, s, o2.aria || 'Condensateur plan aux armatures verticales, axe x horizontal');
   }
