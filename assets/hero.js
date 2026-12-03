@@ -48,6 +48,8 @@
                 (atome et ions, classification périodique)
      verrerie   fiole jaugée avec son trait de jauge, pipette jaugée à deux traits au-dessus d'un bécher et tubes
                 d'une échelle de teinte de plus en plus foncés, en traits fins (solutions, dilution, rappels de chimie)
+     analyse    droite d'étalonnage (points de mesure, lecture d'une inconnue en pointillés) et spectre infrarouge
+                en traits fins (axe décroissant, bandes vers le bas étiquetées O–H, C–H, C=O) (méthodes physiques d'analyse)
      formules:physique | formules:redox | formules:pile | formules:combustion | formules:ph | formules:algebre
    ============================================================ */
 (function () {
@@ -1256,6 +1258,50 @@
       ctx.fillText('H₃O⁺ + HO⁻ → 2 H₂O', w * .06, h * .46);
       ctx.font = `500 15px ${police()}`; ctx.globalAlpha = .14;
       ctx.fillText('pH = − log [H₃O⁺]', w * .3, h * .52);
+    },
+
+    // Méthodes physiques d'analyse : droite d'étalonnage (points, lecture d'une inconnue) et spectre IR en traits fins
+    analyse(ctx, w, h, c) {
+      const hb = h / (1 + (reduit ? 0 : F));          // hauteur visible de l'en-tête
+      const p = 26;
+      ctx.strokeStyle = c; ctx.fillStyle = c; ctx.lineWidth = 1;
+      for (let x = 0, i = 0; x <= w; x += p, i++) { ctx.globalAlpha = i % 5 ? .05 : .11; trait(ctx, x, 0, x, h); }
+      for (let y = 0, i = 0; y <= h; y += p, i++) { ctx.globalAlpha = i % 5 ? .05 : .11; trait(ctx, 0, y, w, y); }
+      const etroit = w < 700;
+      // ---- spectre IR : transmittance, axe des nombres d'onde décroissant, bandes vers le bas ----
+      const sx0 = etroit ? w * .08 : w * .5, sx1 = etroit ? w * .96 : w * .97, sy0 = hb * .12, sy1 = hb * .82;
+      ctx.globalAlpha = .45; ctx.lineWidth = 1.4;
+      trait(ctx, sx0, sy1, sx1, sy1); trait(ctx, sx0, sy1, sx0, sy0);
+      const bandes = [[3330, 170, 2.2, 'O–H'], [2950, 18, 1.4, 'C–H'], [2880, 15, .9, ''], [1715, 14, 2.6, 'C=O'], [1460, 12, .6, ''], [1370, 12, .8, ''], [1220, 16, 1.5, ''], [1050, 14, .9, ''], [850, 12, .4, '']];
+      const Tr = s => Math.exp(-bandes.reduce((k, [b, ww, a]) => k + a * Math.exp(-.69 * ((s - b) / ww) ** 2), 0));
+      const X = s => sx0 + (4000 - s) / 3600 * (sx1 - sx0), Y = t => sy0 + 10 + (1 - t) * (sy1 - sy0 - 14);
+      ctx.globalAlpha = .55; ctx.lineWidth = 1.6; ctx.beginPath();
+      for (let s = 4000; s >= 400; s -= 4) { const x = X(s), y = Y(.96 * Tr(s)); s === 4000 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); }
+      ctx.stroke();
+      ctx.font = `700 13px ${police()}`; ctx.globalAlpha = .55;
+      bandes.forEach(([s, , a, t]) => { if (t) ctx.fillText(t, X(s) - 14, Math.min(sy1 - 4, Y(.96 * Math.exp(-a)) + 16)); });
+      ctx.font = `600 11px ${police()}`; ctx.globalAlpha = .4;
+      ctx.fillText('4000', sx0 - 8, sy1 + 14); ctx.fillText('σ (cm⁻¹)', sx1 - 52, sy1 + 14);
+      // ---- droite d'étalonnage, à gauche ----
+      if (!etroit) {
+        const x0 = w * .06, x1 = w * .42, y0 = hb * .12, y1 = hb * .82;
+        ctx.globalAlpha = .45; ctx.lineWidth = 1.5;
+        trait(ctx, x0, y1, x1, y1); trait(ctx, x0, y1, x0, y0);
+        ctx.font = `700 13px ${police()}`; ctx.globalAlpha = .5;
+        ctx.fillText('A', x0 + 6, y0 + 12); ctx.fillText('c', x1 - 10, y1 - 6);
+        ctx.globalAlpha = .55; ctx.lineWidth = 2.4; trait(ctx, x0, y1, x1 * .97, y0 + 14);
+        const k = (y1 - y0 - 14) / (x1 * .97 - x0);
+        ctx.lineWidth = 2;
+        [.18, .36, .55, .74].forEach(u => { const x = x0 + u * (x1 - x0), y = y1 - (x - x0) * k, d = 5; trait(ctx, x - d, y, x + d, y); trait(ctx, x, y - d, x, y + d); });
+        const xi = x0 + .46 * (x1 - x0), yi = y1 - (xi - x0) * k;
+        ctx.globalAlpha = .4; ctx.lineWidth = 1.4; ctx.setLineDash([5, 4]);
+        trait(ctx, x0, yi, xi, yi); trait(ctx, xi, yi, xi, y1); ctx.setLineDash([]);
+        ctx.globalAlpha = .6; ctx.beginPath(); ctx.arc(xi, yi, 4, 0, 7); ctx.fill();
+        ctx.font = `600 16px ${police()}`; ctx.globalAlpha = .2;
+        ctx.fillText('A = k × c', x0 + 20, y0 + 40);
+        ctx.font = `500 14px ${police()}`; ctx.globalAlpha = .15;
+        ctx.fillText('σ = Σ λᵢ [Xᵢ]', x0 + 40, y0 + 64);
+      }
     },
 
     // Verrerie : fiole jaugée avec son trait de jauge, pipette jaugée à deux traits au-dessus d'un bécher,
