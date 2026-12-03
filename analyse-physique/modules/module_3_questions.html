@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : questions — Méthodes physiques d'analyse</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="ap.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="ap.js"></script>
+<script src="figures.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* ============================================================
+   Série du module 3 : 10 questions (dans l'ordre des cours, valeurs tirées au hasard).
+   1. k à partir d'une droite (valeur, puis unité)     2. c = A / k
+   3. lecture graphique de c                           4. A attendue pour une concentration (lecture inverse)
+   5. conversion mol·L⁻¹ → mol·m⁻³                     6. σ = Σ λi [Xi] (deux ions)
+   7. σ d'une solution de concentration c en soluté apporté (coefficients)
+   8. c à partir de σ (MgCl2)                          9. dilution : facteur f, puis c de départ
+   10. pourquoi dilue-t-on ? (domaine de linéarité)
+   Diagnostics : lecture sur le mauvais axe, k sans unité, mol·L⁻¹ non converties,
+   coefficient de l'ion oublié, facteur de dilution oublié.
+   ============================================================ */
+const { o, fq, fmt, cs, sci, proche, fr, demo, hasard, CALC, figDroite, MOLL, MOLM3, SM, LAMBDA, LMOL } = AP;
+const MMOLL = 'mmol·L<sup>−1</sup>', LMMOL = 'L·mmol<sup>−1</sup>';
+const nb = (q, label, valeur, unite, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite: unite + CALC, rel: .015, signe: false }, opts);
+const sc = (q, label, valeur, unite, opts) => Object.assign({ type: 'sci', q, label, valeur, unite: unite + CALC, cs: 2, rel: .02 }, opts);
+const lam = v => sci(v, 3);
+const L = { Na: 5.01e-3, Cl: 7.63e-3, Ca: 11.9e-3, K: 7.35e-3, Mg: 10.6e-3, SO4: 16.0e-3, NO3: 7.14e-3 };
+
+// droite d'étalonnage A = k c, points de mesure légèrement dispersés
+function droite(k, xmax, ymax, pasX, pasY, o2) {
+  const pts = [1, 2, 3, 4].map(i => { const x = xmax * i / 5; return [x, +(k * x * (1 + .02 * Math.sin(i * 7))).toFixed(3)]; });
+  return Object.assign({ points: pts, k, xmax, ymax, pasX, pasY, xlab: `c (${MMOLL})`, ylab: 'A', titre: 'Droite d\'étalonnage' }, o2 || {});
+}
+
+function pente() {
+  const [k, xr, yr] = hasard([[.30, 4, 1.2], [.25, 4, 1.0], [.40, 3, 1.2], [.35, 4, 1.4]]);
+  return { theme: 'Coefficient directeur', enonce: `<p>Droite d'étalonnage d'une espèce colorée, A = f(c). Le point (${xr} ${MMOLL} ; ${fmt(yr)}) est sur la droite.</p>`,
+    figure: z => { z.innerHTML = figDroite(droite(k, 5, 1.6, 1, .2)); },
+    parties: [
+      nb('a) Calcule le coefficient directeur k de la droite.', 'k =', k, LMMOL, { diag: v => (proche(v, 1 / k, .03) ? 'k = A / c : A au numérateur.' : 'k = A / c pour un point de la droite.'),
+        solution: demo([`k = ${fr('A', 'c')}`, `= ${fr(fmt(yr), String(xr))}`, `= ${cs(k, 2)} ${LMMOL}`]) }),
+      fq.choix('b) Écris la loi de Beer-Lambert correspondante, avec l\'unité de k.', [o('ok', `A = ${cs(k, 2)} × c, avec k en ${LMMOL}`), o('s', `A = ${cs(k, 2)} × c (k sans unité)`), o('m', `A = ${cs(k, 2)} × c, avec k en ${MMOLL}`)], 'ok',
+        { colonne: true, indices: { s: 'k = A / c : A est sans unité mais c en a une. Ne jamais oublier l\'unité de k.', m: 'k = A / c : l\'unité de c est au dénominateur.' }, solution: `<p>A = ${cs(k, 2)} × c, k en ${LMMOL} (c en ${MMOLL}).</p>` })] };
+}
+function calculC() {
+  const k = hasard([1.25e3, 2.40e3, 8.6e2]), A = hasard([.42, .65, .78]), c = A / k;
+  return { theme: 'Concentration par le calcul', enonce: `<p>La loi de Beer-Lambert s'écrit A = ${sci(k, 3)} × c (k en ${LMOL}). Une solution inconnue a une absorbance A = ${fmt(A)}.</p>`,
+    parties: [sc('Calcule sa concentration.', 'c =', c, MOLL, { diag: v => (proche(v, A * k, .03) ? 'c = A / k : on divise par k.' : proche(v, k / A, .03) ? 'c = A / k : A au numérateur.' : 'A = k × c ⟺ c = A / k.'),
+      solution: demo(['A = k × c', `⟺ c = ${fr('A', 'k')}`, `= ${fr(fmt(A), sci(k, 3))}`, `≈ ${sci(c, 2)} ${MOLL}`]) })] };
+}
+function lecture() {
+  const k = hasard([.24, .3]), x = hasard([1.5, 2.5, 3.5]), y = +(k * x).toFixed(2);
+  return { theme: 'Lecture graphique', enonce: `<p>Une solution inconnue a une absorbance A = ${fmt(y)}.</p>`,
+    figure: z => { z.innerHTML = figDroite(droite(k, 5, 1.6, 1, .2)); },
+    parties: [{ type: 'nombre', q: 'Lis sa concentration sur la droite d\'étalonnage (à 0,2 mmol·L<sup>−1</sup> près).', label: 'c ≈', valeur: x, tol: .2, signe: false, unite: MMOLL, affiche: fmt(x),
+      diag: v => (proche(v, y, .05) ? 'Ça, c\'est l\'absorbance. La concentration se lit sur l\'axe horizontal.' : 'Report horizontal de A jusqu\'à la droite, puis vertical jusqu\'à l\'axe des c.'),
+      solution: `<p>Report de A = ${fmt(y)} sur la droite, puis lecture sur l'axe des c : c ≈ ${fmt(x)} ${MMOLL}.</p>` }] };
+}
+function inverse() {
+  const k = .288, x = hasard([1.5, 2.5, 3.5]), y = k * x;
+  return { theme: 'Absorbance attendue', enonce: `<p>Droite d'étalonnage d'une solution de dichromate de potassium à 400 nm : A = 0,288 × c (c en ${MMOLL}). On prépare une solution de concentration c = ${fmt(x)} ${MMOLL}.</p>`,
+    parties: [{ type: 'nombre', q: 'Quelle absorbance devrait-on mesurer ? (2 chiffres significatifs)', label: 'A =', valeur: y, rel: .03, signe: false, unite: CALC, affiche: cs(y, 2),
+      diag: v => (proche(v, x / k, .03) ? 'A = k × c : on multiplie.' : 'A = k × c.'), solution: demo(['A = k × c', `= 0,288 × ${fmt(x)}`, `≈ ${cs(y, 2)}`]) }] };
+}
+function conversion() {
+  const c = hasard([2.5e-3, 4.0e-3, 1.5e-2, 6.0e-4]);
+  return { theme: 'Unités de concentration', parties: [{ type: 'nombre', q: `Convertis c = ${sci(c, 2)} ${MOLL} en mol·m<sup>−3</sup>.`, label: 'c =', valeur: c * 1e3, rel: .005, signe: false, unite: MOLM3,
+    diag: v => (proche(v, c * 1e-3, .02) ? '1 m<sup>3</sup> = 1 000 L : il y a 1 000 fois plus de moles dans 1 m<sup>3</sup> que dans 1 L. On multiplie par 10<sup>3</sup>.' : proche(v, c, .02) ? 'Il faut convertir : 1 mol·L<sup>−1</sup> = 10<sup>3</sup> mol·m<sup>−3</sup>.' : '1 mol·L<sup>−1</sup> = 10<sup>3</sup> mol·m<sup>−3</sup>.'),
+    solution: demo([`c = ${sci(c, 2)} × 10<sup>3</sup>`, `= ${fmt(c * 1e3)} ${MOLM3}`]) }] };
+}
+function kohlrausch() {
+  const [n1, l1, c1, n2, l2, c2] = hasard([
+    ['Na<sup>+</sup>', L.Na, 4.8e-3, 'SO<sub>4</sub><sup>2−</sup>', L.SO4, 2.4e-3],
+    ['K<sup>+</sup>', L.K, 3.0e-3, 'NO<sub>3</sub><sup>−</sup>', L.NO3, 3.0e-3],
+    ['Ca<sup>2+</sup>', L.Ca, 1.5e-3, 'Cl<sup>−</sup>', L.Cl, 3.0e-3]]);
+  const s = (l1 * c1 + l2 * c2) * 1e3;
+  const t = h => h.replace(/<[^>]+>/g, '');
+  return { theme: 'Loi de Kohlrausch', enonce: `<p>Une solution contient [${n1}] = ${sci(c1, 2)} ${MOLL} et [${n2}] = ${sci(c2, 2)} ${MOLL}. λ<sub>${t(n1)}</sub> = ${lam(l1)} et λ<sub>${t(n2)}</sub> = ${lam(l2)} ${LAMBDA}.</p>`,
+    parties: [sc('Calcule la conductivité σ de la solution.', 'σ =', s, SM, {
+      diag: v => (proche(v, s / 1e3, .03) ? 'Les concentrations doivent être en mol·m<sup>−3</sup> : multiplie par 10<sup>3</sup>.' : proche(v, l1 * c1 * 1e3, .03) || proche(v, l2 * c2 * 1e3, .03) ? 'Additionne les contributions des deux ions.' : 'σ = λ<sub>1</sub>[X<sub>1</sub>] + λ<sub>2</sub>[X<sub>2</sub>], concentrations en mol·m<sup>−3</sup>.'),
+      solution: demo([`[${n1}] = ${fmt(c1 * 1e3)} mol·m<sup>−3</sup> ; [${n2}] = ${fmt(c2 * 1e3)} mol·m<sup>−3</sup>`, `σ = λ<sub>${t(n1)}</sub>[${n1}] + λ<sub>${t(n2)}</sub>[${n2}]`, `= ${lam(l1)} × ${fmt(c1 * 1e3)} + ${lam(l2)} × ${fmt(c2 * 1e3)}`, `≈ ${sci(s, 2)} ${SM}`]) })] };
+}
+function solute() {
+  const [nom, eq, cat, lc, nc, an, la, na] = hasard([
+    ['chlorure de calcium CaCl<sub>2</sub>', 'CaCl<sub>2</sub>(s) → Ca<sup>2+</sup>(aq) + 2 Cl<sup>−</sup>(aq)', 'Ca²⁺', L.Ca, 1, 'Cl⁻', L.Cl, 2],
+    ['chlorure de cuivre CuCl<sub>2</sub>', 'CuCl<sub>2</sub>(s) → Cu<sup>2+</sup>(aq) + 2 Cl<sup>−</sup>(aq)', 'Cu²⁺', 10.7e-3, 1, 'Cl⁻', L.Cl, 2],
+    ['sulfate de sodium Na<sub>2</sub>SO<sub>4</sub>', 'Na<sub>2</sub>SO<sub>4</sub>(s) → 2 Na<sup>+</sup>(aq) + SO<sub>4</sub><sup>2−</sup>(aq)', 'Na⁺', L.Na, 2, 'SO₄²⁻', L.SO4, 1]]);
+  const c = hasard([1.0e-3, 2.0e-3, 2.5e-3]), kk = nc * lc + na * la, s = kk * c * 1e3, sans = (lc + la) * c * 1e3;
+  return { theme: 'Conductivité et soluté apporté', enonce: `<p>On dissout du ${nom} : concentration en soluté apporté c = ${sci(c, 2)} ${MOLL}. λ<sub>${cat}</sub> = ${lam(lc)} et λ<sub>${an}</sub> = ${lam(la)} ${LAMBDA}.</p>`,
+    parties: [sc('Calcule la conductivité de la solution.', 'σ =', s, SM, { cs: 3,
+      diag: v => (proche(v, sans, .02) ? `Écris la dissolution : ${eq}. Un des ions a un coefficient 2 : sa concentration est 2c.` : proche(v, s / 1e3, .03) ? 'c doit être en mol·m<sup>−3</sup>.' : 'Écris la dissolution, déduis la concentration de chaque ion, puis σ = Σ λ<sub>i</sub>[X<sub>i</sub>].'),
+      solution: demo([eq, `σ = (${nc === 2 ? '2 ' : ''}λ<sub>${cat}</sub> + ${na === 2 ? '2 ' : ''}λ<sub>${an}</sub>) × c`, `> c = ${fmt(c * 1e3)} mol·m<sup>−3</sup>`, `σ = (${nc === 2 ? '2 × ' : ''}${lam(lc)} + ${na === 2 ? '2 × ' : ''}${lam(la)}) × ${fmt(c * 1e3)}`, `≈ ${sci(s, 3)} ${SM}`]) })] };
+}
+function inverseK() {
+  const s = hasard([12.9e-3, 20.6e-3, 31.0e-3]), kk = L.Mg + 2 * L.Cl, c = s / kk;
+  return { theme: 'Concentration par conductimétrie', enonce: `<p>Une solution de chlorure de magnésium MgCl<sub>2</sub> a une conductivité σ = ${sci(s, 3)} ${SM}. λ<sub>Mg²⁺</sub> = ${lam(L.Mg)} et λ<sub>Cl⁻</sub> = ${lam(L.Cl)} ${LAMBDA}.</p>`,
+    parties: [sc('Calcule sa concentration en soluté apporté, en mol·L<sup>−1</sup>.', 'c =', c / 1e3, MOLL, {
+      diag: v => (proche(v, c, .03) ? 'Ça, c\'est c en mol·m<sup>−3</sup> : divise par 10<sup>3</sup>.' : proche(v, s / (L.Mg + L.Cl) / 1e3, .03) || proche(v, s / (L.Mg + L.Cl), .03) ? 'MgCl<sub>2</sub> → Mg<sup>2+</sup> + 2 Cl<sup>−</sup> : [Cl<sup>−</sup>] = 2c.' : 'σ = (λ<sub>Mg²⁺</sub> + 2 λ<sub>Cl⁻</sub>) × c, c en mol·m<sup>−3</sup>.'),
+      solution: demo(['MgCl<sub>2</sub>(s) → Mg<sup>2+</sup>(aq) + 2 Cl<sup>−</sup>(aq)', 'σ = (λ<sub>Mg²⁺</sub> + 2 λ<sub>Cl⁻</sub>) × c', `⟺ c = ${fr('σ', 'λ<sub>Mg²⁺</sub> + 2 λ<sub>Cl⁻</sub>')}`, `= ${fr(sci(s, 3), sci(kk, 3))}`, `≈ ${cs(c, 2)} mol·m<sup>−3</sup>`, `= ${sci(c / 1e3, 2)} ${MOLL}`]) })] };
+}
+function dilution() {
+  const [Vm, Vf] = hasard([[5.0, 100.0], [10.0, 100.0], [20.0, 100.0], [10.0, 50.0]]), f = Vf / Vm;
+  const k = 119.6, s = hasard([.972, .75, 1.08]), cd = s / k, c = f * cd;
+  return { theme: 'Dilution', enonce: `<p>Un sérum physiologique est dilué : ${fmt(Vm, 1)} mL prélevés à la pipette jaugée, fiole jaugée de ${fmt(Vf, 1)} mL. La solution diluée a une conductivité σ = ${fmt(s)} mS·cm<sup>−1</sup>. Droite d'étalonnage : σ = 119,6 × c (σ en mS·cm<sup>−1</sup>, c en ${MOLL}).</p>`,
+    parties: [
+      { type: 'nombre', q: 'a) Quel est le facteur de dilution ?', label: 'f =', valeur: f, rel: .005, signe: false, unite: '', diag: v => (proche(v, 1 / f, .02) ? 'f = V<sub>fille</sub> / V<sub>mère</sub> : f est plus grand que 1.' : 'f = V<sub>fille</sub> / V<sub>mère</sub>.'), solution: demo([`f = ${fr(fmt(Vf, 1), fmt(Vm, 1))}`, `= ${fmt(f)}`]) },
+      sc('b) Calcule la concentration du sérum (non dilué).', 'c =', c, MOLL, {
+        diag: v => (proche(v, cd, .03) ? 'Ça, c\'est la concentration de la solution diluée : multiplie par f.' : proche(v, cd / f, .03) ? 'Le sérum est plus concentré que la solution diluée : on multiplie par f.' : 'c<sub>diluée</sub> = σ / 119,6, puis c = f × c<sub>diluée</sub>.'),
+        solution: demo([`c<sub>diluée</sub> = ${fr(fmt(s), '119,6')}`, `≈ ${sci(cd, 2)} ${MOLL}`, 'c = f × c<sub>diluée</sub>', `= ${fmt(f)} × ${sci(cd, 2)}`, `≈ ${sci(c, 2)} ${MOLL}`]) })] };
+}
+function pourquoi() {
+  return { theme: 'Pourquoi dilue-t-on ?', parties: [fq.choix('Les étalons ont des absorbances de 0,1 à 1,0 ; la solution à doser a une absorbance de 2,1. Pourquoi faut-il la diluer avant de la doser ?', [
+      o('ok', 'Pour ramener sa concentration dans le domaine de linéarité des étalons'), o('v', 'Pour avoir assez de solution dans la cuve'), o('c', 'Pour qu\'elle change de couleur')], 'ok',
+    { colonne: true, indices: { v: 'Le volume ne change rien à l\'absorbance.', c: 'Diluer ne change pas la couleur perçue, seulement son intensité.' },
+      solution: '<p>Au-delà des étalons, la loi n\'est plus forcément vérifiée (palier). On dilue, on dose, puis on multiplie par le facteur de dilution.</p>' })] };
+}
+
+AP.serie({
+  app: document.getElementById('app'),
+  badge: 'MODULE 3 · QUESTIONS', titre: 'Dosage par étalonnage',
+  intro: '<p class="er-contexte">Droite d\'étalonnage et loi de Beer-Lambert, lecture graphique, loi de Kohlrausch, dilution. Les valeurs changent à chaque série.</p>',
+  questions: () => [pente(), calculC(), lecture(), inverse(), conversion(), kohlrausch(), solute(), inverseK(), dilution(), pourquoi()],
+  revoir: { href: 'module_3a_cours.html', label: 'Revoir les cours' },
+  suite: { href: 'module_4_cours.html', label: 'Module 4 : la concentration d\'abord →' },
+});
+AP.menu('module_3_questions');
+</script>
+</body>
+</html>

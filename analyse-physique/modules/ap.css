@@ -514,3 +514,21 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ap-cercle-l { text-align: center; margin: 6px 0 0; }
 .ap-pastille { display: inline-block; width: 1em; height: 1em; border-radius: 50%; vertical-align: -.15em; margin-left: 4px; box-shadow: inset 0 0 0 1px var(--line); }
 .ap-etapes { padding-left: 1.3em; margin: 8px 0; } .ap-etapes li { margin: 6px 0; line-height: 1.45; }
+
+/* ---------- Simulateur : droite d'étalonnage (module_3_simulation) ---------- */
+.ap-eq-ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.ap-eq { flex: 1 1 260px; font-size: .95rem; line-height: 1.4; }
+.ap-etalons { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.ap-etalon { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 6px 10px; border: 2px solid var(--line); border-radius: 12px; background: var(--sheet); font: 600 .8rem var(--font-sans); color: var(--ink-2); cursor: pointer; text-align: left; }
+.ap-etalon b { color: var(--accent-ink); font-size: .85rem; }
+.ap-etalon.fait { background: var(--paper); cursor: default; }
+.ap-etalon.fait b { color: var(--ink); }
+.ap-etalon.conc { border-style: dashed; }
+.ap-inc-l { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 6px 0; }
+.ap-inc-l .ph-champ-box { width: 6em; }
+@media (max-width: 899px) {
+  .ap-eq { font-size: .8rem; flex-basis: 100%; order: -1; }
+  .ap-etalons { grid-template-columns: 1fr 1fr 1fr; }
+  .ap-etalon { padding: 4px 6px; font-size: .72rem; }
+}
+@media (max-width: 899px) { .ap-sim-bande > .ap-petit { display: none; } }

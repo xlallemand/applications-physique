@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : simulateur, droite d'étalonnage — Méthodes physiques d'analyse</title>
+<meta name="description" content="Solutions étalons, droite d'étalonnage glissée à la main ou modélisée, équation écrite comme la loi (Beer-Lambert, Kohlrausch), inconnue lue sur le graphique ou calculée, palier et dilution.">
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/bulle.css">
+<link rel="stylesheet" href="ap.css">
+<link rel="stylesheet" href="../../assets/plein-ecran.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/plein-ecran.js"></script>
+<script src="../../assets/bulle.js"></script>
+<script src="ap.js"></script>
+<script src="sim.js"></script>
+<script src="sim-etalon.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<!-- Écran unique : le graphique à gauche, le panneau à onglets à droite -->
+<div class="er-page ap-sim-page" id="zone"></div>
+
+<script>
+AP.menu('module_3_simulation');
+AP.simEtalon(document.getElementById('zone'));
+PLEIN.bouton();
+</script>
+</body>
+</html>
