@@ -16,8 +16,8 @@
                              o.etiq [{ l, t }]
      AP.figUV(o)             emplacement AP.fig
      AP.svgCercle(W, o)      cercle chromatique ; o.absorbe (indice mis en valeur), o.perçue (indice), o.actif (secteurs à toucher)
-     AP.svgCercleRVB(W)      cercle chromatique à dessiner soi-même : rouge, vert, bleu (primaires d'un écran),
-                             jaune, cyan, magenta entre deux primaires
+     AP.svgCercleRVB(W)      cercle chromatique à dessiner soi-même : trois disques rouge, vert, bleu qui se chevauchent,
+                             jaune, magenta, cyan dans les zones communes, blanc au centre
      AP.indicesCouleur()     bloc d'indices d'une question de couleur (à ajouter au texte de la question) :
                              indice 1, dessiner le cercle R, V, B ; indice 2, le cercle chromatique du cours
      AP.svgVisible(W)        domaine visible 400–800 nm (UV et IR de part et d'autre)
@@ -130,29 +130,38 @@
 
   /* ---------- Cercle chromatique à dessiner soi-même (rouge, vert, bleu) ---------- */
   // même orientation que le cercle du cours : vert en haut, puis jaune, rouge, magenta, bleu, cyan (sens des aiguilles d'une montre)
-  const RVB = [
-    { nom: 'vert', hex: '#3cc04b', prim: true }, { nom: 'jaune', hex: '#f2e51c', mel: 'vert + rouge' },
-    { nom: 'rouge', hex: '#e8231e', prim: true }, { nom: 'magenta', hex: '#d63ad6', mel: 'rouge + bleu' },
-    { nom: 'bleu', hex: '#2f52e0', prim: true }, { nom: 'cyan', hex: '#1cc6e0', mel: 'bleu + vert' },
+  // trois disques qui se chevauchent : rouge en haut, vert en bas à gauche, bleu en bas à droite
+  const DISQ = { rouge: { hex: '#e8231e', a: -90 }, vert: { hex: '#3cc04b', a: 150 }, bleu: { hex: '#2f52e0', a: 30 } };
+  const MEL = [ // zone commune à deux disques : couleur, direction, mélange
+    { nom: 'jaune', hex: '#f2e51c', a: 210, mel: 'rouge + vert', d: ['rouge', 'vert'] },
+    { nom: 'magenta', hex: '#d63ad6', a: -30, mel: 'rouge + bleu', d: ['rouge', 'bleu'] },
+    { nom: 'cyan', hex: '#1cc6e0', a: 90, mel: 'vert + bleu', d: ['vert', 'bleu'] },
   ];
+  let nCercleRVB = 0; // identifiants uniques des découpes (plusieurs figures par page)
   function svgCercleRVB(W) {
-    const S = Math.min(W, 300), c = S / 2, R1 = S * .27, R0 = S * .15, Rt = S * .39;
-    let s = '';
-    RVB.forEach((k, i) => {
-      const a0 = (i * 60 - 30 - 90) * Math.PI / 180, a1 = (i * 60 + 30 - 90) * Math.PI / 180, am = (i * 60 - 90) * Math.PI / 180;
-      const p = (r, a) => `${f1(c + r * Math.cos(a))},${f1(c + r * Math.sin(a))}`;
-      s += `<path d="M${p(R0, a0)} L${p(R1, a0)} A${R1},${R1} 0 0 1 ${p(R1, a1)} L${p(R0, a1)} A${R0},${R0} 0 0 0 ${p(R0, a0)} Z" fill="${k.hex}" stroke="#ffffff" stroke-width="2"/>`;
-      const tx = c + Rt * Math.cos(am), ty = c + Rt * Math.sin(am);
-      s += T(tx, ty + (k.mel ? -1 : 4), k.nom, { t: k.prim ? 13 : 11.5, g: 800, c: ENCRE });
-      if (k.mel) s += T(tx, ty + 12, k.mel, { t: 9.5, g: 600 });
-    });
-    // diamètres : deux couleurs opposées sont complémentaires
-    for (let i = 0; i < 3; i++) { const a = (i * 60 - 90) * Math.PI / 180, r = R0 - 5; s += `<line x1="${f1(c + r * Math.cos(a))}" y1="${f1(c + r * Math.sin(a))}" x2="${f1(c - r * Math.cos(a))}" y2="${f1(c - r * Math.sin(a))}" stroke="${ENCRE2}" stroke-width="1.2"/>`; }
-    return `<svg viewBox="0 0 ${S} ${S}" width="${S}" height="${S}" class="ap-figure ap-cercle" style="max-width:${S}px" role="img" aria-label="Cercle chromatique à dessiner : rouge, vert, bleu, et entre eux jaune, cyan, magenta ; deux couleurs opposées sont complémentaires">${s}</svg>`;
+    const S = Math.min(W, 300), r = S * .26, d = r * .56, cx = S / 2, cy = S / 2 + S * .035;
+    const rad = a => a * Math.PI / 180, id = 'rvb' + (++nCercleRVB) + '-';
+    const ctr = (a, t) => [cx + t * Math.cos(rad(a)), cy + t * Math.sin(rad(a))];
+    const disque = (k, attr) => { const [x, y] = ctr(DISQ[k].a, d); return `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" ${attr}/>`; };
+    let s = '<defs>' + Object.keys(DISQ).map(k => `<clipPath id="${id}${k}">${disque(k, '')}</clipPath>`).join('') + '</defs>';
+    // disques primaires
+    Object.keys(DISQ).forEach(k => { s += disque(k, `fill="${DISQ[k].hex}"`); });
+    // zones communes à deux disques (disque découpé par l'autre)
+    MEL.forEach(m => { s += `<g clip-path="url(#${id}${m.d[0]})">${disque(m.d[1], `fill="${m.hex}"`)}</g>`; });
+    // zone commune aux trois : blanc
+    s += `<g clip-path="url(#${id}rouge)"><g clip-path="url(#${id}vert)">${disque('bleu', 'fill="#ffffff"')}</g></g>`;
+    // contours
+    Object.keys(DISQ).forEach(k => { s += disque(k, `fill="none" stroke="${ENCRE2}" stroke-width="1"`); });
+    // noms des primaires (dans la partie propre à chaque disque)
+    Object.keys(DISQ).forEach(k => { const [x, y] = ctr(DISQ[k].a, d + r * .48); s += T(x, y + 5, k, { t: 14, g: 800, c: '#ffffff' }); });
+    // noms des mélanges
+    MEL.forEach(m => { const [x, y] = ctr(m.a, r * .8); s += T(x, y + 4, m.nom, { t: 11.5, g: 800, c: '#1d1d1d' }); });
+    s += T(cx, cy + 4, 'blanc', { t: 10, g: 700, c: '#1d1d1d' });
+    return `<svg viewBox="0 0 ${S} ${S}" width="${S}" height="${S}" class="ap-figure ap-cercle" style="max-width:${S}px" role="img" aria-label="Cercle chromatique à dessiner : trois disques rouge, vert et bleu qui se chevauchent ; jaune, magenta et cyan dans les zones communes à deux disques, blanc au centre ; deux couleurs opposées sont complémentaires">${s}</svg>`;
   }
 
   /* ---------- Indices des questions de couleur ---------- */
-  const TXT_RVB = 'Dessine un cercle chromatique : place les trois couleurs primaires d\'un écran, <b>rouge, vert, bleu</b>, régulièrement sur un cercle. Entre deux primaires, écris leur mélange : <b>jaune</b> (rouge + vert), <b>cyan</b> (vert + bleu), <b>magenta</b> (bleu + rouge). La couleur perçue est <b>diamétralement opposée</b> à la couleur absorbée.';
+  const TXT_RVB = 'Dessine un cercle chromatique : trace trois disques qui se chevauchent, colorés avec les couleurs primaires d\'un écran, <b>rouge, vert, bleu</b>. Dans la zone commune à deux disques, écris leur mélange : <b>jaune</b> (rouge + vert), <b>cyan</b> (vert + bleu), <b>magenta</b> (bleu + rouge) ; au centre, blanc. La couleur perçue est <b>diamétralement opposée</b> à la couleur absorbée.';
   // (balises span affichées en bloc : le texte d'une question peut être placé dans un paragraphe)
   const indicesCouleur = () => `<span class="ap-icoul"><button type="button" class="btn-small" data-icoul>Indice</button>
       <span class="ap-icoul-i" hidden><span class="ap-icoul-t">${TXT_RVB}</span><span class="ap-cercle-zone">${svgCercleRVB(240)}</span></span>
