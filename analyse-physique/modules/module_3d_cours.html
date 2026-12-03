@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : cours, domaine de validité et dilution — Méthodes physiques d'analyse</title>
+<meta name="description" content="Domaine de linéarité des lois de Beer-Lambert et de Kohlrausch (palier aux fortes concentrations), dilution de la solution inconnue, facteur de dilution, pourquoi dilue-t-on.">
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="ap.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="ap.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 3 · COURS 4 / 4</span>
+    <h2 class="er-titre">Domaine de validité et dilution</h2>
+    <p class="er-contexte">Les lois de Beer-Lambert et de Kohlrausch ne valent que pour des solutions <b>diluées</b>. Une solution inconnue trop concentrée ? On la dilue, on la dose, puis on n'oublie pas de multiplier par le facteur de dilution.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 3d : domaine de validité et dilution.
+   1. Domaine de linéarité : aux fortes concentrations, la courbe s'écarte de la droite (palier) ;
+      on n'utilise la droite que dans le domaine des étalons ;
+      « À toi » : inconnue hors domaine (que faire ?) ; pourquoi dilue-t-on (question d'ECE)
+   2. Dilution : f = c0 / c1 = Vfille / Vmère ; c = f × cdiluée ;
+      exemple : sérum physiologique dilué 20 fois (ex. 20), σ = 119,6 × c, σdil = 0,972 mS·cm⁻¹,
+      cdil = 8,1 × 10⁻³ mol·L⁻¹, c = 0,16 mol·L⁻¹ ;
+      « À toi » : f à partir des volumes, puis c (au hasard), diagnostic de l'oubli de f
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { fmt, cs, sci, proche, fr, demo, CALC, figDroite, COUL, MOLL, LMOL, MSCM } = AP;
+const c = h => `<span class="c">${h}</span>`;
+const ck = h => `<b style="color:${COUL.k}">${h}</b>`;
+const MMOLL = 'mmol·L<sup>−1</sup>', LMMOL = 'L·mmol<sup>−1</sup>';
+// courbe réelle : proportionnelle aux faibles concentrations, puis palier
+const palier = x => 2.2 * Math.tanh(.25 * x / 2.2);
+
+/* ---------- 1. Domaine de linéarité ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Le domaine de linéarité');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Domaine de validité.</b> A = k × c et σ = Σ λ<sub>i</sub>[X<sub>i</sub>] ne sont vraies que pour des solutions <b>diluées</b>. Aux fortes concentrations, la courbe s'écarte de la droite et tend vers un <b>palier</b> : la grandeur mesurée n'est plus proportionnelle à c.</p></div>
+      ${figDroite({ k: .25, courbe: palier, points: [[1, palier(1)], [2, palier(2)], [3, palier(3)], [4, palier(4)], [8, palier(8)], [12, palier(12)], [16, palier(16)]], xmax: 18, ymax: 2.6, pasX: 2, pasY: .4, xlab: `c (${MMOLL})`, ylab: 'A', titre: 'Aux fortes concentrations, les points (tirets) quittent la droite et forment un palier' })}
+      <p>On n'utilise la droite d'étalonnage que <b>dans le domaine des solutions étalons</b>, là où les points sont alignés avec l'origine : c'est le <b>domaine de linéarité</b>.</p>
+    </div>`);
+  c_.aToi(carte, [
+    { titre: 'Hors du domaine', parties: [
+      { type: 'choix', q: 'Les étalons ont des absorbances de 0,10 à 1,2. La solution inconnue a une absorbance de 2,4. Que fais-tu ?', options: [{ id: 'ok', label: 'Je dilue la solution inconnue, je mesure, puis je multiplie par le facteur de dilution' }, { id: 'p', label: 'Je prolonge la droite et je lis c' }, { id: 'c', label: 'Je calcule c = A / k directement' }], bonne: 'ok', colonne: true,
+        indices: { p: 'Au-delà des étalons, rien ne dit que la loi est encore vraie (palier possible) : la lecture serait fausse.', c: 'A = k × c n\'est sûre que dans le domaine des étalons : 2,4 en est loin.' },
+        solution: '<p>On ramène l\'inconnue dans le domaine de linéarité en la diluant, puis c = f × c<sub>diluée</sub>.</p>' },
+      { type: 'choix', q: '(Question classique d\'ECE) Pourquoi dilue-t-on la solution inconnue ?', options: [{ id: 'ok', label: 'Pour que sa concentration soit dans le domaine de linéarité, proche de celles des étalons' }, { id: 'v', label: 'Pour avoir plus de solution à mesurer' }, { id: 'p', label: 'Pour la rendre plus précise' }], bonne: 'ok', colonne: true,
+        indices: { v: 'Le volume n\'a pas d\'importance pour une mesure d\'absorbance ou de conductivité.', p: 'Une solution n\'est pas « précise » : c\'est la mesure qui l\'est, et elle n\'est valable que dans le domaine des étalons.' },
+        solution: '<p>Diluer ramène la concentration dans le domaine où la loi (Beer-Lambert ou Kohlrausch) est vérifiée.</p>' }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Dilution et facteur de dilution ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Diluer, doser, multiplier');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Facteur de dilution.</b> On prélève un volume V<sub>mère</sub> de la solution, on complète à V<sub>fille</sub> (fiole jaugée) :</p>
+        <p class="crs-formule">f = ${fr('V<sub>fille</sub>', 'V<sub>mère</sub>')} = ${fr('c<sub>mère</sub>', 'c<sub>fille</sub>')}</p>
+        <p>On dose la solution diluée, puis <b>c<sub>mère</sub> = f × c<sub>diluée</sub></b>. Ne pas oublier cette dernière étape !</p></div>
+    </div>
+    ${exemple(`<p>Un sérum physiologique est dilué 20 fois. Droite d'étalonnage : σ = ${ck('119,6')} × c (σ en ${MSCM}, c en ${MOLL}). La solution diluée a une conductivité σ = 0,972 ${MSCM}.</p>
+      ${demo([`c<sub>diluée</sub> = ${fr('σ', ck('119,6'))}`, `= ${fr('0,972', '119,6')}`, `≈ 8,1 × 10<sup>−3</sup> ${MOLL}`, '> le sérum a été dilué 20 fois :', 'c = f × c<sub>diluée</sub>', '= 20 × 8,1 × 10<sup>−3</sup>', `≈ ${c('0,16 ' + MOLL)}`])}`)}`);
+  const [Vm, Vf] = hasard([[5.0, 100.0], [10.0, 100.0], [10.0, 50.0], [20.0, 100.0]]), f = Vf / Vm;
+  const k = hasard([.22, .288]), A = hasard([.45, .62, .78]), cd = A / k, cm = f * cd;
+  c_.aToi(carte, [
+    { titre: 'Diluer puis doser', enonce: `<p>On prélève ${fmt(Vm, 1)} mL d'une solution trop concentrée avec une pipette jaugée, qu'on verse dans une fiole jaugée de ${fmt(Vf, 1)} mL complétée avec de l'eau distillée. La solution diluée a une absorbance A = ${fmt(A)} ; la droite d'étalonnage a pour équation A = ${fmt(k)} × c (c en ${MMOLL}).</p>`,
+      parties: [
+        { type: 'nombre', q: 'Quel est le facteur de dilution ?', label: 'f =', valeur: f, rel: .005, signe: false, unite: '',
+          diag: v => (proche(v, 1 / f, .02) ? 'f est plus grand que 1 : f = V<sub>fille</sub> / V<sub>mère</sub>.' : 'f = V<sub>fille</sub> / V<sub>mère</sub>.'),
+          solution: demo([`f = ${fr('V<sub>fille</sub>', 'V<sub>mère</sub>')}`, `= ${fr(fmt(Vf, 1), fmt(Vm, 1))}`, `= ${c(fmt(f))}`]) },
+        { type: 'nombre', q: 'Calcule la concentration de la solution de départ, non diluée (3 chiffres significatifs).', label: 'c =', valeur: cm, rel: .015, signe: false, unite: MMOLL + CALC,
+          diag: v => (proche(v, cd, .03) ? 'Ça, c\'est la concentration de la solution diluée : multiplie par le facteur de dilution.' : proche(v, cd / f, .03) ? 'La solution de départ est plus concentrée : on multiplie par f.' : proche(v, A * k * f, .03) ? 'c<sub>diluée</sub> = A / k : on divise par k.' : 'c<sub>diluée</sub> = A / k, puis c = f × c<sub>diluée</sub>.'),
+          solution: demo([`c<sub>diluée</sub> = ${fr('A', 'k')}`, `= ${fr(fmt(A), fmt(k))}`, `≈ ${cs(cd, 3)} ${MMOLL}`, 'c = f × c<sub>diluée</sub>', `= ${fmt(f)} × ${cs(cd, 3)}`, `≈ ${c(cs(cm, 3) + ' ' + MMOLL)}`]) }] },
+  ]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Les lois de Beer-Lambert et de Kohlrausch ne valent que pour des solutions diluées : on n'utilise la droite que dans le <b>domaine des étalons</b> (domaine de linéarité).</p></div>
+    <div class="cle"><p>Inconnue trop concentrée : on la <b>dilue</b> (f = V<sub>fille</sub> / V<sub>mère</sub>) pour ramener sa concentration dans le domaine de linéarité, on la dose, puis <b>c = f × c<sub>diluée</sub></b>.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3_simulation.html">Simulateur : droite d'étalonnage →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#validite">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+AP.menu('module_3d_cours');
+</script>
+</body>
+</html>

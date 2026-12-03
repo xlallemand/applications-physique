@@ -27,6 +27,8 @@
   'use strict';
   const AP = window.AP;
   const { f1, fmt, POLICE, ENCRE, ENCRE2, COUL, fl } = AP;
+  // exposants HTML (<sup>) écrits en SVG : tspan décalé, puis retour à la ligne de base
+  const supSvg = t => String(t).replace(/<sup>(.*?)<\/sup>/g, '<tspan dy="-4" font-size="8">$1</tspan><tspan dy="4">\u200b</tspan>');
   const T = (x, y, t, o) => { o = o || {}; return `<text x="${f1(x)}" y="${f1(y)}" font-size="${o.t || 11}" font-weight="${o.g || 600}" fill="${o.c || ENCRE2}" text-anchor="${o.a || 'middle'}" font-family="${POLICE}">${t}</text>`; };
 
   /* ---------- Cercle chromatique du cours (exercice 12) ---------- */
@@ -149,7 +151,7 @@
     const nX = Math.round(o.xmax / o.pasX), sautX = W < 360 && nX > 6 ? 2 : 1;
     for (let i = 0; i <= nX; i += sautX) s += T(X(i * o.pasX), H - by + 14, fx(i * o.pasX));
     for (let y = 0; y <= o.ymax + 1e-9; y += o.pasY) s += T(gx - 5, Y(y) + 4, fy(y), { a: 'end' });
-    s += T(W - dx, H - 6, o.xlab, { a: 'end', g: 700, c: ENCRE, t: 11.5 }) + T(gx + 8, hy + 2, o.ylab, { a: 'start', g: 800, c: ENCRE, t: 12 });
+    s += T(W - dx, H - 6, supSvg(o.xlab), { a: 'end', g: 700, c: ENCRE, t: 11.5 }) + T(gx + 8, hy + 2, supSvg(o.ylab), { a: 'start', g: 800, c: ENCRE, t: 12 });
     // droite par l'origine (couleur de k) ou courbe avec palier
     if (o.courbe) {
       let d = '';
@@ -185,5 +187,5 @@
     return s.replace('</svg>', extra + '</svg>');
   }
 
-  Object.assign(AP, { CERCLE, secteur, complementaire, rvbLambda, svgUV, figUV, gauss, svgCercle, svgVisible, svgDroite, figDroite, svgPrincipe });
+  Object.assign(AP, { supSvg, CERCLE, secteur, complementaire, rvbLambda, svgUV, figUV, gauss, svgCercle, svgVisible, svgDroite, figDroite, svgPrincipe });
 })();

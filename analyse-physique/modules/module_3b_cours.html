@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : cours, loi de Beer-Lambert — Méthodes physiques d'analyse</title>
+<meta name="description" content="Loi de Beer-Lambert A = k × c : la droite d'étalonnage A = f(c) est la loi, k est son coefficient directeur et a une unité (L·mol−1) ; forme A = ε × ℓ × c.">
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="ap.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="ap.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 3 · COURS 2 / 4</span>
+    <h2 class="er-titre">Loi de Beer-Lambert</h2>
+    <p class="er-contexte">Plus une solution colorée est concentrée, plus elle absorbe. Pour des solutions diluées, l'absorbance est même <b>proportionnelle</b> à la concentration : la droite d'étalonnage, c'est la loi.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 3b : loi de Beer-Lambert.
+   1. A = k × c ; la droite A = f(c) EST la loi ; k = coefficient directeur ;
+      ⚠ unité de k : 1 / (mol·L⁻¹) = L·mol⁻¹ ; mesures à λmax ;
+      exemple : diiode (ex. 12), k = 9,0 × 10⁻⁴ L·µmol⁻¹, A = 0,514 → c = 571 µmol·L⁻¹ ;
+      « À toi » : k avec son unité à partir d'un étalon (au hasard), c = A / k, unité de k
+   2. Autre forme A = ε × ℓ × c (ε en L·mol⁻¹·m⁻¹ ou L·mol⁻¹·cm⁻¹, ℓ largeur de la cuve) ;
+      « À toi » : ε à partir de A, ℓ, c ; unité de ε
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { fmt, cs, sci, proche, fr, demo, CALC, figDroite, COUL, MOLL, LMOL } = AP;
+const c = h => `<span class="c">${h}</span>`;
+const ck = h => `<b style="color:${COUL.k}">${h}</b>`;
+const UMOLL = 'µmol·L<sup>−1</sup>', LUMOL = 'L·µmol<sup>−1</sup>';
+
+/* ---------- 1. A = k × c ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. A = k × c');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Loi de Beer-Lambert.</b> Pour une solution pas trop concentrée, à une longueur d'onde donnée :</p>
+        <p class="crs-formule">A = ${ck('k')} × c</p>
+        <p>A : absorbance (sans unité) ; c : concentration en mol·L<sup>−1</sup> ; ${ck('k')} en <b>L·mol<sup>−1</sup></b>.</p></div>
+      <p>La droite d'étalonnage A = f(c) passe par l'origine : son équation <b>est</b> la loi de Beer-Lambert, et ${ck('k')} est son <b>coefficient directeur</b>.</p>
+      <p class="crs-attention"><b>N'oublie pas l'unité de k</b> si on te demande de le calculer : k = A / c, A n'a pas d'unité, donc k est en 1 / (mol·L<sup>−1</sup>) = <b>L·mol<sup>−1</sup></b> (ou L·µmol<sup>−1</sup> si c est en µmol·L<sup>−1</sup>).</p>
+      <p>On fait les mesures à <b>λ<sub>max</sub></b> (module 2) : les absorbances y sont les plus grandes, les mesures les plus précises.</p>
+    </div>
+    ${exemple(`<p>Étalonnage d'une solution de diiode à 470 nm :</p>
+      <div class="som-defile"><table class="som-tab"><thead><tr><th>c (${UMOLL})</th><td>50</td><td>250</td><td>750</td><td>1 000</td></tr></thead>
+        <tbody><tr><th>A</th><td>0,041</td><td>0,220</td><td>0,703</td><td>0,872</td></tr></tbody></table></div>
+      ${figDroite({ points: [[50, .041], [250, .22], [750, .703], [1000, .872]], k: 9.0e-4, xmax: 1200, ymax: 1.2, pasX: 200, pasY: .2, xlab: `c (${UMOLL})`, ylab: 'A', lecture: { y: .514, x: .514 / 9e-4, ty: 'A = 0,514', tx: '571' }, titre: 'Droite d\'étalonnage du diiode : A = 9,0 × 10−4 × c' })}
+      ${demo(['> le tableur modélise les points par une droite passant par l\'origine :', `A = ${ck('9,0 × 10<sup>−4</sup>')} × c, avec ${ck('k')} = 9,0 × 10<sup>−4</sup> ${LUMOL} (c en ${UMOLL})`,
+        '> une solution inconnue a une absorbance A = 0,514 :', `c = ${fr('A', ck('k'))}`, `= ${fr('0,514', '9,0 × 10<sup>−4</sup>')}`, `≈ ${c('571 ' + UMOLL)}`])}`)}`);
+  const [cE, AE] = hasard([[2.0e-4, .36], [5.0e-4, .62], [1.5e-4, .45], [4.0e-4, .88]]), k = AE / cE, A = hasard([.3, .5, .25]), cx = A / k;
+  c_.aToi(carte, [
+    { titre: 'Coefficient k et concentration', enonce: `<p>Une solution étalon de concentration c = ${sci(cE, 2)} ${MOLL} a une absorbance A = ${fmt(AE)}. La loi de Beer-Lambert est vérifiée.</p>`,
+      parties: [
+        { type: 'nombre', q: 'Calcule k (3 chiffres significatifs).', label: 'k =', valeur: k, rel: .01, signe: false, unite: LMOL + CALC,
+          diag: v => (proche(v, cE / AE, .02) ? 'k = A / c : A au numérateur.' : proche(v, AE * cE, .02) ? 'A = k × c ⟺ k = A / c : on divise.' : 'k = A / c.'),
+          solution: demo(['A = k × c', `⟺ k = ${fr('A', 'c')}`, `= ${fr(fmt(AE), sci(cE, 2))}`, `≈ ${c(fmt(+k.toPrecision(3)) + ' ' + LMOL)}`]) },
+        { type: 'choix', q: 'Pourquoi k s\'exprime-t-il en L·mol<sup>−1</sup> ?', options: [{ id: 'ok', label: 'A est sans unité et c est en mol·L<sup>−1</sup> : k = A / c est en 1 / (mol·L<sup>−1</sup>)' }, { id: 's', label: 'k n\'a pas d\'unité, comme A' }, { id: 'm', label: 'k est en mol·L<sup>−1</sup>, comme c' }], bonne: 'ok', colonne: true,
+          indices: { s: 'A n\'a pas d\'unité, mais k = A / c : l\'unité de c intervient.', m: 'k = A / c : l\'unité de c est au dénominateur.' }, solution: '<p>k = A / c : 1 / (mol·L<sup>−1</sup>) = L·mol<sup>−1</sup>.</p>' },
+        { type: 'sci', q: `Une solution inconnue de la même espèce a une absorbance A = ${fmt(A)}. Calcule sa concentration.`, label: 'c =', valeur: cx, cs: 2, rel: .02, unite: MOLL + CALC,
+          diag: v => (proche(v, A * k, .03) ? 'c = A / k : on divise A par k.' : 'A = k × c ⟺ c = A / k.'),
+          solution: demo(['A = k × c', `⟺ c = ${fr('A', 'k')}`, `= ${fr(fmt(A), fmt(+k.toPrecision(3)))}`, `≈ ${c(sci(cx, 2) + ' ' + MOLL)}`]) }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. A = ε × ℓ × c ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Autre forme : A = ε × ℓ × c');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>Le coefficient k dépend de l'espèce, de la longueur d'onde et de la largeur ℓ de la cuve traversée par la lumière :</p>
+        <p class="crs-formule">A = ε × ℓ × c</p>
+        <p>ε : coefficient d'absorption molaire (L·mol<sup>−1</sup>·m<sup>−1</sup>) ; ℓ en m ; c en mol·L<sup>−1</sup>. Donc k = ε × ℓ.</p></div>
+    </div>
+    ${exemple(`<p>Une solution de concentration 2,0 × 10<sup>−4</sup> ${MOLL}, dans une cuve de largeur ℓ = 1,0 cm, a une absorbance A = 0,60.</p>
+      ${demo(['ℓ = 1,0 cm = 1,0 × 10<sup>−2</sup> m', 'A = ε × ℓ × c', `⟺ ε = ${fr('A', 'ℓ × c')}`, `= ${fr('0,60', '1,0 × 10<sup>−2</sup> × 2,0 × 10<sup>−4</sup>')}`, `= ${c('3,0 × 10<sup>5</sup> L·mol<sup>−1</sup>·m<sup>−1</sup>')}`, '> unité : 1 / (m × mol·L<sup>−1</sup>) = L·mol<sup>−1</sup>·m<sup>−1</sup>'])}`)}`);
+  const A = hasard([.45, .72, .9]), cc = hasard([1.5e-4, 3.0e-4]), eps = A / (1e-2 * cc);
+  c_.aToi(carte, [
+    { titre: 'Coefficient d\'absorption molaire', enonce: `<p>Une solution de concentration c = ${sci(cc, 2)} ${MOLL}, dans une cuve de largeur ℓ = 1,0 cm, a une absorbance A = ${fmt(A)}.</p>`,
+      parties: [{ type: 'sci', q: 'Calcule ε en L·mol<sup>−1</sup>·m<sup>−1</sup>.', label: 'ε =', valeur: eps, cs: 2, rel: .02, unite: 'L·mol<sup>−1</sup>·m<sup>−1</sup>' + CALC,
+        diag: v => (proche(v, eps / 100, .03) ? 'ℓ doit être en m : 1,0 cm = 1,0 × 10<sup>−2</sup> m.' : proche(v, A / cc, .03) ? 'N\'oublie pas ℓ au dénominateur.' : 'ε = A / (ℓ × c), avec ℓ en m.'),
+        solution: demo(['ℓ = 1,0 × 10<sup>−2</sup> m', `ε = ${fr('A', 'ℓ × c')}`, `= ${fr(fmt(A), `1,0 × 10<sup>−2</sup> × ${sci(cc, 2)}`)}`, `≈ ${c(sci(eps, 2) + ' L·mol<sup>−1</sup>·m<sup>−1</sup>')}`]) }] },
+  ]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p class="crs-formule">A = ${ck('k')} × c</p><p>A sans unité, c en mol·L<sup>−1</sup>, ${ck('k')} en L·mol<sup>−1</sup>. La droite d'étalonnage A = f(c) <b>est</b> cette loi : ${ck('k')} est son coefficient directeur. Ne jamais oublier l'unité de k.</p></div>
+    <div class="cle"><p>A = ε × ℓ × c (ε en L·mol<sup>−1</sup>·m<sup>−1</sup>, ℓ en m). Mesures à λ<sub>max</sub>.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3c_cours.html">Cours suivant : loi de Kohlrausch →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#beer-lambert">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+AP.menu('module_3b_cours');
+</script>
+</body>
+</html>
