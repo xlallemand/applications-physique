@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 2 : questions — Méthodes physiques d'analyse</title>
+<title>Module 2 : questions — Méthodes physiques d'analyse</title>
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
 <link rel="stylesheet" href="ap.css">
@@ -40,68 +40,68 @@ function choixCouleur(q, depart, bonne, dejaVue, solution) {
 
 function domaines() {
   const q = hasard([
-    ['Le domaine visible s\'étend environ de :', [o('ok', '400 nm à 800 nm'), o('uv', '200 nm à 400 nm'), o('cm', '400 cm<sup>−1</sup> à 4 000 cm<sup>−1</sup>')], { uv: 'De 200 à 400 nm, c\'est l\'ultraviolet.', cm: 'Ça, c\'est le domaine d\'un spectre IR, en nombre d\'onde.' }],
-    ['Le domaine de l\'ultraviolet utilisé en spectroscopie s\'étend de :', [o('ok', '200 nm à 400 nm'), o('v', '400 nm à 800 nm'), o('cm', '200 cm<sup>−1</sup> à 400 cm<sup>−1</sup>')], { v: 'De 400 à 800 nm, c\'est le visible.', cm: 'Une longueur d\'onde s\'exprime en nm ; le cm<sup>−1</sup> est l\'unité du nombre d\'onde.' }]]);
-  return { theme: 'Domaines de longueurs d\'onde', parties: [fq.choix(q[0], q[1], 'ok', { colonne: true, indices: q[2], solution: '<p>UV : 200 – 400 nm ; visible : 400 – 800 nm.</p>' })] };
+    ['Le domaine visible s\'étend environ de :', [o('ok', '400 nm à 800 nm'), o('uv', '200 nm à 400 nm'), o('cm', '400 cm<sup>−1</sup> à 4 000 cm<sup>−1</sup>')], { uv: 'De 200 à 400 nm, c\'est l\'ultraviolet.', cm: 'Ça, c\'est le domaine d\'un spectre IR, en nombre d\'onde.' }],
+    ['Le domaine de l\'ultraviolet utilisé en spectroscopie s\'étend de :', [o('ok', '200 nm à 400 nm'), o('v', '400 nm à 800 nm'), o('cm', '200 cm<sup>−1</sup> à 400 cm<sup>−1</sup>')], { v: 'De 400 à 800 nm, c\'est le visible.', cm: 'Une longueur d\'onde s\'exprime en nm ; le cm<sup>−1</sup> est l\'unité du nombre d\'onde.' }]]);
+  return { theme: 'Domaines de longueurs d\'onde', parties: [fq.choix(q[0], q[1], 'ok', { colonne: true, indices: q[2], solution: '<p>UV : 200 – 400 nm ; visible : 400 – 800 nm.</p>' })] };
 }
 function absorbance() {
   const q = hasard([
-    ['Un spectre UV-visible représente :', [o('ok', 'l\'absorbance en fonction de la longueur d\'onde'), o('t', 'la transmittance en fonction du nombre d\'onde'), o('c', 'l\'absorbance en fonction de la concentration')], { t: 'Ça, c\'est un spectre IR.', c: 'Ça, c\'est une droite d\'étalonnage (module 3).' }],
-    ['L\'absorbance A d\'une solution :', [o('ok', 'n\'a pas d\'unité'), o('nm', 's\'exprime en nm'), o('l', 's\'exprime en L·mol<sup>−1</sup>')], { nm: 'Le nm est l\'unité de λ, en abscisse.', l: 'L\'absorbance est sans unité.' }]]);
-  return { theme: 'Absorbance', parties: [fq.choix(q[0], q[1], 'ok', { colonne: true, indices: q[2], solution: '<p>Spectre UV-visible : A = f(λ) ; A est sans unité.</p>' })] };
+    ['Un spectre UV-visible représente :', [o('ok', 'l\'absorbance en fonction de la longueur d\'onde'), o('t', 'la transmittance en fonction du nombre d\'onde'), o('c', 'l\'absorbance en fonction de la concentration')], { t: 'Ça, c\'est un spectre IR.', c: 'Ça, c\'est une droite d\'étalonnage (module 3).' }],
+    ['L\'absorbance A d\'une solution :', [o('ok', 'n\'a pas d\'unité'), o('nm', 's\'exprime en nm'), o('l', 's\'exprime en L·mol<sup>−1</sup>')], { nm: 'Le nm est l\'unité de λ, en abscisse.', l: 'L\'absorbance est sans unité.' }]]);
+  return { theme: 'Absorbance', parties: [fq.choix(q[0], q[1], 'ok', { colonne: true, indices: q[2], solution: '<p>Spectre UV-visible : A = f(λ) ; A est sans unité.</p>' })] };
 }
 function percue() {
   const k = hasard([0, 2, 3, 4, 8, 10]), p = complementaire(k);
   return { theme: 'Couleur perçue', enonce: `<p>Une solution, éclairée en lumière blanche, n'absorbe que ${le(k)}.</p>`,
-    parties: [choixCouleur('Quelle est sa couleur ?', k, p, 'C\'est la couleur absorbée : elle n\'arrive plus à l\'œil.', `<p>Couleur perçue : la complémentaire ${/^[aeiouy]/.test(nomC(k)) ? 'de l\'' : 'du '}${nomC(k)}, ${le(p)}.</p>`)] };
+    parties: [choixCouleur('Quelle est sa couleur ?', k, p, 'C\'est la couleur absorbée : elle n\'arrive plus à l\'œil.', `<p>Couleur perçue : la complémentaire ${/^[aeiouy]/.test(nomC(k)) ? 'de l\'' : 'du '}${nomC(k)}, ${le(p)}.</p>`)] };
 }
 function absorbee() {
   const p = hasard([8, 2, 3, 4, 6, 10]), k = complementaire(p);
   return { theme: 'Couleur absorbée', enonce: `<p>Une solution, éclairée en lumière blanche, apparaît de couleur ${nomC(p)}. Elle n'absorbe qu'une couleur.</p>`,
-    parties: [choixCouleur('Quelle couleur absorbe-t-elle ?', p, k, 'C\'est la couleur qu\'on voit : elle n\'est pas absorbée, elle traverse la solution.', `<p>Elle absorbe la couleur opposée sur le cercle : ${le(k)}.</p>`)] };
+    parties: [choixCouleur('Quelle couleur absorbe-t-elle ?', p, k, 'C\'est la couleur qu\'on voit : elle n\'est pas absorbée, elle traverse la solution.', `<p>Elle absorbe la couleur opposée sur le cercle : ${le(k)}.</p>`)] };
 }
 function incolore() {
   const vis = Math.random() < .5, lm = vis ? hasard([450, 520, 600]) : hasard([260, 290, 320]);
-  return { theme: 'Colorée ou incolore ?', enonce: `<p>Spectre d'absorption d'une espèce chimique en solution.</p>`,
+  return { theme: 'Colorée ou incolore ?', enonce: `<p>Spectre d'absorption d'une espèce chimique en solution.</p>`,
     figure: z => { z.innerHTML = figUV({ f: l => gauss(l, lm, vis ? 45 : 22, 1.3), lmin: 200, lmax: 800, amax: 1.6, pasA: .4, arc: true, titre: 'Spectre d\'absorption' }); },
-    parties: [fq.choix('Cette espèce est-elle colorée ?', [o('c', 'Oui, elle est colorée'), o('i', 'Non, elle est incolore')], vis ? 'c' : 'i', { melanger: false,
-      indices: { c: 'Elle n\'absorbe que dans l\'UV (en dessous de 400 nm) : toute la lumière visible la traverse.', i: 'Elle absorbe entre 400 et 800 nm : une partie de la lumière visible est retenue.' },
-      solution: vis ? `<p>Maximum vers ${lm} nm, dans le visible : l'espèce est colorée.</p>` : `<p>Maximum vers ${lm} nm, dans l'UV, rien dans le visible : l'espèce est incolore.</p>` })] };
+    parties: [fq.choix('Cette espèce est-elle colorée ?', [o('c', 'Oui, elle est colorée'), o('i', 'Non, elle est incolore')], vis ? 'c' : 'i', { melanger: false,
+      indices: { c: 'Elle n\'absorbe que dans l\'UV (en dessous de 400 nm) : toute la lumière visible la traverse.', i: 'Elle absorbe entre 400 et 800 nm : une partie de la lumière visible est retenue.' },
+      solution: vis ? `<p>Maximum vers ${lm} nm, dans le visible : l'espèce est colorée.</p>` : `<p>Maximum vers ${lm} nm, dans l'UV, rien dans le visible : l'espèce est incolore.</p>` })] };
 }
 function lireMax() {
   const lm = hasard([430, 460, 510, 560, 590, 630]), am = hasard([.6, .9, 1.3]), w = hasard([40, 55]);
   return { theme: 'Lire λ<sub>max</sub>', enonce: '<p>Spectre d\'absorption d\'une solution colorée.</p>',
     figure: z => { z.innerHTML = figUV({ f: l => gauss(l, lm, w, am), amax: 1.6, pasA: .4, arc: true, titre: 'Spectre d\'absorption à lire' }); },
     parties: [{ type: 'nombre', q: 'Lis λ<sub>max</sub> (à 10 nm près).', label: 'λ<sub>max</sub> ≈', valeur: lm, tol: 10, signe: false, unite: 'nm',
-      diag: x => (proche(x, am, .25) ? 'Ça, c\'est l\'absorbance maximale. λ<sub>max</sub> se lit en abscisse.' : x >= 780 ? 'Le maximum est celui de A, pas de λ : cherche le sommet de la courbe.' : 'Repère le sommet de la courbe et descends verticalement jusqu\'à l\'axe des λ.'),
+      diag: x => (proche(x, am, .25) ? 'Ça, c\'est l\'absorbance maximale. λ<sub>max</sub> se lit en abscisse.' : x >= 780 ? 'Le maximum est celui de A, pas de λ : cherche le sommet de la courbe.' : 'Repère le sommet de la courbe et descends verticalement jusqu\'à l\'axe des λ.'),
       solution: `<p>Le sommet de la courbe est à λ<sub>max</sub> = ${lm} nm.</p>` }] };
 }
 function couleurMax() {
   const lm = hasard([450, 480, 500, 530, 570, 600, 690]), k = secteur(lm), p = complementaire(k);
   return { theme: 'Couleur d\'après le spectre', enonce: `<p>Une solution n'a qu'une bande d'absorption dans le visible, avec λ<sub>max</sub> = ${lm} nm.</p>`,
-    parties: [choixCouleur('Quelle est la couleur de la solution ?', k, p, `${lm} nm, c'est ${le(k)} : c'est la couleur absorbée.`, `<p>${lm} nm : ${le(k)} est absorbé ; la solution est de la couleur opposée, ${le(p)}.</p>`)] };
+    parties: [choixCouleur('Quelle est la couleur de la solution ?', k, p, `${lm} nm, c'est ${le(k)} : c'est la couleur absorbée.`, `<p>${lm} nm : ${le(k)} est absorbé ; la solution est de la couleur opposée, ${le(p)}.</p>`)] };
 }
 function travail() {
   const lm = hasard([440, 500, 540, 610]), am = 1.2;
   const autres = [lm - 80, lm + 80, 800].filter(x => x >= 400 && x <= 800);
   const opts = melanger([lm, ...autres.slice(0, 2)]).map(l => o(String(l), `${l} nm`));
   const ind = {};
-  autres.forEach(l => { ind[l] = l === 800 ? 'Le maximum est celui de A, pas de λ.' : 'L\'absorbance y est plus faible : les mesures seraient moins précises.'; });
+  autres.forEach(l => { ind[l] = l === 800 ? 'Le maximum est celui de A, pas de λ.' : 'L\'absorbance y est plus faible : les mesures seraient moins précises.'; });
   return { theme: 'Longueur d\'onde de travail', enonce: '<p>On veut doser cette espèce par spectrophotométrie. Voici son spectre d\'absorption.</p>',
     figure: z => { z.innerHTML = figUV({ f: l => gauss(l, lm, 50, am), amax: 1.6, pasA: .4, arc: true, titre: 'Spectre d\'absorption' }); },
-    parties: [fq.choix('À quelle longueur d\'onde règles-tu le spectrophotomètre ?', opts, String(lm), { indices: ind, solution: `<p>On travaille à λ<sub>max</sub> = ${lm} nm, où l'absorbance est la plus grande.</p>` })] };
+    parties: [fq.choix('À quelle longueur d\'onde règles-tu le spectrophotomètre ?', opts, String(lm), { indices: ind, solution: `<p>On travaille à λ<sub>max</sub> = ${lm} nm, où l'absorbance est la plus grande.</p>` })] };
 }
 function pourquoi() {
-  return { theme: 'Pourquoi λ<sub>max</sub> ?', parties: [fq.choix('Pour un dosage par spectrophotométrie, on travaille à λ<sub>max</sub> parce que :', [
-      o('ok', 'l\'absorbance y est la plus grande : les mesures sont plus précises'), o('c', 'c\'est la couleur de la solution'), o('z', 'l\'absorbance y est nulle')], 'ok',
-    { colonne: true, indices: { c: 'λ<sub>max</sub> correspond à la couleur absorbée, la complémentaire de celle de la solution.', z: 'C\'est l\'inverse : à λ<sub>max</sub>, l\'absorbance est maximale.' },
-      solution: '<p>À λ<sub>max</sub>, A est la plus grande et varie le plus avec la concentration : meilleure précision.</p>' })] };
+  return { theme: 'Pourquoi λ<sub>max</sub> ?', parties: [fq.choix('Pour un dosage par spectrophotométrie, on travaille à λ<sub>max</sub> parce que :', [
+      o('ok', 'l\'absorbance y est la plus grande : les mesures sont plus précises'), o('c', 'c\'est la couleur de la solution'), o('z', 'l\'absorbance y est nulle')], 'ok',
+    { colonne: true, indices: { c: 'λ<sub>max</sub> correspond à la couleur absorbée, la complémentaire de celle de la solution.', z: 'C\'est l\'inverse : à λ<sub>max</sub>, l\'absorbance est maximale.' },
+      solution: '<p>À λ<sub>max</sub>, A est la plus grande et varie le plus avec la concentration : meilleure précision.</p>' })] };
 }
 function diiode() {
-  return { theme: 'Le diiode', enonce: '<p>Une solution aqueuse de diiode absorbe surtout le bleu : son spectre d\'absorption a un maximum vers 470 nm.</p>',
+  return { theme: 'Le diiode', enonce: '<p>Une solution aqueuse de diiode absorbe surtout le bleu : son spectre d\'absorption a un maximum vers 470 nm.</p>',
     parties: [
-      fq.choix('a) Quelle est la couleur de la solution de diiode ?', [o('j', 'jaune'), o('b', 'bleue'), o('v', 'violette')], 'j', { indices: { b: 'Le bleu est absorbé : il n\'arrive plus à l\'œil.', v: 'La couleur perçue est la complémentaire du bleu, opposée sur le cercle.' }, solution: '<p>Le bleu est absorbé : la solution est jaune (jaune-brun quand elle est concentrée).</p>' }),
-      fq.choix('b) À quelle longueur d\'onde règles-tu le spectrophotomètre pour la doser ?', [o('ok', '470 nm'), o('j', '580 nm (le jaune)'), o('h', '800 nm')], 'ok', { indices: { j: 'La solution laisse passer le jaune : elle ne l\'absorbe presque pas.', h: 'Le maximum est celui de A, pas de λ.' }, solution: '<p>À λ<sub>max</sub> = 470 nm.</p>' })] };
+      fq.choix('a) Quelle est la couleur de la solution de diiode ?', [o('j', 'jaune'), o('b', 'bleue'), o('v', 'violette')], 'j', { indices: { b: 'Le bleu est absorbé : il n\'arrive plus à l\'œil.', v: 'La couleur perçue est la complémentaire du bleu, opposée sur le cercle.' }, solution: '<p>Le bleu est absorbé : la solution est jaune (jaune-brun quand elle est concentrée).</p>' }),
+      fq.choix('b) À quelle longueur d\'onde règles-tu le spectrophotomètre pour la doser ?', [o('ok', '470 nm'), o('j', '580 nm (le jaune)'), o('h', '800 nm')], 'ok', { indices: { j: 'La solution laisse passer le jaune : elle ne l\'absorbe presque pas.', h: 'Le maximum est celui de A, pas de λ.' }, solution: '<p>À λ<sub>max</sub> = 470 nm.</p>' })] };
 }
 
 AP.serie({
@@ -110,7 +110,7 @@ AP.serie({
   intro: '<p class="er-contexte">Domaines UV et visible, absorbance, couleur complémentaire, λ<sub>max</sub> et longueur d\'onde de travail. Les valeurs et les spectres changent à chaque série.</p>',
   questions: () => [domaines(), absorbance(), percue(), absorbee(), incolore(), lireMax(), couleurMax(), travail(), pourquoi(), diiode()],
   revoir: { href: 'module_2a_cours.html', label: 'Revoir les cours' },
-  suite: { href: 'module_3a_cours.html', label: 'Module 3 : dosage par étalonnage →' },
+  suite: { href: 'module_3a_cours.html', label: 'Module 3 : dosage par étalonnage →' },
 });
 AP.menu('module_2_questions');
 </script>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 2 : cours, spectre d'absorption — Méthodes physiques d'analyse</title>
+<title>Module 2 : cours, spectre d'absorption — Méthodes physiques d'analyse</title>
 <meta name="description" content="Spectre d'absorption A = f(λ), lecture de λmax (permanganate de potassium), couleur perçue d'après λmax, choix de la longueur d'onde de travail.">
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
@@ -21,7 +21,7 @@
   <div class="er-card">
     <span class="er-badge">MODULE 2 · COURS 2 / 2</span>
     <h2 class="er-titre">Spectre d'absorption et longueur d'onde de travail</h2>
-    <p class="er-contexte">Le spectre d'absorption A = f(λ) dit quelles radiations la solution absorbe le plus : il donne sa <b>couleur</b> et la longueur d'onde à laquelle on fera les mesures.</p>
+    <p class="er-contexte">Le spectre d'absorption A = f(λ) dit quelles radiations la solution absorbe le plus : il donne sa <b>couleur</b> et la longueur d'onde à laquelle on fera les mesures.</p>
   </div>
   <div id="etapes"></div>
 </div>
@@ -48,17 +48,17 @@ const fMnO4 = l => gauss(l, 520, 38, 1.2) + gauss(l, 548, 14, .12) + gauss(l, 49
 function etape1(c_) {
   const carte = c_.carte('1. Le maximum d\'absorption λ<sub>max</sub>');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p><b class="cle-titre">λ<sub>max</sub>.</b> C'est la longueur d'onde pour laquelle l'absorbance est <b>maximale</b> : on la lit en abscisse, sous le sommet de la courbe.</p></div>
-      <p class="crs-attention"><b>Attention :</b> le maximum est celui de A, pas celui de λ. λ<sub>max</sub> n'est pas la plus grande longueur d'onde du graphique (800 nm), c'est celle du sommet.</p>
+      <div class="cle"><p><b class="cle-titre">λ<sub>max</sub>.</b> C'est la longueur d'onde pour laquelle l'absorbance est <b>maximale</b> : on la lit en abscisse, sous le sommet de la courbe.</p></div>
+      <p class="crs-attention"><b>Attention :</b> le maximum est celui de A, pas celui de λ. λ<sub>max</sub> n'est pas la plus grande longueur d'onde du graphique (800 nm), c'est celle du sommet.</p>
     </div>
-    ${exemple(`<p>Spectre d'absorption d'une solution de permanganate de potassium (ions MnO<sub>4</sub><sup>−</sup>) :</p>
-      ${figUV({ f: fMnO4, lmin: 300, lmax: 800, amax: 1.6, pasA: .4, arc: true, lmaxi: 520, titre: 'Spectre d\'absorption du permanganate de potassium : maximum à 520 nm' })}
-      ${demo(['> on repère le sommet de la courbe, puis on descend sur l\'axe des abscisses :', `λ<sub>max</sub> = ${c('520 nm')}`])}`)}`);
+    ${exemple(`<p>Spectre d'absorption d'une solution de permanganate de potassium (ions MnO<sub>4</sub><sup>−</sup>) :</p>
+      ${figUV({ f: fMnO4, lmin: 300, lmax: 800, amax: 1.6, pasA: .4, arc: true, lmaxi: 520, titre: 'Spectre d\'absorption du permanganate de potassium : maximum à 520 nm' })}
+      ${demo(['> on repère le sommet de la courbe, puis on descend sur l\'axe des abscisses :', `λ<sub>max</sub> = ${c('520 nm')}`])}`)}`);
   const lm = hasard([440, 470, 590, 620, 650]), am = hasard([.8, 1.2, 1.5]), w = hasard([40, 55]);
   c_.aToi(carte, [
     { titre: 'Lire λ<sub>max</sub>', enonce: `<p>Spectre d'absorption d'une solution colorée.</p>${figUV({ f: l => gauss(l, lm, w, am), amax: 1.6, pasA: .4, pasL: 100, arc: true, titre: 'Spectre d\'absorption à lire' })}`,
       parties: [{ type: 'nombre', q: 'Lis λ<sub>max</sub> (à 10 nm près).', label: 'λ<sub>max</sub> ≈', valeur: lm, tol: 10, signe: false, unite: 'nm',
-        diag: x => (proche(x, am, .2) ? 'Ça, c\'est l\'absorbance maximale (en ordonnée). λ<sub>max</sub> se lit en abscisse, sous le sommet.' : x >= 780 ? 'Le maximum est celui de A, pas de λ : cherche le sommet de la courbe.' : 'Repère le sommet de la courbe, puis descends verticalement jusqu\'à l\'axe des λ (une graduation tous les 50 nm).'),
+        diag: x => (proche(x, am, .2) ? 'Ça, c\'est l\'absorbance maximale (en ordonnée). λ<sub>max</sub> se lit en abscisse, sous le sommet.' : x >= 780 ? 'Le maximum est celui de A, pas de λ : cherche le sommet de la courbe.' : 'Repère le sommet de la courbe, puis descends verticalement jusqu\'à l\'axe des λ (une graduation tous les 50 nm).'),
         solution: `<p>Le sommet de la courbe est à λ<sub>max</sub> = ${c(lm + ' nm')} (A<sub>max</sub> ≈ ${fmt(am)}).</p>` }] },
   ]);
   return carte;
@@ -68,17 +68,17 @@ function etape1(c_) {
 function etape2(c_) {
   const carte = c_.carte('2. La couleur d\'après le spectre');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p>La solution absorbe surtout autour de λ<sub>max</sub> : on repère la couleur de λ<sub>max</sub> sur le cercle chromatique ; la couleur perçue est la couleur <b>diamétralement opposée</b>.</p></div>
+      <div class="cle"><p>La solution absorbe surtout autour de λ<sub>max</sub> : on repère la couleur de λ<sub>max</sub> sur le cercle chromatique ; la couleur perçue est la couleur <b>diamétralement opposée</b>.</p></div>
       ${fig(W => svgCercle(Math.min(W, 320), { absorbe: 0, percue: 6 }))}
     </div>
-    ${exemple(`${demo(['> permanganate : λ<sub>max</sub> = 520 nm, dans le vert ;', '> la couleur opposée au vert est le magenta :', `la solution de permanganate est ${c('magenta')} (on dit souvent violette)`])}`)}`);
+    ${exemple(`${demo(['> permanganate : λ<sub>max</sub> = 520 nm, dans le vert ;', '> la couleur opposée au vert est le magenta :', `la solution de permanganate est ${c('magenta')} (on dit souvent violette)`])}`)}`);
   const lm = hasard([450, 480, 500, 570, 600, 680]), k = secteur(lm), p = complementaire(k);
   const opts = melanger([k, p, (k + 3) % 12, (k + 9) % 12]).map(i => ({ id: String(i), label: nomC(i) }));
   c_.aToi(carte, [
     { titre: 'Couleur d\'une solution', enonce: `<p>Le spectre d'absorption d'une solution n'a qu'une bande dans le visible, avec λ<sub>max</sub> = ${lm} nm.</p>`,
-      parties: [{ type: 'choix', q: 'Quelle est la couleur de la solution ?', options: opts, bonne: String(p),
-        indices: { [k]: `${lm} nm, c'est ${le(k)} : c'est la couleur absorbée, elle n'arrive plus à l'œil.`, [(k + 3) % 12]: 'Cherche la couleur diamétralement opposée à la couleur absorbée.', [(k + 9) % 12]: 'Cherche la couleur diamétralement opposée à la couleur absorbée.' },
-        solution: `<p>${lm} nm : ${le(k)} est absorbé ; la couleur opposée sur le cercle est ${c(le(p))}.</p>` }] },
+      parties: [{ type: 'choix', q: 'Quelle est la couleur de la solution ?', options: opts, bonne: String(p),
+        indices: { [k]: `${lm} nm, c'est ${le(k)} : c'est la couleur absorbée, elle n'arrive plus à l'œil.`, [(k + 3) % 12]: 'Cherche la couleur diamétralement opposée à la couleur absorbée.', [(k + 9) % 12]: 'Cherche la couleur diamétralement opposée à la couleur absorbée.' },
+        solution: `<p>${lm} nm : ${le(k)} est absorbé ; la couleur opposée sur le cercle est ${c(le(p))}.</p>` }] },
   ]);
   return carte;
 }
@@ -87,26 +87,26 @@ function etape2(c_) {
 function etape3(c_) {
   const carte = c_.carte('3. La longueur d\'onde de travail');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p><b class="cle-titre">Longueur d'onde de travail.</b> Pour mesurer des absorbances (dosage par étalonnage, module 3), on règle le spectrophotomètre à <b>λ = λ<sub>max</sub></b> : l'absorbance y est la plus grande, donc ses variations avec la concentration aussi ; les mesures sont <b>les plus précises</b>.</p></div>
+      <div class="cle"><p><b class="cle-titre">Longueur d'onde de travail.</b> Pour mesurer des absorbances (dosage par étalonnage, module 3), on règle le spectrophotomètre à <b>λ = λ<sub>max</sub></b> : l'absorbance y est la plus grande, donc ses variations avec la concentration aussi ; les mesures sont <b>les plus précises</b>.</p></div>
     </div>
     ${exemple(`<p>Pour doser une solution de permanganate de potassium, on règle le spectrophotomètre à ${c('520 nm')} (λ<sub>max</sub>).</p>`)}`);
   c_.aToi(carte, [
     { titre: 'Régler le spectrophotomètre', parties: [
-      { type: 'choix', q: 'Une solution de diiode a son maximum d\'absorption vers 470 nm. À quelle longueur d\'onde règles-tu le spectrophotomètre pour la doser ?', options: [{ id: 'ok', label: '470 nm' }, { id: 'c', label: 'à la longueur d\'onde de sa couleur (jaune, vers 580 nm)' }, { id: 'h', label: '800 nm' }], bonne: 'ok', colonne: true,
-        indices: { c: 'La solution n\'absorbe presque pas sa propre couleur : elle la laisse passer. On travaille là où elle absorbe le plus.', h: 'Le maximum est celui de A, pas de λ.' },
+      { type: 'choix', q: 'Une solution de diiode a son maximum d\'absorption vers 470 nm. À quelle longueur d\'onde règles-tu le spectrophotomètre pour la doser ?', options: [{ id: 'ok', label: '470 nm' }, { id: 'c', label: 'à la longueur d\'onde de sa couleur (jaune, vers 580 nm)' }, { id: 'h', label: '800 nm' }], bonne: 'ok', colonne: true,
+        indices: { c: 'La solution n\'absorbe presque pas sa propre couleur : elle la laisse passer. On travaille là où elle absorbe le plus.', h: 'Le maximum est celui de A, pas de λ.' },
         solution: '<p>On travaille à λ<sub>max</sub> = 470 nm.</p>' },
-      { type: 'choix', q: 'Pourquoi travaille-t-on à λ<sub>max</sub> ?', options: [{ id: 'ok', label: 'L\'absorbance y est la plus grande : les mesures sont plus précises' }, { id: 'c', label: 'C\'est la couleur de la solution' }, { id: 'l', label: 'C\'est là que la loi de Beer-Lambert est démontrée' }], bonne: 'ok', colonne: true,
-        indices: { c: 'λ<sub>max</sub> correspond à la couleur absorbée, la complémentaire de celle qu\'on voit.', l: 'La loi de Beer-Lambert vaut à toute longueur d\'onde (solutions diluées) ; λ<sub>max</sub> donne simplement les plus grandes absorbances.' },
-        solution: '<p>À λ<sub>max</sub>, A est la plus grande et varie le plus avec la concentration : meilleure précision.</p>' }] },
+      { type: 'choix', q: 'Pourquoi travaille-t-on à λ<sub>max</sub> ?', options: [{ id: 'ok', label: 'L\'absorbance y est la plus grande : les mesures sont plus précises' }, { id: 'c', label: 'C\'est la couleur de la solution' }, { id: 'l', label: 'C\'est là que la loi de Beer-Lambert est démontrée' }], bonne: 'ok', colonne: true,
+        indices: { c: 'λ<sub>max</sub> correspond à la couleur absorbée, la complémentaire de celle qu\'on voit.', l: 'La loi de Beer-Lambert vaut à toute longueur d\'onde (solutions diluées) ; λ<sub>max</sub> donne simplement les plus grandes absorbances.' },
+        solution: '<p>À λ<sub>max</sub>, A est la plus grande et varie le plus avec la concentration : meilleure précision.</p>' }] },
   ]);
   return carte;
 }
 
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p>λ<sub>max</sub> : longueur d'onde du <b>maximum de A</b>, lue en abscisse sous le sommet de la courbe A = f(λ).</p></div>
-    <div class="cle"><p>Couleur perçue : couleur complémentaire de celle de λ<sub>max</sub> (opposée sur le cercle). Permanganate : λ<sub>max</sub> = 520 nm (vert), solution magenta.</p></div>
-    <div class="cle"><p>Longueur d'onde de travail : λ<sub>max</sub>, où les mesures d'absorbance sont les plus précises.</p></div>
+  c_.ajouter(carte, `<div class="cle"><p>λ<sub>max</sub> : longueur d'onde du <b>maximum de A</b>, lue en abscisse sous le sommet de la courbe A = f(λ).</p></div>
+    <div class="cle"><p>Couleur perçue : couleur complémentaire de celle de λ<sub>max</sub> (opposée sur le cercle). Permanganate : λ<sub>max</sub> = 520 nm (vert), solution magenta.</p></div>
+    <div class="cle"><p>Longueur d'onde de travail : λ<sub>max</sub>, où les mesures d'absorbance sont les plus précises.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2_questions.html">Questions sur l'UV-visible →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#spectre">Fiche récapitulative</a></div>`);
   return carte;

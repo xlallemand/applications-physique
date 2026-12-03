@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 1 : liaison hydrogène — Méthodes physiques d'analyse</title>
+<title>Module 1 : liaison hydrogène — Méthodes physiques d'analyse</title>
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
 <link rel="stylesheet" href="ap.css">
@@ -21,7 +21,7 @@
   <div class="er-card">
     <span class="er-badge">MODULE 1 · COURS 3 / 3</span>
     <h2 class="er-titre">Liaison hydrogène</h2>
-    <p class="er-contexte">Dans un liquide ou un solide, les groupes –OH forment des <b>liaisons hydrogène</b> entre molécules : la bande O–H devient <b>large et forte</b> vers 3 300 cm<sup>−1</sup>. Dans un gaz, elle reste <b>fine</b> vers 3 600 cm<sup>−1</sup>.</p>
+    <p class="er-contexte">Dans un liquide ou un solide, les groupes –OH forment des <b>liaisons hydrogène</b> entre molécules : la bande O–H devient <b>large et forte</b> vers 3 300 cm<sup>−1</sup>. Dans un gaz, elle reste <b>fine</b> vers 3 600 cm<sup>−1</sup>.</p>
   </div>
   <div id="etapes"></div>
 </div>
@@ -64,27 +64,27 @@ function figLH() {
 function etape1(c_) {
   const carte = c_.carte('1. La liaison hydrogène élargit la bande O–H');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <p>Dans un groupe hydroxyle –OH, l'atome H porte une charge partielle δ+ et l'atome O une charge partielle δ−. L'atome H d'une molécule est attiré par l'atome O d'une molécule voisine : c'est une <b>liaison hydrogène</b> (LH).</p>
+      <p>Dans un groupe hydroxyle –OH, l'atome H porte une charge partielle δ+ et l'atome O une charge partielle δ−. L'atome H d'une molécule est attiré par l'atome O d'une molécule voisine : c'est une <b>liaison hydrogène</b> (LH).</p>
       ${figLH()}
       <div class="cle"><p>Les liaisons hydrogène existent dans les <b>liquides et les solides</b>, <b>mais pas dans les gaz</b> (molécules très éloignées).</p>
-        <p>Elles se voient bien en spectroscopie IR : <b>bande large et forte autour de 3 300 cm<sup>−1</sup></b>, qui peut se superposer à :</p>
-        <ul class="er-liste"><li>O–H libre : bande <b>fine et moyenne vers 3 600</b> cm<sup>−1</sup> ;</li><li>C–H : bandes vers 3 000 cm<sup>−1</sup>.</li></ul></div>
+        <p>Elles se voient bien en spectroscopie IR : <b>bande large et forte autour de 3 300 cm<sup>−1</sup></b>, qui peut se superposer à :</p>
+        <ul class="er-liste"><li>O–H libre : bande <b>fine et moyenne vers 3 600</b> cm<sup>−1</sup> ;</li><li>C–H : bandes vers 3 000 cm<sup>−1</sup>.</li></ul></div>
     </div>
-    ${exemple(`<p>Butan-1-ol en phase gazeuse (molécules très éloignées : pas de LH) : bande O–H <b>fine</b> vers 3 640 ${CM1}.</p>
+    ${exemple(`<p>Butan-1-ol en phase gazeuse (molécules très éloignées : pas de LH) : bande O–H <b>fine</b> vers 3 640 ${CM1}.</p>
       ${figIR([{ bandes: MOLS['butanol-g'].bandes }], { fraction: false, titre: 'Spectre IR du butan-1-ol en phase gazeuse', etiq: [{ s: 3640, t: 'O–H libre' }, { s: 2930, t: 'C–H' }] })}
-      <p>Butan-1-ol liquide (formation de LH) : bande O–H <b>large et forte</b> vers 3 330 ${CM1}.</p>
+      <p>Butan-1-ol liquide (formation de LH) : bande O–H <b>large et forte</b> vers 3 330 ${CM1}.</p>
       ${figIR([{ bandes: MOLS['butanol-l'].bandes }], { titre: 'Spectre IR du butan-1-ol liquide', etiq: [{ s: 3330, t: 'O–H lié' }, { s: 2930, t: 'C–H', dy: -8 }] })}`)}`);
   c_.aToi(carte, [
-    { titre: 'Gaz ou liquide ?', enonce: `<p>Voici deux spectres IR du propan-1-ol, l'un en solution (liquide), l'autre en phase gazeuse.</p>
+    { titre: 'Gaz ou liquide ?', enonce: `<p>Voici deux spectres IR du propan-1-ol, l'un en solution (liquide), l'autre en phase gazeuse.</p>
         <p><b>Spectre 1</b></p>${figIR([{ bandes: bandes(['oh-gaz', 'ch'], [[1460, .4], [1060, 1.1]], { graine: 3 }) }], { titre: 'Spectre 1' })}
         <p><b>Spectre 2</b></p>${figIR([{ bandes: bandes(['oh-cond', 'ch'], [[1460, .5], [1060, 1.2]], { graine: 3 }) }], { titre: 'Spectre 2' })}`,
       parties: [
-        { type: 'choix', q: 'Quel spectre est celui du propan-1-ol liquide ?', options: [opt('2', 'le spectre 2'), opt('1', 'le spectre 1')], bonne: '2',
-          indices: { 1: 'Dans le spectre 1, la bande O–H est fine vers 3 640 cm<sup>−1</sup> : O–H libre, sans liaison hydrogène, c\'est le gaz.' },
-          solution: '<p>Spectre 2 : bande O–H large et forte vers 3 300 cm<sup>−1</sup>, due aux liaisons hydrogène entre molécules, qui n\'existent que dans un liquide ou un solide.</p>' },
-        { type: 'choix', q: 'Dans le spectre 1, la bande O–H est fine et peu intense parce que :', options: [opt('lh', 'en phase gazeuse, les molécules ne forment pas de liaisons hydrogène'), opt('oh', 'la molécule a perdu son groupe –OH'), opt('ch', 'la bande O–H est cachée par les C–H')], bonne: 'lh', colonne: true,
-          indices: { oh: 'La bande vers 3 640 cm<sup>−1</sup> est bien celle de O–H : le groupe est toujours là.', ch: 'Les C–H sont vers 2 900 – 3 000 cm<sup>−1</sup>, la bande O–H est bien visible à 3 640.' },
-          solution: '<p>En phase gazeuse, les molécules sont très éloignées : pas de liaison hydrogène, la bande O–H est fine (O–H libre).</p>' }] },
+        { type: 'choix', q: 'Quel spectre est celui du propan-1-ol liquide ?', options: [opt('2', 'le spectre 2'), opt('1', 'le spectre 1')], bonne: '2',
+          indices: { 1: 'Dans le spectre 1, la bande O–H est fine vers 3 640 cm<sup>−1</sup> : O–H libre, sans liaison hydrogène, c\'est le gaz.' },
+          solution: '<p>Spectre 2 : bande O–H large et forte vers 3 300 cm<sup>−1</sup>, due aux liaisons hydrogène entre molécules, qui n\'existent que dans un liquide ou un solide.</p>' },
+        { type: 'choix', q: 'Dans le spectre 1, la bande O–H est fine et peu intense parce que :', options: [opt('lh', 'en phase gazeuse, les molécules ne forment pas de liaisons hydrogène'), opt('oh', 'la molécule a perdu son groupe –OH'), opt('ch', 'la bande O–H est cachée par les C–H')], bonne: 'lh', colonne: true,
+          indices: { oh: 'La bande vers 3 640 cm<sup>−1</sup> est bien celle de O–H : le groupe est toujours là.', ch: 'Les C–H sont vers 2 900 – 3 000 cm<sup>−1</sup>, la bande O–H est bien visible à 3 640.' },
+          solution: '<p>En phase gazeuse, les molécules sont très éloignées : pas de liaison hydrogène, la bande O–H est fine (O–H libre).</p>' }] },
   ]);
   return carte;
 }
@@ -99,17 +99,17 @@ function etape2(c_) {
   c_.ajouter(carte, `<div class="cours-bloc">
       <p>On enregistre le spectre de l'éthanol CH<sub>3</sub>–CH<sub>2</sub>–OH liquide, puis dilué dans deux solvants.</p>
     </div>
-    ${exemple(`<p><b>Éthanol liquide</b> : bande O–H associée (liée), large et forte vers 3 330 ${CM1} ; une petite bande O–H libre vers 3 630 ${CM1}.</p>
+    ${exemple(`<p><b>Éthanol liquide</b> : bande O–H associée (liée), large et forte vers 3 330 ${CM1} ; une petite bande O–H libre vers 3 630 ${CM1}.</p>
       ${figIR([{ bandes: ETH.liq }], { titre: 'Spectre IR de l\'éthanol liquide', etiq: [{ s: 3330, t: 'O–H associée' }, { s: 3630, t: 'O–H libre', dy: 30 }] })}
-      <p><b>Éthanol dilué dans le tétrachlorométhane</b> : dans ce solvant, les molécules d'éthanol ne font pas de liaisons hydrogène, car elles sont éloignées les unes des autres. Seule reste la bande fine O–H libre.</p>
+      <p><b>Éthanol dilué dans le tétrachlorométhane</b> : dans ce solvant, les molécules d'éthanol ne font pas de liaisons hydrogène, car elles sont éloignées les unes des autres. Seule reste la bande fine O–H libre.</p>
       ${figIR([{ bandes: ETH.ccl4 }], { titre: 'Spectre IR de l\'éthanol dilué dans le tétrachlorométhane', etiq: [{ s: 3640, t: 'O–H libre' }, { s: 2930, t: 'C–H' }] })}
-      <p><b>Éthanol dilué dans l'eau</b> : on retrouve la bande large et forte vers 3 300 ${CM1} : on voit les liaisons hydrogène de l'eau H<sub>2</sub>O.</p>`)}`);
+      <p><b>Éthanol dilué dans l'eau</b> : on retrouve la bande large et forte vers 3 300 ${CM1} : on voit les liaisons hydrogène de l'eau H<sub>2</sub>O.</p>`)}`);
   c_.aToi(carte, [
     { titre: 'Bande O–H et liaisons hydrogène', parties: [
-      { type: 'choix', q: 'Le spectre d\'un alcool montre une bande O–H <b>fine vers 3 620 cm<sup>−1</sup></b> et aucune bande large vers 3 300 cm<sup>−1</sup>. L\'alcool est :', options: [opt('g', 'en phase gazeuse (ou très dilué dans le tétrachlorométhane)'), opt('l', 'liquide pur'), opt('e', 'dilué dans l\'eau')], bonne: 'g', colonne: true,
-        indices: { l: 'Liquide pur : liaisons hydrogène, donc une bande large et forte vers 3 300 cm<sup>−1</sup>.', e: 'Dans l\'eau, on verrait la bande large des liaisons hydrogène de l\'eau.' },
-        solution: '<p>Seule la bande fine O–H libre : pas de liaison hydrogène, les molécules sont éloignées (gaz, ou dilution dans le tétrachlorométhane).</p>' },
-      { type: 'choix', q: 'La bande large et forte vers 3 300 cm<sup>−1</sup> peut se superposer :', options: [opt('ok', 'à la bande O–H libre (vers 3 600) et aux bandes C–H (vers 3 000)'), opt('co', 'à la bande C=O (vers 1 700)'), opt('e', 'aux bandes de l\'empreinte')], bonne: 'ok', colonne: true,
+      { type: 'choix', q: 'Le spectre d\'un alcool montre une bande O–H <b>fine vers 3 620 cm<sup>−1</sup></b> et aucune bande large vers 3 300 cm<sup>−1</sup>. L\'alcool est :', options: [opt('g', 'en phase gazeuse (ou très dilué dans le tétrachlorométhane)'), opt('l', 'liquide pur'), opt('e', 'dilué dans l\'eau')], bonne: 'g', colonne: true,
+        indices: { l: 'Liquide pur : liaisons hydrogène, donc une bande large et forte vers 3 300 cm<sup>−1</sup>.', e: 'Dans l\'eau, on verrait la bande large des liaisons hydrogène de l\'eau.' },
+        solution: '<p>Seule la bande fine O–H libre : pas de liaison hydrogène, les molécules sont éloignées (gaz, ou dilution dans le tétrachlorométhane).</p>' },
+      { type: 'choix', q: 'La bande large et forte vers 3 300 cm<sup>−1</sup> peut se superposer :', options: [opt('ok', 'à la bande O–H libre (vers 3 600) et aux bandes C–H (vers 3 000)'), opt('co', 'à la bande C=O (vers 1 700)'), opt('e', 'aux bandes de l\'empreinte')], bonne: 'ok', colonne: true,
         indices: { co: 'La bande C=O est vers 1 700 cm<sup>−1</sup>, loin de 3 300.', e: 'L\'empreinte est sous 1 500 cm<sup>−1</sup>, loin de 3 300.' },
         solution: '<p>Large, elle s\'étend vers 3 600 (O–H libre) et vers 3 000 (C–H).</p>' }] },
   ]);
@@ -119,8 +119,8 @@ function etape2(c_) {
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
   c_.ajouter(carte, `<div class="cle"><p>Le groupe –OH forme des <b>liaisons hydrogène</b> entre molécules, dans les liquides et les solides, <b>pas dans les gaz</b>.</p></div>
-    <div class="cle"><p>O–H <b>lié</b> (liaisons hydrogène, phase condensée) : bande <b>large et forte</b> vers 3 200 – 3 400 cm<sup>−1</sup>.<br>O–H <b>libre</b> (phase gazeuse, ou molécules éloignées) : bande <b>fine et moyenne</b> vers 3 600 cm<sup>−1</sup>.</p></div>
-    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1_simulation.html">Atelier : spectres IR →</a>
+    <div class="cle"><p>O–H <b>lié</b> (liaisons hydrogène, phase condensée) : bande <b>large et forte</b> vers 3 200 – 3 400 cm<sup>−1</sup>.<br>O–H <b>libre</b> (phase gazeuse, ou molécules éloignées) : bande <b>fine et moyenne</b> vers 3 600 cm<sup>−1</sup>.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1_simulation.html">Atelier : spectres IR →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#liaison-h">Fiche récapitulative</a></div>`);
   return carte;
 }

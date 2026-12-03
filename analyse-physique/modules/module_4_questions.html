@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 4 : problèmes — Méthodes physiques d'analyse</title>
+<title>Module 4 : problèmes — Méthodes physiques d'analyse</title>
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
 <link rel="stylesheet" href="ap.css">
@@ -33,60 +33,60 @@ const { o, fq, fmt, cs, sci, proche, fr, demo, hasard, CALC, MOLL, LMOL } = AP;
 
 // partie a commune : par quoi commencer ?
 function commencer(autres) {
-  return fq.choix('a) Par quoi commences-tu ?', [o('ok', 'Calculer la concentration inconnue à partir de la mesure et de la droite d\'étalonnage')].concat(autres.map(([id, t]) => o(id, t))), 'ok',
-    { colonne: true, indices: Object.fromEntries(autres.map(([id]) => [id, 'Le réflexe : calcule d\'abord la concentration inconnue (c = A / k ou σ / k, × f s\'il y a eu dilution) ; la réponse vient ensuite.'])),
-      solution: '<p>La concentration inconnue d\'abord : c\'est la clé de la réponse.</p>' });
+  return fq.choix('a) Par quoi commences-tu ?', [o('ok', 'Calculer la concentration inconnue à partir de la mesure et de la droite d\'étalonnage')].concat(autres.map(([id, t]) => o(id, t))), 'ok',
+    { colonne: true, indices: Object.fromEntries(autres.map(([id]) => [id, 'Le réflexe : calcule d\'abord la concentration inconnue (c = A / k ou σ / k, × f s\'il y a eu dilution) ; la réponse vient ensuite.'])),
+      solution: '<p>La concentration inconnue d\'abord : c\'est la clé de la réponse.</p>' });
 }
 const nb = (q, label, valeur, unite, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite: unite + CALC, rel: .02, signe: false }, opts);
 
 function dakin() {
   const A = hasard([.142, .148, .156, .171]), k = 2.30e3, M = 158.0, c = A / k, m = c * M * .100 * 1e3, ok = Math.abs(m - 1.0) / 1.0 <= .1;
-  return { theme: 'Solution de Dakin', enonce: `<p>Étiquette d'une solution de Dakin : 0,0010 g de permanganate de potassium KMnO<sub>4</sub> pour 100 mL. Étalonnage à 520 nm : A = k × c avec k = 2,30 × 10<sup>3</sup> ${LMOL}. Le Dakin a une absorbance A = ${fmt(A)}. M(KMnO<sub>4</sub>) = 158,0 g·mol<sup>−1</sup>.</p><p><b>Le Dakin est-il conforme à l'étiquette (à 10 % près) ?</b></p>`,
+  return { theme: 'Solution de Dakin', enonce: `<p>Étiquette d'une solution de Dakin : 0,0010 g de permanganate de potassium KMnO<sub>4</sub> pour 100 mL. Étalonnage à 520 nm : A = k × c avec k = 2,30 × 10<sup>3</sup> ${LMOL}. Le Dakin a une absorbance A = ${fmt(A)}. M(KMnO<sub>4</sub>) = 158,0 g·mol<sup>−1</sup>.</p><p><b>Le Dakin est-il conforme à l'étiquette (à 10 % près) ?</b></p>`,
     parties: [commencer([['m', 'Calculer la masse de KMnO<sub>4</sub> annoncée par l\'étiquette en mol'], ['cmp', 'Comparer directement A à 0,0010']]),
       nb('b) Calcule la masse de KMnO<sub>4</sub> contenue dans 100 mL de Dakin, en mg (3 chiffres significatifs). Conclus.', 'm =', m, 'mg', {
-        diag: v => (proche(v, c * 1e3, .05) ? 'Ça ressemble à c : passe à la concentration massique c<sub>m</sub> = c × M, puis m = c<sub>m</sub> × V.' : proche(v, m * 10, .03) ? 'V = 100 mL = 0,100 L.' : proche(v, A * k * M * .1 * 1e3, .05) ? 'c = A / k : on divise.' : 'c = A / k ; c<sub>m</sub> = c × M ; m = c<sub>m</sub> × V (V = 0,100 L).'),
-        solution: demo(['> la concentration d\'abord :', `c = ${fr('A', 'k')}`, `= ${fr(fmt(A), '2,30 × 10<sup>3</sup>')}`, `≈ ${sci(c, 3)} ${MOLL}`, '> ensuite, la masse :', 'c<sub>m</sub> = c × M', `= ${sci(c, 3)} × 158,0`, `≈ ${sci(c * M, 3)} g·L<sup>−1</sup>`, 'm = c<sub>m</sub> × V', `= ${sci(c * M, 3)} × 0,100`, `≈ ${sci(m * 1e-3, 3)} g`, `= ${cs(m, 3)} mg`, `> ${cs(m, 3)} mg pour 1,0 mg annoncé : ${ok ? 'conforme (écart inférieur à 10 %)' : 'non conforme (écart supérieur à 10 %)'}`]) })] };
+        diag: v => (proche(v, c * 1e3, .05) ? 'Ça ressemble à c : passe à la concentration massique c<sub>m</sub> = c × M, puis m = c<sub>m</sub> × V.' : proche(v, m * 10, .03) ? 'V = 100 mL = 0,100 L.' : proche(v, A * k * M * .1 * 1e3, .05) ? 'c = A / k : on divise.' : 'c = A / k ; c<sub>m</sub> = c × M ; m = c<sub>m</sub> × V (V = 0,100 L).'),
+        solution: demo(['> la concentration d\'abord :', `c = ${fr('A', 'k')}`, `= ${fr(fmt(A), '2,30 × 10<sup>3</sup>')}`, `≈ ${sci(c, 3)} ${MOLL}`, '> ensuite, la masse :', 'c<sub>m</sub> = c × M', `= ${sci(c, 3)} × 158,0`, `≈ ${sci(c * M, 3)} g·L<sup>−1</sup>`, 'm = c<sub>m</sub> × V', `= ${sci(c * M, 3)} × 0,100`, `≈ ${sci(m * 1e-3, 3)} g`, `= ${cs(m, 3)} mg`, `> ${cs(m, 3)} mg pour 1,0 mg annoncé : ${ok ? 'conforme (écart inférieur à 10 %)' : 'non conforme (écart supérieur à 10 %)'}`]) })] };
 }
 function serum() {
   const cr = hasard([.150, .154, .160]), f = 20, k = 12.6, sd = k * cr * 1e3 / f, cd = sd / k, cc = cd * f / 1e3, cm = cc * 58.5;
-  return { theme: 'Sérum physiologique', enonce: `<p>Un sérum physiologique est annoncé à 0,90 % en masse de chlorure de sodium, soit 9,0 g·L<sup>−1</sup>. On le dilue 20 fois, puis on mesure la conductivité de la solution diluée : σ = ${cs(sd, 3)} mS·m<sup>−1</sup>. Droite d'étalonnage : σ = 12,6 × c (σ en mS·m<sup>−1</sup>, c en mmol·L<sup>−1</sup>). M(NaCl) = 58,5 g·mol<sup>−1</sup>.</p><p><b>Le sérum est-il conforme (à 5 % près) ?</b></p>`,
+  return { theme: 'Sérum physiologique', enonce: `<p>Un sérum physiologique est annoncé à 0,90 % en masse de chlorure de sodium, soit 9,0 g·L<sup>−1</sup>. On le dilue 20 fois, puis on mesure la conductivité de la solution diluée : σ = ${cs(sd, 3)} mS·m<sup>−1</sup>. Droite d'étalonnage : σ = 12,6 × c (σ en mS·m<sup>−1</sup>, c en mmol·L<sup>−1</sup>). M(NaCl) = 58,5 g·mol<sup>−1</sup>.</p><p><b>Le sérum est-il conforme (à 5 % près) ?</b></p>`,
     parties: [commencer([['m', 'Convertir 0,90 % en mol·L<sup>−1</sup>'], ['cmp', 'Diviser 9,0 g·L<sup>−1</sup> par 20']]),
       nb('b) Calcule la concentration massique en NaCl du sérum (3 chiffres significatifs). Conclus.', 'c<sub>m</sub> =', cm, 'g·L<sup>−1</sup>', {
-        diag: v => (proche(v, cm / f, .03) ? 'Le sérum a été dilué 20 fois : multiplie par f = 20.' : proche(v, cm * 1e3, .03) ? 'c est en mmol·L<sup>−1</sup> : convertis en mol·L<sup>−1</sup> avant c<sub>m</sub> = c × M.' : 'c<sub>diluée</sub> = σ / k ; c = 20 × c<sub>diluée</sub> ; c<sub>m</sub> = c × M.'),
-        solution: demo(['> la concentration d\'abord :', `c<sub>diluée</sub> = ${fr('σ', 'k')}`, `= ${fr(cs(sd, 3), '12,6')}`, `≈ ${cs(cd, 3)} mmol·L<sup>−1</sup>`, 'c = 20 × c<sub>diluée</sub>', `≈ ${cs(cd * f, 3)} mmol·L<sup>−1</sup>`, `= ${cs(cc, 3)} ${MOLL}`, '> ensuite, la concentration massique :', 'c<sub>m</sub> = c × M', `= ${cs(cc, 3)} × 58,5`, `≈ ${cs(cm, 3)} g·L<sup>−1</sup>`, `> ${cs(cm, 3)} g·L<sup>−1</sup> pour 9,0 annoncés : ${Math.abs(cm - 9) / 9 <= .05 ? 'conforme' : 'non conforme'}`]) })] };
+        diag: v => (proche(v, cm / f, .03) ? 'Le sérum a été dilué 20 fois : multiplie par f = 20.' : proche(v, cm * 1e3, .03) ? 'c est en mmol·L<sup>−1</sup> : convertis en mol·L<sup>−1</sup> avant c<sub>m</sub> = c × M.' : 'c<sub>diluée</sub> = σ / k ; c = 20 × c<sub>diluée</sub> ; c<sub>m</sub> = c × M.'),
+        solution: demo(['> la concentration d\'abord :', `c<sub>diluée</sub> = ${fr('σ', 'k')}`, `= ${fr(cs(sd, 3), '12,6')}`, `≈ ${cs(cd, 3)} mmol·L<sup>−1</sup>`, 'c = 20 × c<sub>diluée</sub>', `≈ ${cs(cd * f, 3)} mmol·L<sup>−1</sup>`, `= ${cs(cc, 3)} ${MOLL}`, '> ensuite, la concentration massique :', 'c<sub>m</sub> = c × M', `= ${cs(cc, 3)} × 58,5`, `≈ ${cs(cm, 3)} g·L<sup>−1</sup>`, `> ${cs(cm, 3)} g·L<sup>−1</sup> pour 9,0 annoncés : ${Math.abs(cm - 9) / 9 <= .05 ? 'conforme' : 'non conforme'}`]) })] };
 }
 function nitrates() {
   const A = hasard([.58, .72, .86, .94]), k = 1.6e-2, cm = A / k;
-  return { theme: 'Eau de puits', enonce: `<p>La norme de potabilité impose moins de 50 mg d'ions nitrate par litre. Droite d'étalonnage : A = ${fmt(k)} × c<sub>m</sub> (c<sub>m</sub> en mg·L<sup>−1</sup>). L'eau du puits donne A = ${fmt(A)}.</p><p><b>Peut-on boire cette eau ?</b></p>`,
+  return { theme: 'Eau de puits', enonce: `<p>La norme de potabilité impose moins de 50 mg d'ions nitrate par litre. Droite d'étalonnage : A = ${fmt(k)} × c<sub>m</sub> (c<sub>m</sub> en mg·L<sup>−1</sup>). L'eau du puits donne A = ${fmt(A)}.</p><p><b>Peut-on boire cette eau ?</b></p>`,
     parties: [commencer([['n', 'Calculer l\'absorbance d\'une eau à 50 mg·L<sup>−1</sup>, puis comparer'], ['m', 'Calculer la masse d\'eau à boire']]),
       nb('b) Calcule la concentration massique en ions nitrate de l\'eau. Conclus.', 'c<sub>m</sub> =', cm, 'mg·L<sup>−1</sup>', { rel: .015,
-        diag: v => (proche(v, A * k, .03) ? 'c<sub>m</sub> = A / k : on divise.' : 'c<sub>m</sub> = A / k.'),
-        solution: demo([`c<sub>m</sub> = ${fr('A', 'k')}`, `= ${fr(fmt(A), fmt(k))}`, `≈ ${cs(cm, 2)} mg·L<sup>−1</sup>`, `> ${cm < 50 ? 'moins de 50 mg·L<sup>−1</sup> : eau potable (pour les nitrates)' : 'plus de 50 mg·L<sup>−1</sup> : eau non potable'}`]) })] };
+        diag: v => (proche(v, A * k, .03) ? 'c<sub>m</sub> = A / k : on divise.' : 'c<sub>m</sub> = A / k.'),
+        solution: demo([`c<sub>m</sub> = ${fr('A', 'k')}`, `= ${fr(fmt(A), fmt(k))}`, `≈ ${cs(cm, 2)} mg·L<sup>−1</sup>`, `> ${cm < 50 ? 'moins de 50 mg·L<sup>−1</sup> : eau potable (pour les nitrates)' : 'plus de 50 mg·L<sup>−1</sup> : eau non potable'}`]) })] };
 }
 function bonbon() {
   const A = hasard([.48, .52, .61]), k = .130, M = 792.8, c = A / k, m = c * 1e-6 * M * .100 * 1e3;
-  return { theme: 'Colorant d\'un bonbon', enonce: `<p>Un bonbon bleu est dissous dans de l'eau : on obtient 100,0 mL de solution, d'absorbance A = ${fmt(A)} à 630 nm. Droite d'étalonnage du colorant bleu brillant E133 : A = 0,130 × c (c en µmol·L<sup>−1</sup>). M(E133) = 792,8 g·mol<sup>−1</sup>.</p><p><b>Quelle masse de colorant un bonbon contient-il ?</b></p>`,
+  return { theme: 'Colorant d\'un bonbon', enonce: `<p>Un bonbon bleu est dissous dans de l'eau : on obtient 100,0 mL de solution, d'absorbance A = ${fmt(A)} à 630 nm. Droite d'étalonnage du colorant bleu brillant E133 : A = 0,130 × c (c en µmol·L<sup>−1</sup>). M(E133) = 792,8 g·mol<sup>−1</sup>.</p><p><b>Quelle masse de colorant un bonbon contient-il ?</b></p>`,
     parties: [commencer([['m', 'Multiplier A par la masse molaire'], ['d', 'Chercher la dose journalière admissible']]),
       nb('b) Calcule la masse de colorant dans un bonbon, en mg (2 chiffres significatifs).', 'm =', m, 'mg', { rel: .03, affiche: cs(m, 2),
-        diag: v => (proche(v, m * 1e3, .05) ? 'c est en µmol·L<sup>−1</sup> : 1 µmol = 10<sup>−6</sup> mol.' : proche(v, m * 10, .05) ? 'V = 100,0 mL = 0,1000 L.' : 'c = A / k (en µmol·L<sup>−1</sup>) ; c<sub>m</sub> = c × M ; m = c<sub>m</sub> × V.'),
-        solution: demo(['> la concentration d\'abord :', `c = ${fr('A', 'k')}`, `= ${fr(fmt(A), '0,130')}`, `≈ ${cs(c, 3)} µmol·L<sup>−1</sup>`, `= ${sci(c * 1e-6, 3)} ${MOLL}`, '> ensuite, la masse :', 'c<sub>m</sub> = c × M', `= ${sci(c * 1e-6, 3)} × 792,8`, `≈ ${sci(c * 1e-6 * M, 3)} g·L<sup>−1</sup>`, 'm = c<sub>m</sub> × V', `= ${sci(c * 1e-6 * M, 3)} × 0,1000`, `≈ ${sci(m * 1e-3, 2)} g`, `= ${cs(m, 2)} mg`]) })] };
+        diag: v => (proche(v, m * 1e3, .05) ? 'c est en µmol·L<sup>−1</sup> : 1 µmol = 10<sup>−6</sup> mol.' : proche(v, m * 10, .05) ? 'V = 100,0 mL = 0,1000 L.' : 'c = A / k (en µmol·L<sup>−1</sup>) ; c<sub>m</sub> = c × M ; m = c<sub>m</sub> × V.'),
+        solution: demo(['> la concentration d\'abord :', `c = ${fr('A', 'k')}`, `= ${fr(fmt(A), '0,130')}`, `≈ ${cs(c, 3)} µmol·L<sup>−1</sup>`, `= ${sci(c * 1e-6, 3)} ${MOLL}`, '> ensuite, la masse :', 'c<sub>m</sub> = c × M', `= ${sci(c * 1e-6, 3)} × 792,8`, `≈ ${sci(c * 1e-6 * M, 3)} g·L<sup>−1</sup>`, 'm = c<sub>m</sub> × V', `= ${sci(c * 1e-6 * M, 3)} × 0,1000`, `≈ ${sci(m * 1e-3, 2)} g`, `= ${cs(m, 2)} mg`]) })] };
 }
 function diiode() {
   const Ad = hasard([.63, .72, .81]), k = 9.0e-4, f = 10, M = 253.8, cd = Ad / k, c = cd * f * 1e-6, cm = c * M;
-  return { theme: 'Antiseptique au diiode', enonce: `<p>Une solution antiseptique est annoncée à 2,0 g de diiode par litre. On la dilue 10 fois ; la solution diluée a une absorbance A = ${fmt(Ad)} à 470 nm. Droite d'étalonnage : A = 9,0 × 10<sup>−4</sup> × c (c en µmol·L<sup>−1</sup>). M(I<sub>2</sub>) = 253,8 g·mol<sup>−1</sup>.</p><p><b>L'antiseptique est-il conforme (à 10 % près) ?</b></p>`,
+  return { theme: 'Antiseptique au diiode', enonce: `<p>Une solution antiseptique est annoncée à 2,0 g de diiode par litre. On la dilue 10 fois ; la solution diluée a une absorbance A = ${fmt(Ad)} à 470 nm. Droite d'étalonnage : A = 9,0 × 10<sup>−4</sup> × c (c en µmol·L<sup>−1</sup>). M(I<sub>2</sub>) = 253,8 g·mol<sup>−1</sup>.</p><p><b>L'antiseptique est-il conforme (à 10 % près) ?</b></p>`,
     parties: [commencer([['m', 'Calculer la masse de diiode dans le flacon'], ['cmp', 'Diviser 2,0 g·L<sup>−1</sup> par la masse molaire et comparer à A']]),
       nb('b) Calcule la concentration massique en diiode de l\'antiseptique (2 chiffres significatifs). Conclus.', 'c<sub>m</sub> =', cm, 'g·L<sup>−1</sup>', { rel: .03, affiche: cs(cm, 2),
-        diag: v => (proche(v, cm / f, .05) ? 'L\'antiseptique a été dilué 10 fois : multiplie par f = 10.' : proche(v, cm * 1e6, .05) || proche(v, cm * 1e3, .05) ? 'c est en µmol·L<sup>−1</sup> : 1 µmol = 10<sup>−6</sup> mol.' : 'c<sub>diluée</sub> = A / k ; c = 10 × c<sub>diluée</sub> ; c<sub>m</sub> = c × M.'),
-        solution: demo(['> la concentration d\'abord :', `c<sub>diluée</sub> = ${fr('A', 'k')}`, `= ${fr(fmt(Ad), '9,0 × 10<sup>−4</sup>')}`, `= ${fmt(Math.round(cd))} µmol·L<sup>−1</sup>`, 'c = 10 × c<sub>diluée</sub>', `= ${fmt(Math.round(cd * 10))} µmol·L<sup>−1</sup>`, `= ${sci(c, 2)} ${MOLL}`, '> ensuite, la concentration massique :', 'c<sub>m</sub> = c × M', `= ${sci(c, 2)} × 253,8`, `≈ ${cs(cm, 2)} g·L<sup>−1</sup>`, `> ${cs(cm, 2)} g·L<sup>−1</sup> pour 2,0 annoncés : ${Math.abs(cm - 2) / 2 <= .1 ? 'conforme' : 'non conforme'}`]) })] };
+        diag: v => (proche(v, cm / f, .05) ? 'L\'antiseptique a été dilué 10 fois : multiplie par f = 10.' : proche(v, cm * 1e6, .05) || proche(v, cm * 1e3, .05) ? 'c est en µmol·L<sup>−1</sup> : 1 µmol = 10<sup>−6</sup> mol.' : 'c<sub>diluée</sub> = A / k ; c = 10 × c<sub>diluée</sub> ; c<sub>m</sub> = c × M.'),
+        solution: demo(['> la concentration d\'abord :', `c<sub>diluée</sub> = ${fr('A', 'k')}`, `= ${fr(fmt(Ad), '9,0 × 10<sup>−4</sup>')}`, `= ${fmt(Math.round(cd))} µmol·L<sup>−1</sup>`, 'c = 10 × c<sub>diluée</sub>', `= ${fmt(Math.round(cd * 10))} µmol·L<sup>−1</sup>`, `= ${sci(c, 2)} ${MOLL}`, '> ensuite, la concentration massique :', 'c<sub>m</sub> = c × M', `= ${sci(c, 2)} × 253,8`, `≈ ${cs(cm, 2)} g·L<sup>−1</sup>`, `> ${cs(cm, 2)} g·L<sup>−1</sup> pour 2,0 annoncés : ${Math.abs(cm - 2) / 2 <= .1 ? 'conforme' : 'non conforme'}`]) })] };
 }
 
 AP.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 4 · PROBLÈMES', titre: 'La concentration d\'abord', nombre: 5,
-  intro: '<p class="er-contexte">Cinq problèmes de contrôle qualité, posés comme au bac. Pour chacun : par quoi commences-tu ? Puis le calcul jusqu\'à la réponse. Les mesures changent à chaque série.</p>',
+  intro: '<p class="er-contexte">Cinq problèmes de contrôle qualité, posés comme au bac. Pour chacun : par quoi commences-tu ? Puis le calcul jusqu\'à la réponse. Les mesures changent à chaque série.</p>',
   questions: () => [dakin(), serum(), nitrates(), bonbon(), diiode()],
   revoir: { href: 'module_4_cours.html', label: 'Revoir le cours' },
-  suite: { href: 'module_5.html', label: 'Module 5 : exercices →' },
+  suite: { href: 'module_5.html', label: 'Module 5 : exercices →' },
 });
 AP.menu('module_4_questions');
 </script>

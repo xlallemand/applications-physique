@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 2 : fiche récapitulative — Méthodes physiques d'analyse</title>
+<title>Module 2 : fiche récapitulative — Méthodes physiques d'analyse</title>
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
 <link rel="stylesheet" href="ap.css">
@@ -25,7 +25,7 @@ document.getElementById('fiche').innerHTML = `
 
   <section class="er-card" id="couleur">
     <h3 class="cours-titre">Couleur d'une solution</h3>
-    <div class="cle"><p>Visible : 400 – 800 nm ; UV : 200 – 400 nm. Spectre d'absorption UV-visible : A = f(λ) ; l'absorbance A est <b>sans unité</b>.</p></div>
+    <div class="cle"><p>Visible : 400 – 800 nm ; UV : 200 – 400 nm. Spectre d'absorption UV-visible : A = f(λ) ; l'absorbance A est <b>sans unité</b>.</p></div>
     <div class="ap-fiche-ir">${fig(W => svgVisible(W))}</div>
     <div class="cle"><p>Une solution qui absorbe une couleur prend la <b>couleur complémentaire</b>, diamétralement opposée sur le cercle chromatique. Une espèce qui n'absorbe pas dans le visible est <b>incolore</b>.</p></div>
     <div class="ap-fiche-ir">${fig(W => `<div class="ap-cercle-zone">${svgCercle(Math.min(W, 320), {})}</div>`)}</div>
@@ -35,10 +35,10 @@ document.getElementById('fiche').innerHTML = `
 
   <section class="er-card" id="spectre">
     <h3 class="cours-titre">Spectre d'absorption et longueur d'onde de travail</h3>
-    <div class="cle"><p>λ<sub>max</sub> : longueur d'onde du <b>maximum de A</b> (pas la plus grande λ du graphique), lue en abscisse sous le sommet de la courbe.</p>
-      <p>Couleur perçue : complémentaire de la couleur de λ<sub>max</sub>.</p>
-      <p>Longueur d'onde de travail : <b>λ<sub>max</sub></b>, où A est la plus grande : mesures les plus précises.</p></div>
-    <div class="ap-fiche-ir">${figUV({ f: fMnO4, lmin: 300, lmax: 800, amax: 1.6, pasA: .4, arc: true, lmaxi: 520, titre: 'Spectre d\'absorption du permanganate de potassium : maximum à 520 nm' })}</div>
+    <div class="cle"><p>λ<sub>max</sub> : longueur d'onde du <b>maximum de A</b> (pas la plus grande λ du graphique), lue en abscisse sous le sommet de la courbe.</p>
+      <p>Couleur perçue : complémentaire de la couleur de λ<sub>max</sub>.</p>
+      <p>Longueur d'onde de travail : <b>λ<sub>max</sub></b>, où A est la plus grande : mesures les plus précises.</p></div>
+    <div class="ap-fiche-ir">${figUV({ f: fMnO4, lmin: 300, lmax: 800, amax: 1.6, pasA: .4, arc: true, lmaxi: 520, titre: 'Spectre d\'absorption du permanganate de potassium : maximum à 520 nm' })}</div>
     <div class="som-defile"><table class="som-tab"><thead><tr><th>Permanganate de potassium</th><th>Valeur</th></tr></thead>
       <tbody><tr><td>λ<sub>max</sub></td><td>520 nm (vert)</td></tr><tr><td>Couleur perçue</td><td>magenta (violet)</td></tr><tr><td>Réglage du spectrophotomètre</td><td>520 nm</td></tr></tbody></table></div>
   </section>

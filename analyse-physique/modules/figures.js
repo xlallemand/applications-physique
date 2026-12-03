@@ -120,7 +120,7 @@
     } else {
       for (let i = 0; i < 6; i++) { const a = (i * 30 - 90) * Math.PI / 180, r = R0 - 6; s += `<line x1="${f1(c + r * Math.cos(a))}" y1="${f1(c + r * Math.sin(a))}" x2="${f1(c - r * Math.cos(a))}" y2="${f1(c - r * Math.sin(a))}" stroke="${ENCRE2}" stroke-width="1"/>`; }
     }
-    return `<svg viewBox="0 0 ${S} ${S}" width="${S}" height="${S}" class="ap-figure ap-cercle" style="max-width:${S}px" role="img" aria-label="Cercle chromatique : deux couleurs diamétralement opposées sont complémentaires">${s}</svg>`;
+    return `<svg viewBox="0 0 ${S} ${S}" width="${S}" height="${S}" class="ap-figure ap-cercle" style="max-width:${S}px" role="img" aria-label="Cercle chromatique : deux couleurs diamétralement opposées sont complémentaires">${s}</svg>`;
   }
 
   /* ---------- Domaine visible ---------- */
@@ -133,7 +133,7 @@
     s += T(g / 2 + 1, 31, 'UV', { g: 800, c: ENCRE, t: 12 }) + T(W - d / 2, 31, 'IR', { g: 800, c: ENCRE, t: 12 });
     [400, 500, 600, 700, 800].forEach(l => { s += `<line x1="${f1(X(l))}" y1="40" x2="${f1(X(l))}" y2="46" stroke="${ENCRE}"/>` + T(X(l), 59, `${l} nm`, { t: 10.5 }); });
     s += fl(g, 70, W - 8, 70, ENCRE, { ep: 1.2, lt: 7 }) + T(W - 14, 66, 'λ', { g: 800, c: ENCRE, t: 12 });
-    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="ap-figure" role="img" aria-label="Domaine visible : de 400 nm (violet) à 800 nm (rouge), ultraviolet en dessous, infrarouge au-dessus">${s}</svg>`;
+    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="ap-figure" role="img" aria-label="Domaine visible : de 400 nm (violet) à 800 nm (rouge), ultraviolet en dessous, infrarouge au-dessus">${s}</svg>`;
   }
 
   /* ---------- Droite d'étalonnage ---------- */

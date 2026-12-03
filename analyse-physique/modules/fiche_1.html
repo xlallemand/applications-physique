@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 1 : fiche récapitulative — Méthodes physiques d'analyse</title>
+<title>Module 1 : fiche récapitulative — Méthodes physiques d'analyse</title>
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
 <link rel="stylesheet" href="ap.css">
@@ -25,30 +25,30 @@ document.getElementById('fiche').innerHTML = `
   <section class="er-card" id="principe">
     <h3 class="cours-titre">Principe et nombre d'onde</h3>
     <div class="cle"><p>Une molécule absorbe les radiations IR dont l'énergie correspond à la vibration de ses liaisons. Chaque type de liaison absorbe dans un domaine de nombres d'onde qui lui est propre.</p></div>
-    <div class="cle"><p class="som-formule">σ = ${fr('1', 'λ')}</p><p>σ en cm<sup>−1</sup> si λ est en cm (1 µm = 10<sup>−4</sup> cm). Domaine utilisé : 4 000 à 400 cm<sup>−1</sup> (λ de 2,5 à 25 µm).</p></div>
+    <div class="cle"><p class="som-formule">σ = ${fr('1', 'λ')}</p><p>σ en cm<sup>−1</sup> si λ est en cm (1 µm = 10<sup>−4</sup> cm). Domaine utilisé : 4 000 à 400 cm<sup>−1</sup> (λ de 2,5 à 25 µm).</p></div>
     <div class="som-defile"><table class="som-tab"><thead><tr><th>Exemple</th><th>Valeur</th></tr></thead>
       <tbody><tr><td>λ = 5,80 µm = 5,80 × 10<sup>−4</sup> cm</td><td>σ = 1 / λ ≈ 1 720 cm<sup>−1</sup> (C=O)</td></tr></tbody></table></div>
   </section>
 
   <section class="er-card" id="lire">
     <h3 class="cours-titre">Lire un spectre IR</h3>
-    <div class="cle"><p>En ordonnée : la transmittance T (en %) ; une bande d'absorption est un « creux ». En abscisse : le nombre d'onde σ, <b>décroissant</b> de gauche à droite.</p>
-      <p>Pour chaque bande : position (cm<sup>−1</sup>), largeur (fine ou large), intensité (forte, moyenne, faible), comparées à la table IR. Sous 1 500 cm<sup>−1</sup> : <b>empreinte</b> de la molécule, non exploitée.</p></div>
+    <div class="cle"><p>En ordonnée : la transmittance T (en %) ; une bande d'absorption est un « creux ». En abscisse : le nombre d'onde σ, <b>décroissant</b> de gauche à droite.</p>
+      <p>Pour chaque bande : position (cm<sup>−1</sup>), largeur (fine ou large), intensité (forte, moyenne, faible), comparées à la table IR. Sous 1 500 cm<sup>−1</sup> : <b>empreinte</b> de la molécule, non exploitée.</p></div>
     <div class="ap-fiche-ir">${figIR([{ bandes: MOLS['propanone-g'].bandes }], { titre: 'Spectre IR de la propanone en phase gazeuse', etiq: [{ s: 1738, t: 'C=O' }, { s: 2975, t: 'C–H' }], zones: [{ de: 400, a: 1500, coul: COUL.inc }] })}</div>
     ${tableIRHTML({ compact: true })}
-    <div class="cle"><p><b>À reconnaître</b> : C=O fine et forte vers 1 700 – 1 750 cm<sup>−1</sup> ; C–H multiples vers 2 900 – 3 100 cm<sup>−1</sup> (et 2 700 – 2 800 pour un aldéhyde) ; O–H d'acide très large de 2 500 à 3 200 cm<sup>−1</sup>.</p></div>
+    <div class="cle"><p><b>À reconnaître</b> : C=O fine et forte vers 1 700 – 1 750 cm<sup>−1</sup> ; C–H multiples vers 2 900 – 3 100 cm<sup>−1</sup> (et 2 700 – 2 800 pour un aldéhyde) ; O–H d'acide très large de 2 500 à 3 200 cm<sup>−1</sup>.</p></div>
   </section>
 
   <section class="er-card" id="liaison-h">
     <h3 class="cours-titre">Liaison hydrogène</h3>
-    <div class="cle"><p>Phase gazeuse : O–H libre, bande <b>fine</b> vers 3 600 – 3 650 cm<sup>−1</sup>.</p>
-      <p>Phase condensée (liquide, solide) : les groupes O–H sont liés par des <b>liaisons hydrogène</b>, qui affaiblissent la liaison O–H : bande <b>large et forte</b>, décalée vers 3 200 – 3 400 cm<sup>−1</sup>.</p></div>
+    <div class="cle"><p>Phase gazeuse : O–H libre, bande <b>fine</b> vers 3 600 – 3 650 cm<sup>−1</sup>.</p>
+      <p>Phase condensée (liquide, solide) : les groupes O–H sont liés par des <b>liaisons hydrogène</b>, qui affaiblissent la liaison O–H : bande <b>large et forte</b>, décalée vers 3 200 – 3 400 cm<sup>−1</sup>.</p></div>
     <div class="ap-fiche-ir">${figIR([{ bandes: MOLS['butanol-g'].bandes, coul: '#8d8f94', tirets: true, ep: 1.4 }, { bandes: MOLS['butanol-l'].bandes }], { titre: 'Spectres IR du butan-1-ol gazeux (tirets) et liquide', etiq: [{ s: 3640, t: 'gaz', c: 0 }, { s: 3330, t: 'liquide', c: 1 }] })}</div>
   </section>
 
   <div class="er-actions som-fiche-liens">
     <a class="btn-secondary" href="module_1a_cours.html">Revoir les cours</a>
-    <a class="btn-secondary" href="module_1_simulation.html">Atelier : spectres IR</a>
+    <a class="btn-secondary" href="module_1_simulation.html">Atelier : spectres IR</a>
     <a class="btn-primary" href="module_1_questions.html">Questions sur la spectroscopie IR →</a>
   </div>`;
 AP.menu('fiche_1');

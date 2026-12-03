@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 1 : questions — Méthodes physiques d'analyse</title>
+<title>Module 1 : questions — Méthodes physiques d'analyse</title>
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
 <link rel="stylesheet" href="../../assets/orga.css">
@@ -41,7 +41,7 @@ function versSigma() {
   const l = hasard([2.90, 3.45, 5.75, 5.85, 6.10, 9.50]), s = 1e4 / l, lt = AP.cs(l, 3);
   return { theme: 'Nombre d\'onde', enonce: `<p>Une bande d'absorption IR correspond à une radiation de longueur d'onde λ = ${lt} µm.</p>`,
     parties: [nb('Calcule son nombre d\'onde σ en cm<sup>−1</sup> (3 chiffres significatifs).', 'σ =', s, CM1, { rel: .01,
-      diag: x => (proche(x, 1e6 / l, .02) ? `Ça, c'est σ en m<sup>−1</sup>. 1 cm<sup>−1</sup> = 100 m<sup>−1</sup> : divise par 100.` : proche(x, l, .02) || proche(x, 1 / l, .02) || proche(x, 1e2 / l, .02) ? 'λ doit être en cm : 1 µm = 10<sup>−4</sup> cm.' : 'σ = 1 / λ, avec λ en cm.'),
+      diag: x => (proche(x, 1e6 / l, .02) ? `Ça, c'est σ en m<sup>−1</sup>. 1 cm<sup>−1</sup> = 100 m<sup>−1</sup> : divise par 100.` : proche(x, l, .02) || proche(x, 1 / l, .02) || proche(x, 1e2 / l, .02) ? 'λ doit être en cm : 1 µm = 10<sup>−4</sup> cm.' : 'σ = 1 / λ, avec λ en cm.'),
       solution: demo([`λ = ${lt} µm = ${sci(l * 1e-4, 3)} cm`, `σ = ${fr('1', 'λ')}`, `= ${fr('1', sci(l * 1e-4, 3))}`, `≈ ${r3(s)} ${CM1}`]) })] };
 }
 // 2. longueur d'onde à partir du nombre d'onde
@@ -49,7 +49,7 @@ function versLambda() {
   const s = hasard([3350, 2950, 1715, 1650, 1250]), l = 1e4 / s;
   return { theme: 'Longueur d\'onde', enonce: `<p>Une bande d'absorption IR est à σ = ${fmt(s)} ${CM1}.</p>`,
     parties: [nb('Calcule la longueur d\'onde λ de la radiation absorbée, en µm (3 chiffres significatifs).', 'λ =', l, 'µm', { rel: .01,
-      diag: x => (proche(x, 1 / s, .02) ? 'Ça, c\'est λ en cm. 1 cm = 10<sup>4</sup> µm.' : proche(x, 1e6 / s, .02) || proche(x, 1e-2 / s, .02) ? 'λ = 1 / σ donne λ en cm, puis 1 cm = 10<sup>4</sup> µm.' : 'λ = 1 / σ, avec σ en cm<sup>−1</sup> : λ en cm.'),
+      diag: x => (proche(x, 1 / s, .02) ? 'Ça, c\'est λ en cm. 1 cm = 10<sup>4</sup> µm.' : proche(x, 1e6 / s, .02) || proche(x, 1e-2 / s, .02) ? 'λ = 1 / σ donne λ en cm, puis 1 cm = 10<sup>4</sup> µm.' : 'λ = 1 / σ, avec σ en cm<sup>−1</sup> : λ en cm.'),
       solution: demo([`λ = ${fr('1', 'σ')}`, `= ${fr('1', fmt(s))}`, `= ${sci(1 / s, 3)} cm`, `≈ ${r3(l)} µm`]) })] };
 }
 // 3. lire la position d'une bande
@@ -57,9 +57,9 @@ function lireSigma() {
   const [m, s, t] = hasard([['propanone-g', 1738, 'C=O'], ['butanol-g', 3640, 'O–H'], ['ester', 1743, 'C=O'], ['butanol-l', 3330, 'O–H'], ['propanal', 1730, 'C=O']]);
   return { theme: 'Lire un spectre', enonce: `<p>Spectre IR ${MOLS[m].nom === 'propanal' ? 'du propanal' : MOLS[m].nom === 'propanone' ? 'de la propanone' : MOLS[m].nom === 'butan-1-ol' ? 'du butan-1-ol' : 'de l\'éthanoate de méthyle'}${MOLS[m].phase === 'gaz' ? ' en phase gazeuse' : ' liquide'}. La bande ${t} est repérée.</p>`,
     figure: z => { z.innerHTML = figIR([{ bandes: MOLS[m].bandes }], { titre: 'Spectre IR à lire', etiq: [{ s, t: '?' }] }); },
-    parties: [{ type: 'nombre', q: 'Lis le nombre d\'onde de la bande repérée par « ? » (à 50 cm<sup>−1</sup> près).', label: 'σ ≈', valeur: s, tol: 50, unite: CM1, signe: false, affiche: fmt(Math.round(s / 10) * 10),
+    parties: [{ type: 'nombre', q: 'Lis le nombre d\'onde de la bande repérée par « ? » (à 50 cm<sup>−1</sup> près).', label: 'σ ≈', valeur: s, tol: 50, unite: CM1, signe: false, affiche: fmt(Math.round(s / 10) * 10),
       diag: x => diagLecture(x, s),
-      solution: `<p>La bande est vers ${fmt(Math.round(s / 10) * 10)} ${CM1}. L'axe des nombres d'onde est gradué de droite à gauche : 4 000 à gauche, 400 à droite.</p>` }] };
+      solution: `<p>La bande est vers ${fmt(Math.round(s / 10) * 10)} ${CM1}. L'axe des nombres d'onde est gradué de droite à gauche : 4 000 à gauche, 400 à droite.</p>` }] };
 }
 // 4. attribuer une bande avec la table IR
 function attribuer() {
@@ -72,63 +72,63 @@ function attribuer() {
   choix.forEach(id => {
     const r = ligneIR(id);
     if (id === bon) return;
-    if (/^co/.test(id) && /^co/.test(bon)) ind[id] = `L'intervalle ${intervalle(r)} ${CM1} ne contient pas la bande, ou l'autre ligne C=O convient mieux : compare précisément.`;
+    if (/^co/.test(id) && /^co/.test(bon)) ind[id] = `L'intervalle ${intervalle(r)} ${CM1} ne contient pas la bande, ou l'autre ligne C=O convient mieux : compare précisément.`;
     else if (id === 'ch') ind[id] = 'Les C–H donnent des bandes fines et multiples vers 2 900 – 3 100 cm<sup>−1</sup>.';
     else if (id === 'oh-acide') ind[id] = 'L\'O–H d\'un acide donne une bande très large qui descend jusqu\'à 2 500 cm<sup>−1</sup> et recouvre les C–H.';
     else if (id === 'oh-cond') ind[id] = 'L\'O–H lié d\'un alcool donne une bande large centrée vers 3 300 cm<sup>−1</sup>.';
     else if (id === 'oh-gaz') ind[id] = 'L\'O–H libre (gaz) donne une bande fine vers 3 600 – 3 650 cm<sup>−1</sup>.';
     else ind[id] = `La bande n'est pas dans l'intervalle ${intervalle(r)} ${CM1}.`;
   });
-  return { theme: 'Attribuer une bande', enonce: `<p>La bande repérée par « ? » est ${desc}, vers ${fmt(Math.round(s / 10) * 10)} ${CM1}.</p>`,
+  return { theme: 'Attribuer une bande', enonce: `<p>La bande repérée par « ? » est ${desc}, vers ${fmt(Math.round(s / 10) * 10)} ${CM1}.</p>`,
     figure: z => { z.innerHTML = figIR([{ bandes: MOLS[m].bandes }], { titre: 'Spectre IR', etiq: [{ s, t: '?' }] }); },
-    parties: [fq.choix('À quelle liaison l\'attribues-tu (table IR) ?', options, bon, { colonne: true, indices: ind,
-      solution: `<p>${ligneIR(bon).liaison} : ${intervalle(ligneIR(bon))} ${CM1}, ${ligneIR(bon).largeur}, ${ligneIR(bon).intensite}.</p>` })] };
+    parties: [fq.choix('À quelle liaison l\'attribues-tu (table IR) ?', options, bon, { colonne: true, indices: ind,
+      solution: `<p>${ligneIR(bon).liaison} : ${intervalle(ligneIR(bon))} ${CM1}, ${ligneIR(bon).largeur}, ${ligneIR(bon).intensite}.</p>` })] };
 }
 // 5. l'empreinte
 function empreinte() {
-  return { theme: 'Zone d\'empreinte', parties: [fq.choix('Un spectre IR présente de nombreuses bandes entre 400 et 1 500 cm<sup>−1</sup>. Que faire de ces bandes ?', [
-      o('ok', 'On ne les exploite pas : c\'est l\'empreinte de la molécule'), o('ch', 'Ce sont les C–H : on les compte pour connaître le nombre de carbones'), o('co', 'On les attribue aux liaisons C=O et O–H')], 'ok',
+  return { theme: 'Zone d\'empreinte', parties: [fq.choix('Un spectre IR présente de nombreuses bandes entre 400 et 1 500 cm<sup>−1</sup>. Que faire de ces bandes ?', [
+      o('ok', 'On ne les exploite pas : c\'est l\'empreinte de la molécule'), o('ch', 'Ce sont les C–H : on les compte pour connaître le nombre de carbones'), o('co', 'On les attribue aux liaisons C=O et O–H')], 'ok',
     { melanger: false, colonne: true, indices: { ch: 'Les C–H sont vers 2 900 – 3 100 cm<sup>−1</sup>, pas sous 1 500.', co: 'C=O (1 650 – 1 750) et O–H (2 500 – 3 650) sont au-dessus de 1 500 cm<sup>−1</sup>.' },
-      solution: '<p>Sous 1 500 cm<sup>−1</sup>, les bandes sont nombreuses et difficiles à attribuer : c\'est l\'<b>empreinte</b>, propre à chaque molécule. On exploite les bandes au-dessus de 1 500 cm<sup>−1</sup>.</p>' })] };
+      solution: '<p>Sous 1 500 cm<sup>−1</sup>, les bandes sont nombreuses et difficiles à attribuer : c\'est l\'<b>empreinte</b>, propre à chaque molécule. On exploite les bandes au-dessus de 1 500 cm<sup>−1</sup>.</p>' })] };
 }
 // 6. gaz ou phase condensée
 function phase() {
   const gaz = Math.random() < .5, m = gaz ? 'butanol-g' : 'butanol-l';
-  return { theme: 'Gaz ou liquide ?', enonce: '<p>Voici le spectre IR du butan-1-ol, enregistré soit en phase gazeuse, soit à l\'état liquide.</p>',
+  return { theme: 'Gaz ou liquide ?', enonce: '<p>Voici le spectre IR du butan-1-ol, enregistré soit en phase gazeuse, soit à l\'état liquide.</p>',
     figure: z => { z.innerHTML = figIR([{ bandes: MOLS[m].bandes }], { titre: 'Spectre IR du butan-1-ol' }); },
-    parties: [fq.choix('Dans quel état était le butan-1-ol ?', [o('g', 'Gazeux'), o('l', 'Liquide')], gaz ? 'g' : 'l', { melanger: false,
-      indices: { g: 'La bande O–H est large et forte vers 3 300 cm<sup>−1</sup> : les groupes O–H sont liés par des liaisons hydrogène, ce qui n\'arrive qu\'en phase condensée.', l: 'La bande O–H est fine, vers 3 640 cm<sup>−1</sup> : O–H libre, sans liaison hydrogène, en phase gazeuse.' },
-      solution: gaz ? '<p>Bande O–H fine vers 3 640 cm<sup>−1</sup> : O–H libre, phase gazeuse.</p>' : '<p>Bande O–H large et forte vers 3 300 cm<sup>−1</sup> : liaisons hydrogène, phase condensée (liquide).</p>' })] };
+    parties: [fq.choix('Dans quel état était le butan-1-ol ?', [o('g', 'Gazeux'), o('l', 'Liquide')], gaz ? 'g' : 'l', { melanger: false,
+      indices: { g: 'La bande O–H est large et forte vers 3 300 cm<sup>−1</sup> : les groupes O–H sont liés par des liaisons hydrogène, ce qui n\'arrive qu\'en phase condensée.', l: 'La bande O–H est fine, vers 3 640 cm<sup>−1</sup> : O–H libre, sans liaison hydrogène, en phase gazeuse.' },
+      solution: gaz ? '<p>Bande O–H fine vers 3 640 cm<sup>−1</sup> : O–H libre, phase gazeuse.</p>' : '<p>Bande O–H large et forte vers 3 300 cm<sup>−1</sup> : liaisons hydrogène, phase condensée (liquide).</p>' })] };
 }
 // 7. origine de l'élargissement
 function liaisonH() {
-  return { theme: 'Liaison hydrogène', parties: [fq.choix('Pourquoi la bande O–H d\'un alcool liquide est-elle large et décalée vers 3 300 cm<sup>−1</sup> ?', [
+  return { theme: 'Liaison hydrogène', parties: [fq.choix('Pourquoi la bande O–H d\'un alcool liquide est-elle large et décalée vers 3 300 cm<sup>−1</sup> ?', [
       o('ok', 'Les groupes O–H sont liés entre eux par des liaisons hydrogène, qui affaiblissent les liaisons O–H'), o('m', 'Les molécules sont plus nombreuses dans un liquide'), o('d', 'La liaison O–H est plus forte dans un liquide')], 'ok',
-    { melanger: false, colonne: true, indices: { m: 'Plus de molécules rend la bande plus intense, pas plus large ni décalée.', d: 'C\'est l\'inverse : la liaison hydrogène affaiblit la liaison O–H, qui absorbe à un nombre d\'onde plus petit.' },
-      solution: '<p>Dans un liquide, chaque H d\'un groupe O–H est attiré par un O d\'une molécule voisine (liaison hydrogène) : la liaison O–H est affaiblie, de façon différente d\'une molécule à l\'autre. La bande descend vers 3 200 – 3 400 cm<sup>−1</sup> et s\'élargit.</p>' })] };
+    { melanger: false, colonne: true, indices: { m: 'Plus de molécules rend la bande plus intense, pas plus large ni décalée.', d: 'C\'est l\'inverse : la liaison hydrogène affaiblit la liaison O–H, qui absorbe à un nombre d\'onde plus petit.' },
+      solution: '<p>Dans un liquide, chaque H d\'un groupe O–H est attiré par un O d\'une molécule voisine (liaison hydrogène) : la liaison O–H est affaiblie, de façon différente d\'une molécule à l\'autre. La bande descend vers 3 200 – 3 400 cm<sup>−1</sup> et s\'élargit.</p>' })] };
 }
 // 8. aldéhyde ou cétone
 function aldCet() {
   const ald = Math.random() < .5, m = ald ? 'propanal' : 'propanone-l';
-  return { theme: 'Aldéhyde ou cétone ?', enonce: '<p>Ce spectre est celui du propanal ou de la propanone (liquides).</p>',
+  return { theme: 'Aldéhyde ou cétone ?', enonce: '<p>Ce spectre est celui du propanal ou de la propanone (liquides).</p>',
     figure: z => { z.innerHTML = figIR([{ bandes: MOLS[m].bandes }], { titre: 'Spectre IR d\'un composé carbonylé' }); },
-    parties: [fq.choix('De quelle molécule s\'agit-il ?', [o('a', `<span class="ap-molc">${mol('CCC=O', 'propanal')}propanal</span>`), o('c', `<span class="ap-molc">${mol('CC(=O)C', 'propanone')}propanone</span>`)], ald ? 'a' : 'c', { melanger: false,
-      indices: { a: 'Aucune bande vers 2 700 – 2 800 cm<sup>−1</sup> : pas de C–H d\'aldéhyde.', c: 'Les deux bandes vers 2 720 et 2 820 cm<sup>−1</sup> sont celles du C–H d\'un aldéhyde (C(=O)–H).' },
-      solution: ald ? '<p>C=O vers 1 730 cm<sup>−1</sup> et deux bandes C–H vers 2 720 et 2 820 cm<sup>−1</sup> : aldéhyde, le propanal.</p>' : '<p>C=O vers 1 715 cm<sup>−1</sup>, sans C–H d\'aldéhyde : cétone, la propanone.</p>' })] };
+    parties: [fq.choix('De quelle molécule s\'agit-il ?', [o('a', `<span class="ap-molc">${mol('CCC=O', 'propanal')}propanal</span>`), o('c', `<span class="ap-molc">${mol('CC(=O)C', 'propanone')}propanone</span>`)], ald ? 'a' : 'c', { melanger: false,
+      indices: { a: 'Aucune bande vers 2 700 – 2 800 cm<sup>−1</sup> : pas de C–H d\'aldéhyde.', c: 'Les deux bandes vers 2 720 et 2 820 cm<sup>−1</sup> sont celles du C–H d\'un aldéhyde (C(=O)–H).' },
+      solution: ald ? '<p>C=O vers 1 730 cm<sup>−1</sup> et deux bandes C–H vers 2 720 et 2 820 cm<sup>−1</sup> : aldéhyde, le propanal.</p>' : '<p>C=O vers 1 715 cm<sup>−1</sup>, sans C–H d\'aldéhyde : cétone, la propanone.</p>' })] };
 }
 // 9. choisir une molécule parmi trois isomères
 function mystere() {
   const m = hasard(['acide', 'ester', 'hydroxycetone']);
   const C = { acide: ['CCC(=O)O', 'acide propanoïque'], ester: ['CC(=O)OC', 'éthanoate de méthyle'], hydroxycetone: ['CC(=O)CO', '1-hydroxypropan-2-one'] };
   const ind = {
-    acide: { ester: 'Il y a une bande O–H : un ester n\'en a pas.', hydroxycetone: 'La bande O–H est large vers 3 400 sans descendre à 2 500 : O–H d\'alcool.' },
-    ester: { acide: 'Aucune bande O–H : ce n\'est pas un acide.', hydroxycetone: 'Aucune bande O–H vers 3 200 – 3 400 cm<sup>−1</sup> : pas de groupe hydroxyle.' },
-    hydroxycetone: { acide: 'La bande O–H descend jusqu\'à 2 500 cm<sup>−1</sup> : O–H d\'un acide.', ester: 'Il y a une bande O–H très large : un ester n\'a pas de O–H.' },
+    acide: { ester: 'Il y a une bande O–H : un ester n\'en a pas.', hydroxycetone: 'La bande O–H est large vers 3 400 sans descendre à 2 500 : O–H d\'alcool.' },
+    ester: { acide: 'Aucune bande O–H : ce n\'est pas un acide.', hydroxycetone: 'Aucune bande O–H vers 3 200 – 3 400 cm<sup>−1</sup> : pas de groupe hydroxyle.' },
+    hydroxycetone: { acide: 'La bande O–H descend jusqu\'à 2 500 cm<sup>−1</sup> : O–H d\'un acide.', ester: 'Il y a une bande O–H très large : un ester n\'a pas de O–H.' },
   };
-  const sol = { acide: 'O–H très large de 2 500 à 3 300 cm<sup>−1</sup> et C=O vers 1 710 cm<sup>−1</sup> : acide carboxylique.', ester: 'Aucune bande O–H, C=O vers 1 745 cm<sup>−1</sup> : ester.', hydroxycetone: 'O–H large vers 3 400 cm<sup>−1</sup> (alcool) et C=O vers 1 720 cm<sup>−1</sup> (cétone).' };
+  const sol = { acide: 'O–H très large de 2 500 à 3 300 cm<sup>−1</sup> et C=O vers 1 710 cm<sup>−1</sup> : acide carboxylique.', ester: 'Aucune bande O–H, C=O vers 1 745 cm<sup>−1</sup> : ester.', hydroxycetone: 'O–H large vers 3 400 cm<sup>−1</sup> (alcool) et C=O vers 1 720 cm<sup>−1</sup> (cétone).' };
   return { theme: 'Identifier une molécule', enonce: '<p>Une espèce liquide de formule brute C<sub>3</sub>H<sub>6</sub>O<sub>2</sub> donne ce spectre IR.</p>',
     figure: z => { z.innerHTML = figIR([{ bandes: MOLS[m].bandes }], { titre: 'Spectre IR d\'une espèce C3H6O2' }); },
-    parties: [fq.choix('Laquelle de ces molécules est-ce ?', ['acide', 'ester', 'hydroxycetone'].map(k => o(k, `<span class="ap-molc">${mol(C[k][0], C[k][1])}${C[k][1]}</span>`)), m, { melanger: false, colonne: false,
+    parties: [fq.choix('Laquelle de ces molécules est-ce ?', ['acide', 'ester', 'hydroxycetone'].map(k => o(k, `<span class="ap-molc">${mol(C[k][0], C[k][1])}${C[k][1]}</span>`)), m, { melanger: false, colonne: false,
       indices: Object.assign({}, ind[m]), solution: `<p>${sol[m]} C'est ${m === 'hydroxycetone' ? 'la' : 'l\''}${m === 'hydroxycetone' ? ' ' : ''}${C[m][1]}.</p>` })] };
 }
 // 10. prévoir les bandes d'une molécule
@@ -145,15 +145,15 @@ function prevoir() {
     ['oha', 'Bande très large de 2 500 à 3 200 cm<sup>−1</sup> (O–H d\'acide)'],
     ['co', 'Bande fine et forte vers 1 700 – 1 750 cm<sup>−1</sup> (C=O)']];
   const ind = {
-    ohg: { p: ph === 'liquide' ? 'Dans un liquide, les O–H sont liés par des liaisons hydrogène : pas de bande fine d\'O–H libre.' : 'Cette molécule n\'a pas de groupe hydroxyle O–H.', a: 'En phase gazeuse, le groupe O–H est libre : bande fine vers 3 640 cm<sup>−1</sup>.' },
-    ohl: { p: ph === 'gazeux' ? 'En phase gazeuse, pas de liaison hydrogène : la bande O–H est fine.' : 'Pas de groupe hydroxyle d\'alcool dans cette molécule.', a: 'Le groupe O–H d\'un alcool liquide est lié par liaisons hydrogène : bande large vers 3 300 cm<sup>−1</sup>.' },
+    ohg: { p: ph === 'liquide' ? 'Dans un liquide, les O–H sont liés par des liaisons hydrogène : pas de bande fine d\'O–H libre.' : 'Cette molécule n\'a pas de groupe hydroxyle O–H.', a: 'En phase gazeuse, le groupe O–H est libre : bande fine vers 3 640 cm<sup>−1</sup>.' },
+    ohl: { p: ph === 'gazeux' ? 'En phase gazeuse, pas de liaison hydrogène : la bande O–H est fine.' : 'Pas de groupe hydroxyle d\'alcool dans cette molécule.', a: 'Le groupe O–H d\'un alcool liquide est lié par liaisons hydrogène : bande large vers 3 300 cm<sup>−1</sup>.' },
     oha: { p: 'Cette molécule n\'a pas de groupe carboxyle COOH.', a: 'Le groupe carboxyle COOH donne une bande O–H très large qui descend jusqu\'à 2 500 cm<sup>−1</sup>.' },
     co: { p: 'Cette molécule n\'a pas de liaison C=O.', a: 'Cherche la double liaison C=O dans la molécule.' },
   };
   return { theme: 'Prévoir un spectre', enonce: `<p>On enregistre le spectre IR du ${nom} ${ph}.</p>`, figure: z => { z.innerHTML = `<div class="ap-molc ap-molc-seul">${mol(smi, nom)}</div>`; },
     parties: [{ type: 'grille', q: 'Pour chaque bande, indique si elle sera présente ou absente.', options: [{ id: 'p', label: 'Présente' }, { id: 'a', label: 'Absente' }],
       lignes: L.map(([id, label]) => ({ id, label, bonne: bonnes[id], indices: ind[id] })),
-      solution: `<p>${L.filter(([id]) => bonnes[id] === 'p').map(l => l[1]).join(' ; ')}. Et toujours des bandes C–H vers 2 900 – 3 100 cm<sup>−1</sup>.</p>` }] };
+      solution: `<p>${L.filter(([id]) => bonnes[id] === 'p').map(l => l[1]).join(' ; ')}. Et toujours des bandes C–H vers 2 900 – 3 100 cm<sup>−1</sup>.</p>` }] };
 }
 
 AP.serie({
@@ -162,7 +162,7 @@ AP.serie({
   intro: '<p class="er-contexte">Nombre d\'onde, lecture et attribution des bandes, O–H libre ou lié, identification d\'une molécule. Les valeurs et les spectres changent à chaque série.</p>',
   questions: () => [versSigma(), versLambda(), lireSigma(), attribuer(), empreinte(), phase(), liaisonH(), aldCet(), mystere(), prevoir()],
   revoir: { href: 'module_1a_cours.html', label: 'Revoir les cours' },
-  suite: { href: 'module_2a_cours.html', label: 'Module 2 : UV-visible et couleur →' },
+  suite: { href: 'module_2a_cours.html', label: 'Module 2 : UV-visible et couleur →' },
 });
 AP.menu('module_1_questions');
 </script>

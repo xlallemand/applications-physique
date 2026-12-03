@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 3 : cours, conductivité et loi de Kohlrausch — Méthodes physiques d'analyse</title>
+<title>Module 3 : cours, conductivité et loi de Kohlrausch — Méthodes physiques d'analyse</title>
 <meta name="description" content="Conductance et conductivité, loi de Kohlrausch σ = Σ λi [Xi], conversion mol·L−1 → mol·m−3, conductivité d'une solution de chlorure de sodium et de chlorure de calcium en fonction de la concentration en soluté apporté.">
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
@@ -21,7 +21,7 @@
   <div class="er-card">
     <span class="er-badge">MODULE 3 · COURS 3 / 4</span>
     <h2 class="er-titre">Conductivité et loi de Kohlrausch</h2>
-    <p class="er-contexte">Une solution qui contient des <b>ions</b> conduit le courant électrique. Plus elle contient d'ions, mieux elle conduit : la <b>conductivité</b> permet de doser des espèces ioniques.</p>
+    <p class="er-contexte">Une solution qui contient des <b>ions</b> conduit le courant électrique. Plus elle contient d'ions, mieux elle conduit : la <b>conductivité</b> permet de doser des espèces ioniques.</p>
   </div>
   <div id="etapes"></div>
 </div>
@@ -51,19 +51,19 @@ const lam = v => sci(v, 3);
 function etape1(c_) {
   const carte = c_.carte('1. Conductance et conductivité');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <p>Le <b>conductimètre</b> applique une tension entre deux plaques plongées dans la solution (la cellule) et mesure l'intensité. Il en déduit la <b>conductance</b> G, en siemens (S) : l'inverse de la résistance de la solution entre les plaques. G dépend de la cellule (surface et écartement des plaques).</p>
-      <div class="cle"><p><b class="cle-titre">Conductivité.</b> Pour ne garder que ce qui dépend de la solution, on utilise la conductivité :</p>
+      <p>Le <b>conductimètre</b> applique une tension entre deux plaques plongées dans la solution (la cellule) et mesure l'intensité. Il en déduit la <b>conductance</b> G, en siemens (S) : l'inverse de la résistance de la solution entre les plaques. G dépend de la cellule (surface et écartement des plaques).</p>
+      <div class="cle"><p><b class="cle-titre">Conductivité.</b> Pour ne garder que ce qui dépend de la solution, on utilise la conductivité :</p>
         <p class="crs-formule">σ = k<sub>cell</sub> × G</p>
-        <p>σ en <b>S·m<sup>−1</sup></b> ; G en S ; k<sub>cell</sub> : constante de cellule en m<sup>−1</sup>. σ ne dépend que de la solution (ses ions, leurs concentrations) et de la température.</p></div>
+        <p>σ en <b>S·m<sup>−1</sup></b> ; G en S ; k<sub>cell</sub> : constante de cellule en m<sup>−1</sup>. σ ne dépend que de la solution (ses ions, leurs concentrations) et de la température.</p></div>
     </div>
     ${exemple(`<p>Une cellule de constante k<sub>cell</sub> = 1,0 × 10<sup>2</sup> m<sup>−1</sup> mesure G = 1,2 × 10<sup>−3</sup> S.</p>
       ${demo(['σ = k<sub>cell</sub> × G', '= 1,0 × 10<sup>2</sup> × 1,2 × 10<sup>−3</sup>', `= ${c('0,12 S·m<sup>−1</sup>')}`])}`)}`);
   c_.aToi(carte, [
     { titre: 'Conductivité', parties: [
-      { type: 'choix', q: 'Une solution conduit le courant électrique parce qu\'elle contient :', options: [{ id: 'ok', label: 'des ions' }, { id: 'm', label: 'des molécules' }, { id: 'e', label: 'des électrons libres' }], bonne: 'ok',
-        indices: { m: 'Une solution de sucre (molécules) ne conduit pas le courant.', e: 'Les électrons libres conduisent le courant dans les métaux ; dans une solution, ce sont les ions.' }, solution: '<p>Ce sont les ions, chargés, qui se déplacent et transportent le courant.</p>' },
-      { type: 'choix', q: 'La conductivité σ s\'exprime en :', options: [{ id: 'ok', label: 'S·m<sup>−1</sup>' }, { id: 's', label: 'S' }, { id: 'o', label: 'Ω' }], bonne: 'ok',
-        indices: { s: 'Le siemens seul est l\'unité de la conductance G.', o: 'L\'ohm est l\'unité de la résistance.' }, solution: '<p>σ en S·m<sup>−1</sup> ; G en S.</p>' }] },
+      { type: 'choix', q: 'Une solution conduit le courant électrique parce qu\'elle contient :', options: [{ id: 'ok', label: 'des ions' }, { id: 'm', label: 'des molécules' }, { id: 'e', label: 'des électrons libres' }], bonne: 'ok',
+        indices: { m: 'Une solution de sucre (molécules) ne conduit pas le courant.', e: 'Les électrons libres conduisent le courant dans les métaux ; dans une solution, ce sont les ions.' }, solution: '<p>Ce sont les ions, chargés, qui se déplacent et transportent le courant.</p>' },
+      { type: 'choix', q: 'La conductivité σ s\'exprime en :', options: [{ id: 'ok', label: 'S·m<sup>−1</sup>' }, { id: 's', label: 'S' }, { id: 'o', label: 'Ω' }], bonne: 'ok',
+        indices: { s: 'Le siemens seul est l\'unité de la conductance G.', o: 'L\'ohm est l\'unité de la résistance.' }, solution: '<p>σ en S·m<sup>−1</sup> ; G en S.</p>' }] },
   ]);
   return carte;
 }
@@ -72,12 +72,12 @@ function etape1(c_) {
 function etape2(c_) {
   const carte = c_.carte('2. La loi de Kohlrausch');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p><b class="cle-titre">Loi de Kohlrausch.</b> Pour une solution diluée, chaque ion X<sub>i</sub> apporte sa contribution :</p>
+      <div class="cle"><p><b class="cle-titre">Loi de Kohlrausch.</b> Pour une solution diluée, chaque ion X<sub>i</sub> apporte sa contribution :</p>
         <p class="crs-formule">σ = Σ λ<sub>i</sub> [X<sub>i</sub>] = λ<sub>1</sub>[X<sub>1</sub>] + λ<sub>2</sub>[X<sub>2</sub>] + …</p>
-        <p>σ en S·m<sup>−1</sup> ; λ<sub>i</sub> : conductivité molaire ionique de l'ion, en S·m<sup>2</sup>·mol<sup>−1</sup> ; [X<sub>i</sub>] en <b>mol·m<sup>−3</sup></b>.</p></div>
-      <p class="crs-attention"><b>Conversion indispensable</b> : 1 m<sup>3</sup> = 1 000 L, donc 1 mol·L<sup>−1</sup> = 1 mol dans 1 L = 1 000 mol dans 1 m<sup>3</sup> : <b>1 mol·L<sup>−1</sup> = 10<sup>3</sup> mol·m<sup>−3</sup></b>.</p>
+        <p>σ en S·m<sup>−1</sup> ; λ<sub>i</sub> : conductivité molaire ionique de l'ion, en S·m<sup>2</sup>·mol<sup>−1</sup> ; [X<sub>i</sub>] en <b>mol·m<sup>−3</sup></b>.</p></div>
+      <p class="crs-attention"><b>Conversion indispensable</b> : 1 m<sup>3</sup> = 1 000 L, donc 1 mol·L<sup>−1</sup> = 1 mol dans 1 L = 1 000 mol dans 1 m<sup>3</sup> : <b>1 mol·L<sup>−1</sup> = 10<sup>3</sup> mol·m<sup>−3</sup></b>.</p>
     </div>
-    ${exemple(`<p>Une solution contient [Na<sup>+</sup>] = 4,8 × 10<sup>−3</sup> ${MOLL} et [SO<sub>4</sub><sup>2−</sup>] = 2,4 × 10<sup>−3</sup> ${MOLL} ; λ<sub>Na⁺</sub> = 5,01 × 10<sup>−3</sup> et λ<sub>SO₄²⁻</sub> = 16,0 × 10<sup>−3</sup> ${LAMBDA}.</p>
+    ${exemple(`<p>Une solution contient [Na<sup>+</sup>] = 4,8 × 10<sup>−3</sup> ${MOLL} et [SO<sub>4</sub><sup>2−</sup>] = 2,4 × 10<sup>−3</sup> ${MOLL} ; λ<sub>Na⁺</sub> = 5,01 × 10<sup>−3</sup> et λ<sub>SO₄²⁻</sub> = 16,0 × 10<sup>−3</sup> ${LAMBDA}.</p>
       ${demo(['[Na<sup>+</sup>] = 4,8 × 10<sup>−3</sup> × 10<sup>3</sup> = 4,8 mol·m<sup>−3</sup>', '[SO<sub>4</sub><sup>2−</sup>] = 2,4 × 10<sup>−3</sup> × 10<sup>3</sup> = 2,4 mol·m<sup>−3</sup>',
         'σ = λ<sub>Na⁺</sub>[Na<sup>+</sup>] + λ<sub>SO₄²⁻</sub>[SO<sub>4</sub><sup>2−</sup>]', '= 5,01 × 10<sup>−3</sup> × 4,8 + 16,0 × 10<sup>−3</sup> × 2,4', `≈ ${c('6,2 × 10<sup>−2</sup> ' + SM)}`])}`)}`);
   const cl = hasard([2.5e-3, 4.0e-3, 1.2e-2]);
@@ -85,11 +85,11 @@ function etape2(c_) {
   const ca = hasard([1.0e-3, 2.0e-3, 5.0e-3]), s = (l1 + l2) * ca * 1e3;
   c_.aToi(carte, [
     { titre: 'Convertir', parties: [{ type: 'nombre', q: `Convertis c = ${sci(cl, 2)} ${MOLL} en mol·m<sup>−3</sup>.`, label: 'c =', valeur: cl * 1e3, rel: .005, signe: false, unite: MOLM3,
-      diag: v => (proche(v, cl * 1e-3, .02) ? '1 mol·L<sup>−1</sup> = 10<sup>3</sup> mol·m<sup>−3</sup> : on multiplie par 1 000.' : proche(v, cl, .02) ? 'Il faut convertir : 1 m<sup>3</sup> contient 1 000 L.' : '1 mol·L<sup>−1</sup> = 10<sup>3</sup> mol·m<sup>−3</sup>.'),
+      diag: v => (proche(v, cl * 1e-3, .02) ? '1 mol·L<sup>−1</sup> = 10<sup>3</sup> mol·m<sup>−3</sup> : on multiplie par 1 000.' : proche(v, cl, .02) ? 'Il faut convertir : 1 m<sup>3</sup> contient 1 000 L.' : '1 mol·L<sup>−1</sup> = 10<sup>3</sup> mol·m<sup>−3</sup>.'),
       solution: demo([`c = ${sci(cl, 2)} × 10<sup>3</sup>`, `= ${c(fmt(cl * 1e3) + ' ' + MOLM3)}`]) }] },
     { titre: 'Conductivité d\'une solution', enonce: `<p>Une solution contient [${n1}] = [${n2}] = ${sci(ca, 2)} ${MOLL}. λ<sub>${n1.replace(/<[^>]+>/g, '')}</sub> = ${lam(l1)} et λ<sub>${n2.replace(/<[^>]+>/g, '')}</sub> = ${lam(l2)} ${LAMBDA}.</p>`,
       parties: [{ type: 'sci', q: 'Calcule sa conductivité σ.', label: 'σ =', valeur: s, cs: 3, rel: .015, unite: SM + CALC,
-        diag: v => (proche(v, s / 1e3, .03) ? 'Les concentrations doivent être en mol·m<sup>−3</sup> : multiplie par 10<sup>3</sup>.' : proche(v, l1 * ca * 1e3, .03) || proche(v, l2 * ca * 1e3, .03) ? 'Il y a deux ions : additionne leurs deux contributions.' : 'σ = λ<sub>1</sub>[X<sub>1</sub>] + λ<sub>2</sub>[X<sub>2</sub>], concentrations en mol·m<sup>−3</sup>.'),
+        diag: v => (proche(v, s / 1e3, .03) ? 'Les concentrations doivent être en mol·m<sup>−3</sup> : multiplie par 10<sup>3</sup>.' : proche(v, l1 * ca * 1e3, .03) || proche(v, l2 * ca * 1e3, .03) ? 'Il y a deux ions : additionne leurs deux contributions.' : 'σ = λ<sub>1</sub>[X<sub>1</sub>] + λ<sub>2</sub>[X<sub>2</sub>], concentrations en mol·m<sup>−3</sup>.'),
         solution: demo([`[${n1}] = [${n2}] = ${sci(ca, 2)} × 10<sup>3</sup> = ${fmt(ca * 1e3)} mol·m<sup>−3</sup>`, `σ = λ<sub>1</sub>[${n1}] + λ<sub>2</sub>[${n2}]`, `= ${lam(l1)} × ${fmt(ca * 1e3)} + ${lam(l2)} × ${fmt(ca * 1e3)}`, `≈ ${c(sci(s, 3) + ' ' + SM)}`]) }] },
   ]);
   return carte;
@@ -100,16 +100,16 @@ function etape3(c_) {
   const carte = c_.carte('3. Conductivité et concentration en soluté apporté');
   const kNa = (L.Na + L.Cl), kCa = (L.Ca + 2 * L.Cl);
   c_.ajouter(carte, `<div class="cours-bloc">
-      <p>On dissout un soluté ionique de concentration c (en soluté apporté). L'équation de dissolution donne la concentration de chaque ion, avec les <b>coefficients</b> (voir « Rappels de chimie »). La loi de Kohlrausch devient σ = (constante) × c : la droite σ = f(c) <b>est</b> la loi de Kohlrausch, et sa pente se calcule avec les λ<sub>i</sub>.</p>
+      <p>On dissout un soluté ionique de concentration c (en soluté apporté). L'équation de dissolution donne la concentration de chaque ion, avec les <b>coefficients</b> (voir « Rappels de chimie »). La loi de Kohlrausch devient σ = (constante) × c : la droite σ = f(c) <b>est</b> la loi de Kohlrausch, et sa pente se calcule avec les λ<sub>i</sub>.</p>
     </div>
-    ${exemple(`<p><b>Chlorure de sodium</b>, c = 2,0 × 10<sup>−3</sup> ${MOLL} ; λ<sub>Na⁺</sub> = 5,01 × 10<sup>−3</sup>, λ<sub>Cl⁻</sub> = 7,63 × 10<sup>−3</sup> ${LAMBDA}.</p>
+    ${exemple(`<p><b>Chlorure de sodium</b>, c = 2,0 × 10<sup>−3</sup> ${MOLL} ; λ<sub>Na⁺</sub> = 5,01 × 10<sup>−3</sup>, λ<sub>Cl⁻</sub> = 7,63 × 10<sup>−3</sup> ${LAMBDA}.</p>
       ${demo(['NaCl(s) → Na<sup>+</sup>(aq) + Cl<sup>−</sup>(aq)', '[Na<sup>+</sup>] = [Cl<sup>−</sup>] = c', 'σ = λ<sub>Na⁺</sub>[Na<sup>+</sup>] + λ<sub>Cl⁻</sub>[Cl<sup>−</sup>]', `= (${ck('λ<sub>Na⁺</sub> + λ<sub>Cl⁻</sub>')}) × c`,
-        '> c en mol·m<sup>−3</sup> : c = 2,0 × 10<sup>−3</sup> × 10<sup>3</sup> = 2,0 mol·m<sup>−3</sup>', 'σ = (5,01 × 10<sup>−3</sup> + 7,63 × 10<sup>−3</sup>) × 2,0', `≈ ${c('2,5 × 10<sup>−2</sup> ' + SM)}`])}
-      <p><b>Chlorure de calcium</b>, même concentration c = 2,0 × 10<sup>−3</sup> ${MOLL} ; λ<sub>Ca²⁺</sub> = 11,9 × 10<sup>−3</sup> ${LAMBDA}.</p>
-      ${demo(['CaCl<sub>2</sub>(s) → Ca<sup>2+</sup>(aq) + 2 Cl<sup>−</sup>(aq)', '[Ca<sup>2+</sup>] = c ; [Cl<sup>−</sup>] = 2c', 'σ = λ<sub>Ca²⁺</sub> × c + λ<sub>Cl⁻</sub> × 2c', `= (${ck('λ<sub>Ca²⁺</sub> + 2 λ<sub>Cl⁻</sub>')}) × c`,
+        '> c en mol·m<sup>−3</sup> : c = 2,0 × 10<sup>−3</sup> × 10<sup>3</sup> = 2,0 mol·m<sup>−3</sup>', 'σ = (5,01 × 10<sup>−3</sup> + 7,63 × 10<sup>−3</sup>) × 2,0', `≈ ${c('2,5 × 10<sup>−2</sup> ' + SM)}`])}
+      <p><b>Chlorure de calcium</b>, même concentration c = 2,0 × 10<sup>−3</sup> ${MOLL} ; λ<sub>Ca²⁺</sub> = 11,9 × 10<sup>−3</sup> ${LAMBDA}.</p>
+      ${demo(['CaCl<sub>2</sub>(s) → Ca<sup>2+</sup>(aq) + 2 Cl<sup>−</sup>(aq)', '[Ca<sup>2+</sup>] = c ; [Cl<sup>−</sup>] = 2c', 'σ = λ<sub>Ca²⁺</sub> × c + λ<sub>Cl⁻</sub> × 2c', `= (${ck('λ<sub>Ca²⁺</sub> + 2 λ<sub>Cl⁻</sub>')}) × c`,
         '= (11,9 × 10<sup>−3</sup> + 2 × 7,63 × 10<sup>−3</sup>) × 2,0', `≈ ${c('5,4 × 10<sup>−2</sup> ' + SM)}`])}
       ${figDroite({ k: kCa, xmax: 5, ymax: .15, pasX: 1, pasY: .03, xlab: 'c (mmol·L<sup>−1</sup>)', ylab: 'σ (S·m<sup>−1</sup>)', points: [[1, kNa], [2, 2 * kNa], [3, 3 * kNa], [4, 4 * kNa]], titre: 'σ = f(c) pour CaCl2 (droite) et NaCl (croix)' })}
-      <p class="ap-petit">La droite de CaCl<sub>2</sub> (pente ${ck('λ<sub>Ca²⁺</sub> + 2 λ<sub>Cl⁻</sub>')}) est plus raide que les points de NaCl (pente λ<sub>Na⁺</sub> + λ<sub>Cl⁻</sub>) : à la même concentration, CaCl<sub>2</sub> libère plus d'ions, plus chargés.</p>`)}`);
+      <p class="ap-petit">La droite de CaCl<sub>2</sub> (pente ${ck('λ<sub>Ca²⁺</sub> + 2 λ<sub>Cl⁻</sub>')}) est plus raide que les points de NaCl (pente λ<sub>Na⁺</sub> + λ<sub>Cl⁻</sub>) : à la même concentration, CaCl<sub>2</sub> libère plus d'ions, plus chargés.</p>`)}`);
   const ion = hasard(['K', 'Mg']), cc = hasard([1.5e-3, 2.5e-3, 4.0e-3]);
   const kk = ion === 'K' ? L.K + L.Cl : L.Mg + 2 * L.Cl, s = kk * cc * 1e3;
   const nom = ion === 'K' ? 'chlorure de potassium KCl' : 'chlorure de magnésium MgCl<sub>2</sub>';
@@ -121,10 +121,10 @@ function etape3(c_) {
     { titre: 'Conductivité d\'une solution ionique', enonce: `<p>On prépare une solution de ${nom} de concentration en soluté apporté c = ${sci(cc, 2)} ${MOLL}. λ<sub>${ion === 'K' ? 'K⁺' : 'Mg²⁺'}</sub> = ${lam(ion === 'K' ? L.K : L.Mg)} et λ<sub>Cl⁻</sub> = ${lam(L.Cl)} ${LAMBDA}.</p>`,
       parties: [
         { type: 'sci', q: 'Calcule la conductivité de la solution.', label: 'σ =', valeur: s, cs: 3, rel: .015, unite: SM + CALC,
-          diag: v => (proche(v, s / 1e3, .03) ? 'c doit être en mol·m<sup>−3</sup> : multiplie par 10<sup>3</sup>.' : sansCoef && proche(v, sansCoef, .03) ? 'MgCl<sub>2</sub> libère deux ions Cl<sup>−</sup> : [Cl<sup>−</sup>] = 2c.' : `Écris la dissolution, puis σ = (${somme}) × c, avec c en mol·m<sup>−3</sup>.`),
+          diag: v => (proche(v, s / 1e3, .03) ? 'c doit être en mol·m<sup>−3</sup> : multiplie par 10<sup>3</sup>.' : sansCoef && proche(v, sansCoef, .03) ? 'MgCl<sub>2</sub> libère deux ions Cl<sup>−</sup> : [Cl<sup>−</sup>] = 2c.' : `Écris la dissolution, puis σ = (${somme}) × c, avec c en mol·m<sup>−3</sup>.`),
           solution: demo([eq, `σ = (${somme}) × c`, `> c = ${sci(cc, 2)} × 10<sup>3</sup> = ${fmt(cc * 1e3)} mol·m<sup>−3</sup>`, `σ = ${sci(kk, 3)} × ${fmt(cc * 1e3)}`, `≈ ${c(sci(s, 3) + ' ' + SM)}`]) },
         { type: 'sci', q: `Une autre solution de ${nom} a une conductivité σ = ${sci(sM, 2)} ${SM}. Calcule sa concentration en mol·L<sup>−1</sup>.`, label: 'c =', valeur: cM / 1e3, cs: 2, rel: .02, unite: MOLL + CALC,
-          diag: v => (proche(v, cM, .03) ? 'Ça, c\'est c en mol·m<sup>−3</sup> : divise par 10<sup>3</sup> pour l\'avoir en mol·L<sup>−1</sup>.' : sansCoef && proche(v, sM / (L.Mg + L.Cl) / 1e3, .03) ? 'N\'oublie pas le coefficient 2 de Cl<sup>−</sup>.' : `c = σ / (${somme}), en mol·m<sup>−3</sup>, puis conversion.`),
+          diag: v => (proche(v, cM, .03) ? 'Ça, c\'est c en mol·m<sup>−3</sup> : divise par 10<sup>3</sup> pour l\'avoir en mol·L<sup>−1</sup>.' : sansCoef && proche(v, sM / (L.Mg + L.Cl) / 1e3, .03) ? 'N\'oublie pas le coefficient 2 de Cl<sup>−</sup>.' : `c = σ / (${somme}), en mol·m<sup>−3</sup>, puis conversion.`),
           solution: demo([`σ = (${somme}) × c`, `⟺ c = ${fr('σ', somme)}`, `= ${fr(sci(sM, 2), sci(kk, 3))}`, `≈ ${fmt(+cM.toPrecision(2))} mol·m<sup>−3</sup>`, `= ${c(sci(cM / 1e3, 2) + ' ' + MOLL)}`]) }] },
   ]);
   return carte;
@@ -132,10 +132,10 @@ function etape3(c_) {
 
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p>σ = k<sub>cell</sub> × G ; σ en S·m<sup>−1</sup>, G en S.</p></div>
-    <div class="cle"><p class="crs-formule">σ = Σ λ<sub>i</sub> [X<sub>i</sub>]</p><p>λ<sub>i</sub> en S·m<sup>2</sup>·mol<sup>−1</sup>, [X<sub>i</sub>] en <b>mol·m<sup>−3</sup></b> : 1 mol·L<sup>−1</sup> = 10<sup>3</sup> mol·m<sup>−3</sup>.</p></div>
-    <div class="cle"><p>Soluté de concentration c : écris la dissolution, les coefficients donnent les concentrations des ions (CaCl<sub>2</sub> : [Cl<sup>−</sup>] = 2c). σ = (λ<sub>Ca²⁺</sub> + 2 λ<sub>Cl⁻</sub>) × c : la droite σ = f(c) <b>est</b> la loi de Kohlrausch.</p></div>
-    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3d_cours.html">Cours suivant : domaine de validité →</a>
+  c_.ajouter(carte, `<div class="cle"><p>σ = k<sub>cell</sub> × G ; σ en S·m<sup>−1</sup>, G en S.</p></div>
+    <div class="cle"><p class="crs-formule">σ = Σ λ<sub>i</sub> [X<sub>i</sub>]</p><p>λ<sub>i</sub> en S·m<sup>2</sup>·mol<sup>−1</sup>, [X<sub>i</sub>] en <b>mol·m<sup>−3</sup></b> : 1 mol·L<sup>−1</sup> = 10<sup>3</sup> mol·m<sup>−3</sup>.</p></div>
+    <div class="cle"><p>Soluté de concentration c : écris la dissolution, les coefficients donnent les concentrations des ions (CaCl<sub>2</sub> : [Cl<sup>−</sup>] = 2c). σ = (λ<sub>Ca²⁺</sub> + 2 λ<sub>Cl⁻</sub>) × c : la droite σ = f(c) <b>est</b> la loi de Kohlrausch.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3d_cours.html">Cours suivant : domaine de validité →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#kohlrausch">Fiche récapitulative</a></div>`);
   return carte;
 }

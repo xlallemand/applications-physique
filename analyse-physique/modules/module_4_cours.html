@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 4 : cours, la concentration d'abord — Méthodes physiques d'analyse</title>
+<title>Module 4 : cours, la concentration d'abord — Méthodes physiques d'analyse</title>
 <meta name="description" content="Question complexe de contrôle qualité : repérer la grandeur mesurée et la droite d'étalonnage, calculer d'abord la concentration inconnue (dilution comprise), puis seulement répondre à la question.">
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
@@ -20,8 +20,8 @@
 <div class="er-page">
   <div class="er-card">
     <span class="er-badge">MODULE 4 · COURS</span>
-    <h2 class="er-titre">Question complexe : la concentration d'abord</h2>
-    <p class="er-contexte">Au bac, la question est souvent posée « en une fois » : « Le produit est-il conforme à l'étiquette ? », « Peut-on boire cette eau ? ». Personne ne te demande de calculer une concentration… et pourtant, c'est toujours par là qu'il faut commencer.</p>
+    <h2 class="er-titre">Question complexe : la concentration d'abord</h2>
+    <p class="er-contexte">Au bac, la question est souvent posée « en une fois » : « Le produit est-il conforme à l'étiquette ? », « Peut-on boire cette eau ? ». Personne ne te demande de calculer une concentration… et pourtant, c'est toujours par là qu'il faut commencer.</p>
   </div>
   <div id="etapes"></div>
 </div>
@@ -41,37 +41,37 @@ const c = h => `<span class="c">${h}</span>`;
 const ck = h => `<b style="color:${COUL.k}">${h}</b>`;
 
 function etape1(c_) {
-  const carte = c_.carte('Le réflexe : calculer d\'abord la concentration inconnue');
+  const carte = c_.carte('Le réflexe : calculer d\'abord la concentration inconnue');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p><b class="cle-titre">Méthode.</b> Devant une question de contrôle qualité :</p>
+      <div class="cle"><p><b class="cle-titre">Méthode.</b> Devant une question de contrôle qualité :</p>
         <ol class="ap-etapes">
-          <li><b>Repère</b> la grandeur mesurée (A ou σ) et la droite d'étalonnage (ou son équation) ;</li>
-          <li><b>calcule la concentration inconnue</b>, avant même de chercher comment répondre : c = A / k (ou lecture graphique), sans oublier une éventuelle <b>dilution</b> (× f) ;</li>
-          <li><b>seulement ensuite</b>, cherche comment répondre : concentration massique c<sub>m</sub> = c × M, masse m = c<sub>m</sub> × V, pourcentage, comparaison à l'étiquette ou à une norme.</li>
+          <li><b>Repère</b> la grandeur mesurée (A ou σ) et la droite d'étalonnage (ou son équation) ;</li>
+          <li><b>calcule la concentration inconnue</b>, avant même de chercher comment répondre : c = A / k (ou lecture graphique), sans oublier une éventuelle <b>dilution</b> (× f) ;</li>
+          <li><b>seulement ensuite</b>, cherche comment répondre : concentration massique c<sub>m</sub> = c × M, masse m = c<sub>m</sub> × V, pourcentage, comparaison à l'étiquette ou à une norme.</li>
         </ol></div>
-      <p>Même si tu ne vois pas encore comment conclure, l'étape 2 rapporte presque toujours des points : la concentration est la clé de toutes les réponses.</p>
+      <p>Même si tu ne vois pas encore comment conclure, l'étape 2 rapporte presque toujours des points : la concentration est la clé de toutes les réponses.</p>
     </div>
-    ${exemple(`<p>Une solution de Dakin contient, d'après l'étiquette, 0,0010 g de permanganate de potassium KMnO<sub>4</sub> pour 100 mL. Étalonnage à 520 nm : A = ${ck('k')} × c avec ${ck('k = 2,30 × 10<sup>3</sup> ' + LMOL)}. Le Dakin a une absorbance A = 0,148. M(KMnO<sub>4</sub>) = 158,0 g·mol<sup>−1</sup>. <b>Le Dakin est-il conforme à l'étiquette ?</b></p>
-      ${demo(['> 1. grandeur mesurée : A ; droite : A = k × c', '> 2. la concentration d\'abord :', `c = ${fr('A', ck('k'))}`, `= ${fr('0,148', '2,30 × 10<sup>3</sup>')}`, `≈ ${c('6,43 × 10<sup>−5</sup> ' + MOLL)}`,
-        '> 3. ensuite seulement, la réponse : masse de KMnO<sub>4</sub> dans 100 mL', 'c<sub>m</sub> = c × M', '= 6,43 × 10<sup>−5</sup> × 158,0', '≈ 1,02 × 10<sup>−2</sup> g·L<sup>−1</sup>', 'm = c<sub>m</sub> × V', '= 1,02 × 10<sup>−2</sup> × 0,100', '≈ 1,02 × 10<sup>−3</sup> g', `> 0,00102 g pour 0,0010 g annoncé (écart d'environ 2 %) : le Dakin est ${c('conforme')}`])}`)}`);
+    ${exemple(`<p>Une solution de Dakin contient, d'après l'étiquette, 0,0010 g de permanganate de potassium KMnO<sub>4</sub> pour 100 mL. Étalonnage à 520 nm : A = ${ck('k')} × c avec ${ck('k = 2,30 × 10<sup>3</sup> ' + LMOL)}. Le Dakin a une absorbance A = 0,148. M(KMnO<sub>4</sub>) = 158,0 g·mol<sup>−1</sup>. <b>Le Dakin est-il conforme à l'étiquette ?</b></p>
+      ${demo(['> 1. grandeur mesurée : A ; droite : A = k × c', '> 2. la concentration d\'abord :', `c = ${fr('A', ck('k'))}`, `= ${fr('0,148', '2,30 × 10<sup>3</sup>')}`, `≈ ${c('6,43 × 10<sup>−5</sup> ' + MOLL)}`,
+        '> 3. ensuite seulement, la réponse : masse de KMnO<sub>4</sub> dans 100 mL', 'c<sub>m</sub> = c × M', '= 6,43 × 10<sup>−5</sup> × 158,0', '≈ 1,02 × 10<sup>−2</sup> g·L<sup>−1</sup>', 'm = c<sub>m</sub> × V', '= 1,02 × 10<sup>−2</sup> × 0,100', '≈ 1,02 × 10<sup>−3</sup> g', `> 0,00102 g pour 0,0010 g annoncé (écart d'environ 2 %) : le Dakin est ${c('conforme')}`])}`)}`);
   const A = hasard([.58, .72, .86]), k = 1.6e-2, cm = A / k;
   c_.aToi(carte, [
-    { titre: 'Peut-on boire cette eau ?', enonce: `<p>La norme de potabilité impose moins de 50 mg d'ions nitrate par litre. On dose les ions nitrate d'une eau de puits par spectrophotométrie (après réaction avec un réactif coloré) : la droite d'étalonnage a pour équation A = ${fmt(k)} × c<sub>m</sub> (c<sub>m</sub> en mg·L<sup>−1</sup>). L'eau du puits donne A = ${fmt(A)}. <b>Peut-on boire cette eau ?</b></p>`,
+    { titre: 'Peut-on boire cette eau ?', enonce: `<p>La norme de potabilité impose moins de 50 mg d'ions nitrate par litre. On dose les ions nitrate d'une eau de puits par spectrophotométrie (après réaction avec un réactif coloré) : la droite d'étalonnage a pour équation A = ${fmt(k)} × c<sub>m</sub> (c<sub>m</sub> en mg·L<sup>−1</sup>). L'eau du puits donne A = ${fmt(A)}. <b>Peut-on boire cette eau ?</b></p>`,
       parties: [
-        { type: 'choix', q: 'Par quoi commences-tu ?', options: [{ id: 'ok', label: 'Calculer la concentration en ions nitrate de l\'eau du puits' }, { id: 'n', label: 'Calculer l\'absorbance qu\'aurait une eau à 50 mg·L<sup>−1</sup>' }, { id: 'm', label: 'Calculer la masse d\'ions nitrate dans 1 L d\'eau' }], bonne: 'ok', colonne: true,
-          indices: { n: 'C\'est possible, mais le réflexe est plus sûr : calcule d\'abord la concentration inconnue, puis compare-la à la norme.', m: 'Pour trouver une masse, il faut d\'abord la concentration : c\'est le réflexe.' },
-          solution: '<p>La concentration d\'abord : c<sub>m</sub> = A / k.</p>' },
+        { type: 'choix', q: 'Par quoi commences-tu ?', options: [{ id: 'ok', label: 'Calculer la concentration en ions nitrate de l\'eau du puits' }, { id: 'n', label: 'Calculer l\'absorbance qu\'aurait une eau à 50 mg·L<sup>−1</sup>' }, { id: 'm', label: 'Calculer la masse d\'ions nitrate dans 1 L d\'eau' }], bonne: 'ok', colonne: true,
+          indices: { n: 'C\'est possible, mais le réflexe est plus sûr : calcule d\'abord la concentration inconnue, puis compare-la à la norme.', m: 'Pour trouver une masse, il faut d\'abord la concentration : c\'est le réflexe.' },
+          solution: '<p>La concentration d\'abord : c<sub>m</sub> = A / k.</p>' },
         { type: 'nombre', q: 'Calcule la concentration massique en ions nitrate de l\'eau du puits.', label: 'c<sub>m</sub> =', valeur: cm, rel: .015, signe: false, unite: 'mg·L<sup>−1</sup>' + CALC,
-          diag: v => (proche(v, A * k, .03) ? 'c<sub>m</sub> = A / k : on divise par k.' : 'A = k × c<sub>m</sub> ⟺ c<sub>m</sub> = A / k.'),
-          solution: demo([`c<sub>m</sub> = ${fr('A', 'k')}`, `= ${fr(fmt(A), fmt(k))}`, `≈ ${c(cs(cm, 2) + ' mg·L<sup>−1</sup>')}`, `> ${cs(cm, 2)} mg·L<sup>−1</sup> ${cm < 50 ? '< 50 mg·L<sup>−1</sup> : l\'eau est potable (pour les nitrates)' : '> 50 mg·L<sup>−1</sup> : l\'eau n\'est pas potable'}`]) }] },
+          diag: v => (proche(v, A * k, .03) ? 'c<sub>m</sub> = A / k : on divise par k.' : 'A = k × c<sub>m</sub> ⟺ c<sub>m</sub> = A / k.'),
+          solution: demo([`c<sub>m</sub> = ${fr('A', 'k')}`, `= ${fr(fmt(A), fmt(k))}`, `≈ ${c(cs(cm, 2) + ' mg·L<sup>−1</sup>')}`, `> ${cs(cm, 2)} mg·L<sup>−1</sup> ${cm < 50 ? '< 50 mg·L<sup>−1</sup> : l\'eau est potable (pour les nitrates)' : '> 50 mg·L<sup>−1</sup> : l\'eau n\'est pas potable'}`]) }] },
   ]);
   return carte;
 }
 
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p>Question complexe sur un dosage : <b>1.</b> repère la grandeur mesurée et la droite ; <b>2.</b> calcule <b>d'abord la concentration inconnue</b> (× f s'il y a eu dilution) ; <b>3.</b> seulement ensuite, réponds : c<sub>m</sub> = c × M, m = c<sub>m</sub> × V, comparaison à l'étiquette ou à la norme.</p></div>
-    <div class="cle"><p>La même méthode sert pour les titrages : la quantité de matière ou la concentration inconnue d'abord.</p></div>
+  c_.ajouter(carte, `<div class="cle"><p>Question complexe sur un dosage : <b>1.</b> repère la grandeur mesurée et la droite ; <b>2.</b> calcule <b>d'abord la concentration inconnue</b> (× f s'il y a eu dilution) ; <b>3.</b> seulement ensuite, réponds : c<sub>m</sub> = c × M, m = c<sub>m</sub> × V, comparaison à l'étiquette ou à la norme.</p></div>
+    <div class="cle"><p>La même méthode sert pour les titrages : la quantité de matière ou la concentration inconnue d'abord.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_4_questions.html">Problèmes →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_4.html#reflexe">Fiche récapitulative</a></div>`);
   return carte;

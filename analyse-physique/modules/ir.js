@@ -123,7 +123,7 @@
     'ester': { nom: 'éthanoate de méthyle', phase: 'liquide', smiles: 'CC(=O)OC', bandes: bandes(['co-ester'], [[1440, .7], [1372, .8], [1245, 2.2, 18], [1050, 1.0], [845, .4]])
       .concat([{ s: 3000, w: 14, a: .6, row: 'ch', lien: 'CH' }, { s: 2955, w: 13, a: .5, row: 'ch', lien: 'CH' }]), liens: { CO: [[1, 2]], CH: [[0], [4]] } },
     'hydroxycetone': { nom: '1-hydroxypropan-2-one', phase: 'liquide', smiles: 'CC(=O)CO', bandes: bandes(['co-cetone'], [[1420, .6], [1360, .8], [1060, 1.0], [880, .3]])
-      .concat([{ s: 3420, w: 150, a: 1.9, row: 'oh-cond', lien: 'OH' }, { s: 2935, w: 16, a: .55, row: 'ch', lien: 'CH' }, { s: 2890, w: 14, a: .4, row: 'ch', lien: 'CH' }])
+      .concat([{ s: 3390, w: 150, a: 1.9, row: 'oh-cond', lien: 'OH' }, { s: 2935, w: 16, a: .55, row: 'ch', lien: 'CH' }, { s: 2890, w: 14, a: .4, row: 'ch', lien: 'CH' }])
       .map(b => (b.row === 'co-carbonyle' ? Object.assign({}, b, { s: 1722 }) : b)), liens: { OH: [[4]], CO: [[1, 2]], CH: [[0], [3]] } },
   };
 
@@ -160,7 +160,7 @@
     // axes (nombre d'onde décroissant vers la droite)
     s += `<line x1="${g.gx}" y1="${H - g.by}" x2="${W - g.dx}" y2="${H - g.by}" stroke="${ENCRE}" stroke-width="1.4"/><line x1="${g.gx}" y1="${g.hy - 6}" x2="${g.gx}" y2="${H - g.by}" stroke="${ENCRE}" stroke-width="1.4"/>`;
     s += AP.fl(g.gx, g.hy + 6, g.gx, g.hy - 8, ENCRE, { ep: 1.4, lt: 7 });
-    const etiqS = W < 420 ? 1000 : 500;
+    const etiqS = W < 420 ? 1000 : 500;
     for (let x = Math.ceil(g.smin / etiqS) * etiqS; x <= g.smax; x += etiqS) s += `<text x="${f1(g.x(x))}" y="${H - g.by + 15}" font-size="11" fill="${ENCRE2}" text-anchor="middle" font-family="${POLICE}">${nb(x)}</text>`;
     for (let t = 0; t <= 100; t += (H < 230 ? 50 : 20)) s += `<text x="${g.gx - 5}" y="${f1(g.y(t) + 4)}" font-size="11" fill="${ENCRE2}" text-anchor="end" font-family="${POLICE}">${frac ? fmt(t / 100) : t}</text>`;
     s += `<text x="${W - g.dx}" y="${H - 6}" font-size="11.5" font-weight="700" fill="${ENCRE}" text-anchor="end" font-family="${POLICE}">nombre d'onde σ (cm<tspan dy="-4" font-size="8">−1</tspan><tspan dy="4">)</tspan></text>`;
@@ -180,8 +180,8 @@
   }
   /* diagnostic d'une lecture de nombre d'onde x pour une bande en s (axe décroissant) */
   function diagLecture(x, s) {
-    if (Math.abs(x - (4400 - s)) < 90 && Math.abs(x - s) > 150) return 'L\'axe des nombres d\'onde est gradué <b>de droite à gauche</b> : 4 000 cm<sup>−1</sup> à gauche, 400 cm<sup>−1</sup> à droite. Relis la graduation sous la bande.';
-    if (Math.abs(x * 100 - s) < 60 || Math.abs(x * 1000 - s) < 60) return 'Écris le nombre d\'onde en cm<sup>−1</sup>, tel qu\'il est gradué (en milliers : 3 000, 1 500…).';
+    if (Math.abs(x - (4400 - s)) < 90 && Math.abs(x - s) > 150) return 'L\'axe des nombres d\'onde est gradué <b>de droite à gauche</b> : 4 000 cm<sup>−1</sup> à gauche, 400 cm<sup>−1</sup> à droite. Relis la graduation sous la bande.';
+    if (Math.abs(x * 100 - s) < 60 || Math.abs(x * 1000 - s) < 60) return 'Écris le nombre d\'onde en cm<sup>−1</sup>, tel qu\'il est gradué (en milliers : 3 000, 1 500…).';
     return 'Descends verticalement depuis le bas de la bande jusqu\'à l\'axe, puis lis entre les deux graduations voisines.';
   }
   const figIR = (courbes, o) => AP.fig(W => svgIR(Math.min(W, 720), courbes, o));

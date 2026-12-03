@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 3 : fiche récapitulative — Méthodes physiques d'analyse</title>
+<title>Module 3 : fiche récapitulative — Méthodes physiques d'analyse</title>
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
 <link rel="stylesheet" href="ap.css">
@@ -26,39 +26,39 @@ document.getElementById('fiche').innerHTML = `
 
   <section class="er-card" id="principe">
     <h3 class="cours-titre">Principe du dosage par étalonnage</h3>
-    <div class="cle"><p>① Courbe d'étalonnage avec des solutions étalons de concentrations connues ; ② mesure de la solution inconnue dans les mêmes conditions ; ③ lecture de sa concentration (report horizontal, puis vertical).</p></div>
+    <div class="cle"><p>① Courbe d'étalonnage avec des solutions étalons de concentrations connues ; ② mesure de la solution inconnue dans les mêmes conditions ; ③ lecture de sa concentration (report horizontal, puis vertical).</p></div>
     <div class="ap-fiche-ir">${fig(W => svgPrincipe(W))}</div>
-    <div class="cle"><p>Droite par l'origine : y = ${ck('k')} × x ; ${ck('k')} = y / x (coefficient directeur), avec son unité. Calcul x = y / k ou lecture graphique : même résultat.</p></div>
+    <div class="cle"><p>Droite par l'origine : y = ${ck('k')} × x ; ${ck('k')} = y / x (coefficient directeur), avec son unité. Calcul x = y / k ou lecture graphique : même résultat.</p></div>
   </section>
 
   <section class="er-card" id="beer-lambert">
     <h3 class="cours-titre">Loi de Beer-Lambert</h3>
-    <div class="cle"><p class="som-formule">A = ${ck('k')} × c</p><p>A sans unité ; c en mol·L<sup>−1</sup> ; ${ck('k')} en <b>L·mol<sup>−1</sup></b> (1 / (mol·L<sup>−1</sup>)) : ne jamais oublier l'unité de k. La droite A = f(c) <b>est</b> la loi.</p>
-      <p>Autre forme : A = ε × ℓ × c (ε en L·mol<sup>−1</sup>·m<sup>−1</sup>, ℓ largeur de la cuve en m). Mesures à λ<sub>max</sub>.</p></div>
-    <div class="som-defile"><table class="som-tab"><thead><tr><th>Exemple : diiode à 470 nm</th><th>Valeur</th></tr></thead>
+    <div class="cle"><p class="som-formule">A = ${ck('k')} × c</p><p>A sans unité ; c en mol·L<sup>−1</sup> ; ${ck('k')} en <b>L·mol<sup>−1</sup></b> (1 / (mol·L<sup>−1</sup>)) : ne jamais oublier l'unité de k. La droite A = f(c) <b>est</b> la loi.</p>
+      <p>Autre forme : A = ε × ℓ × c (ε en L·mol<sup>−1</sup>·m<sup>−1</sup>, ℓ largeur de la cuve en m). Mesures à λ<sub>max</sub>.</p></div>
+    <div class="som-defile"><table class="som-tab"><thead><tr><th>Exemple : diiode à 470 nm</th><th>Valeur</th></tr></thead>
       <tbody><tr><td>Droite d'étalonnage</td><td>A = 9,0 × 10<sup>−4</sup> × c (c en µmol·L<sup>−1</sup>, k en L·µmol<sup>−1</sup>)</td></tr><tr><td>A = 0,514</td><td>c = 0,514 / 9,0 × 10<sup>−4</sup> ≈ 571 µmol·L<sup>−1</sup></td></tr></tbody></table></div>
   </section>
 
   <section class="er-card" id="kohlrausch">
     <h3 class="cours-titre">Conductivité et loi de Kohlrausch</h3>
     <div class="cle"><p>σ = k<sub>cell</sub> × G (σ en S·m<sup>−1</sup>, G en S, k<sub>cell</sub> en m<sup>−1</sup>).</p>
-      <p class="som-formule">σ = Σ λ<sub>i</sub> [X<sub>i</sub>]</p><p>λ<sub>i</sub> en S·m<sup>2</sup>·mol<sup>−1</sup> ; [X<sub>i</sub>] en <b>mol·m<sup>−3</sup></b> : 1 mol·L<sup>−1</sup> = 10<sup>3</sup> mol·m<sup>−3</sup>.</p></div>
-    <div class="cle"><p>Soluté de concentration c : écrire la dissolution ; les coefficients donnent les concentrations des ions.</p></div>
+      <p class="som-formule">σ = Σ λ<sub>i</sub> [X<sub>i</sub>]</p><p>λ<sub>i</sub> en S·m<sup>2</sup>·mol<sup>−1</sup> ; [X<sub>i</sub>] en <b>mol·m<sup>−3</sup></b> : 1 mol·L<sup>−1</sup> = 10<sup>3</sup> mol·m<sup>−3</sup>.</p></div>
+    <div class="cle"><p>Soluté de concentration c : écrire la dissolution ; les coefficients donnent les concentrations des ions.</p></div>
     <div class="som-defile"><table class="som-tab"><thead><tr><th>Soluté</th><th>Ions</th><th>σ</th></tr></thead>
       <tbody><tr><td>NaCl</td><td>[Na<sup>+</sup>] = [Cl<sup>−</sup>] = c</td><td>(λ<sub>Na⁺</sub> + λ<sub>Cl⁻</sub>) × c</td></tr>
-        <tr><td>CaCl<sub>2</sub></td><td>[Ca<sup>2+</sup>] = c ; [Cl<sup>−</sup>] = 2c</td><td>(λ<sub>Ca²⁺</sub> + 2 λ<sub>Cl⁻</sub>) × c</td></tr></tbody></table></div>
+        <tr><td>CaCl<sub>2</sub></td><td>[Ca<sup>2+</sup>] = c ; [Cl<sup>−</sup>] = 2c</td><td>(λ<sub>Ca²⁺</sub> + 2 λ<sub>Cl⁻</sub>) × c</td></tr></tbody></table></div>
   </section>
 
   <section class="er-card" id="validite">
     <h3 class="cours-titre">Domaine de validité et dilution</h3>
-    <div class="cle"><p>Lois valables pour des solutions <b>diluées</b> : on n'utilise la droite que dans le domaine des étalons (domaine de linéarité ; palier au-delà).</p>
-      <p>Inconnue trop concentrée : on la dilue (f = V<sub>fille</sub> / V<sub>mère</sub>), on la dose, puis <b>c = f × c<sub>diluée</sub></b>.</p></div>
+    <div class="cle"><p>Lois valables pour des solutions <b>diluées</b> : on n'utilise la droite que dans le domaine des étalons (domaine de linéarité ; palier au-delà).</p>
+      <p>Inconnue trop concentrée : on la dilue (f = V<sub>fille</sub> / V<sub>mère</sub>), on la dose, puis <b>c = f × c<sub>diluée</sub></b>.</p></div>
     <div class="ap-fiche-ir">${figDroite({ k: .25, courbe: palier, points: [1, 2, 3, 4, 8, 12, 16].map(x => [x, palier(x)]), xmax: 18, ymax: 2.6, pasX: 2, pasY: .4, xlab: 'c (mmol·L<sup>−1</sup>)', ylab: 'A', titre: 'Aux fortes concentrations, les points quittent la droite (palier)' })}</div>
   </section>
 
   <div class="er-actions som-fiche-liens">
     <a class="btn-secondary" href="module_3a_cours.html">Revoir les cours</a>
-    <a class="btn-secondary" href="module_3_simulation.html">Simulateur : droite d'étalonnage</a>
+    <a class="btn-secondary" href="module_3_simulation.html">Simulateur : droite d'étalonnage</a>
     <a class="btn-primary" href="module_3_questions.html">Questions sur l'étalonnage →</a>
   </div>`;
 AP.menu('fiche_3');

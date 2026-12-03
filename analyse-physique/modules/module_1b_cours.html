@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 1 : lire un spectre IR — Méthodes physiques d'analyse</title>
+<title>Module 1 : lire un spectre IR — Méthodes physiques d'analyse</title>
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
 <link rel="stylesheet" href="ap.css">
@@ -49,18 +49,18 @@ const opt = (id, label) => ({ id, label });
 function etape1(c_) {
   const carte = c_.carte('1. Le spectre infrarouge');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p>Un spectre IR représente la <b>transmittance T</b> (de 0 à 100 % : la part de la radiation qui traverse l'échantillon) en fonction du <b>nombre d'onde σ</b>.</p>
-        <p>⚠ L'axe des nombres d'onde est <b>décroissant</b> : 4 000 cm<sup>−1</sup> à gauche, 400 cm<sup>−1</sup> à droite.</p>
-        <p>Une absorption fait baisser la transmittance : les bandes d'absorption sont <b>« vers le bas »</b>.</p></div>
+      <div class="cle"><p>Un spectre IR représente la <b>transmittance T</b> (de 0 à 100 % : la part de la radiation qui traverse l'échantillon) en fonction du <b>nombre d'onde σ</b>.</p>
+        <p>⚠ L'axe des nombres d'onde est <b>décroissant</b> : 4 000 cm<sup>−1</sup> à gauche, 400 cm<sup>−1</sup> à droite.</p>
+        <p>Une absorption fait baisser la transmittance : les bandes d'absorption sont <b>« vers le bas »</b>.</p></div>
     </div>
-    ${exemple(`<p>Spectre IR de la propanone en phase gazeuse : une bande fine et forte vers 1 740 ${CM1}, des bandes moyennes vers 2 900 – 3 000 ${CM1}.</p>
+    ${exemple(`<p>Spectre IR de la propanone en phase gazeuse : une bande fine et forte vers 1 740 ${CM1}, des bandes moyennes vers 2 900 – 3 000 ${CM1}.</p>
       ${figIR([{ bandes: MOLS['propanone-g'].bandes }], { titre: 'Spectre IR de la propanone en phase gazeuse', etiq: [{ s: 1738, t: 'C=O' }, { s: 2975, t: 'C–H' }], zones: [{ de: 2850, a: 3100, coul: COUL.k }, { de: 1700, a: 1780, coul: COUL.bande }] })}
-      <p>Pour lire la position d'une bande : on descend verticalement depuis le bas de la bande jusqu'à l'axe, et on lit <b>de droite à gauche</b> entre les deux graduations voisines.</p>`)}`);
+      <p>Pour lire la position d'une bande : on descend verticalement depuis le bas de la bande jusqu'à l'axe, et on lit <b>de droite à gauche</b> entre les deux graduations voisines.</p>`)}`);
   const m = hasard(['acide', 'propanal', 'ester']), b = MOLS[m].bandes.find(x => x.lien === 'CO');
   c_.aToi(carte, [
     { titre: 'Lire la position d\'une bande', enonce: `<p>Spectre IR ${m === 'acide' ? 'de l\'acide propanoïque' : m === 'ester' ? 'de l\'éthanoate de méthyle' : 'du propanal'}.</p>${figIR([{ bandes: MOLS[m].bandes }], { titre: 'Spectre IR à lire' })}`,
       parties: [{ type: 'nombre', q: 'Lis le nombre d\'onde de la bande la plus intense, entre 1 500 et 2 000 cm<sup>−1</sup> (à 50 cm<sup>−1</sup> près).', label: 'σ ≈', valeur: b.s, tol: 50, signe: false, unite: CM1,
-        diag: x => diagLecture(x, b.s), solution: `<p>Le bas de la bande est entre les graduations 2 000 (à gauche) et 1 500 (à droite), plus près de 1 500 : σ ≈ ${fmt(b.s)} ${CM1}.</p>` }] },
+        diag: x => diagLecture(x, b.s), solution: `<p>Le bas de la bande est entre les graduations 2 000 (à gauche) et 1 500 (à droite), plus près de 1 500 : σ ≈ ${fmt(b.s)} ${CM1}.</p>` }] },
   ]);
   return carte;
 }
@@ -73,24 +73,24 @@ function figLegende() {
   s += AP.txt(40, 126, 'large', { a: 'middle', c: COUL.k, g: 800 }) + AP.txt(105, 126, 'fine', { a: 'middle', c: COUL.k, g: 800 });
   s += AP.txt(185, 126, 'forte', { a: 'middle', c: COUL.pt, g: 800 }) + AP.txt(245, 126, 'moyenne', { a: 'middle', c: COUL.pt, g: 800 }) + AP.txt(305, 126, 'faible', { a: 'middle', c: COUL.pt, g: 800 });
   s += AP.txt(72, 144, 'Largeur', { a: 'middle', g: 700 }) + AP.txt(245, 144, 'Intensité', { a: 'middle', g: 700 });
-  return AP.svg(340, 150, s, 'Largeur d\'une bande : large ou fine ; intensité : forte, moyenne ou faible');
+  return AP.svg(340, 150, s, 'Largeur d\'une bande : large ou fine ; intensité : forte, moyenne ou faible');
 }
 function etape2(c_) {
   const carte = c_.carte('2. Décrire une bande');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p>Une bande se décrit par :</p><ul class="er-liste"><li>sa <b>position</b> (nombre d'onde du bas de la bande) ;</li><li>sa <b>largeur</b> : <b>large</b> ou <b>fine</b> ;</li><li>son <b>intensité</b> : <b>forte</b> (descend presque à 0), <b>moyenne</b> ou <b>faible</b>.</li></ul></div>
+      <div class="cle"><p>Une bande se décrit par :</p><ul class="er-liste"><li>sa <b>position</b> (nombre d'onde du bas de la bande) ;</li><li>sa <b>largeur</b> : <b>large</b> ou <b>fine</b> ;</li><li>son <b>intensité</b> : <b>forte</b> (descend presque à 0), <b>moyenne</b> ou <b>faible</b>.</li></ul></div>
       ${figLegende()}
     </div>
-    ${exemple(`<p>Butan-1-ol liquide : une bande <b>large et forte</b> vers 3 300 ${CM1}, des bandes <b>fines</b> et fortes vers 2 900 – 2 960 ${CM1}.</p>
+    ${exemple(`<p>Butan-1-ol liquide : une bande <b>large et forte</b> vers 3 300 ${CM1}, des bandes <b>fines</b> et fortes vers 2 900 – 2 960 ${CM1}.</p>
       ${figIR([{ bandes: MOLS['butanol-l'].bandes }], { titre: 'Spectre IR du butan-1-ol liquide', etiq: [{ s: 3330, t: 'large, forte' }, { s: 2930, t: 'fines', dy: -6 }] })}`)}`);
   c_.aToi(carte, [
     { titre: 'Décrire des bandes', enonce: `<p>Spectre IR de l'acide propanoïque liquide.</p>${figIR([{ bandes: MOLS.acide.bandes }], { titre: 'Spectre IR de l\'acide propanoïque' })}`,
       parties: [
-        { type: 'choix', q: 'La bande entre 2 500 et 3 300 cm<sup>−1</sup> est :', options: [opt('lf', 'très large'), opt('fi', 'fine')], bonne: 'lf',
-          indices: { fi: 'Elle s\'étend sur des centaines de cm<sup>−1</sup> : elle est large (les petites pointes vers 2 950 sont des C–H qui s\'y superposent).' },
-          solution: '<p>Très large : elle couvre 2 500 – 3 300 cm<sup>−1</sup> et « avale » les C–H.</p>' },
-        { type: 'choix', q: 'La bande vers 1 710 cm<sup>−1</sup> est :', options: [opt('ff', 'fine et forte'), opt('lf', 'large et forte'), opt('fm', 'fine et faible')], bonne: 'ff',
-          indices: { lf: 'Elle est étroite : une bande fine.', fm: 'Elle descend presque à 0 % : elle est forte.' },
+        { type: 'choix', q: 'La bande entre 2 500 et 3 300 cm<sup>−1</sup> est :', options: [opt('lf', 'très large'), opt('fi', 'fine')], bonne: 'lf',
+          indices: { fi: 'Elle s\'étend sur des centaines de cm<sup>−1</sup> : elle est large (les petites pointes vers 2 950 sont des C–H qui s\'y superposent).' },
+          solution: '<p>Très large : elle couvre 2 500 – 3 300 cm<sup>−1</sup> et « avale » les C–H.</p>' },
+        { type: 'choix', q: 'La bande vers 1 710 cm<sup>−1</sup> est :', options: [opt('ff', 'fine et forte'), opt('lf', 'large et forte'), opt('fm', 'fine et faible')], bonne: 'ff',
+          indices: { lf: 'Elle est étroite : une bande fine.', fm: 'Elle descend presque à 0 % : elle est forte.' },
           solution: '<p>Fine (étroite) et forte (la transmittance descend presque à 0).</p>' }] },
   ]);
   return carte;
@@ -102,29 +102,29 @@ function etape3(c_) {
   c_.ajouter(carte, `<div class="cours-bloc">
       <p>On compare chaque bande (position, largeur, intensité) aux données de la <b>table IR</b> pour reconnaître les liaisons, donc les groupes caractéristiques. La table est toujours fournie dans les sujets.</p>
       ${tableIRHTML()}
-      <div class="cle"><p><b class="cle-titre">Empreinte.</b> En dessous de 1 500 cm<sup>−1</sup>, les bandes sont nombreuses et difficiles à interpréter : c'est l'<b>empreinte</b> de la molécule. On ne s'en sert pas pour reconnaître les liaisons.</p></div>
+      <div class="cle"><p><b class="cle-titre">Empreinte.</b> En dessous de 1 500 cm<sup>−1</sup>, les bandes sont nombreuses et difficiles à interpréter : c'est l'<b>empreinte</b> de la molécule. On ne s'en sert pas pour reconnaître les liaisons.</p></div>
     </div>
-    ${exemple(`<p>Spectre de la propanone (étape 1) :</p>
-      ${demo(['bande fine et forte vers 1 740 cm<sup>−1</sup> → C=O d\'un groupe carbonyle (1 700 – 1 740)', 'bandes moyennes vers 2 900 – 3 000 cm<sup>−1</sup> → C–H (2 900 – 3 100)', 'pas de bande vers 3 200 – 3 650 cm<sup>−1</sup> → pas de O–H', '> bandes sous 1 500 cm<sup>−1</sup> : empreinte, non exploitées'])}`)}`);
+    ${exemple(`<p>Spectre de la propanone (étape 1) :</p>
+      ${demo(['bande fine et forte vers 1 740 cm<sup>−1</sup> → C=O d\'un groupe carbonyle (1 700 – 1 740)', 'bandes moyennes vers 2 900 – 3 000 cm<sup>−1</sup> → C–H (2 900 – 3 100)', 'pas de bande vers 3 200 – 3 650 cm<sup>−1</sup> → pas de O–H', '> bandes sous 1 500 cm<sup>−1</sup> : empreinte, non exploitées'])}`)}`);
   const lignes = [opt('co-carbonyle', 'C=O d\'un groupe carbonyle'), opt('co-acide', 'C=O d\'un acide carboxylique'), opt('co-ester', 'C=O d\'un ester'), opt('cc', 'C=C')];
   c_.aToi(carte, [
     { titre: 'Attribuer des bandes', enonce: `<p>Spectre IR d'une molécule qui contient un groupe carbonyle ou carboxyle.</p>${figIR([{ bandes: MOLS.acide.bandes }], { titre: 'Spectre IR de l\'acide propanoïque' })}`,
       parties: [
-        { type: 'choix', q: 'La très large bande de 2 500 à 3 300 cm<sup>−1</sup>, qui se superpose aux C–H, est due à :', options: [opt('a', 'O–H du groupe carboxyle'), opt('o', 'O–H d\'un groupe hydroxyle en phase condensée'), opt('ch', 'C–H')], bonne: 'a', colonne: true,
-          indices: { o: 'L\'O–H d\'un alcool liquide donne une bande large vers 3 200 – 3 400, pas jusqu\'à 2 500 : ici elle descend jusqu\'à 2 500 et « mange » les C–H.', ch: 'Les C–H sont les petites pointes fines vers 2 950 ; la bande très large est autre chose.' },
-          solution: '<p>O–H du groupe carboxyle : 2 500 – 3 200 cm<sup>−1</sup>, large, se superpose aux C–H.</p>' },
-        { type: 'choix', q: 'La bande fine et forte vers 1 710 cm<sup>−1</sup> est due à :', options: lignes, bonne: 'co-acide', colonne: true,
-          indices: { 'co-carbonyle': 'Possible d\'après la position, mais la bande O–H très large dit que c\'est un acide : C=O d\'un acide carboxylique (1 700 – 1 725).', 'co-ester': 'C=O d\'un ester : 1 735 – 1 750, plus haut.', cc: 'C=C : bande moyenne vers 1 620 – 1 690.' },
-          solution: '<p>Avec la très large bande O–H, c\'est la C=O d\'un acide carboxylique : la molécule est un acide (acide propanoïque).</p>' }] },
+        { type: 'choix', q: 'La très large bande de 2 500 à 3 300 cm<sup>−1</sup>, qui se superpose aux C–H, est due à :', options: [opt('a', 'O–H du groupe carboxyle'), opt('o', 'O–H d\'un groupe hydroxyle en phase condensée'), opt('ch', 'C–H')], bonne: 'a', colonne: true,
+          indices: { o: 'L\'O–H d\'un alcool liquide donne une bande large vers 3 200 – 3 400, pas jusqu\'à 2 500 : ici elle descend jusqu\'à 2 500 et « mange » les C–H.', ch: 'Les C–H sont les petites pointes fines vers 2 950 ; la bande très large est autre chose.' },
+          solution: '<p>O–H du groupe carboxyle : 2 500 – 3 200 cm<sup>−1</sup>, large, se superpose aux C–H.</p>' },
+        { type: 'choix', q: 'La bande fine et forte vers 1 710 cm<sup>−1</sup> est due à :', options: lignes, bonne: 'co-acide', colonne: true,
+          indices: { 'co-carbonyle': 'Possible d\'après la position, mais la bande O–H très large dit que c\'est un acide : C=O d\'un acide carboxylique (1 700 – 1 725).', 'co-ester': 'C=O d\'un ester : 1 735 – 1 750, plus haut.', cc: 'C=C : bande moyenne vers 1 620 – 1 690.' },
+          solution: '<p>Avec la très large bande O–H, c\'est la C=O d\'un acide carboxylique : la molécule est un acide (acide propanoïque).</p>' }] },
   ]);
   return carte;
 }
 
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p>Spectre IR : <b>transmittance</b> (0 à 100 %) en fonction du <b>nombre d'onde σ</b>, axe <b>décroissant</b> de 4 000 à 400 cm<sup>−1</sup> ; les bandes sont vers le bas.</p></div>
-    <div class="cle"><p>On décrit chaque bande (position, <b>largeur</b> large / fine, <b>intensité</b> forte / moyenne / faible) et on la compare à la <b>table IR</b>. Sous 1 500 cm<sup>−1</sup> : <b>empreinte</b>, non exploitée.</p></div>
-    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1c_cours.html">Cours suivant : liaison hydrogène →</a>
+  c_.ajouter(carte, `<div class="cle"><p>Spectre IR : <b>transmittance</b> (0 à 100 %) en fonction du <b>nombre d'onde σ</b>, axe <b>décroissant</b> de 4 000 à 400 cm<sup>−1</sup> ; les bandes sont vers le bas.</p></div>
+    <div class="cle"><p>On décrit chaque bande (position, <b>largeur</b> large / fine, <b>intensité</b> forte / moyenne / faible) et on la compare à la <b>table IR</b>. Sous 1 500 cm<sup>−1</sup> : <b>empreinte</b>, non exploitée.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1c_cours.html">Cours suivant : liaison hydrogène →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#lire">Fiche récapitulative</a></div>`);
   return carte;
 }

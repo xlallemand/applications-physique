@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 3 : cours, principe du dosage par étalonnage — Méthodes physiques d'analyse</title>
+<title>Module 3 : cours, principe du dosage par étalonnage — Méthodes physiques d'analyse</title>
 <meta name="description" content="Dosage par étalonnage : solutions étalons, droite d'étalonnage, mesure de la solution inconnue, lecture graphique de la concentration ; une droite par l'origine a pour équation y = k × x.">
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
@@ -21,7 +21,7 @@
   <div class="er-card">
     <span class="er-badge">MODULE 3 · COURS 1 / 4</span>
     <h2 class="er-titre">Principe du dosage par étalonnage</h2>
-    <p class="er-contexte"><b>Doser</b> une espèce, c'est déterminer sa concentration. Par étalonnage, on la compare à des solutions dont on connaît la concentration : les <b>solutions étalons</b>.</p>
+    <p class="er-contexte"><b>Doser</b> une espèce, c'est déterminer sa concentration. Par étalonnage, on la compare à des solutions dont on connaît la concentration : les <b>solutions étalons</b>.</p>
   </div>
   <div id="etapes"></div>
 </div>
@@ -48,24 +48,24 @@ function etape1(c_) {
   c_.ajouter(carte, `<div class="cours-bloc">
       ${fig(W => svgPrincipe(W))}
       <ol class="ap-etapes">
-        <li><b>① Étalonnage.</b> On prépare des solutions étalons de concentrations connues et on mesure pour chacune une grandeur qui dépend de la concentration (absorbance A ou conductivité σ). On trace la <b>courbe d'étalonnage</b> : grandeur mesurée en fonction de c.</li>
+        <li><b>① Étalonnage.</b> On prépare des solutions étalons de concentrations connues et on mesure pour chacune une grandeur qui dépend de la concentration (absorbance A ou conductivité σ). On trace la <b>courbe d'étalonnage</b> : grandeur mesurée en fonction de c.</li>
         <li><b>② Mesure.</b> On mesure la même grandeur, dans les mêmes conditions, pour la solution inconnue.</li>
-        <li><b>③ Lecture.</b> On reporte la valeur mesurée sur la courbe (horizontalement), puis on descend verticalement sur l'axe des concentrations : on lit la concentration inconnue.</li>
+        <li><b>③ Lecture.</b> On reporte la valeur mesurée sur la courbe (horizontalement), puis on descend verticalement sur l'axe des concentrations : on lit la concentration inconnue.</li>
       </ol>
     </div>
-    ${exemple(`<p>Une solution inconnue a une absorbance A = 0,55. On la reporte sur la droite d'étalonnage :</p>
-      ${figDroite({ points: [[1, .22], [2, .45], [3, .65], [4, .89]], k: .22, xmax: 5, ymax: 1.2, pasX: 1, pasY: .2, xlab: `c (${MMOLL})`, ylab: 'A', lecture: { y: .55, x: 2.5, ty: 'A = 0,55', tx: '2,5' }, titre: 'Droite d\'étalonnage : A = 0,55 donne c = 2,5 mmol/L' })}
-      ${demo(['> report horizontal de A = 0,55 jusqu\'à la droite, puis vertical jusqu\'à l\'axe des c :', `c ≈ ${c('2,5 ' + MMOLL)}`])}`)}`);
+    ${exemple(`<p>Une solution inconnue a une absorbance A = 0,55. On la reporte sur la droite d'étalonnage :</p>
+      ${figDroite({ points: [[1, .22], [2, .45], [3, .65], [4, .89]], k: .22, xmax: 5, ymax: 1.2, pasX: 1, pasY: .2, xlab: `c (${MMOLL})`, ylab: 'A', lecture: { y: .55, x: 2.5, ty: 'A = 0,55', tx: '2,5' }, titre: 'Droite d\'étalonnage : A = 0,55 donne c = 2,5 mmol/L' })}
+      ${demo(['> report horizontal de A = 0,55 jusqu\'à la droite, puis vertical jusqu\'à l\'axe des c :', `c ≈ ${c('2,5 ' + MMOLL)}`])}`)}`);
   const k = hasard([.18, .24, .3]), x = hasard([1.5, 2.5, 3.5]), y = +(k * x).toFixed(3);
   c_.aToi(carte, [
     { titre: 'Les étapes', parties: [
-      { type: 'choix', q: 'Pour tracer la courbe d\'étalonnage, on mesure :', options: [{ id: 'ok', label: 'la grandeur (A ou σ) de solutions de concentrations connues' }, { id: 'i', label: 'la grandeur de la solution inconnue, plusieurs fois' }, { id: 'c', label: 'la concentration de la solution inconnue' }], bonne: 'ok', colonne: true,
-        indices: { i: 'La solution inconnue ne sert qu\'à l\'étape ② : on ne connaît pas sa concentration, on ne peut pas placer de point.', c: 'C\'est justement ce qu\'on cherche : on ne peut pas la mesurer directement.' },
+      { type: 'choix', q: 'Pour tracer la courbe d\'étalonnage, on mesure :', options: [{ id: 'ok', label: 'la grandeur (A ou σ) de solutions de concentrations connues' }, { id: 'i', label: 'la grandeur de la solution inconnue, plusieurs fois' }, { id: 'c', label: 'la concentration de la solution inconnue' }], bonne: 'ok', colonne: true,
+        indices: { i: 'La solution inconnue ne sert qu\'à l\'étape ② : on ne connaît pas sa concentration, on ne peut pas placer de point.', c: 'C\'est justement ce qu\'on cherche : on ne peut pas la mesurer directement.' },
         solution: '<p>La courbe d\'étalonnage se trace avec les solutions étalons, de concentrations connues.</p>' }] },
     { titre: 'Lecture graphique', enonce: `<p>Une solution inconnue a une absorbance A = ${fmt(y)}.</p>${figDroite({ points: [1, 2, 3, 4].map(v => [v, +(k * v).toFixed(3)]), k, xmax: 5, ymax: 1.6, pasX: 1, pasY: .2, xlab: `c (${MMOLL})`, ylab: 'A', titre: 'Droite d\'étalonnage' })}`,
       parties: [{ type: 'nombre', q: 'Lis sa concentration sur la droite d\'étalonnage (à 0,2 mmol·L<sup>−1</sup> près).', label: 'c ≈', valeur: x, tol: .2, signe: false, unite: MMOLL, affiche: fmt(x),
         diag: v => (proche(v, y, .05) ? 'Ça, c\'est l\'absorbance. La concentration se lit sur l\'axe horizontal.' : proche(v, y * 5, .1) || v > 5 ? 'Pars de A sur l\'axe vertical, va horizontalement jusqu\'à la droite, puis descends sur l\'axe des c.' : 'Report horizontal de A jusqu\'à la droite, puis vertical jusqu\'à l\'axe des c.'),
-        solution: `<p>Report de A = ${fmt(y)} sur la droite : c ≈ ${c(fmt(x) + ' ' + MMOLL)}.</p>` }] },
+        solution: `<p>Report de A = ${fmt(y)} sur la droite : c ≈ ${c(fmt(x) + ' ' + MMOLL)}.</p>` }] },
   ]);
   return carte;
 }
@@ -74,22 +74,22 @@ function etape1(c_) {
 function etape2(c_) {
   const carte = c_.carte('2. Le graphique et son équation');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p><b class="cle-titre">Droite par l'origine.</b> Quand la courbe d'étalonnage est une droite qui passe par l'origine, la grandeur mesurée est <b>proportionnelle</b> à c : son équation est</p>
+      <div class="cle"><p><b class="cle-titre">Droite par l'origine.</b> Quand la courbe d'étalonnage est une droite qui passe par l'origine, la grandeur mesurée est <b>proportionnelle</b> à c : son équation est</p>
         <p class="crs-formule">y = ${ck('k')} × x</p>
-        <p>${ck('k')} est le <b>coefficient directeur</b> (la pente) de la droite. Pour un point (x ; y) de la droite : ${ck('k')} = ${fr('y', 'x')}. Son unité est celle de y divisée par celle de x.</p></div>
-      <p>Les lois des cours suivants sont exactement des droites de ce type : la droite A = f(c) <b>est</b> la loi de Beer-Lambert A = ${ck('k')} × c ; la droite σ = f(c) <b>est</b> la loi de Kohlrausch.</p>
+        <p>${ck('k')} est le <b>coefficient directeur</b> (la pente) de la droite. Pour un point (x ; y) de la droite : ${ck('k')} = ${fr('y', 'x')}. Son unité est celle de y divisée par celle de x.</p></div>
+      <p>Les lois des cours suivants sont exactement des droites de ce type : la droite A = f(c) <b>est</b> la loi de Beer-Lambert A = ${ck('k')} × c ; la droite σ = f(c) <b>est</b> la loi de Kohlrausch.</p>
     </div>
-    ${exemple(`<p>Sur la droite d'étalonnage précédente, le point (4,0 ${MMOLL} ; 0,88) est sur la droite. Quelle est son équation ?</p>
-      ${demo([`${ck('k')} = ${fr('A', 'c')}`, `= ${fr('0,88', '4,0')}`, `= ${c('0,22 ' + LMMOL)}`, '> unité : celle de A (aucune) divisée par celle de c, mmol·L<sup>−1</sup> : 1 / (mmol·L<sup>−1</sup>) = L·mmol<sup>−1</sup>', `A = ${ck('0,22')} × c (c en ${MMOLL})`])}`)}`);
+    ${exemple(`<p>Sur la droite d'étalonnage précédente, le point (4,0 ${MMOLL} ; 0,88) est sur la droite. Quelle est son équation ?</p>
+      ${demo([`${ck('k')} = ${fr('A', 'c')}`, `= ${fr('0,88', '4,0')}`, `= ${c('0,22 ' + LMMOL)}`, '> unité : celle de A (aucune) divisée par celle de c, mmol·L<sup>−1</sup> : 1 / (mmol·L<sup>−1</sup>) = L·mmol<sup>−1</sup>', `A = ${ck('0,22')} × c (c en ${MMOLL})`])}`)}`);
   const [xp, yp] = hasard([[5.0, 1.40], [4.0, 1.04], [3.0, .72], [6.0, 1.23]]), k = yp / xp, A = hasard([.45, .6, .8]), cx = A / k;
   c_.aToi(carte, [
-    { titre: 'De la droite à l\'équation', enonce: `<p>Le point (${fmt(xp, 1)} ${MMOLL} ; ${cs(yp, 3)}) appartient à une droite d'étalonnage A = f(c) qui passe par l'origine.</p>`,
+    { titre: 'De la droite à l\'équation', enonce: `<p>Le point (${fmt(xp, 1)} ${MMOLL} ; ${cs(yp, 3)}) appartient à une droite d'étalonnage A = f(c) qui passe par l'origine.</p>`,
       parties: [
         { type: 'nombre', q: 'Calcule le coefficient directeur k de la droite (3 chiffres significatifs).', label: 'k =', valeur: k, rel: .01, signe: false, unite: LMMOL + CALC,
-          diag: v => (proche(v, xp / yp, .02) ? 'k = A / c : l\'ordonnée divisée par l\'abscisse.' : 'k = y / x pour un point de la droite.'),
+          diag: v => (proche(v, xp / yp, .02) ? 'k = A / c : l\'ordonnée divisée par l\'abscisse.' : 'k = y / x pour un point de la droite.'),
           solution: demo([`k = ${fr('A', 'c')}`, `= ${fr(cs(yp, 3), fmt(xp, 1))}`, `≈ ${c(cs(k, 3) + ' ' + LMMOL)}`]) },
         { type: 'nombre', q: `Une solution inconnue a une absorbance A = ${fmt(A)}. Calcule sa concentration (3 chiffres significatifs).`, label: 'c =', valeur: cx, rel: .015, signe: false, unite: MMOLL + CALC,
-          diag: v => (proche(v, A * k, .03) ? 'A = k × c ⟺ c = A / k : on divise par k.' : 'A = k × c ⟺ c = A / k.'),
+          diag: v => (proche(v, A * k, .03) ? 'A = k × c ⟺ c = A / k : on divise par k.' : 'A = k × c ⟺ c = A / k.'),
           solution: demo(['A = k × c', `⟺ c = ${fr('A', 'k')}`, `= ${fr(fmt(A), cs(k, 3))}`, `≈ ${c(cs(cx, 3) + ' ' + MMOLL)}`]) }] },
   ]);
   return carte;
@@ -97,9 +97,9 @@ function etape2(c_) {
 
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p>Dosage par étalonnage : ① courbe d'étalonnage avec des solutions étalons ; ② mesure de la solution inconnue dans les mêmes conditions ; ③ lecture de sa concentration (report horizontal, puis vertical).</p></div>
-    <div class="cle"><p>Droite par l'origine : y = ${ck('k')} × x ; ${ck('k')} = y / x (coefficient directeur), avec son <b>unité</b>. Avec l'équation, on calcule x = y / k : même résultat que la lecture graphique.</p></div>
-    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3b_cours.html">Cours suivant : loi de Beer-Lambert →</a>
+  c_.ajouter(carte, `<div class="cle"><p>Dosage par étalonnage : ① courbe d'étalonnage avec des solutions étalons ; ② mesure de la solution inconnue dans les mêmes conditions ; ③ lecture de sa concentration (report horizontal, puis vertical).</p></div>
+    <div class="cle"><p>Droite par l'origine : y = ${ck('k')} × x ; ${ck('k')} = y / x (coefficient directeur), avec son <b>unité</b>. Avec l'équation, on calcule x = y / k : même résultat que la lecture graphique.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3b_cours.html">Cours suivant : loi de Beer-Lambert →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#principe">Fiche récapitulative</a></div>`);
   return carte;
 }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 1 : principe et nombre d'onde — Méthodes physiques d'analyse</title>
+<title>Module 1 : principe et nombre d'onde — Méthodes physiques d'analyse</title>
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
 <link rel="stylesheet" href="ap.css">
@@ -58,27 +58,27 @@ function figVibrations() {
   s += fl(250 - 46, 40 + 22, 250 - 38, 40 + 8, COUL.pt, { ep: 1.8, lt: 7 }) + fl(250 + 46, 40 + 22, 250 + 38, 40 + 8, COUL.pt, { ep: 1.8, lt: 7 });
   s += txt(80, 106, 'élongation', { a: 'middle', c: COUL.k, g: 800 }) + txt(250, 106, 'déformation', { a: 'middle', c: COUL.pt, g: 800 });
   s += txt(80, 120, '(la liaison s\'allonge)', { a: 'middle', t: 10.5 }) + txt(250, 120, '(l\'angle change)', { a: 'middle', t: 10.5 });
-  return svg(330, 128, s, 'Molécule d\'eau : vibration d\'élongation (les liaisons O–H s\'allongent) et de déformation (l\'angle change)');
+  return svg(330, 128, s, 'Molécule d\'eau : vibration d\'élongation (les liaisons O–H s\'allongent) et de déformation (l\'angle change)');
 }
 
 /* ---------- 1. Principe ---------- */
 function etape1(c_) {
-  const carte = c_.carte('1. Le principe : chercher les empreintes des liaisons');
+  const carte = c_.carte('1. Le principe : chercher les empreintes des liaisons');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <p>On fait traverser l'échantillon par des radiations (ultraviolet, visible ou infrarouge) et on recueille le <b>spectre d'absorption</b> : ce qui a été absorbé, radiation par radiation. Les liaisons n'absorbent pas toutes les mêmes radiations : le spectre est une <b>empreinte</b> de la molécule.</p>
-      <p>En <b>infrarouge</b>, les molécules <b>vibrent</b> : les liaisons s'allongent (élongation), les angles changent (déformation).</p>
+      <p>On fait traverser l'échantillon par des radiations (ultraviolet, visible ou infrarouge) et on recueille le <b>spectre d'absorption</b> : ce qui a été absorbé, radiation par radiation. Les liaisons n'absorbent pas toutes les mêmes radiations : le spectre est une <b>empreinte</b> de la molécule.</p>
+      <p>En <b>infrarouge</b>, les molécules <b>vibrent</b> : les liaisons s'allongent (élongation), les angles changent (déformation).</p>
       ${figVibrations()}
-      <div class="cle"><p><b class="cle-titre">Bande d'absorption.</b> Une liaison absorbe les radiations infrarouges qui ont la fréquence de sa vibration. Sur le spectre, chaque liaison donne une <b>bande d'absorption</b>, à une position qui lui est propre : le spectre IR renseigne sur la <b>nature des liaisons</b>, donc sur les <b>groupes caractéristiques</b>.</p></div>
+      <div class="cle"><p><b class="cle-titre">Bande d'absorption.</b> Une liaison absorbe les radiations infrarouges qui ont la fréquence de sa vibration. Sur le spectre, chaque liaison donne une <b>bande d'absorption</b>, à une position qui lui est propre : le spectre IR renseigne sur la <b>nature des liaisons</b>, donc sur les <b>groupes caractéristiques</b>.</p></div>
     </div>
-    ${exemple(`<p>Dans le spectre IR de la propanone CH<sub>3</sub>–CO–CH<sub>3</sub>, une bande intense signale la liaison C=O : c'est elle qui permet de dire que la molécule a un groupe carbonyle.</p>`)}`);
+    ${exemple(`<p>Dans le spectre IR de la propanone CH<sub>3</sub>–CO–CH<sub>3</sub>, une bande intense signale la liaison C=O : c'est elle qui permet de dire que la molécule a un groupe carbonyle.</p>`)}`);
   c_.aToi(carte, [
     { titre: 'Ce que dit un spectre IR', parties: [
-      { type: 'choix', q: 'Un spectre infrarouge renseigne sur :', options: [{ id: 'l', label: 'la nature des liaisons présentes' }, { id: 'c', label: 'la couleur du composé' }, { id: 'm', label: 'la masse de l\'échantillon' }], bonne: 'l', colonne: true,
+      { type: 'choix', q: 'Un spectre infrarouge renseigne sur :', options: [{ id: 'l', label: 'la nature des liaisons présentes' }, { id: 'c', label: 'la couleur du composé' }, { id: 'm', label: 'la masse de l\'échantillon' }], bonne: 'l', colonne: true,
         indices: { c: 'La couleur, c\'est l\'absorption dans le visible (spectroscopie UV-visible).', m: 'Le spectre dit ce qui est absorbé, pas la quantité d\'échantillon.' },
-        solution: '<p>Chaque liaison absorbe à une position qui lui est propre : le spectre IR renseigne sur la nature des liaisons, donc sur les groupes caractéristiques.</p>' },
-      { type: 'choix', q: 'Un spectre infrarouge est un spectre :', options: [{ id: 'a', label: 'd\'absorption' }, { id: 'e', label: 'd\'émission' }], bonne: 'a',
-        indices: { e: 'L\'échantillon n\'émet pas de lumière : il est traversé par les radiations et en absorbe certaines.' },
-        solution: '<p>On mesure ce que l\'échantillon absorbe : c\'est un spectre d\'absorption.</p>' }] },
+        solution: '<p>Chaque liaison absorbe à une position qui lui est propre : le spectre IR renseigne sur la nature des liaisons, donc sur les groupes caractéristiques.</p>' },
+      { type: 'choix', q: 'Un spectre infrarouge est un spectre :', options: [{ id: 'a', label: 'd\'absorption' }, { id: 'e', label: 'd\'émission' }], bonne: 'a',
+        indices: { e: 'L\'échantillon n\'émet pas de lumière : il est traversé par les radiations et en absorbe certaines.' },
+        solution: '<p>On mesure ce que l\'échantillon absorbe : c\'est un spectre d\'absorption.</p>' }] },
   ]);
   return carte;
 }
@@ -87,22 +87,22 @@ function etape1(c_) {
 function etape2(c_) {
   const carte = c_.carte('2. Le nombre d\'onde σ');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <p>En infrarouge, on ne repère pas une radiation par sa longueur d'onde λ mais par son <b>nombre d'onde</b> σ (sigma) : le nombre de longueurs d'onde contenues dans 1 cm.</p>
-      <div class="cle"><p class="crs-formule">σ = ${fr('1', 'λ')}</p><p>σ en <b>cm<sup>−1</sup></b> (« centimètre moins un ») ; λ en <b>cm</b>.</p></div>
-      <p class="crs-attention"><b>Conversions.</b> 1 µm = 10<sup>−6</sup> m = 10<sup>−4</sup> cm ; 1 cm = 10<sup>−2</sup> m. Convertis d'abord λ en cm.</p>
+      <p>En infrarouge, on ne repère pas une radiation par sa longueur d'onde λ mais par son <b>nombre d'onde</b> σ (sigma) : le nombre de longueurs d'onde contenues dans 1 cm.</p>
+      <div class="cle"><p class="crs-formule">σ = ${fr('1', 'λ')}</p><p>σ en <b>cm<sup>−1</sup></b> (« centimètre moins un ») ; λ en <b>cm</b>.</p></div>
+      <p class="crs-attention"><b>Conversions.</b> 1 µm = 10<sup>−6</sup> m = 10<sup>−4</sup> cm ; 1 cm = 10<sup>−2</sup> m. Convertis d'abord λ en cm.</p>
     </div>
-    ${exemple(`<p>La liaison C=O absorbe une radiation de longueur d'onde λ = 5,80 µm. Quel est son nombre d'onde ?</p>
+    ${exemple(`<p>La liaison C=O absorbe une radiation de longueur d'onde λ = 5,80 µm. Quel est son nombre d'onde ?</p>
       ${demo(['λ = 5,80 µm = 5,80 × 10<sup>−4</sup> cm', `σ = ${fr('1', 'λ')}`, `= ${fr('1', '5,80 × 10<sup>−4</sup>')}`, `≈ ${c('1 720 ' + CM1)}`])}`)}`);
   const lam = hasard([2.95, 3.40, 6.10, 9.50]), sig = 1 / (lam * 1e-4);
   const s2 = hasard([3300, 2500, 1250]), l2 = 1 / s2 / 100;
   c_.aToi(carte, [
     { titre: 'De λ à σ', enonce: `<p>Une liaison absorbe une radiation de longueur d'onde λ = ${fmt(lam, 2)} µm.</p>`,
       parties: [{ type: 'nombre', q: 'Calcule son nombre d\'onde (3 chiffres significatifs).', label: 'σ =', valeur: sig, rel: .01, signe: false, unite: CM1 + CALC,
-        diag: x => (proche(x, 1 / lam, .03) ? 'Convertis d\'abord λ en cm : 1 µm = 10<sup>−4</sup> cm.' : proche(x, sig * 100, .03) ? 'Tu as converti λ en m : σ serait en m<sup>−1</sup>. Il faut λ en cm.' : proche(x, lam * 1e4, .03) || proche(x, lam * 1e-4, .03) ? 'σ = 1 / λ : on prend l\'inverse.' : 'σ = 1 / λ, avec λ en cm.'),
+        diag: x => (proche(x, 1 / lam, .03) ? 'Convertis d\'abord λ en cm : 1 µm = 10<sup>−4</sup> cm.' : proche(x, sig * 100, .03) ? 'Tu as converti λ en m : σ serait en m<sup>−1</sup>. Il faut λ en cm.' : proche(x, lam * 1e4, .03) || proche(x, lam * 1e-4, .03) ? 'σ = 1 / λ : on prend l\'inverse.' : 'σ = 1 / λ, avec λ en cm.'),
         solution: demo([`λ = ${fmt(lam, 2)} µm = ${fmt(lam, 2)} × 10<sup>−4</sup> cm`, `σ = ${fr('1', 'λ')}`, `= ${fr('1', `${fmt(lam, 2)} × 10<sup>−4</sup>`)}`, `≈ ${c(fmt(+sig.toPrecision(3)) + ' ' + CM1)}`]) }] },
     { titre: 'De σ à λ', enonce: `<p>Une bande d'absorption est située à σ = ${fmt(s2)} ${CM1}.</p>`,
       parties: [{ type: 'sci', q: 'Calcule la longueur d\'onde correspondante, en mètre.', label: 'λ =', valeur: l2, cs: 2, rel: .02, unite: 'm' + CALC,
-        diag: x => (proche(x, l2 * 100, .03) ? 'Tu as trouvé λ en cm : convertis en m (1 cm = 10<sup>−2</sup> m).' : proche(x, s2, .03) ? 'λ = 1 / σ.' : 'σ = 1 / λ ⟺ λ = 1 / σ, en cm, puis convertis en m.'),
+        diag: x => (proche(x, l2 * 100, .03) ? 'Tu as trouvé λ en cm : convertis en m (1 cm = 10<sup>−2</sup> m).' : proche(x, s2, .03) ? 'λ = 1 / σ.' : 'σ = 1 / λ ⟺ λ = 1 / σ, en cm, puis convertis en m.'),
         solution: demo([`σ = ${fr('1', 'λ')}`, `⟺ λ = ${fr('1', 'σ')}`, `= ${fr('1', fmt(s2))}`, `= ${sci(l2 * 100, 2)} cm`, `= ${c(sci(l2, 2) + ' m')}`]) }] },
   ]);
   return carte;
@@ -114,15 +114,15 @@ function etape3(c_) {
   c_.ajouter(carte, `<div class="cours-bloc">
       <div class="cle"><p>Un spectre IR va de <b>σ = 4 000 cm<sup>−1</sup></b> à <b>σ ≈ 400 cm<sup>−1</sup></b> (souvent 500 ou 600 cm<sup>−1</sup>). Comme σ = 1 / λ, <b>plus σ est grand, plus λ est petite</b>.</p></div>
     </div>
-    ${exemple(`${demo(['> pour σ = 4 000 cm<sup>−1</sup> :', `λ = ${fr('1', '4 000')} = 2,5 × 10<sup>−4</sup> cm = 2,5 × 10<sup>−6</sup> m = 2,5 µm`, '> pour σ = 400 cm<sup>−1</sup> :', `λ = ${fr('1', '400')} = 2,5 × 10<sup>−3</sup> cm = 2,5 × 10<sup>−5</sup> m = 25 µm`])}
-      <p>Ces longueurs d'onde sont bien plus grandes que celles du visible (de 400 à 800 nm, soit 0,4 à 0,8 µm) : c'est l'infrarouge.</p>`)}`);
+    ${exemple(`${demo(['> pour σ = 4 000 cm<sup>−1</sup> :', `λ = ${fr('1', '4 000')} = 2,5 × 10<sup>−4</sup> cm = 2,5 × 10<sup>−6</sup> m = 2,5 µm`, '> pour σ = 400 cm<sup>−1</sup> :', `λ = ${fr('1', '400')} = 2,5 × 10<sup>−3</sup> cm = 2,5 × 10<sup>−5</sup> m = 25 µm`])}
+      <p>Ces longueurs d'onde sont bien plus grandes que celles du visible (de 400 à 800 nm, soit 0,4 à 0,8 µm) : c'est l'infrarouge.</p>`)}`);
   c_.aToi(carte, [
     { titre: 'Grand σ, petite λ', parties: [
-      { type: 'choix', q: 'Deux bandes : l\'une à 3 300 cm<sup>−1</sup>, l\'autre à 1 700 cm<sup>−1</sup>. Laquelle correspond à la plus grande longueur d\'onde ?', options: [{ id: 'b', label: 'celle à 1 700 cm<sup>−1</sup>' }, { id: 'h', label: 'celle à 3 300 cm<sup>−1</sup>' }], bonne: 'b',
-        indices: { h: 'σ = 1 / λ : quand σ est plus grand, λ est plus petite.' },
-        solution: '<p>λ = 1 / σ : le plus petit nombre d\'onde correspond à la plus grande longueur d\'onde.</p>' },
-      { type: 'choix', q: 'Un spectre infrarouge s\'étend sur :', options: [{ id: 'ok', label: '600 cm<sup>−1</sup> ≤ σ ≤ 4 000 cm<sup>−1</sup>' }, { id: 'ppm', label: '600 ppm ≤ σ ≤ 4 000 ppm' }, { id: 'nm', label: '400 nm ≤ λ ≤ 800 nm' }], bonne: 'ok', colonne: true,
-        indices: { ppm: 'Le ppm est l\'unité de la RMN, pas du nombre d\'onde : σ est en cm<sup>−1</sup>.', nm: 'De 400 à 800 nm, c\'est le visible.' },
+      { type: 'choix', q: 'Deux bandes : l\'une à 3 300 cm<sup>−1</sup>, l\'autre à 1 700 cm<sup>−1</sup>. Laquelle correspond à la plus grande longueur d\'onde ?', options: [{ id: 'b', label: 'celle à 1 700 cm<sup>−1</sup>' }, { id: 'h', label: 'celle à 3 300 cm<sup>−1</sup>' }], bonne: 'b',
+        indices: { h: 'σ = 1 / λ : quand σ est plus grand, λ est plus petite.' },
+        solution: '<p>λ = 1 / σ : le plus petit nombre d\'onde correspond à la plus grande longueur d\'onde.</p>' },
+      { type: 'choix', q: 'Un spectre infrarouge s\'étend sur :', options: [{ id: 'ok', label: '600 cm<sup>−1</sup> ≤ σ ≤ 4 000 cm<sup>−1</sup>' }, { id: 'ppm', label: '600 ppm ≤ σ ≤ 4 000 ppm' }, { id: 'nm', label: '400 nm ≤ λ ≤ 800 nm' }], bonne: 'ok', colonne: true,
+        indices: { ppm: 'Le ppm est l\'unité de la RMN, pas du nombre d\'onde : σ est en cm<sup>−1</sup>.', nm: 'De 400 à 800 nm, c\'est le visible.' },
         solution: '<p>Un spectre IR va d\'environ 4 000 cm<sup>−1</sup> à 400 – 600 cm<sup>−1</sup>.</p>' }] },
   ]);
   return carte;
@@ -130,9 +130,9 @@ function etape3(c_) {
 
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p>Un spectre d'absorption montre les radiations absorbées par l'échantillon. En IR, chaque liaison qui vibre donne une <b>bande d'absorption</b> : le spectre IR renseigne sur la <b>nature des liaisons</b>.</p></div>
-    <div class="cle"><p class="crs-formule">σ = ${fr('1', 'λ')}</p><p>σ en cm<sup>−1</sup>, λ en cm (1 µm = 10<sup>−4</sup> cm). Spectre IR : de 4 000 à 400 cm<sup>−1</sup> ; plus σ est grand, plus λ est petite.</p></div>
-    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1b_cours.html">Cours suivant : lire un spectre IR →</a>
+  c_.ajouter(carte, `<div class="cle"><p>Un spectre d'absorption montre les radiations absorbées par l'échantillon. En IR, chaque liaison qui vibre donne une <b>bande d'absorption</b> : le spectre IR renseigne sur la <b>nature des liaisons</b>.</p></div>
+    <div class="cle"><p class="crs-formule">σ = ${fr('1', 'λ')}</p><p>σ en cm<sup>−1</sup>, λ en cm (1 µm = 10<sup>−4</sup> cm). Spectre IR : de 4 000 à 400 cm<sup>−1</sup> ; plus σ est grand, plus λ est petite.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1b_cours.html">Cours suivant : lire un spectre IR →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#principe">Fiche récapitulative</a></div>`);
   return carte;
 }
