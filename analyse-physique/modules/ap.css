@@ -433,7 +433,6 @@ sub, sup { font-size: .7em; line-height: 0; }
 @media (max-width: 700px) { .ap-applis { grid-template-columns: 1fr; } }
 .ap-appli { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px 10px; background: var(--sheet); }
 .ap-appli p { font-size: .94em; }
-.ap-grille-apres { margin-top: 8px; padding-top: 8px; border-top: 1.5px dashed var(--paper-3); }
 
 /* ---------- Démonstrations et résolutions d'équations (AP.demo) : une étape par ligne ---------- */
 .ap-demo { margin: 10px 0; padding: 10px 16px; border-left: 4px solid var(--cle-line); border-radius: 4px 12px 12px 4px;
@@ -488,3 +487,26 @@ sub, sup { font-size: .7em; line-height: 0; }
 }
 .ap-cocher[hidden] { display: none; }
 .ap-nw { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.ap-molc { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; }
+.ap-molc .orga-defile { max-width: 100%; }
+.ap-molc-seul { display: flex; margin: 6px auto; }
+
+/* ---------- Grille de choix (une ligne par élément), reprise de mouvements-rotation ---------- */
+.ap-grille { display: flex; flex-direction: column; gap: 8px; }
+.ap-grille-l { background: var(--paper); border-radius: 16px; padding: 10px 12px; transition: background .15s, box-shadow .15s; }
+.ap-grille-l.ok { background: var(--success-bg); box-shadow: inset 0 0 0 2px var(--success); }
+.ap-grille-l.ko { background: var(--danger-bg); box-shadow: inset 0 0 0 2px var(--danger); }
+.ap-grille-nom { font-weight: 800; margin-bottom: 8px; line-height: 1.4; }
+.ap-grille-ch { display: flex; flex-wrap: wrap; gap: 6px; }
+.ap-grille-b {
+  min-height: 46px; padding: 8px 16px; border: none; border-radius: 999px; background: var(--sheet); color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px var(--paper-3); font: 700 .95rem var(--font-sans); cursor: pointer; transition: background .15s, box-shadow .15s;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.ap-grille-b:hover:not(:disabled) { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.ap-grille-b[aria-pressed="true"] { background: var(--ink); color: var(--sheet); box-shadow: none; }
+.ap-grille-l.ok .ap-grille-b[aria-pressed="true"] { background: var(--success-text); }
+.ap-grille-b:disabled { cursor: default; }
+.ap-grille-b:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ap-grille-apres { margin-top: 8px; padding-top: 8px; border-top: 1.5px dashed var(--paper-3); }
+.ap-fiche-ir { margin: 10px 0; }
