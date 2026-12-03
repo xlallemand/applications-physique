@@ -76,7 +76,7 @@ function etape2(c_) {
   const opts = melanger([k, p, (k + 3) % 12, (k + 9) % 12]).map(i => ({ id: String(i), label: nomC(i) }));
   c_.aToi(carte, [
     { titre: 'Couleur d\'une solution', enonce: `<p>Le spectre d'absorption d'une solution n'a qu'une bande dans le visible, avec λ<sub>max</sub> = ${lm} nm.</p>`,
-      parties: [{ type: 'choix', q: 'Quelle est la couleur de la solution ?', options: opts, bonne: String(p),
+      parties: [{ type: 'choix', q: 'Quelle est la couleur de la solution ?' + AP.indicesCouleur(), options: opts, bonne: String(p),
         indices: { [k]: `${lm} nm, c'est ${le(k)} : c'est la couleur absorbée, elle n'arrive plus à l'œil.`, [(k + 3) % 12]: 'Cherche la couleur diamétralement opposée à la couleur absorbée.', [(k + 9) % 12]: 'Cherche la couleur diamétralement opposée à la couleur absorbée.' },
         solution: `<p>${lm} nm : ${le(k)} est absorbé ; la couleur opposée sur le cercle est ${c(le(p))}.</p>` }] },
   ]);

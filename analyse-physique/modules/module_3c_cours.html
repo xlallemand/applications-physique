@@ -100,7 +100,8 @@ function etape3(c_) {
   const carte = c_.carte('3. Conductivité et concentration en soluté apporté');
   const kNa = (L.Na + L.Cl), kCa = (L.Ca + 2 * L.Cl);
   c_.ajouter(carte, `<div class="cours-bloc">
-      <p>On dissout un soluté ionique de concentration c (en soluté apporté). L'équation de dissolution donne la concentration de chaque ion, avec les <b>coefficients</b> (voir « Rappels de chimie »). La loi de Kohlrausch devient σ = (constante) × c : la droite σ = f(c) <b>est</b> la loi de Kohlrausch, et sa pente se calcule avec les λ<sub>i</sub>.</p>
+      <p>On dissout un soluté ionique de concentration c (en soluté apporté). L'équation de dissolution donne la concentration de chaque ion, avec les <b>coefficients</b>. La loi de Kohlrausch devient σ = (constante) × c : la droite σ = f(c) <b>est</b> la loi de Kohlrausch, et sa pente se calcule avec les λ<sub>i</sub>.</p>
+      <div class="ph-lien-app"><p>Revois l'équation de dissolution et la concentration des ions.</p><a class="btn-small" href="../../rappels-chimie/modules/module_5_cours.html" target="_blank" rel="noopener">Rappels de chimie : dissolution et concentration des ions ↗</a></div>
     </div>
     ${exemple(`<p><b>Chlorure de sodium</b>, c = 2,0 × 10<sup>−3</sup> ${MOLL} ; λ<sub>Na⁺</sub> = 5,01 × 10<sup>−3</sup>, λ<sub>Cl⁻</sub> = 7,63 × 10<sup>−3</sup> ${LAMBDA}.</p>
       ${demo(['NaCl(s) → Na<sup>+</sup>(aq) + Cl<sup>−</sup>(aq)', '[Na<sup>+</sup>] = [Cl<sup>−</sup>] = c', 'σ = λ<sub>Na⁺</sub>[Na<sup>+</sup>] + λ<sub>Cl⁻</sub>[Cl<sup>−</sup>]', `= (${ck('λ<sub>Na⁺</sub> + λ<sub>Cl⁻</sub>')}) × c`,
@@ -108,8 +109,8 @@ function etape3(c_) {
       <p><b>Chlorure de calcium</b>, même concentration c = 2,0 × 10<sup>−3</sup> ${MOLL} ; λ<sub>Ca²⁺</sub> = 11,9 × 10<sup>−3</sup> ${LAMBDA}.</p>
       ${demo(['CaCl<sub>2</sub>(s) → Ca<sup>2+</sup>(aq) + 2 Cl<sup>−</sup>(aq)', '[Ca<sup>2+</sup>] = c ; [Cl<sup>−</sup>] = 2c', 'σ = λ<sub>Ca²⁺</sub> × c + λ<sub>Cl⁻</sub> × 2c', `= (${ck('λ<sub>Ca²⁺</sub> + 2 λ<sub>Cl⁻</sub>')}) × c`,
         '= (11,9 × 10<sup>−3</sup> + 2 × 7,63 × 10<sup>−3</sup>) × 2,0', `≈ ${c('5,4 × 10<sup>−2</sup> ' + SM)}`])}
-      ${figDroite({ k: kCa, xmax: 5, ymax: .15, pasX: 1, pasY: .03, xlab: 'c (mmol·L<sup>−1</sup>)', ylab: 'σ (S·m<sup>−1</sup>)', points: [[1, kNa], [2, 2 * kNa], [3, 3 * kNa], [4, 4 * kNa]], titre: 'σ = f(c) pour CaCl2 (droite) et NaCl (croix)' })}
-      <p class="ap-petit">La droite de CaCl<sub>2</sub> (pente ${ck('λ<sub>Ca²⁺</sub> + 2 λ<sub>Cl⁻</sub>')}) est plus raide que les points de NaCl (pente λ<sub>Na⁺</sub> + λ<sub>Cl⁻</sub>) : à la même concentration, CaCl<sub>2</sub> libère plus d'ions, plus chargés.</p>`)}`);
+      ${figDroite({ droites: [{ k: kCa, coul: COUL.k, nom: 'CaCl₂' }, { k: kNa, coul: COUL.pt, nom: 'NaCl' }], xmax: 5, ymax: .15, pasX: 1, pasY: .03, xlab: 'c (mmol·L<sup>−1</sup>)', ylab: 'σ (S·m<sup>−1</sup>)', titre: 'σ = f(c) : droite de CaCl2 et droite de NaCl' })}
+      <p class="ap-petit">La droite de CaCl<sub>2</sub> (pente ${ck('λ<sub>Ca²⁺</sub> + 2 λ<sub>Cl⁻</sub>')}) est plus raide que celle de NaCl (pente <b style="color:${COUL.pt}">λ<sub>Na⁺</sub> + λ<sub>Cl⁻</sub></b>) : à la même concentration, CaCl<sub>2</sub> libère plus d'ions, plus chargés.</p>`)}`);
   const ion = hasard(['K', 'Mg']), cc = hasard([1.5e-3, 2.5e-3, 4.0e-3]);
   const kk = ion === 'K' ? L.K + L.Cl : L.Mg + 2 * L.Cl, s = kk * cc * 1e3;
   const nom = ion === 'K' ? 'chlorure de potassium KCl' : 'chlorure de magnésium MgCl<sub>2</sub>';

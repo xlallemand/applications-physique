@@ -80,7 +80,7 @@ function attribuer() {
     else ind[id] = `La bande n'est pas dans l'intervalle ${intervalle(r)} ${CM1}.`;
   });
   return { theme: 'Attribuer une bande', enonce: `<p>La bande repérée par « ? » est ${desc}, vers ${fmt(Math.round(s / 10) * 10)} ${CM1}.</p>`,
-    figure: z => { z.innerHTML = figIR([{ bandes: MOLS[m].bandes }], { titre: 'Spectre IR', etiq: [{ s, t: '?' }] }); },
+    figure: z => { z.innerHTML = figIR([{ bandes: MOLS[m].bandes }], { titre: 'Spectre IR', etiq: [{ s, t: '?' }] }) + AP.boutonTableIR(); },
     parties: [fq.choix('À quelle liaison l\'attribues-tu (table IR) ?', options, bon, { colonne: true, indices: ind,
       solution: `<p>${ligneIR(bon).liaison} : ${intervalle(ligneIR(bon))} ${CM1}, ${ligneIR(bon).largeur}, ${ligneIR(bon).intensite}.</p>` })] };
 }
@@ -95,7 +95,7 @@ function empreinte() {
 function phase() {
   const gaz = Math.random() < .5, m = gaz ? 'butanol-g' : 'butanol-l';
   return { theme: 'Gaz ou liquide ?', enonce: '<p>Voici le spectre IR du butan-1-ol, enregistré soit en phase gazeuse, soit à l\'état liquide.</p>',
-    figure: z => { z.innerHTML = figIR([{ bandes: MOLS[m].bandes }], { titre: 'Spectre IR du butan-1-ol' }); },
+    figure: z => { z.innerHTML = figIR([{ bandes: MOLS[m].bandes }], { titre: 'Spectre IR du butan-1-ol' }) + AP.boutonTableIR(); },
     parties: [fq.choix('Dans quel état était le butan-1-ol ?', [o('g', 'Gazeux'), o('l', 'Liquide')], gaz ? 'g' : 'l', { melanger: false,
       indices: { g: 'La bande O–H est large et forte vers 3 300 cm<sup>−1</sup> : les groupes O–H sont liés par des liaisons hydrogène, ce qui n\'arrive qu\'en phase condensée.', l: 'La bande O–H est fine, vers 3 640 cm<sup>−1</sup> : O–H libre, sans liaison hydrogène, en phase gazeuse.' },
       solution: gaz ? '<p>Bande O–H fine vers 3 640 cm<sup>−1</sup> : O–H libre, phase gazeuse.</p>' : '<p>Bande O–H large et forte vers 3 300 cm<sup>−1</sup> : liaisons hydrogène, phase condensée (liquide).</p>' })] };
@@ -111,9 +111,9 @@ function liaisonH() {
 function aldCet() {
   const ald = Math.random() < .5, m = ald ? 'propanal' : 'propanone-l';
   return { theme: 'Aldéhyde ou cétone ?', enonce: '<p>Ce spectre est celui du propanal ou de la propanone (liquides).</p>',
-    figure: z => { z.innerHTML = figIR([{ bandes: MOLS[m].bandes }], { titre: 'Spectre IR d\'un composé carbonylé' }); },
+    figure: z => { z.innerHTML = figIR([{ bandes: MOLS[m].bandes }], { titre: 'Spectre IR d\'un composé carbonylé' }) + AP.boutonTableIR(); },
     parties: [fq.choix('De quelle molécule s\'agit-il ?', [o('a', `<span class="ap-molc">${mol('CCC=O', 'propanal')}propanal</span>`), o('c', `<span class="ap-molc">${mol('CC(=O)C', 'propanone')}propanone</span>`)], ald ? 'a' : 'c', { melanger: false,
-      indices: { a: 'Aucune bande vers 2 700 – 2 800 cm<sup>−1</sup> : pas de C–H d\'aldéhyde.', c: 'Les deux bandes vers 2 720 et 2 820 cm<sup>−1</sup> sont celles du C–H d\'un aldéhyde (C(=O)–H).' },
+      indices: { a: 'Aucune bande vers 2 700 – 2 850 cm<sup>−1</sup> : pas de C–H d\'aldéhyde (ligne « C–H d\'un aldéhyde » de la table IR). La bande C=O ne suffit pas : elle est au même endroit pour un aldéhyde et une cétone.', c: 'Les deux bandes vers 2 720 et 2 820 cm<sup>−1</sup> sont celles du C–H d\'un aldéhyde (C(=O)–H).' },
       solution: ald ? '<p>C=O vers 1 730 cm<sup>−1</sup> et deux bandes C–H vers 2 720 et 2 820 cm<sup>−1</sup> : aldéhyde, le propanal.</p>' : '<p>C=O vers 1 715 cm<sup>−1</sup>, sans C–H d\'aldéhyde : cétone, la propanone.</p>' })] };
 }
 // 9. choisir une molécule parmi trois isomères
@@ -121,13 +121,13 @@ function mystere() {
   const m = hasard(['acide', 'ester', 'hydroxycetone']);
   const C = { acide: ['CCC(=O)O', 'acide propanoïque'], ester: ['CC(=O)OC', 'éthanoate de méthyle'], hydroxycetone: ['CC(=O)CO', '1-hydroxypropan-2-one'] };
   const ind = {
-    acide: { ester: 'Il y a une bande O–H : un ester n\'en a pas.', hydroxycetone: 'La bande O–H est large vers 3 400 sans descendre à 2 500 : O–H d\'alcool.' },
+    acide: { ester: 'Il y a une bande O–H : un ester n\'en a pas.', hydroxycetone: 'La bande O–H est placée plus bas que celle d\'un alcool : de 2 500 à 3 200 cm<sup>−1</sup>, elle recouvre les C–H. C\'est l\'O–H d\'un groupe carboxyle.' },
     ester: { acide: 'Aucune bande O–H : ce n\'est pas un acide.', hydroxycetone: 'Aucune bande O–H vers 3 200 – 3 400 cm<sup>−1</sup> : pas de groupe hydroxyle.' },
-    hydroxycetone: { acide: 'La bande O–H descend jusqu\'à 2 500 cm<sup>−1</sup> : O–H d\'un acide.', ester: 'Il y a une bande O–H très large : un ester n\'a pas de O–H.' },
+    hydroxycetone: { acide: 'Il y a bien un O–H, mais ce n\'est pas celui d\'un groupe carboxyle : il donnerait une bande à une valeur plus faible, de 2 500 à 3 200 cm<sup>−1</sup>, qui recouvrirait les C–H. Ici, la bande O–H est vers 3 400 cm<sup>−1</sup>, au-dessus des C–H : O–H d\'un alcool.', ester: 'Il y a une bande O–H très large : un ester n\'a pas de O–H.' },
   };
-  const sol = { acide: 'O–H très large de 2 500 à 3 300 cm<sup>−1</sup> et C=O vers 1 710 cm<sup>−1</sup> : acide carboxylique.', ester: 'Aucune bande O–H, C=O vers 1 745 cm<sup>−1</sup> : ester.', hydroxycetone: 'O–H large vers 3 400 cm<sup>−1</sup> (alcool) et C=O vers 1 720 cm<sup>−1</sup> (cétone).' };
+  const sol = { acide: 'O–H très large de 2 500 à 3 300 cm<sup>−1</sup> et C=O vers 1 710 cm<sup>−1</sup> : acide carboxylique.', ester: 'Aucune bande O–H, C=O vers 1 745 cm<sup>−1</sup> : ester.', hydroxycetone: 'Bande O–H large et forte vers 3 400 cm<sup>−1</sup> : il y a un groupe O–H. Ce n\'est pas celui d\'un groupe carboxyle, qui donnerait une bande à une valeur plus faible (de 2 500 à 3 200 cm<sup>−1</sup>, recouvrant les C–H) : c\'est un O–H d\'alcool. Avec la C=O vers 1 720 cm<sup>−1</sup> (cétone) :' };
   return { theme: 'Identifier une molécule', enonce: '<p>Une espèce liquide de formule brute C<sub>3</sub>H<sub>6</sub>O<sub>2</sub> donne ce spectre IR.</p>',
-    figure: z => { z.innerHTML = figIR([{ bandes: MOLS[m].bandes }], { titre: 'Spectre IR d\'une espèce C3H6O2' }); },
+    figure: z => { z.innerHTML = figIR([{ bandes: MOLS[m].bandes }], { titre: 'Spectre IR d\'une espèce C3H6O2' }) + AP.boutonTableIR(); },
     parties: [fq.choix('Laquelle de ces molécules est-ce ?', ['acide', 'ester', 'hydroxycetone'].map(k => o(k, `<span class="ap-molc">${mol(C[k][0], C[k][1])}${C[k][1]}</span>`)), m, { melanger: false, colonne: false,
       indices: Object.assign({}, ind[m]), solution: `<p>${sol[m]} C'est ${m === 'hydroxycetone' ? 'la' : 'l\''}${m === 'hydroxycetone' ? ' ' : ''}${C[m][1]}.</p>` })] };
 }

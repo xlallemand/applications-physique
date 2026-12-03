@@ -93,6 +93,10 @@ function etape1(c_) {
 const ETH = {
   liq: bandes(['oh-cond', 'ch'], [[1450, .6], [1380, .5], [1090, 1.4], [1050, 1.9], [880, 1.2]], { graine: 11 }).concat([{ s: 3630, w: 14, a: .35, row: 'oh-gaz' }]),
   ccl4: bandes(['oh-gaz', 'ch'], [[1450, .6], [1380, .5], [1090, 1.2], [1050, 1.6], [880, 1.0]], { graine: 11 }),
+  // dans l'eau : bande O–H très large et très forte (liaisons hydrogène de l'eau), bande de déformation de l'eau vers 1 640,
+  // bandes de l'éthanol (C–H, empreinte) affaiblies par la dilution
+  eau: [{ s: 3350, w: 200, a: 2.1, row: 'oh-cond' }, { s: 3200, w: 130, a: .7, row: 'oh-cond' }, { s: 2980, w: 16, a: .3, row: 'ch' }, { s: 2935, w: 14, a: .2, row: 'ch' },
+    { s: 1640, w: 28, a: 1.0, row: 'empreinte' }, { s: 1090, w: 12, a: .35, row: 'empreinte' }, { s: 1050, w: 12, a: .5, row: 'empreinte' }, { s: 880, w: 12, a: .25, row: 'empreinte' }, { s: 620, w: 120, a: .9, row: 'empreinte' }],
 };
 function etape2(c_) {
   const carte = c_.carte('2. L\'éthanol dans différents solvants');
@@ -103,7 +107,8 @@ function etape2(c_) {
       ${figIR([{ bandes: ETH.liq }], { titre: 'Spectre IR de l\'éthanol liquide', etiq: [{ s: 3330, t: 'O–H associée' }, { s: 3630, t: 'O–H libre', dy: 30 }] })}
       <p><b>Éthanol dilué dans le tétrachlorométhane</b> : dans ce solvant, les molécules d'éthanol ne font pas de liaisons hydrogène, car elles sont éloignées les unes des autres. Seule reste la bande fine O–H libre.</p>
       ${figIR([{ bandes: ETH.ccl4 }], { titre: 'Spectre IR de l\'éthanol dilué dans le tétrachlorométhane', etiq: [{ s: 3640, t: 'O–H libre' }, { s: 2930, t: 'C–H' }] })}
-      <p><b>Éthanol dilué dans l'eau</b> : on retrouve la bande large et forte vers 3 300 ${CM1} : on voit les liaisons hydrogène de l'eau H<sub>2</sub>O.</p>`)}`);
+      <p><b>Éthanol dilué dans l'eau</b> : on retrouve la bande large et forte vers 3 300 ${CM1} : on voit les liaisons hydrogène de l'eau H<sub>2</sub>O.</p>
+      ${figIR([{ bandes: ETH.eau }], { titre: 'Spectre IR de l\'éthanol dilué dans l\'eau', etiq: [{ s: 3350, t: 'O–H lié (eau)' }, { s: 2975, t: 'C–H', dy: -8 }] })}`)}`);
   c_.aToi(carte, [
     { titre: 'Bande O–H et liaisons hydrogène', parties: [
       { type: 'choix', q: 'Le spectre d\'un alcool montre une bande O–H <b>fine vers 3 620 cm<sup>−1</sup></b> et aucune bande large vers 3 300 cm<sup>−1</sup>. L\'alcool est :', options: [opt('g', 'en phase gazeuse (ou très dilué dans le tétrachlorométhane)'), opt('l', 'liquide pur'), opt('e', 'dilué dans l\'eau')], bonne: 'g', colonne: true,

@@ -21,6 +21,27 @@
   // couleurs des attributions (bande et ligne de la table) : jamais le vert ni le rouge du juste / faux
   const TEINTES = ['#c2570c', '#0e7490', '#5a3fc4', '#b0177f', '#8a6a00', '#2952c8'];
   const NOM_LIEN = { CO: 'C=O', OH: 'O–H', CH: 'C–H', CHO: 'C–H de l\'aldéhyde (C(=O)–H)' };
+
+  /* ---------- bulle d'une ligne de la table IR (la table compacte n'affiche pas les remarques) ---------- */
+  let bulle = null;
+  const fermerBulle = () => { if (bulle) { bulle.remove(); bulle = null; } };
+  document.addEventListener('pointerdown', ev => { if (bulle && !bulle.contains(ev.target)) fermerBulle(); }, true);
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape') fermerBulle(); });
+  function bulleLigne(tr, r) {
+    fermerBulle();
+    if (!r.remarque) return;
+    const el = document.createElement('div');
+    el.className = 'bul-bulle';
+    el.setAttribute('role', 'note');
+    el.innerHTML = `<b>${r.liaison.replace(/<br>.*$/, '')}</b> : ${AP.intervalle(r)} cm<sup>−1</sup><br>${r.remarque}`;
+    document.body.appendChild(el);
+    const b = tr.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight;
+    // sous la ligne, ou au-dessus si la place manque en bas de l'écran
+    const y = b.bottom + 6 + h > innerHeight - 8 ? b.top - h - 6 : b.bottom + 6;
+    el.style.left = (Math.max(8, Math.min(document.documentElement.clientWidth - w - 8, b.left + b.width / 2 - w / 2)) + scrollX) + 'px';
+    el.style.top = (Math.max(8, y) + scrollY) + 'px';
+    bulle = el;
+  }
   const AIDE_LIEN = { CO: 'Touche l\'atome C et l\'atome O reliés par la double liaison.', OH: 'Touche le groupe OH.', CH: 'Touche un groupe CH<sub>3</sub> ou CH<sub>2</sub>.', CHO: 'Touche l\'atome C du groupe CHO (celui qui porte le H et la double liaison C=O).' };
 
   /* ---------- Situations ---------- */
@@ -38,9 +59,9 @@
   const DIAG_CHOIX = {
     'propanal': { 'propanone-l': 'Regarde à droite des C–H : les deux bandes vers 2 720 et 2 820 cm<sup>−1</sup> sont les C–H d\'un aldéhyde (C(=O)–H). Une cétone n\'en a pas.' },
     'propanone-l': { 'propanal': 'Il n\'y a aucune bande vers 2 700 – 2 800 cm<sup>−1</sup> : pas de C–H d\'aldéhyde. Avec la C=O vers 1 715 cm<sup>−1</sup>, c\'est une cétone.' },
-    'acide': { 'ester': 'La très large bande de 2 500 à 3 300 cm<sup>−1</sup> est l\'O–H d\'un groupe carboxyle : un ester n\'a pas de O–H.', 'hydroxycetone': 'La bande O–H descend jusqu\'à 2 500 cm<sup>−1</sup> et « mange » les C–H : c\'est l\'O–H d\'un acide, pas celui d\'un alcool (3 200 – 3 400).' },
+    'acide': { 'ester': 'La très large bande de 2 500 à 3 300 cm<sup>−1</sup> est l\'O–H d\'un groupe carboxyle : un ester n\'a pas de O–H.', 'hydroxycetone': 'La bande O–H est placée <b>plus bas</b> que celle d\'un alcool : elle s\'étend de 2 500 à 3 200 cm<sup>−1</sup> et recouvre les C–H. C\'est l\'O–H d\'un groupe <b>carboxyle</b> (acide). L\'O–H d\'un alcool donnerait une bande vers 3 200 – 3 400 cm<sup>−1</sup>, au-dessus des C–H.' },
     'ester': { 'acide': 'Aucune bande O–H (ni vers 3 300, ni de 2 500 à 3 200) : ce n\'est pas un acide. La C=O vers 1 745 cm<sup>−1</sup> est celle d\'un ester.', 'hydroxycetone': 'Aucune bande O–H vers 3 200 – 3 400 cm<sup>−1</sup> : pas de groupe hydroxyle.' },
-    'hydroxycetone': { 'acide': 'La bande O–H est large vers 3 400 cm<sup>−1</sup> mais ne descend pas jusqu\'à 2 500 : O–H d\'un alcool, pas d\'un acide.', 'ester': 'Il y a une bande O–H large et forte vers 3 400 cm<sup>−1</sup> : un ester n\'a pas de O–H.' },
+    'hydroxycetone': { 'acide': 'Il y a bien une liaison O–H (bande large et forte vers 3 400 cm<sup>−1</sup>), mais ce n\'est pas celle d\'un groupe carboxyle : l\'O–H d\'un acide donne une bande à une valeur <b>plus faible</b>, de 2 500 à 3 200 cm<sup>−1</sup>, qui recouvre les C–H. Ici, la bande O–H reste au-dessus de 3 200 cm<sup>−1</sup> et les C–H vers 2 900 sont bien séparés : c\'est l\'O–H d\'un alcool.', 'ester': 'Il y a une bande O–H large et forte vers 3 400 cm<sup>−1</sup> : un ester n\'a pas de O–H.' },
   };
   const ARTICLE = { 'propanal': 'le ', 'propanone-l': 'la ', 'acide': 'l\'', 'ester': 'l\'', 'hydroxycetone': 'la ' };
   const NOMS = { 'propanal': 'propanal', 'propanone-l': 'propanone', 'acide': 'acide propanoïque', 'ester': 'éthanoate de méthyle', 'hydroxycetone': '1-hydroxypropan-2-one' };
@@ -174,6 +195,8 @@
       if (g.row === 'oh-acide' && row === 'oh-cond') return 'Cette bande O–H descend jusqu\'à 2 500 cm<sup>−1</sup> et se superpose aux C–H : c\'est l\'O–H du groupe <b>carboxyle</b> (acide), pas celui d\'un alcool (3 200 – 3 400).';
       if (g.row === 'oh-cond' && row === 'oh-acide') return 'Cette bande O–H est large vers 3 300 cm<sup>−1</sup> mais ne descend pas jusqu\'à 2 500 : c\'est l\'O–H d\'un groupe hydroxyle (alcool) en phase condensée.';
       if (g.row === 'ch' && /^oh/.test(row)) return 'Vers 2 900 – 3 000 cm<sup>−1</sup>, des bandes fines et multiples : ce sont des <b>C–H</b>. Les O–H d\'un alcool sont au-dessus de 3 200 cm<sup>−1</sup>.';
+      if (g.row === 'ch-ald' && row === 'ch') return 'Ces bandes sont <b>sous 2 900 cm<sup>−1</sup></b>, vers 2 720 et 2 820 : ce sont les C–H d\'un <b>aldéhyde</b> (ligne « C–H d\'un aldéhyde »).';
+      if (g.row === 'ch' && row === 'ch-ald') return 'Ces bandes sont vers 2 900 – 3 000 cm<sup>−1</sup> : des C–H ordinaires. Les C–H d\'un aldéhyde sont plus bas, vers 2 700 – 2 850.';
       if (g.row === 'oh-cond' && row === 'oh-gaz') return 'La bande est <b>large et forte</b> vers 3 300 cm<sup>−1</sup> : O–H lié par des liaisons hydrogène, en phase condensée.';
       if (g.row === 'oh-gaz' && row === 'oh-cond') return 'La bande est <b>fine</b> vers 3 640 cm<sup>−1</sup> : O–H libre, sans liaison hydrogène (phase gazeuse).';
       if (/^co/.test(g.row) && /^co/.test(row)) return `La position convient presque : regarde l'intervalle exact (${intervalle(r)} ${CM1}) et les autres bandes (une O–H très large signale un acide, une C=O au-dessus de 1 735 un ester).`;
@@ -182,6 +205,7 @@
     }
     zone.querySelectorAll('[data-row]').forEach(tr => {
       const go = () => {
+        bulleLigne(tr, ligneIR(tr.dataset.row));
         if (st.sel == null) { C.message('Touche d\'abord une bande sur le spectre, puis la ligne de la table.'); return; }
         const e = E(), g = e.gs[st.sel], row = tr.dataset.row;
         if (e.attribs[st.sel]) { C.message('Cette bande est déjà attribuée : choisis-en une autre.'); return; }
@@ -211,14 +235,14 @@
     function majMol() {
       const e = E(), m = MOLS[st.sit.mol];
       if (st.sit.candidates && e.choix !== st.sit.mol) {
-        zMol.innerHTML = `<p class="ap-petit">${st.sit.id === 'ald' ? 'Aldéhyde ou cétone ? Regarde les C–H vers 2 700 – 2 800 cm<sup>−1</sup>, puis touche la bonne molécule.' : 'Compare les bandes O–H et C=O aux trois candidates, puis touche la bonne molécule.'}</p>
+        zMol.innerHTML = `<p class="ap-petit">${st.sit.id === 'ald' ? 'Aldéhyde ou cétone ? Regarde les C–H vers 2 700 – 2 850 cm<sup>−1</sup>, puis touche la bonne molécule.' : 'Compare les bandes O–H et C=O aux trois candidates, puis touche la bonne molécule.'}</p>
           <div class="ap-cands">${st.sit.candidates.map(k => `<button type="button" class="ap-cand" data-cand="${k}">${O.dessinHTML(O.lire(MOLS[k].smiles), { ecriture: 'semi', sansAide: true, label: NOMS[k] })}<span>${NOMS[k]}</span></button>`).join('')}</div>`;
         zMol.querySelectorAll('[data-cand]').forEach(b => {
           b.onclick = () => {
             const k = b.dataset.cand;
             if (k === st.sit.mol) {
               e.choix = k;
-              C.message(`<b>Juste :</b> c'est ${ARTICLE[k]}${NOMS[k]}. ${k === 'propanal' ? 'Les C–H vers 2 720 et 2 820 cm<sup>−1</sup> signalent l\'aldéhyde.' : k === 'propanone-l' ? 'C=O vers 1 715 cm<sup>−1</sup> sans C–H d\'aldéhyde : une cétone.' : k === 'acide' ? 'O–H très large de 2 500 à 3 200 et C=O vers 1 710 : un acide carboxylique.' : k === 'ester' ? 'C=O vers 1 745 cm<sup>−1</sup> et aucune O–H : un ester.' : 'O–H large vers 3 400 (alcool) et C=O vers 1 720 (cétone).'}`, 'ok');
+              C.message(`<b>Juste :</b> c'est ${ARTICLE[k]}${NOMS[k]}. ${k === 'propanal' ? 'Les C–H vers 2 720 et 2 820 cm<sup>−1</sup> signalent l\'aldéhyde.' : k === 'propanone-l' ? 'C=O vers 1 715 cm<sup>−1</sup> sans C–H d\'aldéhyde : une cétone.' : k === 'acide' ? '<br>• O–H très large de 2 500 à 3 200 cm<sup>−1</sup>, qui recouvre les C–H : c\'est l\'O–H d\'un groupe carboxyle (celui d\'un alcool serait plus haut, vers 3 200 – 3 400).<br>• C=O vers 1 710 cm<sup>−1</sup>.<br>C\'est un acide carboxylique.' : k === 'ester' ? 'C=O vers 1 745 cm<sup>−1</sup> et aucune O–H : un ester.' : '<br>• Il y a une liaison O–H : bande large et forte vers 3 400 cm<sup>−1</sup>.<br>• Ce n\'est pas l\'O–H d\'un groupe carboxyle : il donnerait une bande à une valeur plus faible, de 2 500 à 3 200 cm<sup>−1</sup>, qui recouvrirait les C–H. Ici, les C–H vers 2 900 cm<sup>−1</sup> restent bien visibles : c\'est l\'O–H d\'un alcool.<br>• C=O vers 1 720 cm<sup>−1</sup> : groupe carbonyle, cétone.'}`, 'ok');
               majMol(); verifier();
             } else {
               b.disabled = true;
@@ -280,7 +304,7 @@
       { t: '<b>Propanone :</b> touche la bande de la liaison C=O, attribue-la dans la table IR, puis entoure C=O dans la molécule.', ok: () => attrib('propanone', 'co-carbonyle') && !!st.etats.propanone.entoures.CO, preparer: () => { choisirSit('propanone'); C.onglet('table'); } },
       { t: '<b>O–H libre ou lié :</b> attribue la bande O–H du butan-1-ol gazeux, puis celle du butan-1-ol liquide. Pourquoi sont-elles si différentes ?', ok: () => attrib('butanol-g', 'oh-gaz') && attrib('butanol-l', 'oh-cond'), preparer: () => { choisirSit('butanol-g'); zone.querySelector('[data-a="supc"]').checked = true; st.superposer = true; dessiner(); } },
       { t: '<b>Acide carboxylique :</b> attribue la très large bande O–H et la bande C=O de l\'acide propanoïque.', ok: () => attrib('acide', 'oh-acide') && attrib('acide', 'co-acide'), preparer: () => choisirSit('acide') },
-      { t: '<b>Aldéhyde ou cétone ?</b> Dans le spectre de l\'inconnue A, cherche les C–H vers 2 700 – 2 800 cm<sup>−1</sup>, puis choisis la molécule (onglet Molécule).', ok: () => st.etats.ald.choix != null, preparer: () => { choisirSit('ald'); } },
+      { t: '<b>Aldéhyde ou cétone ?</b> Dans le spectre de l\'inconnue A, cherche les C–H vers 2 700 – 2 850 cm<sup>−1</sup> (ligne « C–H d\'un aldéhyde » de la table IR, touche-la pour lire sa remarque), puis choisis la molécule (onglet Molécule).', ok: () => st.etats.ald.choix != null, preparer: () => { choisirSit('ald'); } },
       { t: '<b>Inconnue B :</b> choisis la bonne molécule parmi les trois candidates, d\'après les bandes O–H et C=O.', ok: () => st.etats.myst.choix != null, preparer: () => { choisirSit('myst'); } },
       { t: '<b>Empreinte :</b> touche une bande sous 1 500 cm<sup>−1</sup> et attribue-la. Peut-on s\'en servir ?', ok: () => st.empreinte, preparer: () => { C.onglet('table'); } },
       { t: '<b>Lire l\'axe :</b> choisis « σ à lire », touche une bande et lis son nombre d\'onde sur l\'axe (à 60 cm<sup>−1</sup> près).', ok: () => st.lectureOk, preparer: () => { zone.querySelector('[data-mode="lire"]').click(); } },

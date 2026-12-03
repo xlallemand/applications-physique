@@ -142,7 +142,7 @@
         phrase('c. Un spectre UV-visible est un spectre…', 'd\'absorption', 'd\'émission', 'a', '<p>On mesure ce que la solution <b>absorbe</b> : spectre d\'absorption.</p>', 'La solution est éclairée par la lumière du spectrophotomètre : elle absorbe, elle n\'émet pas.'),
         phrase('d. En spectroscopie UV-visible, on applique…', 'la loi de Wien', 'la loi de Beer-Lambert', 'b', '<p>Loi de Beer-Lambert : A = k × c.</p>', 'La loi de Wien relie la température d\'un corps chaud à la longueur d\'onde de son maximum d\'émission.'),
         phrase('e. Une espèce incolore absorbe…', 'dans le visible', 'dans l\'ultraviolet', 'b', '<p>Incolore : elle n\'absorbe pas dans le visible ; elle peut absorber dans l\'ultraviolet.</p>', 'Si elle absorbait dans le visible, elle serait colorée.'),
-        phrase('f. Une espèce colorée, qui n\'absorbe que des radiations bleues, est…', 'bleue', 'jaune', 'b', '<p>Elle a la couleur complémentaire de celle qu\'elle absorbe : le jaune (diamétralement opposé au bleu sur le cercle chromatique).</p>', 'La couleur perçue est la complémentaire de la couleur absorbée.'),
+        phrase('f. Une espèce colorée, qui n\'absorbe que des radiations bleues, est…' + AP.indicesCouleur(), 'bleue', 'jaune', 'b', '<p>Elle a la couleur complémentaire de celle qu\'elle absorbe : le jaune (diamétralement opposé au bleu sur le cercle chromatique).</p>', 'La couleur perçue est la complémentaire de la couleur absorbée.'),
       ] },
 
     { id: '2', groupe: 'spectres', titre: 'Couleur du complexe [Fe(SCN)]<sup>2+</sup>', desc: 'Lire le domaine absorbé, en déduire la couleur',
@@ -151,7 +151,7 @@
       parties: [
         choix('Dans quel domaine de longueurs d\'onde la solution absorbe-t-elle surtout ?', [['b', 'de 400 à 550 nm (bleu, bleu-vert, vert)'], ['r', 'de 600 à 700 nm (orange, rouge)'], ['t', 'dans tout le visible, de la même façon']], 'b',
           '<p>L\'absorbance est grande de 400 à 550 nm (maximum vers 450 nm, dans le bleu) et presque nulle au-delà de 600 nm.</p>', { indices: { r: 'Regarde où la courbe est haute : vers 450 nm.', t: 'L\'absorbance passe de 1,6 à presque 0 : l\'absorption n\'est pas la même partout.' } }),
-        choix('Quelle est la couleur de cette solution ?', [['r', 'rouge'], ['b', 'bleue'], ['v', 'verte'], ['vi', 'violette']], 'r',
+        choix('Quelle est la couleur de cette solution ?' + AP.indicesCouleur(), [['r', 'rouge'], ['b', 'bleue'], ['v', 'verte'], ['vi', 'violette']], 'r',
           '<p>Elle absorbe le bleu (et le bleu-vert) ; elle laisse passer l\'orange et le rouge : la solution apparaît <b>rouge</b>.</p>', { indices: { b: 'Elle <b>absorbe</b> le bleu : la couleur perçue est celle de la lumière qui n\'est pas absorbée.', v: 'Le vert est en partie absorbé ; ce qui passe surtout, ce sont l\'orange et le rouge.', vi: 'Le violet (vers 400 nm) est absorbé.' } }),
       ] },
 
@@ -161,7 +161,7 @@
       parties: [
         choix('Quelles radiations la solution absorbe-t-elle ?', [['ok', 'le bleu (vers 440 nm) et l\'orange-rouge (vers 620 nm)'], ['v', 'le vert (vers 540 nm)'], ['r', 'seulement le rouge']], 'ok',
           '<p>Deux maxima : vers 440 nm (bleu) et vers 620 nm (orange-rouge). Vers 540 nm (vert), l\'absorbance est presque nulle.</p>', { indices: { v: 'Vers 540 nm, la courbe est au plus bas : le vert n\'est presque pas absorbé.', r: 'Il y a deux maxima : regarde aussi vers 440 nm.' } }),
-        choix('Justifie la couleur de la solution :', [['ok', 'elle absorbe le bleu et le rouge et laisse passer le vert : elle est verte'], ['j', 'elle absorbe le vert : elle est verte'], ['m', 'elle absorbe le vert : elle est magenta']], 'ok',
+        choix('Justifie la couleur de la solution :' + AP.indicesCouleur(), [['ok', 'elle absorbe le bleu et le rouge et laisse passer le vert : elle est verte'], ['j', 'elle absorbe le vert : elle est verte'], ['m', 'elle absorbe le vert : elle est magenta']], 'ok',
           '<p>La solution absorbe le bleu et le rouge, et laisse passer le vert : elle apparaît <b>verte</b>.</p>', { indices: { j: 'Une espèce n\'a pas la couleur qu\'elle absorbe.', m: 'Le vert n\'est presque pas absorbé (minimum vers 540 nm).' } }),
       ] },
 
@@ -275,7 +275,7 @@
         ${tableau([['Concentration c (' + UMOLL + ')', '50', '250', '750', '1 000'], ['Absorbance A', '0,041', '0,220', '0,703', '0,872']])}`,
       parties: [
         choix(`1. Les mesures ont été obtenues à λ = 470 nm, longueur d'onde pour laquelle la molécule de diiode présente une absorbance maximale. Déduis-en la couleur de la solution de diiode.
-          <div class="ap-cercle-zone">${fig(W => svgCercle(Math.min(W, 300)))}</div>`, [['j', 'jaune'], ['b', 'bleue'], ['o', 'orange'], ['vi', 'violette']], 'j',
+          <div class="ap-cercle-zone">${fig(W => svgCercle(Math.min(W, 300)))}</div>${AP.indicesCouleur()}`, [['j', 'jaune'], ['b', 'bleue'], ['o', 'orange'], ['vi', 'violette']], 'j',
           '<p>470 nm : le diiode absorbe le bleu. Sa couleur est la complémentaire, diamétralement opposée sur le cercle chromatique : <b>jaune</b> (vert + rouge). Plus concentrée, la solution devient marron.</p>', { indices: { b: 'Elle <b>absorbe</b> le bleu : elle a la couleur complémentaire.', o: 'Le complémentaire du bleu est juste en face sur le cercle.', vi: 'Le violet est voisin du bleu : il est absorbé lui aussi.' } }),
         scient('2. À l\'aide de la calculatrice (régression linéaire, droite passant par l\'origine), détermine le coefficient directeur k de la droite A = k × c (c en ' + UMOLL + ').', 'k =', 9.0e-4, 'L·µmol<sup>−1</sup>',
           demo(['> les points sont alignés avec l\'origine : A = k × c', '> régression linéaire (droite par l\'origine) :', 'k ≈ 9,0 × 10<sup>−4</sup> L·µmol<sup>−1</sup>', '> vérification avec un point : 0,703 / 750 = 9,4 × 10<sup>−4</sup>', `A = ${c_('9,0 × 10<sup>−4</sup> × c')} (c en µmol·L<sup>−1</sup>)`]),

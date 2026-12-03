@@ -77,7 +77,7 @@
     const fig = C.fig;
 
     /* ---------- graphique ---------- */
-    let geo = null;
+    let geo = null, svgEl = null;
     function vue() {
       const m = M(), grand = d().pts.some(p => p.c > m.lin * 1.05) || (d().inc[2] != null && st.incSel === 2 && !d().inc.dil);
       return m.vue[grand ? 1 : 0];
@@ -115,10 +115,16 @@
           s += `<circle cx="${f1(X(xr))}" cy="${f1(Y(yi))}" r="4.5" fill="${COUL.inc}"/>` + T(gx + 5, Y(yi) - 6, `${m.y} = ${valY(yi)}`, { a: 'start', g: 800, c: COUL.inc, t: 11.5 });
         } else if (yi > v.ymax) s += T(gx + 8, hy + 18, `${m.y} = ${valY(yi)} : au-dessus du graphique`, { a: 'start', g: 800, c: COUL.inc, t: 11.5 });
       }
-      fig.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Droite d'étalonnage : ${m.yNom} en fonction de la concentration">${s}</svg>`;
-      const svg = fig.querySelector('svg');
-      svg.style.touchAction = 'none';
-      brancher(svg);
+      // le même élément svg est gardé d'un dessin à l'autre : pendant un glisser, il garde la capture du pointeur
+      if (!svgEl || !fig.contains(svgEl)) {
+        fig.innerHTML = '<svg role="img"></svg>';
+        svgEl = fig.querySelector('svg');
+        svgEl.style.touchAction = 'none';
+        brancher(svgEl);
+      }
+      svgEl.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      svgEl.setAttribute('aria-label', `Droite d'étalonnage : ${m.yNom} en fonction de la concentration`);
+      svgEl.innerHTML = s;
       equation();
     }
     if (window.ResizeObserver) new ResizeObserver(dessiner).observe(fig); else addEventListener('resize', dessiner);

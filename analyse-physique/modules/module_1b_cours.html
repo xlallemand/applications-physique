@@ -105,6 +105,7 @@ function etape3(c_) {
       <div class="cle"><p><b class="cle-titre">Empreinte.</b> En dessous de 1 500 cm<sup>−1</sup>, les bandes sont nombreuses et difficiles à interpréter : c'est l'<b>empreinte</b> de la molécule. On ne s'en sert pas pour reconnaître les liaisons.</p></div>
     </div>
     ${exemple(`<p>Spectre de la propanone (étape 1) :</p>
+      ${figIR([{ bandes: MOLS['propanone-g'].bandes }], { titre: 'Spectre IR de la propanone en phase gazeuse', etiq: [{ s: 1738, t: 'C=O' }, { s: 2975, t: 'C–H' }], zones: [{ de: 2850, a: 3100, coul: COUL.k }, { de: 1700, a: 1780, coul: COUL.bande }] })}
       ${demo(['bande fine et forte vers 1 740 cm<sup>−1</sup> → C=O d\'un groupe carbonyle (1 700 – 1 740)', 'bandes moyennes vers 2 900 – 3 000 cm<sup>−1</sup> → C–H (2 900 – 3 100)', 'pas de bande vers 3 200 – 3 650 cm<sup>−1</sup> → pas de O–H', '> bandes sous 1 500 cm<sup>−1</sup> : empreinte, non exploitées'])}`)}`);
   const lignes = [opt('co-carbonyle', 'C=O d\'un groupe carbonyle'), opt('co-acide', 'C=O d\'un acide carboxylique'), opt('co-ester', 'C=O d\'un ester'), opt('cc', 'C=C')];
   c_.aToi(carte, [

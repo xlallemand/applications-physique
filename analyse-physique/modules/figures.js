@@ -16,10 +16,15 @@
                              o.etiq [{ l, t }]
      AP.figUV(o)             emplacement AP.fig
      AP.svgCercle(W, o)      cercle chromatique ; o.absorbe (indice mis en valeur), o.perçue (indice), o.actif (secteurs à toucher)
+     AP.svgCercleRVB(W)      cercle chromatique à dessiner soi-même : rouge, vert, bleu (primaires d'un écran),
+                             jaune, cyan, magenta entre deux primaires
+     AP.indicesCouleur()     bloc d'indices d'une question de couleur (à ajouter au texte de la question) :
+                             indice 1, dessiner le cercle R, V, B ; indice 2, le cercle chromatique du cours
      AP.svgVisible(W)        domaine visible 400–800 nm (UV et IR de part et d'autre)
      AP.svgDroite(W, o)      droite d'étalonnage : o.points [[x, y]], o.k (pente de la droite par l'origine), o.xmax, o.ymax,
                              o.pasX, o.pasY, o.xlab, o.ylab, o.lecture { y, x } (report horizontal puis vertical),
-                             o.courbe(x) (courbe à la place de la droite : palier), o.titre, o.H, o.pointsCoul
+                             o.courbe(x) (courbe à la place de la droite : palier), o.titre, o.H, o.pointsCoul,
+                             o.droites [{ k, coul, nom }] (plusieurs droites par l'origine, nom écrit au bout de chacune)
      AP.figDroite(o)         emplacement AP.fig
      AP.svgPrincipe(W)       principe du dosage par étalonnage (① ② ③)
    ============================================================ */
@@ -123,6 +128,44 @@
     return `<svg viewBox="0 0 ${S} ${S}" width="${S}" height="${S}" class="ap-figure ap-cercle" style="max-width:${S}px" role="img" aria-label="Cercle chromatique : deux couleurs diamétralement opposées sont complémentaires">${s}</svg>`;
   }
 
+  /* ---------- Cercle chromatique à dessiner soi-même (rouge, vert, bleu) ---------- */
+  // même orientation que le cercle du cours : vert en haut, puis jaune, rouge, magenta, bleu, cyan (sens des aiguilles d'une montre)
+  const RVB = [
+    { nom: 'vert', hex: '#3cc04b', prim: true }, { nom: 'jaune', hex: '#f2e51c', mel: 'vert + rouge' },
+    { nom: 'rouge', hex: '#e8231e', prim: true }, { nom: 'magenta', hex: '#d63ad6', mel: 'rouge + bleu' },
+    { nom: 'bleu', hex: '#2f52e0', prim: true }, { nom: 'cyan', hex: '#1cc6e0', mel: 'bleu + vert' },
+  ];
+  function svgCercleRVB(W) {
+    const S = Math.min(W, 300), c = S / 2, R1 = S * .27, R0 = S * .15, Rt = S * .39;
+    let s = '';
+    RVB.forEach((k, i) => {
+      const a0 = (i * 60 - 30 - 90) * Math.PI / 180, a1 = (i * 60 + 30 - 90) * Math.PI / 180, am = (i * 60 - 90) * Math.PI / 180;
+      const p = (r, a) => `${f1(c + r * Math.cos(a))},${f1(c + r * Math.sin(a))}`;
+      s += `<path d="M${p(R0, a0)} L${p(R1, a0)} A${R1},${R1} 0 0 1 ${p(R1, a1)} L${p(R0, a1)} A${R0},${R0} 0 0 0 ${p(R0, a0)} Z" fill="${k.hex}" stroke="#ffffff" stroke-width="2"/>`;
+      const tx = c + Rt * Math.cos(am), ty = c + Rt * Math.sin(am);
+      s += T(tx, ty + (k.mel ? -1 : 4), k.nom, { t: k.prim ? 13 : 11.5, g: 800, c: ENCRE });
+      if (k.mel) s += T(tx, ty + 12, k.mel, { t: 9.5, g: 600 });
+    });
+    // diamètres : deux couleurs opposées sont complémentaires
+    for (let i = 0; i < 3; i++) { const a = (i * 60 - 90) * Math.PI / 180, r = R0 - 5; s += `<line x1="${f1(c + r * Math.cos(a))}" y1="${f1(c + r * Math.sin(a))}" x2="${f1(c - r * Math.cos(a))}" y2="${f1(c - r * Math.sin(a))}" stroke="${ENCRE2}" stroke-width="1.2"/>`; }
+    return `<svg viewBox="0 0 ${S} ${S}" width="${S}" height="${S}" class="ap-figure ap-cercle" style="max-width:${S}px" role="img" aria-label="Cercle chromatique à dessiner : rouge, vert, bleu, et entre eux jaune, cyan, magenta ; deux couleurs opposées sont complémentaires">${s}</svg>`;
+  }
+
+  /* ---------- Indices des questions de couleur ---------- */
+  const TXT_RVB = 'Dessine un cercle chromatique : place les trois couleurs primaires d\'un écran, <b>rouge, vert, bleu</b>, régulièrement sur un cercle. Entre deux primaires, écris leur mélange : <b>jaune</b> (rouge + vert), <b>cyan</b> (vert + bleu), <b>magenta</b> (bleu + rouge). La couleur perçue est <b>diamétralement opposée</b> à la couleur absorbée.';
+  // (balises span affichées en bloc : le texte d'une question peut être placé dans un paragraphe)
+  const indicesCouleur = () => `<span class="ap-icoul"><button type="button" class="btn-small" data-icoul>Indice</button>
+      <span class="ap-icoul-i" hidden><span class="ap-icoul-t">${TXT_RVB}</span><span class="ap-cercle-zone">${svgCercleRVB(240)}</span></span>
+      <span class="ap-icoul-i" hidden><span class="ap-icoul-t">Le cercle chromatique du cours :</span><span class="ap-cercle-zone">${svgCercle(300)}</span></span></span>`;
+  // un appui montre l'indice suivant (le bouton disparaît après le second)
+  document.addEventListener('click', ev => {
+    const b = ev.target.closest && ev.target.closest('[data-icoul]');
+    if (!b) return;
+    const caches = [...b.parentNode.querySelectorAll('.ap-icoul-i')].filter(x => x.hidden);
+    if (caches.length) caches[0].hidden = false;
+    if (caches.length <= 1) b.remove(); else b.textContent = 'Indice 2 : le cercle chromatique du cours';
+  });
+
   /* ---------- Domaine visible ---------- */
   function svgVisible(W) {
     W = Math.min(W, 620);
@@ -162,6 +205,12 @@
       const xf = Math.min(o.xmax, o.ymax / o.k);
       s += `<line x1="${X(0)}" y1="${Y(0)}" x2="${f1(X(xf))}" y2="${f1(Y(o.k * xf))}" stroke="${COUL.k}" stroke-width="2.4" stroke-linecap="round"/>`;
     }
+    // plusieurs droites par l'origine, chacune nommée au bout (au-dessus du trait)
+    (o.droites || []).forEach(d => {
+      const xf = Math.min(o.xmax, o.ymax / d.k);
+      s += `<line x1="${X(0)}" y1="${Y(0)}" x2="${f1(X(xf))}" y2="${f1(Y(d.k * xf))}" stroke="${d.coul}" stroke-width="2.4" stroke-linecap="round"/>`;
+      s += `<text x="${f1(X(xf) - 4)}" y="${f1(Y(d.k * xf) - 9)}" font-size="12.5" font-weight="800" fill="${d.coul}" text-anchor="end" stroke="#ffffff" stroke-width="3" paint-order="stroke" font-family="${POLICE}">${supSvg(d.nom)}</text>`;
+    });
     (o.points || []).forEach(([x, y]) => { const px = X(x), py = Y(y), d = 5; s += `<path d="M${f1(px - d)},${f1(py)} h${2 * d} M${f1(px)},${f1(py - d)} v${2 * d}" stroke="${o.pointsCoul || COUL.pt}" stroke-width="2"/>`; });
     if (o.lecture) {
       const { x, y } = o.lecture, c = COUL.inc;
@@ -187,5 +236,5 @@
     return s.replace('</svg>', extra + '</svg>');
   }
 
-  Object.assign(AP, { supSvg, CERCLE, secteur, complementaire, rvbLambda, svgUV, figUV, gauss, svgCercle, svgVisible, svgDroite, figDroite, svgPrincipe });
+  Object.assign(AP, { supSvg, CERCLE, secteur, complementaire, rvbLambda, svgUV, figUV, gauss, svgCercle, svgCercleRVB, indicesCouleur, svgVisible, svgDroite, figDroite, svgPrincipe });
 })();

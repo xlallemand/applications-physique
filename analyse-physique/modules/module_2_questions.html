@@ -35,7 +35,7 @@ function choixCouleur(q, depart, bonne, dejaVue, solution) {
   const ind = {};
   ind[depart] = dejaVue;
   ind[(depart + 3) % 12] = ind[(depart + 9) % 12] = 'Les deux couleurs complémentaires sont diamétralement opposées sur le cercle chromatique (6 cases d\'écart), pas à angle droit.';
-  return fq.choix(q, ids.map(i => o(String(i), nomC(i))), String(bonne), { indices: ind, solution });
+  return fq.choix(q + AP.indicesCouleur(), ids.map(i => o(String(i), nomC(i))), String(bonne), { indices: ind, solution });
 }
 
 function domaines() {
@@ -100,7 +100,7 @@ function pourquoi() {
 function diiode() {
   return { theme: 'Le diiode', enonce: '<p>Une solution aqueuse de diiode absorbe surtout le bleu : son spectre d\'absorption a un maximum vers 470 nm.</p>',
     parties: [
-      fq.choix('a) Quelle est la couleur de la solution de diiode ?', [o('j', 'jaune'), o('b', 'bleue'), o('v', 'violette')], 'j', { indices: { b: 'Le bleu est absorbé : il n\'arrive plus à l\'œil.', v: 'La couleur perçue est la complémentaire du bleu, opposée sur le cercle.' }, solution: '<p>Le bleu est absorbé : la solution est jaune (jaune-brun quand elle est concentrée).</p>' }),
+      fq.choix('a) Quelle est la couleur de la solution de diiode ?' + AP.indicesCouleur(), [o('j', 'jaune'), o('b', 'bleue'), o('v', 'violette')], 'j', { indices: { b: 'Le bleu est absorbé : il n\'arrive plus à l\'œil.', v: 'La couleur perçue est la complémentaire du bleu, opposée sur le cercle.' }, solution: '<p>Le bleu est absorbé : la solution est jaune (jaune-brun quand elle est concentrée).</p>' }),
       fq.choix('b) À quelle longueur d\'onde règles-tu le spectrophotomètre pour la doser ?', [o('ok', '470 nm'), o('j', '580 nm (le jaune)'), o('h', '800 nm')], 'ok', { indices: { j: 'La solution laisse passer le jaune : elle ne l\'absorbe presque pas.', h: 'Le maximum est celui de A, pas de λ.' }, solution: '<p>À λ<sub>max</sub> = 470 nm.</p>' })] };
 }
 

@@ -36,7 +36,8 @@
     { id: 'oh-cond', liaison: 'O–H d\'un groupe hydroxyle en phase condensée', court: 'O–H (condensée)', de: 3200, a: 3400, largeur: 'large', intensite: 'forte', remarque: 'se superpose à la précédente' },
     { id: 'nh-gaz', liaison: 'N–H en phase gazeuse', court: 'N–H (gaz)', de: 3300, a: 3500, largeur: 'fine', intensite: '(très) faible', remarque: 'double bande si l\'atome d\'azote est lié à deux atomes d\'hydrogène' },
     { id: 'nh-cond', liaison: 'N–H en phase condensée', court: 'N–H (condensée)', de: 3100, a: 3300, largeur: 'large', intensite: 'forte', remarque: '' },
-    { id: 'ch', liaison: 'C–H', court: 'C–H', de: 2900, a: 3100, largeur: 'variable (bandes multiples)', intensite: 'moyenne à forte', remarque: 'jusqu\'à 2 700 cm<sup>−1</sup> pour le C(=O)–H d\'un aldéhyde' },
+    { id: 'ch', liaison: 'C–H', court: 'C–H', de: 2900, a: 3100, largeur: 'variable (bandes multiples)', intensite: 'moyenne à forte', remarque: 'jusqu\'à 2 700 cm<sup>−1</sup> pour le C(=O)–H d\'un aldéhyde (ligne suivante)' },
+    { id: 'ch-ald', liaison: 'C–H d\'un aldéhyde : C(=O)–H<br><span class="ap-tir-note">absente pour une cétone</span>', court: 'C–H (aldéhyde)', de: 2700, a: 2850, largeur: 'fine (souvent 2 bandes)', intensite: 'moyenne', remarque: '<b>Aldéhyde ou cétone ?</b> La bande C=O est au même endroit pour les deux : c\'est cette bande C–H qui les distingue. Une cétone n\'a pas d\'atome H sur le carbone du C=O, donc pas de bande entre 2 700 et 2 850 cm<sup>−1</sup>.' },
     { id: 'oh-acide', liaison: 'O–H du groupe carboxyle', court: 'O–H (acide)', de: 2500, a: 3200, largeur: 'large', intensite: 'moyenne à forte', remarque: 'se superpose aux C–H' },
     { id: 'co-ester', liaison: 'C=O d\'un ester', court: 'C=O (ester)', de: 1735, a: 1750, largeur: 'fine', intensite: 'forte', remarque: '' },
     { id: 'co-carbonyle', liaison: 'C=O d\'un groupe carbonyle', court: 'C=O (carbonyle)', de: 1700, a: 1740, largeur: 'fine', intensite: 'forte', remarque: 'bande abaissée d\'environ 20 cm<sup>−1</sup> si la double liaison C=O est conjuguée à une autre double liaison' },
@@ -55,12 +56,24 @@
     o = o || {};
     const lignes = TABLE_IR.map(r => {
       const cells = `<td>${r.liaison}</td><td class="ap-tir-n">${intervalle(r)}</td><td>${r.largeur}</td><td>${r.intensite}</td>${o.compact ? '' : `<td class="ap-tir-r">${r.remarque}</td>`}`;
-      return o.boutons ? `<tr data-row="${r.id}" tabindex="0" role="button" aria-label="${r.liaison.replace(/<[^>]+>/g, '')}, ${intervalle(r).replace(/<[^>]+>/g, '')} cm−1">${cells}</tr>` : `<tr>${cells}</tr>`;
+      const cl = r.id === 'ch-ald' ? ' class="ap-tir-ald"' : '';   // aldéhyde / cétone : ligne mise en évidence
+      return o.boutons ? `<tr${cl} data-row="${r.id}" tabindex="0" role="button" aria-label="${r.liaison.replace(/<[^>]+>/g, ' ')}, ${intervalle(r).replace(/<[^>]+>/g, '')} cm−1">${cells}</tr>` : `<tr${cl}>${cells}</tr>`;
     }).join('');
     return `<div class="ap-defile"><table class="ap-tir${o.boutons ? ' ap-tir-b' : ''}${o.compact ? ' ap-tir-c' : ''}">
       <thead><tr><th>Liaison</th><th>Nombre d'onde (cm<sup>−1</sup>)</th><th>Largeur</th><th>Intensité</th>${o.compact ? '' : '<th>Remarques</th>'}</tr></thead>
       <tbody>${lignes}</tbody></table></div>`;
   }
+
+  // bouton « Afficher la table IR » et table cachée (questions qui demandent d'analyser un spectre)
+  const boutonTableIR = () => `<div class="ap-tir-bouton"><button type="button" class="btn-secondary" data-tir-bouton aria-expanded="false">Afficher la table IR</button><div hidden>${tableIRHTML({ compact: true })}</div></div>`;
+  document.addEventListener('click', ev => {
+    const b = ev.target.closest && ev.target.closest('[data-tir-bouton]');
+    if (!b) return;
+    const t = b.nextElementSibling;
+    t.hidden = !t.hidden;
+    b.textContent = t.hidden ? 'Afficher la table IR' : 'Masquer la table IR';
+    b.setAttribute('aria-expanded', String(!t.hidden));
+  });
 
   /* ---------- Modèle des bandes ---------- */
   // profondeurs : forte (T min ≈ 10 %), moyenne (≈ 40 %), faible (≈ 80 %)
@@ -71,7 +84,7 @@
     'oh-cond': () => [{ s: 3330, w: 170, a: 2.6, row: 'oh-cond', lien: 'OH' }],
     'oh-acide': () => [{ s: 2980, w: 330, a: 1.3, row: 'oh-acide', lien: 'OH' }],
     'ch': () => [{ s: 2965, w: 16, a: 1.1, row: 'ch', lien: 'CH' }, { s: 2935, w: 14, a: .8, row: 'ch', lien: 'CH' }, { s: 2880, w: 14, a: .7, row: 'ch', lien: 'CH' }],
-    'ch-ald': () => [{ s: 2815, w: 14, a: .5, row: 'ch', lien: 'CHO' }, { s: 2720, w: 14, a: .5, row: 'ch', lien: 'CHO' }],
+    'ch-ald': () => [{ s: 2815, w: 14, a: .5, row: 'ch-ald', lien: 'CHO' }, { s: 2720, w: 14, a: .5, row: 'ch-ald', lien: 'CHO' }],
     'co-cetone': () => [{ s: 1715, w: 14, a: A.forte + .3, row: 'co-carbonyle', lien: 'CO' }],
     'co-ald': () => [{ s: 1730, w: 14, a: A.forte + .3, row: 'co-carbonyle', lien: 'CO' }],
     'co-ester': () => [{ s: 1743, w: 13, a: A.forte + .3, row: 'co-ester', lien: 'CO' }],
@@ -186,5 +199,5 @@
   }
   const figIR = (courbes, o) => AP.fig(W => svgIR(Math.min(W, 720), courbes, o));
 
-  Object.assign(AP, { graine, diagLecture, TABLE_IR, ligneIR, intervalle, tableIRHTML, MODELES, bandes, T, T0, decrire, MOLS, geomIR, svgIR, figIR });
+  Object.assign(AP, { boutonTableIR, graine, diagLecture, TABLE_IR, ligneIR, intervalle, tableIRHTML, MODELES, bandes, T, T0, decrire, MOLS, geomIR, svgIR, figIR });
 })();

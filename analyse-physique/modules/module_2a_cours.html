@@ -89,6 +89,11 @@ function etape2(c_) {
   c_.ajouter(carte, `<div class="cours-bloc">
       <div class="cle"><p><b class="cle-titre">Couleur perçue.</b> Une solution éclairée en lumière blanche absorbe certaines radiations ; l'œil reçoit les autres. Si la solution absorbe une seule couleur, sa couleur perçue est la <b>couleur complémentaire</b> de la couleur absorbée : celle qui lui est <b>diamétralement opposée</b> sur le cercle chromatique.</p></div>
       ${AP.outil(cercleActif)}
+      <div class="cle"><p><b class="cle-titre">Pas de cercle chromatique fourni ?</b> Dessine le tien :</p>
+        <ul class="er-liste"><li>place les trois couleurs primaires d'un écran, <b>rouge, vert, bleu</b>, régulièrement sur un cercle ;</li>
+          <li>entre deux primaires, écris leur mélange : <b>jaune</b> (rouge + vert), <b>cyan</b> (vert + bleu), <b>magenta</b> (bleu + rouge) ; ce sont les couleurs primaires en peinture ;</li>
+          <li>deux couleurs diamétralement opposées sont complémentaires : rouge et cyan, vert et magenta, bleu et jaune.</li></ul>
+        <div class="ap-cercle-zone">${AP.svgCercleRVB(260)}</div></div>
     </div>
     ${exemple(`<p>Une solution n'absorbe que le bleu (vers 450 nm). Quelle est sa couleur ?</p>
       ${AP.demo(['> le bleu est absorbé ;', '> sur le cercle, la couleur opposée au bleu est le jaune :', `la solution est ${c('jaune')}`])}`)}`);
@@ -96,7 +101,7 @@ function etape2(c_) {
   const opts = AP.melanger([k, p, (k + 3) % 12, (k + 9) % 12]).map(i => ({ id: String(i), label: nomC(i) }));
   c_.aToi(carte, [
     { titre: 'Couleur perçue', enonce: `<p>Une solution, éclairée en lumière blanche, n'absorbe que <b>${le(k)}</b>${CERCLE[k].nm ? ` (vers ${CERCLE[k].nm} nm)` : ''}.</p>`,
-      parties: [{ type: 'choix', q: 'Quelle couleur perçois-tu ?', options: opts, bonne: String(p),
+      parties: [{ type: 'choix', q: 'Quelle couleur perçois-tu ?' + AP.indicesCouleur(), options: opts, bonne: String(p),
         indices: { [k]: 'C\'est la couleur absorbée : elle n\'arrive plus à l\'œil.', [(k + 3) % 12]: 'La couleur perçue est diamétralement opposée à la couleur absorbée sur le cercle (6 cases plus loin).', [(k + 9) % 12]: 'La couleur perçue est diamétralement opposée à la couleur absorbée sur le cercle (6 cases plus loin).' },
         solution: `<p>La couleur complémentaire ${du(k)}, opposée sur le cercle, est ${c(le(p))}.</p>` }] },
   ]);
@@ -116,7 +121,7 @@ function etape3(c_) {
     { titre: 'Colorée ou non ?', parties: [
       { type: 'choix', q: 'Une espèce chimique incolore absorbe :', options: [{ id: 'uv', label: 'uniquement dans l\'ultraviolet (ou pas du tout)' }, { id: 'v', label: 'dans le visible' }], bonne: 'uv', colonne: true,
         indices: { v: 'Si elle absorbait une partie du visible, on verrait la couleur complémentaire.' }, solution: '<p>Incolore : aucune absorption dans le visible.</p>' },
-      { type: 'choix', q: 'Une solution absorbe dans le vert (vers 530 nm) et nulle part ailleurs dans le visible. Elle est :', options: [{ id: 'm', label: 'magenta' }, { id: 'v', label: 'verte' }, { id: 'i', label: 'incolore' }], bonne: 'm',
+      { type: 'choix', q: 'Une solution absorbe dans le vert (vers 530 nm) et nulle part ailleurs dans le visible. Elle est :' + AP.indicesCouleur(), options: [{ id: 'm', label: 'magenta' }, { id: 'v', label: 'verte' }, { id: 'i', label: 'incolore' }], bonne: 'm',
         indices: { v: 'Le vert est absorbé : il n\'arrive plus à l\'œil.', i: 'Elle absorbe dans le visible : elle est colorée.' },
         solution: '<p>La couleur opposée au vert sur le cercle est le magenta.</p>' }] },
   ]);
