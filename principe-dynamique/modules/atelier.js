@@ -6,17 +6,20 @@
 
    PFD.atelierSomme(zone) : sur un quadrillage, des forces données sont
    appliquées au point G (1 carreau = 1 N). Pour chaque situation, des
-   tâches, dans n'importe quel ordre, cochées toutes seules :
+   tâches, cochées seulement après « Vérifier » ou « Valider » :
      ① tracer Σ F⃗ depuis G (règle du parallélogramme ou bout à bout :
         option « Bout à bout » qui dessine les forces à la suite) ;
      ② donner la valeur de Σ F, quand elle se calcule de tête (Σ F⃗
         horizontale ou verticale) ;
-     ③ tracer a⃗ = Σ F⃗ / m depuis G, à l'échelle 1 carreau = 1 m·s⁻² ;
+     ③ tracer a⃗ depuis G : pas d'échelle, toute longueur convient si la
+        direction et le sens sont ceux de Σ F⃗ (avertissement si a⃗ a la
+        même longueur que Σ F⃗ alors qu'une autre longueur était possible) ;
      ④ calculer la valeur de a = Σ F / m (quand ② est demandée).
    Σ F⃗ oblique : les valeurs ne sont pas demandées (on pourrait les
-   calculer avec le théorème de Pythagore).
+   calculer avec le théorème de Pythagore) et la masse n'est pas donnée.
    Tracé : glisser la pointe (souris, doigt), boutons fléchés, touches
-   fléchées ; « Vérifier » donne un diagnostic. Situations accessibles à
+   fléchées ; « Vérifier » valide ou donne un diagnostic. Changer de
+   situation resélectionne Σ F⃗ et désactive « Bout à bout ». Situations accessibles à
    tout moment (onglet « Situations ») ; réussies gardées dans le
    navigateur (clé principe-dynamique-atelier, identifiants somme-…).
    Page marquée faite quand toutes les situations sont réussies, ou à
@@ -36,18 +39,18 @@
   const lire_ = () => { try { return JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) { return {}; } };
   const noter = id => { try { const r = lire_(); r[id] = true; localStorage.setItem(CLE, JSON.stringify(r)); } catch (e) { /* stockage indisponible */ } };
 
-  // forces : [nom, indice, coordonnées (carreaux = N)] ; m en kg ; Σ F⃗ / m tombe sur le quadrillage
-  // (mêmes situations que l'atelier de « Lois de Newton »)
+  // forces : [nom, indice, coordonnées (carreaux = N)] ; m en kg
+  // (mêmes situations que l'atelier de « Lois de Newton » ; s11 et s12 ont remplacé s3 et s9)
   const SITUATIONS = [
     { id: 'somme-s1', titre: 'Deux forces perpendiculaires', m: 1, mTxt: '1,0 kg', forces: [['F', '1', [3, 0]], ['F', '2', [0, 2]]] },
     { id: 'somme-s2', titre: 'Trois forces', m: 2, mTxt: '2,0 kg', forces: [['F', '1', [4, 0]], ['F', '2', [-2, 0]], ['F', '3', [0, 2]]] },
-    { id: 'somme-s3', titre: 'Un système léger', m: .5, mTxt: '0,50 kg', forces: [['F', '1', [0, -3]], ['F', '2', [1, 0]], ['F', '3', [0, 2]]] },
+    { id: 'somme-s11', titre: 'Quatre forces, dont deux qui se compensent', m: 2, mTxt: '2,0 kg', forces: [['F', '1', [0, 3]], ['F', '2', [5, 0]], ['F', '3', [0, -3]], ['F', '4', [-1, 0]]] },
     { id: 'somme-s4', titre: 'Caisse tirée sur le sol, avec frottements', m: 2, mTxt: '2,0 kg', forces: [['P', '', [0, -4]], ['R', 'N', [0, 4]], ['F', '', [4, 0]], ['f', '', [-2, 0]]] },
     { id: 'somme-s5', titre: 'Deux forces obliques', m: 1, mTxt: '1,0 kg', forces: [['F', '1', [2, 3]], ['F', '2', [-4, 1]]] },
     { id: 'somme-s6', titre: 'Des forces qui se compensent', m: 4, mTxt: '4,0 kg', forces: [['F', '1', [4, 4]], ['F', '2', [0, -4]], ['F', '3', [-4, 0]]] },
     { id: 'somme-s7', titre: 'Chute avec les frottements de l\'air', m: 1, mTxt: '1,0 kg', forces: [['P', '', [0, -5]], ['f', '', [0, 2]]] },
     { id: 'somme-s8', titre: 'Luge tirée par une corde inclinée', m: 1, mTxt: '1,0 kg', forces: [['P', '', [0, -4]], ['R', 'N', [0, 2]], ['T', '', [4, 2]], ['f', '', [-2, 0]]] },
-    { id: 'somme-s9', titre: 'Trois forces sur un système très léger', m: .5, mTxt: '0,50 kg', forces: [['F', '1', [1, 2]], ['F', '2', [-2, 1]], ['F', '3', [2, -4]]] },
+    { id: 'somme-s12', titre: 'Quatre forces sur un système léger', m: .5, mTxt: '0,50 kg', forces: [['F', '1', [2, 0]], ['F', '2', [0, -5]], ['F', '3', [-2, 0]], ['F', '4', [0, 2]]] },
     { id: 'somme-s10', titre: 'Fusée au décollage', m: 2, mTxt: '2,0 kg', forces: [['P', '', [0, -2]], ['F', '', [0, 6]]] },
   ];
   // couleurs : celles des forces de l'application (poids, réaction, frottements, tension), sinon F⃗₁, F⃗₂…
@@ -57,6 +60,9 @@
   const somme = s => s.forces.reduce((t, f) => [t[0] + f[2][0], t[1] + f[2][1]], [0, 0]);
   // Σ F⃗ horizontale, verticale ou nulle : sa valeur se calcule de tête
   const facile = S => !S[0] || !S[1];
+  // a⃗ pouvait-il avoir une autre longueur que Σ F⃗ sur le quadrillage (autre multiple entier de la direction) ?
+  const pgcd = (a, b) => b ? pgcd(b, a % b) : a;
+  const autreLongueur = S => pgcd(Math.abs(S[0]), Math.abs(S[1])) > 1 || (Math.abs(2 * S[0]) <= E && Math.abs(2 * S[1]) <= E);
 
   /* ---------- Petits dessins SVG ---------- */
   const f1 = v => (Math.round(v * 10) / 10).toString();
@@ -138,7 +144,7 @@
       onglets: [{ id: 'tracer', nom: 'Atelier', sections: ['tracer'], sectionsOrdi: ['tracer', 'valeurs'] }, { id: 'valeurs', nom: 'Valeurs', sections: ['valeurs'], tel: true },
         { id: 'sits', nom: 'Situations', sections: ['sits'] }, { id: 'bilan', nom: 'Bilan', sections: ['bilan'] }],
       sections: [
-        { id: 'tracer', html: `<p class="pfd-lab">Vecteur à tracer depuis G</p>
+        { id: 'tracer', html: `<p class="pfd-at-consigne"><b>Consigne</b> : depuis G, dessine d'abord le <b>vecteur somme des forces ${SF}</b>, puis le <b>vecteur accélération ${V('a')}</b>.</p>
             <div class="pfd-seg" role="group" aria-label="Vecteur à tracer"><button type="button" data-v="S" aria-pressed="true">${SF}</button><button type="button" data-v="a" aria-pressed="false">${V('a')}</button>
               <button type="button" data-a="bout" aria-pressed="false">Bout à bout</button></div>
             <div class="pfd-at-pad" role="group" aria-label="Déplacer la pointe d'un carreau">
@@ -178,10 +184,13 @@
       st = { i, S, A: [S[0] / sit.m, S[1] / sit.m], fac, vS: Math.hypot(S[0], S[1]), tip: { S: null, a: null }, ok: {} };
       taches.forEach(k => { st.ok[k] = false; });
       Object.keys(ch).forEach(k => { ch[k].input.value = ''; ch[k].desactiver(false); });
+      // nouvelle situation : on repart de Σ F⃗, sans « Bout à bout »
+      sel = 'S'; bout = false; $('bout').setAttribute('aria-pressed', 'false');
       $('valFacile').hidden = !fac;
       $('valPytha').hidden = fac;
       $('sitTitre').textContent = `Situation ${i + 1} : ${sit.titre}`;
-      $('sitInfo').innerHTML = ` · m = ${sit.mTxt} · forces : 1 carreau = 1 N ; ${V('a')} : 1 carreau = 1 ${MS2}`;
+      // masse donnée seulement quand la valeur de a est à calculer ; pas d'échelle pour a⃗
+      $('sitInfo').innerHTML = `${fac ? ` · m = ${sit.mTxt}` : ''} · forces : 1 carreau = 1 N`;
       c.message('');
       pastilles();
       dessiner();
@@ -239,8 +248,10 @@
       const NOMS = { S: `tracer ${SF}`, vS: 'valeur de Σ F', a: `tracer ${V('a')}`, va: 'valeur de a' }, NUM = ['①', '②', '③', '④'];
       $('taches').innerHTML = Object.keys(st.ok).map((k, i) => `<span class="pfd-at-tache${st.ok[k] ? ' fait' : ''}"><span class="pfd-at-tache-t">${NUM[i]} ${NOMS[k]}</span></span>`).join('');
       zone.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === sel ? 'true' : 'false'));
-      const p = st.tip[sel], k = sel === 'S' ? 'Σ F' : 'a', u = sel === 'S' ? 'N' : MS2;
-      $('val').innerHTML = p ? `${k} tracé : valeur représentée ≈ ${fmt(+Math.hypot(p[0], p[1]).toFixed(1))} ${u}` : 'Glisse la pointe depuis G, ou utilise les flèches.';
+      const p = st.tip[sel];
+      $('val').innerHTML = !p ? 'Glisse la pointe depuis G, ou utilise les flèches.'
+        : sel === 'S' ? `Σ F tracé : valeur représentée ≈ ${fmt(+Math.hypot(p[0], p[1]).toFixed(1))} N`
+        : `${V('a')} tracé : pas d'échelle, choisis la longueur.`;
       zone.querySelectorAll('[data-ok]').forEach(b => { b.disabled = !!st.ok[b.dataset.ok]; });
     }
 
@@ -249,8 +260,7 @@
       if (st.ok[sel]) return;
       p = [Math.max(-E, Math.min(E, p[0])), Math.max(-E, Math.min(E, p[1]))];
       st.tip[sel] = p;
-      const bon = sel === 'S' ? st.S : st.A;
-      if (p[0] === bon[0] && p[1] === bon[1] && (bon[0] || bon[1])) reussir(sel);
+      c.message('');
       dessiner();
     }
     function brancher() {
@@ -279,12 +289,19 @@
         reussir(sel); dessiner(); return;
       }
       if (!p || (!p[0] && !p[1])) { c.message(`Trace d'abord ${n} depuis G.`, 'refus'); return; }
+      const colin = p[0] * bon[1] - p[1] * bon[0] === 0, memeSens = colin && p[0] * bon[0] + p[1] * bon[1] > 0;
+      // Σ F⃗ : la pointe exacte ; a⃗ : toute longueur, même direction et même sens que Σ F⃗
+      if (sel === 'S' && p[0] === bon[0] && p[1] === bon[1]) { reussir('S'); dessiner(); return; }
+      if (sel === 'a' && memeSens) {
+        const meme = p[0] === st.S[0] && p[1] === st.S[1];
+        reussir('a', meme && autreLongueur(st.S) ? `<br><b>Attention</b> : il n'y a pas de raison que les flèches de ${SF} et de ${V('a')} aient la même longueur (ce ne sont pas les mêmes grandeurs). Une autre longueur aurait aussi convenu.` : '');
+        dessiner(); return;
+      }
       let m;
-      if (p[0] === -bon[0] && p[1] === -bon[1]) m = 'Le sens est inversé.';
-      else if (sel === 'a' && p[0] === st.S[0] && p[1] === st.S[1]) m = `Tu as recopié ${SF} : ${V('a')} = ${SF} / m, avec m = ${sit.mTxt}.`;
-      else if (p[0] * bon[1] - p[1] * bon[0] === 0 && p[0] * bon[0] + p[1] * bon[1] > 0) m = sel === 'S' ? 'Bonne direction, bon sens, mais pas la bonne longueur : additionne toutes les forces.' : `Bonne direction, bon sens : vérifie la longueur, a = Σ F / m (m = ${sit.mTxt}).`;
+      if (colin && !memeSens) m = 'Le sens est inversé.';
+      else if (memeSens) m = 'Bonne direction, bon sens, mais pas la bonne longueur : additionne toutes les forces.';
       else if (sel === 'S') m = `Mets les flèches bout à bout (bouton « Bout à bout ») : ${SF} va de G à l'extrémité de la dernière flèche.`;
-      else m = `${V('a')} a la même direction et le même sens que ${SF} ; sa longueur est celle de ${SF} divisée par m.`;
+      else m = `${V('a')} a la même direction et le même sens que ${SF} (sa longueur est libre).`;
       c.message(`<b>Ce n'est pas ça.</b> ${m}`, 'refus');
     };
 
@@ -307,8 +324,10 @@
       };
     });
 
-    function reussir(k) {
+    // suite : texte ajouté au message (avertissement sur la longueur de a⃗)
+    function reussir(k, suite) {
       if (st.ok[k]) return;
+      suite = suite || '';
       st.ok[k] = true;
       const tous = Object.keys(st.ok).every(x => st.ok[x]);
       const txt = { S: `${SF} est juste.`, a: `${V('a')} est juste : même direction et même sens que ${SF}.`,
@@ -316,9 +335,9 @@
       if (tous) {
         faitsSits[sit.id] = true; noter(sit.id); pastilles();
         const suiv = SITUATIONS.findIndex(s => !faitsSits[s.id]);
-        c.message(`<b>Situation ${st.i + 1} réussie !</b> ${suiv >= 0 ? 'Passe à une autre situation (onglet « Situations »).' : 'Toutes les situations sont réussies : ouvre le « Bilan ».'}`, 'ok');
+        c.message(`<b>Situation ${st.i + 1} réussie !</b> ${suiv >= 0 ? 'Passe à une autre situation (onglet « Situations »).' : 'Toutes les situations sont réussies : ouvre le « Bilan ».'}${suite}`, 'ok');
         if (SITUATIONS.every(s => faitsSits[s.id])) window.SOM.marquer({ fait: true });
-      } else c.message(`<b>Juste !</b> ${txt}`, 'ok');
+      } else c.message(`<b>Juste !</b> ${txt}${suite}`, 'ok');
     }
 
     const redim = () => { if (sit) dessiner(); };
