@@ -398,6 +398,53 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ec-sch .sc-ligne { justify-content: flex-start; }
 .ec-sch-h .sc-ligne { justify-content: center; }
 .ec-expr { font-weight: 600; font-variant-numeric: tabular-nums; }
+/* schéma : valeurs des forces à côté de la distance ; schéma vertical avec des forces vers le haut, un peu plus large */
+.ec-sch-bas { gap: 6px 18px; flex-wrap: wrap; }
+.ec-sch-v.ec-sch-large { grid-template-columns: minmax(120px, 44%) minmax(0, 1fr); max-width: 480px; }
+.ec-sc-pers { fill: none; stroke: var(--accent); stroke-width: 3.2; stroke-linecap: round; }
+.ec-sc-lame { stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; }
+.ec-sc-jambe { stroke: var(--ink-2); stroke-width: 2; }
+
+/* ============================================================
+   Présentation des corrections du théorème (EC.resolution) :
+   1. schéma │ 2. énergies cinétiques │ 3. travaux, puis 4. théorème.
+   Trois colonnes séparées par un filet quand la place le permet
+   (schéma vertical), schéma horizontal au-dessus ; l'un sous
+   l'autre sur téléphone (requêtes sur la largeur du bloc).
+   ============================================================ */
+.ec-reso { container-type: inline-size; margin: 10px 0 4px; }
+.ec-reso-grille { display: grid; grid-template-columns: minmax(0, 1fr); }
+.ec-reso-bloc { min-width: 0; padding: 8px 4px; }
+.ec-reso-ec, .ec-reso-w, .ec-reso-tec { border-top: 2px solid var(--paper-3); }
+.ec-reso-t { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-weight: 800; color: var(--accent-ink); letter-spacing: -.01em; }
+.ec-reso-n { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; flex: none; border-radius: 999px;
+  background: var(--accent); color: var(--sheet); font-size: .8rem; font-weight: 800; }
+.ec-reso .ec-sch { margin: 4px auto 0; }
+.ec-reso-ec .ec-demo + .ec-demo, .ec-reso-w .ec-demo + .ec-demo { margin-top: 8px; }
+@container (min-width: 560px) {
+  .ec-reso-grille { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .ec-reso-sch { grid-column: 1 / -1; }
+  .ec-reso-bloc { padding: 8px 12px; }
+  .ec-reso-w { border-left: 2px solid var(--paper-3); }
+}
+@container (min-width: 820px) {
+  .ec-reso-grille.v { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); }
+  .ec-reso-grille.v .ec-reso-sch { grid-column: auto; }
+  .ec-reso-grille.v .ec-reso-ec, .ec-reso-grille.v .ec-reso-w { border-top: 0; border-left: 2px solid var(--paper-3); }
+}
+
+/* une étape par ligne (EC.demo, même présentation que ET.demo de « Énergie et travail ») */
+.ec-demo { margin: 6px 0; padding: 8px 14px; border-left: 4px solid var(--cle-line); border-radius: 4px 12px 12px 4px;
+  background: var(--sheet); font-size: 1.1rem; line-height: 1.55; font-variant-numeric: tabular-nums; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.cours-exemple .ec-demo, .ph-solution .ec-demo, .crs-solution .ec-demo, .som-fiche .ec-demo, .callout .ec-demo { background: var(--paper); }
+.ec-demo p { margin: 0; padding: 3px 0; }
+.ec-demo .ec-demo-suite { padding-left: 1.8em; }
+.ec-demo p:not(.ec-demo-com) { white-space: nowrap; }   /* une égalité ne se coupe pas : le bloc défile s'il le faut */
+.ec-demo .ec-demo-com { color: var(--ink-2); font-size: .92rem; padding-top: 6px; }
+.ec-demo .ec-demo-com:first-child { padding-top: 0; }
+.ec-demo .c { color: var(--accent-ink); font-weight: 800; }
+.ec-demo .fr { font-size: .95em; }
+@media (max-width: 480px) { .ec-demo { font-size: 1rem; padding: 8px 10px; } .ec-demo .ec-demo-suite { padding-left: 1.1em; } }
 
 /* grille de choix (une ligne par élément) */
 .ec-grille { display: flex; flex-direction: column; gap: 8px; }

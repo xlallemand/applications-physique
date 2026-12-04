@@ -22,14 +22,16 @@
    distance d'arrêt (1), démarrage (1), angle de chaque force ou théorème
    écrit pour la situation (1). Valeurs aléatoires, choisies pour des
    calculs propres (g = 10 m·s⁻² ou 9,81 m·s⁻²).
+   Corrections : la méthode du cours (EC.resolution) : énergies cinétiques
+   en A et en B, travail de chaque force, puis théorème et inconnue isolée.
    Erreurs diagnostiquées : racine oubliée, facteur 2 ou ½ oublié, signe
    de m g h, v_B ≠ 0 au sommet, signe du travail, km/h non convertis,
    division par AB oubliée, travail de la force motrice oublié.
    ============================================================ */
-const { o, fq, fmt, hasard, melanger, proche, fr, rac, sci, W, schemaMvt, partieAngles, partieEquation } = EC;
+const { o, fq, fmt, hasard, melanger, proche, fr, rac, sci, W, schemaMvt, partieAngles, partieEquation, resolution } = EC;
 const calc = h => `<p class="ph-calc">${h}</p>`;
 const c = h => `<span class="c">${h}</span>`;
-const vA = 'v<sub>A</sub>', vB = 'v<sub>B</sub>', EC_ = 'E<sub>c</sub>';
+const vA = 'v<sub>A</sub>', vB = 'v<sub>B</sub>', EC_ = 'E<sub>c</sub>', ECA = 'E<sub>c</sub>(A)', ECB = 'E<sub>c</sub>(B)';
 const v2 = x => `${x}<sup>2</sup>`;
 const r3 = v => +v.toPrecision(3);
 const CHUTE = { sens: 'bas', objet: 'pomme', forces: ['P'], d: 'h' }, LANCER = { sens: 'haut', objet: 'balle', forces: ['P'], d: 'h' };
@@ -53,14 +55,23 @@ const ENONCE = [
 ];
 
 /* ---------- Chute : vitesse à l'arrivée ---------- */
+// corrections : la méthode du cours (EC.resolution), sans le schéma déjà dessiné au-dessus de la question
 function qChute(g, avecEq) {
-  const [qui, m] = hasard([['Une pomme', '100 g'], ['Une bille', '20 g'], ['Un pot de fleurs', '1,5 kg'], ['Une balle', '60 g']]);
-  const h = g === 10 ? hasard([1.25, 1.8, 3.2, 5, 7.2, 20]) : hasard([2, 4, 6, 10, 15]), v = Math.sqrt(2 * g * h);
+  const [qui, m, mkg] = hasard([['Une pomme', '100 g', .1], ['Une bille', '20 g', .02], ['Un pot de fleurs', '1,5 kg', 1.5], ['Une balle', '60 g', .06]]);
+  const h = g === 10 ? hasard([1.25, 1.8, 3.2, 5, 7.2, 20]) : hasard([2, 4, 6, 10, 15]), v = Math.sqrt(2 * g * h), Wp = mkg * g * h;
+  const egal = Math.abs(r3(Wp) - Wp) < 1e-9 ? '=' : '≈';
   const ps = [];
   if (avecEq) ps.push(partieEquation(CHUTE, { solution: `<p>Le poids, seule force qui travaille, est dans le sens du déplacement : ${W('P')} = m g h.</p>` }));
   ps.push(fq.nombre(`Calcule ${vB}, la vitesse en arrivant au sol (3 chiffres significatifs).`, `${vB} =`, v, 'm/s', { signe: false, rel: .01, affiche: fmt(r3(v)),
-    diag: x => (proche(x, v * v, .02) ? 'Tu as trouvé v² : prends la <b>racine carrée</b>.' : proche(x, Math.sqrt(g * h), .02) ? `${v2(vB)} = 2 g h : n'oublie pas le 2.` : proche(x, 2 * g * h, .02) ? 'Prends la racine carrée.' : `${vB} = √(2 g h).`),
-    solution: calc(`½ m ${v2(vB)} − 0 = m g h donc ${vB} = ${rac('2 g h')} = ${rac(`2 × ${fmt(g)} × ${fmt(h)}`)} ≈ ${c(fmt(r3(v)) + ' m/s')}`) }));
+    diag: x => (proche(x, v * v, .02) ? 'Tu as trouvé v² : prends la <b>racine carrée</b>.' : proche(x, Math.sqrt(g * h), .02) ? `${v2(vB)} = 2 g h : n'oublie pas le 2.` : proche(x, 2 * g * h, .02) ? 'Prends la racine carrée.' : `${vB} = ${rac('2 g h')}.`),
+    solution: resolution({
+      ecA: ['> En A, lâché sans vitesse :', `${ECA} = 0 J`],
+      ecB: ['> En B :', `${ECB} = ½ m ${v2(vB)}`],
+      travaux: [[`${W('P')} = m × g × h`, `= ${fmt(mkg)} × ${fmt(g)} × ${fmt(h)}`, `${egal} ${fmt(r3(Wp))} J`]],
+      theoreme: [`${ECB} − ${ECA} = ${W('P')}`, `½ m ${v2(vB)} − 0 = ${fmt(r3(Wp))}`, `⟺ ${vB} = ${rac(fr('2 × ' + fmt(r3(Wp)), 'm'))}`,
+        `= ${rac(fr('2 × ' + fmt(r3(Wp)), fmt(mkg)))}`, `≈ ${c(fmt(r3(v)) + ' m/s')}`],
+      apres: `<p>La masse se simplifie : ${vB} = ${rac('2 g h')}.</p>`,
+    }) }));
   return { theme: 'Vitesse après une chute', enonce: `<p>${qui} de ${m} tombe sans vitesse initiale d'une hauteur de ${fmt(h)} m (g = ${gTxt(g)} ; on néglige l'air).</p>`,
     figure: z => { z.innerHTML = schemaMvt(CHUTE, { m, vA: '0', vB: '?', d: fmt(h) + ' m' }); }, parties: ps };
 }
@@ -70,7 +81,14 @@ function qChuteLancee() {
   return { theme: 'Vitesse après une chute', enonce: `<p>On lance une balle vers le bas avec une vitesse ${vA} = ${va} m/s, d'une hauteur de ${fmt(h)} m (g = 10 m·s<sup>−2</sup> ; on néglige l'air).</p>`,
     parties: [fq.nombre(`Calcule ${vB}, la vitesse en arrivant au sol (3 chiffres significatifs).`, `${vB} =`, v, 'm/s', { signe: false, rel: .01, affiche: fmt(r3(v)),
       diag: x => (proche(x, Math.sqrt(20 * h), .02) ? `${vA} n'est pas nulle ici : ½ m ${v2(vB)} − ½ m ${v2(vA)} = m g h.` : proche(x, va + Math.sqrt(20 * h), .02) ? 'On n\'ajoute pas les vitesses : ce sont les <b>carrés</b> qui s\'ajoutent.' : `${v2(vB)} = ${v2(vA)} + 2 g h.`),
-      solution: calc(`½ m ${v2(vB)} − ½ m ${v2(vA)} = m g h donc ${v2(vB)} = ${v2(vA)} + 2 g h = ${va}<sup>2</sup> + 2 × 10 × ${fmt(h)} = ${fmt(r3(v * v))}`) + calc(`${vB} ≈ ${c(fmt(r3(v)) + ' m/s')}`) })] };
+      solution: resolution({
+        schema: schemaMvt(Object.assign({ angles: true }, CHUTE, { objet: 'balle' }), { vA: va + ' m/s', vB: '?', d: fmt(h) + ' m' }),
+        ecA: ['> En A, m n\'est pas donnée :', `${ECA} = ½ m ${v2(vA)}`, `= ½ × m × ${va}<sup>2</sup>`],
+        ecB: ['> En B :', `${ECB} = ½ m ${v2(vB)}`],
+        travaux: [[`${W('P')} = m × g × h`, `= m × 10 × ${fmt(h)}`]],
+        theoreme: [`${ECB} − ${ECA} = ${W('P')}`, `½ m ${v2(vB)} − ½ m ${v2(vA)} = m g h`, '> on divise par m (la masse se simplifie), puis on multiplie par 2 :',
+          `${v2(vB)} = ${v2(vA)} + 2 g h`, `= ${va}<sup>2</sup> + 2 × 10 × ${fmt(h)}`, `= ${fmt(r3(v * v))}`, `⟺ ${vB} = ${rac(fmt(r3(v * v)))}`, `≈ ${c(fmt(r3(v)) + ' m/s')}`],
+      }) })] };
 }
 /* ---------- Lancé vers le haut : hauteur atteinte ---------- */
 function qHauteur(avecSommet) {
@@ -80,39 +98,66 @@ function qHauteur(avecSommet) {
     { melanger: false, indices: { vA: 'L\'objet ralentit en montant…', div: 'Au sommet, l\'objet s\'arrête un instant avant de redescendre.' }, solution: `<p>Au sommet, l'objet s'arrête un instant : ${vB} = 0 (à savoir).</p>` }));
   ps.push(fq.nombre('Calcule la hauteur h atteinte (2 chiffres significatifs).', 'h =', h, 'm', { signe: false, rel: .01, affiche: fmt(h),
     diag: x => (proche(x, -h) ? 'Une hauteur est positive : 0 − ½ m v<sub>A</sub>² = −m g h.' : proche(x, 2 * h) ? 'N\'oublie pas le ½ de l\'énergie cinétique.' : proche(x, v / 20) ? 'La vitesse est au carré.' : `h = ${fr(v2(vA), '2 g')}.`),
-    solution: calc(`0 − ½ m ${v2(vA)} = −m g h donc h = ${fr(v2(vA), '2 g')} = ${fr(v + '<sup>2</sup>', '2 × 10')} = ${c(fmt(h) + ' m')}`) }));
+    solution: resolution({
+      ecA: ['> En A, m n\'est pas donnée :', `${ECA} = ½ m ${v2(vA)}`],
+      ecB: ['> En B, au sommet :', `${ECB} = 0 J`],
+      travaux: [[`${W('P')} = −m × g × h`]],
+      theoreme: [`${ECB} − ${ECA} = ${W('P')}`, `0 − ½ m ${v2(vA)} = −m g h`, '> on divise par −m (la masse se simplifie) :', `h = ${fr(v2(vA), '2 g')}`,
+        `= ${fr(v + '<sup>2</sup>', '2 × 10')}`, `= ${c(fmt(h) + ' m')}`],
+    }) }));
   return { theme: 'Hauteur atteinte', enonce: `<p>On lance verticalement vers le haut une balle avec une vitesse ${vA} = ${v} m/s (g = 10 m·s<sup>−2</sup>, air négligé).</p>`,
     figure: z => { z.innerHTML = schemaMvt(LANCER, { vA: v + ' m/s', vB: '0', d: '?' }); }, parties: ps };
 }
 /* ---------- Freinage : force de frottement ---------- */
+// travaux sur route horizontale : P⃗ et R⃗N ne travaillent pas ; W(f⃗) avec f ou AB inconnue
+const travauxRoute = dern => [[`${W('P')} = 0 ; ${W('RN')} = 0`, '> car ces forces sont ⊥ au déplacement'], [`${W('f')} = f × AB × cos 180°`, '= −f × AB', dern]];
+const SW = `${W('P')} + ${W('RN')} + ${W('f')}`;
 function qForce(avecEq) {
   const m = hasard([800, 1000, 1200, 1500]), kmh = hasard([36, 54, 72, 90]), d = hasard([10, 15, 20, 25, 30, 40]), v = kmh / 3.6, ec = .5 * m * v * v, f = ec / d;
   const ps = [];
   if (avecEq) ps.push(partieEquation(FREIN, { solution: `<p>${W('P')} = ${W('RN')} = 0 (⊥ au déplacement) ; ${W('f')} = f × AB × cos 180° = −f × AB.</p>` }));
   ps.push({ type: 'sci', q: 'Calcule la valeur f de la force de frottement (3 chiffres significatifs).', label: 'f =', valeur: f, unite: 'N', cs: 3, rel: .01,
     diag: x => (proche(x, .5 * m * kmh * kmh / d, .02) ? 'Convertis la vitesse en m/s (÷ 3,6).' : proche(x, 2 * f, .02) ? 'N\'oublie pas le ½.' : proche(x, ec, .02) ? 'Il faut encore diviser par AB.' : proche(x, -f, .02) ? 'La valeur d\'une force est positive.' : 'f = ½ m v<sub>A</sub>² / AB.'),
-    solution: calc(`0 − ½ m ${v2(vA)} = −f × AB, avec ${vA} = ${kmh} / 3,6 = ${fmt(v)} m/s`) + calc(`f = ${fr('½ × ' + fmt(m) + ' × ' + fmt(v) + '<sup>2</sup>', fmt(d))} ≈ ${c(sci(f, 3) + ' N')}`) });
+    solution: resolution({
+      ecA: ['> En A :', `${vA} = ${fr(kmh, '3,6')} = ${fmt(v)} m/s`, `${ECA} = ½ m ${v2(vA)}`, `= ½ × ${fmt(m)} × ${fmt(v)}<sup>2</sup>`, `= ${sci(ec, 3)} J`],
+      ecB: ['> En B, à l\'arrêt :', `${ECB} = 0 J`],
+      travaux: travauxRoute(`= −f × ${d}`),
+      theoreme: [`${ECB} − ${ECA} = ${SW}`, `0 − ${sci(ec, 3)} = 0 + 0 − f × ${d}`, `⟺ f = ${fr(sci(ec, 3), d)}`, `≈ ${c(sci(f, 3) + ' N')}`],
+    }) });
   return { theme: 'Force de freinage', enonce: `<p>Une voiture de ${fmt(m)} kg roule à ${kmh} km/h. Elle freine et s'arrête sur ${d} m. Les frottements sont supposés constants.</p>`,
-    figure: z => { z.innerHTML = schemaMvt(FREIN, { m: fmt(m) + ' kg', vA: kmh + ' km/h', vB: '0', d: d + ' m' }); }, parties: ps };
+    figure: z => { z.innerHTML = schemaMvt(FREIN, { m: fmt(m) + ' kg', vA: kmh + ' km/h', vB: '0', d: d + ' m', f: '?' }); }, parties: ps };
 }
 /* ---------- Distance d'arrêt ---------- */
 function qDistance() {
-  const m = hasard([800, 1000, 1200]), kmh = hasard([36, 54, 72, 90, 108]), f = hasard([5000, 6000, 8000, 9000, 10000]), v = kmh / 3.6, AB = .5 * m * v * v / f;
+  const m = hasard([800, 1000, 1200]), kmh = hasard([36, 54, 72, 90, 108]), f = hasard([5000, 6000, 8000, 9000, 10000]), v = kmh / 3.6, ec = .5 * m * v * v, AB = ec / f;
   return { theme: 'Distance d\'arrêt', enonce: `<p>Une voiture de ${fmt(m)} kg roule à ${kmh} km/h et freine jusqu'à l'arrêt. La force de frottement vaut f = ${sci(f, 2)} N.</p>`,
-    figure: z => { z.innerHTML = schemaMvt(FREIN, { m: fmt(m) + ' kg', vA: kmh + ' km/h', vB: '0', d: '?' }); },
+    figure: z => { z.innerHTML = schemaMvt(FREIN, { m: fmt(m) + ' kg', vA: kmh + ' km/h', vB: '0', d: '?', f: sci(f, 2) + ' N' }); },
     parties: [fq.nombre('Calcule la distance d\'arrêt AB (3 chiffres significatifs).', 'AB =', AB, 'm', { signe: false, rel: .01, affiche: fmt(r3(AB)),
       diag: x => (proche(x, .5 * m * kmh * kmh / f, .02) ? 'Convertis la vitesse en m/s (÷ 3,6).' : proche(x, 2 * AB, .02) ? 'N\'oublie pas le ½.' : proche(x, -AB, .02) ? 'Une distance est positive.' : 'AB = ½ m v<sub>A</sub>² / f.'),
-      solution: calc(`0 − ½ m ${v2(vA)} = −f × AB donc AB = ${fr('½ m ' + v2(vA), 'f')} = ${fr('½ × ' + fmt(m) + ' × ' + fmt(v) + '<sup>2</sup>', sci(f, 2))} ≈ ${c(fmt(r3(AB)) + ' m')}`) })] };
+      solution: resolution({
+        ecA: ['> En A :', `${vA} = ${fr(kmh, '3,6')} = ${fmt(v)} m/s`, `${ECA} = ½ m ${v2(vA)}`, `= ½ × ${fmt(m)} × ${fmt(v)}<sup>2</sup>`, `= ${sci(ec, 3)} J`],
+        ecB: ['> En B, à l\'arrêt :', `${ECB} = 0 J`],
+        travaux: travauxRoute(`= −${sci(f, 2)} × AB`),
+        theoreme: [`${ECB} − ${ECA} = ${SW}`, `0 − ${sci(ec, 3)} = 0 + 0 − ${sci(f, 2)} × AB`, `⟺ AB = ${fr(sci(ec, 3), sci(f, 2))}`, `≈ ${c(fmt(r3(AB)) + ' m')}`],
+      }) })] };
 }
 /* ---------- Démarrage : force de frottement ---------- */
 function qDemarrage() {
   const [m, kmh, d] = hasard([[1000, 36, 25], [800, 18, 10], [1200, 54, 45], [1000, 18, 10]]), v = kmh / 3.6, ec = .5 * m * v * v;
   const f = hasard([200, 300, 400, 500]), Fm = f + ec / d;
+  const SWd = `${W('P')} + ${W('RN')} + ${W('Fm')} + ${W('f')}`;
   return { theme: 'Frottements au démarrage', enonce: `<p>Une voiture de ${fmt(m)} kg démarre et atteint ${kmh} km/h sur ${d} m. La force motrice vaut F<sub>m</sub> = ${fmt(Fm)} N.</p>`,
-    figure: z => { z.innerHTML = schemaMvt(DEMAR, { m: fmt(m) + ' kg', vA: '0', vB: kmh + ' km/h', d: d + ' m' }); },
+    figure: z => { z.innerHTML = schemaMvt(DEMAR, { m: fmt(m) + ' kg', vA: '0', vB: kmh + ' km/h', d: d + ' m', Fm: fmt(Fm) + ' N', f: '?' }); },
     parties: [fq.nombre('Calcule la force de frottement f.', 'f =', f, 'N', { signe: false, rel: .01,
       diag: x => (proche(x, Fm + ec / d, .02) ? `Le travail des frottements est négatif : ½ m ${v2(vB)} = F<sub>m</sub> × AB − f × AB.` : proche(x, Fm, .02) ? 'Tu as oublié l\'énergie cinétique gagnée.' : proche(x, Fm - .5 * m * kmh * kmh / d, .05) ? 'Convertis la vitesse en m/s.' : `½ m ${v2(vB)} = F<sub>m</sub> × AB − f × AB.`),
-      solution: calc(`½ m ${v2(vB)} − 0 = 0 + 0 + F<sub>m</sub> × AB × 1 + f × AB × (−1)`) + calc(`½ × ${fmt(m)} × ${fmt(v)}<sup>2</sup> = ${fmt(Fm)} × ${d} − ${d} f, donc f = ${fr(fmt(Fm * d) + ' − ' + fmt(ec), d)} = ${c(fmt(f) + ' N')}`) })] };
+      solution: resolution({
+        ecA: ['> En A, la voiture démarre :', `${ECA} = 0 J`],
+        ecB: ['> En B :', `${vB} = ${fr(kmh, '3,6')} = ${fmt(v)} m/s`, `${ECB} = ½ m ${v2(vB)}`, `= ½ × ${fmt(m)} × ${fmt(v)}<sup>2</sup>`, `= ${fmt(ec)} J`],
+        travaux: [[`${W('P')} = 0 ; ${W('RN')} = 0`, '> car ces forces sont ⊥ au déplacement'], [`${W('Fm')} = F<sub>m</sub> × AB × cos 0°`, `= ${fmt(Fm)} × ${d} × 1`, `= ${fmt(Fm * d)} J`],
+          [`${W('f')} = f × AB × cos 180°`, `= −f × ${d}`]],
+        theoreme: [`${ECB} − ${ECA} = ${SWd}`, `${fmt(ec)} − 0 = 0 + 0 + ${fmt(Fm * d)} − f × ${d}`, `⟺ ${d} f = ${fmt(Fm * d)} − ${fmt(ec)}`, `= ${fmt(Fm * d - ec)}`,
+          `⟺ f = ${fr(fmt(Fm * d - ec), d)}`, `= ${c(fmt(f) + ' N')}`],
+      }) })] };
 }
 /* ---------- Angle de chaque force, théorème écrit pour la situation ---------- */
 const ANGLES = [
