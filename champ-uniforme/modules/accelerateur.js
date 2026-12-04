@@ -215,10 +215,7 @@
     function boucle(ts) {
       const dtr = Math.min(.05, (ts - dernier) / 1000);
       dernier = ts;
-      let dts = dtr * st.vit * echelle();
-      // fréquence fixe : les étages s'allongent avec la vitesse ; le pas de temps est réglé pour que la
-      // particule avance toujours à la même vitesse à l'écran (un étage moyen traversé en 2 s à × 1)
-      if (st.mode === 'freq') dts = dtr * st.vit * sim.X[st.N] / st.N / 2 / Math.max(Math.abs(sim.v), .3 * vTh(1));
+      const dts = dtr * st.vit * echelle();
       const ev = avancer(dts);
       dessiner(ev.includes('inv'));
       if (c.zone.querySelector('[data-s="vit"].actif')) graphe();
