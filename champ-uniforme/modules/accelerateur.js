@@ -41,7 +41,7 @@
   const sciTxt = v => { const e = Math.floor(Math.log10(Math.abs(v))); return `${cs(v / Math.pow(10, e), 2)} × 10${String(e).split('').map(ch => EXP[ch]).join('')}`; };
 
   function simAccelerateur(zone) {
-    const st = { U: 10, N: 5, part: 'p', pol: '+', L: 10, mode: 'sync', fr: 0.85, vit: 1, joue: false, essais: [], recul: false };
+    const st = { U: 10, N: 5, part: 'p', pol: '+', L: 10, mode: 'sync', fr: 1, vit: 1, joue: false, essais: [], recul: false };
     let sim = null;
     const c = CU.cadre(zone, {
       badge: 'MODULE 5 · ANIMATION', titre: 'Accélérateur linéaire',
@@ -142,38 +142,46 @@
       if (flash) flashJusqua = performance.now() + 700;
       const vif = performance.now() < flashJusqua;
       const r = c.fig.getBoundingClientRect(), W = Math.max(260, r.width), H = Math.max(160, r.height);
-      const XN = sim.X[st.N], gauche = 48, droite = 30, s = (W - gauche - droite) / (XN * 1.08);
-      const px = x => gauche + x * s, ya = H * .4, hG = Math.min(H * .3, 130), yBusA = ya + hG + 26, yBusB = yBusA + 14;
+      // facteur d'agrandissement des traits et des textes : lisible de loin une fois projeté au tableau
+      const z = Math.max(1, Math.min(2.4, W / 380, H / 250));
+      const XN = sim.X[st.N], gauche = 30 + 30 * z, droite = 16 + 14 * z, s = (W - gauche - droite) / (XN * 1.04);
+      const yBusB = H - 18 * z, yBusA = yBusB - 22 * z;                        // fils du générateur, en bas
+      const hG = Math.min((yBusA - 26 * z - 40 * z) / 2, 160 * z), ya = 40 * z + hG;   // grilles centrées sur l'axe ya
+      const px = x => gauche + x * s;
       let d = `<rect width="${W}" height="${H}" fill="#fff"/>`;
-      d += `<line x1="8" y1="${ya}" x2="${W - 8}" y2="${ya}" stroke="${ENCRE3}" stroke-dasharray="3 4"/>`;
+      d += `<line x1="8" y1="${ya}" x2="${W - 8}" y2="${ya}" stroke="${ENCRE3}" stroke-width="${1.5 * z}" stroke-dasharray="${4 * z} ${5 * z}"/>`;
       // grilles (trouées au milieu), signes, liaisons au générateur
       let signes = '';
+      const trou = 9 * z, fil = 2 * z;
       for (let k = 0; k <= st.N; k++) {
-        const x = px(sim.X[k]), sg = signeGrille(k) > 0 ? '+' : '−';
-        d += `<line x1="${x}" y1="${ya - hG}" x2="${x}" y2="${ya - 7}" stroke="${ENCRE2}" stroke-width="3"/><line x1="${x}" y1="${ya + 7}" x2="${x}" y2="${ya + hG}" stroke="${ENCRE2}" stroke-width="3"/>`;
-        d += `<line x1="${x}" y1="${ya + hG}" x2="${x}" y2="${k % 2 === 0 ? yBusA : yBusB}" stroke="${ENCRE3}" stroke-width="1.2"/><circle cx="${x}" cy="${k % 2 === 0 ? yBusA : yBusB}" r="2" fill="${ENCRE3}"/>`;
-        signes += txt(x, ya - hG - 6, sg, { g: 800, c: vif ? COUL.v : ENCRE, t: vif ? 19 : 15, a: 'middle' });
+        const x = px(sim.X[k]), sg = signeGrille(k) > 0 ? '+' : '−', yb = k % 2 === 0 ? yBusA : yBusB;
+        d += `<line x1="${x}" y1="${ya - hG}" x2="${x}" y2="${ya - trou}" stroke="${ENCRE2}" stroke-width="${5 * z}"/><line x1="${x}" y1="${ya + trou}" x2="${x}" y2="${ya + hG}" stroke="${ENCRE2}" stroke-width="${5 * z}"/>`;
+        d += `<line x1="${x}" y1="${ya + hG}" x2="${x}" y2="${yb}" stroke="${ENCRE3}" stroke-width="${fil}"/><circle cx="${x}" cy="${yb}" r="${3.5 * z}" fill="${ENCRE3}"/>`;
+        signes += txt(x, ya - hG - 9 * z, sg, { g: 800, c: vif ? COUL.v : ENCRE, t: (vif ? 22 : 17) * z, a: 'middle' });
       }
-      d += `<line x1="${px(0)}" y1="${yBusA}" x2="${px(sim.X[st.N - (st.N % 2)])}" y2="${yBusA}" stroke="${ENCRE3}" stroke-width="1.2"/>`;
-      if (st.N >= 1) d += `<line x1="22" y1="${yBusB}" x2="${px(sim.X[st.N - ((st.N + 1) % 2)])}" y2="${yBusB}" stroke="${ENCRE3}" stroke-width="1.2"/>`;
+      d += `<line x1="${px(0)}" y1="${yBusA}" x2="${px(sim.X[st.N - (st.N % 2)])}" y2="${yBusA}" stroke="${ENCRE3}" stroke-width="${fil}"/>`;
       // générateur : bornes reliées aux grilles paires (A) et impaires (B)
+      const gx = 6, gw = 18 + 14 * z, gm = gx + gw / 2;
+      if (st.N >= 1) d += `<line x1="${gm}" y1="${yBusB}" x2="${px(sim.X[st.N - ((st.N + 1) % 2)])}" y2="${yBusB}" stroke="${ENCRE3}" stroke-width="${fil}"/>`;
       const gA = signeGrille(0) > 0 ? '+' : '−', gB = gA === '+' ? '−' : '+';
-      d += `<line x1="22" y1="${yBusA}" x2="${px(0)}" y2="${yBusA}" stroke="${ENCRE3}" stroke-width="1.2"/><rect x="6" y="${yBusA - 22}" width="32" height="${yBusB - yBusA + 30}" rx="6" fill="#fff" stroke="${ENCRE}" stroke-width="1.4"/>`;
-      signes += txt(16, yBusA + 4, gA, { g: 800, c: ENCRE, t: 12, a: 'middle' }) + txt(16, yBusB + 4, gB, { g: 800, c: ENCRE, t: 12, a: 'middle' });
+      d += `<line x1="${gm}" y1="${yBusA}" x2="${px(0)}" y2="${yBusA}" stroke="${ENCRE3}" stroke-width="${fil}"/><rect x="${gx}" y="${yBusA - 14 * z}" width="${gw}" height="${yBusB - yBusA + 26 * z}" rx="${6 * z}" fill="#fff" stroke="${ENCRE}" stroke-width="${2 * z}"/>`;
+      signes += txt(gm, yBusA + 6 * z, gA, { g: 800, c: ENCRE, t: 16 * z, a: 'middle' }) + txt(gm, yBusB + 6 * z, gB, { g: 800, c: ENCRE, t: 16 * z, a: 'middle' });
       d += signes;
       // dans chaque étage : sens de E⃗ et flèche de U (vers la grille +)
       for (let k = 0; k < st.N; k++) {
-        const xa = px(sim.X[k]), xb = px(sim.X[k + 1]), xm = (xa + xb) / 2, larg = Math.min(26, (xb - xa) * .3), dir = signeGrille(k) > 0 ? 1 : -1;
-        d += fl(xm - larg * dir, ya - hG * .55, xm + larg * dir, ya - hG * .55, COUL.E, { ep: 2, lt: 7 });
-        if (k === 0 || xb - xa > 46) d += nom(xm, ya - hG * .55 - 8, 'E', '', COUL.E, { t: 12 });
-        d += fl(xm + larg * dir, ya + hG * .6, xm - larg * dir, ya + hG * .6, ENCRE2, { ep: 1.2, lt: 6 });
-        if (k === 0) d += txt(xm, ya + hG * .6 + 14, 'U', { g: 800, c: ENCRE2, t: 11, a: 'middle' });
-        if (xb - xa > 24) d += txt(xm, ya + hG * .92, `C${k + 1}`, { g: 700, c: ENCRE3, t: 11, a: 'middle' });
+        const xa = px(sim.X[k]), xb = px(sim.X[k + 1]), xm = (xa + xb) / 2, larg = Math.min(34 * z, (xb - xa) * .32), dir = signeGrille(k) > 0 ? 1 : -1;
+        d += fl(xm - larg * dir, ya - hG * .5, xm + larg * dir, ya - hG * .5, COUL.E, { ep: 4 * z, lt: 13 * z });
+        // nom E⃗ : taille réduite si l'étage est étroit ; petite flèche au-dessus de la lettre, épaissie
+        const tE = Math.min(20 * z, (xb - xa) * .55);
+        if (tE >= 10) d += nom(xm, ya - hG * .5 - 14 * z, 'E', '', COUL.E, { t: tE }).replace('stroke-width="1.2"', `stroke-width="${(1.2 + tE / 14).toFixed(1)}"`);
+        d += fl(xm + larg * dir, ya + hG * .45, xm - larg * dir, ya + hG * .45, ENCRE2, { ep: 3 * z, lt: 11 * z });
+        if (k === 0) d += txt(xm, ya + hG * .45 + 22 * z, 'U', { g: 800, c: ENCRE2, t: Math.min(17 * z, (xb - xa) * .6), a: 'middle' });
+        if (xb - xa > 30 * z && hG * .47 > 40 * z) d += txt(xm, ya + hG * .92, `C${k + 1}`, { g: 700, c: ENCRE3, t: 15 * z, a: 'middle' });
       }
       // particule et sa vitesse
-      const xp = px(sim.x), pos = P().q > 0;
-      if (Math.abs(sim.v) > 1) { const lv = Math.max(-60, Math.min(60, sim.v / vTh(Math.max(st.N, 1)) * 60)); d += fl(xp, ya - 16, xp + lv, ya - 16, COUL.v, { ep: 2.2, lt: 7 }); }
-      d += `<circle cx="${xp}" cy="${ya}" r="7" fill="${pos ? '#fff' : ENCRE}" stroke="${ENCRE}" stroke-width="1.8"/>` + txt(xp, ya + 4, pos ? '+' : '−', { g: 800, c: pos ? ENCRE : '#fff', t: 11, a: 'middle' });
+      const xp = px(sim.x), pos = P().q > 0, rp = 10 * z;
+      if (Math.abs(sim.v) > 1) { const lmax = 70 * z, lv = Math.max(-lmax, Math.min(lmax, sim.v / vTh(Math.max(st.N, 1)) * lmax)); d += fl(xp, ya - rp - 10 * z, xp + lv, ya - rp - 10 * z, COUL.v, { ep: 4 * z, lt: 13 * z }); }
+      d += `<circle cx="${xp}" cy="${ya}" r="${rp}" fill="${pos ? '#fff' : ENCRE}" stroke="${ENCRE}" stroke-width="${2.5 * z}"/>` + txt(xp, ya + 5.5 * z, pos ? '+' : '−', { g: 800, c: pos ? ENCRE : '#fff', t: 16 * z, a: 'middle' });
       if (!c.fig.querySelector('svg')) c.fig.innerHTML = '<svg class="cu-sim-svg" role="img" aria-label="Accélérateur linéaire : grilles chargées + et −, champ dans chaque condensateur, particule, générateur"></svg>';
       const sv = c.fig.querySelector('svg');
       sv.setAttribute('viewBox', `0 0 ${W} ${H}`);
