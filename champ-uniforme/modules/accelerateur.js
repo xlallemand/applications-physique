@@ -211,7 +211,9 @@
     function majBoutons() { $('lire').textContent = reduit ? '▶ Étape suivante' : st.joue ? '❚❚ Pause' : sim && sim.t > 0 && !sim.fin ? '▶ Reprendre' : '▶ Lecture'; }
     function arreter() { st.joue = false; if (raf) cancelAnimationFrame(raf); raf = null; majBoutons(); }
     // à × 1, la traversée du premier étage dure 2 s à l'écran
-    const echelle = () => (st.mode === 'freq' ? sim.T0 / 2 : sim.tau) / 2;
+    // durée simulée jouée par seconde réelle à × 1 ; en fréquence fixe, multipliée par √N pour que
+    // l'animation complète dure autant qu'en « inversion au bon moment » (N T₀/2 contre √N τ)
+    const echelle = () => st.mode === 'freq' ? sim.T0 / 4 * Math.sqrt(st.N) : sim.tau / 2;
     function boucle(ts) {
       const dtr = Math.min(.05, (ts - dernier) / 1000);
       dernier = ts;
