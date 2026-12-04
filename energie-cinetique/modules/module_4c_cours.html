@@ -29,15 +29,16 @@
 /* ============================================================
    Cours par étapes (assets/cours.js) : notion → exemple → « À toi ».
    Sous-module 3 du module 4 : exemple 2 du cours (pomme lancée vers le
-   haut, v_B = 0 au sommet) avec le schéma, puis « À toi » à valeurs changées.
-   Valeurs (vérifiées par un script) : ex. 2 h = 5 m ; « À toi » : balle
-   lancée à 8,0 m/s → h = 3,2 m.
+   haut, v_B = 0 au sommet) corrigé avec la méthode (EC.resolution :
+   schéma │ énergies cinétiques │ travaux, puis théorème), puis « À toi »
+   à valeurs changées, guidé dans le même ordre.
+   Valeurs (vérifiées par un script) : ex. 2 E_c(A) = 5 J, h = 5 m ;
+   « À toi » : balle de 200 g lancée à 8,0 m/s → E_c(A) = 6,4 J, h = 3,2 m.
    ============================================================ */
 const { exemple } = COURS;
-const { proche, fr, W, schemaMvt, partieDonnees, partieAngles, partieEquation, versCours } = EC;
-const calc = h => `<p class="crs-calc">${h}</p>`;
+const { proche, fr, W, schemaMvt, partieDonnees, partieAngles, partieEquation, versCours, demo, resolution } = EC;
 const c = h => `<span class="c">${h}</span>`;
-const EC_ = 'E<sub>c</sub>', vA = 'v<sub>A</sub>', vB = 'v<sub>B</sub>';
+const ECA = 'E<sub>c</sub>(A)', ECB = 'E<sub>c</sub>(B)', vA = 'v<sub>A</sub>', vB = 'v<sub>B</sub>';
 const v2 = x => `${x}<sup>2</sup>`;
 const G = 'm·s<sup>−2</sup>';
 
@@ -50,19 +51,31 @@ function etape1(c_) {
       <p>À la montée, le poids est opposé au déplacement : ${W('P')} = −m g h.</p>
     </div>
     ${exemple(`<p>On lance une pomme de masse m = 100 g vers le haut, avec une vitesse ${vA} = 10 m/s. À quelle hauteur va-t-elle monter ? (g = 10 ${G})</p>
-      ${schemaMvt(Object.assign({ angles: true }, LANCER), { m: '100 g', vA: '10 m/s', vB: '0 (sommet)', d: '?' })}
-      ${calc(`${EC_}(B) − ${EC_}(A) = ${W('P')}`)}
-      ${calc(`½ m ${v2(vB)} − ½ m ${v2(vA)} = −m g h`)}
-      ${calc(`½ × 100 × 10<sup>−3</sup> × 0 − ½ × 100 × 10<sup>−3</sup> × 10<sup>2</sup> = −100 × 10<sup>−3</sup> × 10 × h`)}
-      ${calc(`−5 = −1 × h &nbsp; donc &nbsp; ${c('h = 5 m')}`)}`, 'Exemple 2 (traité)')}`);
+      ${resolution({
+        schema: schemaMvt(Object.assign({ angles: true }, LANCER), { m: '100 g', vA: '10 m/s', vB: '0 (sommet)', d: '?' }),
+        ecA: ['> En A (départ) :', `${ECA} = ½ m ${v2(vA)}`, '= ½ × 100 × 10<sup>−3</sup> × 10<sup>2</sup>', '= 5 J'],
+        ecB: ['> En B, au sommet :', `${ECB} = ½ m ${v2(vB)}`, '= 0 J'],
+        travaux: [[`${W('P')} = −m × g × h`, '> h est inconnue : on garde l\'expression.']],
+        theoreme: [`ΔE<sub>c</sub> = ${W('P')}`, `${ECB} − ${ECA} = ${W('P')}`, '0 − 5 = −m × g × h', '⟺ m × g × h = 5', `⟺ h = ${fr('5', 'm × g')}`,
+          `= ${fr('5', '100 × 10<sup>−3</sup> × 10')}`, `= ${c('5 m')}`],
+      })}`, 'Exemple 2 (traité)')}`);
   c_.aToi(carte, [{ titre: 'Une balle lancée vers le haut', enonce: `<p>On lance verticalement vers le haut une balle de <b>200 g</b>, avec une vitesse de <b>8,0 m/s</b>. On cherche la hauteur atteinte (g = 10 ${G}, air négligé).</p>`,
     parties: [
-      versCours(partieDonnees(LANCER, { m: '200 g', vA: '8,0 m/s', vB: '0 m/s', d: '?' })),
-      versCours(partieAngles(LANCER)),
-      partieEquation(LANCER),
-      { type: 'nombre', q: 'Calcule la hauteur h atteinte.', label: 'h =', valeur: 3.2, unite: 'm', signe: false,
-        diag: v => (proche(v, -3.2) ? 'Une hauteur est positive : les deux membres sont négatifs (0 − ½ m v<sub>A</sub>² = −m g h), le signe − se simplifie.' : proche(v, 6.4) ? 'N\'oublie pas le ½ : ½ m v² = m g h.' : proche(v, .8) ? 'La vitesse est au carré : 8,0² = 64.' : 'h = v<sub>A</sub>² / (2 g).'),
-        solution: calc(`0 − ½ m ${v2(vA)} = −m g h donc h = ${fr(v2(vA), '2 g')} = ${fr('8,0<sup>2</sup>', '2 × 10')} = ${c('3,2 m')}`) },
+      versCours(partieDonnees(LANCER, { m: '200 g', vA: '8,0 m/s', vB: '0 m/s', d: '?' }, { q: '1. Schéma : place les données de l\'énoncé (le « ? » sur la grandeur que l\'on cherche).' })),
+      { type: 'nombre', q: `2. Énergies cinétiques : calcule ${ECA}, l'énergie cinétique de la balle au départ.`, label: `${ECA} =`, valeur: 6.4, unite: 'J', signe: false, rel: .01,
+        diag: v => (proche(v, 6400) ? 'La masse doit être en kg : 200 g = 0,200 kg.' : proche(v, 12.8) ? 'N\'oublie pas le ½.' : proche(v, .8) ? 'La vitesse est au carré : 8,0² = 64.' : `${ECA} = ½ × m × ${v2(vA)}.`),
+        solution: demo([`${ECA} = ½ m ${v2(vA)}`, '= ½ × 0,200 × 8,0<sup>2</sup>', `= ${c('6,4 J')}`, `> Au sommet, ${vB} = 0 : ${ECB} = 0 J.`]) },
+      versCours(partieAngles(LANCER, { q: '3. Travaux : choisis l\'angle α entre le poids et le déplacement A → B.' })),
+      partieEquation(LANCER, { q: '4. Écris le théorème de l\'énergie cinétique pour cette situation : quelle égalité est juste ?' }),
+      { type: 'nombre', q: 'Remplace par les valeurs trouvées (0 − 6,4 = −m × g × h), puis calcule la hauteur h atteinte.', label: 'h =', valeur: 3.2, unite: 'm', signe: false,
+        diag: v => (proche(v, -3.2) ? 'Une hauteur est positive : les deux membres sont négatifs (0 − 6,4 = −m g h), le signe − se simplifie.' : proche(v, 6.4) ? 'Divise par m × g = 0,200 × 10 = 2,0.' : proche(v, .32) ? 'La masse est en kg : 0,200 kg.' : `h = ${fr('6,4', 'm × g')}.`),
+        solution: resolution({
+          schema: schemaMvt(Object.assign({ angles: true }, LANCER), { m: '200 g = 0,200 kg', vA: '8,0 m/s', vB: '0 (sommet)', d: '?' }),
+          ecA: ['> En A (départ) :', `${ECA} = ½ m ${v2(vA)}`, '= ½ × 0,200 × 8,0<sup>2</sup>', '= 6,4 J'],
+          ecB: ['> En B, au sommet :', `${ECB} = 0 J`],
+          travaux: [[`${W('P')} = −m × g × h`]],
+          theoreme: [`${ECB} − ${ECA} = ${W('P')}`, '0 − 6,4 = −m × g × h', '⟺ m × g × h = 6,4', `⟺ h = ${fr('6,4', 'm × g')}`, `= ${fr('6,4', '0,200 × 10')}`, `= ${c('3,2 m')}`],
+        }) },
     ] }]);
   return carte;
 }
@@ -70,7 +83,7 @@ function etape1(c_) {
 /* ---------- À retenir ---------- */
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p>Lancer vers le haut : ${W('P')} = −m g h ; au sommet, <b>${vB} = 0</b>, donc h = ${fr(v2(vA), '2 g')}.</p></div>
+  c_.ajouter(carte, `<div class="cle"><p>Lancer vers le haut : ${W('P')} = −m g h ; au sommet, <b>${vB} = 0</b>, donc ${ECB} = 0 et h = ${fr(v2(vA), '2 g')}.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_4d_cours.html">Utilisation : freinage →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_4.html#lancer">Fiche récapitulative</a></div>`);
   return carte;

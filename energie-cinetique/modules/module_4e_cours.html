@@ -20,7 +20,7 @@
   <div class="er-card">
     <span class="er-badge">MODULE 4 · COURS 5 / 6</span>
     <h2 class="er-titre">Utilisation : distance d'arrêt</h2>
-    <p class="er-contexte">Un « classique du bac » : la <b>distance d'arrêt</b> d'une voiture, connaissant la force de frottement. Même méthode à chaque fois : <b>schéma</b>, <b>théorème</b>, <b>travaux</b> (les forces ⊥ au déplacement donnent 0), application numérique, inconnue isolée.</p>
+    <p class="er-contexte">Un « classique du bac » : la <b>distance d'arrêt</b> d'une voiture, connaissant la force de frottement. Même méthode à chaque fois : <b>schéma</b> avec toutes les grandeurs, <b>énergies cinétiques</b> en A et en B, <b>travaux</b> des forces (les forces ⊥ au déplacement donnent 0), puis <b>théorème</b> et inconnue isolée.</p>
   </div>
   <div id="etapes"></div>
 </div>
@@ -29,36 +29,53 @@
 /* ============================================================
    Cours par étapes (assets/cours.js) : notion → exemple → « À toi ».
    Sous-module 5 du module 4 : exemple 4 du cours (distance d'arrêt)
-   traité avec le schéma, puis « À toi » à valeurs changées.
+   corrigé avec la méthode (EC.resolution : schéma │ énergies cinétiques
+   │ travaux, puis théorème), puis « À toi » à valeurs changées, guidé
+   dans le même ordre.
    Valeurs (vérifiées par un script) : ex. 4 : 800 kg, 70 km/h,
-   f = 9,0 × 10³ N → AB ≈ 16,8 m ; « À toi » : 1 200 kg, 90 km/h,
-   f = 1,5 × 10⁴ N → AB = 25 m.
+   f = 9,0 × 10³ N → E_c(A) = 1,51 × 10⁵ J, AB ≈ 16,8 m ; « À toi » :
+   1 200 kg, 90 km/h, f = 1,5 × 10⁴ N → E_c(A) = 3,75 × 10⁵ J, AB = 25 m.
    ============================================================ */
 const { exemple } = COURS;
-const { proche, fr, W, schemaMvt, partieDonnees, partieAngles, versCours } = EC;
-const calc = h => `<p class="crs-calc">${h}</p>`;
+const { proche, fr, nomV, W, schemaMvt, partieDonnees, partieAngles, versCours, demo, resolution } = EC;
 const c = h => `<span class="c">${h}</span>`;
-const EC_ = 'E<sub>c</sub>', vA = 'v<sub>A</sub>', vB = 'v<sub>B</sub>';
+const ECA = 'E<sub>c</sub>(A)', ECB = 'E<sub>c</sub>(B)', vA = 'v<sub>A</sub>', vB = 'v<sub>B</sub>';
 const v2 = x => `${x}<sup>2</sup>`;
-const TEC = `${EC_}(B) − ${EC_}(A) = ${W('P')} + ${W('RN')} + ${W('f')}`;
+const SW = `${W('P')} + ${W('RN')} + ${W('f')}`;
 const FREIN = { sens: 'droite', objet: 'voiture', forces: ['P', 'RN', 'f'] };
+// travaux des forces : f connue, AB inconnue
+const travauxArret = f => [[`${W('P')} = 0`, `> car ${nomV('P')} ⊥ au déplacement`], [`${W('RN')} = 0`, `> car ${nomV('RN')} ⊥ au déplacement`],
+  [`${W('f')} = f × AB × cos 180°`, '= −f × AB', `= −${f} × AB`]];
 
 /* ---------- 1. Exemple 4 : la distance d'arrêt ---------- */
 function etape1(c_) {
   const carte = c_.carte('1. La distance d\'arrêt (exemple 4)');
   c_.ajouter(carte, exemple(`<p>Une voiture de masse m = 800 kg, qui roule à v = 70 km/h, freine pour s'arrêter. La force de frottement du sol sur les roues est supposée constante, f = 9,0 × 10<sup>3</sup> N. Calculer sa distance d'arrêt.</p>
-      ${schemaMvt(Object.assign({ angles: true }, FREIN), { m: '800 kg', vA: '70 km/h', vB: '0 m/s', d: '?' })}
-      ${calc(TEC)}
-      ${calc(`½ × 800 × 0<sup>2</sup> − ½ × 800 × (${fr('70', '3,6')})<sup>2</sup> = 0 + 0 + 9,0 × 10<sup>3</sup> × AB × cos 180°`)}
-      ${calc(`0 − 1,51 × 10<sup>5</sup> = −9,0 × 10<sup>3</sup> × AB`)}
-      ${calc(`AB = ${fr('−1,51 × 10<sup>5</sup>', '−9,0 × 10<sup>3</sup>')} = ${fr('1,51 × 10<sup>5</sup>', '9,0 × 10<sup>3</sup>')} ≈ ${c('16,8 m')} &nbsp; (soit AB = ${fr('½ m ' + v2(vA), 'f')})`)}`, 'Exemple 4 (traité, classique du bac)'));
+      ${resolution({
+        schema: schemaMvt(Object.assign({ angles: true }, FREIN), { m: '800 kg', vA: '70 km/h', vB: '0 m/s', d: '?', f: '9,0 × 10<sup>3</sup> N' }),
+        ecA: ['> En A :', `${ECA} = ½ m ${v2(vA)}`, `= ½ × 800 × (${fr('70', '3,6')})<sup>2</sup>`, '= 1,51 × 10<sup>5</sup> J'],
+        ecB: ['> En B, à l\'arrêt :', `${ECB} = 0 J`],
+        travaux: travauxArret('9,0 × 10<sup>3</sup>'),
+        theoreme: [`${ECB} − ${ECA} = ${SW}`, '0 − 1,51 × 10<sup>5</sup> = 0 + 0 − 9,0 × 10<sup>3</sup> × AB', '⟺ 9,0 × 10<sup>3</sup> × AB = 1,51 × 10<sup>5</sup>',
+          `⟺ AB = ${fr('1,51 × 10<sup>5</sup>', '9,0 × 10<sup>3</sup>')}`, `≈ ${c('16,8 m')}`],
+        apres: `<p>En littéral : AB = ${fr('½ m ' + v2(vA), 'f')}.</p>`,
+      })}`, 'Exemple 4 (traité, classique du bac)'));
   c_.aToi(carte, [{ titre: 'Une distance d\'arrêt', enonce: '<p>Une voiture de <b>1 200 kg</b> roule à <b>90 km/h</b> et freine jusqu\'à l\'arrêt. La force de frottement vaut f = <b>1,5 × 10<sup>4</sup> N</b>. On cherche la distance d\'arrêt.</p>',
     parties: [
-      versCours(partieDonnees(FREIN, { m: '1 200 kg', vA: '90 km/h', vB: '0 m/s', d: '?' }, { intrus: [{ label: '1,5 × 10<sup>4</sup> N', indice: 'C\'est la valeur d\'une <b>force</b> (f) : elle n\'est ni une vitesse, ni une masse, ni une distance.' }] })),
-      versCours(partieAngles(FREIN)),
-      { type: 'nombre', q: 'Calcule la distance d\'arrêt AB.', label: 'AB =', valeur: 25, unite: 'm', signe: false, rel: .01,
-        diag: v => (proche(v, .5 * 1200 * 90 * 90 / 15000) ? 'Convertis d\'abord la vitesse : 90 km/h = 25 m/s.' : proche(v, 1200 * 625 / 15000) ? 'N\'oublie pas le ½ de l\'énergie cinétique.' : proche(v, -25) ? 'Une distance est positive.' : 'AB = ½ m v<sub>A</sub>² / f.'),
-        solution: calc(`0 − ½ × 1 200 × 25<sup>2</sup> = −1,5 × 10<sup>4</sup> × AB`) + calc(`AB = ${fr('3,75 × 10<sup>5</sup>', '1,5 × 10<sup>4</sup>')} = ${c('25 m')}`) },
+      versCours(partieDonnees(FREIN, { m: '1 200 kg', vA: '90 km/h', vB: '0 m/s', d: '?', f: '1,5 × 10<sup>4</sup> N' }, { q: '1. Schéma : place les données de l\'énoncé, valeur de la force comprise (le « ? » sur la grandeur cherchée).' })),
+      { type: 'sci', q: `2. Énergies cinétiques : calcule ${ECA} (90 km/h = 25 m/s).`, label: `${ECA} =`, valeur: 3.75e5, unite: 'J', cs: 3, rel: .01,
+        diag: v => (proche(v, .5 * 1200 * 8100) ? 'Utilise la vitesse en m/s : 25 m/s.' : proche(v, 7.5e5) ? 'N\'oublie pas le ½.' : `${ECA} = ½ × 1 200 × 25<sup>2</sup>.`),
+        solution: demo([`${ECA} = ½ m ${v2(vA)}`, '= ½ × 1 200 × 25<sup>2</sup>', `= ${c('3,75 × 10<sup>5</sup> J')}`, `> À l'arrêt : ${ECB} = 0 J.`]) },
+      versCours(partieAngles(FREIN, { q: '3. Travaux : pour chaque force, choisis l\'angle α entre la force et le déplacement A → B.' })),
+      { type: 'nombre', q: '4. Théorème de l\'énergie cinétique : remplace par les valeurs trouvées, puis calcule la distance d\'arrêt AB.', label: 'AB =', valeur: 25, unite: 'm', signe: false, rel: .01,
+        diag: v => (proche(v, .5 * 1200 * 90 * 90 / 15000) ? 'Convertis d\'abord la vitesse : 90 km/h = 25 m/s.' : proche(v, 1200 * 625 / 15000) ? 'N\'oublie pas le ½ de l\'énergie cinétique.' : proche(v, -25) ? 'Une distance est positive.' : '0 − 3,75 × 10<sup>5</sup> = −1,5 × 10<sup>4</sup> × AB.'),
+        solution: resolution({
+          schema: schemaMvt(Object.assign({ angles: true }, FREIN), { m: '1 200 kg', vA: '90 km/h', vB: '0 m/s', d: '?', f: '1,5 × 10<sup>4</sup> N' }),
+          ecA: ['> En A :', `${vA} = ${fr('90', '3,6')} = 25 m/s`, `${ECA} = ½ m ${v2(vA)}`, '= ½ × 1 200 × 25<sup>2</sup>', '= 3,75 × 10<sup>5</sup> J'],
+          ecB: ['> En B, à l\'arrêt :', `${ECB} = 0 J`],
+          travaux: travauxArret('1,5 × 10<sup>4</sup>'),
+          theoreme: [`${ECB} − ${ECA} = ${SW}`, '0 − 3,75 × 10<sup>5</sup> = 0 + 0 − 1,5 × 10<sup>4</sup> × AB', `⟺ AB = ${fr('3,75 × 10<sup>5</sup>', '1,5 × 10<sup>4</sup>')}`, `= ${c('25 m')}`],
+        }) },
     ] }]);
   return carte;
 }
@@ -66,7 +83,7 @@ function etape1(c_) {
 /* ---------- À retenir ---------- */
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p>Freinage jusqu'à l'arrêt (${vB} = 0) : −½ m ${v2(vA)} = −f × AB, donc la distance d'arrêt vaut AB = ${fr('½ m ' + v2(vA), 'f')}.</p></div>
+  c_.ajouter(carte, `<div class="cle"><p>Freinage jusqu'à l'arrêt (${ECB} = 0) : 0 − ${ECA} = −f × AB, donc la distance d'arrêt vaut AB = ${fr(ECA, 'f')} = ${fr('½ m ' + v2(vA), 'f')}.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_4f_cours.html">Utilisation : démarrage →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_4.html#arret">Fiche récapitulative</a></div>`);
   return carte;

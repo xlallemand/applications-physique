@@ -20,7 +20,8 @@
 <script>
 /* ============================================================
    Liste des exercices supplémentaires de la feuille (numérotation du
-   manuel : 18 et 19 p. 98), puis un exercice à la fois : énoncé, puis
+   manuel : 18 et 19 p. 98, puis exercices 1 à 4 de la feuille d'exercices
+   supplémentaires sur le théorème), puis un exercice à la fois : énoncé, puis
    questions successives (schéma, angles, calculs). La correction
    détaillée de chaque question est toujours disponible (0 point pour
    cette question).
@@ -47,7 +48,7 @@ function noterResultat(id, pts, max) {
 function liste() {
   const res = lireResultats();
   app.innerHTML = `<div class="er-card"><span class="er-badge">MODULE 5 · EXERCICES</span><h2 class="er-titre">Les exercices de la feuille</h2>
-      <p class="er-contexte">Les exercices supplémentaires de la feuille, avec la numérotation du manuel : 18 et 19 p. 98. Les exemples 1 à 5 du cours sont traités dans le module 4. Chaque exercice est guidé question par question ; la <b>correction détaillée</b> est toujours disponible. Garde ta calculatrice à portée de main.</p>
+      <p class="er-contexte">Les exercices supplémentaires de la feuille, avec la numérotation du manuel : 18 et 19 p. 98, puis les exercices 1 à 4 sur le théorème de l'énergie cinétique (corrigés avec la méthode du cours : schéma, énergies cinétiques, travaux, théorème). Les exemples 1 à 5 du cours sont traités dans le module 4. Chaque exercice est guidé question par question ; la <b>correction détaillée</b> est toujours disponible. Garde ta calculatrice à portée de main.</p>
       <p class="er-petit" style="margin-top:8px">Barème de chaque question : 2 points juste du premier coup, 1 point après une erreur, 0 point si tu regardes la correction.</p></div>
     ${EC.GROUPES_EX.map(g => `<div class="er-card ph-ex-groupe"><h3 class="cours-titre">${g.titre}</h3><div class="ph-ex-liste">
       ${EX.filter(e => e.groupe === g.id).map(e => {
