@@ -769,11 +769,11 @@
      (attributs de présentation des SVG, comme VEC.C)
      ============================================================ */
   const V = (n, s) => `<span class="vec-nom">${n}</span>${s ? `<sub>${s}</sub>` : ''}`;
-  const NOMS = { P: ['P'], RN: ['R', 'N'], R: ['R'], N: ['N'], f: ['f'], Fm: ['F', 'm'], F: ['F'] };
+  const NOMS = { P: ['P'], RN: ['R', 'N'], R: ['R'], N: ['N'], f: ['f'], Fm: ['F', 'm'], F: ['F'], T: ['T'] };
   const nomV = k => V(...NOMS[k]);
   // travail d'une force : W_AB(F⃗)
   const W = (k, d) => `W<sub>${d || 'AB'}</sub>(${nomV(k)})`;
-  const COUL = { P: '#d9480f', RN: '#1971c2', R: '#1971c2', N: '#1971c2', f: '#c2255c', Fm: '#b35c00', F: '#b35c00', port: '#5c940d' };
+  const COUL = { P: '#d9480f', RN: '#1971c2', R: '#1971c2', N: '#1971c2', f: '#c2255c', Fm: '#b35c00', F: '#b35c00', T: '#0c8599', port: '#5c940d' };
 
   // flèche d'origine (x, y), d'angle ang (degrés, 0 vers la droite, 90 vers le haut), de longueur L
   function fleche(x, y, ang, L, coul, cls) {
@@ -799,25 +799,37 @@
   /* ============================================================
      SCHÉMA DU THÉORÈME DE L'ÉNERGIE CINÉTIQUE
      EC.schemaMvt(o, vals)
-       o = { sens: 'droite' (déplacement horizontal de A vers B) | 'bas' (chute de A vers B)
-                   | 'haut' (lancer vers le haut, de A jusqu'au sommet B),
-             objet: 'voiture' | 'camion' | 'pierre' | 'bloc' | 'pomme' | 'balle',
-             forces: ['P', 'RN', 'f', 'Fm'] (clés de NOMS), d: 'AB' | 'h' | 'ℓ' (nom de la distance),
+       o = { sens: 'droite' (déplacement horizontal de A vers B) | 'bas' (descente verticale de A vers B)
+                   | 'haut' (montée verticale de A vers B),
+             objet: 'voiture' | 'camion' | 'pierre' | 'avion' | 'patineuse' | 'bloc' (horizontal),
+                    'pomme' | 'balle' | 'cabine' | 'mouton' (vertical),
+             forces: ['P', 'RN', 'f', 'Fm', 'F', 'T'] (clés de NOMS), d: 'AB' | 'h' | 'ℓ' (nom de la distance),
+             desc: { clé: texte } (description propre d'une force), sol: false (pas de sol, vertical),
              angles: true (angles α marqués : schéma d'un exemple traité), aria }
-       vals = { m, vA, vB, d } : HTML de chaque case ; '#clé' → case vide (EC.slot), '?' → grandeur cherchée
+       En vertical, les forces autres que le poids sont dirigées vers le haut.
+       vals = { m, vA, vB, d, <clé de force> } : HTML de chaque case ; '#clé' → case vide (EC.slot),
+              '?' → grandeur cherchée ; une clé de force (T, F, f…) donne la valeur de cette force
      Déplacement horizontal : les données au-dessus du dessin (A à gauche, B à droite),
-     la distance en dessous. Déplacement vertical : les données à droite du dessin.
+     la distance et les valeurs des forces en dessous. Déplacement vertical : les données à droite du dessin.
      ============================================================ */
   const DESC_F = {
     P: 'le poids, vertical vers le bas', RN: 'la réaction normale du support, perpendiculaire au support',
     R: 'la réaction de la route, perpendiculaire à la route', N: 'la réaction de la glace, perpendiculaire à la glace',
     f: 'les frottements, opposés au mouvement', Fm: 'la force motrice, vers l\'avant',
+    F: 'la force, dans le sens du mouvement', T: 'la tension du câble, verticale vers le haut',
   };
+  const descF = (o, k) => (o.desc && o.desc[k]) || DESC_F[k];
   const nomD = o => o.d || (o.sens === 'droite' ? 'AB' : 'h');
+  // nom d'une donnée du schéma (valeur d'une force) : F<sub>m</sub>, T, f…
+  const nomDon = k => (k === 'Fm' ? 'F<sub>m</sub>' : k === 'RN' ? 'R<sub>N</sub>' : k);
+  const CLES_MVT = ['m', 'vA', 'vB', 'd'];
   // angle entre la force k et le déplacement
+  // (horizontal : frottements à 180°, force motrice ou poussée à 0°, les autres ⊥ ;
+  //  vertical : le poids, et les autres forces dirigées vers le haut)
   function angleDe(o, k) {
-    if (o.sens === 'droite') return k === 'f' ? 180 : k === 'Fm' ? 0 : 90;
-    return k === 'P' ? (o.sens === 'bas' ? 0 : 180) : 90;
+    if (o.sens === 'droite') return k === 'f' ? 180 : k === 'Fm' || k === 'F' ? 0 : 90;
+    if (k === 'P') return o.sens === 'bas' ? 0 : 180;
+    return o.sens === 'bas' ? 180 : 0;
   }
   // l'objet dessiné, posé en x sur le sol (déplacement horizontal) ; renvoie le dessin et son centre G
   function objetH(type, x, sol) {
@@ -829,6 +841,13 @@
       `<circle cx="${x - 30}" cy="${sol - 6}" r="6" class="ec-sc-roue"/><circle cx="${x - 16}" cy="${sol - 6}" r="6" class="ec-sc-roue"/><circle cx="${x + 30}" cy="${sol - 6}" r="6" class="ec-sc-roue"/>` };
     if (type === 'pierre') return { G: [x, sol - 11], svg: `<path class="ec-sc-sys" d="M${x - 22},${sol} h44 q4,0 4,-5 v-8 q0,-7 -7,-7 h-38 q-7,0 -7,7 v8 q0,5 4,5 Z"/>` +
       `<path class="ec-sc-anse" d="M${x - 8},${sol - 20} v-6 h20"/>` };
+    if (type === 'avion') return { G: [x, sol - 19], svg: `<g class="ec-sc-sys"><path d="M${x - 46},${sol - 27} h64 q18,0 24,8 q-6,8 -24,8 h-64 q-5,0 -5,-8 q0,-8 5,-8 Z"/>` +
+      `<path d="M${x - 40},${sol - 27} l-9,-17 h9 l14,17 Z"/><path d="M${x - 6},${sol - 20} l-16,11 h11 l19,-11 Z"/></g>` +
+      `<path d="M${x - 24},${sol - 11} v5 M${x + 22},${sol - 11} v5" class="ec-sc-jambe"/>` +
+      `<circle cx="${x - 24}" cy="${sol - 4}" r="4" class="ec-sc-roue"/><circle cx="${x + 22}" cy="${sol - 4}" r="4" class="ec-sc-roue"/>` };
+    if (type === 'patineuse') return { G: [x, sol - 28], svg: `<circle cx="${x + 1}" cy="${sol - 52}" r="6" class="ec-sc-sys"/>` +
+      `<path d="M${x + 1},${sol - 46} L${x},${sol - 26} M${x - 13},${sol - 36} L${x + 13},${sol - 40} M${x},${sol - 26} L${x - 7},${sol - 5} M${x},${sol - 26} L${x + 9},${sol - 5}" class="ec-sc-pers"/>` +
+      `<path d="M${x - 15},${sol - 2} H${x + 17}" class="ec-sc-lame"/>` };
     return { G: [x, sol - 15], svg: `<rect x="${x - 26}" y="${sol - 30}" width="52" height="30" rx="3" class="ec-sc-sys"/>` };
   }
   // une ligne de données « nom = valeur »
@@ -841,7 +860,9 @@
     vals = vals || {};
     const fs = o.forces || ['P'], d = nomD(o), vides = Object.keys(vals).some(k => String(vals[k])[0] === '#');
     const role = vides ? 'role="group"' : 'role="img"';
-    const aria = o.aria || `Schéma : le système va de A à B ; forces ${fs.map(k => DESC_F[k]).join(', ')}`;
+    const aria = o.aria || `Schéma : le système va de A à B ; forces ${fs.map(k => descF(o, k)).join(', ')}`;
+    // valeurs des forces données dans l'énoncé (T, F, f…)
+    const autres = Object.keys(vals).filter(k => !CLES_MVT.includes(k)).map(k => ligneDonnee(nomDon(k), vals[k])).join('');
     let g = '';
     if (o.sens === 'droite') {
       // sol, A et B, déplacement de A vers B ; le système en A et ses forces
@@ -858,35 +879,53 @@
         if (fs.includes('f')) g += `<path d="M${gx + 15},${gy} A15,15 0 0 0 ${gx - 15},${gy}" class="ec-sc-arc"/><text x="${gx - 16}" y="${gy - 30}" text-anchor="end" class="ec-sc-alpha">α = 180°</text>`;
         if (fs.some(k => ['P', 'RN', 'R', 'N'].includes(k))) g += `<path d="M${gx + 8},${gy} v-8 h-8" class="ec-sc-arc"/>`;
       }
-      const ANG = { P: 270, RN: 90, R: 90, N: 90, f: 180, Fm: 0 };
-      fs.forEach(k => { g += force(k, gx, gy, ANG[k], ['f', 'Fm'].includes(k) ? 52 : k === 'P' ? 36 : 42); });
-      if (o.angles && fs.includes('Fm')) g += `<text x="${gx + 36}" y="${gy - 10}" text-anchor="middle" class="ec-sc-alpha">α = 0°</text>`;
+      const ANG = { P: 270, RN: 90, R: 90, N: 90, f: 180, Fm: 0, F: 0 };
+      fs.forEach(k => { g += force(k, gx, gy, ANG[k], ['f', 'Fm', 'F'].includes(k) ? 52 : k === 'P' ? 36 : 42); });
+      if (o.angles && (fs.includes('Fm') || fs.includes('F'))) g += `<text x="${gx + 36}" y="${gy - 10}" text-anchor="middle" class="ec-sc-alpha">α = 0°</text>`;
       return `<div class="ec-sch ec-sch-h" ${role} aria-label="${aria}">
         <div class="ec-sch-haut"><div class="ec-sch-col"><p class="ec-sch-pt">A : départ</p>${ligneDonnee('m', vals.m)}${ligneDonnee('v<sub>A</sub>', vals.vA)}</div>
           <div class="ec-sch-col"><p class="ec-sch-pt">B : arrivée</p>${ligneDonnee('v<sub>B</sub>', vals.vB)}</div></div>
         <svg viewBox="0 0 360 148" class="ec-sc" aria-hidden="true">${g}</svg>
-        <div class="ec-sch-bas">${ligneDonnee(d, vals.d)}</div></div>`;
+        <div class="ec-sch-bas">${ligneDonnee(d, vals.d)}${autres}</div></div>`;
     }
-    // déplacement vertical : chute (A en haut) ou lancer vers le haut (A en bas, B au sommet)
-    const bas = o.sens === 'bas', yH = 30, yB = bas ? 204 : 182, yA = bas ? yH : yB, yBpt = bas ? yB : yH, x = 82;
-    g += `<line x1="${x}" y1="${yA}" x2="${x}" y2="${yBpt + (bas ? -10 : 10)}" class="ec-sc-dep"/><path d="M${x},${yBpt} l-5,${bas ? -11 : 11} h10 Z" class="ec-sc-dep-p"/>`;
+    // déplacement vertical : descente (A en haut) ou montée (A en bas, B en haut)
+    // Sans autre force que le poids : déplacement sur la verticale du système (dessin de 150 × 252).
+    // Avec des forces vers le haut (T, F…) : le déplacement est tracé à droite du système,
+    // pour ne pas se confondre avec ces forces (dessin de 196 × 276).
+    const bas = o.sens === 'bas', hauts = fs.filter(k => k !== 'P'), large = hauts.length > 0;
+    const yH = large ? (bas ? 78 : 52) : 30, yB = large ? (bas ? 226 : 202) : (bas ? 204 : 182);
+    const yA = bas ? yH : yB, yBpt = bas ? yB : yH, x = large ? 92 : 82, xd = large ? 166 : x;
+    const W_ = large ? 196 : 150, H_ = large ? 276 : 252;
+    g += `<line x1="${xd}" y1="${yA}" x2="${xd}" y2="${yBpt + (bas ? -10 : 10)}" class="ec-sc-dep"/><path d="M${xd},${yBpt} l-5,${bas ? -11 : 11} h10 Z" class="ec-sc-dep-p"/>`;
     g += `<line x1="22" y1="${yH}" x2="22" y2="${yB}" class="ec-sc-cote"/><path d="M22,${yH} l-4,8 h8 Z M22,${yB} l-4,-8 h8 Z" class="ec-sc-cote-p"/>`;
     g += `<text x="30" y="${(yH + yB) / 2 + 4}" class="ec-sc-pt">${d}</text>`;
-    if (bas) g += `<line x1="40" y1="${yB}" x2="140" y2="${yB}" class="ec-sc-sol"/>`;
-    // noms des points à gauche de la trajectoire (au-dessus du sol pour B dans une chute)
-    [[yA, 'A'], [yBpt, 'B']].forEach(([y, n]) => { g += `<line x1="${x - 5}" y1="${y}" x2="${x + 5}" y2="${y}" class="ec-sc-marque"/><text x="${x - 20}" y="${y + (bas && n === 'B' ? -6 : 5)}" text-anchor="middle" class="ec-sc-pt">${n}</text>`; });
-    g += o.objet === 'pomme'
-      ? `<circle cx="${x}" cy="${yA}" r="10" class="ec-sc-sys"/><path d="M${x},${yA - 10} q2,-6 7,-7" class="ec-sc-anse"/>`
+    if (bas && o.sol !== false) g += `<line x1="40" y1="${yB}" x2="${large ? 186 : 140}" y2="${yB}" class="ec-sc-sol"/>`;
+    // noms des points : à gauche de la trajectoire (au-dessus du sol pour B dans une chute), ou à droite du déplacement décalé
+    [[yA, 'A'], [yBpt, 'B']].forEach(([y, n]) => {
+      g += `<line x1="${xd - 5}" y1="${y}" x2="${xd + 5}" y2="${y}" class="ec-sc-marque"/>`;
+      g += large ? `<text x="${xd + 18}" y="${y + 5}" text-anchor="middle" class="ec-sc-pt">${n}</text>`
+        : `<text x="${x - 20}" y="${y + (bas && n === 'B' ? -6 : 5)}" text-anchor="middle" class="ec-sc-pt">${n}</text>`;
+    });
+    // déplacement décalé : un trait fin relie le système à son point de départ A
+    if (large) g += `<line x1="${x + 18}" y1="${yA}" x2="${xd - 6}" y2="${yA}" class="ec-sc-ref"/>`;
+    g += o.objet === 'pomme' ? `<circle cx="${x}" cy="${yA}" r="10" class="ec-sc-sys"/><path d="M${x},${yA - 10} q2,-6 7,-7" class="ec-sc-anse"/>`
+      : o.objet === 'cabine' ? `<rect x="${x - 17}" y="${yA - 16}" width="34" height="32" rx="2" class="ec-sc-sys"/><path d="M${x - 11},${yA - 10} h22 v20 h-22 Z" class="ec-sc-vitre"/>`
+      : o.objet === 'mouton' ? `<rect x="${x - 14}" y="${yA - 18}" width="28" height="36" rx="3" class="ec-sc-sys"/>`
       : `<circle cx="${x}" cy="${yA}" r="9" class="ec-sc-sys"/>`;
     g += force('P', x, yA, 270, 46);
-    if (o.angles) g += `<text x="${x + 14}" y="${yA + 38}" class="ec-sc-alpha">α = ${bas ? 0 : 180}°</text>`;
-    const haut = bas ? ['A : départ', 'v<sub>A</sub>', vals.vA] : ['B : sommet (arrivée)', 'v<sub>B</sub>', vals.vB];
+    hauts.forEach(k => { g += force(k, x, yA, 90, 46); });
+    if (o.angles) {
+      g += `<text x="${x + 14}" y="${yA + 38}" class="ec-sc-alpha">α = ${bas ? 0 : 180}°</text>`;
+      if (large) g += `<text x="${x + 14}" y="${yA - 30}" class="ec-sc-alpha">α = ${bas ? 180 : 0}°</text>`;
+    }
+    const sommet = !bas && !large;      // lancer vers le haut : B est le sommet
+    const haut = bas ? ['A : départ', 'v<sub>A</sub>', vals.vA] : [sommet ? 'B : sommet (arrivée)' : 'B : arrivée', 'v<sub>B</sub>', vals.vB];
     const dessous = bas ? ['B : arrivée', 'v<sub>B</sub>', vals.vB] : ['A : départ', 'v<sub>A</sub>', vals.vA];
-    return `<div class="ec-sch ec-sch-v" ${role} aria-label="${aria}">
-      <svg viewBox="0 0 150 244" class="ec-sc" aria-hidden="true">${g}</svg>
+    return `<div class="ec-sch ec-sch-v${large ? ' ec-sch-large' : ''}" ${role} aria-label="${aria}">
+      <svg viewBox="0 0 ${W_} ${H_}" class="ec-sc" aria-hidden="true">${g}</svg>
       <div class="ec-sch-droite">
         <div class="ec-sch-col"><p class="ec-sch-pt">${haut[0]}</p>${ligneDonnee(haut[1], haut[2])}</div>
-        <div class="ec-sch-col">${ligneDonnee('m', vals.m)}${ligneDonnee(d, vals.d)}</div>
+        <div class="ec-sch-col">${ligneDonnee('m', vals.m)}${ligneDonnee(d, vals.d)}${autres}</div>
         <div class="ec-sch-col"><p class="ec-sch-pt">${dessous[0]}</p>${ligneDonnee(dessous[1], dessous[2])}</div>
       </div></div>`;
   }
@@ -902,9 +941,10 @@
       vB: 'v<sub>B</sub> est la vitesse à l\'<b>arrivée</b>, en B. « S\'arrête », « s\'immobilise », « au sommet » : v<sub>B</sub> = 0.',
       d: `${nd} est la ${nd === 'h' ? 'hauteur' : 'distance'} parcourue entre A et B, en mètres.`,
     };
-    const cles = ['m', 'vA', 'vB', 'd'].filter(k => d[k] != null);
+    const cles = CLES_MVT.filter(k => d[k] != null).concat(Object.keys(d).filter(k => !CLES_MVT.includes(k)));
     const etiquettes = cles.map(k => ({ id: k, label: d[k] === '?' ? '?<span class="ec-replique"> (on la cherche)</span>' : d[k], cible: k,
-      indice: d[k] === '?' ? 'Le « ? » se place sur la grandeur que l\'on cherche.' : IND[k] }))
+      indice: d[k] === '?' ? 'Le « ? » se place sur la grandeur que l\'on cherche.'
+        : IND[k] || `Cette valeur est en <b>newtons</b> : c'est la valeur de la force ${nomV(k)}, à placer sur la ligne « ${nomDon(k)} = ».` }))
       .concat((opts.intrus || []).map((x, i) => ({ id: 'intrus' + i, label: x.label, cible: null, indice: x.indice })));
     const vals = {};
     cles.forEach(k => { vals[k] = '#' + k; });
@@ -927,14 +967,16 @@
     const lignes = (o.forces || ['P']).map(k => {
       const bon = angleDe(o, k), ind = {};
       [0, 90, 180].filter(a => a !== bon).forEach(a => {
-        ind[a] = k === 'f' ? 'Les frottements s\'opposent au mouvement : <span class="vec-nom">f</span> est dans le sens <b>contraire</b> du déplacement (α = 180°).'
-          : k === 'Fm' ? 'La force motrice fait avancer le système : elle est dans le <b>même sens</b> que le déplacement (α = 0°).'
+        ind[a] = k !== 'P' && vertical ? (a === 90 ? 'Le déplacement est vertical, comme cette force : ils ne sont pas perpendiculaires.'
+            : bon === 0 ? 'Cette force est dirigée vers le haut et le système monte : <b>même sens</b> (α = 0°).' : 'Cette force est dirigée vers le haut et le système descend : sens <b>contraires</b> (α = 180°).')
+          : k === 'f' ? 'Les frottements s\'opposent au mouvement : <span class="vec-nom">f</span> est dans le sens <b>contraire</b> du déplacement (α = 180°).'
+          : k === 'Fm' || k === 'F' ? 'Cette force fait avancer le système : elle est dans le <b>même sens</b> que le déplacement (α = 0°).'
           : k === 'P' && vertical ? (a === 90 ? 'Le déplacement est vertical, comme le poids : ils ne sont pas perpendiculaires.'
             : bon === 0 ? 'Le système descend et le poids est dirigé vers le bas : <b>même sens</b> (α = 0°).' : 'Le système monte et le poids est dirigé vers le bas : sens <b>contraires</b> (α = 180°).')
           : k === 'P' ? 'Le poids est vertical et le déplacement horizontal : ils sont <b>perpendiculaires</b> (α = 90°).'
           : 'La réaction est perpendiculaire au support, donc au déplacement (α = 90°).';
       });
-      return { id: k, label: `${nomV(k)} <span class="ec-grille-desc">${DESC_F[k]}</span>`, bonne: String(bon), indices: ind, apres: `<p class="ec-expr">${exprTravail(o, k)}</p>` };
+      return { id: k, label: `${nomV(k)} <span class="ec-grille-desc">${descF(o, k)}</span>`, bonne: String(bon), indices: ind, apres: `<p class="ec-expr">${exprTravail(o, k)}</p>` };
     });
     return { type: 'grille', q: opts.q || 'Pour chaque force, choisis l\'angle α entre la force et le déplacement A → B.',
       options: [o_('0', 'α = 0°'), o_('90', 'α = 90°'), o_('180', 'α = 180°')], lignes,
@@ -942,19 +984,23 @@
       correction: opts.correction };
   }
   // Choisir le théorème écrit pour la situation (avec les travaux remplacés)
+  // variante 'signe' : le signe d'un travail est faux (la première force à 180°, sinon la première à 0°) ;
+  // variante 'perp' : le poids mal traité (h oubliée en vertical, travail non nul en horizontal)
+  function cibleSigne(o) {
+    const fs = o.forces || ['P'];
+    return fs.find(k => angleDe(o, k) === 180) || fs.find(k => angleDe(o, k) === 0);
+  }
   function membreDroit(o, variante) {
-    const d = nomD(o), fs = o.forces || ['P'];
-    const sansF = !fs.includes('f');
+    const d = nomD(o), fs = o.forces || ['P'], cible = variante === 'signe' ? cibleSigne(o) : null;
     const t = fs.map(k => {
-      if (o.sens !== 'droite') {
-        if (variante === 'perp') return 'm × g';
-        const pos = o.sens === 'bas' ? variante !== 'signe' : variante === 'signe';
-        return pos ? `m × g × ${d}` : `−m × g × ${d}`;
+      let a = angleDe(o, k);
+      if (k === cible) a = 180 - a;
+      if (k === 'P') {
+        if (variante === 'perp') return o.sens === 'droite' ? `m × g × ${d}` : 'm × g';
+        return a === 90 ? '0' : a === 0 ? `m × g × ${d}` : `−m × g × ${d}`;
       }
-      if (k === 'f') return variante === 'signe' ? `f × ${d}` : `f × ${d} × (−1)`;
-      if (k === 'Fm') return variante === 'signe' && sansF ? `F<sub>m</sub> × ${d} × (−1)` : `F<sub>m</sub> × ${d} × 1`;
-      if (k === 'P' && variante === 'perp') return `m × g × ${d}`;
-      return '0';
+      if (a === 90) return '0';
+      return `${nomDon(k)} × ${d}${a === 0 ? ' × 1' : ' × (−1)'}`;
     });
     return t.join(' + ').replace(/\+ −/g, '− ');
   }
@@ -967,10 +1013,45 @@
       bonne: 'ok',
       indices: {
         inv: 'ΔE<sub>c</sub> = E<sub>c</sub>(B) − E<sub>c</sub>(A) : l\'état <b>final</b> moins l\'état <b>initial</b>.',
-        signe: vertical ? 'Regarde l\'angle entre le poids et le déplacement : même sens, W = m g h ; sens contraires, W = −m g h.' : 'Pour α = 180°, cos α = −1 : le travail des frottements est <b>négatif</b>.',
+        signe: cibleSigne(o) === 'P' ? 'Regarde l\'angle entre le poids et le déplacement : même sens, W = m g h ; sens contraires, W = −m g h.'
+          : angleDe(o, cibleSigne(o)) === 180 ? `Pour α = 180°, cos α = −1 : le travail de ${nomV(cibleSigne(o))} est <b>négatif</b>.`
+          : `Pour α = 0°, cos α = 1 : le travail de ${nomV(cibleSigne(o))} est <b>positif</b>.`,
         perp: vertical ? 'Le travail du poids est P × h = m × g × h : il faut multiplier par la hauteur.' : 'Le poids est perpendiculaire au déplacement : son travail est <b>nul</b>.',
       },
       solution: opts.solution, correction: opts.correction };
+  }
+
+  /* ============================================================
+     PRÉSENTATION DES CORRECTIONS (théorème de l'énergie cinétique)
+     Comme au tableau : 1. le schéma avec toutes les grandeurs à leur
+     place ; 2. les énergies cinétiques au départ et à l'arrivée (on
+     calcule celles qu'on peut) ; 3. le travail de chaque force (on
+     calcule ceux qu'on peut) ; 4. le théorème, puis l'inconnue isolée.
+     EC.demo(lignes)      une étape par ligne : une ligne qui commence par « = », « ⟺ », « ⟹ »
+                          ou « ≈ » est décalée (suite du calcul) ; « > » : commentaire
+     EC.resolution(r)     r = { schema (HTML de EC.schemaMvt, facultatif : absent quand la
+                          figure est déjà au-dessus), ecA, ecB (lignes), travaux ([lignes] par
+                          force), theoreme (lignes), apres (HTML après le théorème, facultatif) }
+     Ordinateur : schéma vertical │ énergies │ travaux sur une ligne (schéma horizontal :
+     au-dessus) ; téléphone : les blocs l'un sous l'autre.
+     ============================================================ */
+  const demo = lignes => `<div class="ec-demo">${lignes.filter(Boolean).map(l => {
+    const t = String(l).trim();
+    if (t[0] === '>') return `<p class="ec-demo-com">${t.slice(1).trim()}</p>`;
+    return /^(=|⟺|⟹|≈)/.test(t) ? `<p class="ec-demo-suite">${t}</p>` : `<p>${t}</p>`;
+  }).join('')}</div>`;
+  function resolution(r) {
+    const disp = !r.schema ? 'sans' : /ec-sch-v/.test(r.schema) ? 'v' : 'h';
+    const n = r.schema ? 1 : 0;
+    const titre = (i, t) => `<p class="ec-reso-t"><span class="ec-reso-n">${i + n}</span>${t}</p>`;
+    return `<div class="ec-reso">
+      <div class="ec-reso-grille ${disp}">
+        ${r.schema ? `<div class="ec-reso-bloc ec-reso-sch">${titre(0, 'Schéma')}${r.schema}</div>` : ''}
+        <div class="ec-reso-bloc ec-reso-ec">${titre(1, 'Énergies cinétiques')}${demo(r.ecA)}${demo(r.ecB)}</div>
+        <div class="ec-reso-bloc ec-reso-w">${titre(2, 'Travaux des forces')}${r.travaux.map(demo).join('')}</div>
+      </div>
+      <div class="ec-reso-bloc ec-reso-tec">${titre(3, 'Théorème de l\'énergie cinétique')}${demo(r.theoreme)}${r.apres || ''}</div>
+    </div>`;
   }
 
   /* ============================================================
@@ -1148,7 +1229,7 @@
         { nom: 'Distance d\'arrêt', slug: 'arret', cours: 'module_4e_cours', noms: { cours: 'Utilisation : distance d\'arrêt' } },
         { nom: 'Démarrage', slug: 'demarrage', cours: 'module_4f_cours', noms: { cours: 'Utilisation : démarrage' } },
         { nom: 'Théorème de l\'énergie cinétique', questions: 'module_4_questions' }] },
-    { n: 5, titre: 'Exercices', desc: 'Exercices 18 et 19 p. 98, guidés pas à pas', exercices: 'module_5', exNom: 'Exercices 18 et 19', nbEx: 2 },
+    { n: 5, titre: 'Exercices', desc: 'Exercices 18 et 19 p. 98, puis exercices 1 à 4 (monte-charge, mouton de battage, avion, patineuse), guidés pas à pas', exercices: 'module_5', exNom: 'Exercices 18, 19 et 1 à 4', nbEx: 6 },
   ];
   window.SOM.init({ nom: 'Chapitre 7 : Théorème de l\'énergie cinétique', id: 'energie-cinetique', cleEx: 'energie-cinetique-exercices', plan: PLAN });
   const menu = cle => window.SOM.menu(cle);
@@ -1158,7 +1239,7 @@
   window.EC = Object.assign(window.EC || {}, {
     MOINS, fmt, cs, sci, lire, proche, fr, rac, unite, o, fq, el, secouer, melanger, hasard, entre, champ, boutonValider, PARTIES, versCours,
     question, serie, confettis, fig, monter, outil, cap, slot, V, NOMS, nomV, W, COUL, fleche, nomSVG, force, trait,
-    DESC_F, angleDe, schemaMvt, partieDonnees, exprTravail, partieAngles, partieEquation,
+    DESC_F, angleDe, schemaMvt, partieDonnees, exprTravail, partieAngles, partieEquation, demo, resolution,
     figAile, figMaitreCouple, figFormes, K_TRAINEE, grapheTrainee, figFrottement, figTravail, figPente,
     PLAN, menu, accueil, marquer,
   });
