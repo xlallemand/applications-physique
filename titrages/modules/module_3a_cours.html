@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : cours, composition du système — Titrages</title>
+<meta name="description" content="Tableau d'avancement après l'ajout d'un volume V de solution titrante : réactif limitant avant et après l'équivalence, quantités restantes, ions spectateurs.">
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="ti.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="ti.js"></script>
+<script src="exploiter.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 3 · COURS 1 / 3</span>
+    <h2 class="er-titre">Composition du système pendant un titrage</h2>
+    <p class="er-contexte">Après l'ajout d'un volume V de titrant, que contient le bécher ? Un tableau d'avancement (transformation totale) le dit : avant l'équivalence, le titrant versé est limitant ; après, c'est l'espèce titrée qui a disparu.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+const { exemple, hasard, melanger } = COURS;
+const { fr, demo, F, NB, MOLL, equation, graphe, modele, INDIC, saut, indicateurAdapte, becher, COUL, fmt } = TI;
+
+const { cs, sci, GL, GMOL } = TI;
+const X = TI.exploiter;
+// tableau d'avancement : en-têtes (HTML) et lignes [[cases]]
+const tabAv = (tete, lignes) => `<div class="crs-defile"><table class="crs-tab"><thead><tr>${tete.map(t => `<th>${t}</th>`).join('')}</tr></thead>
+  <tbody>${lignes.map(l => `<tr>${l.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+
+/* ============================================================
+   Cours 3a : composition du système après l'ajout d'un volume V de titrant.
+   1. Avant l'équivalence (V = 5,0 mL) et après (V = 15,0 mL) : soude titrée par l'acide chlorhydrique.
+   « À toi » : situation tirée au hasard (TI.exploiter.composition).
+   ============================================================ */
+const tete = ['État', 'Avancement (mmol)', 'H<sub>3</sub>O<sup>+</sup> versé', `+${NB}HO<sup>−</sup>`, `→${NB}2${NB}H<sub>2</sub>O`];
+
+function etape1(c_) {
+  const carte = c_.carte('1. Avant et après l\'équivalence');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>La réaction de titrage est <b>totale</b>${NB}: à chaque ajout, le réactif limitant disparaît.</p>
+        <ul class="er-liste"><li><b>Avant l'équivalence</b>, le réactif limitant est l'<b>espèce titrante versée</b>${NB}: elle disparaît, il reste de l'espèce titrée.</li>
+          <li><b>Après l'équivalence</b>, l'<b>espèce titrée</b> a disparu${NB}: l'espèce titrante versée en trop s'accumule dans le bécher.</li></ul>
+        <p>Tableau d'avancement avec, comme état initial, l'espèce titrée du bécher (c${NB}×${NB}V<sub>prélevé</sub>) et l'espèce titrante <b>versée</b> (c${NB}×${NB}V).</p></div>
+      <p class="ti-petit">Astuce${NB}: une concentration en ${MOLL} multipliée par un volume en mL donne une quantité en mmol.</p>
+    </div>
+    ${exemple(`<p>On titre 20,0 mL de soude (HO<sup>−</sup>) à 0,10 ${MOLL} par l'acide chlorhydrique (H<sub>3</sub>O<sup>+</sup>) à 0,20 ${MOLL}${NB}: V<sub>éq</sub> = 10,0 mL.</p>
+      ${demo(['n<sub>HO⁻</sub> initial = 0,10 × 20,0', '= 2,0 mmol'])}
+      <p><b>V = 5,0 mL versés</b> (avant l'équivalence)${NB}: n<sub>H₃O⁺</sub> versé = 0,20 × 5,0 = 1,0 mmol.</p>
+      ${tabAv(tete, [['initial', '0', '1,0', '2,0', 'solvant'], ['final', 'x<sub>max</sub> = 1,0', '1,0 − 1,0 = <b>0</b>', '2,0 − 1,0 = <b>1,0</b>', 'solvant']])}
+      ${demo(['> H<sub>3</sub>O<sup>+</sup> versé est limitant${NB}: 1,0 < 2,0'.replace('${NB}', NB), '> le bécher contient 1,0 mmol de HO<sup>−</sup>, 2,0 mmol de Na<sup>+</sup> et 1,0 mmol de Cl<sup>−</sup> (ions spectateurs)'])}
+      <p><b>V = 15,0 mL versés</b> (après l'équivalence)${NB}: n<sub>H₃O⁺</sub> versé = 0,20 × 15,0 = 3,0 mmol.</p>
+      ${tabAv(tete, [['initial', '0', '3,0', '2,0', 'solvant'], ['final', 'x<sub>max</sub> = 2,0', '3,0 − 2,0 = <b>1,0</b>', '2,0 − 2,0 = <b>0</b>', 'solvant']])}
+      ${demo(['> HO<sup>−</sup> est limitant${NB}: il a disparu'.replace('${NB}', NB), '> le bécher contient 1,0 mmol de H<sub>3</sub>O<sup>+</sup> en excès, 2,0 mmol de Na<sup>+</sup> et 3,0 mmol de Cl<sup>−</sup>'])}
+      <p class="ti-petit">Avec des coefficients${NB}: x<sub>max</sub> est le plus petit des rapports n${NB}/${NB}coefficient, et chaque réactif perd coefficient${NB}×${NB}x<sub>max</sub>.</p>`)}`);
+  const q = X.composition();
+  c_.aToi(carte, [{ titre: 'Que contient le bécher${NB}?'.replace('${NB}', NB), enonce: q.enonce, parties: q.parties.map(TI.versCours) }]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Avant l'équivalence${NB}: le titrant versé est limitant, il reste de l'espèce titrée. Après${NB}: l'espèce titrée a disparu, le titrant s'accumule.</p></div>
+    <div class="cle"><p>Tableau d'avancement${NB}: état initial = c${NB}×${NB}V<sub>prélevé</sub> pour l'espèce titrée et c${NB}×${NB}V<sub>versé</sub> pour l'espèce titrante${NB}; x<sub>max</sub> = plus petit des rapports n${NB}/${NB}coefficient.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3b_cours.html">Cours suivant${NB}: la concentration d'abord →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#composition">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, aRetenir]);
+TI.menu('module_3a_cours');
+</script>
+</body>
+</html>

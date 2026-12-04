@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : questions — Titrages</title>
+
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/titrage.css">
+<link rel="stylesheet" href="../../titrage-conductimetrique/modules/tc.css">
+<link rel="stylesheet" href="ti.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="../../titrage-conductimetrique/modules/tc.js"></script>
+<script src="ti.js"></script>
+<script src="../../assets/titrage.js"></script>
+<script src="graphes.js"></script>
+<script src="pentes.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app">
+</div>
+
+<script>
+/* ============================================================
+   Série du module 2 : 10 questions (courbes et titrages tirés au hasard).
+   1. couleur du bécher (espèce colorée, empois d'amidon)   2. indicateur coloré adapté (saut lu sur la courbe)
+   3. changement de couleur de l'indicateur                   4. V_éq par la méthode des tangentes
+   5. V_éq avec la courbe dérivée                             6. V_éq à l'intersection des droites
+   7. et 8. tableau : évolution des concentrations avant, puis après l'équivalence
+   9. coefficient directeur de σ                              10. justifier le changement de pente
+   ============================================================ */
+const { o, fq, fmt, hasard, melanger, NB, graphe, modele, INDIC, saut, indicateurAdapte, partieOutil, partieIntersection } = TI;
+const P = TI.pentes;
+const Nom = id => TI.TITRAGES[id].nom.charAt(0).toUpperCase() + TI.TITRAGES[id].nom.slice(1);
+
+// 1. couleur avant ou après l'équivalence
+function couleur() {
+  const [cas, quand] = [hasard(['mn', 'amidon']), hasard(['avant', 'apres'])];
+  const Q = {
+    mn: { e: '<p>On titre de l\'eau oxygénée (incolore) par une solution de permanganate de potassium (ions MnO<sub>4</sub><sup>−</sup> violets). Les produits sont incolores.</p>',
+      avant: ['i', 'Le permanganate versé est aussitôt consommé${NB}: la solution reste incolore.'], apres: ['r', 'Il n\'y a plus d\'eau oxygénée${NB}: MnO<sub>4</sub><sup>−</sup> s\'accumule, la solution est rose-violet.'] },
+    amidon: { e: '<p>On titre une solution de diiode I<sub>2</sub> par une solution de thiosulfate de sodium (incolore), en présence d\'empois d\'amidon (bleu foncé avec I<sub>2</sub>). Les produits sont incolores.</p>',
+      avant: ['b', 'Il reste du diiode${NB}: l\'empois d\'amidon colore la solution en bleu foncé.'], apres: ['i', 'Tout le diiode a été consommé${NB}: la solution est incolore.'] },
+  }[cas];
+  const opts = [o('i', 'incolore'), o('r', 'rose-violet'), o('b', 'bleu foncé'), o('j', 'jaune-brun')];
+  const bon = Q[quand][0], ind = {};
+  opts.forEach(x => { if (x.id !== bon) ind[x.id] = Q[quand][1].replace(/\$\{NB\}/g, NB); });
+  return { theme: 'Titrage colorimétrique', enonce: Q.e, parties: [fq.choix(`De quelle couleur est la solution du bécher ${quand === 'avant' ? 'avant' : 'juste après'} l'équivalence${NB}?`, opts, bon, { indices: ind, solution: `<p>${Q[quand][1].replace(/\$\{NB\}/g, NB)}</p>` })] };
+}
+// 2 et 3. indicateur coloré
+function indicateur() {
+  const id = hasard(['HCl-soude', 'ethanoique-soude', 'soude-HCl', 'HCl-ammoniaque', 'ammoniaque-HCl']), veq = hasard([8, 10, 12]);
+  const S = saut(id, { veq }), ind = indicateurAdapte(id, { veq }), m = modele(id, { veq });
+  const indices = {};
+  Object.values(INDIC).forEach(i => { if (i.id !== ind.id) indices[i.id] = i.bas < S.de - 0.05 || i.haut > S.a + 0.05 ? `La zone de virage ${i.zone} sort du saut de pH (de ${fmt(+S.de.toFixed(1))} à ${fmt(+S.a.toFixed(1))})${NB}: le changement de couleur ne se ferait pas à l'équivalence.` : `Cette zone est dans le saut, mais une autre contient le pH à l'équivalence (${fmt(+S.pHeq.toFixed(1))}).`; });
+  return { theme: 'Indicateur coloré', enonce: `<div class="crs-defile"><table class="crs-tab"><thead><tr><th>Indicateur</th><th>Zone de virage</th></tr></thead><tbody>${Object.values(INDIC).map(i => `<tr><td>${i.nom}</td><td>${i.acide} ${i.zone} ${i.base}</td></tr>`).join('')}</tbody></table></div>`,
+    figure: z => { z.innerHTML = graphe({ courbes: [{ f: m.pH }], titre: Nom(id) }); },
+    parties: [fq.choix('Quel indicateur coloré est adapté à ce titrage${NB}?'.replace('${NB}', NB), Object.values(INDIC).map(i => o(i.id, `${i.court} (${i.zone})`)), ind.id, { indices, colonne: true,
+      solution: `<p>Le saut va de pH ≈ ${fmt(+S.de.toFixed(1))} à pH ≈ ${fmt(+S.a.toFixed(1))}, pH ≈ ${fmt(+S.pHeq.toFixed(1))} à l'équivalence${NB}: la zone de ${ind.court} (${ind.zone}) est dans le saut.</p>` })] };
+}
+function virage() {
+  const id = hasard(['HCl-soude', 'ethanoique-soude', 'soude-HCl', 'HCl-ammoniaque', 'ammoniaque-HCl']);
+  const S = saut(id), ind = indicateurAdapte(id), m = modele(id);
+  const de = S.monte ? ind.acide : ind.base, a = S.monte ? ind.base : ind.acide;
+  const autres = melanger(Object.values(INDIC).filter(i => i.id !== ind.id))[0];
+  return { theme: 'Changement de couleur', enonce: `<p>${Nom(id)}, en présence de ${ind.nom} (forme acide ${ind.acide}, zone de virage ${ind.zone}, forme basique ${ind.base}).</p>`,
+    figure: z => { z.innerHTML = graphe({ courbes: [{ f: m.pH }], titre: Nom(id) }); },
+    parties: [fq.choix('Quel changement de couleur observes-tu à l\'équivalence${NB}?'.replace('${NB}', NB), melanger([o('ok', `${de} → ${a}`), o('inv', `${a} → ${de}`), o('x', `${autres.acide} → ${autres.base}`)]), 'ok', {
+      indices: { inv: S.monte ? `Le pH augmente${NB}: l'indicateur passe de sa forme acide (${ind.acide}) à sa forme basique (${ind.base}).` : `Le pH diminue${NB}: l'indicateur passe de sa forme basique (${ind.base}) à sa forme acide (${ind.acide}).`, x: `Ce sont les couleurs de ${autres.nom}, pas de ${ind.nom}.` },
+      solution: `<p>Le pH ${S.monte ? 'augmente' : 'diminue'}${NB}: ${ind.court} passe du ${de} au ${a}.</p>` })] };
+}
+// 4 à 6. V_éq par une méthode graphique
+function tangentes() {
+  const id = hasard(['HCl-soude', 'ethanoique-soude', 'soude-HCl', 'ammoniaque-HCl']), veq = hasard([8.6, 9.4, 11.2, 12.6]);
+  return { theme: 'Méthode des tangentes', enonce: `<p>${Nom(id)}.</p>`, parties: [partieOutil(modele(id, { veq }).pH, veq, 'tangentes')] };
+}
+function derivee() {
+  const id = hasard(['HCl-soude', 'ethanoique-soude', 'soude-HCl', 'ammoniaque-HCl']), veq = hasard([8.2, 10.4, 11.6, 13.2]);
+  return { theme: 'Courbe dérivée', enonce: `<p>${Nom(id)}.</p>`, parties: [partieOutil(modele(id, { veq }).pH, veq, 'derivee')] };
+}
+function intersection() {
+  const id = hasard(['nitrique-soude-s', 'ammoniaque-HCl-s', 'chlorure-argent-s', 'ethanoique-soude-s']), veq = hasard([8.6, 9.8, 11.4, 12.2]);
+  const m = modele(id, { veq }), pts = TI.points(m.sigma, 0, 20, 1).map(p => [p[0], +(p[1] * (1 + (Math.random() - 0.5) * 0.01)).toFixed(id === 'chlorure-argent-s' ? 2 : 1)]);
+  return { theme: 'Intersection des droites', enonce: `<p>${Nom(id)}${NB}: conductivité σ mesurée après chaque ajout.</p>`, parties: [partieIntersection(pts, veq)] };
+}
+// 7 à 10. méthode du tableau
+const t1 = () => P.titrage(hasard(['ethanoique', 'nitrique', 'ammoniac', 'chlorure']));
+const enonceT = t => `<p>${t.titre}. Burette${NB}: ${t.burette.nom}${NB}; bécher${NB}: ${t.becher.nom}.</p><p>${P.lambdas(t)}.</p><p>${P.loi(t)}</p>`;
+function colonne(t, ph) { return { theme: 'Tableau des concentrations', enonce: enonceT(t) + (ph === 'apres' ? P.tableau(t, { phases: ['avant'] }) : ''), parties: [P.colonne(t, ph)] }; }
+function coefficient(t, ph) { return { theme: 'Coefficient directeur', enonce: enonceT(t) + P.tableau(t, { coef: false }), parties: [P.coefficient(t, ph)] }; }
+function conclusion(t) { return { theme: 'Changement de pente', enonce: enonceT(t) + P.tableau(t), parties: [P.conclusion(t)] }; }
+
+TI.serie({
+  app: document.getElementById('app'),
+  badge: 'MODULE 2 · QUESTIONS', titre: 'Repérer l\'équivalence',
+  intro: '<p class="er-contexte">Couleur et indicateur coloré, V<sub>éq</sub> par les tangentes, la dérivée ou l\'intersection des droites, tableau des concentrations et changement de pente. Les courbes changent à chaque série.</p>',
+  questions: () => {
+    const a = t1(), b = t1();
+    return [couleur(), indicateur(), virage(), tangentes(), derivee(), intersection(), colonne(a, 'avant'), colonne(a, 'apres'), coefficient(b, hasard(['avant', 'apres'])), conclusion(b)];
+  },
+  revoir: { href: 'module_2a_cours.html', label: 'Revoir les cours' },
+  suite: { href: 'module_3a_cours.html', label: 'Module 3 : exploiter un titrage →' },
+});
+TI.menu('module_2_questions');
+</script>
+</body>
+</html>

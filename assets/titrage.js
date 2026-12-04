@@ -68,6 +68,8 @@
     'Fe2+':   10.8e-3,
     'Fe3+':   20.4e-3,
     'SO4 2-': 16.0e-3,
+    'NO3-':    7.1e-3,
+    'Ag+':     6.19e-3,
   };
 
   /* ---------- Indicateurs colorés (cours, chapitre 6 p. 4) ----------
@@ -1344,8 +1346,9 @@
   }
 
   /* ============================================================
-     Courbe dérivée : extrémum (minimum ici, le pH diminue)
-     o = { pointer: 'toucher' | 'reticule', panneau, fini(veq) }
+     Courbe dérivée : extrémum (minimum si la grandeur diminue, maximum si elle augmente)
+     o = { pointer: 'toucher' | 'reticule', panneau, fini(veq),
+           signe: −1 (minimum) | +1 (maximum) ; par défaut, déduit des mesures (première et dernière) }
      ============================================================ */
   function deriveeOutil(Cb, o) {
     o = Object.assign({ pointer: 'reticule' }, o || {});
@@ -1355,6 +1358,10 @@
       <div data-r="retour"></div><div data-r="saisie"></div><p class="ttr-petit" data-r="remarque" hidden></p>`;
     const R = n => P.querySelector(`[data-r="${n}"]`);
     let etape = 0, vTrait = null, kMin = -1;
+    // sens de l'extrémum : −1 minimum (la grandeur diminue), +1 maximum (elle augmente)
+    let sg = o.signe || -1;
+    const mot = () => (sg < 0 ? 'minimum' : 'maximum');
+    const sens = () => (sg < 0 ? `ici ${nomY === 'pH' ? 'le pH' : nomY} diminue, la dérivée est négative` : `ici ${nomY === 'pH' ? 'le pH' : nomY} augmente, la dérivée est positive`);
     function rendu() {
       const cD = Cb.couche('dessus'), cO = Cb.couche('outils');
       if (!cD) return;
@@ -1382,12 +1389,12 @@
       if (saisie) return;
       saisie = saisieVeq(R('saisie'), {
         cible: vMin,
-        bravo: () => `Le minimum de la dérivée est à V = ${fmt(vMin())} mL.`,
+        bravo: () => `Le ${mot()} de la dérivée est à V = ${fmt(vMin())} mL.`,
         diag: v => {
           const d = Cb.donnees(), i = d.V.findIndex(x => Math.abs(x - v) < 0.15);
-          return i >= 0 && d.D[i] > 0 && Math.abs(v - vMin()) > 0.8
-            ? `Ce point n’est pas un minimum${NB}: ici la dérivée est négative, cherche son <b>minimum</b>.`
-            : 'Lis l’abscisse du minimum de la dérivée (au dixième de mL).';
+          return i >= 0 && d.D[i] * sg < 0 && Math.abs(v - vMin()) > 0.8
+            ? `Ce point n’est pas un ${mot()}${NB}: ${sg < 0 ? 'ici la dérivée est négative' : 'ici la dérivée est positive'}, cherche son <b>${mot()}</b>.`
+            : `Lis l’abscisse du ${mot()} de la dérivée (au dixième de mL).`;
         },
         fini: v => {
           etape = 2; Cb.actif(false);
@@ -1403,7 +1410,8 @@
     function tracer() {
       Cb.afficherDerivee(true);
       const d = Cb.donnees();
-      kMin = T.outils.extremum(d.V, d.D, -1);
+      if (!o.signe) sg = d.P[d.P.length - 1] > d.P[0] ? 1 : -1;
+      kMin = T.outils.extremum(d.V, d.D, sg);
       etape = 1;
       R('boutons').innerHTML = '';
       Cb.actif(true);
@@ -1431,9 +1439,9 @@
       const ret = R('retour');
       if (k === kMin) {
         ret.innerHTML = '';
-        R('consigne').innerHTML = `<b>3.</b> Le trait passe par le minimum de la dérivée. Lis V sur l’axe et écris V<sub>eq</sub>.`;
+        R('consigne').innerHTML = `<b>3.</b> Le trait passe par le ${mot()} de la dérivée. Lis V sur l’axe et écris V<sub>eq</sub>.`;
         ouvrirSaisie();
-      } else retour(ret, false, ` Le volume équivalent est à l’extrémum de la dérivée${NB}: ici le pH diminue, la dérivée est négative, cherche son <b>minimum</b>.`);
+      } else retour(ret, false, ` Le volume équivalent est à l’extrémum de la dérivée${NB}: ${sens()}, cherche son <b>${mot()}</b>.`);
     });
     return { tracer, vMin: () => (kMin >= 0 ? vMin() : null) };
   }

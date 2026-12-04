@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : fiche récapitulative — Titrages</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="ti.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="ti.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 1 : une section par sous-module de cours (ancres du PLAN) */
+const { fr, demo, F, NB, MOLL, equation, schema, SOLUTIONS } = TI;
+const lignes = Object.keys(SOLUTIONS).map(n => { const s = SOLUTIONS[n]; return `<tr><td>${n}</td><td>${s.ions.map(F).join(' + ')}</td><td><b>${F(s.reagit)}</b></td></tr>`; }).join('');
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 1 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Schéma et équation du titrage</h2></div>
+
+  <section class="er-card" id="principe">
+    <h3 class="cours-titre">Principe du titrage et équivalence</h3>
+    <div class="cle"><p>On détermine la quantité de matière d'une espèce <b>titrée</b> B (bécher, c<sub>B</sub> inconnue, V<sub>B</sub> prélevé à la pipette jaugée) en la faisant réagir avec une espèce <b>titrante</b> A (burette, c<sub>A</sub> connue). La réaction de titrage est <b>totale et rapide</b>.</p>
+      <p><b>Équivalence</b>${NB}: toute l'espèce titrée a réagi${NB}; les réactifs ont été introduits dans les proportions stœchiométriques. <b>V<sub>éq</sub></b>${NB}: volume de solution titrante versé à l'équivalence.</p></div>
+    ${schema({ bur: ['espèce titrante A', 'c<sub>A</sub> connue', 'V<sub>éq</sub>'], bec: ['espèce titrée B', 'c<sub>B</sub>${NB}?'.replace('${NB}', NB), 'V<sub>B</sub> (pipette jaugée)'], petit: true })}
+    <div class="cle"><p>Pour a${NB}A + b${NB}B → …${NB}: «${NB}À l'équivalence, les réactifs ont été introduits dans les proportions stœchiométriques${NB}:${NB}»</p>
+      ${demo([`${fr('n<sub>A</sub>', 'a')} = ${fr('n<sub>B</sub>', 'b')}`, `⟺ ${fr(`c<sub>A</sub>${NB}×${NB}V<sub>éq</sub>`, 'a')} = ${fr(`c<sub>B</sub>${NB}×${NB}V<sub>B</sub>`, 'b')}`, `⟺ c<sub>B</sub> = ${fr(`b${NB}c<sub>A</sub>${NB}V<sub>éq</sub>`, `a${NB}V<sub>B</sub>`)}`])}</div>
+    <div class="cle"><p><b>Méthode</b>${NB}:</p><ol class="er-liste"><li>schéma avec les grandeurs (burette${NB}: espèce, c, V<sub>éq</sub>${NB}; bécher${NB}: espèce, c${NB}?, V<sub>pipette</sub>)${NB};</li><li>équation de la réaction${NB};</li><li>phrase et relation à l'équivalence${NB};</li><li>n remplacés par c${NB}×${NB}V${NB};</li><li>grandeur cherchée isolée, puis valeur.</li></ol></div>
+  </section>
+
+  <section class="er-card" id="usuels">
+    <h3 class="cours-titre">Acides et bases usuels</h3>
+    <div class="som-defile"><table class="som-tab"><thead><tr><th>Solution</th><th>Espèces apportées</th><th>Espèce qui réagit</th></tr></thead><tbody>${lignes}</tbody></table></div>
+    <div class="cle"><p>Acide fort → H<sub>3</sub>O<sup>+</sup>${NB}; base forte → HO<sup>−</sup>${NB}; Na<sup>+</sup>, K<sup>+</sup>, Cl<sup>−</sup>, NO<sub>3</sub><sup>−</sup> sont <b>spectateurs</b>. On n'écrit jamais HCl ni NaOH. Une espèce qui s'appelle «${NB}acide …${NB}» donne un H<sup>+</sup>${NB}: réaction acide-base.</p></div>
+  </section>
+
+  <section class="er-card" id="reaction">
+    <h3 class="cours-titre">Écrire la réaction de titrage</h3>
+    <div class="cle"><p><b>Acide-base</b>${NB}: l'acide donne un H<sup>+</sup> à la base (acide<sub>1</sub> + base<sub>2</sub> → base<sub>1</sub> + acide<sub>2</sub>).</p>
+      <p>${equation([[1, 'CH3COOH'], [1, 'HO^-']], [[1, 'CH3COO^-'], [1, 'H2O']])}</p>
+      <p>${equation([[1, 'NH3'], [1, 'H3O^+']], [[1, 'NH4^+'], [1, 'H2O']])}</p></div>
+    <div class="cle"><p><b>Oxydoréduction</b>${NB}: demi-équations multipliées pour que les électrons s'éliminent, puis additionnées.</p>
+      <p>${equation([[1, 'I2'], [2, 'S2O3^2-']], [[2, 'I^-'], [1, 'S4O6^2-']])}</p>
+      <p>${equation([[1, 'MnO4^-'], [5, 'Fe^2+'], [8, 'H^+']], [[1, 'Mn^2+'], [5, 'Fe^3+'], [4, 'H2O']])}</p></div>
+    <div class="cle"><p>Toujours vérifier la conservation des atomes et des charges, et ne jamais écrire d'ion spectateur.</p></div>
+  </section>
+
+  <div class="er-actions som-fiche-liens">
+    <a class="btn-secondary" href="module_1a_cours.html">Revoir les cours</a>
+    <a class="btn-secondary" href="module_1_simulation.html">Atelier : schéma du titrage</a>
+    <a class="btn-primary" href="module_1_questions.html">Questions sur le schéma et l'équation →</a>
+  </div>`;
+TI.menu('fiche_1');
+</script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : questions — Titrages</title>
+
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="ti.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="ti.js"></script>
+<script src="atelier.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app">
+</div>
+
+<script>
+/* ============================================================
+   Série du module 1 : 10 questions (situations tirées au hasard à chaque série).
+   1. placer une donnée de l'énoncé (burette, bécher ou nulle part)
+   2. espèce titrante / espèce titrée        3. espèce qui réagit dans une solution usuelle
+   4. équation d'un titrage acide-base       5. équation d'un titrage d'oxydoréduction
+   6. relation à l'équivalence (coefficients différents de 1)
+   7. remplacer les n par les c × V du schéma
+   8. isoler et calculer la concentration inconnue
+   9. quantité de matière titrée              10. masse avec dilution dans une fiole jaugée
+   ============================================================ */
+const { o, fq, fmt, cs, sci, proche, fr, demo, hasard, melanger, entre, F, NB, MOLL, SOLUTIONS } = TI;
+const AT = TI.atelier;
+// situation de la banque qui vérifie une condition
+function tirer(test) { for (let i = 0; i < 200; i++) { const S = TI.situationHasard(); if (!test || test(S)) return S; } return TI.situationHasard(); }
+// énoncé avec les valeurs écrites (sans étiquettes à glisser)
+const texte = S => `<p>${S.enonce.replace(/\{(bur|bec)\.(c|V)\}/g, (m, r, g) => S[r][g].t)}</p>`;
+
+// 1. où placer cette donnée ?
+function placer() {
+  const S = tirer();
+  const L = AT.etiquettes(S).filter(e => e.ou || e.esp);
+  const e = hasard(L);
+  const opts = [o('bur', 'Sur la burette'), o('bec', 'Sur le bécher'), o('rien', 'Nulle part (ion spectateur)')];
+  const bonne = e.ou || 'rien';
+  const ind = {};
+  opts.forEach(x => { if (x.id !== bonne) ind[x.id] = e.diag; });
+  return { theme: 'Placer une donnée', enonce: texte(S),
+    parties: [fq.choix(`Sur le schéma du titrage, où écris-tu «${NB}${e.html}${NB}»${NB}?`, opts, bonne, { indices: ind, colonne: true,
+      solution: `<p>${e.ou ? `${e.ou === 'bur' ? 'Burette' : 'Bécher'}${NB}: ${e.place}. ` : ''}${e.diag}</p>` })] };
+}
+// 2. espèce titrante, espèce titrée
+function titrant() {
+  const S = tirer();
+  const qui = hasard(['bur', 'bec']);
+  const esp = S[qui].esp, autre = S[qui === 'bur' ? 'bec' : 'bur'].esp;
+  const opts = [o('ok', F(esp)), o('autre', F(autre))].concat((S.pieges || []).slice(0, 2).map((p, i) => o('p' + i, F(p.f))));
+  const ind = { autre: qui === 'bur' ? `${F(autre)} est dans le bécher${NB}: c'est l'espèce titrée, celle dont on cherche la concentration.` : `${F(autre)} est dans la burette (concentration connue)${NB}: c'est l'espèce titrante.` };
+  (S.pieges || []).slice(0, 2).forEach((p, i) => { ind['p' + i] = p.diag; });
+  return { theme: 'Titrant ou titré', enonce: texte(S),
+    parties: [fq.choix(`Quelle est l'espèce ${qui === 'bur' ? 'titrante' : 'titrée'}${NB}?`, melanger(opts), 'ok', { indices: ind,
+      solution: `<p>Espèce titrante (burette, concentration connue)${NB}: ${F(S.bur.esp)}.<br>Espèce titrée (bécher, concentration inconnue)${NB}: ${F(S.bec.esp)}.</p>` })] };
+}
+// 3. espèce qui réagit dans une solution usuelle
+function reagit() {
+  const PIEGES = { 'HO^-': ['NaOH', 'Na^+', 'H3O^+'], 'H3O^+': ['HCl', 'Cl^-', 'HO^-'], 'CH3COOH': ['CH3COO^-', 'H3O^+', 'HO^-'], 'NH3': ['NH4^+', 'HO^-', 'H3O^+'],
+    'CH3COO^-': ['Na^+', 'CH3COOH', 'H3O^+'], 'C3H6O3': ['C3H5O3^-', 'H3O^+', 'HO^-'], 'HCO2H': ['HCO2^-', 'H3O^+', 'HO^-'], 'C6H8O6': ['C6H7O6^-', 'H3O^+', 'HO^-'], 'HA': ['A^-', 'H3O^+', 'HO^-'] };
+  const n = hasard(Object.keys(SOLUTIONS).filter(k => PIEGES[SOLUTIONS[k].reagit]));
+  const s = SOLUTIONS[n], f = s.reagit;
+  const ind = {};
+  PIEGES[f].forEach(x => {
+    ind[x] = x === 'NaOH' ? `La soude est une solution d'ions Na<sup>+</sup> et HO<sup>−</sup>${NB}: NaOH n'existe pas en solution.`
+      : x === 'HCl' ? `L'acide chlorhydrique est une solution d'ions H<sub>3</sub>O<sup>+</sup> et Cl<sup>−</sup>${NB}: HCl n'existe pas en solution.`
+      : s.ions.includes(x) ? `${F(x)} est un ion spectateur${NB}: il ne réagit pas.`
+      : `La solution ${TI.de(n)} apporte ${s.ions.map(F).join(' + ')}${NB}: ${F(x)} n'y est pas (ou c'est l'espèce formée par la réaction).`;
+  });
+  return { theme: 'Solutions usuelles', parties: [fq.choix(`Dans la solution ${TI.de(`<b>${n}</b>`)}, quelle espèce réagit${NB}?`, melanger([o(f, F(f))].concat(PIEGES[f].map(x => o(x, F(x))))), f, { indices: ind,
+    solution: `<p>${n}${NB}: ${s.ions.map(F).join(' + ')}${NB}; espèce qui réagit${NB}: <b>${F(f)}</b> (${s.type}).</p>` })] };
+}
+// 4 et 5. écrire l'équation
+function equationAB() {
+  const S = tirer(S => S.nature === 'ab');
+  return { theme: 'Réaction acide-base', enonce: texte(S), parties: AT.parties(S, ['equation']) };
+}
+function equationRedox() {
+  const S = tirer(S => S.nature === 'redox');
+  return { theme: 'Réaction d\'oxydoréduction', enonce: texte(S), parties: AT.parties(S, ['equation']) };
+}
+// 6. relation à l'équivalence, coefficients différents de 1
+function relation() {
+  const S = tirer(S => { const k = TI.coefs(S); return k.a !== k.b; });
+  return { theme: 'Relation à l\'équivalence', enonce: texte(S) + `<p>Réaction de titrage${NB}: ${TI.equation(S.r, S.p)}</p>`, parties: AT.parties(S, ['relation']) };
+}
+// 7. remplacer les n par c × V
+function cv() {
+  const S = tirer();
+  return { theme: 'Remplacer n par c × V', enonce: texte(S) + `<p>Réaction de titrage${NB}: ${TI.equation(S.r, S.p)}</p><p>À l'équivalence${NB}: ${AT.relationHTML(S)}</p>`, parties: AT.parties(S, ['cv']) };
+}
+// 8. isoler puis calculer la concentration inconnue
+function calcul() {
+  const S = tirer(S => Math.random() < .5 || TI.coefs(S).a !== TI.coefs(S).b);
+  return { theme: 'Concentration inconnue', enonce: texte(S) + `<p>Réaction de titrage${NB}: ${TI.equation(S.r, S.p)}</p>`, parties: AT.parties(S, ['isoler', 'valeur']) };
+}
+// 9. quantité de matière d'espèce titrée dans le bécher
+function quantite() {
+  const S = tirer();
+  const { a, b } = TI.coefs(S);
+  const nA = S.bur.c.v * S.bur.V.v * 1e-3, n = b / a * nA;
+  const k = (x, h) => (x === 1 ? '' : x + NB) + h;
+  return { theme: 'Quantité de matière', enonce: texte(S) + `<p>Réaction de titrage${NB}: ${TI.equation(S.r, S.p)}</p>`,
+    parties: [{ type: 'sci', q: `Calcule la quantité de matière de ${F(S.bec.esp)} dans le bécher.`, label: `n<sub>${F(S.bec.esp)}</sub> =`, valeur: n, cs: 2, rel: .02, unite: 'mol', calc: true,
+      diag: v => (proche(v, n * 1000, .03) ? 'V<sub>éq</sub> doit être en L${NB}: 1 mL = 10<sup>−3</sup> L.'.replace('${NB}', NB)
+        : a !== b && proche(v, nA, .03) ? `Tu as oublié les coefficients${NB}: n<sub>${F(S.bec.esp)}</sub> = ${fr(b, a)} × n<sub>${F(S.bur.esp)}</sub>.`
+        : a !== b && proche(v, a / b * nA, .03) ? 'Les coefficients sont inversés.'
+        : proche(v, S.bur.c.v * S.bec.V.v * 1e-3 * b / a, .03) ? 'C\'est V<sub>éq</sub> (volume versé par la burette) qu\'il faut utiliser.' : 'Vérifie ton calcul.'),
+      solution: demo([`${fr(`n<sub>${F(S.bur.esp)}</sub>`, a)} = ${fr(`n<sub>${F(S.bec.esp)}</sub>`, b)}`,
+        `⟺ n<sub>${F(S.bec.esp)}</sub> = ${fr(k(b, `${S.bur.c.s}${NB}×${NB}${S.bur.V.s}`), a)}`,
+        `= ${fr(k(b, `${sci(S.bur.c.v, 2)} × ${sci(S.bur.V.v * 1e-3, 3)}`), a)}`, `≈ <span class="c">${sci(n, 2)} mol</span>`]) }] };
+}
+// 10. masse dans un comprimé, avec dilution dans une fiole jaugée
+function masse() {
+  const [nom, f, M, Mt] = hasard([['vitamine C (acide ascorbique)', 'C6H8O6', 176, '176'], ['aspirine (acide acétylsalicylique HA)', 'HA', 180, '180']]);
+  const Vf = hasard([100.0, 200.0]), Vp = hasard([10.0, 20.0]);
+  const mvis = hasard(f === 'HA' ? [0.500] : [0.250, 0.500]);
+  // concentration titrante choisie pour que V_éq soit entre 8 et 20 mL
+  const cb = [1.00e-2, 2.00e-2, 5.00e-2, 5.00e-3].find(c => { const v = mvis / M / (Vf * 1e-3) * Vp / c; return v >= 8 && v <= 20; }) || 1.00e-2;
+  const Veq = Math.round(mvis / M / (Vf * 1e-3) * Vp / cb * 10) / 10;   // mL, arrondi au dixième
+  const ca = cb * Veq / Vp, m = ca * Vf * 1e-3 * M;
+  return { theme: 'Masse dans un comprimé', enonce: `<p>On dissout un comprimé de ${nom} dans une fiole jaugée de ${fmt(Vf, 1)} mL (solution S). On prélève ${fmt(Vp, 1)} mL de S, qu'on titre par une solution d'hydroxyde de sodium de concentration c<sub>b</sub> = ${sci(cb, 3)} ${MOLL}. Le volume versé à l'équivalence est ${fmt(Veq, 1)} mL.</p><p>Réaction de titrage${NB}: ${TI.equation([[1, f], [1, 'HO^-']], [[1, f === 'HA' ? 'A^-' : 'C6H7O6^-'], [1, 'H2O']])}${NB}; M = ${Mt} g·mol<sup>−1</sup>.</p>`,
+    parties: [{ type: 'nombre', q: 'Calcule la masse de principe actif dans le comprimé, en mg.', label: 'm =', valeur: m * 1000, rel: .02, unite: 'mg', calc: true, signe: false,
+      diag: v => (proche(v, m * 1000 * Vp / Vf, .03) ? `Ceci est la masse dans les ${fmt(Vp, 1)} mL prélevés${NB}: le comprimé est dans toute la fiole (${fmt(Vf, 1)} mL).`
+        : proche(v, m, .03) ? 'Tu as la masse en g${NB}: 1 g = 1 000 mg.'.replace('${NB}', NB)
+        : proche(v, ca * Vf * 1e-3 * 1000, .03) || proche(v, ca * Vf * 1e-3, .03) ? 'Ceci est une quantité de matière${NB}: multiplie par M.'.replace('${NB}', NB) : 'Commence par la concentration de S, puis la quantité de matière dans la fiole, puis la masse.'),
+      solution: demo(['> la concentration d\'abord${NB}:'.replace('${NB}', NB), `c<sub>a</sub> = ${fr(`c<sub>b</sub>${NB}×${NB}V<sub>éq</sub>`, 'V<sub>prélevé</sub>')}`, `= ${fr(`${sci(cb, 3)} × ${fmt(Veq, 1)}`, fmt(Vp, 1))}`, `≈ ${sci(ca, 3)} ${MOLL}`,
+        '> dans toute la fiole${NB}:'.replace('${NB}', NB), `n = c<sub>a</sub> × V<sub>fiole</sub>`, `= ${sci(ca, 3)} × ${fmt(Vf * 1e-3, 4)}`, `≈ ${sci(ca * Vf * 1e-3, 3)} mol`,
+        'm = n × M', `= ${sci(ca * Vf * 1e-3, 3)} × ${Mt}`, `≈ <span class="c">${cs(m * 1000, 3)} mg</span>`]) }] };
+}
+
+TI.serie({
+  app: document.getElementById('app'),
+  badge: 'MODULE 1 · QUESTIONS', titre: 'Schéma et équation du titrage',
+  intro: '<p class="er-contexte">Placer les données sur le schéma, écrire la réaction de titrage et la relation à l\'équivalence, calculer une concentration, une quantité de matière ou une masse. Les situations changent à chaque série.</p>',
+  questions: () => [placer(), titrant(), reagit(), equationAB(), equationRedox(), relation(), cv(), calcul(), quantite(), masse()],
+  revoir: { href: 'module_1a_cours.html', label: 'Revoir les cours' },
+  suite: { href: 'module_2a_cours.html', label: 'Module 2 : repérer l\'équivalence →' },
+});
+TI.menu('module_1_questions');
+</script>
+</body>
+</html>

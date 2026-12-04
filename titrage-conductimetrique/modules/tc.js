@@ -3,6 +3,9 @@
 
    TC.TITRAGES                 les quatre titrages (acide éthanoïque, acide nitrique, ammoniac, ions chlorure)
    TC.ESPECES                  espèces : écriture, λ (mS·m²·mol⁻¹), classe de couleur
+   TC.EVOS, TC.ionsTableau(t), TC.evolution(t, ion, 'avant' | 'apres'), TC.diagEvolution(t, ion, phase, v),
+   TC.signe(v), TC.coef(t, phase), TC.ecrireSomme(termes, val), TC.choixCoef(t, phase)
+                               méthode du tableau (évolution des concentrations, λ barrés, coefficient directeur)
    TC.creer(zone, o)           page complète : montage + loupe + commandes + guide | courbe + loi + tableau
      o = { titrage: 'ethanoique', mode: 'demo' | 'toi', surChangement(etat), surFin(id) }
      → { choisir(id), mode(m), recommencer() }
@@ -54,56 +57,56 @@
       justif: {
         q: 'Pourquoi la pente est-elle plus forte après l’équivalence ?',
         choix: [
-          { html: `Après l’équivalence, les HO<sup>−</sup> versés s’accumulent au lieu d’être remplacés par des CH<sub>3</sub>COO<sup>−</sup>, et λ(HO<sup>−</sup>) = 20 > λ(CH<sub>3</sub>COO<sup>−</sup>) = 4,1.`, juste: true },
+          { html: `Après l’équivalence, les HO<sup>−</sup> versés s’accumulent au lieu d’être remplacés par des CH<sub>3</sub>COO<sup>−</sup>, et λ(HO<sup>−</sup>) = 20 > λ(CH<sub>3</sub>COO<sup>−</sup>) = 4,1.`, juste: true },
           { html: 'Après l’équivalence, les Na<sup>+</sup> versés s’accumulent plus vite.',
             diag: 'Les Na<sup>+</sup> s’accumulent de la même façon avant et après l’équivalence : ce ne sont pas eux qui changent la pente.' },
           { html: 'Après l’équivalence, la réaction forme plus d’ions CH<sub>3</sub>COO<sup>−</sup>.',
             diag: 'Après l’équivalence, il n’y a plus de CH<sub>3</sub>COOH : plus aucun CH<sub>3</sub>COO<sup>−</sup> n’est formé (regarde la loupe).' },
         ],
-        texte: `Avant l’équivalence, σ est croissante : Na<sup>+</sup> et CH<sub>3</sub>COO<sup>−</sup> s’accumulent (coefficient directeur ∝ 5,0 + 4,1 = 9,1).<br>
-          Après l’équivalence, σ est croissante avec une pente plus élevée (∝ 5,0 + 20 = 25) car λ(HO<sup>−</sup>) > λ(CH<sub>3</sub>COO<sup>−</sup>).`,
+        texte: `Avant l’équivalence, σ est croissante : Na<sup>+</sup> et CH<sub>3</sub>COO<sup>−</sup> s’accumulent (coefficient directeur ∝ 5,0 + 4,1 = 9,1).<br>
+          Après l’équivalence, σ est croissante avec une pente plus élevée (∝ 5,0 + 20 = 25) car λ(HO<sup>−</sup>) > λ(CH<sub>3</sub>COO<sup>−</sup>).`,
       } },
     { id: 'nitrique', bouton: 'Acide nitrique · soude',
       titre: 'Titrage de l’acide nitrique par la soude',
-      burette: { texte: ['Na⁺ + HO⁻', 'c = 0,20 mol·L⁻¹'], nom: 'soude (Na<sup>+</sup> + HO<sup>−</sup>)' },
-      becher: { texte: ['H_{3}O⁺ + NO_{3}⁻', 'V = 200 mL'], nom: 'acide nitrique (H<sub>3</sub>O<sup>+</sup> + NO<sub>3</sub><sup>−</sup>)' },
+      burette: { texte: ['Na⁺ + HO⁻', 'c = 0,20 mol·L⁻¹'], nom: 'soude (Na<sup>+</sup> + HO<sup>−</sup>)' },
+      becher: { texte: ['H_{3}O⁺ + NO_{3}⁻', 'V = 200 mL'], nom: 'acide nitrique (H<sub>3</sub>O<sup>+</sup> + NO<sub>3</sub><sup>−</sup>)' },
       roles: { specT: 'Na+', reacT: 'HO-', reacB: 'H3O+', specB: 'NO3-' },
       equation: ['H3O+', '+', 'HO-', '→', '2', 'H2O'],
       ve: 10, vMax: 20, k: 0.001, unite: 'S·m⁻¹', y: { min: 0, max: 0.45, pas: 0.05 }, dec: 3,
       justif: {
         q: 'Pourquoi σ diminue-t-elle avant l’équivalence, puis augmente-t-elle ?',
         choix: [
-          { html: `Avant l’équivalence, chaque H<sub>3</sub>O<sup>+</sup> consommé (λ = 35) est remplacé par un Na<sup>+</sup> (λ = 5,0) : σ diminue. Après, Na<sup>+</sup> et HO<sup>−</sup> s’accumulent : σ augmente.`, juste: true },
+          { html: `Avant l’équivalence, chaque H<sub>3</sub>O<sup>+</sup> consommé (λ = 35) est remplacé par un Na<sup>+</sup> (λ = 5,0) : σ diminue. Après, Na<sup>+</sup> et HO<sup>−</sup> s’accumulent : σ augmente.`, juste: true },
           { html: 'Avant l’équivalence, σ diminue car on dilue la solution en versant la soude.',
             diag: 'Avec 200 mL dans le bécher, la dilution est négligeable : c’est le remplacement de H<sub>3</sub>O<sup>+</sup> par Na<sup>+</sup> qui fait baisser σ.' },
           { html: 'Avant l’équivalence, σ diminue car les HO<sup>−</sup> versés conduisent mal le courant.',
             diag: 'Avant l’équivalence, les HO<sup>−</sup> disparaissent aussitôt : ils ne comptent pas. Compare plutôt λ(H<sub>3</sub>O<sup>+</sup>) et λ(Na<sup>+</sup>).' },
         ],
-        texte: `Avant l’équivalence, σ est décroissante : chaque H<sub>3</sub>O<sup>+</sup> consommé est remplacé par un Na<sup>+</sup> et λ(Na<sup>+</sup>) < λ(H<sub>3</sub>O<sup>+</sup>) (coefficient directeur ∝ 5,0 − 35 = −30).<br>
-          Après l’équivalence, σ est croissante : Na<sup>+</sup> et HO<sup>−</sup> s’accumulent (∝ 5,0 + 20 = 25).`,
+        texte: `Avant l’équivalence, σ est décroissante : chaque H<sub>3</sub>O<sup>+</sup> consommé est remplacé par un Na<sup>+</sup> et λ(Na<sup>+</sup>) < λ(H<sub>3</sub>O<sup>+</sup>) (coefficient directeur ∝ 5,0 − 35 = −30).<br>
+          Après l’équivalence, σ est croissante : Na<sup>+</sup> et HO<sup>−</sup> s’accumulent (∝ 5,0 + 20 = 25).`,
       } },
     { id: 'ammoniac', bouton: 'Ammoniac · acide chlorhydrique',
       titre: 'Titrage de l’ammoniac par l’acide chlorhydrique',
       burette: { texte: ['H_{3}O⁺ + Cl⁻', 'acide chlorhydrique'], nom: 'acide chlorhydrique (H<sub>3</sub>O<sup>+</sup> + Cl<sup>−</sup>)' },
-      becher: { texte: ['NH_{3}', 'V = 200 mL'], nom: 'ammoniac NH<sub>3</sub>' },
+      becher: { texte: ['NH_{3}', 'V = 200 mL'], nom: 'ammoniac NH<sub>3</sub>' },
       roles: { specT: 'Cl-', reacT: 'H3O+', reacB: 'NH3', prod: 'NH4+' },
       equation: ['NH3', '+', 'H3O+', '→', 'NH4+', '+', 'H2O'],
       ve: 10, vMax: 20, k: 0.001, unite: 'S·m⁻¹', y: { min: 0, max: 0.6, pas: 0.1 }, dec: 3,
       justif: {
         q: 'Pourquoi la pente est-elle plus forte après l’équivalence ?',
         choix: [
-          { html: `Après l’équivalence, les H<sub>3</sub>O<sup>+</sup> versés s’accumulent au lieu d’être remplacés par des NH<sub>4</sub><sup>+</sup>, et λ(H<sub>3</sub>O<sup>+</sup>) = 35 > λ(NH<sub>4</sub><sup>+</sup>) = 7,4.`, juste: true },
+          { html: `Après l’équivalence, les H<sub>3</sub>O<sup>+</sup> versés s’accumulent au lieu d’être remplacés par des NH<sub>4</sub><sup>+</sup>, et λ(H<sub>3</sub>O<sup>+</sup>) = 35 > λ(NH<sub>4</sub><sup>+</sup>) = 7,4.`, juste: true },
           { html: 'Après l’équivalence, les Cl<sup>−</sup> versés s’accumulent plus vite.',
             diag: 'Les Cl<sup>−</sup> s’accumulent de la même façon avant et après l’équivalence : ce ne sont pas eux qui changent la pente.' },
           { html: 'Après l’équivalence, les molécules NH<sub>3</sub> conduisent mieux le courant.',
             diag: 'NH<sub>3</sub> est une molécule : elle ne porte pas de charge et n’apparaît pas dans la loi de Kohlrausch. Après l’équivalence, il n’en reste d’ailleurs plus.' },
         ],
-        texte: `Avant l’équivalence, σ est croissante : Cl<sup>−</sup> et NH<sub>4</sub><sup>+</sup> s’accumulent (coefficient directeur ∝ 7,6 + 7,4 = 15).<br>
-          Après l’équivalence, σ est croissante avec une pente plus élevée (∝ 7,6 + 35 = 42,6) car λ(H<sub>3</sub>O<sup>+</sup>) > λ(NH<sub>4</sub><sup>+</sup>).`,
+        texte: `Avant l’équivalence, σ est croissante : Cl<sup>−</sup> et NH<sub>4</sub><sup>+</sup> s’accumulent (coefficient directeur ∝ 7,6 + 7,4 = 15).<br>
+          Après l’équivalence, σ est croissante avec une pente plus élevée (∝ 7,6 + 35 = 42,6) car λ(H<sub>3</sub>O<sup>+</sup>) > λ(NH<sub>4</sub><sup>+</sup>).`,
       } },
     { id: 'chlorure', bouton: 'Ions chlorure · nitrate d’argent',
       titre: 'Titrage des ions chlorures d’un sérum physiologique (Na<sup>+</sup>, Cl<sup>−</sup>) par le nitrate d’argent',
-      burette: { texte: ['Ag⁺ + NO_{3}⁻', 'c = 20 mmol·L⁻¹'], nom: 'nitrate d’argent (Ag<sup>+</sup> + NO<sub>3</sub><sup>−</sup>)' },
+      burette: { texte: ['Ag⁺ + NO_{3}⁻', 'c = 20 mmol·L⁻¹'], nom: 'nitrate d’argent (Ag<sup>+</sup> + NO<sub>3</sub><sup>−</sup>)' },
       becher: { texte: ['Na⁺ + Cl⁻ (sérum)', '+ 200 mL d’eau'], nom: 'sérum physiologique (Na<sup>+</sup> + Cl<sup>−</sup>)' },
       roles: { specT: 'NO3-', reacT: 'Ag+', reacB: 'Cl-', specB: 'Na+', prod: 'AgCl' },
       equation: ['Ag+', '+', 'Cl-', '→', 'AgCl'],
@@ -111,14 +114,14 @@
       justif: {
         q: 'Pourquoi σ diminue-t-elle légèrement avant l’équivalence, puis augmente-t-elle nettement ?',
         choix: [
-          { html: `Avant l’équivalence, chaque Cl<sup>−</sup> précipité (λ = 7,6) est remplacé par un NO<sub>3</sub><sup>−</sup> (λ = 7,1) : σ diminue un peu. Après, Ag<sup>+</sup> et NO<sub>3</sub><sup>−</sup> s’accumulent : σ augmente.`, juste: true },
+          { html: `Avant l’équivalence, chaque Cl<sup>−</sup> précipité (λ = 7,6) est remplacé par un NO<sub>3</sub><sup>−</sup> (λ = 7,1) : σ diminue un peu. Après, Ag<sup>+</sup> et NO<sub>3</sub><sup>−</sup> s’accumulent : σ augmente.`, juste: true },
           { html: 'Avant l’équivalence, σ diminue car le précipité AgCl conduit moins bien le courant.',
             diag: 'AgCl est un solide : il ne conduit pas le courant et n’apparaît pas dans la loi de Kohlrausch.' },
           { html: 'Avant l’équivalence, σ diminue car les ions Ag<sup>+</sup> disparaissent de la solution.',
             diag: '[Ag<sup>+</sup>] reste nulle avant l’équivalence : elle ne change pas. C’est Cl<sup>−</sup> qui est remplacé par NO<sub>3</sub><sup>−</sup>.' },
         ],
-        texte: `Avant l’équivalence, σ est légèrement décroissante : chaque Cl<sup>−</sup> précipité est remplacé par un NO<sub>3</sub><sup>−</sup> et λ(NO<sub>3</sub><sup>−</sup>) < λ(Cl<sup>−</sup>) (coefficient directeur ∝ 7,1 − 7,6 = −0,5).<br>
-          Après l’équivalence, σ est croissante : Ag<sup>+</sup> et NO<sub>3</sub><sup>−</sup> s’accumulent (∝ 7,1 + 6,19 = 13,29).`,
+        texte: `Avant l’équivalence, σ est légèrement décroissante : chaque Cl<sup>−</sup> précipité est remplacé par un NO<sub>3</sub><sup>−</sup> et λ(NO<sub>3</sub><sup>−</sup>) < λ(Cl<sup>−</sup>) (coefficient directeur ∝ 7,1 − 7,6 = −0,5).<br>
+          Après l’équivalence, σ est croissante : Ag<sup>+</sup> et NO<sub>3</sub><sup>−</sup> s’accumulent (∝ 7,1 + 6,19 = 13,29).`,
       } },
   ];
 
@@ -195,7 +198,7 @@
   function ecrireSomme(termes, val) {
     let s = '';
     termes.forEach((x, i) => { s += (i ? (x.s < 0 ? ' − ' : ' + ') : (x.s < 0 ? '−' : '')) + ESPECES[x.e].l; });
-    return s + ' = ' + court(val);
+    return s + ' = ' + court(val);
   }
   // choix du coefficient directeur : le bon, et des erreurs classiques (avec leur diagnostic)
   function choixCoef(t, phase) {
@@ -387,7 +390,7 @@
           <div class="tc-loupe-boite">
             <div class="tc-phase" data-r="phase" role="status"></div>
             <div class="tc-loupe" data-r="loupe" role="img" aria-label="Loupe sur la solution du bécher : ions et molécules">
-              <div class="tc-loupe-air"><span>1 pastille = quantité<br>apportée par 2 mL</span></div><div class="tc-loupe-sol"></div><div class="tc-loupe-parts"></div>
+              <div class="tc-loupe-air"><span>1 pastille = quantité<br>apportée par 2 mL</span></div><div class="tc-loupe-sol"></div><div class="tc-loupe-parts"></div>
             </div>
           </div>
           <svg class="tc-liens" data-r="liens" aria-hidden="true"></svg>
@@ -519,11 +522,11 @@
     /* ---------- bandeau de phase au-dessus de la loupe ---------- */
     function majPhase() {
       const p = R('phase'), b = R('loupe');
-      const v = 'V = ' + fmt(S.V, 1) + ' mL';
+      const v = 'V = ' + fmt(S.V, 1) + ' mL';
       b.classList.toggle('tc-eq', S.V === T.ve);
       if (S.V === 0) p.innerHTML = `<span>Avant de verser</span><b>${v}</b>`;
       else if (S.V < T.ve) p.innerHTML = `<span>Avant l’équivalence</span><b>${v}</b>`;
-      else if (S.V === T.ve) p.innerHTML = `<span class="tc-phase-eq">Équivalence</span><b>V = V<sub>E</sub> = ${fmt(T.ve, 1)} mL</b>`;
+      else if (S.V === T.ve) p.innerHTML = `<span class="tc-phase-eq">Équivalence</span><b>V = V<sub>E</sub> = ${fmt(T.ve, 1)} mL</b>`;
       else p.innerHTML = `<span>Après l’équivalence</span><b>${v}</b>`;
       p.className = 'tc-phase' + (S.V === T.ve ? ' tc-phase-equi' : S.V > T.ve ? ' tc-phase-apres' : '');
     }
@@ -533,9 +536,9 @@
       const ions = ionsTableau(T);
       const termes = ions.map(e => `λ<sub class="tc-c-t-${ESPECES[e].c}">${h(e)}</sub>·<span class="tc-c-t-${ESPECES[e].c}">[${h(e)}]</span>`).join(' + ');
       // valeurs des λ (une fois la loi trouvée : elles donnent les ions)
-      const lambdas = ions.map(e => `<span class="tc-nw"><span class="tc-c-t-${ESPECES[e].c}">λ<sub>${h(e)}</sub></span> = ${ESPECES[e].l} mS·m<sup>2</sup>·mol<sup>−1</sup></span>`).join(' ; ');
+      const lambdas = ions.map(e => `<span class="tc-nw"><span class="tc-c-t-${ESPECES[e].c}">λ<sub>${h(e)}</sub></span> = ${ESPECES[e].l} mS·m<sup>2</sup>·mol<sup>−1</sup></span>`).join(' ; ');
       R('loi').innerHTML = `<span class="tc-loi-t">Loi de Kohlrausch</span><span class="tc-loi-f">` +
-        (S.loi ? `σ = ${termes}` : `σ = <span class="tc-a-faire">à compléter (étape 1)</span>`) + '</span>' +
+        (S.loi ? `σ = ${termes}` : `σ = <span class="tc-a-faire">à compléter (étape 1)</span>`) + '</span>' +
         (S.loi ? `<span class="tc-lambdas">${lambdas}</span>` : '');
       R('loi').classList.toggle('tc-loi-ok', S.loi);
     }
@@ -626,7 +629,7 @@
     }
     function texteEquivalence() {
       const r = T.roles;
-      return `<p class="tc-expl"><b>Équivalence (V<sub>E</sub> = ${fmt(T.ve, 1)} mL).</b> Le dernier ${h(r.reacT)} versé a réagi avec le dernier ${h(r.reacB)} : il n’en reste plus dans le bécher. Les réactifs ont été introduits dans les proportions stœchiométriques. À partir de maintenant, les ${h(r.reacT)} versés ne réagissent plus.</p>`;
+      return `<p class="tc-expl"><b>Équivalence (V<sub>E</sub> = ${fmt(T.ve, 1)} mL).</b> Le dernier ${h(r.reacT)} versé a réagi avec le dernier ${h(r.reacB)} : il n’en reste plus dans le bécher. Les réactifs ont été introduits dans les proportions stœchiométriques. À partir de maintenant, les ${h(r.reacT)} versés ne réagissent plus.</p>`;
     }
 
     // étape 1 : quelles espèces dans la loi de Kohlrausch ?
@@ -702,7 +705,7 @@
       S.question = { type: 'coef', ph };
       majTableau();
       const choix = melanger(choixCoef(T, ph));
-      corps(`<p class="tc-q">D’après la loi de Kohlrausch, le coefficient directeur de σ = f(V) est proportionnel à la somme des λ des ions dont la concentration varie (λ compté en négatif si la concentration diminue). <b>Lequel est juste ${ph === 'avant' ? 'avant' : 'après'} l’équivalence ?</b></p>
+      corps(`<p class="tc-q">D’après la loi de Kohlrausch, le coefficient directeur de σ = f(V) est proportionnel à la somme des λ des ions dont la concentration varie (λ compté en négatif si la concentration diminue). <b>Lequel est juste ${ph === 'avant' ? 'avant' : 'après'} l’équivalence ?</b></p>
         <div class="tc-choix tc-choix-coef">${choix.map((c, i) => `<button type="button" class="btn-secondary tc-choix-b" data-i="${i}">${c.html}</button>`).join('')}</div>
         <div class="tc-actions"><button type="button" class="btn-small" data-r="montrer" hidden>Afficher la réponse</button></div>
         <div data-r="ret"></div>`);
@@ -975,11 +978,13 @@
     return api;
   }
 
-  window.TC = { TITRAGES, ESPECES, creer, sigma, compter, fmt };
+  window.TC = { TITRAGES, ESPECES, creer, sigma, compter, fmt,
+    // méthode du tableau, réutilisée par l'application « Titrages »
+    EVOS, ionsTableau, evolution, diagEvolution, signe, coef, ecrireSomme, choixCoef };
 
   /* ---------- plan de l'application : un seul module, une page d'animation ---------- */
   const PLAN = [
-    { n: 1, titre: 'Conductivité pendant un titrage', desc: 'Les ions dans le bécher, loi de Kohlrausch, allure de σ = f(V)',
+    { n: 1, titre: 'Conductivité pendant un titrage', desc: 'Les ions dans le bécher, loi de Kohlrausch, allure de σ = f(V)',
       parties: [{ nom: 'Animation', simulation: 'module_1_animation', noms: { simulation: 'Animation : conductivité pendant un titrage' } }] },
   ];
   if (window.SOM) SOM.init({ nom: 'Titrage conductimétrique', id: 'titrage-conductimetrique', plan: PLAN });

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : fiche récapitulative — Titrages</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/titrage.css">
+<link rel="stylesheet" href="../../titrage-conductimetrique/modules/tc.css">
+<link rel="stylesheet" href="ti.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../titrage-conductimetrique/modules/tc.js"></script>
+<script src="ti.js"></script>
+<script src="../../assets/titrage.js"></script>
+<script src="graphes.js"></script>
+<script src="pentes.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 2 : une section par sous-module de cours (ancres du PLAN) */
+const { fr, demo, F, NB, equation, graphe, modele, INDIC, tangentesConstr, COUL, fmt } = TI;
+const P = TI.pentes;
+const MB = modele('ammoniaque-HCl'), K = tangentesConstr(MB.pH, 10), MN = modele('nitrique-soude-s');
+const lignes = Object.values(INDIC).map(i => `<tr><td>${i.nom}</td><td><span class="ti-indic" style="background:${i.cA}"></span> ${i.acide}</td><td>${i.zone}</td><td><span class="ti-indic" style="background:${i.cB}"></span> ${i.base}</td></tr>`).join('');
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 2 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Repérer l'équivalence</h2></div>
+
+  <section class="er-card" id="couleur">
+    <h3 class="cours-titre">Titrage colorimétrique</h3>
+    <div class="cle"><p><b>Espèce colorée</b>${NB}: permanganate (violet) titrant l'eau oxygénée${NB}: solution incolore avant l'équivalence, teinte rose qui persiste à l'équivalence.</p>
+      <p><b>Indicateur de fin de réaction</b>${NB}: empois d'amidon, bleu foncé tant qu'il reste du diiode${NB}; le bleu disparaît à l'équivalence.</p>
+      <p><b>Indicateur coloré</b> (acide-base)${NB}: sa zone de virage doit être dans le saut de pH.</p></div>
+    <div class="som-defile"><table class="som-tab"><thead><tr><th>Indicateur</th><th>Forme acide</th><th>Zone de virage</th><th>Forme basique</th></tr></thead><tbody>${lignes}</tbody></table></div>
+  </section>
+
+  <section class="er-card" id="ph">
+    <h3 class="cours-titre">Titrage pH-métrique</h3>
+    <div class="cle"><p>Équivalence${NB}: <b>saut de pH</b>. V<sub>éq</sub>${NB}: abscisse du point E (méthode des tangentes) ou de l'extrémum de la dérivée dpH/dV.</p></div>
+    <ol class="er-liste"><li>tangente sur l'arrondi avant le saut${NB};</li><li>tangente parallèle sur l'autre arrondi${NB};</li><li>perpendiculaire commune, son milieu${NB};</li><li>parallèle passant par ce milieu${NB}: elle coupe la courbe en E.</li></ol>
+    ${graphe({ courbes: [{ f: MB.pH }], droites: [{ x1: 0, y1: K.b1, x2: 20, y2: K.b1 + 20 * K.m }, { x1: 0, y1: K.b2, x2: 20, y2: K.b2 + 20 * K.m }, { x1: 0, y1: K.bm, x2: 20, y2: K.bm + 20 * K.m, tirets: true }], points: [{ x: K.vE, y: K.pE, txt: 'E' }], verticales: [{ x: K.vE, txt: 'V<tspan font-size="8" dy="3">éq</tspan>' }] })}
+  </section>
+
+  <section class="er-card" id="conductimetrie">
+    <h3 class="cours-titre">Titrage conductimétrique</h3>
+    <div class="cle"><p>σ = f(V)${NB}: deux portions de droites${NB}; V<sub>éq</sub> à leur <b>intersection</b>. L'eau distillée ajoutée limite la dilution et ne change pas les quantités de matière (relation avec le volume prélevé).</p></div>
+    ${graphe({ courbes: [{ pts: TI.points(MN.sigma, 0, 20, 1), marques: true, ep: 0.01 }], droites: [{ x1: 0, y1: MN.sigma(0), x2: 12, y2: MN.sigma(0) + 3 * (MN.sigma(4) - MN.sigma(0)) }, { x1: 8, y1: MN.sigma(20) - 3 * (MN.sigma(20) - MN.sigma(16)), x2: 20, y2: MN.sigma(20) }], y: { nom: 'σ (mS·m<tspan font-size="8" dy="-4">−1</tspan><tspan dy="4">)</tspan>', min: 0, max: 450, pas: 50, dec: 0 }, verticales: [{ x: 10, txt: 'V<tspan font-size="8" dy="3">éq</tspan>' }] })}
+  </section>
+
+  <section class="er-card" id="pentes">
+    <h3 class="cours-titre">Interpréter le changement de pente</h3>
+    <div class="cle"><ol class="er-liste"><li>Schéma avec tous les ions, équation.</li><li>Loi de Kohlrausch (ions seulement).</li><li>Tableau${NB}: ↗ augmente, ↘ diminue, = constante, 0 reste nulle${NB}; λ barré si la concentration est constante ou nulle.</li><li>Coefficient directeur = somme des λ non barrés (+ si ↗, − si ↘)${NB}: signe et comparaison des pentes.</li></ol></div>
+    <p>Acide éthanoïque titré par la soude${NB}: ${P.loi(P.titrage('ethanoique'))}</p>
+    ${P.tableau(P.titrage('ethanoique'))}
+    <p>Avant${NB}: 9,1 > 0, σ croissante${NB}; après${NB}: 25 > 9,1, σ croissante avec une pente plus forte.</p>
+  </section>
+
+  <div class="er-actions som-fiche-liens">
+    <a class="btn-secondary" href="module_2a_cours.html">Revoir les cours</a>
+    <a class="btn-secondary" href="module_2_simulation.html">Simulateur${NB}: titrages</a>
+    <a class="btn-primary" href="module_2_questions.html">Questions sur l'équivalence →</a>
+  </div>`;
+TI.menu('fiche_2');
+</script>
+</body>
+</html>

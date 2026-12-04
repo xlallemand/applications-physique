@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : cours, titrage conductimétrique — Titrages</title>
+<meta name="description" content="Conductimètre, σ = f(V) en deux droites, volume équivalent à l'intersection, eau distillée ajoutée pour limiter la dilution.">
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="ti.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="ti.js"></script>
+<script src="../../assets/titrage.js"></script>
+<script src="graphes.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · COURS 3 / 4</span>
+    <h2 class="er-titre">Titrage conductimétrique</h2>
+    <p class="er-contexte">On mesure la conductivité σ du bécher après chaque ajout. La courbe σ = f(V) est formée de <b>deux portions de droites</b> : V<sub>éq</sub> est l'abscisse de leur <b>intersection</b>.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+const { exemple, hasard, melanger } = COURS;
+const { fr, demo, F, NB, MOLL, equation, graphe, modele, INDIC, saut, indicateurAdapte, becher, COUL, fmt } = TI;
+
+/* ============================================================
+   Cours 2c : titrage conductimétrique.
+   1. Montage (conductimètre), σ = f(V) : deux portions de droites, V_éq à l'intersection.
+   2. Eau distillée ajoutée : les quantités de matière ne changent pas, la relation à l'équivalence
+      utilise le volume prélevé à la pipette.
+   ============================================================ */
+const { partieIntersection } = TI;
+const MN = modele('nitrique-soude-s');
+
+function etape1(c_) {
+  const carte = c_.carte('1. Deux droites qui se coupent');
+  const pts = TI.points(MN.sigma, 0, 20, 1);
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>On verse la solution titrante mL par mL en mesurant la <b>conductivité σ</b> du bécher avec un <b>conductimètre</b>. Les points s'alignent sur <b>deux droites</b>${NB}: la pente change à l'équivalence. V<sub>éq</sub> est l'abscisse du <b>point d'intersection</b> des deux droites.</p></div>
+      ${TI.schema({ titreBur: 'Burette', titreBec: 'Bécher + cellule du conductimètre', bur: ['solution titrante'], bec: ['solution titrée (+ eau distillée)', 'cellule conductimétrique', 'agitation'], petit: true })}
+      ${graphe({ courbes: [{ pts, marques: true, ep: 0.01 }], droites: [{ x1: 0, y1: MN.sigma(0), x2: 12, y2: MN.sigma(0) + 12 * (MN.sigma(4) - MN.sigma(0)) / 4 }, { x1: 8, y1: MN.sigma(20) - 12 * (MN.sigma(20) - MN.sigma(16)) / 4, x2: 20, y2: MN.sigma(20) }],
+        y: { nom: 'σ (mS·m<tspan font-size="8" dy="-4">−1</tspan><tspan dy="4">)</tspan>', min: 0, max: 450, pas: 50, dec: 0 }, verticales: [{ x: 10, txt: 'V<tspan font-size="8" dy="3">éq</tspan>' }], titre: 'Acide nitrique titré par la soude' })}
+      <p>On trace chaque droite au plus près des points (sans relier les points), puis on lit l'abscisse de l'intersection.</p>
+    </div>`);
+  const veq = hasard([8.4, 9.6, 11.2, 12.4]), id = hasard(['ammoniaque-HCl-s', 'nitrique-soude-s', 'ethanoique-soude-s']);
+  const m = modele(id, { veq }), P = TI.points(m.sigma, 0, 20, 1).map(p => [p[0], +(p[1] * (1 + (Math.random() - 0.5) * 0.01)).toFixed(1)]);
+  c_.aToi(carte, [{ titre: 'Trouver l\'intersection', enonce: `<p>${TI.TITRAGES[id].nom.charAt(0).toUpperCase() + TI.TITRAGES[id].nom.slice(1)}.</p>`, parties: [partieIntersection(P, veq)].map(TI.versCours) }]);
+  return carte;
+}
+
+function etape2(c_) {
+  const carte = c_.carte('2. Pourquoi ajouter de l\'eau distillée${NB}?'.replace('${NB}', NB));
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>On ajoute souvent <b>beaucoup d'eau distillée</b> dans le bécher (≈ 200 mL)${NB}: le volume versé change peu le volume total, la dilution est négligeable et les points sont bien alignés.</p>
+        <p>L'eau ne change <b>pas les quantités de matière</b>${NB}: dans la relation à l'équivalence, on utilise le volume <b>prélevé à la pipette</b>, pas le volume total.</p></div>
+    </div>
+    ${exemple(`<p>On prélève V<sub>0</sub> = 20,0 mL d'une solution de chlorure de sodium, on ajoute 200 mL d'eau, puis on titre par le nitrate d'argent (c = 2,0 × 10<sup>−2</sup> ${MOLL})${NB}: V<sub>éq</sub> = 11,4 mL.</p>
+      ${demo([`${fr('n<sub>Ag⁺</sub>', 1)} = ${fr('n<sub>Cl⁻</sub>', 1)}`, `⟺ c${NB}×${NB}V<sub>éq</sub> = c<sub>0</sub>${NB}×${NB}V<sub>0</sub>`, `⟺ c<sub>0</sub> = ${fr(`c${NB}×${NB}V<sub>éq</sub>`, 'V<sub>0</sub>')}`, `= ${fr('2,0 × 10<sup>−2</sup> × 11,4', '20,0')}`, `≈ 1,1 × 10<sup>−2</sup> ${MOLL}`, '> V<sub>0</sub> = 20,0 mL${NB}: les 200 mL d\'eau ne comptent pas'.replace('${NB}', NB)])}`)}`);
+  const V0 = hasard([10.0, 20.0]), c = hasard([1.0e-2, 2.0e-2]), veq = hasard([8.6, 10.8, 12.2, 14.4]), Ve = hasard([150, 200]);
+  const c0 = c * veq / V0;
+  c_.aToi(carte, [{ titre: 'Avec de l\'eau ajoutée', enonce: `<p>On prélève ${fmt(V0, 1)} mL d'acide chlorhydrique, on ajoute ${Ve} mL d'eau distillée et on titre par la soude de concentration ${TI.sci(c, 2)} ${MOLL}. L'intersection des droites donne V<sub>éq</sub> = ${fmt(veq, 1)} mL.</p>`, parties: [
+    { type: 'sci', q: 'Calcule la concentration de l\'acide chlorhydrique prélevé.', label: 'c<sub>a</sub> =', valeur: c0, cs: 2, rel: .02, unite: MOLL, calc: true,
+      diag: v => (TI.proche(v, c * veq / (V0 + Ve), .03) || TI.proche(v, c * veq / Ve, .03) ? `L'eau ajoutée ne change pas la quantité d'acide${NB}: divise par le volume prélevé (${fmt(V0, 1)} mL).` : TI.proche(v, c * V0 / veq, .03) ? 'V<sub>éq</sub> et le volume prélevé sont échangés.' : 'Écris la relation à l\'équivalence, puis isole c<sub>a</sub>.').replace('${NB}', NB),
+      solution: demo([`c${NB}×${NB}V<sub>éq</sub> = c<sub>a</sub>${NB}×${NB}V<sub>a</sub>`, `⟺ c<sub>a</sub> = ${fr(`c${NB}×${NB}V<sub>éq</sub>`, 'V<sub>a</sub>')}`, `= ${fr(`${TI.sci(c, 2)} × ${fmt(veq, 1)}`, fmt(V0, 1))}`, `≈ ${TI.sci(c0, 2)} ${MOLL}`]) }].map(TI.versCours) }]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Titrage conductimétrique${NB}: σ = f(V) est formée de deux portions de droites${NB}; V<sub>éq</sub> est l'abscisse de leur intersection.</p></div>
+    <div class="cle"><p>L'eau distillée ajoutée limite la dilution${NB}; elle ne change pas les quantités de matière (relation avec le volume prélevé à la pipette).</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2d_cours.html">Cours suivant : interpréter le changement de pente →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#conductimetrie">Fiche récapitulative</a></div>`.replace(/\$\{NB\}/g, NB));
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+TI.menu('module_2c_cours');
+</script>
+</body>
+</html>

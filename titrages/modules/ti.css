@@ -1,0 +1,668 @@
+/* ============================================================
+   Styles de l'application « Méthodes physiques d'analyse » (Terminale
+   spécialité). Questions, écritures, étiquettes à placer, grilles de
+   choix et page sur un écran repris de mecanique-fluides/modules/mf.css.
+   Complète assets/theme.css, equilibrer-reactions/modules/er.css
+   (cartes, boutons, écrans de fin), assets/sommaire.css et
+   assets/cours.css.
+   ============================================================ */
+
+
+
+.er-page button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.er-page p { margin: 0; }
+sub, sup { font-size: .7em; line-height: 0; }
+
+/* (blocs communs avec l'application « pH » : cours, « À toi », questions, graphiques, exercices) */
+/* ---------- Cours ---------- */
+.er-etape .cle { margin: 12px 0; }
+.cle p + p, .cours-bloc p + p, .cours-exemple p + p { margin-top: 8px; }
+.cours-bloc { margin: 0 0 12px; }
+.cours-bloc .cle { margin: 12px 0 0; }
+.cours-exemple { line-height: 1.6; }
+.cours-exemple-t { font-size: .8rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px !important; }
+.ph-formule { text-align: center; font-size: 1.35rem; font-weight: 700; margin: 10px 0 !important; color: var(--ink); line-height: 1.5; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.ph-formule.grand { font-size: 1.6rem; }
+@media (max-width: 480px) { .ph-formule { font-size: 1.12rem; } .ph-formule.grand { font-size: 1.3rem; } }
+.ph-calc { font-size: 1.1rem; line-height: 2.1; font-variant-numeric: tabular-nums; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.ph-calc .c { color: var(--accent-ink); font-weight: 800; }
+@media (max-width: 480px) { .ph-calc { font-size: 1rem; } }
+.ph-r { color: var(--accent-ink); font-weight: 800; }
+.ph-lien-app {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  background: var(--cle-bg); border-radius: 16px; padding: 10px 12px 10px 16px; margin: 14px 0;
+}
+.ph-lien-app p { font-size: .92rem; color: var(--ink); font-weight: 600; }
+.ph-lien-app a { text-decoration: none; }
+.er-retour a { color: var(--accent-ink); font-weight: 700; }   /* lien dans un indice (ex. trigonométrie, Cinématique) : couleur du thème */
+.ph-grille2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 640px) { .ph-grille2 { grid-template-columns: 1fr; } }
+.ph-tableau { border-collapse: collapse; margin: 10px auto; font-variant-numeric: tabular-nums; }
+.ph-tableau th, .ph-tableau td { border: 1.5px solid var(--paper-3); padding: 6px 12px; text-align: center; white-space: nowrap; }
+.ph-tableau th { background: var(--paper); font-weight: 700; }
+.ph-defile { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+@media (max-width: 480px) { .ph-tableau th, .ph-tableau td { padding: 5px 7px; font-size: .9rem; } }
+
+
+/* ---------- Questions ---------- */
+.ph-enonce { margin-bottom: 12px; line-height: 1.55; }
+.ph-partie + .ph-partie { margin-top: 16px; padding-top: 14px; border-top: 1.5px dashed var(--paper-3); }
+.ph-partie-q { font-weight: 700; color: var(--ink); margin-bottom: 10px !important; line-height: 1.5; }
+.ph-partie-aide { margin-top: 10px; }
+.ph-partie-aide .btn-small { color: var(--ink-2); }
+.ph-msg { margin-top: 10px !important; font-size: .92rem; color: var(--ink-2); font-weight: 600; }
+.ph-ok { margin-top: 8px !important; color: var(--success-text); font-weight: 800; }
+.ph-actions-partie { margin-top: 10px; }
+.ph-bilan { margin-top: 16px; }
+.ph-solution { line-height: 1.6; }
+.ph-solution .ph-calc { font-size: 1.02rem; line-height: 1.9; }
+.ph-question .er-consigne { margin-bottom: 8px !important; }
+
+/* Choix */
+.ph-choix { display: flex; flex-wrap: wrap; gap: 8px; }
+.ph-choix-col { flex-direction: column; align-items: stretch; }
+.ph-choix button { min-height: 46px; text-align: left; line-height: 1.4; border-radius: 16px; padding: 10px 18px; }
+.ph-choix button:disabled { cursor: default; opacity: 1; }
+.ph-choix button.juste { box-shadow: inset 0 0 0 2px var(--success); background: var(--success-bg); color: var(--success-text); }
+.ph-choix button.faux { box-shadow: inset 0 0 0 2px var(--danger); background: var(--danger-bg); color: var(--danger-text); }
+.ph-choix svg { display: block; width: 150px; max-width: 100%; height: auto; }
+
+/* Valeur numérique */
+.ph-valeur { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.ph-lab { font-size: 1.15rem; font-weight: 800; color: var(--ink); white-space: nowrap; }
+.ph-unite { font-size: 1.1rem; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.ph-champ-box { display: inline-flex; align-items: center; gap: 4px; }
+.ph-champ {
+  width: 120px; font: inherit; font-size: 1.15rem; font-weight: 800; text-align: center; padding: 9px 8px;
+  border: none; border-radius: 12px; box-shadow: inset 0 0 0 1.5px var(--paper-3); background: var(--sheet); color: var(--ink);
+  -webkit-appearance: none; appearance: none;
+}
+.ph-champ:focus { outline: none; box-shadow: inset 0 0 0 2px var(--accent); }
+.ph-champ:disabled { background: var(--paper); color: var(--ink); -webkit-text-fill-color: var(--ink); opacity: 1; }
+.ph-champ-box.petit .ph-champ { width: 78px; font-size: 1.05rem; padding: 8px 6px; }
+.ph-pm {
+  width: 38px; height: 42px; flex-shrink: 0; border: none; border-radius: 12px; cursor: pointer;
+  background: var(--paper); color: var(--ink); font: inherit; font-size: 1.1rem; font-weight: 800;
+}
+.ph-pm:disabled { opacity: .35; cursor: default; }
+.ph-champ-box.petit .ph-pm { width: 32px; height: 38px; font-size: 1rem; }
+.ph-sci { display: inline-flex; align-items: flex-start; flex-wrap: nowrap; gap: 3px; max-width: 100%; }
+.ph-sci .ph-champ-box.petit .ph-champ { width: 74px; }
+.ph-x10 { font-size: 1.15rem; font-weight: 800; align-self: center; white-space: nowrap; }
+.ph-exposant { margin-top: -16px; }
+.ph-exposant .ph-champ { width: 58px; font-size: 16px; padding: 6px 4px; }
+.ph-exposant .ph-pm { width: 30px; height: 34px; font-size: .95rem; }
+@media (max-width: 400px) {
+  .ph-champ-box.petit .ph-champ, .ph-sci .ph-champ-box.petit .ph-champ { width: 64px; }
+  .ph-exposant .ph-champ { width: 48px; }
+  .ph-champ-box.petit .ph-pm { width: 28px; }
+  .ph-exposant .ph-pm { width: 26px; }
+  .ph-x10 { font-size: 1.05rem; }
+}
+
+/* ---------- Graphiques ---------- */
+.ph-graphe { display: block; width: 100%; height: auto; max-width: 640px; margin: 8px auto; touch-action: pan-y; }
+.ph-grille { stroke: var(--paper-3); stroke-width: 1; stroke-dasharray: 3 4; }
+.ph-axe { stroke: var(--ink); stroke-width: 1.6; }
+.ph-fleche { fill: var(--ink); }
+.ph-graduation { font: 600 13px var(--font-sans); fill: var(--ink-2); }
+.ph-axe-nom { font: 700 14px var(--font-sans); fill: var(--ink); }
+.ph-courbe { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; }
+.ph-pointille { stroke: var(--accent-ink); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.ph-point { fill: var(--accent-ink); }
+.ph-point-mobile { fill: var(--sheet); stroke: var(--accent-ink); stroke-width: 3; }
+.ph-lecture { stroke: var(--accent-ink); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.ph-zone-rouge { fill: var(--danger-bg); }
+.ph-theo { stroke: var(--danger); stroke-width: 2; stroke-dasharray: 7 5; fill: none; }
+.ph-mesure { fill: none; stroke: var(--accent-ink); stroke-width: 2.5; }
+.ph-croix { stroke: var(--accent-ink); stroke-width: 2.5; }
+.ph-txt-rouge { font: 700 13px var(--font-sans); fill: var(--danger-text); }
+.ph-txt-bleu { font: 700 13px var(--font-sans); fill: var(--accent-ink); }
+.ph-curseur { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
+.ph-curseur input[type="range"] { flex: 1; min-width: 200px; accent-color: var(--accent); height: 32px; }
+.ph-lecture-txt { background: var(--sheet); border-radius: 14px; padding: 8px 14px; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 220px; text-align: center; }
+.ph-mini-graphe { display: block; }
+
+/* ---------- Exercices (module 6) ---------- */
+.ph-ex-groupe { margin-bottom: 18px; }
+.ph-ex-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
+.ph-ex-carte {
+  display: flex; align-items: center; gap: 12px; text-align: left; width: 100%;
+  background: var(--paper); border: none; border-radius: 18px; padding: 14px 16px; cursor: pointer; font: inherit; color: var(--ink);
+  transition: background .15s;
+}
+.ph-ex-carte:hover { background: var(--paper-2); }
+.ph-ex-num { flex-shrink: 0; min-width: 40px; height: 40px; border-radius: 999px; display: grid; place-items: center; background: var(--cle-bg); color: var(--accent-ink); font-weight: 800; font-size: .85rem; padding: 0 6px; }
+.ph-ex-carte.fait .ph-ex-num { background: var(--success-bg); color: var(--success-text); }
+.ph-ex-titre { font-weight: 800; line-height: 1.25; }
+.ph-ex-desc { font-size: .85rem; color: var(--ink-2); margin-top: 2px; line-height: 1.35; }
+.ph-ex-score { font-size: .78rem; font-weight: 700; color: var(--success-text); margin-top: 3px; }
+.ph-contexte { background: var(--cle-bg); border-color: var(--cle-line); }
+.ph-contexte .er-contexte { color: var(--ink); }
+.ph-donnees { margin-top: 8px !important; font-size: .92rem; color: var(--ink-2); line-height: 1.55; }
+.ph-ex-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }
+.ph-retour-liste { border: none; background: none; font: 700 .9rem var(--font-sans); color: var(--ink-2); cursor: pointer; padding: 6px 0; }
+.ph-retour-liste:hover { color: var(--ink); }
+/* ---------- Saisies propres à l'application ---------- */
+.ph-partie-fig:empty, .ph-atoi-fig:empty { display: none; }
+.ph-partie-fig, .ph-atoi-fig { margin: 4px 0 10px; }
+.ph-champ-box.ko .ph-champ { box-shadow: inset 0 0 0 2px var(--danger); background: var(--danger-bg); }
+
+/* expression à trous */
+.ti-gab { gap: 8px 6px; }
+.ti-gab-txt { font-size: 1.15rem; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.ti-gab .ph-champ-box.petit .ph-champ { width: 60px; }
+.ti-gab-grp { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+@media (max-width: 400px) { .ti-gab .ph-champ-box.petit .ph-champ { width: 50px; } .ti-gab { gap: 8px 4px; } }
+
+/* graphiques et figures */
+.ti-image { margin: 4px 0 12px; }
+.ti-image img { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; border-radius: 14px; }
+.ti-fig { display: block; width: 100%; height: auto; margin: 8px auto; }
+.ti-fig text { font-family: var(--font-sans); }
+.ti-attention { background: var(--danger-bg); border-radius: 18px; padding: 14px 18px; margin: 12px 0; }
+.ti-attention .cle-titre { color: var(--danger-text); }
+
+/* « Bilan » (exemples du cours trouvés par l'élève) */
+.ti-complete { margin-top: 8px !important; padding: 8px 12px; border-radius: 12px; background: var(--sheet); font-weight: 600; }
+.ti-complete b:first-child { color: var(--accent-ink); }
+
+/* fractions sur deux étages (BF.fr) */
+.fr { display: inline-flex; flex-direction: column; align-items: stretch; text-align: center; vertical-align: middle; line-height: 1.15; margin: 0 .12em; font-size: .92em; }   /* stretch : le trait (bord du numérateur) a la largeur du plus long des deux termes */
+.fr > span:first-child { border-bottom: 1.5px solid currentColor; padding: 0 .2em .05em; }
+.fr > span:last-child { padding: .05em .2em 0; }
+.ph-formule .fr, .ph-calc .fr { font-size: .85em; }
+/* racine carrée (CU.rac) : le signe √ (SVG étiré) prend la hauteur du contenu et rejoint la barre,
+   bord haut du contenu, sans espace entre le signe et la barre (comme energie-cinetique) */
+.racine { --rac-ep: 1.5px; display: inline-flex; align-items: stretch; vertical-align: baseline; white-space: nowrap; margin: 0 .05em; }
+.racine-signe { position: relative; flex: none; width: .62em; }
+.racine-signe svg { position: absolute; left: 0; top: calc(var(--rac-ep) / 2); width: 100%; height: calc(100% - var(--rac-ep) / 2); overflow: visible;
+  fill: none; stroke: currentColor; stroke-width: var(--rac-ep); stroke-linejoin: round; stroke-linecap: round; }
+.racine-sous { align-self: baseline; border-top: var(--rac-ep) solid currentColor; padding: .12em .15em 0 .12em; }
+.racine-lu { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ti-nobr { white-space: nowrap; display: inline-block; }
+
+/* tableaux du cours */
+.ti-tab { border-collapse: collapse; margin: 10px auto; font-variant-numeric: tabular-nums; }
+.ti-tab th, .ti-tab td { border: 1.5px solid var(--paper-3); padding: 7px 12px; text-align: center; }
+.ti-tab th { background: var(--paper); font-weight: 700; }
+.ti-tab td.vide { color: var(--ink-3); }
+.ti-tab tr.inutile td { color: var(--ink-3); background: repeating-linear-gradient(135deg, transparent 0 6px, var(--paper) 6px 12px); }
+.ti-tab td.trouve { background: var(--success-bg); color: var(--success-text); font-weight: 800; }
+.ti-defile { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+@media (max-width: 480px) { .ti-tab th, .ti-tab td { padding: 5px 7px; font-size: .92rem; } }
+
+/* ---------- Écritures vectorielles et repère (repris de cinematique/modules/cin.css) ---------- */
+/* ---------- Écritures vectorielles ---------- */
+/* nom de vecteur surmonté d'une flèche */
+.vec-nom { position: relative; display: inline-block; min-width: .62em; padding-top: .32em; line-height: 1; text-align: center; }
+.vec-nom::before { content: ''; position: absolute; left: 0; right: .02em; top: .1em; border-top: .09em solid currentColor; }
+.vec-nom::after {
+  content: ''; position: absolute; right: .01em; top: -.005em; width: .23em; height: .23em; box-sizing: border-box;
+  border-top: .09em solid currentColor; border-right: .09em solid currentColor; transform: rotate(45deg);
+}
+/* coordonnées en colonne, entre parenthèses */
+.vcol {
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  vertical-align: middle; position: relative; padding: .12em .55em; margin: 0 .08em;
+  line-height: 1.12; font-variant-numeric: tabular-nums;
+}
+.vcol::before, .vcol::after { content: ''; position: absolute; top: 0; bottom: 0; width: .45em; }
+.vcol::before { left: 0; border-left: .09em solid currentColor; border-radius: 50%; }
+.vcol::after { right: 0; border-right: .09em solid currentColor; border-radius: 50%; }
+
+/* ---------- Repère et vecteurs (modules/vecteurs.js) ---------- */
+.vec-bloc { margin-top: 10px; }
+.vec-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.vec-chip {
+  display: inline-flex; align-items: center; min-height: 52px; padding: 6px 14px;
+  border: none; border-radius: 16px; background: var(--paper); color: var(--ink);
+  font: inherit; font-size: 1.05rem; font-weight: 600; cursor: pointer; transition: background .15s, box-shadow .15s;
+}
+.vec-chip:hover { background: var(--paper-2); }
+.vec-chip.place { background: var(--sheet); box-shadow: inset 0 0 0 1.5px var(--paper-3); }
+.vec-chip.actif { background: var(--cle-bg); box-shadow: inset 0 0 0 2px var(--accent); }
+.vec-chip.ok { background: var(--success-bg); box-shadow: inset 0 0 0 2px var(--success); color: var(--success-text); cursor: default; }
+.vec-chip.ko { background: var(--danger-bg); box-shadow: inset 0 0 0 2px var(--danger); color: var(--danger-text); }
+.vec-chip.ko.actif { box-shadow: inset 0 0 0 2px var(--danger), 0 0 0 3px var(--cle-line); }
+
+.vec-cadre { position: relative; display: flex; justify-content: center; }
+/* smartphone : le repère prend aussi la marge intérieure de la carte */
+@media (max-width: 480px) { .vec-cadre { margin: 0 -12px; } .ph-atoi .vec-cadre { margin: 0 -8px; } }
+.vec-svg {
+  display: block; max-width: 100%; height: auto; font-family: var(--font-sans); outline: none; border-radius: 4px;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+}
+.vec-svg:focus-visible { box-shadow: 0 0 0 3px var(--cle-line); }
+.vec-svg.mode-toucher { touch-action: manipulation; cursor: crosshair; }
+.vec-poignee { touch-action: none; cursor: grab; }
+.vec-svg.glisse, .vec-svg.glisse .vec-poignee { cursor: grabbing; }
+.vec-anneau { animation: vec-pulse 1.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes vec-pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.6); opacity: .3; } }
+@media (prefers-reduced-motion: reduce) { .vec-anneau { animation: none; } }
+
+/* valeur représentée par le vecteur en cours de tracé */
+.vec-valeur { margin: 0 0 8px !important; text-align: center; font-size: 1.02rem; font-weight: 600; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.vec-valeur b { color: var(--accent-ink); font-weight: 800; }
+
+/* flèches pour déplacer la pointe d'un carreau */
+.vec-pad { display: grid; grid-template-columns: repeat(3, 58px); grid-template-rows: repeat(2, 50px); gap: 6px; justify-content: center; margin-top: 10px; }
+.vec-pad button {
+  border: none; border-radius: 14px; background: var(--paper); color: var(--ink); cursor: pointer;
+  font: 800 1.35rem/1 var(--font-sans); transition: background .12s; -webkit-user-select: none; user-select: none;
+}
+.vec-pad button:hover { background: var(--paper-2); }
+.vec-pad button:active { background: var(--paper-3); }
+.vec-pad [data-d="h"] { grid-column: 2; grid-row: 1; }
+.vec-pad [data-d="g"] { grid-column: 1; grid-row: 2; }
+.vec-pad [data-d="b"] { grid-column: 2; grid-row: 2; }
+.vec-pad [data-d="d"] { grid-column: 3; grid-row: 2; }
+
+.vec-astuce { min-height: 0; margin-top: 8px !important; font-size: .92rem; color: var(--ink-2); font-weight: 600; text-align: center; line-height: 1.45; }
+.vec-astuce:empty { display: none; }
+
+.ti-fig svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+
+/* ============================================================
+   PAGES SUR UN ÉCRAN (animation, atelier)
+   ============================================================ */
+.er-page.ti-sim-page { max-width: none; padding: 10px; }
+.ti-sim { display: flex; flex-direction: column; gap: 10px; height: calc(100vh - 36px); height: calc(100dvh - 36px); min-height: 560px; }
+.ti-sim-tete { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0; padding: 8px 16px; }
+.ti-sim-titre { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 14px; min-width: 0; }
+.ti-sim-titre .er-badge { margin: 0; }
+.ti-sim-titre .er-titre { margin: 0; font-size: 1.15rem; }
+.ti-sim-corps { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 10px; }
+.ti-sim-scene { margin: 0; padding: 10px 12px; min-height: 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.ti-sim-bande { font-size: .88rem; color: var(--ink-2); line-height: 1.35; }
+.ti-sim-bande b { color: var(--ink); }
+.ti-sim-fig { position: relative; flex: 1 1 0; min-height: 150px; min-width: 0; }
+.ti-sim-fig > svg { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.ti-sim-bas { display: flex; flex-direction: column; gap: 4px; }
+.ti-sim-msg:empty { display: none; }
+.ti-sim-msg-in { padding: 6px 12px; border-radius: 14px; font-size: .88rem; line-height: 1.4; }
+.ti-sim-panneau { margin: 0; padding: 10px 12px; min-height: 0; display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+.ti-sim-onglets { display: flex; gap: 4px; padding: 3px; background: var(--paper-2); border-radius: 999px; flex-shrink: 0; }
+.ti-sim-onglets button[role="tab"] { flex: 1 1 0; min-width: 0; min-height: 38px; border: none; border-radius: 999px; background: transparent; font: inherit; font-size: .85rem; font-weight: 800; color: var(--ink-2); cursor: pointer; padding: 2px 4px; }
+.ti-sim-onglets button[aria-selected="true"] { background: var(--sheet); color: var(--accent-ink); box-shadow: inset 0 0 0 2px var(--accent); }
+.ti-sim-onglets button[data-tel] { display: none; }
+.ti-sim-onglets .pe-bouton { flex: 0 0 auto; min-height: 38px; padding: 0 10px; }
+.ti-sim-blocs { flex: 1 1 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+.ti-sim-bloc { display: none; flex-direction: column; gap: 8px; }
+.ti-sim-bloc.actif { display: flex; }
+.ti-sim-bloc.actif + .ti-sim-bloc.actif { border-top: 1px solid var(--line); padding-top: 10px; }
+.ti-sim button, .ti-sim a { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.ti-sim-onglets button:focus-visible, .ti-seg button:focus-visible, .ti-puce:focus-visible, .ti-gf-chip:focus-visible, .ti-gf-pad button:focus-visible, .ti-gf-svg:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ti-lab { font-size: .85rem; font-weight: 800; color: var(--ink-2); }
+.ti-ligne { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+.ti-pm { display: inline-flex; align-items: center; gap: 8px; }
+.ti-pm .btn-secondary { min-width: 44px; min-height: 44px; padding: 0; font-size: 1.15rem; }
+.ti-pm b { min-width: 76px; text-align: center; font-variant-numeric: tabular-nums; }
+/* boutons à choix (segments) */
+.ti-seg { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.ti-seg button { min-height: 44px; padding: 4px 12px; border: none; border-radius: 999px; background: var(--paper); color: var(--ink-2); font: 800 .85rem var(--font-sans); cursor: pointer; }
+.ti-seg button[aria-pressed="true"] { background: var(--cle-bg); color: var(--accent-ink); box-shadow: inset 0 0 0 2px var(--accent); }
+.ti-objets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ti-objets button { padding: 4px 2px; font-size: .8rem; }
+/* animation : lecture, pause… */
+.ti-anim-ctrl { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ti-anim-ctrl .btn-primary, .ti-anim-ctrl .btn-secondary { min-height: 44px; padding: 6px 14px; }
+.ti-lire { min-width: 118px; }
+.ti-anim-mvt { font-size: .92rem; line-height: 1.35; }
+.ti-anim-mvt b { color: var(--accent-ink); }
+/* défis */
+.ti-defis-puces { display: flex; flex-wrap: wrap; gap: 5px; }
+.ti-puce { width: 36px; height: 36px; border: none; border-radius: 50%; background: var(--paper); color: var(--ink); font: 800 .85rem var(--font-sans); cursor: pointer; padding: 0; }
+.ti-puce[aria-selected="true"] { background: var(--cle-bg); box-shadow: inset 0 0 0 2px var(--accent); color: var(--accent-ink); }
+.ti-puce.fait { background: var(--success-bg); color: var(--success-text); }
+.ti-puce.fait[aria-selected="true"] { box-shadow: inset 0 0 0 2px var(--success); }
+.ti-defi-t { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-size: .88rem; line-height: 1.4; }
+.ti-essayer { min-height: 40px; }
+.ti-defis-bilan:empty { display: none; }
+.ti-bilan { display: flex; flex-direction: column; gap: 8px; font-size: .88rem; line-height: 1.4; }
+.ti-bilan .cle { margin: 0; padding: 8px 12px; }
+.ti-bilan .cle p + p { margin-top: 4px; }
+
+/* écran d'ordinateur peu haut : tout se resserre */
+@media (min-width: 900px) and (max-height: 760px) {
+  .ti-sim { gap: 8px; }
+  .ti-sim-tete { padding: 5px 14px; }
+  .ti-sim-corps { gap: 8px; }
+  .ti-sim-scene { padding: 8px 10px; gap: 4px; }
+  .ti-sim-panneau { padding: 8px 10px; gap: 6px; }
+  .ti-sim-msg-in { padding: 5px 10px; font-size: .84rem; }
+}
+
+/* téléphone et tablette : figure en haut, panneau à onglets dessous */
+@media (max-width: 899px) {
+  .er-page.ti-sim-page { padding: 8px; }
+  .ti-sim { height: calc(100vh - 54px - 32px); height: calc(100dvh - 54px - 32px); min-height: 600px; gap: 6px; }   /* 54 px : bandeau du sommaire */
+  .ti-sim-tete { display: none; }
+  .ti-sim-corps { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) 300px; gap: 6px; }
+  .ti-sim-scene { padding: 6px 8px; gap: 4px; }
+  .ti-sim-bande { font-size: .76rem; line-height: 1.3; }
+  .ti-sim-fig { min-height: 140px; }
+  .ti-sim-msg-in { padding: 4px 9px; font-size: .8rem; line-height: 1.32; }
+  .ti-sim-panneau { padding: 6px 8px; gap: 6px; }
+  .ti-sim-onglets button[role="tab"] { min-height: 36px; font-size: .8rem; }
+  .ti-sim-onglets button[data-tel] { display: block; }
+  .ti-sim-onglets button[data-ordi] { display: none; }
+  .ti-anim-ctrl { gap: 4px; }
+  .ti-anim-ctrl .btn-primary, .ti-anim-ctrl .btn-secondary { min-height: 40px; padding: 4px 10px; font-size: .84rem; }
+  .ti-lire { min-width: 96px; }
+  .ti-seg button { min-height: 40px; padding: 4px 10px; font-size: .8rem; }
+  .ti-anim-mvt { font-size: .8rem; }
+  .ti-defi-t { font-size: .8rem; }
+  .ti-bilan { font-size: .74rem; gap: 4px; line-height: 1.3; }
+  .ti-bilan .cle { padding: 5px 9px; }
+  .ti-sim:has([data-s="bilan"].actif) .ti-sim-msg { display: none; }
+}
+@media (max-width: 899px) {
+  html.pe-actif .ti-sim { height: calc(100vh - 32px); height: calc(100dvh - 32px); }
+}
+@media (max-width: 400px) {
+}
+
+/* ---------- Exercices : question complexe (ex. 16) ---------- */
+.ti-complexe { display: flex; flex-direction: column; gap: 8px; }
+.ti-complexe-etapes { border-top: 1.5px dashed var(--paper-3); padding-top: 8px; }
+.ti-graphe { display: block; width: 100%; max-width: 420px; height: auto; margin: 6px auto; background: var(--sheet); border-radius: 12px; }
+
+/* ============================================================
+   PROPRE À L'APPLICATION
+   ============================================================ */
+/* système avec une accolade (TI.sys) : l'accolade suit la hauteur des lignes */
+.ti-sys { display: inline-flex; align-items: stretch; vertical-align: middle; gap: .3em; margin: .15em 0; }
+.ti-acc { display: flex; flex-direction: column; width: .55em; flex-shrink: 0; }
+.ti-acc svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ti-acc path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.ti-acc i { flex: 1; margin-left: calc(50% - .8px); border-left: 1.6px solid currentColor; }
+.ti-sys-l { display: flex; flex-direction: column; justify-content: center; gap: 2px; text-align: left; }
+.crs-calc .ti-sys, .ph-calc .ti-sys { line-height: 1.5; }
+.ti-encadre { display: inline-block; padding: 2px 8px; border: 1.5px solid var(--accent-ink); border-radius: 8px; }
+.crs-defile, .ti-defile { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* petites figures (TI.svg) */
+.ti-fig-cadre { display: flex; justify-content: center; margin: 6px 0 10px; }
+.ti-figure { display: block; width: 100%; height: auto; background: var(--sheet); border-radius: 14px; touch-action: pan-y; font-family: var(--font-sans); }
+.ti-figs2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: center; }
+@media (max-width: 700px) { .ti-figs2 { grid-template-columns: 1fr; } }
+.ti-petit { font-size: .85em; color: var(--ink-2); }
+.ti-ok { color: var(--success-text); }
+.ti-methode { margin: 6px 0 0 1.3em; padding: 0; display: flex; flex-direction: column; gap: 4px; line-height: 1.45; }
+.ti-methode li::marker { font-weight: 800; color: var(--accent-ink); }
+.ti-video { margin: 8px 0; padding: 8px 12px; border-radius: 12px; background: var(--paper); font-size: .9rem; }
+.ti-video a { color: var(--accent-ink); font-weight: 700; }
+.som-tab td { white-space: normal; }
+.ti-tab-g td:first-child { text-align: left; }
+.ti-tab-g td { white-space: normal; text-align: left; }
+
+/* pages sur un écran : valeurs, curseurs, graphique, lecture */
+.ti-reglage { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ti-reglage-l { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; font-size: .85rem; font-weight: 800; color: var(--ink-2); }
+.ti-reglage-l b { color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+.ti-reglage input[type="range"] { width: 100%; margin: 0; height: 30px; accent-color: var(--accent); touch-action: pan-y; }
+.ti-reglages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; }
+.ti-valeurs { font-size: .86rem; line-height: 1.45; font-variant-numeric: tabular-nums; }
+.ti-valeurs p + p { margin-top: 2px; }
+.ti-valeurs b { color: var(--accent-ink); }
+.ti-eqs { font-size: .9rem; line-height: 1.5; overflow-x: auto; }
+.ti-mini { width: 100%; height: auto; display: block; background: var(--sheet); border-radius: 10px; box-shadow: inset 0 0 0 1px var(--line); }
+.ti-cocher { display: flex; align-items: center; gap: 8px; font-size: .86rem; font-weight: 700; color: var(--ink-2); min-height: 36px; cursor: pointer; }
+.ti-cocher input { width: 20px; height: 20px; accent-color: var(--accent); }
+.ti-sim-svg text { font-family: var(--font-sans); }
+.ti-tableau-v { border-collapse: collapse; font-size: .82rem; font-variant-numeric: tabular-nums; width: 100%; }
+.ti-tableau-v th, .ti-tableau-v td { border: 1px solid var(--paper-3); padding: 2px 6px; text-align: center; white-space: nowrap; }
+.ti-tableau-v th { background: var(--paper); }
+@media (max-width: 899px) {
+  .ti-reglage-l { font-size: .78rem; }
+  .ti-reglage input[type="range"] { height: 26px; }
+  .ti-valeurs { font-size: .76rem; line-height: 1.3; }
+  .ti-eqs { font-size: .78rem; line-height: 1.35; }
+  .ti-cocher { font-size: .78rem; min-height: 32px; }
+  .ti-tableau-v { font-size: .72rem; }
+}
+.ti-at-champs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: .9rem; }
+.ti-at-champs .ph-champ-box { margin: 0; }
+.ti-at-champs .btn-small { min-height: 40px; }
+.ti-masse { margin: 0; padding: 8px 12px; font-size: .86rem; display: flex; flex-direction: column; gap: 6px; }
+.ti-vif { color: var(--accent-ink); background: var(--cle-bg); border-radius: 6px; padding: 0 4px; }
+
+/* applications côte à côte (cours sur l'effet Venturi) */
+.ti-applis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 700px) { .ti-applis { grid-template-columns: 1fr; } }
+.ti-appli { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px 10px; background: var(--sheet); }
+.ti-appli p { font-size: .94em; }
+
+/* ---------- Démonstrations et résolutions d'équations (TI.demo) : une étape par ligne ---------- */
+.ti-demo { margin: 10px 0; padding: 10px 16px; border-left: 4px solid var(--cle-line); border-radius: 4px 12px 12px 4px;
+  background: var(--sheet); font-size: 1.1rem; line-height: 1.55; font-variant-numeric: tabular-nums; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.cours-exemple .ti-demo, .crs-solution .ti-demo, .som-fiche .ti-demo { background: var(--paper); }
+.er-etape .ti-demo p, .ti-demo p { margin: 0; padding: 4px 0; }
+.ti-demo .ti-demo-suite { padding-left: 1.8em; }
+.ti-demo p:not(.ti-demo-com) { white-space: nowrap; }   /* une égalité ne se coupe pas : le bloc défile s'il le faut */
+.ti-demo .ti-demo-com { color: var(--ink-2); font-size: .95rem; padding-top: 8px; }
+.ti-demo .c { color: var(--accent-ink); font-weight: 800; }
+.ti-demo .fr { font-size: .95em; }
+@media (max-width: 480px) { .ti-demo { font-size: 1rem; padding: 8px 10px; } .ti-demo .ti-demo-suite { padding-left: 1.1em; } }
+
+
+
+/* ============================================================
+   PROPRE À « MÉTHODES PHYSIQUES D'ANALYSE »
+   ============================================================ */
+/* table de spectroscopie IR (TI.tableIRHTML) */
+.ti-tir { border-collapse: collapse; margin: 10px auto; font-size: .88rem; line-height: 1.3; }
+.ti-tir th, .ti-tir td { border: 1px solid var(--paper-3); padding: 5px 8px; text-align: left; vertical-align: middle; }
+.ti-tir th { background: var(--paper); font-weight: 700; }
+.ti-tir td.ti-tir-n { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 700; }
+.ti-tir td.ti-tir-r { font-size: .8rem; color: var(--ink-2); }
+.ti-tir tr.ti-tir-ald td { background: var(--warning-bg); }
+.ti-tir .ti-tir-note { font-size: .92em; font-weight: 700; color: var(--warning-text); }
+.ti-tir-bouton { margin: 8px 0; }
+.ti-tir-bouton > div { margin-top: 6px; }
+.ti-tir-c { font-size: .76rem; margin: 0; width: 100%; }
+.ti-tir-c th, .ti-tir-c td { padding: 4px 5px; }
+.ti-tir-b tbody tr { cursor: pointer; }
+.ti-tir-b tbody tr:hover { background: var(--paper); }
+.ti-tir-b tbody tr:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.ti-tir-b tbody tr.ti-attribuee td { font-weight: 700; }
+.cours-bloc .ti-defile { background: var(--sheet); border-radius: 10px; }
+.ti-ir { touch-action: pan-y; }
+.ti-cercle .ti-sect { cursor: pointer; }
+.ti-cercle .ti-sect:focus-visible { outline: none; stroke: var(--ink); stroke-width: 3; }
+
+/* ---------- Atelier des spectres IR (module_1_simulation) ---------- */
+.ti-sits .ti-court { display: none; }
+.ti-ir-bas { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.ti-ir-lect { flex: 1 1 220px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: .9rem; min-height: 44px; }
+.ti-ir-lect .ph-champ-box { width: 6.5em; }
+.ti-sim .ti-tir { margin: 0; width: 100%; font-size: .8rem; }
+.ti-sim .ti-tir th, .ti-sim .ti-tir td { padding: 4px 6px; }
+.ti-cands { display: flex; flex-wrap: wrap; gap: 8px; }
+.ti-cand { flex: 1 1 130px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px; border: 2px solid var(--line); border-radius: 12px; background: var(--sheet); font: 700 .82rem var(--font-sans); color: var(--ink); cursor: pointer; }
+.ti-cand:hover { border-color: var(--accent); }
+.ti-cand:disabled { opacity: .45; cursor: default; }
+@media (max-width: 1100px) { .ti-sits .ti-long { display: none; } .ti-sits .ti-court { display: inline; } }
+@media (max-width: 899px) {
+  .ti-sits button { min-height: 34px; padding: 2px 8px; }
+  .ti-ir-lect { font-size: .8rem; min-height: 36px; flex-basis: 100%; order: -1; }
+  .ti-ir-bas .ti-pm .btn-secondary { min-width: 38px; min-height: 38px; }
+}
+.ti-cocher[hidden] { display: none; }
+.ti-nw { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.ti-molc { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; }
+.ti-molc .orga-defile { max-width: 100%; }
+.ti-molc-seul { display: flex; margin: 6px auto; }
+
+/* ---------- Grille de choix (une ligne par élément), reprise de mouvements-rotation ---------- */
+.ti-grille { display: flex; flex-direction: column; gap: 8px; }
+.ti-grille-l { background: var(--paper); border-radius: 16px; padding: 10px 12px; transition: background .15s, box-shadow .15s; }
+.ti-grille-l.ok { background: var(--success-bg); box-shadow: inset 0 0 0 2px var(--success); }
+.ti-grille-l.ko { background: var(--danger-bg); box-shadow: inset 0 0 0 2px var(--danger); }
+.ti-grille-nom { font-weight: 800; margin-bottom: 8px; line-height: 1.4; }
+.ti-grille-ch { display: flex; flex-wrap: wrap; gap: 6px; }
+.ti-grille-b {
+  min-height: 46px; padding: 8px 16px; border: none; border-radius: 999px; background: var(--sheet); color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px var(--paper-3); font: 700 .95rem var(--font-sans); cursor: pointer; transition: background .15s, box-shadow .15s;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.ti-grille-b:hover:not(:disabled) { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.ti-grille-b[aria-pressed="true"] { background: var(--ink); color: var(--sheet); box-shadow: none; }
+.ti-grille-l.ok .ti-grille-b[aria-pressed="true"] { background: var(--success-text); }
+.ti-grille-b:disabled { cursor: default; }
+.ti-grille-b:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ti-grille-apres { margin-top: 8px; padding-top: 8px; border-top: 1.5px dashed var(--paper-3); }
+.ti-fiche-ir { margin: 10px 0; }
+.ti-cercle-zone { display: flex; justify-content: center; }
+.ti-icoul { display: block; margin: 8px 0 4px; font-weight: 400; }
+.ti-icoul-i { display: block; margin-top: 8px; padding: 8px 12px; border-left: 3px solid var(--cle-line); background: var(--cle-bg); border-radius: 8px; }
+.ti-icoul-i[hidden] { display: none; }
+.ti-icoul-t { display: block; margin: 0 0 6px; }
+.ti-cercle-l { text-align: center; margin: 6px 0 0; }
+.ti-pastille { display: inline-block; width: 1em; height: 1em; border-radius: 50%; vertical-align: -.15em; margin-left: 4px; box-shadow: inset 0 0 0 1px var(--line); }
+.ti-etapes { padding-left: 1.3em; margin: 8px 0; } .ti-etapes li { margin: 6px 0; line-height: 1.45; }
+
+/* ---------- Simulateur : droite d'étalonnage (module_3_simulation) ---------- */
+.ti-eq-ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.ti-eq { flex: 1 1 260px; font-size: .95rem; line-height: 1.4; }
+.ti-etalons { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.ti-etalon { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 6px 10px; border: 2px solid var(--line); border-radius: 12px; background: var(--sheet); font: 600 .8rem var(--font-sans); color: var(--ink-2); cursor: pointer; text-align: left; }
+.ti-etalon b { color: var(--accent-ink); font-size: .85rem; }
+.ti-etalon.fait { background: var(--paper); cursor: default; }
+.ti-etalon.fait b { color: var(--ink); }
+.ti-etalon.conc { border-style: dashed; }
+.ti-inc-l { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 6px 0; }
+.ti-inc-l .ph-champ-box { width: 6em; }
+@media (max-width: 899px) {
+  .ti-eq { font-size: .8rem; flex-basis: 100%; order: -1; }
+  .ti-etalons { grid-template-columns: 1fr 1fr 1fr; }
+  .ti-etalon { padding: 4px 6px; font-size: .72rem; }
+}
+@media (max-width: 899px) { .ti-sim-bande > .ti-petit { display: none; } }
+
+/* ============================================================
+   TITRAGES : schéma du titrage, étiquettes, équation, relation
+   ============================================================ */
+/* schéma : dessin à gauche, deux cadres reliés à droite, centrés sur les traits (burette 32 %, bécher 82 % de la hauteur) */
+.ti-sch { display: flex; align-items: stretch; max-width: 470px; margin: 0 auto 10px; width: 100%; height: 270px; }
+.ti-sch-svg { display: block; flex: 0 0 auto; height: 100%; width: auto; }
+.ti-sch-cadres { position: relative; flex: 1 1 auto; min-width: 0; }
+.ti-sch-cadre { position: absolute; left: 0; right: 0; transform: translateY(-50%); border: 2px solid var(--ink); border-radius: 12px; padding: 5px 10px; background: var(--sheet); min-height: 70px; display: flex; flex-direction: column; gap: 2px; transition: background .15s, border-color .15s; }
+.ti-sch-bur { top: 32%; } .ti-sch-bec { top: 82%; }
+.ti-sch-cadre[data-r] { border-style: dashed; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.ti-sch-cadre[data-r]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ti-sch-t { margin: 0; font-size: .72rem; font-weight: 800; letter-spacing: .02em; text-transform: uppercase; color: var(--ink-2); }
+.ti-sch-l p { margin: 0; font-size: .93rem; font-weight: 700; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.ti-sch-bur .ti-sch-l p { color: var(--accent-ink); }
+.ti-en-choix .ti-sch-cadre[data-r], .ti-sch-cadre.sc-over { border-color: var(--accent); background: var(--cle-bg); }
+.ti-sch-cadre.ko { border-color: var(--danger); background: var(--danger-bg); }
+.ti-sim-fig .ti-sch { position: absolute; inset: 0; height: auto; max-width: 600px; margin: 0 auto; }
+
+/* étiquettes (données, espèces) */
+.ti-chip {
+  display: inline-block; line-height: 30px; min-height: 40px; padding: 4px 12px; margin: 2px 1px; vertical-align: middle;
+  border: none; border-radius: 999px; background: var(--cle-bg); color: var(--accent-ink); box-shadow: inset 0 0 0 1.5px var(--cle-line);
+  font: inherit; font-size: .95rem; font-weight: 800; cursor: grab; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none; user-select: none; font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.ti-chip.esp { background: var(--paper); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--paper-3); }
+.ti-chip.choisie { box-shadow: inset 0 0 0 2.5px var(--accent); background: var(--sheet); }
+.ti-chip.posee, .ti-chip:disabled { opacity: .45; cursor: default; box-shadow: none; }
+.ti-chip.dragging { opacity: .35; }
+.ti-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ti-enonce-txt { margin: 0 0 6px; line-height: 1.75; font-size: .95rem; }
+.ti-pal-t { margin: 4px 0 0; font-size: .82rem; font-weight: 800; color: var(--ink-2); }
+.ti-pal { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 6px; }
+.ti-petit { font-size: .84rem; color: var(--ink-2); line-height: 1.4; margin: 4px 0; }
+.ti-gris { color: var(--ink-2); font-style: italic; font-weight: 500; }
+.ti-pz { margin-bottom: 8px; }
+
+/* équation à écrire */
+.ti-eqb { display: flex; flex-direction: column; gap: 6px; }
+.ti-eqb-cote { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: .86rem; font-weight: 700; color: var(--ink-2); }
+.ti-seg-b { min-height: 38px; padding: 4px 14px; border: none; border-radius: 999px; background: var(--paper); color: var(--ink-2); font: inherit; font-weight: 800; cursor: pointer; touch-action: manipulation; }
+.ti-seg-b[aria-pressed="true"] { background: var(--sheet); color: var(--accent-ink); box-shadow: inset 0 0 0 2px var(--accent); }
+.ti-eqb .ti-chip { cursor: pointer; }
+.ti-eqb-ligne { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 6px; border-radius: 14px; background: var(--paper); }
+.ti-eqb-m { flex: 1 1 140px; min-height: 50px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 4px 6px; border-radius: 12px; border: 2px dashed var(--paper-3); background: var(--sheet); cursor: pointer; }
+.ti-eqb-m.actif { border-color: var(--accent); }
+.ti-eqb-fini .ti-eqb-m { border-style: solid; border-color: var(--success); }
+.ti-eqb-fl { font-size: 1.3rem; font-weight: 800; }
+.ti-eqb-plus { font-weight: 800; color: var(--ink-2); }
+.ti-eqb-vide { color: var(--ink-3); font-style: italic; font-size: .88rem; }
+.ti-eqb-t { display: inline-flex; align-items: center; gap: 2px; padding: 2px 4px; border-radius: 10px; background: var(--paper); font-variant-numeric: tabular-nums; }
+.ti-eqb-t > b { min-width: 14px; text-align: center; }
+.ti-eqb-f { font-weight: 700; font-size: 1.02rem; padding: 0 2px; }
+.ti-eqb-k, .ti-eqb-x { width: 30px; height: 34px; border: none; border-radius: 8px; background: var(--sheet); color: var(--ink); font: 800 1rem var(--font-sans); cursor: pointer; padding: 0; touch-action: manipulation; }
+.ti-eqb-x { color: var(--ink-2); }
+.ti-eqb-fini .ti-eqb-k, .ti-eqb-fini .ti-eqb-x { display: none; }
+.ti-eq { white-space: nowrap; font-weight: 700; }
+
+/* remplacer n par c × V */
+.ti-cv { display: flex; flex-direction: column; gap: 6px; }
+.ti-cv-rel { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 1.1rem; padding: 8px; border-radius: 14px; background: var(--paper); }
+.ti-cv-rel .fr > span:first-child { padding-bottom: 4px; }
+.ti-cv-slot { display: inline-flex; align-items: center; justify-content: center; min-width: 88px; min-height: 40px; padding: 2px 8px; border-radius: 10px; border: 2px dashed var(--accent); background: var(--sheet); cursor: pointer; font-weight: 700; }
+.ti-cv-slot.ok { border-style: solid; border-color: var(--success); background: var(--success-bg); color: var(--success-text); }
+.ti-cv-slot.sc-over { background: var(--cle-bg); }
+.ti-cv-eg { font-weight: 800; }
+.ti-rel { font-size: 1.1rem; }
+
+/* atelier sur un écran : pastilles des situations, copie */
+.ti-situ { gap: 4px; }
+.ti-puce.ti-puce-l { width: auto; min-width: 44px; height: 36px; border-radius: 999px; padding: 0 10px; font-size: .8rem; }
+.ti-copie { font-size: .9rem; line-height: 1.4; border-top: 1px solid var(--line); padding-top: 4px; }
+.ti-copie p { margin: 2px 0; }
+.ti-copie .fr { font-size: .85em; }
+.ti-sim-bloc .ph-partie { margin: 0 0 8px; }
+.ti-etapes { margin: 6px 0 0; padding-left: 1.2em; }
+.ti-etapes li { margin: 3px 0; }
+@media (max-width: 899px) {
+  .ti-sim-fig .ti-sch-cadre { min-height: 50px; padding: 2px 8px; }
+  .ti-sim-fig .ti-sch-l p { font-size: .82rem; }
+  .ti-copie { font-size: .8rem; }
+}
+@media (max-width: 899px) { .ti-situ { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .ti-situ .ti-puce { flex-shrink: 0; } }
+
+/* ---------- graphiques y = f(V) (graphes.js) ---------- */
+.ti-graphe { display: block; width: 100%; height: auto; margin: 0 auto; background: var(--sheet); border-radius: 14px; font-family: var(--font-sans); }
+.ti-graphe-t { margin: 0 0 4px; font-weight: 700; font-size: .9rem; text-align: center; }
+.ti-becher { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; font-size: .82rem; font-weight: 600; text-align: center; max-width: 120px; vertical-align: top; }
+.ti-bechers { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin: 10px 0; }
+.ti-indic { display: inline-block; width: 14px; height: 14px; border-radius: 4px; border: 1px solid var(--ink-3, #8d8f94); vertical-align: -2px; margin: 0 2px; }
+.ti-graphe-cadre { margin: 10px 0; }
+/* outils de repérage de TITRAGE dans une question (tangentes, dérivée) */
+.ti-ttr { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 14px; align-items: start; }
+.ti-ttr-c .ttr-courbe { aspect-ratio: 4 / 3; max-height: 62vh; }
+@media (max-width: 899px) { .ti-ttr { grid-template-columns: 1fr; } }
+.ti-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 899px) { .ti-2col { grid-template-columns: 1fr; } }
+/* tableau de la méthode des pentes (classes de titrage-conductimetrique/modules/tc.css) */
+.ti-tab-pentes { max-width: 720px; margin: 8px auto; background: var(--sheet); }
+.ti-pour-vite { border: 2px dashed var(--paper-3); border-radius: 14px; padding: 10px 14px; margin: 12px 0; }
+.ti-pour-vite > p:first-child { margin-top: 0; }
+.ti-inter svg { max-width: 640px; }
+.ti-inter-v { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.ti-inter-in { width: 6em; font: inherit; padding: 6px 8px; border: 1.5px solid var(--paper-3); border-radius: 10px; }
+.ti-inter-v[hidden] { display: none; }
+/* simulateur de titrages (simulateur.js) */
+.ti-ts-bande { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ti-ts-sel select { font: inherit; font-size: .9rem; padding: 6px 8px; border-radius: 10px; border: 1.5px solid var(--paper-3); background: var(--sheet); max-width: 100%; }
+.ti-ts { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(150px, 36%) minmax(0, 1fr); gap: 8px; }
+.ti-ts.seul { grid-template-columns: 1fr; }
+.ti-ts-m, .ti-ts-c { min-height: 0; min-width: 0; display: flex; }
+.ti-ts-m .ttr-montage, .ti-ts-c .ttr-courbe { flex: 1; width: 100%; height: 100%; }
+.ti-ts-cmd { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.ti-ts-v { margin: 6px 0; }
+.ti-ts-l { margin: 4px 0; font-weight: 700; font-size: .9rem; }
+.ti-ts-ps { display: flex; flex-wrap: wrap; gap: 6px; }
+.ti-ts-p { font: inherit; font-size: .85rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--paper-3); background: var(--sheet); cursor: pointer; touch-action: manipulation; }
+.ti-ts-p[aria-pressed="true"] { border-color: var(--accent); background: var(--cle-bg); color: var(--accent-ink); }
+@media (max-width: 899px) { .ti-ts { grid-template-columns: minmax(110px, 34%) minmax(0, 1fr); } }
+
+/* question complexe des exercices (« Je ne sais pas par où commencer ») */
+.ti-complexe { display: flex; flex-direction: column; gap: 8px; }
+.ti-complexe-etapes { border-top: 1.5px dashed var(--paper-3); padding-top: 8px; }
+/* racines longues (incertitudes) : plus petites sur téléphone pour tenir dans la largeur */
+@media (max-width: 480px) { .ti-demo .racine, .crs-formule .racine, .er-contexte .racine { font-size: .8em; } }

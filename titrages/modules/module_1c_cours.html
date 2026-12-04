@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : cours, écrire la réaction de titrage — Titrages</title>
+<meta name="description" content="Réaction acide-base (échange de l'ion H⁺) et réaction d'oxydoréduction (combinaison des demi-équations) support d'un titrage.">
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="ti.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="ti.js"></script>
+<script src="atelier.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 1 · COURS 3 / 3</span>
+    <h2 class="er-titre">Écrire la réaction de titrage</h2>
+    <p class="er-contexte">Les deux réactifs sont les espèces écrites sur le schéma : celle de la burette et celle du bécher. Reste à trouver les <b>produits</b> et les <b>coefficients</b>.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 1c : écrire la réaction de titrage.
+   1. Acide-base : l'acide donne H⁺ à la base (rappel de l'outil d'échange du proton).
+   2. Oxydoréduction : on combine les demi-équations pour que les électrons se compensent.
+   « À toi » : l'éditeur d'équation de l'atelier (espèces, coefficients).
+   ============================================================ */
+const { exemple } = COURS;
+const { F, NB, equation, demo } = TI;
+const situ = nature => { let s; do { s = TI.situationHasard(); } while (s.nature !== nature); return s; };
+
+function etape1(c_) {
+  const carte = c_.carte('1. Réaction acide-base : l\'échange de H⁺');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Méthode.</b> 1. Repère l'acide (il donne H<sup>+</sup>) et la base (elle le reçoit). 2. Enlève un H à l'acide (charge − 1), ajoute un H à la base (charge + 1). 3. Vérifie la conservation des atomes et des charges.</p>
+        <p class="crs-formule">acide<sub>1</sub> + base<sub>2</sub> → base<sub>1</sub> + acide<sub>2</sub></p></div>
+      <div class="callout ph-lien-app"><p>Revois l'échange du proton atome par atome${NB}: <a href="../../transformations-acide-base/modules/module_2_manip.html" target="_blank" rel="noopener">Transformations acide-base ↗</a></p></div>
+    </div>
+    ${exemple(`<p>Ions éthanoate (bécher) titrés par l'acide chlorhydrique (burette)${NB}:</p>
+      ${demo(['> l\'acide est H<sub>3</sub>O<sup>+</sup>${NB}: il donne H<sup>+</sup> et devient H<sub>2</sub>O'.replace('${NB}', NB), '> la base CH<sub>3</sub>COO<sup>−</sup> reçoit H<sup>+</sup> et devient CH<sub>3</sub>COOH', equation([[1, 'H3O^+'], [1, 'CH3COO^-']], [[1, 'H2O'], [1, 'CH3COOH']]), '> atomes${NB}: C 2, H 6, O 3 de chaque côté${NB}; charges${NB}: 0 = 0'.replace(/\$\{NB\}/g, NB)])}`)}`);
+  const s1 = situ('ab'), s2 = situ('ab');
+  c_.aToi(carte, [s1, s2].map((s, i) => ({ titre: `Équation ${i + 1}`, enonce: `<p>Burette${NB}: ${s.bur.sol} (${F(s.bur.esp)})${NB}; bécher${NB}: ${s.bec.sol} (${F(s.bec.esp)}).</p>`,
+    parties: TI.atelier.parties(s, ['equation']).map(TI.versCours) })));
+  return carte;
+}
+
+function etape2(c_) {
+  const carte = c_.carte('2. Réaction d\'oxydoréduction');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Méthode.</b> Écris les deux demi-équations dans le sens où elles se font (l'oxydant capte des électrons, le réducteur en cède), multiplie-les pour que le nombre d'électrons soit le même, puis additionne${NB}: les électrons <b>n'apparaissent pas</b> dans l'équation.</p></div>
+      <div class="callout ph-lien-app"><p>Revois les demi-équations${NB}: <a href="../../oxydoreduction-spe/index.html" target="_blank" rel="noopener">Oxydoréduction ↗</a></p></div>
+    </div>
+    ${exemple(`<p>Ions thiosulfate titrés par le diiode. Couples I<sub>2</sub>/I<sup>−</sup> et S<sub>4</sub>O<sub>6</sub><sup>2−</sup>/S<sub>2</sub>O<sub>3</sub><sup>2−</sup>${NB}:</p>
+      ${demo(['I<sub>2</sub> + 2${NB}e<sup>−</sup> → 2${NB}I<sup>−</sup>'.replace(/\$\{NB\}/g, NB), '2${NB}S<sub>2</sub>O<sub>3</sub><sup>2−</sup> → S<sub>4</sub>O<sub>6</sub><sup>2−</sup> + 2${NB}e<sup>−</sup>'.replace(/\$\{NB\}/g, NB), '> 2 électrons de chaque côté${NB}: on additionne'.replace('${NB}', NB), equation([[1, 'I2'], [2, 'S2O3^2-']], [[2, 'I^-'], [1, 'S4O6^2-']])])}`)}`);
+  const s = situ('redox');
+  c_.aToi(carte, [{ titre: 'Équation d\'oxydoréduction', enonce: `<p>${s.enonce.replace(/\{(bur|bec)\.(c|V)\}/g, (m, r, g) => s[r][g].t)}</p>`,
+    parties: TI.atelier.parties(s, ['equation']).map(TI.versCours) }]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Réactifs${NB}: l'espèce de la burette et l'espèce du bécher (jamais un ion spectateur).</p></div>
+    <div class="cle"><p>Acide-base${NB}: l'acide donne H<sup>+</sup> à la base. Oxydoréduction${NB}: demi-équations combinées pour que les électrons se compensent. Toujours vérifier atomes et charges.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1_simulation.html">Atelier : schéma du titrage →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="module_1_questions.html">Questions</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#reaction">Fiche récapitulative</a></div>`.replace(/\$\{NB\}/g, NB));
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+TI.menu('module_1c_cours');
+</script>
+</body>
+</html>
