@@ -32,6 +32,10 @@
     { id: 's4', titre: 'Caisse tirée sur le sol, avec frottements', m: 2, mTxt: '2,0 kg', forces: [['P', '', [0, -4]], ['R', 'N', [0, 4]], ['F', '', [4, 0]], ['f', '', [-2, 0]]] },
     { id: 's5', titre: 'Deux forces obliques', m: 1, mTxt: '1,0 kg', forces: [['F', '1', [2, 3]], ['F', '2', [-4, 1]]] },
     { id: 's6', titre: 'Des forces qui se compensent', m: 4, mTxt: '4,0 kg', forces: [['F', '1', [4, 4]], ['F', '2', [0, -4]], ['F', '3', [-4, 0]]] },
+    { id: 's7', titre: 'Chute avec les frottements de l\'air', m: 1, mTxt: '1,0 kg', forces: [['P', '', [0, -5]], ['f', '', [0, 2]]] },
+    { id: 's8', titre: 'Luge tirée par une corde inclinée', m: 1, mTxt: '1,0 kg', forces: [['P', '', [0, -4]], ['R', 'N', [0, 2]], ['T', '', [4, 2]], ['f', '', [-2, 0]]] },
+    { id: 's9', titre: 'Trois forces sur un système très léger', m: .5, mTxt: '0,50 kg', forces: [['F', '1', [1, 2]], ['F', '2', [-2, 1]], ['F', '3', [2, -4]]] },
+    { id: 's10', titre: 'Fusée au décollage', m: 2, mTxt: '2,0 kg', forces: [['P', '', [0, -2]], ['F', '', [0, 6]]] },
   ];
   const COULS = { P: BF.COUL.P, R: BF.COUL.RN, f: BF.COUL.f };
   const QUAD = ['#d9480f', '#1971c2', '#5c940d', '#862e9c'];
@@ -118,7 +122,11 @@
         if (!p || (!p[0] && !p[1])) return;
         const col = st.ok[k] ? '#16a34a' : cl;
         s += fl(X(0), Y(0), X(p[0]), Y(p[1]), col, { ep: 3.4, lt: Math.max(10, u * .45) });
-        s += k === 'S' ? nom(X(p[0]) + (p[0] >= 0 ? 14 : -14), Y(p[1]) + (p[1] > 0 ? -6 : 18), n, '', col, { t }) : nom(X(p[0]) + (p[0] >= 0 ? -14 : 14), Y(p[1]) + (p[1] > 0 ? 22 : -8), n, '', col, { t });
+        // nom près de la pointe, de part et d'autre du vecteur : Σ F⃗ d'un côté, a⃗ de l'autre (jamais l'un sur l'autre)
+        const L = Math.hypot(p[0], p[1]), ux = p[0] / L, uy = -p[1] / L, cote = k === 'S' ? 1 : -1;
+        const nx = -uy * cote, ny = ux * cote, dist = t * .8 + Math.abs(nx) * (n.length * t * .31 + 2);
+        const cx = X(p[0]) - ux * u * .6 + nx * dist, cy = Y(p[1]) - uy * u * .6 + ny * dist;
+        s += nom(cx, cy + t * .35, n, '', col, { t });
       });
       const p = st.tip[sel];
       if (p) s += `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${u * .3}" fill="none" stroke="#5a3fc4" stroke-width="1.5" stroke-dasharray="3 2"/>`;

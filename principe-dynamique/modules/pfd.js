@@ -1584,14 +1584,14 @@
         { nom: 'Accélération et forces', slug: 'forces', cours: 'module_3e_cours', noms: { cours: 'Cours : accélération et forces' } },
         { nom: 'Accélération', questions: 'module_3_questions' }] },
     { n: 4, titre: 'Principe fondamental de la dynamique', desc: 'Σ <span class="vec-nom">F</span> = m <span class="vec-nom">a</span>, principe d\'inertie, résultante des forces', fiche: 'fiche_4',
-      // quatre sous-modules de cours, puis les questions et la fiche
+      // quatre sous-modules de cours, puis l'atelier, les questions et la fiche
       sousModules: true,
       parties: [
         { nom: 'Principe fondamental de la dynamique', slug: 'pfd', cours: 'module_4a_cours', noms: { cours: 'Cours : principe fondamental de la dynamique' } },
         { nom: 'Principe d\'inertie', slug: 'inertie', cours: 'module_4b_cours', noms: { cours: 'Cours : principe d\'inertie' } },
         { nom: 'Résultante des forces et accélération', slug: 'direction', cours: 'module_4c_cours', noms: { cours: 'Cours : résultante des forces et accélération' } },
         { nom: 'Méthode type', slug: 'methode', cours: 'module_4d_cours', noms: { cours: 'Cours : méthode type' } },
-        { nom: 'Principe fondamental de la dynamique', questions: 'module_4_questions' }] },
+        { nom: 'Principe fondamental de la dynamique', simulation: 'module_4_simulation', questions: 'module_4_questions', noms: { simulation: 'Atelier : somme des forces et accélération' } }] },
     { n: 5, titre: 'Exercices', desc: 'Exercices 1, 2, 3 et 5 à 19 de la feuille (p. 84-87), guidés pas à pas', exercices: 'module_5', exNom: 'Exercices 1 à 19', nbEx: 11 },
   ];
   window.SOM.init({ nom: 'Chapitre 6 : Principe fondamental de la dynamique', id: 'principe-dynamique', cleEx: 'principe-dynamique-exercices', plan: PLAN, flashcards: true });
