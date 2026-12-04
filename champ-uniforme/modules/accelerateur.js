@@ -157,7 +157,8 @@
         const x = px(sim.X[k]), sg = signeGrille(k) > 0 ? '+' : '−', yb = k % 2 === 0 ? yBusA : yBusB;
         d += `<line x1="${x}" y1="${ya - hG}" x2="${x}" y2="${ya - trou}" stroke="${ENCRE2}" stroke-width="${5 * z}"/><line x1="${x}" y1="${ya + trou}" x2="${x}" y2="${ya + hG}" stroke="${ENCRE2}" stroke-width="${5 * z}"/>`;
         d += `<line x1="${x}" y1="${ya + hG}" x2="${x}" y2="${yb}" stroke="${ENCRE3}" stroke-width="${fil}"/><circle cx="${x}" cy="${yb}" r="${3.5 * z}" fill="${ENCRE3}"/>`;
-        signes += txt(x, ya - hG - 9 * z, sg, { g: 800, c: vif ? COUL.v : ENCRE, t: (vif ? 22 : 17) * z, a: 'middle' });
+        // polarité inversée par rapport au départ : signes en rouge tant qu'elle le reste
+        signes += txt(x, ya - hG - 9 * z, sg, { g: 800, c: sim.sigma !== sim.s0 ? COUL.v : ENCRE, t: (vif ? 22 : 17) * z, a: 'middle' });
       }
       d += `<line x1="${px(0)}" y1="${yBusA}" x2="${px(sim.X[st.N - (st.N % 2)])}" y2="${yBusA}" stroke="${ENCRE3}" stroke-width="${fil}"/>`;
       // générateur : bornes reliées aux grilles paires (A) et impaires (B)
@@ -210,11 +211,14 @@
     function majBoutons() { $('lire').textContent = reduit ? '▶ Étape suivante' : st.joue ? '❚❚ Pause' : sim && sim.t > 0 && !sim.fin ? '▶ Reprendre' : '▶ Lecture'; }
     function arreter() { st.joue = false; if (raf) cancelAnimationFrame(raf); raf = null; majBoutons(); }
     // à × 1, la traversée du premier étage dure 2 s à l'écran
-    const echelle = () => (st.mode === 'freq' ? sim.T0 / 2 : sim.tau) / 2;
+    // durée simulée jouée par seconde réelle à × 1 ; en fréquence fixe, multipliée par √N pour que
+    // l'animation complète dure autant qu'en « inversion au bon moment » (N T₀/2 contre √N τ)
+    const echelle = () => st.mode === 'freq' ? sim.T0 / 4 * Math.sqrt(st.N) : sim.tau / 2;
     function boucle(ts) {
       const dtr = Math.min(.05, (ts - dernier) / 1000);
       dernier = ts;
-      const ev = avancer(dtr * st.vit * echelle());
+      const dts = dtr * st.vit * echelle();
+      const ev = avancer(dts);
       dessiner(ev.includes('inv'));
       if (c.zone.querySelector('[data-s="vit"].actif')) graphe();
       if (!sim.fin && st.joue) raf = requestAnimationFrame(boucle);
