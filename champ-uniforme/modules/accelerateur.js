@@ -157,7 +157,8 @@
         const x = px(sim.X[k]), sg = signeGrille(k) > 0 ? '+' : '−', yb = k % 2 === 0 ? yBusA : yBusB;
         d += `<line x1="${x}" y1="${ya - hG}" x2="${x}" y2="${ya - trou}" stroke="${ENCRE2}" stroke-width="${5 * z}"/><line x1="${x}" y1="${ya + trou}" x2="${x}" y2="${ya + hG}" stroke="${ENCRE2}" stroke-width="${5 * z}"/>`;
         d += `<line x1="${x}" y1="${ya + hG}" x2="${x}" y2="${yb}" stroke="${ENCRE3}" stroke-width="${fil}"/><circle cx="${x}" cy="${yb}" r="${3.5 * z}" fill="${ENCRE3}"/>`;
-        signes += txt(x, ya - hG - 9 * z, sg, { g: 800, c: vif ? COUL.v : ENCRE, t: (vif ? 22 : 17) * z, a: 'middle' });
+        // polarité inversée par rapport au départ : signes en rouge tant qu'elle le reste
+        signes += txt(x, ya - hG - 9 * z, sg, { g: 800, c: sim.sigma !== sim.s0 ? COUL.v : ENCRE, t: (vif ? 22 : 17) * z, a: 'middle' });
       }
       d += `<line x1="${px(0)}" y1="${yBusA}" x2="${px(sim.X[st.N - (st.N % 2)])}" y2="${yBusA}" stroke="${ENCRE3}" stroke-width="${fil}"/>`;
       // générateur : bornes reliées aux grilles paires (A) et impaires (B)
@@ -214,7 +215,11 @@
     function boucle(ts) {
       const dtr = Math.min(.05, (ts - dernier) / 1000);
       dernier = ts;
-      const ev = avancer(dtr * st.vit * echelle());
+      let dts = dtr * st.vit * echelle();
+      // fréquence fixe : les étages s'allongent avec la vitesse ; le pas de temps est réglé pour que la
+      // particule avance toujours à la même vitesse à l'écran (un étage moyen traversé en 2 s à × 1)
+      if (st.mode === 'freq') dts = dtr * st.vit * sim.X[st.N] / st.N / 2 / Math.max(Math.abs(sim.v), .3 * vTh(1));
+      const ev = avancer(dts);
       dessiner(ev.includes('inv'));
       if (c.zone.querySelector('[data-s="vit"].actif')) graphe();
       if (!sim.fin && st.joue) raf = requestAnimationFrame(boucle);
