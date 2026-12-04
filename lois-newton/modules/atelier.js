@@ -122,7 +122,11 @@
         if (!p || (!p[0] && !p[1])) return;
         const col = st.ok[k] ? '#16a34a' : cl;
         s += fl(X(0), Y(0), X(p[0]), Y(p[1]), col, { ep: 3.4, lt: Math.max(10, u * .45) });
-        s += k === 'S' ? nom(X(p[0]) + (p[0] >= 0 ? 14 : -14), Y(p[1]) + (p[1] > 0 ? -6 : 18), n, '', col, { t }) : nom(X(p[0]) + (p[0] >= 0 ? -14 : 14), Y(p[1]) + (p[1] > 0 ? 22 : -8), n, '', col, { t });
+        // nom près de la pointe, de part et d'autre du vecteur : Σ F⃗ d'un côté, a⃗ de l'autre (jamais l'un sur l'autre)
+        const L = Math.hypot(p[0], p[1]), ux = p[0] / L, uy = -p[1] / L, cote = k === 'S' ? 1 : -1;
+        const nx = -uy * cote, ny = ux * cote, dist = t * .8 + Math.abs(nx) * (n.length * t * .31 + 2);
+        const cx = X(p[0]) - ux * u * .6 + nx * dist, cy = Y(p[1]) - uy * u * .6 + ny * dist;
+        s += nom(cx, cy + t * .35, n, '', col, { t });
       });
       const p = st.tip[sel];
       if (p) s += `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${u * .3}" fill="none" stroke="#5a3fc4" stroke-width="1.5" stroke-dasharray="3 2"/>`;
