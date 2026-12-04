@@ -189,12 +189,13 @@
       if (st.ok[sel]) { c.message(`${n} est juste.`, 'ok'); return; }
       if (!bon[0] && !bon[1]) {
         c.message(`Les forces se compensent : ${SF} = ${V('0')}, donc ${V('a')} = ${V('0')}. Il n'y a rien à tracer : ${sel === 'S' ? 'la flèche revient au point G' : 'principe d\'inertie'}.`, 'ok');
-        reussir(sel); dessiner(); return;
+        reussir(sel); if (sel === 'S' && !st.ok.a) sel = 'a'; dessiner(); return;
       }
       if (!p || (!p[0] && !p[1])) { c.message(`Trace d'abord ${n} depuis G.`, 'refus'); return; }
       const colin = p[0] * bon[1] - p[1] * bon[0] === 0, memeSens = colin && p[0] * bon[0] + p[1] * bon[1] > 0;
       // Σ F⃗ : la pointe exacte ; a⃗ : toute longueur, même direction et même sens que Σ F⃗
-      if (sel === 'S' && p[0] === bon[0] && p[1] === bon[1]) { reussir('S'); dessiner(); return; }
+      // Σ F⃗ validé : on passe tout seul au tracé de a⃗
+      if (sel === 'S' && p[0] === bon[0] && p[1] === bon[1]) { reussir('S'); if (!st.ok.a) sel = 'a'; dessiner(); return; }
       if (sel === 'a' && memeSens) {
         const meme = p[0] === st.S[0] && p[1] === st.S[1];
         reussir('a', meme && autreLongueur(st.S) ? `<br><b>Attention</b> : il n'y a pas de raison que les flèches de ${SF} et de ${V('a')} aient la même longueur (ce ne sont pas les mêmes grandeurs). Une autre longueur aurait aussi convenu.` : '');
