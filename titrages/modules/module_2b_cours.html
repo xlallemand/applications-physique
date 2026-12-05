@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : cours, titrage pH-métrique — Titrages</title>
+<meta name="description" content="Montage, saut de pH à l'équivalence, méthode des tangentes et maximum (ou minimum) de la dérivée dpH/dV.">
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/titrage.css">
+<link rel="stylesheet" href="ti.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="ti.js"></script>
+<script src="../../assets/titrage.js"></script>
+<script src="graphes.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · COURS 2 / 4</span>
+    <h2 class="er-titre">Titrage pH-métrique</h2>
+    <p class="er-contexte">On mesure le pH du bécher après chaque ajout : l'équivalence se repère au <b>saut de pH</b>. On trouve V<sub>éq</sub> au milieu du saut, par la méthode des tangentes ou avec la courbe dérivée.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+const { exemple, hasard, melanger } = COURS;
+const { fr, demo, F, NB, MOLL, equation, graphe, modele, INDIC, saut, indicateurAdapte, becher, COUL, fmt } = TI;
+
+/* ============================================================
+   Cours 2b : titrage pH-métrique.
+   1. Montage, courbes pH = f(V) (pH qui augmente, pH qui diminue) ; équivalence = saut de pH.
+   2. Méthode des tangentes (construction, puis l'outil de TITRAGE sur une courbe tirée au hasard).
+   3. Courbe dérivée dpH/dV : extrémum à V_éq (outil de TITRAGE).
+   ============================================================ */
+const { tangentesConstr, partieOutil, mesures } = TI;
+const MA = modele('HCl-soude'), MB = modele('ammoniaque-HCl');
+
+function etape1(c_) {
+  const carte = c_.carte('1. Le saut de pH');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>On verse la solution titrante mL par mL (puis goutte à goutte près de l'équivalence) en mesurant le pH du bécher avec un <b>pH-mètre</b>. À l'équivalence, le pH varie brusquement${NB}: c'est le <b>saut de pH</b>. V<sub>éq</sub> est au milieu du saut.</p></div>
+      ${TI.schema({ titreBur: 'Burette', titreBec: 'Bécher + sonde du pH-mètre', bur: ['solution titrante'], bec: ['solution titrée', 'sonde pH-métrique', 'agitation'], petit: true })}
+      <div class="ti-2col">
+        ${graphe({ courbes: [{ f: MA.pH }], titre: 'Acide fort titré par une base forte${NB}: le pH augmente'.replace('${NB}', NB), verticales: [{ x: 10, txt: 'V<tspan font-size="8" dy="3">éq</tspan>' }] })}
+        ${graphe({ courbes: [{ f: MB.pH }], titre: 'Base faible titrée par un acide fort${NB}: le pH diminue'.replace('${NB}', NB), verticales: [{ x: 10, txt: 'V<tspan font-size="8" dy="3">éq</tspan>' }] })}
+      </div>
+    </div>`);
+  const id = hasard(['ethanoique-soude', 'soude-HCl', 'HCl-ammoniaque']), veq = hasard([8, 12, 14]);
+  const m = modele(id, { veq });
+  c_.aToi(carte, [{ titre: 'Lire la courbe', enonce: graphe({ courbes: [{ f: m.pH }], titre: TI.nomTitrage(id) }), parties: [
+    { type: 'choix', q: 'Vers quel volume se trouve l\'équivalence${NB}?'.replace('${NB}', NB), options: melanger([veq, veq - 4, veq + 4, 20].filter((v, i, a) => v > 0 && a.indexOf(v) === i)).map(v => ({ id: String(v), label: `${v} mL` })), bonne: String(veq),
+      indice: 'L\'équivalence est au milieu du saut de pH, là où la courbe est presque verticale.', solution: `<p>Le saut de pH est vers V = ${veq} mL${NB}: V<sub>éq</sub> ≈ ${veq} mL.</p>` },
+    { type: 'choix', q: 'Pendant ce titrage, le pH…', options: [{ id: 'm', label: 'augmente' }, { id: 'd', label: 'diminue' }], bonne: m.pH(20) > m.pH(0) ? 'm' : 'd',
+      indice: 'Compare le pH au début (V = 0) et à la fin.', solution: `<p>Le pH ${m.pH(20) > m.pH(0) ? 'augmente${NB}: on verse une base' : 'diminue${NB}: on verse un acide'}.</p>`.replace('${NB}', NB) }].map(TI.versCours) }]);
+  return carte;
+}
+
+function etape2(c_) {
+  const carte = c_.carte('2. La méthode des tangentes');
+  const K = tangentesConstr(MB.pH, 10);
+  // perpendiculaire commune, construite à l'échelle de l'écran
+  const extra = (X, Y) => {
+    const xa = K.v1 - 0.5, ya1 = K.m * xa + K.b1, ya2 = K.m * xa + K.b2;
+    const P1 = { x: X(xa), y: Y(ya1) }, d = { x: X(xa + 1) - X(xa), y: Y(ya1 + K.m) - Y(ya1) }, n0 = Math.hypot(d.x, d.y), u = { x: d.x / n0, y: d.y / n0 };
+    // pied de la perpendiculaire sur la 2e tangente
+    const Q = { x: X(xa), y: Y(ya2) }, t = (Q.x - P1.x) * u.x + (Q.y - P1.y) * u.y, P2 = { x: Q.x - t * u.x, y: Q.y - t * u.y };
+    const M = { x: (P1.x + P2.x) / 2, y: (P1.y + P2.y) / 2 };
+    return `<line x1="${P1.x}" y1="${P1.y}" x2="${P2.x}" y2="${P2.y}" stroke="${COUL.bec}" stroke-width="1.8"/><circle cx="${M.x}" cy="${M.y}" r="3.5" fill="${COUL.bec}"/>`;
+  };
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Méthode des tangentes.</b></p>
+        <ol class="er-liste"><li>Trace une tangente à la courbe sur l'arrondi avant le saut.</li><li>Trace la tangente parallèle sur l'arrondi après le saut.</li><li>Trace une perpendiculaire commune et marque son milieu.</li><li>Trace la parallèle aux deux tangentes passant par ce milieu${NB}: elle coupe la courbe au point d'équivalence E.</li><li>V<sub>éq</sub> est l'abscisse de E.</li></ol></div>
+      ${graphe({ courbes: [{ f: MB.pH }], droites: [{ x1: 0, y1: K.b1, x2: 20, y2: K.b1 + 20 * K.m }, { x1: 0, y1: K.b2, x2: 20, y2: K.b2 + 20 * K.m }, { x1: 0, y1: K.bm, x2: 20, y2: K.bm + 20 * K.m, tirets: true }],
+        extra, points: [{ x: K.vE, y: K.pE, txt: 'E' }], verticales: [{ x: K.vE, txt: `V<tspan font-size="8" dy="3">éq</tspan><tspan dy="-3"> ≈ ${fmt(K.vE, 1)} mL</tspan>` }], titre: `Construction sur la courbe de l'${TI.esp('ammoniaque')} titrée par l'${TI.esp('acide chlorhydrique')}` })}
+    </div>
+    <div class="callout ph-lien-app"><p>Entraîne-toi sur des mesures de TP${NB}: <a href="../../titrage-ph/modules/module_3a_equivalence.html">Repérer le volume équivalent ↗</a></p></div>`);
+  const id = hasard(['HCl-soude', 'ethanoique-soude', 'soude-HCl', 'ammoniaque-HCl']), veq = hasard([9.2, 10.6, 11.4, 12.8]);
+  const m = modele(id, { veq });
+  c_.aToi(carte, [{ titre: 'À toi de construire', enonce: `<p>${TI.nomTitrage(id)}${NB}: les mesures sont placées.</p>`, parties: [partieOutil(m.pH, veq, 'tangentes')].map(TI.versCours) }]);
+  return carte;
+}
+
+function etape3(c_) {
+  const carte = c_.carte('3. La courbe dérivée');
+  const pts = mesures(MA.pH, 10).map(p => [p[0] / 10, p[1]]);
+  const D = window.TITRAGE.outils.derivee(pts.map(p => p[0]), pts.map(p => p[1]));
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>Un logiciel (Regressi, tableur) calcule la <b>dérivée</b> dpH/dV${NB}: elle mesure la pente de la courbe. Elle est <b>extrémale à l'équivalence</b> (maximum si le pH augmente, minimum s'il diminue)${NB}: V<sub>éq</sub> est l'abscisse de ce pic.</p></div>
+      <div class="ti-2col">
+        ${graphe({ courbes: [{ pts, marques: true }], titre: 'pH = f(V)', verticales: [{ x: 10 }] })}
+        ${graphe({ courbes: [{ pts: pts.map((p, i) => [p[0], D[i]]), coul: COUL.constr, marques: true }], y: { nom: 'dpH/dV', min: 0, max: 30, pas: 5 }, titre: 'dpH/dV = f(V)', verticales: [{ x: 10, txt: 'V<tspan font-size="8" dy="3">éq</tspan>' }] })}
+      </div>
+      <p class="ti-petit">La précision dépend du pas des mesures près du saut${NB}: d'où les ajouts de 0,2 mL autour de l'équivalence.</p>
+    </div>
+    <div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Pourquoi un extrémum au milieu du saut${NB}?</b> La dérivée dpH/dV en un point est le <b>coefficient directeur de la tangente</b> à la courbe en ce point${NB}: elle mesure la pente de la courbe.</p>
+        <ul class="er-liste"><li>Loin de l'équivalence, la courbe est presque plate${NB}: la tangente est presque horizontale, la dérivée est proche de 0.</li>
+          <li>Au milieu du saut, la courbe est la plus raide${NB}: la tangente est la plus pentue, la dérivée est extrémale.</li>
+          <li>Titrage d'un acide (le pH augmente)${NB}: coefficients directeurs positifs, <b>maximum</b>. Titrage d'une base (le pH diminue)${NB}: coefficients directeurs négatifs, <b>minimum</b>.</li></ul></div>
+      <p><b>Animation.</b> Déplace la tangente le long de la courbe (curseur, ou fais glisser le point), puis reporte la valeur de la dérivée sur le graphique du bas. Recommence en plusieurs points, loin du saut et dans le saut.</p>
+      ${TI.outil(TI.animDerivee)}
+    </div>`);
+  const id = hasard(['HCl-soude', 'ethanoique-soude', 'soude-HCl', 'ammoniaque-HCl']), veq = hasard([8.6, 9.4, 12.2, 13.0]);
+  const m = modele(id, { veq });
+  const P = window.TITRAGE.outils.auto(veq, 20), Dv = window.TITRAGE.outils.derivee(P, P.map(m.pH));
+  const k = window.TITRAGE.outils.extremum(P, Dv, m.pH(20) > m.pH(0) ? 1 : -1);
+  c_.aToi(carte, [{ titre: 'À toi avec la dérivée', enonce: `<p>${TI.nomTitrage(id)}.</p>`, parties: [partieOutil(m.pH, veq, 'derivee', { correction: `<p>L'extrémum de la dérivée est à V = ${fmt(P[k], 1)} mL${NB}: V<sub>éq</sub> ≈ ${fmt(P[k], 1)} mL.</p>` })].map(TI.versCours) }]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Titrage pH-métrique${NB}: l'équivalence correspond au <b>saut de pH</b>.</p></div>
+    <div class="cle"><p>V<sub>éq</sub>${NB}: abscisse du point E obtenu par la méthode des tangentes, ou de l'extrémum de la dérivée dpH/dV.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="../../titrage-ph/modules/module_3a_equivalence.html">Repérer le volume équivalent ↗</a>
+      <a class="btn-secondary" style="text-decoration:none" href="module_2c_cours.html">Cours suivant : titrage conductimétrique →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#ph">Fiche récapitulative</a></div>`.replace(/\$\{NB\}/g, NB));
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+TI.menu('module_2b_cours');
+</script>
+</body>
+</html>

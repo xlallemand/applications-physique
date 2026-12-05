@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : simulateur de titrages — Titrages</title>
+<meta name="description" content="Titrages suivis par la couleur, le pH ou la conductivité ; indicateur coloré, méthode des tangentes, courbe dérivée, intersection des droites.">
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/titrage.css">
+<link rel="stylesheet" href="../../titrage-conductimetrique/modules/tc.css">
+<link rel="stylesheet" href="ti.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/plein-ecran.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../titrage-conductimetrique/modules/tc.js"></script>
+<script src="ti.js"></script>
+<script src="sim.js"></script>
+<script src="../../assets/titrage.js"></script>
+<script src="graphes.js"></script>
+<script src="pentes.js"></script>
+<script src="simulateur.js"></script>
+<script src="../../assets/plein-ecran.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<!-- Écran unique : le montage et la courbe à gauche, le panneau à onglets à droite -->
+<div class="er-page ti-sim-page" id="app"></div>
+<script>
+// Simulateur du module 2 : un écran (figure : montage et courbe ; panneau : Verser, Repérer, Défis)
+TI.menu('module_2_simulation');
+TI.simulateur(document.getElementById('app'));
+PLEIN.bouton();
+</script>
+</body>
+</html>

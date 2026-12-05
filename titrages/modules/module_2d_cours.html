@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : cours, interpréter le changement de pente — Titrages</title>
+<meta name="description" content="Loi de Kohlrausch, tableau d'évolution des concentrations des ions (augmente, diminue, constante, nulle), λ barrés, coefficient directeur de σ avant et après l'équivalence.">
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../titrage-conductimetrique/modules/tc.css">
+<link rel="stylesheet" href="ti.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="../../titrage-conductimetrique/modules/tc.js"></script>
+<script src="ti.js"></script>
+<script src="../../assets/titrage.js"></script>
+<script src="graphes.js"></script>
+<script src="pentes.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · COURS 4 / 4</span>
+    <h2 class="er-titre">Interpréter le changement de pente</h2>
+    <p class="er-contexte">Pourquoi σ augmente, diminue, et pourquoi la pente change à l'équivalence ? On le justifie avec un <b>tableau</b> : l'évolution de la concentration de chaque ion, avant et après l'équivalence, et sa conductivité molaire ionique λ.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+const { exemple, hasard, melanger } = COURS;
+const { fr, demo, F, NB, MOLL, equation, graphe, modele, INDIC, saut, indicateurAdapte, becher, COUL, fmt } = TI;
+
+/* ============================================================
+   Cours 2d : interpréter le changement de pente (méthode du tableau de titrage-conductimetrique).
+   1. Méthode sur l'exemple du cours : CH₃COOH titré par la soude (schéma avec tous les ions,
+      équation, loi de Kohlrausch, tableau, coefficient directeur, conclusion).
+      Encadré « Pour aller plus vite » : la phrase directe, vérifiée par le tableau.
+   2. « À toi » : le tableau case par case sur un autre titrage (acide nitrique, ammoniac, ions chlorure).
+   ============================================================ */
+const P = TI.pentes;
+const TE = P.titrage('ethanoique');
+const ME = modele('ethanoique-soude-s');
+
+function etape1(c_) {
+  const carte = c_.carte('1. La méthode du tableau');
+  const pts = TI.points(ME.sigma, 0, 20, 1);
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Exemple du cours${NB}: titrage de l'${TI.esp('acide éthanoïque')} par la ${TI.esp('soude')}. λ<sub>Na⁺</sub> = 5,0${NB}; λ<sub>HO⁻</sub> = 20${NB}; λ<sub>CH₃COO⁻</sub> = 4,1 mS·m<sup>2</sup>·mol<sup>−1</sup>.</p>
+      ${graphe({ courbes: [{ pts, marques: true, ep: 1.2 }], y: { nom: 'σ (mS·m<tspan font-size="8" dy="-4">−1</tspan><tspan dy="4">)</tspan>', min: 0, max: 160, pas: 20, dec: 0 }, verticales: [{ x: 10, txt: 'V<tspan font-size="8" dy="3">éq</tspan>' }], titre: 'σ = f(V)' })}
+      <div class="cle"><p><b class="cle-titre">1. Schéma en écrivant tous les ions, et équation.</b></p>
+        ${TI.schema({ bur: ['soude${NB}: Na<sup>+</sup> + HO<sup>−</sup>'.replace('${NB}', NB)], bec: ['acide éthanoïque${NB}: CH<sub>3</sub>COOH'.replace('${NB}', NB)], petit: true })}
+        <p class="crs-formule">${equation([[1, 'CH3COOH'], [1, 'HO^-']], [[1, 'CH3COO^-'], [1, 'H2O']])}</p></div>
+      <div class="cle"><p><b class="cle-titre">2. Loi de Kohlrausch avec tous les ions présents</b> (les molécules et les solides n'y figurent pas${NB}; astuce${NB}: regarde les λ donnés)${NB}:</p>
+        <p class="crs-formule">${P.loi(TE)}</p></div>
+      <div class="cle"><p><b class="cle-titre">3. Le tableau.</b> Pour chaque ion${NB}: ↗ augmente, ↘ diminue, = constante, 0 reste nulle. Le λ est <b>barré</b> quand la concentration est constante ou nulle${NB}: il ne compte pas. Coefficient directeur${NB}: somme des λ non barrés, + si la concentration augmente, − si elle diminue.</p>
+        ${P.tableau(TE)}</div>
+      <div class="cle"><p><b class="cle-titre">4. Conclusion</b> (dernière ligne)${NB}:</p>
+        ${demo(['avant l\'équivalence${NB}: coefficient directeur ∝ 9,1 > 0${NB}: σ croissante'.replace(/\$\{NB\}/g, NB), 'après l\'équivalence${NB}: ∝ 25 > 9,1${NB}: σ croissante, avec une pente plus forte'.replace(/\$\{NB\}/g, NB)])}</div>
+      <div class="ti-pour-vite"><p><b>Pour aller plus vite</b> (facultatif, si tu es à l'aise)${NB}: une phrase, sans tableau, au cas par cas. Exemples${NB}:</p>
+        <ul class="er-liste">
+          <li>CH<sub>3</sub>COOH par la soude${NB}: «${NB}Après l'équivalence, les HO<sup>−</sup> versés s'accumulent au lieu d'être remplacés par des CH<sub>3</sub>COO<sup>−</sup> (les Na<sup>+</sup> s'accumulent comme avant)${NB}; or λ(HO<sup>−</sup>) = 20 > λ(CH<sub>3</sub>COO<sup>−</sup>) = 4,1${NB}: la pente augmente.${NB}»</li>
+          <li>acide nitrique par la soude${NB}: «${NB}Avant l'équivalence, chaque H<sub>3</sub>O<sup>+</sup> consommé (λ = 35) est remplacé par un Na<sup>+</sup> (λ = 5,0)${NB}: σ diminue. Après, Na<sup>+</sup> et HO<sup>−</sup> s'accumulent${NB}: σ augmente.${NB}»</li>
+          <li>ions chlorure par le nitrate d'argent${NB}: «${NB}Avant l'équivalence, chaque Cl<sup>−</sup> précipité (λ = 7,6) est remplacé par un NO<sub>3</sub><sup>−</sup> (λ = 7,1)${NB}: σ diminue légèrement. Après, Ag<sup>+</sup> et NO<sub>3</sub><sup>−</sup> s'accumulent${NB}: σ augmente nettement.${NB}»</li>
+        </ul>
+        <p>Chaque phrase se vérifie avec le tableau${NB}: même conclusion. Voici celui de l'acide nitrique${NB}:</p>
+        ${P.tableau(P.titrage('nitrique'))}</div>
+    </div>
+    <div class="callout ph-lien-app"><p>Vois les ions s'accumuler ou disparaître dans le bécher${NB}: <a href="../../titrage-conductimetrique/modules/module_1_animation.html" target="_blank" rel="noopener">Animation${NB}: conductivité pendant un titrage ↗</a></p></div>`.replace(/\$\{NB\}/g, NB));
+  const id = hasard(['nitrique', 'ammoniac', 'chlorure']), t = P.titrage(id);
+  c_.aToi(carte, [{ titre: 'Remplis le tableau', enonce: `${P.enonce(t, { schema: true })}<p>${P.lambdas(t)}.</p><p>Loi de Kohlrausch${NB}: ${P.loi(t)}</p>`, parties: P.parties(t).map(TI.versCours) }]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Méthode${NB}: schéma avec tous les ions et équation${NB}; loi de Kohlrausch${NB}; tableau (↗, ↘, =, 0 et λ barrés)${NB}; coefficient directeur = somme des λ non barrés, comptés + ou −${NB}; conclusion (signe et comparaison des pentes).</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="../../titrage-conductimetrique/modules/module_1_animation.html" target="_blank" rel="noopener">Animation${NB}: conductivité pendant un titrage ↗</a>
+      <a class="btn-secondary" style="text-decoration:none" href="module_2_simulation.html">Simulateur${NB}: titrages</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#pentes">Fiche récapitulative</a></div>`.replace(/\$\{NB\}/g, NB));
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, aRetenir]);
+TI.menu('module_2d_cours');
+</script>
+</body>
+</html>

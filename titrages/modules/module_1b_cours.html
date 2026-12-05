@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : cours, acides et bases usuels — Titrages</title>
+<meta name="description" content="Soude, potasse, acide chlorhydrique, acide nitrique, acide éthanoïque, ammoniaque… : ions apportés et espèce qui réagit ; une espèce « acide … » donne H⁺.">
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="ti.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="ti.js"></script>
+<script src="atelier.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 1 · COURS 2 / 3</span>
+    <h2 class="er-titre">Acides et bases usuels</h2>
+    <p class="er-contexte">Pour placer les espèces sur le schéma et écrire la réaction, il faut savoir <b>ce que contient</b> chaque solution usuelle et <b>quelle espèce réagit</b>. Les espèces du tableau sont à connaître par cœur.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 1b : acides et bases usuels.
+   1. Tableau des solutions usuelles : ions apportés, espèce qui réagit (acide fort → H₃O⁺,
+      base forte → HO⁻, ions spectateurs).
+   2. « acide … » : c'est une réaction acide-base, l'acide donne H⁺ à l'autre réactif.
+   ============================================================ */
+const { exemple, hasard, melanger } = COURS;
+const { fr, F, NB, equation, SOLUTIONS, esp } = TI;
+const c = h => `<span class="c">${h}</span>`;
+
+function etape1(c_) {
+  const carte = c_.carte('1. Ce que contient chaque solution');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">À connaître.</b> Dans l'eau, un <b>acide fort</b> réagit totalement${NB}: sa solution contient des ions <b>H<sub>3</sub>O<sup>+</sup></b>. Une <b>base forte</b> donne des ions <b>HO<sup>−</sup></b>. Les autres ions (Na<sup>+</sup>, K<sup>+</sup>, Cl<sup>−</sup>, NO<sub>3</sub><sup>−</sup>…) sont <b>spectateurs</b>${NB}: ils ne réagissent pas et n'apparaissent ni sur le schéma ni dans l'équation.</p></div>
+      <div class="crs-defile">${TI.tableauConnaitre('crs-tab ti-tab-sol', { nature: true })}</div>
+      <p class="crs-attention">«${NB}Acide chlorhydrique${NB}» ne s'écrit pas HCl${NB}: dans l'eau, HCl a réagi totalement, la solution contient H<sub>3</sub>O<sup>+</sup> + Cl<sup>−</sup>. De même, la soude ne s'écrit pas NaOH${NB}: elle contient Na<sup>+</sup> + HO<sup>−</sup>.</p>
+    </div>
+    ${exemple(`<p>On titre de l'${esp('acide éthanoïque')} par la ${esp('soude')}. Que met-on sur le schéma${NB}?</p>
+      ${TI.demo(['> soude = Na<sup>+</sup> + HO<sup>−</sup>${NB}; Na<sup>+</sup> est spectateur'.replace('${NB}', NB), 'burette${NB}: soude${NB}: HO<sup>−</sup>'.replace(/\$\{NB\}/g, NB), '> l\'acide éthanoïque est un acide faible${NB}: on écrit la molécule'.replace('${NB}', NB), 'bécher${NB}: acide éthanoïque${NB}: CH<sub>3</sub>COOH'.replace(/\$\{NB\}/g, NB)])}`)}`);
+  // « À toi » : quelle espèce réagit dans cette solution ? (quatre solutions au hasard)
+  const PIEGES = { 'HO^-': ['NaOH', 'Na^+', 'H3O^+'], 'H3O^+': ['HCl', 'Cl^-', 'HO^-'], 'CH3COOH': ['CH3COO^-', 'H3O^+', 'HO^-'], 'NH3': ['NH4^+', 'HO^-', 'H3O^+'],
+    'CH3COO^-': ['Na^+', 'CH3COOH', 'NaCH3COO'], 'C3H6O3': ['C3H5O3^-', 'H3O^+', 'HO^-'], 'HCO2H': ['HCO2^-', 'H3O^+', 'HO^-'], 'C6H8O6': ['C6H7O6^-', 'H3O^+', 'HO^-'], 'HA': ['A^-', 'H3O^+', 'HO^-'], 'H2SO4': ['SO4^2-', 'HO^-', 'H2O'] };
+  const DIAG = { 'NaOH': 'La soude est une solution d\'ions Na<sup>+</sup> et HO<sup>−</sup>${NB}: NaOH n\'existe pas en solution.', 'HCl': 'L\'acide chlorhydrique est une solution d\'ions H<sub>3</sub>O<sup>+</sup> et Cl<sup>−</sup>${NB}: HCl n\'existe pas en solution.' };
+  const noms = melanger(Object.keys(SOLUTIONS).filter(n => n !== 'acide sulfurique')).slice(0, 4);
+  c_.aToi(carte, [{ titre: 'Quelle espèce réagit${NB}?'.replace('${NB}', NB), parties: noms.map(n => {
+    const s = SOLUTIONS[n], f = s.reagit;
+    return { type: 'choix', q: `Dans la solution ${TI.de(`<b>${esp(n)}</b>`)}, quelle espèce réagit${NB}?`, options: [{ id: f, label: F(f) }].concat(PIEGES[f].map(x => ({ id: x, label: F(x) }))), bonne: f,
+      indices: Object.fromEntries(PIEGES[f].map(x => [x, (DIAG[x] || (TI.SOLUTIONS[n].ions.includes(x) ? `${F(x)} est un ion spectateur de cette solution${NB}: il ne réagit pas.` : `${n.charAt(0).toUpperCase() + n.slice(1)} est ${s.type}${NB}: relis le tableau.`)).replace(/\$\{NB\}/g, NB)])),
+      solution: `<p>${n}${NB}: ${s.ions.map(F).join(' + ')}${NB}; espèce qui réagit${NB}: <b>${F(f)}</b>.</p>` };
+  }) }]);
+  return carte;
+}
+
+function etape2(c_) {
+  const carte = c_.carte('2. «${NB}Acide…${NB}» : il donne H⁺ à l\'autre réactif'.replace(/\$\{NB\}/g, NB));
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Réflexe.</b> Quand une espèce s'appelle «${NB}acide…${NB}» (acide lactique, acide ascorbique, acide méthanoïque…), la réaction de titrage est une <b>réaction acide-base</b>${NB}: l'acide <b>donne un ion H<sup>+</sup></b> à l'autre réactif, la base.</p></div>
+      <p>L'acide perd un H (et sa charge baisse de 1)${NB}; la base gagne un H (et sa charge augmente de 1). H<sub>3</sub>O<sup>+</sup> qui donne H<sup>+</sup> devient H<sub>2</sub>O${NB}; HO<sup>−</sup> qui reçoit H<sup>+</sup> devient H<sub>2</sub>O.</p>
+    </div>
+    ${exemple(`<p>Acide lactique C<sub>3</sub>H<sub>6</sub>O<sub>3</sub> titré par la ${esp('soude')}${NB}:</p>
+      ${TI.demo(['> l\'acide lactique donne H<sup>+</sup> à HO<sup>−</sup>', 'C<sub>3</sub>H<sub>6</sub>O<sub>3</sub> → C<sub>3</sub>H<sub>5</sub>O<sub>3</sub><sup>−</sup>', 'HO<sup>−</sup> → H<sub>2</sub>O', `> réaction${NB}: ${equation([[1, 'C3H6O3'], [1, 'HO^-']], [[1, 'C3H5O3^-'], [1, 'H2O']])}`])}`)}`);
+  const PAIRES = [['acide ascorbique', 'C6H8O6', 'potasse', 'HO^-', 'C6H7O6^-'], ['acide méthanoïque', 'HCO2H', 'soude', 'HO^-', 'HCO2^-'], ['ammoniaque', 'NH3', 'acide chlorhydrique', 'H3O^+', 'NH4^+'], ['éthanoate de sodium', 'CH3COO^-', 'acide nitrique', 'H3O^+', 'CH3COOH']];
+  const P = hasard(PAIRES);
+  const acide = P[3] === 'H3O^+' ? P[3] : P[1], base = acide === P[1] ? P[3] : P[1];
+  c_.aToi(carte, [{ titre: 'Qui donne H⁺${NB}?'.replace('${NB}', NB), enonce: `<p>On titre une solution ${TI.de(esp(P[0]))} par une solution ${TI.de(esp(P[2]))}.</p>`, parties: [
+    { type: 'choix', q: 'Quelle espèce donne H<sup>+</sup>${NB}?'.replace('${NB}', NB), options: [{ id: 'a', label: F(acide) }, { id: 'b', label: F(base) }], bonne: 'a',
+      indices: { b: `${F(base)} est la base${NB}: elle reçoit H<sup>+</sup>.`.replace('${NB}', NB) }, solution: `<p>${F(acide)} est l'acide${NB}: il donne H<sup>+</sup> à ${F(base)}.</p>`.replace('${NB}', NB) },
+    { type: 'choix', q: `Que devient ${F(P[1])}${NB}?`, options: [{ id: 'ok', label: F(P[4]) }, { id: 'h', label: F(P[1] === 'NH3' ? 'NH2^-' : P[1] === 'CH3COO^-' ? 'CH3COO^2-' : P[1].replace(/^(C\d+H)(\d+)/, (m, a, n) => a + (+n + 1)) + '^+') }, { id: 'e', label: 'H<sub>2</sub>O' }], bonne: 'ok',
+      indices: { h: 'Regarde qui donne H<sup>+</sup>${NB}: un acide perd un H, une base en gagne un.'.replace('${NB}', NB), e: 'H<sub>2</sub>O vient de H<sub>3</sub>O<sup>+</sup> ou de HO<sup>−</sup>, pas de cette espèce.' },
+      solution: `<p>${equation(acide === P[1] ? [[1, P[1]], [1, P[3]]] : [[1, P[3]], [1, P[1]]], acide === P[1] ? [[1, P[4]], [1, 'H2O']] : [[1, 'H2O'], [1, P[4]]])}</p>` }] }]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Acide fort (chlorhydrique, nitrique) → <b>H<sub>3</sub>O<sup>+</sup></b>${NB}; base forte (soude, potasse) → <b>HO<sup>−</sup></b>${NB}; acide ou base faible${NB}: on écrit la molécule ou l'ion (CH<sub>3</sub>COOH, NH<sub>3</sub>, CH<sub>3</sub>COO<sup>−</sup>). Les ions spectateurs (Na<sup>+</sup>, K<sup>+</sup>, Cl<sup>−</sup>, NO<sub>3</sub><sup>−</sup>) ne s'écrivent pas.</p></div>
+    <div class="cle"><p>«${NB}Acide…${NB}»${NB}: réaction acide-base, l'acide donne H<sup>+</sup> à l'autre réactif.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1c_cours.html">Cours suivant : écrire la réaction de titrage →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#usuels">Fiche récapitulative</a></div>`.replace(/\$\{NB\}/g, NB));
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+TI.menu('module_1b_cours');
+</script>
+</body>
+</html>

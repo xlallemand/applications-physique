@@ -176,6 +176,11 @@
       'module_1a_cours', 'module_1b_cours', 'module_1_questions', 'module_2_manip',
       'module_3a_cours', 'module_3b_cours', 'module_3_questions', 'module_4_cours', 'module_4_questions',
       'module_5a_cours', 'module_5b_cours', 'module_5_questions', 'module_6a_cours', 'module_6b_cours', 'module_6c_cours', 'module_6_questions'] },
+    'titrages': { ex: 12, pages: [
+      'module_1a_cours', 'module_1b_cours', 'module_1c_cours', 'module_1_simulation', 'module_1_questions',
+      'module_2a_cours', 'module_2b_cours', '↗titrage-ph/module_3a_equivalence', 'module_2c_cours', 'module_2d_cours', '↗titrage-conductimetrique/module_1_animation',
+      'module_2_simulation', 'module_2_questions',
+      'module_3b_cours', 'module_3c_cours', 'module_3_questions'] },
     'force-acides-bases': { ex: 18, pages: [
       'module_1a_cours', 'module_1b_cours', 'module_1_questions', 'module_2a_cours', 'module_2b_cours', 'module_2_questions',
       'module_3a_cours', 'module_3b_cours', 'module_3c_cours', 'module_3d_cours', 'module_3_simulation', 'module_3_questions',

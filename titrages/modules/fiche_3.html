@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : fiche récapitulative — Titrages</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<link rel="stylesheet" href="ti.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="ti.js"></script>
+<script src="exploiter.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 3 : une section par sous-module de cours (ancres du PLAN) */
+const { fr, demo, NB, MOLL, GL } = TI;
+const rac = TI.exploiter.rac, frac = g => fr(`u(${g})`, g);
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 3 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Exploiter un titrage</h2></div>
+
+  <section class="er-card" id="composition">
+    <h3 class="cours-titre">Composition du système pendant un titrage</h3>
+    <div class="cle"><p>Réaction <b>totale</b>. <b>Avant l'équivalence</b>${NB}: le titrant versé est limitant, il reste de l'espèce titrée. <b>Après</b>${NB}: l'espèce titrée a disparu, le titrant versé en trop s'accumule.</p></div>
+  </section>
+
+  <section class="er-card" id="reflexe">
+    <h3 class="cours-titre">La concentration d'abord</h3>
+    <div class="cle"><p>Solution commerciale (titre massique t, densité d), pour un volume V de solution${NB}:</p>
+      ${demo([`t = ${fr('m<sub>espèce</sub>', 'm<sub>solution</sub>')}`, `= ${fr(`c<sub>m</sub>${NB}×${NB}V`, `ρ${NB}×${NB}V`)}`])}
+      <p class="crs-formule"><b>t = ${fr('c<sub>m</sub>', 'ρ')}</b></p>
+      <p>avec ρ = d${NB}×${NB}1${NB}000 ${GL}, puis c = c<sub>m</sub>${NB}/${NB}M. Dilution${NB}: c<sub>0</sub>${NB}×${NB}V<sub>0</sub> = c<sub>1</sub>${NB}×${NB}V<sub>1</sub>.</p></div>
+    <div class="cle"><p>Question complexe${NB}: <b>calculer d'abord la concentration inconnue</b>.</p>
+      <ol class="er-liste"><li>relation à l'équivalence${NB};</li><li>× facteur de dilution${NB};</li><li>n = c${NB}×${NB}V, m = n${NB}×${NB}M, c<sub>m</sub> = c${NB}×${NB}M, t = c<sub>m</sub>${NB}/${NB}ρ${NB};</li><li>écart relatif à l'étiquette.</li></ol></div>
+  </section>
+
+  <section class="er-card" id="incertitudes">
+    <h3 class="cours-titre">Incertitudes</h3>
+    <div class="cle"><p>Formule fournie${NB}:</p>
+      <p class="crs-formule">${frac('c<sub>A</sub>')} = ${rac(`${TI.exploiter.carre(frac('c<sub>B</sub>'))} + ${TI.exploiter.carre(frac('V<sub>E</sub>'))} + ${TI.exploiter.carre(frac('V<sub>A</sub>'))}`)}</p>
+      <p>u(x) = ${frac('x')}${NB}×${NB}x, gardée avec deux chiffres significatifs${NB}; résultat${NB}: x = valeur avec u(x) = …</p>
+      <p>Compatibilité${NB}: z = ${fr('|x − x<sub>réf</sub>|', 'u(x)')} ≤ 2.</p></div>
+  </section>
+
+  <div class="er-actions som-fiche-liens">
+    <a class="btn-secondary" href="module_3b_cours.html">Revoir les cours</a>
+    <a class="btn-primary" href="module_3_questions.html">Problèmes →</a>
+  </div>`;
+TI.menu('fiche_3');
+</script>
+</body>
+</html>

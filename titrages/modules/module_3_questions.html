@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : problèmes — Titrages</title>
+
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="ti.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="ti.js"></script>
+<script src="exploiter.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app">
+</div>
+
+<script>
+/* ============================================================
+   Série du module 3 : 5 questions de 2 parties (2 points par question, note sur 20).
+   1. vinaigre dilué : titre massique, conformité       } « Par quoi commences-tu ? »
+   2. comprimé : masse de principe actif, conformité    } puis le calcul
+   3. déboucheur à la soude dilué 100 fois : titre      }
+   4. composition du système après l'ajout d'un volume V de titrant
+   5. incertitude relative composée, puis quotient z
+   Valeurs tirées au hasard (TI.exploiter) ; vérifiées par un script.
+   ============================================================ */
+const X = TI.exploiter;
+TI.serie({
+  app: document.getElementById('app'),
+  badge: 'MODULE 3 · PROBLÈMES', titre: 'Exploiter un titrage', nombre: 5,
+  intro: '<p class="er-contexte">Trois problèmes posés comme au bac (par quoi commences-tu${NB}? puis le calcul jusqu\'à la réponse), la composition du bécher pendant un titrage et un calcul d\'incertitude. Les mesures changent à chaque série.</p>'.replace('${NB}', TI.NB),
+  questions: () => [X.vinaigre(), X.comprime(), X.destop(), X.composition(), X.incertitude()],
+  revoir: { href: 'module_3b_cours.html', label: 'Revoir les cours' },
+  suite: { href: 'module_4.html', label: 'Module 4${NB}: exercices →'.replace('${NB}', TI.NB) },
+});
+TI.menu('module_3_questions');
+</script>
+</body>
+</html>

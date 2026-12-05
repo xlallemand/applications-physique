@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : cours, incertitudes — Titrages</title>
+<meta name="description" content="Incertitude relative composée (formule fournie), incertitude-type, écriture du résultat, compatibilité avec une valeur de référence (quotient z).">
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="ti.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="ti.js"></script>
+<script src="exploiter.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 3 · COURS 2 / 2</span>
+    <h2 class="er-titre">Incertitudes</h2>
+    <p class="er-contexte">Le résultat d'un titrage dépend de trois mesures : la concentration titrante, le volume équivalent et le volume prélevé. Leurs incertitudes se composent ; on compare ensuite le résultat à une valeur de référence.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+const { exemple, hasard, melanger } = COURS;
+const { fr, demo, F, NB, MOLL, equation, graphe, modele, INDIC, saut, indicateurAdapte, becher, COUL, fmt } = TI;
+
+const { cs, sci, GL, GMOL } = TI;
+const X = TI.exploiter;
+// tableau d'avancement : en-têtes (HTML) et lignes [[cases]]
+const tabAv = (tete, lignes) => `<div class="crs-defile"><table class="crs-tab"><thead><tr>${tete.map(t => `<th>${t}</th>`).join('')}</tr></thead>
+  <tbody>${lignes.map(l => `<tr>${l.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+
+/* ============================================================
+   Cours 3c : incertitudes.
+   1. Incertitude relative composée (formule fournie) : comprimé de vitamine C dans une fiole de 100,0 mL.
+   2. Compatibilité avec une valeur de référence : z = |x − x_réf| / u(x) ≤ 2.
+   « À toi » : TI.exploiter.incertitude (les deux parties, une par étape).
+   ============================================================ */
+const rac = X.rac;
+const frac = g => fr(`u(${g})`, g);
+// valeurs de l'exemple (vitamine C, comprimé « 250 »)
+const cB = 1.00e-2, ucB = 0.02e-2, VE = 14.1, uVE = 0.1, VA = 10.0, uVA = 0.1 / Math.sqrt(3), M = 176;
+const cA = cB * VE / VA, m = cA * 0.1000 * M;
+const q = [ucB / cB, uVE / VE, uVA / VA], ur = Math.hypot(...q), um = ur * m;
+// valeurs arrondies affichées : u(m) à deux chiffres significatifs, m avec la même dernière décimale
+const umA = 0.0055, mA = 0.2482, zA = Math.abs(mA - 0.250) / umA;
+const Q = X.incertitude();
+
+function etape1(c_) {
+  const carte = c_.carte('1. Incertitude relative composée');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b>Incertitude-type</b> u(x)${NB}: elle évalue la dispersion des valeurs que l'on obtiendrait en refaisant la mesure de x${NB}; elle s'exprime dans la même unité que x. On donne le résultat sous la forme «${NB}x = valeur avec u(x) = …${NB}».</p>
+        <p><b>Incertitude relative</b> ${frac('x')}${NB}: c'est l'incertitude-type rapportée à la valeur mesurée${NB}; elle est sans unité (souvent exprimée en %) et permet de comparer la précision de mesures différentes.</p></div>
+      <div class="cle"><p>Pour c<sub>A</sub> = ${fr(`c<sub>B</sub>${NB}×${NB}V<sub>E</sub>`, 'V<sub>A</sub>')} (produit et quotient), les incertitudes <b>relatives</b> se composent (formule <b>fournie</b> par l'énoncé)${NB}:</p>
+        <p class="crs-formule">${frac('c<sub>A</sub>')} = ${rac(`${X.carre(frac('c<sub>B</sub>'))} + ${X.carre(frac('V<sub>E</sub>'))} + ${X.carre(frac('V<sub>A</sub>'))}`)}</p>
+        <p>Si ensuite m = c<sub>A</sub>${NB}×${NB}V<sub>fiole</sub>${NB}×${NB}M (V<sub>fiole</sub> et M sans incertitude notable), m a la même incertitude relative.</p>
+        <p>Incertitude-type${NB}: u(m) = ${frac('m')}${NB}×${NB}m${NB}; on la garde avec <b>deux chiffres significatifs</b>.</p></div>
+    </div>
+    ${exemple(`<p>Un comprimé de ${TI.esp('vitamine C')} (annoncé à 250 mg) est dissous dans une fiole jaugée de 100,0 mL. On titre V<sub>A</sub> = 10,0 mL de cette solution par la ${TI.esp('soude')} c<sub>B</sub> = 1,00 × 10<sup>−2</sup> ${MOLL}${NB}: V<sub>E</sub> = 14,1 mL. M = 176 ${GMOL}. u(c<sub>B</sub>) = 0,02 × 10<sup>−2</sup> ${MOLL}${NB}; u(V<sub>E</sub>) = 0,1 mL${NB}; u(V<sub>A</sub>) = ${fr('0,1', '√3')} mL.</p>
+      <p><b>Calcule la masse m de vitamine C du comprimé, son incertitude relative et son incertitude-type.</b></p>
+      ${demo(['> la concentration d\'abord${NB}:'.replace('${NB}', NB), `c<sub>A</sub> = ${fr('1,00 × 10<sup>−2</sup> × 14,1', '10,0')}`, `= ${sci(cA, 3)} ${MOLL}`, `m = c<sub>A</sub>${NB}×${NB}V<sub>fiole</sub>${NB}×${NB}M`, `= ${sci(cA, 3)} × 0,1000 × 176`, `≈ ${fmt(m, 4)} g`,
+        '> incertitude relative${NB}:'.replace('${NB}', NB), `${frac('m')} = ${rac(`${X.carre(fr('0,02', '1,00'))} + ${X.carre(fr('0,1', '14,1'))} + ${X.carre(fr(`0,1${NB}/${NB}√3`, '10,0'))}`)}`, `≈ ${fmt(ur, 3)} = ${cs(ur * 100, 2)}${NB}%`,
+        '> incertitude-type${NB}:'.replace('${NB}', NB), `u(m) = ${frac('m')}${NB}×${NB}m`, `= ${fmt(ur, 3)} × ${fmt(m, 4)}`, `≈ ${fmt(um, 5)} g`, '> avec deux chiffres significatifs${NB}: u(m) = 0,0055 g'.replace('${NB}', NB), `> résultat${NB}: m = 0,2482 g avec u(m) = 0,0055 g`.replace('${NB}', NB)])}`)}`);
+  c_.aToi(carte, [{ titre: 'Incertitude relative', enonce: Q.enonce, parties: [Q.parties[0]].map(TI.versCours) }]);
+  return carte;
+}
+
+function etape2(c_) {
+  const carte = c_.carte('2. Comparer à une valeur de référence');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>On calcule le quotient${NB}:</p>
+        <p class="crs-formule">z = ${fr('|x − x<sub>réf</sub>|', 'u(x)')}</p>
+        <p>Si <b>z ≤ 2</b>, le résultat est <b>compatible</b> avec la valeur de référence${NB}; sinon, il ne l'est pas (erreur de manipulation, produit non conforme…).</p></div>
+    </div>
+    ${exemple(`<p>Comprimé de vitamine C${NB}: m = ${fmt(mA, 4)} g, u(m) = ${fmt(umA, 4)} g${NB}; valeur annoncée m<sub>réf</sub> = 0,250 g.</p>
+      ${demo([`z = ${fr(`|${fmt(mA, 4)} − 0,250|`, fmt(umA, 4))}`, `≈ ${fmt(zA, 2)}`, `> z ≤ 2${NB}: le résultat est compatible avec l'indication du fabricant`.replace('${NB}', NB)])}`)}`);
+  c_.aToi(carte, [{ titre: 'Compatible${NB}?'.replace('${NB}', NB), enonce: Q.enonce, parties: [Q.parties[1]].map(TI.versCours) }]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Incertitude relative composée (formule fournie)${NB}: racine carrée de la somme des carrés des incertitudes relatives${NB}; u(x) = ${frac('x')}${NB}×${NB}x, gardée avec deux chiffres significatifs.</p>
+      <p>Incertitude-type u(x)${NB}: dispersion des valeurs mesurées de x (même unité que x). Incertitude relative ${frac('x')}${NB}: sans unité, souvent en %.</p></div>
+    <div class="cle"><p>z = ${fr('|x − x<sub>réf</sub>|', 'u(x)')} ≤ 2${NB}: compatible.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3_questions.html">Problèmes →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#incertitudes">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+TI.menu('module_3c_cours');
+</script>
+</body>
+</html>

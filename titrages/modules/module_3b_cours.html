@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : cours, la concentration d'abord — Titrages</title>
+<meta name="description" content="Préparer une solution à partir d'un titre massique et d'une densité ; réflexe : calculer d'abord la concentration inconnue, puis titre massique, masse, conformité, en tenant compte des dilutions.">
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="ti.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="ti.js"></script>
+<script src="exploiter.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 3 · COURS 1 / 2</span>
+    <h2 class="er-titre">La concentration d'abord</h2>
+    <p class="er-contexte">Titre massique, masse dans un comprimé, conformité à une étiquette : devant une question complexe, on calcule <b>d'abord la concentration inconnue</b> avec la relation à l'équivalence, en tenant compte des dilutions. On revoit aussi comment utiliser un titre massique et une densité.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+const { exemple, hasard, melanger } = COURS;
+const { fr, demo, F, NB, MOLL, equation, graphe, modele, INDIC, saut, indicateurAdapte, becher, COUL, fmt } = TI;
+
+const { cs, sci, GL, GMOL } = TI;
+const X = TI.exploiter;
+// tableau d'avancement : en-têtes (HTML) et lignes [[cases]]
+const tabAv = (tete, lignes) => `<div class="crs-defile"><table class="crs-tab"><thead><tr>${tete.map(t => `<th>${t}</th>`).join('')}</tr></thead>
+  <tbody>${lignes.map(l => `<tr>${l.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+
+/* ============================================================
+   Cours 3b : la concentration d'abord.
+   1. Solution commerciale : titre massique t et densité d, t = c_m × V / (ρ × V) = c_m / ρ (méthode du
+      volume V quelconque de « Rappels de chimie »), puis c = c_m / M et dilution.
+   2. Le réflexe : calculer d'abord la concentration inconnue (vinaigre dilué 10 fois), puis remonter
+      à la grandeur demandée ; « À toi » : « Par quoi commences-tu ? » puis le calcul.
+   ============================================================ */
+function etape1(c_) {
+  const carte = c_.carte('1. Titre massique et densité');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>Le <b>titre massique</b> t (pourcentage massique) est la part de la masse de l'espèce dans la masse de la solution${NB}:</p>
+        ${demo([`t = ${fr('m<sub>espèce</sub>', 'm<sub>solution</sub>')}`])}
+        <p>Densité d${NB}: ρ<sub>solution</sub> = d g·mL<sup>−1</sup> = d${NB}×${NB}1${NB}000 ${GL}.</p>
+        <p>Pour un volume V de solution${NB}:</p>
+        ${demo(['m<sub>espèce</sub> = c<sub>m</sub>${NB}×${NB}V'.replace(/\$\{NB\}/g, NB), 'm<sub>solution</sub> = ρ${NB}×${NB}V'.replace(/\$\{NB\}/g, NB), '> donc', `t = ${fr(`c<sub>m</sub>${NB}×${NB}V`, `ρ${NB}×${NB}V`)}`, '> V se simplifie${NB}:'.replace('${NB}', NB)])}
+        <p class="crs-formule"><b>t = ${fr('c<sub>m</sub>', 'ρ')}</b></p></div>
+      <p>La relation se redémontre à chaque fois${NB}: <a href="../../rappels-chimie/modules/module_3_cours.html" target="_blank" rel="noopener">Rappels de chimie${NB}: titre massique ↗</a>. Pour la dilution${NB}: <a href="../../rappels-chimie/modules/module_4_cours.html" target="_blank" rel="noopener">Rappels de chimie${NB}: dilution ↗</a>.</p>
+    </div>
+    ${exemple(`<p>Acide nitrique commercial (HNO<sub>3</sub>)${NB}: 65${NB}% en masse, d = 1,40${NB}; M = 63,0 ${GMOL}. On veut préparer 500,0 mL d'acide nitrique à 0,10 ${MOLL}.</p>
+      ${demo([`> ρ = 1,40 g·mL<sup>−1</sup> = 1${NB}400 ${GL}${NB}; t = 0,65`, ...X.T_LIGNES, `⟺ c<sub>m</sub> = t${NB}×${NB}ρ`, `= 0,65 × 1${NB}400`, `= 910 ${GL}`, `c = ${fr('c<sub>m</sub>', 'M')}`, `= ${fr('910', '63,0')}`, `≈ 14,4 ${MOLL}`,
+        '> dilution${NB}: la quantité de matière prélevée se retrouve dans la fiole'.replace('${NB}', NB), `c<sub>0</sub>${NB}×${NB}V<sub>0</sub> = c<sub>1</sub>${NB}×${NB}V<sub>1</sub>`, `⟺ V<sub>0</sub> = ${fr(`c<sub>1</sub>${NB}×${NB}V<sub>1</sub>`, 'c<sub>0</sub>')}`, `= ${fr('0,10 × 500,0', '14,4')}`, '≈ 3,5 mL',
+        '> 3,5 mL prélevés à la pipette graduée, versés dans une fiole jaugée de 500,0 mL contenant déjà de l\'eau distillée, puis on complète au trait de jauge'])}`)}`);
+  const q = X.titreMassique();
+  c_.aToi(carte, [{ titre: 'Solution commerciale', enonce: q.enonce, parties: q.parties.map(TI.versCours) }]);
+  return carte;
+}
+
+function etape2(c_) {
+  const carte = c_.carte('2. Le réflexe : la concentration d\'abord');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>Devant une question complexe (titre massique, masse dans un comprimé, conformité à une étiquette), on ne cherche pas tout de suite comment répondre${NB}: on <b>calcule d'abord la concentration inconnue</b>, puis on remonte à la grandeur demandée.</p>
+        <ol class="er-liste">
+          <li>Concentration de la solution titrée${NB}: relation à l'équivalence.</li>
+          <li>Dilution${NB}? Concentration de la solution d'origine = facteur de dilution${NB}×${NB}concentration de la solution diluée.</li>
+          <li>Grandeur demandée${NB}: n = c${NB}×${NB}V (V de la fiole ou du flacon), m = n${NB}×${NB}M, c<sub>m</sub> = c${NB}×${NB}M, t = c<sub>m</sub>${NB}/${NB}ρ.</li>
+          <li>Conformité${NB}: écart relatif à la valeur de l'étiquette.</li></ol></div>
+      <div class="callout ph-lien-app"><p>Même réflexe avec un dosage par étalonnage${NB}: <a href="../../analyse-physique/modules/module_4_cours.html" target="_blank" rel="noopener">Méthodes physiques d'analyse${NB}: la concentration d'abord ↗</a></p></div>
+    </div>
+    ${exemple(`<p>Un vinaigre est annoncé à 8${NB}% d'${TI.esp('acide éthanoïque')} en masse (ρ = 1,01 kg·L<sup>−1</sup>, M = 60,0 ${GMOL}). On le dilue 10 fois, puis on titre V = 10,0 mL de vinaigre dilué par la ${TI.esp('soude')} à 0,100 ${MOLL}${NB}: V<sub>éq</sub> = 13,6 mL. <b>Le vinaigre est-il conforme${NB}?</b></p>
+      ${demo(['> la concentration d\'abord${NB}:'.replace('${NB}', NB), `c<sub>diluée</sub> = ${fr(`c<sub>b</sub>${NB}×${NB}V<sub>éq</sub>`, 'V')}`, `= ${fr('0,100 × 13,6', '10,0')}`, `= 0,136 ${MOLL}`, `c = 10${NB}×${NB}c<sub>diluée</sub>`, `= 1,36 ${MOLL}`,
+        '> ensuite, le titre massique${NB}:'.replace('${NB}', NB), `c<sub>m</sub> = c${NB}×${NB}M`, '= 1,36 × 60,0', `≈ 81,6 ${GL}`, ...X.T_LIGNES, `= ${fr('81,6', `1${NB}010`)}`, `≈ 0,081 = 8,1${NB}%`, `> 8,1${NB}% pour 8${NB}% annoncés (écart ≈ 1${NB}%)${NB}: conforme`])}`)}`);
+  const q = X.vinaigre();
+  c_.aToi(carte, [{ titre: 'La concentration d\'abord', enonce: q.enonce, parties: q.parties.map(TI.versCours) }]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>t = ${fr('c<sub>m</sub>', 'ρ')}, redémontrée avec un volume V de solution (t = ${fr(`c<sub>m</sub>${NB}×${NB}V`, `ρ${NB}×${NB}V`)})${NB}; ρ en ${GL} (d = 1,19 ⟺ ρ = 1${NB}190 ${GL}).</p></div>
+    <div class="cle"><p>Question complexe${NB}: <b>la concentration d'abord</b> (relation à l'équivalence, × facteur de dilution), puis n, m, c<sub>m</sub> ou t, puis la comparaison à l'étiquette.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3c_cours.html">Cours suivant${NB}: incertitudes →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#reflexe">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+TI.menu('module_3b_cours');
+</script>
+</body>
+</html>
