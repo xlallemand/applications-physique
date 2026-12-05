@@ -26,14 +26,15 @@ document.getElementById('fiche').innerHTML = `
 
   <section class="er-card" id="composition">
     <h3 class="cours-titre">Composition du système pendant un titrage</h3>
-    <div class="cle"><p>Réaction <b>totale</b>. <b>Avant l'équivalence</b>${NB}: le titrant versé est limitant, il reste de l'espèce titrée. <b>Après</b>${NB}: l'espèce titrée a disparu, le titrant versé en trop s'accumule.</p>
-      <p>Tableau d'avancement${NB}: état initial c${NB}×${NB}V<sub>prélevé</sub> (espèce titrée) et c${NB}×${NB}V<sub>versé</sub> (espèce titrante)${NB}; x<sub>max</sub> = plus petit des rapports n${NB}/${NB}coefficient${NB}; chaque réactif perd coefficient${NB}×${NB}x<sub>max</sub>.</p>
-      <p class="ti-petit">${MOLL} × mL = mmol.</p></div>
+    <div class="cle"><p>Réaction <b>totale</b>. <b>Avant l'équivalence</b>${NB}: le titrant versé est limitant, il reste de l'espèce titrée. <b>Après</b>${NB}: l'espèce titrée a disparu, le titrant versé en trop s'accumule.</p></div>
   </section>
 
   <section class="er-card" id="reflexe">
     <h3 class="cours-titre">La concentration d'abord</h3>
-    <div class="cle"><p>Solution commerciale (titre massique t, densité d)${NB}: pour un volume V de solution, c${NB}×${NB}V${NB}×${NB}M = t${NB}×${NB}ρ${NB}×${NB}V, donc c = ${fr(`t${NB}×${NB}ρ`, 'M')}, avec ρ = d${NB}×${NB}1${NB}000 ${GL}. Dilution${NB}: c<sub>0</sub>${NB}×${NB}V<sub>0</sub> = c<sub>1</sub>${NB}×${NB}V<sub>1</sub>.</p></div>
+    <div class="cle"><p>Solution commerciale (titre massique t, densité d), pour un volume V de solution${NB}:</p>
+      ${demo([`t = ${fr('m<sub>espèce</sub>', 'm<sub>solution</sub>')}`, `= ${fr(`c<sub>m</sub>${NB}×${NB}V`, `ρ${NB}×${NB}V`)}`])}
+      <p class="crs-formule"><b>t = ${fr('c<sub>m</sub>', 'ρ')}</b></p>
+      <p>avec ρ = d${NB}×${NB}1${NB}000 ${GL}, puis c = c<sub>m</sub>${NB}/${NB}M. Dilution${NB}: c<sub>0</sub>${NB}×${NB}V<sub>0</sub> = c<sub>1</sub>${NB}×${NB}V<sub>1</sub>.</p></div>
     <div class="cle"><p>Question complexe${NB}: <b>calculer d'abord la concentration inconnue</b>.</p>
       <ol class="er-liste"><li>relation à l'équivalence${NB};</li><li>× facteur de dilution${NB};</li><li>n = c${NB}×${NB}V, m = n${NB}×${NB}M, c<sub>m</sub> = c${NB}×${NB}M, t = c<sub>m</sub>${NB}/${NB}ρ${NB};</li><li>écart relatif à l'étiquette.</li></ol></div>
   </section>
@@ -41,13 +42,13 @@ document.getElementById('fiche').innerHTML = `
   <section class="er-card" id="incertitudes">
     <h3 class="cours-titre">Incertitudes</h3>
     <div class="cle"><p>Formule fournie${NB}:</p>
-      <p class="crs-formule">${frac('c<sub>A</sub>')} = ${rac(`(${frac('c<sub>B</sub>')})<sup>2</sup> + (${frac('V<sub>E</sub>')})<sup>2</sup> + (${frac('V<sub>A</sub>')})<sup>2</sup>`)}</p>
-      <p>u(x) = ${frac('x')}${NB}×${NB}x, arrondie à un chiffre significatif par excès${NB}; résultat x = (valeur ± u) avec la même dernière décimale.</p>
+      <p class="crs-formule">${frac('c<sub>A</sub>')} = ${rac(`${TI.exploiter.carre(frac('c<sub>B</sub>'))} + ${TI.exploiter.carre(frac('V<sub>E</sub>'))} + ${TI.exploiter.carre(frac('V<sub>A</sub>'))}`)}</p>
+      <p>u(x) = ${frac('x')}${NB}×${NB}x, gardée avec deux chiffres significatifs${NB}; résultat x = (valeur ± u) avec la même dernière décimale.</p>
       <p>Compatibilité${NB}: z = ${fr('|x − x<sub>réf</sub>|', 'u(x)')} ≤ 2.</p></div>
   </section>
 
   <div class="er-actions som-fiche-liens">
-    <a class="btn-secondary" href="module_3a_cours.html">Revoir les cours</a>
+    <a class="btn-secondary" href="module_3b_cours.html">Revoir les cours</a>
     <a class="btn-primary" href="module_3_questions.html">Problèmes →</a>
   </div>`;
 TI.menu('fiche_3');

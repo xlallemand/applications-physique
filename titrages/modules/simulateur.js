@@ -5,8 +5,8 @@
    méthode des tangentes et courbe dérivée ; TI.TITRAGES (graphes.js) pour les
    couples ; TI.pentes (pentes.js) pour expliquer le changement de pente.
    Trois suivis : couleur (espèce colorée, empois d'amidon ou indicateur coloré),
-   pH, conductivité. L'intersection des deux droites (conductimétrie) est un outil
-   de cette page : l'élève touche deux mesures par droite.
+   pH, conductivité. L'intersection des deux droites (conductimétrie) : l'outil des
+   deux droites à poignées (TI.droitesPoignees, graphes.js).
 
    TI.simulateur(zone)
    ============================================================ */
@@ -53,7 +53,7 @@
 
     /* ---------- défis ---------- */
     const D = T.defis($('defis'), [
-      { t: 'Couleur${NB}: titre l\'eau oxygénée par le permanganate et appuie sur «${NB}C\'est l\'équivalence${NB}!${NB}» quand la teinte rose persiste.'.replace(/\$\{NB\}/g, NB), ok: e => e.couleurOK, preparer: () => choisir('couleur', 'peroxyde-permanganate') },
+      { t: `Couleur${NB}: titre l'${T.esp('eau oxygénée')} par le ${T.esp('permanganate de potassium')} et appuie sur «${NB}C'est l'équivalence${NB}!${NB}» quand la teinte rose persiste.`, ok: e => e.couleurOK, preparer: () => choisir('couleur', 'peroxyde-permanganate') },
       { t: 'Couleur${NB}: choisis l\'indicateur coloré adapté à un titrage acide-base, puis repère l\'équivalence au changement de couleur.'.replace(/\$\{NB\}/g, NB), ok: e => e.indicOK, preparer: () => choisir('couleur', 'ethanoique-soude') },
       { t: 'pH${NB}: verse au-delà de l\'équivalence, puis trouve V<sub>éq</sub> par la méthode des tangentes (onglet «${NB}Repérer${NB}»).'.replace(/\$\{NB\}/g, NB), ok: e => e.tangentes, preparer: () => choisir('ph', 'HCl-soude') },
       { t: 'pH${NB}: trouve V<sub>éq</sub> avec la courbe dérivée (onglet «${NB}Repérer${NB}»).'.replace(/\$\{NB\}/g, NB), ok: e => e.derivee, preparer: () => choisir('ph', 'ammoniaque-HCl') },
@@ -89,8 +89,16 @@
       // indicateurs (titrages acide-base suivis par la couleur ou le pH)
       const zi = $('indics');
       if (AB(S.id) && S.suivi !== 'cond') {
-        zi.innerHTML = `<p class="ti-ts-l">Indicateur coloré${NB}:</p><div class="ti-ts-ps">${[['', 'aucun']].concat(Object.values(T.INDIC).map(i => [i.id, `${i.court} <span class="ti-petit">(${i.zone})</span>`])).map(([k, n]) => `<button type="button" class="ti-ts-p" data-i="${k}" aria-pressed="${String((S.indic || '') === k)}">${n}</button>`).join('')}</div>`;
+        // titrage colorimétrique : un premier titrage rapide a donné le pH à l'équivalence (à 0,5 près)
+        const pHe = Math.round(T.saut(S.id, { veq: S.veq }).pHeq * 2) / 2;
+        zi.innerHTML = `${S.suivi === 'couleur' ? `<p class="ti-petit">Un premier titrage rapide, suivi au pH-mètre, a donné un pH d'environ ${fmt(pHe, 1)} à l'équivalence.</p>` : ''}
+          <p class="ti-ts-l">Indicateur coloré${NB}:</p><div class="ti-ts-ps">${[['', 'aucun']].concat(Object.values(T.INDIC).map(i => [i.id, i.court])).map(([k, n]) => `<button type="button" class="ti-ts-p" data-i="${k}" aria-pressed="${String((S.indic || '') === k)}">${n}</button>`).join('')}</div>
+          <div class="ti-ts-cmd"><button type="button" class="btn-small" data-a="zones" aria-expanded="${S.zones ? 'true' : 'false'}">${S.zones ? 'Masquer' : 'Afficher'} les zones de virage des indicateurs</button></div>
+          <div data-a="zonesT"${S.zones ? '' : ' hidden'}><div class="crs-defile"><table class="crs-tab"><thead><tr><th>Indicateur</th><th>Forme acide</th><th>Zone de virage</th><th>Forme basique</th></tr></thead>
+            <tbody>${Object.values(T.INDIC).map(i => `<tr><td>${i.nom}</td><td><span class="ti-indic" style="background:${i.cA}"></span> ${i.acide}</td><td>${i.zone}</td><td><span class="ti-indic" style="background:${i.cB}"></span> ${i.base}</td></tr>`).join('')}</tbody></table></div>
+            <p class="ti-petit">Ces zones de virage ne sont pas à connaître${NB}: elles sont données par l'énoncé.</p></div>`;
         zi.querySelectorAll('[data-i]').forEach(b => { b.onclick = () => { S.indic = b.dataset.i || null; recommencer(); }; });
+        $('zones').onclick = () => { S.zones = !S.zones; $('zonesT').hidden = !S.zones; $('zones').setAttribute('aria-expanded', String(S.zones)); $('zones').textContent = `${S.zones ? 'Masquer' : 'Afficher'} les zones de virage des indicateurs`; };
       } else zi.innerHTML = '';
       // figure : montage (et courbe si on mesure quelque chose)
       const avecCourbe = S.suivi !== 'couleur';
@@ -101,6 +109,7 @@
       if (avecCourbe) {
         const y = S.suivi === 'ph' ? { nom: 'pH', min: 0, max: 14, pas: 1 } : { nom: 'σ (mS·m⁻¹)', court: 'σ', min: 0, max: Math.ceil(Math.max(modele.sigma(0), modele.sigma(20)) * 1.15 / 50) * 50, pas: 50 };
         Cb = TT.courbe(K.fig.querySelector('.ti-ts-c'), { xMax: 20, y, derivee: S.suivi === 'ph' ? 'droite' : null });
+        Cb.surRedessin(bandeIndic);
         mesurer();
       }
       $('eq').hidden = S.suivi !== 'couleur';
@@ -108,6 +117,16 @@
       outils();
       maj();
       K.message('');
+    }
+    // suivi pH-métrique avec un indicateur : sa zone de virage sur le graphique pH = f(V), sous les mesures
+    function bandeIndic() {
+      if (S.suivi !== 'ph' || !S.indic || !Cb) return;
+      const I = T.INDIC[S.indic], g = Cb.geo(), c = Cb.couche('donnees');
+      if (!c) return;
+      const r = Cb.mk('rect', { x: g.x0, y: g.Y(I.haut), width: g.x1 - g.x0, height: g.Y(I.bas) - g.Y(I.haut), fill: I.cB, 'fill-opacity': 0.4 }, c);
+      const t = Cb.mk('text', { x: g.x0 + 6, y: g.Y(I.haut) - 4, class: 'ttr-gradu', 'font-weight': 700 }, c);
+      t.textContent = `zone de virage${NB}: ${I.court} (${I.zone})`;
+      c.insertBefore(t, c.firstChild); c.insertBefore(r, c.firstChild);
     }
     // lecture de l'appareil
     const lecture = V => (S.suivi === 'ph' ? Math.round(modele.pH(V) * 100) / 100 : Math.round(modele.sigma(V) * 10) / 10);
@@ -185,53 +204,29 @@
       c.innerHTML = '';
       const y = Cb.y;
       Cb = TT.courbe(c, { xMax: 20, y, derivee: S.suivi === 'ph' ? 'droite' : null });
+      Cb.surRedessin(bandeIndic);
       Cb.maj(m);
       zone.querySelectorAll('[data-d]').forEach(b => { b.disabled = S.V >= 20 - 1e-9; });
       outils();
     }
-    // intersection de deux droites : deux mesures par droite, puis lecture de V_éq
+    // intersection de deux droites : deux droites à poignées (TI.droitesPoignees), puis lecture de V_éq
     function droites(zp, fini) {
-      zp.innerHTML = `<p class="ttr-consigne" data-r="c"><b>1.</b> Touche deux mesures bien alignées <b>avant</b> la cassure.</p><div data-r="v"></div><div data-r="r"></div>`;
+      zp.innerHTML = '<div data-r="o"></div><div data-r="r"></div>';
       const R = n => zp.querySelector(`[data-r="${n}"]`);
-      let choix = [], L = [], X = null;
-      function rendu() {
-        const c = Cb.couche('outils'); if (!c) return;
-        c.innerHTML = '';
-        const g = Cb.geo(), d = Cb.donnees();
-        L.forEach(l => Cb.mk('line', { class: 'ttr-droite', x1: g.X(0), y1: g.Y(l.b), x2: g.X(g.xmax), y2: g.Y(l.a * g.xmax + l.b) }, c));
-        choix.forEach(i => Cb.mk('circle', { class: 'ttr-E', cx: g.X(d.V[i]), cy: g.Y(d.P[i]), r: 6 }, c));
-        if (X) { Cb.mk('line', { class: 'ttr-lecture', x1: g.X(X.x), x2: g.X(X.x), y1: g.Y(X.y), y2: g.haut[0].y0 }, c); Cb.mk('circle', { class: 'ttr-E', cx: g.X(X.x), cy: g.Y(X.y), r: 5 }, c); }
-      }
-      Cb.surRedessin(rendu);
-      Cb.svg.addEventListener('click', ev => {
-        if (L.length === 2 || S.outil !== 'droites') return;
-        const p = Cb.point(ev), g = Cb.geo(), d = Cb.donnees();
-        let k = -1, best = 26;
-        d.V.forEach((v, i) => { const dist = Math.hypot(g.X(v) - p.x, g.Y(d.P[i]) - p.y); if (dist < best) { best = dist; k = i; } });
-        if (k < 0) return;
-        const voulu = L.length ? 'apres' : 'avant', cote = d.V[k] < S.veq ? 'avant' : 'apres';
-        if (cote !== voulu || Math.abs(d.V[k] - S.veq) < 1) { T.ui ? 0 : 0; R('r').innerHTML = `<div class="callout-danger ttr-retour"><b>Ce n'est pas ça.</b> ${Math.abs(d.V[k] - S.veq) < 1 ? 'Ce point est trop près de la cassure (zone arrondie)${NB}: choisis-en un plus loin.'.replace('${NB}', NB) : voulu === 'avant' ? 'La première droite passe par des mesures <b>avant</b> la cassure.' : 'La deuxième droite passe par des mesures <b>après</b> la cassure.'}</div>`; return; }
-        R('r').innerHTML = '';
-        if (choix.indexOf(k) >= 0) return;
-        choix.push(k);
-        if (choix.length === 2) {
-          const [i, j] = choix, a = (d.P[j] - d.P[i]) / (d.V[j] - d.V[i]);
-          L.push({ a, b: d.P[i] - a * d.V[i] }); choix = [];
-          if (L.length === 1) R('c').innerHTML = '<b>2.</b> Touche deux mesures bien alignées <b>après</b> la cassure.';
-          else {
-            const x = (L[1].b - L[0].b) / (L[0].a - L[1].a); X = { x, y: L[0].a * x + L[0].b };
-            R('c').innerHTML = '<b>3.</b> Lis l\'abscisse du point d\'intersection et écris V<sub>eq</sub>.';
-            R('v').innerHTML = `<div class="ttr-valeur"><span class="ttr-lab">V<sub>eq</sub> =</span><input type="text" inputmode="decimal" class="ti-inter-in" aria-label="V éq en mL"><span class="ttr-unite">mL</span> <button type="button" class="btn-primary ttr-btn">Valider</button></div>`;
-            R('v').querySelector('button').onclick = () => {
-              const v = T.lire(R('v').querySelector('input').value);
-              if (Math.abs(v - X.x) <= 0.25) { R('r').innerHTML = `<div class="callout-success ttr-retour"><b>Juste${NB}!</b> V<sub>eq</sub> ≈ ${fmt(+X.x.toFixed(1), 1)} mL (équivalence du modèle${NB}: ${fmt(S.veq, 1)} mL).</div>`; R('v').querySelector('button').disabled = true; fini(); }
-              else R('r').innerHTML = `<div class="callout-danger ttr-retour"><b>Ce n'est pas ça.</b> Lis l'abscisse du point d'intersection sur l'axe des V.</div>`;
-            };
-          }
-        }
-        rendu();
+      const outil = T.droitesPoignees({
+        svg: Cb.svg,
+        couches: () => (Cb.couche('outils') ? { lignes: Cb.couche('outils'), poignees: Cb.couche('dessus') } : null),
+        geo: () => { const g = Cb.geo(); return { X: g.X, Y: g.Y, Xi: g.Xi, Yi: g.Yi, x0: g.x0, x1: g.x1, y0: g.haut[0].y0, y1: g.haut[0].y1 }; },
+        pts: () => { const d = Cb.donnees(); return d.V.map((v, i) => [v, d.P[i]]); },
+        veq: S.veq, xMax: 20, yMin: Cb.y.min, yMax: Cb.y.max, panneau: R('o'),
+        api: {
+          erreur: h => { R('r').innerHTML = `<div class="callout-danger ttr-retour"><b>Ce n'est pas ça.</b> ${h}</div>`; },
+          effacer: () => { R('r').innerHTML = ''; },
+          reussi: () => { R('r').innerHTML = `<div class="callout-success ttr-retour"><b>Juste${NB}!</b> V<sub>eq</sub> ≈ ${fmt(S.veq, 1)} mL (équivalence du modèle).</div>`; fini(); },
+        },
       });
-      rendu();
+      Cb.surRedessin(() => outil.rendre());
+      outil.rendre();
     }
 
     T.simEtat = () => S;            // état du simulateur (utile pour vérifier l'application)

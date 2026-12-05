@@ -22,7 +22,7 @@
   <div class="er-card">
     <span class="er-badge">MODULE 1 · COURS 2 / 3</span>
     <h2 class="er-titre">Acides et bases usuels</h2>
-    <p class="er-contexte">Pour placer les espèces sur le schéma et écrire la réaction, il faut savoir <b>ce que contient</b> chaque solution usuelle et <b>quelle espèce réagit</b>. Ces noms sont à connaître par cœur.</p>
+    <p class="er-contexte">Pour placer les espèces sur le schéma et écrire la réaction, il faut savoir <b>ce que contient</b> chaque solution usuelle et <b>quelle espèce réagit</b>. Les espèces du tableau sont à connaître par cœur.</p>
   </div>
   <div id="etapes"></div>
 </div>
@@ -35,18 +35,17 @@
    2. « acide … » : c'est une réaction acide-base, l'acide donne H⁺ à l'autre réactif.
    ============================================================ */
 const { exemple, hasard, melanger } = COURS;
-const { fr, F, NB, equation, SOLUTIONS } = TI;
+const { fr, F, NB, equation, SOLUTIONS, esp } = TI;
 const c = h => `<span class="c">${h}</span>`;
 
 function etape1(c_) {
   const carte = c_.carte('1. Ce que contient chaque solution');
-  const lignes = Object.keys(SOLUTIONS).map(n => { const s = SOLUTIONS[n]; return `<tr><td>${n}${s.autre ? `<br><span class="ti-petit">(${s.autre})</span>` : ''}</td><td>${s.ions.map(F).join(' + ')}</td><td><b>${F(s.reagit)}</b></td><td>${s.type}</td></tr>`; }).join('');
   c_.ajouter(carte, `<div class="cours-bloc">
       <div class="cle"><p><b class="cle-titre">À connaître.</b> Dans l'eau, un <b>acide fort</b> réagit totalement${NB}: sa solution contient des ions <b>H<sub>3</sub>O<sup>+</sup></b>. Une <b>base forte</b> donne des ions <b>HO<sup>−</sup></b>. Les autres ions (Na<sup>+</sup>, K<sup>+</sup>, Cl<sup>−</sup>, NO<sub>3</sub><sup>−</sup>…) sont <b>spectateurs</b>${NB}: ils ne réagissent pas et n'apparaissent ni sur le schéma ni dans l'équation.</p></div>
-      <div class="crs-defile"><table class="crs-tab ti-tab-sol"><thead><tr><th>Solution</th><th>Espèces apportées</th><th>Espèce qui réagit</th><th>Nature</th></tr></thead><tbody>${lignes}</tbody></table></div>
+      <div class="crs-defile">${TI.tableauConnaitre('crs-tab ti-tab-sol', { nature: true })}</div>
       <p class="crs-attention">«${NB}Acide chlorhydrique${NB}» ne s'écrit pas HCl${NB}: dans l'eau, HCl a réagi totalement, la solution contient H<sub>3</sub>O<sup>+</sup> + Cl<sup>−</sup>. De même, la soude ne s'écrit pas NaOH${NB}: elle contient Na<sup>+</sup> + HO<sup>−</sup>.</p>
     </div>
-    ${exemple(`<p>On titre de l'acide éthanoïque par la soude. Que met-on sur le schéma${NB}?</p>
+    ${exemple(`<p>On titre de l'${esp('acide éthanoïque')} par la ${esp('soude')}. Que met-on sur le schéma${NB}?</p>
       ${TI.demo(['> soude = Na<sup>+</sup> + HO<sup>−</sup>${NB}; Na<sup>+</sup> est spectateur'.replace('${NB}', NB), 'burette${NB}: soude${NB}: HO<sup>−</sup>'.replace(/\$\{NB\}/g, NB), '> l\'acide éthanoïque est un acide faible${NB}: on écrit la molécule'.replace('${NB}', NB), 'bécher${NB}: acide éthanoïque${NB}: CH<sub>3</sub>COOH'.replace(/\$\{NB\}/g, NB)])}`)}`);
   // « À toi » : quelle espèce réagit dans cette solution ? (quatre solutions au hasard)
   const PIEGES = { 'HO^-': ['NaOH', 'Na^+', 'H3O^+'], 'H3O^+': ['HCl', 'Cl^-', 'HO^-'], 'CH3COOH': ['CH3COO^-', 'H3O^+', 'HO^-'], 'NH3': ['NH4^+', 'HO^-', 'H3O^+'],
@@ -55,7 +54,7 @@ function etape1(c_) {
   const noms = melanger(Object.keys(SOLUTIONS).filter(n => n !== 'acide sulfurique')).slice(0, 4);
   c_.aToi(carte, [{ titre: 'Quelle espèce réagit${NB}?'.replace('${NB}', NB), parties: noms.map(n => {
     const s = SOLUTIONS[n], f = s.reagit;
-    return { type: 'choix', q: `Dans la solution ${TI.de(`<b>${n}</b>`)}, quelle espèce réagit${NB}?`, options: [{ id: f, label: F(f) }].concat(PIEGES[f].map(x => ({ id: x, label: F(x) }))), bonne: f,
+    return { type: 'choix', q: `Dans la solution ${TI.de(`<b>${esp(n)}</b>`)}, quelle espèce réagit${NB}?`, options: [{ id: f, label: F(f) }].concat(PIEGES[f].map(x => ({ id: x, label: F(x) }))), bonne: f,
       indices: Object.fromEntries(PIEGES[f].map(x => [x, (DIAG[x] || (TI.SOLUTIONS[n].ions.includes(x) ? `${F(x)} est un ion spectateur de cette solution${NB}: il ne réagit pas.` : `${n.charAt(0).toUpperCase() + n.slice(1)} est ${s.type}${NB}: relis le tableau.`)).replace(/\$\{NB\}/g, NB)])),
       solution: `<p>${n}${NB}: ${s.ions.map(F).join(' + ')}${NB}; espèce qui réagit${NB}: <b>${F(f)}</b>.</p>` };
   }) }]);
@@ -68,12 +67,12 @@ function etape2(c_) {
       <div class="cle"><p><b class="cle-titre">Réflexe.</b> Quand une espèce s'appelle «${NB}acide…${NB}» (acide lactique, acide ascorbique, acide méthanoïque…), la réaction de titrage est une <b>réaction acide-base</b>${NB}: l'acide <b>donne un ion H<sup>+</sup></b> à l'autre réactif, la base.</p></div>
       <p>L'acide perd un H (et sa charge baisse de 1)${NB}; la base gagne un H (et sa charge augmente de 1). H<sub>3</sub>O<sup>+</sup> qui donne H<sup>+</sup> devient H<sub>2</sub>O${NB}; HO<sup>−</sup> qui reçoit H<sup>+</sup> devient H<sub>2</sub>O.</p>
     </div>
-    ${exemple(`<p>Acide lactique C<sub>3</sub>H<sub>6</sub>O<sub>3</sub> titré par la soude${NB}:</p>
+    ${exemple(`<p>Acide lactique C<sub>3</sub>H<sub>6</sub>O<sub>3</sub> titré par la ${esp('soude')}${NB}:</p>
       ${TI.demo(['> l\'acide lactique donne H<sup>+</sup> à HO<sup>−</sup>', 'C<sub>3</sub>H<sub>6</sub>O<sub>3</sub> → C<sub>3</sub>H<sub>5</sub>O<sub>3</sub><sup>−</sup>', 'HO<sup>−</sup> → H<sub>2</sub>O', `> réaction${NB}: ${equation([[1, 'C3H6O3'], [1, 'HO^-']], [[1, 'C3H5O3^-'], [1, 'H2O']])}`])}`)}`);
   const PAIRES = [['acide ascorbique', 'C6H8O6', 'potasse', 'HO^-', 'C6H7O6^-'], ['acide méthanoïque', 'HCO2H', 'soude', 'HO^-', 'HCO2^-'], ['ammoniaque', 'NH3', 'acide chlorhydrique', 'H3O^+', 'NH4^+'], ['éthanoate de sodium', 'CH3COO^-', 'acide nitrique', 'H3O^+', 'CH3COOH']];
   const P = hasard(PAIRES);
   const acide = P[3] === 'H3O^+' ? P[3] : P[1], base = acide === P[1] ? P[3] : P[1];
-  c_.aToi(carte, [{ titre: 'Qui donne H⁺${NB}?'.replace('${NB}', NB), enonce: `<p>On titre une solution ${TI.de(P[0])} par une solution ${TI.de(P[2])}.</p>`, parties: [
+  c_.aToi(carte, [{ titre: 'Qui donne H⁺${NB}?'.replace('${NB}', NB), enonce: `<p>On titre une solution ${TI.de(esp(P[0]))} par une solution ${TI.de(esp(P[2]))}.</p>`, parties: [
     { type: 'choix', q: 'Quelle espèce donne H<sup>+</sup>${NB}?'.replace('${NB}', NB), options: [{ id: 'a', label: F(acide) }, { id: 'b', label: F(base) }], bonne: 'a',
       indices: { b: `${F(base)} est la base${NB}: elle reçoit H<sup>+</sup>.`.replace('${NB}', NB) }, solution: `<p>${F(acide)} est l'acide${NB}: il donne H<sup>+</sup> à ${F(base)}.</p>`.replace('${NB}', NB) },
     { type: 'choix', q: `Que devient ${F(P[1])}${NB}?`, options: [{ id: 'ok', label: F(P[4]) }, { id: 'h', label: F(P[1] === 'NH3' ? 'NH2^-' : P[1] === 'CH3COO^-' ? 'CH3COO^2-' : P[1].replace(/^(C\d+H)(\d+)/, (m, a, n) => a + (+n + 1)) + '^+') }, { id: 'e', label: 'H<sub>2</sub>O' }], bonne: 'ok',

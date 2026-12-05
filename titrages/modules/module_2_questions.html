@@ -35,15 +35,15 @@
    ============================================================ */
 const { o, fq, fmt, hasard, melanger, NB, graphe, modele, INDIC, saut, indicateurAdapte, partieOutil, partieIntersection } = TI;
 const P = TI.pentes;
-const Nom = id => TI.TITRAGES[id].nom.charAt(0).toUpperCase() + TI.TITRAGES[id].nom.slice(1);
+const Nom = id => TI.nomTitrage(id);
 
 // 1. couleur avant ou après l'équivalence
 function couleur() {
   const [cas, quand] = [hasard(['mn', 'amidon']), hasard(['avant', 'apres'])];
   const Q = {
-    mn: { e: '<p>On titre de l\'eau oxygénée (incolore) par une solution de permanganate de potassium (ions MnO<sub>4</sub><sup>−</sup> violets). Les produits sont incolores.</p>',
+    mn: { e: `<p>On titre de l'${TI.esp('eau oxygénée')} (incolore) par une solution de ${TI.esp('permanganate de potassium')} (ions MnO<sub>4</sub><sup>−</sup> violets). Les produits sont incolores.</p>`,
       avant: ['i', 'Le permanganate versé est aussitôt consommé${NB}: la solution reste incolore.'], apres: ['r', 'Il n\'y a plus d\'eau oxygénée${NB}: MnO<sub>4</sub><sup>−</sup> s\'accumule, la solution est rose-violet.'] },
-    amidon: { e: '<p>On titre une solution de diiode I<sub>2</sub> par une solution de thiosulfate de sodium (incolore), en présence d\'empois d\'amidon (bleu foncé avec I<sub>2</sub>). Les produits sont incolores.</p>',
+    amidon: { e: `<p>On titre une solution de diiode I<sub>2</sub> par une solution de ${TI.esp('thiosulfate de sodium')} (incolore), en présence d\'empois d\'amidon (bleu foncé avec I<sub>2</sub>). Les produits sont incolores.</p>`,
       avant: ['b', 'Il reste du diiode${NB}: l\'empois d\'amidon colore la solution en bleu foncé.'], apres: ['i', 'Tout le diiode a été consommé${NB}: la solution est incolore.'] },
   }[cas];
   const opts = [o('i', 'incolore'), o('r', 'rose-violet'), o('b', 'bleu foncé'), o('j', 'jaune-brun')];
@@ -55,11 +55,12 @@ function couleur() {
 function indicateur() {
   const id = hasard(['HCl-soude', 'ethanoique-soude', 'soude-HCl', 'HCl-ammoniaque', 'ammoniaque-HCl']), veq = hasard([8, 10, 12]);
   const S = saut(id, { veq }), ind = indicateurAdapte(id, { veq }), m = modele(id, { veq });
+  const cle = 'q-indic-' + Math.random().toString(36).slice(2, 8);
   const indices = {};
   Object.values(INDIC).forEach(i => { if (i.id !== ind.id) indices[i.id] = i.bas < S.de - 0.05 || i.haut > S.a + 0.05 ? `La zone de virage ${i.zone} sort du saut de pH (de ${fmt(+S.de.toFixed(1))} à ${fmt(+S.a.toFixed(1))})${NB}: le changement de couleur ne se ferait pas à l'équivalence.` : `Cette zone est dans le saut, mais une autre contient le pH à l'équivalence (${fmt(+S.pHeq.toFixed(1))}).`; });
   return { theme: 'Indicateur coloré', enonce: `<div class="crs-defile"><table class="crs-tab"><thead><tr><th>Indicateur</th><th>Zone de virage</th></tr></thead><tbody>${Object.values(INDIC).map(i => `<tr><td>${i.nom}</td><td>${i.acide} ${i.zone} ${i.base}</td></tr>`).join('')}</tbody></table></div>`,
-    figure: z => { z.innerHTML = graphe({ courbes: [{ f: m.pH }], titre: Nom(id) }); },
-    parties: [fq.choix('Quel indicateur coloré est adapté à ce titrage${NB}?'.replace('${NB}', NB), Object.values(INDIC).map(i => o(i.id, `${i.court} (${i.zone})`)), ind.id, { indices, colonne: true,
+    figure: z => { z.innerHTML = graphe({ courbes: [{ f: m.pH }], titre: Nom(id), cle }); },
+    parties: [fq.choix('Quel indicateur coloré est adapté à ce titrage${NB}?'.replace('${NB}', NB), Object.values(INDIC).map(i => o(i.id, `${i.court} (${i.zone})`)), ind.id, { indices, colonne: true, surChoix: TI.surChoixIndic(cle),
       solution: `<p>Le saut va de pH ≈ ${fmt(+S.de.toFixed(1))} à pH ≈ ${fmt(+S.a.toFixed(1))}, pH ≈ ${fmt(+S.pHeq.toFixed(1))} à l'équivalence${NB}: la zone de ${ind.court} (${ind.zone}) est dans le saut.</p>` })] };
 }
 function virage() {
@@ -89,7 +90,7 @@ function intersection() {
 }
 // 7 à 10. méthode du tableau
 const t1 = () => P.titrage(hasard(['ethanoique', 'nitrique', 'ammoniac', 'chlorure']));
-const enonceT = t => `<p>${t.titre}. Burette${NB}: ${t.burette.nom}${NB}; bécher${NB}: ${t.becher.nom}.</p><p>${P.lambdas(t)}.</p><p>${P.loi(t)}</p>`;
+const enonceT = t => `${P.enonce(t)}<p>${P.lambdas(t)}.</p><p>${P.loi(t)}</p>`;
 function colonne(t, ph) { return { theme: 'Tableau des concentrations', enonce: enonceT(t) + (ph === 'apres' ? P.tableau(t, { phases: ['avant'] }) : ''), parties: [P.colonne(t, ph)] }; }
 function coefficient(t, ph) { return { theme: 'Coefficient directeur', enonce: enonceT(t) + P.tableau(t, { coef: false }), parties: [P.coefficient(t, ph)] }; }
 function conclusion(t) { return { theme: 'Changement de pente', enonce: enonceT(t) + P.tableau(t), parties: [P.conclusion(t)] }; }
@@ -103,7 +104,7 @@ TI.serie({
     return [couleur(), indicateur(), virage(), tangentes(), derivee(), intersection(), colonne(a, 'avant'), colonne(a, 'apres'), coefficient(b, hasard(['avant', 'apres'])), conclusion(b)];
   },
   revoir: { href: 'module_2a_cours.html', label: 'Revoir les cours' },
-  suite: { href: 'module_3a_cours.html', label: 'Module 3 : exploiter un titrage →' },
+  suite: { href: 'module_3b_cours.html', label: 'Module 3 : exploiter un titrage →' },
 });
 TI.menu('module_2_questions');
 </script>

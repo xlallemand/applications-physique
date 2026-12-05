@@ -37,7 +37,7 @@
    3. Exemple corrigé du cours (modèle de rédaction) : acide chlorhydrique titré par la soude.
    ============================================================ */
 const { exemple, hasard } = COURS;
-const { fr, demo, F, NB, MOLL, equation, schema } = TI;
+const { fr, demo, F, NB, MOLL, equation, schema, esp } = TI;
 const c = h => `<span class="c">${h}</span>`;
 
 function etape1(c_) {
@@ -57,7 +57,7 @@ function etape1(c_) {
       <p class="crs-formule">${equation([[2, 'Fe^2+'], [1, 'S2O8^2-']], [[2, 'Fe^3+'], [2, 'SO4^2-']])}</p>
       ${demo(['> espèce titrée (bécher)${NB}: Fe<sup>2+</sup>${NB}; coefficient b = 2'.replace('${NB}', NB).replace('${NB}', NB), '> espèce titrante (burette)${NB}: S<sub>2</sub>O<sub>8</sub><sup>2−</sup>${NB}; coefficient a = 1'.replace(/\$\{NB\}/g, NB), `> à l'équivalence${NB}: tous les ions Fe<sup>2+</sup> ont réagi.`])}`)}`);
   c_.aToi(carte, [
-    { titre: 'Où est quoi${NB}?'.replace('${NB}', NB), enonce: '<p>On titre une solution d\'acide lactique (10,0 mL prélevés à la pipette jaugée) par une solution de soude de concentration 1,0 × 10<sup>−2</sup> ' + MOLL + '.</p>',
+    { titre: 'Où est quoi${NB}?'.replace('${NB}', NB), enonce: `<p>On titre une solution d'${esp('acide lactique')} (10,0 mL prélevés à la pipette jaugée) par une solution de ${esp('soude')} de concentration 1,0 × 10<sup>−2</sup> ${MOLL}.</p>`,
       parties: [
         { type: 'choix', q: 'Où place-t-on la solution de soude${NB}?'.replace('${NB}', NB), options: [{ id: 'bur', label: 'dans la burette' }, { id: 'bec', label: 'dans le bécher' }], bonne: 'bur',
           indices: { bec: 'La soude a une concentration connue${NB}: c\'est la solution titrante, dans la burette.'.replace('${NB}', NB) }, solution: '<p>Concentration connue → burette (solution titrante).</p>' },
@@ -91,7 +91,7 @@ function etape2(c_) {
   let s;
   do { s = TI.situationHasard(); } while (TI.coefs(s).a === TI.coefs(s).b);
   c_.aToi(carte, [
-    { titre: 'Écrire la relation', enonce: `<p>Burette${NB}: ${s.bur.sol} (${F(s.bur.esp)}). Bécher${NB}: ${s.bec.sol} (${F(s.bec.esp)}).</p><p class="crs-formule">${equation(s.r, s.p)}</p>`,
+    { titre: 'Écrire la relation', enonce: `<p>Burette${NB}: ${esp(s.bur.sol)}. Bécher${NB}: ${esp(s.bec.sol)}.</p><p class="crs-formule">${equation(s.r, s.p)}</p>`,
       parties: TI.atelier.parties(s, ['relation']).map(TI.versCours) },
   ]);
   return carte;
@@ -101,7 +101,7 @@ function etape3(c_) {
   const carte = c_.carte('3. Exemple corrigé : le modèle de rédaction');
   const cours = TI.SITUATIONS.find(x => x.id === 'cours');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <p>On titre un volume V<sub>a</sub> = 10,0 mL (prélevés à la pipette jaugée) d'acide chlorhydrique de concentration c<sub>a</sub> inconnue par une solution de soude de concentration c<sub>b</sub> = 2,0 × 10<sup>−2</sup> ${MOLL}. On mesure un volume équivalent V<sub>e</sub> = 9,5 mL. <b>Calculer c<sub>a</sub>.</b></p>
+      <p>On titre un volume V<sub>a</sub> = 10,0 mL (prélevés à la pipette jaugée) d'${esp('acide chlorhydrique')} de concentration c<sub>a</sub> inconnue par une solution de ${esp('soude')} de concentration c<sub>b</sub> = 2,0 × 10<sup>−2</sup> ${MOLL}. On mesure un volume équivalent V<sub>e</sub> = 9,5 mL. <b>Calculer c<sub>a</sub>.</b></p>
       <div class="cle"><p><b class="cle-titre">Méthode en trois temps.</b> 1. Schéma avec les données${NB}; 2. réaction de titrage${NB}; 3. phrase et relation à l'équivalence, on remplace les n par les c × V du schéma, puis on isole la grandeur cherchée.</p></div></div>
     ${exemple(`<p><b>1. Schéma.</b></p>${schema({ bur: ['soude${NB}: HO<sup>−</sup>'.replace('${NB}', NB), 'c<sub>b</sub> = 2,0 × 10<sup>−2</sup> ' + MOLL, 'V<sub>e</sub> = 9,5 mL'], bec: ['acide chlorhydrique${NB}: H<sub>3</sub>O<sup>+</sup>'.replace('${NB}', NB), 'c<sub>a</sub>${NB}?'.replace('${NB}', NB), 'V<sub>a</sub> = 10,0 mL'] })}
       <p class="ti-petit">Si le schéma n'est pas demandé, fais au moins un schéma minimal (burette et bécher) au brouillon pour y placer les données.</p>

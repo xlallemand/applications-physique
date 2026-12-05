@@ -26,7 +26,9 @@
    TI.atomes(f)               { atomes: { H: 3, O: 1 }, charge: 1 } d'une formule compacte
    TI.equilibree(r, p)        réactifs et produits [[coef, formule]] : atomes et charges conservés ?
    TI.equation(r, p)          HTML de l'équation « a A + b B → … »
-   TI.SOLUTIONS               acides et bases usuels : nom → ions apportés et espèce qui réagit
+   TI.SOLUTIONS               acides et bases usuels : nom → ions apportés et espèce qui réagit (connaitre : formule à connaître)
+   TI.esp(nom, o)             nom d'une espèce dans un énoncé, avec sa formule (ou, si elle est à connaître,
+                              un indice cliquable qui propose de l'afficher) ; TI.ESPECES : les formules
 
    SCHÉMA DU TITRAGE
    TI.schema(o)               HTML du schéma burette + bécher + agitateur, deux cadres reliés :
@@ -158,7 +160,8 @@
      api.reussi(silencieux, note) · api.erreur(indice) · api.effacer() · api.message(h) · api.fini()
      ============================================================ */
 
-  // Choix parmi des boutons : p.options [{ id, label }], p.bonne, p.indice ou p.indices[id], p.colonne
+  // Choix parmi des boutons : p.options [{ id, label }], p.bonne, p.indice ou p.indices[id], p.colonne ;
+  // p.surChoix(id) : appelée à chaque choix, juste ou faux (et avec la bonne réponse quand elle est affichée)
   function pChoix(zone, p, api) {
     const box = el('div', 'ph-choix' + (p.colonne ? ' ph-choix-col' : ''));
     zone.appendChild(box);
@@ -170,6 +173,7 @@
       box.appendChild(b);
       b.onclick = () => {
         if (api.fini() || b.disabled) return;
+        if (p.surChoix) p.surChoix(o.id);
         if (o.id === p.bonne) {
           b.classList.add('juste');
           bs.forEach(x => { x.b.disabled = true; });
@@ -181,7 +185,7 @@
       };
       return { b, o };
     });
-    return { montrer() { bs.forEach(({ b, o }) => { b.disabled = true; if (o.id === p.bonne) b.classList.add('juste'); }); } };
+    return { montrer() { bs.forEach(({ b, o }) => { b.disabled = true; if (o.id === p.bonne) b.classList.add('juste'); }); if (p.surChoix) p.surChoix(p.bonne); } };
   }
 
   // Bouton « Valider » d'une partie
@@ -616,6 +620,8 @@
       div.innerHTML = dessin(W);
     };
     if (window.ResizeObserver) new ResizeObserver(tracerIci).observe(div); else addEventListener('resize', tracerIci);
+    // pour redessiner après un changement des données de la figure (zone de virage ajoutée…)
+    div._redessiner = () => { largeur = 0; tracerIci(); };
     tracerIci();
   }
   // les emplacements ajoutés à la page (cours, questions, exercices) sont dessinés tout seuls
@@ -731,19 +737,102 @@
   /* acides et bases usuels : nom de la solution → ions (ou molécules) apportés, espèce qui réagit
      (un acide fort ou une base forte est totalement dissocié : on écrit H₃O⁺ ou HO⁻) */
   const SOLUTIONS = {
-    'soude':                    { autre: 'hydroxyde de sodium', ions: ['Na^+', 'HO^-'], reagit: 'HO^-', type: 'base forte' },
+    'soude':                    { autre: 'hydroxyde de sodium', ions: ['Na^+', 'HO^-'], reagit: 'HO^-', connaitre: true, type: 'base forte' },
     'potasse':                  { autre: 'hydroxyde de potassium', ions: ['K^+', 'HO^-'], reagit: 'HO^-', type: 'base forte' },
-    'acide chlorhydrique':      { ions: ['H3O^+', 'Cl^-'], reagit: 'H3O^+', type: 'acide fort' },
+    'acide chlorhydrique':      { ions: ['H3O^+', 'Cl^-'], reagit: 'H3O^+', connaitre: true, type: 'acide fort' },
     'acide nitrique':           { ions: ['H3O^+', 'NO3^-'], reagit: 'H3O^+', type: 'acide fort' },
     'acide sulfurique':         { ions: ['H2SO4'], reagit: 'H2SO4', type: 'diacide fort (2 H⁺ par H₂SO₄)' },
-    'acide éthanoïque':         { autre: 'acide acétique, vinaigre', ions: ['CH3COOH'], reagit: 'CH3COOH', type: 'acide faible' },
-    'acide méthanoïque':        { ions: ['HCO2H'], reagit: 'HCO2H', type: 'acide faible' },
+    'acide éthanoïque':         { autre: 'acide acétique, vinaigre', ions: ['CH3COOH'], reagit: 'CH3COOH', connaitre: true, type: 'acide faible' },
+    'acide méthanoïque':        { ions: ['HCO2H'], reagit: 'HCO2H', connaitre: true, type: 'acide faible' },
     'acide lactique':           { ions: ['C3H6O3'], reagit: 'C3H6O3', type: 'acide faible' },
     'acide ascorbique':         { autre: 'vitamine C', ions: ['C6H8O6'], reagit: 'C6H8O6', type: 'acide faible' },
     'aspirine':                 { autre: 'acide acétylsalicylique, noté HA', ions: ['HA'], reagit: 'HA', type: 'acide faible' },
-    'ammoniaque':               { autre: 'solution d\'ammoniac', ions: ['NH3'], reagit: 'NH3', type: 'base faible' },
-    'éthanoate de sodium':      { ions: ['Na^+', 'CH3COO^-'], reagit: 'CH3COO^-', type: 'base faible' },
+    'ammoniaque':               { autre: 'solution d\'ammoniac', ions: ['NH3'], reagit: 'NH3', connaitre: true, type: 'base faible' },
+    'éthanoate de sodium':      { ions: ['Na^+', 'CH3COO^-'], reagit: 'CH3COO^-', connaitre: true, type: 'base faible' },
   };
+
+  /* tableau « Espèces à connaître par cœur » (cours 1b et fiche 1) : solutions à connaître,
+     notation générique d'un acide, ions spectateurs ; o.nature : colonne « Nature » */
+  const SPECTATEURS = [['ion sodium', 'Na^+'], ['ion potassium', 'K^+'], ['ion chlorure', 'Cl^-'], ['ion cuivre(II)', 'Cu^2+'], ['ion argent', 'Ag^+']];
+  function tableauConnaitre(cls, o) {
+    o = o || {};
+    const nat = t => (o.nature ? `<td>${t}</td>` : '');
+    const sol = Object.keys(SOLUTIONS).filter(n => SOLUTIONS[n].connaitre).map(n => { const s = SOLUTIONS[n];
+      return `<tr><td>${n}${s.autre && o.nature ? `<br><span class="ti-petit">(${s.autre})</span>` : ''}</td><td>${s.ions.map(F).join(' + ')}</td><td><b>${F(s.reagit)}</b></td>${nat(s.type)}</tr>`; }).join('');
+    const ah = `<tr><td>un acide (notation générique)</td><td>AH</td><td><b>AH</b></td>${nat('acide')}</tr>`;
+    const spect = SPECTATEURS.map(([n, f]) => `<tr><td>${n}</td><td>${F(f)}</td><td>aucune</td>${nat('ion spectateur')}</tr>`).join('');
+    return `<table class="${cls}"><caption>Espèces à connaître par cœur</caption><thead><tr><th>Solution ou espèce</th><th>Espèces apportées</th><th>Espèce qui réagit</th>${o.nature ? '<th>Nature</th>' : ''}</tr></thead>
+      <tbody>${sol}${ah}<tr class="ti-tab-inter"><th colspan="${o.nature ? 4 : 3}">Ions spectateurs (titrages acide-base)</th></tr>${spect}</tbody></table>`;
+  }
+
+  /* ============================================================
+     ESPÈCES NOMMÉES DANS LES ÉNONCÉS
+     TI.esp(nom, o) : le nom suivi de la formule de l'espèce (« acide lactique C₃H₆O₃ »,
+     « potasse (K⁺, HO⁻) ») ; pour une espèce à connaître par cœur, la formule n'est pas
+     écrite : un indice cliquable à côté du nom rappelle qu'elle est à connaître et propose
+     de l'afficher. o.texte : texte affiché à la place du nom (« la soude »).
+     ============================================================ */
+  const ions = (...l) => `(${l.map(F).join(', ')})`;
+  const ESPECES = {
+    'soude': { f: ions('Na^+', 'HO^-'), connaitre: true },
+    'hydroxyde de sodium': { f: ions('Na^+', 'HO^-'), connaitre: true },
+    'acide chlorhydrique': { f: ions('H3O^+', 'Cl^-'), connaitre: true },
+    'acide éthanoïque': { f: F('CH3COOH'), connaitre: true },
+    'acide méthanoïque': { f: F('HCO2H'), connaitre: true },
+    'ammoniaque': { f: F('NH3'), connaitre: true },
+    'ammoniac': { f: F('NH3'), connaitre: true },
+    'éthanoate de sodium': { f: ions('Na^+', 'CH3COO^-'), connaitre: true },
+    'ions éthanoate': { f: F('CH3COO^-'), connaitre: true },
+    'acide': { f: 'AH', connaitre: true, nomF: 'notation générique d\'un acide' },
+    'potasse': { f: ions('K^+', 'HO^-') },
+    'acide nitrique': { f: ions('H3O^+', 'NO3^-') },
+    'acide sulfurique': { f: F('H2SO4') },
+    'acide lactique': { f: F('C3H6O3') },
+    'acide ascorbique': { f: F('C6H8O6') },
+    'vitamine C': { f: F('C6H8O6') },
+    'aspirine': { f: 'HA' },
+    'éthylamine': { f: F('C2H5NH2') },
+    'diiode': { f: F('I2') },
+    'eau oxygénée': { f: F('H2O2') },
+    'thiosulfate de sodium': { f: `(2${NB}${F('Na^+')}, ${F('S2O3^2-')})` },
+    'ions thiosulfate': { f: F('S2O3^2-') },
+    'permanganate de potassium': { f: ions('K^+', 'MnO4^-') },
+    'ions permanganate': { f: F('MnO4^-') },
+    'sulfate de fer(II)': { f: ions('Fe^2+', 'SO4^2-') },
+    'ions fer(II)': { f: F('Fe^2+') },
+    'nitrate d\'argent': { f: ions('Ag^+', 'NO3^-') },
+    'chlorure de sodium': { f: ions('Na^+', 'Cl^-') },
+    'ions chlorure': { f: F('Cl^-') },
+    'sérum physiologique': { f: ions('Na^+', 'Cl^-') },
+  };
+  function esp(nom, o) {
+    o = o || {};
+    const e = ESPECES[nom], t = o.texte || nom;
+    if (!e) return t;
+    if (!e.connaitre) return `${t} ${e.f}`;
+    return `<span class="ti-esp">${t}<span class="ti-esp-i" role="button" tabindex="0" data-esp="${nom}" aria-label="Formule ${de(nom)}${NB}: à connaître" title="Formule à connaître">?</span></span>`;
+  }
+  // indice d'une espèce à connaître : bulle « à connaître », puis la formule sur demande
+  function bulleEsp(i) {
+    const e = ESPECES[i.dataset.esp], ouverte = i.nextElementSibling && i.nextElementSibling.classList.contains('ti-esp-bulle');
+    if (ouverte) { i.nextElementSibling.remove(); i.setAttribute('aria-expanded', 'false'); return; }
+    const b = el('span', 'ti-esp-bulle', `La formule de cette espèce est à connaître. <button type="button" class="btn-small">Je ne la connais pas${NB}: l'afficher</button>`);
+    // le bouton est traité par l'écouteur délégué ci-dessous (phase de capture)
+    b._formule = () => { b.innerHTML = `${e.nomF ? cap(e.nomF) : cap(i.dataset.esp)}${NB}: <b>${e.f}</b> <span class="ti-petit">(à apprendre${NB}!)</span>`; };
+    i.after(b);
+    i.setAttribute('aria-expanded', 'true');
+  }
+  // délégué (phase de capture : un indice placé dans un bouton ne déclenche pas le bouton)
+  document.addEventListener('click', ev => {
+    const i = ev.target.closest && ev.target.closest('.ti-esp-i');
+    if (i) { ev.stopPropagation(); ev.preventDefault(); bulleEsp(i); return; }
+    const bulle = ev.target.closest && ev.target.closest('.ti-esp-bulle');
+    if (bulle) { ev.stopPropagation(); if (ev.target.closest('button')) { ev.preventDefault(); bulle._formule(); } }
+  }, true);
+  document.addEventListener('keydown', ev => {
+    const i = ev.target.closest && ev.target.closest('.ti-esp-i');
+    if (i && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); ev.stopPropagation(); bulleEsp(i); }
+  }, true);
 
   /* ============================================================
      SCHÉMA DU TITRAGE : burette, bécher sur l'agitateur magnétique, deux cadres reliés
@@ -801,7 +890,6 @@
     { n: 3, titre: 'Exploiter un titrage', desc: 'Composition du système après un ajout, la concentration d\'abord devant une question complexe (titre massique, masse, conformité), incertitudes', fiche: 'fiche_3',
       sousModules: true,
       parties: [
-        { nom: 'Composition du système', slug: 'composition', cours: 'module_3a_cours', noms: { cours: 'Cours : composition du système' } },
         { nom: 'La concentration d\'abord', slug: 'reflexe', cours: 'module_3b_cours', noms: { cours: 'Cours : la concentration d\'abord' } },
         { nom: 'Incertitudes', slug: 'incertitudes', cours: 'module_3c_cours', noms: { cours: 'Cours : incertitudes' } },
         { nom: 'Exploiter un titrage', questions: 'module_3_questions', noms: { questions: 'Problèmes' } }] },
@@ -822,7 +910,7 @@
     question, serie, confettis, fig, monter, outil, cap, debutDefil, finDefil,
     MOLL, MOLM3, SM, LAMBDA, LMOL, CM1, MSCM, MMOLL, GL, GMOL, MSM, MSL,
     ENCRE, ENCRE2, ENCRE3, COUL, POLICE, f1, fl, txt, svg,
-    de, F, atomes, equilibree, equation, membre, SOLUTIONS, schema,
+    de, F, atomes, equilibree, equation, membre, SOLUTIONS, ESPECES, esp, tableauConnaitre, schema,
     PLAN, menu, accueil,
   });
 })();

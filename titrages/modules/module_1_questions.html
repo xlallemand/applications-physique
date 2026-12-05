@@ -30,7 +30,7 @@
    8. isoler et calculer la concentration inconnue
    9. quantité de matière titrée              10. masse avec dilution dans une fiole jaugée
    ============================================================ */
-const { o, fq, fmt, cs, sci, proche, fr, demo, hasard, melanger, entre, F, NB, MOLL, SOLUTIONS } = TI;
+const { o, fq, fmt, cs, sci, proche, fr, demo, hasard, melanger, entre, F, NB, MOLL, SOLUTIONS, esp } = TI;
 const AT = TI.atelier;
 // situation de la banque qui vérifie une condition
 function tirer(test) { for (let i = 0; i < 200; i++) { const S = TI.situationHasard(); if (!test || test(S)) return S; } return TI.situationHasard(); }
@@ -75,7 +75,7 @@ function reagit() {
       : s.ions.includes(x) ? `${F(x)} est un ion spectateur${NB}: il ne réagit pas.`
       : `La solution ${TI.de(n)} apporte ${s.ions.map(F).join(' + ')}${NB}: ${F(x)} n'y est pas (ou c'est l'espèce formée par la réaction).`;
   });
-  return { theme: 'Solutions usuelles', parties: [fq.choix(`Dans la solution ${TI.de(`<b>${n}</b>`)}, quelle espèce réagit${NB}?`, melanger([o(f, F(f))].concat(PIEGES[f].map(x => o(x, F(x))))), f, { indices: ind,
+  return { theme: 'Solutions usuelles', parties: [fq.choix(`Dans la solution ${TI.de(`<b>${esp(n)}</b>`)}, quelle espèce réagit${NB}?`, melanger([o(f, F(f))].concat(PIEGES[f].map(x => o(x, F(x))))), f, { indices: ind,
     solution: `<p>${n}${NB}: ${s.ions.map(F).join(' + ')}${NB}; espèce qui réagit${NB}: <b>${F(f)}</b> (${s.type}).</p>` })] };
 }
 // 4 et 5. écrire l'équation
@@ -120,14 +120,14 @@ function quantite() {
 }
 // 10. masse dans un comprimé, avec dilution dans une fiole jaugée
 function masse() {
-  const [nom, f, M, Mt] = hasard([['vitamine C (acide ascorbique)', 'C6H8O6', 176, '176'], ['aspirine (acide acétylsalicylique HA)', 'HA', 180, '180']]);
+  const [nom, f, M, Mt] = hasard([['vitamine C (acide ascorbique C<sub>6</sub>H<sub>8</sub>O<sub>6</sub>)', 'C6H8O6', 176, '176'], ['aspirine (acide acétylsalicylique, noté HA)', 'HA', 180, '180']]);
   const Vf = hasard([100.0, 200.0]), Vp = hasard([10.0, 20.0]);
   const mvis = hasard(f === 'HA' ? [0.500] : [0.250, 0.500]);
   // concentration titrante choisie pour que V_éq soit entre 8 et 20 mL
   const cb = [1.00e-2, 2.00e-2, 5.00e-2, 5.00e-3].find(c => { const v = mvis / M / (Vf * 1e-3) * Vp / c; return v >= 8 && v <= 20; }) || 1.00e-2;
   const Veq = Math.round(mvis / M / (Vf * 1e-3) * Vp / cb * 10) / 10;   // mL, arrondi au dixième
   const ca = cb * Veq / Vp, m = ca * Vf * 1e-3 * M;
-  return { theme: 'Masse dans un comprimé', enonce: `<p>On dissout un comprimé de ${nom} dans une fiole jaugée de ${fmt(Vf, 1)} mL (solution S). On prélève ${fmt(Vp, 1)} mL de S, qu'on titre par une solution d'hydroxyde de sodium de concentration c<sub>b</sub> = ${sci(cb, 3)} ${MOLL}. Le volume versé à l'équivalence est ${fmt(Veq, 1)} mL.</p><p>Réaction de titrage${NB}: ${TI.equation([[1, f], [1, 'HO^-']], [[1, f === 'HA' ? 'A^-' : 'C6H7O6^-'], [1, 'H2O']])}${NB}; M = ${Mt} g·mol<sup>−1</sup>.</p>`,
+  return { theme: 'Masse dans un comprimé', enonce: `<p>On dissout un comprimé de ${nom} dans une fiole jaugée de ${fmt(Vf, 1)} mL (solution S). On prélève ${fmt(Vp, 1)} mL de S, qu'on titre par une solution d'${esp('hydroxyde de sodium')} de concentration c<sub>b</sub> = ${sci(cb, 3)} ${MOLL}. Le volume versé à l'équivalence est ${fmt(Veq, 1)} mL.</p><p>Réaction de titrage${NB}: ${TI.equation([[1, f], [1, 'HO^-']], [[1, f === 'HA' ? 'A^-' : 'C6H7O6^-'], [1, 'H2O']])}${NB}; M = ${Mt} g·mol<sup>−1</sup>.</p>`,
     parties: [{ type: 'nombre', q: 'Calcule la masse de principe actif dans le comprimé, en mg.', label: 'm =', valeur: m * 1000, rel: .02, unite: 'mg', calc: true, signe: false,
       diag: v => (proche(v, m * 1000 * Vp / Vf, .03) ? `Ceci est la masse dans les ${fmt(Vp, 1)} mL prélevés${NB}: le comprimé est dans toute la fiole (${fmt(Vf, 1)} mL).`
         : proche(v, m, .03) ? 'Tu as la masse en g${NB}: 1 g = 1 000 mg.'.replace('${NB}', NB)

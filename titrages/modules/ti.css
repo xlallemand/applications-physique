@@ -666,3 +666,40 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ti-complexe-etapes { border-top: 1.5px dashed var(--paper-3); padding-top: 8px; }
 /* racines longues (incertitudes) : plus petites sur téléphone pour tenir dans la largeur */
 @media (max-width: 480px) { .ti-demo .racine, .crs-formule .racine, .er-contexte .racine { font-size: .8em; } }
+
+/* espèce à connaître par cœur (TI.esp) : indice à côté du nom, bulle « à connaître », formule sur demande */
+.ti-esp { white-space: nowrap; }
+.ti-esp-i { display: inline-flex; align-items: center; justify-content: center; width: 1.25em; height: 1.25em; margin-left: .2em;
+  border-radius: 50%; border: 1.5px solid var(--app-accent-600); color: var(--app-accent-700); background: var(--app-accent-50);
+  font-size: .75em; font-weight: 800; line-height: 1; vertical-align: .25em; cursor: pointer; user-select: none; }
+.ti-esp-i:hover, .ti-esp-i:focus-visible, .ti-esp-i[aria-expanded="true"] { background: var(--app-accent-600); color: var(--paper); outline: none; }
+.ti-esp-bulle { display: inline-block; margin: .2em .3em; padding: .25em .6em; border-radius: 8px; border: 1px solid var(--app-accent-200);
+  background: var(--app-accent-50); color: var(--ink); font-size: .9em; font-weight: 500; white-space: normal; text-align: left; }
+.ti-esp-bulle .btn-small { margin-left: .3em; }
+
+/* tableau « Espèces à connaître par cœur » : titre et ligne intermédiaire (ions spectateurs) */
+.ti-tab-sol caption, .som-tab caption { caption-side: top; text-align: left; font-weight: 800; color: var(--app-accent-700); padding: 0 0 .4em; }
+tr.ti-tab-inter th { text-align: left; font-weight: 700; background: var(--paper-2); }
+
+/* deux droites à poignées (conductimétrie, TI.droitesPoignees) */
+.ti-dr-l { stroke: var(--app-accent-600); stroke-width: 2.4; stroke-linecap: round; }
+.ti-dr-l.ok { stroke: var(--success); }
+.ti-dr-lect { stroke: var(--app-accent-700); stroke-width: 1.6; stroke-dasharray: 5 4; }
+.ti-dr-E { fill: var(--app-accent-700); stroke: var(--sheet); stroke-width: 2; }
+.ti-dr-p { cursor: grab; outline: none; }
+.ti-dr-zone { fill: transparent; touch-action: none; }
+.ti-dr-pt { fill: var(--sheet); stroke: var(--app-accent-700); stroke-width: 3; }
+.ti-dr-p:hover .ti-dr-pt, .ti-dr-p:focus-visible .ti-dr-pt { fill: var(--app-accent-100); }
+.ti-dr-num { font: 800 12px var(--font-sans); fill: var(--app-accent-700); pointer-events: none; }
+.ti-dr-glisse, .ti-dr-glisse .ti-dr-p { cursor: grabbing; touch-action: none; }
+
+/* animation de la dérivée (cours 2b, TI.animDerivee) */
+.ti-ad-fig { margin: 8px 0; }
+.ti-ad-svg { touch-action: pan-y; }
+.ti-ad-prise { cursor: grab; touch-action: none; }
+.ti-ad-curseur { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-weight: 600; }
+.ti-ad-curseur input { flex: 1; min-width: 180px; accent-color: var(--app-accent-600); }
+.ti-ad-val { margin: 6px 0; }
+
+/* parenthèses agrandies autour d'une fraction élevée au carré (composition des incertitudes) */
+.ti-par { display: inline-block; font-size: 1.9em; line-height: 1; vertical-align: middle; transform: scaleX(.75); margin: 0 -.05em; font-weight: 300; }

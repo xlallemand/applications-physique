@@ -25,7 +25,7 @@
 /* Fiche récapitulative du module 2 : une section par sous-module de cours (ancres du PLAN) */
 const { fr, demo, F, NB, equation, graphe, modele, INDIC, tangentesConstr, COUL, fmt } = TI;
 const P = TI.pentes;
-const MB = modele('ammoniaque-HCl'), K = tangentesConstr(MB.pH, 10), MN = modele('nitrique-soude-s');
+const MB = modele('ammoniaque-HCl'), K = tangentesConstr(MB.pH, 10), MN = modele('nitrique-soude-s'), PN = TI.points(MN.sigma, 0, 20, 1);
 const lignes = Object.values(INDIC).map(i => `<tr><td>${i.nom}</td><td><span class="ti-indic" style="background:${i.cA}"></span> ${i.acide}</td><td>${i.zone}</td><td><span class="ti-indic" style="background:${i.cB}"></span> ${i.base}</td></tr>`).join('');
 document.getElementById('fiche').innerHTML = `
   <div class="er-card"><span class="er-badge">MODULE 2 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Repérer l'équivalence</h2></div>
@@ -47,8 +47,8 @@ document.getElementById('fiche').innerHTML = `
 
   <section class="er-card" id="conductimetrie">
     <h3 class="cours-titre">Titrage conductimétrique</h3>
-    <div class="cle"><p>σ = f(V)${NB}: deux portions de droites${NB}; V<sub>éq</sub> à leur <b>intersection</b>. L'eau distillée ajoutée limite la dilution et ne change pas les quantités de matière (relation avec le volume prélevé).</p></div>
-    ${graphe({ courbes: [{ pts: TI.points(MN.sigma, 0, 20, 1), marques: true, ep: 0.01 }], droites: [{ x1: 0, y1: MN.sigma(0), x2: 12, y2: MN.sigma(0) + 3 * (MN.sigma(4) - MN.sigma(0)) }, { x1: 8, y1: MN.sigma(20) - 3 * (MN.sigma(20) - MN.sigma(16)), x2: 20, y2: MN.sigma(20) }], y: { nom: 'σ (mS·m<tspan font-size="8" dy="-4">−1</tspan><tspan dy="4">)</tspan>', min: 0, max: 450, pas: 50, dec: 0 }, verticales: [{ x: 10, txt: 'V<tspan font-size="8" dy="3">éq</tspan>' }] })}
+    <div class="cle"><p>σ = f(V)${NB}: deux portions de droites${NB}; V<sub>éq</sub> à leur <b>intersection</b>. L'eau distillée ajoutée dans le bécher permet de négliger la dilution${NB}; elle ne change pas les quantités de matière (relation avec le volume prélevé).</p></div>
+    ${graphe(Object.assign({ courbes: [{ pts: PN, marques: true, ep: 0.01 }], y: { nom: 'σ (mS·m<tspan font-size="8" dy="-4">−1</tspan><tspan dy="4">)</tspan>', min: 0, max: 450, pas: 50, dec: 0 } }, TI.constrCond(PN, 10)))}
   </section>
 
   <section class="er-card" id="pentes">

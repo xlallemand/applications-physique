@@ -8,6 +8,7 @@
    TI.pentes.loi(t)                   loi de Kohlrausch avec tous les ions du bécher (HTML)
    TI.pentes.tableau(t, o)            tableau rempli (mêmes intitulés et symboles que titrage-conductimetrique) ;
                                       o.phases : colonnes remplies (['avant', 'apres'] par défaut) ; o.coef : false → dernière ligne vide
+   TI.pentes.enonce(t, o)             énoncé (titre avec les formules ; o.schema : schéma avec les ions et équation)
    TI.pentes.parties(t, o)            parties de TI.question : colonne « avant » case par case, coefficient directeur,
                                       colonne « après », coefficient directeur, conclusion (o.sansConclusion)
    ============================================================ */
@@ -75,5 +76,20 @@
     return L;
   }
 
-  T.pentes = { titrage, loi, lambdas, tableau, colonne, coefficient, conclusion, parties };
+  /* énoncé d'un titrage : titre avec les formules (TI.esp) ; o.schema : schéma du titrage avec les ions
+     de la burette et du bécher, puis l'équation de la réaction */
+  const NOMS = { ethanoique: ['acide éthanoïque', 'soude', 'l\'', 'la '], nitrique: ['acide nitrique', 'soude', 'l\'', 'la '],
+    ammoniac: ['ammoniac', 'acide chlorhydrique', 'l\'', 'l\''], chlorure: ['sérum physiologique', 'nitrate d\'argent', 'des ions chlorure d\'un ', 'le '] };
+  const ionsDe = (t, l) => l.map(r => t.roles[r]).filter(Boolean).map(h).join(' + ');
+  const equationTC = t => t.equation.map((x, i) => (/^\d+$/.test(x) ? x + NB : E[x] ? h(x) : x) + (i < t.equation.length - 1 && !/^\d+$/.test(x) ? ' ' : '')).join('');
+  function enonce(t, o) {
+    o = o || {};
+    const n = NOMS[t.id];
+    let html = `<p>Titrage ${n[2] === 'l\'' ? 'de l\'' : n[2]}${T.esp(n[0])} par ${n[3]}${T.esp(n[1])}.</p>`;
+    if (o.schema) html += T.schema({ bur: [`${n[1]}${NB}: ${ionsDe(t, ['specT', 'reacT'])}`], bec: [`${n[0]}${NB}: ${ionsDe(t, ['reacB', 'specB'])}`], petit: true })
+      + `<p class="crs-formule"><span class="ti-eq">${equationTC(t)}</span></p>`;
+    return html;
+  }
+
+  T.pentes = { titrage, loi, lambdas, tableau, colonne, coefficient, conclusion, parties, enonce };
 })();

@@ -54,7 +54,7 @@ function etape1(c_) {
     </div>`);
   const id = hasard(['ethanoique-soude', 'soude-HCl', 'HCl-ammoniaque']), veq = hasard([8, 12, 14]);
   const m = modele(id, { veq });
-  c_.aToi(carte, [{ titre: 'Lire la courbe', enonce: graphe({ courbes: [{ f: m.pH }], titre: TI.TITRAGES[id].nom.charAt(0).toUpperCase() + TI.TITRAGES[id].nom.slice(1) }), parties: [
+  c_.aToi(carte, [{ titre: 'Lire la courbe', enonce: graphe({ courbes: [{ f: m.pH }], titre: TI.nomTitrage(id) }), parties: [
     { type: 'choix', q: 'Vers quel volume se trouve l\'équivalence${NB}?'.replace('${NB}', NB), options: melanger([veq, veq - 4, veq + 4, 20].filter((v, i, a) => v > 0 && a.indexOf(v) === i)).map(v => ({ id: String(v), label: `${v} mL` })), bonne: String(veq),
       indice: 'L\'équivalence est au milieu du saut de pH, là où la courbe est presque verticale.', solution: `<p>Le saut de pH est vers V = ${veq} mL${NB}: V<sub>éq</sub> ≈ ${veq} mL.</p>` },
     { type: 'choix', q: 'Pendant ce titrage, le pH…', options: [{ id: 'm', label: 'augmente' }, { id: 'd', label: 'diminue' }], bonne: m.pH(20) > m.pH(0) ? 'm' : 'd',
@@ -67,7 +67,7 @@ function etape2(c_) {
   const K = tangentesConstr(MB.pH, 10);
   // perpendiculaire commune, construite à l'échelle de l'écran
   const extra = (X, Y) => {
-    const xa = 4, ya1 = K.m * xa + K.b1, ya2 = K.m * xa + K.b2;
+    const xa = K.v1 - 0.5, ya1 = K.m * xa + K.b1, ya2 = K.m * xa + K.b2;
     const P1 = { x: X(xa), y: Y(ya1) }, d = { x: X(xa + 1) - X(xa), y: Y(ya1 + K.m) - Y(ya1) }, n0 = Math.hypot(d.x, d.y), u = { x: d.x / n0, y: d.y / n0 };
     // pied de la perpendiculaire sur la 2e tangente
     const Q = { x: X(xa), y: Y(ya2) }, t = (Q.x - P1.x) * u.x + (Q.y - P1.y) * u.y, P2 = { x: Q.x - t * u.x, y: Q.y - t * u.y };
@@ -78,12 +78,12 @@ function etape2(c_) {
       <div class="cle"><p><b class="cle-titre">Méthode des tangentes.</b></p>
         <ol class="er-liste"><li>Trace une tangente à la courbe sur l'arrondi avant le saut.</li><li>Trace la tangente parallèle sur l'arrondi après le saut.</li><li>Trace une perpendiculaire commune et marque son milieu.</li><li>Trace la parallèle aux deux tangentes passant par ce milieu${NB}: elle coupe la courbe au point d'équivalence E.</li><li>V<sub>éq</sub> est l'abscisse de E.</li></ol></div>
       ${graphe({ courbes: [{ f: MB.pH }], droites: [{ x1: 0, y1: K.b1, x2: 20, y2: K.b1 + 20 * K.m }, { x1: 0, y1: K.b2, x2: 20, y2: K.b2 + 20 * K.m }, { x1: 0, y1: K.bm, x2: 20, y2: K.bm + 20 * K.m, tirets: true }],
-        extra, points: [{ x: K.vE, y: K.pE, txt: 'E' }], verticales: [{ x: K.vE, txt: `V<tspan font-size="8" dy="3">éq</tspan><tspan dy="-3"> ≈ ${fmt(K.vE, 1)} mL</tspan>` }], titre: 'Construction sur la courbe de l\'ammoniaque titrée par l\'acide chlorhydrique' })}
+        extra, points: [{ x: K.vE, y: K.pE, txt: 'E' }], verticales: [{ x: K.vE, txt: `V<tspan font-size="8" dy="3">éq</tspan><tspan dy="-3"> ≈ ${fmt(K.vE, 1)} mL</tspan>` }], titre: `Construction sur la courbe de l'${TI.esp('ammoniaque')} titrée par l'${TI.esp('acide chlorhydrique')}` })}
     </div>
     <div class="callout ph-lien-app"><p>Entraîne-toi sur des mesures de TP${NB}: <a href="../../titrage-ph/modules/module_3a_equivalence.html">Repérer le volume équivalent ↗</a></p></div>`);
   const id = hasard(['HCl-soude', 'ethanoique-soude', 'soude-HCl', 'ammoniaque-HCl']), veq = hasard([9.2, 10.6, 11.4, 12.8]);
   const m = modele(id, { veq });
-  c_.aToi(carte, [{ titre: 'À toi de construire', enonce: `<p>${TI.TITRAGES[id].nom.charAt(0).toUpperCase() + TI.TITRAGES[id].nom.slice(1)}${NB}: les mesures sont placées.</p>`, parties: [partieOutil(m.pH, veq, 'tangentes')].map(TI.versCours) }]);
+  c_.aToi(carte, [{ titre: 'À toi de construire', enonce: `<p>${TI.nomTitrage(id)}${NB}: les mesures sont placées.</p>`, parties: [partieOutil(m.pH, veq, 'tangentes')].map(TI.versCours) }]);
   return carte;
 }
 
@@ -98,12 +98,20 @@ function etape3(c_) {
         ${graphe({ courbes: [{ pts: pts.map((p, i) => [p[0], D[i]]), coul: COUL.constr, marques: true }], y: { nom: 'dpH/dV', min: 0, max: 30, pas: 5 }, titre: 'dpH/dV = f(V)', verticales: [{ x: 10, txt: 'V<tspan font-size="8" dy="3">éq</tspan>' }] })}
       </div>
       <p class="ti-petit">La précision dépend du pas des mesures près du saut${NB}: d'où les ajouts de 0,2 mL autour de l'équivalence.</p>
+    </div>
+    <div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Pourquoi un extrémum au milieu du saut${NB}?</b> La dérivée dpH/dV en un point est le <b>coefficient directeur de la tangente</b> à la courbe en ce point${NB}: elle mesure la pente de la courbe.</p>
+        <ul class="er-liste"><li>Loin de l'équivalence, la courbe est presque plate${NB}: la tangente est presque horizontale, la dérivée est proche de 0.</li>
+          <li>Au milieu du saut, la courbe est la plus raide${NB}: la tangente est la plus pentue, la dérivée est extrémale.</li>
+          <li>Titrage d'un acide (le pH augmente)${NB}: coefficients directeurs positifs, <b>maximum</b>. Titrage d'une base (le pH diminue)${NB}: coefficients directeurs négatifs, <b>minimum</b>.</li></ul></div>
+      <p><b>Animation.</b> Déplace la tangente le long de la courbe (curseur, ou fais glisser le point), puis reporte la valeur de la dérivée sur le graphique du bas. Recommence en plusieurs points, loin du saut et dans le saut.</p>
+      ${TI.outil(TI.animDerivee)}
     </div>`);
   const id = hasard(['HCl-soude', 'ethanoique-soude', 'soude-HCl', 'ammoniaque-HCl']), veq = hasard([8.6, 9.4, 12.2, 13.0]);
   const m = modele(id, { veq });
   const P = window.TITRAGE.outils.auto(veq, 20), Dv = window.TITRAGE.outils.derivee(P, P.map(m.pH));
   const k = window.TITRAGE.outils.extremum(P, Dv, m.pH(20) > m.pH(0) ? 1 : -1);
-  c_.aToi(carte, [{ titre: 'À toi avec la dérivée', enonce: `<p>${TI.TITRAGES[id].nom.charAt(0).toUpperCase() + TI.TITRAGES[id].nom.slice(1)}.</p>`, parties: [partieOutil(m.pH, veq, 'derivee', { correction: `<p>L'extrémum de la dérivée est à V = ${fmt(P[k], 1)} mL${NB}: V<sub>éq</sub> ≈ ${fmt(P[k], 1)} mL.</p>` })].map(TI.versCours) }]);
+  c_.aToi(carte, [{ titre: 'À toi avec la dérivée', enonce: `<p>${TI.nomTitrage(id)}.</p>`, parties: [partieOutil(m.pH, veq, 'derivee', { correction: `<p>L'extrémum de la dérivée est à V = ${fmt(P[k], 1)} mL${NB}: V<sub>éq</sub> ≈ ${fmt(P[k], 1)} mL.</p>` })].map(TI.versCours) }]);
   return carte;
 }
 

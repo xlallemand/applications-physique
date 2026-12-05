@@ -114,6 +114,10 @@
   const s12 = V => (V <= 11.4 ? 862 - 3.9 * V : 862 - 3.9 * 11.4 + 13.6 * (V - 11.4));
   const P12 = points(s12, 0, 16, 1).map(p => [p[0], +p[1].toFixed(1)]);
   const PH = { nom: 'pH', min: 0, max: 12, pas: 2, dec: 0 };
+  // indicateurs de l'ex. 8 (zones de virage de l'énoncé), pour les tracer sur la courbe
+  const IND8 = { r: { bas: 4.8, haut: 6.4, court: 'rouge de chlorophénol', zone: '4,8 – 6,4', cB: 'rgba(200,30,60,.55)' },
+    p: { bas: 8.2, haut: 9.9, court: 'phénolphtaléine', zone: '8,2 – 9,9', cB: 'rgba(214,31,105,.45)' },
+    j: { bas: 10.2, haut: 12.1, court: 'jaune d\'alizarine', zone: '10,2 – 12,1', cB: 'rgba(230,180,20,.6)' } };
   const marques = f => points(f, 0, 20, 1).filter(p => p[0] % 2 === 0 || Math.abs(p[0] - 10) < 2);
 
   const GROUPES_EX = [
@@ -146,7 +150,7 @@
           [['1', `${fr('n<sub>A,i</sub>', 'b')} = ${fr('n<sub>B,e</sub>', 'a')}`], ['2', `${fr('n<sub>A,i</sub>', 'a')} = ${fr('n<sub>B,e</sub>', 'b')}`], ['3', 'n<sub>A,i</sub> = n<sub>B,e</sub>']], '2',
           `<p>Chaque quantité est divisée par le coefficient de <b>sa</b> propre espèce${NB}: ${fr('n<sub>A,i</sub>', 'a')} = ${fr('n<sub>B,e</sub>', 'b')}.</p>`,
           { indices: { 1: 'Les coefficients sont inversés${NB}: n<sub>A</sub> va avec a.'.replace('${NB}', NB), 3: 'Les coefficients doivent apparaître (sauf s\'ils valent tous 1).' } }),
-        choix('c. Titrage de l\'acide méthanoïque HCO<sub>2</sub>H par la soude (Na<sup>+</sup> + HO<sup>−</sup>)${NB}:'.replace('${NB}', NB),
+        choix(`c. Titrage de l'${TI.esp('acide méthanoïque')} par la ${TI.esp('soude')}${NB}:`,
           [['1', 'le réactif titrant est HO<sup>−</sup> et le réactif titré est HCO<sub>2</sub>H'], ['2', 'le réactif titrant est HCO<sub>2</sub>H et le réactif titré est HO<sup>−</sup>'], ['3', 'le réactif titrant est Na<sup>+</sup> et le réactif titré est HCO<sub>2</sub>H']], '1',
           `<p>La soude est dans la burette${NB}: l'espèce qui réagit est HO<sup>−</sup> (Na<sup>+</sup> est spectateur)${NB}; HCO<sub>2</sub>H est titré.</p>`,
           { indices: { 2: 'On titre l\'acide méthanoïque${NB}: il est dans le bécher, c\'est le réactif titré.'.replace('${NB}', NB), 3: 'Na<sup>+</sup> est un ion spectateur${NB}: il ne réagit pas.'.replace('${NB}', NB) } }),
@@ -154,7 +158,7 @@
           [['1', 'le volume à l\'équivalence'], ['2', 'le pH initial de la solution à titrer'], ['3', 'la zone de forte variation de pH']], '3',
           '<p>La zone de virage doit être dans le <b>saut de pH</b> (zone de forte variation de pH).</p>',
           { indices: { 1: 'Une zone de virage est un intervalle de pH, pas de volume.', 2: 'L\'indicateur changerait de couleur dès le début.' } }),
-        choix('e. Soude dans la burette, acide chlorhydrique dans l\'erlenmeyer. L\'équation de la réaction support du titrage s\'écrit${NB}:'.replace('${NB}', NB),
+        choix(`e. ${TI.esp('soude', { texte: 'Soude' })} dans la burette, ${TI.esp('acide chlorhydrique')} dans l'erlenmeyer. L'équation de la réaction support du titrage s'écrit${NB}:`,
           [['1', 'Na<sup>+</sup>(aq) + Cl<sup>−</sup>(aq) → NaCl(s)'], ['2', 'H<sub>3</sub>O<sup>+</sup>(aq) + HO<sup>−</sup>(aq) → 2${NB}H<sub>2</sub>O(ℓ)'.replace('${NB}', NB)], ['3', '2${NB}H<sub>2</sub>O(ℓ) → H<sub>3</sub>O<sup>+</sup>(aq) + HO<sup>−</sup>(aq)'.replace('${NB}', NB)]], '2',
           `<p>L'acide H<sub>3</sub>O<sup>+</sup> donne un H<sup>+</sup> à la base HO<sup>−</sup>${NB}: ${equation([[1, 'H3O^+'], [1, 'HO^-']], [[2, 'H2O']])}.</p>`,
           { indices: { 1: 'Na<sup>+</sup> et Cl<sup>−</sup> sont spectateurs (et NaCl ne précipite pas).', 3: 'Ce sont les réactifs H<sub>3</sub>O<sup>+</sup> et HO<sup>−</sup> qui sont consommés${NB}: ils sont à gauche.'.replace('${NB}', NB) } }),
@@ -202,7 +206,7 @@
 
     /* ---------------- 7 ---------------- */
     { id: '7', groupe: 'ph', titre: 'Déterminer une concentration', desc: 'Ammoniac titré par l\'acide chlorhydrique : méthode des tangentes, c<sub>S</sub>.',
-      contexte: `<p class="er-contexte">Titrage pH-métrique d'une solution d'ammoniac (NH<sub>3</sub>) de volume V<sub>S</sub> = 10,0 mL, de concentration c<sub>S</sub>, par l'acide chlorhydrique (H<sub>3</sub>O<sup>+</sup>(aq), Cl<sup>−</sup>(aq)) de concentration c = 1,0 × 10<sup>−2</sup> ${MOLL}. Réaction${NB}: ${equation([[1, 'NH3'], [1, 'H3O^+']], [[1, 'NH4^+'], [1, 'H2O']])}.</p>
+      contexte: `<p class="er-contexte">Titrage pH-métrique d'une solution d'${TI.esp('ammoniac')} de volume V<sub>S</sub> = 10,0 mL, de concentration c<sub>S</sub>, par l'${TI.esp('acide chlorhydrique')} de concentration c = 1,0 × 10<sup>−2</sup> ${MOLL}. Réaction${NB}: ${equation([[1, 'NH3'], [1, 'H3O^+']], [[1, 'NH4^+'], [1, 'H2O']])}.</p>
         ${graphe({ courbes: [{ f: M7.pH }, { pts: marques(M7.pH), marques: true, ep: 0.01 }], y: PH, titre: 'pH en fonction du volume V d\'acide chlorhydrique versé' })}`,
       parties: () => [
         partieOutil(M7.pH, 10, 'tangentes', { q: 'a. Détermine par la méthode des tangentes le volume d\'acide versé à l\'équivalence.', y: { min: 0, max: 12 }, correction: '<p>Deux tangentes parallèles de part et d\'autre du saut, la parallèle équidistante coupe la courbe en E${NB}: V<sub>e</sub> = 10,0 mL.</p>'.replace('${NB}', NB) }),
@@ -211,8 +215,8 @@
 
     /* ---------------- 8 ---------------- */
     { id: '8', groupe: 'ph', titre: 'Titrage de l\'éthylamine', desc: 'Schéma, équation, tangentes, c<sub>S</sub>, choix de l\'indicateur coloré.',
-      contexte: `<p class="er-contexte">Titrage pH-métrique d'une solution d'éthylamine (C<sub>2</sub>H<sub>5</sub>NH<sub>2</sub>) de volume V<sub>S</sub> = 20,0 mL, de concentration c<sub>S</sub>, par l'acide chlorhydrique (H<sub>3</sub>O<sup>+</sup>(aq), Cl<sup>−</sup>(aq)) de concentration c = 1,0 × 10<sup>−1</sup> ${MOLL}. Couples${NB}: C<sub>2</sub>H<sub>5</sub>NH<sub>3</sub><sup>+</sup>/C<sub>2</sub>H<sub>5</sub>NH<sub>2</sub> et H<sub>3</sub>O<sup>+</sup>/H<sub>2</sub>O.</p>
-        ${graphe({ courbes: [{ f: M8.pH }, { pts: marques(M8.pH), marques: true, ep: 0.01 }], y: PH, titre: 'pH en fonction du volume V d\'acide chlorhydrique versé' })}
+      contexte: `<p class="er-contexte">Titrage pH-métrique d'une solution d'éthylamine (C<sub>2</sub>H<sub>5</sub>NH<sub>2</sub>) de volume V<sub>S</sub> = 20,0 mL, de concentration c<sub>S</sub>, par l'${TI.esp('acide chlorhydrique')} de concentration c = 1,0 × 10<sup>−1</sup> ${MOLL}. Couples${NB}: C<sub>2</sub>H<sub>5</sub>NH<sub>3</sub><sup>+</sup>/C<sub>2</sub>H<sub>5</sub>NH<sub>2</sub> et H<sub>3</sub>O<sup>+</sup>/H<sub>2</sub>O.</p>
+        ${graphe({ courbes: [{ f: M8.pH }, { pts: marques(M8.pH), marques: true, ep: 0.01 }], y: PH, titre: 'pH en fonction du volume V d\'acide chlorhydrique versé', cle: 'ex8' })}
         <div class="som-defile"><table class="som-tab"><thead><tr><th>Indicateur coloré</th><th>Zone de virage</th></tr></thead><tbody><tr><td>rouge de chlorophénol</td><td>4,8 – 6,4</td></tr><tr><td>phénolphtaléine</td><td>8,2 – 9,9</td></tr><tr><td>jaune d'alizarine</td><td>10,2 – 12,1</td></tr></tbody></table></div>`,
       parties: () => [
         ...atelier(Object.assign({}, S8, { bur: Object.assign({}, S8.bur, { V: C('V<sub>e</sub>', null, 'V<sub>e</sub>') }) }), ['schema'], 'a.'),
@@ -225,12 +229,12 @@
           { indices: { c: 'Tous les indicateurs sont colorés${NB}: ce qui compte, c\'est leur zone de virage.'.replace('${NB}', NB), b: 'Compare la zone de virage au saut de pH lu sur la courbe.' } }),
         choix('g. Quel indicateur choisis-tu${NB}?'.replace('${NB}', NB), [['r', 'rouge de chlorophénol'], ['p', 'phénolphtaléine'], ['j', 'jaune d\'alizarine']], 'r',
           '<p>Le saut de pH va d\'environ 9 à 3 et le pH à l\'équivalence est voisin de 6${NB}: le rouge de chlorophénol (4,8 – 6,4) vire dans le saut.</p>'.replace('${NB}', NB),
-          { indices: { p: 'La zone 8,2 – 9,9 est au bord du saut${NB}: l\'indicateur virerait avant l\'équivalence. Lis le pH à l\'équivalence (milieu du saut).'.replace('${NB}', NB), j: 'Vu à la question f${NB}: sa zone de virage n\'est pas dans le saut.'.replace('${NB}', NB) } })] },
+          { surChoix: TI.surChoixIndic('ex8', IND8), indices: { p: 'La zone 8,2 – 9,9 est au bord du saut${NB}: l\'indicateur virerait avant l\'équivalence. Lis le pH à l\'équivalence (milieu du saut).'.replace('${NB}', NB), j: 'Vu à la question f${NB}: sa zone de virage n\'est pas dans le saut.'.replace('${NB}', NB) } })] },
 
     /* ---------------- 9 ---------------- */
     { id: '9', groupe: 'incert', titre: 'Aspirine 500 ou 1000${NB}?'.replace('${NB}', NB), desc: 'La concentration d\'abord, masse dans le sachet, incertitude, compatibilité.',
       contexte: `<p class="er-contexte">${SIT('9').enonce.replace(/\{(bur|bec)\.(c|V)\}/g, (m, r, g) => SIT('9')[r][g].t)}</p>
-        <p class="er-contexte">${fr('u(m<sub>exp</sub>)', 'm<sub>exp</sub>')} = ${TI.exploiter.rac(`(${fr('u(V<sub>E</sub>)', 'V<sub>E</sub>')})<sup>2</sup> + (${fr('u(c<sub>B</sub>)', 'c<sub>B</sub>')})<sup>2</sup> + (${fr('u(V<sub>A</sub>)', 'V<sub>A</sub>')})<sup>2</sup>`)}${NB}; u(V<sub>A</sub>) = ${fr('0,1', '√3')} mL${NB}; u(c<sub>B</sub>) = 0,02 × 10<sup>−2</sup> ${MOLL}${NB}; u(V<sub>E</sub>) = 0,1 mL.</p>
+        <p class="er-contexte">${fr('u(m<sub>exp</sub>)', 'm<sub>exp</sub>')} = ${TI.exploiter.rac(`${TI.exploiter.carre(fr('u(V<sub>E</sub>)', 'V<sub>E</sub>'))} + ${TI.exploiter.carre(fr('u(c<sub>B</sub>)', 'c<sub>B</sub>'))} + ${TI.exploiter.carre(fr('u(V<sub>A</sub>)', 'V<sub>A</sub>'))}`)}${NB}; u(V<sub>A</sub>) = ${fr('0,1', '√3')} mL${NB}; u(c<sub>B</sub>) = 0,02 × 10<sup>−2</sup> ${MOLL}${NB}; u(V<sub>E</sub>) = 0,1 mL.</p>
         <p class="ti-petit">La feuille écrit u(c<sub>B</sub>) = 0,02 ${MOLL}${NB}: c'est une coquille (deux fois la concentration elle-même)${NB}; la correction utilise 0,02 × 10<sup>−2</sup> ${MOLL}.</p>`,
       parties: () => {
         const S = SIT('9'), cA = 1.00e-2 * 10.7 / 10.0, m = cA * 180 * 0.5000;
@@ -243,11 +247,11 @@
             correction: demo(['> la concentration d\'abord${NB}:'.replace('${NB}', NB), `c<sub>A</sub> = ${fr(`c<sub>B</sub>${NB}×${NB}V<sub>E</sub>`, 'V<sub>A</sub>')}`, `= ${fr('1,00 × 10<sup>−2</sup> × 10,7', '10,0')}`, `= ${sci(cA, 3)} ${MOLL}`,
               '> ensuite, la masse dans la fiole${NB}:'.replace('${NB}', NB), `c<sub>m</sub> = c<sub>A</sub>${NB}×${NB}M`, `= ${sci(cA, 3)} × 180`, `≈ ${fmt(cA * 180, 3)} ${GL}`, `m<sub>exp</sub> = c<sub>m</sub>${NB}×${NB}V<sub>fiole</sub>`, `= ${fmt(cA * 180, 3)} × 0,500`, `≈ ${c_(`${fmt(m, 3)} g`)}`]) }),
           nombre('c. Détermine l\'incertitude relative u(m<sub>exp</sub>)${NB}/${NB}m<sub>exp</sub>, en %.'.replace(/\$\{NB\}/g, NB), `${fr('u(m<sub>exp</sub>)', 'm<sub>exp</sub>')} =`, ur * 100, '%',
-            demo([`${fr('u(m<sub>exp</sub>)', 'm<sub>exp</sub>')} = ${TI.exploiter.rac(`(${fr('0,1', '10,7')})<sup>2</sup> + (${fr('0,02 × 10<sup>−2</sup>', '1,00 × 10<sup>−2</sup>')})<sup>2</sup> + (${fr(`0,1${NB}/${NB}√3`, '10,0')})<sup>2</sup>`)}`, `≈ ${fmt(ur, 3)}`, `= ${c_(`${cs(ur * 100, 2)}${NB}%`)}`]),
+            demo([`${fr('u(m<sub>exp</sub>)', 'm<sub>exp</sub>')} = ${TI.exploiter.rac(`${TI.exploiter.carre(fr('0,1', '10,7'))} + ${TI.exploiter.carre(fr('0,02 × 10<sup>−2</sup>', '1,00 × 10<sup>−2</sup>'))} + ${TI.exploiter.carre(fr(`0,1${NB}/${NB}√3`, '10,0'))}`)}`, `≈ ${fmt(ur, 3)}`, `= ${c_(`${cs(ur * 100, 2)}${NB}%`)}`]),
             { rel: .05, affiche: cs(ur * 100, 2), diag: v => (proche(v, Math.hypot(0.1 / 10.7, 2, q[2]) * 100, .05) || proche(v, 200, .05) ? 'Avec u(c<sub>B</sub>) = 0,02 × 10<sup>−2</sup> ' + MOLL + ', le rapport u(c<sub>B</sub>)' + NB + '/' + NB + 'c<sub>B</sub> vaut 0,02.' : proche(v, (q[0] + q[1] + q[2]) * 100, .03) ? 'On additionne les <b>carrés</b>, puis on prend la racine carrée.' : proche(v, ur, .05) ? 'En %, on multiplie par 100.' : null) }),
           nombre('d. Déduis-en l\'incertitude-type u(m<sub>exp</sub>).', 'u(m<sub>exp</sub>) =', um, 'g',
-            demo([`u(m<sub>exp</sub>) = ${fr('u(m<sub>exp</sub>)', 'm<sub>exp</sub>')}${NB}×${NB}m<sub>exp</sub>`, `= ${fmt(ur, 3)} × ${fmt(m, 3)}`, `≈ ${c_(`${fmt(um, 3)} g`)}`, `> m<sub>exp</sub> = (0,96 ± 0,03) g (u arrondie par excès à un chiffre significatif)`]),
-            { rel: .06, affiche: fmt(um, 3), diag: v => (proche(v, ur, .05) || proche(v, ur * 100, .05) ? 'Multiplie l\'incertitude relative par m<sub>exp</sub>.' : null) }),
+            demo([`u(m<sub>exp</sub>) = ${fr('u(m<sub>exp</sub>)', 'm<sub>exp</sub>')}${NB}×${NB}m<sub>exp</sub>`, `= ${fmt(ur, 3)} × ${fmt(m, 3)}`, `≈ ${c_(`${fmt(um, 3)} g`)}`, `> m<sub>exp</sub> = (0,963 ± 0,022) g (u avec deux chiffres significatifs)`]),
+            { rel: .06, affiche: cs(um, 2), diag: v => (proche(v, ur, .05) || proche(v, ur * 100, .05) ? 'Multiplie l\'incertitude relative par m<sub>exp</sub>.' : null) }),
           choix('e. S\'agit-il d\'un sachet d\'aspirine 500 ou 1000 (masse en mg)${NB}?'.replace('${NB}', NB), [['1000', 'aspirine 1000'], ['500', 'aspirine 500']], '1000',
             demo([`> m<sub>exp</sub> ≈ ${fmt(m, 3)} g ≈ 963 mg${NB}: aspirine 1000`.replace('${NB}', NB), `z = ${fr(`|m<sub>exp</sub> − m<sub>réf</sub>|`, 'u(m<sub>exp</sub>)')}`, `= ${fr(`|${fmt(m, 3)} − 1,000|`, fmt(um, 3))}`, `≈ ${fmt(z, 1)}`, `> z ≤ 2${NB}: les valeurs sont compatibles (la correction de la feuille trouve 1,6 en arrondissant)`.replace('${NB}', NB)]),
             { indices: { 500: `m<sub>exp</sub> ≈ ${fmt(m, 2)} g, soit environ ${Math.round(m * 1000)} mg${NB}: compare à 500 mg et 1${NB}000 mg.` } })];
@@ -255,7 +259,7 @@
 
     /* ---------------- 10 ---------------- */
     { id: '10', groupe: 'cond', titre: 'Interpréter un changement de pente', desc: 'Acide nitrique titré par la soude : le tableau des ions.',
-      contexte: `<p class="er-contexte">Titrage d'une solution d'acide nitrique (H<sub>3</sub>O<sup>+</sup>(aq), NO<sub>3</sub><sup>−</sup>(aq)) de volume V<sub>S</sub> = 200 mL et de concentration c<sub>S</sub> = 1,0 × 10<sup>−2</sup> ${MOLL} par la soude (Na<sup>+</sup>(aq), HO<sup>−</sup>(aq)) de concentration c = 2,0 × 10<sup>−1</sup> ${MOLL}. Réaction${NB}: ${equation([[1, 'H3O^+'], [1, 'HO^-']], [[2, 'H2O']])}.</p>
+      contexte: `<p class="er-contexte">Titrage d'une solution d'acide nitrique (H<sub>3</sub>O<sup>+</sup>(aq), NO<sub>3</sub><sup>−</sup>(aq)) de volume V<sub>S</sub> = 200 mL et de concentration c<sub>S</sub> = 1,0 × 10<sup>−2</sup> ${MOLL} par la ${TI.esp('soude')} de concentration c = 2,0 × 10<sup>−1</sup> ${MOLL}. Réaction${NB}: ${equation([[1, 'H3O^+'], [1, 'HO^-']], [[2, 'H2O']])}.</p>
         ${graphe({ courbes: [{ pts: points(v => M10.sigma(v) / 1000, 0, 20, 1), marques: true, ep: 0.01 }], droites: [{ x1: 0, y1: M10.sigma(0) / 1000, x2: 10, y2: M10.sigma(10) / 1000 }, { x1: 10, y1: M10.sigma(10) / 1000, x2: 20, y2: M10.sigma(20) / 1000 }],
           y: { nom: 'σ (S·m<tspan font-size="8" dy="-4">−1</tspan><tspan dy="4">)</tspan>', min: 0, max: 0.45, pas: 0.05, dec: 2 }, verticales: [{ x: 10, txt: 'V<tspan font-size="8" dy="3">e</tspan>' }], titre: 'σ en fonction du volume V de soude versé' })}
         <p class="er-contexte">λ(H<sub>3</sub>O<sup>+</sup>) = 35${NB}; λ(HO<sup>−</sup>) = 20${NB}; λ(Na<sup>+</sup>) = 5,0${NB}; λ(NO<sub>3</sub><sup>−</sup>) = 7,1 mS·m<sup>2</sup>·mol<sup>−1</sup>. Loi de Kohlrausch${NB}: ${P.loi(P.titrage('nitrique'))}</p>`,
@@ -263,11 +267,11 @@
 
     /* ---------------- 11 ---------------- */
     { id: '11', groupe: 'cond', titre: 'Exploiter une courbe', desc: 'Ammoniac titré par l\'acide chlorhydrique : intersection, c<sub>S</sub>, pentes.',
-      contexte: `<p class="er-contexte">Titrage conductimétrique d'une solution d'ammoniac (NH<sub>3</sub>) de volume V<sub>S</sub> = 200 mL, de concentration c<sub>S</sub>, par l'acide chlorhydrique (H<sub>3</sub>O<sup>+</sup>(aq), Cl<sup>−</sup>(aq)) de concentration c = 2,0 × 10<sup>−2</sup> ${MOLL}. Réaction${NB}: ${equation([[1, 'NH3'], [1, 'H3O^+']], [[1, 'NH4^+'], [1, 'H2O']])}.</p>
+      contexte: `<p class="er-contexte">Titrage conductimétrique d'une solution d'${TI.esp('ammoniac')} de volume V<sub>S</sub> = 200 mL, de concentration c<sub>S</sub>, par l'${TI.esp('acide chlorhydrique')} de concentration c = 2,0 × 10<sup>−2</sup> ${MOLL}. Réaction${NB}: ${equation([[1, 'NH3'], [1, 'H3O^+']], [[1, 'NH4^+'], [1, 'H2O']])}.</p>
         <p class="er-contexte">λ(H<sub>3</sub>O<sup>+</sup>) = 35${NB}; λ(NH<sub>4</sub><sup>+</sup>) = 7,4${NB}; λ(Cl<sup>−</sup>) = 7,6 mS·m<sup>2</sup>·mol<sup>−1</sup>.</p>
         <p class="ti-petit">Courbe tracée en mS·m<sup>−1</sup> (sur la feuille, en S·m<sup>−1</sup>${NB}; la graduation «${NB}0,3${NB}» de l'axe y est 0,03).</p>`,
       parties: () => [
-        partieIntersection(points(M11.sigma, 0, 20, 1).map(p => [p[0], +p[1].toFixed(1)]), 10, { q: 'a. Trace les deux droites (touche deux points pour chacune), puis détermine le volume versé à l\'équivalence.' }),
+        partieIntersection(points(M11.sigma, 0, 20, 1).map(p => [p[0], +p[1].toFixed(1)]), 10, { q: 'a. Place les deux droites (fais glisser leurs extrémités), puis détermine le volume versé à l\'équivalence.' }),
         ...atelier(S11, ['schema'], 'Avec V<sub>e</sub> = 10,0 mL${NB}:'.replace('${NB}', NB)),
         ...atelier(S11, ['relation'], 'b.'), ...atelier(S11, ['valeur'], 'c.'),
         ...lettre(P.parties(P.titrage('ammoniac')), 'd. Interprète le changement de pente${NB}:'.replace('${NB}', NB))] },
@@ -280,7 +284,7 @@
         const cS = 20e-3 * 11.4 / 20.0, cm = cS * 35.5 * 1000;
         return [
           ...atelier(Object.assign({}, S12, { bur: Object.assign({}, S12.bur, { V: C('V<sub>e</sub>', null, 'V<sub>e</sub>') }) }), ['schema', 'relation'], 'a.'),
-          partieIntersection(P12, 11.4, { q: 'b. Le point d\'intersection des deux droites correspond à l\'équivalence. Trace-les (deux points chacune), puis lis V<sub>e</sub>.', y: { nom: 'σ (µS·m<tspan font-size="8" dy="-4">−1</tspan><tspan dy="4">)</tspan>', min: 800, max: 880, pas: 20, dec: 0 } }),
+          partieIntersection(P12, 11.4, { q: 'b. Le point d\'intersection des deux droites correspond à l\'équivalence. Place-les (fais glisser leurs extrémités), puis lis V<sub>e</sub>.', y: { nom: 'σ (µS·m<tspan font-size="8" dy="-4">−1</tspan><tspan dy="4">)</tspan>', min: 800, max: 880, pas: 20, dec: 0 } }),
           ...atelier(S12, ['valeur'], 'c. Avec V<sub>e</sub> = 11,4 mL${NB}:'.replace('${NB}', NB)),
           complexe({ q: 'd. Calcule la concentration massique c<sub>m</sub> des ions chlorure dans cette eau minérale, en mg·L<sup>−1</sup>.', label: 'c<sub>m</sub> =', unite: 'mg·L<sup>−1</sup>', valeur: cm, rel: .04, affiche: cs(cm, 2),
             reflexe: REFLEXE, etapes: [nombre(`Calcule c<sub>S</sub> (en ${MOLL}).`, 'c<sub>S</sub> =', cS, MOLL, demo([`c<sub>S</sub> = ${fr(`c${NB}×${NB}V<sub>e</sub>`, 'V<sub>S</sub>')}`, `= ${fr('2,0 × 10<sup>−2</sup> × 11,4', '20,0')}`, `≈ ${sci(cS, 3)} ${MOLL}`]), { rel: .04, affiche: '0,0114' }),

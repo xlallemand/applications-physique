@@ -24,7 +24,7 @@
 (function () {
   'use strict';
   const T = window.TI;
-  const { de, F, fr, fmt, cs, sci, demo, equation, membre, NB, CALC, MOLL, el, melanger, hasard, entre, secouer } = T;
+  const { de, esp, F, fr, fmt, cs, sci, demo, equation, membre, NB, CALC, MOLL, el, melanger, hasard, entre, secouer } = T;
 
   /* ---------- diagnostics des étiquettes posées sur le mauvais récipient ---------- */
   const DIAG = {
@@ -48,17 +48,17 @@
   const C = (s, v, t) => ({ s, v, t });
   const SITUATIONS = [
     { id: 'cours', nom: 'Cours', titre: 'Exemple du cours', nature: 'ab',
-      enonce: 'On titre un volume {bec.V} d\'acide chlorhydrique (prélevé à la pipette jaugée) de concentration {bec.c} par une solution de soude de concentration {bur.c}. On mesure un volume équivalent {bur.V}.',
+      enonce: `On titre un volume {bec.V} d'${esp('acide chlorhydrique')} (prélevé à la pipette jaugée) de concentration {bec.c} par une solution de ${esp('soude')} de concentration {bur.c}. On mesure un volume équivalent {bur.V}.`,
       bur: { sol: 'soude', esp: 'HO^-', c: C('c<sub>b</sub>', 2.0e-2, '2,0 × 10<sup>−2</sup> mol·L<sup>−1</sup>'), V: C('V<sub>e</sub>', 9.5, '9,5 mL') },
       bec: { sol: 'acide chlorhydrique', esp: 'H3O^+', c: C('c<sub>a</sub>', null, 'c<sub>a</sub> inconnue'), V: C('V<sub>a</sub>', 10.0, '10,0 mL') },
       pieges: [piegeHCl, piegeSpect('Na^+', 'soude')], r: [[1, 'HO^-'], [1, 'H3O^+']], p: [[2, 'H2O']], autres: ['Cl^-', 'Na^+', 'HCl'], cs: 2 },
     { id: '2', nom: 'Ex. 2', titre: 'Exercice 2 : acide lactique', nature: 'ab',
-      enonce: 'Un volume {bec.V} d\'une solution d\'acide lactique C<sub>3</sub>H<sub>6</sub>O<sub>3</sub> de concentration {bec.c} est titré par une solution d\'hydroxyde de sodium de concentration {bur.c}. Le volume équivalent est {bur.V}.',
+      enonce: 'Un volume {bec.V} d\'une solution d\'acide lactique C<sub>3</sub>H<sub>6</sub>O<sub>3</sub> de concentration {bec.c} est titré par une solution d\'' + esp('hydroxyde de sodium') + ' de concentration {bur.c}. Le volume équivalent est {bur.V}.',
       bur: { sol: 'hydroxyde de sodium (soude)', esp: 'HO^-', c: C('c<sub>b</sub>', 1.0e-2, '1,0 × 10<sup>−2</sup> mol·L<sup>−1</sup>'), V: C('V<sub>eq</sub>', 15.0, '15,0 mL') },
       bec: { sol: 'acide lactique', esp: 'C3H6O3', c: C('c<sub>a</sub>', null, 'c<sub>a</sub> inconnue'), V: C('V<sub>a</sub>', 10.0, '10,0 mL') },
       pieges: [piegeNaOH, piegeSpect('Na^+', 'soude')], r: [[1, 'C3H6O3'], [1, 'HO^-']], p: [[1, 'C3H5O3^-'], [1, 'H2O']], autres: ['Na^+', 'C3H7O3^+'], cs: 2 },
     { id: '3', nom: 'Ex. 3', titre: 'Exercice 3 : éthanoate de sodium', nature: 'ab',
-      enonce: 'Un volume {bec.V} d\'une solution d\'éthanoate de sodium Na<sup>+</sup> + CH<sub>3</sub>COO<sup>−</sup> ({bec.c}) est titré par une solution d\'acide chlorhydrique de concentration {bur.c}. Le volume équivalent est {bur.V}.',
+      enonce: `Un volume {bec.V} d'une solution d'${esp('éthanoate de sodium')} ({bec.c}) est titré par une solution d'${esp('acide chlorhydrique')} de concentration {bur.c}. Le volume équivalent est {bur.V}.`,
       bur: { sol: 'acide chlorhydrique', esp: 'H3O^+', c: C('c', 0.024, '0,024 mol·L<sup>−1</sup>'), V: C('V<sub>eq</sub>', 8.0, '8,0 mL') },
       bec: { sol: 'éthanoate de sodium', esp: 'CH3COO^-', c: C('c<sub>b</sub>', null, 'c<sub>b</sub> inconnue'), V: C('V<sub>b</sub>', 10, '10 mL') },
       pieges: [piegeHCl, piegeSpect('Na^+', 'éthanoate de sodium')], r: [[1, 'H3O^+'], [1, 'CH3COO^-']], p: [[1, 'H2O'], [1, 'CH3COOH']], autres: ['Na^+', 'Cl^-', 'HCl'], cs: 2 },
@@ -68,12 +68,12 @@
       bec: { sol: 'thiosulfate de sodium', esp: 'S2O3^2-', c: C('c', null, 'c inconnue'), V: C('V', 20, '20 mL') },
       pieges: [piegeSpect('Na^+', 'thiosulfate de sodium')], r: [[1, 'I2'], [2, 'S2O3^2-']], p: [[2, 'I^-'], [1, 'S4O6^2-']], autres: ['Na^+', 'e^-'], cs: 2 },
     { id: '5a', nom: 'Ex. 5 · 1', titre: 'Exercice 5 : protocole 1', nature: 'ab',
-      enonce: 'Titrage acide-base d\'une solution d\'acide méthanoïque (HCO<sub>2</sub>H) de volume {bec.V} et de concentration {bec.c} par une solution d\'hydroxyde de sodium (Na<sup>+</sup>(aq), HO<sup>−</sup>(aq)) de concentration {bur.c}. Volume versé à l\'équivalence${NB}: {bur.V}.',
+      enonce: `Titrage acide-base d'une solution d'${esp('acide méthanoïque')} de volume {bec.V} et de concentration {bec.c} par une solution d'${esp('hydroxyde de sodium')} de concentration {bur.c}. Volume versé à l'équivalence\${NB}: {bur.V}.`,
       bur: { sol: 'hydroxyde de sodium', esp: 'HO^-', c: C('c<sub>b</sub>', null, 'c<sub>b</sub>'), V: C('V<sub>eq</sub>', null, 'V<sub>eq</sub>') },
       bec: { sol: 'acide méthanoïque', esp: 'HCO2H', c: C('c<sub>a</sub>', null, 'c<sub>a</sub> inconnue'), V: C('V<sub>a</sub>', null, 'V<sub>a</sub>') },
       pieges: [piegeSpect('Na^+', 'soude')], r: [[1, 'HO^-'], [1, 'HCO2H']], p: [[1, 'H2O'], [1, 'HCO2^-']], autres: ['Na^+', 'HCO2H2^+'] },
     { id: '5b', nom: 'Ex. 5 · 2', titre: 'Exercice 5 : protocole 2', nature: 'ab',
-      enonce: 'Titrage acide-base de l\'acide chlorhydrique (H<sub>3</sub>O<sup>+</sup>(aq), Cl<sup>−</sup>(aq)), de volume {bec.V} et de concentration {bec.c}, par une solution d\'hydroxyde de sodium (Na<sup>+</sup>(aq), HO<sup>−</sup>(aq)) de concentration {bur.c}, en présence de quelques gouttes de BBT. Volume versé à l\'équivalence${NB}: {bur.V}.',
+      enonce: `Titrage acide-base de l'${esp('acide chlorhydrique')}, de volume {bec.V} et de concentration {bec.c}, par une solution d'${esp('hydroxyde de sodium')} de concentration {bur.c}, en présence de quelques gouttes de BBT. Volume versé à l'équivalence\${NB}: {bur.V}.`,
       bur: { sol: 'hydroxyde de sodium', esp: 'HO^-', c: C('c<sub>b</sub>', null, 'c<sub>b</sub>'), V: C('V<sub>eq</sub>', null, 'V<sub>eq</sub>') },
       bec: { sol: 'acide chlorhydrique', esp: 'H3O^+', c: C('c<sub>a</sub>', null, 'c<sub>a</sub> inconnue'), V: C('V<sub>a</sub>', null, 'V<sub>a</sub>') },
       pieges: [piegeHCl, piegeSpect('Cl^-', 'acide chlorhydrique')], r: [[1, 'HO^-'], [1, 'H3O^+']], p: [[2, 'H2O']], autres: ['Na^+', 'Cl^-', 'HCl'] },
@@ -83,7 +83,7 @@
       bec: { sol: 'permanganate', esp: 'MnO4^-', c: C('c<sub>a</sub>', null, 'c<sub>a</sub> inconnue'), V: C('V<sub>a</sub>', null, 'V<sub>a</sub>') },
       pieges: [piegeSpect('K^+', 'permanganate de potassium')], r: [[5, 'Fe^2+'], [1, 'MnO4^-'], [8, 'H^+']], p: [[5, 'Fe^3+'], [1, 'Mn^2+'], [4, 'H2O']], autres: ['e^-', 'K^+'] },
     { id: '9', nom: 'Ex. 9', titre: 'Exercice 9 : aspirine', nature: 'ab',
-      enonce: 'On dissout l\'aspirine HA d\'un sachet dans une fiole jaugée de 500,0 mL (solution S). On prélève {bec.V} de S ({bec.c}), qu\'on dose avec une solution d\'hydroxyde de sodium (Na<sup>+</sup> + HO<sup>−</sup>) de concentration {bur.c}, en présence de phénolphtaléine. Volume versé à l\'équivalence${NB}: {bur.V}. M<sub>aspirine</sub> = 180 g·mol<sup>−1</sup>.',
+      enonce: 'On dissout l\'aspirine HA d\'un sachet dans une fiole jaugée de 500,0 mL (solution S). On prélève {bec.V} de S ({bec.c}), qu\'on dose avec une solution d\'' + esp('hydroxyde de sodium') + ' de concentration {bur.c}, en présence de phénolphtaléine. Volume versé à l\'équivalence${NB}: {bur.V}. M<sub>aspirine</sub> = 180 g·mol<sup>−1</sup>.',
       bur: { sol: 'hydroxyde de sodium', esp: 'HO^-', c: C('c<sub>B</sub>', 1.00e-2, '1,00 × 10<sup>−2</sup> mol·L<sup>−1</sup>'), V: C('V<sub>E</sub>', 10.7, '10,7 mL') },
       bec: { sol: 'aspirine (solution S)', esp: 'HA', c: C('c<sub>A</sub>', null, 'c<sub>A</sub> inconnue'), V: C('V<sub>A</sub>', 10.0, '10,0 mL') },
       pieges: [piegeSpect('Na^+', 'soude')], r: [[1, 'HA'], [1, 'HO^-']], p: [[1, 'A^-'], [1, 'H2O']], autres: ['Na^+', 'H2A^+'], cs: 3,
@@ -114,7 +114,7 @@
     const precip = m.nature === 'precip' ? ' Il se forme un précipité de chlorure d\'argent AgCl.' : '';
     return {
       id: 'hasard', nom: 'Au hasard', titre: 'Situation tirée au hasard', nature: m.nature,
-      enonce: `On prélève à la pipette jaugée {bec.V} d'une solution ${de(m.bec[0])} de concentration {bec.c}. On la titre par une solution ${de(m.bur[0])} de concentration {bur.c}. Le volume versé à l'équivalence est {bur.V}.${demi}${precip}`,
+      enonce: `On prélève à la pipette jaugée {bec.V} d'une solution ${de(esp(m.bec[0]))} de concentration {bec.c}. On la titre par une solution ${de(esp(m.bur[0]))} de concentration {bur.c}. Le volume versé à l'équivalence est {bur.V}.${demi}${precip}`,
       bur: { sol: m.bur[0], esp: m.bur[1], c: C(m.bur[2], cA, ecr(cA)), V: C('V<sub>éq</sub>', Veq, fmt(Veq, 1) + ' mL') },
       bec: { sol: m.bec[0], esp: m.bec[1], c: C(m.bec[2], null, m.bec[2] + ' inconnue'), V: C('V<sub>0</sub>', VB, fmt(VB, 1) + ' mL') },
       pieges: m.pieges, r: m.r, p: m.p, autres: m.autres, cs: 2,
