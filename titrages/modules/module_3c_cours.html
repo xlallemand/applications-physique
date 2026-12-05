@@ -50,24 +50,24 @@ const cB = 1.00e-2, ucB = 0.02e-2, VE = 14.1, uVE = 0.1, VA = 10.0, uVA = 0.1 / 
 const cA = cB * VE / VA, m = cA * 0.1000 * M;
 const q = [ucB / cB, uVE / VE, uVA / VA], ur = Math.hypot(...q), um = ur * m;
 // valeurs arrondies affichées : u(m) à deux chiffres significatifs, m avec la même dernière décimale
-const umA = 0.0055, mA = 0.2482, zA = Math.abs(mA - 0.250) / umA;
+const umA = 0.0055, mA = 0.248, zA = Math.abs(mA - 0.250) / umA;
 const Q = X.incertitude();
 
 function etape1(c_) {
   const carte = c_.carte('1. Incertitude relative composée');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p><b>Incertitude-type</b> u(x)${NB}: elle évalue la dispersion des valeurs que l'on obtiendrait en refaisant la mesure de x${NB}; elle s'exprime dans la même unité que x et s'écrit dans le résultat x = (valeur ± u(x)).</p>
+      <div class="cle"><p><b>Incertitude-type</b> u(x)${NB}: elle évalue la dispersion des valeurs que l'on obtiendrait en refaisant la mesure de x${NB}; elle s'exprime dans la même unité que x. On donne le résultat sous la forme «${NB}x = valeur avec u(x) = …${NB}».</p>
         <p><b>Incertitude relative</b> ${frac('x')}${NB}: c'est l'incertitude-type rapportée à la valeur mesurée${NB}; elle est sans unité (souvent exprimée en %) et permet de comparer la précision de mesures différentes.</p></div>
       <div class="cle"><p>Pour c<sub>A</sub> = ${fr(`c<sub>B</sub>${NB}×${NB}V<sub>E</sub>`, 'V<sub>A</sub>')} (produit et quotient), les incertitudes <b>relatives</b> se composent (formule <b>fournie</b> par l'énoncé)${NB}:</p>
         <p class="crs-formule">${frac('c<sub>A</sub>')} = ${rac(`${X.carre(frac('c<sub>B</sub>'))} + ${X.carre(frac('V<sub>E</sub>'))} + ${X.carre(frac('V<sub>A</sub>'))}`)}</p>
         <p>Si ensuite m = c<sub>A</sub>${NB}×${NB}V<sub>fiole</sub>${NB}×${NB}M (V<sub>fiole</sub> et M sans incertitude notable), m a la même incertitude relative.</p>
-        <p>Incertitude-type${NB}: u(m) = ${frac('m')}${NB}×${NB}m${NB}; on la garde avec <b>deux chiffres significatifs</b>, et on écrit m avec la même dernière décimale.</p></div>
+        <p>Incertitude-type${NB}: u(m) = ${frac('m')}${NB}×${NB}m${NB}; on la garde avec <b>deux chiffres significatifs</b>.</p></div>
     </div>
     ${exemple(`<p>Un comprimé de ${TI.esp('vitamine C')} (annoncé à 250 mg) est dissous dans une fiole jaugée de 100,0 mL. On titre V<sub>A</sub> = 10,0 mL de cette solution par la ${TI.esp('soude')} c<sub>B</sub> = 1,00 × 10<sup>−2</sup> ${MOLL}${NB}: V<sub>E</sub> = 14,1 mL. M = 176 ${GMOL}. u(c<sub>B</sub>) = 0,02 × 10<sup>−2</sup> ${MOLL}${NB}; u(V<sub>E</sub>) = 0,1 mL${NB}; u(V<sub>A</sub>) = ${fr('0,1', '√3')} mL.</p>
       <p><b>Calcule la masse m de vitamine C du comprimé, son incertitude relative et son incertitude-type.</b></p>
-      ${demo(['> la concentration d\'abord${NB}:'.replace('${NB}', NB), `c<sub>A</sub> = ${fr('1,00 × 10<sup>−2</sup> × 14,1', '10,0')}`, `= ${sci(cA, 3)} ${MOLL}`, `m = c<sub>A</sub>${NB}×${NB}V<sub>fiole</sub>${NB}×${NB}M`, `= ${sci(cA, 3)} × 0,1000 × 176`, `≈ ${fmt(m, 4)} g`,
+      ${demo(['> la concentration d\'abord${NB}:'.replace('${NB}', NB), `c<sub>A</sub> = ${fr('1,00 × 10<sup>−2</sup> × 14,1', '10,0')}`, `= ${sci(cA, 3)} ${MOLL}`, `m = c<sub>A</sub>${NB}×${NB}V<sub>fiole</sub>${NB}×${NB}M`, `= ${sci(cA, 3)} × 0,1000 × 176`, `≈ ${fmt(m, 3)} g`,
         '> incertitude relative${NB}:'.replace('${NB}', NB), `${frac('m')} = ${rac(`${X.carre(fr('0,02', '1,00'))} + ${X.carre(fr('0,1', '14,1'))} + ${X.carre(fr(`0,1${NB}/${NB}√3`, '10,0'))}`)}`, `≈ ${fmt(ur, 3)} = ${cs(ur * 100, 2)}${NB}%`,
-        '> incertitude-type${NB}:'.replace('${NB}', NB), `u(m) = ${frac('m')}${NB}×${NB}m`, `= ${fmt(ur, 3)} × ${fmt(m, 4)}`, `≈ ${fmt(um, 5)} g`, '> avec deux chiffres significatifs${NB}: u(m) = 0,0055 g'.replace('${NB}', NB), `> résultat${NB}: m = (0,2482 ± 0,0055) g`.replace('${NB}', NB)])}`)}`);
+        '> incertitude-type${NB}:'.replace('${NB}', NB), `u(m) = ${frac('m')}${NB}×${NB}m`, `= ${fmt(ur, 3)} × ${fmt(m, 3)}`, `≈ ${fmt(um, 5)} g`, '> avec deux chiffres significatifs${NB}: u(m) = 0,0055 g'.replace('${NB}', NB), `> résultat${NB}: m = 0,248 g avec u(m) = 0,0055 g`.replace('${NB}', NB)])}`)}`);
   c_.aToi(carte, [{ titre: 'Incertitude relative', enonce: Q.enonce, parties: [Q.parties[0]].map(TI.versCours) }]);
   return carte;
 }
@@ -79,8 +79,8 @@ function etape2(c_) {
         <p class="crs-formule">z = ${fr('|x − x<sub>réf</sub>|', 'u(x)')}</p>
         <p>Si <b>z ≤ 2</b>, le résultat est <b>compatible</b> avec la valeur de référence${NB}; sinon, il ne l'est pas (erreur de manipulation, produit non conforme…).</p></div>
     </div>
-    ${exemple(`<p>Comprimé de vitamine C${NB}: m = ${fmt(mA, 4)} g, u(m) = ${fmt(umA, 4)} g${NB}; valeur annoncée m<sub>réf</sub> = 0,250 g.</p>
-      ${demo([`z = ${fr(`|${fmt(mA, 4)} − 0,250|`, fmt(umA, 4))}`, `≈ ${fmt(zA, 2)}`, `> z ≤ 2${NB}: le résultat est compatible avec l'indication du fabricant`.replace('${NB}', NB)])}`)}`);
+    ${exemple(`<p>Comprimé de vitamine C${NB}: m = ${fmt(mA, 3)} g, u(m) = ${fmt(umA, 4)} g${NB}; valeur annoncée m<sub>réf</sub> = 0,250 g.</p>
+      ${demo([`z = ${fr(`|${fmt(mA, 3)} − 0,250|`, fmt(umA, 4))}`, `≈ ${fmt(zA, 2)}`, `> z ≤ 2${NB}: le résultat est compatible avec l'indication du fabricant`.replace('${NB}', NB)])}`)}`);
   c_.aToi(carte, [{ titre: 'Compatible${NB}?'.replace('${NB}', NB), enonce: Q.enonce, parties: [Q.parties[1]].map(TI.versCours) }]);
   return carte;
 }

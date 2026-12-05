@@ -43,7 +43,7 @@ document.getElementById('fiche').innerHTML = `
     <h3 class="cours-titre">Incertitudes</h3>
     <div class="cle"><p>Formule fournie${NB}:</p>
       <p class="crs-formule">${frac('c<sub>A</sub>')} = ${rac(`${TI.exploiter.carre(frac('c<sub>B</sub>'))} + ${TI.exploiter.carre(frac('V<sub>E</sub>'))} + ${TI.exploiter.carre(frac('V<sub>A</sub>'))}`)}</p>
-      <p>u(x) = ${frac('x')}${NB}×${NB}x, gardée avec deux chiffres significatifs${NB}; résultat x = (valeur ± u) avec la même dernière décimale.</p>
+      <p>u(x) = ${frac('x')}${NB}×${NB}x, gardée avec deux chiffres significatifs${NB}; résultat${NB}: x = valeur avec u(x) = …</p>
       <p>Compatibilité${NB}: z = ${fr('|x − x<sub>réf</sub>|', 'u(x)')} ≤ 2.</p></div>
   </section>
 
