@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : atténuation — Ondes sonores et effet Doppler</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="od.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="od.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · COURS 4 / 4</span>
+    <h2 class="er-titre">Atténuation</h2>
+    <p class="er-contexte">En s'éloignant de la source, ou en traversant un obstacle, le son perd de l'intensité : c'est l'<b>atténuation</b>, en décibels. <b>Distance doublée : 6 dB de moins</b> (à savoir refaire).</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 2d : atténuation géométrique et par absorption.
+   1. A = L_proche − L_éloigné ; exemple 1 du cours : 7,3 × 10⁻² puis
+      2,5 × 10⁻³ W·m⁻² → A ≈ 15 dB ; « À toi ».
+   2. Exemple 2 (à savoir refaire) : distance doublée, I = P / (4π d²)
+      divisée par 4 → A = 10 log 4 ≈ 6 dB ; « À toi » : distance × 3, × 10.
+   3. Absorption : A = L_incident − L_transmis ; I_incidente = I_transmise
+      + I_réfléchie + I_absorbée ; « À toi ».
+   Valeurs vérifiées par un script.
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { fmt, sci, proche, fr, demo, CALC, WM2, I0, o, figSphere, figAbsorption } = OD;
+const c = h => `<span class="c">${h}</span>`;
+const r1 = x => fmt(x, 1);
+const L = i => 10 * Math.log10(i / 1e-12);
+
+function etape1(c_) {
+  const carte = c_.carte('1. Atténuation géométrique');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>En s'éloignant de la source, la puissance sonore se répartit sur une surface de plus en plus grande : l'intensité diminue.</p>
+      <div class="cle"><p><b class="cle-titre">Atténuation géométrique.</b> C'est la différence entre le niveau sonore près de la source et le niveau plus loin :</p>
+        <p class="crs-formule">A = L<sub>proche</sub> − L<sub>éloigné</sub></p><p>A en dB.</p></div>
+    </div>
+    ${exemple(`<p>Près d'une source, I<sub>proche</sub> = 7,3 × 10<sup>−2</sup> ${WM2} ; plus loin, I<sub>éloigné</sub> = 2,5 × 10<sup>−3</sup> ${WM2}.</p>
+      ${demo(['L<sub>proche</sub> = 10 log' + fr('7,3 × 10<sup>−2</sup>', '1,0 × 10<sup>−12</sup>') + ' ≈ 108,6 dB', 'L<sub>éloigné</sub> = 10 log' + fr('2,5 × 10<sup>−3</sup>', '1,0 × 10<sup>−12</sup>') + ' ≈ 94,0 dB', 'A = L<sub>proche</sub> − L<sub>éloigné</sub>', '= 108,6 − 94,0', `≈ ${c('15 dB')}`])}`)}`);
+  const [Lp, Le] = hasard([[96, 78], [112, 87], [84, 69]]);
+  c_.aToi(carte, [{ titre: 'Un marteau-piqueur', enonce: `<p>Un sonomètre mesure ${Lp} dB près d'un marteau-piqueur, puis ${Le} dB plus loin.</p>`,
+    parties: [{ type: 'nombre', q: 'Calcule l\'atténuation géométrique.', label: 'A =', valeur: Lp - Le, tol: .1, signe: false, unite: 'dB',
+      diag: x => (x === Le - Lp ? 'A = L<sub>proche</sub> − L<sub>éloigné</sub> : l\'atténuation est positive.' : 'A = L<sub>proche</sub> − L<sub>éloigné</sub>.'),
+      solution: `<p>A = ${Lp} − ${Le} = ${Lp - Le} dB.</p>` }] }]);
+  return carte;
+}
+
+function etape2(c_) {
+  const carte = c_.carte('2. Distance doublée : 6 dB (à savoir refaire)');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Une source émet une puissance P dans toutes les directions : à la distance d, elle se répartit sur une sphère de surface 4π d².</p>
+      ${figSphere()}
+      <div class="cle"><p class="crs-formule">I = ${fr('P', '4π d²')}</p><p>Si la distance double, la surface est multipliée par 4 : l'intensité est <b>divisée par 4</b>.</p></div>
+    </div>
+    ${exemple(`<p>Quelle est l'atténuation quand on passe de la distance d à la distance 2d ?</p>
+      ${demo(['I<sub>2d</sub> = ' + fr('P', '4π (2d)²') + ' = ' + fr('P', '4 × 4π d²') + ' = ' + fr('I<sub>d</sub>', '4'),
+        'A = L<sub>d</sub> − L<sub>2d</sub>', '= 10 log' + fr('I<sub>d</sub>', I0) + ' − 10 log' + fr('I<sub>2d</sub>', I0), '= 10 log' + fr('I<sub>d</sub>', 'I<sub>2d</sub>'), '= 10 log 4', `≈ ${c('6 dB')}`,
+        '> car log a − log b = log(a / b)'])}`)}`);
+  const k = hasard([3, 10, 5]), A = 10 * Math.log10(k * k);
+  c_.aToi(carte, [
+    { titre: 'Refais le raisonnement', enonce: `<p>On s'éloigne d'une source : la distance est multipliée par ${k}.</p>`,
+      parties: [
+        { type: 'choix', q: 'L\'intensité sonore est :', melanger: false, options: [o('k2', `divisée par ${k * k}`), o('k', `divisée par ${k}`), o('2k', `divisée par ${2 * k}`)], bonne: 'k2',
+          indices: { k: 'I = P / (4π d²) : la distance est au carré.', '2k': `I = P / (4π d²) : (${k} d)² = ${k * k} d².` }, solution: `<p>I est inversement proportionnelle à d² : divisée par ${k}² = ${k * k}.</p>` },
+        { type: 'nombre', q: 'Calcule l\'atténuation géométrique (au dixième de dB).', label: 'A =', valeur: A, tol: .11, signe: false, unite: 'dB' + CALC, dec: 1,
+          diag: x => (proche(x, 10 * Math.log10(k), .03) ? `L'intensité est divisée par ${k * k}, pas par ${k} : A = 10 log ${k * k}.` : proche(x, k * k, .02) ? 'N\'oublie pas 10 log.' : `A = 10 log(I<sub>proche</sub> / I<sub>éloigné</sub>) = 10 log ${k * k}.`),
+          solution: demo([`A = 10 log${fr('I<sub>d</sub>', `I<sub>${k}d</sub>`)}`, `= 10 log ${k * k}`, `≈ ${c(r1(A) + ' dB')}`]) }] },
+  ]);
+  return carte;
+}
+
+function etape3(c_) {
+  const carte = c_.carte('3. Atténuation par absorption');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      ${figAbsorption()}
+      <div class="cle"><p><b class="cle-titre">Atténuation par absorption.</b> C'est l'atténuation entre l'onde incidente et l'onde transmise par un obstacle :</p>
+        <p class="crs-formule">A = L<sub>incident</sub> − L<sub>transmis</sub></p><p>A en dB. L'intensité incidente se partage : I<sub>incidente</sub> = I<sub>transmise</sub> + I<sub>réfléchie</sub> + I<sub>absorbée</sub>.</p></div>
+    </div>
+    ${exemple('<p>Le bruit de la rue arrive sur une fenêtre à 75 dB ; à l\'intérieur, on mesure 40 dB. Atténuation par absorption : A = 75 − 40 = 35 dB.</p>')}`);
+  const [Li, A] = hasard([[95, 25], [82, 30], [110, 40]]);
+  c_.aToi(carte, [{ titre: 'Un casque antibruit', enonce: `<p>Sur un chantier, le niveau sonore est de ${Li} dB. Un casque antibruit a une atténuation de ${A} dB.</p>`,
+    parties: [{ type: 'nombre', q: 'Quel niveau sonore arrive à l\'oreille ?', label: 'L<sub>transmis</sub> =', valeur: Li - A, tol: .1, signe: false, unite: 'dB',
+      diag: x => (x === Li + A ? 'L\'atténuation diminue le niveau : L<sub>transmis</sub> = L<sub>incident</sub> − A.' : 'A = L<sub>incident</sub> − L<sub>transmis</sub> ⟺ L<sub>transmis</sub> = L<sub>incident</sub> − A.'),
+      solution: `<p>L<sub>transmis</sub> = L<sub>incident</sub> − A = ${Li} − ${A} = ${Li - A} dB.</p>` }] }]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Atténuation géométrique : A = L<sub>proche</sub> − L<sub>éloigné</sub> (dB). Distance doublée : I divisée par 4 (I = P / (4π d²)), A = 10 log 4 ≈ 6 dB.</p></div>
+    <div class="cle"><p>Atténuation par absorption : A = L<sub>incident</sub> − L<sub>transmis</sub> (dB).</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2_simulation.html">Simulateur : sources et sonomètre →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="module_2_questions.html">Questions</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#attenuation">Fiche récapitulative</a></div>`);
+  return carte;
+}
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+OD.menu('module_2d_cours');
+</script>
+</body>
+</html>

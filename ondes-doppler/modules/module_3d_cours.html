@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : applications et Doppler-Fizeau — Ondes sonores et effet Doppler</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="od.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="od.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 3 · COURS 4 / 4</span>
+    <h2 class="er-titre">Applications et effet Doppler-Fizeau</h2>
+    <p class="er-contexte">L'effet Doppler sert à mesurer des vitesses : celle d'une voiture, celle du sang dans une veine, celle d'une étoile ou d'une galaxie. Pour la lumière, on parle d'<b>effet Doppler-Fizeau</b>.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 3d : applications, effet Doppler-Fizeau.
+   1. Voiture qui passe, radar (cinémomètre), Doppler médical ; « À toi ».
+   2. Doppler-Fizeau : spectre d'absorption de l'astre comparé à un spectre
+      de référence ; redshift (s'éloigne) ou blueshift (s'approche) ;
+      v_r = c × Δλ / λ_E (approximation pour v_r petite devant c) ;
+      exemple Hα 656,3 → 662,9 nm : 3,0 × 10⁶ m/s ; « À toi ».
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { fmt, sci, fr, demo, proche, o, CALC, figSpectre } = OD;
+const lE = 'λ<sub>E</sub>', lR = 'λ<sub>R</sub>';
+
+function etape1(c_) {
+  const carte = c_.carte('1. Applications');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b>Voiture qui passe :</b> le son est plus aigu quand elle approche, plus grave quand elle s'éloigne ; le décalage permet de calculer sa vitesse.</p></div>
+      <div class="cle"><p><b>Radar routier (cinémomètre) :</b> l'émetteur et le récepteur sont fixes, dans le même boîtier. Il émet une onde électromagnétique, réfléchie par le véhicule : le véhicule joue le rôle d'un récepteur en mouvement, puis d'un émetteur en mouvement. La fréquence de l'onde réfléchie donne la vitesse du véhicule.</p></div>
+      <div class="cle"><p><b>Doppler médical (vasculaire, veineux) :</b> une sonde émet des ultrasons, réfléchis par les globules rouges du sang. Le décalage Doppler de l'onde réfléchie donne la vitesse du sang, et révèle un rétrécissement d'un vaisseau (le sang y va plus vite).</p></div>
+    </div>`);
+  c_.aToi(carte, [
+    { titre: 'Doppler médical', parties: [{ type: 'choix', q: 'Une sonde Doppler émet à 5,0 MHz vers une artère ; le sang s\'approche de la sonde. L\'onde réfléchie reçue par la sonde a une fréquence :', melanger: false,
+        options: [o('p', 'un peu plus grande que 5,0 MHz'), o('m', 'un peu plus petite que 5,0 MHz'), o('e', 'égale à 5,0 MHz')], bonne: 'p',
+        indices: { m: 'Le sang (qui réfléchit l\'onde) se rapproche de la sonde.', e: 'Le sang est en mouvement : il y a un décalage.' },
+        solution: '<p>Le sang se rapproche : la fréquence reçue est plus grande. Le décalage, de l\'ordre du kHz, donne la vitesse du sang.</p>' },
+      { type: 'choix', q: 'Les ondes de 5,0 MHz utilisées sont :', melanger: false, options: [o('u', 'des ultrasons'), o('a', 'des sons audibles'), o('l', 'de la lumière')], bonne: 'u',
+        indice: '5,0 MHz = 5,0 × 10<sup>6</sup> Hz, bien plus que 20 kHz, et une sonde émet une onde mécanique.', solution: '<p>Des ultrasons (f > 20 kHz).</p>' }] },
+  ]);
+  return carte;
+}
+
+function etape2(c_) {
+  const carte = c_.carte('2. L\'effet Doppler-Fizeau');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>La lumière d'une étoile traverse son atmosphère : son spectre est un <b>spectre d'absorption</b>, avec des raies noires (par exemple celles de l'hydrogène). On le compare à un <b>spectre de référence</b> obtenu au laboratoire.</p>
+      ${figSpectre({ k: 1.03 })}
+      <div class="cle"><p><b class="cle-titre">Effet Doppler-Fizeau.</b> L'étoile <b>s'éloigne</b> : les raies sont décalées vers les grandes longueurs d'onde, vers le <b>rouge</b> (<i>redshift</i>), ${lR} > ${lE}. L'étoile <b>s'approche</b> : décalage vers le <b>bleu</b> (<i>blueshift</i>), ${lR} < ${lE}.</p></div>
+      <div class="cle"><p>Si la vitesse radiale v<sub>r</sub> de l'astre est petite devant c = 3,00 × 10<sup>8</sup> m/s :</p>
+        <p class="crs-formule">${lR} = ${lE} × (1 + ${fr('v<sub>r</sub>', 'c')}) &nbsp;donc&nbsp; v<sub>r</sub> = c × ${fr('Δλ', lE)}</p><p>avec Δλ = ${lR} − ${lE} ; v<sub>r</sub> > 0 : l'astre s'éloigne.</p></div>
+    </div>
+    ${exemple(`<p>Dans le spectre d'une étoile, la raie Hα de l'hydrogène (${lE} = 656,3 nm au laboratoire) est mesurée à ${lR} = 662,9 nm.</p>
+      ${demo([`${lR} > ${lE} : décalage vers le rouge, l'étoile s'éloigne.`, `Δλ = 662,9 − 656,3 = 6,6 nm`, `v<sub>r</sub> = c × ${fr('Δλ', lE)}`, `= 3,00 × 10<sup>8</sup> × ${fr('6,6', '656,3')}`, '≈ 3,0 × 10<sup>6</sup> m/s'])}`)}`);
+  const [l0, d] = hasard([[486.1, 4.2], [656.3, -5.1], [434.0, 3.6], [656.3, 8.4]]), vr = 3e8 * d / l0;
+  c_.aToi(carte, [
+    { titre: 'Une galaxie', enonce: `<p>Dans le spectre d'une galaxie, une raie de l'hydrogène (${lE} = ${fmt(l0, 1)} nm au laboratoire) est mesurée à ${lR} = ${fmt(l0 + d, 1)} nm.</p>`,
+      parties: [{ type: 'choix', q: 'Cette galaxie :', melanger: false, options: [o('el', 's\'éloigne de nous (redshift)'), o('ap', 's\'approche de nous (blueshift)')], bonne: d > 0 ? 'el' : 'ap',
+          indice: `Compare ${lR} et ${lE} : plus grande, décalage vers le rouge.`, solution: `<p>${lR} ${d > 0 ? '>' : '<'} ${lE} : décalage vers le ${d > 0 ? 'rouge, elle s\'éloigne' : 'bleu, elle s\'approche'}.</p>` },
+        { type: 'sci', q: 'Calcule la valeur de sa vitesse radiale.', label: '|v<sub>r</sub>| =', valeur: Math.abs(vr), cs: 2, rel: .04, unite: 'm/s' + CALC,
+          diag: x => (proche(x, Math.abs(vr) / 1e9, .05) || proche(x, Math.abs(d) / l0, .05) ? 'Multiplie par c = 3,00 × 10<sup>8</sup> m/s.' : proche(x, 3e8 * Math.abs(d) / (l0 + d), .005) ? 'On divise par λ<sub>E</sub>, la longueur d\'onde de référence.' : 'v<sub>r</sub> = c × Δλ / λ<sub>E</sub>.'),
+          solution: demo([`Δλ = ${fmt(l0 + d, 1)} − ${fmt(l0, 1)} = ${fmt(d, 1)} nm`, `v<sub>r</sub> = c × ${fr('Δλ', lE)}`, `= 3,00 × 10<sup>8</sup> × ${fr(fmt(d, 1), fmt(l0, 1))}`, `≈ ${sci(vr, 2)} m/s`]) }] },
+  ]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Applications : vitesse d'un véhicule (radar), du sang (Doppler médical, ultrasons), d'une étoile (Doppler-Fizeau).</p></div>
+    <div class="cle"><p>Doppler-Fizeau : raies décalées vers le rouge (redshift), l'astre s'éloigne ; vers le bleu (blueshift), il s'approche. v<sub>r</sub> = c × Δλ / ${lE} (v<sub>r</sub> petite devant c).</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3_questions.html">Questions sur l'effet Doppler →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="module_3_simulation.html">Simulateur (onglet Doppler-Fizeau)</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#applications">Fiche récapitulative</a></div>`);
+  return carte;
+}
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+OD.menu('module_3d_cours');
+</script>
+</body>
+</html>

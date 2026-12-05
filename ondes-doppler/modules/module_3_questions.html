@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : questions — Ondes sonores et effet Doppler</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/equations.css">
+<link rel="stylesheet" href="od.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="od.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/equations.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* ============================================================
+   Série du module 3 : 10 questions (valeurs tirées au hasard).
+   1. sens du décalage (QCM)        2. f_R, émetteur qui se rapproche
+   3. f_R, émetteur qui s'éloigne   4. Δf
+   5. v_E à partir de f_E et f_R    6. isoler v_E dans l'éditeur (EQ)
+   7. longueur d'onde devant la source
+   8. redshift ou blueshift (QCM)   9. vitesse radiale d'une étoile
+   10. vitesse radiale nulle (QCM)
+   ============================================================ */
+const { o, fq, fmt, sci, proche, fr, demo, hasard, CALC, fE, fR, vE } = OD;
+const nb = (q, label, valeur, unite, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, calc: true, signe: false, tol: 1.01, dec: 0 }, opts);
+const V = 340;
+const G = { fR: 'f<sub>R</sub>', fE: 'f<sub>E</sub>', v: 'v', vE: 'v<sub>E</sub>' };
+const DONNEE = '<p class="od-petit">Célérité du son dans l\'air : v = 340 m/s.</p>';
+// diagnostics des erreurs classiques sur f_R = f_E × v / (v ∓ v_E)
+const diagF = (x, f, ve, signe) => (proche(x, f * V / (V + signe * ve), .004) ? (signe < 0 ? 'La source s\'éloigne : v + v<sub>E</sub> au dénominateur.' : 'La source se rapproche : v − v<sub>E</sub> au dénominateur.')
+  : proche(x, f * (V - signe * ve) / V, .004) || proche(x, f * (V + signe * ve) / V, .004) ? 'La fraction est à l\'envers : f<sub>R</sub> = f<sub>E</sub> × v / (v ∓ v<sub>E</sub>).' : `${fR} = ${fE} × v / (v ${signe < 0 ? '−' : '+'} ${vE})`);
+
+function sens() {
+  const [t, b] = hasard([['Un camion de pompiers s\'approche d\'un carrefour où attend un piéton.', 'p'], ['Une voiture s\'éloigne d\'un auto-stoppeur en klaxonnant.', 'm'], ['Un auto-stoppeur, immobile, entend la radio d\'une voiture garée.', 'e']]);
+  return { theme: 'Sens du décalage', enonce: `<p>${t}</p>`, parties: [fq.choix('Le son perçu est, par rapport au son émis :', [o('p', 'plus aigu'), o('m', 'plus grave'), o('e', 'identique')], b,
+    { melanger: false, indice: 'Rapprochement : f<sub>R</sub> > f<sub>E</sub> ; éloignement : f<sub>R</sub> < f<sub>E</sub> ; pas de mouvement relatif : pas de décalage.',
+      solution: `<p>${b === 'p' ? 'Rapprochement : f<sub>R</sub> > f<sub>E</sub>, plus aigu.' : b === 'm' ? 'Éloignement : f<sub>R</sub> < f<sub>E</sub>, plus grave.' : 'Aucun mouvement relatif : f<sub>R</sub> = f<sub>E</sub>.'}</p>` })] };
+}
+function frApproche() {
+  const f = hasard([440, 600, 950]), ve = hasard([18, 27, 35]), r = f * V / (V - ve);
+  return { theme: 'Fréquence reçue', enonce: `<p>Une ambulance se rapproche d'un piéton immobile à ${vE} = ${ve} m/s ; sa sirène émet à ${fE} = ${f} Hz.</p>${DONNEE}`,
+    parties: [nb('Calcule la fréquence reçue par le piéton.', `${fR} =`, r, 'Hz', { diag: x => diagF(x, f, ve, -1),
+      solution: demo([`${fR} = ${fE} × ${fr('v', 'v − ' + vE)}`, `= ${f} × ${fr('340', '340 − ' + ve)}`, `≈ ${fmt(Math.round(r))} Hz`]) })] };
+}
+function frEloigne() {
+  const f = hasard([300, 520, 880]), ve = hasard([20, 30, 40]), r = f * V / (V + ve);
+  return { theme: 'Source qui s\'éloigne', enonce: `<p>Une moto s'éloigne d'un spectateur immobile à ${vE} = ${ve} m/s ; son moteur émet un son de ${fE} = ${f} Hz.</p>${DONNEE}`,
+    parties: [nb(`Calcule la fréquence reçue, avec ${fR} = ${fE} × v / (v + ${vE}).`, `${fR} =`, r, 'Hz', { diag: x => diagF(x, f, ve, 1),
+      solution: demo([`${fR} = ${fE} × ${fr('v', 'v + ' + vE)}`, `= ${f} × ${fr('340', '340 + ' + ve)}`, `≈ ${fmt(Math.round(r))} Hz`]) })] };
+}
+function deltaF() {
+  const f = hasard([400, 500, 1000]), ve = hasard([20, 34, 40]), d = f * ve / (V - ve);
+  return { theme: 'Décalage Doppler', enonce: `<p>Un émetteur de fréquence ${fE} = ${f} Hz se rapproche d'un récepteur immobile à ${vE} = ${ve} m/s.</p>${DONNEE}`,
+    parties: [nb(`Calcule le décalage Doppler Δf = ${fE} × ${vE} / (v − ${vE}).`, 'Δf =', d, 'Hz', { signe: true,
+      diag: x => (proche(x, -d, .01) ? 'Δf = f<sub>R</sub> − f<sub>E</sub> est positif quand l\'émetteur se rapproche.' : proche(x, f * V / (V - ve), .01) ? 'Ça, c\'est f<sub>R</sub> ; Δf = f<sub>R</sub> − f<sub>E</sub>.' : proche(x, f * ve / V, .01) ? 'Au dénominateur : v − v<sub>E</sub>.' : 'Δf = f<sub>E</sub> × v<sub>E</sub> / (v − v<sub>E</sub>).'),
+      solution: demo([`Δf = ${fE} × ${fr(vE, 'v − ' + vE)}`, `= ${f} × ${fr(String(ve), '340 − ' + ve)}`, `≈ ${fmt(Math.round(d))} Hz`]) })] };
+}
+function vitesse() {
+  const [f, r] = hasard([[480, 508], [440, 466], [600, 640], [350, 372]]), ve = V * (r - f) / r;
+  return { theme: 'Vitesse de l\'émetteur', enonce: `<p>Un klaxon émet à ${fE} = ${f} Hz ; un piéton immobile, devant le véhicule, perçoit ${fR} = ${r} Hz.</p>${DONNEE}`,
+    parties: [nb(`Calcule la vitesse du véhicule (${vE} = v × (${fR} − ${fE}) / ${fR}).`, `${vE} =`, ve, 'm/s', { tol: undefined, rel: .01, dec: 1,
+      diag: x => (proche(x, V * (r - f) / f, .01) ? 'On divise par f<sub>R</sub>, pas par f<sub>E</sub>.' : proche(x, ve * 3.6, .01) ? 'La réponse est demandée en m/s.' : `${vE} = v × (${fR} − ${fE}) / ${fR}.`),
+      solution: demo([`${vE} = ${fr('v × (' + fR + ' − ' + fE + ')', fR)}`, `= ${fr(`340 × (${r} − ${f})`, String(r))}`, `≈ ${fmt(ve, 1)} m/s, soit ${fmt(ve * 3.6, 0)} km/h`]) })] };
+}
+function isoler() {
+  const valeurs = () => { const v = 300 + 100 * Math.random(), ve = v * (.05 + .8 * Math.random()), fe = 100 + 900 * Math.random(); return { v, vE: ve, fE: fe, fR: fe * v / (v - ve) }; };
+  return { theme: 'Isoler v<sub>E</sub>', enonce: `<p class="er-consigne">Exprime ${vE} en fonction de ${fR}, ${fE} et v, à partir de la formule du rapprochement. L'outil « k(a − b) » développe.</p>`,
+    parties: [EQ.partie(EQ.exercice({ eq: 'fR = [fE v|v - vE]', g: G, cible: 'vE', valeurs, outils: ['developper'],
+      aides: ['Le dénominateur (v − v<sub>E</sub>) passe de l\'autre côté : il multiplie f<sub>R</sub>.', 'Développe f<sub>R</sub> × (v − v<sub>E</sub>) avec l\'outil « k(a − b) ».',
+        'Fais passer f<sub>R</sub> v de l\'autre côté.', 'Multiplie par −1, puis fais passer f<sub>R</sub> de l\'autre côté.', 'Vérifie l\'étape.'] }),
+      { solution: `<p>${vE} = v × (${fR} − ${fE}) / ${fR}</p>` })] };
+}
+function lambda() {
+  const f = hasard([340, 425, 680]), ve = hasard([40, 68, 85]), l = (V - ve) / f;
+  return { theme: 'Longueur d\'onde devant la source', enonce: `<p>Une source émet à ${fE} = ${f} Hz et avance à ${vE} = ${ve} m/s. Devant elle, la longueur d'onde vaut λ = (v − ${vE}) / ${fE}.</p>${DONNEE}`,
+    parties: [nb('Calcule la longueur d\'onde devant la source.', 'λ =', l, 'm', { tol: undefined, rel: .01, dec: 3,
+      diag: x => (proche(x, V / f, .01) ? 'C\'est la longueur d\'onde sans mouvement : devant la source, les fronts se resserrent.' : proche(x, (V + ve) / f, .01) ? 'Ça, c\'est derrière la source (v + v<sub>E</sub>).' : 'λ = (v − v<sub>E</sub>) / f<sub>E</sub>.'),
+      solution: demo([`λ = ${fr('v − ' + vE, fE)}`, `= ${fr('340 − ' + ve, String(f))}`, `≈ ${OD.cs(l, 3)} m`]) })] };
+}
+function decalage() {
+  const [d, b] = hasard([['vers les grandes longueurs d\'onde', 'el'], ['vers les courtes longueurs d\'onde', 'ap']]);
+  return { theme: 'Redshift ou blueshift', parties: [fq.choix(`Les raies d'absorption d'une étoile sont décalées ${d} par rapport au spectre de référence. L'étoile :`,
+    [o('el', 's\'éloigne de nous'), o('ap', 's\'approche de nous'), o('im', 'est immobile par rapport à nous')], b,
+    { melanger: false, indice: 'Grandes longueurs d\'onde : vers le rouge (redshift) ; courtes : vers le bleu (blueshift).',
+      solution: `<p>${b === 'el' ? 'Décalage vers le rouge (redshift) : l\'étoile s\'éloigne.' : 'Décalage vers le bleu (blueshift) : l\'étoile s\'approche.'}</p>` })] };
+}
+function etoile() {
+  const [l0, d] = hasard([[656.3, 2.2], [486.1, -1.4], [434.0, 3.1], [656.3, -0.9]]), vr = 3e8 * d / l0;
+  return { theme: 'Vitesse radiale d\'une étoile', enonce: `<p>Dans le spectre d'une étoile, une raie de l'hydrogène, à λ<sub>E</sub> = ${fmt(l0, 1)} nm au laboratoire, est mesurée à λ<sub>R</sub> = ${fmt(l0 + d, 1)} nm. c = 3,00 × 10<sup>8</sup> m/s.</p>`,
+    parties: [{ type: 'sci', q: 'Calcule la valeur de la vitesse radiale de l\'étoile, v<sub>r</sub> = c × |Δλ| / λ<sub>E</sub>.', label: '|v<sub>r</sub>| =', valeur: Math.abs(vr), cs: 2, rel: .04, unite: 'm/s', calc: true,
+      diag: x => (proche(x, Math.abs(d) / l0, .05) ? 'Multiplie par c.' : proche(x, 3e8 * Math.abs(d) / (l0 + d), .003) ? 'On divise par λ<sub>E</sub>.' : 'v<sub>r</sub> = c × Δλ / λ<sub>E</sub>.'),
+      solution: demo([`Δλ = ${fmt(l0 + d, 1)} − ${fmt(l0, 1)} = ${fmt(d, 1)} nm`, `|v<sub>r</sub>| = 3,00 × 10<sup>8</sup> × ${fr(fmt(Math.abs(d), 1), fmt(l0, 1))}`, `≈ ${sci(Math.abs(vr), 2)} m/s ; l'étoile ${d > 0 ? 's\'éloigne' : 's\'approche'}`]) }] };
+}
+function radiale() {
+  return { theme: 'Vitesse radiale', parties: [fq.choix('Un train passe devant toi. Juste au moment où il est en face de toi, le son que tu entends a une fréquence :',
+    [o('e', 'égale à la fréquence émise'), o('p', 'plus grande que la fréquence émise'), o('m', 'plus petite que la fréquence émise')], 'e',
+    { melanger: false, indices: { p: 'En face de toi, le train ne se rapproche plus.', m: 'Il ne s\'éloigne pas encore.' },
+      solution: '<p>En face, la vitesse du train est perpendiculaire à la droite train-observateur : vitesse radiale nulle, pas de décalage.</p>' })] };
+}
+
+OD.serie({
+  app: document.getElementById('app'),
+  badge: 'MODULE 3 · QUESTIONS', titre: 'Effet Doppler',
+  intro: '<p class="er-contexte">Sens du décalage, fréquence reçue, vitesse de l\'émetteur, effet Doppler-Fizeau. Garde ta calculatrice à portée de main ; les valeurs changent à chaque série.</p>',
+  questions: () => [sens(), frApproche(), frEloigne(), deltaF(), vitesse(), isoler(), lambda(), decalage(), etoile(), radiale()],
+  revoir: { href: 'module_3a_cours.html', label: 'Revoir les cours' },
+  suite: { href: 'module_4.html', label: 'Module 4 : exercices →' },
+});
+OD.menu('module_3_questions');
+</script>
+</body>
+</html>

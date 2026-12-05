@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : ondes et célérité — Ondes sonores et effet Doppler</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="od.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="od.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 1 · COURS 1 / 2</span>
+    <h2 class="er-titre">Ondes et célérité</h2>
+    <p class="er-contexte">Une <b>onde progressive</b> transporte de l'énergie sans transporter de matière. Elle se propage à une vitesse, sa <b>célérité</b> : une perturbation arrive plus tard en un point plus éloigné, c'est le <b>retard</b>.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 1a : ondes progressives, milieux, célérité et retard.
+   1. Onde progressive : propagation d'une perturbation sans transport de
+      matière, avec transport d'énergie (houle) ; ondes mécaniques et
+      électromagnétiques ; « À toi » : classer des ondes (grille), vide.
+   2. Célérité v = MM′ / τ ; exemple du cours : avion à 9,92 km,
+      c = 320 m·s⁻¹ → τ = 31 s ; « À toi » : retard, célérité, conversions.
+   Valeurs vérifiées par un script.
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { fmt, proche, fr, demo, CALC, MS, o, versCours, figRetard } = OD;
+const c = h => `<span class="c">${h}</span>`;
+
+/* ---------- 1. Onde progressive ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Qu\'est-ce qu\'une onde progressive ?');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Définition.</b> Une <b>onde progressive</b> est la propagation d'une perturbation dans un milieu, <b>sans transport de matière</b>, mais <b>avec transport d'énergie</b>.</p></div>
+      <p>Exemple : la houle. Un bateau au large s'élève puis redescend quand la vague passe, mais il n'avance pas avec elle : l'eau ne se déplace pas avec l'onde, c'est la perturbation qui avance.</p>
+      <div class="cle"><p><b class="cle-titre">Deux sortes d'ondes.</b></p>
+        <ul class="er-liste"><li><b>Ondes mécaniques</b> : elles ne se propagent que dans la <b>matière</b> (solide, liquide, gaz). Exemples : la houle, le son, les ondes sismiques.</li>
+          <li><b>Ondes électromagnétiques</b> : elles se propagent dans le <b>vide</b> et dans la matière. Exemples : la lumière, les ondes radio, les rayons X.</li></ul></div>
+    </div>
+    ${exemple('<p>Dans l\'espace, deux astronautes ne s\'entendent pas parler sans radio : le son est une onde mécanique, il ne se propage pas dans le vide. Les ondes radio, électromagnétiques, s\'y propagent.</p>')}`);
+  const lignes = OD.melanger([
+    { id: 'son', label: 'Le son d\'une guitare', bonne: 'meca' }, { id: 'lum', label: 'La lumière du Soleil', bonne: 'em' },
+    { id: 'seisme', label: 'Une onde sismique', bonne: 'meca' }, { id: 'radio', label: 'Une onde radio', bonne: 'em' },
+    { id: 'corde', label: 'Une onde le long d\'une corde', bonne: 'meca' }, { id: 'x', label: 'Les rayons X d\'une radiographie', bonne: 'em' }]).slice(0, 4);
+  c_.aToi(carte, [
+    { titre: 'Mécanique ou électromagnétique ?', parties: [versCours({ type: 'grille', q: 'Pour chaque onde, choisis sa nature.', lignes,
+        options: [o('meca', 'mécanique'), o('em', 'électromagnétique')],
+        solution: '<p>Le son, les ondes sismiques et les ondes le long d\'une corde ont besoin de matière : ondes mécaniques. La lumière, les ondes radio et les rayons X sont des ondes électromagnétiques.</p>' })] },
+    { titre: 'Transport', parties: [{ type: 'choix', q: 'Un bouchon flotte sur l\'eau d\'un bassin. Une vague passe. Le bouchon :', colonne: true, melanger: false,
+        options: [o('ok', 'monte et descend sur place'), o('av', 'avance avec la vague jusqu\'au bord'), o('rien', 'ne bouge pas')], bonne: 'ok',
+        indices: { av: 'Une onde ne transporte pas de matière : l\'eau (et le bouchon) ne part pas avec la vague.', rien: 'L\'onde transporte de l\'énergie : elle met le bouchon en mouvement, sur place.' },
+        solution: '<p>L\'onde transporte de l\'énergie (le bouchon bouge) mais pas de matière (il reste sur place).</p>' }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Célérité et retard ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Célérité et retard');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Une perturbation passe en un point M, puis en un point M′ plus loin, un temps <b>τ</b> plus tard : τ est le <b>retard</b> de M′ sur M.</p>
+      ${figRetard()}
+      <div class="cle"><p><b class="cle-titre">Célérité.</b> La célérité v d'une onde est la vitesse de propagation de la perturbation :</p>
+        <p class="crs-formule">v = ${fr('MM′', 'τ')}</p><p>v en m·s<sup>−1</sup> ; MM′ en m ; τ en s.</p></div>
+      <p>Dans l'air, à 20 °C, le son se propage à environ 340 m·s<sup>−1</sup> ; dans l'eau, à environ 1 500 m·s<sup>−1</sup> ; dans l'acier, à environ 5 000 m·s<sup>−1</sup>. La célérité dépend du milieu.</p>
+    </div>
+    ${exemple(`<p>Un avion vole à 9,92 km d'altitude, à la verticale d'un observateur. Le son se propage à c = 320 m·s<sup>−1</sup> (l'air est froid en altitude). Au bout de combien de temps le son émis par l'avion arrive-t-il à l'observateur ?</p>
+      ${demo(['c = ' + fr('d', 'τ'), '⟺ τ = ' + fr('d', 'c'), '= ' + fr('9,92 × 10<sup>3</sup>', '320'), `= ${c('31 s')}`, '> la distance en mètres : 9,92 km = 9,92 × 10<sup>3</sup> m.'])}`)}`);
+  const d = hasard([680, 1020, 1700]), tau = d / 340;
+  const [L, t2] = hasard([[1.2, 0.24], [1.5, 0.25], [3.0, 0.60], [2.4, 0.40]]);
+  c_.aToi(carte, [
+    { titre: 'L\'orage', enonce: `<p>Un éclair frappe à ${fmt(d)} m d'un promeneur. Le son du tonnerre se propage dans l'air à 340 m·s<sup>−1</sup> (la lumière de l'éclair arrive presque instantanément).</p>`,
+      parties: [{ type: 'nombre', q: 'Au bout de combien de temps le promeneur entend-il le tonnerre ?', label: 'τ =', valeur: tau, rel: .01, signe: false, unite: 's',
+        diag: x => (proche(x, 340 / d, .02) ? 'τ = d / v : la distance divisée par la célérité.' : proche(x, d * 340, .02) ? 'On divise la distance par la célérité : τ = d / v.' : 'v = d / τ ⟺ τ = d / v.'),
+        solution: demo(['τ = ' + fr('d', 'v'), '= ' + fr(fmt(d), '340'), `= ${c(fmt(tau) + ' s')}`]) }] },
+    { titre: 'Dans un rail', enonce: `<p>Un coup de marteau est donné au bout d'un rail en acier de ${fmt(L)} km de long. Un capteur placé à l'autre bout détecte la perturbation ${fmt(t2)} s plus tard.</p>`,
+      parties: [{ type: 'nombre', q: 'Calcule la célérité de l\'onde dans l\'acier (2 chiffres significatifs).', label: 'v =', valeur: L * 1000 / t2, rel: .02, signe: false, unite: MS + CALC,
+        diag: x => (proche(x, L / t2, .03) ? `La distance en mètres : ${fmt(L)} km = ${fmt(L * 1000)} m.` : proche(x, t2 / (L * 1000), .03) ? 'v = d / τ : la distance divisée par la durée.' : 'v = d / τ.'),
+        solution: demo(['v = ' + fr('d', 'τ'), '= ' + fr(fmt(L * 1000), fmt(t2)), `≈ ${c(fmt(+(L * 1000 / t2).toPrecision(2)) + ' ' + MS)}`]) }] },
+  ]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p><b>Onde progressive</b> : propagation d'une perturbation, sans transport de matière, avec transport d'énergie.</p>
+      <p>Ondes <b>mécaniques</b> (houle, son, ondes sismiques) : dans la matière seulement. Ondes <b>électromagnétiques</b> (lumière) : dans le vide et dans la matière.</p></div>
+    <div class="cle"><p class="crs-formule">v = ${fr('MM′', 'τ')}</p><p>célérité v en m·s<sup>−1</sup>, distance MM′ en m, retard τ en s.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1b_cours.html">Cours suivant : ondes sinusoïdales →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#celerite">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+OD.menu('module_1a_cours');
+</script>
+</body>
+</html>

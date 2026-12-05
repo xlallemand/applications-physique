@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : l'effet Doppler — Ondes sonores et effet Doppler</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="od.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="od.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 3 · COURS 1 / 4</span>
+    <h2 class="er-titre">L'effet Doppler</h2>
+    <p class="er-contexte">Quand un émetteur et un récepteur se déplacent l'un par rapport à l'autre, la fréquence reçue n'est pas la fréquence émise : c'est l'<b>effet Doppler</b>. Tu l'as entendu et vu dans le simulateur ; on le décrit ici avec les fronts d'onde.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 3a : description de l'effet Doppler.
+   1. E, R, f_E, f_R, décalage Doppler Δf = f_R − f_E ; les trois figures
+      de fronts d'onde (E immobile, qui se rapproche, qui s'éloigne) ;
+      « À toi » : sens du décalage, signe de Δf.
+   2. Fronts resserrés devant la source : λ plus petite, même célérité,
+      donc fréquence plus grande ; « À toi ».
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { fmt, fr, demo, o, fE, fR, vE, figFronts } = OD;
+
+function etape1(c_) {
+  const carte = c_.carte('1. Fréquence émise, fréquence reçue');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Effet Doppler.</b> Un émetteur E émet une onde de fréquence ${fE} ; un récepteur R reçoit une onde de fréquence ${fR}. Quand E et R sont <b>en mouvement l'un par rapport à l'autre</b>, ${fR} est différente de ${fE}. Le <b>décalage Doppler</b> est :</p>
+        <p class="crs-formule">Δf = ${fR} − ${fE}</p></div>
+      <div class="od-figs3">${figFronts('immobile')}${figFronts('approche')}${figFronts('eloigne')}</div>
+      <div class="cle"><p><b>E immobile :</b> fronts d'onde concentriques, ${fR} = ${fE}.</p>
+        <p><b>E se rapproche de R :</b> les fronts se resserrent devant E, ${fR} > ${fE} (Δf > 0) : le son reçu est plus <b>aigu</b>.</p>
+        <p><b>E s'éloigne de R :</b> les fronts s'écartent du côté de R, ${fR} < ${fE} (Δf < 0) : le son reçu est plus <b>grave</b>.</p></div>
+    </div>
+    ${exemple('<p>Une ambulance passe devant toi, sirène allumée : tant qu\'elle s\'approche, tu entends un son plus aigu que le son émis ; dès qu\'elle t\'a dépassé, le son devient plus grave. Le son « tombe » au moment du passage.</p>')}`);
+  const cas = hasard([['ap', 'Un train klaxonne en arrivant en gare, vers un voyageur immobile sur le quai.'], ['el', 'Une moto s\'éloigne d\'un spectateur immobile, moteur à fond.'], ['im', 'Une alarme sonne sur un mur ; un passant est immobile devant.']]);
+  c_.aToi(carte, [
+    { titre: 'Plus aigu ou plus grave ?', enonce: `<p>${cas[1]}</p>`,
+      parties: [{ type: 'choix', q: `Compare la fréquence reçue ${fR} et la fréquence émise ${fE}.`, melanger: false,
+        options: [o('ap', `${fR} > ${fE}`), o('el', `${fR} < ${fE}`), o('im', `${fR} = ${fE}`)], bonne: cas[0],
+        indice: 'Rapprochement : fronts resserrés, fréquence reçue plus grande ; éloignement : plus petite ; sans mouvement : pas de décalage.',
+        solution: `<p>${cas[0] === 'ap' ? 'E se rapproche de R : ' + fR + ' > ' + fE + ', son plus aigu.' : cas[0] === 'el' ? 'E s\'éloigne de R : ' + fR + ' < ' + fE + ', son plus grave.' : 'Pas de mouvement relatif : ' + fR + ' = ' + fE + '.'}</p>` }] },
+    { titre: 'Le signe de Δf', parties: [{ type: 'choix', q: 'Une voiture s\'éloigne d\'un piéton. Le décalage Doppler Δf = f<sub>R</sub> − f<sub>E</sub> est :', melanger: false,
+        options: [o('n', 'négatif'), o('p', 'positif'), o('z', 'nul')], bonne: 'n',
+        indices: { p: 'La voiture s\'éloigne : f<sub>R</sub> < f<sub>E</sub>.', z: 'Il y a un mouvement relatif : Δf n\'est pas nul.' },
+        solution: `<p>${fR} < ${fE}, donc Δf = ${fR} − ${fE} < 0.</p>` }] },
+  ]);
+  return carte;
+}
+
+function etape2(c_) {
+  const carte = c_.carte('2. Longueur d\'onde devant et derrière');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>La source se déplace dans le sens de propagation des fronts qui sont devant elle : chaque nouveau front est émis un peu plus près du précédent. Devant la source, la distance entre deux fronts, la <b>longueur d'onde</b>, diminue ; derrière, elle augmente.</p>
+      <div class="cle"><p>La célérité v de l'onde ne dépend que du milieu : elle est la même devant et derrière. Comme f = ${fr('v', 'λ')} :</p>
+        <p>devant : λ plus petite, f<sub>R</sub> plus grande ; derrière : λ plus grande, f<sub>R</sub> plus petite.</p></div>
+    </div>
+    ${exemple(`<p>Un TGV roule à v<sub>E</sub> = 80 m/s ; son avertisseur émet à ${fE} = 350 Hz ; v = 340 m/s. Pendant une période T<sub>E</sub>, le front émis avance de v × T<sub>E</sub> et la source de v<sub>E</sub> × T<sub>E</sub> :</p>
+      ${demo(['λ<sub>devant</sub> = (v − v<sub>E</sub>) × T<sub>E</sub>', '= ' + fr('v − v<sub>E</sub>', fE), '= ' + fr('340 − 80', '350'), '≈ 0,743 m'])}
+      <p>Sans mouvement, λ = v / ${fE} ≈ 0,971 m : devant le TGV, les fronts sont bien plus serrés.</p>`)}`);
+  c_.aToi(carte, [
+    { titre: 'Derrière la source', parties: [{ type: 'choix', q: 'Derrière une source qui avance, la longueur d\'onde est :', melanger: false,
+        options: [o('g', 'plus grande qu\'avec une source immobile'), o('p', 'plus petite qu\'avec une source immobile'), o('e', 'la même')], bonne: 'g',
+        indices: { p: 'Derrière, la source s\'éloigne des fronts déjà émis : ils s\'écartent.', e: 'Regarde la figure : derrière la source, les fronts s\'écartent.' },
+        solution: '<p>Derrière : λ = (v + v<sub>E</sub>) / f<sub>E</sub>, plus grande ; la fréquence reçue est plus petite (son plus grave).</p>' },
+      { type: 'choix', q: 'Pourquoi une longueur d\'onde plus petite donne-t-elle une fréquence reçue plus grande ?', colonne: true, melanger: false,
+        options: [o('ok', 'f = v / λ et la célérité v est la même'), o('vit', 'la célérité de l\'onde augmente devant la source'), o('amp', 'l\'amplitude augmente devant la source')], bonne: 'ok',
+        indices: { vit: 'La célérité dépend du milieu (l\'air), pas du mouvement de la source.', amp: 'L\'amplitude ne change pas la fréquence.' },
+        solution: '<p>v est fixée par le milieu ; f = v / λ : quand λ diminue, f augmente.</p>' }] },
+  ]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Effet Doppler : E et R en mouvement l'un par rapport à l'autre, ${fR} ≠ ${fE} ; décalage Doppler Δf = ${fR} − ${fE}.</p></div>
+    <div class="cle"><p>Ils se rapprochent : ${fR} > ${fE} (plus aigu) ; ils s'éloignent : ${fR} < ${fE} (plus grave).</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3b_cours.html">Cours suivant : démontrer le décalage Doppler →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="module_3_simulation.html">Simulateur</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#description">Fiche récapitulative</a></div>`);
+  return carte;
+}
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+OD.menu('module_3a_cours');
+</script>
+</body>
+</html>

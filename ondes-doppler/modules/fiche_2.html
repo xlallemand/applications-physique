@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : fiche récapitulative — Ondes sonores et effet Doppler</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="od.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="od.js"></script>
+<script src="figures.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 2 : une section par sous-module de cours (ancres du PLAN) */
+const { fr, demo, I0, figSphere, figAbsorption } = OD;
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 2 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Intensité et niveau sonores</h2></div>
+
+  <section class="er-card" id="intensite">
+    <h3 class="cours-titre">Intensité sonore</h3>
+    <div class="cle"><p>Sons audibles : de 20 Hz à 20 kHz ; infrasons en dessous, ultrasons au-dessus.</p></div>
+    <div class="cle"><p class="som-formule">I = ${fr('P', 'S')}</p><p>I en W·m<sup>−2</sup> ; P en W ; S en m². Seuil d'audibilité ${I0} = 1,0 × 10<sup>−12</sup> W·m<sup>−2</sup> ; seuil de douleur ≈ 25 W·m<sup>−2</sup>.</p></div>
+  </section>
+
+  <section class="er-card" id="niveau">
+    <h3 class="cours-titre">Niveau sonore</h3>
+    <div class="cle"><p class="som-formule">L = 10 log${fr('I', I0)} &nbsp;⇔&nbsp; I = ${I0} × 10<sup>L / 10</sup></p><p>L en dB (sonomètre) ; I et ${I0} en W·m<sup>−2</sup>.</p></div>
+    ${demo(['L = 10 log' + fr('I', I0), '⟺ ' + fr('L', '10') + ' = log' + fr('I', I0), '⟺ 10<sup>L / 10</sup> = ' + fr('I', I0), '⟺ I = ' + I0 + ' × 10<sup>L / 10</sup>'])}
+  </section>
+
+  <section class="er-card" id="sources">
+    <h3 class="cours-titre">Plusieurs sources</h3>
+    <div class="cle"><p>Les <b>intensités</b> s'additionnent, pas les niveaux :</p><p class="som-formule">L<sub>total</sub> = 10 log${fr('I<sub>1</sub> + I<sub>2</sub> + …', I0)}</p>
+      <p>Intensité × 2 : + 3 dB (10 log 2 ≈ 3) ; intensité × 10 : + 10 dB. Exemple : 4 trompettes à 80 dB donnent 86 dB.</p></div>
+  </section>
+
+  <section class="er-card" id="attenuation">
+    <h3 class="cours-titre">Atténuation</h3>
+    <div class="cle"><p>Atténuation géométrique : <b>A = L<sub>proche</sub> − L<sub>éloigné</sub></b> (dB).</p>
+      <p>À savoir refaire : I = ${fr('P', '4π d²')} ; distance doublée → I divisée par 4 → A = 10 log 4 ≈ <b>6 dB</b>.</p></div>
+    <div class="cle"><p>Atténuation par absorption : <b>A = L<sub>incident</sub> − L<sub>transmis</sub></b> (dB) ; I<sub>incidente</sub> = I<sub>transmise</sub> + I<sub>réfléchie</sub> + I<sub>absorbée</sub>.</p></div>
+    <div class="som-fiche-figs od-figs2">${figSphere()}${figAbsorption()}</div>
+  </section>
+
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_2a_cours.html">Revoir le cours</a>
+    <a class="btn-primary" style="text-decoration:none" href="module_2_questions.html">Questions sur l'intensité et le niveau sonores</a></div>`;
+OD.menu('fiche_2');
+</script>
+</body>
+</html>

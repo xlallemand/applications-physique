@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : plusieurs sources — Ondes sonores et effet Doppler</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="od.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="od.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · COURS 3 / 4</span>
+    <h2 class="er-titre">Plusieurs sources</h2>
+    <p class="er-contexte">Quand plusieurs sources émettent ensemble, <b>les intensités s'additionnent, pas les niveaux</b>. Doubler l'intensité n'ajoute que <b>3 dB</b>.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 2c : plusieurs sources.
+   1. Les intensités s'additionnent ; exemple du cours : 4 trompettes à 80 dB → 86 dB ;
+      « À toi » : deux sources différentes, n sources identiques.
+   2. Intensité doublée : + 3 dB (10 log 2 ≈ 3), intensité × 10 : + 10 dB.
+   Valeurs vérifiées par un script.
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { fmt, sci, proche, fr, demo, CALC, WM2, I0, o } = OD;
+const c = h => `<span class="c">${h}</span>`;
+const r1 = x => fmt(x, 1);
+const I = L => 1e-12 * Math.pow(10, L / 10), L = i => 10 * Math.log10(i / 1e-12);
+
+function etape1(c_) {
+  const carte = c_.carte('1. Les intensités s\'additionnent');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Règle.</b> Quand plusieurs sources émettent ensemble, ce sont les <b>intensités</b> qui s'additionnent, <b>pas les niveaux sonores</b> :</p>
+        <p class="crs-formule">I<sub>total</sub> = I<sub>1</sub> + I<sub>2</sub> + … &nbsp; puis &nbsp; L<sub>total</sub> = 10 log${fr('I<sub>total</sub>', I0)}</p></div>
+      <p class="crs-attention"><b>Piège.</b> Deux sons de 80 dB ne font pas 160 dB !</p>
+    </div>
+    ${exemple(`<p>Une trompette seule produit un niveau sonore de 80 dB. Quel est le niveau sonore de 4 trompettes identiques ?</p>
+      ${demo(['> intensité d\'une trompette :', 'I<sub>1</sub> = ' + I0 + ' × 10<sup>L<sub>1</sub> / 10</sup>', '= 1,0 × 10<sup>−12</sup> × 10<sup>80 / 10</sup>', '= 1,0 × 10<sup>−4</sup> ' + WM2,
+        '> les intensités s\'additionnent :', 'I<sub>4</sub> = 4 × I<sub>1</sub> = 4,0 × 10<sup>−4</sup> ' + WM2, 'L<sub>4</sub> = 10 log' + fr('4,0 × 10<sup>−4</sup>', '1,0 × 10<sup>−12</sup>'), `≈ ${c('86 dB')}`])}`)}`);
+  const [L1, L2] = hasard([[55, 60], [70, 74], [62, 65]]), Lt = L(I(L1) + I(L2));
+  const n = hasard([2, 3, 5, 8]), Ls = hasard([65, 72, 50]), Ln = L(n * I(Ls));
+  c_.aToi(carte, [
+    { titre: 'Deux sources', enonce: `<p>Seule, une première machine produit un niveau sonore L<sub>1</sub> = ${L1} dB ; seule, une deuxième produit L<sub>2</sub> = ${L2} dB.</p>`,
+      parties: [{ type: 'nombre', q: 'Quel est le niveau sonore quand elles fonctionnent ensemble (au dixième de dB) ?', label: 'L =', valeur: Lt, tol: .15, signe: false, unite: 'dB' + CALC, dec: 1,
+        diag: x => (Math.abs(x - (L1 + L2)) < .2 ? 'Les niveaux ne s\'additionnent pas : calcule I<sub>1</sub> et I<sub>2</sub>, additionne-les, puis reviens au niveau.' : 'I<sub>1</sub> = I<sub>0</sub> × 10<sup>L<sub>1</sub> / 10</sup>, de même I<sub>2</sub> ; puis L = 10 log((I<sub>1</sub> + I<sub>2</sub>) / I<sub>0</sub>).'),
+        solution: demo([`I<sub>1</sub> = 10<sup>−12</sup> × 10<sup>${L1} / 10</sup> = ${sci(I(L1), 2)} ${WM2}`, `I<sub>2</sub> = 10<sup>−12</sup> × 10<sup>${L2} / 10</sup> = ${sci(I(L2), 2)} ${WM2}`, 'L = 10 log' + fr('I<sub>1</sub> + I<sub>2</sub>', I0), `≈ ${c(r1(Lt) + ' dB')}`]) }] },
+    { titre: 'Des sources identiques', enonce: `<p>Un haut-parleur seul produit ${Ls} dB. On en fait fonctionner ${n} identiques, au même endroit.</p>`,
+      parties: [{ type: 'nombre', q: 'Calcule le niveau sonore obtenu (au dixième de dB).', label: 'L =', valeur: Ln, tol: .15, signe: false, unite: 'dB' + CALC, dec: 1,
+        diag: x => (Math.abs(x - n * Ls) < .2 ? 'On n\'additionne pas les niveaux : I<sub>total</sub> = ' + n + ' × I<sub>1</sub>.' : `I<sub>total</sub> = ${n} × I<sub>1</sub>, puis L = 10 log(I<sub>total</sub> / I<sub>0</sub>).`),
+        solution: demo([`I<sub>1</sub> = 10<sup>−12</sup> × 10<sup>${Ls} / 10</sup> = ${sci(I(Ls), 2)} ${WM2}`, `I = ${n} × I<sub>1</sub> = ${sci(n * I(Ls), 2)} ${WM2}`, `L = 10 log${fr(sci(n * I(Ls), 2), '1,0 × 10<sup>−12</sup>')} ≈ ${c(r1(Ln) + ' dB')}`]) }] },
+  ]);
+  return carte;
+}
+
+function etape2(c_) {
+  const carte = c_.carte('2. Intensité doublée : + 3 dB');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Si l'intensité double, le niveau sonore augmente de 3 dB seulement :</p>
+      ${demo(['L<sub>2I</sub> = 10 log' + fr('2 I', I0), '= 10 log 2 + 10 log' + fr('I', I0), '= 10 log 2 + L', '≈ L + 3 dB', '> car log(a × b) = log a + log b et 10 log 2 ≈ 3,0'])}
+      <div class="cle"><p><b class="cle-titre">À retenir.</b> Intensité × 2 : <b>+ 3 dB</b>. Intensité × 10 : <b>+ 10 dB</b> (10 log 10 = 10).</p></div>
+    </div>
+    ${exemple('<p>Une tondeuse produit 85 dB. Deux tondeuses identiques : 85 + 3 = 88 dB. Dix tondeuses : 85 + 10 = 95 dB.</p>')}`);
+  const L0 = hasard([60, 72, 81]);
+  c_.aToi(carte, [
+    { titre: 'Sans calculatrice', parties: [
+      { type: 'nombre', q: `Un aspirateur produit ${L0} dB. Quel niveau donnent deux aspirateurs identiques ?`, label: 'L =', valeur: L0 + 3, tol: .1, signe: false, unite: 'dB',
+        diag: x => (x === 2 * L0 ? 'Les niveaux ne s\'additionnent pas : intensité × 2, niveau + 3 dB.' : 'Intensité doublée : + 3 dB.'), solution: `<p>${L0} + 3 = ${L0 + 3} dB.</p>` },
+      { type: 'choix', q: 'Combien d\'aspirateurs identiques faut-il pour gagner 10 dB ?', melanger: false, options: [o('10', '10'), o('2', '2'), o('4', '4')], bonne: '10',
+        indices: { 2: 'Deux aspirateurs : + 3 dB seulement.', 4: 'Quatre aspirateurs : + 6 dB (deux fois l\'intensité doublée).' }, solution: '<p>+ 10 dB : intensité × 10, donc 10 aspirateurs.</p>' }] },
+  ]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Les <b>intensités</b> s'additionnent, pas les niveaux :</p><p class="crs-formule">L<sub>total</sub> = 10 log${fr('I<sub>1</sub> + I<sub>2</sub> + …', I0)}</p>
+      <p>Intensité × 2 : + 3 dB ; intensité × 10 : + 10 dB.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2d_cours.html">Cours suivant : atténuation →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#sources">Fiche récapitulative</a></div>`);
+  return carte;
+}
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+OD.menu('module_2c_cours');
+</script>
+</body>
+</html>

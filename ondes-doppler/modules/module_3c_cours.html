@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : vitesse de l'émetteur — Ondes sonores et effet Doppler</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/equations.css">
+<link rel="stylesheet" href="od.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="od.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/equations.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 3 · COURS 3 / 4</span>
+    <h2 class="er-titre">Vitesse de l'émetteur</h2>
+    <p class="er-contexte">En mesurant la fréquence reçue, on peut calculer la vitesse de l'émetteur : il faut <b>isoler v<sub>E</sub></b> dans la formule de l'effet Doppler. Puis on voit ce qui se passe quand l'émetteur ne se dirige pas droit vers le récepteur : la <b>vitesse radiale</b>.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 3c : application (exemple du cours) et vitesse radiale.
+   1. Klaxon 480 Hz, piéton 508 Hz : la voiture se rapproche, Δf = 28 Hz ;
+      v_E isolée avec EQ (démonstration, puis « À toi ») à partir de
+      f_R = f_E × v / (v − v_E) : v_E = v (f_R − f_E) / f_R
+      (c'est le v_E = Δf × v / (f_E + Δf) du cours) ; 18,7 m/s = 67,5 km/h ;
+      « À toi » : calcul.
+   2. Vitesse radiale (3D) : seule compte la composante de v_E dirigée
+      vers R ; « À toi ».
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { fmt, fr, demo, proche, o, CALC, fE, fR, vE, figRadiale } = OD;
+const cc = h => `<span class="c">${h}</span>`;
+const G = { fR: 'f<sub>R</sub>', fE: 'f<sub>E</sub>', v: 'v', vE: 'v<sub>E</sub>' };
+// démonstration : isoler v_E dans f_R = f_E × v / (v − v_E)
+const DEMO_V = [
+  { eq: 'fR = [fE v|v - vE]' },
+  { op: '× (v − v<sub>E</sub>)', eq: 'fR (v - vE) = fE v', texte: 'Le dénominateur (v − v<sub>E</sub>) passe de l\'autre côté du signe = : il multiplie.' },
+  { centre: 'on développe', eq: 'fR v - fR vE = fE v', texte: 'f<sub>R</sub> × (v − v<sub>E</sub>) = f<sub>R</sub> v − f<sub>R</sub> v<sub>E</sub> : v<sub>E</sub> n\'apparaît plus qu\'une fois.' },
+  { op: '− f<sub>R</sub> v', eq: '- fR vE = fE v - fR v', texte: 'Le terme f<sub>R</sub> v passe de l\'autre côté : il change de signe.' },
+  { op: '× (−1)', eq: 'fR vE = fR v - fE v', texte: 'On multiplie les deux membres par −1.' },
+  { op: '÷ f<sub>R</sub>', eq: 'vE = [fR v - fE v|fR]', final: true, texte: 'f<sub>R</sub> qui multipliait passe de l\'autre côté : il divise. v<sub>E</sub> est seule à gauche.' },
+];
+function valeurs() {
+  const v = 300 + 100 * Math.random(), ve = v * (.05 + .8 * Math.random()), fe = 100 + 900 * Math.random();
+  return { v, vE: ve, fE: fe, fR: fe * v / (v - ve) };
+}
+const MODE_EMPLOI = `<p class="eq-consigne"><b>Comment faire :</b> glisse une grandeur pour la déplacer (un facteur passe de l'autre côté du signe = en divisant, un dénominateur en multipliant, un terme en changeant de signe) ; l'outil « k(a − b) » de la réserve développe, déposé sur un membre. ⇄ inverse les deux membres, ↶ annule. Après chaque étape : « Vérifier l'étape ».</p>`;
+
+function etape1(cours) {
+  const c = cours.carte('1. Calculer la vitesse de l\'émetteur');
+  cours.ajouter(c, `<div class="cours-bloc">
+      <p>Une voiture klaxonne : son klaxon émet un son de fréquence ${fE} = 480 Hz. Un piéton immobile perçoit un son de fréquence ${fR} = 508 Hz. Célérité du son : v = 340 m/s.</p>
+      <div class="cle"><p>${fR} > ${fE} : la voiture <b>se rapproche</b> du piéton. Décalage Doppler : Δf = 508 − 480 = 28 Hz.</p></div>
+      <p>Pour calculer ${vE}, on l'isole dans la formule du rapprochement :</p>
+    </div>
+    <p class="er-consigne">Suis la manipulation, étape par étape.</p>`);
+  EQ.demo(cours.ajouter(c, ''), {
+    etapes: DEMO_V, g: G,
+    onFini: () => {
+      cours.ajouter(c, `<div class="cle"><p class="crs-formule">${vE} = ${fr('v × (' + fR + ' − ' + fE + ')', fR)} = ${fr('Δf × v', fE + ' + Δf')}</p><p>(car ${fR} − ${fE} = Δf et ${fR} = ${fE} + Δf)</p></div>
+        ${exemple(`<p>Application numérique :</p>${demo([`${vE} = ${fr('v × (' + fR + ' − ' + fE + ')', fR)}`, `= ${fr('340 × (508 − 480)', '508')}`, `= ${fr('340 × 28', '508')}`, '≈ 18,7 m/s', '> en km/h : 18,74 × 3,6 ≈ 67,5 km/h'])}
+          <p>La voiture roule à ${cc('18,7 m/s, soit 67,5 km/h')}.</p>`)}`);
+      const f = hasard([400, 450, 520]), ve = hasard([15, 22, 30]), r = Math.round(f * 340 / (340 - ve));
+      const veR = 340 * (r - f) / r;
+      cours.aToi(c, [
+        { titre: 'Refais la manipulation', enonce: `<p class="er-consigne">Exprime ${vE} en fonction de ${fR}, ${fE} et v.</p>${MODE_EMPLOI}`,
+          parties: [EQ.partie(EQ.exercice({ eq: 'fR = [fE v|v - vE]', g: G, cible: 'vE', valeurs, outils: ['developper'],
+            aides: [
+              'Glisse le dénominateur (v − v<sub>E</sub>) de l\'autre côté du signe = : il multipliera f<sub>R</sub>.',
+              'Développe f<sub>R</sub> × (v − v<sub>E</sub>) : dépose l\'outil « k(a − b) » sur ce membre.',
+              'Fais passer le terme f<sub>R</sub> v de l\'autre côté (glisse-le par son signe).',
+              'Il reste − f<sub>R</sub> v<sub>E</sub> : multiplie les deux membres par −1, puis fais passer f<sub>R</sub> de l\'autre côté.',
+              'Vérifie l\'étape : v<sub>E</sub> doit être seule à gauche.',
+            ] }), { solution: `<p>${vE} = (${fR} v − ${fE} v) / ${fR} = v × (${fR} − ${fE}) / ${fR}</p>`, etapes: DEMO_V, g: G })] },
+        { titre: 'Un camion', enonce: `<p>Un camion klaxonne à ${fE} = ${f} Hz en se rapprochant d'un piéton immobile, qui perçoit ${fR} = ${r} Hz. v = 340 m/s.</p>`,
+          parties: [{ type: 'nombre', q: 'Calcule la vitesse du camion.', label: `${vE} =`, valeur: veR, rel: .01, dec: 1, signe: false, unite: 'm/s' + CALC,
+            diag: x => (proche(x, 340 * (r - f) / f, .01) ? 'On divise par f<sub>R</sub>, pas par f<sub>E</sub>.' : proche(x, veR * 3.6, .01) ? 'La réponse est demandée en m/s.' : `${vE} = v × (${fR} − ${fE}) / ${fR}.`),
+            solution: demo([`${vE} = ${fr('v × (' + fR + ' − ' + fE + ')', fR)}`, `= ${fr(`340 × (${r} − ${f})`, String(r))}`, `≈ ${fmt(veR, 1)} m/s`]) }] },
+      ]);
+    },
+  });
+  return c;
+}
+
+function etape2(c_) {
+  const carte = c_.carte('2. La vitesse radiale');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Jusqu'ici, E se déplaçait sur la droite qui le relie à R. Dans l'espace, ce n'est pas toujours le cas.</p>
+      ${figRadiale()}
+      <div class="cle"><p><b class="cle-titre">Vitesse radiale.</b> Seule compte la composante de la vitesse ${vE} dirigée vers le récepteur (le long de la droite ER) : c'est la <b>vitesse radiale</b>. Dans les formules, on remplace ${vE} par la vitesse radiale.</p>
+        <p>Quand E passe juste à côté de R, sa vitesse est perpendiculaire à la droite ER : la vitesse radiale est nulle, Δf = 0.</p></div>
+    </div>`);
+  c_.aToi(carte, [
+    { titre: 'Sur le côté', parties: [{ type: 'choix', q: 'Une voiture passe devant un piéton. Au moment précis où elle est juste en face de lui, le décalage Doppler est :', melanger: false,
+        options: [o('z', 'nul'), o('max', 'maximal'), o('neg', 'négatif et maximal en valeur absolue')], bonne: 'z',
+        indices: { max: 'À cet instant, la voiture ne se rapproche ni ne s\'éloigne du piéton.', neg: 'Le son ne devient grave qu\'après le passage.' },
+        solution: '<p>En face : vitesse perpendiculaire à la droite voiture-piéton, vitesse radiale nulle, Δf = 0. Avant, Δf > 0 ; après, Δf < 0 : le son « tombe ».</p>' }] },
+    { titre: 'Un satellite', parties: [{ type: 'choix', q: 'Un satellite passe au-dessus d\'une antenne. Quand est-il le plus facile de mesurer sa vitesse par effet Doppler ?', colonne: true, melanger: false,
+        options: [o('ok', 'quand il arrive à l\'horizon, presque droit vers l\'antenne'), o('z', 'quand il est juste au-dessus de l\'antenne')], bonne: 'ok',
+        indices: { z: 'Juste au-dessus, sa vitesse est perpendiculaire à la droite satellite-antenne : vitesse radiale nulle.' },
+        solution: '<p>Près de l\'horizon, la vitesse est presque dirigée vers l\'antenne : la vitesse radiale est grande, le décalage aussi.</p>' }] },
+  ]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p class="crs-formule">${vE} = ${fr('v × (' + fR + ' − ' + fE + ')', fR)} = ${fr('Δf × v', fE + ' + Δf')}</p><p>Pour isoler ${vE} : le dénominateur passe de l'autre côté, on développe, on regroupe.</p></div>
+    <div class="cle"><p>Dans l'espace, seule compte la <b>vitesse radiale</b> (composante de ${vE} vers R).</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3d_cours.html">Cours suivant : applications et Doppler-Fizeau →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#vitesse">Fiche récapitulative</a></div>`);
+  return carte;
+}
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+OD.menu('module_3c_cours');
+</script>
+</body>
+</html>
