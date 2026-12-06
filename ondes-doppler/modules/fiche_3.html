@@ -19,7 +19,7 @@
 <script>
 /* Fiche récapitulative du module 3 : une section par sous-module de cours (ancres du PLAN) */
 const { fr, demo, fE, fR, vE, TE, TR, figFronts, figDemo, figSpectre } = OD;
-const t = i => `t<sub>${i}</sub>`, dE = 'd<sub>E</sub>';
+const t = i => `t<sub>${i}</sub>`, vT = `${vE} × ${TE}`;
 document.getElementById('fiche').innerHTML = `
   <div class="er-card"><span class="er-badge">MODULE 3 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Effet Doppler</h2></div>
 
@@ -33,14 +33,17 @@ document.getElementById('fiche').innerHTML = `
   <section class="er-card" id="demonstration">
     <h3 class="cours-titre">Démontrer le décalage Doppler</h3>
     ${figDemo(2)}
-    ${demo([`d = v × ${t(1)} ; ${dE} = ${vE} × ${t(2)}`, `d − ${dE} = v × (${t(3)} − ${t(2)})`, `v × ${t(1)} − ${vE} × ${t(2)} = v × ${t(3)} − v × ${t(2)}`, `(v − ${vE}) × ${t(2)} = v × (${t(3)} − ${t(1)})`,
-      `> avec ${TE} = ${t(2)} et ${TR} = ${t(3)} − ${t(1)} :`, `${TR} = ${TE} × ${fr('v − ' + vE, 'v')}`])}
-    <div class="cle"><p class="som-formule">${fR} = ${fE} × ${fr('v', 'v − ' + vE)} &nbsp;;&nbsp; Δf = ${fE} × ${fr(vE, 'v − ' + vE)}</p><p>Émetteur qui se rapproche d'un récepteur immobile ; s'il s'éloigne : v + ${vE}.</p></div>
+    ${demo([`> 1<sup>er</sup> bip émis à t = 0, reçu en R à :`, `${t(1)} = ${fr('d', 'v')}`, `> 2<sup>e</sup> bip émis une période plus tard :`, `${t(2)} = ${TE}`,
+      `> il ne parcourt plus que d − ${vT} ; reçu en R à (moment d'émission + durée du trajet) :`, `${t(3)} = ${TE} + ${fr('d − ' + vT, 'v')}`,
+      `> période reçue : durée entre deux réceptions`, `${TR} = ${t(3)} − ${t(1)}`, `= ${TE} − ${fr(vT, 'v')}`, `= ${TE} × ${fr('v − ' + vE, 'v')}`, `${fR} = ${fr('1', TR)} = ${fE} × ${fr('v', 'v − ' + vE)}`])}
+    <div class="cle"><p class="som-formule">${fR} = ${fE} × ${fr('v', 'v − ' + vE)} &nbsp;;&nbsp; Δf = ${fE} × ${fr(vE, 'v − ' + vE)}</p><p>Émetteur qui se rapproche d'un récepteur immobile ; s'il s'éloigne : v + ${vE}. Formules <b>pas à connaître</b> (toujours fournies) : savoir les démontrer et s'en servir.</p></div>
   </section>
 
   <section class="er-card" id="vitesse">
     <h3 class="cours-titre">Vitesse de l'émetteur</h3>
-    <div class="cle"><p class="som-formule">${vE} = ${fr('v × (' + fR + ' − ' + fE + ')', fR)} = ${fr('Δf × v', fE + ' + Δf')}</p><p>Exemple : 480 Hz émis, 508 Hz reçus : ${vE} = 340 × 28 / 508 ≈ 18,7 m/s = 67,5 km/h.</p></div>
+    <div class="cle"><p>Savoir <b>isoler ${vE}</b> dans la formule fournie ${fR} = ${fE} × ${fr('v', 'v − ' + vE)} (formule pas à retenir) :</p>
+      ${demo([`${fR} × (v − ${vE}) = ${fE} × v`, `${fR} v − ${fR} ${vE} = ${fE} v`, `${fR} ${vE} = ${fR} v − ${fE} v`, `${vE} = ${fr('(' + fR + ' v − ' + fE + ' v)', fR)} = ${fr('v × (' + fR + ' − ' + fE + ')', fR)}`])}
+      <p>Exemple : 480 Hz émis, 508 Hz reçus : ${vE} = 340 × 28 / 508 ≈ 18,7 m/s = 67,5 km/h.</p></div>
     <div class="cle"><p>Dans l'espace, seule compte la <b>vitesse radiale</b> (composante de la vitesse vers le récepteur).</p></div>
   </section>
 

@@ -70,8 +70,8 @@ function lambdaCalc() {
   const [c, milieu] = hasard([[340, 'l\'air'], [1500, 'l\'eau']]), f = hasard([20, 40, 50]), l = c / (f * 1000);
   return { theme: 'Longueur d\'onde', enonce: `<p>Un ultrason de fréquence ${f} kHz se propage dans ${milieu} à ${fmt(c)} ${MS}.</p>`,
     parties: [nb('Calcule sa longueur d\'onde en mètres (2 chiffres significatifs).', 'λ =', l, 'm', { rel: .02,
-      diag: x => (proche(x, c / f, .03) ? `La fréquence en hertz : ${f} kHz = ${f} × 10<sup>3</sup> Hz.` : proche(x, c * f * 1000, .03) || proche(x, f * 1000 / c, .03) ? 'c = λ × f ⟺ λ = c / f.' : 'λ = c / f.'),
-      solution: demo(['c = λ × f', `⟺ λ = ${fr('c', 'f')}`, `= ${fr(fmt(c), `${f} × 10<sup>3</sup>`)}`, `≈ ${sci(l, 2)} m`]) })] };
+      diag: x => (proche(x, c / f, .03) ? `La fréquence en hertz : ${f} kHz = ${f} × 10<sup>3</sup> Hz.` : proche(x, c * f * 1000, .03) || proche(x, f * 1000 / c, .03) ? 'λ = c / f : la célérité divisée par la fréquence.' : 'λ = c / f.'),
+      solution: demo([`λ = ${fr('c', 'f')}`, `= ${fr(fmt(c), `${f} × 10<sup>3</sup>`)}`, `≈ ${sci(l, 2)} m`]) })] };
 }
 function freqLambda() {
   const c = 340, l = hasard([17, 34, 68, 85]), f = c / (l / 100);
@@ -84,8 +84,8 @@ function celeriteLf() {
   const l = hasard([0.50, 1.2, 2.5]), f = hasard([2.0, 4.0, 6.0]), c = l * f;
   return { theme: 'c = λ × f', enonce: `<p>Des vagues ont une longueur d'onde de ${fmt(l)} m et une fréquence de ${fmt(f)} Hz.</p>`,
     parties: [nb('Calcule leur célérité.', 'c =', c, MS, { calc: false,
-      diag: x => (proche(x, l / f, .02) || proche(x, f / l, .02) ? 'c = λ × f : on multiplie.' : 'c = λ × f.'),
-      solution: demo(['c = λ × f', `= ${fmt(l)} × ${fmt(f)}`, `= ${fmt(c)} ${MS}`]) })] };
+      diag: x => (proche(x, l / f, .02) || proche(x, f / l, .02) ? 'λ = c / f ⟺ c = λ × f : on multiplie.' : 'λ = c / f ⟺ c = λ × f.'),
+      solution: demo([`λ = ${fr('c', 'f')}`, '⟺ c = λ × f', `= ${fmt(l)} × ${fmt(f)}`, `= ${fmt(c)} ${MS}`]) })] };
 }
 function milieu() {
   const [q, b, ind] = hasard([
@@ -105,7 +105,7 @@ function avance() {
 OD.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 1 · QUESTIONS', titre: 'Ondes progressives',
-  intro: '<p class="er-contexte">Retard et célérité, période et fréquence, longueur d\'onde et c = λ × f. Les valeurs changent à chaque série.</p>',
+  intro: '<p class="er-contexte">Retard et célérité, période et fréquence, longueur d\'onde et λ = c / f. Les valeurs changent à chaque série.</p>',
   questions: () => [retard(), celerite(), nature(), periodeOscillo(), frequence(), lambdaCalc(), freqLambda(), celeriteLf(), milieu(), avance()],
   revoir: { href: 'module_1a_cours.html', label: 'Revoir les cours' },
   suite: { href: 'module_2a_cours.html', label: 'Module 2 : intensité et niveau sonores →' },

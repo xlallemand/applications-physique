@@ -15,8 +15,12 @@
    Valeurs vérifiées par un script. Écarts avec la feuille et les corrections :
      ex. 11 : la correction écrit v = 360 m·s⁻¹ mais calcule avec 340 m·s⁻¹
        (432 Hz, 373 Hz) : on garde 340 m·s⁻¹, la valeur de l'énoncé ;
-     ex. 13 2. : comme la correction, on remplace t₂ − t₁ par T_E dans le
-       terme v_R (t₂ − t₁) / c (approximation, signalée) ;
+     ex. 13 : instants t = 0, t₁ (1er bip reçu), t₂ = T_E (2e bip émis),
+       t₃ (2e bip reçu), comme le cours 3b (la correction note t₂ l'arrivée du
+       2e bip) ; 2. : comme la correction, on remplace t₃ − t₁ par T_E dans le
+       terme v_R (t₃ − t₁) / c (approximation, signalée) ;
+     ex. 12 2. : la feuille donne v_E = V_S (1 − f_E / f_R) ; on donne f_R = f_E V_S / (V_S − v_E),
+       comme partout dans l'application (formule du décalage fournie, v_E à isoler) ;
      ex. 15 3. : la correction écrit 4 340,27 Å au dénominateur au lieu de
        4 340,47 Å (le résultat 2,79 × 10⁵ m·s⁻¹ est juste) ;
      ex. 15 4.b : la correction écrit « l'étoile se rapproche » alors que
@@ -270,24 +274,28 @@
           '<p>L\'effet Doppler : l\'émetteur (le train) est en mouvement par rapport aux récepteurs (les musiciens le long de la voie).</p>'),
         choix('1.b. Quelle est la fréquence f<sub>R</sub> de la note entendue par les musiciens situés au bord de la voie ferrée ?', [['466', '466 Hz'], ['440', '440 Hz'], ['415', '415 Hz'], ['494', '494 Hz']], '466',
           '<p>Ils entendent un la♯ : f<sub>R</sub> = 466 Hz, plus grand que 440 Hz, car le train s\'approche.</p>'),
-        nombre(`2. La relation permettant de calculer la vitesse ${vE} d'un émetteur sonore s'approchant d'un observateur immobile est ${vE} = V<sub>S</sub> × (1 − ${fE} / ${fR}). Calcule la vitesse du train.`, `${vE} =`, E12.vE, MS,
-          demo([`${vE} = V<sub>S</sub> × (1 − ${fr(fE, fR)})`, '= 340 × (1 − ' + fr('440', '466') + ')', `≈ ${c_('19,0 ' + MS)}`, '> soit 19,0 × 3,6 ≈ 68,3 km·h<sup>−1</sup>.']),
-          { rel: .01, dec: 1, diag: x => (proche(x, 340 * (1 - 466 / 440), .02) ? 'La fraction est f<sub>E</sub> / f<sub>R</sub> = 440 / 466.' : proche(x, E12.vE * 3.6, .01) ? 'La réponse est demandée en m·s<sup>−1</sup>.' : 'v<sub>E</sub> = V<sub>S</sub> × (1 − f<sub>E</sub> / f<sub>R</sub>).') }),
+        nombre(`2. Pour un émetteur sonore qui s'approche d'un observateur immobile, les fréquences émise et perçue sont liées par ${fR} = ${fE} × V<sub>S</sub> / (V<sub>S</sub> − ${vE}). Calcule la vitesse du train.`, `${vE} =`, E12.vE, MS,
+          demo([`${fR} = ${fE} × ${fr('V<sub>S</sub>', 'V<sub>S</sub> − ' + vE)}`, '> on isole v<sub>E</sub> :', `${fR} × (V<sub>S</sub> − ${vE}) = ${fE} × V<sub>S</sub>`, `V<sub>S</sub> − ${vE} = ${fr(fE + ' × V<sub>S</sub>', fR)}`, `${vE} = V<sub>S</sub> × (1 − ${fr(fE, fR)})`, '= 340 × (1 − ' + fr('440', '466') + ')', `≈ ${c_('19,0 ' + MS)}`, '> soit 19,0 × 3,6 ≈ 68,3 km·h<sup>−1</sup>.']),
+          { rel: .01, dec: 1, diag: x => (proche(x, 340 * (1 - 466 / 440), .02) ? 'La fraction est f<sub>E</sub> / f<sub>R</sub> = 440 / 466.' : proche(x, E12.vE * 3.6, .01) ? 'La réponse est demandée en m·s<sup>−1</sup>.' : 'Isole v<sub>E</sub> : v<sub>E</sub> = V<sub>S</sub> × (1 − f<sub>E</sub> / f<sub>R</sub>).') }),
       ] },
     { id: '13', groupe: 'doppler', titre: 'Établir l\'expression du décalage Doppler', desc: 'Émetteur qui s\'approche ; émetteur et récepteur qui se rapprochent',
       contexte: `<p>1. Établir l'expression du décalage Doppler entre un récepteur fixe et un émetteur qui s'approche à la vitesse ${vE}.</p>
         <p>2. Établir l'expression du décalage Doppler entre un émetteur et un récepteur qui se dirigent l'un vers l'autre à la vitesse ${vE} pour l'émetteur et v<sub>R</sub> pour le récepteur.</p>
         <p>On note c la célérité de l'onde et D la distance entre E et R quand E émet le premier « bip », à t = 0.</p>`,
       parties: [
-        choix(`1. Le premier bip, émis à t = 0, arrive en R à ${t(1)}. Le second, émis à ${TE} (une période plus tard), arrive en R à ${t(2)}. Que vaut ${t(2)} ?`, [['ok', `${t(2)} = ${TE} + (D − ${vE} ${TE}) / c`], ['d', `${t(2)} = ${TE} + D / c`], ['p', `${t(2)} = (D − ${vE} ${TE}) / c`]], 'ok',
-          demo([`${t(1)} = D / c`, `À ${TE}, E a avancé de ${vE} ${TE} : le second bip parcourt D − ${vE} ${TE}.`, `${t(2)} = ${TE} + ${fr('D − ' + vE + ' ' + TE, 'c')} (moment d'émission + durée du trajet)`])),
+        choix(`1. Le 1<sup>er</sup> bip, émis à t = 0, arrive en R à ${t(1)} = D / c. Le 2<sup>e</sup> bip est émis à ${t(2)}. Que vaut ${t(2)} ?`, [['ok', TE], ['t1', t(1)], ['tr', TR]], 'ok',
+          demo(['> deux bips successifs sont émis à une période d\'intervalle ;', '> le 1<sup>er</sup> est émis à t = 0, donc :', `${t(2)} = ${c_(TE)}`])),
+        choix(`Pendant cette période, E s'est rapproché de R de ${vE} ${TE}. Le 2<sup>e</sup> bip arrive en R à ${t(3)}. Que vaut ${t(3)} ?`, [['ok', `${t(3)} = ${TE} + (D − ${vE} ${TE}) / c`], ['d', `${t(3)} = ${TE} + D / c`], ['p', `${t(3)} = (D − ${vE} ${TE}) / c`]], 'ok',
+          demo([`> le 2<sup>e</sup> bip ne parcourt plus que D − ${vE} ${TE} :`, `${t(3)} = ${TE} + ${fr('D − ' + vE + ' ' + TE, 'c')}`, '> moment d\'émission + durée du trajet'])),
         choix(`Quelle est la fréquence ${fR} reçue par R ?`, [['ok', `${fR} = ${fE} × c / (c − ${vE})`], ['inv', `${fR} = ${fE} × (c − ${vE}) / c`], ['p', `${fR} = ${fE} × c / (c + ${vE})`]], 'ok',
-          demo([`${TR} = ${t(2)} − ${t(1)} = ${TE} + ${fr('D − ' + vE + ' ' + TE, 'c')} − ${fr('D', 'c')}`, `= ${TE} − ${fr(vE + ' ' + TE, 'c')} = ${TE} × ${fr('c − ' + vE, 'c')}`, `${fR} = ${fr('1', TR)} = ${fE} × ${fr('c', 'c − ' + vE)}`])),
+          demo([`> R reçoit les bips à ${t(1)} et ${t(3)} : la période reçue est la durée entre deux réceptions`, `${TR} = ${t(3)} − ${t(1)}`, `= ${TE} + ${fr('D − ' + vE + ' ' + TE, 'c')} − ${fr('D', 'c')}`,
+            `= ${TE} − ${fr(vE + ' ' + TE, 'c')}`, `= ${TE} × ${fr('c − ' + vE, 'c')}`, `${fR} = ${fr('1', TR)}`, `= ${fE} × ${fr('c', 'c − ' + vE)}`])),
         choix('Quelle est l\'expression du décalage Doppler Δf = f<sub>R</sub> − f<sub>E</sub> ?', [['ok', `Δf = ${fE} × ${vE} / (c − ${vE})`], ['c', `Δf = ${fE} × c / (c − ${vE})`], ['m', `Δf = ${fE} × ${vE} / c`]], 'ok',
-          demo([`Δf = ${fR} − ${fE} = ${fE} × (${fr('c', 'c − ' + vE)} − 1)`, `= ${c_(fE + ' × ' + vE + ' / (c − ' + vE + ')')}`])),
+          demo([`Δf = ${fR} − ${fE}`, `= ${fE} × (${fr('c', 'c − ' + vE)} − 1)`, `= ${c_(fE + ' × ' + vE + ' / (c − ' + vE + ')')}`])),
         choix(`2. Le récepteur avance aussi vers l'émetteur, à v<sub>R</sub>. Quel est alors le décalage Doppler ?`, [['ok', `Δf = ${fE} × (v<sub>R</sub> + ${vE}) / (c − v<sub>R</sub> − ${vE})`], ['m', `Δf = ${fE} × (${vE} − v<sub>R</sub>) / (c − ${vE})`], ['s', `Δf = ${fE} × ${vE} / (c − ${vE})`]], 'ok',
-          demo([`${t(1)} = (D − v<sub>R</sub> ${t(1)}) / c : R a avancé de v<sub>R</sub> ${t(1)} à la rencontre du premier bip`, `${t(2)} = ${TE} + (D − v<sub>R</sub> ${t(2)} − ${vE} ${TE}) / c`,
-            `${TR} = ${t(2)} − ${t(1)} = ${TE} + ${fr('− v<sub>R</sub> (' + t(2) + ' − ' + t(1) + ') − ' + vE + ' ' + TE, 'c')}`, `> comme dans la correction, on remplace ${t(2)} − ${t(1)} par ${TE} dans le terme en v<sub>R</sub> (approximation, v<sub>R</sub> petite devant c) :`,
+          demo([`> R a avancé de v<sub>R</sub> ${t(1)} à la rencontre du 1<sup>er</sup> bip :`, `${t(1)} = ${fr('D − v<sub>R</sub> ' + t(1), 'c')}`,
+            `> 2<sup>e</sup> bip émis à ${t(2)} = ${TE} ; R a avancé de v<sub>R</sub> ${t(3)} :`, `${t(3)} = ${TE} + ${fr('D − v<sub>R</sub> ' + t(3) + ' − ' + vE + ' ' + TE, 'c')}`,
+            `${TR} = ${t(3)} − ${t(1)}`, `= ${TE} + ${fr('− v<sub>R</sub> (' + t(3) + ' − ' + t(1) + ') − ' + vE + ' ' + TE, 'c')}`, `> comme dans la correction, on remplace ${t(3)} − ${t(1)} par ${TE} dans le terme en v<sub>R</sub> (approximation, v<sub>R</sub> petite devant c) :`,
             `${TR} ≈ ${TE} × ${fr('c − v<sub>R</sub> − ' + vE, 'c')}`, `${fR} = ${fE} × ${fr('c', 'c − v<sub>R</sub> − ' + vE)}`, `Δf = ${c_(fE + ' × (v<sub>R</sub> + ' + vE + ') / (c − v<sub>R</sub> − ' + vE + ')')}`,
             `> Remarque : dans le référentiel du récepteur, l'émetteur s'approche à ${vE} + v<sub>R</sub> : on remplace ${vE} par ${vE} + v<sub>R</sub> dans la formule du 1.`])),
       ] },

@@ -20,7 +20,7 @@
   <div class="er-card">
     <span class="er-badge">MODULE 1 · COURS 2 / 2</span>
     <h2 class="er-titre">Ondes sinusoïdales</h2>
-    <p class="er-contexte">Une onde <b>sinusoïdale</b> est périodique <b>dans le temps</b> (période T, fréquence f) et <b>dans l'espace</b> (longueur d'onde λ) : c'est la <b>double périodicité</b>, résumée par <b>c = λ / T = λ × f</b>.</p>
+    <p class="er-contexte">Une onde <b>sinusoïdale</b> est périodique <b>dans le temps</b> (période T, fréquence f) et <b>dans l'espace</b> (longueur d'onde λ) : c'est la <b>double périodicité</b>, résumée par <b>λ = c / f</b>.</p>
   </div>
   <div id="etapes"></div>
 </div>
@@ -30,11 +30,10 @@
    Cours 1b : ondes progressives sinusoïdales.
    1. Période et fréquence : lecture sur un oscillogramme (T, f = 1 / T) ;
       « À toi » : oscillogrammes tirés au hasard.
-   2. Double périodicité : λ, c = λ / T = λ × f, la fréquence ne change pas
+   2. Double périodicité : λ = c × T = c / f et f = c / λ, lien vers le simulateur, la fréquence ne change pas
       d'un milieu à l'autre ; applications du cours : 1 500 m·s⁻¹ et
       T = 2,0 ms → λ = 3,0 m ; 20 kHz et 26,5 cm → 5,3 × 10³ m·s⁻¹ ;
       21 m·s⁻¹ et 14 m → 1,5 Hz ; 7,2 km·h⁻¹ et 10 cm → 20 Hz.
-   Puis le simulateur « Double périodicité » (page ↗ du PLAN).
    Valeurs vérifiées par un script.
    ============================================================ */
 const { exemple, hasard } = COURS;
@@ -77,21 +76,23 @@ function etape2(c_) {
   const carte = c_.carte('2. Double périodicité : la longueur d\'onde');
   c_.ajouter(carte, `<div class="cours-bloc">
       <p class="od-video">▶ Vidéo (facultative) : <a href="https://www.youtube.com/watch?v=5ZSnayfDMRk" target="_blank" rel="noopener">la double périodicité d'une onde</a>.</p>
+      <div class="ph-lien-app"><p>Pour voir les deux périodicités en même temps (λ sur l'onde, T sur le signal reçu) : le simulateur de la double périodicité.</p>
+        <span class="er-actions" style="margin:0"><a class="btn-primary" href="../../double-periodicite/index.html" target="_blank" rel="noopener">Simulateur : double périodicité ↗</a></span></div>
       <p>Une onde sinusoïdale est périodique <b>dans le temps</b> : en un point, la perturbation se répète toutes les périodes T. Elle est aussi périodique <b>dans l'espace</b> : à un instant donné, la forme de l'onde se répète tous les λ.</p>
       ${figLambda()}
-      <div class="cle"><p><b class="cle-titre">Longueur d'onde.</b> La longueur d'onde λ (en m) est la <b>plus petite distance entre deux points en phase</b> (qui vibrent de la même façon au même instant). C'est la distance parcourue par l'onde pendant une période :</p>
-        <p class="crs-formule">c = ${fr('λ', 'T')} = λ × f</p><p>c en m·s<sup>−1</sup> ; λ en m ; T en s ; f en Hz.</p></div>
+      <div class="cle"><p><b class="cle-titre">Longueur d'onde.</b> La longueur d'onde λ (en m) est la <b>plus petite distance entre deux points en phase</b> (qui vibrent de la même façon au même instant). C'est la distance parcourue par l'onde pendant une période, donc λ = c × T, soit λ = c / f (car T = 1 / f). On retient la formule sous deux formes :</p>
+        <p class="crs-formule">λ = ${fr('c', 'f')} <span class="od-et">et</span> f = ${fr('c', 'λ')}</p><p>λ en m ; c en m·s<sup>−1</sup> ; f en Hz (T en s).</p></div>
       <div class="cle"><p><b class="cle-titre">D'un milieu à l'autre.</b> La <b>fréquence ne change pas</b> (c'est celle de la source) ; la célérité c et la longueur d'onde λ dépendent du milieu.</p></div>
     </div>
     ${exemple(`<p>Une onde ultrasonore se propage dans l'eau à 1 500 m·s<sup>−1</sup> ; sa période est T = 2,0 ms. Sa longueur d'onde :</p>
       ${demo(['c = ' + fr('λ', 'T'), '⟺ λ = c × T', '= 1 500 × 2,0 × 10<sup>−3</sup>', `= ${c('3,0 m')}`])}
       <p>Un ultrason de fréquence 20 kHz a une longueur d'onde de 26,5 cm dans un solide. Sa célérité :</p>
-      ${demo(['c = λ × f', '= 26,5 × 10<sup>−2</sup> × 20 × 10<sup>3</sup>', `= ${c('5,3 × 10<sup>3</sup> ' + MS)}`])}`)}`);
+      ${demo(['λ = ' + fr('c', 'f'), '⟺ c = λ × f', '= 26,5 × 10<sup>−2</sup> × 20 × 10<sup>3</sup>', `= ${c('5,3 × 10<sup>3</sup> ' + MS)}`])}`)}`);
   c_.aToi(carte, [
     { titre: 'La houle', enonce: '<p>Au large, la houle se propage à 21 m·s<sup>−1</sup> ; la distance entre deux crêtes successives est de 14 m.</p>',
       parties: [{ type: 'nombre', q: 'Calcule la fréquence de la houle.', label: 'f =', valeur: 1.5, rel: .01, signe: false, unite: 'Hz' + CALC,
-        diag: x => (proche(x, 14 / 21, .02) ? 'f = c / λ : la célérité divisée par la longueur d\'onde.' : proche(x, 294, .02) ? 'c = λ × f ⟺ f = c / λ.' : 'c = λ × f ⟺ f = c / λ.'),
-        solution: demo(['c = λ × f', '⟺ f = ' + fr('c', 'λ'), '= ' + fr('21', '14'), `= ${c('1,5 Hz')}`]) }] },
+        diag: x => (proche(x, 14 / 21, .02) ? 'f = c / λ : la célérité divisée par la longueur d\'onde.' : proche(x, 294, .02) ? 'f = c / λ.' : 'f = c / λ.'),
+        solution: demo(['f = ' + fr('c', 'λ'), '= ' + fr('21', '14'), `= ${c('1,5 Hz')}`]) }] },
     { titre: 'Un piège d\'unités', enonce: '<p>Une onde se propage le long d\'un ressort à 7,2 km·h<sup>−1</sup> ; sa longueur d\'onde est de 10 cm.</p>',
       parties: [{ type: 'nombre', q: 'Calcule sa fréquence.', label: 'f =', valeur: 20, rel: .01, signe: false, unite: 'Hz',
         diag: x => (proche(x, 72, .02) ? 'La célérité en m·s<sup>−1</sup> : 7,2 km·h<sup>−1</sup> = 7,2 / 3,6 = 2,0 m·s<sup>−1</sup>.' : proche(x, 0.72, .02) || proche(x, 0.2, .02) ? 'La longueur d\'onde en mètres : 10 cm = 0,10 m.' : 'f = c / λ, en m·s<sup>−1</sup> et en m.'),
@@ -107,10 +108,8 @@ function etape2(c_) {
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
   c_.ajouter(carte, `<div class="cle"><p>Période T (s), fréquence f (Hz) :</p><p class="crs-formule">f = ${fr('1', 'T')}</p></div>
-    <div class="cle"><p>Longueur d'onde λ (m) : plus petite distance entre deux points en phase.</p><p class="crs-formule">c = ${fr('λ', 'T')} = λ × f</p>
+    <div class="cle"><p>Longueur d'onde λ (m) : plus petite distance entre deux points en phase.</p><p class="crs-formule">λ = ${fr('c', 'f')} <span class="od-et">et</span> f = ${fr('c', 'λ')}</p>
       <p>D'un milieu à l'autre, la fréquence ne change pas ; c et λ changent.</p></div>
-    <div class="ph-lien-app"><p>À faire maintenant : le simulateur de la double périodicité (λ sur l'onde, T sur le signal reçu).</p>
-      <span class="er-actions" style="margin:0"><a class="btn-primary" href="../../double-periodicite/index.html" target="_blank" rel="noopener">Simulateur : double périodicité ↗</a></span></div>
     <div class="er-actions"><a class="btn-secondary" style="text-decoration:none" href="module_1_questions.html">Questions sur les ondes progressives</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#sinusoidales">Fiche récapitulative</a></div>`);
   return carte;

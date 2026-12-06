@@ -693,10 +693,35 @@
   }
 
   /* ============================================================
+     FENÊTRE FLOTTANTE (encadré « pour en savoir plus » au-dessus de la page)
+     OD.fenetre(libelle, titre, html) → code HTML d'un bouton ; un appui ouvre une
+     fenêtre (<dialog>) par-dessus la page. ✕, la touche Échap ou un appui en
+     dehors la ferment. Styles : od.css (.od-fen).
+     ============================================================ */
+  function fenetre(libelle, titre, html) {
+    return `<button type="button" class="btn-small od-fen-b">${libelle}</button><template class="od-fen-t"><h3 class="od-fen-titre">${titre}</h3>${html}</template>`;
+  }
+  document.addEventListener('click', ev => {
+    const b = ev.target.closest && ev.target.closest('.od-fen-b');
+    if (!b) return;
+    const t = b.nextElementSibling;
+    const d = document.createElement('dialog');
+    d.className = 'od-fen';
+    d.setAttribute('aria-label', b.textContent);
+    d.innerHTML = `<div class="od-fen-corps"><button type="button" class="od-fen-x" aria-label="Fermer">✕</button></div>`;
+    d.firstChild.appendChild(t.content.cloneNode(true));
+    document.body.appendChild(d);
+    d.addEventListener('close', () => { d.remove(); b.focus(); });
+    // appui en dehors de la fenêtre (sur le fond) : fermer
+    d.addEventListener('click', e => { if (e.target === d || e.target.closest('.od-fen-x')) d.close(); });
+    if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+  });
+
+  /* ============================================================
      PLAN DE L'APPLICATION ET NAVIGATION (voir assets/sommaire.js)
      ============================================================ */
   const PLAN = [
-    { n: 1, titre: 'Ondes progressives', desc: 'À savoir faire : mesurer la période T sur le signal reçu et la longueur d\'onde λ sur l\'onde, puis relier c, λ, T et f (c = λ / T = λ × f) ; célérité et retard d\'une onde', fiche: 'fiche_1',
+    { n: 1, titre: 'Ondes progressives', desc: 'À savoir faire : mesurer la période T sur le signal reçu et la longueur d\'onde λ sur l\'onde, puis relier c, λ, T et f (λ = c / f et f = c / λ) ; célérité et retard d\'une onde', fiche: 'fiche_1',
       // deux sous-modules de cours, le simulateur de l'application « Double périodicité d'une onde » (page ↗), puis les questions et la fiche
       sousModules: true,
       parties: [
@@ -731,7 +756,7 @@
 
   window.OD = Object.assign(window.OD || {}, {
     MOINS, fmt, cs, sci, lire, proche, fr, demo, unite, o, fq, el, secouer, melanger, hasard, entre, champ, PARTIES, versCours, boutonValider, CALC,
-    question, serie, confettis, fig, monter, outil, cap,
+    question, serie, confettis, fig, monter, outil, cap, fenetre,
     MS, KMH, WM2, I0, fE, fR, vE, TE, TR, ix, log, dix,
     ENCRE, ENCRE2, ENCRE3, COUL, POLICE, f1, fl, txt, svg,
     PLAN, menu, accueil,

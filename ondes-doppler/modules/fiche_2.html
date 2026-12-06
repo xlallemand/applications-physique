@@ -37,7 +37,8 @@ document.getElementById('fiche').innerHTML = `
   <section class="er-card" id="sources">
     <h3 class="cours-titre">Plusieurs sources</h3>
     <div class="cle"><p>Les <b>intensités</b> s'additionnent, pas les niveaux :</p><p class="som-formule">L<sub>total</sub> = 10 log${fr('I<sub>1</sub> + I<sub>2</sub> + …', I0)}</p>
-      <p>Intensité × 2 : + 3 dB (10 log 2 ≈ 3) ; intensité × 10 : + 10 dB. Exemple : 4 trompettes à 80 dB donnent 86 dB.</p></div>
+      <p>Intensité × 2 : + 3 dB (10 log 2 ≈ 3) ; × 4 : + 6 dB ; × 8 : + 9 dB, <b>uniquement</b> pour des multiplications par 2. Intensité × 10 : + 10 dB. Exemple : 4 trompettes à 80 dB donnent 86 dB.</p>
+      <p>Tout autre facteur n : on calcule L<sub>n</sub> = L + 10 log n (3 sources : + 4,8 dB, jamais + 4,5 dB).</p></div>
   </section>
 
   <section class="er-card" id="attenuation">

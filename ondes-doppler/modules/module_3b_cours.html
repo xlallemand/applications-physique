@@ -27,36 +27,43 @@
 
 <script>
 /* ============================================================
-   Cours 3b : démonstration du professeur (cours papier, pages 6 et 7).
-   1. Le schéma : t = 0, premier bip, d = v t₁ ; t = t₂ = T_E, second bip,
-      d_E = v_E t₂ ; ⚠ d − d_E = v (t₃ − t₂) ; « À toi » sur les étapes.
-   2. Le calcul : T_R = t₃ − t₁ = T_E (v − v_E) / v, f_R = f_E × v / (v − v_E),
-      Δf = f_E × v_E / (v − v_E), homogénéité ; « À toi ».
+   Cours 3b : démonstration du décalage Doppler, avec les étapes de la
+   correction de l'exercice 13, question 1 (instants t = 0, t₁, t₂ = T_E, t₃).
+   1. Le schéma : t₁ = d / v ; t₂ = T_E (pourquoi) ; le second bip parcourt
+      d − v_E T_E, t₃ = T_E + (d − v_E T_E) / v ; T_R = t₃ − t₁ (pourquoi) ;
+      « À toi » sur les étapes.
+   2. Le calcul : T_R = T_E (v − v_E) / v, f_R = f_E × v / (v − v_E),
+      Δf = f_E × v_E / (v − v_E), homogénéité ; « À toi » (formule fournie).
    ============================================================ */
 const { exemple, hasard } = COURS;
 const { fmt, fr, demo, proche, o, CALC, fE, fR, vE, TE, TR, figDemo } = OD;
-const t = i => `t<sub>${i}</sub>`, dE = 'd<sub>E</sub>';
+const t = i => `t<sub>${i}</sub>`;
+const vT = `${vE} × ${TE}`;
 
 function etape1(c_) {
   const carte = c_.carte('1. Le schéma');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <p>L'émetteur E émet des « bips » (des maxima de l'onde) avec la période ${TE}. Il se rapproche de R à la vitesse ${vE} ; l'onde se propage à la célérité v.</p>
+      <p>L'émetteur E émet des « bips » (des maxima de l'onde) avec la période ${TE}. Il se rapproche du récepteur R, immobile, à la vitesse ${vE} ; l'onde se propage à la célérité v. À t = 0, E est à la distance d de R.</p>
       ${figDemo(2)}
-      <div class="cle"><p><b>À t = 0,</b> E émet le premier bip, à la distance d de R. Ce bip arrive en R à l'instant ${t(1)} :</p><p class="crs-formule">d = v × ${t(1)}</p></div>
-      <div class="cle"><p><b>À t = ${t(2)} = ${TE},</b> E émet le second bip. Il a avancé de :</p><p class="crs-formule">${dE} = ${vE} × ${t(2)}</p></div>
-      <div class="cle"><p><b>⚠ Important :</b> le second bip n'a plus que d − ${dE} à parcourir ; il part à ${t(2)} et arrive en R à ${t(3)} :</p><p class="crs-formule">d − ${dE} = v × (${t(3)} − ${t(2)})</p></div>
-      <div class="cle"><p>Périodes : les bips sont émis à 0 et ${t(2)}, donc ${TE} = ${t(2)} ; ils sont reçus à ${t(1)} et ${t(3)}, donc ${TR} = ${t(3)} − ${t(1)}.</p></div>
+      <div class="cle"><p><b>À t = 0,</b> E émet le 1<sup>er</sup> bip. Il parcourt la distance d à la célérité v : il arrive en R à l'instant</p><p class="crs-formule">${t(1)} = ${fr('d', 'v')}</p></div>
+      <div class="cle"><p><b>À t = ${t(2)},</b> E émet le 2<sup>e</sup> bip. Pourquoi ${t(2)} = ${TE} ? Deux bips successifs sont émis à une période d'intervalle (la période émise est la durée entre deux émissions) ; le 1<sup>er</sup> est émis à t = 0, donc :</p><p class="crs-formule">${t(2)} = ${TE}</p>
+        <p>Pendant cette période, E s'est rapproché de R de ${vT}.</p></div>
+      <div class="cle"><p><b>⚠ Important :</b> le 2<sup>e</sup> bip n'a plus que d − ${vT} à parcourir, ce qui lui prend ${fr('d − ' + vT, 'v')}. Il arrive en R à l'instant (moment d'émission + durée du trajet) :</p><p class="crs-formule">${t(3)} = ${TE} + ${fr('d − ' + vT, 'v')}</p></div>
+      <div class="cle"><p><b>Période reçue.</b> Pourquoi ${TR} = ${t(3)} − ${t(1)} ? R reçoit le 1<sup>er</sup> bip à ${t(1)} et le 2<sup>e</sup> à ${t(3)} : la période reçue est la durée entre deux réceptions.</p><p class="crs-formule">${TR} = ${t(3)} − ${t(1)}</p></div>
     </div>
     <div class="ph-lien-app"><p>L'onglet « Démonstration » du simulateur anime ce schéma pas à pas.</p>
       <span class="er-actions" style="margin:0"><a class="btn-small" href="module_3_simulation.html">Simulateur : effet Doppler</a></span></div>`);
   c_.aToi(carte, [
     { titre: 'Les étapes', parties: [
-      { type: 'choix', q: 'Quelle distance le second bip parcourt-il jusqu\'à R ?', melanger: false, options: [o('ok', `d − ${dE}`), o('d', 'd'), o('p', `d + ${dE}`)], bonne: 'ok',
-        indices: { d: `Quand il émet le second bip, E s'est rapproché de R de ${dE}.`, p: `E s'est rapproché de R : la distance a diminué.` }, solution: `<p>E a avancé de ${dE} : il reste d − ${dE}.</p>` },
-      { type: 'choix', q: 'Combien de temps ce second bip met-il pour arriver en R ?', melanger: false, options: [o('ok', `${t(3)} − ${t(2)}`), o('t3', t(3)), o('t31', `${t(3)} − ${t(1)}`)], bonne: 'ok',
-        indices: { t3: `Il est émis à ${t(2)}, pas à 0.`, t31: `${t(3)} − ${t(1)}, c'est la période reçue ${TR}.` }, solution: `<p>Émis à ${t(2)}, reçu à ${t(3)} : durée ${t(3)} − ${t(2)}.</p>` },
+      { type: 'choix', q: `À quel instant ${t(2)} E émet-il le 2<sup>e</sup> bip ?`, melanger: false, options: [o('ok', TE), o('t1', t(1)), o('tr', TR)], bonne: 'ok',
+        indices: { t1: `${t(1)}, c'est l'arrivée du 1<sup>er</sup> bip en R.`, tr: `${TR} est la période reçue : elle dépend du mouvement de E. Les émissions sont séparées de la période émise.` }, solution: `<p>Deux émissions sont séparées d'une période ${TE} ; la 1<sup>re</sup> a lieu à t = 0, donc ${t(2)} = ${TE}.</p>` },
+      { type: 'choix', q: 'Quelle distance le 2<sup>e</sup> bip parcourt-il jusqu\'à R ?', melanger: false, options: [o('ok', `d − ${vT}`), o('d', 'd'), o('p', `d + ${vT}`)], bonne: 'ok',
+        indices: { d: `Quand il émet le 2<sup>e</sup> bip, E s'est rapproché de R de ${vT}.`, p: 'E s\'est rapproché de R : la distance a diminué.' }, solution: `<p>E a avancé de ${vT} : il reste d − ${vT}.</p>` },
+      { type: 'choix', q: `À quel instant ${t(3)} le 2<sup>e</sup> bip arrive-t-il en R ?`, melanger: false, colonne: true,
+        options: [o('ok', `${t(3)} = ${TE} + (d − ${vT}) / v`), o('e', `${t(3)} = (d − ${vT}) / v`), o('d', `${t(3)} = ${TE} + d / v`)], bonne: 'ok',
+        indices: { e: `C'est seulement la durée du trajet : le bip part à ${t(2)} = ${TE}, pas à 0.`, d: `Le 2<sup>e</sup> bip ne parcourt plus d : E s'est rapproché de ${vT}.` }, solution: `<p>${t(3)} = moment d'émission + durée du trajet = ${TE} + (d − ${vT}) / v.</p>` },
       { type: 'choix', q: `Quelle est la période ${TR} de l'onde reçue ?`, melanger: false, options: [o('ok', `${t(3)} − ${t(1)}`), o('t32', `${t(3)} − ${t(2)}`), o('t2', t(2))], bonne: 'ok',
-        indices: { t32: 'C\'est la durée du trajet du second bip.', t2: `${t(2)}, c'est la période émise ${TE}.` }, solution: `<p>Deux bips reçus à ${t(1)} et ${t(3)} : ${TR} = ${t(3)} − ${t(1)}.</p>` }] },
+        indices: { t32: 'C\'est la durée du trajet du 2<sup>e</sup> bip.', t2: `${t(2)}, c'est la période émise ${TE}.` }, solution: `<p>Deux bips reçus à ${t(1)} et ${t(3)} : ${TR} = ${t(3)} − ${t(1)}.</p>` }] },
   ]);
   return carte;
 }
@@ -64,27 +71,27 @@ function etape1(c_) {
 function etape2(c_) {
   const carte = c_.carte('2. Le calcul');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <p>On part de la relation importante, puis on remplace d et ${dE} :</p>
-      ${demo([`d − ${dE} = v × (${t(3)} − ${t(2)})`, `v × ${t(1)} − ${vE} × ${t(2)} = v × ${t(3)} − v × ${t(2)}`, `v × ${t(2)} − ${vE} × ${t(2)} = v × ${t(3)} − v × ${t(1)}`,
-        `(v − ${vE}) × ${t(2)} = v × (${t(3)} − ${t(1)})`, `> avec ${TE} = ${t(2)} et ${TR} = ${t(3)} − ${t(1)} :`, `(v − ${vE}) × ${TE} = v × ${TR}`, `${TR} = ${TE} × ${fr('v − ' + vE, 'v')}`])}
-      <p>La fréquence est l'inverse de la période :</p>
-      ${demo([`${fR} = ${fr('1', TR)}`, `= ${fr('1', TE)} × ${fr('v', 'v − ' + vE)}`])}
-      <div class="cle"><p><b class="cle-titre">Émetteur qui se rapproche</b> d'un récepteur immobile (relation souvent utilisée) :</p>
+      <p>La période reçue :</p>
+      ${demo([`${TR} = ${t(3)} − ${t(1)}`, `= ${TE} + ${fr('d − ' + vT, 'v')} − ${fr('d', 'v')}`, `= ${TE} − ${fr(vT, 'v')}`, `= ${TE} × (1 − ${fr(vE, 'v')})`, `= ${TE} × ${fr('v − ' + vE, 'v')}`])}
+      <p>La fréquence reçue est l'inverse de la période reçue :</p>
+      ${demo([`${fR} = ${fr('1', TR)}`, `= ${fr('1', TE)} × ${fr('v', 'v − ' + vE)}`, `= ${fE} × ${fr('v', 'v − ' + vE)}`])}
+      <div class="cle"><p><b class="cle-titre">Émetteur qui se rapproche</b> d'un récepteur immobile :</p>
         <p class="crs-formule">${fR} = ${fE} × ${fr('v', 'v − ' + vE)}</p><p>v − ${vE} < v : ${fR} > ${fE}, le son reçu est plus aigu.</p></div>
       <p>Le décalage Doppler :</p>
-      ${demo([`Δf = ${fR} − ${fE}`, `= ${fE} × ${fr('v', 'v − ' + vE)} − ${fE} × ${fr('v − ' + vE, 'v − ' + vE)}`, `= ${fE} × ${fr('v − (v − ' + vE + ')', 'v − ' + vE)}`, `= ${fE} × ${fr(vE, 'v − ' + vE)}`])}
+      ${demo([`Δf = ${fR} − ${fE}`, `= ${fE} × (${fr('v', 'v − ' + vE)} − 1)`, `= ${fE} × ${fr('v − (v − ' + vE + ')', 'v − ' + vE)}`, `= ${fE} × ${fr(vE, 'v − ' + vE)}`])}
       <div class="cle"><p class="crs-formule">Δf = ${fE} × ${fr(vE, 'v − ' + vE)}</p><p><b>Homogénéité :</b> ${vE} et v − ${vE} sont des vitesses, leur quotient n'a pas d'unité : Δf est bien en Hz, comme ${fE}.</p></div>
-      <div class="cle"><p><b>Émetteur qui s'éloigne :</b> le même raisonnement, avec d + ${dE}, donne ${fR} = ${fE} × ${fr('v', 'v + ' + vE)} < ${fE}.</p></div>
+      <div class="cle"><p><b>Émetteur qui s'éloigne :</b> le même raisonnement, avec d + ${vT}, donne ${fR} = ${fE} × ${fr('v', 'v + ' + vE)} < ${fE}.</p></div>
+      <div class="cle"><p><b>Ces formules ne sont pas à connaître</b> : elles sont toujours fournies. Il faut savoir refaire la démonstration et savoir s'en servir.</p></div>
     </div>`);
   const f = hasard([440, 500, 800]), ve = hasard([20, 25, 34]), v = 340, fr_ = f * v / (v - ve);
   c_.aToi(carte, [
-    { titre: 'Une sirène', enonce: `<p>Une sirène émet un son de fréquence ${fE} = ${f} Hz ; elle se rapproche d'un piéton immobile à ${vE} = ${ve} m/s. Célérité du son : v = 340 m/s.</p>`,
+    { titre: 'Une sirène', enonce: `<p>Une sirène émet un son de fréquence ${fE} = ${f} Hz ; elle se rapproche d'un piéton immobile à ${vE} = ${ve} m/s. Célérité du son : v = 340 m/s.</p><p>Donnée : ${fR} = ${fE} × ${fr('v', 'v − ' + vE)} (émetteur qui se rapproche d'un récepteur immobile).</p>`,
       parties: [{ type: 'nombre', q: 'Calcule la fréquence reçue par le piéton.', label: `${fR} =`, valeur: fr_, tol: 1.01, dec: 0, signe: false, unite: 'Hz' + CALC,
         diag: x => (proche(x, f * v / (v + ve), .005) ? 'La sirène se rapproche : v − v<sub>E</sub> au dénominateur.' : proche(x, f * (v - ve) / v, .005) ? 'La fraction est à l\'envers : f<sub>R</sub> = f<sub>E</sub> × v / (v − v<sub>E</sub>).' : 'f<sub>R</sub> = f<sub>E</sub> × v / (v − v<sub>E</sub>).'),
         solution: demo([`${fR} = ${fE} × ${fr('v', 'v − ' + vE)}`, `= ${f} × ${fr('340', '340 − ' + ve)}`, `≈ ${fmt(Math.round(fr_))} Hz`]) },
         { type: 'choix', q: 'Après le passage, la sirène s\'éloigne à la même vitesse. Quelle formule donne la fréquence reçue ?', melanger: false,
           options: [o('ok', `${fR} = ${fE} × v / (v + ${vE})`), o('m', `${fR} = ${fE} × v / (v − ${vE})`), o('i', `${fR} = ${fE} × (v + ${vE}) / v`)], bonne: 'ok',
-          indices: { m: 'Cette formule donne f<sub>R</sub> > f<sub>E</sub> : c\'est le rapprochement.', i: 'Refais le raisonnement : la distance devient d + d<sub>E</sub>, donc T<sub>R</sub> = T<sub>E</sub> × (v + v<sub>E</sub>) / v.' },
+          indices: { m: 'Cette formule donne f<sub>R</sub> > f<sub>E</sub> : c\'est le rapprochement.', i: 'Refais le raisonnement : le 2<sup>e</sup> bip doit parcourir d + v<sub>E</sub> × T<sub>E</sub>, donc T<sub>R</sub> = T<sub>E</sub> × (v + v<sub>E</sub>) / v.' },
           solution: `<p>${TR} = ${TE} × (v + ${vE}) / v, donc ${fR} = ${fE} × v / (v + ${vE}) : ${fmt(Math.round(f * v / (v + ve)))} Hz.</p>` }] },
   ]);
   return carte;
@@ -92,8 +99,8 @@ function etape2(c_) {
 
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p>À savoir démontrer : d = v ${t(1)} ; ${dE} = ${vE} ${t(2)} ; <b>d − ${dE} = v (${t(3)} − ${t(2)})</b> ; ${TE} = ${t(2)} ; ${TR} = ${t(3)} − ${t(1)}.</p></div>
-    <div class="cle"><p class="crs-formule">${fR} = ${fE} × ${fr('v', 'v − ' + vE)} &nbsp;;&nbsp; Δf = ${fE} × ${fr(vE, 'v − ' + vE)}</p><p>Émetteur qui se rapproche d'un récepteur immobile (formule fournie dans les sujets).</p></div>
+  c_.ajouter(carte, `<div class="cle"><p>À savoir démontrer : ${t(1)} = d / v ; ${t(2)} = ${TE} (une période entre deux émissions) ; <b>${t(3)} = ${TE} + (d − ${vT}) / v</b> (moment d'émission + durée du trajet) ; ${TR} = ${t(3)} − ${t(1)} (durée entre deux réceptions).</p></div>
+    <div class="cle"><p class="crs-formule">${fR} = ${fE} × ${fr('v', 'v − ' + vE)} &nbsp;;&nbsp; Δf = ${fE} × ${fr(vE, 'v − ' + vE)}</p><p>Émetteur qui se rapproche d'un récepteur immobile. Formules <b>pas à connaître</b> : elles sont toujours fournies.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3c_cours.html">Cours suivant : vitesse de l'émetteur →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#demonstration">Fiche récapitulative</a></div>`);
   return carte;

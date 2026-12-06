@@ -50,44 +50,45 @@ const DEMO_V = [
   { centre: 'on développe', eq: 'fR v - fR vE = fE v', texte: 'f<sub>R</sub> × (v − v<sub>E</sub>) = f<sub>R</sub> v − f<sub>R</sub> v<sub>E</sub> : v<sub>E</sub> n\'apparaît plus qu\'une fois.' },
   { op: '− f<sub>R</sub> v', eq: '- fR vE = fE v - fR v', texte: 'Le terme f<sub>R</sub> v passe de l\'autre côté : il change de signe.' },
   { op: '× (−1)', eq: 'fR vE = fR v - fE v', texte: 'On multiplie les deux membres par −1.' },
-  { op: '÷ f<sub>R</sub>', eq: 'vE = [fR v - fE v|fR]', final: true, texte: 'f<sub>R</sub> qui multipliait passe de l\'autre côté : il divise. v<sub>E</sub> est seule à gauche.' },
+  { op: '÷ f<sub>R</sub>', eq: 'vE = [fR v - fE v|fR]', final: true, texte: 'On met le membre de droite entre parenthèses (outil « ( ) » de la réserve) : f<sub>R</sub> v − f<sub>E</sub> v forme un seul bloc, que l\'on peut mettre au-dessus d\'une barre de fraction. f<sub>R</sub> qui multipliait passe alors de l\'autre côté : il divise tout le bloc. v<sub>E</sub> est seule à gauche.' },
 ];
 function valeurs() {
   const v = 300 + 100 * Math.random(), ve = v * (.05 + .8 * Math.random()), fe = 100 + 900 * Math.random();
   return { v, vE: ve, fE: fe, fR: fe * v / (v - ve) };
 }
-const MODE_EMPLOI = `<p class="eq-consigne"><b>Comment faire :</b> glisse une grandeur pour la déplacer (un facteur passe de l'autre côté du signe = en divisant, un dénominateur en multipliant, un terme en changeant de signe) ; l'outil « k(a − b) » de la réserve développe, déposé sur un membre. ⇄ inverse les deux membres, ↶ annule. Après chaque étape : « Vérifier l'étape ».</p>`;
+const MODE_EMPLOI = `<p class="eq-consigne"><b>Comment faire :</b> glisse une grandeur pour la déplacer (un facteur passe de l'autre côté du signe = en divisant, un dénominateur en multipliant, un terme en changeant de signe) ; l'outil « k(a − b) » de la réserve développe, déposé sur un membre ; l'outil « ( ) », déposé sur un membre, le met entre parenthèses : on peut ensuite y déposer la barre de fraction pour diviser toute la somme. ⇄ inverse les deux membres, ↶ annule. Après chaque étape : « Vérifier l'étape ».</p>`;
 
 function etape1(cours) {
   const c = cours.carte('1. Calculer la vitesse de l\'émetteur');
   cours.ajouter(c, `<div class="cours-bloc">
       <p>Une voiture klaxonne : son klaxon émet un son de fréquence ${fE} = 480 Hz. Un piéton immobile perçoit un son de fréquence ${fR} = 508 Hz. Célérité du son : v = 340 m/s.</p>
       <div class="cle"><p>${fR} > ${fE} : la voiture <b>se rapproche</b> du piéton. Décalage Doppler : Δf = 508 − 480 = 28 Hz.</p></div>
-      <p>Pour calculer ${vE}, on l'isole dans la formule du rapprochement :</p>
+      <p>La formule de l'effet Doppler est <b>fournie</b> (émetteur qui se rapproche d'un récepteur immobile) : ${fR} = ${fE} × ${fr('v', 'v − ' + vE)}. Pour calculer ${vE}, on l'isole dans cette formule :</p>
     </div>
     <p class="er-consigne">Suis la manipulation, étape par étape.</p>`);
   EQ.demo(cours.ajouter(c, ''), {
     etapes: DEMO_V, g: G,
     onFini: () => {
-      cours.ajouter(c, `<div class="cle"><p class="crs-formule">${vE} = ${fr('v × (' + fR + ' − ' + fE + ')', fR)} = ${fr('Δf × v', fE + ' + Δf')}</p><p>(car ${fR} − ${fE} = Δf et ${fR} = ${fE} + Δf)</p></div>
+      cours.ajouter(c, `<div class="cle"><p class="crs-formule">${vE} = ${fr('v × (' + fR + ' − ' + fE + ')', fR)} = ${fr('Δf × v', fE + ' + Δf')}</p><p>(car ${fR} − ${fE} = Δf et ${fR} = ${fE} + Δf). Cette expression n'est pas à retenir : on la retrouve en isolant ${vE}.</p></div>
         ${exemple(`<p>Application numérique :</p>${demo([`${vE} = ${fr('v × (' + fR + ' − ' + fE + ')', fR)}`, `= ${fr('340 × (508 − 480)', '508')}`, `= ${fr('340 × 28', '508')}`, '≈ 18,7 m/s', '> en km/h : 18,74 × 3,6 ≈ 67,5 km/h'])}
           <p>La voiture roule à ${cc('18,7 m/s, soit 67,5 km/h')}.</p>`)}`);
       const f = hasard([400, 450, 520]), ve = hasard([15, 22, 30]), r = Math.round(f * 340 / (340 - ve));
       const veR = 340 * (r - f) / r;
       cours.aToi(c, [
         { titre: 'Refais la manipulation', enonce: `<p class="er-consigne">Exprime ${vE} en fonction de ${fR}, ${fE} et v.</p>${MODE_EMPLOI}`,
-          parties: [EQ.partie(EQ.exercice({ eq: 'fR = [fE v|v - vE]', g: G, cible: 'vE', valeurs, outils: ['developper'],
+          parties: [EQ.partie(EQ.exercice({ eq: 'fR = [fE v|v - vE]', g: G, cible: 'vE', valeurs, outils: ['developper'], parentheses: true,
             aides: [
               'Glisse le dénominateur (v − v<sub>E</sub>) de l\'autre côté du signe = : il multipliera f<sub>R</sub>.',
               'Développe f<sub>R</sub> × (v − v<sub>E</sub>) : dépose l\'outil « k(a − b) » sur ce membre.',
               'Fais passer le terme f<sub>R</sub> v de l\'autre côté (glisse-le par son signe).',
-              'Il reste − f<sub>R</sub> v<sub>E</sub> : multiplie les deux membres par −1, puis fais passer f<sub>R</sub> de l\'autre côté.',
+              'Il reste − f<sub>R</sub> v<sub>E</sub> : multiplie les deux membres par −1.',
+              'Pour diviser toute la somme par f<sub>R</sub> : dépose l\'outil « ( ) » sur le membre de droite, puis la barre de fraction sur ce bloc, et glisse f<sub>R</sub> au dénominateur.',
               'Vérifie l\'étape : v<sub>E</sub> doit être seule à gauche.',
             ] }), { solution: `<p>${vE} = (${fR} v − ${fE} v) / ${fR} = v × (${fR} − ${fE}) / ${fR}</p>`, etapes: DEMO_V, g: G })] },
-        { titre: 'Un camion', enonce: `<p>Un camion klaxonne à ${fE} = ${f} Hz en se rapprochant d'un piéton immobile, qui perçoit ${fR} = ${r} Hz. v = 340 m/s.</p>`,
+        { titre: 'Un camion', enonce: `<p>Un camion klaxonne à ${fE} = ${f} Hz en se rapprochant d'un piéton immobile, qui perçoit ${fR} = ${r} Hz. v = 340 m/s.</p><p>Donnée : ${fR} = ${fE} × ${fr('v', 'v − ' + vE)} (émetteur qui se rapproche d'un récepteur immobile).</p>`,
           parties: [{ type: 'nombre', q: 'Calcule la vitesse du camion.', label: `${vE} =`, valeur: veR, rel: .01, dec: 1, signe: false, unite: 'm/s' + CALC,
             diag: x => (proche(x, 340 * (r - f) / f, .01) ? 'On divise par f<sub>R</sub>, pas par f<sub>E</sub>.' : proche(x, veR * 3.6, .01) ? 'La réponse est demandée en m/s.' : `${vE} = v × (${fR} − ${fE}) / ${fR}.`),
-            solution: demo([`${vE} = ${fr('v × (' + fR + ' − ' + fE + ')', fR)}`, `= ${fr(`340 × (${r} − ${f})`, String(r))}`, `≈ ${fmt(veR, 1)} m/s`]) }] },
+            solution: demo([`${fR} = ${fE} × ${fr('v', 'v − ' + vE)}`, `⟺ ${vE} = ${fr('v × (' + fR + ' − ' + fE + ')', fR)}`, '> (on isole v<sub>E</sub> comme ci-dessus)', `= ${fr(`340 × (${r} − ${f})`, String(r))}`, `≈ ${fmt(veR, 1)} m/s`]) }] },
       ]);
     },
   });
@@ -117,7 +118,8 @@ function etape2(c_) {
 
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p class="crs-formule">${vE} = ${fr('v × (' + fR + ' − ' + fE + ')', fR)} = ${fr('Δf × v', fE + ' + Δf')}</p><p>Pour isoler ${vE} : le dénominateur passe de l'autre côté, on développe, on regroupe.</p></div>
+  c_.ajouter(carte, `<div class="cle"><p><b>Les formules ne sont pas à retenir</b> : la formule du décalage Doppler est toujours fournie.</p>
+      <p>Il faut savoir <b>isoler ${vE}</b> à partir de la formule fournie : le dénominateur passe de l'autre côté, on développe, on regroupe, on met la somme entre parenthèses pour la diviser.</p></div>
     <div class="cle"><p>Dans l'espace, seule compte la <b>vitesse radiale</b> (composante de ${vE} vers R).</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3d_cours.html">Cours suivant : applications et Doppler-Fizeau →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#vitesse">Fiche récapitulative</a></div>`);

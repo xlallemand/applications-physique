@@ -30,7 +30,8 @@
    Cours 2c : plusieurs sources.
    1. Les intensités s'additionnent ; exemple du cours : 4 trompettes à 80 dB → 86 dB ;
       « À toi » : deux sources différentes, n sources identiques.
-   2. Intensité doublée : + 3 dB (10 log 2 ≈ 3), intensité × 10 : + 10 dB.
+   2. Intensité doublée : + 3 dB (10 log 2 ≈ 3), seulement pour × 2, × 4, × 8 ;
+      piège des 3 sources (+ 4,8 dB, pas + 4,5) ; intensité × 10 : + 10 dB.
    Valeurs vérifiées par un script.
    ============================================================ */
 const { exemple, hasard } = COURS;
@@ -69,16 +70,34 @@ function etape2(c_) {
   c_.ajouter(carte, `<div class="cours-bloc">
       <p>Si l'intensité double, le niveau sonore augmente de 3 dB seulement :</p>
       ${demo(['L<sub>2I</sub> = 10 log' + fr('2 I', I0), '= 10 log 2 + 10 log' + fr('I', I0), '= 10 log 2 + L', '≈ L + 3 dB', '> car log(a × b) = log a + log b et 10 log 2 ≈ 3,0'])}
-      <div class="cle"><p><b class="cle-titre">À retenir.</b> Intensité × 2 : <b>+ 3 dB</b>. Intensité × 10 : <b>+ 10 dB</b> (10 log 10 = 10).</p></div>
+      <div class="cle"><p><b class="cle-titre">Doubler, encore et encore.</b> Chaque fois que l'intensité est multipliée par 2, on ajoute 3 dB :</p>
+        <ul class="er-liste"><li>intensité × 2 : + 3 dB ;</li><li>intensité × 4 = 2 × 2 : + 3 + 3 = + 6 dB ;</li><li>intensité × 8 = 2 × 2 × 2 : + 3 + 3 + 3 = + 9 dB.</li></ul>
+        <p>Le « + 3 dB » ne s'utilise <b>que</b> pour une intensité multipliée par 2, 4, 8, 16… (des multiplications par 2).</p></div>
+      <div class="od-attention"><p><b class="cle-titre">Piège.</b> <b>En aucun cas</b> on n'utilise le « + 3 dB » pour un autre facteur que 2 : le niveau sonore n'est <b>pas proportionnel</b> à l'intensité (c'est un logarithme). Pour 3 sources, on <b>calcule</b> : surtout pas + 4,5 dB, la moyenne entre + 3 dB (2 sources) et + 6 dB (4 sources).</p></div>
+      <p>Avec 3 sources identiques, la même démonstration donne :</p>
+      ${demo(['L<sub>3I</sub> = 10 log' + fr('3 I', I0), '= 10 log 3 + 10 log' + fr('I', I0), '= 10 log 3 + L', '≈ L + 4,8 dB', '> 10 log 3 ≈ 4,77, et pas 4,5'])}
+      <div class="cle"><p><b class="cle-titre">À retenir.</b> Intensité × 2 : <b>+ 3 dB</b> (et × 4 : + 6 dB, × 8 : + 9 dB). Intensité × 10 : <b>+ 10 dB</b> (10 log 10 = 10). Pour tout autre facteur n : on calcule, L<sub>n</sub> = L + 10 log n.</p></div>
     </div>
-    ${exemple('<p>Une tondeuse produit 85 dB. Deux tondeuses identiques : 85 + 3 = 88 dB. Dix tondeuses : 85 + 10 = 95 dB.</p>')}`);
-  const L0 = hasard([60, 72, 81]);
+    ${exemple(`<p>Une tondeuse produit 85 dB. Niveau sonore de plusieurs tondeuses identiques :</p>
+      ${demo(['> 2 tondeuses : intensité × 2', 'L = 85 + 3 = 88 dB', '> 4 tondeuses : intensité × 2 × 2', 'L = 85 + 3 + 3 = 91 dB', '> 8 tondeuses : intensité × 2 × 2 × 2', 'L = 85 + 3 + 3 + 3 = 94 dB',
+        '> 3 tondeuses : 3 n\'est pas une puissance de 2, on calcule', 'L = 85 + 10 log 3', `≈ ${c('89,8 dB')}`, '> et pas 85 + 4,5 = 89,5 dB',
+        '> 10 tondeuses : intensité × 10', 'L = 85 + 10 = 95 dB'])}`)}`);
+  const L0 = hasard([60, 72, 81]), [nP, kP] = hasard([[4, 2], [8, 3]]), n = hasard([3, 5, 6]), Ln = L0 + 10 * Math.log10(n);
   c_.aToi(carte, [
     { titre: 'Sans calculatrice', parties: [
       { type: 'nombre', q: `Un aspirateur produit ${L0} dB. Quel niveau donnent deux aspirateurs identiques ?`, label: 'L =', valeur: L0 + 3, tol: .1, signe: false, unite: 'dB',
         diag: x => (x === 2 * L0 ? 'Les niveaux ne s\'additionnent pas : intensité × 2, niveau + 3 dB.' : 'Intensité doublée : + 3 dB.'), solution: `<p>${L0} + 3 = ${L0 + 3} dB.</p>` },
+      { type: 'nombre', q: `Et ${nP} aspirateurs identiques ?`, label: 'L =', valeur: L0 + 3 * kP, tol: .1, signe: false, unite: 'dB',
+        diag: x => (x === L0 + 3 * nP ? `On n'ajoute pas 3 dB par aspirateur : ${nP} = ${Array(kP).fill(2).join(' × ')}, on ajoute 3 dB ${kP} fois.` : x === nP * L0 ? 'Les niveaux ne s\'additionnent pas.' : `${nP} = ${Array(kP).fill(2).join(' × ')} : l'intensité est doublée ${kP} fois.`),
+        solution: demo([`> ${nP} aspirateurs : intensité × ${Array(kP).fill(2).join(' × ')}`, `L = ${L0} + ${Array(kP).fill(3).join(' + ')}`, `= ${c((L0 + 3 * kP) + ' dB')}`]) },
       { type: 'choix', q: 'Combien d\'aspirateurs identiques faut-il pour gagner 10 dB ?', melanger: false, options: [o('10', '10'), o('2', '2'), o('4', '4')], bonne: '10',
         indices: { 2: 'Deux aspirateurs : + 3 dB seulement.', 4: 'Quatre aspirateurs : + 6 dB (deux fois l\'intensité doublée).' }, solution: '<p>+ 10 dB : intensité × 10, donc 10 aspirateurs.</p>' }] },
+    { titre: 'Ni 2, ni 4, ni 8', enonce: `<p>Un haut-parleur seul produit ${L0} dB. On en fait fonctionner ${n} identiques, au même endroit.</p>`,
+      parties: [{ type: 'nombre', q: 'Calcule le niveau sonore obtenu (au dixième de dB).', label: 'L =', valeur: Ln, tol: .15, signe: false, unite: 'dB' + CALC, dec: 1,
+        diag: x => (Math.abs(x - (L0 + 1.5 * n)) < .2 ? `Le « + 3 dB » ne se partage pas : il n'y a pas de proportionnalité avec le log. ${n} n'est pas une puissance de 2 : on calcule L = ${L0} + 10 log ${n}.`
+          : Math.abs(x - (L0 + 3 * n)) < .2 ? 'On n\'ajoute pas 3 dB par haut-parleur : L = L<sub>1</sub> + 10 log n.'
+          : Math.abs(x - n * L0) < .2 ? 'Les niveaux ne s\'additionnent pas : L = L<sub>1</sub> + 10 log n.' : `L = 10 log(${n} I / I<sub>0</sub>) = ${L0} + 10 log ${n}.`),
+        solution: demo([`L = 10 log${fr(n + ' I', I0)}`, `= 10 log ${n} + 10 log${fr('I', I0)}`, `= 10 log ${n} + ${L0}`, `≈ ${c(r1(Ln) + ' dB')}`]) }] },
   ]);
   return carte;
 }
@@ -86,7 +105,8 @@ function etape2(c_) {
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
   c_.ajouter(carte, `<div class="cle"><p>Les <b>intensités</b> s'additionnent, pas les niveaux :</p><p class="crs-formule">L<sub>total</sub> = 10 log${fr('I<sub>1</sub> + I<sub>2</sub> + …', I0)}</p>
-      <p>Intensité × 2 : + 3 dB ; intensité × 10 : + 10 dB.</p></div>
+      <p>Intensité × 2 : + 3 dB ; × 4 : + 6 dB ; × 8 : + 9 dB (uniquement des multiplications par 2). Intensité × 10 : + 10 dB.</p>
+      <p>Tout autre facteur n (3 sources, 5 sources…) : on calcule L<sub>n</sub> = L + 10 log n ; jamais de « moyenne » entre + 3 et + 6 dB.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2d_cours.html">Cours suivant : atténuation →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#sources">Fiche récapitulative</a></div>`);
   return carte;

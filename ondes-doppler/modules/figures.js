@@ -14,11 +14,12 @@
    OD.figAbsorption()        paroi : intensités incidente, réfléchie, transmise, absorbée
    OD.figFronts(cas)         fronts d'onde d'un émetteur E et récepteur R :
                              'immobile', 'approche' (E se rapproche de R), 'eloigne'
-   OD.figDemo(etape)         schéma de la démonstration du décalage Doppler (t = 0 et t = t₂)
-                             etape : 0 (t = 0 seul), 1 (t = t₂, sans les distances), 2 (tout)
+   OD.figDemo(etape)         schéma de la démonstration du décalage Doppler (comme la correction de l'ex. 13)
+                             etape : 0 (t = 0 seul), 1 (t = t₂ = T_E, sans les distances), 2 (tout, t₃ et T_R)
    OD.figRadiale()           vitesse de l'émetteur et sa composante radiale vers R
    OD.figSpectre(o)          spectre de référence et spectre de l'astre (raies de l'hydrogène)
                              o = { k (λ_R / λ_E), ref (true : référence affichée) }
+   OD.ecr(texte)             texte de figure SVG : a_1, a_{er} en indice, a^{er} en exposant, insécables autour de = et /
    OD.figSismo(), OD.figEx6(), OD.figEx8a(), OD.figEx8b(), OD.figEx15()   figures des exercices
    ============================================================ */
 (function () {
@@ -98,63 +99,93 @@
   }
 
   /* ---------- Atténuation par absorption : paroi ---------- */
+  // paroi dessinée comme un pavé en perspective cavalière : face avant, dessus et face de gauche (côté du son incident)
   function figAbsorption() {
-    const W = 420, H = 190;
-    let s = `<path d="M180,30 L230,10 L230,160 L180,180 Z" fill="#dfdbd2" stroke="${ENCRE2}"/><path d="M180,30 L200,38 L200,188 L180,180 Z" fill="#cfcac0" stroke="${ENCRE2}"/>`;
-    s += fl(40, 50, 176, 100, COUL.son, { ep: 4, lt: 14 }) + txt(40, 40, 'I<tspan dy="3" font-size="9">incidente</tspan>', { t: 13, g: 700, c: COUL.son });
-    s += fl(176, 110, 70, 160, ENCRE2, { ep: 2.2, lt: 10 }) + txt(40, 180, 'I<tspan dy="3" font-size="9">réfléchie</tspan>', { t: 13, g: 700, c: ENCRE2 });
-    s += fl(232, 100, 370, 100, COUL.son, { ep: 2, lt: 10 }) + txt(300, 90, 'I<tspan dy="3" font-size="9">transmise</tspan>', { t: 13, g: 700, c: COUL.son });
-    s += fl(210, 80, 210, 140, ENCRE3, { ep: 2.4, lt: 9, tirets: true }) + txt(222, 150, 'I<tspan dy="3" font-size="9">absorbée</tspan>', { t: 12, g: 700, c: ENCRE2 });
+    const W = 440, H = 230, x0 = 196, ep = 30, y0 = 50, h = 140, dx = -26, dy = -18;
+    const pts = a => a.map(p => f1(p[0]) + ',' + f1(p[1])).join(' ');
+    const A = [x0, y0], B = [x0 + ep, y0], C = [x0 + ep, y0 + h], D = [x0, y0 + h];
+    const b = p => [p[0] + dx, p[1] + dy];            // sommets de l'arrière
+    let s = `<polygon points="${pts([A, b(A), b(D), D])}" fill="#cfcac0" stroke="${ENCRE2}" stroke-width="1.4" stroke-linejoin="round"/>`   // face de gauche
+      + `<polygon points="${pts([A, B, b(B), b(A)])}" fill="#ebe7df" stroke="${ENCRE2}" stroke-width="1.4" stroke-linejoin="round"/>`          // dessus
+      + `<polygon points="${pts([A, B, C, D])}" fill="#dfdbd2" stroke="${ENCRE2}" stroke-width="1.4" stroke-linejoin="round"/>`;               // face avant
+    // le son arrive sur la face de gauche (milieu de la face : x0 + dx / 2)
+    const xi = x0 + dx / 2, yi = 112;
+    s += fl(36, 62, xi, yi, COUL.son, { ep: 4, lt: 14 }) + txt(36, 50, 'I<tspan dy="3" font-size="9">incidente</tspan>', { t: 13, g: 700, c: COUL.son });
+    s += fl(xi, yi + 8, 70, 176, ENCRE2, { ep: 2.2, lt: 10 }) + txt(36, 200, 'I<tspan dy="3" font-size="9">réfléchie</tspan>', { t: 13, g: 700, c: ENCRE2 });
+    s += fl(x0 + ep + 2, 120, 410, 120, COUL.son, { ep: 2, lt: 10 }) + txt(330, 110, 'I<tspan dy="3" font-size="9">transmise</tspan>', { t: 13, g: 700, c: COUL.son });
+    // absorbée : flèche en tirets qui reste dans l'épaisseur de la paroi, nom sous la paroi
+    s += fl(x0 + ep / 2, 136, x0 + ep / 2, 176, ENCRE3, { ep: 2.4, lt: 9, tirets: true }) + txt(x0 + ep / 2, y0 + h + 22, 'I<tspan dy="3" font-size="9">absorbée</tspan>', { a: 'middle', t: 13, g: 700, c: ENCRE2 });
     return svg(W, H, s, `Paroi${NB}: une partie de l’intensité incidente est réfléchie, une partie absorbée, le reste est transmis.`, 'od-fig-moyenne');
   }
 
   /* ---------- Fronts d'onde d'un émetteur E (immobile, qui s'approche ou qui s'éloigne de R) ---------- */
+  // texte avec un liseré blanc : reste lisible même posé sur un front d'onde
+  const halo = t => t.replace('<text ', '<text paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round" ');
   function figFronts(cas) {
-    const W = 300, H = 230, yc = 115, k = cas === 'immobile' ? 0 : .45, sens = cas === 'eloigne' ? -1 : 1;
-    const xe = cas === 'eloigne' ? 165 : 135, xr = 262, pas = 20;
+    const W = 300, H = 254, yc = 112, k = cas === 'immobile' ? 0 : .45, sens = cas === 'eloigne' ? -1 : 1;
+    // E placé pour que tous les fronts tiennent dans la figure ; R toujours hors des fronts
+    const xe = { immobile: 112, approche: 158, eloigne: 70 }[cas], xr = 272, pas = 20;
     let s = '';
     for (let n = 5; n >= 1; n--) {
       const r = n * pas, xc = xe - sens * k * r;
       s += `<circle cx="${f1(xc)}" cy="${yc}" r="${r}" fill="none" stroke="${COUL.onde}" stroke-width="1.8" opacity="${f1(1 - n * .1)}"/>`;
     }
-    s += `<circle cx="${xe}" cy="${yc}" r="5" fill="${COUL.E}"/>` + txt(xe, yc + 20, 'E', { a: 'middle', t: 13, g: 800, c: COUL.E });
-    if (k) s += fl(xe, yc - 22, xe + sens * 34, yc - 22, COUL.E, { ep: 2, lt: 8 }) + nomI(xe + sens * 17, yc - 30, 'v', 'E', { c: COUL.E, t: 12 });
-    s += `<circle cx="${xr}" cy="${yc}" r="5" fill="${COUL.R}"/>` + txt(xr, yc + 20, 'R', { a: 'middle', t: 13, g: 800, c: COUL.R });
+    // vecteur vitesse : il part du point E
+    if (k) s += fl(xe, yc, xe + sens * 44, yc, COUL.E, { ep: 2.4, lt: 9 }) + halo(nomI(xe + sens * 30, yc - 10, 'v', 'E', { c: COUL.E, t: 13 }));
+    s += `<circle cx="${xe}" cy="${yc}" r="5" fill="${COUL.E}" stroke="#fff" stroke-width="1.5"/>` + halo(txt(xe - sens * 4, yc + 21, 'E', { a: 'middle', t: 14, g: 800, c: COUL.E }));
+    s += `<circle cx="${xr}" cy="${yc}" r="5" fill="${COUL.R}"/>` + halo(txt(xr, yc + 21, 'R', { a: 'middle', t: 14, g: 800, c: COUL.R }));
     const leg = { immobile: `E immobile${NB}: f<tspan dy="3" font-size="9">R</tspan><tspan dy="-3"> = f</tspan><tspan dy="3" font-size="9">E</tspan>`,
       approche: `E se rapproche de R${NB}: f<tspan dy="3" font-size="9">R</tspan><tspan dy="-3"> &gt; f</tspan><tspan dy="3" font-size="9">E</tspan>`,
       eloigne: `E s’éloigne de R${NB}: f<tspan dy="3" font-size="9">R</tspan><tspan dy="-3"> &lt; f</tspan><tspan dy="3" font-size="9">E</tspan>` }[cas];
-    s += txt(W / 2, 222, leg.replace(/ = /g, `${NB}=${NB}`).replace(/ &gt; /g, `${NB}&gt;${NB}`).replace(/ &lt; /g, `${NB}&lt;${NB}`), { a: 'middle', t: 13, g: 700, c: ENCRE });
+    s += txt(W / 2, 244, leg.replace(/ = /g, `${NB}=${NB}`).replace(/ &gt; /g, `${NB}&gt;${NB}`).replace(/ &lt; /g, `${NB}&lt;${NB}`), { a: 'middle', t: 13, g: 700, c: ENCRE });
     const aria = { immobile: 'Émetteur immobile : fronts d’onde concentriques, la fréquence reçue est égale à la fréquence émise.',
       approche: 'Émetteur qui se rapproche de R : fronts d’onde resserrés devant lui, la fréquence reçue est plus grande.',
       eloigne: 'Émetteur qui s’éloigne de R : fronts d’onde écartés du côté de R, la fréquence reçue est plus petite.' }[cas];
     return svg(W, H, s, aria.replace(' :', NB + ':'), 'od-fig-petite');
   }
 
-  /* ---------- Schéma de la démonstration (comme celui du professeur) ---------- */
+  /* ---------- Schéma de la démonstration (comme la correction de l'exercice 13) ---------- */
+  // écriture compacte des textes du schéma : a_1 ou a_{er} en indice, a^{er} en exposant ;
+  // espaces insécables autour de = et de /
+  function ecr(t) {
+    t = t.replace(/ = /g, `${NB}=${NB}`).replace(/ \/ /g, `${NB}/${NB}`);
+    const m = t.split(/([_^])(\{[^}]*\}|.)/);
+    let out = m[0];
+    for (let i = 1; i < m.length; i += 3) {
+      const v = m[i + 1].replace(/^\{|\}$/g, ''), dy = m[i] === '_' ? 3 : -5;
+      out += `<tspan dy="${dy}" font-size="9">${v}</tspan><tspan dy="${-dy}">${m[i + 2] || '​'}</tspan>`;
+    }
+    return out;
+  }
+  // etape : 0 (t = 0 seul), 1 (t = t₂ = T_E, sans les distances), 2 (tout, avec t₃ et T_R)
   function figDemo(etape) {
     etape = etape == null ? 2 : etape;
-    const W = 520, H = etape ? 280 : 120, xe0 = 60, xr = 440, xe2 = 150;
+    const W = 580, xe0 = 110, xr = 500, xe2 = 220, y1 = 74, y2 = 214, H = etape ? (etape >= 2 ? 330 : 250) : 124;
     // émetteur et récepteur dessinés comme des petits boîtiers posés sur une ligne
     const boite = (x, y, c, n) => `<rect x="${x - 9}" y="${y - 20}" width="18" height="20" rx="3" fill="#fff" stroke="${c}" stroke-width="2.2"/>` + txt(x, y - 26, n, { a: 'middle', t: 14, g: 800, c });
+    const T = (x, y, t, o) => txt(x, y, ecr(t), o);
     let s = '';
-    // t = 0
-    const y1 = 70;
-    s += txt(8, y1 - 4, 't = 0', { t: 13, g: 800, c: ENCRE }).replace('t = 0', `t${NB}=${NB}0`);
-    s += `<line x1="40" y1="${y1}" x2="500" y2="${y1}" stroke="${ENCRE2}" stroke-width="1.4"/>` + boite(xe0, y1, COUL.E, 'E') + boite(xr, y1, COUL.R, 'R');
-    s += fl(xe0 + 12, y1 - 38, xr - 12, y1 - 38, COUL.onde, { double: true, ep: 1.6, lt: 8 }) + txt((xe0 + xr) / 2, y1 - 44, `d${NB}=${NB}v × t<tspan dy="3" font-size="9">1</tspan>`, { a: 'middle', t: 13, g: 700, c: COUL.onde });
-    s += txt((xe0 + xr) / 2, y1 + 18, '1er bip émis à t = 0, reçu en R à t₁'.replace(/ = /, `${NB}=${NB}`).replace('1er', '1<tspan dy="-4" font-size="8">er</tspan><tspan dy="4">'), { a: 'middle', t: 11, c: ENCRE2 }).replace('à t₁', 'à t₁</tspan>');
+    // t = 0 : premier bip
+    s += T(8, y1 - 4, 't = 0', { t: 13, g: 800, c: ENCRE });
+    s += `<line x1="40" y1="${y1}" x2="${W - 10}" y2="${y1}" stroke="${ENCRE2}" stroke-width="1.4"/>` + boite(xe0, y1, COUL.E, 'E') + boite(xr, y1, COUL.R, 'R');
+    s += fl(xe0 + 12, y1 - 38, xr - 12, y1 - 38, COUL.onde, { double: true, ep: 1.6, lt: 8 }) + T((xe0 + xr) / 2, y1 - 44, 'd', { a: 'middle', t: 14, g: 800, c: COUL.onde });
+    s += T(xe0 + 16, y1 + 20, 'E émet le 1^{er} bip', { t: 12, c: ENCRE2 });
+    s += T(xr + 10, y1 + 20, '1^{er} bip reçu en R à t_1 = d / v', { a: 'end', t: 12, g: 700, c: COUL.R });
     if (etape >= 1) {
-      const y2 = 190;
-      s += txt(8, y2 - 4, `t${NB}=${NB}t`, { t: 13, g: 800, c: ENCRE }).replace(/t<\/text>$/, 't<tspan dy="3" font-size="9">2</tspan></text>');
-      s += `<line x1="40" y1="${y2}" x2="500" y2="${y2}" stroke="${ENCRE2}" stroke-width="1.4"/>` + boite(xe2, y2, COUL.E, 'E') + boite(xr, y2, COUL.R, 'R');
+      // t = t₂ = T_E : second bip, une période plus tard
+      s += T(8, y2 - 4, 't = t_2 = T_E', { t: 13, g: 800, c: ENCRE });
+      s += `<line x1="40" y1="${y2}" x2="${W - 10}" y2="${y2}" stroke="${ENCRE2}" stroke-width="1.4"/>` + boite(xe2, y2, COUL.E, 'E') + boite(xr, y2, COUL.R, 'R');
       s += `<line x1="${xe0}" y1="${y1}" x2="${xe0}" y2="${y2 + 30}" stroke="${ENCRE3}" stroke-dasharray="4 4"/><line x1="${xe2}" y1="${y2}" x2="${xe2}" y2="${y2 + 30}" stroke="${ENCRE3}" stroke-dasharray="4 4"/>`;
-      s += txt((xe2 + xr) / 2, y2 + 18, '2e bip émis à t₂, reçu en R à t₃'.replace('2e', '2<tspan dy="-4" font-size="8">e</tspan><tspan dy="4">') + '</tspan>', { a: 'middle', t: 11, c: ENCRE2 });
+      s += T(xe2 + 16, y2 + 20, 'E émet le 2^{e} bip', { t: 12, c: ENCRE2 });
       if (etape >= 2) {
-        s += fl(xe0, y2 + 28, xe2, y2 + 28, COUL.E, { double: true, ep: 1.8, lt: 7 }) + txt((xe0 + xe2) / 2, y2 + 46, `d<tspan dy="3" font-size="9">E</tspan><tspan dy="-3">${NB}=${NB}v</tspan><tspan dy="3" font-size="9">E</tspan><tspan dy="-3"> × t</tspan><tspan dy="3" font-size="9">2</tspan>`, { a: 'middle', t: 12, g: 700, c: COUL.E });
-        s += fl(xe2 + 12, y2 - 38, xr - 12, y2 - 38, COUL.dist, { double: true, ep: 1.8, lt: 8 }) + txt((xe2 + xr) / 2, y2 - 44, `d − d<tspan dy="3" font-size="9">E</tspan><tspan dy="-3">${NB}=${NB}v × (t</tspan><tspan dy="3" font-size="9">3</tspan><tspan dy="-3"> − t</tspan><tspan dy="3" font-size="9">2</tspan><tspan dy="-3">)</tspan>`, { a: 'middle', t: 13, g: 800, c: COUL.dist });
+        s += fl(xe0, y2 + 28, xe2, y2 + 28, COUL.E, { double: true, ep: 1.8, lt: 7 }) + T((xe0 + xe2) / 2, y2 + 46, 'v_E × T_E', { a: 'middle', t: 13, g: 700, c: COUL.E });
+        s += fl(xe2 + 12, y2 - 38, xr - 12, y2 - 38, COUL.dist, { double: true, ep: 1.8, lt: 8 }) + T((xe2 + xr) / 2, y2 - 44, 'd − v_E × T_E', { a: 'middle', t: 14, g: 800, c: COUL.dist });
+        s += T(xr + 10, y2 + 46, '2^{e} bip reçu en R à t_3 = T_E + (d − v_E × T_E) / v', { a: 'end', t: 12, g: 700, c: COUL.R });
+        s += T(xr + 10, y2 + 64, 'moment d’émission + durée du trajet', { a: 'end', t: 11, c: ENCRE2 });
+        s += `<rect x="${W / 2 - 150}" y="${y2 + 80}" width="300" height="30" rx="8" fill="#f3f0fa"/>` + T(W / 2, y2 + 100, 'période reçue : T_R = t_3 − t_1', { a: 'middle', t: 14, g: 800, c: ENCRE });
       }
     }
-    return svg(W, H, s, etape ? `Schéma de la démonstration${NB}: à t${NB}=${NB}0, E émet le premier bip, à la distance d de R${NB}; à t${NB}=${NB}t₂, E a avancé de d_E${NB}=${NB}v_E × t₂ et émet le second bip, qui parcourt d − d_E${NB}=${NB}v × (t₃ − t₂).` : `À t${NB}=${NB}0, E émet le premier bip, à la distance d${NB}=${NB}v × t₁ de R.`, 'od-fig-large');
+    return svg(W, H, s, etape ? `Schéma de la démonstration${NB}: à t${NB}=${NB}0, E émet le premier bip, à la distance d de R, reçu à t₁${NB}=${NB}d${NB}/${NB}v${NB}; à t₂${NB}=${NB}T_E, E a avancé de v_E × T_E et émet le second bip, qui parcourt d − v_E × T_E et arrive à t₃${NB}=${NB}T_E + (d − v_E × T_E)${NB}/${NB}v${NB}; période reçue T_R${NB}=${NB}t₃ − t₁.` : `À t${NB}=${NB}0, E émet le premier bip, à la distance d de R${NB}; il arrive en R à t₁${NB}=${NB}d${NB}/${NB}v.`, 'od-fig-large');
   }
 
   /* ---------- Vitesse radiale ---------- */
@@ -304,5 +335,5 @@
     return svg(W, H, s, `Spectre de l’étoile HD45282 entre 4${NB}340 Å et 4${NB}350 Å${NB}: la raie H_γ de l’hydrogène est à 4${NB}344,5 Å.`, 'od-fig-large');
   }
 
-  Object.assign(OD, { figRetard, figOscillo, figLambda, figSphere, figAbsorption, figFronts, figDemo, figRadiale, figSpectre, figSismo, figEx6, figEx8a, figEx8b, figEx15, rgb, RAIES_H, bandeSpectre, lobe });
+  Object.assign(OD, { ecr, figRetard, figOscillo, figLambda, figSphere, figAbsorption, figFronts, figDemo, figRadiale, figSpectre, figSismo, figEx6, figEx8a, figEx8b, figEx15, rgb, RAIES_H, bandeSpectre, lobe });
 })();

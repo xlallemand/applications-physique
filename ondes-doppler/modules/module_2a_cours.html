@@ -30,7 +30,7 @@
    Cours 2a : sons audibles, intensité sonore.
    1. Domaine audible (20 Hz à 20 kHz), infrasons et ultrasons ; « À toi » : classer.
    2. I = P / S ; seuil d'audibilité I₀ = 1,0 × 10⁻¹² W·m⁻², seuil de douleur
-      25 W·m⁻² ; lien vers le simulateur « Passer un audiogramme » (rappel,
+      25 W·m⁻² ; lien vers le simulateur d'audiogramme (niveaux estimés, rappel,
       nouvelle fenêtre) ; « À toi » : calculer I, comparer aux seuils.
    ============================================================ */
 const { exemple, hasard } = COURS;
@@ -61,8 +61,8 @@ function etape2(c_) {
       <div class="cle"><p><b class="cle-titre">Intensité sonore.</b> C'est la puissance sonore P reçue par unité de surface S :</p>
         <p class="crs-formule">I = ${fr('P', 'S')}</p><p>I en W·m<sup>−2</sup> ; P en W ; S en m². Plus l'amplitude de l'onde est grande, plus l'intensité est grande.</p></div>
       <div class="cle"><p><b class="cle-titre">Deux seuils.</b> Seuil d'audibilité : <b>${I0} = 1,0 × 10<sup>−12</sup> ${WM2}</b> (le son le plus faible que l'on entend, à 1 000 Hz). Seuil de douleur : environ <b>25 ${WM2}</b>.</p></div>
-      <div class="ph-lien-app"><p>Passe le test de l'ORL et trace la courbe de ton propre seuil d'audibilité : il dépend de la fréquence (il est plus haut dans les graves et dans les aigus) ; à 1 000 Hz, il vaut environ 0 dB, soit I = ${I0} = 10<sup>−12</sup> ${WM2}. Le simulateur « Sources et sonomètre » de ce module part du même seuil (0 dB, ${I0}) ; son seuil de douleur est la borne haute de la zone d'audibilité, dont le seuil d'audibilité est la borne basse.</p>
-        <span class="er-actions" style="margin:0"><a class="btn-small" href="../../audiogramme/index.html" target="_blank" rel="noopener">Passer un audiogramme ↗</a></span></div>
+      <div class="ph-lien-app"><p>Un <b>simulateur</b> d'audiogramme reproduit le test de l'ORL et trace une courbe approchée de ton seuil d'audibilité. Ce n'est pas un vrai audiogramme : ton ordinateur ou ton téléphone n'est pas étalonné comme l'appareil de l'ORL, les niveaux sonores sont seulement <b>estimés</b>. Le seuil d'audibilité dépend de la fréquence (il est plus haut dans les graves et dans les aigus) ; à 1 000 Hz, il vaut environ 0 dB, soit I = ${I0} = 10<sup>−12</sup> ${WM2}. Le simulateur « Sources et sonomètre » de ce module part du même seuil (0 dB, ${I0}) ; son seuil de douleur est la borne haute de la zone d'audibilité, dont le seuil d'audibilité est la borne basse.</p>
+        <span class="er-actions" style="margin:0"><a class="btn-small" href="../../audiogramme/index.html" target="_blank" rel="noopener">Simulateur d'audiogramme ↗</a></span></div>
     </div>
     ${exemple(`<p>Une fenêtre de surface S = 0,50 m² reçoit une puissance sonore P = 2,0 × 10<sup>−3</sup> W.</p>
       ${demo(['I = ' + fr('P', 'S'), '= ' + fr('2,0 × 10<sup>−3</sup>', '0,50'), `= ${c('4,0 × 10<sup>−3</sup> ' + WM2)}`])}`)}`);

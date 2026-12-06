@@ -37,13 +37,19 @@
 const { exemple, hasard } = COURS;
 const { fmt, sci, fr, demo, proche, o, CALC, figSpectre } = OD;
 const lE = 'λ<sub>E</sub>', lR = 'λ<sub>R</sub>';
+// fenêtre « D'où viennent ces noms ? » (rappel historique rapide)
+const HISTOIRE = `<p><b>Christian Doppler</b> (1803-1853), physicien autrichien, publie en 1842 l'idée que la fréquence d'une onde perçue dépend du mouvement de la source et de l'observateur. Il pensait l'utiliser pour expliquer la couleur des étoiles doubles.</p>
+  <p>En 1845, le Néerlandais <b>Christophorus Buys Ballot</b> le vérifie avec le son : des trompettistes jouent une note fixe sur un train en marche, des musiciens au bord de la voie entendent une note plus aiguë à l'approche, plus grave après le passage (exercice 12).</p>
+  <p>En 1848, le Français <b>Hippolyte Fizeau</b> (1819-1896) applique indépendamment l'idée à la lumière et montre qu'il faut regarder le <b>décalage des raies</b> du spectre (plutôt que la couleur). D'où le nom d'<b>effet Doppler-Fizeau</b>, utilisé surtout en France pour la lumière.</p>
+  <p>En 1929, l'Américain <b>Edwin Hubble</b> s'en sert pour montrer que les galaxies lointaines s'éloignent de nous : c'est l'expansion de l'Univers (exercice 14).</p>`;
 
 function etape1(c_) {
   const carte = c_.carte('1. Applications');
   c_.ajouter(carte, `<div class="cours-bloc">
       <div class="cle"><p><b>Voiture qui passe :</b> le son est plus aigu quand elle approche, plus grave quand elle s'éloigne ; le décalage permet de calculer sa vitesse.</p></div>
       <div class="cle"><p><b>Radar routier (cinémomètre) :</b> l'émetteur et le récepteur sont fixes, dans le même boîtier. Il émet une onde électromagnétique, réfléchie par le véhicule : le véhicule joue le rôle d'un récepteur en mouvement, puis d'un émetteur en mouvement. La fréquence de l'onde réfléchie donne la vitesse du véhicule.</p></div>
-      <div class="cle"><p><b>Doppler médical (vasculaire, veineux) :</b> une sonde émet des ultrasons, réfléchis par les globules rouges du sang. Le décalage Doppler de l'onde réfléchie donne la vitesse du sang, et révèle un rétrécissement d'un vaisseau (le sang y va plus vite).</p></div>
+      <div class="cle"><p><b>Doppler médical (vasculaire, veineux) :</b> une sonde émet des ultrasons, réfléchis par les globules rouges du sang. Le décalage Doppler de l'onde réfléchie donne la vitesse du sang, et révèle un rétrécissement d'un vaisseau (le sang y va plus vite).</p>
+        <p class="od-petit">Pourquoi plus vite dans un rétrécissement ? <a href="../../mecanique-fluides/modules/module_3a_cours.html" target="_blank" rel="noopener">L'effet Venturi, dans l'application « Mécanique des fluides » ↗</a></p></div>
     </div>`);
   c_.aToi(carte, [
     { titre: 'Doppler médical', parties: [{ type: 'choix', q: 'Une sonde Doppler émet à 5,0 MHz vers une artère ; le sang s\'approche de la sonde. L\'onde réfléchie reçue par la sonde a une fréquence :', melanger: false,
@@ -59,17 +65,18 @@ function etape1(c_) {
 function etape2(c_) {
   const carte = c_.carte('2. L\'effet Doppler-Fizeau');
   c_.ajouter(carte, `<div class="cours-bloc">
+      <p>${OD.fenetre('D\'où viennent ces noms ?', 'Doppler, Fizeau : d\'où viennent ces noms ?', HISTOIRE)}</p>
       <p>La lumière d'une étoile traverse son atmosphère : son spectre est un <b>spectre d'absorption</b>, avec des raies noires (par exemple celles de l'hydrogène). On le compare à un <b>spectre de référence</b> obtenu au laboratoire.</p>
       ${figSpectre({ k: 1.03 })}
       <div class="cle"><p><b class="cle-titre">Effet Doppler-Fizeau.</b> L'étoile <b>s'éloigne</b> : les raies sont décalées vers les grandes longueurs d'onde, vers le <b>rouge</b> (<i>redshift</i>), ${lR} > ${lE}. L'étoile <b>s'approche</b> : décalage vers le <b>bleu</b> (<i>blueshift</i>), ${lR} < ${lE}.</p></div>
       <div class="cle"><p>Si la vitesse radiale v<sub>r</sub> de l'astre est petite devant c = 3,00 × 10<sup>8</sup> m/s :</p>
-        <p class="crs-formule">${lR} = ${lE} × (1 + ${fr('v<sub>r</sub>', 'c')}) &nbsp;donc&nbsp; v<sub>r</sub> = c × ${fr('Δλ', lE)}</p><p>avec Δλ = ${lR} − ${lE} ; v<sub>r</sub> > 0 : l'astre s'éloigne.</p></div>
+        <p class="crs-formule">${lR} = ${lE} × (1 + ${fr('v<sub>r</sub>', 'c')}) &nbsp;donc&nbsp; v<sub>r</sub> = c × ${fr('Δλ', lE)}</p><p>avec Δλ = ${lR} − ${lE} ; v<sub>r</sub> > 0 : l'astre s'éloigne. Cette formule n'est pas à connaître : elle est toujours fournie.</p></div>
     </div>
     ${exemple(`<p>Dans le spectre d'une étoile, la raie Hα de l'hydrogène (${lE} = 656,3 nm au laboratoire) est mesurée à ${lR} = 662,9 nm.</p>
       ${demo([`${lR} > ${lE} : décalage vers le rouge, l'étoile s'éloigne.`, `Δλ = 662,9 − 656,3 = 6,6 nm`, `v<sub>r</sub> = c × ${fr('Δλ', lE)}`, `= 3,00 × 10<sup>8</sup> × ${fr('6,6', '656,3')}`, '≈ 3,0 × 10<sup>6</sup> m/s'])}`)}`);
   const [l0, d] = hasard([[486.1, 4.2], [656.3, -5.1], [434.0, 3.6], [656.3, 8.4]]), vr = 3e8 * d / l0;
   c_.aToi(carte, [
-    { titre: 'Une galaxie', enonce: `<p>Dans le spectre d'une galaxie, une raie de l'hydrogène (${lE} = ${fmt(l0, 1)} nm au laboratoire) est mesurée à ${lR} = ${fmt(l0 + d, 1)} nm.</p>`,
+    { titre: 'Une galaxie', enonce: `<p>Dans le spectre d'une galaxie, une raie de l'hydrogène (${lE} = ${fmt(l0, 1)} nm au laboratoire) est mesurée à ${lR} = ${fmt(l0 + d, 1)} nm.</p><p>Donnée : v<sub>r</sub> = c × ${fr('Δλ', lE)}, avec Δλ = ${lR} − ${lE} et c = 3,00 × 10<sup>8</sup> m/s.</p>`,
       parties: [{ type: 'choix', q: 'Cette galaxie :', melanger: false, options: [o('el', 's\'éloigne de nous (redshift)'), o('ap', 's\'approche de nous (blueshift)')], bonne: d > 0 ? 'el' : 'ap',
           indice: `Compare ${lR} et ${lE} : plus grande, décalage vers le rouge.`, solution: `<p>${lR} ${d > 0 ? '>' : '<'} ${lE} : décalage vers le ${d > 0 ? 'rouge, elle s\'éloigne' : 'bleu, elle s\'approche'}.</p>` },
         { type: 'sci', q: 'Calcule la valeur de sa vitesse radiale.', label: '|v<sub>r</sub>| =', valeur: Math.abs(vr), cs: 2, rel: .04, unite: 'm/s' + CALC,
@@ -82,7 +89,7 @@ function etape2(c_) {
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
   c_.ajouter(carte, `<div class="cle"><p>Applications : vitesse d'un véhicule (radar), du sang (Doppler médical, ultrasons), d'une étoile (Doppler-Fizeau).</p></div>
-    <div class="cle"><p>Doppler-Fizeau : raies décalées vers le rouge (redshift), l'astre s'éloigne ; vers le bleu (blueshift), il s'approche. v<sub>r</sub> = c × Δλ / ${lE} (v<sub>r</sub> petite devant c).</p></div>
+    <div class="cle"><p>Doppler-Fizeau : raies décalées vers le rouge (redshift), l'astre s'éloigne ; vers le bleu (blueshift), il s'approche. v<sub>r</sub> = c × Δλ / ${lE} (v<sub>r</sub> petite devant c), formule toujours fournie.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3_questions.html">Questions sur l'effet Doppler →</a>
       <a class="btn-secondary" style="text-decoration:none" href="module_3_simulation.html">Simulateur (onglet Doppler-Fizeau)</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#applications">Fiche récapitulative</a></div>`);

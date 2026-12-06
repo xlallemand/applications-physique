@@ -149,7 +149,7 @@
       cv.hidden = vue !== 'doppler'; demoFig.hidden = vue !== 'demo'; fizFig.hidden = vue !== 'fizeau';
       const bande = {
         doppler: `Vue de dessus : la source se déplace à <b>v<sub>E</sub></b> et émet un front d'onde à chaque période (temps ralenti, fronts espacés pour être visibles). Fais glisser les observateurs <b>A</b> et <b>B</b>.`,
-        demo: `Démonstration : E émet un premier bip à t${NB}=${NB}0, un second à t${NB}=${NB}t<sub>2</sub>${NB}=${NB}T<sub>E</sub> ; R les reçoit à t<sub>1</sub> et t<sub>3</sub>, donc T<sub>R</sub>${NB}=${NB}t<sub>3</sub>${NB}−${NB}t<sub>1</sub>.`,
+        demo: `Démonstration (comme la correction de l'exercice 13) : E émet le 1<sup>er</sup> bip à t${NB}=${NB}0, le 2<sup>e</sup> à t${NB}=${NB}t<sub>2</sub>${NB}=${NB}T<sub>E</sub> ; R les reçoit à t<sub>1</sub> et t<sub>3</sub>, donc T<sub>R</sub>${NB}=${NB}t<sub>3</sub>${NB}−${NB}t<sub>1</sub>.`,
         fizeau: `Spectre d'absorption d'un astre comparé au spectre de l'hydrogène au laboratoire. Approximation non relativiste : λ<sub>R</sub>${NB}=${NB}λ<sub>E</sub>(1${NB}+${NB}v<sub>r</sub>${NB}/${NB}c), valable si v<sub>r</sub> est petite devant c.`,
       }[vue];
       $('bande').innerHTML = bande;
@@ -390,6 +390,7 @@
       const z = $('trouverZone');
       if (!E.trouver) { z.innerHTML = ''; return; }
       z.innerHTML = `<div class="callout-accent od-sim-msg-in od-dop-trouver"><p><b>À trouver :</b> la vitesse v<sub>E</sub> de la source. Écoute devant (observateur sur la route, la source s'approche), lis f<sub>R</sub>, puis calcule.</p>
+        <p>Donnée (source qui se rapproche) : f<sub>R</sub>${NB}=${NB}f<sub>E</sub>${NB}×${NB}v${NB}/${NB}(v${NB}−${NB}v<sub>E</sub>), avec v${NB}=${NB}340${NB}m/s. Isole v<sub>E</sub>.</p>
         <div class="ph-valeur"><span class="ph-lab">v<sub>E</sub>${NB}=</span><span data-a="trCh"></span><span class="ph-unite">m/s</span>${OD.CALC}<button type="button" class="btn-small" data-a="trOk">Vérifier</button></div><div data-a="trMsg" aria-live="polite"></div></div>`;
       const ch = OD.champ({ signe: false, aria: 'Vitesse de la source en m/s' });
       $('trCh').appendChild(ch.el);
@@ -397,7 +398,7 @@
         const x = OD.lire(ch.input.value), ok = OD.proche(x, E.vCache, .03);
         $('trMsg').innerHTML = isNaN(x) ? '<p>Écris un nombre.</p>'
           : ok ? `<p class="od-ok"><b>Juste :</b> v<sub>E</sub>${NB}=${NB}${fmt(E.vCache, 1)}${NB}m/s, soit ${fmt(E.vCache * 3.6, 1)}${NB}km/h.</p>`
-            : `<p><b>Pas tout à fait.</b> Isole v<sub>E</sub> dans f<sub>R</sub>${NB}=${NB}f<sub>E</sub>${NB}×${NB}v${NB}/${NB}(v${NB}−${NB}v<sub>E</sub>) : v<sub>E</sub>${NB}=${NB}v${NB}×${NB}(f<sub>R</sub>${NB}−${NB}f<sub>E</sub>)${NB}/${NB}f<sub>R</sub>.</p>`;
+            : `<p><b>Pas tout à fait.</b> Isole v<sub>E</sub> dans f<sub>R</sub>${NB}=${NB}f<sub>E</sub>${NB}×${NB}v${NB}/${NB}(v${NB}−${NB}v<sub>E</sub>) : multiplie par (v${NB}−${NB}v<sub>E</sub>), développe, regroupe, puis divise par f<sub>R</sub>.</p>`;
         if (ok && Math.abs(E.vCache - 340 * 28 / 508) < .01 && E.fE === 480) { E.okVoiture = true; verifier(); }
       };
     }
@@ -412,7 +413,7 @@
         ok: () => E.nul0 && E.nulCote, preparer: () => { aller('reg'); if (E.vE === 0) regler({ vE: 80 }); } },
       { t: `<b>Doubler v<sub>E</sub>.</b> Avec un observateur devant, note Δf, puis double v<sub>E</sub> : comment Δf change-t-il ?`,
         ok: () => E.qDouble, preparer: () => { aller('reg'); regler({ src: 'voiture', vE: 40 }); placer('A', 'devant'); E.ecoute = 'A'; majBoutons(); } },
-      { t: `<b>La voiture.</b> Un klaxon émet à 480${NB}Hz ; devant la voiture, on entend 508${NB}Hz. Trouve sa vitesse (mode « À trouver »).`,
+      { t: `<b>La voiture.</b> Un klaxon émet à 480${NB}Hz ; devant la voiture, on entend 508${NB}Hz. Trouve sa vitesse (mode « À trouver »), avec la formule donnée f<sub>R</sub>${NB}=${NB}f<sub>E</sub>${NB}×${NB}v${NB}/${NB}(v${NB}−${NB}v<sub>E</sub>).`,
         ok: () => E.okVoiture, preparer: () => { aller('val'); voiture508(); } },
       { t: '<b>Une galaxie.</b> Dans l\'onglet « Doppler-Fizeau », mesure le décalage des raies d\'une galaxie inconnue : s\'éloigne-t-elle ? À quelle vitesse ?',
         ok: () => E.okGalaxie, preparer: () => { C.onglet('fizeau'); mystere(); } },
@@ -441,8 +442,8 @@
       surReussite(nouveaux) {
         const msgs = ['Devant, la source s\'approche : f<sub>R</sub>${NB}>${NB}f<sub>E</sub>, le son est plus aigu ; derrière, elle s\'éloigne : f<sub>R</sub>${NB}<${NB}f<sub>E</sub>, le son est plus grave.',
           'Δf${NB}=${NB}0 si la source est immobile, ou si l\'observateur est sur le côté : la vitesse radiale y est nulle.',
-          'Δf${NB}=${NB}f<sub>E</sub>${NB}×${NB}v<sub>E</sub>${NB}/${NB}(v${NB}−${NB}v<sub>E</sub>) : quand v<sub>E</sub> double, le dénominateur diminue aussi, Δf fait un peu plus que doubler.',
-          'v<sub>E</sub>${NB}=${NB}v${NB}×${NB}(f<sub>R</sub>${NB}−${NB}f<sub>E</sub>)${NB}/${NB}f<sub>R</sub>${NB}=${NB}340${NB}×${NB}28${NB}/${NB}508${NB}≈${NB}18,7${NB}m/s, soit 67,5${NB}km/h.',
+          'Avec f<sub>R</sub>${NB}=${NB}f<sub>E</sub>${NB}×${NB}v${NB}/${NB}(v${NB}−${NB}v<sub>E</sub>), Δf${NB}=${NB}f<sub>R</sub>${NB}−${NB}f<sub>E</sub>${NB}=${NB}f<sub>E</sub>${NB}×${NB}v<sub>E</sub>${NB}/${NB}(v${NB}−${NB}v<sub>E</sub>) : quand v<sub>E</sub> double, le dénominateur diminue aussi, Δf fait un peu plus que doubler.',
+          'f<sub>R</sub>${NB}×${NB}(v${NB}−${NB}v<sub>E</sub>)${NB}=${NB}f<sub>E</sub>${NB}×${NB}v, donc v<sub>E</sub>${NB}=${NB}v${NB}×${NB}(f<sub>R</sub>${NB}−${NB}f<sub>E</sub>)${NB}/${NB}f<sub>R</sub>${NB}=${NB}340${NB}×${NB}28${NB}/${NB}508${NB}≈${NB}18,7${NB}m/s, soit 67,5${NB}km/h.',
           'Raies décalées vers le rouge (λ<sub>R</sub>${NB}>${NB}λ<sub>E</sub>) : la galaxie s\'éloigne ; vers le bleu : elle s\'approche. v<sub>r</sub>${NB}=${NB}c${NB}×${NB}Δλ${NB}/${NB}λ<sub>E</sub>.'];
         C.message('<b>Réussi :</b> ' + msgs[nouveaux[nouveaux.length - 1]].replace(/\$\{NB\}/g, NB), 'ok');
       },
@@ -572,18 +573,24 @@
     /* ============================================================
        DÉMONSTRATION : schéma du professeur, pas à pas
        ============================================================ */
+    // mêmes étapes que la correction de l'exercice 13 (question 1) et le cours 3b :
+    // instants t = 0 (1er bip émis), t₁ (1er bip reçu), t₂ = T_E (2e bip émis), t₃ (2e bip reçu)
+    const sb = i => `<sub>${i}</sub>`, eg = `${NB}=${NB}`, moins = `${NB}−${NB}`, fois = `${NB}×${NB}`;
+    const vT = `v${sb('E')}${fois}T${sb('E')}`;
     const ETAPES = [
-      { tA: 0, tB: 0, txt: [`À t${NB}=${NB}0, l'émetteur E émet un premier bip (un maximum de l'onde). Le récepteur R est immobile, à la distance d.`] },
-      { tA: 0, tB: 1, txt: [`Le premier bip parcourt d à la célérité v. Il arrive en R à t<sub>1</sub> :`, `d${NB}=${NB}v${NB}×${NB}t<sub>1</sub>`] },
-      { tA: 0, tB: 2, txt: [`Pendant une période T<sub>E</sub>${NB}=${NB}t<sub>2</sub>, E avance vers R. À t<sub>2</sub>, il émet le second bip ; il a parcouru :`, `d<sub>E</sub>${NB}=${NB}v<sub>E</sub>${NB}×${NB}t<sub>2</sub>`] },
-      { tA: 2, tB: 3, txt: [`Le second bip parcourt d${NB}−${NB}d<sub>E</sub> entre t<sub>2</sub> et t<sub>3</sub> :`, `d${NB}−${NB}d<sub>E</sub>${NB}=${NB}v${NB}×${NB}(t<sub>3</sub>${NB}−${NB}t<sub>2</sub>)`] },
-      { tA: 3, tB: 3, txt: [`On remplace d et d<sub>E</sub> :`, `v${NB}×${NB}t<sub>1</sub>${NB}−${NB}v<sub>E</sub>${NB}×${NB}t<sub>2</sub>${NB}=${NB}v${NB}×${NB}t<sub>3</sub>${NB}−${NB}v${NB}×${NB}t<sub>2</sub>`,
-        `v${NB}×${NB}(t<sub>3</sub>${NB}−${NB}t<sub>1</sub>)${NB}=${NB}(v${NB}−${NB}v<sub>E</sub>)${NB}×${NB}t<sub>2</sub>`] },
-      { tA: 3, tB: 3, txt: [`Les bips sont reçus à t<sub>1</sub> et t<sub>3</sub> : T<sub>R</sub>${NB}=${NB}t<sub>3</sub>${NB}−${NB}t<sub>1</sub> ; ils sont émis à 0 et t<sub>2</sub> : T<sub>E</sub>${NB}=${NB}t<sub>2</sub>.`,
-        `v${NB}×${NB}T<sub>R</sub>${NB}=${NB}(v${NB}−${NB}v<sub>E</sub>)${NB}×${NB}T<sub>E</sub>`,
-        `f<sub>R</sub>${NB}=${NB}1${NB}/${NB}T<sub>R</sub>${NB}=${NB}v${NB}/${NB}((v${NB}−${NB}v<sub>E</sub>)${NB}×${NB}T<sub>E</sub>)`,
-        `<span class="od-encadre">f<sub>R</sub>${NB}=${NB}f<sub>E</sub>${NB}×${NB}v${NB}/${NB}(v${NB}−${NB}v<sub>E</sub>)</span>`,
-        `v${NB}−${NB}v<sub>E</sub>${NB}<${NB}v, donc f<sub>R</sub>${NB}>${NB}f<sub>E</sub> : le son reçu est plus aigu.`] },
+      { tA: 0, tB: 0, txt: [`À t${eg}0, l'émetteur E émet le 1<sup>er</sup> bip (un maximum de l'onde). Le récepteur R est immobile, à la distance d.`] },
+      { tA: 0, tB: 1, txt: [`Le 1<sup>er</sup> bip parcourt d à la célérité v. Il arrive en R à l'instant :`, `t${sb(1)}${eg}d${NB}/${NB}v`] },
+      { tA: 0, tB: 2, txt: [`Deux bips successifs sont émis à une période d'intervalle ; le 1<sup>er</sup> est émis à t${eg}0, donc le 2<sup>e</sup> à :`, `t${sb(2)}${eg}T${sb('E')}`,
+        `Pendant cette période, E s'est rapproché de R de ${vT}.`] },
+      { tA: 2, tB: 3, txt: [`Le 2<sup>e</sup> bip n'a plus que d${moins}${vT} à parcourir. Il arrive en R à l'instant (moment d'émission + durée du trajet) :`,
+        `t${sb(3)}${eg}T${sb('E')}${NB}+${NB}(d${moins}${vT})${NB}/${NB}v`] },
+      { tA: 3, tB: 3, txt: [`R reçoit les bips à t${sb(1)} et t${sb(3)} : la période reçue est la durée entre deux réceptions.`,
+        `T${sb('R')}${eg}t${sb(3)}${moins}t${sb(1)}`, `T${sb('R')}${eg}T${sb('E')}${NB}+${NB}(d${moins}${vT})${NB}/${NB}v${moins}d${NB}/${NB}v`,
+        `T${sb('R')}${eg}T${sb('E')}${moins}${vT}${NB}/${NB}v`, `T${sb('R')}${eg}T${sb('E')}${fois}(v${moins}v${sb('E')})${NB}/${NB}v`] },
+      { tA: 3, tB: 3, txt: [`La fréquence reçue est l'inverse de la période reçue :`,
+        `f${sb('R')}${eg}1${NB}/${NB}T${sb('R')}${eg}(1${NB}/${NB}T${sb('E')})${fois}v${NB}/${NB}(v${moins}v${sb('E')})`,
+        `<span class="od-encadre">f${sb('R')}${eg}f${sb('E')}${fois}v${NB}/${NB}(v${moins}v${sb('E')})</span>`,
+        `v${moins}v${sb('E')}${NB}<${NB}v, donc f${sb('R')}${NB}>${NB}f${sb('E')} : le son reçu est plus aigu.`] },
     ];
     // instants de la démonstration (unités du dessin : v = 1 px par unité de temps)
     const DM = { vR: .35 };          // v_E / v
@@ -621,28 +628,36 @@
         const a = Math.min(1.2, Math.asin(Math.min(1, 30 / r)));
         return `<path d="M${OD.f1(cx + r * Math.cos(a))},${OD.f1(cy - r * Math.sin(a))} A${OD.f1(r)},${OD.f1(r)} 0 0 1 ${OD.f1(cx + r * Math.cos(a))},${OD.f1(cy + r * Math.sin(a))}" fill="none" stroke="${c}" stroke-width="2.4"/>`;
       };
+      const T = (x, y, t, o) => txt(x, y, OD.ecr(t), o);
       let s = '';
       // ligne du haut : t = 0 et le premier bip
-      s += txt(8, y1 - 52, `t${NB}=${NB}0`, { t: 13, g: 800, c: OD.ENCRE });
+      s += T(8, y1 - 52, 't = 0', { t: 13, g: 800, c: OD.ENCRE });
       s += `<line x1="20" y1="${y1}" x2="${w - 10}" y2="${y1}" stroke="${OD.ENCRE2}" stroke-width="1.4"/>` + boite(xr, y1, C2.R, 'R');
       s += boite(x0, y1, C2.E, 'E');
       // premier front : de x0, rayon tau (jusqu'à t1)
       if (et === 1 && tau < t1 - .5) s += arc(x0, y1 - 10, tau, C2.onde);
-      if (et >= 1 && tau >= t1 - .5) s += fl(x0 + 12, y1 - 40, xr - 12, y1 - 40, C2.onde, { double: true, ep: 1.6, lt: 8 }) + txt((x0 + xr) / 2, y1 - 46, `d${NB}=${NB}v${NB}×${NB}` + sub('t', '1'), { a: 'middle', t: 13, g: 700, c: C2.onde });
-      // ligne du bas : t = t2, E a avancé, second bip
+      if (et >= 1 && tau >= t1 - .5) {
+        s += fl(x0 + 12, y1 - 40, xr - 12, y1 - 40, C2.onde, { double: true, ep: 1.6, lt: 8 }) + T((x0 + xr) / 2, y1 - 46, 'd', { a: 'middle', t: 14, g: 800, c: C2.onde });
+        s += T(xr + 12, y1 + 20, '1^{er} bip reçu : t_1 = d / v', { a: 'end', t: 12, g: 700, c: C2.R });
+      }
+      // ligne du bas : t = t2 = T_E, E a avancé, second bip
       if (et >= 2) {
         const xE2 = x0 + DM.vR * Math.min(tau, t2), x2f = x0 + DM.vR * t2;
-        s += txt(8, y2 - 52, `t${NB}=${NB}` + sub('t', '2'), { t: 13, g: 800, c: OD.ENCRE });
+        s += T(8, y2 - 52, 't = t_2 = T_E', { t: 13, g: 800, c: OD.ENCRE });
         s += `<line x1="20" y1="${y2}" x2="${w - 10}" y2="${y2}" stroke="${OD.ENCRE2}" stroke-width="1.4"/>` + boite(xr, y2, C2.R, 'R') + boite(et === 2 ? xE2 : x2f, y2, C2.E, 'E');
         s += `<line x1="${x0}" y1="${y1}" x2="${x0}" y2="${y2 + 34}" stroke="${OD.ENCRE3}" stroke-dasharray="4 4"/>`;
         if (et > 2 || tau >= t2 - .5) {
           s += `<line x1="${OD.f1(x2f)}" y1="${y2}" x2="${OD.f1(x2f)}" y2="${y2 + 34}" stroke="${OD.ENCRE3}" stroke-dasharray="4 4"/>`;
-          s += fl(x0, y2 + 30, x2f, y2 + 30, C2.E, { double: true, ep: 1.8, lt: 7 }) + txt((x0 + x2f) / 2, y2 + 48, sub('d', 'E') + `=${NB}` + sub('v', 'E') + `×${NB}` + sub('t', '2'), { a: 'middle', t: 12, g: 700, c: C2.E });
+          s += fl(x0, y2 + 30, x2f, y2 + 30, C2.E, { double: true, ep: 1.8, lt: 7 }) + T((x0 + x2f) / 2, y2 + 48, 'v_E × T_E', { a: 'middle', t: 12, g: 700, c: C2.E });
         }
         if (et >= 3) {
           if (et === 3 && tau < t3 - .5) s += arc(x2f, y2 - 10, Math.max(0, tau - t2), C2.onde);
-          if (tau >= t3 - .5) s += fl(x2f + 12, y2 - 40, xr - 12, y2 - 40, C2.dist, { double: true, ep: 1.8, lt: 8 }) + txt((x2f + xr) / 2, y2 - 46, `d${NB}−${NB}` + sub('d', 'E') + `=${NB}v${NB}×${NB}(` + sub('t', '3') + `−${NB}` + sub('t', '2') + ')', { a: 'middle', t: 13, g: 800, c: C2.dist });
+          if (tau >= t3 - .5) {
+            s += fl(x2f + 12, y2 - 40, xr - 12, y2 - 40, C2.dist, { double: true, ep: 1.8, lt: 8 }) + T((x2f + xr) / 2, y2 - 46, 'd − v_E × T_E', { a: 'middle', t: 13, g: 800, c: C2.dist });
+            s += T(xr + 12, y2 + 20, '2^{e} bip reçu : t_3 = T_E + (d − v_E × T_E) / v', { a: 'end', t: 12, g: 700, c: C2.R });
+          }
         }
+        if (et >= 4) s += T(w / 2, y2 + 72, 'période reçue : T_R = t_3 − t_1', { a: 'middle', t: 14, g: 800, c: OD.ENCRE });
       }
       demoFig.innerHTML = `<svg class="od-sim-svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Schéma de la démonstration, étape ${et + 1} sur ${ETAPES.length}">${s}</svg>`;
     }
@@ -661,7 +676,7 @@
     function fizReg() {
       const z = $('fizReg');
       if (E.mystere != null) {
-        z.innerHTML = `<div class="callout-accent od-sim-msg-in"><p><b>Galaxie inconnue.</b> Mesure λ de la raie Hα (656,3${NB}nm au laboratoire) avec le curseur.</p></div>
+        z.innerHTML = `<div class="callout-accent od-sim-msg-in"><p><b>Galaxie inconnue.</b> Mesure λ de la raie Hα (656,3${NB}nm au laboratoire) avec le curseur.</p><p>Donnée : v<sub>r</sub>${NB}=${NB}c${NB}×${NB}Δλ${NB}/${NB}λ<sub>E</sub>, avec Δλ${NB}=${NB}λ<sub>R</sub>${NB}−${NB}λ<sub>E</sub> et c${NB}=${NB}3,00${NB}×${NB}10<sup>5</sup>${NB}km/s.</p></div>
           <button type="button" class="btn-small" data-a="fizRetour">Revenir au réglage libre</button>`;
         $('fizRetour').onclick = () => { E.mystere = null; fizReg(); fizRep(); fizDessiner(); };
       } else {
