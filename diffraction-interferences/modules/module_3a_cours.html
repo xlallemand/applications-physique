@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : l'interfrange — Diffraction et interférences</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="di.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="di.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 3 · COURS 1 / 3</span>
+    <h2 class="er-titre">L'interfrange</h2>
+    <p class="er-contexte">Les franges d'Young sont régulièrement espacées : leur écart, l'<b>interfrange</b>, dépend de λ, de D et de l'écart a entre les fentes.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 3a : l'interfrange.
+   1. Définition de i ; mesure sur plusieurs interfranges (on divise) ;
+      exemple : 5i = 13,0 mm → i = 2,6 mm ; « À toi » : mesure.
+   2. i = λD / a (pas à connaître, à savoir utiliser) ; exemple :
+      650 nm, a = 0,50 mm, D = 2,00 m → i = 2,6 mm ; « À toi » : i, puis λ,
+      influence des paramètres.
+   Valeurs vérifiées par un script.
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { fmt, sci, proche, fr, demo, CALC, o, figFranges } = DI;
+const c = h => `<span class="c">${h}</span>`;
+
+/* ---------- 1. Définition et mesure ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. L\'interfrange i');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Définition.</b> L'<b>interfrange</b> i est la distance entre les milieux de deux franges brillantes consécutives (ou de deux franges sombres consécutives).</p></div>
+      ${figFranges({ marque: 'plusieurs' })}
+      <div class="cle"><p><b class="cle-titre">Mesure.</b> i est petit (quelques millimètres)${' '}: pour être plus précis, on mesure la distance L couvrant <b>plusieurs interfranges</b> (n interfranges), puis on divise${' '}:</p><p class="crs-formule">i = ${fr('L', 'n')}</p>
+        <p>Attention${' '}: entre 6 franges brillantes, il y a 5 interfranges.</p></div>
+    </div>
+    ${exemple(`<p>Sur l'écran, on mesure L = 13,0 mm entre les milieux de deux franges brillantes séparées par 5 interfranges.</p>
+      ${demo(['i = ' + fr('L', 'n'), '= ' + fr('13,0', '5'), `= ${c('2,6 mm')}`])}`)}`);
+  const n = hasard([4, 5, 6, 8, 10]), i = hasard([1.8, 2.2, 2.4, 3.2]), L = +(n * i).toFixed(1);
+  c_.aToi(carte, [
+    { titre: 'Mesurer i', enonce: `<p>On compte ${n + 1} franges brillantes${' '}; entre les milieux de la première et de la dernière, on mesure L = ${fmt(L)} mm.</p>`,
+      parties: [{ type: 'nombre', q: 'Calcule l\'interfrange.', label: 'i =', valeur: i, rel: .01, signe: false, unite: 'mm' + CALC,
+        diag: x => (proche(x, L / (n + 1), .01) ? `${n + 1} franges brillantes : ${n} interfranges seulement.` : proche(x, L, .01) ? 'Divise L par le nombre d\'interfranges.' : 'i = L / n, n nombre d\'interfranges.'),
+        solution: demo([`${n + 1} franges brillantes : n = ${n} interfranges`, 'i = ' + fr('L', 'n'), '= ' + fr(fmt(L), String(n)), `= ${c(fmt(i) + ' mm')}`]) }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. i = λD / a ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Relation i = λD / a');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">À savoir utiliser</b> (pas à connaître). Pour des fentes d'Young distantes de a, éclairées par un laser de longueur d'onde λ, l'écran étant à la distance D${' '}:</p>
+        <p class="crs-formule">i = ${fr('λD', 'a')}</p><p>i, λ, D et a en m.</p></div>
+      <p>L'interfrange augmente avec λ et avec D${' '}; il diminue quand on écarte les fentes (a plus grand).</p>
+    </div>
+    ${exemple(`<p>Laser rouge λ = 650 nm, fentes distantes de a = 0,50 mm, écran à D = 2,00 m.</p>
+      ${demo(['i = ' + fr('λD', 'a'), '= ' + fr('650 × 10<sup>−9</sup> × 2,00', '0,50 × 10<sup>−3</sup>'), '= 2,6 × 10<sup>−3</sup> m', `= ${c('2,6 mm')}`])}`)}`);
+  const [nm, amm, D] = hasard([[532, 0.40, 1.5], [633, 0.30, 2.0], [450, 0.25, 2.0], [650, 0.20, 1.2]]), i = nm * 1e-9 * D / (amm * 1e-3) * 1e3;
+  const [a2, D2, i2] = hasard([[0.40, 1.50, 2.4], [0.30, 2.00, 4.2], [0.50, 2.50, 2.5]]), l2 = a2 * 1e-3 * i2 * 1e-3 / D2 * 1e9;
+  c_.aToi(carte, [
+    { titre: 'Calculer i', enonce: `<p>λ = ${nm} nm, a = ${fmt(amm, 2)} mm, D = ${fmt(D, 2)} m.</p>`,
+      parties: [{ type: 'nombre', q: 'Calcule l\'interfrange, en mm.', label: 'i =', valeur: i, dec: 1, rel: .015, signe: false, unite: 'mm' + CALC,
+        diag: x => (proche(x, i / 1000, .03) ? 'Ce résultat est en mètres : donne i en mm.' : proche(x, amm * 1e-3 / (nm * 1e-9 * D) / 1e3, .05) ? 'i = λD / a : a au dénominateur.' : 'i = λD / a, avec λ et a en mètres.'),
+        solution: demo(['i = ' + fr('λD', 'a'), '= ' + fr(`${nm} × 10<sup>−9</sup> × ${fmt(D, 2)}`, `${fmt(amm, 2)} × 10<sup>−3</sup>`), `≈ ${sci(i / 1000, 2)} m`, `= ${c(fmt(+i.toPrecision(2)) + ' mm')}`]) }] },
+    { titre: 'Retrouver λ', enonce: `<p>Avec a = ${fmt(a2, 2)} mm et D = ${fmt(D2, 2)} m, on mesure i = ${fmt(i2)} mm.</p>`,
+      parties: [{ type: 'nombre', q: 'Calcule la longueur d\'onde, en nm.', label: 'λ =', valeur: l2, dec: 0, rel: .015, signe: false, unite: 'nm' + CALC,
+        diag: x => (proche(x, l2 * 1e-9, .03) ? 'Ce résultat est en mètres : donne λ en nm.' : 'i = λD / a ⟺ λ = a × i / D.'),
+        solution: demo(['i = ' + fr('λD', 'a'), '⟺ λ = ' + fr('a × i', 'D'), '= ' + fr(`${fmt(a2, 2)} × 10<sup>−3</sup> × ${fmt(i2)} × 10<sup>−3</sup>`, fmt(D2, 2)), `= ${sci(l2 * 1e-9, 2)} m`, `= ${c(fmt(Math.round(l2)) + ' nm')}`]) }] },
+    { titre: 'Écarter les fentes', parties: [{ type: 'choix', q: 'On écarte les deux fentes (a double). L\'interfrange :', melanger: false,
+        options: [o('div', 'est divisé par 2'), o('mul', 'double'), o('pareil', 'ne change pas')], bonne: 'div',
+        indices: { mul: 'i = λD / a : a est au dénominateur.', pareil: 'i = λD / a dépend de a.' },
+        solution: '<p>i = λD / a : si a double, i est divisé par 2.</p>' }] },
+  ]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p><b>Interfrange</b> i${' '}: distance entre deux franges brillantes (ou sombres) consécutives. On mesure plusieurs interfranges et on divise${' '}: i = L / n.</p></div>
+    <div class="cle"><p class="crs-formule">i = ${fr('λD', 'a')}</p><p>à savoir utiliser (pas à connaître)${' '}; toutes les longueurs en m.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3b_cours.html">Cours suivant : établir i = λD / a →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#interfrange">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+DI.menu('module_3a_cours');
+</script>
+</body>
+</html>

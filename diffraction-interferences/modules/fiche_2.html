@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : fiche récapitulative — Diffraction et interférences</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="di.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="di.js"></script>
+<script src="figures.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 2 : une section par sous-module de cours (ancres du PLAN) */
+const { fr, figChemins, figTemporel, figCuve, figYoung, figFranges } = DI;
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 2 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Interférences et différence de marche</h2></div>
+
+  <section class="er-card" id="marche">
+    <h3 class="cours-titre">Sources synchrones et différence de marche</h3>
+    <div class="cle"><p><b>Sources synchrones</b>${' '}: même fréquence, émission en même temps. Lumière${' '}: deux fentes éclairées par le même laser${' '}; son${' '}: deux haut-parleurs sur le même générateur.</p></div>
+    <div class="cle"><p class="som-formule">δ = S<sub>2</sub>M − S<sub>1</sub>M</p><p>différence de marche (m), à comparer à λ.</p></div>
+    <div class="di-fiche-fig">${figChemins(1.5)}</div>
+  </section>
+
+  <section class="er-card" id="conditions">
+    <h3 class="cours-titre">Interférences constructives ou destructives</h3>
+    <div class="cle"><p>Sources en phase, k entier relatif${' '}:</p><p><b>δ = kλ</b>${' '}: ondes en phase en M, interférences <b>constructives</b>${' '};</p><p><b>δ = (k + ½)λ</b>${' '}: opposition de phase, interférences <b>destructives</b>.</p></div>
+    <div class="som-fiche-figs deux">${figTemporel(1)}${figTemporel(0.5)}</div>
+  </section>
+
+  <section class="er-card" id="young">
+    <h3 class="cours-titre">Cuve à ondes et fentes d'Young</h3>
+    <div class="cle"><p>Cuve à ondes${' '}: lignes agitées (constructives) et lignes immobiles (destructives).</p>
+      <p>Fentes d'Young${' '}: franges brillantes (constructives) et sombres (destructives), dans la tache de diffraction d'une fente.</p></div>
+    <div class="som-fiche-figs deux">${figCuve({ flotteurs: false })}${figYoung()}</div>
+    <div class="di-fiche-fig">${figFranges({ n: 14 })}</div>
+  </section>
+
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_2a_cours.html">Revoir le cours</a>
+    <a class="btn-primary" style="text-decoration:none" href="module_2_questions.html">Questions sur les interférences</a></div>`;
+DI.menu('fiche_2');
+</script>
+</body>
+</html>

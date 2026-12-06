@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : sources synchrones et différence de marche — Diffraction et interférences</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="di.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="di.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · COURS 1 / 3</span>
+    <h2 class="er-titre">Sources synchrones et différence de marche</h2>
+    <p class="er-contexte">Deux ondes qui se rencontrent s'ajoutent. Avec deux <b>sources synchrones</b>, le résultat en un point M dépend de la <b>différence de marche</b> δ.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 2a : sources synchrones et différence de marche.
+   1. Superposition de deux ondes ; sources synchrones (même fréquence,
+      émission en même temps) : deux haut-parleurs reliés au même
+      générateur, deux fentes éclairées par le même laser ; « question
+      classique » (ex. 8 q. 1, ex. 9 q. 6) ; « À toi » : QCM.
+   2. Différence de marche δ = S₂M − S₁M (figure du cours, page 5) ;
+      exemple : S₁M = 12,0 cm, S₂M = 15,5 cm, λ = 1,0 cm → δ = 3,5 cm = 3,5λ ;
+      « À toi » : δ, puis δ / λ.
+   Valeurs vérifiées par un script.
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { fmt, proche, fr, demo, o, rLambda, figChemins } = DI;
+const c = h => `<span class="c">${h}</span>`;
+
+/* ---------- 1. Sources synchrones ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Sources synchrones');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Quand deux ondes se rencontrent en un point, leurs perturbations s'ajoutent (puis chaque onde continue son chemin)${' '}: c'est la <b>superposition</b>. Si les deux ondes sont produites par des sources synchrones, on observe des <b>interférences</b>${' '}: des zones où l'onde est renforcée et d'autres où elle s'annule, toujours aux mêmes endroits.</p>
+      <div class="cle"><p><b class="cle-titre">Définition.</b> Deux sources sont <b>synchrones</b> si elles émettent des ondes de <b>même fréquence</b>, <b>en même temps</b> (avec un décalage constant).</p></div>
+      <ul class="er-liste"><li>Deux haut-parleurs reliés au <b>même générateur</b> sont synchrones.</li>
+        <li>Deux sources de lumière ne sont synchrones que si elles viennent du <b>même laser</b> (deux fentes éclairées par un seul laser). Deux lampes, ou deux lasers différents, ne le sont pas.</li></ul>
+    </div>
+    ${exemple(`<p><b>Question classique.</b> «${' '}Comment obtenir deux sources lumineuses synchrones${' '}?${' '}»</p>
+      <p>On éclaire deux fentes (ou deux trous) avec le même laser${' '}: chaque fente diffracte la lumière et se comporte comme une source${' '}; les deux sources viennent de la même onde, elles sont synchrones.</p>`)}`);
+  const [q, bonne] = hasard([
+    ['Deux haut-parleurs branchés sur le même générateur basse fréquence :', 'oui'],
+    ['Deux lasers identiques, allumés en même temps :', 'non'],
+    ['Deux fentes éclairées par le même laser :', 'oui'],
+    ['Deux lampes de poche identiques :', 'non']]);
+  c_.aToi(carte, [
+    { titre: 'Synchrones ou non ?', parties: [{ type: 'choix', q, melanger: false,
+        options: [o('oui', 'sources synchrones'), o('non', 'sources non synchrones')], bonne,
+        indices: { oui: 'Deux sources de lumière distinctes ne sont pas synchrones : il faut qu\'elles viennent du même laser.', non: 'Elles émettent à la même fréquence, en même temps : elles viennent d\'une même source.' },
+        solution: '<p>Synchrones : même générateur, ou même laser.</p>' }] },
+    { titre: 'Définition', parties: [{ type: 'choix', q: 'Deux sources synchrones émettent des ondes :', colonne: true, melanger: false,
+        options: [o('ok', 'de même fréquence, en même temps'), o('amp', 'de même amplitude'), o('dir', 'dans la même direction')], bonne: 'ok',
+        indices: { amp: 'L\'amplitude peut être différente : c\'est la fréquence et le moment d\'émission qui comptent.', dir: 'La direction n\'intervient pas dans la définition.' },
+        solution: '<p>Synchrones : même fréquence et émission en même temps.</p>' }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Différence de marche ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Différence de marche δ');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Deux sources synchrones S<sub>1</sub> et S<sub>2</sub> émettent en même temps. Pour arriver en M, l'onde issue de S<sub>2</sub> parcourt S<sub>2</sub>M et l'onde issue de S<sub>1</sub> parcourt S<sub>1</sub>M.</p>
+      ${figChemins(1.5)}
+      <div class="cle"><p><b class="cle-titre">Définition.</b> La <b>différence de marche</b> en M est la différence des distances parcourues (différence de chemin optique)${' '}:</p>
+        <p class="crs-formule">δ = S<sub>2</sub>M − S<sub>1</sub>M</p><p>δ en m. La portion en plus (en violet) est parcourue par une seule des deux ondes.</p></div>
+      <p>On compare δ à λ${' '}: ici δ = 1,5λ${' '}; en M, les deux ondes arrivent décalées d'une longueur d'onde et demie.</p>
+    </div>
+    ${exemple(`<p>À la surface de l'eau (λ = 1,0 cm), un point M est à S<sub>1</sub>M = 12,0 cm et S<sub>2</sub>M = 15,5 cm. Calcule δ et compare-le à λ.</p>
+      ${demo(['δ = S<sub>2</sub>M − S<sub>1</sub>M', '= 15,5 − 12,0', '= 3,5 cm', '> on divise par λ :', fr('δ', 'λ') + ' = ' + fr('3,5', '1,0') + ' = 3,5', `donc ${c('δ = 3,5λ')}`])}`)}`);
+  const lam = hasard([0.8, 1.2, 1.5, 2.0]), r = hasard([1, 1.5, 2, 2.5, 3]), d1 = hasard([10, 12, 14]), d2 = +(d1 + r * lam).toFixed(1), del = d2 - d1;
+  c_.aToi(carte, [
+    { titre: 'Calculer δ', enonce: `<p>À la surface de l'eau, λ = ${fmt(lam)} cm. Un point M est à S<sub>1</sub>M = ${fmt(d1)} cm et S<sub>2</sub>M = ${fmt(d2)} cm.</p>`,
+      parties: [
+        { type: 'nombre', q: 'Calcule la différence de marche δ.', label: 'δ =', valeur: del, tol: .01, signe: true, unite: 'cm',
+          diag: x => (proche(x, -del, .01) ? 'δ = S<sub>2</sub>M − S<sub>1</sub>M, dans cet ordre.' : proche(x, d1 + d2, .01) ? 'C\'est une différence, pas une somme.' : 'δ = S<sub>2</sub>M − S<sub>1</sub>M.'),
+          solution: demo(['δ = S<sub>2</sub>M − S<sub>1</sub>M', `= ${fmt(d2)} − ${fmt(d1)}`, `= ${c(fmt(del) + ' cm')}`]) },
+        { type: 'nombre', q: 'Combien de longueurs d\'onde δ contient-il ?', label: 'δ / λ =', valeur: r, tol: .01, signe: false, unite: '',
+          diag: x => (proche(x, lam / del, .02) ? 'On divise δ par λ, pas l\'inverse.' : 'Calcule δ / λ.'),
+          solution: demo([fr('δ', 'λ') + ' = ' + fr(fmt(del), fmt(lam)), `= ${fmt(r)}`, `donc ${c('δ = ' + rLambda(r))}`]) }] },
+  ]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p><b>Sources synchrones</b> : même fréquence, émission en même temps. Lumière${' '}: deux fentes ou deux trous éclairés par le même laser.</p></div>
+    <div class="cle"><p class="crs-formule">δ = S<sub>2</sub>M − S<sub>1</sub>M</p><p>différence de marche en M (m)${' '}; on la compare à λ.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2b_cours.html">Cours suivant : interférences constructives ou destructives →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#marche">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+DI.menu('module_2a_cours');
+</script>
+</body>
+</html>

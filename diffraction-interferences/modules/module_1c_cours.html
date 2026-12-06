@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : exploiter une droite θ = f(1/a) — Diffraction et interférences</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="di.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="di.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 1 · COURS 3 / 4</span>
+    <h2 class="er-titre">Exploiter une droite θ = f(1/a)</h2>
+    <p class="er-contexte">Avec plusieurs fentes et un même laser, θ est proportionnel à 1/a : le coefficient directeur de la droite donne la <b>longueur d'onde</b>.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 1c : exploiter une droite θ = f(1/a).
+   1. θ = λ × (1/a) : droite passant par l'origine, coefficient directeur λ
+      (comme une droite d'étalonnage) ; application 1 du cours : D = 1,50 m,
+      y = 6,3 × 10⁻⁷ x → λ = 630 nm ; « À toi » : λ lue sur une droite.
+   2. ℓ = 2λD × (1/a) : coefficient k = 2λD, λ = k / (2D) ;
+      exemple : k = 2,6 × 10⁻⁶ m², D = 2,00 m → 650 nm ; « À toi ».
+   Valeurs vérifiées par un script.
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { fmt, sci, proche, fr, demo, CALC, o, figDroite } = DI;
+const c = h => `<span class="c">${h}</span>`;
+const graphe = (lam, opts) => figDroite(Object.assign({ pts: [0.25, 0.5, 1.0, 1.5, 2.0].map(x => [x, lam * 1e-9 * x * 1e4 * 1e3]), k: lam * 1e-9 * 1e4 * 1e3, xmax: 2.5, ymax: 16,
+  fx: x => fmt(x), fy: y => fmt(y), xlab: '1/a (× 10⁴ m⁻¹)', ylab: 'θ (× 10⁻³ rad)' }, opts));
+
+/* ---------- 1. θ = f(1/a) ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. La droite θ = f(1/a)');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>On mesure θ pour plusieurs fentes de largeurs a différentes, avec le même laser. On trace θ en fonction de 1/a.</p>
+      <div class="cle"><p>θ = ${fr('λ', 'a')} = λ × ${fr('1', 'a')}${' '}: θ est <b>proportionnel</b> à 1/a.</p>
+        <p>Le graphique θ = f(1/a) est une <b>droite qui passe par l'origine</b>, de coefficient directeur <b>λ</b>.</p></div>
+      <p>C'est la même exploitation qu'une droite d'étalonnage (chapitre «${' '}Méthodes physiques d'analyse${' '}»)${' '}: la modélisation (régression linéaire à la calculatrice ou au tableur) donne une équation y = k x${' '}; on identifie k à λ.</p>
+    </div>
+    ${exemple(`<p>Avec un écran à D = 1,50 m, on a tracé θ = f(1/a)${' '}; la modélisation donne y = 6,3 × 10<sup>−7</sup> x. Quelle est la longueur d'onde du laser${' '}?</p>
+      ${graphe(630, { eq: 'y = 6,3 × 10⁻⁷ x' })}
+      ${demo(['θ = λ × ' + fr('1', 'a') + '  et  y = 6,3 × 10<sup>−7</sup> x', '> on identifie le coefficient directeur :', `λ = 6,3 × 10<sup>−7</sup> m = ${c('630 nm')}`])}`)}`);
+  const lam = hasard([520, 532, 600, 650]), pt = 2.0, th = lam * 1e-9 * pt * 1e4;
+  c_.aToi(carte, [
+    { titre: 'Lire λ sur la droite', enonce: `<p>La droite θ = f(1/a) obtenue avec un laser passe par l'origine et par le point (1/a = ${fmt(pt)} × 10<sup>4</sup> m<sup>−1</sup>${' '}; θ = ${sci(th, 3)} rad).</p>${graphe(lam)}`,
+      parties: [{ type: 'nombre', q: 'Calcule la longueur d\'onde du laser, en nm.', label: 'λ =', valeur: lam, rel: .01, signe: false, unite: 'nm' + CALC,
+        diag: x => (proche(x, lam * 1e-9, .02) ? 'Ce résultat est en mètres : donne λ en nm (1 nm = 10<sup>−9</sup> m).' : proche(x, 1 / (lam * 1e-9), .02) || proche(x, 1e9 / lam, .02) ? 'Le coefficient directeur est θ ÷ (1/a), pas l\'inverse.' : 'λ est le coefficient directeur : θ ÷ (1/a).'),
+        solution: demo(['λ = ' + fr('θ', '1/a'), '= ' + fr(sci(th, 3), `${fmt(pt)} × 10<sup>4</sup>`), `= ${sci(lam * 1e-9, 2)} m`, `= ${c(lam + ' nm')}`]) }] },
+    { titre: 'Autre laser', parties: [{ type: 'choix', q: 'Avec un laser de plus grande longueur d\'onde, la droite θ = f(1/a) :', colonne: true, melanger: false,
+        options: [o('raide', 'est plus pentue'), o('moins', 'est moins pentue'), o('meme', 'ne change pas')], bonne: 'raide',
+        indices: { moins: 'Le coefficient directeur est λ : il augmente.', meme: 'Le coefficient directeur est λ : il dépend du laser.' },
+        solution: '<p>Le coefficient directeur est λ : plus λ est grande, plus la droite est pentue.</p>' }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. ℓ = f(1/a) ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. La droite ℓ = f(1/a)');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>On peut aussi tracer directement la largeur ℓ de la tache centrale en fonction de 1/a.</p>
+      <div class="cle"><p>ℓ = ${fr('2λD', 'a')} = 2λD × ${fr('1', 'a')}${' '}: droite passant par l'origine, de coefficient directeur <b>k = 2λD</b>.</p>
+        <p class="crs-formule">λ = ${fr('k', '2D')}</p></div>
+    </div>
+    ${exemple(`<p>Avec D = 2,00 m, la modélisation de ℓ = f(1/a) donne k = 2,6 × 10<sup>−6</sup> m². Calcule λ.</p>
+      ${demo(['k = 2λD', '⟺ λ = ' + fr('k', '2D'), '= ' + fr('2,6 × 10<sup>−6</sup>', '2 × 2,00'), `= ${c('6,5 × 10<sup>−7</sup> m = 650 nm')}`])}`)}`);
+  const [k, D] = hasard([[2.0e-6, 1.5], [3.2e-6, 2.5], [1.9e-6, 1.5], [2.1e-6, 2.0]]), lam = k / (2 * D) * 1e9;
+  c_.aToi(carte, [
+    { titre: 'λ à partir de k', enonce: `<p>L'écran est à D = ${fmt(D, 2)} m. La droite ℓ = f(1/a) a pour coefficient directeur k = ${sci(k, 2)} m².</p>`,
+      parties: [{ type: 'nombre', q: 'Calcule λ, en nm.', label: 'λ =', valeur: lam, dec: 0, rel: .015, signe: false, unite: 'nm' + CALC,
+        diag: x => (proche(x, lam * 2, .03) ? 'k = 2λD : divise par 2D, pas seulement par D.' : proche(x, lam * 1e-9, .03) ? 'Ce résultat est en mètres : donne λ en nm.' : 'λ = k / (2D).'),
+        solution: demo(['λ = ' + fr('k', '2D'), '= ' + fr(sci(k, 2), `2 × ${fmt(D, 2)}`), `≈ ${sci(lam * 1e-9, 3)} m`, `≈ ${c(fmt(Math.round(lam)) + ' nm')}`]) }] },
+  ]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>θ = λ × ${fr('1', 'a')}${' '}: la droite θ = f(1/a) passe par l'origine, son coefficient directeur est <b>λ</b>.</p></div>
+    <div class="cle"><p>ℓ = 2λD × ${fr('1', 'a')}${' '}: coefficient directeur k = 2λD, donc λ = ${fr('k', '2D')}.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1d_cours.html">Cours suivant : lumière blanche et applications →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#droite">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+DI.menu('module_1c_cours');
+</script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : interférences constructives ou destructives — Diffraction et interférences</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="di.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="di.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · COURS 2 / 3</span>
+    <h2 class="er-titre">Interférences constructives ou destructives</h2>
+    <p class="er-contexte">Selon δ, les deux ondes arrivent en M en phase ou en opposition de phase : elles se renforcent ou s'annulent.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 2b : interférences constructives ou destructives.
+   1. Conditions (sources en phase) établies avec les graphiques temporels :
+      δ = kλ → en phase, constructives ; δ = (k + ½)λ → opposition de phase,
+      destructives ; réponse type ; « À toi » : grille.
+   2. Utiliser les conditions : λ = v / f, δ / λ, conclusion ; exemple :
+      λ = 1,2 cm, δ = 3,6 cm (3λ) et 3,0 cm (2,5λ) ; « À toi » : ultrasons
+      40 kHz, v = 340 m/s → λ = 8,5 mm.
+   Valeurs vérifiées par un script.
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { fmt, proche, fr, demo, o, versCours, rLambda, figTemporel } = DI;
+const c = h => `<span class="c">${h}</span>`;
+
+/* ---------- 1. Conditions ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Constructives ou destructives : les conditions');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Les deux sources sont en phase. En M, l'onde issue de S<sub>2</sub> a parcouru δ de plus${' '}: elle arrive en retard sur l'onde issue de S<sub>1</sub>.</p>
+      <div class="di-figs2"><div><p><b>δ = λ</b>${' '}: retard d'une période, les deux ondes sont <b>en phase</b>${' '}; la somme a une amplitude maximale.</p>${figTemporel(1)}</div>
+        <div><p><b>δ = 0,5λ</b>${' '}: retard d'une demi-période, les deux ondes sont <b>en opposition de phase</b>${' '}; la somme est nulle (amplitudes égales).</p>${figTemporel(0.5)}</div></div>
+      <div class="cle"><p><b class="cle-titre">Interférences constructives</b> en M${' '}: les ondes arrivent en phase.</p><p class="crs-formule">δ = kλ  (k entier relatif)</p></div>
+      <div class="cle"><p><b class="cle-titre">Interférences destructives</b> en M${' '}: les ondes arrivent en opposition de phase (décalées d'une demi-longueur d'onde).</p><p class="crs-formule">δ = (k + ½)λ  (k entier relatif)</p></div>
+    </div>
+    ${exemple(`<p><b>Réponse type</b> à «${' '}Donner les conditions d'interférences constructives et destructives${' '}»${' '}:</p>
+      <p>Les interférences sont constructives en M si les ondes y arrivent en phase, c'est-à-dire si la différence de marche est un multiple entier de la longueur d'onde${' '}: δ = kλ, avec k entier.</p>
+      <p>Elles sont destructives si les ondes arrivent en opposition de phase${' '}: δ = (k + ½)λ, avec k entier.</p>`)}`);
+  const lignes = DI.melanger([
+    { id: 'a', label: 'δ = 2λ', bonne: 'c' }, { id: 'b', label: 'δ = 1,5λ', bonne: 'd' }, { id: 'c', label: 'δ = 0', bonne: 'c' },
+    { id: 'd', label: 'δ = −0,5λ', bonne: 'd' }, { id: 'e', label: 'δ = 0,3λ', bonne: 'n' }, { id: 'f', label: 'δ = −3λ', bonne: 'c' }]).slice(0, 5);
+  c_.aToi(carte, [
+    { titre: 'Classer', parties: [versCours({ type: 'grille', q: 'Les sources sont en phase. Pour chaque point M, les interférences sont :', lignes,
+        options: [o('c', 'constructives'), o('d', 'destructives'), o('n', 'ni l\'un ni l\'autre')],
+        solution: '<p>δ multiple entier de λ (0, ±λ, ±2λ…) : constructives. δ = (k + ½)λ (±0,5λ, ±1,5λ…) : destructives. Sinon, ni l\'un ni l\'autre.</p>' })] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Utiliser les conditions ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Utiliser les conditions');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Méthode.</b></p><ol class="er-liste"><li>calculer λ si besoin (λ = v / f)${' '};</li><li>calculer δ = S<sub>2</sub>M − S<sub>1</sub>M${' '};</li><li>calculer δ / λ${' '}: entier → constructives${' '}; entier + 0,5 → destructives.</li></ol></div>
+    </div>
+    ${exemple(`<p>À la surface de l'eau, λ = 1,2 cm. En A, δ = 3,6 cm${' '}; en B, δ = 3,0 cm. Nature des interférences en A et en B${' '}?</p>
+      ${demo([`En A : ${fr('δ', 'λ')} = ${fr('3,6', '1,2')} = 3`, '> δ = 3λ, multiple entier de λ : les ondes arrivent en phase,', c('interférences constructives en A'), `En B : ${fr('δ', 'λ')} = ${fr('3,0', '1,2')} = 2,5`, '> δ = (2 + ½)λ : les ondes arrivent en opposition de phase,', c('interférences destructives en B')])}`)}`);
+  const f = hasard([40, 20, 25]), lam = 340 / (f * 1000) * 1000, r = hasard([2, 2.5, 3, 1.5]), del = r * lam;
+  c_.aToi(carte, [
+    { titre: 'Deux émetteurs d\'ultrasons', enonce: `<p>Deux émetteurs d'ultrasons, reliés au même générateur, émettent à f = ${f} kHz dans l'air (v = 340 m·s<sup>−1</sup>). En un point M, δ = ${fmt(del)} mm.</p>`,
+      parties: [
+        { type: 'nombre', q: 'Calcule la longueur d\'onde, en mm.', label: 'λ =', valeur: lam, rel: .01, signe: false, unite: 'mm' + DI.CALC,
+          diag: x => (proche(x, lam / 1000, .02) ? 'Ce résultat est en mètres : donne λ en mm.' : proche(x, 340 / f, .02) ? `La fréquence en hertz : ${f} kHz = ${f} × 10<sup>3</sup> Hz.` : 'λ = v / f.'),
+          solution: demo(['λ = ' + fr('v', 'f'), '= ' + fr('340', `${f} × 10<sup>3</sup>`), `= ${fmt(lam / 1000)} m`, `= ${c(fmt(lam) + ' mm')}`]) },
+        { type: 'choix', q: 'En M, les interférences sont :', melanger: false, options: [o('c', 'constructives'), o('d', 'destructives')], bonne: Number.isInteger(r) ? 'c' : 'd',
+          indice: `Calcule δ / λ = ${fmt(del)} / ${fmt(lam)}.`,
+          solution: demo([`${fr('δ', 'λ')} = ${fr(fmt(del), fmt(lam))} = ${fmt(r)}`, `δ = ${rLambda(r)} : ${Number.isInteger(r) ? 'ondes en phase, interférences constructives' : 'ondes en opposition de phase, interférences destructives'}`]) }] },
+  ]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Sources en phase${' '}:</p><p><b>δ = kλ</b>${' '}: ondes en phase en M, interférences <b>constructives</b>${' '};</p><p><b>δ = (k + ½)λ</b>${' '}: ondes en opposition de phase, interférences <b>destructives</b> (k entier relatif).</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2c_cours.html">Cours suivant : cuve à ondes et fentes d'Young →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#conditions">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+DI.menu('module_2b_cours');
+</script>
+</body>
+</html>

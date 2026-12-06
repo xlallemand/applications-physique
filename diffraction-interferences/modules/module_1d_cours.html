@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : lumière blanche et applications — Diffraction et interférences</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="di.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="di.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 1 · COURS 4 / 4</span>
+    <h2 class="er-titre">Lumière blanche et applications</h2>
+    <p class="er-contexte">En lumière blanche, chaque couleur est diffractée à sa façon. La diffraction explique aussi pourquoi on entend sans voir, et limite la lecture des disques optiques.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 1d : lumière blanche et applications.
+   1. Lumière blanche : chaque radiation donne sa figure (θ = λ / a plus
+      grand pour le rouge) ; centre blanc, bords irisés ; « À toi » : QCM.
+   2. Applications : son de 1 000 Hz (λ = 0,34 m) diffracté par une porte ;
+      DVD (650 nm, 1,3 µm) et BluRay (0,58 µm) ; « À toi ».
+   Valeurs vérifiées par un script.
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { fmt, proche, fr, demo, CALC, o, figTache } = DI;
+const c = h => `<span class="c">${h}</span>`;
+
+/* ---------- 1. Lumière blanche ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Diffraction en lumière blanche');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>La lumière blanche contient toutes les radiations visibles (de 400 nm à 800 nm environ). Chaque radiation donne sa propre figure de diffraction, avec θ = λ / a${' '}: les figures se superposent.</p>
+      <div class="di-figs2">${figTache('fente', { largeur: 300 })}${figTache('fente', { largeur: 300, blanche: true })}</div>
+      <div class="cle"><p>Au centre, toutes les radiations se superposent${' '}: la tache est <b>blanche</b>. Sur les bords, la figure est <b>colorée</b> (irisée)${' '}: la tache du bleu (λ petit, θ petit) est moins large que celle du rouge (λ grand, θ grand).</p></div>
+    </div>
+    ${exemple('<p>Le bord de la tache centrale est bleuté côté intérieur et rougeâtre côté extérieur : le rouge, de plus grande longueur d\'onde, est le plus diffracté.</p>')}`);
+  c_.aToi(carte, [
+    { titre: 'La plus diffractée', parties: [{ type: 'choix', q: 'En lumière blanche, quelle radiation donne la tache centrale la plus large ?', melanger: false,
+        options: [o('bleu', 'le bleu (450 nm)'), o('vert', 'le vert (530 nm)'), o('rouge', 'le rouge (650 nm)')], bonne: 'rouge',
+        indices: { bleu: 'θ = λ / a : la plus grande longueur d\'onde donne le plus grand angle.', vert: 'θ = λ / a : la plus grande longueur d\'onde donne le plus grand angle.' },
+        solution: '<p>θ = λ / a : le rouge, de plus grande longueur d\'onde, est le plus diffracté.</p>' }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Applications ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Applications');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Le son contourne les obstacles.</b> Un son de fréquence 1 000 Hz a une longueur d'onde de l'ordre de la largeur d'une porte${' '}: il est fortement diffracté. On entend quelqu'un parler dans la pièce voisine sans le voir.</p></div>
+      <div class="cle"><p><b class="cle-titre">Lecture des disques optiques.</b> Le faisceau laser est focalisé à travers une ouverture${' '}; la diffraction élargit la tache sur le disque et limite la taille des informations lisibles. Le DVD utilise un laser de 650 nm (ouverture de 1,3 µm)${' '}; le BluRay, un laser bleu de longueur d'onde plus petite (ouverture de 0,58 µm)${' '}: moins de diffraction, des informations plus petites, plus de données sur le disque.</p></div>
+    </div>
+    ${exemple(`<p>Calcule la longueur d'onde d'un son de 1 000 Hz dans l'air (c = 340 m·s<sup>−1</sup>).</p>
+      ${demo(['λ = ' + fr('c', 'f'), '= ' + fr('340', '1 000'), `= ${c('0,34 m')}`, '> c\'est l\'ordre de grandeur de la largeur d\'une porte (0,80 m) : la diffraction est marquée.'])}`)}`);
+  const f = hasard([200, 500, 2000, 5000]), lam = 340 / f;
+  c_.aToi(carte, [
+    { titre: 'Un autre son', enonce: `<p>Un son de fréquence ${fmt(f)} Hz se propage dans l'air (c = 340 m·s<sup>−1</sup>).</p>`,
+      parties: [{ type: 'nombre', q: 'Calcule sa longueur d\'onde.', label: 'λ =', valeur: lam, rel: .01, signe: false, unite: 'm' + CALC,
+        diag: x => (proche(x, f / 340, .02) || proche(x, f * 340, .02) ? 'λ = c / f.' : 'λ = c / f, avec c en m·s<sup>−1</sup> et f en Hz.'),
+        solution: demo(['λ = ' + fr('c', 'f'), '= ' + fr('340', fmt(f)), `= ${c(fmt(lam) + ' m')}`]) }] },
+    { titre: 'BluRay', parties: [{ type: 'choix', q: 'Pourquoi le lecteur BluRay utilise-t-il un laser bleu plutôt que rouge ?', colonne: true, melanger: false,
+        options: [o('ok', 'λ plus petite : moins de diffraction, tache plus fine'), o('plus', 'λ plus grande : plus de diffraction'), o('couleur', 'le bleu traverse mieux le disque')], bonne: 'ok',
+        indices: { plus: 'Le bleu a une longueur d\'onde plus petite que le rouge.', couleur: 'C\'est une question de diffraction : θ = λ / a.' },
+        solution: '<p>θ = λ / a : avec λ plus petite, la tache est plus fine et on lit des informations plus petites.</p>' }] },
+  ]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>En lumière blanche, chaque radiation donne sa figure (θ = λ / a)${' '}: tache centrale blanche, bords irisés, le rouge plus diffracté que le bleu.</p></div>
+    <div class="cle"><p>Applications${' '}: le son contourne les obstacles (λ de l'ordre du mètre)${' '}; une plus petite λ limite la diffraction (BluRay).</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1_questions.html">Questions sur la diffraction →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#blanche">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+DI.menu('module_1d_cours');
+</script>
+</body>
+</html>

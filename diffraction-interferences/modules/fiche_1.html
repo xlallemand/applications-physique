@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : fiche récapitulative — Diffraction et interférences</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="di.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="di.js"></script>
+<script src="figures.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 1 : une section par sous-module de cours (ancres du PLAN) */
+const { fr, figMontage, figTache, figTriangle } = DI;
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 1 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Diffraction</h2></div>
+
+  <section class="er-card" id="phenomene">
+    <h3 class="cours-titre">Le phénomène de diffraction</h3>
+    <div class="cle"><p><b>Diffraction</b> : changement de direction de propagation d'une onde au passage d'une petite ouverture ou d'un petit obstacle, <b>sans changement de f ni de λ</b>.</p>
+      <p>Marquée quand la taille a de l'obstacle n'est pas très grande devant λ${' '}; d'autant plus que a est petit.</p></div>
+    <div class="cle"><p>Fente ou fil${' '}: taches alignées perpendiculairement à l'objet${' '}; un fil donne la même figure qu'une fente de même largeur. Trou${' '}: tache ronde et anneaux.</p></div>
+    <div class="som-fiche-figs deux">${figTache('fente', { largeur: 300 })}${figTache('trou', { largeur: 300 })}</div>
+  </section>
+
+  <section class="er-card" id="angle">
+    <h3 class="cours-titre">Angle de diffraction</h3>
+    <div class="cle"><p class="som-formule">θ = ${fr('λ', 'a')}</p><p>θ en rad${' '}; λ et a en m. À connaître.</p></div>
+    <div class="cle"><p class="som-formule">θ = ${fr('d', 'D')} = ${fr('ℓ', '2D')}</p><p>petits angles (tan θ ≈ θ en rad)${' '}; d demi-largeur et ℓ = 2d largeur de la tache centrale, D distance objet-écran. À savoir retrouver. D'où ℓ = ${fr('2λD', 'a')}.</p></div>
+    <div class="som-fiche-figs deux">${figMontage()}${figTriangle()}</div>
+  </section>
+
+  <section class="er-card" id="droite">
+    <h3 class="cours-titre">Exploiter une droite θ = f(1/a)</h3>
+    <div class="cle"><p>θ = λ × ${fr('1', 'a')}${' '}: droite passant par l'origine, coefficient directeur <b>λ</b>.</p>
+      <p>ℓ = 2λD × ${fr('1', 'a')}${' '}: coefficient directeur k = 2λD, donc λ = ${fr('k', '2D')}.</p></div>
+  </section>
+
+  <section class="er-card" id="blanche">
+    <h3 class="cours-titre">Lumière blanche et applications</h3>
+    <div class="cle"><p>Lumière blanche${' '}: tache centrale blanche, bords irisés${' '}; le rouge (λ grand) est plus diffracté que le bleu.</p>
+      <p>Le son (λ de l'ordre du mètre) contourne les obstacles${' '}; une plus petite λ limite la diffraction (BluRay).</p></div>
+    <div class="di-fiche-fig">${figTache('fente', { largeur: 300, blanche: true })}</div>
+  </section>
+
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_1a_cours.html">Revoir le cours</a>
+    <a class="btn-primary" style="text-decoration:none" href="module_1_questions.html">Questions sur la diffraction</a></div>`;
+DI.menu('fiche_1');
+</script>
+</body>
+</html>
