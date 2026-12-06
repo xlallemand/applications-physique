@@ -42,11 +42,10 @@
             <label class="dim-case"><input type="checkbox" data-a="optAimant" checked> M s'aimante sur les franges</label>` },
         { id: 'defis', html: '<div data-a="zoneDefis"></div>' },
         { id: 'bilan', html: `<div class="dim-bilan">
-            <p class="dim-p">Sur le graphe, la droite δ${NB}=${NB}${fr('a', 'D')}${NB}x monte de <b>λ</b> quand x augmente de <b>i</b> (d'une frange brillante à la suivante)${NB}:</p>
-            ${DIM.demo(['λ = ' + fr('a', 'D') + ' × i', '⟺ i = ' + fr('λ D', 'a')])}
-            <p class="dim-p">Ou bien, avec la k-ième frange brillante${NB}:</p>
-            ${DIM.demo(['δ = kλ  et  δ = ' + fr('a x<sub>k</sub>', 'D'), '> donc', fr('a x<sub>k</sub>', 'D') + ' = kλ', '⟺ x<sub>k</sub> = ' + fr('kλD', 'a'),
-              'i = x<sub>k+1</sub> − x<sub>k</sub>', '= ' + fr('(k + 1)λD', 'a') + ' − ' + fr('kλD', 'a'), '= ' + fr('λD', 'a')])}
+            <p class="dim-p">Graphe${NB}: δ monte de <b>λ</b> quand x augmente de <b>i</b>${NB}:</p>
+            ${DIM.demo(['λ = ' + fr('a', 'D') + ' × i', '⟺ i = ' + fr('λD', 'a')])}
+            <p class="dim-p">Ou bien, sur la k-ième frange brillante (δ${NB}=${NB}kλ)${NB}:</p>
+            ${DIM.demo([fr('a x<sub>k</sub>', 'D') + ' = kλ', '⟺ x<sub>k</sub> = ' + fr('kλD', 'a'), 'i = x<sub>k+1</sub> − x<sub>k</sub> = ' + fr('λD', 'a')])}
           </div>` }
       ]
     });

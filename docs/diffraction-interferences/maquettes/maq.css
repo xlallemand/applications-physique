@@ -148,7 +148,9 @@ body { margin: 0; }
   .dim-case { min-height: 30px; font-size: .82rem; }
   .dim-bloc { gap: 5px; }
   .dim-fleche { height: 46px; }
-  .dim-demo { font-size: .92rem; }
+  .dim-demo { font-size: .9rem; padding: 3px 10px; line-height: 1.3; }
+  .dim-demo p { padding: 1px 0; }
+  .dim-bilan { gap: 4px; }
   .dim-etape { font-size: .88rem; }
   .dim-etape.ancienne { display: none; }
   .dim-onglets.dim-5 button { font-size: .76rem; }
