@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : niveau sonore — Ondes sonores et effet Doppler</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/equations.css">
+<link rel="stylesheet" href="od.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="od.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/equations.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · COURS 2 / 4</span>
+    <h2 class="er-titre">Niveau sonore</h2>
+    <p class="er-contexte">Les intensités sonores vont de 10<sup>−12</sup> à 25 W·m<sup>−2</sup> : on utilise une échelle logarithmique, le <b>niveau sonore L</b> en <b>décibels</b>. On apprend à passer de I à L, puis de L à I en isolant I avec la fonction <b>10<sup>x</sup></b>.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 2b : niveau sonore L = 10 log(I / I₀), et sa réciproque.
+   1. Définition, sonomètre ; exemple du cours : I₁ = 1,0 × 10⁻⁵ W·m⁻² → 70 dB ;
+      « À toi » : calculer L.
+   2. Isoler I (comme le pH dans « Transformations acide-base » et
+      « Force des acides et des bases ») : démonstration EQ.demo, puis
+      « À toi » EQ.partie : I = I₀ × 10^(L/10).
+   3. Calculer I : exemple du cours L₂ = 40 dB → 1,0 × 10⁻⁸ W·m⁻² ; « À toi ».
+   Valeurs vérifiées par un script.
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { fmt, sci, proche, fr, demo, CALC, WM2, I0 } = OD;
+const c = h => `<span class="c">${h}</span>`;
+const r1 = x => fmt(x, 1);
+const G = { L: 'L', dix: '10', I: 'I', I0: 'I<sub>0</sub>' };
+// étapes de la démonstration (écriture compacte de EQ) : de L vers I
+const DEMO_I = [
+  { eq: 'L = dix log([I|I0])' },
+  { op: '÷ 10', eq: '[L|dix] = log([I|I0])', texte: 'On divise les deux membres par 10 : le 10 qui multipliait log passe de l\'autre côté en divisant.' },
+  { op: '10<sup>x</sup>', eq: 'p10([L|dix]) = p10(log([I|I0]))', texte: 'On applique aux deux membres la fonction 10<sup>x</sup>, réciproque de log.' },
+  { centre: 'car 10<sup>log a</sup> = a', eq: 'p10([L|dix]) = [I|I0]', texte: '10<sup>x</sup> annule log.' },
+  { op: '× I<sub>0</sub>', eq: 'I0 p10([L|dix]) = I', texte: 'On multiplie les deux membres par I<sub>0</sub> : I<sub>0</sub> qui divisait passe de l\'autre côté en multipliant.' },
+  { centre: '⇄', eq: 'I = I0 p10([L|dix])', final: true, texte: 'On inverse le sens de l\'égalité : I est seule à gauche.' },
+];
+function valeurs() {
+  const i0 = 1e-12 * (.5 + Math.random()), I = i0 * Math.pow(10, Math.random() * 12);
+  return { I0: i0, I, L: 10 * Math.log10(I / i0), dix: 10 };
+}
+const LIEN_EQ = `<div class="ph-lien-app"><p>Besoin d'un rappel sur la manipulation des équations ?</p>
+  <span class="er-actions" style="margin:0"><a class="btn-small" href="../../equations-physique-mobile/index.html" target="_blank" rel="noopener">Équations en physique (smartphone) ↗</a></span></div>`;
+const MODE_EMPLOI = `<p class="eq-consigne"><b>Comment faire :</b> glisse un outil (10<sup>x</sup>, log) de la réserve sur <b>un membre</b> de l'équation, puis sur l'autre membre : une opération se fait toujours des deux côtés. Glisse une grandeur pour la déplacer (un facteur passe de l'autre côté du signe = en divisant, un dénominateur en multipliant). ⇄ inverse les deux membres, ↶ annule. Après chaque étape : « Vérifier l'étape ».</p>`;
+
+function etape1(c_) {
+  const carte = c_.carte('1. Le niveau sonore');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Niveau sonore.</b> Le niveau d'intensité sonore L, mesuré avec un <b>sonomètre</b>, s'exprime en <b>décibels</b> (dB) :</p>
+        <p class="crs-formule">L = 10 log${fr('I', I0)}</p><p>I et ${I0} en W·m<sup>−2</sup> (même unité) ; ${I0} = 1,0 × 10<sup>−12</sup> ${WM2}, seuil d'audibilité. Au seuil d'audibilité, L = 10 log 1 = 0 dB.</p></div>
+    </div>
+    ${exemple(`<p>Un son a une intensité I<sub>1</sub> = 1,0 × 10<sup>−5</sup> ${WM2}. Son niveau sonore :</p>
+      ${demo(['L<sub>1</sub> = 10 log' + fr('I<sub>1</sub>', I0), '= 10 log' + fr('1,0 × 10<sup>−5</sup>', '1,0 × 10<sup>−12</sup>'), '= 10 log(10<sup>7</sup>)', `= ${c('70 dB')}`])}`)}`);
+  const k = hasard([3.0, 5.0, 2.0]), e = hasard([-9, -7, -4, -2]), I = k * Math.pow(10, e), L = 10 * Math.log10(I / 1e-12);
+  c_.aToi(carte, [
+    { titre: 'Calcule le niveau sonore', enonce: `<p>Un son a une intensité I = ${fmt(k, 1)} × 10<sup>${String(e).replace('-', '−')}</sup> ${WM2}.</p>`,
+      parties: [{ type: 'nombre', q: 'Calcule son niveau sonore (au dixième de décibel).', label: 'L =', valeur: L, tol: .11, signe: false, unite: 'dB' + CALC, dec: 1,
+        diag: x => (proche(x, Math.log10(I / 1e-12), .02) ? 'N\'oublie pas le facteur 10 devant log.' : proche(x, 10 * Math.log10(I), .02) || proche(x, 10 * Math.log10(I * 1e-12), .05) ? `Divise d'abord I par ${I0} = 10<sup>−12</sup> ${WM2}.` : proche(x, 10 * I / 1e-12, .02) ? 'Tu as oublié le log.' : `L = 10 log(I / ${I0}) avec ${I0} = 1,0 × 10<sup>−12</sup> ${WM2}.`),
+        solution: demo(['L = 10 log' + fr('I', I0), '= 10 log' + fr(`${fmt(k, 1)} × 10<sup>${String(e).replace('-', '−')}</sup>`, '1,0 × 10<sup>−12</sup>'), `≈ ${c(r1(L) + ' dB')}`]) }] },
+  ]);
+  return carte;
+}
+
+function etape2(cours) {
+  const c = cours.carte('2. Exprimer I en fonction de L');
+  cours.ajouter(c, `<div class="cours-bloc">
+      <p>Pour calculer I quand on connaît L, il faut <b>isoler</b> I dans la définition de L. On utilise la fonction réciproque de log, la fonction 10<sup>x</sup>, et <b>la même opération sur les deux membres</b>, comme pour le pH.</p>
+    </div>
+    <p class="er-consigne">Suis la démonstration, étape par étape.</p>`);
+  EQ.demo(cours.ajouter(c, ''), {
+    etapes: DEMO_I, g: G,
+    onFini: () => {
+      cours.ajouter(c, `<div class="cle"><p><b class="cle-titre">À retenir : les deux formules</b></p>
+          <p class="crs-formule">L = 10 log${fr('I', I0)} &nbsp;⇔&nbsp; I = ${I0} × 10<sup>L / 10</sup></p></div>${LIEN_EQ}`);
+      cours.aToi(c, [{ titre: 'Refais la manipulation', enonce: `<p class="er-consigne">Exprime I à partir de la définition du niveau sonore.</p>${MODE_EMPLOI}`,
+        parties: [EQ.partie(EQ.exercice({ eq: 'L = dix log([I|I0])', g: G, cible: 'I', valeurs, outils: ['log', 'pow10'],
+          aides: [
+            'Le 10 multiplie log : glisse-le de l\'autre côté du signe =, il divisera L.',
+            'Applique aux deux membres la fonction réciproque de log : glisse l\'outil 10<sup>x</sup> à gauche, puis à droite.',
+            'I<sub>0</sub> divise I : glisse le dénominateur I<sub>0</sub> de l\'autre côté du signe =, il multipliera.',
+            'Inverse le sens de l\'équation avec ⇄ pour avoir I à gauche.',
+          ] }), { solution: `<p>I = ${I0} × 10<sup>L / 10</sup></p>`, etapes: DEMO_I, g: G })] }]);
+    },
+  });
+  return c;
+}
+
+function etape3(c_) {
+  const carte = c_.carte('3. Calculer I à partir de L');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Méthode.</b> I = ${I0} × 10<sup>L / 10</sup> avec ${I0} = 1,0 × 10<sup>−12</sup> ${WM2}. À la calculatrice : touche <b>10<sup>x</sup></b>, puis (L ÷ 10) entre parenthèses.</p></div>
+    </div>
+    ${exemple(`<p>Un son a un niveau L<sub>2</sub> = 40 dB. Son intensité :</p>
+      ${demo(['I<sub>2</sub> = ' + I0 + ' × 10<sup>L<sub>2</sub> / 10</sup>', '= 1,0 × 10<sup>−12</sup> × 10<sup>40 / 10</sup>', '= 1,0 × 10<sup>−12</sup> × 10<sup>4</sup>', `= ${c('1,0 × 10<sup>−8</sup> ' + WM2)}`])}`)}`);
+  const it = (L, titre) => {
+    const I = 1e-12 * Math.pow(10, L / 10);
+    return { titre, enonce: `<p>Un sonomètre affiche L = ${fmt(L)} dB.</p>`,
+      parties: [{ type: 'sci', q: 'Calcule l\'intensité sonore.', label: 'I =', valeur: I, unite: WM2 + CALC, cs: 2,
+        diag: x => (proche(x, Math.pow(10, L / 10), .05) ? `N'oublie pas de multiplier par ${I0} = 10<sup>−12</sup> ${WM2}.` : proche(x, 1e-12 * Math.pow(10, L), .05) ? 'L\'exposant est L / 10, pas L.' : proche(x, 1e-12 * L / 10, .05) ? 'C\'est 10 puissance (L / 10), pas L / 10.' : proche(x, 1e12 * Math.pow(10, L / 10), .05) ? `${I0} = 1,0 × 10<sup>−12</sup> : l'exposant est négatif.` : `I = ${I0} × 10<sup>L / 10</sup>.`),
+        solution: demo(['I = ' + I0 + ' × 10<sup>L / 10</sup>', `= 1,0 × 10<sup>−12</sup> × 10<sup>${fmt(L)} / 10</sup>`, `= ${c(sci(I, 2) + ' ' + WM2)}`]) }] };
+  };
+  c_.aToi(carte, [it(hasard([60, 90, 30]), 'Un niveau rond'), it(hasard([73, 85, 57]), 'À la calculatrice')]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p class="crs-formule">L = 10 log${fr('I', I0)} &nbsp;⇔&nbsp; I = ${I0} × 10<sup>L / 10</sup></p>
+      <p>L en dB ; I et ${I0} en W·m<sup>−2</sup> ; ${I0} = 1,0 × 10<sup>−12</sup> W·m<sup>−2</sup>.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2c_cours.html">Cours suivant : plusieurs sources →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#niveau">Fiche récapitulative</a></div>`);
+  return carte;
+}
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+OD.menu('module_2b_cours');
+</script>
+</body>
+</html>

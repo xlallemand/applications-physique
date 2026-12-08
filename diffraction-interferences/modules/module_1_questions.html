@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : questions — Diffraction et interférences</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="di.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="di.js"></script>
+<script src="figures.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* ============================================================
+   Série du module 1 : 10 questions (valeurs tirées au hasard).
+   1. θ = λ / a             2. a = λ / θ (µm)         3. ℓ = 2λD / a (mm), par la démonstration θ = tan θ
+   4. démonstration θ = tan θ = ℓ / (2D), puis a à partir de ℓ
+   5. démonstration ℓ = 2λD / a (pas à pas)     6. λ lue sur θ = f(1/a) (point P de la droite)
+   7. λ = k / (2D) (ℓ = f(1/a))   8. diffraction marquée (QCM)
+   9. a divisé par 2 → θ (QCM)    10. lumière blanche ou orientation (QCM)
+   ============================================================ */
+const { o, fq, fmt, sci, proche, fr, demo, lignesTan, hasard, figDroite, figMontage, figTriangle } = DI;
+const nb = (q, label, valeur, unite, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, rel: .015, calc: true, signe: false, cs: 3 }, opts);
+const P9 = '10<sup>−9</sup>', P6 = '10<sup>−6</sup>', P3 = '10<sup>−3</sup>';
+
+function angle() {
+  const [nm, aum] = hasard([[650, 50], [633, 80], [532, 40], [450, 60], [650, 130]]), th = nm * 1e-9 / (aum * 1e-6);
+  return { theme: 'Angle de diffraction', enonce: `<p>Un laser (λ = ${nm} nm) éclaire une fente de largeur a = ${aum} µm.</p>`,
+    parties: [{ type: 'sci', q: 'Calcule l\'angle de diffraction θ (2 chiffres significatifs).', label: 'θ =', valeur: th, unite: 'rad', calc: true, cs: 2,
+      diag: x => (proche(x, 1 / th, .05) ? 'θ = λ / a : λ au numérateur.' : 'θ = λ / a, avec λ et a en mètres (1 nm = 10<sup>−9</sup> m ; 1 µm = 10<sup>−6</sup> m).'),
+      solution: demo(['θ = ' + fr('λ', 'a'), '= ' + fr(`${nm} × ${P9}`, `${aum} × ${P6}`), `≈ ${sci(th, 2)} rad`]) }] };
+}
+function largeurA() {
+  const [nm, th] = hasard([[650, 6.5e-3], [532, 1.33e-2], [633, 4.22e-3], [450, 9.0e-3]]), a = nm * 1e-9 / th * 1e6;
+  return { theme: 'Largeur de la fente', enonce: `<p>Avec un laser de longueur d'onde λ = ${nm} nm, l'angle de diffraction vaut θ = ${sci(th, 3)} rad.</p>`,
+    parties: [nb('Calcule la largeur a de la fente, en µm.', 'a =', a, 'µm', { rel: .02,
+      diag: x => (proche(x, a * 1e-6, .03) ? 'Ce résultat est en mètres : donne a en µm.' : 'θ = λ / a ⟺ a = λ / θ.'),
+      solution: demo(['a = ' + fr('λ', 'θ'), '= ' + fr(`${nm} × ${P9}`, sci(th, 3)), `≈ ${sci(a * 1e-6, 2)} m = ${fmt(Math.round(a))} µm`]) })] };
+}
+function tache() {
+  const [nm, aum, D] = hasard([[650, 100, 2.0], [633, 120, 1.5], [532, 80, 2.0], [650, 200, 3.0]]), ell = 2 * nm * 1e-9 * D / (aum * 1e-6) * 1e3;
+  return { theme: 'Largeur de la tache centrale', enonce: `<p>Un laser (λ = ${nm} nm) éclaire une fente de largeur a = ${aum} µm${' '}; l'écran est à D = ${fmt(D, 2)} m.</p>`,
+    parties: [nb('Calcule la largeur ℓ de la tache centrale, en mm (2 chiffres significatifs).', 'ℓ =', ell, 'mm', { rel: .03,
+      diag: x => (proche(x, ell / 2, .03) ? 'C\'est la demi-largeur d : ℓ = 2d.' : proche(x, ell / 1000, .03) ? 'Ce résultat est en mètres : donne ℓ en mm.' : 'tan θ = (ℓ / 2) / D et θ = tan θ (petit angle) ; avec θ = λ / a : ℓ = 2λD / a.'),
+      solution: demo([...lignesTan('ℓ'), '> et θ = λ / a :', fr('λ', 'a') + ' = ' + fr('ℓ', '2D'), '⟺ ℓ = ' + fr('2λD', 'a'), '= ' + fr(`2 × ${nm} × ${P9} × ${fmt(D, 2)}`, `${aum} × ${P6}`), `≈ ${fmt(+ell.toPrecision(2))} mm`]) })] };
+}
+function fenteTache() {
+  // démonstration θ = tan θ = ℓ / (2D) (question à choix), puis calcul de a
+  const [nm, D, l] = hasard([[650, 2.0, 13], [633, 1.5, 9.5], [532, 2.5, 19], [650, 2.0, 17]]), a = 2 * nm * 1e-9 * D / (l * 1e-3) * 1e6;
+  return { theme: 'Démonstration, puis largeur de la fente', enonce: `<p>Laser λ = ${nm} nm, écran à D = ${fmt(D, 2)} m${' '}: la tache centrale mesure ℓ = ${fmt(l)} mm.</p>${figMontage({ ell: true })}`,
+    parties: [
+      fq.choix('Dans le triangle rectangle formé par D et la demi-largeur ℓ / 2, puis pour un petit angle en radian :', [o('ok', 'θ = tan θ = (ℓ / 2) / D = ℓ / (2D)'), o('b', 'θ = tan θ = ℓ / D'), o('c', 'θ = tan θ = D / (ℓ / 2)')], 'ok', { melanger: false, colonne: true,
+        indices: { b: 'Le côté opposé à θ est la demi-largeur ℓ / 2, pas ℓ.', c: 'tan θ = côté opposé / côté adjacent.' },
+        solution: figTriangle({ ell: true }) + demo(lignesTan('ℓ')) }),
+      nb('Calcule la largeur a de la fente, en µm (2 chiffres significatifs).', 'a =', a, 'µm', { rel: .03,
+        diag: x => (proche(x, a / 2, .04) ? 'tan θ = (ℓ / 2) / D : n\'oublie pas le 2.' : proche(x, a * 1e-6, .04) ? 'Ce résultat est en mètres : donne a en µm.' : 'θ = ℓ / (2D), puis θ = λ / a donne a = λ / θ.'),
+        solution: demo(['θ = ' + fr('ℓ', '2D'), '= ' + fr(`${fmt(l)} × ${P3}`, `2 × ${fmt(D, 2)}`), `≈ ${sci(l * 1e-3 / (2 * D), 3)} rad`, '> θ = λ / a, donc :', 'a = ' + fr('λ', 'θ'), `≈ ${fmt(+a.toPrecision(2))} µm`]) })] };
+}
+function demonstration() {
+  // démonstration pas à pas de ℓ = 2λD / a : tan θ, petit angle, égalité des deux expressions de θ
+  return { theme: 'Démonstration : ℓ = 2λD / a', enonce: `<p>Une fente de largeur a est éclairée par un laser de longueur d'onde λ${' '}; la tache centrale a une largeur ℓ sur un écran à la distance D.</p>${figMontage({ ell: true })}`,
+    parties: [
+      fq.choix('Dans le triangle rectangle, tan θ vaut :', [o('ok', '(ℓ / 2) / D'), o('b', 'ℓ / D'), o('c', 'D / (ℓ / 2)')], 'ok', { melanger: false,
+        indices: { b: 'Le côté opposé à θ est la demi-largeur ℓ / 2.', c: 'tan θ = côté opposé / côté adjacent.' },
+        solution: figTriangle({ ell: true }) + demo(['tan θ = ' + fr('côté opposé', 'côté adjacent'), '= ' + fr('ℓ / 2', 'D')]) }),
+      fq.choix('L\'angle θ est petit et exprimé en radian. On peut donc écrire :', [o('ok', 'θ = tan θ = ℓ / (2D)'), o('b', 'θ = 2 tan θ = ℓ / D'), o('c', 'θ = 1 / tan θ = 2D / ℓ')], 'ok', { melanger: false, colonne: true,
+        indice: 'Pour un petit angle en radian, θ et tan θ ont la même valeur.',
+        solution: demo(['> petit angle en radian :', 'θ = tan θ', '= ' + fr('ℓ', '2D')]) }),
+      fq.choix('Avec θ = λ / a, on en déduit :', [o('ok', 'ℓ = 2λD / a'), o('b', 'ℓ = λD / a'), o('c', 'ℓ = 2aD / λ')], 'ok', { melanger: false,
+        indice: 'Égale les deux expressions de θ, puis isole ℓ.',
+        solution: demo([fr('λ', 'a') + ' = ' + fr('ℓ', '2D'), '⟺ ℓ = ' + fr('2λD', 'a')]) })] };
+}
+function droite() {
+  const lam = hasard([520, 532, 600, 650]), pt = 2.0, th = lam * 1e-9 * pt * 1e4;
+  // points de mesure en dehors des graduations ; le coefficient directeur se lit sur un point P de la droite
+  const fig = figDroite({ pts: [0.3, 0.7, 1.2, 1.6, 2.3].map(x => [x, lam * 1e-9 * x * 1e7]), k: lam * 1e-9 * 1e7, xmax: 2.5, ymax: 16, fx: x => fmt(x), fy: y => fmt(y), xlab: '1/a (× 10⁴ m⁻¹)', ylab: 'θ (× 10⁻³ rad)', lu: [pt, th * 1e3] });
+  return { theme: 'Droite θ = f(1/a)', enonce: `<p>Pour lire le coefficient directeur, on choisit sur la droite un point P facile à lire, qui n'est pas un point de mesure${' '}: P (1/a = ${fmt(pt, 1)} × 10<sup>4</sup> m<sup>−1</sup>${' '}; θ = ${sci(th, 3)} rad).</p>${fig}`,
+    parties: [nb('Calcule la longueur d\'onde du laser, en nm.', 'λ =', lam, 'nm', {
+      diag: x => (proche(x, lam * 1e-9, .02) ? 'Ce résultat est en mètres : donne λ en nm.' : 'λ est le coefficient directeur : θ ÷ (1/a).'),
+      solution: demo(['> droite passant par l\'origine : coefficient directeur lu au point P', 'λ = ' + fr('θ', '1/a'), '= ' + fr(sci(th, 3), `${fmt(pt, 1)} × 10<sup>4</sup>`), `= ${sci(lam * 1e-9, 2)} m`, `= ${lam} nm`]) })] };
+}
+function coefK() {
+  const [k, D] = hasard([[2.0e-6, 1.5], [3.2e-6, 2.5], [2.6e-6, 2.0], [2.1e-6, 2.0]]), lam = k / (2 * D) * 1e9;
+  return { theme: 'Droite ℓ = f(1/a)', enonce: `<p>On a tracé ℓ = f(1/a) avec un écran à D = ${fmt(D, 2)} m${' '}; la droite a pour coefficient directeur k = ${sci(k, 2)} m².</p>`,
+    parties: [nb('Calcule λ, en nm (3 chiffres significatifs).', 'λ =', lam, 'nm', { rel: .02,
+      diag: x => (proche(x, lam * 2, .03) ? 'k = 2λD : divise par 2D.' : proche(x, lam * 1e-9, .03) ? 'Donne λ en nm.' : 'ℓ = 2λD × (1/a) : k = 2λD, donc λ = k / (2D).'),
+      solution: demo(['λ = ' + fr('k', '2D'), '= ' + fr(sci(k, 2), `2 × ${fmt(D, 2)}`), `≈ ${fmt(+lam.toPrecision(3))} nm`]) })] };
+}
+function condition() {
+  const [q, b] = hasard([
+    ['Houle (λ = 20 m) qui arrive sur l\'entrée d\'un port de 30 m :', 'oui'],
+    ['Lumière (λ = 600 nm) qui passe par une porte de 80 cm :', 'non'],
+    ['Son (λ = 0,34 m) qui passe par une porte de 80 cm :', 'oui'],
+    ['Lumière (λ = 650 nm) qui passe par une fente de 0,10 mm :', 'oui']]);
+  return { theme: 'Condition de diffraction', parties: [fq.choix(q, [o('oui', 'diffraction marquée'), o('non', 'diffraction négligeable')], b, { melanger: false,
+    indice: 'Compare a et λ : la diffraction est marquée si a n\'est pas très grand devant λ.',
+    solution: '<p>Diffraction marquée quand a est de l\'ordre de λ (ou pas très grand devant λ).</p>' })] };
+}
+function influence() {
+  const [q, b, ind] = hasard([
+    ['On divise par 2 la largeur de la fente. L\'angle θ :', 'x2', 'θ = λ / a : a au dénominateur.'],
+    ['On remplace le laser rouge (650 nm) par un laser bleu (450 nm). La tache centrale :', 'moins', 'θ = λ / a : λ diminue, θ aussi.'],
+    ['On éloigne l\'écran (D double). La largeur ℓ de la tache :', 'x2l', 'ℓ = 2λD / a : ℓ est proportionnelle à D.']]);
+  const opts = b === 'moins' ? [o('moins', 'rétrécit'), o('plus', 's\'élargit'), o('meme', 'ne change pas')] : b === 'x2' ? [o('x2', 'double'), o('d2', 'est divisé par 2'), o('meme', 'ne change pas')] : [o('x2l', 'double'), o('d2', 'est divisée par 2'), o('meme', 'ne change pas')];
+  return { theme: 'Influence des paramètres', parties: [fq.choix(q, opts, b, { melanger: false, indice: ind, solution: `<p>${ind}</p>` })] };
+}
+function figure() {
+  const [q, b, opts, ind] = hasard([
+    ['En lumière blanche, le bord de la tache centrale le plus éloigné du centre est :', 'rouge', [o('rouge', 'rouge'), o('bleu', 'bleu'), o('blanc', 'blanc')], 'θ = λ / a : le rouge (λ grand) est le plus diffracté.'],
+    ['Un laser éclaire un fil vertical. Les taches sur l\'écran sont alignées :', 'h', [o('h', 'horizontalement'), o('v', 'verticalement'), o('a', 'en anneaux')], 'La figure s\'étale perpendiculairement au fil.'],
+    ['Une tache ronde entourée d\'anneaux est obtenue avec :', 't', [o('t', 'un trou'), o('f', 'une fente'), o('l', 'un fil')], 'Ouverture circulaire : anneaux.']]);
+  return { theme: 'Figure de diffraction', parties: [fq.choix(q, opts, b, { melanger: false, indice: ind, solution: `<p>${ind}</p>` })] };
+}
+
+DI.serie({
+  app: document.getElementById('app'),
+  badge: 'MODULE 1 · QUESTIONS', titre: 'Diffraction',
+  intro: '<p class="er-contexte">Angle de diffraction θ = λ / a = tan θ = ℓ / (2D), largeur de la tache, droites θ = f(1/a) et ℓ = f(1/a), conditions de diffraction. Les valeurs changent à chaque série.</p>',
+  questions: () => [angle(), largeurA(), tache(), fenteTache(), demonstration(), droite(), coefK(), condition(), influence(), figure()],
+  revoir: { href: 'module_1a_cours.html', label: 'Revoir les cours' },
+  suite: { href: 'module_2_simulation.html', label: 'Module 2 : interférences →' },
+});
+DI.menu('module_1_questions');
+</script>
+</body>
+</html>

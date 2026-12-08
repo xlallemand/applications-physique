@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : interférences et diffraction — Diffraction et interférences</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="di.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="di.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 3 · COURS 4 / 4</span>
+    <h2 class="er-titre">Interférences et diffraction</h2>
+    <p class="er-contexte">Avec des fentes d'Young, on voit deux phénomènes à la fois sur l'écran : la diffraction par chaque fente et les interférences entre les deux fentes. Chacun a sa distance sur l'écran, sa dimension des fentes et sa formule.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 3d : interférences et diffraction.
+   1. Deux phénomènes sur la même figure : ℓ (diffraction, largeur d'UNE fente)
+      et i (interférences, distance ENTRE les fentes) ; le « a » de θ = λ / a
+      n'est pas le « a » de i = λD / a ; notations variées des énoncés.
+      Exemple : e = 0,10 mm, a₁₋₂ = 0,50 mm → ℓ = 26 mm, i = 2,6 mm.
+   2. Trouver la bonne formule : méthode, exemple, « À toi » avec des
+      notations tirées au hasard (largeur et écart, grandeur cherchée).
+   3. Exploiter une figure de diffraction et d'interférences : mesurer ℓ et i
+      sur une règle, en déduire la largeur b d'une fente et la distance a
+      entre les fentes. Exemple : 650 nm, D = 2,00 m ; ℓ = 26 mm, 5 i = 13,0 mm
+      → b = 0,10 mm, a = 0,50 mm. « À toi » : une figure tirée au hasard.
+   Exemples et « À toi » : formules du cours fournies (DI.formulesCours(true)).
+   Valeurs vérifiées par un script.
+   ============================================================ */
+const { exemple, hasard, melanger } = COURS;
+const { fmt, sci, proche, fr, demo, CALC, o, a12, formulesCours, figDeuxFentes, figDiffInter } = DI;
+const c = h => `<span class="c">${h}</span>`;
+const NB = ' ';
+
+/* ---------- 1. Deux phénomènes sur la même figure ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Deux phénomènes sur la même figure');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Avec des fentes d'Young, <b>chaque fente diffracte</b> la lumière${NB}: sur l'écran, on retrouve la tache centrale de diffraction, de largeur ℓ. Les deux faisceaux diffractés se superposent et <b>interfèrent</b>${NB}: la tache centrale est découpée en franges, séparées de l'interfrange i.</p>
+      ${figDiffInter({ marques: true, n: 5 })}
+      <div class="cle"><p><b class="cle-titre">Deux distances sur l'écran, deux dimensions des fentes.</b></p>
+        <p>La largeur ℓ de la tache centrale vient de la <b>diffraction</b> par chaque fente${NB}: elle dépend de la <b>largeur d'une fente</b>.</p>
+        <p>L'interfrange i vient des <b>interférences</b> entre les deux fentes${NB}: il dépend de la <b>distance entre les deux fentes</b> (de centre à centre).</p></div>
+      ${figDeuxFentes({ larg: 'b', ecart: 'a' })}
+      <div class="crs-defile"><table class="di-tab di-tab-g">
+        <tr><th></th><th>Diffraction</th><th>Interférences</th></tr>
+        <tr><th>Sur l'écran</th><td>largeur ℓ de la tache centrale</td><td>interfrange i</td></tr>
+        <tr><th>Dimension en jeu</th><td>largeur d'<b>une</b> fente</td><td>distance <b>entre</b> les deux fentes</td></tr>
+        <tr><th>Formules du cours</th><td>θ${NB}=${NB}${fr('λ', 'a')} et θ${NB}=${NB}${fr('ℓ', '2D')}<br>donc ℓ${NB}=${NB}${fr('2λD', 'a')}</td><td>i${NB}=${NB}${fr('λD', 'a')}</td></tr>
+        <tr><th>Avec les notations de la figure</th><td>θ${NB}=${NB}${fr('λ', 'b')} et θ${NB}=${NB}${fr('ℓ', '2D')}<br>donc ℓ${NB}=${NB}${fr('2λD', 'b')}</td><td>i${NB}=${NB}${fr('λD', 'a')}</td></tr>
+      </table></div>
+      <div class="crs-attention"><p><b class="cle-titre">Attention, ce n'est pas le même a${NB}!</b></p>
+        <p>Dans θ${NB}=${NB}${fr('λ', 'a')} (diffraction), a est la <b>largeur de la fente</b>.</p>
+        <p>Dans i${NB}=${NB}${fr('λD', 'a')} (interférences), a est la <b>distance entre les deux fentes</b>.</p>
+        <p>Sur une même figure, ce sont deux longueurs différentes${NB}: l'énoncé leur donne deux lettres différentes.</p></div>
+      <div class="cle"><p><b class="cle-titre">Les notations changent d'un énoncé à l'autre.</b></p>
+        <p>Largeur d'une fente${NB}: a, b, e, ε…</p>
+        <p>Distance entre les fentes${NB}: a, ${a12}, b, d…</p>
+        <p>Avant d'écrire une formule, repère ce que représente chaque lettre${NB}: une largeur de fente (diffraction) ou une distance entre deux fentes (interférences).</p></div>
+      <p>La distance entre les fentes est plus grande que la largeur d'une fente${NB}: i est plus petit que ℓ, il y a plusieurs franges dans la tache centrale.</p>
+    </div>
+    ${exemple(`<p>Deux fentes de largeur e${NB}=${NB}0,10${NB}mm, distantes de ${a12}${NB}=${NB}0,50${NB}mm, sont éclairées par un laser (λ${NB}=${NB}650${NB}nm). L'écran est à D${NB}=${NB}2,00${NB}m. Calcule ℓ et i.</p>
+      ${formulesCours(true)}
+      ${demo(['> ℓ : diffraction par une fente, de largeur e :', 'θ = ' + fr('λ', 'e') + ' et θ = ' + fr('ℓ', '2D'), '⟺ ℓ = ' + fr('2λD', 'e'), '= ' + fr('2 × 650 × 10<sup>−9</sup> × 2,00', '0,10 × 10<sup>−3</sup>'), '= 2,6 × 10<sup>−2</sup> m', `= ${c('26 mm')}`])}
+      ${demo(['> i : interférences entre les deux fentes, distantes de ' + a12 + ' :', 'i = ' + fr('λD', a12), '= ' + fr('650 × 10<sup>−9</sup> × 2,00', '0,50 × 10<sup>−3</sup>'), '= 2,6 × 10<sup>−3</sup> m', `= ${c('2,6 mm')}`])}
+      <p>ℓ est 10 fois plus grand que i${NB}: une dizaine d'interfranges dans la tache centrale.</p>`)}`);
+  c_.aToi(carte, [
+    { titre: 'Largeur de la tache centrale', parties: [{ type: 'choix', q: 'Sur une figure de fentes d\'Young, la largeur ℓ de la tache centrale dépend :', melanger: false,
+        options: [o('larg', 'de la largeur d\'une fente'), o('ecart', 'de la distance entre les fentes')], bonne: 'larg',
+        indices: { ecart: 'ℓ vient de la diffraction par chaque fente : elle dépend de la largeur d\'une fente.' },
+        solution: `<p>ℓ vient de la diffraction par chaque fente${NB}: elle dépend de la largeur d'une fente.</p>` }] },
+    { titre: 'Interfrange', parties: [{ type: 'choix', q: 'L\'interfrange i dépend :', melanger: false,
+        options: [o('larg', 'de la largeur d\'une fente'), o('ecart', 'de la distance entre les fentes')], bonne: 'ecart',
+        indices: { larg: 'i vient des interférences entre les deux fentes : il dépend de la distance entre les fentes.' },
+        solution: `<p>i vient des interférences entre les deux fentes${NB}: il dépend de la distance entre les fentes.</p>` }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Trouver la bonne formule ---------- */
+// notations des énoncés : [largeur d'une fente, distance entre les fentes, phrase de l'énoncé]
+const NOTATIONS = [
+  ['b', 'a', (l, e) => `Deux fentes identiques, de largeur ${l}, sont distantes de ${e} (distance entre leurs centres).`],
+  ['a', 'd', (l, e) => `Une plaque est percée de deux fentes séparées de ${e}${NB}; chaque fente a une largeur ${l}.`],
+  ['e', a12, (l, e) => `Fentes d'Young${NB}: largeur de chaque fente ${l}, distance entre les fentes ${e}.`],
+  ['a', 'b', (l, e) => `Deux fentes de largeur ${l} sont séparées d'une distance ${e} (de centre à centre).`],
+  ['ε', 'a', (l, e) => `On utilise deux fentes fines de largeur ${l}, dont les centres sont distants de ${e}.`]
+];
+// une question « quelle formule ? » : cherche = 'i', 'ell' ou 'theta' ; lettres l (largeur) et e (écart)
+function quelleFormule(cherche, nota) {
+  const [l, e, phrase] = nota;
+  const enonce = `<p>${phrase(l, e)} Laser de longueur d'onde λ, écran à la distance D.</p>${formulesCours(true)}`;
+  const sansLettre = '<p>' + (cherche === 'i' ? `L'interfrange vient des interférences entre les deux fentes${NB}: on utilise la distance entre les fentes, ${e}.` : `${cherche === 'ell' ? 'La largeur de la tache centrale' : 'L\'angle de diffraction'} vient de la diffraction par chaque fente${NB}: on utilise la largeur d'une fente, ${l}.`) + '</p>';
+  let q, options, bonne, indices;
+  if (cherche === 'i') {
+    q = 'Quelle relation donne l\'interfrange i ?';
+    options = [o('bon', `i${NB}=${NB}${fr('λD', e)}`), o('larg', `i${NB}=${NB}${fr('λD', l)}`), o('deux', `i${NB}=${NB}${fr('2λD', e)}`), o('inv', `i${NB}=${NB}${fr(e + 'D', 'λ')}`)];
+    indices = { larg: `Ici, ${l} est la largeur d'une fente${NB}: elle sert pour la diffraction (ℓ, θ). L'interfrange dépend de la distance entre les fentes.`, deux: `Pas de facteur 2 pour l'interfrange${NB}: i${NB}=${NB}λD${NB}/${NB}(distance entre les fentes).`, inv: 'i augmente avec λ : λ est au numérateur.' };
+  } else if (cherche === 'ell') {
+    q = 'Quelle relation donne la largeur ℓ de la tache centrale de diffraction ?';
+    options = [o('bon', `ℓ${NB}=${NB}${fr('2λD', l)}`), o('ecart', `ℓ${NB}=${NB}${fr('2λD', e)}`), o('un', `ℓ${NB}=${NB}${fr('λD', l)}`), o('inv', `ℓ${NB}=${NB}${fr('2' + l + 'D', 'λ')}`)];
+    indices = { ecart: `Ici, ${e} est la distance entre les fentes${NB}: elle sert pour les interférences (i). La tache centrale dépend de la largeur d'une fente.`, un: `θ${NB}=${NB}λ${NB}/${NB}${l} et θ${NB}=${NB}ℓ${NB}/${NB}2D${NB}: n'oublie pas le facteur 2.`, inv: 'ℓ augmente avec λ : λ est au numérateur.' };
+  } else {
+    q = 'Quelle relation donne l\'angle de diffraction θ ?';
+    options = [o('bon', `θ${NB}=${NB}${fr('λ', l)}`), o('ecart', `θ${NB}=${NB}${fr('λ', e)}`), o('inv', `θ${NB}=${NB}${fr(l, 'λ')}`)];
+    indices = { ecart: `Ici, ${e} est la distance entre les fentes${NB}: elle sert pour les interférences. θ vient de la diffraction par une fente, de largeur ${l}.`, inv: 'θ augmente avec λ : λ est au numérateur.' };
+  }
+  return { enonce, parties: [{ type: 'choix', q, options, bonne: 'bon', indices, colonne: false, solution: sansLettre }] };
+}
+
+function etape2(c_) {
+  const carte = c_.carte('2. Trouver la bonne formule');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Méthode.</b></p>
+        <ol class="di-methode">
+          <li>Qu'est-ce que je cherche${NB}? La largeur ℓ de la tache centrale ou l'angle θ${NB}: <b>diffraction</b>. L'interfrange i${NB}: <b>interférences</b>.</li>
+          <li>Quelle longueur de l'énoncé utiliser${NB}? Diffraction${NB}: la <b>largeur d'une fente</b>. Interférences${NB}: la <b>distance entre les fentes</b>.</li>
+          <li>J'écris la formule du cours avec les lettres de l'énoncé.</li>
+        </ol></div>
+    </div>
+    ${exemple(`<p>Deux fentes de largeur a${NB}=${NB}80${NB}µm sont séparées de b${NB}=${NB}0,40${NB}mm. Écris ℓ et i avec les lettres de l'énoncé.</p>
+      ${formulesCours(true)}
+      ${demo(['> ℓ : diffraction, largeur d\'une fente a :', 'ℓ = ' + fr('2λD', 'a')])}
+      ${demo(['> i : interférences, distance entre les fentes b :', 'i = ' + fr('λD', 'b')])}
+      <p>Ici, le a de l'énoncé est la largeur d'une fente${NB}: l'interfrange s'écrit avec b.</p>`)}`);
+  const N = melanger(NOTATIONS.slice());
+  const items = [['i', N[0]], ['ell', N[1]], ['i', N[2]], ['theta', N[3]], ['ell', N[4]]];
+  const noms = { i: 'L\'interfrange', ell: 'La tache centrale', theta: 'L\'angle de diffraction' };
+  c_.aToi(carte, items.map(([ch, n], j) => Object.assign({ titre: noms[ch] + ' (' + (j + 1) + ')' }, quelleFormule(ch, n))));
+  return carte;
+}
+
+/* ---------- 3. Exploiter une figure de diffraction et d'interférences ---------- */
+function etape3(c_) {
+  const carte = c_.carte('3. Exploiter une figure de diffraction et d\'interférences');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Méthode.</b></p>
+        <ol class="di-methode">
+          <li>Mesure ℓ entre les milieux des deux zones sombres qui bordent la tache centrale.</li>
+          <li>Mesure la distance L qui couvre n interfranges (entre les milieux de deux franges brillantes), puis i${NB}=${NB}${fr('L', 'n')}.</li>
+          <li>ℓ donne la largeur d'une fente (diffraction)${NB}; i donne la distance entre les fentes (interférences).</li>
+        </ol></div>
+    </div>
+    ${exemple(`<p>Laser λ${NB}=${NB}650${NB}nm, écran à D${NB}=${NB}2,00${NB}m. Chaque fente a une largeur b, les fentes sont distantes de a. Calcule b et a.</p>
+      ${formulesCours(true)}
+      ${figDiffInter({ marques: true, n: 5 })}
+      ${demo(['> lecture sur la règle :', 'ℓ = 38,0 − 12,0', '= 26,0 mm'])}
+      ${demo(['5 i = 33,0 − 20,0', '= 13,0 mm', 'i = ' + fr('13,0', '5'), '= 2,6 mm'])}
+      ${demo(['> diffraction : ℓ = ' + fr('2λD', 'b'), '⟺ b = ' + fr('2λD', 'ℓ'), '= ' + fr('2 × 650 × 10<sup>−9</sup> × 2,00', '26,0 × 10<sup>−3</sup>'), `= ${c('1,0 × 10<sup>−4</sup> m')}`, '= 0,10 mm'])}
+      ${demo(['> interférences : i = ' + fr('λD', 'a'), '⟺ a = ' + fr('λD', 'i'), '= ' + fr('650 × 10<sup>−9</sup> × 2,00', '2,6 × 10<sup>−3</sup>'), `= ${c('5,0 × 10<sup>−4</sup> m')}`, '= 0,50 mm'])}`)}`);
+  // figure tirée au hasard : [λ (nm), D (m), b (mm), a (mm)]
+  const [nm, D, b, a] = hasard([[532, 1.50, 0.08, 0.30], [650, 2.00, 0.12, 0.40], [633, 1.80, 0.10, 0.45], [450, 2.50, 0.07, 0.35]]);
+  const ell = 2 * nm * 1e-9 * D / (b * 1e-3) * 1e3, i = nm * 1e-9 * D / (a * 1e-3) * 1e3;   // mm
+  c_.aToi(carte, [
+    { titre: 'Mesurer et calculer', enonce: `<p>Laser λ${NB}=${NB}${nm}${NB}nm, écran à D${NB}=${NB}${fmt(D, 2)}${NB}m. Chaque fente a une largeur b, les fentes sont distantes de a.</p>${formulesCours(true)}${figDiffInter({ nm, D, b, a })}`,
+      parties: [
+        { type: 'nombre', q: 'Mesure la largeur ℓ de la tache centrale.', label: 'ℓ =', valeur: ell, rel: .05, signe: false, unite: 'mm',
+          diag: x => (proche(x, ell / 2, .08) ? 'C\'est la demi-largeur : mesure ℓ d\'une zone sombre à l\'autre.' : proche(x, i, .15) ? 'Ça, c\'est l\'interfrange : ℓ est la largeur de toute la tache centrale.' : 'ℓ : entre les milieux des deux zones sombres qui bordent la tache centrale.'),
+          solution: `<p>ℓ${NB}≈${NB}${fmt(ell, 0)}${NB}mm (entre les milieux des deux zones sombres qui bordent la tache centrale).</p>` },
+        { type: 'nombre', q: 'Mesure l\'interfrange i, sur plusieurs interfranges.', label: 'i =', valeur: i, rel: .06, signe: false, unite: 'mm' + CALC,
+          diag: x => (proche(x, ell, .08) ? 'Ça, c\'est ℓ : i est la distance entre deux franges brillantes voisines.' : 'Mesure L sur plusieurs interfranges au centre, compte-les (n), puis i = L / n.'),
+          solution: `<p>Sur plusieurs interfranges au centre${NB}: i${NB}≈${NB}${fmt(i, 1)}${NB}mm.</p>` },
+        { type: 'nombre', q: 'Calcule la largeur b d\'une fente.', label: 'b =', valeur: b, rel: .07, signe: false, unite: 'mm' + CALC,
+          diag: x => (proche(x, a, .1) ? 'Ça, c\'est la distance entre les fentes (avec i) : b se calcule avec ℓ (diffraction).' : proche(x, b / 2, .1) ? 'ℓ = 2λD / b : n\'oublie pas le facteur 2.' : proche(x, b / 1000, .1) ? 'Ce résultat est en mètres : donne b en mm.' : 'Diffraction : ℓ = 2λD / b ⟺ b = 2λD / ℓ, avec λ et ℓ en mètres.'),
+          solution: demo(['ℓ = ' + fr('2λD', 'b'), '⟺ b = ' + fr('2λD', 'ℓ'), '= ' + fr(`2 × ${nm} × 10<sup>−9</sup> × ${fmt(D, 2)}`, `${fmt(ell, 0)} × 10<sup>−3</sup>`), `≈ ${sci(b * 1e-3, 2)} m`, `= ${c(fmt(b, 2) + ' mm')}`]) },
+        { type: 'nombre', q: 'Calcule la distance a entre les fentes.', label: 'a =', valeur: a, rel: .07, signe: false, unite: 'mm' + CALC,
+          diag: x => (proche(x, b, .1) ? 'Ça, c\'est la largeur d\'une fente (avec ℓ) : a se calcule avec i (interférences).' : proche(x, a / 1000, .1) ? 'Ce résultat est en mètres : donne a en mm.' : 'Interférences : i = λD / a ⟺ a = λD / i, avec λ et i en mètres.'),
+          solution: demo(['i = ' + fr('λD', 'a'), '⟺ a = ' + fr('λD', 'i'), '= ' + fr(`${nm} × 10<sup>−9</sup> × ${fmt(D, 2)}`, `${fmt(i, 1)} × 10<sup>−3</sup>`), `≈ ${sci(a * 1e-3, 2)} m`, `= ${c(fmt(a, 2) + ' mm')}`]) }] },
+  ]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Avec des fentes d'Young, on voit la <b>diffraction</b> (tache centrale de largeur ℓ, qui dépend de la <b>largeur d'une fente</b>) et les <b>interférences</b> (interfrange i, qui dépend de la <b>distance entre les fentes</b>).</p></div>
+    <div class="cle"><p>Le a de θ${NB}=${NB}λ${NB}/${NB}a (largeur d'une fente) n'est pas le a de i${NB}=${NB}λD${NB}/${NB}a (distance entre les fentes). Repère ce que représente chaque lettre de l'énoncé avant d'écrire la formule.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3_questions.html">Questions sur l'interfrange →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#diffinter">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+DI.menu('module_3d_cours');
+</script>
+</body>
+</html>

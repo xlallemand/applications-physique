@@ -921,7 +921,11 @@
             return `<span class="sum-wrap">${inner}</span>`;
         }
         if (node.kind === 'func') return renderFunc(node, true);
-        return `<div class="eq-side">${node.slots.map((s,i) => (i===0?'':'<span class="mult-sign">×</span>') + renderStatic(s)).join('')}</div>`;
+        // une somme facteur d'un produit s'écrit entre parenthèses, comme dans l'éditeur actif (renderNode) : f × (v − w)
+        const n = node.slots.length;
+        const inner = node.slots.map((s,i) => (i===0?'':'<span class="mult-sign">×</span>')
+            + ((node.parenthesized || n > 1) && s.kind === 'sum' && s.terms.length > 1 ? wrapParens(renderStatic(s)) : renderStatic(s))).join('');
+        return `<div class="eq-side">${inner}</div>`;
     }
     function renderEquationZone() {
         const zone = part('ed-zone');

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : différence de marche et interférences — Diffraction et interférences</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="di.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="di.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · COURS 1 / 2</span>
+    <h2 class="er-titre">Différence de marche et interférences</h2>
+    <p class="er-contexte">Deux ondes qui se rencontrent s'ajoutent. Avec deux <b>sources synchrones</b>, le résultat en un point M dépend de la <b>différence de marche</b> δ.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 2a : différence de marche et interférences (regroupe les anciens cours 2a et 2b).
+   1. Superposition de deux ondes ; sources synchrones (même fréquence,
+      émission en même temps) : deux haut-parleurs reliés au même
+      générateur, deux fentes éclairées par le même laser ; « question
+      classique » (ex. 8 q. 1, ex. 9 q. 6) ; « À toi » : QCM.
+   2. Différence de marche δ = S₂M − S₁M et interférences : sources en phase ;
+      une illustration destructive (δ = 0,5λ) et une constructive (δ = λ),
+      chacune avec les ondes le long des chemins et la somme en M ;
+      conditions δ = kλ et δ = (k + ½)λ ; lien vers l'animation ;
+      exemple : S₁M = 12,0 cm, S₂M = 15,5 cm, λ = 1,0 cm → δ = 3,5λ, destructives ;
+      réponse type ; « À toi » : δ, δ / λ, nature ; grille.
+   3. Utiliser les conditions : λ = v / f, δ, δ / λ ; exemple : λ = 1,2 cm,
+      A (3,6 cm : 3λ), B (3,0 cm : 2,5λ) ; « À toi » : ultrasons.
+   Valeurs vérifiées par un script.
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { fmt, proche, fr, demo, o, versCours, rLambda, figChemins, figTemporel } = DI;
+const c = h => `<span class="c">${h}</span>`;
+
+/* ---------- 1. Sources synchrones ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Sources synchrones');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Quand deux ondes se rencontrent en un point, leurs perturbations s'ajoutent (puis chaque onde continue son chemin)${' '}: c'est la <b>superposition</b>. Si les deux ondes sont produites par des sources synchrones, on observe des <b>interférences</b>${' '}: des zones où l'onde est renforcée et d'autres où elle s'annule, toujours aux mêmes endroits.</p>
+      <div class="cle"><p><b class="cle-titre">Définition.</b> Deux sources sont <b>synchrones</b> si elles émettent des ondes de <b>même fréquence</b>, <b>en même temps</b> (avec un décalage constant).</p></div>
+      <ul class="er-liste"><li>Deux haut-parleurs reliés au <b>même générateur</b> sont synchrones.</li>
+        <li>Deux sources de lumière ne sont synchrones que si elles viennent du <b>même laser</b> (deux fentes éclairées par un seul laser). Deux lampes, ou deux lasers différents, ne le sont pas.</li></ul>
+    </div>
+    ${exemple(`<p><b>Question classique.</b> «${' '}Comment obtenir deux sources lumineuses synchrones${' '}?${' '}»</p>
+      <p>On éclaire deux fentes (ou deux trous) avec le même laser${' '}: chaque fente diffracte la lumière et se comporte comme une source${' '}; les deux sources viennent de la même onde, elles sont synchrones.</p>`)}`);
+  const [q, bonne] = hasard([
+    ['Deux haut-parleurs branchés sur le même générateur basse fréquence :', 'oui'],
+    ['Deux lasers identiques, allumés en même temps :', 'non'],
+    ['Deux fentes éclairées par le même laser :', 'oui'],
+    ['Deux lampes de poche identiques :', 'non']]);
+  c_.aToi(carte, [
+    { titre: 'Synchrones ou non ?', parties: [{ type: 'choix', q, melanger: false,
+        options: [o('oui', 'sources synchrones'), o('non', 'sources non synchrones')], bonne,
+        indices: { oui: 'Deux sources de lumière distinctes ne sont pas synchrones : il faut qu\'elles viennent du même laser.', non: 'Elles émettent à la même fréquence, en même temps : elles viennent d\'une même source.' },
+        solution: '<p>Synchrones : même générateur, ou même laser.</p>' }] },
+    { titre: 'Définition', parties: [{ type: 'choix', q: 'Deux sources synchrones émettent des ondes :', colonne: true, melanger: false,
+        options: [o('ok', 'de même fréquence, en même temps'), o('amp', 'de même amplitude'), o('dir', 'dans la même direction')], bonne: 'ok',
+        indices: { amp: 'L\'amplitude peut être différente : c\'est la fréquence et le moment d\'émission qui comptent.', dir: 'La direction n\'intervient pas dans la définition.' },
+        solution: '<p>Synchrones : même fréquence et émission en même temps.</p>' }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Différence de marche et interférences ---------- */
+// une illustration par cas : les ondes le long des chemins (δ en couleur) et les ondes reçues en M avec leur somme
+const cas = (r, titre, texte) => `<div class="di-cas"><p class="di-cas-titre">${titre}</p>${figChemins(r)}${figTemporel(r)}<p>${texte}</p></div>`;
+function etape2(c_) {
+  const carte = c_.carte('2. Différence de marche δ et interférences');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Deux sources synchrones S<sub>1</sub> et S<sub>2</sub> émettent <b>en phase</b>. Pour arriver en M, l'onde issue de S<sub>1</sub> parcourt S<sub>1</sub>M et l'onde issue de S<sub>2</sub> parcourt S<sub>2</sub>M.</p>
+      <div class="cle"><p><b class="cle-titre">Définition.</b> La <b>différence de marche</b> en M est la différence des distances parcourues${' '}:</p>
+        <p class="crs-formule">δ = S<sub>2</sub>M − S<sub>1</sub>M</p><p>δ en m. C'est la portion de chemin (en couleur sur les figures) parcourue en plus par l'onde issue de S<sub>2</sub>${' '}: en M, elle arrive avec un retard.</p></div>
+      <div class="di-figs2">
+        ${cas(0.5, 'Interférences destructives', `δ = 0,5λ = λ / 2${' '}: retard d'une demi-période. Les deux ondes partent en phase mais arrivent en M en <b>opposition de phase</b>${' '}: leur somme est nulle.`)}
+        ${cas(1, 'Interférences constructives', `δ = λ${' '}: retard d'une période entière. Les deux ondes arrivent en M <b>en phase</b>${' '}: leur somme a une amplitude double.`)}
+      </div>
+      <div class="cle"><p><b class="cle-titre">Interférences constructives</b> en M${' '}: les ondes arrivent en phase, δ est un multiple entier de λ.</p><p class="crs-formule">δ = kλ  (k entier relatif)</p></div>
+      <div class="cle"><p><b class="cle-titre">Interférences destructives</b> en M${' '}: les ondes arrivent en opposition de phase.</p><p class="crs-formule">δ = (k + ½)λ  (k entier relatif)</p></div>
+      <div class="er-actions"><a class="btn-secondary" style="text-decoration:none" href="module_2_simulation.html">Voir l'animation (onglet «${' '}Pas à pas${' '}») →</a></div>
+    </div>
+    ${exemple(`<p>À la surface de l'eau (λ = 1,0 cm), un point M est à S<sub>1</sub>M = 12,0 cm et S<sub>2</sub>M = 15,5 cm. Calcule δ, compare-le à λ et donne la nature des interférences en M.</p>
+      ${demo(['δ = S<sub>2</sub>M − S<sub>1</sub>M', '= 15,5 − 12,0', '= 3,5 cm', '> on divise par λ :', fr('δ', 'λ') + ' = ' + fr('3,5', '1,0'), '= 3,5', '> δ = 3,5λ = (3 + ½)λ : les ondes arrivent en opposition de phase,', c('interférences destructives en M')])}`)}
+    ${exemple(`<p><b>Réponse type</b> à «${' '}Donner les conditions d'interférences constructives et destructives${' '}»${' '}:</p>
+      <p>Les interférences sont constructives en M si les ondes y arrivent en phase, c'est-à-dire si la différence de marche est un multiple entier de la longueur d'onde${' '}: δ = kλ, avec k entier.</p>
+      <p>Elles sont destructives si les ondes arrivent en opposition de phase${' '}: δ = (k + ½)λ, avec k entier.</p>`)}`);
+  const lam = hasard([0.8, 1.2, 1.5, 2.0]), r = hasard([1, 1.5, 2, 2.5, 3]), d1 = hasard([10, 12, 14]), d2 = +(d1 + r * lam).toFixed(1), del = d2 - d1;
+  const lignes = DI.melanger([
+    { id: 'a', label: 'δ = 2λ', bonne: 'c' }, { id: 'b', label: 'δ = 1,5λ', bonne: 'd' }, { id: 'c', label: 'δ = 0', bonne: 'c' },
+    { id: 'd', label: 'δ = −0,5λ', bonne: 'd' }, { id: 'e', label: 'δ = 0,3λ', bonne: 'n' }, { id: 'f', label: 'δ = −3λ', bonne: 'c' }]).slice(0, 5);
+  c_.aToi(carte, [
+    { titre: 'Calculer δ, puis conclure', enonce: `<p>À la surface de l'eau, λ = ${fmt(lam)} cm. Un point M est à S<sub>1</sub>M = ${fmt(d1)} cm et S<sub>2</sub>M = ${fmt(d2)} cm.</p>`,
+      parties: [
+        { type: 'nombre', q: 'Calcule la différence de marche δ.', label: 'δ =', valeur: del, tol: .01, signe: true, unite: 'cm',
+          diag: x => (proche(x, -del, .01) ? 'δ = S<sub>2</sub>M − S<sub>1</sub>M, dans cet ordre.' : proche(x, d1 + d2, .01) ? 'C\'est une différence, pas une somme.' : 'δ = S<sub>2</sub>M − S<sub>1</sub>M.'),
+          solution: demo(['δ = S<sub>2</sub>M − S<sub>1</sub>M', `= ${fmt(d2)} − ${fmt(d1)}`, `= ${c(fmt(del) + ' cm')}`]) },
+        { type: 'nombre', q: 'Combien de longueurs d\'onde δ contient-il ?', label: 'δ / λ =', valeur: r, tol: .01, signe: false, unite: '',
+          diag: x => (proche(x, lam / del, .02) ? 'On divise δ par λ, pas l\'inverse.' : 'Calcule δ / λ.'),
+          solution: demo([fr('δ', 'λ') + ' = ' + fr(fmt(del), fmt(lam)), `= ${fmt(r)}`, `donc ${c('δ = ' + rLambda(r))}`]) },
+        { type: 'choix', q: 'En M, les interférences sont :', melanger: false, options: [o('c', 'constructives'), o('d', 'destructives')], bonne: Number.isInteger(r) ? 'c' : 'd',
+          indice: 'δ multiple entier de λ : constructives ; δ = (k + ½)λ : destructives.',
+          solution: `<p>δ = ${rLambda(r)} : ${Number.isInteger(r) ? 'multiple entier de λ, ondes en phase, interférences constructives' : 'k + ½ longueurs d\'onde, ondes en opposition de phase, interférences destructives'}.</p>` }] },
+    { titre: 'Classer', parties: [versCours({ type: 'grille', q: 'Les sources sont en phase. Pour chaque point M, les interférences sont :', lignes,
+        options: [o('c', 'constructives'), o('d', 'destructives'), o('n', 'ni l\'un ni l\'autre')],
+        solution: '<p>δ multiple entier de λ (0, ±λ, ±2λ…) : constructives. δ = (k + ½)λ (±0,5λ, ±1,5λ…) : destructives. Sinon, ni l\'un ni l\'autre.</p>' })] },
+  ]);
+  return carte;
+}
+
+/* ---------- 3. Utiliser les conditions ---------- */
+function etape3(c_) {
+  const carte = c_.carte('3. Utiliser les conditions');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Méthode.</b></p><ol class="er-liste"><li>calculer λ si besoin (λ = v / f)${' '};</li><li>calculer δ = S<sub>2</sub>M − S<sub>1</sub>M${' '};</li><li>calculer δ / λ${' '}: entier → constructives${' '}; entier + 0,5 → destructives.</li></ol></div>
+    </div>
+    ${exemple(`<p>À la surface de l'eau, λ = 1,2 cm. Le point A est à S<sub>1</sub>A = 10,0 cm et S<sub>2</sub>A = 13,6 cm${' '}; le point B est à S<sub>1</sub>B = 8,0 cm et S<sub>2</sub>B = 11,0 cm. Nature des interférences en A et en B${' '}?</p>
+      ${demo(['En A : δ = S<sub>2</sub>A − S<sub>1</sub>A', '= 13,6 − 10,0', '= 3,6 cm', fr('δ', 'λ') + ' = ' + fr('3,6', '1,2'), '= 3', '> δ = 3λ, multiple entier de λ : les ondes arrivent en phase,', c('interférences constructives en A'),
+        'En B : δ = S<sub>2</sub>B − S<sub>1</sub>B', '= 11,0 − 8,0', '= 3,0 cm', fr('δ', 'λ') + ' = ' + fr('3,0', '1,2'), '= 2,5', '> δ = (2 + ½)λ : les ondes arrivent en opposition de phase,', c('interférences destructives en B')])}`)}`);
+  const f = hasard([40, 20, 25]), lam = 340 / (f * 1000) * 1000, r = hasard([2, 2.5, 3, 1.5]), del = +(r * lam).toFixed(2), d1 = 250, d2 = +(d1 + del).toFixed(2);
+  c_.aToi(carte, [
+    { titre: 'Deux émetteurs d\'ultrasons', enonce: `<p>Deux émetteurs d'ultrasons, reliés au même générateur, émettent à f = ${f} kHz dans l'air (v = 340 m·s<sup>−1</sup>). Un point M est à S<sub>1</sub>M = ${fmt(d1)} mm et S<sub>2</sub>M = ${fmt(d2)} mm.</p>`,
+      parties: [
+        { type: 'nombre', q: 'Calcule la longueur d\'onde, en mm.', label: 'λ =', valeur: lam, rel: .01, signe: false, unite: 'mm' + DI.CALC,
+          diag: x => (proche(x, lam / 1000, .02) ? 'Ce résultat est en mètres : donne λ en mm.' : proche(x, 340 / f, .02) ? `La fréquence en hertz : ${f} kHz = ${f} × 10<sup>3</sup> Hz.` : 'λ = v / f.'),
+          solution: demo(['λ = ' + fr('v', 'f'), '= ' + fr('340', `${f} × 10<sup>3</sup>`), `= ${fmt(lam / 1000)} m`, `= ${c(fmt(lam) + ' mm')}`]) },
+        { type: 'nombre', q: 'Calcule la différence de marche δ, en mm.', label: 'δ =', valeur: del, rel: .01, signe: true, unite: 'mm',
+          diag: x => (proche(x, -del, .01) ? 'δ = S<sub>2</sub>M − S<sub>1</sub>M, dans cet ordre.' : 'δ = S<sub>2</sub>M − S<sub>1</sub>M.'),
+          solution: demo(['δ = S<sub>2</sub>M − S<sub>1</sub>M', `= ${fmt(d2)} − ${fmt(d1)}`, `= ${c(fmt(del) + ' mm')}`]) },
+        { type: 'choix', q: 'En M, les interférences sont :', melanger: false, options: [o('c', 'constructives'), o('d', 'destructives')], bonne: Number.isInteger(r) ? 'c' : 'd',
+          indice: `Calcule δ / λ = ${fmt(del)} / ${fmt(lam)}.`,
+          solution: demo([`${fr('δ', 'λ')} = ${fr(fmt(del), fmt(lam))}`, `= ${fmt(r)}`, `> δ = ${rLambda(r)} : ${Number.isInteger(r) ? 'ondes en phase, interférences constructives' : 'ondes en opposition de phase, interférences destructives'}`]) }] },
+  ]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p><b>Sources synchrones</b> : même fréquence, émission en même temps. Lumière${' '}: deux fentes ou deux trous éclairés par le même laser.</p></div>
+    <div class="cle"><p class="crs-formule">δ = S<sub>2</sub>M − S<sub>1</sub>M</p><p>différence de marche en M (m)${' '}; on la compare à λ.</p></div>
+    <div class="cle"><p>Sources en phase${' '}:</p><p><b>δ = kλ</b>${' '}: ondes en phase en M, interférences <b>constructives</b>${' '};</p><p><b>δ = (k + ½)λ</b>${' '}: ondes en opposition de phase, interférences <b>destructives</b> (k entier relatif).</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2c_cours.html">Cours suivant : cuve à ondes et fentes d'Young →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#marche">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+DI.menu('module_2a_cours');
+</script>
+</body>
+</html>

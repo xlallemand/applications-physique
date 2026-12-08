@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : intensité sonore — Ondes sonores et effet Doppler</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="od.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="od.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · COURS 1 / 4</span>
+    <h2 class="er-titre">Intensité sonore</h2>
+    <p class="er-contexte">Un son transporte de l'énergie : l'<b>intensité sonore</b> I = P / S mesure la puissance reçue par unité de surface. Elle va du <b>seuil d'audibilité</b> I<sub>0</sub> au <b>seuil de douleur</b>.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 2a : sons audibles, intensité sonore.
+   1. Domaine audible (20 Hz à 20 kHz), infrasons et ultrasons ; « À toi » : classer.
+   2. I = P / S ; seuil d'audibilité I₀ = 1,0 × 10⁻¹² W·m⁻², seuil de douleur
+      25 W·m⁻² ; lien vers le simulateur d'audiogramme (niveaux estimés, rappel,
+      nouvelle fenêtre) ; « À toi » : calculer I, comparer aux seuils.
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { fmt, sci, proche, fr, demo, CALC, WM2, I0, o } = OD;
+const c = h => `<span class="c">${h}</span>`;
+
+function etape1(c_) {
+  const carte = c_.carte('1. Sons audibles, infrasons et ultrasons');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Domaine audible.</b> L'oreille humaine perçoit les sons de fréquence comprise entre <b>20 Hz</b> et <b>20 kHz</b>. En dessous de 20 Hz : les <b>infrasons</b> ; au-dessus de 20 kHz : les <b>ultrasons</b>.</p></div>
+    </div>
+    ${exemple('<p>Les chauves-souris émettent des cris de 40 à 100 kHz pour se repérer (écholocation) : ce sont des ultrasons, nous ne les entendons pas. Les éléphants communiquent aussi par infrasons, vers 15 Hz.</p>')}`);
+  const f = hasard([[12, 'inf'], [8, 'inf'], [440, 'aud'], [15000, 'aud'], [35000, 'ult'], [2.0e6, 'ult']]);
+  const lab = f[0] >= 1e6 ? `${fmt(f[0] / 1e6)} MHz` : f[0] >= 1e3 ? `${fmt(f[0] / 1e3)} kHz` : `${f[0]} Hz`;
+  c_.aToi(carte, [
+    { titre: 'Classer', parties: [{ type: 'choix', q: `Un son de fréquence ${lab} est :`, melanger: false, options: [o('inf', 'un infrason'), o('aud', 'un son audible'), o('ult', 'un ultrason')], bonne: f[1],
+        indice: 'Audible de 20 Hz à 20 kHz ; infrasons en dessous, ultrasons au-dessus.', solution: '<p>Audible : 20 Hz ≤ f ≤ 20 kHz.</p>' }] },
+    { titre: 'Échographie', parties: [{ type: 'choix', q: 'Une échographie médicale utilise des ondes de quelques mégahertz. Ce sont :', melanger: false,
+        options: [o('ult', 'des ultrasons'), o('inf', 'des infrasons'), o('aud', 'des sons audibles')], bonne: 'ult',
+        indices: { inf: '1 MHz = 10<sup>6</sup> Hz : bien plus que 20 kHz.', aud: '1 MHz = 10<sup>6</sup> Hz : bien plus que 20 kHz.' }, solution: '<p>Quelques MHz ≫ 20 kHz : ultrasons.</p>' }] },
+  ]);
+  return carte;
+}
+
+function etape2(c_) {
+  const carte = c_.carte('2. Intensité sonore');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Intensité sonore.</b> C'est la puissance sonore P reçue par unité de surface S :</p>
+        <p class="crs-formule">I = ${fr('P', 'S')}</p><p>I en W·m<sup>−2</sup> ; P en W ; S en m². Plus l'amplitude de l'onde est grande, plus l'intensité est grande.</p></div>
+      <div class="cle"><p><b class="cle-titre">Deux seuils.</b> Seuil d'audibilité : <b>${I0} = 1,0 × 10<sup>−12</sup> ${WM2}</b> (le son le plus faible que l'on entend, à 1 000 Hz). Seuil de douleur : environ <b>25 ${WM2}</b>.</p></div>
+      <div class="ph-lien-app"><p>Un <b>simulateur</b> d'audiogramme reproduit le test de l'ORL et trace une courbe approchée de ton seuil d'audibilité. Ce n'est pas un vrai audiogramme : ton ordinateur ou ton téléphone n'est pas étalonné comme l'appareil de l'ORL, les niveaux sonores sont seulement <b>estimés</b>. Le seuil d'audibilité dépend de la fréquence (il est plus haut dans les graves et dans les aigus) ; à 1 000 Hz, il vaut environ 0 dB, soit I = ${I0} = 10<sup>−12</sup> ${WM2}. Le simulateur « Sources et sonomètre » de ce module part du même seuil (0 dB, ${I0}) ; son seuil de douleur est la borne haute de la zone d'audibilité, dont le seuil d'audibilité est la borne basse.</p>
+        <span class="er-actions" style="margin:0"><a class="btn-small" href="../../audiogramme/index.html" target="_blank" rel="noopener">Simulateur d'audiogramme ↗</a></span></div>
+    </div>
+    ${exemple(`<p>Une fenêtre de surface S = 0,50 m² reçoit une puissance sonore P = 2,0 × 10<sup>−3</sup> W.</p>
+      ${demo(['I = ' + fr('P', 'S'), '= ' + fr('2,0 × 10<sup>−3</sup>', '0,50'), `= ${c('4,0 × 10<sup>−3</sup> ' + WM2)}`])}`)}`);
+  const P = hasard([1.2e-4, 3.0e-4, 6.0e-5]), S = hasard([0.20, 0.30, 1.5]), I = P / S;
+  c_.aToi(carte, [
+    { titre: 'Une porte', enonce: `<p>Une porte de surface S = ${fmt(S)} m² reçoit une puissance sonore P = ${sci(P, 2)} W.</p>`,
+      parties: [{ type: 'sci', q: 'Calcule l\'intensité sonore reçue par la porte.', label: 'I =', valeur: I, unite: WM2 + CALC, cs: 2,
+        diag: x => (proche(x, P * S, .05) ? 'I = P / S : on divise.' : proche(x, S / P, .05) ? 'I = P / S : la puissance au numérateur.' : 'I = P / S.'),
+        solution: demo(['I = ' + fr('P', 'S'), '= ' + fr(sci(P, 2), fmt(S)), `= ${c(sci(I, 2) + ' ' + WM2)}`]) }] },
+    { titre: 'Dangereux ?', parties: [{ type: 'choix', q: 'Au pied d\'un avion au décollage, l\'intensité sonore atteint 1,0 × 10<sup>2</sup> W·m<sup>−2</sup>. Ce son :', melanger: false, colonne: true,
+        options: [o('ok', 'dépasse le seuil de douleur'), o('aud', 'est juste au seuil d\'audibilité'), o('non', 'est inaudible')], bonne: 'ok',
+        indices: { aud: 'Le seuil d\'audibilité est 10<sup>−12</sup> W·m<sup>−2</sup>, bien plus petit.', non: '10<sup>2</sup> W·m<sup>−2</sup> est bien plus grand que le seuil d\'audibilité.' },
+        solution: '<p>100 W·m<sup>−2</sup> > 25 W·m<sup>−2</sup> : au-delà du seuil de douleur.</p>' }] },
+  ]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Audible de 20 Hz à 20 kHz ; infrasons en dessous, ultrasons au-dessus.</p></div>
+    <div class="cle"><p class="crs-formule">I = ${fr('P', 'S')}</p><p>I en W·m<sup>−2</sup>, P en W, S en m². Seuil d'audibilité ${I0} = 1,0 × 10<sup>−12</sup> W·m<sup>−2</sup> ; seuil de douleur ≈ 25 W·m<sup>−2</sup>.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2b_cours.html">Cours suivant : niveau sonore →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#intensite">Fiche récapitulative</a></div>`);
+  return carte;
+}
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+OD.menu('module_2a_cours');
+</script>
+</body>
+</html>

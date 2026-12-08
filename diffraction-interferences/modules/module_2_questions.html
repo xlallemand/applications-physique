@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : questions — Diffraction et interférences</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="di.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="di.js"></script>
+<script src="figures.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* ============================================================
+   Série du module 2 : 10 questions (valeurs tirées au hasard).
+   1. δ = S₂M − S₁M           2. δ / λ et nature des interférences
+   3. condition constructive (QCM)   4. condition destructive (QCM)
+   5. sources synchrones (question classique)   6. λ = v / f puis nature
+   7. cuve à ondes : flotteurs (figure)   8. grille de δ
+   9. graphique temporel : en phase ou en opposition   10. franges d'Young
+   ============================================================ */
+const { o, fq, fmt, proche, fr, demo, hasard, rLambda, figCuve, figTemporel } = DI;
+const nb = (q, label, valeur, unite, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, rel: .01, calc: true, signe: false, cs: 3 }, opts);
+const nature = r => (Number.isInteger(r) ? 'c' : 'd');
+const optsCD = [o('c', 'constructives'), o('d', 'destructives')];
+
+function delta() {
+  const d1 = hasard([8.0, 10.5, 12.0, 15.2]), e = hasard([2.4, 3.6, 1.8, 4.5]), d2 = +(d1 + e).toFixed(1);
+  return { theme: 'Différence de marche', enonce: `<p>Un point M est à S<sub>1</sub>M = ${fmt(d1)} cm et S<sub>2</sub>M = ${fmt(d2)} cm de deux sources.</p>`,
+    parties: [nb('Calcule la différence de marche δ = S<sub>2</sub>M − S<sub>1</sub>M.', 'δ =', e, 'cm', { tol: .01, calc: false, signe: true,
+      diag: x => (proche(x, -e, .01) ? 'Dans cet ordre : S<sub>2</sub>M − S<sub>1</sub>M.' : 'δ = S<sub>2</sub>M − S<sub>1</sub>M.'),
+      solution: demo(['δ = S<sub>2</sub>M − S<sub>1</sub>M', `= ${fmt(d2)} − ${fmt(d1)}`, `= ${fmt(e)} cm`]) })] };
+}
+function natureDelta() {
+  const lam = hasard([0.8, 1.2, 1.6, 2.0]), r = hasard([1, 1.5, 2, 2.5, 3, 3.5]), d = +(r * lam).toFixed(2);
+  return { theme: 'Constructives ou destructives', enonce: `<p>Sources synchrones en phase${' '}; λ = ${fmt(lam)} cm. En M, δ = ${fmt(d)} cm.</p>`,
+    parties: [nb('Calcule δ / λ.', 'δ / λ =', r, '', { tol: .01, calc: false, diag: () => 'Divise δ par λ.', solution: demo([fr('δ', 'λ') + ' = ' + fr(fmt(d), fmt(lam)), `= ${fmt(r)}`]) }),
+      fq.choix('En M, les interférences sont :', optsCD, nature(r), { melanger: false, indice: 'Entier → constructives ; entier + 0,5 → destructives.',
+        solution: `<p>δ = ${rLambda(r)} : interférences ${Number.isInteger(r) ? 'constructives' : 'destructives'}.</p>` })] };
+}
+function condC() {
+  return { theme: 'Condition constructive', parties: [fq.choix('Sources en phase : les interférences sont constructives en M si :', [o('a', 'δ = kλ (k entier)'), o('b', 'δ = (k + ½)λ (k entier)'), o('c', 'δ = 0 seulement')], 'a', { melanger: false, colonne: true,
+    indices: { b: 'C\'est la condition des interférences destructives.', c: 'δ = 0 est un cas particulier (k = 0) ; δ = λ, 2λ… conviennent aussi.' },
+    solution: '<p>Constructives : ondes en phase, δ = kλ.</p>' })] };
+}
+function condD() {
+  return { theme: 'Condition destructive', parties: [fq.choix('En un point où les interférences sont destructives, les deux ondes arrivent :', [o('opp', 'en opposition de phase'), o('ph', 'en phase'), o('q', 'décalées d\'un quart de période')], 'opp', { melanger: false, colonne: true,
+    indices: { ph: 'En phase, elles se renforcent.', q: 'Destructives : décalées d\'une demi-période (opposition de phase).' },
+    solution: '<p>Destructives : opposition de phase, δ = (k + ½)λ.</p>' })] };
+}
+function synchrones() {
+  const [q, b] = hasard([['Comment obtenir deux sources lumineuses synchrones ?', 'laser'], ['Deux haut-parleurs sont synchrones s\'ils sont :', 'gbf']]);
+  if (b === 'laser') return { theme: 'Sources synchrones', parties: [fq.choix(q, [o('laser', 'éclairer deux fentes avec le même laser'), o('deux', 'utiliser deux lasers identiques'), o('lampes', 'utiliser deux lampes identiques')], b, { melanger: false, colonne: true,
+    indice: 'Deux sources lumineuses distinctes ne sont jamais synchrones.', solution: '<p>Les deux sources doivent venir du même laser.</p>' })] };
+  return { theme: 'Sources synchrones', parties: [fq.choix(q, [o('gbf', 'reliés au même générateur'), o('meme', 'de la même marque'), o('loin', 'à la même distance de M')], b, { melanger: false, colonne: true,
+    indice: 'Même fréquence et émission en même temps : il faut une seule source de signal.', solution: '<p>Même générateur : même fréquence, émission en même temps.</p>' })] };
+}
+function ultrasons() {
+  const f = hasard([40, 20, 25]), lam = 340 / f, r = hasard([2, 2.5, 3, 1.5]), d = r * lam;
+  return { theme: 'Avec la fréquence', enonce: `<p>Deux émetteurs d'ultrasons, reliés au même générateur, émettent à ${f} kHz dans l'air (340 m·s<sup>−1</sup>). En M, δ = ${fmt(d)} mm.</p>`,
+    parties: [nb('Calcule λ, en mm.', 'λ =', lam, 'mm', { diag: x => (proche(x, lam / 1000, .02) ? 'Donne λ en mm.' : 'λ = v / f, avec f en Hz.'), solution: demo(['λ = ' + fr('v', 'f'), '= ' + fr('340', `${f} × 10<sup>3</sup>`), `= ${fmt(lam)} mm`]) }),
+      fq.choix('En M, les interférences sont :', optsCD, nature(r), { melanger: false, indice: 'Calcule δ / λ.', solution: `<p>δ / λ = ${fmt(r)} : ${Number.isInteger(r) ? 'constructives' : 'destructives'}.</p>` })] };
+}
+function cuve() {
+  const [f, b] = hasard([['A', 'c'], ['B', 'd']]);
+  return { theme: 'Cuve à ondes', enonce: `<p>Deux sources synchrones en phase. Le flotteur A est sur une ligne très agitée, le flotteur B sur une ligne où l'eau reste immobile.</p>${figCuve({ flotteurs: true })}`,
+    parties: [fq.choix(`En ${f}, les interférences sont :`, optsCD, b, { melanger: false, indice: 'Eau immobile : les deux ondes s\'annulent ; très agitée : elles se renforcent.',
+      solution: '<p>A : constructives (ligne agitée) ; B : destructives (eau immobile).</p>' })] };
+}
+function grille() {
+  const lignes = DI.melanger([
+    { id: 'a', label: 'δ = 3λ', bonne: 'c' }, { id: 'b', label: 'δ = 2,5λ', bonne: 'd' }, { id: 'c', label: 'δ = −λ', bonne: 'c' },
+    { id: 'd', label: 'δ = 0,5λ', bonne: 'd' }, { id: 'e', label: 'δ = 0,25λ', bonne: 'n' }]).slice(0, 4);
+  return { theme: 'Classer des points', parties: [{ type: 'grille', q: 'Sources en phase. Pour chaque point :', lignes, options: [o('c', 'constructives'), o('d', 'destructives'), o('n', 'ni l\'un ni l\'autre')],
+    solution: '<p>δ = kλ : constructives ; δ = (k + ½)λ : destructives.</p>' }] };
+}
+function temporel() {
+  const r = hasard([0.5, 1, 1.5, 2]);
+  return { theme: 'Graphique temporel', enonce: `<p>Ondes reçues en M depuis S<sub>1</sub> et S<sub>2</sub>, et leur superposition${' '}:</p>${figTemporel(r)}`,
+    parties: [fq.choix('En M, les deux ondes sont :', [o('c', 'en phase'), o('d', 'en opposition de phase')], nature(r), { melanger: false,
+      indice: 'Compare les maximums des deux ondes, et regarde la superposition.',
+      solution: Number.isInteger(r) ? '<p>Les maximums coïncident : en phase, la superposition a une amplitude double (constructives).</p>' : '<p>Un maximum de l\'une coïncide avec un minimum de l\'autre : opposition de phase, la superposition est nulle (destructives).</p>' })] };
+}
+function young() {
+  const [q, b, opts, ind] = hasard([
+    ['Fentes d\'Young : en un point d\'une frange brillante, les interférences sont :', 'c', optsCD, 'Brillante : les ondes se renforcent.'],
+    ['Fentes d\'Young : on cache une fente. Sur l\'écran :', 'diff', [o('diff', 'il ne reste que la figure de diffraction d\'une fente'), o('memes', 'les franges restent'), o('noir', 'l\'écran devient noir')], 'Il n\'y a plus qu\'une onde : plus d\'interférences, la diffraction reste.'],
+    ['Fentes d\'Young : à l\'intérieur de quelle figure voit-on les franges ?', 'tache', [o('tache', 'la tache de diffraction d\'une fente'), o('cercle', 'des anneaux'), o('rien', 'aucune')], 'Chaque fente diffracte ; les franges sont dans la tache de diffraction.']]);
+  return { theme: 'Fentes d\'Young', parties: [fq.choix(q, opts, b, { melanger: false, colonne: true, indice: ind, solution: `<p>${ind}</p>` })] };
+}
+
+DI.serie({
+  app: document.getElementById('app'),
+  badge: 'MODULE 2 · QUESTIONS', titre: 'Interférences et différence de marche',
+  intro: '<p class="er-contexte">Sources synchrones, différence de marche, interférences constructives (δ = kλ) et destructives (δ = (k + ½)λ), cuve à ondes et fentes d\'Young. Les valeurs changent à chaque série.</p>',
+  questions: () => [delta(), natureDelta(), condC(), condD(), synchrones(), ultrasons(), cuve(), grille(), temporel(), young()],
+  revoir: { href: 'module_2a_cours.html', label: 'Revoir les cours' },
+  suite: { href: 'module_3_simulation.html', label: 'Module 3 : interfrange →' },
+});
+DI.menu('module_2_questions');
+</script>
+</body>
+</html>

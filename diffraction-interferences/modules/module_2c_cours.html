@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : cuve à ondes et fentes d'Young — Diffraction et interférences</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="di.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="di.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · COURS 2 / 2</span>
+    <h2 class="er-titre">Cuve à ondes et fentes d'Young</h2>
+    <p class="er-contexte">Les interférences se voient à la surface de l'eau, et avec la lumière d'un laser qui passe par deux fentes fines.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 2c : cuve à ondes et fentes d'Young.
+   1. Deux sources synchrones à la surface de l'eau : lignes d'amplitude
+      maximale (constructives) et lignes immobiles (destructives) ;
+      « À toi » : flotteurs A et B (ex. 8).
+   2. Fentes d'Young : un laser éclaire deux fentes fines distantes de a ;
+      chaque fente diffracte ; franges brillantes (constructives) et sombres
+      (destructives) dans la tache de diffraction d'une fente ; « À toi ».
+   ============================================================ */
+const { exemple } = COURS;
+const { o, figCuve, figYoung, figFranges } = DI;
+
+/* ---------- 1. Cuve à ondes ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Interférences à la surface de l\'eau');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Deux pointes reliées au même vibreur frappent la surface de l'eau${' '}: ce sont deux sources synchrones S<sub>1</sub> et S<sub>2</sub>, en phase. Les ondes circulaires se superposent.</p>
+      ${figCuve({ flotteurs: true })}
+      <div class="cle"><p>On voit des <b>lignes très agitées</b> (interférences constructives, δ = kλ) et, entre elles, des <b>lignes où l'eau reste immobile</b> (interférences destructives, δ = (k + ½)λ). Ces lignes ne bougent pas au cours du temps.</p></div>
+    </div>
+    ${exemple('<p>Un flotteur placé sur une ligne immobile ne bouge pas : les deux ondes y arrivent en opposition de phase. Un flotteur placé sur une ligne agitée oscille avec une grande amplitude.</p>')}`);
+  c_.aToi(carte, [
+    { titre: 'Les flotteurs', enonce: '<p>Sur la figure, le flotteur A est sur une ligne très agitée, le flotteur B sur une ligne où l\'eau reste immobile.</p>',
+      parties: [{ type: 'choix', q: 'En B, les interférences sont :', melanger: false, options: [o('c', 'constructives'), o('d', 'destructives')], bonne: 'd',
+        indice: 'L\'eau reste immobile : les deux ondes s\'annulent.',
+        solution: '<p>B : eau immobile, ondes en opposition de phase, interférences destructives. A : interférences constructives.</p>' },
+        { type: 'choix', q: 'En B, la différence de marche peut valoir :', melanger: false, options: [o('a', 'δ = 2λ'), o('b', 'δ = 1,5λ'), o('c', 'δ = 0')], bonne: 'b',
+          indice: 'Interférences destructives : δ = (k + ½)λ.',
+          solution: '<p>Destructives : δ = (k + ½)λ, par exemple 1,5λ.</p>' }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Fentes d'Young ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Les fentes d\'Young');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Un laser éclaire deux fentes fines F<sub>1</sub> et F<sub>2</sub>, parallèles, distantes de a. Chaque fente diffracte la lumière${' '}: les deux faisceaux diffractés se superposent sur l'écran, ils viennent du même laser, ils sont synchrones.</p>
+      ${figYoung()}
+      ${figFranges()}
+      <div class="cle"><p>Sur l'écran${' '}: la figure de diffraction d'une fente, avec à l'intérieur des <b>franges</b> fines, alternativement brillantes et sombres.</p>
+        <ul class="er-liste"><li><b>franges brillantes</b>${' '}: interférences constructives${' '};</li><li><b>franges sombres</b>${' '}: interférences destructives.</li></ul></div>
+    </div>
+    ${exemple('<p>Si on cache une des deux fentes, les franges disparaissent : il ne reste que la figure de diffraction d\'une seule fente. Les franges viennent bien de la superposition des deux ondes.</p>')}`);
+  c_.aToi(carte, [
+    { titre: 'Frange sombre', parties: [{ type: 'choix', q: 'En un point d\'une frange sombre, les ondes issues des deux fentes arrivent :', colonne: true, melanger: false,
+        options: [o('opp', 'en opposition de phase'), o('phase', 'en phase'), o('une', 'une seule onde arrive')], bonne: 'opp',
+        indices: { phase: 'En phase, elles se renforcent : frange brillante.', une: 'Les deux faisceaux diffractés se recouvrent sur toute la figure.' },
+        solution: '<p>Frange sombre : interférences destructives, ondes en opposition de phase.</p>' }] },
+    { titre: 'Deux lasers ?', parties: [{ type: 'choix', q: 'On éclaire chaque fente avec un laser différent. Sur l\'écran :', colonne: true, melanger: false,
+        options: [o('rien', 'pas de franges : les sources ne sont pas synchrones'), o('pareil', 'les mêmes franges')], bonne: 'rien',
+        indices: { pareil: 'Deux lasers différents ne sont pas synchrones.' },
+        solution: '<p>Il faut des sources synchrones : les deux fentes doivent être éclairées par le même laser.</p>' }] },
+  ]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Cuve à ondes${' '}: lignes agitées (constructives) et lignes immobiles (destructives).</p></div>
+    <div class="cle"><p>Fentes d'Young${' '}: deux fentes éclairées par le même laser${' '}; franges brillantes (constructives) et sombres (destructives) dans la tache de diffraction d'une fente.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2_questions.html">Questions sur les interférences →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#young">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+DI.menu('module_2c_cours');
+</script>
+</body>
+</html>

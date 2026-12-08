@@ -24,6 +24,10 @@
      lumiere    soleil, rayons ondulés (photons) et panneau photovoltaïque incliné (énergie transportée par la lumière)
      spectre    signal périodique non sinusoïdal en haut, raies de son spectre en dessous (spectre d'un signal, ondes sonores)
      antenne    pylône d'antenne relais qui émet des ondes, onde modulée en amplitude (ondes électromagnétiques)
+     doppler    source en mouvement (petite voiture) et ses fronts d'onde circulaires, resserrés devant elle,
+                écartés derrière ; à droite, un spectre de raies décalées vers le rouge (ondes sonores, effet Doppler)
+     interferences  deux sources synchrones et leurs ondes circulaires qui se croisent (lignes de vibration
+                nulle en filigrane), à droite un écran avec des franges brillantes et sombres (diffraction et interférences)
      oscillo    écran d'oscilloscope quadrillé, signal périodique non sinusoïdal (forme de clarinette) qui défile
                 lentement, un motif repassé plus épais et une double flèche « T » au-dessus (période et fréquence) ;
                 dessin animé (immobile si l'utilisateur demande moins d'animations)
@@ -1148,6 +1152,81 @@
       ctx.font = `500 16px ${police()}`; ctx.globalAlpha = .15;
       ctx.fillText('c = 3,00 × 10⁸ m·s⁻¹', w * .3, h * .52);
       ctx.fillText('bande occupée = 2 fₕ', w * .62, h * .06);
+    },
+
+    // Source en mouvement vers la droite et ses fronts d'onde (effet Doppler) : chaque cercle a été émis
+    // plus tôt, quand la source était plus à gauche ; à droite, raies d'absorption décalées vers le rouge
+    doppler(ctx, w, h, c) {
+      const p = 24, etroit = w < 700;
+      ctx.strokeStyle = c; ctx.fillStyle = c; ctx.lineWidth = 1;
+      for (let x = 0, i = 0; x <= w; x += p, i++) { ctx.globalAlpha = i % 5 ? .04 : .09; trait(ctx, x, 0, x, h); }
+      for (let y = 0, i = 0; y <= h; y += p, i++) { ctx.globalAlpha = i % 5 ? .04 : .09; trait(ctx, 0, y, w, y); }
+      // seule la partie haute du canevas est visible (il est plus haut que l'en-tête pour la parallaxe)
+      const ys = h * .3, xs = w * (etroit ? .62 : .5), pas = Math.min(34, w * .03), k = .55;   // k = vE / v
+      ctx.lineWidth = 1.6;
+      for (let n = 1; n <= 9; n++) {
+        const r = n * pas, xc = xs - k * r;                 // front émis il y a n périodes
+        ctx.globalAlpha = Math.max(.08, .46 - n * .04);
+        ctx.beginPath(); ctx.arc(xc, ys, r, 0, 2 * Math.PI); ctx.stroke();
+      }
+      // la source : petite voiture vue de dessus et sa vitesse
+      ctx.globalAlpha = .55;
+      ctx.beginPath(); ctx.roundRect ? ctx.roundRect(xs - 14, ys - 7, 28, 14, 5) : ctx.rect(xs - 14, ys - 7, 28, 14); ctx.fill();
+      ctx.lineWidth = 2; trait(ctx, xs + 18, ys, xs + 52, ys);
+      ctx.beginPath(); ctx.moveTo(xs + 58, ys); ctx.lineTo(xs + 48, ys - 5); ctx.lineTo(xs + 48, ys + 5); ctx.closePath(); ctx.fill();
+      // deux observateurs : devant (son plus aigu), derrière (son plus grave)
+      [xs + 9.5 * pas * (1 - k) + 30, xs - 9.5 * pas * (1 + k) * .7].forEach(x => {
+        ctx.globalAlpha = .45; ctx.beginPath(); ctx.arc(x, ys, 5, 0, 2 * Math.PI); ctx.fill();
+      });
+      // spectre de raies décalées (redshift) en haut à droite
+      if (!etroit) {
+        const x0 = w * .78, lw = w * .17, y0 = h * .08, hb = h * .035;
+        ctx.globalAlpha = .18; ctx.fillRect(x0, y0, lw, hb); ctx.fillRect(x0, y0 + hb * 1.6, lw, hb);
+        ctx.globalAlpha = .6; ctx.lineWidth = 2;
+        [.1, .3, .55, .9].forEach(u => { trait(ctx, x0 + u * lw * .9, y0, x0 + u * lw * .9, y0 + hb); trait(ctx, x0 + (u * .9 + .06) * lw, y0 + hb * 1.6, x0 + (u * .9 + .06) * lw, y0 + hb * 2.6); });
+      }
+      // formules en filigrane
+      ctx.font = `600 19px ${police()}`; ctx.globalAlpha = .2;
+      ctx.fillText('L = 10 log(I / I₀)', w * .05, h * .1);
+      ctx.fillText('c = λ × f', w * (etroit ? .05 : .8), h * (etroit ? .5 : .45));
+      ctx.font = `500 16px ${police()}`; ctx.globalAlpha = .15;
+      ctx.fillText('f_R = f_E × v / (v − v_E)'.replace(/_R/, 'ᵣ').replace(/_E/g, 'ₑ'), w * .06, h * .52);
+      if (etroit) voile(ctx, w, h, .5);
+    },
+
+    // Deux sources synchrones S1 et S2 (cuve à ondes) : cercles de crête qui se croisent ; à droite,
+    // un écran avec des franges d'interférences dans une tache de diffraction
+    interferences(ctx, w, h, c) {
+      const p = 24, etroit = w < 700;
+      ctx.strokeStyle = c; ctx.fillStyle = c; ctx.lineWidth = 1;
+      for (let x = 0, i = 0; x <= w; x += p, i++) { ctx.globalAlpha = i % 5 ? .04 : .09; trait(ctx, x, 0, x, h); }
+      for (let y = 0, i = 0; y <= h; y += p, i++) { ctx.globalAlpha = i % 5 ? .04 : .09; trait(ctx, 0, y, w, y); }
+      // seule la partie haute du canevas est visible (parallaxe)
+      const yc = h * .26, xs = w * (etroit ? .55 : .42), e = Math.min(70, w * .05), pas = Math.min(30, w * .026);
+      ctx.lineWidth = 1.4;
+      [yc - e / 2, yc + e / 2].forEach(ys => {
+        for (let n = 1; n <= 14; n++) {
+          ctx.globalAlpha = Math.max(.05, .4 - n * .025);
+          ctx.beginPath(); ctx.arc(xs, ys, n * pas, -Math.PI / 2.2, Math.PI / 2.2); ctx.stroke();
+        }
+        ctx.globalAlpha = .6; ctx.beginPath(); ctx.arc(xs, ys, 5, 0, 2 * Math.PI); ctx.fill();
+      });
+      // franges sur un écran (vue de face), en haut à droite
+      if (!etroit) {
+        const x0 = w * .8, lw = w * .15, y0 = h * .06, hb = h * .2, n = 11;
+        for (let k = 0; k < n; k++) {
+          const u = (k - (n - 1) / 2) / ((n - 1) / 2);
+          ctx.globalAlpha = .55 * Math.pow(Math.cos(u * Math.PI / 2), 2) + .06;
+          ctx.fillRect(x0 + k * lw / n + lw / n * .25, y0, lw / n * .5, hb);
+        }
+      }
+      // formules en filigrane
+      ctx.font = `600 19px ${police()}`; ctx.globalAlpha = .2;
+      ctx.fillText('θ = λ / a', w * .05, h * .1);
+      ctx.fillText('i = λD / a', w * (etroit ? .05 : .66), h * (etroit ? .5 : .45));
+      ctx.font = `500 16px ${police()}`; ctx.globalAlpha = .15;
+      ctx.fillText('δ = S₂M − S₁M = kλ', w * .06, h * .5);
+      if (etroit) voile(ctx, w, h, .5);
     },
 
     // Écran d'oscilloscope : signal de clarinette qui défile lentement (t : temps en s),

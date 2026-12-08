@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : fiche récapitulative — Diffraction et interférences</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="di.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="di.js"></script>
+<script src="figures.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 3 : une section par sous-module de cours (ancres du PLAN) */
+const { fr, demo, a12, figFranges, figCote, figImportant, figBulle, figDiffInter, figDeuxFentes } = DI;
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 3 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Interfrange</h2></div>
+
+  <section class="er-card" id="interfrange">
+    <h3 class="cours-titre">L'interfrange</h3>
+    <div class="cle"><p><b>Interfrange</b> i${' '}: distance entre deux franges brillantes (ou sombres) consécutives. On mesure n interfranges sur une longueur L${' '}: i = ${fr('L', 'n')}.</p></div>
+    <div class="cle"><p class="som-formule">i = ${fr('λD', 'a')}</p><p>à savoir utiliser${' '}; i, λ, D, a en m.</p></div>
+    <div class="som-fiche-figs deux">${figFranges({ marque: 'ii', n: 14, env: 5 })}${figFranges({ marque: 'plusieurs' })}</div>
+  </section>
+
+  <section class="er-card" id="etablir">
+    <h3 class="cours-titre">Établir i = λD / a</h3>
+    <div class="cle"><p class="som-formule">δ = ${fr('a x', 'D')}</p><p>fentes d'Young (à savoir utiliser).</p></div>
+    <div class="cle"><p>Frange brillante k${' '}: δ = kλ et x = k i${' '}:</p>${demo(['kλ = ' + fr('a × k i', 'D'), '⟺ i = ' + fr('λD', 'a')])}
+      <p>Ou${' '}: première frange sombre (0,5λ = a × 0,5 i / D)${' '}; d'une brillante à la suivante (Δδ = λ quand Δx = i).</p></div>
+    <div class="som-fiche-figs deux">${figCote()}${figImportant()}</div>
+  </section>
+
+  <section class="er-card" id="couleurs">
+    <h3 class="cours-titre">Couleurs interférentielles et applications</h3>
+    <div class="cle"><p>Lumière blanche${' '}: frange centrale blanche, franges colorées. Bulle de savon${' '}: les rayons réfléchis sur les deux faces du film n'ont pas suivi le même chemin (différence de marche)${' '}; ils ressortent parallèles et interfèrent dans l'œil, qui les fait converger. Couleur selon l'épaisseur.</p>
+      <p>Couche antireflet et casque antibruit${' '}: interférences destructives. Mesures de très petites distances.</p></div>
+    <div class="di-fiche-fig">${figBulle()}</div>
+  </section>
+
+  <section class="er-card" id="diffinter">
+    <h3 class="cours-titre">Interférences et diffraction</h3>
+    <div class="cle"><p>Fentes d'Young${' '}: on voit les deux phénomènes. La <b>diffraction</b> par chaque fente donne la tache centrale de largeur ℓ${' '}: elle dépend de la <b>largeur d'une fente</b>. Les <b>interférences</b> entre les deux fentes découpent la tache en franges${' '}: l'interfrange i dépend de la <b>distance entre les fentes</b>.</p></div>
+    <div class="di-fiche-fig">${figDeuxFentes({ larg: 'b', ecart: 'a' })}</div>
+    <div class="cle"><p>Largeur d'une fente b${' '}: ℓ = ${fr('2λD', 'b')} (θ = ${fr('λ', 'b')} et θ = ${fr('ℓ', '2D')}).</p><p>Distance a entre les fentes${' '}: i = ${fr('λD', 'a')}.</p></div>
+    <div class="di-attention"><p><b class="cle-titre">Pas le même a${' '}!</b> Dans θ = λ / a, a est la largeur de la fente${' '}; dans i = λD / a, a est la distance entre les fentes. Les notations changent (a, b, e, ε, ${a12}, d…)${' '}: repère ce que représente chaque lettre avant d'écrire la formule.</p></div>
+    <div class="di-fiche-fig">${figDiffInter({ marques: true, n: 5 })}</div>
+  </section>
+
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_3a_cours.html">Revoir le cours</a>
+    <a class="btn-primary" style="text-decoration:none" href="module_3_questions.html">Questions sur l'interfrange</a></div>`;
+DI.menu('fiche_3');
+</script>
+</body>
+</html>

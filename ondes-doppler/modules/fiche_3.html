@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : fiche récapitulative — Ondes sonores et effet Doppler</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="od.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="od.js"></script>
+<script src="figures.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 3 : une section par sous-module de cours (ancres du PLAN) */
+const { fr, demo, fE, fR, vE, TE, TR, figFronts, figDemo, figSpectre } = OD;
+const t = i => `t<sub>${i}</sub>`, vT = `${vE} × ${TE}`;
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 3 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Effet Doppler</h2></div>
+
+  <section class="er-card" id="description">
+    <h3 class="cours-titre">L'effet Doppler</h3>
+    <div class="cle"><p>Émetteur et récepteur en mouvement l'un par rapport à l'autre : ${fR} ≠ ${fE}. Décalage Doppler <b>Δf = ${fR} − ${fE}</b>.</p>
+      <p>Ils se rapprochent : fronts resserrés, ${fR} > ${fE}, plus aigu. Ils s'éloignent : ${fR} < ${fE}, plus grave.</p></div>
+    <div class="som-fiche-figs od-figs3">${figFronts('immobile')}${figFronts('approche')}${figFronts('eloigne')}</div>
+  </section>
+
+  <section class="er-card" id="demonstration">
+    <h3 class="cours-titre">Démontrer le décalage Doppler</h3>
+    ${figDemo(2)}
+    ${demo([`> 1<sup>er</sup> bip émis à t = 0, reçu en R à :`, `${t(1)} = ${fr('d', 'v')}`, `> 2<sup>e</sup> bip émis une période plus tard :`, `${t(2)} = ${TE}`,
+      `> il ne parcourt plus que d − ${vT} ; reçu en R à (moment d'émission + durée du trajet) :`, `${t(3)} = ${TE} + ${fr('d − ' + vT, 'v')}`,
+      `> période reçue : durée entre deux réceptions`, `${TR} = ${t(3)} − ${t(1)}`, `= ${TE} − ${fr(vT, 'v')}`, `= ${TE} × ${fr('v − ' + vE, 'v')}`, `${fR} = ${fr('1', TR)} = ${fE} × ${fr('v', 'v − ' + vE)}`])}
+    <div class="cle"><p class="som-formule">${fR} = ${fE} × ${fr('v', 'v − ' + vE)} &nbsp;;&nbsp; Δf = ${fE} × ${fr(vE, 'v − ' + vE)}</p><p>Émetteur qui se rapproche d'un récepteur immobile ; s'il s'éloigne : v + ${vE}. Formules <b>pas à connaître</b> (toujours fournies) : savoir les démontrer et s'en servir.</p></div>
+  </section>
+
+  <section class="er-card" id="vitesse">
+    <h3 class="cours-titre">Vitesse de l'émetteur</h3>
+    <div class="cle"><p>Savoir <b>isoler ${vE}</b> dans la formule fournie ${fR} = ${fE} × ${fr('v', 'v − ' + vE)} (formule pas à retenir) :</p>
+      ${demo([`${fR} × (v − ${vE}) = ${fE} × v`, `${fR} v − ${fR} ${vE} = ${fE} v`, `${fR} ${vE} = ${fR} v − ${fE} v`, `${vE} = ${fr('(' + fR + ' v − ' + fE + ' v)', fR)} = ${fr('v × (' + fR + ' − ' + fE + ')', fR)}`])}
+      <p>Exemple : 480 Hz émis, 508 Hz reçus : ${vE} = 340 × 28 / 508 ≈ 18,7 m/s = 67,5 km/h.</p></div>
+    <div class="cle"><p>Dans l'espace, seule compte la <b>vitesse radiale</b> (composante de la vitesse vers le récepteur).</p></div>
+  </section>
+
+  <section class="er-card" id="applications">
+    <h3 class="cours-titre">Applications et Doppler-Fizeau</h3>
+    <div class="cle"><p>Radar routier (onde réfléchie par le véhicule), Doppler médical (ultrasons réfléchis par le sang), astronomie.</p></div>
+    <div class="cle"><p>Raies d'un astre décalées vers le rouge (redshift) : il s'éloigne ; vers le bleu (blueshift) : il s'approche. v<sub>r</sub> = c × Δλ / λ<sub>E</sub> (v<sub>r</sub> petite devant c).</p></div>
+    ${figSpectre({ k: 1.03 })}
+  </section>
+
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_3a_cours.html">Revoir le cours</a>
+    <a class="btn-primary" style="text-decoration:none" href="module_3_questions.html">Questions sur l'effet Doppler</a></div>`;
+OD.menu('fiche_3');
+</script>
+</body>
+</html>

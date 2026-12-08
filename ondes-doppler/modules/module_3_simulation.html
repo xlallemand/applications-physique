@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : simulateur, effet Doppler — Ondes sonores et effet Doppler</title>
+<meta name="description" content="Fronts d'onde d'une source en mouvement, son entendu devant et derrière, décalage Doppler, démonstration pas à pas, effet Doppler-Fizeau sur le spectre d'une galaxie.">
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/bulle.css">
+<link rel="stylesheet" href="od.css">
+<link rel="stylesheet" href="../../assets/plein-ecran.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/plein-ecran.js"></script>
+<script src="../../assets/bulle.js"></script>
+<script src="od.js"></script>
+<script src="figures.js"></script>
+<script src="sim.js"></script>
+<script src="doppler.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<!-- Écran unique : la figure à gauche, le panneau à onglets à droite -->
+<div class="er-page od-sim-page" id="zone"></div>
+
+<script>
+OD.menu('module_3_simulation');
+OD.simDoppler(document.getElementById('zone'));
+PLEIN.bouton();
+</script>
+</body>
+</html>

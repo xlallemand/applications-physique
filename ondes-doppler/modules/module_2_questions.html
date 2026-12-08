@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : questions — Ondes sonores et effet Doppler</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="od.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="od.js"></script>
+<script src="figures.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* ============================================================
+   Série du module 2 : 10 questions (valeurs tirées au hasard).
+   1. I = P / S                   2. L à partir de I (log oublié, I₀ mal écrit)
+   3. I à partir de L (10^(L/10) mal calculé)
+   4. domaine audible (QCM)       5. + 3 dB (QCM : niveaux additionnés)
+   6. deux sources différentes    7. n sources identiques
+   8. atténuation géométrique à partir de deux intensités
+   9. distance doublée (− 6 dB)   10. absorption : niveau transmis
+   ============================================================ */
+const { o, fq, fmt, sci, proche, fr, demo, hasard, CALC, WM2, I0 } = OD;
+const nb = (q, label, valeur, unite, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, calc: true, signe: false, tol: .15, dec: 1 }, opts);
+const sc = (q, label, valeur, unite, opts) => Object.assign({ type: 'sci', q, label, valeur, unite, cs: 2, rel: .04, calc: true }, opts);
+const r1 = x => fmt(x, 1);
+const I = L => 1e-12 * Math.pow(10, L / 10), L = i => 10 * Math.log10(i / 1e-12);
+const sciH = (k, e) => `${fmt(k, 1)} × 10<sup>${String(e).replace('-', '−')}</sup>`;
+// diagnostics des erreurs classiques sur L = 10 log(I / I₀)
+const diagL = (x, i) => (proche(x, Math.log10(i / 1e-12), .03) ? 'N\'oublie pas le facteur 10 devant log.'
+  : proche(x, 10 * i / 1e-12, .03) ? 'Tu as oublié le log : L = 10 log(I / I<sub>0</sub>).'
+  : proche(x, 10 * Math.log10(i * 1e12 * 1e12), .02) || proche(x, 10 * Math.log10(i), .05) ? `I<sub>0</sub> = 1,0 × 10<sup>−12</sup> ${WM2} : l'exposant est négatif, et on divise I par I<sub>0</sub>.`
+  : 'L = 10 log(I / I<sub>0</sub>), avec I<sub>0</sub> = 1,0 × 10<sup>−12</sup> W·m<sup>−2</sup>.');
+const diagI = (x, l) => (proche(x, Math.pow(10, l / 10), .05) ? 'Multiplie par I<sub>0</sub> = 10<sup>−12</sup> W·m<sup>−2</sup>.'
+  : proche(x, 1e-12 * Math.pow(10, l), .05) ? '10<sup>L / 10</sup> : l\'exposant est L / 10.'
+  : proche(x, 1e-12 * l / 10, .05) ? 'C\'est 10 puissance (L / 10) : touche 10<sup>x</sup> de la calculatrice.'
+  : proche(x, 1e12 * Math.pow(10, l / 10), .05) ? 'I<sub>0</sub> = 1,0 × 10<sup>−12</sup> : exposant négatif.' : 'I = I<sub>0</sub> × 10<sup>L / 10</sup>.');
+
+function intensite() {
+  const P = hasard([2.0e-3, 5.0e-4, 1.2e-2]), S = hasard([0.40, 2.0, 0.80]), i = P / S;
+  return { theme: 'Intensité sonore', enonce: `<p>Une surface S = ${fmt(S)} m² reçoit une puissance sonore P = ${sci(P, 2)} W.</p>`,
+    parties: [sc('Calcule l\'intensité sonore.', 'I =', i, WM2, { diag: x => (proche(x, P * S, .05) ? 'I = P / S : on divise.' : 'I = P / S.'),
+      solution: demo(['I = ' + fr('P', 'S'), '= ' + fr(sci(P, 2), fmt(S)), `= ${sci(i, 2)} ${WM2}`]) })] };
+}
+function niveau() {
+  const k = hasard([2.0, 4.0, 6.0, 8.0]), e = hasard([-10, -8, -6, -3]), i = k * Math.pow(10, e), l = L(i);
+  return { theme: 'Niveau sonore', enonce: `<p>Un son a une intensité I = ${sciH(k, e)} ${WM2}.</p>`,
+    parties: [nb('Calcule son niveau sonore (au dixième de décibel).', 'L =', l, 'dB', { diag: x => diagL(x, i),
+      solution: demo(['L = 10 log' + fr('I', I0), '= 10 log' + fr(sciH(k, e), '1,0 × 10<sup>−12</sup>'), `≈ ${r1(l)} dB`]) })] };
+}
+function intensiteDeL() {
+  const l = hasard([35, 48, 67, 82, 96]), i = I(l);
+  return { theme: 'Du niveau à l\'intensité', enonce: `<p>Un sonomètre affiche L = ${l} dB.</p>`,
+    parties: [sc('Calcule l\'intensité sonore.', 'I =', i, WM2, { diag: x => diagI(x, l),
+      solution: demo(['I = I<sub>0</sub> × 10<sup>L / 10</sup>', `= 1,0 × 10<sup>−12</sup> × 10<sup>${l} / 10</sup>`, `= ${sci(i, 2)} ${WM2}`]) })] };
+}
+function audible() {
+  const [f, b] = hasard([['25 kHz', 'u'], ['12 Hz', 'i'], ['8 kHz', 'a'], ['40 kHz', 'u']]);
+  return { theme: 'Sons audibles', parties: [fq.choix(`Un son de fréquence ${f} est :`, [o('i', 'un infrason'), o('a', 'audible'), o('u', 'un ultrason')], b, { melanger: false,
+    indice: 'L\'oreille entend de 20 Hz à 20 kHz.', solution: '<p>Infrasons : f < 20 Hz ; audible : 20 Hz à 20 kHz ; ultrasons : f > 20 kHz.</p>' })] };
+}
+function double() {
+  const l = hasard([64, 70, 78]);
+  return { theme: 'Deux sources identiques', parties: [fq.choix(`Une enceinte produit ${l} dB. Deux enceintes identiques produisent :`,
+    [o('ok', `${l + 3} dB`), o('d', `${2 * l} dB`), o('s', `${l} dB`), o('6', `${l + 6} dB`)], 'ok',
+    { melanger: false, indices: { d: 'Les niveaux ne s\'additionnent pas : ce sont les intensités.', s: 'Deux sources : l\'intensité double, le niveau augmente.', '6': '+ 6 dB, c\'est pour une intensité multipliée par 4.' },
+      solution: `<p>Intensité × 2 : 10 log 2 ≈ 3 dB de plus, soit ${l + 3} dB.</p>` })] };
+}
+function deuxSources() {
+  const [l1, l2] = hasard([[57, 60], [86, 89], [70, 75]]), lt = L(I(l1) + I(l2));
+  return { theme: 'Deux sources différentes', enonce: `<p>Seul, un premier instrument produit L<sub>1</sub> = ${l1} dB ; seul, un second produit L<sub>2</sub> = ${l2} dB.</p>`,
+    parties: [nb('Calcule le niveau sonore quand ils jouent ensemble.', 'L =', lt, 'dB', {
+      diag: x => (Math.abs(x - (l1 + l2)) < .3 ? 'Les niveaux ne s\'additionnent pas : additionne les intensités.' : 'I<sub>1</sub> = I<sub>0</sub> × 10<sup>L<sub>1</sub> / 10</sup>, I<sub>2</sub> de même, puis L = 10 log((I<sub>1</sub> + I<sub>2</sub>) / I<sub>0</sub>).'),
+      solution: demo([`I<sub>1</sub> = 10<sup>−12</sup> × 10<sup>${l1} / 10</sup> = ${sci(I(l1), 2)} ${WM2}`, `I<sub>2</sub> = 10<sup>−12</sup> × 10<sup>${l2} / 10</sup> = ${sci(I(l2), 2)} ${WM2}`, `L = 10 log${fr('I<sub>1</sub> + I<sub>2</sub>', I0)} ≈ ${r1(lt)} dB`]) })] };
+}
+function nSources() {
+  const n = hasard([3, 5, 6, 20]), l = hasard([55, 68, 74]), lt = L(n * I(l));
+  return { theme: 'Sources identiques', enonce: `<p>Un élève qui parle produit ${l} dB. ${n} élèves parlent en même temps, au même niveau.</p>`,
+    parties: [nb('Calcule le niveau sonore de la classe.', 'L =', lt, 'dB', {
+      diag: x => (Math.abs(x - n * l) < .3 ? `On n'additionne pas les niveaux : I = ${n} × I<sub>1</sub>.` : `I = ${n} × I<sub>1</sub>, puis L = 10 log(I / I<sub>0</sub>).`),
+      solution: demo([`I<sub>1</sub> = 10<sup>−12</sup> × 10<sup>${l} / 10</sup> = ${sci(I(l), 2)} ${WM2}`, `I = ${n} × I<sub>1</sub> = ${sci(n * I(l), 2)} ${WM2}`, `L = 10 log${fr('I', I0)} ≈ ${r1(lt)} dB`]) })] };
+}
+function attenuation() {
+  const [k1, e1, k2, e2] = hasard([[5.0, -3, 2.0, -5], [8.0, -2, 1.5, -4], [3.0, -4, 4.0, -7]]), i1 = k1 * Math.pow(10, e1), i2 = k2 * Math.pow(10, e2), A = L(i1) - L(i2);
+  return { theme: 'Atténuation géométrique', enonce: `<p>Près d'un moteur, I<sub>proche</sub> = ${sciH(k1, e1)} ${WM2} ; plus loin, I<sub>éloigné</sub> = ${sciH(k2, e2)} ${WM2}.</p>`,
+    parties: [nb('Calcule l\'atténuation géométrique.', 'A =', A, 'dB', {
+      diag: x => (proche(x, -A, .02) ? 'A = L<sub>proche</sub> − L<sub>éloigné</sub> : positive.' : proche(x, A / 10, .03) ? 'N\'oublie pas le 10 devant log.' : 'Calcule les deux niveaux, puis A = L<sub>proche</sub> − L<sub>éloigné</sub> (ou A = 10 log(I<sub>proche</sub> / I<sub>éloigné</sub>)).'),
+      solution: demo([`L<sub>proche</sub> = 10 log${fr(sciH(k1, e1), '10<sup>−12</sup>')} ≈ ${r1(L(i1))} dB`, `L<sub>éloigné</sub> = 10 log${fr(sciH(k2, e2), '10<sup>−12</sup>')} ≈ ${r1(L(i2))} dB`, `A = ${r1(L(i1))} − ${r1(L(i2))} ≈ ${r1(A)} dB`]) })] };
+}
+function distanceDoublee() {
+  const l = hasard([88, 94, 101]);
+  return { theme: 'Distance doublée', enonce: `<p>À 5,0 m d'une enceinte, on mesure ${l} dB. On recule à 10 m.</p>`,
+    parties: [nb('Quel niveau sonore mesure-t-on alors (au dB près) ?', 'L =', l - 6.0, 'dB', { tol: .6, dec: 0, calc: false,
+      diag: x => (Math.abs(x - (l - 3)) < .6 ? 'La distance double : l\'intensité est divisée par 4 (I = P / (4π d²)), pas par 2.' : Math.abs(x - l / 2) < 1 ? 'Le niveau n\'est pas divisé par 2 : A = 10 log 4 ≈ 6 dB.' : 'Distance doublée : intensité ÷ 4, A = 10 log 4 ≈ 6 dB.'),
+      solution: demo(['> distance × 2 : I = P / (4π d²) est divisée par 4', 'A = 10 log 4 ≈ 6 dB', `L = ${l} − 6 = ${l - 6} dB`]) })] };
+}
+function absorption() {
+  const [li, lt] = hasard([[78, 43], [92, 62], [105, 70]]);
+  return { theme: 'Atténuation par absorption', enonce: `<p>Un bruit arrive sur une cloison avec un niveau de ${li} dB ; de l'autre côté, on mesure ${lt} dB.</p>`,
+    parties: [nb('Calcule l\'atténuation par absorption de la cloison.', 'A =', li - lt, 'dB', { tol: .1, dec: 0, calc: false,
+      diag: x => (x === lt - li ? 'A = L<sub>incident</sub> − L<sub>transmis</sub> : positive.' : 'A = L<sub>incident</sub> − L<sub>transmis</sub>.'), solution: `<p>A = ${li} − ${lt} = ${li - lt} dB.</p>` })] };
+}
+
+OD.serie({
+  app: document.getElementById('app'),
+  badge: 'MODULE 2 · QUESTIONS', titre: 'Intensité et niveau sonores',
+  intro: '<p class="er-contexte">Intensité et niveau sonores, plusieurs sources, atténuations. Garde ta calculatrice à portée de main ; les valeurs changent à chaque série.</p>',
+  questions: () => [intensite(), niveau(), intensiteDeL(), audible(), double(), deuxSources(), nSources(), attenuation(), distanceDoublee(), absorption()],
+  revoir: { href: 'module_2a_cours.html', label: 'Revoir les cours' },
+  suite: { href: 'module_3_simulation.html', label: 'Module 3 : effet Doppler →' },
+});
+OD.menu('module_2_questions');
+</script>
+</body>
+</html>

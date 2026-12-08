@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : questions — Diffraction et interférences</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="di.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="di.js"></script>
+<script src="figures.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* ============================================================
+   Série du module 3 : 15 questions (valeurs tirées au hasard).
+   1. i mesuré sur plusieurs interfranges   2. i = λD / a
+   3. λ à partir de i    4. a à partir de i    5. D à partir de i
+   6. δ = a x / D et nature de la frange     7. position de la frange brillante k
+   8. établir i (parties successives)        9. première frange sombre (x = i / 2)
+   10. influence des paramètres ou couleurs interférentielles (QCM)
+   Interférences et diffraction (notations variées, formules du cours fournies
+   sauf θ = λ / a, à connaître) :
+   11. quelle formule ?   12. ℓ   13. i (l'énoncé donne les deux dimensions)
+   14. figure : mesurer ℓ, largeur d'une fente   15. figure : mesurer i, distance entre les fentes
+   ============================================================ */
+const { o, fq, fmt, sci, proche, fr, demo, hasard, rLambda, a12, formulesCours, figDiffInter } = DI;
+const NB = '\u00a0';
+const nb = (q, label, valeur, unite, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, rel: .015, calc: true, signe: false, cs: 3 }, opts);
+const P9 = '10<sup>−9</sup>', P3 = '10<sup>−3</sup>';
+const jeu = () => hasard([[532, 0.40, 1.5], [633, 0.30, 2.0], [450, 0.25, 2.0], [650, 0.20, 1.2], [650, 0.50, 2.0]]);
+
+function mesure() {
+  const n = hasard([4, 5, 6, 8, 10]), i = hasard([1.8, 2.2, 2.4, 3.2, 4.5]), L = +(n * i).toFixed(1);
+  return { theme: 'Mesurer l\'interfrange', enonce: `<p>On compte ${n + 1} franges brillantes${' '}; entre les milieux de la première et de la dernière, L = ${fmt(L)} mm.</p>`,
+    parties: [nb('Calcule l\'interfrange.', 'i =', i, 'mm', { rel: .01,
+      diag: x => (proche(x, L / (n + 1), .01) ? `${n + 1} franges : ${n} interfranges.` : 'i = L / n, n nombre d\'interfranges.'),
+      solution: demo([`n = ${n} interfranges`, 'i = ' + fr('L', 'n') + ' = ' + fr(fmt(L), String(n)), `= ${fmt(i)} mm`]) })] };
+}
+function calcI() {
+  const [nm, a, D] = jeu(), i = nm * 1e-9 * D / (a * 1e-3) * 1e3;
+  return { theme: 'Calculer i', enonce: `<p>Fentes d'Young${' '}: λ = ${nm} nm, a = ${fmt(a, 2)} mm, D = ${fmt(D, 2)} m. On donne i = λD / a.</p>`,
+    parties: [nb('Calcule l\'interfrange, en mm.', 'i =', i, 'mm', { rel: .02,
+      diag: x => (proche(x, i / 1000, .03) ? 'Donne i en mm.' : 'i = λD / a, avec λ et a en mètres.'),
+      solution: demo(['i = ' + fr('λD', 'a'), '= ' + fr(`${nm} × ${P9} × ${fmt(D, 2)}`, `${fmt(a, 2)} × ${P3}`), `≈ ${fmt(+i.toPrecision(2))} mm`]) })] };
+}
+function calcL() {
+  const [a, D, i] = hasard([[0.40, 1.50, 2.4], [0.30, 2.00, 4.2], [0.50, 2.50, 2.5], [0.20, 1.20, 3.9]]), l = a * i / D * 1e3;
+  return { theme: 'Longueur d\'onde', enonce: `<p>a = ${fmt(a, 2)} mm, D = ${fmt(D, 2)} m, on mesure i = ${fmt(i)} mm. On donne i = λD / a.</p>`,
+    parties: [nb('Calcule λ, en nm.', 'λ =', l, 'nm', { rel: .02,
+      diag: x => (proche(x, l * 1e-9, .03) ? 'Donne λ en nm.' : 'λ = a × i / D, avec a et i en mètres.'),
+      solution: demo(['λ = ' + fr('a × i', 'D'), '= ' + fr(`${fmt(a, 2)} × ${P3} × ${fmt(i)} × ${P3}`, fmt(D, 2)), `= ${fmt(Math.round(l))} nm`]) })] };
+}
+function calcA() {
+  const [nm, D, i] = hasard([[650, 2.0, 2.6], [532, 1.5, 4.0], [633, 2.5, 5.3]]), a = nm * 1e-9 * D / (i * 1e-3) * 1e3;
+  return { theme: 'Distance entre les fentes', enonce: `<p>λ = ${nm} nm, D = ${fmt(D, 2)} m, on mesure i = ${fmt(i)} mm. On donne i = λD / a.</p>`,
+    parties: [nb('Calcule a, en mm (2 chiffres significatifs).', 'a =', a, 'mm', { rel: .03,
+      diag: x => (proche(x, a / 1000, .04) ? 'Donne a en mm.' : 'a = λD / i.'),
+      solution: demo(['a = ' + fr('λD', 'i'), '= ' + fr(`${nm} × ${P9} × ${fmt(D, 2)}`, `${fmt(i)} × ${P3}`), `≈ ${fmt(+a.toPrecision(2))} mm`]) })] };
+}
+function calcD() {
+  const [nm, a, i] = hasard([[650, 0.50, 2.6], [532, 0.40, 2.0], [600, 0.30, 5.0]]), D = a * 1e-3 * i * 1e-3 / (nm * 1e-9);
+  return { theme: 'Distance à l\'écran', enonce: `<p>λ = ${nm} nm, a = ${fmt(a, 2)} mm, on mesure i = ${fmt(i)} mm. On donne i = λD / a.</p>`,
+    parties: [nb('Calcule D, en m.', 'D =', D, 'm', { rel: .02, diag: () => 'D = a × i / λ, toutes les longueurs en mètres.',
+      solution: demo(['D = ' + fr('a × i', 'λ'), '= ' + fr(`${fmt(a, 2)} × ${P3} × ${fmt(i)} × ${P3}`, `${nm} × ${P9}`), `≈ ${fmt(+D.toPrecision(3))} m`]) })] };
+}
+function deltaX() {
+  const [a, D, nm, r] = hasard([[0.40, 2.0, 500, 1.5], [0.50, 2.0, 650, 3], [0.30, 1.5, 600, 2.5], [0.25, 2.0, 625, 2]]), x = r * nm * 1e-9 * D / (a * 1e-3) * 1e3;
+  return { theme: 'Différence de marche sur l\'écran', enonce: `<p>a = ${fmt(a, 2)} mm, D = ${fmt(D, 2)} m, λ = ${nm} nm. On donne δ = a x / D. M est à x = ${fmt(x)} mm.</p>`,
+    parties: [nb('Calcule δ, en nm.', 'δ =', r * nm, 'nm', { rel: .01, diag: x2 => (proche(x2, r * nm * 1e-9, .02) ? 'Donne δ en nm.' : 'δ = a x / D, en mètres.'),
+      solution: demo(['δ = ' + fr('a x', 'D'), '= ' + fr(`${fmt(a, 2)} × ${P3} × ${fmt(x)} × ${P3}`, fmt(D, 2)), `= ${fmt(r * nm)} nm`]) }),
+      fq.choix('En M, la frange est :', [o('b', 'brillante'), o('s', 'sombre')], Number.isInteger(r) ? 'b' : 's', { melanger: false, indice: 'Calcule δ / λ.',
+        solution: `<p>δ = ${rLambda(r)} : frange ${Number.isInteger(r) ? 'brillante' : 'sombre'}.</p>` })] };
+}
+function rangK() {
+  const i = hasard([2.4, 3.2, 1.8]), k = hasard([2, 3, 4, -2]);
+  return { theme: 'Position d\'une frange', enonce: `<p>L'interfrange vaut i = ${fmt(i)} mm. La frange brillante centrale (k = 0) est en O.</p>`,
+    parties: [nb(`À quelle abscisse x se trouve la frange brillante k = ${String(k).replace('-', '−')} ?`, 'x =', k * i, 'mm', { rel: .01, calc: false, signe: true,
+      diag: x => (proche(x, -k * i, .01) ? 'Attention au signe de k.' : 'x = k i.'), solution: demo([`x = k i = ${String(k).replace('-', '−')} × ${fmt(i)}`, `= ${fmt(k * i)} mm`]) })] };
+}
+function etablir() {
+  const c3 = (q, opts, b, ind) => fq.choix(q, opts, b, { melanger: false, colonne: true, indice: ind });
+  return { theme: 'Établir i = λD / a', enonce: '<p>On utilise δ = a x / D et la frange brillante de rang k.</p>',
+    parties: [c3('À la frange brillante k, δ vaut :', [o('a', 'kλ'), o('b', '(k + ½)λ'), o('c', 'k i')], 'a', 'Frange brillante : constructive.'),
+      c3('Son abscisse vaut :', [o('a', 'x = k i'), o('b', 'x = kλ'), o('c', 'x = i / k')], 'a', 'Les franges brillantes sont espacées de i à partir de O.'),
+      Object.assign(c3('On en déduit :', [o('a', 'i = λD / a'), o('b', 'i = λa / D'), o('c', 'i = aD / λ')], 'a', 'kλ = a × k i / D : divise par k puis isole i.'),
+        { solution: demo(['kλ = ' + fr('a × k i', 'D'), 'λ = ' + fr('a i', 'D'), '⟺ i = ' + fr('λD', 'a')]) })] };
+}
+function sombre() {
+  const i = hasard([2.4, 3.2, 1.8, 4.0]), k = hasard([0, 1, 2]);
+  return { theme: 'Frange sombre', enonce: `<p>L'interfrange vaut i = ${fmt(i)} mm. La frange brillante centrale est en O.</p>`,
+    parties: [nb(`Abscisse de la frange sombre où δ = ${fmt(k + 0.5)}λ :`, 'x =', (k + 0.5) * i, 'mm', { rel: .01, calc: false,
+      diag: () => 'Une frange sombre est à mi-chemin entre deux brillantes : x = (k + ½) i.', solution: demo([`x = (k + ½) i = ${fmt(k + 0.5)} × ${fmt(i)}`, `= ${fmt((k + 0.5) * i)} mm`]) })] };
+}
+function qualit() {
+  const [q, b, opts, ind] = hasard([
+    ['On rapproche les deux fentes (a plus petit). L\'interfrange :', 'aug', [o('aug', 'augmente'), o('dim', 'diminue'), o('pareil', 'ne change pas')], 'i = λD / a : a au dénominateur.'],
+    ['On remplace le laser rouge par un laser vert. L\'interfrange :', 'dim', [o('aug', 'augmente'), o('dim', 'diminue'), o('pareil', 'ne change pas')], 'i = λD / a : λ diminue.'],
+    ['En lumière blanche, la frange centrale (δ = 0) est :', 'blanc', [o('blanc', 'blanche'), o('rouge', 'rouge'), o('noir', 'sombre')], 'δ = 0 : constructive pour toutes les radiations.'],
+    ['Une couche antireflet fonctionne grâce à des interférences :', 'des', [o('des', 'destructives'), o('con', 'constructives')], 'Les deux rayons réfléchis doivent s\'annuler.']]);
+  return { theme: 'Influence et applications', parties: [fq.choix(q, opts, b, { melanger: false, indice: ind, solution: `<p>${ind}</p>` })] };
+}
+
+/* ---------- Interférences et diffraction (questions 11 à 15) ---------- */
+// notations des énoncés : [largeur d'une fente, distance entre les fentes, phrase de l'énoncé]
+const NOTA = [
+  ['b', 'a', (l, e) => `Deux fentes identiques, de largeur ${l}, sont distantes de ${e} (distance entre leurs centres).`],
+  ['a', 'd', (l, e) => `Une plaque est percée de deux fentes séparées de ${e}${NB}; chaque fente a une largeur ${l}.`],
+  ['e', a12, (l, e) => `Fentes d'Young${NB}: largeur de chaque fente ${l}, distance entre les fentes ${e}.`],
+  ['a', 'b', (l, e) => `Deux fentes de largeur ${l} sont séparées d'une distance ${e} (de centre à centre).`],
+  ['ε', 'a', (l, e) => `On utilise deux fentes fines de largeur ${l}, dont les centres sont distants de ${e}.`]];
+// valeurs [λ (nm), D (m), largeur d'une fente (mm), distance entre les fentes (mm)]
+const JEUX_DI = [[633, 1.50, 0.10, 0.40], [532, 2.00, 0.08, 0.50], [650, 1.20, 0.12, 0.30], [450, 2.50, 0.05, 0.25]];
+const FIGS_DI = [[532, 1.50, 0.08, 0.30], [650, 2.00, 0.12, 0.40], [633, 1.80, 0.10, 0.45], [450, 2.50, 0.07, 0.35]];
+
+// 11. quelle formule, avec les notations de l'énoncé ?
+function formuleDI() {
+  const [l, e, phrase] = hasard(NOTA), cherche = hasard(['i', 'ell']);
+  const opts = cherche === 'i'
+    ? [o('bon', `i${NB}=${NB}${fr('λD', e)}`), o('larg', `i${NB}=${NB}${fr('λD', l)}`), o('deux', `i${NB}=${NB}${fr('2λD', e)}`)]
+    : [o('bon', `ℓ${NB}=${NB}${fr('2λD', l)}`), o('ecart', `ℓ${NB}=${NB}${fr('2λD', e)}`), o('un', `ℓ${NB}=${NB}${fr('λD', l)}`)];
+  const indices = cherche === 'i'
+    ? { larg: `Ici, ${l} est la largeur d'une fente${NB}: elle sert pour la diffraction. L'interfrange dépend de la distance entre les fentes.`, deux: `Pas de facteur 2 pour l'interfrange.` }
+    : { ecart: `Ici, ${e} est la distance entre les fentes${NB}: elle sert pour les interférences. La tache centrale dépend de la largeur d'une fente.`, un: `θ${NB}=${NB}λ${NB}/${NB}${l} et θ${NB}=${NB}ℓ${NB}/${NB}2D${NB}: n'oublie pas le facteur 2.` };
+  const sol = cherche === 'i' ? demo(['> interférences : distance entre les fentes ' + e, 'i = ' + fr('λD', e)])
+    : demo(['> diffraction : largeur d\'une fente ' + l, 'θ = ' + fr('λ', l) + ' et θ = ' + fr('ℓ', '2D'), '⟺ ℓ = ' + fr('2λD', l)]);
+  return { theme: 'Trouver la bonne formule', enonce: `<p>${phrase(l, e)} Laser de longueur d'onde λ, écran à la distance D.</p>${formulesCours(false)}`,
+    parties: [fq.choix(cherche === 'i' ? 'Quelle relation donne l\'interfrange i ?' : 'Quelle relation donne la largeur ℓ de la tache centrale ?', opts, 'bon', { indices, solution: sol })] };
+}
+// 12. et 13. calculer ℓ ou i quand l'énoncé donne les deux dimensions des fentes
+function calcDI(cherche) {
+  const [l, e, phrase] = hasard(NOTA), [nm, D, b, a] = hasard(JEUX_DI);
+  const ell = 2 * nm * 1e-9 * D / (b * 1e-3) * 1e3, i = nm * 1e-9 * D / (a * 1e-3) * 1e3;   // mm
+  const val = (x, v) => `${x}${NB}=${NB}${fmt(v, 2)}${NB}mm`;
+  const enonce = `<p>${phrase(val(l, b), val(e, a))} Laser${NB}: λ${NB}=${NB}${nm}${NB}nm${NB}; écran à D${NB}=${NB}${fmt(D, 2)}${NB}m.</p>${formulesCours(false)}`;
+  if (cherche === 'ell') return { theme: 'Largeur de la tache centrale', enonce,
+    parties: [nb('Calcule la largeur ℓ de la tache centrale de diffraction, en mm.', 'ℓ =', ell, 'mm', { rel: .02,
+      diag: x => (proche(x, 2 * i, .03) ? `ℓ vient de la diffraction par une fente${NB}: utilise la largeur d'une fente, ${l}, pas la distance entre les fentes.` : proche(x, ell / 2, .03) ? 'θ = ℓ / 2D : n\'oublie pas le facteur 2.' : proche(x, ell / 1000, .03) ? 'Donne ℓ en mm.' : `θ${NB}=${NB}λ${NB}/${NB}${l} et θ${NB}=${NB}ℓ${NB}/${NB}2D, avec λ et ${l} en mètres.`),
+      solution: demo(['> diffraction : largeur d\'une fente ' + l, 'θ = ' + fr('λ', l) + ' et θ = ' + fr('ℓ', '2D'), '⟺ ℓ = ' + fr('2λD', l), '= ' + fr(`2 × ${nm} × ${P9} × ${fmt(D, 2)}`, `${fmt(b, 2)} × ${P3}`), `≈ ${fmt(+ell.toPrecision(2))} mm`]) })] };
+  return { theme: 'Interfrange', enonce,
+    parties: [nb('Calcule l\'interfrange i, en mm.', 'i =', i, 'mm', { rel: .02,
+      diag: x => (proche(x, ell / 2, .03) ? `L'interfrange vient des interférences${NB}: utilise la distance entre les fentes, ${e}, pas la largeur d'une fente.` : proche(x, 2 * i, .03) ? 'Pas de facteur 2 pour l\'interfrange.' : proche(x, i / 1000, .03) ? 'Donne i en mm.' : `i${NB}=${NB}λD${NB}/${NB}${e}, avec λ et ${e} en mètres.`),
+      solution: demo(['> interférences : distance entre les fentes ' + e, 'i = ' + fr('λD', e), '= ' + fr(`${nm} × ${P9} × ${fmt(D, 2)}`, `${fmt(a, 2)} × ${P3}`), `≈ ${fmt(+i.toPrecision(2))} mm`]) })] };
+}
+// 14. et 15. figure de diffraction et d'interférences : mesurer ℓ (ou i), en déduire la largeur (ou la distance)
+function figureDI(cherche) {
+  const [l, e, phrase] = hasard(NOTA), [nm, D, b, a] = hasard(FIGS_DI);
+  const ell = 2 * nm * 1e-9 * D / (b * 1e-3) * 1e3, i = nm * 1e-9 * D / (a * 1e-3) * 1e3;   // mm
+  const enonce = `<p>${phrase(l, e)} Laser${NB}: λ${NB}=${NB}${nm}${NB}nm${NB}; écran à D${NB}=${NB}${fmt(D, 2)}${NB}m.</p>${formulesCours(false)}${figDiffInter({ nm, D, b, a })}`;
+  if (cherche === 'ell') return { theme: 'Exploiter la figure : largeur d\'une fente', enonce,
+    parties: [
+      nb('Mesure la largeur ℓ de la tache centrale.', 'ℓ =', ell, 'mm', { rel: .05, calc: false, cs: 2,
+        diag: x => (proche(x, ell / 2, .08) ? 'C\'est la demi-largeur : mesure ℓ d\'une zone sombre à l\'autre.' : proche(x, i, .15) ? 'Ça, c\'est l\'interfrange : ℓ est la largeur de toute la tache centrale.' : 'ℓ : entre les milieux des deux zones sombres qui bordent la tache centrale.'),
+        solution: `<p>ℓ${NB}≈${NB}${fmt(ell, 0)}${NB}mm (entre les milieux des deux zones sombres qui bordent la tache centrale).</p>` }),
+      nb(`Calcule la largeur ${l} d'une fente, en mm.`, l + ' =', b, 'mm', { rel: .07, cs: 2,
+        diag: x => (proche(x, a, .1) ? `Ça, c'est la distance entre les fentes${NB}: la largeur d'une fente se calcule avec ℓ (diffraction).` : proche(x, b / 2, .1) ? 'θ = ℓ / 2D : n\'oublie pas le facteur 2.' : proche(x, b / 1000, .1) ? 'Ce résultat est en mètres : donne-le en mm.' : `θ${NB}=${NB}λ${NB}/${NB}${l} et θ${NB}=${NB}ℓ${NB}/${NB}2D, avec λ et ℓ en mètres.`),
+        solution: demo(['θ = ' + fr('λ', l) + ' et θ = ' + fr('ℓ', '2D'), '⟺ ' + l + ' = ' + fr('2λD', 'ℓ'), '= ' + fr(`2 × ${nm} × ${P9} × ${fmt(D, 2)}`, `${fmt(ell, 0)} × ${P3}`), `≈ ${sci(b * 1e-3, 2)} m`, `= ${fmt(b, 2)} mm`]) })] };
+  return { theme: 'Exploiter la figure : distance entre les fentes', enonce,
+    parties: [
+      nb('Mesure l\'interfrange i, sur plusieurs interfranges.', 'i =', i, 'mm', { rel: .06, cs: 2,
+        diag: x => (proche(x, ell, .08) ? 'Ça, c\'est ℓ : i est la distance entre deux franges brillantes voisines.' : 'Mesure L sur plusieurs interfranges au centre, compte-les (n), puis i = L / n.'),
+        solution: `<p>Sur plusieurs interfranges au centre${NB}: i${NB}≈${NB}${fmt(i, 1)}${NB}mm.</p>` }),
+      nb(`Calcule la distance ${e} entre les fentes, en mm.`, e + ' =', a, 'mm', { rel: .07, cs: 2,
+        diag: x => (proche(x, b, .1) ? `Ça, c'est la largeur d'une fente${NB}: la distance entre les fentes se calcule avec i (interférences).` : proche(x, a / 1000, .1) ? 'Ce résultat est en mètres : donne-le en mm.' : `i${NB}=${NB}λD${NB}/${NB}${e}, avec λ et i en mètres.`),
+        solution: demo(['i = ' + fr('λD', e), '⟺ ' + e + ' = ' + fr('λD', 'i'), '= ' + fr(`${nm} × ${P9} × ${fmt(D, 2)}`, `${fmt(i, 1)} × ${P3}`), `≈ ${sci(a * 1e-3, 2)} m`, `= ${fmt(a, 2)} mm`]) })] };
+}
+
+DI.serie({
+  app: document.getElementById('app'),
+  badge: 'MODULE 3 · QUESTIONS', titre: 'Interfrange', nombre: 15,
+  intro: '<p class="er-contexte">Mesurer i sur plusieurs franges, utiliser i = λD / a et δ = a x / D, positions des franges, établir i, interférences et diffraction. Les valeurs changent à chaque série.</p>',
+  questions: () => [mesure(), calcI(), calcL(), calcA(), calcD(), deltaX(), rangK(), etablir(), sombre(), qualit(),
+    formuleDI(), calcDI('ell'), calcDI('i'), figureDI('ell'), figureDI('i')],
+  revoir: { href: 'module_3a_cours.html', label: 'Revoir les cours' },
+  suite: { href: 'module_4.html', label: 'Module 4 : exercices →' },
+});
+DI.menu('module_3_questions');
+</script>
+</body>
+</html>

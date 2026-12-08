@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : établir i = λD / a — Diffraction et interférences</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="di.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="di.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 3 · COURS 2 / 4</span>
+    <h2 class="er-titre">Établir i = λD / a</h2>
+    <p class="er-contexte">La différence de marche augmente régulièrement quand on s'éloigne du centre de l'écran : on en déduit l'<b>interfrange</b>.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 3b : établir i = λD / a.
+   1. Trous d'Young : la figure seulement (franges dans une tache ronde).
+   2. Fentes d'Young : δ = a x / D (pas à connaître, à savoir utiliser) ;
+      démonstration hors programme (petits angles) dans une fenêtre
+      flottante ; figure « TRÈS IMPORTANT » ; « À toi » : δ en un point.
+   3. Établir i : exemple 1 (k-ième frange brillante) traité ;
+      « À toi » : exemple 2 (première frange sombre) et exemple 3
+      (Δδ = λ quand Δx = i), en questions successives.
+   Valeurs vérifiées par un script.
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { fmt, proche, fr, demo, CALC, o, rLambda, fenetre, figTrous, figCote, figImportant } = DI;
+const c = h => `<span class="c">${h}</span>`;
+
+/* ---------- 1. Trous d'Young ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Les trous d\'Young');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Au lieu de deux fentes, on éclaire avec un laser deux petits trous très proches. Chaque trou diffracte (tache ronde)${' '}; les deux ondes diffractées interfèrent.</p>
+      ${figTrous()}
+      <div class="cle"><p>On observe des franges rectilignes, alternativement brillantes et sombres, à l'intérieur de la tache de diffraction d'un trou.</p></div>
+    </div>`);
+  c_.aToi(carte, [
+    { titre: 'Deux figures', parties: [{ type: 'choix', q: 'Avec des trous d\'Young, les franges apparaissent :', colonne: true, melanger: false,
+        options: [o('rond', 'dans une tache ronde (diffraction par un trou)'), o('bande', 'dans une bande étroite (diffraction par une fente)')], bonne: 'rond',
+        indices: { bande: 'Chaque trou est une ouverture circulaire : sa figure de diffraction est ronde.' },
+        solution: '<p>Les franges d\'interférences sont dans la tache de diffraction d\'un trou, ronde.</p>' }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. δ = a x / D pour des fentes ---------- */
+const horsProg = fenetre('Pour les élèves à l\'aise : d\'où vient δ = a x / D ? (hors programme)', 'Démonstration de δ = a x / D (hors programme)', `
+  <p>On place l'origine O au milieu de l'écran${' '}; S<sub>1</sub> est à a / 2 au-dessus de l'axe, S<sub>2</sub> à a / 2 au-dessous${' '}; M est à l'abscisse x sur l'écran, à la distance D des fentes. Théorème de Pythagore${' '}:</p>
+  ${demo(['S<sub>1</sub>M² = D² + (x − ' + fr('a', '2') + ')²', 'S<sub>2</sub>M² = D² + (x + ' + fr('a', '2') + ')²', '> on soustrait :', 'S<sub>2</sub>M² − S<sub>1</sub>M² = (x + ' + fr('a', '2') + ')² − (x − ' + fr('a', '2') + ')²', '= 2ax', '> or S<sub>2</sub>M² − S<sub>1</sub>M² = (S<sub>2</sub>M − S<sub>1</sub>M)(S<sub>2</sub>M + S<sub>1</sub>M), donc :', '(S<sub>2</sub>M − S<sub>1</sub>M)(S<sub>2</sub>M + S<sub>1</sub>M) = 2ax', '> a et x sont très petits devant D : S<sub>1</sub>M ≈ S<sub>2</sub>M ≈ D, donc S<sub>2</sub>M + S<sub>1</sub>M ≈ 2D :', 'δ = S<sub>2</sub>M − S<sub>1</sub>M', '≈ ' + fr('2ax', '2D'), '= ' + fr('a x', 'D')])}
+  <p>Ce calcul n'est pas au programme${' '}: il faut seulement savoir <b>utiliser</b> δ = a x / D.</p>`);
+function etape2(c_) {
+  const carte = c_.carte('2. Fentes d\'Young : δ = a x / D');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Fentes S<sub>1</sub> et S<sub>2</sub> distantes de a (notée aussi a<sub>1−2</sub> dans certains énoncés), écran à la distance D. M est un point de l'écran, d'abscisse x comptée depuis le centre O de la figure.</p>
+      ${figCote()}
+      <div class="cle"><p><b class="cle-titre">À savoir utiliser</b> (pas à connaître)${' '}:</p><p class="crs-formule">δ = ${fr('a x', 'D')}</p><p>δ, a, x et D en m.</p></div>
+      <div class="di-hp">${horsProg}</div>
+      <p><b>Figure très importante</b>${' '}: δ est proportionnel à x. Aux franges brillantes, δ = kλ (k = …, −1, 0, 1, 2…)${' '}; aux franges sombres, δ = (k + ½)λ. Deux franges brillantes consécutives sont séparées de i${' '}; une frange brillante et la frange sombre voisine, de i / 2.</p>
+      ${figImportant()}
+      <div class="er-actions"><a class="btn-secondary" style="text-decoration:none" href="module_3_simulation.html#raisonner">Poser les étiquettes δ sur les franges dans le simulateur →</a></div>
+    </div>
+    ${exemple(`<p>a = 0,50 mm, D = 2,00 m, λ = 650 nm. Calcule δ au point M d'abscisse x = 5,2 mm, puis donne la nature de la frange.</p>
+      ${demo(['δ = ' + fr('a x', 'D'), '= ' + fr('0,50 × 10<sup>−3</sup> × 5,2 × 10<sup>−3</sup>', '2,00'), '= 1,3 × 10<sup>−6</sup> m', fr('δ', 'λ') + ' = ' + fr('1,3 × 10<sup>−6</sup>', '650 × 10<sup>−9</sup>') + ' = 2', `donc δ = 2λ : ${c('frange brillante (k = 2)')}`])}`)}`);
+  const [amm, D, nm, r] = hasard([[0.40, 2.0, 500, 1.5], [0.50, 2.0, 650, 3], [0.30, 1.5, 600, 2.5], [0.25, 2.0, 625, 2]]), x = r * nm * 1e-9 * D / (amm * 1e-3) * 1e3;
+  c_.aToi(carte, [
+    { titre: 'δ en un point de l\'écran', enonce: `<p>a = ${fmt(amm, 2)} mm, D = ${fmt(D, 2)} m, λ = ${nm} nm. M est à x = ${fmt(x)} mm du centre.</p>`,
+      parties: [
+        { type: 'nombre', q: 'Calcule δ, en nm.', label: 'δ =', valeur: r * nm, rel: .01, signe: false, unite: 'nm' + CALC,
+          diag: v => (proche(v, r * nm * 1e-9, .02) ? 'Ce résultat est en mètres : donne δ en nm.' : 'δ = a x / D, avec a, x et D en mètres.'),
+          solution: demo(['δ = ' + fr('a x', 'D'), '= ' + fr(`${fmt(amm, 2)} × 10<sup>−3</sup> × ${fmt(x)} × 10<sup>−3</sup>`, fmt(D, 2)), `= ${c(fmt(r * nm) + ' nm')}`]) },
+        { type: 'choix', q: 'En M, la frange est :', melanger: false, options: [o('b', 'brillante'), o('s', 'sombre')], bonne: Number.isInteger(r) ? 'b' : 's',
+          indice: `Calcule δ / λ = ${fmt(r * nm)} / ${nm}.`,
+          solution: `<p>δ / λ = ${fmt(r)} : δ = ${rLambda(r)}, frange ${Number.isInteger(r) ? 'brillante (constructive)' : 'sombre (destructive)'}.</p>` }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 3. Établir i = λD / a ---------- */
+function etape3(c_) {
+  const carte = c_.carte('3. Savoir en déduire l\'interfrange');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>On combine δ = a x / D (position sur l'écran) avec les conditions d'interférences et la figure très importante. Plusieurs questions mènent à i = λD / a.</p>
+      <div class="er-actions"><a class="btn-secondary" style="text-decoration:none" href="module_3_simulation.html#raisonner">Établir la relation pas à pas dans le simulateur →</a></div>
+    </div>
+    ${exemple(`<p><b>Exemple 1 : la k-ième frange brillante.</b> Elle est à l'abscisse x = k i et la différence de marche y vaut δ = kλ.</p>
+      ${demo(['δ = ' + fr('a x', 'D'), '> à la k-ième frange brillante, δ = kλ et x = k i :', 'kλ = ' + fr('a × k i', 'D'), '> on divise par k :', 'λ = ' + fr('a i', 'D'), `⟺ ${c('i = ' + fr('λD', 'a'))}`])}`)}`);
+  const nb = (q, opts, bonne, ind, sol) => ({ type: 'choix', q, options: opts, bonne, melanger: false, colonne: true, indice: ind, solution: sol });
+  c_.aToi(carte, [
+    { titre: 'Exemple 2 : la première frange sombre', enonce: '<p>On part de la première frange sombre au-dessus du centre O.</p>',
+      parties: [
+        nb('En ce point, la différence de marche vaut :', [o('a', 'δ = 0,5λ'), o('b', 'δ = λ'), o('c', 'δ = 0')], 'a', 'Frange sombre : δ = (k + ½)λ ; la première, k = 0.', '<p>Première frange sombre : δ = 0,5λ.</p>'),
+        nb('Son abscisse est :', [o('a', 'x = 0,5 i'), o('b', 'x = i'), o('c', 'x = 2i')], 'a', 'Une frange sombre est à mi-chemin entre deux franges brillantes (figure très importante).', '<p>x = i / 2 = 0,5 i.</p>'),
+        nb('Dans δ = a x / D, on obtient :', [o('a', '0,5λ = a × 0,5 i / D'), o('b', 'λ = a × 0,5 i / D'), o('c', '0,5λ = a × i / D')], 'a', 'Remplace δ par 0,5λ et x par 0,5 i.', demo(['0,5λ = ' + fr('a × 0,5 i', 'D')])),
+        nb('Donc :', [o('a', 'i = λD / a'), o('b', 'i = 2λD / a'), o('c', 'i = λD / (2a)')], 'a', 'Divise les deux membres par 0,5.', demo(['0,5λ = ' + fr('a × 0,5 i', 'D'), '⟺ λ = ' + fr('a i', 'D'), '⟺ i = ' + fr('λD', 'a')]))] },
+    { titre: 'Exemple 3 : d\'une frange brillante à la suivante', enonce: '<p>On passe d\'une frange brillante à la frange brillante suivante.</p>',
+      parties: [
+        nb('δ augmente de :', [o('a', 'Δδ = λ'), o('b', 'Δδ = 0,5λ'), o('c', 'Δδ = 2λ')], 'a', 'De δ = kλ à δ = (k + 1)λ.', '<p>Δδ = (k + 1)λ − kλ = λ.</p>'),
+        nb('Et x augmente de :', [o('a', 'Δx = i'), o('b', 'Δx = 0,5 i'), o('c', 'Δx = λ')], 'a', 'Distance entre deux franges brillantes consécutives : c\'est la définition de i.', '<p>Δx = i.</p>'),
+        nb('Avec δ = a x / D, on a Δδ = a Δx / D, donc :', [o('a', 'λ = a i / D'), o('b', 'i = a λ / D'), o('c', 'λ = i D / a')], 'a', 'Remplace Δδ par λ et Δx par i.', demo(['Δδ = ' + fr('a Δx', 'D'), 'λ = ' + fr('a i', 'D'), '⟺ i = ' + fr('λD', 'a')]))] },
+  ]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p class="crs-formule">δ = ${fr('a x', 'D')}</p><p>fentes d'Young${' '}: à savoir utiliser.</p></div>
+    <div class="cle"><p>Frange brillante k${' '}: δ = kλ et x = k i${' '}; donc kλ = ${fr('a × k i', 'D')}, d'où</p><p class="crs-formule">i = ${fr('λD', 'a')}</p>
+      <p>Autres façons${' '}: première frange sombre (0,5λ = a × 0,5 i / D)${' '}; d'une brillante à la suivante (Δδ = λ quand Δx = i).</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3c_cours.html">Cours suivant : couleurs interférentielles et applications →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#etablir">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+DI.menu('module_3b_cours');
+</script>
+</body>
+</html>

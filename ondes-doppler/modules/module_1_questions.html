@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : questions — Ondes sonores et effet Doppler</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="od.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="od.js"></script>
+<script src="figures.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* ============================================================
+   Série du module 1 : 10 questions (valeurs tirées au hasard).
+   1. retard τ = d / v          2. célérité v = d / τ (conversion km)
+   3. mécanique ou électromagnétique (QCM)
+   4. période lue sur un oscillogramme   5. fréquence f = 1 / T (µs, ms)
+   6. λ = c / f (kHz)            7. f = c / λ (cm)
+   8. c = λ × f                  9. ce qui change d'un milieu à l'autre (QCM)
+   10. avance du son dans l'acier sur le son dans l'air (deux retards)
+   ============================================================ */
+const { o, fq, fmt, sci, proche, fr, demo, hasard, CALC, MS, figOscillo } = OD;
+const nb = (q, label, valeur, unite, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, rel: .01, calc: true, signe: false }, opts);
+const r2 = x => fmt(+x.toPrecision(2)), r3 = x => fmt(+x.toPrecision(3));
+
+function retard() {
+  const [milieu, v] = hasard([['l\'air', 340], ['l\'eau', 1500], ['l\'acier', 5000]]), d = hasard([850, 1200, 2500, 3400]), t = d / v;
+  return { theme: 'Retard', enonce: `<p>Un son se propage dans ${milieu} à ${fmt(v)} ${MS}. Il parcourt ${fmt(d)} m.</p>`,
+    parties: [nb('Calcule la durée de propagation (le retard), avec 2 chiffres significatifs.', 'τ =', t, 's', { rel: .02,
+      diag: x => (proche(x, v / d, .03) ? 'τ = d / v : la distance divisée par la célérité.' : proche(x, d * v, .03) ? 'On divise, on ne multiplie pas : τ = d / v.' : 'v = d / τ ⟺ τ = d / v.'),
+      solution: demo([`τ = ${fr('d', 'v')}`, `= ${fr(fmt(d), fmt(v))}`, `≈ ${r2(t)} s`]) })] };
+}
+function celerite() {
+  const d = hasard([1.7, 3.4, 5.1]), t = hasard([5.0, 10, 12]), v = d * 1000 / t;
+  return { theme: 'Célérité', enonce: `<p>Une onde sismique parcourt ${fmt(d)} km en ${fmt(t)} s.</p>`,
+    parties: [nb(`Calcule sa célérité en ${MS} (3 chiffres significatifs).`, 'v =', v, MS, {
+      diag: x => (proche(x, d / t, .02) ? `La distance en mètres : ${fmt(d)} km = ${fmt(d * 1000)} m.` : proche(x, t / (d * 1000), .02) ? 'v = d / τ.' : 'v = d / τ, avec d en m et τ en s.'),
+      solution: demo([`v = ${fr('d', 'τ')}`, `= ${fr(fmt(d * 1000), fmt(t))}`, `≈ ${r3(v)} ${MS}`]) })] };
+}
+function nature() {
+  const [q, b, ind] = hasard([
+    ['Les ondes sismiques sont :', 'meca', 'Elles se propagent dans les roches (la matière) : ce sont des ondes mécaniques.'],
+    ['La lumière qui nous vient du Soleil est une onde :', 'em', 'Elle traverse le vide spatial : seule une onde électromagnétique le peut.'],
+    ['Le son est une onde :', 'meca', 'Il a besoin d\'un milieu matériel (air, eau, solide) : onde mécanique.']]);
+  return { theme: 'Nature d\'une onde', parties: [fq.choix(q, [o('meca', 'mécanique'), o('em', 'électromagnétique')], b, { melanger: false, indice: ind,
+    solution: '<p>Ondes mécaniques : dans la matière seulement. Ondes électromagnétiques : aussi dans le vide.</p>' })] };
+}
+function periodeOscillo() {
+  const per = hasard([2, 2.5, 4, 5]), [sv, su] = hasard([[10, 'µs'], [20, 'µs'], [50, 'µs'], [0.5, 'ms'], [2, 'ms']]), T = per * sv;
+  return { theme: 'Lire une période', enonce: figOscillo({ per, amp: 2.5, phase: .3, sens: `Sensibilité horizontale : ${fmt(sv)} ${su}/div` }),
+    parties: [nb(`Mesure la période T du signal, en ${su}.`, 'T =', T, su, { calc: false,
+      diag: x => (proche(x, per, .01) ? `C'est le nombre de divisions : multiplie par ${fmt(sv)} ${su}/div.` : proche(x, T / 2, .02) ? 'Ce n\'est qu\'une demi-période.' : 'Compte les divisions sur une ou plusieurs périodes, puis multiplie par la sensibilité.'),
+      solution: `<p>Une période = ${fmt(per)} divisions : T = ${fmt(per)} × ${fmt(sv)} = ${fmt(T)} ${su}.</p>` })] };
+}
+function frequence() {
+  const [T, u, k, e] = hasard([[25, 'µs', 1e-6, '−6'], [40, 'µs', 1e-6, '−6'], [2.5, 'ms', 1e-3, '−3'], [0.80, 'ms', 1e-3, '−3']]), f = 1 / (T * k);
+  return { theme: 'Fréquence', enonce: `<p>Un signal sonore a pour période T = ${fmt(T)} ${u}.</p>`,
+    parties: [nb('Calcule sa fréquence.', 'f =', f, 'Hz', {
+      diag: x => (proche(x, 1 / T, .02) ? `T en secondes : 1 ${u} = 10<sup>${e}</sup> s.` : proche(x, T * k, .02) ? 'f = 1 / T.' : 'f = 1 / T, avec T en secondes.'),
+      solution: demo([`f = ${fr('1', 'T')}`, `= ${fr('1', `${fmt(T)} × 10<sup>${e}</sup>`)}`, `= ${fmt(f)} Hz`]) })] };
+}
+function lambdaCalc() {
+  const [c, milieu] = hasard([[340, 'l\'air'], [1500, 'l\'eau']]), f = hasard([20, 40, 50]), l = c / (f * 1000);
+  return { theme: 'Longueur d\'onde', enonce: `<p>Un ultrason de fréquence ${f} kHz se propage dans ${milieu} à ${fmt(c)} ${MS}.</p>`,
+    parties: [nb('Calcule sa longueur d\'onde en mètres (2 chiffres significatifs).', 'λ =', l, 'm', { rel: .02,
+      diag: x => (proche(x, c / f, .03) ? `La fréquence en hertz : ${f} kHz = ${f} × 10<sup>3</sup> Hz.` : proche(x, c * f * 1000, .03) || proche(x, f * 1000 / c, .03) ? 'λ = c / f : la célérité divisée par la fréquence.' : 'λ = c / f.'),
+      solution: demo([`λ = ${fr('c', 'f')}`, `= ${fr(fmt(c), `${f} × 10<sup>3</sup>`)}`, `≈ ${sci(l, 2)} m`]) })] };
+}
+function freqLambda() {
+  const c = 340, l = hasard([17, 34, 68, 85]), f = c / (l / 100);
+  return { theme: 'Fréquence et longueur d\'onde', enonce: `<p>Dans l'air (c = 340 ${MS}), un son a une longueur d'onde de ${l} cm.</p>`,
+    parties: [nb('Calcule sa fréquence.', 'f =', f, 'Hz', {
+      diag: x => (proche(x, c / l, .02) ? `λ en mètres : ${l} cm = ${fmt(l / 100)} m.` : 'f = c / λ, avec λ en m.'),
+      solution: demo([`f = ${fr('c', 'λ')}`, `= ${fr('340', fmt(l / 100))}`, `= ${fmt(f)} Hz`]) })] };
+}
+function celeriteLf() {
+  const l = hasard([0.50, 1.2, 2.5]), f = hasard([2.0, 4.0, 6.0]), c = l * f;
+  return { theme: 'c = λ × f', enonce: `<p>Des vagues ont une longueur d'onde de ${fmt(l)} m et une fréquence de ${fmt(f)} Hz.</p>`,
+    parties: [nb('Calcule leur célérité.', 'c =', c, MS, { calc: false,
+      diag: x => (proche(x, l / f, .02) || proche(x, f / l, .02) ? 'λ = c / f ⟺ c = λ × f : on multiplie.' : 'λ = c / f ⟺ c = λ × f.'),
+      solution: demo([`λ = ${fr('c', 'f')}`, '⟺ c = λ × f', `= ${fmt(l)} × ${fmt(f)}`, `= ${fmt(c)} ${MS}`]) })] };
+}
+function milieu() {
+  const [q, b, ind] = hasard([
+    ['Une onde sonore passe de l\'air dans l\'eau. Sa fréquence :', 'meme', { plus: 'La fréquence est fixée par la source : elle ne change pas d\'un milieu à l\'autre.', moins: 'La fréquence est fixée par la source : elle ne change pas.' }],
+    ['Une onde sonore passe de l\'air (340 m·s<sup>−1</sup>) dans l\'eau (1 500 m·s<sup>−1</sup>). Sa longueur d\'onde :', 'plus', { meme: 'La fréquence ne change pas, la célérité augmente : λ = c / f augmente.', moins: 'λ = c / f : c augmente, f reste la même.' }]]);
+  return { theme: 'D\'un milieu à l\'autre', parties: [fq.choix(q, [o('plus', 'augmente'), o('moins', 'diminue'), o('meme', 'ne change pas')], b, { melanger: false, indices: ind,
+    solution: '<p>La fréquence ne change pas d\'un milieu à l\'autre ; c et λ = c / f dépendent du milieu.</p>' })] };
+}
+function avance() {
+  const d = hasard([500, 1000, 1500]), tA = d / 5000, tJ = d / 340, av = tJ - tA;
+  return { theme: 'Deux milieux', enonce: `<p>Un bruit est émis à ${fmt(d)} m d'une personne. Il lui parvient par un rail en acier (5 000 ${MS}) et par l'air (340 ${MS}).</p>`,
+    parties: [nb('Avec quelle avance le son arrive-t-il par le rail (2 chiffres significatifs) ?', 'Δt =', av, 's', { rel: .03,
+      diag: x => (proche(x, tJ, .03) ? 'C\'est la durée par l\'air : retire la durée par l\'acier.' : proche(x, tA, .03) ? 'C\'est la durée par l\'acier : calcule aussi celle par l\'air, puis la différence.' : 'Calcule les deux durées d / v, puis leur différence.'),
+      solution: demo([`Δt<sub>air</sub> = ${fr(fmt(d), '340')} ≈ ${r2(tJ)} s`, `Δt<sub>acier</sub> = ${fr(fmt(d), '5 000')} = ${fmt(tA)} s`, `Δt = ${r2(tJ)} − ${fmt(tA)} ≈ ${r2(av)} s`]) })] };
+}
+
+OD.serie({
+  app: document.getElementById('app'),
+  badge: 'MODULE 1 · QUESTIONS', titre: 'Ondes progressives',
+  intro: '<p class="er-contexte">Retard et célérité, période et fréquence, longueur d\'onde et λ = c / f. Les valeurs changent à chaque série.</p>',
+  questions: () => [retard(), celerite(), nature(), periodeOscillo(), frequence(), lambdaCalc(), freqLambda(), celeriteLf(), milieu(), avance()],
+  revoir: { href: 'module_1a_cours.html', label: 'Revoir les cours' },
+  suite: { href: 'module_2a_cours.html', label: 'Module 2 : intensité et niveau sonores →' },
+});
+OD.menu('module_1_questions');
+</script>
+</body>
+</html>

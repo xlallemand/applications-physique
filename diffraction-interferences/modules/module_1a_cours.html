@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : le phénomène de diffraction — Diffraction et interférences</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="di.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="di.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 1 · COURS 1 / 4</span>
+    <h2 class="er-titre">Le phénomène de diffraction</h2>
+    <p class="er-contexte">Une onde qui passe par une petite ouverture ne continue pas tout droit : elle s'étale. C'est la <b>diffraction</b>, d'autant plus marquée que l'ouverture est petite.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 1a : le phénomène de diffraction.
+   1. Définition ; condition sur la taille de l'obstacle (a ≫ λ : peu de
+      diffraction ; a proche de λ : diffraction marquée) ; exemples du cours
+      (houle, cuve à ondes, lumière) ; « À toi » : grille, QCM.
+   2. Diffraction de la lumière : fente, fil (même figure), ouverture
+      circulaire ; orientation de la figure ; « À toi » : QCM (ex. 1).
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { fr, o, versCours, figOnde, figMontage, figTache } = DI;
+
+/* ---------- 1. Définition et condition ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Qu\'est-ce que la diffraction ?');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Définition.</b> La <b>diffraction</b> est la modification de la direction de propagation d'une onde quand elle rencontre une petite ouverture ou un petit obstacle, <b>sans modification de sa fréquence ni de sa longueur d'onde</b>. Après l'obstacle, l'onde se propage dans de nombreuses directions.</p></div>
+      <div class="di-figs2">${figOnde({ cas: 'large' })}${figOnde({ cas: 'etroite' })}</div>
+      <div class="cle"><p><b class="cle-titre">Condition.</b> Soit a la dimension de l'ouverture (ou de l'obstacle) et λ la longueur d'onde.</p>
+        <ul class="er-liste"><li>a très grand devant λ : la diffraction est négligeable, l'onde passe presque en ligne droite.</li>
+          <li>a de l'ordre de λ (ou plus petit) : la diffraction est très marquée.</li></ul>
+        <p>La diffraction est d'autant plus marquée que l'ouverture est <b>petite</b>.</p></div>
+    </div>
+    ${exemple(`<p>La diffraction concerne toutes les ondes${' '}:</p>
+      <ul class="er-liste"><li>la houle (λ ≈ 1 m à quelques dizaines de mètres) à l'entrée d'un port${' '};</li>
+        <li>les ondes d'une cuve à ondes (λ ≈ 1 cm) qui passent par une fente de quelques centimètres${' '};</li>
+        <li>la lumière visible (λ ≈ 500 nm) qui passe par une fente ou un trou de quelques dixièmes de millimètre.</li></ul>`)}`);
+  const lignes = DI.melanger([
+    { id: 'l1', label: 'Lumière (λ = 600 nm) et fente de 50 µm', bonne: 'oui' },
+    { id: 'l2', label: 'Lumière (λ = 600 nm) et fenêtre de 1 m', bonne: 'non' },
+    { id: 'l3', label: 'Son (λ = 0,34 m) et porte de 0,80 m', bonne: 'oui' },
+    { id: 'l4', label: 'Houle (λ = 10 m) et entrée de port de 15 m', bonne: 'oui' },
+    { id: 'l5', label: 'Onde de cuve (λ = 1 cm) et ouverture de 50 cm', bonne: 'non' }]).slice(0, 4);
+  c_.aToi(carte, [
+    { titre: 'Diffraction marquée ?', parties: [versCours({ type: 'grille', q: 'Pour chaque situation, la diffraction est-elle marquée ?', lignes,
+        options: [o('oui', 'marquée'), o('non', 'négligeable')],
+        solution: '<p>On compare a et λ : la diffraction est marquée quand a n\'est pas très grand devant λ (rapport a / λ de l\'ordre de 1 à 100), négligeable quand a / λ est immense.</p>' })] },
+    { titre: 'Plus petite ouverture', parties: [{ type: 'choix', q: 'On réduit la largeur d\'une fente éclairée par un laser. La diffraction :', melanger: false,
+        options: [o('plus', 'augmente'), o('moins', 'diminue'), o('pareil', 'ne change pas')], bonne: 'plus',
+        indices: { moins: 'Plus l\'ouverture est petite, plus la diffraction est marquée.', pareil: 'La diffraction dépend de la taille de l\'ouverture comparée à λ.' },
+        solution: '<p>La diffraction est d\'autant plus marquée que l\'ouverture est petite.</p>' }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Diffraction de la lumière ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Diffraction de la lumière : fente, fil, trou');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Un laser éclaire une fente (ou un fil) de largeur a. Sur un écran placé à la distance D, on observe une <b>tache centrale</b> large et brillante, entourée de taches moins lumineuses.</p>
+      ${figMontage()}
+      <div class="cle"><p><b class="cle-titre">À retenir sur la figure.</b></p>
+        <ul class="er-liste"><li>La figure s'étale <b>perpendiculairement</b> à la fente (ou au fil)${' '}: une fente verticale donne des taches alignées horizontalement.</li>
+          <li>Un <b>fil</b> donne la même figure qu'une fente de même largeur.</li>
+          <li>Une <b>ouverture circulaire</b> donne une tache centrale ronde entourée d'anneaux.</li></ul></div>
+      <div class="di-figs2">${figTache('fente', { largeur: 300 })}${figTache('trou', { largeur: 300 })}</div>
+    </div>
+    ${exemple('<p>Un cheveu tendu verticalement devant un laser donne sur l\'écran une ligne horizontale de taches, comme une fente verticale de même largeur.</p>')}`);
+  const [objet, bonne] = hasard([['une fente horizontale', 'vert'], ['un fil vertical', 'horiz'], ['une fente verticale', 'horiz'], ['un fil horizontal', 'vert']]);
+  c_.aToi(carte, [
+    { titre: 'Orientation', parties: [{ type: 'choix', q: `Un laser éclaire ${objet}. Les taches sur l'écran sont alignées :`, melanger: false,
+        options: [o('horiz', 'horizontalement'), o('vert', 'verticalement'), o('anneaux', 'en anneaux')], bonne,
+        indices: { anneaux: 'Les anneaux viennent d\'une ouverture circulaire.', horiz: 'La figure s\'étale perpendiculairement à l\'objet.', vert: 'La figure s\'étale perpendiculairement à l\'objet.' },
+        solution: '<p>La figure de diffraction s\'étale perpendiculairement à la fente ou au fil.</p>' }] },
+    { titre: 'Quel objet ?', parties: [{ type: 'choix', q: 'Sur l\'écran : une tache ronde entourée d\'anneaux. L\'objet diffractant est :', colonne: true, melanger: false,
+        options: [o('trou', 'une ouverture circulaire'), o('fil', 'un fil'), o('fente', 'une fente')], bonne: 'trou',
+        indices: { fil: 'Un fil donne des taches alignées.', fente: 'Une fente donne des taches alignées.' },
+        solution: '<p>Une ouverture circulaire donne une tache centrale ronde entourée d\'anneaux.</p>' }] },
+  ]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p><b>Diffraction</b> : changement de direction de propagation d'une onde au passage d'une petite ouverture ou d'un petit obstacle, sans changement de f ni de λ.</p>
+      <p>Elle est marquée quand la taille a de l'obstacle n'est pas très grande devant λ, et d'autant plus que a est petit.</p></div>
+    <div class="cle"><p>Fente ou fil${' '}: taches alignées perpendiculairement à l'objet (même figure pour une fente et un fil de même largeur). Trou${' '}: anneaux.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1b_cours.html">Cours suivant : angle de diffraction →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#phenomene">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+DI.menu('module_1a_cours');
+</script>
+</body>
+</html>

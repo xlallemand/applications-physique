@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : fiche récapitulative — Ondes sonores et effet Doppler</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="od.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="od.js"></script>
+<script src="figures.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 1 : une section par sous-module de cours (ancres du PLAN) */
+const { fr, figRetard, figOscillo, figLambda } = OD;
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 1 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Ondes progressives</h2></div>
+
+  <section class="er-card" id="celerite">
+    <h3 class="cours-titre">Ondes et célérité</h3>
+    <div class="cle"><p><b>Onde progressive</b> : propagation d'une perturbation, <b>sans transport de matière</b>, <b>avec transport d'énergie</b>.</p>
+      <p>Ondes <b>mécaniques</b> (houle, son, ondes sismiques) : dans la matière seulement. Ondes <b>électromagnétiques</b> (lumière, radio) : dans le vide et dans la matière.</p></div>
+    <div class="cle"><p class="som-formule">v = ${fr('MM′', 'τ')}</p><p>célérité v en m·s<sup>−1</sup> ; distance MM′ en m ; retard τ en s. Son : environ 340 m·s<sup>−1</sup> dans l'air, 1 500 m·s<sup>−1</sup> dans l'eau, 5 000 m·s<sup>−1</sup> dans l'acier.</p></div>
+    <div class="som-fiche-figs">${figRetard()}</div>
+  </section>
+
+  <section class="er-card" id="sinusoidales">
+    <h3 class="cours-titre">Ondes sinusoïdales</h3>
+    <div class="cle"><p>Période temporelle T (s) ; fréquence f (Hz) :</p><p class="som-formule">f = ${fr('1', 'T')}</p>
+      <p>Période spatiale : la longueur d'onde λ (m), plus petite distance entre deux points en phase.</p>
+      <p class="som-formule">λ = ${fr('c', 'f')} <span class="od-et">et</span> f = ${fr('c', 'λ')}</p>
+      <p>D'un milieu à l'autre, <b>la fréquence ne change pas</b> ; la célérité et la longueur d'onde dépendent du milieu.</p></div>
+    <div class="som-fiche-figs od-figs2">${figOscillo({ per: 4, amp: 2.5, fleche: true, sens: 'T = nombre de divisions × sensibilité horizontale' })}${figLambda()}</div>
+  </section>
+
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_1a_cours.html">Revoir le cours</a>
+    <a class="btn-primary" style="text-decoration:none" href="module_1_questions.html">Questions sur les ondes progressives</a></div>`;
+OD.menu('fiche_1');
+</script>
+</body>
+</html>

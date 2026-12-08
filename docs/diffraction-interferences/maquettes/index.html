@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maquettes — simulateur « établir i = λD/a » — Diffraction et interférences</title>
+<link rel="stylesheet" href="../../../assets/theme.css">
+<link rel="stylesheet" href="../../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="maq.css">
+</head>
+<body>
+<!-- Présentation des maquettes du simulateur « établir i = λD/a » (étape 1 du prompt docs/prompts-tspe/chapitre-12.md) -->
+<div class="er-page dim-index">
+  <div class="er-card">
+    <span class="er-badge">PHYSIQUE · TERMINALE SPÉCIALITÉ · MAQUETTES À VALIDER</span>
+    <h2 class="er-titre">Simulateur « établir i = λD / a » (module 3 : interfrange)</h2>
+    <p class="er-contexte">Le but : <b>voir en même temps la différence de marche et l'interfrange</b> quand on se déplace sur la figure d'interférences, pour comprendre d'où vient i = λD / a (δ = a x / D, et δ = kλ sur les franges brillantes). Trois maquettes <b>fonctionnelles</b>, chacune sur un seul écran, au doigt et à la souris, avec la vraie feuille de style des applications. Essaie-les, puis réponds aux questions en bas de page.</p>
+  </div>
+
+  <div class="er-card">
+    <h3 class="maq-h">Les maquettes</h3>
+    <div class="maq-cartes">
+      <a class="maq-carte" href="maquette-a.html"><b><span class="maq-lettre">A</span>Deux vues liées</b><span>Vue de côté, écran vu de face et graphe δ = f(x) empilés sur le même axe x. On glisse M : l'écran se dévoile, la droite croise les lignes kλ aux franges brillantes.</span></a>
+      <a class="maq-carte" href="maquette-b.html"><b><span class="maq-lettre">B</span>La règle des δ</b><span>La figure « TRÈS IMPORTANT » du cours rendue interactive : étiquettes δ à poser sur les franges, mesure de i sur plusieurs franges, démonstration ligne par ligne.</span></a>
+      <a class="maq-carte" href="maquette-c.html"><b><span class="maq-lettre">C</span>De frange en frange</b><span>Vue de côté du cours avec les deux ondes le long de S₁M et S₂M. M saute de frange brillante en frange brillante : une longueur d'onde de plus sur S₂M, i de plus sur x. Tableau k, x<sub>k</sub>, δ.</span></a>
+    </div>
+  </div>
+
+  <div class="er-card">
+    <h3 class="maq-h">Ce qui est commun aux trois <small>Déjà conforme au prompt et aux règles des simulateurs</small></h3>
+    <ul class="maq-liste">
+      <li>Un seul écran sans défilement (1280 × 720, 1280 × 650, téléphone 390 × 844) : figure à gauche, panneau à onglets à droite ; sur téléphone, figure en haut et onglets dessous. Bouton plein écran commun.</li>
+      <li>Réglages λ, a et D à tout moment ; les valeurs (x, δ en nm et en λ, nature de la frange) s'affichent en continu au-dessus de la figure.</li>
+      <li>Défis « À essayer » en pastilles, cochés tout seuls, dans n'importe quel ordre ; diagnostics « Ce n'est pas ça. » ciblés.</li>
+      <li>Modèle : trous d'Young, δ = a x / D (petits angles), franges brillantes en x<sub>k</sub> = kλD / a ; l'écran est dessiné avec la couleur du laser et une enveloppe de diffraction (largeur des trous a / 5). Valeurs de départ : λ = 650 nm, a = 0,50 mm, D = 2,00 m, soit i = 2,60 mm.</li>
+      <li>Le dispositif n'est jamais à l'échelle (a et λ très agrandis, D réduit) ; c'est écrit sur chaque figure. En C, les longueurs dessinées restent proportionnelles aux vraies : l'écart des franges dessinées suit λ, a et D.</li>
+    </ul>
+  </div>
+
+  <div class="er-card">
+    <h3 class="maq-h">A · Deux vues liées <small>Le lien δ ↔ x par le graphe : i se lit comme l'écart entre deux croisements</small></h3>
+    <ul class="maq-liste">
+      <li>Trois vues l'une sous l'autre, <b>avec le même axe x</b> : la vue de côté (le laser en haut, la lumière descend, pour que l'écran soit horizontal comme l'axe x de la figure du cours), l'écran vu de face, puis le graphe δ = f(x).</li>
+      <li>Vue de côté : chemins S₁M et S₂M, arc de centre M, et δ en couleur sur le chemin le plus long.</li>
+      <li>Graphe : droite δ = (a / D) x, lignes horizontales aux multiples de λ (et en pointillés fins aux (k + ½)λ). Chaque croisement correspond à une frange brillante (pointillés jusqu'à l'écran) ; un petit triangle montre « x augmente de i quand δ augmente de λ ».</li>
+      <li>Option « l'écran se dévoile au passage de M » (activée au départ) : les franges apparaissent au fur et à mesure qu'on balaie l'écran.</li>
+    </ul>
+    <p class="maq-texte" style="margin-top:8px"><b>À essayer</b> : glisser M sur l'écran, sur les franges ou sur le graphe (au doigt aussi), les flèches ◀ ▶ (appui long), changer a et regarder la pente de la droite ; changer λ et regarder les lignes kλ se resserrer. Les 4 défis.</p>
+    <a class="maq-lien-maq" href="maquette-a.html">Ouvrir la maquette A →</a>
+  </div>
+
+  <div class="er-card">
+    <h3 class="maq-h">B · La règle des δ <small>La figure « TRÈS IMPORTANT » du cours, à compléter, puis la démonstration</small></h3>
+    <ul class="maq-liste">
+      <li>Au-dessus des franges, une <b>règle graduée en δ</b> (une graduation par λ / 2) alignée sur les franges ; en dessous, la règle en x (mm). Quand on change λ, a ou D, la règle en δ s'étire ou se resserre et les étiquettes posées suivent leur frange.</li>
+      <li>Onglet <b>Étiquettes</b> : les sept étiquettes du cours (δ = −λ, 0, λ, 2λ au-dessus ; −0,5λ, 0,5λ, 1,5λ en dessous) ; toucher l'étiquette puis la frange, ou la faire glisser. Diagnostic si elle est posée sur une frange sombre, ou sur la mauvaise frange brillante. Réglage « Règle en δ : à compléter / complète ».</li>
+      <li>Onglet <b>Mesure</b> : repères A et B à glisser (aimantés sur les franges brillantes), nombre d'interfranges entre eux, i = AB / n, comme dans le cours (« mesurer plusieurs interfranges et diviser »).</li>
+      <li>Onglet <b>Démo</b> : la démonstration s'écrit ligne par ligne (une étape par ligne) ; chaque ligne éclaire ce qui lui correspond sur la figure (franges brillantes, M, x<sub>k</sub>, i, i / 2), avec l'application numérique à la fin.</li>
+      <li>Un curseur M se promène sur les franges : x et δ se lisent en même temps.</li>
+    </ul>
+    <a class="maq-lien-maq" href="maquette-b.html">Ouvrir la maquette B →</a>
+  </div>
+
+  <div class="er-card">
+    <h3 class="maq-h">C · De frange en frange <small>L'exemple 3 du cours : Δδ = λ quand Δx = i</small></h3>
+    <ul class="maq-liste">
+      <li>Vue de côté comme dans le cours (laser à gauche, S₁ en haut, x vers le haut), franges vues de face à droite de l'écran.</li>
+      <li>Les deux ondes sont dessinées le long de S₁M et S₂M (Lecture / Pause, vitesse × 0,5 / × 1 / × 2 ; à l'arrêt si l'appareil demande moins d'animations). La <b>portion d'onde en plus</b> sur S₂M (δ) est surlignée, comme sur la figure de la page 5 du cours.</li>
+      <li>▲ ▼ : M glisse jusqu'à la frange brillante suivante (ou, en « Demi-pas », jusqu'à la frange sombre) ; on peut aussi glisser M le long de l'écran, il se pose sur la frange la plus proche.</li>
+      <li>Onglet <b>Tableau</b> : k, x<sub>k</sub>, δ (nm et en λ) pour chaque frange visitée, puis « entre deux lignes qui se suivent : Δδ = λ et Δx = i ». Défi 3 : deux questions à choix (Δδ, puis Δx) avec diagnostics. Bilan : Δδ = a Δx / D, donc λ = a i / D.</li>
+    </ul>
+    <a class="maq-lien-maq" href="maquette-c.html">Ouvrir la maquette C →</a>
+  </div>
+
+  <div class="er-card">
+    <h3 class="maq-h">Questions <small>Indique la maquette retenue (ou un mélange) et tes remarques</small></h3>
+    <ol class="maq-questions">
+      <li><b>Quelle maquette (A, B ou C), ou quel mélange ?</b>
+        <small>Ma proposition : B comme page principale (c'est la figure du cours et la démonstration ligne par ligne), avec la vue de côté et les ondes de C dans un onglet « Vue de côté ». A est la plus « mathématique » (graphe δ = f(x)) : elle pourrait plutôt servir dans le cours, pour l'exemple 3.</small></li>
+      <li><b>Une seule page, ou deux onglets complémentaires (par exemple « Démonstration » et « Pas à pas ») ?</b></li>
+      <li><b>Trous ou fentes d'Young dans le simulateur ?</b>
+        <small>Les maquettes parlent de trous d'Young (δ = a x / D est donnée pour les trous dans le cours) mais dessinent l'écran comme pour des fentes (bandes verticales). Faut-il une figure de trous (franges dans une tache ronde, comme la photo du cours), et noter a ou a<sub>1−2</sub> ?</small></li>
+      <li><b>Faut-il montrer l'approximation des petits angles</b> (d'où vient δ = a x / D, avec le triangle S₁ H S₂ et tan θ ≈ sin θ ≈ θ), ou la formule reste-t-elle donnée, comme dans le cours (« pas à connaître mais à savoir utiliser ») ?</b></li>
+      <li><b>La démonstration écrite doit-elle se faire dans le simulateur</b> (onglet Démo de B, Bilan de A et C) <b>ou dans le cours</b> (module 3, avec « À toi » sur les exemples 1 à 3) ?
+        <small>On peut aussi faire écrire la démonstration à l'élève, ligne par ligne, avec des choix (comme les phrases à remettre dans l'ordre de « Mouvements d'un fluide »).</small></li>
+      <li><b>A : lumière qui descend</b> (pour partager l'axe x horizontal avec l'écran et le graphe) : ça te va, ou préfères-tu la vue de côté du cours (lumière vers la droite, x vers le haut), avec alors le graphe tourné ?</li>
+      <li><b>Couleurs</b> : S₁M en encre, S₂M et δ en violet (couleur de la physique), écran à la couleur du laser. Le cours met δ en rouge et les franges sombres en vert, mais le vert et le rouge sont réservés au juste / faux dans les applications. D'accord ?</li>
+      <li><b>Valeurs</b> : λ de 400 à 750 nm, a de 0,20 (ou 0,40) à 1,00 mm, D de 1 à 3 m. Faut-il une option « i : montrée / à trouver » (l'élève mesure i et calcule λ, a ou D) ?</li>
+      <li><b>Autre chose</b> (vocabulaire, défis, taille des textes, ordre des onglets) ?</li>
+    </ol>
+  </div>
+</div>
+</body>
+</html>

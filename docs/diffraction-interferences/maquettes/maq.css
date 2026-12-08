@@ -1,0 +1,161 @@
+/* ============================================================
+   Maquettes « établir i = λD/a » (application Diffraction et interférences, étape 1)
+   Styles communs aux trois maquettes et à la page de présentation.
+   Préfixe dim- (maquettes seulement ; l'application utilisera di-).
+   Couleurs : uniquement les variables de assets/theme.css.
+   ============================================================ */
+
+body { margin: 0; }
+
+/* ---------- page de présentation ---------- */
+.dim-index .er-card { margin-bottom: 14px; }
+.maq-h { font-size: 1.1rem; font-weight: 800; letter-spacing: -.02em; margin: 0 0 8px; color: var(--accent-ink); }
+.maq-h small { display: block; font-size: .85rem; font-weight: 500; color: var(--ink-2); letter-spacing: 0; margin-top: 2px; }
+.maq-cartes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.maq-carte { display: flex; flex-direction: column; gap: 6px; padding: 14px; border-radius: 16px; background: var(--paper); color: var(--ink); text-decoration: none; box-shadow: inset 0 0 0 1.5px var(--paper-3); }
+.maq-carte:hover { background: var(--cle-bg); box-shadow: inset 0 0 0 2px var(--accent); }
+.maq-carte:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.maq-carte b { font-size: 1.02rem; }
+.maq-carte span { font-size: .9rem; color: var(--ink-2); line-height: 1.4; }
+.maq-lettre { display: inline-grid; place-items: center; width: 28px; height: 28px; margin-right: 8px; border-radius: 50%; background: var(--accent); color: var(--sheet); font-weight: 800; font-size: .9rem; }
+.maq-liste, .maq-questions { margin: 0; padding-left: 1.3em; line-height: 1.5; }
+.maq-liste li + li, .maq-questions li + li { margin-top: 6px; }
+.maq-questions small { display: block; color: var(--ink-2); font-size: .9rem; margin-top: 2px; }
+.maq-texte { margin: 0; line-height: 1.5; }
+.maq-lien-maq { display: inline-block; margin-top: 10px; font-weight: 800; color: var(--accent-ink); }
+@media (max-width: 760px) { .maq-cartes { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- bandeau du haut des maquettes ---------- */
+.dim-retour { flex-shrink: 0; min-height: 40px; display: inline-flex; align-items: center; padding: 0 14px; text-decoration: none; }
+.app-topbar .pe-bouton { flex-shrink: 0; }
+@media (max-width: 520px) { .dim-retour-long { display: none; } }
+
+/* ---------- écran unique : figure à gauche, panneau à droite ---------- */
+.dim-page { padding: 68px 8px 8px; max-width: none; margin: 0; }
+.dim-sim { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 8px; height: calc(100vh - 76px); height: calc(100dvh - 76px); min-height: 520px; }
+.dim-scene { margin: 0; padding: 8px 10px; min-height: 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.dim-bande { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; font-size: .9rem; color: var(--ink-2); line-height: 1.35; font-variant-numeric: tabular-nums; }
+.dim-bande b { color: var(--ink); }
+.dim-bande .dim-etat { font-weight: 800; color: var(--accent-ink); }
+.dim-fig { position: relative; flex: 1 1 0; min-height: 120px; min-width: 0; }
+.dim-fig > svg, .dim-fig > canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.dim-fig text { font-family: var(--font-sans); }
+.dim-msg:empty { display: none; }
+.dim-msg-in { padding: 5px 12px; border-radius: 14px; font-size: .86rem; line-height: 1.38; }
+.dim-panneau { margin: 0; padding: 8px 10px; min-height: 0; display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+.dim-onglets { display: flex; gap: 4px; padding: 3px; background: var(--paper-2); border-radius: 999px; flex-shrink: 0; }
+.dim-onglets button { flex: 1 1 0; min-width: 0; min-height: 38px; border: none; border-radius: 999px; background: transparent; font: 800 .85rem var(--font-sans); color: var(--ink-2); cursor: pointer; padding: 2px 4px; }
+.dim-onglets button[aria-selected="true"] { background: var(--sheet); color: var(--accent-ink); box-shadow: inset 0 0 0 2px var(--accent); }
+.dim-onglets button[data-tel] { display: none; }
+.dim-blocs { flex: 1 1 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+.dim-bloc { display: none; flex-direction: column; gap: 8px; }
+.dim-bloc.actif { display: flex; }
+.dim-bloc.actif + .dim-bloc.actif { border-top: 1px solid var(--line); padding-top: 10px; }
+.dim-sim button, .dim-sim a { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.dim-onglets button:focus-visible, .dim-seg button:focus-visible, .dim-puce:focus-visible, .dim-fleche:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dim-lab { font-size: .85rem; font-weight: 800; color: var(--ink-2); }
+.dim-p { margin: 0; font-size: .88rem; line-height: 1.4; }
+
+/* curseurs de réglage */
+.dim-reglage { display: flex; flex-direction: column; gap: 0; min-width: 0; }
+.dim-reglage-l { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; font-size: .85rem; font-weight: 800; color: var(--ink-2); }
+.dim-reglage-l b { color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+.dim-reglage input[type="range"] { width: 100%; margin: 0; height: 30px; accent-color: var(--accent); touch-action: pan-y; }
+
+/* boutons à choix (segments) et interrupteurs */
+.dim-seg { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.dim-seg button { min-height: 44px; padding: 4px 12px; border: none; border-radius: 999px; background: var(--paper); color: var(--ink-2); font: 800 .85rem var(--font-sans); cursor: pointer; }
+.dim-seg button[aria-pressed="true"] { background: var(--cle-bg); color: var(--accent-ink); box-shadow: inset 0 0 0 2px var(--accent); }
+.dim-case { display: flex; align-items: center; gap: 8px; min-height: 36px; font-size: .88rem; cursor: pointer; }
+.dim-case input { width: 20px; height: 20px; accent-color: var(--accent); }
+
+/* flèches pour déplacer M au doigt (58 × 50 px) */
+.dim-fleches { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.dim-fleche { width: 58px; height: 50px; border: none; border-radius: 16px; background: var(--paper); color: var(--ink); font: 800 1.2rem var(--font-sans); cursor: pointer; box-shadow: inset 0 0 0 1.5px var(--paper-3); }
+.dim-fleche:hover { background: var(--paper-2); }
+.dim-fleche:disabled { opacity: .4; cursor: default; }
+.dim-fleches .btn-secondary, .dim-fleches .btn-primary { min-height: 50px; }
+
+/* défis « À essayer » */
+.dim-defis-puces { display: flex; flex-wrap: wrap; gap: 5px; }
+.dim-puce { width: 36px; height: 36px; border: none; border-radius: 50%; background: var(--paper); color: var(--ink); font: 800 .85rem var(--font-sans); cursor: pointer; padding: 0; }
+.dim-puce[aria-selected="true"] { background: var(--cle-bg); box-shadow: inset 0 0 0 2px var(--accent); color: var(--accent-ink); }
+.dim-puce.fait { background: var(--success-bg); color: var(--success-text); }
+.dim-puce.fait[aria-selected="true"] { box-shadow: inset 0 0 0 2px var(--success); }
+.dim-defi-t { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-size: .88rem; line-height: 1.4; }
+.dim-defi-t p { margin: 0; }
+.dim-ok { color: var(--success-text); }
+.dim-defis-bilan:empty { display: none; }
+
+/* bilan, démonstration une étape par ligne (modèle ET.demo) */
+.dim-bilan { display: flex; flex-direction: column; gap: 8px; font-size: .88rem; line-height: 1.4; }
+.dim-bilan .cle { margin: 0; padding: 8px 12px; }
+.dim-demo { margin: 0; padding: 6px 12px; border-left: 4px solid var(--cle-line); border-radius: 4px 12px 12px 4px; background: var(--paper); font-size: 1.02rem; line-height: 1.5; font-variant-numeric: tabular-nums; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.dim-demo p { margin: 0; padding: 3px 0; white-space: nowrap; }
+.dim-demo .dim-demo-suite { padding-left: 1.6em; }
+.dim-demo .dim-demo-com { white-space: normal; color: var(--ink-2); font-size: .88rem; padding-top: 6px; }
+.dim-demo .c { color: var(--accent-ink); font-weight: 800; }
+/* fraction : trait de la longueur du plus long terme */
+.dim-fr { display: inline-flex; flex-direction: column; align-items: stretch; text-align: center; vertical-align: middle; font-size: .92em; line-height: 1.15; margin: 0 2px; }
+.dim-fr > span:first-child { border-bottom: 1.5px solid currentColor; padding: 0 3px 1px; }
+.dim-fr > span:last-child { padding: 1px 3px 0; }
+
+/* tableau (maquette C) */
+.dim-defile { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.dim-tab { border-collapse: collapse; margin: 0 auto; font-variant-numeric: tabular-nums; font-size: .88rem; }
+.dim-tab th, .dim-tab td { border: 1px solid var(--paper-3); padding: 3px 8px; text-align: center; white-space: nowrap; }
+.dim-tab th { background: var(--paper); font-weight: 800; }
+.dim-tab tr.actuel td { background: var(--cle-bg); font-weight: 800; color: var(--accent-ink); }
+
+/* étiquettes à placer (maquette B) */
+.dim-etiquettes { display: flex; flex-wrap: wrap; gap: 6px; }
+.dim-etiq { min-height: 44px; padding: 4px 12px; border: none; border-radius: 999px; background: var(--sheet); box-shadow: inset 0 0 0 1.5px var(--paper-3); font: 700 .9rem var(--font-sans); color: var(--ink); cursor: grab; touch-action: none; white-space: nowrap; }
+.dim-sim .dim-etiq { touch-action: none; }
+.dim-etiq[aria-pressed="true"] { background: var(--cle-bg); box-shadow: inset 0 0 0 2px var(--accent); color: var(--accent-ink); }
+.dim-etiq.place { opacity: .35; cursor: default; }
+.dim-fantome { position: fixed; z-index: 3000; pointer-events: none; padding: 6px 12px; border-radius: 999px; background: var(--sheet); box-shadow: 0 6px 18px rgba(22,24,29,.22), inset 0 0 0 2px var(--accent); font: 700 .9rem var(--font-sans); color: var(--accent-ink); }
+
+/* lignes de démonstration qu'on fait apparaître une à une (maquette B) */
+.dim-etapes { display: flex; flex-direction: column; gap: 4px; }
+.dim-etape { padding: 4px 8px 4px 10px; border-left: 4px solid var(--paper-3); border-radius: 4px 10px 10px 4px; background: var(--paper); font-size: .98rem; line-height: 1.45; }
+.dim-etape.vue { border-left-color: var(--accent); }
+.dim-etape.vue.actuelle { background: var(--cle-bg); }
+.dim-etape small { display: block; font-size: .8rem; color: var(--ink-2); }
+.dim-etape .nw { white-space: nowrap; }
+
+/* écran d'ordinateur peu haut : tout se resserre */
+@media (min-width: 900px) and (max-height: 700px) {
+  .dim-bande { font-size: .84rem; }
+  .dim-reglage input[type="range"] { height: 26px; }
+  .dim-fleche { height: 44px; }
+  .dim-fleches .btn-secondary, .dim-fleches .btn-primary { min-height: 44px; }
+}
+
+/* téléphone : figure en haut, panneau à onglets dessous, dans l'écran */
+@media (max-width: 899px) {
+  .dim-page { padding: 64px 6px 6px; }
+  .dim-sim { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) 300px; height: calc(100vh - 70px); height: calc(100dvh - 70px); min-height: 600px; gap: 6px; }
+  .dim-scene { padding: 6px 6px; gap: 3px; }
+  .dim-bande { font-size: .76rem; gap: 0 10px; }
+  .dim-msg-in { padding: 4px 9px; font-size: .78rem; line-height: 1.3; }
+  .dim-panneau { padding: 6px 8px; gap: 6px; }
+  .dim-onglets button { min-height: 36px; font-size: .8rem; }
+  .dim-onglets button[data-tel] { display: block; }
+  .dim-onglets button[data-ordi] { display: none; }
+  .dim-defi-t, .dim-p, .dim-bilan { font-size: .8rem; }
+  .dim-reglage-l { font-size: .78rem; }
+  .dim-reglage input[type="range"] { height: 26px; }
+  .dim-case { min-height: 30px; font-size: .82rem; }
+  .dim-bloc { gap: 5px; }
+  .dim-fleche { height: 46px; }
+  .dim-demo { font-size: .9rem; padding: 3px 10px; line-height: 1.3; }
+  .dim-demo p { padding: 1px 0; }
+  .dim-bilan { gap: 4px; }
+  .dim-etape { font-size: .88rem; }
+  .dim-etape.ancienne { display: none; }
+  .dim-onglets.dim-5 button { font-size: .76rem; }
+}
+html.pe-actif .dim-page { padding-top: 8px; }
+html.pe-actif .app-topbar { display: none; }
+html.pe-actif .dim-sim { height: calc(100vh - 16px); height: calc(100dvh - 16px); }
+@media (prefers-reduced-motion: reduce) { .dim-sim * { transition: none !important; } }
