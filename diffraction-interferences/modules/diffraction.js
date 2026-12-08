@@ -1,11 +1,10 @@
 /* ============================================================
    Animation « diffraction par un obstacle » (module 1), sur un écran.
    Deux situations :
-     - Cuve à ondes (vue de dessus) : ondes planes arrivant sur une ouverture (fente) ou un obstacle
-       (fil) de largeur a ; surface de l'eau calculée par la somme des ondelettes (Huygens) ;
+     - Cuve à ondes (vue de dessus) : ondes planes arrivant sur une fente de largeur a ; surface de l'eau calculée par la somme des ondelettes (Huygens) ;
        a / λ de 0,25 à 20 ; droites à ±θ (θ ≈ λ / a) quand a > λ ;
      - Laser : montage vu de dessus (angle très agrandi), écran à D = 2,00 m, puis la figure vue de face
-       à l'échelle réelle (règle en mm) : tache centrale de largeur ℓ = 2d, θ = λ / a = d / D.
+       à l'échelle réelle (règle en mm) : tache centrale de largeur ℓ = 2d, θ = λ / a = tan θ = d / D.
        Fente, fil (même figure qu'une fente de même largeur) ou trou circulaire (tache d'Airy).
        Option lumière blanche. Mode « a à trouver » : a est caché, l'élève mesure ℓ avec A et B.
 
@@ -22,7 +21,7 @@
     const bilanHTML = `<div class="di-bilan">
       <div class="cle"><p>La <b>diffraction</b> est le changement de direction de propagation d'une onde qui rencontre une ouverture ou un obstacle, sans changement de longueur d'onde.</p>
         <p>Elle est d'autant plus marquée que la dimension a de l'ouverture est petite${NB}; elle est très importante quand a est de l'ordre de λ ou plus petit.</p></div>
-      <div class="cle"><p>Angle de diffraction (demi-angle de la tache centrale, en radian)${NB}:</p><p><b>θ${NB}=${NB}${fr('λ', 'a')}</b>${NB}et${NB}<b>θ${NB}=${NB}${fr('d', 'D')}</b> (petits angles), avec ℓ${NB}=${NB}2d la largeur de la tache centrale.</p></div>
+      <div class="cle"><p>Angle de diffraction (demi-angle de la tache centrale, en radian)${NB}:</p><p><b>θ${NB}=${NB}${fr('λ', 'a')}</b>${NB}et${NB}<b>θ${NB}=${NB}tan${NB}θ${NB}=${NB}${fr('d', 'D')}</b> (petits angles), avec ℓ${NB}=${NB}2d la largeur de la tache centrale.</p></div>
       <div class="cle"><p>Un fil donne la même figure qu'une fente de même largeur. En lumière blanche, les bords de la tache sont irisés${NB}: θ dépend de λ.</p></div></div>`;
     const C = DI.cadre(zone, {
       badge: 'MODULE 1 · ANIMATION', titre: 'Diffraction par un obstacle', cls: 'di-proj di-dm di-df',
@@ -78,21 +77,24 @@
     $('optBlanche').addEventListener('change', () => { motif = null; dessiner(); verifier(); });
     $('mode').querySelectorAll('button').forEach(b => { b.onclick = () => choisirMode(b.dataset.m); });
     $('obst').querySelectorAll('button').forEach(b => { b.onclick = () => choisirObst(b.dataset.o2); });
+    $('obst').hidden = true;   // départ en cuve à ondes : fente seulement
     function choisirMode(m) {
       mode = m;
       $('mode').querySelectorAll('button').forEach(c => c.setAttribute('aria-pressed', c.dataset.m === m ? 'true' : 'false'));
       $('reglCuve').hidden = m !== 'cuve'; $('reglLas').hidden = m !== 'laser';
-      if (m === 'cuve' && obst === 'trou') obst = 'fente';
+      // cuve à ondes : fente seulement (le fil et le trou ne sont proposés qu'avec le laser)
+      if (m === 'cuve') obst = 'fente';
       if (m === 'cuve' && cache) finTrouver();
       majObst(); lire(R.lire()); champ = null; motif = null; dessiner(); verifier();
     }
     function choisirObst(o) {
-      if (o === 'trou' && mode === 'cuve') choisirMode('laser');
+      if (o !== 'fente' && mode === 'cuve') choisirMode('laser');
       obst = o; majObst(); lire(R.lire()); champ = null; motif = null; dessiner(); verifier();
     }
     function majObst() {
       $('obst').querySelectorAll('button').forEach(c => c.setAttribute('aria-pressed', c.dataset.o2 === obst ? 'true' : 'false'));
       $('horsProg').hidden = obst !== 'trou';
+      $('obst').hidden = mode === 'cuve';
     }
 
     /* ---------- figure : canvas (eau) sous un SVG ---------- */
@@ -125,7 +127,7 @@
       if (!champ || champ.nx !== nx || champ.ny !== ny) {
         cv.width = nx; cv.height = ny;
         const re = new Float32Array(nx * ny), im = new Float32Array(nx * ny);
-        // ondelettes réparties sur la largeur a (ouverture pour la fente, obstacle pour le fil)
+        // ondelettes réparties sur la largeur a de l'ouverture
         const N = Math.max(12, Math.ceil(p.aC / p.lamC * 8)), dy = aP / N;
         for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
           const x = (i + 0.5) * cel, y = (j + 0.5) * cel, q = j * nx + i;
@@ -138,8 +140,7 @@
               const amp = Math.sqrt(1 / (lam * r)) * (1 + c) / 2 * dy, ph = k * r - Math.PI / 4;
               sr += amp * Math.cos(ph); si += amp * Math.sin(ph);
             }
-            if (obst === 'fente') { ur = sr; ui = si; }
-            else { ur = Math.cos(k * (x - g.xb)) - sr; ui = Math.sin(k * (x - g.xb)) - si; }
+            ur = sr; ui = si;
           }
           re[q] = ur; im[q] = ui;
         }
@@ -152,12 +153,10 @@
         d[4 * q] = c0[0] + (c1[0] - c0[0]) * u; d[4 * q + 1] = c0[1] + (c1[1] - c0[1]) * u; d[4 * q + 2] = c0[2] + (c1[2] - c0[2]) * u; d[4 * q + 3] = 255;
       }
       cv.getContext('2d').putImageData(img, 0, 0);
-      // paroi (fente) ou obstacle (fil)
+      // paroi percée d'une fente
       const ep = 10 * t, y1 = g.yc - aP / 2, y2 = g.yc + aP / 2;
-      if (obst === 'fente') {
-        svg('rect', { x: g.xb - ep, y: 0, width: ep, height: y1, fill: 'var(--ink)' }, S);
-        svg('rect', { x: g.xb - ep, y: y2, width: ep, height: g.H - y2, fill: 'var(--ink)' }, S);
-      } else svg('rect', { x: g.xb - ep, y: y1, width: ep, height: aP, fill: 'var(--ink)' }, S);
+      svg('rect', { x: g.xb - ep, y: 0, width: ep, height: y1, fill: 'var(--ink)' }, S);
+      svg('rect', { x: g.xb - ep, y: y2, width: ep, height: g.H - y2, fill: 'var(--ink)' }, S);
       // cote a
       const xa = g.xb - ep - 16 * t;
       fleche(xa, y1, xa, y2, 'var(--ink)', true);
@@ -244,7 +243,7 @@
           lams.forEach((nm, n) => {
             const u = Math.PI * p.a / (nm * 1e-9 * DL) * 1e-3;            // par mm
             const I = obst === 'trou' ? DI.airy(u * Math.hypot(x, y)) : DI.sinc2(u * x) * py;
-            const k = Math.pow(I, 0.5);
+            const k = DI.eclat(I);
             for (let c2 = 0; c2 < 3; c2++) col[c2] += rgbs[n][c2] * k * (blanche ? 255 / norme[c2] : 1);
           });
           img.data[q] = Math.min(255, col[0]); img.data[q + 1] = Math.min(255, col[1]); img.data[q + 2] = Math.min(255, col[2]); img.data[q + 3] = 255;
@@ -335,7 +334,7 @@
         if (Math.abs(rap - 0.5) < 0.04) diag = `Tu as pris ℓ pour d${NB}: d${NB}=${NB}${fr('ℓ', '2')}, donc a${NB}=${NB}${fr('2λD', 'ℓ')}.`;
         else if (Math.abs(rap - 2) < 0.1) diag = `d est la moitié de ℓ${NB}: a${NB}=${NB}${fr('λD', 'd')}${NB}=${NB}${fr('2λD', 'ℓ')}.`;
         else if (puiss !== 0 && Math.abs(Math.log10(rap) - puiss) < 0.03) diag = `L'ordre de grandeur est faux (facteur 10<sup>${String(puiss).replace('-', '−')}</sup>)${NB}: convertis λ et ℓ en mètres, puis donne a en µm (1${NB}µm${NB}=${NB}10<sup>−6</sup>${NB}m).`;
-        else diag = `Mesure ℓ entre les deux premières extinctions (A et B s'y arrêtent), puis θ${NB}=${NB}${fr('ℓ', '2D')} et a${NB}=${NB}${fr('λ', 'θ')}.`;
+        else diag = `Mesure ℓ entre les deux premières extinctions (A et B s'y arrêtent), puis tan${NB}θ${NB}=${NB}${fr('ℓ / 2', 'D')}, θ${NB}=${NB}tan${NB}θ (petit angle) et a${NB}=${NB}${fr('λ', 'θ')}.`;
         dire(`<b>Ce n'est pas ça.</b> ${diag}`);
       };
       z.querySelector('[data-a="fin"]').onclick = () => { const v = cache; finTrouver(); R.mettre('aL', v); lire(R.lire()); motif = null; dessiner(); };

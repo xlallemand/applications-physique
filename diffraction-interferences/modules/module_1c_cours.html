@@ -49,16 +49,18 @@ function etape1(c_) {
       <div class="cle"><p>θ = ${fr('λ', 'a')} = λ × ${fr('1', 'a')}${' '}: θ est <b>proportionnel</b> à 1/a.</p>
         <p>Le graphique θ = f(1/a) est une <b>droite qui passe par l'origine</b>, de coefficient directeur <b>λ</b>.</p></div>
       <p>C'est la même exploitation qu'une droite d'étalonnage (chapitre «${' '}Méthodes physiques d'analyse${' '}»)${' '}: la modélisation (régression linéaire à la calculatrice ou au tableur) donne une équation y = k x${' '}; on identifie k à λ.</p>
+      <p>Pour lire le coefficient directeur sur le graphique, on prend un point <b>de la droite</b> facile à lire (sur une graduation), <b>jamais un point de mesure</b>${' '}: les points de mesure ne sont pas exactement sur la droite.</p>
     </div>
     ${exemple(`<p>Avec un écran à D = 1,50 m, on a tracé θ = f(1/a)${' '}; la modélisation donne y = 6,3 × 10<sup>−7</sup> x. Quelle est la longueur d'onde du laser${' '}?</p>
       ${graphe(630, { eq: 'y = 6,3 × 10⁻⁷ x' })}
       ${demo(['θ = λ × ' + fr('1', 'a') + '  et  y = 6,3 × 10<sup>−7</sup> x', '> on identifie le coefficient directeur :', `λ = 6,3 × 10<sup>−7</sup> m = ${c('630 nm')}`])}`)}`);
-  const lam = hasard([520, 532, 600, 650]), pt = 2.0, th = lam * 1e-9 * pt * 1e4;
+  // points de mesure en dehors des graduations ; P, point de la droite choisi pour la lecture
+  const lam = hasard([520, 532, 600, 650]), pt = 2.0, th = lam * 1e-9 * pt * 1e4, mes = [0.3, 0.7, 1.2, 1.6, 2.3];
   c_.aToi(carte, [
-    { titre: 'Lire λ sur la droite', enonce: `<p>La droite θ = f(1/a) obtenue avec un laser passe par l'origine et par le point (1/a = ${fmt(pt)} × 10<sup>4</sup> m<sup>−1</sup>${' '}; θ = ${sci(th, 3)} rad).</p>${graphe(lam)}`,
+    { titre: 'Lire λ sur la droite', enonce: `<p>La droite θ = f(1/a) obtenue avec un laser passe par l'origine. Pour lire son coefficient directeur, on choisit sur la droite un point P facile à lire, qui n'est <b>pas un point de mesure</b>${' '}: P (1/a = ${fmt(pt, 1)} × 10<sup>4</sup> m<sup>−1</sup>${' '}; θ = ${sci(th, 3)} rad).</p>${graphe(lam, { pts: mes.map(x => [x, lam * 1e-9 * x * 1e7]), lu: [pt, th * 1e3] })}`,
       parties: [{ type: 'nombre', q: 'Calcule la longueur d\'onde du laser, en nm.', label: 'λ =', valeur: lam, rel: .01, signe: false, unite: 'nm' + CALC,
         diag: x => (proche(x, lam * 1e-9, .02) ? 'Ce résultat est en mètres : donne λ en nm (1 nm = 10<sup>−9</sup> m).' : proche(x, 1 / (lam * 1e-9), .02) || proche(x, 1e9 / lam, .02) ? 'Le coefficient directeur est θ ÷ (1/a), pas l\'inverse.' : 'λ est le coefficient directeur : θ ÷ (1/a).'),
-        solution: demo(['λ = ' + fr('θ', '1/a'), '= ' + fr(sci(th, 3), `${fmt(pt)} × 10<sup>4</sup>`), `= ${sci(lam * 1e-9, 2)} m`, `= ${c(lam + ' nm')}`]) }] },
+        solution: demo(['> coefficient directeur lu au point P de la droite :', 'λ = ' + fr('θ', '1/a'), '= ' + fr(sci(th, 3), `${fmt(pt, 1)} × 10<sup>4</sup>`), `= ${sci(lam * 1e-9, 2)} m`, `= ${c(lam + ' nm')}`]) }] },
     { titre: 'Autre laser', parties: [{ type: 'choix', q: 'Avec un laser de plus grande longueur d\'onde, la droite θ = f(1/a) :', colonne: true, melanger: false,
         options: [o('raide', 'est plus pentue'), o('moins', 'est moins pentue'), o('meme', 'ne change pas')], bonne: 'raide',
         indices: { moins: 'Le coefficient directeur est λ : il augmente.', meme: 'Le coefficient directeur est λ : il dépend du laser.' },
@@ -90,7 +92,8 @@ function etape2(c_) {
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
   c_.ajouter(carte, `<div class="cle"><p>θ = λ × ${fr('1', 'a')}${' '}: la droite θ = f(1/a) passe par l'origine, son coefficient directeur est <b>λ</b>.</p></div>
-    <div class="cle"><p>ℓ = 2λD × ${fr('1', 'a')}${' '}: coefficient directeur k = 2λD, donc λ = ${fr('k', '2D')}.</p></div>
+    <div class="cle"><p>ℓ = 2λD × ${fr('1', 'a')}${' '}: coefficient directeur k = 2λD, donc λ = ${fr('k', '2D')}.</p></div>
+    <div class="cle"><p>Coefficient directeur lu sur le graphique${' '}: avec un point de la droite facile à lire, jamais un point de mesure.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1d_cours.html">Cours suivant : lumière blanche et applications →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#droite">Fiche récapitulative</a></div>`);
   return carte;

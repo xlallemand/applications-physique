@@ -24,7 +24,7 @@
 (function () {
   'use strict';
   const DI = window.DI;
-  const { o, fmt, sci, fr, demo, CALC, figMontage, figTriangle, figTache, figDroite, figPort, figCorde, figCuve, figProfil, figEx12, figEx13, figCote, figAntireflet, figBulle } = DI;
+  const { o, fmt, sci, fr, demo, lignesTan, CALC, figMontage, figTriangle, figTache, figDroite, figPort, figCorde, figCuve, figProfil, figEx12, figEx13, figCote, figAntireflet, figBulle } = DI;
   const NB = '\u00a0';
   const c_ = h => `<span class="c">${h}</span>`;
   // fabriques de parties
@@ -138,14 +138,14 @@
           demo(['θ = ' + fr('λ', 'a'), '= ' + fr(`632,8 × ${P9}`, `50 × ${P6}`), `≈ ${c_('1,3 × 10<sup>−2</sup> rad')}`]),
           { diag: x => (proche(x, 1 / E3.th, .05) ? 'θ = λ / a : λ au numérateur.' : 'θ = λ / a, avec λ et a en mètres.') }),
       ] },
-    { id: '4', groupe: 'diff', titre: 'Largeur d\'une tache centrale', desc: 'θ = λ / a, θ = ℓ / (2D), influence de a et de D',
+    { id: '4', groupe: 'diff', titre: 'Largeur d\'une tache centrale', desc: 'θ = λ / a, θ = tan θ = ℓ / (2D), influence de a et de D',
       contexte: `<p>On réalise une figure de diffraction en éclairant une fente de largeur a à l'aide d'un faisceau laser de longueur d'onde λ dans le vide. Cette figure est obtenue sur un écran situé à une distance D de la fente.</p>${figMontage({ ell: true })}`,
       parties: [
         choix('1. Sur le schéma, ℓ est :', [['ell', 'la largeur de la tache centrale'], ['d', 'la demi-largeur de la tache centrale'], ['a', 'la largeur de la fente']], 'ell',
           '<p>ℓ est la largeur de la tache centrale (entre les deux premières extinctions) ; sa moitié est d = ℓ / 2.</p>'),
         choix('2. Quelle relation existe-t-il entre θ, λ et a ?', [['ok', 'θ = λ / a'], ['b', 'θ = a / λ'], ['c', 'θ = λ × a']], 'ok', '<p>θ = λ / a (θ en rad, λ et a en m).</p>'),
-        choix('3.a. L\'angle θ étant petit et exprimé en radian, θ ≈ tan θ. La relation entre ℓ, θ et D est :', [['ok', 'θ = ℓ / (2D)'], ['b', 'θ = ℓ / D'], ['c', 'θ = 2ℓ / D']], 'ok',
-          `${figTriangle({ ell: true })}${demo(['tan θ = ' + fr('ℓ / 2', 'D'), '> petit angle : tan θ ≈ θ', 'θ = ' + fr('ℓ', '2D')])}`),
+        choix('3.a. L\'angle θ étant petit et exprimé en radian, θ = tan θ. La relation entre ℓ, θ et D est :', [['ok', 'θ = tan θ = ℓ / (2D)'], ['b', 'θ = tan θ = ℓ / D'], ['c', 'θ = tan θ = 2ℓ / D']], 'ok',
+          `${figTriangle({ ell: true })}${demo(lignesTan('ℓ'))}`),
         choix('3.b. On en déduit la relation entre ℓ, λ, D et a :', [['ok', 'ℓ = 2λD / a'], ['b', 'ℓ = λD / a'], ['c', 'ℓ = 2aD / λ']], 'ok',
           demo([fr('λ', 'a') + ' = ' + fr('ℓ', '2D'), '⟺ ℓ = ' + fr('2λD', 'a')])),
         choix('4.a. La largeur de la fente double. La largeur de la tache centrale :', [['d2', 'est divisée par deux'], ['x2', 'double'], ['=', 'ne change pas']], 'd2', '<p>ℓ = 2λD / a : a au dénominateur ; si a double, ℓ est divisée par deux.</p>'),
@@ -159,11 +159,11 @@
       parties: [
         choix('1. Quel est le nom du phénomène observé ?', [['diff', 'la diffraction'], ['int', 'les interférences'], ['refr', 'la réfraction']], 'diff', '<p>La lumière s\'étale après la fente : c\'est la diffraction.</p>'),
         choix('2. Relation entre θ, λ et a :', [['ok', 'θ = λ / a'], ['b', 'θ = a / λ']], 'ok', '<p>θ = λ / a.</p>'),
-        scient('3. Exprime θ en fonction de D et ℓ (θ = ℓ / (2D), petit angle), puis calcule θ.', 'θ =', E5.th, 'rad',
-          demo(['tan θ = ' + fr('ℓ / 2', 'D') + ' ≈ θ (petit angle, en rad)', 'θ = ' + fr('ℓ', '2D'), '= ' + fr(`12,6 × ${P3}`, '2 × 2,00'), `= ${c_('3,15 × 10<sup>−3</sup> rad')}`]), { cs: 3 }),
+        scient('3. Exprime θ en fonction de D et ℓ (triangle rectangle, puis θ = tan θ pour un petit angle en radian), puis calcule θ.', 'θ =', E5.th, 'rad',
+          demo([...lignesTan('ℓ'), '= ' + fr(`12,6 × ${P3}`, '2 × 2,00'), `= ${c_('3,15 × 10<sup>−3</sup> rad')}`]), { cs: 3 }),
         nombre('4. Déduis-en la longueur d\'onde λ, en nm.', 'λ =', E5.lam * 1e9, 'nm',
           demo(['θ = ' + fr('λ', 'a') + ' ⟺ λ = a × θ', `= 0,200 × ${P3} × 3,15 × ${P3}`, `= 6,30 × 10<sup>−7</sup> m = ${c_('630 nm')}`]),
-          { diag: x => (proche(x, E5.lam * 1e9 * 2, .03) ? 'θ = ℓ / (2D) : n\'oublie pas le 2.' : 'λ = a × θ, avec a en mètres.') }),
+          { diag: x => (proche(x, E5.lam * 1e9 * 2, .03) ? 'tan θ = (ℓ / 2) / D : n\'oublie pas le 2.' : 'λ = a × θ, avec a en mètres.') }),
         nombre('5. Calcule l\'incertitude-type u(λ), en nm.', 'u(λ) =', E5.u * 1e9, 'nm',
           demo([`u(ℓ) = ${fr('0,2', '√3')} ≈ 0,12 mm ; u(D) = ${fr('2', '√3')} ≈ 1,2 cm`, `${fr('u(λ)', 'λ')} = √( (${fr('0,005', '0,200')})² + (${fr('0,115', '12,6')})² + (${fr('0,0115', '2,00')})² )`, '≈ 0,027', `u(λ) ≈ 0,027 × 630 ≈ ${c_('17 nm')}`]),
           { rel: .08, diag: x => (proche(x, 630 * Math.sqrt(Math.pow(0.025, 2) + Math.pow(0.2 / 12.6, 2) + Math.pow(0.01, 2)), .08) ? 'Les tolérances doivent d\'abord être divisées par √3.' : 'Calcule u(ℓ) et u(D) (tolérance / √3), puis la formule donnée.') }),
@@ -184,8 +184,8 @@
           figDroite({ pts: E6.x.map((x, j) => [x / 1e4, E6.l[j]]), k: E6.k * 1e4 * 1e3, xmax: 1.0, ymax: 20, fx: x => fmt(x), fy: y => fmt(y), xlab: '1/a (× 10⁴ m⁻¹)', ylab: 'ℓ (mm)' })),
         choix('2.b. Quelle relation peut-on écrire entre ces deux grandeurs ?', [['ok', 'ℓ = k × (1/a) : ℓ est proportionnelle à 1/a'], ['b', 'ℓ = k × a']], 'ok', '<p>Droite passant par l\'origine : ℓ est proportionnelle à 1/a, ℓ = k / a.</p>'),
         choix('3.a. Expression du demi-angle de diffraction θ en fonction de λ et a :', [['ok', 'θ = λ / a'], ['b', 'θ = a / λ']], 'ok', '<p>θ = λ / a.</p>'),
-        choix('3.b. Avec tan θ ≈ θ, le schéma donne tan θ = (ℓ / 2) / D, donc :', [['ok', 'λ / a = ℓ / (2D)'], ['b', 'λ / a = ℓ / D'], ['c', 'λ / a = 2ℓ / D']], 'ok',
-          demo(['tan θ = ' + fr('ℓ / 2', 'D') + ' = ' + fr('ℓ', '2D'), '> θ ≈ tan θ et θ = λ / a :', fr('λ', 'a') + ' = ' + fr('ℓ', '2D')])),
+        choix('3.b. Le schéma donne tan θ = (ℓ / 2) / D et, pour un petit angle en radian, θ = tan θ. Donc :', [['ok', 'λ / a = ℓ / (2D)'], ['b', 'λ / a = ℓ / D'], ['c', 'λ / a = 2ℓ / D']], 'ok',
+          demo([...lignesTan('ℓ'), '> et θ = λ / a :', fr('λ', 'a') + ' = ' + fr('ℓ', '2D')])),
         nombre(`3.c. La modélisation de la droite donne ℓ = k × ${fr('1', 'a')} avec k = ${sci(E6.k, 3)} m². Déduis-en λ, en nm.`, 'λ =', E6.lam * 1e9, 'nm',
           demo([fr('λ', 'a') + ' = ' + fr('ℓ', '2D') + ' ⟺ ℓ = 2λD × ' + fr('1', 'a'), '> donc k = 2λD :', 'λ = ' + fr('k', '2D'), '= ' + fr(sci(E6.k, 3), '2 × 1,50'), `≈ ${c_('6,4 × 10<sup>−7</sup> m ≈ 640 nm')}`, '> la correction lit k ≈ 2,0 × 10<sup>−6</sup> m² sur le graphique, soit λ ≈ 667 nm : même ordre de grandeur.']),
           { rel: .05, diag: x => (proche(x, E6.lam * 2e9, .05) ? 'k = 2λD : divise par 2D.' : proche(x, E6.lam, .05) ? 'Donne λ en nm.' : 'k = 2λD, donc λ = k / (2D).') }),

@@ -23,16 +23,13 @@ document.getElementById('fiche').innerHTML = `
   <div class="er-card"><span class="er-badge">MODULE 2 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Interférences et différence de marche</h2></div>
 
   <section class="er-card" id="marche">
-    <h3 class="cours-titre">Sources synchrones et différence de marche</h3>
+    <h3 class="cours-titre">Différence de marche et interférences</h3>
     <div class="cle"><p><b>Sources synchrones</b>${' '}: même fréquence, émission en même temps. Lumière${' '}: deux fentes éclairées par le même laser${' '}; son${' '}: deux haut-parleurs sur le même générateur.</p></div>
     <div class="cle"><p class="som-formule">δ = S<sub>2</sub>M − S<sub>1</sub>M</p><p>différence de marche (m), à comparer à λ.</p></div>
-    <div class="di-fiche-fig">${figChemins(1.5)}</div>
-  </section>
-
-  <section class="er-card" id="conditions">
-    <h3 class="cours-titre">Interférences constructives ou destructives</h3>
     <div class="cle"><p>Sources en phase, k entier relatif${' '}:</p><p><b>δ = kλ</b>${' '}: ondes en phase en M, interférences <b>constructives</b>${' '};</p><p><b>δ = (k + ½)λ</b>${' '}: opposition de phase, interférences <b>destructives</b>.</p></div>
-    <div class="som-fiche-figs deux">${figTemporel(1)}${figTemporel(0.5)}</div>
+    <div class="di-figs2 di-fiche-fig">
+      <div class="di-cas"><p class="di-cas-titre">Destructives : δ = 0,5λ</p>${figChemins(0.5)}${figTemporel(0.5)}</div>
+      <div class="di-cas"><p class="di-cas-titre">Constructives : δ = λ</p>${figChemins(1)}${figTemporel(1)}</div></div>
   </section>
 
   <section class="er-card" id="young">
@@ -40,7 +37,7 @@ document.getElementById('fiche').innerHTML = `
     <div class="cle"><p>Cuve à ondes${' '}: lignes agitées (constructives) et lignes immobiles (destructives).</p>
       <p>Fentes d'Young${' '}: franges brillantes (constructives) et sombres (destructives), dans la tache de diffraction d'une fente.</p></div>
     <div class="som-fiche-figs deux">${figCuve({ flotteurs: false })}${figYoung()}</div>
-    <div class="di-fiche-fig">${figFranges({ n: 14 })}</div>
+    <div class="di-fiche-fig">${figFranges()}</div>
   </section>
 
   <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_2a_cours.html">Revoir le cours</a>

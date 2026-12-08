@@ -72,6 +72,7 @@ function etape2(c_) {
       <div class="di-hp">${horsProg}</div>
       <p><b>Figure très importante</b>${' '}: δ est proportionnel à x. Aux franges brillantes, δ = kλ (k = …, −1, 0, 1, 2…)${' '}; aux franges sombres, δ = (k + ½)λ. Deux franges brillantes consécutives sont séparées de i${' '}; une frange brillante et la frange sombre voisine, de i / 2.</p>
       ${figImportant()}
+      <div class="er-actions"><a class="btn-secondary" style="text-decoration:none" href="module_3_simulation.html#raisonner">Poser les étiquettes δ sur les franges dans le simulateur →</a></div>
     </div>
     ${exemple(`<p>a = 0,50 mm, D = 2,00 m, λ = 650 nm. Calcule δ au point M d'abscisse x = 5,2 mm, puis donne la nature de la frange.</p>
       ${demo(['δ = ' + fr('a x', 'D'), '= ' + fr('0,50 × 10<sup>−3</sup> × 5,2 × 10<sup>−3</sup>', '2,00'), '= 1,3 × 10<sup>−6</sup> m', fr('δ', 'λ') + ' = ' + fr('1,3 × 10<sup>−6</sup>', '650 × 10<sup>−9</sup>') + ' = 2', `donc δ = 2λ : ${c('frange brillante (k = 2)')}`])}`)}`);
@@ -94,6 +95,7 @@ function etape3(c_) {
   const carte = c_.carte('3. Savoir en déduire l\'interfrange');
   c_.ajouter(carte, `<div class="cours-bloc">
       <p>On combine δ = a x / D (position sur l'écran) avec les conditions d'interférences et la figure très importante. Plusieurs questions mènent à i = λD / a.</p>
+      <div class="er-actions"><a class="btn-secondary" style="text-decoration:none" href="module_3_simulation.html#raisonner">Établir la relation pas à pas dans le simulateur →</a></div>
     </div>
     ${exemple(`<p><b>Exemple 1 : la k-ième frange brillante.</b> Elle est à l'abscisse x = k i et la différence de marche y vaut δ = kλ.</p>
       ${demo(['δ = ' + fr('a x', 'D'), '> à la k-ième frange brillante, δ = kλ et x = k i :', 'kλ = ' + fr('a × k i', 'D'), '> on divise par k :', 'λ = ' + fr('a i', 'D'), `⟺ ${c('i = ' + fr('λD', 'a'))}`])}`)}`);

@@ -12,7 +12,9 @@
    DI.figTriangle(o)     triangle rectangle θ, D, d (tan θ = d / D) ; o.ell : côté ℓ / 2
    DI.figTache(type, o)  figure sur l'écran, vue de face : 'fente' (taches alignées), 'trou' (anneaux) ;
                          o = { nm (couleur), blanche (lumière blanche), largeur (px) }
-   DI.figDroite(o)       graphique y = f(1/a) : points et droite passant par l'origine
+   DI.figDroite(o)       graphique y = f(1/a) : points et droite passant par l'origine ;
+                         o.lu = [x, y] : point de la droite choisi pour lire le coefficient directeur
+                         (jamais un point de mesure), repéré par un rond et ses pointillés vers les axes
                          o = { pts: [[x, y]], k (coefficient), xmax, ymax, nomY, uniteY, xlab, ylab, eq }
    DI.figPort()          houle diffractée par l'entrée d'un port (ex. 2)
    DI.figOnde(o)         cuve à ondes : ondes planes qui passent par une ouverture (a ≫ λ ou a ≈ λ)
@@ -35,7 +37,7 @@
 (function () {
   'use strict';
   const DI = window.DI;
-  const { fl, txt, svg, COUL, ENCRE, ENCRE2, ENCRE3, f1, POLICE, rgbLambda, sinc2, airy } = DI;
+  const { fl, txt, svg, COUL, ENCRE, ENCRE2, ENCRE3, f1, POLICE, rgbLambda, sinc2, airy, eclat, eclatFranges } = DI;
   const NB = '\u00a0';
   const path = (pts, o) => `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + f1(p[0]) + ',' + f1(p[1])).join('')}" fill="${o.fill || 'none'}" stroke="${o.c || ENCRE}" stroke-width="${o.ep || 2}"${o.tirets ? ' stroke-dasharray="5 4"' : ''}${o.op ? ` opacity="${o.op}"` : ''} stroke-linejoin="round"/>`;
   // nom avec indice (texte SVG)
@@ -116,11 +118,11 @@
     const I = (u, nm) => type === 'trou' ? airy(u * 12 * 650 / nm) : sinc2(u * 14 * 650 / nm);
     let s, aria;
     if (type === 'trou') {
-      const n = Math.min(220, W), url = disque(n, r => { const v = o.blanche ? blanc((u, nm) => Math.pow(I(u, nm), .45), r) : rgb.map(c => c * Math.pow(I(r, o.nm), .45)); return v; });
+      const n = Math.min(220, W), url = disque(n, r => { const v = o.blanche ? blanc((u, nm) => eclat(I(u, nm)), r) : rgb.map(c => c * eclat(I(r, o.nm))); return v; });
       s = `<rect x="0" y="0" width="${W}" height="${n}" rx="10" fill="#111"/><image href="${url}" x="${(W - n) / 2}" y="0" width="${n}" height="${n}"/>`;
       return svg(W, n, s, 'Écran vu de face : tache centrale ronde entourée d’anneaux (diffraction par une ouverture circulaire).', 'di-fig-moyenne');
     }
-    const url = bande(W, u => (o.blanche ? blanc((x, nm) => Math.pow(I(x, nm), .45), u) : rgb.map(c => c * Math.pow(I(u, o.nm), .45))));
+    const url = bande(W, u => (o.blanche ? blanc((x, nm) => eclat(I(x, nm)), u) : rgb.map(c => c * eclat(I(u, o.nm)))));
     s = `<rect x="0" y="0" width="${W}" height="60" rx="10" fill="#111"/><image href="${url}" x="0" y="18" width="${W}" height="24" preserveAspectRatio="none"/>`;
     aria = 'Écran vu de face : tache centrale allongée, deux fois plus large que les taches secondaires, alignées de part et d’autre (fente ou fil).';
     return svg(W, 60, s, aria, 'di-fig-moyenne');
@@ -137,6 +139,12 @@
     s += txt(X0 + LX + 14, Y0 + 34, o.xlab, { a: 'end', t: 13, c: ENCRE }) + txt(X0 + 6, Y0 - LY - 8, o.ylab, { t: 13, c: ENCRE });
     if (o.k) s += ligne(px(0), py(0), px(o.xmax), py(o.k * o.xmax), COUL.s2, 2.2);
     o.pts.forEach(p => { s += `<path d="M${f1(px(p[0]) - 5)},${f1(py(p[1]) - 5)} l10,10 m0,-10 l-10,10" stroke="${ENCRE}" stroke-width="2"/>`; });
+    // point lu sur la droite : pointillés vers les deux axes, rond, nom
+    if (o.lu) {
+      const [xl, yl] = o.lu;
+      s += ligne(px(xl), Y0, px(xl), py(yl), COUL.angle, 1.6, '5 4') + ligne(X0, py(yl), px(xl), py(yl), COUL.angle, 1.6, '5 4');
+      s += `<circle cx="${f1(px(xl))}" cy="${f1(py(yl))}" r="6" fill="#fff" stroke="${COUL.angle}" stroke-width="2.6"/>` + txt(px(xl) - 10, py(yl) - 10, 'P', { a: 'end', t: 15, g: 800, c: COUL.angle });
+    }
     if (o.eq) s += `<rect x="${X0 + 14}" y="${Y0 - LY + 4}" width="${o.eq.length * 7.6 + 16}" height="24" rx="6" fill="#fff" stroke="${COUL.s2}"/>` + txt(X0 + 22, Y0 - LY + 21, o.eq, { t: 14, g: 700, c: COUL.s2 });
     return svg(W, H, s, o.aria || 'Points de mesure alignés sur une droite qui passe par l’origine.', 'di-fig-moyenne');
   }
@@ -174,17 +182,20 @@
     o = o || {};
     const W = 460, H = 270, S1 = [60, 70], S2 = [60, 230], M = [410, 110], lam = 46;
     const L1 = Math.hypot(M[0] - S1[0], M[1] - S1[1]), L2 = Math.hypot(M[0] - S2[0], M[1] - S2[1]);
-    // longueur d'onde dessinée : S1M contient n1 longueurs d'onde, S2M en contient n1 + r
-    const n1 = L1 / lam, l2 = L2 / (n1 + r);
-    const onde = (A, L, l, c) => { const ux = (M[0] - A[0]) / L, uy = (M[1] - A[1]) / L, p = []; for (let k = 0; k <= 160; k++) { const u = L * k / 160, v = 14 * Math.sin(2 * Math.PI * (u - L) / l); p.push([A[0] + ux * u - uy * v, A[1] + uy * u + ux * v]); } return path(p, { c, ep: 2.4 }); };
+    // longueur d'onde dessinée : S1M contient n1 longueurs d'onde (entier : l'onde de S1 arrive en M
+    // avec la même phase qu'au départ), S2M en contient n1 + r
+    const n1 = Math.round(L1 / lam), l1 = L1 / n1, l2 = L2 / (n1 + r);
+    // élongation comptée depuis la source : les deux sources émettent en phase (même départ),
+    // les ondes arrivent en M décalées de r longueurs d'onde
+    const onde = (A, L, l, c) => { const ux = (M[0] - A[0]) / L, uy = (M[1] - A[1]) / L, p = []; for (let k = 0; k <= 200; k++) { const u = L * k / 200, v = 14 * Math.sin(2 * Math.PI * u / l); p.push([A[0] + ux * u - uy * v, A[1] + uy * u + ux * v]); } return path(p, { c, ep: 2.4 }); };
     let s = ligne(S1[0], S1[1], M[0], M[1], ENCRE3, 1.2, '4 4') + ligne(S2[0], S2[1], M[0], M[1], ENCRE3, 1.2, '4 4');
     // δ : la portion en plus sur S2M, depuis S2
     if (Math.abs(r) > .01) {
       const ux = (M[0] - S2[0]) / L2, uy = (M[1] - S2[1]) / L2, d = r * l2;
-      s += ligne(S2[0], S2[1], S2[0] + ux * d, S2[1] + uy * d, COUL.fond, 18);
-      s += txt(S2[0] + ux * d / 2 + 6, S2[1] + uy * d / 2 + 30, 'δ', { t: 18, g: 800, c: COUL.s2 });
+      s += `<line x1="${S2[0]}" y1="${S2[1]}" x2="${f1(S2[0] + ux * d)}" y2="${f1(S2[1] + uy * d)}" stroke="var(--med-or)" stroke-width="20" opacity=".75"/>`;   // même couleur que dans l'animation
+      s += txt(S2[0] + ux * d / 2 + 6, S2[1] + uy * d / 2 + 32, `δ${NB}=${NB}${DI.rLambda(r)}`, { t: 17, g: 800, c: COUL.s2 });
     }
-    s += onde(S1, L1, lam, COUL.s1) + onde(S2, L2, l2, COUL.s2);
+    s += onde(S1, L1, l1, COUL.s1) + onde(S2, L2, l2, COUL.s2);
     s += `<circle cx="${S1[0]}" cy="${S1[1]}" r="6" fill="${ENCRE}"/><circle cx="${S2[0]}" cy="${S2[1]}" r="6" fill="${COUL.s2}"/><circle cx="${M[0]}" cy="${M[1]}" r="6" fill="${ENCRE}"/>`;
     s += nomI(S1[0] - 18, S1[1] + 6, 'S', '1') + nomI(S2[0] - 18, S2[1] + 6, 'S', '2', { c: COUL.s2 }) + txt(M[0] + 12, M[1] + 6, 'M', { t: 16, g: 800, c: ENCRE });
     return svg(W, H, s, `Les deux ondes le long de S₁M et de S₂M${NB}; sur S₂M, une portion d’onde en plus${NB}: la différence de marche δ${NB}=${NB}${DI.rLambda(r)}.`, 'di-fig-moyenne');
@@ -248,22 +259,32 @@
 
   /* ---------- Franges vues de face (fentes d'Young) ---------- */
   function figFranges(o) {
-    o = Object.assign({ nm: 650, n: 14, env: 2.6, marque: null, largeur: 460 }, o);
+    // n : interfranges sur toute la largeur ; env : enveloppe de diffraction (π / env : premier zéro, en unités de demi-largeur)
+    o = Object.assign({ nm: 650, n: 20, env: 7, marque: null, largeur: 460 }, o);
     const W = o.largeur, rgb = rgbLambda(o.nm), H = o.marque ? 100 : 60;
     // u de −1 à 1 couvre n interfranges ; enveloppe de diffraction : sinc²
-    const I = u => Math.pow(Math.cos(Math.PI * u * o.n / 2), 2) * sinc2(u * o.env);
-    const url = bande(W, u => rgb.map(c => c * Math.pow(I(u), .5)));
+    const k = u => eclatFranges(Math.pow(Math.cos(Math.PI * u * o.n / 2), 2), sinc2(u * o.env));
+    const url = bande(W, u => rgb.map(c => c * k(u)));
     let s = `<rect x="0" y="0" width="${W}" height="60" rx="10" fill="#111"/><image href="${url}" x="0" y="14" width="${W}" height="32" preserveAspectRatio="none"/>`;
     const iPx = W / o.n, xk = k => W / 2 + k * iPx;
     if (o.marque === 'i') s += ligne(xk(1), 50, xk(1), 72, ENCRE2, 1.2, '3 3') + ligne(xk(2), 50, xk(2), 72, ENCRE2, 1.2, '3 3') + fl(xk(1), 70, xk(2), 70, ENCRE, { double: true, ep: 1.6, lt: 7 }) + txt((xk(1) + xk(2)) / 2, 92, 'i', { a: 'middle', t: 17, g: 800, c: ENCRE });
     if (o.marque === 'plusieurs') s += ligne(xk(-3), 50, xk(-3), 72, ENCRE2, 1.2, '3 3') + ligne(xk(2), 50, xk(2), 72, ENCRE2, 1.2, '3 3') + fl(xk(-3), 70, xk(2), 70, ENCRE, { double: true, ep: 1.6, lt: 7 }) + txt((xk(-3) + xk(2)) / 2, 92, '5 i', { a: 'middle', t: 17, g: 800, c: ENCRE });
+    if (o.marque === 'ii') {
+      // i au-dessus entre deux franges brillantes (k = 1 et 2), au-dessous entre deux franges sombres
+      const h = 50, b = `<g transform="translate(0 ${h})">${s}</g>`;
+      let m = ligne(xk(1), 14, xk(1), h + 14, ENCRE2, 1.2, '3 3') + ligne(xk(2), 14, xk(2), h + 14, ENCRE2, 1.2, '3 3') + fl(xk(1), 22, xk(2), 22, ENCRE, { double: true, ep: 1.6, lt: 7 });
+      m += txt((xk(1) + xk(2)) / 2, 14, 'i', { a: 'middle', t: 17, g: 800, c: ENCRE }) + txt(xk(2) + 10, 27, 'entre deux franges brillantes', { t: 12, c: ENCRE });
+      m += ligne(xk(-2.5), h + 46, xk(-2.5), h + 86, ENCRE2, 1.2, '3 3') + ligne(xk(-1.5), h + 46, xk(-1.5), h + 86, ENCRE2, 1.2, '3 3') + fl(xk(-2.5), h + 78, xk(-1.5), h + 78, ENCRE, { double: true, ep: 1.6, lt: 7 });
+      m += txt((xk(-2.5) + xk(-1.5)) / 2, h + 100, 'i', { a: 'middle', t: 17, g: 800, c: ENCRE }) + txt(xk(-1.5) + 10, h + 83, 'entre deux franges sombres', { t: 12, c: ENCRE });
+      return svg(W, h + 106, b + m, 'Écran vu de face : franges brillantes et sombres régulièrement espacées, à l’intérieur de la tache de diffraction (taches latérales plus faibles de part et d’autre) ; l’interfrange i sépare deux franges brillantes consécutives, et aussi deux franges sombres consécutives.', 'di-fig-large');
+    }
     return svg(W, H, s, 'Écran vu de face : franges brillantes et sombres régulièrement espacées, à l’intérieur de la tache de diffraction.', 'di-fig-large');
   }
 
   /* ---------- Trous d'Young ---------- */
   function figTrous() {
     const n = 220, rgb = rgbLambda(650);
-    const url = disque(n, (r, x) => { const I = airy(r * 9) * Math.pow(Math.cos(Math.PI * x * 3.5), 2); return rgb.map(c => c * Math.pow(I, .45)); });
+    const url = disque(n, (r, x) => { const k = eclatFranges(Math.pow(Math.cos(Math.PI * x * 3.5), 2), airy(r * 9)); return rgb.map(c => c * k); });
     return svg(260, n, `<rect x="0" y="0" width="260" height="${n}" rx="10" fill="#111"/><image href="${url}" x="20" y="0" width="${n}" height="${n}"/>`, 'Trous d’Young : des franges rectilignes à l’intérieur d’une tache ronde (diffraction par chaque trou).', 'di-fig-petite');
   }
 
@@ -369,13 +390,22 @@
 
   /* ---------- Ex. 16 : film de savon ---------- */
   function figBulle() {
-    const W = 380, H = 190;
-    let s = `<path d="M10,120 Q190,70 370,120 L370,150 Q190,100 10,150 Z" fill="#e6ecf9" stroke="${ENCRE2}" stroke-width="1.5"/>`;
-    s += txt(20, 60, 'air', { t: 13, c: ENCRE }) + txt(20, 176, 'air', { t: 13, c: ENCRE }) + txt(250, 140, 'milieu d’indice n', { t: 13, c: ENCRE });
-    s += fl(120, 20, 180, 96, ENCRE, { ep: 2, lt: 9 }) + fl(180, 96, 230, 30, ENCRE, { ep: 2, lt: 9 }) + ligne(180, 96, 196, 124, ENCRE, 2) + fl(196, 124, 250, 40, ENCRE, { ep: 2, lt: 9 });
-    s += txt(110, 16, 'lumière incidente', { a: 'end', t: 12, c: ENCRE2 }) + txt(256, 36, 'lumière réfléchie', { t: 12, c: ENCRE2 });
-    s += fl(352, 110, 352, 142, ENCRE, { double: true, ep: 1.4, lt: 6 }) + txt(362, 132, 'e', { t: 15, g: 800, c: ENCRE });
-    return svg(W, H, s, 'Film de savon d’épaisseur e et d’indice n entre deux couches d’air : la lumière est réfléchie sur la face supérieure et sur la face inférieure du film ; les deux ondes réfléchies interfèrent.', 'di-fig-moyenne');
+    // portion du film (plane), épaisseur très agrandie ; réfraction calculée (incidence 48°, n = 1,33)
+    const W = 400, H = 200, y1 = 104, y2 = 154, e = y2 - y1, n = 1.33;
+    const ai = 48 * Math.PI / 180, ar = Math.asin(Math.sin(ai) / n), L = 120;
+    const A = [150, y1], B = [A[0] + e * Math.tan(ar), y2], C = [B[0] + e * Math.tan(ar), y1];
+    const dx = L * Math.sin(ai), dy = L * Math.cos(ai);                     // direction des rayons dans l'air
+    let s = `<rect x="14" y="${y1}" width="${W - 28}" height="${e}" fill="#e6ecf9" stroke="${ENCRE2}" stroke-width="1.5"/>`;
+    s += txt(20, 40, 'air', { t: 13, c: ENCRE }) + txt(20, H - 10, 'air', { t: 13, c: ENCRE }) + txt(22, y1 + 30, 'film d’indice n', { t: 13, c: ENCRE });
+    s += ligne(A[0], y1 - 46, A[0], y1 + 20, ENCRE3, 1.2, '4 4');                               // normale en A
+    s += fl(A[0] - dx, y1 - dy, A[0], A[1], ENCRE, { ep: 2, lt: 9 });                            // rayon incident
+    s += fl(A[0], A[1], A[0] + dx, y1 - dy, ENCRE, { ep: 2, lt: 9 });                            // rayon 1 : réfléchi en A
+    s += ligne(A[0], A[1], B[0], B[1], ENCRE, 2) + ligne(B[0], B[1], C[0], C[1], ENCRE, 2);       // aller-retour dans le film
+    s += fl(C[0], C[1], C[0] + dx, y1 - dy, ENCRE, { ep: 2, lt: 9 });                            // rayon 2 : réfracté en sortie, parallèle au rayon 1
+    s += txt(A[0] + dx + 6, y1 - dy + 6, '1', { t: 15, g: 800, c: ENCRE }) + txt(C[0] + dx + 6, y1 - dy + 6, '2', { t: 15, g: 800, c: ENCRE });
+    s += txt(A[0] - dx - 4, y1 - dy - 8, 'lumière incidente', { t: 12, c: ENCRE2 }) + txt((A[0] + C[0]) / 2 + dx, 12, 'rayons réfléchis parallèles', { a: 'middle', t: 12, c: ENCRE2 });
+    s += fl(W - 40, y1, W - 40, y2, ENCRE, { double: true, ep: 1.4, lt: 6 }) + txt(W - 32, (y1 + y2) / 2 + 6, 'e', { t: 16, g: 800, c: ENCRE });
+    return svg(W, H, s, 'Film de savon d’épaisseur e et d’indice n entre deux couches d’air : le rayon 1 est réfléchi sur la face supérieure ; le rayon 2 entre dans le film, se réfléchit sur la face inférieure et ressort par réfraction, parallèle au rayon 1. Le rayon 2 a parcouru un chemin plus long : les deux rayons interfèrent.', 'di-fig-moyenne');
   }
 
   Object.assign(DI, { figMontage, figTriangle, figTache, figDroite, figPort, figOnde, figChemins, figTemporel, figCuve, figYoung, figFranges, figTrous, figCote, figImportant, figProfil, figCorde, figEx12, figEx13, figAntireflet, figBulle });

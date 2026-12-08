@@ -29,8 +29,9 @@
 /* ============================================================
    Cours 3c : couleurs interférentielles et applications.
    1. Lumière blanche : i = λD / a dépend de λ ; frange centrale blanche,
-      franges irisées ; bulle de savon (deux rayons réfléchis qui
-      interfèrent, couleur selon l'épaisseur) ; « À toi ».
+      franges irisées ; bulle de savon : les deux rayons réfléchis n'ont pas
+      suivi le même chemin (différence de marche), ressortent parallèles et
+      interfèrent dans l'œil ; couleur selon l'épaisseur ; « À toi ».
    2. Applications : couche antireflet (interférences destructives entre
       les rayons réfléchis), casques antibruit, mesures nanométriques ;
       « À toi ».
@@ -44,8 +45,11 @@ function etape1(c_) {
   c_.ajouter(carte, `<div class="cours-bloc">
       <p>En lumière blanche, chaque radiation donne ses franges, avec son interfrange i = λD / a${' '}: les franges du rouge sont plus espacées que celles du bleu. Au centre (δ = 0 pour toutes les couleurs), la frange est <b>blanche</b>${' '}; de part et d'autre, les franges sont <b>colorées</b>, puis se brouillent.</p>
       <div class="di-figs2">${figFranges({ nm: 450, n: 14 })}${figFranges({ nm: 650, n: 14 })}</div>
-      <div class="cle"><p><b class="cle-titre">Bulle de savon.</b> La lumière est réfléchie sur les deux faces du film de savon (d'épaisseur e)${' '}: les deux rayons réfléchis interfèrent dans l'œil. Pour une épaisseur donnée, certaines radiations sont éteintes (destructives), d'autres renforcées${' '}: le film paraît coloré, et la couleur change avec l'épaisseur.</p></div>
+      <div class="cle"><p><b class="cle-titre">Bulle de savon.</b> La lumière est réfléchie sur les deux faces du film de savon (d'épaisseur e)${' '}: le rayon 1 sur la face du dessus, le rayon 2 sur la face du dessous.</p></div>
       ${figBulle()}
+      <ul class="er-liste"><li>Les deux rayons n'ont <b>pas suivi le même chemin</b>${' '}: le rayon 2 a fait un aller-retour dans le film. Il y a une <b>différence de marche</b> entre eux.</li>
+        <li>En ressortant du film (réfraction), le rayon 2 est <b>parallèle</b> au rayon 1. L'œil fait converger ces rayons parallèles au même point de la rétine${' '}: ils s'y superposent et <b>interfèrent dans l'œil</b>.</li>
+        <li>La différence de marche dépend de l'épaisseur e${' '}: pour une épaisseur donnée, certaines radiations sont éteintes (destructives), d'autres renforcées. Le film paraît coloré, et la couleur change avec l'épaisseur.</li></ul>
     </div>
     ${exemple('<p>Le film de savon est fait de molécules à tête hydrophile et à queue hydrophobe, qui emprisonnent une fine couche d\'eau. En s\'écoulant, il s\'amincit en haut : les couleurs défilent, jusqu\'à une zone noire quand l\'épaisseur devient très petite.</p>')}`);
   c_.aToi(carte, [
@@ -61,7 +65,7 @@ function etape1(c_) {
 function etape2(c_) {
   const carte = c_.carte('2. Applications');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p><b class="cle-titre">Couche antireflet.</b> Une couche mince déposée sur un verre réfléchit deux rayons (sur ses deux faces). On choisit son épaisseur pour que ces rayons soient en opposition de phase${' '}: interférences <b>destructives</b>, la lumière n'est presque plus réfléchie.</p></div>
+      <div class="cle"><p><b class="cle-titre">Couche antireflet.</b> Une couche mince déposée sur un verre réfléchit deux rayons (sur ses deux faces), qui n'ont pas suivi le même chemin${' '}: le rayon 2 a fait un aller-retour dans la couche (différence de marche). On choisit son épaisseur pour que ces rayons soient en opposition de phase${' '}: interférences <b>destructives</b>, la lumière n'est presque plus réfléchie.</p></div>
       ${figAntireflet()}
       <div class="cle"><p><b class="cle-titre">Casques antibruit.</b> Un micro capte le bruit${' '}; le casque émet une onde en opposition de phase${' '}: interférences destructives au niveau de l'oreille.</p></div>
       <div class="cle"><p><b class="cle-titre">Mesures de très petites distances.</b> Un déplacement d'une demi-longueur d'onde fait passer d'une frange brillante à une frange sombre${' '}: on mesure des distances de l'ordre du nanomètre (interféromètres).</p></div>

@@ -33,14 +33,15 @@ document.getElementById('fiche').innerHTML = `
   <section class="er-card" id="angle">
     <h3 class="cours-titre">Angle de diffraction</h3>
     <div class="cle"><p class="som-formule">θ = ${fr('λ', 'a')}</p><p>θ en rad${' '}; λ et a en m. À connaître.</p></div>
-    <div class="cle"><p class="som-formule">θ = ${fr('d', 'D')} = ${fr('ℓ', '2D')}</p><p>petits angles (tan θ ≈ θ en rad)${' '}; d demi-largeur et ℓ = 2d largeur de la tache centrale, D distance objet-écran. À savoir retrouver. D'où ℓ = ${fr('2λD', 'a')}.</p></div>
+    <div class="cle"><p class="som-formule">θ = tan θ = ${fr('d', 'D')} = ${fr('ℓ', '2D')}</p><p>petits angles (θ = tan θ en rad)${' '}; d demi-largeur et ℓ = 2d largeur de la tache centrale, D distance objet-écran. À savoir retrouver. D'où ℓ = ${fr('2λD', 'a')}.</p></div>
     <div class="som-fiche-figs deux">${figMontage()}${figTriangle()}</div>
   </section>
 
   <section class="er-card" id="droite">
     <h3 class="cours-titre">Exploiter une droite θ = f(1/a)</h3>
     <div class="cle"><p>θ = λ × ${fr('1', 'a')}${' '}: droite passant par l'origine, coefficient directeur <b>λ</b>.</p>
-      <p>ℓ = 2λD × ${fr('1', 'a')}${' '}: coefficient directeur k = 2λD, donc λ = ${fr('k', '2D')}.</p></div>
+      <p>ℓ = 2λD × ${fr('1', 'a')}${' '}: coefficient directeur k = 2λD, donc λ = ${fr('k', '2D')}.</p>
+      <p>Coefficient directeur lu sur le graphique${' '}: avec un point de la droite facile à lire, <b>jamais un point de mesure</b>.</p></div>
   </section>
 
   <section class="er-card" id="blanche">

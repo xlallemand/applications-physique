@@ -30,15 +30,15 @@
    Cours 1b : angle de diffraction.
    1. θ = λ / a (à connaître), unités ; exemple : 532 nm, 0,10 mm →
       θ = 5,32 × 10⁻³ rad ; « À toi » : θ, puis a.
-   2. θ = d / D pour de petits angles (à savoir retrouver) : triangle,
-      tan θ = d / D, tan θ ≈ θ (tan 0,3 = 0,309 ; tan 0,2 = 0,203 ;
+   2. θ = tan θ = d / D pour de petits angles (à savoir retrouver) : triangle,
+      tan θ = d / D, θ = tan θ (tan 0,3 = 0,309 ; tan 0,2 = 0,203 ;
       tan 0,1 = 0,1003) ; application 2 du cours : 650 nm, D = 2,00 m,
       ℓ = 1,7 cm → θ = 4,25 × 10⁻³ rad, a ≈ 1,5 × 10⁻⁴ m ;
       « À toi » : ℓ à partir de a, puis a à partir de ℓ.
    Valeurs vérifiées par un script.
    ============================================================ */
 const { exemple, hasard } = COURS;
-const { fmt, sci, proche, fr, demo, CALC, figMontage, figTriangle } = DI;
+const { fmt, sci, proche, fr, demo, lignesTan, CALC, figMontage, figTriangle } = DI;
 const c = h => `<span class="c">${h}</span>`;
 
 /* ---------- 1. θ = λ / a ---------- */
@@ -68,32 +68,32 @@ function etape1(c_) {
   return carte;
 }
 
-/* ---------- 2. θ = d / D ---------- */
+/* ---------- 2. θ = tan θ = d / D ---------- */
 function etape2(c_) {
-  const carte = c_.carte('2. Mesurer θ sur l\'écran : θ = d / D');
+  const carte = c_.carte('2. Mesurer θ sur l\'écran : θ = tan θ = d / D');
   c_.ajouter(carte, `<div class="cours-bloc">
       <p>Sur l'écran, d est la <b>demi-largeur</b> de la tache centrale (ℓ = 2d est sa largeur) et D la distance entre la fente et l'écran.</p>
       ${figTriangle()}
       <div class="cle"><p><b class="cle-titre">À savoir retrouver.</b> Dans le triangle rectangle${' '}:</p>
         ${demo(['tan θ = ' + fr('côté opposé', 'côté adjacent'), '= ' + fr('d', 'D')])}
-        <p>Pour de <b>petits angles</b> exprimés en radian, tan θ ≈ θ${' '}:</p>
+        <p>Pour de <b>petits angles</b> exprimés en radian, on peut écrire θ = tan θ${' '}:</p>
         <ul class="er-liste"><li>tan(0,3) = 0,309${' '};</li><li>tan(0,2) = 0,203${' '};</li><li>tan(0,1) = 0,1003.</li></ul>
-        <p>Donc${' '}:</p><p class="crs-formule">θ = ${fr('d', 'D')} = ${fr('ℓ', '2D')}</p></div>
+        <p>Donc${' '}:</p><p class="crs-formule">θ = tan θ = ${fr('d', 'D')} = ${fr('ℓ', '2D')}</p></div>
       <p>En égalant les deux expressions de θ${' '}: ${fr('λ', 'a')} = ${fr('ℓ', '2D')}, donc ℓ = ${fr('2λD', 'a')}.</p>
     </div>
     ${exemple(`<p>Un laser (λ = 650 nm) éclaire une fente. Sur un écran placé à D = 2,00 m, la tache centrale mesure ℓ = 1,7 cm. Calcule θ, puis la largeur a de la fente.</p>
-      ${demo(['θ = ' + fr('ℓ', '2D'), '= ' + fr('1,7 × 10<sup>−2</sup>', '2 × 2,00'), '= 4,25 × 10<sup>−3</sup> rad', '> puis θ = λ / a, donc :', 'a = ' + fr('λ', 'θ'), '= ' + fr('650 × 10<sup>−9</sup>', '4,25 × 10<sup>−3</sup>'), `≈ ${c('1,5 × 10<sup>−4</sup> m')}`])}`)}`);
+      ${demo([...lignesTan('ℓ'), '= ' + fr('1,7 × 10<sup>−2</sup>', '2 × 2,00'), '= 4,25 × 10<sup>−3</sup> rad', '> puis θ = λ / a, donc :', 'a = ' + fr('λ', 'θ'), '= ' + fr('650 × 10<sup>−9</sup>', '4,25 × 10<sup>−3</sup>'), `≈ ${c('1,5 × 10<sup>−4</sup> m')}`])}`)}`);
   const [nm, aum, D] = hasard([[650, 100, 2.0], [633, 120, 1.5], [532, 80, 2.0], [650, 200, 3.0]]), ell = 2 * nm * 1e-9 * D / (aum * 1e-6) * 1e3;
   const [nm2, D2, l2] = hasard([[650, 2.0, 13], [633, 1.5, 9.5], [532, 2.5, 19]]), a2 = 2 * nm2 * 1e-9 * D2 / (l2 * 1e-3) * 1e6;
   c_.aToi(carte, [
     { titre: 'Largeur de la tache', enonce: `<p>Un laser (λ = ${nm} nm) éclaire une fente de largeur a = ${aum} µm. L'écran est à D = ${fmt(D, 2)} m.</p>`,
       parties: [{ type: 'nombre', q: 'Calcule la largeur ℓ de la tache centrale, en mm.', label: 'ℓ =', valeur: ell, dec: 1, rel: .02, signe: false, unite: 'mm' + CALC,
-        diag: x => (proche(x, ell / 2, .03) ? 'C\'est d, la demi-largeur : ℓ = 2d.' : proche(x, ell / 1000, .03) ? 'Ce résultat est en mètres : donne ℓ en mm.' : 'ℓ = 2λD / a, avec λ et a en mètres.'),
-        solution: demo(['ℓ = ' + fr('2λD', 'a'), '= ' + fr(`2 × ${nm} × 10<sup>−9</sup> × ${fmt(D, 2)}`, `${aum} × 10<sup>−6</sup>`), `≈ ${sci(ell / 1000, 2)} m`, `= ${c(fmt(+ell.toPrecision(2)) + ' mm')}`]) }] },
+        diag: x => (proche(x, ell / 2, .03) ? 'C\'est d, la demi-largeur : ℓ = 2d.' : proche(x, ell / 1000, .03) ? 'Ce résultat est en mètres : donne ℓ en mm.' : 'tan θ = (ℓ / 2) / D et θ = tan θ, puis θ = λ / a : ℓ = 2λD / a, avec λ et a en mètres.'),
+        solution: demo([...lignesTan('ℓ'), '> et θ = λ / a :', fr('λ', 'a') + ' = ' + fr('ℓ', '2D'), '⟺ ℓ = ' + fr('2λD', 'a'), '= ' + fr(`2 × ${nm} × 10<sup>−9</sup> × ${fmt(D, 2)}`, `${aum} × 10<sup>−6</sup>`), `≈ ${sci(ell / 1000, 2)} m`, `= ${c(fmt(+ell.toPrecision(2)) + ' mm')}`]) }] },
     { titre: 'Largeur de la fente', enonce: `<p>Avec un laser (λ = ${nm2} nm) et un écran à D = ${fmt(D2, 2)} m, la tache centrale mesure ℓ = ${fmt(l2)} mm.</p>`,
       parties: [{ type: 'nombre', q: 'Calcule la largeur a de la fente, en µm.', label: 'a =', valeur: a2, dec: 0, rel: .03, signe: false, unite: 'µm' + CALC,
-        diag: x => (proche(x, a2 / 2, .04) ? 'θ = ℓ / (2D) : n\'oublie pas le facteur 2 (ou utilise a = 2λD / ℓ).' : proche(x, a2 * 1e-6, .05) ? 'Ce résultat est en mètres : donne a en µm.' : 'θ = ℓ / (2D), puis a = λ / θ ; ou directement a = 2λD / ℓ.'),
-        solution: demo(['θ = ' + fr('ℓ', '2D'), '= ' + fr(`${fmt(l2)} × 10<sup>−3</sup>`, `2 × ${fmt(D2, 2)}`), `≈ ${sci(l2 * 1e-3 / (2 * D2), 3)} rad`, 'a = ' + fr('λ', 'θ'), `≈ ${sci(a2 * 1e-6, 2)} m`, `= ${c(fmt(Math.round(a2)) + ' µm')}`]) }] },
+        diag: x => (proche(x, a2 / 2, .04) ? 'tan θ = (ℓ / 2) / D : n\'oublie pas le facteur 2.' : proche(x, a2 * 1e-6, .05) ? 'Ce résultat est en mètres : donne a en µm.' : 'tan θ = (ℓ / 2) / D et θ = tan θ (petit angle), puis a = λ / θ.'),
+        solution: demo([...lignesTan('ℓ'), '= ' + fr(`${fmt(l2)} × 10<sup>−3</sup>`, `2 × ${fmt(D2, 2)}`), `≈ ${sci(l2 * 1e-3 / (2 * D2), 3)} rad`, 'a = ' + fr('λ', 'θ'), `≈ ${sci(a2 * 1e-6, 2)} m`, `= ${c(fmt(Math.round(a2)) + ' µm')}`]) }] },
   ]);
   return carte;
 }
@@ -101,7 +101,7 @@ function etape2(c_) {
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
   c_.ajouter(carte, `<div class="cle"><p class="crs-formule">θ = ${fr('λ', 'a')}</p><p>θ en rad ; λ et a en m. À connaître.</p></div>
-    <div class="cle"><p class="crs-formule">θ = ${fr('d', 'D')} = ${fr('ℓ', '2D')}</p><p>pour de petits angles (tan θ ≈ θ en radian) ; d demi-largeur, ℓ largeur de la tache centrale, D distance fente-écran. À savoir retrouver.</p></div>
+    <div class="cle"><p class="crs-formule">θ = tan θ = ${fr('d', 'D')} = ${fr('ℓ', '2D')}</p><p>pour de petits angles (θ = tan θ en radian) ; d demi-largeur, ℓ largeur de la tache centrale, D distance fente-écran. À savoir retrouver.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1c_cours.html">Cours suivant : exploiter une droite θ = f(1/a) →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#angle">Fiche récapitulative</a></div>`);
   return carte;

@@ -574,10 +574,33 @@ sub, sup { font-size: .7em; line-height: 0; }
 .di-dm .di-svg { position: absolute; inset: 0; }
 .di-dm .di-svg > svg { display: block; width: 100%; height: 100%; -webkit-user-select: none; user-select: none; }
 .di-dm .di-sits button { flex: 1 1 auto; }
-.di-temps { height: 132px; flex-shrink: 0; border-top: 1px solid var(--line); }
+.di-temps { height: 168px; flex-shrink: 0; border-top: 1px solid var(--line); }
 .di-temps svg { display: block; width: 100%; height: 100%; }
 .di-temps text { font-family: var(--font-sans); }
-@media (max-height: 700px) { .di-temps { height: 104px; } }
-@media (max-width: 899px) { .di-temps { height: 86px; } }
+@media (max-height: 700px) { .di-temps { height: 136px; } }
+@media (max-width: 899px) { .di-temps { height: 104px; } }
 .di-hp { margin: 6px 0 10px; }
 .di-fiche-fig { margin-top: 10px; }
+.di-seg[hidden] { display: none; }
+/* pas à pas de l'animation « différence de marche » : texte lisible de loin */
+.di-guide { min-height: 8.5em; margin: 8px 0 12px; padding: 10px 14px; border-radius: 12px; background: var(--cle-bg); border: 1px solid var(--cle-line); font-size: 1.08rem; line-height: 1.45; }
+.di-guide:empty { display: none; }
+.di-guide p { margin: 0 0 6px; }
+@media (max-width: 899px) { .di-guide { font-size: .95rem; min-height: 0; } }
+/* cours 2a : une illustration par cas (destructives, constructives) */
+.di-cas { align-self: stretch; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--sheet); }
+.di-cas-titre { margin: 0 0 6px; font-weight: 800; color: var(--accent-ink); }
+.di-cas svg { width: 100%; height: auto; }
+/* simulateur du module 3, onglet « Raisonner » : démonstration construite question après question */
+.di-raison .di-demo { margin: 4px 0; }
+.di-sep { border: none; border-top: 1px dashed var(--line-strong); margin: 10px 0; }
+.di-q { margin-top: 10px; }
+.di-q > p { margin: 0 0 8px; line-height: 1.45; }
+.di-seg-q { flex-wrap: wrap; }
+.di-seg-q button { min-height: 52px; font-size: 1.05rem; }
+/* simulateur du module 3 : trois onglets sur une ligne, le nom long passe sur deux lignes */
+.di-if .di-sim-onglets { flex-wrap: nowrap; border-radius: 16px; }
+.di-if .di-sim-onglets button[role="tab"] { flex: 1 1 0; line-height: 1.15; padding: 4px 8px; }
+.di-if .di-sim-onglets button[data-o="rais"] { flex-grow: 2; }
+.di-if .di-attention { padding: 8px 12px; margin: 6px 0; border-radius: 12px; }
+@media (max-width: 899px) { .di-if .di-long { display: none; } .di-if .di-sim-onglets button[data-o="rais"] { flex-grow: 1; } }

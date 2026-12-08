@@ -26,7 +26,7 @@ document.getElementById('fiche').innerHTML = `
     <h3 class="cours-titre">L'interfrange</h3>
     <div class="cle"><p><b>Interfrange</b> i${' '}: distance entre deux franges brillantes (ou sombres) consécutives. On mesure n interfranges sur une longueur L${' '}: i = ${fr('L', 'n')}.</p></div>
     <div class="cle"><p class="som-formule">i = ${fr('λD', 'a')}</p><p>à savoir utiliser${' '}; i, λ, D, a en m.</p></div>
-    <div class="di-fiche-fig">${figFranges({ marque: 'plusieurs' })}</div>
+    <div class="som-fiche-figs deux">${figFranges({ marque: 'ii', n: 14, env: 5 })}${figFranges({ marque: 'plusieurs' })}</div>
   </section>
 
   <section class="er-card" id="etablir">
@@ -39,7 +39,7 @@ document.getElementById('fiche').innerHTML = `
 
   <section class="er-card" id="couleurs">
     <h3 class="cours-titre">Couleurs interférentielles et applications</h3>
-    <div class="cle"><p>Lumière blanche${' '}: frange centrale blanche, franges colorées. Bulle de savon${' '}: interférences entre les rayons réfléchis sur les deux faces du film, couleur selon l'épaisseur.</p>
+    <div class="cle"><p>Lumière blanche${' '}: frange centrale blanche, franges colorées. Bulle de savon${' '}: les rayons réfléchis sur les deux faces du film n'ont pas suivi le même chemin (différence de marche)${' '}; ils ressortent parallèles et interfèrent dans l'œil, qui les fait converger. Couleur selon l'épaisseur.</p>
       <p>Couche antireflet et casque antibruit${' '}: interférences destructives. Mesures de très petites distances.</p></div>
     <div class="di-fiche-fig">${figBulle()}</div>
   </section>

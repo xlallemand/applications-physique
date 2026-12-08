@@ -44,9 +44,11 @@ function etape1(c_) {
   const carte = c_.carte('1. L\'interfrange i');
   c_.ajouter(carte, `<div class="cours-bloc">
       <div class="cle"><p><b class="cle-titre">Définition.</b> L'<b>interfrange</b> i est la distance entre les milieux de deux franges brillantes consécutives (ou de deux franges sombres consécutives).</p></div>
-      ${figFranges({ marque: 'plusieurs' })}
+      ${figFranges({ marque: 'ii', n: 14, env: 5 })}
+      <p>Les franges sont dans la tache de diffraction de chaque fente${' '}: elles sont moins lumineuses dans les taches latérales.</p>
       <div class="cle"><p><b class="cle-titre">Mesure.</b> i est petit (quelques millimètres)${' '}: pour être plus précis, on mesure la distance L couvrant <b>plusieurs interfranges</b> (n interfranges), puis on divise${' '}:</p><p class="crs-formule">i = ${fr('L', 'n')}</p>
         <p>Attention${' '}: entre 6 franges brillantes, il y a 5 interfranges.</p></div>
+      ${figFranges({ marque: 'plusieurs' })}
     </div>
     ${exemple(`<p>Sur l'écran, on mesure L = 13,0 mm entre les milieux de deux franges brillantes séparées par 5 interfranges.</p>
       ${demo(['i = ' + fr('L', 'n'), '= ' + fr('13,0', '5'), `= ${c('2,6 mm')}`])}`)}`);

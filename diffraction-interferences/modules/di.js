@@ -101,6 +101,12 @@
     return /^(=|⟺|⟹|≈)/.test(t) ? `<p class="di-demo-suite">${t}</p>` : `<p>${t}</p>`;
   }).join('')}</div>`;
 
+  /* Démonstration θ = tan θ = d / D = ℓ / (2D) (lignes à passer à demo) : à écrire à chaque fois,
+     jamais la formule θ = ℓ / (2D) utilisée directement. cote : 'ℓ' (largeur) ou 'd' (demi-largeur) */
+  const lignesTan = cote => cote === 'd'
+    ? ['tan θ = ' + fr('côté opposé', 'côté adjacent'), '= ' + fr('d', 'D'), '> petit angle en radian : θ = tan θ, donc :', 'θ = ' + fr('d', 'D')]
+    : ['tan θ = ' + fr('côté opposé', 'côté adjacent'), '= ' + fr('ℓ / 2', 'D'), '> petit angle en radian : θ = tan θ, donc :', 'θ = ' + fr('ℓ', '2D')];
+
   /* ============================================================
      OUTILS
      ============================================================ */
@@ -657,6 +663,12 @@
     return s;
   }
   const airy = u => (Math.abs(u) < 1e-9 ? 1 : Math.pow(2 * j1(u) / u, 2));
+  // luminosité affichée d'une intensité I (0 à 1) : forte compression pour que les taches
+  // secondaires (quelques % de la tache centrale) soient bien visibles ; les minima restent noirs
+  const eclat = I => Math.pow(Math.max(0, I), 0.22);
+  // interférences dans une enveloppe de diffraction : seule l'enveloppe est éclaircie,
+  // les franges (c2 = cos², de 0 à 1) gardent leur contraste
+  const eclatFranges = (c2, env) => eclat(env) * Math.pow(Math.max(0, c2), 0.6);
 
   /* ============================================================
      PETITES FIGURES SVG
@@ -747,7 +759,7 @@
      PLAN DE L'APPLICATION ET NAVIGATION (voir assets/sommaire.js)
      ============================================================ */
   const PLAN = [
-    { n: 1, titre: 'Diffraction', desc: 'Diffraction par une fente, un fil, un trou ; condition sur la taille de l\'obstacle ; angle de diffraction θ = λ / a et θ = d / D ; droite θ = f(1/a) ; lumière blanche', fiche: 'fiche_1',
+    { n: 1, titre: 'Diffraction', desc: 'Diffraction par une fente, un fil, un trou ; condition sur la taille de l\'obstacle ; angle de diffraction θ = λ / a et θ = tan θ = d / D ; droite θ = f(1/a) ; lumière blanche', fiche: 'fiche_1',
       // l'animation en tête (découverte), quatre sous-modules de cours, puis les questions et la fiche
       sousModules: true,
       parties: [
@@ -761,8 +773,7 @@
       sousModules: true,
       parties: [
         { nom: 'Animation', simulation: 'module_2_simulation', noms: { simulation: 'Animation : différence de marche' } },
-        { nom: 'Différence de marche', slug: 'marche', cours: 'module_2a_cours', noms: { cours: 'Cours : sources synchrones et différence de marche' } },
-        { nom: 'Constructives ou destructives', slug: 'conditions', cours: 'module_2b_cours', noms: { cours: 'Cours : interférences constructives ou destructives' } },
+        { nom: 'Différence de marche et interférences', slug: 'marche', cours: 'module_2a_cours', noms: { cours: 'Cours : différence de marche et interférences' } },
         { nom: 'Cuve à ondes et fentes d\'Young', slug: 'young', cours: 'module_2c_cours', noms: { cours: 'Cours : cuve à ondes et fentes d\'Young' } },
         { nom: 'Interférences', questions: 'module_2_questions' }] },
     { n: 3, titre: 'Interfrange', desc: 'Mesurer l\'interfrange sur plusieurs franges, utiliser i = λD / a, établir i à partir de δ = a x / D, couleurs interférentielles, antireflet', fiche: 'fiche_3',
@@ -780,9 +791,9 @@
   const accueil = zone => window.SOM.accueil(zone);
 
   window.DI = Object.assign(window.DI || {}, {
-    MOINS, fmt, cs, sci, lire, proche, fr, demo, unite, o, fq, el, secouer, melanger, hasard, entre, champ, PARTIES, versCours, boutonValider, CALC,
+    MOINS, fmt, cs, sci, lire, proche, fr, demo, lignesTan, unite, o, fq, el, secouer, melanger, hasard, entre, champ, PARTIES, versCours, boutonValider, CALC,
     question, serie, confettis, fig, monter, outil, cap, fenetre,
-    a12, rLambda, rgbLambda, sinc2, airy,
+    a12, rLambda, rgbLambda, sinc2, airy, eclat, eclatFranges,
     ENCRE, ENCRE2, ENCRE3, COUL, POLICE, f1, fl, txt, svg,
     PLAN, menu, accueil,
   });

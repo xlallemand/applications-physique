@@ -79,7 +79,7 @@
       'module_3_simulation', 'module_3a_cours', 'module_3b_cours', 'module_3c_cours', 'module_3d_cours', 'module_3_questions'] },
     'diffraction-interferences': { ex: 16, pages: [
       'module_1_simulation', 'module_1a_cours', 'module_1b_cours', 'module_1c_cours', 'module_1d_cours', 'module_1_questions',
-      'module_2_simulation', 'module_2a_cours', 'module_2b_cours', 'module_2c_cours', 'module_2_questions',
+      'module_2_simulation', 'module_2a_cours', 'module_2c_cours', 'module_2_questions',
       'module_3_simulation', 'module_3a_cours', 'module_3b_cours', 'module_3c_cours', 'module_3_questions'] },
     'mecanique-fluides': { ex: 6, pages: [
       'module_1a_cours', 'module_1b_cours', 'module_1c_cours', 'module_1_questions',
