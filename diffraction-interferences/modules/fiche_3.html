@@ -47,10 +47,10 @@ document.getElementById('fiche').innerHTML = `
   <section class="er-card" id="diffinter">
     <h3 class="cours-titre">Interférences et diffraction</h3>
     <div class="cle"><p>Fentes d'Young${' '}: on voit les deux phénomènes. La <b>diffraction</b> par chaque fente donne la tache centrale de largeur ℓ${' '}: elle dépend de la <b>largeur d'une fente</b>. Les <b>interférences</b> entre les deux fentes découpent la tache en franges${' '}: l'interfrange i dépend de la <b>distance entre les fentes</b>.</p></div>
+    <div class="di-fiche-fig">${figDeuxFentes({ larg: 'b', ecart: 'a' })}</div>
     <div class="cle"><p>Largeur d'une fente b${' '}: ℓ = ${fr('2λD', 'b')} (θ = ${fr('λ', 'b')} et θ = ${fr('ℓ', '2D')}).</p><p>Distance a entre les fentes${' '}: i = ${fr('λD', 'a')}.</p></div>
     <div class="di-attention"><p><b class="cle-titre">Pas le même a${' '}!</b> Dans θ = λ / a, a est la largeur de la fente${' '}; dans i = λD / a, a est la distance entre les fentes. Les notations changent (a, b, e, ε, ${a12}, d…)${' '}: repère ce que représente chaque lettre avant d'écrire la formule.</p></div>
     <div class="di-fiche-fig">${figDiffInter({ marques: true, n: 5 })}</div>
-    <div class="di-fiche-fig">${figDeuxFentes({ larg: 'b', ecart: 'a' })}</div>
   </section>
 
   <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_3a_cours.html">Revoir le cours</a>

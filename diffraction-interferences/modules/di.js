@@ -23,6 +23,8 @@
    DI.fenetre(lib, titre, h)  bouton qui ouvre une fenêtre flottante (« hors programme »)
    DI.rLambda(r)              δ / λ écrit « 2λ », « 0,5λ », « −1,5λ »
    DI.a12                     a<sub>1−2</sub> (notation des exercices)
+   DI.formulesCours(theta)    encadré « Formules du cours » (interférences et diffraction) :
+                              i = λD / a et θ = tan θ = ℓ / 2D, plus θ = λ / a si theta est vrai
 
    PHYSIQUE
    DI.rgbLambda(nm)           couleur [r, g, b] d'une radiation (écran, laser)
@@ -787,6 +789,12 @@
         { nom: 'Interfrange', questions: 'module_3_questions' }] },
     { n: 4, titre: 'Exercices', desc: 'Les exercices 1 à 16 de la feuille, guidés pas à pas : objet diffractant, demi-angle, tache centrale, longueur d\'onde et incertitudes, cuve à ondes, interfrange, fentes et trous d\'Young, antireflet, bulle de savon', exercices: 'module_4', exNom: 'Exercices 1 à 16', nbEx: 16 },
   ];
+  // encadré des formules du cours fournies (notations du cours), une formule par ligne ;
+  // theta : ajoute θ = λ / a (fournie dans les cours, pas dans les questions et exercices)
+  const formulesCours = theta => `<div class="di-donnees"><p><b>Formules du cours</b> (notations du cours) :</p>
+    <p>i = ${fr('λD', 'a')}, avec a la distance entre les deux fentes ;</p>
+    <p>θ = tan θ = ${fr('ℓ', '2D')}, avec ℓ la largeur de la tache centrale${theta ? ' ;' : '.'}</p>
+    ${theta ? `<p>θ = ${fr('λ', 'a')}, avec a la largeur de la fente.</p>` : ''}</div>`;
   window.SOM.init({ nom: 'Diffraction et interférences', id: 'diffraction-interferences', cleEx: 'diffraction-interferences-exercices', plan: PLAN });
   const menu = cle => window.SOM.menu(cle);
   const accueil = zone => window.SOM.accueil(zone);
@@ -794,7 +802,7 @@
   window.DI = Object.assign(window.DI || {}, {
     MOINS, fmt, cs, sci, lire, proche, fr, demo, lignesTan, unite, o, fq, el, secouer, melanger, hasard, entre, champ, PARTIES, versCours, boutonValider, CALC,
     question, serie, confettis, fig, monter, outil, cap, fenetre,
-    a12, rLambda, rgbLambda, sinc2, airy, eclat, eclatFranges,
+    a12, formulesCours, rLambda, rgbLambda, sinc2, airy, eclat, eclatFranges,
     ENCRE, ENCRE2, ENCRE3, COUL, POLICE, f1, fl, txt, svg,
     PLAN, menu, accueil,
   });

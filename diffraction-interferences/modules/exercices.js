@@ -19,12 +19,14 @@
      ex. 12 : la correction écrit λ₀ = 6,00 × 10⁷ m (exposant faux) :
        λ₀ = 6,0 × 10⁻⁷ m = 600 nm ; la question 4 est barrée sur la feuille et
        remplacée par « Calculer u(λ) » : u(λ₀) ≈ 32 nm ;
+     ex. 11 : formules du cours fournies (i = λD / a, θ = tan θ = ℓ / 2D),
+       pas θ = λ / a (à connaître) ;
      ex. 9 : la donnée « i = λD / a » imprimée sous l'exercice ne sert pas.
    ============================================================ */
 (function () {
   'use strict';
   const DI = window.DI;
-  const { o, fmt, sci, fr, demo, lignesTan, CALC, figMontage, figTriangle, figTache, figDroite, figPort, figCorde, figCuve, figProfil, figEx12, figEx13, figCote, figAntireflet, figBulle } = DI;
+  const { o, fmt, sci, fr, demo, lignesTan, CALC, formulesCours, figMontage, figTriangle, figTache, figDroite, figPort, figCorde, figCuve, figProfil, figEx12, figEx13, figCote, figAntireflet, figBulle } = DI;
   const NB = '\u00a0';
   const c_ = h => `<span class="c">${h}</span>`;
   // fabriques de parties
@@ -237,6 +239,7 @@
       ] },
     { id: '11', groupe: 'frange', titre: 'Figure d\'interférence', desc: 'Interfrange, tache centrale, nombre de franges',
       contexte: `<p>Deux fentes de largeur a = 60 µm distantes de b = 300 µm sont placées devant un laser vert de longueur d'onde λ = 520 nm. La figure est observée sur un écran à D = 2,50 m des fentes. On observe des franges d'interférences à l'intérieur de la tache de diffraction qui a la taille que donnerait une fente unique de largeur a.</p>
+        ${formulesCours(false)}
         <p class="er-petit">Attention${NB}: dans cet énoncé, a est la <b>largeur</b> des fentes et b leur <b>distance</b>${NB}; l'interfrange s'écrit donc i = λD / b.</p>`,
       parties: [
         nombre('a. Calcule l\'interfrange, en mm.', 'i =', E11.i * 1e3, 'mm',
