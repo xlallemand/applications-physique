@@ -776,13 +776,14 @@
         { nom: 'Différence de marche et interférences', slug: 'marche', cours: 'module_2a_cours', noms: { cours: 'Cours : différence de marche et interférences' } },
         { nom: 'Cuve à ondes et fentes d\'Young', slug: 'young', cours: 'module_2c_cours', noms: { cours: 'Cours : cuve à ondes et fentes d\'Young' } },
         { nom: 'Interférences', questions: 'module_2_questions' }] },
-    { n: 3, titre: 'Interfrange', desc: 'Mesurer l\'interfrange sur plusieurs franges, utiliser i = λD / a, établir i à partir de δ = a x / D, couleurs interférentielles, antireflet', fiche: 'fiche_3',
+    { n: 3, titre: 'Interfrange', desc: 'Mesurer l\'interfrange sur plusieurs franges, utiliser i = λD / a, établir i à partir de δ = a x / D, couleurs interférentielles, antireflet, interférences et diffraction sur la même figure (largeur d\'une fente, distance entre les fentes)', fiche: 'fiche_3',
       sousModules: true,
       parties: [
         { nom: 'Simulateur', simulation: 'module_3_simulation', noms: { simulation: 'Simulateur : établir i = λD / a' } },
         { nom: 'L\'interfrange', slug: 'interfrange', cours: 'module_3a_cours', noms: { cours: 'Cours : l\'interfrange' } },
         { nom: 'Établir i = λD / a', slug: 'etablir', cours: 'module_3b_cours', noms: { cours: 'Cours : établir i = λD / a' } },
         { nom: 'Couleurs interférentielles', slug: 'couleurs', cours: 'module_3c_cours', noms: { cours: 'Cours : couleurs interférentielles et applications' } },
+        { nom: 'Interférences et diffraction', slug: 'diffinter', cours: 'module_3d_cours', noms: { cours: 'Cours : interférences et diffraction' } },
         { nom: 'Interfrange', questions: 'module_3_questions' }] },
     { n: 4, titre: 'Exercices', desc: 'Les exercices 1 à 16 de la feuille, guidés pas à pas : objet diffractant, demi-angle, tache centrale, longueur d\'onde et incertitudes, cuve à ondes, interfrange, fentes et trous d\'Young, antireflet, bulle de savon', exercices: 'module_4', exNom: 'Exercices 1 à 16', nbEx: 16 },
   ];

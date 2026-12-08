@@ -9,7 +9,8 @@
        Dans cet onglet seulement, la figure est à une échelle plus petite : beaucoup de franges, une
        interfrange petite, la règle lue au demi-millimètre ; une mesure sur moins de 5 interfranges
        est refusée comme trop imprécise ;
-     - Raisonner avec une figure d'interférence : étiquettes δ du cours à poser sur les franges, puis
+     - Raisonner avec une figure d'interférence, en deux encadrés : 1. étiquettes δ à poser sur les franges
+       (aide pas à pas possible : M va de frange en frange, δ = 0, λ/2, λ, 3λ/2, 2λ, −λ/2, −λ) ; 2.
        questions sur la frange k = 1 (δ, puis x en fonction de i, puis i = λD / a avec δ = a x / D
        donnée), puis sur la k-ième frange brillante ; chaque réponse juste ajoute sa ligne à la
        démonstration (une étape par ligne) et la montre sur la figure ; Bilan à la fin ;
@@ -52,12 +53,15 @@
             <div class="di-fleches"><button type="button" class="di-fleche di-fleche-p" data-a="nMoins" aria-label="Une interfrange de moins">−</button><b class="di-n" data-a="nVal">2</b>
               <button type="button" class="di-fleche di-fleche-p" data-a="nPlus" aria-label="Une interfrange de plus">+</button></div>
             <div data-a="mesure"></div><div data-a="trouver"></div>` },
-        { id: 'rais', html: `<p class="di-p"><b>1.</b> Touche une étiquette, puis la frange où elle va (ou fais-la glisser sur la figure).</p>
-            <div class="di-etiquettes" data-a="reserve"></div>
-            <div class="di-fleches"><button type="button" class="btn-small" data-a="razEtiq">Reprendre les étiquettes</button>
-              <button type="button" class="btn-small" data-a="passer">Passer aux questions →</button></div>
-            <div data-a="raisQ"></div>
-            <div class="di-bilan-b" data-a="bilan" hidden>${DI.fenetre('Bilan', 'Bilan : i = λD / a', bilanHTML())}</div>` },
+        { id: 'rais', html: `<div class="di-boite"><p class="di-boite-t">1. Les différences de marche sur la figure</p>
+              <p class="di-p">Touche une étiquette, puis la frange où elle va (ou fais-la glisser sur la figure).</p>
+              <div data-a="aideQ" aria-live="polite"></div>
+              <div class="di-etiquettes" data-a="reserve"></div>
+              <div class="di-fleches"><button type="button" class="btn-small" data-a="aide">Besoin d'aide${NB}? Pas à pas</button>
+                <button type="button" class="btn-small" data-a="razEtiq">Reprendre les étiquettes</button></div></div>
+            <div class="di-boite"><p class="di-boite-t">2. Établir i${NB}=${NB}λD${NB}/${NB}a</p>
+              <div data-a="raisQ"></div>
+              <div class="di-bilan-b" data-a="bilan" hidden>${DI.fenetre('Bilan', 'Bilan : i = λD / a', bilanHTML())}</div></div>` },
         { id: 'pas', html: `<span class="di-lab">Faire sauter M</span>
             <div class="di-fleches">
               <button type="button" class="di-fleche" data-a="moins" aria-label="Frange précédente (vers le bas)">▼</button>
@@ -79,6 +83,7 @@
     let p, r = 0, rAff = 0, pasSaut = 1, motif = null, motifVue = null;
     let choisie = null, rA = -1, rB = 1, n = 2, inco = null, trouve = { i: false, g: false };
     let rq = -1, rqFaites = 0, montreR = null;   // raisonner : question en cours, lignes montrées sur la figure
+    let aide = -1, survol = null;                // aide pas à pas (étape en cours) ; ordonnée visée pendant le glisser d'une étiquette
     const places = {};
     const R = DI.lierReglages(zone, {
       lam: { aff: v => v + NB + 'nm' },
@@ -203,7 +208,8 @@
           let da = a2 - a1; if (da > Math.PI) da -= 2 * Math.PI; if (da < -Math.PI) da += 2 * Math.PI;
           const pts = []; for (let j = 0; j <= 16; j++) { const an = a1 + da * j / 16; pts.push(`${(M.x + Rh * Math.cos(an)).toFixed(1)},${(M.y + Rh * Math.sin(an)).toFixed(1)}`); }
           svg('polyline', { points: pts.join(' '), fill: 'none', stroke: 'var(--ink-3)', 'stroke-width': 1.3, 'stroke-dasharray': '4 4' }, S);
-          svg('text', { x: A.x + u.x * d / 2 + 10, y: A.y + u.y * d / 2 + (rAff > 0 ? 30 : -18) * t, 'font-size': (fort ? 18 : 16) * t, 'font-weight': 800, fill: 'var(--accent-ink)', text: `δ${NB}=${NB}${rLambda(rAff)}`, 'paint-order': 'stroke', stroke: 'var(--sheet)', 'stroke-width': 5 }, S);
+          svg('text', { x: A.x + u.x * d / 2 + 10, y: rAff > 0 ? S2.y + fs * 2 + 10 * t : S1.y - fs - 14 * t,   // sous S2 ou au-dessus de S1, sans chevaucher leurs noms
+                  'font-size': (fort ? 18 : 16) * t, 'font-weight': 800, fill: 'var(--accent-ink)', text: `δ${NB}=${NB}${rLambda(rAff)}`, 'paint-order': 'stroke', stroke: 'var(--sheet)', 'stroke-width': 5 }, S);
         }
         svg('line', { x1: S1.x, y1: S1.y, x2: M.x, y2: M.y, stroke: 'var(--ink-3)', 'stroke-width': 1.3, 'stroke-dasharray': '3 4' }, S);
         svg('line', { x1: S2.x, y1: S2.y, x2: M.x, y2: M.y, stroke: 'var(--ink-3)', 'stroke-width': 1.3, 'stroke-dasharray': '3 4' }, S);
@@ -229,6 +235,11 @@
           svg('rect', { x: x0, y: y - hh / 2, width: largeur, height: hh, rx: hh / 2, fill: ent ? 'var(--cle-bg)' : 'var(--sheet)', stroke: 'var(--accent)', 'stroke-width': 1.6 }, S);
           svg('text', { x: x0 + largeur / 2, y: y + 5 * t, 'font-size': (serre ? 12 : 14) * t, 'font-weight': 800, 'text-anchor': 'middle', fill: 'var(--accent-ink)', text: lab }, S);
         });
+      }
+      // frange visée pendant le glisser d'une étiquette (ou frange de M pendant l'aide)
+      if (v === 'rais' && (survol !== null || aide >= 0)) {
+        const rr = survol !== null ? Math.round((yc - survol) / g.is * 2) / 2 : AIDE[aide].r;
+        if (visibleR(rr)) svg('line', { x1: g.xS0 - 4, y1: yDe(rr), x2: W - 4, y2: yDe(rr), stroke: 'var(--accent)', 'stroke-width': 3, 'stroke-dasharray': '7 4' }, S);
       }
       // M
       if (avecM) {
@@ -364,19 +375,27 @@
           ev.preventDefault();
           const x0 = ev.clientX, y0 = ev.clientY;
           let fant = null;
+          // le fantôme est dessiné au-dessus du doigt (sinon il est caché) ; l'étiquette est posée au centre du fantôme
+          const cible = e2 => { const h = fant ? fant.offsetHeight : 0; return { x: e2.clientX, y: e2.clientY - 18 - h / 2 }; };
+          const dansFig = q => { const rc = C.fig.getBoundingClientRect(); return q.x >= rc.left && q.x <= rc.right && q.y >= rc.top && q.y <= rc.bottom ? q.y - rc.top : null; };
           const bouger = e2 => {
             if (!fant && Math.hypot(e2.clientX - x0, e2.clientY - y0) > 8) {
               fant = document.createElement('div'); fant.className = 'di-fantome'; fant.textContent = ETIQ[j].txt; document.body.appendChild(fant);
             }
-            if (fant) { fant.style.left = (e2.clientX - 30) + 'px'; fant.style.top = (e2.clientY - 44) + 'px'; }
+            if (fant) {
+              const q = cible(e2);
+              fant.style.left = (q.x - fant.offsetWidth / 2) + 'px'; fant.style.top = (q.y - fant.offsetHeight / 2) + 'px';
+              survol = dansFig(q); dessiner();
+            }
           };
           const finir = e2 => {
             removeEventListener('pointermove', bouger); removeEventListener('pointerup', finir); removeEventListener('pointercancel', finir);
             if (fant) {
-              fant.remove();
-              const rc = C.fig.getBoundingClientRect();
-              if (e2.type === 'pointerup' && e2.clientX >= rc.left && e2.clientX <= rc.right && e2.clientY >= rc.top && e2.clientY <= rc.bottom) poser(j, e2.clientY - rc.top);
-            } else { choisie = choisie === j ? null : j; reserve(); C.message(choisie === null ? '' : `Touche maintenant la frange où va «${NB}${ETIQ[j].txt}${NB}» (sur les franges, à droite de l'écran).`); }
+              const y = dansFig(cible(e2));
+              fant.remove(); survol = null;
+              if (e2.type === 'pointerup' && y !== null) poser(j, y); else dessiner();
+            } else if (aide >= 0) poser(j, yDe(AIDE[aide].r));   // aide : l'étiquette touchée va sur la frange de M
+            else { choisie = choisie === j ? null : j; reserve(); C.message(choisie === null ? '' : `Touche maintenant la frange où va «${NB}${ETIQ[j].txt}${NB}» (sur les franges, à droite de l'écran).`); }
           };
           addEventListener('pointermove', bouger); addEventListener('pointerup', finir); addEventListener('pointercancel', finir);
         });
@@ -398,9 +417,35 @@
         C.message(`<b>Ce n'est pas ça.</b> ${diag}`, 'refus');
       }
       reserve(); dessiner();
+      if (aide >= 0) etapeAide();
       if (ETIQ.every(q => places[q.r]) && rq < 0) { C.message(`Toutes les étiquettes sont posées${NB}! Réponds maintenant aux questions.`, 'ok'); demarrerQ(); }
     }
-    $('razEtiq').onclick = () => { Object.keys(places).forEach(k => delete places[k]); choisie = null; C.message(''); reserve(); dessiner(); };
+    $('razEtiq').onclick = () => { Object.keys(places).forEach(k => delete places[k]); choisie = null; aide = -1; $('aideQ').innerHTML = ''; C.message(''); reserve(); dessiner(); };
+
+    /* ---------- aide pas à pas pour poser les étiquettes : M va de frange en frange ---------- */
+    const AIDE = [
+      { r: 0, q: `M est sur la frange centrale, en x${NB}=${NB}0${NB}: S<sub>1</sub>M et S<sub>2</sub>M ont la même longueur. Touche l'étiquette de la différence de marche δ${NB}=${NB}S<sub>2</sub>M${NB}−${NB}S<sub>1</sub>M en M.` },
+      { r: 0.5, q: `On décale M d'une demi-frange vers le haut${NB}: on se place sur la première frange sombre (première interférence destructive). Que vaut δ${NB}? Touche la bonne étiquette.`, indice: true },
+      { r: 1, q: `On décale encore M d'une demi-frange${NB}: on se place sur la première frange brillante au-dessus de la frange centrale (première interférence constructive). Que vaut δ${NB}?`, indice: true },
+      { r: 1.5, q: `Encore une demi-frange vers le haut${NB}: frange sombre suivante (interférence destructive). Que vaut δ${NB}?`, indice: true },
+      { r: 2, q: `Encore une demi-frange vers le haut${NB}: frange brillante suivante (interférence constructive). Que vaut δ${NB}?`, indice: true },
+      { r: -0.5, q: `On passe sous la frange centrale${NB}: première frange sombre en dessous. Cette fois, S<sub>1</sub>M est plus long que S<sub>2</sub>M. Que vaut δ${NB}=${NB}S<sub>2</sub>M${NB}−${NB}S<sub>1</sub>M${NB}?`, indice: true },
+      { r: -1, q: `Encore une demi-frange vers le bas${NB}: première frange brillante sous la frange centrale (interférence constructive). Que vaut δ${NB}?`, indice: true }
+    ];
+    // étape suivante de l'aide (les franges déjà étiquetées sont sautées)
+    function etapeAide() {
+      while (aide < AIDE.length && places[AIDE[aide].r]) aide++;
+      const z = $('aideQ');
+      if (aide >= AIDE.length) { aide = -1; z.innerHTML = ''; dessiner(); return; }
+      const e = AIDE[aide];
+      allerA(e.r);
+      z.innerHTML = `<div class="callout-accent di-sim-msg-in"><p class="di-p">${e.q}</p>` +
+        (e.indice ? `<p class="di-p di-petit">Indice${NB}: δ est affiché sur la figure, c'est S<sub>2</sub>M${NB}−${NB}S<sub>1</sub>M (la portion surlignée du chemin le plus long).</p>` : '') + `</div>`;
+      // la question de l'aide et les étiquettes restent visibles ensemble
+      z.scrollIntoView({ block: 'nearest' }); $('reserve').scrollIntoView({ block: 'nearest' });
+      dessiner();
+    }
+    $('aide').onclick = () => { choisie = null; reserve(); C.message(''); aide = 0; etapeAide(); };
 
     /* ---------- questions (Raisonner) : frange k = 1, puis k-ième frange brillante ---------- */
     const K = 3;   // la k-ième frange brillante montrée (ici k = 3)
@@ -425,16 +470,19 @@
         lignes: [`kλ${NB}=${NB}${fr('a × k × i', 'D')}`, `⟺ λ${NB}=${NB}${fr('a × i', 'D')} (on simplifie par k)`, `⟺ i${NB}=${NB}${fr('λD', 'a')}`] }
     ];
     function demarrerQ() { if (rq < 0) { rq = 0; rqFaites = 0; } afficherQ(); }
-    $('passer').onclick = demarrerQ;
     function afficherQ() {
       const z = $('raisQ');
-      if (rq < 0) { z.innerHTML = ''; return; }
+      if (rq < 0) {
+        z.innerHTML = `<p class="di-p">Pose d'abord les étiquettes de l'encadré 1, ou passe directement aux questions.</p><button type="button" class="btn-small" data-a="passer">Passer aux questions →</button>`;
+        z.querySelector('[data-a="passer"]').onclick = () => { aide = -1; $('aideQ').innerHTML = ''; demarrerQ(); };
+        return;
+      }
       const q = RQ[rq], fini = rqFaites >= RQ.length;
       if (!fini && Math.abs(r - q.r) > 1e-9) allerA(q.r);
       montreR = fini ? 'tout' : rqFaites > rq ? q.montre : 'M';
       // démonstration : les lignes des questions réussies, une étape par ligne
       const lignes = RQ.slice(0, rqFaites).map((x, j) => (j === 3 ? '<hr class="di-sep">' : '') + DI.demo(x.lignes)).join('');
-      z.innerHTML = `<p class="di-p"><b>2.</b> Raisonne sur la figure${NB}:</p><div class="di-raison">${lignes}</div>` +
+      z.innerHTML = `<p class="di-p">Raisonne sur la figure${NB}:</p><div class="di-raison">${lignes}</div>` +
         (fini ? `<div class="callout-success di-sim-msg-in">Démonstration terminée${NB}: i${NB}=${NB}${fr('λD', 'a')}. Ouvre le Bilan.</div><button type="button" class="btn-small" data-a="reQ">Recommencer les questions</button>`
           : `<div class="di-q"><p><b>${q.q}</b></p><div class="di-seg di-seg-q">${q.ch.map((c, j) => `<button type="button" data-j="${j}" aria-pressed="false">${c[0]}</button>`).join('')}</div><div data-a="retQ" aria-live="polite"></div></div>`);
       $('bilan').hidden = !fini;
@@ -516,12 +564,12 @@
     C.onglet = id => {
       ong(id); regler();
       if (id !== 'rais') C.message('');
-      if (id === 'rais') { if (rq >= 0) afficherQ(); else if (Math.abs(r) > 1e-9) allerA(0); }
+      if (id === 'rais') { if (rq >= 0) afficherQ(); else if (aide < 0 && Math.abs(r) > 1e-9) allerA(0); }
       dessiner();
     };
     zone.querySelectorAll('[data-o]').forEach(b => { b.onclick = () => C.onglet(b.dataset.o); });
     addEventListener('resize', () => { motif = null; dessiner(); });
-    nouvelleInconnue(); reserve();
+    nouvelleInconnue(); reserve(); afficherQ();
     // lien depuis le cours (module_3_simulation.html#raisonner) : onglet « Raisonner » ouvert
     if (location.hash === '#raisonner') setTimeout(() => C.onglet('rais'), 0);
   }

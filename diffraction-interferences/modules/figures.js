@@ -27,6 +27,11 @@
    DI.figYoung()         montage des fentes d'Young (laser, fentes distantes de a, écran à D)
    DI.figFranges(o)      franges vues de face (fentes d'Young : interférences dans la tache de diffraction)
                          o = { nm, n (interfranges visibles), env (enveloppe), marque: 'i' | 'plusieurs' }
+   DI.figDeuxFentes(o)   zoom sur la plaque des fentes d'Young : largeur d'une fente et distance entre les fentes
+                         o = { larg: 'b', ecart: 'a' } (lettres de l'énoncé, HTML permis pour l'écart : DI.a12)
+   DI.figDiffInter(o)    écran vu de face, diffraction + interférences, avec une règle en mm pour mesurer ℓ et i
+                         o = { nm, D (m), b (largeur d'une fente, mm), a (distance entre les fentes, mm),
+                               marques: true (ℓ et n interfranges cotés), n (interfranges cotés), larg (lettre de la largeur) }
    DI.figTrous()         trous d'Young : franges dans une tache ronde
    DI.figCote(o)         vue de côté S1, S2 (a), écran à D, M d'abscisse x, O ; o.a12 : notation a₁₋₂
    DI.figImportant(o)    la figure « TRÈS IMPORTANT » : franges sur l'axe x, δ et k, i et i / 2
@@ -281,6 +286,59 @@
     return svg(W, H, s, 'Écran vu de face : franges brillantes et sombres régulièrement espacées, à l’intérieur de la tache de diffraction.', 'di-fig-large');
   }
 
+  /* ---------- Zoom sur les deux fentes : largeur d'une fente et distance entre les fentes ---------- */
+  function figDeuxFentes(o) {
+    o = Object.assign({ larg: 'b', ecart: 'a' }, o);
+    const W = 520, H = 230, xP = 120, ep = 22, y1 = 84, y2 = 174, h = 24;
+    // lettre de l'écart : texte SVG (a₁₋₂ écrit avec un indice)
+    const ecart = (x, y, c) => o.ecart === DI.a12 ? nomI(x, y, 'a', '1−2', { a: 'start', t: 16, c }) : txt(x, y, o.ecart, { t: 16, g: 800, c });
+    let s = `<rect x="${xP}" y="14" width="${ep}" height="${y1 - h / 2 - 14}" fill="${ENCRE}"/><rect x="${xP}" y="${y1 + h / 2}" width="${ep}" height="${y2 - y1 - h}" fill="${ENCRE}"/><rect x="${xP}" y="${y2 + h / 2}" width="${ep}" height="${H - 14 - y2 - h / 2}" fill="${ENCRE}"/>`;
+    s += `<rect x="30" y="${y1 - h / 2}" width="${xP - 30}" height="${h}" fill="${ROUGE}" opacity=".25"/><rect x="30" y="${y2 - h / 2}" width="${xP - 30}" height="${h}" fill="${ROUGE}" opacity=".25"/>`;
+    s += txt(10, H - 4, 'plaque vue de côté (très agrandie)', { t: 11, c: ENCRE3 });
+    // largeur d'une fente (diffraction) : textes au-dessus de la fente, pour laisser libre l'axe de la fente
+    const xl = xP + ep + 22;
+    s += ligne(xP + ep, y1 - h / 2, xl + 8, y1 - h / 2, ENCRE2, 1.1, '3 3') + ligne(xP + ep, y1 + h / 2, xl + 8, y1 + h / 2, ENCRE2, 1.1, '3 3');
+    s += fl(xl, y1 - h / 2, xl, y1 + h / 2, COUL.angle, { double: true, ep: 1.6, lt: 7 });
+    s += txt(xl + 10, y1 + 6, o.larg, { t: 17, g: 800, c: COUL.angle }) + txt(xl + 30, y1 - h / 2 - 24, 'largeur d’une fente', { t: 13, c: ENCRE }) + txt(xl + 30, y1 - h / 2 - 7, '→ diffraction (tache centrale ℓ)', { t: 13, g: 700, c: COUL.angle });
+    // distance entre les fentes, de centre à centre (interférences) : axes des deux fentes
+    const xa = xP + ep + 150;
+    s += ligne(xP - 8, y1, xP + ep + 8, y1, ENCRE2, 1.1, '3 3') + ligne(xl + 28, y1, xa + 8, y1, ENCRE2, 1.1, '3 3') + ligne(xP - 8, y2, xa + 8, y2, ENCRE2, 1.1, '3 3');
+    s += fl(xa, y1, xa, y2, COUL.s2, { double: true, ep: 1.6, lt: 8 });
+    s += ecart(xa + 10, (y1 + y2) / 2 + 22, COUL.s2) + txt(xa + 34, (y1 + y2) / 2 + 6, 'distance entre les fentes', { t: 13, c: ENCRE }) + txt(xa + 34, (y1 + y2) / 2 + 23, '(de centre à centre)', { t: 12, c: ENCRE2 }) + txt(xa + 34, (y1 + y2) / 2 + 40, '→ interférences (interfrange i)', { t: 13, g: 700, c: COUL.s2 });
+    return svg(W, H, s, `Plaque percée de deux fentes, très agrandie${NB}: chaque fente a une largeur ${o.larg} (elle fixe la diffraction, donc la largeur ℓ de la tache centrale)${NB}; les centres des deux fentes sont distants de ${o.ecart.replace(/<[^>]+>/g, '')} (cette distance fixe les interférences, donc l’interfrange i).`, 'di-fig-large');
+  }
+
+  /* ---------- Diffraction + interférences vues de face, avec une règle (mm) ---------- */
+  function figDiffInter(o) {
+    o = Object.assign({ nm: 650, D: 2, b: 0.10, a: 0.50, marques: false, n: 5, larg: 'b' }, o);
+    const lam = o.nm * 1e-9, ell = 2 * lam * o.D / (o.b * 1e-3) * 1e3, i = lam * o.D / (o.a * 1e-3) * 1e3;   // mm
+    const W = 560, P = 16, Lb = W - 2 * P, demi = Math.ceil(ell / 2 * 1.55 / 5) * 5, pxmm = Lb / (2 * demi), X = mm => W / 2 + mm * pxmm;
+    const yH = o.marques ? 34 : 6, hB = 58, yR = yH + hB + 4, H = yR + 34 + (o.marques ? 40 : 0), rgb = rgbLambda(o.nm);
+    // intensité : franges (distance a entre les fentes) dans l'enveloppe de diffraction (largeur b d'une fente)
+    const I = u => { const x = u * demi * 1e-3; return eclatFranges(Math.pow(Math.cos(Math.PI * o.a * 1e-3 * x / (lam * o.D)), 2), sinc2(Math.PI * o.b * 1e-3 * x / (lam * o.D))); };
+    const url = bande(Lb, u => rgb.map(c => c * I(u)));
+    let s = `<rect x="${P - 6}" y="${yH}" width="${Lb + 12}" height="${hB}" rx="8" fill="#111"/><image href="${url}" x="${P}" y="${yH + 6}" width="${Lb}" height="${hB - 12}" preserveAspectRatio="none"/>`;
+    // règle : 0 au bord gauche, une graduation par mm, un nombre tous les 5 mm
+    s += `<rect x="${P - 6}" y="${yR}" width="${Lb + 12}" height="30" rx="4" fill="${COUL.fond}" stroke="${ENCRE3}" stroke-width="1"/>`;
+    for (let m = 0; m <= 2 * demi; m++) {
+      const x = P + m * pxmm, g = m % 5 === 0;
+      s += ligne(x, yR, x, yR + (g ? 11 : m % 5 === 0 ? 8 : 6), ENCRE, g ? 1.4 : 0.9);
+      // dernier nombre suivi de l'unité, aligné à droite pour rester dans la règle
+      if (m === 2 * demi) s += txt(x, yR + 25, m + NB + 'mm', { a: 'end', t: 11, g: 700, c: ENCRE });
+      else if (m % 10 === 0 || (pxmm > 9 && g)) s += txt(x, yR + 25, String(m), { a: m === 0 ? 'start' : 'middle', t: 11, c: ENCRE });
+    }
+    if (o.marques) {
+      // ℓ : entre les deux extinctions qui bordent la tache centrale (au-dessus)
+      s += ligne(X(-ell / 2), 12, X(-ell / 2), yH + hB, ENCRE2, 1.2, '3 3') + ligne(X(ell / 2), 12, X(ell / 2), yH + hB, ENCRE2, 1.2, '3 3');
+      s += fl(X(-ell / 2), 20, X(ell / 2), 20, COUL.angle, { double: true, ep: 1.8, lt: 8 }) + `<rect x="${X(0) - 12}" y="6" width="24" height="22" fill="#fff"/>` + txt(X(0), 25, 'ℓ', { a: 'middle', t: 18, g: 800, c: COUL.angle });
+      // n interfranges au centre (au-dessous de la règle), entre deux milieux de franges brillantes
+      const k0 = -Math.floor(o.n / 2), x0 = X(k0 * i), x1 = X((k0 + o.n) * i), yI = yR + 52;
+      s += ligne(x0, yH + hB - 6, x0, yI + 6, COUL.s2, 1.2, '3 3') + ligne(x1, yH + hB - 6, x1, yI + 6, COUL.s2, 1.2, '3 3');
+      s += fl(x0, yI, x1, yI, COUL.s2, { double: true, ep: 1.8, lt: 8 }) + `<rect x="${(x0 + x1) / 2 - 18}" y="${yI - 11}" width="36" height="22" fill="#fff"/>` + txt((x0 + x1) / 2, yI + 6, o.n + NB + 'i', { a: 'middle', t: 16, g: 800, c: COUL.s2 });
+    }
+    return svg(W, H, s, `Écran vu de face${NB}: des franges d’interférences régulièrement espacées à l’intérieur de la tache centrale de diffraction, bordée de deux zones sombres${NB}; une règle graduée en millimètres est posée dessous${o.marques ? `${NB}; ℓ est coté entre les deux zones sombres qui bordent la tache centrale, et ${o.n} interfranges au centre` : ''}.`, 'di-fig-large di-fig-regle');   // règle lisible sur téléphone : défilement horizontal
+  }
+
   /* ---------- Trous d'Young ---------- */
   function figTrous() {
     const n = 220, rgb = rgbLambda(650);
@@ -408,5 +466,5 @@
     return svg(W, H, s, 'Film de savon d’épaisseur e et d’indice n entre deux couches d’air : le rayon 1 est réfléchi sur la face supérieure ; le rayon 2 entre dans le film, se réfléchit sur la face inférieure et ressort par réfraction, parallèle au rayon 1. Le rayon 2 a parcouru un chemin plus long : les deux rayons interfèrent.', 'di-fig-moyenne');
   }
 
-  Object.assign(DI, { figMontage, figTriangle, figTache, figDroite, figPort, figOnde, figChemins, figTemporel, figCuve, figYoung, figFranges, figTrous, figCote, figImportant, figProfil, figCorde, figEx12, figEx13, figAntireflet, figBulle });
+  Object.assign(DI, { figMontage, figTriangle, figTache, figDroite, figPort, figOnde, figChemins, figTemporel, figCuve, figYoung, figFranges, figDeuxFentes, figDiffInter, figTrous, figCote, figImportant, figProfil, figCorde, figEx12, figEx13, figAntireflet, figBulle });
 })();

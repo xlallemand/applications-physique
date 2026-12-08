@@ -604,3 +604,12 @@ sub, sup { font-size: .7em; line-height: 0; }
 .di-if .di-sim-onglets button[data-o="rais"] { flex-grow: 2; }
 .di-if .di-attention { padding: 8px 12px; margin: 6px 0; border-radius: 12px; }
 @media (max-width: 899px) { .di-if .di-long { display: none; } .di-if .di-sim-onglets button[data-o="rais"] { flex-grow: 1; } }
+
+/* simulateur du module 3, onglet « Raisonner » : deux encadrés */
+.di-boite { margin: 0 0 10px; padding: 10px 12px; border-radius: 16px; background: var(--sheet); box-shadow: inset 0 0 0 1.5px var(--paper-3); }
+.di-boite-t { margin: 0 0 6px; font-weight: 800; color: var(--accent-ink); }
+.di-boite .di-sim-msg-in { margin: 8px 0; }
+
+/* figure avec une règle à lire (diffraction + interférences) : assez grande pour mesurer, défilement horizontal sur téléphone */
+.di-fig-cadre:has(.di-fig-regle) { overflow-x: auto; -webkit-overflow-scrolling: touch; justify-content: flex-start; }
+.di-figure.di-fig-regle { min-width: 540px; margin: 0 auto; }
