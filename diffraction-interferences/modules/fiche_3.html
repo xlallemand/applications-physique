@@ -18,7 +18,7 @@
 
 <script>
 /* Fiche récapitulative du module 3 : une section par sous-module de cours (ancres du PLAN) */
-const { fr, demo, figFranges, figCote, figImportant, figBulle } = DI;
+const { fr, demo, a12, figFranges, figCote, figImportant, figBulle, figDiffInter, figDeuxFentes } = DI;
 document.getElementById('fiche').innerHTML = `
   <div class="er-card"><span class="er-badge">MODULE 3 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Interfrange</h2></div>
 
@@ -42,6 +42,15 @@ document.getElementById('fiche').innerHTML = `
     <div class="cle"><p>Lumière blanche${' '}: frange centrale blanche, franges colorées. Bulle de savon${' '}: les rayons réfléchis sur les deux faces du film n'ont pas suivi le même chemin (différence de marche)${' '}; ils ressortent parallèles et interfèrent dans l'œil, qui les fait converger. Couleur selon l'épaisseur.</p>
       <p>Couche antireflet et casque antibruit${' '}: interférences destructives. Mesures de très petites distances.</p></div>
     <div class="di-fiche-fig">${figBulle()}</div>
+  </section>
+
+  <section class="er-card" id="diffinter">
+    <h3 class="cours-titre">Interférences et diffraction</h3>
+    <div class="cle"><p>Fentes d'Young${' '}: on voit les deux phénomènes. La <b>diffraction</b> par chaque fente donne la tache centrale de largeur ℓ${' '}: elle dépend de la <b>largeur d'une fente</b>. Les <b>interférences</b> entre les deux fentes découpent la tache en franges${' '}: l'interfrange i dépend de la <b>distance entre les fentes</b>.</p></div>
+    <div class="cle"><p>Largeur d'une fente b${' '}: ℓ = ${fr('2λD', 'b')} (θ = ${fr('λ', 'b')} et θ = ${fr('ℓ', '2D')}).</p><p>Distance a entre les fentes${' '}: i = ${fr('λD', 'a')}.</p></div>
+    <div class="di-attention"><p><b class="cle-titre">Pas le même a${' '}!</b> Dans θ = λ / a, a est la largeur de la fente${' '}; dans i = λD / a, a est la distance entre les fentes. Les notations changent (a, b, e, ε, ${a12}, d…)${' '}: repère ce que représente chaque lettre avant d'écrire la formule.</p></div>
+    <div class="di-fiche-fig">${figDiffInter({ marques: true, n: 5 })}</div>
+    <div class="di-fiche-fig">${figDeuxFentes({ larg: 'b', ecart: 'a' })}</div>
   </section>
 
   <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_3a_cours.html">Revoir le cours</a>
