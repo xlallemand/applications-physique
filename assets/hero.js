@@ -1282,7 +1282,7 @@
         const xsat = xo + r * Math.cos(th), ysat = yo + r * Math.sin(th);
         ctx.globalAlpha = .6; ctx.beginPath(); ctx.arc(xsat, ysat, 5, 0, 2 * Math.PI); ctx.fill();
         ctx.globalAlpha = .55; fleche(xsat, ysat, xsat + 46 * Math.sin(th), ysat - 46 * Math.cos(th), 2);
-        fleche(xsat, ysat, xsat - 38 * Math.cos(th), ysat - 38 * Math.sin(th), 2);
+        fleche(xsat, ysat, xsat - r * .42 * Math.cos(th), ysat - r * .42 * Math.sin(th), 2);  // s'arrête avant la planète
       }
       // formules en filigrane
       ctx.font = `600 19px ${police()}`; ctx.globalAlpha = .2;

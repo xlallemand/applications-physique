@@ -8,7 +8,8 @@
      - orbite équatoriale ou inclinée (50°, avec une vue de côté) ;
      - Terre : référentiel géocentrique (la Terre tourne en 24 h) ou terrestre (la Terre est fixe,
        trace du satellite) : un satellite géostationnaire reste à la verticale du même point ;
-     - temps accéléré : 1 s ↔ 1 h (10 jours autour du Soleil) à × 1 ; mouvement réduit : départ à l'arrêt ;
+       dans le référentiel terrestre, les vecteurs (ceux du référentiel géocentrique) tournent avec la vue ;
+     - temps accéléré : 1 s ↔ 30 min (5 jours autour du Soleil) à × 1 ; mouvement réduit : départ à l'arrêt ;
      - valeurs montrées ou « à trouver » (v et T à calculer).
    SPL.simOrbite(zone)   construit la page (cadre SPL.cadre, défis SPL.defis : sim.js)
    ============================================================ */
@@ -22,7 +23,7 @@
   const ROT = { terre: 86400, mars: 88643, jupiter: 35730, soleil: 2.19e6 };
   // altitudes réglables (km) et secondes simulées par seconde réelle à × 1
   const PLAGE = { terre: [200, 400000], mars: [100, 30000], jupiter: [1000, 3e6], soleil: [1e6, 6e9] };
-  const ECH = { terre: 3600, mars: 3600, jupiter: 3600, soleil: 864000 };
+  const ECH = { terre: 1800, mars: 1800, jupiter: 1800, soleil: 432000 };
   const FOND = { terre: ['#cfe3e8', '#0e7490'], mars: ['#f1d2c0', '#c2570c'], jupiter: ['#eedfc8', '#9a6a2f'], soleil: ['#f3d27a', '#d9a21b'] };
   const INCL = 50 * Math.PI / 180, POS = 1000;
   const GEO = { terre: 'géocentrique', mars: 'centré sur Mars', jupiter: 'centré sur Jupiter', soleil: 'héliocentrique' };
@@ -152,6 +153,7 @@
       let g = '';
       // titre de la vue
       g += etiq(8, 16 * k, terrestre ? 'Vue de dessus, référentiel terrestre' : `Vue de dessus (depuis le pôle Nord), référentiel ${GEO[astre]}`, { t: 12 * k, c: '#55585f' });
+      if (terrestre && ['v', 'a', 'F', 'frenet'].some(opt)) g += etiq(8, 32 * k, 'Vecteurs du référentiel géocentrique', { t: 12 * k, c: '#55585f' });
       // orbite (pointillés) ou trace du satellite dans le référentiel terrestre
       if (!terrestre) g += `<ellipse cx="${f1(cx)}" cy="${f1(cy)}" rx="${f1(Ro)}" ry="${f1(Ro * Math.cos(incl))}" fill="none" stroke="${COUL.orbite}" stroke-width="1.8" stroke-dasharray="6 5"/>`;
       else if (trace.length > 1) g += `<polyline points="${trace.map(([x, y]) => f1(cx + x * Ro) + ',' + f1(cy - y * Ro)).join(' ')}" fill="none" stroke="${COUL.orbite}" stroke-width="2" stroke-dasharray="2 4"/>`;
@@ -173,9 +175,10 @@
         g += fl(cx, cy, cx + Ra * ux, cy + Ra * uy, '#16181d', { ep: 1.5, lt: 7 }) + etiq(cx + Ra * .5 * ux + 10, cy + Ra * .5 * uy + 14, 'R', { t: 13 * k, g: 800, c: '#16181d' });
         if (Ro - Ra > 24 && orbite === 'equat') g += fl(cx + Ra * ux, cy + Ra * uy, cx + rr * ux, cy + rr * uy, '#16181d', { ep: 1.5, lt: 7, double: true }) + etiq(cx + (Ra + rr) / 2 * ux - 14, cy + (Ra + rr) / 2 * uy + 4, 'h', { t: 14 * k, g: 800, c: '#16181d' });
       }
-      // vecteurs (référentiel géocentrique) : directions projetées dans la vue de dessus
-      if (!terrestre) {
-        const tx3 = [-Math.sin(th), Math.cos(th) * Math.cos(incl)], nx3 = [-P3[0] / q.r, -P3[1] / q.r];
+      // vecteurs (référentiel géocentrique) : directions projetées dans la vue de dessus,
+      // tournées de off dans le référentiel terrestre (comme le satellite)
+      {
+        const tx3 = rot(-Math.sin(th), Math.cos(th) * Math.cos(incl)), nx3 = rot(-P3[0] / q.r, -P3[1] / q.r);
         const L = { v: 0.24 * mn, a: 0.15 * mn, F: 0.2 * mn * m / 5, u: 0.08 * mn };
         const vect = (d, long, coul, nom, ind, ep, cote, dec) => {
           // dec : décalage du point de départ le long de la vitesse (F⃗ et a⃗ ont la même direction)
@@ -213,16 +216,16 @@
       bande.innerHTML = `<span>h${NB}=${NB}<b>${fmtKm(h)}</b></span><span>r${NB}=${NB}R${NB}+${NB}h${NB}=${NB}<b>${q.r >= 1e9 ? sci(q.r / 1e3, 3) : fmt(Math.round(q.r / 1e3))}${NB}km</b></span>
         <span>v${NB}=${NB}<b>${cache ? '?' : cs(q.v / 1e3, 3) + NB + 'km·s<sup>−1</sup>'}</b></span><span>a${NB}=${NB}<b>${q.a >= 0.01 ? cs(q.a, 3) : sci(q.a, 3)}${NB}${MS2}</b></span>
         <span>F${NB}=${NB}<b>${q.F >= 1e4 ? sci(q.F, 3) : cs(q.F, 3)}${NB}N</b></span><span>T${NB}=${NB}<b>${Ttxt}</b></span>`;
-      $('horloge').innerHTML = `t${NB}=${NB}<b>${t < 60 ? '0' + NB + 'min' : duree(t)}</b> <span class="sp-petit">(${astre === 'soleil' ? '1' + NB + 's' + NB + '↔' + NB + '10' + NB + 'jours' : '1' + NB + 's' + NB + '↔' + NB + '1' + NB + 'h'} à${NB}×${NB}1)</span>`;
+      $('horloge').innerHTML = `t${NB}=${NB}<b>${t < 60 ? '0' + NB + 'min' : duree(t)}</b> <span class="sp-petit">(${astre === 'soleil' ? '1' + NB + 's' + NB + '↔' + NB + '5' + NB + 'jours' : '1' + NB + 's' + NB + '↔' + NB + '30' + NB + 'min'} à${NB}×${NB}1)</span>`;
     }
 
     /* ---------- v et T à trouver ---------- */
     $('mode').querySelectorAll('button').forEach(b => { b.onclick = () => { mode = b.dataset.k; presser('mode', mode); trouverMaj(); dessiner(); }; });
     function trouverMaj() {
       const z = $('trouver');
-      if (mode !== 'cache') { z.innerHTML = `<p class="sp-p">Passe en «${NB}À trouver${NB}»${NB}: v et T sont cachés, calcule-les avec les données du bandeau et les formules du cours.</p>`; return; }
+      if (mode !== 'cache') { z.innerHTML = `<p class="sp-p">Passe en «${NB}À trouver${NB}»${NB}: v et T sont cachés, calcule-les avec les données du bandeau, v${NB}=${NB}${rac(fr('G M', 'r'))} et T${NB}=${NB}${fr('2π r', 'v')}.</p>`; return; }
       const q = grandeurs(), jours = astre === 'soleil', uT = jours ? 'jours' : 'h';
-      z.innerHTML = `<div class="callout-accent sp-trouver"><p class="sp-p">${A().nom}${NB}: M${NB}=${NB}${sci(A().M, 3)}${NB}kg, R${NB}=${NB}${fmtKm(A().R / 1e3)}${NB}; G${NB}=${NB}6,67${NB}×${NB}10<sup>−11</sup>${NB}SI.</p>
+      z.innerHTML = `<div class="callout-accent sp-trouver"><p class="sp-p">${A().nom}${NB}: M${NB}=${NB}${sci(A().M, 3)}${NB}kg, <span class="sp-nobr">R${NB}=${NB}${fmtKm(A().R / 1e3)}</span>${NB}; G${NB}=${NB}6,67${NB}×${NB}10<sup>−11</sup>${NB}SI. On donne${NB}: v${NB}=${NB}${rac(fr('G M', 'r'))} et T${NB}=${NB}${fr('2π r', 'v')}.</p>
         <div class="ph-valeur"><span class="ph-lab">v${NB}=</span><span data-c="v"></span><span class="ph-unite">km·s<sup>−1</sup></span>${CALC}</div>
         <div class="ph-valeur"><span class="ph-lab">T${NB}=</span><span data-c="T"></span><span class="ph-unite">${uT}</span>${CALC}</div>
         <button type="button" class="btn-small" data-a="valT">Valider</button>

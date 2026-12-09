@@ -22,13 +22,18 @@
    1. demi-grand axe a = (r_P + r_A) / 2          2. vocabulaire de l'ellipse (grille)
    3. loi des aires : où la vitesse est maximale / minimale (QCM)   4. loi des aires : aires et durées (QCM)
    5. k = T² / a³ pour une planète                6. période à partir de k et de a (années)
-   7. demi-grand axe à partir de T et de k (∛)    8. masse de l'astre central M = 4π² / (G k)
-   9. orbite stationnaire autour de la Terre ou de Mars : altitude   10. troisième loi : comparaison (QCM)
+   7. demi-grand axe à partir de T et de k (∛)    8. établir k = 4π² / (G M) à partir de T (QCM), puis M = 4π² / (G k)
+   9. orbite stationnaire autour de la Terre ou de Mars : altitude (r = ∛(G M T² / (4π²)) donnée)
+   10. troisième loi : comparaison ou établir r à partir de T (QCM)
+   Expressions qui ne sont pas à connaître : T = 2π √(r³ / (G M)) est donnée, la 3e loi de Kepler ne l'est pas ;
+   r = ∛(G M T² / (4π²)) est donnée quand on l'utilise.
    ============================================================ */
 const { o, fq, fmt, cs, sci, proche, fr, rac, demo, hasard, figEllipse, figAires } = SPL;
 const nb = (q, label, valeur, unite, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, rel: .015, calc: true, signe: false }, opts);
 const sc = (q, label, valeur, unite, opts) => Object.assign({ type: 'sci', q, label, valeur, unite, rel: .015, calc: true, cs: 3 }, opts);
 const G = 6.67e-11, g6 = '6,67 × 10<sup>−11</sup>', K = 2.97e-19, AN = 3.156e7, S2M3 = 's<sup>2</sup>·m<sup>−3</sup>';
+// période d'un satellite en orbite circulaire (donnée : elle n'est pas à connaître)
+const FT = `T = 2π ${rac(fr('r<sup>3</sup>', 'G M'))}`, FR = `r = ∛${fr('G M T<sup>2</sup>', '4π<sup>2</sup>')}`;
 
 function demiAxe() {
   const [nom, rP, rA] = hasard([['Mars', 206.6, 249.2], ['Mercure', 46.0, 69.8], ['Saturne', 1352.6, 1514.5], ['Vénus', 107.5, 108.9]]), a = (rP + rA) / 2;
@@ -38,7 +43,7 @@ function demiAxe() {
       solution: demo(['a = ' + fr('r<sub>P</sub> + r<sub>A</sub>', '2'), '= ' + fr(`${fmt(rP)} + ${fmt(rA)}`, '2'), `= ${fmt(a)} millions de km`]) })] };
 }
 function vocabulaire() {
-  return { theme: 'Loi des orbites', enonce: figEllipse({ lettres: false }),
+  return { theme: '1<sup>re</sup> loi de Kepler : loi des orbites', enonce: figEllipse({ lettres: false }),
     parties: [{ type: 'grille', q: 'Associe chaque mot à sa définition.', options: [o('f', 'Soleil'), o('p', 'point le plus proche du Soleil'), o('a', 'point le plus éloigné'), o('v', 'point vide')],
       lignes: [{ id: 'F', label: 'Foyer F', bonne: 'f', indices: { v: 'Le Soleil occupe l\'un des foyers ; c\'est l\'autre qui est vide.' } },
         { id: 'F2', label: 'Second foyer F′', bonne: 'v', indices: { f: 'Le Soleil n\'occupe qu\'un seul foyer.' } },
@@ -48,18 +53,18 @@ function vocabulaire() {
 }
 function vitesseAires() {
   const max = hasard([true, false]);
-  return { theme: 'Loi des aires et vitesse', parties: [fq.choix(`Sur son orbite elliptique, une planète a sa vitesse ${max ? 'maximale' : 'minimale'} :`, [o('p', 'au périhélie'), o('a', 'à l\'aphélie'), o('n', 'en aucun point : sa vitesse est constante')], max ? 'p' : 'a', { melanger: false,
-    indice: 'Loi des aires : près du Soleil, le secteur est court, l\'arc parcouru pendant la même durée est plus long.',
+  return { theme: '2<sup>e</sup> loi de Kepler : loi des aires', parties: [fq.choix(`Sur son orbite elliptique, une planète a sa vitesse ${max ? 'maximale' : 'minimale'} :`, [o('p', 'au périhélie'), o('a', 'à l\'aphélie'), o('n', 'en aucun point : sa vitesse est constante')], max ? 'p' : 'a', { melanger: false,
+    indice: '2<sup>e</sup> loi de Kepler (loi des aires) : près du Soleil, le secteur est court, l\'arc parcouru pendant la même durée est plus long.',
     solution: '<p>Vitesse maximale au périhélie (près du Soleil), minimale à l\'aphélie.</p>' })] };
 }
 function airesDurees() {
-  return { theme: 'Aires et durées', enonce: figAires({}), parties: [fq.choix('Les deux secteurs A₁ et A₂ sont balayés pendant la même durée Δt. On peut dire :', [o('ok', 'A₁ = A₂ et l\'arc parcouru est plus long près du Soleil'), o('arc', 'les arcs parcourus sont égaux'), o('a2', 'A₂ est plus grande, car le secteur est plus long')], 'ok', { melanger: false, colonne: true,
+  return { theme: '2<sup>e</sup> loi de Kepler : aires et durées', enonce: figAires({}), parties: [fq.choix('Les deux secteurs A₁ et A₂ sont balayés pendant la même durée Δt. On peut dire :', [o('ok', 'A₁ = A₂ et l\'arc parcouru est plus long près du Soleil'), o('arc', 'les arcs parcourus sont égaux'), o('a2', 'A₂ est plus grande, car le secteur est plus long')], 'ok', { melanger: false, colonne: true,
     indices: { arc: 'Ce sont les aires qui sont égales, pas les arcs.', a2: 'Le secteur A₂ est plus long mais plus étroit : les aires sont égales.' },
-    solution: '<p>Loi des aires : aires égales pendant des durées égales ; près du Soleil, l\'arc est plus long, la planète va plus vite.</p>' })] };
+    solution: '<p>2<sup>e</sup> loi de Kepler (loi des aires) : aires égales pendant des durées égales ; près du Soleil, l\'arc est plus long, la planète va plus vite.</p>' })] };
 }
 function constanteK() {
   const [nom, a, Tj] = hasard([['Mars', 227.92e9, 686.980], ['Jupiter', 778.57e9, 4332.59], ['Vénus', 108.21e9, 224.701], ['Saturne', 1426.7e9, 10759.22]]), T = Tj * 86400, k = T * T / a ** 3;
-  return { theme: 'Constante de la troisième loi', enonce: `<p>${nom} : a = ${sci(a, 4)} m et T = ${fmt(Tj)} jours.</p>`,
+  return { theme: '3<sup>e</sup> loi de Kepler : loi des périodes', enonce: `<p>${nom} : a = ${sci(a, 4)} m et T = ${fmt(Tj)} jours.</p>`,
     parties: [sc('Calcule le rapport T<sup>2</sup> / a<sup>3</sup>, en unités SI.', 'T<sup>2</sup> / a<sup>3</sup> =', k, S2M3, {
       diag: x => (proche(x, k / 86400 ** 2, .03) ? 'Convertis T en secondes.' : proche(x, Math.sqrt(k), .05) ? 'T au carré et a au cube.' : 'T en s (1 jour = 86 400 s), a en m.'),
       solution: demo([`T = ${fmt(Tj)} × 86 400`, `≈ ${sci(T, 4)} s`, '> donc :', fr('T<sup>2</sup>', 'a<sup>3</sup>') + ' = ' + fr(`(${sci(T, 4)})<sup>2</sup>`, `(${sci(a, 4)})<sup>3</sup>`), `≈ ${sci(k, 3)} ${S2M3}`, '> même valeur pour toutes les planètes.']) })] };
@@ -80,31 +85,38 @@ function demiAxeT() {
 }
 function masseCentrale() {
   const [nom, M] = hasard([['Jupiter', 1.90e27], ['Saturne', 5.68e26], ['la Terre', 5.97e24], ['Uranus', 8.68e25]]), k = +(4 * Math.PI ** 2 / (G * M)).toPrecision(3), Mc = 4 * Math.PI ** 2 / (G * k);
-  return { theme: 'Masse de l\'astre central', enonce: `<p>Pour des satellites de ${nom}, le graphique T<sup>2</sup> = f(a<sup>3</sup>) est une droite passant par l'origine, de coefficient directeur k = ${sci(k, 3)} ${S2M3}.</p>`,
-    parties: [sc(`Calcule la masse de ${nom}.`, 'M =', Mc, 'kg', {
+  return { theme: 'Masse de l\'astre central', enonce: `<p>Pour des satellites de ${nom}, le graphique T<sup>2</sup> = f(a<sup>3</sup>) est une droite passant par l'origine, de coefficient directeur k = ${sci(k, 3)} ${S2M3}. Pour un satellite en orbite circulaire de rayon r : <span class="sp-nobr">${FT}</span>.</p>`,
+    parties: [fq.choix('Établis l\'expression de la constante k de la 3<sup>e</sup> loi de Kepler :', [o('ok', 'k = ' + fr('4π<sup>2</sup>', 'G M')), o('2', 'k = ' + fr('2π', 'G M')), o('inv', 'k = ' + fr('G M', '4π<sup>2</sup>'))], 'ok', { melanger: false,
+      indices: { 2: 'Élève T au carré : (2π)<sup>2</sup> = 4π<sup>2</sup>.', inv: `3<sup>e</sup> loi de Kepler : k = ${fr('T<sup>2</sup>', 'a<sup>3</sup>')}, avec T<sup>2</sup> au numérateur.` },
+      solution: demo([FT, '⟺ T<sup>2</sup> = ' + fr('4π<sup>2</sup> r<sup>3</sup>', 'G M'), '⟺ ' + fr('T<sup>2</sup>', 'r<sup>3</sup>') + ' = ' + fr('4π<sup>2</sup>', 'G M'), '> 3<sup>e</sup> loi de Kepler : ce rapport est la constante k.', 'k = ' + fr('4π<sup>2</sup>', 'G M')]) }),
+      sc(`Calcule la masse de ${nom}.`, 'M =', Mc, 'kg', {
       diag: x => (proche(x, Mc / (4 * Math.PI ** 2), .03) ? 'N\'oublie pas 4π<sup>2</sup>.' : `k = ${fr('4π<sup>2</sup>', 'G M')}, donc M = ${fr('4π<sup>2</sup>', 'G k')}.`),
       solution: demo(['M = ' + fr('4π<sup>2</sup>', 'G k'), '= ' + fr('4π<sup>2</sup>', `${g6} × ${sci(k, 3)}`), `≈ ${sci(Mc, 3)} kg`]) })] };
 }
 function stationnaire() {
   const [nom, M, R, T, Ttxt] = hasard([['la Terre', 5.97e24, 6.37e6, 86400, '24 h'], ['Mars', 6.42e23, 3.39e6, 88620, '24 h 37 min (88 620 s)']]);
   const r = Math.cbrt(G * M * T * T / (4 * Math.PI ** 2)), h = (r - R) / 1e3;
-  return { theme: 'Orbite stationnaire', enonce: `<p>${nom[0].toUpperCase() + nom.slice(1)} tourne sur elle-même en ${Ttxt}. Masse : ${sci(M, 3)} kg ; rayon : ${fmt(R / 1e3)} km.</p>`,
+  return { theme: 'Orbite stationnaire', enonce: `<p>${nom[0].toUpperCase() + nom.slice(1)} tourne sur elle-même en ${Ttxt}. Masse : ${sci(M, 3)} kg ; rayon : ${fmt(R / 1e3)} km. Le rayon de l'orbite circulaire d'un satellite de période T est <span class="sp-nobr">${FR}</span>.</p>`,
     parties: [nb(`Calcule l'altitude h d'un satellite qui reste au-dessus du même point de ${nom}, en km (3 chiffres significatifs).`, 'h =', h, 'km', {
       diag: x => (proche(x, r / 1e3, .02) ? 'C\'est le rayon r de l\'orbite : h = r − R.' : proche(x, h * 1e3, .02) ? 'Donne h en km.' : `r = ∛${fr('G M T<sup>2</sup>', '4π<sup>2</sup>')} avec T en s, puis h = r − R.`),
       solution: demo(['r = ∛' + fr('G M T<sup>2</sup>', '4π<sup>2</sup>'), '= ∛' + fr(`${g6} × ${sci(M, 3)} × ${fmt(T)}<sup>2</sup>`, '4π<sup>2</sup>'), `≈ ${sci(r, 3)} m`, '> donc :', 'h = r − R', `≈ ${fmt(+h.toPrecision(3))} km`]) })] };
 }
 function comparaison() {
-  const [q, b, opts, ind] = hasard([
+  // [question, bonne réponse, options, indice, correction (facultative : l'indice sinon)]
+  const [q, b, opts, ind, sol] = hasard([
     ['Neptune est 30 fois plus loin du Soleil que la Terre. Sa période de révolution est :', 'plus', [o('plus', 'plus grande que 30 ans'), o('30', 'égale à 30 ans'), o('moins', 'plus petite que 30 ans')], 'T<sup>2</sup> = k a<sup>3</sup> : T est proportionnelle à a<sup>3/2</sup>, et 30<sup>3/2</sup> ≈ 164 ans.'],
-    ['Sur le graphique T<sup>2</sup> = f(a<sup>3</sup>) des planètes, le coefficient directeur de la droite est :', 'k', [o('k', 'k = 4π<sup>2</sup> / (G M<sub>Soleil</sub>)'), o('G', 'la constante G'), o('m', 'la masse des planètes')], 'T<sup>2</sup> = k a<sup>3</sup> avec k = 4π<sup>2</sup> / (G M), M masse du Soleil.'],
+    [`Pour une orbite circulaire, ${FT}. Établis l'expression du rayon r de l'orbite :`, 'r', [o('r', FR), o('inv', `r = ∛${fr('4π<sup>2</sup>', 'G M T<sup>2</sup>')}`), o('sq', `r = ${rac(fr('G M T<sup>2</sup>', '4π<sup>2</sup>'))}`)],
+      'Élève T au carré pour faire disparaître la racine, puis isole r<sup>3</sup> et prends la racine cubique.',
+      demo([FT, '⟺ T<sup>2</sup> = ' + fr('4π<sup>2</sup> r<sup>3</sup>', 'G M'), '⟺ r<sup>3</sup> = ' + fr('G M T<sup>2</sup>', '4π<sup>2</sup>'), '⟺ ' + FR])],
+    [`Pour une orbite circulaire, ${FT}. Sur le graphique T<sup>2</sup> = f(a<sup>3</sup>) des planètes, le coefficient directeur de la droite est :`, 'k', [o('k', 'k = 4π<sup>2</sup> / (G M<sub>Soleil</sub>)'), o('G', 'la constante G'), o('m', 'la masse des planètes')], 'T<sup>2</sup> = k a<sup>3</sup> avec k = 4π<sup>2</sup> / (G M), M masse du Soleil.'],
     ['Les satellites de Jupiter et les planètes ont-ils la même constante k = T<sup>2</sup> / a<sup>3</sup> ?', 'non', [o('non', 'non'), o('oui', 'oui')], 'k = 4π<sup>2</sup> / (G M) dépend de l\'astre central : Jupiter ou le Soleil.']]);
-  return { theme: 'Troisième loi de Kepler', parties: [fq.choix(q, opts, b, { melanger: false, colonne: opts.length > 2, indice: ind, solution: `<p>${ind}</p>` })] };
+  return { theme: '3<sup>e</sup> loi de Kepler', parties: [fq.choix(q, opts, b, { melanger: false, colonne: opts.length > 2, indice: ind, solution: sol || `<p>${ind}</p>` })] };
 }
 
 SPL.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 2 · QUESTIONS', titre: 'Lois de Kepler',
-  intro: '<p class="er-contexte">Loi des orbites, loi des aires, loi des périodes T<sup>2</sup> / a<sup>3</sup> = k, masse de l\'astre central, orbite géostationnaire. Les valeurs changent à chaque série.</p>',
+  intro: '<p class="er-contexte">1<sup>re</sup>, 2<sup>e</sup> et 3<sup>e</sup> lois de Kepler (loi des orbites, loi des aires, loi des périodes T<sup>2</sup> / a<sup>3</sup> = k), masse de l\'astre central, orbite géostationnaire. Les valeurs changent à chaque série.</p>',
   questions: () => [demiAxe(), vocabulaire(), vitesseAires(), airesDurees(), constanteK(), periode(), demiAxeT(), masseCentrale(), stationnaire(), comparaison()],
   revoir: { href: 'module_2a_cours.html', label: 'Revoir les cours' },
   suite: { href: 'module_3.html', label: 'Module 3 : exercices →' },

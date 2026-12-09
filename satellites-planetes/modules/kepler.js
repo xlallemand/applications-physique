@@ -5,7 +5,7 @@
      - Aires : mouvement képlérien (équation de Kepler E − e sin E = 2π t / T), secteurs balayés pendant
        des durées égales (T / 8, T / 12 ou T / 16), aires affichées en % de l'ellipse, vecteur vitesse
        (longueur proportionnelle à v) ; vitesse maximale au périhélie, minimale à l'aphélie ;
-     - Périodes : données réelles (planètes telluriques, planètes géantes, satellites de Jupiter),
+     - Périodes : données réelles (les huit planètes du Système solaire, satellites de Jupiter),
        tableau a, T, T² / a³, graphique T² = f(a³) et modélisation par une droite passant par l'origine
        (régression), planète fictive (Cérès) et masse de l'astre central à partir du coefficient directeur.
    Mouvement réduit : l'animation démarre à l'arrêt.
@@ -19,8 +19,8 @@
   const G = SPL.G, J = 86400;
   // données réelles : demi-grand axe a (m), période T (jours)
   const SYSTEMES = {
-    tell: { nom: 'Planètes telluriques', centre: 'Soleil', M: 1.99e30, astres: [['Mercure', 57.91e9, 87.969], ['Vénus', 108.21e9, 224.701], ['Terre', 149.60e9, 365.256], ['Mars', 227.92e9, 686.980]] },
-    gean: { nom: 'Planètes géantes', centre: 'Soleil', M: 1.99e30, astres: [['Jupiter', 778.57e9, 4332.59], ['Saturne', 1426.7e9, 10759.22], ['Uranus', 2872.46e9, 30688.5], ['Neptune', 4495.06e9, 60182]] },
+    sol: { nom: 'Système solaire', centre: 'Soleil', M: 1.99e30, astres: [['Mercure', 57.91e9, 87.969], ['Vénus', 108.21e9, 224.701], ['Terre', 149.60e9, 365.256], ['Mars', 227.92e9, 686.980],
+      ['Jupiter', 778.57e9, 4332.59], ['Saturne', 1426.7e9, 10759.22], ['Uranus', 2872.46e9, 30688.5], ['Neptune', 4495.06e9, 60182]] },
     jup: { nom: 'Satellites de Jupiter', centre: 'Jupiter', M: 1.90e27, astres: [['Io', 421.7e6, 1.769], ['Europe', 671.0e6, 3.551], ['Ganymède', 1070.4e6, 7.155], ['Callisto', 1882.7e6, 16.689]] }
   };
   const PRESETS = [['Terre', 0.017], ['Mars', 0.093], ['Mercure', 0.206], ['Halley', 0.967]];
@@ -34,9 +34,9 @@
 
   function simKepler(zone) {
     const bilanHTML = `<div class="sp-bilan">
-      <div class="cle"><p><b>Loi des orbites</b>${NB}: dans le référentiel héliocentrique, l'orbite de chaque planète est une <b>ellipse</b> dont le Soleil occupe l'un des <b>foyers</b>.</p></div>
-      <div class="cle"><p><b>Loi des aires</b>${NB}: le segment Soleil-planète balaie des <b>aires égales</b> pendant des <b>durées égales</b>${NB}: la planète va plus vite au périhélie qu'à l'aphélie.</p></div>
-      <div class="cle"><p><b>Loi des périodes</b>${NB}: <span class="sp-nobr">${fr('T<sup>2</sup>', 'a<sup>3</sup>')}${NB}=${NB}k</span>, la même constante pour tous les astres qui tournent autour du même astre central. Orbite circulaire${NB}: <span class="sp-nobr">k${NB}=${NB}${fr('4π<sup>2</sup>', 'G M')}</span>.</p></div></div>`;
+      <div class="cle"><p><b>1<sup>re</sup> loi de Kepler, loi des orbites</b>${NB}: dans le référentiel héliocentrique, l'orbite de chaque planète est une <b>ellipse</b> dont le Soleil occupe l'un des <b>foyers</b>.</p></div>
+      <div class="cle"><p><b>2<sup>e</sup> loi de Kepler, loi des aires</b>${NB}: le segment Soleil-planète balaie des <b>aires égales</b> pendant des <b>durées égales</b>${NB}: la planète va plus vite au périhélie qu'à l'aphélie.</p></div>
+      <div class="cle"><p><b>3<sup>e</sup> loi de Kepler, loi des périodes</b>${NB}: <span class="sp-nobr">${fr('T<sup>2</sup>', 'a<sup>3</sup>')}${NB}=${NB}k</span>, la même constante pour tous les astres qui tournent autour du même astre central. Orbite circulaire${NB}: <span class="sp-nobr">k${NB}=${NB}${fr('4π<sup>2</sup>', 'G M')}</span>, à retrouver à partir de <span class="sp-nobr">T${NB}=${NB}2π${NB}${SPL.rac(fr('r<sup>3</sup>', 'G M'))}</span>.</p></div></div>`;
     const C = SPL.cadre(zone, {
       badge: 'MODULE 2 · ANIMATION', titre: 'Lois de Kepler', cls: 'sp-kep',
       bande: '<div class="sp-bande" data-a="bande" aria-live="polite"></div>',
@@ -59,7 +59,7 @@
         { id: 'aires', html: `<span class="sp-lab">Durée Δt de chaque secteur</span><div class="sp-seg" data-a="nsec">${[8, 12, 16].map(n => `<button type="button" data-k="${n}" aria-pressed="${n === 12}">T${NB}/${NB}${n}</button>`).join('')}</div>
           <label class="sp-cocher"><input type="checkbox" data-c="vit" checked> Vecteur vitesse ${V('v')}</label>
           <p class="sp-p sp-petit">Les aires sont données en pourcentage de l'aire de l'ellipse.</p>` },
-        { id: 'per', html: `<div class="sp-seg" data-a="sys">${Object.keys(SYSTEMES).map(k => `<button type="button" data-k="${k}" aria-pressed="${k === 'tell'}">${SYSTEMES[k].nom}</button>`).join('')}</div>
+        { id: 'per', html: `<div class="sp-seg" data-a="sys">${Object.keys(SYSTEMES).map(k => `<button type="button" data-k="${k}" aria-pressed="${k === 'sol'}">${SYSTEMES[k].nom}</button>`).join('')}</div>
           <span class="sp-lab">Ajouter au tableau</span><div class="sp-seg" data-a="astres"></div>
           <div class="sp-anim-ctrl"><button type="button" class="btn-secondary" data-a="tout">Tout ajouter</button><button type="button" class="btn-secondary" data-a="vider">Vider</button><button type="button" class="btn-primary" data-a="modele">Modéliser</button></div>
           <div data-a="modTxt"></div>` },
@@ -71,8 +71,8 @@
 
     /* ---------- état ---------- */
     let ong = 'orb', e = 0.5, enMarche = !SPL.reduit(), vit = 1, t = 0;     // t : en périodes (aires) ou en tours (jardinier)
-    let jardin = null, N = 12, sys = 'tell';
-    const ajoutes = { tell: new Set(), gean: new Set(), jup: new Set() }, modeles = {};
+    let jardin = null, N = 12, sys = 'sol';
+    const ajoutes = { sol: new Set(), jup: new Set() }, modeles = {};
     const vus = { cercle: false, jardin: false, secteurs: 0, peri: false, aph: false, ceres: false, msol: false, mjup: false };
     const R = SPL.lierReglages(zone, { e: { aff: x => fmt(x, 2) } }, v => { e = v.e; majPresets(); reinit(); });
     const opt = k => zone.querySelector(`[data-c="${k}"]`).checked;
@@ -206,7 +206,8 @@
       const W = C.fig.clientWidth, H = C.fig.clientHeight, tel = W < 560;
       const xmax0 = Math.max(...S.astres.map(x => x[1] ** 3)) * 1.08, ymax0 = Math.max(...S.astres.map(x => (x[2] * J) ** 2)) * 1.08;
       const px = Math.floor(Math.log10(xmax0)), py = Math.floor(Math.log10(ymax0));
-      const xs = Math.pow(10, px), ys = Math.pow(10, py), xmax = xmax0 / xs, ymax = ymax0 / ys, dxp = pasJoli(xmax), dyp = pasJoli(ymax);
+      const xs = Math.pow(10, px), ys = Math.pow(10, py), xmax = xmax0 / xs, ymax = ymax0 / ys, dxp = pasJoli(xmax);
+      let dyp = pasJoli(ymax);
       const lignes = pts.map(p => `<tr><th scope="row">${p.n}</th><td>${sci(p.a, 4)}</td><td>${fmt(p.Tj)}</td><td>${sci(p.y / p.x, 3)}</td></tr>`).join('');
       const tab = `<table class="ph-tableau sp-kep-tab"><thead><tr><th scope="col">${S.centre === 'Soleil' ? 'Planète' : 'Satellite'}</th><th scope="col">a (m)</th><th scope="col">T (jours)</th><th scope="col">${fr('T<sup>2</sup>', 'a<sup>3</sup>')} (s<sup>2</sup>·m<sup>−3</sup>)</th></tr></thead>
         <tbody>${lignes || `<tr><td colspan="4">Ajoute des ${S.centre === 'Soleil' ? 'planètes' : 'satellites'} avec le panneau (onglet Périodes).</td></tr>`}</tbody></table>`;
@@ -214,6 +215,8 @@
       const zg = C.fig.querySelector('.sp-kep-graphe'), Wg = zg.clientWidth, Hg = zg.clientHeight;
       if (!Wg || !Hg) return;
       const gx = tel ? 44 : 56, d = 14, h = 22, bas = 40, X = x => gx + x / xmax * (Wg - gx - d), Y = y => Hg - bas - y / ymax * (Hg - bas - h);
+      // graphique bas (téléphone, tableau des huit planètes) : graduations de l'axe vertical espacées d'au moins 16 px
+      while (dyp < ymax && dyp / ymax * (Hg - bas - h) < 16) dyp = pasJoli(dyp * 10);
       let s = '';
       for (let x = 0; x <= xmax + 1e-9; x += dxp) s += `<line x1="${f1(X(x))}" y1="${h}" x2="${f1(X(x))}" y2="${Hg - bas}" stroke="${COUL.grille}"/>` + txt(X(x), Hg - bas + 15, fmt(+x.toPrecision(6)), { t: 11, a: 'middle' });
       for (let y = 0; y <= ymax + 1e-9; y += dyp) s += `<line x1="${gx}" y1="${f1(Y(y))}" x2="${Wg - d}" y2="${f1(Y(y))}" stroke="${COUL.grille}"/>` + txt(gx - 5, Y(y) + 4, fmt(+y.toPrecision(6)), { t: 11, a: 'end' });
@@ -221,10 +224,14 @@
       s += `<text x="${Wg - 6}" y="${Hg - 6}" font-size="12" font-weight="700" fill="#16181d" text-anchor="end">a<tspan dy="-5" font-size="9">3</tspan><tspan dy="5"> (× 10</tspan><tspan dy="-5" font-size="9">${SUP(px)}</tspan><tspan dy="5"> m</tspan><tspan dy="-5" font-size="9">3</tspan><tspan dy="5">)</tspan></text>`;
       s += `<text x="${gx + 6}" y="${h - 6}" font-size="12" font-weight="700" fill="#16181d">T<tspan dy="-5" font-size="9">2</tspan><tspan dy="5"> (× 10</tspan><tspan dy="-5" font-size="9">${SUP(py)}</tspan><tspan dy="5"> s</tspan><tspan dy="-5" font-size="9">2</tspan><tspan dy="5">)</tspan></text>`;
       if (m) { const xm = Math.min(xmax, ymax * ys / (m.k * xs)); s += `<line x1="${f1(X(0))}" y1="${f1(Y(0))}" x2="${f1(X(xm))}" y2="${f1(Y(m.k * xm * xs / ys))}" stroke="${COUL.a}" stroke-width="2.4"/>`; }
-      pts.forEach(p => {
-        const x = X(p.x / xs), y = Y(p.y / ys);
-        s += `<path d="M${f1(x - 6)},${f1(y)} L${f1(x + 6)},${f1(y)} M${f1(x)},${f1(y - 6)} L${f1(x)},${f1(y + 6)}" stroke="#16181d" stroke-width="2.2"/>` + etiq(x - 7, y - 8, p.n, { t: 11, g: 700, c: '#55585f', a: 'end' });
+      // points ; les noms de points trop proches (planètes près de l'origine) sont regroupés : « Mercure à Jupiter »
+      const groupes = [];
+      pts.map(p => ({ n: p.n, x: X(p.x / xs), y: Y(p.y / ys) })).sort((u, w) => u.x - w.x).forEach(p => {
+        s += `<path d="M${f1(p.x - 6)},${f1(p.y)} L${f1(p.x + 6)},${f1(p.y)} M${f1(p.x)},${f1(p.y - 6)} L${f1(p.x)},${f1(p.y + 6)}" stroke="#16181d" stroke-width="2.2"/>`;
+        const g = groupes[groupes.length - 1], d = g && g[g.length - 1];
+        if (d && Math.hypot(p.x - d.x, p.y - d.y) < 16) g.push(p); else groupes.push([p]);
       });
+      groupes.forEach(g => { const d = g[g.length - 1]; s += etiq(d.x - 7, d.y - 8, g.length > 1 ? `${g[0].n} à ${d.n}` : d.n, { t: 11, g: 700, c: '#55585f', a: g.length > 1 && d.x < Wg / 3 ? 'start' : 'end' }); });
       zg.innerHTML = `<svg viewBox="0 0 ${Wg} ${Hg}" role="img" aria-label="Graphique T² en fonction de a³ : les points sont alignés sur une droite passant par l'origine." font-family="${POLICE}">${s}</svg>`;
       bande.innerHTML = `<span>${S.nom}${NB}: astre central <b>${S.centre}</b></span><span>${pts.length} point${pts.length > 1 ? 's' : ''}</span>${m ? `<span>k${NB}=${NB}<b>${sci(m.k, 3)}${NB}s<sup>2</sup>·m<sup>−3</sup></b></span>` : ''}`;
     }
@@ -266,14 +273,14 @@
       { t: `Aires${NB}: avec e au moins égale à 0,5, laisse la planète balayer au moins six secteurs. Compare leurs aires et la longueur des arcs.`, ok: () => ong === 'aires' && e >= 0.5 && vus.secteurs >= 6, preparer: () => { C.onglet('aires'); if (e < 0.5) { R.mettre('e', 0.6); e = 0.6; majPresets(); } reinit(); } },
       { t: `Aires${NB}: mets en pause quand la planète passe au <b>périhélie</b> P (avec e${NB}≥${NB}0,3). Que dire de sa vitesse${NB}?`, ok: () => vus.peri, preparer: aller('aires') },
       { t: `Aires${NB}: mets en pause quand la planète passe à l'<b>aphélie</b> A (avec e${NB}≥${NB}0,3). Que dire de sa vitesse${NB}?`, ok: () => vus.aph, preparer: aller('aires') },
-      { t: `Périodes${NB}: ajoute les quatre planètes telluriques et les quatre planètes géantes, puis modélise chaque série. Les coefficients k sont-ils les mêmes${NB}?`, ok: () => modeles.tell && modeles.gean && modeles.tell.n === 4 && modeles.gean.n === 4, preparer: aller('per') },
+      { t: `Périodes${NB}: ajoute les huit planètes du Système solaire, puis modélise. Les points sont-ils alignés sur une droite passant par l'origine${NB}?`, ok: () => modeles.sol && modeles.sol.n === 8, preparer: () => { sys = 'sol'; presser('sys', sys); majAstres(); C.onglet('per'); } },
       { t: `Cérès, planète naine, a un demi-grand axe a${NB}=${NB}4,14${NB}×${NB}10<sup>11</sup>${NB}m. Avec la valeur de k du Système solaire, prévois sa période de révolution, en jours.`, ok: () => vus.ceres, preparer: aller('per') },
       { t: `Pour une orbite circulaire, k${NB}=${NB}${fr('4π<sup>2</sup>', 'G M')}. Avec la valeur de k du Système solaire, calcule la masse M du Soleil (G${NB}=${NB}6,67${NB}×${NB}10<sup>−11</sup>${NB}SI).`, ok: () => vus.msol, preparer: aller('per') },
       { t: `Même méthode avec les satellites de Jupiter${NB}: modélise, puis calcule la masse de Jupiter.`, ok: () => vus.mjup, preparer: () => { sys = 'jup'; presser('sys', sys); majAstres(); C.onglet('per'); } }
     ], {
       bilan: `Tous les défis sont réussis${NB}! Ouvre le Bilan.`,
       apres: (i, z) => {
-        const champs = { 6: ['ceres', 'T', 'jours', () => Math.sqrt(kVrai('tell') * CERES ** 3) / J, .02], 7: ['msol', 'M', 'kg', () => 4 * Math.PI ** 2 / (G * kVrai('tell')), .03], 8: ['mjup', 'M', 'kg', () => 4 * Math.PI ** 2 / (G * kVrai('jup')), .03] };
+        const champs = { 6: ['ceres', 'T', 'jours', () => Math.sqrt(kVrai('sol') * CERES ** 3) / J, .02], 7: ['msol', 'M', 'kg', () => 4 * Math.PI ** 2 / (G * kVrai('sol')), .03], 8: ['mjup', 'M', 'kg', () => 4 * Math.PI ** 2 / (G * kVrai('jup')), .03] };
         const c = champs[i];
         if (!c || vus[c[0]]) return;
         const sciM = c[2] === 'kg';
@@ -292,7 +299,7 @@
           if (SPL.proche(v, vrai, c[4])) { vus[c[0]] = true; dire(`Juste${NB}! ${c[1]}${NB}≈${NB}${c[2] === 'kg' ? sci(vrai, 3) : fmt(Math.round(vrai))}${NB}${c[2]}.`, true); verifier(); return; }
           let diag;
           if (i === 6) diag = SPL.proche(v, vrai * J, .03) ? 'Ce résultat est en secondes : divise par 86 400.' : SPL.proche(v, vrai * vrai * J, .05) ? 'Tu as T² : prends la racine carrée.' : `T${NB}=${NB}${SPL.rac('k a<sup>3</sup>')} en s, puis convertis en jours.`;
-          else diag = SPL.proche(v, 1 / vrai, .05) || SPL.proche(v, G * kVrai(i === 7 ? 'tell' : 'jup') / (4 * Math.PI ** 2), .05) ? `M${NB}=${NB}${fr('4π<sup>2</sup>', 'G k')}.` : SPL.proche(v, vrai * 4 * Math.PI ** 2, .05) || SPL.proche(v, vrai / (4 * Math.PI ** 2), .05) ? 'Vérifie le facteur 4π² (au numérateur).' : `M${NB}=${NB}${fr('4π<sup>2</sup>', 'G k')}${NB}: modélise d'abord pour lire k.`;
+          else diag = SPL.proche(v, 1 / vrai, .05) || SPL.proche(v, G * kVrai(i === 7 ? 'sol' : 'jup') / (4 * Math.PI ** 2), .05) ? `M${NB}=${NB}${fr('4π<sup>2</sup>', 'G k')}.` : SPL.proche(v, vrai * 4 * Math.PI ** 2, .05) || SPL.proche(v, vrai / (4 * Math.PI ** 2), .05) ? 'Vérifie le facteur 4π² (au numérateur).' : `M${NB}=${NB}${fr('4π<sup>2</sup>', 'G k')}${NB}: modélise d'abord pour lire k.`;
           dire(`<b>Pas encore.</b> ${diag}`.replace(' : ', NB + ': '));
         };
       },
@@ -303,9 +310,9 @@
           2: `Les secteurs ont tous la même aire (à moins de 1${NB}% près)${NB}: les arcs sont plus longs près du Soleil.`,
           3: `Au périhélie, la planète est au plus près du Soleil et va le plus vite.`,
           4: `À l'aphélie, la planète est au plus loin du Soleil et va le moins vite.`,
-          5: `Même k${NB}≈${NB}${sci(kVrai('tell'), 3)}${NB}s<sup>2</sup>·m<sup>−3</sup> pour toutes les planètes${NB}: il ne dépend que de l'astre central, le Soleil.`,
+          5: `Les huit points sont alignés sur une droite passant par l'origine${NB}: même k${NB}≈${NB}${sci(kVrai('sol'), 3)}${NB}s<sup>2</sup>·m<sup>−3</sup> pour toutes les planètes, il ne dépend que de l'astre central, le Soleil.`,
           6: `T${NB}=${NB}${SPL.rac('k a<sup>3</sup>')}${NB}≈${NB}4,6 ans.`,
-          7: `M${NB}=${NB}${fr('4π<sup>2</sup>', 'G k')}${NB}≈${NB}${sci(4 * Math.PI ** 2 / (G * kVrai('tell')), 3)}${NB}kg.`,
+          7: `M${NB}=${NB}${fr('4π<sup>2</sup>', 'G k')}${NB}≈${NB}${sci(4 * Math.PI ** 2 / (G * kVrai('sol')), 3)}${NB}kg.`,
           8: `Le coefficient k dépend de l'astre central${NB}: Jupiter est environ 1${NB}000 fois moins massive que le Soleil.`
         };
         C.message(msg[l[l.length - 1]], 'ok');
