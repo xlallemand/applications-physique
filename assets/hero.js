@@ -28,6 +28,9 @@
                 écartés derrière ; à droite, un spectre de raies décalées vers le rouge (ondes sonores, effet Doppler)
      interferences  deux sources synchrones et leurs ondes circulaires qui se croisent (lignes de vibration
                 nulle en filigrane), à droite un écran avec des franges brillantes et sombres (diffraction et interférences)
+     orbites    orbite elliptique d'une planète avec le Soleil à un foyer, deux secteurs de même aire (loi des aires)
+                et le vecteur vitesse tangent ; à droite, une planète et son satellite en orbite circulaire avec ses
+                vecteurs vitesse et accélération (mouvement des satellites et des planètes)
      oscillo    écran d'oscilloscope quadrillé, signal périodique non sinusoïdal (forme de clarinette) qui défile
                 lentement, un motif repassé plus épais et une double flèche « T » au-dessus (période et fréquence) ;
                 dessin animé (immobile si l'utilisateur demande moins d'animations)
@@ -1226,6 +1229,67 @@
       ctx.fillText('i = λD / a', w * (etroit ? .05 : .66), h * (etroit ? .5 : .45));
       ctx.font = `500 16px ${police()}`; ctx.globalAlpha = .15;
       ctx.fillText('δ = S₂M − S₁M = kλ', w * .06, h * .5);
+      if (etroit) voile(ctx, w, h, .5);
+    },
+
+    // Orbite elliptique (Soleil à un foyer), deux secteurs de même aire et vecteur vitesse ; à droite,
+    // une planète et son satellite en orbite circulaire (vitesse tangente, accélération vers le centre)
+    orbites(ctx, w, h, c) {
+      const p = 24, etroit = w < 700;
+      ctx.strokeStyle = c; ctx.fillStyle = c; ctx.lineWidth = 1;
+      for (let x = 0, i = 0; x <= w; x += p, i++) { ctx.globalAlpha = i % 5 ? .04 : .09; trait(ctx, x, 0, x, h); }
+      for (let y = 0, i = 0; y <= h; y += p, i++) { ctx.globalAlpha = i % 5 ? .04 : .09; trait(ctx, 0, y, w, y); }
+      // flèche : pointe dans l'axe du trait (de (x1, y1) vers (x2, y2))
+      const fleche = (x1, y1, x2, y2, ep) => {
+        const a = Math.atan2(y2 - y1, x2 - x1), k = 9, l = 4.5;
+        ctx.lineWidth = ep; trait(ctx, x1, y1, x2 - (k - 1) * Math.cos(a), y2 - (k - 1) * Math.sin(a));
+        ctx.beginPath(); ctx.moveTo(x2, y2);
+        ctx.lineTo(x2 - k * Math.cos(a) + l * Math.sin(a), y2 - k * Math.sin(a) - l * Math.cos(a));
+        ctx.lineTo(x2 - k * Math.cos(a) - l * Math.sin(a), y2 - k * Math.sin(a) + l * Math.cos(a)); ctx.closePath(); ctx.fill();
+      };
+      // ellipse : centre (xc, yc), demi-axes a et b, excentricité e ; Soleil au foyer de gauche
+      // (seule la partie haute du canevas est visible : parallaxe)
+      const a = Math.min(w * (etroit ? .3 : .13), (h * .3 - 18) / .8), e = .6, b = a * Math.sqrt(1 - e * e);
+      const xc = w * (etroit ? .62 : .66), yc = h * .3, xs = xc - a * e;
+      const pt = E => [xc + a * Math.cos(E), yc + b * Math.sin(E)];
+      ctx.globalAlpha = .45; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.ellipse(xc, yc, a, b, 0, 0, 2 * Math.PI); ctx.stroke();
+      // grand axe en pointillés et second foyer
+      ctx.setLineDash([4, 5]); ctx.globalAlpha = .25; ctx.lineWidth = 1; trait(ctx, xc - a, yc, xc + a, yc); ctx.setLineDash([]);
+      ctx.globalAlpha = .4; trait(ctx, xc + a * e - 5, yc - 5, xc + a * e + 5, yc + 5); trait(ctx, xc + a * e - 5, yc + 5, xc + a * e + 5, yc - 5);
+      // deux secteurs balayés pendant la même durée (même aire : mouvement de Kepler, M = E − e sin E)
+      const E_de_M = M => { let E = M; for (let i = 0; i < 30; i++) E -= (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E)); return E; };
+      [[Math.PI * .92, Math.PI * 1.08], [-Math.PI * .08, Math.PI * .08]].forEach(([m1, m2]) => {
+        ctx.beginPath(); ctx.moveTo(xs, yc);
+        for (let k = 0; k <= 24; k++) { const [x, y] = pt(Math.PI - E_de_M(m1 + (m2 - m1) * k / 24)); ctx.lineTo(x, y); }
+        ctx.closePath(); ctx.globalAlpha = .1; ctx.fill(); ctx.globalAlpha = .35; ctx.lineWidth = 1; ctx.stroke();
+      });
+      // Soleil et rayons
+      ctx.globalAlpha = .55; ctx.beginPath(); ctx.arc(xs, yc, 11, 0, 2 * Math.PI); ctx.fill();
+      ctx.lineWidth = 1.5; ctx.globalAlpha = .35;
+      for (let k = 0; k < 12; k++) { const t = k * Math.PI / 6; trait(ctx, xs + 15 * Math.cos(t), yc + 15 * Math.sin(t), xs + 21 * Math.cos(t), yc + 21 * Math.sin(t)); }
+      // planète et vecteur vitesse tangent (dérivée de la position par rapport à E)
+      const Ep = etroit ? -2.1 : -1.1, [xp, yp] = pt(Ep), tx = -a * Math.sin(Ep), ty = b * Math.cos(Ep), n = Math.hypot(tx, ty);
+      ctx.globalAlpha = .6; ctx.beginPath(); ctx.arc(xp, yp, 7, 0, 2 * Math.PI); ctx.fill();
+      ctx.globalAlpha = .55; fleche(xp, yp, xp - 60 * tx / n, yp - 60 * ty / n, 2);
+      // planète et satellite en orbite circulaire, à droite
+      if (!etroit) {
+        const xo = w * .9, yo = Math.min(h * .2, 110), r = Math.min(60, w * .045), th = -.75;
+        ctx.globalAlpha = .4; ctx.lineWidth = 1.4; ctx.setLineDash([5, 5]);
+        ctx.beginPath(); ctx.arc(xo, yo, r, 0, 2 * Math.PI); ctx.stroke(); ctx.setLineDash([]);
+        ctx.globalAlpha = .18; ctx.beginPath(); ctx.arc(xo, yo, r * .38, 0, 2 * Math.PI); ctx.fill();
+        ctx.globalAlpha = .5; ctx.lineWidth = 1.5; ctx.stroke();
+        const xsat = xo + r * Math.cos(th), ysat = yo + r * Math.sin(th);
+        ctx.globalAlpha = .6; ctx.beginPath(); ctx.arc(xsat, ysat, 5, 0, 2 * Math.PI); ctx.fill();
+        ctx.globalAlpha = .55; fleche(xsat, ysat, xsat + 46 * Math.sin(th), ysat - 46 * Math.cos(th), 2);
+        fleche(xsat, ysat, xsat - 38 * Math.cos(th), ysat - 38 * Math.sin(th), 2);
+      }
+      // formules en filigrane
+      ctx.font = `600 19px ${police()}`; ctx.globalAlpha = .2;
+      ctx.fillText('T² / a³ = k', w * .05, h * .08);
+      ctx.fillText('v = √(GM / r)', w * (etroit ? .05 : .8), h * (etroit ? .5 : .52));
+      ctx.font = `500 16px ${police()}`; ctx.globalAlpha = .15;
+      ctx.fillText('F = G mM / d²', w * .06, h * .48);
       if (etroit) voile(ctx, w, h, .5);
     },
 

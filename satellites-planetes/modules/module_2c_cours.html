@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : satellite géostationnaire — Mouvement des satellites et des planètes</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/bulle.css">
+<link rel="stylesheet" href="sp.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<link rel="stylesheet" href="../../assets/equations.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/bulle.js"></script>
+<script src="sp.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="../../assets/equations.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · COURS 3 / 3</span>
+    <h2 class="er-titre">Satellite géostationnaire</h2>
+    <p class="er-contexte">Les satellites de télécommunication et de météorologie (Météosat) restent toujours au-dessus du même point de la Terre : une antenne fixe peut les viser en permanence. Ce sont des satellites <b>géostationnaires</b>.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 2c : satellite géostationnaire et troisième loi de Kepler.
+   1. Définition et conditions (formulations corrigées du cours : « même vitesse angulaire » ;
+      « puisque sa période est fixée, le rayon l'est aussi ») ; « À toi » : QCM sur les conditions.
+   2. Rayon et altitude : r = ∛(G M T² / (4π²)) ; h ≈ 35 900 km ; v ≈ 3,07 km·s⁻¹ ; bulle : jour sidéral ;
+      « À toi » : isoler r (éditeur EQ, ∛), calcul de v.
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { fr, rac, V, o, demo, fmt, cs, sci, proche, MS, CALC, figGeo } = SPL;
+const c = h => `<span class="c">${h}</span>`;
+const g6 = '6,67 × 10<sup>−11</sup>';
+const MODE_EMPLOI = `<p class="eq-consigne"><b>Comment faire :</b> glisse une grandeur pour la déplacer : un facteur passe de l'autre côté du signe = en divisant, un dénominateur en multipliant. Glisse un outil de la réserve (comme ∛) sur <b>un membre</b>, puis sur l'autre : une opération se fait toujours des deux côtés. ⇄ inverse les deux membres, ↶ annule. Après chaque étape : « Vérifier l'étape ».</p>`;
+
+/* ---------- 1. Définition et conditions ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Rester au-dessus du même point');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Satellite géostationnaire.</b> Il est <b>fixe par rapport à un point de la surface de la Terre</b> : il est immobile dans le référentiel terrestre.</p></div>
+      ${figGeo()}
+      <div class="cle"><p><b class="cle-titre">Conditions.</b> Dans le référentiel géocentrique, son orbite est :</p>
+        <ul class="er-liste"><li><b>circulaire</b> et dans le <b>plan de l'équateur</b> (sinon il passerait au nord puis au sud de l'équateur) ;</li>
+          <li>parcourue dans le <b>même sens</b> que la rotation de la Terre ;</li>
+          <li>avec la <b>même vitesse angulaire</b> que la Terre : il fait un tour en <b>T = 24 h</b>, comme la Terre sur elle-même.</li></ul></div>
+      <div class="cle"><p><b class="cle-titre">Attention.</b> Le satellite n'a pas la même <b>vitesse</b> qu'un point de la surface de la Terre : il est bien plus loin du centre, il parcourt un cercle bien plus grand dans le même temps.</p></div>
+    </div>
+    ${exemple(`<p>Un point de l'équateur (r = 6 370 km) et un satellite géostationnaire (r ≈ 42 200 km) font tous les deux un tour en 24 h.</p>
+      ${demo(['v<sub>équateur</sub> = ' + fr('2π × 6,37 × 10<sup>6</sup>', '86 400'), '≈ 463 ' + MS, 'v<sub>satellite</sub> = ' + fr('2π × 4,22 × 10<sup>7</sup>', '86 400'), `≈ ${c('3,07 × 10<sup>3</sup> ' + MS)}`, '> même vitesse angulaire (un tour en 24 h), mais pas la même vitesse.'])}`)}`);
+  c_.aToi(carte, [
+    { titre: 'Pourquoi l\'altitude est-elle fixée ?', parties: [{ type: 'choix', q: 'Tous les satellites géostationnaires sont à la même altitude, car :', colonne: true, melanger: false,
+        options: [o('ok', 'leur période est fixée (24 h), donc le rayon de l\'orbite aussi'), o('v', 'ils ont la même vitesse que la surface de la Terre'), o('m', 'ils ont tous la même masse')], bonne: 'ok',
+        indices: { v: 'Ils ont la même vitesse <b>angulaire</b> (un tour en 24 h), pas la même vitesse : leur vitesse est d\'environ 3 km·s<sup>−1</sup>.', m: 'La masse du satellite n\'intervient ni dans v, ni dans T.' },
+        solution: `<p>T = 2π ${rac(fr('r<sup>3</sup>', 'G M'))} : puisque la <b>période</b> est fixée, le rayon r l'est aussi (troisième loi de Kepler).</p>` }] },
+    { titre: 'Une orbite polaire ?', parties: [{ type: 'choix', q: 'Un satellite tourne en 24 h sur une orbite circulaire qui passe au-dessus des pôles. Est-il géostationnaire ?', melanger: false,
+        options: [o('non', 'non'), o('oui', 'oui')], bonne: 'non',
+        indice: 'Son orbite n\'est pas dans le plan de l\'équateur : il passe au-dessus des pôles.',
+        solution: '<p>Non : seule une orbite dans le plan de l\'équateur permet de rester au-dessus du même point.</p>' }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Altitude et vitesse ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Altitude et vitesse d\'un satellite géostationnaire');
+  const bulle = BULLE.info('La Terre fait un tour sur elle-même, par rapport aux étoiles, en 23 h 56 min (jour sidéral) et non 24 h. Avec cette période, on trouve h ≈ 35 800 km : c\'est la valeur des sujets de bac.', 'Période de rotation exacte de la Terre');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Pour une orbite circulaire, la troisième loi de Kepler donne :</p>
+      ${demo(['T<sup>2</sup> = ' + fr('4π<sup>2</sup> r<sup>3</sup>', 'G M<sub>T</sub>'), '⟺ r<sup>3</sup> = ' + fr('G M<sub>T</sub> T<sup>2</sup>', '4π<sup>2</sup>'), '⟺ r = ∛' + fr('G M<sub>T</sub> T<sup>2</sup>', '4π<sup>2</sup>')])}
+      <div class="cle"><p><b class="cle-titre">Rayon de l'orbite géostationnaire.</b> Avec T = 24 h = 86 400 s, M<sub>T</sub> = 5,97 × 10<sup>24</sup> kg et R<sub>T</sub> = 6 370 km :</p>
+        <p class="crs-formule">r ≈ 4,22 × 10<sup>7</sup> m, soit h = r − R<sub>T</sub> ≈ 36 000 km ${bulle}</p></div>
+    </div>
+    ${exemple(`<p>Calcul du rayon, puis de l'altitude :</p>
+      ${demo(['r = ∛' + fr('G M<sub>T</sub> T<sup>2</sup>', '4π<sup>2</sup>'), '= ∛' + fr(`${g6} × 5,97 × 10<sup>24</sup> × 86 400<sup>2</sup>`, '4π<sup>2</sup>'), '≈ 4,22 × 10<sup>7</sup> m', '> donc :', 'h = r − R<sub>T</sub>', '= 42 230 − 6 370', `≈ ${c('35 900 km')}`])}`)}`);
+  const h = hasard([35800, 35786, 35900]), r = 6.37e6 + h * 1e3, v = Math.sqrt(6.67e-11 * 5.97e24 / r);
+  c_.aToi(carte, [
+    { titre: 'Isole r', enonce: `<p class="er-consigne">Pars de T<sup>2</sup> = ${fr('4π<sup>2</sup> r<sup>3</sup>', 'G M')} et isole le rayon r de l'orbite.</p>${MODE_EMPLOI}`,
+      parties: [EQ.partie(EQ.exercice({ eq: 'T^2 = [quatre pi^2 r^3|G M]', g: { T: 'T', quatre: '4', pi: 'π', r: 'r', G: 'G', M: 'M' }, cible: 'r', outils: ['cbrt'],
+        valeurs: () => { const M = 1e24 * (1 + Math.random() * 9), r = 1e7 * (1 + Math.random() * 9); return { M, r, G: 6.67e-11, quatre: 4, pi: Math.PI, T: 2 * Math.PI * Math.sqrt(r ** 3 / (6.67e-11 * M)) }; },
+        aides: ['G M divise : glisse G puis M de l\'autre côté du signe =, ils multiplieront T<sup>2</sup>.', 'Glisse 4 et π<sup>2</sup> de l\'autre côté : ils diviseront.', 'Applique l\'outil ∛ aux deux membres, puis inverse les membres avec ⇄.'] }),
+        { solution: `<p>r = ∛${fr('G M T<sup>2</sup>', '4π<sup>2</sup>')}</p>` })] },
+    { titre: 'Vitesse du satellite', enonce: `<p>Un satellite géostationnaire est à h = ${fmt(h)} km d'altitude (R<sub>T</sub> = 6 370 km ; M<sub>T</sub> = 5,97 × 10<sup>24</sup> kg).</p>`,
+      parties: [{ type: 'sci', q: 'Calcule sa vitesse dans le référentiel géocentrique (3 chiffres significatifs).', label: 'v =', valeur: v, rel: .01, cs: 3, unite: MS + CALC,
+        diag: x => (proche(x, Math.sqrt(6.67e-11 * 5.97e24 / (h * 1e3)), .03) ? 'r = R<sub>T</sub> + h.' : proche(x, 463, .05) ? 'C\'est la vitesse d\'un point de l\'équateur, pas celle du satellite.' : `v = ${rac(fr('G M<sub>T</sub>', 'r'))}.`),
+        solution: demo(['r = R<sub>T</sub> + h', `≈ ${sci(r, 3)} m`, '> donc :', 'v = ' + rac(fr('G M<sub>T</sub>', 'r')), '= ' + rac(fr(`${g6} × 5,97 × 10<sup>24</sup>`, sci(r, 3))), `≈ ${c(sci(v, 3) + ' ' + MS)}`]) }] },
+  ]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Satellite géostationnaire : immobile dans le référentiel terrestre ; orbite circulaire dans le plan de l'équateur, même sens de rotation et même vitesse angulaire que la Terre (T = 24 h).</p></div>
+    <div class="cle"><p>Sa période est fixée, donc son rayon aussi (troisième loi) : <span class="sp-nobr">h ≈ 36 000 km</span>, <span class="sp-nobr">v ≈ 3,07 km·s<sup>−1</sup></span>.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2_questions.html">Questions sur les lois de Kepler →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#geostationnaire">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+SPL.menu('module_2c_cours');
+</script>
+</body>
+</html>

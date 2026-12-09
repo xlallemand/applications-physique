@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : vitesse et période — Mouvement des satellites et des planètes</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="sp.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<link rel="stylesheet" href="../../assets/equations.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="sp.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="../../assets/equations.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 1 · COURS 4 / 4</span>
+    <h2 class="er-titre">Vitesse et période</h2>
+    <p class="er-contexte">De la relation <span class="sp-nobr">v<sup>2</sup> / r = G M / r<sup>2</sup></span>, on tire la <b>vitesse</b> du satellite, puis sa <b>période de révolution</b>, et même la <b>masse</b> de l'astre autour duquel il tourne.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 1d : vitesse et période d'un satellite en orbite circulaire.
+   1. Vitesse : v = √(G M / r), indépendante de m ; exemple ISS ;
+      « À toi » : isoler v (éditeur EQ), calcul de v, influence de r.
+   2. Période : T = 2π r / v = 2π √(r³ / (G M)) ; exemple GPS ;
+      « À toi » : calcul de T, r multiplié par 4.
+   3. Masse de l'astre : T² = 4π² r³ / (G M) ⟹ M = 4π² r³ / (G T²) ; exemple Lune → Terre ;
+      « À toi » : isoler M (éditeur EQ), masse de Jupiter avec un de ses satellites.
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { fr, rac, V, o, demo, fmt, cs, sci, proche, MS, CALC, ASTRES, duree } = SPL;
+const c = h => `<span class="c">${h}</span>`;
+const g6 = '6,67 × 10<sup>−11</sup>';
+const GM = 'G M', R3GM = fr('r<sup>3</sup>', 'G M');
+// libellés des grandeurs de l'éditeur d'équations
+const GV = { v: 'v', r: 'r', G: 'G', M: 'M', T: 'T', quatre: '4', pi: 'π' };
+const MODE_EMPLOI = `<p class="eq-consigne"><b>Comment faire :</b> glisse une grandeur pour la déplacer : un facteur passe de l'autre côté du signe = en divisant, un dénominateur en multipliant. Glisse un outil de la réserve (comme √) sur <b>un membre</b>, puis sur l'autre : une opération se fait toujours des deux côtés. ⇄ inverse les deux membres, ↶ annule. Après chaque étape : « Vérifier l'étape ».</p>`;
+
+/* ---------- 1. Vitesse ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. La vitesse du satellite');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Selon ${V('u', 'n')}, la seconde loi de Newton a donné :</p>
+      ${demo([fr('v<sup>2</sup>', 'r') + ' = ' + fr(GM, 'r<sup>2</sup>'), '> on multiplie les deux membres par r :', 'v<sup>2</sup> = ' + fr(GM, 'r'), '> v est positive :', 'v = ' + rac(fr(GM, 'r'))])}
+      <div class="cle"><p><b class="cle-titre">Vitesse d'un satellite en orbite circulaire.</b></p>
+        <p class="crs-formule">v = ${rac(fr(GM, 'r'))}</p>
+        <p>v en ${MS}, G = ${g6} N·m<sup>2</sup>·kg<sup>−2</sup>, M (masse de l'astre) en kg, r = R + h en m. La vitesse ne dépend <b>pas</b> de la masse du satellite ; plus le satellite est loin, plus il est lent.</p></div>
+    </div>
+    ${exemple(`<p>L'ISS : r = 6,77 × 10<sup>6</sup> m autour de la Terre (M<sub>T</sub> = 5,97 × 10<sup>24</sup> kg).</p>
+      ${demo(['v = ' + rac(fr('G M<sub>T</sub>', 'r')), '= ' + rac(fr(`${g6} × 5,97 × 10<sup>24</sup>`, '6,77 × 10<sup>6</sup>')), `≈ ${c('7,67 × 10<sup>3</sup> ' + MS)}`, '> soit environ 27 600 km·h<sup>−1</sup>.'])}`)}`);
+  const [cle, h] = hasard([['terre', 800], ['terre', 35786], ['mars', 300], ['jupiter', 2.0e5]]);
+  const A = ASTRES[cle], r = A.R + h * 1e3, v = Math.sqrt(6.67e-11 * A.M / r);
+  c_.aToi(carte, [
+    { titre: 'Isole v', enonce: `<p class="er-consigne">Pars de la relation obtenue avec la seconde loi de Newton, déjà multipliée par r, et isole v.</p>${MODE_EMPLOI}`,
+      parties: [EQ.partie(EQ.exercice({ eq: 'v^2 = [G M|r]', g: GV, cible: 'v', outils: ['sqrt'],
+        valeurs: () => { const M = 1e23 * (1 + Math.random() * 9), r = 1e6 * (1 + Math.random() * 9); return { M, r, G: 6.67e-11, v: Math.sqrt(6.67e-11 * M / r) }; },
+        aides: ['Applique l\'outil √ au membre de gauche, puis au membre de droite.'] }),
+        { solution: `<p>v = ${rac(fr(GM, 'r'))}</p>` })] },
+    { titre: 'Calcule la vitesse', enonce: `<p>Un satellite est en orbite circulaire à h = ${fmt(h)} km au-dessus ${A.de} : M = ${sci(A.M, 3)} kg ; R = ${fmt(A.R / 1e3)} km.</p>`,
+      parties: [{ type: 'sci', q: 'Calcule sa vitesse (3 chiffres significatifs).', label: 'v =', valeur: v, rel: .01, cs: 3, unite: MS + CALC,
+        diag: x => (proche(x, Math.sqrt(6.67e-11 * A.M / (h * 1e3)), .03) ? 'r = R + h : la distance au <b>centre</b> de l\'astre.' : proche(x, v * v, .03) ? 'Tu as calculé v<sup>2</sup> : prends la racine carrée.' : proche(x, v / Math.sqrt(1e3), .03) ? 'r en mètres, pas en km.' : `v = ${rac(fr(GM, 'r'))}, r = R + h en mètres.`),
+        solution: demo(['r = R + h', `≈ ${sci(r, 3)} m`, '> donc :', 'v = ' + rac(fr(GM, 'r')), '= ' + rac(fr(`${g6} × ${sci(A.M, 3)}`, sci(r, 3))), `≈ ${c(sci(v, 3) + ' ' + MS)}`]) },
+        { type: 'choix', q: 'Un autre satellite tourne autour du même astre, sur une orbite plus haute. Sa vitesse est :', melanger: false,
+          options: [o('pp', 'plus petite'), o('pg', 'plus grande'), o('eg', 'la même')], bonne: 'pp',
+          indices: { pg: `r est au dénominateur dans v = ${rac(fr(GM, 'r'))} : si r augmente, v diminue.`, eg: 'La vitesse dépend du rayon de l\'orbite.' },
+          solution: `<p>v = ${rac(fr(GM, 'r'))} diminue quand r augmente : un satellite plus haut est plus lent.</p>` }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Période ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. La période de révolution');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Période de révolution T.</b> C'est la durée d'un tour complet. En un tour, le satellite parcourt le périmètre 2π r à la vitesse constante v :</p>
+        ${demo(['T = ' + fr('2π r', 'v'), '= 2π r × ' + rac(fr('r', GM)), '= 2π ' + rac(R3GM)])}
+        <p class="crs-formule">T = 2π ${rac(R3GM)}</p>
+        <p>T en s. Plus le satellite est loin, plus sa période est grande.</p></div>
+    </div>
+    ${exemple(`<p>Un satellite GPS est à h = 20 200 km au-dessus de la Terre (R<sub>T</sub> = 6 370 km ; M<sub>T</sub> = 5,97 × 10<sup>24</sup> kg).</p>
+      ${demo(['r = R<sub>T</sub> + h', '= 26 570 km', '= 2,657 × 10<sup>7</sup> m', '> donc :', 'T = 2π ' + rac(fr('r<sup>3</sup>', 'G M<sub>T</sub>')), '= 2π ' + rac(fr('(2,657 × 10<sup>7</sup>)<sup>3</sup>', `${g6} × 5,97 × 10<sup>24</sup>`)), '≈ 4,31 × 10<sup>4</sup> s', `≈ ${c('11,98 h')}`, '> soit presque 12 h : deux tours par jour.'])}`)}`);
+  const [cle, h] = hasard([['terre', 400], ['terre', 1000], ['mars', 400], ['terre', 8000]]);
+  const A = ASTRES[cle], r = A.R + h * 1e3, T = 2 * Math.PI * Math.sqrt(r ** 3 / (6.67e-11 * A.M));
+  c_.aToi(carte, [
+    { titre: 'Calcule la période', enonce: `<p>Un satellite est en orbite circulaire à h = ${fmt(h)} km au-dessus ${A.de} : M = ${sci(A.M, 3)} kg ; R = ${fmt(A.R / 1e3)} km.</p>`,
+      parties: [{ type: 'nombre', q: 'Calcule sa période de révolution, en secondes (3 chiffres significatifs).', label: 'T =', valeur: T, rel: .01, unite: 's' + CALC, signe: false,
+        diag: x => (proche(x, T / (2 * Math.PI), .03) ? 'N\'oublie pas le facteur 2π.' : proche(x, T / 60, .03) || proche(x, T / 3600, .03) ? 'La période est demandée en secondes.' : proche(x, 2 * Math.PI * Math.sqrt((h * 1e3) ** 3 / (6.67e-11 * A.M)), .03) ? 'r = R + h.' : `T = 2π ${rac(R3GM)}, r en m.`),
+        solution: demo(['r = R + h', `≈ ${sci(r, 3)} m`, '> donc :', 'T = 2π ' + rac(R3GM), '= 2π ' + rac(fr(`(${sci(r, 3)})<sup>3</sup>`, `${g6} × ${sci(A.M, 3)}`)), `≈ ${c(cs(T, 3) + ' s')}`, `> soit environ ${duree(T)}.`]) }] },
+    { titre: 'Une orbite quatre fois plus grande', parties: [{ type: 'choix', q: 'Le rayon de l\'orbite d\'un satellite est multiplié par 4. Sa période est multipliée par :', melanger: false,
+        options: [o('8', '8'), o('4', '4'), o('2', '2'), o('16', '16')], bonne: '8',
+        indices: { 4: 'T n\'est pas proportionnelle à r : T dépend de la racine de r<sup>3</sup>.', 2: `${rac('4')} = 2, mais c'est r<sup>3</sup> qui est sous la racine.`, 16: 'Regarde la puissance de r sous la racine : r<sup>3</sup>.' },
+        solution: demo(['T′ = 2π ' + rac(fr('(4 r)<sup>3</sup>', GM)), '= 2π ' + rac(fr('64 r<sup>3</sup>', GM)), `= ${rac('64')} × 2π ${rac(R3GM)}`, `= ${c('8 T')}`]) }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 3. Masse de l'astre ---------- */
+function etape3(c_) {
+  const carte = c_.carte('3. Mesurer la masse d\'un astre');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>On élève au carré l'expression de la période :</p>
+      ${demo(['T = 2π ' + rac(R3GM), '⟺ T<sup>2</sup> = ' + fr('4π<sup>2</sup> r<sup>3</sup>', GM), '⟺ M = ' + fr('4π<sup>2</sup> r<sup>3</sup>', 'G T<sup>2</sup>')])}
+      <div class="cle"><p><b class="cle-titre">Masse d'un astre.</b> En mesurant le rayon r de l'orbite et la période T d'un de ses satellites, on calcule la masse de l'astre :</p>
+        <p class="crs-formule">M = ${fr('4π<sup>2</sup> r<sup>3</sup>', 'G T<sup>2</sup>')}</p><p>T en s, r en m, M en kg.</p></div>
+    </div>
+    ${exemple(`<p>La Lune tourne autour de la Terre en T = 27,3 jours sur une orbite de rayon r = 3,84 × 10<sup>8</sup> m.</p>
+      ${demo(['T = 27,3 × 24 × 3 600', '≈ 2,36 × 10<sup>6</sup> s', '> donc :', 'M<sub>T</sub> = ' + fr('4π<sup>2</sup> r<sup>3</sup>', 'G T<sup>2</sup>'), '= ' + fr('4π<sup>2</sup> × (3,84 × 10<sup>8</sup>)<sup>3</sup>', `${g6} × (2,36 × 10<sup>6</sup>)<sup>2</sup>`), `≈ ${c('6,0 × 10<sup>24</sup> kg')}`, '> proche de la valeur admise : 5,97 × 10<sup>24</sup> kg.'])}`)}`);
+  // satellites de Jupiter : [nom, r (m), T (jours)]
+  const [nom, r, Tj] = hasard([['Io', 4.217e8, 1.769], ['Europe', 6.710e8, 3.551], ['Ganymède', 1.0704e9, 7.155], ['Callisto', 1.8827e9, 16.689]]);
+  const T = Tj * 86400, M = 4 * Math.PI ** 2 * r ** 3 / (6.67e-11 * T * T);
+  c_.aToi(carte, [
+    { titre: 'Isole M', enonce: `<p class="er-consigne">Pars de T<sup>2</sup> = ${fr('4π<sup>2</sup> r<sup>3</sup>', GM)} et isole la masse M de l'astre.</p>${MODE_EMPLOI}`,
+      parties: [EQ.partie(EQ.exercice({ eq: 'T^2 = [quatre pi^2 r^3|G M]', g: GV, cible: 'M', outils: [],
+        valeurs: () => { const M = 1e24 * (1 + Math.random() * 9), r = 1e7 * (1 + Math.random() * 9); return { M, r, G: 6.67e-11, quatre: 4, pi: Math.PI, T: 2 * Math.PI * Math.sqrt(r ** 3 / (6.67e-11 * M)) }; },
+        aides: ['M est au dénominateur : glisse-le de l\'autre côté du signe =, il multipliera T<sup>2</sup>.', 'Glisse T<sup>2</sup> puis G de l\'autre côté : ils diviseront.', 'Inverse les deux membres avec ⇄ pour avoir M à gauche.'] }),
+        { solution: `<p>M = ${fr('4π<sup>2</sup> r<sup>3</sup>', 'G T<sup>2</sup>')}</p>` })] },
+    { titre: 'La masse de Jupiter', enonce: `<p>${nom}, satellite de Jupiter, décrit une orbite quasi circulaire de rayon r = ${sci(r, 4)} m en T = ${fmt(Tj)} jours.</p>`,
+      parties: [{ type: 'sci', q: 'Calcule la masse de Jupiter (3 chiffres significatifs).', label: 'M<sub>J</sub> =', valeur: M, rel: .01, cs: 3, unite: 'kg' + CALC,
+        diag: x => (proche(x, M * 86400 * 86400, .03) ? 'Convertis T en secondes : 1 jour = 86 400 s.' : proche(x, M / (Math.PI), .03) || proche(x, M / (4 * Math.PI ** 2), .03) ? 'N\'oublie pas 4π<sup>2</sup> au numérateur.' : `M = ${fr('4π<sup>2</sup> r<sup>3</sup>', 'G T<sup>2</sup>')}, T en s.`),
+        solution: demo([`T = ${fmt(Tj)} × 86 400`, `≈ ${sci(T, 4)} s`, '> donc :', 'M<sub>J</sub> = ' + fr('4π<sup>2</sup> r<sup>3</sup>', 'G T<sup>2</sup>'), '= ' + fr(`4π<sup>2</sup> × (${sci(r, 4)})<sup>3</sup>`, `${g6} × (${sci(T, 4)})<sup>2</sup>`), `≈ ${c(sci(M, 3) + ' kg')}`]) }] },
+  ]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Vitesse : <span class="sp-nobr">v = ${rac(fr(GM, 'r'))}</span>, indépendante de la masse du satellite.</p></div>
+    <div class="cle"><p>Période : <span class="sp-nobr">T = ${fr('2π r', 'v')} = 2π ${rac(R3GM)}</span>.</p></div>
+    <div class="cle"><p>Masse de l'astre : <span class="sp-nobr">M = ${fr('4π<sup>2</sup> r<sup>3</sup>', 'G T<sup>2</sup>')}</span>, T en s et r en m.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1_simulation.html">Simulateur : satellite en orbite →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#vitesse">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+SPL.menu('module_1d_cours');
+</script>
+</body>
+</html>
