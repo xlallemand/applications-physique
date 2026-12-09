@@ -11,7 +11,8 @@
    et le paquet m4e disparaissent) ; nouvelle : ec-4f-acceleration.
    Tour 4 : retours du tour 3 appliqués (ec-1-frottements, ec-1-trainee, ec-1-rho, ec-2a-formule, ec-3a-ec) ;
    nouvelle : ec-4f-balle.
-   Tour 5 : retours du tour 4 appliqués (ec-1-rho, ec-4f-balle). */
+   Tour 5 : retours du tour 4 appliqués (ec-1-rho, ec-4f-balle) ; les 23 cartes validées le 2026-12-09
+   (energie-cinetique/modules/flashcards.js). */
 (function () {
   /* ---------- Écriture (charte §7), styles en ligne : la page Révisions ne charge pas ec.css ---------- */
   const formule = s => `<p class="rev-formule">${s}</p>`;
@@ -72,7 +73,7 @@
       /* ---------- Module 1 · Forces de frottement ---------- */
       { id: 'm1', module: 1, titre: 'Forces de frottement', apres: ['module_1_cours'],
         competences: [
-          { id: 'c1', texte: 'Dessiner la réaction d\'un support avec frottements : RN perpendiculaire au support (la réaction sans frottements), f parallèle au support et opposée au mouvement, R = RN + f · crayon (un sens)', types: ['schema'], source: 'fiche_1 · Frottements solides ; cours 1 · étape 1 ; À retenir' },
+          { id: 'c1', texte: 'Dessiner la réaction d\'un support avec frottements : RN perpendiculaire au support (la réaction sans frottements), f parallèle au support et opposée au glissement, R = RN + f · crayon (un sens)', types: ['schema'], source: 'fiche_1 · Frottements solides ; cours 1 · étape 1 ; À retenir' },
           { id: 'c4', texte: 'Formule de la traînée fₓ = ½ × ρ × v² × S × Cₓ donnée : dire ce que représente chaque terme, avec son unité (un sens)', types: ['formule'], source: 'fiche_1 · tableau des unités ; À retenir ; série 1 · groupes 1 et 3' },
           { id: 'c5', texte: 'Donner la valeur de ρeau avec son unité : 1 000 kg/m³', types: ['definition'], source: 'fiche_1 ; À retenir ; série 1 · diagnostic « Dans l\'eau, ρ = 1 000 kg/m³ »' },
           { id: 'c8', texte: 'Définir la portance : force vers le haut sur une aile, due à la différence de pression entre le dessous et le dessus', types: ['definition'], source: 'fiche_1 · Aile d\'avion ; activité · doc. 2 ; série 1 · « Portance »' },
@@ -85,7 +86,7 @@
           C('ec-1-trainee', 'formule', 'c4', 'validee', [
             { q: `${formule('f<sub>x</sub> = ½ × ρ × v² × S × C<sub>x</sub>')}<p>Que représente chaque terme de la formule de la traînée ?</p>${UNITES}`,
               r: `<p>f<sub>x</sub> : traînée (force de frottement dans un fluide), en N<br>ρ : masse volumique du fluide, en kg·m<sup>−3</sup><br>v : vitesse, en ${MS}<br>S : maître-couple (surface vue de face), en m²<br>C<sub>x</sub> : coefficient de traînée, sans unité</p>` }]),
-          C('ec-1-rho', 'definition', 'c5', 'modifiee', [
+          C('ec-1-rho', 'definition', 'c5', 'validee', [
             { q: '<p>Donne la valeur de ρ<sub>eau</sub> avec son unité.</p>',
               r: '<p><b>ρ<sub>eau</sub> = 1 000 kg/m³</b></p>' }]),
           C('ec-1-portance', 'definition', 'c8', 'validee', [
@@ -248,7 +249,7 @@
               r: `${formule(`${EC}(B) − ${EC}(A) = ${W('P')} + ${W('R', 'N')} + ${W('f')} + ${W('F', 'm')}`)}<p>${EC}(A) = ½ m ${v2(vA)} ; ${EC}(B) = ½ m ${v2(vB)}<br>` +
                 `${V('P')} : α = 90°, cos α = 0 → ${W('P')} = 0<br>${V('R', 'N')} : α = 90°, cos α = 0 → ${W('R', 'N')} = 0<br>` +
                 `${V('f')} : α = 180°, cos α = −1 → ${W('f')} = −f × AB<br>${V('F', 'm')} : α = 0°, cos α = 1 → ${W('F', 'm')} = ${Fm} × AB</p>` }], { outils: ['crayon'] }),
-          C('ec-4f-balle', 'methode', 'c4', 'modifiee', [
+          C('ec-4f-balle', 'methode', 'c4', 'validee', [
             { q: `<div style="display:flex;align-items:center;gap:.8em">${fig(BALLE).replace('class="rev-fig"', 'class="rev-fig" style="flex:none;width:auto;margin:0"')}<p>Une balle de masse m est lancée vers le haut avec la vitesse v<sub>0</sub>. On cherche l'altitude h atteinte. Écris le théorème de l'énergie cinétique, les énergies cinétiques et le travail du poids.</p></div>`,
               r: `${formule(`${EC}(B) − ${EC}(A) = ${W('P')}`)}<p>${EC}(A) = ½ m v<sub>0</sub>²<br>${EC}(B) = 0 (au sommet, ${vB} = 0)<br>` +
                 `${W('P')} = −m g h (${V('P')} résistant)</p>${formule('0 − ½ m v<sub>0</sub>² = −m g h')}` }], { outils: ['crayon'] }),
