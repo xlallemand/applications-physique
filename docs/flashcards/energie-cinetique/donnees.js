@@ -1,11 +1,46 @@
 /* Relecture des flashcards de l'application « Chapitre 7 : Théorème de l'énergie cinétique » (energie-cinetique)
-   Tour 1 (compétences) : un paquet par cours (le cours du module 1, chaque sous-module de cours des modules 2 à 4).
-   Le module 5 (exercices) n'a pas de cours : pas de paquet.
-   Toutes les définitions et toutes les formules (deux sens), une ou deux cartes d'autres types par cours au plus. */
+   Tour 1 (compétences) : un paquet par cours (le cours du module 1, chaque sous-module de cours des modules 2 à 4) ;
+   le module 5 (exercices) n'a pas de cours : pas de paquet. Retours de l'enseignant : m1/c1 et m1/c2 regroupées
+   (une carte) ; m1/c4 : la formule et ce que représente chaque terme, un sens ; m2b/c1, c2 : « la force aide
+   (s'oppose) au déplacement » ; m2c/c1 : la formule, pas de calcul ; m3a/c1 : définir = donner la formule ;
+   retirées : m1/c3, c6, c7, c9, m2a/c4, m2c/c2, m3a/c2, m3b/c2, m3d/c1 (le paquet m3d n'a plus de carte), m4b/c2.
+   Prérequis inchangés (chaque paquet après son cours).
+   Tour 2 (cartes) : toutes les cartes, statut « nouvelle ». */
 (function () {
+  /* ---------- Écriture (charte §7), styles en ligne : la page Révisions ne charge pas ec.css ---------- */
+  const formule = s => `<p class="rev-formule">${s}</p>`;
+  const unites = s => `<p class="rev-unites">${s}</p>`;
+  const fig = s => `<div class="rev-fig">${s}</div>`;
+  const UNITES = '<small>Unités de chaque grandeur</small>';
+  const quoi = s => `<p>Données : ${s}. Que peux-tu calculer ? Avec quelle formule ?</p>`;
+  const MS = 'm·s<sup>−1</sup>';
+  // nom de vecteur surmonté d'une flèche
+  const V = (l, i) => `<span style="white-space:nowrap"><span style="position:relative;display:inline-block;padding-top:.42em;line-height:1">${l}` +
+    `<span style="position:absolute;left:0;right:0;top:-.12em;text-align:center;font-size:.62em;font-weight:700;line-height:1" aria-hidden="true">→</span></span>${i ? `<sub>${i}</sub>` : ''}</span>`;
+  const W = (l, i) => `W<sub>AB</sub>(${V(l, i)})`;
+  // fraction : le trait a la longueur du plus long des deux termes
+  const fr = (n, d) => `<span style="display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;line-height:1.15">` +
+    `<span style="border-bottom:.08em solid currentColor;padding:0 .2em">${n}</span><span style="padding:0 .2em">${d}</span></span>`;
+  // racine carrée : signe √ (SVG étiré à la hauteur du contenu) relié à la barre posée sur le contenu (modèle : EC.rac)
+  const rac = x => '<span style="display:inline-flex;align-items:stretch;vertical-align:baseline;white-space:nowrap;margin:0 .05em">' +
+    '<span style="position:relative;flex:none;width:.62em"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">√</span>' +
+    '<svg viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:0;top:.75px;width:100%;height:calc(100% - .75px);overflow:visible" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">' +
+    '<path d="M0,62 L2.6,55 L5.6,99 L10,0" vector-effect="non-scaling-stroke"/></svg></span>' +
+    `<span style="align-self:baseline;border-top:1.5px solid currentColor;padding:.12em .15em 0 .12em">${x}</span></span>`;
+  const EC = 'E<sub>c</sub>', vA = 'v<sub>A</sub>', vB = 'v<sub>B</sub>', Fm = 'F<sub>m</sub>';
+  const v2 = v => v.replace('</sub>', '</sub>') + '²';
+
+  /* ---------- Figures (dessins de l'application, styles recopiés : SVG autonomes) ---------- */
+  const FROT = '<svg viewBox="0 0 320 140" role="img" aria-label="Bloc qui glisse vers la droite : réaction normale verticale vers le haut, frottements vers la gauche, réaction R, somme des deux, oblique vers le haut et la gauche" width="320" height="140"><line x1="20" y1="120" x2="300" y2="120" stroke="#16181d" stroke-width="2"></line><line x1="28" y1="121" x2="20" y2="130" stroke="#8d8f94" stroke-width="1.2"></line><line x1="42" y1="121" x2="34" y2="130" stroke="#8d8f94" stroke-width="1.2"></line><line x1="56" y1="121" x2="48" y2="130" stroke="#8d8f94" stroke-width="1.2"></line><line x1="70" y1="121" x2="62" y2="130" stroke="#8d8f94" stroke-width="1.2"></line><line x1="84" y1="121" x2="76" y2="130" stroke="#8d8f94" stroke-width="1.2"></line><line x1="98" y1="121" x2="90" y2="130" stroke="#8d8f94" stroke-width="1.2"></line><line x1="112" y1="121" x2="104" y2="130" stroke="#8d8f94" stroke-width="1.2"></line><line x1="126" y1="121" x2="118" y2="130" stroke="#8d8f94" stroke-width="1.2"></line><line x1="140" y1="121" x2="132" y2="130" stroke="#8d8f94" stroke-width="1.2"></line><line x1="154" y1="121" x2="146" y2="130" stroke="#8d8f94" stroke-width="1.2"></line><line x1="168" y1="121" x2="160" y2="130" stroke="#8d8f94" stroke-width="1.2"></line><line x1="182" y1="121" x2="174" y2="130" stroke="#8d8f94" stroke-width="1.2"></line><line x1="196" y1="121" x2="188" y2="130" stroke="#8d8f94" stroke-width="1.2"></line><line x1="210" y1="121" x2="202" y2="130" stroke="#8d8f94" stroke-width="1.2"></line><line x1="224" y1="121" x2="216" y2="130" stroke="#8d8f94" stroke-width="1.2"></line><line x1="238" y1="121" x2="230" y2="130" stroke="#8d8f94" stroke-width="1.2"></line><line x1="252" y1="121" x2="244" y2="130" stroke="#8d8f94" stroke-width="1.2"></line><line x1="266" y1="121" x2="258" y2="130" stroke="#8d8f94" stroke-width="1.2"></line><line x1="280" y1="121" x2="272" y2="130" stroke="#8d8f94" stroke-width="1.2"></line><line x1="294" y1="121" x2="286" y2="130" stroke="#8d8f94" stroke-width="1.2"></line><rect x="120" y="86" width="80" height="34" rx="3" fill="#ebe7f8" stroke="#5a3fc4" stroke-width="2"></rect><g><line x1="214.0" y1="96.0" x2="263.0" y2="96.0" stroke="#16181d" stroke-width="2"></line><path d="M270.0,96.0 L263.0,99.5 L263.0,92.5 Z" fill="#16181d" stroke="none"></path></g><text x="242" y="88" text-anchor="middle" fill="#55585f" font-size="12.5" font-weight="600">mouvement</text><path d="M160,48 H116 V120" fill="none" stroke="#8d8f94" stroke-width="1.2" stroke-dasharray="4 4"></path><g><line x1="160.0" y1="120.0" x2="160.0" y2="59.0" stroke="#1971c2" stroke-width="3" stroke-linecap="round"></line><path d="M160.0,48.0 L165.5,59.0 L154.5,59.0 Z" fill="#1971c2" stroke="none"></path></g><g><text x="164.9" y="40.0" fill="#1971c2" stroke="#ffffff" stroke-width="3" font-size="15" font-weight="800" text-anchor="start" paint-order="stroke">R<tspan dy="4" font-size="10.5">N</tspan></text><path d="M165.9,25.0 H175.4 M172.4,22.4 L175.4,25.0 L172.4,27.6" fill="none" stroke="#1971c2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></g><g><line x1="160.0" y1="120.0" x2="127.0" y2="120.0" stroke="#c2255c" stroke-width="3" stroke-linecap="round"></line><path d="M116.0,120.0 L127.0,114.5 L127.0,125.5 Z" fill="#c2255c" stroke="none"></path></g><g><text x="97.3" y="118.0" fill="#c2255c" stroke="#ffffff" stroke-width="3" font-size="15" font-weight="800" text-anchor="start" paint-order="stroke">f</text><path d="M98.3,103.0 H107.8 M104.8,100.4 L107.8,103.0 L104.8,105.6" fill="none" stroke="#c2255c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></g><g><line x1="160.0" y1="120.0" x2="121.7" y2="57.4" stroke="#1c3782" stroke-width="3" stroke-linecap="round"></line><path d="M116.0,48.0 L126.4,54.5 L117.0,60.3 Z" fill="#1c3782" stroke="none"></path></g><g><text x="99.3" y="44.0" fill="#1c3782" stroke="#ffffff" stroke-width="3" font-size="15" font-weight="800" text-anchor="start" paint-order="stroke">R</text><path d="M100.3,29.0 H109.8 M106.8,26.4 L109.8,29.0 L106.8,31.6" fill="none" stroke="#1c3782" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></g></svg>';           // EC.figFrottement()
+  const TRAVAIL = '<svg viewBox="0 0 320 140" role="img" aria-label="Le solide va de A à B ; la force F fait un angle alpha avec le déplacement" width="320" height="140"><line x1="60" y1="112" x2="270" y2="112" stroke="#5a3fc4" stroke-width="2.4" stroke-dasharray="7 5"></line><path d="M280,112 l-11,-5 v10 Z" fill="#5a3fc4" stroke="none"></path><circle cx="60" cy="112" r="4" fill="#16181d" stroke="none"></circle><circle cx="280" cy="112" r="4" fill="#16181d" stroke="none"></circle><text x="54" y="134" fill="#16181d" stroke="#ffffff" stroke-width="3" font-size="14" font-weight="800" text-anchor="start" paint-order="stroke">A</text><text x="274" y="134" fill="#16181d" stroke="#ffffff" stroke-width="3" font-size="14" font-weight="800" text-anchor="start" paint-order="stroke">B</text><text x="170" y="134" text-anchor="middle" fill="#55585f" font-size="12.5" font-weight="600">déplacement AB</text><path d="M94,112 A34,34 0 0 0 89.4,95.0" fill="none" stroke="#16181d" stroke-width="1.5"></path><text x="104.4" y="105.1" text-anchor="middle" fill="#16181d" stroke="#ffffff" stroke-width="3" font-size="12.5" font-weight="800" paint-order="stroke">α</text><g><line x1="60.0" y1="112.0" x2="130.1" y2="71.5" stroke="#b35c00" stroke-width="3" stroke-linecap="round"></line><path d="M139.7,66.0 L132.9,76.3 L127.4,66.7 Z" fill="#b35c00" stroke="none"></path></g><g><text x="147.0" y="65.0" fill="#b35c00" stroke="#ffffff" stroke-width="3" font-size="15" font-weight="800" text-anchor="start" paint-order="stroke">F</text><path d="M148.0,50.0 H157.5 M154.5,47.4 L157.5,50.0 L154.5,52.6" fill="none" stroke="#b35c00" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></g></svg>';     // EC.figTravail({ alpha: 30 })
+  const FREIN_Q = '<svg viewBox="0 20 360 136" width="360" height="136" role="img" aria-label="Une voiture roule vers la droite sur une route horizontale, de A vers B"><line x1="14" y1="112" x2="346" y2="112" stroke="#16181d" stroke-width="2"></line><line x1="90" y1="112" x2="260" y2="112" stroke="#5a3fc4" stroke-width="2.4" stroke-dasharray="7 5"></line><path d="M270,112 l-11,-5 v10 Z" fill="#5a3fc4" stroke="none"></path><text x="204" y="130" text-anchor="middle" fill="#55585f" font-size="11.5" font-weight="600">déplacement</text><line x1="90" y1="107" x2="90" y2="117" stroke="#16181d" stroke-width="2"></line><text x="78" y="132" text-anchor="middle" fill="#16181d" stroke="#ffffff" stroke-width="3" font-size="14" font-weight="800" paint-order="stroke">A</text><line x1="270" y1="107" x2="270" y2="117" stroke="#16181d" stroke-width="2"></line><text x="258" y="132" text-anchor="middle" fill="#16181d" stroke="#ffffff" stroke-width="3" font-size="14" font-weight="800" paint-order="stroke">B</text><g><path d="M59,104 v-12 q0,-5 5,-5 h11 l9,-10 h19 l10,10 h8 q4,0 4,5 v12 Z" fill="#ebe7f8" stroke="#5a3fc4" stroke-width="2"></path><path d="M78,86 l7,-7 h7 v7 Z M95,86 v-7 h8 l7,7 Z" fill="#ffffff" stroke="#5a3fc4" stroke-width="1.2"></path></g><circle cx="72" cy="106" r="6" fill="#55585f" stroke="#16181d" stroke-width="1.5"></circle><circle cx="108" cy="106" r="6" fill="#55585f" stroke="#16181d" stroke-width="1.5"></circle></svg>';      // EC.schemaMvt voiture, sans forces
+  const FREIN_R = '<svg viewBox="0 20 360 136" width="360" height="136" role="img" aria-label="Voiture qui freine sur une route horizontale : poids vers le bas et réaction normale vers le haut, à 90° du déplacement ; frottements vers l\'arrière, à 180° du déplacement"><line x1="14" y1="112" x2="346" y2="112" stroke="#16181d" stroke-width="2"></line><line x1="90" y1="112" x2="260" y2="112" stroke="#5a3fc4" stroke-width="2.4" stroke-dasharray="7 5"></line><path d="M270,112 l-11,-5 v10 Z" fill="#5a3fc4" stroke="none"></path><text x="204" y="130" text-anchor="middle" fill="#55585f" font-size="11.5" font-weight="600">déplacement</text><line x1="90" y1="107" x2="90" y2="117" stroke="#16181d" stroke-width="2"></line><text x="78" y="132" text-anchor="middle" fill="#16181d" stroke="#ffffff" stroke-width="3" font-size="14" font-weight="800" paint-order="stroke">A</text><line x1="270" y1="107" x2="270" y2="117" stroke="#16181d" stroke-width="2"></line><text x="258" y="132" text-anchor="middle" fill="#16181d" stroke="#ffffff" stroke-width="3" font-size="14" font-weight="800" paint-order="stroke">B</text><g><path d="M59,104 v-12 q0,-5 5,-5 h11 l9,-10 h19 l10,10 h8 q4,0 4,5 v12 Z" fill="#ebe7f8" stroke="#5a3fc4" stroke-width="2"></path><path d="M78,86 l7,-7 h7 v7 Z M95,86 v-7 h8 l7,7 Z" fill="#ffffff" stroke="#5a3fc4" stroke-width="1.2"></path></g><circle cx="72" cy="106" r="6" fill="#55585f" stroke="#16181d" stroke-width="1.5"></circle><circle cx="108" cy="106" r="6" fill="#55585f" stroke="#16181d" stroke-width="1.5"></circle><line x1="90" y1="93" x2="144" y2="93" stroke="#8d8f94" stroke-width="1.3" stroke-dasharray="4 4"></line><path d="M105,93 A15,15 0 0 0 75,93" fill="none" stroke="#16181d" stroke-width="1.5"></path><text x="74" y="63" text-anchor="end" fill="#16181d" stroke="#ffffff" stroke-width="3" font-size="12.5" font-weight="800" paint-order="stroke">α = 180°</text><path d="M98,93 v-8 h-8" fill="none" stroke="#16181d" stroke-width="1.5"></path><g><line x1="90.0" y1="93.0" x2="90.0" y2="118.0" stroke="#d9480f" stroke-width="3" stroke-linecap="round"></line><path d="M90.0,129.0 L84.5,118.0 L95.5,118.0 Z" fill="#d9480f" stroke="none"></path></g><g><text x="98.3" y="149.0" fill="#d9480f" stroke="#ffffff" stroke-width="3" font-size="15" font-weight="800" text-anchor="start" paint-order="stroke">P</text><path d="M99.3,134.0 H108.8 M105.8,131.4 L108.8,134.0 L105.8,136.6" fill="none" stroke="#d9480f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></g><g><line x1="90.0" y1="93.0" x2="90.0" y2="62.0" stroke="#1971c2" stroke-width="3" stroke-linecap="round"></line><path d="M90.0,51.0 L95.5,62.0 L84.5,62.0 Z" fill="#1971c2" stroke="none"></path></g><g><text x="95.0" y="43.0" fill="#1971c2" stroke="#ffffff" stroke-width="3" font-size="15" font-weight="800" text-anchor="start" paint-order="stroke">R<tspan dy="4" font-size="10.5">N</tspan></text><path d="M96.0,28.0 H105.5 M102.5,25.4 L105.5,28.0 L102.5,30.6" fill="none" stroke="#1971c2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></g><g><line x1="90.0" y1="93.0" x2="49.0" y2="93.0" stroke="#c2255c" stroke-width="3" stroke-linecap="round"></line><path d="M38.0,93.0 L49.0,87.5 L49.0,98.5 Z" fill="#c2255c" stroke="none"></path></g><g><text x="19.3" y="91.0" fill="#c2255c" stroke="#ffffff" stroke-width="3" font-size="15" font-weight="800" text-anchor="start" paint-order="stroke">f</text><path d="M20.3,76.0 H29.8 M26.8,73.4 L29.8,76.0 L26.8,78.6" fill="none" stroke="#c2255c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></g></svg>';      // EC.schemaMvt voiture, forces P, RN, f et angles
+
+  const C = (id, type, competence, faces, o) => Object.assign({ id, type, competence, statut: 'nouvelle', faces }, o);
+
   RELECTURE({
     dossier: 'energie-cinetique', titre: 'Chapitre 7 : Théorème de l\'énergie cinétique', court: 'Chapitre 7', matiere: 'physique',
-    tour: 1, etape: 'competences',
+    tour: 2, etape: 'cartes',
     // pages de cours de l'application (clés du PLAN)
     cours: [
       { cle: 'module_1_simulation', nom: 'Activité : la traînée' },
@@ -17,7 +52,6 @@
       { cle: 'module_3a_cours', nom: 'Cours : l\'énergie cinétique' },
       { cle: 'module_3b_cours', nom: 'Cours : vitesse en km/h' },
       { cle: 'module_3c_cours', nom: 'Cours : retrouver la vitesse' },
-      { cle: 'module_3d_cours', nom: 'Cours : si la vitesse double' },
       { cle: 'module_4a_cours', nom: 'Cours : énoncé du théorème' },
       { cle: 'module_4b_cours', nom: 'Utilisation : chute' },
       { cle: 'module_4c_cours', nom: 'Utilisation : lancé vers le haut' },
@@ -26,89 +60,233 @@
       { cle: 'module_4f_cours', nom: 'Utilisation : démarrage' },
     ],
     paquets: [
+      /* ---------- Module 1 · Forces de frottement ---------- */
       { id: 'm1', module: 1, titre: 'Forces de frottement', apres: ['module_1_cours'],
         competences: [
-          { id: 'c1', texte: 'Définir les frottements solides f⃗ : parallèles au support, opposés au mouvement ; R⃗ = R⃗N + f⃗', types: ['definition'], source: 'fiche_1 · Frottements solides ; cours 1 · étape 1 ; À retenir' },
-          { id: 'c2', texte: 'Définir la réaction normale R⃗N : composante de la réaction du support perpendiculaire au support ; sans frottements, R⃗ = R⃗N', types: ['definition'], source: 'fiche_1 · Frottements solides ; cours 1 · étape 1' },
-          { id: 'c3', texte: 'Définir la traînée : force de frottement d\'un fluide (air, eau) sur un objet qui s\'y déplace, opposée au mouvement', types: ['definition'], source: 'fiche_1 · Frottements fluides ; cours 1 · étape 2 ; activité · doc. 1' },
-          { id: 'c4', texte: 'Utiliser la formule de la traînée fₓ = ½ × ρ × v² × S × Cₓ (donnée), avec l\'unité de chaque grandeur · calculatrice', types: ['formule'], source: 'fiche_1 · tableau des unités ; À retenir ; série 1 · groupes 1 et 3' },
+          { id: 'c1', texte: 'Définir les frottements solides f (parallèles au support, opposés au mouvement) et la réaction normale RN (perpendiculaire au support) : R = RN + f', types: ['definition'], source: 'fiche_1 · Frottements solides ; cours 1 · étape 1 ; À retenir' },
+          { id: 'c4', texte: 'Donner la formule de la traînée fₓ = ½ × ρ × v² × S × Cₓ et ce que représente chaque terme, avec son unité (un sens)', types: ['formule'], source: 'fiche_1 · tableau des unités ; À retenir ; série 1 · groupes 1 et 3' },
           { id: 'c5', texte: 'Définir la masse volumique ρ du fluide (kg·m−3) ; ρeau = 1 000 kg/m³, ρair ≈ 1 kg/m³', types: ['definition'], source: 'fiche_1 ; À retenir ; série 1 · diagnostic « Dans l\'eau, ρ = 1 000 kg/m³ »' },
-          { id: 'c6', texte: 'Définir le maître-couple S : surface vue de face, exposée au flux du fluide, en m²', types: ['definition'], source: 'fiche_1 ; activité · doc. 3' },
-          { id: 'c7', texte: 'Définir le coefficient de traînée Cₓ : lié à la forme (au profil) de l\'objet, sans unité', types: ['definition'], source: 'fiche_1 ; activité · doc. 4 ; série 1 · « Coefficient de traînée »' },
           { id: 'c8', texte: 'Définir la portance : force vers le haut sur une aile, due à la différence de pression entre le dessous et le dessus', types: ['definition'], source: 'fiche_1 · Aile d\'avion ; activité · doc. 2 ; série 1 · « Portance »' },
-          { id: 'c9', texte: 'Savoir que la traînée varie comme v² (v × 2 → fₓ × 4) et qu\'elle est proportionnelle à S et à Cₓ', types: ['savoir'], source: 'fiche_1 ; À retenir ; série 1 · groupe 2 (3 questions sur 10)' },
           { id: 'c10', texte: 'Réflexe : vitesse en km/h ou maître-couple en cm² → convertir (÷ 3,6 ; × 10−4) avant de calculer fₓ', types: ['reflexe'], source: 'série 1 · diagnostics « Utilise la vitesse en m/s », « Utilise S en m² »' },
+        ],
+        cartes: [
+          C('ec-1-frottements', 'definition', 'c1', [
+            { q: `<p>Un solide glisse sur un support. Que sont les frottements solides ${V('f')} et la réaction normale ${V('R', 'N')} ? Quel lien avec la réaction ${V('R')} du support ?</p>`,
+              r: `${formule(`${V('R')} = ${V('R', 'N')} + ${V('f')}`)}<p><b>${V('R', 'N')}</b> : réaction normale, <b>perpendiculaire</b> au support.<br><b>${V('f')}</b> : frottements, <b>parallèles</b> au support et <b>opposés au mouvement</b>.</p>${fig(FROT)}` },
+            { q: `<p>Un solide glisse sur un support. Comment s'appellent la force perpendiculaire au support et la force parallèle au support, opposée au mouvement ? Quel lien avec la réaction ${V('R')} du support ?</p>`,
+              r: `<p><b>${V('R', 'N')} : la réaction normale</b> ; <b>${V('f')} : les frottements</b> (solides).</p>${formule(`${V('R')} = ${V('R', 'N')} + ${V('f')}`)}<p>Sans frottements, ${V('R')} = ${V('R', 'N')}.</p>` }]),
+          C('ec-1-trainee', 'formule', 'c4', [
+            { q: `<p>La formule de la traînée f<sub>x</sub> ? Que représente chaque terme ?</p>${UNITES}`,
+              r: `${formule('f<sub>x</sub> = ½ × ρ × v² × S × C<sub>x</sub>')}<p>f<sub>x</sub> : traînée, en N<br>ρ : masse volumique du fluide, en kg·m<sup>−3</sup><br>v : vitesse, en ${MS}<br>S : maître-couple (surface vue de face), en m²<br>C<sub>x</sub> : coefficient de traînée, sans unité</p>` }]),
+          C('ec-1-rho', 'definition', 'c5', [
+            { q: '<p>Qu\'est-ce que ρ dans la formule de la traînée ? Unité ? Sa valeur dans l\'eau et dans l\'air ?</p>',
+              r: '<p><b>La masse volumique du fluide</b>, en kg·m<sup>−3</sup>.</p><p>ρ<sub>eau</sub> = 1 000 kg/m³ ; ρ<sub>air</sub> ≈ 1 kg/m³.</p>' },
+            { q: '<p>Comment s\'appelle la grandeur de la formule de la traînée qui vaut 1 000 kg/m³ dans l\'eau et environ 1 kg/m³ dans l\'air ? Symbole, unité ?</p>',
+              r: '<p><b>La masse volumique du fluide ρ</b>, en kg·m<sup>−3</sup>.</p>' }]),
+          C('ec-1-portance', 'definition', 'c8', [
+            { q: '<p>Qu\'est-ce que la portance d\'une aile d\'avion ? D\'où vient-elle ?</p>',
+              r: '<p><b>La force vers le haut</b> qui permet à l\'avion de voler.</p><p>Elle vient de la <b>différence de pression</b> : l\'air passe plus vite au-dessus de l\'aile, la pression est plus forte sous l\'aile.</p>' },
+            { q: '<p>Comment s\'appelle la force vers le haut exercée par l\'air sur une aile d\'avion, due à la différence de pression entre le dessous et le dessus de l\'aile ?</p>',
+              r: '<p><b>La portance.</b></p><p>L\'autre force de l\'air sur l\'aile, opposée au mouvement, est la traînée.</p>' }]),
+          C('ec-1-conversions', 'reflexe', 'c10', [
+            { q: '<p>Une vitesse en km/h et un maître-couple en cm² : que fais-tu avant de calculer la traînée ?</p>',
+              r: '<p><b>Je convertis</b> :</p><p>v en m/s : ÷ 3,6 ;<br>S en m² : × 10<sup>−4</sup> (1 cm² = 10<sup>−4</sup> m²).</p>' }]),
         ] },
+
+      /* ---------- Module 2 · Travail d'une force ---------- */
       { id: 'm2a', module: 2, titre: 'Travail : définition et formule', apres: ['module_2a_cours'],
         competences: [
           { id: 'c1', texte: 'Définir le travail d\'une force : énergie transmise à un solide par cette force au cours d\'un déplacement, en J', types: ['definition'], source: 'fiche_2 · Définition (à connaître) ; À retenir' },
-          { id: 'c2', texte: 'Calculer un travail : WAB(F⃗) = F × AB × cos α, avec F en N, AB en m, α angle entre F⃗ et le déplacement · calculatrice', types: ['formule'], source: 'fiche_2 ; À retenir ; série 2 · groupe 1' },
+          { id: 'c2', texte: 'Calculer un travail : WAB(F) = F × AB × cos α, avec F en N, AB en m, α angle entre F et le déplacement · calculatrice', types: ['formule'], source: 'fiche_2 ; À retenir ; série 2 · groupe 1' },
           { id: 'c3', texte: 'Connaître cos 0° = 1, cos 90° = 0, cos 180° = −1', types: ['savoir'], source: 'À retenir du cours 2a ; fiche_2 · tableau du signe' },
-          { id: 'c4', texte: 'Réflexe : calculatrice en degrés avant de calculer cos α', types: ['reflexe'], source: 'série 2 · diagnostic « Ta calculatrice est en radians »' },
+        ],
+        cartes: [
+          C('ec-2a-travail', 'definition', 'c1', [
+            { q: '<p>Qu\'est-ce que le travail d\'une force ? Unité ?</p>',
+              r: '<p><b>L\'énergie transmise à un solide par cette force au cours d\'un déplacement</b>, en joules (J).</p>' },
+            { q: '<p>Comment s\'appelle l\'énergie transmise à un solide par une force au cours d\'un déplacement ? Symbole, unité ?</p>',
+              r: `<p><b>Le travail de la force</b>, ${W('F')}, en joules (J).</p>` }]),
+          C('ec-2a-formule', 'formule', 'c2', [
+            { q: `<p>La formule qui donne le travail ${W('F')} d'une force constante ?</p>${UNITES}`,
+              r: `${formule(`${W('F')} = F × AB × cos α`)}${unites('W en J ; F en N ; AB en m ;<br>α : angle entre la force et le déplacement (calculatrice en degrés)')}${fig(TRAVAIL)}` },
+            { q: quoi(`une force constante ${V('F')}, de valeur F en N ; son point d'application va de A à B (AB en m) ; α, l'angle entre ${V('F')} et le déplacement`),
+              r: `<p><b>Le travail de la force</b>, en J :</p>${formule(`${W('F')} = F × AB × cos α`)}` }]),
+          C('ec-2a-cos', 'savoir', 'c3', [
+            { q: '<p>Que valent cos 0°, cos 90° et cos 180° ?</p>',
+              r: '<p><b>cos 0° = 1</b> (force dans le sens du déplacement)<br><b>cos 90° = 0</b> (force ⊥ au déplacement)<br><b>cos 180° = −1</b> (force opposée au déplacement)</p>' }]),
         ] },
       { id: 'm2b', module: 2, titre: 'Travail moteur, résistant ou nul', apres: ['module_2b_cours'],
         competences: [
-          { id: 'c1', texte: 'Définir un travail moteur : W > 0, la vitesse augmente', types: ['definition'], source: 'fiche_2 · Signe du travail ; À retenir' },
-          { id: 'c2', texte: 'Définir un travail résistant : W < 0, la vitesse diminue', types: ['definition'], source: 'fiche_2 · Signe du travail ; À retenir' },
+          { id: 'c1', texte: 'Définir un travail moteur : la force aide au déplacement, W > 0', types: ['definition'], source: 'fiche_2 · Signe du travail ; À retenir' },
+          { id: 'c2', texte: 'Définir un travail résistant : la force s\'oppose au déplacement, W < 0', types: ['definition'], source: 'fiche_2 · Signe du travail ; À retenir' },
           { id: 'c3', texte: 'Trouver le signe du travail d\'après l\'angle α : α < 90° moteur, α = 90° nul, α > 90° résistant', types: ['savoir'], source: 'À retenir ; série 2 · groupe 2' },
+        ],
+        cartes: [
+          C('ec-2b-moteur', 'definition', 'c1', [
+            { q: '<p>Qu\'est-ce qu\'un travail moteur ? Signe de W ?</p>',
+              r: '<p><b>La force aide au déplacement</b> : W &gt; 0.</p>' },
+            { q: '<p>Comment s\'appelle le travail d\'une force qui aide au déplacement ? Signe de W ?</p>',
+              r: '<p><b>Un travail moteur</b> : W &gt; 0.</p>' }]),
+          C('ec-2b-resistant', 'definition', 'c2', [
+            { q: '<p>Qu\'est-ce qu\'un travail résistant ? Signe de W ?</p>',
+              r: '<p><b>La force s\'oppose au déplacement</b> : W &lt; 0.</p>' },
+            { q: '<p>Comment s\'appelle le travail d\'une force qui s\'oppose au déplacement ? Signe de W ?</p>',
+              r: '<p><b>Un travail résistant</b> : W &lt; 0.</p>' }]),
+          C('ec-2b-signe', 'savoir', 'c3', [
+            { q: '<p>Une force fait un angle α avec le déplacement. Selon α, son travail est-il moteur, résistant ou nul ?</p>',
+              r: '<p><b>α &lt; 90°</b> : moteur, W &gt; 0<br><b>α = 90°</b> : nul, W = 0<br><b>α &gt; 90°</b> : résistant, W &lt; 0</p>' }]),
         ] },
       { id: 'm2c', module: 2, titre: 'Travail du poids', apres: ['module_2c_cours'],
         competences: [
-          { id: 'c1', texte: 'Calculer le travail du poids : WAB(P⃗) = m × g × h à la descente, −m × g × h à la montée (g = 9,81 N/kg) · calculatrice', types: ['formule'], source: 'fiche_2 · Travail du poids ; À retenir ; série 2 · groupe 3' },
-          { id: 'c2', texte: 'Réflexe : h est la différence d\'altitude (le dénivelé), pas la longueur du chemin', types: ['reflexe'], source: 'fiche_2 ; série 2 · diagnostic « h est le dénivelé »' },
+          { id: 'c1', texte: 'Donner la formule du travail du poids : WAB(P) = m × g × h à la descente, −m × g × h à la montée (pas de calcul)', types: ['formule'], source: 'fiche_2 · Travail du poids ; À retenir ; série 2 · groupe 3' },
+        ],
+        cartes: [
+          C('ec-2c-poids', 'formule', 'c1', [
+            { q: `<p>La formule qui donne le travail du poids ${W('P')} quand le solide descend de h ? Quand il monte de h ?</p>${UNITES}`,
+              r: `${formule(`${W('P')} = m × g × h`)}<p style="text-align:center">à la descente (moteur)</p>${formule(`${W('P')} = −m × g × h`)}<p style="text-align:center">à la montée (résistant)</p>${unites('W en J ; m en kg ; g = 9,81 N/kg ;<br>h en m : la différence d\'altitude')}` },
+            { q: quoi('un solide de masse m, en kg, qui descend d\'une hauteur h, en m ; g, en N/kg'),
+              r: `<p><b>Le travail du poids</b>, en J (moteur) :</p>${formule(`${W('P')} = m × g × h`)}<p>À la montée : −m × g × h.</p>` }]),
         ] },
       { id: 'm2d', module: 2, titre: 'Force perpendiculaire au déplacement', apres: ['module_2d_cours'],
         competences: [
-          { id: 'c1', texte: 'Savoir qu\'une force perpendiculaire au déplacement ne travaille pas (W = 0, sans calcul) ; exemple : P⃗ et R⃗N sur une route horizontale', types: ['savoir'], source: 'fiche_2 · Force perpendiculaire ; À retenir ; série 2 · groupe 4' },
+          { id: 'c1', texte: 'Savoir qu\'une force perpendiculaire au déplacement ne travaille pas (W = 0, sans calcul) ; exemple : P et RN sur une route horizontale', types: ['savoir'], source: 'fiche_2 · Force perpendiculaire ; À retenir ; série 2 · groupe 4' },
+        ],
+        cartes: [
+          C('ec-2d-perp', 'savoir', 'c1', [
+            { q: '<p>Une force est perpendiculaire au déplacement. Que vaut son travail ? Comment le justifies-tu ?</p>',
+              r: `<p><b>W = 0</b>, sans calcul :</p><p>« la force est ⊥ au déplacement donc W = 0 ».</p><p>Sur une route horizontale : ${W('P')} = 0 et ${W('R', 'N')} = 0.</p>` }]),
         ] },
+
+      /* ---------- Module 3 · Énergie cinétique ---------- */
       { id: 'm3a', module: 3, titre: 'L\'énergie cinétique', apres: ['module_3a_cours'],
         competences: [
-          { id: 'c1', texte: 'Définir l\'énergie cinétique : énergie liée au mouvement (à la vitesse) d\'un solide, en J ; nulle si le solide est immobile', types: ['definition'], source: 'cours 3a · Définition ; cours 4a' },
-          { id: 'c2', texte: 'Calculer une énergie cinétique : Ec = ½ × m × v², Ec en J, m en kg, v en m·s−1 · calculatrice', types: ['formule'], source: 'fiche_3 · Définition (à connaître) ; À retenir ; série 3 · groupe 1' },
+          { id: 'c1', texte: 'Définir l\'énergie cinétique par sa formule : Ec = ½ × m × v², Ec en J, m en kg, v en m·s−1', types: ['definition'], source: 'cours 3a · Définition ; fiche_3 · Définition (à connaître) ; À retenir' },
           { id: 'c3', texte: 'Réflexe : masse en g ou en t → la convertir en kg (÷ 1 000 ; × 1 000)', types: ['reflexe'], source: 'fiche_3 ; À retenir ; série 3 · diagnostic g ou t non convertis' },
+        ],
+        cartes: [
+          C('ec-3a-ec', 'definition', 'c1', [
+            { q: `<p>Qu'est-ce que l'énergie cinétique ${EC} d'un solide de masse m qui se déplace à la vitesse v ?</p>${UNITES}`,
+              r: `${formule(`${EC} = ½ × m × v²`)}${unites(`${EC} en J ; m en kg ; v en ${MS}`)}<p>Un solide immobile a une énergie cinétique nulle.</p>` },
+            { q: quoi(`la masse m d'un solide, en kg, et sa vitesse v, en ${MS}`),
+              r: `<p><b>Son énergie cinétique ${EC}</b>, en J :</p>${formule(`${EC} = ½ × m × v²`)}` }]),
+          C('ec-3a-masse', 'reflexe', 'c3', [
+            { q: `<p>Une masse en g ou en t : que fais-tu avant de calculer ${EC} ?</p>`,
+              r: '<p><b>Je la convertis en kg</b> :</p><p>g → kg : ÷ 1 000 ;<br>t → kg : × 1 000.</p>' }]),
         ] },
       { id: 'm3b', module: 3, titre: 'Vitesse en km/h', apres: ['module_3b_cours'],
         competences: [
           { id: 'c1', texte: 'Convertir une vitesse : v (m/s) = v (km/h) / 3,6 ; v (km/h) = v (m/s) × 3,6', types: ['formule'], source: 'fiche_3 · Vitesse en km/h ; À retenir ; série 3 · diagnostics « On divise par 3,6 », « on multiplie par 3,6 »' },
-          { id: 'c2', texte: 'Réflexe : dans Ec = ½ m v², convertir les km/h en m/s avant d\'élever au carré', types: ['reflexe'], source: 'À retenir ; série 3 · diagnostic km/h divisés par 3,6 après le carré' },
+        ],
+        cartes: [
+          C('ec-3b-kmh', 'formule', 'c1', [
+            { q: '<p>Comment convertir une vitesse des km/h en m/s ? Et des m/s en km/h ?</p>',
+              r: `${formule('v (m/s) = v (km/h) / 3,6')}${formule('v (km/h) = v (m/s) × 3,6')}${unites(`car 1 km/h = ${fr('1 000 m', '3 600 s')} = ${fr('1', '3,6')} m/s`)}` },
+            { q: quoi('une vitesse v, en km/h'),
+              r: '<p><b>La vitesse en m/s</b> (on divise par 3,6) :</p>' + formule('v (m/s) = v (km/h) / 3,6') }]),
         ] },
       { id: 'm3c', module: 3, titre: 'Retrouver la vitesse', apres: ['module_3c_cours'],
         competences: [
-          { id: 'c1', texte: 'Calculer la vitesse à partir de l\'énergie cinétique : v = √(2 × Ec / m) · calculatrice', types: ['formule'], source: 'fiche_3 · Retrouver la vitesse ; À retenir ; série 3 · groupe 2' },
+          { id: 'c1', texte: 'Calculer la vitesse à partir de l\'énergie cinétique : v = √(2 × Ec / m)', types: ['formule'], source: 'fiche_3 · Retrouver la vitesse ; À retenir ; série 3 · groupe 2' },
+        ],
+        cartes: [
+          C('ec-3c-vitesse', 'formule', 'c1', [
+            { q: `<p>La formule qui donne la vitesse v d'un solide à partir de son énergie cinétique ${EC} et de sa masse m ?</p>${UNITES}`,
+              r: `${formule(`v = ${rac(fr(`2 × ${EC}`, 'm'))}`)}${unites(`v en ${MS} ; ${EC} en J ; m en kg`)}` },
+            { q: quoi(`l'énergie cinétique ${EC}, en J, d'un solide de masse m, en kg`),
+              r: `<p><b>Sa vitesse v</b>, en ${MS} :</p>${formule(`v = ${rac(fr(`2 × ${EC}`, 'm'))}`)}` }]),
         ] },
-      { id: 'm3d', module: 3, titre: 'Si la vitesse double', apres: ['module_3d_cours'],
-        competences: [
-          { id: 'c1', texte: 'Savoir que si v double, Ec est multipliée par 4 (v triple : × 9 ; m double : × 2), donc la distance de freinage aussi', types: ['savoir'], source: 'fiche_3 · Si la vitesse double ; À retenir ; série 3 · groupe 3' },
-        ] },
+
+      /* ---------- Module 4 · Théorème de l'énergie cinétique ---------- */
       { id: 'm4a', module: 4, titre: 'Théorème de l\'énergie cinétique', apres: ['module_4a_cours'],
         competences: [
-          { id: 'c1', texte: 'Énoncer le théorème : ΔEc = Ec(B) − Ec(A) = Σ WAB, soit ½ m vB² − ½ m vA² = WAB(F⃗1) + WAB(F⃗2) + …', types: ['formule'], source: 'fiche_4 · Le théorème (à connaître) ; À retenir ; série 4' },
+          { id: 'c1', texte: 'Énoncer le théorème : ΔEc = Ec(B) − Ec(A) = Σ WAB, soit ½ m vB² − ½ m vA² = WAB(F1) + WAB(F2) + …', types: ['formule'], source: 'fiche_4 · Le théorème (à connaître) ; À retenir ; série 4' },
           { id: 'c2', texte: 'Savoir que Σ W > 0 : la vitesse augmente ; Σ W < 0 : elle diminue ; Σ W = 0 : elle ne change pas', types: ['savoir'], source: 'fiche_4 ; À retenir ; série 4 · « énoncé du théorème »' },
+        ],
+        cartes: [
+          C('ec-4a-theoreme', 'formule', 'c1', [
+            { q: `<p>Le théorème de l'énergie cinétique, pour un solide qui va de A à B ?</p>${UNITES}`,
+              r: `${formule(`Δ${EC} = ${EC}(B) − ${EC}(A) = Σ W<sub>AB</sub>`)}<p style="text-align:center">½ m ${v2(vB)} − ½ m ${v2(vA)}<br>= ${W('F', '1')} + ${W('F', '2')} + …</p>${unites(`énergies et travaux en J ; m en kg ; vitesses en ${MS}`)}` },
+            { q: quoi(`la masse m d'un solide, en kg, sa vitesse ${vA} en A et ${vB} en B, en ${MS}`),
+              r: `<p><b>La somme des travaux des forces</b> de A à B, en J, avec le théorème de l'énergie cinétique :</p>${formule(`½ m ${v2(vB)} − ½ m ${v2(vA)} = Σ W<sub>AB</sub>`)}` }]),
+          C('ec-4a-signe', 'savoir', 'c2', [
+            { q: '<p>D\'après le théorème de l\'énergie cinétique, comment varie la vitesse du solide si Σ W &gt; 0 ? Si Σ W &lt; 0 ? Si Σ W = 0 ?</p>',
+              r: '<p><b>Σ W &gt; 0</b> : la vitesse augmente<br><b>Σ W &lt; 0</b> : elle diminue<br><b>Σ W = 0</b> : elle ne change pas</p>' }]),
         ] },
       { id: 'm4b', module: 4, titre: 'Utilisation : chute', apres: ['module_4b_cours'],
         competences: [
           { id: 'c1', texte: 'Appliquer la méthode en 4 étapes : schéma, Ec(A) et Ec(B), travail de chaque force, théorème puis isoler l\'inconnue · crayon', types: ['methode'], source: 'fiche_4 · Méthode (comme au tableau) ; À retenir ; exercices 1 à 4, 18, 19' },
-          { id: 'c2', texte: 'Chute sans vitesse initiale : vB = √(2 g h) (la masse se simplifie) · calculatrice', types: ['formule'], source: 'fiche_4 · Utilisation : chute ; À retenir ; série 4 · chute' },
+        ],
+        cartes: [
+          C('ec-4b-methode', 'methode', 'c1', [
+            { q: '<p>Comment résoudre un exercice avec le théorème de l\'énergie cinétique ? Les quatre étapes.</p>',
+              r: `<ol><li><b>Schéma</b> : A, B, déplacement, chaque force et son angle α, les grandeurs à leur place (« ? » sur la grandeur cherchée).</li>` +
+                `<li><b>${EC}(A)</b> et <b>${EC}(B)</b> : calculer celles qu'on peut (v en m/s).</li>` +
+                `<li><b>Travail de chaque force</b> : ⊥ → 0 ; α = 180° → cos α = −1.</li>` +
+                `<li><b>Théorème</b> ${EC}(B) − ${EC}(A) = Σ W, puis isoler l'inconnue.</li></ol>` }], { outils: ['crayon'] }),
         ] },
       { id: 'm4c', module: 4, titre: 'Utilisation : lancé vers le haut', apres: ['module_4c_cours'],
         competences: [
-          { id: 'c1', texte: 'Lancé vers le haut : hauteur atteinte h = vA² / (2 g) · calculatrice', types: ['formule'], source: 'fiche_4 · Utilisation : lancé vers le haut ; À retenir ; série 4' },
+          { id: 'c1', texte: 'Lancé vers le haut : hauteur atteinte h = vA² / (2 g)', types: ['formule'], source: 'fiche_4 · Utilisation : lancé vers le haut ; À retenir ; série 4' },
           { id: 'c2', texte: 'Réflexe : au sommet de la trajectoire, vB = 0 donc Ec(B) = 0', types: ['reflexe'], source: 'À retenir ; série 4 · diagnostic vB ≠ 0 au sommet' },
+        ],
+        cartes: [
+          C('ec-4c-hauteur', 'formule', 'c1', [
+            { q: `<p>Lancé vers le haut : la formule qui donne la hauteur h atteinte en fonction de la vitesse de lancement ${vA} ?</p>${UNITES}`,
+              r: `${formule(`h = ${fr(v2(vA), '2 g')}`)}${unites(`h en m ; ${vA} en ${MS} ; g = 9,81 N/kg`)}` },
+            { q: quoi(`un objet lancé verticalement vers le haut à la vitesse ${vA}, en ${MS} ; g, en N/kg`),
+              r: `<p><b>La hauteur h atteinte</b>, en m (au sommet, ${vB} = 0) :</p>${formule(`h = ${fr(v2(vA), '2 g')}`)}` }]),
+          C('ec-4c-sommet', 'reflexe', 'c2', [
+            { q: `<p>Un objet lancé vers le haut arrive au sommet de sa trajectoire. Que valent sa vitesse ${vB} et ${EC}(B) ?</p>`,
+              r: `<p><b>${vB} = 0</b>, donc <b>${EC}(B) = 0</b>.</p><p>Le théorème donne : 0 − ½ m ${v2(vA)} = −m g h.</p>` }]),
         ] },
       { id: 'm4d', module: 4, titre: 'Utilisation : freinage', apres: ['module_4d_cours'],
         competences: [
-          { id: 'c1', texte: 'Travail des frottements (α = 180°) : WAB(f⃗) = −f × AB', types: ['formule'], source: 'fiche_4 · Utilisation : freinage ; À retenir ; série 4 · diagnostic signe du travail' },
-          { id: 'c2', texte: 'Freinage jusqu\'à l\'arrêt : force de freinage f = ½ m vA² / AB · calculatrice', types: ['formule'], source: 'fiche_4 ; À retenir ; série 4 · freinage ; exercice 18' },
-          { id: 'c3', texte: 'Dessiner les forces sur une voiture qui freine sur une route horizontale (P⃗, R⃗N, f⃗) avec leur angle α · crayon', types: ['schema'], source: 'fiche_4 · schéma du freinage ; exercice 18 (outil schéma)' },
+          { id: 'c1', texte: 'Travail des frottements (α = 180°) : WAB(f) = −f × AB', types: ['formule'], source: 'fiche_4 · Utilisation : freinage ; À retenir ; série 4 · diagnostic signe du travail' },
+          { id: 'c2', texte: 'Freinage jusqu\'à l\'arrêt : force de freinage f = ½ m vA² / AB', types: ['formule'], source: 'fiche_4 ; À retenir ; série 4 · freinage ; exercice 18' },
+          { id: 'c3', texte: 'Dessiner les forces sur une voiture qui freine sur une route horizontale (P, RN, f) avec leur angle α · crayon', types: ['schema'], source: 'fiche_4 · schéma du freinage ; exercice 18 (outil schéma)' },
+        ],
+        cartes: [
+          C('ec-4d-frottements', 'formule', 'c1', [
+            { q: `<p>La formule qui donne le travail ${W('f')} des frottements, opposés au déplacement ?</p>${UNITES}`,
+              r: `${formule(`${W('f')} = −f × AB`)}${unites('W en J ; f en N ; AB en m ;<br>α = 180° : cos α = −1')}` },
+            { q: quoi('des frottements de valeur f, en N, opposés au déplacement ; la distance AB, en m'),
+              r: `<p><b>Le travail des frottements</b>, en J (résistant) :</p>${formule(`${W('f')} = −f × AB`)}` }]),
+          C('ec-4d-force', 'formule', 'c2', [
+            { q: `<p>Freinage jusqu'à l'arrêt sur une route horizontale : la formule qui donne la force de freinage f ?</p>${UNITES}`,
+              r: `${formule(`f = ${fr(`½ m ${v2(vA)}`, 'AB')}`)}${unites(`f en N ; m en kg ; ${vA} en ${MS} ;<br>AB (distance de freinage) en m`)}` },
+            { q: quoi(`un véhicule de masse m, en kg, roule à ${vA}, en ${MS}, et freine jusqu'à l'arrêt sur une distance AB, en m`),
+              r: `<p><b>La force de freinage f</b>, en N :</p>${formule(`f = ${fr(`½ m ${v2(vA)}`, 'AB')}`)}` }]),
+          C('ec-4d-schema', 'schema', 'c3', [
+            { q: `${fig(FREIN_Q)}<p>Une voiture freine sur une route horizontale. Dessine les forces qui s'exercent sur elle et donne l'angle α de chacune avec le déplacement.</p>`,
+              r: `${fig(FREIN_R)}<p>${V('P')} et ${V('R', 'N')} : <b>α = 90°</b>, travail nul.<br>${V('f')} : <b>α = 180°</b>, ${W('f')} = −f × AB.</p>` }], { outils: ['crayon'] }),
         ] },
       { id: 'm4e', module: 4, titre: 'Utilisation : distance d\'arrêt', apres: ['module_4e_cours'],
         competences: [
-          { id: 'c1', texte: 'Distance d\'arrêt : AB = ½ m vA² / f · calculatrice', types: ['formule'], source: 'fiche_4 · Utilisation : distance d\'arrêt ; À retenir ; série 4' },
+          { id: 'c1', texte: 'Distance d\'arrêt : AB = ½ m vA² / f', types: ['formule'], source: 'fiche_4 · Utilisation : distance d\'arrêt ; À retenir ; série 4' },
+        ],
+        cartes: [
+          C('ec-4e-arret', 'formule', 'c1', [
+            { q: `<p>La formule qui donne la distance d'arrêt AB d'un véhicule de masse m, en fonction de sa vitesse ${vA} et de la force de freinage f ?</p>${UNITES}`,
+              r: `${formule(`AB = ${fr(`½ m ${v2(vA)}`, 'f')}`)}${unites(`AB en m ; m en kg ; ${vA} en ${MS} ; f en N`)}` },
+            { q: quoi(`un véhicule de masse m, en kg, roule à ${vA}, en ${MS} ; il freine jusqu'à l'arrêt avec une force de freinage f, en N`),
+              r: `<p><b>Sa distance d'arrêt AB</b>, en m :</p>${formule(`AB = ${fr(`½ m ${v2(vA)}`, 'f')}`)}` }]),
         ] },
       { id: 'm4f', module: 4, titre: 'Utilisation : démarrage', apres: ['module_4f_cours'],
         competences: [
-          { id: 'c1', texte: 'Travail de la force motrice (α = 0°) : WAB(F⃗m) = Fm × AB', types: ['formule'], source: 'fiche_4 · Utilisation : démarrage ; À retenir ; série 4 · diagnostic force motrice oubliée' },
-          { id: 'c2', texte: 'Démarrage (vA = 0) : ½ m vB² = Fm × AB − f × AB · crayon, calculatrice', types: ['formule'], source: 'fiche_4 ; À retenir ; série 4 · démarrage ; exercice 3' },
+          { id: 'c1', texte: 'Travail de la force motrice (α = 0°) : WAB(Fm) = Fm × AB', types: ['formule'], source: 'fiche_4 · Utilisation : démarrage ; À retenir ; série 4 · diagnostic force motrice oubliée' },
+          { id: 'c2', texte: 'Démarrage (vA = 0) : ½ m vB² = Fm × AB − f × AB · crayon', types: ['formule'], source: 'fiche_4 ; À retenir ; série 4 · démarrage ; exercice 3' },
+        ],
+        cartes: [
+          C('ec-4f-motrice', 'formule', 'c1', [
+            { q: `<p>La formule qui donne le travail ${W('F', 'm')} de la force motrice, dans le sens du déplacement ?</p>${UNITES}`,
+              r: `${formule(`${W('F', 'm')} = ${Fm} × AB`)}${unites(`W en J ; ${Fm} en N ; AB en m ;<br>α = 0° : cos α = 1`)}` },
+            { q: quoi(`une force motrice de valeur ${Fm}, en N, dans le sens du déplacement ; la distance AB, en m`),
+              r: `<p><b>Le travail de la force motrice</b>, en J (moteur) :</p>${formule(`${W('F', 'm')} = ${Fm} × AB`)}` }]),
+          C('ec-4f-demarrage', 'formule', 'c2', [
+            { q: `<p>Un véhicule démarre (${vA} = 0) sur une route horizontale, avec une force motrice ${V('F', 'm')} et des frottements ${V('f')}. Qu'écris-tu avec le théorème de l'énergie cinétique ?</p>`, outils: ['crayon'],
+              r: `${formule(`½ m ${v2(vB)} = ${Fm} × AB − f × AB`)}${unites(`${EC}(A) = 0 ; ${W('P')} = ${W('R', 'N')} = 0 (⊥ au déplacement)`)}` },
+            { q: quoi(`un véhicule de masse m, en kg, démarre (${vA} = 0) ; force motrice ${Fm} et frottements f, en N, sur une distance AB, en m`),
+              r: `<p><b>Sa vitesse ${vB}</b> en B, en ${MS}, avec le théorème :</p>${formule(`½ m ${v2(vB)} = ${Fm} × AB − f × AB`)}` }]),
         ] },
     ],
   });
