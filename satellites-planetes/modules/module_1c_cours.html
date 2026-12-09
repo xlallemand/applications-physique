@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : un mouvement circulaire uniforme — Mouvement des satellites et des planètes</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="sp.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="sp.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 1 · COURS 3 / 4</span>
+    <h2 class="er-titre">Un mouvement circulaire uniforme</h2>
+    <p class="er-contexte">On applique la <b>seconde loi de Newton</b> à un satellite en orbite <b>circulaire</b>, soumis à la seule force de gravitation de l'astre. On montre que son mouvement est forcément <b>uniforme</b>.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 1c : le mouvement circulaire d'un satellite est uniforme.
+   1. Accélération du satellite : seconde loi de Newton, a⃗ = G M / r² u⃗n (indépendante de m) ;
+      exemple ISS ; « À toi » : calcul de a, influence de la masse.
+   2. Démonstration : identification dans le repère de Frenet, a_t = dv/dt = 0 → mouvement uniforme ;
+      a_n = v² / r = G M / r² ; « À toi » : démonstration guidée en trois QCM.
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { fr, V, o, demo, fmt, cs, sci, proche, MS2, CALC, newton, ASTRES, figSatellite } = SPL;
+const c = h => `<span class="c">${h}</span>`;
+const UN = V('u', 'n'), UT = V('u', 't');
+const g6 = '6,67 × 10<sup>−11</sup>';
+
+/* ---------- 1. Accélération du satellite ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. L\'accélération du satellite');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Système et référentiel.</b> Le système est le satellite, de masse m. On l'étudie dans le <b>référentiel géocentrique</b> (centre de la Terre et trois étoiles lointaines), supposé galiléen. Pour une planète autour du Soleil : <b>référentiel héliocentrique</b>.</p></div>
+      <div class="cle"><p><b class="cle-titre">Bilan des forces.</b> Une seule force : la force de gravitation ${V('F')} exercée par l'astre (frottements négligés dans le vide spatial).</p></div>
+      <p>${newton('le satellite')}</p>
+      ${demo([`m ${V('a')} = ${V('F')}`, `⟺ m ${V('a')} = ${fr('G M m', 'r<sup>2</sup>')} ${UN}`, `⟺ ${V('a')} = ${fr('G M', 'r<sup>2</sup>')} ${UN}`])}
+      <div class="cle"><p class="crs-formule">${V('a')} = ${fr('G M', 'r<sup>2</sup>')} ${UN}</p>
+        <p>L'accélération est <b>centripète</b> et ne dépend <b>pas</b> de la masse m du satellite.</p></div>
+      ${figSatellite({ a: true })}
+    </div>
+    ${exemple(`<p>L'ISS est à h = 400 km au-dessus de la Terre (M<sub>T</sub> = 5,97 × 10<sup>24</sup> kg ; R<sub>T</sub> = 6 370 km).</p>
+      ${demo(['r = R<sub>T</sub> + h', '= 6,77 × 10<sup>6</sup> m', '> donc :', 'a = ' + fr('G M<sub>T</sub>', 'r<sup>2</sup>'), '= ' + fr(`${g6} × 5,97 × 10<sup>24</sup>`, '(6,77 × 10<sup>6</sup>)<sup>2</sup>'), `≈ ${c('8,69 ' + MS2)}`])}
+      <p>C'est un peu moins que g = 9,81 ${MS2} au sol : l'ISS est presque aussi attirée par la Terre qu'au sol.</p>`)}`);
+  // [astre, altitude en km]
+  const [cle, h] = hasard([['terre', 800], ['terre', 20200], ['mars', 500], ['jupiter', 1.0e5]]);
+  const A = ASTRES[cle], r = A.R + h * 1e3, a = 6.67e-11 * A.M / (r * r);
+  c_.aToi(carte, [
+    { titre: 'Calcule l\'accélération', enonce: `<p>Un satellite est en orbite circulaire à h = ${fmt(h)} km au-dessus ${A.de} : M = ${sci(A.M, 3)} kg et R = ${fmt(A.R / 1e3)} km.</p>`,
+      parties: [{ type: 'nombre', q: 'Calcule la valeur de son accélération (3 chiffres significatifs).', label: 'a =', valeur: a, rel: .015, unite: MS2 + CALC, signe: false,
+        diag: x => (proche(x, 6.67e-11 * A.M / (h * h * 1e6), .03) ? 'r est la distance au <b>centre</b> de l\'astre : r = R + h.' : proche(x, 6.67e-11 * A.M / r, .03) ? 'r est au carré.' : `a = ${fr('G M', 'r<sup>2</sup>')} avec r = R + h en mètres.`),
+        solution: demo(['r = R + h', `= ${fmt(A.R / 1e3 + h)} km`, `≈ ${sci(r, 3)} m`, '> donc :', 'a = ' + fr('G M', 'r<sup>2</sup>'), '= ' + fr(`${g6} × ${sci(A.M, 3)}`, `(${sci(r, 3)})<sup>2</sup>`), `≈ ${c(cs(a, 3) + ' ' + MS2)}`]) }] },
+    { titre: 'Et la masse du satellite ?', parties: [{ type: 'choix', q: 'Un second satellite, deux fois plus lourd, est sur la même orbite. Son accélération est :', melanger: false,
+        options: [o('meme', 'la même'), o('x2', 'deux fois plus grande'), o('d2', 'deux fois plus petite')], bonne: 'meme',
+        indices: { x2: `La force est deux fois plus grande, mais la masse aussi : m se simplifie, ${V('a')} = ${fr('G M', 'r<sup>2</sup>')} ${UN}.`, d2: `m se simplifie dans m ${V('a')} = ${fr('G M m', 'r<sup>2</sup>')} ${UN} : a ne dépend pas de m.` },
+        solution: `<p>${V('a')} = ${fr('G M', 'r<sup>2</sup>')} ${UN} ne dépend que de la masse M de l'astre et de r.</p>` }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Le mouvement est uniforme ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Le mouvement est uniforme');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Dans le repère de Frenet, pour un mouvement circulaire de rayon r :</p>
+      <p class="crs-formule">${V('a')} = ${fr('dv', 'dt')} ${UT} + ${fr('v<sup>2</sup>', 'r')} ${UN}</p>
+      <p>On compare avec ${V('a')} = ${fr('G M', 'r<sup>2</sup>')} ${UN} obtenu par la seconde loi de Newton : les coordonnées sont égales une à une.</p>
+      <div class="cle"><p><b class="cle-titre">Selon ${UT}.</b></p>
+        ${demo([fr('dv', 'dt') + ' = 0', '> la valeur de la vitesse ne varie pas :', `v = constante : le mouvement est ${c('circulaire uniforme')}`])}</div>
+      <div class="cle"><p><b class="cle-titre">Selon ${UN}.</b></p>
+        ${demo([fr('v<sup>2</sup>', 'r') + ' = ' + fr('G M', 'r<sup>2</sup>'), '> relation qui donnera la vitesse du satellite (cours suivant)'])}</div>
+    </div>
+    ${exemple(`<p>Rédaction type, pour un satellite de masse m en orbite circulaire de rayon r autour de la Terre :</p>
+      ${demo(['> ' + newton('le satellite'), `m ${V('a')} = ${V('F')}`, `⟺ ${V('a')} = ${fr('G M<sub>T</sub>', 'r<sup>2</sup>')} ${UN}`, '> or, dans le repère de Frenet :', `${V('a')} = ${fr('dv', 'dt')} ${UT} + ${fr('v<sup>2</sup>', 'r')} ${UN}`, '> par identification selon ' + UT + ' :', fr('dv', 'dt') + ' = 0', '> donc v est constante :', `le mouvement est ${c('uniforme')}`])}`)}`);
+  c_.aToi(carte, [
+    { titre: 'Démonstration guidée', enonce: '<p>Un satellite décrit une orbite circulaire autour de Mars. Retrouve, étape par étape, la démonstration.</p>',
+      parties: [
+        { type: 'choix', q: '1. Quelle loi relie la force exercée sur le satellite à son accélération ?', melanger: false,
+          options: [o('n2', 'la seconde loi de Newton'), o('n3', 'la troisième loi de Newton'), o('n1', 'le principe d\'inertie')], bonne: 'n2',
+          indices: { n3: 'La troisième loi parle de deux forces réciproques (action-réaction), pas de l\'accélération.', n1: 'Le principe d\'inertie concerne un système sans force (ou à forces qui se compensent) : ce n\'est pas le cas ici.' },
+          solution: `<p>${newton('le satellite', 'marsocentrique')} m ${V('a')} = ${V('F')}.</p>` },
+        { type: 'choix', q: '2. On en déduit :', colonne: true, melanger: false,
+          options: [o('ok', `${V('a')} = ${fr('G M<sub>Mars</sub>', 'r<sup>2</sup>')} ${UN}`), o('m', `${V('a')} = ${fr('G M<sub>Mars</sub> m', 'r<sup>2</sup>')} ${UN}`), o('r', `${V('a')} = ${fr('G M<sub>Mars</sub>', 'r')} ${UN}`)], bonne: 'ok',
+          indices: { m: `On divise les deux membres par m : m disparaît.`, r: 'La force de gravitation varie en 1 / r<sup>2</sup>.' },
+          solution: `<p>m ${V('a')} = ${fr('G M<sub>Mars</sub> m', 'r<sup>2</sup>')} ${UN}, donc ${V('a')} = ${fr('G M<sub>Mars</sub>', 'r<sup>2</sup>')} ${UN}.</p>` },
+        { type: 'choix', q: `3. En comparant avec ${V('a')} = ${fr('dv', 'dt')} ${UT} + ${fr('v<sup>2</sup>', 'r')} ${UN}, on conclut :`, colonne: true, melanger: false,
+          options: [o('ok', `${fr('dv', 'dt')} = 0 : le mouvement est uniforme`), o('acc', `${fr('dv', 'dt')} > 0 : le satellite accélère`), o('v0', 'v = 0 : le satellite est immobile')], bonne: 'ok',
+          indices: { acc: `${V('a')} n'a pas de coordonnée selon ${UT} : a<sub>t</sub> = ${fr('dv', 'dt')} = 0.`, v0: `C'est la <b>dérivée</b> de v qui est nulle, pas v : v est constante.` },
+          solution: `<p>Selon ${UT} : ${fr('dv', 'dt')} = 0, donc v est constante : le mouvement circulaire est uniforme.</p>` },
+      ] },
+  ]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Seconde loi de Newton : <span class="sp-nobr">${V('a')} = ${fr('G M', 'r<sup>2</sup>')} ${UN}</span>, indépendante de la masse du satellite.</p></div>
+    <div class="cle"><p>Par identification avec ${V('a')} = ${fr('dv', 'dt')} ${UT} + ${fr('v<sup>2</sup>', 'r')} ${UN} : <span class="sp-nobr">${fr('dv', 'dt')} = 0</span>, le mouvement circulaire est <b>uniforme</b>, et <span class="sp-nobr">${fr('v<sup>2</sup>', 'r')} = ${fr('G M', 'r<sup>2</sup>')}</span>.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1d_cours.html">Cours suivant : vitesse et période →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#uniforme">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+SPL.menu('module_1c_cours');
+</script>
+</body>
+</html>

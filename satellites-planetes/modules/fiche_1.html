@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : fiche récapitulative — Mouvement des satellites et des planètes</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="sp.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="sp.js"></script>
+<script src="figures.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 1 : une section par sous-module de cours (ancres du PLAN) */
+const { fr, rac, V, demo, newton, figFrenet, figGravitation, figSatellite } = SPL;
+const UT = V('u', 't'), UN = V('u', 'n');
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 1 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Satellite en orbite circulaire</h2></div>
+
+  <section class="er-card" id="frenet">
+    <h3 class="cours-titre">Repère de Frenet</h3>
+    <div class="cle"><p>Repère mobile lié au point M : ${UT} tangent, dans le sens du mouvement ; ${UN} normal, vers le centre du cercle.</p>
+      <p class="som-formule">${V('v')} = v ${UT} &nbsp;et&nbsp; ${V('a')} = ${fr('dv', 'dt')} ${UT} + ${fr('v<sup>2</sup>', 'r')} ${UN}</p>
+      <p>Mouvement circulaire uniforme : ${fr('dv', 'dt')} = 0, <span class="sp-nobr">${V('a')} = ${fr('v<sup>2</sup>', 'r')} ${UN}</span>, accélération centripète.</p></div>
+    <div class="som-fiche-figs">${figFrenet({ uniforme: true })}</div>
+  </section>
+
+  <section class="er-card" id="gravitation">
+    <h3 class="cours-titre">Gravitation universelle</h3>
+    <div class="cle"><p class="som-formule">${V('F', 'A/B')} = ${fr('G m<sub>A</sub> m<sub>B</sub>', 'd<sup>2</sup>')} ${V('u', 'BA')}</p>
+      <p>Force attractive ; d distance entre les centres (en m), G = 6,67 × 10<sup>−11</sup> N·m<sup>2</sup>·kg<sup>−2</sup>.</p>
+      <p>Sur un satellite de masse m : <span class="sp-nobr">${V('F')} = ${fr('G M m', 'r<sup>2</sup>')} ${UN}</span> avec <b>r = R + h</b> (en m).</p></div>
+    <div class="som-fiche-figs deux">${figGravitation()}${figSatellite({})}</div>
+  </section>
+
+  <section class="er-card" id="uniforme">
+    <h3 class="cours-titre">Un mouvement circulaire uniforme</h3>
+    <div class="cle"><p>${newton('le satellite')}</p>
+      ${demo([`m ${V('a')} = ${V('F')}`, `⟺ ${V('a')} = ${fr('G M', 'r<sup>2</sup>')} ${UN}`, `> par identification avec ${V('a')} = ${fr('dv', 'dt')} ${UT} + ${fr('v<sup>2</sup>', 'r')} ${UN} :`, `${fr('dv', 'dt')} = 0 : mouvement uniforme`, `${fr('v<sup>2</sup>', 'r')} = ${fr('G M', 'r<sup>2</sup>')}`])}
+      <p>L'accélération ne dépend pas de la masse du satellite.</p></div>
+  </section>
+
+  <section class="er-card" id="vitesse">
+    <h3 class="cours-titre">Vitesse, période, masse de l'astre</h3>
+    <div class="cle"><p><b>Pas à apprendre : à savoir retrouver.</b></p>
+      <p>Vitesse, à partir de la seconde loi de Newton selon ${UN} :</p>
+      ${demo([fr('v<sup>2</sup>', 'r') + ' = ' + fr('G M', 'r<sup>2</sup>'), '⟺ v<sup>2</sup> = ' + fr('G M', 'r'), '⟺ v = ' + rac(fr('G M', 'r'))])}
+      <p>Période, à partir de v = ${fr('2π r', 'T')} (un tour en T) :</p>
+      ${demo(['T = ' + fr('2π r', 'v'), '= 2π r × ' + rac(fr('r', 'G M')), '= 2π ' + rac(fr('r<sup>3</sup>', 'G M'))])}
+      <p>Masse de l'astre, en élevant T au carré :</p>
+      ${demo(['T<sup>2</sup> = ' + fr('4π<sup>2</sup> r<sup>3</sup>', 'G M'), '⟺ M = ' + fr('4π<sup>2</sup> r<sup>3</sup>', 'G T<sup>2</sup>')])}
+      <p>Unités SI : r en m, T en s, M en kg. v et T ne dépendent pas de la masse du satellite ; plus r est grand, plus v est petite et T grande.</p></div>
+  </section>
+
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_1a_cours.html">Revoir le cours</a>
+    <a class="btn-primary" style="text-decoration:none" href="module_1_questions.html">Questions sur le module 1</a></div>`;
+SPL.menu('fiche_1');
+</script>
+</body>
+</html>

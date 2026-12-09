@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : gravitation universelle — Mouvement des satellites et des planètes</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="sp.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="sp.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 1 · COURS 2 / 4</span>
+    <h2 class="er-titre">Gravitation universelle</h2>
+    <p class="er-contexte">Un satellite tourne autour de la Terre, la Terre autour du Soleil : c'est la même force qui agit, l'<b>interaction gravitationnelle</b>. Elle s'exerce entre deux corps qui ont une masse, même très éloignés.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 1b : loi de la gravitation universelle.
+   1. Interaction gravitationnelle entre deux corps A et B (répartition sphérique de masse) :
+      F⃗A/B = G mA mB / d² u⃗BA ; exemple Terre-Lune ; « À toi » : QCM, calcul de F, distance doublée.
+   2. Force exercée par un astre sur un satellite : F⃗ = G M m / r² u⃗n avec r = R + h ;
+      exemple ISS ; « À toi » : r = R + h, calcul de F, sens du vecteur.
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { fr, V, o, demo, fmt, cs, sci, proche, GU, CALC, figGravitation, figSatellite } = SPL;
+const c = h => `<span class="c">${h}</span>`;
+const UN = V('u', 'n'), UBA = V('u', 'BA');
+const FAB = V('F', 'A/B'), FBA = V('F', 'B/A');
+const g6 = '6,67 × 10<sup>−11</sup>';
+
+/* ---------- 1. Loi de la gravitation universelle ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. La loi de la gravitation universelle');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Loi de la gravitation universelle.</b> Deux corps A et B à répartition sphérique de masse, de masses m<sub>A</sub> et m<sub>B</sub>, dont les centres sont à la distance d, s'attirent :</p>
+        <p class="crs-formule">${FAB} = ${fr('G m<sub>A</sub> m<sub>B</sub>', 'd<sup>2</sup>')} ${UBA}</p>
+        <p>${UBA} : vecteur unitaire dirigé de B vers A. ${FBA} = − ${FAB} : même direction, même valeur, sens opposés.</p>
+        <p>Valeur : <span class="sp-nobr">F = ${fr('G m<sub>A</sub> m<sub>B</sub>', 'd<sup>2</sup>')}</span>, en N, avec les masses en kg, d en m et <span class="sp-nobr">G = ${g6} ${GU}</span>, la constante de gravitation universelle.</p></div>
+      ${figGravitation()}
+      <p>La force est <b>attractive</b> : la force exercée sur B est dirigée vers A. Elle diminue vite avec la distance : en 1 / d<sup>2</sup>.</p>
+    </div>
+    ${exemple(`<p>Terre : M<sub>T</sub> = 5,97 × 10<sup>24</sup> kg ; Lune : M<sub>L</sub> = 7,35 × 10<sup>22</sup> kg ; distance entre leurs centres : d = 3,84 × 10<sup>8</sup> m.</p>
+      ${demo(['F = ' + fr('G M<sub>T</sub> M<sub>L</sub>', 'd<sup>2</sup>'), '= ' + fr(`${g6} × 5,97 × 10<sup>24</sup> × 7,35 × 10<sup>22</sup>`, '(3,84 × 10<sup>8</sup>)<sup>2</sup>'), `≈ ${c('1,98 × 10<sup>20</sup> N')}`])}`)}`);
+  // couples de corps : [corps A, corps B, mA, mB, d]
+  const [nA, nB, mA, mB, d] = hasard([['le Soleil', 'la Terre', 1.99e30, 5.97e24, 1.50e11], ['Jupiter', 'Io', 1.90e27, 8.93e22, 4.22e8], ['Mars', 'Phobos', 6.42e23, 1.07e16, 9.38e6], ['la Terre', 'le satellite Météosat (2,0 t)', 5.97e24, 2.0e3, 4.22e7]]);
+  const F = 6.67e-11 * mA * mB / (d * d);
+  c_.aToi(carte, [
+    { titre: 'Calcule la force', enonce: `<p>Masse de ${nA} : ${sci(mA, 3)} kg ; masse de ${nB} : ${sci(mB, 3)} kg ; distance entre leurs centres : d = ${sci(d, 3)} m.</p>`,
+      parties: [{ type: 'sci', q: `Calcule la valeur de la force d'attraction gravitationnelle entre ${nA} et ${nB} (3 chiffres significatifs).`, label: 'F =', valeur: F, rel: .01, cs: 3, unite: 'N' + CALC,
+        diag: x => (proche(x, F * d, .02) ? 'La distance est au carré : d<sup>2</sup>.' : proche(x, F * 1e6, .03) ? 'd est déjà en mètres.' : `F = ${fr('G m<sub>A</sub> m<sub>B</sub>', 'd<sup>2</sup>')} avec G = ${g6} ${GU}.`),
+        solution: demo(['F = ' + fr('G m<sub>A</sub> m<sub>B</sub>', 'd<sup>2</sup>'), '= ' + fr(`${g6} × ${sci(mA, 3)} × ${sci(mB, 3)}`, `(${sci(d, 3)})<sup>2</sup>`), `≈ ${c(sci(F, 3) + ' N')}`]) }] },
+    { titre: 'Deux fois plus loin', parties: [{ type: 'choix', q: 'Si la distance entre les centres des deux corps double, la force d\'attraction gravitationnelle est :', melanger: false,
+        options: [o('4', 'divisée par 4'), o('2', 'divisée par 2'), o('x2', 'multipliée par 2')], bonne: '4',
+        indices: { 2: 'La distance est au carré dans la formule : (2 d)<sup>2</sup> = 4 d<sup>2</sup>.', x2: 'La force diminue quand la distance augmente : d est au dénominateur.' },
+        solution: demo(['F′ = ' + fr('G m<sub>A</sub> m<sub>B</sub>', '(2 d)<sup>2</sup>'), '= ' + fr('G m<sub>A</sub> m<sub>B</sub>', '4 d<sup>2</sup>'), `= ${c(fr('F', '4'))}`]) }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Force exercée par un astre sur un satellite ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. La force exercée par un astre sur un satellite');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Satellite.</b> Un satellite de masse m est à l'altitude h au-dessus d'un astre de masse M et de rayon R. La distance entre le centre de l'astre et le satellite est :</p>
+        <p class="crs-formule">r = R + h</p>
+        <p>Dans le repère de Frenet, ${UN} est dirigé du satellite vers le centre de l'astre :</p>
+        <p class="crs-formule">${V('F')} = ${fr('G M m', 'r<sup>2</sup>')} ${UN}</p></div>
+      ${figSatellite({})}
+      <div class="cle"><p><b class="cle-titre">Attention aux unités.</b> R et h sont souvent donnés en km : on les convertit en m <b>avant</b> d'additionner et de calculer.</p></div>
+    </div>
+    ${exemple(`<p>L'ISS (m = 420 t) est à h = 400 km au-dessus de la Terre : M<sub>T</sub> = 5,97 × 10<sup>24</sup> kg et R<sub>T</sub> = 6 370 km.</p>
+      ${demo(['r = R<sub>T</sub> + h', '= 6 370 + 400', '= 6 770 km', '= 6,77 × 10<sup>6</sup> m', '> donc :', 'F = ' + fr('G M<sub>T</sub> m', 'r<sup>2</sup>'), '= ' + fr(`${g6} × 5,97 × 10<sup>24</sup> × 4,20 × 10<sup>5</sup>`, '(6,77 × 10<sup>6</sup>)<sup>2</sup>'), `≈ ${c('3,65 × 10<sup>6</sup> N')}`])}`)}`);
+  // satellites de la Terre : [nom, masse (kg), altitude (km)]
+  const [nom, m, h] = hasard([['Hubble', 1.11e4, 540], ['un satellite GPS', 1.63e3, 20200], ['Spot 5', 3.00e3, 832], ['Météosat', 2.00e3, 35786]]);
+  const r = 6.37e6 + h * 1e3, F = 6.67e-11 * 5.97e24 * m / (r * r);
+  c_.aToi(carte, [
+    { titre: 'Distance au centre', enonce: `<p>Le satellite ${nom} est à l'altitude h = ${fmt(h)} km ; R<sub>T</sub> = 6 370 km.</p>`,
+      parties: [{ type: 'sci', q: 'Calcule la distance r entre le centre de la Terre et le satellite, en mètres (3 chiffres significatifs).', label: 'r =', valeur: r, rel: .006, cs: 3, unite: 'm' + CALC,
+        diag: x => (proche(x, h * 1e3, .02) ? 'r est la distance au <b>centre</b> de la Terre : ajoute le rayon R<sub>T</sub>.' : proche(x, r / 1e3, .02) ? 'Convertis en mètres : 1 km = 10<sup>3</sup> m.' : 'r = R<sub>T</sub> + h, en mètres.'),
+        solution: demo(['r = R<sub>T</sub> + h', `= 6 370 + ${fmt(h)}`, `= ${fmt(6370 + h)} km`, `≈ ${c(sci(r, 3) + ' m')}`]) },
+        { type: 'sci', q: `Masse du satellite : m = ${fmt(m)} kg. Calcule la valeur de la force exercée par la Terre sur le satellite (M<sub>T</sub> = 5,97 × 10<sup>24</sup> kg).`, label: 'F =', valeur: F, rel: .015, cs: 3, unite: 'N' + CALC,
+        diag: x => (proche(x, F * r * r / (h * h * 1e6), .03) ? 'Utilise r = R<sub>T</sub> + h, pas l\'altitude seule.' : proche(x, F * r, .03) ? 'r est au carré.' : `F = ${fr('G M<sub>T</sub> m', 'r<sup>2</sup>')}, tout en unités SI.`),
+        solution: demo(['F = ' + fr('G M<sub>T</sub> m', 'r<sup>2</sup>'), '= ' + fr(`${g6} × 5,97 × 10<sup>24</sup> × ${sci(m, 3)}`, `(${sci(r, 3)})<sup>2</sup>`), `≈ ${c(sci(F, 3) + ' N')}`]) }] },
+    { titre: 'Le sens de la force', parties: [{ type: 'choix', q: `Dans le repère de Frenet lié au satellite, la force de gravitation exercée par la Terre s'écrit :`, melanger: false,
+        options: [o('ok', `${V('F')} = ${fr('G M m', 'r<sup>2</sup>')} ${UN}`), o('moins', `${V('F')} = − ${fr('G M m', 'r<sup>2</sup>')} ${UN}`), o('ut', `${V('F')} = ${fr('G M m', 'r<sup>2</sup>')} ${V('u', 't')}`)], bonne: 'ok',
+        indices: { moins: `${UN} est dirigé vers le centre de la Terre, comme la force (attractive) : pas de signe moins.`, ut: `La force est dirigée vers le centre de la Terre : elle est portée par ${UN}, pas par ${V('u', 't')}.` },
+        solution: `<p>La force est attractive, dirigée du satellite vers le centre de la Terre, comme ${UN}.</p>` }] },
+  ]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Gravitation universelle : <span class="sp-nobr">F = ${fr('G m<sub>A</sub> m<sub>B</sub>', 'd<sup>2</sup>')}</span>, force attractive, avec <span class="sp-nobr">G = ${g6} ${GU}</span>.</p></div>
+    <div class="cle"><p>Sur un satellite : <span class="sp-nobr">${V('F')} = ${fr('G M m', 'r<sup>2</sup>')} ${UN}</span>, avec <span class="sp-nobr">r = R + h</span>, en mètres.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1c_cours.html">Cours suivant : un mouvement circulaire uniforme →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#gravitation">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+SPL.menu('module_1b_cours');
+</script>
+</body>
+</html>
