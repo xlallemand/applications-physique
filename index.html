@@ -210,6 +210,81 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
   .res-c small { display: block; font-size: .8rem; color: var(--ink-3); line-height: 1.35; }
   .res .app-f { width: 30px; height: 30px; background: var(--paper); }
   .res:hover .app-f { background: var(--c); color: #fff; }
+
+  /* ---------- Progression : pastilles ignorées (niveau, type, outils maths) grisées ---------- */
+  .puce:disabled { opacity: .4; cursor: default; pointer-events: none; }
+
+  /* ---------- Progression : tableau des chapitres (ordinateur), cartes (téléphone) ---------- */
+  .prg-t { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding: 18px 4px 12px; }
+  .prg-t h2 { margin: 0; font-size: 1.35rem; font-weight: 800; letter-spacing: -.03em; color: var(--ink); }
+  .prg-t > span { font-size: .85rem; font-weight: 600; color: var(--ink-3); }
+  .prg-leg { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-left: auto; font-size: .78rem; color: var(--ink-2); }
+  .prg-leg i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+  .prg { width: 100%; border-collapse: separate; border-spacing: 0 6px; margin-bottom: 24px; }
+  .prg th { padding: 0 12px 2px; text-align: left; font-size: .68rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); }
+  .prg td { padding: 12px; background: var(--paper); vertical-align: middle; font-size: .9rem; transition: background .15s; }
+  .prg td:first-child { border-radius: 16px 0 0 16px; position: relative; }
+  .prg td:last-child { border-radius: 0 16px 16px 0; }
+  .prg tr.ch { cursor: pointer; }
+  .prg tr.ch:hover td { background: var(--paper-2); }
+  /* filet de la couleur du domaine, comme les lignes de la liste */
+  .prg tr.ch td:first-child::before { content: ''; position: absolute; left: 0; top: 14px; bottom: 14px; width: 4px; border-radius: 0 4px 4px 0; background: var(--c); }
+  .prg-num { width: 54px; text-align: center; font-weight: 800; font-size: 1.05rem; color: var(--c-ink); font-variant-numeric: tabular-nums; }
+  .prg-num.hors { font-size: .68rem; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-3); }
+  .prg-tit a { display: block; color: var(--ink); text-decoration: none; font-size: 1rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.25; }
+  .prg-tit a:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; border-radius: 4px; }
+  .prg-tit small { display: block; margin-top: 2px; font-size: .84rem; color: var(--ink-2); line-height: 1.4; }
+  .prg-dom { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: .74rem; font-weight: 700; background: var(--c-bg); color: var(--c-ink); white-space: nowrap; }
+  /* avancement : gris (pas commencé), orange (commencé), vert (terminé) */
+  .prg-av { display: inline-flex; flex-direction: column; gap: 5px; min-width: 76px; }
+  .prg-av b { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .8rem; font-weight: 800; text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .prg-av .barre { height: 5px; border-radius: 3px; background: var(--paper-3); overflow: hidden; }
+  .prg-av .barre i { display: block; height: 100%; }
+  .prg-av.rien b { background: var(--sheet); color: var(--ink-3); }
+  .prg-av.rien .barre i { background: var(--ink-3); }
+  .prg-av.cours b { background: var(--encours-bg); color: var(--encours-text); }
+  .prg-av.cours .barre i { background: var(--encours); }
+  .prg-av.fini b { background: var(--success-bg); color: var(--success-text); }
+  .prg-av.fini .barre i { background: var(--success); }
+  .prg-venir { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: .74rem; font-weight: 700; background: var(--paper); color: var(--ink-3); white-space: nowrap; }
+  /* simulateurs liés (autres applications, nouvelle fenêtre) */
+  .prg-sims { display: flex; flex-wrap: wrap; gap: 5px; }
+  .prg-sim { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; background: var(--sheet); color: var(--ink); text-decoration: none;
+    font-size: .78rem; font-weight: 700; box-shadow: inset 0 0 0 1.5px var(--paper-3); white-space: nowrap; transition: box-shadow .15s; }
+  .prg-sim:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .prg-sim:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .prg-sim span { color: var(--ink-3); }
+  .prg-aucun { color: var(--ink-3); }
+  .prg-fl { width: 48px; text-align: right; }
+  .prg-fl .app-f { display: inline-grid; }
+  .prg tr.ch:hover .app-f, .prg-carte.ch:hover .app-f { background: var(--c); color: #fff; }
+  /* chapitre à venir : grisé, sans lien */
+  .prg tr.venir td { background: transparent; box-shadow: inset 0 1px 0 var(--line), inset 0 -1px 0 var(--line); color: var(--ink-3); }
+  .prg tr.venir td:first-child { box-shadow: inset 1px 1px 0 var(--line), inset 0 -1px 0 var(--line); }
+  .prg tr.venir td:last-child { box-shadow: inset -1px 1px 0 var(--line), inset 0 -1px 0 var(--line); }
+  .prg tr.venir .prg-num, .venir .prg-tit b { color: var(--ink-3); }
+  .prg-tit b { display: block; font-size: 1rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.25; }
+  /* téléphone : une carte par chapitre */
+  .prg-cartes { display: none; margin-bottom: 24px; }
+  .prg-carte { position: relative; padding: 12px 12px 12px 16px; border-radius: 18px; background: var(--paper); transition: background .15s; }
+  .prg-carte.ch { cursor: pointer; }
+  .prg-carte.ch:hover { background: var(--paper-2); }
+  .prg-carte.ch::before { content: ''; position: absolute; left: 0; top: 16px; width: 4px; height: 24px; border-radius: 0 4px 4px 0; background: var(--c); }
+  .prg-carte-h { display: flex; align-items: flex-start; gap: 10px; }
+  .prg-carte-n { flex-shrink: 0; min-width: 28px; height: 28px; padding: 0 4px; border-radius: 9px; display: grid; place-items: center; background: var(--c-bg); color: var(--c-ink); font-weight: 800; font-size: .85rem; }
+  .prg-carte .prg-tit { flex: 1; min-width: 0; }
+  .prg-carte .prg-tit a, .prg-carte .prg-tit b { font-size: .98rem; }
+  .prg-carte .prg-tit small { font-size: .82rem; margin-top: 3px; }
+  .prg-carte .prg-av { min-width: 58px; }
+  .prg-carte .prg-sims { margin-top: 8px; padding-left: 38px; }
+  .prg-carte.venir { background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
+  .prg-carte.venir .prg-carte-n { background: var(--paper); color: var(--ink-3); }
+  @media (max-width: 760px) {
+    .prg { display: none; }
+    .prg-cartes { display: grid; gap: 6px; }
+    .prg-t h2 { font-size: 1.15rem; }
+    .prg-leg { margin-left: 0; }
+  }
 </style>
 <link rel="stylesheet" href="assets/progression.css">
 <link rel="stylesheet" href="assets/revisions.css">
@@ -255,6 +330,7 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
       <div class="groupe" role="group" aria-label="Domaine" id="g-dom"></div>
       <div class="groupe" role="group" aria-label="Niveau" id="g-niv"></div>
       <div class="groupe" role="group" aria-label="Type" id="g-typ"></div>
+      <div class="groupe" role="group" aria-label="Progression" id="g-prg"></div>
       <div class="compteur" id="compteur" aria-live="polite"></div>
     </div>
   </div>
@@ -278,14 +354,17 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
                  Application mobile (applications entières marquées mobile: true dans APPS)
    ACC.CATS      libellé de chaque type de page (simulateur, animation, atelier, activite, cours, exercices, fiche)
    ACC.IDEES     idées de recherche proposées quand le champ est vide
-   ACC.filtre    état du tri : { dom: Set, niv: Set, typ: Set } (ensemble vide = tout afficher)
-   ACC.basculer(groupe, id)   ajoute / retire une étiquette du tri
+   ACC.PROGRESSIONS  chapitres de chaque niveau dans l'ordre (pastilles Progression : Tle spé, Tle STI2D)
+   ACC.filtre    état du tri : { dom: Set, niv: Set, typ: Set, prg: id ou '' } (ensemble vide = tout afficher)
+   ACC.basculer(groupe, id)   ajoute / retire une étiquette du tri (prg : une seule progression à la fois)
    ACC.toutAfficher(groupe)   vide le tri d'un groupe (ou tout, recherche comprise)
    ACC.chercher(texte)        change le texte cherché ; ACC.requete() le rend
    ACC.visible(app)           l'application passe-t-elle le tri par domaine et niveau ?
    ACC.rangees()              résultats repliés (voir plus bas), avec leur score de recherche ;
                               une ligne « application » porte aussi ses modules et pages qui répondent
                               par leurs propres textes (details), pour les suggestions
+   ACC.progression()          progression choisie (objet de PROGRESSIONS) ou null
+   ACC.chapitres()            chapitres de la progression choisie gardés par le domaine et la recherche
    ACC.mots()                 mots de la recherche (sans accents) ; ACC.norm(texte) : texte sans accents
    ACC.surChangement(fn)      fn() est appelée à chaque changement du tri ou de la recherche
    ACC.chambre(canvas, graine) dessine le cliché de chambre à bulles
@@ -296,6 +375,9 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
    est affiché ; choisir une étiquette ne garde que les applications qui
    la portent, en choisir d'autres les ajoute. Les groupes (domaine,
    niveau, type) et la recherche se combinent.
+   Progression (une seule à la fois) : la liste devient le tableau des
+   chapitres du niveau ; le niveau et le type sont alors ignorés
+   (pastilles grisées), le domaine et la recherche restent actifs.
 
    Pages de chaque application : assets/recherche-index.js (objet RECH,
    généré par docs/outils/index-recherche.py à partir des PLAN).
@@ -562,13 +644,107 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
   // Idées de recherche (champ vide)
   const IDEES = ['simulateur', 'demi-vie', 'oscilloscope', 'tableau d\'avancement', 'conversions', 'pH'];
 
+  /* ---------- Progressions : chapitres d'un niveau, dans l'ordre (pastilles Progression) ----------
+     SIMULATEURS : simulateurs du dépôt situés dans d'autres applications, liés à un chapitre
+       id → { nom (libellé du lien), lien (chemin depuis la racine) }
+     PROGRESSIONS : un niveau par pastille { id, nom, court, chapitres }
+       chapitre = { titre, app, dom, sims, hors }
+         titre : titre du chapitre (affiché dans le tableau)
+         app   : dossier de l'application du chapitre (son avancement, sa description, le lien de la ligne) ;
+                 absent : chapitre « à venir » (ligne grisée, sans lien)
+         dom   : 'physique' ou 'chimie', seulement pour un chapitre à venir (sinon celui de l'application)
+         sims  : ids de SIMULATEURS (liens ouverts dans une nouvelle fenêtre)
+         hors  : true = hors numérotation (ligne « Rappels »)
+     Nouvelle application de chapitre : renseigner app dans son chapitre (charte §2). */
+  const SIMULATEURS = {
+    'lewis': { nom: 'Schémas de Lewis', lien: 'lewis/modules/module_1_manip.html' },
+    'equilibrer-reactions': { nom: 'Équilibrer une réaction', lien: 'equilibrer-reactions/index.html' },
+    'titrage-ph': { nom: 'TP titrage pH-métrique', lien: 'titrage-ph/index.html' },
+    'titrage-conductimetrique': { nom: 'Titrage conductimétrique', lien: 'titrage-conductimetrique/index.html' },
+    'bilan-forces': { nom: 'Bilan des forces', lien: 'bilan-forces/index.html' },
+    'travail-force': { nom: "Travail d'une force", lien: 'travail-force/index.html' },
+    'double-periodicite': { nom: 'Double périodicité', lien: 'double-periodicite/index.html' },
+    'audiogramme': { nom: 'Audiogramme', lien: 'audiogramme/index.html' },
+    'oscilloscope': { nom: 'Oscilloscope', lien: 'oscilloscope/index.html' },
+    'montage-electrique': { nom: 'Réaliser un montage électrique', lien: 'montage-electrique/index.html' },
+    'decroissance-radioactive': { nom: 'Désintégration radioactive', lien: 'decroissance-radioactive/index.html' },
+    'oxydoreduction-spe': { nom: 'Oxydoréduction', lien: 'oxydoreduction-spe/index.html' },
+    'pile': { nom: "Schéma d'une pile", lien: 'pile/index.html' },
+    'banc-optique': { nom: "Banc d'optique", lien: 'banc-optique/index.html' },
+    'modele-oeil': { nom: "Modèle de l'œil", lien: 'modele-oeil/index.html' },
+    'chromatographie': { nom: 'Chromatographie sur couche mince', lien: 'chromatographie/index.html' }
+  };
+  const PROGRESSIONS = [
+    { id: 'spe', nom: 'Terminale spécialité', court: 'Tle spé', chapitres: [
+      { titre: 'Rappels de chimie', app: 'rappels-chimie', sims: ['lewis', 'equilibrer-reactions'] },
+      { titre: 'Nomenclature', app: 'nomenclature' },
+      { titre: "Méthodes physiques d'analyse d'un système chimique", app: 'analyse-physique' },
+      { titre: 'Transformations acide-base', app: 'transformations-acide-base' },
+      { titre: 'Cinématique', app: 'cinematique' },
+      { titre: 'Dosage par titrage', app: 'titrages', sims: ['titrage-ph', 'titrage-conductimetrique'] },
+      { titre: 'Forces et mouvement (lois de Newton)', app: 'lois-newton', sims: ['bilan-forces'] },
+      { titre: 'Mouvement dans un champ uniforme', app: 'champ-uniforme' },
+      { titre: 'Énergie, travail', app: 'energie-travail', sims: ['travail-force'] },
+      { titre: 'Force des acides et des bases', app: 'force-acides-bases' },
+      { titre: 'Ondes sonores', app: 'ondes-doppler', sims: ['double-periodicite', 'audiogramme', 'oscilloscope'] },
+      { titre: 'Diffraction, interférences', app: 'diffraction-interferences' },
+      { titre: 'Mouvements des satellites et des planètes', app: 'satellites-planetes' },
+      { titre: 'Circuit RC', dom: 'physique', sims: ['oscilloscope', 'montage-electrique'] },
+      { titre: 'Cinétique chimique', dom: 'chimie' },
+      { titre: 'Transformations nucléaires', dom: 'physique', sims: ['decroissance-radioactive'] },
+      { titre: 'Thermodynamique', dom: 'physique' },
+      { titre: 'Équilibre chimique et piles', dom: 'chimie', sims: ['oxydoreduction-spe', 'pile'] },
+      { titre: 'Lunette astronomique', dom: 'physique', sims: ['banc-optique', 'modele-oeil'] },
+      { titre: "Mouvements d'un fluide (mécanique des fluides)", app: 'mecanique-fluides' },
+      { titre: 'Synthèse organique', dom: 'chimie', sims: ['chromatographie'] },
+      { titre: 'Photons', dom: 'physique' },
+      { titre: "Électrolyse (forcer le sens d'évolution d'un système)", dom: 'chimie', sims: ['oxydoreduction-spe'] }
+    ] },
+    { id: 'sti', nom: 'Terminale STI2D', court: 'Tle STI2D', chapitres: [
+      { titre: 'Énergie et puissance', app: 'energie-puissance', sims: ['oscilloscope'] },
+      { titre: 'Piles et accumulateurs', app: 'piles-accumulateurs' },
+      { titre: 'Puissances active et apparente', app: 'puissance-active', sims: ['oscilloscope'] },
+      { titre: "Transport et distribution de l'électricité", app: 'transport-electricite' },
+      { titre: 'Flux et transferts thermiques', app: 'transferts-thermiques' },
+      { titre: 'Principe fondamental de la dynamique', app: 'principe-dynamique', sims: ['bilan-forces'] },
+      { titre: "Théorème de l'énergie cinétique", app: 'energie-cinetique', sims: ['travail-force'] },
+      { titre: 'Mouvements de rotation', app: 'mouvements-rotation' },
+      { titre: 'Statique des fluides', app: 'statique-fluides' },
+      { titre: 'Énergie transportée par la lumière', app: 'energie-lumiere' },
+      { titre: "Changements d'état et transferts thermiques", app: 'changements-etat' },
+      { titre: 'Radioactivité', app: 'radioactivite', sims: ['decroissance-radioactive'] },
+      { titre: 'Énergie nucléaire', app: 'energie-nucleaire' },
+      { titre: 'Rappels de 1ère STI2D', app: 'rappels-1ere-sti2d', hors: true },
+      { titre: 'Combustions', app: 'combustions', sims: ['equilibrer-reactions'] },
+      { titre: 'Oxydoréduction (piles et accumulateurs)', app: 'oxydoreduction-STI2D', sims: ['pile'] },
+      { titre: 'Acides et bases', app: 'acides-bases' },
+      { titre: "Spectre d'un signal périodique", app: 'spectre-signal', sims: ['oscilloscope'] },
+      { titre: 'Ondes sonores', app: 'ondes-sonores', sims: ['audiogramme', 'double-periodicite'] },
+      { titre: 'Ondes électromagnétiques', app: 'ondes-electromagnetiques' }
+    ] }
+  ];
+  // Numéro de chaque chapitre (null : hors numérotation), application et domaine
+  PROGRESSIONS.forEach(P => {
+    let n = 0;
+    P.chapitres.forEach(c => {
+      c.n = c.hors ? null : ++n;
+      c.a = c.app ? APPS.find(a => a.dossier === c.app) : null;
+      if (c.app && !c.a) console.warn('Progression ' + P.id + ' : application inconnue', c.app);
+      c.dom = c.a ? c.a.dom : c.dom;
+      c.sims = (c.sims || []).map(id => SIMULATEURS[id]).filter(Boolean);
+    });
+  });
+
   /* ---------- Tri : afficher / masquer ---------- */
-  const filtre = { dom: new Set(), niv: new Set(), typ: new Set() };
+  // prg : id de la progression choisie ('' : aucune) ; une seule à la fois
+  const filtre = { dom: new Set(), niv: new Set(), typ: new Set(), prg: '' };
   let requete = '';
   const abonnes = [];
   const prevenir = () => abonnes.forEach(fn => fn());
 
   function basculer(groupe, id) {
+    // progression : une seule à la fois, un second appui la retire
+    if (groupe === 'prg') { filtre.prg = filtre.prg === id ? '' : id; prevenir(); return; }
     const s = filtre[groupe];
     if (s.has(id)) s.delete(id); else s.add(id);
     // toutes les étiquettes choisies = aucune : on revient à « Tous »
@@ -578,18 +754,25 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
     prevenir();
   }
   function toutAfficher(groupe) {
-    if (groupe) filtre[groupe].clear(); else { filtre.dom.clear(); filtre.niv.clear(); filtre.typ.clear(); requete = ''; }
+    if (groupe === 'prg') filtre.prg = '';
+    else if (groupe) filtre[groupe].clear();
+    else { filtre.dom.clear(); filtre.niv.clear(); filtre.typ.clear(); filtre.prg = ''; requete = ''; }
     prevenir();
   }
   function chercher(texte) { requete = texte; prevenir(); }
+  // Progression choisie (objet de PROGRESSIONS) ou null
+  const progression = () => PROGRESSIONS.find(p => p.id === filtre.prg) || null;
   function visible(app) {
     const okDom = !filtre.dom.size || filtre.dom.has(app.dom);
+    // avec une progression, le niveau est ignoré : on garde les applications de ses chapitres
+    const P = progression();
+    if (P) return okDom && P.chapitres.some(c => c.a === app);
     const okNiv = !filtre.niv.size || app.niv.some(n => filtre.niv.has(n));
     return okDom && okNiv;
   }
   // Une étiquette est « allumée » quand elle est choisie ; « Tous » quand le groupe est vide
   const choisi = (groupe, id) => filtre[groupe].has(id);
-  const actif = () => filtre.dom.size > 0 || filtre.niv.size > 0 || filtre.typ.size > 0 || mots().length > 0;
+  const actif = () => filtre.dom.size > 0 || filtre.niv.size > 0 || filtre.typ.size > 0 || !!filtre.prg || mots().length > 0;
 
   /* ---------- Recherche : texte sans accents ni indices (H₃O⁺ → h3o+), découpé en mots ---------- */
   const norm = s => (s || '').normalize('NFKD').toLowerCase().replace(/[̀-ͯ]/g, '')
@@ -668,7 +851,9 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
      [{ niveau: 'app' | 'mod' | 'page', app, mod, page, pages, score }] dans l'ordre de APPS */
   function rangees() {
     const cats = new Set();
-    TYPES.forEach(t => { if (filtre.typ.has(t.id)) t.cats.forEach(c => cats.add(c)); });
+    // avec une progression, le type est ignoré
+    const typ = filtre.prg ? new Set() : filtre.typ;
+    TYPES.forEach(t => { if (typ.has(t.id)) t.cats.forEach(c => cats.add(c)); });
     const ms = mots();
     // les fiches comptent avec la pastille Fiches, ou quand la recherche les demande (« fiche pile »)
     const avecFiche = cats.has('fiche') || ms.some(w => trouve('fiche fiches recapitulative', w));
@@ -677,10 +862,10 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
       if (!visible(a)) return;
       const cand = a.pages.filter(p => p.c !== 'fiche' || avecFiche);
       // type d'application choisi (Application mobile) que porte l'application : toutes ses pages passent
-      const entiere = a.mobile && TYPES.some(t => t.apps && filtre.typ.has(t.id));
+      const entiere = a.mobile && TYPES.some(t => t.apps && typ.has(t.id));
       const garde = new Map();
       cand.forEach(p => {
-        if (filtre.typ.size && !entiere && !cats.has(p.c)) return;
+        if (typ.size && !entiere && !cats.has(p.c)) return;
         const s = ms.length ? scorePage(p, ms) : 1;
         if (s) garde.set(p, s);
       });
@@ -697,6 +882,28 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
       });
     });
     return res;
+  }
+
+  /* ---------- Chapitres de la progression choisie ----------
+     Gardés : domaine choisi, et chaque mot de la recherche trouvé dans le
+     chapitre (titre, simulateurs liés) ou dans son application (titre,
+     description, mots-clés, modules et pages). */
+  function chapitres() {
+    const P = progression();
+    if (!P) return [];
+    const ms = mots();
+    // domaines choisis qui ont des chapitres (outils maths, choisi avant, est ignoré)
+    const doms = [...filtre.dom].filter(d => P.chapitres.some(c => c.dom === d));
+    return P.chapitres.filter(c => {
+      if (doms.length && !doms.includes(c.dom)) return false;
+      if (!ms.length) return true;
+      if (!c.rTexte) {
+        const a = c.a;
+        c.rTexte = norm([c.titre, ...c.sims.map(s => s.nom),
+          ...(a ? [a.titre, a.desc, (a.mots || []).join(' '), ...a.mods.map(m => m.t + ' ' + m.d), ...a.pages.map(p => p.l)] : [])].join(' '));
+      }
+      return ms.every(w => trouve(c.rTexte, w));
+    });
   }
 
   /* ---------- Image : cliché de chambre à bulles ----------
@@ -845,8 +1052,8 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
   }
 
   window.ACC = {
-    DOMAINES, NIVEAUX, APPS, TYPES, CATS, IDEES, filtre, basculer, toutAfficher, chercher, visible, choisi, actif,
-    rangees, mots, norm, requete: () => requete,
+    DOMAINES, NIVEAUX, APPS, TYPES, CATS, IDEES, PROGRESSIONS, filtre, basculer, toutAfficher, chercher, visible, choisi, actif,
+    rangees, progression, chapitres, mots, norm, requete: () => requete,
     surChangement: fn => abonnes.push(fn),
     chambre, parallaxe, domaine, niveau, fleche, pluriel, etiquettes
   };
@@ -870,19 +1077,27 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
 
   /* ---------- Pastilles de tri ---------- */
   function pastilles() {
+    // progression choisie : niveau, type et domaines sans chapitre (outils maths) sont ignorés, pastilles grisées
+    const P = ACC.progression();
+    const off = P ? ' disabled' : '';
+    const offDom = d => P && !P.chapitres.some(c => c.dom === d) ? ' disabled' : '';
     document.getElementById('g-dom').innerHTML =
       '<span class="groupe-lab">Domaine</span>' +
       `<button type="button" class="puce" data-g="dom" data-id="" aria-pressed="${!ACC.filtre.dom.size}">Tous</button>` +
-      DOMAINES.filter(d => d.pastille !== false).map(d => `<button type="button" class="puce d-${d.id}" data-g="dom" data-id="${d.id}" aria-pressed="${ACC.choisi('dom', d.id)}"><span class="rond-c"></span>${d.court}</button>`).join('');
+      DOMAINES.filter(d => d.pastille !== false).map(d => `<button type="button" class="puce d-${d.id}" data-g="dom" data-id="${d.id}" aria-pressed="${ACC.choisi('dom', d.id)}"${offDom(d.id)}><span class="rond-c"></span>${d.court}</button>`).join('');
     document.getElementById('g-niv').innerHTML =
       '<span class="groupe-lab">Niveau</span>' +
-      `<button type="button" class="puce" data-g="niv" data-id="" aria-pressed="${!ACC.filtre.niv.size}">Tous</button>` +
-      NIVEAUX.map(n => `<button type="button" class="puce" data-g="niv" data-id="${n.id}" aria-pressed="${ACC.choisi('niv', n.id)}" title="${n.nom}">${n.court}</button>`).join('');
+      `<button type="button" class="puce" data-g="niv" data-id="" aria-pressed="${!ACC.filtre.niv.size}"${off}>Tous</button>` +
+      NIVEAUX.map(n => `<button type="button" class="puce" data-g="niv" data-id="${n.id}" aria-pressed="${ACC.choisi('niv', n.id)}" title="${n.nom}"${off}>${n.court}</button>`).join('');
     document.getElementById('g-typ').innerHTML =
       '<span class="groupe-lab">Type</span>' +
-      `<button type="button" class="puce" data-g="typ" data-id="" aria-pressed="${!ACC.filtre.typ.size}">Tous</button>` +
+      `<button type="button" class="puce" data-g="typ" data-id="" aria-pressed="${!ACC.filtre.typ.size}"${off}>Tous</button>` +
       TYPES.map((t, i) => (i ? '<span class="sep" aria-hidden="true"></span>' : '') +
-        `<button type="button" class="puce" data-g="typ" data-id="${t.id}" aria-pressed="${ACC.choisi('typ', t.id)}" title="${t.titre || t.cats.map(c => CATS[c]).join(', ')}"><span class="ic" aria-hidden="true">${t.ic}</span>${t.nom}</button>`).join('');
+        `<button type="button" class="puce" data-g="typ" data-id="${t.id}" aria-pressed="${ACC.choisi('typ', t.id)}" title="${t.titre || t.cats.map(c => CATS[c]).join(', ')}"${off}><span class="ic" aria-hidden="true">${t.ic}</span>${t.nom}</button>`).join('');
+    // Progression : un seul niveau à la fois (un second appui le retire)
+    document.getElementById('g-prg').innerHTML =
+      '<span class="groupe-lab">Progression</span>' +
+      ACC.PROGRESSIONS.map(p => `<button type="button" class="puce" data-g="prg" data-id="${p.id}" aria-pressed="${ACC.filtre.prg === p.id}" title="Progression : ${p.nom}">${p.court}</button>`).join('');
   }
   document.getElementById('tri').addEventListener('click', e => {
     const b = e.target.closest('button[data-g], button[data-tout]');
@@ -950,7 +1165,62 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
       <b>${surligner(p.l)}</b><small>${CATS[p.c]}${ctx ? ' · ' + ctx : ''}</small></span><span class="app-f">${ACC.fleche}</span></a>`;
   }
 
+  /* ---------- Progression : tableau des chapitres (ordinateur) et cartes (téléphone) ----------
+     Une ligne par chapitre : numéro, titre et description de l'application,
+     domaine, avancement x/y en couleur, simulateurs liés (nouvelle fenêtre).
+     La ligne entière ouvre l'application ; un chapitre à venir est grisé, sans lien. */
+  function etatAvancement(c) {
+    const av = c.a && window.AV && AV.avancement(c.app);
+    if (!av) return '';
+    const cl = av.fait === 0 ? 'rien' : av.fait >= av.total ? 'fini' : 'cours';
+    const t = cl === 'rien' ? 'pas commencé' : cl === 'fini' ? 'terminé' : 'commencé';
+    return `<span class="prg-av ${cl}" title="Avancement : ${av.fait} sur ${av.total} (${t})"><b>${cl === 'fini' ? '✓ ' : ''}${av.fait}/${av.total}</b>` +
+      `<span class="barre" aria-hidden="true"><i style="width:${Math.round(100 * av.fait / av.total)}%"></i></span></span>`;
+  }
+  const liensSims = c => c.sims.map(s => `<a class="prg-sim" href="./${s.lien}" target="_blank" rel="noopener" title="${esc(s.nom)} (nouvelle fenêtre)"><span aria-hidden="true">▸</span>${surligner(s.nom)}</a>`).join('');
+  function tableauProgression(P) {
+    const cs = ACC.chapitres();
+    const dispo = P.chapitres.filter(c => c.a && !c.hors).length, total = P.chapitres.filter(c => !c.hors).length;
+    const dom = c => ACC.domaine(c.dom).court;
+    const lignes = cs.map(c => {
+      const num = c.n === null ? '<td class="prg-num hors">Rappels</td>' : `<td class="prg-num">${c.n}</td>`;
+      if (!c.a) return `<tr class="venir d-${c.dom}">${num}<td class="prg-tit"><b>${surligner(c.titre)}</b></td><td><span class="prg-dom">${dom(c)}</span></td>` +
+        `<td><span class="prg-venir">à venir</span></td><td><div class="prg-sims">${liensSims(c)}</div></td><td class="prg-fl"></td></tr>`;
+      return `<tr class="ch d-${c.dom}" data-href="${lienApp(c.a)}">${num}<td class="prg-tit"><a href="${lienApp(c.a)}">${surligner(c.titre)}</a><small>${surligner(c.a.desc)}</small></td>` +
+        `<td><span class="prg-dom">${dom(c)}</span></td><td>${etatAvancement(c)}</td>` +
+        `<td><div class="prg-sims">${liensSims(c) || '<span class="prg-aucun" aria-label="aucun">—</span>'}</div></td><td class="prg-fl"><span class="app-f">${ACC.fleche}</span></td></tr>`;
+    }).join('');
+    const cartes = cs.map(c => {
+      const n = c.n === null ? 'R' : c.n;
+      const sims = c.sims.length ? `<div class="prg-sims">${liensSims(c)}</div>` : '';
+      if (!c.a) return `<div class="prg-carte venir d-${c.dom}"><div class="prg-carte-h"><span class="prg-carte-n">${n}</span>` +
+        `<div class="prg-tit"><b>${surligner(c.titre)}</b></div><span class="prg-venir">à venir</span></div>${sims}</div>`;
+      return `<div class="prg-carte ch d-${c.dom}" data-href="${lienApp(c.a)}"><div class="prg-carte-h"><span class="prg-carte-n">${n}</span>` +
+        `<div class="prg-tit"><a href="${lienApp(c.a)}">${surligner(c.titre)}</a><small>${surligner(c.a.desc)}</small></div>${etatAvancement(c)}</div>${sims}</div>`;
+    }).join('');
+    document.getElementById('liste').innerHTML = `
+      <div class="prg-t"><h2>${P.nom}</h2><span>${dispo} chapitres disponibles sur ${total}</span>
+        <span class="prg-leg"><span><i style="background:var(--ink-3)"></i>pas commencé</span><span><i style="background:var(--encours)"></i>commencé</span><span><i style="background:var(--success)"></i>terminé</span></span></div>` +
+      (cs.length ? `
+      <table class="prg"><thead><tr><th>N°</th><th>Chapitre</th><th>Domaine</th><th>Avancement</th><th>Liens annexes</th><th aria-label="Ouvrir"></th></tr></thead><tbody>${lignes}</tbody></table>
+      <div class="prg-cartes">${cartes}</div>`
+      : `<div class="vide"><p>${ACC.mots().length ? 'Aucun chapitre pour cette recherche.' : 'Aucun chapitre pour ce choix.'}</p><button type="button" class="btn-small" id="vider">Tout afficher</button></div>`);
+    const v = document.getElementById('vider');
+    if (v) v.onclick = () => ACC.toutAfficher();
+    const c = document.getElementById('compteur');
+    c.classList.add('trie');
+    c.innerHTML = `<span>${ACC.pluriel(cs.length, 'chapitre')}</span><button type="button" class="btn-small" data-tout="1">Tout afficher</button>`;
+  }
+  // Ligne ou carte d'un chapitre : un appui n'importe où ouvre l'application (sauf sur un lien de simulateur)
+  document.getElementById('liste').addEventListener('click', e => {
+    if (e.target.closest('a')) return;
+    const l = e.target.closest('[data-href]');
+    if (l) location.href = l.dataset.href;
+  });
+
   function liste() {
+    const P = ACC.progression();
+    if (P) return tableauProgression(P);
     const rs = ACC.rangees();
     const html = DOMAINES.map(d => {
       const dr = rs.filter(r => r.app.dom === d.id);

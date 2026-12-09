@@ -53,6 +53,12 @@ html:root {
   --warning-bg:   var(--paper);
   --warning-text: var(--ink);
 
+  /* Avancement d'un chapitre commencé (tableau Progression du portail) :
+     pas commencé = gris (--ink-3), commencé = orange, terminé = --success */
+  --encours:      #c2570c;
+  --encours-bg:   #f8e9dc;
+  --encours-text: #8f3f08;
+
   /* Accent par défaut (outils mathématiques) */
   --accent: #2952c8;
   --accent-ink: #1c3782;
