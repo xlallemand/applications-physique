@@ -10,7 +10,8 @@
    ec-4c-hauteur, ec-4d-frottements, ec-4d-force, ec-4e-arret, ec-4f-motrice, ec-4f-demarrage (leurs compétences
    et le paquet m4e disparaissent) ; nouvelle : ec-4f-acceleration.
    Tour 4 : retours du tour 3 appliqués (ec-1-frottements, ec-1-trainee, ec-1-rho, ec-2a-formule, ec-3a-ec) ;
-   nouvelle : ec-4f-balle. */
+   nouvelle : ec-4f-balle.
+   Tour 5 : retours du tour 4 appliqués (ec-1-rho, ec-4f-balle). */
 (function () {
   /* ---------- Écriture (charte §7), styles en ligne : la page Révisions ne charge pas ec.css ---------- */
   const formule = s => `<p class="rev-formule">${s}</p>`;
@@ -48,7 +49,7 @@
 
   RELECTURE({
     dossier: 'energie-cinetique', titre: 'Chapitre 7 : Théorème de l\'énergie cinétique', court: 'Chapitre 7', matiere: 'physique',
-    tour: 4, etape: 'cartes',
+    tour: 5, etape: 'cartes',
     // pages de cours de l'application (clés du PLAN)
     cours: [
       { cle: 'module_1_simulation', nom: 'Activité : la traînée' },
@@ -73,20 +74,20 @@
         competences: [
           { id: 'c1', texte: 'Dessiner la réaction d\'un support avec frottements : RN perpendiculaire au support (la réaction sans frottements), f parallèle au support et opposée au mouvement, R = RN + f · crayon (un sens)', types: ['schema'], source: 'fiche_1 · Frottements solides ; cours 1 · étape 1 ; À retenir' },
           { id: 'c4', texte: 'Formule de la traînée fₓ = ½ × ρ × v² × S × Cₓ donnée : dire ce que représente chaque terme, avec son unité (un sens)', types: ['formule'], source: 'fiche_1 · tableau des unités ; À retenir ; série 1 · groupes 1 et 3' },
-          { id: 'c5', texte: 'Définir la masse volumique ρ du fluide (kg·m−3) ; ρeau = 1 000 kg/m³, ρair ≈ 1 kg/m³', types: ['definition'], source: 'fiche_1 ; À retenir ; série 1 · diagnostic « Dans l\'eau, ρ = 1 000 kg/m³ »' },
+          { id: 'c5', texte: 'Donner la valeur de ρeau avec son unité : 1 000 kg/m³', types: ['definition'], source: 'fiche_1 ; À retenir ; série 1 · diagnostic « Dans l\'eau, ρ = 1 000 kg/m³ »' },
           { id: 'c8', texte: 'Définir la portance : force vers le haut sur une aile, due à la différence de pression entre le dessous et le dessus', types: ['definition'], source: 'fiche_1 · Aile d\'avion ; activité · doc. 2 ; série 1 · « Portance »' },
           { id: 'c10', texte: 'Réflexe : vitesse en km/h ou maître-couple en cm² → convertir (÷ 3,6 ; × 10−4) avant de calculer fₓ', types: ['reflexe'], source: 'série 1 · diagnostics « Utilise la vitesse en m/s », « Utilise S en m² »' },
         ],
         cartes: [
-          C('ec-1-frottements', 'schema', 'c1', 'modifiee', [
+          C('ec-1-frottements', 'schema', 'c1', 'validee', [
             { q: `${fig(FROT_Q)}<p>Un solide glisse sur un support. Dessine les forces qui correspondent à la réaction du support, avec les frottements.</p>`,
               r: `${fig(FROT)}${formule(`${V('R')} = ${V('R', 'N')} + ${V('f')}`)}<p><b>${V('R', 'N')}</b> : réaction normale, <b>⊥</b> au support (la réaction sans frottements)<br><b>${V('f')}</b> : frottements, <b>parallèles</b> au support, <b>opposés au glissement</b></p>` }], { outils: ['crayon'] }),
-          C('ec-1-trainee', 'formule', 'c4', 'modifiee', [
+          C('ec-1-trainee', 'formule', 'c4', 'validee', [
             { q: `${formule('f<sub>x</sub> = ½ × ρ × v² × S × C<sub>x</sub>')}<p>Que représente chaque terme de la formule de la traînée ?</p>${UNITES}`,
               r: `<p>f<sub>x</sub> : traînée (force de frottement dans un fluide), en N<br>ρ : masse volumique du fluide, en kg·m<sup>−3</sup><br>v : vitesse, en ${MS}<br>S : maître-couple (surface vue de face), en m²<br>C<sub>x</sub> : coefficient de traînée, sans unité</p>` }]),
           C('ec-1-rho', 'definition', 'c5', 'modifiee', [
-            { q: '<p>Qu\'est-ce que ρ dans la formule de la traînée ? Unité ? Donne la valeur de ρ<sub>eau</sub> avec son unité.</p>',
-              r: '<p><b>La masse volumique du fluide</b>, en kg·m<sup>−3</sup>.</p><p>ρ<sub>eau</sub> = 1 000 kg/m³</p>' }]),
+            { q: '<p>Donne la valeur de ρ<sub>eau</sub> avec son unité.</p>',
+              r: '<p><b>ρ<sub>eau</sub> = 1 000 kg/m³</b></p>' }]),
           C('ec-1-portance', 'definition', 'c8', 'validee', [
             { q: '<p>Qu\'est-ce que la portance d\'une aile d\'avion ? D\'où vient-elle ?</p>',
               r: '<p><b>La force vers le haut</b> qui permet à l\'avion de voler.</p><p>Elle vient de la <b>différence de pression</b> : l\'air passe plus vite au-dessus de l\'aile, la pression est plus forte sous l\'aile.</p>' },
@@ -110,7 +111,7 @@
               r: '<p><b>L\'énergie transmise à un solide par cette force au cours d\'un déplacement</b>, en joules (J).</p>' },
             { q: '<p>Comment s\'appelle l\'énergie transmise à un solide par une force au cours d\'un déplacement ? Symbole, unité ?</p>',
               r: `<p><b>Le travail de la force</b>, ${W('F')}, en joules (J).</p>${fig(TRAVAIL)}` }]),
-          C('ec-2a-formule', 'formule', 'c2', 'modifiee', [
+          C('ec-2a-formule', 'formule', 'c2', 'validee', [
             { q: `<p>La formule qui donne le travail ${W('F')} d'une force constante ?</p>${UNITES}`,
               r: `${formule(`${W('F')} = F × AB × cos α`)}${unites('W en J ; F en N ; AB en m ;<br>α : angle entre la force et le déplacement (calculatrice en degrés)')}${fig(TRAVAIL)}` },
             { q: quoi(`une force constante ${V('F')}, de valeur F en N ; son point d'application va de A à B (AB en m) ; α, l'angle entre ${V('F')} et le déplacement`),
@@ -168,7 +169,7 @@
           { id: 'c3', texte: 'Réflexe : masse en g ou en tonnes → la convertir en kg (÷ 1 000 ; × 1 000)', types: ['reflexe'], source: 'fiche_3 ; À retenir ; série 3 · diagnostic g ou t non convertis' },
         ],
         cartes: [
-          C('ec-3a-ec', 'definition', 'c1', 'modifiee', [
+          C('ec-3a-ec', 'definition', 'c1', 'validee', [
             { q: `<p>Donne la formule de l'énergie cinétique ${EC} d'un solide de masse m qui se déplace à la vitesse v.</p>${UNITES}`,
               r: `${formule(`${EC} = ½ × m × v²`)}${unites(`${EC} en J ; m en kg ; v en ${MS}`)}<p>Un solide immobile a une énergie cinétique nulle.</p>` },
             { q: quoi(`la masse m d'un solide, en kg, et sa vitesse v, en ${MS}`),
@@ -247,10 +248,10 @@
               r: `${formule(`${EC}(B) − ${EC}(A) = ${W('P')} + ${W('R', 'N')} + ${W('f')} + ${W('F', 'm')}`)}<p>${EC}(A) = ½ m ${v2(vA)} ; ${EC}(B) = ½ m ${v2(vB)}<br>` +
                 `${V('P')} : α = 90°, cos α = 0 → ${W('P')} = 0<br>${V('R', 'N')} : α = 90°, cos α = 0 → ${W('R', 'N')} = 0<br>` +
                 `${V('f')} : α = 180°, cos α = −1 → ${W('f')} = −f × AB<br>${V('F', 'm')} : α = 0°, cos α = 1 → ${W('F', 'm')} = ${Fm} × AB</p>` }], { outils: ['crayon'] }),
-          C('ec-4f-balle', 'methode', 'c4', 'nouvelle', [
+          C('ec-4f-balle', 'methode', 'c4', 'modifiee', [
             { q: `<div style="display:flex;align-items:center;gap:.8em">${fig(BALLE).replace('class="rev-fig"', 'class="rev-fig" style="flex:none;width:auto;margin:0"')}<p>Une balle de masse m est lancée vers le haut avec la vitesse v<sub>0</sub>. On cherche l'altitude h atteinte. Écris le théorème de l'énergie cinétique, les énergies cinétiques et le travail du poids.</p></div>`,
               r: `${formule(`${EC}(B) − ${EC}(A) = ${W('P')}`)}<p>${EC}(A) = ½ m v<sub>0</sub>²<br>${EC}(B) = 0 (au sommet, ${vB} = 0)<br>` +
-                `${V('P')} : α = 180°, cos α = −1 → ${W('P')} = −m g h</p>${formule('0 − ½ m v<sub>0</sub>² = −m g h')}` }], { outils: ['crayon'] }),
+                `${W('P')} = −m g h (${V('P')} résistant)</p>${formule('0 − ½ m v<sub>0</sub>² = −m g h')}` }], { outils: ['crayon'] }),
         ] },
     ],
   });
