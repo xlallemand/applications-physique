@@ -48,9 +48,13 @@ document.getElementById('fiche').innerHTML = `
 
   <section class="er-card" id="vitesse">
     <h3 class="cours-titre">Vitesse, période, masse de l'astre</h3>
-    <div class="cle"><p class="som-formule">v = ${rac(fr('G M', 'r'))}</p>
-      <p class="som-formule">T = ${fr('2π r', 'v')} = 2π ${rac(fr('r<sup>3</sup>', 'G M'))}</p>
-      <p class="som-formule">M = ${fr('4π<sup>2</sup> r<sup>3</sup>', 'G T<sup>2</sup>')}</p>
+    <div class="cle"><p><b>Pas à apprendre : à savoir retrouver.</b></p>
+      <p>Vitesse, à partir de la seconde loi de Newton selon ${UN} :</p>
+      ${demo([fr('v<sup>2</sup>', 'r') + ' = ' + fr('G M', 'r<sup>2</sup>'), '⟺ v<sup>2</sup> = ' + fr('G M', 'r'), '⟺ v = ' + rac(fr('G M', 'r'))])}
+      <p>Période, à partir de v = ${fr('2π r', 'T')} (un tour en T) :</p>
+      ${demo(['T = ' + fr('2π r', 'v'), '= 2π r × ' + rac(fr('r', 'G M')), '= 2π ' + rac(fr('r<sup>3</sup>', 'G M'))])}
+      <p>Masse de l'astre, en élevant T au carré :</p>
+      ${demo(['T<sup>2</sup> = ' + fr('4π<sup>2</sup> r<sup>3</sup>', 'G M'), '⟺ M = ' + fr('4π<sup>2</sup> r<sup>3</sup>', 'G T<sup>2</sup>')])}
       <p>Unités SI : r en m, T en s, M en kg. v et T ne dépendent pas de la masse du satellite ; plus r est grand, plus v est petite et T grande.</p></div>
   </section>
 

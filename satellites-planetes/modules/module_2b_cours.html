@@ -22,7 +22,7 @@
 <div class="er-page">
   <div class="er-card">
     <span class="er-badge">MODULE 2 · COURS 2 / 3</span>
-    <h2 class="er-titre">Loi des périodes</h2>
+    <h2 class="er-titre">3<sup>e</sup> loi de Kepler : loi des périodes</h2>
     <p class="er-contexte">La troisième loi de Kepler relie la <b>période de révolution</b> d'une planète à la <b>taille de son orbite</b>. Elle permet de prévoir une période, ou de mesurer la masse d'un astre.</p>
   </div>
   <div id="etapes"></div>
@@ -46,9 +46,9 @@ const MODE_EMPLOI = `<p class="eq-consigne"><b>Comment faire :</b> glisse une g
 
 /* ---------- 1. Loi des périodes ---------- */
 function etape1(c_) {
-  const carte = c_.carte('1. Troisième loi : la loi des périodes');
+  const carte = c_.carte('1. Troisième loi de Kepler : la loi des périodes');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p><b class="cle-titre">Loi des périodes.</b> Pour toutes les planètes qui tournent autour du Soleil, le rapport du carré de la période de révolution T au cube du demi-grand axe a est le <b>même</b> :</p>
+      <div class="cle"><p><b class="cle-titre">3<sup>e</sup> loi de Kepler, loi des périodes.</b> Pour toutes les planètes qui tournent autour du Soleil, le rapport du carré de la période de révolution T au cube du demi-grand axe a est le <b>même</b> :</p>
         <p class="crs-formule">${K} = k</p>
         <p>T en s, a en m, k en ${S2M3}. La constante k ne dépend que de l'<b>astre central</b> : elle est la même pour tous les satellites de la Terre, une autre pour ceux de Jupiter.</p></div>
       <p>Conséquence : plus une planète est loin du Soleil, plus sa période de révolution est grande.</p>
@@ -80,8 +80,9 @@ function etape2(c_) {
   c_.ajouter(carte, `<div class="cours-bloc">
       <p>Pour une orbite circulaire de rayon r (a = r), on a établi au module 1 :</p>
       ${demo(['T = 2π ' + rac(fr('r<sup>3</sup>', 'G M')), '⟺ T<sup>2</sup> = ' + fr('4π<sup>2</sup> r<sup>3</sup>', 'G M'), '⟺ ' + fr('T<sup>2</sup>', 'r<sup>3</sup>') + ' = ' + fr('4π<sup>2</sup>', 'G M')])}
-      <div class="cle"><p><b class="cle-titre">Troisième loi, cas circulaire.</b></p><p class="crs-formule">${fr('T<sup>2</sup>', 'r<sup>3</sup>')} = ${fr('4π<sup>2</sup>', 'G M')}</p>
-        <p>k ne dépend que de la masse M de l'astre central : on retrouve la loi de Kepler.</p></div>
+      <div class="cle"><p><b class="cle-titre">3<sup>e</sup> loi de Kepler, cas circulaire.</b></p><p class="crs-formule">${fr('T<sup>2</sup>', 'r<sup>3</sup>')} = ${fr('4π<sup>2</sup>', 'G M')}</p>
+        <p>k ne dépend que de la masse M de l'astre central : on retrouve la loi de Kepler.</p>
+        <p><b>À savoir retrouver</b> (pas à apprendre par cœur) à partir de T = 2π ${rac(fr('r<sup>3</sup>', 'G M'))}.</p></div>
       ${fig}
       <div class="cle"><p><b class="cle-titre">Exploiter le graphique T<sup>2</sup> = f(a<sup>3</sup>).</b> Les points sont alignés sur une <b>droite passant par l'origine</b> : T<sup>2</sup> = k a<sup>3</sup>. Le coefficient directeur est k, d'où la masse de l'astre central :</p>
         <p class="crs-formule">M = ${fr('4π<sup>2</sup>', 'G k')}</p></div>
@@ -91,13 +92,17 @@ function etape2(c_) {
   const [nom, M] = hasard([['Jupiter', 1.90e27], ['Saturne', 5.68e26], ['Uranus', 8.68e25], ['Neptune', 1.02e26]]);
   const k = +(4 * Math.PI ** 2 / (6.67e-11 * M)).toPrecision(3), Mc = 4 * Math.PI ** 2 / (6.67e-11 * k);
   c_.aToi(carte, [
-    { titre: 'Masse d\'une planète', enonce: `<p>On a tracé T<sup>2</sup> = f(a<sup>3</sup>) pour les principaux satellites de ${nom} : la droite passe par l'origine, de coefficient directeur k = ${sci(k, 3)} ${S2M3}.</p>`,
+    { titre: 'Établis k', parties: [{ type: 'choix', q: `La période d'un satellite en orbite circulaire de rayon r autour d'un astre de masse M est T = 2π ${rac(fr('r<sup>3</sup>', 'G M'))}. La constante k de la 3<sup>e</sup> loi de Kepler vaut :`, colonne: true, melanger: false,
+        options: [o('ok', 'k = ' + fr('4π<sup>2</sup>', 'G M')), o('2', 'k = ' + fr('2π', 'G M')), o('inv', 'k = ' + fr('G M', '4π<sup>2</sup>')), o('r', 'k = ' + fr('4π<sup>2</sup> r<sup>3</sup>', 'G M'))], bonne: 'ok',
+        indices: { 2: 'Élève T au carré : (2π)<sup>2</sup> = 4π<sup>2</sup>.', inv: `La 3<sup>e</sup> loi de Kepler s'écrit ${K} = k : T<sup>2</sup> au numérateur.`, r: `k = ${fr('T<sup>2</sup>', 'r<sup>3</sup>')} : divise T<sup>2</sup> par r<sup>3</sup>, il ne reste plus de r.` },
+        solution: demo(['T = 2π ' + rac(fr('r<sup>3</sup>', 'G M')), '⟺ T<sup>2</sup> = ' + fr('4π<sup>2</sup> r<sup>3</sup>', 'G M'), '⟺ ' + fr('T<sup>2</sup>', 'r<sup>3</sup>') + ' = ' + fr('4π<sup>2</sup>', 'G M'), '> d\'après la 3<sup>e</sup> loi de Kepler, ce rapport est k :', `k = ${c(fr('4π<sup>2</sup>', 'G M'))}`]) }] },
+    { titre: 'Masse d\'une planète', enonce: `<p>On a tracé T<sup>2</sup> = f(a<sup>3</sup>) pour les principaux satellites de ${nom} : la droite passe par l'origine, de coefficient directeur k = ${sci(k, 3)} ${S2M3}. Pour une orbite circulaire, <span class="sp-nobr">k = ${fr('4π<sup>2</sup>', 'G M')}</span>.</p>`,
       parties: [{ type: 'sci', q: `Calcule la masse de ${nom} (3 chiffres significatifs).`, label: 'M =', valeur: Mc, rel: .01, cs: 3, unite: 'kg' + CALC,
         diag: x => (proche(x, 1 / Mc, .05) || proche(x, 6.67e-11 * k / (4 * Math.PI ** 2), .05) ? `M = ${fr('4π<sup>2</sup>', 'G k')} : 4π<sup>2</sup> au numérateur.` : proche(x, Mc / (4 * Math.PI ** 2), .03) ? 'N\'oublie pas 4π<sup>2</sup>.' : `k = ${fr('4π<sup>2</sup>', 'G M')}, donc M = ${fr('4π<sup>2</sup>', 'G k')}.`),
         solution: demo(['M = ' + fr('4π<sup>2</sup>', 'G k'), '= ' + fr('4π<sup>2</sup>', `${g6} × ${sci(k, 3)}`), `≈ ${c(sci(Mc, 3) + ' kg')}`]) }] },
     { titre: 'Une autre constante', parties: [{ type: 'choix', q: 'La constante k de la loi des périodes est-elle la même pour les satellites de la Terre et pour les planètes ?', melanger: false,
         options: [o('non', 'non : elle dépend de l\'astre central'), o('oui', 'oui : c\'est une constante universelle'), o('m', 'non : elle dépend de la masse du satellite')], bonne: 'non',
-        indices: { oui: `k = ${fr('4π<sup>2</sup>', 'G M')} dépend de M, la masse de l'astre central (Terre ou Soleil).`, m: 'La masse du satellite n\'intervient pas.' },
+        indices: { oui: `Pour une orbite circulaire, k = ${fr('4π<sup>2</sup>', 'G M')} dépend de M, la masse de l'astre central (Terre ou Soleil).`, m: 'La masse du satellite n\'intervient pas.' },
         solution: `<p>k = ${fr('4π<sup>2</sup>', 'G M')} : M est la masse de l'astre central (le Soleil pour les planètes, la Terre pour ses satellites).</p>` }] },
   ]);
   return carte;
@@ -105,7 +110,7 @@ function etape2(c_) {
 
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p>Loi des périodes : <span class="sp-nobr">${K} = k</span>, la même pour tous les astres qui tournent autour du même astre central.</p></div>
+  c_.ajouter(carte, `<div class="cle"><p>3<sup>e</sup> loi de Kepler, loi des périodes : <span class="sp-nobr">${K} = k</span>, la même pour tous les astres qui tournent autour du même astre central.</p></div>
     <div class="cle"><p>Orbite circulaire : <span class="sp-nobr">${fr('T<sup>2</sup>', 'r<sup>3</sup>')} = ${fr('4π<sup>2</sup>', 'G M')}</span> ; avec le coefficient directeur k de T<sup>2</sup> = f(a<sup>3</sup>) : <span class="sp-nobr">M = ${fr('4π<sup>2</sup>', 'G k')}</span>.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2c_cours.html">Cours suivant : satellite géostationnaire →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#periodes">Fiche récapitulative</a></div>`);

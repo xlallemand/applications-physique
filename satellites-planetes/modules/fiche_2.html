@@ -23,24 +23,24 @@ document.getElementById('fiche').innerHTML = `
   <div class="er-card"><span class="er-badge">MODULE 2 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Lois de Kepler</h2></div>
 
   <section class="er-card" id="orbites">
-    <h3 class="cours-titre">Loi des orbites et loi des aires</h3>
-    <div class="cle"><p><b>1<sup>re</sup> loi</b> : dans le référentiel héliocentrique, l'orbite d'une planète est une <b>ellipse</b> dont le Soleil occupe un <b>foyer</b>. Demi-grand axe a ; périhélie P (le plus près), aphélie A (le plus loin) ; <span class="sp-nobr">a = (r<sub>P</sub> + r<sub>A</sub>) / 2</span>. Un cercle est une ellipse aux foyers confondus.</p></div>
-    <div class="cle"><p><b>2<sup>e</sup> loi</b> : le segment Soleil-planète balaie des <b>aires égales</b> pendant des <b>durées égales</b> : vitesse maximale au périhélie, minimale à l'aphélie ; orbite circulaire : mouvement uniforme.</p></div>
+    <h3 class="cours-titre">1<sup>re</sup> et 2<sup>e</sup> lois de Kepler</h3>
+    <div class="cle"><p><b>1<sup>re</sup> loi de Kepler, loi des orbites</b> : dans le référentiel héliocentrique, l'orbite d'une planète est une <b>ellipse</b> dont le Soleil occupe un <b>foyer</b>. Demi-grand axe a ; périhélie P (le plus près), aphélie A (le plus loin) ; <span class="sp-nobr">a = (r<sub>P</sub> + r<sub>A</sub>) / 2</span>. Un cercle est une ellipse aux foyers confondus.</p></div>
+    <div class="cle"><p><b>2<sup>e</sup> loi de Kepler, loi des aires</b> : le segment Soleil-planète balaie des <b>aires égales</b> pendant des <b>durées égales</b> : vitesse maximale au périhélie, minimale à l'aphélie ; orbite circulaire : mouvement uniforme.</p></div>
     <div class="som-fiche-figs deux">${figEllipse({})}${figAires({})}</div>
   </section>
 
   <section class="er-card" id="periodes">
-    <h3 class="cours-titre">Loi des périodes</h3>
+    <h3 class="cours-titre">3<sup>e</sup> loi de Kepler</h3>
     <div class="cle"><p class="som-formule">${fr('T<sup>2</sup>', 'a<sup>3</sup>')} = k</p>
-      <p><b>3<sup>e</sup> loi</b> : k est la même pour tous les astres qui tournent autour du même astre central (T en s, a en m).</p>
-      <p>Orbite circulaire : <span class="sp-nobr">${fr('T<sup>2</sup>', 'r<sup>3</sup>')} = ${fr('4π<sup>2</sup>', 'G M')}</span> (M : masse de l'astre central).</p>
+      <p><b>3<sup>e</sup> loi de Kepler, loi des périodes</b> : k est la même pour tous les astres qui tournent autour du même astre central (T en s, a en m).</p>
+      <p>Orbite circulaire : <span class="sp-nobr">${fr('T<sup>2</sup>', 'r<sup>3</sup>')} = ${fr('4π<sup>2</sup>', 'G M')}</span> (M : masse de l'astre central), <b>à savoir retrouver</b> en élevant au carré <span class="sp-nobr">T = 2π ${rac(fr('r<sup>3</sup>', 'G M'))}</span>.</p>
       <p>Graphique T<sup>2</sup> = f(a<sup>3</sup>) : droite passant par l'origine, coefficient directeur k, d'où <span class="sp-nobr">M = ${fr('4π<sup>2</sup>', 'G k')}</span>.</p></div>
   </section>
 
   <section class="er-card" id="geostationnaire">
     <h3 class="cours-titre">Satellite géostationnaire</h3>
     <div class="cle"><p>Immobile dans le référentiel terrestre : orbite circulaire dans le <b>plan de l'équateur</b>, même sens de rotation et même <b>vitesse angulaire</b> que la Terre (<b>T = 24 h</b>).</p>
-      <p>Sa <b>période</b> est fixée, donc son rayon aussi : <span class="sp-nobr">r = ∛${fr('G M<sub>T</sub> T<sup>2</sup>', '4π<sup>2</sup>')}</span> ≈ 4,22 × 10<sup>7</sup> m, <span class="sp-nobr">h ≈ 36 000 km</span>, <span class="sp-nobr">v ≈ 3,07 km·s<sup>−1</sup></span>.</p></div>
+      <p>Sa <b>période</b> est fixée, donc son rayon aussi : <span class="sp-nobr">r = ∛${fr('G M<sub>T</sub> T<sup>2</sup>', '4π<sup>2</sup>')}</span> ≈ 4,22 × 10<sup>7</sup> m (expression à retrouver à partir de T), <span class="sp-nobr">h ≈ 36 000 km</span>, <span class="sp-nobr">v ≈ 3,07 km·s<sup>−1</sup></span>.</p></div>
     <div class="som-fiche-figs">${figGeo()}</div>
   </section>
 

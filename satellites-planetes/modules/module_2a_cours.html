@@ -19,7 +19,7 @@
 <div class="er-page">
   <div class="er-card">
     <span class="er-badge">MODULE 2 · COURS 1 / 3</span>
-    <h2 class="er-titre">Loi des orbites et loi des aires</h2>
+    <h2 class="er-titre">1<sup>re</sup> et 2<sup>e</sup> lois de Kepler : loi des orbites et loi des aires</h2>
     <p class="er-contexte">Au début du XVII<sup>e</sup> siècle, Johannes Kepler analyse les observations très précises de Tycho Brahé sur la planète Mars. Il en tire trois lois, valables pour toutes les planètes du Système solaire. Les deux premières décrivent la <b>forme de l'orbite</b> et la <b>façon dont elle est parcourue</b>.</p>
   </div>
   <div id="etapes"></div>
@@ -42,9 +42,9 @@ const ANIM = `<div class="ph-lien-app"><p>Construis l'ellipse et observe les air
 
 /* ---------- 1. Loi des orbites ---------- */
 function etape1(c_) {
-  const carte = c_.carte('1. Première loi : la loi des orbites');
+  const carte = c_.carte('1. Première loi de Kepler : la loi des orbites');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p><b class="cle-titre">Loi des orbites.</b> Dans le référentiel <b>héliocentrique</b>, l'orbite de chaque planète est une <b>ellipse</b> dont le <b>Soleil</b> occupe l'un des deux <b>foyers</b>.</p></div>
+      <div class="cle"><p><b class="cle-titre">1<sup>re</sup> loi de Kepler, loi des orbites.</b> Dans le référentiel <b>héliocentrique</b>, l'orbite de chaque planète est une <b>ellipse</b> dont le <b>Soleil</b> occupe l'un des deux <b>foyers</b>.</p></div>
       ${figEllipse({ jardinier: true })}
       <div class="cle"><p><b class="cle-titre">Vocabulaire.</b></p>
         <ul class="er-liste"><li><b>foyers</b> F et F′ : le Soleil est en F, le second foyer F′ est vide ;</li>
@@ -73,9 +73,9 @@ function etape1(c_) {
 
 /* ---------- 2. Loi des aires ---------- */
 function etape2(c_) {
-  const carte = c_.carte('2. Deuxième loi : la loi des aires');
+  const carte = c_.carte('2. Deuxième loi de Kepler : la loi des aires');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p><b class="cle-titre">Loi des aires.</b> Le segment qui relie le Soleil à la planète balaie des <b>aires égales</b> pendant des <b>durées égales</b>.</p></div>
+      <div class="cle"><p><b class="cle-titre">2<sup>e</sup> loi de Kepler, loi des aires.</b> Le segment qui relie le Soleil à la planète balaie des <b>aires égales</b> pendant des <b>durées égales</b>.</p></div>
       ${figAires({})}
       <div class="cle"><p><b class="cle-titre">Conséquence.</b> Près du Soleil, le secteur est court : pour balayer la même aire, la planète parcourt un arc plus long. Sa vitesse est donc <b>maximale au périhélie</b> et <b>minimale à l'aphélie</b>.</p></div>
     </div>
@@ -96,9 +96,9 @@ function etape2(c_) {
 
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p>Loi des orbites : ellipse dont le Soleil occupe un foyer ; demi-grand axe a, périhélie et aphélie ; un cercle est une ellipse dont les foyers sont confondus.</p></div>
-    <div class="cle"><p>Loi des aires : aires égales balayées pendant des durées égales ; vitesse maximale au périhélie, minimale à l'aphélie ; orbite circulaire : mouvement uniforme.</p></div>
-    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2b_cours.html">Cours suivant : loi des périodes →</a>
+  c_.ajouter(carte, `<div class="cle"><p>1<sup>re</sup> loi de Kepler, loi des orbites : ellipse dont le Soleil occupe un foyer ; demi-grand axe a, périhélie et aphélie ; un cercle est une ellipse dont les foyers sont confondus.</p></div>
+    <div class="cle"><p>2<sup>e</sup> loi de Kepler, loi des aires : aires égales balayées pendant des durées égales ; vitesse maximale au périhélie, minimale à l'aphélie ; orbite circulaire : mouvement uniforme.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2b_cours.html">Cours suivant : 3<sup>e</sup> loi de Kepler, loi des périodes →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#orbites">Fiche récapitulative</a></div>`);
   return carte;
 }
