@@ -654,7 +654,7 @@
      uC : tension aux bornes du condensateur (accent de la physique) ; uR : tension aux bornes de la résistance
      (bleu pétrole) ; i : intensité (fuchsia) ; E : générateur, tension en créneaux (ocre) ;
      plus / moins : charges des armatures (ocre / bleu) ; tangente, asymptote : encre ; grille : quadrillage */
-  const COUL = { uC: '#5a3fc4', uR: '#0e7490', i: '#b0177f', E: '#c2570c', plus: '#c2570c', moins: '#2952c8', tangente: '#16181d', grille: '#dcd7e8', fond: '#ebe7f8', isolant: '#e8d9b8', liquide: '#9cc9d6' };
+  const COUL = { uC: '#5a3fc4', uR: '#0e7490', i: '#b0177f', E: '#c2570c', plus: '#c2570c', moins: '#2952c8', tangente: '#16181d', grille: '#dcd7e8', fond: '#ebe7f8', isolant: '#e8d9b8', liquide: '#9cc9d6', maille: '#c98a00', maille2: '#2f8f46' };
   const f1 = v => (Math.round(v * 10) / 10).toString();
   const POLICE = 'Hanken Grotesk, Arial, sans-serif';
   // flèche de (x1, y1) à (x2, y2) ; o.ep (épaisseur), o.lt (longueur de la pointe), o.tirets, o.double (pointe aux deux bouts)
@@ -735,9 +735,9 @@
      PLAN DE L'APPLICATION ET NAVIGATION (voir assets/sommaire.js)
      ============================================================ */
   const PLAN = [
-    { n: 1, titre: 'Lois des circuits (rappels)', desc: 'Intensité i = dq/dt, conventions récepteur et générateur, loi des nœuds, loi des mailles, ordre à suivre, appareils de mesure', fiche: 'fiche_1',
+    { n: 1, titre: 'Lois des circuits (rappels)', desc: 'Intensité i = dq/dt, conventions récepteur et générateur, loi d\'Ohm, loi des nœuds, loi des mailles, ordre à suivre, appareils de mesure', fiche: 'fiche_1',
       parties: [{ nom: 'Lois des circuits', cours: 'module_1_cours', questions: 'module_1_questions' }] },
-    { n: 2, titre: 'Le condensateur et les capteurs capacitifs', desc: 'Armatures et isolant, charges q et −q, q = C u<sub>C</sub>, i = C du<sub>C</sub>/dt, capacité en farads, C = εS/ℓ, capteurs capacitifs (remplissage, écran tactile, clavier, humidité)', fiche: 'fiche_2',
+    { n: 2, titre: 'Le condensateur et les capteurs capacitifs', desc: 'Armatures et isolant, charges q et −q, q = C u<sub>C</sub>, i = C du<sub>C</sub>/dt, capacité en farads, C = εS/ℓ, capteurs capacitifs (remplissage, écran tactile, clavier, humidité, accéléromètre)', fiche: 'fiche_2',
       sousModules: true,
       parties: [
         { nom: 'Le condensateur', slug: 'condensateur', cours: 'module_2a_cours', noms: { cours: 'Cours : le condensateur' } },
@@ -747,6 +747,7 @@
     { n: 3, titre: 'Charge et décharge d\'un condensateur', desc: 'Circuit RC série : équation différentielle, solution exponentielle, vérifier une solution, temps caractéristique τ = RC (tangente à l\'origine, 63 %, 37 %, 5τ), date pour atteindre une tension (ln)', fiche: 'fiche_3',
       sousModules: true,
       parties: [
+        { nom: 'Outils mathématiques', slug: 'maths', cours: 'module_3_maths_cours', noms: { cours: 'Cours : outils mathématiques (équation différentielle, exponentielle)' } },
         { nom: 'Décharge', slug: 'decharge', cours: 'module_3a_cours', noms: { cours: 'Cours : décharge d\'un condensateur' } },
         { nom: 'Charge', slug: 'charge', cours: 'module_3b_cours', noms: { cours: 'Cours : charge d\'un condensateur' } },
         { nom: 'Vérifier une solution', slug: 'verifier', cours: 'module_3c_cours', noms: { cours: 'Cours : vérifier qu\'une expression est solution' } },

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : outils mathématiques — Circuit RC</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="crc.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="crc.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 3 · COURS 1 / 6</span>
+    <h2 class="er-titre">Outils mathématiques : équation différentielle et exponentielle</h2>
+    <p class="er-contexte">La tension aux bornes d'un condensateur vérifie une <b>équation différentielle</b> dont la solution s'écrit avec la <b>fonction exponentielle</b>. Voici les deux outils, avec les notations du cours de mathématiques.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 3 (outils mathématiques), avant la décharge et la charge.
+   1. Équation différentielle y′ = ay + b (a ≠ 0) : solutions y(x) = A e^(ax) − b/a, cas b = 0 ;
+      constante A par la condition initiale y(0) = y0 ; exemple ; « À toi » : −b/a, puis A.
+   2. La fonction exponentielle : valeurs (e^0 = 1, e ≈ 2,718, e^(−1) ≈ 0,368, e^x > 0), propriétés
+      algébriques, limites, dérivée de e^x et de e^(ax), réciproque ln ; graphique de e^x et e^(−x) ;
+      exemple ; « À toi » : valeur, limite, dérivée, équation e^X = Y.
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { fr, o, demo, fmt, proche, CALC, ex, COUL } = CRC;
+const c = h => `<span class="c">${h}</span>`;
+const yp = 'y′';
+
+/* ---------- 1. Équation différentielle y′ = ay + b ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. L\'équation différentielle y′ = ay + b');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Une <b>équation différentielle</b> est une équation dont l'inconnue est une <b>fonction</b> y, et qui relie y à sa dérivée ${yp}. Résoudre l'équation, c'est trouver toutes les fonctions y qui la vérifient.</p>
+      <div class="cle"><p><b class="cle-titre">Solutions de y′ = ay + b</b> (a et b constantes, a ≠ 0) :</p>
+        <p class="crs-formule">y(x) = A ${ex('ax')} − ${fr('b', 'a')}</p>
+        <p>A est une constante réelle : il y a une infinité de solutions, une pour chaque valeur de A.</p>
+        <p>Cas particulier b = 0 : les solutions de ${yp} = ay sont <span class="crc-nobr">y(x) = A ${ex('ax')}</span>.</p></div>
+      <div class="cle"><p><b class="cle-titre">Trouver la constante A : la condition initiale.</b> On connaît la valeur de y en x = 0, notée y(0) = y<sub>0</sub>. Comme ${ex('0')} = 1 :</p>
+        ${demo(['y(0) = A × e<sup>0</sup> − ' + fr('b', 'a'), '= A − ' + fr('b', 'a'), '> donc :', 'A − ' + fr('b', 'a') + ' = y<sub>0</sub>', '⟺ A = y<sub>0</sub> + ' + fr('b', 'a')])}</div>
+      <p>En physique, la variable est le temps t, et la fonction inconnue une tension, par exemple u<sub>C</sub>(t).</p>
+    </div>
+    ${exemple(`<p>Résoudre ${yp} = −2y + 6, avec la condition initiale y(0) = 0.</p>
+      ${demo(['> on identifie : a = −2 et b = 6.', '−' + fr('b', 'a') + ' = −' + fr('6', '−2'), '= 3', '> les solutions sont :', `y(x) = A ${ex('−2x')} + 3`, '> condition initiale :', 'y(0) = A + 3', '= 0', '⟺ A = −3', '> donc :', `y(x) = −3 ${ex('−2x')} + 3`, `= ${c(`3(1 − ${ex('−2x')})`)}`])}`)}`);
+  const [a, b, y0] = hasard([[-4, 8, 0], [-0.5, 3, 10], [-5, -10, 1], [-2, 10, 1], [-10, 20, 5]]);
+  const k = -b / a, A = y0 - k, plusK = k < 0 ? '− ' + fmt(-k) : '+ ' + fmt(k);
+  c_.aToi(carte, [
+    { titre: 'Résous une équation différentielle', enonce: `<p>On considère l'équation ${yp} = ${fmt(a)} y ${b < 0 ? '− ' + fmt(-b) : '+ ' + fmt(b)}, avec la condition initiale y(0) = ${fmt(y0)}.</p>`,
+      parties: [
+        { type: 'nombre', q: 'Ses solutions s\'écrivent y(x) = A e<sup>ax</sup> − b/a. Calcule le terme constant −b/a.', label: '−b/a =', valeur: k, tol: .001,
+          diag: v => (proche(v, -k, .01) ? `Attention au signe : a = ${fmt(a)} et b = ${fmt(b)}, donc −b/a = −(${fmt(b)}) / (${fmt(a)}).` : proche(v, -a / b, .01) || proche(v, a / b, .01) ? 'C\'est b qui est au numérateur : −b/a.' : '−b/a : on divise b par a, puis on change le signe.'),
+          solution: demo(['−' + fr('b', 'a') + ' = −' + fr(fmt(b), fmt(a)), `= ${c(fmt(k))}`]) },
+        { type: 'nombre', q: `Avec la condition initiale y(0) = ${fmt(y0)}, calcule A.`, label: 'A =', valeur: A, tol: .001,
+          diag: v => (proche(v, y0 + k, .01) ? `y(0) = A ${plusK} = ${fmt(y0)} : A = ${fmt(y0)} − (${fmt(k)}).` : `y(0) = A e<sup>0</sup> ${plusK} = A ${plusK}.`),
+          solution: demo([`y(0) = A × e<sup>0</sup> ${plusK}`, `= A ${plusK}`, `= ${fmt(y0)}`, `⟺ A = ${fmt(y0)} − (${fmt(k)})`, `= ${c(fmt(A))}`, `> donc y(x) = ${fmt(A)} ${ex(fmt(a) + 'x')} ${plusK}.`]) }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. La fonction exponentielle ---------- */
+// courbes de e^x et de e^(−x) entre −2 et 2
+const courbesExp = () => CRC.fig(W => CRC.graphe(W, { x: [-2, 2, 1, 'x'], y: [0, 7, 1, 'y'], ratio: .62, largeur: 420,
+  courbes: [{ f: x => Math.exp(x), coul: COUL.uC }, { f: x => Math.exp(-x), coul: COUL.i }],
+  textes: [{ x: 1.45, y: 5.6, t: 'e<tspan font-size="9" dy="-5">x</tspan>', coul: COUL.uC }, { x: -1.3, y: 5.6, t: 'e<tspan font-size="9" dy="-5">−x</tspan>', coul: COUL.i }],
+  aria: 'Courbes de e^x, croissante, et de e^(−x), décroissante, qui passent toutes les deux par le point (0 ; 1)' }));
+function etape2(c_) {
+  const carte = c_.carte('2. La fonction exponentielle');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Valeurs.</b></p>
+        <ul class="er-liste"><li>${ex('0')} = 1 ;</li>
+          <li>${ex('1')} = e ≈ 2,718 ; ${ex('−1')} = ${fr('1', 'e')} ≈ 0,368 ;</li>
+          <li>pour tout x, <b>${ex('x')} &gt; 0</b> : une exponentielle n'est jamais nulle ni négative.</li></ul></div>
+      <div class="cle"><p><b class="cle-titre">Propriétés algébriques.</b></p>
+        <ul class="er-liste"><li>${ex('a + b')} = ${ex('a')} × ${ex('b')} ;</li>
+          <li>${ex('−a')} = ${fr('1', ex('a'))}.</li></ul></div>
+      <div class="cle"><p><b class="cle-titre">Limites.</b></p>
+        <ul class="er-liste"><li>quand x tend vers +∞, ${ex('x')} tend vers +∞ ;</li>
+          <li>quand x tend vers −∞, ${ex('x')} tend vers 0.</li></ul>
+        <p>Conséquence en physique : quand t tend vers +∞, ${ex('−t/τ')} tend vers 0 (τ &gt; 0).</p></div>
+      ${courbesExp()}
+      <div class="cle"><p><b class="cle-titre">Dérivée.</b></p>
+        <ul class="er-liste"><li>la dérivée de ${ex('x')} est ${ex('x')} ;</li>
+          <li>la dérivée de ${ex('ax')} est <b>a ${ex('ax')}</b> (a constante).</li></ul>
+        <p>Conséquence en physique : la dérivée de ${ex('−t/τ')} par rapport à t est <span class="crc-nobr">−${fr('1', 'τ')} ${ex('−t/τ')}</span>.</p></div>
+      <div class="cle"><p><b class="cle-titre">Réciproque : le logarithme népérien ln.</b></p>
+        <ul class="er-liste"><li>ln(${ex('x')}) = x pour tout x ;</li>
+          <li>${ex('ln y')} = y pour tout y &gt; 0 ;</li>
+          <li>donc, pour Y &gt; 0 : <span class="crc-nobr">${ex('X')} = Y ⟺ X = ln Y</span>.</li></ul>
+        <p>ln Y est négatif si 0 &lt; Y &lt; 1 : par exemple, ln 0,5 ≈ −0,69.</p></div>
+    </div>
+    ${exemple(`<p>f(t) = 5 ${ex('−2t')}. Calculer f(0), la limite de f quand t tend vers +∞, la dérivée f′(t), puis t tel que f(t) = 2,5.</p>
+      ${demo(['f(0) = 5 × e<sup>0</sup>', `= ${c('5')}`, `> quand t tend vers +∞, ${ex('−2t')} tend vers 0 :`, `f(t) tend vers ${c('0')}`,
+        '> dérivée (a = −2) :', `f′(t) = 5 × (−2) ${ex('−2t')}`, `= ${c(`−10 ${ex('−2t')}`)}`,
+        '> f(t) = 2,5 :', `5 ${ex('−2t')} = 2,5`, `⟺ ${ex('−2t')} = 0,5`, '⟺ −2t = ln 0,5', '⟺ t = ' + fr('ln 0,5', '−2'), `≈ ${c('0,35')}`])}`)}`);
+  const [k, a] = hasard([[3, -4], [8, -0.5], [2, -10], [6, -3]]);
+  const [Y] = hasard([[0.2], [0.8], [0.37], [0.05]]);
+  c_.aToi(carte, [
+    { titre: 'Utilise les propriétés', enonce: `<p>On considère g(t) = ${fmt(k)} ${ex(fmt(a) + 't')}.</p>`,
+      parties: [
+        { type: 'nombre', q: 'Calcule g(0).', label: 'g(0) =', valeur: k, tol: .001, signe: false,
+          diag: v => (proche(v, 0, .01) ? 'e<sup>0</sup> = 1, pas 0.' : 'g(0) = ' + fmt(k) + ' × e<sup>0</sup> et e<sup>0</sup> = 1.'),
+          solution: demo([`g(0) = ${fmt(k)} × e<sup>0</sup>`, `= ${fmt(k)} × 1`, `= ${c(fmt(k))}`]) },
+        { type: 'choix', q: 'Quand t tend vers +∞, g(t) tend vers :', melanger: false,
+          options: [o('0', '0'), o('k', fmt(k)), o('inf', '+∞')], bonne: '0',
+          indices: { k: `${fmt(k)} est la valeur en t = 0.`, inf: `L'exposant ${fmt(a)}t tend vers −∞ : l'exponentielle tend vers 0.` },
+          solution: `<p>${fmt(a)}t tend vers −∞, donc ${ex(fmt(a) + 't')} tend vers 0 et g(t) tend vers 0.</p>` },
+        { type: 'choix', q: 'Sa dérivée g′(t) est :', melanger: false, colonne: true,
+          options: [o('ok', `${fmt(k * a)} ${ex(fmt(a) + 't')}`), o('meme', `${fmt(k)} ${ex(fmt(a) + 't')}`), o('div', `${fmt(k / a)} ${ex(fmt(a) + 't')}`)], bonne: 'ok',
+          indices: { meme: 'La dérivée de e<sup>at</sup> est a e<sup>at</sup> : il faut multiplier par a.', div: 'On multiplie par a, on ne divise pas.' },
+          solution: demo([`g′(t) = ${fmt(k)} × (${fmt(a)}) ${ex(fmt(a) + 't')}`, `= ${fmt(k * a)} ${ex(fmt(a) + 't')}`]) }] },
+    { titre: 'Résous une équation', parties: [
+      { type: 'nombre', q: `Trouve X tel que ${ex('X')} = ${fmt(Y)}.`, label: 'X =', valeur: Math.log(Y), rel: .01, unite: CALC,
+        diag: v => (proche(v, -Math.log(Y), .02) ? `${fmt(Y)} &lt; 1 : son logarithme est négatif.` : proche(v, Math.exp(Y), .02) ? 'On applique ln, la réciproque de l\'exponentielle (touche ln).' : `${ex('X')} = Y ⟺ X = ln Y.`),
+        solution: demo([`${ex('X')} = ${fmt(Y)}`, `⟺ X = ln ${fmt(Y)}`, `≈ ${c(fmt(+Math.log(Y).toPrecision(3)))}`]) }] },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Les solutions de <span class="crc-nobr">${yp} = ay + b</span> (a ≠ 0) sont <b class="crc-nobr">y(x) = A ${ex('ax')} − ${fr('b', 'a')}</b> ; la condition initiale y(0) donne A.</p></div>
+    <div class="cle"><p>${ex('0')} = 1 ; ${ex('−1')} ≈ 0,368 ; ${ex('x')} &gt; 0 ; ${ex('x')} tend vers 0 quand x tend vers −∞, vers +∞ quand x tend vers +∞.</p></div>
+    <div class="cle"><p>Dérivée de ${ex('ax')} : <span class="crc-nobr">a ${ex('ax')}</span>. Réciproque : <span class="crc-nobr">${ex('X')} = Y ⟺ X = ln Y</span> (Y &gt; 0).</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3a_cours.html">Cours : décharge d'un condensateur →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#maths">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+CRC.menu('module_3_maths_cours');
+</script>
+</body>
+</html>

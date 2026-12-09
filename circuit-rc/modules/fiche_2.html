@@ -27,9 +27,11 @@ document.getElementById('fiche').innerHTML = `
   <section class="er-card" id="condensateur">
     <h3 class="cours-titre">Le condensateur : trois choses à retenir</h3>
     <div class="cle"><p><b>1. Le schéma</b> : deux armatures conductrices séparées par un isolant, charges q et −q ; <b>+q sur l'armature où arrive i</b> ; i et ${uC} de sens opposés (convention récepteur).</p></div>
-    ${CRC.schema(CRC.circuit('charge', { E: true, i: true, uC: true, charges: true, ferme: true }), { aria: 'Condensateur : i arrive sur l\'armature +q, u_C pointe vers elle' })}
-    <div class="cle"><p class="som-formule">q = C ${uC}</p><p><b>2.</b> « Q = Cu » : C, capacité en farads (F) ; capacités usuelles du nF au µF.</p></div>
-    <div class="cle"><p class="som-formule">i = ${dd('q')} = C ${dd(uC)}</p><p><b>3. À savoir retrouver.</b> En régime continu (${uC} constante), i = 0 : interrupteur ouvert.</p></div>
+    ${CRC.schema(CRC.circuit('charge', { E: true, iC: true, uC: true, charges: true, ferme: true }), { aria: 'Condensateur : i, fléchée juste avant le condensateur, arrive sur l\'armature +q ; u_C pointe vers elle' })}
+    <div class="cle"><p class="som-formule">q = C ${uC}</p><p><b>2.</b> Moyen mnémotechnique : « Q = Cu ». C est la capacité, en farads (F) ; capacités usuelles du nF au µF.</p></div>
+    <div class="cle"><p class="som-formule">i = ${dd('q')} = C ${dd(uC)}</p><p><b>3. À savoir retrouver.</b></p>
+      <p>Charge ou décharge : ${uC} varie, i ≠ 0.</p>
+      <p>Régime permanent (${uC} constante, condensateur chargé ou déchargé) : i = 0, le condensateur se comporte comme un interrupteur ouvert ; dans la loi des mailles, on garde ${uC} (nulle seulement s'il est déchargé).</p></div>
   </section>
 
   <section class="er-card" id="capteurs">

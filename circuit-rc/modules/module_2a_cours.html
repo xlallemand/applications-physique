@@ -34,11 +34,14 @@
       +q sur l'armature où arrive i ; u_C fléchée en convention récepteur (vers l'armature +q) ;
       vidéo facultative ; « À toi » : signe des charges, sens de la flèche u_C.
    2. q = C u_C, capacité en farads, ordres de grandeur ; exemple ; « À toi » : q, puis C.
-   3. i = dq/dt = C du_C/dt (démonstration) ; régime continu : i = 0 ; exemple avec une droite u_C(t) ;
-      « À toi » : i à partir de la pente, u_C constante.
+   3. i = dq/dt = C du_C/dt (démonstration) ; conséquences, une par ligne : i ≠ 0 pendant une charge ou une
+      décharge, i = 0 en régime permanent (condensateur chargé ou déchargé) : interrupteur ouvert, u_C gardée
+      dans la loi des mailles ; exemple : circuit de charge en régime permanent (u_C = E) ;
+      « À toi » : i pendant la charge ou la décharge, décharge terminée (u_C = 0), circuit à deux mailles en
+      régime permanent (u_C = u_R2).
    ============================================================ */
 const { exemple, hasard } = COURS;
-const { fr, o, demo, fmt, sci, proche, CALC, uC, dd, COUL } = CRC;
+const { fr, o, demo, fmt, sci, proche, CALC, uC, uR, dd } = CRC;
 const c = h => `<span class="c">${h}</span>`;
 const VIDEO = `<div class="ph-lien-app"><p>Pour voir un condensateur se charger, puis se décharger (vidéo facultative) :</p>
   <span class="er-actions" style="margin:0"><a class="btn-small" href="https://www.youtube.com/watch?v=A-0Wf2xaYa0" target="_blank" rel="noopener">▶ La « condensation de l'électricité » ↗</a></span></div>`;
@@ -52,13 +55,13 @@ function etape1(c_) {
         <ul class="er-liste"><li>Les deux armatures portent des charges opposées : <b>q</b> et <b>−q</b>.</li>
           <li><b>+q est sur l'armature où arrive i</b> (le courant y apporte des charges positives).</li>
           <li>u<sub>C</sub> est fléchée en convention récepteur : <b>i et u<sub>C</sub> de sens opposés</b>, la flèche de u<sub>C</sub> pointe vers l'armature +q.</li></ul>
-        ${CRC.schema(CRC.circuit('charge', { E: true, i: true, uC: true, charges: true, ferme: true }), { aria: 'Condensateur en charge : i arrive sur l\'armature du haut, qui porte +q ; u_C pointe vers elle' })}</div>
+        ${CRC.schema(CRC.circuit('charge', { E: true, iC: true, uC: true, charges: true, ferme: true }), { aria: 'Condensateur en charge : i, fléchée juste avant le condensateur, arrive sur l\'armature du haut, qui porte +q ; u_C pointe vers elle' })}</div>
       ${VIDEO}
     </div>
-    ${exemple(`<p>Sur le schéma, i circule dans le fil du haut vers la droite, puis descend vers le condensateur : elle arrive sur l'armature du haut.</p>
+    ${exemple(`<p>Sur le schéma, i est fléchée juste avant le condensateur, vers le bas : elle arrive sur l'armature du haut.</p>
       ${demo(['> L\'armature du haut porte +q, celle du bas −q.', `> La flèche de ${uC} part de l'armature du bas et pointe vers celle du haut (sens opposé à i).`])}`)}`);
   c_.aToi(carte, [
-    { titre: 'Le signe des charges', enonce: `<p>On flèche maintenant i dans l'autre sens : i arrive sur le condensateur par l'armature du <b>bas</b>.</p>`,
+    { titre: 'Le signe des charges', enonce: `<p>On change le branchement de l'alimentation (ses bornes sont inversées) et on flèche i dans l'autre sens : i arrive maintenant sur le condensateur par l'armature du <b>bas</b>.</p>`,
       parties: [{ type: 'choix', q: 'Quelle armature porte la charge q (positive si i > 0) ?', melanger: false,
         options: [o('bas', 'l\'armature du bas'), o('haut', 'l\'armature du haut')], bonne: 'bas',
         indices: { haut: '+q est sur l\'armature où arrive i : ici, celle du bas.' },
@@ -75,7 +78,7 @@ function etape1(c_) {
 function etape2(c_) {
   const carte = c_.carte('2. La capacité : q = C u<sub>C</sub>');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p><b class="cle-titre">2<sup>e</sup> chose à retenir</b> (se dit « Q = Cu ») :</p>
+      <div class="cle"><p><b class="cle-titre">2<sup>e</sup> chose à retenir</b> (moyen mnémotechnique : se dit « Q = Cu ») :</p>
         <p class="crs-formule">q = C ${uC}</p>
         <p>q : charge de l'armature où arrive i (C) ; ${uC} : tension aux bornes du condensateur (V) ; C : <b>capacité</b> du condensateur, en <b>farads</b> (F).</p></div>
       <p>Le farad est une très grande unité : les capacités usuelles vont du <b>nanofarad</b> (1 nF = 10<sup>−9</sup> F) au <b>microfarad</b> (1 µF = 10<sup>−6</sup> F), parfois au millifarad.</p>
@@ -99,10 +102,6 @@ function etape2(c_) {
 }
 
 /* ---------- 3. i = C du/dt ---------- */
-// u_C(t) qui croît en ligne droite : de 0 à U en T ms
-const pasDe = v => (v <= 2 ? .5 : v <= 6 ? 1 : 2);
-const droite = (U, T) => CRC.fig(W => CRC.graphe(W, { x: [0, T + 2 * pasDe(T), pasDe(T), 't (ms)'], y: [0, U + 2 * pasDe(U), pasDe(U), 'u_C (V)'], ratio: .5, largeur: 420,
-  courbes: [{ f: x => Math.min(x, T) / T * U, coul: COUL.uC }], aria: `u_C croît en ligne droite de 0 à ${U} V en ${T} ms` }));
 function etape3(c_) {
   const carte = c_.carte('3. L\'intensité : i = C du<sub>C</sub>/dt');
   c_.ajouter(carte, `<div class="cours-bloc">
@@ -110,22 +109,50 @@ function etape3(c_) {
         ${demo(['i = ' + dd('q'), '> or q = C ' + uC + ', avec C constante :', 'i = ' + fr('d(C ' + uC + ')', 'dt'), '= C ' + dd(uC)])}
         <p class="crs-formule">i = C ${dd(uC)}</p>
         <p>(i fléchée vers l'armature q, ${uC} en convention récepteur.)</p></div>
-      <p><b>Conséquences.</b> Si ${uC} augmente, i &gt; 0 : le condensateur se charge. Si ${uC} est constante (régime continu, condensateur chargé), <b>i = 0</b> : le condensateur se comporte comme un <b>interrupteur ouvert</b>. Si ${uC} varie en ligne droite, i est constante : C × (pente de la droite).</p>
+      <div class="cle"><p><b class="cle-titre">Conséquences.</b></p>
+        <p>Pendant une <b>charge</b> ou une <b>décharge</b>, ${uC} varie : ${dd(uC)} n'est pas nulle, donc <b>i n'est pas nulle</b> : un courant circule.</p>
+        <p>En <b>régime permanent</b> (condensateur chargé, ou déchargé), ${uC} est constante : ${dd(uC)} = 0, donc <b>i = 0</b>.</p>
+        <p>En régime permanent, le condensateur se comporte donc comme un <b>interrupteur ouvert</b> : on peut le remplacer par un interrupteur ouvert sur le schéma.</p>
+        <p>Interrupteur ouvert ne veut pas dire tension nulle : ${uC} ≠ 0 si le condensateur est chargé, ${uC} = 0 s'il est déchargé. Dans la loi des mailles, on garde ${uC}.</p></div>
     </div>
-    ${exemple(`<p>Un condensateur de capacité C = 10 µF est chargé par un courant constant : ${uC} passe de 0 à 5,0 V en 10 ms.</p>
-      ${droite(5, 10)}
-      ${demo([dd(uC) + ' = ' + fr('Δ' + uC, 'Δt'), '= ' + fr('5,0', '10 × 10<sup>−3</sup>'), '= 500 V·s<sup>−1</sup>', '> donc :', 'i = C ' + dd(uC), '= 10 × 10<sup>−6</sup> × 500', `= ${c('5,0 × 10<sup>−3</sup> A')}`, '> soit 5,0 mA.'])}`)}`);
-  const [U, T, Cmu] = hasard([[8, 4, 22], [6, 12, 100], [10, 5, 4.7], [4, 8, 47]]);
-  const i = Cmu * 1e-6 * U / (T * 1e-3);
+    ${exemple(`<p>Circuit de charge : E = 12 V. Longtemps après la fermeture de K, le condensateur est chargé. Que valent i et ${uC} ?</p>
+      ${demo(['> régime permanent : ' + uC + ' constante, donc :', `i = C ${dd(uC)}`, '= 0', '> le condensateur se comporte comme un interrupteur ouvert :'])}
+      ${CRC.schema(CRC.circuit('charge', { E: true, uR: true, uC: true, ferme: true, maille: true, Couvert: true }), { aria: 'Circuit de charge en régime permanent : le condensateur est remplacé par un interrupteur ouvert ; maille orientée dans le sens horaire' })}
+      ${demo(['> loi d\'Ohm :', `${uR} = R i`, '= 0', '> loi des mailles :', `E − ${uR} − ${uC} = 0`, `⟺ ${uC} = E − ${uR}`, '= 12 − 0', `= ${c('12 V')}`, '> le condensateur est chargé sous E, alors qu\'aucun courant ne circule.'])}`)}`);
+  // circuit à deux mailles avec un condensateur en parallèle sur R2 : E, R1 et R2 en kΩ
+  const [E, R1, R2] = hasard([[12, 1.0, 2.0], [9.0, 1.5, 1.5], [6.0, 1.0, 1.0], [10, 3.0, 2.0]]);
+  const I = E / (R1 + R2), U = R2 * I;
+  const kO = v => fmt(v, 1) + ' kΩ';
+  const decharge = hasard([true, false]);
   c_.aToi(carte, [
-    { titre: 'Calcule i à partir de la courbe', enonce: `<p>Un condensateur de capacité C = ${fmt(Cmu)} µF est chargé ; ${uC}(t) est représentée ci-dessous.</p>${droite(U, T)}`,
-      parties: [{ type: 'nombre', q: 'Calcule l\'intensité du courant pendant la charge, en milliampères.', label: 'i =', valeur: i * 1e3, rel: .02, unite: 'mA' + CALC, signe: false,
-        diag: v => (proche(v, i, .03) ? 'Donne le résultat en milliampères (1 A = 1 000 mA).' : proche(v, i * 1e6, .03) || proche(v, i * 1e9, .03) ? 'Convertis : C en farads, Δt en secondes.' : proche(v, U / T, .03) ? 'Tu as calculé la pente seulement : multiplie-la par C.' : `i = C × Δ${uC} / Δt.`),
-        solution: demo([dd(uC) + ' = ' + fr('Δ' + uC, 'Δt'), '= ' + fr(fmt(U), `${fmt(T)} × 10<sup>−3</sup>`), `= ${fmt(U / T * 1e3)} V·s<sup>−1</sup>`, '> donc :', 'i = C ' + dd(uC), `= ${fmt(Cmu)} × 10<sup>−6</sup> × ${fmt(U / T * 1e3)}`, `= ${c(fmt(+(i * 1e3).toPrecision(2)) + ' mA')}`]) },
-      { type: 'choix', q: `Après ${fmt(T)} ms, ${uC} reste égale à ${fmt(U)} V. L'intensité du courant est alors :`, melanger: false,
-        options: [o('0', 'nulle'), o('meme', 'la même qu\'avant'), o('neg', 'négative')], bonne: '0',
-        indices: { meme: `i = C ${dd(uC)} : si ${uC} ne varie plus, sa dérivée est nulle.`, neg: `${uC} ne diminue pas : sa dérivée n'est pas négative.` },
-        solution: `<p>${uC} constante : ${dd(uC)} = 0, donc i = 0. Le condensateur se comporte comme un interrupteur ouvert.</p>` }] },
+    { titre: 'Pendant la charge ou la décharge', parties: [
+      { type: 'choix', q: `Pendant la ${decharge ? 'décharge' : 'charge'} du condensateur, ${uC} ${decharge ? 'diminue' : 'augmente'}. L'intensité i du courant qui arrive sur le condensateur est :`, melanger: false,
+        options: [o('non', 'non nulle'), o('nul', 'nulle')], bonne: 'non',
+        indices: { nul: `i = C ${dd(uC)} : ${uC} varie, sa dérivée n'est pas nulle.` },
+        solution: `<p>${uC} varie : ${dd(uC)} ≠ 0, donc i = C ${dd(uC)} ≠ 0. Un courant circule pendant la ${decharge ? 'décharge' : 'charge'}.</p>` }] },
+    { titre: 'Décharge terminée', enonce: `${CRC.schema(CRC.circuit('decharge', { i: true, uR: true, uC: true, ferme: true, maille: true }), { aria: 'Circuit de décharge fléché, maille orientée dans le sens horaire' })}
+        <p>Longtemps après la fermeture de K, le condensateur est déchargé : régime permanent.</p>`,
+      parties: [
+        { type: 'choix', q: 'Sur le schéma, on peut remplacer le condensateur par :', melanger: false, colonne: true,
+          options: [o('ouv', 'un interrupteur ouvert'), o('fil', 'un fil (interrupteur fermé)'), o('R', 'une résistance')], bonne: 'ouv',
+          indices: { fil: `En régime permanent, ${uC} est constante : i = C ${dd(uC)} = 0. Aucun courant ne traverse le condensateur.`, R: `En régime permanent, i = 0 : aucun courant ne traverse le condensateur.` },
+          solution: `<p>${uC} constante : i = 0, le condensateur se comporte comme un interrupteur ouvert.</p>` },
+        { type: 'choix', q: `Avec la loi d'Ohm (${uR} = R i) et la loi des mailles, ${uC} vaut alors :`, melanger: false,
+          options: [o('0', '0'), o('E', 'E (tension de charge initiale)')], bonne: '0',
+          indices: { E: `i = 0, donc ${uR} = 0 ; la loi des mailles −${uR} − ${uC} = 0 donne ${uC} = 0.` },
+          solution: demo([`${uR} = R i`, '= 0', '> loi des mailles :', `−${uR} − ${uC} = 0`, `⟺ ${uC} = −${uR}`, '= 0', '> le condensateur est déchargé.']) }] },
+    { titre: 'Un circuit à deux mailles', enonce: `${CRC.schema(CRC.circuit('echelle', { E: true, i: true, u: true, C3: true, mailles: true, R1: 'R₁', R2: 'R₂' }), { aria: 'Circuit à deux mailles : source E, R1 en série, puis R2 et le condensateur C en parallèle ; mailles orientées dans le sens horaire' })}
+        <p>E = ${fmt(E)} V ; R<sub>1</sub> = ${kO(R1)} ; R<sub>2</sub> = ${kO(R2)}. Le condensateur est chargé : régime permanent.</p>`,
+      parties: [
+        { type: 'choix', q: 'Que vaut l\'intensité i<sub>2</sub> dans la branche du condensateur ?', melanger: false,
+          options: [o('0', '0'), o('i', 'i'), o('i1', 'i<sub>1</sub>')], bonne: '0',
+          indices: { i: 'En régime permanent, le condensateur se comporte comme un interrupteur ouvert.', i1: 'En régime permanent, le condensateur se comporte comme un interrupteur ouvert.' },
+          solution: `<p>Régime permanent : le condensateur est un interrupteur ouvert, i<sub>2</sub> = 0. D'après la loi des nœuds, i = i<sub>1</sub> : R<sub>1</sub> et R<sub>2</sub> sont traversées par le même courant.</p>
+            ${CRC.schema(CRC.circuit('echelle', { E: true, u: true, C3: true, ouvert: true, mailles: true, R1: 'R₁', R2: 'R₂' }), { aria: 'Le même circuit, le condensateur remplacé par un interrupteur ouvert' })}` },
+        { type: 'nombre', q: `Calcule ${uC}.`, label: `${uC} =`, valeur: U, rel: .02, unite: 'V' + CALC, signe: false,
+          diag: v => (proche(v, E, .02) ? `${uC} n'est pas égale à E : il y a aussi R<sub>1</sub>. Calcule d'abord i avec la maille 1, puis ${uC} avec la maille 2.` : proche(v, E - U, .02) ? `Tu as calculé u<sub>R1</sub>. La maille 2 donne ${uC} = u<sub>R2</sub>.` : `Maille 1 : E − R<sub>1</sub> i − R<sub>2</sub> i = 0 donne i ; maille 2 : ${uC} = u<sub>R2</sub> = R<sub>2</sub> i.`),
+          solution: demo(['> maille 1, avec la loi d\'Ohm (i<sub>2</sub> = 0, même courant i dans R<sub>1</sub> et R<sub>2</sub>) :', 'E − R<sub>1</sub> i − R<sub>2</sub> i = 0', '⟺ i = ' + fr('E', 'R<sub>1</sub> + R<sub>2</sub>'), '= ' + fr(fmt(E), `(${fmt(R1, 1)} + ${fmt(R2, 1)}) × 10<sup>3</sup>`), `= ${fmt(I, 1)} × 10<sup>−3</sup> A`,
+            '> maille 2 : u<sub>R2</sub> est dans le sens de la boucle (+), ' + uC + ' dans le sens inverse (−) :', `u<sub>R2</sub> − ${uC} = 0`, `⟺ ${uC} = R<sub>2</sub> i`, `= ${fmt(R2, 1)} × 10<sup>3</sup> × ${fmt(I, 1)} × 10<sup>−3</sup>`, `= ${c(fmt(+U.toPrecision(2)) + ' V')}`]) }] },
   ], 'Ce qu\'il faut retenir →');
   return carte;
 }
@@ -134,7 +161,9 @@ function aRetenir(c_) {
   const carte = c_.carte('À retenir');
   c_.ajouter(carte, `<div class="cle"><p><b>1. Le schéma.</b> Deux armatures séparées par un isolant, charges q et −q ; <b>+q sur l'armature où arrive i</b> ; i et ${uC} de sens opposés (convention récepteur).</p></div>
     <div class="cle"><p><b>2. <span class="crc-nobr">q = C ${uC}</span></b> : C, capacité en farads (F) ; capacités usuelles du nF au µF.</p></div>
-    <div class="cle"><p><b>3. Savoir retrouver</b> <span class="crc-nobr">i = ${dd('q')} = C ${dd(uC)}</span>. En régime continu (${uC} constante), i = 0 : le condensateur se comporte comme un interrupteur ouvert.</p></div>
+    <div class="cle"><p><b>3. Savoir retrouver</b> <span class="crc-nobr">i = ${dd('q')} = C ${dd(uC)}</span>.</p>
+      <p>Pendant une charge ou une décharge, ${uC} varie : i ≠ 0.</p>
+      <p>En régime permanent (${uC} constante, condensateur chargé ou déchargé), i = 0 : le condensateur se comporte comme un interrupteur ouvert, mais ${uC} n'est pas forcément nulle.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2b_cours.html">Cours : capteurs capacitifs →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html">Fiche récapitulative</a></div>`);
   return carte;

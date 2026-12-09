@@ -23,12 +23,12 @@
    Série du module 2 : 10 questions (valeurs tirées au hasard).
    1. q = C u                       2. C = q / u
    3. conversions nF, µF, F         4. signe des charges sur le schéma (sens de i)
-   5. sens de la flèche u_C         6. i = C du/dt avec la pente d'une droite u_C(t)
+   5. sens de la flèche u_C         6. régime permanent : interrupteur ouvert, i et u_C (loi des mailles)
    7. signe de i selon la variation de u_C
    8. effet de S, ℓ ou ε sur C      9. C = εS/ℓ (calcul)
    10. capteur de niveau : hauteur de liquide à partir de C
    ============================================================ */
-const { o, fq, fmt, cs, sci, proche, fr, demo, hasard, uC, dd, COUL } = CRC;
+const { o, fq, fmt, cs, sci, proche, fr, demo, hasard, uC, uR, dd } = CRC;
 const nb = (q, label, valeur, unite, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, rel: .015, calc: true, signe: false, cs: 2 }, opts);
 const sc = (q, label, valeur, unite, opts) => Object.assign({ type: 'sci', q, label, valeur, unite, rel: .02, calc: true, cs: 2 }, opts);
 const E0 = '8,85 × 10<sup>−12</sup>';
@@ -74,16 +74,17 @@ function flecheU() {
       indice: `Convention récepteur : ${uC} et i de sens opposés ; la flèche de ${uC} pointe vers l'armature où arrive i.`,
       solution: `<p>i arrive par le ${bas ? 'bas' : 'haut'} : la flèche de ${uC} pointe vers le ${bas ? 'bas' : 'haut'} (sens opposé à i dans le condensateur).</p>` })] };
 }
-// graduations simples : pas de 0,5, 1 ou 2 selon la valeur
-const pasDe = v => (v <= 2 ? .5 : v <= 6 ? 1 : 2);
-const droite = (U, T) => CRC.fig(W => CRC.graphe(W, { x: [0, T + 2 * pasDe(T), pasDe(T), 't (s)'], y: [0, U + 2 * pasDe(U), pasDe(U), 'u_C (V)'], ratio: .5, largeur: 420,
-  courbes: [{ f: x => Math.min(x, T) / T * U, coul: COUL.uC }], aria: `u_C croît en ligne droite de 0 à ${U} V en ${T} s` }));
-function pente() {
-  const [U, T, Cmu] = hasard([[10, 5, 100], [6, 2, 470], [5, 10, 1000], [8, 4, 220]]), i = Cmu * 1e-6 * U / T;
-  return { theme: `i = C ${dd(uC)}`, enonce: `<p>Un condensateur de capacité C = ${fmt(Cmu)} µF est chargé à courant constant.</p>${droite(U, T)}`,
-    parties: [nb('Calcule l\'intensité du courant pendant la charge, en milliampères.', 'i =', i * 1e3, 'mA', {
-      diag: v => (proche(v, i, .03) ? 'Donne i en mA.' : proche(v, U / T, .03) ? 'Multiplie la pente par C.' : `i = C × Δ${uC} / Δt.`),
-      solution: demo([`i = C ${dd(uC)}`, `= ${fmt(Cmu)} × 10<sup>−6</sup> × ${fr(fmt(U), fmt(T))}`, `= ${fmt(+(i * 1e3).toPrecision(3))} mA`]) })] };
+// régime permanent : le condensateur se comporte comme un interrupteur ouvert ; loi d'Ohm et loi des mailles
+function permanent() {
+  const charge = hasard([true, false]), E = hasard([5.0, 6.0, 9.0, 12]);
+  const circ = CRC.circuit(charge ? 'charge' : 'decharge', { E: true, i: true, uR: true, uC: true, ferme: true, maille: true });
+  return { theme: 'Régime permanent', enonce: `${CRC.schema(circ, { aria: (charge ? 'Circuit de charge' : 'Circuit de décharge') + ' fléché, maille orientée dans le sens horaire' })}
+      <p>${charge ? `Le générateur a une tension E = ${cs(E, 2)} V ; le condensateur était déchargé` : `Le condensateur était chargé sous E = ${cs(E, 2)} V`}. Longtemps après la fermeture de K, on atteint le régime permanent.</p>`,
+    parties: [fq.choix(`En régime permanent, ${uC} est constante. L'intensité i vaut :`, [o('0', '0 : le condensateur se comporte comme un interrupteur ouvert'), o('max', 'sa valeur maximale'), o('E', 'E / R')], '0', { melanger: false, colonne: true,
+        indice: `i = C ${dd(uC)} et ${uC} est constante.`, solution: `<p>${uC} constante : ${dd(uC)} = 0, donc i = 0. Le condensateur se comporte comme un interrupteur ouvert.</p>` }),
+      nb(`Avec la loi d'Ohm et la loi des mailles, calcule ${uC} en régime permanent.`, `${uC} =`, charge ? E : 0, 'V', { rel: null, tol: .01, calc: false, cs: null,
+        diag: v => (charge ? `i = 0 donc ${uR} = 0 ; la loi des mailles E − ${uR} − ${uC} = 0 donne ${uC}.` : `i = 0 donc ${uR} = 0 ; la loi des mailles −${uR} − ${uC} = 0 donne ${uC}.`),
+        solution: demo([`${uR} = R i`, '= 0', '> loi des mailles :', charge ? `E − ${uR} − ${uC} = 0` : `−${uR} − ${uC} = 0`, `⟺ ${uC} = ${charge ? 'E − ' : '−'}${uR}`, `= ${charge ? cs(E, 2) + ' V' : '0'}`, charge ? '> le condensateur est chargé, alors que i = 0.' : '> le condensateur est déchargé.']) })] };
 }
 function signeI() {
   const [cas, b] = hasard([[`${uC} augmente`, 'pos'], [`${uC} diminue`, 'neg'], [`${uC} reste constante`, 'nul']]);
@@ -121,9 +122,9 @@ CRC.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 2 · QUESTIONS', titre: 'Le condensateur',
   intro: '<p class="er-contexte">q = C u<sub>C</sub>, i = C du<sub>C</sub>/dt, signe des charges et sens des flèches, unités, C = εS/ℓ et capteurs capacitifs. Les valeurs changent à chaque série.</p>',
-  questions: () => [qCu(), capacite(), conversion(), charges(), flecheU(), pente(), signeI(), effet(), calculC(), niveau()],
+  questions: () => [qCu(), capacite(), conversion(), charges(), flecheU(), permanent(), signeI(), effet(), calculC(), niveau()],
   revoir: { href: 'module_2a_cours.html', label: 'Revoir les cours' },
-  suite: { href: 'module_3a_cours.html', label: 'Module 3 : charge et décharge →' },
+  suite: { href: 'module_3_maths_cours.html', label: 'Module 3 : charge et décharge →' },
 });
 CRC.menu('module_2_questions');
 </script>

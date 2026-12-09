@@ -20,7 +20,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 3 · COURS 1 / 5</span>
+    <span class="er-badge">MODULE 3 · COURS 2 / 6</span>
     <h2 class="er-titre">Décharge d'un condensateur</h2>
     <p class="er-contexte">Un condensateur chargé sous la tension E se décharge dans une résistance R. On établit l'<b>équation différentielle</b> vérifiée par u<sub>C</sub>, puis on la résout. C'est <b>à savoir refaire intégralement</b>, à chaque fois.</p>
   </div>
@@ -30,11 +30,13 @@
 <script>
 /* ============================================================
    Cours 3a : décharge d'un condensateur dans une résistance.
-   1. Équation différentielle : méthode en 3 points (loi des mailles, relations du condensateur, condition
-      initiale) ; u_C + R i = 0, i = C du_C/dt ⟹ du_C/dt + u_C/τ = 0, τ = RC ; unité de RC ;
-      « À toi » : loi des mailles, équation obtenue, unité de RC.
-   2. Solution : u_C = A e^(−t/τ), u_C(0) = E ⟹ A = E ; allure, limites ; i = −(E/R) e^(−t/τ) < 0 ;
-      « À toi » : calcul de u_C(t), de i(0).
+   1. Équation différentielle : méthode en 3 points (1. loi des mailles, maille orientée ; 2. loi d'Ohm et
+      relations du condensateur ; 3. résolution avec la condition initiale) ; −u_R − u_C = 0, u_R = R i,
+      i = C du_C/dt ⟹ du_C/dt + u_C/τ = 0, τ = RC ; encadré : unité de RC à partir des unités des termes de
+      l'équation ; exemple : l'équation avec des valeurs ; « À toi » : loi des mailles, équation, unité de RC.
+   2. Solution, deux méthodes détaillées : mathématique (identification avec y′ = ay + b) ; physique
+      (solution homogène A e^(kt), k = −1/τ, + solution particulière constante, nulle) ; u_C(0) = E ⟹ A = E ;
+      allure, limites ; i = −(E/R) e^(−t/τ) < 0 ; « À toi » : calcul de u_C(t), de i(0).
    ============================================================ */
 const { exemple, hasard } = COURS;
 const { fr, o, demo, fmt, cs, proche, CALC, uC, uR, dd, ex } = CRC;
@@ -46,29 +48,33 @@ function etape1(c_) {
   const carte = c_.carte('1. L\'équation différentielle');
   c_.ajouter(carte, `<div class="cours-bloc">
       <p>Le condensateur est chargé : ${uC}(0) = E. À t = 0, on ferme l'interrupteur K : il se décharge dans la résistance R.</p>
-      ${CRC.schema(CRC.circuit('decharge', { i: true, uR: true, uC: true, charges: true, ferme: true }), { aria: 'Circuit de décharge : condensateur, résistance R et interrupteur K fermé ; i, u_R et u_C fléchées' })}
+      ${CRC.schema(CRC.circuit('decharge', { i: true, uR: true, uC: true, charges: true, ferme: true, maille: true }), { aria: 'Circuit de décharge : condensateur, résistance R et interrupteur K fermé ; i, u_R et u_C fléchées ; maille orientée dans le sens horaire' })}
       <div class="cle"><p><b class="cle-titre">Méthode (à refaire à chaque fois).</b></p>
-        <ol class="er-liste"><li>Loi des mailles.</li><li>Relations du condensateur (q = C ${uC}, i = C ${dd(uC)}) : on obtient une équation qui ne contient que ${uC}.</li><li>Résolution, avec la condition initiale.</li></ol></div>
-      ${demo(['> 1. Loi des mailles (pas de générateur) :', `${uC} + ${uR} = 0`, `⟺ ${uC} + R i = 0`, `> 2. avec i = C ${dd(uC)} :`, `${uC} + RC ${dd(uC)} = 0`, '> on divise par RC :', `${dd(uC)} + ${fr(uC, 'RC')} = 0`])}
+        <ol class="er-liste"><li>Loi des mailles (maille orientée).</li><li>Loi d'Ohm (${uR} = R i) et relations du condensateur (q = C ${uC}, i = C ${dd(uC)}) : on obtient une équation qui ne contient que ${uC}.</li><li>Résolution, avec la condition initiale.</li></ol></div>
+      ${demo([`> 1. Loi des mailles (maille orientée dans le sens de i, pas de générateur) : ${uR} et ${uC} sont dans le sens inverse de la boucle (−).`, `−${uR} − ${uC} = 0`, `⟺ ${uC} + ${uR} = 0`,
+        '> 2. Loi d\'Ohm et relation du condensateur :', `${uR} = R i`, `i = C ${dd(uC)}`, `> donc ${uR} = RC ${dd(uC)} :`, `${uC} + RC ${dd(uC)} = 0`, '> on divise par RC :', `${dd(uC)} + ${fr(uC, 'RC')} = 0`])}
       <div class="cle"><p><b class="cle-titre">Équation différentielle de la décharge.</b></p>
         <p class="crs-formule">${dd(uC)} + ${fr(uC, 'τ')} = 0 &nbsp; avec &nbsp; τ = RC</p>
-        <p>τ (« tau ») est le <b>temps caractéristique</b> du circuit.</p></div>
+        <p>τ (« tau ») est le <b>temps caractéristique</b> du circuit. L'étape 3, la résolution, fait l'objet de la partie 2.</p></div>
+      <div class="crs-attention"><p><b class="cle-titre">Important : RC s'exprime en secondes.</b> On le montre avec les unités des termes de l'équation différentielle :</p>
+        ${demo([`> ${dd(uC)} est une tension divisée par une durée : elle s'exprime en V·s<sup>−1</sup> ;`, `> ${fr(uC, 'RC')} est ajouté à ${dd(uC)} : il a la même unité, V·s<sup>−1</sup> ;`, `> ${uC} est en V, donc RC est en :`, `${fr('V', 'V·s<sup>−1</sup>')} = s`])}
+        <p>τ = RC est une <b>durée</b>.</p></div>
     </div>
-    ${exemple(`<p>Quelle est l'unité de RC ?</p>
-      ${demo(['> loi d\'Ohm : u = R i, donc R s\'exprime en V·A<sup>−1</sup> ;', '> q = C u, donc C s\'exprime en C·V<sup>−1</sup> :', 'RC : V·A<sup>−1</sup> × C·V<sup>−1</sup>', '= C·A<sup>−1</sup>', '> or 1 A = 1 C·s<sup>−1</sup>, donc 1 C·A<sup>−1</sup> = 1 s :', `${c('τ = RC s\'exprime en secondes')}`])}`)}`);
+    ${exemple(`<p>R = 10 kΩ et C = 100 µF. Écrire l'équation différentielle de la décharge.</p>
+      ${demo(['τ = RC', '= 10 × 10<sup>3</sup> × 100 × 10<sup>−6</sup>', '= 1,0 s', '> l\'équation s\'écrit :', `${dd(uC)} + ${fr(uC, '1,0')} = 0`, `> soit ${dd(uC)} + ${uC} = 0 (en unités SI).`])}`)}`);
   c_.aToi(carte, [
     { titre: 'Refais la démonstration', parties: [
-      { type: 'choix', q: 'Dans le circuit de décharge, la loi des mailles s\'écrit :', melanger: false, colonne: true,
-        options: [o('ok', `${uC} + ${uR} = 0`), o('E', `${uC} + ${uR} = E`), o('moins', `${uC} = ${uR}`)], bonne: 'ok',
-        indices: { E: 'Pendant la décharge, il n\'y a pas de générateur dans le circuit.', moins: `${uR} et ${uC} sont fléchées dans le même sens autour de la maille, en convention récepteur : leur somme est nulle.` },
-        solution: `<p>Pas de générateur : ${uC} + ${uR} = 0.</p>` },
+      { type: 'choix', q: 'Dans le circuit de décharge, on fait le tour de la maille orientée. La loi des mailles s\'écrit :', melanger: false, colonne: true,
+        options: [o('ok', `−${uR} − ${uC} = 0`), o('E', `E − ${uR} − ${uC} = 0`), o('moins', `−${uR} + ${uC} = 0`)], bonne: 'ok',
+        indices: { E: 'Pendant la décharge, il n\'y a pas de générateur dans le circuit.', moins: `La flèche de ${uC} est dans le sens inverse de la boucle : elle est comptée avec un signe −.` },
+        solution: `<p>${uR} et ${uC} sont dans le sens inverse de la boucle : −${uR} − ${uC} = 0, soit ${uC} + ${uR} = 0.</p>` },
       { type: 'choix', q: `Avec ${uR} = R i et i = C ${dd(uC)}, on obtient :`, melanger: false, colonne: true,
         options: [o('ok', `${dd(uC)} + ${fr(uC, 'RC')} = 0`), o('RC', `${dd(uC)} + RC ${uC} = 0`), o('sur', `${dd(uC)} + ${fr('R', 'C')} ${uC} = 0`)], bonne: 'ok',
         indices: { RC: `${uC} + RC ${dd(uC)} = 0 : on divise par RC, donc ${uC} est divisée par RC.`, sur: `${uR} = R i = RC ${dd(uC)} : c'est le produit RC qui apparaît.` },
         solution: demo([`${uC} + RC ${dd(uC)} = 0`, `⟺ ${dd(uC)} + ${fr(uC, 'RC')} = 0`]) },
       { type: 'choix', q: 'τ = RC s\'exprime en :', melanger: false, options: [o('s', 'secondes'), o('ohm', 'ohms'), o('F', 'farads'), o('sans', 'sans unité')], bonne: 's',
-        indice: 'R en V·A<sup>−1</sup>, C en C·V<sup>−1</sup> : RC en C·A<sup>−1</sup>, et 1 A = 1 C·s<sup>−1</sup>.',
-        solution: '<p>RC s\'exprime en C·A<sup>−1</sup> = s : τ est une durée.</p>' }] },
+        indice: `${dd(uC)} est en V·s<sup>−1</sup> ; ${fr(uC, 'RC')} a la même unité, et ${uC} est en V.`,
+        solution: demo([`> ${dd(uC)} et ${fr(uC, 'RC')} sont en V·s<sup>−1</sup>, ${uC} en V :`, `RC : ${fr('V', 'V·s<sup>−1</sup>')} = s`]) }] },
   ]);
   return carte;
 }
@@ -77,7 +83,17 @@ function etape1(c_) {
 function etape2(c_) {
   const carte = c_.carte('2. La solution : u<sub>C</sub> = E e<sup>−t/τ</sup>');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <p>Les solutions de ${dd(uC)} + ${fr(uC, 'τ')} = 0 sont de la forme ${uC} = A ${E_T}, A étant une constante. La condition initiale donne A :</p>
+      <p>3<sup>e</sup> étape : on cherche la fonction ${uC}(t) qui vérifie ${dd(uC)} + ${fr(uC, 'τ')} = 0, avec ${uC}(0) = E. Deux méthodes, qui donnent le même résultat.</p>
+      <div class="cle"><p><b class="cle-titre">Méthode mathématique : on identifie avec y′ = ay + b.</b></p>
+        ${demo(['> on isole la dérivée :', `${dd(uC)} = −${fr('1', 'RC')} ${uC}`, '> c\'est l\'équation y′ = ay + b (cours « Outils mathématiques »), avec :', `y = ${uC} ; a = −${fr('1', 'RC')} ; b = 0`,
+          '> ses solutions sont y = A e<sup>ax</sup> − b/a ; la variable est ici t :', `${uC}(t) = A ${ex('−t/RC')} − 0`, `= A ${E_T}`, '> (τ = RC)'])}</div>
+      <div class="cle"><p><b class="cle-titre">Méthode physique : solution homogène + solution particulière.</b> On écrit la solution comme une somme de deux termes :</p>
+        <p class="crs-formule">${uC} = u<sub>h</sub> + u<sub>p</sub></p>
+        <p><b>Solution homogène</b> u<sub>h</sub> : solution de l'équation sans second membre, ${dd('u<sub>h</sub>')} + ${fr('u<sub>h</sub>', 'τ')} = 0 (pour la décharge, c'est l'équation elle-même). On la cherche sous la forme d'une <b>exponentielle</b> u<sub>h</sub> = A e<sup>kt</sup>, A et k constantes :</p>
+        ${demo([`${dd('u<sub>h</sub>')} = k A e<sup>kt</sup>`, '> on remplace dans l\'équation :', `k A e<sup>kt</sup> + ${fr('A e<sup>kt</sup>', 'τ')} = 0`, `⟺ A e<sup>kt</sup> × (k + ${fr('1', 'τ')}) = 0`, '> A e<sup>kt</sup> n\'est pas nul, donc :', `k = −${fr('1', 'τ')}`, '> d\'où :', `u<sub>h</sub> = A ${E_T}`])}
+        <p><b>Solution particulière</b> u<sub>p</sub> : on la cherche sous la forme d'une <b>constante</b> K (le régime permanent) ; sa dérivée est nulle :</p>
+        ${demo([`0 + ${fr('K', 'τ')} = 0`, '⟺ K = 0', '> donc u<sub>p</sub> = 0 et :', `${uC} = u<sub>h</sub> + u<sub>p</sub>`, `= A ${E_T}`])}</div>
+      <p>Les deux méthodes donnent ${uC} = A ${E_T}. La <b>condition initiale</b> donne A :</p>
       ${demo([`${uC}(0) = A e<sup>0</sup>`, '= A', `> or ${uC}(0) = E, donc A = E :`, `${uC}(t) = E ${E_T}`])}
       <div class="cle"><p><b class="cle-titre">Décharge d'un condensateur.</b></p>
         <p class="crs-formule">${uC}(t) = E ${E_T}</p>
@@ -106,9 +122,9 @@ function etape2(c_) {
 
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p><b>Méthode.</b> 1. Loi des mailles ; 2. i = C ${dd(uC)} : équation en ${uC} ; 3. résolution avec la condition initiale.</p></div>
-    <div class="cle"><p>Décharge : <span class="crc-nobr">${uC} + RC ${dd(uC)} = 0</span>, soit <span class="crc-nobr">${dd(uC)} + ${fr(uC, 'τ')} = 0</span> avec <b>τ = RC</b> (en secondes).</p></div>
-    <div class="cle"><p>Solution : <span class="crc-nobr">${uC} = A ${E_T}</span> ; ${uC}(0) = E donne A = E : <b class="crc-nobr">${uC}(t) = E ${E_T}</b>.</p></div>
+  c_.ajouter(carte, `<div class="cle"><p><b>Méthode.</b> 1. Loi des mailles (maille orientée) ; 2. loi d'Ohm et relations du condensateur : équation en ${uC} ; 3. résolution avec la condition initiale.</p></div>
+    <div class="cle"><p>Décharge : <span class="crc-nobr">−${uR} − ${uC} = 0</span>, <span class="crc-nobr">${uR} = R i = RC ${dd(uC)}</span>, soit <span class="crc-nobr">${dd(uC)} + ${fr(uC, 'τ')} = 0</span> avec <b>τ = RC</b> (en secondes).</p></div>
+    <div class="cle"><p>Résolution : par identification avec y′ = ay + b, ou par solution homogène A ${E_T} + solution particulière constante (nulle). Solution : <span class="crc-nobr">${uC} = A ${E_T}</span> ; ${uC}(0) = E donne A = E : <b class="crc-nobr">${uC}(t) = E ${E_T}</b>.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3b_cours.html">Cours : charge d'un condensateur →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#decharge">Fiche récapitulative</a></div>`);
   return carte;

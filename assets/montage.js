@@ -33,6 +33,9 @@
      intensites: [{ nom: 'I_1', x, y, dir: 'bas'|'haut'|'gauche'|'droite', cote, coul }],
      tensions: [{ nom: 'U_G', x1, y1, x2, y2, cote, coul }],   coul (facultatif) : couleur de la flèche et du nom
      textes: [{ x, y, t, coul, a }],             textes libres (t : texte, '_' pour un indice ; a : 'start'|'middle'|'end'), facultatif
+     boucles: [{ x1, y1, x2, y2, sens, nom, coul }],   mailles orientées (facultatif, ajouté par « Circuit RC ») : rectangle
+                                                aux coins arrondis dessiné dans la maille, flèche au milieu du côté du haut
+                                                (sens : 'horaire' ou 'trigo'), nom écrit au centre
      masse: { x, y },                           point où est dessiné le symbole de masse de l'oscilloscope (une seule fois)
      sens: [2, 2],                              sensibilités des voies de l'oscilloscope (V/div)
      tension: 8,                                tension à régler sur le générateur (V)
@@ -914,6 +917,14 @@
         const mx = (u.x1 + u.x2) / 2, my = (u.y1 + u.y2) / 2;
         const [lx, ly, an] = Math.abs(dx) > Math.abs(dy) ? [mx, my + (u.cote === 'bas' ? 11 : -9), 'middle'] : [mx + (u.cote === 'droite' ? 7 : -7), my, u.cote === 'droite' ? 'start' : 'end'];
         haut += `<text class="ms-nom" x="${lx}" y="${ly}" dy=".35em" text-anchor="${an}"${cf}>${nomHTML(u.nom)}</text>`;
+      });
+      // mailles orientées : contour arrondi, pointe alignée avec le côté du haut (horizontal), nom au centre
+      (c.boucles || []).forEach(m => {
+        const r = Math.min(12, (m.x2 - m.x1) / 4, (m.y2 - m.y1) / 4), k = m.coul || 'currentColor';
+        const xm = (m.x1 + m.x2) / 2, s1 = m.sens === 'trigo' ? -1 : 1;
+        fond += `<rect x="${m.x1}" y="${m.y1}" width="${m.x2 - m.x1}" height="${m.y2 - m.y1}" rx="${r}" fill="none" style="stroke:${k}" stroke-width="1.8"/>`
+              + `<path d="M${xm + s1 * 6} ${m.y1} L${xm - s1 * 5} ${m.y1 - 5} L${xm - s1 * 5} ${m.y1 + 5} Z" style="fill:${k}"/>`;
+        if (m.nom) haut += `<text class="ms-nom" x="${xm}" y="${(m.y1 + m.y2) / 2}" dy=".35em" text-anchor="middle" style="fill:${k}">${nomHTML(m.nom)}</text>`;
       });
       (c.textes || []).forEach(k => { haut += `<text class="ms-nom" x="${k.x}" y="${k.y}" dy=".35em" text-anchor="${k.a || 'middle'}"${k.coul ? ` style="fill:${k.coul}"` : ''}>${nomHTML(k.t)}</text>`; });
       svg.innerHTML = fond + haut + cibles;

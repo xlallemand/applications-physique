@@ -9,7 +9,16 @@
            'creneau'    générateur de tension en créneaux e(t), R, C
      o : { E, i, uR, uC, uG (flèches à dessiner : true), charges (+q et −q sur les armatures),
            ferme (interrupteur K fermé), position (1 ou 2), R, C, E (textes : 'R', '1,0 kΩ'…),
-           voie (CH1 de l'oscilloscope aux bornes de C), points (A et B) }
+           voie (CH1 de l'oscilloscope aux bornes de C), points (A et B),
+           iC (charge : i fléchée sur le fil juste avant le condensateur), maille (boucle orientée dessinée dans
+           la maille, sens horaire : true ou son nom), Couvert (condensateur remplacé par un interrupteur ouvert) }
+           'echelle'    deux mailles : source E à gauche, R1 en haut, R2 au milieu et R3 à droite en parallèle
+                        o : { E, i (i, i1, i2), u (u_R1, u_R2, u_R3), mailles, C3 (condensateur à la place de R3),
+                              ouvert (C3 remplacé par un interrupteur ouvert), R1, R2, R3 (textes) }
+           'deux_mailles'  circuit du cours : source E en haut, R1 et R2 en série au milieu, R3 en bas
+                        o : { E, i, u, mailles }
+           'mesure'     source G (+ en haut), R1 en haut, R2 à droite, un appareil de mesure
+                        o : { app ('A' ou 'V'), place ('serie' : dans le fil du bas, 'R1' ou 'R2' : en dérivation) }
    CRC.dipole(type, conv, o) → un dipôle seul ('resistance', 'source', 'condensateur'), fléché en convention
      'recepteur' (u et i de sens opposés) ou 'generateur' (même sens) ; o : { u, i (noms), gauche (i vers la gauche), nom }
    CRC.schema(circuit, o) → emplacement HTML ; le schéma y est dessiné dès qu'il est dans la page
@@ -41,7 +50,8 @@
       // cadre : coins (40, 30), (220, 30), (220, 130), (40, 130)
       c.vb = [285, 160];
       c.dipoles.push({ id: 'R', type: 'resistance', x: 130, y: 30, valeur: tR });
-      c.dipoles.push({ id: 'C', type: 'condensateur', x: 220, y: 80, rot: 90 });
+      // Couvert : le condensateur en régime permanent, remplacé par un interrupteur ouvert
+      c.dipoles.push({ id: 'C', type: o.Couvert ? 'interrupteur' : 'condensateur', x: 220, y: 80, rot: 90 });
       c.textes.push({ x: 198, y: 80, t: tC, a: 'end' });
       if (nom === 'decharge') {
         c.dipoles.push({ id: 'K', type: 'interrupteur', x: 130, y: 130 });
@@ -67,7 +77,99 @@
       if (o.i) c.intensites.push({ nom: 'i', x: 78, y: 30, dir: 'droite', cote: 'haut', coul: COUL.i });
       if (o.uR) c.tensions.push({ nom: 'u_R', x1: 151, y1: 14, x2: 109, y2: 14, cote: 'haut', coul: COUL.uR });
       if (o.uC) c.tensions.push({ nom: 'u_C', x1: 262, y1: 96, x2: 262, y2: 64, cote: 'droite', coul: COUL.uC });
+      if (o.iC) c.intensites.push({ nom: 'i', x: 220, y: 50, dir: 'bas', cote: 'gauche', coul: COUL.i });
       if (o.charges) { c.textes.push({ x: 235, y: 70, t: '+q', a: 'start', coul: COUL.plus }); c.textes.push({ x: 235, y: 91, t: '−q', a: 'start', coul: COUL.moins }); }
+      // maille orientée dans le sens horaire (le nom du condensateur, à droite, reste hors de la boucle)
+      if (o.maille) c.boucles = [{ x1: 62, y1: 52, x2: Math.min(176, 190 - 7 * String(tC).length), y2: 108, sens: 'horaire', nom: o.maille === true ? '' : o.maille, coul: COUL.maille }];
+      if (o.Couvert) c.etats = Object.assign(c.etats || {}, { C: { ouvert: true } });
+      return c;
+    }
+    if (nom === 'echelle') {
+      // cadre : source à gauche (x = 40), R1 en haut, nœuds en x = 200, R3 (ou C) à droite en x = 300
+      c.vb = [o.C3 ? 372 : 362, 178];
+      const D = o.C3 ? (o.ouvert ? 'interrupteur' : 'condensateur') : 'resistance', L3 = o.C3 ? 14 : 21;
+      c.dipoles.push({ id: 'G', type: 'source', x: 40, y: 90, rot: 90 });
+      c.dipoles.push({ id: 'R1', type: 'resistance', x: 110, y: 30, valeur: o.R1 || 'R₁' });
+      c.dipoles.push({ id: 'R2', type: 'resistance', x: 200, y: 90, rot: 90, valeur: o.R2 || 'R₂' });
+      c.dipoles.push({ id: 'D3', type: D, x: 300, y: 90, rot: 90, valeur: o.R3 || 'R₃' });
+      if (o.C3) c.textes.push({ x: 314, y: 90, t: o.ouvert ? 'K' : 'C', a: 'start' });
+      c.etats = { D3: { ouvert: true } };
+      c.fils.push({ id: 'f1', pts: [[40, 78], [40, 30], [89, 30]] });
+      c.fils.push({ id: 'f2', pts: [[131, 30], [300, 30], [300, 90 - L3]] });
+      c.fils.push({ id: 'f3', pts: [[200, 30], [200, 69]] });
+      c.fils.push({ id: 'f4', pts: [[200, 111], [200, 150]] });
+      c.fils.push({ id: 'f5', pts: [[300, 90 + L3], [300, 150], [40, 150], [40, 102]] });
+      c.noeuds.push({ id: 'n1', x: 200, y: 30 }, { id: 'n2', x: 200, y: 150 });
+      if (o.E) c.tensions.push({ nom: 'E', x1: 18, y1: 108, x2: 18, y2: 72, cote: 'gauche', coul: COUL.E });
+      if (o.i) {
+        c.intensites.push({ nom: 'i', x: 62, y: 30, dir: 'droite', cote: 'haut', coul: COUL.i });
+        c.intensites.push({ nom: 'i_1', x: 200, y: 50, dir: 'bas', cote: 'droite', coul: COUL.i });
+        c.intensites.push({ nom: 'i_2', x: 255, y: 30, dir: 'droite', cote: 'haut', coul: COUL.i });
+      }
+      if (o.u) {
+        c.tensions.push({ nom: 'u_R1', x1: 131, y1: 14, x2: 89, y2: 14, cote: 'haut', coul: COUL.uR });
+        c.tensions.push({ nom: 'u_R2', x1: 178, y1: 108, x2: 178, y2: 72, cote: 'gauche', coul: COUL.uR });
+        c.tensions.push({ nom: o.C3 ? 'u_C' : 'u_R3', x1: o.C3 ? 336 : 324, y1: 106, x2: o.C3 ? 336 : 324, y2: 74, cote: 'droite', coul: o.C3 ? COUL.uC : COUL.uR });
+      }
+      if (o.mailles) c.boucles = [{ x1: 60, y1: 54, x2: 136, y2: 126, sens: 'horaire', nom: 'maille 1', coul: COUL.maille },
+        { x1: 226, y1: 54, x2: 280, y2: 126, sens: 'horaire', nom: 'maille 2', coul: COUL.maille2 }];
+      return c;
+    }
+    if (nom === 'deux_mailles') {
+      // circuit du cours : branche du haut (source), du milieu (R1 et R2), du bas (R3) ; nœuds en x = 40 et x = 270
+      c.vb = [310, 250];
+      c.dipoles.push({ id: 'G', type: 'source', x: 155, y: 36 });
+      c.dipoles.push({ id: 'R1', type: 'resistance', x: 110, y: 126, valeur: 'R₁' });
+      c.dipoles.push({ id: 'R2', type: 'resistance', x: 200, y: 126, valeur: 'R₂' });
+      c.dipoles.push({ id: 'R3', type: 'resistance', x: 155, y: 216, valeur: 'R₃' });
+      c.fils.push({ id: 'f1', pts: [[143, 36], [40, 36], [40, 216], [134, 216]] });
+      c.fils.push({ id: 'f2', pts: [[167, 36], [270, 36], [270, 216], [176, 216]] });
+      c.fils.push({ id: 'f3', pts: [[40, 126], [89, 126]] });
+      c.fils.push({ id: 'f4', pts: [[131, 126], [179, 126]] });
+      c.fils.push({ id: 'f5', pts: [[221, 126], [270, 126]] });
+      c.noeuds.push({ id: 'n1', x: 40, y: 126 }, { id: 'n2', x: 270, y: 126 });
+      if (o.E) c.tensions.push({ nom: 'E', x1: 137, y1: 18, x2: 173, y2: 18, cote: 'haut', coul: COUL.E });
+      if (o.i) {
+        c.intensites.push({ nom: 'i', x: 222, y: 36, dir: 'droite', cote: 'haut', coul: COUL.i });
+        c.intensites.push({ nom: 'i_1', x: 248, y: 126, dir: 'gauche', cote: 'haut', coul: COUL.i });
+        c.intensites.push({ nom: 'i_2', x: 270, y: 172, dir: 'bas', cote: 'droite', coul: COUL.i });
+      }
+      if (o.u) {
+        c.tensions.push({ nom: 'u_R1', x1: 89, y1: 110, x2: 131, y2: 110, cote: 'haut', coul: COUL.uR });
+        c.tensions.push({ nom: 'u_R2', x1: 179, y1: 110, x2: 221, y2: 110, cote: 'haut', coul: COUL.uR });
+        c.tensions.push({ nom: 'u_R3', x1: 134, y1: 232, x2: 176, y2: 232, cote: 'bas', coul: COUL.uR });
+      }
+      if (o.mailles) c.boucles = [{ x1: 62, y1: 54, x2: 232, y2: 92, sens: 'horaire', nom: 'maille 1', coul: COUL.maille },
+        { x1: 62, y1: 146, x2: 248, y2: 196, sens: 'horaire', nom: 'maille 2', coul: COUL.maille2 }];
+      return c;
+    }
+    if (nom === 'mesure') {
+      // source G (+ en haut) à gauche, R1 en haut, R2 à droite ; un ampèremètre ou un voltmètre
+      const app = o.app === 'V' ? 'voltmetre' : 'amperemetre', pl = o.place || 'serie';
+      c.vb = [275, 165];
+      c.dipoles.push({ id: 'G', type: 'generateur', x: 30, y: 85, rot: 90 });
+      c.dipoles.push({ id: 'R1', type: 'resistance', x: 120, y: 30, valeur: 'R₁' });
+      c.dipoles.push({ id: 'R2', type: 'resistance', x: 210, y: 85, rot: 90, valeur: 'R₂' });
+      c.fils.push({ id: 'f1', pts: [[30, 73], [30, 30], [99, 30]] });
+      c.fils.push({ id: 'f2', pts: [[141, 30], [210, 30], [210, 64]] });
+      if (pl === 'serie') {
+        c.dipoles.push({ id: 'M', type: app, x: 120, y: 140 });
+        c.fils.push({ id: 'f3', pts: [[210, 106], [210, 140], [131, 140]] });
+        c.fils.push({ id: 'f4', pts: [[109, 140], [30, 140], [30, 97]] });
+      } else {
+        c.fils.push({ id: 'f3', pts: [[210, 106], [210, 140], [30, 140], [30, 97]] });
+        if (pl === 'R1') {
+          c.dipoles.push({ id: 'M', type: app, x: 120, y: 72 });
+          c.fils.push({ id: 'f5', pts: [[75, 30], [75, 72], [109, 72]] });
+          c.fils.push({ id: 'f6', pts: [[131, 72], [165, 72], [165, 30]] });
+          c.noeuds.push({ id: 'n1', x: 75, y: 30 }, { id: 'n2', x: 165, y: 30 });
+        } else {
+          c.dipoles.push({ id: 'M', type: app, x: 252, y: 85, rot: 90 });
+          c.fils.push({ id: 'f5', pts: [[210, 46], [252, 46], [252, 74]] });
+          c.fils.push({ id: 'f6', pts: [[252, 96], [252, 124], [210, 124]] });
+          c.noeuds.push({ id: 'n1', x: 210, y: 46 }, { id: 'n2', x: 210, y: 124 });
+        }
+      }
       return c;
     }
     if (nom === 'inverseur') {

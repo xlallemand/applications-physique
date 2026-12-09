@@ -20,7 +20,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 3 · COURS 2 / 5</span>
+    <span class="er-badge">MODULE 3 · COURS 3 / 6</span>
     <h2 class="er-titre">Charge d'un condensateur</h2>
     <p class="er-contexte">Un condensateur déchargé est relié à un générateur de tension E à travers une résistance R. Même méthode que pour la décharge : <b>loi des mailles</b>, <b>équation différentielle</b>, <b>résolution</b>.</p>
   </div>
@@ -30,11 +30,13 @@
 <script>
 /* ============================================================
    Cours 3b : charge d'un condensateur.
-   1. Équation différentielle : u_C + R i = E ⟹ du_C/dt + u_C/τ = E/τ ;
+   1. Équation différentielle, méthode en 3 points (1. loi des mailles, maille orientée : E − u_R − u_C = 0 ;
+      2. loi d'Ohm et relations du condensateur ⟹ du_C/dt + u_C/τ = E/τ ; 3. résolution) ;
       « À toi » : loi des mailles, équation obtenue.
-   2. Solution : u_C = A e^(−t/τ) + E (la solution constante vérifie u/τ = E/τ) ; u_C(0) = 0 ⟹ A = −E ;
-      u_C = E(1 − e^(−t/τ)), régimes transitoire et permanent ; i = (E/R) e^(−t/τ).
-      Correction du cours papier : la solution de y′ = ay + b est y = A e^(at) − b/a (et non + b/a).
+   2. Solution, deux méthodes détaillées : mathématique (identification avec y′ = ay + b, −b/a = E ;
+      correction du cours papier : la solution de y′ = ay + b est y = A e^(ax) − b/a, et non + b/a) ;
+      physique (solution homogène A e^(kt), k = −1/τ, + solution particulière constante K = E) ;
+      u_C(0) = 0 ⟹ A = −E ; u_C = E(1 − e^(−t/τ)), régimes transitoire et permanent ; i = (E/R) e^(−t/τ) ;
       « À toi » : A, calcul de u_C(t).
    3. Charge et décharge dans un même circuit : interrupteur trois voies, générateur de tension en créneaux ;
       « À toi » : position de l'interrupteur, valeurs de u_C.
@@ -49,8 +51,11 @@ function etape1(c_) {
   const carte = c_.carte('1. L\'équation différentielle');
   c_.ajouter(carte, `<div class="cours-bloc">
       <p>Le condensateur est déchargé : ${uC}(0) = 0. À t = 0, on ferme l'interrupteur K.</p>
-      ${CRC.schema(CRC.circuit('charge', { E: true, i: true, uR: true, uC: true, charges: true, ferme: true }), { aria: 'Circuit de charge : générateur E, résistance R, condensateur C et interrupteur K fermé ; i, u_R et u_C fléchées' })}
-      ${demo(['> 1. Loi des mailles :', `${uC} + ${uR} = E`, `⟺ ${uC} + R i = E`, `> 2. avec i = C ${dd(uC)} :`, `${uC} + RC ${dd(uC)} = E`, '> on divise par RC :', `${dd(uC)} + ${fr(uC, 'RC')} = ${fr('E', 'RC')}`])}
+      ${CRC.schema(CRC.circuit('charge', { E: true, i: true, uR: true, uC: true, charges: true, ferme: true, maille: true }), { aria: 'Circuit de charge : générateur E, résistance R, condensateur C et interrupteur K fermé ; i, u_R et u_C fléchées ; maille orientée dans le sens horaire' })}
+      <div class="cle"><p><b class="cle-titre">Méthode (la même que pour la décharge).</b></p>
+        <ol class="er-liste"><li>Loi des mailles (maille orientée).</li><li>Loi d'Ohm (${uR} = R i) et relations du condensateur (q = C ${uC}, i = C ${dd(uC)}) : on obtient une équation qui ne contient que ${uC}.</li><li>Résolution, avec la condition initiale.</li></ol></div>
+      ${demo([`> 1. Loi des mailles (maille orientée dans le sens de i) : E est dans le sens de la boucle (+) ; ${uR} et ${uC} sont dans le sens inverse (−).`, `E − ${uR} − ${uC} = 0`, `⟺ ${uC} + ${uR} = E`,
+        '> 2. Loi d\'Ohm et relation du condensateur :', `${uR} = R i`, `i = C ${dd(uC)}`, `> donc ${uR} = RC ${dd(uC)} :`, `${uC} + RC ${dd(uC)} = E`, '> on divise par RC :', `${dd(uC)} + ${fr(uC, 'RC')} = ${fr('E', 'RC')}`])}
       <div class="cle"><p><b class="cle-titre">Équation différentielle de la charge.</b></p>
         <p class="crs-formule">${dd(uC)} + ${fr(uC, 'τ')} = ${fr('E', 'τ')} &nbsp; avec &nbsp; τ = RC</p></div>
     </div>
@@ -58,11 +63,11 @@ function etape1(c_) {
       ${demo(['τ = RC', '= 1,0 × 10<sup>3</sup> × 220 × 10<sup>−6</sup>', '= 0,22 s', '> l\'équation s\'écrit :', `${dd(uC)} + ${fr(uC, '0,22')} = ${fr('12', '0,22')}`, `> soit ${dd(uC)} + 4,5 ${uC} = 55 (en unités SI).`])}`)}`);
   c_.aToi(carte, [
     { titre: 'Refais la démonstration', parties: [
-      { type: 'choix', q: 'Dans le circuit de charge, la loi des mailles s\'écrit :', melanger: false, colonne: true,
-        options: [o('ok', `${uC} + ${uR} = E`), o('0', `${uC} + ${uR} = 0`), o('moins', `${uC} − ${uR} = E`)], bonne: 'ok',
-        indices: { 0: 'Le générateur est dans la maille : la tension E est la somme des tensions des autres dipôles.', moins: `${uR} et ${uC} sont toutes deux fléchées en convention récepteur, dans le même sens autour de la maille : elles s'ajoutent.` },
-        solution: `<p>${uC} + ${uR} = E.</p>` },
-      { type: 'choix', q: 'On obtient l\'équation différentielle :', melanger: false, colonne: true,
+      { type: 'choix', q: 'Dans le circuit de charge, on fait le tour de la maille orientée. La loi des mailles s\'écrit :', melanger: false, colonne: true,
+        options: [o('ok', `E − ${uR} − ${uC} = 0`), o('0', `−${uR} − ${uC} = 0`), o('moins', `E − ${uR} + ${uC} = 0`)], bonne: 'ok',
+        indices: { 0: 'Le générateur est dans la maille : n\'oublie pas sa tension E.', moins: `La flèche de ${uC} est dans le sens inverse de la boucle : elle est comptée avec un signe −.` },
+        solution: `<p>E est dans le sens de la boucle, ${uR} et ${uC} dans le sens inverse : E − ${uR} − ${uC} = 0, soit ${uC} + ${uR} = E.</p>` },
+      { type: 'choix', q: `Avec ${uR} = R i et i = C ${dd(uC)}, on obtient l'équation différentielle :`, melanger: false, colonne: true,
         options: [o('ok', `${dd(uC)} + ${fr(uC, 'RC')} = ${fr('E', 'RC')}`), o('E', `${dd(uC)} + ${fr(uC, 'RC')} = E`), o('0', `${dd(uC)} + ${fr(uC, 'RC')} = 0`)], bonne: 'ok',
         indices: { E: 'On divise <b>les deux membres</b> par RC : E aussi.', 0: 'C\'est l\'équation de la décharge : ici, il y a le générateur.' },
         solution: demo([`${uC} + RC ${dd(uC)} = E`, `⟺ ${dd(uC)} + ${fr(uC, 'RC')} = ${fr('E', 'RC')}`]) }] },
@@ -74,10 +79,18 @@ function etape1(c_) {
 function etape2(c_) {
   const carte = c_.carte('2. La solution : u<sub>C</sub> = E(1 − e<sup>−t/τ</sup>)');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <p>Les solutions de ${dd(uC)} + ${fr(uC, 'τ')} = ${fr('E', 'τ')} sont de la forme :</p>
-      <p class="crs-formule">${uC} = A ${E_T} + E</p>
-      <p>Le terme constant est E : une solution constante a une dérivée nulle, donc ${fr(uC, 'τ')} = ${fr('E', 'τ')}, soit ${uC} = E. (En mathématiques, la solution de y′ = ay + b est y = A e<sup>at</sup> − ${fr('b', 'a')} : ici a = −${fr('1', 'τ')} et b = ${fr('E', 'τ')}, donc −${fr('b', 'a')} = E.)</p>
-      ${demo(['> condition initiale :', `${uC}(0) = A e<sup>0</sup> + E`, '= A + E', `> or ${uC}(0) = 0, donc A = −E :`, `${uC}(t) = −E ${E_T} + E`, `= E(1 − ${E_T})`])}
+      <p>3<sup>e</sup> étape : on cherche la fonction ${uC}(t) qui vérifie ${dd(uC)} + ${fr(uC, 'τ')} = ${fr('E', 'τ')}, avec ${uC}(0) = 0. Deux méthodes, qui donnent le même résultat.</p>
+      <div class="cle"><p><b class="cle-titre">Méthode mathématique : on identifie avec y′ = ay + b.</b></p>
+        ${demo(['> on isole la dérivée :', `${dd(uC)} = −${fr('1', 'RC')} ${uC} + ${fr('E', 'RC')}`, '> c\'est l\'équation y′ = ay + b (cours « Outils mathématiques »), avec :', `y = ${uC} ; a = −${fr('1', 'RC')} ; b = ${fr('E', 'RC')}`,
+          '> le terme constant des solutions vaut :', `−${fr('b', 'a')} = −${fr('E', 'RC')} × ${fr('RC', '−1')}`, '= E', '> les solutions sont y = A e<sup>ax</sup> − b/a ; la variable est ici t :', `${uC}(t) = A ${ex('−t/RC')} + E`, `= A ${E_T} + E`, '> (τ = RC)'])}</div>
+      <div class="cle"><p><b class="cle-titre">Méthode physique : solution homogène + solution particulière.</b> On écrit la solution comme une somme de deux termes :</p>
+        <p class="crs-formule">${uC} = u<sub>h</sub> + u<sub>p</sub></p>
+        <p><b>Solution homogène</b> u<sub>h</sub> : solution de l'équation sans second membre, ${dd('u<sub>h</sub>')} + ${fr('u<sub>h</sub>', 'τ')} = 0. On la cherche sous la forme d'une <b>exponentielle</b> u<sub>h</sub> = A e<sup>kt</sup>, A et k constantes :</p>
+        ${demo([`${dd('u<sub>h</sub>')} = k A e<sup>kt</sup>`, '> on remplace dans l\'équation sans second membre :', `k A e<sup>kt</sup> + ${fr('A e<sup>kt</sup>', 'τ')} = 0`, `⟺ A e<sup>kt</sup> × (k + ${fr('1', 'τ')}) = 0`, '> A e<sup>kt</sup> n\'est pas nul, donc :', `k = −${fr('1', 'τ')}`, '> d\'où :', `u<sub>h</sub> = A ${E_T}`])}
+        <p><b>Solution particulière</b> u<sub>p</sub> : on la cherche sous la forme d'une <b>constante</b> K (le régime permanent) ; sa dérivée est nulle :</p>
+        ${demo([`0 + ${fr('K', 'τ')} = ${fr('E', 'τ')}`, '⟺ K = E', '> donc u<sub>p</sub> = E et :', `${uC} = u<sub>h</sub> + u<sub>p</sub>`, `= A ${E_T} + E`])}</div>
+      <p>Les deux méthodes donnent ${uC} = A ${E_T} + E. La <b>condition initiale</b> donne A :</p>
+      ${demo([`${uC}(0) = A e<sup>0</sup> + E`, '= A + E', `> or ${uC}(0) = 0, donc A = −E :`, `${uC}(t) = −E ${E_T} + E`, `= E(1 − ${E_T})`])}
       <div class="cle"><p><b class="cle-titre">Charge d'un condensateur.</b></p>
         <p class="crs-formule">${uC}(t) = E(1 − ${E_T})</p>
         <p>${uC} part de 0 et tend vers E : c'est le <b>régime transitoire</b> ; quand ${uC} = E, plus rien ne change : <b>régime permanent</b> (i = 0).</p></div>
@@ -139,8 +152,8 @@ function etape3(c_) {
 
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p>Charge : loi des mailles <span class="crc-nobr">${uC} + R i = E</span> ; <span class="crc-nobr">${dd(uC)} + ${fr(uC, 'τ')} = ${fr('E', 'τ')}</span>, τ = RC.</p></div>
-    <div class="cle"><p>Solution : <span class="crc-nobr">${uC} = A ${E_T} + E</span> ; ${uC}(0) = 0 donne A = −E : <b class="crc-nobr">${uC}(t) = E(1 − ${E_T})</b>.</p></div>
+  c_.ajouter(carte, `<div class="cle"><p>Charge : 1. loi des mailles <span class="crc-nobr">E − ${uR} − ${uC} = 0</span> ; 2. <span class="crc-nobr">${uR} = R i = RC ${dd(uC)}</span> ; <span class="crc-nobr">${dd(uC)} + ${fr(uC, 'τ')} = ${fr('E', 'τ')}</span>, τ = RC.</p></div>
+    <div class="cle"><p>3. Résolution : par identification avec y′ = ay + b, ou par solution homogène A ${E_T} + solution particulière constante E. Solution : <span class="crc-nobr">${uC} = A ${E_T} + E</span> ; ${uC}(0) = 0 donne A = −E : <b class="crc-nobr">${uC}(t) = E(1 − ${E_T})</b>.</p></div>
     <div class="cle"><p>Régime transitoire (${uC} varie), puis régime permanent (${uC} = E, i = 0).</p></div>
     <div class="cle"><p>Interrupteur trois voies : position 1 charge, position 2 décharge ; en créneaux : charge quand e = E, décharge quand e = 0.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3c_cours.html">Cours : vérifier une solution →</a>

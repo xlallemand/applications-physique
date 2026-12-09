@@ -24,7 +24,8 @@
 <script>
 /* ============================================================
    Série du module 3 : 10 questions (valeurs tirées au hasard).
-   1. loi des mailles (charge ou décharge, schéma)     2. équation différentielle obtenue
+   1. loi des mailles (charge ou décharge, maille orientée), puis équation différentielle obtenue
+   2. valeur initiale et valeur quand t tend vers l'infini de u_C, à partir de sa formule
    3. vérifier A e^(−t/τ) + B : valeur de B            4. A avec la condition initiale
    5. τ = RC (conversions)                             6. τ lu avec la tangente à l'origine
    7. τ lu par la méthode des 63 % ou des 37 %         8. u_C(t) (charge ou décharge)
@@ -38,17 +39,27 @@ const r = (a, b) => a + Math.random() * (b - a);
 
 function mailles() {
   const charge = hasard([true, false]);
-  return { theme: 'Loi des mailles', enonce: CRC.schema(CRC.circuit(charge ? 'charge' : 'decharge', { E: true, i: true, uR: true, uC: true, charges: true, ferme: true }), { aria: charge ? 'Circuit de charge fléché' : 'Circuit de décharge fléché' }),
-    parties: [fq.choix('La loi des mailles s\'écrit :', [o('E', `${uC} + ${uR} = E`), o('0', `${uC} + ${uR} = 0`), o('m', `${uC} − ${uR} = 0`)], charge ? 'E' : '0', { melanger: false,
-      indice: charge ? 'Le générateur est dans la maille : E = somme des tensions des autres dipôles.' : 'Il n\'y a pas de générateur : la somme des tensions des dipôles, fléchées dans le même sens autour de la maille, est nulle.',
-      solution: `<p>${charge ? `${uC} + ${uR} = E` : `${uC} + ${uR} = 0`}.</p>` })] };
+  return { theme: 'Loi des mailles et équation différentielle', enonce: CRC.schema(CRC.circuit(charge ? 'charge' : 'decharge', { E: true, i: true, uR: true, uC: true, charges: true, ferme: true, maille: true }), { aria: (charge ? 'Circuit de charge fléché' : 'Circuit de décharge fléché') + ', maille orientée dans le sens horaire' }),
+    parties: [fq.choix('1. On fait le tour de la maille orientée. La loi des mailles s\'écrit :', [o('E', `E − ${uR} − ${uC} = 0`), o('0', `−${uR} − ${uC} = 0`), o('m', `${charge ? 'E ' : ''}− ${uR} + ${uC} = 0`)], charge ? 'E' : '0', { melanger: false,
+      indice: charge ? 'Le générateur est dans la maille : E est dans le sens de la boucle (+), u<sub>R</sub> et u<sub>C</sub> dans le sens inverse (−).' : 'Il n\'y a pas de générateur : u<sub>R</sub> et u<sub>C</sub> sont dans le sens inverse de la boucle (−).',
+      solution: `<p>${charge ? `E − ${uR} − ${uC} = 0, soit ${uC} + ${uR} = E` : `−${uR} − ${uC} = 0, soit ${uC} + ${uR} = 0`}.</p>` }),
+    fq.choix(`2. Avec la loi d'Ohm ${uR} = R i et i = C ${dd(uC)}, puis en divisant par RC = τ, on obtient :`, [o('E', `${dd(uC)} + ${fr(uC, 'τ')} = ${fr('E', 'τ')}`), o('0', `${dd(uC)} + ${fr(uC, 'τ')} = 0`), o('f', `${dd(uC)} + τ ${uC} = ${charge ? 'E τ' : '0'}`), o('e', `${dd(uC)} + ${fr(uC, 'τ')} = E`)], charge ? 'E' : '0', { melanger: false, colonne: true,
+      indice: `${uR} = R i = RC ${dd(uC)} ; on divise les deux membres par RC = τ : ${uC} est divisée par τ, et le second membre aussi.`,
+      solution: demo([`${uC} + RC ${dd(uC)} = ${charge ? 'E' : '0'}`, `⟺ ${dd(uC)} + ${fr(uC, 'τ')} = ${charge ? fr('E', 'τ') : '0'}`]) })] };
 }
-function equation() {
-  const charge = hasard([true, false]);
-  return { theme: 'Équation différentielle', enonce: `<p>La loi des mailles donne ${uC} + RC ${dd(uC)} = ${charge ? 'E' : '0'}.</p>`,
-    parties: [fq.choix('On divise par RC = τ. On obtient :', [o('E', `${dd(uC)} + ${fr(uC, 'τ')} = ${fr('E', 'τ')}`), o('0', `${dd(uC)} + ${fr(uC, 'τ')} = 0`), o('f', `${dd(uC)} + τ ${uC} = ${charge ? 'E τ' : '0'}`), o('e', `${dd(uC)} + ${fr(uC, 'τ')} = E`)], charge ? 'E' : '0', { melanger: false, colonne: true,
-      indice: 'On divise les deux membres par RC = τ : u<sub>C</sub> est divisée par τ, et le second membre aussi.',
-      solution: demo([`${uC} + τ ${dd(uC)} = ${charge ? 'E' : '0'}`, `⟺ ${dd(uC)} + ${fr(uC, 'τ')} = ${charge ? fr('E', 'τ') : '0'}`]) })] };
+// u_C(t) = B + A e^(−t/τ) : valeur en t = 0 (A + B) et quand t tend vers l'infini (B)
+function limites() {
+  const [B, A, tau] = hasard([[12, -12, 0.20], [9.0, -9.0, 1.5], [0, 6.0, 0.47], [0, 5.0, 2.0], [4.0, 8.0, 0.10], [9.0, -6.0, 3.3]]);
+  const signe = A < 0 ? '−' : '+', a = Math.abs(A);
+  const formule = B === 0 ? `${cs(A, 2)} ${E_T}` : B === -A ? `${cs(B, 2)} (1 − ${E_T})` : `${cs(B, 2)} ${signe} ${cs(a, 2)} ${E_T}`;
+  const enU0 = B === 0 ? `${cs(A, 2)} × e<sup>0</sup>` : B === -A ? `${cs(B, 2)} × (1 − e<sup>0</sup>)` : `${cs(B, 2)} ${signe} ${cs(a, 2)} × e<sup>0</sup>`;
+  return { theme: 'Valeurs initiale et finale', enonce: `<p>La tension aux bornes d'un condensateur s'écrit, en volts, avec τ = ${fmt(tau)} s :</p><p style="text-align:center"><span class="crc-nobr">${uC}(t) = ${formule}</span></p>`,
+    parties: [nb(`Que vaut ${uC} à t = 0 ?`, `${uC}(0) =`, A + B, 'V', { rel: null, tol: .01, calc: false, cs: null,
+        diag: v => (proche(v, B, .01) || (B === 0 && Math.abs(v) < .01) ? 'À t = 0, e<sup>0</sup> = 1 (et non 0).' : 'Remplace t par 0 : e<sup>0</sup> = 1.'),
+        solution: demo([`${uC}(0) = ${enU0}`, '> e<sup>0</sup> = 1 :', `${uC}(0) = ${fmt(A + B)} V`]) }),
+      nb(`Vers quelle valeur tend ${uC} quand t tend vers l'infini ?`, `${uC}(∞) =`, B, 'V', { rel: null, tol: .01, calc: false, cs: null,
+        diag: v => (proche(v, A + B, .01) ? 'C\'est la valeur à t = 0 : quand t tend vers l\'infini, e<sup>−t/τ</sup> tend vers 0.' : 'Quand t tend vers l\'infini, e<sup>−t/τ</sup> tend vers 0.'),
+        solution: demo([`> quand t tend vers l'infini, ${E_T} tend vers 0 :`, `${uC} tend vers ${fmt(B)} V`, B === 0 ? '> le condensateur se décharge complètement.' : '> c\'est la valeur du régime permanent.']) })] };
 }
 function constanteB() {
   const charge = hasard([true, false]), E = hasard([5.0, 6.0, 9.0, 12]);
@@ -138,9 +149,9 @@ function effet() {
 CRC.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 3 · QUESTIONS', titre: 'Charge et décharge',
-  intro: '<p class="er-contexte">Équation différentielle, solution à vérifier, A et B, temps caractéristique τ = RC (tangente, 63 %, 37 %, 5τ), date pour atteindre une tension. Les valeurs changent à chaque série.</p>',
-  questions: () => [mailles(), equation(), constanteB(), constanteA(), tauRC(), tangente(), pourcent(), tension(), date(), effet()],
-  revoir: { href: 'module_3a_cours.html', label: 'Revoir les cours' },
+  intro: '<p class="er-contexte">Équation différentielle, valeurs initiale et finale, solution à vérifier, A et B, temps caractéristique τ = RC (tangente, 63 %, 37 %, 5τ), date pour atteindre une tension. Les valeurs changent à chaque série.</p>',
+  questions: () => [mailles(), limites(), constanteB(), constanteA(), tauRC(), tangente(), pourcent(), tension(), date(), effet()],
+  revoir: { href: 'module_3_maths_cours.html', label: 'Revoir les cours' },
   suite: { href: 'module_4.html', label: 'Module 4 : exercices →' },
 });
 CRC.menu('module_3_questions');

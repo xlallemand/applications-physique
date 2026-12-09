@@ -3,10 +3,10 @@
    Figure : le montage (schéma MONTAGE : générateur E, interrupteur trois voies K ou générateur de tension
    en créneaux, résistance R, condensateur C, voie CH1 de l'oscilloscope aux bornes de C), avec les charges
    des armatures et le courant animés (points qui avancent dans le sens du courant, vitesse ∝ |i|),
-   et le graphique u_C(t) (en option u_R(t) et i(t), et e(t) en créneaux) qui se trace en direct.
+   et le graphique u_C(t) (et e(t) en créneaux) qui se trace en direct.
    Calcul : solution exacte de du_C/dt + u_C/τ = u_G/τ sur chaque phase,
      u_C(t) = u_f + (u_0 − u_f) e^(−t/τ), u_f = E (position 1) ou 0 (position 2) ;
-     u_R = u_G − u_C ; i = u_R / R. Créneaux : même solution, demi-période par demi-période.
+     i = (u_G − u_C) / R (courant animé). Créneaux : même solution, demi-période par demi-période.
    Interrupteur : on le touche sur le schéma (ou bouton « Basculer K ») ; chaque bascule démarre une nouvelle
    acquisition à t = 0, à partir de la tension du moment. Changer R, C ou E reprend la phase depuis son début :
    l'ancienne courbe reste en tirets pour comparer.
@@ -65,7 +65,7 @@
             ${CRC.reglage({ id: 'E', nom: 'Tension E', min: 1, max: 12, pas: .5, val: 5 })}
             <div data-a="blocF">${CRC.reglage({ id: 'f', nom: 'Fréquence f', min: 0, max: VF.length - 1, pas: 1, val: 3 })}</div></div>
           <span class="crc-lab">Courbes</span>
-          <div class="crc-ligne"><label class="crc-cocher"><input type="checkbox" data-c="uR"> <span>u<sub>R</sub>(t)</span></label><label class="crc-cocher"><input type="checkbox" data-c="i"> i(t)</label><label class="crc-cocher"><input type="checkbox" data-c="fant" checked> <span>courbe précédente</span></label></div>
+          <div class="crc-ligne"><label class="crc-cocher"><input type="checkbox" data-c="fant" checked> <span>courbe précédente</span></label></div>
           <span class="crc-lab">Mode « À trouver »</span>
           <div class="crc-seg" data-a="cache">${[['', 'Tout visible'], ['R', 'R inconnue'], ['C', 'C inconnue']].map(([k, n]) => `<button type="button" data-k="${k}" aria-pressed="${k === ''}">${n}</button>`).join('')}</div>
           <div data-a="trouver"></div>` },
@@ -86,7 +86,7 @@
 
     /* ---------- état ---------- */
     const st = { mode: 'inv', pos: 2, R: 1e4, C: 1e-5, E: 5, f: 1, enMarche: !CRC.reduit(), vit: 1, cache: '', cacheV: null,
-      opt: { uR: false, i: false, fant: true }, outils: { tan: false, hl: false, asy: false, v0: false, cinq: false }, pente: null, hl: null, s: 0 };
+      opt: { fant: true }, outils: { tan: false, hl: false, asy: false, v0: false, cinq: false }, pente: null, hl: null, s: 0 };
     let acq = null, fantome = null;
     const tau = () => st.R * st.C;
     // nouvelle acquisition (interrupteur trois voies) : à partir de u0, vers uf
@@ -267,10 +267,10 @@
       if (!W || !H || !acq) return;
       const a = acq, fen = a.fen, Emax = Math.max(a.E, fantome ? fantome.E : 0);
       const pasY = Emax <= 3 ? .5 : Emax <= 6 ? 1 : 2, yMax = Math.ceil(Emax * 1.12 / pasY) * pasY;
-      // partie négative seulement si u_R ou i deviennent négatives (décharge)
-      const neg = (st.opt.uR || st.opt.i) && (a.cren || a.uf < a.u0 - 1e-9), yMin = neg ? -yMax : 0;
+      // seule u_C est tracée : jamais négative
+      const yMin = 0;
       const ms = fen < 1.5, eT = ms ? 1e3 : 1;
-      const mg = 40, md = st.opt.i ? 44 : 16, mh = 18, mb = 26;
+      const mg = 40, md = 16, mh = 18, mb = 26;
       const X = t => mg + t / fen * (W - mg - md), Y = u => H - mb - (u - yMin) / (yMax - yMin) * (H - mb - mh);
       G = { X, Y, fen, yMin, yMax, mg, md, mh, mb, W, H, t: x => (x - mg) / (W - mg - md) * fen, u: y => yMin + (H - mb - y) / (H - mb - mh) * (yMax - yMin) };
       let s = `<rect x="0" y="0" width="${W}" height="${H}" fill="#fff" rx="10"/>`;
@@ -281,11 +281,6 @@
       s += CRC.fl(X(0), Y(0), X(fen) + 10, Y(0), ENCRE, { ep: 1.3, lt: 7 }) + CRC.fl(X(0), Y(yMin), X(0), Y(yMax) - 8, ENCRE, { ep: 1.3, lt: 7 });
       for (let k = 1; k <= nX; k++) s += txt(X(k * a.pas), Y(0) + (yMin < 0 ? 13 : 14), fmt(+(k * a.pas * eT).toPrecision(3)), { t: 10.5, a: 'middle' });
       s += txt(X(fen), Y(0) - 6, ms ? 't (ms)' : 't (s)', { t: 11, a: 'end', g: 800, c: ENCRE }) + txt(X(0) + 6, Y(yMax) - 4, 'u (V)', { t: 11, g: 800, c: ENCRE });
-      // échelle de i à droite : i = u / R (même courbe que u_R, en mA)
-      if (st.opt.i) {
-        s += txt(W - 4, Y(yMax) - 4, 'i (mA)', { t: 11, g: 800, c: COUL.i, a: 'end' });
-        for (let v = yMin; v <= yMax + 1e-9; v += pasY) if (Math.abs(v) > 1e-9) s += txt(W - 4, Y(v) + 4, fmt(+(v / a.R * 1e3).toPrecision(2)), { t: 10, c: COUL.i, a: 'end' });
-      }
       // courbes
       const trace = (f, de, a2, coul, o) => {
         let d = ''; const n = 300;
@@ -295,16 +290,12 @@
       const tf = Math.min(a.t, fen);
       if (fantome && st.opt.fant) s += trace(t => uC(fantome, t), 0, Math.min(fen, fantome.fen * 3), ENCRE3, { ep: 1.8, tirets: '6 4' });
       if (a.cren) s += trace(t => uG(a, t), 0, tf, COUL.E, { ep: 1.6, tirets: '5 3' });
-      if (st.opt.uR) s += trace(t => uG(a, t) - uC(a, t), 0, tf, COUL.uR, { ep: 2 });
-      if (st.opt.i) s += trace(t => iDe(a, t) * a.R, 0, tf, COUL.i, { ep: 1.8, tirets: '2 3' });
       s += trace(t => uC(a, t), 0, tf, COUL.uC, { ep: 2.6 });
       // légende
       let lx = X(0) + 10;
       const leg = (t, c) => { const r = etiq(lx, Y(yMax) + 14, t, { t: 11, g: 800, c }); lx += 52; return r; };
       s += leg(ind('u', 'C'), COUL.uC);
       if (a.cren) s += leg('e(t)', COUL.E);
-      if (st.opt.uR) s += leg(ind('u', 'R'), COUL.uR);
-      if (st.opt.i) s += leg('i', COUL.i);
       // outils de lecture (interrupteur trois voies)
       if (!a.cren) s += outils(a);
       box.innerHTML = `<svg class="crc-sim-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Graphique de u_C en fonction du temps" font-family="${POLICE}">${s}</svg>`;

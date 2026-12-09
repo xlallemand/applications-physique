@@ -40,6 +40,14 @@
   const EXP = ex('−t/(RC)'), EXPT = ex('−t/τ');
   const EQ_C = `${dd(uC)} + ${fr(uC, 'RC')} = ${fr('E', 'RC')}`;
   const EQ_D = `${dd(uC)} + ${fr(uC, 'RC')} = 0`;
+  // établir l'équation différentielle : 1. loi des mailles (maille orientée dans le sens de i) ;
+  // 2. loi d'Ohm et relation du condensateur ; 3. mise en forme
+  const ETAPES_C = ['> 1. Loi des mailles (maille orientée dans le sens de i) : E est dans le sens de la boucle (+), ' + uR + ' et ' + uC + ' sont dans le sens inverse (−).',
+    `E − ${uR} − ${uC} = 0`, '> 2. Loi d\'Ohm et relation du condensateur :', `${uR} = R i`, `i = C ${dd(uC)}`, '> donc :', `E − RC ${dd(uC)} − ${uC} = 0`,
+    '> 3. On divise par RC et on regroupe les termes en ' + uC + ' à gauche :', EQ_C];
+  const ETAPES_D = ['> 1. Loi des mailles (maille orientée dans le sens de i) : ' + uR + ' et ' + uC + ' sont dans le sens inverse de la boucle (−).',
+    `−${uR} − ${uC} = 0`, `⟺ ${uC} + ${uR} = 0`, '> 2. Loi d\'Ohm et relation du condensateur :', `${uR} = R i`, `i = C ${dd(uC)}`, '> donc :', `${uC} + RC ${dd(uC)} = 0`,
+    '> 3. On divise par RC :', EQ_D];
   const P = (v, u) => `${v} ${u}`;
 
   /* Question complexe : un champ, « Valider », et « Je ne sais pas par où commencer »
@@ -434,7 +442,7 @@
       contexte: `<p>Un condensateur préalablement déchargé est placé en série avec un conducteur ohmique. À t = 0 s, l'interrupteur est fermé.</p>${schema(charge({ E: true, i: true, uR: true, uC: true }), 'Circuit de charge : générateur E, résistance R, condensateur C, interrupteur K')}`,
       parties: [
         choix(`1. Utiliser la loi des mailles pour établir une relation entre les tensions ${uC}, ${uR} et E.`, [['a', `E = ${uC} + ${uR}`], ['b', `E = ${uC} − ${uR}`], ['c', `${uC} + ${uR} + E = 0`]], 'a',
-          `<p>Dans la maille, la tension du générateur est égale à la somme des tensions des récepteurs :</p>${demo([`E = ${uR} + ${uC}`])}`, { melanger: false }),
+          `${schema(charge({ E: true, i: true, uR: true, uC: true, ferme: true, maille: true }), 'Circuit de charge fléché, maille orientée dans le sens horaire')}${demo([`> On fait le tour de la maille : E est dans le sens de la boucle (+), ${uR} et ${uC} sont dans le sens inverse (−).`, `E − ${uR} − ${uC} = 0`, `⟺ E = ${uC} + ${uR}`])}`, { melanger: false }),
         choix(`2. Remplacer la tension ${uR} en utilisant la loi d'Ohm.`, [['a', `E = ${uC} + R i`], ['b', `E = ${uC} + ${fr('R', 'i')}`], ['c', `E = ${uC} + R ${uC}`]], 'a',
           demo([`${uR} = R i`, `donc E = ${uC} + R i`]), { melanger: false }),
         choix(`3. Sachant que i = C × ${dd(uC)}, trouver l'équation différentielle vérifiée par la tension ${uC}.`, [['a', EQ_C], ['b', EQ_D], ['c', `${dd(uC)} + RC ${uC} = E`]], 'a',
@@ -450,9 +458,9 @@
             ['b', `<span style="display:block;width:220px">${schema(dechargeFaux(), 'Décharge : u_R fléchée dans le sens de i')}</span>`]], 'a',
           '<p>En convention récepteur, la flèche de la tension est opposée au sens de i, pour R comme pour C : schéma <b>a</b>.</p>', { melanger: false, colonne: false }),
         choix(`2. Établir une relation entre la tension ${uC} aux bornes du condensateur et la tension ${uR} aux bornes du conducteur ohmique.`, [['a', `${uC} + ${uR} = 0`], ['b', `${uC} = ${uR}`], ['c', `${uC} + ${uR} = E`]], 'a',
-          '<p>Il n\'y a pas de générateur dans la maille :</p>' + demo([`${uC} + ${uR} = 0`]), { melanger: false }),
+          schema(decharge({ i: true, uR: true, uC: true, ferme: true, maille: true }), 'Circuit de décharge fléché, maille orientée dans le sens horaire') + demo([`> On fait le tour de la maille : ${uR} et ${uC} sont dans le sens inverse de la boucle (−).`, `−${uR} − ${uC} = 0`, `⟺ ${uC} + ${uR} = 0`]), { melanger: false }),
         choix(`3. En déduire l'équation différentielle vérifiée par la tension ${uC}.`, [['a', EQ_D], ['b', EQ_C], ['c', `${dd(uC)} − ${fr(uC, 'RC')} = 0`]], 'a',
-          demo([`${uC} + R i = 0`, `${uC} + RC ${dd(uC)} = 0`, '> on divise par RC :', EQ_D]), { melanger: false }),
+          demo(ETAPES_D), { melanger: false }),
       ] },
 
     /* ---------- Exercice 9 ---------- */
@@ -484,7 +492,7 @@
         choix('2. b. Même question lorsque le condensateur sera totalement chargé.', [['E', `${uC} = E`], ['0', `${uC} = 0`], ['2E', `${uC} = 2E`]], 'E',
           `<p>Totalement chargé, i = 0, donc ${uR} = Ri = 0 et ${uC} = E − ${uR} = E.</p>`, { melanger: false }),
         choix(`3. Établir l'équation différentielle vérifiée par ${uC}(t).`, [['a', EQ_C], ['b', EQ_D], ['c', `${dd(uC)} + RC ${uC} = E`]], 'a',
-          demo([`E = ${uR} + ${uC}`, `E = RC ${dd(uC)} + ${uC}`, '> on divise par RC :', EQ_C]), { melanger: false }),
+          demo(ETAPES_C), { melanger: false }),
         choix(`4. La solution s'écrit ${uC}(t) = A + B ${EXP}. Déterminer A et B avec les valeurs de ${uC} à l'instant initial et lorsque le condensateur est totalement chargé.`,
           [['a', 'A = E et B = −E'], ['b', 'A = −E et B = E'], ['c', 'A = E et B = E'], ['d', 'A = 0 et B = E']], 'a',
           demo([`> quand t → ∞, ${EXP} → 0 :`, `${uC} → A`, 'donc A = E', `> à t = 0, e<sup>0</sup> = 1 :`, `${uC}(0) = A + B = 0`, 'donc B = −A = −E', `${uC}(t) = E − E ${EXP}`]) +
@@ -538,7 +546,7 @@
         choix('1. a. Rappeler les relations entre u<sub>C</sub> et i et entre u<sub>R</sub> et i.', [['a', `i = C ${dd(uC)} et ${uR} = R i`], ['b', `i = C ${uC} et ${uR} = ${fr('i', 'R')}`], ['c', `i = ${fr('1', 'C')} ${dd(uC)} et ${uR} = R i`]], 'a',
           demo(['i = dq/dt', `= C ${dd(uC)}`, `${uR} = R i`]), { melanger: false }),
         choix('1. b. En déduire l\'équation différentielle vérifiée par u<sub>C</sub>(t).', [['a', EQ_D], ['b', EQ_C], ['c', `${dd(uC)} − ${fr(uC, 'RC')} = 0`]], 'a',
-          demo([`${uC} + ${uR} = 0`, `${uC} + RC ${dd(uC)} = 0`, EQ_D]), { melanger: false }),
+          demo(ETAPES_D), { melanger: false }),
         choix(`2. Montrer que u<sub>C</sub>(t) = E ${EXP} est solution : que vaut ${dd(uC)} ?`, [['a', `−${fr('E', 'RC')} ${EXP}`], ['b', `${fr('E', 'RC')} ${EXP}`], ['c', `−E ${EXP}`]], 'a',
           demo([`${dd(uC)} = −${fr('E', 'RC')} ${EXP}`, '> dans l\'équation :', `−${fr('E', 'RC')} ${EXP} + ${fr('E ' + EXP, 'RC')}`, '= 0']) + '<p>L\'équation est vérifiée : c\'est bien une solution.</p>', { melanger: false }),
         choix('3. a. Vers quelle limite tend u<sub>C</sub>(t) lorsque t tend vers l\'infini ?', [['0', '0'], ['E', 'E'], ['inf', 'l\'infini']], '0',
@@ -557,7 +565,7 @@
         choix('1. Sur quelle position faut-il placer l\'interrupteur pour que le condensateur se charge ?', [['1', 'position 1'], ['2', 'position 2']], '1',
           '<p>En position 1, la batterie (E) et R sont en série avec le condensateur : il se charge.</p>', { melanger: false }),
         choix('2. Établir l\'équation différentielle vérifiée par la tension u<sub>C</sub> aux bornes du condensateur lors de sa charge.', [['a', EQ_C], ['b', EQ_D], ['c', `${dd(uC)} + RC ${uC} = E`]], 'a',
-          demo([`E = ${uR} + ${uC}`, `E = RC ${dd(uC)} + ${uC}`, EQ_C]), { melanger: false }),
+          demo(ETAPES_C), { melanger: false }),
         choix(`3. Résoudre l'équation : la solution s'écrit ${uC} = A ${EXPT} + E, avec ${uC}(0) = 0. Que vaut A ?`, [['a', 'A = −E'], ['b', 'A = E'], ['c', 'A = 0']], 'a',
           demo([`${uC}(0) = A × e<sup>0</sup> + E`, '= A + E', '= 0', 'donc A = −E', `${uC} = E × (1 − ${EXPT})`]), { melanger: false }),
         choix('4. Schématiser le circuit correspondant à la décharge du condensateur : quels dipôles forment la maille ?', [['a', 'le condensateur et la lampe L (position 2)'], ['b', 'le condensateur, la batterie et R'], ['c', 'la batterie et la lampe']], 'a',
@@ -579,7 +587,7 @@
           correction: demo(['τ = RC', '= 1,0 × 10<sup>6</sup> × 22 × 10<sup>−6</sup>', '= 22 s', `u<sub>ref</sub> = E (1 − ${EXPT})`, `${EXPT} = 1 − u<sub>ref</sub> / E`, '−t / τ = ln(1 − u<sub>ref</sub> / E)', 't = −τ ln(1 − u<sub>ref</sub> / E)', '= −22 × ln(1 − 5,0 / 6,0)', `≈ ${fmt(E16.dt, 0)} s`]),
           etapes: [
             choix('<b>Énoncé détaillé.</b> 1. Déterminer l\'équation différentielle vérifiée par la tension u<sub>C</sub> aux bornes du condensateur.', [['a', EQ_C], ['b', EQ_D]], 'a',
-              demo([`E = ${uR} + ${uC}`, `E = RC ${dd(uC)} + ${uC}`, EQ_C]), { melanger: false }),
+              demo(ETAPES_C), { melanger: false }),
             choix(`2. Montrer que la tension u<sub>C</sub> vérifie u<sub>C</sub> = E × (1 − ${EXPT}) : quelle condition initiale utilise-t-on ?`, [['a', 'u<sub>C</sub>(0) = 0 : K était fermé, le condensateur est déchargé'], ['b', 'u<sub>C</sub>(0) = E']], 'a',
               demo([`> solution : ${uC} = A ${EXPT} + E`, `${uC}(0) = A + E = 0`, 'donc A = −E', `${uC} = E × (1 − ${EXPT})`]), { melanger: false, colonne: true }),
             nombre('3. Calcule le temps caractéristique τ.', 'τ =', E16.tau, 's', demo(['τ = RC', '= 1,0 × 10<sup>6</sup> × 22 × 10<sup>−6</sup>', '= 22 s'])),
@@ -597,7 +605,7 @@
       parties: [
         choix(`1. Montrer que l'équation différentielle vérifiée par la tension aux bornes du condensateur peut s'écrire r × C × ${dd(uC)} + ${uC} = E : quelle loi des mailles faut-il écrire ?`,
           [['a', `E = r i + ${uC}`], ['b', `E = ${uC} − r i`], ['c', `E = r i`]], 'a',
-          demo([`E = r i + ${uC}`, `> avec i = C ${dd(uC)} :`, `E = r C ${dd(uC)} + ${uC}`]), { melanger: false }),
+          demo(['> 1. Loi des mailles (maille orientée dans le sens de i) : E est dans le sens de la boucle (+) ; la tension r i de la résistance interne et ' + uC + ' sont dans le sens inverse (−).', `E − r i − ${uC} = 0`, `⟺ E = r i + ${uC}`, `> 2. Relation du condensateur : i = C ${dd(uC)}`, `E = r C ${dd(uC)} + ${uC}`]), { melanger: false }),
         nombre(`2. La solution de cette équation différentielle est ${uC} = E × (1 − ${EXPT}). En déduire graphiquement E.`, 'E =', E17.E, 'V',
           `<p>Quand t → ∞, ${uC} → E : E est la valeur de l'asymptote, <b>E = 1 400 V</b>.</p>`, { rel: .03, calc: false, cs: null, affiche: '1 400' }),
         nombre('3. Déterminer le temps caractéristique de cette charge.', 'τ =', E17.tau, 's',
@@ -625,11 +633,11 @@
         choix(`1.2. Établir l'expression de l'intensité i(t) du courant circulant dans le circuit en fonction de C et de ${dd(uC)}.`, [['a', `i(t) = C ${dd(uC)}`], ['b', `i(t) = ${fr('1', 'C')} ${dd(uC)}`], ['c', `i(t) = C ${uC}`]], 'a',
           demo([`i(t) = ${fr('dq', 'dt')}`, `= ${fr('d(C ' + uC + ')', 'dt')}`, `= C ${dd(uC)}`, '> car C est une constante']), { melanger: false }),
         choix(`1.3.1. À t = 0, u<sub>G</sub>(t) passe de 0 V à E ; le condensateur est initialement déchargé. Établir l'équation différentielle vérifiée par ${uC}(t) lorsque u<sub>G</sub>(t) = E.`, [['a', EQ_C], ['b', EQ_D], ['c', `${dd(uC)} + RC ${uC} = E`]], 'a',
-          demo(['> loi des mailles :', `E = ${uC} + ${uR}`, '> loi d\'Ohm :', `${uR} = R i`, `= RC ${dd(uC)}`, `E = ${uC} + RC ${dd(uC)}`, '> on divise par RC :', EQ_C]), { melanger: false }),
+          demo(ETAPES_C), { melanger: false }),
         choix(`1.3.2. Vérifier que ${uC}(t) = E (1 − ${EXP}) est solution de l'équation différentielle. Que vaut ${dd(uC)} + ${fr(uC, 'RC')} ?`, [['a', fr('E', 'RC')], ['b', '0'], ['c', `${fr('E', 'RC')} ${EXP}`]], 'a',
           demo([`${dd(uC)} = ${fr('E', 'RC')} ${EXP}`, `${fr(uC, 'RC')} = ${fr('E', 'RC')} − ${fr('E', 'RC')} ${EXP}`, `${dd(uC)} + ${fr(uC, 'RC')} = ${fr('E', 'RC')}`]) + '<p>On retrouve l\'équation différentielle : c\'est bien une solution.</p>', { melanger: false }),
         choix(`1.3.3. À partir de l'expression de ${uC}(t), montrer que ${uR}(t) = E ${EXP}. Quelle relation utilise-t-on ?`, [['a', `${uR} = E − ${uC}`], ['b', `${uR} = ${uC} − E`], ['c', `${uR} = R C ${uC}`]], 'a',
-          demo([`${uR} = E − ${uC}`, `= E − E (1 − ${EXP})`, `= E ${EXP}`]), { melanger: false }),
+          demo(['> Loi des mailles :', `E − ${uR} − ${uC} = 0`, `⟺ ${uR} = E − ${uC}`, `= E − E (1 − ${EXP})`, `= E ${EXP}`]), { melanger: false }),
         grille('1.4. Associer les courbes 1 et 2 de la figure 2 aux tensions u<sub>C</sub>(t) et u<sub>R</sub>(t).', [{ id: '1', label: 'Courbe 1', bonne: 'R' }, { id: '2', label: 'Courbe 2', bonne: 'C' }], [['C', 'u<sub>C</sub>(t)'], ['R', 'u<sub>R</sub>(t)']],
           '<p>La courbe 1 décroît de 5 V à 0 : u<sub>R</sub>(0) = E et u<sub>R</sub>(∞) = 0, c\'est <b>u<sub>R</sub></b>. La courbe 2 croît de 0 à 5 V : u<sub>C</sub>(0) = 0 et u<sub>C</sub>(∞) = E, c\'est <b>u<sub>C</sub></b>.</p>'),
         nombre('1.5. Les tensions ont été simulées avec C = 1 µF. Estimer la valeur de la résistance R. Calcule d\'abord la tension u<sub>C</sub>(τ).', 'u<sub>C</sub>(τ) =', EA.u63, 'V',

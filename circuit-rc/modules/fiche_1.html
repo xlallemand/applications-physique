@@ -32,7 +32,7 @@ document.getElementById('fiche').innerHTML = `
 
   <section class="er-card" id="conventions">
     <h3 class="cours-titre">Conventions</h3>
-    <div class="cle"><p><b>Générateur</b> : u et i de même sens (pour le générateur). <b>Récepteur</b> : u et i de sens opposés (pour les autres dipôles). Puissance p = u i ; résistance : <span class="crc-nobr">${uR} = R i</span>.</p></div>
+    <div class="cle"><p><b>Générateur</b> : u et i de même sens (pour le générateur). <b>Récepteur</b> : u et i de sens opposés (pour les autres dipôles). Puissance p = u i ; loi d'Ohm : <span class="crc-nobr">${uR} = R i</span>.</p></div>
     <div class="crc-schemas">
       <div><p class="crc-legende">Convention récepteur</p>${CRC.schema(CRC.dipole('resistance', 'recepteur', { u: 'u_R' }), { aria: 'Convention récepteur' })}</div>
       <div><p class="crc-legende">Convention générateur</p>${CRC.schema(CRC.dipole('source', 'generateur', { u: 'E', nom: 'G' }), { aria: 'Convention générateur' })}</div></div>
@@ -40,10 +40,11 @@ document.getElementById('fiche').innerHTML = `
 
   <section class="er-card" id="ordre">
     <h3 class="cours-titre">L'ordre à suivre</h3>
-    <div class="cle"><ol class="er-liste"><li>i au générateur (convention générateur) ;</li><li>intensités dans chaque branche (loi des nœuds) ;</li><li>tensions de chaque dipôle (convention récepteur) ;</li><li>lois des mailles.</li></ol>
-      <p>Loi des nœuds : somme des intensités qui arrivent = somme de celles qui partent. Loi des mailles : la tension entre deux points ne dépend pas du chemin.</p></div>
-    ${CRC.schema(CRC.circuit('charge', { E: true, i: true, uR: true, uC: true, ferme: true }), { aria: 'Circuit de charge fléché : E = u_R + u_C' })}
-    <p style="text-align:center"><b>E = ${uR} + ${uC}</b></p>
+    <div class="cle"><ol class="er-liste"><li>i au générateur (convention générateur) ;</li><li>intensités dans chaque branche (loi des nœuds) ;</li><li>tensions de chaque dipôle (convention récepteur) ;</li><li>mailles orientées et lois des mailles.</li></ol>
+      <p>Loi des nœuds : somme des intensités qui arrivent = somme de celles qui partent.</p>
+      <p>Loi des mailles : on dessine une boucle orientée dans la maille et on fait le tour ; chaque tension rencontrée est comptée <b>+</b> si sa flèche est dans le sens de la boucle, <b>−</b> sinon. <b>La somme est nulle.</b></p></div>
+    ${CRC.schema(CRC.circuit('charge', { E: true, i: true, uR: true, uC: true, ferme: true, maille: true }), { aria: 'Circuit de charge fléché, maille orientée dans le sens horaire : E − u_R − u_C = 0' })}
+    <p style="text-align:center"><b>E − ${uR} − ${uC} = 0</b></p>
     <div class="cle"><p>Ampèremètre en série ; voltmètre et oscilloscope en dérivation ; une intensité se visualise par la tension aux bornes d'une résistance.</p></div>
   </section>
 
