@@ -1202,7 +1202,7 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
       <div class="prg-t"><h2>${P.nom}</h2><span>${dispo} chapitres disponibles sur ${total}</span>
         <span class="prg-leg"><span><i style="background:var(--ink-3)"></i>pas commencé</span><span><i style="background:var(--encours)"></i>commencé</span><span><i style="background:var(--success)"></i>terminé</span></span></div>` +
       (cs.length ? `
-      <table class="prg"><thead><tr><th>N°</th><th>Chapitre</th><th>Domaine</th><th>Avancement</th><th>Simulateurs</th><th aria-label="Ouvrir"></th></tr></thead><tbody>${lignes}</tbody></table>
+      <table class="prg"><thead><tr><th>N°</th><th>Chapitre</th><th>Domaine</th><th>Avancement</th><th>Liens annexes</th><th aria-label="Ouvrir"></th></tr></thead><tbody>${lignes}</tbody></table>
       <div class="prg-cartes">${cartes}</div>`
       : `<div class="vide"><p>${ACC.mots().length ? 'Aucun chapitre pour cette recherche.' : 'Aucun chapitre pour ce choix.'}</p><button type="button" class="btn-small" id="vider">Tout afficher</button></div>`);
     const v = document.getElementById('vider');
