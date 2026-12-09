@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : fiche récapitulative — Circuit RC</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="crc.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/montage.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="crc.js"></script>
+<script src="../../assets/montage.js"></script>
+<script src="figures.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 3 : une section par sous-module de cours (ancres du PLAN) */
+const { fr, dd, ex, uC } = CRC;
+const E_T = ex('−t/τ');
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 3 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Charge et décharge d'un condensateur</h2></div>
+
+  <section class="er-card" id="decharge">
+    <h3 class="cours-titre">Décharge</h3>
+    <div class="cle"><p>Méthode : 1. loi des mailles ; 2. i = C ${dd(uC)} ; 3. résolution avec la condition initiale.</p>
+      <p><span class="crc-nobr">${uC} + RC ${dd(uC)} = 0</span> ⟺ <span class="crc-nobr">${dd(uC)} + ${fr(uC, 'τ')} = 0</span>, τ = RC (en s).</p>
+      <p class="som-formule">${uC}(t) = E ${E_T}</p></div>
+    ${CRC.schema(CRC.circuit('decharge', { i: true, uR: true, uC: true, charges: true, ferme: true }), { aria: 'Circuit de décharge fléché' })}
+  </section>
+
+  <section class="er-card" id="charge">
+    <h3 class="cours-titre">Charge</h3>
+    <div class="cle"><p><span class="crc-nobr">${uC} + RC ${dd(uC)} = E</span> ⟺ <span class="crc-nobr">${dd(uC)} + ${fr(uC, 'τ')} = ${fr('E', 'τ')}</span> ; solution <span class="crc-nobr">${uC} = A ${E_T} + E</span>, ${uC}(0) = 0 ⟹ A = −E.</p>
+      <p class="som-formule">${uC}(t) = E(1 − ${E_T})</p>
+      <p>Régime transitoire, puis régime permanent (${uC} = E, i = 0). Interrupteur trois voies : 1 charge, 2 décharge ; tension en créneaux : charge quand e = E, décharge quand e = 0.</p></div>
+  </section>
+
+  <section class="er-card" id="verifier">
+    <h3 class="cours-titre">Vérifier qu'une expression est solution</h3>
+    <div class="cle"><p><span class="crc-nobr">${fr('d', 'dt')}(A ${E_T} + B) = −${fr('A', 'τ')} ${E_T}</span>. On remplace dans l'équation : les termes en ${E_T} s'annulent, le terme constant donne B ; ${uC}(0) donne A.</p>
+      <p>Charge : B = E, A = −E. Décharge : B = 0, A = E.</p></div>
+  </section>
+
+  <section class="er-card" id="tau">
+    <h3 class="cours-titre">Temps caractéristique τ = RC</h3>
+    <div class="cle"><p>La tangente à l'origine coupe l'asymptote ${uC} = E (charge) ou l'axe des temps (décharge) en t = τ.</p>
+      <p>À t = τ : ${uC} = 0,63 E (charge), 0,37 E (décharge). Au bout de 5τ : plus de 99 %, régime permanent.</p></div>
+    <div class="crc-schemas"><div>${CRC.courbeCharge({ tangente: true, pourcent: 63, cinq: true })}</div><div>${CRC.courbeDecharge({ tangente: true, pourcent: 37 })}</div></div>
+  </section>
+
+  <section class="er-card" id="date">
+    <h3 class="cours-titre">Date pour atteindre une tension</h3>
+    <div class="cle"><p>On isole l'exponentielle, on applique ln aux deux membres (ln(e<sup>a</sup>) = a), puis on isole t :</p>
+      <p>Décharge : <b class="crc-nobr">t = −τ ln(${uC}/E)</b> ; charge : <b class="crc-nobr">t = −τ ln(1 − ${uC}/E)</b>.</p></div>
+  </section>
+
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_3a_cours.html">Revoir le cours</a>
+    <a class="btn-primary" style="text-decoration:none" href="module_3_questions.html">Questions sur la charge et la décharge</a></div>`;
+CRC.menu('fiche_3');
+</script>
+</body>
+</html>

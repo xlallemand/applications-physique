@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : fiche récapitulative — Circuit RC</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="crc.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/montage.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="crc.js"></script>
+<script src="../../assets/montage.js"></script>
+<script src="figures.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 2 : une section par sous-module de cours (ancres du PLAN) */
+const { fr, dd, uC } = CRC;
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 2 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Le condensateur et les capteurs capacitifs</h2></div>
+
+  <section class="er-card" id="condensateur">
+    <h3 class="cours-titre">Le condensateur : trois choses à retenir</h3>
+    <div class="cle"><p><b>1. Le schéma</b> : deux armatures conductrices séparées par un isolant, charges q et −q ; <b>+q sur l'armature où arrive i</b> ; i et ${uC} de sens opposés (convention récepteur).</p></div>
+    ${CRC.schema(CRC.circuit('charge', { E: true, i: true, uC: true, charges: true, ferme: true }), { aria: 'Condensateur : i arrive sur l\'armature +q, u_C pointe vers elle' })}
+    <div class="cle"><p class="som-formule">q = C ${uC}</p><p><b>2.</b> « Q = Cu » : C, capacité en farads (F) ; capacités usuelles du nF au µF.</p></div>
+    <div class="cle"><p class="som-formule">i = ${dd('q')} = C ${dd(uC)}</p><p><b>3. À savoir retrouver.</b> En régime continu (${uC} constante), i = 0 : interrupteur ouvert.</p></div>
+  </section>
+
+  <section class="er-card" id="capteurs">
+    <h3 class="cours-titre">Capteurs capacitifs</h3>
+    <div class="cle"><p class="som-formule">C = ${fr('ε S', 'ℓ')}</p><p>(fournie) S : surface des armatures, ℓ : distance entre elles, ε : permittivité de l'isolant. S × 2 ⟹ C × 2 ; ℓ × 2 ⟹ C ÷ 2.</p></div>
+    <div class="cle"><p>La grandeur mesurée change S, ℓ ou ε : remplissage d'une cuve (ε), écran tactile (le doigt modifie la capacité d'un nœud de la grille), clavier, déplacement, pression (ℓ), humidité (ε). Le circuit de mesure en déduit C par τ = RC.</p></div>
+  </section>
+
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_2a_cours.html">Revoir le cours</a>
+    <a class="btn-primary" style="text-decoration:none" href="module_2_questions.html">Questions sur le condensateur</a></div>`;
+CRC.menu('fiche_2');
+</script>
+</body>
+</html>

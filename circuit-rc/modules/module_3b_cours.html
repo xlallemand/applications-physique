@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : charge d'un condensateur — Circuit RC</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="crc.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<link rel="stylesheet" href="../../assets/montage.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="crc.js"></script>
+<script src="../../assets/montage.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 3 · COURS 2 / 5</span>
+    <h2 class="er-titre">Charge d'un condensateur</h2>
+    <p class="er-contexte">Un condensateur déchargé est relié à un générateur de tension E à travers une résistance R. Même méthode que pour la décharge : <b>loi des mailles</b>, <b>équation différentielle</b>, <b>résolution</b>.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 3b : charge d'un condensateur.
+   1. Équation différentielle : u_C + R i = E ⟹ du_C/dt + u_C/τ = E/τ ;
+      « À toi » : loi des mailles, équation obtenue.
+   2. Solution : u_C = A e^(−t/τ) + E (la solution constante vérifie u/τ = E/τ) ; u_C(0) = 0 ⟹ A = −E ;
+      u_C = E(1 − e^(−t/τ)), régimes transitoire et permanent ; i = (E/R) e^(−t/τ).
+      Correction du cours papier : la solution de y′ = ay + b est y = A e^(at) − b/a (et non + b/a).
+      « À toi » : A, calcul de u_C(t).
+   3. Charge et décharge dans un même circuit : interrupteur trois voies, générateur de tension en créneaux ;
+      « À toi » : position de l'interrupteur, valeurs de u_C.
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { fr, o, demo, fmt, cs, proche, CALC, uC, uR, dd, ex, COUL } = CRC;
+const c = h => `<span class="c">${h}</span>`;
+const E_T = ex('−t/τ');
+
+/* ---------- 1. Équation différentielle ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. L\'équation différentielle');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Le condensateur est déchargé : ${uC}(0) = 0. À t = 0, on ferme l'interrupteur K.</p>
+      ${CRC.schema(CRC.circuit('charge', { E: true, i: true, uR: true, uC: true, charges: true, ferme: true }), { aria: 'Circuit de charge : générateur E, résistance R, condensateur C et interrupteur K fermé ; i, u_R et u_C fléchées' })}
+      ${demo(['> 1. Loi des mailles :', `${uC} + ${uR} = E`, `⟺ ${uC} + R i = E`, `> 2. avec i = C ${dd(uC)} :`, `${uC} + RC ${dd(uC)} = E`, '> on divise par RC :', `${dd(uC)} + ${fr(uC, 'RC')} = ${fr('E', 'RC')}`])}
+      <div class="cle"><p><b class="cle-titre">Équation différentielle de la charge.</b></p>
+        <p class="crs-formule">${dd(uC)} + ${fr(uC, 'τ')} = ${fr('E', 'τ')} &nbsp; avec &nbsp; τ = RC</p></div>
+    </div>
+    ${exemple(`<p>Avec E = 12 V, R = 1,0 kΩ et C = 220 µF :</p>
+      ${demo(['τ = RC', '= 1,0 × 10<sup>3</sup> × 220 × 10<sup>−6</sup>', '= 0,22 s', '> l\'équation s\'écrit :', `${dd(uC)} + ${fr(uC, '0,22')} = ${fr('12', '0,22')}`, `> soit ${dd(uC)} + 4,5 ${uC} = 55 (en unités SI).`])}`)}`);
+  c_.aToi(carte, [
+    { titre: 'Refais la démonstration', parties: [
+      { type: 'choix', q: 'Dans le circuit de charge, la loi des mailles s\'écrit :', melanger: false, colonne: true,
+        options: [o('ok', `${uC} + ${uR} = E`), o('0', `${uC} + ${uR} = 0`), o('moins', `${uC} − ${uR} = E`)], bonne: 'ok',
+        indices: { 0: 'Le générateur est dans la maille : la tension E est la somme des tensions des autres dipôles.', moins: `${uR} et ${uC} sont toutes deux fléchées en convention récepteur, dans le même sens autour de la maille : elles s'ajoutent.` },
+        solution: `<p>${uC} + ${uR} = E.</p>` },
+      { type: 'choix', q: 'On obtient l\'équation différentielle :', melanger: false, colonne: true,
+        options: [o('ok', `${dd(uC)} + ${fr(uC, 'RC')} = ${fr('E', 'RC')}`), o('E', `${dd(uC)} + ${fr(uC, 'RC')} = E`), o('0', `${dd(uC)} + ${fr(uC, 'RC')} = 0`)], bonne: 'ok',
+        indices: { E: 'On divise <b>les deux membres</b> par RC : E aussi.', 0: 'C\'est l\'équation de la décharge : ici, il y a le générateur.' },
+        solution: demo([`${uC} + RC ${dd(uC)} = E`, `⟺ ${dd(uC)} + ${fr(uC, 'RC')} = ${fr('E', 'RC')}`]) }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Solution ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. La solution : u<sub>C</sub> = E(1 − e<sup>−t/τ</sup>)');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Les solutions de ${dd(uC)} + ${fr(uC, 'τ')} = ${fr('E', 'τ')} sont de la forme :</p>
+      <p class="crs-formule">${uC} = A ${E_T} + E</p>
+      <p>Le terme constant est E : une solution constante a une dérivée nulle, donc ${fr(uC, 'τ')} = ${fr('E', 'τ')}, soit ${uC} = E. (En mathématiques, la solution de y′ = ay + b est y = A e<sup>at</sup> − ${fr('b', 'a')} : ici a = −${fr('1', 'τ')} et b = ${fr('E', 'τ')}, donc −${fr('b', 'a')} = E.)</p>
+      ${demo(['> condition initiale :', `${uC}(0) = A e<sup>0</sup> + E`, '= A + E', `> or ${uC}(0) = 0, donc A = −E :`, `${uC}(t) = −E ${E_T} + E`, `= E(1 − ${E_T})`])}
+      <div class="cle"><p><b class="cle-titre">Charge d'un condensateur.</b></p>
+        <p class="crs-formule">${uC}(t) = E(1 − ${E_T})</p>
+        <p>${uC} part de 0 et tend vers E : c'est le <b>régime transitoire</b> ; quand ${uC} = E, plus rien ne change : <b>régime permanent</b> (i = 0).</p></div>
+      ${CRC.courbeCharge({ cinq: true, regimes: true })}
+      <p><b>Intensité.</b> i = C ${dd(uC)} = ${fr('E', 'R')} ${E_T} : positive, maximale à t = 0 (E/R), elle tend vers 0.</p>
+    </div>
+    ${exemple(`<p>E = 12 V ; τ = 0,22 s. Que vaut ${uC} à t = 0,30 s ?</p>
+      ${demo([`${uC}(0,30) = 12 × (1 − e<sup class="crc-exp">−0,30/0,22</sup>)`, `≈ ${c('8,9 V')}`])}`)}`);
+  const [E, tau, t] = hasard([[5.0, 0.10, 0.15], [9.0, 2.0, 1.0], [12, 0.47, 0.8], [6.0, 1.5, 3.0]]);
+  const u = E * (1 - Math.exp(-t / tau));
+  c_.aToi(carte, [
+    { titre: 'La constante A', enonce: `<p>Un condensateur déchargé se charge sous E = ${fmt(E, 1)} V. Sa tension est de la forme ${uC} = A ${E_T} + E.</p>`,
+      parties: [{ type: 'nombre', q: `Avec ${uC}(0) = 0, que vaut A, en volts ?`, label: 'A =', valeur: -E, tol: .01, unite: 'V',
+        diag: v => (proche(v, E, .01) ? `${uC}(0) = A + E = 0 : A est négative.` : `${uC}(0) = A e<sup>0</sup> + E = A + E.`),
+        solution: demo([`${uC}(0) = A + E`, '= 0', `> donc A = −E = ${c('−' + fmt(E, 1) + ' V')}`]) }] },
+    { titre: 'Calcule la tension', enonce: `<p>Ce condensateur se charge avec τ = ${fmt(tau)} s.</p>`,
+      parties: [{ type: 'nombre', q: `Calcule ${uC} à t = ${fmt(t)} s.`, label: `${uC} =`, valeur: u, rel: .02, unite: 'V' + CALC, signe: false,
+        diag: v => (proche(v, E * Math.exp(-t / tau), .03) ? 'C\'est une charge : u = E(1 − e<sup>−t/τ</sup>).' : 'u = E(1 − e<sup>−t/τ</sup>).'),
+        solution: demo([`${uC} = E(1 − ${E_T})`, `= ${fmt(E, 1)} × (1 − e<sup class="crc-exp">−${fmt(t)}/${fmt(tau)}</sup>)`, `≈ ${c(cs(u, 2) + ' V')}`]) }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 3. Charge et décharge dans un même circuit ---------- */
+// tension en créneaux et u_C (τ = T/10) : allure sur deux périodes
+const creneaux = () => CRC.fig(W => {
+  const tau = .1, f = t => { const k = Math.floor(t / .5), d = t - k * .5; return k % 2 ? Math.exp(-d / tau) : 1 - Math.exp(-d / tau); };
+  return CRC.graphe(W, { x: [0, 2, .5, 't (s)'], y: [0, 6, 1, 'u (V)'], ratio: .45, largeur: 460, sous: [2, 1],
+    courbes: [{ f: t => (Math.floor(t / .5) % 2 ? 0 : 5), coul: COUL.E, ep: 1.6, tirets: '6 3' }, { f: t => 5 * f(t), coul: COUL.uC }],
+    textes: [{ x: .04, y: 5.4, t: 'e(t)', coul: COUL.E }, { x: .62, y: 3.6, t: 'u<tspan font-size="9" dy="3">C</tspan>', coul: COUL.uC }],
+    aria: 'Tension en créneaux e(t) entre 0 et 5 V, et u_C qui se charge puis se décharge à chaque demi-période' });
+});
+function etape3(c_) {
+  const carte = c_.carte('3. Charge et décharge dans un même circuit');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="crc-schemas">
+        <div><p class="crc-legende"><b>Interrupteur trois voies</b></p>${CRC.schema(CRC.circuit('inverseur', { E: true, i: true, uC: true, position: 1, points: false }), { aria: 'Interrupteur trois voies : position 1 avec le générateur, position 2 sans' })}</div>
+        <div><p class="crc-legende"><b>Générateur de tension en créneaux</b></p>${CRC.schema(CRC.circuit('creneau', { E: true, i: true, uC: true }), { aria: 'Générateur de tension en créneaux e(t), résistance R et condensateur C' })}</div>
+      </div>
+      <ul class="er-liste"><li><b>Position 1</b> : le générateur est dans la maille, le condensateur se <b>charge</b>.</li>
+        <li><b>Position 2</b> : le générateur est hors du circuit, le condensateur se <b>décharge</b> dans R.</li>
+        <li><b>Tension en créneaux</b> : e(t) vaut E pendant une demi-période (charge), puis 0 (décharge, comme en position 2). Si la demi-période dure plus de 5τ, le condensateur a le temps de se charger et de se décharger complètement.</li></ul>
+      ${creneaux()}
+    </div>
+    ${exemple(`<p>Tension en créneaux de période T = 1,0 s, de 0 à 5,0 V ; τ = 0,10 s.</p>
+      ${demo(['> demi-période :', fr('T', '2') + ' = 0,50 s', '> et 5τ = 0,50 s :', `${c('le condensateur se charge et se décharge complètement à chaque demi-période')}`])}`)}`);
+  c_.aToi(carte, [
+    { titre: 'L\'interrupteur trois voies', parties: [
+      { type: 'choix', q: 'Pour décharger le condensateur, on bascule l\'interrupteur en position :', melanger: false,
+        options: [o('2', '2'), o('1', '1')], bonne: '2', indices: { 1: 'En position 1, le générateur est dans la maille : il charge le condensateur.' },
+        solution: '<p>Position 2 : le générateur est hors du circuit, le condensateur se décharge dans R.</p>' },
+      { type: 'choix', q: `En créneaux, juste avant que e(t) repasse à 0, le condensateur est complètement chargé (${uC} = E). Ensuite :`, melanger: false, colonne: true,
+        options: [o('dec', `${uC} décroît de E vers 0`), o('chute', `${uC} tombe tout de suite à 0`), o('reste', `${uC} reste égale à E`)], bonne: 'dec',
+        indices: { chute: 'La tension aux bornes d\'un condensateur ne varie pas brusquement (i = C du/dt resterait infinie).', reste: 'Avec e = 0, le condensateur se décharge dans R, comme en position 2.' },
+        solution: `<p>e = 0 : décharge, ${uC} = E e<sup class="crc-exp">−t/τ</sup> décroît de E vers 0.</p>` }] },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Charge : loi des mailles <span class="crc-nobr">${uC} + R i = E</span> ; <span class="crc-nobr">${dd(uC)} + ${fr(uC, 'τ')} = ${fr('E', 'τ')}</span>, τ = RC.</p></div>
+    <div class="cle"><p>Solution : <span class="crc-nobr">${uC} = A ${E_T} + E</span> ; ${uC}(0) = 0 donne A = −E : <b class="crc-nobr">${uC}(t) = E(1 − ${E_T})</b>.</p></div>
+    <div class="cle"><p>Régime transitoire (${uC} varie), puis régime permanent (${uC} = E, i = 0).</p></div>
+    <div class="cle"><p>Interrupteur trois voies : position 1 charge, position 2 décharge ; en créneaux : charge quand e = E, décharge quand e = 0.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3c_cours.html">Cours : vérifier une solution →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#charge">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+CRC.menu('module_3b_cours');
+</script>
+</body>
+</html>

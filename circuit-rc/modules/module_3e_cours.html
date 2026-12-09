@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : date pour atteindre une tension — Circuit RC</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="crc.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<link rel="stylesheet" href="../../assets/equations.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="crc.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="../../assets/equations.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 3 · COURS 5 / 5</span>
+    <h2 class="er-titre">Date pour atteindre une tension</h2>
+    <p class="er-contexte">À quelle date la tension u<sub>C</sub> atteint-elle une valeur donnée ? La date t est dans l'exposant de l'exponentielle : pour l'isoler, on applique la fonction <b>ln</b> aux deux membres.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 3e : date pour atteindre une tension (isoler t avec ln), mêmes outils et mêmes étapes
+   que equations-physique-mobile (fiches « Décharge d'un condensateur », « Charge d'un condensateur »).
+   1. ln, réciproque de eˣ : ln(eᵃ) = a ; « À toi » : x = ln(…).
+   2. Décharge : u_C = E e^(−t/τ) ⟹ t = −τ ln(u_C / E) (démonstration EQ.demo, puis éditeur EQ, outil ln) ;
+      calcul d'une date.
+   3. Charge : u_C = E(1 − e^(−t/τ)) ⟹ t = −τ ln(1 − u_C / E) (démonstration, éditeur) ; calcul d'une date.
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { fr, o, demo, fmt, cs, proche, CALC, uC, ex } = CRC;
+const c = h => `<span class="c">${h}</span>`;
+const E_T = ex('−t/τ');
+const G = { uC: 'u<sub>C</sub>', E: 'E', t: 't', tau: 'τ' };
+const MODE_EMPLOI = `<p class="eq-consigne"><b>Comment faire :</b> glisse un outil (×(−1), ln) de la réserve sur <b>un membre</b> de l'équation, puis sur l'autre membre : une opération se fait toujours des deux côtés. Glisse une grandeur pour la déplacer : un facteur passe de l'autre côté du signe = en divisant, un dénominateur en multipliant, un terme d'une somme en changeant de signe. Touche une grandeur puis sa croix ✕ pour l'effacer. ⇄ inverse les deux membres, ↶ annule. Après chaque étape : « Vérifier l'étape ».</p>`;
+const GAGNER = '<p class="eq-consigne"><b>Pour gagner du temps</b>, tu peux faire plusieurs manipulations à la suite, puis vérifier une seule fois.</p>';
+
+// étapes des démonstrations (les mêmes que equations-physique-mobile)
+const DEMO_DECHARGE = [
+  { eq: 'uC = E exp(- [t|tau])' },
+  { op: '÷ E', eq: '[uC|E] = exp(- [t|tau])', texte: 'On isole d\'abord l\'exponentielle : on divise les deux membres par E.' },
+  { op: 'ln', eq: 'ln([uC|E]) = - [t|tau]', texte: 'On applique ln aux deux membres : ln annule e<sup>x</sup>.' },
+  { op: '× τ', eq: 'ln([uC|E]) tau = - t', texte: 'τ est en bas : on multiplie les deux membres par τ.' },
+  { op: '×(−1)', eq: '- ln([uC|E]) tau = t', texte: 't est précédé d\'un signe − : on multiplie les deux membres par −1.' },
+  { centre: '⇄', eq: 't = - tau ln([uC|E])', final: true },
+];
+const DEMO_CHARGE = [
+  { eq: 'uC = E (1 - exp(- [t|tau]))' },
+  { op: '÷ E', eq: '[uC|E] = 1 - exp(- [t|tau])', texte: 'On divise les deux membres par E.' },
+  { op: '− 1', eq: '[uC|E] - 1 = - exp(- [t|tau])', texte: 'On fait passer le 1 à gauche : il change de signe.' },
+  { op: '×(−1)', eq: '- [uC|E] + 1 = exp(- [t|tau])', texte: 'L\'exponentielle est précédée d\'un signe − : on multiplie les deux membres par −1.' },
+  { op: 'ln', eq: 'ln(- [uC|E] + 1) = - [t|tau]', texte: 'On applique ln aux deux membres.' },
+  { op: '× τ', eq: 'ln(- [uC|E] + 1) tau = - t', texte: 'τ est en bas : on multiplie les deux membres par τ.' },
+  { op: '×(−1)', eq: '- ln(- [uC|E] + 1) tau = t', texte: 'On multiplie les deux membres par −1.' },
+  { centre: '⇄', eq: 't = - tau ln(1 - [uC|E])', final: true },
+];
+const r = (a, b) => a + Math.random() * (b - a);
+function editeur(charge) {
+  return EQ.partie(EQ.exercice({
+    eq: charge ? 'uC = E (1 - exp(- [t|tau]))' : 'uC = E exp(- [t|tau])', g: G, cible: 't', outils: ['ln'], parentheses: charge,
+    valeurs: charge ? () => { const E = r(1, 12), tau = r(.2, 5), t = tau * r(.1, 2); return { E, t, tau, uC: E * (1 - Math.exp(-t / tau)) }; }
+      : () => { const E = r(1, 12), t = r(.1, 10), tau = r(.2, 5); return { E, t, tau, uC: E * Math.exp(-t / tau) }; },
+    aides: charge ? ['Divise d\'abord les deux membres par E : glisse E de l\'autre côté du signe =.', 'Fais passer le 1 à gauche : il change de signe.', 'L\'exponentielle est précédée d\'un signe − : applique ×(−1) aux deux membres.', 'Applique ln aux deux membres.', 'τ est en bas : glisse-le de l\'autre côté, il multipliera.', 'Il reste −t : applique ×(−1) aux deux membres.']
+      : ['Isole d\'abord l\'exponentielle : glisse E de l\'autre côté du signe =, il divisera.', 'Applique ln aux deux membres : glisse l\'outil ln sur un membre, puis sur l\'autre.', 'τ est en bas : glisse-le de l\'autre côté, il multipliera.', 'Il reste −t : applique ×(−1) aux deux membres.'],
+  }), { solution: `<p>t = −τ ln(${charge ? '1 − ' : ''}${uC}/E).</p>`, etapes: charge ? DEMO_CHARGE : DEMO_DECHARGE, g: G });
+}
+
+/* ---------- 1. ln ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. La fonction ln, réciproque de e<sup>x</sup>');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Pour isoler une grandeur placée dans l'exposant de e, on applique aux deux membres la fonction réciproque de e<sup>x</sup> : le <b>logarithme népérien ln</b> (touche <b>ln</b> de la calculatrice).</p>
+      <div class="cle"><p class="crs-formule">ln(e<sup>a</sup>) = a &nbsp; et &nbsp; e<sup>ln a</sup> = a</p>
+        <p>ln n'est défini que pour un nombre strictement positif ; ln d'un nombre compris entre 0 et 1 est négatif.</p></div>
+    </div>
+    ${exemple(`${demo(['e<sup>x</sup> = 0,50', '⟺ x = ln(0,50)', `≈ ${c('−0,69')}`])}`)}`);
+  const v = hasard([.25, .37, .80, .10]);
+  c_.aToi(carte, [
+    { titre: 'Calcule x', parties: [{ type: 'nombre', q: `e<sup>x</sup> = ${fmt(v)}. Calcule x (2 chiffres significatifs).`, label: 'x =', valeur: Math.log(v), rel: .02, unite: CALC,
+      diag: x => (proche(x, Math.log10(v), .03) ? 'Tu as utilisé log : c\'est ln qui annule e<sup>x</sup>.' : proche(x, -Math.log(v), .03) ? 'Attention au signe : ln d\'un nombre inférieur à 1 est négatif.' : proche(x, Math.exp(v), .03) ? 'Il faut la réciproque de e<sup>x</sup> : ln.' : `x = ln(${fmt(v)}).`),
+      solution: `<p>x = ln(${fmt(v)}) ≈ ${c(cs(Math.log(v), 2))}.</p>` }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Décharge ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Décharge : isoler t dans u<sub>C</sub> = E e<sup>−t/τ</sup>');
+  c_.ajouter(carte, `<div class="cours-bloc"><p>On connaît E, τ et ${uC} : on isole t, avec <b>la même opération sur les deux membres</b> à chaque étape.</p></div>
+    <p class="er-consigne">Suis la démonstration, étape par étape.</p>`);
+  const zone = c_.ajouter(carte, '');
+  EQ.demo(zone, {
+    etapes: DEMO_DECHARGE, g: G,
+    onFini: () => {
+      c_.ajouter(carte, `<div class="cle"><p><b class="cle-titre">Décharge :</b> date à laquelle la tension vaut ${uC} :</p>
+          <p class="crs-formule">t = −τ ln(${fr(uC, 'E')})</p></div>
+        ${exemple(`<p>E = 6,0 V ; τ = 1,0 s. À quelle date ${uC} = 1,5 V ?</p>${demo(['t = −τ ln(' + fr(uC, 'E') + ')', '= −1,0 × ln(' + fr('1,5', '6,0') + ')', `≈ ${c('1,4 s')}`])}`)}`);
+      const [E, tau, u] = hasard([[12, 0.47, 3.0], [9.0, 2.2, 1.0], [5.0, 0.10, 0.50], [6.0, 22, 4.0]]);
+      const t = -tau * Math.log(u / E);
+      c_.aToi(carte, [
+        { titre: 'Isole t', enonce: `<p class="er-consigne">Isole t dans ${uC} = E ${E_T}.</p>${MODE_EMPLOI}${GAGNER}`, parties: [editeur(false)] },
+        { titre: 'Calcule la date', enonce: `<p>Un condensateur chargé sous E = ${fmt(E, 1)} V se décharge avec τ = ${fmt(tau)} s.</p>`,
+          parties: [{ type: 'nombre', q: `À quelle date ${uC} vaut-elle ${fmt(u)} V ? (en secondes)`, label: 't =', valeur: t, rel: .02, unite: 's' + CALC, signe: false,
+            diag: v => (proche(v, -t, .03) ? 'Attention au signe : ln(u/E) est négatif, donc t = −τ ln(u/E) est positif.' : proche(v, -tau * Math.log10(u / E), .03) ? 'Utilise ln, pas log.' : proche(v, -tau * Math.log(1 - u / E), .03) ? 'C\'est une décharge : t = −τ ln(u/E).' : 't = −τ ln(u/E).'),
+            solution: demo(['t = −τ ln(' + fr(uC, 'E') + ')', `= −${fmt(tau)} × ln(${fr(fmt(u), fmt(E, 1))})`, `≈ ${c(cs(t, 2) + ' s')}`]) }] },
+      ]);
+    },
+  });
+  return carte;
+}
+
+/* ---------- 3. Charge ---------- */
+function etape3(c_) {
+  const carte = c_.carte('3. Charge : isoler t dans u<sub>C</sub> = E(1 − e<sup>−t/τ</sup>)');
+  c_.ajouter(carte, `<div class="cours-bloc"><p>Même méthode, avec une étape de plus : il faut d'abord <b>isoler l'exponentielle</b>, qui est dans une différence.</p></div>
+    <p class="er-consigne">Suis la démonstration, étape par étape.</p>`);
+  const zone = c_.ajouter(carte, '');
+  EQ.demo(zone, {
+    etapes: DEMO_CHARGE, g: G,
+    onFini: () => {
+      c_.ajouter(carte, `<div class="cle"><p><b class="cle-titre">Charge :</b> date à laquelle la tension vaut ${uC} :</p>
+          <p class="crs-formule">t = −τ ln(1 − ${fr(uC, 'E')})</p></div>
+        ${exemple(`<p>E = 5,0 V ; τ = 0,10 s. À quelle date ${uC} = 4,0 V ?</p>${demo(['t = −τ ln(1 − ' + fr(uC, 'E') + ')', '= −0,10 × ln(1 − ' + fr('4,0', '5,0') + ')', '= −0,10 × ln(0,20)', `≈ ${c('0,16 s')}`])}`)}`);
+      const [E, tau, u] = hasard([[12, 0.47, 9.0], [9.0, 2.2, 3.0], [5.0, 0.10, 4.5], [6.0, 22, 5.0]]);
+      const t = -tau * Math.log(1 - u / E);
+      c_.aToi(carte, [
+        { titre: 'Isole t', enonce: `<p class="er-consigne">Isole t dans ${uC} = E(1 − ${E_T}).</p>${MODE_EMPLOI}${GAGNER}`, parties: [editeur(true)] },
+        { titre: 'Calcule la date', enonce: `<p>Un condensateur déchargé se charge sous E = ${fmt(E, 1)} V avec τ = ${fmt(tau)} s.</p>`,
+          parties: [{ type: 'nombre', q: `À quelle date ${uC} vaut-elle ${fmt(u, 1)} V ? (en secondes)`, label: 't =', valeur: t, rel: .02, unite: 's' + CALC, signe: false,
+            diag: v => (proche(v, -tau * Math.log(u / E), .03) ? 'C\'est une charge : t = −τ ln(1 − u/E).' : proche(v, -t, .03) ? 'Attention au signe : ln(1 − u/E) est négatif.' : 't = −τ ln(1 − u/E).'),
+            solution: demo(['t = −τ ln(1 − ' + fr(uC, 'E') + ')', `= −${fmt(tau)} × ln(1 − ${fr(fmt(u, 1), fmt(E, 1))})`, `≈ ${c(cs(t, 2) + ' s')}`]) }] },
+      ], 'Ce qu\'il faut retenir →');
+    },
+  });
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>ln annule e<sup>x</sup> : <span class="crc-nobr">ln(e<sup>a</sup>) = a</span>.</p></div>
+    <div class="cle"><p>Décharge : <span class="crc-nobr">${uC} = E ${E_T}</span> ⟺ <b class="crc-nobr">t = −τ ln(${uC}/E)</b>.</p></div>
+    <div class="cle"><p>Charge : <span class="crc-nobr">${uC} = E(1 − ${E_T})</span> ⟺ <b class="crc-nobr">t = −τ ln(1 − ${uC}/E)</b>.</p></div>
+    <div class="cle"><p>À savoir retrouver : isoler l'exponentielle, appliquer ln aux deux membres, puis isoler t.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3_simulation.html">Simulateur : charge et décharge →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#date">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+CRC.menu('module_3e_cours');
+</script>
+</body>
+</html>

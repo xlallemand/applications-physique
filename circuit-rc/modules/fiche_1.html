@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : fiche récapitulative — Circuit RC</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="crc.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/montage.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="crc.js"></script>
+<script src="../../assets/montage.js"></script>
+<script src="figures.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 1 */
+const { fr, dd, uC, uR } = CRC;
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 1 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Lois des circuits</h2></div>
+
+  <section class="er-card" id="intensite">
+    <h3 class="cours-titre">Intensité</h3>
+    <div class="cle"><p>Régime permanent : <span class="crc-nobr">I = ${fr('Q', 'Δt')}</span> (A, C, s ; 1 A = 1 C·s<sup>−1</sup>). Régime variable : <span class="crc-nobr">i = ${dd('q')}</span>.</p>
+      <p>Intensité algébrique : i &gt; 0 si le courant circule dans le sens de la flèche, i &lt; 0 sinon.</p></div>
+  </section>
+
+  <section class="er-card" id="conventions">
+    <h3 class="cours-titre">Conventions</h3>
+    <div class="cle"><p><b>Générateur</b> : u et i de même sens (pour le générateur). <b>Récepteur</b> : u et i de sens opposés (pour les autres dipôles). Puissance p = u i ; résistance : <span class="crc-nobr">${uR} = R i</span>.</p></div>
+    <div class="crc-schemas">
+      <div><p class="crc-legende">Convention récepteur</p>${CRC.schema(CRC.dipole('resistance', 'recepteur', { u: 'u_R' }), { aria: 'Convention récepteur' })}</div>
+      <div><p class="crc-legende">Convention générateur</p>${CRC.schema(CRC.dipole('source', 'generateur', { u: 'E', nom: 'G' }), { aria: 'Convention générateur' })}</div></div>
+  </section>
+
+  <section class="er-card" id="ordre">
+    <h3 class="cours-titre">L'ordre à suivre</h3>
+    <div class="cle"><ol class="er-liste"><li>i au générateur (convention générateur) ;</li><li>intensités dans chaque branche (loi des nœuds) ;</li><li>tensions de chaque dipôle (convention récepteur) ;</li><li>lois des mailles.</li></ol>
+      <p>Loi des nœuds : somme des intensités qui arrivent = somme de celles qui partent. Loi des mailles : la tension entre deux points ne dépend pas du chemin.</p></div>
+    ${CRC.schema(CRC.circuit('charge', { E: true, i: true, uR: true, uC: true, ferme: true }), { aria: 'Circuit de charge fléché : E = u_R + u_C' })}
+    <p style="text-align:center"><b>E = ${uR} + ${uC}</b></p>
+    <div class="cle"><p>Ampèremètre en série ; voltmètre et oscilloscope en dérivation ; une intensité se visualise par la tension aux bornes d'une résistance.</p></div>
+  </section>
+
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_1_cours.html">Revoir le cours</a>
+    <a class="btn-primary" style="text-decoration:none" href="module_1_questions.html">Questions sur les lois des circuits</a></div>`;
+CRC.menu('fiche_1');
+</script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : capteurs capacitifs — Circuit RC</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="crc.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="crc.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · COURS 2 / 2</span>
+    <h2 class="er-titre">Les capteurs capacitifs</h2>
+    <p class="er-contexte">La capacité d'un condensateur dépend de sa <b>géométrie</b> et de son <b>isolant</b>. Quand une grandeur (niveau d'un liquide, doigt, humidité, déplacement) les modifie, la capacité change : c'est le principe d'un <b>capteur capacitif</b>.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 2b : capteurs capacitifs.
+   1. C = εS/ℓ (fournie, pas à connaître) : S, ℓ, ε ; « si S est × 2, C est × 2 ; si ℓ est × 2, C est ÷ 2 » ;
+      exemple : condensateur plan dans l'air ; « À toi » : effet de S et ℓ, calcul de C.
+   2. Capteurs : remplissage, écran tactile, clavier et déplacement, humidité, pression ; le circuit de mesure
+      (RC et microcontrôleur) mesure τ = RC, donc C ; lien vers l'animation ;
+      « À toi » : grandeur modifiée par chaque capteur (grille de choix).
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { fr, o, demo, fmt, sci, proche, CALC, uC, COUL, fl, txt, svg } = CRC;
+const c = h => `<span class="c">${h}</span>`;
+const E0 = '8,85 × 10<sup>−12</sup>';
+// condensateur plan : deux armatures de surface S, distance ℓ, isolant entre elles
+const PLAN = svg(260, 130, `<rect x="40" y="30" width="180" height="70" fill="${COUL.isolant}" opacity=".55"/>
+  <rect x="40" y="20" width="180" height="10" rx="2" fill="#8d8f94"/><rect x="40" y="100" width="180" height="10" rx="2" fill="#8d8f94"/>
+  ${txt(130, 70, 'isolant (ε)', { a: 'middle', c: '#16181d' })}
+  ${fl(236, 66, 236, 30, '#16181d', { double: true, lt: 7, ep: 1.4 })}${fl(236, 64, 236, 100, '#16181d', { lt: 7, ep: 1.4 })}
+  ${txt(244, 70, 'ℓ', { c: '#16181d', t: 14 })}${txt(130, 14, 'armature de surface S', { a: 'middle', t: 11 })}`, 'Condensateur plan : deux armatures de surface S séparées par un isolant d\'épaisseur ℓ');
+
+/* ---------- 1. C = εS/ℓ ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. De quoi dépend la capacité ?');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      ${PLAN}
+      <div class="cle"><p><b class="cle-titre">Condensateur plan</b> (relation fournie, pas à connaître) :</p>
+        <p class="crs-formule">C = ${fr('ε S', 'ℓ')}</p>
+        <p>S : surface des armatures en regard (m<sup>2</sup>) ; ℓ : distance entre les armatures (m) ; ε : <b>permittivité</b> de l'isolant (F·m<sup>−1</sup>) ; C en farads.</p>
+        <ul class="er-liste"><li>Si S est multipliée par 2, C est multipliée par 2.</li><li>Si ℓ est multipliée par 2, C est divisée par 2.</li>
+          <li>ε dépend de l'isolant : air ε<sub>0</sub> = ${E0} F·m<sup>−1</sup>, eau ε ≈ 80 ε<sub>0</sub>.</li></ul></div>
+    </div>
+    ${exemple(`<p>Deux plaques de surface S = 1,0 × 10<sup>−2</sup> m<sup>2</sup> (10 cm × 10 cm), séparées de ℓ = 1,0 mm d'air.</p>
+      ${demo(['C = ' + fr('ε<sub>0</sub> S', 'ℓ'), '= ' + fr(`${E0} × 1,0 × 10<sup>−2</sup>`, '1,0 × 10<sup>−3</sup>'), `≈ ${c('8,9 × 10<sup>−11</sup> F')}`, '> soit environ 0,09 nF : une très petite capacité.'])}`)}`);
+  const [kS, kL] = hasard([[2, 2], [3, 1], [1, 3], [2, 4], [4, 2]]);
+  const k = kS / kL;
+  const [Scm, lmm] = hasard([[25, 0.5], [100, 0.2], [4, 0.1]]);
+  const Cv = 8.85e-12 * Scm * 1e-4 / (lmm * 1e-3);
+  const opts = [o('4', '× 4'), o('2', '× 2'), o('1', 'inchangée'), o('0.5', '÷ 2'), o('3', '× 3'), o('0.333', '÷ 3')];
+  const bonne = Math.abs(k - 1) < 1e-9 ? '1' : Math.abs(k - 1 / 3) < 1e-6 ? '0.333' : String(k);
+  const fois = n => (n === 1 ? 'inchangée' : `multipliée par ${n}`);
+  c_.aToi(carte, [
+    { titre: 'Effet de S et de ℓ', parties: [{ type: 'choix', q: `On ${kS === 1 ? 'garde la même surface S' : `multiplie la surface S par ${kS}`} et on ${kL === 1 ? 'garde la même distance ℓ' : `multiplie la distance ℓ par ${kL}`}. La capacité est :`, melanger: false,
+      options: opts, bonne,
+      indice: `C = εS/ℓ : C est proportionnelle à S et inversement proportionnelle à ℓ ; C est multipliée par ${kS} / ${kL}.`,
+      solution: `<p>C est ${fois(kS)} par S, et divisée par ${kL} par ℓ : au total, ${bonne === '1' ? 'inchangée' : 'multipliée par ' + fmt(+k.toFixed(3))}.</p>` }] },
+    { titre: 'Calcule une capacité', enonce: `<p>Un condensateur plan a des armatures de ${fmt(Scm)} cm<sup>2</sup> séparées de ${fmt(lmm)} mm d'air (ε<sub>0</sub> = ${E0} F·m<sup>−1</sup>). On donne : C = εS/ℓ.</p>`,
+      parties: [{ type: 'sci', q: 'Calcule sa capacité.', label: 'C =', valeur: Cv, cs: 2, unite: 'F' + CALC,
+        diag: v => (proche(v, Cv * 1e4, .05) || proche(v, Cv * 100, .05) ? 'Convertis S en m<sup>2</sup> : 1 cm<sup>2</sup> = 10<sup>−4</sup> m<sup>2</sup>.' : proche(v, Cv / 1e3, .05) || proche(v, Cv * 1e7, .05) ? 'Convertis ℓ en mètres : 1 mm = 10<sup>−3</sup> m.' : 'C = ε<sub>0</sub> S / ℓ, S en m<sup>2</sup> et ℓ en m.'),
+        solution: demo([`S = ${fmt(Scm)} × 10<sup>−4</sup> m<sup>2</sup>`, `ℓ = ${fmt(lmm)} × 10<sup>−3</sup> m`, '> donc :', 'C = ' + fr('ε<sub>0</sub> S', 'ℓ'), '= ' + fr(`${E0} × ${fmt(Scm)} × 10<sup>−4</sup>`, `${fmt(lmm)} × 10<sup>−3</sup>`), `≈ ${c(sci(Cv, 2) + ' F')}`]) }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Capteurs ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Les capteurs capacitifs');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Principe.</b> La grandeur à mesurer modifie S, ℓ ou ε : la capacité C change. Le circuit de mesure (une résistance R et un microcontrôleur) charge le condensateur et mesure la durée de la charge, proportionnelle à τ = RC : il en déduit C, donc la grandeur mesurée.</p></div>
+      <ul class="er-liste">
+        <li><b>Remplissage d'une cuve</b> : deux plaques verticales ; le liquide remplace l'air entre elles. Plus le niveau est haut, plus ε est grande en moyenne : <b>C augmente avec la hauteur</b> de liquide.</li>
+        <li><b>Écran tactile</b> : une grille d'électrodes forme un condensateur à chaque croisement. Le doigt, conducteur, modifie la capacité du nœud touché : l'écran repère la ligne et la colonne.</li>
+        <li><b>Clavier, capteur de déplacement ou de pression</b> : une armature est mobile ; quand on appuie, <b>ℓ diminue</b> et C augmente.</li>
+        <li><b>Humidité</b> (du sol, de l'air) : l'eau a une grande permittivité ; plus il y a d'eau dans l'isolant, plus <b>ε</b> et C augmentent.</li>
+        <li><b>Télépéage, badge</b> : la présence d'un objet proche modifie la capacité d'une électrode.</li></ul>
+      <div class="ph-lien-app"><p>Fais fonctionner ces capteurs dans l'animation.</p>
+        <span class="er-actions" style="margin:0"><a class="btn-small" href="module_2_simulation.html">Animation : capteurs capacitifs →</a></span></div>
+    </div>
+    ${exemple(`<p>Un capteur de niveau a une capacité de 120 pF cuve vide et de 600 pF cuve pleine. On mesure 360 pF.</p>
+      ${demo(['> La capacité augmente proportionnellement à la hauteur de liquide :', 'ΔC (cuve pleine) = 600 − 120', '= 480 pF', 'ΔC (mesure) = 360 − 120', '= 240 pF', '> 240 est la moitié de 480 :', `${c('la cuve est remplie à moitié')}`])}`)}`);
+  c_.aToi(carte, [
+    { titre: 'Que modifie chaque capteur ?', parties: [{ type: 'grille', q: 'Pour chaque capteur, choisis la grandeur de C = εS/ℓ qui change.',
+      options: [o('S', 'S'), o('l', 'ℓ'), o('e', 'ε')],
+      lignes: [
+        { id: 'cuve', label: 'Niveau du liquide entre deux plaques', bonne: 'e', indices: { S: 'Les plaques ne changent pas : c\'est l\'isolant entre elles qui change (liquide au lieu d\'air).', l: 'Les plaques sont fixes.' } },
+        { id: 'clavier', label: 'Touche de clavier enfoncée', bonne: 'l', indices: { S: 'L\'armature mobile se rapproche de l\'autre.', e: 'L\'isolant reste le même.' } },
+        { id: 'sol', label: 'Humidité du sol', bonne: 'e', indices: { S: 'L\'eau change l\'isolant.', l: 'Les électrodes sont fixes.' } },
+        { id: 'pression', label: 'Membrane qui se déforme sous la pression', bonne: 'l', indices: { S: 'La membrane se rapproche de l\'autre armature.', e: 'L\'isolant reste le même.' } },
+      ], solution: '<p>Liquide et humidité : l\'isolant change (ε) ; touche et membrane : la distance change (ℓ).</p>' }].map(CRC.versCours) },
+    { titre: 'Le niveau de la cuve', enonce: '<p>Le capteur de l\'exemple (120 pF vide, 600 pF plein) mesure 480 pF.</p>',
+      parties: [{ type: 'nombre', q: 'Quelle fraction de la hauteur de la cuve est remplie, en pourcentage ?', label: 'remplie à', valeur: 75, tol: 1, unite: '%', signe: false,
+        diag: v => (proche(v, 80, .01) ? 'Le capteur vaut déjà 120 pF cuve vide : compare 480 − 120 à 600 − 120.' : '(480 − 120) / (600 − 120).'),
+        solution: demo(['ΔC (mesure) = 480 − 120', '= 360 pF', '> rapport :', fr('360', '480') + ' = 0,75', `> la cuve est remplie à ${c('75 %')}.`]) }] },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p><span class="crc-nobr">C = εS/ℓ</span> (fournie) : C augmente avec la surface S des armatures, diminue quand leur distance ℓ augmente, et dépend de l'isolant (permittivité ε).</p></div>
+    <div class="cle"><p>Un <b>capteur capacitif</b> transforme une grandeur (niveau, toucher, appui, humidité) en variation de capacité ; le circuit de mesure la déduit de τ = RC.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2_simulation.html">Animation : capteurs capacitifs →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#capteurs">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+CRC.menu('module_2b_cours');
+</script>
+</body>
+</html>

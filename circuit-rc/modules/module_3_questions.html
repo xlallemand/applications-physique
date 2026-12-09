@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : questions — Circuit RC</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="crc.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/montage.css">
+<link rel="stylesheet" href="../../assets/equations.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="crc.js"></script>
+<script src="../../assets/montage.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="../../assets/equations.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* ============================================================
+   Série du module 3 : 10 questions (valeurs tirées au hasard).
+   1. loi des mailles (charge ou décharge, schéma)     2. équation différentielle obtenue
+   3. vérifier A e^(−t/τ) + B : valeur de B            4. A avec la condition initiale
+   5. τ = RC (conversions)                             6. τ lu avec la tangente à l'origine
+   7. τ lu par la méthode des 63 % ou des 37 %         8. u_C(t) (charge ou décharge)
+   9. date pour atteindre une tension : isoler t (éditeur EQ, outil ln), puis calcul
+   10. effet d'un changement de R ou de C, durée 5τ
+   ============================================================ */
+const { o, fq, fmt, cs, proche, fr, demo, hasard, uC, uR, dd, ex, COUL, ENCRE2 } = CRC;
+const nb = (q, label, valeur, unite, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, rel: .015, calc: true, signe: false, cs: 2 }, opts);
+const E_T = ex('−t/τ');
+const r = (a, b) => a + Math.random() * (b - a);
+
+function mailles() {
+  const charge = hasard([true, false]);
+  return { theme: 'Loi des mailles', enonce: CRC.schema(CRC.circuit(charge ? 'charge' : 'decharge', { E: true, i: true, uR: true, uC: true, charges: true, ferme: true }), { aria: charge ? 'Circuit de charge fléché' : 'Circuit de décharge fléché' }),
+    parties: [fq.choix('La loi des mailles s\'écrit :', [o('E', `${uC} + ${uR} = E`), o('0', `${uC} + ${uR} = 0`), o('m', `${uC} − ${uR} = 0`)], charge ? 'E' : '0', { melanger: false,
+      indice: charge ? 'Le générateur est dans la maille : E = somme des tensions des autres dipôles.' : 'Il n\'y a pas de générateur : la somme des tensions des dipôles, fléchées dans le même sens autour de la maille, est nulle.',
+      solution: `<p>${charge ? `${uC} + ${uR} = E` : `${uC} + ${uR} = 0`}.</p>` })] };
+}
+function equation() {
+  const charge = hasard([true, false]);
+  return { theme: 'Équation différentielle', enonce: `<p>La loi des mailles donne ${uC} + RC ${dd(uC)} = ${charge ? 'E' : '0'}.</p>`,
+    parties: [fq.choix('On divise par RC = τ. On obtient :', [o('E', `${dd(uC)} + ${fr(uC, 'τ')} = ${fr('E', 'τ')}`), o('0', `${dd(uC)} + ${fr(uC, 'τ')} = 0`), o('f', `${dd(uC)} + τ ${uC} = ${charge ? 'E τ' : '0'}`), o('e', `${dd(uC)} + ${fr(uC, 'τ')} = E`)], charge ? 'E' : '0', { melanger: false, colonne: true,
+      indice: 'On divise les deux membres par RC = τ : u<sub>C</sub> est divisée par τ, et le second membre aussi.',
+      solution: demo([`${uC} + τ ${dd(uC)} = ${charge ? 'E' : '0'}`, `⟺ ${dd(uC)} + ${fr(uC, 'τ')} = ${charge ? fr('E', 'τ') : '0'}`]) })] };
+}
+function constanteB() {
+  const charge = hasard([true, false]), E = hasard([5.0, 6.0, 9.0, 12]);
+  return { theme: 'Vérifier une solution', enonce: `<p>${charge ? 'Charge' : 'Décharge'} : ${dd(uC)} + ${fr(uC, 'τ')} = ${charge ? fr('E', 'τ') : '0'}, avec E = ${cs(E, 2)} V. On propose ${uC} = A ${E_T} + B. En remplaçant, les termes en ${E_T} s'annulent et il reste ${fr('B', 'τ')} = ${charge ? fr('E', 'τ') : '0'}.</p>`,
+    parties: [nb('Que vaut B, en volts ?', 'B =', charge ? E : 0, 'V', { rel: null, tol: .01, calc: false,
+      diag: v => (charge ? 'B/τ = E/τ, donc B = E.' : 'B/τ = 0, donc B = 0.'), solution: `<p>B = ${charge ? cs(E, 2) + ' V' : '0'}.</p>` })] };
+}
+function constanteA() {
+  const charge = hasard([true, false]), E = hasard([5.0, 6.0, 9.0, 12]);
+  return { theme: 'Condition initiale', enonce: `<p>${charge ? 'Charge d\'un condensateur déchargé' : 'Décharge d\'un condensateur chargé'} sous E = ${cs(E, 2)} V : ${uC} = A ${E_T} + ${charge ? 'E' : '0'}, et ${uC}(0) = ${charge ? '0' : 'E'}.</p>`,
+    parties: [nb('Que vaut A, en volts (avec son signe) ?', 'A =', charge ? -E : E, 'V', { rel: null, tol: .01, calc: false, signe: true,
+      diag: v => (proche(v, -(charge ? -E : E), .01) ? 'Attention au signe.' : `${uC}(0) = A e<sup>0</sup> + B = A + B.`),
+      solution: demo([`${uC}(0) = A + ${charge ? 'E' : '0'}`, `= ${charge ? '0' : 'E'}`, `> donc A = ${charge ? '−E = −' : 'E = '}${cs(E, 2)} V`]) })] };
+}
+function tauRC() {
+  const [Rv, Ru, Cv, Cu] = hasard([[4.7, 'kΩ', 220, 'µF'], [1.0, 'MΩ', 22, 'µF'], [330, 'Ω', 1.0, 'mF'], [10, 'kΩ', 47, 'nF']]);
+  const R = Rv * { 'Ω': 1, 'kΩ': 1e3, 'MΩ': 1e6 }[Ru], C = Cv * { 'mF': 1e-3, 'µF': 1e-6, 'nF': 1e-9 }[Cu], tau = R * C;
+  const p = v => ({ 'kΩ': '10<sup>3</sup>', 'MΩ': '10<sup>6</sup>', 'mF': '10<sup>−3</sup>', 'µF': '10<sup>−6</sup>', 'nF': '10<sup>−9</sup>' }[v]);
+  return { theme: 'τ = RC', enonce: `<p>R = ${fmt(Rv)} ${Ru} ; C = ${fmt(Cv)} ${Cu}.</p>`,
+    parties: [nb('Calcule le temps caractéristique τ, en millisecondes.', 'τ =', tau * 1e3, 'ms', {
+      diag: v => (proche(v, tau, .02) ? 'Donne τ en ms (1 s = 1 000 ms).' : proche(v, Rv * Cv, .02) ? 'Convertis R en Ω et C en F.' : 'τ = RC, R en Ω, C en F.'),
+      solution: demo(['τ = RC', `= ${fmt(Rv)}${p(Ru) ? ' × ' + p(Ru) : ''} × ${fmt(Cv)} × ${p(Cu)}`, `≈ ${cs(tau, 2)} s`, `= ${fmt(+(tau * 1e3).toPrecision(3))} ms`]) })] };
+}
+// courbe u_C(t), t en ms ; o : { charge, E, tau, tangente }
+function courbe(o) {
+  return CRC.fig(W => {
+    const f = o.charge ? t => o.E * (1 - Math.exp(-t / o.tau)) : t => o.E * Math.exp(-t / o.tau);
+    const d = { x: [0, o.pasX * 5, o.pasX, 't (ms)'], y: [0, o.E * 1.2, o.E <= 6 ? 1 : 2, 'u_C (V)'], sous: [5, 2], ratio: .58, largeur: 520, courbes: [{ f, coul: COUL.uC }], traits: [], aria: `${o.charge ? 'Charge' : 'Décharge'} : u_C en fonction de t` };
+    if (o.charge) d.traits.push({ x1: 0, y1: o.E, x2: o.pasX * 5, y2: o.E, coul: COUL.E, tirets: true, ep: 1.2 });
+    if (o.tangente) d.traits.push(o.charge ? { x1: 0, y1: 0, x2: o.tau * 1.15, y2: o.E * 1.15 } : { x1: 0, y1: o.E, x2: o.tau, y2: 0 });
+    return CRC.graphe(W, d);
+  });
+}
+function tangente() {
+  const [charge, E, tau, pasX] = hasard([[true, 5, 2, 2], [false, 12, 30, 20], [true, 9, 45, 40], [false, 6, 8, 10]]);
+  return { theme: 'Tangente à l\'origine', enonce: `<p>${charge ? 'Charge' : 'Décharge'} d'un condensateur ; la tangente à l'origine est tracée.</p>${courbe({ charge, E, tau, pasX, tangente: true })}`,
+    parties: [nb('Lis le temps caractéristique τ, en millisecondes.', 'τ =', tau, 'ms', { rel: .06, calc: false,
+      diag: () => (charge ? 'Lis la date où la tangente coupe l\'asymptote u = E.' : 'Lis la date où la tangente coupe l\'axe des temps.'),
+      solution: `<p>La tangente coupe ${charge ? 'l\'asymptote' : 'l\'axe des temps'} en t = τ = ${fmt(tau)} ms.</p>` })] };
+}
+function pourcent() {
+  const [charge, E, tau, pasX] = hasard([[true, 10, 20, 20], [false, 5, 4, 5], [true, 6, 60, 50], [false, 12, 15, 10]]);
+  const v = charge ? .63 * E : .37 * E;
+  return { theme: charge ? 'Méthode des 63 %' : 'Méthode des 37 %', enonce: `<p>${charge ? 'Charge' : 'Décharge'} d'un condensateur sous E = ${fmt(E)} V.</p>${courbe({ charge, E, tau, pasX })}`,
+    parties: [nb(`Calcule ${uC}(τ), puis lis τ sur la courbe, en millisecondes.`, 'τ =', tau, 'ms', { rel: .08, calc: false,
+      diag: x => (proche(x, -tau * Math.log(.63), .1) ? `En ${charge ? 'charge' : 'décharge'}, ${uC}(τ) = ${charge ? '0,63' : '0,37'} E.` : `${uC}(τ) = ${charge ? '0,63' : '0,37'} × ${fmt(E)} = ${cs(v, 2)} V : lis la date où la courbe passe à cette valeur.`),
+      solution: `<p>${uC}(τ) = ${charge ? '0,63' : '0,37'} × ${fmt(E)} ≈ ${cs(v, 2)} V ; la courbe passe à cette valeur à t ≈ ${fmt(tau)} ms : τ ≈ ${fmt(tau)} ms.</p>` })] };
+}
+function tension() {
+  const charge = hasard([true, false]);
+  const [E, tau, t] = hasard([[12, 0.50, 0.30], [9.0, 2.2, 4.0], [5.0, 0.10, 0.05], [6.0, 1.0, 1.5]]);
+  const u = charge ? CRC.charge(E, tau, t) : CRC.decharge(E, tau, t);
+  return { theme: charge ? 'Tension pendant la charge' : 'Tension pendant la décharge', enonce: `<p>${charge ? 'Un condensateur déchargé se charge' : 'Un condensateur chargé se décharge'} ; E = ${cs(E, 2)} V et τ = ${cs(tau, 2)} s.</p>`,
+    parties: [nb(`Calcule ${uC} à t = ${fmt(t)} s.`, `${uC} =`, u, 'V', { rel: .02,
+      diag: v => (proche(v, charge ? CRC.decharge(E, tau, t) : CRC.charge(E, tau, t), .03) ? (charge ? 'Charge : u = E(1 − e<sup>−t/τ</sup>).' : 'Décharge : u = E e<sup>−t/τ</sup>.') : (charge ? 'u = E(1 − e<sup>−t/τ</sup>).' : 'u = E e<sup>−t/τ</sup>.')),
+      solution: demo([charge ? `${uC} = E(1 − ${E_T})` : `${uC} = E ${E_T}`, charge ? `= ${cs(E, 2)} × (1 − e<sup class="crc-exp">−${fmt(t)}/${cs(tau, 2)}</sup>)` : `= ${cs(E, 2)} × e<sup class="crc-exp">−${fmt(t)}/${cs(tau, 2)}</sup>`, `≈ ${cs(u, 2)} V`]) })] };
+}
+const G = { uC: 'u<sub>C</sub>', E: 'E', t: 't', tau: 'τ' };
+function date() {
+  const charge = hasard([true, false]);
+  const [E, tau, u] = charge ? hasard([[12, 0.47, 10], [5.0, 2.0, 2.5], [9.0, 0.10, 6.0]]) : hasard([[12, 0.47, 2.0], [5.0, 2.0, 2.5], [9.0, 0.10, 1.0]]);
+  const t = charge ? -tau * Math.log(1 - u / E) : -tau * Math.log(u / E);
+  const ed = EQ.partie(EQ.exercice({
+    eq: charge ? 'uC = E (1 - exp(- [t|tau]))' : 'uC = E exp(- [t|tau])', g: G, cible: 't', outils: ['ln'], parentheses: charge,
+    valeurs: charge ? () => { const E = r(1, 12), tau = r(.2, 5), t = tau * r(.1, 2); return { E, t, tau, uC: E * (1 - Math.exp(-t / tau)) }; }
+      : () => { const E = r(1, 12), t = r(.1, 10), tau = r(.2, 5); return { E, t, tau, uC: E * Math.exp(-t / tau) }; },
+    aides: charge ? ['Divise d\'abord par E.', 'Fais passer le 1 à gauche, puis applique ×(−1).', 'Applique ln aux deux membres.', 'Multiplie par τ, puis par −1.'] : ['Divise d\'abord par E.', 'Applique ln aux deux membres.', 'Multiplie par τ, puis par −1.'],
+  }), { q: `Isole t dans ${uC} = ${charge ? `E(1 − ${E_T})` : `E ${E_T}`} (glisse les grandeurs et les outils, puis vérifie l'étape).`, solution: `<p>t = −τ ln(${charge ? '1 − ' : ''}${uC}/E)</p>` });
+  return { theme: 'Date pour atteindre une tension', enonce: `<p>${charge ? 'Un condensateur déchargé se charge' : 'Un condensateur chargé se décharge'} ; E = ${cs(E, 2)} V et τ = ${cs(tau, 2)} s.</p>`,
+    parties: [ed, nb(`À quelle date ${uC} vaut-elle ${cs(u, 2)} V ? (en secondes)`, 't =', t, 's', { rel: .02,
+      diag: v => (proche(v, -t, .03) ? 'Attention au signe : le ln est négatif, t est positive.' : proche(v, charge ? -tau * Math.log(u / E) : -tau * Math.log(1 - u / E), .03) ? (charge ? 'C\'est une charge : t = −τ ln(1 − u/E).' : 'C\'est une décharge : t = −τ ln(u/E).') : `t = −τ ln(${charge ? '1 − ' : ''}u/E).`),
+      solution: demo([`t = −τ ln(${charge ? '1 − ' : ''}${fr(uC, 'E')})`, `= −${cs(tau, 2)} × ln(${charge ? '1 − ' : ''}${fr(cs(u, 2), cs(E, 2))})`, `≈ ${cs(t, 2)} s`]) })] };
+}
+function effet() {
+  const [txt, b, ind] = hasard([
+    ['On double la résistance R. La durée de la charge est :', '2', 'τ = RC : si R double, τ double, et la charge dure deux fois plus longtemps.'],
+    ['On divise la capacité C par 2. La durée de la charge est :', '0.5', 'τ = RC : si C est divisée par 2, τ aussi.'],
+    ['On double la tension E du générateur. La durée de la charge est :', '1', 'τ = RC ne dépend pas de E : la charge dure aussi longtemps (u<sub>C</sub> monte jusqu\'à 2E).'],
+    ['On double R et on divise C par 2. La durée de la charge est :', '1', 'τ = RC : (2R) × (C/2) = RC, inchangé.']]);
+  const [Rk, Cmu] = hasard([[10, 47], [2.2, 1000], [100, 4.7]]), tau = Rk * Cmu * 1e-3;
+  return { theme: 'Durée de la charge', parties: [fq.choix(txt, [o('2', 'multipliée par 2'), o('0.5', 'divisée par 2'), o('1', 'inchangée')], b, { melanger: false, indice: ind, solution: `<p>${ind}</p>` }),
+    nb(`Avec R = ${fmt(Rk)} kΩ et C = ${fmt(Cmu)} µF, au bout de combien de temps la charge est-elle terminée (à plus de 99 %) ? (en secondes)`, 'Δt =', 5 * tau, 's', {
+      diag: v => (proche(v, tau, .03) ? 'Au bout de τ, la charge n\'est faite qu\'à 63 % : il faut 5τ.' : 'Δt = 5τ = 5RC.'),
+      solution: demo(['τ = RC', `= ${fmt(Rk)} × 10<sup>3</sup> × ${fmt(Cmu)} × 10<sup>−6</sup>`, `≈ ${cs(tau, 2)} s`, '> donc :', `5τ ≈ ${cs(5 * tau, 2)} s`]) })] };
+}
+
+CRC.serie({
+  app: document.getElementById('app'),
+  badge: 'MODULE 3 · QUESTIONS', titre: 'Charge et décharge',
+  intro: '<p class="er-contexte">Équation différentielle, solution à vérifier, A et B, temps caractéristique τ = RC (tangente, 63 %, 37 %, 5τ), date pour atteindre une tension. Les valeurs changent à chaque série.</p>',
+  questions: () => [mailles(), equation(), constanteB(), constanteA(), tauRC(), tangente(), pourcent(), tension(), date(), effet()],
+  revoir: { href: 'module_3a_cours.html', label: 'Revoir les cours' },
+  suite: { href: 'module_4.html', label: 'Module 4 : exercices →' },
+});
+CRC.menu('module_3_questions');
+</script>
+</body>
+</html>

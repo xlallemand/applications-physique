@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : lois des circuits — Circuit RC</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="crc.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<link rel="stylesheet" href="../../assets/montage.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="crc.js"></script>
+<script src="../../assets/montage.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 1 · COURS</span>
+    <h2 class="er-titre">Lois des circuits (rappels)</h2>
+    <p class="er-contexte">Avant d'étudier le condensateur, quelques rappels : l'<b>intensité</b> d'un courant, les <b>conventions</b> pour flécher les tensions, et l'<b>ordre à suivre</b> pour écrire les lois d'un circuit.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 1 : lois des circuits (rappels).
+   1. Intensité : I = Q / Δt en régime permanent, i = dq/dt en régime variable, intensité algébrique ;
+      exemple : charge transportée ; « À toi » : I à partir de Q et Δt, signe de i.
+   2. Conventions récepteur et générateur (schémas MONTAGE), puissance p = u i ;
+      « À toi » : reconnaître la convention, puissance reçue.
+   3. Étudier un circuit : courant et tension le long des fils, lois des nœuds et des mailles,
+      ordre à suivre (4 étapes), appareils de mesure ; lien facultatif vers « Réaliser un montage électrique » ;
+      « À toi » : loi des mailles, branchement de l'oscilloscope.
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { fr, o, demo, fmt, cs, proche, CALC, uC, uR, dd } = CRC;
+const c = h => `<span class="c">${h}</span>`;
+const LIEN_MONTAGE = `<div class="ph-lien-app"><p>Pour t'entraîner à réaliser un montage (boucle principale, dérivations, multimètres, oscilloscope) :</p>
+  <span class="er-actions" style="margin:0"><a class="btn-small" href="../../montage-electrique/index.html" target="_blank" rel="noopener">Réaliser un montage électrique ↗</a></span></div>`;
+
+/* ---------- 1. Intensité ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. L\'intensité du courant');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Un courant électrique est un déplacement de charges. Son <b>intensité</b> est le <b>débit de charges</b> : la charge qui traverse une section du circuit par seconde.</p>
+      <div class="cle"><p><b class="cle-titre">Régime permanent (courant constant).</b></p>
+        <p class="crs-formule">I = ${fr('Q', 'Δt')}</p>
+        <p>I en ampères (A), Q en coulombs (C), Δt en secondes (s) : 1 A = 1 C·s<sup>−1</sup>.</p></div>
+      <div class="cle"><p><b class="cle-titre">Régime variable.</b> L'intensité change au cours du temps : on prend une durée très courte dt, pendant laquelle passe la charge dq.</p>
+        <p class="crs-formule">i = ${dd('q')}</p>
+        <p>i est la <b>dérivée</b> de la charge par rapport au temps.</p></div>
+      <p><b>Intensité algébrique.</b> On choisit un sens et on le flèche sur le fil. Si le courant circule dans le sens de la flèche, i &gt; 0 ; s'il circule dans l'autre sens, i &lt; 0.</p>
+    </div>
+    ${exemple(`<p>Un courant d'intensité I = 0,20 A circule pendant 5,0 min. Quelle charge a traversé le circuit ?</p>
+      ${demo(['Δt = 5,0 × 60', '= 300 s', '> donc :', 'Q = I × Δt', '= 0,20 × 300', `= ${c('60 C')}`])}`)}`);
+  const [Q, mn] = hasard([[3.0, 2.0], [6.0, 4.0], [1.2, 1.0], [9.0, 5.0]]);
+  const I = Q / (mn * 60);
+  c_.aToi(carte, [
+    { titre: 'Calcule une intensité', enonce: `<p>Une charge Q = ${fmt(Q, 1)} C traverse un fil en ${fmt(mn, 1)} min.</p>`,
+      parties: [{ type: 'nombre', q: 'Calcule l\'intensité du courant, en ampères.', label: 'I =', valeur: I, rel: .02, unite: 'A' + CALC, signe: false,
+        diag: v => (proche(v, Q / mn, .03) ? 'Convertis la durée en secondes : 1 min = 60 s.' : proche(v, Q * mn * 60, .03) ? 'I = Q / Δt : on divise la charge par la durée.' : 'I = Q / Δt, avec Δt en secondes.'),
+        solution: demo([`Δt = ${fmt(mn)} × 60`, `= ${fmt(mn * 60)} s`, '> donc :', 'I = ' + fr('Q', 'Δt'), '= ' + fr(fmt(Q, 1), fmt(mn * 60)), `= ${c(fmt(+I.toPrecision(2)) + ' A')}`]) }] },
+    { titre: 'Le signe de i', parties: [{ type: 'choix', q: 'Sur un fil, i est fléchée vers la droite. Un ampèremètre indique i = −2,0 mA. Le courant circule :', melanger: false,
+      options: [o('g', 'vers la gauche'), o('d', 'vers la droite'), o('r', 'on ne peut pas savoir')], bonne: 'g',
+      indices: { d: 'i est négative : le courant circule dans le sens opposé à la flèche.', r: 'Le signe de i indique le sens du courant par rapport à la flèche.' },
+      solution: '<p>i &lt; 0 : le courant circule dans le sens opposé à la flèche, donc vers la gauche.</p>' }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Conventions ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Conventions récepteur et générateur');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Une tension se représente par une flèche : la tension u<sub>AB</sub> = V<sub>A</sub> − V<sub>B</sub> est fléchée de B vers A (la pointe vers A). Pour un dipôle, on choisit comment flécher sa tension par rapport à l'intensité qui le traverse.</p>
+      <div class="crc-schemas">
+        <div><p class="crc-legende"><b>Convention récepteur</b> : u et i de sens opposés</p>${CRC.schema(CRC.dipole('resistance', 'recepteur', { u: 'u_R' }), { aria: 'Résistance en convention récepteur : flèche de u opposée à celle de i' })}</div>
+        <div><p class="crc-legende"><b>Convention générateur</b> : u et i de même sens</p>${CRC.schema(CRC.dipole('source', 'generateur', { u: 'E', nom: 'G' }), { aria: 'Générateur en convention générateur : flèches de u et de i de même sens' })}</div>
+      </div>
+      <div class="cle"><p><b class="cle-titre">Puissance.</b> p = u × i (en watts, W).</p>
+        <p>En convention récepteur, si p &gt; 0, le dipôle <b>reçoit</b> de l'énergie ; en convention générateur, si p &gt; 0, il en <b>fournit</b>.</p>
+        <p>On flèche le générateur en convention générateur, et tous les autres dipôles (résistance, condensateur…) en convention récepteur.</p></div>
+      <p><b>Résistance</b> (convention récepteur) : loi d'Ohm u<sub>R</sub> = R i, puissance reçue p = R i<sup>2</sup>.</p>
+    </div>
+    ${exemple(`<p>Une résistance R = 100 Ω, fléchée en convention récepteur, est traversée par i = 0,050 A.</p>
+      ${demo([`${uR} = R i`, '= 100 × 0,050', '= 5,0 V', '> puissance reçue :', `p = ${uR} × i`, '= 5,0 × 0,050', `= ${c('0,25 W')}`])}`)}`);
+  // un schéma au hasard : convention à reconnaître
+  const cas = hasard([['resistance', 'recepteur', false], ['resistance', 'generateur', true], ['condensateur', 'recepteur', true], ['source', 'generateur', false]]);
+  const [U, I] = hasard([[6.0, 0.10], [12, 0.25], [4.5, 0.30]]);
+  c_.aToi(carte, [
+    { titre: 'Quelle convention ?', enonce: CRC.schema(CRC.dipole(cas[0], cas[1], { gauche: cas[2], nom: cas[0] === 'source' ? 'G' : cas[0] === 'condensateur' ? 'C' : 'R' }), { aria: 'Dipôle fléché' }),
+      parties: [{ type: 'choix', q: 'Ce dipôle est fléché en convention :', melanger: false,
+        options: [o('recepteur', 'récepteur'), o('generateur', 'générateur')], bonne: cas[1],
+        indices: { recepteur: 'Compare le sens des deux flèches : ici, u et i sont de même sens.', generateur: 'Compare le sens des deux flèches : ici, u et i sont de sens opposés.' },
+        solution: `<p>Les flèches de u et de i sont ${cas[1] === 'recepteur' ? 'de sens opposés : convention récepteur' : 'de même sens : convention générateur'}.</p>` }] },
+    { titre: 'Puissance reçue', enonce: `<p>Un dipôle fléché en convention récepteur a une tension u = ${fmt(U)} V à ses bornes et est traversé par i = ${fmt(I)} A.</p>`,
+      parties: [{ type: 'nombre', q: 'Calcule la puissance qu\'il reçoit.', label: 'p =', valeur: U * I, rel: .01, unite: 'W' + CALC, signe: false,
+        diag: v => (proche(v, U / I, .02) ? 'p = u × i : on multiplie.' : 'p = u × i.'),
+        solution: demo(['p = u × i', `= ${fmt(U)} × ${fmt(I)}`, `= ${c(fmt(+(U * I).toPrecision(3)) + ' W')}`]) }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 3. Étudier un circuit ---------- */
+function etape3(c_) {
+  const carte = c_.carte('3. Étudier un circuit : l\'ordre à suivre');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Les lois.</b></p>
+        <ul class="er-liste"><li>Dans une branche, l'intensité est la même avant et après un dipôle.</li>
+          <li>La tension est la même en tout point d'un fil (tension nulle aux bornes d'un fil).</li>
+          <li><b>Loi des nœuds</b> : la somme des intensités qui arrivent à un nœud est égale à la somme de celles qui en partent.</li>
+          <li><b>Loi des mailles</b> : la tension entre deux points est la même, quel que soit le chemin suivi.</li></ul></div>
+      <div class="cle"><p><b class="cle-titre">L'ordre à suivre, à chaque fois.</b></p>
+        <ol class="er-liste"><li>Flécher i au générateur (convention générateur).</li>
+          <li>Flécher les intensités dans chaque branche (loi des nœuds).</li>
+          <li>Flécher les tensions aux bornes de chaque dipôle (convention récepteur).</li>
+          <li>Écrire les lois des mailles.</li></ol></div>
+      <div class="cle"><p><b class="cle-titre">Appareils de mesure.</b> L'ampèremètre se branche <b>en série</b> ; le voltmètre et l'oscilloscope se branchent <b>en dérivation</b> (voie CH1 ou CH2, et la masse). L'oscilloscope mesure des tensions : pour <b>visualiser une intensité</b>, on visualise la tension aux bornes d'une résistance, u<sub>R</sub> = R i.</p></div>
+      ${LIEN_MONTAGE}
+    </div>
+    ${exemple(`<p>Circuit de charge d'un condensateur : un générateur de tension E, une résistance R et un condensateur C en série, interrupteur K fermé.</p>
+      ${CRC.schema(CRC.circuit('charge', { E: true, i: true, uR: true, uC: true, ferme: true }), { aria: 'Circuit de charge fléché : E, i, u_R et u_C' })}
+      ${demo(['> 1. i est fléchée au générateur, en convention générateur (même sens que E).', '> 2. Une seule maille, pas de nœud : la même intensité i partout.', `> 3. ${uR} et ${uC} sont fléchées en convention récepteur (sens opposé à i).`, '> 4. Loi des mailles (tension aux bornes du générateur, par les deux chemins) :', `E = ${uR} + ${uC}`])}`)}`);
+  const [E, u] = hasard([[12, 4.5], [6.0, 2.2], [9.0, 5.4], [5.0, 3.1]]);
+  c_.aToi(carte, [
+    { titre: 'Loi des mailles', enonce: `<p>Dans le circuit de l'exemple, E = ${fmt(E)} V et, à un instant donné, ${uR} = ${fmt(u)} V.</p>`,
+      parties: [{ type: 'nombre', q: `Calcule ${uC} à cet instant.`, label: `${uC} =`, valeur: E - u, tol: .01, unite: 'V', signe: false,
+        diag: v => (proche(v, E + u, .01) ? `Loi des mailles : E = ${uR} + ${uC}, donc ${uC} = E − ${uR}.` : `${uC} = E − ${uR}.`),
+        solution: demo([`E = ${uR} + ${uC}`, `⟺ ${uC} = E − ${uR}`, `= ${fmt(E)} − ${fmt(u)}`, `= ${c(fmt(E - u, 1) + ' V')}`]) }] },
+    { titre: 'Visualiser l\'intensité', parties: [{ type: 'choix', q: 'Pour visualiser l\'intensité i à l\'oscilloscope, on branche la voie CH1 aux bornes :', melanger: false,
+      options: [o('R', 'de la résistance'), o('C', 'du condensateur'), o('G', 'du générateur')], bonne: 'R',
+      indices: { C: `La tension aux bornes du condensateur n'est pas proportionnelle à i.`, G: 'La tension E du générateur est constante : elle ne suit pas i.' },
+      solution: `<p>${uR} = R i : la tension aux bornes de la résistance est proportionnelle à i.</p>` }] },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Intensité : <span class="crc-nobr">I = Q / Δt</span> en régime permanent, <span class="crc-nobr">i = ${dd('q')}</span> en régime variable (1 A = 1 C·s<sup>−1</sup>) ; i &lt; 0 si le courant circule dans le sens opposé à la flèche.</p></div>
+    <div class="cle"><p>Convention <b>générateur</b> (u et i de même sens) pour le générateur ; convention <b>récepteur</b> (sens opposés) pour les autres dipôles. Résistance : <span class="crc-nobr">u<sub>R</sub> = R i</span>.</p></div>
+    <div class="cle"><p>Ordre à suivre : 1. i au générateur ; 2. intensités (loi des nœuds) ; 3. tensions (convention récepteur) ; 4. lois des mailles.</p></div>
+    <div class="cle"><p>Ampèremètre en série ; voltmètre et oscilloscope en dérivation ; une intensité se visualise par la tension aux bornes d'une résistance.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1_questions.html">Série de questions →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+CRC.menu('module_1_cours');
+</script>
+</body>
+</html>

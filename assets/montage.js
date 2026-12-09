@@ -18,7 +18,10 @@
    circuit = {
      vb: [largeur, hauteur],
      dipoles: [{ id, type, x, y, rot, valeur, nom, mesure, inverse, com }],
-       type : generateur | resistance (valeur en Ω) | lampe | interrupteur | del | moteur | amperemetre | voltmetre
+       type : generateur | resistance (valeur en Ω, ou texte écrit tel quel : 'R') | lampe | interrupteur | del | moteur | amperemetre | voltmetre
+              | condensateur | source (source idéale de tension, cercle traversé) | inverseur (interrupteur trois voies :
+                borne commune 'b' en (16, 0), plots 1 en (−12, −10) et 2 en (−12, 10) avant rotation ; état { position: 1 | 2 })
+                (condensateur, source et inverseur : schéma seulement, ajoutés par « Circuit RC »)
               | voie (voie de l'oscilloscope : voie 1 ou 2, dir 'haut'|'bas'|'gauche'|'droite' ; x, y : point
                 où arrive la flèche CH1 ou CH2 ; borne 'a' : ce point ; borne 'b' : la masse, en masse: [x, y])
        bornes du symbole : 'a' (côté gauche avant rotation) et 'b' ;
@@ -27,8 +30,9 @@
        com : ±1, côté de la borne COM (affiché avec l'option com)
      fils: [{ id, pts: [[x, y], …], a, b }],   a, b : 'R1.a', 'G.b' ou l'identifiant d'un nœud
      noeuds: [{ id, x, y }], croisements: [{ x, y }] (fils qui se croisent sans se toucher),
-     intensites: [{ nom: 'I_1', x, y, dir: 'bas'|'haut'|'gauche'|'droite', cote }],
-     tensions: [{ nom: 'U_G', x1, y1, x2, y2, cote }],
+     intensites: [{ nom: 'I_1', x, y, dir: 'bas'|'haut'|'gauche'|'droite', cote, coul }],
+     tensions: [{ nom: 'U_G', x1, y1, x2, y2, cote, coul }],   coul (facultatif) : couleur de la flèche et du nom
+     textes: [{ x, y, t, coul, a }],             textes libres (t : texte, '_' pour un indice ; a : 'start'|'middle'|'end'), facultatif
      masse: { x, y },                           point où est dessiné le symbole de masse de l'oscilloscope (une seule fois)
      sens: [2, 2],                              sensibilités des voies de l'oscilloscope (V/div)
      tension: 8,                                tension à régler sur le générateur (V)
@@ -794,11 +798,23 @@
       case 'voltmetre': return [`<circle class="ms-trait ms-fond" r="11"/>${up('V')}`, 11];
       case 'moteur': return [`<circle class="ms-trait ms-fond" r="11"/>${up('M')}`, 11];
       case 'lampe': return [`${et && et.allumee ? '<circle class="ms-halo" r="17"/>' : ''}<circle class="ms-trait ms-fond" r="10"/><path class="ms-trait" d="M-7.1 -7.1 L7.1 7.1 M-7.1 7.1 L7.1 -7.1"/>`, 10];
-      case 'resistance': return [`<rect class="ms-trait ms-fond" x="-21" y="-8" width="42" height="16"/><text class="ms-valeur" transform="rotate(${-(d.rot || 0)})" x="0" y="0" dy=".35em" text-anchor="middle">${d.valeur} Ω</text>`, 21];
+      case 'resistance': return [`<rect class="ms-trait ms-fond" x="-21" y="-8" width="42" height="16"/><text class="ms-valeur" transform="rotate(${-(d.rot || 0)})" x="0" y="0" dy=".35em" text-anchor="middle">${typeof d.valeur === 'string' ? d.valeur : d.valeur + ' Ω'}</text>`, 21];
       case 'interrupteur': {
         const ouvert = et && et.ouvert != null ? et.ouvert : true;
         return [(ouvert ? '<path class="ms-trait" d="M-14 0 L-10 0 L9 -11"/>' : '<path class="ms-trait" d="M-14 0 L-10 0 L11 -3.2"/>')
           + '<path class="ms-trait" d="M10 0 H14 M10 0 V-4"/><circle class="ms-pt" cx="-10" r="1.8"/>', 14];
+      }
+      // condensateur : deux armatures parallèles
+      case 'condensateur': return ['<path class="ms-trait" d="M-14 0 H-4 M4 0 H14"/><path class="ms-trait ms-armature" d="M-4 -11 V11 M4 -11 V11"/>', 14];
+      // source idéale de tension : cercle traversé par le trait du fil
+      case 'source': return ['<circle class="ms-trait ms-fond" r="12"/><path class="ms-trait" d="M-12 0 H12"/>', 12];
+      // interrupteur trois voies (inverseur) : borne commune en 'b' (16, 0), plots 1 en (−12, −10) et 2 en (−12, 10)
+      // (avant rotation) ; et.position : 1 ou 2 (2 par défaut)
+      case 'inverseur': {
+        const pos = et && et.position === 1 ? 1 : 2, yb = pos === 1 ? -10 : 10;
+        const t = (k, y) => `<text class="ms-lab" transform="translate(-17 ${y}) rotate(${-(d.rot || 0)})" x="0" y="0" dy=".35em" text-anchor="middle">${k}</text>`;
+        return [`<path class="ms-trait" d="M16 0 H10 M10 0 L-10.4 ${(yb * .82).toFixed(1)}"/><circle class="ms-pt" cx="10" r="1.8"/>
+          <circle class="ms-pt" cx="-12" cy="-10" r="1.8"/><circle class="ms-pt" cx="-12" cy="10" r="1.8"/>${t('1', -15)}${t('2', 15)}`, 16];
       }
       case 'del': return [`<path class="ms-trait ms-fond" d="M-7 -8 L-7 8 L7 0 Z"/><path class="ms-trait" d="M-12 0 H-7 M7 -8 V8 M7 0 H12"/>
         <path class="ms-trait ms-fin" d="M1 -10 L7 -16 M5 -7 L11 -13"/><path class="ms-pointe" d="M7 -16 l-4 1 l3 3 z M11 -13 l-4 1 l3 3 z"/>`, 12];
@@ -886,18 +902,20 @@
       (c.croisements || []).forEach((k, i) => { if (permis('croisement')) cibles += `<circle class="ms-cible-n" data-type="croisement" data-id="${i}" cx="${k.x}" cy="${k.y}" r="13"/>`; });
       (c.intensites || []).forEach(i => {
         const R = { bas: 90, haut: -90, droite: 0, gauche: 180 }[i.dir] || 0, vert = i.dir === 'bas' || i.dir === 'haut';
-        haut += `<g transform="translate(${i.x} ${i.y}) rotate(${R})"><path class="ms-pointe" d="M4 0 L-4 -4 L-4 4 Z"/></g>`;
+        haut += `<g transform="translate(${i.x} ${i.y}) rotate(${R})"><path class="ms-pointe" d="M4 0 L-4 -4 L-4 4 Z"${i.coul ? ` style="fill:${i.coul}"` : ''}/></g>`;
         const [lx, ly] = vert ? [i.x + (i.cote === 'droite' ? 9 : -9), i.y] : [i.x, i.y + (i.cote === 'bas' ? 11 : -10)];
-        haut += `<text class="ms-nom" x="${lx}" y="${ly}" dy=".35em" text-anchor="${vert ? (i.cote === 'droite' ? 'start' : 'end') : 'middle'}">${nomHTML(i.nom)}</text>`;
+        haut += `<text class="ms-nom" x="${lx}" y="${ly}" dy=".35em" text-anchor="${vert ? (i.cote === 'droite' ? 'start' : 'end') : 'middle'}"${i.coul ? ` style="fill:${i.coul}"` : ''}>${nomHTML(i.nom)}</text>`;
       });
       (c.tensions || []).forEach(u => {
         const dx = u.x2 - u.x1, dy = u.y2 - u.y1, d = Math.hypot(dx, dy), ux = dx / d, uy = dy / d;
-        haut += `<path class="ms-tension" d="M${u.x1} ${u.y1} L${(u.x2 - ux * 5).toFixed(1)} ${(u.y2 - uy * 5).toFixed(1)}"/>`
-              + `<path class="ms-pointe" d="M${u.x2} ${u.y2} l${(-ux * 7 - uy * 3.5).toFixed(1)} ${(-uy * 7 + ux * 3.5).toFixed(1)} l${(uy * 7).toFixed(1)} ${(-ux * 7).toFixed(1)} z"/>`;
+        const cs = u.coul ? ` style="stroke:${u.coul}"` : '', cf = u.coul ? ` style="fill:${u.coul}"` : '';
+        haut += `<path class="ms-tension" d="M${u.x1} ${u.y1} L${(u.x2 - ux * 5).toFixed(1)} ${(u.y2 - uy * 5).toFixed(1)}"${cs}/>`
+              + `<path class="ms-pointe" d="M${u.x2} ${u.y2} l${(-ux * 7 - uy * 3.5).toFixed(1)} ${(-uy * 7 + ux * 3.5).toFixed(1)} l${(uy * 7).toFixed(1)} ${(-ux * 7).toFixed(1)} z"${cf}/>`;
         const mx = (u.x1 + u.x2) / 2, my = (u.y1 + u.y2) / 2;
         const [lx, ly, an] = Math.abs(dx) > Math.abs(dy) ? [mx, my + (u.cote === 'bas' ? 11 : -9), 'middle'] : [mx + (u.cote === 'droite' ? 7 : -7), my, u.cote === 'droite' ? 'start' : 'end'];
-        haut += `<text class="ms-nom" x="${lx}" y="${ly}" dy=".35em" text-anchor="${an}">${nomHTML(u.nom)}</text>`;
+        haut += `<text class="ms-nom" x="${lx}" y="${ly}" dy=".35em" text-anchor="${an}"${cf}>${nomHTML(u.nom)}</text>`;
       });
+      (c.textes || []).forEach(k => { haut += `<text class="ms-nom" x="${k.x}" y="${k.y}" dy=".35em" text-anchor="${k.a || 'middle'}"${k.coul ? ` style="fill:${k.coul}"` : ''}>${nomHTML(k.t)}</text>`; });
       svg.innerHTML = fond + haut + cibles;
     }
     // ---------- appui : élément le plus proche du point touché (les fils courts restent faciles à toucher) ----------

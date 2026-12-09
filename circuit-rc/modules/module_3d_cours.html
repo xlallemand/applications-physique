@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : temps caractéristique — Circuit RC</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="crc.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="crc.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 3 · COURS 4 / 5</span>
+    <h2 class="er-titre">Le temps caractéristique τ</h2>
+    <p class="er-contexte">τ = RC fixe la durée de la charge ou de la décharge. On le lit sur une courbe u<sub>C</sub>(t) de deux façons : avec la <b>tangente à l'origine</b>, ou avec la méthode des <b>63 %</b> (charge) ou des <b>37 %</b> (décharge).</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 3d : temps caractéristique τ = RC.
+   1. Tangente à l'origine : elle coupe l'asymptote u = E (charge) ou l'axe des temps (décharge) en t = τ ;
+      justification par la pente E/τ ; « À toi » : lire τ sur une courbe avec sa tangente, en déduire C.
+   2. 63 % et 37 % : u_C(τ) = E(1 − e^(−1)) = 0,632 E en charge, E e^(−1) = 0,368 E en décharge ;
+      « À toi » : u_C(τ), lire τ par la méthode des 63 % ou des 37 %.
+   3. 5τ : 1 − e^(−5) = 0,993, régime permanent atteint à plus de 99 % ; « À toi » : durée de la charge.
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { fr, o, demo, fmt, cs, proche, CALC, uC, dd, ex, COUL, ENCRE2 } = CRC;
+const c = h => `<span class="c">${h}</span>`;
+const E_T = ex('−t/τ');
+
+/* courbe numérique u_C(t) (t en ms) ; o : { charge, E, tau, tangente, pourcent, xmax, pasX, pasY } */
+function courbe(o) {
+  return CRC.fig(W => {
+    const f = o.charge ? t => o.E * (1 - Math.exp(-t / o.tau)) : t => o.E * Math.exp(-t / o.tau);
+    const d = { x: [0, o.xmax, o.pasX, 't (ms)'], y: [0, o.E * 1.2, o.pasY, 'u_C (V)'], sous: [5, 2], ratio: .58, largeur: 520,
+      courbes: [{ f, coul: COUL.uC }], traits: [], aria: `${o.charge ? 'Charge' : 'Décharge'} : u_C en fonction de t` };
+    if (o.charge) d.traits.push({ x1: 0, y1: o.E, x2: o.xmax, y2: o.E, coul: COUL.E, tirets: true, ep: 1.2 });
+    if (o.tangente) d.traits.push(o.charge ? { x1: 0, y1: 0, x2: o.tau * 1.15, y2: o.E * 1.15 } : { x1: 0, y1: o.E, x2: o.tau, y2: 0 });
+    if (o.repere) {
+      const v = o.charge ? o.E * (1 - Math.exp(-1)) : o.E * Math.exp(-1);
+      d.traits.push({ x1: 0, y1: v, x2: o.tau, y2: v, coul: ENCRE2, tirets: true, ep: 1 }, { x1: o.tau, y1: v, x2: o.tau, y2: 0, coul: ENCRE2, tirets: true, ep: 1 });
+    }
+    return CRC.graphe(W, d);
+  });
+}
+
+/* ---------- 1. Tangente à l'origine ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. La tangente à l\'origine');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="crc-schemas"><div><p class="crc-legende">Charge</p>${CRC.courbeCharge({ tangente: true })}</div><div><p class="crc-legende">Décharge</p>${CRC.courbeDecharge({ tangente: true })}</div></div>
+      <div class="cle"><p><b class="cle-titre">Lecture de τ.</b> La tangente à la courbe à t = 0 coupe l'<b>asymptote ${uC} = E</b> (charge) ou l'<b>axe des temps</b> (décharge) à la date <b>t = τ</b>.</p></div>
+      <p><b>Pourquoi ?</b> En charge, la pente de la tangente à l'origine est la dérivée en t = 0 :</p>
+      ${demo([`${dd(uC)}(0) = ${fr('E', 'τ')} e<sup>0</sup>`, `= ${fr('E', 'τ')}`, `> la tangente a pour équation u = ${fr('E', 'τ')} t ; elle atteint E quand :`, `${fr('E', 'τ')} t = E`, '⟺ t = τ'])}
+    </div>
+    ${exemple(`<p>Charge avec E = 10 V. On trace la tangente à l'origine : elle coupe la droite u = 10 V à t = 20 ms.</p>
+      ${courbe({ charge: true, E: 10, tau: 20, tangente: true, xmax: 100, pasX: 20, pasY: 2 })}
+      ${demo([`> lecture : ${c('τ = 20 ms')}`, '> avec R = 10 kΩ, on en déduit la capacité :', 'C = ' + fr('τ', 'R'), '= ' + fr('20 × 10<sup>−3</sup>', '10 × 10<sup>3</sup>'), `= ${c('2,0 × 10<sup>−6</sup> F')}`, '> soit 2,0 µF.'])}`)}`);
+  const [charge, E, tau, Rk] = hasard([[true, 6, 4, 2.0], [false, 8, 3, 1.5], [true, 12, 15, 10], [false, 5, 25, 50]]);
+  const pas = tau <= 5 ? 5 : 20, C = tau * 1e-3 / (Rk * 1e3);
+  c_.aToi(carte, [
+    { titre: 'Lis τ avec la tangente', enonce: `<p>${charge ? 'Charge' : 'Décharge'} d'un condensateur ; la tangente à l'origine est tracée.</p>${courbe({ charge, E, tau, tangente: true, xmax: pas * 5, pasX: pas, pasY: E <= 6 ? 1 : 2 })}`,
+      parties: [{ type: 'nombre', q: 'Lis τ, en millisecondes.', label: 'τ =', valeur: tau, rel: .06, unite: 'ms', signe: false,
+        diag: v => (proche(v, tau * 5, .1) ? 'Ça, c\'est 5τ : lis l\'intersection de la tangente.' : charge ? 'Lis la date où la tangente coupe l\'asymptote u = E.' : 'Lis la date où la tangente coupe l\'axe des temps.'),
+        solution: `<p>La tangente coupe ${charge ? 'l\'asymptote' : 'l\'axe des temps'} à t = ${fmt(tau)} ms : τ = ${c(fmt(tau) + ' ms')}.</p>` },
+      { type: 'nombre', q: `La résistance vaut R = ${fmt(Rk)} kΩ. Calcule C, en microfarads.`, label: 'C =', valeur: C * 1e6, rel: .06, unite: 'µF' + CALC, signe: false,
+        diag: v => (proche(v, tau * Rk, .1) ? 'C = τ / R : on divise.' : proche(v, C, .1) || proche(v, C * 1e3, .1) || proche(v, C * 1e9, .1) ? 'τ en secondes, R en ohms, puis C en µF (1 µF = 10<sup>−6</sup> F).' : 'τ = RC, donc C = τ / R.'),
+        solution: demo(['C = ' + fr('τ', 'R'), '= ' + fr(`${fmt(tau)} × 10<sup>−3</sup>`, `${fmt(Rk)} × 10<sup>3</sup>`), `= ${c(cs(C * 1e6, 2) + ' µF')}`]) }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. 63 % et 37 % ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Les méthodes des 63 % et des 37 %');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      ${demo(['> charge, à t = τ :', `${uC}(τ) = E(1 − e<sup>−1</sup>)`, '≈ 0,632 E', '> décharge, à t = τ :', `${uC}(τ) = E e<sup>−1</sup>`, '≈ 0,368 E'])}
+      <div class="cle"><p><b class="cle-titre">À t = τ :</b> en charge, ${uC} = <b>0,63 E</b> (le condensateur est chargé à 63 %) ; en décharge, ${uC} = <b>0,37 E</b> (déchargé à 63 %).</p>
+        <p><b>Méthode.</b> On calcule 0,63 E (ou 0,37 E), on place cette valeur sur l'axe des tensions, on la reporte sur la courbe, puis on lit la date : c'est τ.</p></div>
+      <div class="crc-schemas"><div>${CRC.courbeCharge({ pourcent: 63 })}</div><div>${CRC.courbeDecharge({ pourcent: 37 })}</div></div>
+    </div>
+    ${exemple(`<p>Décharge à partir de E = 10 V : 0,37 × 10 = 3,7 V. On reporte 3,7 V sur la courbe :</p>
+      ${courbe({ charge: false, E: 10, tau: 20, repere: true, xmax: 100, pasX: 20, pasY: 2 })}
+      ${demo([`> la courbe passe à 3,7 V à t = 20 ms : ${c('τ = 20 ms')}`])}`)}`);
+  const [charge, E, tau] = hasard([[true, 5, 30], [false, 6, 12], [true, 10, 8], [false, 12, 35]]);
+  const v = charge ? E * (1 - Math.exp(-1)) : E * Math.exp(-1);
+  const pas = tau <= 12 ? 10 : 20;
+  c_.aToi(carte, [
+    { titre: 'Lis τ par la méthode des ' + (charge ? '63 %' : '37 %'), enonce: `<p>${charge ? 'Charge' : 'Décharge'} d'un condensateur, E = ${fmt(E)} V.</p>${courbe({ charge, E, tau, xmax: pas * 5, pasX: pas, pasY: E <= 6 ? 1 : 2 })}`,
+      parties: [{ type: 'nombre', q: `Calcule ${uC}(τ), en volts.`, label: `${uC}(τ) =`, valeur: v, rel: .02, unite: 'V' + CALC, signe: false,
+        diag: x => (proche(x, charge ? E * Math.exp(-1) : E * (1 - Math.exp(-1)), .03) ? (charge ? 'En charge : 0,63 E.' : 'En décharge : 0,37 E.') : `${charge ? '0,63' : '0,37'} × E.`),
+        solution: `<p>${uC}(τ) = ${charge ? '0,63' : '0,37'} × ${fmt(E)} ≈ ${c(cs(v, 2) + ' V')}.</p>` },
+      { type: 'nombre', q: 'Reporte cette valeur sur la courbe et lis τ, en millisecondes.', label: 'τ =', valeur: tau, rel: .08, unite: 'ms', signe: false,
+        diag: () => `Cherche la date où la courbe passe à ${cs(v, 2)} V.`,
+        solution: `<p>La courbe passe à ${cs(v, 2)} V à t ≈ ${fmt(tau)} ms : τ ≈ ${c(fmt(tau) + ' ms')}.</p>` }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 3. 5τ ---------- */
+function etape3(c_) {
+  const carte = c_.carte('3. Au bout de 5τ : le régime permanent');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      ${demo([`${uC}(5τ) = E(1 − e<sup>−5</sup>)`, '≈ 0,993 E'])}
+      <div class="cle"><p><b class="cle-titre">Au bout de 5τ</b>, le condensateur est chargé (ou déchargé) à <b>plus de 99 %</b> : on considère que le régime permanent est atteint.</p></div>
+      ${CRC.courbeCharge({ cinq: true, regimes: true })}
+    </div>
+    ${exemple(`<p>R = 2,2 kΩ ; C = 470 µF. Durée de la charge ?</p>
+      ${demo(['τ = RC', '= 2,2 × 10<sup>3</sup> × 470 × 10<sup>−6</sup>', '≈ 1,0 s', '> donc :', `5τ ≈ ${c('5 s')}`])}`)}`);
+  const [Rk, Cmu] = hasard([[10, 100], [4.7, 22], [1.0, 1000], [47, 10]]);
+  const tau = Rk * Cmu * 1e-3;
+  c_.aToi(carte, [
+    { titre: 'Durée d\'une charge', enonce: `<p>Un condensateur de ${fmt(Cmu)} µF se charge à travers une résistance de ${fmt(Rk)} kΩ.</p>`,
+      parties: [{ type: 'nombre', q: 'Au bout de combien de temps est-il chargé à plus de 99 %, en secondes ?', label: 'Δt =', valeur: 5 * tau, rel: .02, unite: 's' + CALC, signe: false,
+        diag: v => (proche(v, tau, .03) ? 'Ça, c\'est τ : au bout de τ, il n\'est chargé qu\'à 63 %.' : 'Δt = 5τ = 5RC, R en Ω et C en F.'),
+        solution: demo(['τ = RC', `= ${fmt(Rk)} × 10<sup>3</sup> × ${fmt(Cmu)} × 10<sup>−6</sup>`, `≈ ${cs(tau, 2)} s`, '> donc :', `5τ ≈ ${c(cs(5 * tau, 2) + ' s')}`]) }] },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p><b>τ = RC</b> (en s) : temps caractéristique.</p></div>
+    <div class="cle"><p><b>Tangente à l'origine</b> : elle coupe l'asymptote ${uC} = E (charge) ou l'axe des temps (décharge) en t = τ.</p></div>
+    <div class="cle"><p>À t = τ : ${uC} = <b>0,63 E</b> en charge, <b>0,37 E</b> en décharge (e<sup>−1</sup> ≈ 0,37).</p></div>
+    <div class="cle"><p>Au bout de <b>5τ</b> : chargé ou déchargé à plus de 99 %, régime permanent.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3e_cours.html">Cours : date pour atteindre une tension →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#tau">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+CRC.menu('module_3d_cours');
+</script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : questions — Circuit RC</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="crc.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/montage.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="crc.js"></script>
+<script src="../../assets/montage.js"></script>
+<script src="figures.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* ============================================================
+   Série du module 2 : 10 questions (valeurs tirées au hasard).
+   1. q = C u                       2. C = q / u
+   3. conversions nF, µF, F         4. signe des charges sur le schéma (sens de i)
+   5. sens de la flèche u_C         6. i = C du/dt avec la pente d'une droite u_C(t)
+   7. signe de i selon la variation de u_C
+   8. effet de S, ℓ ou ε sur C      9. C = εS/ℓ (calcul)
+   10. capteur de niveau : hauteur de liquide à partir de C
+   ============================================================ */
+const { o, fq, fmt, cs, sci, proche, fr, demo, hasard, uC, dd, COUL } = CRC;
+const nb = (q, label, valeur, unite, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, rel: .015, calc: true, signe: false, cs: 2 }, opts);
+const sc = (q, label, valeur, unite, opts) => Object.assign({ type: 'sci', q, label, valeur, unite, rel: .02, calc: true, cs: 2 }, opts);
+const E0 = '8,85 × 10<sup>−12</sup>';
+
+function qCu() {
+  const [Cmu, U] = hasard([[470, 12], [22, 9.0], [1000, 5.0], [4.7, 230]]), q = Cmu * 1e-6 * U;
+  return { theme: 'q = C u<sub>C</sub>', enonce: `<p>Un condensateur de capacité C = ${fmt(Cmu)} µF est chargé sous ${uC} = ${cs(U, 2)} V.</p>`,
+    parties: [sc('Calcule la charge q de son armature positive.', 'q =', q, 'C', {
+      diag: v => (proche(v, Cmu * U, .03) ? 'C en farads : 1 µF = 10<sup>−6</sup> F.' : proche(v, Cmu * 1e-6 / U, .03) ? 'q = C u : on multiplie.' : `q = C ${uC}.`),
+      solution: demo([`q = C ${uC}`, `= ${fmt(Cmu)} × 10<sup>−6</sup> × ${cs(U, 2)}`, `≈ ${sci(q, 2)} C`]) })] };
+}
+function capacite() {
+  const [q, U] = hasard([[3.3e-5, 15], [1.1e-3, 5.0], [4.4e-8, 2.0], [9.4e-4, 2.0]]), C = q / U;
+  return { theme: 'Capacité', enonce: `<p>Sous la tension ${uC} = ${cs(U, 2)} V, l'armature positive d'un condensateur porte la charge q = ${sci(q, 2)} C.</p>`,
+    parties: [sc('Calcule sa capacité.', 'C =', C, 'F', {
+      diag: v => (proche(v, q * U, .03) ? `C = q / ${uC} : on divise.` : `C = q / ${uC}.`),
+      solution: demo([`C = ${fr('q', uC)}`, '= ' + fr(sci(q, 2), cs(U, 2)), `≈ ${sci(C, 2)} F`]) })] };
+}
+function conversion() {
+  const [v, de, vers, res] = hasard([[4.7, 'µF', 'nF', 4700], [220, 'nF', 'µF', 0.22], [100, 'nF', 'µF', 0.1], [2.2, 'mF', 'µF', 2200], [0.47, 'µF', 'nF', 470]]);
+  return { theme: 'Unités de capacité', enonce: '<p>1 mF = 10<sup>−3</sup> F ; 1 µF = 10<sup>−6</sup> F ; 1 nF = 10<sup>−9</sup> F.</p>',
+    parties: [nb(`Convertis C = ${fmt(v)} ${de} en ${vers}.`, 'C =', res, vers, { calc: false, rel: .001,
+      diag: x => (proche(x, v * v / res, .01) ? 'Tu as converti dans le mauvais sens.' : `Il y a un facteur 1 000 entre deux préfixes voisins (m, µ, n).`),
+      solution: `<p>C = ${fmt(v)} ${de} = ${fmt(res)} ${vers}.</p>` })] };
+}
+// schéma de charge où i arrive sur l'armature du haut (sens normal) ou du bas (i fléchée vers la gauche)
+function schemaI(bas) {
+  const c = CRC.circuit('charge', { E: true, i: true, ferme: true });
+  if (bas) c.intensites[0].dir = 'gauche';
+  return CRC.schema(c, { aria: bas ? 'i fléchée vers la gauche dans le fil du haut : elle arrive sur le condensateur par l\'armature du bas' : 'i fléchée vers la droite dans le fil du haut : elle arrive sur l\'armature du haut' });
+}
+function charges() {
+  const bas = hasard([true, false]);
+  return { theme: 'Signe des charges', enonce: `<p>On a fléché l'intensité i sur ce schéma.</p>${schemaI(bas)}`,
+    parties: [fq.choix('Quelle armature du condensateur porte la charge q (et l\'autre −q) ?', [o('h', 'l\'armature du haut'), o('b', 'l\'armature du bas')], bas ? 'b' : 'h', { melanger: false,
+      indice: 'q est sur l\'armature où arrive i : suis le sens de la flèche de i jusqu\'au condensateur.',
+      solution: `<p>i arrive sur l'armature du ${bas ? 'bas' : 'haut'} : elle porte q.</p>` })] };
+}
+function flecheU() {
+  const bas = hasard([true, false]);
+  return { theme: `Flécher ${uC}`, enonce: `<p>On a fléché l'intensité i sur ce schéma.</p>${schemaI(bas)}`,
+    parties: [fq.choix(`On flèche ${uC} en convention récepteur. La flèche de ${uC} pointe :`, [o('h', 'vers le haut'), o('b', 'vers le bas')], bas ? 'b' : 'h', { melanger: false,
+      indice: `Convention récepteur : ${uC} et i de sens opposés ; la flèche de ${uC} pointe vers l'armature où arrive i.`,
+      solution: `<p>i arrive par le ${bas ? 'bas' : 'haut'} : la flèche de ${uC} pointe vers le ${bas ? 'bas' : 'haut'} (sens opposé à i dans le condensateur).</p>` })] };
+}
+// graduations simples : pas de 0,5, 1 ou 2 selon la valeur
+const pasDe = v => (v <= 2 ? .5 : v <= 6 ? 1 : 2);
+const droite = (U, T) => CRC.fig(W => CRC.graphe(W, { x: [0, T + 2 * pasDe(T), pasDe(T), 't (s)'], y: [0, U + 2 * pasDe(U), pasDe(U), 'u_C (V)'], ratio: .5, largeur: 420,
+  courbes: [{ f: x => Math.min(x, T) / T * U, coul: COUL.uC }], aria: `u_C croît en ligne droite de 0 à ${U} V en ${T} s` }));
+function pente() {
+  const [U, T, Cmu] = hasard([[10, 5, 100], [6, 2, 470], [5, 10, 1000], [8, 4, 220]]), i = Cmu * 1e-6 * U / T;
+  return { theme: `i = C ${dd(uC)}`, enonce: `<p>Un condensateur de capacité C = ${fmt(Cmu)} µF est chargé à courant constant.</p>${droite(U, T)}`,
+    parties: [nb('Calcule l\'intensité du courant pendant la charge, en milliampères.', 'i =', i * 1e3, 'mA', {
+      diag: v => (proche(v, i, .03) ? 'Donne i en mA.' : proche(v, U / T, .03) ? 'Multiplie la pente par C.' : `i = C × Δ${uC} / Δt.`),
+      solution: demo([`i = C ${dd(uC)}`, `= ${fmt(Cmu)} × 10<sup>−6</sup> × ${fr(fmt(U), fmt(T))}`, `= ${fmt(+(i * 1e3).toPrecision(3))} mA`]) })] };
+}
+function signeI() {
+  const [cas, b] = hasard([[`${uC} augmente`, 'pos'], [`${uC} diminue`, 'neg'], [`${uC} reste constante`, 'nul']]);
+  return { theme: 'Signe de i', parties: [fq.choix(`i est fléchée vers l'armature q, ${uC} en convention récepteur. Si ${cas}, l'intensité i est :`, [o('pos', 'positive'), o('neg', 'négative'), o('nul', 'nulle')], b, { melanger: false,
+    indice: `i = C ${dd(uC)} a le signe de la dérivée de ${uC}.`,
+    solution: `<p>i = C ${dd(uC)} : ${b === 'pos' ? 'dérivée positive, i > 0 (charge)' : b === 'neg' ? 'dérivée négative, i < 0 (décharge)' : 'dérivée nulle, i = 0 (interrupteur ouvert)'}.</p>` })] };
+}
+function effet() {
+  const [txt, b, ind] = hasard([
+    ['On double la surface S des armatures. La capacité est :', '2', 'C = εS/ℓ est proportionnelle à S.'],
+    ['On double la distance ℓ entre les armatures. La capacité est :', '0.5', 'ℓ est au dénominateur : si ℓ double, C est divisée par 2.'],
+    ['On remplace l\'air (ε<sub>0</sub>) par un isolant de permittivité 3 ε<sub>0</sub>. La capacité est :', '3', 'C est proportionnelle à ε.'],
+    ['On rapproche les armatures : ℓ est divisée par 3. La capacité est :', '3', 'ℓ est au dénominateur : si ℓ est divisée par 3, C est multipliée par 3.'],
+    ['On double S et on double ℓ. La capacité est :', '1', 'S double (C × 2), ℓ double (C ÷ 2) : les deux effets se compensent.']]);
+  return { theme: 'C = εS/ℓ', parties: [fq.choix(txt + ' (C = εS/ℓ)', [o('2', '× 2'), o('0.5', '÷ 2'), o('3', '× 3'), o('1', 'inchangée')], b, { melanger: false, indice: ind, solution: `<p>${ind}</p>` })] };
+}
+function calculC() {
+  const [Scm, lmm, k, iso] = hasard([[50, 0.10, 1, 'd\'air'], [10, 0.020, 3, 'd\'un plastique de permittivité 3 ε<sub>0</sub>'], [400, 1.0, 80, 'd\'eau (ε = 80 ε<sub>0</sub>)'], [2, 0.010, 1, 'd\'air']]);
+  const C = k * 8.85e-12 * Scm * 1e-4 / (lmm * 1e-3);
+  return { theme: 'Calcul d\'une capacité', enonce: `<p>Deux armatures de ${fmt(Scm)} cm<sup>2</sup> sont séparées par ${fmt(lmm)} mm ${iso}. On donne : C = εS/ℓ ; ε<sub>0</sub> = ${E0} F·m<sup>−1</sup>.</p>`,
+    parties: [sc('Calcule la capacité.', 'C =', C, 'F', {
+      diag: v => (proche(v, C * 1e4, .05) ? 'S en m<sup>2</sup> : 1 cm<sup>2</sup> = 10<sup>−4</sup> m<sup>2</sup>.' : proche(v, C / 1e3, .05) ? 'ℓ en m : 1 mm = 10<sup>−3</sup> m.' : k > 1 && proche(v, C / k, .03) ? `ε = ${k} ε<sub>0</sub>.` : 'C = εS/ℓ, en unités SI.'),
+      solution: demo([`C = ${fr('ε S', 'ℓ')}`, '= ' + fr(`${k > 1 ? k + ' × ' : ''}${E0} × ${fmt(Scm)} × 10<sup>−4</sup>`, `${fmt(lmm)} × 10<sup>−3</sup>`), `≈ ${sci(C, 2)} F`]) })] };
+}
+function niveau() {
+  const [C0, C1, H, x] = hasard([[100, 500, 2.0, 1.5], [80, 400, 1.2, 0.30], [150, 750, 3.0, 2.4], [60, 260, 0.80, 0.20]]);
+  const Cm = C0 + (C1 - C0) * x / H;
+  return { theme: 'Capteur de niveau', enonce: `<p>Dans une cuve de hauteur ${cs(H, 2)} m, un capteur capacitif mesure ${fmt(C0)} pF quand la cuve est vide et ${fmt(C1)} pF quand elle est pleine ; la capacité varie proportionnellement à la hauteur de liquide. Il mesure ${fmt(Cm)} pF.</p>`,
+    parties: [nb('Quelle est la hauteur de liquide, en mètres ?', 'x =', x, 'm', {
+      diag: v => (proche(v, Cm / C1 * H, .02) ? `Le capteur vaut déjà ${fmt(C0)} pF cuve vide : compare C − ${fmt(C0)} à ${fmt(C1)} − ${fmt(C0)}.` : 'x = H × (C − C<sub>vide</sub>) / (C<sub>pleine</sub> − C<sub>vide</sub>).'),
+      solution: demo(['x = H × ' + fr('C − C<sub>vide</sub>', 'C<sub>pleine</sub> − C<sub>vide</sub>'), `= ${cs(H, 2)} × ${fr(`${fmt(Cm)} − ${fmt(C0)}`, `${fmt(C1)} − ${fmt(C0)}`)}`, `= ${cs(x, 2)} m`]) })] };
+}
+
+CRC.serie({
+  app: document.getElementById('app'),
+  badge: 'MODULE 2 · QUESTIONS', titre: 'Le condensateur',
+  intro: '<p class="er-contexte">q = C u<sub>C</sub>, i = C du<sub>C</sub>/dt, signe des charges et sens des flèches, unités, C = εS/ℓ et capteurs capacitifs. Les valeurs changent à chaque série.</p>',
+  questions: () => [qCu(), capacite(), conversion(), charges(), flecheU(), pente(), signeI(), effet(), calculC(), niveau()],
+  revoir: { href: 'module_2a_cours.html', label: 'Revoir les cours' },
+  suite: { href: 'module_3a_cours.html', label: 'Module 3 : charge et décharge →' },
+});
+CRC.menu('module_2_questions');
+</script>
+</body>
+</html>

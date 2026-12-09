@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : le condensateur — Circuit RC</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="crc.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<link rel="stylesheet" href="../../assets/montage.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="crc.js"></script>
+<script src="../../assets/montage.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · COURS 1 / 2</span>
+    <h2 class="er-titre">Le condensateur</h2>
+    <p class="er-contexte">Un condensateur stocke des charges électriques. Trois choses à retenir : <b>le schéma</b> (i, u<sub>C</sub> et le signe des charges), la relation <b>q = C u<sub>C</sub></b>, et savoir retrouver <b>i = C du<sub>C</sub>/dt</b>.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 2a : le condensateur (les trois choses à retenir du professeur).
+   1. Constitution : deux armatures conductrices séparées par un isolant, charges q et −q ;
+      +q sur l'armature où arrive i ; u_C fléchée en convention récepteur (vers l'armature +q) ;
+      vidéo facultative ; « À toi » : signe des charges, sens de la flèche u_C.
+   2. q = C u_C, capacité en farads, ordres de grandeur ; exemple ; « À toi » : q, puis C.
+   3. i = dq/dt = C du_C/dt (démonstration) ; régime continu : i = 0 ; exemple avec une droite u_C(t) ;
+      « À toi » : i à partir de la pente, u_C constante.
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { fr, o, demo, fmt, sci, proche, CALC, uC, dd, COUL } = CRC;
+const c = h => `<span class="c">${h}</span>`;
+const VIDEO = `<div class="ph-lien-app"><p>Pour voir un condensateur se charger, puis se décharger (vidéo facultative) :</p>
+  <span class="er-actions" style="margin:0"><a class="btn-small" href="https://www.youtube.com/watch?v=A-0Wf2xaYa0" target="_blank" rel="noopener">▶ La « condensation de l'électricité » ↗</a></span></div>`;
+
+/* ---------- 1. Constitution ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Armatures, charges et schéma');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Un condensateur est formé de <b>deux armatures conductrices</b> (deux plaques de métal) séparées par un <b>isolant</b> (air, plastique, céramique…). Le courant ne traverse pas l'isolant : les charges s'accumulent sur les armatures.</p>
+      <div class="cle"><p><b class="cle-titre">1<sup>re</sup> chose à retenir : le schéma.</b></p>
+        <ul class="er-liste"><li>Les deux armatures portent des charges opposées : <b>q</b> et <b>−q</b>.</li>
+          <li><b>+q est sur l'armature où arrive i</b> (le courant y apporte des charges positives).</li>
+          <li>u<sub>C</sub> est fléchée en convention récepteur : <b>i et u<sub>C</sub> de sens opposés</b>, la flèche de u<sub>C</sub> pointe vers l'armature +q.</li></ul>
+        ${CRC.schema(CRC.circuit('charge', { E: true, i: true, uC: true, charges: true, ferme: true }), { aria: 'Condensateur en charge : i arrive sur l\'armature du haut, qui porte +q ; u_C pointe vers elle' })}</div>
+      ${VIDEO}
+    </div>
+    ${exemple(`<p>Sur le schéma, i circule dans le fil du haut vers la droite, puis descend vers le condensateur : elle arrive sur l'armature du haut.</p>
+      ${demo(['> L\'armature du haut porte +q, celle du bas −q.', `> La flèche de ${uC} part de l'armature du bas et pointe vers celle du haut (sens opposé à i).`])}`)}`);
+  c_.aToi(carte, [
+    { titre: 'Le signe des charges', enonce: `<p>On flèche maintenant i dans l'autre sens : i arrive sur le condensateur par l'armature du <b>bas</b>.</p>`,
+      parties: [{ type: 'choix', q: 'Quelle armature porte la charge q (positive si i > 0) ?', melanger: false,
+        options: [o('bas', 'l\'armature du bas'), o('haut', 'l\'armature du haut')], bonne: 'bas',
+        indices: { haut: '+q est sur l\'armature où arrive i : ici, celle du bas.' },
+        solution: '<p>q est sur l\'armature où arrive i : l\'armature du bas.</p>' },
+      { type: 'choix', q: `La flèche de ${uC} pointe alors :`, melanger: false,
+        options: [o('bas', 'vers l\'armature du bas'), o('haut', 'vers l\'armature du haut')], bonne: 'bas',
+        indices: { haut: `En convention récepteur, ${uC} et i sont de sens opposés : la flèche de ${uC} pointe vers l'armature q.` },
+        solution: `<p>i et ${uC} de sens opposés : la flèche de ${uC} pointe vers l'armature q, celle du bas.</p>` }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. q = C u ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. La capacité : q = C u<sub>C</sub>');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">2<sup>e</sup> chose à retenir</b> (se dit « Q = Cu ») :</p>
+        <p class="crs-formule">q = C ${uC}</p>
+        <p>q : charge de l'armature où arrive i (C) ; ${uC} : tension aux bornes du condensateur (V) ; C : <b>capacité</b> du condensateur, en <b>farads</b> (F).</p></div>
+      <p>Le farad est une très grande unité : les capacités usuelles vont du <b>nanofarad</b> (1 nF = 10<sup>−9</sup> F) au <b>microfarad</b> (1 µF = 10<sup>−6</sup> F), parfois au millifarad.</p>
+    </div>
+    ${exemple(`<p>Un condensateur de capacité C = 470 µF est chargé sous ${uC} = 12 V.</p>
+      ${demo(['q = C ' + uC, '= 470 × 10<sup>−6</sup> × 12', `≈ ${c('5,6 × 10<sup>−3</sup> C')}`])}`)}`);
+  const [Cmu, U] = hasard([[220, 9.0], [100, 5.0], [47, 12], [330, 6.0]]);
+  const q = Cmu * 1e-6 * U;
+  const [q2, U2] = hasard([[2.2e-6, 5.0], [1.0e-5, 10], [6.6e-4, 3.0]]);
+  c_.aToi(carte, [
+    { titre: 'Calcule une charge', enonce: `<p>Un condensateur de capacité C = ${Cmu} µF est chargé sous ${uC} = ${fmt(U, 1)} V.</p>`,
+      parties: [{ type: 'sci', q: 'Calcule la charge q de son armature positive.', label: 'q =', valeur: q, cs: 2, unite: 'C' + CALC,
+        diag: v => (proche(v, Cmu * U, .03) ? 'Convertis la capacité en farads : 1 µF = 10<sup>−6</sup> F.' : proche(v, Cmu * 1e-6 / U, .03) ? 'q = C × u : on multiplie.' : `q = C ${uC}, C en farads.`),
+        solution: demo(['q = C ' + uC, `= ${Cmu} × 10<sup>−6</sup> × ${fmt(U, 1)}`, `≈ ${c(sci(q, 2) + ' C')}`]) }] },
+    { titre: 'Calcule une capacité', enonce: `<p>Sous ${uC} = ${fmt(U2, 1)} V, l'armature positive d'un condensateur porte q = ${sci(q2, 2)} C.</p>`,
+      parties: [{ type: 'sci', q: 'Calcule sa capacité.', label: 'C =', valeur: q2 / U2, cs: 2, unite: 'F' + CALC,
+        diag: v => (proche(v, q2 * U2, .03) ? `q = C ${uC} donne C = q / ${uC} : on divise.` : `C = q / ${uC}.`),
+        solution: demo([`q = C ${uC}`, `⟺ C = ${fr('q', uC)}`, '= ' + fr(sci(q2, 2), fmt(U2, 1)), `≈ ${c(sci(q2 / U2, 2) + ' F')}`]) }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 3. i = C du/dt ---------- */
+// u_C(t) qui croît en ligne droite : de 0 à U en T ms
+const pasDe = v => (v <= 2 ? .5 : v <= 6 ? 1 : 2);
+const droite = (U, T) => CRC.fig(W => CRC.graphe(W, { x: [0, T + 2 * pasDe(T), pasDe(T), 't (ms)'], y: [0, U + 2 * pasDe(U), pasDe(U), 'u_C (V)'], ratio: .5, largeur: 420,
+  courbes: [{ f: x => Math.min(x, T) / T * U, coul: COUL.uC }], aria: `u_C croît en ligne droite de 0 à ${U} V en ${T} ms` }));
+function etape3(c_) {
+  const carte = c_.carte('3. L\'intensité : i = C du<sub>C</sub>/dt');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">3<sup>e</sup> chose à retenir : savoir la retrouver.</b></p>
+        ${demo(['i = ' + dd('q'), '> or q = C ' + uC + ', avec C constante :', 'i = ' + fr('d(C ' + uC + ')', 'dt'), '= C ' + dd(uC)])}
+        <p class="crs-formule">i = C ${dd(uC)}</p>
+        <p>(i fléchée vers l'armature q, ${uC} en convention récepteur.)</p></div>
+      <p><b>Conséquences.</b> Si ${uC} augmente, i &gt; 0 : le condensateur se charge. Si ${uC} est constante (régime continu, condensateur chargé), <b>i = 0</b> : le condensateur se comporte comme un <b>interrupteur ouvert</b>. Si ${uC} varie en ligne droite, i est constante : C × (pente de la droite).</p>
+    </div>
+    ${exemple(`<p>Un condensateur de capacité C = 10 µF est chargé par un courant constant : ${uC} passe de 0 à 5,0 V en 10 ms.</p>
+      ${droite(5, 10)}
+      ${demo([dd(uC) + ' = ' + fr('Δ' + uC, 'Δt'), '= ' + fr('5,0', '10 × 10<sup>−3</sup>'), '= 500 V·s<sup>−1</sup>', '> donc :', 'i = C ' + dd(uC), '= 10 × 10<sup>−6</sup> × 500', `= ${c('5,0 × 10<sup>−3</sup> A')}`, '> soit 5,0 mA.'])}`)}`);
+  const [U, T, Cmu] = hasard([[8, 4, 22], [6, 12, 100], [10, 5, 4.7], [4, 8, 47]]);
+  const i = Cmu * 1e-6 * U / (T * 1e-3);
+  c_.aToi(carte, [
+    { titre: 'Calcule i à partir de la courbe', enonce: `<p>Un condensateur de capacité C = ${fmt(Cmu)} µF est chargé ; ${uC}(t) est représentée ci-dessous.</p>${droite(U, T)}`,
+      parties: [{ type: 'nombre', q: 'Calcule l\'intensité du courant pendant la charge, en milliampères.', label: 'i =', valeur: i * 1e3, rel: .02, unite: 'mA' + CALC, signe: false,
+        diag: v => (proche(v, i, .03) ? 'Donne le résultat en milliampères (1 A = 1 000 mA).' : proche(v, i * 1e6, .03) || proche(v, i * 1e9, .03) ? 'Convertis : C en farads, Δt en secondes.' : proche(v, U / T, .03) ? 'Tu as calculé la pente seulement : multiplie-la par C.' : `i = C × Δ${uC} / Δt.`),
+        solution: demo([dd(uC) + ' = ' + fr('Δ' + uC, 'Δt'), '= ' + fr(fmt(U), `${fmt(T)} × 10<sup>−3</sup>`), `= ${fmt(U / T * 1e3)} V·s<sup>−1</sup>`, '> donc :', 'i = C ' + dd(uC), `= ${fmt(Cmu)} × 10<sup>−6</sup> × ${fmt(U / T * 1e3)}`, `= ${c(fmt(+(i * 1e3).toPrecision(2)) + ' mA')}`]) },
+      { type: 'choix', q: `Après ${fmt(T)} ms, ${uC} reste égale à ${fmt(U)} V. L'intensité du courant est alors :`, melanger: false,
+        options: [o('0', 'nulle'), o('meme', 'la même qu\'avant'), o('neg', 'négative')], bonne: '0',
+        indices: { meme: `i = C ${dd(uC)} : si ${uC} ne varie plus, sa dérivée est nulle.`, neg: `${uC} ne diminue pas : sa dérivée n'est pas négative.` },
+        solution: `<p>${uC} constante : ${dd(uC)} = 0, donc i = 0. Le condensateur se comporte comme un interrupteur ouvert.</p>` }] },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p><b>1. Le schéma.</b> Deux armatures séparées par un isolant, charges q et −q ; <b>+q sur l'armature où arrive i</b> ; i et ${uC} de sens opposés (convention récepteur).</p></div>
+    <div class="cle"><p><b>2. <span class="crc-nobr">q = C ${uC}</span></b> : C, capacité en farads (F) ; capacités usuelles du nF au µF.</p></div>
+    <div class="cle"><p><b>3. Savoir retrouver</b> <span class="crc-nobr">i = ${dd('q')} = C ${dd(uC)}</span>. En régime continu (${uC} constante), i = 0 : le condensateur se comporte comme un interrupteur ouvert.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2b_cours.html">Cours : capteurs capacitifs →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+CRC.menu('module_2a_cours');
+</script>
+</body>
+</html>

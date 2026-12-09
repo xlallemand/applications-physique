@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : vérifier qu'une expression est solution — Circuit RC</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="crc.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="crc.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 3 · COURS 3 / 5</span>
+    <h2 class="er-titre">Vérifier qu'une expression est solution</h2>
+    <p class="er-contexte">Au bac, on fait souvent établir l'équation différentielle, puis <b>vérifier</b> qu'une expression proposée, comme A e<sup>−t/τ</sup> + B, en est solution, et <b>trouver A et B</b>. Il faut savoir dériver une exponentielle.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 3c : vérifier qu'une expression est solution d'une équation différentielle.
+   1. Dérivée de e^(at), de A e^(−t/τ) + B, de E(1 − e^(−t/τ)) ; « À toi » : deux dérivées.
+   2. Méthode : dériver, remplacer dans l'équation, identifier B (terme constant), puis A (condition initiale) ;
+      exemple : charge ; « À toi » : décharge (B = 0, A = E).
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { fr, o, demo, fmt, proche, uC, dd, ex } = CRC;
+const c = h => `<span class="c">${h}</span>`;
+const E_T = ex('−t/τ');
+
+/* ---------- 1. Dériver une exponentielle ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Dériver une exponentielle');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Dérivée de e<sup>at</sup></b> (a constante) :</p>
+        <p class="crs-formule">${fr('d', 'dt')}(e<sup>at</sup>) = a e<sup>at</sup></p>
+        <p>Avec a = −${fr('1', 'τ')} : la dérivée de ${E_T} est −${fr('1', 'τ')} ${E_T}. La dérivée d'une constante est nulle.</p></div>
+      ${demo([`${fr('d', 'dt')}(A ${E_T} + B) = A × (−${fr('1', 'τ')} ${E_T}) + 0`, `= −${fr('A', 'τ')} ${E_T}`])}
+    </div>
+    ${exemple(`<p>Dérivée de ${uC}(t) = E(1 − ${E_T}) = E − E ${E_T} :</p>
+      ${demo([`${dd(uC)} = 0 − E × (−${fr('1', 'τ')} ${E_T})`, `= ${c(fr('E', 'τ') + ' ' + E_T)}`, '> positive : la tension augmente.'])}`)}`);
+  const [k, tau] = hasard([[5, 2], [12, 4], [8, 0.5], [3, 0.1]]);
+  c_.aToi(carte, [
+    { titre: 'Dérive', parties: [
+      { type: 'choix', q: `La dérivée de u(t) = ${fmt(k)} e<sup class="crc-exp">−t/${fmt(tau)}</sup> est :`, melanger: false, colonne: true,
+        options: [o('ok', `−${fmt(k / tau)} e<sup class="crc-exp">−t/${fmt(tau)}</sup>`), o('pos', `${fmt(k / tau)} e<sup class="crc-exp">−t/${fmt(tau)}</sup>`), o('meme', `${fmt(k)} e<sup class="crc-exp">−t/${fmt(tau)}</sup>`), o('fois', `−${fmt(k * tau)} e<sup class="crc-exp">−t/${fmt(tau)}</sup>`)], bonne: 'ok',
+        indices: { pos: `a = −1/${fmt(tau)} est négatif : la dérivée aussi.`, meme: 'La dérivée de e<sup>at</sup> est a e<sup>at</sup> : il faut multiplier par a.', fois: `a = −1/${fmt(tau)} : on divise par ${fmt(tau)}.` },
+        solution: demo([`${fr('du', 'dt')} = ${fmt(k)} × (−${fr('1', fmt(tau))}) e<sup class="crc-exp">−t/${fmt(tau)}</sup>`, `= −${fmt(k / tau)} e<sup class="crc-exp">−t/${fmt(tau)}</sup>`]) },
+      { type: 'choix', q: `La dérivée de ${uC} = E ${E_T} est :`, melanger: false, colonne: true,
+        options: [o('ok', `−${fr('E', 'τ')} ${E_T}`), o('pos', `${fr('E', 'τ')} ${E_T}`), o('tau', `−E τ ${E_T}`)], bonne: 'ok',
+        indices: { pos: 'a = −1/τ : la dérivée est négative (la tension diminue).', tau: 'On multiplie par a = −1/τ : on divise par τ.' },
+        solution: `<p>${dd(uC)} = E × (−${fr('1', 'τ')}) ${E_T} = −${fr('E', 'τ')} ${E_T}.</p>` }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Vérifier, puis trouver A et B ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Vérifier une solution, trouver A et B');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Méthode.</b></p>
+        <ol class="er-liste"><li>Dériver l'expression proposée.</li><li>Remplacer ${uC} et ${dd(uC)} dans l'équation différentielle.</li>
+          <li>Les termes en ${E_T} doivent s'annuler : il reste le terme constant, qui donne B.</li><li>La condition initiale ${uC}(0) donne A.</li></ol></div>
+    </div>
+    ${exemple(`<p>Charge : ${dd(uC)} + ${fr(uC, 'τ')} = ${fr('E', 'τ')}, avec ${uC}(0) = 0. On propose ${uC} = A ${E_T} + B.</p>
+      ${demo([`> 1. ${dd(uC)} = −${fr('A', 'τ')} ${E_T}`, '> 2. on remplace dans l\'équation :', `−${fr('A', 'τ')} ${E_T} + ${fr(`A ${E_T} + B`, 'τ')} = ${fr('E', 'τ')}`, `> 3. les termes en ${E_T} s'annulent :`, `${fr('B', 'τ')} = ${fr('E', 'τ')}`, '⟺ B = E', '> l\'expression est bien solution, avec B = E.', `> 4. ${uC}(0) = A + B = 0 :`, 'A = −B', '= −E', '> finalement :', `${c(`${uC}(t) = E(1 − ${E_T})`)}`])}`)}`);
+  const E = hasard([5.0, 6.0, 9.0, 12]);
+  c_.aToi(carte, [
+    { titre: 'À toi : la décharge', enonce: `<p>Décharge : ${dd(uC)} + ${fr(uC, 'τ')} = 0, avec ${uC}(0) = E = ${fmt(E, 1)} V. On propose ${uC} = A ${E_T} + B.</p>`,
+      parties: [
+        { type: 'choix', q: 'On remplace dans l\'équation. On obtient :', melanger: false, colonne: true,
+          options: [o('ok', `${fr('B', 'τ')} = 0`), o('E', `${fr('B', 'τ')} = ${fr('E', 'τ')}`), o('A', `${fr('A', 'τ')} = 0`)], bonne: 'ok',
+          indices: { E: 'Le second membre de l\'équation de la décharge est 0.', A: `Les termes en A ${E_T} s'annulent : −A/τ e<sup>−t/τ</sup> + A/τ e<sup>−t/τ</sup> = 0.` },
+          solution: demo([`−${fr('A', 'τ')} ${E_T} + ${fr(`A ${E_T} + B`, 'τ')} = 0`, `⟺ ${fr('B', 'τ')} = 0`]) },
+        { type: 'nombre', q: 'Que vaut B, en volts ?', label: 'B =', valeur: 0, tol: .001, unite: 'V', signe: false,
+          diag: () => 'B/τ = 0, donc B = 0.', solution: '<p>B = 0.</p>' },
+        { type: 'nombre', q: `Avec ${uC}(0) = ${fmt(E, 1)} V, que vaut A, en volts ?`, label: 'A =', valeur: E, tol: .01, unite: 'V',
+          diag: v => (proche(v, -E, .01) ? `${uC}(0) = A + B = A : A = E, positive.` : `${uC}(0) = A e<sup>0</sup> + B = A.`),
+          solution: demo([`${uC}(0) = A + B`, '= A', `> donc A = ${fmt(E, 1)} V et ${uC} = ${fmt(E, 1)} ${E_T}.`]) }] },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Dérivée : <span class="crc-nobr">${fr('d', 'dt')}(e<sup>at</sup>) = a e<sup>at</sup></span> ; <span class="crc-nobr">${fr('d', 'dt')}(A ${E_T} + B) = −${fr('A', 'τ')} ${E_T}</span>.</p></div>
+    <div class="cle"><p>Vérifier une solution : dériver, remplacer dans l'équation, les termes en ${E_T} s'annulent, le terme constant donne B ; la condition initiale donne A.</p></div>
+    <div class="cle"><p>Charge : B = E, A = −E. Décharge : B = 0, A = E.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3d_cours.html">Cours : temps caractéristique τ →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#verifier">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+CRC.menu('module_3c_cours');
+</script>
+</body>
+</html>

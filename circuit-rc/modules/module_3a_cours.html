@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : décharge d'un condensateur — Circuit RC</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="crc.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<link rel="stylesheet" href="../../assets/montage.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="crc.js"></script>
+<script src="../../assets/montage.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 3 · COURS 1 / 5</span>
+    <h2 class="er-titre">Décharge d'un condensateur</h2>
+    <p class="er-contexte">Un condensateur chargé sous la tension E se décharge dans une résistance R. On établit l'<b>équation différentielle</b> vérifiée par u<sub>C</sub>, puis on la résout. C'est <b>à savoir refaire intégralement</b>, à chaque fois.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 3a : décharge d'un condensateur dans une résistance.
+   1. Équation différentielle : méthode en 3 points (loi des mailles, relations du condensateur, condition
+      initiale) ; u_C + R i = 0, i = C du_C/dt ⟹ du_C/dt + u_C/τ = 0, τ = RC ; unité de RC ;
+      « À toi » : loi des mailles, équation obtenue, unité de RC.
+   2. Solution : u_C = A e^(−t/τ), u_C(0) = E ⟹ A = E ; allure, limites ; i = −(E/R) e^(−t/τ) < 0 ;
+      « À toi » : calcul de u_C(t), de i(0).
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { fr, o, demo, fmt, cs, proche, CALC, uC, uR, dd, ex } = CRC;
+const c = h => `<span class="c">${h}</span>`;
+const E_T = ex('−t/τ');
+
+/* ---------- 1. Équation différentielle ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. L\'équation différentielle');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Le condensateur est chargé : ${uC}(0) = E. À t = 0, on ferme l'interrupteur K : il se décharge dans la résistance R.</p>
+      ${CRC.schema(CRC.circuit('decharge', { i: true, uR: true, uC: true, charges: true, ferme: true }), { aria: 'Circuit de décharge : condensateur, résistance R et interrupteur K fermé ; i, u_R et u_C fléchées' })}
+      <div class="cle"><p><b class="cle-titre">Méthode (à refaire à chaque fois).</b></p>
+        <ol class="er-liste"><li>Loi des mailles.</li><li>Relations du condensateur (q = C ${uC}, i = C ${dd(uC)}) : on obtient une équation qui ne contient que ${uC}.</li><li>Résolution, avec la condition initiale.</li></ol></div>
+      ${demo(['> 1. Loi des mailles (pas de générateur) :', `${uC} + ${uR} = 0`, `⟺ ${uC} + R i = 0`, `> 2. avec i = C ${dd(uC)} :`, `${uC} + RC ${dd(uC)} = 0`, '> on divise par RC :', `${dd(uC)} + ${fr(uC, 'RC')} = 0`])}
+      <div class="cle"><p><b class="cle-titre">Équation différentielle de la décharge.</b></p>
+        <p class="crs-formule">${dd(uC)} + ${fr(uC, 'τ')} = 0 &nbsp; avec &nbsp; τ = RC</p>
+        <p>τ (« tau ») est le <b>temps caractéristique</b> du circuit.</p></div>
+    </div>
+    ${exemple(`<p>Quelle est l'unité de RC ?</p>
+      ${demo(['> loi d\'Ohm : u = R i, donc R s\'exprime en V·A<sup>−1</sup> ;', '> q = C u, donc C s\'exprime en C·V<sup>−1</sup> :', 'RC : V·A<sup>−1</sup> × C·V<sup>−1</sup>', '= C·A<sup>−1</sup>', '> or 1 A = 1 C·s<sup>−1</sup>, donc 1 C·A<sup>−1</sup> = 1 s :', `${c('τ = RC s\'exprime en secondes')}`])}`)}`);
+  c_.aToi(carte, [
+    { titre: 'Refais la démonstration', parties: [
+      { type: 'choix', q: 'Dans le circuit de décharge, la loi des mailles s\'écrit :', melanger: false, colonne: true,
+        options: [o('ok', `${uC} + ${uR} = 0`), o('E', `${uC} + ${uR} = E`), o('moins', `${uC} = ${uR}`)], bonne: 'ok',
+        indices: { E: 'Pendant la décharge, il n\'y a pas de générateur dans le circuit.', moins: `${uR} et ${uC} sont fléchées dans le même sens autour de la maille, en convention récepteur : leur somme est nulle.` },
+        solution: `<p>Pas de générateur : ${uC} + ${uR} = 0.</p>` },
+      { type: 'choix', q: `Avec ${uR} = R i et i = C ${dd(uC)}, on obtient :`, melanger: false, colonne: true,
+        options: [o('ok', `${dd(uC)} + ${fr(uC, 'RC')} = 0`), o('RC', `${dd(uC)} + RC ${uC} = 0`), o('sur', `${dd(uC)} + ${fr('R', 'C')} ${uC} = 0`)], bonne: 'ok',
+        indices: { RC: `${uC} + RC ${dd(uC)} = 0 : on divise par RC, donc ${uC} est divisée par RC.`, sur: `${uR} = R i = RC ${dd(uC)} : c'est le produit RC qui apparaît.` },
+        solution: demo([`${uC} + RC ${dd(uC)} = 0`, `⟺ ${dd(uC)} + ${fr(uC, 'RC')} = 0`]) },
+      { type: 'choix', q: 'τ = RC s\'exprime en :', melanger: false, options: [o('s', 'secondes'), o('ohm', 'ohms'), o('F', 'farads'), o('sans', 'sans unité')], bonne: 's',
+        indice: 'R en V·A<sup>−1</sup>, C en C·V<sup>−1</sup> : RC en C·A<sup>−1</sup>, et 1 A = 1 C·s<sup>−1</sup>.',
+        solution: '<p>RC s\'exprime en C·A<sup>−1</sup> = s : τ est une durée.</p>' }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Solution ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. La solution : u<sub>C</sub> = E e<sup>−t/τ</sup>');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Les solutions de ${dd(uC)} + ${fr(uC, 'τ')} = 0 sont de la forme ${uC} = A ${E_T}, A étant une constante. La condition initiale donne A :</p>
+      ${demo([`${uC}(0) = A e<sup>0</sup>`, '= A', `> or ${uC}(0) = E, donc A = E :`, `${uC}(t) = E ${E_T}`])}
+      <div class="cle"><p><b class="cle-titre">Décharge d'un condensateur.</b></p>
+        <p class="crs-formule">${uC}(t) = E ${E_T}</p>
+        <p>À t = 0, ${uC} = E ; quand t tend vers l'infini, ${E_T} tend vers 0 : ${uC} tend vers 0, le condensateur est déchargé.</p></div>
+      ${CRC.courbeDecharge({})}
+      <p><b>Intensité.</b> i = C ${dd(uC)} = C × E × ${fr('−1', 'τ')} ${E_T} = −${fr('E', 'R')} ${E_T} (car τ = RC). i &lt; 0 : le courant circule dans le sens opposé à la flèche (le condensateur se décharge) ; |i| est maximale à t = 0 (E/R), puis tend vers 0.</p>
+    </div>
+    ${exemple(`<p>E = 6,0 V ; R = 10 kΩ ; C = 100 µF. Que vaut ${uC} à t = 2,0 s ?</p>
+      ${demo(['τ = RC', '= 10 × 10<sup>3</sup> × 100 × 10<sup>−6</sup>', '= 1,0 s', '> donc :', `${uC}(2,0) = 6,0 × e<sup class="crc-exp">−2,0/1,0</sup>`, `≈ ${c('0,81 V')}`])}`)}`);
+  const [E, Rk, Cmu, t] = hasard([[12, 4.7, 220, 0.5], [5.0, 22, 47, 1.0], [9.0, 1.0, 470, 0.3], [6.0, 100, 10, 2.0]]);
+  const tau = Rk * 1e3 * Cmu * 1e-6, u = E * Math.exp(-t / tau), i0 = E / (Rk * 1e3);
+  c_.aToi(carte, [
+    { titre: 'Calcule la tension', enonce: `<p>Un condensateur chargé sous E = ${fmt(E, 1)} V se décharge dans R = ${fmt(Rk)} kΩ. C = ${fmt(Cmu)} µF.</p>`,
+      parties: [{ type: 'nombre', q: 'Calcule τ, en secondes.', label: 'τ =', valeur: tau, rel: .01, unite: 's' + CALC, signe: false,
+        diag: v => (proche(v, Rk * Cmu, .02) ? 'Convertis : R en ohms (1 kΩ = 10<sup>3</sup> Ω), C en farads (1 µF = 10<sup>−6</sup> F).' : 'τ = RC, R en Ω et C en F.'),
+        solution: demo(['τ = RC', `= ${fmt(Rk)} × 10<sup>3</sup> × ${fmt(Cmu)} × 10<sup>−6</sup>`, `≈ ${c(cs(tau, 2) + ' s')}`]) },
+      { type: 'nombre', q: `Calcule ${uC} à t = ${fmt(t)} s.`, label: `${uC} =`, valeur: u, rel: .02, unite: 'V' + CALC, signe: false,
+        diag: v => (proche(v, E * (1 - Math.exp(-t / tau)), .03) ? 'C\'est une décharge : u = E e<sup>−t/τ</sup>.' : proche(v, E * Math.exp(-tau / t), .03) ? 'L\'exposant est −t/τ, pas −τ/t.' : 'u = E e<sup>−t/τ</sup> : touche e<sup>x</sup> de la calculatrice.'),
+        solution: demo([`${uC} = E ${E_T}`, `= ${fmt(E, 1)} × e<sup class="crc-exp">−${fmt(t)}/${cs(tau, 2)}</sup>`, `≈ ${c(cs(u, 2) + ' V')}`]) },
+      { type: 'nombre', q: 'Calcule l\'intensité i à t = 0, en milliampères (avec son signe).', label: 'i(0) =', valeur: -i0 * 1e3, rel: .02, unite: 'mA' + CALC,
+        diag: v => (proche(v, i0 * 1e3, .02) ? 'Pendant la décharge, i est négative : i = −(E/R) e<sup>−t/τ</sup>.' : proche(-v, i0, .02) || proche(-v, i0 * 1e6, .02) ? 'Donne i en milliampères, R en ohms.' : 'i(0) = −E/R.'),
+        solution: demo(['i(0) = −' + fr('E', 'R'), '= −' + fr(fmt(E, 1), `${fmt(Rk)} × 10<sup>3</sup>`), `≈ ${c('−' + cs(i0 * 1e3, 2) + ' mA')}`]) }] },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p><b>Méthode.</b> 1. Loi des mailles ; 2. i = C ${dd(uC)} : équation en ${uC} ; 3. résolution avec la condition initiale.</p></div>
+    <div class="cle"><p>Décharge : <span class="crc-nobr">${uC} + RC ${dd(uC)} = 0</span>, soit <span class="crc-nobr">${dd(uC)} + ${fr(uC, 'τ')} = 0</span> avec <b>τ = RC</b> (en secondes).</p></div>
+    <div class="cle"><p>Solution : <span class="crc-nobr">${uC} = A ${E_T}</span> ; ${uC}(0) = E donne A = E : <b class="crc-nobr">${uC}(t) = E ${E_T}</b>.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3b_cours.html">Cours : charge d'un condensateur →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#decharge">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+CRC.menu('module_3a_cours');
+</script>
+</body>
+</html>
