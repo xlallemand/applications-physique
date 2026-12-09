@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : rappels sur le repère de Frenet — Mouvement des satellites et des planètes</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="sp.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="sp.js"></script>
+<script src="figures.js"></script>
+<script src="../../cinematique/modules/vecteurs.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 1 · COURS 1 / 4</span>
+    <h2 class="er-titre">Rappels sur le repère de Frenet</h2>
+    <p class="er-contexte">Pour étudier un mouvement <b>circulaire</b>, on utilise un repère qui suit le point mobile : le <b>repère de Frenet</b>. La vitesse y est toujours tangente, et l'accélération se découpe en une partie <b>tangentielle</b> et une partie <b>normale</b>.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 1a : rappels sur le repère de Frenet (mouvement circulaire de rayon r).
+   1. Repère de Frenet (u⃗t, u⃗n) et vitesse v⃗ = v u⃗t ; lien facultatif vers
+      Cinématique (module 5, repère de Frenet) ; « À toi » : QCM.
+   2. Accélération a⃗ = (dv/dt) u⃗t + (v² / r) u⃗n ; « À toi » : coordonnées, calcul de aₙ.
+   3. Mouvement circulaire uniforme : a⃗ = (v² / r) u⃗n, centripète ;
+      « À toi » : tracer v⃗ et a⃗ sur un quadrillage (VEC), QCM.
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { fr, V, o, demo, fmt, cs, proche, MS, MS2, CALC, figFrenet } = SPL;
+const c = h => `<span class="c">${h}</span>`;
+const UT = V('u', 't'), UN = V('u', 'n');
+const LIEN = `<div class="ph-lien-app"><p>Besoin de revoir le repère de Frenet plus en détail (exemples, tracés, questions) ?</p>
+  <span class="er-actions" style="margin:0"><a class="btn-small" href="../../cinematique/modules/module_5_cours.html" target="_blank" rel="noopener">Cinématique : repère de Frenet ↗</a></span></div>`;
+
+/* ---------- 1. Repère de Frenet et vitesse ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Le repère de Frenet et la vitesse');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Repère de Frenet.</b> C'est un repère <b>mobile</b>, d'origine le point M étudié, formé de deux vecteurs unitaires perpendiculaires :</p>
+        <ul class="er-liste"><li>${UT}, <b>tangent</b> à la trajectoire en M, orienté dans le <b>sens du mouvement</b> ;</li>
+          <li>${UN}, <b>normal</b> à la trajectoire, orienté vers l'<b>intérieur</b> de la courbe : vers le <b>centre</b> pour un cercle.</li></ul></div>
+      <div class="cle"><p><b class="cle-titre">Vitesse.</b> Le vecteur vitesse est toujours tangent à la trajectoire :</p>
+        <p class="crs-formule">${V('v')} = v ${UT}</p><p>Ses coordonnées dans le repère de Frenet : v<sub>t</sub> = v et v<sub>n</sub> = 0.</p></div>
+      ${figFrenet({ sansA: true })}
+      ${LIEN}
+    </div>
+    ${exemple(`<p>La Station spatiale internationale (ISS) se déplace à 7,66 km·s<sup>−1</sup> sur une orbite circulaire.</p>
+      ${demo([`${V('v')} = v ${UT}`, `= 7,66 × 10<sup>3</sup> ${UT} (en ${MS})`, '> coordonnées dans le repère de Frenet :', `v<sub>t</sub> = ${c('7,66 × 10<sup>3</sup> ' + MS)} et v<sub>n</sub> = ${c('0')}`])}`)}`);
+  c_.aToi(carte, [
+    { titre: 'Coordonnées de la vitesse', parties: [{ type: 'choix', q: `Dans le repère de Frenet, les coordonnées du vecteur vitesse ${V('v')} d'un point en mouvement circulaire sont :`, melanger: false,
+        options: [o('ok', 'v<sub>t</sub> = v et v<sub>n</sub> = 0'), o('n', 'v<sub>t</sub> = 0 et v<sub>n</sub> = v'), o('xy', 'v<sub>x</sub> et v<sub>y</sub>')], bonne: 'ok',
+        indices: { n: `${V('v')} est tangent à la trajectoire : il est porté par ${UT}, pas par ${UN}.`, xy: 'v<sub>x</sub> et v<sub>y</sub> sont les coordonnées dans un repère cartésien fixe, pas dans le repère de Frenet.' },
+        solution: `<p>${V('v')} = v ${UT} : v<sub>t</sub> = v et v<sub>n</sub> = 0.</p>` }] },
+    { titre: 'Le vecteur normal', parties: [{ type: 'choix', q: `Sur une trajectoire circulaire, le vecteur ${UN} est dirigé :`, colonne: true, melanger: false,
+        options: [o('ok', 'du point M vers le centre du cercle'), o('ext', 'du centre du cercle vers le point M'), o('mvt', 'dans le sens du mouvement')], bonne: 'ok',
+        indices: { ext: `${UN} est orienté vers l'intérieur de la courbe, donc vers le centre.`, mvt: `C'est ${UT} qui est orienté dans le sens du mouvement.` },
+        solution: `<p>${UN} part du point M et pointe vers le centre du cercle.</p>` }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Accélération ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. L\'accélération dans le repère de Frenet');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Accélération.</b> Pour un mouvement circulaire de rayon r :</p>
+        <p class="crs-formule">${V('a')} = a<sub>t</sub> ${UT} + a<sub>n</sub> ${UN}</p>
+        <p>avec a<sub>t</sub> = ${fr('dv', 'dt')} (accélération tangentielle) et a<sub>n</sub> = ${fr('v<sup>2</sup>', 'r')} (accélération normale).</p></div>
+      ${figFrenet({})}
+      <p>a<sub>t</sub> traduit la variation de la <b>valeur</b> de la vitesse ; a<sub>n</sub> traduit le changement de <b>direction</b> de la vitesse : elle n'est jamais nulle sur un cercle.</p>
+    </div>
+    ${exemple(`<p>L'ISS : v = 7,66 × 10<sup>3</sup> ${MS} sur un cercle de rayon r = 6,77 × 10<sup>6</sup> m.</p>
+      ${demo(['a<sub>n</sub> = ' + fr('v<sup>2</sup>', 'r'), '= ' + fr('(7,66 × 10<sup>3</sup>)<sup>2</sup>', '6,77 × 10<sup>6</sup>'), `≈ ${c('8,67 ' + MS2)}`])}`)}`);
+  const [v, r] = hasard([[3.07e3, 4.22e7], [7.80e3, 6.55e6], [1.02e3, 3.84e8], [3.87e3, 2.66e7]]), an = v * v / r;
+  c_.aToi(carte, [
+    { titre: 'Coordonnées de l\'accélération', parties: [{ type: 'choix', q: `Dans le repère de Frenet, les coordonnées du vecteur accélération ${V('a')} d'un point en mouvement circulaire de rayon r sont :`, colonne: true, melanger: false,
+        options: [o('ok', `a<sub>t</sub> = ${fr('dv', 'dt')} et a<sub>n</sub> = ${fr('v<sup>2</sup>', 'r')}`), o('dn', `a<sub>t</sub> = ${fr('dv<sub>t</sub>', 'dt')} et a<sub>n</sub> = ${fr('dv<sub>n</sub>', 'dt')}`), o('inv', `a<sub>t</sub> = ${fr('v<sup>2</sup>', 'r')} et a<sub>n</sub> = ${fr('dv', 'dt')}`)], bonne: 'ok',
+        indices: { dn: `Le repère de Frenet tourne avec le point : on ne dérive pas les coordonnées une à une. a<sub>n</sub> = ${fr('v<sup>2</sup>', 'r')}.`, inv: `C'est la partie normale (vers le centre) qui vaut ${fr('v<sup>2</sup>', 'r')}.` },
+        solution: `<p>${V('a')} = ${fr('dv', 'dt')} ${UT} + ${fr('v<sup>2</sup>', 'r')} ${UN}.</p>` }] },
+    { titre: 'Accélération normale', enonce: `<p>Un satellite se déplace à v = ${SPL.sci(v, 3)} ${MS} sur un cercle de rayon r = ${SPL.sci(r, 3)} m.</p>`,
+      parties: [{ type: 'nombre', q: 'Calcule son accélération normale a<sub>n</sub> (3 chiffres significatifs).', label: 'a<sub>n</sub> =', valeur: an, rel: .01, unite: MS2 + CALC, signe: false,
+        diag: x => (proche(x, v / r, .02) ? 'La vitesse est au carré : a<sub>n</sub> = v<sup>2</sup> / r.' : proche(x, v * v * r, .02) ? 'On divise par r : a<sub>n</sub> = v<sup>2</sup> / r.' : 'a<sub>n</sub> = v<sup>2</sup> / r, v en m·s<sup>−1</sup> et r en m.'),
+        solution: demo(['a<sub>n</sub> = ' + fr('v<sup>2</sup>', 'r'), '= ' + fr(`(${SPL.sci(v, 3)})<sup>2</sup>`, SPL.sci(r, 3)), `≈ ${c(cs(an, 3) + ' ' + MS2)}`]) }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 3. Mouvement circulaire uniforme ---------- */
+// tracé de v⃗ et a⃗ en un point du cercle (VEC) : 1 carreau ↔ 1 m·s⁻¹ pour v⃗, 1 carreau ↔ 1 m·s⁻² pour a⃗
+function partieTrace() {
+  // position du point M sur le cercle de rayon 4 carreaux (mouvement dans le sens trigonométrique)
+  const [nom, P, vv, aa] = hasard([['à droite', [4, 0], [0, 3], [-2, 0]], ['en haut', [0, 4], [-3, 0], [0, -2]], ['à gauche', [-4, 0], [0, -3], [2, 0]], ['en bas', [0, -4], [3, 0], [0, 2]]]);
+  return { type: 'perso', q: `Le point M (${nom} du cercle) tourne dans le sens inverse des aiguilles d'une montre à v = 3,0 ${MS} constante ; son accélération vaut a = 2,0 ${MS2}. Trace ${V('v')} (1 carreau pour 1 ${MS}) puis ${V('a')} (1 carreau pour 1 ${MS2}) : glisse la pointe depuis M, ou utilise les flèches, puis valide.`,
+    solution: `<p>${V('v')} est tangent au cercle, dans le sens du mouvement (3 carreaux) ; ${V('a')} est dirigé de M vers le centre O (2 carreaux) : le mouvement est circulaire uniforme, l'accélération est centripète.</p>`,
+    monter(zone, api) {
+      const rep = new VEC.Repere(zone, { xmin: -5, xmax: 5, ymin: -5, ymax: 5, axes: false, unitaires: false, mode: 'mixte', liste: true,
+        points: [{ nom: 'M', x: P[0], y: P[1] }, { nom: 'O', x: 0, y: 0 }],
+        extra: g => `<circle cx="${g.px(0).toFixed(1)}" cy="${g.py(0).toFixed(1)}" r="${(g.px(4) - g.px(0)).toFixed(1)}" fill="none" stroke="#8d8f94" stroke-width="2" stroke-dasharray="6 4"/>`,
+        aria: `Cercle de centre O et de rayon 4 carreaux, point M ${nom} du cercle : vecteurs vitesse et accélération à tracer depuis M`,
+        vecteurs: [{ nom: 'v', dep: P, coord: vv, coul: SPL.COUL.v, valeur: { k: 1, unite: 'm·s⁻¹', dec: 1 } }, { nom: 'a', dep: P, coord: aa, coul: SPL.COUL.a, valeur: { k: 1, unite: 'm·s⁻²', dec: 1 } }] });
+      const bVal = SPL.boutonValider(zone);
+      bVal.onclick = () => {
+        if (api.fini()) return;
+        const res = rep.verifier();
+        if (res.some(r => r.code === 'vide')) { api.message('Trace les deux vecteurs avant de valider.'); return; }
+        if (res.every(r => r.code === 'ok')) { bVal.fermer(); api.reussi(); return; }
+        const d = [];
+        res.forEach(r => {
+          if (r.code === 'ok') return;
+          const L = Math.hypot(r.v.fin[0] - r.v.dep[0], r.v.fin[1] - r.v.dep[1]), att = Math.hypot(r.v.coord[0], r.v.coord[1]);
+          const dir = [(r.v.fin[0] - r.v.dep[0]) / (L || 1), (r.v.fin[1] - r.v.dep[1]) / (L || 1)], bonne = [r.v.coord[0] / att, r.v.coord[1] / att];
+          const sc = dir[0] * bonne[0] + dir[1] * bonne[1];
+          if (r.v.nom === 'v') d.push(sc > .99 ? `${V('v')} : la direction est juste, la longueur doit être de 3 carreaux.` : sc < -.99 ? `${V('v')} est dans le mauvais sens : le point tourne dans le sens inverse des aiguilles d'une montre.` : `${V('v')} est tangent au cercle en M (perpendiculaire au rayon OM).`);
+          else d.push(sc > .99 ? `${V('a')} : la direction est juste, la longueur doit être de 2 carreaux.` : sc < -.99 ? `${V('a')} est dirigé vers le centre O, pas vers l'extérieur.` : `Le mouvement est uniforme : a<sub>t</sub> = 0, donc ${V('a')} est porté par ${UN}, dirigé de M vers le centre O.`);
+        });
+        api.erreur(d.join(' '));
+      };
+      return { montrer() { rep.montrer(); bVal.fermer(); } };
+    } };
+}
+function etape3(c_) {
+  const carte = c_.carte('3. Le mouvement circulaire uniforme');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Mouvement circulaire uniforme.</b> La valeur v de la vitesse est constante, donc a<sub>t</sub> = ${fr('dv', 'dt')} = 0 :</p>
+        <p class="crs-formule">${V('a')} = ${fr('v<sup>2</sup>', 'r')} ${UN}</p>
+        <p>L'accélération est <b>normale</b> à la trajectoire et dirigée vers le centre : elle est <b>centripète</b>. Sa valeur <span class="sp-nobr">a = ${fr('v<sup>2</sup>', 'r')}</span> est constante.</p></div>
+      ${figFrenet({ uniforme: true })}
+    </div>
+    ${exemple(`<p>Réciproquement, si l'accélération d'un point en mouvement circulaire est toujours dirigée vers le centre :</p>
+      ${demo(['a<sub>t</sub> = ' + fr('dv', 'dt') + ' = 0', '> donc la valeur de la vitesse ne varie pas :', 'v = constante :', `le mouvement est ${c('uniforme')}`])}
+      <p>C'est le raisonnement qu'on fera pour un satellite.</p>`)}`);
+  c_.aToi(carte, [
+    { titre: `Tracer ${V('v')} et ${V('a')}`, parties: [partieTrace()] },
+    { titre: 'Accélération nulle ?', parties: [{ type: 'choix', q: 'Un point décrit un cercle à vitesse de valeur constante. Son accélération :', colonne: true, melanger: false,
+        options: [o('ok', 'n\'est pas nulle : elle est dirigée vers le centre'), o('nul', 'est nulle, car la vitesse est constante'), o('tan', 'est tangente à la trajectoire')], bonne: 'ok',
+        indices: { nul: `La <b>valeur</b> de la vitesse est constante, mais sa <b>direction</b> change : a<sub>n</sub> = ${fr('v<sup>2</sup>', 'r')} n'est pas nulle.`, tan: `a<sub>t</sub> = ${fr('dv', 'dt')} = 0 : il ne reste que la partie normale.` },
+        solution: `<p>${V('a')} = ${fr('v<sup>2</sup>', 'r')} ${UN} : l'accélération est centripète, de valeur constante non nulle.</p>` }] },
+  ]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Repère de Frenet : ${UT} tangent, dans le sens du mouvement ; ${UN} normal, vers le centre du cercle.</p></div>
+    <div class="cle"><p>${V('v')} = v ${UT} et ${V('a')} = ${fr('dv', 'dt')} ${UT} + ${fr('v<sup>2</sup>', 'r')} ${UN}.</p></div>
+    <div class="cle"><p>Mouvement circulaire uniforme : <span class="sp-nobr">${V('a')} = ${fr('v<sup>2</sup>', 'r')} ${UN}</span>, centripète.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1b_cours.html">Cours suivant : gravitation universelle →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#frenet">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+SPL.menu('module_1a_cours');
+</script>
+</body>
+</html>

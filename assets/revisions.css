@@ -322,6 +322,13 @@ html.rev-en-seance .app-topbar, html.rev-en-seance .app-topbar-spacer { display:
 /* ---------- Divers ---------- */
 .rev-h { font-size: 1.15rem; font-weight: 800; margin: 0 0 10px; letter-spacing: -.01em; }
 .rev-h small { font-weight: 600; font-size: .85rem; color: var(--ink-2); margin-left: 6px; }
+/* titre + bouton « Ajouter toutes les cartes » : bouton aligné à droite sur ordinateur, dessous sur téléphone */
+.rev-h-ligne { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 10px; }
+.rev-h-ligne .rev-h { margin: 0; }
+.rev-h-ligne [data-z="tout-ajouter"] { margin-left: auto; text-align: right; }
+.rev-h-ligne [data-z="tout-ajouter"]:empty { display: none; }
+.rev-h-ligne .rev-note { margin: 0; }
+@media (max-width: 600px) { .rev-h-ligne [data-z="tout-ajouter"] { margin-left: 0; text-align: left; width: 100%; } .rev-h-ligne .btn-secondary { width: 100%; } }
 .rev-deux { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; }
 .rev-deux > .er-card { margin-bottom: 16px; min-width: 0; }
 @media (max-width: 900px) { .rev-deux { grid-template-columns: 1fr; gap: 0; } }

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : loi des orbites et loi des aires — Mouvement des satellites et des planètes</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="sp.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="sp.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · COURS 1 / 3</span>
+    <h2 class="er-titre">1<sup>re</sup> et 2<sup>e</sup> lois de Kepler : loi des orbites et loi des aires</h2>
+    <p class="er-contexte">Au début du XVII<sup>e</sup> siècle, Johannes Kepler analyse les observations très précises de Tycho Brahé sur la planète Mars. Il en tire trois lois, valables pour toutes les planètes du Système solaire. Les deux premières décrivent la <b>forme de l'orbite</b> et la <b>façon dont elle est parcourue</b>.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 2a : première et deuxième lois de Kepler.
+   1. Loi des orbites : ellipse, foyers, demi-grand axe a, périhélie et aphélie, méthode du jardinier ;
+      lien facultatif vers la vidéo du CEA ; exemple Terre ; « À toi » : a = (r_P + r_A) / 2, position du Soleil.
+   2. Loi des aires : aires égales pendant des durées égales ; conséquence : vitesse maximale au périhélie,
+      minimale à l'aphélie ; orbite circulaire : mouvement uniforme ; « À toi » : deux QCM.
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { fr, o, demo, fmt, proche, CALC, figEllipse, figAires } = SPL;
+const c = h => `<span class="c">${h}</span>`;
+const VIDEO = `<p class="sp-video">▶ Vidéo (facultative) : <a href="https://www.cea.fr/comprendre/enseignants/pages/ressources-pedagogiques/videos/physique-chimie/lois-kepler.aspx?g_089644c6_a97a_4fa2_a7b4_beb69715b453=9" target="_blank" rel="noopener">les lois de Kepler (CEA)</a>.</p>`;
+const ANIM = `<div class="ph-lien-app"><p>Construis l'ellipse et observe les aires balayées dans l'animation.</p>
+  <span class="er-actions" style="margin:0"><a class="btn-small" href="module_2_simulation.html">Animation : lois de Kepler</a></span></div>`;
+
+/* ---------- 1. Loi des orbites ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Première loi de Kepler : la loi des orbites');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">1<sup>re</sup> loi de Kepler, loi des orbites.</b> Dans le référentiel <b>héliocentrique</b>, l'orbite de chaque planète est une <b>ellipse</b> dont le <b>Soleil</b> occupe l'un des deux <b>foyers</b>.</p></div>
+      ${figEllipse({ jardinier: true })}
+      <div class="cle"><p><b class="cle-titre">Vocabulaire.</b></p>
+        <ul class="er-liste"><li><b>foyers</b> F et F′ : le Soleil est en F, le second foyer F′ est vide ;</li>
+          <li><b>demi-grand axe</b> a : la moitié de la plus grande longueur de l'ellipse ;</li>
+          <li><b>périhélie</b> P : point de l'orbite le plus proche du Soleil ; <b>aphélie</b> A : le plus éloigné.</li></ul>
+        <p>Méthode du jardinier : pour tout point M de l'ellipse, <span class="sp-nobr">MF + MF′ = 2a</span>.</p>
+        <p>Un <b>cercle</b> est une ellipse dont les deux foyers sont confondus avec le centre : a est alors le rayon r.</p></div>
+      ${VIDEO}${ANIM}
+    </div>
+    ${exemple(`<p>La Terre est à r<sub>P</sub> = 147,1 millions de km du Soleil au périhélie et à r<sub>A</sub> = 152,1 millions de km à l'aphélie. Sur le grand axe, PA = r<sub>P</sub> + r<sub>A</sub> = 2a :</p>
+      ${demo(['a = ' + fr('r<sub>P</sub> + r<sub>A</sub>', '2'), '= ' + fr('147,1 + 152,1', '2'), `= ${c('149,6 millions de km')}`, '> les deux distances diffèrent de 3 % seulement : l\'orbite de la Terre est presque un cercle.'])}`)}`);
+  const [nom, rP, rA, u] = hasard([['Mars', 206.6, 249.2, 'millions de km'], ['Mercure', 46.0, 69.8, 'millions de km'], ['la comète de Halley', 0.586, 35.1, 'UA'], ['Jupiter', 740.6, 816.4, 'millions de km']]);
+  const a = (rP + rA) / 2;
+  c_.aToi(carte, [
+    { titre: 'Le demi-grand axe', enonce: `<p>${nom[0].toUpperCase() + nom.slice(1)} : r<sub>P</sub> = ${fmt(rP)} ${u} au périhélie et r<sub>A</sub> = ${fmt(rA)} ${u} à l'aphélie.</p>`,
+      parties: [{ type: 'nombre', q: `Calcule le demi-grand axe a de l'orbite, en ${u}.`, label: 'a =', valeur: a, rel: .005, unite: u + CALC, signe: false,
+        diag: x => (proche(x, rP + rA, .01) ? 'r<sub>P</sub> + r<sub>A</sub> = 2a : divise par 2.' : proche(x, (rA - rP) / 2, .02) ? 'Le grand axe PA est la somme des deux distances au Soleil.' : 'a = (r<sub>P</sub> + r<sub>A</sub>) / 2.'),
+        solution: demo(['a = ' + fr('r<sub>P</sub> + r<sub>A</sub>', '2'), '= ' + fr(`${fmt(rP)} + ${fmt(rA)}`, '2'), `= ${c(fmt(a) + ' ' + u)}`]) }] },
+    { titre: 'La place du Soleil', parties: [{ type: 'choix', q: 'Sur l\'orbite elliptique d\'une planète, le Soleil se trouve :', melanger: false,
+        options: [o('ok', 'à l\'un des foyers'), o('c', 'au centre de l\'ellipse'), o('2', 'aux deux foyers')], bonne: 'ok',
+        indices: { c: 'Le centre de l\'ellipse n\'est occupé par rien : c\'est le cas seulement pour un cercle.', 2: 'Le second foyer est vide.' },
+        solution: '<p>Le Soleil occupe l\'un des foyers ; l\'autre foyer est vide.</p>' }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Loi des aires ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Deuxième loi de Kepler : la loi des aires');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">2<sup>e</sup> loi de Kepler, loi des aires.</b> Le segment qui relie le Soleil à la planète balaie des <b>aires égales</b> pendant des <b>durées égales</b>.</p></div>
+      ${figAires({})}
+      <div class="cle"><p><b class="cle-titre">Conséquence.</b> Près du Soleil, le secteur est court : pour balayer la même aire, la planète parcourt un arc plus long. Sa vitesse est donc <b>maximale au périhélie</b> et <b>minimale à l'aphélie</b>.</p></div>
+    </div>
+    ${exemple(`<p>Cas d'une orbite <b>circulaire</b> de rayon r : tous les secteurs ont le même rayon r.</p>
+      ${demo(['> des aires égales pendant des durées égales correspondent à des arcs égaux :', 'la planète parcourt la même distance pendant des durées égales', `> le mouvement est ${c('circulaire uniforme')}, comme pour un satellite.`])}`)}`);
+  c_.aToi(carte, [
+    { titre: 'Où va-t-elle le plus vite ?', parties: [{ type: 'choix', q: 'Sur son orbite elliptique, une comète va le plus vite :', melanger: false,
+        options: [o('ok', 'au périhélie'), o('a', 'à l\'aphélie'), o('m', 'partout à la même vitesse')], bonne: 'ok',
+        indices: { a: 'À l\'aphélie, le secteur est long et étroit : l\'arc parcouru est court.', m: 'Seule l\'aire balayée par unité de temps est constante, pas la vitesse.' },
+        solution: '<p>Au périhélie, le segment Soleil-comète est court : pour balayer la même aire, l\'arc parcouru est plus long. La vitesse y est maximale.</p>' }] },
+    { titre: 'Durées et aires', parties: [{ type: 'choix', q: 'Une planète met 30 jours pour balayer une aire 𝒜 près du périhélie. Pour balayer la même aire 𝒜 près de l\'aphélie, elle met :', melanger: false,
+        options: [o('ok', '30 jours'), o('plus', 'plus de 30 jours'), o('moins', 'moins de 30 jours')], bonne: 'ok',
+        indices: { plus: 'Elle va moins vite à l\'aphélie, mais l\'arc parcouru est plus court : la loi des aires relie l\'aire à la durée.', moins: 'Des aires égales sont balayées pendant des durées égales.' },
+        solution: '<p>Aires égales ⟺ durées égales : 30 jours.</p>' }] },
+  ]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>1<sup>re</sup> loi de Kepler, loi des orbites : ellipse dont le Soleil occupe un foyer ; demi-grand axe a, périhélie et aphélie ; un cercle est une ellipse dont les foyers sont confondus.</p></div>
+    <div class="cle"><p>2<sup>e</sup> loi de Kepler, loi des aires : aires égales balayées pendant des durées égales ; vitesse maximale au périhélie, minimale à l'aphélie ; orbite circulaire : mouvement uniforme.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2b_cours.html">Cours suivant : 3<sup>e</sup> loi de Kepler, loi des périodes →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#orbites">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+SPL.menu('module_2a_cours');
+</script>
+</body>
+</html>

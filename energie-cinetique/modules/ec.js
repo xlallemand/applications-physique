@@ -1231,7 +1231,7 @@
         { nom: 'Théorème de l\'énergie cinétique', questions: 'module_4_questions' }] },
     { n: 5, titre: 'Exercices', desc: 'Exercices 18 et 19 p. 98, puis exercices 1 à 4 (monte-charge, mouton de battage, avion, patineuse), guidés pas à pas', exercices: 'module_5', exNom: 'Exercices 18, 19 et 1 à 4', nbEx: 6 },
   ];
-  window.SOM.init({ nom: 'Chapitre 7 : Théorème de l\'énergie cinétique', id: 'energie-cinetique', cleEx: 'energie-cinetique-exercices', plan: PLAN });
+  window.SOM.init({ nom: 'Chapitre 7 : Théorème de l\'énergie cinétique', id: 'energie-cinetique', cleEx: 'energie-cinetique-exercices', plan: PLAN, flashcards: true });
   const menu = cle => window.SOM.menu(cle);
   const accueil = zone => window.SOM.accueil(zone);
   const marquer = info => window.SOM.marquer(info);

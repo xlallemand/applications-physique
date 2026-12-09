@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : questions — Mouvement des satellites et des planètes</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="sp.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="sp.js"></script>
+<script src="figures.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* ============================================================
+   Série du module 1 : 10 questions (valeurs tirées au hasard).
+   Les expressions de v, T et M ne sont pas à connaître : données quand on les utilise (1, 2, 3, 10),
+   établies à la question 6.
+   1. vitesse v = √(G M / r)           2. période T = 2π √(r³ / (G M))     3. masse d'un astre M = 4π² r³ / (G T²)
+   4. force de gravitation F = G M m / r²                                  5. directions de v⃗, a⃗, F⃗ (grille)
+   6. établir v, T ou M (QCM)          7. démonstration : mouvement uniforme (deux QCM)
+   8. conditions d'un satellite géostationnaire (grille)
+   9. vitesse d'un satellite de Jupiter : v = 2π r / T                    10. r doublé : T, v ou a (QCM)
+   ============================================================ */
+const { o, fq, fmt, cs, sci, proche, fr, rac, V, demo, hasard, ASTRES, MS, MS2, newton, figSatellite } = SPL;
+const nb = (q, label, valeur, unite, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, rel: .015, calc: true, signe: false }, opts);
+const sc = (q, label, valeur, unite, opts) => Object.assign({ type: 'sci', q, label, valeur, unite, rel: .015, calc: true, cs: 3 }, opts);
+const G = 6.67e-11, g6 = '6,67 × 10<sup>−11</sup>', UN = V('u', 'n'), UT = V('u', 't');
+const donneesAstre = A => `M = ${sci(A.M, 3)} kg et R = ${fmt(A.R / 1e3)} km ; G = ${g6} N·m<sup>2</sup>·kg<sup>−2</sup>`;
+// expressions données quand une question les utilise (elles ne sont pas à connaître)
+const DONNE = f => ` On donne : <span class="sp-nobr">${f}</span>.`;
+const FV = 'v = ' + rac(fr('G M', 'r')), FT = 'T = 2π ' + rac(fr('r<sup>3</sup>', 'G M')), FM = 'M = ' + fr('4π<sup>2</sup> r<sup>3</sup>', 'G T<sup>2</sup>');
+
+function vitesse() {
+  const [k, h] = hasard([['terre', 600], ['terre', 20200], ['mars', 400], ['jupiter', 5.0e4]]), A = ASTRES[k], r = A.R + h * 1e3, v = Math.sqrt(G * A.M / r);
+  return { theme: 'Vitesse d\'un satellite', enonce: `<p>Un satellite est en orbite circulaire à h = ${fmt(h)} km au-dessus ${A.de} : ${donneesAstre(A)}.${DONNE(FV)}</p>`,
+    parties: [sc('Calcule sa vitesse (3 chiffres significatifs).', 'v =', v, MS, {
+      diag: x => (proche(x, Math.sqrt(G * A.M / (h * 1e3)), .03) ? 'r = R + h : la distance au centre de l\'astre.' : proche(x, v * v, .03) ? 'Prends la racine carrée.' : proche(x, v / Math.sqrt(1e3), .03) ? 'r en mètres.' : `v = ${rac(fr('G M', 'r'))}, r = R + h en m.`),
+      solution: demo(['r = R + h', `≈ ${sci(r, 3)} m`, '> donc :', 'v = ' + rac(fr('G M', 'r')), '= ' + rac(fr(`${g6} × ${sci(A.M, 3)}`, sci(r, 3))), `≈ ${sci(v, 3)} ${MS}`]) })] };
+}
+function periode() {
+  const [k, h] = hasard([['terre', 1200], ['terre', 8000], ['mars', 1000], ['terre', 550]]), A = ASTRES[k], r = A.R + h * 1e3, T = 2 * Math.PI * Math.sqrt(r ** 3 / (G * A.M));
+  return { theme: 'Période de révolution', enonce: `<p>Un satellite est en orbite circulaire à h = ${fmt(h)} km au-dessus ${A.de} : ${donneesAstre(A)}.${DONNE(FT)}</p>`,
+    parties: [nb('Calcule sa période de révolution, en heures (3 chiffres significatifs).', 'T =', T / 3600, 'h', {
+      diag: x => (proche(x, T, .03) ? 'Ce résultat est en secondes : divise par 3 600.' : proche(x, T / 60, .03) ? 'Ce résultat est en minutes.' : proche(x, T / 3600 / (2 * Math.PI), .03) ? 'N\'oublie pas le facteur 2π.' : `T = 2π ${rac(fr('r<sup>3</sup>', 'G M'))} en s, r = R + h en m.`),
+      solution: demo(['r = R + h', `≈ ${sci(r, 3)} m`, '> donc :', 'T = 2π ' + rac(fr('r<sup>3</sup>', 'G M')), '= 2π ' + rac(fr(`(${sci(r, 3)})<sup>3</sup>`, `${g6} × ${sci(A.M, 3)}`)), `≈ ${cs(T, 3)} s`, `≈ ${cs(T / 3600, 3)} h`]) })] };
+}
+function masse() {
+  // [astre, satellite, r (m), T, unité de T, durée de l'unité en s]
+  const [nA, nS, r, Tv, uT, f] = hasard([['la Terre', 'la Lune', 3.84e8, 27.3, 'jours', 86400], ['Mars', 'Phobos', 9.38e6, 7.65, 'h', 3600], ['Saturne', 'Titan', 1.222e9, 15.95, 'jours', 86400], ['Uranus', 'Titania', 4.36e8, 8.71, 'jours', 86400]]);
+  const T = Tv * f, M = 4 * Math.PI ** 2 * r ** 3 / (G * T * T);
+  return { theme: 'Masse d\'un astre', enonce: `<p>${nS} décrit autour de ${nA} une orbite quasi circulaire de rayon r = ${sci(r, 3)} m, avec une période T = ${fmt(Tv)} ${uT}.${DONNE(FM)}</p>`,
+    parties: [sc(`Calcule la masse de ${nA} (3 chiffres significatifs).`, 'M =', M, 'kg', { rel: .02,
+      diag: x => (proche(x, M * f * f, .04) ? `Convertis T en secondes (1 ${uT === 'h' ? 'h = 3 600' : 'jour = 86 400'} s).` : proche(x, M / (4 * Math.PI ** 2), .04) ? 'N\'oublie pas 4π<sup>2</sup>.' : `M = ${fr('4π<sup>2</sup> r<sup>3</sup>', 'G T<sup>2</sup>')}, T en s.`),
+      solution: demo([`T = ${fmt(Tv)} × ${f === 3600 ? '3 600' : '86 400'}`, `≈ ${sci(T, 3)} s`, '> donc :', 'M = ' + fr('4π<sup>2</sup> r<sup>3</sup>', 'G T<sup>2</sup>'), '= ' + fr(`4π<sup>2</sup> × (${sci(r, 3)})<sup>3</sup>`, `${g6} × (${sci(T, 3)})<sup>2</sup>`), `≈ ${sci(M, 3)} kg`]) })] };
+}
+function force() {
+  const [nom, m, h] = hasard([['Hubble', 1.11e4, 540], ['un satellite Sentinel', 1.20e3, 700], ['un satellite GOES', 5.20e3, 35786], ['l\'ISS', 4.20e5, 400]]), A = ASTRES.terre, r = A.R + h * 1e3, F = G * A.M * m / (r * r);
+  return { theme: 'Force de gravitation', enonce: `<p>Masse de ${nom} : m = ${sci(m, 3)} kg ; altitude : h = ${fmt(h)} km. Terre : ${donneesAstre(A)}.</p>`,
+    parties: [sc('Calcule la valeur de la force exercée par la Terre sur ce satellite.', 'F =', F, 'N', {
+      diag: x => (proche(x, G * A.M * m / (h * h * 1e6), .03) ? 'r = R + h.' : proche(x, F * r, .03) ? 'r est au carré.' : `F = ${fr('G M m', 'r<sup>2</sup>')}.`),
+      solution: demo(['r = R + h', `≈ ${sci(r, 3)} m`, '> donc :', 'F = ' + fr('G M m', 'r<sup>2</sup>'), '= ' + fr(`${g6} × ${sci(A.M, 3)} × ${sci(m, 3)}`, `(${sci(r, 3)})<sup>2</sup>`), `≈ ${sci(F, 3)} N`]) })] };
+}
+function directions() {
+  const opts = [o('t', 'tangent, dans le sens du mouvement'), o('c', 'vers le centre de l\'astre'), o('e', 'vers l\'extérieur')];
+  return { theme: 'Vecteurs du satellite', enonce: `<p>Un satellite décrit une orbite circulaire autour de la Terre.</p>${figSatellite({ v: true, a: true })}`,
+    parties: [{ type: 'grille', q: 'Indique la direction et le sens de chaque vecteur.', options: opts,
+      lignes: [{ id: 'v', label: `Vitesse ${V('v')}`, bonne: 't', indices: { c: 'La vitesse est toujours tangente à la trajectoire.', e: 'La vitesse est tangente à la trajectoire.' } },
+        { id: 'a', label: `Accélération ${V('a')}`, bonne: 'c', indices: { t: `Le mouvement est uniforme : ${V('a')} = ${fr('v<sup>2</sup>', 'r')} ${UN}, centripète.`, e: 'L\'accélération est centripète.' } },
+        { id: 'F', label: `Force ${V('F')}`, bonne: 'c', indices: { t: 'La force de gravitation est attractive : dirigée vers le centre de l\'astre.', e: 'La force de gravitation est attractive.' } }],
+      solution: `<p>${V('v')} = v ${UT} est tangent ; ${V('a')} et ${V('F')} = m ${V('a')} sont dirigés vers le centre de l'astre, comme ${UN}.</p>` }] };
+}
+function expression() {
+  const quoi = hasard(['v', 'T', 'M']);
+  if (quoi === 'M') return { theme: 'Établir la masse de l\'astre', parties: [fq.choix(`La période d'un satellite en orbite circulaire de rayon r autour d'un astre de masse M est ${FT}. On en déduit :`,
+    [o('ok', FM), o('inv', 'M = ' + fr('G T<sup>2</sup>', '4π<sup>2</sup> r<sup>3</sup>')), o('2', 'M = ' + fr('2π r<sup>3</sup>', 'G T')), o('r2', 'M = ' + fr('4π<sup>2</sup> r<sup>2</sup>', 'G T<sup>2</sup>'))], 'ok', { melanger: false,
+    indices: { inv: 'M est au dénominateur dans T<sup>2</sup> : en isolant M, T<sup>2</sup> passe au dénominateur.', 2: 'Élève d\'abord T au carré pour faire disparaître la racine : (2π)<sup>2</sup> = 4π<sup>2</sup>.', r2: 'Sous la racine, r est au cube : il reste r<sup>3</sup>.' },
+    solution: demo([FT, '⟺ T<sup>2</sup> = ' + fr('4π<sup>2</sup> r<sup>3</sup>', 'G M'), '⟺ ' + FM]) })] };
+  if (quoi === 'v') return { theme: 'Établir la vitesse', parties: [fq.choix(`Pour un satellite en orbite circulaire de rayon r autour d'un astre de masse M, la seconde loi de Newton donne, selon ${UN} : ${fr('v<sup>2</sup>', 'r')} = ${fr('G M', 'r<sup>2</sup>')}. On en déduit :`,
+    [o('ok', 'v = ' + rac(fr('G M', 'r'))), o('r2', 'v = ' + rac(fr('G M', 'r<sup>2</sup>'))), o('m', 'v = ' + rac(fr('G M m', 'r'))), o('sans', 'v = ' + fr('G M', 'r'))], 'ok', { melanger: false,
+    indices: { r2: `De ${fr('v<sup>2</sup>', 'r')} = ${fr('G M', 'r<sup>2</sup>')}, on multiplie par r : v<sup>2</sup> = ${fr('G M', 'r')}.`, m: 'La masse m du satellite se simplifie : la vitesse n\'en dépend pas.', sans: `C'est v<sup>2</sup> qui vaut ${fr('G M', 'r')}.` },
+    solution: demo([fr('v<sup>2</sup>', 'r') + ' = ' + fr('G M', 'r<sup>2</sup>'), '⟺ v<sup>2</sup> = ' + fr('G M', 'r'), '⟺ v = ' + rac(fr('G M', 'r'))]) })] };
+  return { theme: 'Établir la période', parties: [fq.choix(`Un satellite décrit une orbite circulaire de rayon r autour d'un astre de masse M, à la vitesse ${FV}. Sachant que v = ${fr('2π r', 'T')}, sa période est :`,
+    [o('ok', 'T = 2π ' + rac(fr('r<sup>3</sup>', 'G M'))), o('r', 'T = 2π ' + rac(fr('r', 'G M'))), o('inv', 'T = 2π ' + rac(fr('G M', 'r<sup>3</sup>'))), o('v', 'T = ' + fr('2π v', 'r'))], 'ok', { melanger: false,
+    indices: { r: `T = ${fr('2π r', 'v')} = 2π r ${rac(fr('r', 'G M'))} : r × ${rac('r')} = ${rac('r<sup>3</sup>')}.`, inv: 'Plus l\'orbite est grande, plus la période est grande : r est au numérateur.', v: 'Durée d\'un tour = distance parcourue (2π r) ÷ vitesse.' },
+    solution: demo(['v = ' + fr('2π r', 'T'), '⟺ T = ' + fr('2π r', 'v'), '= 2π r × ' + rac(fr('r', 'G M')), '= 2π ' + rac(fr('r<sup>3</sup>', 'G M'))]) })] };
+}
+function uniforme() {
+  return { theme: 'Démonstration : mouvement uniforme', enonce: `<p>${newton('un satellite')} m ${V('a')} = ${V('F')}, d'où ${V('a')} = ${fr('G M', 'r<sup>2</sup>')} ${UN}.</p>`,
+    parties: [
+      fq.choix(`Dans le repère de Frenet, ${V('a')} = ${fr('dv', 'dt')} ${UT} + ${fr('v<sup>2</sup>', 'r')} ${UN}. Par identification selon ${UT} :`, [o('ok', fr('dv', 'dt') + ' = 0'), o('v0', 'v = 0'), o('an', fr('v<sup>2</sup>', 'r') + ' = 0')], 'ok', { melanger: false,
+        indices: { v0: 'C\'est la dérivée de v qui est nulle.', an: `Selon ${UN}, ${fr('v<sup>2</sup>', 'r')} = ${fr('G M', 'r<sup>2</sup>')} : ce n'est pas nul.` },
+        solution: `<p>${V('a')} n'a pas de coordonnée selon ${UT} : ${fr('dv', 'dt')} = 0.</p>` }),
+      fq.choix('On en conclut que le mouvement du satellite est :', [o('ok', 'circulaire uniforme'), o('acc', 'circulaire accéléré'), o('rect', 'rectiligne uniforme')], 'ok', { melanger: false,
+        indices: { acc: 'La valeur de la vitesse ne varie pas.', rect: 'L\'orbite est un cercle.' },
+        solution: '<p>v est constante : le mouvement est circulaire uniforme.</p>' })] };
+}
+function geostationnaire() {
+  const opts = [o('oui', 'nécessaire'), o('non', 'pas nécessaire')];
+  const lignes = hasard([[
+    { id: 'eq', label: 'Orbite dans le plan de l\'équateur', bonne: 'oui', indices: { non: 'Sur une orbite inclinée, le satellite passerait au nord puis au sud de l\'équateur.' } },
+    { id: 'sens', label: 'Rotation dans le même sens que la Terre', bonne: 'oui', indices: { non: 'Sinon, la Terre et le satellite tourneraient l\'un par rapport à l\'autre.' } },
+    { id: 'T', label: 'Période égale à la période de rotation de la Terre', bonne: 'oui', indices: { non: 'Même vitesse angulaire que la Terre : même période.' } },
+    { id: 'm', label: 'Une masse du satellite bien précise', bonne: 'non', indices: { oui: 'v et T ne dépendent pas de la masse du satellite.' } }], [
+    { id: 'eq', label: 'Orbite dans le plan de l\'équateur', bonne: 'oui', indices: { non: 'Sur une orbite inclinée, le satellite passerait au nord puis au sud de l\'équateur.' } },
+    { id: 'h', label: 'Une altitude bien précise (environ 36 000 km)', bonne: 'oui', indices: { non: `La période est fixée, donc le rayon de l'orbite aussi : T = 2π ${rac(fr('r<sup>3</sup>', 'G M'))}.` } },
+    { id: 'pole', label: 'Une orbite qui passe au-dessus des pôles', bonne: 'non', indices: { oui: 'Un satellite géostationnaire est au-dessus de l\'équateur.' } },
+    { id: 'm', label: 'Une masse du satellite bien précise', bonne: 'non', indices: { oui: 'v et T ne dépendent pas de la masse du satellite.' } }]]);
+  return { theme: 'Satellite géostationnaire', parties: [{ type: 'grille', q: 'Un satellite géostationnaire reste toujours à la verticale du même point de la Terre. Pour chaque condition, dis si elle est nécessaire.', options: opts, lignes,
+    solution: '<p>Orbite circulaire dans le plan de l\'équateur, parcourue dans le sens de rotation de la Terre, en 24 h : sa période est fixée, donc son rayon aussi (h ≈ 36 000 km). Sa masse n\'intervient pas.</p>' }] };
+}
+function jupiter() {
+  const [nom, r, Tj] = hasard([['Io', 4.217e8, 1.769], ['Europe', 6.710e8, 3.551], ['Ganymède', 1.0704e9, 7.155], ['Callisto', 1.8827e9, 16.689]]), T = Tj * 86400, v = 2 * Math.PI * r / T;
+  return { theme: 'Un satellite de Jupiter', enonce: `<p>${nom} décrit autour de Jupiter une orbite quasi circulaire de rayon r = ${sci(r, 4)} m en T = ${fmt(Tj)} jours.</p>`,
+    parties: [nb('Calcule sa vitesse, en km·s<sup>−1</sup> (3 chiffres significatifs), à partir de la distance parcourue en un tour.', 'v =', v / 1e3, 'km·s<sup>−1</sup>', {
+      diag: x => (proche(x, v, .03) ? 'Ce résultat est en m·s<sup>−1</sup> : divise par 1 000.' : proche(x, v / 1e3 / (2 * Math.PI), .03) ? 'Un tour : 2π r.' : proche(x, v / 1e3 * 86400, .03) || proche(x, 2 * Math.PI * r / Tj / 1e3, .03) ? 'T doit être en secondes : 1 jour = 86 400 s.' : 'v = 2π r / T, T en s.'),
+      solution: demo([`T = ${fmt(Tj)} × 86 400`, `≈ ${sci(T, 4)} s`, '> donc :', 'v = ' + fr('2π r', 'T'), '= ' + fr(`2π × ${sci(r, 4)}`, sci(T, 4)), `≈ ${sci(v, 3)} ${MS}`, `≈ ${cs(v / 1e3, 3)} km·s<sup>−1</sup>`]) })] };
+}
+function double() {
+  const quoi = hasard(['T', 'v', 'a']);
+  const Q = { T: [FT, 'Sa période', [o('ok', 'multipliée par 2' + rac('2') + ' ≈ 2,83'), o('2', 'multipliée par 2'), o('4', 'multipliée par 4'), o('r2', 'multipliée par ' + rac('2'))], `T = 2π ${rac(fr('r<sup>3</sup>', 'G M'))} : (2 r)<sup>3</sup> = 8 r<sup>3</sup> et ${rac('8')} = 2${rac('2')}.`],
+    v: [FV, 'Sa vitesse', [o('ok', 'divisée par ' + rac('2') + ' ≈ 1,41'), o('2', 'divisée par 2'), o('x2', 'multipliée par 2'), o('r2', 'multipliée par ' + rac('2'))], `v = ${rac(fr('G M', 'r'))} : r au dénominateur, sous la racine.`],
+    a: ['a = ' + fr('G M', 'r<sup>2</sup>'), 'Son accélération', [o('ok', 'divisée par 4'), o('2', 'divisée par 2'), o('x2', 'multipliée par 2'), o('meme', 'inchangée')], `a = ${fr('G M', 'r<sup>2</sup>')} : (2 r)<sup>2</sup> = 4 r<sup>2</sup>.`] }[quoi];
+  return { theme: 'Orbite deux fois plus grande', parties: [fq.choix(`Pour un satellite en orbite circulaire de rayon r : <span class="sp-nobr">${Q[0]}</span>. Le rayon r est multiplié par 2. ${Q[1]} est :`, Q[2], 'ok', { melanger: false, colonne: true, indice: Q[3], solution: `<p>${Q[3]}</p>` })] };
+}
+
+SPL.serie({
+  app: document.getElementById('app'),
+  badge: 'MODULE 1 · QUESTIONS', titre: 'Satellite en orbite circulaire',
+  intro: '<p class="er-contexte">Repère de Frenet, gravitation universelle, mouvement circulaire uniforme, vitesse, période et masse d\'un astre, satellite géostationnaire. Les valeurs changent à chaque série.</p>',
+  questions: () => [vitesse(), periode(), masse(), force(), directions(), expression(), uniforme(), geostationnaire(), jupiter(), double()],
+  revoir: { href: 'module_1a_cours.html', label: 'Revoir les cours' },
+  suite: { href: 'module_2_simulation.html', label: 'Module 2 : lois de Kepler →' },
+});
+SPL.menu('module_1_questions');
+</script>
+</body>
+</html>

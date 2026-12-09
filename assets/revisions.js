@@ -53,7 +53,7 @@
      RÉGLAGES
      ============================================================ */
   // applications qui ont des cartes : dossiers, dans l'ordre du portail
-  const APPLIS = ['transferts-thermiques', 'principe-dynamique', 'changements-etat', 'nomenclature-1re', 'nomenclature', 'oxydoreduction-spe'];
+  const APPLIS = ['transferts-thermiques', 'principe-dynamique', 'energie-cinetique', 'changements-etat', 'nomenclature-1re', 'nomenclature', 'oxydoreduction-spe'];
 
   const INTERVALLES = [1, 2, 4, 7, 14, 30, 60];          // jours avant la révision suivante, case 1 à 7
   const MAX = INTERVALLES.length;                         // dernière case
@@ -1061,6 +1061,7 @@
     const d = app.dossier, rev = revisionsHref(ctx);
     let ecran = null;
     const ouverts = new Set(), ajoutes = {};
+    let toutAjoute = 0; // nombre de cartes ajoutées par « Ajouter toutes les cartes » (0 : pas encore)
     function router() {
       if (location.hash === '#imprimer') {
         if (ecran !== 'imp') { ecran = 'imp'; impression(); }
@@ -1085,7 +1086,7 @@
           <section class="er-card"><h3 class="rev-h">Ma boîte <small>ce chapitre</small></h3><div data-z="boite"></div></section>
           <section class="er-card rev-avant"><h3 class="rev-h">Aujourd'hui</h3><div data-z="auj"></div></section>
         </div>
-        <section class="er-card"><h3 class="rev-h">Les cartes, cours par cours <small>touche une carte pour la voir</small></h3><div data-z="paquets"></div></section>`;
+        <section class="er-card"><div class="rev-h-ligne"><h3 class="rev-h">Les cartes, cours par cours <small>touche une carte pour la voir</small></h3><div data-z="tout-ajouter"></div></div><div data-z="paquets"></div></section>`;
       // ouverts par défaut : les paquets prêts à ajouter, sinon le premier
       const e = etat(d), fait = faites(d);
       app.paquets.forEach(p => { if (statut(p, e, fait) === 'pret') ouverts.add(p.id); });
@@ -1126,8 +1127,28 @@
       });
       z.querySelector('[data-a="anki"]').addEventListener('click', ev => exporterAnki(app, ctx, ev.currentTarget, z.querySelector('[data-z="anki"]')));
     }
+    // bouton « Ajouter toutes les cartes à mes révisions » (à droite du titre des paquets) ; message après l'ajout
+    function majTout() {
+      const z = zone.querySelector('[data-z="tout-ajouter"]'), e = etat(d), fait = faites(d);
+      const reste = app.paquets.filter(p => statut(p, e, fait) !== 'ajoute');
+      if (toutAjoute) {
+        z.innerHTML = `<p class="rev-note" role="status">✓ ${pluriel(toutAjoute, 'carte')} ${toutAjoute > 1 ? 'ajoutées' : 'ajoutée'} : première révision demain. <a href="${rev}#libre-${d}">Les réviser maintenant →</a></p>`;
+        return;
+      }
+      if (!reste.length) { z.innerHTML = ''; return; }
+      z.innerHTML = '<button type="button" class="btn-secondary" data-a="tout-ajouter">Ajouter toutes les cartes à mes révisions</button>';
+      z.querySelector('button').addEventListener('click', () => {
+        toutAjoute = ajouter(d, reste.map(p => p.id));
+        majHaut();
+        majPaquets();
+        majSommaire(app);
+        const l = z.querySelector('a');
+        if (l) l.focus();
+      });
+    }
     // les paquets : résumé, bloc d'ajout, une ligne par carte (aperçu au clic)
     function majPaquets() {
+      majTout();
       const e = etat(d), fait = faites(d), L = lignes(app, e);
       zone.querySelector('[data-z="paquets"]').innerHTML = app.paquets.map(p => {
         const st = statut(p, e, fait), lp = L.filter(x => x.c.paquet === p), n = p.cartes.length, du = lp.filter(x => x.du).length;
