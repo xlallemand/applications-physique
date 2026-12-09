@@ -771,13 +771,13 @@
         { nom: 'Vitesse et période', slug: 'vitesse', cours: 'module_1d_cours', noms: { cours: 'Cours : vitesse et période' } },
         { nom: 'Simulateur', simulation: 'module_1_simulation', noms: { simulation: 'Simulateur : satellite en orbite' } },
         { nom: 'Satellite en orbite circulaire', questions: 'module_1_questions' }] },
-    { n: 2, titre: 'Lois de Kepler', desc: 'Loi des orbites (ellipse, foyers, demi-grand axe), loi des aires (vitesse au périhélie et à l\'aphélie), loi des périodes T² / a³ = k, régression, masse de l\'astre central, satellite géostationnaire', fiche: 'fiche_2',
+    { n: 2, titre: 'Lois de Kepler', desc: '1re loi de Kepler, loi des orbites (ellipse, foyers, demi-grand axe), 2e loi, loi des aires (vitesse au périhélie et à l\'aphélie), 3e loi, loi des périodes T² / a³ = k, régression, masse de l\'astre central, satellite géostationnaire', fiche: 'fiche_2',
       // l'animation en tête (découverte), trois sous-modules de cours, puis les questions et la fiche
       sousModules: true,
       parties: [
         { nom: 'Animation', simulation: 'module_2_simulation', noms: { simulation: 'Animation : lois de Kepler' } },
-        { nom: 'Orbites et aires', slug: 'orbites', cours: 'module_2a_cours', noms: { cours: 'Cours : loi des orbites et loi des aires' } },
-        { nom: 'Loi des périodes', slug: 'periodes', cours: 'module_2b_cours', noms: { cours: 'Cours : loi des périodes' } },
+        { nom: '1re et 2e lois de Kepler', slug: 'orbites', cours: 'module_2a_cours', noms: { cours: 'Cours : 1re et 2e lois de Kepler (loi des orbites, loi des aires)' } },
+        { nom: '3e loi de Kepler', slug: 'periodes', cours: 'module_2b_cours', noms: { cours: 'Cours : 3e loi de Kepler (loi des périodes)' } },
         { nom: 'Satellite géostationnaire', slug: 'geostationnaire', cours: 'module_2c_cours', noms: { cours: 'Cours : satellite géostationnaire' } },
         { nom: 'Lois de Kepler', questions: 'module_2_questions' }] },
     { n: 3, titre: 'Exercices', desc: 'Les exercices 1 à 10 de la feuille, guidés pas à pas, puis le sujet de bac 2013 et deux contextes de bac : masse d\'un astre par deux méthodes, transit d\'une exoplanète', exercices: 'module_3', exNom: 'Exercices 1 à 10, A à C', nbEx: 13 },
