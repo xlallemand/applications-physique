@@ -33,9 +33,12 @@
      MECA.verifier(acte)              les flèches attendues transforment-elles les réactifs en produits ? → [erreurs]
      MECA.evaluer(A, fleches)         { ok, diags: [{ html, marques }], statut: ['ok' | 'faux'], formes }
      MECA.evaluerSites(A, sites, seul) sites d / a posés (seul : 'd' ou 'a' pour n'en vérifier qu'une sorte) : { ok, diags, statut }
-     MECA.decompte(A, cote, id)       texte du décompte des électrons de valence d'un atome
+     MECA.evaluerCharges(A, posees)   charges des produits placées par l'élève ({ id: +1 | −1 }) : { ok, diags, statut }
+     MECA.evaluerDeltas(A, poses)     δ placés par l'élève ({ id: '+' | '−' }) ; attendus : ceux de l'acte, un δ de plus
+                                      est accepté s'il est juste (écart d'électronégativité ≥ SEUIL_POL) : { ok, diags, statut }
+     MECA.decompte(A, cote, id, sansConclusion)  texte du décompte des électrons de valence d'un atome
      MECA.nomSite(A, cle), MECA.nomAt(A, id, cote), MECA.nomLi(A, cle, cote)
-     MECA.ACTES                       exemples 1 à 4 du cours (pages 9 et 10)
+     MECA.ACTES                       exemples 1 à 3 du cours (pages 9 et 10) et hydroboration (exemple 4, choix du professeur)
 
    DESSIN
      MECA.outil(zone, o)              dessin interactif d'un acte (plusieurs exemplaires possibles)
@@ -43,15 +46,20 @@
        → api : { A, fleches, sites, sel, marques, apercu, opt, rendre(), charger(acte),
                  toucher(pt, filtre) → { cle, cote, type, d } | null, pointe(ev) → pt,
                  flecheEn(pt) → indice | null, cibleProche(pt, rayon) → id | null }
-       api.opt = { delta: true, doublets: 'tous' | 'utiles', fragments: false,
-                   couleurNouvelles: true, montrerNouvelles: false, sitesVisibles: true }
+       api.opt = { deltas: 'donnes' | 'placer', charges: 'donnees' | 'placer', doublets: 'tous' | 'utiles',
+                   fragments: false, couleurNouvelles: true, montrerNouvelles: false, sitesVisibles: true }
+       api.chargesPosees, api.deltasPoses : charges et δ placés par l'élève (consigne « à placer »)
+       Les flèches et les étiquettes d / a se placent pour recouvrir le moins possible le dessin.
    ============================================================ */
 (function () {
   'use strict';
   const NB = '\u00a0';
-  const VE = { H: 1, Li: 1, Na: 1, Mg: 2, C: 4, N: 5, O: 6, F: 7, Cl: 7, Br: 7, I: 7 };
-  const EN = { H: 2.2, Li: 1.0, Na: 0.9, Mg: 1.3, C: 2.55, N: 3.04, O: 3.44, F: 3.98, Cl: 3.16, Br: 2.96, I: 2.66 };
-  const NOMS_EL = { H: 'H', C: 'C', N: 'N', O: 'O', Cl: 'Cl', Br: 'Br', Li: 'Li' };
+  const VE = { H: 1, Li: 1, Na: 1, Mg: 2, B: 3, C: 4, N: 5, O: 6, F: 7, Cl: 7, Br: 7, I: 7 };
+  // électronégativités (échelle de Pauling)
+  const EN = { H: 2.20, Li: 0.98, Na: 0.93, Mg: 1.31, B: 2.04, C: 2.55, N: 3.04, O: 3.44, F: 3.98, Cl: 3.16, Br: 2.96, I: 2.66 };
+  const SEUIL_POL = 0.4;   // écart d'électronégativité à partir duquel une liaison est dite polarisée
+  const NOMS_EL = { H: 'H', B: 'B', C: 'C', N: 'N', O: 'O', Cl: 'Cl', Br: 'Br', Li: 'Li' };
+  const virgule = v => String(v.toFixed(2)).replace('.', ',');
   const RAD = Math.PI / 180;
   const cle = (a, b) => (a < b ? a + '|' + b : b + '|' + a);
   const r1 = v => Math.round(v * 10) / 10;
@@ -319,17 +327,77 @@
     return { ok: !diags.length, diags, statut };
   }
 
+  /* ---------- charges des produits placées par l'élève ---------- */
+  const nomNu = (A, id, k) => '<b>' + sous((A.cote(k || 'r').at[id] || A.r.at[id]).t) + '</b>';
+  // posees = { id: +1 | −1 } (atomes des produits) → { ok, diags, statut: { id: 'ok' | 'faux' } }
+  function evaluerCharges(A, posees) {
+    const diags = [], statut = {};
+    const dire = (html, marques) => diags.push({ html, marques: marques || [] });
+    A.p.ids.forEach(id => {
+      if (A.p.at[id].cache || elDe(A.p.at[id]) === 'R') return;
+      const q = charge(A, 'p', null, id), p = posees[id] || 0, nom = nomNu(A, id, 'p');
+      if (p === q) { if (p) statut[id] = 'ok'; return; }
+      statut[id] = 'faux';
+      if (!p) dire(`Il manque la charge de ${nom}${NB}: compte ses électrons «${NB}à lui${NB}» dans les produits (2 par doublet non liant, 1 par liaison) et compare avec ses électrons de valence.`, ['P:at:' + id]);
+      else if (!q) dire(`${nom} n'est pas chargé${NB}: dans les produits, il a autant d'électrons «${NB}à lui${NB}» que d'électrons de valence.`, ['P:at:' + id]);
+      else dire(`La charge de ${nom} n'est pas ${p > 0 ? '+' : '−'}${NB}: a-t-il perdu ou gagné des électrons par rapport à ses électrons de valence${NB}?`, ['P:at:' + id]);
+    });
+    return { ok: !diags.length, diags, statut };
+  }
+
+  /* ---------- δ+ et δ− placés par l'élève (électronégativités données) ---------- */
+  // voisins d'un atome des réactifs dont l'écart d'électronégativité dépasse le seuil
+  function polarisants(A, id) {
+    const e = EN[elDe(A.r.at[id])];
+    if (e === undefined) return [];
+    return A.r.c.liaisons.filter(([a, b]) => a === id || b === id).map(([a, b]) => (a === id ? b : a))
+      .filter(v => EN[elDe(A.r.at[v])] !== undefined && Math.abs(EN[elDe(A.r.at[v])] - e) >= SEUIL_POL)
+      .map(v => ({ v, ev: EN[elDe(A.r.at[v])], signe: EN[elDe(A.r.at[v])] > e ? '+' : '−' }));
+  }
+  // δ qui convient à un atome d'après ses liaisons polarisées ('+', '−' ou null si aucune, ou si elles s'opposent)
+  function polarite(A, id) {
+    const s = new Set(polarisants(A, id).map(x => x.signe));
+    return s.size === 1 ? Array.from(s)[0] : null;
+  }
+  // poses = { id: '+' | '−' } ; attendus : les δ de l'acte (a.delta) ; un δ de plus est accepté s'il est juste
+  function evaluerDeltas(A, poses) {
+    const diags = [], statut = {};
+    const dire = (html, marques) => diags.push({ html, marques: marques || [] });
+    const chi = id => `${nomNu(A, id)} (χ${NB}=${NB}${virgule(EN[elDe(A.r.at[id])])})`;
+    A.r.ids.forEach(id => {
+      const a = A.r.at[id], att = a.delta ? (a.delta === '+' ? '+' : '−') : null, p = poses[id] || null;
+      const pol = polarisants(A, id), v = pol.length ? pol.sort((x, y) => Math.abs(y.ev - EN[elDe(a)]) - Math.abs(x.ev - EN[elDe(a)]))[0].v : null;
+      if (att) {
+        if (p === att) { statut[id] = 'ok'; return; }
+        if (!p) { dire(`Il manque un δ sur ${nomNu(A, id)}${NB}: compare son électronégativité à celle de ${v ? nomNu(A, v) : 'son voisin'}.`, ['at:' + id]); return; }
+        statut[id] = 'faux';
+        dire(`${chi(id)} est ${att === '−' ? 'plus' : 'moins'} électronégatif que ${v ? chi(v) : 'son voisin'}${NB}: il porte δ${att}.`, ['at:' + id]);
+        return;
+      }
+      if (!p) return;
+      const juste = polarite(A, id);
+      if (juste === p) { statut[id] = 'ok'; return; }
+      statut[id] = 'faux';
+      if (!juste) dire(`${nomNu(A, id)} n'est engagé dans aucune liaison polarisée (écart d'électronégativité inférieur à 0,4 avec ses voisins)${NB}: pas de δ.`, ['at:' + id]);
+      else dire(`${chi(id)} est ${juste === '−' ? 'plus' : 'moins'} électronégatif que ${chi(v)}${NB}: il porte δ${juste}.`, ['at:' + id]);
+    });
+    return { ok: !diags.length, diags, statut };
+  }
+
   /* ---------- décompte des électrons de valence (justifier une charge) ---------- */
-  function decompte(A, k, id) {
+  // sansConclusion : la charge n'est pas donnée (charges des produits à placer)
+  function decompte(A, k, id, sansConclusion) {
     const C = A.cote(k), a = C.at[id] || A.r.at[id], el = elDe(a);
     const ou = k === 'p' ? 'dans les produits' : 'dans les réactifs';
-    if (el === 'R') return `${nomAt(A, id, k)} est un groupe d'atomes qui ne change pas${NB}: pas de décompte.`;
+    const nom = sansConclusion ? nomNu(A, id, k) : nomAt(A, id, k);
+    if (el === 'R') return `${nom} est un groupe d'atomes qui ne change pas${NB}: pas de décompte.`;
     const lp = C.st.lp[id] || 0, li = somme(C.st, id) + (a.h || 0), tot = 2 * lp + li, ve = VE[el], q = ve - tot;
     const pl = (n, s, p) => n + NB + (n > 1 ? p : s);
     const L = [`<b>${NOMS_EL[el] || el}</b> ${ou}${NB}:`,
       `${pl(lp, 'doublet non liant', 'doublets non liants')} → ${2 * lp}${NB}électron${2 * lp > 1 ? 's' : ''}`,
       `${pl(li, 'liaison', 'liaisons')} → ${li}${NB}électron${li > 1 ? 's' : ''} (un par liaison)`,
-      `soit <b>${tot}${NB}électron${tot > 1 ? 's' : ''}</b> «${NB}à lui${NB}»${NB}; il a ${ve}${NB}électron${ve > 1 ? 's' : ''} de valence.`];
+      `soit <b>${tot}${NB}électron${tot > 1 ? 's' : ''}</b> «${NB}à lui${NB}»${sansConclusion ? '.' : `${NB}; il a ${ve}${NB}électron${ve > 1 ? 's' : ''} de valence.`}`];
+    if (sansConclusion) { L.push('Combien d\'électrons de valence a-t-il${NB}? Regarde la classification périodique.'.replace('${NB}', NB)); return L.join('<br>'); }
     L.push(q === 0 ? 'Autant qu\'à l\'état d\'atome isolé${NB}: <b>pas de charge</b>.'.replace('${NB}', NB)
       : q > 0 ? `Il en a <b>perdu ${q === 1 ? 'un' : q}</b>${NB}: charge <b>${q > 1 ? q : ''}+</b>.`
         : `Il en a <b>gagné ${q === -1 ? 'un' : -q}</b>${NB}: charge <b>${q < -1 ? -q : ''}−</b>.`);
@@ -408,7 +476,8 @@
     const fig = zone.firstChild;
     const api = {
       A: null, fleches: [], sites: [], sel: null, marques: [], apercu: null, choisie: null, resultat: null, sitesStatut: null,
-      opt: Object.assign({ delta: true, doublets: 'tous', fragments: false, couleurNouvelles: true, montrerNouvelles: false, sitesVisibles: true }, o.options || {}),
+      chargesPosees: {}, chargesStatut: null, deltasPoses: {}, deltasStatut: null,
+      opt: Object.assign({ deltas: 'donnes', charges: 'donnees', doublets: 'tous', fragments: false, couleurNouvelles: true, montrerNouvelles: false, sitesVisibles: true }, o.options || {}),
       fig, G: null, surRendu: null,
     };
     let rendu = 0;
@@ -417,6 +486,7 @@
       api.A = compiler(acte);
       api.fleches = []; api.sites = []; api.sel = null; api.marques = []; api.apercu = null; api.choisie = null;
       api.resultat = null; api.sitesStatut = null; api.opt.montrerNouvelles = false;
+      api.chargesPosees = {}; api.chargesStatut = null; api.deltasPoses = {}; api.deltasStatut = null;
       api.rendre();
     };
 
@@ -467,6 +537,23 @@
       return G;
     }
 
+    // direction libre autour d'un atome (degrés) : loin de ses liaisons, doublets et charge
+    function angleLibre(G, k, a) {
+      const C = api.A.cote(k), P = G.P[k], pris = (a.d || []).slice();
+      if (a.qa !== undefined) pris.push(a.qa); else pris.push(45);
+      C.c.liaisons.forEach(([x, y]) => {
+        const v = x === a.id ? y : y === a.id ? x : null;
+        if (v && P[v]) pris.push(Math.atan2(-(P[v].y - P[a.id].y), P[v].x - P[a.id].x) / RAD);
+      });
+      const ecart = (u, v) => { const d = Math.abs(((u - v) % 360 + 540) % 360 - 180); return d; };
+      let best = 90, bd = -1;
+      [90, 135, 45, 270, 225, 315, 180, 0].forEach(ang => {
+        const m = Math.min(...pris.map(p => ecart(ang, p)), 180);
+        if (m > bd + 1) { bd = m; best = ang; }
+      });
+      return best;
+    }
+
     // géométrie d'un côté : boîtes des atomes, liaisons, doublets, charges, δ
     function geometrie(G, k) {
       const A = api.A, C = A.cote(k), f = G.f, out = { at: {}, li: [], dl: [], q: [], dt: [] };
@@ -495,16 +582,22 @@
           const c = { x: b.x + ux * r, y: b.y + uy * r }, w = f * .3;
           out.dl.push({ id: a.id, n, c, x1: c.x - uy * w, y1: c.y + ux * w, x2: c.x + uy * w, y2: c.y - ux * w, ux, uy });
         });
-        const q = charge(A, k, null, a.id);
+        // charge : calculée (donnée), ou posée par l'élève dans les produits (charges à placer)
+        const q = k === 'p' && api.opt.charges === 'placer' ? (api.chargesPosees[a.id] || 0) : charge(A, k, null, a.id);
         if (q) {
           const ang = a.qa === undefined ? 45 : a.qa, ux = Math.cos(ang * RAD), uy = -Math.sin(ang * RAD);
           const r = bord(b, ux, uy) + f * .42;
-          out.q.push({ id: a.id, q, c: { x: b.x + ux * r, y: b.y + uy * r }, R: f * .3 });
+          const faux = k === 'p' && api.chargesStatut && api.chargesStatut[a.id] === 'faux';
+          out.q.push({ id: a.id, q, c: { x: b.x + ux * r, y: b.y + uy * r }, R: f * .3, faux });
         }
-        if (a.delta && api.opt.delta && k === 'r') {
-          const ang = a.da === undefined ? 90 : a.da, ux = Math.cos(ang * RAD), uy = -Math.sin(ang * RAD);
+        // δ : donnés (ceux de l'acte) ou posés par l'élève (électronégativités données)
+        const dt = k !== 'r' ? null : api.opt.deltas === 'placer' ? api.deltasPoses[a.id] : api.opt.deltas === 'caches' ? null : a.delta;
+        if (dt) {
+          const ang = a.da !== undefined ? a.da : angleLibre(G, k, a, out);
+          const ux = Math.cos(ang * RAD), uy = -Math.sin(ang * RAD);
           const r = bord(b, ux, uy) + f * .5;
-          out.dt.push({ id: a.id, t: a.delta, c: { x: b.x + ux * r, y: b.y + uy * r } });
+          const faux = api.deltasStatut && api.deltasStatut[a.id] === 'faux';
+          out.dt.push({ id: a.id, t: dt, c: { x: b.x + ux * r, y: b.y + uy * r }, faux });
         }
       });
       return out;
@@ -522,36 +615,66 @@
       if (s.t === 'q') { const q = g.q.find(x => x.id === s.a); return q ? q.c : null; }
       return g.at[s.a] ? { x: g.at[s.a].x, y: g.at[s.a].y } : null;
     }
-    // doublet de départ le plus proche de la cible (un atome a plusieurs doublets équivalents)
-    function ancreDepart(G, f, cible) {
-      const s = site(f.de), g = G.g.r;
-      if (s.t === 'dl' && cible) {
-        const ds = g.dl.filter(d => d.id === s.a);
-        if (ds.length) {
-          if (f.n !== undefined && ds[f.n]) return ds[f.n];
-          let best = ds[0], bd = Infinity;
-          ds.forEach(d => { const dd = Math.hypot(d.c.x - cible.x, d.c.y - cible.y); if (dd < bd) { bd = dd; best = d; } });
-          return best;
-        }
+    /* Obstacles du dessin, pour que les flèches et les étiquettes d / a recouvrent le moins
+       possible le texte : boîtes (atomes, charges, δ, signes +, flèche de la réaction)
+       et points (liaisons, doublets non liants). ids : atomes auxquels l'obstacle appartient. */
+    function obstacles(G) {
+      const f = G.f, B = [], P = [];
+      ['r', 'p'].forEach(k => {
+        const g = G.g[k], r = k === 'r';
+        Object.keys(g.at).forEach(id => { const b = g.at[id]; B.push({ t: 'at', id: r ? id : null, x1: b.x - b.hw, x2: b.x + b.hw, y1: b.y - b.hh, y2: b.y + b.hh, p: 1 }); });
+        g.q.forEach(q => B.push({ t: 'q', id: r ? q.id : null, x1: q.c.x - q.R, x2: q.c.x + q.R, y1: q.c.y - q.R, y2: q.c.y + q.R, p: 1 }));
+        g.dt.forEach(d => B.push({ t: 'dt', id: r ? d.id : null, x1: d.c.x - f * .42, x2: d.c.x + f * .42, y1: d.c.y - f * .32, y2: d.c.y + f * .32, p: .9 }));
+        g.li.forEach(l => { [.25, .5, .75].forEach(t => P.push({ x: l.p1.x + (l.p2.x - l.p1.x) * t, y: l.p1.y + (l.p2.y - l.p1.y) * t, p: .5, ids: r ? l.cle.split('|') : [] })); });
+        g.dl.forEach(d => P.push({ x: d.c.x, y: d.c.y, p: .6, ids: r ? [d.id] : [] }));
+      });
+      G.plus.forEach(p => B.push({ t: 'plus', x1: p.x - f * .4, x2: p.x + f * .4, y1: p.y - f * .45, y2: p.y + f * .45, p: .8 }));
+      const a = G.fl;
+      B.push({ t: 'fl', x1: Math.min(a.x1, a.x2) - f * .3, x2: Math.max(a.x1, a.x2) + f * .3, y1: Math.min(a.y1, a.y2) - f * .3, y2: Math.max(a.y1, a.y2) + f * .3, p: .8 });
+      return { B, P };
+    }
+    const distBoite = (p, b) => Math.hypot(Math.max(b.x1 - p.x, 0, p.x - b.x2), Math.max(b.y1 - p.y, 0, p.y - b.y2));
+
+    // gêne d'une courbe : textes et traits qu'elle recouvre, autres flèches, sortie du cadre
+    function gene(G, pts, dep, vers, autres) {
+      const O = G.obst, m = G.f * .45;
+      let c = 0;
+      for (let i = 1; i < 18; i++) {
+        const t = i / 18, p = bezier(pts, t), debut = t < .3, fin = t > .72;
+        O.B.forEach(b => {
+          if (b.id && ((fin && b.id === vers && b.t === 'at') || (debut && dep.indexOf(b.id) >= 0 && b.t === 'at'))) return;
+          const d = distBoite(p, b);
+          if (d < m) c += b.p * (1 - d / m) * (d === 0 ? 1.5 : 1);
+        });
+        O.P.forEach(q => {
+          if ((debut && q.ids.some(x => dep.indexOf(x) >= 0)) || (fin && q.ids.indexOf(vers) >= 0)) return;
+          const d = Math.hypot(p.x - q.x, p.y - q.y);
+          if (d < m) c += q.p * (1 - d / m);
+        });
+        autres.forEach(q => { const d = Math.hypot(p.x - q.x, p.y - q.y); if (d < m * 1.3) c += .7 * (1 - d / (m * 1.3)); });
+        if (p.x < 3 || p.y < 3 || p.x > G.W - 3 || p.y > G.H - 3) c += 2;
       }
-      return null;
+      return c;
     }
 
-    // géométrie d'une flèche (Bézier quadratique) : départ, contrôle, arrivée
-    function geomFleche(G, f, versPt) {
+    /* Géométrie d'une flèche (Bézier cubique) : parmi les doublets de l'atome de départ, les deux côtés
+       et plusieurs courbures, celle qui recouvre le moins le dessin. Un doublet non liant fait partir
+       la flèche vers l'extérieur de l'atome. autres : points des flèches déjà placées.
+       Renvoie { pts, dl } (dl : doublet de départ choisi). */
+    function geomFleche(G, f, versPt, autres) {
       const g = G.g.r;
       const cibleAt = versPt ? null : g.at[f.vers];
       const T0 = versPt || (cibleAt ? { x: cibleAt.x, y: cibleAt.y } : null);
       if (!T0) return null;
-      const dl = ancreDepart(G, f, T0);
-      let S = dl ? dl.c : ancre(G, 'r', f.de);
-      if (!S) return null;
-      const rupture = estRupture(f);
-      // courbe de Bézier cubique ; un doublet non liant fait partir la flèche vers l'extérieur de l'atome
-      const essai = cote => {
+      const s = site(f.de), rupture = estRupture(f), dep = atomesDe(f.de);
+      const dls = s.t === 'dl' ? g.dl.filter(d => d.id === s.a) : [];
+      const S0 = dls.length ? null : ancre(G, 'r', f.de);
+      if (!dls.length && !S0) return null;
+      const courbe = (dl, cote, hm) => {
+        const S = dl ? dl.c : S0;
         const dx = T0.x - S.x, dy = T0.y - S.y, d = Math.hypot(dx, dy) || 1;
         const nx = dy / d * cote, ny = -dx / d * cote;
-        const h = (f.h || 1) * Math.max(G.f * (rupture ? 2 : 1.4), Math.min(d * .42, G.f * 4.2));
+        const h = hm * Math.max(G.f * (rupture ? 2 : 1.4), Math.min(d * .42, G.f * 4.2));
         const C = { x: (S.x + T0.x) / 2 + nx * h, y: (S.y + T0.y) / 2 + ny * h };
         let T = T0;
         if (cibleAt) {
@@ -562,33 +685,28 @@
         let S2 = S, P1 = { x: S.x + (C.x - S.x) * 2 / 3, y: S.y + (C.y - S.y) * 2 / 3 };
         if (dl) {
           S2 = { x: S.x + dl.ux * 3, y: S.y + dl.uy * 3 };
-          const k = Math.max(G.f * 1.4, d * .4) * (f.h || 1);
+          const k = Math.max(G.f * 1.4, d * .4) * Math.min(hm, 1.4);
           P1 = { x: S.x + dl.ux * k, y: S.y + dl.uy * k };
         }
         const P2 = { x: T.x + (C.x - T.x) * 2 / 3, y: T.y + (C.y - T.y) * 2 / 3 };
-        return { pts: [S2, P1, P2, T], C, nx, ny };
+        return { pts: [S2, P1, P2, T], C, nx, ny, S };
       };
-      let cote = f.cote;
-      if (!cote && dl) {
-        // départ d'un doublet : la courbe passe du côté où pointe le doublet
-        const e1 = essai(1), pr = e1.nx * dl.ux + e1.ny * dl.uy;
-        if (Math.abs(pr) > .2) { cote = pr > 0 ? 1 : -1; f._cote = cote; }
-      }
-      if (!cote) {
-        // côté le moins encombré (atomes) ; à égalité, la courbe passe au-dessus
-        const gene = e => {
-          let s = 0;
-          for (let t = .15; t < .9; t += .05) {
-            const p = bezier(e.pts, t);
-            Object.keys(g.at).forEach(id => { if (id === f.vers) return; const b = g.at[id]; s += Math.max(0, G.f * 1.1 - Math.hypot(p.x - b.x, p.y - b.y)); });
-          }
-          return s;
-        };
-        const e1 = essai(1), e2 = essai(-1), g1 = gene(e1), g2 = gene(e2);
-        cote = Math.abs(g1 - g2) < 1 ? (e1.C.y <= e2.C.y ? 1 : -1) : g1 < g2 ? 1 : -1;
-        f._cote = cote;
-      }
-      return essai(cote).pts;
+      const courbures = versPt ? [1] : [1, .75, 1.35, 1.8, .55];
+      let best = null;
+      (dls.length ? dls : [null]).forEach(dl => {
+        [1, -1].forEach(cote => courbures.forEach(hm => {
+          const e = courbe(dl, cote, hm);
+          let c = versPt ? 0 : gene(G, e.pts, dep, f.vers, autres || []);
+          c += .5 * Math.abs(Math.log(hm));
+          if (dl) {
+            // la courbe tourne du côté où pointe le doublet ; doublet le plus proche de la cible
+            if (e.nx * dl.ux + e.ny * dl.uy < -.2) c += 1.5;
+            c += Math.hypot(dl.c.x - T0.x, dl.c.y - T0.y) / G.f * .08;
+          } else if (e.ny > 0) c += .05;   // à égalité, la courbe passe au-dessus
+          if (!best || c < best.c - 1e-9) best = { c, e, dl };
+        }));
+      });
+      return { pts: best.e.pts, dl: best.dl };
     }
 
     function fragments() {
@@ -613,7 +731,16 @@
       const n = ++rendu;
       const G = miseEnPage();
       G.g = { r: geometrie(G, 'r'), p: geometrie(G, 'p') };
+      G.obst = obstacles(G);
       api.G = G;
+      // flèches de l'élève : chacune évite le texte et les flèches déjà placées
+      G.fl2 = []; G.ptsFl = [];
+      api.fleches.forEach(fl => {
+        const geo = geomFleche(G, fl, null, G.ptsFl);
+        fl._dl = geo ? geo.dl : null;
+        G.fl2.push(geo ? geo.pts : null);
+        if (geo) for (let t = 0; t <= 1.0001; t += .04) G.ptsFl.push(Object.assign(bezier(geo.pts, t), { p: 1 }));
+      });
       const A = api.A, f = G.f, out = [];
       out.push(`<svg class="mca-svg" viewBox="0 0 ${r1(G.W)} ${r1(G.H)}" width="${r1(G.W)}" height="${r1(G.H)}" role="img" aria-label="${A.acte.titreTexte || 'Acte élémentaire'}" font-size="${r1(f)}">`);
       // fragments (entourés de couleurs)
@@ -682,11 +809,11 @@
         });
         Object.keys(g.at).forEach(id => { const b = g.at[id]; out.push(texteAtome(b.a.t, b.x, b.y, f, 'mca-t')); });
         g.q.forEach(q => {
-          out.push(`<circle class="mca-q" cx="${r1(q.c.x)}" cy="${r1(q.c.y)}" r="${r1(q.R)}"/>`);
+          out.push(`<circle class="mca-q${q.faux ? ' mca-faux' : ''}" cx="${r1(q.c.x)}" cy="${r1(q.c.y)}" r="${r1(q.R)}"/>`);
           const w = q.R * .55;
-          out.push(`<path class="mca-qs" d="M${r1(q.c.x - w)},${r1(q.c.y)} H${r1(q.c.x + w)}${q.q > 0 ? ` M${r1(q.c.x)},${r1(q.c.y - w)} V${r1(q.c.y + w)}` : ''}"/>`);
+          out.push(`<path class="mca-qs${q.faux ? ' mca-faux' : ''}" d="M${r1(q.c.x - w)},${r1(q.c.y)} H${r1(q.c.x + w)}${q.q > 0 ? ` M${r1(q.c.x)},${r1(q.c.y - w)} V${r1(q.c.y + w)}` : ''}"/>`);
         });
-        g.dt.forEach(d => out.push(`<text class="mca-delta" x="${r1(d.c.x)}" y="${r1(d.c.y + f * .22)}" text-anchor="middle" font-size="${r1(f * .62)}">δ${d.t === '+' ? '+' : '−'}</text>`));
+        g.dt.forEach(d => out.push(`<text class="mca-delta${d.faux ? ' mca-faux' : ''}" x="${r1(d.c.x)}" y="${r1(d.c.y + f * .22)}" text-anchor="middle" font-size="${r1(f * .62)}">δ${d.t === '+' ? '+' : '−'}</text>`));
       });
       // signes + et flèche de la réaction
       G.plus.forEach(p => out.push(`<text class="mca-plus" x="${r1(p.x)}" y="${r1(p.y + f * .38)}" text-anchor="middle" font-size="${r1(f * 1.15)}">+</text>`));
@@ -697,10 +824,8 @@
         out.push(`<path class="mca-frp" d="M${r1(a.x2 - ux * L - uy * w)},${r1(a.y2 - uy * L + ux * w)} L${r1(a.x2)},${r1(a.y2)} L${r1(a.x2 - ux * L + uy * w)},${r1(a.y2 - uy * L - ux * w)} Z"/>`);
       }
       // flèches courbes de l'élève
-      G.fl2 = [];
       api.fleches.forEach((fl, i) => {
-        const pts = geomFleche(G, fl);
-        G.fl2.push(pts);
+        const pts = G.fl2[i];
         if (!pts) return;
         const d = flecheCourbe(pts, { L: f * .55, w: f * .27 });
         const faux = api.resultat && api.resultat.statut[i] === 'faux' ? ' mca-faux' : '';
@@ -710,15 +835,17 @@
       // aperçu pendant le glisser
       if (api.apercu) {
         const ap = api.apercu;
-        const pts = geomFleche(G, { de: ap.de, vers: ap.cible, c: ap.c || 0 }, ap.cible ? null : ap.pt);
+        const geo = geomFleche(G, { de: ap.de, vers: ap.cible, c: ap.c || 0 }, ap.cible ? null : ap.pt, G.ptsFl);
+        const pts = geo && geo.pts;
         if (pts) {
           const d = flecheCourbe(pts, { L: f * .55, w: f * .27 });
           out.push(`<g class="mca-fl mca-apercu mca-c${(ap.c || 0) % 4}"><path class="mca-fl-t" d="${d.trait}"/><path class="mca-fl-p" d="${d.pointe}"/></g>`);
         }
       }
-      // sites d / a posés
+      // sites d / a posés : chaque lettre là où elle recouvre le moins le dessin et les flèches
+      const etiquettes = [];
       if (api.opt.sitesVisibles) api.sites.forEach((s, i) => {
-        const p = posSite(G, s.cle);
+        const p = posSite(G, s.cle, etiquettes);
         if (!p) return;
         const faux = api.sitesStatut && api.sitesStatut[i] === 'faux' ? ' mca-faux' : '';
         out.push(`<text class="mca-site${faux}" x="${r1(p.x)}" y="${r1(p.y + f * .3)}" text-anchor="middle" font-size="${r1(f * .85)}">${s.k}</text>`);
@@ -729,21 +856,54 @@
       if (api.surRendu) api.surRendu(n);
     };
 
-    // position de l'étiquette d / a d'un site
-    function posSite(G, key) {
-      const s = site(key), g = G.g.r, f = G.f;
+    // gêne d'une étiquette (boîte B) : textes, traits, flèches, autres étiquettes, sortie du cadre
+    function geneBoite(G, B, etiquettes) {
+      const aire = (B.x2 - B.x1) * (B.y2 - B.y1);
+      let c = 0;
+      const recouvre = (o, p) => { const w = Math.min(B.x2, o.x2) - Math.max(B.x1, o.x1), h = Math.min(B.y2, o.y2) - Math.max(B.y1, o.y1); if (w > 0 && h > 0) c += p * 2 * w * h / aire; };
+      G.obst.B.forEach(o => recouvre(o, o.p));
+      etiquettes.forEach(o => recouvre(o, 1.5));
+      G.obst.P.concat(G.ptsFl).forEach(q => { if (q.x > B.x1 - 2 && q.x < B.x2 + 2 && q.y > B.y1 - 2 && q.y < B.y2 + 2) c += q.p; });
+      if (B.x1 < 1 || B.y1 < 1 || B.x2 > G.W - 1 || B.y2 > G.H - 1) c += 3;
+      return c;
+    }
+    // position de l'étiquette d / a d'un site : près du site, à l'endroit le moins encombré
+    function posSite(G, key, etiquettes) {
+      const s = site(key), g = G.g.r, f = G.f, cand = [];
+      const ajout = (x, y, pen) => cand.push({ x, y, pen });
       if (s.t === 'dl') {
         // le doublet d'où part la flèche dessinée, sinon le premier
-        const f = api.fleches.find(x => x.de === key && g.at[x.vers]);
-        const d = (f && ancreDepart(G, f, g.at[f.vers])) || g.dl.filter(x => x.id === s.a)[0];
-        if (d) return { x: d.c.x + d.ux * f * .75 + d.uy * f * .35, y: d.c.y + d.uy * f * .75 - d.ux * f * .35 };
-      }
-      if (s.t === 'li') {
+        const fl = api.fleches.find(x => x.de === key && x._dl);
+        const d = (fl && fl._dl) || g.dl.filter(x => x.id === s.a)[0];
+        if (d) {
+          const a0 = Math.atan2(d.uy, d.ux);
+          [[.85, 0], [1.35, .35]].forEach(([e, pe]) => [0, 35, -35, 70, -70, 110, -110].forEach(da => { const a = a0 + da * RAD; ajout(d.c.x + Math.cos(a) * f * e, d.c.y + Math.sin(a) * f * e, pe + Math.abs(da) / 110 * .4); }));
+        }
+      } else if (s.t === 'li') {
         const l = g.li.find(x => x.cle === s.k);
-        if (l) { const sg = l.ny > 0 ? -1 : 1; return { x: (l.p1.x + l.p2.x) / 2 + l.nx * f * .75 * sg, y: (l.p1.y + l.p2.y) / 2 + l.ny * f * .75 * sg }; }
+        if (l) {
+          const mx = (l.p1.x + l.p2.x) / 2, my = (l.p1.y + l.p2.y) / 2, ux = l.p2.x - l.p1.x, uy = l.p2.y - l.p1.y;
+          const haut = l.ny > 0 ? -1 : 1;   // côté du dessus en premier
+          [[.8, 0], [1.3, .35]].forEach(([e, pe]) => [haut, -haut].forEach((sg, n) => [0, .3, -.3].forEach(t => ajout(mx + l.nx * f * e * sg + ux * t * .5, my + l.ny * f * e * sg + uy * t * .5, pe + n * .1 + Math.abs(t) * .5))));
+        }
       }
-      const b = g.at[s.a];
-      return b ? { x: b.x - b.hw - f * .35, y: b.y - b.hh - f * .15 } : null;
+      if (!cand.length) {
+        const b = g.at[s.a];
+        if (!b) return null;
+        [[.45, 0], [.9, .35]].forEach(([e, pe]) => [135, 45, 225, 315, 90, 270, 180, 0].forEach((ang, i) => {
+          const ux = Math.cos(ang * RAD), uy = -Math.sin(ang * RAD), r = g.bord(b, ux, uy) + f * e;
+          ajout(b.x + ux * r, b.y + uy * r, pe + i * .03);
+        }));
+      }
+      const hw = f * .3, hh = f * .42;
+      let best = null;
+      cand.forEach(c => {
+        const B = { x1: c.x - hw, x2: c.x + hw, y1: c.y - hh, y2: c.y + hh };
+        const k = c.pen + geneBoite(G, B, etiquettes);
+        if (!best || k < best.k) best = { k, c, B };
+      });
+      etiquettes.push(best.B);
+      return best.c;
     }
 
     // point du pointeur dans le repère du dessin
@@ -898,27 +1058,27 @@
       fleches: [{ de: 'dl:Br', vers: 'C2' }],
     },
     {
-      id: 'ex4', nom: 'Ex. 4', titre: 'Addition de HCl sur le 2-méthylpropène (une étape)', titreTexte: '2-méthylpropène et chlorure d\'hydrogène',
+      // hydroboration : une seule étape, deux flèches (le bore se lie au carbone le moins encombré,
+      // l'hydrogène au plus substitué)
+      id: 'ex4', nom: 'Ex. 4', titre: 'Hydroboration du 2-méthylpropène (une étape)', titreTexte: '2-méthylpropène et borane',
       r: {
-        atomes: [{ id: 'Me1', t: 'H3C', x: -.75, y: .85 }, { id: 'Me2', t: 'H3C', x: -.75, y: -.85 }, { id: 'C1', t: 'C', x: 0, y: 0 },
-          { id: 'C2', t: 'CH2', el: 'C', h: 2, x: 1.3, y: 0 }, { id: 'H', t: 'H', x: 3.15, y: 0, delta: '+', da: 90 },
-          { id: 'Cl', t: 'Cl', x: 4.2, y: 0, d: [0, 90, 270], delta: '−', da: 135 }],
-        liaisons: [['Me1', 'C1', 1], ['Me2', 'C1', 1], ['C1', 'C2', 2], ['H', 'Cl', 1]],
-        plus: [[2.35, 0]],
+        atomes: [{ id: 'Me1', t: 'H3C', x: -.95, y: .55 }, { id: 'Me2', t: 'H3C', x: -.95, y: -.55 }, { id: 'C2', t: 'C', x: 0, y: 0 },
+          { id: 'C1', t: 'CH2', el: 'C', h: 2, x: 1.3, y: 0 },
+          { id: 'Hb', t: 'H', x: 0, y: 1.6 }, { id: 'B', t: 'B', x: 1.3, y: 1.6 }, { id: 'Hc', t: 'H', x: 1.3, y: 2.7 }, { id: 'Hd', t: 'H', x: 2.45, y: 1.6 }],
+        liaisons: [['Me1', 'C2', 1], ['Me2', 'C2', 1], ['C2', 'C1', 2], ['B', 'Hb', 1], ['B', 'Hc', 1], ['B', 'Hd', 1]],
       },
       p: {
-        atomes: [{ id: 'Me1', t: 'CH3', x: 0, y: 1 }, { id: 'Me2', t: 'H3C', x: -1.25, y: 0 }, { id: 'C1', t: 'C', x: 0, y: 0 },
-          { id: 'C2', t: 'CH3', el: 'C', h: 2, x: 1.25, y: 0 }, { id: 'H', t: 'H', x: 2.2, y: 0, cache: true },
-          { id: 'Cl', t: 'Cl', x: 0, y: -1, d: [180, 270, 0] }],
-        liaisons: [['Me1', 'C1', 1], ['Me2', 'C1', 1], ['C1', 'C2', 1], ['C2', 'H', 1], ['C1', 'Cl', 1]],
+        atomes: [{ id: 'Me1', t: 'H3C', x: -.95, y: .55 }, { id: 'Me2', t: 'H3C', x: -.95, y: -.55 }, { id: 'C2', t: 'C', x: 0, y: 0 },
+          { id: 'C1', t: 'CH2', el: 'C', h: 2, x: 1.3, y: 0 },
+          { id: 'Hb', t: 'H', x: 0, y: 1.1 }, { id: 'B', t: 'B', x: 1.3, y: 1.2 }, { id: 'Hc', t: 'H', x: 1.3, y: 2.3 }, { id: 'Hd', t: 'H', x: 2.45, y: 1.2 }],
+        liaisons: [['Me1', 'C2', 1], ['Me2', 'C2', 1], ['C2', 'C1', 1], ['C2', 'Hb', 1], ['C1', 'B', 1], ['B', 'Hc', 1], ['B', 'Hd', 1]],
       },
-      // le cours dessine deux flèches ; la troisième (doublet de Cl vers C) est nécessaire au bilan des électrons
-      fleches: [{ de: 'li:C1|C2', vers: 'H' }, { de: 'li:Cl|H', vers: 'Cl' }, { de: 'dl:Cl', vers: 'C1' }],
+      fleches: [{ de: 'li:C1|C2', vers: 'B' }, { de: 'li:B|Hb', vers: 'C2' }],
     },
   ];
 
-  const api = { NB, VE, EN, sous, supCharge, compiler, charge, appliquer, verifier, evaluer, evaluerSites, decompte, nomSite, nomAt, nomLi,
-    site, atomesDe, estRupture, cle, flecheCourbe, outil, ACTES };
+  const api = { NB, VE, EN, SEUIL_POL, virgule, sous, supCharge, compiler, charge, appliquer, verifier, evaluer, evaluerSites, evaluerCharges, evaluerDeltas,
+    polarite, decompte, nomSite, nomAt, nomLi, site, atomesDe, estRupture, cle, flecheCourbe, outil, ACTES };
   if (typeof window !== 'undefined') window.MECA = api;
   if (typeof module !== 'undefined') module.exports = api;
 })();

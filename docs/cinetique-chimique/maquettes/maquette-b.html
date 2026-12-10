@@ -16,6 +16,7 @@
 <body>
 <!-- Maquette B : glisser la flèche : outil « flèches courbes » sur un seul écran (adresse #cours : deux exemplaires dans une page) -->
 <div class="er-page mca-page" id="zone"></div>
-<script>MQ.page(document.getElementById('zone'), { titre: 'Maquette B : glisser la flèche', monter: MAQ_B.monter });</script>
+<script>MQ.page(document.getElementById('zone'), { titre: 'Maquette B : glisser la flèche', monter: MAQ_B.monter, reglagesPossibles: ['sites'],
+  cours: [{ titre: 'Exemple 1', acte: 0, reglages: {} }, { titre: 'Exemple 3, étape 2 · sites donneurs et accepteurs demandés', acte: 4, reglages: { sites: true } }] });</script>
 </body>
 </html>

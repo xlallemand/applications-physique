@@ -4,7 +4,9 @@
    le doigt et se colle à l'atome le plus proche (aimantation). Au doigt fin :
    listes des départs et des arrivées à toucher. Gomme : toucher une flèche l'efface.
    Sites : jetons « d » et « a » à glisser sur le dessin (ou toucher le jeton puis le site).
-   MAQ_B.monter(o) : o = { fig, ctrl, acte, hauteur, cours } → instance
+   Maquette non retenue (choix du professeur : C dans le cours, A ailleurs) : seule la consigne
+   « sites d et a demandés » y est prise en compte (charges et δ toujours donnés).
+   MAQ_B.monter(o) : o = { fig, ctrl, acte, hauteur, cours, reglages } → instance
    ============================================================ */
 (function () {
   'use strict';
@@ -12,7 +14,8 @@
 
   function monter(o) {
     const out = MECA.outil(o.fig, { acte: o.acte, hauteur: o.hauteur });
-    const inst = { outil: out, erreurs: 0, sitesDemandes: false, charger };
+    const r0 = o.reglages || {};
+    const inst = { outil: out, erreurs: 0, sitesDemandes: false, reglages: Object.assign({}, MQ.REGLAGES_DEFAUT, { sites: !!r0.sites }), charger };
     let gomme = false, departListe = null, jeton = null, compte = false;
     out.fig.style.touchAction = 'none';
 
@@ -22,7 +25,7 @@
         <button type="button" data-g="gomme" aria-pressed="false">⌫ Gomme</button>
         <button type="button" data-g="compte" aria-pressed="false">Décompte e<sup>−</sup></button>
       </div>
-      <div class="mca-jetons"><span class="mca-p">Sites${NB}:</span>
+      <div class="mca-jetons" data-a="jetons"><span class="mca-p">Sites${NB}:</span>
         <button type="button" class="mca-jeton" data-j="d" aria-pressed="false" aria-label="Jeton d : site donneur, à glisser sur le dessin">d</button>
         <button type="button" class="mca-jeton" data-j="a" aria-pressed="false" aria-label="Jeton a : site accepteur, à glisser sur le dessin">a</button>
         <span class="mca-p mca-discret">à glisser sur le site</span></div>
@@ -171,9 +174,11 @@
     $('reponse').onclick = () => MQ.reponse(inst, res);
 
     function charger(acte) {
+      MQ.appliquerReglages(inst); $('jetons').hidden = !inst.sitesDemandes;
       out.charger(acte); inst.erreurs = 0; departListe = null; jeton = null; res.innerHTML = ''; $('reponse').hidden = true;
       out.choix = []; listes(); consigne(); out.rendre();
     }
+    MQ.appliquerReglages(inst); $('jetons').hidden = !inst.sitesDemandes;
     listes(); consigne();
     return inst;
   }

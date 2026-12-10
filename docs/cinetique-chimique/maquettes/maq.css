@@ -175,3 +175,32 @@ html.pe-actif .mca-sim { height: calc(100vh - 16px); height: calc(100dvh - 16px)
 /* listes repliables (maquette B) */
 .mca-details summary { cursor: pointer; min-height: 32px; display: list-item; }
 .mca-details[open] summary { margin-bottom: 6px; }
+.mca-jetons[hidden] { display: none; }
+
+/* charges et δ placés par l'élève, faux après validation */
+.mca-q.mca-faux, .mca-qs.mca-faux { stroke: var(--danger); }
+.mca-delta.mca-faux { fill: var(--danger); }
+
+/* aide (décompte de l'atome touché, maquette C) */
+.mca-aide { margin: 0; padding: 6px 10px; border-radius: 12px; background: var(--paper); font-size: .84rem; line-height: 1.4; }
+.mca-aide[hidden] { display: none; }
+.mca-classif { min-height: 40px; }
+.mca-consigne .mca-classif { margin-top: 4px; }
+
+/* fenêtre volante : classification périodique (se déplace en glissant sa barre de titre) */
+.mca-fen { position: fixed; z-index: 2500; bottom: 12px; left: 12px; width: min(380px, calc(100vw - 16px)); padding: 8px 10px 10px; border-radius: 16px; background: var(--sheet); box-shadow: 0 10px 30px rgba(22,24,29,.22), inset 0 0 0 1.5px var(--accent); display: flex; flex-direction: column; gap: 6px; }
+.mca-fen[hidden] { display: none; }
+.mca-fen-tete { display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: move; touch-action: none; -webkit-user-select: none; user-select: none; }
+.mca-fen-tete b { font-size: .92rem; color: var(--accent-ink); }
+.mca-fen-x { width: 44px; height: 44px; border: none; border-radius: 50%; background: var(--paper); color: var(--ink); font: 800 1rem var(--font-sans); cursor: pointer; flex-shrink: 0; }
+.mca-fen-x:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mca-fen-seg button { min-height: 40px; font-size: .8rem; }
+.mca-fen-tab { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px; }
+.mca-fen-col { font-size: .68rem; font-weight: 800; color: var(--ink-2); text-align: center; }
+.mca-fen-el { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 40px; border-radius: 8px; background: var(--paper); line-height: 1.1; }
+.mca-fen-el b { font-size: .9rem; color: var(--ink); }
+.mca-fen-el i { font-style: normal; font-size: .72rem; color: var(--ink-2); font-weight: 700; }
+.mca-fen-el.mca-fen-ici { background: var(--cle-bg); box-shadow: inset 0 0 0 2px var(--accent); }
+.mca-fen-el.mca-fen-ici b { color: var(--accent-ink); }
+.mca-fen-leg { margin: 0; font-size: .78rem; line-height: 1.35; color: var(--ink-2); }
+@media (max-width: 899px) { .mca-fen { bottom: auto; top: 66px; left: 8px; } }

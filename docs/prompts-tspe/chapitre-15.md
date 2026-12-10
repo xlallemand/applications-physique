@@ -114,6 +114,22 @@ Ex. 1 à 28 de la feuille.
 
 Toutes les maquettes sur les **exemples 1 à 4 du cours** (pages 9 et 10). Page `docs/cinetique-chimique/maquettes/index.html` : ce qui les distingue, ce qu'il faut essayer, et les **questions au professeur** (formule développée complète ou semi-développée avec seulement les doublets utiles ? courbure réglable ? faut-il faire placer les charges des produits, ou sont-elles données ? flèche de rupture vers l'atome ou vers l'extérieur ? couleur de la nouvelle liaison automatique ?).
 
+## Décisions du professeur après les maquettes (10/12/2026)
+
+Maquettes mises à jour en conséquence (`docs/cinetique-chimique/maquettes/`, page `index.html`) ; l'étape 2 reprend ces décisions.
+
+1. **Maquette C dans le cours** (sous-module « flèches courbes »), **maquette A partout ailleurs** (« À toi », atelier, séries). B n'est pas retenue.
+2. **Dessin comme le cours** : atomes qui réagissent en développée, groupes condensés, tous les doublets non liants.
+3. **Courbure non réglable** : les flèches se placent seules pour recouvrir le moins possible le texte, « d » et « a » compris (côté, courbure et doublet de départ choisis par l'outil ; lettres d / a à l'endroit le plus libre).
+4. **Charges des produits données au début** (cours, exemple, « À toi », premières questions), **puis à placer** par l'élève (outil ⊕ / ⊖ dans A, étape « Charges des produits » dans C).
+5. **Flèche de rupture vers l'atome** qui garde le doublet.
+6. **Couleur de la nouvelle liaison automatique** (couleur de sa flèche, après une validation juste).
+7. **Exemple 4 remplacé par l'hydroboration** (C=C + BH<sub>3</sub>), une seule étape, deux flèches : flèche 1 du milieu de la double liaison C=C vers B (liaison C–B sur le carbone le moins encombré) ; flèche 2 de la liaison B–H vers l'autre carbone de la double liaison (le plus substitué), liaison C–H. L'ancien exemple 4 (HCl + 2-méthylpropène) n'est pas repris.
+8. **Sites « d » et « a » demandés seulement quand la consigne les demande**, après des premiers exemples sans, dans un autre paragraphe du cours.
+9. **δ+ et δ− à placer en donnant les électronégativités** ; ils peuvent être déjà placés au début du cours.
+10. **Maquette C, liaisons rompues** : proposer « Pas de liaison rompue » parmi les réponses.
+11. **Décompte des électrons** : fenêtre volante avec une classification périodique qui donne le nombre d'électrons de valence (elle donne aussi les électronégativités).
+
 ## Vérifications propres (étape 2)
 
 - Script : valeurs des exercices (t<sub>1/2</sub>, vitesses, k) ; chaque mécanisme de la banque : les flèches attendues transforment bien les réactifs en produits (bilan des électrons et des charges vérifié par l'outil).
