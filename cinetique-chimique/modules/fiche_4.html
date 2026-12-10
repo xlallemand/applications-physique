@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 4 : fiche récapitulative — Cinétique chimique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="cch.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/orga-meca.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="cch.js"></script>
+<script src="../../assets/orga-meca.js"></script>
+<script src="mecanismes.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 4 : une section par sous-module de cours (ancres du PLAN) */
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 4 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Mécanismes réactionnels</h2></div>
+
+  <section class="er-card" id="actes">
+    <h3 class="cours-titre">Mécanisme réactionnel</h3>
+    <div class="cle"><p><b>Acte élémentaire</b> : une étape à l'échelle microscopique. <b>Mécanisme</b> : succession d'actes élémentaires.</p>
+      <p><b>Intermédiaire réactionnel</b> : formé puis consommé. <b>Catalyseur</b> : consommé puis régénéré (il modifie le mécanisme). Aucun des deux n'apparaît dans l'équation.</p>
+      <p><b>Équation de la réaction</b> = somme des étapes, après simplification.</p></div>
+  </section>
+
+  <section class="er-card" id="fleches">
+    <h3 class="cours-titre">Flèches courbes</h3>
+    <div class="cle"><p>Une flèche courbe représente le <b>mouvement d'un doublet d'électrons</b> : elle part d'un <b>doublet</b> (non liant, ou d'une liaison) et arrive sur un <b>atome</b>.</p>
+      <p>Formation d'une liaison : du doublet vers l'atome qui se lie. Rupture : du milieu de la liaison vers l'atome qui garde le doublet.</p>
+      <p>Les produits sont toujours donnés : on repère les liaisons formées et rompues, on dessine une flèche par doublet, on vérifie les charges (décompte des électrons).</p></div>
+    ${CCH.dessinActe('ex2b', { fleches: true })}
+  </section>
+
+  <section class="er-card" id="sites">
+    <h3 class="cours-titre">Sites donneurs et accepteurs</h3>
+    <div class="cle"><p>Liaison <b>polarisée</b> : écart d'électronégativité > 0,4 ; δ− sur l'atome le plus électronégatif.</p>
+      <p><b>Site donneur (d)</b> : doublet non liant, liaison multiple, liaison polarisée. <b>Site accepteur (a)</b> : atome qui porte + ou δ+ (H<sup>+</sup>, carbocation, C lié à un halogène).</p>
+      <p>La flèche va du site donneur vers le site accepteur.</p></div>
+    ${CCH.dessinActe('ex3b', { fleches: true, sites: true })}
+  </section>
+
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_4a_cours.html">Revoir le cours</a>
+    <a class="btn-primary" style="text-decoration:none" href="module_4_questions.html">Questions sur le module 4</a></div>`;
+CCH.menu('fiche_4');
+</script>
+</body>
+</html>

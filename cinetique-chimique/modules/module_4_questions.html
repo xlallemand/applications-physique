@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 4 : questions — Cinétique chimique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="cch.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/orga-meca.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="cch.js"></script>
+<script src="../../assets/orga-meca.js"></script>
+<script src="mecanismes.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* ============================================================
+   Série du module 4 : 10 questions (mécanismes et actes tirés au hasard).
+   1. intermédiaire(s) réactionnel(s)          2. catalyseur
+   3. équation de la réaction (somme)           4. liaison polarisée : quel atome porte δ+ ?
+   5. sites donneurs ou accepteurs (grille)     6. une flèche (outil A)
+   7. deux flèches (outil A)                    8. flèche et sites d / a (outil A)
+   9. flèches et charges des produits (outil A) 10. δ+ / δ− et flèches (outil A)
+   ============================================================ */
+const { o, demo, hasard, melanger } = CCH;
+const choix = (q, options, bonne, opts) => Object.assign({ type: 'choix', q, options, bonne }, opts);
+const sx = h => h.replace(/([A-Za-z)])(\d+)/g, '$1<sub>$2</sub>');
+const ion = (f, q) => sx(f) + `<sup>${q}</sup>`;
+const equ = l => `<p class="cch-eqs">${l.join('<br>')}</p>`;
+
+// mécanismes écrits (exercices de la feuille) : catalyseur, intermédiaires, équation
+const MECAS = [
+  { nom: 'Ex. 21', etapes: [sx('2 NO → N2O2'), sx('N2O2 + H2 → N2 + H2O2'), sx('H2O2 + H2 → 2 H2O')], cat: null,
+    inter: sx('N2O2 et H2O2'), interFaux: [sx('NO et H2'), sx('N2 et H2O')],
+    bilan: sx('2 NO + 2 H2 → N2 + 2 H2O'), bilanFaux: [sx('2 NO + H2 → N2 + H2O2'), sx('N2O2 + H2 → N2 + H2O2')] },
+  { nom: 'Ex. 26', etapes: ['CH<sub>3</sub>–OH + H<sup>+</sup> → CH<sub>3</sub>–OH<sub>2</sub><sup>+</sup>', 'CH<sub>3</sub>–OH<sub>2</sub><sup>+</sup> + CH<sub>3</sub>–OH → CH<sub>3</sub>–O<sup>+</sup>H–CH<sub>3</sub> + H<sub>2</sub>O', 'CH<sub>3</sub>–O<sup>+</sup>H–CH<sub>3</sub> → CH<sub>3</sub>–O–CH<sub>3</sub> + H<sup>+</sup>'],
+    cat: 'H<sup>+</sup>', catFaux: ['CH<sub>3</sub>–OH', 'CH<sub>3</sub>–OH<sub>2</sub><sup>+</sup>'],
+    inter: 'CH<sub>3</sub>–OH<sub>2</sub><sup>+</sup> et CH<sub>3</sub>–O<sup>+</sup>H–CH<sub>3</sub>', interFaux: ['H<sup>+</sup>', 'CH<sub>3</sub>–OH et H<sub>2</sub>O'],
+    bilan: '2 CH<sub>3</sub>–OH → CH<sub>3</sub>–O–CH<sub>3</sub> + H<sub>2</sub>O', bilanFaux: ['CH<sub>3</sub>–OH + H<sup>+</sup> → CH<sub>3</sub>–O–CH<sub>3</sub> + H<sub>2</sub>O', '2 CH<sub>3</sub>–OH + H<sup>+</sup> → CH<sub>3</sub>–O–CH<sub>3</sub> + H<sub>2</sub>O + H<sup>+</sup>'] },
+  { nom: 'Ex. 23', etapes: [`${sx('H2O2')} + 2 ${ion('Fe', '3+')} → ${sx('O2')} + 2 H<sup>+</sup> + 2 ${ion('Fe', '2+')}`, `${sx('H2O2')} + 2 ${ion('Fe', '2+')} + 2 H<sup>+</sup> → 2 ${sx('H2O')} + 2 ${ion('Fe', '3+')}`],
+    cat: ion('Fe', '3+'), catFaux: [ion('Fe', '2+'), 'H<sup>+</sup>'],
+    inter: `${ion('Fe', '2+')} et H<sup>+</sup>`, interFaux: [ion('Fe', '3+'), sx('H2O2')],
+    bilan: sx('2 H2O2 → O2 + 2 H2O'), bilanFaux: [`${sx('H2O2')} + 2 ${ion('Fe', '3+')} → ${sx('O2')} + 2 ${ion('Fe', '2+')}`, sx('H2O2 → O2 + H2O')] },
+  { nom: 'Ex. 24', etapes: ['A + H<sup>+</sup> → AH<sup>+</sup>', 'AH<sup>+</sup> + M → AMH<sup>+</sup>', 'AMH<sup>+</sup> → P + H<sup>+</sup>'],
+    cat: 'H<sup>+</sup>', catFaux: ['AH<sup>+</sup>', 'M'],
+    inter: 'AH<sup>+</sup> et AMH<sup>+</sup>', interFaux: ['H<sup>+</sup>', 'A et M'],
+    bilan: 'A + M → P', bilanFaux: ['A + M + H<sup>+</sup> → P', 'A + H<sup>+</sup> → AH<sup>+</sup>'] },
+  { nom: 'Ex. 25', etapes: ['Ph–CH<sub>2</sub>–Br + I<sup>−</sup> → Ph–CH<sub>2</sub>–I + Br<sup>−</sup>', 'Ph–CH<sub>2</sub>–I + P(Ph)<sub>3</sub> → Ph–CH<sub>2</sub>–P<sup>+</sup>(Ph)<sub>3</sub> + I<sup>−</sup>'],
+    cat: 'I<sup>−</sup>', catFaux: ['Br<sup>−</sup>', 'Ph–CH<sub>2</sub>–I'],
+    inter: 'Ph–CH<sub>2</sub>–I', interFaux: ['I<sup>−</sup>', 'Br<sup>−</sup>'],
+    bilan: 'Ph–CH<sub>2</sub>–Br + P(Ph)<sub>3</sub> → Ph–CH<sub>2</sub>–P<sup>+</sup>(Ph)<sub>3</sub> + Br<sup>−</sup>', bilanFaux: ['Ph–CH<sub>2</sub>–Br + I<sup>−</sup> → Ph–CH<sub>2</sub>–I + Br<sup>−</sup>', 'Ph–CH<sub>2</sub>–Br + P(Ph)<sub>3</sub> + I<sup>−</sup> → Ph–CH<sub>2</sub>–P<sup>+</sup>(Ph)<sub>3</sub> + Br<sup>−</sup>'] },
+  { nom: 'Ex. 20', etapes: [sx('C4H8O2') + ' + H<sup>+</sup> → ' + ion('C4H9O2', '+'), sx('C2H6O') + ' + ' + ion('C4H9O2', '+') + ' → ' + ion('C6H15O3', '+'), ion('C6H15O3', '+') + ' → ' + ion('C6H13O2', '+') + ' + ' + sx('H2O'), ion('C6H13O2', '+') + ' → ' + sx('C6H12O2') + ' + H<sup>+</sup>'],
+    cat: 'H<sup>+</sup>', catFaux: [sx('H2O'), ion('C4H9O2', '+')],
+    inter: `${ion('C4H9O2', '+')}, ${ion('C6H15O3', '+')} et ${ion('C6H13O2', '+')}`, interFaux: ['H<sup>+</sup>', sx('C4H8O2 et C2H6O')],
+    bilan: sx('C4H8O2 + C2H6O → C6H12O2 + H2O'), bilanFaux: [sx('C4H8O2 + C2H6O') + ' + H<sup>+</sup> → ' + sx('C6H12O2 + H2O'), sx('C4H8O2 + C2H6O → C6H12O2')] },
+];
+const enonceMeca = m => `<p>${m.nom} : mécanisme proposé.</p>${equ(m.etapes)}`;
+const opts = (bon, faux) => [o('a', bon), ...faux.map((f, i) => o('f' + i, f))];
+
+function intermediaire(m) {
+  return { theme: 'Intermédiaire réactionnel', enonce: enonceMeca(m),
+    parties: [choix('Quel(s) intermédiaire(s) réactionnel(s) ?', opts(m.inter, m.interFaux), 'a', { indice: 'Un intermédiaire est formé dans une étape puis consommé dans une étape suivante.',
+      solution: `<p>${m.inter} : formé(s) puis consommé(s).</p>` })] };
+}
+function catalyseur(m) {
+  const options = opts(m.cat, m.catFaux).concat([o('aucun', 'il n\'y a pas de catalyseur')]);
+  return { theme: 'Catalyseur', enonce: enonceMeca(m),
+    parties: [choix('Quel est le catalyseur ?', options, 'a', { indice: 'Un catalyseur est consommé dans une étape puis régénéré dans une étape suivante.',
+      solution: `<p>${m.cat} : consommé puis régénéré.</p>` })] };
+}
+function bilan(m) {
+  return { theme: 'Équation de la réaction', enonce: enonceMeca(m),
+    parties: [choix('Quelle est l\'équation de la réaction ?', opts(m.bilan, m.bilanFaux), 'a', { indice: 'Somme des étapes, puis on simplifie les espèces présentes des deux côtés (intermédiaires, catalyseur).',
+      solution: `<p>${m.bilan}</p>` })] };
+}
+
+/* 4. liaison polarisée */
+const CHI = { H: 2.20, Li: 0.98, C: 2.55, N: 3.04, O: 3.44, Cl: 3.16, Br: 2.96, Mg: 1.31 };
+function polarite() {
+  const [a, b] = hasard([['C', 'Cl'], ['C', 'O'], ['O', 'H'], ['C', 'Br'], ['N', 'H'], ['C', 'Li'], ['C', 'Mg']]);
+  const plus = CHI[a] < CHI[b] ? a : b, f = v => String(v.toFixed(2)).replace('.', ',');
+  return { theme: 'Liaison polarisée', enonce: `<p>Électronégativités : χ(${a}) = ${f(CHI[a])} ; χ(${b}) = ${f(CHI[b])}.</p>`,
+    parties: [choix(`Quel atome de la liaison ${a}–${b} porte la charge partielle δ+ ?`, [o(a, a), o(b, b), o('aucun', 'aucun : la liaison n\'est pas polarisée')], plus, { melanger: false,
+      indice: 'Écart supérieur à 0,4 : liaison polarisée ; δ− sur l\'atome le plus électronégatif, δ+ sur l\'autre.',
+      solution: demo([`écart : ${f(Math.abs(CHI[a] - CHI[b]))} > 0,4 : la liaison est polarisée.`, `${plus} est le moins électronégatif : il porte δ+.`]) })] };
+}
+
+/* 5. sites donneurs ou accepteurs */
+function sites() {
+  const L = melanger([
+    { id: 'hp', label: 'l\'ion H<sup>+</sup>', bonne: 'a' }, { id: 'nh3', label: 'le doublet non liant de N dans NH<sub>3</sub>', bonne: 'd' },
+    { id: 'cc', label: 'la double liaison C=C', bonne: 'd' }, { id: 'carbo', label: 'le carbone d\'un carbocation C<sup>+</sup>', bonne: 'a' },
+    { id: 'ccl', label: 'le carbone δ+ lié au chlore', bonne: 'a' }, { id: 'ho', label: 'un doublet non liant de O dans HO<sup>−</sup>', bonne: 'd' },
+  ]).slice(0, 4);
+  return { theme: 'Sites donneurs et accepteurs', enonce: '<p>Pour chaque site, indique s\'il est donneur ou accepteur de doublet.</p>',
+    parties: [{ type: 'grille', q: 'Donneur (d) ou accepteur (a) ?', options: [o('d', 'donneur (d)'), o('a', 'accepteur (a)')],
+      lignes: L.map(l => Object.assign({ indice: l.bonne === 'd' ? 'Zone riche en électrons : doublet non liant, liaison multiple.' : 'Atome en défaut d\'électrons : charge + ou δ+.' }, l)),
+      solution: '<p>Donneurs : doublets non liants, liaisons multiples. Accepteurs : atomes qui portent + ou δ+.</p>' }] };
+}
+
+/* 6 à 10. flèches courbes dans l'outil A */
+const fleches = (theme, ids, consigne, reglages) => {
+  const a = CCH.acte(hasard(ids));
+  return { theme, enonce: `<p class="er-consigne"><b>${a.nom}</b> · ${a.titre}. ${consigne}</p>`,
+    parties: [MECA.partie({ type: 'A', acte: a, q: '', reglages: Object.assign({ charges: 'donnees', deltas: 'donnes', sites: false }, reglages || {}), solution: '<p>Réponse dessinée ci-dessus.</p>' })] };
+};
+const UNE = ['ex1', 'amine', 'alcool', 'ex3b', 'hcl2', 'sn1b', 'ex24', 'ex27a', 'ex27b', 'ex3a', 'hcl1'];
+const DEUX = ['ex2b', 'acide', 'ex22a', 'ex22b', 'ex25a', 'ex25b', 'ex26b', 'ex4', 'ex2'];
+
+CCH.serie({
+  app: document.getElementById('app'),
+  badge: 'MODULE 4 · QUESTIONS', titre: 'Mécanismes réactionnels',
+  intro: '<p class="er-contexte">Intermédiaires, catalyseur, équation de la réaction, polarisation des liaisons, sites donneurs et accepteurs, flèches courbes. Les mécanismes changent à chaque série.</p>',
+  questions: () => {
+    const [m1, m2, m3] = melanger(MECAS.slice());
+    const m2c = m2.cat ? m2 : MECAS.find(m => m.cat && m !== m1 && m !== m3);
+    return [intermediaire(m1), catalyseur(m2c), bilan(m3), polarite(), sites(),
+      fleches('Une flèche', UNE, 'Dessine la flèche courbe.'),
+      fleches('Deux flèches', DEUX, 'Dessine les deux flèches courbes.'),
+      fleches('Flèche et sites', UNE, 'Dessine la flèche, puis indique le site donneur (d) et le site accepteur (a).', { sites: true }),
+      fleches('Charges des produits', ['sn1a', 'hcl1', 'ex26c', 'ex27c', 'ex3a', 'alcool', 'acide'], 'Dessine les flèches et place les charges des produits.', { charges: 'placer' }),
+      fleches('Liaison polarisée', ['sn1a', 'ex25a', 'ex2', 'ex2b'], 'Place δ+ et δ− sur les liaisons polarisées des réactifs, puis dessine les flèches.', { deltas: 'placer' })];
+  },
+  revoir: { href: 'module_4a_cours.html', label: 'Revoir les cours' },
+  suite: { href: 'module_5.html', label: 'Exercices →' },
+});
+CCH.menu('module_4_questions');
+</script>
+</body>
+</html>

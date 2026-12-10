@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 4 : flèches courbes — Cinétique chimique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="cch.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<link rel="stylesheet" href="../../assets/orga-meca.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="cch.js"></script>
+<script src="../../assets/orga-meca.js"></script>
+<script src="mecanismes.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 4 · COURS 2 / 3</span>
+    <h2 class="er-titre">Flèches courbes</h2>
+    <p class="er-contexte">Dans un acte élémentaire, des liaisons se forment et se rompent. On le modélise par le <b>mouvement de doublets d'électrons</b>, représenté par des <b>flèches courbes</b>.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 4b : flèches courbes (outil guidé C des maquettes, choix du professeur).
+   1. Formation d'une liaison : flèche d'un doublet vers un atome ; ex. 1 (NH₃ + H⁺), décompte des électrons ;
+      « À toi » : protonation de la méthylamine (outil C).
+   2. Rupture d'une liaison : flèche de la liaison vers l'atome qui garde le doublet ; ex. 2 (fragments entourés),
+      ex. 2 bis ; « À toi » : SN1 étape 1 ou acide éthanoïque + HO⁻ (outil C).
+   3. Double liaison : ex. 3 (deux étapes), ex. 4 (hydroboration) ; « À toi » : addition de HCl, deux étapes.
+   4. En pratique, charges des produits à placer : « À toi » (outil C, charges à placer).
+   Les sites donneurs et accepteurs ne sont demandés qu'au cours suivant (décision du professeur).
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { demo } = CCH;
+const c = h => `<span class="c">${h}</span>`;
+const NB = ' ';
+// partie « À toi » : outil guidé C sur un acte de la banque
+const partieC = (id, q, reglages) => MECA.partie({ type: 'C', acte: CCH.acte(id), q, reglages: Object.assign({ charges: 'donnees', deltas: 'donnes', sites: false }, reglages || {}),
+  solution: `<p>Flèches du mécanisme : voir le dessin.</p>` });
+
+/* ---------- 1. Formation d'une liaison ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Une flèche courbe : le mouvement d\'un doublet');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>La formation ou la rupture d'une liaison est modélisée par le <b>mouvement d'un doublet d'électrons</b>, représenté par une <b>flèche courbe</b>.</p>
+        <p>Une flèche courbe <b>part toujours d'un doublet</b> : un doublet non liant, ou le doublet d'une liaison. Jamais d'un atome, ni d'une charge +.</p>
+        <p>Elle arrive sur l'<b>atome</b> qui reçoit le doublet.</p></div>
+    </div>
+    ${exemple(`<p>Ex. 1 : NH<sub>3</sub> + H<sup>+</sup> → NH<sub>4</sub><sup>+</sup>. Le doublet non liant de l'azote forme la liaison N–H.</p>
+      ${CCH.dessinActe('ex1', { fleches: true })}
+      ${demo(['> pourquoi N porte-t-il une charge + dans NH<sub>4</sub><sup>+</sup> ?', 'N a 5 électrons de valence « à lui ».', 'Dans NH<sub>4</sub><sup>+</sup> : 4 liaisons, dont 1 électron chacune est « à lui » : 4 électrons.', `5 − 4 = 1 électron en moins : ${c('charge +')}.`,
+        '> H<sup>+</sup> n\'avait plus d\'électron : il récupère celui qui lui manquait, sa charge disparaît.'])}`)}`);
+  c_.aToi(carte, [
+    { titre: 'Dessine la flèche', enonce: '<p class="er-consigne">Compare réactifs et produits, puis laisse-toi guider : quelle liaison se forme, d\'où vient son doublet ?</p>',
+      parties: [partieC('amine', 'Méthylamine et ion hydrogène.')] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Rupture d'une liaison ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Rupture d\'une liaison');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>Quand une liaison se rompt, son doublet part sur <b>l'un de ses deux atomes</b> (le plus électronégatif) : la flèche part du <b>milieu de la liaison</b> et arrive sur <b>l'atome qui garde le doublet</b>.</p></div>
+      <p>Les atomes qui gagnent un doublet deviennent négatifs, ceux qui en perdent deviennent positifs : les charges des produits le confirment.</p>
+    </div>
+    ${exemple(`<p>Ex. 2 : deux chaînes carbonées s'accrochent. On entoure les fragments qu'on retrouve dans les produits.</p>
+      ${CCH.dessinActe('ex2', { fleches: true, fragments: true, deltas: 'donnes' })}
+      ${demo(['> la liaison C–Li se rompt : son doublet va former la liaison C–C (flèche 1) ; Li perd un électron : Li<sup>+</sup>.', '> la liaison C–Br se rompt : son doublet reste sur Br (flèche 2) ; Br gagne un électron : Br<sup>−</sup>.'])}`)}
+    ${exemple(`<p>Ex. 2 bis : acide éthanoïque et eau.</p>
+      ${CCH.dessinActe('ex2b', { fleches: true, deltas: 'donnes' })}
+      ${demo(['> un doublet non liant de O (eau) forme la liaison O–H (flèche 1) : H<sub>3</sub>O<sup>+</sup>.', '> la liaison O–H de l\'acide se rompt, son doublet reste sur O (flèche 2) : ion éthanoate.', `> la nouvelle liaison est de la couleur de la flèche qui la forme.`])}`)}`);
+  const id = hasard(['sn1a', 'acide']);
+  c_.aToi(carte, [
+    { titre: 'Dessine les flèches', enonce: `<p class="er-consigne">${id === 'sn1a' ? 'Première étape de la SN1 du 2-chloro-2-méthylpropane.' : 'Acide éthanoïque et ion hydroxyde.'}</p>`,
+      parties: [partieC(id, '')] },
+  ]);
+  return carte;
+}
+
+/* ---------- 3. Double liaison ---------- */
+function etape3(c_) {
+  const carte = c_.carte('3. Le doublet d\'une double liaison');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>Une double liaison contient deux doublets : l'un d'eux peut partir former une autre liaison. La flèche part alors du <b>milieu de la double liaison</b>, qui devient simple.</p></div>
+    </div>
+    ${exemple(`<p>Ex. 3 : addition de HBr sur le but-2-ène, en deux étapes.</p>
+      <p><b>Étape 1</b> : un doublet de C=C forme la liaison C–H ; l'autre carbone perd un doublet : carbocation.</p>${CCH.dessinActe('ex3a', { fleches: true })}
+      <p><b>Étape 2</b> : un doublet non liant de Br<sup>−</sup> forme la liaison C–Br.</p>${CCH.dessinActe('ex3b', { fleches: true })}`)}
+    ${exemple(`<p>Ex. 4 : hydroboration du 2-méthylpropène, en une seule étape et deux flèches.</p>
+      ${CCH.dessinActe('ex4', { fleches: true })}
+      ${demo(['> flèche 1 : un doublet de C=C forme la liaison C–B, sur le carbone le moins encombré.', '> flèche 2 : le doublet de la liaison B–H forme la liaison C–H sur l\'autre carbone.'])}`)}`);
+  c_.aToi(carte, [
+    { titre: 'Étape 1', enonce: '<p class="er-consigne">Addition de HCl sur l\'éthène : première étape.</p>', parties: [partieC('hcl1', '')] },
+    { titre: 'Étape 2', enonce: '<p class="er-consigne">Deuxième étape.</p>', parties: [partieC('hcl2', '')] },
+  ]);
+  return carte;
+}
+
+/* ---------- 4. En pratique ---------- */
+function etape4(c_) {
+  const carte = c_.carte('4. En pratique');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>Les produits formés sont <b>toujours donnés</b>. Il suffit de :</p>
+        <p>1. repérer les liaisons qui se forment et celles qui se rompent ;</p>
+        <p>2. représenter le mouvement de chaque doublet par une flèche courbe ;</p>
+        <p>3. vérifier les charges des produits (décompte des électrons).</p></div>
+      <p>Dans l'exercice suivant, c'est à toi de placer les charges des produits : un atome qui a perdu un électron « à lui » porte ⊕, un atome qui en a gagné un porte ⊖.</p>
+    </div>`);
+  const id = hasard(['sn1b', 'alcool', 'ex24']);
+  c_.aToi(carte, [
+    { titre: 'Flèches et charges', enonce: `<p class="er-consigne">${{ sn1b: 'Deuxième étape de la SN1.', alcool: 'Protonation du méthanol.', ex24: 'Ex. 24 : protonation de l\'éthanal.' }[id]} Les charges des produits sont à placer.</p>`,
+      parties: [partieC(id, '', { charges: 'placer' })] },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Une flèche courbe représente le <b>mouvement d'un doublet d'électrons</b>. Elle part d'un <b>doublet</b> (non liant ou de liaison) et arrive sur un <b>atome</b>.</p></div>
+    <div class="cle"><p><b>Formation</b> d'une liaison : du doublet vers l'atome qui se lie. <b>Rupture</b> : du milieu de la liaison vers l'atome qui garde le doublet.</p></div>
+    <div class="cle"><p>Les charges s'expliquent par le décompte des électrons de valence « à lui » de chaque atome.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_4c_cours.html">Cours : sites donneurs et accepteurs →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_4.html#fleches">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, etape4, aRetenir]);
+CCH.menu('module_4b_cours');
+</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 4 : sites donneurs et accepteurs — Cinétique chimique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="cch.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<link rel="stylesheet" href="../../assets/orga-meca.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="cch.js"></script>
+<script src="../../assets/orga-meca.js"></script>
+<script src="mecanismes.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 4 · COURS 3 / 3</span>
+    <h2 class="er-titre">Sites donneurs et accepteurs</h2>
+    <p class="er-contexte">Une flèche courbe va d'une zone riche en électrons vers une zone qui en manque. Les électronégativités permettent de repérer ces zones.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 4c : sites donneurs et accepteurs (outil A « départ puis arrivée »).
+   1. Liaison polarisée : écart d'électronégativité > 0,4, δ− sur l'atome le plus électronégatif ;
+      « À toi » : placer δ+ / δ− et la flèche (SN1 étape 1 ou ex. 25 étape 1).
+   2. Sites donneurs (doublet non liant, liaison multiple, liaison polarisée) et accepteurs (charge +, δ+) ;
+      notation « d » / « a » ; ex. 2 bis ; « À toi » : flèches et sites.
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { demo } = CCH;
+const c = h => `<span class="c">${h}</span>`;
+const partieA = (id, reglages) => MECA.partie({ type: 'A', acte: CCH.acte(id), q: '', reglages: Object.assign({ charges: 'donnees', deltas: 'donnes', sites: false }, reglages || {}),
+  solution: '<p>Réponse dessinée ci-dessus.</p>' });
+
+/* ---------- 1. Liaison polarisée ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Électronégativité et liaison polarisée');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>L'<b>électronégativité</b> χ d'un atome traduit sa capacité à attirer vers lui les électrons d'une liaison.</p>
+        <p>Une liaison est <b>polarisée</b> si l'écart d'électronégativité entre ses deux atomes dépasse 0,4 environ : l'atome le plus électronégatif porte une charge partielle <b>δ−</b>, l'autre <b>δ+</b>.</p></div>
+      <p>Valeurs utiles : χ(H) = 2,2 ; χ(C) = 2,6 ; χ(N) = 3,0 ; χ(O) = 3,4 ; χ(Cl) = 3,2 ; χ(Br) = 3,0.</p>
+    </div>
+    ${exemple(`<p>Liaison C–Cl du 2-chloro-2-méthylpropane.</p>
+      ${demo(['écart : 3,16 − 2,55 = 0,61 > 0,4 : la liaison est polarisée.', `Cl est plus électronégatif : ${c('C<sup>δ+</sup>–Cl<sup>δ−</sup>')}.`, '> la liaison C–H (2,20 et 2,55 : écart 0,35) n\'est pas polarisée.'])}
+      ${CCH.dessinActe('sn1a', { deltas: 'donnes' })}`)}`);
+  const id = hasard(['sn1a', 'ex25a']);
+  c_.aToi(carte, [
+    { titre: 'δ et flèches', enonce: `<p class="er-consigne">${id === 'sn1a' ? 'Première étape de la SN1.' : 'Ex. 25 : bromure de benzyle et ion iodure.'} Place δ+ et δ− sur la liaison polarisée des réactifs (outil δ+ δ−), puis dessine les flèches.</p>`,
+      parties: [partieA(id, { deltas: 'placer' })] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Sites donneurs et accepteurs ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Sites donneurs et accepteurs');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>Un <b>site donneur</b> de doublet est une zone riche en électrons : un <b>doublet non liant</b>, une <b>liaison multiple</b>, une liaison polarisée (côté δ−).</p>
+        <p>Un <b>site accepteur</b> est un atome en défaut d'électrons : il porte une <b>charge +</b> ou une charge partielle <b>δ+</b> (H<sup>+</sup>, carbocation, carbone lié à un halogène…).</p></div>
+      <div class="cle"><p>Formation d'une liaison : la flèche va du <b>site donneur</b> vers le <b>site accepteur</b>.</p>
+        <p>Rupture : la flèche part de la liaison (site donneur) vers l'atome le plus électronégatif.</p></div>
+      <p>Quand la consigne le demande, on écrit «${' '}d${' '}» à côté de chaque site donneur et «${' '}a${' '}» à côté de chaque site accepteur.</p>
+    </div>
+    ${exemple(`<p>Ex. 2 bis : acide éthanoïque et eau.</p>
+      ${CCH.dessinActe('ex2b', { fleches: true, sites: true, deltas: 'donnes' })}
+      ${demo(['> d : un doublet non liant de O (eau) ; a : H<sup>δ+</sup> de l\'acide.', '> d : la liaison O–H qui se rompt ; son doublet va sur O, le plus électronégatif.'])}`)}`);
+  const [id1, id2] = [hasard(['ex3b', 'amine', 'hcl2']), hasard(['ex26b', 'ex22a', 'ex25b'])];
+  c_.aToi(carte, [
+    { titre: 'Flèche et sites', enonce: '<p class="er-consigne">Dessine la flèche, puis indique le site donneur (d) et le site accepteur (a).</p>', parties: [partieA(id1, { sites: true })] },
+    { titre: 'Deux flèches', enonce: '<p class="er-consigne">Dessine les flèches, puis indique les sites donneurs et accepteurs.</p>', parties: [partieA(id2, { sites: true })] },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Liaison <b>polarisée</b> : écart d'électronégativité > 0,4 ; δ− sur l'atome le plus électronégatif.</p></div>
+    <div class="cle"><p><b>Site donneur</b> (d) : doublet non liant, liaison multiple, liaison polarisée. <b>Site accepteur</b> (a) : atome qui porte + ou δ+.</p>
+      <p>La flèche courbe va du site donneur vers le site accepteur.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_4_simulation.html">Atelier : dessiner les flèches →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_4.html#sites">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+CCH.menu('module_4c_cours');
+</script>
+</body>
+</html>

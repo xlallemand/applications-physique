@@ -38,8 +38,8 @@
 const { exemple, hasard } = COURS;
 const { o, demo } = CCH;
 const c = h => `<span class="c">${h}</span>`;
-const sx = h => h.replace(/(\d)(?![^<]*>)/g, '<sub>$1</sub>');      // chiffres en indice (formules)
-const equ = (...l) => `<p class="cch-eq">${l.join('<br>')}</p>`;
+const sx = h => h.replace(/([A-Za-z)])(\d+)/g, '$1<sub>$2</sub>');   // chiffres en indice après un symbole (pas les coefficients)
+const equ = (...l) => `<p class="cch-eqs">${l.join('<br>')}</p>`;
 const ROLES = [o('reactif', 'réactif'), o('produit', 'produit'), o('inter', 'intermédiaire'), o('cat', 'catalyseur')];
 
 /* ---------- 1. Acte élémentaire, mécanisme ---------- */
