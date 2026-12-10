@@ -1,0 +1,177 @@
+/* ============================================================
+   Maquettes « flèches courbes » (application Cinétique chimique, étape 1)
+   Styles du dessin (meca.js) et des pages de maquettes. Préfixe mca-.
+   Couleurs : uniquement les variables de assets/theme.css (flèches : couleurs
+   de marquage des molécules --orga-*, jamais le vert et le rouge du juste / faux).
+   ============================================================ */
+
+body { margin: 0; }
+
+/* ---------- page de présentation ---------- */
+.mca-index .er-card { margin-bottom: 14px; }
+.maq-h { font-size: 1.1rem; font-weight: 800; letter-spacing: -.02em; margin: 0 0 8px; color: var(--accent-ink); }
+.maq-h small { display: block; font-size: .85rem; font-weight: 500; color: var(--ink-2); letter-spacing: 0; margin-top: 2px; }
+.maq-cartes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.maq-carte { display: flex; flex-direction: column; gap: 6px; padding: 14px; border-radius: 16px; background: var(--paper); color: var(--ink); text-decoration: none; box-shadow: inset 0 0 0 1.5px var(--paper-3); }
+.maq-carte:hover { background: var(--cle-bg); box-shadow: inset 0 0 0 2px var(--accent); }
+.maq-carte:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.maq-carte b { font-size: 1.02rem; }
+.maq-carte span { font-size: .9rem; color: var(--ink-2); line-height: 1.4; }
+.maq-carte .maq-lettre, .maq-lettre { display: inline-grid; place-items: center; width: 28px; height: 28px; margin-right: 8px; border-radius: 50%; background: var(--accent); color: var(--sheet); font-weight: 800; font-size: .9rem; }
+.maq-liste, .maq-questions { margin: 0; padding-left: 1.3em; line-height: 1.5; }
+.maq-liste li + li, .maq-questions li + li { margin-top: 6px; }
+.maq-questions small { display: block; color: var(--ink-2); font-size: .9rem; margin-top: 2px; }
+.maq-texte { margin: 0; line-height: 1.5; }
+.maq-lien-maq { display: inline-block; margin-top: 10px; margin-right: 16px; font-weight: 800; color: var(--accent-ink); }
+@media (max-width: 760px) { .maq-cartes { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- bandeau du haut ---------- */
+.mca-retour { flex-shrink: 0; min-height: 40px; display: inline-flex; align-items: center; padding: 0 14px; text-decoration: none; }
+.app-topbar .pe-bouton { flex-shrink: 0; }
+@media (max-width: 520px) { .mca-retour-long { display: none; } }
+
+/* ---------- écran unique : dessin à gauche, panneau à droite ---------- */
+.mca-page { padding: 68px 8px 8px; max-width: none; margin: 0; }
+.mca-sim { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 8px; height: calc(100vh - 76px); height: calc(100dvh - 76px); min-height: 500px; }
+.mca-scene { margin: 0; padding: 8px 10px; min-height: 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.mca-bande { font-size: .95rem; color: var(--ink-2); line-height: 1.35; }
+.mca-bande b { color: var(--accent-ink); }
+.mca-figz { position: relative; flex: 1 1 0; min-height: 120px; min-width: 0; }
+.mca-figz > .mca-fig { position: absolute; inset: 0; }
+.mca-panneau { margin: 0; padding: 8px 10px; min-height: 0; display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+.mca-onglets { display: flex; gap: 4px; padding: 3px; background: var(--paper-2); border-radius: 999px; flex-shrink: 0; }
+.mca-onglets button { flex: 1 1 0; min-width: 0; min-height: 38px; border: none; border-radius: 999px; background: transparent; font: 800 .85rem var(--font-sans); color: var(--ink-2); cursor: pointer; padding: 2px 4px; }
+.mca-onglets button[aria-selected="true"] { background: var(--sheet); color: var(--accent-ink); box-shadow: inset 0 0 0 2px var(--accent); }
+.mca-blocs { flex: 1 1 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; }
+.mca-bloc { display: none; flex-direction: column; gap: 8px; }
+.mca-bloc.actif { display: flex; }
+.mca-sim button, .mca-sim a, .mca-cours button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.mca-onglets button:focus-visible, .mca-seg button:focus-visible, .mca-ex:focus-visible, .mca-item:focus-visible, .mca-jeton:focus-visible, .mca-etape:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mca-lab { margin: 4px 0 0; font-size: .85rem; font-weight: 800; color: var(--ink-2); }
+.mca-p { margin: 0; font-size: .9rem; line-height: 1.4; }
+.mca-discret { color: var(--ink-2); font-size: .82rem; }
+.mca-consigne { margin: 0; font-size: .92rem; line-height: 1.4; min-height: 2.6em; }
+.mca-ligne { display: flex; flex-direction: column; gap: 4px; }
+
+/* boutons à choix (segments) et cases */
+.mca-seg { display: flex; flex-wrap: wrap; gap: 4px; }
+.mca-seg button { min-height: 44px; padding: 4px 12px; border: none; border-radius: 999px; background: var(--paper); color: var(--ink-2); font: 800 .88rem var(--font-sans); cursor: pointer; }
+.mca-seg button[aria-pressed="true"] { background: var(--cle-bg); color: var(--accent-ink); box-shadow: inset 0 0 0 2px var(--accent); }
+.mca-seg button small { font-weight: 600; font-size: .78rem; }
+.mca-case { display: flex; align-items: flex-start; gap: 8px; min-height: 36px; font-size: .88rem; line-height: 1.35; cursor: pointer; }
+.mca-case input { flex-shrink: 0; width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
+.mca-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.mca-actions .btn-primary, .mca-actions .btn-secondary { min-height: 44px; }
+.mca-outils-fl { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; padding: 6px 8px; border-radius: 14px; background: var(--paper); }
+.mca-outils-fl[hidden] { display: none; }
+.mca-outils-fl span { font-size: .82rem; font-weight: 800; color: var(--ink-2); width: 100%; }
+.mca-outils-fl .btn-small { min-height: 40px; }
+
+/* résultats */
+.mca-res { padding: 8px 12px; border-radius: 14px; font-size: .88rem; line-height: 1.42; }
+.mca-res ul { margin: 4px 0 0; padding-left: 1.2em; }
+.mca-res li + li { margin-top: 4px; }
+
+/* exemples */
+.mca-exemples { display: flex; flex-direction: column; gap: 5px; }
+.mca-ex { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-height: 46px; padding: 6px 12px; border: none; border-radius: 16px; background: var(--paper); color: var(--ink); font: 500 .86rem var(--font-sans); text-align: left; cursor: pointer; }
+.mca-ex b { font-weight: 800; color: var(--accent-ink); }
+.mca-ex[aria-pressed="true"] { background: var(--cle-bg); box-shadow: inset 0 0 0 2px var(--accent); }
+
+/* listes de départs et d'arrivées (maquette B) */
+.mca-listes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; }
+.mca-liste { display: flex; flex-direction: column; gap: 4px; }
+.mca-item { min-height: 44px; padding: 4px 10px; border: none; border-radius: 14px; background: var(--paper); color: var(--ink); font: 600 .82rem var(--font-sans); text-align: left; cursor: pointer; line-height: 1.25; }
+.mca-item[aria-pressed="true"] { background: var(--cle-bg); box-shadow: inset 0 0 0 2px var(--accent); color: var(--accent-ink); }
+.mca-item:disabled { opacity: .4; cursor: default; }
+
+/* jetons d et a à glisser (maquette B) */
+.mca-jetons { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.mca-jeton { width: 48px; height: 48px; border: none; border-radius: 50%; background: var(--sheet); box-shadow: inset 0 0 0 2px var(--accent); color: var(--accent-ink); font: 800 1.15rem var(--font-sans); cursor: grab; touch-action: none; }
+.mca-jeton[aria-pressed="true"] { background: var(--cle-bg); }
+.mca-fantome { position: fixed; z-index: 3000; pointer-events: none; width: 40px; height: 40px; margin: -20px 0 0 -20px; display: grid; place-items: center; border-radius: 50%; background: var(--sheet); box-shadow: 0 6px 18px rgba(22,24,29,.22), inset 0 0 0 2px var(--accent); font: 800 1.1rem var(--font-sans); color: var(--accent-ink); }
+
+/* étapes de la maquette C */
+.mca-etapes { display: flex; flex-wrap: wrap; gap: 4px; }
+.mca-etape { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 3px 10px 3px 4px; border: none; border-radius: 999px; background: var(--paper); color: var(--ink-2); font: 700 .78rem var(--font-sans); cursor: pointer; }
+.mca-etape i { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--sheet); font-style: normal; font-weight: 800; color: var(--ink); }
+.mca-etape[aria-current="step"] { background: var(--cle-bg); color: var(--accent-ink); box-shadow: inset 0 0 0 2px var(--accent); }
+.mca-etape.fait i { background: var(--success-bg); color: var(--success-text); }
+.mca-question { margin: 0; padding: 8px 12px; border-radius: 14px; background: var(--cle-bg); font-size: .92rem; line-height: 1.42; }
+.mca-question small { display: block; color: var(--ink-2); font-size: .8rem; margin-top: 3px; }
+
+/* ---------- dessin de l'acte (meca.js) ---------- */
+.mca-outil { position: relative; }
+.mca-fig { position: relative; width: 100%; height: 100%; touch-action: pan-y; -webkit-user-select: none; user-select: none; cursor: pointer; }
+.mca-fig > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.mca-fig text { font-family: var(--font-sans); }
+.mca-t { fill: var(--ink); font-weight: 600; }
+.mca-l { stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; }
+.mca-dl { stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; }
+.mca-q { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.3; }
+.mca-qs { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; }
+.mca-delta { fill: var(--ink-2); font-weight: 700; }
+.mca-plus { fill: var(--ink); font-weight: 500; }
+.mca-fr { stroke: var(--ink); stroke-width: 2; }
+.mca-frp { fill: var(--ink); }
+.mca-frag { fill: none; stroke-width: 1.8; }
+.mca-frag0 { stroke: var(--orga-chaine); }
+.mca-frag1 { stroke: var(--orga-ram-2); }
+.mca-frag2 { stroke: var(--orga-ram-1); }
+.mca-frag3 { stroke: var(--orga-ram-4); }
+.mca-frag4 { stroke: var(--orga-groupe); }
+/* couleurs des flèches (et des liaisons qu'elles forment) */
+.mca-c0 { color: var(--orga-ram-4); }
+.mca-c1 { color: var(--orga-ram-1); }
+.mca-c2 { color: var(--orga-ram-3); }
+.mca-c3 { color: var(--orga-groupe); }
+.mca-l.mca-nl, .mca-dl.mca-nl { stroke: currentColor; stroke-width: 3; }
+.mca-fl-t { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.mca-fl-p { fill: currentColor; stroke: currentColor; stroke-width: 1; stroke-linejoin: round; }
+.mca-fl-halo { fill: none; stroke: var(--sheet); stroke-width: 7; stroke-linecap: round; }
+.mca-fl.mca-faux { color: var(--danger); }
+.mca-fl.mca-faux .mca-fl-t { stroke-dasharray: 7 4; }
+.mca-fl.mca-choisie .mca-fl-halo { stroke: var(--cle-line); stroke-width: 12; }
+.mca-apercu { opacity: .8; }
+.mca-sel { fill: var(--cle-bg); stroke: var(--accent); stroke-width: 2; }
+.mca-sel-l { stroke: var(--accent); stroke-width: 11; stroke-linecap: round; opacity: .35; }
+.mca-choix { fill: var(--cle-bg); stroke: var(--accent-ink); stroke-width: 2.2; }
+.mca-choix-l { stroke: var(--accent); stroke-width: 11; stroke-linecap: round; opacity: .5; }
+.mca-marque { fill: none; stroke: var(--danger); stroke-width: 2; stroke-dasharray: 4 3; }
+.mca-marque-l { stroke: var(--danger); stroke-width: 10; stroke-linecap: round; opacity: .25; }
+.mca-site { fill: var(--accent-ink); font-weight: 800; font-style: italic; paint-order: stroke; stroke: var(--sheet); stroke-width: 4; stroke-linejoin: round; }
+.mca-site.mca-faux { fill: var(--danger); }
+
+/* ---------- vue cours (deux exemplaires) ---------- */
+.mca-cours { padding-top: 68px; }
+.mca-cours .er-card { margin-bottom: 14px; }
+.mca-fig-cours { min-height: 120px; border-radius: 12px; background: var(--sheet); box-shadow: inset 0 0 0 1px var(--line); }
+.mca-ctrl-cours { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+
+/* écran d'ordinateur peu haut */
+@media (min-width: 900px) and (max-height: 700px) {
+  .mca-consigne { font-size: .86rem; min-height: 0; }
+  .mca-seg button { min-height: 40px; }
+}
+
+/* téléphone : dessin en haut, panneau à onglets dessous, dans l'écran */
+@media (max-width: 899px) {
+  .mca-page { padding: 64px 6px 6px; }
+  .mca-sim { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) 330px; height: calc(100vh - 70px); height: calc(100dvh - 70px); min-height: 600px; gap: 6px; }
+  .mca-scene { padding: 6px; gap: 2px; }
+  .mca-bande { font-size: .8rem; }
+  .mca-panneau { padding: 6px 8px; gap: 6px; }
+  .mca-onglets button { min-height: 36px; font-size: .8rem; }
+  .mca-consigne, .mca-p, .mca-case, .mca-res { font-size: .82rem; }
+  .mca-consigne { min-height: 0; }
+  .mca-seg button { font-size: .8rem; padding: 4px 9px; }
+  .mca-cours { padding: 64px 6px 6px; }
+}
+html.pe-actif .mca-page { padding-top: 8px; }
+html.pe-actif .app-topbar { display: none; }
+html.pe-actif .mca-sim { height: calc(100vh - 16px); height: calc(100dvh - 16px); }
+@media (prefers-reduced-motion: reduce) { .mca-sim * { transition: none !important; } }
+
+/* listes repliables (maquette B) */
+.mca-details summary { cursor: pointer; min-height: 32px; display: list-item; }
+.mca-details[open] summary { margin-bottom: 6px; }

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maquettes — outil « flèches courbes » — Cinétique chimique</title>
+<link rel="stylesheet" href="../../../assets/theme.css">
+<link rel="stylesheet" href="../../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="maq.css">
+</head>
+<body>
+<!-- Présentation des maquettes de l'outil « mécanismes réactionnels » (étape 1 du prompt docs/prompts-tspe/chapitre-15.md) -->
+<div class="er-page mca-index">
+  <div class="er-card">
+    <span class="er-badge">CHIMIE · TERMINALE SPÉCIALITÉ · MAQUETTES À VALIDER</span>
+    <h2 class="er-titre">Outil « mécanismes réactionnels » : dessiner les flèches courbes</h2>
+    <p class="er-contexte">Pour le module 4 de « Cinétique chimique » (cours, atelier, séries) : l'élève voit un <b>acte élémentaire</b> (réactifs → produits, les produits sont toujours donnés) et <b>dessine les flèches courbes</b> du mouvement des doublets. Trois maquettes <b>fonctionnelles</b>, au doigt et à la souris, sur les <b>exemples 1 à 4 du cours</b> (pages 9 et 10). Essaie-les, puis réponds aux questions en bas de page.</p>
+  </div>
+
+  <div class="er-card">
+    <h3 class="maq-h">Les maquettes</h3>
+    <div class="maq-cartes">
+      <a class="maq-carte" href="maquette-a.html"><b><span class="maq-lettre">A</span>Départ puis arrivée</b><span>Deux appuis : toucher le doublet (ou la liaison), il s'allume ; toucher l'atome d'arrivée : la flèche se dessine en arc. Côté et courbure réglables. Valider : diagnostics.</span></a>
+      <a class="maq-carte" href="maquette-b.html"><b><span class="maq-lettre">B</span>Glisser la flèche</b><span>On glisse du doublet vers l'atome : la flèche suit le doigt et se colle à l'atome le plus proche. Au doigt fin : listes des départs et des arrivées. Gomme. Jetons « d » et « a » à glisser.</span></a>
+      <a class="maq-carte" href="maquette-c.html"><b><span class="maq-lettre">C</span>Guidée par le raisonnement</b><span>Avant les flèches : quelles liaisons apparaissent, disparaissent, quelles charges changent ? Puis « d'où vient le doublet ? » pour chaque liaison formée : l'outil dessine la flèche. Puis sites d et a.</span></a>
+    </div>
+  </div>
+
+  <div class="er-card">
+    <h3 class="maq-h">Ce qui est commun aux trois <small>Même dessin, même modèle des électrons, mêmes diagnostics</small></h3>
+    <ul class="maq-liste">
+      <li><b>Dessin</b> comme dans le cours : atomes qui réagissent écrits en développée, groupes qui ne changent pas condensés (H<sub>3</sub>C, CH<sub>3</sub>, C<sub>2</sub>H<sub>5</sub>, NH<sub>2</sub>), <b>doublets non liants</b> en petits traits, <b>charges ⊕ / ⊖</b>, <b>δ+ / δ−</b> sur les réactifs. Réactifs et produits sur une ligne, ou l'un sous l'autre quand c'est plus lisible (téléphone, exemple 2).</li>
+      <li><b>Modèle des électrons</b> : chaque flèche déplace un doublet (doublet non liant → nouvelle liaison ; liaison → doublet non liant de l'un de ses atomes, ou nouvelle liaison). Les charges sont <b>calculées</b> par le décompte (électrons de valence − 2 × doublets − liaisons), jamais écrites à la main : un script vérifie que les flèches attendues transforment bien les réactifs en produits (doublets, liaisons, charges) pour les six actes.</li>
+      <li><b>Validation</b> : l'ensemble des flèches doit être celui du mécanisme, dans n'importe quel ordre. Diagnostics ciblés, avec le site concerné entouré sur le dessin : flèche qui part d'un atome ou d'une charge ; flèche à l'envers (de H<sup>+</sup> vers N) ; flèche vers un atome sans défaut d'électrons ; rupture vers le mauvais atome (le moins électronégatif) ; « il manque une flèche : la liaison H–Cl n'existe plus dans les produits. Quel doublet est parti, et vers quel atome ? » ; « la liaison entre N et H<sup>+</sup> est formée dans les produits. D'où vient son doublet ? ».</li>
+      <li><b>Options</b> (onglet Options) : δ écrits ou non ; doublets non liants tous ou seulement ceux qui servent ; <b>fragments entourés</b> de couleurs (calculés : parties des réactifs qui se retrouvent entières dans les produits, comme l'exemple 2 du cours) ; <b>nouvelle liaison colorée</b> de la couleur de sa flèche après validation (le nouveau doublet de O<sup>⊖</sup> aussi) ; sites d / a demandés ou non.</li>
+      <li><b>Décompte des électrons</b> d'un atome (A et B : outil « Décompte », C : étape « Charges ») : « N dans les produits : 0 doublet non liant, 4 liaisons, soit 4 électrons à lui ; il a 5 électrons de valence : il en a perdu un, charge + ».</li>
+      <li>Six actes : exemple 1 (NH<sub>3</sub> + H<sup>+</sup>), exemple 2 (couplage Li / Br), exemple 2 bis (acide éthanoïque + eau), exemple 3 en deux étapes (HBr + but-2-ène), exemple 4 (HCl + 2-méthylpropène). Onglet Exemples.</li>
+      <li>Cibles de 44 px au moins : un doublet est petit, sa zone sensible s'étend à 24 px autour. Rien ne dépend du survol. Un seul écran sans défilement (1280 × 720, 1280 × 650, 390 × 844), bouton plein écran.</li>
+      <li><b>Plusieurs exemplaires</b> dans une page (cours avec « Afficher tout le cours ») : lien « Vue cours » en bas de l'onglet Exemples, ou adresse <code>maquette-a.html#cours</code>.</li>
+    </ul>
+  </div>
+
+  <div class="er-card">
+    <h3 class="maq-h">A · Départ puis arrivée <small>Le plus direct : ce que l'élève fait sur sa copie, en deux appuis</small></h3>
+    <ul class="maq-liste">
+      <li>Outil « ↷ Flèche » : toucher le départ (il s'allume et son nom s'écrit : « Départ : le doublet non liant de N »), puis l'atome d'arrivée. Toucher le départ une deuxième fois annule.</li>
+      <li>La flèche part du doublet vers l'extérieur de l'atome et passe du côté le moins encombré. Toucher une flèche la choisit : « Autre côté », « Plus / moins bombée », « Supprimer ».</li>
+      <li>Outils « d » et « a » : toucher un site pose la lettre (comme le professeur au tableau), le toucher encore l'enlève.</li>
+    </ul>
+    <p class="maq-texte" style="margin-top:8px"><b>À essayer</b> : exemple 1, faire d'abord la flèche à l'envers (de H<sup>+</sup> vers N) puis Valider ; exemple 2 bis avec les deux flèches, les sites d et a, puis l'option « fragments » et le décompte sur O de H<sub>3</sub>O<sup>+</sup>.</p>
+    <a class="maq-lien-maq" href="maquette-a.html">Ouvrir la maquette A →</a><a class="maq-lien-maq" href="maquette-a.html#cours">Vue cours →</a>
+  </div>
+
+  <div class="er-card">
+    <h3 class="maq-h">B · Glisser la flèche <small>Le geste du doigt, avec un complément sans glisser</small></h3>
+    <ul class="maq-liste">
+      <li>Appuyer sur le doublet (ou la liaison) et glisser : la flèche suit le doigt ; près d'un atome, elle s'y colle (aimantation à 40 px) et l'atome s'allume. Lâcher loin de tout atome n'ajoute rien.</li>
+      <li>« Au doigt fin » : listes des départs (doublets, liaisons, et aussi les charges, pour pouvoir se tromper) et des arrivées, avec des noms qui distinguent les atomes de même symbole (« C de gauche »).</li>
+      <li>Gomme : toucher une flèche ou une lettre l'efface. Jetons « d » et « a » à glisser sur le site (ou toucher le jeton puis le site).</li>
+      <li>Sur téléphone, le doigt cache le doublet au départ du geste et l'outil occupe tout le dessin (pas de défilement de la page en commençant sur le dessin, gênant dans un cours qui défile).</li>
+    </ul>
+    <a class="maq-lien-maq" href="maquette-b.html">Ouvrir la maquette B →</a><a class="maq-lien-maq" href="maquette-b.html#cours">Vue cours →</a>
+  </div>
+
+  <div class="er-card">
+    <h3 class="maq-h">C · Guidée par le raisonnement <small>La méthode du cours (« en pratique »), étape par étape</small></h3>
+    <ul class="maq-liste">
+      <li>Cinq étapes, accessibles à tout moment : <b>1</b> liaisons formées (à toucher dans les produits) ; <b>2</b> liaisons rompues (dans les réactifs) ; <b>3</b> charges qui changent (le décompte justifie chacune) ; <b>4</b> « La liaison entre N et H<sup>+</sup> se forme. D'où vient son doublet ? », puis « La liaison H–Cl est rompue. Vers quel atome part son doublet ? » : l'outil dessine chaque flèche ; <b>5</b> sites « d » puis « a ».</li>
+      <li>À la fin, chaque nouvelle liaison prend la couleur de sa flèche.</li>
+      <li>L'élève ne trace pas la flèche lui-même : C apprend la démarche, A ou B vérifient qu'il sait la dessiner.</li>
+    </ul>
+    <a class="maq-lien-maq" href="maquette-c.html">Ouvrir la maquette C →</a><a class="maq-lien-maq" href="maquette-c.html#cours">Vue cours →</a>
+  </div>
+
+  <div class="er-card">
+    <h3 class="maq-h">Questions <small>Indique la maquette retenue (ou un mélange) et tes remarques</small></h3>
+    <ol class="maq-questions">
+      <li><b>Quelle maquette (A, B ou C), ou quel mélange ?</b>
+        <small>Ma proposition : C dans le cours (sous-module « flèches courbes », exemples 1 et 2 bis), A partout ailleurs (À toi, atelier, séries). B est agréable à la souris mais moins sûr au doigt (le doigt cache le doublet), et il bloque le défilement de la page sur le dessin.</small></li>
+      <li><b>Formule développée complète, ou semi-développée avec seulement les doublets utiles ?</b>
+        <small>Les maquettes dessinent comme le cours : atomes qui réagissent en développée, groupes condensés, tous les doublets non liants de N, O et des halogènes. L'option « seulement ceux qui servent » montre ce que donnerait l'autre choix (mais elle désigne déjà les doublets qui bougent).</small></li>
+      <li><b>Courbure réglable ?</b>
+        <small>A : « Autre côté » et « Plus / moins bombée » ; B et C : courbure automatique seulement. La forme ne compte jamais dans la validation.</small></li>
+      <li><b>Faut-il faire placer les charges des produits, ou sont-elles données ?</b>
+        <small>Elles sont données dans les trois maquettes (et calculées par le décompte). On peut ajouter un outil ⊕ / ⊖ ou une étape de C.</small></li>
+      <li><b>Flèche de rupture : vers l'atome, ou vers l'extérieur de la liaison ?</b>
+        <small>Les maquettes la font arriver sur l'atome qui garde le doublet, comme dans le cours (H–Cl → Cl).</small></li>
+      <li><b>Couleur de la nouvelle liaison : automatique ?</b>
+        <small>Après une validation juste, la nouvelle liaison (et le nouveau doublet, O<sup>⊖</sup> de l'ion éthanoate) prend la couleur de sa flèche (option activée par défaut). Les couleurs sont celles du marquage des molécules (violet, orange, bleu pétrole, magenta) : le rouge et le vert du cours sont réservés au juste / faux dans les applications.</small></li>
+      <li><b>Exemple 4 (HCl + 2-méthylpropène en une étape) : deux ou trois flèches ?</b>
+        <small>Le cours dessine deux flèches (C=C → H, H–Cl → Cl). Avec ces deux flèches seulement, le bilan des électrons donne le carbocation et Cl<sup>−</sup>, pas le chloroalcane : la liaison C–Cl n'a pas de flèche. Les maquettes attendent donc une troisième flèche (doublet de Cl vers le C). Garder trois flèches, dessiner l'exemple 4 en deux étapes comme l'exemple 3, ou accepter les deux flèches du cours ?</small></li>
+      <li><b>Sites « d » et « a » : toujours demandés, ou seulement quand la consigne les demande ?</b>
+        <small>Maquettes A et B : vérifiés s'ils sont posés, ou toujours avec l'option « demandés ». « d » posé sur l'atome plutôt que sur son doublet est accepté. Pour une rupture, le site donneur est la liaison (comme dans le cours, exemple 2 bis).</small></li>
+      <li><b>δ+ et δ− : donnés sur les réactifs, ou à placer par l'élève ?</b>
+        <small>Donnés (option pour les cacher). Pour l'exemple 2, les maquettes ajoutent δ sur C–Li et C–Br, que le cours ne montre pas.</small></li>
+      <li><b>Autre chose</b> (vocabulaire des messages, taille des dessins, décompte des électrons, ordre des étapes de C) ?</li>
+    </ol>
+  </div>
+</div>
+</body>
+</html>
