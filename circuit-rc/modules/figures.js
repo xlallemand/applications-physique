@@ -19,6 +19,8 @@
                         o : { E, i, u, mailles }
            'mesure'     source G (+ en haut), R1 en haut, R2 à droite, un appareil de mesure
                         o : { app ('A' ou 'V'), place ('serie' : dans le fil du bas, 'R1' ou 'R2' : en dérivation) }
+           'oscillo'    circuit de charge (K fermé) et oscilloscope : CH1 à la borne + de la source (E),
+                        CH2 à l'armature du haut du condensateur (u_C), masse au fil du bas
    CRC.dipole(type, conv, o) → un dipôle seul ('resistance', 'source', 'condensateur'), fléché en convention
      'recepteur' (u et i de sens opposés) ou 'generateur' (même sens) ; o : { u, i (noms), gauche (i vers la gauche), nom }
    CRC.schema(circuit, o) → emplacement HTML ; le schéma y est dessiné dès qu'il est dans la page
@@ -170,6 +172,24 @@
           c.noeuds.push({ id: 'n1', x: 210, y: 46 }, { id: 'n2', x: 210, y: 124 });
         }
       }
+      return c;
+    }
+    if (nom === 'oscillo') {
+      // même cadre que le circuit de charge, sans interrupteur ; les voies partent des fils verticaux
+      c.vb = [285, 165];
+      c.dipoles.push({ id: 'G', type: 'source', x: 40, y: 80, rot: 90 });
+      c.dipoles.push({ id: 'R', type: 'resistance', x: 130, y: 30, valeur: tR });
+      c.dipoles.push({ id: 'C', type: 'condensateur', x: 220, y: 80, rot: 90 });
+      c.textes.push({ x: 198, y: 80, t: tC, a: 'end' });
+      c.fils.push({ id: 'f1', pts: [[40, 68], [40, 30], [109, 30]] });
+      c.fils.push({ id: 'f2', pts: [[151, 30], [220, 30], [220, 66]] });
+      c.fils.push({ id: 'f3', pts: [[220, 94], [220, 130], [40, 130], [40, 92]] });
+      c.masse = { x: 130, y: 130 };
+      c.dipoles.push({ id: 'Y1', type: 'voie', voie: 1, dir: 'gauche', x: 40, y: 44, masse: [130, 130] });
+      c.dipoles.push({ id: 'Y2', type: 'voie', voie: 2, dir: 'droite', x: 220, y: 44, masse: [130, 130] });
+      c.noeuds.push({ id: 'n1', x: 40, y: 44 }, { id: 'n2', x: 220, y: 44 }, { id: 'nm', x: 130, y: 130 });
+      c.tensions.push({ nom: 'E', x1: 18, y1: 100, x2: 18, y2: 64, cote: 'gauche', coul: COUL.E });
+      c.tensions.push({ nom: 'u_C', x1: 262, y1: 96, x2: 262, y2: 64, cote: 'droite', coul: COUL.uC });
       return c;
     }
     if (nom === 'inverseur') {

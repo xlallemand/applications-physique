@@ -38,7 +38,7 @@
       exemple : tension aux bornes d'une résistance ; « À toi » : intensité à partir de u_R et R.
    4. Étudier un circuit : courant et tension le long des fils, loi des nœuds, loi des mailles (boucle
       orientée dessinée dans la maille, somme algébrique des tensions nulle), ordre à suivre (4 étapes),
-      appareils de mesure ; lien facultatif vers « Réaliser un montage électrique » ;
+      appareils de mesure (schémas de branchement) ; lien vers « Réaliser un montage électrique », module 3 ;
       exemples : circuit de charge (une maille), circuit du cours à deux mailles ;
       « À toi » : loi des mailles, circuit à deux mailles (nœuds et mailles), branchement de l'oscilloscope.
    ============================================================ */
@@ -46,8 +46,13 @@ const { exemple, hasard } = COURS;
 const { fr, o, demo, fmt, cs, proche, CALC, uC, uR, dd } = CRC;
 const c = h => `<span class="c">${h}</span>`;
 const R1 = 'u<sub>R1</sub>', R2 = 'u<sub>R2</sub>', R3 = 'u<sub>R3</sub>';
-const LIEN_MONTAGE = `<div class="ph-lien-app"><p>Pour t'entraîner à réaliser un montage (boucle principale, dérivations, multimètres, oscilloscope) :</p>
-  <span class="er-actions" style="margin:0"><a class="btn-small" href="../../montage-electrique/index.html" target="_blank" rel="noopener">Réaliser un montage électrique ↗</a></span></div>`;
+const LIEN_MONTAGE = `<div class="ph-lien-app"><p>Pour t'entraîner à brancher un multimètre et un oscilloscope dans un montage :</p>
+  <span class="er-actions" style="margin:0"><a class="btn-small" href="../../montage-electrique/index.html#module-3" target="_blank" rel="noopener">Réaliser un montage électrique, module 3 ↗</a></span></div>`;
+// schémas de branchement des appareils de mesure
+const SCHEMAS_MESURE = `<div class="crc-schemas">
+    <div><p class="crc-legende">Ampèremètre : en série</p>${CRC.schema(CRC.circuit('mesure', { app: 'A', place: 'serie' }), { aria: 'Ampèremètre branché en série dans le fil du bas' })}</div>
+    <div><p class="crc-legende">Voltmètre : en dérivation</p>${CRC.schema(CRC.circuit('mesure', { app: 'V', place: 'R2' }), { aria: 'Voltmètre branché en dérivation aux bornes de R2' })}</div>
+    <div><p class="crc-legende">Oscilloscope : voies et masse</p>${CRC.schema(CRC.circuit('oscillo'), { aria: 'Oscilloscope : CH1 visualise E, CH2 visualise u_C, masse au fil du bas' })}</div></div>`;
 
 /* ---------- 1. Intensité ---------- */
 function etape1(c_) {
@@ -154,6 +159,7 @@ function etape4(c_) {
           <li>Flécher les tensions aux bornes de chaque dipôle (convention récepteur).</li>
           <li>Dessiner chaque maille (boucle orientée) et écrire sa loi des mailles.</li></ol></div>
       <div class="cle"><p><b class="cle-titre">Appareils de mesure.</b> L'ampèremètre se branche <b>en série</b> ; le voltmètre et l'oscilloscope se branchent <b>en dérivation</b> (voie CH1 ou CH2, et la masse). L'oscilloscope mesure des tensions : pour <b>visualiser une intensité</b>, on visualise la tension aux bornes d'une résistance, ${uR} = R i.</p></div>
+      ${SCHEMAS_MESURE}
       ${LIEN_MONTAGE}
     </div>
     ${exemple(`<p>Circuit de charge d'un condensateur : un générateur de tension E, une résistance R et un condensateur C en série, interrupteur K fermé.</p>

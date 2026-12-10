@@ -45,7 +45,15 @@ document.getElementById('fiche').innerHTML = `
       <p>Loi des mailles : on dessine une boucle orientée dans la maille et on fait le tour ; chaque tension rencontrée est comptée <b>+</b> si sa flèche est dans le sens de la boucle, <b>−</b> sinon. <b>La somme est nulle.</b></p></div>
     ${CRC.schema(CRC.circuit('charge', { E: true, i: true, uR: true, uC: true, ferme: true, maille: true }), { aria: 'Circuit de charge fléché, maille orientée dans le sens horaire : E − u_R − u_C = 0' })}
     <p style="text-align:center"><b>E − ${uR} − ${uC} = 0</b></p>
+  </section>
+
+  <section class="er-card" id="mesures">
+    <h3 class="cours-titre">Appareils de mesure</h3>
     <div class="cle"><p>Ampèremètre en série ; voltmètre et oscilloscope en dérivation ; une intensité se visualise par la tension aux bornes d'une résistance.</p></div>
+    <div class="crc-schemas">
+      <div><p class="crc-legende">Ampèremètre : en série</p>${CRC.schema(CRC.circuit('mesure', { app: 'A', place: 'serie' }), { aria: 'Ampèremètre branché en série dans le fil du bas' })}</div>
+      <div><p class="crc-legende">Voltmètre : en dérivation</p>${CRC.schema(CRC.circuit('mesure', { app: 'V', place: 'R2' }), { aria: 'Voltmètre branché en dérivation aux bornes de R2' })}</div>
+      <div><p class="crc-legende">Oscilloscope : voies et masse</p>${CRC.schema(CRC.circuit('oscillo'), { aria: 'Oscilloscope : CH1 visualise E, CH2 visualise u_C, masse au fil du bas' })}</div></div>
   </section>
 
   <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_1_cours.html">Revoir le cours</a>

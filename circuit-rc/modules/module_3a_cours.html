@@ -57,7 +57,7 @@ function etape1(c_) {
         <p class="crs-formule">${dd(uC)} + ${fr(uC, 'τ')} = 0 &nbsp; avec &nbsp; τ = RC</p>
         <p>τ (« tau ») est le <b>temps caractéristique</b> du circuit. L'étape 3, la résolution, fait l'objet de la partie 2.</p></div>
       <div class="crs-attention"><p><b class="cle-titre">Important : RC s'exprime en secondes.</b> On le montre avec les unités des termes de l'équation différentielle :</p>
-        ${demo([`> ${dd(uC)} est une tension divisée par une durée : elle s'exprime en V·s<sup>−1</sup> ;`, `> ${fr(uC, 'RC')} est ajouté à ${dd(uC)} : il a la même unité, V·s<sup>−1</sup> ;`, `> ${uC} est en V, donc RC est en :`, `${fr('V', 'V·s<sup>−1</sup>')} = s`])}
+        ${demo([`> ${dd(uC)} est une tension divisée par une durée : elle s'exprime en V·s<sup>−1</sup> ;`, `> ${fr(uC, 'RC')} est ajouté à ${dd(uC)} : il a la même unité, V·s<sup>−1</sup> ;`, `> ${uC} est en V, donc RC est en s.`])}
         <p>τ = RC est une <b>durée</b>.</p></div>
     </div>
     ${exemple(`<p>R = 10 kΩ et C = 100 µF. Écrire l'équation différentielle de la décharge.</p>
