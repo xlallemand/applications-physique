@@ -32,8 +32,10 @@
    1. Définition : autres réactifs en large excès, v_disp(R) = k [R] ; k constante de vitesse (s⁻¹),
       qui dépend de la température ; exemple CO + Cl₂ → COCl₂ (ordre 1 par rapport à CO) ;
       « À toi » : tableau (concentration, vitesse) : proportionnelles ? k ?
-   2. Trois méthodes : v = f([R]) droite passant par l'origine (ex. 15) ; ln([R]/[R]₀) = f(t) droite de
-      coefficient directeur −k (ex. 17, 18) ; t½ indépendant de [R]₀ (ex. 14) ;
+   2. Trois méthodes : v_disp proportionnelle à [R], v = f([R]) droite passant par l'origine (ex. 15) ;
+      [R] suit une loi exponentielle [R]₀ e^(−kt) (lien vers le cours 3b), méthode du ln démontrée à partir
+      de cette solution : ln([R]/[R]₀) = f(t) droite de coefficient directeur −k (ex. 17, 18) ;
+      t½ indépendant de [R]₀ (ex. 14) ;
       « À toi » : k à partir de ln([R]/[R]₀) = f(t) (ex. 12 ou 18), t½ de deux expériences.
    ============================================================ */
 const { exemple, hasard } = COURS;
@@ -95,9 +97,16 @@ function etape2(c_) {
     aria: 'Vitesse de disparition de N2O5 en fonction de sa concentration : points alignés sur une droite passant par l\'origine' }));
   const g17 = grapheLn(CCH.COURBES.find(x => x.id === 'ex17'), { aria: 'ln([RBr]/[RBr]0) en fonction du temps : droite décroissante passant par l\'origine' });
   c_.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p><b>Méthode 1.</b> On trace v<sub>disp</sub> en fonction de ${R} : c'est une <b>droite passant par l'origine</b> (de coefficient directeur k).</p></div>
+      <div class="cle"><p><b>Méthode 1.</b> v<sub>disp</sub> est <b>proportionnelle à ${R}</b> : on trace v<sub>disp</sub> en fonction de ${R}, c'est une <b>droite passant par l'origine</b> (de coefficient directeur k).</p></div>
       <p>Ex. 15 : décomposition de N<sub>2</sub>O<sub>5</sub>.</p>${ex15}
-      <div class="cle"><p><b>Méthode 2.</b> On trace ln(${R} / ${R0}) en fonction de t : c'est une <b>droite passant par l'origine, de coefficient directeur −k</b>. (Elle vient de ${R} = ${R0} e<sup>−kt</sup> : voir le cours suivant.)</p></div>
+      <div class="cle"><p><b>Méthode 2.</b> La concentration en R suit une <b>loi exponentielle</b> :</p>
+        <p class="crs-formule">${R} = ${R0} e<sup>−kt</sup></p>
+        <p>On trace ln(${R} / ${R0}) en fonction de t : c'est une <b>droite passant par l'origine, de coefficient directeur −k</b>.</p></div>
+      <div class="ph-lien-app"><p>D'où vient cette loi exponentielle ? C'est la solution d'une équation différentielle.</p>
+        <span class="er-actions" style="margin:0"><a class="btn-small" href="module_3b_cours.html">Cours : équation différentielle et solution →</a></span></div>
+      <p><b>Pourquoi une droite ?</b> On part de la solution exponentielle et on applique la même opération aux deux membres :</p>
+      ${demo([`${R} = ${R0} e<sup>−kt</sup>`, `> on divise les deux membres par ${R0} :`, `${fr(R, R0)} = e<sup>−kt</sup>`, '> on applique ln aux deux membres (ln e<sup>x</sup> = x) :', `ln(${fr(R, R0)}) = −k t`,
+        `> ln(${R} / ${R0}) est proportionnel à t : en fonction de t, c'est une droite passant par l'origine, de coefficient directeur −k.`])}
       <p>Ex. 17 : hydrolyse du 2-bromo-2-méthylpropane (en heures).</p>${g17.html}
       <div class="cle"><p><b>Méthode 3.</b> Le temps de demi-réaction <b>ne dépend pas de la concentration initiale</b> ${R0} : avec ${R0} deux fois plus petite, ${T12} est le même.</p></div>
     </div>

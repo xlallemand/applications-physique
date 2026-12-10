@@ -22,7 +22,8 @@
    1. rapide ou lente                   2. capteur adapté (pression, absorbance, conductivité)
    3. temps de réponse du capteur       4. facteur cinétique mis en évidence par deux expériences
    5. courbe de la température la plus élevée   6. trempe
-   7. concentration : effet microscopique        8. température : effet microscopique
+   7. concentration ou température : effet microscopique
+   8. la transformation ralentit : date la plus rapide, pourquoi
    9. type de catalyse                  10. propriétés d'un catalyseur
    ============================================================ */
 const { o, hasard, melanger, demo, COUL } = CCH;
@@ -76,6 +77,22 @@ function courbes() {
     parties: [choix('Quelle courbe a été obtenue à 35 °C ?', [o('1', 'la courbe ①'), o('2', 'la courbe ②')], inv ? '2' : '1',
       { indice: 'À température plus élevée, la transformation est plus rapide : sa courbe atteint plus tôt la valeur finale.', solution: `<p>À 35 °C, la transformation est plus rapide : courbe ${inv ? '②' : '①'}. La valeur finale est la même : la température ne change pas l'état final.</p>` })] };
 }
+// courbe [P](t) ou [R](t) avec trois points A, B, C : où est-elle la plus rapide, pourquoi ralentit-elle ?
+function ralentit() {
+  const prod = hasard([true, false]), k = .3;
+  const f = prod ? t => 1 - Math.exp(-k * t) : t => Math.exp(-k * t);
+  const ts = hasard([[1, 5, 9], [5, 1, 9], [9, 5, 1], [5, 9, 1]]), vite = 'ABC'[ts.indexOf(1)];
+  const fig = CCH.fig(W => CCH.graphe(W, { x: [0, 12, 1, 't (min)'], y: [0, 1.2, .2, prod ? '[P] (mmol/L)' : '[R] (mmol/L)'], ratio: .55, largeur: 460, fmtY: v => CCH.fmt(+(v * 20).toFixed(1)),
+    courbes: [{ f, coul: prod ? COUL.x : COUL.R }], points: ts.map(t => ({ x: t, y: f(t), coul: CCH.ENCRE2 })),
+    textes: ts.map((t, i) => ({ x: t, y: f(t), t: 'ABC'[i], coul: CCH.ENCRE2, dx: 6, dy: prod ? 16 : -8 })),
+    aria: `Concentration ${prod ? 'd\'un produit' : 'd\'un réactif'} en fonction du temps, avec trois points A, B et C` }));
+  return { theme: 'La transformation ralentit', enonce: `<p>On suit la concentration ${prod ? '[P] d\'un produit' : '[R] d\'un réactif'} au cours du temps.</p>${fig}`,
+    parties: [choix('En quel point la transformation est-elle la plus rapide ?', ['A', 'B', 'C'].map(l => o(l, 'en ' + l)), vite,
+      { indice: 'Cherche l\'endroit où la courbe est la plus pentue.', solution: `<p>La courbe est la plus pentue en ${vite}, au début de la transformation.</p>` }),
+    choix('Pourquoi la transformation ralentit-elle ensuite ?', [o('c', 'les concentrations des réactifs diminuent'), o('T', 'la température diminue'), o('cat', 'le catalyseur est consommé')], 'c',
+      { colonne: true, melanger: true, indices: { T: 'La température ne change pas : ce sont les quantités de réactifs qui changent.', cat: 'Il n\'y a pas de catalyseur ici ; d\'ailleurs, un catalyseur est régénéré.' },
+        solution: '<p>Les réactifs sont consommés : leurs concentrations diminuent, donc la transformation ralentit.</p>' })] };
+}
 function trempe() {
   return { theme: 'Trempe', enonce: '<p>Pour suivre une transformation par des dosages, on prélève 10 mL du mélange réactionnel à t = 6 min et on le verse dans 50 mL d\'eau glacée, avant de doser un produit.</p>',
     parties: [choix('Que fait-on en versant le prélèvement dans l\'eau glacée ?', [o('tr', 'une trempe : la baisse de température et la dilution bloquent presque la transformation'), o('cat', 'on ajoute un catalyseur'), o('acc', 'on accélère la transformation pour la terminer')], 'tr',
@@ -121,7 +138,7 @@ CCH.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 1 · QUESTIONS', titre: 'Suivi temporel et facteurs cinétiques',
   intro: '<p class="er-contexte">Réactions lentes et rapides, choix du capteur, facteurs cinétiques, trempe, chocs efficaces, catalyse. Les situations changent à chaque série.</p>',
-  questions: () => [rapideLente(), capteur(), reponse(), facteur(), courbes(), trempe(), microC(), microT(), typeCatalyse(), proprietes()],
+  questions: () => [rapideLente(), capteur(), reponse(), facteur(), courbes(), trempe(), hasard([microC, microT])(), ralentit(), typeCatalyse(), proprietes()],
   revoir: { href: 'module_1a_cours.html', label: 'Revoir les cours' },
   suite: { href: 'module_2a_cours.html', label: 'Module 2 : temps de demi-réaction →' },
 });

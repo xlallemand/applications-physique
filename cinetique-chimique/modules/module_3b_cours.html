@@ -24,6 +24,7 @@
     <span class="er-badge">MODULE 3 · COURS 2 / 2</span>
     <h2 class="er-titre">Équation différentielle et temps de demi-réaction</h2>
     <p class="er-contexte">La loi de vitesse d'ordre 1 est une <b>équation différentielle</b>. Sa solution, une exponentielle décroissante, explique les méthodes 2 et 3 du cours précédent.</p>
+    <div class="cle" style="margin-top:12px"><p><b>Aucune formule de ce cours n'est à retenir</b> : elles sont données dans les exercices. Il faut <b>comprendre les méthodes</b> et <b>savoir les refaire</b> : vérifier une solution, passer au ln, trouver t<sub>1/2</sub>.</p></div>
   </div>
   <div id="etapes"></div>
 </div>
@@ -35,6 +36,7 @@
       du condensateur (τ = 1/k) et la décroissance radioactive (λ) ; « À toi » : concentration à une date.
    2. Passer à ln (démonstration EQ.demo, puis éditeur EQ : isoler k) ; ln([R]/[R]₀) = −kt.
    3. t½ = ln 2 / k (démonstration EQ.demo) ; « À toi » : t½ à partir de k (ex. 12, 17, 18), k à partir de t½.
+   Aucune formule à retenir (introduction) : « À retenir » donne les trois méthodes à savoir refaire.
    ============================================================ */
 const { exemple, hasard } = COURS;
 const { fr, o, demo, fmt, cs, proche, T12, CALC, ex } = CCH;
@@ -148,8 +150,13 @@ function etape3(c_) {
 
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p class="crs-formule">${fr('d' + R, 'dt')} = −k ${R}</p><p class="crs-formule">${R}(t) = ${R0} e<sup>−kt</sup></p></div>
-    <div class="cle"><p class="crs-formule">ln(${fr(R, R0)}) = −k t</p><p class="crs-formule">${T12} = ${fr('ln 2', 'k')}</p></div>
+  c_.ajouter(carte, `<div class="cle"><p><b>Aucune formule à retenir</b> : elles sont données. Il faut savoir refaire ces trois méthodes.</p></div>
+    <div class="cle"><p><b>1. Vérifier qu'une fonction est solution</b> de ${fr('d' + R, 'dt')} = −k ${R} :</p>
+      <ul class="er-liste"><li>on dérive la fonction proposée ;</li><li>on remplace dans l'équation différentielle : les deux membres doivent être égaux ;</li><li>on vérifie la valeur à t = 0 (${R} = ${R0}).</li></ul></div>
+    <div class="cle"><p><b>2. Passer au ln</b> à partir de ${R} = ${R0} e<sup>−kt</sup> :</p>
+      <ul class="er-liste"><li>on isole l'exponentielle (on divise par ${R0}) ;</li><li>on applique ln aux deux membres (ln e<sup>x</sup> = x) ;</li><li>on obtient ln(${R} / ${R0}) en fonction de t : une droite de coefficient directeur −k.</li></ul></div>
+    <div class="cle"><p><b>3. Trouver ${T12}</b> :</p>
+      <ul class="er-liste"><li>à t = ${T12}, ${R} = ${R0} / 2 ;</li><li>on remplace dans la solution, puis on passe au ln ;</li><li>on isole ${T12} : il ne dépend que de k, pas de ${R0}.</li></ul></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3_questions.html">Série de questions →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html">Fiche récapitulative</a></div>`);
   return carte;

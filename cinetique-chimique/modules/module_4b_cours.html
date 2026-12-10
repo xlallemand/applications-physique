@@ -30,7 +30,8 @@
 <script>
 /* ============================================================
    Cours 4b : flèches courbes (outil guidé C des maquettes, choix du professeur).
-   1. Formation d'une liaison : flèche d'un doublet vers un atome ; ex. 1 (NH₃ + H⁺), décompte des électrons ;
+   1. Formation d'une liaison : flèche d'un doublet vers un atome ; ex. 1 (NH₃ + H⁺), décompte des électrons,
+      fenêtre flottante « Pourquoi N porte-t-il une charge + ? » (classification périodique, décompte détaillé) ;
       « À toi » : protonation de la méthylamine (outil C).
    2. Rupture d'une liaison : flèche de la liaison vers l'atome qui garde le doublet ; ex. 2 (fragments entourés),
       ex. 2 bis ; « À toi » : SN1 étape 1 ou acide éthanoïque + HO⁻ (outil C).
@@ -46,6 +47,23 @@ const NB = ' ';
 const partieC = (id, q, reglages) => MECA.partie({ type: 'C', acte: CCH.acte(id), q, reglages: Object.assign({ charges: 'donnees', deltas: 'donnes', sites: false }, reglages || {}),
   solution: `<p>Flèches du mécanisme : voir le dessin.</p>` });
 
+/* Fenêtre « Pourquoi N porte-t-il une charge + dans NH₄⁺ ? » : classification périodique (électrons de valence,
+   N et H en évidence, mêmes styles que la fenêtre de l'outil MECA), puis décompte détaillé des électrons « à lui ». */
+const CLASSIF = [['H', '', '', '', '', '', '', 'He'], ['Li', 'Be', 'B', 'C', 'N', 'O', 'F', 'Ne'], ['Na', 'Mg', 'Al', 'Si', 'P', 'S', 'Cl', 'Ar']];
+const tableClassif = ici => '<div class="mca-fen-tab cch-classif">' + ['1', '2', '13', '14', '15', '16', '17', '18'].map(c => `<span class="mca-fen-col">${c}</span>`).join('') +
+  CLASSIF.map(l => l.map((e, j) => (e ? `<span class="mca-fen-el${ici.indexOf(e) >= 0 ? ' mca-fen-ici' : ''}"><b>${e}</b><i>${e === 'He' ? 2 : j + 1}</i></span>` : '<span></span>')).join('')).join('') + '</div>';
+const DETAIL_NH4 = `${tableClassif(['N', 'H'])}
+  <p class="cch-petit">Sous chaque symbole : le nombre d'électrons de valence (colonnes 1 et 2 : 1 et 2 ; colonnes 13 à 18 : 3 à 8).</p>
+  <p><b>1. Électrons de valence.</b> N est dans la colonne 15 : il a <b>5 électrons de valence</b>. H est dans la colonne 1 : 1 électron de valence.</p>
+  <p><b>2. Électrons « à lui » dans une molécule ou un ion :</b></p>
+  ${demo(['> un doublet non liant : 2 électrons « à lui » ;', '> une liaison : 1 électron « à lui » (le doublet est partagé entre les deux atomes).'])}
+  <p><b>3. Dans NH<sub>3</sub></b>, l'atome N a 1 doublet non liant et 3 liaisons :</p>
+  ${demo(['2 + 3 = 5 électrons « à lui »', '> autant que d\'électrons de valence : N n\'est pas chargé.'])}
+  <p><b>4. Dans NH<sub>4</sub><sup>+</sup></b>, son doublet non liant a formé la 4<sup>e</sup> liaison : N a 0 doublet non liant et 4 liaisons :</p>
+  ${demo(['0 + 4 = 4 électrons « à lui »', '5 − 4 = 1 électron « à lui » en moins', `${c('N porte la charge +')}`])}
+  <p><b>5. Et H ?</b> H<sup>+</sup> n'a aucun électron « à lui » (1 de valence) : charge +. Dans NH<sub>4</sub><sup>+</sup>, il a 1 liaison, donc 1 électron « à lui » : il n'est plus chargé.</p>
+  <div class="cle"><p>Un atome qui a <b>un électron « à lui » de moins</b> que ses électrons de valence porte une charge <b>+</b> ; un de plus : une charge <b>−</b>.</p></div>`;
+
 /* ---------- 1. Formation d'une liaison ---------- */
 function etape1(c_) {
   const carte = c_.carte('1. Une flèche courbe : le mouvement d\'un doublet');
@@ -57,7 +75,8 @@ function etape1(c_) {
     ${exemple(`<p>Ex. 1 : NH<sub>3</sub> + H<sup>+</sup> → NH<sub>4</sub><sup>+</sup>. Le doublet non liant de l'azote forme la liaison N–H.</p>
       ${CCH.dessinActe('ex1', { fleches: true })}
       ${demo(['> pourquoi N porte-t-il une charge + dans NH<sub>4</sub><sup>+</sup> ?', 'N a 5 électrons de valence « à lui ».', 'Dans NH<sub>4</sub><sup>+</sup> : 4 liaisons, dont 1 électron chacune est « à lui » : 4 électrons.', `5 − 4 = 1 électron en moins : ${c('charge +')}.`,
-        '> H<sup>+</sup> n\'avait plus d\'électron : il récupère celui qui lui manquait, sa charge disparaît.'])}`)}`);
+        '> H<sup>+</sup> n\'avait plus d\'électron : il récupère celui qui lui manquait, sa charge disparaît.'])}
+      <div class="er-actions" style="margin-top:6px">${CCH.fenetre('⊞ Le détail, avec la classification périodique', 'Pourquoi N porte-t-il une charge + dans NH<sub>4</sub><sup>+</sup> ?', DETAIL_NH4)}</div>`)}`);
   c_.aToi(carte, [
     { titre: 'Dessine la flèche', enonce: '<p class="er-consigne">Compare réactifs et produits, puis laisse-toi guider : quelle liaison se forme, d\'où vient son doublet ?</p>',
       parties: [partieC('amine', 'Méthylamine et ion hydrogène.')] },

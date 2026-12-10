@@ -13,7 +13,11 @@
      une vitesse au départ ∝ n(A) × n(B) × √T × exp(−E₀/kT) / aire, comparée à la référence
      (20 A, 40 B, 300 K) et affichée dans les réglages. E₀ = 3 kT à 300 K (seuil avec catalyseur : 0,8 kT).
    Trempe : T ramenée à 200 K et dilution (la boîte double d'aire : les entités paraissent plus petites).
-   Courbe x(t) en direct : x = nombre d'entités P formées ; x_max = min(n(A), n(B)) en tirets ;
+   Chocs avec le solvant (non dessiné) : une entité reçoit de temps en temps une vitesse de Maxwell à T (la
+     transformation ralentit peu à peu au lieu de caler quand les entités rapides ont réagi).
+   Courbe x(t) en direct : x = nombre d'entités P formées (marches en trait fin) et courbe du modèle
+     (vitesse ∝ n(A) × n(B)) ajustée aux mesures, phase par phase (allure exponentielle) ;
+     x_max = min(n(A), n(B)) en tirets ;
      la courbe précédente reste en tirets pour comparer (couleur du catalyseur si elle en avait un).
    Défis (dans n'importe quel ordre) : doubler la vitesse avec une concentration, avec la température ;
      état final avec et sans catalyseur ; trempe ; proportion de chocs efficaces à deux températures.
@@ -32,6 +36,7 @@
   const E0 = 3 * KT300, E0CAT = .8 * KT300; // seuils sans et avec catalyseur
   const NK = 10;                            // entités de catalyseur
   const VIE_AK = 3;                         // durée de vie moyenne de AK (s) avant de se défaire
+  const NU_SOLV = 2;                        // fréquence des chocs d'une entité avec le solvant (s⁻¹)
   // types : rayon (collisions), masse
   const TYPES = { A: { r: 2.2, m: 1 }, B: { r: 2.2, m: 1 }, K: { r: 2.2, m: 1 }, P: { r: 3, m: 2 }, AK: { r: 3, m: 2 } };
   const REF = { nA: 20, nB: 40, T: 300 };
@@ -78,7 +83,7 @@
 
     /* ---------- état ---------- */
     const st = { nA: REF.nA, nB: REF.nB, T: REF.T, cat: false, enMarche: true, Lx: L0, Ly: H0, dilue: false };
-    let ents = [], eclairs = [], t = 0, courbe = [], ancienne = null, fini = false, idSuiv = 1;
+    let ents = [], eclairs = [], t = 0, courbe = [], ruptures = [], ancienne = null, fini = false, idSuiv = 1;
     let chocsFen = [];                     // dates des chocs entre réactifs (fenêtre de 2 s)
     let palier = { T: st.T, chocs: 0, eff: 0 };      // chocs A–B depuis le dernier changement de température
     const paliers = {};                    // T → { chocs, eff } (sans catalyseur, chocs A–B)
@@ -106,9 +111,9 @@
       }
     }
     function nouvelle(garder) {
-      if (garder && courbe.length > 1) ancienne = { pts: courbe.slice(), cat: st.cat0, xmax: Math.min(st.nA0, st.nB0) };
+      if (garder && courbe.length > 1) ancienne = { pts: courbe.slice(), ruptures: ruptures.slice(), nA0: st.nA0, nB0: st.nB0, cat: st.cat0, xmax: Math.min(st.nA0, st.nB0) };
       st.Lx = L0; st.Ly = H0; st.dilue = false;
-      ents = []; eclairs = []; t = 0; courbe = [[0, 0]]; fini = false; chocsFen = []; trempe = null;
+      ents = []; eclairs = []; t = 0; courbe = [[0, 0]]; ruptures = []; fini = false; chocsFen = []; trempe = null;
       st.nA0 = st.nA; st.nB0 = st.nB; st.cat0 = st.cat;
       placer('A', st.nA); placer('B', st.nB);
       if (st.cat) placer('K', NK);
@@ -133,6 +138,7 @@
       const f = Math.sqrt(T / st.T);
       ents.forEach(e => { e.vx *= f; e.vy *= f; });
       st.T = T; nouveauPalier();
+      if (t > 0) ruptures.push(t);          // la vitesse change d'un coup : nouvelle phase pour le tracé lissé
     }
     $('cat').querySelectorAll('button').forEach(b => {
       b.onclick = () => {
@@ -180,6 +186,13 @@
         const lam = Math.sqrt(Math.max(.5, Math.min(2, 1 + dt / .5 * (kT(st.T) / Math.max(ec, 1) - 1))));
         ents.forEach(e => { e.vx *= lam; e.vy *= lam; });
       }
+      /* chocs avec le solvant (non dessiné) : de temps en temps, une entité reçoit une vitesse tirée au hasard
+         selon la distribution de Maxwell à la température T. Sans cela, les entités les plus rapides, qui
+         réagissent les premières, ne seraient pas remplacées : la transformation calerait au lieu de ralentir
+         peu à peu (courbe x(t) d'allure exponentielle). */
+      ents.forEach(e => {
+        if (Math.random() < NU_SOLV * dt) { const [vx, vy] = vitesseAuHasard(e.m); e.vx = vx; e.vy = vy; }
+      });
       // AK se défait parfois (adsorption réversible) : A + K
       if (st.cat0) {
         ents.slice().forEach(e => {
@@ -321,13 +334,76 @@
       ctx.beginPath(); ctx.moveTo(X(0), Y(xmax)); ctx.lineTo(X(tmax), Y(xmax)); ctx.stroke();
       ctx.fillStyle = ENCRE2; ctx.font = POL; ctx.textAlign = 'right'; ctx.fillText('x max = ' + xmax, X(tmax) - 2, Y(xmax) - 4);
       // courbes : précédente en tirets, puis l'actuelle
-      const trace = (pts, coul, tirets) => {
-        ctx.setLineDash(tirets ? [6, 4] : []); ctx.strokeStyle = coul; ctx.lineWidth = tirets ? 1.6 : 2.4; ctx.globalAlpha = tirets ? .6 : 1;
-        ctx.beginPath(); pts.forEach(([a, b], i) => (i ? ctx.lineTo(X(a), Y(b)) : ctx.moveTo(X(a), Y(b)))); ctx.stroke();
+      const trace = (pts, coul, tirets, rup, nA0, nB0) => {
+        const f = ajustee(pts, rup, nA0, nB0), tb = pts[pts.length - 1][0];
+        // marches réelles en trait fin (courbe en cours seulement)
+        if (!tirets || !f) {
+          ctx.setLineDash(tirets ? [6, 4] : []); ctx.strokeStyle = coul; ctx.lineWidth = f ? 1 : (tirets ? 1.6 : 2.4); ctx.globalAlpha = f ? .35 : (tirets ? .6 : 1);
+          ctx.beginPath(); pts.forEach(([a, b], i) => (i ? ctx.lineTo(X(a), Y(b)) : ctx.moveTo(X(a), Y(b)))); ctx.stroke();
+        }
+        // courbe du modèle ajustée
+        if (f) {
+          ctx.setLineDash(tirets ? [6, 4] : []); ctx.strokeStyle = coul; ctx.lineWidth = tirets ? 1.6 : 2.4; ctx.globalAlpha = tirets ? .6 : 1;
+          ctx.beginPath();
+          for (let i = 0; i <= 240; i++) { const u = tb * i / 240; i ? ctx.lineTo(X(u), Y(f(u))) : ctx.moveTo(X(u), Y(f(u))); }
+          ctx.stroke();
+        }
         ctx.globalAlpha = 1; ctx.setLineDash([]);
       };
-      if (ancienne) trace(ancienne.pts, ancienne.cat ? COUL.cat : COUL.x, true);
-      trace(courbe.concat([[t, nP()]]), st.cat0 ? COUL.cat : COUL.x, false);
+      if (ancienne) trace(ancienne.pts, ancienne.cat ? COUL.cat : COUL.x, true, ancienne.ruptures, ancienne.nA0, ancienne.nB0);
+      trace(courbe.concat([[t, nP()]]), st.cat0 ? COUL.cat : COUL.x, false, ruptures, st.nA0, st.nB0);
+    }
+    /* Le nombre d'entités P monte par sauts d'une unité (marches d'escalier), à des dates en partie dues au
+       hasard : avec si peu d'entités, la courbe brute est faite de marches et de segments. On trace donc, par-dessus
+       les marches (trait fin), la courbe du modèle ajustée aux mesures : vitesse ∝ (entités A restantes) ×
+       (entités B restantes), soit, en notant a et b les entités A et B restantes au début d'une phase et y les
+       entités P formées depuis :  y(τ) = a b (e^((b − a)kτ) − 1) / (b e^((b − a)kτ) − a)  (y = a² kτ / (1 + a kτ) si a = b).
+       Une phase dure tant que la température ne change pas (rup : dates des changements, trempe comprise) ;
+       dans chaque phase, k est choisi pour que la courbe passe au plus près du milieu de chaque saut
+       (moindres carrés). La courbe monte vite au début, puis de moins en moins vite (allure exponentielle). */
+    function modele(a, b, k, tau) {
+      if (tau <= 0 || a <= 0 || b <= 0) return 0;
+      if (Math.abs(a - b) < 1e-9) return a * a * k * tau / (1 + a * k * tau);
+      const e = Math.exp(Math.max(-60, Math.min(60, (b - a) * k * tau)));
+      return a * b * (e - 1) / (b * e - a);
+    }
+    // milieux des sauts (et point de départ, point actuel)
+    function milieux(pts) {
+      const q = [pts[0]];
+      for (let i = 1; i < pts.length; i++) {
+        if (pts[i][1] !== pts[i - 1][1]) q.push([(pts[i - 1][0] + pts[i][0]) / 2, (pts[i - 1][1] + pts[i][1]) / 2]);
+      }
+      const der = pts[pts.length - 1];
+      if (der[0] > q[q.length - 1][0] + 1e-6) q.push(der);
+      return q;
+    }
+    // k qui rend la courbe la plus proche des points d'une phase (recherche sur ln k : grille puis section dorée)
+    function ajuster(a, b, t0, y0, pts) {
+      const cout = lk => { const k = Math.exp(lk); return pts.reduce((s, [u, n]) => s + Math.pow(y0 + modele(a, b, k, u - t0) - n, 2), 0); };
+      let best = -20, cb = Infinity;
+      for (let lk = -20; lk <= 3; lk += .25) { const c = cout(lk); if (c < cb) { cb = c; best = lk; } }
+      let g = best - .25, d = best + .25;
+      const r = (Math.sqrt(5) - 1) / 2;
+      for (let i = 0; i < 30; i++) { const m1 = d - r * (d - g), m2 = g + r * (d - g); if (cout(m1) < cout(m2)) d = m2; else g = m1; }
+      return Math.exp((g + d) / 2);
+    }
+    // fonction x(t) du modèle ajusté (null s'il n'y a pas encore assez de sauts)
+    function ajustee(pts, rup, nA0, nB0) {
+      const q = milieux(pts), tFin = pts[pts.length - 1][0];
+      if (q.length < 3) return null;
+      const bornes = (rup || []).filter(u => u > 0 && u < tFin).concat([Infinity]);
+      const phases = [];
+      let t0 = 0, y0 = 0;
+      for (const u of bornes) {
+        const dans = q.filter(p => p[0] > t0 && p[0] <= Math.min(u, tFin));
+        const a = nA0 - y0, b = nB0 - y0;
+        // phase trop courte pour ajuster : on garde le k de la phase précédente
+        const k = dans.length >= 2 ? ajuster(a, b, t0, y0, dans) : (phases.length ? phases[phases.length - 1].k : ajuster(a, b, t0, y0, dans.length ? dans : [[tFin, pts[pts.length - 1][1]]]));
+        phases.push({ t0, y0, a, b, k, t1: u });
+        if (u === Infinity) break;
+        y0 = y0 + modele(a, b, k, u - t0); t0 = u;
+      }
+      return u => { const ph = phases.find(p => u <= p.t1) || phases[phases.length - 1]; return ph.y0 + modele(ph.a, ph.b, ph.k, u - ph.t0); };
     }
     function bande() {
       while (chocsFen.length && t - chocsFen[0] > 2) chocsFen.shift();
@@ -348,7 +424,7 @@
       if (st.enMarche && !fini && dtr > 0) {
         const n = Math.ceil(dtr / .006);
         for (let i = 0; i < n; i++) pas(dtr / n);
-        if (t - tCourbe > .25) { courbe.push([t, nP()]); tCourbe = t; }
+        if (t - tCourbe > .25 || t < tCourbe) { courbe.push([t, nP()]); tCourbe = t; }   // t < tCourbe : la transformation a recommencé
         const xf = Math.min(st.nA0, st.nB0);
         if (nP() >= xf && !ents.some(e => e.type === 'AK')) {
           fini = true; courbe.push([t, nP()]);
@@ -397,7 +473,7 @@
 
     R_.lire(); nouvelle(false); majVrel(); bande(); verifier();
     requestAnimationFrame(boucle);
-    CCH.simChocsEtat = () => ({ st, t, nP: nP(), finies, paliers, trempe, ents: ents.length });   // pour vérifier l'application
+    CCH.simChocsEtat = () => ({ st, t, nP: nP(), finies, paliers, trempe, ents: ents.length, courbe });   // pour vérifier l'application
   }
 
   Object.assign(CCH, { simChocs, vitesseRelChocs: vitesseRel });

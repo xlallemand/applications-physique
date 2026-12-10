@@ -27,6 +27,7 @@
    5. t½ pour deux [R]₀ : ordre 1 ?          6. t½ = ln 2 / k
    7. k = ln 2 / t½                          8. [R] = [R]₀ e^(−kt)
    9. date pour une proportion restante      10. isoler t dans [R] = [R]₀ e^(−kt) (éditeur EQ)
+   Les formules avec l'exponentielle et ln ne sont pas à connaître : elles sont données (DONNEE).
    ============================================================ */
 const { o, fmt, cs, fr, demo, hasard, proche, COUL, T12, CALC } = CCH;
 const nb = (q, label, valeur, unite, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, rel: .02, signe: false }, opts);
@@ -37,6 +38,11 @@ const r = (a, b) => a + Math.random() * (b - a);
 // petit bruit de mesure (± p relatif)
 const bruit = (v, p) => v * (1 + (Math.random() * 2 - 1) * p);
 const graphe = d => CCH.fig(W => CCH.graphe(W, Object.assign({ ratio: .58, largeur: 520 }, d)));
+// formules données (aucune formule avec l'exponentielle ou ln n'est à connaître)
+const DONNEE = h => `<div class="cch-donnees"><p><b>Donnée</b> : ${h}</p></div>`;
+const F_EXP = `pour une loi de vitesse d'ordre 1, ${R} = ${R0} e<sup>−kt</sup>.`;
+const F_LN = `pour une loi de vitesse d'ordre 1, ln(${R} / ${R0}) = −k t.`;
+const F_DEMI = `pour une loi de vitesse d'ordre 1, ${T12} = ln 2 / k.`;
 
 /* 1. v = f([R]) : droite passant par l'origine ? */
 function vDeR() {
@@ -67,7 +73,7 @@ function lnDeT() {
   const ts = [0, 5, 10, 15, 20, 30, 40];
   // ordre 1 : ln = −kt ; sinon (ordre 2) : [R]/[R]₀ = 1 / (1 + a t)
   const f = ordre1 ? t => -.05 * t : t => -Math.log(1 + .2 * t);
-  return { theme: 'Méthode 2 : ln([R]/[R]₀)', enonce: `<p>On a tracé ln(${R} / ${R0}) en fonction du temps.</p>
+  return { theme: 'Méthode 2 : ln([R]/[R]₀)', enonce: `<p>On a tracé ln(${R} / ${R0}) en fonction du temps.</p>${DONNEE(F_LN)}
       ${graphe({ x: [0, 40, 5, 't (min)'], y: [-2.5, 0, .5, 'ln([R]/[R]_0)'], sous: [5, 5], fmtY: v => fmt(+v.toFixed(1)), courbes: [{ pts: ts.map(t => [t, t ? f(t) + (Math.random() - .5) * .04 : 0]), coul: CCH.ENCRE }], aria: 'ln de la concentration relative en fonction du temps (points de mesure)' })}`,
     parties: [choix('La transformation est-elle d\'ordre 1 par rapport à R ?', OUINON, ordre1 ? 'oui' : 'non',
       { indice: 'Ordre 1 : ln([R]/[R]<sub>0</sub>) = −kt, les points sont alignés sur une droite passant par l\'origine.',
@@ -78,7 +84,7 @@ function lnDeT() {
 function kDeLn() {
   const [t, y, u, xm, xp, ymin] = hasard([[50, -1, 'min', 60, 10, -1.5], [40, -1.4, 'min', 50, 10, -2], [25, -3, 's', 30, 5, -3.5], [30, -1.5, 'h', 40, 5, -2]]);
   const k = -y / t;
-  return { theme: 'Méthode 2 : constante de vitesse', enonce: `<p>ln(${R} / ${R0}) en fonction du temps : la droite passe par l'origine et par le point M.</p>
+  return { theme: 'Méthode 2 : constante de vitesse', enonce: `<p>ln(${R} / ${R0}) en fonction du temps : la droite passe par l'origine et par le point M.</p>${DONNEE(F_LN)}
       ${graphe({ x: [0, xm, xp, `t (${u})`], y: [ymin, 0, .5, 'ln([R]/[R]_0)'], sous: [5, 5], fmtY: v => fmt(+v.toFixed(1)), courbes: [{ f: x => -k * x, coul: COUL.R, ep: 1.8 }], points: [{ x: t, y, coul: COUL.repere }], textes: [{ x: t, y, t: 'M', coul: COUL.repere, dx: 6, dy: 14 }],
         traits: [{ x1: t, y1: 0, x2: t, y2: y, coul: COUL.repere, tirets: true }, { x1: 0, y1: y, x2: t, y2: y, coul: COUL.repere, tirets: true }], aria: `Droite passant par l'origine et par M (${fmt(t)} ; ${fmt(y)})` })}`,
     parties: [nb('Calcule la constante de vitesse k.', 'k =', k, `${u}<sup>−1</sup>` + CALC, { signe: true, diag: x => (proche(x, -k, .03) ? 'Le coefficient directeur vaut −k : k est positive.' : proche(x, 1 / k, .03) ? 'Coefficient directeur : ln(…) / t, pas l\'inverse.' : 'Coefficient directeur = ln(…) / t au point M ; k = − coefficient directeur.'),
@@ -99,7 +105,7 @@ function demiDeux() {
 function demiDeK() {
   const [k, u] = hasard([[.0349, 'min'], [.055, 'h'], [.0612, 'min'], [2.5e-3, 's'], [.12, 's']]);
   const th = Math.LN2 / k;
-  return { theme: 'Temps de demi-réaction', enonce: `<p>Une transformation d'ordre 1 a pour constante de vitesse k = ${fmt(k)} ${u}<sup>−1</sup>.</p>`,
+  return { theme: 'Temps de demi-réaction', enonce: `<p>Une transformation d'ordre 1 a pour constante de vitesse k = ${fmt(k)} ${u}<sup>−1</sup>.</p>${DONNEE(F_DEMI)}`,
     parties: [nb(`Calcule ${T12} (en ${u}).`, `${T12} =`, th, u + CALC, { diag: x => (proche(x, k / Math.LN2, .03) ? `${T12} = ln 2 / k, pas k / ln 2.` : proche(x, Math.log10(2) / k, .03) ? 'Utilise ln, pas log.' : proche(x, .5 / k, .03) ? 'C\'est ln 2, pas 1/2.' : `${T12} = ln 2 / k.`),
       solution: demo([`${T12} = ${fr('ln 2', 'k')}`, `= ${fr('ln 2', fmt(k))}`, `≈ ${cs(th, 3)} ${u}`]) })] };
 }
@@ -108,7 +114,7 @@ function demiDeK() {
 function kDeDemi() {
   const [th, u] = hasard([[45, 's'], [20, 'min'], [12, 'h'], [70, 's'], [3.5, 'min']]);
   const k = Math.LN2 / th;
-  return { theme: 'Constante de vitesse', enonce: `<p>Une transformation d'ordre 1 a pour temps de demi-réaction ${T12} = ${fmt(th)} ${u}.</p>`,
+  return { theme: 'Constante de vitesse', enonce: `<p>Une transformation d'ordre 1 a pour temps de demi-réaction ${T12} = ${fmt(th)} ${u}.</p>${DONNEE(F_DEMI)}`,
     parties: [nb(`Calcule k (en ${u}<sup>−1</sup>).`, 'k =', k, `${u}<sup>−1</sup>` + CALC, { diag: x => (proche(x, th / Math.LN2, .03) ? `k = ln 2 / ${T12}.` : proche(x, 1 / th, .03) ? `N'oublie pas ln 2 : k = ln 2 / ${T12}.` : `k = ln 2 / ${T12}.`),
       solution: demo([`k = ${fr('ln 2', T12)}`, `= ${fr('ln 2', fmt(th))}`, `≈ ${cs(k, 2)} ${u}<sup>−1</sup>`]) })] };
 }
@@ -117,7 +123,7 @@ function kDeDemi() {
 function concDate() {
   const [c0, k, t, u] = hasard([[250, .0349, 30, 'min'], [104, .055, 20, 'h'], [41.2, .0612, 15, 'min'], [80, .012, 100, 's']]);
   const v = c0 * Math.exp(-k * t);
-  return { theme: 'Concentration à une date', enonce: `<p>Ordre 1 : ${R0} = ${fmt(c0)} mmol·L<sup>−1</sup> et k = ${fmt(k)} ${u}<sup>−1</sup>.</p>`,
+  return { theme: 'Concentration à une date', enonce: `<p>Ordre 1 : ${R0} = ${fmt(c0)} mmol·L<sup>−1</sup> et k = ${fmt(k)} ${u}<sup>−1</sup>.</p>${DONNEE(F_EXP)}`,
     parties: [nb(`Calcule ${R} à t = ${t} ${u}.`, `${R} =`, v, 'mmol·L<sup>−1</sup>' + CALC, { diag: x => (proche(x, c0 * Math.exp(k * t), .03) ? 'L\'exposant est négatif : e<sup>−kt</sup>.' : `${R} = ${R0} e<sup>−kt</sup>.`),
       solution: demo([`${R} = ${R0} e<sup>−kt</sup>`, `= ${fmt(c0)} × e<sup>−${fmt(k)} × ${t}</sup>`, `≈ ${cs(v, 2)} mmol·L<sup>−1</sup>`]) })] };
 }
@@ -126,7 +132,7 @@ function concDate() {
 function dateProportion() {
   const [p, k, u] = hasard([[10, .0349, 'min'], [25, .055, 'h'], [1, .0612, 'min'], [20, .12, 's']]);
   const t = -Math.log(p / 100) / k;
-  return { theme: 'Date pour une proportion', enonce: `<p>Ordre 1 : k = ${fmt(k)} ${u}<sup>−1</sup>.</p>`,
+  return { theme: 'Date pour une proportion', enonce: `<p>Ordre 1 : k = ${fmt(k)} ${u}<sup>−1</sup>.</p>${DONNEE(F_EXP + ` On en déduit ln(${R} / ${R0}) = −k t.`)}`,
     parties: [nb(`À quelle date ne reste-t-il que ${p} % du réactif (${R} / ${R0} = ${fmt(p / 100)}) ?`, 't =', t, u + CALC, {
       diag: x => (proche(x, -t, .03) ? 'Attention au signe : ln(' + fmt(p / 100) + ') est négatif, t = −ln(…) / k est positif.' : proche(x, -Math.log(1 - p / 100) / k, .03) ? `Il reste ${p} % : ${R} / ${R0} = ${fmt(p / 100)}.` : `ln(${R} / ${R0}) = −kt, donc t = −ln(${R} / ${R0}) / k.`),
       solution: demo([`ln(${fr(R, R0)}) = −k t`, `t = −${fr(`ln(${fmt(p / 100)})`, 'k')}`, `= −${fr(`ln(${fmt(p / 100)})`, fmt(k))}`, `≈ ${cs(t, 3)} ${u}`]) })] };

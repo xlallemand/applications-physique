@@ -768,7 +768,13 @@
         if (s.t === 'dl') { g.dl.filter(d => d.id === s.a).forEach(d => out.push(`<circle class="${cls}" cx="${r1(d.c.x)}" cy="${r1(d.c.y)}" r="${r1(f * .55)}"/>`)); return; }
         if (s.t === 'q') { const q = g.q.find(x => x.id === s.a); if (q) out.push(`<circle class="${cls}" cx="${r1(q.c.x)}" cy="${r1(q.c.y)}" r="${r1(q.R + 5)}"/>`); return; }
         const b = g.at[s.a];
-        if (b) out.push(`<rect class="${cls}" x="${r1(b.x - b.hw - 4)}" y="${r1(b.y - b.hh - 3)}" width="${r1(2 * b.hw + 8)}" height="${r1(2 * b.hh + 6)}" rx="${r1(Math.min(10, b.hh))}"/>`);
+        if (!b) return;
+        // l'atome et ses doublets non liants : le cadre les entoure tous, pour que les doublets restent bien visibles
+        const xs = [b.x - b.hw - 4, b.x + b.hw + 4], ys = [b.y - b.hh - 3, b.y + b.hh + 3];
+        const md = Math.max(7, f * .3);       // marge autour des doublets : le cadre ne les touche jamais
+        g.dl.filter(d => d.id === s.a).forEach(d => { xs.push(d.x1 - md, d.x1 + md, d.x2 - md, d.x2 + md); ys.push(d.y1 - md, d.y1 + md, d.y2 - md, d.y2 + md); });
+        const x1 = Math.min(...xs), x2 = Math.max(...xs), y1 = Math.min(...ys), y2 = Math.max(...ys);
+        out.push(`<rect class="${cls}" x="${r1(x1)}" y="${r1(y1)}" width="${r1(x2 - x1)}" height="${r1(y2 - y1)}" rx="${r1(Math.min(12, (y2 - y1) / 2, (x2 - x1) / 2))}"/>`);
       };
       api.marques.forEach(m => { const [k, key] = m.indexOf('P:') === 0 ? ['p', m.slice(2)] : ['r', m]; surligner(key, k, 'mca-marque'); });
       (api.choix || []).forEach(m => { const [k, key] = m.indexOf('P:') === 0 ? ['p', m.slice(2)] : ['r', m]; surligner(key, k, 'mca-choix'); });

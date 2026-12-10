@@ -6,12 +6,14 @@
      asymptote   droite horizontale à placer sur la valeur finale (poignée à droite) ;
      moitié      droite horizontale à placer à mi-chemin entre la valeur initiale et la valeur finale
                  (poignée à gauche) ; son intersection avec la courbe est reportée sur l'axe des temps (tirets) ;
-     tangente    point de contact qu'on glisse le long de la courbe, droite qu'on fait tourner avec sa
-                 seconde poignée ; les coordonnées de ses deux poignées sont affichées (coefficient directeur).
+     tangente    un seul point, qu'on glisse le long de la courbe : la droite reste toujours tangente à la courbe ;
+                 les coordonnées du point de contact M et d'un second point N de la tangente sont affichées
+                 (coefficient directeur).
    Les valeurs des droites horizontales sont affichées ; le temps lu sur l'axe ne l'est pas (lecture).
-   Défis, dans n'importe quel ordre, sur la courbe choisie : asymptote, moitié, t½ (saisi), tangente à la date
-   demandée (pente à 12 % près), vitesse volumique calculée avec SA tangente (4 % près, avec le signe :
-   v_app = coefficient directeur, v_disp = −coefficient directeur), conversion A ou σ → quantité ou concentration.
+   Mesures (à la place de défis), sur chaque courbe : t½ (lu sur l'axe) ; sur les courbes de concentration,
+   vitesse volumique à une date tirée au hasard (souvent t = 0, une autre date avec « Autre date »), à 5 % près,
+   avec le signe : v_app = coefficient directeur, v_disp = −coefficient directeur.
+   L'atelier est fait (sommaire) avec t½ sur 3 courbes et 3 vitesses volumiques.
    CCH.atelierCourbe(zone)
    ============================================================ */
 (function () {
@@ -22,7 +24,7 @@
   const SVGNS = 'http://www.w3.org/2000/svg';
   const nomHTML = s => String(s).replace(/_(\w)/g, '<sub>$1</sub>').replace(/\^(\S+?)(?=\)| |$)/, '<sup>$1</sup>');
   const nomSVG = s => String(s).replace(/_(\w)/g, '<tspan font-size="9" dy="3">$1</tspan><tspan dy="-3">​</tspan>').replace(/\^\+/, '<tspan font-size="9" dy="-5">+</tspan><tspan dy="5">​</tspan>');
-  const nombre = v => (Math.abs(v) >= 100 ? fmt(Math.round(v)) : cs(v, 3));
+  const nombre = v => (Math.abs(v) < 1e-9 ? '0' : Math.abs(v) >= 100 ? fmt(Math.round(v)) : cs(v, 3));
 
   function atelierCourbe(zone) {
     const bilanHTML = `<div class="cch-bilan">
@@ -36,7 +38,7 @@
       onglets: [
         { id: 'courbe', nom: 'Courbes', sections: ['courbe'] },
         { id: 'outils', nom: 'Outils', sections: ['outils'] },
-        { id: 'defis', nom: 'Défis', sections: ['defis'] },
+        { id: 'mesures', nom: 'Mesures', sections: ['mesures'] },
         { id: 'bilan', nom: 'Bilan', sections: ['bilan'] },
       ],
       sections: [
@@ -44,9 +46,9 @@
           <p class="cch-p cch-petit">Absorbance, conductivité${NB}: <a href="../../analyse-physique/index.html">Méthodes physiques d'analyse ↗</a></p>` },
         { id: 'outils', html: `<label class="cch-cocher"><input type="checkbox" data-o="asy"> Asymptote (poignée à droite)</label>
           <label class="cch-cocher"><input type="checkbox" data-o="moi"> Moitié et report sur l'axe (poignée à gauche)</label>
-          <label class="cch-cocher"><input type="checkbox" data-o="tan"> Tangente (glisse le point, tourne la droite)</label>
+          <label class="cch-cocher"><input type="checkbox" data-o="tan"> Tangente (glisse son point le long de la courbe)</label>
           <p class="cch-p cch-petit">Les poignées se glissent au doigt ou à la souris. Les valeurs des droites sont affichées sous le graphique.</p>` },
-        { id: 'defis', html: '<div data-a="zoneDefis"></div>' },
+        { id: 'mesures', html: '<div data-a="zoneMesures"></div>' },
         { id: 'bilan', html: bilanHTML },
       ],
     });
@@ -54,8 +56,11 @@
     C_.fig.innerHTML = '<svg class="cch-sim-svg cch-lc-svg" data-a="svg" role="img" aria-label="Courbe cinétique et outils de lecture"></svg>';
     const svg = $('svg');
 
+    const concentration = c => c.type === 'P' || c.type === 'R';
+
     /* ---------- état ---------- */
-    const st = { c: null, asy: null, moi: null, tan: null, outils: { asy: false, moi: false, tan: false }, t12: null, v: null, conv: null };
+    const st = { c: null, asy: null, moi: null, tan: null, outils: { asy: false, moi: false, tan: false }, date: null,
+      t12Faits: new Set(), vFaites: 0, marque: false };
     let G = null;                                     // géométrie du dessin
     function choisir(id) {
       const c = CCH.COURBES.find(x => x.id === id) || CCH.COURBES[0];
@@ -64,12 +69,11 @@
       // outils à des positions de départ volontairement fausses
       st.asy = c.y[0] + dy * (yf > y0 ? .55 : .3);
       st.moi = c.y[0] + dy * (yf > y0 ? .25 : .7);
-      const tt = c.tTan;
-      st.tan = { t: c.x[0] + (c.x[1] - c.x[0]) * .3, pente: CCH.deriveeCourbe(c)(tt) * .45, L: (c.x[1] - c.x[0]) * .22 };
-      st.t12 = null; st.v = null; st.conv = null;
+      st.tan = { t: c.x[0] + (c.x[1] - c.x[0]) * .3 };
+      st.date = concentration(c) ? nouvelleDate(c, null) : null;
       $('liste').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.c === c.id)));
       $('titre').innerHTML = `<span><b>Ex.${NB}${c.ex}</b> · ${c.eq}</span><span>${c.texte}</span>`;
-      dessiner(); verifier(); D.rafraichir();
+      dessiner(); mesures();
     }
     $('liste').querySelectorAll('button').forEach(b => { b.onclick = () => choisir(b.dataset.c); });
     zone.querySelectorAll('[data-o]').forEach(i => { i.onchange = () => { st.outils[i.dataset.o] = i.checked; dessiner(); }; });
@@ -115,11 +119,18 @@
         lect.push(`Moitié${NB}: <b>${nombre(st.moi)}</b>${c.uy ? NB + c.uy : ''}`);
       }
       if (st.outils.tan) {
-        const T = st.tan, yc = f(T.t), A = [T.t, yc], B = [T.t + T.L, yc + T.pente * T.L];
-        const k = CCH.couper(T.t - 3 * (x1 - x0), yc - 3 * (x1 - x0) * T.pente, T.t + 3 * (x1 - x0), yc + 3 * (x1 - x0) * T.pente, x0, x1, y0, y1);
-        if (k) g += `<line x1="${f1(X(k[0]))}" y1="${f1(Y(k[1]))}" x2="${f1(X(k[2]))}" y2="${f1(Y(k[3]))}" stroke="${COUL.tangente}" stroke-width="1.8"/>`;
-        g += poignee(X(A[0]), Y(A[1]), 'tanP', 'Point de contact de la tangente') + poignee(X(B[0]), Y(B[1]), 'tanR', 'Poignée pour tourner la tangente');
-        lect.push(`Tangente${NB}: M<sub>1</sub>(${nombre(A[0])}${NB};${NB}${nombre(A[1])}) et M<sub>2</sub>(${nombre(B[0])}${NB};${NB}${nombre(B[1])})`);
+        // tangente au point de contact M : pente = dérivée de la courbe ; N = l'extrémité du tracé la plus éloignée de M
+        const T = st.tan, yc = f(T.t), pente = CCH.deriveeCourbe(c)(T.t), D = 3 * (x1 - x0);
+        const k = CCH.couper(T.t - D, yc - D * pente, T.t + D, yc + D * pente, x0, x1, y0, y1);
+        if (k) {
+          g += `<line x1="${f1(X(k[0]))}" y1="${f1(Y(k[1]))}" x2="${f1(X(k[2]))}" y2="${f1(Y(k[3]))}" stroke="${COUL.tangente}" stroke-width="1.8"/>`;
+          const N = Math.hypot(X(k[0]) - X(T.t), Y(k[1]) - Y(yc)) > Math.hypot(X(k[2]) - X(T.t), Y(k[3]) - Y(yc)) ? [k[0], k[1]] : [k[2], k[3]];
+          g += `<circle cx="${f1(X(N[0]))}" cy="${f1(Y(N[1]))}" r="4.5" fill="${COUL.tangente}"/>`;
+          g += t(X(N[0]) + (X(N[0]) > X(T.t) ? -8 : 8), Y(N[1]) + (Y(N[1]) > Y(yc) ? -8 : 16), 'N', { a: X(N[0]) > X(T.t) ? 'end' : 'start', t: 12, c: ENCRE, g: 700 });
+          g += t(X(T.t) + 12, Y(yc) - 12, 'M', { a: 'start', t: 12, c: ENCRE, g: 700 });
+          lect.push(`Tangente${NB}: M(${nombre(T.t)}${NB};${NB}${nombre(yc)}) et N(${nombre(N[0])}${NB};${NB}${nombre(N[1])})`);
+        }
+        g += poignee(X(T.t), Y(yc), 'tanP', 'Point de contact de la tangente');
       }
       svg.innerHTML = g;
       $('lectures').innerHTML = lect.length ? lect.map(s => `<span>${s}</span>`).join('') : '<span>Coche un outil dans l\'onglet « Outils ».</span>';
@@ -138,7 +149,6 @@
     CCH.glisser(C_.fig, pt => {
       if (!G) return null;
       const proche = [['asy', st.outils.asy && [G.X(st.c.x[1]) - 14, G.Y(st.asy)]], ['moi', st.outils.moi && [G.X(st.c.x[0]) + 14, G.Y(st.moi)]],
-        ['tanR', st.outils.tan && [G.X(st.tan.t + st.tan.L), G.Y(CCH.fonctionCourbe(st.c)(st.tan.t) + st.tan.pente * st.tan.L)]],
         ['tanP', st.outils.tan && [G.X(st.tan.t), G.Y(CCH.fonctionCourbe(st.c)(st.tan.t))]]]
         .filter(x => x[1]).map(([n, [x, y]]) => [n, Math.hypot(pt.x - x, pt.y - y)]).sort((a, b) => a[1] - b[1]);
       if (!proche.length || proche[0][1] > 26) return null;
@@ -148,29 +158,26 @@
         move(p) {
           if (nom === 'asy') st.asy = borneY(G.Yi(p.y));
           else if (nom === 'moi') st.moi = borneY(G.Yi(p.y));
-          else if (nom === 'tanP') st.tan.t = borneX(G.Xi(p.x));
-          else {
-            // la seconde poignée fixe la pente (et la longueur, au moins un dixième de l'axe)
-            const tx = G.Xi(p.x) - st.tan.t, ty = G.Yi(p.y) - CCH.fonctionCourbe(c)(st.tan.t);
-            if (Math.abs(tx) > (c.x[1] - c.x[0]) * .05) { st.tan.pente = ty / tx; st.tan.L = tx; }
-          }
+          else st.tan.t = borneX(G.Xi(p.x));     // le point glisse le long de la courbe
           dessiner();
         },
-        fin() { verifier(); },
       };
     });
     if (window.ResizeObserver) new ResizeObserver(() => { if (st.c) dessiner(); }).observe(C_.fig);
 
-    /* ---------- défis ---------- */
-    const yInit = c => CCH.fonctionCourbe(c)(c.x[0]);
-    const cible = c => (yInit(c) + CCH.finale(c)) / 2;
-    const ech = c => c.y[1] - c.y[0];
-    const tanOk = () => st.outils.tan && Math.abs(st.tan.t - st.c.tTan) <= (st.c.x[1] - st.c.x[0]) * .015 &&
-      Math.abs(st.tan.pente - CCH.deriveeCourbe(st.c)(st.c.tTan)) <= .12 * Math.abs(CCH.deriveeCourbe(st.c)(st.c.tTan));
-    const concentration = c => c.type === 'P' || c.type === 'R';
+    /* ---------- mesures ---------- */
     const uv = c => `${c.uy}·${c.ut}<sup>−1</sup>`;
-    // champ de réponse dans le texte d'un défi
-    function champDefi(zt, nom, lab, unite, valider, calc) {
+    // date de la vitesse à calculer : souvent t = 0, sinon une graduation de la première moitié de l'axe (jamais la même deux fois de suite)
+    function nouvelleDate(c, avant) {
+      const dates = [c.x[0], c.x[0]];
+      for (let v = c.x[0] + c.x[2] / 2; v <= c.x[0] + (c.x[1] - c.x[0]) * .55 + 1e-9; v += c.x[2] / 2) dates.push(+v.toFixed(6));
+      let d;
+      do { d = CCH.hasard(dates); } while (d === avant && dates.some(x => x !== avant));
+      return d;
+    }
+    const vrai = c => (c.type === 'P' ? 1 : -1) * CCH.deriveeCourbe(c)(st.date);
+    // champ de réponse dans le texte d'une mesure
+    function champ(zt, nom, lab, unite, valider, calc) {
       const d = document.createElement('div');
       d.className = 'cch-at-champs';
       const ch = CCH.champ({ petit: true, signe: nom === 'v', aria: lab.replace(/<[^>]+>/g, '') });
@@ -182,55 +189,41 @@
       d.querySelector('.btn-small').onclick = go;
       ch.input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); go(); } });
     }
-    const D = CCH.defis($('zoneDefis'), [
-      { t: '<b>Asymptote.</b> Coche l\'outil « Asymptote » et place la droite sur la valeur finale de la courbe.',
-        ok: () => st.outils.asy && Math.abs(st.asy - CCH.finale(st.c)) <= .02 * ech(st.c) },
-      { t: '<b>Moitié.</b> Place la droite de la moitié à mi-chemin entre la valeur initiale et la valeur finale (pour un produit formé à partir de 0 : la moitié de la valeur finale).',
-        ok: () => st.outils.moi && Math.abs(st.moi - cible(st.c)) <= .02 * ech(st.c) },
-      { t: '<b>Temps de demi-réaction.</b> Lis t<sub>1/2</sub> sur l\'axe des temps, au pied des tirets du report.',
-        ok: () => st.t12 != null },
-      { t: '<b>Tangente.</b> Sur une courbe de concentration, place la tangente à la date demandée (affichée ici quand la courbe est choisie).',
-        ok: () => concentration(st.c) && tanOk() },
-      { t: '<b>Vitesse volumique.</b> Avec ta tangente, calcule la vitesse volumique à cette date (d\'apparition pour un produit, de disparition pour un réactif).',
-        ok: () => st.v != null },
-      { t: '<b>Conversion.</b> Sur une courbe d\'absorbance ou de conductivité, convertis la mesure (formule dans la présentation de la courbe).',
-        ok: () => st.conv != null },
-    ], {
-      bilan: 'Tous les défis sont réussis : asymptote, moitié, t<sub>1/2</sub>, tangente, vitesse volumique, conversion.',
-      apres: (i, zt) => {
-        const c = st.c;
-        if (!c) return;
-        if (i === 2) champDefi(zt, 't12', `t<sub>1/2</sub>${NB}=`, c.ut, v => {
-          const ok = Math.abs(v - c.t12) <= Math.max(.05 * c.t12, (c.x[2] / c.sous[0]) * .6);
-          if (ok) { st.t12 = v; C_.message(`Oui${NB}: t<sub>1/2</sub>${NB}≈${NB}${fmt(c.t12)}${NB}${c.ut} pour cette courbe (ex.${NB}${c.ex}).`, 'ok'); verifier(); }
-          else C_.message('Pas tout à fait. Place la droite de la moitié à mi-chemin entre la valeur initiale et la valeur finale, puis lis la date au pied des tirets.', 'refus');
-        });
-        if (i === 3) zt.insertAdjacentHTML('beforeend', concentration(c) ? `<p class="cch-p">Date demandée pour cette courbe${NB}: <b>t${NB}=${NB}${fmt(c.tTan)}${NB}${c.ut}</b>.</p>` : '<p class="cch-p">Choisis une courbe de concentration (onglet « Courbes »).</p>');
-        if (i === 4) {
-          if (!concentration(c)) { zt.insertAdjacentHTML('beforeend', '<p class="cch-p">Choisis une courbe de concentration (onglet « Courbes »).</p>'); return; }
-          champDefi(zt, 'v', `v<sub>${c.type === 'P' ? 'app' : 'disp'}</sub>(${fmt(c.tTan)}${NB}${c.ut})${NB}=`, uv(c), v => {
-            if (!tanOk()) { C_.message(`Place d'abord la tangente à t${NB}=${NB}${fmt(c.tTan)}${NB}${c.ut} (défi «${NB}Tangente${NB}»).`, 'refus'); return; }
-            const pente = st.tan.pente, attendu = c.type === 'P' ? pente : -pente;
-            if (Math.abs(v - attendu) <= .04 * Math.abs(attendu)) { st.v = v; C_.message(`Juste${NB}: ${c.type === 'P' ? 'v<sub>app</sub> = coefficient directeur' : 'v<sub>disp</sub> = − coefficient directeur (positive)'}${NB}≈${NB}${nombre(attendu)}${NB}${uv(c)}.`, 'ok'); verifier(); }
-            else if (Math.abs(v + attendu) <= .04 * Math.abs(attendu)) C_.message('Attention au signe : une vitesse volumique de disparition est positive, v<sub>disp</sub> = −d[R]/dt.', 'refus');
-            else C_.message('Calcule le coefficient directeur de ta tangente avec ses deux points M<sub>1</sub> et M<sub>2</sub> (affichés sous le graphique) : (y<sub>2</sub> − y<sub>1</sub>) / (t<sub>2</sub> − t<sub>1</sub>).', 'refus');
-          }, true);
-        }
-        if (i === 5) {
-          if (!c.conv) { zt.insertAdjacentHTML('beforeend', '<p class="cch-p">Choisis une courbe d\'absorbance (ex. 8) ou de conductivité (ex. 9).</p>'); return; }
-          zt.insertAdjacentHTML('beforeend', `<p class="cch-p">${c.conv.q}</p>`);
-          champDefi(zt, 'conv', 'Résultat', c.conv.unite, v => {
-            if (Math.abs(v - c.conv.valeur) <= c.conv.rel * c.conv.valeur) { st.conv = v; C_.message(c.conv.solution.join('<br>'), 'ok'); verifier(); }
-            else C_.message('Vérifie la valeur lue sur la courbe et les unités (V en L).', 'refus');
-          }, true);
-        }
-      },
-    });
-    function verifier() { D.verifier({}); }
-    D.rafraichir = () => { const i = D.choisi(); $('zoneDefis').querySelector(`[data-p="${i}"]`).click(); };
+    function bilan() {
+      const n = st.t12Faits.size, v = st.vFaites;
+      if (!st.marque && n >= 3 && v >= 3) { st.marque = true; window.SOM.marquer({ fait: true }); }
+      $('liste').querySelectorAll('button').forEach(b => b.classList.toggle('cch-lc-fait', st.t12Faits.has(b.dataset.c)));
+      return `<p class="cch-p cch-petit">Mesures réussies${NB}: t<sub>1/2</sub> sur <b>${n}</b> courbe${n > 1 ? 's' : ''}, <b>${v}</b> vitesse${v > 1 ? 's' : ''} volumique${v > 1 ? 's' : ''}${st.marque ? `${NB}: atelier terminé, bravo${NB}!` : ` (atelier terminé avec t<sub>1/2</sub> sur 3 courbes et 3 vitesses).`}</p>`;
+    }
+    function mesures() {
+      const c = st.c, z = $('zoneMesures');
+      z.innerHTML = `<div class="cch-lc-mes" data-m="t12"><p class="cch-p"><b>Temps de demi-réaction.</b> ${st.t12Faits.has(c.id) ? '<b class="cch-ok">✓</b> ' : ''}Trace l'asymptote, place la moitié, puis lis t<sub>1/2</sub> sur l'axe des temps.</p></div>
+        <div class="cch-lc-mes" data-m="v"></div><div data-m="bilan">${bilan()}</div>`;
+      champ(z.querySelector('[data-m="t12"]'), 't12', `t<sub>1/2</sub>${NB}=`, c.ut, v => {
+        const ok = Math.abs(v - c.t12) <= Math.max(.05 * c.t12, (c.x[2] / c.sous[0]) * .6);
+        if (ok) { st.t12Faits.add(c.id); C_.message(`Oui${NB}: t<sub>1/2</sub>${NB}≈${NB}${fmt(c.t12)}${NB}${c.ut} pour cette courbe (ex.${NB}${c.ex}).`, 'ok'); mesures(); }
+        else C_.message('Pas tout à fait. Place la droite de la moitié à mi-chemin entre la valeur initiale et la valeur finale, puis lis la date au pied des tirets.', 'refus');
+      });
+      const zv = z.querySelector('[data-m="v"]');
+      if (!concentration(c)) { zv.innerHTML = '<p class="cch-p"><b>Vitesse volumique.</b> Choisis une courbe de concentration (onglet «${NB}Courbes${NB}») pour calculer une vitesse volumique.</p>'; return; }
+      const nomV = c.type === 'P' ? 'app' : 'disp';
+      zv.innerHTML = `<p class="cch-p"><b>Vitesse volumique.</b> Trace la tangente à la courbe à <b>t${NB}=${NB}${fmt(st.date)}${NB}${c.ut}</b>, puis calcule la vitesse volumique ${c.type === 'P' ? 'd\'apparition' : 'de disparition'} à cette date.</p>`;
+      champ(zv, 'v', `v<sub>${nomV}</sub>(${fmt(st.date)}${NB}${c.ut})${NB}=`, uv(c), v => {
+        const a = vrai(c);
+        if (Math.abs(v - a) <= .05 * Math.abs(a)) {
+          st.vFaites++;
+          C_.message(`Juste${NB}: ${c.type === 'P' ? 'v<sub>app</sub> = coefficient directeur de la tangente' : 'v<sub>disp</sub> = − coefficient directeur de la tangente (positive)'}${NB}≈${NB}${nombre(a)}${NB}${uv(c)}. Nouvelle date proposée.`, 'ok');
+          st.date = nouvelleDate(c, st.date); mesures();
+        } else if (Math.abs(v + a) <= .05 * Math.abs(a)) C_.message('Attention au signe : une vitesse volumique de disparition est positive, v<sub>disp</sub> = −d[R]/dt.', 'refus');
+        else if (st.outils.tan && Math.abs(st.tan.t - st.date) > (c.x[1] - c.x[0]) * .015) C_.message(`Ta tangente n'est pas à la bonne date${NB}: glisse son point jusqu'à t${NB}=${NB}${fmt(st.date)}${NB}${c.ut}.`, 'refus');
+        else C_.message('Calcule le coefficient directeur de la tangente avec ses deux points M et N (affichés sous le graphique) : (y<sub>N</sub> − y<sub>M</sub>) / (t<sub>N</sub> − t<sub>M</sub>).', 'refus');
+      }, true);
+      zv.insertAdjacentHTML('beforeend', '<div class="er-actions" style="margin-top:6px"><button type="button" class="btn-small" data-m="autre">Autre date</button></div>');
+      zv.querySelector('[data-m="autre"]').onclick = () => { st.date = nouvelleDate(c, st.date); mesures(); };
+    }
 
     choisir('ex16');
-    CCH.atelierEtat = () => ({ st, G });             // pour vérifier l'application
+    CCH.atelierEtat = () => ({ st, G, vrai: () => vrai(st.c) });             // pour vérifier l'application
   }
 
   Object.assign(CCH, { atelierCourbe });

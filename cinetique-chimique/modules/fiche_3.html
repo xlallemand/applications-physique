@@ -18,8 +18,25 @@
 
 <script>
 /* Fiche récapitulative du module 3 : une section par sous-module de cours (ancres du PLAN) */
-const { fr, dd, T12 } = CCH;
+const { fr, dd, T12, demo, fmt, COUL, ENCRE } = CCH;
 const R = '[R]', R0 = '[R]<sub>0</sub>';
+const graphe = d => CCH.fig(W => CCH.graphe(W, Object.assign({ ratio: .5, largeur: 420 }, d)));
+// méthode 1 : v_disp en fonction de [R] (ex. 15) : droite passant par l'origine
+const fig1 = graphe({ x: [0, 300, 50, '[R] (mmol/L)'], y: [0, 10, 2, 'v (mmol/L/min)'], sous: [5, 4],
+  courbes: [{ pts: [[250, 8], [210, 6.8], [176, 5.1], [125, 3.6], [89, 2.7], [62, 1.9], [43, 1.2]], coul: ENCRE }, { f: x => .031 * x, coul: COUL.R, ep: 1.8 }],
+  aria: 'Vitesse de disparition en fonction de la concentration : points alignés sur une droite passant par l\'origine' });
+// méthode 2 : ln([R]/[R]₀) en fonction de t (ex. 17) : droite passant par l'origine, de coefficient directeur −k
+const m17 = [[0, 104], [3, 90], [6, 78], [10, 64], [13, 54], [18, 42], [26, 27], [31, 21], [40, 11]].map(([t, y]) => [t, Math.log(y / 104)]);
+const fig2 = graphe({ x: [0, 40, 5, 't (h)'], y: [-2.5, 0, .5, 'ln([R]/[R]_0)'], sous: [5, 5], fmtY: v => fmt(+v.toFixed(1)),
+  courbes: [{ pts: m17, coul: ENCRE }, { f: t => -.055 * t, coul: COUL.R, ep: 1.8 }],
+  aria: 'ln de la concentration relative en fonction du temps : points alignés sur une droite décroissante passant par l\'origine' });
+// méthode 3 : deux concentrations initiales, même t½ (ex. 14)
+const fig3 = graphe({ x: [0, 80, 10, 't (min)'], y: [0, .25, .05, '[R] (mol/L)'], sous: [2, 5], fmtY: v => fmt(+v.toFixed(2)),
+  courbes: [{ f: t => .20 * Math.pow(2, -t / 20), coul: COUL.R }, { f: t => .10 * Math.pow(2, -t / 20), coul: COUL.B }],
+  traits: [{ x1: 0, y1: .10, x2: 20, y2: .10, coul: COUL.repere, tirets: true }, { x1: 0, y1: .05, x2: 20, y2: .05, coul: COUL.repere, tirets: true }, { x1: 20, y1: .10, x2: 20, y2: 0, coul: COUL.repere, tirets: true }],
+  textes: [{ x: 4, y: .2 * Math.pow(2, -.2), t: 'A', coul: COUL.R, dx: 4, dy: -6 }, { x: 4, y: .1 * Math.pow(2, -.2), t: 'B', coul: COUL.B, dx: 4, dy: 16 }],
+  aria: 'Deux expériences : A part de 0,20 et B de 0,10 mol/L ; chacune atteint la moitié de sa valeur initiale à 20 min' });
+
 document.getElementById('fiche').innerHTML = `
   <div class="er-card"><span class="er-badge">MODULE 3 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Loi de vitesse d'ordre 1</h2></div>
 
@@ -27,17 +44,35 @@ document.getElementById('fiche').innerHTML = `
     <h3 class="cours-titre">Loi de vitesse d'ordre 1</h3>
     <div class="cle"><p class="som-formule">v<sub>disp</sub>(R) = k ${R}</p>
       <p>Ordre 1 par rapport à R : les autres réactifs en large excès, la vitesse de disparition de R est proportionnelle à sa concentration. k : constante de vitesse (s<sup>−1</sup>, min<sup>−1</sup>…), elle dépend de la température.</p></div>
-    <div class="cle"><p><b>Trois méthodes pour le reconnaître :</b></p>
-      <p>1. v<sub>disp</sub> = f(${R}) : droite passant par l'origine, de coefficient directeur k ;</p>
-      <p>2. ln(${R} / ${R0}) = f(t) : droite passant par l'origine, de coefficient directeur −k ;</p>
-      <p>3. ${T12} ne dépend pas de ${R0}.</p></div>
+
+    <h3 class="cours-titre">Trois méthodes pour reconnaître l'ordre 1</h3>
+    <div class="cle"><p><b class="cle-titre">Méthode 1 : v<sub>disp</sub> proportionnelle à ${R}</b></p>
+      <p>On détermine v<sub>disp</sub> à plusieurs dates (tangentes), puis on trace v<sub>disp</sub> en fonction de ${R}.</p>
+      <p>Ordre 1 : les points sont alignés sur une <b>droite passant par l'origine</b>.</p>
+      <p>Son coefficient directeur est k.</p>
+      ${fig1}</div>
+    <div class="cle"><p><b class="cle-titre">Méthode 2 : la méthode du ln</b></p>
+      <p>Pour l'ordre 1, ${R} suit une loi exponentielle (formule donnée) : ${R} = ${R0} e<sup>−kt</sup>.</p>
+      <p>On trace ln(${R} / ${R0}) en fonction de t.</p>
+      <p>Ordre 1 : les points sont alignés sur une <b>droite passant par l'origine</b>.</p>
+      <p>Son coefficient directeur est −k.</p>
+      ${fig2}</div>
+    <div class="cle"><p><b class="cle-titre">Méthode 3 : ${T12} ne dépend pas de ${R0}</b></p>
+      <p>On réalise deux expériences avec des concentrations initiales différentes.</p>
+      <p>Ordre 1 : on trouve le <b>même temps de demi-réaction</b>.</p>
+      ${fig3}</div>
   </section>
 
   <section class="er-card" id="equation">
     <h3 class="cours-titre">Équation différentielle</h3>
-    <div class="cle"><p class="som-formule">${dd(R)} = −k ${R}</p><p class="som-formule">${R}(t) = ${R0} e<sup>−kt</sup></p>
-      <p>Même mathématique que la décharge d'un condensateur (τ = 1/k) et la décroissance radioactive.</p></div>
-    <div class="cle"><p class="som-formule">ln(${fr(R, R0)}) = −k t</p><p class="som-formule">${T12} = ${fr('ln 2', 'k')}</p></div>
+    <div class="cle"><p><b>Aucune formule à retenir</b> : elles sont données dans les exercices. Il faut comprendre les méthodes et savoir les refaire.</p>
+      <p>Pour l'ordre 1 : ${dd(R)} = −k ${R}, de solution ${R}(t) = ${R0} e<sup>−kt</sup>. Même mathématique que la décharge d'un condensateur et la décroissance radioactive.</p></div>
+    <div class="cle"><p><b class="cle-titre">1. Vérifier qu'une fonction est solution</b></p>
+      <ul class="er-liste"><li>on dérive la fonction proposée ;</li><li>on remplace dans l'équation différentielle : les deux membres doivent être égaux ;</li><li>on vérifie la valeur à t = 0 (${R} = ${R0}).</li></ul></div>
+    <div class="cle"><p><b class="cle-titre">2. Passer au ln</b></p>
+      <ul class="er-liste"><li>on isole l'exponentielle : on divise les deux membres par ${R0} ;</li><li>on applique ln aux deux membres (ln e<sup>x</sup> = x) ;</li><li>on obtient ln(${R} / ${R0}) en fonction de t : une droite de coefficient directeur −k.</li></ul></div>
+    <div class="cle"><p><b class="cle-titre">3. Trouver ${T12}</b></p>
+      <ul class="er-liste"><li>à t = ${T12}, ${R} = ${R0} / 2 ;</li><li>on remplace dans la solution, puis on passe au ln ;</li><li>on isole ${T12} : il ne dépend que de k, pas de ${R0}.</li></ul></div>
     ${CCH.courbeCours({ type: 'R', asymptote: true, demi: true, aria: 'Concentration du réactif en fonction du temps : exponentielle décroissante' })}
   </section>
 

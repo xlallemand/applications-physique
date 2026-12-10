@@ -686,3 +686,18 @@ sub, sup { font-size: .7em; line-height: 0; }
   .cch-lc .cch-bande { font-size: .74rem; }
 }
 .cch-sim-panneau a { color: var(--accent-ink); font-weight: 700; }
+
+/* animations des cours (anim-1a.js) */
+.cch-anim { margin: 10px 0 4px; }
+.cch-anim-svg { display: block; width: 100%; height: auto; margin: 0 auto; }
+.cch-anim-svg text { font-family: var(--font-sans); }
+.cch-anim-duo { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; }
+.cch-anim-duo .cch-anim-svg { flex: 1 1 200px; max-width: 280px; margin: 0; }
+.cch-anim-chrono { text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); margin: 6px 0 0 !important; }
+.cch-anim-msg { text-align: center; font-weight: 600; color: var(--ink-2); min-height: 1.4em; margin: 6px 0 0 !important; }
+.cch-anim-msg:empty { display: none; }
+.cch-anim-act { justify-content: center; margin-top: 8px; }
+.cch-lc-liste button.cch-lc-fait b::after { content: ' ✓'; color: var(--success-text); }
+.cch-lc-mes { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.cch-lc-mes:last-of-type { border-bottom: none; }
+.cch-classif { margin: 4px 0 6px; }

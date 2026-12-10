@@ -12,6 +12,7 @@
 <script src="../../assets/sommaire.js"></script>
 <script src="cch.js"></script>
 <script src="figures.js"></script>
+<script src="anim-1a.js"></script>
 <script src="../../assets/cours.js"></script>
 </head>
 <body>
@@ -28,8 +29,9 @@
 <script>
 /* ============================================================
    Cours 1a : réactions lentes et rapides, suivi temporel.
-   1. Rapide : pas d'état intermédiaire visible (permanganate + thiosulfate, équation avec les deux couples) ;
-      lente : suivie à l'œil ou avec un appareil (« coucher de Soleil ») ; « À toi » : classer des transformations.
+   1. Rapide : pas d'état intermédiaire visible (permanganate + thiosulfate, équation avec les deux couples,
+      animation de la décoloration immédiate) ; lente : suivie à l'œil ou avec un appareil (« coucher de Soleil »,
+      animation vue de côté et vue de dessus, la croix disparaît : anim-1a.js) ; « À toi » : classer des transformations.
    2. Suivi temporel : courbe x(t) qui tend vers x_f ; doser à des dates connues ou mesurer avec un capteur
       (deux conditions) ; pression, absorbance (A = k c), conductivité (Kohlrausch) ;
       « À toi » : choisir le capteur adapté à trois transformations, condition du temps de réponse.
@@ -49,9 +51,11 @@ function etape1(c_) {
     ${exemple(`<p><b>Rapide.</b> On verse une solution violette de permanganate de potassium dans une solution de thiosulfate de sodium : la décoloration est immédiate. Couples MnO<sub>4</sub><sup>−</sup>/Mn<sup>2+</sup> et S<sub>4</sub>O<sub>6</sub><sup>2−</sup>/S<sub>2</sub>O<sub>3</sub><sup>2−</sup> :</p>
       ${demo(['MnO<sub>4</sub><sup>−</sup> + 8 H<sup>+</sup> + 5 e<sup>−</sup> = Mn<sup>2+</sup> + 4 H<sub>2</sub>O   (× 2)', '2 S<sub>2</sub>O<sub>3</sub><sup>2−</sup> = S<sub>4</sub>O<sub>6</sub><sup>2−</sup> + 2 e<sup>−</sup>   (× 5)',
         `${c('2 MnO<sub>4</sub><sup>−</sup> + 16 H<sup>+</sup> + 10 S<sub>2</sub>O<sub>3</sub><sup>2−</sup> → 2 Mn<sup>2+</sup> + 8 H<sub>2</sub>O + 5 S<sub>4</sub>O<sub>6</sub><sup>2−</sup>')}`])}
+      ${CCH.animPermanganate()}
       <p><b>Lente.</b> Réaction du « coucher de Soleil » entre les ions thiosulfate et les ions oxonium :</p>
       ${demo([`${c('3 S<sub>2</sub>O<sub>3</sub><sup>2−</sup> + 2 H<sub>3</sub>O<sup>+</sup> → 2 SO<sub>4</sub><sup>2−</sup> + 4 S + 3 H<sub>2</sub>O')}`])}
-      <p>Le soufre S, solide, se forme peu à peu et opacifie la solution : une croix tracée sous le bécher disparaît au bout de quelques minutes. La durée mesurée jusqu'à la disparition de la croix permet de comparer des expériences.</p>`)}`);
+      <p>Le soufre S, solide, se forme peu à peu et opacifie la solution : une croix tracée sous le bécher disparaît au bout de quelques minutes. La durée mesurée jusqu'à la disparition de la croix permet de comparer des expériences.</p>
+      ${CCH.animCoucher()}`)}`);
   const L = [
     { id: 'expl', label: 'Explosion d\'un mélange de dihydrogène et de dioxygène', bonne: 'rap' },
     { id: 'rouille', label: 'Formation de la rouille sur un clou', bonne: 'lent' },
