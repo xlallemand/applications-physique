@@ -122,7 +122,7 @@
         lect.push(`Tangente${NB}: M<sub>1</sub>(${nombre(A[0])}${NB};${NB}${nombre(A[1])}) et M<sub>2</sub>(${nombre(B[0])}${NB};${NB}${nombre(B[1])})`);
       }
       svg.innerHTML = g;
-      $('lectures').innerHTML = lect.length ? lect.map(s => `<span>${s}</span>`).join('') : '<span>Coche un outil dans l\'onglet « Outils ».</span>';
+      $('lectures').innerHTML = lect.length ? lect.map(s => `<span>${s}</span>`).join('') : '<span>Coche un outil dans l\'onglet « Outils ».</span>';
     }
     // date où la courbe vaut y (courbe monotone : dichotomie)
     function intersection(y) {
@@ -183,9 +183,9 @@
       ch.input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); go(); } });
     }
     const D = CCH.defis($('zoneDefis'), [
-      { t: '<b>Asymptote.</b> Coche l\'outil « Asymptote » et place la droite sur la valeur finale de la courbe.',
+      { t: '<b>Asymptote.</b> Coche l\'outil « Asymptote » et place la droite sur la valeur finale de la courbe.',
         ok: () => st.outils.asy && Math.abs(st.asy - CCH.finale(st.c)) <= .02 * ech(st.c) },
-      { t: '<b>Moitié.</b> Place la droite de la moitié à mi-chemin entre la valeur initiale et la valeur finale (pour un produit formé à partir de 0 : la moitié de la valeur finale).',
+      { t: '<b>Moitié.</b> Place la droite de la moitié à mi-chemin entre la valeur initiale et la valeur finale (pour un produit formé à partir de 0 : la moitié de la valeur finale).',
         ok: () => st.outils.moi && Math.abs(st.moi - cible(st.c)) <= .02 * ech(st.c) },
       { t: '<b>Temps de demi-réaction.</b> Lis t<sub>1/2</sub> sur l\'axe des temps, au pied des tirets du report.',
         ok: () => st.t12 != null },
@@ -196,7 +196,7 @@
       { t: '<b>Conversion.</b> Sur une courbe d\'absorbance ou de conductivité, convertis la mesure (formule dans la présentation de la courbe).',
         ok: () => st.conv != null },
     ], {
-      bilan: 'Tous les défis sont réussis : asymptote, moitié, t<sub>1/2</sub>, tangente, vitesse volumique, conversion.',
+      bilan: 'Tous les défis sont réussis : asymptote, moitié, t<sub>1/2</sub>, tangente, vitesse volumique, conversion.',
       apres: (i, zt) => {
         const c = st.c;
         if (!c) return;
@@ -205,15 +205,15 @@
           if (ok) { st.t12 = v; C_.message(`Oui${NB}: t<sub>1/2</sub>${NB}≈${NB}${fmt(c.t12)}${NB}${c.ut} pour cette courbe (ex.${NB}${c.ex}).`, 'ok'); verifier(); }
           else C_.message('Pas tout à fait. Place la droite de la moitié à mi-chemin entre la valeur initiale et la valeur finale, puis lis la date au pied des tirets.', 'refus');
         });
-        if (i === 3) zt.insertAdjacentHTML('beforeend', concentration(c) ? `<p class="cch-p">Date demandée pour cette courbe${NB}: <b>t${NB}=${NB}${fmt(c.tTan)}${NB}${c.ut}</b>.</p>` : '<p class="cch-p">Choisis une courbe de concentration (onglet « Courbes »).</p>');
+        if (i === 3) zt.insertAdjacentHTML('beforeend', concentration(c) ? `<p class="cch-p">Date demandée pour cette courbe${NB}: <b>t${NB}=${NB}${fmt(c.tTan)}${NB}${c.ut}</b>.</p>` : '<p class="cch-p">Choisis une courbe de concentration (onglet « Courbes »).</p>');
         if (i === 4) {
-          if (!concentration(c)) { zt.insertAdjacentHTML('beforeend', '<p class="cch-p">Choisis une courbe de concentration (onglet « Courbes »).</p>'); return; }
+          if (!concentration(c)) { zt.insertAdjacentHTML('beforeend', '<p class="cch-p">Choisis une courbe de concentration (onglet « Courbes »).</p>'); return; }
           champDefi(zt, 'v', `v<sub>${c.type === 'P' ? 'app' : 'disp'}</sub>(${fmt(c.tTan)}${NB}${c.ut})${NB}=`, uv(c), v => {
             if (!tanOk()) { C_.message(`Place d'abord la tangente à t${NB}=${NB}${fmt(c.tTan)}${NB}${c.ut} (défi «${NB}Tangente${NB}»).`, 'refus'); return; }
             const pente = st.tan.pente, attendu = c.type === 'P' ? pente : -pente;
             if (Math.abs(v - attendu) <= .04 * Math.abs(attendu)) { st.v = v; C_.message(`Juste${NB}: ${c.type === 'P' ? 'v<sub>app</sub> = coefficient directeur' : 'v<sub>disp</sub> = − coefficient directeur (positive)'}${NB}≈${NB}${nombre(attendu)}${NB}${uv(c)}.`, 'ok'); verifier(); }
-            else if (Math.abs(v + attendu) <= .04 * Math.abs(attendu)) C_.message('Attention au signe : une vitesse volumique de disparition est positive, v<sub>disp</sub> = −d[R]/dt.', 'refus');
-            else C_.message('Calcule le coefficient directeur de ta tangente avec ses deux points M<sub>1</sub> et M<sub>2</sub> (affichés sous le graphique) : (y<sub>2</sub> − y<sub>1</sub>) / (t<sub>2</sub> − t<sub>1</sub>).', 'refus');
+            else if (Math.abs(v + attendu) <= .04 * Math.abs(attendu)) C_.message('Attention au signe : une vitesse volumique de disparition est positive, v<sub>disp</sub> = −d[R]/dt.', 'refus');
+            else C_.message('Calcule le coefficient directeur de ta tangente avec ses deux points M<sub>1</sub> et M<sub>2</sub> (affichés sous le graphique) : (y<sub>2</sub> − y<sub>1</sub>) / (t<sub>2</sub> − t<sub>1</sub>).', 'refus');
           }, true);
         }
         if (i === 5) {

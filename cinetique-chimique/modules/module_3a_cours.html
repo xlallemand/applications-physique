@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 3 : loi de vitesse d'ordre 1 — Cinétique chimique</title>
+<title>Module 3 : loi de vitesse d'ordre 1 — Cinétique chimique</title>
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
 <link rel="stylesheet" href="cch.css">
@@ -21,7 +21,7 @@
   <div class="er-card">
     <span class="er-badge">MODULE 3 · COURS 1 / 2</span>
     <h2 class="er-titre">Loi de vitesse d'ordre 1</h2>
-    <p class="er-contexte">Pour beaucoup de transformations, la vitesse de disparition d'un réactif est <b>proportionnelle à sa concentration</b> : on dit qu'elle suit une loi de vitesse d'ordre 1. Trois méthodes permettent de le reconnaître.</p>
+    <p class="er-contexte">Pour beaucoup de transformations, la vitesse de disparition d'un réactif est <b>proportionnelle à sa concentration</b> : on dit qu'elle suit une loi de vitesse d'ordre 1. Trois méthodes permettent de le reconnaître.</p>
   </div>
   <div id="etapes"></div>
 </div>
@@ -45,14 +45,14 @@ const R = '[R]', R0 = '[R]<sub>0</sub>';
 function etape1(c_) {
   const carte = c_.carte('1. Définition');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p>Une transformation suit une <b>loi de vitesse d'ordre 1</b> par rapport au réactif R si, les autres réactifs étant en <b>large excès</b>, la vitesse volumique de disparition de R est <b>proportionnelle</b> à sa concentration :</p>
+      <div class="cle"><p>Une transformation suit une <b>loi de vitesse d'ordre 1</b> par rapport au réactif R si, les autres réactifs étant en <b>large excès</b>, la vitesse volumique de disparition de R est <b>proportionnelle</b> à sa concentration :</p>
         <p class="crs-formule">v<sub>disp</sub>(R) = k ${R}</p>
-        <p>k est la <b>constante de vitesse</b> (en s<sup>−1</sup>, min<sup>−1</sup>, h<sup>−1</sup>…) ; elle dépend de la température.</p></div>
-      <p>Pourquoi les autres réactifs en large excès ? Leurs concentrations restent alors presque constantes : seule celle de R change la vitesse. (Hors programme : on écrit plus généralement v = k [R<sub>1</sub>]<sup>q<sub>1</sub></sup> [R<sub>2</sub>]<sup>q<sub>2</sub></sup>.)</p>
+        <p>k est la <b>constante de vitesse</b> (en s<sup>−1</sup>, min<sup>−1</sup>, h<sup>−1</sup>…) ; elle dépend de la température.</p></div>
+      <p>Pourquoi les autres réactifs en large excès ? Leurs concentrations restent alors presque constantes : seule celle de R change la vitesse. (Hors programme : on écrit plus généralement v = k [R<sub>1</sub>]<sup>q<sub>1</sub></sup> [R<sub>2</sub>]<sup>q<sub>2</sub></sup>.)</p>
     </div>
-    ${exemple(`<p>CO + Cl<sub>2</sub> → COCl<sub>2</sub>, avec le dichlore en large excès. On mesure :</p>
+    ${exemple(`<p>CO + Cl<sub>2</sub> → COCl<sub>2</sub>, avec le dichlore en large excès. On mesure :</p>
       <table class="cch-tableau-v" style="max-width:420px"><tr><th>[CO] (mmol·L<sup>−1</sup>)</th><td>10</td><td>20</td><td>40</td></tr><tr><th>v<sub>disp</sub>(CO) (mmol·L<sup>−1</sup>·s<sup>−1</sup>)</th><td>0,50</td><td>1,0</td><td>2,0</td></tr></table>
-      ${demo(['> quand [CO] double, la vitesse double : elles sont proportionnelles.', `k = ${fr('v<sub>disp</sub>(CO)', '[CO]')}`, `= ${fr('0,50', '10')}`, `= ${c('0,050 s<sup>−1</sup>')}`, '> la transformation est d\'ordre 1 par rapport à CO.'])}`)}`);
+      ${demo(['> quand [CO] double, la vitesse double : elles sont proportionnelles.', `k = ${fr('v<sub>disp</sub>(CO)', '[CO]')}`, `= ${fr('0,50', '10')}`, `= ${c('0,050 s<sup>−1</sup>')}`, '> la transformation est d\'ordre 1 par rapport à CO.'])}`)}`);
   const cas = hasard([
     { c: [5, 10, 20], v: [.15, .30, .60], ordre: 'oui' },
     { c: [5, 10, 20], v: [.10, .40, 1.6], ordre: 'non' },
@@ -60,13 +60,13 @@ function etape1(c_) {
     { c: [8, 16, 32], v: [.20, .40, .90], ordre: 'non' },
   ]);
   const k = cas.v[0] / cas.c[0];
-  const parties = [{ type: 'choix', q: 'La vitesse est-elle proportionnelle à la concentration du réactif (ordre 1) ?', melanger: false, options: [o('oui', 'oui'), o('non', 'non')], bonne: cas.ordre,
-    indice: 'Calcule v / [R] pour chaque colonne : est-ce toujours le même nombre ?',
-    solution: `<p>v / [R] : ${cas.c.map((x, i) => fmt(+(cas.v[i] / x).toFixed(4))).join(' ; ')} : ${cas.ordre === 'oui' ? 'toujours le même : proportionnelles, ordre 1.' : 'pas constant : ce n\'est pas l\'ordre 1.'}</p>` }];
+  const parties = [{ type: 'choix', q: 'La vitesse est-elle proportionnelle à la concentration du réactif (ordre 1) ?', melanger: false, options: [o('oui', 'oui'), o('non', 'non')], bonne: cas.ordre,
+    indice: 'Calcule v / [R] pour chaque colonne : est-ce toujours le même nombre ?',
+    solution: `<p>v / [R] : ${cas.c.map((x, i) => fmt(+(cas.v[i] / x).toFixed(4))).join(' ; ')} : ${cas.ordre === 'oui' ? 'toujours le même : proportionnelles, ordre 1.' : 'pas constant : ce n\'est pas l\'ordre 1.'}</p>` }];
   if (cas.ordre === 'oui') parties.push({ type: 'nombre', q: 'Calcule la constante de vitesse k.', label: 'k =', valeur: k, rel: .02, unite: 's<sup>−1</sup>' + CALC, signe: false,
     diag: v => (Math.abs(v - 1 / k) < .03 / k ? 'k = v / [R], pas [R] / v.' : 'k = v / [R].'), solution: demo([`k = ${fr('v', R)}`, `= ${fr(fmt(cas.v[0]), fmt(cas.c[0]))}`, `= ${fmt(+k.toFixed(4))} s<sup>−1</sup>`]) });
   c_.aToi(carte, [
-    { titre: 'Ordre 1 ?', enonce: `<p>Le second réactif est en large excès. On mesure :</p>
+    { titre: 'Ordre 1 ?', enonce: `<p>Le second réactif est en large excès. On mesure :</p>
         <table class="cch-tableau-v" style="max-width:420px"><tr><th>[R] (mmol·L<sup>−1</sup>)</th>${cas.c.map(x => `<td>${fmt(x)}</td>`).join('')}</tr><tr><th>v<sub>disp</sub> (mmol·L<sup>−1</sup>·s<sup>−1</sup>)</th>${cas.v.map(x => `<td>${fmt(x)}</td>`).join('')}</tr></table>`,
       parties },
   ]);
@@ -89,44 +89,44 @@ function etape2(c_) {
     courbes: [{ f: t => .20 * Math.pow(2, -t / 20), coul: COUL.R }, { f: t => .10 * Math.pow(2, -t / 20), coul: COUL.B }],
     traits: [{ x1: 0, y1: .10, x2: 20, y2: .10, coul: COUL.repere, tirets: true }, { x1: 0, y1: .05, x2: 20, y2: .05, coul: COUL.repere, tirets: true }, { x1: 20, y1: .10, x2: 20, y2: 0, coul: COUL.repere, tirets: true }],
     textes: [{ x: 4, y: .2 * Math.pow(2, -.2), t: 'A', coul: COUL.R, dx: 4, dy: -6 }, { x: 4, y: .1 * Math.pow(2, -.2), t: 'B', coul: COUL.B, dx: 4, dy: 16 }],
-    aria: 'Deux expériences : A part de 0,20 et B de 0,10 mol/L ; chacune atteint la moitié de sa valeur initiale à 20 min' }));
+    aria: 'Deux expériences : A part de 0,20 et B de 0,10 mol/L ; chacune atteint la moitié de sa valeur initiale à 20 min' }));
   const ex15 = CCH.fig(W => CCH.graphe(W, { x: [0, 300, 50, '[N_2O_5] (mmol/L)'], y: [0, 10, 2, 'v (mmol/L/min)'], sous: [5, 4], ratio: .55, largeur: 520,
     courbes: [{ pts: [[250, 8], [210, 6.8], [176, 5.1], [125, 3.6], [89, 2.7], [62, 1.9], [43, 1.2]], coul: CCH.ENCRE }, { f: x => .031 * x, coul: COUL.R, ep: 1.8 }],
-    aria: 'Vitesse de disparition de N2O5 en fonction de sa concentration : points alignés sur une droite passant par l\'origine' }));
-  const g17 = grapheLn(CCH.COURBES.find(x => x.id === 'ex17'), { aria: 'ln([RBr]/[RBr]0) en fonction du temps : droite décroissante passant par l\'origine' });
+    aria: 'Vitesse de disparition de N2O5 en fonction de sa concentration : points alignés sur une droite passant par l\'origine' }));
+  const g17 = grapheLn(CCH.COURBES.find(x => x.id === 'ex17'), { aria: 'ln([RBr]/[RBr]0) en fonction du temps : droite décroissante passant par l\'origine' });
   c_.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p><b>Méthode 1.</b> On trace v<sub>disp</sub> en fonction de ${R} : c'est une <b>droite passant par l'origine</b> (de coefficient directeur k).</p></div>
-      <p>Ex. 15 : décomposition de N<sub>2</sub>O<sub>5</sub>.</p>${ex15}
-      <div class="cle"><p><b>Méthode 2.</b> On trace ln(${R} / ${R0}) en fonction de t : c'est une <b>droite passant par l'origine, de coefficient directeur −k</b>. (Elle vient de ${R} = ${R0} e<sup>−kt</sup> : voir le cours suivant.)</p></div>
-      <p>Ex. 17 : hydrolyse du 2-bromo-2-méthylpropane (en heures).</p>${g17.html}
-      <div class="cle"><p><b>Méthode 3.</b> Le temps de demi-réaction <b>ne dépend pas de la concentration initiale</b> ${R0} : avec ${R0} deux fois plus petite, ${T12} est le même.</p></div>
+      <div class="cle"><p><b>Méthode 1.</b> On trace v<sub>disp</sub> en fonction de ${R} : c'est une <b>droite passant par l'origine</b> (de coefficient directeur k).</p></div>
+      <p>Ex. 15 : décomposition de N<sub>2</sub>O<sub>5</sub>.</p>${ex15}
+      <div class="cle"><p><b>Méthode 2.</b> On trace ln(${R} / ${R0}) en fonction de t : c'est une <b>droite passant par l'origine, de coefficient directeur −k</b>. (Elle vient de ${R} = ${R0} e<sup>−kt</sup> : voir le cours suivant.)</p></div>
+      <p>Ex. 17 : hydrolyse du 2-bromo-2-méthylpropane (en heures).</p>${g17.html}
+      <div class="cle"><p><b>Méthode 3.</b> Le temps de demi-réaction <b>ne dépend pas de la concentration initiale</b> ${R0} : avec ${R0} deux fois plus petite, ${T12} est le même.</p></div>
     </div>
-    ${exemple(`<p>Ex. 14 : deux expériences avec des concentrations initiales différentes en arsenic(III), l'eau oxygénée en large excès.</p>${ex14}
-      ${demo(['> expérience A : de 0,20 à 0,10 mol·L<sup>−1</sup> en 20 min ; expérience B : de 0,10 à 0,05 mol·L<sup>−1</sup> en 20 min.', `${T12} = 20 min dans les deux cas : il ne dépend pas de ${R0}.`, `${c('ordre 1')} par rapport à l'arsenic(III).`])}`)}`);
-  const ex = CCH.COURBES.find(x => x.id === hasard(['ex12', 'ex18'])), g = grapheLn(ex, { aria: 'ln de la concentration relative en fonction du temps : droite' });
+    ${exemple(`<p>Ex. 14 : deux expériences avec des concentrations initiales différentes en arsenic(III), l'eau oxygénée en large excès.</p>${ex14}
+      ${demo(['> expérience A : de 0,20 à 0,10 mol·L<sup>−1</sup> en 20 min ; expérience B : de 0,10 à 0,05 mol·L<sup>−1</sup> en 20 min.', `${T12} = 20 min dans les deux cas : il ne dépend pas de ${R0}.`, `${c('ordre 1')} par rapport à l'arsenic(III).`])}`)}`);
+  const ex = CCH.COURBES.find(x => x.id === hasard(['ex12', 'ex18'])), g = grapheLn(ex, { aria: 'ln de la concentration relative en fonction du temps : droite' });
   const k = -g.pente;
   const [t1, t2, b] = hasard([[12, 12, 'oui'], [8, 16, 'non'], [30, 30, 'oui'], [20, 10, 'non']]);
   c_.aToi(carte, [
-    { titre: 'Détermine k', enonce: `<p>Ex. ${ex.ex} : décomposition de N<sub>2</sub>O<sub>5</sub>. On a tracé ln([N<sub>2</sub>O<sub>5</sub>] / [N<sub>2</sub>O<sub>5</sub>]<sub>0</sub>) en fonction du temps, et la droite qui passe au plus près des points.</p>${g.html}`,
+    { titre: 'Détermine k', enonce: `<p>Ex. ${ex.ex} : décomposition de N<sub>2</sub>O<sub>5</sub>. On a tracé ln([N<sub>2</sub>O<sub>5</sub>] / [N<sub>2</sub>O<sub>5</sub>]<sub>0</sub>) en fonction du temps, et la droite qui passe au plus près des points.</p>${g.html}`,
       parties: [{ type: 'nombre', q: 'Lis le coefficient directeur de la droite, puis donne la constante de vitesse k.', label: 'k ≈', valeur: k, rel: .07, unite: 'min<sup>−1</sup>' + CALC,
-        diag: v => (Math.abs(v + k) < .07 * k ? 'Le coefficient directeur vaut −k : k est positive.' : 'Prends un point de la droite loin de l\'origine : coefficient directeur = ln(…) / t ; k = − coefficient directeur.'),
-        solution: demo([`> un point de la droite : t = ${fmt(ex.x[1])} min, ln(…) ≈ ${fmt(+(g.pente * ex.x[1]).toFixed(2))}`, `coefficient directeur ≈ ${fr(fmt(+(g.pente * ex.x[1]).toFixed(2)), fmt(ex.x[1]))} ≈ ${fmt(+g.pente.toFixed(4))} min<sup>−1</sup>`, `k ≈ ${fmt(+k.toPrecision(2))} min<sup>−1</sup>`]) }] },
+        diag: v => (Math.abs(v + k) < .07 * k ? 'Le coefficient directeur vaut −k : k est positive.' : 'Prends un point de la droite loin de l\'origine : coefficient directeur = ln(…) / t ; k = − coefficient directeur.'),
+        solution: demo([`> un point de la droite : t = ${fmt(ex.x[1])} min, ln(…) ≈ ${fmt(+(g.pente * ex.x[1]).toFixed(2))}`, `coefficient directeur ≈ ${fr(fmt(+(g.pente * ex.x[1]).toFixed(2)), fmt(ex.x[1]))} ≈ ${fmt(+g.pente.toFixed(4))} min<sup>−1</sup>`, `k ≈ ${fmt(+k.toPrecision(2))} min<sup>−1</sup>`]) }] },
     { titre: 'Méthode 3', enonce: `<p>On réalise la même transformation avec deux concentrations initiales du réactif R, l'une double de l'autre. On mesure ${T12} = ${t1} min et ${T12} = ${t2} min.</p>`,
-      parties: [{ type: 'choix', q: 'La transformation est-elle d\'ordre 1 par rapport à R ?', melanger: false, options: [o('oui', 'oui'), o('non', 'non')], bonne: b,
+      parties: [{ type: 'choix', q: 'La transformation est-elle d\'ordre 1 par rapport à R ?', melanger: false, options: [o('oui', 'oui'), o('non', 'non')], bonne: b,
         indice: `Pour l'ordre 1, ${T12} ne dépend pas de la concentration initiale.`,
-        solution: `<p>${b === 'oui' ? `Même ${T12} : il ne dépend pas de ${R0}, ordre 1.` : `${T12} change avec ${R0} : ce n'est pas l'ordre 1.`}</p>` }] },
+        solution: `<p>${b === 'oui' ? `Même ${T12} : il ne dépend pas de ${R0}, ordre 1.` : `${T12} change avec ${R0} : ce n'est pas l'ordre 1.`}</p>` }] },
   ], 'Ce qu\'il faut retenir →');
   return carte;
 }
 
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p class="crs-formule">v<sub>disp</sub>(R) = k ${R}</p><p>Ordre 1 par rapport à R (autres réactifs en large excès) ; k : constante de vitesse (s<sup>−1</sup>).</p></div>
-    <div class="cle"><p><b>Le reconnaître :</b></p>
-      <p>1. v<sub>disp</sub> = f(${R}) : droite passant par l'origine ;</p>
-      <p>2. ln(${R} / ${R0}) = f(t) : droite passant par l'origine, de coefficient directeur −k ;</p>
+  c_.ajouter(carte, `<div class="cle"><p class="crs-formule">v<sub>disp</sub>(R) = k ${R}</p><p>Ordre 1 par rapport à R (autres réactifs en large excès) ; k : constante de vitesse (s<sup>−1</sup>).</p></div>
+    <div class="cle"><p><b>Le reconnaître :</b></p>
+      <p>1. v<sub>disp</sub> = f(${R}) : droite passant par l'origine ;</p>
+      <p>2. ln(${R} / ${R0}) = f(t) : droite passant par l'origine, de coefficient directeur −k ;</p>
       <p>3. ${T12} indépendant de ${R0}.</p></div>
-    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3b_cours.html">Cours : équation différentielle →</a>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3b_cours.html">Cours : équation différentielle →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html">Fiche récapitulative</a></div>`);
   return carte;
 }

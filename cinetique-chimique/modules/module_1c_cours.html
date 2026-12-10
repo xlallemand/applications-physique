@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 1 : interprétation microscopique — Cinétique chimique</title>
+<title>Module 1 : interprétation microscopique — Cinétique chimique</title>
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
 <link rel="stylesheet" href="cch.css">
@@ -20,7 +20,7 @@
   <div class="er-card">
     <span class="er-badge">MODULE 1 · COURS 3 / 4</span>
     <h2 class="er-titre">Interprétation microscopique</h2>
-    <p class="er-contexte">Pourquoi la température et les concentrations changent-elles la vitesse d'une transformation ? Il faut regarder ce qui se passe à l'échelle des entités (molécules, ions) : elles s'agitent et se heurtent.</p>
+    <p class="er-contexte">Pourquoi la température et les concentrations changent-elles la vitesse d'une transformation ? Il faut regarder ce qui se passe à l'échelle des entités (molécules, ions) : elles s'agitent et se heurtent.</p>
   </div>
   <div id="etapes"></div>
 </div>
@@ -50,25 +50,25 @@ function schemaChoc() {
   g += t(10, 112, 'Choc non efficace (énergie insuffisante)', 'start');
   g += boule(40, 142, 13, COUL.R) + boule(118, 142, 10, COUL.B) + CCH.fl(56, 142, 70, 142, ENCRE, { ep: 1.4 }) + CCH.fl(104, 142, 92, 142, ENCRE, { ep: 1.4 });
   g += CCH.fl(150, 142, 190, 142, ENCRE2, { ep: 1.6 }) + boule(214, 142, 13, COUL.R) + boule(262, 142, 10, COUL.B) + CCH.fl(200, 142, 186, 142, ENCRE, { ep: 1.4 }) + CCH.fl(274, 142, 288, 142, ENCRE, { ep: 1.4 }) + t(238, 170, 'rebond');
-  return CCH.svg(300, 180, g, 'En haut, deux entités rapides se heurtent et forment un produit ; en bas, deux entités lentes se heurtent et rebondissent');
+  return CCH.svg(300, 180, g, 'En haut, deux entités rapides se heurtent et forment un produit ; en bas, deux entités lentes se heurtent et rebondissent');
 }
 
 /* ---------- 1. Chocs efficaces ---------- */
 function etape1(c_) {
   const carte = c_.carte('1. Chocs et chocs efficaces');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <p>Les entités d'un liquide ou d'un gaz sont en mouvement permanent et désordonné : c'est l'<b>agitation thermique</b> (on l'observe au microscope avec le mouvement brownien de petites particules dans l'eau). Leur énergie cinétique moyenne est d'autant plus grande que la température est élevée.</p>
-      <div class="cle"><p>Pour que deux entités réagissent, il faut :</p>
-        <ul class="er-liste"><li>qu'elles se rencontrent : un <b>choc</b> ;</li>
-          <li>que ce choc soit <b>efficace</b> : les entités doivent avoir une énergie suffisante (et une bonne orientation) pour rompre et former des liaisons.</li></ul>
-        <p>La plupart des chocs ne sont pas efficaces : les entités rebondissent sans réagir.</p></div>
+      <p>Les entités d'un liquide ou d'un gaz sont en mouvement permanent et désordonné : c'est l'<b>agitation thermique</b> (on l'observe au microscope avec le mouvement brownien de petites particules dans l'eau). Leur énergie cinétique moyenne est d'autant plus grande que la température est élevée.</p>
+      <div class="cle"><p>Pour que deux entités réagissent, il faut :</p>
+        <ul class="er-liste"><li>qu'elles se rencontrent : un <b>choc</b> ;</li>
+          <li>que ce choc soit <b>efficace</b> : les entités doivent avoir une énergie suffisante (et une bonne orientation) pour rompre et former des liaisons.</li></ul>
+        <p>La plupart des chocs ne sont pas efficaces : les entités rebondissent sans réagir.</p></div>
       ${schemaChoc()}
     </div>
-    ${exemple(`<p>Dans un gaz à 25 °C, chaque molécule subit environ un milliard de chocs par seconde. Si tous étaient efficaces, toutes les transformations seraient explosives :</p>
+    ${exemple(`<p>Dans un gaz à 25 °C, chaque molécule subit environ un milliard de chocs par seconde. Si tous étaient efficaces, toutes les transformations seraient explosives :</p>
       ${demo(['> une transformation lente est une transformation où seule une toute petite proportion des chocs est efficace.'])}`)}`);
   c_.aToi(carte, [
-    { titre: 'Choc et réaction', parties: [{ type: 'choix', q: 'Deux entités de réactifs se heurtent. Réagissent-elles forcément ?', colonne: true,
-      options: [o('non', 'non : seulement si le choc est efficace (énergie suffisante)'), o('oui', 'oui : tout choc forme des produits')], bonne: 'non',
+    { titre: 'Choc et réaction', parties: [{ type: 'choix', q: 'Deux entités de réactifs se heurtent. Réagissent-elles forcément ?', colonne: true,
+      options: [o('non', 'non : seulement si le choc est efficace (énergie suffisante)'), o('oui', 'oui : tout choc forme des produits')], bonne: 'non',
       indices: { oui: 'Si tous les chocs formaient des produits, toutes les transformations seraient instantanées.' },
       solution: '<p>Seuls les chocs efficaces, entre entités d\'énergie suffisante, forment des produits.</p>' }] },
   ]);
@@ -79,38 +79,38 @@ function etape1(c_) {
 function etape2(c_) {
   const carte = c_.carte('2. Interpréter les facteurs cinétiques');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p><b>Concentrations plus grandes</b> : plus d'entités dans le même volume, elles se rencontrent plus souvent : la <b>fréquence des chocs</b> augmente, donc aussi le nombre de chocs efficaces par seconde.</p></div>
-      <div class="cle"><p><b>Température plus élevée</b> : les entités vont plus vite :</p>
-        <ul class="er-liste"><li>elles se rencontrent plus souvent : la <b>fréquence des chocs</b> augmente ;</li>
-          <li>elles ont plus d'énergie : la <b>proportion de chocs efficaces</b> augmente.</li></ul>
-        <p>Les deux effets s'ajoutent : la température a souvent un effet très important.</p></div>
-      <div class="ph-lien-app"><p>Règle la température et les concentrations, et regarde les chocs s'allumer :</p>
-        <span class="er-actions" style="margin:0"><a class="btn-small" href="module_1_simulation.html">Simulateur : chocs efficaces</a></span></div>
+      <div class="cle"><p><b>Concentrations plus grandes</b> : plus d'entités dans le même volume, elles se rencontrent plus souvent : la <b>fréquence des chocs</b> augmente, donc aussi le nombre de chocs efficaces par seconde.</p></div>
+      <div class="cle"><p><b>Température plus élevée</b> : les entités vont plus vite :</p>
+        <ul class="er-liste"><li>elles se rencontrent plus souvent : la <b>fréquence des chocs</b> augmente ;</li>
+          <li>elles ont plus d'énergie : la <b>proportion de chocs efficaces</b> augmente.</li></ul>
+        <p>Les deux effets s'ajoutent : la température a souvent un effet très important.</p></div>
+      <div class="ph-lien-app"><p>Règle la température et les concentrations, et regarde les chocs s'allumer :</p>
+        <span class="er-actions" style="margin:0"><a class="btn-small" href="module_1_simulation.html">Simulateur : chocs efficaces</a></span></div>
     </div>
-    ${exemple(`<p>On dilue le mélange réactionnel (on ajoute du solvant) :</p>
-      ${demo(['> les concentrations diminuent :', 'les entités se rencontrent moins souvent ;', 'la fréquence des chocs diminue ;', `${c('la transformation est plus lente.')}`, '> C\'est un des deux effets de la trempe.'])}`)}`);
+    ${exemple(`<p>On dilue le mélange réactionnel (on ajoute du solvant) :</p>
+      ${demo(['> les concentrations diminuent :', 'les entités se rencontrent moins souvent ;', 'la fréquence des chocs diminue ;', `${c('la transformation est plus lente.')}`, '> C\'est un des deux effets de la trempe.'])}`)}`);
   const L = hasard([['T', 'c', 'Tb'], ['c', 'Tb', 'T'], ['Tb', 'T', 'c']]);
   const LIG = {
-    T: { label: 'On chauffe le mélange : la proportion de chocs efficaces…', bonne: 'aug', ind: 'Plus chaudes, les entités ont plus d\'énergie : plus de chocs dépassent l\'énergie nécessaire.' },
-    c: { label: 'On augmente la concentration d\'un réactif : la proportion de chocs efficaces…', bonne: 'meme', ind: 'La concentration change le nombre de rencontres, pas l\'énergie des entités : la proportion de chocs efficaces ne change pas.' },
-    Tb: { label: 'On refroidit le mélange : la fréquence des chocs…', bonne: 'dim', ind: 'Plus froides, les entités vont moins vite : elles se rencontrent moins souvent.' },
+    T: { label: 'On chauffe le mélange : la proportion de chocs efficaces…', bonne: 'aug', ind: 'Plus chaudes, les entités ont plus d\'énergie : plus de chocs dépassent l\'énergie nécessaire.' },
+    c: { label: 'On augmente la concentration d\'un réactif : la proportion de chocs efficaces…', bonne: 'meme', ind: 'La concentration change le nombre de rencontres, pas l\'énergie des entités : la proportion de chocs efficaces ne change pas.' },
+    Tb: { label: 'On refroidit le mélange : la fréquence des chocs…', bonne: 'dim', ind: 'Plus froides, les entités vont moins vite : elles se rencontrent moins souvent.' },
   };
   c_.aToi(carte, [
     { titre: 'Fréquence et proportion', parties: [CCH.versCours({ type: 'grille', q: 'Pour chaque modification, choisis l\'effet.',
       options: [o('aug', 'augmente'), o('dim', 'diminue'), o('meme', 'ne change pas')],
       lignes: L.map(id => ({ id, label: LIG[id].label, bonne: LIG[id].bonne, indice: LIG[id].ind, apres: `<p>${LIG[id].ind}</p>` })),
-      solution: '<p>Température : fréquence des chocs et proportion de chocs efficaces. Concentration : fréquence des chocs seulement.</p>' })] },
+      solution: '<p>Température : fréquence des chocs et proportion de chocs efficaces. Concentration : fréquence des chocs seulement.</p>' })] },
   ], 'Ce qu\'il faut retenir →');
   return carte;
 }
 
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p>Agitation thermique : les entités se heurtent. Une transformation a lieu lors des <b>chocs efficaces</b> (énergie suffisante).</p></div>
-    <div class="cle"><p>Concentrations ↗ : <b>fréquence des chocs</b> ↗.</p>
-      <p>Température ↗ : <b>fréquence des chocs</b> ↗ et <b>proportion de chocs efficaces</b> ↗.</p></div>
-    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1d_cours.html">Cours : catalyse →</a>
-      <a class="btn-secondary" style="text-decoration:none" href="module_1_simulation.html">Simulateur : chocs efficaces</a></div>`);
+  c_.ajouter(carte, `<div class="cle"><p>Agitation thermique : les entités se heurtent. Une transformation a lieu lors des <b>chocs efficaces</b> (énergie suffisante).</p></div>
+    <div class="cle"><p>Concentrations ↗ : <b>fréquence des chocs</b> ↗.</p>
+      <p>Température ↗ : <b>fréquence des chocs</b> ↗ et <b>proportion de chocs efficaces</b> ↗.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1d_cours.html">Cours : catalyse →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="module_1_simulation.html">Simulateur : chocs efficaces</a></div>`);
   return carte;
 }
 

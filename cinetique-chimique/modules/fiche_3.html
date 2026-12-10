@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 3 : fiche récapitulative — Cinétique chimique</title>
+<title>Module 3 : fiche récapitulative — Cinétique chimique</title>
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
 <link rel="stylesheet" href="cch.css">
@@ -26,10 +26,10 @@ document.getElementById('fiche').innerHTML = `
   <section class="er-card" id="ordre1">
     <h3 class="cours-titre">Loi de vitesse d'ordre 1</h3>
     <div class="cle"><p class="som-formule">v<sub>disp</sub>(R) = k ${R}</p>
-      <p>Ordre 1 par rapport à R : les autres réactifs en large excès, la vitesse de disparition de R est proportionnelle à sa concentration. k : constante de vitesse (s<sup>−1</sup>, min<sup>−1</sup>…), elle dépend de la température.</p></div>
-    <div class="cle"><p><b>Trois méthodes pour le reconnaître :</b></p>
-      <p>1. v<sub>disp</sub> = f(${R}) : droite passant par l'origine, de coefficient directeur k ;</p>
-      <p>2. ln(${R} / ${R0}) = f(t) : droite passant par l'origine, de coefficient directeur −k ;</p>
+      <p>Ordre 1 par rapport à R : les autres réactifs en large excès, la vitesse de disparition de R est proportionnelle à sa concentration. k : constante de vitesse (s<sup>−1</sup>, min<sup>−1</sup>…), elle dépend de la température.</p></div>
+    <div class="cle"><p><b>Trois méthodes pour le reconnaître :</b></p>
+      <p>1. v<sub>disp</sub> = f(${R}) : droite passant par l'origine, de coefficient directeur k ;</p>
+      <p>2. ln(${R} / ${R0}) = f(t) : droite passant par l'origine, de coefficient directeur −k ;</p>
       <p>3. ${T12} ne dépend pas de ${R0}.</p></div>
   </section>
 
@@ -38,7 +38,7 @@ document.getElementById('fiche').innerHTML = `
     <div class="cle"><p class="som-formule">${dd(R)} = −k ${R}</p><p class="som-formule">${R}(t) = ${R0} e<sup>−kt</sup></p>
       <p>Même mathématique que la décharge d'un condensateur (τ = 1/k) et la décroissance radioactive.</p></div>
     <div class="cle"><p class="som-formule">ln(${fr(R, R0)}) = −k t</p><p class="som-formule">${T12} = ${fr('ln 2', 'k')}</p></div>
-    ${CCH.courbeCours({ type: 'R', asymptote: true, demi: true, aria: 'Concentration du réactif en fonction du temps : exponentielle décroissante' })}
+    ${CCH.courbeCours({ type: 'R', asymptote: true, demi: true, aria: 'Concentration du réactif en fonction du temps : exponentielle décroissante' })}
   </section>
 
   <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_3a_cours.html">Revoir le cours</a>

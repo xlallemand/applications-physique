@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 1 : réactions lentes et rapides, suivi temporel — Cinétique chimique</title>
+<title>Module 1 : réactions lentes et rapides, suivi temporel — Cinétique chimique</title>
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
 <link rel="stylesheet" href="cch.css">
@@ -20,7 +20,7 @@
   <div class="er-card">
     <span class="er-badge">MODULE 1 · COURS 1 / 4</span>
     <h2 class="er-titre">Réactions lentes et rapides, suivi temporel</h2>
-    <p class="er-contexte">Certaines transformations sont terminées en un instant, d'autres durent des minutes, des heures ou des années. La <b>cinétique chimique</b> étudie l'évolution d'une transformation au cours du temps : pour la suivre, on mesure une grandeur avec un <b>capteur</b>.</p>
+    <p class="er-contexte">Certaines transformations sont terminées en un instant, d'autres durent des minutes, des heures ou des années. La <b>cinétique chimique</b> étudie l'évolution d'une transformation au cours du temps : pour la suivre, on mesure une grandeur avec un <b>capteur</b>.</p>
   </div>
   <div id="etapes"></div>
 </div>
@@ -42,30 +42,30 @@ const c = h => `<span class="c">${h}</span>`;
 function etape1(c_) {
   const carte = c_.carte('1. Réactions rapides et lentes');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p>Une transformation est <b>rapide</b> quand elle semble achevée dès que les réactifs sont mis en contact : l'œil (ou un appareil de mesure courant) ne peut pas distinguer d'états intermédiaires.</p>
+      <div class="cle"><p>Une transformation est <b>rapide</b> quand elle semble achevée dès que les réactifs sont mis en contact : l'œil (ou un appareil de mesure courant) ne peut pas distinguer d'états intermédiaires.</p>
         <p>Une transformation est <b>lente</b> quand elle dure assez longtemps (quelques secondes à plusieurs heures, voire des années) pour être suivie à l'œil ou avec un appareil de mesure.</p></div>
-      <p>Exemples de transformations rapides : une explosion, une précipitation, la plupart des réactions acide-base. Exemples de transformations lentes : la formation de la rouille, la fermentation du jus de raisin.</p>
+      <p>Exemples de transformations rapides : une explosion, une précipitation, la plupart des réactions acide-base. Exemples de transformations lentes : la formation de la rouille, la fermentation du jus de raisin.</p>
     </div>
-    ${exemple(`<p><b>Rapide.</b> On verse une solution violette de permanganate de potassium dans une solution de thiosulfate de sodium : la décoloration est immédiate. Couples MnO<sub>4</sub><sup>−</sup>/Mn<sup>2+</sup> et S<sub>4</sub>O<sub>6</sub><sup>2−</sup>/S<sub>2</sub>O<sub>3</sub><sup>2−</sup> :</p>
+    ${exemple(`<p><b>Rapide.</b> On verse une solution violette de permanganate de potassium dans une solution de thiosulfate de sodium : la décoloration est immédiate. Couples MnO<sub>4</sub><sup>−</sup>/Mn<sup>2+</sup> et S<sub>4</sub>O<sub>6</sub><sup>2−</sup>/S<sub>2</sub>O<sub>3</sub><sup>2−</sup> :</p>
       ${demo(['MnO<sub>4</sub><sup>−</sup> + 8 H<sup>+</sup> + 5 e<sup>−</sup> = Mn<sup>2+</sup> + 4 H<sub>2</sub>O   (× 2)', '2 S<sub>2</sub>O<sub>3</sub><sup>2−</sup> = S<sub>4</sub>O<sub>6</sub><sup>2−</sup> + 2 e<sup>−</sup>   (× 5)',
         `${c('2 MnO<sub>4</sub><sup>−</sup> + 16 H<sup>+</sup> + 10 S<sub>2</sub>O<sub>3</sub><sup>2−</sup> → 2 Mn<sup>2+</sup> + 8 H<sub>2</sub>O + 5 S<sub>4</sub>O<sub>6</sub><sup>2−</sup>')}`])}
-      <p><b>Lente.</b> Réaction du « coucher de Soleil » entre les ions thiosulfate et les ions oxonium :</p>
+      <p><b>Lente.</b> Réaction du « coucher de Soleil » entre les ions thiosulfate et les ions oxonium :</p>
       ${demo([`${c('3 S<sub>2</sub>O<sub>3</sub><sup>2−</sup> + 2 H<sub>3</sub>O<sup>+</sup> → 2 SO<sub>4</sub><sup>2−</sup> + 4 S + 3 H<sub>2</sub>O')}`])}
-      <p>Le soufre S, solide, se forme peu à peu et opacifie la solution : une croix tracée sous le bécher disparaît au bout de quelques minutes. La durée mesurée jusqu'à la disparition de la croix permet de comparer des expériences.</p>`)}`);
+      <p>Le soufre S, solide, se forme peu à peu et opacifie la solution : une croix tracée sous le bécher disparaît au bout de quelques minutes. La durée mesurée jusqu'à la disparition de la croix permet de comparer des expériences.</p>`)}`);
   const L = [
     { id: 'expl', label: 'Explosion d\'un mélange de dihydrogène et de dioxygène', bonne: 'rap' },
     { id: 'rouille', label: 'Formation de la rouille sur un clou', bonne: 'lent' },
     { id: 'agcl', label: 'Précipitation du chlorure d\'argent (ions Ag<sup>+</sup> et Cl<sup>−</sup>)', bonne: 'rap' },
     { id: 'ferm', label: 'Fermentation du jus de raisin', bonne: 'lent' },
-    { id: 'soleil', label: 'Réaction du « coucher de Soleil »', bonne: 'lent' },
+    { id: 'soleil', label: 'Réaction du « coucher de Soleil »', bonne: 'lent' },
     { id: 'perm', label: 'Décoloration du permanganate par le thiosulfate', bonne: 'rap' },
   ];
   const lignes = hasard([[0, 1, 2, 4], [0, 3, 5, 1], [2, 1, 4, 5], [5, 3, 0, 4]]).map(i => L[i]);
   c_.aToi(carte, [
-    { titre: 'Rapide ou lente ?', parties: [CCH.versCours({ type: 'grille', q: 'Pour chaque transformation, indique si elle est rapide ou lente.',
+    { titre: 'Rapide ou lente ?', parties: [CCH.versCours({ type: 'grille', q: 'Pour chaque transformation, indique si elle est rapide ou lente.',
       options: [o('rap', 'rapide'), o('lent', 'lente')],
-      lignes: lignes.map(l => ({ id: l.id, label: l.label, bonne: l.bonne, indice: l.bonne === 'rap' ? 'Celle-ci est achevée dès le contact des réactifs : aucun état intermédiaire visible.' : 'Celle-ci dure assez longtemps pour être suivie à l\'œil.' })),
-      solution: '<p>Rapides : explosion, précipitation, décoloration du permanganate par le thiosulfate. Lentes : rouille, fermentation, « coucher de Soleil ».</p>' })] },
+      lignes: lignes.map(l => ({ id: l.id, label: l.label, bonne: l.bonne, indice: l.bonne === 'rap' ? 'Celle-ci est achevée dès le contact des réactifs : aucun état intermédiaire visible.' : 'Celle-ci dure assez longtemps pour être suivie à l\'œil.' })),
+      solution: '<p>Rapides : explosion, précipitation, décoloration du permanganate par le thiosulfate. Lentes : rouille, fermentation, « coucher de Soleil ».</p>' })] },
   ]);
   return carte;
 }
@@ -74,28 +74,28 @@ function etape1(c_) {
 function etape2(c_) {
   const carte = c_.carte('2. Suivre une transformation lente');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <p>Suivre une transformation, c'est déterminer l'avancement x à différentes dates : on obtient la courbe x(t), qui croît puis tend vers l'avancement final x<sub>f</sub> (asymptote horizontale).</p>
-      ${CCH.courbeCours({ type: 'x', asymptote: true, aria: 'Avancement x en fonction du temps : la courbe croît puis tend vers l\'asymptote horizontale x_f' })}
+      <p>Suivre une transformation, c'est déterminer l'avancement x à différentes dates : on obtient la courbe x(t), qui croît puis tend vers l'avancement final x<sub>f</sub> (asymptote horizontale).</p>
+      ${CCH.courbeCours({ type: 'x', asymptote: true, aria: 'Avancement x en fonction du temps : la courbe croît puis tend vers l\'asymptote horizontale x_f' })}
       <div class="cle"><p><b class="cle-titre">Deux façons de suivre une transformation</b></p>
-        <ul class="er-liste"><li><b>Doser</b> un réactif ou un produit à des dates connues (sur des prélèvements, qu'on bloque d'abord par une trempe : voir le cours suivant).</li>
+        <ul class="er-liste"><li><b>Doser</b> un réactif ou un produit à des dates connues (sur des prélèvements, qu'on bloque d'abord par une trempe : voir le cours suivant).</li>
           <li><b>Mesurer</b> en continu une grandeur physique avec un <b>capteur</b>.</li></ul></div>
-      <div class="cle"><p><b class="cle-titre">Un capteur convient si :</b></p>
-        <ul class="er-liste"><li>la grandeur mesurée dépend de la quantité d'un réactif ou d'un produit ;</li>
+      <div class="cle"><p><b class="cle-titre">Un capteur convient si :</b></p>
+        <ul class="er-liste"><li>la grandeur mesurée dépend de la quantité d'un réactif ou d'un produit ;</li>
           <li>son <b>temps de réponse</b> est très inférieur à la durée de la transformation.</li></ul></div>
       <div class="cle"><p><b class="cle-titre">Trois grandeurs souvent mesurées</b></p>
-        <ul class="er-liste"><li><b>Pression</b> (capteur de pression) : un gaz est formé ou consommé.</li>
-          <li><b>Absorbance</b> A (spectrophotomètre) : une espèce colorée est formée ou consommée ; loi de Beer-Lambert A = k c.</li>
-          <li><b>Conductivité</b> σ (conductimètre) : des ions sont formés ou consommés ; loi de Kohlrausch σ = Σ λ<sub>i</sub> [X<sub>i</sub>].</li></ul></div>
-      <div class="ph-lien-app"><p>Absorbance, conductivité, droite d'étalonnage : revois-les si besoin.</p>
+        <ul class="er-liste"><li><b>Pression</b> (capteur de pression) : un gaz est formé ou consommé.</li>
+          <li><b>Absorbance</b> A (spectrophotomètre) : une espèce colorée est formée ou consommée ; loi de Beer-Lambert A = k c.</li>
+          <li><b>Conductivité</b> σ (conductimètre) : des ions sont formés ou consommés ; loi de Kohlrausch σ = Σ λ<sub>i</sub> [X<sub>i</sub>].</li></ul></div>
+      <div class="ph-lien-app"><p>Absorbance, conductivité, droite d'étalonnage : revois-les si besoin.</p>
         <span class="er-actions" style="margin:0"><a class="btn-small" href="../../analyse-physique/index.html">Méthodes physiques d'analyse ↗</a></span></div>
     </div>
-    ${exemple(`<p>Hydrolyse du 2-chloro-2-méthylpropane dans un mélange eau-acétone :</p>
+    ${exemple(`<p>Hydrolyse du 2-chloro-2-méthylpropane dans un mélange eau-acétone :</p>
       ${demo(['(CH<sub>3</sub>)<sub>3</sub>C–Cl + 2 H<sub>2</sub>O → (CH<sub>3</sub>)<sub>3</sub>C–OH + H<sub>3</sub>O<sup>+</sup> + Cl<sup>−</sup>'])}
-      ${demo(['> Les réactifs ne sont pas des ions, deux ions sont formés :', 'la conductivité σ augmente au cours de la transformation.', '> Aucune espèce colorée, aucun gaz :', `on suit la transformation ${c('avec un conductimètre')}.`])}`)}`);
+      ${demo(['> Les réactifs ne sont pas des ions, deux ions sont formés :', 'la conductivité σ augmente au cours de la transformation.', '> Aucune espèce colorée, aucun gaz :', `on suit la transformation ${c('avec un conductimètre')}.`])}`)}`);
   const R = [
-    { id: 'zn', label: 'Zn<sub>(s)</sub> + 2 H<sub>3</sub>O<sup>+</sup> → Zn<sup>2+</sup> + H<sub>2(g)</sub> + 2 H<sub>2</sub>O', bonne: 'P', ind: 'Un gaz, H<sub>2</sub>, est formé : la pression augmente dans un récipient fermé.' },
-    { id: 'i2', label: 'S<sub>2</sub>O<sub>8</sub><sup>2−</sup> + 2 I<sup>−</sup> → 2 SO<sub>4</sub><sup>2−</sup> + I<sub>2</sub> (le diiode est la seule espèce colorée)', bonne: 'A', ind: 'Le diiode, coloré, est formé : l\'absorbance augmente.' },
-    { id: 'hcooh', label: 'CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub> + HO<sup>−</sup> → CH<sub>3</sub>COO<sup>−</sup> + C<sub>2</sub>H<sub>5</sub>OH (toutes les espèces sont incolores)', bonne: 'S', ind: 'Pas de gaz, pas d\'espèce colorée ; les ions HO<sup>−</sup> sont remplacés par des ions éthanoate, moins conducteurs : σ diminue.' },
+    { id: 'zn', label: 'Zn<sub>(s)</sub> + 2 H<sub>3</sub>O<sup>+</sup> → Zn<sup>2+</sup> + H<sub>2(g)</sub> + 2 H<sub>2</sub>O', bonne: 'P', ind: 'Un gaz, H<sub>2</sub>, est formé : la pression augmente dans un récipient fermé.' },
+    { id: 'i2', label: 'S<sub>2</sub>O<sub>8</sub><sup>2−</sup> + 2 I<sup>−</sup> → 2 SO<sub>4</sub><sup>2−</sup> + I<sub>2</sub> (le diiode est la seule espèce colorée)', bonne: 'A', ind: 'Le diiode, coloré, est formé : l\'absorbance augmente.' },
+    { id: 'hcooh', label: 'CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub> + HO<sup>−</sup> → CH<sub>3</sub>COO<sup>−</sup> + C<sub>2</sub>H<sub>5</sub>OH (toutes les espèces sont incolores)', bonne: 'S', ind: 'Pas de gaz, pas d\'espèce colorée ; les ions HO<sup>−</sup> sont remplacés par des ions éthanoate, moins conducteurs : σ diminue.' },
     { id: 'co2', label: 'CaCO<sub>3(s)</sub> + 2 H<sub>3</sub>O<sup>+</sup> → Ca<sup>2+</sup> + CO<sub>2(g)</sub> + 3 H<sub>2</sub>O', bonne: 'P', ind: 'Un gaz, CO<sub>2</sub>, est formé.' },
   ];
   const lignes = hasard([[0, 1, 2], [3, 1, 2], [1, 2, 0], [2, 3, 1]]).map(i => R[i]);
@@ -104,22 +104,22 @@ function etape2(c_) {
     { titre: 'Choisis le capteur', parties: [CCH.versCours({ type: 'grille', q: 'Pour chaque transformation, choisis l\'appareil qui permet de la suivre.',
       options: [o('P', 'capteur de pression'), o('A', 'spectrophotomètre'), o('S', 'conductimètre')],
       lignes: lignes.map(l => ({ id: l.id, label: l.label, bonne: l.bonne, indice: l.ind, apres: `<p>${l.ind}</p>` })),
-      solution: '<p>Gaz formé : pression ; espèce colorée : absorbance ; ions formés ou consommés : conductivité.</p>' })] },
+      solution: '<p>Gaz formé : pression ; espèce colorée : absorbance ; ions formés ou consommés : conductivité.</p>' })] },
     { titre: 'Le temps de réponse', enonce: `<p>Un conductimètre a un temps de réponse d'environ 1 s. On veut suivre une transformation qui dure ${duree}.</p>`,
-      parties: [{ type: 'choix', q: 'Ce conductimètre convient-il ?', melanger: false, options: [o('oui', 'oui'), o('non', 'non')], bonne: rep,
-        indices: { oui: 'Le temps de réponse doit être très inférieur à la durée de la transformation : 1 s n\'est pas très inférieur à quelques secondes.', non: 'Le temps de réponse (1 s) est ici très inférieur à la durée de la transformation.' },
-        solution: rep === 'oui' ? `<p>1 s est très inférieur à ${duree} : la mesure suit la transformation.</p>` : `<p>1 s n'est pas très inférieur à ${duree} : la mesure serait en retard sur la transformation.</p>` }] },
+      parties: [{ type: 'choix', q: 'Ce conductimètre convient-il ?', melanger: false, options: [o('oui', 'oui'), o('non', 'non')], bonne: rep,
+        indices: { oui: 'Le temps de réponse doit être très inférieur à la durée de la transformation : 1 s n\'est pas très inférieur à quelques secondes.', non: 'Le temps de réponse (1 s) est ici très inférieur à la durée de la transformation.' },
+        solution: rep === 'oui' ? `<p>1 s est très inférieur à ${duree} : la mesure suit la transformation.</p>` : `<p>1 s n'est pas très inférieur à ${duree} : la mesure serait en retard sur la transformation.</p>` }] },
   ], 'Ce qu\'il faut retenir →');
   return carte;
 }
 
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p><b>Rapide</b> : aucun état intermédiaire visible. <b>Lente</b> : dure assez longtemps pour être suivie à l'œil ou avec un appareil.</p></div>
-    <div class="cle"><p><b>Suivi temporel</b> : courbe x(t), qui tend vers x<sub>f</sub>. On dose à des dates connues, ou on mesure avec un capteur.</p>
+  c_.ajouter(carte, `<div class="cle"><p><b>Rapide</b> : aucun état intermédiaire visible. <b>Lente</b> : dure assez longtemps pour être suivie à l'œil ou avec un appareil.</p></div>
+    <div class="cle"><p><b>Suivi temporel</b> : courbe x(t), qui tend vers x<sub>f</sub>. On dose à des dates connues, ou on mesure avec un capteur.</p>
       <p>Le capteur convient si la grandeur dépend de la quantité d'un réactif ou d'un produit, et si son temps de réponse est très inférieur à la durée de la transformation.</p>
-      <p>Gaz : <b>pression</b> ; espèce colorée : <b>absorbance</b> (A = k c) ; ions : <b>conductivité</b> (σ = Σ λ<sub>i</sub> [X<sub>i</sub>]).</p></div>
-    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1b_cours.html">Cours : facteurs cinétiques →</a>
+      <p>Gaz : <b>pression</b> ; espèce colorée : <b>absorbance</b> (A = k c) ; ions : <b>conductivité</b> (σ = Σ λ<sub>i</sub> [X<sub>i</sub>]).</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1b_cours.html">Cours : facteurs cinétiques →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html">Fiche récapitulative</a></div>`);
   return carte;
 }

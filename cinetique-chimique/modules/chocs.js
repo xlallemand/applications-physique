@@ -72,8 +72,8 @@
       ],
     });
     const $ = C_.$;
-    C_.fig.innerHTML = `<div class="cch-ch"><div class="cch-ch-boite"><canvas data-a="boite" role="img" aria-label="Boîte : les entités A et B s'agitent et se heurtent ; les chocs s'allument"></canvas></div>
-      <div class="cch-ch-gr"><canvas data-a="gr" role="img" aria-label="Courbe x(t) : nombre d'entités P formées en fonction du temps"></canvas></div></div>`;
+    C_.fig.innerHTML = `<div class="cch-ch"><div class="cch-ch-boite"><canvas data-a="boite" role="img" aria-label="Boîte : les entités A et B s'agitent et se heurtent ; les chocs s'allument"></canvas></div>
+      <div class="cch-ch-gr"><canvas data-a="gr" role="img" aria-label="Courbe x(t) : nombre d'entités P formées en fonction du temps"></canvas></div></div>`;
     const cvB = $('boite'), cvG = $('gr');
 
     /* ---------- état ---------- */
@@ -150,7 +150,7 @@
     $('lire').onclick = () => { st.enMarche = !st.enMarche; $('lire').textContent = st.enMarche ? 'Pause' : 'Lecture'; };
     $('zero').onclick = () => { nouvelle(true); verifier(); };
     $('trempe').onclick = () => {
-      if (fini) { C_.message('La transformation est terminée : la trempe se fait pendant la transformation. Recommence.', 'refus'); return; }
+      if (fini) { C_.message('La transformation est terminée : la trempe se fait pendant la transformation. Recommence.', 'refus'); return; }
       if (st.dilue) { C_.message('Trempe déjà faite.'); return; }
       const xf = Math.min(st.nA0, st.nB0), x = nP();
       // dilution : la boîte double d'aire ; refroidissement brutal à 200 K
@@ -159,7 +159,7 @@
       st.Lx = L0 * f; st.Ly = H0 * f; st.dilue = true;
       R_.mettre('T', 200); changerT(200);
       trempe = { t, x0: x, milieu: x >= .15 * xf && x <= .85 * xf, eff: [] };
-      C_.message('Trempe : mélange refroidi à 200 K et dilué (boîte deux fois plus grande).');
+      C_.message('Trempe : mélange refroidi à 200 K et dilué (boîte deux fois plus grande).');
       majVrel(); verifier();
     };
 
@@ -335,7 +335,7 @@
       const prop = palier.chocs ? 100 * palier.eff / palier.chocs : 0;
       const nK = ents.filter(e => e.type === 'K').length, nAK = ents.filter(e => e.type === 'AK').length;
       $('valeurs').innerHTML = `<span>T${NB}=${NB}<b>${st.T}${NB}K</b></span><span>Chocs entre réactifs${NB}: <b>${Math.round(freq)}</b> par seconde</span>
-        <span>Chocs A–B efficaces${NB}: <b>${fmt(+prop.toFixed(1))}${NB}%</b>${palier.chocs < 40 ? ' (trop peu de chocs : attends)' : ''}</span>
+        <span>Chocs A–B efficaces${NB}: <b>${fmt(+prop.toFixed(1))}${NB}%</b>${palier.chocs < 40 ? ' (trop peu de chocs : attends)' : ''}</span>
         <span>x${NB}=${NB}<b>${nP()}</b> / ${Math.min(st.nA0, st.nB0)}</span><span>t${NB}=${NB}<b>${fmt(Math.floor(t))}${NB}s</b></span>
         ${st.cat0 ? `<span>Catalyseur${NB}: <b>${nK}</b> K libres${nAK ? `, ${nAK} liés (AK)` : ''}</span>` : ''}`;
     }
@@ -369,18 +369,18 @@
         ok: e => !e.cat && e.T === 300 && (e.nA === REF.nA) !== (e.nB === REF.nB) && Math.abs(vitesseRel(e.nA, e.nB, e.T) - 2) < .05 },
       { t: `<b>Double la vitesse en changeant la température.</b> Avec 20 A et 40 B, sans catalyseur, choisis la température pour que la vitesse au départ soit environ multipliée par 2.`,
         ok: e => !e.cat && e.nA === REF.nA && e.nB === REF.nB && Math.abs(vitesseRel(e.nA, e.nB, e.T) - 2) < .16 },
-      { t: '<b>Le catalyseur et l\'état final.</b> Mène la même transformation (mêmes nombres de A et de B) jusqu\'au bout sans catalyseur, puis avec : compare les avancements finals.',
+      { t: '<b>Le catalyseur et l\'état final.</b> Mène la même transformation (mêmes nombres de A et de B) jusqu\'au bout sans catalyseur, puis avec : compare les avancements finals.',
         ok: () => finies.some(a => !a.cat && finies.some(b => b.cat && b.nA === a.nA && b.nB === a.nB)) },
-      { t: '<b>La trempe.</b> Pendant la transformation (x entre 15 % et 85 % de x<sub>max</sub>), fais une trempe : vérifie que x n\'augmente presque plus (au plus un choc efficace en 5 s).',
+      { t: '<b>La trempe.</b> Pendant la transformation (x entre 15 % et 85 % de x<sub>max</sub>), fais une trempe : vérifie que x n\'augmente presque plus (au plus un choc efficace en 5 s).',
         ok: () => trempe && trempe.milieu && t - trempe.t >= 5 && fenetreCalme() },
-      { t: `<b>Proportion de chocs efficaces.</b> Sans catalyseur, laisse tourner à deux températures distantes d'au moins 100${NB}K (au moins 150 chocs A–B à chacune) : compare les proportions de chocs efficaces.`,
+      { t: `<b>Proportion de chocs efficaces.</b> Sans catalyseur, laisse tourner à deux températures distantes d'au moins 100${NB}K (au moins 150 chocs A–B à chacune) : compare les proportions de chocs efficaces.`,
         ok: () => deuxTemperatures() != null },
     ], {
-      bilan: 'Tous les défis sont réussis. Relis le bilan : chocs efficaces, facteurs cinétiques, catalyseur, trempe.',
+      bilan: 'Tous les défis sont réussis. Relis le bilan : chocs efficaces, facteurs cinétiques, catalyseur, trempe.',
       surReussite: ns => {
         if (ns.indexOf(2) >= 0) { const a = finies.find(x => !x.cat), b = finies.find(x => x.cat && x.nA === a.nA && x.nB === a.nB) || finies.find(x => x.cat); C_.message(`Même avancement final (${b.xf}) avec et sans catalyseur${NB}: le catalyseur ne change pas l'état final, seulement la durée.`, 'ok'); }
         if (ns.indexOf(4) >= 0) { const [t1, t2] = deuxTemperatures(); const p = T => fmt(+(100 * paliers[T].eff / paliers[T].chocs).toFixed(1)); C_.message(`À ${t1}${NB}K${NB}: ${p(t1)}${NB}% de chocs efficaces${NB}; à ${t2}${NB}K${NB}: ${p(t2)}${NB}%. Plus chaud, les entités ont plus d'énergie${NB}: la proportion de chocs efficaces augmente.`, 'ok'); }
-        if (ns.indexOf(3) >= 0) C_.message('Refroidi et dilué, le mélange n\'évolue presque plus : on peut doser tranquillement.', 'ok');
+        if (ns.indexOf(3) >= 0) C_.message('Refroidi et dilué, le mélange n\'évolue presque plus : on peut doser tranquillement.', 'ok');
       },
     });
     function fenetreCalme() {

@@ -69,7 +69,7 @@
       fleches: [{ de: 'dl:O3', vers: 'Ha' }, { de: 'li:Ha|O2', vers: 'O2' }],
     },
     {
-      id: 'ex3a', nom: 'Ex. 3 · étape 1', titre: 'Addition de HBr sur le but-2-ène : première étape', titreTexte: 'But-2-ène et ion hydrogène',
+      id: 'ex3a', nom: 'Ex. 3 · étape 1', titre: 'Addition de HBr sur le but-2-ène : première étape', titreTexte: 'But-2-ène et ion hydrogène',
       r: {
         atomes: [{ id: 'C1', t: 'C', x: 0, y: 0 }, { id: 'C2', t: 'C', x: 1.2, y: 0 }, { id: 'Ha', t: 'H', x: -.6, y: .9 }, { id: 'Me1', t: 'H3C', x: -.75, y: -.85 },
           { id: 'Me2', t: 'CH3', x: 1.9, y: .85 }, { id: 'Hb', t: 'H', x: 1.8, y: -.9 }, { id: 'Hp', t: 'H', x: 3.9, y: 0, qa: 50 }],
@@ -84,7 +84,7 @@
       fleches: [{ de: 'li:C1|C2', vers: 'Hp' }],
     },
     {
-      id: 'ex3b', nom: 'Ex. 3 · étape 2', titre: 'Addition de HBr sur le but-2-ène : deuxième étape', titreTexte: 'Carbocation et ion bromure',
+      id: 'ex3b', nom: 'Ex. 3 · étape 2', titre: 'Addition de HBr sur le but-2-ène : deuxième étape', titreTexte: 'Carbocation et ion bromure',
       r: {
         atomes: [{ id: 'Me1', t: 'H3C', x: -1.25, y: 0 }, { id: 'C1', t: 'C', x: 0, y: 0 }, { id: 'Ha', t: 'H', x: 0, y: 1 }, { id: 'Hp', t: 'H', x: 0, y: -1 },
           { id: 'C2', t: 'C', x: 1.15, y: 0, qa: 112 }, { id: 'Me2', t: 'CH3', x: 1.85, y: .85 }, { id: 'Hb', t: 'H', x: 1.75, y: -.85 },
@@ -120,7 +120,7 @@
 
     /* ---------- SN1 du 2-chloro-2-méthylpropane (ex. 28) ---------- */
     {
-      id: 'sn1a', nom: 'SN1 · étape 1', titre: 'SN1 : rupture de la liaison C–Cl', titreTexte: '2-chloro-2-méthylpropane',
+      id: 'sn1a', nom: 'SN1 · étape 1', titre: 'SN1 : rupture de la liaison C–Cl', titreTexte: '2-chloro-2-méthylpropane',
       r: {
         atomes: [{ id: 'C', t: 'C', x: 0, y: 0, delta: '+', da: 45 }, { id: 'Me1', t: 'H3C', x: -1.25, y: 0 }, { id: 'Me2', t: 'CH3', x: 0, y: 1 }, { id: 'Me3', t: 'CH3', x: 0, y: -1 },
           { id: 'Cl', t: 'Cl', x: 1.15, y: 0, d: [0, 90, 270], delta: '−', da: 135 }],
@@ -135,7 +135,7 @@
       fleches: [{ de: 'li:C|Cl', vers: 'Cl' }],
     },
     {
-      id: 'sn1b', nom: 'SN1 · étape 2', titre: 'SN1 : attaque de l\'ion hydroxyde', titreTexte: 'Carbocation et ion hydroxyde',
+      id: 'sn1b', nom: 'SN1 · étape 2', titre: 'SN1 : attaque de l\'ion hydroxyde', titreTexte: 'Carbocation et ion hydroxyde',
       r: {
         atomes: [{ id: 'C', t: 'C', x: 0, y: 0, qa: 30 }, { id: 'Me1', t: 'H3C', x: -1.25, y: 0 }, { id: 'Me2', t: 'CH3', x: 0, y: 1 }, { id: 'Me3', t: 'CH3', x: 0, y: -1 },
           { id: 'O', t: 'O', x: 2.5, y: 0, d: [90, 180, 270], qa: 45 }, { id: 'H', t: 'H', x: 3.5, y: 0 }],
@@ -198,7 +198,7 @@
 
     /* ---------- addition de HCl sur l'éthène ---------- */
     {
-      id: 'hcl1', nom: 'HCl · étape 1', titre: 'Addition de HCl sur l\'éthène : première étape', titreTexte: 'Éthène et ion hydrogène',
+      id: 'hcl1', nom: 'HCl · étape 1', titre: 'Addition de HCl sur l\'éthène : première étape', titreTexte: 'Éthène et ion hydrogène',
       r: {
         atomes: [{ id: 'C1', t: 'H2C', el: 'C', h: 2, x: 0, y: 0 }, { id: 'C2', t: 'CH2', el: 'C', h: 2, x: 1.3, y: 0 }, { id: 'Hp', t: 'H', x: 3.4, y: 0, qa: 50 }],
         liaisons: [['C1', 'C2', 2]], plus: [[2.4, 0]],
@@ -210,7 +210,7 @@
       fleches: [{ de: 'li:C1|C2', vers: 'Hp' }],
     },
     {
-      id: 'hcl2', nom: 'HCl · étape 2', titre: 'Addition de HCl sur l\'éthène : deuxième étape', titreTexte: 'Carbocation et ion chlorure',
+      id: 'hcl2', nom: 'HCl · étape 2', titre: 'Addition de HCl sur l\'éthène : deuxième étape', titreTexte: 'Carbocation et ion chlorure',
       r: {
         atomes: [{ id: 'Me', t: 'H3C', x: -1.3, y: 0 }, { id: 'C', t: 'CH2', el: 'C', h: 2, x: 0, y: 0, qa: 60 }, { id: 'Cl', t: 'Cl', x: 2.4, y: 0, d: [0, 90, 180, 270], qa: 45 }],
         liaisons: [['Me', 'C', 1]], plus: [[1.2, 0]],
@@ -328,7 +328,7 @@
       fleches: [{ de: 'dl:O2', vers: 'C1' }, { de: 'li:C1|O1', vers: 'O1' }],
     },
     {
-      id: 'ex26c', nom: 'Ex. 26 · étape 3', titre: 'Déprotonation : CH<sub>3</sub>–O<sup>+</sup>(H)–CH<sub>3</sub>', titreTexte: 'Ion diméthyloxonium',
+      id: 'ex26c', nom: 'Ex. 26 · étape 3', titre: 'Déprotonation : CH<sub>3</sub>–O<sup>+</sup>(H)–CH<sub>3</sub>', titreTexte: 'Ion diméthyloxonium',
       r: {
         atomes: [{ id: 'Me2', t: 'H3C', x: 0, y: 0 }, { id: 'O', t: 'O', x: 1.15, y: 0, d: [270], qa: 45 }, { id: 'H', t: 'H', x: 1.15, y: 1 }, { id: 'Me1', t: 'CH3', x: 2.4, y: 0 }],
         liaisons: [['Me2', 'O', 1], ['O', 'H', 1], ['O', 'Me1', 1]],

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 2 : fiche récapitulative — Cinétique chimique</title>
+<title>Module 2 : fiche récapitulative — Cinétique chimique</title>
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
 <link rel="stylesheet" href="cch.css">
@@ -25,17 +25,17 @@ document.getElementById('fiche').innerHTML = `
   <section class="er-card" id="demi">
     <h3 class="cours-titre">Temps de demi-réaction</h3>
     <div class="cle"><p class="som-formule">x(${T12}) = ${fr('x<sub>f</sub>', '2')}</p>
-      <p>${T12} : durée au bout de laquelle l'avancement atteint la moitié de sa valeur finale. Plus il est court, plus la transformation est rapide.</p>
-      <p>Lecture : asymptote (valeur finale), moitié du chemin parcouru, date lue sur l'axe. Réactif limitant : [R] = [R]<sub>0</sub> / 2 ; en excès : mi-chemin entre la valeur initiale et la valeur finale.</p></div>
+      <p>${T12} : durée au bout de laquelle l'avancement atteint la moitié de sa valeur finale. Plus il est court, plus la transformation est rapide.</p>
+      <p>Lecture : asymptote (valeur finale), moitié du chemin parcouru, date lue sur l'axe. Réactif limitant : [R] = [R]<sub>0</sub> / 2 ; en excès : mi-chemin entre la valeur initiale et la valeur finale.</p></div>
     ${CCH.courbeCours({ type: 'x', asymptote: true, demi: true, aria: 'Lecture de t1/2 sur la courbe x(t)' })}
   </section>
 
   <section class="er-card" id="vitesses">
     <h3 class="cours-titre">Vitesses volumiques</h3>
     <div class="cle"><p class="som-formule">v<sub>app</sub>(P) = ${dd('[P]')}</p><p class="som-formule">v<sub>disp</sub>(R) = −${dd('[R]')}</p>
-      <p>En mol·L<sup>−1</sup>·s<sup>−1</sup>, positives. À une date : coefficient directeur de la tangente à la courbe (signe − pour un réactif).</p>
+      <p>En mol·L<sup>−1</sup>·s<sup>−1</sup>, positives. À une date : coefficient directeur de la tangente à la courbe (signe − pour un réactif).</p>
       <p>En général, la vitesse diminue au cours du temps (concentrations des réactifs ↘) et s'annule à la fin.</p>
-      <p>Mesures : A = k c (absorbance) ; conductivité proportionnelle à l'avancement quand des ions sont formés : on convertit avant de calculer.</p></div>
+      <p>Mesures : A = k c (absorbance) ; conductivité proportionnelle à l'avancement quand des ions sont formés : on convertit avant de calculer.</p></div>
   </section>
 
   <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_2a_cours.html">Revoir le cours</a>

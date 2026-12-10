@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 4 : fiche récapitulative — Cinétique chimique</title>
+<title>Module 4 : fiche récapitulative — Cinétique chimique</title>
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
 <link rel="stylesheet" href="cch.css">
@@ -25,23 +25,23 @@ document.getElementById('fiche').innerHTML = `
 
   <section class="er-card" id="actes">
     <h3 class="cours-titre">Mécanisme réactionnel</h3>
-    <div class="cle"><p><b>Acte élémentaire</b> : une étape à l'échelle microscopique. <b>Mécanisme</b> : succession d'actes élémentaires.</p>
-      <p><b>Intermédiaire réactionnel</b> : formé puis consommé. <b>Catalyseur</b> : consommé puis régénéré (il modifie le mécanisme). Aucun des deux n'apparaît dans l'équation.</p>
+    <div class="cle"><p><b>Acte élémentaire</b> : une étape à l'échelle microscopique. <b>Mécanisme</b> : succession d'actes élémentaires.</p>
+      <p><b>Intermédiaire réactionnel</b> : formé puis consommé. <b>Catalyseur</b> : consommé puis régénéré (il modifie le mécanisme). Aucun des deux n'apparaît dans l'équation.</p>
       <p><b>Équation de la réaction</b> = somme des étapes, après simplification.</p></div>
   </section>
 
   <section class="er-card" id="fleches">
     <h3 class="cours-titre">Flèches courbes</h3>
-    <div class="cle"><p>Une flèche courbe représente le <b>mouvement d'un doublet d'électrons</b> : elle part d'un <b>doublet</b> (non liant, ou d'une liaison) et arrive sur un <b>atome</b>.</p>
-      <p>Formation d'une liaison : du doublet vers l'atome qui se lie. Rupture : du milieu de la liaison vers l'atome qui garde le doublet.</p>
-      <p>Les produits sont toujours donnés : on repère les liaisons formées et rompues, on dessine une flèche par doublet, on vérifie les charges (décompte des électrons).</p></div>
+    <div class="cle"><p>Une flèche courbe représente le <b>mouvement d'un doublet d'électrons</b> : elle part d'un <b>doublet</b> (non liant, ou d'une liaison) et arrive sur un <b>atome</b>.</p>
+      <p>Formation d'une liaison : du doublet vers l'atome qui se lie. Rupture : du milieu de la liaison vers l'atome qui garde le doublet.</p>
+      <p>Les produits sont toujours donnés : on repère les liaisons formées et rompues, on dessine une flèche par doublet, on vérifie les charges (décompte des électrons).</p></div>
     ${CCH.dessinActe('ex2b', { fleches: true })}
   </section>
 
   <section class="er-card" id="sites">
     <h3 class="cours-titre">Sites donneurs et accepteurs</h3>
-    <div class="cle"><p>Liaison <b>polarisée</b> : écart d'électronégativité > 0,4 ; δ− sur l'atome le plus électronégatif.</p>
-      <p><b>Site donneur (d)</b> : doublet non liant, liaison multiple, liaison polarisée. <b>Site accepteur (a)</b> : atome qui porte + ou δ+ (H<sup>+</sup>, carbocation, C lié à un halogène).</p>
+    <div class="cle"><p>Liaison <b>polarisée</b> : écart d'électronégativité > 0,4 ; δ− sur l'atome le plus électronégatif.</p>
+      <p><b>Site donneur (d)</b> : doublet non liant, liaison multiple, liaison polarisée. <b>Site accepteur (a)</b> : atome qui porte + ou δ+ (H<sup>+</sup>, carbocation, C lié à un halogène).</p>
       <p>La flèche va du site donneur vers le site accepteur.</p></div>
     ${CCH.dessinActe('ex3b', { fleches: true, sites: true })}
   </section>
