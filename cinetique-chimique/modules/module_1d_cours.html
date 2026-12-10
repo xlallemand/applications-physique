@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : catalyse — Cinétique chimique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="cch.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="cch.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 1 · COURS 4 / 4</span>
+    <h2 class="er-titre">Catalyse</h2>
+    <p class="er-contexte">Chauffer n'est pas toujours possible (aliments, êtres vivants, coût de l'énergie). Pour accélérer une transformation, on peut aussi utiliser un <b>catalyseur</b>.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 1d : catalyse.
+   1. Catalyseur : diminue la durée, n'apparaît pas dans l'équation, ne modifie pas l'état final,
+      spécifique, en faible quantité ; dismutation de l'eau oxygénée ; vidéo facultative ;
+      « À toi » : ce qu'un catalyseur change.
+   2. Catalyse homogène, hétérogène, enzymatique (enzyme : protéine, site actif, sélectivité) ;
+      eau oxygénée avec Fe³⁺, platine, catalase ; « À toi » : classer quatre catalyses.
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { o, demo, COUL } = CCH;
+const c = h => `<span class="c">${h}</span>`;
+const VIDEO = `<div class="ph-lien-app"><p>Pour voir des catalyseurs à l'œuvre :</p>
+  <span class="er-actions" style="margin:0"><a class="btn-small" href="https://www.dailymotion.com/video/xqs27b" target="_blank" rel="noopener">▶ Vidéo (facultative) : la catalyse ↗</a></span></div>`;
+
+/* ---------- 1. Le catalyseur ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Qu\'est-ce qu\'un catalyseur ?');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>Un <b>catalyseur</b> est une espèce chimique qui <b>diminue la durée</b> d'une transformation (il l'accélère) :</p>
+        <ul class="er-liste"><li>il <b>n'apparaît pas dans l'équation</b> de la réaction : il est consommé puis régénéré ;</li>
+          <li>il <b>ne modifie pas l'état final</b> (même avancement final) ;</li>
+          <li>il est <b>spécifique</b> : il catalyse une réaction donnée ;</li>
+          <li>il agit en <b>faible quantité</b>.</li></ul></div>
+      ${VIDEO}
+    </div>
+    ${exemple(`<p>Dismutation de l'eau oxygénée (peroxyde d'hydrogène) :</p>
+      ${demo([`${c('2 H<sub>2</sub>O<sub>2(aq)</sub> → O<sub>2(g)</sub> + 2 H<sub>2</sub>O<sub>(ℓ)</sub>')}`])}
+      <p>Seule, elle est très lente : une bouteille d'eau oxygénée se conserve des mois. Avec quelques gouttes d'une solution d'ions fer(III), un fil de platine ou un morceau de navet, un dégagement gazeux de dioxygène apparaît aussitôt. Aucun de ces catalyseurs n'est écrit dans l'équation, et la quantité finale de dioxygène est la même.</p>
+      ${CCH.fig(W => CCH.graphe(W, { x: [0, 10, 1, 't (min)'], y: [0, 1.2, .2, 'n(O_2) (mmol)'], ratio: .55, largeur: 460, fmtY: v => CCH.fmt(+(v * 10).toFixed(1)),
+        courbes: [{ f: t => 1 - Math.exp(-1.2 * t), coul: COUL.cat }, { f: t => 1 - Math.exp(-.2 * t), coul: COUL.x }],
+        textes: [{ x: 1.3, y: .8, t: 'avec catalyseur', coul: COUL.cat, dx: 6 }, { x: 5, y: .5, t: 'sans catalyseur', coul: COUL.x, dx: 8, dy: 14 }],
+        traits: [{ x1: 0, y1: 1, x2: 10, y2: 1, coul: CCH.ENCRE2, tirets: true, ep: 1.1 }],
+        aria: 'Quantité de dioxygène formé : avec catalyseur, la courbe atteint plus vite la même valeur finale que sans catalyseur' }))}`)}`);
+  c_.aToi(carte, [
+    { titre: 'Ce que change le catalyseur', parties: [CCH.versCours({ type: 'grille', q: 'On ajoute un catalyseur au mélange réactionnel. Pour chaque grandeur, choisis l\'effet.',
+      options: [o('aug', 'augmente'), o('dim', 'diminue'), o('meme', 'ne change pas')],
+      lignes: [
+        { id: 'duree', label: 'la durée de la transformation', bonne: 'dim', indice: 'Un catalyseur accélère la transformation.' },
+        { id: 'xf', label: 'l\'avancement final', bonne: 'meme', indice: 'Un catalyseur ne modifie pas l\'état final.' },
+        { id: 'ncat', label: 'la quantité de catalyseur, à la fin', bonne: 'meme', indice: 'Le catalyseur est consommé puis régénéré : on le retrouve à la fin.' },
+      ], solution: '<p>Le catalyseur diminue la durée, ne change ni l\'état final ni sa propre quantité (il est régénéré).</p>' })] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Trois types de catalyse ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Catalyse homogène, hétérogène, enzymatique');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><ul class="er-liste"><li><b>Catalyse homogène</b> : le catalyseur et les réactifs forment <b>une seule phase</b> (tous dissous dans la même solution, ou tous gazeux).</li>
+        <li><b>Catalyse hétérogène</b> : le catalyseur et les réactifs sont dans <b>des phases différentes</b> (souvent un catalyseur solide, des réactifs liquides ou gazeux : la réaction a lieu à sa surface).</li>
+        <li><b>Catalyse enzymatique</b> : le catalyseur est une <b>enzyme</b>, une protéine des êtres vivants.</li></ul></div>
+      <p>Une enzyme est très <b>sélective</b> : sa forme dans l'espace (structure spatiale) présente un <b>site actif</b> où seul un réactif de forme adaptée vient se fixer, comme une clé dans sa serrure.</p>
+    </div>
+    ${exemple(`<p>Dismutation de l'eau oxygénée H<sub>2</sub>O<sub>2(aq)</sub> :</p>
+      ${demo(['> ions fer(III) Fe<sup>3+</sup><sub>(aq)</sub>, dissous comme l\'eau oxygénée :', `${c('catalyse homogène')}`, '> fil de platine Pt<sub>(s)</sub>, solide dans la solution :', `${c('catalyse hétérogène')}`, '> catalase, enzyme contenue dans le navet :', `${c('catalyse enzymatique')}`])}`)}`);
+  const L = [
+    { id: 'pot', label: 'Pot catalytique : gaz d\'échappement au contact de platine et de rhodium solides', bonne: 'het', ind: 'Catalyseur solide, réactifs gazeux : deux phases.' },
+    { id: 'ester', label: 'Estérification : acide et alcool liquides, quelques gouttes d\'acide sulfurique', bonne: 'hom', ind: 'Le catalyseur (ions H<sup>+</sup>) est dans le même mélange liquide que les réactifs : une seule phase.' },
+    { id: 'amyl', label: 'Digestion de l\'amidon par l\'amylase de la salive', bonne: 'enz', ind: 'L\'amylase est une enzyme.' },
+    { id: 'haber', label: 'Synthèse de l\'ammoniac : diazote et dihydrogène gazeux sur du fer solide', bonne: 'het', ind: 'Catalyseur solide, réactifs gazeux : deux phases.' },
+    { id: 'lait', label: 'Lait caillé par la présure (chymosine, protéine de l\'estomac du veau)', bonne: 'enz', ind: 'La chymosine est une enzyme (une protéine).' },
+    { id: 'iod', label: 'Ions iodure et peroxodisulfate en solution, catalysés par des ions fer(II) dissous', bonne: 'hom', ind: 'Tout est dissous dans la même solution : une seule phase.' },
+  ];
+  const lignes = hasard([[0, 1, 2, 5], [3, 1, 4, 5], [0, 5, 4, 1], [3, 2, 1, 5]]).map(i => L[i]);
+  c_.aToi(carte, [
+    { titre: 'Quel type de catalyse ?', parties: [CCH.versCours({ type: 'grille', q: 'Pour chaque transformation, choisis le type de catalyse.',
+      options: [o('hom', 'homogène'), o('het', 'hétérogène'), o('enz', 'enzymatique')],
+      lignes: lignes.map(l => ({ id: l.id, label: l.label, bonne: l.bonne, indice: l.ind, apres: `<p>${l.ind}</p>` })),
+      solution: '<p>Une phase : homogène ; plusieurs phases : hétérogène ; enzyme : enzymatique.</p>' })] },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p><b>Catalyseur</b> : diminue la durée d'une transformation, n'apparaît pas dans l'équation (consommé puis régénéré), ne modifie pas l'état final ; spécifique, en faible quantité.</p></div>
+    <div class="cle"><p><b>Homogène</b> : une seule phase. <b>Hétérogène</b> : plusieurs phases (souvent un solide). <b>Enzymatique</b> : enzyme (protéine), sélective grâce à la forme de son site actif.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1_simulation.html">Simulateur : chocs efficaces →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+CCH.menu('module_1d_cours');
+</script>
+</body>
+</html>

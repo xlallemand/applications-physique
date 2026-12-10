@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : vitesses volumiques — Cinétique chimique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="cch.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="cch.js"></script>
+<script src="figures.js"></script>
+<script src="courbes.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · COURS 2 / 2</span>
+    <h2 class="er-titre">Vitesses volumiques</h2>
+    <p class="er-contexte">Le temps de demi-réaction donne une idée globale de la rapidité. La <b>vitesse volumique</b> dit à quelle vitesse une concentration varie <b>à une date donnée</b> : c'est une dérivée, lue sur la tangente à la courbe.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 2b : vitesses volumiques (volume constant).
+   1. v_app(P) = d[P]/dt, v_disp(R) = −d[R]/dt (positives, mol·L⁻¹·s⁻¹) ; coefficient directeur de la tangente ;
+      exemple : ex. 16 à t = 0 (tangente par (0 ; 0) et (80 ; 20) : 0,25 mmol·L⁻¹·s⁻¹ = 2,5 × 10⁻⁴ mol·L⁻¹·s⁻¹) ;
+      « À toi » : v_disp de RBr (ex. 17) à t = 0 ou à t = 15 h, tangente tracée (points donnés par la correction).
+   2. Évolution : la vitesse diminue au cours du temps (concentrations des réactifs ↘, chocs moins fréquents),
+      nulle à la fin ; « À toi » : date de la vitesse la plus grande, explication.
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { fr, o, demo, fmt, cs, dd, COUL, ENCRE2 } = CCH;
+const c = h => `<span class="c">${h}</span>`;
+const V = 'mmol·L<sup>−1</sup>·h<sup>−1</sup>';
+
+// courbe de la banque avec une tangente passant par deux points (a, b)
+function grapheTangente(ex, a, b, o) {
+  o = o || {};
+  return CCH.fig(W => {
+    const f = CCH.fonctionCourbe(ex), d = { x: ex.x.concat([`t (${ex.ut})`]), y: ex.y.concat([ex.grandeur]), sous: ex.sous, ratio: .58, largeur: 520,
+      courbes: [{ f, coul: ex.type === 'R' ? COUL.R : COUL.P }, { pts: ex.pts, coul: CCH.ENCRE }], traits: [], points: [], textes: [], aria: o.aria };
+    const p = (b[1] - a[1]) / (b[0] - a[0]);
+    d.traits.push({ x1: a[0] - 100, y1: a[1] - 100 * p, x2: b[0] + 100, y2: b[1] + 100 * p, coul: COUL.tangente, ep: 1.6 });
+    if (o.contact != null) d.points.push({ x: o.contact, y: f(o.contact), coul: COUL.repere });
+    [a, b].forEach((q, i) => { d.points.push({ x: q[0], y: q[1], coul: COUL.tangente }); d.textes.push({ x: q[0], y: q[1], t: 'AB'[i], dx: 7, dy: -7 }); });
+    return CCH.graphe(W, d);
+  });
+}
+
+/* ---------- 1. Définition et tangente ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Vitesse d\'apparition, vitesse de disparition');
+  const ex16 = CCH.COURBES.find(x => x.id === 'ex16'), ex17 = CCH.COURBES.find(x => x.id === 'ex17');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>À volume constant, la <b>vitesse volumique d'apparition</b> d'un produit P et la <b>vitesse volumique de disparition</b> d'un réactif R à la date t sont :</p>
+        <p class="crs-formule">v<sub>app</sub>(P) = ${dd('[P]')}</p><p class="crs-formule">v<sub>disp</sub>(R) = −${dd('[R]')}</p>
+        <p>Elles s'expriment en mol·L<sup>−1</sup>·s<sup>−1</sup> (ou mmol·L<sup>−1</sup>·min<sup>−1</sup>…). Elles sont <b>positives</b> : [R] diminue, sa dérivée est négative, d'où le signe −.</p></div>
+      <div class="cle"><p><b class="cle-titre">Méthode</b> : la dérivée à la date t est le <b>coefficient directeur de la tangente</b> à la courbe au point d'abscisse t.</p>
+        <ol class="er-liste"><li>Tracer la tangente à la courbe à la date t.</li>
+          <li>Lire les coordonnées de deux points A et B de la tangente, bien écartés.</li>
+          <li>Coefficient directeur : (y<sub>B</sub> − y<sub>A</sub>) / (t<sub>B</sub> − t<sub>A</sub>) ; changer le signe pour un réactif.</li></ol></div>
+    </div>
+    ${exemple(`<p>Ex. 16 : vitesse d'apparition du diiode à t = 0.</p>
+      ${grapheTangente(ex16, [0, 0], [80, 20], { contact: 0, aria: 'Concentration du diiode et sa tangente à l\'origine, qui passe par A(0 ; 0) et B(80 ; 20)' })}
+      ${demo(['> tangente à l\'origine : A(0 ; 0) et B(80 s ; 20 mmol·L<sup>−1</sup>)', `v<sub>app</sub>(I<sub>2</sub>)(0) = ${fr('20 − 0', '80 − 0')}`, '= 0,25 mmol·L<sup>−1</sup>·s<sup>−1</sup>', `= ${c('2,5 × 10<sup>−4</sup> mol·L<sup>−1</sup>·s<sup>−1</sup>')}`])}`)}`);
+  // ex. 17 : points des tangentes de la correction
+  const cas = hasard([{ t: 0, a: [0, 105], b: [20, 0], v: 105 / 20 }, { t: 15, a: [10, 62], b: [20, 37], v: 25 / 10 }]);
+  c_.aToi(carte, [
+    { titre: 'Une vitesse de disparition', enonce: `<p>Ex. 17 : concentration du 2-bromo-2-méthylpropane (RBr) au cours de son hydrolyse. La tangente à la date t = ${cas.t} h est tracée ; elle passe par A(${cas.a[0]} ; ${cas.a[1]}) et B(${cas.b[0]} ; ${cas.b[1]}).</p>
+        ${grapheTangente(ex17, cas.a, cas.b, { contact: cas.t, aria: `Concentration de RBr et sa tangente à t = ${cas.t} h` })}`,
+      parties: [{ type: 'nombre', q: `Calcule la vitesse volumique de disparition de RBr à t = ${cas.t} h.`, label: `v<sub>disp</sub>(${cas.t} h) =`, valeur: cas.v, rel: .03, unite: V + CALC,
+        diag: v => (Math.abs(v + cas.v) < .03 * cas.v ? 'Une vitesse de disparition est positive : v<sub>disp</sub> = −d[RBr]/dt, on change le signe du coefficient directeur.' : 'Coefficient directeur de la tangente : (y<sub>B</sub> − y<sub>A</sub>) / (t<sub>B</sub> − t<sub>A</sub>), puis changement de signe.'),
+        solution: demo([`> coefficient directeur : ${fr(`${cas.b[1]} − ${cas.a[1]}`, `${cas.b[0]} − ${cas.a[0]}`)} = −${fmt(+cas.v.toFixed(2))}`, `v<sub>disp</sub>(${cas.t} h) = −${dd('[RBr]')}`, `≈ ${fmt(+cas.v.toPrecision(2))} ${V}`]) }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Évolution de la vitesse ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Évolution de la vitesse au cours du temps');
+  const ex17 = CCH.COURBES.find(x => x.id === 'ex17');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>En général, la vitesse volumique <b>diminue au cours du temps</b> : les tangentes sont de moins en moins inclinées. À la fin, la courbe est horizontale : la vitesse est <b>nulle</b>.</p>
+        <p>Explication : les <b>concentrations des réactifs diminuent</b> (facteur cinétique) ; les chocs entre entités de réactifs sont de moins en moins fréquents.</p></div>
+    </div>
+    ${exemple(`<p>Ex. 17 : tangentes à t = 0 et à t = 15 h.</p>
+      ${CCH.fig(W => CCH.graphe(W, { x: ex17.x.concat(['t (h)']), y: ex17.y.concat([ex17.grandeur]), sous: ex17.sous, ratio: .58, largeur: 520,
+        courbes: [{ f: CCH.fonctionCourbe(ex17), coul: COUL.R }], traits: [{ x1: 0, y1: 105, x2: 20, y2: 0, coul: COUL.tangente }, { x1: 0, y1: 87, x2: 34.8, y2: 0, coul: COUL.tangente }],
+        points: [{ x: 0, y: 104, coul: COUL.repere }, { x: 15, y: CCH.fonctionCourbe(ex17)(15), coul: COUL.repere }], aria: 'Concentration de RBr ; la tangente à l\'origine est plus inclinée que la tangente à 15 h' }))}
+      ${demo(['v<sub>disp</sub>(0) ≈ 5,3 ' + V, 'v<sub>disp</sub>(15 h) ≈ 2,5 ' + V, '> la vitesse a diminué : [RBr] a diminué.'])}`)}`);
+  c_.aToi(carte, [
+    { titre: 'Quand la vitesse est-elle la plus grande ?', parties: [
+      { type: 'choix', q: 'Pour une transformation à température constante, la vitesse volumique d\'apparition d\'un produit est en général la plus grande :', melanger: false, colonne: true,
+        options: [o('0', 'au début de la transformation'), o('t12', 'à t<sub>1/2</sub>'), o('fin', 'à la fin de la transformation')], bonne: '0',
+        indices: { t12: 'Compare l\'inclinaison des tangentes : au début, la courbe monte le plus vite.', fin: 'À la fin, la courbe est horizontale : la vitesse est nulle.' },
+        solution: '<p>Au début : la tangente est la plus inclinée.</p>' },
+      { type: 'choix', q: 'Pourquoi la vitesse diminue-t-elle ensuite ?', colonne: true,
+        options: [o('c', 'les concentrations des réactifs diminuent : les chocs efficaces sont moins fréquents'), o('cat', 'le catalyseur s\'use'), o('T', 'la température diminue forcément')], bonne: 'c',
+        indices: { cat: 'Un catalyseur est régénéré : il ne s\'use pas. Et il n\'y en a pas forcément.', T: 'La température est ici constante.' },
+        solution: '<p>Les réactifs sont consommés : leurs concentrations, facteur cinétique, diminuent.</p>' }] },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p class="crs-formule">v<sub>app</sub>(P) = ${dd('[P]')}</p><p class="crs-formule">v<sub>disp</sub>(R) = −${dd('[R]')}</p>
+      <p>En mol·L<sup>−1</sup>·s<sup>−1</sup>, positives. Valeur à une date : coefficient directeur de la tangente à la courbe (signe − pour un réactif).</p></div>
+    <div class="cle"><p>En général, la vitesse diminue au cours du temps (concentrations des réactifs ↘) et s'annule à la fin.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2_simulation.html">Atelier : lire une courbe cinétique →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+CCH.menu('module_2b_cours');
+</script>
+</body>
+</html>

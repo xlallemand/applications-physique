@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 4 : mécanisme réactionnel — Cinétique chimique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="cch.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<link rel="stylesheet" href="../../assets/orga-meca.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="cch.js"></script>
+<script src="../../assets/orga-meca.js"></script>
+<script src="mecanismes.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 4 · COURS 1 / 3</span>
+    <h2 class="er-titre">Mécanisme réactionnel</h2>
+    <p class="er-contexte">L'équation d'une réaction donne le bilan. À l'échelle microscopique, la transformation se fait souvent en <b>plusieurs étapes</b> : c'est son mécanisme.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 4a : mécanisme réactionnel.
+   1. Acte élémentaire, mécanisme, intermédiaire réactionnel : SN1 du 2-chloro-2-méthylpropane (ex. 28) ;
+      « À toi » : intermédiaires et équation bilan du mécanisme de l'ex. 21.
+   2. Catalyseur dans un mécanisme (consommé puis régénéré), équation bilan = somme des étapes : ex. 26 ;
+      « À toi » : rôle des espèces (ex. 25 ou 22) et équation bilan.
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { o, demo } = CCH;
+const c = h => `<span class="c">${h}</span>`;
+const sx = h => h.replace(/(\d)(?![^<]*>)/g, '<sub>$1</sub>');      // chiffres en indice (formules)
+const equ = (...l) => `<p class="cch-eq">${l.join('<br>')}</p>`;
+const ROLES = [o('reactif', 'réactif'), o('produit', 'produit'), o('inter', 'intermédiaire'), o('cat', 'catalyseur')];
+
+/* ---------- 1. Acte élémentaire, mécanisme ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Acte élémentaire et intermédiaire réactionnel');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>Un <b>acte élémentaire</b> est une étape qui se produit en une seule fois à l'échelle microscopique (un choc, ou la rupture d'une liaison).</p>
+        <p>Le <b>mécanisme réactionnel</b> est la succession des actes élémentaires qui modélise la transformation.</p>
+        <p>Un <b>intermédiaire réactionnel</b> est <b>formé</b> dans une étape puis <b>consommé</b> dans une étape suivante : il n'apparaît pas dans l'équation de la réaction.</p></div>
+    </div>
+    ${exemple(`<p>(H<sub>3</sub>C)<sub>3</sub>C–Cl + HO<sup>−</sup> → (H<sub>3</sub>C)<sub>3</sub>C–OH + Cl<sup>−</sup> se fait en deux étapes.</p>
+      <p><b>Étape 1</b> : la liaison C–Cl se rompt.</p>${CCH.dessinActe('sn1a')}
+      <p><b>Étape 2</b> : l'ion hydroxyde se lie au carbone.</p>${CCH.dessinActe('sn1b')}
+      ${demo(['> le carbocation (H<sub>3</sub>C)<sub>3</sub>C<sup>+</sup> est formé à l\'étape 1 puis consommé à l\'étape 2 :', c('c\'est un intermédiaire réactionnel.')])}`)}`);
+  c_.aToi(carte, [
+    { titre: 'Ex. 21', enonce: `<p>Le mécanisme proposé pour la réaction entre le monoxyde d'azote et le dihydrogène :</p>
+        ${equ(sx('2 NO → N2O2'), sx('N2O2 + H2 → N2 + H2O2'), sx('H2O2 + H2 → 2 H2O'))}`,
+      parties: [CCH.versCours({ type: 'grille', q: 'Pour chaque espèce, choisis son rôle.', options: ROLES.slice(0, 3),
+        lignes: [
+          { id: 'no', label: 'NO', bonne: 'reactif', indice: 'NO est consommé et n\'est jamais formé.' },
+          { id: 'n2o2', label: sx('N2O2'), bonne: 'inter', indice: sx('N2O2 est formé à l\'étape 1 puis consommé à l\'étape 2.') },
+          { id: 'h2o2', label: sx('H2O2'), bonne: 'inter', indice: sx('H2O2 est formé à l\'étape 2 puis consommé à l\'étape 3.') },
+          { id: 'n2', label: sx('N2'), bonne: 'produit', indice: sx('N2 est formé et n\'est pas consommé ensuite.') },
+        ], solution: `<p>${sx('N2O2 et H2O2 sont formés puis consommés : intermédiaires réactionnels. NO et H2 sont les réactifs, N2 et H2O les produits.')}</p>` }),
+        { type: 'choix', q: 'Quelle est l\'équation de la réaction ?', options: [o('a', sx('2 NO + 2 H2 → N2 + 2 H2O')), o('b', sx('2 NO + H2 → N2 + H2O2')), o('c', sx('2 NO + 2 H2 + N2O2 + H2O2 → N2O2 + N2 + H2O2 + 2 H2O'))], bonne: 'a',
+          indice: 'On additionne les étapes, puis on simplifie les espèces présentes des deux côtés (les intermédiaires).',
+          solution: demo([`somme : ${sx('2 NO + N2O2 + H2 + H2O2 + H2 → N2O2 + N2 + H2O2 + 2 H2O')}`, `> on simplifie ${sx('N2O2 et H2O2')} :`, c(sx('2 NO + 2 H2 → N2 + 2 H2O'))]) }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Catalyseur, équation bilan ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Le catalyseur dans un mécanisme');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>Un catalyseur <b>modifie le mécanisme</b> : une étape lente est remplacée par plusieurs étapes plus rapides.</p>
+        <p>Il est <b>consommé</b> dans une étape puis <b>régénéré</b> dans une étape suivante : il n'apparaît pas dans l'équation de la réaction.</p>
+        <p>L'<b>équation de la réaction</b> est la <b>somme des étapes</b>, après simplification des espèces présentes des deux côtés.</p></div>
+      <p>À ne pas confondre : l'intermédiaire est <b>formé puis consommé</b>, le catalyseur est <b>consommé puis régénéré</b>.</p>
+    </div>
+    ${exemple(`<p>Ex. 26 : synthèse du diméthyléther en présence d'acide sulfurique.</p>
+      ${equ('(a) CH<sub>3</sub>–OH + H<sup>+</sup> → CH<sub>3</sub>–OH<sub>2</sub><sup>+</sup>', '(b) CH<sub>3</sub>–OH<sub>2</sub><sup>+</sup> + CH<sub>3</sub>–OH → CH<sub>3</sub>–O<sup>+</sup>H–CH<sub>3</sub> + H<sub>2</sub>O', '(c) CH<sub>3</sub>–O<sup>+</sup>H–CH<sub>3</sub> → CH<sub>3</sub>–O–CH<sub>3</sub> + H<sup>+</sup>')}
+      ${demo(['> H<sup>+</sup> est consommé en (a) et régénéré en (c) :', c('H<sup>+</sup> est le catalyseur.'), '> CH<sub>3</sub>–OH<sub>2</sub><sup>+</sup> et CH<sub>3</sub>–O<sup>+</sup>H–CH<sub>3</sub> sont formés puis consommés : intermédiaires.',
+        'somme des étapes, après simplification :', c('2 CH<sub>3</sub>–OH → CH<sub>3</sub>–O–CH<sub>3</sub> + H<sub>2</sub>O')])}`)}`);
+  const cas = hasard([
+    { titre: 'Ex. 25', texte: '<p>Formation d\'un ion phosphonium en présence d\'iodure de lithium (Ph : groupe phényle) :</p>'
+        + equ('(1) Ph–CH<sub>2</sub>–Br + I<sup>−</sup> → Ph–CH<sub>2</sub>–I + Br<sup>−</sup>', '(2) Ph–CH<sub>2</sub>–I + P(Ph)<sub>3</sub> → Ph–CH<sub>2</sub>–P<sup>+</sup>(Ph)<sub>3</sub> + I<sup>−</sup>'),
+      lignes: [{ id: 'i', label: 'I<sup>−</sup>', bonne: 'cat' }, { id: 'phi', label: 'Ph–CH<sub>2</sub>–I', bonne: 'inter' }, { id: 'br', label: 'Br<sup>−</sup>', bonne: 'produit' }, { id: 'pph', label: 'P(Ph)<sub>3</sub>', bonne: 'reactif' }],
+      bilan: [o('a', 'Ph–CH<sub>2</sub>–Br + P(Ph)<sub>3</sub> → Ph–CH<sub>2</sub>–P<sup>+</sup>(Ph)<sub>3</sub> + Br<sup>−</sup>'), o('b', 'Ph–CH<sub>2</sub>–Br + I<sup>−</sup> + P(Ph)<sub>3</sub> → Ph–CH<sub>2</sub>–P<sup>+</sup>(Ph)<sub>3</sub> + Br<sup>−</sup>'), o('c', 'Ph–CH<sub>2</sub>–Br + I<sup>−</sup> → Ph–CH<sub>2</sub>–I + Br<sup>−</sup>')],
+      sol: 'I<sup>−</sup> est consommé en (1) et régénéré en (2) : catalyseur. Ph–CH<sub>2</sub>–I est formé puis consommé : intermédiaire.' },
+    { titre: 'Ex. 22', texte: '<p>Ouverture d\'un époxyde en milieu basique (R : HO–CH<sub>2</sub>–CH<sub>2</sub>) :</p>'
+        + equ('(1) époxyde + HO<sup>−</sup> → R–O<sup>−</sup>', '(2) R–O<sup>−</sup> + H<sub>2</sub>O → R–OH + HO<sup>−</sup>'),
+      lignes: [{ id: 'ho', label: 'HO<sup>−</sup>', bonne: 'cat' }, { id: 'ro', label: 'R–O<sup>−</sup>', bonne: 'inter' }, { id: 'eau', label: 'H<sub>2</sub>O', bonne: 'reactif' }, { id: 'roh', label: 'R–OH (éthane-1,2-diol)', bonne: 'produit' }],
+      bilan: [o('a', 'époxyde + H<sub>2</sub>O → R–OH'), o('b', 'époxyde + HO<sup>−</sup> → R–OH'), o('c', 'époxyde + H<sub>2</sub>O + HO<sup>−</sup> → R–OH + HO<sup>−</sup> + R–O<sup>−</sup>')],
+      sol: 'HO<sup>−</sup> est consommé en (1) et régénéré en (2) : catalyseur. R–O<sup>−</sup> est formé puis consommé : intermédiaire.' },
+  ]);
+  const ind = { cat: 'Consommé dans une étape, régénéré dans une suivante.', inter: 'Formé dans une étape, consommé dans une suivante.', reactif: 'Consommé et jamais formé.', produit: 'Formé et jamais consommé.' };
+  c_.aToi(carte, [
+    { titre: cas.titre, enonce: cas.texte,
+      parties: [CCH.versCours({ type: 'grille', q: 'Pour chaque espèce, choisis son rôle.', options: ROLES, lignes: cas.lignes.map(l => Object.assign({ indice: ind[l.bonne] }, l)), solution: `<p>${cas.sol}</p>` }),
+        { type: 'choix', q: 'Quelle est l\'équation de la réaction ?', options: cas.bilan, bonne: 'a', indice: 'Somme des étapes, puis on simplifie le catalyseur et l\'intermédiaire, présents des deux côtés.', solution: `<p>Somme des deux étapes, catalyseur et intermédiaire simplifiés : ${cas.bilan[0].label}.</p>` }] },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p><b>Acte élémentaire</b> : une étape à l'échelle microscopique ; <b>mécanisme</b> : la succession des actes élémentaires.</p></div>
+    <div class="cle"><p><b>Intermédiaire réactionnel</b> : formé puis consommé. <b>Catalyseur</b> : consommé puis régénéré. Aucun des deux n'apparaît dans l'équation de la réaction.</p></div>
+    <div class="cle"><p><b>Équation de la réaction</b> = somme des étapes, après simplification.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_4b_cours.html">Cours : flèches courbes →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_4.html">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+CCH.menu('module_4a_cours');
+</script>
+</body>
+</html>

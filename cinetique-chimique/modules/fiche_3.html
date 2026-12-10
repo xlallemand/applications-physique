@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : fiche récapitulative — Cinétique chimique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="cch.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="cch.js"></script>
+<script src="figures.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 3 : une section par sous-module de cours (ancres du PLAN) */
+const { fr, dd, T12 } = CCH;
+const R = '[R]', R0 = '[R]<sub>0</sub>';
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 3 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Loi de vitesse d'ordre 1</h2></div>
+
+  <section class="er-card" id="ordre1">
+    <h3 class="cours-titre">Loi de vitesse d'ordre 1</h3>
+    <div class="cle"><p class="som-formule">v<sub>disp</sub>(R) = k ${R}</p>
+      <p>Ordre 1 par rapport à R : les autres réactifs en large excès, la vitesse de disparition de R est proportionnelle à sa concentration. k : constante de vitesse (s<sup>−1</sup>, min<sup>−1</sup>…), elle dépend de la température.</p></div>
+    <div class="cle"><p><b>Trois méthodes pour le reconnaître :</b></p>
+      <p>1. v<sub>disp</sub> = f(${R}) : droite passant par l'origine, de coefficient directeur k ;</p>
+      <p>2. ln(${R} / ${R0}) = f(t) : droite passant par l'origine, de coefficient directeur −k ;</p>
+      <p>3. ${T12} ne dépend pas de ${R0}.</p></div>
+  </section>
+
+  <section class="er-card" id="equation">
+    <h3 class="cours-titre">Équation différentielle</h3>
+    <div class="cle"><p class="som-formule">${dd(R)} = −k ${R}</p><p class="som-formule">${R}(t) = ${R0} e<sup>−kt</sup></p>
+      <p>Même mathématique que la décharge d'un condensateur (τ = 1/k) et la décroissance radioactive.</p></div>
+    <div class="cle"><p class="som-formule">ln(${fr(R, R0)}) = −k t</p><p class="som-formule">${T12} = ${fr('ln 2', 'k')}</p></div>
+    ${CCH.courbeCours({ type: 'R', asymptote: true, demi: true, aria: 'Concentration du réactif en fonction du temps : exponentielle décroissante' })}
+  </section>
+
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_3a_cours.html">Revoir le cours</a>
+    <a class="btn-primary" style="text-decoration:none" href="module_3_questions.html">Questions sur le module 3</a></div>`;
+CCH.menu('fiche_3');
+</script>
+</body>
+</html>

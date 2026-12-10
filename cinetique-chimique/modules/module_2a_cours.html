@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : temps de demi-réaction — Cinétique chimique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="cch.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="cch.js"></script>
+<script src="figures.js"></script>
+<script src="courbes.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · COURS 1 / 2</span>
+    <h2 class="er-titre">Temps de demi-réaction</h2>
+    <p class="er-contexte">Pour comparer la rapidité de deux transformations, on compare leurs <b>temps de demi-réaction</b> : plus t<sub>1/2</sub> est court, plus la transformation est rapide.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 2a : temps de demi-réaction.
+   1. Définition x(t½) = x_f / 2 ; méthode graphique en trois temps (asymptote, moitié, lecture) ;
+      exemple : [I₂](t) de l'ex. 16 (t½ = 45 s) ; « À toi » : lire t½ sur la courbe d'un produit.
+   2. Sur un réactif : la moitié du chemin entre la valeur initiale et la valeur finale ([R]₀ / 2 si R est
+      limitant) ; exemple : [N₂O₅](t) de l'ex. 12 (t½ = 20 min) ; « À toi » : réactif en excès (valeur
+      finale non nulle), lire t½.
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { fr, o, demo, fmt, cs, T12, COUL, ENCRE2 } = CCH;
+const c = h => `<span class="c">${h}</span>`;
+const LECTURE = 'Place l\'asymptote (valeur finale), puis la moitié du chemin parcouru, et lis la date sur l\'axe des temps.';
+
+// graphique d'une courbe (mesures ou fonction) avec, si demandé, la construction de t½
+function graphe(o) {
+  return CCH.fig(W => {
+    const d = { x: o.x.slice(0, 3).concat([o.nx]), y: o.y.slice(0, 3).concat([o.ny]), sous: o.sous, ratio: .58, largeur: 520, courbes: [], traits: [], textes: [], points: [], aria: o.aria };
+    d.courbes.push({ f: o.f, coul: o.coul });
+    if (o.pts) d.courbes.push({ pts: o.pts, coul: CCH.ENCRE });
+    if (o.construction) {
+      const [yf, ym, t] = o.construction;
+      d.traits.push({ x1: o.x[0], y1: yf, x2: o.x[1], y2: yf, coul: CCH.ENCRE, tirets: true, ep: 1.3 });
+      d.traits.push({ x1: o.x[0], y1: ym, x2: t, y2: ym, coul: COUL.repere, tirets: true, ep: 1.4 }, { x1: t, y1: ym, x2: t, y2: o.y[0], coul: COUL.repere, tirets: true, ep: 1.4 });
+      d.points.push({ x: t, y: ym, coul: COUL.repere });
+      d.textes.push({ x: t, y: o.y[0], t: 't<tspan font-size="9" dy="3">1/2</tspan>', a: 'middle', dy: -6, dx: 14, coul: COUL.repere });
+    }
+    return CCH.graphe(W, d);
+  });
+}
+
+/* ---------- 1. Définition, méthode ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Définition et lecture graphique');
+  const ex = CCH.COURBES.find(x => x.id === 'ex16');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>Le <b>temps de demi-réaction</b> ${T12} est la durée au bout de laquelle l'avancement atteint la moitié de sa valeur finale :</p>
+        <p class="crs-formule">x(${T12}) = ${fr('x<sub>f</sub>', '2')}</p>
+        <p>(souvent x<sub>f</sub> = x<sub>max</sub> : la transformation est totale.)</p></div>
+      ${CCH.courbeCours({ type: 'x', asymptote: true, demi: true, aria: 'Courbe x(t) : asymptote x_f, moitié x_f/2, et la date t1/2 lue sur l\'axe des temps' })}
+      <div class="cle"><p><b class="cle-titre">Méthode</b></p>
+        <ol class="er-liste"><li>Tracer l'<b>asymptote</b> horizontale : elle donne la valeur finale.</li>
+          <li>Placer la <b>moitié</b> de cette valeur sur l'axe vertical et tracer l'horizontale jusqu'à la courbe.</li>
+          <li><b>Lire</b> l'abscisse du point de la courbe : c'est ${T12}.</li></ol>
+        <p>On fait de même sur la quantité ou la concentration d'un produit : elle est proportionnelle à x.</p></div>
+    </div>
+    ${exemple(`<p>Ex. 16 : concentration du diiode formé.</p>
+      ${graphe({ x: ex.x, y: ex.y, nx: `t (${ex.ut})`, ny: ex.grandeur, sous: ex.sous, f: CCH.fonctionCourbe(ex), pts: ex.pts, coul: COUL.P, construction: [20, 10, 45], aria: 'Concentration du diiode en fonction du temps, asymptote à 20 mmol/L, moitié à 10 mmol/L atteinte à 45 s' })}
+      ${demo(['> asymptote :', '[I<sub>2</sub>]<sub>f</sub> = 20 mmol·L<sup>−1</sup>', '> moitié :', `${fr('20', '2')} = 10 mmol·L<sup>−1</sup>`, '> lecture :', `${T12} ≈ ${c('45 s')}`])}`)}`);
+  const t12 = hasard([4, 6, 8, 12]), cf = hasard([12, 16, 20, 30]), k = Math.LN2 / t12;
+  const xm = 5 * t12, pas = t12 >= 8 ? 10 : 5;
+  c_.aToi(carte, [
+    { titre: 'Lis le temps de demi-réaction', enonce: `<p>Concentration d'un produit P au cours du temps.</p>
+        ${graphe({ x: [0, Math.ceil(xm / pas) * pas, pas], y: [0, ...{ 12: [14, 2], 16: [20, 4], 20: [24, 4], 30: [35, 5] }[cf]], sous: [5, 2], nx: 't (min)', ny: '[P] (mmol/L)', f: t => cf * (1 - Math.exp(-k * t)), coul: COUL.P, aria: 'Concentration d\'un produit en fonction du temps' })}`,
+      parties: [{ type: 'nombre', q: `Détermine ${T12}.`, label: `${T12} ≈`, valeur: t12, tol: pas / 5 * .6, unite: 'min', signe: false,
+        diag: v => (Math.abs(v - 2 * t12) < pas / 5 ? 'Tu as lu la date où la concentration vaut les trois quarts de sa valeur finale : la moitié, c\'est x<sub>f</sub> / 2.' : LECTURE),
+        solution: demo([`> asymptote : [P]<sub>f</sub> = ${fmt(cf)} mmol·L<sup>−1</sup>`, `> moitié : ${fmt(cf / 2)} mmol·L<sup>−1</sup>`, `${T12} ≈ ${fmt(t12)} min`]) }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Sur un réactif ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Sur la courbe d\'un réactif');
+  const ex = CCH.COURBES.find(x => x.id === 'ex12');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>La concentration d'un réactif <b>diminue</b>. À ${T12}, il a parcouru la moitié du chemin entre sa valeur initiale et sa valeur finale.</p>
+        <p>Si le réactif est <b>limitant</b> (valeur finale nulle) : à ${T12}, il en reste la moitié, [R] = [R]<sub>0</sub> / 2.</p>
+        <p>S'il est <b>en excès</b> : à ${T12}, [R] = ([R]<sub>0</sub> + [R]<sub>f</sub>) / 2.</p></div>
+      <p>Sur toutes les courbes d'une même transformation (produits et réactifs), on lit le même ${T12}. Par exemple, dans la réaction du « coucher de Soleil », n(S) croît et n(S<sub>2</sub>O<sub>3</sub><sup>2−</sup>) décroît : les deux courbes donnent le même ${T12}.</p>
+    </div>
+    ${exemple(`<p>Ex. 12 : décomposition du pentaoxyde de diazote (il disparaît entièrement).</p>
+      ${graphe({ x: ex.x, y: ex.y, nx: `t (${ex.ut})`, ny: ex.grandeur, sous: ex.sous, f: CCH.fonctionCourbe(ex), pts: ex.pts, coul: COUL.R, construction: [0, 125, 20], aria: 'Concentration de N2O5 en fonction du temps, de 250 à 0 mmol/L ; moitié 125 mmol/L atteinte à 20 min' })}
+      ${demo(['> réactif limitant : valeur finale 0 ; moitié de la valeur initiale :', `${fr('250', '2')} = 125 mmol·L<sup>−1</sup>`, '> lecture :', `${T12} ≈ ${c('20 min')}`])}`)}`);
+  // réactif en excès : de n0 à nf (ex. 3 : n(HO⁻) de 0,45 à 0,20 mol)
+  const [n0, nf, t12] = hasard([[.45, .20, 8], [.60, .20, 5], [.50, .30, 10], [.80, .40, 6]]), k = Math.LN2 / t12, mi = (n0 + nf) / 2;
+  const pas = t12 >= 8 ? 10 : 5;
+  c_.aToi(carte, [
+    { titre: 'Un réactif en excès', enonce: `<p>Quantité d'ions hydroxyde, en excès, au cours d'une transformation.</p>
+        ${graphe({ x: [0, pas * 6, pas], y: [0, Math.ceil(n0 * 12) / 10, .1], sous: [5, 2], nx: 't (min)', ny: 'n(HO^−) (mol)', f: t => nf + (n0 - nf) * Math.exp(-k * t), coul: COUL.R, aria: 'Quantité d\'ions hydroxyde en fonction du temps, de n0 à une valeur finale non nulle' })}`,
+      parties: [
+        { type: 'nombre', q: 'Quelle quantité d\'ions hydroxyde reste-t-il à t<sub>1/2</sub> ?', label: 'n(HO<sup>−</sup>) =', valeur: mi, tol: .012, unite: 'mol', signe: false,
+          diag: v => (Math.abs(v - n0 / 2) < .015 ? `Le réactif est en excès : sa valeur finale n'est pas nulle (${fmt(nf)} mol). La moitié du chemin est entre ${fmt(n0)} et ${fmt(nf)} mol.` : `À mi-chemin entre la valeur initiale ${fmt(n0)} mol et la valeur finale ${fmt(nf)} mol.`),
+          solution: demo([`n(HO<sup>−</sup>)(${T12}) = ${fr(fmt(n0) + ' + ' + fmt(nf), '2')}`, `= ${fmt(mi)} mol`]) },
+        { type: 'nombre', q: `Détermine ${T12}.`, label: `${T12} ≈`, valeur: t12, tol: pas / 5 * .6, unite: 'min', signe: false,
+          diag: () => `Trace l'horizontale n = ${fmt(mi)} mol jusqu'à la courbe, puis lis la date.`,
+          solution: `<p>${T12} ≈ ${fmt(t12)} min.</p>` }] },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p class="crs-formule">x(${T12}) = ${fr('x<sub>f</sub>', '2')}</p>
+      <p>${T12} : durée au bout de laquelle l'avancement atteint la moitié de sa valeur finale. Plus ${T12} est court, plus la transformation est rapide.</p></div>
+    <div class="cle"><p><b>Méthode</b> : asymptote (valeur finale), moitié du chemin parcouru, lecture de la date. Réactif limitant : [R] = [R]<sub>0</sub> / 2 ; réactif en excès : mi-chemin entre la valeur initiale et la valeur finale.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2b_cours.html">Cours : vitesses volumiques →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="module_2_simulation.html">Atelier : lire une courbe cinétique</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+CCH.menu('module_2a_cours');
+</script>
+</body>
+</html>

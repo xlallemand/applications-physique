@@ -1,0 +1,129 @@
+/* ============================================================
+   MECA : mécanismes réactionnels et flèches courbes (assets/orga-meca.js)
+   Styles du dessin d'un acte élémentaire et des outils A (départ puis arrivée)
+   et C (guidée par le raisonnement), repris des maquettes validées
+   (docs/cinetique-chimique/maquettes/maq.css). Préfixe mca-.
+   Couleurs : uniquement les variables de assets/theme.css (flèches : couleurs
+   de marquage des molécules --orga-*, jamais le vert et le rouge du juste / faux).
+   ============================================================ */
+.mca-lab { margin: 4px 0 0; font-size: .85rem; font-weight: 800; color: var(--ink-2); }
+.mca-p { margin: 0; font-size: .9rem; line-height: 1.4; }
+.mca-discret { color: var(--ink-2); font-size: .82rem; }
+.mca-consigne { margin: 0; font-size: .92rem; line-height: 1.4; min-height: 2.6em; }
+.mca-ligne { display: flex; flex-direction: column; gap: 4px; }
+
+/* boutons à choix (segments) et cases */
+.mca-seg { display: flex; flex-wrap: wrap; gap: 4px; }
+.mca-seg button { min-height: 44px; padding: 4px 12px; border: none; border-radius: 999px; background: var(--paper); color: var(--ink-2); font: 800 .88rem var(--font-sans); cursor: pointer; }
+.mca-seg button[aria-pressed="true"] { background: var(--cle-bg); color: var(--accent-ink); box-shadow: inset 0 0 0 2px var(--accent); }
+.mca-seg button small { font-weight: 600; font-size: .78rem; }
+.mca-case { display: flex; align-items: flex-start; gap: 8px; min-height: 36px; font-size: .88rem; line-height: 1.35; cursor: pointer; }
+.mca-case input { flex-shrink: 0; width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
+.mca-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.mca-actions .btn-primary, .mca-actions .btn-secondary { min-height: 44px; }
+.mca-outils-fl { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; padding: 6px 8px; border-radius: 14px; background: var(--paper); }
+.mca-outils-fl[hidden] { display: none; }
+.mca-outils-fl span { font-size: .82rem; font-weight: 800; color: var(--ink-2); width: 100%; }
+.mca-outils-fl .btn-small { min-height: 40px; }
+
+/* résultats */
+.mca-res { padding: 8px 12px; border-radius: 14px; font-size: .88rem; line-height: 1.42; }
+.mca-res ul { margin: 4px 0 0; padding-left: 1.2em; }
+.mca-res li + li { margin-top: 4px; }
+
+/* étapes de la maquette C */
+.mca-etapes { display: flex; flex-wrap: wrap; gap: 4px; }
+.mca-etape { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 3px 10px 3px 4px; border: none; border-radius: 999px; background: var(--paper); color: var(--ink-2); font: 700 .78rem var(--font-sans); cursor: pointer; }
+.mca-etape i { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--sheet); font-style: normal; font-weight: 800; color: var(--ink); }
+.mca-etape[aria-current="step"] { background: var(--cle-bg); color: var(--accent-ink); box-shadow: inset 0 0 0 2px var(--accent); }
+.mca-etape.fait i { background: var(--success-bg); color: var(--success-text); }
+.mca-question { margin: 0; padding: 8px 12px; border-radius: 14px; background: var(--cle-bg); font-size: .92rem; line-height: 1.42; }
+.mca-question small { display: block; color: var(--ink-2); font-size: .8rem; margin-top: 3px; }
+
+/* ---------- dessin de l'acte (meca.js) ---------- */
+.mca-outil { position: relative; }
+.mca-fig { position: relative; width: 100%; height: 100%; touch-action: pan-y; -webkit-user-select: none; user-select: none; cursor: pointer; }
+.mca-fig > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.mca-fig text { font-family: var(--font-sans); }
+.mca-t { fill: var(--ink); font-weight: 600; }
+.mca-l { stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; }
+.mca-dl { stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; }
+.mca-q { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.3; }
+.mca-qs { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; }
+.mca-delta { fill: var(--ink-2); font-weight: 700; }
+.mca-plus { fill: var(--ink); font-weight: 500; }
+.mca-fr { stroke: var(--ink); stroke-width: 2; }
+.mca-frp { fill: var(--ink); }
+.mca-frag { fill: none; stroke-width: 1.8; }
+.mca-frag0 { stroke: var(--orga-chaine); }
+.mca-frag1 { stroke: var(--orga-ram-2); }
+.mca-frag2 { stroke: var(--orga-ram-1); }
+.mca-frag3 { stroke: var(--orga-ram-4); }
+.mca-frag4 { stroke: var(--orga-groupe); }
+/* couleurs des flèches (et des liaisons qu'elles forment) */
+.mca-c0 { color: var(--orga-ram-4); }
+.mca-c1 { color: var(--orga-ram-1); }
+.mca-c2 { color: var(--orga-ram-3); }
+.mca-c3 { color: var(--orga-groupe); }
+.mca-l.mca-nl, .mca-dl.mca-nl { stroke: currentColor; stroke-width: 3; }
+.mca-fl-t { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.mca-fl-p { fill: currentColor; stroke: currentColor; stroke-width: 1; stroke-linejoin: round; }
+.mca-fl-halo { fill: none; stroke: var(--sheet); stroke-width: 7; stroke-linecap: round; }
+.mca-fl.mca-faux { color: var(--danger); }
+.mca-fl.mca-faux .mca-fl-t { stroke-dasharray: 7 4; }
+.mca-fl.mca-choisie .mca-fl-halo { stroke: var(--cle-line); stroke-width: 12; }
+.mca-apercu { opacity: .8; }
+.mca-sel { fill: var(--cle-bg); stroke: var(--accent); stroke-width: 2; }
+.mca-sel-l { stroke: var(--accent); stroke-width: 11; stroke-linecap: round; opacity: .35; }
+.mca-choix { fill: var(--cle-bg); stroke: var(--accent-ink); stroke-width: 2.2; }
+.mca-choix-l { stroke: var(--accent); stroke-width: 11; stroke-linecap: round; opacity: .5; }
+.mca-marque { fill: none; stroke: var(--danger); stroke-width: 2; stroke-dasharray: 4 3; }
+.mca-marque-l { stroke: var(--danger); stroke-width: 10; stroke-linecap: round; opacity: .25; }
+.mca-site { fill: var(--accent-ink); font-weight: 800; font-style: italic; paint-order: stroke; stroke: var(--sheet); stroke-width: 4; stroke-linejoin: round; }
+.mca-site.mca-faux { fill: var(--danger); }
+
+/* ---------- outil inséré dans une page (cours, question, atelier) ---------- */
+.mca-fig-cours { min-height: 120px; border-radius: 12px; background: var(--sheet); box-shadow: inset 0 0 0 1px var(--line); }
+.mca-ctrl-cours { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.mca-ctrl-cours button, .mca-ctrl button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.mca-seg button:focus-visible, .mca-etape:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* écran d'ordinateur peu haut */
+@media (min-width: 900px) and (max-height: 700px) {
+  .mca-consigne { font-size: .86rem; min-height: 0; }
+  .mca-seg button { min-height: 40px; }
+}
+/* téléphone */
+@media (max-width: 899px) {
+  .mca-consigne, .mca-p, .mca-case, .mca-res { font-size: .82rem; }
+  .mca-consigne { min-height: 0; }
+  .mca-seg button { font-size: .8rem; padding: 4px 9px; }
+}
+
+/* charges et δ placés par l'élève, faux après validation */
+.mca-q.mca-faux, .mca-qs.mca-faux { stroke: var(--danger); }
+.mca-delta.mca-faux { fill: var(--danger); }
+
+/* aide (décompte de l'atome touché, maquette C) */
+.mca-aide { margin: 0; padding: 6px 10px; border-radius: 12px; background: var(--paper); font-size: .84rem; line-height: 1.4; }
+.mca-aide[hidden] { display: none; }
+.mca-classif { min-height: 40px; }
+.mca-consigne .mca-classif { margin-top: 4px; }
+
+/* fenêtre volante : classification périodique (se déplace en glissant sa barre de titre) */
+.mca-fen { position: fixed; z-index: 2500; bottom: 12px; left: 12px; width: min(380px, calc(100vw - 16px)); padding: 8px 10px 10px; border-radius: 16px; background: var(--sheet); box-shadow: 0 10px 30px rgba(22,24,29,.22), inset 0 0 0 1.5px var(--accent); display: flex; flex-direction: column; gap: 6px; }
+.mca-fen[hidden] { display: none; }
+.mca-fen-tete { display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: move; touch-action: none; -webkit-user-select: none; user-select: none; }
+.mca-fen-tete b { font-size: .92rem; color: var(--accent-ink); }
+.mca-fen-x { width: 44px; height: 44px; border: none; border-radius: 50%; background: var(--paper); color: var(--ink); font: 800 1rem var(--font-sans); cursor: pointer; flex-shrink: 0; }
+.mca-fen-x:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mca-fen-seg button { min-height: 40px; font-size: .8rem; }
+.mca-fen-tab { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px; }
+.mca-fen-col { font-size: .68rem; font-weight: 800; color: var(--ink-2); text-align: center; }
+.mca-fen-el { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 40px; border-radius: 8px; background: var(--paper); line-height: 1.1; }
+.mca-fen-el b { font-size: .9rem; color: var(--ink); }
+.mca-fen-el i { font-style: normal; font-size: .72rem; color: var(--ink-2); font-weight: 700; }
+.mca-fen-el.mca-fen-ici { background: var(--cle-bg); box-shadow: inset 0 0 0 2px var(--accent); }
+.mca-fen-el.mca-fen-ici b { color: var(--accent-ink); }
+.mca-fen-leg { margin: 0; font-size: .78rem; line-height: 1.35; color: var(--ink-2); }
+@media (max-width: 899px) { .mca-fen { bottom: auto; top: 66px; left: 8px; } }

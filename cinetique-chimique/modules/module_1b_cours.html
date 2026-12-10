@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : facteurs cinétiques — Cinétique chimique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="cch.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="cch.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 1 · COURS 2 / 4</span>
+    <h2 class="er-titre">Facteurs cinétiques</h2>
+    <p class="er-contexte">Un <b>facteur cinétique</b> est une grandeur qui modifie la vitesse d'une transformation : la <b>température</b>, les <b>concentrations initiales</b> des réactifs, le <b>solvant</b>… (le catalyseur fait l'objet du cours 4).</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 1b : facteurs cinétiques.
+   1. Température : plus elle est élevée, plus la transformation est rapide (courbes x(t) comparées) ;
+      réfrigérateur, autocuiseur, chauffage industriel ; trempe (refroidir et diluer : la transformation
+      est quasiment bloquée, on peut doser) ; « À toi » : lire deux courbes, la trempe.
+   2. Concentrations initiales et solvant : plus les concentrations des réactifs sont grandes, plus la
+      transformation est rapide ; le solvant aussi ; « À toi » : trois courbes, quelle expérience ?
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { o, demo, COUL, ENCRE2 } = CCH;
+const c = h => `<span class="c">${h}</span>`;
+
+// deux ou trois courbes x(t) de même x_f, de rapidités différentes ; noms ① ② ③ au bout des courbes
+function courbes(ks, noms, aria, xf) {
+  const cols = [COUL.x, COUL.R, COUL.B];
+  xf = xf || ks.map(() => 1);
+  return CCH.fig(W => CCH.graphe(W, { x: [0, 10, 1, 't (min)'], y: [0, 1.2, .2, 'x (mmol)'], ratio: .55, largeur: 460, fmtY: v => CCH.fmt(+(v * 5).toFixed(2)),
+    courbes: ks.map((k, i) => ({ f: t => xf[i] * (1 - Math.exp(-k * t)), coul: cols[i] })),
+    textes: ks.map((k, i) => ({ x: 1.6 + i * .2, y: xf[i] * (1 - Math.exp(-k * (1.6 + i * .2))), t: noms[i], coul: cols[i], dx: -22 + i * 2, dy: -6 })),
+    aria }));
+}
+
+/* ---------- 1. Température ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. La température');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>En général, <b>plus la température est élevée, plus la transformation est rapide</b>.</p></div>
+      <p>On abaisse la température pour ralentir des transformations indésirables (réfrigérateur, congélateur : les aliments se dégradent moins vite) ; on l'élève pour accélérer une transformation utile (autocuiseur, chauffage des réacteurs dans l'industrie).</p>
+      <div class="cle"><p><b class="cle-titre">La trempe</b></p>
+        <p>Pour bloquer une transformation à une date donnée, on refroidit brutalement le mélange (bain d'eau glacée) et on le dilue (eau glacée) : la transformation devient si lente qu'elle est quasiment arrêtée. On peut alors doser un réactif ou un produit tranquillement : c'est ainsi qu'on suit une transformation par des dosages.</p></div>
+    </div>
+    ${exemple(`<p>La même transformation est réalisée à 20 °C et à 40 °C, avec les mêmes quantités initiales :</p>
+      ${courbes([.9, .35], ['①', '②'], 'Deux courbes x(t) de même avancement final : la courbe 1 monte plus vite que la courbe 2')}
+      ${demo(['> Les deux courbes tendent vers le même x<sub>f</sub> (mêmes quantités initiales).', '> La courbe ① atteint x<sub>f</sub> plus tôt : cette transformation est plus rapide.', `${c('① : 40 °C ; ② : 20 °C')}`, '> La température ne change pas l\'état final, seulement la durée.'])}`)}`);
+  const inv = hasard([true, false]);
+  c_.aToi(carte, [
+    { titre: 'Lis les courbes', enonce: `<p>La même transformation est réalisée à 25 °C et à 60 °C, avec les mêmes quantités initiales.</p>${courbes(inv ? [.3, 1.1] : [1.1, .3], ['①', '②'], 'Deux courbes x(t) de même avancement final, de rapidités différentes')}`,
+      parties: [{ type: 'choix', q: 'Quelle courbe correspond à 60 °C ?', melanger: false, options: [o('1', 'la courbe ①'), o('2', 'la courbe ②')], bonne: inv ? '2' : '1',
+        indices: { 1: 'Plus la température est élevée, plus la transformation est rapide : cherche la courbe qui atteint x<sub>f</sub> le plus tôt.', 2: 'Plus la température est élevée, plus la transformation est rapide : cherche la courbe qui atteint x<sub>f</sub> le plus tôt.' },
+        solution: `<p>À 60 °C, la transformation est plus rapide : c'est la courbe qui monte le plus vite, la courbe ${inv ? '②' : '①'}.</p>` }] },
+    { titre: 'La trempe', parties: [{ type: 'choix', q: 'Pour doser le diiode formé à la date t = 5 min, on verse un prélèvement du mélange dans de l\'eau glacée. Pourquoi ?', colonne: true,
+      options: [o('bloq', 'pour bloquer la transformation : refroidi et dilué, le mélange n\'évolue presque plus'), o('acc', 'pour accélérer la transformation'), o('fin', 'pour changer l\'état final')], bonne: 'bloq',
+      indices: { acc: 'Une température plus basse et des concentrations plus faibles ralentissent la transformation.', fin: 'La trempe ne change pas l\'état final : elle ralentit la transformation au point de la bloquer.' },
+      solution: '<p>C\'est une trempe : température plus basse et concentrations plus faibles, la transformation est quasiment arrêtée ; la quantité de diiode dosée est celle de la date t = 5 min.</p>' }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Concentrations et solvant ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Les concentrations initiales et le solvant');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>En général, <b>plus les concentrations initiales des réactifs sont grandes, plus la transformation est rapide</b>.</p></div>
+      <div class="cle"><p>Le <b>solvant</b> est aussi un facteur cinétique : la même transformation n'a pas la même vitesse dans l'eau, dans l'éthanol ou dans un mélange eau-acétone.</p></div>
+      <p>Attention : si on change la quantité du réactif limitant, l'avancement final change aussi. Pour comparer seulement les vitesses, on compare des expériences de même x<sub>f</sub> (on change la concentration du réactif en excès), ou on compare les temps de demi-réaction (module 2).</p>
+    </div>
+    ${exemple(`<p>Ions iodure et peroxodisulfate, à la même température. Les ions iodure sont en excès ; la quantité d'ions peroxodisulfate (réactif limitant) est la même dans les deux expériences. Expérience A : [I<sup>−</sup>]<sub>0</sub> = 0,50 mol·L<sup>−1</sup> ; expérience B : [I<sup>−</sup>]<sub>0</sub> = 0,25 mol·L<sup>−1</sup>.</p>
+      ${courbes([.85, .4], ['A', 'B'], 'Deux courbes x(t) de même avancement final : A monte plus vite que B')}
+      ${demo(['> Même réactif limitant : même avancement final.', '> La concentration initiale en ions iodure est plus grande dans A :', `${c('A est plus rapide que B')}`])}`)}`);
+  // trois expériences : deux facteurs à reconnaître
+  const cas = hasard([
+    { texte: '① 20 °C, [R]<sub>0</sub> = 0,10 mol·L<sup>−1</sup> ; ② 20 °C, [R]<sub>0</sub> = 0,20 mol·L<sup>−1</sup> ; ③ 40 °C, [R]<sub>0</sub> = 0,20 mol·L<sup>−1</sup>', ordre: ['1', '2', '3'] },
+    { texte: '① 40 °C, [R]<sub>0</sub> = 0,20 mol·L<sup>−1</sup> ; ② 20 °C, [R]<sub>0</sub> = 0,10 mol·L<sup>−1</sup> ; ③ 20 °C, [R]<sub>0</sub> = 0,20 mol·L<sup>−1</sup>', ordre: ['2', '3', '1'] },
+  ]);
+  // courbes : la plus lente, l'intermédiaire, la plus rapide ; [R] désigne le réactif en excès
+  const k = { [cas.ordre[0]]: .25, [cas.ordre[1]]: .55, [cas.ordre[2]]: 1.3 };
+  const lettres = ['a', 'b', 'c'], perm = hasard([['1', '2', '3'], ['3', '1', '2'], ['2', '3', '1']]);
+  const plusRapide = cas.ordre[2], lettreRapide = lettres[perm.indexOf(plusRapide)];
+  c_.aToi(carte, [
+    { titre: 'Quelle expérience ?', enonce: `<p>Trois expériences avec la même quantité de réactif limitant ; [R]<sub>0</sub> est la concentration initiale du réactif en excès. ${cas.texte}.</p>
+        ${courbes(perm.map(x => k[x]), lettres, 'Trois courbes x(t) de même avancement final, a, b et c, de rapidités différentes')}`,
+      parties: [{ type: 'choix', q: 'Quelle courbe correspond à l\'expérience la plus rapide ?', melanger: false, options: lettres.map(l => o(l, 'la courbe ' + l)), bonne: lettreRapide,
+        indice: 'La plus rapide a la température la plus élevée et la concentration la plus grande ; sa courbe atteint x<sub>f</sub> le plus tôt.',
+        solution: `<p>L'expérience ${['①', '②', '③'][+plusRapide - 1]} (40 °C, 0,20 mol·L<sup>−1</sup>) est la plus rapide : courbe ${lettreRapide}, celle qui monte le plus vite.</p>` },
+      { type: 'choix', q: 'Que peut-on conclure en comparant les deux expériences à 20 °C ?', colonne: true,
+        options: [o('c', 'la concentration initiale est un facteur cinétique'), o('t', 'la température est un facteur cinétique'), o('r', 'on ne peut rien conclure')], bonne: 'c',
+        indices: { t: 'Les deux expériences à 20 °C ont la même température : seule la concentration change.', r: 'Seule la concentration change entre ces deux expériences : leur comparaison montre son effet.' },
+        solution: '<p>À la même température, seule la concentration change : celle de 0,20 mol·L<sup>−1</sup> est plus rapide. La concentration initiale est un facteur cinétique.</p>' }] },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p><b>Facteur cinétique</b> : grandeur qui modifie la vitesse d'une transformation.</p>
+      <p>En général, la transformation est plus rapide quand la <b>température</b> est plus élevée, quand les <b>concentrations initiales</b> des réactifs sont plus grandes ; le <b>solvant</b> est aussi un facteur cinétique.</p>
+      <p>Ils changent la durée, pas l'état final (à mêmes quantités initiales).</p></div>
+    <div class="cle"><p><b>Trempe</b> : refroidir brutalement et diluer pour bloquer la transformation (avant un dosage).</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1c_cours.html">Cours : interprétation microscopique →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+CCH.menu('module_1b_cours');
+</script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : questions — Cinétique chimique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="cch.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="cch.js"></script>
+<script src="figures.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* ============================================================
+   Série du module 2 : 10 questions (valeurs tirées au hasard).
+   1. t½ sur la courbe d'un produit        2. t½ sur la courbe d'un réactif limitant
+   3. valeur d'un réactif en excès à t½     4. v_app avec deux points de la tangente
+   5. v_disp (signe)                         6. conversion mmol·L⁻¹·min⁻¹ → mol·L⁻¹·s⁻¹
+   7. évolution de la vitesse                8. absorbance → concentration finale
+   9. conductivité → avancement             10. vitesses et coefficients stœchiométriques
+   ============================================================ */
+const { o, fmt, cs, sci, fr, demo, hasard, dd, COUL, T12 } = CCH;
+const nb = (q, label, valeur, unite, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, rel: .02, signe: false }, opts);
+const choix = (q, options, bonne, opts) => Object.assign({ type: 'choix', q, options, bonne, melanger: false }, opts);
+const MLM = 'mmol·L<sup>−1</sup>·min<sup>−1</sup>';
+
+// graphique : f(t), axes, tangente facultative par deux points
+function graphe(o) {
+  return CCH.fig(W => {
+    const d = { x: o.x, y: o.y, sous: o.sous || [5, 2], ratio: .58, largeur: 520, courbes: [{ f: o.f, coul: o.coul }], traits: [], points: [], textes: [], aria: o.aria };
+    if (o.tan) {
+      const [a, b] = o.tan, p = (b[1] - a[1]) / (b[0] - a[0]);
+      d.traits.push({ x1: a[0] - 100, y1: a[1] - 100 * p, x2: b[0] + 100, y2: b[1] + 100 * p, coul: COUL.tangente, ep: 1.6 });
+      [a, b].forEach((q, i) => { d.points.push({ x: q[0], y: q[1], coul: COUL.tangente }); d.textes.push({ x: q[0], y: q[1], t: 'AB'[i], dx: 7, dy: -7 }); });
+    }
+    return CCH.graphe(W, d);
+  });
+}
+const PAS_Y = { 12: [14, 2], 16: [20, 4], 20: [24, 4], 30: [35, 5], 40: [50, 10] };
+
+function t12Produit() {
+  const t12 = hasard([3, 4, 6, 8]), cf = hasard([12, 16, 20, 30]), k = Math.LN2 / t12, pas = t12 >= 6 ? 10 : 5;
+  return { theme: 'Temps de demi-réaction', enonce: `<p>Concentration d'un produit P au cours du temps.</p>${graphe({ x: [0, pas * 4, pas, 't (min)'], y: [0, ...PAS_Y[cf], '[P] (mmol/L)'], f: t => cf * (1 - Math.exp(-k * t)), coul: COUL.P, aria: 'Concentration d\'un produit en fonction du temps' })}`,
+    parties: [nb(`Détermine ${T12}.`, `${T12} ≈`, t12, 'min', { rel: null, tol: pas / 5 * .6, diag: () => 'Asymptote (valeur finale), moitié de cette valeur, lecture de la date.',
+      solution: demo([`> asymptote : ${fmt(cf)} mmol·L<sup>−1</sup> ; moitié : ${fmt(cf / 2)} mmol·L<sup>−1</sup>`, `${T12} ≈ ${fmt(t12)} min`]) })] };
+}
+function t12Reactif() {
+  const t12 = hasard([2, 4, 5, 8]), c0 = hasard([20, 30, 40]), k = Math.LN2 / t12, pas = t12 >= 5 ? 10 : 5;
+  return { theme: 'Temps de demi-réaction', enonce: `<p>Concentration d'un réactif R, limitant, au cours du temps.</p>${graphe({ x: [0, pas * 4, pas, 't (s)'], y: [0, ...PAS_Y[c0], '[R] (mmol/L)'], f: t => c0 * Math.exp(-k * t), coul: COUL.R, aria: 'Concentration d\'un réactif en fonction du temps, jusqu\'à 0' })}`,
+    parties: [nb(`Détermine ${T12}.`, `${T12} ≈`, t12, 's', { rel: null, tol: pas / 5 * .6, diag: () => `Réactif limitant : à ${T12}, il en reste la moitié, ${fmt(c0 / 2)} mmol·L<sup>−1</sup>.`,
+      solution: demo([`> [R]<sub>0</sub> / 2 = ${fmt(c0 / 2)} mmol·L<sup>−1</sup>`, `${T12} ≈ ${fmt(t12)} s`]) })] };
+}
+function excesMilieu() {
+  const [n0, nf] = hasard([[.45, .20], [.80, .30], [.60, .25], [1.2, .40]]), m = (n0 + nf) / 2;
+  return { theme: 'Réactif en excès', enonce: `<p>Un réactif en excès passe de ${fmt(n0)} mol au début à ${fmt(nf)} mol à la fin de la transformation.</p>`,
+    parties: [nb(`Quelle quantité en reste-t-il à ${T12} ?`, 'n =', m, 'mol', { diag: v => (Math.abs(v - n0 / 2) < .01 ? 'Il est en excès : la moitié du chemin est entre la valeur initiale et la valeur finale, pas la moitié de la valeur initiale.' : 'Mi-chemin entre la valeur initiale et la valeur finale.'),
+      solution: demo([`n(${T12}) = ${fr(fmt(n0) + ' + ' + fmt(nf), '2')}`, `= ${fmt(m)} mol`]) })] };
+}
+function vApp() {
+  const cf = hasard([20, 30]), t12 = hasard([4, 6]), k = Math.LN2 / t12, pente = cf * k;
+  const tB = Math.round(cf / pente / 2) * 2;     // tangente à l'origine jusqu'à une date entière paire
+  const yB = +(pente * tB).toFixed(1), v = yB / tB;
+  return { theme: 'Vitesse d\'apparition', enonce: `<p>Concentration d'un produit P. La tangente à l'origine passe par A(0 ; 0) et B(${tB} ; ${fmt(yB)}).</p>${graphe({ x: [0, 20, 5, 't (min)'], y: [0, ...PAS_Y[cf], '[P] (mmol/L)'], f: t => cf * (1 - Math.exp(-k * t)), coul: COUL.P, tan: [[0, 0], [tB, yB]], aria: 'Concentration d\'un produit et sa tangente à l\'origine' })}`,
+    parties: [nb('Calcule la vitesse volumique d\'apparition de P à t = 0.', 'v<sub>app</sub>(0) =', v, MLM, { calc: true, diag: () => 'Coefficient directeur de la tangente : (y<sub>B</sub> − y<sub>A</sub>) / (t<sub>B</sub> − t<sub>A</sub>).',
+      solution: demo([`v<sub>app</sub>(0) = ${fr(`${fmt(yB)} − 0`, `${tB} − 0`)}`, `≈ ${cs(v, 2)} ${MLM}`]) })] };
+}
+function vDisp() {
+  const cas = hasard([{ a: [0, 250], b: [34.7, 0], t: 0 }, { a: [10, 62], b: [20, 37], t: 15 }, { a: [0, .625], b: [24, 0], t: 0 }]);
+  const pente = (cas.b[1] - cas.a[1]) / (cas.b[0] - cas.a[0]), v = -pente;
+  const u = cas.a[1] < 1 ? 'mol·L<sup>−1</sup>·h<sup>−1</sup>' : cas.a[1] > 200 ? MLM : 'mmol·L<sup>−1</sup>·h<sup>−1</sup>';
+  return { theme: 'Vitesse de disparition', enonce: `<p>La tangente à la courbe de concentration d'un réactif R à la date t = ${cas.t} passe par A(${fmt(cas.a[0])} ; ${fmt(cas.a[1])}) et B(${fmt(cas.b[0])} ; ${fmt(cas.b[1])}).</p>`,
+    parties: [nb('Calcule la vitesse volumique de disparition de R à cette date.', 'v<sub>disp</sub> =', v, u, { calc: true, signe: true,
+      diag: x => (Math.abs(x + v) < .02 * v ? 'Une vitesse de disparition est positive : v<sub>disp</sub> = −d[R]/dt.' : 'Coefficient directeur de la tangente, puis changement de signe.'),
+      solution: demo([`> coefficient directeur : ${fr(`${fmt(cas.b[1])} − ${fmt(cas.a[1])}`, `${fmt(cas.b[0])} − ${fmt(cas.a[0])}`)} ≈ −${cs(v, 2)}`, `v<sub>disp</sub> = −${dd('[R]')} ≈ ${cs(v, 2)} ${u}`]) })] };
+}
+function conversion() {
+  const v = hasard([1.5, 2.4, 0.60, 7.2]), r = v * 1e-3 / 60;
+  return { theme: 'Unités de vitesse', parties: [{ type: 'sci', q: `Convertis v = ${fmt(v)} ${MLM} en mol·L<sup>−1</sup>·s<sup>−1</sup>.`, label: 'v =', valeur: r, cs: 2, unite: 'mol·L<sup>−1</sup>·s<sup>−1</sup>', calc: true,
+    diag: x => (Math.abs(x - v * 1e-3 * 60) < .03 * v * 0.06 ? '1 min = 60 s : une vitesse par seconde est 60 fois plus petite qu\'une vitesse par minute.' : '1 mmol = 10<sup>−3</sup> mol ; 1 min = 60 s.'),
+    solution: demo([`v = ${fr(`${fmt(v)} × 10<sup>−3</sup> mol`, 'L × 60 s')}`, `≈ ${sci(r, 2)} mol·L<sup>−1</sup>·s<sup>−1</sup>`]) }] };
+}
+function evolution() {
+  return { theme: 'Évolution de la vitesse', parties: [choix('Au cours d\'une transformation à température constante, la vitesse volumique de disparition d\'un réactif :',
+    [o('dim', 'diminue, car la concentration des réactifs diminue'), o('aug', 'augmente, car les produits s\'accumulent'), o('cst', 'reste constante')], 'dim',
+    { colonne: true, indices: { aug: 'Les tangentes sont de moins en moins inclinées.', cst: 'La courbe n\'est pas une droite : sa tangente change.' }, solution: '<p>Elle diminue (tangentes de moins en moins inclinées) et s\'annule à la fin : les réactifs sont consommés.</p>' })] };
+}
+function absorbance() {
+  const [Af, k] = hasard([[0.80, 320], [1.2, 400], [0.60, 250], [0.96, 480]]), c = Af / k;
+  return { theme: 'Absorbance et concentration', enonce: `<p>On suit la formation du diiode, seule espèce colorée, par spectrophotométrie : A = k [I<sub>2</sub>] avec k = ${k} L·mol<sup>−1</sup>. À la fin, A = ${fmt(Af)}.</p>`,
+    parties: [{ type: 'sci', q: 'Calcule la concentration finale en diiode.', label: '[I<sub>2</sub>]<sub>f</sub> =', valeur: c, cs: 2, unite: 'mol·L<sup>−1</sup>', calc: true,
+      diag: x => (Math.abs(x - Af * k) < .05 * Af * k ? 'A = k c donne c = A / k : on divise.' : 'c = A / k.'),
+      solution: demo([`[I<sub>2</sub>]<sub>f</sub> = ${fr('A', 'k')}`, `= ${fr(fmt(Af), String(k))}`, `≈ ${sci(c, 2)} mol·L<sup>−1</sup>`]) }] };
+}
+function conductivite() {
+  const [n0, sinf, s] = hasard([[1.8, 8.4, 6.1], [1.8, 8.4, 4.0], [2.5, 10.0, 7.5], [3.0, 12.0, 4.8]]), x = n0 * s / sinf;
+  return { theme: 'Conductivité et avancement', enonce: `<p>Hydrolyse de n<sub>0</sub> = ${fmt(n0)} mmol de chlorure de tertiobutyle : des ions sont formés, la conductivité est proportionnelle à l'avancement, x = n<sub>0</sub> σ / σ<sub>∞</sub>. À la fin, σ<sub>∞</sub> = ${fmt(sinf)} mS·cm<sup>−1</sup>.</p>`,
+    parties: [nb(`Calcule l'avancement quand σ = ${fmt(s)} mS·cm<sup>−1</sup>.`, 'x =', x, 'mmol', { calc: true, diag: () => 'x = n<sub>0</sub> × σ / σ<sub>∞</sub>.',
+      solution: demo([`x = n<sub>0</sub> × ${fr('σ', 'σ<sub>∞</sub>')}`, `= ${fmt(n0)} × ${fr(fmt(s), fmt(sinf))}`, `≈ ${cs(x, 2)} mmol`]) })] };
+}
+function coefficients() {
+  const v = hasard([2.6, 1.8, 3.4]);
+  return { theme: 'Vitesses et coefficients', enonce: `<p>2 N<sub>2</sub>O<sub>5</sub> → 4 NO<sub>2</sub> + O<sub>2</sub>. À une date donnée, v<sub>disp</sub>(N<sub>2</sub>O<sub>5</sub>) = ${fmt(v)} ${MLM}.</p>`,
+    parties: [nb('Quelle est alors la vitesse volumique d\'apparition de NO<sub>2</sub> ?', 'v<sub>app</sub>(NO<sub>2</sub>) =', 2 * v, MLM, { calc: true,
+      diag: x => (Math.abs(x - v / 2) < .02 * v ? 'Il se forme 4 NO<sub>2</sub> quand 2 N<sub>2</sub>O<sub>5</sub> disparaissent : NO<sub>2</sub> apparaît deux fois plus vite.' : 'Quand 2 N<sub>2</sub>O<sub>5</sub> disparaissent, 4 NO<sub>2</sub> apparaissent.'),
+      solution: demo(['> quand 2 N<sub>2</sub>O<sub>5</sub> disparaissent, 4 NO<sub>2</sub> apparaissent :', `v<sub>app</sub>(NO<sub>2</sub>) = ${fr('4', '2')} × v<sub>disp</sub>(N<sub>2</sub>O<sub>5</sub>)`, `= ${fmt(2 * v)} ${MLM}`]) })] };
+}
+
+CCH.serie({
+  app: document.getElementById('app'),
+  badge: 'MODULE 2 · QUESTIONS', titre: 'Demi-réaction et vitesses',
+  intro: '<p class="er-contexte">Temps de demi-réaction sur une courbe, vitesses volumiques avec une tangente, évolution de la vitesse, absorbance et conductivité. Les valeurs changent à chaque série.</p>',
+  questions: () => [t12Produit(), t12Reactif(), excesMilieu(), vApp(), vDisp(), conversion(), evolution(), absorbance(), conductivite(), coefficients()],
+  revoir: { href: 'module_2a_cours.html', label: 'Revoir les cours' },
+  suite: { href: 'module_3a_cours.html', label: 'Module 3 : ordre 1 →' },
+});
+CCH.menu('module_2_questions');
+</script>
+</body>
+</html>

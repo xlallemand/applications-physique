@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : équation différentielle — Cinétique chimique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="cch.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<link rel="stylesheet" href="../../assets/equations.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="cch.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="../../assets/equations.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 3 · COURS 2 / 2</span>
+    <h2 class="er-titre">Équation différentielle et temps de demi-réaction</h2>
+    <p class="er-contexte">La loi de vitesse d'ordre 1 est une <b>équation différentielle</b>. Sa solution, une exponentielle décroissante, explique les méthodes 2 et 3 du cours précédent.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 3b : équation différentielle d'ordre 1.
+   1. d[R]/dt = −k[R] ; solution [R] = [R]₀ e^(−kt) (vérification) ; mêmes mathématiques que la décharge
+      du condensateur (τ = 1/k) et la décroissance radioactive (λ) ; « À toi » : concentration à une date.
+   2. Passer à ln (démonstration EQ.demo, puis éditeur EQ : isoler k) ; ln([R]/[R]₀) = −kt.
+   3. t½ = ln 2 / k (démonstration EQ.demo) ; « À toi » : t½ à partir de k (ex. 12, 17, 18), k à partir de t½.
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { fr, o, demo, fmt, cs, proche, T12, CALC, ex } = CCH;
+const c = h => `<span class="c">${h}</span>`;
+const R = '[R]', R0 = '[R]<sub>0</sub>';
+// libellés des grandeurs de l'éditeur (espèce chimique en caractères droits)
+const G = { R: '<span class="eq-droit">[R]</span>', R0: '<span class="eq-droit">[R]<sub>0</sub></span>', k: 'k', t: 't', th: 't<sub>1/2</sub>', deux: '2' };
+const MODE_EMPLOI = `<p class="eq-consigne"><b>Comment faire :</b> glisse un outil (×(−1), ln) de la réserve sur <b>un membre</b> de l'équation, puis sur l'autre membre : une opération se fait toujours des deux côtés. Glisse une grandeur pour la déplacer : un facteur passe de l'autre côté du signe = en divisant, un dénominateur en multipliant. Touche une grandeur puis sa croix ✕ pour l'effacer. ⇄ inverse les deux membres, ↶ annule. Après chaque étape : « Vérifier l'étape ».</p>`;
+
+// étapes des démonstrations
+const DEMO_LN = [
+  { eq: 'R = R0 exp(- k t)' },
+  { op: '÷ [R]₀', eq: '[R|R0] = exp(- k t)', texte: 'On isole d\'abord l\'exponentielle : on divise les deux membres par [R]<sub>0</sub>.' },
+  { op: 'ln', eq: 'ln([R|R0]) = - k t', texte: 'On applique ln aux deux membres : ln annule e<sup>x</sup>.', final: true },
+];
+const DEMO_K = [
+  { eq: 'R = R0 exp(- k t)' },
+  { op: '÷ [R]₀', eq: '[R|R0] = exp(- k t)', texte: 'On divise les deux membres par [R]<sub>0</sub>.' },
+  { op: 'ln', eq: 'ln([R|R0]) = - k t', texte: 'On applique ln aux deux membres.' },
+  { op: '÷ t', eq: '[ln([R|R0])|t] = - k', texte: 'On divise les deux membres par t.' },
+  { op: '×(−1)', eq: '- [ln([R|R0])|t] = k', texte: 'k est précédée d\'un signe − : on multiplie les deux membres par −1.' },
+  { centre: '⇄', eq: 'k = - [ln([R|R0])|t]', final: true },
+];
+const DEMO_DEMI = [
+  { eq: '[1|deux] = exp(- k th)' },
+  { op: 'ln', eq: 'ln([1|deux]) = - k th', texte: 'On applique ln aux deux membres.' },
+  { op: 'ln(1/2) = −ln 2', eq: '- ln(deux) = - k th', texte: 'ln(1/2) = −ln 2.' },
+  { op: '×(−1)', eq: 'ln(deux) = k th', texte: 'On multiplie les deux membres par −1.' },
+  { op: '÷ k', eq: '[ln(deux)|k] = th', texte: 'On divise les deux membres par k.' },
+  { centre: '⇄', eq: 'th = [ln(deux)|k]', final: true },
+];
+const r = (a, b) => a + Math.random() * (b - a);
+
+/* ---------- 1. Équation différentielle ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. L\'équation différentielle et sa solution');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>La vitesse de disparition de R est v<sub>disp</sub>(R) = −${fr('d' + R, 'dt')}. Pour l'ordre 1, elle vaut aussi k ${R} :</p>
+      <div class="cle"><p class="crs-formule">${fr('d' + R, 'dt')} = −k ${R}</p>
+        <p>Sa solution, avec ${R} = ${R0} à t = 0 :</p>
+        <p class="crs-formule">${R}(t) = ${R0} e<sup>−kt</sup></p></div>
+      <p>C'est la même mathématique que la <b>décharge d'un condensateur</b> (u<sub>C</sub> = E e<sup>−t/τ</sup>, avec τ = 1/k) et la <b>décroissance radioactive</b> (N = N<sub>0</sub> e<sup>−λt</sup>).</p>
+      ${CCH.courbeCours({ type: 'R', asymptote: true, demi: true, aria: 'Concentration du réactif en fonction du temps : exponentielle décroissante de [R]0 vers 0' })}
+    </div>
+    ${exemple(`<p>On vérifie que ${R} = ${R0} e<sup>−kt</sup> est solution de l'équation différentielle.</p>
+      ${demo([`${fr('d' + R, 'dt')} = ${R0} × (−k) e<sup>−kt</sup>`, `= −k × ${R0} e<sup>−kt</sup>`, `= ${c('−k ' + R)}`, `> et à t = 0 : ${R} = ${R0} e<sup>0</sup> = ${R0}.`])}`)}`);
+  const [c0, k, t, u] = hasard([[250, .0349, 30, 'min'], [104, .055, 20, 'h'], [41.2, .0612, 15, 'min'], [250, .0349, 50, 'min']]);
+  const v = c0 * Math.exp(-k * t);
+  c_.aToi(carte, [
+    { titre: 'Concentration à une date', enonce: `<p>Ordre 1 : ${R0} = ${fmt(c0)} mmol·L<sup>−1</sup> et k = ${fmt(k)} ${u}<sup>−1</sup>.</p>`,
+      parties: [{ type: 'nombre', q: `Calcule ${R} à t = ${t} ${u}.`, label: `${R} =`, valeur: v, rel: .02, unite: 'mmol·L<sup>−1</sup>' + CALC, signe: false,
+        diag: x => (proche(x, c0 * Math.exp(k * t), .03) ? 'L\'exposant est négatif : e<sup>−kt</sup>.' : proche(x, c0 * (1 - k * t), .03) ? 'Utilise la touche e<sup>x</sup> de la calculatrice.' : `${R} = ${R0} e<sup>−kt</sup>.`),
+        solution: demo([`${R} = ${R0} e<sup>−kt</sup>`, `= ${fmt(c0)} × e<sup>−${fmt(k)} × ${t}</sup>`, `≈ ${c(cs(v, 2) + ' mmol·L<sup>−1</sup>')}`]) }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Passer à ln ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Pourquoi ln([R]/[R]<sub>0</sub>) est une droite');
+  c_.ajouter(carte, `<div class="cours-bloc"><p>On part de ${R} = ${R0} e<sup>−kt</sup> et on applique la même opération aux deux membres.</p></div>
+    <p class="er-consigne">Suis la démonstration, étape par étape.</p>`);
+  const zone = c_.ajouter(carte, '');
+  EQ.demo(zone, {
+    etapes: DEMO_LN, g: G,
+    onFini: () => {
+      c_.ajouter(carte, `<div class="cle"><p class="crs-formule">ln(${fr(R, R0)}) = −k t</p>
+          <p>ln(${R} / ${R0}) est proportionnel à t : en fonction de t, c'est une <b>droite passant par l'origine, de coefficient directeur −k</b> (méthode 2).</p></div>`);
+      c_.aToi(carte, [
+        { titre: 'Isole k', enonce: `<p class="er-consigne">Isole k dans ${R} = ${R0} e<sup>−kt</sup>.</p>${MODE_EMPLOI}`,
+          parties: [EQ.partie(EQ.exercice({ eq: 'R = R0 exp(- k t)', g: G, cible: 'k', outils: ['ln'],
+            valeurs: () => { const R0v = r(1, 300), k = r(.01, 2), t = r(.1, 50); return { R0: R0v, k, t, R: R0v * Math.exp(-k * t) }; },
+            aides: ['Isole d\'abord l\'exponentielle : glisse [R]<sub>0</sub> de l\'autre côté du signe =, il divisera.', 'Applique ln aux deux membres : glisse l\'outil ln sur un membre, puis sur l\'autre.', 't multiplie k : glisse-le de l\'autre côté, il divisera.', 'Il reste −k : applique ×(−1) aux deux membres.'] }),
+            { solution: `<p>k = −ln(${R} / ${R0}) / t.</p>`, etapes: DEMO_K, g: G })] },
+      ], 'Temps de demi-réaction →');
+    },
+  });
+  return carte;
+}
+
+/* ---------- 3. Temps de demi-réaction ---------- */
+function etape3(c_) {
+  const carte = c_.carte('3. Temps de demi-réaction : t<sub>1/2</sub> = ln 2 / k');
+  c_.ajouter(carte, `<div class="cours-bloc"><p>À t = ${T12}, le réactif limitant R a été à moitié consommé : ${R} = ${R0} / 2. Donc ${fr('1', '2')} = e<sup>−k ${T12}</sup>.</p></div>
+    <p class="er-consigne">Suis la démonstration, étape par étape.</p>`);
+  const zone = c_.ajouter(carte, '');
+  EQ.demo(zone, {
+    etapes: DEMO_DEMI, g: G,
+    onFini: () => {
+      c_.ajouter(carte, `<div class="cle"><p class="crs-formule">${T12} = ${fr('ln 2', 'k')}</p>
+          <p>${T12} ne dépend que de k, <b>pas de ${R0}</b> : c'est la méthode 3.</p></div>
+        ${exemple(`<p>Ex. 18 : k = 0,0612 min<sup>−1</sup>.</p>${demo([`${T12} = ${fr('ln 2', 'k')}`, `= ${fr('ln 2', '0,0612')}`, `≈ ${c('11,3 min')}`, '> la lecture graphique donnait 11,8 min : accord à 5 % près.'])}`)}`);
+      const [k, u, n] = hasard([[.0349, 'min', 12], [.055, 'h', 17], [.0612, 'min', 18], [.0012, 's', 0]]);
+      const th = Math.log(2) / k;
+      const [th2, u2] = hasard([[45, 's'], [20, 'min'], [8.5, 'min'], [70, 's']]);
+      const k2 = Math.log(2) / th2;
+      c_.aToi(carte, [
+        { titre: `Calcule ${T12}`, enonce: `<p>${n ? `Ex. ${n} : ` : ''}une transformation d'ordre 1 a pour constante de vitesse k = ${fmt(k)} ${u}<sup>−1</sup>.</p>`,
+          parties: [{ type: 'nombre', q: `Calcule le temps de demi-réaction (en ${u}).`, label: `${T12} =`, valeur: th, rel: .02, unite: u + CALC, signe: false,
+            diag: x => (proche(x, k / Math.log(2), .03) ? `${T12} = ln 2 / k, pas k / ln 2.` : proche(x, Math.log10(2) / k, .03) ? 'Utilise ln, pas log.' : proche(x, .5 / k, .03) ? 'C\'est ln 2, pas 1/2.' : `${T12} = ln 2 / k.`),
+            solution: demo([`${T12} = ${fr('ln 2', 'k')}`, `= ${fr('ln 2', fmt(k))}`, `≈ ${c(cs(th, 3) + ' ' + u)}`]) }] },
+        { titre: 'Calcule k', enonce: `<p>Une transformation d'ordre 1 a pour temps de demi-réaction ${T12} = ${fmt(th2)} ${u2}.</p>`,
+          parties: [{ type: 'nombre', q: `Calcule la constante de vitesse k (en ${u2}<sup>−1</sup>).`, label: 'k =', valeur: k2, rel: .02, unite: `${u2}<sup>−1</sup>` + CALC, signe: false,
+            diag: x => (proche(x, th2 / Math.log(2), .03) ? 'k = ln 2 / t<sub>1/2</sub>.' : proche(x, 1 / th2, .03) ? 'N\'oublie pas ln 2 : k = ln 2 / t<sub>1/2</sub>.' : `k = ln 2 / ${T12}.`),
+            solution: demo([`k = ${fr('ln 2', T12)}`, `= ${fr('ln 2', fmt(th2))}`, `≈ ${c(cs(k2, 2) + ' ' + u2 + '<sup>−1</sup>')}`]) }] },
+      ], 'Ce qu\'il faut retenir →');
+    },
+  });
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p class="crs-formule">${fr('d' + R, 'dt')} = −k ${R}</p><p class="crs-formule">${R}(t) = ${R0} e<sup>−kt</sup></p></div>
+    <div class="cle"><p class="crs-formule">ln(${fr(R, R0)}) = −k t</p><p class="crs-formule">${T12} = ${fr('ln 2', 'k')}</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3_questions.html">Série de questions →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+CCH.menu('module_3b_cours');
+</script>
+</body>
+</html>

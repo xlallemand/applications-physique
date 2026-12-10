@@ -57,6 +57,9 @@
                 d'une échelle de teinte de plus en plus foncés, en traits fins (solutions, dilution, rappels de chimie)
      analyse    droite d'étalonnage (points de mesure, lecture d'une inconnue en pointillés) et spectre infrarouge
                 en traits fins (axe décroissant, bandes vers le bas étiquetées O–H, C–H, C=O) (méthodes physiques d'analyse)
+     cinetique  courbe x(t) qui tend vers son asymptote x_f (pointillés), repère du temps de demi-réaction
+                (x_f/2 et t½) et tangente à l'origine ; à droite, un acte élémentaire écrit au tableau (NH₃ + H⁺)
+                avec sa flèche courbe du doublet de N vers H⁺ (cinétique chimique, mécanismes)
      formules:physique | formules:redox | formules:pile | formules:combustion | formules:ph | formules:algebre
    ============================================================ */
 (function () {
@@ -1444,6 +1447,59 @@
         ctx.fillText('A = k × c', x0 + 20, y0 + 40);
         ctx.font = `500 14px ${police()}`; ctx.globalAlpha = .15;
         ctx.fillText('σ = Σ λᵢ [Xᵢ]', x0 + 40, y0 + 64);
+      }
+    },
+
+    // Cinétique : courbe x(t) avec son asymptote, repère de t½ et tangente à l'origine ;
+    // acte élémentaire NH₃ + H⁺ et sa flèche courbe (pointe dans l'axe de la fin du trait)
+    cinetique(ctx, w, h, c) {
+      const hb = h / (1 + (reduit ? 0 : F));          // hauteur visible de l'en-tête
+      ctx.strokeStyle = c; ctx.fillStyle = c; ctx.lineWidth = 1;
+      for (let x = 0, i = 0; x <= w; x += 26, i++) { ctx.globalAlpha = i % 5 ? .04 : .09; trait(ctx, x, 0, x, h); }
+      for (let y = 0, i = 0; y <= h; y += 26, i++) { ctx.globalAlpha = i % 5 ? .04 : .09; trait(ctx, 0, y, w, y); }
+      const etroit = w < 700;
+      // ---- courbe x(t) ----
+      const x0 = etroit ? w * .08 : w * .05, x1 = etroit ? w * .95 : w * .5, y0 = hb * .14, y1 = hb * .84;
+      const yf = y0 + (y1 - y0) * .12, k = 4.2 / (x1 - x0);
+      const f = x => y1 - (y1 - yf) * (1 - Math.exp(-k * (x - x0)));
+      ctx.globalAlpha = .45; ctx.lineWidth = 1.5;
+      trait(ctx, x0, y1, x1, y1); trait(ctx, x0, y1, x0, y0);
+      ctx.font = `700 13px ${police()}`; ctx.globalAlpha = .5;
+      ctx.fillText('x', x0 + 6, y0 + 12); ctx.fillText('t', x1 - 10, y1 - 6);
+      ctx.globalAlpha = .35; ctx.lineWidth = 1.4; ctx.setLineDash([6, 5]);
+      trait(ctx, x0, yf, x1, yf);
+      const t12 = x0 + Math.LN2 / k, ym = (y1 + yf) / 2;
+      trait(ctx, x0, ym, t12, ym); trait(ctx, t12, ym, t12, y1); ctx.setLineDash([]);
+      ctx.globalAlpha = .6; ctx.lineWidth = 2.4; courbe(ctx, f, x0, x1);
+      ctx.globalAlpha = .35; ctx.lineWidth = 1.4;
+      const p = (y1 - yf) * k;                           // pente à l'origine (vers le haut)
+      trait(ctx, x0, y1, x0 + (y1 - yf) / p * 1.15, y1 - (y1 - yf) * 1.15);
+      ctx.globalAlpha = .6; ctx.beginPath(); ctx.arc(t12, ym, 4, 0, 7); ctx.fill();
+      ctx.font = `700 13px ${police()}`; ctx.globalAlpha = .5;
+      ctx.fillText('xf', x1 - 22, yf - 6); ctx.fillText('t½', t12 - 7, y1 + 16);
+      // ---- acte élémentaire et flèche courbe ----
+      if (!etroit) {
+        const ax = w * .6, ay = hb * .55;
+        ctx.globalAlpha = .55; ctx.font = `600 30px ${police()}`;
+        ctx.fillText('H₃N', ax, ay); ctx.fillText('+', ax + 108, ay); ctx.fillText('H⁺', ax + 150, ay);
+        ctx.fillText('→', ax + 205, ay); ctx.fillText('NH₄⁺', ax + 250, ay);
+        // doublet non liant de N, au-dessus
+        const nx = ax + 58, ny = ay - 30;
+        ctx.beginPath(); ctx.arc(nx - 5, ny, 2.6, 0, 7); ctx.arc(nx + 5, ny, 2.6, 0, 7); ctx.fill();
+        // flèche courbe du doublet vers H⁺ : la pointe suit la fin visible du trait
+        const P0 = [nx, ny - 8], P1 = [nx + 40, ny - 62], P2 = [ax + 125, ny - 62], P3 = [ax + 158, ny - 6];
+        const B = u => [0, 1].map(i => (1 - u) ** 3 * P0[i] + 3 * (1 - u) ** 2 * u * P1[i] + 3 * (1 - u) * u * u * P2[i] + u ** 3 * P3[i]);
+        const lt = 13;
+        let ub = 1; while (ub > 0 && Math.hypot(B(ub)[0] - P3[0], B(ub)[1] - P3[1]) < lt) ub -= .005;
+        const Q = B(ub), dx = P3[0] - Q[0], dy = P3[1] - Q[1], L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
+        ctx.globalAlpha = .6; ctx.lineWidth = 2.4; ctx.beginPath();
+        for (let u = 0; u <= ub + 1e-9; u += .02) { const q = B(Math.min(u, ub)); u === 0 ? ctx.moveTo(q[0], q[1]) : ctx.lineTo(q[0], q[1]); }
+        ctx.lineTo(Q[0], Q[1]); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(P3[0], P3[1]);
+        ctx.lineTo(Q[0] - uy * lt * .45, Q[1] + ux * lt * .45); ctx.lineTo(Q[0] + uy * lt * .45, Q[1] - ux * lt * .45); ctx.closePath(); ctx.fill();
+        ctx.font = `500 14px ${police()}`; ctx.globalAlpha = .2;
+        ctx.fillText('t½ : x(t½) = xf / 2', ax, ay + 50);
+        ctx.fillText('v = d[P] / dt', ax + 200, ay + 50);
       }
     },
 

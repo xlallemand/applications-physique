@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : questions — Cinétique chimique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="cch.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="cch.js"></script>
+<script src="figures.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* ============================================================
+   Série du module 1 : 10 questions (situations tirées au hasard).
+   1. rapide ou lente                   2. capteur adapté (pression, absorbance, conductivité)
+   3. temps de réponse du capteur       4. facteur cinétique mis en évidence par deux expériences
+   5. courbe de la température la plus élevée   6. trempe
+   7. concentration : effet microscopique        8. température : effet microscopique
+   9. type de catalyse                  10. propriétés d'un catalyseur
+   ============================================================ */
+const { o, hasard, melanger, demo, COUL } = CCH;
+const choix = (q, options, bonne, opts) => Object.assign({ type: 'choix', q, options, bonne, melanger: false }, opts);
+
+function rapideLente() {
+  const [nom, b, ind] = hasard([
+    ['la précipitation de l\'hydroxyde de cuivre(II) quand on verse de la soude dans une solution de sulfate de cuivre', 'rap', 'Le précipité apparaît dès le contact des réactifs.'],
+    ['la fermentation du jus de raisin en vin', 'lent', 'Elle dure des jours : on peut la suivre.'],
+    ['la combustion explosive d\'un mélange de méthane et d\'air', 'rap', 'Une explosion est achevée en un instant.'],
+    ['l\'oxydation de l\'acide oxalique par les ions permanganate, dont la couleur violette disparaît en quelques minutes', 'lent', 'La couleur disparaît en quelques minutes : on peut la suivre.'],
+    ['la réaction entre l\'acide chlorhydrique et la soude', 'rap', 'Les réactions acide-base sont en général achevées dès le contact.'],
+  ]);
+  return { theme: 'Rapide ou lente', parties: [choix(`La transformation suivante est-elle rapide ou lente : ${nom} ?`, [o('rap', 'rapide'), o('lent', 'lente')], b,
+    { indice: 'Rapide : aucun état intermédiaire visible. Lente : elle dure assez longtemps pour être suivie.', solution: `<p>${b === 'rap' ? 'Rapide' : 'Lente'} : ${ind}</p>` })] };
+}
+function capteur() {
+  const [eq, b, ind] = hasard([
+    ['Mg<sub>(s)</sub> + 2 H<sub>3</sub>O<sup>+</sup> → Mg<sup>2+</sup> + H<sub>2(g)</sub> + 2 H<sub>2</sub>O', 'P', 'Un gaz est formé : on mesure la pression dans un récipient fermé.'],
+    ['2 I<sup>−</sup> + H<sub>2</sub>O<sub>2</sub> + 2 H<sub>3</sub>O<sup>+</sup> → I<sub>2</sub> + 4 H<sub>2</sub>O (seul le diiode est coloré)', 'A', 'Le diiode, coloré, est formé : on mesure l\'absorbance.'],
+    ['(CH<sub>3</sub>)<sub>3</sub>C–Cl + 2 H<sub>2</sub>O → (CH<sub>3</sub>)<sub>3</sub>C–OH + H<sub>3</sub>O<sup>+</sup> + Cl<sup>−</sup> (espèces incolores)', 'S', 'Des ions sont formés à partir de molécules : on mesure la conductivité.'],
+    ['2 MnO<sub>4</sub><sup>−</sup> + 5 H<sub>2</sub>C<sub>2</sub>O<sub>4</sub> + 6 H<sup>+</sup> → 2 Mn<sup>2+</sup> + 10 CO<sub>2</sub> + 8 H<sub>2</sub>O, suivie par la disparition de la couleur violette des ions permanganate', 'A', 'L\'espèce colorée (MnO<sub>4</sub><sup>−</sup>) disparaît : on mesure l\'absorbance.'],
+  ]);
+  return { theme: 'Choisir le capteur', enonce: `<p>${eq}</p>`,
+    parties: [choix('Quel appareil permet de suivre cette transformation ?', [o('P', 'un capteur de pression'), o('A', 'un spectrophotomètre (absorbance)'), o('S', 'un conductimètre (conductivité)')], b,
+      { indice: 'Gaz formé ou consommé : pression ; espèce colorée : absorbance ; ions formés ou consommés : conductivité.', solution: `<p>${ind}</p>` })] };
+}
+function reponse() {
+  const [tr, duree, b] = hasard([['0,5 s', '20 minutes', 'oui'], ['10 s', '30 secondes', 'non'], ['2 s', '1 heure', 'oui'], ['5 s', '8 secondes', 'non']]);
+  return { theme: 'Temps de réponse', enonce: `<p>Un capteur a un temps de réponse de ${tr}. La transformation à suivre dure environ ${duree}.</p>`,
+    parties: [choix('Ce capteur convient-il ?', [o('oui', 'oui'), o('non', 'non')], b,
+      { indice: 'Le temps de réponse doit être très inférieur à la durée de la transformation.',
+        solution: `<p>${b === 'oui' ? `${tr} est très inférieur à ${duree} : il convient.` : `${tr} n'est pas très inférieur à ${duree} : la mesure serait en retard.`}</p>` })] };
+}
+function facteur() {
+  const cas = hasard([
+    { t: 'Expérience 1 : 20 °C, [I<sup>−</sup>]<sub>0</sub> = 0,10 mol·L<sup>−1</sup>. Expérience 2 : 20 °C, [I<sup>−</sup>]<sub>0</sub> = 0,20 mol·L<sup>−1</sup>.', b: 'c', s: 'Seule la concentration initiale change entre les deux expériences.' },
+    { t: 'Expérience 1 : 20 °C, [I<sup>−</sup>]<sub>0</sub> = 0,10 mol·L<sup>−1</sup>. Expérience 2 : 50 °C, [I<sup>−</sup>]<sub>0</sub> = 0,10 mol·L<sup>−1</sup>.', b: 'T', s: 'Seule la température change entre les deux expériences.' },
+    { t: 'Expérience 1 : 25 °C, solvant : eau. Expérience 2 : 25 °C, solvant : mélange eau-acétone, mêmes concentrations.', b: 'solv', s: 'Seul le solvant change entre les deux expériences.' },
+  ]);
+  return { theme: 'Facteur cinétique', enonce: `<p>${cas.t} L'expérience 2 est plus rapide.</p>`,
+    parties: [choix('Quel facteur cinétique ces deux expériences mettent-elles en évidence ?', [o('T', 'la température'), o('c', 'la concentration initiale'), o('solv', 'le solvant')], cas.b,
+      { indice: 'Cherche ce qui change entre les deux expériences.', solution: `<p>${cas.s}</p>` })] };
+}
+function courbes() {
+  const inv = hasard([true, false]), ks = inv ? [.25, .9] : [.9, .25], cols = [COUL.x, COUL.R];
+  const fig = CCH.fig(W => CCH.graphe(W, { x: [0, 10, 1, 't (min)'], y: [0, 1.2, .2, '[I_2] (mmol/L)'], ratio: .55, largeur: 460, fmtY: v => CCH.fmt(+(v * 8).toFixed(1)),
+    courbes: ks.map((k, i) => ({ f: t => 1 - Math.exp(-k * t), coul: cols[i] })),
+    textes: ks.map((k, i) => ({ x: 1.5, y: 1 - Math.exp(-k * 1.5), t: '①②'[i], coul: cols[i], dx: -20, dy: -6 })), aria: 'Deux courbes de concentration en diiode, de même valeur finale, l\'une plus rapide que l\'autre' }));
+  return { theme: 'Lire des courbes', enonce: `<p>La même transformation est réalisée à 15 °C et à 35 °C, avec les mêmes quantités initiales. On suit la concentration du diiode formé.</p>${fig}`,
+    parties: [choix('Quelle courbe a été obtenue à 35 °C ?', [o('1', 'la courbe ①'), o('2', 'la courbe ②')], inv ? '2' : '1',
+      { indice: 'À température plus élevée, la transformation est plus rapide : sa courbe atteint plus tôt la valeur finale.', solution: `<p>À 35 °C, la transformation est plus rapide : courbe ${inv ? '②' : '①'}. La valeur finale est la même : la température ne change pas l'état final.</p>` })] };
+}
+function trempe() {
+  return { theme: 'Trempe', enonce: '<p>Pour suivre une transformation par des dosages, on prélève 10 mL du mélange réactionnel à t = 6 min et on le verse dans 50 mL d\'eau glacée, avant de doser un produit.</p>',
+    parties: [choix('Que fait-on en versant le prélèvement dans l\'eau glacée ?', [o('tr', 'une trempe : la baisse de température et la dilution bloquent presque la transformation'), o('cat', 'on ajoute un catalyseur'), o('acc', 'on accélère la transformation pour la terminer')], 'tr',
+      { colonne: true, melanger: true, indice: 'Une température plus basse et des concentrations plus faibles ralentissent la transformation.', solution: '<p>C\'est une trempe : on dose la quantité présente à t = 6 min.</p>' })] };
+}
+function microC() {
+  return { theme: 'Interprétation microscopique', parties: [choix('On augmente la concentration d\'un réactif, à température constante. À l\'échelle microscopique :',
+    [o('f', 'la fréquence des chocs augmente'), o('p', 'la proportion de chocs efficaces augmente'), o('fp', 'la fréquence des chocs et la proportion de chocs efficaces augmentent')], 'f',
+    { colonne: true, indices: { p: 'L\'énergie des entités dépend de la température, pas de la concentration.', fp: 'La concentration ne change pas l\'énergie des entités : seulement la fréquence des rencontres.' },
+      solution: '<p>Plus d\'entités dans le même volume : elles se rencontrent plus souvent. La proportion de chocs efficaces, liée à l\'énergie, ne change pas.</p>' })] };
+}
+function microT() {
+  return { theme: 'Interprétation microscopique', parties: [choix('On élève la température du mélange réactionnel. À l\'échelle microscopique :',
+    [o('f', 'seule la fréquence des chocs augmente'), o('p', 'seule la proportion de chocs efficaces augmente'), o('fp', 'la fréquence des chocs et la proportion de chocs efficaces augmentent')], 'fp',
+    { colonne: true, indices: { f: 'Plus rapides, les entités ont aussi plus d\'énergie.', p: 'Plus rapides, les entités se rencontrent aussi plus souvent.' },
+      solution: '<p>Plus chaudes, les entités vont plus vite : elles se rencontrent plus souvent (fréquence des chocs ↗) et ont plus d\'énergie (proportion de chocs efficaces ↗).</p>' })] };
+}
+function typeCatalyse() {
+  const [nom, b, s] = hasard([
+    ['l\'hydrogénation d\'une huile (liquide) par le dihydrogène (gaz), sur du nickel en poudre', 'het', 'Le nickel est solide, les réactifs liquide et gazeux : plusieurs phases.'],
+    ['la dismutation de l\'eau oxygénée par la catalase du sang', 'enz', 'La catalase est une enzyme.'],
+    ['la dismutation de l\'eau oxygénée par des ions fer(III) en solution', 'hom', 'Les ions fer(III) sont dissous comme l\'eau oxygénée : une seule phase.'],
+    ['l\'hydrolyse d\'un ester en solution aqueuse, catalysée par des ions H<sup>+</sup> dissous', 'hom', 'Tout est dans la même solution : une seule phase.'],
+    ['la fermentation du sucre en éthanol par les enzymes des levures', 'enz', 'Les levures fournissent des enzymes.'],
+  ]);
+  return { theme: 'Type de catalyse', enonce: `<p>On considère ${nom}.</p>`,
+    parties: [choix('De quel type de catalyse s\'agit-il ?', [o('hom', 'homogène'), o('het', 'hétérogène'), o('enz', 'enzymatique')], b,
+      { indice: 'Une seule phase : homogène ; plusieurs phases : hétérogène ; enzyme : enzymatique.', solution: `<p>${s}</p>` })] };
+}
+function proprietes() {
+  const [aff, b, s] = hasard([
+    ['Un catalyseur augmente l\'avancement final.', 'faux', 'Un catalyseur ne modifie pas l\'état final : il diminue seulement la durée.'],
+    ['Un catalyseur apparaît dans l\'équation de la réaction.', 'faux', 'Consommé puis régénéré, il n\'apparaît pas dans l\'équation.'],
+    ['Un catalyseur diminue la durée de la transformation.', 'vrai', 'C\'est sa définition.'],
+    ['Un catalyseur est consommé puis régénéré.', 'vrai', 'On le retrouve à la fin : il n\'apparaît pas dans l\'équation.'],
+    ['Il faut beaucoup de catalyseur, autant que de réactifs.', 'faux', 'Un catalyseur agit en faible quantité, puisqu\'il est régénéré.'],
+  ]);
+  return { theme: 'Le catalyseur', enonce: `<p>« ${aff} »</p>`,
+    parties: [choix('Cette affirmation est-elle vraie ou fausse ?', [o('vrai', 'vraie'), o('faux', 'fausse')], b, { solution: `<p>${s}</p>`, indice: s })] };
+}
+
+CCH.serie({
+  app: document.getElementById('app'),
+  badge: 'MODULE 1 · QUESTIONS', titre: 'Suivi temporel et facteurs cinétiques',
+  intro: '<p class="er-contexte">Réactions lentes et rapides, choix du capteur, facteurs cinétiques, trempe, chocs efficaces, catalyse. Les situations changent à chaque série.</p>',
+  questions: () => [rapideLente(), capteur(), reponse(), facteur(), courbes(), trempe(), microC(), microT(), typeCatalyse(), proprietes()],
+  revoir: { href: 'module_1a_cours.html', label: 'Revoir les cours' },
+  suite: { href: 'module_2a_cours.html', label: 'Module 2 : temps de demi-réaction →' },
+});
+CCH.menu('module_1_questions');
+</script>
+</body>
+</html>
