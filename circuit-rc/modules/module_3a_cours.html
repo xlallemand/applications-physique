@@ -74,7 +74,7 @@ function etape1(c_) {
         solution: demo([`${uC} + RC ${dd(uC)} = 0`, `⟺ ${dd(uC)} + ${fr(uC, 'RC')} = 0`]) },
       { type: 'choix', q: 'τ = RC s\'exprime en :', melanger: false, options: [o('s', 'secondes'), o('ohm', 'ohms'), o('F', 'farads'), o('sans', 'sans unité')], bonne: 's',
         indice: `${dd(uC)} est en V·s<sup>−1</sup> ; ${fr(uC, 'RC')} a la même unité, et ${uC} est en V.`,
-        solution: demo([`> ${dd(uC)} et ${fr(uC, 'RC')} sont en V·s<sup>−1</sup>, ${uC} en V :`, `RC : ${fr('V', 'V·s<sup>−1</sup>')} = s`]) }] },
+        solution: demo([`> ${fr(uC, 'RC')} est en V·s<sup>−1</sup> ;`, `> ${uC} est en V ;`, `> donc RC est en s.`]) }] },
   ]);
   return carte;
 }
