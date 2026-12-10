@@ -25,7 +25,7 @@
   const t = (x, y, s, o) => { o = o || {}; return `<text x="${f1(x)}" y="${f1(y)}" font-size="${o.t || 12}" font-weight="${o.g || 600}" fill="${o.c || ENCRE2}" text-anchor="${o.a || 'start'}" font-family="${POLICE}">${s}</text>`; };
   // nom d'axe avec indice : '[N_2O_5] (mmol/L)' → indices en tspan
   const nomAxe = s => String(s).replace(/_(\w)/g, '<tspan font-size="9" dy="3">$1</tspan><tspan dy="-3">\u200b</tspan>')
-    .replace(/\^([+−])/g, '<tspan font-size="9" dy="-5">$1</tspan><tspan dy="5">\u200b</tspan>');
+    .replace(/\^(\d?[+−])/g, '<tspan font-size="9" dy="-5">$1</tspan><tspan dy="5">\u200b</tspan>');
   function graphe(W, d) {
     const L = Math.min(W, d.largeur || 520), H = Math.round(L * (d.ratio || .6));
     const [x0, x1, xp, xn] = d.x, [y0, y1, yp, yn] = d.y, [sx, sy] = d.sous || [1, 1];
@@ -75,7 +75,7 @@
       g += `<path d="${p}" fill="none" stroke="${k.coul || COUL.x}" stroke-width="${k.ep || 2.2}" stroke-linejoin="round"${k.tirets ? ` stroke-dasharray="${k.tirets === true ? '6 4' : k.tirets}"` : ''}/>`;
     });
     (d.points || []).forEach(s => { g += `<circle cx="${f1(X(s.x))}" cy="${f1(Y(s.y))}" r="4.5" fill="${s.coul || ENCRE}"/>`; });
-    (d.textes || []).forEach(s => { g += t(X(s.x) + (s.dx || 0), Y(s.y) + (s.dy || 0), s.t, { a: s.a, c: s.coul || ENCRE, g: 700, t: s.taille || 12 }); });
+    (d.textes || []).forEach(s => { g += t(X(s.x) + (s.dx || 0), Y(s.y) + (s.dy || 0), nomAxe(s.t), { a: s.a, c: s.coul || ENCRE, g: 700, t: s.taille || 12 }); });
     return `<div class="cch-fig-cadre"><svg viewBox="0 0 ${L} ${H}" width="${L}" height="${H}" class="cch-figure cch-graphe-svg" role="img" aria-label="${d.aria || 'Graphique'}">${g}</svg></div>`;
   }
   // segment coupé au rectangle [x0, x1] × [y0, y1] (Liang-Barsky)
