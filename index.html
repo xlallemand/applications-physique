@@ -413,9 +413,10 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
 
   const APPS = [
     // ---- Physique ----
-    { titre: 'Désintégration radioactive', dom: 'physique', niv: ['spe'], dossier: 'decroissance-radioactive',
-      desc: 'Simulation interactive de la loi de décroissance radioactive.',
-      mots: ['demi-vie', 'noyaux radioactifs', 'N(t)', 'exponentielle', 'hasard'] },
+    { titre: 'Désintégration radioactive', dom: 'physique', niv: ['spe', 'sti'], dossier: 'decroissance-radioactive',
+      desc: "Simulateur : désintégrations noyau par noyau, caractère aléatoire, N(t) = N₀e^(−λt), demi-vie, activité.",
+      mots: ['désintégration', 'radioactivité', 'aléatoire', 'hasard', 'probabilité', 'noyau', 'noyaux radioactifs', 'demi-vie', 't1/2', 'constante radioactive', 'λ', 'ln 2 / λ',
+        'exponentielle', 'N(t)', 'N0 e^(−λt)', 'loi de décroissance', 'activité', 'A = λN', 'becquerel', 'Bq', 'dés', 'lancer de dés', 'simulation', 'tirage', 'carbone 14', 'modélisation', 'moindres carrés'] },
     { titre: 'Chapitre 1 : Énergie et puissance', dom: 'physique', niv: ['sti'], dossier: 'energie-puissance',
       desc: 'Rendement, puissance moyenne et instantanée, énergie et aire sous la courbe.',
       mots: ['rendement', 'watt', 'joule', 'kWh', 'wattheure', 'STEP', 'diagramme énergétique', 'chaîne énergétique'] },
