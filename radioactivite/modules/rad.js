@@ -1098,6 +1098,7 @@
       sousModules: true,
       parties: [
         { nom: 'La loi de décroissance', slug: 'loi', cours: 'module_5a_cours', noms: { cours: 'Cours : la loi de décroissance' } },
+        { nom: 'Simulateur', externe: { app: 'decroissance-radioactive', page: 'index', nom: 'Simulateur : désintégration radioactive', appNom: 'Désintégration radioactive' } },
         { nom: 'Isoler t', slug: 'isoler', cours: 'module_5b_cours', noms: { cours: 'Cours : isoler t avec ln' } },
         { nom: 'Calculer t', slug: 'calcul', cours: 'module_5c_cours', noms: { cours: 'Cours : calculer t' } },
         { nom: 'Décroissance exponentielle', questions: 'module_5_questions' }] },
