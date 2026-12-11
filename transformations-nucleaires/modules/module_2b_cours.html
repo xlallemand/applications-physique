@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 2 : équilibrer une réaction nucléaire — Transformations nucléaires</title>
+<title>Module 2 : équilibrer une réaction nucléaire — Transformations nucléaires</title>
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
 <link rel="stylesheet" href="tn.css">
@@ -19,7 +19,7 @@
   <div class="er-card">
     <span class="er-badge">MODULE 2 · COURS 2 / 2</span>
     <h2 class="er-titre">Équilibrer une réaction nucléaire</h2>
-    <p class="er-contexte">Dans toute réaction nucléaire, spontanée (désintégration) ou provoquée (fission, fusion), le <b>nombre de nucléons</b> et la <b>charge</b> se conservent : c'est ce qui permet de compléter une équation.</p>
+    <p class="er-contexte">Dans toute réaction nucléaire, spontanée (désintégration) ou provoquée (fission, fusion), le <b>nombre de nucléons</b> et la <b>charge</b> se conservent : c'est ce qui permet de compléter une équation.</p>
   </div>
   <div id="etapes"></div>
 </div>
@@ -44,9 +44,9 @@ function etape1(c) {
   const carte = c.carte('1. Lois de conservation');
   const P = PARTICULES;
   c.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p><b class="cle-titre">Lois de conservation.</b> Au cours d'une réaction nucléaire :</p>
-        <ul class="er-liste"><li>la <b>charge électrique</b> se conserve : la somme des <b>Z</b> est la même à gauche et à droite de la flèche ;</li>
-          <li>le <b>nombre de nucléons</b> se conserve : la somme des <b>A</b> est la même à gauche et à droite.</li></ul></div>
+      <div class="cle"><p><b class="cle-titre">Lois de conservation.</b> Au cours d'une réaction nucléaire :</p>
+        <ul class="er-liste"><li>la <b>charge électrique</b> se conserve : la somme des <b>Z</b> est la même à gauche et à droite de la flèche ;</li>
+          <li>le <b>nombre de nucléons</b> se conserve : la somme des <b>A</b> est la même à gauche et à droite.</li></ul></div>
       <div class="cle"><p><b class="cle-titre">Particules à connaître.</b></p>
         <div class="crs-defile"><table class="crs-tab tn-tab">
           <tr><th>Particule</th><th>Symbole</th></tr>
@@ -54,24 +54,24 @@ function etape1(c) {
         </table></div></div>
     </div>
     ${exemple(`<p class="crs-calc tn-lisible">${equation([n(235, 92)], [n(4, 2, 'He'), n(231, 90)])}</p>
-      <p class="crs-calc">A : 235 = 4 + 231</p><p class="crs-calc">Z : 92 = 2 + 90</p>
+      <p class="crs-calc">A : 235 = 4 + 231</p><p class="crs-calc">Z : 92 = 2 + 90</p>
       <p class="crs-calc tn-lisible">${equation([n(14, 6)], [n(0, -1, 'e'), n(14, 7)])}</p>
-      <p class="crs-calc">A : 14 = 0 + 14</p><p class="crs-calc">Z : 6 = −1 + 7 (l'électron compte pour −1)</p>`, 'Exemples du cours')}`);
+      <p class="crs-calc">A : 14 = 0 + 14</p><p class="crs-calc">Z : 6 = −1 + 7 (l'électron compte pour −1)</p>`, 'Exemples du cours')}`);
   c.aToi(carte, [
     { titre: 'Vérifier la conservation', enonce: `<p class="crs-calc tn-lisible">${equation([n(226, 88)], [n(222, 86), n(4, 2, 'He')])}</p>`, parties: [
-      { type: 'champs', q: 'Sommes des A et des Z à droite de la flèche ?', ligne: true,
+      { type: 'champs', q: 'Sommes des A et des Z à droite de la flèche ?', ligne: true,
         champs: [{ label: 'somme des A =', valeur: 226, tol: 0, entier: true, signe: false }, { label: 'somme des Z =', valeur: 88, tol: 0, entier: true, signe: false }],
-        diag: v => (v[0] === 218 ? 'On additionne les A : 222 + 4.' : v[0] === 88 ? 'Les A sont les nombres du haut, les Z ceux du bas.' : 'A : 222 + 4 ; Z : 86 + 2.'),
-        solution: '<p>A : 222 + 4 = 226 ;</p><p>Z : 86 + 2 = 88 :</p><p>ce sont les nombres du radium, à gauche : A et Z sont conservés.</p>' }] },
-    { titre: 'Une équation juste ?', enonce: `<p class="crs-calc tn-lisible">${equation([n(60, 27)], [n(60, 28), n(0, 1, 'e')])}</p>`, parties: [
-      { type: 'choix', q: 'Cette équation est-elle juste ?', melanger: false, colonne: true,
-        options: [o('z', 'Non : Z n\'est pas conservé'), o('a', 'Non : A n\'est pas conservé'), o('ok', 'Oui, elle est juste')], bonne: 'z',
-        indices: { a: 'A : 60 = 60 + 0, A est bien conservé. Vérifie Z.', ok: 'Vérifie Z : 28 + 1 = 29, mais 27 à gauche.' },
-        solution: '<p>A : 60 = 60 + 0, conservé ;</p><p>Z : 28 + 1 = 29 ≠ 27, pas conservé.</p><p>Le cobalt 60 émet en fait un électron : 28 − 1 = 27.</p>' }] },
-    { titre: 'Particules', parties: [{ type: 'choix', q: `Quelle particule a pour symbole ${L(nuc(1, 0, 'n'))} ?`, melanger: false,
+        diag: v => (v[0] === 218 ? 'On additionne les A : 222 + 4.' : v[0] === 88 ? 'Les A sont les nombres du haut, les Z ceux du bas.' : 'A : 222 + 4 ; Z : 86 + 2.'),
+        solution: '<p>A : 222 + 4 = 226 ;</p><p>Z : 86 + 2 = 88 :</p><p>ce sont les nombres du radium, à gauche : A et Z sont conservés.</p>' }] },
+    { titre: 'Une équation juste ?', enonce: `<p class="crs-calc tn-lisible">${equation([n(60, 27)], [n(60, 28), n(0, 1, 'e')])}</p>`, parties: [
+      { type: 'choix', q: 'Cette équation est-elle juste ?', melanger: false, colonne: true,
+        options: [o('z', 'Non : Z n\'est pas conservé'), o('a', 'Non : A n\'est pas conservé'), o('ok', 'Oui, elle est juste')], bonne: 'z',
+        indices: { a: 'A : 60 = 60 + 0, A est bien conservé. Vérifie Z.', ok: 'Vérifie Z : 28 + 1 = 29, mais 27 à gauche.' },
+        solution: '<p>A : 60 = 60 + 0, conservé ;</p><p>Z : 28 + 1 = 29 ≠ 27, pas conservé.</p><p>Le cobalt 60 émet en fait un électron : 28 − 1 = 27.</p>' }] },
+    { titre: 'Particules', parties: [{ type: 'choix', q: `Quelle particule a pour symbole ${L(nuc(1, 0, 'n'))} ?`, melanger: false,
       options: [o('n', 'le neutron'), o('p', 'le proton'), o('e', 'l\'électron')], bonne: 'n',
-      indices: { p: 'Le proton a une charge : Z = 1 (c\'est un noyau d\'hydrogène, ¹₁H).', e: 'L\'électron a A = 0 et Z = −1.' },
-      solution: 'Le neutron : un nucléon (A = 1) sans charge (Z = 0).' }] },
+      indices: { p: 'Le proton a une charge : Z = 1 (c\'est un noyau d\'hydrogène, ¹₁H).', e: 'L\'électron a A = 0 et Z = −1.' },
+      solution: 'Le neutron : un nucléon (A = 1) sans charge (Z = 0).' }] },
   ]);
   return carte;
 }
@@ -81,50 +81,50 @@ function etape2(c) {
   const carte = c.carte('2. Compléter une équation de désintégration');
   c.ajouter(carte, `<div class="cours-bloc">
       <div class="cle"><p><b class="cle-titre">Méthode.</b></p>
-        <ol class="er-liste"><li>Conservation de A : on trouve le nombre de nucléons qui manque.</li>
-          <li>Conservation de Z : on trouve le nombre de charge qui manque.</li>
+        <ol class="er-liste"><li>Conservation de A : on trouve le nombre de nucléons qui manque.</li>
+          <li>Conservation de Z : on trouve le nombre de charge qui manque.</li>
           <li>On trouve l'élément d'après Z dans la classification périodique (Z fixe l'élément), ou la particule d'après A et Z.</li></ol></div>
     </div>
     ${exemple(`<p class="crs-calc tn-lisible">${equation([n(238, 92)], [n('A', 'Z', 'X'), n(4, 2, 'He')])}</p>
-      <p class="crs-calc">A : 238 = A + 4</p><p class="crs-calc">A = 238 − 4 = <span class="c">234</span></p>
-      <p class="crs-calc">Z : 92 = Z + 2</p><p class="crs-calc">Z = 92 − 2 = <span class="c">90</span></p>
-      <p>Dans la classification, Z = 90 est le <b>thorium</b> : ${L(nuc(234, 90, 'Th'))}.</p>`, 'Exemple du cours')}`);
+      <p class="crs-calc">A : 238 = A + 4</p><p class="crs-calc">A = 238 − 4 = <span class="c">234</span></p>
+      <p class="crs-calc">Z : 92 = Z + 2</p><p class="crs-calc">Z = 92 − 2 = <span class="c">90</span></p>
+      <p>Dans la classification, Z = 90 est le <b>thorium</b> : ${L(nuc(234, 90, 'Th'))}.</p>`, 'Exemple du cours')}`);
   const q = 'Complète A et Z par conservation (Valider), puis trouve le symbole.';
   c.aToi(carte, [
     { titre: 'Équations à compléter (exemples du cours)', parties: [partieEquation({ g: [n(239, 92)], d: [trou(n(239, 93), 'AZs'), n(0, -1, 'e')] }, { q,
-      solution: `<p>A : 239 − 0 = 239 ;</p><p>Z : 92 = Z − 1, donc Z = 93 :</p><p>c'est le neptunium, ${L(nuc(239, 93, 'Np'))}.</p>` })] },
+      solution: `<p>A : 239 − 0 = 239 ;</p><p>Z : 92 = Z − 1, donc Z = 93 :</p><p>c'est le neptunium, ${L(nuc(239, 93, 'Np'))}.</p>` })] },
     { parties: [partieEquation({ g: [n(217, 88)], d: [trou(n(213, 86), 'AZs'), n(4, 2, 'He')] }, { q,
-      solution: `<p>A : 217 − 4 = 213 ;</p><p>Z : 88 − 2 = 86 :</p><p>c'est le radon, ${L(nuc(213, 86, 'Rn'))}.</p>` })] },
+      solution: `<p>A : 217 − 4 = 213 ;</p><p>Z : 88 − 2 = 86 :</p><p>c'est le radon, ${L(nuc(213, 86, 'Rn'))}.</p>` })] },
     { parties: [partieEquation({ g: [n(103, 42)], d: [trou(n(103, 43), 'AZs'), n(0, -1, 'e')] }, { q,
-      solution: `<p>A : 103 ;</p><p>Z : 42 = Z − 1, donc Z = 43 :</p><p>c'est le technétium, ${L(nuc(103, 43, 'Tc'))}.</p>` })] },
+      solution: `<p>A : 103 ;</p><p>Z : 42 = Z − 1, donc Z = 43 :</p><p>c'est le technétium, ${L(nuc(103, 43, 'Tc'))}.</p>` })] },
     { parties: [partieEquation({ g: [n(174, 73)], d: [n(174, 72), trou(n(0, 1, 'e'), 'AZs')] }, { q: 'Complète A et Z de la particule par conservation (Valider), puis trouve-la.',
-      solution: `<p>A : 174 − 174 = 0 ;</p><p>Z : 73 − 72 = +1 :</p><p>c'est un positon ${L(nuc(0, 1, 'e'))} : radioactivité β<sup>+</sup>.</p>` })] },
+      solution: `<p>A : 174 − 174 = 0 ;</p><p>Z : 73 − 72 = +1 :</p><p>c'est un positon ${L(nuc(0, 1, 'e'))} : radioactivité β<sup>+</sup>.</p>` })] },
   ]);
   return carte;
 }
 
 /* ---------- 3. Réactions provoquées : fission, fusion ---------- */
 function etape3(c) {
-  const carte = c.carte('3. Réactions provoquées : fission et fusion');
+  const carte = c.carte('3. Réactions provoquées : fission et fusion');
   c.ajouter(carte, `<div class="cours-bloc">
-      <p>Une réaction nucléaire peut aussi être <b>provoquée</b> :</p>
+      <p>Une réaction nucléaire peut aussi être <b>provoquée</b> :</p>
       <div class="cle"><ul class="er-liste">
-        <li><b>fission</b> : un neutron frappe un noyau lourd (uranium 235, plutonium 239), qui se casse en deux noyaux plus légers en libérant quelques neutrons (centrales nucléaires) ;</li>
-        <li><b>fusion</b> : deux noyaux légers s'unissent en un noyau plus lourd (étoiles, projet ITER).</li></ul>
-        <p>Les mêmes lois de conservation s'appliquent. Le nombre écrit devant une particule la compte plusieurs fois : <b>3 neutrons</b> apportent 3 × 1 = 3 nucléons.</p></div>
+        <li><b>fission</b> : un neutron frappe un noyau lourd (uranium 235, plutonium 239), qui se casse en deux noyaux plus légers en libérant quelques neutrons (centrales nucléaires) ;</li>
+        <li><b>fusion</b> : deux noyaux légers s'unissent en un noyau plus lourd (étoiles, projet ITER).</li></ul>
+        <p>Les mêmes lois de conservation s'appliquent. Le nombre écrit devant une particule la compte plusieurs fois : <b>3 neutrons</b> apportent 3 × 1 = 3 nucléons.</p></div>
     </div>
     ${exemple(`<p class="crs-calc tn-lisible">${equation([n(235, 92), n(1, 0, 'n')], [n(93, 36), n(140, 56), neutrons(3)])}</p>
-      <p class="crs-calc">A : 235 + 1 = 93 + 140 + 3 × 1 = 236</p>
-      <p class="crs-calc">Z : 92 + 0 = 36 + 56 + 3 × 0 = 92</p>`, 'Exemple du cours : fission de l\'uranium 235')}`);
+      <p class="crs-calc">A : 235 + 1 = 93 + 140 + 3 × 1 = 236</p>
+      <p class="crs-calc">Z : 92 + 0 = 36 + 56 + 3 × 0 = 92</p>`, 'Exemple du cours : fission de l\'uranium 235')}`);
   c.aToi(carte, [
     { titre: 'Fission de l\'uranium 235', parties: [partieEquation({ g: [n(235, 92), n(1, 0, 'n')], d: [n(140, 54), trou(n(94, 38), 'AZs'), neutrons(2)] }, { q: 'Complète par conservation (Valider), puis trouve l\'élément.',
-      solution: `<p>A : 235 + 1 = 140 + A + 2, donc A = 94 ;</p><p>Z : 92 = 54 + Z, donc Z = 38 :</p><p>c'est le strontium, ${L(nuc(94, 38, 'Sr'))}.</p>` })] },
-    { parties: [partieEquation({ g: [n(235, 92), n(1, 0, 'n')], d: [n(90, 36), n(142, 56), trou(neutrons(4), 'k')] }, { q: 'Combien de neutrons sont libérés ?',
-      solution: '<p>A : 235 + 1 = 236 ;</p><p>90 + 142 = 232 ;</p><p>il manque 236 − 232 = 4 nucléons : 4 neutrons.</p>' })] },
+      solution: `<p>A : 235 + 1 = 140 + A + 2, donc A = 94 ;</p><p>Z : 92 = 54 + Z, donc Z = 38 :</p><p>c'est le strontium, ${L(nuc(94, 38, 'Sr'))}.</p>` })] },
+    { parties: [partieEquation({ g: [n(235, 92), n(1, 0, 'n')], d: [n(90, 36), n(142, 56), trou(neutrons(4), 'k')] }, { q: 'Combien de neutrons sont libérés ?',
+      solution: '<p>A : 235 + 1 = 236 ;</p><p>90 + 142 = 232 ;</p><p>il manque 236 − 232 = 4 nucléons : 4 neutrons.</p>' })] },
     { titre: 'Fission du plutonium 239', parties: [partieEquation({ g: [n(239, 94), n(1, 0, 'n')], d: [trou(n(135, 52), 'AZs'), n(102, 42), neutrons(3)] }, { q: 'Complète par conservation (Valider), puis trouve l\'élément.',
-      solution: `<p>A : 239 + 1 = A + 102 + 3, donc A = 135 ;</p><p>Z : 94 = Z + 42, donc Z = 52 :</p><p>c'est le tellure, ${L(nuc(135, 52, 'Te'))}.</p>` })] },
-    { titre: 'Fusion', parties: [partieEquation({ g: [n(2, 1), n(3, 1)], d: [n(4, 2, 'He'), trou(n(1, 0, 'n'), 'AZs')] }, { q: 'Fusion du deutérium et du tritium : complète, puis trouve la particule.',
-      solution: `<p>A : 2 + 3 − 4 = 1 ;</p><p>Z : 1 + 1 − 2 = 0 :</p><p>c'est un neutron ${L(nuc(1, 0, 'n'))}.</p>` })] },
+      solution: `<p>A : 239 + 1 = A + 102 + 3, donc A = 135 ;</p><p>Z : 94 = Z + 42, donc Z = 52 :</p><p>c'est le tellure, ${L(nuc(135, 52, 'Te'))}.</p>` })] },
+    { titre: 'Fusion', parties: [partieEquation({ g: [n(2, 1), n(3, 1)], d: [n(4, 2, 'He'), trou(n(1, 0, 'n'), 'AZs')] }, { q: 'Fusion du deutérium et du tritium : complète, puis trouve la particule.',
+      solution: `<p>A : 2 + 3 − 4 = 1 ;</p><p>Z : 1 + 1 − 2 = 0 :</p><p>c'est un neutron ${L(nuc(1, 0, 'n'))}.</p>` })] },
   ], 'Ce qu\'il faut retenir →');
   return carte;
 }
@@ -132,8 +132,8 @@ function etape3(c) {
 function aRetenir(c) {
   const carte = c.carte('À retenir');
   c.ajouter(carte, `<div class="cle"><p><b class="cle-titre">Conservation.</b> Même somme des A (nucléons) et même somme des Z (charge) à gauche et à droite de la flèche.</p></div>
-    <div class="cle"><p><b class="cle-titre">Compléter une équation.</b> A, puis Z par conservation ; l'élément d'après Z dans la classification, ou la particule d'après A et Z.</p></div>
-    <div class="cle"><p class="tn-lisible">Neutron ${nuc(1, 0, 'n')} ; proton ${nuc(1, 1, 'H')} ; électron ${nuc(0, -1, 'e')} ; positon ${nuc(0, 1, 'e')} ; noyau d'hélium ${nuc(4, 2, 'He')}.</p></div>
+    <div class="cle"><p><b class="cle-titre">Compléter une équation.</b> A, puis Z par conservation ; l'élément d'après Z dans la classification, ou la particule d'après A et Z.</p></div>
+    <div class="cle"><p class="tn-lisible">Neutron ${nuc(1, 0, 'n')} ; proton ${nuc(1, 1, 'H')} ; électron ${nuc(0, -1, 'e')} ; positon ${nuc(0, 1, 'e')} ; noyau d'hélium ${nuc(4, 2, 'He')}.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2_questions.html">Questions sur le module 2 →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#equilibrer">Fiche récapitulative</a></div>`);
   return carte;

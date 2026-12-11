@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 3 : lire t½, N₀/2ⁿ — Transformations nucléaires</title>
+<title>Module 3 : lire t½, N₀/2ⁿ — Transformations nucléaires</title>
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
 <link rel="stylesheet" href="tn.css">
@@ -19,7 +19,7 @@
   <div class="er-card">
     <span class="er-badge">MODULE 3 · COURS 4 / 4</span>
     <h2 class="er-titre">Lire une demi-vie, compter les demi-vies</h2>
-    <p class="er-contexte">Sur une courbe N(t), A(t) ou m(t), la demi-vie se lit en trois gestes. Et quand la durée est un nombre entier de demi-vies, le calcul se fait de tête : N<sub>0</sub>/2<sup>n</sup>.</p>
+    <p class="er-contexte">Sur une courbe N(t), A(t) ou m(t), la demi-vie se lit en trois gestes. Et quand la durée est un nombre entier de demi-vies, le calcul se fait de tête : N<sub>0</sub>/2<sup>n</sup>.</p>
   </div>
   <div id="etapes"></div>
 </div>
@@ -44,59 +44,59 @@ function etape1(c_) {
   const carte = c_.carte('1. Lire la demi-vie sur une courbe');
   c_.ajouter(carte, `<div class="cours-bloc">
       <div class="cle"><p><b class="cle-titre">Méthode.</b></p>
-        <ol class="er-liste"><li><b>diviser par 2</b> la valeur initiale sur l'axe des ordonnées ;</li>
-          <li><b>reporter sur la courbe</b> ;</li>
-          <li><b>reporter sur l'axe des abscisses</b> : on lit t<sub>1/2</sub>.</li></ol>
+        <ol class="er-liste"><li><b>diviser par 2</b> la valeur initiale sur l'axe des ordonnées ;</li>
+          <li><b>reporter sur la courbe</b> ;</li>
+          <li><b>reporter sur l'axe des abscisses</b> : on lit t<sub>1/2</sub>.</li></ol>
         <p>Même méthode avec l'activité A ou la masse m (proportionnelles à N). Lis bien l'unité de chaque axe.</p></div>
     </div>
-    ${exemple(`${figCourbe(Object.assign({}, COURS_N, { reperes: [{ y: 5000, txt: '÷ 2 : 5 000', txtT: 't½ = 55 s' }] }), 'Nombre de noyaux restants : 10 000 au départ, 5 000 à 55 s')}
-      <p class="crs-calc">N<sub>0</sub> = 10 000 ;</p><p class="crs-calc">N<sub>0</sub>/2 = 5 000 ;</p><p class="crs-calc">on reporte sur la courbe puis sur l'axe des temps : <span class="c">t<sub>1/2</sub> = 55 s</span></p>`)}`);
+    ${exemple(`${figCourbe(Object.assign({}, COURS_N, { reperes: [{ y: 5000, txt: '÷ 2 : 5 000', txtT: 't½ = 55 s' }] }), 'Nombre de noyaux restants : 10 000 au départ, 5 000 à 55 s')}
+      <p class="crs-calc">N<sub>0</sub> = 10 000 ;</p><p class="crs-calc">N<sub>0</sub>/2 = 5 000 ;</p><p class="crs-calc">on reporte sur la courbe puis sur l'axe des temps : <span class="c">t<sub>1/2</sub> = 55 s</span></p>`)}`);
   c_.aToi(carte, [
     { titre: 'Avec l\'activité (iode 131)', parties: [partieLecture({ f: decroit(600, 8), y0: 600, sym: 'A', grilleFine: true,
       x: { max: 40, pas: 5, fin: 1, titre: 't (en jours)' }, y: { max: 600, pas: 100, fin: 50, titre: 'A (en Bq)' }, rep: { unite: 'jours' } },
-      { q: 'Mesure la demi-vie de l\'iode 131.', solution: '<p>A<sub>0</sub>/2 = 600 / 2 = 300 Bq ;</p><p>on lit t<sub>1/2</sub> = 8 jours.</p>' })] },
+      { q: 'Mesure la demi-vie de l\'iode 131.', solution: '<p>A<sub>0</sub>/2 = 600 / 2 = 300 Bq ;</p><p>on lit t<sub>1/2</sub> = 8 jours.</p>' })] },
     { titre: 'Avec la masse (césium 137)', parties: [partieLecture({ f: decroit(2, 30), y0: 2, sym: 'm', grilleFine: true,
       x: { max: 150, pas: 25, fin: 5, titre: 't (en ans)' }, y: { max: 2, pas: .5, fin: .1, titre: 'm (en mg)' }, rep: { unite: 'ans' } },
-      { q: 'Mesure la demi-vie du césium 137.', solution: '<p>m<sub>0</sub>/2 = 2,0 / 2 = 1,0 mg ;</p><p>on lit t<sub>1/2</sub> = 30 ans.</p>' })] },
+      { q: 'Mesure la demi-vie du césium 137.', solution: '<p>m<sub>0</sub>/2 = 2,0 / 2 = 1,0 mg ;</p><p>on lit t<sub>1/2</sub> = 30 ans.</p>' })] },
   ]);
   return carte;
 }
 
 /* ---------- 2. Après n demi-vies ---------- */
 function etape2(c_) {
-  const carte = c_.carte('2. Après n demi-vies : N<sub>0</sub>/2<sup>n</sup>');
+  const carte = c_.carte('2. Après n demi-vies : N<sub>0</sub>/2<sup>n</sup>');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p>À chaque demi-vie, le nombre de noyaux restants est divisé par 2 :</p>
+      <div class="cle"><p>À chaque demi-vie, le nombre de noyaux restants est divisé par 2 :</p>
         <div class="crs-defile"><table class="crs-tab tn-tab">
           <tr><th>t</th><td>0</td><td>t<sub>1/2</sub></td><td>2t<sub>1/2</sub></td><td>3t<sub>1/2</sub></td><td>n t<sub>1/2</sub></td></tr>
           <tr><th>N</th><td>N<sub>0</sub></td><td>N<sub>0</sub>/2</td><td>N<sub>0</sub>/4</td><td>N<sub>0</sub>/8</td><td>N<sub>0</sub>/2<sup>n</sup></td></tr></table></div>
-        <p>Ce n'est <b>pas une proportionnalité</b> : en deux fois plus de temps, il ne reste pas deux fois moins de noyaux.</p>
+        <p>Ce n'est <b>pas une proportionnalité</b> : en deux fois plus de temps, il ne reste pas deux fois moins de noyaux.</p>
         <p>Si la durée n'est <b>pas un nombre entier</b> de demi-vies, on utilise N = N<sub>0</sub>e<sup>−λt</sup>.</p></div>
     </div>
-    ${exemple(`<p>Iode 131 : t<sub>1/2</sub> = 8 jours ; N<sub>0</sub> = 8,0 × 10<sup>12</sup> noyaux. Au bout de 24 jours :</p>
+    ${exemple(`<p>Iode 131 : t<sub>1/2</sub> = 8 jours ; N<sub>0</sub> = 8,0 × 10<sup>12</sup> noyaux. Au bout de 24 jours :</p>
       ${demo(['n = 24 / 8 = 3 demi-vies', 'N = N<sub>0</sub> / 2<sup>3</sup>', '= 8,0 × 10<sup>12</sup> / 8', `= ${c('1,0 × 10<sup>12</sup> noyaux')}`])}`)}`);
   const [N0, th, n, u] = hasard([[8.0e12, 8, 4, 'jours'], [1.6e20, 30, 3, 'ans'], [6.4e15, 5730, 2, 'ans'], [3.2e10, 3.8, 5, 'jours']]);
   const [N02, th2, t2, u2] = hasard([[1.0e20, 30, 75, 'ans'], [5.0e14, 8.0, 20, 'jours'], [2.0e16, 5730, 10000, 'ans']]);
   const N2 = N02 * Math.exp(-Math.log(2) / th2 * t2);
   c_.aToi(carte, [
-    { titre: 'Nombre entier de demi-vies', enonce: `<p>t<sub>1/2</sub> = ${fmt(th)} ${u} ; N<sub>0</sub> = ${sci(N0, 2)} noyaux.</p>`,
-      parties: [{ type: 'nombre', q: `Combien de demi-vies y a-t-il en ${fmt(n * th)} ${u} ?`, label: 'n =', valeur: n, tol: 0, entier: true, signe: false,
+    { titre: 'Nombre entier de demi-vies', enonce: `<p>t<sub>1/2</sub> = ${fmt(th)} ${u} ; N<sub>0</sub> = ${sci(N0, 2)} noyaux.</p>`,
+      parties: [{ type: 'nombre', q: `Combien de demi-vies y a-t-il en ${fmt(n * th)} ${u} ?`, label: 'n =', valeur: n, tol: 0, entier: true, signe: false,
         diag: v => `n = durée / t<sub>1/2</sub> = ${fmt(n * th)} / ${fmt(th)}.`, solution: `<p>n = ${fmt(n * th)} / ${fmt(th)} = ${n}.</p>` },
-      { type: 'sci', q: `Combien reste-t-il de noyaux au bout de ${fmt(n * th)} ${u} ?`, label: 'N =', valeur: N0 / Math.pow(2, n), unite: 'noyaux' + CALC,
-        diag: v => (proche(v, N0 / (2 * n), .03) ? `On divise ${n} fois par 2 : par 2<sup>${n}</sup> = ${Math.pow(2, n)}, pas par 2 × ${n}.` : `N = N<sub>0</sub> / 2<sup>${n}</sup>.`),
+      { type: 'sci', q: `Combien reste-t-il de noyaux au bout de ${fmt(n * th)} ${u} ?`, label: 'N =', valeur: N0 / Math.pow(2, n), unite: 'noyaux' + CALC,
+        diag: v => (proche(v, N0 / (2 * n), .03) ? `On divise ${n} fois par 2 : par 2<sup>${n}</sup> = ${Math.pow(2, n)}, pas par 2 × ${n}.` : `N = N<sub>0</sub> / 2<sup>${n}</sup>.`),
         solution: demo([`N = N<sub>0</sub> / 2<sup>${n}</sup>`, `= ${sci(N0, 2)} / ${Math.pow(2, n)}`, `= ${c(sci(N0 / Math.pow(2, n), 2) + ' noyaux')}`]) }] },
-    { titre: 'Nombre non entier de demi-vies', enonce: `<p>t<sub>1/2</sub> = ${fmt(th2)} ${u2} ; N<sub>0</sub> = ${sci(N02, 2)} noyaux.</p>`,
-      parties: [{ type: 'sci', q: `Combien reste-t-il de noyaux au bout de ${fmt(t2)} ${u2} ?`, label: 'N =', valeur: N2, unite: 'noyaux' + CALC,
-        diag: v => (proche(v, N02 / Math.pow(2, Math.round(t2 / th2)), .03) ? `${fmt(t2)} / ${fmt(th2)} n'est pas un nombre entier : utilise N = N<sub>0</sub>e<sup>−λt</sup>, avec λ = ln 2 / t<sub>1/2</sub>.` : proche(v, N02 * t2 / th2 / 2, .05) ? 'Ce n\'est pas une proportionnalité : utilise N = N<sub>0</sub>e<sup>−λt</sup>.' : 'λ = ln 2 / t<sub>1/2</sub>, puis N = N<sub>0</sub>e<sup>−λt</sup>.'),
-        solution: demo([`${fmt(t2)} / ${fmt(th2)} = ${fmt(+(t2 / th2).toFixed(2))} : pas un nombre entier de demi-vies`, `λ = ln 2 / t<sub>1/2</sub> = ln 2 / ${fmt(th2)}`, `N = N<sub>0</sub> ${ex('−λt')}`, `= ${sci(N02, 2)} × e<sup>−(ln 2 / ${fmt(th2)}) × ${fmt(t2)}</sup>`, `≈ ${c(sci(N2, 2) + ' noyaux')}`]) }] },
+    { titre: 'Nombre non entier de demi-vies', enonce: `<p>t<sub>1/2</sub> = ${fmt(th2)} ${u2} ; N<sub>0</sub> = ${sci(N02, 2)} noyaux.</p>`,
+      parties: [{ type: 'sci', q: `Combien reste-t-il de noyaux au bout de ${fmt(t2)} ${u2} ?`, label: 'N =', valeur: N2, unite: 'noyaux' + CALC,
+        diag: v => (proche(v, N02 / Math.pow(2, Math.round(t2 / th2)), .03) ? `${fmt(t2)} / ${fmt(th2)} n'est pas un nombre entier : utilise N = N<sub>0</sub>e<sup>−λt</sup>, avec λ = ln 2 / t<sub>1/2</sub>.` : proche(v, N02 * t2 / th2 / 2, .05) ? 'Ce n\'est pas une proportionnalité : utilise N = N<sub>0</sub>e<sup>−λt</sup>.' : 'λ = ln 2 / t<sub>1/2</sub>, puis N = N<sub>0</sub>e<sup>−λt</sup>.'),
+        solution: demo([`${fmt(t2)} / ${fmt(th2)} = ${fmt(+(t2 / th2).toFixed(2))} : pas un nombre entier de demi-vies`, `λ = ln 2 / t<sub>1/2</sub> = ln 2 / ${fmt(th2)}`, `N = N<sub>0</sub> ${ex('−λt')}`, `= ${sci(N02, 2)} × e<sup>−(ln 2 / ${fmt(th2)}) × ${fmt(t2)}</sup>`, `≈ ${c(sci(N2, 2) + ' noyaux')}`]) }] },
   ], 'Ce qu\'il faut retenir →');
   return carte;
 }
 
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p><b>Lire t<sub>1/2</sub></b> : diviser par 2 la valeur initiale, reporter sur la courbe, reporter sur l'axe des temps (avec N, A ou m).</p></div>
-    <div class="cle"><p>Après n demi-vies : <b>N = N<sub>0</sub>/2<sup>n</sup></b> ; pas une proportionnalité. Nombre non entier de demi-vies : N = N<sub>0</sub>e<sup>−λt</sup>.</p></div>
+  c_.ajouter(carte, `<div class="cle"><p><b>Lire t<sub>1/2</sub></b> : diviser par 2 la valeur initiale, reporter sur la courbe, reporter sur l'axe des temps (avec N, A ou m).</p></div>
+    <div class="cle"><p>Après n demi-vies : <b>N = N<sub>0</sub>/2<sup>n</sup></b> ; pas une proportionnalité. Nombre non entier de demi-vies : N = N<sub>0</sub>e<sup>−λt</sup>.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3_questions.html">Questions sur le module 3 →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#lecture">Fiche récapitulative</a></div>`);
   return carte;

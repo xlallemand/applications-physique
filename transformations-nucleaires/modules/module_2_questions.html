@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 2 : questions — Transformations nucléaires</title>
+<title>Module 2 : questions — Transformations nucléaires</title>
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
 <link rel="stylesheet" href="tn.css">
@@ -107,7 +107,7 @@ function qCours() {
   const fils = Object.assign(n(f.A, f.Z), { inc: 'AZs' });
   return { theme: 'Exemple du cours', consigne: `Le ${nomNoyau(pere)} est radioactif ${P[t].type}. Complète l'équation de sa désintégration.`,
     parties: [partieEquation({ g: [pere], d: d.ordre ? [d.part, fils] : [fils, d.part] }, { q: 'Trouve A et Z par conservation (Valider), puis l\'élément d\'après Z.',
-      solution: `<p>A = ${pere.A} − ${d.part.A} = ${f.A} ;</p><p>Z = ${pere.Z} − (${signe(d.part.Z)}) = ${f.Z} : c'est le ${nomDe(f.Z)}.</p>` })] };
+      solution: `<p>A = ${pere.A} − ${d.part.A} = ${f.A} ;</p><p>Z = ${pere.Z} − (${signe(d.part.Z)}) = ${f.Z} : c'est le ${nomDe(f.Z)}.</p>` })] };
 }
 // fissions et fusion du cours : un nombre ou un noyau à trouver
 const neutrons = k => Object.assign(n(1, 0, 'n'), { k });
@@ -118,10 +118,10 @@ function qFission() {
   const X = quoi === 'x' ? Object.assign({}, x, { inc: 'AZs' }) : x, Y = quoi === 'y' ? Object.assign({}, y, { inc: 'AZs' }) : y;
   const N = quoi === 'k' ? Object.assign(neutrons(k), { inc: 'k' }) : neutrons(k);
   const cherche = quoi === 'k' ? y : quoi === 'x' ? x : y;
-  return { theme: 'Fission', consigne: `Fission ${pere.Z === 94 ? 'du plutonium 239' : 'de l\'uranium 235'} par un neutron : complète l'équation.`,
-    parties: [partieEquation({ g: [pere, n(1, 0, 'n')], d: [X, Y, N] }, { q: quoi === 'k' ? 'Combien de neutrons sont libérés ?' : 'Trouve A et Z par conservation (Valider), puis l\'élément.',
-      solution: quoi === 'k' ? `<p>A : ${pere.A} + 1 = ${pere.A + 1} ;</p><p>${x.A} + ${y.A} = ${x.A + y.A} ;</p><p>${pere.A + 1} − ${x.A + y.A} = ${k} neutrons.</p>`
-        : `<p>A = ${pere.A} + 1 − ${quoi === 'x' ? y.A : x.A} − ${k} = ${cherche.A} ;</p><p>Z = ${pere.Z} − ${quoi === 'x' ? y.Z : x.Z} = ${cherche.Z} : c'est le ${nomDe(cherche.Z)}.</p>` })] };
+  return { theme: 'Fission', consigne: `Fission ${pere.Z === 94 ? 'du plutonium 239' : 'de l\'uranium 235'} par un neutron : complète l'équation.`,
+    parties: [partieEquation({ g: [pere, n(1, 0, 'n')], d: [X, Y, N] }, { q: quoi === 'k' ? 'Combien de neutrons sont libérés ?' : 'Trouve A et Z par conservation (Valider), puis l\'élément.',
+      solution: quoi === 'k' ? `<p>A : ${pere.A} + 1 = ${pere.A + 1} ;</p><p>${x.A} + ${y.A} = ${x.A + y.A} ;</p><p>${pere.A + 1} − ${x.A + y.A} = ${k} neutrons.</p>`
+        : `<p>A = ${pere.A} + 1 − ${quoi === 'x' ? y.A : x.A} − ${k} = ${cherche.A} ;</p><p>Z = ${pere.Z} − ${quoi === 'x' ? y.Z : x.Z} = ${cherche.Z} : c'est le ${nomDe(cherche.Z)}.</p>` })] };
 }
 // déplacement dans le diagramme (N, Z)
 function qDeplacement() {
@@ -129,10 +129,10 @@ function qDeplacement() {
   const pere = hasard(NOYAUX[t]), N = pere.A - pere.Z;
   const opts = { alpha: [-2, -2], moins: [1, -1], plus: [-1, 1] };
   return { theme: 'Diagramme (N, Z)', enonce: `<p>Le noyau ${L(nuc(pere.A, pere.Z, pere.s))} (Z = ${pere.Z}, N = ${N}) est radioactif ${P[t].type}.</p>`,
-    parties: [{ type: 'choix', q: 'Dans quelle case du diagramme (N, Z) est son noyau fils ?', melanger: false,
+    parties: [{ type: 'choix', q: 'Dans quelle case du diagramme (N, Z) est son noyau fils ?', melanger: false,
       options: Object.keys(opts).map(k => o(k, `Z = ${pere.Z + opts[k][0]}, N = ${N + opts[k][1]}`)), bonne: t,
-      indices: { alpha: 'Z − 2, N − 2 : c\'est α (noyau d\'hélium émis).', moins: 'Z + 1, N − 1 : c\'est β<sup>−</sup> (un neutron devient un proton).', plus: 'Z − 1, N + 1 : c\'est β<sup>+</sup> (un proton devient un neutron).' },
-      solution: `<p>${P[t].type} : Z ${dz > 0 ? '+' : '−'} ${Math.abs(dz)} = ${pere.Z + dz} ;</p><p>N ${dn > 0 ? '+' : '−'} ${Math.abs(dn)} = ${N + dn}.</p>` }] };
+      indices: { alpha: 'Z − 2, N − 2 : c\'est α (noyau d\'hélium émis).', moins: 'Z + 1, N − 1 : c\'est β<sup>−</sup> (un neutron devient un proton).', plus: 'Z − 1, N + 1 : c\'est β<sup>+</sup> (un proton devient un neutron).' },
+      solution: `<p>${P[t].type} : Z ${dz > 0 ? '+' : '−'} ${Math.abs(dz)} = ${pere.Z + dz} ;</p><p>N ${dn > 0 ? '+' : '−'} ${Math.abs(dn)} = ${N + dn}.</p>` }] };
 }
 
 function tirage() {
@@ -142,10 +142,10 @@ function tirage() {
 TN.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 2 · QUESTIONS', titre: 'Désintégrations et équations',
-  intro: '<p class="er-contexte">10 questions tirées au hasard : type de radioactivité, particule émise, déplacement dans le diagramme (N, Z), équations à compléter par conservation de A et de Z (désintégrations, fissions), rayonnement γ.</p>',
+  intro: '<p class="er-contexte">10 questions tirées au hasard : type de radioactivité, particule émise, déplacement dans le diagramme (N, Z), équations à compléter par conservation de A et de Z (désintégrations, fissions), rayonnement γ.</p>',
   questions: tirage,
   revoir: { href: 'module_2a_cours.html', label: 'Revoir les cours' },
-  suite: { href: '../../decroissance-radioactive/index.html', label: 'Module 3 : simulateur ↗' },
+  suite: { href: '../../decroissance-radioactive/index.html', label: 'Module 3 : simulateur ↗' },
 });
 TN.menu('module_2_questions');
 </script>

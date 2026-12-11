@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 3 : demi-vie — Transformations nucléaires</title>
+<title>Module 3 : demi-vie — Transformations nucléaires</title>
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
 <link rel="stylesheet" href="tn.css">
@@ -22,7 +22,7 @@
 <div class="er-page">
   <div class="er-card">
     <span class="er-badge">MODULE 3 · COURS 3 / 4</span>
-    <h2 class="er-titre">Demi-vie : t<sub>1/2</sub> = ln 2 / λ</h2>
+    <h2 class="er-titre">Demi-vie : t<sub>1/2</sub> = ln 2 / λ</h2>
     <p class="er-contexte">La <b>demi-vie</b> t<sub>1/2</sub> est la durée au bout de laquelle la moitié des noyaux radioactifs de l'échantillon s'est désintégrée. On la relie à λ à partir de N(t) = N<sub>0</sub>e<sup>−λt</sup>.</p>
   </div>
   <div id="etapes"></div>
@@ -41,14 +41,14 @@ const { o, fmt, cs, sci, demo, proche, fr, ex, T12, CALC } = TN;
 const c = h => `<span class="c">${h}</span>`;
 // libellés des grandeurs de l'éditeur
 const G = { N: 'N', N0: 'N<sub>0</sub>', l: 'λ', t: 't', th: 't<sub>1/2</sub>', deux: '2' };
-const MODE_EMPLOI = `<p class="eq-consigne"><b>Comment faire :</b> glisse un outil (×(−1), ln) de la réserve sur <b>un membre</b> de l'équation, puis sur l'autre membre : une opération se fait toujours des deux côtés. Glisse une grandeur pour la déplacer : un facteur passe de l'autre côté du signe = en divisant, un dénominateur en multipliant. ⇄ inverse les deux membres, ↶ annule. Après chaque étape : « Vérifier l'étape ».</p>`;
+const MODE_EMPLOI = `<p class="eq-consigne"><b>Comment faire :</b> glisse un outil (×(−1), ln) de la réserve sur <b>un membre</b> de l'équation, puis sur l'autre membre : une opération se fait toujours des deux côtés. Glisse une grandeur pour la déplacer : un facteur passe de l'autre côté du signe = en divisant, un dénominateur en multipliant. ⇄ inverse les deux membres, ↶ annule. Après chaque étape : « Vérifier l'étape ».</p>`;
 const r = (a, b) => a + Math.random() * (b - a);
 
 // étapes des démonstrations
 const DEMO_DEMI = [
-  { eq: '[N0|deux] = N0 exp(- l th)', texte: 'À t = t<sub>1/2</sub>, il reste la moitié des noyaux : N = N<sub>0</sub>/2.' },
+  { eq: '[N0|deux] = N0 exp(- l th)', texte: 'À t = t<sub>1/2</sub>, il reste la moitié des noyaux : N = N<sub>0</sub>/2.' },
   { op: '÷ N₀', eq: '[1|deux] = exp(- l th)', texte: 'On divise les deux membres par N<sub>0</sub>.' },
-  { op: 'ln', eq: 'ln([1|deux]) = - l th', texte: 'On applique ln aux deux membres : ln annule e<sup>x</sup>.' },
+  { op: 'ln', eq: 'ln([1|deux]) = - l th', texte: 'On applique ln aux deux membres : ln annule e<sup>x</sup>.' },
   { op: 'ln(1/2) = −ln 2', eq: '- ln(deux) = - l th', texte: 'ln(1/2) = −ln 2.' },
   { op: '×(−1)', eq: 'ln(deux) = l th', texte: 'On multiplie les deux membres par −1.' },
   { op: '÷ λ', eq: '[ln(deux)|l] = th', texte: 'On divise les deux membres par λ.' },
@@ -61,10 +61,10 @@ const DEMO_L = [
 ];
 const DEMO_T = [
   { eq: 'N = N0 exp(- l t)' },
-  { op: '÷ N₀', eq: '[N|N0] = exp(- l t)', texte: 'On isole l\'exponentielle : on divise les deux membres par N<sub>0</sub>.' },
+  { op: '÷ N₀', eq: '[N|N0] = exp(- l t)', texte: 'On isole l\'exponentielle : on divise les deux membres par N<sub>0</sub>.' },
   { op: 'ln', eq: 'ln([N|N0]) = - l t', texte: 'On applique ln aux deux membres.' },
   { op: '÷ λ', eq: '[ln([N|N0])|l] = - t', texte: 'On divise les deux membres par λ.' },
-  { op: '×(−1)', eq: '- [ln([N|N0])|l] = t', texte: 't est précédé d\'un signe − : on multiplie les deux membres par −1.' },
+  { op: '×(−1)', eq: '- [ln([N|N0])|l] = t', texte: 't est précédé d\'un signe − : on multiplie les deux membres par −1.' },
   { centre: '⇄', eq: 't = - [ln([N|N0])|l]', final: true },
 ];
 
@@ -72,19 +72,19 @@ const DEMO_T = [
 function etape1(c_) {
   const carte = c_.carte('1. La demi-vie');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p><b class="cle-titre">Demi-vie t<sub>1/2</sub></b> : durée au bout de laquelle la moitié des noyaux radioactifs initialement présents s'est désintégrée : N(t<sub>1/2</sub>) = N<sub>0</sub>/2.</p></div>
+      <div class="cle"><p><b class="cle-titre">Demi-vie t<sub>1/2</sub></b> : durée au bout de laquelle la moitié des noyaux radioactifs initialement présents s'est désintégrée : N(t<sub>1/2</sub>) = N<sub>0</sub>/2.</p></div>
       ${TN.fig(W => TN.figCourbeCours(W, { sym: 'N', titre: 'N(t)' }))}
     </div>
-    ${exemple('<p>Au bout d\'une demi-vie, il reste N<sub>0</sub>/2 noyaux ; au bout d\'une deuxième demi-vie, il reste la moitié de N<sub>0</sub>/2, soit N<sub>0</sub>/4.</p>')}`);
+    ${exemple('<p>Au bout d\'une demi-vie, il reste N<sub>0</sub>/2 noyaux ; au bout d\'une deuxième demi-vie, il reste la moitié de N<sub>0</sub>/2, soit N<sub>0</sub>/4.</p>')}`);
   c_.aToi(carte, [
-    { titre: 'Définition', parties: [{ type: 'choix', q: 'Un échantillon contient 8 000 noyaux radioactifs. Combien en reste-t-il au bout d\'une demi-vie ?', melanger: false,
+    { titre: 'Définition', parties: [{ type: 'choix', q: 'Un échantillon contient 8 000 noyaux radioactifs. Combien en reste-t-il au bout d\'une demi-vie ?', melanger: false,
       options: [o('4', '4 000'), o('2', '2 000'), o('0', '0')], bonne: '4',
       indices: { 2: 'C\'est ce qui reste au bout de deux demi-vies.', 0: 'Au bout d\'une demi-vie, la moitié seulement s\'est désintégrée.' },
-      solution: 'La moitié : 8 000 / 2 = 4 000 noyaux.' }] },
-    { parties: [{ type: 'choix', q: 'Au bout de deux demi-vies, quelle fraction des noyaux initiaux reste-t-il ?', melanger: false,
+      solution: 'La moitié : 8 000 / 2 = 4 000 noyaux.' }] },
+    { parties: [{ type: 'choix', q: 'Au bout de deux demi-vies, quelle fraction des noyaux initiaux reste-t-il ?', melanger: false,
       options: [o('q', 'N<sub>0</sub>/4'), o('z', '0'), o('d', 'N<sub>0</sub>/2')], bonne: 'q',
-      indices: { z: 'La décroissance n\'est pas linéaire : on divise encore par 2.', d: 'Ça, c\'est au bout d\'une seule demi-vie.' },
-      solution: 'N<sub>0</sub>/2, puis la moitié : N<sub>0</sub>/4.' }] },
+      indices: { z: 'La décroissance n\'est pas linéaire : on divise encore par 2.', d: 'Ça, c\'est au bout d\'une seule demi-vie.' },
+      solution: 'N<sub>0</sub>/2, puis la moitié : N<sub>0</sub>/4.' }] },
   ], 'Relier t<sub>1/2</sub> et λ →');
   return carte;
 }
@@ -100,8 +100,8 @@ function etape2(c_) {
     etapes: DEMO_DEMI, g: G,
     onFini: () => {
       c_.ajouter(carte, `<div class="cle"><p class="crs-formule">${T12} = ${fr('ln 2', 'λ')}</p>
-          <p>${T12} ne dépend que de l'isotope (de λ), <b>pas de N<sub>0</sub></b> : c'est ce qu'on observe sur le simulateur.</p></div>
-        ${exemple(`<p>Carbone 14 : λ = 1,21 × 10<sup>−4</sup> an<sup>−1</sup>.</p>${demo([`${T12} = ${fr('ln 2', 'λ')}`, `= ${fr('0,693', '1,21 × 10<sup>−4</sup>')}`, `≈ ${c('5,73 × 10<sup>3</sup> ans')}`])}`)}`);
+          <p>${T12} ne dépend que de l'isotope (de λ), <b>pas de N<sub>0</sub></b> : c'est ce qu'on observe sur le simulateur.</p></div>
+        ${exemple(`<p>Carbone 14 : λ = 1,21 × 10<sup>−4</sup> an<sup>−1</sup>.</p>${demo([`${T12} = ${fr('ln 2', 'λ')}`, `= ${fr('0,693', '1,21 × 10<sup>−4</sup>')}`, `≈ ${c('5,73 × 10<sup>3</sup> ans')}`])}`)}`);
       const [l, u] = hasard([[2.3e-2, 'an'], [8.6e-2, 'jour'], [1.21e-4, 'an'], [5.02e-3, 'jour'], [4.17e-9, 's']]);
       const th = Math.log(2) / l;
       const [th2, u2] = hasard([[30, 'ans'], [8.0, 'jours'], [138, 'jours'], [5730, 'ans'], [3.8, 'jours']]);
@@ -111,7 +111,7 @@ function etape2(c_) {
         { titre: 'Isole λ', enonce: `<p class="er-consigne">Isole λ dans ${T12} = ln 2 / λ.</p>${MODE_EMPLOI}`,
           parties: [EQ.partie(EQ.exercice({ eq: 'th = [ln(deux)|l]', g: G, cible: 'l', outils: [],
             valeurs: () => { const lv = r(.001, 2); return { l: lv, th: Math.log(2) / lv, deux: 2 }; },
-            aides: ['λ est au dénominateur : glisse-le de l\'autre côté du signe =, il multipliera.', 't<sub>1/2</sub> multiplie λ : glisse-le de l\'autre côté, il divisera.'] }),
+            aides: ['λ est au dénominateur : glisse-le de l\'autre côté du signe =, il multipliera.', 't<sub>1/2</sub> multiplie λ : glisse-le de l\'autre côté, il divisera.'] }),
             { solution: `<p>λ = ln 2 / ${T12}.</p>`, etapes: DEMO_L, g: G })] },
         { titre: `Calcule ${T12}`, enonce: `<p>Un isotope a pour constante radioactive λ = ${sci(l, 3)} ${u}<sup>−1</sup>.</p>`,
           parties: [{ type: 'nombre', q: `Calcule sa demi-vie (en ${uu}).`, label: `${T12} =`, valeur: th, rel: .02, unite: uu + CALC, signe: false,
@@ -119,7 +119,7 @@ function etape2(c_) {
             solution: demo([`${T12} = ${fr('ln 2', 'λ')}`, `= ${fr('ln 2', sci(l, 3))}`, `≈ ${c(sci(th, 3) + ' ' + uu)}`]) }] },
         { titre: 'Calcule λ', enonce: `<p>Un isotope a pour demi-vie ${T12} = ${fmt(th2)} ${u2}.</p>`,
           parties: [{ type: 'sci', q: `Calcule sa constante radioactive λ (en ${u2.replace(/s$/, '')}<sup>−1</sup>).`, label: 'λ =', valeur: l2, unite: `${u2.replace(/s$/, '')}<sup>−1</sup>` + CALC,
-            diag: x => (proche(x, th2 / Math.log(2), .03) ? 'λ = ln 2 / t<sub>1/2</sub>.' : proche(x, 1 / th2, .03) ? 'N\'oublie pas ln 2 : λ = ln 2 / t<sub>1/2</sub>.' : `λ = ln 2 / ${T12}.`),
+            diag: x => (proche(x, th2 / Math.log(2), .03) ? 'λ = ln 2 / t<sub>1/2</sub>.' : proche(x, 1 / th2, .03) ? 'N\'oublie pas ln 2 : λ = ln 2 / t<sub>1/2</sub>.' : `λ = ln 2 / ${T12}.`),
             solution: demo([`λ = ${fr('ln 2', T12)}`, `= ${fr('ln 2', fmt(th2))}`, `≈ ${c(sci(l2, 3) + ' ' + u2.replace(/s$/, '') + '<sup>−1</sup>')}`]) }] },
       ], 'Isoler t →');
     },
@@ -130,7 +130,7 @@ function etape2(c_) {
 /* ---------- 3. Isoler t dans N = N₀e^(−λt) ---------- */
 function etape3(c_) {
   const carte = c_.carte('3. Isoler t dans N = N<sub>0</sub>e<sup>−λt</sup>');
-  c_.ajouter(carte, `<div class="cours-bloc"><p>Pour trouver la date à laquelle il reste N noyaux, on isole t : on applique la même opération aux deux membres.</p></div>
+  c_.ajouter(carte, `<div class="cours-bloc"><p>Pour trouver la date à laquelle il reste N noyaux, on isole t : on applique la même opération aux deux membres.</p></div>
     <p class="er-consigne">Suis la démonstration, étape par étape.</p>`);
   const zone = c_.ajouter(carte, '');
   EQ.demo(zone, {
@@ -143,11 +143,11 @@ function etape3(c_) {
         { titre: 'Isole t', enonce: `<p class="er-consigne">Isole t dans N = N<sub>0</sub>e<sup>−λt</sup>.</p>${MODE_EMPLOI}`,
           parties: [EQ.partie(EQ.exercice({ eq: 'N = N0 exp(- l t)', g: G, cible: 't', outils: ['ln'],
             valeurs: () => { const N0v = r(1, 300), lv = r(.01, 2), tv = r(.1, 50); return { N0: N0v, l: lv, t: tv, N: N0v * Math.exp(-lv * tv) }; },
-            aides: ['Isole d\'abord l\'exponentielle : glisse N<sub>0</sub> de l\'autre côté du signe =, il divisera.', 'Applique ln aux deux membres : glisse l\'outil ln sur un membre, puis sur l\'autre.', 'λ multiplie t : glisse-le de l\'autre côté, il divisera.', 'Il reste −t : applique ×(−1) aux deux membres.'] }),
+            aides: ['Isole d\'abord l\'exponentielle : glisse N<sub>0</sub> de l\'autre côté du signe =, il divisera.', 'Applique ln aux deux membres : glisse l\'outil ln sur un membre, puis sur l\'autre.', 'λ multiplie t : glisse-le de l\'autre côté, il divisera.', 'Il reste −t : applique ×(−1) aux deux membres.'] }),
             { solution: `<p>t = −ln(N / N<sub>0</sub>) / λ.</p>`, etapes: DEMO_T, g: G })] },
-        { titre: 'Calcule la date', enonce: `<p>N<sub>0</sub> = ${sci(N0, 2)} noyaux ; λ = ${sci(l, 3)} ${u.replace(/s$/, '')}<sup>−1</sup>. Il reste N = ${sci(N, 2)} noyaux.</p>`,
-          parties: [{ type: 'nombre', q: `À quelle date (en ${u}) ?`, label: 't =', valeur: t, rel: .02, unite: u + CALC, signe: false,
-            diag: x => (proche(x, Math.log(rap) / l, .03) ? 'N < N<sub>0</sub> : ln(N/N<sub>0</sub>) est négatif ; avec le signe −, t = −ln(N/N<sub>0</sub>)/λ est positif.' : proche(x, -Math.log(1 / rap) * l, .05) ? 'On divise par λ.' : 't = −ln(N / N<sub>0</sub>) / λ.'),
+        { titre: 'Calcule la date', enonce: `<p>N<sub>0</sub> = ${sci(N0, 2)} noyaux ; λ = ${sci(l, 3)} ${u.replace(/s$/, '')}<sup>−1</sup>. Il reste N = ${sci(N, 2)} noyaux.</p>`,
+          parties: [{ type: 'nombre', q: `À quelle date (en ${u}) ?`, label: 't =', valeur: t, rel: .02, unite: u + CALC, signe: false,
+            diag: x => (proche(x, Math.log(rap) / l, .03) ? 'N < N<sub>0</sub> : ln(N/N<sub>0</sub>) est négatif ; avec le signe −, t = −ln(N/N<sub>0</sub>)/λ est positif.' : proche(x, -Math.log(1 / rap) * l, .05) ? 'On divise par λ.' : 't = −ln(N / N<sub>0</sub>) / λ.'),
             solution: demo([`t = −${fr('1', 'λ')} ln(${fr('N', 'N<sub>0</sub>')})`, `= −${fr('1', sci(l, 3))} × ln(${fr(sci(N, 2), sci(N0, 2))})`, `≈ ${c(cs(t, 3) + ' ' + u)}`]) }] },
       ], 'Ce qu\'il faut retenir →');
     },
@@ -157,11 +157,11 @@ function etape3(c_) {
 
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p><b>Demi-vie</b> : durée au bout de laquelle la moitié des noyaux s'est désintégrée.</p>
+  c_.ajouter(carte, `<div class="cle"><p><b>Demi-vie</b> : durée au bout de laquelle la moitié des noyaux s'est désintégrée.</p>
       <p class="crs-formule">${T12} = ${fr('ln 2', 'λ')}</p>
-      <p>Savoir la démontrer : N<sub>0</sub>/2 = N<sub>0</sub>e<sup>−λ${T12}</sup> ⟺ ln(1/2) = −λ${T12} ⟺ ln 2 = λ${T12}. Elle ne dépend pas de N<sub>0</sub>.</p></div>
-    <div class="cle"><p>Isoler t : diviser par N<sub>0</sub>, appliquer ln, diviser par −λ : t = −(1/λ) ln(N / N<sub>0</sub>).</p></div>
-    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3d_cours.html">Cours : lire t½, N₀/2ⁿ →</a>
+      <p>Savoir la démontrer : N<sub>0</sub>/2 = N<sub>0</sub>e<sup>−λ${T12}</sup> ⟺ ln(1/2) = −λ${T12} ⟺ ln 2 = λ${T12}. Elle ne dépend pas de N<sub>0</sub>.</p></div>
+    <div class="cle"><p>Isoler t : diviser par N<sub>0</sub>, appliquer ln, diviser par −λ : t = −(1/λ) ln(N / N<sub>0</sub>).</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3d_cours.html">Cours : lire t½, N₀/2ⁿ →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#demivie">Fiche récapitulative</a></div>`);
   return carte;
 }

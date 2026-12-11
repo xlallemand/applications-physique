@@ -120,7 +120,7 @@
     let g = '';
     d.zs.forEach((Z, i) => d.ns.forEach((N, j) => {
       const k = d.caseDe(Z, N);
-      const col = k ? CASE[k.type || 'inconnu'] : CASE.vide;
+      const col = k ? (k.col || CASE[k.type || 'inconnu']) : CASE.vide;          // k.col : couleurs d'une feuille d'exercices { f, t }
       g += `<rect x="${f1(X(j) + 1.5)}" y="${f1(Y(i) + 1.5)}" width="${f1(c - 3)}" height="${f1(c - 3)}" rx="4" fill="${col.f}" stroke="${k ? 'none' : '#dfdbd2'}"/>`;
       if (k && k.haut) g += tx(X(j) + c / 2, Y(i) + (k.bas ? c * .44 : c * .6), k.haut, { c: col.t, t: Math.min(15, c * .3) });
       if (k && k.bas) g += tx(X(j) + c / 2, Y(i) + c * .8, k.bas, { c: col.t, t: Math.min(11, c * .2), g: 600 });
@@ -165,7 +165,7 @@
     if (o.cadre) { const q = o.cadre; g += `<rect x="${f1(X(q.n0) - 2)}" y="${f1(Y(q.z1 + 1) - 2)}" width="${f1((q.n1 - q.n0 + 1) * c + 4)}" height="${f1((q.z1 - q.z0 + 1) * c + 4)}" fill="none" stroke="#5a3fc4" stroke-width="2"/>`; }
     g += TN.fl(X(0), Y(0), X(nMax) + 6, Y(0), ENCRE, { ep: 1.4, lt: 8 }) + TN.fl(X(0), Y(0), X(0), mh - 8, ENCRE, { ep: 1.4, lt: 8 });
     g += tx(X(nMax), Y(0) + 26, 'N (neutrons)', { t: 12, a: 'end' }) + tx(X(0) + 6, mh + 4, 'Z (protons)', { t: 12, a: 'start' });
-    return `<div class="tn-fig-cadre"><svg viewBox="0 0 ${f1(L)} ${f1(H)}" width="${f1(L)}" class="tn-figure tn-nz-svg" role="img" aria-label="${o.aria || 'Diagramme (N, Z) : les noyaux stables, en noir, forment la vallée de stabilité, au-dessous de la droite N = Z pour les noyaux lourds ; les noyaux radioactifs sont de part et d\'autre'}">${g}</svg></div>`;
+    return `<div class="tn-fig-cadre"><svg viewBox="0 0 ${f1(L)} ${f1(H)}" width="${f1(L)}" class="tn-figure tn-nz-svg" role="img" aria-label="${o.aria || 'Diagramme (N, Z) : les noyaux stables, en noir, forment la vallée de stabilité, au-dessous de la droite N = Z pour les noyaux lourds ; les noyaux radioactifs sont de part et d\'autre'}">${g}</svg></div>`;
   }
 
   // légende des couleurs du diagramme : petits carrés SVG (attributs de présentation) et texte
@@ -187,12 +187,12 @@
     };
     g += fleche(-2, -2, COUL.alpha, 'α') + fleche(1, -1, COUL.moins, 'β−') + fleche(-1, 1, COUL.plus, 'β+');
     const lx = 50 + ns.length * c + 14;
-    g += tx(lx, 40, 'α : Z − 2, N − 2', { a: 'start', c: COUL.alpha, t: 13 }) + tx(lx, 62, 'β⁻ : Z + 1, N − 1', { a: 'start', c: COUL.moins, t: 13 }) + tx(lx, 84, 'β⁺ : Z − 1, N + 1', { a: 'start', c: COUL.plus, t: 13 });
+    g += tx(lx, 40, 'α : Z − 2, N − 2', { a: 'start', c: COUL.alpha, t: 13 }) + tx(lx, 62, 'β⁻ : Z + 1, N − 1', { a: 'start', c: COUL.moins, t: 13 }) + tx(lx, 84, 'β⁺ : Z − 1, N + 1', { a: 'start', c: COUL.plus, t: 13 });
     // axes
     const yb = 26 + zs.length * c + 8;
     g += TN.fl(44, yb, 50 + ns.length * c + 6, yb, ENCRE, { ep: 1.4, lt: 8 }) + TN.fl(44, yb, 44, 14, ENCRE, { ep: 1.4, lt: 8 });
     g += tx(50 + ns.length * c + 6, yb + 18, 'N', { a: 'end', t: 13 }) + tx(30, 22, 'Z', { t: 13 });
-    return `<div class="tn-fig-cadre"><svg viewBox="0 0 ${f1(L)} ${f1(H)}" width="${f1(L)}" class="tn-figure" role="img" aria-label="Déplacements dans le diagramme (N, Z) : α vers Z − 2 et N − 2 ; β moins vers Z + 1 et N − 1 ; β plus vers Z − 1 et N + 1">${g}</svg></div>`;
+    return `<div class="tn-fig-cadre"><svg viewBox="0 0 ${f1(L)} ${f1(H)}" width="${f1(L)}" class="tn-figure" role="img" aria-label="Déplacements dans le diagramme (N, Z) : α vers Z − 2 et N − 2 ; β moins vers Z + 1 et N − 1 ; β plus vers Z − 1 et N + 1">${g}</svg></div>`;
   }
 
   // noyau dessiné : billes (protons en couleur, neutrons en gris), placées en spirale serrée
@@ -211,7 +211,7 @@
     g += `<circle cx="${lx}" cy="68" r="8" fill="#c9c5bd"/>` + tx(lx + 14, 73, `${A - Z} neutron${A - Z > 1 ? 's' : ''} (N = ${A - Z})`, { a: 'start', t: 13, c: ENCRE2 });
     g += tx(lx, 110, `A = ${A} nucléons`, { a: 'start', t: 13 });
     g += `<text x="${lx}" y="150" font-family="${POLICE}" font-weight="700" fill="${ENCRE}"><tspan font-size="13" dy="-10">${A}</tspan><tspan font-size="13" dx="${A >= 10 ? -15 : -8}" dy="22">${Z}</tspan><tspan font-size="26" dy="-6">${s}</tspan></text>`;
-    return `<div class="tn-fig-cadre"><svg viewBox="0 0 ${L} ${H}" width="${L}" class="tn-figure" role="img" aria-label="Noyau de symbole ${s}, ${A} nucléons : ${Z} protons et ${A - Z} neutrons">${g}</svg></div>`;
+    return `<div class="tn-fig-cadre"><svg viewBox="0 0 ${L} ${H}" width="${L}" class="tn-figure" role="img" aria-label="Noyau de symbole ${s}, ${A} nucléons : ${Z} protons et ${A - Z} neutrons">${g}</svg></div>`;
   }
 
   // pénétration des rayonnements : α arrêté par une feuille de papier, β par quelques mm d'aluminium, γ atténué par du plomb
@@ -234,7 +234,7 @@
       p += ` L${f1(x)},${f1(y0 + amp * Math.sin((x - xs) / 6))}`;
     }
     g += `<path d="${p}" fill="none" stroke="${COUL.gamma}" stroke-width="2.4" stroke-linejoin="round"/>` + TN.fl(xf - 16, y0, xf, y0, COUL.gamma, { ep: 2.4, lt: 11 }) + tx(xs + 30, 124, 'γ', { t: 18, c: COUL.gamma });
-    return `<div class="tn-fig-cadre"><svg viewBox="0 0 ${L} ${H + 4}" width="${L}" class="tn-figure tn-fig-max" role="img" aria-label="Pénétration des rayonnements : α est arrêté par une feuille de papier, β par quelques millimètres d'aluminium ; γ traverse et n'est qu'atténué par plusieurs centimètres de plomb">${g}</svg></div>`;
+    return `<div class="tn-fig-cadre"><svg viewBox="0 0 ${L} ${H + 4}" width="${L}" class="tn-figure tn-fig-max" role="img" aria-label="Pénétration des rayonnements : α est arrêté par une feuille de papier, β par quelques millimètres d'aluminium ; γ traverse et n'est qu'atténué par plusieurs centimètres de plomb">${g}</svg></div>`;
   }
 
   // allure de N(t) ou A(t) du cours : N₀, N₀/2 à t½, N₀/4 à 2t½ (graduations en lettres)
@@ -247,7 +247,7 @@
       traits: [{ x1: 0, y1: .5, x2: 1, y2: .5, coul: COUL.repere, tirets: true }, { x1: 1, y1: .5, x2: 1, y2: 0, coul: COUL.repere, tirets: true },
         { x1: 0, y1: .25, x2: 2, y2: .25, coul: COUL.repere, tirets: true }, { x1: 2, y1: .25, x2: 2, y2: 0, coul: COUL.repere, tirets: true }],
       points: [{ x: 1, y: .5, coul: COUL.repere }, { x: 2, y: .25, coul: COUL.repere }],
-      aria: `Décroissance exponentielle : ${s} vaut ${s}₀ à t = 0, ${s}₀/2 au bout d'une demi-vie, ${s}₀/4 au bout de deux demi-vies` };
+      aria: `Décroissance exponentielle : ${s} vaut ${s}₀ à t = 0, ${s}₀/2 au bout d'une demi-vie, ${s}₀/4 au bout de deux demi-vies` };
     return graphe(W, d);
   }
 

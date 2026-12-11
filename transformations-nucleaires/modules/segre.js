@@ -30,18 +30,18 @@
         <select class="tn-select" data-a="aller" aria-label="Aller à l'élément"><option value="">…</option>${Array.from({ length: 92 }, (_, i) => i + 1).map(Z => `<option value="${Z}">${Z} · ${symboleDe(Z)} · ${nomDe(Z)}</option>`).join('')}</select></label>
       <div class="tn-ligne"><span class="tn-lab">Zoom</span><span class="tn-pm"><button type="button" class="btn-secondary" data-a="zm" aria-label="Zoom arrière">−</button><b data-a="zv"></b><button type="button" class="btn-secondary" data-a="zp" aria-label="Zoom avant">+</button></span></div>
       ${TN.legendeNZ({ inconnu: true })}
-      <p class="tn-p tn-note">Données simplifiées : quelques noyaux radioactifs de part et d'autre de la vallée, avec leur type principal.</p>`;
+      <p class="tn-p tn-note">Données simplifiées : quelques noyaux radioactifs de part et d'autre de la vallée, avec leur type principal.</p>`;
     const bilan = `<div class="tn-bilan">
-      <div class="cle"><p>Les noyaux stables (en noir) forment la <b>vallée de la stabilité</b> : près de N = Z pour les noyaux légers, au-dessous pour les lourds (plus de neutrons que de protons).</p></div>
-      <div class="cle"><p>Trop de neutrons (à droite de la vallée) : <b>β<sup>−</sup></b>, le noyau va en Z + 1, N − 1.</p><p>Trop de protons (à gauche) : <b>β<sup>+</sup></b>, en Z − 1, N + 1.</p><p>Noyaux lourds : <b>α</b>, en Z − 2, N − 2.</p></div>
-      <div class="cle"><p>Les isotopes d'un élément sont sur une même ligne ; ses isotopes radioactifs sont les cases qui ne sont pas noires.</p></div>
-      <div class="cle"><p>De désintégration en désintégration, un noyau rejoint la vallée : l'uranium 238 devient du plomb 206 stable après 8 désintégrations α et 6 désintégrations β<sup>−</sup>.</p></div></div>`;
+      <div class="cle"><p>Les noyaux stables (en noir) forment la <b>vallée de la stabilité</b> : près de N = Z pour les noyaux légers, au-dessous pour les lourds (plus de neutrons que de protons).</p></div>
+      <div class="cle"><p>Trop de neutrons (à droite de la vallée) : <b>β<sup>−</sup></b>, le noyau va en Z + 1, N − 1.</p><p>Trop de protons (à gauche) : <b>β<sup>+</sup></b>, en Z − 1, N + 1.</p><p>Noyaux lourds : <b>α</b>, en Z − 2, N − 2.</p></div>
+      <div class="cle"><p>Les isotopes d'un élément sont sur une même ligne ; ses isotopes radioactifs sont les cases qui ne sont pas noires.</p></div>
+      <div class="cle"><p>De désintégration en désintégration, un noyau rejoint la vallée : l'uranium 238 devient du plomb 206 stable après 8 désintégrations α et 6 désintégrations β<sup>−</sup>.</p></div></div>`;
     const C = TN.cadre(zone, {
       badge: 'MODULE 1 · ATELIER', titre: 'Diagramme de Segré', cls: 'tn-segre',
       bande: '<span data-a="bande"></span>',
       bas: `<div class="tn-segre-nav"><span class="tn-segre-fl"><button type="button" class="btn-secondary" data-d="g" aria-label="Vers la gauche (moins de neutrons)">◀</button><button type="button" class="btn-secondary" data-d="h" aria-label="Vers le haut (plus de protons)">▲</button><button type="button" class="btn-secondary" data-d="b" aria-label="Vers le bas (moins de protons)">▼</button><button type="button" class="btn-secondary" data-d="d" aria-label="Vers la droite (plus de neutrons)">▶</button></span>
         <span class="tn-segre-act" data-a="act"></span>
-        <span class="tn-p tn-segre-aide">Glisse le diagramme ou utilise les flèches ; touche une case.</span></div>`,
+        <span class="tn-p tn-segre-aide">Glisse le diagramme ou utilise les flèches ; touche une case.</span></div>`,
       onglets: [{ id: 'noyau', nom: 'Noyau', sections: ['noyau'] }, { id: 'defis', nom: 'Défis', sections: ['defis'] },
         { id: 'reglages', nom: 'Réglages', sections: ['reglages'] }, { id: 'bilan', nom: 'Bilan', sections: ['bilan'] }],
       sections: [{ id: 'noyau', html: '<div data-a="fiche"></div><div data-a="chemin"></div>' }, { id: 'defis', html: '<div data-a="defis"></div>' },
@@ -53,7 +53,7 @@
     const ZOOMS = [24, 32, 42, 54];
     const st = { zoom: 2, n0: 2, z0: 1, sel: null, chemin: [], touches: new Set(), types: true, ligne: null, choixType: null, reps: {}, anim: null };
     const fig = C.fig;
-    fig.innerHTML = '<svg class="tn-segre-svg" role="img" aria-label="Diagramme (N, Z) : touche une case pour voir le noyau"></svg><div class="tn-segre-carte" aria-label="Vue d\'ensemble : touche-la pour t\'y déplacer"></div>';
+    fig.innerHTML = '<svg class="tn-segre-svg" role="img" aria-label="Diagramme (N, Z) : touche une case pour voir le noyau"></svg><div class="tn-segre-carte" aria-label="Vue d\'ensemble : touche-la pour t\'y déplacer"></div>';
     const svg = fig.querySelector('svg'), carte = fig.querySelector('.tn-segre-carte');
     let G = null;                                             // géométrie de la vue
     const c = () => ZOOMS[st.zoom];
@@ -112,7 +112,7 @@
       svg.innerHTML = g;
       dessinerCarte();
       C.$('zv').textContent = ['×1', '×2', '×3', '×4'][st.zoom];
-      C.$('bande').innerHTML = st.sel ? `Noyau choisi : <b>${nomDe(st.sel.Z)} ${st.sel.A}</b> (Z${NB}=${NB}${st.sel.Z}, N${NB}=${NB}${st.sel.N})` : 'Touche une case du diagramme.';
+      C.$('bande').innerHTML = st.sel ? `Noyau choisi : <b>${nomDe(st.sel.Z)} ${st.sel.A}</b> (Z${NB}=${NB}${st.sel.Z}, N${NB}=${NB}${st.sel.N})` : 'Touche une case du diagramme.';
     }
     // vue d'ensemble : tout le diagramme en petit, cadre de la zone vue
     function dessinerCarte() {
@@ -179,12 +179,12 @@
     }
     function fiche() {
       const z = C.$('fiche'), x = st.sel;
-      if (!x) { z.innerHTML = '<p class="tn-p">Touche une case du diagramme : sa fiche s\'affiche ici.</p>'; C.$('act').innerHTML = ''; cheminHTML(); return; }
+      if (!x) { z.innerHTML = '<p class="tn-p">Touche une case du diagramme : sa fiche s\'affiche ici.</p>'; C.$('act').innerHTML = ''; cheminHTML(); return; }
       const cache = !st.types && x.type !== 'stable';
       z.innerHTML = `<div class="tn-segre-fiche"><p class="tn-segre-nom"><span class="tn-lisible">${nuc(x.A, x.Z, x.s)}</span> ${cap(nomDe(x.Z))} ${x.A}</p>
-        <p class="tn-p">Z${NB}=${NB}${x.Z} protons ; N${NB}=${NB}A${NB}−${NB}Z${NB}=${NB}${x.N} neutrons ; A${NB}=${NB}${x.A} nucléons.</p>
+        <p class="tn-p">Z${NB}=${NB}${x.Z} protons ; N${NB}=${NB}A${NB}−${NB}Z${NB}=${NB}${x.N} neutrons ; A${NB}=${NB}${x.A} nucléons.</p>
         <p class="tn-p"><b>${x.type === 'stable' ? 'Stable' : cache ? 'Radioactif (type à trouver)' : cap(NOM_TYPE[x.type])}</b></p>
-        ${cache ? '<p class="tn-p">Quel type de radioactivité ? Choisis-le pour désintégrer ce noyau.</p>' : ''}${actions(x)}</div>`;
+        ${cache ? '<p class="tn-p">Quel type de radioactivité ? Choisis-le pour désintégrer ce noyau.</p>' : ''}${actions(x)}</div>`;
       // les mêmes commandes sous la figure (toujours visibles, quel que soit l'onglet)
       const act = C.$('act');
       act.innerHTML = actions(x);
@@ -203,13 +203,13 @@
     // mode « à trouver » : le type choisi par l'élève, avec diagnostic
     function deviner(t) {
       const x = st.sel;
-      if (t === x.type) { C.message(`Juste : ${nomDe(x.Z)} ${x.A} est radioactif ${TYPE_TXT[t]}.`, 'ok'); desintegrer(t); return; }
+      if (t === x.type) { C.message(`Juste : ${nomDe(x.Z)} ${x.A} est radioactif ${TYPE_TXT[t]}.`, 'ok'); desintegrer(t); return; }
       const f = { alpha: [x.Z - 2, x.N - 2], moins: [x.Z + 1, x.N - 1], plus: [x.Z - 1, x.N + 1] }[t];
       const lourd = x.Z >= 84;
       let h = `Ce n'est pas ça. `;
       if (t === 'alpha') h += 'La désintégration α concerne surtout les noyaux lourds.';
-      else if (t === 'moins') h += lourd ? 'Pour un noyau lourd, pense aussi à α.' : 'β⁻ : noyau trop riche en neutrons, à droite de la vallée. Celui-ci a-t-il trop de neutrons ?';
-      else h += 'β⁺ : noyau trop riche en protons, à gauche de la vallée. Celui-ci a-t-il trop de protons ?';
+      else if (t === 'moins') h += lourd ? 'Pour un noyau lourd, pense aussi à α.' : 'β⁻ : noyau trop riche en neutrons, à droite de la vallée. Celui-ci a-t-il trop de neutrons ?';
+      else h += 'β⁺ : noyau trop riche en protons, à gauche de la vallée. Celui-ci a-t-il trop de protons ?';
       if (!noyauNZ(f[0], f[1])) h += ' (son fils serait hors du diagramme simplifié.)';
       C.message(h, 'refus');
     }
@@ -222,7 +222,7 @@
         st.chemin.push({ de: x, a: y, type });
         st.sel = y; st.touches.add(cle(y.Z, y.N));
         const d = desintegration(noy(x.A, x.Z), type, false);
-        C.message(`<span class="tn-lisible">${equation([d.pere], droiteDe(d))}</span>${y.type === 'stable' ? ' · noyau stable : fin du chemin.' : ''}`, 'ok');
+        C.message(`<span class="tn-lisible">${equation([d.pere], droiteDe(d))}</span>${y.type === 'stable' ? ' · noyau stable : fin du chemin.' : ''}`, 'ok');
         dessiner(); fiche(); verifier();
       };
       // le fils sort de la vue : on la recentre
@@ -250,17 +250,17 @@
     /* ---------- défis « À essayer » ---------- */
     const NA = isotopes(11).filter(x => x.type !== 'stable');
     const choixQ = (id, q, opts, bonne, diag) => ({ id, q, opts, bonne, diag });
-    const Q7 = choixQ('q7', 'Dans la famille de l\'uranium 238 jusqu\'au plomb 206, combien y a-t-il de désintégrations α et de désintégrations β<sup>−</sup> ?',
+    const Q7 = choixQ('q7', 'Dans la famille de l\'uranium 238 jusqu\'au plomb 206, combien y a-t-il de désintégrations α et de désintégrations β<sup>−</sup> ?',
       [['86', '8 α et 6 β<sup>−</sup>'], ['68', '6 α et 8 β<sup>−</sup>'], ['14', '14 α']], '86', 'Compte les flèches jaunes (α) et bleues (β⁻) du chemin, ou fais le défi 6.');
-    const Q8 = choixQ('q8', 'Les noyaux radioactifs β<sup>−</sup> (en bleu) ont, par rapport aux noyaux stables du même élément :',
-      [['n', 'trop de neutrons'], ['p', 'trop de protons'], ['l', 'trop de nucléons pour être stables, comme les α']], 'n', 'Regarde une ligne : les cases bleues sont à droite des noires, avec plus de neutrons.');
+    const Q8 = choixQ('q8', 'Les noyaux radioactifs β<sup>−</sup> (en bleu) ont, par rapport aux noyaux stables du même élément :',
+      [['n', 'trop de neutrons'], ['p', 'trop de protons'], ['l', 'trop de nucléons pour être stables, comme les α']], 'n', 'Regarde une ligne : les cases bleues sont à droite des noires, avec plus de neutrons.');
     const LISTE = [
-      { t: 'Touche le <b>carbone 14</b>. Est-il stable ?', ok: e => e.sel && e.sel.Z === 6 && e.sel.A === 14, preparer: () => allerA(6) },
-      { t: `Touche un à un les <b>isotopes radioactifs du sodium</b> (Z${NB}=${NB}11) : <b data-a="nNa"></b>`, ok: e => NA.every(x => e.touches.has(cle(x.Z, x.N))), preparer: () => allerA(11) },
-      { t: 'Fais une <b>désintégration β<sup>−</sup></b> (essaie le carbone 14). Où va le noyau fils ?', ok: e => e.chemin.some(d => d.type === 'moins'), preparer: () => { allerA(6); choisir(noyauNZ(6, 8)); } },
+      { t: 'Touche le <b>carbone 14</b>. Est-il stable ?', ok: e => e.sel && e.sel.Z === 6 && e.sel.A === 14, preparer: () => allerA(6) },
+      { t: `Touche un à un les <b>isotopes radioactifs du sodium</b> (Z${NB}=${NB}11) : <b data-a="nNa"></b>`, ok: e => NA.every(x => e.touches.has(cle(x.Z, x.N))), preparer: () => allerA(11) },
+      { t: 'Fais une <b>désintégration β<sup>−</sup></b> (essaie le carbone 14). Où va le noyau fils ?', ok: e => e.chemin.some(d => d.type === 'moins'), preparer: () => { allerA(6); choisir(noyauNZ(6, 8)); } },
       { t: 'Fais une <b>désintégration β<sup>+</sup></b> (essaie l\'oxygène 15).', ok: e => e.chemin.some(d => d.type === 'plus'), preparer: () => { allerA(8); choisir(noyauNZ(8, 7)); } },
       { t: 'Fais une <b>désintégration α</b> (essaie le radium 226).', ok: e => e.chemin.some(d => d.type === 'alpha'), preparer: () => { allerA(88); choisir(noyauNZ(88, 138)); } },
-      { t: 'Suis la <b>famille de l\'uranium 238</b> : désintègre-le, puis chaque fils, jusqu\'à un noyau stable.', ok: e => famille(e.chemin), preparer: () => { st.chemin = []; st.zoom = Math.min(st.zoom, 1); allerA(92); choisir(noyauNZ(92, 146)); } },
+      { t: 'Suis la <b>famille de l\'uranium 238</b> : désintègre-le, puis chaque fils, jusqu\'à un noyau stable.', ok: e => famille(e.chemin), preparer: () => { st.chemin = []; st.zoom = Math.min(st.zoom, 1); allerA(92); choisir(noyauNZ(92, 146)); } },
       { t: Q7.q, q: Q7, ok: e => e.reps.q7 },
       { t: Q8.q, q: Q8, ok: e => e.reps.q8 },
     ];
@@ -272,7 +272,7 @@
       return false;
     }
     const D = TN.defis(C.$('defis'), LISTE, {
-      bilan: 'Tous les défis sont réussis : ouvre le « Bilan ».',
+      bilan: 'Tous les défis sont réussis : ouvre le « Bilan ».',
       apres: (i, zt) => {
         const nb = zt.querySelector('[data-a="nNa"]');
         if (nb) nb.textContent = `${NA.filter(x => st.touches.has(cle(x.Z, x.N))).length}${NB}/${NB}${NA.length}`;
@@ -284,7 +284,7 @@
         zt.appendChild(box);
         box.querySelectorAll('button').forEach(b => {
           b.onclick = () => {
-            if (b.dataset.v === q.bonne) { st.reps[q.id] = true; C.message(`Juste ! ${q.opts.find(x => x[0] === q.bonne)[1]}.`, 'ok'); verifier(); }
+            if (b.dataset.v === q.bonne) { st.reps[q.id] = true; C.message(`Juste ! ${q.opts.find(x => x[0] === q.bonne)[1]}.`, 'ok'); verifier(); }
             else { b.disabled = true; C.message(`Ce n'est pas ça. ${q.diag}`, 'refus'); }
           };
         });

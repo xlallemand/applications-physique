@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 4 : applications médicales — Transformations nucléaires</title>
+<title>Module 4 : applications médicales — Transformations nucléaires</title>
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
 <link rel="stylesheet" href="tn.css">
@@ -19,7 +19,7 @@
   <div class="er-card">
     <span class="er-badge">MODULE 4 · COURS 2 / 3</span>
     <h2 class="er-titre">Applications médicales</h2>
-    <p class="er-contexte">« Après les rayons qui dévoilent, les rayons qui soignent » : la radioactivité sert à <b>voir</b> l'intérieur du corps (scintigraphie) et à <b>soigner</b> (radiothérapie).</p>
+    <p class="er-contexte">« Après les rayons qui dévoilent, les rayons qui soignent » : la radioactivité sert à <b>voir</b> l'intérieur du corps (scintigraphie) et à <b>soigner</b> (radiothérapie).</p>
   </div>
   <div id="etapes"></div>
 </div>
@@ -39,26 +39,26 @@ const L = h => `<span class="tn-lisible">${h}</span>`;
 function etape1(c_) {
   const carte = c_.carte('1. Voir et soigner');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p><b class="cle-titre">Scintigraphie</b> (imagerie) : on injecte ou on fait avaler au patient un <b>traceur radioactif</b>, qui se fixe sur l'organe à étudier. Un détecteur (gamma-caméra) enregistre les rayonnements γ émis : on obtient une image du fonctionnement de l'organe.</p>
-        <p>Exemple : la thyroïde fixe l'iode ; avec de l'<b>iode 131</b> (β<sup>−</sup> et γ, ${T12} = 8 jours), on visualise une thyroïde qui fonctionne mal.</p></div>
-      <div class="cle"><p><b class="cle-titre">Radiothérapie</b> : les rayonnements détruisent les cellules cancéreuses. En <b>curiethérapie</b>, une source radioactive est placée au contact de la tumeur : fils d'<b>iridium 192</b> (${T12} ≈ 74 jours), grains d'<b>iode 125</b> (${T12} ≈ 60 jours, cancer de la prostate).</p></div>
-      <p>On choisit des isotopes de demi-vie courte : leur activité diminue vite une fois l'examen ou le traitement terminé.</p>
+      <div class="cle"><p><b class="cle-titre">Scintigraphie</b> (imagerie) : on injecte ou on fait avaler au patient un <b>traceur radioactif</b>, qui se fixe sur l'organe à étudier. Un détecteur (gamma-caméra) enregistre les rayonnements γ émis : on obtient une image du fonctionnement de l'organe.</p>
+        <p>Exemple : la thyroïde fixe l'iode ; avec de l'<b>iode 131</b> (β<sup>−</sup> et γ, ${T12} = 8 jours), on visualise une thyroïde qui fonctionne mal.</p></div>
+      <div class="cle"><p><b class="cle-titre">Radiothérapie</b> : les rayonnements détruisent les cellules cancéreuses. En <b>curiethérapie</b>, une source radioactive est placée au contact de la tumeur : fils d'<b>iridium 192</b> (${T12} ≈ 74 jours), grains d'<b>iode 125</b> (${T12} ≈ 60 jours, cancer de la prostate).</p></div>
+      <p>On choisit des isotopes de demi-vie courte : leur activité diminue vite une fois l'examen ou le traitement terminé.</p>
     </div>
     ${exemple(`<p class="crs-calc tn-lisible">${equation([n(131, 53)], [n(131, 54), n(0, -1, 'e')])}</p>
-      <p>Le xénon 131 formé est excité : il se désexcite en émettant le rayonnement γ détecté par la gamma-caméra.</p>`)}`);
+      <p>Le xénon 131 formé est excité : il se désexcite en émettant le rayonnement γ détecté par la gamma-caméra.</p>`)}`);
   // activité restante d'une dose d'iode 131 au bout de quelques jours
   const [A0, j] = hasard([[400, 16], [600, 24], [800, 8], [500, 32]]);
   const A = A0 / Math.pow(2, j / 8);
   c_.aToi(carte, [
-    { titre: 'Scintigraphie', parties: [{ type: 'choix', q: 'En scintigraphie, ce que détecte la gamma-caméra, c\'est :', colonne: true,
+    { titre: 'Scintigraphie', parties: [{ type: 'choix', q: 'En scintigraphie, ce que détecte la gamma-caméra, c\'est :', colonne: true,
       options: [o('g', 'le rayonnement γ émis par le traceur'), o('a', 'les particules α émises par le traceur'), o('x', 'des rayons X envoyés à travers le patient')], bonne: 'g',
-      indices: { a: 'Les particules α sont arrêtées dans le corps : elles ne sortent pas.', x: 'Ça, c\'est la radiographie : en scintigraphie, la source est dans le patient.' },
+      indices: { a: 'Les particules α sont arrêtées dans le corps : elles ne sortent pas.', x: 'Ça, c\'est la radiographie : en scintigraphie, la source est dans le patient.' },
       solution: 'Le rayonnement γ, très pénétrant, sort du corps et est détecté.' }] },
     { titre: 'Activité restante', enonce: `<p>Un patient a reçu une dose d'iode 131 (${T12} = 8 jours) d'activité A<sub>0</sub> = ${fmt(A0)} MBq.</p>`,
-      parties: [{ type: 'nombre', q: `Quelle est l'activité de cette dose au bout de ${j} jours ?`, label: 'A =', valeur: A, rel: .02, unite: 'MBq' + CALC, signe: false,
-        diag: v => (proche(v, A0 / (2 * j / 8), .03) ? `${j / 8} demi-vies : on divise ${j / 8} fois par 2, donc par 2<sup>${j / 8}</sup>.` : `${j} jours = ${j / 8} demi-vies : A = A<sub>0</sub>/2<sup>${j / 8}</sup>.`),
+      parties: [{ type: 'nombre', q: `Quelle est l'activité de cette dose au bout de ${j} jours ?`, label: 'A =', valeur: A, rel: .02, unite: 'MBq' + CALC, signe: false,
+        diag: v => (proche(v, A0 / (2 * j / 8), .03) ? `${j / 8} demi-vies : on divise ${j / 8} fois par 2, donc par 2<sup>${j / 8}</sup>.` : `${j} jours = ${j / 8} demi-vies : A = A<sub>0</sub>/2<sup>${j / 8}</sup>.`),
         solution: demo([`${j} / 8 = ${j / 8} demi-vie${j > 8 ? 's' : ''}`, `A = ${fmt(A0)} / 2<sup>${j / 8}</sup>`, `= ${c(fmt(A) + ' MBq')}`]) }] },
-    { titre: 'Radiothérapie', parties: [{ type: 'choix', q: 'En curiethérapie, la source radioactive est placée :', colonne: true,
+    { titre: 'Radiothérapie', parties: [{ type: 'choix', q: 'En curiethérapie, la source radioactive est placée :', colonne: true,
       options: [o('ok', 'au contact de la tumeur'), o('loin', 'loin du patient'), o('bouche', 'dans la boisson du patient')], bonne: 'ok',
       indices: { loin: 'En curiethérapie, on veut irradier la tumeur au plus près, en épargnant le reste.', bouche: 'Les fils d\'iridium et les grains d\'iode 125 sont implantés dans ou contre la tumeur.' },
       solution: 'Au contact de la tumeur (fils d\'iridium 192, grains d\'iode 125).' }] },
@@ -71,18 +71,18 @@ function etape2(c_) {
   const carte = c_.carte('2. Un peu d\'histoire');
   c_.ajouter(carte, `<div class="cours-bloc">
       <ul class="er-liste">
-        <li><b>1896</b> : Henri Becquerel découvre que des sels d'uranium émettent spontanément un rayonnement : la radioactivité.</li>
-        <li><b>1898</b> : Pierre et Marie Curie découvrent deux nouveaux éléments radioactifs, le <b>polonium</b> (nommé d'après la Pologne, pays natal de Marie Curie) et le <b>radium</b>. Prix Nobel de physique en 1903 (avec Becquerel), prix Nobel de chimie pour Marie Curie en 1911.</li>
-        <li><b>1914-1918</b> : Marie Curie équipe des voitures d'appareils de radiographie, les « <b>Petites Curies</b> », pour soigner les blessés près du front.</li>
-        <li>Dès le début du XX<sup>e</sup> siècle, le radium sert à traiter des tumeurs : « après les rayons qui dévoilent (les rayons X), les rayons qui soignent ».</li></ul>
+        <li><b>1896</b> : Henri Becquerel découvre que des sels d'uranium émettent spontanément un rayonnement : la radioactivité.</li>
+        <li><b>1898</b> : Pierre et Marie Curie découvrent deux nouveaux éléments radioactifs, le <b>polonium</b> (nommé d'après la Pologne, pays natal de Marie Curie) et le <b>radium</b>. Prix Nobel de physique en 1903 (avec Becquerel), prix Nobel de chimie pour Marie Curie en 1911.</li>
+        <li><b>1914-1918</b> : Marie Curie équipe des voitures d'appareils de radiographie, les « <b>Petites Curies</b> », pour soigner les blessés près du front.</li>
+        <li>Dès le début du XX<sup>e</sup> siècle, le radium sert à traiter des tumeurs : « après les rayons qui dévoilent (les rayons X), les rayons qui soignent ».</li></ul>
     </div>
-    ${exemple('<p>Le becquerel (Bq), unité d\'activité, honore Henri Becquerel ; l\'ancienne unité, le curie (Ci), honorait Pierre et Marie Curie : 1 Ci = 3,7 × 10<sup>10</sup> Bq, l\'activité d\'un gramme de radium.</p>')}`);
+    ${exemple('<p>Le becquerel (Bq), unité d\'activité, honore Henri Becquerel ; l\'ancienne unité, le curie (Ci), honorait Pierre et Marie Curie : 1 Ci = 3,7 × 10<sup>10</sup> Bq, l\'activité d\'un gramme de radium.</p>')}`);
   c_.aToi(carte, [
-    { titre: 'Histoire', parties: [{ type: 'choix', q: 'Quel élément Marie et Pierre Curie ont-ils nommé d\'après le pays natal de Marie Curie ?', melanger: false,
+    { titre: 'Histoire', parties: [{ type: 'choix', q: 'Quel élément Marie et Pierre Curie ont-ils nommé d\'après le pays natal de Marie Curie ?', melanger: false,
       options: [o('po', 'le polonium'), o('ra', 'le radium'), o('u', 'l\'uranium')], bonne: 'po',
-      indices: { ra: 'Le radium doit son nom à son rayonnement intense.', u: 'L\'uranium était connu bien avant (1789) ; c\'est sur lui que Becquerel a découvert la radioactivité.' },
+      indices: { ra: 'Le radium doit son nom à son rayonnement intense.', u: 'L\'uranium était connu bien avant (1789) ; c\'est sur lui que Becquerel a découvert la radioactivité.' },
       solution: 'Le polonium, d\'après la Pologne.' }] },
-    { parties: [{ type: 'choix', q: 'Les « Petites Curies » étaient :', colonne: true,
+    { parties: [{ type: 'choix', q: 'Les « Petites Curies » étaient :', colonne: true,
       options: [o('ok', 'des voitures de radiographie pour soigner les blessés de la guerre 1914-1918'), o('el', 'deux éléments radioactifs découverts par les Curie'), o('u', 'une unité d\'activité')], bonne: 'ok',
       indices: { el: 'Ces deux éléments sont le polonium et le radium.', u: 'L\'unité est le curie (Ci), remplacée par le becquerel.' },
       solution: 'Des voitures équipées d\'appareils de radiographie, près du front.' }] },
@@ -92,10 +92,10 @@ function etape2(c_) {
 
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p><b>Scintigraphie</b> : traceur radioactif fixé par un organe ; on détecte les γ émis (iode 131 pour la thyroïde).</p></div>
-    <div class="cle"><p><b>Radiothérapie</b> : les rayonnements détruisent les cellules cancéreuses ; curiethérapie au contact de la tumeur (iridium 192, iode 125).</p></div>
-    <div class="cle"><p>Becquerel (1896) ; Pierre et Marie Curie : polonium et radium (1898) ; « Petites Curies » (1914-1918).</p></div>
-    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_4c_cours.html">Cours : se protéger →</a>
+  c_.ajouter(carte, `<div class="cle"><p><b>Scintigraphie</b> : traceur radioactif fixé par un organe ; on détecte les γ émis (iode 131 pour la thyroïde).</p></div>
+    <div class="cle"><p><b>Radiothérapie</b> : les rayonnements détruisent les cellules cancéreuses ; curiethérapie au contact de la tumeur (iridium 192, iode 125).</p></div>
+    <div class="cle"><p>Becquerel (1896) ; Pierre et Marie Curie : polonium et radium (1898) ; « Petites Curies » (1914-1918).</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_4c_cours.html">Cours : se protéger →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_4.html#medecine">Fiche récapitulative</a></div>`);
   return carte;
 }

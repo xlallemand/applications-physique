@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 2 : radioactivité α, β⁻, β⁺ et γ — Transformations nucléaires</title>
+<title>Module 2 : radioactivité α, β⁻, β⁺ et γ — Transformations nucléaires</title>
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
 <link rel="stylesheet" href="tn.css">
@@ -21,7 +21,7 @@
   <div class="er-card">
     <span class="er-badge">MODULE 2 · COURS 1 / 2</span>
     <h2 class="er-titre">Radioactivité α, β<sup>−</sup>, β<sup>+</sup> et rayonnement γ</h2>
-    <p class="er-contexte">Un noyau radioactif se transforme <b>spontanément</b> : le noyau <b>père</b> donne un noyau <b>fils</b> en émettant une particule. Selon la particule émise, la radioactivité est α, β<sup>−</sup> ou β<sup>+</sup> ; le noyau fils, excité, émet souvent un rayonnement γ.</p>
+    <p class="er-contexte">Un noyau radioactif se transforme <b>spontanément</b> : le noyau <b>père</b> donne un noyau <b>fils</b> en émettant une particule. Selon la particule émise, la radioactivité est α, β<sup>−</sup> ou β<sup>+</sup> ; le noyau fils, excité, émet souvent un rayonnement γ.</p>
   </div>
   <div id="etapes"></div>
 </div>
@@ -49,7 +49,7 @@ const TYPES = [o('alpha', 'α'), o('moins', 'β<sup>−</sup>'), o('plus', 'β<s
 function etape1(c) {
   const carte = c.carte('1. Les types de radioactivité');
   c.ajouter(carte, `<div class="cours-bloc">
-      <p>La radioactivité est une <b>réaction nucléaire spontanée</b> : noyau père → noyau fils + particule.</p>
+      <p>La radioactivité est une <b>réaction nucléaire spontanée</b> : noyau père → noyau fils + particule.</p>
       <div class="cle"><p><b class="cle-titre">À connaître par cœur.</b></p>
         <div class="crs-defile"><table class="crs-tab tn-tab">
           <tr><th>Type</th><th>Particule émise</th><th>Symbole</th></tr>
@@ -57,28 +57,28 @@ function etape1(c) {
           <tr><td><b>β<sup>−</sup></b></td><td>électron</td><td>${nuc(0, -1, 'e')}</td></tr>
           <tr><td><b>β<sup>+</sup></b></td><td>positon</td><td>${nuc(0, 1, 'e')}</td></tr>
         </table></div>
-        <p>Le positon est l'antiparticule de l'électron : même masse, charge opposée (+e).</p></div>
-      <p>Exemples du cours :</p>
+        <p>Le positon est l'antiparticule de l'électron : même masse, charge opposée (+e).</p></div>
+      <p>Exemples du cours :</p>
       <p class="crs-calc tn-lisible">${EX.alpha}&emsp;(α)</p>
       <p class="crs-calc tn-lisible">${EX.moins}&emsp;(β<sup>−</sup>)</p>
       <p class="crs-calc tn-lisible">${EX.plus}&emsp;(β<sup>+</sup>)</p>
     </div>
-    ${exemple(`<p>Dans l'équation, la particule donne le type :</p>
-      <ul class="er-liste"><li><b>He</b> : noyau d'hélium, radioactivité <b>α</b> ;</li>
-        <li><b>e</b> avec <b>−1</b> en bas : électron, radioactivité <b>β<sup>−</sup></b> ;</li>
-        <li><b>e</b> avec <b>+1</b> en bas : positon, radioactivité <b>β<sup>+</sup></b>.</li></ul>`, 'Méthode')}`);
-  const particule = (type, titre) => ({ titre, parties: [{ type: 'choix', q: `Radioactivité ${P[type].type} : quelle particule est émise ?`, melanger: false,
+    ${exemple(`<p>Dans l'équation, la particule donne le type :</p>
+      <ul class="er-liste"><li><b>He</b> : noyau d'hélium, radioactivité <b>α</b> ;</li>
+        <li><b>e</b> avec <b>−1</b> en bas : électron, radioactivité <b>β<sup>−</sup></b> ;</li>
+        <li><b>e</b> avec <b>+1</b> en bas : positon, radioactivité <b>β<sup>+</sup></b>.</li></ul>`, 'Méthode')}`);
+  const particule = (type, titre) => ({ titre, parties: [{ type: 'choix', q: `Radioactivité ${P[type].type} : quelle particule est émise ?`, melanger: false,
     options: [o('alpha', 'un noyau d\'hélium'), o('moins', 'un électron'), o('plus', 'un positon')], bonne: type,
     indices: { alpha: 'Le noyau d\'hélium, c\'est la radioactivité α.', moins: 'L\'électron, de charge négative, c\'est β<sup>−</sup> (le signe −).', plus: 'Le positon, de charge positive, c\'est β<sup>+</sup> (le signe +).' },
-    solution: `${P[type].type} : ${P[type].nom}, ${L(nuc(P[type].A, P[type].Z, P[type].s))}.` }] });
-  const quel = (d, titre) => ({ titre, enonce: `<p class="crs-calc tn-lisible">${equationDe(d)}</p>`, parties: [{ type: 'choix', q: 'Quel est le type de radioactivité ?', melanger: false,
+    solution: `${P[type].type} : ${P[type].nom}, ${L(nuc(P[type].A, P[type].Z, P[type].s))}.` }] });
+  const quel = (d, titre) => ({ titre, enonce: `<p class="crs-calc tn-lisible">${equationDe(d)}</p>`, parties: [{ type: 'choix', q: 'Quel est le type de radioactivité ?', melanger: false,
     options: TYPES, bonne: d.type,
     indices: { alpha: 'Pour α, on trouve He (noyau d\'hélium) dans l\'équation.', moins: 'Pour β<sup>−</sup>, on trouve e avec −1 en bas (électron).', plus: 'Pour β<sup>+</sup>, on trouve e avec +1 en bas (positon).' },
-    solution: { alpha: 'He : noyau d\'hélium émis, radioactivité α.', moins: 'e et −1 : électron émis, radioactivité β<sup>−</sup>.', plus: 'e et +1 : positon émis, radioactivité β<sup>+</sup>.' }[d.type] }] });
+    solution: { alpha: 'He : noyau d\'hélium émis, radioactivité α.', moins: 'e et −1 : électron émis, radioactivité β<sup>−</sup>.', plus: 'e et +1 : positon émis, radioactivité β<sup>+</sup>.' }[d.type] }] });
   c.aToi(carte, [
-    particule('plus', 'Quelle particule ?'),
+    particule('plus', 'Quelle particule ?'),
     particule('alpha'),
-    quel(desintegration(hasard(NOYAUX.moins), 'moins'), 'Quel type ?'),
+    quel(desintegration(hasard(NOYAUX.moins), 'moins'), 'Quel type ?'),
     quel(desintegration(hasard(NOYAUX.alpha), 'alpha')),
     quel(desintegration(hasard(NOYAUX.plus), 'plus')),
   ]);
@@ -89,28 +89,28 @@ function etape1(c) {
 function etape2(c) {
   const carte = c.carte('2. Déplacement dans le diagramme (N, Z)');
   c.ajouter(carte, `<div class="cours-bloc">
-      <p>Une désintégration change Z et N : le noyau fils est dans une autre case du diagramme (N, Z).</p>
+      <p>Une désintégration change Z et N : le noyau fils est dans une autre case du diagramme (N, Z).</p>
       <div class="cle"><ul class="er-liste">
-        <li><b>α</b> : 2 protons et 2 neutrons en moins : <b>Z − 2, N − 2</b> (en diagonale, vers le bas à gauche) ;</li>
-        <li><b>β<sup>−</sup></b> : un neutron devient un proton : <b>Z + 1, N − 1</b> ; concerne les noyaux qui ont <b>trop de neutrons</b> ;</li>
-        <li><b>β<sup>+</sup></b> : un proton devient un neutron : <b>Z − 1, N + 1</b> ; concerne les noyaux qui ont <b>trop de protons</b>.</li></ul></div>
+        <li><b>α</b> : 2 protons et 2 neutrons en moins : <b>Z − 2, N − 2</b> (en diagonale, vers le bas à gauche) ;</li>
+        <li><b>β<sup>−</sup></b> : un neutron devient un proton : <b>Z + 1, N − 1</b> ; concerne les noyaux qui ont <b>trop de neutrons</b> ;</li>
+        <li><b>β<sup>+</sup></b> : un proton devient un neutron : <b>Z − 1, N + 1</b> ; concerne les noyaux qui ont <b>trop de protons</b>.</li></ul></div>
       ${TN.fig(W => TN.figDeplacements(W))}
     </div>
     ${exemple(`<p class="crs-calc tn-lisible">${EX.moins}</p>
-      <p>Carbone 14 : Z = 6, N = 8 ;</p><p>azote 14 : Z = 7, N = 7 :</p><p>Z + 1, N − 1 : un neutron est devenu un proton, le noyau se rapproche de la vallée de stabilité.</p>`)}`);
+      <p>Carbone 14 : Z = 6, N = 8 ;</p><p>azote 14 : Z = 7, N = 7 :</p><p>Z + 1, N − 1 : un neutron est devenu un proton, le noyau se rapproche de la vallée de stabilité.</p>`)}`);
   c.aToi(carte, [
-    { titre: 'Où va le noyau ?', parties: [{ type: 'choix', q: 'Lors d\'une désintégration α, le noyau fils a, par rapport au père :', colonne: true,
+    { titre: 'Où va le noyau ?', parties: [{ type: 'choix', q: 'Lors d\'une désintégration α, le noyau fils a, par rapport au père :', colonne: true,
       options: [o('ok', '2 protons et 2 neutrons de moins'), o('a4', '4 protons de moins'), o('b', '1 proton de plus et 1 neutron de moins')], bonne: 'ok',
       indices: { a4: 'Le noyau d\'hélium emporte 2 protons et 2 neutrons (A = 4, Z = 2).', b: 'Ça, c\'est la radioactivité β<sup>−</sup>.' },
-      solution: 'Le noyau d\'hélium emporte 2 protons et 2 neutrons : Z − 2, N − 2.' }] },
-    { parties: [{ type: 'choix', q: 'Un noyau radioactif a trop de neutrons pour être stable. Quelle radioactivité attend-on ?', melanger: false,
+      solution: 'Le noyau d\'hélium emporte 2 protons et 2 neutrons : Z − 2, N − 2.' }] },
+    { parties: [{ type: 'choix', q: 'Un noyau radioactif a trop de neutrons pour être stable. Quelle radioactivité attend-on ?', melanger: false,
       options: TYPES, bonne: 'moins',
-      indices: { plus: 'β<sup>+</sup> ajoute un neutron (N + 1) : ça aggrave l\'excès.', alpha: 'α concerne surtout les noyaux lourds, qui ont trop de nucléons.' },
-      solution: 'β<sup>−</sup> : un neutron devient un proton (Z + 1, N − 1).' }] },
-    { parties: [{ type: 'choix', q: `Le noyau ${L(nuc(15, 8, 'O'))} (Z = 8, N = 7) est radioactif β<sup>+</sup>. Dans quelle case est son noyau fils ?`, melanger: false,
+      indices: { plus: 'β<sup>+</sup> ajoute un neutron (N + 1) : ça aggrave l\'excès.', alpha: 'α concerne surtout les noyaux lourds, qui ont trop de nucléons.' },
+      solution: 'β<sup>−</sup> : un neutron devient un proton (Z + 1, N − 1).' }] },
+    { parties: [{ type: 'choix', q: `Le noyau ${L(nuc(15, 8, 'O'))} (Z = 8, N = 7) est radioactif β<sup>+</sup>. Dans quelle case est son noyau fils ?`, melanger: false,
       options: [o('ok', 'Z = 7, N = 8'), o('m', 'Z = 9, N = 6'), o('a', 'Z = 6, N = 5')], bonne: 'ok',
       indices: { m: 'Z + 1, N − 1, c\'est β<sup>−</sup>.', a: 'Z − 2, N − 2, c\'est α.' },
-      solution: `β<sup>+</sup> : Z − 1 = 7, N + 1 = 8 : c'est ${L(nuc(15, 7, 'N'))}.` }] },
+      solution: `β<sup>+</sup> : Z − 1 = 7, N + 1 = 8 : c'est ${L(nuc(15, 7, 'N'))}.` }] },
   ]);
   return carte;
 }
@@ -119,35 +119,35 @@ function etape2(c) {
 function etape3(c) {
   const carte = c.carte('3. Le rayonnement γ');
   c.ajouter(carte, `<div class="cours-bloc">
-      <p>Après une désintégration α ou β, le noyau fils est souvent dans un état <b>excité</b>, noté Y<sup>*</sup>. Il se désexcite en émettant un <b>rayonnement γ</b> (onde électromagnétique de très grande énergie) :</p>
+      <p>Après une désintégration α ou β, le noyau fils est souvent dans un état <b>excité</b>, noté Y<sup>*</sup>. Il se désexcite en émettant un <b>rayonnement γ</b> (onde électromagnétique de très grande énergie) :</p>
       <div class="cle"><p class="crs-calc">Y<sup>*</sup> → Y + γ</p>
-        <p>Z et A ne changent pas : le noyau reste le même, il perd seulement de l'énergie.</p></div>
-      <p>Le rayonnement γ est <b>très pénétrant</b> : il faut une vingtaine de centimètres de plomb pour l'atténuer fortement. Le rayonnement α est arrêté par une feuille de papier, β par quelques millimètres d'aluminium.</p>
+        <p>Z et A ne changent pas : le noyau reste le même, il perd seulement de l'énergie.</p></div>
+      <p>Le rayonnement γ est <b>très pénétrant</b> : il faut une vingtaine de centimètres de plomb pour l'atténuer fortement. Le rayonnement α est arrêté par une feuille de papier, β par quelques millimètres d'aluminium.</p>
       ${TN.fig(W => TN.figPenetration(W))}
     </div>
     ${exemple(`<p class="crs-calc tn-lisible">${equation([n(60, 27)], [n(0, -1, 'e'), { A: 60, Z: 28, s: 'Ni<sup>*</sup>' }])}</p>
       <p class="crs-calc tn-lisible">${equation([{ A: 60, Z: 28, s: 'Ni<sup>*</sup>' }], [n(60, 28), 'γ'])}</p>
       <p>Le cobalt 60 se désintègre en nickel 60 excité, qui émet un rayonnement γ.</p>`)}`);
   c.aToi(carte, [
-    { titre: 'Le rayonnement γ', parties: [{ type: 'choix', q: 'Lors de l\'émission d\'un rayonnement γ, que deviennent A et Z ?', colonne: true,
+    { titre: 'Le rayonnement γ', parties: [{ type: 'choix', q: 'Lors de l\'émission d\'un rayonnement γ, que deviennent A et Z ?', colonne: true,
       options: [o('ok', 'ils ne changent pas'), o('a', 'A diminue de 4 et Z de 2'), o('z', 'Z augmente de 1')], bonne: 'ok',
       indices: { a: 'Ça, c\'est l\'émission d\'une particule α.', z: 'Ça, c\'est β<sup>−</sup>. Le rayonnement γ n\'emporte aucune particule chargée.' },
-      solution: 'A et Z ne changent pas : Y* → Y + γ, le noyau perd seulement de l\'énergie.' }] },
-    { parties: [{ type: 'choix', q: 'Quel rayonnement est arrêté par une simple feuille de papier ?', melanger: false,
+      solution: 'A et Z ne changent pas : Y* → Y + γ, le noyau perd seulement de l\'énergie.' }] },
+    { parties: [{ type: 'choix', q: 'Quel rayonnement est arrêté par une simple feuille de papier ?', melanger: false,
       options: [o('alpha', 'α'), o('beta', 'β'), o('gamma', 'γ')], bonne: 'alpha',
-      indices: { beta: 'β traverse le papier : il faut quelques millimètres d\'aluminium.', gamma: 'γ est le plus pénétrant : il faut du plomb, sur une vingtaine de centimètres.' },
-      solution: 'α : les noyaux d\'hélium sont arrêtés par une feuille de papier.' }] },
+      indices: { beta: 'β traverse le papier : il faut quelques millimètres d\'aluminium.', gamma: 'γ est le plus pénétrant : il faut du plomb, sur une vingtaine de centimètres.' },
+      solution: 'α : les noyaux d\'hélium sont arrêtés par une feuille de papier.' }] },
   ], 'Ce qu\'il faut retenir →');
   return carte;
 }
 
 function aRetenir(c) {
   const carte = c.carte('À retenir');
-  c.ajouter(carte, `<div class="cle"><p><b>α</b> : noyau d'hélium ${L(nuc(4, 2, 'He'))} ; Z − 2, N − 2.</p>
-      <p><b>β<sup>−</sup></b> : électron ${L(nuc(0, -1, 'e'))} ; Z + 1, N − 1 (trop de neutrons).</p>
-      <p><b>β<sup>+</sup></b> : positon ${L(nuc(0, 1, 'e'))} ; Z − 1, N + 1 (trop de protons).</p></div>
-    <div class="cle"><p><b>γ</b> : désexcitation du noyau fils, Y<sup>*</sup> → Y + γ ; très pénétrant.</p></div>
-    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2b_cours.html">Cours : équilibrer une réaction nucléaire →</a>
+  c.ajouter(carte, `<div class="cle"><p><b>α</b> : noyau d'hélium ${L(nuc(4, 2, 'He'))} ; Z − 2, N − 2.</p>
+      <p><b>β<sup>−</sup></b> : électron ${L(nuc(0, -1, 'e'))} ; Z + 1, N − 1 (trop de neutrons).</p>
+      <p><b>β<sup>+</sup></b> : positon ${L(nuc(0, 1, 'e'))} ; Z − 1, N + 1 (trop de protons).</p></div>
+    <div class="cle"><p><b>γ</b> : désexcitation du noyau fils, Y<sup>*</sup> → Y + γ ; très pénétrant.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2b_cours.html">Cours : équilibrer une réaction nucléaire →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#types">Fiche récapitulative</a></div>`);
   return carte;
 }

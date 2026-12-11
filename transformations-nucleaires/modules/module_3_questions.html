@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 3 : questions — Transformations nucléaires</title>
+<title>Module 3 : questions — Transformations nucléaires</title>
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
 <link rel="stylesheet" href="tn.css">
@@ -35,26 +35,26 @@ const ISO = [
 
 function qAleatoire() {
   return hasard([
-    { theme: 'Désintégration aléatoire', parties: [choix('Que peut-on prévoir pour un noyau radioactif donné ?', [o('p', 'seulement sa probabilité de se désintégrer par unité de temps'), o('d', 'la date exacte de sa désintégration'), o('r', 'rien : la désintégration est imprévisible même sur un grand nombre de noyaux')], 'p',
-      { colonne: true, indices: { d: 'La désintégration est aléatoire : la date exacte est imprévisible.', r: 'Sur un grand nombre de noyaux, l\'évolution est parfaitement prévisible : N = N<sub>0</sub>e<sup>−λt</sup>.' }, solution: '<p>La désintégration est aléatoire : on connaît seulement λ, la probabilité de désintégration par unité de temps.</p>' })] },
-    { theme: 'Désintégration aléatoire', parties: [choix('Un noyau radioactif « ne vieillit pas » signifie que :', [o('ok', 'sa probabilité de se désintégrer ne dépend pas de son âge'), o('stable', 'il ne se désintègre jamais'), o('vite', 'il se désintègre tout de suite')], 'ok',
-      { colonne: true, indices: { stable: 'Il est radioactif : il finira par se désintégrer.', vite: 'La date de sa désintégration est aléatoire.' }, solution: '<p>λ est la même pour tous les noyaux de l\'isotope, quel que soit leur âge.</p>' })] },
-    { theme: 'Désintégration spontanée', parties: [choix('Quel paramètre modifie la vitesse de désintégration d\'un échantillon radioactif ?', [o('aucun', 'aucun : la désintégration est spontanée'), o('T', 'la température'), o('P', 'la pression')], 'aucun',
-      { colonne: true, indices: { T: 'La température est un facteur cinétique des réactions chimiques, pas des désintégrations.', P: 'La pression n\'a aucun effet sur une désintégration.' }, solution: '<p>Aucun : la désintégration est spontanée.</p>' })] },
+    { theme: 'Désintégration aléatoire', parties: [choix('Que peut-on prévoir pour un noyau radioactif donné ?', [o('p', 'seulement sa probabilité de se désintégrer par unité de temps'), o('d', 'la date exacte de sa désintégration'), o('r', 'rien : la désintégration est imprévisible même sur un grand nombre de noyaux')], 'p',
+      { colonne: true, indices: { d: 'La désintégration est aléatoire : la date exacte est imprévisible.', r: 'Sur un grand nombre de noyaux, l\'évolution est parfaitement prévisible : N = N<sub>0</sub>e<sup>−λt</sup>.' }, solution: '<p>La désintégration est aléatoire : on connaît seulement λ, la probabilité de désintégration par unité de temps.</p>' })] },
+    { theme: 'Désintégration aléatoire', parties: [choix('Un noyau radioactif « ne vieillit pas » signifie que :', [o('ok', 'sa probabilité de se désintégrer ne dépend pas de son âge'), o('stable', 'il ne se désintègre jamais'), o('vite', 'il se désintègre tout de suite')], 'ok',
+      { colonne: true, indices: { stable: 'Il est radioactif : il finira par se désintégrer.', vite: 'La date de sa désintégration est aléatoire.' }, solution: '<p>λ est la même pour tous les noyaux de l\'isotope, quel que soit leur âge.</p>' })] },
+    { theme: 'Désintégration spontanée', parties: [choix('Quel paramètre modifie la vitesse de désintégration d\'un échantillon radioactif ?', [o('aucun', 'aucun : la désintégration est spontanée'), o('T', 'la température'), o('P', 'la pression')], 'aucun',
+      { colonne: true, indices: { T: 'La température est un facteur cinétique des réactions chimiques, pas des désintégrations.', P: 'La pression n\'a aucun effet sur une désintégration.' }, solution: '<p>Aucun : la désintégration est spontanée.</p>' })] },
   ]);
 }
 function qActivite() {
   const [l, N] = hasard([[3.8e-12, 5.0e15], [1.0e-6, 4.0e14], [2.1e-6, 3.0e13], [9.6e-10, 6.0e17], [4.17e-9, 2.4e18]]);
   return { theme: 'Activité', enonce: `<p>Un échantillon contient N = ${sci(N, 2)} noyaux radioactifs de constante radioactive λ = ${sci(l, 3)} s<sup>−1</sup>.</p>`,
     parties: [{ type: 'sci', q: 'Calcule son activité.', label: 'A =', valeur: l * N, unite: 'Bq', calc: true,
-      diag: v => (proche(v, N / l, .05) ? 'A = λ × N : on multiplie.' : 'A = λ N.'), solution: demo(['A = λ N', `= ${sci(l, 3)} × ${sci(N, 2)}`, `≈ ${c_(sci(l * N, 2) + ' Bq')}`]) }] };
+      diag: v => (proche(v, N / l, .05) ? 'A = λ × N : on multiplie.' : 'A = λ N.'), solution: demo(['A = λ N', `= ${sci(l, 3)} × ${sci(N, 2)}`, `≈ ${c_(sci(l * N, 2) + ' Bq')}`]) }] };
 }
 function qN() {
   const x = hasard(ISO), l = Math.log(2) / x.th, N0 = hasard([1.0e20, 5.0e18, 2.4e16, 8.0e15]), t = +(x.th * hasard([.4, .7, 1.5, 2.6, 3.3])).toPrecision(2);
   const N = N0 * Math.exp(-l * t);
-  return { theme: 'Loi de décroissance', enonce: `<p>Un échantillon de ${x.nom} contient N<sub>0</sub> = ${sci(N0, 2)} noyaux ; λ = ${sci(l, 3)} ${x.uu}<sup>−1</sup>.</p>`,
-    parties: [{ type: 'sci', q: `Combien en reste-t-il au bout de ${fmt(t)} ${x.u} ?`, label: 'N =', valeur: N, unite: 'noyaux', calc: true,
-      diag: v => (proche(v, N0 * Math.exp(l * t), .05) ? 'L\'exposant est négatif : e<sup>−λt</sup>.' : 'N = N<sub>0</sub>e<sup>−λt</sup>.'),
+  return { theme: 'Loi de décroissance', enonce: `<p>Un échantillon de ${x.nom} contient N<sub>0</sub> = ${sci(N0, 2)} noyaux ; λ = ${sci(l, 3)} ${x.uu}<sup>−1</sup>.</p>`,
+    parties: [{ type: 'sci', q: `Combien en reste-t-il au bout de ${fmt(t)} ${x.u} ?`, label: 'N =', valeur: N, unite: 'noyaux', calc: true,
+      diag: v => (proche(v, N0 * Math.exp(l * t), .05) ? 'L\'exposant est négatif : e<sup>−λt</sup>.' : 'N = N<sub>0</sub>e<sup>−λt</sup>.'),
       solution: demo([`N = N<sub>0</sub> ${ex('−λt')}`, `= ${sci(N0, 2)} × e<sup>−${sci(l, 3)} × ${fmt(t)}</sup>`, `≈ ${c_(sci(N, 2) + ' noyaux')}`]) }] };
 }
 function qDemiVie() {
@@ -108,36 +108,36 @@ function qLecture() {
 function qReste() {
   const x = hasard(ISO), n = entre(2, 5), N0 = hasard([6.4e15, 3.2e20, 1.6e12, 8.0e18]);
   return { theme: 'Nombre de demi-vies', enonce: `<p>Un échantillon de ${x.nom} (${T12} = ${fmt(x.th)} ${x.u}) contient N<sub>0</sub> = ${sci(N0, 2)} noyaux.</p>`,
-    parties: [{ type: 'sci', q: `Combien en reste-t-il au bout de ${fmt(+(n * x.th).toPrecision(4))} ${x.u} ?`, label: 'N =', valeur: N0 / Math.pow(2, n), unite: 'noyaux', calc: true,
-      diag: v => (proche(v, N0 / (2 * n), .03) ? `${n} demi-vies : on divise ${n} fois par 2, donc par 2<sup>${n}</sup> = ${Math.pow(2, n)}.` : `Compte les demi-vies : ${fmt(+(n * x.th).toPrecision(4))} / ${fmt(x.th)} = ${n} ; N = N<sub>0</sub>/2<sup>${n}</sup>.`),
+    parties: [{ type: 'sci', q: `Combien en reste-t-il au bout de ${fmt(+(n * x.th).toPrecision(4))} ${x.u} ?`, label: 'N =', valeur: N0 / Math.pow(2, n), unite: 'noyaux', calc: true,
+      diag: v => (proche(v, N0 / (2 * n), .03) ? `${n} demi-vies : on divise ${n} fois par 2, donc par 2<sup>${n}</sup> = ${Math.pow(2, n)}.` : `Compte les demi-vies : ${fmt(+(n * x.th).toPrecision(4))} / ${fmt(x.th)} = ${n} ; N = N<sub>0</sub>/2<sup>${n}</sup>.`),
       solution: demo([`n = ${fmt(+(n * x.th).toPrecision(4))} / ${fmt(x.th)} = ${n} demi-vies`, `N = N<sub>0</sub> / 2<sup>${n}</sup>`, `= ${sci(N0, 2)} / ${Math.pow(2, n)}`, `= ${c_(sci(N0 / Math.pow(2, n), 2) + ' noyaux')}`]) }] };
 }
 // équation différentielle à reconnaître
 function qEqDiff() {
   return hasard([
-    { theme: 'Équation différentielle', parties: [choix('Quelle équation différentielle vérifie le nombre N(t) de noyaux radioactifs ?', [o('ok', `${dd('N')} + λ N = 0`), o('m', `${dd('N')} − λ N = 0`), o('l', `${dd('N')} = −λ`)], 'ok',
-      { colonne: true, indices: { m: 'Avec dN/dt = +λN, N augmenterait.', l: 'La variation de N est proportionnelle à N lui-même.' }, solution: `<p>A = −${dd('N')} et A = λN :</p><p>${dd('N')} + λ N = 0.</p>` })] },
-    { theme: 'Équation différentielle', parties: [choix(`Parmi ces équations, laquelle a la même forme y′ + a y = 0 que ${dd('N')} + λ N = 0 ?`, [o('ok', `${dd('u<sub>C</sub>')} + ${fr('1', 'τ')} u<sub>C</sub> = 0`), o('b', `${dd('u<sub>C</sub>')} + ${fr('1', 'τ')} u<sub>C</sub> = ${fr('E', 'τ')}`), o('c', `${dd('v')} = g`)], 'ok',
-      { colonne: true, indices: { b: 'Le second membre n\'est pas nul : c\'est la forme y′ + a y = b.', c: 'Il n\'y a pas de terme en y : la dérivée est constante.' }, solution: '<p>La décharge du condensateur : y = u<sub>C</sub>, a = 1/τ, second membre nul.</p>' })] },
-    { theme: 'Équation différentielle', parties: [choix('L\'activité d\'un échantillon s\'écrit :', [o('ok', `A = −${dd('N')}`), o('p', `A = ${dd('N')}`), o('n', 'A = −λ / N')], 'ok',
-      { colonne: true, indices: { p: 'N diminue : dN/dt est négatif, alors que A est positive.', n: 'A = λN, et A est le nombre de désintégrations par seconde.' }, solution: `<p>A = −${dd('N')} (positive, car N diminue), et A = λN.</p>` })] },
+    { theme: 'Équation différentielle', parties: [choix('Quelle équation différentielle vérifie le nombre N(t) de noyaux radioactifs ?', [o('ok', `${dd('N')} + λ N = 0`), o('m', `${dd('N')} − λ N = 0`), o('l', `${dd('N')} = −λ`)], 'ok',
+      { colonne: true, indices: { m: 'Avec dN/dt = +λN, N augmenterait.', l: 'La variation de N est proportionnelle à N lui-même.' }, solution: `<p>A = −${dd('N')} et A = λN :</p><p>${dd('N')} + λ N = 0.</p>` })] },
+    { theme: 'Équation différentielle', parties: [choix(`Parmi ces équations, laquelle a la même forme y′ + a y = 0 que ${dd('N')} + λ N = 0 ?`, [o('ok', `${dd('u<sub>C</sub>')} + ${fr('1', 'τ')} u<sub>C</sub> = 0`), o('b', `${dd('u<sub>C</sub>')} + ${fr('1', 'τ')} u<sub>C</sub> = ${fr('E', 'τ')}`), o('c', `${dd('v')} = g`)], 'ok',
+      { colonne: true, indices: { b: 'Le second membre n\'est pas nul : c\'est la forme y′ + a y = b.', c: 'Il n\'y a pas de terme en y : la dérivée est constante.' }, solution: '<p>La décharge du condensateur : y = u<sub>C</sub>, a = 1/τ, second membre nul.</p>' })] },
+    { theme: 'Équation différentielle', parties: [choix('L\'activité d\'un échantillon s\'écrit :', [o('ok', `A = −${dd('N')}`), o('p', `A = ${dd('N')}`), o('n', 'A = −λ / N')], 'ok',
+      { colonne: true, indices: { p: 'N diminue : dN/dt est négatif, alors que A est positive.', n: 'A = λN, et A est le nombre de désintégrations par seconde.' }, solution: `<p>A = −${dd('N')} (positive, car N diminue), et A = λN.</p>` })] },
   ]);
 }
 // vérifier une solution
 function qSolution() {
   return hasard([
-    { theme: 'Vérifier une solution', parties: [choix(`Si N(t) = N<sub>0</sub> ${ex('−λt')}, que vaut ${dd('N')} ?`, [o('ok', `−λ N<sub>0</sub> ${ex('−λt')}`), o('p', `λ N<sub>0</sub> ${ex('−λt')}`), o('s', `N<sub>0</sub> ${ex('−λt')}`)], 'ok',
-      { colonne: true, indices: { p: 'La dérivée de e<sup>at</sup> est a e<sup>at</sup>, avec ici a = −λ.', s: 'N\'oublie pas le facteur −λ : (e<sup>at</sup>)′ = a e<sup>at</sup>.' }, solution: `<p>${dd('N')} = N<sub>0</sub> × (−λ) ${ex('−λt')} = −λ N : c'est bien ${dd('N')} + λN = 0.</p>` })] },
-    { theme: 'Vérifier une solution', parties: [choix(`Quelle fonction vérifie ${dd('N')} + λ N = 0 et N(0) = N<sub>0</sub> ?`, [o('ok', `N<sub>0</sub> ${ex('−λt')}`), o('d', `2 N<sub>0</sub> ${ex('−λt')}`), o('p', `N<sub>0</sub> ${ex('λt')}`)], 'ok',
-      { colonne: true, indices: { d: 'Elle vérifie l\'équation, mais à t = 0 elle vaut 2N<sub>0</sub>.', p: 'Sa dérivée vaut +λN.' }, solution: `<p>N<sub>0</sub> ${ex('−λt')} : dérivée −λN et N(0) = N<sub>0</sub>.</p>` })] },
+    { theme: 'Vérifier une solution', parties: [choix(`Si N(t) = N<sub>0</sub> ${ex('−λt')}, que vaut ${dd('N')} ?`, [o('ok', `−λ N<sub>0</sub> ${ex('−λt')}`), o('p', `λ N<sub>0</sub> ${ex('−λt')}`), o('s', `N<sub>0</sub> ${ex('−λt')}`)], 'ok',
+      { colonne: true, indices: { p: 'La dérivée de e<sup>at</sup> est a e<sup>at</sup>, avec ici a = −λ.', s: 'N\'oublie pas le facteur −λ : (e<sup>at</sup>)′ = a e<sup>at</sup>.' }, solution: `<p>${dd('N')} = N<sub>0</sub> × (−λ) ${ex('−λt')} = −λ N : c'est bien ${dd('N')} + λN = 0.</p>` })] },
+    { theme: 'Vérifier une solution', parties: [choix(`Quelle fonction vérifie ${dd('N')} + λ N = 0 et N(0) = N<sub>0</sub> ?`, [o('ok', `N<sub>0</sub> ${ex('−λt')}`), o('d', `2 N<sub>0</sub> ${ex('−λt')}`), o('p', `N<sub>0</sub> ${ex('λt')}`)], 'ok',
+      { colonne: true, indices: { d: 'Elle vérifie l\'équation, mais à t = 0 elle vaut 2N<sub>0</sub>.', p: 'Sa dérivée vaut +λN.' }, solution: `<p>N<sub>0</sub> ${ex('−λt')} : dérivée −λN et N(0) = N<sub>0</sub>.</p>` })] },
   ]);
 }
 // activité à une date
 function qAt() {
   const x = hasard(ISO), A0 = hasard([840, 1200, 5.0e4, 3.7e6]), t = +(x.th * hasard([.5, 1.3, 2.2])).toPrecision(2), l = Math.log(2) / x.th, A = A0 * Math.exp(-l * t);
   return { theme: 'Activité au cours du temps', enonce: `<p>Un échantillon de ${x.nom} (${T12} = ${fmt(x.th)} ${x.u}) a une activité A<sub>0</sub> = ${fmt(A0)} Bq.</p>`,
-    parties: [{ type: 'nombre', q: `Que vaut son activité au bout de ${fmt(t)} ${x.u} ?`, label: 'A =', valeur: A, rel: .02, unite: 'Bq', calc: true, signe: false,
-      diag: v => (proche(v, A0 * Math.exp(-t / x.th), .03) ? 'λ = ln 2 / t<sub>1/2</sub>, pas 1 / t<sub>1/2</sub>.' : proche(v, A0 * (1 - t / x.th / 2), .03) ? 'Ce n\'est pas une proportionnalité : A = A<sub>0</sub>e<sup>−λt</sup>.' : 'λ = ln 2 / t<sub>1/2</sub>, puis A = A<sub>0</sub>e<sup>−λt</sup>.'),
+    parties: [{ type: 'nombre', q: `Que vaut son activité au bout de ${fmt(t)} ${x.u} ?`, label: 'A =', valeur: A, rel: .02, unite: 'Bq', calc: true, signe: false,
+      diag: v => (proche(v, A0 * Math.exp(-t / x.th), .03) ? 'λ = ln 2 / t<sub>1/2</sub>, pas 1 / t<sub>1/2</sub>.' : proche(v, A0 * (1 - t / x.th / 2), .03) ? 'Ce n\'est pas une proportionnalité : A = A<sub>0</sub>e<sup>−λt</sup>.' : 'λ = ln 2 / t<sub>1/2</sub>, puis A = A<sub>0</sub>e<sup>−λt</sup>.'),
       solution: demo([`λ = ln 2 / ${fmt(x.th)} ≈ ${sci(l, 3)} ${x.uu}<sup>−1</sup>`, `A = A<sub>0</sub> ${ex('−λt')}`, `= ${fmt(A0)} × e<sup>−${sci(l, 3)} × ${fmt(t)}</sup>`, `≈ ${c_(cs(A, 3) + ' Bq')}`]) }] };
 }
 
@@ -148,10 +148,10 @@ function tirage() {
 TN.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 3 · QUESTIONS', titre: 'Loi de décroissance radioactive',
-  intro: '<p class="er-contexte">10 questions tirées au hasard : désintégration aléatoire, activité, N(t) et A(t), λ et t<sub>1/2</sub>, lecture graphique, nombre de demi-vies, équation différentielle et solution.</p>',
+  intro: '<p class="er-contexte">10 questions tirées au hasard : désintégration aléatoire, activité, N(t) et A(t), λ et t<sub>1/2</sub>, lecture graphique, nombre de demi-vies, équation différentielle et solution.</p>',
   questions: tirage,
   revoir: { href: 'module_3a_cours.html', label: 'Revoir les cours' },
-  suite: { href: 'module_4a_cours.html', label: 'Module 4 : dater, soigner, se protéger →' },
+  suite: { href: 'module_4a_cours.html', label: 'Module 4 : dater, soigner, se protéger →' },
 });
 TN.menu('module_3_questions');
 </script>

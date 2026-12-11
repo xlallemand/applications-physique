@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 4 : questions — Transformations nucléaires</title>
+<title>Module 4 : questions — Transformations nucléaires</title>
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
 <link rel="stylesheet" href="tn.css">
@@ -33,19 +33,19 @@ const decroit = (y0, T) => t => y0 * Math.pow(2, -t / T);
 
 function qPrincipe() {
   return hasard([
-    { theme: 'Datation au carbone 14', parties: [choix('Dans un organisme vivant, le rapport <sup>14</sup>C / <sup>12</sup>C :', [o('ok', 'reste constant, environ 10<sup>−12</sup>'), o('dim', 'diminue avec l\'âge de l\'organisme'), o('aug', 'augmente avec l\'âge de l\'organisme')], 'ok',
-      { colonne: true, indices: { dim: 'Le carbone est renouvelé en permanence tant que l\'organisme vit.', aug: 'Le carbone 14 se désintègre, il ne peut pas s\'accumuler.' }, solution: '<p>Il reste constant (≈ 10<sup>−12</sup>) tant que l\'organisme échange du carbone avec le milieu ; il ne décroît qu\'après la mort.</p>' })] },
-    { theme: 'Datation au carbone 14', parties: [choix('Pour dater un os, on compare son activité à celle :', [o('ok', 'd\'un os actuel de même masse'), o('roche', 'd\'une roche volcanique'), o('rien', 'de rien : l\'activité seule donne l\'âge')], 'ok',
-      { colonne: true, indices: { roche: 'Il faut une référence où le carbone 14 n\'a pas encore décru : un organisme vivant ou mort récemment.', rien: 'Il faut connaître A<sub>0</sub>, l\'activité au moment de la mort.' }, solution: '<p>A<sub>0</sub> est donnée par un échantillon actuel de même masse ; on compare A(t) à A<sub>0</sub>.</p>' })] },
+    { theme: 'Datation au carbone 14', parties: [choix('Dans un organisme vivant, le rapport <sup>14</sup>C / <sup>12</sup>C :', [o('ok', 'reste constant, environ 10<sup>−12</sup>'), o('dim', 'diminue avec l\'âge de l\'organisme'), o('aug', 'augmente avec l\'âge de l\'organisme')], 'ok',
+      { colonne: true, indices: { dim: 'Le carbone est renouvelé en permanence tant que l\'organisme vit.', aug: 'Le carbone 14 se désintègre, il ne peut pas s\'accumuler.' }, solution: '<p>Il reste constant (≈ 10<sup>−12</sup>) tant que l\'organisme échange du carbone avec le milieu ; il ne décroît qu\'après la mort.</p>' })] },
+    { theme: 'Datation au carbone 14', parties: [choix('Pour dater un os, on compare son activité à celle :', [o('ok', 'd\'un os actuel de même masse'), o('roche', 'd\'une roche volcanique'), o('rien', 'de rien : l\'activité seule donne l\'âge')], 'ok',
+      { colonne: true, indices: { roche: 'Il faut une référence où le carbone 14 n\'a pas encore décru : un organisme vivant ou mort récemment.', rien: 'Il faut connaître A<sub>0</sub>, l\'activité au moment de la mort.' }, solution: '<p>A<sub>0</sub> est donnée par un échantillon actuel de même masse ; on compare A(t) à A<sub>0</sub>.</p>' })] },
   ]);
 }
 function qAgeC14() {
   const A0 = hasard([13.6, 15.3, 840, 250]), rap = hasard([.12, .2, .35, .5, .62, .8]), A = +(A0 * rap).toPrecision(3);
   const t = 5730 / Math.log(2) * Math.log(A0 / A);
   const u = A0 > 100 ? 'désintégrations par heure' : 'désintégrations par minute';
-  return { theme: 'Dater un échantillon', enonce: `<p>Un échantillon de bois ancien a une activité A = ${fmt(A)} ${u} ; un échantillon actuel de même masse, A<sub>0</sub> = ${fmt(A0)} ${u}. ${T12}(<sup>14</sup>C) = 5 730 ans.</p>`,
+  return { theme: 'Dater un échantillon', enonce: `<p>Un échantillon de bois ancien a une activité A = ${fmt(A)} ${u} ; un échantillon actuel de même masse, A<sub>0</sub> = ${fmt(A0)} ${u}. ${T12}(<sup>14</sup>C) = 5 730 ans.</p>`,
     parties: [{ type: 'nombre', q: 'Calcule son âge (en ans).', label: 't =', valeur: t, rel: .02, unite: 'ans', calc: true, signe: false,
-      diag: v => (proche(v, 5730 * Math.log(A0 / A), .03) ? 'N\'oublie pas de diviser par ln 2.' : proche(v, 5730 / Math.log(2) * Math.log10(A0 / A), .03) ? 'Utilise ln, pas log.' : proche(v, 5730 * (A0 / A) / 2, .05) ? 'Ce n\'est pas une proportionnalité : t = (t<sub>1/2</sub> / ln 2) ln(A<sub>0</sub>/A).' : 't = (t<sub>1/2</sub> / ln 2) × ln(A<sub>0</sub>/A).'),
+      diag: v => (proche(v, 5730 * Math.log(A0 / A), .03) ? 'N\'oublie pas de diviser par ln 2.' : proche(v, 5730 / Math.log(2) * Math.log10(A0 / A), .03) ? 'Utilise ln, pas log.' : proche(v, 5730 * (A0 / A) / 2, .05) ? 'Ce n\'est pas une proportionnalité : t = (t<sub>1/2</sub> / ln 2) ln(A<sub>0</sub>/A).' : 't = (t<sub>1/2</sub> / ln 2) × ln(A<sub>0</sub>/A).'),
       solution: demo([`t = ${fr(T12, 'ln 2')} ln(${fr('A<sub>0</sub>', 'A')})`, `= ${fr('5 730', 'ln 2')} × ln(${fr(fmt(A0), fmt(A))})`, `≈ ${c_(cs(t, 3) + ' ans')}`]) }] };
 }
 const TEMPS = [
@@ -83,27 +83,27 @@ function qAge() {
 }
 function qMethode() {
   const [obj, b, s] = hasard([
-    ['un parchemin de la mer Morte (environ 2 000 ans)', 'c', 'Reste d\'être vivant de quelques milliers d\'années : carbone 14.'],
-    ['un basalte de 50 millions d\'années', 'k', 'Roche volcanique très ancienne : potassium-argon.'],
-    ['une météorite de 4,5 milliards d\'années', 'rb', 'Âge comparable à la demi-vie du rubidium 87 : rubidium-strontium.'],
-    ['les sédiments déposés dans un lac depuis un siècle', 'pb', 'Quelques dizaines d\'années : plomb 210 (22 ans).'],
-    ['un os de mammouth de 25 000 ans', 'c', 'Moins de 50 000 ans, reste d\'être vivant : carbone 14.'],
+    ['un parchemin de la mer Morte (environ 2 000 ans)', 'c', 'Reste d\'être vivant de quelques milliers d\'années : carbone 14.'],
+    ['un basalte de 50 millions d\'années', 'k', 'Roche volcanique très ancienne : potassium-argon.'],
+    ['une météorite de 4,5 milliards d\'années', 'rb', 'Âge comparable à la demi-vie du rubidium 87 : rubidium-strontium.'],
+    ['les sédiments déposés dans un lac depuis un siècle', 'pb', 'Quelques dizaines d\'années : plomb 210 (22 ans).'],
+    ['un os de mammouth de 25 000 ans', 'c', 'Moins de 50 000 ans, reste d\'être vivant : carbone 14.'],
   ]);
   return { theme: 'Choisir une méthode de datation', enonce: `<p>On veut dater ${obj}.</p>`,
-    parties: [choix('Quelle méthode convient ?', [o('pb', 'plomb 210 (t<sub>1/2</sub> = 22 ans)'), o('c', 'carbone 14 (t<sub>1/2</sub> = 5 730 ans)'), o('k', 'potassium-argon (t<sub>1/2</sub> = 1,25 × 10<sup>9</sup> ans)'), o('rb', 'rubidium-strontium (t<sub>1/2</sub> = 4,9 × 10<sup>10</sup> ans)')], b,
-      { colonne: true, melanger: false, indice: 'La demi-vie doit être du même ordre de grandeur que l\'âge à mesurer ; le carbone 14 ne date que des restes d\'êtres vivants.', solution: `<p>${s}</p>` })] };
+    parties: [choix('Quelle méthode convient ?', [o('pb', 'plomb 210 (t<sub>1/2</sub> = 22 ans)'), o('c', 'carbone 14 (t<sub>1/2</sub> = 5 730 ans)'), o('k', 'potassium-argon (t<sub>1/2</sub> = 1,25 × 10<sup>9</sup> ans)'), o('rb', 'rubidium-strontium (t<sub>1/2</sub> = 4,9 × 10<sup>10</sup> ans)')], b,
+      { colonne: true, melanger: false, indice: 'La demi-vie doit être du même ordre de grandeur que l\'âge à mesurer ; le carbone 14 ne date que des restes d\'êtres vivants.', solution: `<p>${s}</p>` })] };
 }
 // contexte de bac : rubidium 87 → strontium 87 (β⁻) ; N₀(Rb) = N(Rb) + N(Sr formé)
 function qRbSr() {
   const rap = hasard([.012, .025, .04, .065, .07]), th = 4.9e10, t = th / Math.log(2) * Math.log(1 + rap);
   return { theme: 'Datation rubidium-strontium', consigne: 'Le rubidium 87 se désintègre en strontium 87 (t<sub>1/2</sub> = 4,9 × 10<sup>10</sup> ans). Dans une roche, tout le strontium 87 mesuré provient de cette désintégration.',
-    enonce: `<p>On mesure dans la roche : N(<sup>87</sup>Sr) / N(<sup>87</sup>Rb) = ${fmt(rap)}.</p>`,
+    enonce: `<p>On mesure dans la roche : N(<sup>87</sup>Sr) / N(<sup>87</sup>Rb) = ${fmt(rap)}.</p>`,
     parties: [
       TN.partieEquation({ g: [n(87, 37)], d: [n(87, 38), Object.assign(n(0, -1, 'e'), { inc: 'AZs' })] }, {
         q: 'Complète l\'équation de la désintégration du rubidium 87 (A et Z par conservation, puis la particule).',
-        solution: '<p>A : 87 − 87 = 0 ;</p><p>Z : 37 − 38 = −1 : un électron, radioactivité β<sup>−</sup>.</p>' }),
-      choix('Chaque noyau de strontium 87 vient d\'un noyau de rubidium 87 désintégré. Le nombre initial de noyaux de rubidium est donc :', [o('ok', 'N<sub>0</sub> = N(Rb) + N(Sr)'), o('m', 'N<sub>0</sub> = N(Rb) − N(Sr)'), o('r', 'N<sub>0</sub> = N(Rb)')], 'ok',
-        { colonne: true, indices: { m: 'Les noyaux de Rb désintégrés sont devenus des Sr : il faut les ajouter.', r: 'Il faut compter aussi les noyaux de Rb déjà désintégrés.' }, solution: '<p>N<sub>0</sub> = N(Rb) + N(Sr).</p>' }),
+        solution: '<p>A : 87 − 87 = 0 ;</p><p>Z : 37 − 38 = −1 : un électron, radioactivité β<sup>−</sup>.</p>' }),
+      choix('Chaque noyau de strontium 87 vient d\'un noyau de rubidium 87 désintégré. Le nombre initial de noyaux de rubidium est donc :', [o('ok', 'N<sub>0</sub> = N(Rb) + N(Sr)'), o('m', 'N<sub>0</sub> = N(Rb) − N(Sr)'), o('r', 'N<sub>0</sub> = N(Rb)')], 'ok',
+        { colonne: true, indices: { m: 'Les noyaux de Rb désintégrés sont devenus des Sr : il faut les ajouter.', r: 'Il faut compter aussi les noyaux de Rb déjà désintégrés.' }, solution: '<p>N<sub>0</sub> = N(Rb) + N(Sr).</p>' }),
       { type: 'sci', q: 'Calcule l\'âge de la roche.', label: 't =', valeur: t, unite: 'ans', calc: true,
         diag: v => (proche(v, th / Math.log(2) * Math.log(1 / rap), .05) ? 'N<sub>0</sub>/N = (N(Rb) + N(Sr)) / N(Rb) = 1 + N(Sr)/N(Rb).' : proche(v, th / Math.log(2) * rap, .05) ? 'Il faut ln(1 + N(Sr)/N(Rb)).' : 't = (t<sub>1/2</sub> / ln 2) × ln(N<sub>0</sub>/N), avec N<sub>0</sub>/N = 1 + N(Sr)/N(Rb).'),
         solution: demo([`t = ${fr(T12, 'ln 2')} ln(${fr('N<sub>0</sub>', 'N')})`, `= ${fr(T12, 'ln 2')} ln(1 + ${fr('N(Sr)', 'N(Rb)')})`, `= ${fr('4,9 × 10<sup>10</sup>', 'ln 2')} × ln(1 + ${fmt(rap)})`, `≈ ${c_(sci(t, 2) + ' ans')}`]) }] };
@@ -111,49 +111,49 @@ function qRbSr() {
 // contexte de bac : plomb 210 dans un sédiment
 function qPb210() {
   const A0 = hasard([400, 250, 180]), rap = hasard([.2, .35, .5, .25]), A = +(A0 * rap).toPrecision(2), th = 22.3, t = th / Math.log(2) * Math.log(A0 / A);
-  return { theme: 'Datation au plomb 210', consigne: 'Le plomb 210 (t<sub>1/2</sub> = 22,3 ans), apporté par l\'atmosphère, se dépose avec les sédiments au fond d\'un lac ; enfoui, il n\'est plus renouvelé et décroît.',
-    enonce: `<p>Activité massique du plomb 210 dans les sédiments de surface : A<sub>0</sub> = ${fmt(A0)} Bq·kg<sup>−1</sup> ; dans une couche profonde : A = ${fmt(A)} Bq·kg<sup>−1</sup>.</p>`,
-    parties: [{ type: 'nombre', q: 'Depuis combien d\'années cette couche est-elle enfouie ?', label: 't =', valeur: t, rel: .02, unite: 'ans', calc: true, signe: false,
+  return { theme: 'Datation au plomb 210', consigne: 'Le plomb 210 (t<sub>1/2</sub> = 22,3 ans), apporté par l\'atmosphère, se dépose avec les sédiments au fond d\'un lac ; enfoui, il n\'est plus renouvelé et décroît.',
+    enonce: `<p>Activité massique du plomb 210 dans les sédiments de surface : A<sub>0</sub> = ${fmt(A0)} Bq·kg<sup>−1</sup> ; dans une couche profonde : A = ${fmt(A)} Bq·kg<sup>−1</sup>.</p>`,
+    parties: [{ type: 'nombre', q: 'Depuis combien d\'années cette couche est-elle enfouie ?', label: 't =', valeur: t, rel: .02, unite: 'ans', calc: true, signe: false,
       diag: v => (proche(v, th * Math.log(A0 / A), .03) ? 'N\'oublie pas de diviser par ln 2.' : 't = (t<sub>1/2</sub> / ln 2) × ln(A<sub>0</sub>/A).'),
       solution: demo([`t = ${fr(T12, 'ln 2')} ln(${fr('A<sub>0</sub>', 'A')})`, `= ${fr('22,3', 'ln 2')} × ln(${fr(fmt(A0), fmt(A))})`, `≈ ${c_(cs(t, 3) + ' ans')}`]) }] };
 }
 function qMedecine() {
   return hasard([
-    { theme: 'Applications médicales', parties: [choix('L\'iode 131, fixé par la thyroïde, sert en scintigraphie parce qu\'il émet :', [o('g', 'un rayonnement γ, détecté hors du corps'), o('a', 'des particules α'), o('x', 'des rayons X')], 'g',
+    { theme: 'Applications médicales', parties: [choix('L\'iode 131, fixé par la thyroïde, sert en scintigraphie parce qu\'il émet :', [o('g', 'un rayonnement γ, détecté hors du corps'), o('a', 'des particules α'), o('x', 'des rayons X')], 'g',
       { colonne: true, indices: { a: 'L\'iode 131 est radioactif β<sup>−</sup>, et les α ne sortent pas du corps.', x: 'Les rayons X viennent d\'un tube, en radiographie.' }, solution: '<p>Le rayonnement γ, très pénétrant, sort du corps et est détecté par une gamma-caméra.</p>' })] },
-    { theme: 'Applications médicales', parties: [choix('La curiethérapie consiste à :', [o('ok', 'placer une source radioactive au contact d\'une tumeur'), o('img', 'faire une image d\'un organe'), o('prot', 'protéger le patient des rayonnements')], 'ok',
-      { colonne: true, indices: { img: 'Ça, c\'est la scintigraphie.', prot: 'C\'est un traitement : on irradie la tumeur.' }, solution: '<p>Une source (iridium 192, iode 125) est placée au contact de la tumeur pour la détruire.</p>' })] },
-    { theme: 'Histoire', parties: [choix('Pierre et Marie Curie ont découvert en 1898 :', [o('ok', 'le polonium et le radium'), o('u', 'la radioactivité de l\'uranium'), o('x', 'les rayons X')], 'ok',
+    { theme: 'Applications médicales', parties: [choix('La curiethérapie consiste à :', [o('ok', 'placer une source radioactive au contact d\'une tumeur'), o('img', 'faire une image d\'un organe'), o('prot', 'protéger le patient des rayonnements')], 'ok',
+      { colonne: true, indices: { img: 'Ça, c\'est la scintigraphie.', prot: 'C\'est un traitement : on irradie la tumeur.' }, solution: '<p>Une source (iridium 192, iode 125) est placée au contact de la tumeur pour la détruire.</p>' })] },
+    { theme: 'Histoire', parties: [choix('Pierre et Marie Curie ont découvert en 1898 :', [o('ok', 'le polonium et le radium'), o('u', 'la radioactivité de l\'uranium'), o('x', 'les rayons X')], 'ok',
       { colonne: true, indices: { u: 'C\'est Henri Becquerel, en 1896.', x: 'C\'est Wilhelm Röntgen, en 1895.' }, solution: '<p>Le polonium et le radium.</p>' })] },
   ]);
 }
 function qIrrCont() {
   const [s, b, sol] = hasard([
-    ['Un radiologue se tient près d\'un appareil de radiographie en fonctionnement.', 'irr', 'La source reste à l\'extérieur du corps : irradiation.'],
-    ['Un habitant respire du radon dans une cave mal aérée.', 'cont', 'Inhalation : contamination interne.'],
-    ['Un randonneur boit l\'eau d\'une source contenant de l\'uranium.', 'cont', 'Ingestion : contamination interne.'],
-    ['Un passager d\'avion reçoit le rayonnement cosmique.', 'irr', 'Exposition externe : irradiation.'],
+    ['Un radiologue se tient près d\'un appareil de radiographie en fonctionnement.', 'irr', 'La source reste à l\'extérieur du corps : irradiation.'],
+    ['Un habitant respire du radon dans une cave mal aérée.', 'cont', 'Inhalation : contamination interne.'],
+    ['Un randonneur boit l\'eau d\'une source contenant de l\'uranium.', 'cont', 'Ingestion : contamination interne.'],
+    ['Un passager d\'avion reçoit le rayonnement cosmique.', 'irr', 'Exposition externe : irradiation.'],
   ]);
   return { theme: 'Irradiation ou contamination', enonce: `<p>${s}</p>`,
-    parties: [choix('Est-ce une irradiation ou une contamination ?', [o('irr', 'irradiation'), o('cont', 'contamination')], b,
-      { melanger: false, indices: { irr: 'La substance radioactive est entrée dans le corps : contamination.', cont: 'La source reste à l\'extérieur du corps : irradiation.' }, solution: `<p>${sol}</p>` })] };
+    parties: [choix('Est-ce une irradiation ou une contamination ?', [o('irr', 'irradiation'), o('cont', 'contamination')], b,
+      { melanger: false, indices: { irr: 'La substance radioactive est entrée dans le corps : contamination.', cont: 'La source reste à l\'extérieur du corps : irradiation.' }, solution: `<p>${sol}</p>` })] };
 }
 function qPenetration() {
   return hasard([
-    { theme: 'Rayonnements', parties: [choix('Classe les rayonnements du moins pénétrant au plus pénétrant :', [o('ok', 'α, β, γ'), o('g', 'γ, β, α'), o('b', 'β, α, γ')], 'ok',
-      { melanger: false, indices: { g: 'γ est le plus pénétrant : il faut du plomb.', b: 'α est arrêté par une feuille de papier : c\'est le moins pénétrant.' }, solution: '<p>α (papier), β (aluminium), γ (plomb).</p>' })] },
-    { theme: 'Dose efficace', parties: [choix('Les effets des rayonnements sur l\'organisme s\'expriment en :', [o('sv', 'sievert (Sv)'), o('bq', 'becquerel (Bq)'), o('j', 'joule (J)')], 'sv',
+    { theme: 'Rayonnements', parties: [choix('Classe les rayonnements du moins pénétrant au plus pénétrant :', [o('ok', 'α, β, γ'), o('g', 'γ, β, α'), o('b', 'β, α, γ')], 'ok',
+      { melanger: false, indices: { g: 'γ est le plus pénétrant : il faut du plomb.', b: 'α est arrêté par une feuille de papier : c\'est le moins pénétrant.' }, solution: '<p>α (papier), β (aluminium), γ (plomb).</p>' })] },
+    { theme: 'Dose efficace', parties: [choix('Les effets des rayonnements sur l\'organisme s\'expriment en :', [o('sv', 'sievert (Sv)'), o('bq', 'becquerel (Bq)'), o('j', 'joule (J)')], 'sv',
       { melanger: false, indices: { bq: 'Le becquerel mesure l\'activité de la source.', j: 'On parle de dose efficace, en sievert.' }, solution: '<p>La dose efficace, en sievert (souvent en mSv).</p>' })] },
   ]);
 }
 function qAlara() {
   const [g, b, sol] = hasard([
-    ['Le manipulateur radio sort de la salle pendant le cliché.', 'd', 'Il s\'éloigne de la source : distance.'],
+    ['Le manipulateur radio sort de la salle pendant le cliché.', 'd', 'Il s\'éloigne de la source : distance.'],
     ['Le soignant porte un tablier plombé.', 'e', 'Un écran est interposé.'],
     ['Le technicien prépare sa manipulation à l\'avance pour rester le moins longtemps possible près de la source.', 't', 'Il limite la durée d\'exposition.'],
   ]);
   return { theme: 'Principe ALARA', enonce: `<p>${g}</p>`,
-    parties: [choix('Sur quel facteur du principe ALARA joue-t-il ?', [o('d', 'la distance'), o('e', 'les écrans'), o('t', 'la durée')], b, { melanger: false, indice: 'ALARA : s\'éloigner (distance), se protéger (écrans), limiter le temps (durée).', solution: `<p>${sol}</p>` })] };
+    parties: [choix('Sur quel facteur du principe ALARA joue-t-il ?', [o('d', 'la distance'), o('e', 'les écrans'), o('t', 'la durée')], b, { melanger: false, indice: 'ALARA : s\'éloigner (distance), se protéger (écrans), limiter le temps (durée).', solution: `<p>${sol}</p>` })] };
 }
 
 function tirage() {
@@ -163,10 +163,10 @@ function tirage() {
 TN.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 4 · QUESTIONS', titre: 'Dater, soigner, se protéger',
-  intro: '<p class="er-contexte">10 questions tirées au hasard : datation (carbone 14, rubidium-strontium, plomb 210 ; calcul et lecture graphique), choix d\'une méthode, médecine, irradiation et contamination, ALARA.</p>',
+  intro: '<p class="er-contexte">10 questions tirées au hasard : datation (carbone 14, rubidium-strontium, plomb 210 ; calcul et lecture graphique), choix d\'une méthode, médecine, irradiation et contamination, ALARA.</p>',
   questions: tirage,
   revoir: { href: 'module_4a_cours.html', label: 'Revoir les cours' },
-  suite: { href: 'module_5.html', label: 'Module 5 : exercices →' },
+  suite: { href: 'module_5.html', label: 'Module 5 : exercices →' },
 });
 TN.menu('module_4_questions');
 </script>

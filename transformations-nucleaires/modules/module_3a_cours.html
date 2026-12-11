@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 3 : désintégration aléatoire, λ et activité — Transformations nucléaires</title>
+<title>Module 3 : désintégration aléatoire, λ et activité — Transformations nucléaires</title>
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
 <link rel="stylesheet" href="tn.css">
@@ -19,7 +19,7 @@
   <div class="er-card">
     <span class="er-badge">MODULE 3 · COURS 1 / 4</span>
     <h2 class="er-titre">Désintégration aléatoire, constante radioactive et activité</h2>
-    <p class="er-contexte">On ne peut pas prévoir quand un noyau donné va se désintégrer ; mais sur un très grand nombre de noyaux, la loi est parfaitement régulière. Le simulateur (page précédente) le montre.</p>
+    <p class="er-contexte">On ne peut pas prévoir quand un noyau donné va se désintégrer ; mais sur un très grand nombre de noyaux, la loi est parfaitement régulière. Le simulateur (page précédente) le montre.</p>
   </div>
   <div id="etapes"></div>
 </div>
@@ -39,21 +39,21 @@ function etape1(c_) {
   const carte = c_.carte('1. Une désintégration est spontanée et aléatoire');
   c_.ajouter(carte, `<div class="cours-bloc">
       <div class="cle"><ul class="er-liste">
-        <li><b>Spontanée</b> : elle se produit sans intervention extérieure ; ni la température, ni la pression, ni la combinaison chimique ne la modifient.</li>
-        <li><b>Aléatoire</b> : on ne peut pas prévoir à quelle date un noyau donné va se désintégrer ; on connaît seulement une <b>probabilité</b> de désintégration.</li>
-        <li>Un noyau <b>ne vieillit pas</b> : sa probabilité de se désintégrer pendant la seconde qui vient ne dépend pas de son âge.</li></ul></div>
-      <p>Comme un dé : on ne sait pas quand un dé donné tombera sur le 6, mais sur un grand nombre de dés, on sait qu'environ 1 sur 6 le fera à chaque lancer.</p>
+        <li><b>Spontanée</b> : elle se produit sans intervention extérieure ; ni la température, ni la pression, ni la combinaison chimique ne la modifient.</li>
+        <li><b>Aléatoire</b> : on ne peut pas prévoir à quelle date un noyau donné va se désintégrer ; on connaît seulement une <b>probabilité</b> de désintégration.</li>
+        <li>Un noyau <b>ne vieillit pas</b> : sa probabilité de se désintégrer pendant la seconde qui vient ne dépend pas de son âge.</li></ul></div>
+      <p>Comme un dé : on ne sait pas quand un dé donné tombera sur le 6, mais sur un grand nombre de dés, on sait qu'environ 1 sur 6 le fera à chaque lancer.</p>
     </div>
-    ${exemple(`<p>Sur le simulateur, avec 10 000 noyaux, la courbe N(t) est régulière ; avec 20 noyaux, elle fait des « marches » irrégulières et change à chaque essai : c'est le caractère aléatoire.</p>`)}`);
+    ${exemple(`<p>Sur le simulateur, avec 10 000 noyaux, la courbe N(t) est régulière ; avec 20 noyaux, elle fait des « marches » irrégulières et change à chaque essai : c'est le caractère aléatoire.</p>`)}`);
   c_.aToi(carte, [
-    { titre: 'Aléatoire', parties: [{ type: 'choix', q: 'Un noyau radioactif « âgé » de 1 000 ans a-t-il plus de chances de se désintégrer dans la seconde qui vient qu\'un noyau du même isotope formé il y a 1 s ?', colonne: true,
-      options: [o('non', 'Non : la même probabilité, un noyau ne vieillit pas'), o('oui', 'Oui : il est plus vieux, il est « usé »'), o('moins', 'Non : il a moins de chances, il a déjà résisté longtemps')], bonne: 'non',
-      indices: { oui: 'Un noyau ne vieillit pas : sa probabilité de désintégration est constante.', moins: 'Avoir résisté ne change rien : la probabilité est la même pour tous les noyaux de l\'isotope.' },
-      solution: 'Un noyau ne vieillit pas : la probabilité de désintégration par unité de temps est la même pour tous les noyaux d\'un même isotope.' }] },
-    { parties: [{ type: 'choix', q: 'On chauffe fortement un échantillon radioactif. Que devient le rythme des désintégrations ?', colonne: true,
+    { titre: 'Aléatoire', parties: [{ type: 'choix', q: 'Un noyau radioactif « âgé » de 1 000 ans a-t-il plus de chances de se désintégrer dans la seconde qui vient qu\'un noyau du même isotope formé il y a 1 s ?', colonne: true,
+      options: [o('non', 'Non : la même probabilité, un noyau ne vieillit pas'), o('oui', 'Oui : il est plus vieux, il est « usé »'), o('moins', 'Non : il a moins de chances, il a déjà résisté longtemps')], bonne: 'non',
+      indices: { oui: 'Un noyau ne vieillit pas : sa probabilité de désintégration est constante.', moins: 'Avoir résisté ne change rien : la probabilité est la même pour tous les noyaux de l\'isotope.' },
+      solution: 'Un noyau ne vieillit pas : la probabilité de désintégration par unité de temps est la même pour tous les noyaux d\'un même isotope.' }] },
+    { parties: [{ type: 'choix', q: 'On chauffe fortement un échantillon radioactif. Que devient le rythme des désintégrations ?', colonne: true,
       options: [o('pareil', 'Il ne change pas'), o('plus', 'Il augmente, comme une réaction chimique'), o('moins', 'Il diminue')], bonne: 'pareil',
-      indices: { plus: 'La température est un facteur cinétique des réactions chimiques, pas des désintégrations, qui sont spontanées.', moins: 'La désintégration est spontanée : la température n\'a pas d\'effet.' },
-      solution: 'La désintégration est spontanée : la température ne la modifie pas.' }] },
+      indices: { plus: 'La température est un facteur cinétique des réactions chimiques, pas des désintégrations, qui sont spontanées.', moins: 'La désintégration est spontanée : la température n\'a pas d\'effet.' },
+      solution: 'La désintégration est spontanée : la température ne la modifie pas.' }] },
   ]);
   return carte;
 }
@@ -62,9 +62,9 @@ function etape1(c_) {
 function etape2(c_) {
   const carte = c_.carte('2. Constante radioactive λ et activité A');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p><b class="cle-titre">Constante radioactive λ</b> : probabilité de désintégration d'un noyau par unité de temps. Elle ne dépend que de l'isotope ; unité : <b>s<sup>−1</sup></b> (ou an<sup>−1</sup>, j<sup>−1</sup>…).</p></div>
-      <div class="cle"><p><b class="cle-titre">Activité A</b> d'un échantillon : nombre moyen de désintégrations par seconde. Unité : le <b>becquerel</b> (Bq) : 1 Bq = 1 désintégration par seconde.</p>
-        <p>Plus il y a de noyaux, plus il y a de désintégrations : l'activité est proportionnelle au nombre N de noyaux radioactifs :</p>
+      <div class="cle"><p><b class="cle-titre">Constante radioactive λ</b> : probabilité de désintégration d'un noyau par unité de temps. Elle ne dépend que de l'isotope ; unité : <b>s<sup>−1</sup></b> (ou an<sup>−1</sup>, j<sup>−1</sup>…).</p></div>
+      <div class="cle"><p><b class="cle-titre">Activité A</b> d'un échantillon : nombre moyen de désintégrations par seconde. Unité : le <b>becquerel</b> (Bq) : 1 Bq = 1 désintégration par seconde.</p>
+        <p>Plus il y a de noyaux, plus il y a de désintégrations : l'activité est proportionnelle au nombre N de noyaux radioactifs :</p>
         <p class="crs-formule">A = λ N</p>
         <p>A en Bq, λ en s<sup>−1</sup>, N sans unité.</p></div>
     </div>
@@ -76,15 +76,15 @@ function etape2(c_) {
   const [A2, l2] = hasard([[5.0e4, 1.21e-4 / 3.156e7], [1.2e6, 1.0e-6], [3.7e10, 1.37e-11]]);
   const N2 = A2 / l2;
   c_.aToi(carte, [
-    { titre: 'Calcule l\'activité', enonce: `<p>λ = ${sci(l, 2)} s<sup>−1</sup> ; N = ${sci(N, 2)} noyaux.</p>`,
+    { titre: 'Calcule l\'activité', enonce: `<p>λ = ${sci(l, 2)} s<sup>−1</sup> ; N = ${sci(N, 2)} noyaux.</p>`,
       parties: [{ type: 'sci', q: 'Calcule l\'activité A de l\'échantillon.', label: 'A =', valeur: A, unite: 'Bq' + CALC,
-        diag: v => (proche(v, N / l, .05) ? 'A = λ × N : on multiplie, on ne divise pas.' : 'A = λ N.'),
+        diag: v => (proche(v, N / l, .05) ? 'A = λ × N : on multiplie, on ne divise pas.' : 'A = λ N.'),
         solution: demo(['A = λ N', `= ${sci(l, 2)} × ${sci(N, 2)}`, `≈ ${c(sci(A, 2) + ' Bq')}`]) }] },
-    { titre: 'Combien de noyaux ?', enonce: `<p>Un échantillon a une activité A = ${sci(A2, 2)} Bq ; λ = ${sci(l2, 3)} s<sup>−1</sup>.</p>`,
-      parties: [{ type: 'sci', q: 'Combien contient-il de noyaux radioactifs ?', label: 'N =', valeur: N2, unite: 'noyaux' + CALC,
-        diag: v => (proche(v, A2 * l2, .05) ? 'A = λ N, donc N = A / λ : on divise.' : 'N = A / λ.'),
+    { titre: 'Combien de noyaux ?', enonce: `<p>Un échantillon a une activité A = ${sci(A2, 2)} Bq ; λ = ${sci(l2, 3)} s<sup>−1</sup>.</p>`,
+      parties: [{ type: 'sci', q: 'Combien contient-il de noyaux radioactifs ?', label: 'N =', valeur: N2, unite: 'noyaux' + CALC,
+        diag: v => (proche(v, A2 * l2, .05) ? 'A = λ N, donc N = A / λ : on divise.' : 'N = A / λ.'),
         solution: demo(['A = λ N', `⟺ N = A / λ`, `= ${sci(A2, 2)} / ${sci(l2, 3)}`, `≈ ${c(sci(N2, 2) + ' noyaux')}`]) }] },
-    { titre: 'Unité', parties: [{ type: 'choix', q: 'Une activité de 1 Bq correspond à :', colonne: true,
+    { titre: 'Unité', parties: [{ type: 'choix', q: 'Une activité de 1 Bq correspond à :', colonne: true,
       options: [o('ok', 'une désintégration par seconde, en moyenne'), o('noyau', 'un noyau radioactif dans l\'échantillon'), o('prob', 'une probabilité de 1 de se désintégrer')], bonne: 'ok',
       indices: { noyau: 'L\'activité compte des désintégrations par seconde, pas des noyaux.', prob: 'La probabilité par unité de temps, c\'est λ (en s<sup>−1</sup>).' },
       solution: '1 Bq = 1 désintégration par seconde, en moyenne.' }] },
@@ -94,10 +94,10 @@ function etape2(c_) {
 
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p>Une désintégration est <b>spontanée</b> et <b>aléatoire</b> ; un noyau ne vieillit pas.</p></div>
-    <div class="cle"><p><b>λ</b> (s<sup>−1</sup>) : probabilité de désintégration d'un noyau par unité de temps. <b>A</b> (Bq) : nombre moyen de désintégrations par seconde.</p>
+  c_.ajouter(carte, `<div class="cle"><p>Une désintégration est <b>spontanée</b> et <b>aléatoire</b> ; un noyau ne vieillit pas.</p></div>
+    <div class="cle"><p><b>λ</b> (s<sup>−1</sup>) : probabilité de désintégration d'un noyau par unité de temps. <b>A</b> (Bq) : nombre moyen de désintégrations par seconde.</p>
       <p class="crs-formule">A = λ N</p></div>
-    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3b_cours.html">Cours : équation différentielle et solution →</a>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3b_cours.html">Cours : équation différentielle et solution →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#activite">Fiche récapitulative</a></div>`);
   return carte;
 }

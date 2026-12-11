@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 2 : fiche récapitulative — Transformations nucléaires</title>
+<title>Module 2 : fiche récapitulative — Transformations nucléaires</title>
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
 <link rel="stylesheet" href="tn.css">
@@ -26,20 +26,20 @@ document.getElementById('fiche').innerHTML = `
 
   <section class="er-card" id="types">
     <h3 class="cours-titre">Radioactivité α, β<sup>−</sup>, β<sup>+</sup> et γ</h3>
-    <div class="cle"><p>Radioactivité : réaction nucléaire <b>spontanée</b> ; noyau père → noyau fils + particule.</p>
-      <p><b>α</b> : noyau d'hélium ${L(nuc(4, 2, 'He'))} ; Z − 2, N − 2. ${L(equation([n(235, 92)], [n(4, 2, 'He'), n(231, 90)]))}</p>
-      <p><b>β<sup>−</sup></b> : électron ${L(nuc(0, -1, 'e'))} ; Z + 1, N − 1 (trop de neutrons). ${L(equation([n(14, 6)], [n(0, -1, 'e'), n(14, 7)]))}</p>
-      <p><b>β<sup>+</sup></b> : positon ${L(nuc(0, 1, 'e'))}, antiparticule de l'électron ; Z − 1, N + 1 (trop de protons). ${L(equation([n(15, 8)], [n(0, 1, 'e'), n(15, 7)]))}</p></div>
+    <div class="cle"><p>Radioactivité : réaction nucléaire <b>spontanée</b> ; noyau père → noyau fils + particule.</p>
+      <p><b>α</b> : noyau d'hélium ${L(nuc(4, 2, 'He'))} ; Z − 2, N − 2. ${L(equation([n(235, 92)], [n(4, 2, 'He'), n(231, 90)]))}</p>
+      <p><b>β<sup>−</sup></b> : électron ${L(nuc(0, -1, 'e'))} ; Z + 1, N − 1 (trop de neutrons). ${L(equation([n(14, 6)], [n(0, -1, 'e'), n(14, 7)]))}</p>
+      <p><b>β<sup>+</sup></b> : positon ${L(nuc(0, 1, 'e'))}, antiparticule de l'électron ; Z − 1, N + 1 (trop de protons). ${L(equation([n(15, 8)], [n(0, 1, 'e'), n(15, 7)]))}</p></div>
     ${TN.fig(W => TN.figDeplacements(W))}
-    <div class="cle"><p><b>γ</b> : le noyau fils excité se désexcite : Y<sup>*</sup> → Y + γ (A et Z inchangés). Très pénétrant : une vingtaine de centimètres de plomb.</p></div>
+    <div class="cle"><p><b>γ</b> : le noyau fils excité se désexcite : Y<sup>*</sup> → Y + γ (A et Z inchangés). Très pénétrant : une vingtaine de centimètres de plomb.</p></div>
   </section>
 
   <section class="er-card" id="equilibrer">
     <h3 class="cours-titre">Équilibrer une réaction nucléaire</h3>
     <div class="cle"><p>Conservation de la <b>charge</b> (somme des Z) et du <b>nombre de nucléons</b> (somme des A).</p>
-      <p class="tn-lisible">Neutron ${nuc(1, 0, 'n')} ; proton ${nuc(1, 1, 'H')} ; électron ${nuc(0, -1, 'e')} ; positon ${nuc(0, 1, 'e')} ; noyau d'hélium ${nuc(4, 2, 'He')}.</p>
-      <p>Méthode : A, puis Z par conservation ; l'élément d'après Z (classification).</p>
-      <p>Fission : ${L(equation([n(235, 92), n(1, 0, 'n')], [n(93, 36), n(140, 56), Object.assign(n(1, 0, 'n'), { k: 3 })]))}</p></div>
+      <p class="tn-lisible">Neutron ${nuc(1, 0, 'n')} ; proton ${nuc(1, 1, 'H')} ; électron ${nuc(0, -1, 'e')} ; positon ${nuc(0, 1, 'e')} ; noyau d'hélium ${nuc(4, 2, 'He')}.</p>
+      <p>Méthode : A, puis Z par conservation ; l'élément d'après Z (classification).</p>
+      <p>Fission : ${L(equation([n(235, 92), n(1, 0, 'n')], [n(93, 36), n(140, 56), Object.assign(n(1, 0, 'n'), { k: 3 })]))}</p></div>
   </section>
 
   <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_2a_cours.html">Revoir le cours</a>

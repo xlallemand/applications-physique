@@ -878,7 +878,7 @@
           const voulu = somme(autre, k, vals), obtenu = somme(ici, k, vals);
           h = `Conservation de ${k === 'A' ? 'A (nombre de nucléons)' : 'Z (nombre de charge)'} : la somme des ${k} ${nomCote} doit valoir <b>${signe(voulu)}</b>, comme ${nomAutre}. Avec tes nombres, elle vaut ${sommeTxt(ici, k, vals)} = ${signe(obtenu)}.`;
           if (k === 'Z' && cotes[ici].some(x => x !== 'γ' && x.s === 'e')) h += ' Attention au signe : l\'électron compte pour Z = −1, le positon pour Z = +1.';
-          if (cotes[ici].some(x => x !== 'γ' && (x.k > 1 || (x.inc || '').includes('k')))) h += ' Le nombre écrit devant une particule multiplie ses nombres : 3 neutrons comptent pour 3 × 1 = 3 nucléons.';
+          if (cotes[ici].some(x => x !== 'γ' && (x.k > 1 || (x.inc || '').includes('k')))) h += ' Le nombre écrit devant une particule multiplie ses nombres : 3 neutrons comptent pour 3 × 1 = 3 nucléons.';
           break;
         }
       }
@@ -1281,31 +1281,31 @@
     { n: 1, titre: 'Noyaux et stabilité', desc: 'Constitution du noyau <sup>A</sup><sub>Z</sub>X, nucléons, isotopes, diagramme (N, Z) de Segré, vallée de stabilité, noyaux radioactifs', fiche: 'fiche_1',
       sousModules: true,
       parties: [
-        { nom: 'Le noyau', slug: 'noyau', cours: 'module_1a_cours', noms: { cours: 'Cours : constitution du noyau, isotopes' } },
-        { nom: 'Diagramme (N, Z)', slug: 'diagramme', cours: 'module_1b_cours', noms: { cours: 'Cours : diagramme (N, Z) et stabilité' } },
-        { nom: 'Atelier', simulation: 'module_1_simulation', noms: { simulation: 'Atelier : diagramme de Segré' } },
+        { nom: 'Le noyau', slug: 'noyau', cours: 'module_1a_cours', noms: { cours: 'Cours : constitution du noyau, isotopes' } },
+        { nom: 'Diagramme (N, Z)', slug: 'diagramme', cours: 'module_1b_cours', noms: { cours: 'Cours : diagramme (N, Z) et stabilité' } },
+        { nom: 'Atelier', simulation: 'module_1_simulation', noms: { simulation: 'Atelier : diagramme de Segré' } },
         { nom: 'Noyaux et stabilité', questions: 'module_1_questions' }] },
     { n: 2, titre: 'Désintégrations et équations', desc: 'Radioactivité α, β<sup>−</sup>, β<sup>+</sup>, rayonnement γ, conservation de la charge et du nombre de nucléons, particules à connaître, fission et fusion', fiche: 'fiche_2',
       sousModules: true,
       parties: [
-        { nom: 'Types de radioactivité', slug: 'types', cours: 'module_2a_cours', noms: { cours: 'Cours : radioactivité α, β⁻, β⁺ et γ' } },
-        { nom: 'Équilibrer', slug: 'equilibrer', cours: 'module_2b_cours', noms: { cours: 'Cours : équilibrer une réaction nucléaire' } },
+        { nom: 'Types de radioactivité', slug: 'types', cours: 'module_2a_cours', noms: { cours: 'Cours : radioactivité α, β⁻, β⁺ et γ' } },
+        { nom: 'Équilibrer', slug: 'equilibrer', cours: 'module_2b_cours', noms: { cours: 'Cours : équilibrer une réaction nucléaire' } },
         { nom: 'Désintégrations et équations', questions: 'module_2_questions' }] },
-    { n: 3, titre: 'Loi de décroissance radioactive', desc: 'À savoir faire : expliquer qu\'une désintégration est aléatoire, et reconnaître sur le simulateur que N(t) décroît en exponentielle avec une demi-vie qui ne dépend pas de N<sub>0</sub>. Puis : λ, activité, dN/dt + λN = 0, N(t) = N<sub>0</sub>e<sup>−λt</sup>, t<sub>1/2</sub> = ln 2 / λ', fiche: 'fiche_3',
+    { n: 3, titre: 'Loi de décroissance radioactive', desc: 'À savoir faire : expliquer qu\'une désintégration est aléatoire, et reconnaître sur le simulateur que N(t) décroît en exponentielle avec une demi-vie qui ne dépend pas de N<sub>0</sub>. Puis : λ, activité, dN/dt + λN = 0, N(t) = N<sub>0</sub>e<sup>−λt</sup>, t<sub>1/2</sub> = ln 2 / λ', fiche: 'fiche_3',
       sousModules: true,
       parties: [
-        { nom: 'Simulateur', externe: { app: 'decroissance-radioactive', page: 'index', nom: 'Simulateur : désintégration radioactive', appNom: 'Désintégration radioactive' } },
-        { nom: 'Aléatoire, λ, activité', slug: 'activite', cours: 'module_3a_cours', noms: { cours: 'Cours : désintégration aléatoire, λ et activité' } },
-        { nom: 'Équation différentielle', slug: 'equation', cours: 'module_3b_cours', noms: { cours: 'Cours : équation différentielle et solution' } },
-        { nom: 'Demi-vie', slug: 'demivie', cours: 'module_3c_cours', noms: { cours: 'Cours : demi-vie' } },
-        { nom: 'Lecture graphique', slug: 'lecture', cours: 'module_3d_cours', noms: { cours: 'Cours : lire t½, N₀/2ⁿ' } },
+        { nom: 'Simulateur', externe: { app: 'decroissance-radioactive', page: 'index', nom: 'Simulateur : désintégration radioactive', appNom: 'Désintégration radioactive' } },
+        { nom: 'Aléatoire, λ, activité', slug: 'activite', cours: 'module_3a_cours', noms: { cours: 'Cours : désintégration aléatoire, λ et activité' } },
+        { nom: 'Équation différentielle', slug: 'equation', cours: 'module_3b_cours', noms: { cours: 'Cours : équation différentielle et solution' } },
+        { nom: 'Demi-vie', slug: 'demivie', cours: 'module_3c_cours', noms: { cours: 'Cours : demi-vie' } },
+        { nom: 'Lecture graphique', slug: 'lecture', cours: 'module_3d_cours', noms: { cours: 'Cours : lire t½, N₀/2ⁿ' } },
         { nom: 'Loi de décroissance', questions: 'module_3_questions' }] },
     { n: 4, titre: 'Dater, soigner, se protéger', desc: 'Datation au carbone 14 (t avec ln), autres méthodes (potassium-argon, rubidium-strontium, plomb 210), scintigraphie, radiothérapie, irradiation et contamination, ALARA', fiche: 'fiche_4',
       sousModules: true,
       parties: [
-        { nom: 'Datation', slug: 'datation', cours: 'module_4a_cours', noms: { cours: 'Cours : dater avec la radioactivité' } },
-        { nom: 'Médecine', slug: 'medecine', cours: 'module_4b_cours', noms: { cours: 'Cours : applications médicales' } },
-        { nom: 'Radioprotection', slug: 'protection', cours: 'module_4c_cours', noms: { cours: 'Cours : se protéger' } },
+        { nom: 'Datation', slug: 'datation', cours: 'module_4a_cours', noms: { cours: 'Cours : dater avec la radioactivité' } },
+        { nom: 'Médecine', slug: 'medecine', cours: 'module_4b_cours', noms: { cours: 'Cours : applications médicales' } },
+        { nom: 'Radioprotection', slug: 'protection', cours: 'module_4c_cours', noms: { cours: 'Cours : se protéger' } },
         { nom: 'Dater, soigner, se protéger', questions: 'module_4_questions' }] },
     { n: 5, titre: 'Exercices', desc: 'Les exercices 1 à 12 de la feuille, guidés pas à pas', exercices: 'module_5', exNom: 'Exercices 1 à 12', nbEx: 12 },
   ];
