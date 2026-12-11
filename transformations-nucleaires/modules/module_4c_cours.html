@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 4 : se protéger — Transformations nucléaires</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="tn.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="tn.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 4 · COURS 3 / 3</span>
+    <h2 class="er-titre">Se protéger des rayonnements</h2>
+    <p class="er-contexte">Les rayonnements α, β et γ sont <b>ionisants</b> : ils arrachent des électrons aux atomes qu'ils traversent et peuvent endommager les cellules (ADN). On s'en protège en limitant la dose reçue.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 4c (assets/cours.js) : notion → exemple → « À toi ».
+   1. Rayonnements ionisants : origines naturelle et artificielle ; irradiation (externe) et contamination (interne)
+   2. Pénétration (α, β, γ), dose efficace en sievert, principe ALARA (distance, écrans, durée)
+   ============================================================ */
+const { exemple } = COURS;
+const { o } = TN;
+
+/* ---------- 1. Irradiation et contamination ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Irradiation et contamination');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Nous sommes exposés en permanence à des rayonnements ionisants :</p>
+      <ul class="er-liste"><li>d'origine <b>naturelle</b> : radon (gaz radioactif issu des roches granitiques), rayonnement cosmique, roches du sol, aliments (potassium 40) ;</li>
+        <li>d'origine <b>artificielle</b> : surtout les examens médicaux (radiographies, scanners, scintigraphies), un peu l'industrie nucléaire.</li></ul>
+      <div class="cle"><p><b class="cle-titre">Irradiation</b> : exposition <b>externe</b> ; la source est à l'extérieur du corps. Elle cesse quand on s'éloigne de la source.</p>
+        <p><b class="cle-titre">Contamination</b> : la substance radioactive est <b>déposée sur la peau</b> ou <b>à l'intérieur du corps</b> (inhalation, ingestion, blessure). L'exposition continue tant que la substance n'est pas éliminée.</p></div>
+    </div>
+    ${exemple('<p>Une radiographie : irradiation (les rayons X traversent le patient, rien ne reste dans le corps).</p><p>Respirer du radon dans une cave mal aérée : contamination interne par inhalation.</p>')}`);
+  const cas = (q, b, sol, titre) => ({ titre, parties: [{ type: 'choix', q, melanger: false,
+    options: [o('irr', 'irradiation'), o('cont', 'contamination')], bonne: b,
+    indices: { irr: 'La substance radioactive est entrée dans le corps (ou s\'est déposée dessus) : c\'est une contamination.', cont: 'La source reste à l\'extérieur du corps : c\'est une irradiation.' },
+    solution: sol }] });
+  c_.aToi(carte, [
+    cas('Un technicien travaille près d\'une source de cobalt 60 enfermée dans un conteneur.', 'irr', 'La source reste à l\'extérieur : irradiation.', 'Irradiation ou contamination ?'),
+    cas('Une personne avale des aliments contenant du césium 137.', 'cont', 'Ingestion : contamination interne.'),
+    cas('Un patient reçoit de l\'iode 131 par voie orale pour une scintigraphie.', 'cont', 'L\'iode 131 est dans le corps : contamination interne (volontaire et contrôlée).'),
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Se protéger : ALARA ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Se protéger : le principe ALARA');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Les rayonnements ne pénètrent pas tous autant la matière :</p>
+      ${TN.fig(W => TN.figPenetration(W))}
+      <ul class="er-liste"><li><b>α</b> : arrêté par une feuille de papier (ou la peau) ; très dangereux en cas de contamination interne ;</li>
+        <li><b>β</b> : arrêté par quelques millimètres d'aluminium ;</li>
+        <li><b>γ</b> : très pénétrant ; une vingtaine de centimètres de plomb ou une épaisse paroi de béton l'atténuent fortement.</li></ul>
+      <div class="cle"><p>Les effets sur l'organisme se mesurent par la <b>dose efficace</b>, en <b>sievert</b> (Sv) ; on parle le plus souvent en millisievert (mSv). Une personne reçoit en France quelques mSv par an, en moyenne.</p></div>
+      <div class="cle"><p><b class="cle-titre">ALARA</b> (« <i>As Low As Reasonably Achievable</i> » : aussi bas que raisonnablement possible) : on réduit la dose reçue en jouant sur trois facteurs :</p>
+        <ul class="er-liste"><li><b>la distance</b> : s'éloigner de la source ;</li><li><b>les écrans</b> : interposer une protection adaptée (plomb, béton, verre au plomb) ;</li><li><b>la durée</b> : limiter le temps d'exposition.</li></ul></div>
+    </div>
+    ${exemple('<p>Le manipulateur radio sort de la salle (distance), derrière une paroi plombée (écran), et le cliché ne dure qu\'une fraction de seconde (durée).</p>')}`);
+  c_.aToi(carte, [
+    { titre: 'Pénétration', parties: [{ type: 'choix', q: 'Contre quel rayonnement faut-il un écran épais de plomb ou de béton ?', melanger: false,
+      options: [o('a', 'α'), o('b', 'β'), o('g', 'γ')], bonne: 'g',
+      indices: { a: 'α est arrêté par une feuille de papier.', b: 'β est arrêté par quelques millimètres d\'aluminium.' },
+      solution: 'γ, très pénétrant.' }] },
+    { titre: 'Unité', parties: [{ type: 'choix', q: 'La dose efficace, qui mesure les effets des rayonnements sur l\'organisme, s\'exprime en :', melanger: false,
+      options: [o('sv', 'sievert (Sv)'), o('bq', 'becquerel (Bq)'), o('s', 's<sup>−1</sup>')], bonne: 'sv',
+      indices: { bq: 'Le becquerel mesure l\'activité d\'une source (désintégrations par seconde), pas l\'effet sur l\'organisme.', s: 'C\'est l\'unité de la constante radioactive λ.' },
+      solution: 'En sievert ; le becquerel mesure l\'activité de la source.' }] },
+    { titre: 'ALARA', parties: [{ type: 'choix', q: 'Lequel de ces gestes ne fait PAS partie du principe ALARA ?', colonne: true,
+      options: [o('chauffe', 'chauffer la source pour accélérer sa décroissance'), o('dist', 's\'éloigner de la source'), o('ecran', 'placer un écran de plomb'), o('duree', 'réduire la durée d\'exposition')], bonne: 'chauffe',
+      indices: { dist: 'La distance est un des trois facteurs.', ecran: 'Les écrans sont un des trois facteurs.', duree: 'La durée est un des trois facteurs.' },
+      solution: 'Chauffer ne change rien : la désintégration est spontanée. ALARA : distance, écrans, durée.' }] },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Rayonnements <b>ionisants</b>, d'origine naturelle (radon, cosmique, sol, aliments) ou artificielle (médecine surtout).</p></div>
+    <div class="cle"><p><b>Irradiation</b> : exposition externe. <b>Contamination</b> : substance radioactive sur ou dans le corps (inhalation, ingestion).</p></div>
+    <div class="cle"><p>Pénétration : α &lt; β &lt; γ. Dose efficace en <b>sievert</b>. <b>ALARA</b> : distance, écrans, durée.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_4_questions.html">Questions sur le module 4 →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_4.html#protection">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+TN.menu('module_4c_cours');
+</script>
+</body>
+</html>

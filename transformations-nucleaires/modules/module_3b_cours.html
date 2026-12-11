@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : équation différentielle et solution — Transformations nucléaires</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="tn.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="tn.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 3 · COURS 2 / 4</span>
+    <h2 class="er-titre">Loi de décroissance : équation différentielle et solution</h2>
+    <p class="er-contexte">L'activité relie le nombre de noyaux à sa variation : on en tire une <b>équation différentielle</b>, dont la solution est la <b>loi de décroissance radioactive</b> N(t) = N<sub>0</sub>e<sup>−λt</sup>.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 3b (assets/cours.js) : notion → exemple → « À toi ».
+   1. Établir l'équation différentielle : A = −dN/dt et A = λN ⟹ dN/dt + λN = 0 (forme y′ + ay = 0)
+   2. Solution N(t) = N₀e^(−λt) : solutions de y′ = ay + b (y = K e^(at) − b/a), N(0) = N₀ ;
+      vérification en dérivant (comme pour le circuit RC) ; même allure pour A(t) et m(t)
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { o, fmt, cs, sci, demo, proche, fr, dd, ex, CALC } = TN;
+const c = h => `<span class="c">${h}</span>`;
+
+/* ---------- 1. Établir l'équation différentielle ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. L\'équation différentielle');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Pendant une petite durée Δt, le nombre de noyaux radioactifs varie de ΔN, <b>négatif</b> (des noyaux disparaissent). Le nombre de désintégrations par seconde est donc :</p>
+      <div class="cle"><p class="crs-formule">A = −${fr('ΔN', 'Δt')}</p><p>et quand Δt tend vers 0 :</p><p class="crs-formule">A = −${dd('N')}</p></div>
+      <p>Or l'activité vaut aussi A = λN (cours précédent).</p>
+    </div>
+    ${exemple(demo([`A = −${dd('N')} et A = λ N`, `⟹ −${dd('N')} = λ N`, `⟺ ${c(`${dd('N')} + λ N = 0`)}`, '> à savoir établir.']), 'Démonstration')}
+    <div class="cle"><p>C'est une équation différentielle du premier ordre de la forme <b>y′ + a y = 0</b>, avec y = N et a = λ (comme la décharge d'un condensateur ou la cinétique d'ordre 1).</p></div>`);
+  c_.aToi(carte, [
+    { titre: 'Le signe −', parties: [{ type: 'choix', q: `Pourquoi y a-t-il un signe − dans A = −${dd('N')} ?`, colonne: true,
+      options: [o('ok', `N diminue : ${dd('N')} est négatif, et l'activité est positive`), o('conv', 'C\'est une convention sans raison'), o('neg', 'Parce que l\'activité est négative')], bonne: 'ok',
+      indices: { conv: 'Regarde le signe de dN/dt : le nombre de noyaux augmente-t-il ou diminue-t-il ?', neg: 'L\'activité compte des désintégrations par seconde : elle est positive.' },
+      solution: `N diminue, donc ${dd('N')} < 0 ; A = −${dd('N')} est bien positive.` }] },
+    { titre: 'Reconnaître l\'équation', parties: [{ type: 'choix', q: 'Quelle est l\'équation différentielle vérifiée par N(t) ?', colonne: true,
+      options: [o('ok', `${dd('N')} + λ N = 0`), o('moins', `${dd('N')} − λ N = 0`), o('lam', `${dd('N')} + λ = 0`)], bonne: 'ok',
+      indices: { moins: `Avec ${dd('N')} = λN, N augmenterait : or N diminue.`, lam: 'La dérivée est proportionnelle à N lui-même : λ multiplie N.' },
+      solution: `${dd('N')} = −λ N, soit ${dd('N')} + λ N = 0.` }] },
+    { parties: [{ type: 'choix', q: `L'équation ${dd('N')} + λ N = 0 est de la forme y′ + a y = 0. Que vaut a ?`, melanger: false,
+      options: [o('ok', 'a = λ'), o('m', 'a = −λ'), o('n', 'a = N')], bonne: 'ok',
+      indices: { m: 'Compare terme à terme : y′ + a y et dN/dt + λN.', n: 'a est la constante qui multiplie y = N.' },
+      solution: 'y = N et a = λ.' }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. La solution N(t) = N₀e^(−λt) ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. La solution : N(t) = N<sub>0</sub>e<sup>−λt</sup>');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Les solutions de y′ = a y + b sont les fonctions y = K e<sup>at</sup> − b/a (cours de mathématiques). On écrit l'équation sous cette forme :</p>
+      ${demo([`${dd('N')} = −λ N : a = −λ et b = 0`, `⟹ N(t) = K ${ex('−λt')}`, `> condition initiale : à t = 0, N = N<sub>0</sub>`, `N(0) = K e<sup>0</sup> = K = N<sub>0</sub>`, `⟹ ${c(`N(t) = N<sub>0</sub> ${ex('−λt')}`)}`])}
+      <div class="cle"><p class="crs-formule">N(t) = N<sub>0</sub> e<sup>−λt</sup></p>
+        <p>N<sub>0</sub> : nombre de noyaux radioactifs à t = 0. N décroît en <b>exponentielle</b> vers 0.</p>
+        <p>A = λN et la masse m sont proportionnelles à N : <b>A(t) = A<sub>0</sub>e<sup>−λt</sup></b> et <b>m(t) = m<sub>0</sub>e<sup>−λt</sup></b> ont la même allure.</p></div>
+      ${TN.fig(W => TN.figCourbeCours(W, { sym: 'N', titre: 'N(t)' }))}
+    </div>
+    ${exemple(`<p>On vérifie que N = N<sub>0</sub> ${ex('−λt')} est solution, en dérivant (comme pour le circuit RC) :</p>
+      ${demo([`${dd('N')} = N<sub>0</sub> × (−λ) ${ex('−λt')}`, `= −λ × N<sub>0</sub> ${ex('−λt')}`, '= −λ N', `⟹ ${dd('N')} + λ N = 0 ✓`, `> et N(0) = N<sub>0</sub> e<sup>0</sup> = N<sub>0</sub> ✓`])}`, 'Vérifier la solution')}`);
+  // N(t) avec des valeurs tirées au hasard
+  const [N0, l, t, u] = hasard([[1.0e20, 1.21e-4, 5000, 'ans'], [5.0e18, 2.3e-2, 50, 'ans'], [2.4e18, 8.6e-2, 10, 'jours'], [8.0e15, 0.12, 12, 'h']]);
+  const N = N0 * Math.exp(-l * t);
+  c_.aToi(carte, [
+    { titre: 'Nombre de noyaux restants', enonce: `<p>N<sub>0</sub> = ${sci(N0, 2)} noyaux ; λ = ${sci(l, 2)} ${u}<sup>−1</sup>.</p>`,
+      parties: [{ type: 'sci', q: `Calcule N à t = ${fmt(t)} ${u}.`, label: 'N =', valeur: N, unite: 'noyaux' + CALC,
+        diag: v => (proche(v, N0 * Math.exp(l * t), .05) ? `L'exposant est négatif : ${ex('−λt')}.` : proche(v, N0 * (1 - l * t), .05) || v <= 0 ? 'Utilise la touche e<sup>x</sup> de la calculatrice.' : 'N = N<sub>0</sub> e<sup>−λt</sup>.'),
+        solution: demo([`N = N<sub>0</sub> ${ex('−λt')}`, `= ${sci(N0, 2)} × e<sup>−${sci(l, 2)} × ${fmt(t)}</sup>`, `≈ ${c(sci(N, 2) + ' noyaux')}`]) }] },
+    { titre: 'Vérifier une solution', parties: [{ type: 'choix', q: `Laquelle de ces fonctions est solution de ${dd('N')} + λ N = 0 avec N(0) = N<sub>0</sub> ?`, colonne: true,
+      options: [o('ok', `N = N<sub>0</sub> ${ex('−λt')}`), o('plus', `N = N<sub>0</sub> ${ex('λt')}`), o('un', `N = N<sub>0</sub> (1 − ${ex('−λt')})`)], bonne: 'ok',
+      indices: { plus: `Sa dérivée vaut +λN : ${dd('N')} − λN = 0, pas + λN.`, un: 'À t = 0, elle vaut N<sub>0</sub>(1 − 1) = 0, pas N<sub>0</sub>.' },
+      solution: `N = N<sub>0</sub> ${ex('−λt')} : ${dd('N')} = −λN et N(0) = N<sub>0</sub>.` }] },
+    { titre: 'Même allure', parties: [{ type: 'choix', q: 'L\'activité A(t) d\'un échantillon radioactif :', colonne: true,
+      options: [o('ok', 'décroît en exponentielle, comme N : A = A<sub>0</sub>e<sup>−λt</sup>'), o('cst', 'reste constante'), o('lin', 'décroît linéairement')], bonne: 'ok',
+      indices: { cst: 'A = λN, et N diminue.', lin: 'A est proportionnelle à N, qui décroît en exponentielle.' },
+      solution: 'A = λN est proportionnelle à N : A = λN<sub>0</sub>e<sup>−λt</sup> = A<sub>0</sub>e<sup>−λt</sup>.' }] },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>A = −${dd('N')} et A = λN ⟹ <b>${dd('N')} + λ N = 0</b> (à savoir établir).</p></div>
+    <div class="cle"><p class="crs-formule">N(t) = N<sub>0</sub> e<sup>−λt</sup></p>
+      <p>Vérifier une solution : la dériver, remplacer dans l'équation, puis vérifier N(0) = N<sub>0</sub>. Même allure pour A(t) et m(t).</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3c_cours.html">Cours : demi-vie →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#equation">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+TN.menu('module_3b_cours');
+</script>
+</body>
+</html>

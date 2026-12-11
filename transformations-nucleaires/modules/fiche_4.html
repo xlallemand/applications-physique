@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 4 : fiche récapitulative — Transformations nucléaires</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="tn.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="tn.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 4 : une section par sous-module de cours (ancres du PLAN) */
+const { fr, T12 } = TN;
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 4 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Dater, soigner, se protéger</h2></div>
+
+  <section class="er-card" id="datation">
+    <h3 class="cours-titre">Dater avec la radioactivité</h3>
+    <div class="cle"><p><b>Carbone 14</b> : <sup>14</sup>C/<sup>12</sup>C = 10<sup>−12</sup> chez un être vivant (carbone renouvelé) ; décroissance à partir de la mort (${T12} = 5 730 ans) ; on compare A(t) à A<sub>0</sub> d'une référence actuelle.</p>
+      <p class="ph-calc">t = −${fr('1', 'λ')} ln(${fr('A(t)', 'A<sub>0</sub>')}) = ${fr(T12, 'ln 2')} ln(${fr('A<sub>0</sub>', 'A(t)')})</p>
+      <p>Fiable jusqu'à ≈ 50 000 ans. Autres horloges : plomb 210 (22 ans, sédiments récents), potassium-argon (1,25 × 10<sup>9</sup> ans), rubidium-strontium (4,9 × 10<sup>10</sup> ans) pour les roches.</p></div>
+  </section>
+
+  <section class="er-card" id="medecine">
+    <h3 class="cours-titre">Applications médicales</h3>
+    <div class="cle"><p><b>Scintigraphie</b> : traceur radioactif fixé par un organe ; on détecte les γ émis (iode 131 : thyroïde).</p>
+      <p><b>Radiothérapie</b> : destruction des cellules cancéreuses ; curiethérapie au contact de la tumeur (iridium 192, iode 125).</p>
+      <p>Becquerel (1896) ; Pierre et Marie Curie : polonium et radium (1898) ; « Petites Curies » (1914-1918).</p></div>
+  </section>
+
+  <section class="er-card" id="protection">
+    <h3 class="cours-titre">Se protéger</h3>
+    <div class="cle"><p>Rayonnements <b>ionisants</b>, d'origine naturelle (radon, cosmique, sol, aliments) ou artificielle (médecine surtout).</p>
+      <p><b>Irradiation</b> : exposition externe. <b>Contamination</b> : substance radioactive sur la peau ou dans le corps (inhalation, ingestion).</p>
+      <p>Pénétration : α (papier) &lt; β (aluminium) &lt; γ (plomb). Dose efficace en <b>sievert</b> (Sv).</p>
+      <p><b>ALARA</b> : distance, écrans, durée.</p></div>
+  </section>
+
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_4a_cours.html">Revoir le cours</a>
+    <a class="btn-primary" style="text-decoration:none" href="module_4_questions.html">Questions sur le module 4</a></div>`;
+TN.menu('fiche_4');
+</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : fiche récapitulative — Transformations nucléaires</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="tn.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="tn.js"></script>
+<script src="noyaux.js"></script>
+<script src="figures.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 1 : une section par sous-module de cours (ancres du PLAN) */
+const { nuc } = TN;
+const L = h => `<span class="tn-lisible">${h}</span>`;
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 1 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Noyaux et stabilité</h2></div>
+
+  <section class="er-card" id="noyau">
+    <h3 class="cours-titre">Constitution du noyau, isotopes</h3>
+    <div class="cle"><p>Un noyau est constitué de <b>nucléons</b> : <b>protons</b> (charge positive) et <b>neutrons</b> (sans charge).</p>
+      <p class="ph-calc">${L(nuc('A', 'Z', 'X'))} : <b>Z</b> protons (Z fixe l'élément), <b>A</b> nucléons, <b>N = A − Z</b> neutrons.</p>
+      <p>Exemple : ${L(nuc(56, 26, 'Fe'))} : 26 protons et 30 neutrons.</p></div>
+    <div class="cle"><p><b>Isotopes</b> : même Z (même élément), A différents (nombres de neutrons différents) : ${L(nuc(12, 6, 'C'))}, ${L(nuc(13, 6, 'C'))}, ${L(nuc(14, 6, 'C'))}.</p></div>
+  </section>
+
+  <section class="er-card" id="diagramme">
+    <h3 class="cours-titre">Diagramme (N, Z) et stabilité</h3>
+    <div class="cle"><p>Les protons se repoussent (interaction électrostatique) ; dans un noyau stable, l'<b>interaction forte</b> l'emporte.</p>
+      <p>≈ 3 000 noyaux connus ; ≈ 325 naturels, dont <b>274 stables</b> et <b>51 instables</b>.</p>
+      <p>Les noyaux stables forment la <b>vallée de la stabilité</b> (N ≈ Z pour les noyaux légers, N > Z pour les lourds). Hors de la vallée, les noyaux sont instables : <b>radioactifs</b>.</p>
+      <p>Lecture : ligne Z, colonne N = A − Z ; les isotopes d'un élément sont sur une même ligne.</p></div>
+    ${TN.fig(W => TN.vueSegre(W, { largeur: 520 }))}
+    ${TN.legendeNZ()}
+  </section>
+
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_1a_cours.html">Revoir le cours</a>
+    <a class="btn-primary" style="text-decoration:none" href="module_1_questions.html">Questions sur le module 1</a></div>`;
+TN.menu('fiche_1');
+</script>
+</body>
+</html>

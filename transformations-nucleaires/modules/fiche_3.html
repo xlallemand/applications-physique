@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : fiche récapitulative — Transformations nucléaires</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="tn.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="tn.js"></script>
+<script src="figures.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 3 : une section par sous-module de cours (ancres du PLAN) */
+const { fr, dd, ex, T12, demo } = TN;
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 3 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Loi de décroissance radioactive</h2></div>
+
+  <section class="er-card" id="activite">
+    <h3 class="cours-titre">Désintégration aléatoire, λ et activité</h3>
+    <div class="cle"><p>Une désintégration est <b>spontanée</b> et <b>aléatoire</b> ; un noyau ne vieillit pas.</p>
+      <p><b>λ</b> (s<sup>−1</sup>) : probabilité de désintégration d'un noyau par unité de temps. <b>A</b> (Bq) : nombre moyen de désintégrations par seconde.</p>
+      <p class="ph-calc">A = λ N</p></div>
+  </section>
+
+  <section class="er-card" id="equation">
+    <h3 class="cours-titre">Équation différentielle et solution</h3>
+    <div class="cle">${demo([`A = −${dd('N')} et A = λN`, `⟹ ${dd('N')} + λ N = 0`])}
+      <p>Solution (avec N(0) = N<sub>0</sub>) :</p><p class="ph-calc">N(t) = N<sub>0</sub> e<sup>−λt</sup></p>
+      <p>Vérifier : dériver, remplacer dans l'équation, vérifier N(0) = N<sub>0</sub>. A(t) = A<sub>0</sub>e<sup>−λt</sup> et m(t) = m<sub>0</sub>e<sup>−λt</sup>.</p></div>
+  </section>
+
+  <section class="er-card" id="demivie">
+    <h3 class="cours-titre">Demi-vie</h3>
+    <div class="cle"><p>${T12} : durée au bout de laquelle la moitié des noyaux s'est désintégrée.</p>
+      ${demo([`${fr('N<sub>0</sub>', '2')} = N<sub>0</sub> e<sup>−λ${T12}</sup>`, `⟺ ln(${fr('1', '2')}) = −λ ${T12}`, `⟺ ln 2 = λ ${T12}`, `⟺ ${T12} = ${fr('ln 2', 'λ')}`])}
+      <p>Isoler t : t = −${fr('1', 'λ')} ln(${fr('N', 'N<sub>0</sub>')}).</p></div>
+  </section>
+
+  <section class="er-card" id="lecture">
+    <h3 class="cours-titre">Lire t<sub>1/2</sub>, N<sub>0</sub>/2<sup>n</sup></h3>
+    <div class="cle"><p>Lire ${T12} : diviser par 2 la valeur initiale, reporter sur la courbe, puis sur l'axe des temps.</p>
+      <p>Après n demi-vies : N = N<sub>0</sub>/2<sup>n</sup> (pas une proportionnalité) ; sinon N = N<sub>0</sub>e<sup>−λt</sup>.</p></div>
+    ${TN.fig(W => TN.figCourbeCours(W, { sym: 'N', titre: 'N(t)', largeur: 420 }))}
+  </section>
+
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_3a_cours.html">Revoir le cours</a>
+    <a class="btn-primary" style="text-decoration:none" href="module_3_questions.html">Questions sur le module 3</a></div>`;
+TN.menu('fiche_3');
+</script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 4 : dater avec la radioactivité — Transformations nucléaires</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="tn.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<link rel="stylesheet" href="../../assets/equations.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="tn.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="../../assets/equations.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 4 · COURS 1 / 3</span>
+    <h2 class="er-titre">Dater avec la radioactivité</h2>
+    <p class="er-contexte">Un échantillon radioactif est une horloge : en comparant son activité à celle qu'il avait au départ, on calcule depuis combien de temps il se désintègre.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 4a (assets/cours.js, éditeur d'équations commun EQ) :
+   1. Principe de la datation au carbone 14 (¹⁴C/¹²C = 10⁻¹² dans un organisme vivant)
+   2. Calculer l'âge : de A = A₀e^(−λt) à t = −(1/λ) ln(A/A₀) = (t½ / ln 2) ln(A₀/A) (EQ.demo puis EQ)
+   3. Limites (≈ 50 000 ans) et autres méthodes : potassium-argon, rubidium-strontium, plomb 210
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { o, fmt, cs, sci, demo, proche, fr, ex, nuc, n, equation, T12, CALC } = TN;
+const c = h => `<span class="c">${h}</span>`;
+const L = h => `<span class="tn-lisible">${h}</span>`;
+const G = { A: 'A', A0: 'A<sub>0</sub>', l: 'λ', t: 't', th: 't<sub>1/2</sub>', deux: '2' };
+const MODE_EMPLOI = `<p class="eq-consigne"><b>Comment faire :</b> glisse un outil (×(−1), ln) de la réserve sur <b>un membre</b> de l'équation, puis sur l'autre membre : une opération se fait toujours des deux côtés. Glisse une grandeur pour la déplacer : un facteur passe de l'autre côté du signe = en divisant, un dénominateur en multipliant. ⇄ inverse les deux membres, ↶ annule. Après chaque étape : « Vérifier l'étape ».</p>`;
+const r = (a, b) => a + Math.random() * (b - a);
+const DEMO_T = [
+  { eq: 'A = A0 exp(- l t)' },
+  { op: '÷ A₀', eq: '[A|A0] = exp(- l t)', texte: 'On isole l\'exponentielle : on divise les deux membres par A<sub>0</sub>.' },
+  { op: 'ln', eq: 'ln([A|A0]) = - l t', texte: 'On applique ln aux deux membres.' },
+  { op: '÷ λ', eq: '[ln([A|A0])|l] = - t', texte: 'On divise les deux membres par λ.' },
+  { op: '×(−1)', eq: '- [ln([A|A0])|l] = t', texte: 'On multiplie les deux membres par −1.' },
+  { centre: '⇄', eq: 't = - [ln([A|A0])|l]', final: true },
+];
+
+/* ---------- 1. Le principe ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. La datation au carbone 14');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <ul class="er-liste">
+        <li>Dans l'atmosphère, le carbone 14 est formé en permanence ; dans un <b>organisme vivant</b>, renouvelé par la respiration et l'alimentation, la proportion <sup>14</sup>C / <sup>12</sup>C reste constante : environ <b>10<sup>−12</sup></b>.</li>
+        <li>À sa <b>mort</b>, l'organisme n'échange plus de carbone : le carbone 14 n'est plus renouvelé et décroît : ${L(equation([n(14, 6)], [n(14, 7), n(0, -1, 'e')]))} (${T12} = 5 730 ans).</li>
+        <li>On mesure l'activité A(t) (ou N(t)) de l'échantillon et on la compare à celle, A<sub>0</sub> (ou N<sub>0</sub>), d'une référence vivante de même masse : on en déduit l'âge t.</li></ul>
+    </div>
+    ${exemple('<p>Un os ancien a une activité deux fois plus faible qu\'un os actuel de même masse : il s\'est écoulé une demi-vie, environ 5 730 ans, depuis la mort de l\'animal.</p>')}`);
+  c_.aToi(carte, [
+    { titre: 'Le principe', parties: [{ type: 'choix', q: 'Pourquoi la proportion de carbone 14 reste-t-elle constante dans un organisme vivant ?', colonne: true,
+      options: [o('ok', 'Il renouvelle sans cesse son carbone (respiration, alimentation)'), o('stable', 'Le carbone 14 ne se désintègre pas dans un être vivant'), o('lent', 'Le carbone 14 se désintègre trop lentement')], bonne: 'ok',
+      indices: { stable: 'La désintégration est spontanée : elle a lieu partout, même dans un être vivant.', lent: 'Il se désintègre, mais il est remplacé au fur et à mesure.' },
+      solution: 'Les désintégrations sont compensées par les échanges avec le milieu : la proportion reste égale à 10<sup>−12</sup>.' }] },
+    { parties: [{ type: 'choix', q: 'À partir de quand le carbone 14 d\'un arbre se met-il à décroître ?', colonne: true,
+      options: [o('ok', 'À la mort de l\'arbre'), o('nais', 'À sa naissance'), o('mesure', 'Au moment de la mesure')], bonne: 'ok',
+      indices: { nais: 'Tant qu\'il est vivant, l\'arbre renouvelle son carbone.', mesure: 'La décroissance commence dès qu\'il n\'y a plus d\'échanges.' },
+      solution: 'À la mort : le carbone n\'est plus renouvelé. L\'âge mesuré est le temps écoulé depuis la mort.' }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Calculer l'âge ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Calculer l\'âge : isoler t');
+  c_.ajouter(carte, `<div class="cours-bloc"><p>On part de A = A<sub>0</sub>e<sup>−λt</sup> et on isole t. Suis la démonstration, étape par étape.</p></div>`);
+  const zone = c_.ajouter(carte, '');
+  EQ.demo(zone, {
+    etapes: DEMO_T, g: G,
+    onFini: () => {
+      c_.ajouter(carte, `<div class="cle"><p class="crs-formule">t = −${fr('1', 'λ')} ln(${fr('A(t)', 'A<sub>0</sub>')})</p>
+          <p>et, avec λ = ln 2 / ${T12} et −ln(A/A<sub>0</sub>) = ln(A<sub>0</sub>/A) :</p>
+          <p class="crs-formule">t = ${fr(T12, 'ln 2')} ln(${fr('A<sub>0</sub>', 'A(t)')})</p></div>
+        ${exemple(`<p>Un charbon de bois ancien : A = 520 désintégrations par heure ; un charbon actuel de même masse : A<sub>0</sub> = 840 par heure ; ${T12} = 5 730 ans.</p>
+          ${demo([`t = ${fr(T12, 'ln 2')} ln(${fr('A<sub>0</sub>', 'A')})`, `= ${fr('5 730', 'ln 2')} × ln(${fr('840', '520')})`, `≈ ${c('3,96 × 10<sup>3</sup> ans')}`, '> on peut garder A en désintégrations par heure : seul le rapport A<sub>0</sub>/A compte.'])}`)}`);
+      const [A0, A, th] = hasard([[13.6, 9.1, 5730], [13.6, 3.4, 5730], [15.3, 6.2, 5730], [250, 40, 5730], [12.0, 1.5, 5730]]);
+      const t = th / Math.log(2) * Math.log(A0 / A);
+      c_.aToi(carte, [
+        { titre: 'Isole t', enonce: `<p class="er-consigne">Isole t dans A = A<sub>0</sub>e<sup>−λt</sup>.</p>${MODE_EMPLOI}`,
+          parties: [EQ.partie(EQ.exercice({ eq: 'A = A0 exp(- l t)', g: G, cible: 't', outils: ['ln'],
+            valeurs: () => { const a0 = r(1, 300), lv = r(.01, 2), tv = r(.1, 50); return { A0: a0, l: lv, t: tv, A: a0 * Math.exp(-lv * tv) }; },
+            aides: ['Isole d\'abord l\'exponentielle : glisse A<sub>0</sub> de l\'autre côté du signe =, il divisera.', 'Applique ln aux deux membres.', 'λ multiplie t : glisse-le de l\'autre côté, il divisera.', 'Il reste −t : applique ×(−1) aux deux membres.'] }),
+            { solution: '<p>t = −ln(A / A<sub>0</sub>) / λ.</p>', etapes: DEMO_T, g: G })] },
+        { titre: 'Date un échantillon', enonce: `<p>Un échantillon de bois ancien a une activité A = ${fmt(A)} désintégrations par minute ; un échantillon actuel de même masse : A<sub>0</sub> = ${fmt(A0)} par minute. ${T12}(<sup>14</sup>C) = 5 730 ans.</p>`,
+          parties: [{ type: 'nombre', q: 'Calcule son âge (en ans).', label: 't =', valeur: t, rel: .02, unite: 'ans' + CALC, signe: false,
+            diag: v => (v < 0 ? 'Attention au sens du rapport : ln(A<sub>0</sub>/A), positif.' : proche(v, th * Math.log(A0 / A), .03) ? 'N\'oublie pas de diviser par ln 2.' : proche(v, th / Math.log(2) * Math.log10(A0 / A), .03) ? 'Utilise ln, pas log.' : `t = (${T12} / ln 2) × ln(A<sub>0</sub>/A).`),
+            solution: demo([`t = ${fr(T12, 'ln 2')} ln(${fr('A<sub>0</sub>', 'A')})`, `= ${fr('5 730', 'ln 2')} × ln(${fr(fmt(A0), fmt(A))})`, `≈ ${c(cs(t, 3) + ' ans')}`]) }] },
+      ], 'Limites et autres méthodes →');
+    },
+  });
+  return carte;
+}
+
+/* ---------- 3. Limites, autres méthodes ---------- */
+function etape3(c_) {
+  const carte = c_.carte('3. Limites et autres méthodes de datation');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Au-delà d'environ <b>50 000 ans</b> (près de 9 demi-vies), il reste moins de 0,3 % du carbone 14 initial : l'activité est trop faible pour être mesurée de façon fiable.</p>
+      <div class="cle"><p><b class="cle-titre">Choisir l'horloge.</b> La demi-vie doit être du même ordre de grandeur que l'âge à mesurer :</p>
+        <div class="crs-defile"><table class="crs-tab tn-tab">
+          <tr><th>Méthode</th><th>Demi-vie</th><th>On date…</th></tr>
+          <tr><td>plomb 210</td><td>22 ans</td><td>sédiments, glaces, vins récents (jusqu'à ≈ 150 ans)</td></tr>
+          <tr><td>carbone 14</td><td>5 730 ans</td><td>restes d'êtres vivants (jusqu'à ≈ 50 000 ans)</td></tr>
+          <tr><td>potassium-argon</td><td>1,25 × 10<sup>9</sup> ans</td><td>roches volcaniques</td></tr>
+          <tr><td>rubidium-strontium</td><td>4,9 × 10<sup>10</sup> ans</td><td>roches très anciennes, météorites</td></tr></table></div></div>
+    </div>
+    ${exemple('<p>Un vin de 1960 : la demi-vie du carbone 14 est bien trop longue (quelques dizaines d\'années sont négligeables devant 5 730 ans) ; on utilise le plomb 210.</p><p>Une roche de 2 milliards d\'années : il ne reste plus de carbone 14 mesurable ; on utilise le potassium-argon ou le rubidium-strontium.</p>')}`);
+  const cas = (q, b, sol, titre) => ({ titre, parties: [{ type: 'choix', q, melanger: false,
+    options: [o('pb', 'plomb 210'), o('c', 'carbone 14'), o('k', 'potassium-argon')], bonne: b,
+    indices: { pb: 'Le plomb 210 (22 ans) ne date que des objets de moins de 150 ans environ.', c: 'Le carbone 14 date des restes d\'êtres vivants, jusqu\'à environ 50 000 ans.', k: 'Le potassium-argon (1,25 milliard d\'années) date des roches très anciennes.' },
+    solution: sol }] });
+  c_.aToi(carte, [
+    cas('Une momie égyptienne (environ 4 500 ans) :', 'c', 'Reste d\'être vivant de quelques milliers d\'années : carbone 14.', 'Quelle méthode ?'),
+    cas('Une coulée de lave de 3 millions d\'années :', 'k', 'Roche volcanique très ancienne : potassium-argon.'),
+    cas('Un sédiment déposé au fond d\'un lac depuis 80 ans :', 'pb', 'Quelques dizaines d\'années : plomb 210.'),
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p><b>Carbone 14</b> : <sup>14</sup>C/<sup>12</sup>C = 10<sup>−12</sup> chez un être vivant ; décroissance à partir de la mort ; on compare A(t) à A<sub>0</sub> d'une référence actuelle.</p></div>
+    <div class="cle"><p class="crs-formule">t = −${fr('1', 'λ')} ln(${fr('A(t)', 'A<sub>0</sub>')}) = ${fr(T12, 'ln 2')} ln(${fr('A<sub>0</sub>', 'A(t)')})</p></div>
+    <div class="cle"><p>Fiable jusqu'à ≈ 50 000 ans. Au-delà : potassium-argon, rubidium-strontium ; pour quelques dizaines d'années : plomb 210.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_4b_cours.html">Cours : applications médicales →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_4.html#datation">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+TN.menu('module_4a_cours');
+</script>
+</body>
+</html>

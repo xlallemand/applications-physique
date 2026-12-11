@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : questions — Transformations nucléaires</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="tn.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="tn.js"></script>
+<script src="noyaux.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* ============================================================
+   Série du module 2 : 10 questions tirées au hasard (repris de radioactivite/, étendu).
+   1. type d'une désintégration         2. noyau fils (exemple du cours)
+   3. particule émise                   4. déplacement dans le diagramme (N, Z)
+   5. noyau fils (noyau au hasard)      6. conservation : équation juste ou non
+   7. particule à trouver, puis type    8. fission (noyau ou nombre de neutrons)
+   9. type d'une désintégration         10. rayonnement γ
+   Outil TN.partieEquation : A et Z par conservation, puis élément d'après Z.
+   ============================================================ */
+const { o, nuc, n, equation, hasard, PARTICULES, NOYAUX, desintegration, droiteDe, equationDe, partieEquation, symboleDe, nomDe, signe } = TN;
+const L = h => `<span class="tn-lisible">${h}</span>`;
+const P = PARTICULES;
+const TYPES = [o('alpha', 'α'), o('moins', 'β<sup>−</sup>'), o('plus', 'β<sup>+</sup>')];
+const IND = { alpha: 'Pour α, on trouve He (noyau d\'hélium) dans l\'équation.', moins: 'Pour β<sup>−</sup>, on trouve e avec −1 en bas : un électron.', plus: 'Pour β<sup>+</sup>, on trouve e avec +1 en bas : un positon.' };
+const tirerType = () => hasard(['alpha', 'moins', 'plus']);
+const tirer = type => desintegration(hasard(NOYAUX[type]), type);
+const nomNoyau = x => `${nomDe(x.Z)} ${x.A}`;
+
+// type de radioactivité d'une équation
+function qType() {
+  const t = tirerType(), d = tirer(t);
+  return { theme: 'Type de radioactivité', enonce: `<p class="ph-calc">${L(equationDe(d))}</p>`,
+    parties: [{ type: 'choix', q: 'Quel est le type de radioactivité ?', options: TYPES, bonne: t, melanger: false, indices: IND,
+      solution: `<p>${{ alpha: 'He : un noyau d\'hélium est émis, radioactivité α.', moins: 'e et −1 : un électron est émis, radioactivité β<sup>−</sup>.', plus: 'e et +1 : un positon est émis, radioactivité β<sup>+</sup>.' }[t]}</p>` }] };
+}
+// nature et symbole de la particule émise
+function qParticule() {
+  const t = tirerType(), p = P[t];
+  return { theme: 'Particule émise', enonce: `<p>Un noyau se désintègre par radioactivité ${p.type}.</p>`,
+    parties: [{ type: 'choix', q: 'Quelle particule est émise ?', colonne: true,
+      options: Object.keys(P).map(k => o(k, `${L(nuc(P[k].A, P[k].Z, P[k].s))} &nbsp;${P[k].nom}`)), bonne: t,
+      indices: { alpha: 'Le noyau d\'hélium est la particule α.', moins: 'L\'électron (charge négative, Z = −1) est la particule β<sup>−</sup>.', plus: 'Le positon (charge positive, Z = +1) est la particule β<sup>+</sup>.', neutron: 'Le neutron est émis lors des fissions, pas par une radioactivité α ou β.', proton: 'Le proton n\'est pas émis par une radioactivité α ou β.' },
+      solution: `<p>Radioactivité ${p.type} : ${p.nom}, ${L(nuc(p.A, p.Z, p.s))}.</p>` }] };
+}
+// noyau fils à compléter
+function qFils() {
+  const t = tirerType(), d = tirer(t), f = d.fils;
+  const fils = Object.assign(n(f.A, f.Z), { inc: 'AZs' });
+  const dr = d.ordre ? [d.part, fils] : [fils, d.part];
+  const opA = `${d.pere.A} − ${d.part.A}`, opZ = d.part.Z < 0 ? `${d.pere.Z} + 1` : `${d.pere.Z} − ${d.part.Z}`;
+  return { theme: 'Noyau fils', consigne: `Le ${nomNoyau(d.pere)} est radioactif ${P[t].type}. Complète l'équation de sa désintégration.`,
+    parties: [partieEquation({ g: [d.pere], d: dr }, { q: 'Trouve A et Z par conservation (Valider), puis l\'élément d\'après Z.',
+      solution: `<p>A = ${opA} = ${f.A} ; Z = ${opZ} = ${f.Z} : Z = ${f.Z}, c'est le ${nomDe(f.Z)}.</p><p class="ph-calc">${L(equation([d.pere], droiteDe(d)))}</p>` })] };
+}
+// particule à compléter, puis type de radioactivité
+function qPartInc() {
+  const t = hasard(['alpha', 'moins', 'plus']), d = tirer(t), p = d.part;
+  const part = Object.assign(n(p.A, p.Z, p.s), { inc: 'AZs' });
+  const dr = d.ordre ? [part, d.fils] : [d.fils, part];
+  return { theme: 'Particule émise', consigne: 'Complète l\'équation : quelle particule est émise ?',
+    parties: [
+      partieEquation({ g: [d.pere], d: dr }, { q: 'Trouve A et Z de la particule par conservation (Valider), puis la particule.',
+        solution: `<p>A = ${d.pere.A} − ${d.fils.A} = ${p.A} ; Z = ${d.pere.Z} − ${d.fils.Z} = ${signe(p.Z)} : c'est ${t === 'alpha' ? 'un noyau d\'hélium' : t === 'moins' ? 'un électron' : 'un positon'}.</p>` }),
+      { type: 'choix', q: 'Quel est le type de radioactivité ?', options: TYPES, bonne: t, melanger: false, indices: IND,
+        solution: `<p>${P[t].nom} émis : radioactivité ${P[t].type}.</p>` }] };
+}
+// conservation : équation juste ou non
+function qConservation() {
+  const t = tirerType(), d = tirer(t), defaut = hasard(['ok', 'z', 'a']);
+  const fils = n(d.fils.A + (defaut === 'a' ? hasard([-1, 1]) * 4 : 0), d.fils.Z + (defaut === 'z' ? hasard(d.fils.Z > 2 ? [-2, 2] : [2]) : 0));
+  const eq = equation([d.pere], d.ordre ? [d.part, fils] : [fils, d.part]);
+  const sA = fils.A + d.part.A, sZ = fils.Z + d.part.Z;
+  return { theme: 'Lois de conservation', enonce: `<p class="ph-calc">${L(eq)}</p>`,
+    parties: [{ type: 'choix', q: 'Cette équation est-elle juste ?', colonne: true, melanger: false,
+      options: [o('ok', 'Oui, A et Z sont conservés'), o('a', 'Non : A n\'est pas conservé'), o('z', 'Non : Z n\'est pas conservé')], bonne: defaut,
+      indices: { ok: `Fais les sommes à droite : A = ${fils.A} + ${d.part.A}, Z = ${signe(fils.Z)} + ${d.part.Z < 0 ? `(${signe(d.part.Z)})` : d.part.Z}.`, a: `Somme des A à droite : ${fils.A} + ${d.part.A} = ${sA}, à comparer avec ${d.pere.A}.`, z: `Somme des Z à droite : ${fils.Z} + ${d.part.Z < 0 ? `(${signe(d.part.Z)})` : d.part.Z} = ${sZ}, à comparer avec ${d.pere.Z}.` },
+      solution: `<p>A : ${d.pere.A} ${sA === d.pere.A ? '=' : '≠'} ${fils.A} + ${d.part.A} ; Z : ${d.pere.Z} ${sZ === d.pere.Z ? '=' : '≠'} ${signe(fils.Z)} + ${d.part.Z < 0 ? `(${signe(d.part.Z)})` : d.part.Z}.</p>` }] };
+}
+// rayonnement γ
+function qGamma() {
+  return hasard([
+    { theme: 'Rayonnement γ', parties: [{ type: 'choix', q: 'Le rayonnement γ qui accompagne une désintégration est émis par :', colonne: true,
+      options: [o('ok', 'le noyau fils excité Y*, qui se désexcite : Y* → Y + γ'), o('pere', 'le noyau père, avant sa désintégration'), o('e', 'l\'électron émis')], bonne: 'ok',
+      indices: { pere: 'Le noyau fils est obtenu dans un état excité : c\'est lui qui émet γ.', e: 'γ est une onde électromagnétique émise par un noyau.' },
+      solution: '<p>Le noyau fils, obtenu dans un état excité Y*, se désexcite : Y* → Y + γ.</p>' }] },
+    { theme: 'Rayonnement γ', parties: [{ type: 'choix', q: 'Le rayonnement γ est :', colonne: true,
+      options: [o('ok', 'une onde électromagnétique très pénétrante et très énergétique'), o('part', 'une particule chargée'), o('faible', 'une onde de faible énergie, arrêtée par une feuille de papier')], bonne: 'ok',
+      indices: { part: 'Ce n\'est pas une particule matérielle : c\'est une onde électromagnétique.', faible: 'Il faut une vingtaine de centimètres de plomb pour s\'en protéger.' },
+      solution: '<p>Une onde électromagnétique de très grande énergie, très pénétrante (une vingtaine de centimètres de plomb pour l\'atténuer fortement).</p>' }] },
+  ]);
+}
+
+
+// exemples du cours : désintégrations à compléter (noyau fils), valeurs tirées au hasard
+const COURS_DES = [[n(217, 88), 'alpha'], [n(174, 72), 'alpha'], [n(103, 42), 'moins'], [n(209, 82), 'moins'], [n(174, 73), 'plus'], [n(239, 92), 'moins'], [n(238, 92), 'alpha'], [n(15, 8), 'plus'], [n(14, 6), 'moins']];
+function qCours() {
+  const [pere, t] = hasard(COURS_DES), d = desintegration(pere, t), f = d.fils;
+  const fils = Object.assign(n(f.A, f.Z), { inc: 'AZs' });
+  return { theme: 'Exemple du cours', consigne: `Le ${nomNoyau(pere)} est radioactif ${P[t].type}. Complète l'équation de sa désintégration.`,
+    parties: [partieEquation({ g: [pere], d: d.ordre ? [d.part, fils] : [fils, d.part] }, { q: 'Trouve A et Z par conservation (Valider), puis l\'élément d\'après Z.',
+      solution: `<p>A = ${pere.A} − ${d.part.A} = ${f.A} ;</p><p>Z = ${pere.Z} − (${signe(d.part.Z)}) = ${f.Z} : c'est le ${nomDe(f.Z)}.</p>` })] };
+}
+// fissions et fusion du cours : un nombre ou un noyau à trouver
+const neutrons = k => Object.assign(n(1, 0, 'n'), { k });
+const FISSIONS = [
+  [n(235, 92), n(93, 36), n(140, 56), 3], [n(235, 92), n(140, 54), n(94, 38), 2], [n(235, 92), n(90, 36), n(142, 56), 4], [n(239, 94), n(135, 52), n(102, 42), 3]];
+function qFission() {
+  const [pere, x, y, k] = hasard(FISSIONS), quoi = hasard(['x', 'y', 'k']);
+  const X = quoi === 'x' ? Object.assign({}, x, { inc: 'AZs' }) : x, Y = quoi === 'y' ? Object.assign({}, y, { inc: 'AZs' }) : y;
+  const N = quoi === 'k' ? Object.assign(neutrons(k), { inc: 'k' }) : neutrons(k);
+  const cherche = quoi === 'k' ? y : quoi === 'x' ? x : y;
+  return { theme: 'Fission', consigne: `Fission ${pere.Z === 94 ? 'du plutonium 239' : 'de l\'uranium 235'} par un neutron : complète l'équation.`,
+    parties: [partieEquation({ g: [pere, n(1, 0, 'n')], d: [X, Y, N] }, { q: quoi === 'k' ? 'Combien de neutrons sont libérés ?' : 'Trouve A et Z par conservation (Valider), puis l\'élément.',
+      solution: quoi === 'k' ? `<p>A : ${pere.A} + 1 = ${pere.A + 1} ;</p><p>${x.A} + ${y.A} = ${x.A + y.A} ;</p><p>${pere.A + 1} − ${x.A + y.A} = ${k} neutrons.</p>`
+        : `<p>A = ${pere.A} + 1 − ${quoi === 'x' ? y.A : x.A} − ${k} = ${cherche.A} ;</p><p>Z = ${pere.Z} − ${quoi === 'x' ? y.Z : x.Z} = ${cherche.Z} : c'est le ${nomDe(cherche.Z)}.</p>` })] };
+}
+// déplacement dans le diagramme (N, Z)
+function qDeplacement() {
+  const t = tirerType(), [dz, dn] = TN.DEPL[t];
+  const pere = hasard(NOYAUX[t]), N = pere.A - pere.Z;
+  const opts = { alpha: [-2, -2], moins: [1, -1], plus: [-1, 1] };
+  return { theme: 'Diagramme (N, Z)', enonce: `<p>Le noyau ${L(nuc(pere.A, pere.Z, pere.s))} (Z = ${pere.Z}, N = ${N}) est radioactif ${P[t].type}.</p>`,
+    parties: [{ type: 'choix', q: 'Dans quelle case du diagramme (N, Z) est son noyau fils ?', melanger: false,
+      options: Object.keys(opts).map(k => o(k, `Z = ${pere.Z + opts[k][0]}, N = ${N + opts[k][1]}`)), bonne: t,
+      indices: { alpha: 'Z − 2, N − 2 : c\'est α (noyau d\'hélium émis).', moins: 'Z + 1, N − 1 : c\'est β<sup>−</sup> (un neutron devient un proton).', plus: 'Z − 1, N + 1 : c\'est β<sup>+</sup> (un proton devient un neutron).' },
+      solution: `<p>${P[t].type} : Z ${dz > 0 ? '+' : '−'} ${Math.abs(dz)} = ${pere.Z + dz} ;</p><p>N ${dn > 0 ? '+' : '−'} ${Math.abs(dn)} = ${N + dn}.</p>` }] };
+}
+
+function tirage() {
+  return [qType(), qCours(), qParticule(), qDeplacement(), qFils(), qConservation(), qPartInc(), qFission(), qType(), qGamma()];
+}
+
+TN.serie({
+  app: document.getElementById('app'),
+  badge: 'MODULE 2 · QUESTIONS', titre: 'Désintégrations et équations',
+  intro: '<p class="er-contexte">10 questions tirées au hasard : type de radioactivité, particule émise, déplacement dans le diagramme (N, Z), équations à compléter par conservation de A et de Z (désintégrations, fissions), rayonnement γ.</p>',
+  questions: tirage,
+  revoir: { href: 'module_2a_cours.html', label: 'Revoir les cours' },
+  suite: { href: '../../decroissance-radioactive/index.html', label: 'Module 3 : simulateur ↗' },
+});
+TN.menu('module_2_questions');
+</script>
+</body>
+</html>
