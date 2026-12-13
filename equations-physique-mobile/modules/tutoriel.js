@@ -5,6 +5,8 @@
    une suite d'écrans par-dessus la page présente l'application, une notion par écran :
      bienvenue (gros bouton « Commencer la visite ») → bouton Réglages → ta classe
      (choisie sur place, réglée tout de suite) → choix automatique → phrases d'aide
+     (ces deux réglages aussi modifiables sur place ; avec « Je choisis », conseil
+     et compétences à cocher tout de suite, sous le texte)
      → découverte des méthodes → séance de résolution → ton suivi → fiches des
      compétences → pourquoi sauvegarder → installation (dernier écran).
    À partir du 2e écran, la même image du menu déroulant (redessinée en HTML,
@@ -74,7 +76,7 @@
       '</div></div>' +
       '<div class="tu-vig" hidden></div>';
   }
-  // vignette d'un réglage posée sur le menu : titre de la section et ses choix (boutons : la classe se choisit ici)
+  // vignette d'un réglage posée sur le menu : titre de la section et ses choix (boutons : le réglage se change ici)
   function vignette(h, choix, val, attr) {
     const actif = attr ? '' : ' aria-hidden="true"';
     return '<div class="tu-vig-t"' + actif + '><b>⚙ Réglages</b></div><div class="tu-vig-h"' + (attr ? ' id="tu-vig-h"' : actif) + '>' + h + '</div>' +
@@ -82,6 +84,16 @@
       choix.map(c => attr ? '<button type="button" ' + attr + '="' + c[0] + '" aria-pressed="' + (c[0] === val) + '">' + c[1] + '</button>'
         : '<span' + (c[0] === val ? ' class="on"' : '') + '>' + c[1] + '</span>').join('') + '</div>';
   }
+  // petites illustrations de l'écran « Ton suivi » (décoratives), chacune à droite de sa phrase :
+  // deux familles de compétences avec leur barre d'avancement (mêmes couleurs que Mon suivi),
+  // puis des médailles (bronze, argent, or, à débloquer)
+  const pile = (m, e, f, n) => '<span class="pm-pile"><i class="pm-s-m" style="width:' + m + '%"></i><i class="pm-s-e" style="width:' + e + '%"></i>' +
+    '<i class="pm-s-f" style="width:' + f + '%"></i><i class="pm-s-n" style="width:' + n + '%"></i></span>';
+  const ILLU_COMP = '<span class="tu-illu tu-illu-comp" aria-hidden="true">' +
+    '<span>' + pile(40, 20, 20, 20) + '<b>2/5</b></span><span>' + pile(20, 20, 0, 60) + '<b>1/5</b></span></span>';
+  const ILLU_SUCC = '<span class="tu-illu tu-illu-succ" aria-hidden="true">' +
+    [['b', '🔥'], ['a', '⭐'], ['o', '🎯'], ['', '🧠']].map(m => '<span class="tu-med' + (m[0] ? ' ' + m[0] : '') + '">' + m[1] + '</span>').join('') + '</span>';
+  const ligneIllu = (t, illu) => '<div class="tu-ligne-illu"><p class="tu-texte">' + t + '</p>' + illu + '</div>';
   const titre = t => '<h2 id="tu-titre" tabindex="-1">' + t + '</h2>';
   const texte = t => '<p class="tu-texte">' + t + '</p>';
 
@@ -104,12 +116,17 @@
         texte('Sélectionne ta classe. Tu travailleras seulement les compétences de ton programme. Tu pourras changer de classe dans les réglages.') },
 
     { id: 'automatique',
-      vig: () => vignette('Ce que tu travailles', [[1, 'Automatique (conseillé)'], [0, 'Je choisis']], EPM.reglages().auto ? 1 : 0),
+      vig: () => vignette('Ce que tu travailles', [[1, 'Automatique (conseillé)'], [0, 'Je choisis']], EPM.reglages().auto ? 1 : 0, 'data-auto'),
       rendu: () => titre('Le choix automatique') +
-        texte('L’application choisit pour toi les compétences à travailler, d’après tes résultats. Avec « Je choisis », tu les coches toi-même.') },
+        texte('L’application choisit pour toi les compétences à travailler, d’après tes résultats. Avec « Je choisis », tu les coches toi-même.') +
+        (EPM.reglages().auto ? '' : '<p class="tu-conseil"><b>Conseil :</b> commence par le mode automatique. « Je choisis » sert à travailler des points particuliers quand tu as déjà utilisé l’application.</p>' +
+          '<div class="tu-comps"></div>'),
+      // « Je choisis » : vignette seule, sans le menu (place pour la liste) ; les compétences se cochent ici (même liste que ⚙ Réglages)
+      compact: () => !EPM.reglages().auto,
+      apres: () => { const z = corps.querySelector('.tu-comps'); if (z && EPM.choixComps) EPM.choixComps(z); } },
 
     { id: 'aide',
-      vig: () => vignette('Textes d’explication de l’éditeur', [[1, 'Affichés'], [0, 'Masqués']], EPM.reglages().textes ? 1 : 0),
+      vig: () => vignette('Textes d’explication de l’éditeur', [[1, 'Affichés'], [0, 'Masqués']], EPM.reglages().textes ? 1 : 0, 'data-textes'),
       rendu: () => titre('Les phrases d’aide') +
         texte('Au-dessus de l’équation, des phrases t’expliquent quoi faire. Quand tu as l’habitude, tu peux les masquer.') },
 
@@ -124,7 +141,8 @@
 
     { id: 'suivi', zone: 'suivi', rendu: () =>
       titre('Ton suivi') +
-      texte('Les <b>compétences</b> à travailler, avec ton avancement. Et des <b>succès</b> à débloquer.') },
+      ligneIllu('Les <b>compétences</b> à travailler, avec ton avancement.', ILLU_COMP) +
+      ligneIllu('Et des <b>succès</b> à débloquer.', ILLU_SUCC) },
 
     { id: 'fiches', zone: 'fiches', rendu: () =>
       titre('Les fiches des compétences') +
@@ -176,9 +194,11 @@
     image.querySelectorAll('[data-z]').forEach(z => z.classList.toggle('tu-hl', !!E.zone && z.dataset.z.split(' ').indexOf(E.zone) >= 0));
     const v = image.querySelector('.tu-vig');
     v.hidden = !E.vig;
+    image.classList.toggle('tu-img-compact', !!(E.compact && E.compact()));
     v.innerHTML = E.vig ? E.vig() : '';
     corps.className = 'tu-corps' + (E.sansImage ? ' tu-corps-centre' : '');
     corps.innerHTML = E.rendu();
+    if (E.apres) E.apres();
     pied.hidden = !!E.sansPied;
     pied.innerHTML = E.sansPied ? '' : (E.dernier ? '<button type="button" class="btn-secondary tu-retour" data-precedent aria-label="Précédent">←</button>'
         : '<button type="button" class="btn-secondary" data-precedent>← Précédent</button>') +
@@ -211,7 +231,7 @@
     if (!racine) return;
     if (e.key === 'Escape') { e.preventDefault(); fermer(); return; }
     if (e.key !== 'Tab') return;
-    const f = [].slice.call(boite.querySelectorAll('button:not([disabled]), a[href]')).filter(x => x.offsetParent !== null);
+    const f = [].slice.call(boite.querySelectorAll('button:not([disabled]), a[href], input')).filter(x => x.offsetParent !== null);
     if (!f.length) return;
     const premier = f[0], dernier = f[f.length - 1];
     if (e.shiftKey && (document.activeElement === premier || !boite.contains(document.activeElement))) { e.preventDefault(); dernier.focus(); }
@@ -245,6 +265,16 @@
     boite.addEventListener('click', e => {
       const b = e.target.closest('button, a');
       if (!b || verrou) return;
+      if (b.hasAttribute('data-auto') || b.hasAttribute('data-textes')) {
+        // choix automatique ou textes d'explication : réglés tout de suite (mêmes réglages que ⚙ Réglages)
+        const cle = b.hasAttribute('data-auto') ? 'auto' : 'textes', v = b.getAttribute('data-' + cle);
+        EPM.regler(cle, v === '1');
+        if (cle === 'textes') document.documentElement.classList.toggle('pm-sans-textes', v !== '1');
+        afficher(false);
+        const s = boite.querySelector('[data-' + cle + '="' + v + '"]');
+        if (s) s.focus({ preventScroll: true });
+        return;
+      }
       if (b.dataset.classe) {
         // la classe est réglée tout de suite (même réglage que ⚙ Réglages)
         EPM.regler('classe', b.dataset.classe);
