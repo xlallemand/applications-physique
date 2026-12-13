@@ -183,3 +183,16 @@ sub, sup { font-size: .7em; line-height: 0; }
   .mo-vis-nom { font-size: 34px; }
   .mo-vis-txt { font-size: 30px; }
 }
+
+/* projection en classe (pages <html class="projection">, assets/projection.css) :
+   noms et traits fins du dessin de l'œil agrandis */
+@media (min-width: 900px) {
+  html.projection .mo-vis-nom { font-size: 34px; }
+  html.projection .mo-vis-txt { font-size: 29px; }
+  html.projection .mo-vis-lien { stroke-width: 2.4; }
+  html.projection .mo-vis-rayon { stroke-width: 3.4; }
+  html.projection .mo-vis-rayon-c { stroke-width: 2.6; }
+  html.projection .mo-vis-rayon-p { stroke-width: 2.8; }
+  html.projection .mo-vis-zonule { stroke-width: 2; }
+  html.projection .mo-vis-iris { stroke-width: 2.2; }
+}

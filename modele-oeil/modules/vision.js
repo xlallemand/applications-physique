@@ -299,8 +299,10 @@
         texte([xo, -3], 'A', 'mo-vis-nom');
         texte([xo, 8.6], `objet ${texteDist(D)}`, 'mo-vis-txt');
       } else {
-        texte([xGauche, 13.2], 'objet A à l\'infini :', 'mo-vis-txt', 'start');
-        texte([xGauche, 11.4], 'rayons parallèles', 'mo-vis-txt', 'start');
+        // projection (assets/projection.js) : textes plus gros, placés sous l'axe pour ne pas toucher « cornée »
+        const yInf = window.PROJ && PROJ.k() > 1 ? -10.4 : 13.2;
+        texte([xGauche, yInf], 'objet A à l\'infini :', 'mo-vis-txt', 'start');
+        texte([xGauche, yInf - (yInf < 0 ? 2.8 : 1.8)], 'rayons parallèles', 'mo-vis-txt', 'start');
       }
 
       // noms des parties de l'œil

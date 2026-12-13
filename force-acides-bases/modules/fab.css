@@ -272,3 +272,20 @@
   fill: none; stroke: currentColor; stroke-width: var(--rac-ep); stroke-linejoin: round; stroke-linecap: round; }
 .racine-sous { align-self: baseline; border-top: var(--rac-ep) solid currentColor; padding: .12em .15em 0 .12em; }
 .racine-lu { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* projection en classe (pages <html class="projection">, assets/projection.css) :
+   textes HTML de la figure du simulateur agrandis */
+@media (min-width: 900px) {
+  html.projection .fab-predo-sim .fab-predo-dom { font-size: 1.35rem; }
+  html.projection .fab-predo-sim .fab-predo-doms { height: 54px; }
+  html.projection .fab-predo-sim .fab-predo-axe { height: 72px; }
+  html.projection .fab-predo-sim .fab-predo-trait { border-top-width: 3px; }
+  html.projection .fab-predo-sim .fab-predo-tick { border-left-width: 3px; }
+  html.projection .fab-predo-sim .fab-predo-tick > span { font-size: 1.2rem; }
+  html.projection .fab-predo-sim .fab-predo-nom { font-size: 1.25rem; right: -42px; }
+  html.projection .fab-predo-sim .fab-predo-ph > span { font-size: 1.12rem; top: 50px; }
+  html.projection .fab-sd-forme { font-size: 1.6rem; }
+  html.projection .fab-sd-forme small { font-size: 1rem; }
+  html.projection .fab-sd-h { font-size: 1.15rem; }
+  html.projection .fab-sd-props { font-size: 1.15rem; }
+}
