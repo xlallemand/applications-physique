@@ -116,7 +116,7 @@ Le premier prompt qui a besoin d'un outil le crée (comme le décrit le prompt q
 
 ## 10. Avancement
 
-**À tenir à jour par chaque session** : à la fin du travail, mets à jour la ligne de ton prompt (état, date, dossier, remarques) et, si tu as créé un outil, son état au §9, dans le même commit que l'application. États : « à faire », « maquettes livrées », « fait », « fait (à revoir : … ) ».
+**À tenir à jour par chaque session** : à la fin du travail, mets à jour la ligne de ton prompt (état, date, dossier, remarques) et, si tu as créé un outil, son état au §9, dans le même commit que l'application. États : « à faire », « à finir », « maquettes livrées », « fait », « fait (à revoir : … ) ».
 
 Ordre conseillé : `outils-communs.md` d'abord ; puis les chapitres dans l'ordre ; les applications annexes avant le chapitre qui les cite (colonne « Avant »).
 
