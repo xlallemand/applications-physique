@@ -27,6 +27,7 @@
    API :
      EPM.menu(cle)                  sommaire (SOM.menu) + pastilles Réglages et Sauvegarde
      EPM.reglages() ; EPM.regler(cle, val) ; EPM.ouvrirReglages() ; EPM.surReglages(fn) ; EPM.resumeReglages()
+     EPM.choixComps(parent)        compétences à cocher par famille (réglage « Je choisis »)
      EPM.enregistrer(occ, note)     occasions [{ r, ok, diff, aide }] et note sur 20 (ou null) ; diff et aide servent aux succès ;
                                     renvoie les nouveaux succès [{ s, niv }]
      EPM.statut(id) 'm' maîtrisée | 'e' en bonne voie | 'f' fragile | 't' à travailler | 'n' pas encore vue | 'v' prérequis à acquérir
@@ -137,6 +138,52 @@
     });
     return s;
   }
+  // compétences à cocher, par famille dépliable (réglage « Je choisis ») : dans les réglages et dans la visite guidée
+  function choixComps(parent) {
+    const cpt = el('p', 'pm-petit');
+    const majC = () => { const n = compsChoisies().length; cpt.textContent = n ? n + (n > 1 ? ' compétences cochées' : ' compétence cochée') : 'Aucune compétence cochée : la séance sera choisie automatiquement.'; };
+    const majG = [];
+    C.familles.forEach(f => {
+      const Lc = C.liste.filter(c => c.famille === f.id && permise(c.id));
+      if (!Lc.length) return;
+      const d = el('div', 'pm-fam');
+      const t = el('div', 'pm-fam-t');
+      const cb = el('input');
+      cb.type = 'checkbox';
+      cb.setAttribute('aria-label', 'Toute la famille ' + f.nom);
+      const n = el('span', 'pm-petit');
+      const ouvrir = bouton('pm-fam-o', '<b>' + esc(f.nom) + '</b><span class="pm-chev" aria-hidden="true">▾</span>', () => {
+        ouvertsF[f.id] = !ouvertsF[f.id];
+        ouvrir.setAttribute('aria-expanded', !!ouvertsF[f.id]);
+        cc.hidden = !ouvertsF[f.id];
+      });
+      ouvrir.setAttribute('aria-expanded', !!ouvertsF[f.id]);
+      t.appendChild(cb); t.appendChild(ouvrir); t.appendChild(n);
+      const cc = el('div', 'pm-fam-c');
+      cc.hidden = !ouvertsF[f.id];
+      cb.addEventListener('change', () => {
+        Lc.forEach(c => { if (cb.checked) S.comps[c.id] = true; else delete S.comps[c.id]; });
+        cc.querySelectorAll('input').forEach(i => { i.checked = cb.checked; });
+        changer('comps', S.comps); majC(); majG.forEach(g => g());
+      });
+      Lc.forEach(c => {
+        const l = el('label', 'pm-cb', '<input type="checkbox"' + (S.comps[c.id] ? ' checked' : '') + '><span>' + c.titre + ' <span class="pm-niv">niv. ' + c.niveau + '</span></span>');
+        l.querySelector('input').addEventListener('change', ev => {
+          if (ev.target.checked) S.comps[c.id] = true; else delete S.comps[c.id];
+          changer('comps', S.comps); majC(); majG.forEach(g => g());
+        });
+        cc.appendChild(l);
+      });
+      d.appendChild(t); d.appendChild(cc); parent.appendChild(d);
+      majG.push(() => {
+        const k = Lc.filter(c => S.comps[c.id]).length;
+        cb.checked = k === Lc.length; cb.indeterminate = k > 0 && k < Lc.length;
+        n.textContent = k + '/' + Lc.length;
+      });
+    });
+    majG.forEach(g => g()); majC();
+    parent.appendChild(cpt);
+  }
   function contenuReglages(z) {
     z.innerHTML = '';
     // la classe : compétences proposées
@@ -151,51 +198,7 @@
     s1.appendChild(el('h4', '', 'Ce que tu travailles'));
     s1.appendChild(segment([[1, 'Automatique (conseillé)'], [0, 'Je choisis']], S.auto ? 1 : 0, v => { changer('auto', !!+v); contenuReglages(z); }, 'Choix des compétences'));
     if (S.auto) s1.appendChild(el('p', 'pm-petit', 'L’application choisit d’après ton suivi : d’abord les compétences de base, puis les suivantes quand leurs prérequis sont maîtrisés. Elle revient sur ce qui te pose problème et fait réviser ce que tu sais.'));
-    else {
-      const cpt = el('p', 'pm-petit');
-      const majC = () => { const n = compsChoisies().length; cpt.textContent = n ? n + (n > 1 ? ' compétences cochées' : ' compétence cochée') : 'Aucune compétence cochée : la séance sera choisie automatiquement.'; };
-      const majG = [];
-      C.familles.forEach(f => {
-        const Lc = C.liste.filter(c => c.famille === f.id && permise(c.id));
-        if (!Lc.length) return;
-        const d = el('div', 'pm-fam');
-        const t = el('div', 'pm-fam-t');
-        const cb = el('input');
-        cb.type = 'checkbox';
-        cb.setAttribute('aria-label', 'Toute la famille ' + f.nom);
-        const n = el('span', 'pm-petit');
-        const ouvrir = bouton('pm-fam-o', '<b>' + esc(f.nom) + '</b><span class="pm-chev" aria-hidden="true">▾</span>', () => {
-          ouvertsF[f.id] = !ouvertsF[f.id];
-          ouvrir.setAttribute('aria-expanded', !!ouvertsF[f.id]);
-          cc.hidden = !ouvertsF[f.id];
-        });
-        ouvrir.setAttribute('aria-expanded', !!ouvertsF[f.id]);
-        t.appendChild(cb); t.appendChild(ouvrir); t.appendChild(n);
-        const cc = el('div', 'pm-fam-c');
-        cc.hidden = !ouvertsF[f.id];
-        cb.addEventListener('change', () => {
-          Lc.forEach(c => { if (cb.checked) S.comps[c.id] = true; else delete S.comps[c.id]; });
-          cc.querySelectorAll('input').forEach(i => { i.checked = cb.checked; });
-          changer('comps', S.comps); majC(); majG.forEach(g => g());
-        });
-        Lc.forEach(c => {
-          const l = el('label', 'pm-cb', '<input type="checkbox"' + (S.comps[c.id] ? ' checked' : '') + '><span>' + c.titre + ' <span class="pm-niv">niv. ' + c.niveau + '</span></span>');
-          l.querySelector('input').addEventListener('change', ev => {
-            if (ev.target.checked) S.comps[c.id] = true; else delete S.comps[c.id];
-            changer('comps', S.comps); majC(); majG.forEach(g => g());
-          });
-          cc.appendChild(l);
-        });
-        d.appendChild(t); d.appendChild(cc); s1.appendChild(d);
-        majG.push(() => {
-          const k = Lc.filter(c => S.comps[c.id]).length;
-          cb.checked = k === Lc.length; cb.indeterminate = k > 0 && k < Lc.length;
-          n.textContent = k + '/' + Lc.length;
-        });
-      });
-      majG.forEach(g => g()); majC();
-      s1.appendChild(cpt);
-    }
+    else choixComps(s1);
     z.appendChild(s1);
     // textes d'explication de l'éditeur : inutiles quand on a l'habitude
     const s2 = el('div', 'pm-sect');
@@ -616,7 +619,7 @@
 
   Object.assign(EPM, {
     PLAN, LIBS, NOM_CLASSE, el, bouton, esc, virg, pluriel, versVue, confettis, monterCalc,
-    menu, reglages: () => S, regler: changer, ouvrirReglages, fermerReglages, surReglages: fn => ecoutes.push(fn), resumeReglages, compsChoisies, permise,
+    menu, reglages: () => S, regler: changer, ouvrirReglages, fermerReglages, surReglages: fn => ecoutes.push(fn), resumeReglages, compsChoisies, choixComps, permise,
     enregistrer, statut: id => statut(id), taux, stats, priorites, planSeance, niveauDe, notes, blocRappel, contenuHTML,
     decouverteFaits, marquerDecouverte, accueil, pageSuivi, pageFiches
   });

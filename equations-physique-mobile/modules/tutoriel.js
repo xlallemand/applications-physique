@@ -5,7 +5,8 @@
    une suite d'écrans par-dessus la page présente l'application, une notion par écran :
      bienvenue (gros bouton « Commencer la visite ») → bouton Réglages → ta classe
      (choisie sur place, réglée tout de suite) → choix automatique → phrases d'aide
-     (ces deux réglages aussi modifiables sur place)
+     (ces deux réglages aussi modifiables sur place ; avec « Je choisis », conseil
+     et compétences à cocher tout de suite, sous le texte)
      → découverte des méthodes → séance de résolution → ton suivi → fiches des
      compétences → pourquoi sauvegarder → installation (dernier écran).
    À partir du 2e écran, la même image du menu déroulant (redessinée en HTML,
@@ -117,7 +118,12 @@
     { id: 'automatique',
       vig: () => vignette('Ce que tu travailles', [[1, 'Automatique (conseillé)'], [0, 'Je choisis']], EPM.reglages().auto ? 1 : 0, 'data-auto'),
       rendu: () => titre('Le choix automatique') +
-        texte('L’application choisit pour toi les compétences à travailler, d’après tes résultats. Avec « Je choisis », tu les coches toi-même.') },
+        texte('L’application choisit pour toi les compétences à travailler, d’après tes résultats. Avec « Je choisis », tu les coches toi-même.') +
+        (EPM.reglages().auto ? '' : '<p class="tu-conseil"><b>Conseil :</b> commence par le mode automatique. « Je choisis » sert à travailler des points particuliers quand tu as déjà utilisé l’application.</p>' +
+          '<div class="tu-comps"></div>'),
+      // « Je choisis » : vignette seule, sans le menu (place pour la liste) ; les compétences se cochent ici (même liste que ⚙ Réglages)
+      compact: () => !EPM.reglages().auto,
+      apres: () => { const z = corps.querySelector('.tu-comps'); if (z && EPM.choixComps) EPM.choixComps(z); } },
 
     { id: 'aide',
       vig: () => vignette('Textes d’explication de l’éditeur', [[1, 'Affichés'], [0, 'Masqués']], EPM.reglages().textes ? 1 : 0, 'data-textes'),
@@ -188,9 +194,11 @@
     image.querySelectorAll('[data-z]').forEach(z => z.classList.toggle('tu-hl', !!E.zone && z.dataset.z.split(' ').indexOf(E.zone) >= 0));
     const v = image.querySelector('.tu-vig');
     v.hidden = !E.vig;
+    image.classList.toggle('tu-img-compact', !!(E.compact && E.compact()));
     v.innerHTML = E.vig ? E.vig() : '';
     corps.className = 'tu-corps' + (E.sansImage ? ' tu-corps-centre' : '');
     corps.innerHTML = E.rendu();
+    if (E.apres) E.apres();
     pied.hidden = !!E.sansPied;
     pied.innerHTML = E.sansPied ? '' : (E.dernier ? '<button type="button" class="btn-secondary tu-retour" data-precedent aria-label="Précédent">←</button>'
         : '<button type="button" class="btn-secondary" data-precedent>← Précédent</button>') +
@@ -223,7 +231,7 @@
     if (!racine) return;
     if (e.key === 'Escape') { e.preventDefault(); fermer(); return; }
     if (e.key !== 'Tab') return;
-    const f = [].slice.call(boite.querySelectorAll('button:not([disabled]), a[href]')).filter(x => x.offsetParent !== null);
+    const f = [].slice.call(boite.querySelectorAll('button:not([disabled]), a[href], input')).filter(x => x.offsetParent !== null);
     if (!f.length) return;
     const premier = f[0], dernier = f[f.length - 1];
     if (e.shiftKey && (document.activeElement === premier || !boite.contains(document.activeElement))) { e.preventDefault(); dernier.focus(); }

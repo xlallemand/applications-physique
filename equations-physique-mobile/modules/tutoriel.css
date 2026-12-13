@@ -130,3 +130,10 @@ html.tu-ouvert { overflow: hidden; }
 .tu-med.a { --m: var(--med-argent); }
 .tu-med.o { --m: var(--med-or); }
 .tu-med:not(.b):not(.a):not(.o) { background: var(--paper-2); filter: grayscale(1); opacity: .55; }
+
+/* ---------- Ce que tu travailles : « Je choisis » (conseil, compétences à cocher) ---------- */
+.tu-img-compact .tu-m { display: none; }
+.tu-img-compact .tu-vig { position: static; transform: none; margin: 14px 12px; animation: none; }
+.tu-conseil { margin: 0 0 10px; padding: 9px 12px; border-radius: 14px; background: var(--cle-bg); color: var(--ink); font-size: .92rem; line-height: 1.4; }
+.tu-conseil b { color: var(--accent-ink); }
+.tu-comps > .pm-petit { margin: 8px 0 0; }
