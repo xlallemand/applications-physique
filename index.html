@@ -718,7 +718,7 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
      SIMULATEURS : simulateurs du dépôt situés dans d'autres applications, liés à un chapitre
        id → { nom (libellé du lien), lien (chemin depuis la racine) }
      PROGRESSIONS : un niveau par onglet { id, nom, court, chapitres }, dans l'ordre des onglets ;
-       une nouvelle entrée (1re spé, 2de…) fait apparaître son onglet, rien d'autre à écrire ;
+       une nouvelle entrée (1re STI2D…) fait apparaître son onglet, rien d'autre à écrire ;
        les outils mathématiques du niveau (APPS de domaine maths qui portent ce niveau) sont
        ajoutés tout seuls à la fin, sous l'intertitre « Outils mathématiques » (outil: true)
        chapitre = { titre, app, dom, sims, hors }
@@ -746,9 +746,32 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
     'banc-optique': { nom: "Banc d'optique", lien: 'banc-optique/index.html' },
     'modele-oeil': { nom: "Modèle de l'œil", lien: 'modele-oeil/index.html' },
     'chromatographie': { nom: 'Chromatographie sur couche mince', lien: 'chromatographie/index.html' },
-    'spectres-etoiles': { nom: 'Spectres et étoiles', lien: 'spectres-etoiles/index.html' }
+    'spectres-etoiles': { nom: 'Spectres et étoiles', lien: 'spectres-etoiles/index.html' },
+    'carte-grandeurs': { nom: 'Carte des grandeurs (rappels de chimie, Tle spé)', lien: 'rappels-chimie/modules/module_1_carte.html' }
   };
   const PROGRESSIONS = [
+    { id: 'sti', nom: 'Terminale STI2D', court: 'Tle STI2D', chapitres: [
+      { titre: 'Énergie et puissance', app: 'energie-puissance', sims: ['oscilloscope'] },
+      { titre: 'Piles et accumulateurs', app: 'piles-accumulateurs' },
+      { titre: 'Puissances active et apparente', app: 'puissance-active', sims: ['oscilloscope'] },
+      { titre: "Transport et distribution de l'électricité", app: 'transport-electricite' },
+      { titre: 'Flux et transferts thermiques', app: 'transferts-thermiques' },
+      { titre: 'Principe fondamental de la dynamique', app: 'principe-dynamique', sims: ['bilan-forces'] },
+      { titre: "Théorème de l'énergie cinétique", app: 'energie-cinetique', sims: ['travail-force'] },
+      { titre: 'Mouvements de rotation', app: 'mouvements-rotation' },
+      { titre: 'Statique des fluides', app: 'statique-fluides' },
+      { titre: 'Énergie transportée par la lumière', app: 'energie-lumiere' },
+      { titre: "Changements d'état et transferts thermiques", app: 'changements-etat' },
+      { titre: 'Radioactivité', app: 'radioactivite', sims: ['decroissance-radioactive'] },
+      { titre: 'Énergie nucléaire', app: 'energie-nucleaire' },
+      { titre: 'Rappels de 1ère STI2D', app: 'rappels-1ere-sti2d', hors: true },
+      { titre: 'Combustions', app: 'combustions', sims: ['equilibrer-reactions'] },
+      { titre: 'Oxydoréduction (piles et accumulateurs)', app: 'oxydoreduction-STI2D', sims: ['pile'] },
+      { titre: 'Acides et bases', app: 'acides-bases' },
+      { titre: "Spectre d'un signal périodique", app: 'spectre-signal', sims: ['oscilloscope'] },
+      { titre: 'Ondes sonores', app: 'ondes-sonores', sims: ['audiogramme', 'double-periodicite'] },
+      { titre: 'Ondes électromagnétiques', app: 'ondes-electromagnetiques' }
+    ] },
     { id: 'spe', nom: 'Terminale spécialité', court: 'Tle spé', chapitres: [
       { titre: 'Rappels de chimie', app: 'rappels-chimie', sims: ['lewis', 'equilibrer-reactions'] },
       { titre: 'Nomenclature', app: 'nomenclature' },
@@ -774,27 +797,16 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
       { titre: 'Photons', dom: 'physique' },
       { titre: "Électrolyse (forcer le sens d'évolution d'un système)", dom: 'chimie', sims: ['oxydoreduction-spe'] }
     ] },
-    { id: 'sti', nom: 'Terminale STI2D', court: 'Tle STI2D', chapitres: [
-      { titre: 'Énergie et puissance', app: 'energie-puissance', sims: ['oscilloscope'] },
-      { titre: 'Piles et accumulateurs', app: 'piles-accumulateurs' },
-      { titre: 'Puissances active et apparente', app: 'puissance-active', sims: ['oscilloscope'] },
-      { titre: "Transport et distribution de l'électricité", app: 'transport-electricite' },
-      { titre: 'Flux et transferts thermiques', app: 'transferts-thermiques' },
-      { titre: 'Principe fondamental de la dynamique', app: 'principe-dynamique', sims: ['bilan-forces'] },
-      { titre: "Théorème de l'énergie cinétique", app: 'energie-cinetique', sims: ['travail-force'] },
-      { titre: 'Mouvements de rotation', app: 'mouvements-rotation' },
-      { titre: 'Statique des fluides', app: 'statique-fluides' },
-      { titre: 'Énergie transportée par la lumière', app: 'energie-lumiere' },
-      { titre: "Changements d'état et transferts thermiques", app: 'changements-etat' },
-      { titre: 'Radioactivité', app: 'radioactivite', sims: ['decroissance-radioactive'] },
-      { titre: 'Énergie nucléaire', app: 'energie-nucleaire' },
-      { titre: 'Rappels de 1ère STI2D', app: 'rappels-1ere-sti2d', hors: true },
-      { titre: 'Combustions', app: 'combustions', sims: ['equilibrer-reactions'] },
-      { titre: 'Oxydoréduction (piles et accumulateurs)', app: 'oxydoreduction-STI2D', sims: ['pile'] },
-      { titre: 'Acides et bases', app: 'acides-bases' },
-      { titre: "Spectre d'un signal périodique", app: 'spectre-signal', sims: ['oscilloscope'] },
-      { titre: 'Ondes sonores', app: 'ondes-sonores', sims: ['audiogramme', 'double-periodicite'] },
-      { titre: 'Ondes électromagnétiques', app: 'ondes-electromagnetiques' }
+    // Première spécialité : chapitres du programme où une application ou un simulateur existe déjà
+    { id: '1re', nom: 'Première spécialité', court: '1re spé', chapitres: [
+      { titre: 'Quantité de matière', dom: 'chimie', sims: ['carte-grandeurs'] },
+      { titre: 'Oxydoréduction', app: 'oxydoreduction-spe' },
+      { titre: "Suivi de l'évolution d'un système (avancement)", app: 'avancement-reaction', sims: ['equilibrer-reactions'] },
+      { titre: 'Structure des entités organiques', app: 'nomenclature-1re' },
+      { titre: "Mouvement d'un système (somme des forces et variation de la vitesse)", app: 'forces-vitesse', sims: ['bilan-forces'] },
+      { titre: "Travail d'une force, énergie mécanique", app: 'travail-force' },
+      { titre: 'Ondes mécaniques', dom: 'physique', sims: ['audiogramme', 'oscilloscope'] },
+      { titre: 'Images et couleurs', dom: 'physique', sims: ['banc-optique', 'modele-oeil'] }
     ] },
     // Seconde : ordre et titres des chapitres du dépôt Cours-2nde
     { id: '2de', nom: 'Seconde', court: '2de', chapitres: [
