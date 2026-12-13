@@ -28,7 +28,7 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
 /* ---------- Bandeau d'accueil (image en parallaxe) ---------- */
 .plx { position: relative; overflow: hidden; }
 .plx canvas { position: absolute; left: 0; width: 100%; display: block; will-change: transform; }
-.hero { height: clamp(420px, 66vh, 640px); display: flex; flex-direction: column; background: var(--paper); }
+.hero { height: clamp(250px, 34vh, 320px); display: flex; flex-direction: column; background: var(--paper); }
 .hero::after {
   /* voile pour garantir la lisibilité du titre */
   content: ''; position: absolute; inset: 0; pointer-events: none;
@@ -38,15 +38,16 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
 }
 .hero > .wrap { position: relative; z-index: 1; width: 100%; }
 .hero-nav { display: flex; align-items: center; height: 72px; }
-.hero-texte { margin-top: auto; padding-bottom: clamp(60px, 9vh, 96px); }
-.hero h1 { margin: 0; font-size: clamp(3rem, 9vw, 6.6rem); line-height: .92; letter-spacing: -.05em; font-weight: 800; color: var(--ink); }
-.hero .lead { margin: 18px 0 0; font-size: clamp(1.02rem, 2vw, 1.25rem); color: var(--ink-2); max-width: 32ch; }
+.hero-texte { margin-top: auto; padding-bottom: 52px; }
+.hero h1 { margin: 0; font-size: clamp(2.4rem, 6vw, 4.4rem); line-height: .92; letter-spacing: -.05em; font-weight: 800; color: var(--ink); }
+.hero .lead { margin: 10px 0 0; font-size: clamp(1.02rem, 2vw, 1.25rem); color: var(--ink-2); }
 .legende { position: absolute; z-index: 1; right: 16px; bottom: 40px; margin: 0; font-size: .78rem; color: var(--ink-3); }
 @media (max-width: 760px) {
-  /* téléphone : image moins haute pour que la liste arrive vite */
-  .hero { height: clamp(300px, 46svh, 380px); }
+  /* téléphone : image moins haute pour que les onglets de classe arrivent vite */
+  .hero { height: 190px; }
   .hero-nav { height: 60px; }
-  .hero-texte { padding-bottom: 48px; }
+  .hero-texte { padding-bottom: 40px; }
+  .hero .lead { display: none; }
   .legende { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .plx canvas { transform: none !important; } }
@@ -118,6 +119,41 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
     /* en descendant dans la liste, les pastilles se cachent (la recherche reste) ; elles reviennent dès qu'on remonte */
     .tri.replie .tri-g { display: none; }
     .tri.replie .rch { padding-bottom: 10px; }
+  }
+
+  /* ---------- Explication des deux usages (au-dessus des onglets) ---------- */
+  .intro { padding-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 32px; }
+  .intro p { margin: 0; color: var(--ink-2); font-size: .95rem; }
+  .intro b { color: var(--ink); }
+
+  /* ---------- Onglets : une classe (PROGRESSIONS), puis « Toutes les applications » ---------- */
+  .onglets { display: flex; gap: 8px; padding-top: 16px; overflow-x: auto; scrollbar-width: none; }
+  .onglets::-webkit-scrollbar { display: none; }
+  .onglet { flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 12px 22px 13px;
+    border: none; border-radius: 18px; background: var(--paper); color: var(--ink); font-family: var(--font-sans); text-align: left;
+    box-shadow: inset 0 0 0 1.5px var(--paper-3); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+    transition: background .15s, box-shadow .15s, color .15s; }
+  .onglet b { font-size: 1.15rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
+  .onglet small { font-size: .78rem; font-weight: 600; color: var(--ink-2); }
+  .onglet:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
+  /* onglet choisi : plein, foncé */
+  .onglet[aria-selected="true"] { background: var(--ink); color: var(--sheet); box-shadow: 0 6px 18px color-mix(in srgb, var(--ink) 25%, transparent); }
+  .onglet[aria-selected="true"] small { color: color-mix(in srgb, var(--sheet) 75%, transparent); }
+  .onglet:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .onglet.tout { margin-left: auto; }
+  /* onglet d'une classe : seule la recherche reste, les pastilles de tri appartiennent à « Toutes les applications » */
+  .tri.classe-on .tri-g { display: none; }
+  @media (max-width: 760px) {
+    .intro { grid-template-columns: 1fr; padding-top: 18px; }
+    .intro p { font-size: .88rem; }
+    /* téléphone : les onglets passent à la ligne plutôt que de sortir de l'écran */
+    .onglets { flex-wrap: wrap; gap: 6px; padding: 10px 16px 0; }
+    .onglet { flex: 1 1 auto; padding: 9px 14px 10px; border-radius: 14px; }
+    .onglet b { font-size: 1rem; }
+    .onglet small { font-size: .72rem; }
+    .onglet.tout { margin-left: 0; }
+    /* en descendant dans la liste, les onglets se cachent aussi */
+    .tri.replie .onglets { display: none; }
   }
 
   /* ---------- Recherche ---------- */
@@ -305,8 +341,8 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
     </div>
   </nav></div>
   <div class="wrap hero-texte">
-    <h1>Physique<br>Chimie</h1>
-    <p class="lead">Applications d'entraînement, niveau lycée, de la seconde à la terminale.</p>
+    <h1>Physique Chimie</h1>
+    <p class="lead">Applications d'entraînement, de la seconde à la terminale.</p>
   </div>
   <p class="legende">Traces de particules chargées dans une chambre à bulles.</p>
 </header>
@@ -315,8 +351,14 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
 <main class="feuille">
   <!-- carte du jour, seulement quand des flashcards sont à réviser (assets/revisions.js) -->
   <div class="wrap rev-portail" id="rev-portail" hidden></div>
-  <!-- barre collée en haut : recherche (assets/recherche-index.js), puis pastilles de tri -->
+  <!-- explication des deux usages de la page -->
+  <div class="wrap intro">
+    <p><b>Choisis ta classe</b> : tes chapitres dans l'ordre du cours, avec ton avancement. C'est le moyen le plus simple d'accéder à tes cours.</p>
+    <p><b>Toutes les applications</b> : recherche et tri parmi toutes les applications, simulateurs et fiches, toutes classes confondues.</p>
+  </div>
+  <!-- barre collée en haut : onglets de classe, recherche (assets/recherche-index.js), puis pastilles de tri -->
   <div class="tri" id="tri">
+    <div class="wrap onglets" id="onglets" role="tablist" aria-label="Classe"></div>
     <div class="wrap rch" id="rch">
       <div class="rch-champ">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
@@ -330,7 +372,6 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
       <div class="groupe" role="group" aria-label="Domaine" id="g-dom"></div>
       <div class="groupe" role="group" aria-label="Niveau" id="g-niv"></div>
       <div class="groupe" role="group" aria-label="Type" id="g-typ"></div>
-      <div class="groupe" role="group" aria-label="Progression" id="g-prg"></div>
       <div class="compteur" id="compteur" aria-live="polite"></div>
     </div>
   </div>
@@ -354,11 +395,12 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
                  Application mobile (applications entières marquées mobile: true dans APPS)
    ACC.CATS      libellé de chaque type de page (simulateur, animation, atelier, activite, cours, exercices, fiche)
    ACC.IDEES     idées de recherche proposées quand le champ est vide
-   ACC.PROGRESSIONS  chapitres de chaque niveau dans l'ordre (pastilles Progression : Tle spé, Tle STI2D)
+   ACC.PROGRESSIONS  chapitres de chaque niveau dans l'ordre (un onglet de classe par niveau : Tle spé, Tle STI2D…)
    ACC.filtre    état du tri : { dom: Set, niv: Set, typ: Set, prg: id ou '' } (ensemble vide = tout afficher)
-   ACC.basculer(groupe, id)   ajoute / retire une étiquette du tri (prg : une seule progression à la fois)
+   ACC.basculer(groupe, id)   ajoute / retire une étiquette du tri (dom, niv, typ)
+   ACC.classe(id)             choisit l'onglet : id de PROGRESSIONS, ou '' pour « Toutes les applications »
    ACC.toutAfficher(groupe)   vide le tri d'un groupe (ou tout, recherche comprise)
-   ACC.chercher(texte)        change le texte cherché ; ACC.requete() le rend
+   ACC.chercher(texte)        change le texte cherché (un texte non vide passe sur « Toutes les applications ») ; ACC.requete() le rend
    ACC.visible(app)           l'application passe-t-elle le tri par domaine et niveau ?
    ACC.rangees()              résultats repliés (voir plus bas), avec leur score de recherche ;
                               une ligne « application » porte aussi ses modules et pages qui répondent
@@ -375,9 +417,11 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
    est affiché ; choisir une étiquette ne garde que les applications qui
    la portent, en choisir d'autres les ajoute. Les groupes (domaine,
    niveau, type) et la recherche se combinent.
-   Progression (une seule à la fois) : la liste devient le tableau des
-   chapitres du niveau ; le niveau et le type sont alors ignorés
-   (pastilles grisées), le domaine et la recherche restent actifs.
+   Onglets : chaque classe de PROGRESSIONS a son onglet, puis « Toutes
+   les applications ». Onglet d'une classe : la liste devient le tableau
+   des chapitres du niveau, les pastilles de tri sont cachées. L'onglet
+   choisi est gardé dans le navigateur (CLE_CLASSE) ; première visite :
+   la première classe de PROGRESSIONS.
 
    Pages de chaque application : assets/recherche-index.js (objet RECH,
    généré par docs/outils/index-recherche.py à partir des PLAN).
@@ -414,7 +458,7 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
   const APPS = [
     // ---- Physique ----
     { titre: 'Désintégration radioactive', dom: 'physique', niv: ['spe', 'sti'], dossier: 'decroissance-radioactive',
-      desc: "Simulateur : désintégrations noyau par noyau, caractère aléatoire, N(t) = N₀e^(−λt), demi-vie, activité.",
+      desc: "Simulateur : désintégrations noyau par noyau, caractère aléatoire, N(t) = N₀e^(−λt), demi-vie, activité.",
       mots: ['désintégration', 'radioactivité', 'aléatoire', 'hasard', 'probabilité', 'noyau', 'noyaux radioactifs', 'demi-vie', 't1/2', 'constante radioactive', 'λ', 'ln 2 / λ',
         'exponentielle', 'N(t)', 'N0 e^(−λt)', 'loi de décroissance', 'activité', 'A = λN', 'becquerel', 'Bq', 'dés', 'lancer de dés', 'simulation', 'tirage', 'carbone 14', 'modélisation', 'moindres carrés'] },
     { titre: 'Chapitre 1 : Énergie et puissance', dom: 'physique', niv: ['sti'], dossier: 'energie-puissance',
@@ -660,10 +704,11 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
   // Idées de recherche (champ vide)
   const IDEES = ['simulateur', 'demi-vie', 'oscilloscope', 'tableau d\'avancement', 'conversions', 'pH'];
 
-  /* ---------- Progressions : chapitres d'un niveau, dans l'ordre (pastilles Progression) ----------
+  /* ---------- Progressions : chapitres d'un niveau, dans l'ordre (onglets de classe) ----------
      SIMULATEURS : simulateurs du dépôt situés dans d'autres applications, liés à un chapitre
        id → { nom (libellé du lien), lien (chemin depuis la racine) }
-     PROGRESSIONS : un niveau par pastille { id, nom, court, chapitres }
+     PROGRESSIONS : un niveau par onglet { id, nom, court, chapitres }, dans l'ordre des onglets ;
+       une nouvelle entrée (1re spé, 2de…) fait apparaître son onglet, rien d'autre à écrire
        chapitre = { titre, app, dom, sims, hors }
          titre : titre du chapitre (affiché dans le tableau)
          app   : dossier de l'application du chapitre (son avancement, sa description, le lien de la ligne) ;
@@ -752,15 +797,18 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
   });
 
   /* ---------- Tri : afficher / masquer ---------- */
-  // prg : id de la progression choisie ('' : aucune) ; une seule à la fois
-  const filtre = { dom: new Set(), niv: new Set(), typ: new Set(), prg: '' };
+  // prg : id de la classe choisie (onglet) ; '' : « Toutes les applications »
+  // Onglet gardé dans le navigateur ; première visite (ou classe disparue) : la première classe
+  const CLE_CLASSE = 'portail-classe';
+  let memo = null;
+  try { memo = localStorage.getItem(CLE_CLASSE); } catch (e) { /* navigateur sans stockage */ }
+  const prgDepart = memo === '' || PROGRESSIONS.some(p => p.id === memo) ? memo : (PROGRESSIONS[0] ? PROGRESSIONS[0].id : '');
+  const filtre = { dom: new Set(), niv: new Set(), typ: new Set(), prg: prgDepart };
   let requete = '';
   const abonnes = [];
   const prevenir = () => abonnes.forEach(fn => fn());
 
   function basculer(groupe, id) {
-    // progression : une seule à la fois, un second appui la retire
-    if (groupe === 'prg') { filtre.prg = filtre.prg === id ? '' : id; prevenir(); return; }
     const s = filtre[groupe];
     if (s.has(id)) s.delete(id); else s.add(id);
     // toutes les étiquettes choisies = aucune : on revient à « Tous »
@@ -775,7 +823,19 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
     else { filtre.dom.clear(); filtre.niv.clear(); filtre.typ.clear(); filtre.prg = ''; requete = ''; }
     prevenir();
   }
-  function chercher(texte) { requete = texte; prevenir(); }
+  // Onglet choisi : une classe repart d'un tableau complet (ni domaine ni recherche)
+  function classe(id) {
+    filtre.prg = id;
+    if (id) { filtre.dom.clear(); requete = ''; }
+    try { localStorage.setItem(CLE_CLASSE, id); } catch (e) { /* rien */ }
+    prevenir();
+  }
+  // Une recherche porte toujours sur toutes les applications
+  function chercher(texte) {
+    requete = texte;
+    if (mots().length && filtre.prg) { filtre.prg = ''; try { localStorage.setItem(CLE_CLASSE, ''); } catch (e) { /* rien */ } }
+    prevenir();
+  }
   // Progression choisie (objet de PROGRESSIONS) ou null
   const progression = () => PROGRESSIONS.find(p => p.id === filtre.prg) || null;
   function visible(app) {
@@ -1068,7 +1128,7 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
   }
 
   window.ACC = {
-    DOMAINES, NIVEAUX, APPS, TYPES, CATS, IDEES, PROGRESSIONS, filtre, basculer, toutAfficher, chercher, visible, choisi, actif,
+    DOMAINES, NIVEAUX, APPS, TYPES, CATS, IDEES, PROGRESSIONS, filtre, basculer, classe, toutAfficher, chercher, visible, choisi, actif,
     rangees, progression, chapitres, mots, norm, requete: () => requete,
     surChangement: fn => abonnes.push(fn),
     chambre, parallaxe, domaine, niveau, fleche, pluriel, etiquettes
@@ -1077,14 +1137,15 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
 </script>
 <script>
 /* ============================================================
-   Portail — affichage : pastilles, recherche (suggestions), liste
+   Portail — affichage : onglets, pastilles, recherche (suggestions), liste
+   - onglets de classe (PROGRESSIONS) et « Toutes les applications »
    - pastilles Domaine, Niveau, Type (Manipuler, Fiches)
    - champ de recherche : idées quand il est vide, suggestions pendant
      la frappe (flèches, Entrée, Échap), la liste suit la recherche
    - liste regroupée par domaine : ligne « application », ou carte de
      l'application avec ses modules / pages retenus (ACC.rangees)
-   - barre collée en haut ; sur téléphone, les pastilles se cachent
-     quand on descend dans la liste et reviennent quand on remonte
+   - barre collée en haut ; sur téléphone, les onglets et les pastilles
+     se cachent quand on descend dans la liste et reviennent quand on remonte
    ============================================================ */
 (function () {
   'use strict';
@@ -1110,11 +1171,33 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
       `<button type="button" class="puce" data-g="typ" data-id="" aria-pressed="${!ACC.filtre.typ.size}"${off}>Tous</button>` +
       TYPES.map((t, i) => (i ? '<span class="sep" aria-hidden="true"></span>' : '') +
         `<button type="button" class="puce" data-g="typ" data-id="${t.id}" aria-pressed="${ACC.choisi('typ', t.id)}" title="${t.titre || t.cats.map(c => CATS[c]).join(', ')}"${off}><span class="ic" aria-hidden="true">${t.ic}</span>${t.nom}</button>`).join('');
-    // Progression : un seul niveau à la fois (un second appui le retire)
-    document.getElementById('g-prg').innerHTML =
-      '<span class="groupe-lab">Progression</span>' +
-      ACC.PROGRESSIONS.map(p => `<button type="button" class="puce" data-g="prg" data-id="${p.id}" aria-pressed="${ACC.filtre.prg === p.id}" title="Progression : ${p.nom}">${p.court}</button>`).join('');
   }
+
+  /* ---------- Onglets : une classe par entrée de PROGRESSIONS, puis « Toutes les applications » ----------
+     Sous chaque classe : chapitres disponibles et avancement global (somme des x/y de ses applications). */
+  function bilan(P) {
+    let fait = 0, tot = 0;
+    P.chapitres.forEach(c => {
+      const av = c.a && window.AV && AV.avancement(c.app);
+      if (av) { fait += av.fait; tot += av.total; }
+    });
+    return { dispo: P.chapitres.filter(c => c.a && !c.hors).length, pc: tot ? Math.round(100 * fait / tot) : 0 };
+  }
+  function onglets() {
+    const prg = ACC.filtre.prg;
+    document.getElementById('onglets').innerHTML = ACC.PROGRESSIONS.map(P => {
+      const b = bilan(P);
+      return `<button type="button" class="onglet" role="tab" data-classe="${P.id}" aria-selected="${prg === P.id}" title="${P.nom}">` +
+        `<b>${P.court}</b><small>${ACC.pluriel(b.dispo, 'chapitre')} · ${b.pc} % fait</small></button>`;
+    }).join('') +
+      `<button type="button" class="onglet tout" role="tab" data-classe="" aria-selected="${!prg}"><b>Toutes les applications</b><small>${APPS.length} applications</small></button>`;
+    // onglet d'une classe : les pastilles de tri sont cachées
+    document.getElementById('tri').classList.toggle('classe-on', !!prg);
+  }
+  document.getElementById('onglets').addEventListener('click', e => {
+    const o = e.target.closest('[data-classe]');
+    if (o && o.dataset.classe !== ACC.filtre.prg) ACC.classe(o.dataset.classe);
+  });
   document.getElementById('tri').addEventListener('click', e => {
     const b = e.target.closest('button[data-g], button[data-tout]');
     if (!b) return;
@@ -1355,7 +1438,7 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
     effacer.hidden = !champ.value;
   }
 
-  function maj() { pastilles(); majChamp(); liste(); }
+  function maj() { onglets(); pastilles(); majChamp(); liste(); }
   ACC.surChangement(() => {
     // après un tri ou une recherche, on ramène le haut de la liste sous la barre si on l'avait dépassé
     const tri = document.getElementById('tri');
@@ -1365,22 +1448,22 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
   });
   maj();
   // avancement à jour après une reprise de progression (assets/progression.js)
-  ACC.rafraichir = liste;
+  ACC.rafraichir = () => { onglets(); liste(); };
   // retour arrière depuis une application : la page revient du cache, l'avancement a pu changer
-  addEventListener('pageshow', e => { if (e.persisted) { fermer(); liste(); } });
+  addEventListener('pageshow', e => { if (e.persisted) { fermer(); onglets(); liste(); } });
 
   /* ---------- Barre collée en haut ----------
      - elle perd ses coins arrondis quand elle est collée ;
-     - téléphone : les pastilles se cachent quand on descend dans la liste
-       et reviennent dès qu'on remonte ; la recherche reste. La hauteur
-       retirée est rendue en marge sous la barre : la liste ne saute pas. */
-  const tri = document.getElementById('tri'), triG = document.getElementById('tri-g');
+     - téléphone : les onglets et les pastilles se cachent quand on descend
+       dans la liste et reviennent dès qu'on remonte ; la recherche reste.
+       La hauteur retirée est rendue en marge sous la barre : la liste ne saute pas. */
+  const tri = document.getElementById('tri');
   const telephone = matchMedia('(max-width: 760px)');
   let replie = false, dernierY = scrollY;
   function replier(oui) {
     if (oui === replie) return;
     replie = oui;
-    if (oui) { tri.style.marginBottom = triG.offsetHeight + 'px'; tri.classList.add('replie'); }
+    if (oui) { const h = tri.offsetHeight; tri.classList.add('replie'); tri.style.marginBottom = (h - tri.offsetHeight) + 'px'; }
     else { tri.classList.remove('replie'); tri.style.marginBottom = ''; }
   }
   function defiler() {
