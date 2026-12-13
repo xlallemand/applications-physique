@@ -126,34 +126,38 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
   .intro p { margin: 0; color: var(--ink-2); font-size: .95rem; }
   .intro b { color: var(--ink); }
 
-  /* ---------- Onglets : une classe (PROGRESSIONS), puis « Toutes les applications » ---------- */
-  .onglets { display: flex; gap: 8px; padding-top: 16px; overflow-x: auto; scrollbar-width: none; }
+  /* ---------- Onglets façon trieur : une classe (PROGRESSIONS), puis « Toutes les applications » ----------
+     Les onglets sont posés sur un trait foncé ; l'onglet choisi, de la même couleur, fait corps avec lui. */
+  .onglets-w { padding-top: 16px; }
+  .onglets { display: flex; align-items: flex-end; gap: 6px; border-bottom: 3px solid var(--ink); overflow-x: auto; scrollbar-width: none; }
   .onglets::-webkit-scrollbar { display: none; }
-  .onglet { flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 12px 22px 13px;
-    border: none; border-radius: 18px; background: var(--paper); color: var(--ink); font-family: var(--font-sans); text-align: left;
-    box-shadow: inset 0 0 0 1.5px var(--paper-3); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
-    transition: background .15s, box-shadow .15s, color .15s; }
+  .onglet { flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 10px 22px 10px;
+    border: 1.5px solid var(--paper-3); border-bottom: none; border-radius: 16px 16px 0 0; background: var(--paper); color: var(--ink);
+    font-family: var(--font-sans); text-align: left; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+    transition: background .15s, border-color .15s, color .15s, padding .15s; }
   .onglet b { font-size: 1.15rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
   .onglet small { font-size: .78rem; font-weight: 600; color: var(--ink-2); }
-  .onglet:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
-  /* onglet choisi : plein, foncé */
-  .onglet[aria-selected="true"] { background: var(--ink); color: var(--sheet); box-shadow: 0 6px 18px color-mix(in srgb, var(--ink) 25%, transparent); }
+  .onglet:hover { background: var(--paper-2); border-color: var(--ink-3); }
+  /* onglet choisi : plus haut, de la couleur du trait */
+  .onglet[aria-selected="true"] { padding-top: 16px; background: var(--ink); border-color: var(--ink); color: var(--sheet); }
   .onglet[aria-selected="true"] small { color: color-mix(in srgb, var(--sheet) 75%, transparent); }
   .onglet:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   .onglet.tout { margin-left: auto; }
-  /* onglet d'une classe : seule la recherche reste, les pastilles de tri appartiennent à « Toutes les applications » */
-  .tri.classe-on .tri-g { display: none; }
+  /* onglet d'une classe : seul le tri par domaine reste (niveau et type appartiennent à « Toutes les applications ») */
+  .tri.classe-on #g-niv, .tri.classe-on #g-typ { display: none; }
   @media (max-width: 760px) {
     .intro { grid-template-columns: 1fr; padding-top: 18px; }
     .intro p { font-size: .88rem; }
-    /* téléphone : les onglets passent à la ligne plutôt que de sortir de l'écran */
-    .onglets { flex-wrap: wrap; gap: 6px; padding: 10px 16px 0; }
-    .onglet { flex: 1 1 auto; padding: 9px 14px 10px; border-radius: 14px; }
-    .onglet b { font-size: 1rem; }
-    .onglet small { font-size: .72rem; }
+    /* téléphone : les onglets se partagent la largeur, le texte passe à la ligne */
+    .onglets-w { padding-top: 10px; }
+    .onglets { gap: 4px; }
+    .onglet { flex: 1 1 0; min-width: 0; padding: 7px 10px 8px; border-radius: 12px 12px 0 0; }
+    .onglet[aria-selected="true"] { padding-top: 11px; }
+    .onglet b { font-size: .95rem; }
+    .onglet small { font-size: .7rem; line-height: 1.3; }
     .onglet.tout { margin-left: 0; }
     /* en descendant dans la liste, les onglets se cachent aussi */
-    .tri.replie .onglets { display: none; }
+    .tri.replie .onglets-w { display: none; }
   }
 
   /* ---------- Recherche ---------- */
@@ -294,6 +298,9 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
   .prg-fl { width: 48px; text-align: right; }
   .prg-fl .app-f { display: inline-grid; }
   .prg tr.ch:hover .app-f, .prg-carte.ch:hover .app-f { background: var(--c); color: #fff; }
+  /* intertitre « Outils mathématiques » à la fin du tableau et des cartes */
+  .prg tr.prg-sec td { padding: 14px 12px 0; background: transparent; font-size: .68rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); }
+  p.prg-sec { margin: 10px 4px 0; font-size: .68rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); }
   /* chapitre à venir : grisé, sans lien */
   .prg tr.venir td { background: transparent; box-shadow: inset 0 1px 0 var(--line), inset 0 -1px 0 var(--line); color: var(--ink-3); }
   .prg tr.venir td:first-child { box-shadow: inset 1px 1px 0 var(--line), inset 0 -1px 0 var(--line); }
@@ -358,7 +365,7 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
   </div>
   <!-- barre collée en haut : onglets de classe, recherche (assets/recherche-index.js), puis pastilles de tri -->
   <div class="tri" id="tri">
-    <div class="wrap onglets" id="onglets" role="tablist" aria-label="Classe"></div>
+    <div class="wrap onglets-w"><div class="onglets" id="onglets" role="tablist" aria-label="Classe"></div></div>
     <div class="wrap rch" id="rch">
       <div class="rch-champ">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
@@ -399,8 +406,9 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
    ACC.filtre    état du tri : { dom: Set, niv: Set, typ: Set, prg: id ou '' } (ensemble vide = tout afficher)
    ACC.basculer(groupe, id)   ajoute / retire une étiquette du tri (dom, niv, typ)
    ACC.classe(id)             choisit l'onglet : id de PROGRESSIONS, ou '' pour « Toutes les applications »
-   ACC.toutAfficher(groupe)   vide le tri d'un groupe (ou tout, recherche comprise)
-   ACC.chercher(texte)        change le texte cherché (un texte non vide passe sur « Toutes les applications ») ; ACC.requete() le rend
+                              (le domaine et la recherche sont gardés)
+   ACC.toutAfficher(groupe)   vide le tri d'un groupe (ou tout, recherche comprise ; l'onglet reste)
+   ACC.chercher(texte)        change le texte cherché (dans l'onglet choisi) ; ACC.requete() le rend
    ACC.visible(app)           l'application passe-t-elle le tri par domaine et niveau ?
    ACC.rangees()              résultats repliés (voir plus bas), avec leur score de recherche ;
                               une ligne « application » porte aussi ses modules et pages qui répondent
@@ -419,7 +427,9 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
    niveau, type) et la recherche se combinent.
    Onglets : chaque classe de PROGRESSIONS a son onglet, puis « Toutes
    les applications ». Onglet d'une classe : la liste devient le tableau
-   des chapitres du niveau, les pastilles de tri sont cachées. L'onglet
+   des chapitres du niveau (puis ses outils mathématiques) ; la recherche
+   et le domaine y trient les chapitres, les pastilles de niveau et de
+   type sont cachées. L'onglet
    choisi est gardé dans le navigateur (CLE_CLASSE) ; première visite :
    la première classe de PROGRESSIONS.
 
@@ -708,7 +718,9 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
      SIMULATEURS : simulateurs du dépôt situés dans d'autres applications, liés à un chapitre
        id → { nom (libellé du lien), lien (chemin depuis la racine) }
      PROGRESSIONS : un niveau par onglet { id, nom, court, chapitres }, dans l'ordre des onglets ;
-       une nouvelle entrée (1re spé, 2de…) fait apparaître son onglet, rien d'autre à écrire
+       une nouvelle entrée (1re spé, 2de…) fait apparaître son onglet, rien d'autre à écrire ;
+       les outils mathématiques du niveau (APPS de domaine maths qui portent ce niveau) sont
+       ajoutés tout seuls à la fin, sous l'intertitre « Outils mathématiques » (outil: true)
        chapitre = { titre, app, dom, sims, hors }
          titre : titre du chapitre (affiché dans le tableau)
          app   : dossier de l'application du chapitre (son avancement, sa description, le lien de la ligne) ;
@@ -784,11 +796,13 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
       { titre: 'Ondes électromagnétiques', app: 'ondes-electromagnetiques' }
     ] }
   ];
-  // Numéro de chaque chapitre (null : hors numérotation), application et domaine
+  // Outils mathématiques du niveau à la fin ; numéro de chaque chapitre (null : hors numérotation), application et domaine
   PROGRESSIONS.forEach(P => {
+    APPS.filter(a => a.dom === 'maths' && a.niv.includes(P.id))
+      .forEach(a => P.chapitres.push({ titre: a.titre, app: a.dossier, outil: true }));
     let n = 0;
     P.chapitres.forEach(c => {
-      c.n = c.hors ? null : ++n;
+      c.n = c.hors || c.outil ? null : ++n;
       c.a = c.app ? APPS.find(a => a.dossier === c.app) : null;
       if (c.app && !c.a) console.warn('Progression ' + P.id + ' : application inconnue', c.app);
       c.dom = c.a ? c.a.dom : c.dom;
@@ -820,20 +834,18 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
   function toutAfficher(groupe) {
     if (groupe === 'prg') filtre.prg = '';
     else if (groupe) filtre[groupe].clear();
-    else { filtre.dom.clear(); filtre.niv.clear(); filtre.typ.clear(); filtre.prg = ''; requete = ''; }
+    else { filtre.dom.clear(); filtre.niv.clear(); filtre.typ.clear(); requete = ''; }
     prevenir();
   }
-  // Onglet choisi : une classe repart d'un tableau complet (ni domaine ni recherche)
+  // Onglet choisi : le domaine et la recherche sont gardés (on compare « ma classe » et « tout »)
   function classe(id) {
     filtre.prg = id;
-    if (id) { filtre.dom.clear(); requete = ''; }
     try { localStorage.setItem(CLE_CLASSE, id); } catch (e) { /* rien */ }
     prevenir();
   }
-  // Une recherche porte toujours sur toutes les applications
+  // La recherche porte sur l'onglet choisi : chapitres de la classe, ou toutes les applications
   function chercher(texte) {
     requete = texte;
-    if (mots().length && filtre.prg) { filtre.prg = ''; try { localStorage.setItem(CLE_CLASSE, ''); } catch (e) { /* rien */ } }
     prevenir();
   }
   // Progression choisie (objet de PROGRESSIONS) ou null
@@ -848,7 +860,7 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
   }
   // Une étiquette est « allumée » quand elle est choisie ; « Tous » quand le groupe est vide
   const choisi = (groupe, id) => filtre[groupe].has(id);
-  const actif = () => filtre.dom.size > 0 || filtre.niv.size > 0 || filtre.typ.size > 0 || !!filtre.prg || mots().length > 0;
+  const actif = () => filtre.dom.size > 0 || filtre.niv.size > 0 || filtre.typ.size > 0 || mots().length > 0;
 
   /* ---------- Recherche : texte sans accents ni indices (H₃O⁺ → h3o+), découpé en mots ---------- */
   const norm = s => (s || '').normalize('NFKD').toLowerCase().replace(/[̀-ͯ]/g, '')
@@ -968,7 +980,7 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
     const P = progression();
     if (!P) return [];
     const ms = mots();
-    // domaines choisis qui ont des chapitres (outils maths, choisi avant, est ignoré)
+    // domaines choisis qui ont des chapitres (un domaine absent du niveau est ignoré)
     const doms = [...filtre.dom].filter(d => P.chapitres.some(c => c.dom === d));
     return P.chapitres.filter(c => {
       if (doms.length && !doms.includes(c.dom)) return false;
@@ -1154,7 +1166,7 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
 
   /* ---------- Pastilles de tri ---------- */
   function pastilles() {
-    // progression choisie : niveau, type et domaines sans chapitre (outils maths) sont ignorés, pastilles grisées
+    // progression choisie : niveau et type sont ignorés (pastilles cachées), un domaine sans chapitre est grisé
     const P = ACC.progression();
     const off = P ? ' disabled' : '';
     const offDom = d => P && !P.chapitres.some(c => c.dom === d) ? ' disabled' : '';
@@ -1178,10 +1190,11 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
   function bilan(P) {
     let fait = 0, tot = 0;
     P.chapitres.forEach(c => {
+      if (c.outil) return;                 // avancement des chapitres seulement
       const av = c.a && window.AV && AV.avancement(c.app);
       if (av) { fait += av.fait; tot += av.total; }
     });
-    return { dispo: P.chapitres.filter(c => c.a && !c.hors).length, pc: tot ? Math.round(100 * fait / tot) : 0 };
+    return { dispo: P.chapitres.filter(c => c.a && !c.hors && !c.outil).length, pc: tot ? Math.round(100 * fait / tot) : 0 };
   }
   function onglets() {
     const prg = ACC.filtre.prg;
@@ -1191,7 +1204,7 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
         `<b>${P.court}</b><small>${ACC.pluriel(b.dispo, 'chapitre')} · ${b.pc} % fait</small></button>`;
     }).join('') +
       `<button type="button" class="onglet tout" role="tab" data-classe="" aria-selected="${!prg}"><b>Toutes les applications</b><small>${APPS.length} applications</small></button>`;
-    // onglet d'une classe : les pastilles de tri sont cachées
+    // onglet d'une classe : seules les pastilles de domaine restent
     document.getElementById('tri').classList.toggle('classe-on', !!prg);
   }
   document.getElementById('onglets').addEventListener('click', e => {
@@ -1279,22 +1292,26 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
   const liensSims = c => c.sims.map(s => `<a class="prg-sim" href="./${s.lien}" target="_blank" rel="noopener" title="${esc(s.nom)} (nouvelle fenêtre)"><span aria-hidden="true">▸</span>${surligner(s.nom)}</a>`).join('');
   function tableauProgression(P) {
     const cs = ACC.chapitres();
-    const dispo = P.chapitres.filter(c => c.a && !c.hors).length, total = P.chapitres.filter(c => !c.hors).length;
+    const dispo = P.chapitres.filter(c => c.a && !c.hors && !c.outil).length, total = P.chapitres.filter(c => !c.hors && !c.outil).length;
+    // intertitre avant le premier outil mathématique gardé
+    const premierOutil = cs.find(c => c.outil);
     const dom = c => ACC.domaine(c.dom).court;
     const lignes = cs.map(c => {
-      const num = c.n === null ? '<td class="prg-num hors">Rappels</td>' : `<td class="prg-num">${c.n}</td>`;
+      const num = c.outil ? '<td class="prg-num hors"></td>' : c.n === null ? '<td class="prg-num hors">Rappels</td>' : `<td class="prg-num">${c.n}</td>`;
+      const sec = c === premierOutil ? '<tr class="prg-sec"><td colspan="6">Outils mathématiques</td></tr>' : '';
       if (!c.a) return `<tr class="venir d-${c.dom}">${num}<td class="prg-tit"><b>${surligner(c.titre)}</b></td><td><span class="prg-dom">${dom(c)}</span></td>` +
         `<td><span class="prg-venir">à venir</span></td><td><div class="prg-sims">${liensSims(c)}</div></td><td class="prg-fl"></td></tr>`;
-      return `<tr class="ch d-${c.dom}" data-href="${lienApp(c.a)}">${num}<td class="prg-tit"><a href="${lienApp(c.a)}">${surligner(c.titre)}</a><small>${surligner(c.a.desc)}</small></td>` +
+      return sec + `<tr class="ch d-${c.dom}" data-href="${lienApp(c.a)}">${num}<td class="prg-tit"><a href="${lienApp(c.a)}">${surligner(c.titre)}</a><small>${surligner(c.a.desc)}</small></td>` +
         `<td><span class="prg-dom">${dom(c)}</span></td><td>${etatAvancement(c)}</td>` +
         `<td><div class="prg-sims">${liensSims(c) || '<span class="prg-aucun" aria-label="aucun">—</span>'}</div></td><td class="prg-fl"><span class="app-f">${ACC.fleche}</span></td></tr>`;
     }).join('');
     const cartes = cs.map(c => {
       const n = c.n === null ? 'R' : c.n;
+      const sec = c === premierOutil ? '<p class="prg-sec">Outils mathématiques</p>' : '';
       const sims = c.sims.length ? `<div class="prg-sims">${liensSims(c)}</div>` : '';
       if (!c.a) return `<div class="prg-carte venir d-${c.dom}"><div class="prg-carte-h"><span class="prg-carte-n">${n}</span>` +
         `<div class="prg-tit"><b>${surligner(c.titre)}</b></div><span class="prg-venir">à venir</span></div>${sims}</div>`;
-      return `<div class="prg-carte ch d-${c.dom}" data-href="${lienApp(c.a)}"><div class="prg-carte-h"><span class="prg-carte-n">${n}</span>` +
+      return sec + `<div class="prg-carte ch d-${c.dom}" data-href="${lienApp(c.a)}"><div class="prg-carte-h">${c.outil ? '' : `<span class="prg-carte-n">${n}</span>`}` +
         `<div class="prg-tit"><a href="${lienApp(c.a)}">${surligner(c.titre)}</a><small>${surligner(c.a.desc)}</small></div>${etatAvancement(c)}</div>${sims}</div>`;
     }).join('');
     document.getElementById('liste').innerHTML = `
@@ -1303,12 +1320,18 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
       (cs.length ? `
       <table class="prg"><thead><tr><th>N°</th><th>Chapitre</th><th>Domaine</th><th>Avancement</th><th>Liens annexes</th><th aria-label="Ouvrir"></th></tr></thead><tbody>${lignes}</tbody></table>
       <div class="prg-cartes">${cartes}</div>`
-      : `<div class="vide"><p>${ACC.mots().length ? 'Aucun chapitre pour cette recherche.' : 'Aucun chapitre pour ce choix.'}</p><button type="button" class="btn-small" id="vider">Tout afficher</button></div>`);
+      : `<div class="vide"><p>${ACC.mots().length ? 'Aucun chapitre de ta classe pour cette recherche.' : 'Aucun chapitre pour ce choix.'}</p>` +
+        (ACC.mots().length ? '<button type="button" class="btn-small" id="partout">Chercher dans toutes les applications</button> ' : '') +
+        '<button type="button" class="btn-small" id="vider">Tout afficher</button></div>');
     const v = document.getElementById('vider');
     if (v) v.onclick = () => ACC.toutAfficher();
+    const pt = document.getElementById('partout');
+    if (pt) pt.onclick = () => ACC.classe('');
+    // compteur : « Tout afficher » seulement quand un domaine ou une recherche trie les chapitres
+    const trie = ACC.filtre.dom.size > 0 || ACC.mots().length > 0;
     const c = document.getElementById('compteur');
-    c.classList.add('trie');
-    c.innerHTML = `<span>${ACC.pluriel(cs.length, 'chapitre')}</span><button type="button" class="btn-small" data-tout="1">Tout afficher</button>`;
+    c.classList.toggle('trie', trie);
+    c.innerHTML = `<span>${ACC.pluriel(cs.length, 'ligne')}</span>` + (trie ? '<button type="button" class="btn-small" data-tout="1">Tout afficher</button>' : '');
   }
   // Ligne ou carte d'un chapitre : un appui n'importe où ouvre l'application (sauf sur un lien de simulateur)
   document.getElementById('liste').addEventListener('click', e => {
@@ -1388,12 +1411,20 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
           }
           return `<a class="sug d-${a.dom}${i === sel ? ' sel' : ''}" role="option" aria-selected="${i === sel}" id="sug-${i}" href="${href}">` +
             `<span class="sug-ic" aria-hidden="true">${ic}</span><span class="sug-c"><b>${surligner(t)}</b><small>${surligner(sous)}</small></span></a>`;
-        }).join('') + (rs.length > sugg.length ? `<button type="button" class="sug sug-tout" data-voir="1">Voir les ${rs.length} résultats dans la liste</button>` : '');
+        }).join('') + voirTout(rs);
     }
     boite.innerHTML = h;
     boite.hidden = false;
     champ.setAttribute('aria-expanded', 'true');
     if (sel >= 0) champ.setAttribute('aria-activedescendant', 'sug-' + sel); else champ.removeAttribute('aria-activedescendant');
+  }
+  // Bouton « Voir les … dans la liste » : chapitres trouvés (onglet d'une classe) ou résultats
+  function voirTout(rs) {
+    if (ACC.progression()) {
+      const n = ACC.chapitres().length;
+      return n ? `<button type="button" class="sug sug-tout" data-voir="1">Voir ${n > 1 ? 'les ' : ''}${ACC.pluriel(n, 'ligne')} trouvée${n > 1 ? 's' : ''} dans le tableau</button>` : '';
+    }
+    return rs.length > sugg.length ? `<button type="button" class="sug sug-tout" data-voir="1">Voir les ${rs.length} résultats dans la liste</button>` : '';
   }
   // Entrée sans suggestion choisie, ou « Voir les … résultats » : on referme et on montre la liste
   function voirListe() {
@@ -1436,6 +1467,11 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
   function majChamp() {
     if (champ.value !== ACC.requete()) champ.value = ACC.requete();
     effacer.hidden = !champ.value;
+    // le champ dit où porte la recherche
+    const P = ACC.progression();
+    const court = matchMedia('(max-width: 760px)').matches;      // téléphone : texte plus court, sans coupure
+    champ.placeholder = P ? (court ? `Cherche dans ${P.court}…` : `Cherche dans les chapitres de ${P.court}…`)
+      : (court ? 'Cherche dans tout…' : 'Cherche dans toutes les applications : notion, chapitre, simulateur…');
   }
 
   function maj() { onglets(); pastilles(); majChamp(); liste(); }
