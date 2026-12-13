@@ -88,7 +88,8 @@ def fabriquer(sortie, nom_cours, court, sections, activites):
     # ---------- activités ----------
     for a in activites:
         rep = f'activities/scorm_{a["cmid"]}'
-        serie = a['type'] == 'serie'
+        serie = a['type'] in ('serie', 'appli')   # appli : application mobile entière, note = moyenne des grandes compétences
+        appli = a['type'] == 'appli'
         zip_octets = a['zip'].read_bytes()
         sha_zip = hashlib.sha1(zip_octets).hexdigest()
 
@@ -111,7 +112,8 @@ def fabriquer(sortie, nom_cours, court, sections, activites):
             'grademethod': 1 if serie else 0,          # 1 : note la plus haute ; 0 : objets d'apprentissage
             'whatgrade': 0,                            # meilleure tentative
             'maxattempt': 0, 'forcecompleted': 0,
-            'forcenewattempt': 0 if a['type'] == 'exercices' else 1,   # 1 : nouvelle tentative quand la précédente est terminée
+            # 1 : nouvelle tentative quand la précédente est terminée ; appli : jamais (statut toujours « incomplete », même tentative)
+            'forcenewattempt': 0 if a['type'] in ('exercices', 'appli') else 1,
             'lastattemptlock': 0, 'masteryoverride': 1, 'displayattemptstatus': 0, 'displaycoursestructure': 0,
             'updatefreq': 0, 'sha1hash': sha_zip, 'md5hash': '', 'revision': 1, 'launch': a['sco'],
             'skipview': 2,                             # toujours ouvrir directement le contenu
@@ -119,7 +121,7 @@ def fabriquer(sortie, nom_cours, court, sections, activites):
             'nav': 0, 'navpositionleft': -100, 'navpositiontop': -100,   # pas de boutons de navigation SCORM
             'auto': 0, 'popup': 0, 'options': '', 'width': 100, 'height': 600, 'timeopen': 0, 'timeclose': 0,
             'timemodified': DATE,
-            'completionstatusrequired': 4,             # achevée quand le statut est « terminé »
+            'completionstatusrequired': None if appli else 4,   # achevée quand le statut est « terminé » (appli : quand elle a une note)
             'completionscorerequired': None, 'completionstatusallscos': 0, 'autocommit': 0,
         }
         xmls[f'{rep}/scorm.xml'] = f'''{ENTETE}<activity id="{a['instance']}" moduleid="{a['cmid']}" modulename="scorm" contextid="{a['ctx']}">
@@ -167,7 +169,8 @@ def fabriquer(sortie, nom_cours, court, sections, activites):
            'added': DATE, 'score': 0, 'indent': 0, 'visible': 1, 'visibleoncoursepage': 1, 'visibleold': 1,
            'groupmode': 0, 'groupingid': 0,
            'completion': 2,                            # achèvement automatique
-           'completiongradeitemnumber': None, 'completionpassgrade': 0, 'completionview': 0, 'completionexpected': 0,
+           'completiongradeitemnumber': 0 if appli else None,   # appli : achevée quand l'élève a reçu une note
+           'completionpassgrade': 0, 'completionview': 0, 'completionexpected': 0,
            'availability': None, 'showdescription': 0, 'downloadcontent': 1, 'lang': None}, '  ')}  <tags>
   </tags>
 </module>'''

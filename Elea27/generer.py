@@ -10,6 +10,8 @@ Pour chaque application, écrit Elea27/<application>/ :
   - scorm/*.zip         un paquet SCORM par activité (mises à jour, méthode de secours) ;
   - PROCEDURE.md        import, vérifications, mise à jour.
 Le plan est lu dans l'application (const PLAN, SOM.init) : rien d'autre à décrire.
+Application mobile (outil/mobile.py : equations-physique-mobile) : une seule activité (toute l'application),
+un parcours par classe : <application>-2de.mbz, -1re.mbz, -tle.mbz.
 Python 3 et sa bibliothèque standard uniquement, aucune connexion nécessaire.
 Choix et réglages : Elea27/README.md.
 """
@@ -17,13 +19,16 @@ import sys
 from pathlib import Path
 
 sys.dont_write_bytecode = True                  # pas de __pycache__ dans le dépôt
-from outil import mbz, paquet, plan, procedure  # noqa: E402
+from outil import mbz, mobile, paquet, plan, procedure  # noqa: E402
 
 ELEA = Path(__file__).resolve().parent
 DEPOT = ELEA.parent
 
 
 def generer(appli):
+    if appli in mobile.MOBILES:                      # application mobile : une activité, un parcours par classe
+        mobile.generer(DEPOT, ELEA, appli, mbz, procedure.ecrire_mobile)
+        return
     app = plan.lire_application(DEPOT, appli)
     sections, acts = plan.activites(app)
     communs, alertes = paquet.fichiers_communs(DEPOT, appli, ELEA / 'commun')
