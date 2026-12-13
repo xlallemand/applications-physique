@@ -431,7 +431,7 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
    et le domaine y trient les chapitres, les pastilles de niveau et de
    type sont cachées. L'onglet
    choisi est gardé dans le navigateur (CLE_CLASSE) ; première visite :
-   la première classe de PROGRESSIONS.
+   « Toutes les applications ».
 
    Pages de chaque application : assets/recherche-index.js (objet RECH,
    généré par docs/outils/index-recherche.py à partir des PLAN).
@@ -840,11 +840,11 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
 
   /* ---------- Tri : afficher / masquer ---------- */
   // prg : id de la classe choisie (onglet) ; '' : « Toutes les applications »
-  // Onglet gardé dans le navigateur ; première visite (ou classe disparue) : la première classe
+  // Onglet gardé dans le navigateur ; première visite (ou classe disparue) : « Toutes les applications » ('')
   const CLE_CLASSE = 'portail-classe';
   let memo = null;
   try { memo = localStorage.getItem(CLE_CLASSE); } catch (e) { /* navigateur sans stockage */ }
-  const prgDepart = memo === '' || PROGRESSIONS.some(p => p.id === memo) ? memo : (PROGRESSIONS[0] ? PROGRESSIONS[0].id : '');
+  const prgDepart = memo === '' || PROGRESSIONS.some(p => p.id === memo) ? memo : '';
   const filtre = { dom: new Set(), niv: new Set(), typ: new Set(), prg: prgDepart };
   let requete = '';
   const abonnes = [];
