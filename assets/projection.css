@@ -1,0 +1,20 @@
+/* ============================================================
+   Lisibilité en projection (vidéoprojecteur en classe)
+   Ne s'applique qu'aux pages marquées <html class="projection">
+   (liste choisie dans docs/projection/), sur ordinateur seulement :
+   le téléphone garde ses tailles.
+   - tous les textes en rem grossissent (taille de base 118 %) ;
+   - le panneau de réglages s'élargit pour suivre ;
+   - les figures dessinées en pixels utilisent PROJ.k() (assets/projection.js).
+   ============================================================ */
+@media (min-width: 900px) {
+  html.projection { font-size: 118%; }
+  /* panneau à onglets des pages « un écran » (cadre commun xx-sim-corps) */
+  html.projection [class*="-sim-corps"] { grid-template-columns: minmax(0, 1fr) 390px; }
+  /* bande d'informations au-dessus de la figure et messages sous la figure */
+  html.projection [class*="-sim-bande"] { font-size: 1.05rem; }
+  html.projection [class*="-sim-msg-in"] { font-size: 1rem; }
+  /* équations de la bande et valeurs sous la figure (classes xx-eqs, xx-valeurs du cadre commun) */
+  html.projection [class*="-sim-bande"] [class$="-eqs"], html.projection [class*="-sim-bas"] [class$="-valeurs"] { font-size: 1.05rem; }
+  html.projection [class*="-sim-panneau"] [class$="-valeurs"] { font-size: 1rem; }
+}

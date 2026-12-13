@@ -101,8 +101,9 @@
       // mesurée qu'une fois en place tout ce qui l'entoure, dont la hauteur peut changer)
       const g = $f('graphe'), w = g.clientWidth || 280;
       $f('predo').innerHTML = FAB.predo({ pKa: k.pKa, esp: k.esp, pH: E.pH, noms: E.montrer ? null : k.pKa.map(() => '?'), aligne: w });
-      const hh = g.clientHeight || 120;
-      g.innerHTML = FAB.distrib({ pKa: k.pKa, xmin: 0, xmax: 14, pH: E.pH, w, h: hh, aligne: true, pasY: hh < 170 ? 25 : 10, aria: 'Diagramme de distribution du couple choisi' });
+      // projection (assets/projection.js) : repère réduit de kp, textes et traits agrandis de kp
+      const kp = window.PROJ ? PROJ.k() : 1, hh = (g.clientHeight || 120) / kp;
+      g.innerHTML = FAB.distrib({ pKa: k.pKa, xmin: 0, xmax: 14, pH: E.pH, w: w / kp, h: hh, aligne: true, pasY: hh < 170 ? 25 : 10, aria: 'Diagramme de distribution du couple choisi' });
       zone.querySelector('[data-a="valeurs"]').innerHTML = E.montrer ? k.pKa.map((p, i) => `${PKA}${k.pKa.length > 1 ? '<sub>' + (i + 1) + '</sub>' : ''} = <b>${fmt(p, 1)}</b>`).join(' ; ')
         : `${PKA} à trouver : lis-le sur le diagramme de distribution (intersection des courbes).`;
       zone.querySelectorAll('[data-c]').forEach(b => b.setAttribute('aria-pressed', COUPLES[+b.dataset.c] === k ? 'true' : 'false'));

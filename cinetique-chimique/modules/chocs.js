@@ -259,9 +259,11 @@
 
     /* ---------- dessin ---------- */
     function taille(cv) {
-      const r = cv.parentNode.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
-      const w = Math.max(10, Math.round(r.width)), h = Math.max(10, Math.round(r.height));
-      if (cv.width !== w * dpr || cv.height !== h * dpr) { cv.width = w * dpr; cv.height = h * dpr; cv.style.width = w + 'px'; cv.style.height = h + 'px'; }
+      // projection (assets/projection.js) : repère réduit de kp, textes et traits agrandis de kp
+      const kp = window.PROJ ? PROJ.k() : 1;
+      const r = cv.parentNode.getBoundingClientRect(), dpr = (window.devicePixelRatio || 1) * kp;
+      const w = Math.max(10, Math.round(r.width / kp)), h = Math.max(10, Math.round(r.height / kp));
+      if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); cv.style.width = w * kp + 'px'; cv.style.height = h * kp + 'px'; }
       const ctx = cv.getContext('2d');
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       return { ctx, w, h };
@@ -277,7 +279,8 @@
       const X = x => ox + x * k, Y = y => oy + y * k;
       const disque = (x, y, r, coul, lettre) => {
         ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fillStyle = coul; ctx.fill();
-        if (lettre && r >= 7) { ctx.fillStyle = '#fff'; ctx.font = `700 ${Math.round(r * 1.1)}px ${CCH.POLICE}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(lettre, x, y + .5); }
+        // lettre si le rayon réel à l'écran (agrandi en projection) le permet
+        if (lettre && r * (window.PROJ ? PROJ.k() : 1) >= 7) { ctx.fillStyle = '#fff'; ctx.font = `700 ${Math.round(r * 1.1)}px ${CCH.POLICE}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(lettre, x, y + .5); }
       };
       ents.forEach(e => {
         const x = X(e.x), y = Y(e.y);

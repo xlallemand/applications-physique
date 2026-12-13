@@ -701,3 +701,8 @@ sub, sup { font-size: .7em; line-height: 0; }
 .cch-lc-mes { padding: 8px 0; border-bottom: 1px solid var(--line); }
 .cch-lc-mes:last-of-type { border-bottom: none; }
 .cch-classif { margin: 4px 0 6px; }
+
+/* projection en classe (pages <html class="projection">, assets/projection.css) */
+@media (min-width: 900px) {
+  html.projection .cch-ch-leg { font-size: 1rem; }
+}

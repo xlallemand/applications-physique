@@ -650,3 +650,14 @@ sub, sup { font-size: .7em; line-height: 0; }
   .crc-p { font-size: .8rem; line-height: 1.32; }
   .crc-champs { font-size: .8rem; }
 }
+
+/* projection en classe (pages <html class="projection">, assets/projection.css) :
+   schéma du simulateur RC (assets/montage.css) — textes et traits plus gros */
+@media (min-width: 900px) {
+  html.projection .crc-rc-ms .ms-lettre, html.projection .crc-rc-ms .ms-signe { font-size: 15px; }
+  html.projection .crc-rc-ms .ms-valeur, html.projection .crc-rc-ms .ms-nom { font-size: 12.5px; }
+  html.projection .crc-rc-ms .ms-voie { font-size: 12px; }
+  html.projection .crc-rc-ms .ms-com { font-size: 9px; }
+  html.projection .crc-rc-ms .ms-ind { font-size: 10px; }
+  html.projection .crc-rc-ms .ms-trait, html.projection .crc-rc-ms .ms-fil { stroke-width: 2.2; }
+}

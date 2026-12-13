@@ -59,7 +59,9 @@
     const c = () => ZOOMS[st.zoom];
 
     function geom() {
-      const W = Math.max(200, fig.clientWidth), H = Math.max(150, fig.clientHeight);
+      // projection (assets/projection.js) : repère réduit de k, cases et textes agrandis de k
+      const k = window.PROJ ? PROJ.k() : 1;
+      const W = Math.max(200, fig.clientWidth / k), H = Math.max(150, fig.clientHeight / k);
       const mg = 30, mb = 22;
       return { W, H, mg, mb, nc: (W - mg) / c(), nr: (H - mb) / c() };
     }

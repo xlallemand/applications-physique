@@ -453,3 +453,10 @@ sub, sup { font-size: .7em; line-height: 0; }
   .rc-sim .rc-ad-cmd { flex-wrap: nowrap; gap: 6px; }
   .rc-sim .rc-ad-cmd button { min-height: 40px; padding: 6px 10px; font-size: .85rem; }
 }
+
+/* projection en classe (pages <html class="projection">, assets/projection.css) :
+   schéma de la dilution (assets/dilution.css) agrandi d'un bloc */
+@media (min-width: 900px) {
+  html.projection .dil-schema { zoom: 1.2; }
+  html.projection .dil-formule { zoom: 1.4; }
+}

@@ -407,7 +407,9 @@ const DR = (function () {
     }
     let geom = null;
     function dessinerGraphe() {
-      const W = svgz.clientWidth, H = svgz.clientHeight;
+      // projection (assets/projection.js) : repère réduit de k, donc textes et traits agrandis de k
+      const k = window.PROJ ? PROJ.k() : 1;
+      const W = svgz.clientWidth / k, H = svgz.clientHeight / k;
       if (W < 40 || H < 40) return;
       const tel = C.tel();
       const m = { g: tel ? 40 : 48, d: 14, h: 20, b: tel ? 34 : 38 };
@@ -474,12 +476,12 @@ const DR = (function () {
         const v = st.vue === 'N' ? st.N[st.sel] : st.A[st.sel];
         s += `<path class="dr-sel" d="M${X(st.sel)} ${m.h}V${H - m.b}"/><circle class="dr-sel-p" cx="${X(st.vue === 'N' ? st.sel : st.sel - 0.5)}" cy="${Y(v)}" r="4"/>`;
       }
-      svgz.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${st.vue === 'N' ? 'Nombre de noyaux restants en fonction du temps' : 'Activité : désintégrations par seconde en fonction du temps'}">${s}</svg>`;
+      svgz.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W * k}" height="${H * k}" role="img" aria-label="${st.vue === 'N' ? 'Nombre de noyaux restants en fonction du temps' : 'Activité : désintégrations par seconde en fonction du temps'}">${s}</svg>`;
     }
     // toucher le graphique : valeurs au point le plus proche
     svgz.addEventListener('pointerdown', ev => {
       if (!geom) return;
-      const r = svgz.getBoundingClientRect(), x = ev.clientX - r.left;
+      const r = svgz.getBoundingClientRect(), x = (ev.clientX - r.left) * geom.W / r.width;
       const t = Math.round((x - geom.m.g) / (geom.W - geom.m.g - geom.m.d) * geom.xMax);
       if (t < 0 || t > st.t) { st.sel = null; C.message(''); dessinerGraphe(); return; }
       st.sel = st.vue === 'A' ? Math.max(1, t) : t;

@@ -69,7 +69,9 @@
     /* ---------- Dessin ---------- */
     let geo = null;
     function dessiner() {
-      const m = modele(), r = c.fig.getBoundingClientRect(), W = Math.max(240, r.width), H = Math.max(150, r.height);
+      // projection (assets/projection.js) : repère réduit de k, textes et traits agrandis de k
+      const k = window.PROJ ? PROJ.k() : 1;
+      const m = modele(), r = c.fig.getBoundingClientRect(), W = Math.max(240, r.width / k), H = Math.max(150, r.height / k);
       const cb = CIBLES[st.cible];
       let X = Math.max(m.vx * m.tc, cb && st.astre === 'terre' ? cb.x + 1 : 0, 1), Y = Math.max(st.h + (m.vy > 0 ? m.vy * m.vy / (2 * m.G) : 0), cb && st.astre === 'terre' ? cb.y + .5 : 0, 1);
       const mg = { g: 40, d: 18, h: 16, b: 30 };

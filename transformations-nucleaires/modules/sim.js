@@ -151,7 +151,8 @@
     return e;
   }
   function glisser(cont, choisir) {
-    const pt = ev => { const r = cont.getBoundingClientRect(); return { x: ev.clientX - r.left, y: ev.clientY - r.top }; };
+    // coordonnées dans le repère de la figure (dessinée agrandie de k en projection, assets/projection.js)
+    const pt = ev => { const r = cont.getBoundingClientRect(), k = window.PROJ ? PROJ.k() : 1; return { x: (ev.clientX - r.left) / k, y: (ev.clientY - r.top) / k }; };
     cont.addEventListener('pointerdown', ev => {
       const h = choisir(pt(ev));
       if (!h) return;

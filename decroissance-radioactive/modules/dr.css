@@ -214,3 +214,10 @@ body { margin: 0; }
   .dr-question { font-size: .8rem; padding: 6px 8px; }
   .dr-modele { font-size: .76rem; }
 }
+
+/* projection en classe (pages <html class="projection">, assets/projection.css) */
+@media (min-width: 900px) {
+  html.projection .dr-compteurs { font-size: 1.2rem; }
+  html.projection .dr-leg { font-size: .92rem; }
+  html.projection .dr-leg i { width: 15px; height: 15px; }
+}

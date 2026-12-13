@@ -146,7 +146,9 @@ const DP = (function () {
 
   // --- périodicité spatiale : y(x) de E (x = 0) à λ après R (x = D + λ) ---
   function dessinerEspace() {
-    const W = zEsp.clientWidth, H = zEsp.clientHeight;
+    // projection (assets/projection.js) : repère réduit de k, textes et traits agrandis de k
+    const k = window.PROJ ? PROJ.k() : 1;
+    const W = zEsp.clientWidth / k, H = zEsp.clientHeight / k;
     if (!W || !H) return;
     const m = { g: 64, d: 52, h: 30, b: 26 };
     const pw = W - m.g - m.d, ph = H - m.h - m.b, Lm = L();
@@ -217,7 +219,8 @@ const DP = (function () {
 
   // --- périodicité temporelle : signal reçu par R en fonction de t ---
   function dessinerTemps() {
-    const W = zTps.clientWidth, H = zTps.clientHeight;
+    const k = window.PROJ ? PROJ.k() : 1;             // projection : voir dessinerEspace
+    const W = zTps.clientWidth / k, H = zTps.clientHeight / k;
     if (!W || !H) return;
     const m = { g: 64, d: 56, h: 30, b: 26 };
     const pw = W - m.g - m.d, ph = H - m.h - m.b;

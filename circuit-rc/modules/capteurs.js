@@ -225,9 +225,11 @@
     /* ---------- dessins ---------- */
     let geo = null;
     function dessiner() {
-      const W = C_.fig.clientWidth, H = C_.fig.clientHeight;
+      // projection (assets/projection.js) : repère réduit de k, textes et traits agrandis de k
+      const k = window.PROJ ? PROJ.k() : 1;
+      const W = C_.fig.clientWidth / k, H = C_.fig.clientHeight / k;
       if (!W || !H) return;
-      const large = W >= 600, g = grandeurs();
+      const large = W * k >= 600, g = grandeurs();
       // zone du capteur et zone des graphiques
       const zc = large ? { x: 0, y: 0, w: W * .5, h: H } : { x: 0, y: 0, w: W, h: H * .56 };
       const zg = large ? { x: W * .52, y: 0, w: W * .48, h: H } : { x: 0, y: H * .58, w: W, h: H * .42 };
@@ -267,7 +269,7 @@
     }
     // cuve : deux plaques verticales, liquide sur la hauteur x
     function dessinCuve(z, g) {
-      const hC = Math.min(z.h - 50, 420), wC = Math.min(z.w - 120, hC * .75), x0 = z.x + Math.max(100, (z.w - wC) / 2 + 30), y0 = z.y + (z.h - hC) / 2 + 6;
+      const hC = Math.min(z.h - 70, 420), wC = Math.min(z.w - 120, hC * .75), x0 = z.x + Math.max(100, (z.w - wC) / 2 + 30), y0 = z.y + (z.h - hC) / 2 + 6;
       const yl = y0 + hC * (1 - st.x / CUVE.H), cx = x0 + wC / 2, ep = 10, gap = Math.max(26, wC * .16);
       geo.cuve = { x0, y0, wC, hC };
       let s = `<rect x="${f1(x0)}" y="${f1(yl)}" width="${f1(wC)}" height="${f1(y0 + hC - yl)}" fill="${COUL.liquide}" opacity=".75"/>`;

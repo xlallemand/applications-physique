@@ -78,7 +78,9 @@
 
     /* ---------- Dessin ---------- */
     function dessiner() {
-      const m = modele(), r = c.fig.getBoundingClientRect(), W = Math.max(240, r.width), H = Math.max(150, r.height);
+      // projection (assets/projection.js) : repère réduit de k, textes et traits agrandis de k
+      const k = window.PROJ ? PROJ.k() : 1;
+      const m = modele(), r = c.fig.getBoundingClientRect(), W = Math.max(240, r.width / k), H = Math.max(150, r.height / k);
       const Xw = m.l * 1.45, Zw = m.L * 1.5, mg = 26;
       const s = Math.min((W - 2 * mg) / Xw, (H - 2 * mg) / Zw);
       const x0 = mg + 14, zc = H / 2, px = x => x0 + x * s, pz = z => zc - z * s;

@@ -314,3 +314,12 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ph-choix button small { font-size: .78em; font-weight: 600; color: var(--ink-2); }
 .ph-choix button.juste small, .ph-choix button.faux small { color: inherit; }
 .ph-partie-zone .atm-comp { max-width: 560px; }
+
+/* projection en classe (pages <html class="projection">, assets/projection.css) :
+   textes des dessins de l'atome et des cases (assets/atome.css), dessinés réduits, agrandis */
+@media (min-width: 900px) {
+  html.projection .atm-couche-nom { font-size: 21px; }
+  html.projection .atm-case-nom { font-size: 21px; }
+  html.projection .atm-case-nb { font-size: 22px; }
+  html.projection .atm-k-couche { font-size: 20px; }
+}

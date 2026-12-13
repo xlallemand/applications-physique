@@ -440,3 +440,12 @@ sub, sup { font-size: .7em; line-height: 0; }
 /* écriture scientifique : l'exposant, placé plus haut que le champ, ne recouvre pas le texte de la question */
 .ph-valeur-sci { padding-top: 20px; }
 .tab-lw-flp { fill: var(--accent); stroke: none; }
+
+/* projection en classe (pages <html class="projection">, assets/projection.css) :
+   petits textes des cartes d'espèces agrandis */
+@media (min-width: 900px) {
+  html.projection .tab-esp-nom { font-size: 17px; }
+  html.projection .tab-q small { font-size: 13px; }
+  html.projection .tab-q b { font-size: 30px; line-height: 31px; }
+  html.projection .tab-esp-f { font-size: 20px; }
+}

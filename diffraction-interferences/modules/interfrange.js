@@ -103,8 +103,9 @@
     let S = null, geo = null;
     function geometrie() {
       const W = C.fig.clientWidth, H = C.fig.clientHeight, tel = W < 560;
-      const t = tel ? 0.8 : 1;
-      const lw = tel ? 34 : 52, fw = tel ? 30 : 44, cAB = tel ? 30 : 40, cLab = vue() === 'rais' ? (tel ? 92 : 124) : 4;
+      // t : échelle des textes et des traits (agrandie en projection, assets/projection.js)
+      const t = (tel ? 0.8 : 1) * (window.PROJ ? PROJ.k() : 1);
+      const lw = tel ? 34 : 52, fw = tel ? 30 : 44, cAB = tel ? 30 : 40, cLab = vue() === 'rais' ? (tel ? 92 : 124 * t) : 4;
       const xLab = W - 4 - cLab, xAB = xLab - cAB, xS0 = xAB - fw, xE = xS0 - (tel ? 20 : 28);
       const yT = 24 * t + 6, yB = H - 30 * t - 8, yc = (yT + yB) / 2;
       let is;

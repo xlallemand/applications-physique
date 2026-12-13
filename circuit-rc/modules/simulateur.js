@@ -263,7 +263,9 @@
     let G = null;                                                   // géométrie du graphique (pour le doigt)
     function dessiner() {
       dessinerSur();
-      const box = $('gr'), W = box.clientWidth, H = box.clientHeight;
+      // projection (assets/projection.js) : repère réduit de k, textes et traits agrandis de k
+      const k = window.PROJ ? PROJ.k() : 1;
+      const box = $('gr'), W = box.clientWidth / k, H = box.clientHeight / k;
       if (!W || !H || !acq) return;
       const a = acq, fen = a.fen, Emax = Math.max(a.E, fantome ? fantome.E : 0);
       const pasY = Emax <= 3 ? .5 : Emax <= 6 ? 1 : 2, yMax = Math.ceil(Emax * 1.12 / pasY) * pasY;

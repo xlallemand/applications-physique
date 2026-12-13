@@ -792,3 +792,9 @@ sub, sup { font-size: .7em; line-height: 0; }
 .tn-segre-act:empty { display: none; }
 .tn-segre-act .tn-segre-des { min-height: 44px; padding: 6px 14px; }
 .tn-figure.tn-fig-max { max-width: 480px; margin: 0 auto; }                 /* figure à ne pas trop agrandir sur grand écran */
+
+/* projection en classe (pages <html class="projection">, assets/projection.css) */
+@media (min-width: 900px) {
+  /* diagramme de Segré agrandi : la mini-carte reste à droite de l'axe Z */
+  html.projection .tn-segre-carte { left: 52px; }
+}

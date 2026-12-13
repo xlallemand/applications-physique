@@ -127,13 +127,15 @@
     const ctx = cv.getContext('2d');
     pret = true;
     let W = 0, H = 0, dpr = 1, police = 'sans-serif', K = 1;
+    let kp = 1;                                         // projection (assets/projection.js) : dessin agrandi de kp
     const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
     let FOND = '#fff', PAPIER = '#eee';
     function taille() {
       const r = C.fig.getBoundingClientRect();
-      W = Math.max(50, r.width); H = Math.max(50, r.height); dpr = Math.min(2, window.devicePixelRatio || 1);
+      kp = window.PROJ ? PROJ.k() : 1;
+      W = Math.max(50, r.width / kp); H = Math.max(50, r.height / kp); dpr = Math.min(2, window.devicePixelRatio || 1) * kp;
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-      cv.style.width = W + 'px'; cv.style.height = H + 'px';
+      cv.style.width = W * kp + 'px'; cv.style.height = H * kp + 'px';
       police = getComputedStyle(document.body).fontFamily || 'sans-serif';
       FOND = css('--sheet') || FOND; PAPIER = css('--paper-2') || PAPIER;
       K = W / LX;
@@ -333,7 +335,7 @@
     /* ---------- Glisser les observateurs ---------- */
     let prise = null;
     cv.addEventListener('pointerdown', e => {
-      const r = cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+      const r = cv.getBoundingClientRect(), px = (e.clientX - r.left) / kp, py = (e.clientY - r.top) / kp;
       let best = null, dmin = 34;
       for (const n of ['A', 'B']) { const d = Math.hypot(X(obs[n].x) - px, Y(obs[n].y) - py); if (d < dmin) { dmin = d; best = n; } }
       if (!best) return;
@@ -341,7 +343,7 @@
     });
     cv.addEventListener('pointermove', e => {
       if (!prise) return;
-      const r = cv.getBoundingClientRect(), m = monde(e.clientX - r.left, e.clientY - r.top);
+      const r = cv.getBoundingClientRect(), m = monde((e.clientX - r.left) / kp, (e.clientY - r.top) / kp);
       const ymax = H / 2 / K - 8;
       obs[prise].x = Math.max(5, Math.min(LX - 5, m.x));
       obs[prise].y = Math.max(-ymax, Math.min(ymax, m.y));
