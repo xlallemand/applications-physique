@@ -28,7 +28,7 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
 /* ---------- Bandeau d'accueil (image en parallaxe) ---------- */
 .plx { position: relative; overflow: hidden; }
 .plx canvas { position: absolute; left: 0; width: 100%; display: block; will-change: transform; }
-.hero { height: clamp(420px, 66vh, 640px); display: flex; flex-direction: column; background: var(--paper); }
+.hero { height: clamp(250px, 34vh, 320px); display: flex; flex-direction: column; background: var(--paper); }
 .hero::after {
   /* voile pour garantir la lisibilité du titre */
   content: ''; position: absolute; inset: 0; pointer-events: none;
@@ -38,15 +38,16 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
 }
 .hero > .wrap { position: relative; z-index: 1; width: 100%; }
 .hero-nav { display: flex; align-items: center; height: 72px; }
-.hero-texte { margin-top: auto; padding-bottom: clamp(60px, 9vh, 96px); }
-.hero h1 { margin: 0; font-size: clamp(3rem, 9vw, 6.6rem); line-height: .92; letter-spacing: -.05em; font-weight: 800; color: var(--ink); }
-.hero .lead { margin: 18px 0 0; font-size: clamp(1.02rem, 2vw, 1.25rem); color: var(--ink-2); max-width: 32ch; }
+.hero-texte { margin-top: auto; padding-bottom: 52px; }
+.hero h1 { margin: 0; font-size: clamp(2.4rem, 6vw, 4.4rem); line-height: .92; letter-spacing: -.05em; font-weight: 800; color: var(--ink); }
+.hero .lead { margin: 10px 0 0; font-size: clamp(1.02rem, 2vw, 1.25rem); color: var(--ink-2); }
 .legende { position: absolute; z-index: 1; right: 16px; bottom: 40px; margin: 0; font-size: .78rem; color: var(--ink-3); }
 @media (max-width: 760px) {
-  /* téléphone : image moins haute pour que la liste arrive vite */
-  .hero { height: clamp(300px, 46svh, 380px); }
+  /* téléphone : image moins haute pour que les onglets de classe arrivent vite */
+  .hero { height: 190px; }
   .hero-nav { height: 60px; }
-  .hero-texte { padding-bottom: 48px; }
+  .hero-texte { padding-bottom: 40px; }
+  .hero .lead { display: none; }
   .legende { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .plx canvas { transform: none !important; } }
@@ -118,6 +119,45 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
     /* en descendant dans la liste, les pastilles se cachent (la recherche reste) ; elles reviennent dès qu'on remonte */
     .tri.replie .tri-g { display: none; }
     .tri.replie .rch { padding-bottom: 10px; }
+  }
+
+  /* ---------- Explication des deux usages (au-dessus des onglets) ---------- */
+  .intro { padding-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 32px; }
+  .intro p { margin: 0; color: var(--ink-2); font-size: .95rem; }
+  .intro b { color: var(--ink); }
+
+  /* ---------- Onglets façon trieur : une classe (PROGRESSIONS), puis « Toutes les applications » ----------
+     Les onglets sont posés sur un trait foncé ; l'onglet choisi, de la même couleur, fait corps avec lui. */
+  .onglets-w { padding-top: 16px; }
+  .onglets { display: flex; align-items: flex-end; gap: 6px; border-bottom: 3px solid var(--ink); overflow-x: auto; scrollbar-width: none; }
+  .onglets::-webkit-scrollbar { display: none; }
+  .onglet { flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 10px 22px 10px;
+    border: 1.5px solid var(--paper-3); border-bottom: none; border-radius: 16px 16px 0 0; background: var(--paper); color: var(--ink);
+    font-family: var(--font-sans); text-align: left; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+    transition: background .15s, border-color .15s, color .15s, padding .15s; }
+  .onglet b { font-size: 1.15rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
+  .onglet small { font-size: .78rem; font-weight: 600; color: var(--ink-2); }
+  .onglet:hover { background: var(--paper-2); border-color: var(--ink-3); }
+  /* onglet choisi : plus haut, de la couleur du trait */
+  .onglet[aria-selected="true"] { padding-top: 16px; background: var(--ink); border-color: var(--ink); color: var(--sheet); }
+  .onglet[aria-selected="true"] small { color: color-mix(in srgb, var(--sheet) 75%, transparent); }
+  .onglet:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .onglet.tout { margin-left: auto; }
+  /* onglet d'une classe : seul le tri par domaine reste (niveau et type appartiennent à « Toutes les applications ») */
+  .tri.classe-on #g-niv, .tri.classe-on #g-typ { display: none; }
+  @media (max-width: 760px) {
+    .intro { grid-template-columns: 1fr; padding-top: 18px; }
+    .intro p { font-size: .88rem; }
+    /* téléphone : les onglets se partagent la largeur, le texte passe à la ligne */
+    .onglets-w { padding-top: 10px; }
+    .onglets { gap: 4px; }
+    .onglet { flex: 1 1 0; min-width: 0; padding: 7px 10px 8px; border-radius: 12px 12px 0 0; }
+    .onglet[aria-selected="true"] { padding-top: 11px; }
+    .onglet b { font-size: .95rem; }
+    .onglet small { font-size: .7rem; line-height: 1.3; }
+    .onglet.tout { margin-left: 0; }
+    /* en descendant dans la liste, les onglets se cachent aussi */
+    .tri.replie .onglets-w { display: none; }
   }
 
   /* ---------- Recherche ---------- */
@@ -258,6 +298,9 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
   .prg-fl { width: 48px; text-align: right; }
   .prg-fl .app-f { display: inline-grid; }
   .prg tr.ch:hover .app-f, .prg-carte.ch:hover .app-f { background: var(--c); color: #fff; }
+  /* intertitre « Outils mathématiques » à la fin du tableau et des cartes */
+  .prg tr.prg-sec td { padding: 14px 12px 0; background: transparent; font-size: .68rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); }
+  p.prg-sec { margin: 10px 4px 0; font-size: .68rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); }
   /* chapitre à venir : grisé, sans lien */
   .prg tr.venir td { background: transparent; box-shadow: inset 0 1px 0 var(--line), inset 0 -1px 0 var(--line); color: var(--ink-3); }
   .prg tr.venir td:first-child { box-shadow: inset 1px 1px 0 var(--line), inset 0 -1px 0 var(--line); }
@@ -305,8 +348,8 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
     </div>
   </nav></div>
   <div class="wrap hero-texte">
-    <h1>Physique<br>Chimie</h1>
-    <p class="lead">Applications d'entraînement, niveau lycée, de la seconde à la terminale.</p>
+    <h1>Physique Chimie</h1>
+    <p class="lead">Applications d'entraînement, de la seconde à la terminale.</p>
   </div>
   <p class="legende">Traces de particules chargées dans une chambre à bulles.</p>
 </header>
@@ -315,8 +358,14 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
 <main class="feuille">
   <!-- carte du jour, seulement quand des flashcards sont à réviser (assets/revisions.js) -->
   <div class="wrap rev-portail" id="rev-portail" hidden></div>
-  <!-- barre collée en haut : recherche (assets/recherche-index.js), puis pastilles de tri -->
+  <!-- explication des deux usages de la page -->
+  <div class="wrap intro">
+    <p><b>Choisis ta classe</b> : tes chapitres dans l'ordre du cours, avec ton avancement. C'est le moyen le plus simple d'accéder à tes cours.</p>
+    <p><b>Toutes les applications</b> : recherche et tri parmi toutes les applications, simulateurs et fiches, toutes classes confondues.</p>
+  </div>
+  <!-- barre collée en haut : onglets de classe, recherche (assets/recherche-index.js), puis pastilles de tri -->
   <div class="tri" id="tri">
+    <div class="wrap onglets-w"><div class="onglets" id="onglets" role="tablist" aria-label="Classe"></div></div>
     <div class="wrap rch" id="rch">
       <div class="rch-champ">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
@@ -330,7 +379,6 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
       <div class="groupe" role="group" aria-label="Domaine" id="g-dom"></div>
       <div class="groupe" role="group" aria-label="Niveau" id="g-niv"></div>
       <div class="groupe" role="group" aria-label="Type" id="g-typ"></div>
-      <div class="groupe" role="group" aria-label="Progression" id="g-prg"></div>
       <div class="compteur" id="compteur" aria-live="polite"></div>
     </div>
   </div>
@@ -354,11 +402,13 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
                  Application mobile (applications entières marquées mobile: true dans APPS)
    ACC.CATS      libellé de chaque type de page (simulateur, animation, atelier, activite, cours, exercices, fiche)
    ACC.IDEES     idées de recherche proposées quand le champ est vide
-   ACC.PROGRESSIONS  chapitres de chaque niveau dans l'ordre (pastilles Progression : Tle spé, Tle STI2D)
+   ACC.PROGRESSIONS  chapitres de chaque niveau dans l'ordre (un onglet de classe par niveau : Tle spé, Tle STI2D…)
    ACC.filtre    état du tri : { dom: Set, niv: Set, typ: Set, prg: id ou '' } (ensemble vide = tout afficher)
-   ACC.basculer(groupe, id)   ajoute / retire une étiquette du tri (prg : une seule progression à la fois)
-   ACC.toutAfficher(groupe)   vide le tri d'un groupe (ou tout, recherche comprise)
-   ACC.chercher(texte)        change le texte cherché ; ACC.requete() le rend
+   ACC.basculer(groupe, id)   ajoute / retire une étiquette du tri (dom, niv, typ)
+   ACC.classe(id)             choisit l'onglet : id de PROGRESSIONS, ou '' pour « Toutes les applications »
+                              (le domaine et la recherche sont gardés)
+   ACC.toutAfficher(groupe)   vide le tri d'un groupe (ou tout, recherche comprise ; l'onglet reste)
+   ACC.chercher(texte)        change le texte cherché (dans l'onglet choisi) ; ACC.requete() le rend
    ACC.visible(app)           l'application passe-t-elle le tri par domaine et niveau ?
    ACC.rangees()              résultats repliés (voir plus bas), avec leur score de recherche ;
                               une ligne « application » porte aussi ses modules et pages qui répondent
@@ -375,9 +425,13 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
    est affiché ; choisir une étiquette ne garde que les applications qui
    la portent, en choisir d'autres les ajoute. Les groupes (domaine,
    niveau, type) et la recherche se combinent.
-   Progression (une seule à la fois) : la liste devient le tableau des
-   chapitres du niveau ; le niveau et le type sont alors ignorés
-   (pastilles grisées), le domaine et la recherche restent actifs.
+   Onglets : chaque classe de PROGRESSIONS a son onglet, puis « Toutes
+   les applications ». Onglet d'une classe : la liste devient le tableau
+   des chapitres du niveau (puis ses outils mathématiques) ; la recherche
+   et le domaine y trient les chapitres, les pastilles de niveau et de
+   type sont cachées. L'onglet
+   choisi est gardé dans le navigateur (CLE_CLASSE) ; première visite :
+   « Toutes les applications ».
 
    Pages de chaque application : assets/recherche-index.js (objet RECH,
    généré par docs/outils/index-recherche.py à partir des PLAN).
@@ -413,9 +467,10 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
 
   const APPS = [
     // ---- Physique ----
-    { titre: 'Désintégration radioactive', dom: 'physique', niv: ['spe'], dossier: 'decroissance-radioactive',
-      desc: 'Simulation interactive de la loi de décroissance radioactive.',
-      mots: ['demi-vie', 'noyaux radioactifs', 'N(t)', 'exponentielle', 'hasard'] },
+    { titre: 'Désintégration radioactive', dom: 'physique', niv: ['spe', 'sti'], dossier: 'decroissance-radioactive',
+      desc: "Simulateur : désintégrations noyau par noyau, caractère aléatoire, N(t) = N₀e^(−λt), demi-vie, activité.",
+      mots: ['désintégration', 'radioactivité', 'aléatoire', 'hasard', 'probabilité', 'noyau', 'noyaux radioactifs', 'demi-vie', 't1/2', 'constante radioactive', 'λ', 'ln 2 / λ',
+        'exponentielle', 'N(t)', 'N0 e^(−λt)', 'loi de décroissance', 'activité', 'A = λN', 'becquerel', 'Bq', 'dés', 'lancer de dés', 'simulation', 'tirage', 'carbone 14', 'modélisation', 'moindres carrés'] },
     { titre: 'Chapitre 1 : Énergie et puissance', dom: 'physique', niv: ['sti'], dossier: 'energie-puissance',
       desc: 'Rendement, puissance moyenne et instantanée, énergie et aire sous la courbe.',
       mots: ['rendement', 'watt', 'joule', 'kWh', 'wattheure', 'STEP', 'diagramme énergétique', 'chaîne énergétique'] },
@@ -521,6 +576,14 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
     { titre: 'Mouvement des satellites et des planètes', dom: 'physique', niv: ['spe'], dossier: 'satellites-planetes',
       desc: "Repère de Frenet, gravitation, vitesse et période d'un satellite, géostationnaire, lois de Kepler.",
       mots: ['satellite', 'planète', 'orbite', 'orbite circulaire', 'gravitation universelle', 'G', 'constante de gravitation', 'Frenet', 'repère de Frenet', 'accélération normale', 'v²/r', 'mouvement circulaire uniforme', 'période de révolution', 'vitesse orbitale', 'masse d\'un astre', 'géostationnaire', 'Kepler', 'lois de Kepler', 'ellipse', 'foyer', 'loi des orbites', 'loi des aires', 'loi des périodes', 'demi-grand axe', 'T²/a³', 'troisième loi de Kepler', 'référentiel géocentrique', 'référentiel héliocentrique', 'ISS', 'Lune', 'exoplanète', 'transit'] },
+    { titre: 'Circuit RC', dom: 'physique', niv: ['spe'], dossier: 'circuit-rc',
+      desc: "Condensateur, q = Cu, capteurs capacitifs, équation différentielle, charge et décharge, temps caractéristique τ = RC.",
+      mots: ['condensateur', 'capacité', 'farad', 'armature', 'charge', 'i = dq/dt', 'i = C du/dt', 'q = Cu', 'convention récepteur', 'convention générateur', 'loi des mailles', 'loi des nœuds', 'équation différentielle', 'exponentielle', 'constante de temps', 'temps caractéristique', 'tau', 'τ = RC', '63 %', '37 %', '5τ', 'tangente à l\'origine', 'asymptote', 'régime transitoire', 'régime permanent', 'permanent', 'décharge', 'circuit RC', 'capteur capacitif', 'écran tactile', 'microcontrôleur', 'airbag'] },
+    { titre: 'Transformations nucléaires', dom: 'physique', niv: ['spe'], dossier: 'transformations-nucleaires',
+      desc: "Diagramme (N, Z), désintégrations α, β⁻, β⁺, γ, loi de décroissance, demi-vie, datation, radioprotection.",
+      mots: ['noyau', 'nucléon', 'proton', 'neutron', 'isotope', 'Segré', 'diagramme (N, Z)', 'vallée de stabilité', 'radioactivité', 'alpha', 'α', 'bêta', 'β−', 'β+', 'positon', 'électron', 'gamma', 'γ', 'conservation', 'lois de conservation', 'fission', 'fusion',
+        'équation différentielle', 'N0 e^(−λt)', 'exponentielle', 'constante radioactive', 'λ', 'activité', 'becquerel', 'Bq', 'demi-vie', 't1/2', 'ln 2 / λ', 'carbone 14', 'datation', 'uranium', 'plomb',
+        'scintigraphie', 'iode 131', 'radiothérapie', 'curiethérapie', 'Becquerel', 'Marie Curie', 'irradiation', 'contamination', 'sievert', 'Sv', 'ALARA', 'radioprotection'] },
     { titre: "Mouvements d'un fluide", dom: 'physique', niv: ['spe'], dossier: 'mecanique-fluides',
       desc: "Force pressante, poussée d'Archimède, débit volumique, relation de Bernoulli, effet Venturi, statique des fluides.",
       mots: ['pression', 'pascal', 'force pressante', 'poussée d\'Archimède', 'Archimède', 'fluide déplacé', 'flotter', 'couler', 'volume immergé', 'débit volumique', 'conservation du débit', 'section', 'vitesse d\'écoulement', 'Bernoulli', 'ligne de courant', 'fluide parfait', 'incompressible', 'régime permanent', 'Venturi', 'portance', 'aile d\'avion', 'pulvérisateur', 'trompe à eau', 'Torricelli', 'vidange', 'hydrostatique', 'statique des fluides', 'baromètre', 'tube de Pitot', 'montgolfière'] },
@@ -570,6 +633,13 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
       mots: ['acide fort', 'base forte', 'acide faible', 'base faible', 'équilibre', 'équilibre chimique', '⇄', 'taux d\'avancement', 'xf', 'avancement final', 'constante d\'acidité', 'Ka', 'pKa',
         'Ke', 'produit ionique', '10^-14', 'prédominance', 'distribution', 'pH = pKa + log', 'indicateur coloré', 'zone de virage', 'BBT', 'hélianthine', 'solution tampon',
         'acide aminé', 'acide α-aminé', 'zwitterion', 'second degré', 'discriminant', 'acide sulfurique', 'soude', 'H3O+', 'HO-'] },
+    { titre: 'Cinétique chimique', dom: 'chimie', niv: ['spe'], dossier: 'cinetique-chimique',
+      desc: "Suivi temporel, facteurs cinétiques, catalyse, temps de demi-réaction, vitesses volumiques, ordre 1, mécanismes et flèches courbes.",
+      mots: ['réaction lente', 'réaction rapide', 'suivi temporel', 'capteur', 'absorbance', 'Beer-Lambert', 'conductivité', 'Kohlrausch', 'pression', 'facteur cinétique', 'température', 'concentration', 'solvant', 'trempe', 'chocs efficaces',
+        'catalyseur', 'catalyse', 'catalyse homogène', 'catalyse hétérogène', 'catalyse enzymatique', 'enzyme', 'sélectivité', 't1/2', 'temps de demi-réaction', 'demi-réaction',
+        'vitesse volumique', 'vitesse volumique d\'apparition', 'vitesse volumique de disparition', 'tangente', 'coefficient directeur', 'loi de vitesse', 'ordre 1', 'constante de vitesse', 'k',
+        'équation différentielle', 'ln', 'exponentielle', 'ln 2 / k', 'mécanisme réactionnel', 'acte élémentaire', 'intermédiaire réactionnel', 'flèche courbe', 'doublet',
+        'doublet non liant', 'site donneur', 'site accepteur', 'électronégativité', 'δ+', 'δ−', 'charge partielle', 'carbocation', 'SN1'] },
     { titre: 'Oxydoréduction', dom: 'chimie', niv: ['1re', 'spe'], dossier: 'oxydoreduction-spe',
       desc: "Équilibrer les demi-équations avec H₂O, H⁺ et e⁻, puis écrire les réactions d'oxydoréduction.",
       mots: ['demi-équation', 'oxydant', 'réducteur', 'électrons', 'H⁺', 'milieu acide', 'couple'] },
@@ -644,10 +714,13 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
   // Idées de recherche (champ vide)
   const IDEES = ['simulateur', 'demi-vie', 'oscilloscope', 'tableau d\'avancement', 'conversions', 'pH'];
 
-  /* ---------- Progressions : chapitres d'un niveau, dans l'ordre (pastilles Progression) ----------
+  /* ---------- Progressions : chapitres d'un niveau, dans l'ordre (onglets de classe) ----------
      SIMULATEURS : simulateurs du dépôt situés dans d'autres applications, liés à un chapitre
        id → { nom (libellé du lien), lien (chemin depuis la racine) }
-     PROGRESSIONS : un niveau par pastille { id, nom, court, chapitres }
+     PROGRESSIONS : un niveau par onglet { id, nom, court, chapitres }, dans l'ordre des onglets ;
+       une nouvelle entrée (1re STI2D…) fait apparaître son onglet, rien d'autre à écrire ;
+       les outils mathématiques du niveau (APPS de domaine maths qui portent ce niveau) sont
+       ajoutés tout seuls à la fin, sous l'intertitre « Outils mathématiques » (outil: true)
        chapitre = { titre, app, dom, sims, hors }
          titre : titre du chapitre (affiché dans le tableau)
          app   : dossier de l'application du chapitre (son avancement, sa description, le lien de la ligne) ;
@@ -672,34 +745,11 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
     'pile': { nom: "Schéma d'une pile", lien: 'pile/index.html' },
     'banc-optique': { nom: "Banc d'optique", lien: 'banc-optique/index.html' },
     'modele-oeil': { nom: "Modèle de l'œil", lien: 'modele-oeil/index.html' },
-    'chromatographie': { nom: 'Chromatographie sur couche mince', lien: 'chromatographie/index.html' }
+    'chromatographie': { nom: 'Chromatographie sur couche mince', lien: 'chromatographie/index.html' },
+    'spectres-etoiles': { nom: 'Spectres et étoiles', lien: 'spectres-etoiles/index.html' },
+    'carte-grandeurs': { nom: 'Carte des grandeurs (rappels de chimie, Tle spé)', lien: 'rappels-chimie/modules/module_1_carte.html' }
   };
   const PROGRESSIONS = [
-    { id: 'spe', nom: 'Terminale spécialité', court: 'Tle spé', chapitres: [
-      { titre: 'Rappels de chimie', app: 'rappels-chimie', sims: ['lewis', 'equilibrer-reactions'] },
-      { titre: 'Nomenclature', app: 'nomenclature' },
-      { titre: "Méthodes physiques d'analyse d'un système chimique", app: 'analyse-physique' },
-      { titre: 'Transformations acide-base', app: 'transformations-acide-base' },
-      { titre: 'Cinématique', app: 'cinematique' },
-      { titre: 'Dosage par titrage', app: 'titrages', sims: ['titrage-ph', 'titrage-conductimetrique'] },
-      { titre: 'Forces et mouvement (lois de Newton)', app: 'lois-newton', sims: ['bilan-forces'] },
-      { titre: 'Mouvement dans un champ uniforme', app: 'champ-uniforme' },
-      { titre: 'Énergie, travail', app: 'energie-travail', sims: ['travail-force'] },
-      { titre: 'Force des acides et des bases', app: 'force-acides-bases' },
-      { titre: 'Ondes sonores', app: 'ondes-doppler', sims: ['double-periodicite', 'audiogramme', 'oscilloscope'] },
-      { titre: 'Diffraction, interférences', app: 'diffraction-interferences' },
-      { titre: 'Mouvements des satellites et des planètes', app: 'satellites-planetes' },
-      { titre: 'Circuit RC', dom: 'physique', sims: ['oscilloscope', 'montage-electrique'] },
-      { titre: 'Cinétique chimique', dom: 'chimie' },
-      { titre: 'Transformations nucléaires', dom: 'physique', sims: ['decroissance-radioactive'] },
-      { titre: 'Thermodynamique', dom: 'physique' },
-      { titre: 'Équilibre chimique et piles', dom: 'chimie', sims: ['oxydoreduction-spe', 'pile'] },
-      { titre: 'Lunette astronomique', dom: 'physique', sims: ['banc-optique', 'modele-oeil'] },
-      { titre: "Mouvements d'un fluide (mécanique des fluides)", app: 'mecanique-fluides' },
-      { titre: 'Synthèse organique', dom: 'chimie', sims: ['chromatographie'] },
-      { titre: 'Photons', dom: 'physique' },
-      { titre: "Électrolyse (forcer le sens d'évolution d'un système)", dom: 'chimie', sims: ['oxydoreduction-spe'] }
-    ] },
     { id: 'sti', nom: 'Terminale STI2D', court: 'Tle STI2D', chapitres: [
       { titre: 'Énergie et puissance', app: 'energie-puissance', sims: ['oscilloscope'] },
       { titre: 'Piles et accumulateurs', app: 'piles-accumulateurs' },
@@ -721,13 +771,66 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
       { titre: "Spectre d'un signal périodique", app: 'spectre-signal', sims: ['oscilloscope'] },
       { titre: 'Ondes sonores', app: 'ondes-sonores', sims: ['audiogramme', 'double-periodicite'] },
       { titre: 'Ondes électromagnétiques', app: 'ondes-electromagnetiques' }
+    ] },
+    { id: 'spe', nom: 'Terminale spécialité', court: 'Tle spé', chapitres: [
+      { titre: 'Rappels de chimie', app: 'rappels-chimie', sims: ['lewis', 'equilibrer-reactions'] },
+      { titre: 'Nomenclature', app: 'nomenclature' },
+      { titre: "Méthodes physiques d'analyse d'un système chimique", app: 'analyse-physique' },
+      { titre: 'Transformations acide-base', app: 'transformations-acide-base' },
+      { titre: 'Cinématique', app: 'cinematique' },
+      { titre: 'Dosage par titrage', app: 'titrages', sims: ['titrage-ph', 'titrage-conductimetrique'] },
+      { titre: 'Forces et mouvement (lois de Newton)', app: 'lois-newton', sims: ['bilan-forces'] },
+      { titre: 'Mouvement dans un champ uniforme', app: 'champ-uniforme' },
+      { titre: 'Énergie, travail', app: 'energie-travail', sims: ['travail-force'] },
+      { titre: 'Force des acides et des bases', app: 'force-acides-bases' },
+      { titre: 'Ondes sonores', app: 'ondes-doppler', sims: ['double-periodicite', 'audiogramme', 'oscilloscope'] },
+      { titre: 'Diffraction, interférences', app: 'diffraction-interferences' },
+      { titre: 'Mouvements des satellites et des planètes', app: 'satellites-planetes' },
+      { titre: 'Circuit RC', app: 'circuit-rc', sims: ['oscilloscope', 'montage-electrique'] },
+      { titre: 'Cinétique chimique', app: 'cinetique-chimique' },
+      { titre: 'Transformations nucléaires', app: 'transformations-nucleaires', sims: ['decroissance-radioactive'] },
+      { titre: 'Thermodynamique', dom: 'physique' },
+      { titre: 'Équilibre chimique et piles', dom: 'chimie', sims: ['oxydoreduction-spe', 'pile'] },
+      { titre: 'Lunette astronomique', dom: 'physique', sims: ['banc-optique', 'modele-oeil'] },
+      { titre: "Mouvements d'un fluide (mécanique des fluides)", app: 'mecanique-fluides' },
+      { titre: 'Synthèse organique', dom: 'chimie', sims: ['chromatographie'] },
+      { titre: 'Photons', dom: 'physique' },
+      { titre: "Électrolyse (forcer le sens d'évolution d'un système)", dom: 'chimie', sims: ['oxydoreduction-spe'] }
+    ] },
+    // Première spécialité : chapitres du programme où une application ou un simulateur existe déjà
+    { id: '1re', nom: 'Première spécialité', court: '1re spé', chapitres: [
+      { titre: 'Quantité de matière', dom: 'chimie', sims: ['carte-grandeurs'] },
+      { titre: 'Oxydoréduction', app: 'oxydoreduction-spe' },
+      { titre: "Suivi de l'évolution d'un système (avancement)", app: 'avancement-reaction', sims: ['equilibrer-reactions'] },
+      { titre: 'Structure des entités organiques', app: 'nomenclature-1re' },
+      { titre: "Mouvement d'un système (somme des forces et variation de la vitesse)", app: 'forces-vitesse', sims: ['bilan-forces'] },
+      { titre: "Travail d'une force, énergie mécanique", app: 'travail-force' },
+      { titre: 'Ondes mécaniques', dom: 'physique', sims: ['audiogramme', 'oscilloscope'] },
+      { titre: 'Images et couleurs', dom: 'physique', sims: ['banc-optique', 'modele-oeil'] }
+    ] },
+    // Seconde : ordre et titres des chapitres du dépôt Cours-2nde
+    { id: '2de', nom: 'Seconde', court: '2de', chapitres: [
+      { titre: 'Corps purs et mélanges', dom: 'chimie', sims: ['chromatographie'] },
+      { titre: 'Signaux sonores', app: 'periode-frequence', sims: ['oscilloscope', 'audiogramme'] },
+      { titre: 'Atomes et ions', app: 'atome-ions' },
+      { titre: 'Entités plus stables', app: 'classification-periodique', sims: ['lewis'] },
+      { titre: 'Lumière', app: 'refraction', sims: ['spectres-etoiles'] },
+      { titre: 'Lentilles minces convergentes', app: 'lentilles', sims: ['banc-optique', 'modele-oeil'] },
+      { titre: 'Description des mouvements', dom: 'physique' },
+      { titre: 'Forces', app: 'bilan-forces' },
+      { titre: 'Solutions aqueuses', dom: 'chimie' },
+      { titre: 'Mole et transformation chimique', app: 'avancement-reaction', sims: ['equilibrer-reactions'] },
+      { titre: 'Électricité', app: 'montage-electrique', sims: ['oscilloscope'] },
+      { titre: 'Synthèse', dom: 'chimie', sims: ['chromatographie'] }
     ] }
   ];
-  // Numéro de chaque chapitre (null : hors numérotation), application et domaine
+  // Outils mathématiques du niveau à la fin ; numéro de chaque chapitre (null : hors numérotation), application et domaine
   PROGRESSIONS.forEach(P => {
+    APPS.filter(a => a.dom === 'maths' && a.niv.includes(P.id))
+      .forEach(a => P.chapitres.push({ titre: a.titre, app: a.dossier, outil: true }));
     let n = 0;
     P.chapitres.forEach(c => {
-      c.n = c.hors ? null : ++n;
+      c.n = c.hors || c.outil ? null : ++n;
       c.a = c.app ? APPS.find(a => a.dossier === c.app) : null;
       if (c.app && !c.a) console.warn('Progression ' + P.id + ' : application inconnue', c.app);
       c.dom = c.a ? c.a.dom : c.dom;
@@ -736,15 +839,18 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
   });
 
   /* ---------- Tri : afficher / masquer ---------- */
-  // prg : id de la progression choisie ('' : aucune) ; une seule à la fois
-  const filtre = { dom: new Set(), niv: new Set(), typ: new Set(), prg: '' };
+  // prg : id de la classe choisie (onglet) ; '' : « Toutes les applications »
+  // Onglet gardé dans le navigateur ; première visite (ou classe disparue) : « Toutes les applications » ('')
+  const CLE_CLASSE = 'portail-classe';
+  let memo = null;
+  try { memo = localStorage.getItem(CLE_CLASSE); } catch (e) { /* navigateur sans stockage */ }
+  const prgDepart = memo === '' || PROGRESSIONS.some(p => p.id === memo) ? memo : '';
+  const filtre = { dom: new Set(), niv: new Set(), typ: new Set(), prg: prgDepart };
   let requete = '';
   const abonnes = [];
   const prevenir = () => abonnes.forEach(fn => fn());
 
   function basculer(groupe, id) {
-    // progression : une seule à la fois, un second appui la retire
-    if (groupe === 'prg') { filtre.prg = filtre.prg === id ? '' : id; prevenir(); return; }
     const s = filtre[groupe];
     if (s.has(id)) s.delete(id); else s.add(id);
     // toutes les étiquettes choisies = aucune : on revient à « Tous »
@@ -756,10 +862,20 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
   function toutAfficher(groupe) {
     if (groupe === 'prg') filtre.prg = '';
     else if (groupe) filtre[groupe].clear();
-    else { filtre.dom.clear(); filtre.niv.clear(); filtre.typ.clear(); filtre.prg = ''; requete = ''; }
+    else { filtre.dom.clear(); filtre.niv.clear(); filtre.typ.clear(); requete = ''; }
     prevenir();
   }
-  function chercher(texte) { requete = texte; prevenir(); }
+  // Onglet choisi : le domaine et la recherche sont gardés (on compare « ma classe » et « tout »)
+  function classe(id) {
+    filtre.prg = id;
+    try { localStorage.setItem(CLE_CLASSE, id); } catch (e) { /* rien */ }
+    prevenir();
+  }
+  // La recherche porte sur l'onglet choisi : chapitres de la classe, ou toutes les applications
+  function chercher(texte) {
+    requete = texte;
+    prevenir();
+  }
   // Progression choisie (objet de PROGRESSIONS) ou null
   const progression = () => PROGRESSIONS.find(p => p.id === filtre.prg) || null;
   function visible(app) {
@@ -772,7 +888,7 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
   }
   // Une étiquette est « allumée » quand elle est choisie ; « Tous » quand le groupe est vide
   const choisi = (groupe, id) => filtre[groupe].has(id);
-  const actif = () => filtre.dom.size > 0 || filtre.niv.size > 0 || filtre.typ.size > 0 || !!filtre.prg || mots().length > 0;
+  const actif = () => filtre.dom.size > 0 || filtre.niv.size > 0 || filtre.typ.size > 0 || mots().length > 0;
 
   /* ---------- Recherche : texte sans accents ni indices (H₃O⁺ → h3o+), découpé en mots ---------- */
   const norm = s => (s || '').normalize('NFKD').toLowerCase().replace(/[̀-ͯ]/g, '')
@@ -892,7 +1008,7 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
     const P = progression();
     if (!P) return [];
     const ms = mots();
-    // domaines choisis qui ont des chapitres (outils maths, choisi avant, est ignoré)
+    // domaines choisis qui ont des chapitres (un domaine absent du niveau est ignoré)
     const doms = [...filtre.dom].filter(d => P.chapitres.some(c => c.dom === d));
     return P.chapitres.filter(c => {
       if (doms.length && !doms.includes(c.dom)) return false;
@@ -1052,7 +1168,7 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
   }
 
   window.ACC = {
-    DOMAINES, NIVEAUX, APPS, TYPES, CATS, IDEES, PROGRESSIONS, filtre, basculer, toutAfficher, chercher, visible, choisi, actif,
+    DOMAINES, NIVEAUX, APPS, TYPES, CATS, IDEES, PROGRESSIONS, filtre, basculer, classe, toutAfficher, chercher, visible, choisi, actif,
     rangees, progression, chapitres, mots, norm, requete: () => requete,
     surChangement: fn => abonnes.push(fn),
     chambre, parallaxe, domaine, niveau, fleche, pluriel, etiquettes
@@ -1061,14 +1177,15 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
 </script>
 <script>
 /* ============================================================
-   Portail — affichage : pastilles, recherche (suggestions), liste
+   Portail — affichage : onglets, pastilles, recherche (suggestions), liste
+   - onglets de classe (PROGRESSIONS) et « Toutes les applications »
    - pastilles Domaine, Niveau, Type (Manipuler, Fiches)
    - champ de recherche : idées quand il est vide, suggestions pendant
      la frappe (flèches, Entrée, Échap), la liste suit la recherche
    - liste regroupée par domaine : ligne « application », ou carte de
      l'application avec ses modules / pages retenus (ACC.rangees)
-   - barre collée en haut ; sur téléphone, les pastilles se cachent
-     quand on descend dans la liste et reviennent quand on remonte
+   - barre collée en haut ; sur téléphone, les onglets et les pastilles
+     se cachent quand on descend dans la liste et reviennent quand on remonte
    ============================================================ */
 (function () {
   'use strict';
@@ -1077,7 +1194,7 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
 
   /* ---------- Pastilles de tri ---------- */
   function pastilles() {
-    // progression choisie : niveau, type et domaines sans chapitre (outils maths) sont ignorés, pastilles grisées
+    // progression choisie : niveau et type sont ignorés (pastilles cachées), un domaine sans chapitre est grisé
     const P = ACC.progression();
     const off = P ? ' disabled' : '';
     const offDom = d => P && !P.chapitres.some(c => c.dom === d) ? ' disabled' : '';
@@ -1094,11 +1211,34 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
       `<button type="button" class="puce" data-g="typ" data-id="" aria-pressed="${!ACC.filtre.typ.size}"${off}>Tous</button>` +
       TYPES.map((t, i) => (i ? '<span class="sep" aria-hidden="true"></span>' : '') +
         `<button type="button" class="puce" data-g="typ" data-id="${t.id}" aria-pressed="${ACC.choisi('typ', t.id)}" title="${t.titre || t.cats.map(c => CATS[c]).join(', ')}"${off}><span class="ic" aria-hidden="true">${t.ic}</span>${t.nom}</button>`).join('');
-    // Progression : un seul niveau à la fois (un second appui le retire)
-    document.getElementById('g-prg').innerHTML =
-      '<span class="groupe-lab">Progression</span>' +
-      ACC.PROGRESSIONS.map(p => `<button type="button" class="puce" data-g="prg" data-id="${p.id}" aria-pressed="${ACC.filtre.prg === p.id}" title="Progression : ${p.nom}">${p.court}</button>`).join('');
   }
+
+  /* ---------- Onglets : une classe par entrée de PROGRESSIONS, puis « Toutes les applications » ----------
+     Sous chaque classe : chapitres disponibles et avancement global (somme des x/y de ses applications). */
+  function bilan(P) {
+    let fait = 0, tot = 0;
+    P.chapitres.forEach(c => {
+      if (c.outil) return;                 // avancement des chapitres seulement
+      const av = c.a && window.AV && AV.avancement(c.app);
+      if (av) { fait += av.fait; tot += av.total; }
+    });
+    return { dispo: P.chapitres.filter(c => c.a && !c.hors && !c.outil).length, pc: tot ? Math.round(100 * fait / tot) : 0 };
+  }
+  function onglets() {
+    const prg = ACC.filtre.prg;
+    document.getElementById('onglets').innerHTML = ACC.PROGRESSIONS.map(P => {
+      const b = bilan(P);
+      return `<button type="button" class="onglet" role="tab" data-classe="${P.id}" aria-selected="${prg === P.id}" title="${P.nom}">` +
+        `<b>${P.court}</b><small>${ACC.pluriel(b.dispo, 'chapitre')} · ${b.pc} % fait</small></button>`;
+    }).join('') +
+      `<button type="button" class="onglet tout" role="tab" data-classe="" aria-selected="${!prg}"><b>Toutes les applications</b><small>${APPS.length} applications</small></button>`;
+    // onglet d'une classe : seules les pastilles de domaine restent
+    document.getElementById('tri').classList.toggle('classe-on', !!prg);
+  }
+  document.getElementById('onglets').addEventListener('click', e => {
+    const o = e.target.closest('[data-classe]');
+    if (o && o.dataset.classe !== ACC.filtre.prg) ACC.classe(o.dataset.classe);
+  });
   document.getElementById('tri').addEventListener('click', e => {
     const b = e.target.closest('button[data-g], button[data-tout]');
     if (!b) return;
@@ -1180,22 +1320,26 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
   const liensSims = c => c.sims.map(s => `<a class="prg-sim" href="./${s.lien}" target="_blank" rel="noopener" title="${esc(s.nom)} (nouvelle fenêtre)"><span aria-hidden="true">▸</span>${surligner(s.nom)}</a>`).join('');
   function tableauProgression(P) {
     const cs = ACC.chapitres();
-    const dispo = P.chapitres.filter(c => c.a && !c.hors).length, total = P.chapitres.filter(c => !c.hors).length;
+    const dispo = P.chapitres.filter(c => c.a && !c.hors && !c.outil).length, total = P.chapitres.filter(c => !c.hors && !c.outil).length;
+    // intertitre avant le premier outil mathématique gardé
+    const premierOutil = cs.find(c => c.outil);
     const dom = c => ACC.domaine(c.dom).court;
     const lignes = cs.map(c => {
-      const num = c.n === null ? '<td class="prg-num hors">Rappels</td>' : `<td class="prg-num">${c.n}</td>`;
+      const num = c.outil ? '<td class="prg-num hors"></td>' : c.n === null ? '<td class="prg-num hors">Rappels</td>' : `<td class="prg-num">${c.n}</td>`;
+      const sec = c === premierOutil ? '<tr class="prg-sec"><td colspan="6">Outils mathématiques</td></tr>' : '';
       if (!c.a) return `<tr class="venir d-${c.dom}">${num}<td class="prg-tit"><b>${surligner(c.titre)}</b></td><td><span class="prg-dom">${dom(c)}</span></td>` +
         `<td><span class="prg-venir">à venir</span></td><td><div class="prg-sims">${liensSims(c)}</div></td><td class="prg-fl"></td></tr>`;
-      return `<tr class="ch d-${c.dom}" data-href="${lienApp(c.a)}">${num}<td class="prg-tit"><a href="${lienApp(c.a)}">${surligner(c.titre)}</a><small>${surligner(c.a.desc)}</small></td>` +
+      return sec + `<tr class="ch d-${c.dom}" data-href="${lienApp(c.a)}">${num}<td class="prg-tit"><a href="${lienApp(c.a)}">${surligner(c.titre)}</a><small>${surligner(c.a.desc)}</small></td>` +
         `<td><span class="prg-dom">${dom(c)}</span></td><td>${etatAvancement(c)}</td>` +
         `<td><div class="prg-sims">${liensSims(c) || '<span class="prg-aucun" aria-label="aucun">—</span>'}</div></td><td class="prg-fl"><span class="app-f">${ACC.fleche}</span></td></tr>`;
     }).join('');
     const cartes = cs.map(c => {
       const n = c.n === null ? 'R' : c.n;
+      const sec = c === premierOutil ? '<p class="prg-sec">Outils mathématiques</p>' : '';
       const sims = c.sims.length ? `<div class="prg-sims">${liensSims(c)}</div>` : '';
       if (!c.a) return `<div class="prg-carte venir d-${c.dom}"><div class="prg-carte-h"><span class="prg-carte-n">${n}</span>` +
         `<div class="prg-tit"><b>${surligner(c.titre)}</b></div><span class="prg-venir">à venir</span></div>${sims}</div>`;
-      return `<div class="prg-carte ch d-${c.dom}" data-href="${lienApp(c.a)}"><div class="prg-carte-h"><span class="prg-carte-n">${n}</span>` +
+      return sec + `<div class="prg-carte ch d-${c.dom}" data-href="${lienApp(c.a)}"><div class="prg-carte-h">${c.outil ? '' : `<span class="prg-carte-n">${n}</span>`}` +
         `<div class="prg-tit"><a href="${lienApp(c.a)}">${surligner(c.titre)}</a><small>${surligner(c.a.desc)}</small></div>${etatAvancement(c)}</div>${sims}</div>`;
     }).join('');
     document.getElementById('liste').innerHTML = `
@@ -1204,12 +1348,18 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
       (cs.length ? `
       <table class="prg"><thead><tr><th>N°</th><th>Chapitre</th><th>Domaine</th><th>Avancement</th><th>Liens annexes</th><th aria-label="Ouvrir"></th></tr></thead><tbody>${lignes}</tbody></table>
       <div class="prg-cartes">${cartes}</div>`
-      : `<div class="vide"><p>${ACC.mots().length ? 'Aucun chapitre pour cette recherche.' : 'Aucun chapitre pour ce choix.'}</p><button type="button" class="btn-small" id="vider">Tout afficher</button></div>`);
+      : `<div class="vide"><p>${ACC.mots().length ? 'Aucun chapitre de ta classe pour cette recherche.' : 'Aucun chapitre pour ce choix.'}</p>` +
+        (ACC.mots().length ? '<button type="button" class="btn-small" id="partout">Chercher dans toutes les applications</button> ' : '') +
+        '<button type="button" class="btn-small" id="vider">Tout afficher</button></div>');
     const v = document.getElementById('vider');
     if (v) v.onclick = () => ACC.toutAfficher();
+    const pt = document.getElementById('partout');
+    if (pt) pt.onclick = () => ACC.classe('');
+    // compteur : « Tout afficher » seulement quand un domaine ou une recherche trie les chapitres
+    const trie = ACC.filtre.dom.size > 0 || ACC.mots().length > 0;
     const c = document.getElementById('compteur');
-    c.classList.add('trie');
-    c.innerHTML = `<span>${ACC.pluriel(cs.length, 'chapitre')}</span><button type="button" class="btn-small" data-tout="1">Tout afficher</button>`;
+    c.classList.toggle('trie', trie);
+    c.innerHTML = `<span>${ACC.pluriel(cs.length, 'ligne')}</span>` + (trie ? '<button type="button" class="btn-small" data-tout="1">Tout afficher</button>' : '');
   }
   // Ligne ou carte d'un chapitre : un appui n'importe où ouvre l'application (sauf sur un lien de simulateur)
   document.getElementById('liste').addEventListener('click', e => {
@@ -1289,12 +1439,20 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
           }
           return `<a class="sug d-${a.dom}${i === sel ? ' sel' : ''}" role="option" aria-selected="${i === sel}" id="sug-${i}" href="${href}">` +
             `<span class="sug-ic" aria-hidden="true">${ic}</span><span class="sug-c"><b>${surligner(t)}</b><small>${surligner(sous)}</small></span></a>`;
-        }).join('') + (rs.length > sugg.length ? `<button type="button" class="sug sug-tout" data-voir="1">Voir les ${rs.length} résultats dans la liste</button>` : '');
+        }).join('') + voirTout(rs);
     }
     boite.innerHTML = h;
     boite.hidden = false;
     champ.setAttribute('aria-expanded', 'true');
     if (sel >= 0) champ.setAttribute('aria-activedescendant', 'sug-' + sel); else champ.removeAttribute('aria-activedescendant');
+  }
+  // Bouton « Voir les … dans la liste » : chapitres trouvés (onglet d'une classe) ou résultats
+  function voirTout(rs) {
+    if (ACC.progression()) {
+      const n = ACC.chapitres().length;
+      return n ? `<button type="button" class="sug sug-tout" data-voir="1">Voir ${n > 1 ? 'les ' : ''}${ACC.pluriel(n, 'ligne')} trouvée${n > 1 ? 's' : ''} dans le tableau</button>` : '';
+    }
+    return rs.length > sugg.length ? `<button type="button" class="sug sug-tout" data-voir="1">Voir les ${rs.length} résultats dans la liste</button>` : '';
   }
   // Entrée sans suggestion choisie, ou « Voir les … résultats » : on referme et on montre la liste
   function voirListe() {
@@ -1337,9 +1495,14 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
   function majChamp() {
     if (champ.value !== ACC.requete()) champ.value = ACC.requete();
     effacer.hidden = !champ.value;
+    // le champ dit où porte la recherche
+    const P = ACC.progression();
+    const court = matchMedia('(max-width: 760px)').matches;      // téléphone : texte plus court, sans coupure
+    champ.placeholder = P ? (court ? `Cherche dans ${P.court}…` : `Cherche dans les chapitres de ${P.court}…`)
+      : (court ? 'Cherche dans tout…' : 'Cherche dans toutes les applications : notion, chapitre, simulateur…');
   }
 
-  function maj() { pastilles(); majChamp(); liste(); }
+  function maj() { onglets(); pastilles(); majChamp(); liste(); }
   ACC.surChangement(() => {
     // après un tri ou une recherche, on ramène le haut de la liste sous la barre si on l'avait dépassé
     const tri = document.getElementById('tri');
@@ -1349,22 +1512,22 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
   });
   maj();
   // avancement à jour après une reprise de progression (assets/progression.js)
-  ACC.rafraichir = liste;
+  ACC.rafraichir = () => { onglets(); liste(); };
   // retour arrière depuis une application : la page revient du cache, l'avancement a pu changer
-  addEventListener('pageshow', e => { if (e.persisted) { fermer(); liste(); } });
+  addEventListener('pageshow', e => { if (e.persisted) { fermer(); onglets(); liste(); } });
 
   /* ---------- Barre collée en haut ----------
      - elle perd ses coins arrondis quand elle est collée ;
-     - téléphone : les pastilles se cachent quand on descend dans la liste
-       et reviennent dès qu'on remonte ; la recherche reste. La hauteur
-       retirée est rendue en marge sous la barre : la liste ne saute pas. */
-  const tri = document.getElementById('tri'), triG = document.getElementById('tri-g');
+     - téléphone : les onglets et les pastilles se cachent quand on descend
+       dans la liste et reviennent dès qu'on remonte ; la recherche reste.
+       La hauteur retirée est rendue en marge sous la barre : la liste ne saute pas. */
+  const tri = document.getElementById('tri');
   const telephone = matchMedia('(max-width: 760px)');
   let replie = false, dernierY = scrollY;
   function replier(oui) {
     if (oui === replie) return;
     replie = oui;
-    if (oui) { tri.style.marginBottom = triG.offsetHeight + 'px'; tri.classList.add('replie'); }
+    if (oui) { const h = tri.offsetHeight; tri.classList.add('replie'); tri.style.marginBottom = (h - tri.offsetHeight) + 'px'; }
     else { tri.classList.remove('replie'); tri.style.marginBottom = ''; }
   }
   function defiler() {

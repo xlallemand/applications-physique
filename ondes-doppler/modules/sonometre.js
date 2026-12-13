@@ -76,14 +76,16 @@
     let W = 600, H = 300;
     function taille() {
       const r = fig.getBoundingClientRect();
-      W = Math.max(200, r.width); H = Math.max(140, r.height);
+      // projection (assets/projection.js) : repère réduit de k, textes et traits agrandis de k
+      const k = window.PROJ ? PROJ.k() : 1;
+      W = Math.max(200, r.width / k); H = Math.max(140, r.height / k);
       dessiner();
     }
     if (window.ResizeObserver) new ResizeObserver(taille).observe(fig); else addEventListener('resize', taille);
 
     function dessiner() {
       const m = mesure(), fl = OD.fl, txt = OD.txt, f1 = OD.f1, COUL = OD.COUL;
-      const tel = W < 520, t = tel ? 11 : 13;
+      const tel = W * (window.PROJ ? PROJ.k() : 1) < 520, t = tel ? 11 : 13;   // largeur réelle à l'écran (projection)
       const hBarre = tel ? 58 : 66, hScene = H - hBarre - 6;
       let s = '';
       // --- sources : grille de 4 colonnes au plus, 5 lignes au plus

@@ -349,3 +349,11 @@ button.cp-fant:focus-visible { outline: 2px solid var(--accent); outline-offset:
 .cp-classif { display: grid; grid-template-columns: 22px repeat(8, minmax(0, 40px)); gap: 3px; justify-content: start; margin-top: 10px; font-variant-numeric: tabular-nums; }
 .cp-classif-num { display: flex; align-items: center; justify-content: center; font-size: .78rem; font-weight: 700; color: var(--ink-2); }
 .cp-classif-c { display: flex; align-items: center; justify-content: center; height: 34px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--sheet); font-weight: 800; font-size: 1rem; }
+
+/* projection en classe (pages <html class="projection">, assets/projection.css) :
+   numéro atomique et configuration plus gros dans les cases */
+@media (min-width: 900px) {
+  html.projection .cp-z { font-size: calc(var(--cp-c) * .2); }
+  html.projection .cp-val { font-size: calc(var(--cp-c) * .2); }
+  html.projection .cp-tab-lig small { font-size: .8rem; }
+}

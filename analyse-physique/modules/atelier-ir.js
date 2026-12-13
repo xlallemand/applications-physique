@@ -116,7 +116,9 @@
     /* ---------- dessin du spectre ---------- */
     let geo = null;
     function dessiner() {
-      const W = Math.round(fig.clientWidth), H = Math.round(fig.clientHeight);
+      // projection (assets/projection.js) : repère réduit de k, textes et traits agrandis de k
+      const k = window.PROJ ? PROJ.k() : 1;
+      const W = Math.round(fig.clientWidth / k), H = Math.round(fig.clientHeight / k);
       if (!W || !H) return;
       const m = MOLS[st.sit.mol], e = E();
       const courbes = [];

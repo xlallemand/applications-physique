@@ -91,7 +91,9 @@
 
     /* ---------- géométrie de l'ellipse dans la figure ---------- */
     function geo() {
-      const W = C.fig.clientWidth, H = C.fig.clientHeight, k = W < 560 ? 0.85 : 1, q = Math.sqrt(1 - e * e);
+      // projection (assets/projection.js) : repère réduit de kp, textes et traits agrandis de kp
+      const kp = window.PROJ ? PROJ.k() : 1;
+      const W = C.fig.clientWidth / kp, H = C.fig.clientHeight / kp, k = W * kp < 560 ? 0.85 : 1, q = Math.sqrt(1 - e * e);
       const a = Math.min(0.42 * W, 0.4 * (H - 30) / q), b = a * q, cx = W / 2, cy = H / 2 + 10 * k;
       return { W, H, k, a, b, cx, cy, xF: cx - a * e, xF2: cx + a * e, X: E => cx - a * Math.cos(E), Y: E => cy - b * Math.sin(E) };
     }
@@ -212,7 +214,8 @@
       const tab = `<table class="ph-tableau sp-kep-tab"><thead><tr><th scope="col">${S.centre === 'Soleil' ? 'Planète' : 'Satellite'}</th><th scope="col">a (m)</th><th scope="col">T (jours)</th><th scope="col">${fr('T<sup>2</sup>', 'a<sup>3</sup>')} (s<sup>2</sup>·m<sup>−3</sup>)</th></tr></thead>
         <tbody>${lignes || `<tr><td colspan="4">Ajoute des ${S.centre === 'Soleil' ? 'planètes' : 'satellites'} avec le panneau (onglet Périodes).</td></tr>`}</tbody></table>`;
       C.fig.innerHTML = `<div class="sp-kep-per">${tab}<div class="sp-kep-graphe"></div></div>`;
-      const zg = C.fig.querySelector('.sp-kep-graphe'), Wg = zg.clientWidth, Hg = zg.clientHeight;
+      const kp = window.PROJ ? PROJ.k() : 1;          // projection : voir geo()
+      const zg = C.fig.querySelector('.sp-kep-graphe'), Wg = zg.clientWidth / kp, Hg = zg.clientHeight / kp;
       if (!Wg || !Hg) return;
       const gx = tel ? 44 : 56, d = 14, h = 22, bas = 40, X = x => gx + x / xmax * (Wg - gx - d), Y = y => Hg - bas - y / ymax * (Hg - bas - h);
       // graphique bas (téléphone, tableau des huit planètes) : graduations de l'axe vertical espacées d'au moins 16 px

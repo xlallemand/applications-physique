@@ -102,7 +102,8 @@
     const cv = C.fig.querySelector('canvas'), zs = C.fig.querySelector('.di-svg');
     let S = null, g = null;
     function geometrie() {
-      const W = C.fig.clientWidth, H = C.fig.clientHeight, tel = W < 560, t = tel ? 0.8 : 1;
+      // t : échelle des textes et des traits (agrandie en projection, assets/projection.js)
+      const W = C.fig.clientWidth, H = C.fig.clientHeight, tel = W < 560, t = (tel ? 0.8 : 1) * (window.PROJ ? PROJ.k() : 1);
       if (mode === 'eau') {
         const s = Math.min((W - 16) / 24, (H - 16) / 16);                 // px par cm (16 cm de haut au moins)
         return { W, H, tel, t, s, x0: 8 + 3 * s, yc: H / 2 };
@@ -284,7 +285,7 @@
       // trois bandes : S1 (1/4 de la hauteur), S2 (1/4), somme (1/2, car elle va jusqu'à 2 fois l'amplitude)
       const lignes = [['onde reçue de S₁', 0, 'var(--ink)', 1], ['onde reçue de S₂', ph, 'var(--accent)', 1], ['somme', null, 'var(--ink)', 2]];
       const q = H / 4, ycs = [q / 2, 1.5 * q, 3 * q], amp = q * 0.44;   // même échelle pour les trois courbes
-      const x0 = g.tel ? 64 : 150, n2 = nature(mode === 'eau' ? r + p.phi : r), xd = W - (g.tel ? 8 : 210), L = xd - x0 - 8, per = L / 2.2;
+      const x0 = g.tel ? 64 : 150 * t, n2 = nature(mode === 'eau' ? r + p.phi : r), xd = W - (g.tel ? 8 : 210 * t), L = xd - x0 - 8, per = L / 2.2;
       let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Graphique temporel en M : onde reçue de S1, onde reçue de S2 et leur somme">`;
       lignes.forEach(([n, pp, c, ep], j) => {
         const yc = ycs[j];

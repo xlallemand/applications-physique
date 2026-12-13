@@ -225,6 +225,7 @@
 .ms-trait { fill: none; stroke: var(--ink); stroke-width: 1.6; }
 .ms-trait.ms-fond { fill: var(--sheet); }
 .ms-trait.ms-fin { stroke-width: 1.2; }
+.ms-trait.ms-armature { stroke-width: 2.6; }   /* armatures du condensateur */
 .ms-pt { fill: var(--ink); }
 .ms-lettre { font-size: 12px; font-weight: 700; fill: var(--ink); }
 .ms-valeur { font-size: 9.5px; font-weight: 700; fill: var(--ink); }

@@ -178,7 +178,9 @@
     /* ---------- Dessin ---------- */
     let geo = null;
     function dessiner() {
-      const r = c.fig.getBoundingClientRect(), W = Math.max(260, r.width), H = Math.max(180, r.height);
+      // projection (assets/projection.js) : repère réduit de k, textes et traits agrandis de k
+      const k = window.PROJ ? PROJ.k() : 1;
+      const r = c.fig.getBoundingClientRect(), W = Math.max(260, r.width / k), H = Math.max(180, r.height / k);
       const avecGr = !c.tel() && H >= 330;
       const Hs = avecGr ? Math.round(H * .58) : H, Wb = Math.min(190, Math.max(130, W * .26)), Ws = W - Wb;
       let d = `<rect width="${W}" height="${H}" fill="#fff"/>`;

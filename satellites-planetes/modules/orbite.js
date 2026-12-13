@@ -138,9 +138,11 @@
     /* ---------- dessin ---------- */
     const etiq = (x, y, s, o) => txt(x, y, s, o).replace('<text ', `<text paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round" `);
     function dessiner() {
-      const W = C.fig.clientWidth, H = C.fig.clientHeight;
+      // projection (assets/projection.js) : repère réduit de kp, textes et traits agrandis de kp
+      const kp = window.PROJ ? PROJ.k() : 1;
+      const W = C.fig.clientWidth / kp, H = C.fig.clientHeight / kp;
       if (!W || !H) return;
-      const q = grandeurs(), tel = W < 560, k = tel ? 0.85 : 1, mn = Math.min(W, H);
+      const q = grandeurs(), tel = W * kp < 560, k = tel ? 0.85 : 1, mn = Math.min(W, H);
       const incl = orbite === 'incl' ? INCL : 0, terrestre = ref === 'terre' && astre === 'terre';
       const cx = W / 2, cy = H / 2 + (tel ? 6 : 10), Ro = 0.36 * mn, s = Ro / q.r;
       const Ra = Math.max(A().R * s, 7), [fond, bord] = FOND[astre];

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : questions — Circuit RC</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="crc.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/montage.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="crc.js"></script>
+<script src="../../assets/montage.js"></script>
+<script src="figures.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* ============================================================
+   Série du module 1 : 10 questions (valeurs tirées au hasard).
+   1. au hasard : I = Q / Δt, Q = I Δt, ou signe de i et sens du courant
+   2. convention d'un dipôle fléché (schéma MONTAGE)      3. puissance reçue ou fournie
+   4. loi d'Ohm                                           5. l'ordre à suivre (grille)
+   6. loi des mailles dans le circuit de charge (maille orientée)
+   7. circuit à deux mailles : loi des nœuds, puis loi de chaque maille
+   8. brancher un ampèremètre (trois schémas)             9. brancher un voltmètre (trois schémas)
+   10. brancher l'oscilloscope : toucher le dipôle sur le schéma (MONTAGE, onTouche)
+   ============================================================ */
+const { o, fq, fmt, cs, proche, fr, demo, hasard, uC, uR } = CRC;
+const nb = (q, label, valeur, unite, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, rel: .015, calc: true, signe: false, cs: 2 }, opts);
+
+function intensite() {
+  const [Q, s] = hasard([[12, 60], [0.50, 20], [30, 600], [4.5, 90]]), I = Q / s;
+  return { theme: 'Intensité en régime permanent', enonce: `<p>Une charge Q = ${fmt(Q)} C traverse une section d'un fil en ${s >= 60 ? fmt(s / 60) + ' min' : fmt(s) + ' s'}.</p>`,
+    parties: [nb('Calcule l\'intensité du courant, en ampères.', 'I =', I, 'A', {
+      diag: v => (s >= 60 && proche(v, Q / (s / 60), .02) ? 'Convertis la durée en secondes.' : proche(v, Q * s, .02) ? 'I = Q / Δt : on divise.' : 'I = Q / Δt, Δt en secondes.'),
+      solution: demo(['I = ' + fr('Q', 'Δt'), '= ' + fr(fmt(Q), fmt(s)), `= ${fmt(+I.toPrecision(3))} A`]) })] };
+}
+function charge() {
+  const [I, mn] = hasard([[0.15, 10], [2.0, 3], [0.020, 30], [1.2, 5]]), Q = I * mn * 60;
+  return { theme: 'Charge transportée', enonce: `<p>Un courant constant d'intensité I = ${fmt(I)} A circule pendant ${fmt(mn)} min.</p>`,
+    parties: [nb('Calcule la charge qui a traversé le circuit, en coulombs.', 'Q =', Q, 'C', {
+      diag: v => (proche(v, I * mn, .02) ? 'Convertis la durée en secondes : 1 min = 60 s.' : proche(v, I / (mn * 60), .02) ? 'Q = I × Δt : on multiplie.' : 'Q = I × Δt.'),
+      solution: demo([`Δt = ${fmt(mn)} × 60`, `= ${fmt(mn * 60)} s`, '> donc :', 'Q = I × Δt', `= ${fmt(I)} × ${fmt(mn * 60)}`, `= ${fmt(+Q.toPrecision(3))} C`]) })] };
+}
+function signe() {
+  const [v, fleche] = hasard([[-3.2, 'vers la droite'], [5.0, 'vers la gauche'], [-0.8, 'vers le haut'], [1.5, 'vers le bas']]);
+  const contraire = { 'vers la droite': 'vers la gauche', 'vers la gauche': 'vers la droite', 'vers le haut': 'vers le bas', 'vers le bas': 'vers le haut' };
+  const bonne = v < 0 ? 'c' : 'f';
+  return { theme: 'Intensité algébrique', parties: [fq.choix(`L'intensité i est fléchée ${fleche} sur un fil. On mesure i = ${fmt(v)} mA. Le courant circule :`,
+    [o('f', fleche), o('c', contraire[fleche])], bonne, { melanger: false,
+      indice: v < 0 ? 'i est négative : le courant circule dans le sens opposé à la flèche.' : 'i est positive : le courant circule dans le sens de la flèche.',
+      solution: `<p>i ${v < 0 ? '&lt; 0 : sens opposé à la flèche' : '&gt; 0 : sens de la flèche'}, donc ${v < 0 ? contraire[fleche] : fleche}.</p>` })] };
+}
+function convention() {
+  const [type, conv, gauche, nom] = hasard([['resistance', 'generateur', false, 'R'], ['condensateur', 'recepteur', false, 'C'], ['source', 'recepteur', true, 'G'], ['resistance', 'recepteur', true, 'R'], ['condensateur', 'generateur', true, 'C']]);
+  return { theme: 'Conventions', enonce: CRC.schema(CRC.dipole(type, conv, { gauche, nom }), { aria: 'Dipôle fléché' }),
+    parties: [fq.choix('Ce dipôle est fléché en convention :', [o('recepteur', 'récepteur'), o('generateur', 'générateur')], conv, { melanger: false,
+      indice: 'Récepteur : u et i de sens opposés ; générateur : u et i de même sens.',
+      solution: `<p>Flèches ${conv === 'recepteur' ? 'de sens opposés : convention récepteur' : 'de même sens : convention générateur'}.</p>` })] };
+}
+function puissance() {
+  const [conv, u, i] = hasard([['recepteur', 6.0, 0.20], ['generateur', 12, 0.50], ['recepteur', 4.5, -0.10], ['generateur', 9.0, -0.30]]);
+  const p = u * i, recoit = (conv === 'recepteur') === (p > 0);
+  return { theme: 'Puissance', enonce: `<p>Un dipôle est fléché en convention ${conv === 'recepteur' ? 'récepteur' : 'générateur'} ; u = ${cs(u, 2)} V et i = ${cs(i, 2)} A.</p>`,
+    parties: [nb('Calcule p = u × i, en watts (avec son signe).', 'p =', p, 'W', { signe: true, calc: false,
+      diag: v => (proche(v, -p, .02) ? 'Attention au signe de i.' : 'p = u × i.'), solution: demo(['p = u × i', `= ${cs(u, 2)} × ${cs(i, 2)}`, `= ${fmt(+p.toPrecision(3))} W`]) }),
+    fq.choix('Ce dipôle :', [o('r', 'reçoit de l\'énergie'), o('f', 'fournit de l\'énergie')], recoit ? 'r' : 'f', { melanger: false,
+      indice: 'Convention récepteur : p > 0 si le dipôle reçoit de l\'énergie. Convention générateur : p > 0 s\'il en fournit.',
+      solution: `<p>Convention ${conv === 'recepteur' ? 'récepteur' : 'générateur'} et p ${p > 0 ? '&gt;' : '&lt;'} 0 : le dipôle ${recoit ? 'reçoit' : 'fournit'} de l'énergie.</p>` })] };
+}
+function ohm() {
+  const [cas, R, a] = hasard([['u', 220, 0.030], ['u', 1000, 0.0045], ['i', 470, 6.0], ['i', 100, 2.5], ['R', 0, 0]]);
+  if (cas === 'R') {
+    const [U, ImA] = hasard([[5.0, 10], [12, 25], [3.0, 20]]), Rv = U / (ImA * 1e-3);
+    return { theme: 'Loi d\'Ohm', enonce: `<p>Une résistance est traversée par un courant d'intensité i = ${fmt(ImA)} mA ; la tension à ses bornes vaut ${uR} = ${cs(U, 2)} V.</p>`,
+      parties: [nb('Calcule sa résistance, en ohms.', 'R =', Rv, 'Ω', {
+        diag: v => (proche(v, U / ImA, .03) ? 'Convertis i en ampères : 1 mA = 10<sup>−3</sup> A.' : proche(v, U * ImA * 1e-3, .03) ? `R = ${uR} / i : on divise.` : `${uR} = R i donne R = ${uR} / i.`),
+        solution: demo([`${uR} = R i`, `⟺ R = ${fr(uR, 'i')}`, '= ' + fr(cs(U, 2), `${fmt(ImA)} × 10<sup>−3</sup>`), `= ${fmt(+Rv.toPrecision(3))} Ω`]) })] };
+  }
+  if (cas === 'u') return { theme: 'Loi d\'Ohm', enonce: `<p>Une résistance R = ${fmt(R)} Ω est traversée par un courant d'intensité i = ${fmt(a * 1e3)} mA.</p>`,
+    parties: [nb(`Calcule la tension ${uR} à ses bornes.`, `${uR} =`, R * a, 'V', {
+      diag: v => (proche(v, R * a * 1e3, .03) ? 'Convertis i en ampères : 1 mA = 10<sup>−3</sup> A.' : proche(v, R / a, .03) || proche(v, a / R, .03) ? `${uR} = R × i : on multiplie.` : `${uR} = R i.`),
+      solution: demo([`i = ${fmt(a * 1e3)} × 10<sup>−3</sup> A`, '> donc :', `${uR} = R i`, `= ${fmt(R)} × ${fmt(a)}`, `= ${fmt(+(R * a).toPrecision(3))} V`]) })] };
+  const I = a / R * 1e3;
+  return { theme: 'Loi d\'Ohm', enonce: `<p>On mesure ${uR} = ${fmt(a)} V aux bornes d'une résistance R = ${fmt(R)} Ω.</p>`,
+    parties: [nb('Calcule l\'intensité du courant qui la traverse, en milliampères.', 'i =', I, 'mA', {
+      diag: v => (proche(v, I / 1e3, .03) ? 'Donne i en mA : 1 A = 1 000 mA.' : proche(v, a * R, .03) ? `i = ${uR} / R : on divise.` : `${uR} = R i donne i = ${uR} / R.`),
+      solution: demo([`${uR} = R i`, `⟺ i = ${fr(uR, 'R')}`, '= ' + fr(fmt(a), fmt(R)), `≈ ${fmt(+(I / 1e3).toPrecision(2))} A`, `= ${fmt(+I.toPrecision(2))} mA`]) })] };
+}
+function mailles() {
+  const [E, u] = hasard([[12, 7.6], [6.0, 1.8], [9.0, 4.4], [5.0, 3.2]]);
+  const cherche = hasard([uR, uC]), autre = cherche === uR ? uC : uR;
+  return { theme: 'Loi des mailles', enonce: `${CRC.schema(CRC.circuit('charge', { E: true, i: true, uR: true, uC: true, ferme: true, maille: true }), { aria: 'Circuit de charge fléché, maille orientée dans le sens horaire' })}<p>E = ${fmt(E)} V et, à un instant donné, ${autre} = ${fmt(u)} V.</p>`,
+    parties: [nb(`Calcule ${cherche} à cet instant.`, `${cherche} =`, E - u, 'V', { rel: null, tol: .01, calc: false,
+      diag: v => (proche(v, E + u, .01) ? `Fais le tour de la maille : E est dans le sens de la boucle (+), ${uR} et ${uC} dans le sens inverse (−).` : `Loi des mailles : E − ${uR} − ${uC} = 0.`),
+      solution: demo([`> E dans le sens de la boucle (+) ; ${uR} et ${uC} dans le sens inverse (−) :`, `E − ${uR} − ${uC} = 0`, `⟺ ${cherche} = E − ${autre}`, `= ${fmt(E)} − ${fmt(u)}`, `= ${fmt(E - u, 1)} V`]) })] };
+}
+// circuit à deux mailles (celui du cours, ou R1 en série puis R2 et R3 en parallèle) : nœuds, puis chaque maille
+function deuxMailles() {
+  const R1 = 'u<sub>R1</sub>', R2 = 'u<sub>R2</sub>', R3 = 'u<sub>R3</sub>', i1 = 'i<sub>1</sub>', i2 = 'i<sub>2</sub>';
+  const cours = hasard([true, false]);
+  const [E, u1, I, I1] = hasard([[12, 5.0, 60, 25], [9.0, 3.5, 45, 15], [6.0, 2.4, 80, 50], [10, 6.5, 30, 12]]);
+  const noeud = nb(`Loi des nœuds : calcule ${i2}.`, `${i2} =`, I - I1, 'mA', { rel: null, tol: .01, calc: false,
+    diag: v => (proche(v, I + I1, .01) ? `i arrive au nœud, ${i1} et ${i2} en partent : i = ${i1} + ${i2}.` : `Loi des nœuds : i = ${i1} + ${i2}.`),
+    solution: demo([`i = ${i1} + ${i2}`, `⟺ ${i2} = i − ${i1}`, `= ${fmt(I)} − ${fmt(I1)}`, `= ${fmt(I - I1)} mA`]) });
+  const m1 = nb(`Maille 1 : calcule ${R2}.`, `${R2} =`, E - u1, 'V', { rel: null, tol: .01, calc: false,
+    diag: v => (proche(v, E + u1, .01) ? `${R1} et ${R2} sont dans le sens inverse de la boucle (−).` : `Fais le tour de la maille 1 : E − ${R1} − ${R2} = 0.`),
+    solution: demo([`> E dans le sens de la boucle (+) ; ${R1} et ${R2} dans le sens inverse (−) :`, `E − ${R1} − ${R2} = 0`, `⟺ ${R2} = E − ${R1}`, `= ${fmt(E)} − ${fmt(u1, 1)}`, `= ${fmt(E - u1, 1)} V`]) });
+  const v3 = cours ? E : E - u1;
+  const m2 = nb(`Maille 2 : calcule ${R3}.`, `${R3} =`, v3, 'V', { rel: null, tol: .01, calc: false,
+    diag: () => (cours ? `Fais le tour de la maille 2 : ${R1} et ${R2} sont dans le sens de la boucle (+), ${R3} dans le sens inverse (−).` : `Fais le tour de la maille 2 : ${R2} est dans le sens de la boucle (+), ${R3} dans le sens inverse (−).`),
+    solution: cours ? demo([`> ${R1} et ${R2} dans le sens de la boucle (+) ; ${R3} dans le sens inverse (−) :`, `${R1} + ${R2} − ${R3} = 0`, `⟺ ${R3} = ${R1} + ${R2}`, `= ${fmt(u1, 1)} + ${fmt(E - u1, 1)}`, `= ${fmt(v3, 1)} V`])
+      : demo([`> ${R2} dans le sens de la boucle (+) ; ${R3} dans le sens inverse (−) :`, `${R2} − ${R3} = 0`, `⟺ ${R3} = ${R2}`, `= ${fmt(v3, 1)} V`]) });
+  const sch = cours ? CRC.schema(CRC.circuit('deux_mailles', { E: true, i: true, u: true, mailles: true }), { aria: 'Circuit à deux mailles : source E en haut, R1 et R2 au milieu, R3 en bas ; mailles orientées dans le sens horaire' })
+    : CRC.schema(CRC.circuit('echelle', { E: true, i: true, u: true, mailles: true }), { aria: 'Circuit à deux mailles : source E, R1 en série, puis R2 et R3 en parallèle ; mailles orientées dans le sens horaire' });
+  return { theme: 'Circuit à deux mailles', enonce: `${sch}<p>E = ${fmt(E)} V ; on mesure ${R1} = ${fmt(u1, 1)} V, i = ${fmt(I)} mA et ${i1} = ${fmt(I1)} mA.</p>`, parties: [noeud, m1, m2] };
+}
+function ordre() {
+  return { theme: 'L\'ordre à suivre', parties: [{ type: 'grille', q: 'Numérote les étapes de l\'étude d\'un circuit, dans l\'ordre.',
+    options: [o('1', '1'), o('2', '2'), o('3', '3'), o('4', '4')],
+    lignes: CRC.melanger([
+      { id: 'a', label: 'Flécher i au générateur (convention générateur)', bonne: '1' },
+      { id: 'b', label: 'Flécher les intensités dans chaque branche (loi des nœuds)', bonne: '2' },
+      { id: 'c', label: 'Flécher la tension de chaque dipôle (convention récepteur)', bonne: '3' },
+      { id: 'd', label: 'Dessiner chaque maille (boucle orientée) et écrire sa loi', bonne: '4' }]),
+    indice: 'On part du générateur, puis les intensités, puis les tensions ; les lois des mailles à la fin.',
+    solution: '<p>1. i au générateur ; 2. intensités (loi des nœuds) ; 3. tensions (convention récepteur) ; 4. mailles orientées et lois des mailles.</p>' }] };
+}
+// toucher le dipôle aux bornes duquel brancher la voie CH1 (schéma MONTAGE, appui sur un dipôle)
+function oscillo() {
+  const [voir, bonne] = hasard([['l\'intensité i', 'R'], [`la tension ${uC}`, 'C'], ['la tension E du générateur', 'G']]);
+  const NOMS = { R: 'la résistance', C: 'le condensateur', G: 'le générateur', K: 'l\'interrupteur' };
+  const circ = CRC.circuit('charge', { E: true, ferme: true });
+  return { theme: 'Brancher l\'oscilloscope', parties: [{ type: 'perso', q: `Pour visualiser ${voir} à l'oscilloscope, aux bornes de quel dipôle branches-tu la voie CH1 ? Touche-le sur le schéma.`,
+    monter(zone, api) {
+      const d = CRC.el('div', 'crc-schema');
+      zone.appendChild(d);
+      let sch;
+      sch = MONTAGE.schema(d, circ, { etats: circ.etats, libre: ['dipole'], onTouche(t) {
+        if (api.fini() || t.type !== 'dipole') return;
+        sch.maj({ etats: circ.etats, libre: ['dipole'], cerne: t.id });
+        if (t.id === bonne) { api.reussi(); return; }
+        api.erreur(bonne === 'R' ? `Tu as touché ${NOMS[t.id]}. L'oscilloscope mesure des tensions : i se visualise par ${uR} = R i, aux bornes de la résistance.`
+          : `Tu as touché ${NOMS[t.id]}. On branche la voie aux bornes du dipôle dont on veut la tension.`);
+      } });
+      return { montrer() { sch.maj({ etats: circ.etats, libre: false, cerne: bonne }); } };
+    },
+    solution: `<p>Aux bornes de ${NOMS[bonne]}${bonne === 'R' ? ` : ${uR} = R i est proportionnelle à i` : ''}.</p>` }] };
+}
+// brancher un appareil de mesure : trois schémas (a, b, c), un seul est juste
+function appareil(app) {
+  const A = app === 'A', bonne = A ? 'serie' : 'R2';
+  const places = CRC.melanger(['serie', 'R1', 'R2']), lettres = ['a', 'b', 'c'];
+  const nomPlace = { serie: 'en série dans le circuit', R1: 'en dérivation aux bornes de R₁', R2: 'en dérivation aux bornes de R₂' };
+  const schemas = places.map((pl, k) => `<div><p>Schéma ${lettres[k]}</p>${CRC.schema(CRC.circuit('mesure', { app, place: pl }), { aria: `${A ? 'Ampèremètre' : 'Voltmètre'} ${nomPlace[pl]}` })}</div>`).join('');
+  const k0 = places.indexOf(bonne);
+  return { theme: A ? 'Brancher un ampèremètre' : 'Brancher un voltmètre', enonce: `<div class="crc-schemas">${schemas}</div>`,
+    parties: [fq.choix(A ? 'Sur quel schéma l\'ampèremètre est-il bien branché pour mesurer l\'intensité du courant dans le circuit ?' : 'Sur quel schéma le voltmètre est-il bien branché pour mesurer la tension aux bornes de R₂ ?',
+      lettres.map(l => o(l, 'Schéma ' + l)), lettres[k0], { melanger: false,
+        indices: Object.fromEntries(places.map((pl, k) => [lettres[k], pl === 'serie' ? 'Sur ce schéma, l\'appareil est en série : un voltmètre se branche en dérivation, aux bornes du dipôle.'
+          : A ? 'Sur ce schéma, l\'ampèremètre est en dérivation : il doit être traversé par le courant à mesurer, donc branché en série.' : 'Sur ce schéma, le voltmètre est branché aux bornes de R₁, pas de R₂.'])),
+        solution: `<p>${A ? 'L\'ampèremètre se branche en série : le courant à mesurer le traverse' : 'Le voltmètre se branche en dérivation, aux bornes du dipôle'} (schéma ${lettres[k0]}).</p>` })] };
+}
+
+CRC.serie({
+  app: document.getElementById('app'),
+  badge: 'MODULE 1 · QUESTIONS', titre: 'Lois des circuits',
+  intro: '<p class="er-contexte">Intensité, conventions, loi d\'Ohm, lois des nœuds et des mailles, appareils de mesure. Les valeurs changent à chaque série.</p>',
+  questions: () => [hasard([intensite, charge, signe])(), convention(), puissance(), ohm(), ordre(), mailles(), deuxMailles(), appareil('A'), appareil('V'), oscillo()],
+  revoir: { href: 'module_1_cours.html', label: 'Revoir le cours' },
+  suite: { href: 'module_2a_cours.html', label: 'Module 2 : le condensateur →' },
+});
+CRC.menu('module_1_questions');
+</script>
+</body>
+</html>

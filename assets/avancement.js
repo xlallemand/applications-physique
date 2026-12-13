@@ -84,6 +84,20 @@
     'satellites-planetes': { ex: 13, pages: [
       'module_1a_cours', 'module_1b_cours', 'module_1c_cours', 'module_1d_cours', 'module_1_simulation', 'module_1_questions',
       'module_2_simulation', 'module_2a_cours', 'module_2b_cours', 'module_2c_cours', 'module_2_questions'] },
+    'circuit-rc': { ex: 18, pages: [
+      'module_1_cours', 'module_1_questions',
+      'module_2a_cours', 'module_2b_cours', 'module_2_simulation', 'module_2_questions',
+      'module_3a_cours', 'module_3b_cours', 'module_3c_cours', 'module_3d_cours', 'module_3e_cours', 'module_3_simulation', 'module_3_questions'] },
+    'cinetique-chimique': { ex: 28, pages: [
+      'module_1a_cours', 'module_1b_cours', 'module_1c_cours', 'module_1d_cours', 'module_1_simulation', 'module_1_questions',
+      'module_2a_cours', 'module_2b_cours', 'module_2_simulation', 'module_2_questions',
+      'module_3a_cours', 'module_3b_cours', 'module_3_questions',
+      'module_4a_cours', 'module_4b_cours', 'module_4c_cours', 'module_4_simulation', 'module_4_questions'] },
+    'transformations-nucleaires': { ex: 12, pages: [
+      'module_1a_cours', 'module_1b_cours', 'module_1_simulation', 'module_1_questions',
+      'module_2a_cours', 'module_2b_cours', 'module_2_questions',
+      '↗decroissance-radioactive/index', 'module_3a_cours', 'module_3b_cours', 'module_3c_cours', 'module_3d_cours', 'module_3_questions',
+      'module_4a_cours', 'module_4b_cours', 'module_4c_cours', 'module_4_questions'] },
     'mecanique-fluides': { ex: 6, pages: [
       'module_1a_cours', 'module_1b_cours', 'module_1c_cours', 'module_1_questions',
       'module_2a_cours', 'module_2b_cours', 'module_2c_cours', 'module_2d_cours', 'module_2_questions',
@@ -117,7 +131,7 @@
     'radioactivite': { ex: 11, pages: [
       'module_1_simulation', 'module_1_cours', 'module_1_questions', 'module_2a_cours', 'module_2b_cours',
       'module_2_questions', 'module_3_cours', 'module_3_questions', 'module_4a_cours', 'module_4b_cours',
-      'module_4_questions', 'module_5a_cours', 'module_5b_cours', 'module_5c_cours', 'module_5_questions'] },
+      'module_4_questions', 'module_5a_cours', '↗decroissance-radioactive/index', 'module_5b_cours', 'module_5c_cours', 'module_5_questions'] },
     'energie-nucleaire': { ex: 7, pages: [
       'module_1a_cours', 'module_1b_cours', 'module_1_questions', 'module_2a_cours', 'module_2b_cours',
       'module_2_questions', 'module_3a_cours', 'module_3b_cours', 'module_3_questions'] },

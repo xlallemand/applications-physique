@@ -210,12 +210,14 @@
     C.fig.appendChild(cv);
     const ctx = cv.getContext('2d');
     let W = 0, H = 0, dpr = 1, police = 'sans-serif';
+    let kp = 1;                                     // projection (assets/projection.js) : dessin agrandi de kp
     let prise = null, focus = null;                 // poire ou manette en cours de glissement ; commande qui a le focus clavier
     function taille() {
       const r = C.fig.getBoundingClientRect();
-      W = Math.max(50, r.width); H = Math.max(50, r.height); dpr = Math.min(2, window.devicePixelRatio || 1);
+      kp = window.PROJ ? PROJ.k() : 1;
+      W = Math.max(50, r.width / kp); H = Math.max(50, r.height / kp); dpr = Math.min(2, window.devicePixelRatio || 1) * kp;
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-      cv.style.width = W + 'px'; cv.style.height = H + 'px';
+      cv.style.width = W * kp + 'px'; cv.style.height = H * kp + 'px';
       police = getComputedStyle(document.body).fontFamily || 'sans-serif';
       dessiner();
     }
@@ -890,7 +892,7 @@
       if (E.sit === 'trompe') { const [px0, py0] = TR.pivot; return Math.hypot(x - px0, y - py0) < TR.manette + 4 && y > py0 - 4 ? 'robinet' : null; }
       return null;
     }
-    const pos = ev => { const r = cv.getBoundingClientRect(); return [ev.clientX - r.left, ev.clientY - r.top]; };
+    const pos = ev => { const r = cv.getBoundingClientRect(); return [(ev.clientX - r.left) / kp, (ev.clientY - r.top) / kp]; };
     function bouger(a, b) {
       if (prise.quoi === 'poire') E.pr = Math.max(0, Math.min(1, prise.v0 + (b - prise.b0) / 70));   // 70 px vers le bas : appui à fond
       else {

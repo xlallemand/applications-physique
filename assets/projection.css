@@ -1,0 +1,13 @@
+/* ============================================================
+   Lisibilité en projection (vidéoprojecteur en classe)
+   Ne s'applique qu'aux pages marquées <html class="projection">
+   (liste choisie dans docs/projection/), sur ordinateur seulement :
+   le téléphone garde ses tailles.
+   Seule la zone de la figure (schémas, graphiques) est agrandie :
+   la bande du haut et le panneau de réglages gardent leurs tailles.
+   - les figures dessinées en pixels utilisent PROJ.k() (assets/projection.js) ;
+   - les textes HTML posés dans la figure grossissent ici (classe xx-sim-fig du cadre commun).
+   ============================================================ */
+@media (min-width: 900px) {
+  html.projection [class*="-sim-fig"] { font-size: 118%; }
+}
