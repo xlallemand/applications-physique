@@ -195,7 +195,7 @@
       } },
 
     /* ---------------- Deux étapes ---------------- */
-    { id: 'DE1', famille: 'DE', niveau: 2, prerequis: ['TA1', 'MU1'], titre: 'Résoudre ax + b = c',
+    { id: 'DE1', famille: 'DE', niveau: 2, prerequis: ['TA1', 'MU1', 'MU2'], titre: 'Résoudre ax + b = c',
       regle: 'On isole x en <b>deux étapes</b> : d’abord on fait passer le nombre dans l’autre membre (il change de signe), ensuite on divise par le coefficient de x.',
       methode: '{ax + b = c} donne {ax = c − b}. Calcule {c − b}, puis divise les deux membres par a.',
       exemple: { consigne: 'Résous', depart: '3x + 5 = 20', lignes: ['3x = 20 − 5', '3x = 15', 'x = [15|3]', 'x = 5'] },
@@ -233,7 +233,7 @@
       } },
 
     /* ---------------- Solutions en fraction ---------------- */
-    { id: 'FR1', famille: 'FR', niveau: 2, prerequis: ['MU1'], titre: 'Une solution en fraction',
+    { id: 'FR1', famille: 'FR', niveau: 2, prerequis: ['MU1', 'MU2'], titre: 'Une solution en fraction',
       regle: 'La solution d’une équation n’est pas toujours un nombre entier : on la donne sous forme de <b>fraction irréductible</b> (simplifiée au maximum).',
       methode: '{ax = b} donne {x = [b|a]}. Si b et a ont un diviseur commun, simplifie la fraction.',
       exemple: { consigne: 'Résous', depart: '6x = 4', lignes: ['x = [4|6]', 'x = [2×2|3×2]', 'x = [2|3]'] },
@@ -246,7 +246,7 @@
           indices: ['Divise les deux membres par ' + nb(a) + ' : ' + m('x = ' + fr(b, a)) + '.',
             v.g > 1 ? nb(Math.abs(b)) + ' et ' + nb(Math.abs(a)) + ' sont tous les deux divisibles par ' + v.g + ' : simplifie la fraction.' : 'La fraction ' + m(fr(Math.abs(b), Math.abs(a))) + ' est déjà irréductible.'].concat(a < 0 || b < 0 ? ['Écris le signe − devant la fraction (ou au numérateur), pas au dénominateur.'] : []) };
       } },
-    { id: 'FR2', famille: 'FR', niveau: 3, prerequis: ['DE1', 'FR1'], titre: 'Deux étapes, solution en fraction',
+    { id: 'FR2', famille: 'FR', niveau: 3, prerequis: ['DE1', 'FR1', 'DE2'], titre: 'Deux étapes, solution en fraction',
       regle: 'On résout comme d’habitude (termes additifs, puis coefficient de x) et on donne la solution en <b>fraction irréductible</b>.',
       methode: 'Isole le terme en x, divise par son coefficient, puis simplifie la fraction obtenue.',
       exemple: { consigne: 'Résous', depart: '4x + 3 = 13', lignes: ['4x = 13 − 3', '4x = 10', 'x = [10|4]', 'x = [5×2|2×2]', 'x = [5|2]'] },
@@ -282,7 +282,7 @@
           indices: ['Développe : multiplie chaque terme de la parenthèse par ' + k + '.',
             m(k + '(' + ex(p, b) + ')') + ' = ' + m(ex(A, B)) + '.', 'Résous ensuite ' + m(ex(A, B) + ' = ' + nb(c)) + ' comme d’habitude.'] };
       } },
-    { id: 'PA2', famille: 'PA', niveau: 3, prerequis: ['PA1', 'MU2'], titre: 'Un signe − devant la parenthèse',
+    { id: 'PA2', famille: 'PA', niveau: 3, prerequis: ['PA1', 'MU2', 'DE2'], titre: 'Un signe − devant la parenthèse',
       regle: 'Un signe − devant une parenthèse <b>change le signe de chaque terme</b> : {−(a + b) = −a − b} et {−(a − b) = −a + b}.',
       methode: 'Supprime la parenthèse en changeant tous les signes qu’elle contient (avec un facteur, {−2(x − 3) = −2x + 6}), puis résous.',
       exemple: { consigne: 'Résous', depart: '−(2x − 3) = x + 9', lignes: ['−2x + 3 = x + 9', '−2x − x = 9 − 3', '−3x = 6', 'x = [6|−3]', 'x = −2'] },
@@ -301,7 +301,7 @@
           indices: ['Le signe − devant la parenthèse change le signe de chaque terme qu’elle contient.',
             m(gauche) + ' = ' + m(ex(-k * a, -k * b)) + '.', 'Résous ensuite comme d’habitude : regroupe, réduis, divise.'] };
       } },
-    { id: 'PA3', famille: 'PA', niveau: 4, prerequis: ['PA1', 'DE2'], titre: 'Tout combiné',
+    { id: 'PA3', famille: 'PA', niveau: 4, prerequis: ['PA1', 'DE2', 'PA2'], titre: 'Tout combiné',
       regle: 'Dans une équation plus longue : on <b>développe</b> chaque parenthèse, on <b>réduit</b> chaque membre, on <b>regroupe</b> les x d’un côté et les nombres de l’autre, puis on <b>divise</b>.',
       methode: 'Procède étape par étape, une transformation par ligne. Vérifie les signes à chaque développement.',
       exemple: { consigne: 'Résous', depart: '2(x + 3) + x = 4(x − 1) + 7', lignes: ['2x + 6 + x = 4x − 4 + 7', '3x + 6 = 4x + 3', '3x − 4x = 3 − 6', '−x = −3', 'x = 3'] },
