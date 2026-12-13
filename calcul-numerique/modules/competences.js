@@ -312,7 +312,7 @@
         '<p>Il faut 1 ≤ a &lt; 10 : ' + c(ecrT(ta, n)) + '.</p>', ['Regarde seulement le nombre devant la puissance de 10.', 'Il doit avoir un seul chiffre, non nul, avant la virgule.']);
     } });
 
-  ajouter({ id: 'ES2', famille: 'ES', niveau: 4, prerequis: ['ES1', 'PU2'], titre: 'Mettre un nombre en écriture scientifique',
+  ajouter({ id: 'ES2', famille: 'ES', niveau: 4, prerequis: ['ES1', 'PU2', 'CS1'], titre: 'Mettre un nombre en écriture scientifique',
     regle: 'On place la virgule juste après le <b>premier chiffre non nul</b> : c’est a. L’exposant n est le nombre de rangs dont la virgule s’est déplacée : <b>positif</b> pour un nombre plus grand que 10, <b>négatif</b> pour un nombre plus petit que 1. On garde <b>tous les chiffres significatifs</b>.',
     schema: I.sauts('45000', -4, '45&nbsp;000 = 4,5 × 10<sup>4</sup> : la virgule recule de 4 rangs, l’exposant est <b>+4</b> (nombre plus grand que 10).') + I.sauts('0,0032', 3, '0,003&nbsp;2 = 3,2 × 10<sup>−3</sup> : la virgule avance de 3 rangs, l’exposant est <b>−3</b> (nombre plus petit que 1).'),
     methode: I.etapes(['Écris a avec les chiffres du nombre (sans les zéros de gauche), la virgule après le premier chiffre non nul.', 'Compte les rangs entre l’ancienne et la nouvelle place de la virgule : c’est la valeur de n.', 'Le signe de n : positif pour un nombre plus grand que 10, négatif pour un nombre plus petit que 1.', 'Vérifie : a × 10<sup>n</sup> redonne bien le nombre.']),
