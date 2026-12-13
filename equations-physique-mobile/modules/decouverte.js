@@ -1,8 +1,8 @@
 /* ============================================================
    Équations en physique (smartphone) — module Découverte des méthodes (EPM.decouverte)
    ------------------------------------------------------------
-   Les équations de EPM.DECOUVERTE (equations.js, puis les deux de combiner.js :
-   reporter une grandeur, puis reporter et simplifier), toujours dans le même
+   Les équations de EPM.DECOUVERTE (equations.js, avec les deux de combiner.js :
+   reporter une grandeur, puis reporter et simplifier, après FO2), toujours dans le même
    ordre : chacune fait travailler une seule règle nouvelle. Une équation
    par écran (adresse decouverte.html#3), avec :
      - la carte « La règle » de sa compétence (règle et calcul illustré) ;

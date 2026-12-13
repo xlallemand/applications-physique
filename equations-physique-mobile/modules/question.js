@@ -47,7 +47,8 @@
     const base = libres.length ? libres : L;
     let cand = base.filter(x => x.cible.diff === niv);
     if (!cand.length) cand = base.filter(x => x.cible.diff <= niv);
-    if (!cand.length) cand = base;
+    // aucune question assez facile : la difficulté la plus basse disponible (jamais une question plus dure au hasard)
+    if (!cand.length) { const mini = Math.min(...base.map(x => x.cible.diff)); cand = base.filter(x => x.cible.diff === mini); }
     return EPM.B.question(cand[Math.floor(Math.random() * cand.length)].cle);
   }
 

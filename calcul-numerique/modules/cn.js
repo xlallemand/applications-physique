@@ -457,7 +457,7 @@
   const notes = () => suivi.notes.slice();
 
   /* ---------- Module Découverte : une étape par compétence, dans cet ordre (trois parcours) ---------- */
-  const ETAPES = ['PU1', 'PU2', 'PU3', 'PU4', 'ES1', 'ES2', 'ES3', 'ES4', 'CS1', 'CS2', 'CS3', 'CS4',
+  const ETAPES = ['PU1', 'PU2', 'PU3', 'PU4', 'ES1', 'ES3', 'ES2', 'ES4', 'CS1', 'CS2', 'CS3', 'CS4',
     'PR1', 'PR2', 'CV1', 'CV2', 'CV3', 'CV4', 'CV5', 'CV6', 'CV7', 'CV8', 'CV9', 'CV10'];
   const etapeDe = id => ETAPES.indexOf(id);
   const CLE_DEC = APP + '-decouverte';

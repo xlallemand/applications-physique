@@ -138,7 +138,7 @@
       } },
 
     /* ---------------- Multiplier et diviser ---------------- */
-    { id: 'MD1', famille: 'MD', niveau: 1, prerequis: [], titre: 'Multiplier deux fractions',
+    { id: 'MD1', famille: 'MD', niveau: 2, prerequis: ['EG2'], titre: 'Multiplier deux fractions',
       regle: 'Pour multiplier deux fractions, on multiplie les <b>numérateurs entre eux</b> et les <b>dénominateurs entre eux</b>.',
       methode: '{[a|b] × [c|d] = [a×c|b×d]}. Simplifie ensuite si c’est possible.',
       exemple: { consigne: 'Calcule', depart: '[2|3] × [5|7]', prefixe: 'A =', lignes: ['[2×5|3×7]', '[10|21]'] },
@@ -207,7 +207,7 @@
       } },
 
     /* ---------------- Additionner et soustraire ---------------- */
-    { id: 'AS1', famille: 'AS', niveau: 1, prerequis: [], titre: 'Additionner avec le même dénominateur',
+    { id: 'AS1', famille: 'AS', niveau: 1, prerequis: ['EG2'], titre: 'Additionner avec le même dénominateur',
       regle: 'Pour additionner (ou soustraire) des fractions qui ont le <b>même dénominateur</b>, on additionne (ou on soustrait) les numérateurs et on <b>garde le dénominateur</b>.',
       methode: '{[a|d] + [b|d] = [a+b|d]}. Simplifie ensuite si c’est possible.',
       exemple: { consigne: 'Calcule', depart: '[5|9] + [7|9]', prefixe: 'A =', lignes: ['[5+7|9]', '[12|9]', '[4×3|3×3]', '[4|3]'] },
@@ -316,7 +316,7 @@
           indices: ['Détermine d’abord le signe du résultat : ' + (neg ? 'signes contraires, le résultat est négatif.' : 'même signe, le résultat est positif.'),
             o === '÷' ? 'Diviser par une fraction, c’est multiplier par son inverse.' : 'Multiplie les numérateurs entre eux et les dénominateurs entre eux.', 'Simplifie si c’est possible.'] };
       } },
-    { id: 'RE3', famille: 'RE', niveau: 3, prerequis: ['RE1', 'AS2'], titre: 'Additionner et soustraire des fractions négatives',
+    { id: 'RE3', famille: 'RE', niveau: 4, prerequis: ['RE1', 'AS2', 'AS3'], titre: 'Additionner et soustraire des fractions négatives',
       regle: 'On met au même dénominateur comme d’habitude, puis on calcule avec les numérateurs en suivant les règles des <b>nombres relatifs</b>.',
       methode: 'Écris chaque fraction avec le signe au numérateur, mets au même dénominateur, calcule le numérateur (somme de relatifs), puis simplifie.',
       exemple: { consigne: 'Calcule', depart: '[1|4] − [5|6]', prefixe: 'A =', lignes: ['[1×3|4×3] − [5×2|6×2]', '[3|12] − [10|12]', '[3−10|12]', '[−7|12]', '−[7|12]'] },
@@ -343,7 +343,7 @@
       } },
 
     /* ---------------- Priorités et calculs enchaînés ---------------- */
-    { id: 'PR1', famille: 'PR', niveau: 3, prerequis: ['MD1', 'AS2'], titre: 'Priorités opératoires',
+    { id: 'PR1', famille: 'PR', niveau: 3, prerequis: ['MD1', 'AS2', 'MD4'], titre: 'Priorités opératoires',
       regle: 'Sans parenthèses, on effectue d’abord les <b>multiplications et divisions</b>, puis les <b>additions et soustractions</b>.',
       methode: 'Repère la multiplication (ou la division), calcule-la sur une ligne en recopiant le reste, puis termine par l’addition (ou la soustraction).',
       exemple: { consigne: 'Calcule', depart: '[1|2] + [3|4] × [2|3]', prefixe: 'A =', lignes: ['[1|2] + [3×2|4×3]', '[1|2] + [6|12]', '[1|2] + [1|2]', '[2|2]', '1'] },

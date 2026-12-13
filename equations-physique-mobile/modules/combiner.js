@@ -20,7 +20,7 @@
      EPM.CO.questions(comp)                questions de la compétence
      EPM.CO.FORMS, EPM.CO.SYM              formulaires, grandeurs
      EPM.CO.cas                            calcul littéral (tests automatiques)
-   Ajoute deux équations à la fin de la Découverte (EPM.DECOUVERTE).
+   Ajoute deux équations à la Découverte (EPM.DECOUVERTE), après « Supprimer une racine carrée ».
    Dépend de : assets/equations.js (EQ), equations.js (EPM.DECOUVERTE).
    ============================================================ */
 (function () {
@@ -543,7 +543,8 @@
     const base = libres.length ? libres : L;
     let cand = base.filter(q => q.diff === niv);
     if (!cand.length) cand = base.filter(q => q.diff <= niv);
-    if (!cand.length) cand = base;
+    // aucune question assez facile : la difficulté la plus basse disponible (jamais une question plus dure au hasard)
+    if (!cand.length) { const mini = Math.min(...base.map(q => q.diff)); cand = base.filter(q => q.diff === mini); }
     return question(cand[Math.floor(Math.random() * cand.length)].id);
   }
 
@@ -620,10 +621,12 @@
     return { fini: true };
   }
 
-  /* ---------- Découverte : deux équations de plus, à la fin ---------- */
+  /* ---------- Découverte : deux équations de plus, juste après « Supprimer une racine carrée » (FO2) ---------- */
   if (EPM.DECOUVERTE) {
-    EPM.DECOUVERTE.push({ co: 'CO1-01', comp: 'CO1', titre: 'Remplacer une grandeur', niveau: '' });
-    EPM.DECOUVERTE.push({ co: 'CO3-01', comp: 'CO3', titre: 'Remplacer et simplifier', niveau: '' });
+    const apres = EPM.DECOUVERTE.findIndex(p => p.comp === 'FO2') + 1;
+    EPM.DECOUVERTE.splice(apres, 0,
+      { co: 'CO1-01', comp: 'CO1', titre: 'Remplacer une grandeur', niveau: '' },
+      { co: 'CO3-01', comp: 'CO3', titre: 'Remplacer et simplifier', niveau: '' });
   }
 
   EPM.CO = { estCO, choisir, question, questions, controle, LISTE, FORMS, SYM, NB, g, lab, equation,

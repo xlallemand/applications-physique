@@ -111,7 +111,7 @@
         ['Commence par la conversion des longueurs : 1&nbsp;' + l1.h + ' = ' + p10(d) + '&nbsp;' + l2.h + '.', 'Au ' + nom + ', l’exposant est multiplié par ' + k + ' : ' + p10(d * k) + '.', (p ? 'Ajoute l’exposant ' + ent(p) + ' du nombre.' : sens(o))]);
     };
   }
-  ajouter({ id: 'CV4', famille: 'CV', niveau: 6, prerequis: ['CV2'], titre: 'Unités au carré (cm², m²…)',
+  ajouter({ id: 'CV4', famille: 'CV', niveau: 6, prerequis: ['CV2', 'PU4'], titre: 'Unités au carré (cm², m²…)',
     regle: 'Une unité au carré est le produit de deux longueurs : 1 cm² = 1 cm × 1 cm = 10<sup>−2</sup> m × 10<sup>−2</sup> m = 10<sup>−4</sup> m². L’exposant de conversion des longueurs est <b>multiplié par 2</b>.',
     schema: I.carre(),
     methode: I.etapes(['Exposant de conversion des longueurs : (départ) − (arrivée).', 'Multiplie-le par 2.', 'Recopie le nombre et multiplie-le par cette puissance de 10.']),
@@ -297,7 +297,7 @@
     gen: genComp('CV9', CAS9) });
 
   /* -------------------- CV10 : m/s et km/h -------------------- */
-  ajouter({ id: 'CV10', famille: 'CV', niveau: 9, prerequis: ['CV8'], titre: 'm/s ↔ km/h',
+  ajouter({ id: 'CV10', famille: 'CV', niveau: 9, prerequis: ['CV8', 'CS2'], titre: 'm/s ↔ km/h',
     regle: '1 km/h = 10<sup>3</sup> m / 3 600 s, et 3 600 / 10<sup>3</sup> = 3,6. Pour passer de <b>m/s à km/h</b>, on <b>multiplie par 3,6</b> ; de <b>km/h à m/s</b>, on <b>divise par 3,6</b>.',
     schema: I.marche() + I.fleches('m/s', 'km/h', '× 3,6', '÷ 3,6'),
     methode: '<p><b>Deux méthodes.</b></p>' + I.etapes(['<b>La distance et la durée.</b> Convertis la distance (1 km = 10<sup>3</sup> m) et la durée (1 h = 3 600 s), puis divise : 36 km/h = 36 × 10<sup>3</sup> m / 3 600 s = 10 m/s.', '<b>Le facteur 3,6.</b> Repère de la marche : environ 1 m/s, c’est environ 4 km/h, la valeur en km/h est la plus <b>grande</b>. De m/s à km/h, on multiplie par 3,6 ; de km/h à m/s, on divise par 3,6.']),
