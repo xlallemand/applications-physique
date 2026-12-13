@@ -745,7 +745,8 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
     'pile': { nom: "Schéma d'une pile", lien: 'pile/index.html' },
     'banc-optique': { nom: "Banc d'optique", lien: 'banc-optique/index.html' },
     'modele-oeil': { nom: "Modèle de l'œil", lien: 'modele-oeil/index.html' },
-    'chromatographie': { nom: 'Chromatographie sur couche mince', lien: 'chromatographie/index.html' }
+    'chromatographie': { nom: 'Chromatographie sur couche mince', lien: 'chromatographie/index.html' },
+    'spectres-etoiles': { nom: 'Spectres et étoiles', lien: 'spectres-etoiles/index.html' }
   };
   const PROGRESSIONS = [
     { id: 'spe', nom: 'Terminale spécialité', court: 'Tle spé', chapitres: [
@@ -794,6 +795,21 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
       { titre: "Spectre d'un signal périodique", app: 'spectre-signal', sims: ['oscilloscope'] },
       { titre: 'Ondes sonores', app: 'ondes-sonores', sims: ['audiogramme', 'double-periodicite'] },
       { titre: 'Ondes électromagnétiques', app: 'ondes-electromagnetiques' }
+    ] },
+    // Seconde : ordre et titres des chapitres du dépôt Cours-2nde
+    { id: '2de', nom: 'Seconde', court: '2de', chapitres: [
+      { titre: 'Corps purs et mélanges', dom: 'chimie', sims: ['chromatographie'] },
+      { titre: 'Signaux sonores', app: 'periode-frequence', sims: ['oscilloscope', 'audiogramme'] },
+      { titre: 'Atomes et ions', app: 'atome-ions' },
+      { titre: 'Entités plus stables', app: 'classification-periodique', sims: ['lewis'] },
+      { titre: 'Lumière', app: 'refraction', sims: ['spectres-etoiles'] },
+      { titre: 'Lentilles minces convergentes', app: 'lentilles', sims: ['banc-optique', 'modele-oeil'] },
+      { titre: 'Description des mouvements', dom: 'physique' },
+      { titre: 'Forces', app: 'bilan-forces' },
+      { titre: 'Solutions aqueuses', dom: 'chimie' },
+      { titre: 'Mole et transformation chimique', app: 'avancement-reaction', sims: ['equilibrer-reactions'] },
+      { titre: 'Électricité', app: 'montage-electrique', sims: ['oscilloscope'] },
+      { titre: 'Synthèse', dom: 'chimie', sims: ['chromatographie'] }
     ] }
   ];
   // Outils mathématiques du niveau à la fin ; numéro de chaque chapitre (null : hors numérotation), application et domaine
