@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : énergie interne — Thermodynamique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="th.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="th.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · COURS 1 / 4</span>
+    <h2 class="er-titre">Énergie interne d'un système</h2>
+    <p class="er-contexte">Un corps chaud contient plus d'énergie à l'échelle microscopique qu'un corps froid : c'est son énergie interne. Pour un solide ou un liquide, sa variation se calcule à partir de la variation de température.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 2a : énergie interne (reprise mise à niveau de transferts-thermiques, module 1).
+   1. Énergie interne U : énergies microscopiques, liée à la température
+   2. Système incompressible : ΔU = m c ΔT (pièce de 20 centimes : ≈ 170 J)
+   3. Capacité thermique C : ΔU = C ΔT (bol de soupe : −8,4 × 10³ J) ; ΔT en K = ΔT en °C
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { o, demo, fmt, cs, sci, fr, proche, CALC, UNITES } = TH;
+const c = h => `<span class="c">${h}</span>`;
+
+/* ---------- 1. Énergie interne ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. L\'énergie interne U');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>L'<b>énergie interne U</b> d'un système (en joules, J) est la somme des énergies de ses particules à l'échelle microscopique : énergie cinétique d'agitation et énergie d'interaction entre particules.</p>
+        <p>Quand la température d'un système augmente, l'agitation de ses particules augmente : <b>son énergie interne augmente</b>.</p></div>
+      <p>On ne sait pas mesurer U, mais on sait calculer sa <b>variation</b> ΔU = U<sub>final</sub> − U<sub>initial</sub>.</p>
+    </div>
+    ${exemple(demo(['Une casserole d\'eau passe de 20 °C à 80 °C', '> donc :', 'ses molécules s\'agitent davantage', '> donc :', `${c('ΔU > 0')} : son énergie interne augmente`]))}`);
+  c_.aToi(carte, [
+    { titre: 'Signe de ΔU', parties: [
+      { type: 'choix', q: 'Une canette sortie du réfrigérateur se réchauffe dans la pièce. Sa variation d\'énergie interne est :', options: [o('p', 'positive'), o('n', 'négative'), o('z', 'nulle')], bonne: 'p', melanger: false,
+        indice: 'Sa température augmente : l\'agitation de ses particules augmente.', solution: '<p>T augmente, donc U augmente : ΔU > 0.</p>' },
+      { type: 'choix', q: 'Un café refroidit sur la table. Son énergie interne :', options: [o('a', 'augmente'), o('d', 'diminue'), o('i', 'ne change pas')], bonne: 'd', melanger: false,
+        indice: 'Sa température baisse.', solution: '<p>T diminue, donc U diminue : ΔU < 0.</p>' }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. ΔU = m c ΔT ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Système incompressible : ΔU = m c ΔT');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Un système est <b>incompressible</b> si son volume ne change pas (solides, liquides). Sa variation d'énergie interne est proportionnelle à sa masse et à sa variation de température :</p>
+      <div class="cle"><p class="crs-formule">ΔU = m c ΔT = m c (T<sub>f</sub> − T<sub>i</sub>)</p>
+        <p>ΔU en J ; m en kg ; c : <b>capacité thermique massique</b> en ${UNITES.c} (énergie qu'il faut pour élever de 1 K la température de 1 kg) ; ΔT en K.</p></div>
+    </div>
+    ${exemple(`<p>Une pièce de 20 centimes (m = 5,70 g, c = 372 ${UNITES.c}) passe de 20 °C à 100 °C.</p>${demo(['ΔU = m c (T<sub>f</sub> − T<sub>i</sub>)', '= 5,70 × 10<sup>−3</sup> × 372 × (100 − 20)', `≈ ${c('170 J')}`])}`)}`);
+  const [nom, mg, cm, ti, tf] = hasard([['Un bloc d\'aluminium', 250, 897, 20, 60], ['Une casserole d\'eau', 1500, 4180, 15, 100], ['Une bille d\'acier', 30, 450, 80, 20], ['Un verre d\'eau', 200, 4180, 25, 5]]);
+  const dU = mg * 1e-3 * cm * (tf - ti);
+  c_.aToi(carte, [
+    { titre: 'Calcule ΔU', enonce: `<p>${nom} (m = ${fmt(mg)} g, c = ${fmt(cm)} ${UNITES.c}) passe de ${fmt(ti)} °C à ${fmt(tf)} °C.</p>`,
+      parties: [{ type: 'sci', q: 'Calcule sa variation d\'énergie interne ΔU (avec son signe).', label: 'ΔU =', valeur: dU, unite: 'J' + CALC, rel: .02,
+        diag: v => (proche(v, -dU, .03) ? 'Attention au signe : ΔT = T<sub>f</sub> − T<sub>i</sub>.' : proche(v, dU * 1e3, .03) ? 'La masse doit être en kg.' : 'ΔU = m c (T<sub>f</sub> − T<sub>i</sub>), m en kg.'),
+        solution: demo(['ΔU = m c (T<sub>f</sub> − T<sub>i</sub>)', `= ${fmt(mg * 1e-3)} × ${fmt(cm)} × (${fmt(tf)} − ${fmt(ti)})`, `≈ ${sci(dU, 2)} J`]) }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 3. Capacité thermique ---------- */
+function etape3(c_) {
+  const carte = c_.carte('3. Capacité thermique C d\'un objet');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Pour un objet donné, on regroupe m et c dans sa <b>capacité thermique</b> C = m c (en ${UNITES.C}).</p>
+      <div class="cle"><p class="crs-formule">ΔU = C ΔT</p>
+        <p>Un <b>écart</b> de température a la même valeur en K et en °C : on peut calculer ΔT avec des degrés Celsius.</p></div>
+    </div>
+    ${exemple(`<p>Un bol de soupe (C = 1,05 × 10<sup>3</sup> ${UNITES.C}) refroidit de 50 °C à 42 °C.</p>${demo(['ΔU = C (T<sub>f</sub> − T<sub>i</sub>)', '= 1,05 × 10<sup>3</sup> × (42 − 50)', `= ${c('−8,4 × 10<sup>3</sup> J')}`, '> ΔU < 0 : le bol a perdu de l\'énergie'])}`)}`);
+  const [C, ti, tf] = hasard([[2.5e3, 20, 65], [840, 90, 40], [1.2e4, 18, 21], [450, 200, 25]]);
+  const dU = C * (tf - ti);
+  c_.aToi(carte, [
+    { titre: 'Calcule ΔU', enonce: `<p>Un objet de capacité thermique C = ${sci(C, 2)} ${UNITES.C} passe de ${fmt(ti)} °C à ${fmt(tf)} °C.</p>`,
+      parties: [{ type: 'sci', q: 'Calcule ΔU (avec son signe).', label: 'ΔU =', valeur: dU, unite: 'J' + CALC, rel: .02,
+        diag: v => (proche(v, -dU, .03) ? 'Attention au signe : ΔT = T<sub>f</sub> − T<sub>i</sub>.' : proche(v, C * (tf - ti + 273.15), .05) ? 'Un écart de température est le même en K et en °C : n\'ajoute pas 273.' : 'ΔU = C (T<sub>f</sub> − T<sub>i</sub>).'),
+        solution: demo(['ΔU = C (T<sub>f</sub> − T<sub>i</sub>)', `= ${sci(C, 2)} × (${fmt(tf)} − ${fmt(ti)})`, `= ${sci(dU, 2)} J`]) }] },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Énergie interne U : énergie microscopique du système ; elle augmente avec la température.</p></div>
+    <div class="cle"><p>Système incompressible : <b class="th-nobr">ΔU = m c ΔT</b> = <b class="th-nobr">C ΔT</b>, avec ΔT = T<sub>f</sub> − T<sub>i</sub> (même valeur en K et en °C).</p><p>c en ${UNITES.c} ; C en ${UNITES.C}.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2b_cours.html">Cours suivant : transferts thermiques →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#energie-interne">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+TH.menu('module_2a_cours');
+</script>
+</body>
+</html>

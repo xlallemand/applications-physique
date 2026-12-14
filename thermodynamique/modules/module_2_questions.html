@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : questions — Thermodynamique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="th.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="th.js"></script>
+<script src="figures.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* ============================================================
+   Série du module 2 : 10 questions (valeurs tirées au hasard).
+   1. ΔU = m c ΔT          2. ΔU = C ΔT (signe)            3. sens du transfert
+   4. mode de transfert    5. signes de W et Q (situation)   6. ΔU = W + Q
+   7. cycle (réfrigérateur, pompe à chaleur)                 8. température finale (ΔU = Q)
+   9. Φ = Q / Δt           10. durée d'un chauffage (m c ΔT = P Δt)
+   ============================================================ */
+const { o, fq, fmt, cs, sci, proche, fr, demo, hasard, UNITES } = TH;
+const nb = (q, label, valeur, unite, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, rel: .02, calc: true, signe: false, cs: 2 }, opts);
+const sc = (q, label, valeur, unite, opts) => Object.assign({ type: 'sci', q, label, valeur, unite, rel: .02, calc: true, cs: 2 }, opts);
+
+function mcdt() {
+  const [nom, mg, c, ti, tf] = hasard([['Une pièce de 20 centimes', 5.70, 372, 20, 100], ['Un bloc de cuivre', 500, 385, 20, 80], ['Une casserole d\'eau', 2000, 4180, 18, 100], ['Une bille d\'acier', 50, 450, 90, 20]]);
+  const dU = mg * 1e-3 * c * (tf - ti);
+  return { theme: 'ΔU = m c ΔT', enonce: `<p>${nom} (m = ${fmt(mg)} g ; c = ${fmt(c)} ${UNITES.c}) passe de ${fmt(ti)} °C à ${fmt(tf)} °C.</p>`,
+    parties: [sc('Calcule sa variation d\'énergie interne (avec son signe).', 'ΔU =', dU, 'J', {
+      diag: v => (proche(v, -dU, .03) ? 'ΔT = T<sub>f</sub> − T<sub>i</sub> : attention au signe.' : proche(v, dU * 1e3, .03) ? 'La masse doit être en kg.' : 'ΔU = m c (T<sub>f</sub> − T<sub>i</sub>).'),
+      solution: demo(['ΔU = m c (T<sub>f</sub> − T<sub>i</sub>)', `= ${fmt(mg * 1e-3)} × ${fmt(c)} × (${fmt(tf)} − ${fmt(ti)})`, `≈ ${sci(dU, 2)} J`]) })] };
+}
+function cdt() {
+  const [nom, C, ti, tf] = hasard([['Un bol de soupe', 1.05e3, 50, 42], ['Une théière pleine', 4.6e3, 85, 60], ['Une brique', 1.8e3, 15, 45]]);
+  const dU = C * (tf - ti);
+  return { theme: 'ΔU = C ΔT', enonce: `<p>${nom} (C = ${sci(C, 2)} ${UNITES.C}) passe de ${fmt(ti)} °C à ${fmt(tf)} °C.</p>`,
+    parties: [sc('Calcule ΔU (avec son signe).', 'ΔU =', dU, 'J', {
+      diag: v => (proche(v, -dU, .03) ? 'Attention au signe : ΔT = T<sub>f</sub> − T<sub>i</sub>.' : 'ΔU = C (T<sub>f</sub> − T<sub>i</sub>) ; l\'écart est le même en °C et en K.'),
+      solution: demo(['ΔU = C (T<sub>f</sub> − T<sub>i</sub>)', `= ${sci(C, 2)} × (${fmt(tf)} − ${fmt(ti)})`, `= ${sci(dU, 2)} J`]) })] };
+}
+function sens() {
+  const [q, b, opts, ind] = hasard([
+    ['On plonge une cuillère froide dans un thé chaud. Le transfert thermique se fait :', 't', [o('t', 'du thé vers la cuillère'), o('c', 'de la cuillère vers le thé')], 'Du corps chaud vers le corps froid.'],
+    ['Un glaçon fond dans un verre d\'eau. Le système {glaçon} :', 'r', [o('r', 'reçoit un transfert thermique Q > 0'), o('c', 'cède un transfert thermique Q < 0')], 'L\'eau est plus chaude que le glaçon : il reçoit de l\'énergie.'],
+    ['Un transfert thermique entre deux corps s\'arrête quand :', 'e', [o('e', 'leurs températures sont égales'), o('u', 'leurs énergies internes sont égales'), o('m', 'leurs masses sont égales')], 'Équilibre thermique : même température.']]);
+  return { theme: 'Sens du transfert', parties: [fq.choix(q, opts, b, { melanger: false, colonne: true, indice: ind, solution: `<p>${ind}</p>` })] };
+}
+function mode() {
+  const [q, b] = hasard([['Les mains tendues vers un feu de camp se réchauffent.', 'r'], ['L\'air chaud monte au-dessus d\'un radiateur.', 'cv'], ['Le manche métallique d\'une poêle chauffe.', 'cd'], ['L\'énergie du Soleil arrive sur Terre.', 'r'], ['Le vent froid refroidit la peau.', 'cv']]);
+  const ind = { r: 'Onde électromagnétique : pas besoin de contact ni de matière.', cv: 'Le fluide se déplace.', cd: 'De proche en proche, sans transport de matière.' };
+  return { theme: 'Mode de transfert', parties: [fq.choix(q + ' Mode de transfert principal :', [o('cd', 'conduction'), o('cv', 'convection'), o('r', 'rayonnement')], b, { melanger: false, indice: ind[b], solution: `<p>${ind[b]}</p>` })] };
+}
+function signes() {
+  const [txt, W, Q, ind] = hasard([
+    ['On comprime un gaz dans une pompe à vélo ; le gaz chauffe et cède de l\'énergie à l\'air ambiant. Système : le gaz.', 'p', 'n', 'Le piston fournit du travail au gaz (W > 0) ; le gaz cède de l\'énergie à l\'air (Q < 0).'],
+    ['Une bouilloire électrique chauffe l\'eau. Système : l\'eau (la résistance fait partie de l\'extérieur).', 'z', 'p', 'L\'eau reçoit un transfert thermique de la résistance chaude (Q > 0) ; pas de travail sur l\'eau (W = 0).'],
+    ['Une pièce métallique chaude refroidit à l\'air. Système : la pièce.', 'z', 'n', 'Pas de travail (W = 0) ; la pièce cède de l\'énergie à l\'air (Q < 0).'],
+    ['Le fluide d\'un réfrigérateur reçoit le travail du compresseur et prend de l\'énergie aux aliments. Échanges avec le compresseur (W) et avec les aliments (Q).', 'p', 'p', 'W > 0 (reçu du compresseur) ; Q > 0 (pris aux aliments, plus chauds que le fluide).']]);
+  const opt = () => [o('p', '> 0'), o('n', '< 0'), o('z', '= 0')];
+  return { theme: 'Signes de W et Q', enonce: `<p>${txt}</p>`,
+    parties: [fq.choix('W', opt(), W, { melanger: false, indice: ind, solution: `<p>${ind}</p>` }), fq.choix('Q', opt(), Q, { melanger: false, indice: ind })] };
+}
+function premier() {
+  const [txt, W, Q] = hasard([['Un gaz reçoit un travail de 400 J et cède 150 J au milieu extérieur.', 400, -150], ['Un moteur électrique reçoit 1 200 J de travail électrique et cède 300 J à l\'air.', 1200, -300], ['Un gaz reçoit 250 J par transfert thermique et fournit un travail de 100 J.', -100, 250]]);
+  return { theme: 'Premier principe', enonce: `<p>${txt}</p>`,
+    parties: [nb('Calcule la variation d\'énergie interne du système.', 'ΔU =', W + Q, 'J', { rel: null, tol: .5, calc: false, signe: true, cs: null,
+      diag: v => (proche(v, Math.abs(W) + Math.abs(Q), .01) ? 'Une énergie cédée compte négativement.' : 'ΔU = W + Q, avec les signes.'),
+      solution: demo(['ΔU = W + Q', `= ${fmt(W)} + (${fmt(Q)})`, `= ${fmt(W + Q)} J`]) })] };
+}
+function cycle() {
+  const pac = hasard([true, false]);
+  const [W, Qf] = pac ? hasard([[1.0e3, 2.0e3], [2.4e3, 4.8e3]]) : hasard([[150, 450], [200, 600]]);
+  return { theme: pac ? 'Pompe à chaleur' : 'Réfrigérateur', enonce: `<p>Sur un cycle, le fluide d'${pac ? 'une pompe à chaleur reçoit W = ' + fmt(W) + ' J du compresseur et Q<sub>f</sub> = ' + fmt(Qf) + ' J de l\'air extérieur (source froide)' : 'un réfrigérateur reçoit W = ' + fmt(W) + ' J du compresseur et Q<sub>f</sub> = ' + fmt(Qf) + ' J de l\'intérieur'}.</p>`,
+    parties: [nb(`Calcule Q<sub>c</sub>, énergie échangée avec ${pac ? 'l\'intérieur de la maison' : 'l\'air de la cuisine'} (avec son signe).`, 'Q<sub>c</sub> =', -(W + Qf), 'J', { rel: null, tol: .5, calc: false, signe: true, cs: null,
+      diag: v => (proche(v, W + Qf, .01) ? 'Le fluide cède cette énergie : Q<sub>c</sub> < 0.' : 'Sur un cycle, ΔU = 0 : W + Q<sub>f</sub> + Q<sub>c</sub> = 0.'),
+      solution: demo(['ΔU = W + Q<sub>f</sub> + Q<sub>c</sub> = 0', `⟹ Q<sub>c</sub> = −(${fmt(W)} + ${fmt(Qf)})`, `= ${fmt(-(W + Qf))} J`]) })] };
+}
+function finale() {
+  const [mg, Q, ti, c, nom] = hasard([[5.0, 50, -10, 2.1e3, 'Un glaçon'], [200, -5.0e3, 60, 4.18e3, 'De l\'eau'], [100, 2.0e3, 20, 385, 'Un bloc de cuivre']]);
+  const tf = ti + Q / (mg * 1e-3 * c);
+  return { theme: 'Température finale', enonce: `<p>${nom} (m = ${fmt(mg)} g ; c = ${sci(c, 3)} ${UNITES.c}) à ${fmt(ti)} °C ${Q > 0 ? 'reçoit' : 'cède'} ${fmt(Math.abs(Q))} J par transfert thermique, sans travail ni changement d'état.</p>`,
+    parties: [nb('Calcule sa température finale.', 'θ<sub>f</sub> =', tf, '°C', { rel: null, tol: .15, signe: true, cs: null, dec: 1,
+      diag: v => (proche(v, ti - Q / (mg * 1e-3 * c), .01) ? 'Attention au signe de Q.' : proche(v, Q / (mg * 1e-3 * c), .02) ? 'C\'est ΔT : ajoute-le à la température initiale.' : 'ΔU = Q = m c ΔT, donc ΔT = Q / (m c).'),
+      solution: demo(['ΔU = Q', `ΔT = ${fr('Q', 'm c')}`, `= ${fr(fmt(Q), `${fmt(mg * 1e-3)} × ${sci(c, 3)}`)}`, `≈ ${fmt(Q / (mg * 1e-3 * c), 1)} K`, `θ<sub>f</sub> ≈ ${fmt(tf, 1)} °C`]) })] };
+}
+function flux() {
+  const [Q, min] = hasard([[1.8e6, 60], [4.5e5, 15], [7.2e6, 120]]);
+  const phi = Q / (min * 60);
+  return { theme: 'Flux thermique', enonce: `<p>Un mur laisse passer ${sci(Q, 2)} J en ${fmt(min)} min.</p>`,
+    parties: [nb('Calcule le flux thermique Φ.', 'Φ =', phi, 'W', { rel: .01, cs: 3,
+      diag: v => (proche(v, Q / min, .02) ? 'Δt doit être en secondes.' : 'Φ = Q / Δt.'), solution: demo([`Φ = ${fr('Q', 'Δt')}`, `= ${fr(sci(Q, 2), fmt(min * 60))}`, `= ${fmt(phi)} W`]) })] };
+}
+function chauffage() {
+  const [VmL, P, ti, tf] = hasard([[250, 900, 10, 90], [500, 2000, 20, 100], [1500, 2200, 15, 95]]);
+  const dU = VmL * 1e-3 * 4180 * (tf - ti), dt = dU / P;
+  return { theme: 'Durée d\'un chauffage', enonce: `<p>On chauffe ${fmt(VmL)} mL d'eau (c = 4 180 ${UNITES.c} ; 1,00 kg·L<sup>−1</sup>) de ${fmt(ti)} °C à ${fmt(tf)} °C avec un appareil de ${fmt(P)} W, sans perte.</p>`,
+    parties: [nb('Calcule la durée du chauffage, en secondes.', 'Δt =', dt, 's', { cs: 3,
+      diag: v => (proche(v, dt * 1e3, .03) ? 'Masse en kg.' : 'ΔU = m c ΔT = P Δt.'), solution: demo(['Δt = ' + fr('m c ΔT', 'P'), `= ${fr(`${fmt(VmL * 1e-3)} × 4 180 × ${fmt(tf - ti)}`, fmt(P))}`, `≈ ${cs(dt, 3)} s`]) })] };
+}
+
+TH.serie({
+  app: document.getElementById('app'),
+  badge: 'MODULE 2 · QUESTIONS', titre: 'Énergie interne et premier principe',
+  intro: '<p class="er-contexte">ΔU = m c ΔT, sens et modes de transfert, signes de W et Q, ΔU = W + Q, cycle, flux thermique, durée d\'un chauffage. Les valeurs changent à chaque série.</p>',
+  questions: () => [mcdt(), cdt(), sens(), mode(), signes(), premier(), cycle(), finale(), flux(), chauffage()],
+  revoir: { href: 'module_2a_cours.html', label: 'Revoir les cours' },
+  suite: { href: 'module_3_cours.html', label: 'Module 3 : résistance thermique →' },
+});
+TH.menu('module_2_questions');
+</script>
+</body>
+</html>

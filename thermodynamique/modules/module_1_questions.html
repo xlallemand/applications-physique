@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : questions — Thermodynamique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="th.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="th.js"></script>
+<script src="figures.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* ============================================================
+   Série du module 1 : 10 questions (valeurs tirées au hasard).
+   1. interprétation microscopique (P, T)        2. conversions °C → K et L → m³
+   3. P = nRT/V                                    4. n = PV/(RT) (gaz de masse donnée → masse)
+   5. T = PV/(nR)                                  6. effet d'un changement (T en K !)
+   7. volume molaire                               8. masse volumique ρ = PM/(RT)
+   9. modèle et limites                            10. montgolfière
+   Diagnostics : « T en °C », « V en L », « M en g·mol⁻¹ ».
+   ============================================================ */
+const { o, fq, fmt, cs, sci, proche, fr, demo, hasard, R, K0 } = TH;
+const nb = (q, label, valeur, unite, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, rel: .02, calc: true, signe: false, cs: 2 }, opts);
+const sc = (q, label, valeur, unite, opts) => Object.assign({ type: 'sci', q, label, valeur, unite, rel: .02, calc: true, cs: 2 }, opts);
+
+function micro() {
+  const [q, b, opts, ind] = hasard([
+    ['On chauffe un gaz dans un récipient fermé et rigide. À l\'échelle microscopique :', 'a', [o('a', 'les particules s\'agitent plus : chocs plus violents et plus fréquents, P augmente'), o('b', 'les particules grossissent : P augmente'), o('c', 'les particules sont plus nombreuses : P augmente')], 'Chauffer augmente l\'agitation ; le nombre et la taille des particules ne changent pas.'],
+    ['On pousse le piston d\'une seringue bouchée (température constante). La pression augmente car :', 'b', [o('a', 'les particules s\'agitent davantage'), o('b', 'les particules sont plus serrées : elles frappent la paroi plus souvent'), o('c', 'les particules se déforment')], 'À T constante, l\'agitation est la même ; mais il y a plus de particules par unité de volume.'],
+    ['Le zéro absolu (0 K) correspond à :', 'c', [o('a', 'la température de la glace fondante'), o('b', 'la température la plus basse sur Terre'), o('c', 'l\'absence totale d\'agitation des particules')], 'Au zéro absolu, les particules ne s\'agitent plus du tout.']]);
+  return { theme: 'Échelle microscopique', parties: [fq.choix(q, opts, b, { colonne: true, indice: ind, solution: `<p>${ind}</p>` })] };
+}
+function conversions() {
+  const th = hasard([17, 25, -10, 37, 90]), VL = hasard([2.0, 4.8, 0.75, 12]);
+  return { theme: 'Conversions', parties: [
+    nb(`θ = ${fmt(th)} °C. Calcule la température absolue T.`, 'T =', th + K0, 'K', { rel: null, tol: .6, calc: false, cs: null, dec: 0,
+      diag: v => (proche(v, th - K0, .01) ? 'On ajoute 273,15.' : 'T = θ + 273,15.'), solution: `<p>T = ${fmt(th)} + 273,15 ≈ ${fmt(Math.round(th + K0))} K.</p>` }),
+    sc(`V = ${fmt(VL)} L. Écris V en m<sup>3</sup>.`, 'V =', VL * 1e-3, 'm<sup>3</sup>', { calc: false, rel: .005,
+      diag: v => (proche(v, VL * 1e3, .01) ? '1 L = 10<sup>−3</sup> m<sup>3</sup> (on divise par 1 000).' : '1 L = 10<sup>−3</sup> m<sup>3</sup>.'), solution: `<p>V = ${sci(VL * 1e-3, 2)} m<sup>3</sup>.</p>` })] };
+}
+function pression() {
+  const [n, VL, th] = hasard([[0.26, 4.8, 17], [0.089, 2.0, 25], [0.50, 10, 0], [0.12, 3.0, 40]]);
+  const P = n * R * (th + K0) / (VL * 1e-3);
+  return { theme: 'Calculer une pression', enonce: `<p>Un récipient de ${fmt(VL)} L contient ${fmt(n)} mol de gaz parfait à ${fmt(th)} °C.</p>`,
+    parties: [sc('Calcule la pression du gaz.', 'P =', P, 'Pa', {
+      diag: v => (proche(v, P / 1e3, .03) ? 'V doit être en m<sup>3</sup> : 1 L = 10<sup>−3</sup> m<sup>3</sup>.' : th !== 0 && proche(v, n * R * th / (VL * 1e-3), .03) ? 'T doit être en kelvins, pas en °C.' : `P = ${fr('nRT', 'V')} en unités SI.`),
+      solution: demo([`P = ${fr('nRT', 'V')}`, `= ${fr(`${fmt(n)} × 8,31 × ${fmt(th + K0)}`, `${fmt(VL)} × 10<sup>−3</sup>`)}`, `≈ ${sci(P, 2)} Pa`]) })] };
+}
+function quantite() {
+  const [gaz, M, VL, Pb, th] = hasard([['d\'hélium (M = 4,0 g·mol<sup>−1</sup>)', 4.0, 2.0, 1.1, 25], ['d\'air (M = 29 g·mol<sup>−1</sup>)', 29, 10, 1.013, 20], ['de dioxyde de carbone (M = 44 g·mol<sup>−1</sup>)', 44, 5.0, 1.0, 15]]);
+  const n = Pb * 1e5 * VL * 1e-3 / (R * (th + K0)), m = n * M;
+  return { theme: 'Quantité de matière et masse', enonce: `<p>Un ballon de ${fmt(VL)} L est rempli ${gaz} à ${fmt(th)} °C sous ${fmt(Pb)} bar.</p>`,
+    parties: [sc('Calcule la quantité de matière n de gaz.', 'n =', n, 'mol', {
+        diag: v => (proche(v, n * 1e3, .03) ? 'V doit être en m<sup>3</sup>.' : proche(v, n * 1e-5, .03) ? 'P doit être en Pa : 1 bar = 10<sup>5</sup> Pa.' : proche(v, Pb * 1e5 * VL * 1e-3 / (R * th), .03) ? 'T doit être en kelvins.' : `n = ${fr('PV', 'RT')} en unités SI.`),
+        solution: demo([`n = ${fr('PV', 'RT')}`, `= ${fr(`${fmt(Pb)} × 10<sup>5</sup> × ${fmt(VL)} × 10<sup>−3</sup>`, `8,31 × ${fmt(th + K0)}`)}`, `≈ ${sci(n, 2)} mol`]) }),
+      nb('Calcule la masse de gaz, en grammes.', 'm =', m, 'g', { diag: v => (proche(v, m / 1e3, .03) ? 'Avec M en g·mol<sup>−1</sup>, m = nM est en grammes.' : 'm = n M.'), solution: `<p>m = n M ≈ ${cs(m, 2)} g.</p>` })] };
+}
+function temperature() {
+  const [n, Pb, VL] = hasard([[0.089, 1.1, 3.0], [0.20, 1.5, 4.0], [0.050, 2.0, 0.80]]);
+  const T = Pb * 1e5 * VL * 1e-3 / (n * R);
+  return { theme: 'Calculer une température', enonce: `<p>${fmt(n)} mol de gaz occupent ${fmt(VL)} L sous ${fmt(Pb)} bar.</p>`,
+    parties: [nb('Calcule sa température T, en kelvins.', 'T =', T, 'K', { cs: 3,
+      diag: v => (proche(v, T * 1e3, .03) ? 'V doit être en m<sup>3</sup>.' : proche(v, T / 1e5, .03) ? 'P doit être en Pa.' : proche(v, T - K0, .03) ? 'C\'est la température en °C : la question demande des kelvins.' : `T = ${fr('PV', 'nR')}.`),
+      solution: demo([`T = ${fr('PV', 'nR')}`, `= ${fr(`${fmt(Pb)} × 10<sup>5</sup> × ${fmt(VL)} × 10<sup>−3</sup>`, `${fmt(n)} × 8,31`)}`, `≈ ${cs(T, 3)} K`]) })] };
+}
+function changement() {
+  const [t1, t2] = hasard([[17, 34], [20, 40], [15, 30]]);
+  const k = (t2 + K0) / (t1 + K0);
+  return { theme: 'Effet d\'un changement', enonce: `<p>Un gaz enfermé dans un récipient rigide passe de ${fmt(t1)} °C à ${fmt(t2)} °C.</p>`,
+    parties: [fq.choix('Sa pression :', [o('d', 'double'), o('p', 'augmente un peu, sans doubler'), o('i', 'ne change pas')], 'p', { melanger: false,
+        indices: { d: 'La température double en °C, pas en kelvins : c\'est T en K qui compte dans PV = nRT.', i: 'À volume constant, P est proportionnelle à T (en K).' }, solution: `<p>T passe de ${fmt(t1 + 273)} K à ${fmt(t2 + 273)} K : P est multipliée par ${cs(k, 3)} seulement.</p>` }),
+      nb('Par combien la pression est-elle multipliée ?', 'facteur :', k, '', { rel: .005, cs: 3,
+        diag: v => (proche(v, 2, .01) ? 'Les températures doivent être en kelvins.' : `Facteur = ${fr('T<sub>2</sub>', 'T<sub>1</sub>')} en kelvins.`), solution: demo([`${fr('P<sub>2</sub>', 'P<sub>1</sub>')} = ${fr('T<sub>2</sub>', 'T<sub>1</sub>')}`, `= ${fr(fmt(t2 + K0), fmt(t1 + K0))}`, `≈ ${cs(k, 3)}`]) })] };
+}
+function volumeMolaire() {
+  const [th, Pb] = hasard([[20, 1.0], [0, 1.013], [25, 1.013], [-10, 1.013]]);
+  const Vm = R * (th + K0) / (Pb * 1e5) * 1e3;
+  return { theme: 'Volume molaire', parties: [nb(`Calcule le volume molaire d'un gaz à ${fmt(th)} °C sous ${fmt(Pb)} bar, en L·mol<sup>−1</sup>.`, 'V<sub>m</sub> =', Vm, 'L·mol<sup>−1</sup>', { rel: .01, cs: 3,
+      diag: v => (proche(v, Vm / 1e3, .02) ? 'Convertis les m<sup>3</sup>·mol<sup>−1</sup> en L·mol<sup>−1</sup>.' : `V<sub>m</sub> = ${fr('RT', 'P')}, T en K, P en Pa.`),
+      solution: demo([`V<sub>m</sub> = ${fr('RT', 'P')}`, `= ${fr(`8,31 × ${fmt(th + K0)}`, `${fmt(Pb)} × 10<sup>5</sup>`)}`, `≈ ${cs(Vm, 3)} L·mol<sup>−1</sup>`]) }),
+    fq.choix('Ce volume molaire dépend-il de la nature du gaz ?', [o('n', 'non'), o('o', 'oui')], 'n', { melanger: false, indice: 'Loi d\'Avogadro-Ampère : V<sub>m</sub> = RT/P.', solution: '<p>Non : même V<sub>m</sub> pour tous les gaz dans les mêmes conditions.</p>' })] };
+}
+function masseVolumique() {
+  const [lieu, Pb, th] = hasard([['au niveau de la mer (1,0 bar, 20 °C)', 1.0, 20], ['au sommet de l\'Everest (0,30 bar, −40 °C)', 0.30, -40], ['dans un pneu (2,5 bar, 25 °C)', 2.5, 25]]);
+  const rho = Pb * 1e5 * 28.9e-3 / (R * (th + K0));
+  return { theme: 'Masse volumique de l\'air', enonce: `<p>Air (M = 28,9 g·mol<sup>−1</sup>) ${lieu}.</p>`,
+    parties: [nb('Calcule la masse volumique de l\'air.', 'ρ =', rho, 'kg·m<sup>−3</sup>', {
+      diag: v => (proche(v, rho * 1e3, .03) ? 'M doit être en kg·mol<sup>−1</sup>.' : proche(v, Pb * 1e5 * 28.9e-3 / (R * th), .03) ? 'T doit être en kelvins.' : `ρ = ${fr('PM', 'RT')}.`),
+      solution: demo([`ρ = ${fr('PM', 'RT')}`, `= ${fr(`${fmt(Pb)} × 10<sup>5</sup> × 28,9 × 10<sup>−3</sup>`, `8,31 × ${fmt(th + K0)}`)}`, `≈ ${cs(rho, 2)} kg·m<sup>−3</sup>`]) })] };
+}
+function modele() {
+  const [q, b, opts, ind] = hasard([
+    ['Dans le modèle du gaz parfait, les particules :', 'a', [o('a', 'sont ponctuelles et n\'interagissent que par des chocs'), o('b', 's\'attirent fortement'), o('c', 'sont immobiles')], 'Particules ponctuelles, sans interaction autre que les chocs.'],
+    ['Le modèle du gaz parfait convient mal :', 'b', [o('a', 'pour l\'air à 1 bar'), o('b', 'pour un gaz à très haute pression'), o('c', 'pour un gaz chaud à 1 bar')], 'Il faut une pression et une masse volumique pas trop élevées.'],
+    ['Dans PV = nRT, le volume s\'exprime en :', 'b', [o('a', 'L'), o('b', 'm<sup>3</sup>'), o('c', 'mL')], 'Unités SI : Pa, m<sup>3</sup>, mol, K.']]);
+  return { theme: 'Le modèle', parties: [fq.choix(q, opts, b, { colonne: true, indice: ind, solution: `<p>${ind}</p>` })] };
+}
+function montgolfiere() {
+  const th = hasard([80, 90, 100, 120]);
+  const k = (20 + K0) / (th + K0);
+  return { theme: 'Montgolfière', enonce: `<p>L'air d'une montgolfière ouverte en bas est chauffé de 20 °C à ${fmt(th)} °C ; la pression reste la même.</p>`,
+    parties: [fq.choix('La masse volumique de l\'air intérieur :', [o('d', 'diminue'), o('a', 'augmente'), o('i', 'ne change pas')], 'd', { melanger: false, indice: 'ρ = PM/(RT) : à P constante, ρ diminue quand T augmente.', solution: '<p>ρ diminue : l\'air chaud est moins dense.</p>' }),
+      nb('Quelle fraction de la masse d\'air initiale reste dans l\'enveloppe ? (nombre entre 0 et 1)', 'fraction :', k, '', { rel: .01,
+        diag: v => (proche(v, 20 / th, .03) ? 'Températures en kelvins.' : proche(v, 1 / k, .02) ? 'C\'est l\'inverse.' : `m est proportionnelle à ρ, donc à 1/T : ${fr('T<sub>froid</sub>', 'T<sub>chaud</sub>')}.`),
+        solution: demo([`${fr('m<sub>chaud</sub>', 'm<sub>froid</sub>')} = ${fr('T<sub>froid</sub>', 'T<sub>chaud</sub>')}`, `= ${fr('293', fmt(th + 273))}`, `≈ ${cs(k, 2)}`]) })] };
+}
+
+TH.serie({
+  app: document.getElementById('app'),
+  badge: 'MODULE 1 · QUESTIONS', titre: 'Le gaz parfait',
+  intro: '<p class="er-contexte">Échelle microscopique, conversions, PV = nRT dans tous les sens, effet d\'un changement, volume molaire, masse volumique, montgolfière. R = 8,31 J·K<sup>−1</sup>·mol<sup>−1</sup>. Les valeurs changent à chaque série.</p>',
+  questions: () => [micro(), conversions(), pression(), quantite(), temperature(), changement(), volumeMolaire(), masseVolumique(), modele(), montgolfiere()],
+  revoir: { href: 'module_1a_cours.html', label: 'Revoir les cours' },
+  suite: { href: 'module_2a_cours.html', label: 'Module 2 : énergie interne →' },
+});
+TH.menu('module_1_questions');
+</script>
+</body>
+</html>

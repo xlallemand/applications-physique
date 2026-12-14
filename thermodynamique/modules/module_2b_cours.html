@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : transferts thermiques — Thermodynamique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="th.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="th.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · COURS 2 / 4</span>
+    <h2 class="er-titre">Transferts thermiques : sens et modes</h2>
+    <p class="er-contexte">Deux corps à des températures différentes échangent de l'énergie : c'est un transfert thermique, noté Q. Il se fait toujours dans le même sens, et de trois façons possibles.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 2b : transferts thermiques (reprise mise à niveau de transferts-thermiques, module 1).
+   1. Sens du transfert : spontanément du chaud vers le froid, irréversible ; équilibre thermique
+   2. Les trois modes : conduction, convection, rayonnement (figure TH.modes) ; exemple du feu de camp
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { o, demo } = TH;
+const c = h => `<span class="c">${h}</span>`;
+
+/* ---------- 1. Sens ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Du corps chaud vers le corps froid');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>Un <b>transfert thermique</b> Q (en J) se fait <b>spontanément du corps chaud vers le corps froid</b>. Il est <b>irréversible</b> : il ne s'inverse jamais de lui-même.</p>
+        <p>Il s'arrête quand les deux corps ont la même température : c'est l'<b>équilibre thermique</b>.</p></div>
+      <p>À l'échelle microscopique, les particules du corps chaud, plus agitées, cèdent de l'énergie à celles du corps froid lors de leurs chocs.</p>
+    </div>
+    ${exemple(demo(['Un glaçon (−10 °C) dans un verre d\'eau (20 °C)', '> donc :', `${c('l\'eau cède de l\'énergie au glaçon')}`, '> jusqu\'à ce que tout soit à la même température']))}`);
+  const [txt, bonne, opts, ind] = hasard([
+    ['Une main (33 °C) tient une canette froide (5 °C). Le transfert thermique se fait :', 'm', [o('m', 'de la main vers la canette'), o('c', 'de la canette vers la main')], 'La main est plus chaude que la canette.'],
+    ['En hiver, l\'air de la maison est à 19 °C et l\'air extérieur à 2 °C. Le transfert thermique à travers les murs se fait :', 'i', [o('i', 'de l\'intérieur vers l\'extérieur'), o('e', 'de l\'extérieur vers l\'intérieur')], 'Du plus chaud vers le plus froid : de l\'intérieur vers l\'extérieur.'],
+    ['Un four à 200 °C contient un gâteau à 20 °C. Le transfert thermique se fait :', 'f', [o('f', 'du four vers le gâteau'), o('g', 'du gâteau vers le four')], 'Le four est plus chaud que le gâteau.']]);
+  c_.aToi(carte, [
+    { titre: 'Sens du transfert', parties: [
+      { type: 'choix', q: txt, options: opts, bonne, melanger: false, colonne: true, indice: ind, solution: `<p>${ind}</p>` },
+      { type: 'choix', q: 'Le transfert s\'arrête quand :', options: [o('t', 'les deux corps ont la même température'), o('e', 'les deux corps ont la même énergie interne'), o('f', 'le corps chaud est devenu froid')], bonne: 't', colonne: true,
+        indice: 'C\'est la température qui fixe le sens du transfert.', solution: '<p>À l\'équilibre thermique, les températures sont égales.</p>' }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Modes ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Trois modes de transfert');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b>Conduction</b> : de proche en proche, par contact, <b>sans transport de matière</b> (surtout dans les solides).</p>
+        <p><b>Convection</b> : par un <b>mouvement d'ensemble du fluide</b> (liquide ou gaz) : le fluide chaud, moins dense, monte.</p>
+        <p><b>Rayonnement</b> : par une <b>onde électromagnétique</b> (infrarouge, lumière), même dans le vide.</p></div>
+    </div>
+    ${TH.modes()}
+    ${exemple(`<p>Près d'un feu de camp :</p>${demo(['les mains tendues vers le feu se réchauffent : rayonnement', 'l\'air chaud monte au-dessus des flammes : convection', `un bâton dans le feu chauffe jusqu'au bout tenu en main : ${c('conduction')}`])}`)}`);
+  const cas = hasard([
+    ['Le Soleil chauffe la Terre à travers le vide spatial.', 'r'],
+    ['La poignée métallique d\'une casserole sur le feu devient chaude.', 'cd'],
+    ['L\'eau d\'une casserole chauffée par le fond se mélange : l\'eau chaude monte.', 'cv'],
+    ['Un radiateur chauffe l\'air de la pièce, qui circule.', 'cv'],
+    ['On se brûle en touchant une plaque de cuisson.', 'cd']]);
+  const ind = { r: 'Seul le rayonnement traverse le vide.', cd: 'Le métal transmet l\'énergie de proche en proche, sans que la matière se déplace.', cv: 'C\'est le fluide lui-même qui se déplace.' };
+  c_.aToi(carte, [
+    { titre: 'Reconnais le mode', parties: [
+      { type: 'choix', q: cas[0] + ' Mode de transfert principal :', options: [o('cd', 'conduction'), o('cv', 'convection'), o('r', 'rayonnement')], bonne: cas[1], melanger: false, indice: ind[cas[1]], solution: `<p>${ind[cas[1]]}</p>` },
+      { type: 'choix', q: 'Quel mode de transfert peut se faire dans le vide ?', options: [o('cd', 'conduction'), o('cv', 'convection'), o('r', 'rayonnement')], bonne: 'r', melanger: false,
+        indice: 'Conduction et convection ont besoin de matière.', solution: '<p>Le rayonnement : une onde électromagnétique se propage dans le vide.</p>' }] },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Le transfert thermique Q va spontanément du corps chaud vers le corps froid ; il est irréversible et s'arrête à l'équilibre thermique.</p></div>
+    <div class="cle"><p>Conduction (contact, sans transport de matière) ; convection (mouvement du fluide) ; rayonnement (onde électromagnétique, même dans le vide).</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2c_cours.html">Cours suivant : premier principe →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#transferts">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+TH.menu('module_2b_cours');
+</script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : flux thermique — Thermodynamique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="th.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="th.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · COURS 4 / 4</span>
+    <h2 class="er-titre">Flux thermique</h2>
+    <p class="er-contexte">Pour savoir si un transfert thermique est rapide, on rapporte l'énergie transférée à la durée du transfert : c'est le flux thermique, une puissance.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 2d : flux thermique (reprise mise à niveau de transferts-thermiques, module 2).
+   1. Φ = Q / Δt (W) ; calcul d'un flux, d'une durée
+   2. Chauffer de l'eau : ΔU = m c ΔT = P Δt (thé au micro-ondes)
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { o, demo, fmt, cs, sci, fr, proche, CALC, UNITES } = TH;
+const c = h => `<span class="c">${h}</span>`;
+
+/* ---------- 1. Φ = Q / Δt ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Φ = Q / Δt');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p class="crs-formule">Φ = ${fr('Q', 'Δt')}</p>
+        <p>Φ : <b>flux thermique</b> en watts (W) ; Q : transfert thermique en J ; Δt : durée en s. Le flux est l'énergie transférée en une seconde : c'est une puissance.</p></div>
+    </div>
+    ${exemple(`<p>Un mur laisse passer 1,8 × 10<sup>6</sup> J en une heure.</p>${demo([`Φ = ${fr('Q', 'Δt')}`, `= ${fr('1,8 × 10<sup>6</sup>', '3 600')}`, `= ${c('500 W')}`])}`)}`);
+  const [Q, h] = hasard([[7.2e6, 2], [3.6e5, 0.5], [2.16e7, 6], [5.4e5, 0.25]]);
+  const phi = Q / (h * 3600);
+  c_.aToi(carte, [
+    { titre: 'Calcule le flux', enonce: `<p>Une fenêtre laisse passer Q = ${sci(Q, 2)} J en ${fmt(h * 60)} min.</p>`,
+      parties: [{ type: 'nombre', q: 'Calcule le flux thermique Φ.', label: 'Φ =', valeur: phi, rel: .01, unite: 'W' + CALC, signe: false,
+        diag: v => (proche(v, Q / (h * 60), .02) ? 'La durée doit être en secondes, pas en minutes.' : proche(v, Q / h, .02) ? 'La durée doit être en secondes, pas en heures.' : 'Φ = Q / Δt, Δt en s.'),
+        solution: demo([`Φ = ${fr('Q', 'Δt')}`, `= ${fr(sci(Q, 2), fmt(h * 3600))}`, `= ${fmt(phi)} W`]) }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Chauffer de l'eau ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Durée d\'un chauffage');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Un appareil de puissance P fournit à l'eau l'énergie P Δt. Si tout est reçu par l'eau (pas de perte) et qu'elle ne reçoit pas de travail : ΔU = Q = P Δt.</p>
+      <div class="cle"><p class="crs-formule">m c ΔT = P Δt</p></div>
+    </div>
+    ${exemple(`<p>250 mL d'eau (m = 0,250 kg, c = 4 180 ${UNITES.c}) passent de 10 °C à 90 °C dans un four à micro-ondes de 900 W.</p>${demo(['ΔU = m c ΔT', '= 0,250 × 4 180 × (90 − 10)', '= 8,36 × 10<sup>4</sup> J', `Δt = ${fr('ΔU', 'P')}`, `= ${fr('8,36 × 10<sup>4</sup>', '900')}`, `≈ ${c('92,9 s')}`])}`)}`);
+  const [VmL, P, ti, tf] = hasard([[500, 2000, 20, 100], [1000, 2200, 15, 95], [300, 800, 20, 70]]);
+  const dU = VmL * 1e-3 * 4180 * (tf - ti), dt = dU / P;
+  c_.aToi(carte, [
+    { titre: 'Durée du chauffage', enonce: `<p>Une bouilloire de ${fmt(P)} W chauffe ${fmt(VmL)} mL d'eau de ${fmt(ti)} °C à ${fmt(tf)} °C (ρ = 1,00 kg·L<sup>−1</sup> ; c = 4 180 ${UNITES.c} ; pas de perte).</p>`,
+      parties: [{ type: 'nombre', q: 'Calcule la durée du chauffage, en secondes.', label: 'Δt =', valeur: dt, rel: .02, unite: 's' + CALC, signe: false,
+        diag: v => (proche(v, dt * 1e3, .03) ? 'La masse doit être en kg : 500 mL d\'eau ont une masse de 0,500 kg.' : proche(v, dU * P, .05) ? 'Δt = ΔU / P (on divise).' : 'ΔU = m c ΔT, puis Δt = ΔU / P.'),
+        solution: demo(['ΔU = m c ΔT', `= ${fmt(VmL * 1e-3)} × 4 180 × (${fmt(tf)} − ${fmt(ti)})`, `≈ ${sci(dU, 3)} J`, `Δt = ${fr('ΔU', 'P')}`, `≈ ${cs(dt, 3)} s`]) }] },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p class="crs-formule">Φ = ${fr('Q', 'Δt')}</p><p>Φ en W, Q en J, Δt en s : énergie transférée par seconde.</p></div>
+    <div class="cle"><p>Chauffage sans perte : <span class="th-nobr">m c ΔT = P Δt</span>.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2_simulation.html">Atelier : bilan d'énergie →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#flux">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+TH.menu('module_2d_cours');
+</script>
+</body>
+</html>

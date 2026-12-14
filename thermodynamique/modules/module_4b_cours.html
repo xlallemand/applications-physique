@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 4 : température de la Terre — Thermodynamique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="th.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="th.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 4 · COURS 2 / 2</span>
+    <h2 class="er-titre">Température moyenne de la Terre (exercice à savoir refaire)</h2>
+    <p class="er-contexte">La Terre reçoit le rayonnement du Soleil et rayonne elle-même vers l'espace. Sa température moyenne est constante : elle est à l'équilibre thermique. Données : p<sub>s</sub> = 1,36 × 10<sup>3</sup> W·m<sup>−2</sup> (puissance surfacique solaire reçue face au Soleil) ; α = 0,30 ; σ = 5,67 × 10<sup>−8</sup> W·m<sup>−2</sup>·K<sup>−4</sup>.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 4b : l'exercice du cours, questions 1 à 6, en « À toi » par étapes.
+   1. Q1 P_T = p_s π R_T² (disque) ; Q2 p_T = P_T / (4π R_T²) = p_s / 4 = 340 W·m⁻²
+   2. Q3 p_abs = 0,70 × 340 = 238 W·m⁻² ; Q4 σT⁴ = p_abs ⟹ T ≈ 255 K ≈ −18 °C
+   3. Q5 15 °C en réalité : effet de serre (figure du bilan radiatif) ; Q6 sans albédo : 278 K ≈ 5 °C
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { o, demo, fmt, cs, fr, proche, CALC, UNITES, SIGMA, K0, rac4 } = TH;
+const c = h => `<span class="c">${h}</span>`;
+const RT2 = 'R<sub>T</sub><sup>2</sup>';
+
+/* ---------- 1. Puissance reçue, répartie sur la sphère ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Puissance reçue par la Terre');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Vus du Soleil, les rayons arrivent sur la Terre comme sur un <b>disque</b> de rayon R<sub>T</sub>, de surface π${RT2}. La Terre tourne : cette puissance se répartit sur toute sa surface, une <b>sphère</b> de surface 4π${RT2}.</p>
+    </div>
+    ${TH.disque()}${TH.sphere()}
+    ${exemple(demo([`P<sub>T</sub> = p<sub>s</sub> × π${RT2}`, `p<sub>T</sub> = ${fr('P<sub>T</sub>', `4π${RT2}`)}`, `= ${fr(`p<sub>s</sub> π${RT2}`, `4π${RT2}`)}`, `= ${c(fr('p<sub>s</sub>', '4'))}`]))}`);
+  c_.aToi(carte, [
+    { titre: 'Questions 1 et 2', parties: [
+      { type: 'choix', q: '1. La puissance P<sub>T</sub> reçue par la Terre est :', options: [o('d', `P<sub>T</sub> = p<sub>s</sub> × π${RT2}`), o('s', `P<sub>T</sub> = p<sub>s</sub> × 4π${RT2}`), o('r', 'P<sub>T</sub> = p<sub>s</sub> × R<sub>T</sub>')], bonne: 'd', melanger: false,
+        indice: 'Les rayons interceptés par la Terre sont ceux qui traversent un disque de rayon R<sub>T</sub>.', solution: `<p>P<sub>T</sub> = p<sub>s</sub> × π${RT2} (surface du disque).</p>` },
+      { type: 'nombre', q: '2. Calcule p<sub>T</sub>, puissance surfacique moyenne reçue par la surface de la Terre.', label: 'p<sub>T</sub> =', valeur: 340, tol: 1, unite: UNITES.p, signe: false,
+        diag: v => (proche(v, 1360, .01) ? 'Cette puissance se répartit sur toute la sphère : 4 fois la surface du disque.' : proche(v, 680, .01) ? 'La sphère a une surface 4 fois plus grande que le disque (pas 2).' : 'p<sub>T</sub> = p<sub>s</sub> / 4.'),
+        solution: demo([`p<sub>T</sub> = ${fr('p<sub>s</sub>', '4')}`, `= ${fr('1,36 × 10<sup>3</sup>', '4')}`, '= 340 W·m<sup>−2</sup>']) }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Puissance absorbée et température ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Puissance absorbée et température d\'équilibre');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>À l'<b>équilibre thermique</b> (température moyenne constante), la Terre <b>réémet toute l'énergie qu'elle absorbe</b>. Assimilée à un corps noir, elle rayonne σT<sup>4</sup> :</p>
+        <p class="crs-formule">σ T<sup>4</sup> = p<sub>abs</sub> = (1 − α) ${fr('p<sub>s</sub>', '4')}</p></div>
+    </div>`);
+  const T = Math.pow(238 / SIGMA, .25);
+  c_.aToi(carte, [
+    { titre: 'Questions 3 et 4', parties: [
+      { type: 'nombre', q: '3. L\'albédo de la Terre vaut 0,30. Calcule la puissance surfacique p<sub>abs</sub> absorbée.', label: 'p<sub>abs</sub> =', valeur: 238, tol: 1, unite: UNITES.p, signe: false,
+        diag: v => (proche(v, 102, .02) ? '0,30 × 340 est la part réfléchie : la Terre absorbe 70 %.' : proche(v, .7 * 1360, .01) ? 'Pars de p<sub>T</sub> = 340 W·m<sup>−2</sup>.' : 'p<sub>abs</sub> = (1 − α) p<sub>T</sub>.'),
+        solution: demo(['p<sub>abs</sub> = (1 − α) p<sub>T</sub>', '= 0,70 × 340', '= 238 W·m<sup>−2</sup>']) },
+      { type: 'nombre', q: '4. Calcule la température T de la surface de la Terre, en kelvins.', label: 'T =', valeur: T, rel: .006, unite: 'K' + CALC, signe: false,
+        diag: v => (proche(v, Math.sqrt(238 / SIGMA), .03) ? 'C\'est la racine quatrième, pas la racine carrée.' : proche(v, Math.pow(340 / SIGMA, .25), .01) ? 'Utilise la puissance absorbée, 238 W·m<sup>−2</sup>.' : `T = ${rac4(fr('p<sub>abs</sub>', 'σ'))}.`),
+        solution: demo(['σ T<sup>4</sup> = p<sub>abs</sub>', `⟺ T = ${rac4(fr('p<sub>abs</sub>', 'σ'))}`, `= ${rac4(fr('238', '5,67 × 10<sup>−8</sup>'))}`, '≈ 255 K', '> soit θ = 255 − 273 ≈ −18 °C']) },
+      { type: 'nombre', q: 'Convertis cette température en degrés Celsius.', label: 'θ =', valeur: T - K0, tol: 1.2, unite: '°C', dec: 0,
+        diag: () => 'θ = T − 273.', solution: '<p>θ ≈ 255 − 273 = −18 °C.</p>' }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 3. Effet de serre ---------- */
+function etape3(c_) {
+  const carte = c_.carte('3. Effet de serre et rôle de l\'albédo');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>La température moyenne réelle de la surface est d'environ 15 °C, bien plus que −18 °C.</p>
+      <div class="cle"><p><b>Effet de serre</b> : phénomène naturel de réchauffement ; des gaz de l'atmosphère (vapeur d'eau, CO<sub>2</sub>, méthane) absorbent une partie du rayonnement infrarouge émis par le sol et en renvoient une partie vers lui.</p>
+        <p>Plus d'effet de serre ⟹ température plus élevée ; albédo plus faible ⟹ température plus élevée.</p></div>
+    </div>
+    ${TH.bilanRadiatif()}`);
+  const T = Math.pow(340 / SIGMA, .25);
+  c_.aToi(carte, [
+    { titre: 'Questions 5 et 6', parties: [
+      { type: 'choix', q: '5. Qu\'est-ce qui explique l\'écart entre −18 °C et 15 °C ?', options: [o('s', 'l\'effet de serre'), o('a', 'l\'albédo'), o('n', 'l\'énergie du noyau terrestre')], bonne: 's', melanger: false,
+        indice: 'Le calcul n\'a pas tenu compte de l\'atmosphère, qui renvoie de l\'infrarouge vers le sol.', solution: '<p>L\'effet de serre : l\'atmosphère renvoie vers le sol une partie de l\'infrarouge qu\'il émet.</p>' },
+      { type: 'nombre', q: '6. Sans albédo (toute la puissance reçue est absorbée), quelle serait la température de la Terre, en kelvins ?', label: 'T =', valeur: T, rel: .006, unite: 'K' + CALC, signe: false,
+        diag: v => (proche(v, Math.pow(238 / SIGMA, .25), .01) ? 'Sans albédo, la Terre absorbe 100 % : p<sub>abs</sub> = 340 W·m<sup>−2</sup>.' : `T = ${rac4(fr('340', 'σ'))}.`),
+        solution: demo([`T = ${rac4(fr('340', '5,67 × 10<sup>−8</sup>'))}`, '≈ 278 K', '> soit θ ≈ 5 °C : plus chaud qu\'avec l\'albédo']) }] },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Puissance reçue : <span class="th-nobr">p<sub>s</sub> π${RT2}</span> (disque), répartie sur <span class="th-nobr">4π${RT2}</span> : <span class="th-nobr">p<sub>T</sub> = p<sub>s</sub> / 4 = 340 W·m<sup>−2</sup></span>.</p></div>
+    <div class="cle"><p>Équilibre : <span class="th-nobr">σ T<sup>4</sup> = (1 − α) p<sub>s</sub> / 4</span> ⟹ T ≈ 255 K ≈ −18 °C (sans effet de serre) ; sans albédo 278 K.</p></div>
+    <div class="cle"><p>15 °C en réalité : effet de serre. Plus d'effet de serre ou moins d'albédo ⟹ T plus élevée.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_4_simulation.html">Simulateur : bilan radiatif de la Terre →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_4.html#bilan">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+TH.menu('module_4b_cours');
+</script>
+</body>
+</html>

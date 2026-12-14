@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 4 : fiche récapitulative — Thermodynamique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="th.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="th.js"></script>
+<script src="figures.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 4 : une section par sous-module de cours (ancres du PLAN) */
+const { fr, UNITES, rac4 } = TH;
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 4 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Température de la Terre</h2></div>
+
+  <section class="er-card" id="corps-noir">
+    <h3 class="cours-titre">Corps noir, Stefan-Boltzmann, albédo</h3>
+    <div class="cle"><p>Corps noir : absorbe tout le rayonnement reçu ; plus il est chaud, plus il rayonne et plus λ<sub>max</sub> est courte.</p></div>
+    <div class="cle"><p class="som-formule">P = σ T<sup>4</sup> &nbsp; ⟺ &nbsp; T = ${rac4(fr('P', 'σ'))}</p><p>P puissance surfacique en ${UNITES.p} ; T en K ; σ = 5,67 × 10<sup>−8</sup> ${UNITES.sigma} (à savoir utiliser).</p></div>
+    <div class="cle"><p class="som-formule">α = ${fr('P<sub>r</sub>', 'P<sub>i</sub>')}</p><p>Part réfléchie ; puissance absorbée (1 − α) P<sub>i</sub>. Océan 0,05 à 0,15 ; forêt 0,05 à 0,20 ; sable 0,25 à 0,45 ; neige 0,8 ; Terre 0,30.</p></div>
+  </section>
+
+  <section class="er-card" id="bilan">
+    <h3 class="cours-titre">Bilan radiatif de la Terre (à savoir refaire)</h3>
+    <div class="cle"><p>P<sub>T</sub> = p<sub>s</sub> π R<sub>T</sub><sup>2</sup> (disque) répartie sur 4π R<sub>T</sub><sup>2</sup> : p<sub>T</sub> = p<sub>s</sub> / 4 = 340 W·m<sup>−2</sup> ; p<sub>abs</sub> = 0,70 × 340 = 238 W·m<sup>−2</sup>.</p>
+      <p>Équilibre thermique : σ T<sup>4</sup> = p<sub>abs</sub> ⟹ T = ${rac4(fr('238', 'σ'))} ≈ 255 K ≈ −18 °C (sans albédo : 278 K ≈ 5 °C).</p></div>
+    <div class="cle"><p>15 °C en réalité : effet de serre (vapeur d'eau, CO<sub>2</sub> absorbent l'infrarouge émis par le sol). Plus d'effet de serre ou moins d'albédo ⟹ T plus élevée.</p></div>
+  </section>
+
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_4a_cours.html">Revoir le cours</a>
+    <a class="btn-primary" style="text-decoration:none" href="module_4_questions.html">Questions sur la température de la Terre</a></div>`;
+TH.menu('fiche_4');
+</script>
+</body>
+</html>

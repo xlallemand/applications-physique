@@ -98,6 +98,12 @@
       'module_2a_cours', 'module_2b_cours', 'module_2_questions',
       '↗decroissance-radioactive/index', 'module_3a_cours', 'module_3b_cours', 'module_3c_cours', 'module_3d_cours', 'module_3_questions',
       'module_4a_cours', 'module_4b_cours', 'module_4c_cours', 'module_4_questions'] },
+    'thermodynamique': { ex: 14, pages: [
+      '↗gaz-parfait/index', 'module_1a_cours', 'module_1b_cours', 'module_1c_cours', 'module_1_questions',
+      'module_2a_cours', 'module_2b_cours', 'module_2c_cours', 'module_2d_cours', 'module_2_simulation', 'module_2_questions',
+      'module_3_cours', 'module_3_questions',
+      'module_4a_cours', 'module_4b_cours', 'module_4_simulation', 'module_4_questions',
+      'module_5a_cours', 'module_5b_cours', 'module_5c_cours', 'module_5_simulation', 'module_5_questions'] },
     'mecanique-fluides': { ex: 6, pages: [
       'module_1a_cours', 'module_1b_cours', 'module_1c_cours', 'module_1_questions',
       'module_2a_cours', 'module_2b_cours', 'module_2c_cours', 'module_2d_cours', 'module_2_questions',

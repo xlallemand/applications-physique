@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 5 : questions — Thermodynamique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="th.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/equations.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="th.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="../../assets/equations.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* ============================================================
+   Série du module 5 : 10 questions (valeurs tirées au hasard).
+   1. Φ = hS(Tth − T)           2. équation différentielle      3. τ = mc/(hS)
+   4. vérifier une solution     5. valeurs à t = 0 et à l'infini 6. T(t)
+   7. τ par la tangente         8. τ par les 63 %                 9. durée (éditeur EQ, outil ln, puis calcul)
+   10. refroidir plus vite (h, S, m)
+   ============================================================ */
+const { o, fq, fmt, cs, sci, proche, fr, demo, hasard, UNITES, Tth, T0, dd, ex, newton } = TH;
+const nb = (q, label, valeur, unite, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, rel: .02, calc: true, signe: false, cs: 2 }, opts);
+const E_T = ex('−t/τ');
+const r = (a, b) => a + Math.random() * (b - a);
+
+function fluxNewton() {
+  const [hS, T, Tt] = hasard([[0.92, 23, -18], [0.50, 70, 20], [1.2, 4, 21]]);
+  const phi = hS * (Tt - T);
+  return { theme: 'Loi de Newton', enonce: `<p>Un système à ${fmt(T)} °C est placé dans un thermostat à ${fmt(Tt)} °C ; h S = ${fmt(hS)} W·K<sup>−1</sup>.</p>`,
+    parties: [nb('Calcule le flux Φ reçu par le système (avec son signe).', 'Φ =', phi, 'W', { signe: true, rel: .01,
+      diag: v => (proche(v, -phi, .02) ? `Φ = h S (${Tth} − T) : attention au signe.` : `Φ = h S (${Tth} − T).`), solution: demo([`Φ = h S (${Tth} − T)`, `= ${fmt(hS)} × (${fmt(Tt)} − (${fmt(T)}))`, `≈ ${cs(phi, 2)} W`]) })] };
+}
+function equadiff() {
+  return { theme: 'Équation différentielle', enonce: `<p>Pendant Δt très petit : m c ΔT = h S (${Tth} − T) Δt.</p>`,
+    parties: [fq.choix('On en déduit :', [o('a', `${dd('T')} + ${fr('T', 'τ')} = ${fr(Tth, 'τ')}, τ = ${fr('m c', 'h S')}`), o('b', `${dd('T')} + ${fr('T', 'τ')} = ${fr(Tth, 'τ')}, τ = ${fr('h S', 'm c')}`), o('c', `${dd('T')} − ${fr('T', 'τ')} = ${fr(Tth, 'τ')}, τ = ${fr('m c', 'h S')}`)], 'a', { colonne: true,
+      indice: `${dd('T')} = ${fr('h S', 'm c')} (${Tth} − T) ; on pose ${fr('1', 'τ')} = ${fr('h S', 'm c')}.`, solution: `<p>${dd('T')} + ${fr('T', 'τ')} = ${fr(Tth, 'τ')} avec τ = ${fr('m c', 'h S')}.</p>` })] };
+}
+function tau() {
+  const [mg, c, hS] = hasard([[150, 4185, 0.92], [250, 4180, 0.40], [500, 900, 1.5]]);
+  const t = mg * 1e-3 * c / hS;
+  return { theme: 'Temps caractéristique', enonce: `<p>m = ${fmt(mg)} g ; c = ${fmt(c)} ${UNITES.c} ; h S = ${fmt(hS)} W·K<sup>−1</sup>.</p>`,
+    parties: [nb('Calcule τ, en secondes.', 'τ =', t, 's', { cs: 3,
+      diag: v => (proche(v, t * 1e3, .03) ? 'm en kg.' : proche(v, 1 / t, .03) ? 'C\'est l\'inverse.' : `τ = ${fr('m c', 'h S')}.`), solution: demo([`τ = ${fr('m c', 'h S')}`, `= ${fr(`${fmt(mg * 1e-3)} × ${fmt(c)}`, fmt(hS))}`, `≈ ${cs(t, 3)} s`]) })] };
+}
+function verifier() {
+  return { theme: 'Vérifier une solution', enonce: `<p>On propose T = A ${E_T} + B comme solution de ${dd('T')} + ${fr('T', 'τ')} = ${fr(Tth, 'τ')}. En remplaçant, les termes en ${E_T} s'annulent et il reste ${fr('B', 'τ')} = ${fr(Tth, 'τ')}.</p>`,
+    parties: [fq.choix('On en déduit :', [o('a', `B = ${Tth}`), o('b', 'B = 0'), o('c', `B = ${T0}`)], 'a', { melanger: false, indice: 'Multiplie les deux membres par τ.', solution: `<p>B = ${Tth} : la température tend vers celle du thermostat.</p>` }),
+      fq.choix(`Avec T(0) = ${T0}, la constante A vaut :`, [o('a', `A = ${T0} − ${Tth}`), o('b', `A = ${T0}`), o('c', `A = ${Tth} − ${T0}`)], 'a', { melanger: false, indice: `T(0) = A e<sup>0</sup> + ${Tth} = A + ${Tth}.`, solution: `<p>${T0} = A + ${Tth}, donc A = ${T0} − ${Tth}.</p>` })] };
+}
+function limites() {
+  const [a, b] = hasard([[85, 20], [5, 22], [60, -18]]);
+  return { theme: 'Valeurs initiale et finale', enonce: `<p>T(t) = ${fmt(a - b)} ${E_T} + ${fmt(b)} (en °C).</p>`,
+    parties: [nb('Que vaut T à t = 0 ?', 'T(0) =', a, '°C', { rel: null, tol: .01, calc: false, signe: true, cs: null, diag: () => 'e<sup>0</sup> = 1.', solution: `<p>T(0) = ${fmt(a - b)} + ${fmt(b)} = ${fmt(a)} °C.</p>` }),
+      nb('Vers quelle valeur tend T quand t tend vers l\'infini ?', 'T(∞) =', b, '°C', { rel: null, tol: .01, calc: false, signe: true, cs: null, diag: () => `${E_T} tend vers 0.`, solution: `<p>T tend vers ${fmt(b)} °C, la température du thermostat.</p>` })] };
+}
+function Tt() {
+  const [a, b, ta, t] = hasard([[55, 20, 3.0, 2.0], [90, 22, 8.0, 5.0], [4, 20, 6.0, 9.0], [23, -18, 11, 4.0]]);
+  const T = newton(a, b, ta, t);
+  return { theme: 'Température à une date', enonce: `<p>${T0} = ${fmt(a)} °C ; ${Tth} = ${fmt(b)} °C ; τ = ${fmt(ta)} min.</p>`,
+    parties: [nb(`Calcule T à t = ${fmt(t)} min.`, 'T =', T, '°C', { rel: null, tol: .3, signe: true, cs: null, dec: 1,
+      diag: v => (proche(v, (a - b) * Math.exp(-t / ta), .02) ? `Ajoute ${Tth}.` : `T = (${T0} − ${Tth}) ${E_T} + ${Tth}.`), solution: demo([`T = (${fmt(a)} − (${fmt(b)})) e<sup class="th-exp">−${fmt(t)}/${fmt(ta)}</sup> + (${fmt(b)})`, `≈ ${fmt(T, 1)} °C`]) })] };
+}
+function tangente() {
+  const [a, b, ta, p] = hasard([[80, 20, 4, 2], [90, 25, 6, 3], [70, 10, 10, 5]]);
+  return { theme: 'τ par la tangente', enonce: TH.courbeT({ T0: a, Tth: b, tau: ta, tMax: p * 10, pasT: p, pasY: 10, yMin: 0, yMax: 100, tangente: true }),
+    parties: [nb('Lis τ, en minutes.', 'τ =', ta, 'min', { rel: .08, calc: false, cs: null, diag: () => 'Lis la date où la tangente coupe l\'asymptote (tirets).', solution: `<p>τ = ${fmt(ta)} min.</p>` })] };
+}
+function pourcent() {
+  const rech = hasard([true, false]);
+  const [a, b, ta, p] = rech ? hasard([[5, 65, 6, 3], [10, 90, 4, 2]]) : hasard([[95, 15, 8, 4], [80, 20, 3, 2]]);
+  const v = a + .63 * (b - a);
+  return { theme: 'Méthode des 63 %', enonce: `<p>${rech ? 'Réchauffement' : 'Refroidissement'} : ${T0} = ${fmt(a)} °C, ${Tth} = ${fmt(b)} °C.</p>${TH.courbeT({ T0: a, Tth: b, tau: ta, tMax: p * 10, pasT: p, pasY: 10, yMin: 0, yMax: 100 })}`,
+    parties: [nb('Calcule T(τ), puis lis τ sur la courbe, en minutes.', 'τ =', ta, 'min', { rel: .1, calc: false, cs: null,
+      diag: () => `T(τ) = ${T0} + 0,63 (${Tth} − ${T0}) ≈ ${fmt(v, 0)} °C : lis la date où la courbe passe à cette valeur.`, solution: `<p>T(τ) ≈ ${fmt(v, 0)} °C, atteinte à t ≈ ${fmt(ta)} min.</p>` })] };
+}
+const G = { T: 'T', Tth: 'T<sub>th</sub>', T0: 'T<sub>0</sub>', t: 't', tau: 'τ', A: '(T<sub>0</sub> − T<sub>th</sub>)' };
+function duree() {
+  const [a, b, ta, T] = hasard([[55, 20, 3.0, 30], [23, -18, 11, 0], [90, 20, 5.0, 40], [4, 20, 6.0, 15]]);
+  const t = ta * Math.log((a - b) / (T - b));
+  const ed = EQ.partie(EQ.exercice({
+    eq: 'T = A exp(- [t|tau]) + Tth', g: G, cible: 't', outils: ['ln'],
+    valeurs: () => { const T0v = r(40, 90), Tthv = r(5, 25), tau = r(1, 10), tt = r(.5, 15); return { T0: T0v, Tth: Tthv, A: T0v - Tthv, tau, t: tt, T: (T0v - Tthv) * Math.exp(-tt / tau) + Tthv }; },
+    aides: ['Fais passer T<sub>th</sub> à gauche, puis divise par (T<sub>0</sub> − T<sub>th</sub>).', 'Applique ln aux deux membres.', 'Multiplie par τ, puis par −1.'],
+  }), { q: `Isole t dans T = (${T0} − ${Tth}) ${E_T} + ${Tth} (glisse les grandeurs et les outils, puis vérifie l'étape).`, solution: `<p>t = −τ ln(${fr(`T − ${Tth}`, `${T0} − ${Tth}`)})</p>` });
+  return { theme: 'Durée pour atteindre une température', enonce: `<p>${T0} = ${fmt(a)} °C ; ${Tth} = ${fmt(b)} °C ; τ = ${fmt(ta)} min.</p>`,
+    parties: [ed, nb(`Au bout de combien de temps T vaut-elle ${fmt(T)} °C ? (en minutes)`, 't =', t, 'min', {
+      diag: v => (proche(v, -t, .03) ? 'Une durée est positive.' : proche(v, ta * Math.log10((a - b) / (T - b)), .03) ? 'ln, pas log.' : `t = τ ln((${T0} − ${Tth}) / (T − ${Tth})).`),
+      solution: demo([`t = τ ln(${fr(`${T0} − ${Tth}`, `T − ${Tth}`)})`, `= ${fmt(ta)} × ln(${fr(`${fmt(a)} − (${fmt(b)})`, `${fmt(T)} − (${fmt(b)})`)})`, `≈ ${cs(t, 2)} min`]) })] };
+}
+function plusVite() {
+  const [q, b, ind] = hasard([
+    ['On souffle sur la soupe (h plus grand). τ :', 'd', 'τ = mc/(hS) : h augmente, τ diminue : la soupe refroidit plus vite.'],
+    ['On verse le café dans une assiette (S plus grande). τ :', 'd', 'S augmente, τ diminue.'],
+    ['On prend deux fois plus de café dans la même tasse… et la même surface d\'échange. τ :', 'm', 'm double, τ double : il refroidit plus lentement.']]);
+  return { theme: 'Refroidir plus vite', parties: [fq.choix(q, [o('d', 'diminue'), o('m', 'augmente'), o('i', 'ne change pas')], b, { melanger: false, indice: ind, solution: `<p>${ind}</p>` })] };
+}
+
+TH.serie({
+  app: document.getElementById('app'),
+  badge: 'MODULE 5 · QUESTIONS', titre: 'Loi de Newton',
+  intro: '<p class="er-contexte">Flux de Newton, équation différentielle, τ = mc/(hS), solution, lectures graphiques de τ, durée pour atteindre une température (ln). Les valeurs changent à chaque série.</p>',
+  questions: () => [fluxNewton(), equadiff(), tau(), verifier(), limites(), Tt(), tangente(), pourcent(), duree(), plusVite()],
+  revoir: { href: 'module_5a_cours.html', label: 'Revoir les cours' },
+  suite: { href: 'module_6.html', label: 'Module 6 : exercices →' },
+});
+TH.menu('module_5_questions');
+</script>
+</body>
+</html>

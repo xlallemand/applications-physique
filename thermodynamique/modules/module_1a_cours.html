@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : deux échelles pour décrire un gaz — Thermodynamique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="th.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="th.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 1 · COURS 1 / 3</span>
+    <h2 class="er-titre">Deux échelles pour décrire un gaz</h2>
+    <p class="er-contexte">Un gaz est formé d'entités (atomes, molécules) libres de se déplacer, en mouvement désordonné. On le décrit à notre échelle (pression, température, masse volumique) ; chacune de ces grandeurs s'explique à l'échelle des particules.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 1a : échelles macroscopique et microscopique.
+   1. Pression, température, masse volumique et leur sens microscopique (tableau, enceinte, vidéo facultative)
+   2. Température absolue : T = θ + 273,15, zéro absolu
+   3. Unités de la pression : Pa, hPa, bar
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { o, demo, fmt, cs, sci, proche, CALC, K0 } = TH;
+const c = h => `<span class="c">${h}</span>`;
+const VIDEO = `<div class="ph-lien-app"><p>Pour voir l'agitation des molécules d'un gaz (vidéo facultative) :</p>
+  <span class="er-actions" style="margin:0"><a class="btn-small" href="https://www.youtube.com/watch?v=_oLPBnhOCjM" target="_blank" rel="noopener">▶ L'agitation thermique ↗</a></span></div>`;
+
+/* ---------- 1. Macroscopique et microscopique ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Ce qu\'on mesure et ce que font les particules');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>À l'échelle <b>macroscopique</b> (la nôtre), on mesure la pression P, la température T et la masse volumique ρ = m / V. À l'échelle <b>microscopique</b>, chacune s'explique par le comportement des particules.</p>
+      <div class="th-tab-cadre"><table class="th-tab">
+        <tr><th>Échelle macroscopique</th><th>Échelle microscopique</th></tr>
+        <tr><td><b>Pression P</b> (Pa)</td><td>chocs des particules sur la paroi : plus ils sont fréquents et violents, plus P est grande</td></tr>
+        <tr><td><b>Température T</b> (K)</td><td>agitation des particules : plus elles vont vite, plus T est grande</td></tr>
+        <tr><td><b>Masse volumique ρ</b> (kg·m<sup>−3</sup>)</td><td>masse d'une particule et nombre de particules par unité de volume</td></tr>
+      </table></div>
+      <div class="cle"><p>Ces grandeurs sont <b>liées</b> : si on en change une, les autres peuvent changer aussi.</p></div>
+    </div>
+    ${TH.enceinte({ cas: [{ titre: 'gaz froid', n: 16, v: 8, legende: 'agitation faible' }, { titre: 'même gaz, chaud', n: 16, v: 20, chocs: [[.3, 'h'], [.6, 'd'], [.4, 'b']], legende: 'agitation forte, chocs violents' }], aria: 'Le même gaz froid puis chaud : les particules vont plus vite et frappent la paroi plus violemment' })}
+    ${VIDEO}
+    ${exemple(`<p>On chauffe un gaz enfermé dans un récipient rigide.</p>${demo(['T augmente', '> donc :', 'les particules s\'agitent davantage', '> donc :', 'leurs chocs sur la paroi sont plus fréquents et plus violents', '> donc :', `${c('P augmente')}`])}`)}`);
+  c_.aToi(carte, [
+    { titre: 'Interprète', parties: [
+      { type: 'choix', q: 'On ajoute du gaz dans un récipient rigide, à température constante. La pression…', options: [o('a', 'augmente : il y a plus de chocs sur la paroi'), o('b', 'diminue : les particules ont moins de place'), o('c', 'ne change pas : la température est la même')], bonne: 'a', colonne: true,
+        indices: { b: 'Plus de particules dans le même volume : elles frappent la paroi plus souvent.', c: 'La température fixe la violence des chocs, mais le nombre de chocs augmente.' },
+        solution: '<p>Plus de particules dans le même volume : plus de chocs sur la paroi, donc P augmente.</p>' },
+      { type: 'choix', q: 'À quoi correspond, à l\'échelle microscopique, la température d\'un gaz ?', options: [o('a', 'à l\'agitation des particules'), o('b', 'au nombre de particules'), o('c', 'à la masse des particules')], bonne: 'a',
+        indice: 'Plus un gaz est chaud, plus ses particules vont vite.', solution: '<p>La température traduit l\'agitation des particules.</p>' }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Température absolue ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Température absolue en kelvins');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Quand on refroidit un gaz, l'agitation des particules diminue. Au <b>zéro absolu</b>, il n'y a plus aucune agitation : on ne peut pas descendre plus bas. La température absolue T, en kelvins (K), part de ce zéro.</p>
+      <div class="cle"><p class="crs-formule">T = θ + 273,15</p><p>T en kelvins (K), θ en degrés Celsius (°C). Zéro absolu : 0 K = −273,15 °C.</p>
+        <p>Un <b>écart</b> de température a la même valeur en K et en °C : de 20 °C à 30 °C, ΔT = 10 K.</p></div>
+    </div>
+    ${TH.echelles()}
+    ${exemple(demo(['θ = 20 °C', '> donc :', 'T = 20 + 273,15', `= ${c('293,15 K')}`, '> (on écrit souvent 293 K)']))}`);
+  const th = hasard([25, 37, -18, 100, -40]), T = hasard([77, 300, 373, 250]);
+  c_.aToi(carte, [
+    { titre: 'Convertis en kelvins', parties: [{ type: 'nombre', q: `θ = ${fmt(th)} °C. Calcule T.`, label: 'T =', valeur: th + K0, tol: .6, unite: 'K',
+      diag: v => (proche(v, th - K0, .01) ? 'On ajoute 273,15, on ne le retranche pas.' : proche(v, th, .01) ? 'C\'est la température en °C : ajoute 273,15.' : 'T = θ + 273,15.'),
+      solution: demo([`T = ${fmt(th)} + 273,15`, `= ${fmt(th + K0)} K`]) }] },
+    { titre: 'Convertis en degrés Celsius', parties: [{ type: 'nombre', q: `T = ${fmt(T)} K. Calcule θ.`, label: 'θ =', valeur: T - K0, tol: .6, unite: '°C',
+      diag: v => (proche(v, T + K0, .01) ? 'Dans ce sens, on retranche 273,15.' : 'θ = T − 273,15.'),
+      solution: demo([`θ = ${fmt(T)} − 273,15`, `= ${fmt(+(T - K0).toFixed(2))} °C`]) }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 3. Pression ---------- */
+function etape3(c_) {
+  const carte = c_.carte('3. Unités de la pression');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>La pression se mesure avec un manomètre. Son unité du système international est le <b>pascal</b> (Pa).</p>
+      <div class="cle"><p class="crs-formule">1 bar = 10<sup>5</sup> Pa &nbsp; ; &nbsp; 1 hPa = 10<sup>2</sup> Pa</p>
+        <p>La pression atmosphérique normale vaut 1 013 hPa = 1,013 × 10<sup>5</sup> Pa ≈ 1 bar.</p></div>
+    </div>
+    ${exemple(demo(['P = 2,5 bar', '= 2,5 × 10<sup>5</sup> Pa']))}`);
+  const b = hasard([1.1, 2.2, 0.73, 3.5]), h = hasard([980, 1020, 850]);
+  c_.aToi(carte, [
+    { titre: 'Convertis en pascals', parties: [
+      { type: 'sci', q: `P = ${fmt(b)} bar. Écris P en pascals.`, label: 'P =', valeur: b * 1e5, unite: 'Pa', rel: .005,
+        diag: v => (proche(v, b * 1e3, .01) ? '1 bar = 10<sup>5</sup> Pa (et non 10<sup>3</sup>).' : '1 bar = 10<sup>5</sup> Pa.'), solution: `<p>P = ${sci(b * 1e5, 2)} Pa.</p>` },
+      { type: 'sci', q: `P = ${fmt(h)} hPa. Écris P en pascals.`, label: 'P =', valeur: h * 100, unite: 'Pa', rel: .005,
+        diag: () => '1 hPa = 100 Pa.', solution: `<p>P = ${sci(h * 100, 3)} Pa.</p>` }] },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Pression ↔ chocs des particules sur la paroi ; température ↔ agitation des particules ; masse volumique ↔ masse et nombre de particules par unité de volume.</p></div>
+    <div class="cle"><p><b class="th-nobr">T = θ + 273,15</b> (T en K, θ en °C) ; zéro absolu : 0 K, plus aucune agitation.</p></div>
+    <div class="cle"><p><b class="th-nobr">1 bar = 10<sup>5</sup> Pa</b> ; <span class="th-nobr">1 hPa = 10<sup>2</sup> Pa</span>.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1b_cours.html">Cours suivant : PV = nRT →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#echelles">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+TH.menu('module_1a_cours');
+</script>
+</body>
+</html>
