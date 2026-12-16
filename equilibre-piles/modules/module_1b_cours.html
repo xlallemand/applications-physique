@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : quotient de réaction — Équilibre chimique et piles</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="ep.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<link rel="stylesheet" href="../../assets/bulle.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="ep.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+<script src="../../assets/bulle.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 1 · COURS 2 / 4</span>
+    <h2 class="er-titre">Quotient de réaction Q<sub>r</sub></h2>
+    <p class="er-contexte">Le quotient de réaction Q<sub>r</sub> décrit l'état d'un système chimique à un instant donné : on le calcule à partir des concentrations des espèces dissoutes.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 1b : quotient de réaction.
+   1. Expression de Q_r (écriture simplifiée, programme) ; définition avec les
+      activités en bulle « Hors programme. »
+   2. Le solvant (eau) et les solides n'apparaissent pas dans Q_r
+   3. Calcul de Q_r à partir des concentrations
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { o, demo, fmt, cs, sci, fr, proche, CALC, MOLL, QR, X, REACTIONS, equation, qr, fauxQr, valeurQr, dansQr, versCours } = EP;
+const c = h => `<span class="c">${h}</span>`;
+
+// distracteurs : diagnostic de chaque erreur classique d'écriture de Q_r
+const DIAG = {
+  sansExp: 'Les nombres stœchiométriques deviennent des <b>exposants</b> des concentrations.',
+  coef: 'Le nombre stœchiométrique s\'écrit en exposant, pas en facteur devant la concentration.',
+  inverse: 'Les <b>produits</b> sont au numérateur, les <b>réactifs</b> au dénominateur.',
+  avecSolides: 'Le solvant (eau) et les solides n\'apparaissent pas dans Q<sub>r</sub>.',
+};
+// question « choisis l'expression de Q_r » pour la réaction r
+function choixQr(r, q) {
+  const faux = fauxQr(r);
+  return { type: 'choix', q: q || `Choisis l'expression de ${QR} :`, options: [o('ok', qr(r))].concat(faux.map(f => o(f, qr(r, { faux: f })))), bonne: 'ok',
+    indices: DIAG, solution: `<p>${QR} = ${qr(r)}</p>` };
+}
+
+// réactions entre espèces toutes dissoutes (étape 1)
+const SOLUTES = [
+  { r: [X('Fe3+', 'Fe<sup>3+</sup>', 2), X('I-', 'I<sup>−</sup>', 2)], p: [X('Fe2+', 'Fe<sup>2+</sup>', 2), X('I2', 'I<sub>2</sub>', 1)] },
+  { r: [X('Sn2+', 'Sn<sup>2+</sup>', 1), X('Fe3+', 'Fe<sup>3+</sup>', 2)], p: [X('Sn4+', 'Sn<sup>4+</sup>', 1), X('Fe2+', 'Fe<sup>2+</sup>', 2)] },
+  { r: [X('Ce4+', 'Ce<sup>4+</sup>', 2), X('I-', 'I<sup>−</sup>', 2)], p: [X('Ce3+', 'Ce<sup>3+</sup>', 2), X('I2', 'I<sub>2</sub>', 1)] },
+];
+const THIO = { r: [X('I2', 'I<sub>2</sub>', 1), X('S2O3', 'S<sub>2</sub>O<sub>3</sub><sup>2−</sup>', 2)], p: [X('I-', 'I<sup>−</sup>', 2), X('S4O6', 'S<sub>4</sub>O<sub>6</sub><sup>2−</sup>', 1)] };
+
+const HP = BULLE.info(`<b>Hors programme.</b> Définition générale : ${QR} est le produit des <b>activités</b> a des produits, chacune élevée à la puissance de son nombre stœchiométrique, divisé par le même produit pour les réactifs.<br>
+  Activité d'un soluté X : a = [X] / c°, avec c° = 1 ${MOLL} (concentration standard).<br>
+  Activité du solvant et d'un solide : a = 1. Activité d'un gaz : a = p / p°, avec p° = 1 bar.<br>
+  C'est pour cela que ${QR} n'a pas d'unité, et que l'eau et les solides n'y figurent pas.`, 'Définition de Q<sub>r</sub> avec les activités (hors programme)');
+
+/* ---------- 1. Expression de Q_r ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Expression du quotient de réaction');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Pour une réaction entre espèces dissoutes :</p>
+      <p class="crs-formule">a A + b B ⇄ c C + d D</p>
+      <div class="cle"><p><b class="cle-titre">Quotient de réaction.</b> ${HP}</p>
+        <p class="crs-formule">${QR} = ${fr('[C]<sup>c</sup> × [D]<sup>d</sup>', '[A]<sup>a</sup> × [B]<sup>b</sup>')}</p>
+        <p>Produits au numérateur, réactifs au dénominateur ; chaque concentration (en ${MOLL}) est élevée à la puissance de son <b>nombre stœchiométrique</b>.</p>
+        <p>On écrit la valeur de ${QR} <b>sans unité</b>.</p></div>
+    </div>
+    ${exemple(`<p>${equation(THIO)}</p>
+      ${demo([`${QR} = ${qr(THIO)}`, '> I<sup>−</sup> a pour nombre stœchiométrique 2 : [I<sup>−</sup>] est au carré ; de même pour S<sub>2</sub>O<sub>3</sub><sup>2−</sup>.'])}`)}`);
+  const r = hasard(SOLUTES);
+  c_.aToi(carte, [
+    { titre: 'Écris Q<sub>r</sub>', enonce: `<p>${equation(r)}</p>`, parties: [
+      versCours({ type: 'grille', q: 'Où se trouve chaque concentration dans Q<sub>r</sub> ?', options: [o('n', 'numérateur'), o('d', 'dénominateur')],
+        lignes: r.r.concat(r.p).map((x, k) => ({ id: x.id, label: `[${x.f}]`, bonne: k < r.r.length ? 'd' : 'n',
+          indices: { n: `${x.f} est un réactif.`, d: `${x.f} est un produit.` } })),
+        solution: '<p>Produits au numérateur, réactifs au dénominateur.</p>' }),
+      choixQr(r)] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Espèces absentes de Q_r ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Ni le solvant ni les solides');
+  const cuag = REACTIONS.cuag, acide = REACTIONS.acide;
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>Seules les espèces <b>dissoutes</b> (aq) figurent dans ${QR}.</p>
+        <p>Le <b>solvant</b> (l'eau, H<sub>2</sub>O(ℓ)) et les <b>solides</b> (s) n'y apparaissent pas.</p></div>
+    </div>
+    ${exemple(`<p>${equation(cuag)}</p>
+      ${demo([`${QR} = ${qr(cuag)}`, '> Cu(s) et Ag(s) sont des solides : ils n\'apparaissent pas.'])}
+      <p>${equation(acide)}</p>
+      ${demo([`${QR} = ${qr(acide)}`, '> L\'eau est le solvant : elle n\'apparaît pas.'])}`)}`);
+  const r = REACTIONS[hasard(['nipb', 'sncu', 'ammoniac', 'i2al', 'agpb'])];
+  const quoi = x => (x.etat === 's' ? 'solide' : x.etat === 'l' ? 'solvant' : 'soluté');
+  c_.aToi(carte, [
+    { titre: 'Qui figure dans Q<sub>r</sub> ?', enonce: `<p>${equation(r)}</p>`, parties: [
+      versCours({ type: 'grille', q: 'Chaque espèce figure-t-elle dans Q<sub>r</sub> ?', options: [o('o', 'oui'), o('n', 'non')],
+        lignes: r.r.concat(r.p).map(x => ({ id: x.id, label: x.f, bonne: dansQr(x) ? 'o' : 'n',
+          indices: { o: `${x.f} est un ${quoi(x)} : il n'apparaît pas.`, n: `${x.f} est dissous (aq) : il figure dans Q<sub>r</sub>.` } })),
+        solution: '<p>Seules les espèces (aq) figurent dans Q<sub>r</sub>.</p>' }),
+      choixQr(r)] },
+  ]);
+  return carte;
+}
+
+/* ---------- 3. Calcul de Q_r ---------- */
+// réactions et concentrations proposées (mol·L⁻¹), par identifiant d'espèce
+const CALCULS = [
+  { r: 'cuag', c: [{ 'Cu2+': 0.10, 'Ag+': 0.050 }, { 'Cu2+': 0.20, 'Ag+': 0.010 }, { 'Cu2+': 0.050, 'Ag+': 0.020 }] },
+  { r: 'agfe', c: [{ 'Ag+': 0.10, 'Fe2+': 0.050, 'Fe3+': 0.020 }, { 'Ag+': 0.20, 'Fe2+': 0.10, 'Fe3+': 0.050 }] },
+  { r: 'i2al', c: [{ 'I2': 0.10, 'I-': 0.020, 'Al3+': 0.010 }, { 'I2': 0.050, 'I-': 0.10, 'Al3+': 0.020 }] },
+];
+function etape3(c_) {
+  const carte = c_.carte('3. Calculer Q<sub>r</sub>');
+  const cuag = REACTIONS.cuag;
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>On remplace chaque concentration (en ${MOLL}) par sa valeur dans l'expression de ${QR}. À l'état initial, on le note Q<sub>r,i</sub>.</p>
+    </div>
+    ${exemple(`<p>${equation(cuag)}, avec [Cu<sup>2+</sup>] = 0,10 ${MOLL} et [Ag<sup>+</sup>] = 0,020 ${MOLL}.</p>
+      ${demo([`${QR} = ${qr(cuag)}`, `= ${fr('0,10', '0,020<sup>2</sup>')}`, `= ${c('250')}`])}`)}`);
+  const C = hasard(CALCULS), r = REACTIONS[C.r], cc = hasard(C.c);
+  const Q = valeurQr(r, cc), esp = r.r.concat(r.p).filter(dansQr);
+  // valeurs fausses classiques : exposants oubliés, fraction renversée
+  const sansExp = valeurQr({ r: r.r.map(x => Object.assign({}, x, { k: 1 })), p: r.p.map(x => Object.assign({}, x, { k: 1 })) }, cc);
+  const subst = qr(r).replace(/\[([^\]]+)\](<sup>(\d)<\/sup>)?/g, (m, f, s, k) => {
+    const x = esp.find(e => e.f === f);
+    return x ? (s ? `${fmt(cc[x.id])}<sup>${k}</sup>` : fmt(cc[x.id])) : m;
+  });
+  c_.aToi(carte, [
+    { titre: 'Calcule Q<sub>r</sub>', enonce: `<p>${equation(r)}</p><p>${esp.map(x => `[${x.f}] = ${fmt(cc[x.id])} ${MOLL}`).join(' ; ')}</p>`, parties: [
+      choixQr(r, `Choisis d'abord l'expression de ${QR} :`),
+      { type: 'sci', q: `Calcule ${QR}.`, label: `${QR} =`, valeur: Q, unite: CALC, cs: 2,
+        diag: v => (proche(v, sansExp, .03) && !proche(sansExp, Q, .03) ? 'Les concentrations sont élevées à la puissance de leur nombre stœchiométrique.'
+          : proche(v, 1 / Q, .03) ? 'C\'est l\'inverse : produits au numérateur.' : 'Remplace chaque concentration par sa valeur, puis calcule.'),
+        solution: demo([`${QR} = ${qr(r)}`, `= ${subst}`, `≈ ${sci(Q, 2)}`]) }] },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Pour a A + b B ⇄ c C + d D :</p>
+      <p class="crs-formule">${QR} = ${fr('[C]<sup>c</sup> × [D]<sup>d</sup>', '[A]<sup>a</sup> × [B]<sup>b</sup>')}</p>
+      <p>Concentrations en ${MOLL} ; ${QR} sans unité.</p></div>
+    <div class="cle"><p>Le solvant (eau) et les solides n'apparaissent pas dans ${QR}.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1c_cours.html">Cours : constante d'équilibre →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#quotient">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+EP.menu('module_1b_cours');
+</script>
+</body>
+</html>

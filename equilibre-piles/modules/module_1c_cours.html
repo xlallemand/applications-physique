@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : constante d'équilibre — Équilibre chimique et piles</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="ep.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="ep.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 1 · COURS 3 / 4</span>
+    <h2 class="er-titre">Constante d'équilibre K</h2>
+    <p class="er-contexte">À l'équilibre, le quotient de réaction prend une valeur qui ne dépend que de la réaction et de la température : la constante d'équilibre K.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 1c : constante d'équilibre.
+   1. Q_r,éq = K(T) : même valeur quel que soit l'état initial ; calcul de K
+   2. Équation écrite dans l'autre sens : K' = 1/K ; produit ionique de l'eau Ke
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { o, demo, fmt, cs, sci, fr, proche, CALC, MOLL, QR, QREQ, REACTIONS, equation, qr } = EP;
+const c = h => `<span class="c">${h}</span>`;
+
+/* ---------- 1. Q_r,éq = K ---------- */
+// concentrations à l'équilibre (mol·L⁻¹) qui donnent K = 3,2 pour Ag⁺ + Fe²⁺ ⇄ Ag + Fe³⁺
+const AGFE = [[0.10, 0.050, 0.016], [0.20, 0.10, 0.064], [0.25, 0.040, 0.032]];
+function etape1(c_) {
+  const carte = c_.carte('1. À l\'équilibre : Q<sub>r,éq</sub> = K');
+  const ac = REACTIONS.acide;
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Au cours de l'évolution, les concentrations varient, donc ${QR} varie. À l'état d'équilibre, ${QR} ne varie plus.</p>
+      <div class="cle"><p><b class="cle-titre">Constante d'équilibre.</b> À l'équilibre :</p>
+        <p class="crs-formule">${QREQ} = K(T)</p>
+        <p>K, sans unité, ne dépend que de la réaction et de la <b>température</b> : elle ne dépend pas de l'état initial.</p></div>
+    </div>
+    ${exemple(`<p>${equation(ac)}, à 25 °C, pour deux solutions d'acide de concentrations apportées différentes :</p>
+      <p>c = 1,0 × 10<sup>−2</sup> ${MOLL} : à l'équilibre, [${'H<sub>3</sub>O<sup>+</sup>'}]<sub>éq</sub> = [CH<sub>3</sub>COO<sup>−</sup>]<sub>éq</sub> = 3,92 × 10<sup>−4</sup> ${MOLL}.</p>
+      ${demo([`${QREQ} = ${fr('[CH<sub>3</sub>COO<sup>−</sup>]<sub>éq</sub> × [H<sub>3</sub>O<sup>+</sup>]<sub>éq</sub>', '[CH<sub>3</sub>COOH]<sub>éq</sub>')}`,
+        `= ${fr('(3,92 × 10<sup>−4</sup>)<sup>2</sup>', '1,0 × 10<sup>−2</sup> − 3,92 × 10<sup>−4</sup>')}`, `≈ ${c('1,6 × 10<sup>−5</sup>')}`])}
+      <p>c = 1,0 × 10<sup>−1</sup> ${MOLL} : à l'équilibre, [${'H<sub>3</sub>O<sup>+</sup>'}]<sub>éq</sub> = [CH<sub>3</sub>COO<sup>−</sup>]<sub>éq</sub> = 1,26 × 10<sup>−3</sup> ${MOLL}.</p>
+      ${demo([`${QREQ} = ${fr('(1,26 × 10<sup>−3</sup>)<sup>2</sup>', '1,0 × 10<sup>−1</sup> − 1,26 × 10<sup>−3</sup>')}`, `≈ ${c('1,6 × 10<sup>−5</sup>')}`,
+        '> Même valeur : c\'est la constante d\'équilibre, K = 1,6 × 10<sup>−5</sup> à 25 °C.'])}`)}`);
+  const [a, b, f] = hasard(AGFE), K = f / (a * b), r = REACTIONS.agfe;
+  c_.aToi(carte, [
+    { titre: 'Calcule une constante d\'équilibre', enonce: `<p>${equation(r)}</p>
+        <p>À l'équilibre : [Ag<sup>+</sup>]<sub>éq</sub> = ${fmt(a)} ${MOLL} ; [Fe<sup>2+</sup>]<sub>éq</sub> = ${fmt(b)} ${MOLL} ; [Fe<sup>3+</sup>]<sub>éq</sub> = ${fmt(f)} ${MOLL}.</p>`, parties: [
+      { type: 'choix', q: `Choisis l'expression de ${QREQ} :`, options: [o('ok', qr(r, { indice: 'éq' })), o('inv', qr(r, { indice: 'éq', faux: 'inverse' })), o('sol', qr(r, { indice: 'éq', faux: 'avecSolides' }))], bonne: 'ok',
+        indices: { inv: 'Les produits sont au numérateur.', sol: 'L\'argent Ag est un solide : il n\'apparaît pas.' }, solution: `<p>${QREQ} = ${qr(r, { indice: 'éq' })}</p>` },
+      { type: 'nombre', q: 'Calcule K (2 chiffres significatifs).', label: 'K =', valeur: K, rel: .02, signe: false, affiche: cs(K, 2), unite: CALC,
+        diag: v => (proche(v, 1 / K, .03) ? 'C\'est l\'inverse : produits au numérateur.' : 'K = Q<sub>r,éq</sub> : remplace par les concentrations à l\'équilibre.'),
+        solution: demo([`K = ${QREQ}`, `= ${fr(fmt(f), `${fmt(a)} × ${fmt(b)}`)}`, `≈ ${cs(K, 2)}`]) },
+      { type: 'choix', q: 'On refait l\'expérience à 25 °C avec d\'autres concentrations initiales. K :', options: [o('m', 'garde la même valeur'), o('c', 'change de valeur')], bonne: 'm', melanger: false,
+        indice: 'K ne dépend que de la température.', solution: '<p>Seule la température modifie K.</p>' }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. K' = 1/K, Ke ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Valeurs de K');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>Pour l'équation écrite <b>dans l'autre sens</b>, réactifs et produits sont échangés : le quotient est inversé.</p>
+        <p class="crs-formule">K′ = ${fr('1', 'K')}</p></div>
+      <p>Produit ionique de l'eau : pour 2 H<sub>2</sub>O(ℓ) ⇄ H<sub>3</sub>O<sup>+</sup>(aq) + HO<sup>−</sup>(aq),</p>
+      <p class="crs-formule">K<sub>e</sub> = [H<sub>3</sub>O<sup>+</sup>]<sub>éq</sub> × [HO<sup>−</sup>]<sub>éq</sub></p><p>K<sub>e</sub> = 1,0 × 10<sup>−14</sup> à 25 °C.</p>
+      <p>Cette réaction est très peu avancée. La réaction inverse, H<sub>3</sub>O<sup>+</sup>(aq) + HO<sup>−</sup>(aq) → 2 H<sub>2</sub>O(ℓ), a pour constante 1 / K<sub>e</sub>, soit 1,0 × 10<sup>14</sup> : elle est considérée comme totale.</p>
+      <p>Quand K est très grand (K > 10<sup>4</sup>), la transformation est en général quasi totale ; quand K est très petit, elle se fait très peu.</p>
+    </div>
+    ${exemple(`<p>${equation(REACTIONS.cuzn)} : K = 2 × 10<sup>37</sup> (quasi totale).</p>
+      <p>Cu(s) + Zn<sup>2+</sup>(aq) ⇄ Cu<sup>2+</sup>(aq) + Zn(s) : c'est la même réaction écrite dans l'autre sens.</p>
+      ${demo([`K′ = ${fr('1', 'K')}`, `= ${fr('1', '2 × 10<sup>37</sup>')}`, `= ${c('5 × 10<sup>−38</sup>')}`])}`)}`);
+  const r = REACTIONS[hasard(['nipb', 'agfe', 'sncu', 'acide'])], Kp = 1 / r.K;
+  const inv = { r: r.p, p: r.r };
+  c_.aToi(carte, [
+    { titre: 'Équation écrite dans l\'autre sens', enonce: `<p>${equation(r)} ; K = ${r.Ktxt} à 25 °C.</p><p>On écrit : ${equation(inv)}</p>`, parties: [
+      { type: 'sci', q: 'Calcule la constante d\'équilibre K′ de cette équation.', label: 'K′ =', valeur: Kp, unite: CALC, cs: 2,
+        diag: v => (proche(v, r.K, .03) ? 'L\'équation est écrite dans l\'autre sens : K′ = 1 / K.' : proche(v, -r.K, .03) ? 'K′ = 1 / K, pas −K.' : 'K′ = 1 / K.'),
+        solution: demo([`K′ = ${fr('1', 'K')}`, `= ${fr('1', r.Ktxt)}`, `≈ ${sci(Kp, 2)}`]) }] },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p class="crs-formule">${QREQ} = K(T)</p><p>K ne dépend que de la réaction et de la température, pas de l'état initial.</p></div>
+    <div class="cle"><p>Équation écrite dans l'autre sens : K′ = 1 / K.</p><p>K<sub>e</sub> = [H<sub>3</sub>O<sup>+</sup>]<sub>éq</sub> × [HO<sup>−</sup>]<sub>éq</sub> ; K<sub>e</sub> = 1,0 × 10<sup>−14</sup> à 25 °C.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1d_cours.html">Cours : critère d'évolution →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#constante">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+EP.menu('module_1c_cours');
+</script>
+</body>
+</html>

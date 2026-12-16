@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : fiche récapitulative — Équilibre chimique et piles</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="ep.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="ep.js"></script>
+<script src="figures.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 1 */
+const { fr, MOLL, QR, QRI, QREQ, figAxe } = EP;
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 1 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Quotient de réaction et évolution spontanée</h2></div>
+
+  <section class="er-card" id="equilibre">
+    <h3 class="cours-titre">Équilibre dynamique</h3>
+    <div class="cle"><p>Transformation non totale : réactifs et produits coexistent à l'état final ; on écrit ⇄.</p>
+      <p class="som-formule">τ = ${fr('x<sub>f</sub>', 'x<sub>max</sub>')}</p><p>τ = 1 : totale ; τ < 1 : non totale.</p></div>
+    <div class="cle"><p>À l'équilibre, les réactions dans le sens direct et dans le sens indirect (qui consomme les produits et reforme les réactifs) ont lieu à la même vitesse : les concentrations ne varient plus.</p></div>
+  </section>
+
+  <section class="er-card" id="quotient">
+    <h3 class="cours-titre">Quotient de réaction</h3>
+    <div class="cle"><p>Pour a A + b B ⇄ c C + d D :</p><p class="som-formule">${QR} = ${fr('[C]<sup>c</sup> × [D]<sup>d</sup>', '[A]<sup>a</sup> × [B]<sup>b</sup>')}</p>
+      <p>Concentrations en ${MOLL} ; ${QR} sans unité. Le solvant (eau) et les solides n'apparaissent pas.</p></div>
+  </section>
+
+  <section class="er-card" id="constante">
+    <h3 class="cours-titre">Constante d'équilibre</h3>
+    <div class="cle"><p class="som-formule">${QREQ} = K(T)</p><p>K ne dépend que de la réaction et de la température, pas de l'état initial.</p>
+      <p>Équation écrite dans l'autre sens : K′ = 1 / K. Produit ionique de l'eau : K<sub>e</sub> = [H<sub>3</sub>O<sup>+</sup>]<sub>éq</sub> × [HO<sup>−</sup>]<sub>éq</sub> ; K<sub>e</sub> = 1,0 × 10<sup>−14</sup> à 25 °C.</p></div>
+  </section>
+
+  <section class="er-card" id="critere">
+    <h3 class="cours-titre">Critère d'évolution spontanée</h3>
+    ${figAxe()}
+    <div class="cle"><p>${QRI} < K : sens direct. ${QRI} > K : sens indirect. ${QRI} = K : équilibre, pas d'évolution.</p>
+      <p>Après un mélange : [X]<sub>i</sub> = c × V / V<sub>total</sub>. Un produit absent au départ : ${QRI} = 0, sens direct.</p></div>
+  </section>
+
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_1a_cours.html">Revoir le cours</a>
+    <a class="btn-secondary" style="text-decoration:none" href="module_1_simulation.html">Simulateur : Q<sub>r</sub> et K</a>
+    <a class="btn-primary" style="text-decoration:none" href="module_1_questions.html">Questions du module 1</a></div>`;
+EP.menu('fiche_1');
+</script>
+</body>
+</html>

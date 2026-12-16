@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : fiche récapitulative — Équilibre chimique et piles</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="ep.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="ep.js"></script>
+<script src="figures.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 3 */
+const { E, QRI, COUL, figPile } = EP;
+const CU = { electrode: 'Cu', sol: 'Cu<sup>2+</sup> + SO<sub>4</sub><sup>2−</sup>', couleur: COUL.bleu, metal: COUL.cuivre };
+const ZN = { electrode: 'Zn', sol: 'Zn<sup>2+</sup> + SO<sub>4</sub><sup>2−</sup>', couleur: COUL.solution, metal: COUL.zinc };
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 3 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Piles</h2></div>
+
+  <section class="er-card" id="experience">
+    <h3 class="cours-titre">Transformation spontanée</h3>
+    <div class="cle"><p>Zinc dans un mélange Cu<sup>2+</sup> + Zn<sup>2+</sup> : dépôt de cuivre sur le zinc, Cu<sup>2+</sup> + Zn → Cu + Zn<sup>2+</sup> (${QRI} = 1 < K = 2 × 10<sup>37</sup>). Les électrons passent directement : inutilisables.</p></div>
+  </section>
+
+  <section class="er-card" id="constitution">
+    <h3 class="cours-titre">Constitution d'une pile</h3>
+    ${figPile({ g: CU, d: ZN, appareil: 'V', com: 'd', anode: 'd', voir: { pol: true, e: true, I: true, ions: true, roles: true }, demiG: `Cu<sup>2+</sup> + 2 ${E} = Cu`, demiD: `Zn = Zn<sup>2+</sup> + 2 ${E}` })}
+    <div class="cle"><p>Deux demi-piles séparées, reliées par un pont salin (ions) et un circuit extérieur (électrons).</p>
+      <p>Anode : oxydation, borne − ; cathode : réduction, borne +. Voltmètre : tension à vide U<sub>0</sub>.</p>
+      <p>Électrons de − vers + dans les fils, courant en sens inverse ; anions vers l'anode, cations vers la cathode dans le pont salin.</p>
+      <p>Équation de fonctionnement : somme des demi-équations.</p></div>
+  </section>
+
+  <section class="er-card" id="fonctionnement">
+    <h3 class="cours-titre">Fonctionnement : deux méthodes</h3>
+    <div class="cle"><p>Méthode 1 : sens des réactions (critère ${QRI} / K, ou observation) → métal oxydé = anode = borne −.</p>
+      <p>Méthode 2 : polarité mesurée → oxydation à la borne −. Voltmètre : U = V<sub>borne V</sub> − V<sub>COM</sub>. Ampèremètre : valeur positive, le courant entre par A et sort par COM.</p></div>
+  </section>
+
+  <section class="er-card" id="capacite">
+    <h3 class="cours-titre">Capacité</h3>
+    <div class="cle"><p class="som-formule">Q = I × Δt ; Q = n(${E}) × F</p><p>F = N<sub>A</sub> × e = 9,65 × 10<sup>4</sup> C·mol<sup>−1</sup> (Q n'a rien à voir avec Q<sub>r</sub>).</p>
+      <p>(1) tableau d'avancement → x<sub>max</sub> ; (2) demi-équations → n(${E}) ; (3) Q<sub>max</sub> = n(${E}) × F, puis Δt = Q<sub>max</sub> / I.</p></div>
+  </section>
+
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_3a_cours.html">Revoir le cours</a>
+    <a class="btn-secondary" style="text-decoration:none" href="../../pile/modules/module_1_pile.html" target="_blank" rel="noopener">Entraînement : schéma d'une pile ↗</a>
+    <a class="btn-primary" style="text-decoration:none" href="module_3_questions.html">Questions du module 3</a></div>`;
+EP.menu('fiche_3');
+</script>
+</body>
+</html>

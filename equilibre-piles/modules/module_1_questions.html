@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : questions — Équilibre chimique et piles</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="ep.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="ep.js"></script>
+<script src="figures.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* ============================================================
+   Série du module 1 : 10 questions (réactions et valeurs tirées au hasard).
+   1. expression de Q_r                2. espèces absentes de Q_r (solvant, solides)
+   3. calcul de Q_r,i                  4. Q_r,i après un mélange de solutions
+   5. sens d'évolution (Q_r,i et K)    6. un produit absent : Q_r,i = 0
+   7. K' pour l'équation inversée      8. de quoi dépend K
+   9. taux d'avancement final τ        10. K à partir des quantités à l'équilibre
+   ============================================================ */
+const { o, fq, fmt, cs, sci, proche, fr, demo, hasard, MOLL, QR, QRI, QREQ, REACTIONS, equation, qr, fauxQr, valeurQr, dansQr, sens } = EP;
+const nb = (q, label, valeur, unite, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, rel: .02, calc: true, signe: false, cs: 2 }, opts);
+const sc = (q, label, valeur, unite, opts) => Object.assign({ type: 'sci', q, label, valeur, unite, calc: true, cs: 2 }, opts);
+const DIAG = {
+  sansExp: 'Les nombres stœchiométriques deviennent des exposants.',
+  coef: 'Le nombre stœchiométrique s\'écrit en exposant, pas en facteur.',
+  inverse: 'Produits au numérateur, réactifs au dénominateur.',
+  avecSolides: 'Le solvant (eau) et les solides n\'apparaissent pas dans Q<sub>r</sub>.',
+};
+const SENS = [o('d', 'sens direct'), o('i', 'sens indirect'), o('e', 'aucune évolution')];
+const lettre = s => (s === 'direct' ? 'd' : s === 'indirect' ? 'i' : 'e');
+const cmp = s => (s === 'direct' ? '<' : s === 'indirect' ? '>' : '=');
+
+function expression() {
+  const r = REACTIONS[hasard(['cuag', 'i2al', 'h2o2', 'javel', 'ascorbique', 'alcu', 'agpb'])];
+  return { theme: 'Expression de Q<sub>r</sub>', enonce: `<p>${equation(r)}</p>`,
+    parties: [fq.choix(`Choisis l'expression de ${QR} :`, [o('ok', qr(r))].concat(fauxQr(r).map(f => o(f, qr(r, { faux: f })))), 'ok', { indices: DIAG, solution: `<p>${QR} = ${qr(r)}</p>` })] };
+}
+function absentes() {
+  const r = REACTIONS[hasard(['nipb', 'ammoniac', 'i2al', 'h2o2', 'sncu', 'alcu'])];
+  const quoi = x => (x.etat === 's' ? 'un solide' : x.etat === 'l' ? 'le solvant' : 'dissous');
+  return { theme: 'Qui figure dans Q<sub>r</sub> ?', enonce: `<p>${equation(r)}</p>`,
+    parties: [{ type: 'grille', q: `Chaque espèce figure-t-elle dans ${QR} ?`, options: [o('o', 'oui'), o('n', 'non')],
+      lignes: r.r.concat(r.p).map(x => ({ id: x.id, label: x.f, bonne: dansQr(x) ? 'o' : 'n',
+        indices: { o: `${x.f} est ${quoi(x)} : il n'apparaît pas.`, n: `${x.f} est dissous : il figure dans ${QR}.` } })),
+      solution: `<p>${QR} = ${qr(r)}</p>` }] };
+}
+// cas de calcul : réaction et concentrations (mol·L⁻¹)
+const CAS = [
+  { r: 'cuag', c: { 'Cu2+': 0.050, 'Ag+': 0.010 } }, { r: 'cuag', c: { 'Cu2+': 0.20, 'Ag+': 0.040 } },
+  { r: 'agfe', c: { 'Ag+': 0.050, 'Fe2+': 0.020, 'Fe3+': 0.010 } }, { r: 'nipb', c: { 'Ni2+': 0.10, 'Pb2+': 2.0e-5 } },
+  { r: 'acide', c: { AH: 0.10, 'A-': 0.020, 'H3O+': 1.0e-4 } }, { r: 'sncu', c: { 'Sn2+': 0.10, 'Cu2+': 0.050 } },
+];
+const liste = (r, c, ind) => r.r.concat(r.p).filter(dansQr).map(x => `[${x.f}]${ind ? `<sub>${ind}</sub>` : ''} = ${sci(c[x.id], 2)} ${MOLL}`).join(' ; ');
+// valeur de Q_r avec les exposants oubliés (diagnostic)
+const sansExp = (r, c) => valeurQr({ r: r.r.map(x => Object.assign({}, x, { k: 1 })), p: r.p.map(x => Object.assign({}, x, { k: 1 })) }, c);
+function calculQ() {
+  const C = hasard(CAS), r = REACTIONS[C.r], Q = valeurQr(r, C.c), q1 = sansExp(r, C.c);
+  return { theme: 'Calcul de Q<sub>r,i</sub>', enonce: `<p>${equation(r)}</p><p>${liste(r, C.c, 'i')}</p>`,
+    parties: [sc(`Calcule ${QRI}.`, `${QRI} =`, Q, '', {
+      diag: v => (proche(v, 1 / Q, .03) ? 'C\'est l\'inverse : produits au numérateur.' : !proche(q1, Q, .01) && proche(v, q1, .03) ? 'Les concentrations sont élevées à la puissance du nombre stœchiométrique.' : `${QRI} = ${qr(r, { indice: 'i' })}`),
+      solution: demo([`${QRI} = ${qr(r, { indice: 'i' })}`, `≈ ${sci(Q, 2)}`]) })] };
+}
+function melange() {
+  // V1 de Ag⁺ à c1, V2 de Fe²⁺ à c2, V3 de Fe³⁺ à c3 (mL, mol·L⁻¹)
+  const [V1, c1, V2, c2, V3, c3] = hasard([[20, 0.10, 20, 0.10, 10, 0.050], [50, 0.20, 25, 0.10, 25, 0.020], [10, 0.50, 30, 0.10, 10, 0.10]]);
+  const Vt = V1 + V2 + V3, a = c1 * V1 / Vt, b = c2 * V2 / Vt, f = c3 * V3 / Vt, Q = f / (a * b), r = REACTIONS.agfe;
+  return { theme: 'Q<sub>r,i</sub> après un mélange', enonce: `<p>${equation(r)}</p><p>On mélange ${V1} mL de Ag<sup>+</sup> à ${fmt(c1)} ${MOLL}, ${V2} mL de Fe<sup>2+</sup> à ${fmt(c2)} ${MOLL} et ${V3} mL de Fe<sup>3+</sup> à ${fmt(c3)} ${MOLL}.</p>`,
+    parties: [sc('Calcule [Ag<sup>+</sup>]<sub>i</sub> dans le mélange.', '[Ag<sup>+</sup>]<sub>i</sub> =', a, MOLL, {
+        diag: v => (proche(v, c1, .03) ? 'La solution est diluée dans le volume total.' : `[Ag<sup>+</sup>]<sub>i</sub> = c<sub>1</sub> V<sub>1</sub> / V<sub>total</sub>.`),
+        solution: demo([`[Ag<sup>+</sup>]<sub>i</sub> = ${fr('c<sub>1</sub> × V<sub>1</sub>', 'V<sub>total</sub>')}`, `= ${fr(`${fmt(c1)} × ${V1}`, `${Vt}`)}`, `= ${sci(a, 2)} ${MOLL}`]) }),
+      sc(`Calcule ${QRI} (avec [Fe<sup>2+</sup>]<sub>i</sub> = ${sci(b, 2)} et [Fe<sup>3+</sup>]<sub>i</sub> = ${sci(f, 2)} ${MOLL}).`, `${QRI} =`, Q, '', {
+        diag: v => (proche(v, 1 / Q, .03) ? 'C\'est l\'inverse.' : `${QRI} = ${qr(r, { indice: 'i' })}`),
+        solution: demo([`${QRI} = ${qr(r, { indice: 'i' })}`, `= ${fr(sci(f, 2), `${sci(a, 2)} × ${sci(b, 2)}`)}`, `≈ ${cs(Q, 2)}`]) })] };
+}
+function sensEvol() {
+  const C = hasard(CAS.filter(x => REACTIONS[x.r].K)), r = REACTIONS[C.r], Q = valeurQr(r, C.c), s = sens(Q, r.K);
+  return { theme: 'Sens d\'évolution', enonce: `<p>${equation(r)}, K = ${r.Ktxt}.</p><p>À l'état initial, ${QRI} = ${sci(Q, 2)}.</p>`,
+    parties: [fq.choix('Le système évolue spontanément dans le :', SENS, lettre(s), { melanger: false,
+      indice: `Compare ${QRI} à K : ${QRI} < K, sens direct ; ${QRI} > K, sens indirect.`, solution: `<p>${QRI} = ${sci(Q, 2)} ${cmp(s)} K = ${r.Ktxt} : ${s === 'direct' ? 'sens direct' : 'sens indirect'}.</p>` })] };
+}
+function zero() {
+  const [r, abs] = hasard([[REACTIONS.agfe, 'Fe<sup>3+</sup>'], [REACTIONS.sncu, 'Sn<sup>2+</sup>'], [REACTIONS.agpb, 'Ag<sup>+</sup>']]);
+  return { theme: 'Un produit absent', enonce: `<p>${equation(r)}, K = ${r.Ktxt}.</p><p>On mélange les réactifs ; au départ, il n'y a pas d'ions ${abs}.</p>`,
+    parties: [fq.choix(`Que vaut ${QRI} ?`, [o('0', '0'), o('1', '1'), o('k', 'K'), o('inf', 'il est infini')], '0', { melanger: false,
+        indice: `[${abs}]<sub>i</sub> = 0 est au numérateur.`, solution: `<p>[${abs}]<sub>i</sub> = 0 au numérateur : ${QRI} = 0.</p>` }),
+      fq.choix('Le système évolue dans le :', SENS, 'd', { melanger: false, indice: `${QRI} = 0 < K.`,
+        solution: `<p>${QRI} = 0 < K : sens direct, quelle que soit la valeur de K (même K = ${r.Ktxt}).</p>` })] };
+}
+function inverse() {
+  const r = REACTIONS[hasard(['nipb', 'agfe', 'sncu', 'cuag', 'ascorbique'])], Kp = 1 / r.K;
+  return { theme: 'Équation écrite dans l\'autre sens', enonce: `<p>${equation(r)} : K = ${r.Ktxt}.</p><p>On écrit ${equation({ r: r.p, p: r.r })}.</p>`,
+    parties: [sc('Calcule sa constante d\'équilibre K′.', 'K′ =', Kp, '', {
+      diag: v => (proche(v, r.K, .03) ? 'Les rôles des réactifs et des produits sont échangés : K′ = 1 / K.' : 'K′ = 1 / K.'),
+      solution: demo([`K′ = ${fr('1', 'K')}`, `= ${fr('1', r.Ktxt)}`, `≈ ${sci(Kp, 2)}`]) })] };
+}
+function depend() {
+  const [q, b, ind] = hasard([
+    ['La constante d\'équilibre K d\'une réaction dépend :', 't', 'K ne dépend que de la réaction et de la température.'],
+    ['On double la concentration initiale d\'un réactif, à la même température. La constante d\'équilibre K :', 'm', 'K ne dépend pas de l\'état initial.'],
+    ['À l\'équilibre, le quotient de réaction Q<sub>r,éq</sub> :', 'k', 'À l\'équilibre, Q<sub>r,éq</sub> = K.'],
+  ]);
+  const opts = b === 't' ? [o('t', 'de la température seulement'), o('c', 'des concentrations initiales'), o('v', 'du volume de la solution')]
+    : b === 'm' ? [o('m', 'garde la même valeur'), o('d', 'double'), o('x', 'est divisée par 2')]
+    : [o('k', 'est égal à K'), o('z', 'est nul'), o('u', 'vaut 1')];
+  return { theme: 'Constante d\'équilibre', parties: [fq.choix(q, opts, b, { colonne: true, indice: ind, solution: `<p>${ind}</p>` })] };
+}
+function taux() {
+  // acide éthanoïque : c apportée, V (mL), [H3O+] final (K = 1,6 × 10⁻⁵)
+  const [c, VmL, h] = hasard([[1.0e-2, 100, 3.9e-4], [1.0e-3, 50, 1.2e-4], [5.0e-2, 200, 8.9e-4], [1.0e-4, 100, 3.3e-5]]);
+  const V = VmL / 1000, xf = h * V, xm = c * V, t = xf / xm;
+  return { theme: 'Taux d\'avancement final', enonce: `<p>${VmL} mL de solution d'acide éthanoïque à c = ${sci(c, 2)} ${MOLL}. À l'état final, [H<sub>3</sub>O<sup>+</sup>]<sub>f</sub> = ${sci(h, 2)} ${MOLL}.</p>`,
+    parties: [nb('Calcule le taux d\'avancement final τ.', 'τ =', t, '', { affiche: cs(t, 2),
+        diag: v => (proche(v, 1 / t, .03) ? 'τ = x<sub>f</sub> / x<sub>max</sub> est inférieur à 1.' : proche(v, t * 100, .03) ? 'Donne τ sous forme décimale.' : 'x<sub>f</sub> = [H<sub>3</sub>O<sup>+</sup>]<sub>f</sub> × V ; x<sub>max</sub> = c × V.'),
+        solution: demo([`x<sub>f</sub> = [H<sub>3</sub>O<sup>+</sup>]<sub>f</sub> × V`, `= ${sci(xf, 2)} mol`, 'x<sub>max</sub> = c × V', `= ${sci(xm, 2)} mol`, `τ = ${fr('x<sub>f</sub>', 'x<sub>max</sub>')}`, `≈ ${cs(t, 2)}`]) }),
+      fq.choix('La transformation est :', [o('n', 'non totale'), o('t', 'totale')], t < .99 ? 'n' : 't', { melanger: false, indice: 'Totale : τ = 1.', solution: '<p>τ < 1 : non totale.</p>' })] };
+}
+function constante() {
+  // Ag⁺ + Fe²⁺ ⇄ Ag + Fe³⁺ dans V (mL) : quantités à l'équilibre (mol)
+  const [VmL, nA, nF2, nF3] = hasard([[100, 5.0e-3, 4.0e-3, 6.4e-4], [200, 1.0e-2, 5.0e-3, 8.0e-4], [250, 2.5e-2, 5.0e-3, 1.6e-3]]);
+  const V = VmL / 1000, K = (nF3 / V) / ((nA / V) * (nF2 / V)), r = REACTIONS.agfe;
+  return { theme: 'K à partir de l\'équilibre', enonce: `<p>${equation(r)}, dans V = ${VmL} mL. À l'équilibre : n(Ag<sup>+</sup>) = ${sci(nA, 2)} mol ; n(Fe<sup>2+</sup>) = ${sci(nF2, 2)} mol ; n(Fe<sup>3+</sup>) = ${sci(nF3, 2)} mol.</p>`,
+    parties: [nb('Calcule la constante d\'équilibre K.', 'K =', K, '', { rel: .03, affiche: cs(K, 2),
+      diag: v => (proche(v, nF3 / (nA * nF2), .03) ? 'Q<sub>r</sub> s\'écrit avec des concentrations : divise chaque quantité par V (en L).' : proche(v, 1 / K, .03) ? 'C\'est l\'inverse.' : `K = ${QREQ} = ${qr(r, { indice: 'éq' })}, avec [X] = n / V.`),
+      solution: demo([`K = ${fr('[Fe<sup>3+</sup>]<sub>éq</sub>', '[Ag<sup>+</sup>]<sub>éq</sub> × [Fe<sup>2+</sup>]<sub>éq</sub>')}`, `= ${fr('n(Fe<sup>3+</sup>) × V', 'n(Ag<sup>+</sup>) × n(Fe<sup>2+</sup>)')}`,
+        `= ${fr(`${sci(nF3, 2)} × ${fmt(V)}`, `${sci(nA, 2)} × ${sci(nF2, 2)}`)}`, `≈ ${cs(K, 2)}`]) })] };
+}
+
+EP.serie({
+  app: document.getElementById('app'),
+  badge: 'MODULE 1 · QUESTIONS', titre: 'Quotient de réaction et évolution spontanée',
+  intro: '<p class="er-contexte">Expression et calcul de Q<sub>r</sub>, constante d\'équilibre, critère d\'évolution spontanée, taux d\'avancement final. Les réactions et les valeurs changent à chaque série.</p>',
+  questions: () => [expression(), absentes(), calculQ(), melange(), sensEvol(), zero(), inverse(), depend(), taux(), constante()],
+  revoir: { href: 'module_1a_cours.html', label: 'Revoir le cours' },
+  suite: { href: 'module_2_cours.html', label: 'Module 2 : oxydants et réducteurs usuels →' },
+});
+EP.menu('module_1_questions');
+</script>
+</body>
+</html>
