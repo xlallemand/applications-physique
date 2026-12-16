@@ -207,7 +207,7 @@
           demo(['n = PV / (RT)', `= 1,013 × 10<sup>5</sup> × ${sci(E3.V, 1)} / (8,31 × 293)`, `= ${sci(E3.n, 2)} mol`])),
         scient('1. c. Calcule son volume molaire V<sub>m</sub>.', 'V<sub>m</sub> =', E3.Vm, MOLM,
           demo(['V<sub>m</sub> = V / n', `= ${sci(E3.V, 1)} / ${sci(E3.n, 2)}`, `= ${sci(E3.Vm, 2)} ${MOLM} (24 L·mol<sup>−1</sup>)`]) +
-          '<p>La correction de la feuille écrit l\'unité « mol·m<sup>−3</sup> » : c\'est bien des m³·mol<sup>−1</sup> (un volume par mole).</p>'),
+          '<p>L\'unité est bien des m³·mol<sup>−1</sup> (un volume par mole).</p>'),
         scient('1. d. Le volume molaire du propane est-il le même à −10 °C ? Calcule-le.', 'V<sub>m</sub> =', E3.Vm2, MOLM,
           demo(['V<sub>m</sub> = V / n = RT / P', '= 8,31 × 263 / 1,013 × 10<sup>5</sup>', `= ${sci(E3.Vm2, 2)} ${MOLM}`]) + '<p>Il dépend de la température : il est plus faible à −10 °C.</p>'),
         scient('2. a. Butane : calcule le volume V occupé par 1,6 g à 20 °C.', 'V =', E3.VB, 'm³',
@@ -220,7 +220,7 @@
           demo(['V<sub>m</sub> = V / n', `= ${sci(E3.VB, 2)} / ${sci(E3.nB, 2)}`, `= ${sci(E3.VmB, 2)} ${MOLM}`]) + '<p>V<sub>m</sub> = RT / P ne dépend que de T et P, pas du gaz.</p>', { melanger: false }),
         choix('2. d. Peut-on utiliser ce volume molaire pour le butane à −10 °C, sous la pression normale ?',
           [['a', 'Non : le butane bout à −1 °C ; à −10 °C, il est liquide.'], ['b', `Oui : V<sub>m</sub> = ${sci(E3.Vm2, 2)} ${MOLM}, comme le propane.`]], 'a',
-          '<p>Sous la pression normale, le butane est liquide en dessous de −1 °C : ce n\'est plus un gaz, le volume molaire des gaz ne s\'applique pas. C\'est pour cela qu\'on n\'utilise pas de butane l\'hiver dehors. (La correction de la feuille donne 2,2 × 10<sup>−2</sup> m³·mol<sup>−1</sup> : c\'est une erreur.)</p>', { melanger: false }),
+          '<p>Sous la pression normale, le butane est liquide en dessous de −1 °C : ce n\'est plus un gaz, le volume molaire des gaz ne s\'applique pas. C\'est pour cela qu\'on n\'utilise pas de butane l\'hiver dehors.</p>', { melanger: false }),
       ] },
 
     /* ---------- Exercice 4 ---------- */
@@ -304,7 +304,7 @@
           [{ id: 'f', label: `${Qf} (avec l'air extérieur)`, bonne: 'p' }, { id: 'c', label: `${Qc} (avec l'air intérieur)`, bonne: 'n' }, { id: 'w', label: 'W (compresseur)', bonne: 'p' }],
           [['p', '> 0 (reçu)'], ['n', '< 0 (cédé)']],
           `<p>Le fluide <b>reçoit</b> de l'énergie de l'air extérieur (${Qf} > 0) et du compresseur (W > 0), et en <b>cède</b> à l'air intérieur (${Qc} < 0).</p>${bilanPAC('air intérieur', 'compresseur')}
-          <p>L'air extérieur est la source <b>froide</b>, l'air intérieur la source <b>chaude</b> (la correction de la feuille inverse les indices).</p>`),
+          <p>L'air extérieur est la source <b>froide</b>, l'air intérieur la source <b>chaude</b>.</p>`),
         choix('2. Le fluide décrit un cycle : il revient à son état initial. Le premier principe s\'écrit :',
           [['a', `ΔU = ${Qf} + ${Qc} + W = 0`], ['b', `ΔU = ${Qf} − ${Qc} + W = 0`], ['c', `ΔU = ${Qf} + ${Qc} + W > 0`]], 'a',
           `<p>Sur un cycle, l'état final est l'état initial : ΔU = 0. Le premier principe donne ΔU = ${Qf} + ${Qc} + W = 0, avec les transferts comptés algébriquement (positifs s'ils sont reçus).</p>`, { melanger: false }),
@@ -326,7 +326,7 @@
           '<p>Pour l\'eau : W = 0 (eau au repos) et les échanges avec l\'air sont négligés ; le premier principe donne Q = ΔU.</p>', { melanger: false }),
         grille('2. a. Pour la pompe à chaleur, qui est la source chaude et qui est la source froide ?',
           [{ id: 'a', label: 'air extérieur (10 °C)', bonne: 'f' }, { id: 'e', label: 'eau de la piscine', bonne: 'c' }], [['c', 'source chaude'], ['f', 'source froide']],
-          '<p>La pompe prend de l\'énergie à l\'air extérieur, la <b>source froide</b>, et en cède à l\'eau, la <b>source chaude</b>. (La correction de la feuille inverse les deux.)</p>'),
+          '<p>La pompe prend de l\'énergie à l\'air extérieur, la <b>source froide</b>, et en cède à l\'eau, la <b>source chaude</b>.</p>'),
         choix('2. b. Quel diagramme d\'énergie correspond au fluide de la pompe ?',
           [['a', `${Qf} > 0 reçu de l'air extérieur, W<sub>e</sub> > 0 reçu, ${Qc} < 0 cédé à l'eau`], ['b', `${Qf} < 0 cédé à l'air extérieur, ${Qc} > 0 reçu de l'eau`], ['c', `${Qf} > 0 et ${Qc} > 0 reçus`]], 'a',
           bilanPAC('eau', 'moteur') + `<p>Avec ΔU = 0 sur un cycle : ${Qf} + ${Qc} + W<sub>e</sub> = 0.</p>`, { melanger: false }),

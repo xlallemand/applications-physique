@@ -144,7 +144,7 @@
             { id: 'f', label: 'f. Si l\'espèce titrante, l\'espèce titrée et les produits sont incolores, on peut utiliser un … pour repérer l\'équivalence.', bonne: 'ic' }],
           correction: '<p>a. rapide et (totale)${NB}; b. stœchiométriques${NB}; c. saut de pH${NB}; d. conductivité${NB}; e. pente${NB}; f. indicateur coloré.</p>'.replace(/\$\{NB\}/g, NB) },
         choix('2. a. Avant l\'équivalence${NB}:'.replace('${NB}', NB), [['1', 'le réactif titrant est limitant'], ['2', 'le réactif titré est limitant'], ['3', 'le réactif titrant et le réactif titré sont limitants']], '1',
-          `<p>Avant l'équivalence, le réactif titrant <b>versé</b> est entièrement consommé${NB}: il est limitant (il reste du réactif titré dans le bécher).</p><p class="ti-petit">La correction de la feuille indique 3${NB}: c'est une coquille (les deux réactifs ne sont limitants qu'à l'équivalence).</p>`,
+          `<p>Avant l'équivalence, le réactif titrant <b>versé</b> est entièrement consommé${NB}: il est limitant (il reste du réactif titré dans le bécher).</p>`,
           { indices: { 2: 'Avant l\'équivalence, il reste du réactif titré dans le bécher${NB}: il est en excès.'.replace('${NB}', NB), 3: 'Les deux réactifs ne disparaissent ensemble qu\'à l\'équivalence.' } }),
         choix('b. Pour a${NB}A + b${NB}B → c${NB}C + d${NB}D (A titré, B titrant), quelle relation écrit-on à l\'équivalence${NB}?'.replace(/\$\{NB\}/g, NB),
           [['1', `${fr('n<sub>A,i</sub>', 'b')} = ${fr('n<sub>B,e</sub>', 'a')}`], ['2', `${fr('n<sub>A,i</sub>', 'a')} = ${fr('n<sub>B,e</sub>', 'b')}`], ['3', 'n<sub>A,i</sub> = n<sub>B,e</sub>']], '2',

@@ -216,8 +216,7 @@
           '<p>La voiture accélère vers l\'avant : <span class="vec-nom">a</span> est dans le sens du mouvement, et Σ <span class="vec-nom">F</span> = m <span class="vec-nom">a</span> a la même direction et le même sens.</p>', { indices: { a: 'Σ <span class="vec-nom">F</span> et <span class="vec-nom">a</span> ont toujours le même sens.', b: 'La voiture accélère : <span class="vec-nom">a</span> est dans le sens du mouvement.' } }),
         choix('5. Quelle relation peut-on écrire entre m, a, f et F<sub>m</sub> ?', [o('ok', 'm × a = F<sub>m</sub> − f'), o('a', 'm × a = F<sub>m</sub> + f'), o('b', 'm × a = f − F<sub>m</sub>')], 'ok',
           '<p>D\'après la loi fondamentale de la dynamique, projetée sur le sens du mouvement : m × a = F<sub>m</sub> − f.</p>', { indices: { a: 'Les frottements sont opposés au mouvement : ils comptent négativement.', b: 'La force motrice est dans le sens du mouvement.' } }),
-        nombre('6. En déduire la valeur de la force motrice.', 'F<sub>m</sub> =', 850 * 2.5 + 250, 'N', calc(`F<sub>m</sub> = m × a + f = 850 × 2,5 + 250 = ${c('2 375 N')} ≈ 2,4 × 10<sup>3</sup> N`) +
-          '<p class="pfd-note">Le corrigé du manuel calcule avec 580 kg (coquille) : avec la masse de l\'énoncé, 850 kg, on trouve 2 375 N.</p>',
+        nombre('6. En déduire la valeur de la force motrice.', 'F<sub>m</sub> =', 850 * 2.5 + 250, 'N', calc(`F<sub>m</sub> = m × a + f = 850 × 2,5 + 250 = ${c('2 375 N')} ≈ 2,4 × 10<sup>3</sup> N`),
           { rel: .015, diag: v => proche(v, 580 * 2.5 + 250, .01) ? 'La masse de la voiture est 850 kg.' : proche(v, 850 * 2.5 - 250, .01) ? 'F<sub>m</sub> = m a <b>+</b> f.' : proche(v, 850 * 2.5, .01) ? 'N\'oublie pas les frottements.' : 'F<sub>m</sub> = m × a + f.' }),
       ]; } },
 

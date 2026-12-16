@@ -360,7 +360,7 @@
         { diag: () => 'Une graduation tous les 50 Hz ; nombres écrits tous les 250 Hz.' }),
       gabarit('5. Vérifie la relation f<sub>n</sub> = n × f<sub>1</sub> : calcule les rapports f<sub>B</sub> / f<sub>1</sub> et f<sub>C</sub> / f<sub>1</sub> (au centième), avec f<sub>1</sub> = 390 Hz.', [`${fr('f<sub>B</sub>', 'f<sub>1</sub>')} =`, { v: 770 / 390, tol: .04 }, `; ${fr('f<sub>C</sub>', 'f<sub>1</sub>')} =`, { v: 1160 / 390, tol: .04 }],
         calc(`${fr('f<sub>B</sub>', 'f<sub>1</sub>')} = ${fr('770', '390')} ≈ ${c('1,97')} ≈ 2 ; ${fr('f<sub>C</sub>', 'f<sub>1</sub>')} = ${fr('1 160', '390')} ≈ ${c('2,97')} ≈ 3`) +
-          '<p>On ne trouve pas exactement des entiers, à cause des incertitudes de lecture : la relation f<sub>n</sub> = n × f<sub>1</sub> est bien vérifiée.</p><p class="er-petit">Attention : la correction écrit « f<sub>C</sub> / f<sub>1</sub> = 770 / 390 » ; c\'est bien 1 160 / 390.</p>',
+          '<p>On ne trouve pas exactement des entiers, à cause des incertitudes de lecture : la relation f<sub>n</sub> = n × f<sub>1</sub> est bien vérifiée.</p>',
         { diag: v => (Math.abs(v[1] - 770 / 390) < .04 ? 'Pour C, divise f<sub>C</sub> = 1 160 Hz (et non 770 Hz) par f<sub>1</sub>.' : 'Divise chaque fréquence par f<sub>1</sub> = 390 Hz.') }),
       gabarit('6. Indique les rangs des harmoniques B et C.', ['B : n =', { v: 2 }, '; C : n =', { v: 3 }],
         '<p>f<sub>B</sub> ≈ 2 × f<sub>1</sub> : l\'harmonique B est de ' + c('rang 2') + ' ; f<sub>C</sub> ≈ 3 × f<sub>1</sub> : l\'harmonique C est de ' + c('rang 3') + '.</p>',

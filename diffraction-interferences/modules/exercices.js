@@ -260,7 +260,7 @@
         choix('2. Expression de l\'interfrange :', [['ok', 'i = λ<sub>0</sub>D / b'], ['b', 'i = bD / λ<sub>0</sub>'], ['c', 'i = λ<sub>0</sub>b / D']], 'ok',
           demo(['> frange brillante k : ΔL = kλ<sub>0</sub> et x<sub>k</sub> = k i', 'kλ<sub>0</sub> = ' + fr('b × k i', 'D'), '⟺ i = ' + fr('λ<sub>0</sub>D', 'b')])),
         nombre('3. Calcule λ<sub>0</sub>, en nm.', 'λ<sub>0</sub> =', E12.lam * 1e9, 'nm',
-          demo(['λ<sub>0</sub> = ' + fr('b × i', 'D'), '= ' + fr(`0,20 × ${P3} × 6,0 × ${P3}`, '2,00'), `= 6,0 × 10<sup>−7</sup> m = ${c_('600 nm')}`, '> la correction écrit 6,00.10<sup>7</sup> : l\'exposant est −7.']),
+          demo(['λ<sub>0</sub> = ' + fr('b × i', 'D'), '= ' + fr(`0,20 × ${P3} × 6,0 × ${P3}`, '2,00'), `= 6,0 × 10<sup>−7</sup> m = ${c_('600 nm')}`]),
           { diag: x => (proche(x, E12.lam, .03) ? 'Donne λ<sub>0</sub> en nm.' : 'i = λ<sub>0</sub>D / b ⟺ λ<sub>0</sub> = b × i / D.') }),
         nombre('4. Calcule u(λ<sub>0</sub>), en nm.', 'u(λ<sub>0</sub>) =', E12.u * 1e9, 'nm',
           demo([fr('u(λ<sub>0</sub>)', 'λ<sub>0</sub>') + ' = √( (' + fr('0,1', '6,0') + ')² + (' + fr('0,01', '0,20') + ')² + (' + fr('0,01', '2,00') + ')² )', '≈ 0,053', `u(λ<sub>0</sub>) ≈ 0,053 × 600 ≈ ${c_('32 nm')}`]), { rel: .06 }),
