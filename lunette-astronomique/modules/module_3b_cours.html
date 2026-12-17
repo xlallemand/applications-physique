@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : constitution et construction de la lunette — Lunette astronomique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/optique.css">
+<link rel="stylesheet" href="la.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<link rel="stylesheet" href="../../assets/bulle.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/optique.js"></script>
+<script src="la.js"></script>
+<script src="construction.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+<script src="../../assets/bulle.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 3 · COURS 2 / 4</span>
+    <h2 class="er-titre">Constitution et construction de la lunette</h2>
+    <p class="er-contexte">Deux lentilles convergentes : l'objectif, tourné vers l'astre, et l'oculaire, contre l'œil. Réglée pour que l'image soit à l'infini, la lunette est afocale.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 3b : constitution et construction.
+   1. Objectif, oculaire, lunette afocale : F′₁ = F₂, O₁O₂ = f′₁ + f′₂
+      (exemple : f′₁ = 700 mm, f′₂ = 25 mm → O₁O₂ = 725 mm)
+   2. Construction : image intermédiaire A₁B₁ dans le plan focal image de l'objectif,
+      faisceau émergent parallèle au rayon B₁O₂
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { o, demo, fmt, proche, versCours } = LA;
+const c = h => `<span class="c">${h}</span>`;
+
+/* ---------- 1. Constitution, lunette afocale ---------- */
+const COUPLES = [[900, 20], [1000, 25], [800, 10], [600, 12], [1200, 40]];
+function etape1(c_) {
+  const carte = c_.carte('1. Objectif, oculaire, lunette afocale');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Constitution.</b></p>
+        <ul class="er-liste"><li>l'<b>objectif</b> L<sub>1</sub>, tourné vers l'astre : lentille convergente de <b>grande</b> distance focale f′<sub>1</sub> ;</li>
+          <li>l'<b>oculaire</b> L<sub>2</sub>, contre l'œil : lentille convergente de <b>petite</b> distance focale f′<sub>2</sub>.</li></ul>
+        <p>Ils ont le même axe optique.</p></div>
+      <div class="cle"><p><b class="cle-titre">Lunette afocale.</b> Elle donne d'un objet à l'infini une image à l'infini : le <b>foyer image F′<sub>1</sub></b> de l'objectif est confondu avec le <b>foyer objet F<sub>2</sub></b> de l'oculaire.</p>
+        <p class="crs-formule">O<sub>1</sub>O<sub>2</sub> = f′<sub>1</sub> + f′<sub>2</sub></p></div>
+      ${LA.figAfocal()}
+    </div>
+    ${exemple(`<p>Pourquoi F′<sub>1</sub> = F<sub>2</sub> ?</p>
+      ${demo(['L\'astre AB est à l\'infini.', '⟹ son image A<sub>1</sub>B<sub>1</sub> par l\'objectif est dans le plan focal image de L<sub>1</sub>.',
+        'L\'image finale A′B′ doit être à l\'infini (observation sans fatigue).', '⟹ A<sub>1</sub>B<sub>1</sub> doit être dans le plan focal objet de L<sub>2</sub>.',
+        `Les deux plans sont confondus : ${c('F′<sub>1</sub> = F<sub>2</sub>')}.`])}
+      <p>Lunette de f′<sub>1</sub> = 700 mm avec un oculaire de f′<sub>2</sub> = 25 mm :</p>
+      ${demo(['O<sub>1</sub>O<sub>2</sub> = f′<sub>1</sub> + f′<sub>2</sub>', '= 700 + 25', `= ${c('725 mm')}`])}`)}`);
+  const [f1, f2] = hasard(COUPLES);
+  c_.aToi(carte, [
+    { titre: 'Monte une lunette afocale', enonce: `<p>On dispose de deux lentilles convergentes : L<sub>a</sub> de distance focale ${f2} mm et L<sub>b</sub> de distance focale ${f1} mm.</p>`, parties: [
+      versCours({ type: 'choix', q: 'Laquelle sert d\'objectif ?', options: [o('b', `L<sub>b</sub> (${f1} mm)`), o('a', `L<sub>a</sub> (${f2} mm)`)], bonne: 'b', melanger: false,
+        indices: { a: 'L\'objectif a la plus grande distance focale.' }, solution: `<p>L'objectif a la plus grande distance focale : L<sub>b</sub>, f′<sub>1</sub> = ${f1} mm.</p>` }),
+      versCours({ type: 'nombre', q: 'À quelle distance l\'une de l\'autre faut-il placer les lentilles pour que la lunette soit afocale ?', label: 'O<sub>1</sub>O<sub>2</sub> =', valeur: f1 + f2, unite: 'mm', tol: .5, signe: false,
+        diag: v => (proche(v, f1 - f2, .01) ? 'Les foyers F′<sub>1</sub> et F<sub>2</sub> sont entre les deux lentilles : on ajoute les distances focales.' : proche(v, f1, .01) ? 'L\'oculaire est placé à f′<sub>2</sub> après F′<sub>1</sub>.' : 'F′<sub>1</sub> = F<sub>2</sub> : O<sub>1</sub>O<sub>2</sub> = f′<sub>1</sub> + f′<sub>2</sub>.'),
+        solution: demo(['O<sub>1</sub>O<sub>2</sub> = f′<sub>1</sub> + f′<sub>2</sub>', `= ${f1} + ${f2}`, `= ${f1 + f2} mm`]) })] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Construction ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Construire le trajet d\'un faisceau');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Un faisceau parallèle issu du point B de l'astre (à l'infini) arrive incliné sur l'objectif.</p>
+      <div class="cle"><p><b class="cle-titre">Méthode.</b></p>
+        <p>① <b>Objectif</b> : le rayon qui passe par O<sub>1</sub> n'est pas dévié. L'image intermédiaire B<sub>1</sub> est à son intersection avec le plan focal image de L<sub>1</sub>. Tous les rayons du faisceau convergent en B<sub>1</sub>.</p>
+        <p>② <b>Oculaire</b> : B<sub>1</sub> est dans le plan focal objet de L<sub>2</sub>. On trace le rayon B<sub>1</sub>O<sub>2</sub> (non dévié) : le faisceau émergent est <b>parallèle à B<sub>1</sub>O<sub>2</sub></b>. L'image B′ est à l'infini.</p></div>
+    </div>
+    ${exemple(`${LA.figLunette()}
+      <p>B<sub>1</sub> est sous l'axe alors que le faisceau arrive « d'en haut » : l'image finale est <b>renversée</b>.</p>`)}`);
+  const cons = LA.construction(LA.situation('lunette'));
+  c_.aToi(carte, [
+    { titre: 'Construis le trajet du faisceau dans la lunette', enonce: `<p>Un faisceau parallèle issu du point B de l'astre arrive sur l'objectif d'une lunette afocale.</p>${cons.place()}`, parties: cons.parties },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Objectif : grande distance focale f′<sub>1</sub>. Oculaire : petite distance focale f′<sub>2</sub>.</p>
+      <p>Lunette afocale : F′<sub>1</sub> = F<sub>2</sub>, O<sub>1</sub>O<sub>2</sub> = f′<sub>1</sub> + f′<sub>2</sub>.</p></div>
+    <div class="cle"><p>Construction : B<sub>1</sub> dans le plan focal image de l'objectif, sur le rayon par O<sub>1</sub> ; le faisceau sort de l'oculaire parallèle à B<sub>1</sub>O<sub>2</sub>.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3c_cours.html">Cours : grossissement et lunette commerciale →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#construction">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+LA.menu('module_3b_cours');
+</script>
+</body>
+</html>

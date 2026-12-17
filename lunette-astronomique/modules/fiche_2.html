@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : fiche récapitulative — Lunette astronomique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/optique.css">
+<link rel="stylesheet" href="la.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/optique.js"></script>
+<script src="la.js"></script>
+<script src="construction.js"></script>
+<script src="figures.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 2 */
+const { CAS } = LA;
+const METHODES = {
+  axe: 'Image au foyer image F′.',
+  incline: '① Rayon par O, non dévié. ② Image B′ dans le plan focal image, sur ce rayon ; tous les rayons convergent en B′.',
+  foyer: 'Image à l\'infini : faisceau parallèle à l\'axe.',
+  plan: '① Rayon par O, non dévié. ② Image à l\'infini : faisceau parallèle à ce rayon.',
+};
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 2 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">L'infini et le plan focal sont conjugués</h2></div>
+
+  <section class="er-card" id="infini">
+    <h3 class="cours-titre">L'infini</h3>
+    <div class="cle"><p>Objet à l'infini (astre) : les rayons issus d'un même point arrivent parallèles entre eux.</p>
+      <p>Image à l'infini : les rayons émergents issus d'un même point sont parallèles entre eux.</p></div>
+    <div class="cle"><p>Infini ⟷ plan focal image ; plan focal objet ⟷ infini. Foyer image F′ : image d'un point à l'infini sur l'axe. Foyer objet F : son image est à l'infini sur l'axe.</p></div>
+  </section>
+
+  <section class="er-card" id="cas">
+    <h3 class="cours-titre">Les quatre cas</h3>
+    <div class="la-cas4">${['axe', 'incline', 'foyer', 'plan'].map(t => `<div class="la-cas"><p class="la-cas-nom">${CAS[t].nom}</p>${LA.figCas(t)}<p>${METHODES[t]}</p></div>`).join('')}</div>
+  </section>
+
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_2_cours.html">Revoir le cours</a>
+    <a class="btn-secondary" style="text-decoration:none" href="module_2_simulation.html">Atelier : foyers et infini</a>
+    <a class="btn-primary" style="text-decoration:none" href="module_2_questions.html">Questions du module 2</a></div>`;
+LA.menu('fiche_2');
+</script>
+</body>
+</html>

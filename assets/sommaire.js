@@ -44,7 +44,8 @@
        app    : dossier de l'autre application ; page : clé de la page dans SON PLAN,
                 ou 'index' pour une application sans plan (son accueil) ;
        nom    : libellé de la page dans le sommaire et sur l'accueil ;
-       appNom : (facultatif) nom de l'autre application, écrit en petit (sinon « autre application »).
+       appNom : (facultatif) nom de l'autre application, écrit en petit (sinon « autre application ») ;
+       ancre  : (facultatif) ancre ajoutée au lien (#lunette : TP lunette de banc-optique/).
      Lien : ../../<app>/modules/<page>.html (ou ../../<app>/index.html), dans une nouvelle fenêtre, icône ↗.
      État lu dans la progression de l'autre application (localStorage <app>-progression, même origine) :
        ✓ si la page est faite, sa note sinon ; page 'index' : faite dès que <app>-progression existe
@@ -108,7 +109,8 @@
     } catch (e) { return {}; }
   }
   // adresse de la page dans l'autre application, depuis l'accueil (ou une application en une seule page) ou une page de module
-  const adresseExterne = (x, depuisAccueil) => (C.spa || depuisAccueil ? '../' : '../../') + x.app + (x.page === 'index' ? '/index.html' : '/modules/' + x.page + '.html');
+  // (x.ancre, facultative : partie de la page à ouvrir, « #lunette » pour le TP lunette du banc d'optique)
+  const adresseExterne = (x, depuisAccueil) => (C.spa || depuisAccueil ? '../' : '../../') + x.app + (x.page === 'index' ? '/index.html' : '/modules/' + x.page + '.html') + (x.ancre ? '#' + x.ancre : '');
   const appExterne = x => x.appNom || 'autre application';
   // lien qui ouvre l'autre application dans une nouvelle fenêtre (texte pour les lecteurs d'écran)
   const attrsExterne = x => ` target="_blank" rel="noopener" data-externe="${x.app}/${x.page}" aria-label="${x.nom} (↗ ouvre l'application ${appExterne(x)} dans une nouvelle fenêtre)"`;

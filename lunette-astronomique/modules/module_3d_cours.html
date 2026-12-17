@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : cercle oculaire — Lunette astronomique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/optique.css">
+<link rel="stylesheet" href="la.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<link rel="stylesheet" href="../../assets/bulle.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/optique.js"></script>
+<script src="la.js"></script>
+<script src="construction.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+<script src="../../assets/bulle.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 3 · COURS 4 / 4</span>
+    <h2 class="er-titre">Cercle oculaire</h2>
+    <p class="er-contexte">Toute la lumière qui entre dans la lunette par l'objectif ressort par un petit disque situé juste derrière l'oculaire : c'est là qu'on place l'œil.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 3d : cercle oculaire.
+   1. Définition : image de l'objectif par l'oculaire ; on y place l'œil
+   2. Position et diamètre (relation de conjugaison pour l'oculaire) :
+      70/700, oculaire 25 mm → O₂C′ ≈ 25,9 mm, D′ = 2,5 mm (= D / G)
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { o, demo, fmt, fr, cs, proche, bar, versCours } = LA;
+const c = h => `<span class="c">${h}</span>`;
+const O2O1 = bar('O<sub>2</sub>O<sub>1</sub>'), O2C = bar('O<sub>2</sub>C′');
+
+/* ---------- 1. Définition ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Image de l\'objectif par l\'oculaire');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Cercle oculaire.</b> C'est l'<b>image de l'objectif</b> (sa monture, de diamètre D) <b>par l'oculaire</b>.</p>
+        <p>Tous les rayons qui traversent la lunette passent par ce petit disque, juste après l'oculaire : on y place la <b>pupille de l'œil</b> pour recevoir le maximum de lumière et voir tout le champ.</p></div>
+      <p>Construction : les bords C<sub>1</sub> et C<sub>2</sub> de l'objectif sont des objets pour l'oculaire. On trace pour chacun le rayon parallèle à l'axe (il ressort par F′<sub>2</sub>) et le rayon qui passe par O<sub>2</sub> (non dévié).</p>
+      ${LA.figCercle()}
+    </div>`);
+  c_.aToi(carte, [
+    { titre: 'Où placer l\'œil ?', parties: [
+      versCours({ type: 'choix', q: 'Le cercle oculaire est l\'image :', options: [o('a', 'de l\'objectif par l\'oculaire'), o('b', 'de l\'oculaire par l\'objectif'), o('c', 'de l\'astre par la lunette')], bonne: 'a', melanger: false,
+        indices: { b: 'La lumière va de l\'objectif vers l\'oculaire : c\'est l\'objectif qui est l\'objet.', c: 'L\'image de l\'astre est à l\'infini.' }, solution: '<p>Image de l\'objectif (monture) par l\'oculaire.</p>' }),
+      versCours({ type: 'choix', q: 'Pour observer, on place la pupille de l\'œil :', options: [o('c', 'sur le cercle oculaire'), o('o', 'contre l\'objectif'), o('f', 'au foyer image F′<sub>1</sub> de l\'objectif')], bonne: 'c', melanger: false,
+        indices: { o: 'L\'œil est du côté de l\'oculaire.', f: 'F′<sub>1</sub> est entre les deux lentilles, dans le tube.' }, solution: '<p>Sur le cercle oculaire : toute la lumière qui sort de la lunette y passe.</p>' })] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Position et diamètre ---------- */
+const OCU = [10, 20, 40];
+function etape2(c_) {
+  const carte = c_.carte('2. Position et diamètre du cercle oculaire');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>On applique à l'oculaire la relation de conjugaison et le grandissement, avec l'objectif comme objet : ${O2O1} = −(f′<sub>1</sub> + f′<sub>2</sub>) pour une lunette afocale.</p>
+      <div class="cle"><p class="crs-formule">${fr('1', O2C)} = ${fr('1', 'f′<sub>2</sub>')} + ${fr('1', O2O1)}&nbsp;&nbsp;&nbsp;&nbsp;D′ = |γ| × D, avec γ = ${fr(O2C, O2O1)}</p>
+        <p>Pour une lunette afocale, D′ = D / G.</p></div>
+    </div>
+    ${exemple(`<p>Lunette 70/700 (D = 70 mm, f′<sub>1</sub> = 700 mm), oculaire f′<sub>2</sub> = 25 mm : ${O2O1} = −725 mm.</p>
+      ${demo([`${fr('1', O2C)} = ${fr('1', 'f′<sub>2</sub>')} + ${fr('1', O2O1)}`, `= ${fr('1', '25')} + ${fr('1', '−725')}`, `${O2C} ≈ ${c('25,9 mm')}`, '> Le cercle oculaire est à 25,9 mm derrière l\'oculaire, presque en F′<sub>2</sub>.',
+        `γ = ${fr(O2C, O2O1)}`, `= ${fr('25,9', '−725')}`, '≈ −0,0357', 'D′ = |γ| × D', '= 0,0357 × 70', `≈ ${c('2,5 mm')}`, '> On retrouve D / G = 70 / 28 = 2,5 mm.'])}`)}`);
+  const f2 = hasard(OCU), e = 700 + f2, x = 1 / (1 / f2 - 1 / e), g = x / e, Dp = 70 * g;
+  c_.aToi(carte, [
+    { titre: 'Trouve le cercle oculaire', enonce: `<p>Lunette 70/700 avec un oculaire de f′<sub>2</sub> = ${f2} mm, réglée afocale : ${O2O1} = −${e} mm.</p>`, parties: [
+      versCours({ type: 'nombre', q: `Calcule ${O2C}.`, label: `${O2C} =`, valeur: x, unite: 'mm', rel: .01, calc: true, affiche: cs(x, 3),
+        diag: v => (proche(v, 1 / (1 / f2 + 1 / e), .01) ? `${O2O1} est négatif : ${fr('1', O2C)} = ${fr('1', String(f2))} + ${fr('1', '−' + e)}.` : `${fr('1', O2C)} = ${fr('1', 'f′<sub>2</sub>')} + ${fr('1', O2O1)}, puis prends l'inverse.`),
+        solution: demo([`${fr('1', O2C)} = ${fr('1', String(f2))} + ${fr('1', '−' + e)}`, `${O2C} ≈ ${cs(x, 3)} mm`]) }),
+      versCours({ type: 'nombre', q: 'Calcule son diamètre D′.', label: 'D′ =', valeur: Dp, unite: 'mm', rel: .02, calc: true, signe: false, affiche: cs(Dp, 2),
+        diag: v => (proche(v, 70 / g, .02) ? 'D′ = |γ| × D, et |γ| est petit.' : `γ = ${fr(O2C, O2O1)} ; D′ = |γ| × D (ou D / G).`),
+        solution: demo([`γ = ${fr(cs(x, 3), '−' + e)}`, `≈ −${fmt(+g.toFixed(4))}`, `D′ = |γ| × D`, `≈ ${cs(Dp, 2)} mm`, `> Ou D / G = 70 / ${fmt(700 / f2)} = ${cs(Dp, 2)} mm.`]) }),
+      versCours({ type: 'choix', q: 'La pupille de l\'œil, la nuit, a un diamètre d\'environ 6 mm. Toute la lumière qui sort de la lunette entre-t-elle dans l\'œil placé sur le cercle oculaire ?', options: [o('o', 'oui'), o('n', 'non')], bonne: 'o', melanger: false,
+        indice: 'Compare D′ au diamètre de la pupille.', solution: `<p>D′ ≈ ${cs(Dp, 2)} mm < 6 mm : toute la lumière entre dans l'œil.</p>` })] },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Cercle oculaire : image de l'objectif par l'oculaire ; tous les rayons qui sortent de la lunette y passent : on y place l'œil.</p>
+      <p>Position : relation de conjugaison de l'oculaire avec ${O2O1} = −(f′<sub>1</sub> + f′<sub>2</sub>). Diamètre : D′ = |γ| × D = D / G.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3_simulation.html">Simulateur : lunette afocale →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#cercle">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+LA.menu('module_3d_cours');
+</script>
+</body>
+</html>

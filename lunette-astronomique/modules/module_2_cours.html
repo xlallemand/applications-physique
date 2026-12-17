@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : l'infini et le plan focal — Lunette astronomique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/optique.css">
+<link rel="stylesheet" href="la.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<link rel="stylesheet" href="../../assets/bulle.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/optique.js"></script>
+<script src="la.js"></script>
+<script src="construction.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+<script src="../../assets/bulle.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · COURS</span>
+    <h2 class="er-titre">L'infini et le plan focal sont conjugués</h2>
+    <p class="er-contexte">Une étoile est si loin que ses rayons arrivent parallèles : c'est un objet « à l'infini ». La lentille en donne une image dans son plan focal image. À l'inverse, un point du plan focal objet a son image à l'infini.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 2 : l'infini et le plan focal.
+   1. L'infini en optique : rayons parallèles (relation de conjugaison : OA → −∞ ⟹ OA′ = f′)
+   2. Foyers et infini sont conjugués, plans focaux
+   3. Les quatre cas et leur méthode (tableau), constructions sur la figure
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { o, demo, fr, bar, versCours, CAS } = LA;
+const c = h => `<span class="c">${h}</span>`;
+const OA = bar('OA'), OAp = bar('OA′');
+// construction sur la figure (énoncé d'un « À toi »)
+function construire(type, titre, texte) {
+  const cons = LA.construction(LA.situation(type));
+  return { titre, enonce: `<p>${texte}</p>${cons.place()}`, parties: cons.parties };
+}
+
+/* ---------- 1. L'infini en optique ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Objet et image à l\'infini');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Objet à l'infini.</b> Un objet très éloigné (étoile, planète, Lune) est dit <b>à l'infini</b> : les rayons issus d'un même point de l'objet arrivent sur la lentille <b>parallèles entre eux</b>.</p></div>
+      <div class="cle"><p><b class="cle-titre">Image à l'infini.</b> Si les rayons issus d'un point sortent de la lentille <b>parallèles entre eux</b>, ils ne se croisent jamais : l'image est <b>à l'infini</b>.</p></div>
+      <div class="la-deux">${LA.figInfini('objet')}${LA.figInfini('image')}</div>
+    </div>
+    ${exemple(`<p>Un point A de l'axe s'éloigne très loin devant la lentille : ${OA} → −∞, donc ${fr('1', OA)} → 0.</p>
+      ${demo([`${fr('1', OAp)} = ${fr('1', 'f′')} + ${fr('1', OA)}`, `≈ ${fr('1', 'f′')}`, `${OAp} = ${c('f′')}`, '> L\'image d\'un point à l\'infini sur l\'axe est le foyer image F′.'])}`)}`);
+  c_.aToi(carte, [
+    { titre: 'Reconnaître l\'infini', parties: [
+      versCours({ type: 'choix', q: 'On observe la Lune. Les rayons issus d\'un même point du bord de la Lune arrivent sur la lentille :', options: [o('p', 'parallèles entre eux'), o('c', 'en convergeant vers un point'), o('d', 'en divergeant d\'un point proche')], bonne: 'p', melanger: false,
+        indices: { c: 'La Lune est très loin : elle est à l\'infini.', d: 'La Lune n\'est pas proche : elle est à l\'infini.' }, solution: '<p>La Lune est à l\'infini : les rayons issus d\'un même point arrivent parallèles.</p>' }),
+      versCours({ type: 'choix', q: 'Les rayons issus d\'un point B sortent de la lentille parallèles entre eux. L\'image B′ est :', options: [o('i', 'à l\'infini'), o('f', 'au foyer image F′'), o('o', 'au centre optique O'), o('n', 'il n\'y a pas d\'image')], bonne: 'i', melanger: false,
+        indices: { f: 'Des rayons parallèles ne se croisent pas en F′.', o: 'Les rayons sortent parallèles : ils ne se croisent pas.', n: 'Des rayons parallèles « se croisent à l\'infini » : l\'image est à l\'infini.' }, solution: '<p>Des rayons émergents parallèles : l\'image est à l\'infini.</p>' })] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Foyers et infini conjugués ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Foyers, plans focaux et infini sont conjugués');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Foyer image F′.</b> C'est l'image d'un point à l'infini <b>sur l'axe</b> : un faisceau parallèle à l'axe converge en F′.</p>
+        <p><b class="cle-titre">Foyer objet F.</b> C'est le point dont l'image est à l'infini sur l'axe : un faisceau issu de F sort parallèle à l'axe.</p></div>
+      <div class="la-deux">${LA.figCas('axe')}${LA.figCas('foyer')}</div>
+      <div class="cle"><p><b class="cle-titre">Plans focaux.</b> Le <b>plan focal image</b> (perpendiculaire à l'axe en F′) contient les images des points à l'infini, même hors de l'axe.</p>
+        <p>Le <b>plan focal objet</b> (perpendiculaire à l'axe en F) contient les points dont l'image est à l'infini.</p></div>
+      <p class="crs-formule">infini ⟷ plan focal image&nbsp;&nbsp;·&nbsp;&nbsp;plan focal objet ⟷ infini</p>
+    </div>
+    ${exemple(`<p>On vérifie avec la relation de conjugaison : un objet A au foyer objet F, ${OA} = −f′.</p>
+      ${demo([`${fr('1', OAp)} = ${fr('1', 'f′')} + ${fr('1', OA)}`, `= ${fr('1', 'f′')} − ${fr('1', 'f′')}`, '= 0', `${OAp} → ${c('∞')}`, '> L\'image du foyer objet est à l\'infini.'])}`)}`);
+  c_.aToi(carte, [
+    construire('axe', 'Faisceau parallèle à l\'axe', 'Un faisceau parallèle à l\'axe optique arrive sur la lentille.'),
+    construire('foyer', 'Point au foyer objet', 'Des rayons issus du point A, placé au foyer objet, arrivent sur la lentille.'),
+  ]);
+  return carte;
+}
+
+/* ---------- 3. Les quatre cas ---------- */
+const METHODES = {
+  axe: 'L\'image est le foyer image F′.',
+  foyer: 'L\'image est à l\'infini : le faisceau sort parallèle à l\'axe.',
+  incline: '① Trace le rayon qui passe par O (non dévié).<br>② L\'image B′ est à son intersection avec le plan focal image. Tous les rayons du faisceau convergent en B′.',
+  plan: '① Trace le rayon qui passe par O (non dévié).<br>② L\'image est à l\'infini : le faisceau sort parallèle à ce rayon.',
+};
+const tableau = () => `<div class="la-cas4">${['axe', 'incline', 'foyer', 'plan'].map(t => `<div class="la-cas">
+    <p class="la-cas-nom">${CAS[t].nom}</p>${LA.figCas(t)}<p>${METHODES[t]}</p></div>`).join('')}</div>`;
+function etape3(c_) {
+  const carte = c_.carte('3. Les quatre cas : méthodes');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Objet à l'infini (faisceau parallèle) : l'image est dans le <b>plan focal image</b>. Objet dans le <b>plan focal objet</b> : l'image est à l'infini (faisceau parallèle). Le rayon qui passe par O, non dévié, donne la direction ou la position.</p>
+      ${tableau()}
+    </div>
+    ${exemple(`<p>Faisceau parallèle incliné : on ne peut pas tracer un rayon par F′, car le faisceau n'est pas parallèle à l'axe. On trace d'abord le rayon par O, puis le plan focal image : B′ est à leur intersection, à la verticale de F′ (pas en F′).</p>`)}`);
+  c_.aToi(carte, [
+    construire('incline', 'Faisceau parallèle incliné', 'Un faisceau parallèle, incliné sur l\'axe, arrive sur la lentille (point B à l\'infini).'),
+    construire('plan', 'Point du plan focal objet', 'Des rayons issus du point B, placé dans le plan focal objet, arrivent sur la lentille.'),
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Objet à l'infini : rayons issus d'un même point parallèles entre eux. Image à l'infini : rayons émergents parallèles.</p></div>
+    <div class="cle"><p>Faisceau parallèle à l'axe → foyer image F′. Point au foyer objet F → faisceau parallèle à l'axe.</p>
+      <p>Faisceau parallèle incliné → image dans le plan focal image, sur le rayon par O.</p>
+      <p>Point du plan focal objet → faisceau parallèle au rayon par O.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2_questions.html">Questions du module 2 →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="module_2_simulation.html">Atelier : foyers et infini</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+LA.menu('module_2_cours');
+</script>
+</body>
+</html>

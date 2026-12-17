@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : observation sans fatigue et diamètre apparent — Lunette astronomique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/optique.css">
+<link rel="stylesheet" href="la.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<link rel="stylesheet" href="../../assets/bulle.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/optique.js"></script>
+<script src="la.js"></script>
+<script src="construction.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+<script src="../../assets/bulle.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 3 · COURS 1 / 4</span>
+    <h2 class="er-titre">Observation sans fatigue et diamètre apparent</h2>
+    <p class="er-contexte">Pourquoi une lunette donne-t-elle une image à l'infini ? Et comment dire qu'un astre « paraît » plus ou moins grand ? On répond avec l'œil au repos et le diamètre apparent.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 3a : observation sans fatigue, diamètre apparent.
+   1. L'œil au repos voit net, sans fatigue, un objet à l'infini
+   2. Diamètre apparent α ≈ AB / d (rad) ; pouvoir séparateur de l'œil ≈ 3 × 10⁻⁴ rad
+      (exemple : Lune, 3,47 × 10³ km à 3,84 × 10⁵ km → α ≈ 9,0 × 10⁻³ rad)
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { o, demo, fr, sci, proche, versCours } = LA;
+const c = h => `<span class="c">${h}</span>`;
+
+/* ---------- 1. Observer sans fatigue ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Observer sans fatigue');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Pour voir net un objet proche, l'œil <b>accommode</b> : le cristallin devient plus convergent, ce qui fatigue l'œil. Au repos, il n'accommode pas.</p>
+      ${LA.figOeil()}
+      <div class="cle"><p><b class="cle-titre">Observation sans fatigue.</b> Un œil normal <b>au repos</b> voit net un objet <b>à l'infini</b> : les rayons arrivent parallèles et convergent sur la rétine.</p>
+        <p>C'est pourquoi un instrument d'optique comme la lunette donne une image <b>à l'infini</b> : on l'observe sans fatigue.</p></div>
+      <div class="ph-lien-app"><p>Revois : accommodation de l'œil, punctum remotum et punctum proximum.</p><a class="btn-small" href="../../modele-oeil/modules/module_2_simulation.html" target="_blank" rel="noopener">Modèle de l'œil ↗</a></div>
+    </div>`);
+  c_.aToi(carte, [
+    { titre: 'L\'œil au repos', parties: [
+      versCours({ type: 'choix', q: 'Un œil normal voit net sans accommoder (sans fatigue) un objet :', options: [o('i', 'à l\'infini'), o('p', 'très proche de l\'œil'), o('t', 'à 25 cm')], bonne: 'i', melanger: false,
+        indices: { p: 'Pour voir net un objet proche, l\'œil doit accommoder : il se fatigue.', t: 'À 25 cm (punctum proximum), l\'œil accommode au maximum.' }, solution: '<p>Au repos, l\'œil normal voit net à l\'infini.</p>' }),
+      versCours({ type: 'choix', q: 'Pour qu\'on l\'observe sans fatigue, la lunette donne de l\'astre une image :', options: [o('i', 'à l\'infini (rayons qui sortent parallèles)'), o('f', 'au foyer de l\'oculaire'), o('r', 'réelle, sur un écran')], bonne: 'i', melanger: false,
+        indices: { f: 'L\'œil ne verrait pas net, sans fatigue, une image placée près de lui.', r: 'On regarde dans l\'oculaire : on ne projette pas l\'image sur un écran.' }, solution: '<p>Image à l\'infini : l\'œil la voit net au repos.</p>' })] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Diamètre apparent ---------- */
+// astres : nom, diamètre (km), distance (km)
+const ASTRES = [
+  ['le Soleil', 1.39e6, 1.50e8], ['Jupiter (au plus près)', 1.43e5, 6.3e8], ['Mars (au plus près)', 6.8e3, 5.6e7], ['Saturne (au plus près)', 1.20e5, 1.2e9]
+];
+function etape2(c_) {
+  const carte = c_.carte('2. Diamètre apparent');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Diamètre apparent.</b> C'est l'angle α sous lequel l'œil voit l'objet. Pour un objet AB de taille h, à la distance d (α petit) :</p>
+        <p class="crs-formule">α ≈ tan α = ${fr('h', 'd')}</p>
+        <p>α en <b>radians</b>, h et d dans la même unité.</p></div>
+      <div class="la-deux">${LA.figDiametre('objet')}${LA.figDiametre('infini')}</div>
+      <div class="cle"><p><b class="cle-titre">Pouvoir séparateur de l'œil.</b> L'œil distingue deux points si l'angle entre eux est supérieur à environ ε = 3 × 10<sup>−4</sup> rad. En dessous, il les voit confondus.</p></div>
+    </div>
+    ${exemple(`<p>La Lune a un diamètre h = 3,47 × 10<sup>3</sup> km ; elle est à d = 3,84 × 10<sup>5</sup> km de la Terre.</p>
+      ${demo([`α = ${fr('h', 'd')}`, `= ${fr('3,47 × 10<sup>3</sup>', '3,84 × 10<sup>5</sup>')}`, `≈ ${c('9,0 × 10<sup>−3</sup> rad')}`, '> α > 3 × 10<sup>−4</sup> rad : on voit le disque de la Lune et des détails à sa surface.'])}`)}`);
+  const [nom, h, d] = hasard(ASTRES), a = h / d, sep = a > 3e-4;
+  c_.aToi(carte, [
+    { titre: 'Calcule un diamètre apparent', enonce: `<p>On observe ${nom} à l'œil nu : diamètre h = ${sci(h, 3)} km, distance d = ${sci(d, 2)} km.</p>`, parties: [
+      versCours({ type: 'sci', q: 'Calcule son diamètre apparent α.', label: 'α =', valeur: a, unite: 'rad', calc: true, cs: 2,
+        diag: v => (proche(v, d / h, .03) ? 'C\'est l\'inverse : α = h / d.' : 'α = h / d, avec h et d dans la même unité.'),
+        solution: demo([`α = ${fr('h', 'd')}`, `= ${fr(sci(h, 3), sci(d, 2))}`, `≈ ${sci(a, 2)} rad`]) }),
+      versCours({ type: 'choix', q: 'À l\'œil nu, voit-on un disque (deux bords distincts) ou un simple point ?', options: [o('d', 'un disque'), o('p', 'un point')], bonne: sep ? 'd' : 'p', melanger: false,
+        indice: `Compare α au pouvoir séparateur de l'œil, 3 × 10<sup>−4</sup> rad.`,
+        solution: `<p>α ≈ ${sci(a, 2)} rad ${sep ? '>' : '<'} 3 × 10<sup>−4</sup> rad : ${sep ? 'on voit un disque' : 'on voit un point ; il faut un instrument pour voir le disque'}.</p>` })] },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>L'œil normal au repos voit net à l'infini : un instrument d'optique donne une image à l'infini pour une observation sans fatigue.</p></div>
+    <div class="cle"><p>Diamètre apparent : α ≈ h / d (rad). L'œil sépare deux points si α > 3 × 10<sup>−4</sup> rad.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3b_cours.html">Cours : constitution et construction de la lunette →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#diametre">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+LA.menu('module_3a_cours');
+</script>
+</body>
+</html>
