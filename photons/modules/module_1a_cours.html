@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : l'effet photoélectrique et ses observations — Photons et effet photoélectrique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/equations.css">
+<link rel="stylesheet" href="pho.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<link rel="stylesheet" href="../../assets/bulle.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="pho.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/equations.js"></script>
+<script src="../../assets/cours.js"></script>
+<script src="../../assets/bulle.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 1 · COURS 1 / 3</span>
+    <h2 class="er-titre">L'effet photoélectrique et ses observations</h2>
+    <p class="er-contexte">La lumière peut <b>arracher des électrons</b> à un métal. Mais pas n'importe quelle lumière : on décrit les <b>observations</b> que la physique du XIX<sup>e</sup> siècle n'arrivait pas à expliquer.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 1a : l'effet photoélectrique et ses observations.
+   1. Définition, histoire (Hertz 1887), expérience de Hallwachs
+   2. Les quatre observations (fréquence seuil, même vitesse, rôle de la fréquence, rôle de l'intensité)
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { o, versCours, NUS, EC } = PHO;
+
+/* ---------- 1. L'effet photoélectrique ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Qu\'est-ce que l\'effet photoélectrique ?');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Définition.</b> L'<b>effet photoélectrique</b> est l'émission d'électrons par un matériau (un métal) sous l'effet d'un rayonnement électromagnétique (lumière visible, UV…).</p></div>
+      <p>Il est observé en <b>1887</b> par Heinrich <b>Hertz</b> : des étincelles se produisent plus facilement entre les électrodes métalliques de son détecteur d'ondes (les ondes appelées plus tard hertziennes) quand elles sont éclairées.</p>
+      <p><b>Expérience de Wilhelm Hallwachs</b> (1888) : une lame de zinc chargée négativement est posée sur un électroscope ; ses feuilles, chargées comme la lame, s'écartent. On éclaire la lame avec une source de longueur d'onde λ.</p>
+      <div class="pho-deux">${PHO.figHallwachs('avant')}${PHO.figHallwachs('apres')}</div>
+      <p>Avec une lampe riche en ultraviolets (UV), les feuilles <b>retombent</b> : la lame <b>perd ses électrons</b>, arrachés par la lumière. Avec de la lumière visible, même très intense, <b>rien ne se passe</b>. Une plaque de verre (qui absorbe les UV) arrête l'effet.</p>
+      <div class="ph-lien-app"><p>Fais l'expérience de Hallwachs dans le simulateur.</p><a class="btn-small" href="module_1_simulation.html">Simulateur : effet photoélectrique</a></div>
+    </div>`);
+  c_.aToi(carte, [
+    { titre: 'L\'effet photoélectrique', parties: [
+      versCours({ type: 'choix', q: 'L\'effet photoélectrique, c\'est :', melanger: false, colonne: true,
+        options: [o('e', 'l\'émission d\'électrons par un métal éclairé par un rayonnement'), o('l', 'l\'émission de lumière par un métal chauffé'), o('c', 'la production d\'un courant par un métal qu\'on chauffe')], bonne: 'e',
+        indices: { l: 'C\'est l\'inverse : la lumière arrive sur le métal et en arrache des électrons.', c: 'Il n\'est pas question de chauffer : c\'est la lumière qui arrache des électrons.' },
+        solution: '<p>Un rayonnement arrache des électrons au métal.</p>' }),
+      versCours({ type: 'choix', q: 'Expérience de Hallwachs : pourquoi les feuilles de l\'électroscope retombent-elles quand on éclaire la lame de zinc aux UV ?', melanger: false, colonne: true,
+        options: [o('p', 'La lumière arrache des électrons à la lame : l\'électroscope perd sa charge négative.'), o('a', 'La lumière apporte des charges positives à la lame.'), o('ch', 'La lumière chauffe les feuilles, qui se ramollissent.')], bonne: 'p',
+        indices: { a: 'Un rayonnement ne transporte pas de charge : il arrache des électrons.', ch: 'Les feuilles sont écartées parce qu\'elles portent des charges de même signe : elles retombent quand ces charges disparaissent.' },
+        solution: '<p>Les électrons arrachés quittent la lame : l\'électroscope se décharge.</p>' }),
+    ] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Les observations ---------- */
+const SITUATIONS = [
+  { q: 'On éclaire une plaque de zinc avec une lumière rouge (ν < ν<sub>s</sub>), puis avec une lumière rouge <b>dix fois plus intense</b>. Que se passe-t-il ?', bonne: 'rien',
+    options: [o('rien', 'Toujours aucun électron n\'est arraché.'), o('qq', 'Quelques électrons finissent par être arrachés.'), o('bcp', 'Dix fois plus d\'électrons sont arrachés.')],
+    indices: { qq: 'Sous la fréquence seuil, aucun électron n\'est arraché, quelle que soit l\'intensité.', bcp: 'Sous la fréquence seuil, aucun électron n\'est arraché : dix fois zéro, c\'est zéro.' }, sol: 'Observation 1 : sous la fréquence seuil, aucun électron, même avec une forte intensité.' },
+  { q: 'Au-dessus de la fréquence seuil, on <b>double l\'intensité</b> de la lumière (même fréquence). Les électrons arrachés sont :', bonne: 'nb',
+    options: [o('nb', 'deux fois plus nombreux, avec la même vitesse'), o('v', 'aussi nombreux, mais plus rapides'), o('les2', 'plus nombreux et plus rapides')],
+    indices: { v: 'C\'est la fréquence qui change la vitesse, pas l\'intensité.', les2: 'L\'intensité ne change pas la vitesse des électrons.' }, sol: 'Observation 4 : l\'intensité change le nombre d\'électrons, pas leur vitesse.' },
+  { q: 'Au-dessus de la fréquence seuil, on <b>augmente la fréquence</b> (même intensité). Les électrons arrachés sont :', bonne: 'v',
+    options: [o('v', 'aussi nombreux, mais plus rapides'), o('nb', 'plus nombreux, avec la même vitesse'), o('rien', 'moins nombreux et plus lents')],
+    indices: { nb: 'C\'est l\'intensité qui change le nombre d\'électrons.', rien: 'Plus la fréquence est grande, plus les électrons sont rapides.' }, sol: 'Observation 3 : la fréquence change la vitesse (l\'énergie cinétique), pas le nombre.' },
+  { q: 'Au-dessus de la fréquence seuil, les électrons arrachés par une lumière de fréquence donnée ont :', bonne: 'meme',
+    options: [o('meme', 'tous la même vitesse'), o('diff', 'des vitesses très différentes'), o('nulle', 'une vitesse nulle')],
+    indices: { diff: 'Ils reçoivent tous la même énergie : ils ont la même vitesse.', nulle: 'Au-dessus du seuil, les électrons partent avec une énergie cinétique.' }, sol: 'Observation 2 : tous les électrons ont la même vitesse.' },
+];
+function etape2(c_) {
+  const carte = c_.carte('2. Les observations expérimentales');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>On éclaire une plaque de métal par une lumière de fréquence ν (« nu », la lettre utilisée pour la fréquence de la lumière, au lieu de f) et de longueur d'onde λ = c / ν.</p>
+      ${PHO.figTroisCas()}
+      <div class="cle"><p><b class="cle-titre">Observations.</b></p>
+        <p><b>1.</b> Si la fréquence de la lumière est <b>inférieure</b> à une certaine fréquence, la <b>fréquence seuil ${NUS}</b> (qui dépend du métal), <b>aucun électron</b> n'est arraché (λ > λ<sub>s</sub>).</p>
+        <p><b>2.</b> Si elle est <b>supérieure</b> à la fréquence seuil, des électrons sont arrachés, <b>tous avec la même vitesse</b> (donc la même énergie cinétique).</p>
+        <p><b>3.</b> Si la <b>fréquence augmente</b>, le nombre d'électrons arrachés n'augmente pas, mais leur <b>vitesse</b> (leur énergie cinétique) augmente.</p>
+        <p><b>4.</b> Si l'<b>intensité</b> de la lumière augmente, les électrons arrachés sont <b>plus nombreux</b> mais ont toujours la même vitesse.</p></div>
+    </div>
+    ${exemple(`<p>Le zinc a une fréquence seuil ${NUS} ≈ 1,04 × 10<sup>15</sup> Hz (λ<sub>s</sub> ≈ 288 nm, dans les UV).</p>
+      <p>La lumière visible (ν < 7,5 × 10<sup>14</sup> Hz) n'arrache aucun électron au zinc, même très intense : c'est ce qu'observe Hallwachs.</p>`)}`);
+  const [a, b] = PHO.melanger(SITUATIONS).slice(0, 2);
+  c_.aToi(carte, [a, b].map((x, k) => ({ titre: `Situation ${k + 1}`, parties: [versCours({ type: 'choix', q: x.q, options: x.options, bonne: x.bonne, indices: x.indices, colonne: true, solution: `<p>${x.sol}</p>` })] })),
+    'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Effet photoélectrique : émission d'électrons par un métal sous l'effet d'un rayonnement électromagnétique (Hertz 1887, Hallwachs).</p></div>
+    <div class="cle"><p>Sous la fréquence seuil ${NUS} (λ > λ<sub>s</sub>) : aucun électron, même avec une lumière intense.</p>
+      <p>Au-dessus : électrons tous à la même vitesse ; la fréquence fixe leur vitesse, l'intensité leur nombre.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1b_cours.html">Cours : le photon →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#observations">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+PHO.menu('module_1a_cours');
+</script>
+</body>
+</html>
