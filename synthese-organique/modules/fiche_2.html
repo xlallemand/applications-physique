@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : fiche récapitulative — Synthèse organique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="sor.css">
+<link rel="stylesheet" href="../../assets/synthese.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="sor.js"></script>
+<script src="../../assets/synthese.js"></script>
+<script src="figures.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 2 (sections : transformation, separer, purifier, identifier) */
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 2 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Montages et techniques</h2></div>
+
+  <section class="er-card" id="transformation">
+    <h3 class="cours-titre">Transformation</h3>
+    <div class="cle"><p>Trois étapes : <b>transformation</b>, <b>traitement</b> (isoler, purifier), <b>identification</b> (bon produit, pur).</p></div>
+    <div class="sor-figs2">${SYNTHESE.figure('reflux', { legendes: true })}${SYNTHESE.figure('deanStark')}</div>
+    <div class="cle"><p>Chauffage à reflux : chauffer <b>sans perte de matière</b> (vapeurs condensées qui retombent) : réaction plus rapide. Eau : <b>entrée en bas</b>, sortie en haut ; ouvrir l'eau avant de chauffer ; montage ouvert en haut.</p>
+      <p>Réfrigérant à air : chauffage modéré. Ampoule de coulée : ajout progressif d'un réactif (ballon bicol). Dean-Stark : l'eau formée est piégée, le rendement augmente.</p></div>
+  </section>
+
+  <section class="er-card" id="separer">
+    <h3 class="cours-titre">Séparer : ampoule à décanter</h3>
+    <div class="cle"><p>Deux phases non miscibles : la <b>moins dense en haut</b>. Chaque espèce est dans la phase où elle est le plus soluble (ions, acides : phase aqueuse).</p>
+      <p>Relargage : eau salée (produit moins soluble, phase aqueuse plus dense). Séchage : sulfate de magnésium anhydre, puis filtration.</p></div>
+  </section>
+
+  <section class="er-card" id="purifier">
+    <h3 class="cours-titre">Purifier</h3>
+    <div class="sor-figs2">${SOR.figDistillation()}${SOR.figRecristallisation()}</div>
+    <div class="cle"><p>Liquide : <b>distillation</b> (θ<sub>éb</sub> la plus basse distille d'abord) ; <b>évaporateur rotatif</b> (solvant éliminé sous pression réduite).</p>
+      <p>Solide : <b>filtration sur büchner</b> (pression réduite), séchage à l'étuve ; <b>recristallisation</b> : produit soluble à chaud, insoluble à froid ; impuretés solubles à chaud et à froid.</p>
+      <p><b>Chromatographie sur colonne</b> : silice (phase fixe), éluant ; espèces recueillies en fractions.</p></div>
+  </section>
+
+  <section class="er-card" id="identifier">
+    <h3 class="cours-titre">Identifier</h3>
+    <div class="cle"><p>CCM de suivi : R1 (réactif), M0, M30, P<sub>ref</sub>. Tache de M30 à la hauteur de P<sub>ref</sub> : produit formé ; tache du réactif limitant encore là : transformation non terminée.</p>
+      <p>Banc Kofler : θ<sub>fus</sub> des tables : solide pur ; plus basse : impur. Spectres IR, RMN : comparés au produit attendu.</p></div>
+  </section>
+
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_2a_cours.html">Revoir le cours</a>
+    <a class="btn-primary" style="text-decoration:none" href="module_2_questions.html">Questions du module 2</a></div>`;
+SOR.menu('fiche_2');
+</script>
+</body>
+</html>

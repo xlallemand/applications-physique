@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : calculer un rendement — Synthèse organique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../avancement-reaction/modules/av.css">
+<link rel="stylesheet" href="sor.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="sor.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 1 · COURS 3 / 3</span>
+    <h2 class="er-titre">Calculer un rendement</h2>
+    <p class="er-contexte">Avec les quantités de matière des réactifs, le <b>tableau d'avancement</b> donne la quantité de produit <b>attendue</b> ; la masse (ou le volume) de produit recueilli donne la quantité <b>obtenue</b>.</p>
+    <div class="ph-lien-app"><p>Revois le tableau d'avancement et le réactif limitant.</p><a class="btn-small" href="../../avancement-reaction/index.html" target="_blank" rel="noopener">Avancement d'une réaction →</a></div>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 1c : calculer un rendement.
+   1. n_attendue : tableau d'avancement, réactif limitant (n_i / a_i le plus petit), x_max
+      (acétate d'isoamyle : alcool 0,184 mol, acide 0,350 mol → ester attendu 0,184 mol, 23,9 g ;
+       À toi : saponification de l'oléine, coefficient 3)
+   2. n_obtenue (m ou V obtenu) et r ; méthode complète en une ligne par calcul
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { o, demo, fmt, cs, fr, proche, CALC, GMOL, GML, MOLL, ix, tableau, ESPECES: E } = SOR;
+const c = h => `<span class="c">${h}</span>`;
+
+/* ---------- 1. Quantité attendue ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. La quantité attendue');
+  const tab = tableau({ r: ['alcool', 'acide'], p: ['ester', 'eau'], fleche: '→', lignes: [
+    { etat: 'initial', x: '0', cases: ['0,184', '0,350', '0', '0'] },
+    { etat: 'final', x: 'x<sub>max</sub>', cases: ['0,184 − x<sub>max</sub>', '0,350 − x<sub>max</sub>', 'x<sub>max</sub>', 'x<sub>max</sub>'] }] });
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>On suppose la transformation <b>totale</b> : le réactif limitant est entièrement consommé.</p>
+      <div class="cle"><p><b class="cle-titre">Réactif limitant.</b> Pour l'équation a A + b B → c C + …, on compare ${fr('n<sub>A</sub>', 'a')} et ${fr('n<sub>B</sub>', 'b')} : le plus petit donne x<sub>max</sub> et désigne le réactif limitant.</p>
+        <p>Quantité attendue : ${ix('n', 'attendue')}(C) = c × x<sub>max</sub> ; masse attendue : ${ix('m', 'attendue')} = ${ix('n', 'attendue')} × M.</p></div>
+    </div>
+    ${exemple(`<p>Acétate d'isoamyle : 0,184 mol d'alcool isoamylique et 20,0 mL d'acide éthanoïque (d = 1,05, M = 60,0 ${GMOL}).</p>
+      ${demo(['m<sub>acide</sub> = ρ × V', '= 1,05 × 20,0', '= 21,0 g', `n<sub>acide</sub> = ${fr('21,0', '60,0')}`, '= 0,350 mol'])}
+      ${tab}
+      ${demo(['Coefficients 1 et 1 : 0,184 < 0,350.', '> L\'alcool est le réactif limitant.', 'x<sub>max</sub> = 0,184 mol', `${ix('n', 'attendue')}(ester) = 0,184 mol`, `${ix('m', 'attendue')} = 0,184 × 130`, `= ${c('23,9 g')}`])}`)}`);
+  // saponification : oléine + 3 HO⁻ → glycérol + 3 oléate de sodium
+  const [mo, cc, VmL] = hasard([[10.0, 5.0, 20.0], [12.0, 2.0, 10.0], [8.0, 2.0, 20.0], [6.0, 1.0, 10.0]]);
+  const nO = mo / E.oleine.M, nH = cc * VmL / 1000, lim = nO < nH / 3 ? 'ol' : 'ho', x = Math.min(nO, nH / 3), nS = 3 * x;
+  c_.aToi(carte, [
+    { titre: 'Saponification', enonce: `<p>oléine + 3 HO<sup>−</sup> → glycérol + 3 ions oléate</p>
+      <p>${fmt(mo, 1)} g d'oléine (M = ${fmt(E.oleine.M)} ${GMOL}) et ${fmt(VmL, 1)} mL de soude à ${fmt(cc, 1)} ${MOLL}.</p>`, parties: [
+      { type: 'choix', q: `n(oléine) = ${cs(nO, 3)} mol et n(HO<sup>−</sup>) = ${cs(nH, 3)} mol. Le réactif limitant est :`, options: [o('ol', 'l\'oléine'), o('ho', 'les ions hydroxyde')], bonne: lim, melanger: false,
+        indice: `Compare n(oléine) / 1 = ${cs(nO, 3)} et n(HO<sup>−</sup>) / 3 = ${cs(nH / 3, 3)} : il faut 3 HO<sup>−</sup> par oléine.`,
+        solution: demo([`${fr('n(oléine)', '1')} = ${cs(nO, 3)} mol`, `${fr('n(HO<sup>−</sup>)', '3')} = ${cs(nH / 3, 3)} mol`, `> Le plus petit : ${lim === 'ol' ? 'l\'oléine' : 'les ions hydroxyde'}, x<sub>max</sub> = ${cs(x, 3)} mol.`]) },
+      { type: 'nombre', q: 'Calcule la quantité d\'ions oléate attendue (3 chiffres significatifs).', label: `${ix('n', 'attendue')} =`, valeur: nS, rel: .02, signe: false, affiche: cs(nS, 3), unite: 'mol' + CALC,
+        diag: v => (proche(v, x, .03) ? 'Le coefficient de l\'ion oléate est 3 : n<sub>attendue</sub> = 3 x<sub>max</sub>.' : proche(v, 3 * Math.max(nO, nH / 3), .03) || proche(v, Math.max(nO, nH / 3), .03) ? 'C\'est le réactif limitant qui fixe x<sub>max</sub> : prends la plus petite valeur.' : 'n<sub>attendue</sub> = 3 x<sub>max</sub>.'),
+        solution: demo([`x<sub>max</sub> = ${cs(x, 3)} mol`, `${ix('n', 'attendue')} = 3 × ${cs(x, 3)}`, `= ${cs(nS, 3)} mol`]) }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Quantité obtenue et rendement ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. La quantité obtenue et le rendement');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Le produit recueilli est <b>pesé</b> (n = m / M) ou son <b>volume est mesuré</b> (m = ρ × V, puis n = m / M).</p>
+      <div class="cle"><p><b class="cle-titre">Méthode complète.</b></p>
+        <p>1. Réactifs : données → m → n.</p><p>2. Tableau d'avancement : réactif limitant, x<sub>max</sub>, ${ix('n', 'attendue')}, ${ix('m', 'attendue')}.</p><p>3. Produit : ${ix('m', 'obtenue')} (ou V) → ${ix('n', 'obtenue')}.</p>
+        <p class="crs-formule">r = ${fr(ix('n', 'obtenue'), ix('n', 'attendue'))} = ${fr(ix('m', 'obtenue'), ix('m', 'attendue'))}</p></div>
+    </div>
+    ${exemple(`<p>Suite : on recueille 18,2 g d'acétate d'isoamyle (M = 130 ${GMOL}) ; on attendait 0,184 mol.</p>
+      ${demo([`${ix('n', 'obtenue')} = ${fr('18,2', '130')}`, '= 0,140 mol', `r = ${fr('0,140', '0,184')}`, `= ${c('0,76')}`, '> Soit 76 %. Avec les masses : 18,2 / 23,9 = 0,76.'])}`)}`);
+  const e = hasard([E.acetateButyle, E.methanoateEthyle, E.acetateIsoamyle]);
+  const [na, V] = hasard([[0.158, 10.0], [0.200, 12.0], [0.150, 15.0]]);
+  const m = e.d * V, n = m / e.M, r = n / na;
+  c_.aToi(carte, [
+    { titre: 'Rendement à partir d\'un volume', enonce: `<p>On attend ${fmt(na)} mol de ${e.nom} (M = ${fmt(e.M)} ${GMOL}, d = ${fmt(e.d)}). On en recueille V = ${fmt(V, 1)} mL.</p>`, parties: [
+      { type: 'nombre', q: 'Calcule la quantité obtenue (3 chiffres significatifs).', label: `${ix('n', 'obtenue')} =`, valeur: n, rel: .02, signe: false, affiche: cs(n, 3), unite: 'mol' + CALC,
+        diag: v => (proche(v, V / e.M, .03) ? 'Calcule d\'abord la masse : m = ρ × V.' : proche(v, V * e.M / e.d, .1) || proche(v, e.M / m, .03) ? 'n = m / M, avec m = ρ × V.' : 'm = ρ × V (ρ = d en g·mL<sup>−1</sup>), puis n = m / M.'),
+        solution: demo([`m = ${fmt(e.d)} × ${fmt(V, 1)}`, `= ${cs(m, 3)} g`, `${ix('n', 'obtenue')} = ${fr(cs(m, 3), fmt(e.M))}`, `= ${cs(n, 3)} mol`]) },
+      { type: 'nombre', q: 'Calcule le rendement (en %, au % près).', label: 'r =', valeur: r * 100, tol: 1.5, signe: false, unite: '%' + CALC,
+        diag: v => (v > 100 ? 'Impossible : r ≤ 100 %. Vérifie n<sub>attendue</sub> et le sens de la division.' : proche(v, r, .05) ? 'Exprime-le en pourcentage.' : 'r = n<sub>obtenue</sub> / n<sub>attendue</sub>.'),
+        solution: demo([`r = ${fr(cs(n, 3), fmt(na))}`, `= ${cs(r, 2)}`, `soit ${fmt(Math.round(r * 100))} %`]) }] },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Réactif limitant : la plus petite valeur de n / coefficient ; elle donne x<sub>max</sub>.</p>
+      <p>${ix('n', 'attendue')} = coefficient du produit × x<sub>max</sub> ; ${ix('m', 'attendue')} = ${ix('n', 'attendue')} × M.</p></div>
+    <div class="cle"><p>${ix('n', 'obtenue')} : n = m / M, ou m = ρ × V puis n = m / M.</p><p class="crs-formule">r = ${fr(ix('n', 'obtenue'), ix('n', 'attendue'))}</p><p>r > 1 : impossible, vérifie ${ix('n', 'attendue')}.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1_simulation.html">Atelier : rendement →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#rendement">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+SOR.menu('module_1c_cours');
+</script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : questions — Synthèse organique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="sor.css">
+<link rel="stylesheet" href="../../assets/orga.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="sor.js"></script>
+<script src="../../assets/orga.js"></script>
+<script src="../../assets/orga-dessin.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* ============================================================
+   Série du module 3 : 10 questions (tirées au hasard).
+   1. catégorie : substitution ou addition          2. catégorie : élimination ou addition
+   3. catégorie : oxydoréduction ou acide-base      4. catégorie d'une étape de synthèse (groupes)
+   5. pourquoi protéger un groupe                   6. groupe à protéger dans une synthèse
+   7. ordre des étapes (protection, réaction, déprotection)
+   8. utilisation atomique (calcul)                 9. monomère et motif
+   10. procédé le plus « vert »
+   ============================================================ */
+const { o, fq, fmt, cs, fr, demo, proche, hasard, GMOL, reaction: R, optionsCat } = SOR;
+const NB = '\u00a0';
+const H2O = { t: 'H<sub>2</sub>O' };
+// question de catégorie sur une réaction dessinée
+const cat = (theme, termes, bonne, solution) => ({ theme, parties: [fq.choix(`${R(termes)}<p>Catégorie de cette réaction :</p>`, optionsCat(), bonne, { melanger: false,
+  indices: { substitution: 'Un atome ou un groupe est-il remplacé par un autre ?', addition: 'Une liaison double disparaît-elle, avec un seul produit ?', elimination: 'Une liaison double apparaît-elle, avec une petite molécule éliminée ?',
+    redox: 'Y a-t-il un oxydant ou un réducteur ?', acidobase: 'Un ion H<sup>+</sup> est-il échangé ?' }, solution: `<p>${solution}</p>` })] });
+
+function cat1() {
+  return hasard([
+    () => cat('Catégorie de réaction', [{ s: 'CCBr', nom: 'bromoéthane' }, '+', { t: 'HO<sup>−</sup>' }, '→', { s: 'CCO', nom: 'éthanol' }, '+', { t: 'Br<sup>−</sup>' }], 'substitution', 'Br est remplacé par OH : substitution.'),
+    () => cat('Catégorie de réaction', [{ s: 'CC=CC', nom: 'but-2-ène' }, '+', { t: 'HBr' }, '→', { s: 'CCC(C)Br', nom: '2-bromobutane' }], 'addition', 'La double liaison disparaît, un seul produit : addition.'),
+    () => cat('Catégorie de réaction', [{ s: 'CC(=O)O', nom: 'acide éthanoïque' }, '+', { s: 'CCO', nom: 'éthanol' }, '⇄', { s: 'CC(=O)OCC', nom: 'éthanoate d\'éthyle' }, '+', H2O], 'substitution', 'Le groupe OH de l\'acide est remplacé par O–CH<sub>2</sub>–CH<sub>3</sub> : substitution (estérification).'),
+    () => cat('Catégorie de réaction', [{ s: 'C=C', nom: 'éthène' }, '+', H2O, '→', { s: 'CCO', nom: 'éthanol' }], 'addition', 'La double liaison disparaît, un seul produit : addition (hydratation).'),
+  ])();
+}
+function cat2() {
+  return hasard([
+    () => cat('Catégorie de réaction', [{ s: 'CC(C)(C)O', nom: '2-méthylpropan-2-ol' }, '→', { s: 'C=C(C)C', nom: 'méthylpropène' }, '+', H2O], 'elimination', 'Une double liaison apparaît, l\'eau est éliminée : élimination.'),
+    () => cat('Catégorie de réaction', [{ s: 'CCC(C)Cl', nom: '2-chlorobutane' }, '→', { s: 'CC=CC', nom: 'but-2-ène' }, '+', { t: 'HCl' }], 'elimination', 'Une double liaison apparaît, HCl est éliminé : élimination.'),
+    () => cat('Catégorie de réaction', [{ s: 'C=CC', nom: 'propène' }, '+', { t: 'Br<sub>2</sub>' }, '→', { s: 'BrCC(C)Br', nom: '1,2-dibromopropane' }], 'addition', 'La double liaison disparaît, un seul produit : addition.'),
+  ])();
+}
+function cat3() {
+  return hasard([
+    () => cat('Catégorie de réaction', [{ s: 'CC(=O)O', nom: 'acide éthanoïque' }, '+', { t: 'HO<sup>−</sup>' }, '→', { t: 'CH<sub>3</sub>COO<sup>−</sup>', nom: 'ion éthanoate' }, '+', H2O], 'acidobase', 'L\'acide cède un ion H<sup>+</sup> à HO<sup>−</sup> : acide-base.'),
+    () => cat('Catégorie de réaction', [{ s: 'CCCO', nom: 'propan-1-ol' }, { fleche: 'MnO<sub>4</sub><sup>−</sup>, H<sup>+</sup>' }, { s: 'CCC(=O)O', nom: 'acide propanoïque' }], 'redox', 'L\'ion permanganate oxyde l\'alcool : oxydoréduction.'),
+    () => cat('Catégorie de réaction', [{ s: 'CC(C)=O', nom: 'propanone' }, { fleche: 'NaBH<sub>4</sub>' }, { s: 'CC(C)O', nom: 'propan-2-ol' }], 'redox', 'NaBH<sub>4</sub> est un réducteur : la cétone est réduite en alcool (oxydoréduction).'),
+    () => cat('Catégorie de réaction', [{ t: 'CH<sub>3</sub>NH<sub>2</sub>', nom: 'méthanamine' }, '+', { t: 'H<sub>3</sub>O<sup>+</sup>' }, '→', { t: 'CH<sub>3</sub>NH<sub>3</sub><sup>+</sup>' }, '+', H2O], 'acidobase', 'L\'amine capte un ion H<sup>+</sup> : acide-base.'),
+  ])();
+}
+function etape() {
+  const [de, vers, cond, bonne, sol] = hasard([
+    [['CCO', 'éthanol'], ['CC(=O)O', 'acide éthanoïque'], 'MnO<sub>4</sub><sup>−</sup>, H<sup>+</sup>', 'redox', 'Un alcool oxydé en acide : oxydoréduction.'],
+    [['CC(=O)O', 'acide éthanoïque'], ['CC(=O)Cl', 'chlorure d\'éthanoyle'], 'SOCl<sub>2</sub>', 'substitution', 'OH est remplacé par Cl : substitution.'],
+    [['CC(=O)Cl', 'chlorure d\'éthanoyle'], ['CC(=O)NC', 'N-méthyléthanamide'], 'CH<sub>3</sub>NH<sub>2</sub>', 'substitution', 'Cl est remplacé par NH–CH<sub>3</sub> : substitution.'],
+    [['CC(Cl)C(C)C(C)O', 'A'], ['CC=C(C)C(C)O', 'D'], 'HO<sup>−</sup>, Δ', 'elimination', 'HCl est éliminé, une double liaison apparaît : élimination.'],
+  ]);
+  return cat('Étape d\'une synthèse', [{ s: de[0], nom: de[1] }, { fleche: cond }, { s: vers[0], nom: vers[1] }], bonne, sol);
+}
+function pourquoi() {
+  return { theme: 'Protection', parties: [fq.choix('Dans une synthèse, on protège un groupe caractéristique quand :', [o('b', 'la réaction prévue transformerait aussi ce groupe, qui doit rester'), o('r', 'on veut augmenter la vitesse de la réaction'), o('c', 'ce groupe est le seul à réagir')], 'b', { colonne: true,
+    indices: { r: 'C\'est le rôle d\'un catalyseur.', c: 'Dans ce cas, aucune protection n\'est utile.' },
+    solution: '<p>Le réactif n\'est pas sélectif : on bloque le groupe à garder (protection), on fait la réaction, puis on le libère (déprotection).</p>' })] };
+}
+function quelGroupe() {
+  return hasard([
+    () => ({ theme: 'Protection', enonce: `<p>On veut obtenir l'acide 3-hydroxybutanoïque à partir du 3-hydroxybutanal, en oxydant le groupe carbonyle par MnO<sub>4</sub><sup>−</sup>.</p>${R([{ s: 'CC(O)CC=O', nom: '3-hydroxybutanal' }, '→', { s: 'CC(O)CC(=O)O', nom: 'acide 3-hydroxybutanoïque' }])}`,
+      parties: [fq.choix('Quel groupe faut-il protéger ?', [o('h', 'le groupe hydroxyle'), o('c', 'le groupe carbonyle'), o('a', 'aucun')], 'h', { melanger: false,
+        indices: { c: 'C\'est lui qui doit être oxydé.', a: 'MnO<sub>4</sub><sup>−</sup> oxyde aussi un alcool secondaire.' }, solution: '<p>MnO<sub>4</sub><sup>−</sup> oxyderait aussi l\'hydroxyle (en cétone) : on le protège (estérification), puis on le déprotège (hydrolyse).</p>' })] }),
+    () => ({ theme: 'Protection', enonce: `<p>On veut obtenir la glycine à partir du 2-aminoéthanol, en oxydant le groupe hydroxyle par MnO<sub>4</sub><sup>−</sup>, qui oxyde aussi –NH<sub>2</sub> en –NO<sub>2</sub>.</p>${R([{ s: 'NCCO', nom: '2-aminoéthanol' }, '→', { s: 'NCC(=O)O', nom: 'glycine' }])}`,
+      parties: [fq.choix('Quel groupe faut-il protéger ?', [o('n', 'le groupe amino'), o('h', 'le groupe hydroxyle'), o('a', 'aucun')], 'n', { melanger: false,
+        indices: { h: 'C\'est lui qui doit être oxydé.', a: 'Le groupe amino serait oxydé en –NO<sub>2</sub>.' }, solution: '<p>Le groupe amino serait oxydé : on le protège (par le méthanal), puis on le déprotège (hydrolyse).</p>' })] }),
+  ])();
+}
+function ordre() {
+  return { theme: 'Synthèse multi-étapes', parties: [fq.choix('Dans quel ordre fait-on les étapes ?', [o('b', 'protection, réaction, déprotection'), o('r', 'réaction, protection, déprotection'), o('d', 'protection, déprotection, réaction')], 'b', { colonne: true, melanger: false,
+    indices: { r: 'Le groupe doit être protégé avant la réaction.', d: 'Déprotégé avant la réaction, le groupe serait transformé.' },
+    solution: '<p>On protège d\'abord le groupe à garder, puis on fait la réaction voulue, et on déprotège à la fin.</p>' })] };
+}
+function ua() {
+  const M = v => `${v}${NB}${GMOL}`;
+  const [nom, eq, Mp, Mt, detail] = hasard([
+    ['l\'aspirine', `acide salicylique + anhydride éthanoïque → aspirine (${M('180')}) + acide éthanoïque (${M('60')})`, 180, 240, ['180', '180 + 60']],
+    ['l\'acétate d\'isoamyle', `acide éthanoïque + alcool isoamylique → acétate d'isoamyle (${M('130')}) + eau (${M('18')})`, 130, 148, ['130', '130 + 18']],
+    ['l\'aspirine', `acide salicylique + chlorure d'éthanoyle → aspirine (${M('180')}) + HCl (${M('36,5')})`, 180, 216.5, ['180', '180 + 36,5']],
+    ['le paracétamol', `4-aminophénol + anhydride éthanoïque → paracétamol (${M('151')}) + acide éthanoïque (${M('60')})`, 151, 211, ['151', '151 + 60']],
+    ['un savon', `oléine + 3 NaOH → 3 oléate de sodium (${M('304')}) + glycérol (${M('92')})`, 912, 1004, ['3 × 304', '3 × 304 + 92']],
+  ]);
+
+  const u = Mp / Mt;
+  return { theme: 'Utilisation atomique', enonce: `<p>Synthèse de ${nom} : ${eq}.</p>`,
+    parties: [fq.nombre('Calcule l\'utilisation atomique (2 chiffres significatifs).', 'UA =', u, '', { rel: .02, signe: false, calc: true, affiche: cs(u, 2),
+      diag: v => (proche(v, Mt / Mp, .03) ? 'C\'est l\'inverse : le produit désiré est au numérateur.' : proche(v, u * 100, .03) ? 'UA est un nombre entre 0 et 1.' : Mp > 900 && proche(v, 304 / 396, .03) ? 'Tiens compte du coefficient 3 du savon.' : 'UA = M(produit désiré) / M(tous les produits).'),
+      solution: demo([`UA = ${fr(detail[0], detail[1])}`, `= ${cs(u, 2)}`]) })] };
+}
+function motif() {
+  const [mono, mot, nom] = hasard([['CH<sub>2</sub>=CHCl', '–CH<sub>2</sub>–CHCl–', 'PVC'], ['CH<sub>2</sub>=CH–CH<sub>3</sub>', '–CH<sub>2</sub>–CH(CH<sub>3</sub>)–', 'polypropylène'], ['CF<sub>2</sub>=CF<sub>2</sub>', '–CF<sub>2</sub>–CF<sub>2</sub>–', 'PTFE (téflon)'], ['CH<sub>2</sub>=CH<sub>2</sub>', '–CH<sub>2</sub>–CH<sub>2</sub>–', 'polyéthylène']]);
+  return hasard([
+    { theme: 'Polymère', enonce: `<p>Le ${nom} s'obtient par polyaddition de ${mono}.</p>`, parties: [fq.choix('Son motif est :', [o('m', mot), o('d', mono)], 'm', { melanger: false,
+      indice: 'La double liaison s\'ouvre : le motif n\'a que des liaisons simples.', solution: `<p>Motif : ${mot}, répété n fois.</p>` })] },
+    { theme: 'Polymère', enonce: `<p>Le motif du ${nom} est ${mot}.</p>`, parties: [fq.choix('Son monomère est :', [o('d', mono), o('m', mot)], 'd', { melanger: false,
+      indice: 'Le monomère a une double liaison C=C, qui s\'ouvre pendant la polyaddition.', solution: `<p>Monomère : ${mono}.</p>` })] },
+  ]);
+}
+function vert() {
+  return hasard([
+    () => ({ theme: 'Chimie verte', enonce: '<p>Deux procédés donnent le même produit. Procédé A : UA = 0,45, rendement 70 %, solvant chloré. Procédé B : UA = 0,92, rendement 72 %, dans l\'eau.</p>',
+      parties: [fq.choix('Quel procédé respecte le mieux la chimie verte ?', [o('b', 'le procédé B'), o('a', 'le procédé A')], 'b', { melanger: false,
+        indice: 'Compare les déchets (UA) et les solvants.', solution: '<p>B : UA proche de 1 (peu de sous-produits) et l\'eau comme solvant.</p>' })] }),
+    () => ({ theme: 'Chimie verte', parties: [fq.choix('Quelle réaction a toujours une utilisation atomique égale à 1 ?', [o('a', 'une addition'), o('s', 'une substitution'), o('e', 'une élimination')], 'a', { melanger: false,
+      indices: { s: 'Le groupe remplacé part dans un autre produit.', e: 'Une petite molécule est éliminée.' }, solution: '<p>Addition : tous les atomes des réactifs sont dans un seul produit, UA = 1.</p>' })] }),
+    () => ({ theme: 'Chimie verte', parties: [fq.choix('Remplacer un réactif en excès par un catalyseur rend un procédé plus « vert » car :', [o('c', 'le catalyseur n\'est pas consommé : moins de déchets'), o('r', 'le catalyseur augmente le rendement'), o('t', 'le catalyseur augmente la température')], 'c', { colonne: true,
+      indices: { r: 'Un catalyseur accélère la réaction sans changer l\'état final.', t: 'Il ne change pas la température.' }, solution: '<p>Un catalyseur est utilisé en petite quantité et régénéré : moins de déchets (et souvent moins d\'énergie).</p>' })] }),
+  ])();
+}
+
+SOR.serie({
+  app: document.getElementById('app'),
+  badge: 'MODULE 3 · QUESTIONS', titre: 'Stratégies de synthèse',
+  intro: '<p class="er-contexte">Catégories de réactions, protection d\'un groupe, synthèse multi-étapes, polymères et chimie verte. Les questions changent à chaque série.</p>',
+  questions: () => [cat1(), cat2(), cat3(), etape(), pourquoi(), quelGroupe(), ordre(), ua(), motif(), vert()],
+  revoir: { href: 'module_3a_cours.html', label: 'Revoir le cours' },
+  suite: { href: 'fiche_3.html', label: 'Fiche récapitulative →' },
+});
+SOR.menu('module_3_questions');
+</script>
+</body>
+</html>

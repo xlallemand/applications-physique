@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : transformation — Synthèse organique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="sor.css">
+<link rel="stylesheet" href="../../assets/synthese.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="sor.js"></script>
+<script src="../../assets/synthese.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · COURS 1 / 4</span>
+    <h2 class="er-titre">Transformation</h2>
+    <p class="er-contexte">Une synthèse se déroule en <b>trois étapes</b>. La première, la <b>transformation</b>, se fait le plus souvent par un <b>chauffage à reflux</b>.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 2a : transformation.
+   1. Les trois étapes d'une synthèse : transformation, traitement, identification
+   2. Chauffage à reflux (réfrigérant à boules, ampoule de coulée, ballon bicol, chauffe-ballon,
+      support élévateur ; eau entrant en bas) : principe et avantages
+   3. Réfrigérant à air (erlenmeyer, agitateur magnétique chauffant) et Dean-Stark
+   Figures : SYNTHESE.figure (assets/synthese.js)
+   ============================================================ */
+const { exemple } = COURS;
+const { o, demo } = SOR;
+
+/* ---------- 1. Trois étapes ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Les trois étapes d\'une synthèse');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b>1. Transformation</b> : les réactifs réagissent et forment le produit (montage de chauffage à reflux…).</p>
+        <p><b>2. Traitement</b> : on isole et on <b>purifie</b> le produit d'intérêt, en éliminant les réactifs restants, le catalyseur, le solvant et les sous-produits (ampoule à décanter, séchage, distillation, filtration, recristallisation…).</p>
+        <p><b>3. Identification</b> : on vérifie que c'est le bon produit et qu'il est pur (CCM, spectroscopie IR, température de fusion…).</p></div>
+    </div>
+    ${exemple(`<p>Synthèse de l'aspirine :</p>
+      ${demo(['Transformation : acide salicylique et anhydride éthanoïque chauffés.', 'Traitement : on ajoute de l\'eau froide, l\'aspirine cristallise ; filtration sur büchner, recristallisation.', 'Identification : CCM, température de fusion.'])}`)}`);
+  c_.aToi(carte, [
+    { titre: 'Les trois étapes', parties: [
+      { type: 'choix', q: 'Une distillation qui sépare l\'ester des réactifs restants fait partie :', options: [o('t', 'du traitement'), o('r', 'de la transformation'), o('i', 'de l\'identification')], bonne: 't', melanger: false,
+        indices: { r: 'La réaction est déjà faite : on sépare le produit.', i: 'On ne vérifie pas l\'identité du produit : on l\'isole.' }, solution: '<p>Séparer et purifier le produit : c\'est le traitement.</p>' },
+      { type: 'choix', q: 'Mesurer la température de fusion du solide obtenu fait partie :', options: [o('i', 'de l\'identification'), o('t', 'du traitement'), o('r', 'de la transformation')], bonne: 'i', melanger: false,
+        indices: { t: 'On ne modifie pas le produit : on le caractérise.', r: 'La réaction est terminée.' }, solution: '<p>On vérifie l\'identité et la pureté : c\'est l\'identification.</p>' }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Chauffage à reflux ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Le chauffage à reflux');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="sor-figs2">${SYNTHESE.figure('reflux', { legendes: true })}${SYNTHESE.figure('reflux', { ampouleCoulee: true, legendes: ['ampouleCoulee', 'ballon', 'refrigerant'], textes: { ballon: 'ballon bicol' }, aria: 'Chauffage à reflux avec un ballon bicol et une ampoule de coulée' })}</div>
+      <p>Le chauffe-ballon chauffe le mélange ; les vapeurs montent dans le <b>réfrigérant à boules</b>, s'y condensent et <b>retombent</b> dans le ballon. Le support élévateur permet de retirer vite le chauffage. Une <b>ampoule de coulée</b>, sur un ballon bicol, ajoute un réactif progressivement.</p>
+      <div class="cle"><p><b class="cle-titre">Eau du réfrigérant.</b> Arrivée d'eau <b>toujours en bas</b>, sortie <b>toujours en haut</b> : le réfrigérant est entièrement rempli d'eau. Le haut reste ouvert.</p>
+        <p><b class="cle-titre">Principe.</b> Chauffer le mélange réactionnel <b>sans perte de matière</b> : les vapeurs sont condensées et retournent dans le ballon.</p>
+        <p><b class="cle-titre">Avantages.</b> La température est un facteur cinétique : la réaction est <b>plus rapide</b>, sans perte de réactifs ni de produits.</p></div>
+    </div>`);
+  c_.aToi(carte, [
+    { titre: 'Montage à reflux', parties: [
+      { type: 'choix', q: 'L\'eau du réfrigérant entre :', options: [o('b', 'par le bas'), o('h', 'par le haut')], bonne: 'b', melanger: false,
+        indice: 'Par le haut, l\'eau s\'écoulerait sans remplir le réfrigérant.', solution: '<p>Entrée en bas, sortie en haut : le réfrigérant est rempli d\'eau.</p>' },
+      { type: 'choix', q: 'Le principe du chauffage à reflux :', options: [o('p', 'chauffer sans perte de matière : les vapeurs se condensent et retombent'), o('e', 'éliminer les vapeurs formées'), o('r', 'refroidir le mélange réactionnel')], bonne: 'p', colonne: true,
+        indices: { e: 'Les vapeurs sont condensées et retournent dans le ballon.', r: 'Le mélange est chauffé ; seules les vapeurs sont refroidies.' }, solution: '<p>Les vapeurs sont condensées par le réfrigérant et retombent dans le ballon.</p>' },
+      { type: 'choix', q: 'Pourquoi ne faut-il pas boucher le haut du réfrigérant ?', options: [o('p', 'la pression monterait dans le montage'), o('v', 'les vapeurs ne pourraient pas se condenser')], bonne: 'p', colonne: true, melanger: false,
+        indice: 'En chauffant, le gaz du montage se dilate.', solution: '<p>Un montage chauffé ne doit jamais être fermé : la pression y monterait.</p>' }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 3. Réfrigérant à air, Dean-Stark ---------- */
+function etape3(c_) {
+  const carte = c_.carte('3. Réfrigérant à air et Dean-Stark');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="sor-figs2">${SYNTHESE.figure('air')}${SYNTHESE.figure('deanStark')}</div>
+      <p><b>Réfrigérant à air</b> : un simple tube, sur un erlenmeyer chauffé et agité par un <b>agitateur magnétique chauffant</b>. Il suffit quand on ne chauffe pas trop : l'air autour du tube condense les vapeurs.</p>
+      <div class="cle"><p><b class="cle-titre">Dean-Stark.</b> Les vapeurs se condensent et tombent dans un tube gradué : l'<b>eau</b>, plus dense que le solvant organique, reste au fond ; la phase organique retourne dans le ballon. L'eau, un produit, est <b>éliminée</b> du milieu : le rendement augmente. Le volume d'eau recueilli permet de suivre l'avancement.</p></div>
+    </div>`);
+  c_.aToi(carte, [
+    { titre: 'Autres montages', parties: [
+      { type: 'choix', q: 'Le Dean-Stark augmente le rendement d\'une estérification car :', options: [o('e', 'l\'eau formée est retirée du mélange réactionnel'), o('v', 'il accélère la réaction'), o('c', 'il refroidit le mélange')], bonne: 'e', colonne: true,
+        indices: { v: 'Il agit sur l\'état final, pas sur la vitesse.', c: 'Le mélange reste chauffé.' }, solution: '<p>Un produit est éliminé : Q<sub>r</sub> diminue, l\'équilibre est déplacé dans le sens direct.</p>' },
+      { type: 'choix', q: 'Dans le tube gradué, l\'eau se trouve en bas car :', options: [o('d', 'elle est plus dense que le solvant organique'), o('s', 'elle est soluble dans le solvant')], bonne: 'd', melanger: false,
+        indice: 'Deux liquides non miscibles : le plus dense est en dessous.', solution: '<p>Liquides non miscibles : le plus dense, l\'eau, est en dessous.</p>' }] },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Trois étapes : <b>transformation</b>, <b>traitement</b> (isoler et purifier), <b>identification</b> (bon produit, pur).</p></div>
+    <div class="cle"><p>Chauffage à reflux : chauffer <b>sans perte de matière</b> (les vapeurs se condensent et retombent), donc réaction plus rapide. Eau : entrée en bas, sortie en haut ; montage ouvert en haut.</p></div>
+    <div class="cle"><p>Réfrigérant à air : chauffage modéré. Dean-Stark : l'eau formée est piégée, le rendement augmente.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2b_cours.html">Cours : séparer, ampoule à décanter →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#transformation">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+SOR.menu('module_2a_cours');
+</script>
+</body>
+</html>

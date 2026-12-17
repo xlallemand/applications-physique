@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : purifier — Synthèse organique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="sor.css">
+<link rel="stylesheet" href="../../assets/synthese.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="sor.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · COURS 3 / 4</span>
+    <h2 class="er-titre">Purifier</h2>
+    <p class="er-contexte">La technique de purification dépend de l'état du produit : <b>liquide</b> (distillation, évaporateur rotatif) ou <b>solide</b> (filtration sur büchner, recristallisation). La chromatographie sur colonne sépare des espèces dissoutes.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 2c : purifier.
+   1. Produit liquide : distillation (fractionnée), évaporateur rotatif (pression réduite)
+   2. Produit solide : filtration sur büchner (trompe à eau, fiole à vide ; séchage à l'étuve 80 °C
+      ou entre deux papiers filtres), recristallisation (vidéos facultatives)
+   3. Chromatographie sur colonne (silice, éluant ; vidéo facultative à partir de 8 min 20)
+   Figures : figures.js
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { o, demo, video } = SOR;
+
+/* ---------- 1. Produit liquide ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Purifier un liquide');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="sor-figs2">${SOR.figDistillation()}${SOR.figEvaporateur()}</div>
+      <div class="cle"><p><b class="cle-titre">Distillation.</b> On chauffe le mélange : l'espèce de <b>température d'ébullition la plus basse</b> se vaporise la première, monte dans la colonne, se condense dans le réfrigérant droit et est recueillie : c'est le <b>distillat</b>. Le thermomètre en haut de la colonne indique la température d'ébullition de l'espèce qui distille.</p></div>
+      <div class="cle"><p><b class="cle-titre">Évaporateur rotatif.</b> Il élimine un <b>solvant volatil</b> : sous <b>pression réduite</b>, le solvant bout à basse température ; le ballon tourne dans un bain d'eau chaude, le solvant est condensé et récupéré. Le produit reste dans le ballon.</p></div>
+    </div>
+    ${exemple(`<p>Ester (θ<sub>éb</sub> = 54 °C), éthanol (78 °C), acide méthanoïque (101 °C), eau (100 °C).</p>
+      ${demo(['Le plus volatil est l\'ester (54 °C).', '> Il distille le premier : on le recueille pur, et on le retire du milieu au fur et à mesure.'])}`)}`);
+  c_.aToi(carte, [
+    { titre: 'Liquides', parties: [
+      { type: 'choix', q: 'Lors d\'une distillation, on recueille d\'abord l\'espèce :', options: [o('b', 'de plus basse température d\'ébullition'), o('h', 'de plus haute température d\'ébullition'), o('d', 'la plus dense')], bonne: 'b', colonne: true,
+        indices: { h: 'Elle se vaporise en dernier.', d: 'La distillation sépare d\'après les températures d\'ébullition.' }, solution: '<p>La plus volatile (θ<sub>éb</sub> la plus basse) se vaporise la première.</p>' },
+      { type: 'choix', q: 'L\'évaporateur rotatif sert à :', options: [o('s', 'éliminer un solvant volatil sous pression réduite'), o('c', 'faire cristalliser un solide'), o('r', 'chauffer à reflux')], bonne: 's', colonne: true,
+        indices: { c: 'C\'est la recristallisation.', r: 'Le solvant est évacué, pas renvoyé dans le ballon.' }, solution: '<p>Sous pression réduite, le solvant bout à basse température et est éliminé.</p>' }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Produit solide ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Purifier un solide');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="sor-figs2">${SOR.figBuchner()}${SOR.figRecristallisation()}</div>
+      <div class="cle"><p><b class="cle-titre">Filtration sur büchner.</b> Filtration <b>sous pression réduite</b> (trompe à eau, fiole à vide) : rapide et efficace. On rince les cristaux à l'eau froide, puis on les sèche à l'<b>étuve</b> (80 °C) ou entre deux papiers filtres.</p></div>
+      <div class="cle"><p><b class="cle-titre">Recristallisation.</b> On dissout le solide dans un minimum de solvant <b>chaud</b>, puis on refroidit. Le solvant est choisi pour que :</p>
+        <p>le <b>produit</b> soit soluble à chaud et <b>insoluble à froid</b> : il cristallise ;</p><p>les <b>impuretés</b> soient solubles à chaud <b>et à froid</b> : elles restent dans le solvant.</p><p>Une filtration sur büchner sépare les cristaux purs.</p></div>
+      ${video('recristallisation (1)', 'https://www.youtube.com/watch?v=3wKTiLfnSNs')}${video('recristallisation (2)', 'https://www.youtube.com/watch?v=2ShPhUtNcus')}
+    </div>`);
+  const [s, b] = hasard([['éthanol', 'e'], ['eau', 'a']]);
+  c_.aToi(carte, [
+    { titre: 'Recristallisation', enonce: `<p>Solubilités dans deux solvants :</p>
+      <div class="ph-defile"><table class="ph-tableau"><thead><tr><th></th><th>dans l'eau</th><th>dans l'éthanol</th></tr></thead><tbody>
+      <tr><th>produit</th><td>soluble à chaud, insoluble à froid</td><td>soluble à chaud et à froid</td></tr>
+      <tr><th>impuretés</th><td>solubles à chaud et à froid</td><td>solubles à chaud et à froid</td></tr></tbody></table></div>`, parties: [
+      { type: 'choix', q: 'Quel solvant choisir pour la recristallisation ?', options: [o('a', 'l\'eau'), o('e', 'l\'éthanol')], bonne: 'a', melanger: false,
+        indices: { e: 'Le produit resterait dissous à froid : il ne cristalliserait pas.' }, solution: '<p>Dans l\'eau, le produit cristallise à froid et les impuretés restent dissoutes.</p>' },
+      { type: 'choix', q: 'Après refroidissement, les impuretés sont :', options: [o('f', 'dans le filtrat'), o('c', 'avec les cristaux')], bonne: 'f', melanger: false,
+        indice: 'Elles sont solubles à froid.', solution: '<p>Solubles à froid, elles restent dans le solvant et passent dans le filtrat.</p>' },
+      { type: 'choix', q: 'Pour sécher les cristaux, on peut :', options: [o('e', 'les placer à l\'étuve à 80 °C'), o('m', 'ajouter du sulfate de magnésium anhydre')], bonne: 'e', colonne: true, melanger: false,
+        indice: 'Le sulfate de magnésium sèche une phase organique liquide.', solution: '<p>Étuve (80 °C) ou entre deux papiers filtres.</p>' }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 3. Chromatographie sur colonne ---------- */
+function etape3(c_) {
+  const carte = c_.carte('3. Chromatographie sur colonne');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="sor-figs2">${SOR.figColonne()}
+        <div class="cle"><p>La colonne est remplie de <b>silice</b> (phase fixe). On dépose le mélange en haut et on fait couler l'<b>éluant</b> (phase mobile). Les espèces descendent à des vitesses différentes : elles sortent l'une après l'autre et sont recueillies dans des <b>fractions</b> séparées.</p>
+          <p>C'est le même principe que la CCM, à plus grande échelle : on <b>sépare</b> les espèces pour les récupérer.</p></div></div>
+      ${video('chromatographie sur colonne (à partir de 8 min 20)', 'https://www.youtube.com/watch?v=S-CDbA8tYKM&t=500s')}
+    </div>`);
+  c_.aToi(carte, [
+    { titre: 'Choisir une technique', parties: [
+      { type: 'choix', q: 'Le produit est un solide en suspension dans l\'eau. Pour le récupérer :', options: [o('b', 'filtration sur büchner'), o('d', 'distillation'), o('a', 'ampoule à décanter')], bonne: 'b', melanger: false,
+        indices: { d: 'La distillation sépare des liquides.', a: 'L\'ampoule sépare deux liquides non miscibles.' }, solution: '<p>Un solide se sépare d\'un liquide par filtration, sous pression réduite sur büchner.</p>' },
+      { type: 'choix', q: 'Dans une chromatographie sur colonne, la silice est :', options: [o('f', 'la phase fixe'), o('m', 'la phase mobile')], bonne: 'f', melanger: false,
+        indice: 'Elle reste dans la colonne ; l\'éluant coule.', solution: '<p>La silice est la phase fixe ; l\'éluant, la phase mobile.</p>' }] },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Liquide : <b>distillation</b> (l'espèce de plus basse θ<sub>éb</sub> distille d'abord) ; <b>évaporateur rotatif</b> (élimine un solvant sous pression réduite).</p></div>
+    <div class="cle"><p>Solide : <b>filtration sur büchner</b> (pression réduite), séchage à l'étuve ; <b>recristallisation</b> : produit soluble à chaud, insoluble à froid ; impuretés solubles à chaud et à froid.</p></div>
+    <div class="cle"><p><b>Chromatographie sur colonne</b> : silice (phase fixe), éluant (phase mobile), fractions séparées.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2d_cours.html">Cours : identifier →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#purifier">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+SOR.menu('module_2c_cours');
+</script>
+</body>
+</html>

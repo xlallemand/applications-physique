@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : quantités de matière — Synthèse organique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="sor.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="sor.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 1 · COURS 2 / 3</span>
+    <h2 class="er-titre">Quantités de matière</h2>
+    <p class="er-contexte">Pour calculer un rendement, il faut d'abord les <b>quantités de matière</b> des réactifs. Selon l'espèce, on connaît une <b>masse</b> (solide pesé), un <b>volume de liquide pur</b> avec sa <b>masse volumique</b> ou sa <b>densité</b>, ou une <b>solution</b> de concentration connue.</p>
+    <div class="ph-lien-app"><p>Revois les formules qui relient les grandeurs.</p><a class="btn-small" href="../../rappels-chimie/modules/module_1_carte.html" target="_blank" rel="noopener">Carte des grandeurs →</a></div>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 1b : quantités de matière.
+   1. Solide pesé : M à partir de la formule brute, n = m / M
+   2. Liquide pur : m = ρ × V puis n = m / M ; « ρ = d en g/mL » (ρ en g/L : V en L)
+   3. Solution : n = c × V ; solution commerciale en pourcentage massique
+   Masses molaires : C 12,0 ; H 1,0 ; O 16,0 ; N 14,0 (SOR.ESPECES)
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { o, demo, fmt, cs, fr, proche, CALC, GMOL, GML, GL, MOLL, ESPECES: E } = SOR;
+const c = h => `<span class="c">${h}</span>`;
+// détail du calcul d'une masse molaire : « 7 × 12,0 + 6 × 1,0 + 3 × 16,0 »
+const AT = { C: '12,0', H: '1,0', O: '16,0', N: '14,0', Na: '23,0' };
+const detailM = e => Object.keys(e.f).map(k => `${e.f[k]} × ${AT[k]}`).join(' + ');
+
+/* ---------- 1. Solide pesé ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Une masse pesée');
+  const s = E.salicylique;
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Un solide (ou un liquide) est <b>pesé</b> : on connaît sa masse m. La masse molaire M se calcule à partir de la formule brute (masses molaires atomiques : C 12,0 ; H 1,0 ; O 16,0 ; N 14,0 ${GMOL}).</p>
+      <div class="cle"><p class="crs-formule">n = ${fr('m', 'M')}</p><p>n en mol, m en g, M en ${GMOL}.</p></div>
+    </div>
+    ${exemple(`<p>On pèse m = 5,0 g d'acide salicylique ${s.formule}.</p>
+      ${demo([`M = ${detailM(s)}`, `= ${fmt(s.M)} ${GMOL}`, `n = ${fr('m', 'M')}`, `= ${fr('5,0', fmt(s.M))}`, `= ${c('3,6 × 10<sup>−2</sup> mol')}`])}`)}`);
+  const e = hasard([E.aminophenol, E.aspirine, E.paracetamol, E.salicylique]);
+  const m = hasard([2.0, 3.0, 4.0, 6.5]), n = m / e.M;
+  c_.aToi(carte, [
+    { titre: 'Calcule une quantité de matière', enonce: `<p>On pèse m = ${fmt(m, 1)} g de ${e.nom} ${e.formule}.</p>`, parties: [
+      { type: 'nombre', q: 'Calcule sa masse molaire M.', label: 'M =', valeur: e.M, tol: .05, signe: false, unite: GMOL + CALC,
+        diag: () => `Additionne les masses de tous les atomes : M = ${detailM(e)}.`,
+        solution: demo([`M = ${detailM(e)}`, `= ${fmt(e.M)} ${GMOL}`]) },
+      { type: 'nombre', q: 'Calcule sa quantité de matière n (3 chiffres significatifs).', label: 'n =', valeur: n, rel: .02, signe: false, affiche: cs(n, 3), unite: 'mol' + CALC,
+        diag: v => (proche(v, e.M / m, .03) ? 'C\'est l\'inverse : n = m / M.' : proche(v, m * e.M, .03) ? 'On divise la masse par la masse molaire : n = m / M.' : 'n = m / M.'),
+        solution: demo([`n = ${fr('m', 'M')}`, `= ${fr(fmt(m, 1), fmt(e.M))}`, `= ${cs(n, 3)} mol`]) }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Liquide pur : volume et masse volumique ou densité ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Un volume de liquide pur');
+  const a = E.isoamylique;
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Un liquide pur est prélevé à l'éprouvette ou à la pipette : on connaît son <b>volume V</b>. On ne peut pas diviser un volume par une masse molaire : il faut <b>d'abord la masse</b>.</p>
+      <div class="cle"><p><b class="cle-titre">Important : deux calculs.</b></p>
+        <p>1. m = ρ × V</p><p>2. n = ${fr('m', 'M')}</p></div>
+      <div class="cle"><p><b class="cle-titre">Densité.</b> d = ρ / ρ<sub>eau</sub> avec ρ<sub>eau</sub> = 1,00 ${GML} : <b>ρ = d en ${GML}</b>. Une densité d = 0,81 donne ρ = 0,81 ${GML}, à multiplier par V en mL.</p>
+        <p>Si ρ est en ${GL} (810 ${GL}), on prend V en L.</p></div>
+    </div>
+    ${exemple(`<p>V = 20,0 mL d'alcool isoamylique ${a.formule}, d = 0,81, M = ${fmt(a.M)} ${GMOL}.</p>
+      ${demo([`ρ = 0,81 ${GML}`, 'm = ρ × V', '= 0,81 × 20,0', '= 16,2 g', `n = ${fr('m', 'M')}`, `= ${fr('16,2', fmt(a.M))}`, `= ${c('0,184 mol')}`])}`)}`);
+  const e = hasard([E.ethanoique, E.butanol, E.ethanol, E.anhydride]);
+  const V = hasard([10.0, 15.0, 25.0]), forme = hasard(['d', 'gml', 'gl']);
+  const m = e.d * V, n = m / e.M;
+  const donnee = forme === 'd' ? `densité d = ${fmt(e.d)}` : forme === 'gml' ? `masse volumique ρ = ${fmt(e.d)} ${GML}` : `masse volumique ρ = ${fmt(e.d * 1000)} ${GL}`;
+  c_.aToi(carte, [
+    { titre: 'Liquide pur', enonce: `<p>On prélève V = ${fmt(V, 1)} mL de ${e.nom} ${e.formule} : ${donnee}, M = ${fmt(e.M)} ${GMOL}.</p>`, parties: [
+      { type: 'nombre', q: 'Calcule la masse m prélevée.', label: 'm =', valeur: m, rel: .02, signe: false, affiche: cs(m, 3), unite: 'g' + CALC,
+        diag: v => (proche(v, m / 1000, .03) ? (forme === 'gl' ? 'Avec ρ en g·L<sup>−1</sup>, convertis le volume en litres.' : `La densité s'utilise comme ρ en ${GML} : garde V en mL.`)
+          : proche(v, m * 1000, .03) ? 'Avec ρ en g·L<sup>−1</sup>, le volume doit être en litres.' : proche(v, V / e.d, .03) ? 'On multiplie : m = ρ × V.' : `m = ρ × V, avec ρ = ${fmt(e.d)} ${GML} et V en mL.`),
+        solution: demo([forme === 'gl' ? `m = ${fmt(e.d * 1000)} × ${fmt(V / 1000)}` : `m = ${fmt(e.d)} × ${fmt(V, 1)}`, `= ${cs(m, 3)} g`]) },
+      { type: 'nombre', q: 'Calcule la quantité de matière n (3 chiffres significatifs).', label: 'n =', valeur: n, rel: .02, signe: false, affiche: cs(n, 3), unite: 'mol' + CALC,
+        diag: v => (proche(v, V / e.M, .03) ? 'Le volume n\'est pas une masse : divise la masse m par M.' : proche(v, e.M / m, .03) ? 'C\'est l\'inverse : n = m / M.' : 'n = m / M, avec la masse trouvée juste avant.'),
+        solution: demo([`n = ${fr(cs(m, 3), fmt(e.M))}`, `= ${cs(n, 3)} mol`]) }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 3. Solution ---------- */
+function etape3(c_) {
+  const carte = c_.carte('3. Une solution');
+  const ac = E.methanoique;
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Un réactif <b>dissous</b> est apporté par une solution de concentration en quantité de matière c connue.</p>
+      <div class="cle"><p class="crs-formule">n = c × V<sub>solution</sub></p><p>c en ${MOLL}, V en L.</p></div>
+      <p>Une solution commerciale est souvent donnée par son <b>pourcentage massique</b> P (masse d'espèce dans 100 g de solution) et sa densité : on calcule la masse de solution, puis la masse d'espèce.</p>
+      <div class="cle"><p>m<sub>solution</sub> = ρ × V ; m<sub>espèce</sub> = P × m<sub>solution</sub> ; n = ${fr('m<sub>espèce</sub>', 'M')}</p></div>
+    </div>
+    ${exemple(`<p>V = 20,0 mL de soude (Na<sup>+</sup> + HO<sup>−</sup>) à c = 5,0 ${MOLL}.</p>
+      ${demo(['n(HO<sup>−</sup>) = c × V', '= 5,0 × 0,0200', `= ${c('0,10 mol')}`])}`, 'Exemple 1')}
+    ${exemple(`<p>V = 10,0 mL d'acide méthanoïque commercial à 85 % en masse, densité 1,19, M = ${fmt(ac.M)} ${GMOL}.</p>
+      ${demo(['m<sub>solution</sub> = ρ × V', '= 1,19 × 10,0', '= 11,9 g', 'm<sub>acide</sub> = 0,85 × 11,9', '= 10,1 g', `n = ${fr('10,1', fmt(ac.M))}`, `= ${c('0,220 mol')}`])}`, 'Exemple 2')}`);
+  const cc = hasard([2.0, 5.0, 6.0]), VmL = hasard([10.0, 20.0, 25.0]), n = cc * VmL / 1000;
+  const P = hasard([0.85, 0.90]), Vc = hasard([5.0, 8.0]), dc = 1.19, ms = dc * Vc, ma = P * ms;
+  c_.aToi(carte, [
+    { titre: 'Solutions', enonce: `<p>On verse V = ${fmt(VmL, 1)} mL de soude à c = ${fmt(cc, 1)} ${MOLL}.</p>`, parties: [
+      { type: 'nombre', q: 'Calcule la quantité d\'ions hydroxyde apportée.', label: 'n =', valeur: n, rel: .02, signe: false, affiche: cs(n, 2), unite: 'mol' + CALC,
+        diag: v => (proche(v, cc * VmL, .03) ? 'Le volume doit être en litres.' : proche(v, cc / (VmL / 1000), .03) ? 'On multiplie : n = c × V.' : 'n = c × V, V en litres.'),
+        solution: demo(['n = c × V', `= ${fmt(cc, 1)} × ${fmt(VmL / 1000)}`, `= ${cs(n, 2)} mol`]) },
+      { type: 'nombre', q: `Solution commerciale d'acide méthanoïque à ${fmt(P * 100)} % en masse, densité 1,19 : calcule la masse d'acide dans V = ${fmt(Vc, 1)} mL.`, label: 'm<sub>acide</sub> =', valeur: ma, rel: .02, signe: false, affiche: cs(ma, 3), unite: 'g' + CALC,
+        diag: v => (proche(v, ms, .03) ? `C'est la masse de solution : multiplie par ${fmt(P)}.` : proche(v, P * Vc, .03) ? 'Calcule d\'abord la masse de solution : m = ρ × V.' : 'm<sub>solution</sub> = ρ × V, puis m<sub>acide</sub> = P × m<sub>solution</sub>.'),
+        solution: demo([`m<sub>solution</sub> = 1,19 × ${fmt(Vc, 1)}`, `= ${cs(ms, 3)} g`, `m<sub>acide</sub> = ${fmt(P)} × ${cs(ms, 3)}`, `= ${cs(ma, 3)} g`]) }] },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Masse pesée : n = ${fr('m', 'M')}</p></div>
+    <div class="cle"><p>Liquide pur : <b>1.</b> m = ρ × V, <b>2.</b> n = ${fr('m', 'M')}. ρ = d en ${GML} (V en mL) ; ρ en ${GL} : V en L.</p></div>
+    <div class="cle"><p>Solution : n = c × V (V en L). Pourcentage massique : m<sub>espèce</sub> = P × ρ × V.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1c_cours.html">Cours : calculer un rendement →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#quantites">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+SOR.menu('module_1b_cours');
+</script>
+</body>
+</html>

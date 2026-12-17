@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : questions — Synthèse organique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="sor.css">
+<link rel="stylesheet" href="../../assets/synthese.css">
+<link rel="stylesheet" href="../../chromatographie/modules/cc.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="sor.js"></script>
+<script src="../../assets/synthese.js"></script>
+<script src="../../chromatographie/modules/ccm.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* ============================================================
+   Série du module 2 : 10 questions (tirées au hasard).
+   1. rôle d'un élément du montage à reflux       2. sens de l'eau dans le réfrigérant
+   3. principe du chauffage à reflux              4. position de la phase organique (densités)
+   5. phase d'une espèce (solubilité)             6. relargage ou séchage
+   7. technique adaptée (solide, liquide)         8. recristallisation
+   9. lecture d'une CCM de suivi                  10. température de fusion et pureté
+   ============================================================ */
+const { o, fq, fmt, hasard, outil } = SOR;
+Object.assign(CCM.ESPECES, { sorR1: { nom: 'R1', h: .34 }, sorR2: { nom: 'R2', h: .12 }, sorP: { nom: 'P', h: .66 } });
+
+function role() {
+  const [el, bonne, faux1, faux2] = hasard([
+    ['le réfrigérant à boules', 'condenser les vapeurs, qui retombent dans le ballon', 'refroidir le mélange réactionnel', 'accélérer la réaction'],
+    ['les grains de pierre ponce', 'régulariser l\'ébullition', 'catalyser la réaction', 'absorber l\'eau formée'],
+    ['le support élévateur', 'retirer rapidement le chauffe-ballon', 'agiter le mélange', 'refroidir le réfrigérant'],
+    ['l\'ampoule de coulée', 'ajouter un réactif progressivement', 'séparer deux phases', 'condenser les vapeurs'],
+  ]);
+  return { theme: 'Montage à reflux', enonce: SYNTHESE.figure('reflux', { legendes: true, aria: 'Montage à reflux légendé' }),
+    parties: [fq.choix(`Quel est le rôle de ${el} ?`, [o('b', bonne), o('f1', faux1), o('f2', faux2)], 'b', { colonne: true,
+      indice: 'Pense à ce qui se passerait sans cet élément.', solution: `<p>${el.charAt(0).toUpperCase() + el.slice(1)} : ${bonne}.</p>` })] };
+}
+function eau() {
+  return { theme: 'Réfrigérant', parties: [fq.choix('Dans un réfrigérant, l\'eau :', [o('b', 'entre en bas et sort en haut'), o('h', 'entre en haut et sort en bas'), o('i', 'peut entrer d\'un côté ou de l\'autre')], 'b', { colonne: true, melanger: false,
+    indice: 'Le réfrigérant doit être entièrement rempli d\'eau.', solution: '<p>Entrée en bas, sortie en haut : le réfrigérant est rempli d\'eau et refroidit bien les vapeurs.</p>' })] };
+}
+function principe() {
+  return hasard([
+    { theme: 'Chauffage à reflux', parties: [fq.choix('Le chauffage à reflux permet :', [o('b', 'de chauffer sans perte de matière'), o('r', 'd\'augmenter le rendement'), o('s', 'de séparer le produit')], 'b', { colonne: true,
+      indices: { r: 'La température accélère la réaction ; elle ne change pas l\'état final.', s: 'Tout reste dans le ballon.' }, solution: '<p>On chauffe (réaction plus rapide) sans perte de matière : les vapeurs se condensent et retombent.</p>' })] },
+    { theme: 'Sécurité', parties: [fq.choix('Que faire en premier : ouvrir l\'eau ou allumer le chauffage ?', [o('e', 'ouvrir l\'eau'), o('c', 'allumer le chauffage')], 'e', { melanger: false,
+      indice: 'Sans eau, les vapeurs ne sont pas condensées.', solution: '<p>On ouvre l\'eau avant de chauffer : sinon les vapeurs s\'échappent.</p>' })] },
+  ]);
+}
+function phases() {
+  const [s, d] = hasard([['cyclohexane', .78], ['dichlorométhane', 1.33], ['éther diéthylique', .71], ['acétate d\'éthyle', .90], ['chloroforme', 1.48]]);
+  const aq = hasard([['eau', 1.00], ['eau salée', 1.20]]);
+  return { theme: 'Ampoule à décanter', enonce: `<p>Phase organique : ${s} (d = ${fmt(d)}) ; phase aqueuse : ${aq[0]} (d = ${fmt(aq[1])}).</p>`,
+    parties: [fq.choix('La phase organique est :', [o('h', 'en haut'), o('b', 'en bas')], d < aq[1] ? 'h' : 'b', { melanger: false,
+      indice: 'La phase la moins dense est en haut.', solution: `<p>${d < aq[1] ? `${fmt(d)} < ${fmt(aq[1])} : en haut.` : `${fmt(d)} > ${fmt(aq[1])} : en bas.`}</p>` })] };
+}
+function espece() {
+  const [e, sol, raison] = hasard([['l\'acide éthanoïque', true, 'très soluble dans l\'eau'], ['l\'acétate d\'isoamyle', false, 'très peu soluble dans l\'eau'], ['les ions sulfate', true, 'les ions sont solubles dans l\'eau'], ['le cyclohexène', false, 'très peu soluble dans l\'eau'], ['l\'ion éthanoate', true, 'les ions sont solubles dans l\'eau']]);
+  return { theme: 'Extraction', parties: [fq.choix(`Après agitation et décantation, ${e} se trouve :`, [o('a', 'dans la phase aqueuse'), o('o', 'dans la phase organique')], sol ? 'a' : 'o', { melanger: false,
+    indice: 'Une espèce va dans la phase où elle est le plus soluble.', solution: `<p>${raison.charAt(0).toUpperCase() + raison.slice(1)} : ${sol ? 'phase aqueuse' : 'phase organique'}.</p>` })] };
+}
+function traitement() {
+  return hasard([
+    { theme: 'Séchage', parties: [fq.choix('Pour sécher une phase organique, on ajoute :', [o('m', 'du sulfate de magnésium anhydre, puis on filtre'), o('e', 'de l\'eau salée'), o('c', 'quelques gouttes d\'acide sulfurique')], 'm', { colonne: true,
+      indices: { e: 'C\'est le relargage, avant la décantation.', c: 'C\'est un catalyseur.' }, solution: '<p>Le sulfate de magnésium anhydre capte l\'eau (pâte hydratée) ; on filtre ensuite.</p>' })] },
+    { theme: 'Relargage', parties: [fq.choix('On lave la phase organique à l\'eau salée plutôt qu\'à l\'eau pure car :', [o('s', 'le produit est moins soluble dans l\'eau salée'), o('d', 'l\'eau salée est moins dense'), o('r', 'le sel réagit avec le produit')], 's', { colonne: true,
+      indices: { d: 'Le sel rend la phase aqueuse plus dense.', r: 'Le sel ne réagit pas.' }, solution: '<p>Relargage : le produit organique est moins soluble dans l\'eau salée, et la phase aqueuse est plus dense.</p>' })] },
+  ]);
+}
+function technique() {
+  const [cas, bonne] = hasard([
+    ['Le produit solide est en suspension dans l\'eau.', 'b'], ['Le produit liquide est mélangé à un autre liquide miscible, de température d\'ébullition bien différente.', 'd'],
+    ['Le produit est dissous dans un solvant très volatil qu\'il faut éliminer.', 'e'], ['Le produit est dans une phase organique non miscible à la phase aqueuse.', 'a']]);
+  return { theme: 'Choisir une technique', enonce: `<p>${cas}</p>`, parties: [fq.choix('Technique adaptée :', [o('b', 'filtration sur büchner'), o('d', 'distillation'), o('e', 'évaporateur rotatif'), o('a', 'ampoule à décanter')], bonne, { colonne: true, melanger: false,
+    indices: { b: 'Le büchner sépare un solide d\'un liquide.', d: 'La distillation sépare des liquides miscibles par leurs températures d\'ébullition.', e: 'L\'évaporateur rotatif élimine un solvant volatil.', a: 'L\'ampoule sépare deux liquides non miscibles.' },
+    solution: `<p>${({ b: 'Solide et liquide : filtration sur büchner.', d: 'Liquides miscibles, θ<sub>éb</sub> différentes : distillation.', e: 'Solvant volatil : évaporateur rotatif, sous pression réduite.', a: 'Deux phases non miscibles : ampoule à décanter.' })[bonne]}</p>` })] };
+}
+function recristallisation() {
+  return { theme: 'Recristallisation', parties: [fq.choix('Pour recristalliser un produit, on choisit un solvant dans lequel :', [o('b', 'le produit est soluble à chaud et insoluble à froid ; les impuretés sont solubles à chaud et à froid'), o('i', 'le produit est soluble à froid et insoluble à chaud'), o('t', 'le produit et les impuretés sont insolubles')], 'b', { colonne: true,
+    indices: { i: 'On dissout à chaud puis le produit doit cristalliser en refroidissant.', t: 'Il faut dissoudre le produit à chaud.' },
+    solution: '<p>À chaud tout se dissout ; à froid le produit cristallise, les impuretés restent dissoutes.</p>' })] };
+}
+function lecture() {
+  const fini = Math.random() < .5, m30 = fini ? ['sorP', 'sorR2'] : ['sorR1', 'sorP', 'sorR2'];
+  const plaque = outil(z => { z.classList.add('sor-ccm'); CCM.plaque(z, { depots: [{ nom: 'R1', especes: ['sorR1'] }, { nom: 'M0', especes: ['sorR1', 'sorR2'] }, { nom: 'M30', especes: m30 }, { nom: 'Pref', especes: ['sorP'] }], noms: true, front: 'final', frontTrait: 'final', rendu: 'figure', aria: 'CCM de suivi' }); });
+  return { theme: 'CCM de suivi', enonce: `<p>R1 : réactif limitant ; M0 : milieu au début ; M30 : au bout de 30 min ; P<sub>ref</sub> : produit pur.</p>${plaque}`,
+    parties: [fq.choix('À 30 min, la transformation est-elle terminée ?', [o('o', 'oui'), o('n', 'non')], fini ? 'o' : 'n', { melanger: false,
+      indice: 'Cherche dans M30 une tache à la hauteur de R1.', solution: fini ? '<p>Plus de tache de R1 dans M30 : le réactif limitant est consommé.</p>' : '<p>M30 a encore la tache de R1 : la transformation n\'est pas terminée.</p>' })] };
+}
+function fusion() {
+  const [nom, tab] = hasard([['aspirine', 135], ['paracétamol', 169], ['acide benzoïque', 122]]), ecart = hasard([0, 0, -6, -9]), t = tab + ecart;
+  return { theme: 'Banc Kofler', enonce: `<p>${nom.charAt(0).toUpperCase() + nom.slice(1)} : θ<sub>fus</sub> = ${tab} °C (tables). Le solide synthétisé fond à ${t} °C.</p>`,
+    parties: [fq.choix('Le solide est-il pur ?', [o('p', 'oui'), o('i', 'non : il faut le purifier (recristallisation)')], ecart ? 'i' : 'p', { colonne: true, melanger: false,
+      indice: 'Un solide impur fond à une température plus basse que celle des tables.', solution: ecart ? '<p>Il fond plus bas que la valeur des tables : il est impur.</p>' : '<p>Même température que les tables : il est pur.</p>' })] };
+}
+
+SOR.serie({
+  app: document.getElementById('app'),
+  badge: 'MODULE 2 · QUESTIONS', titre: 'Montages et techniques',
+  intro: '<p class="er-contexte">Rôle des éléments du montage à reflux, phases dans l\'ampoule à décanter, technique adaptée au produit, CCM de suivi, température de fusion. Les questions changent à chaque série.</p>',
+  questions: () => [role(), eau(), principe(), phases(), espece(), traitement(), technique(), recristallisation(), lecture(), fusion()],
+  revoir: { href: 'module_2a_cours.html', label: 'Revoir le cours' },
+  suite: { href: 'fiche_2.html', label: 'Fiche récapitulative →' },
+});
+SOR.menu('module_2_questions');
+</script>
+</body>
+</html>

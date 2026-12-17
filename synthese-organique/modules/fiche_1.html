@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : fiche récapitulative — Synthèse organique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="sor.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="sor.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 1 (une section par sous-module : optimiser, quantites, rendement) */
+const { fr, ix, demo, GMOL, GML, GL, MOLL } = SOR;
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 1 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Rendement d'une synthèse</h2></div>
+
+  <section class="er-card" id="optimiser">
+    <h3 class="cours-titre">Optimiser une synthèse</h3>
+    <div class="cle"><p><b>Accélérer</b> la formation du produit : température (chauffage à reflux), concentration des réactifs, catalyseur (absent de l'équation, en petite quantité : « quelques gouttes d'acide sulfurique »). Le rendement ne change pas.</p></div>
+    <div class="cle"><p class="som-formule">r = ${fr(ix('n', 'obtenue'), ix('n', 'attendue'))} = ${fr(ix('m', 'obtenue'), ix('m', 'attendue'))}</p><p>0 ≤ r ≤ 1, souvent en %.</p></div>
+    <div class="cle"><p><b>Augmenter le rendement</b> : réactif en excès, ou élimination d'un produit (distillation, Dean-Stark).</p>
+      <p>Q<sub>r</sub> = ${fr('[ester] × [eau]', '[acide] × [alcool]')} diminue : Q<sub>r</sub> < K, évolution dans le sens direct (on déplace l'équilibre).</p></div>
+  </section>
+
+  <section class="er-card" id="quantites">
+    <h3 class="cours-titre">Quantités de matière</h3>
+    <div class="cle"><p>Masse pesée : n = ${fr('m', 'M')} (M à partir de la formule brute : C 12,0 ; H 1,0 ; O 16,0 ; N 14,0 ${GMOL}).</p></div>
+    <div class="cle"><p>Liquide pur, deux calculs : <b>1.</b> m = ρ × V ; <b>2.</b> n = ${fr('m', 'M')}.</p><p>ρ = d en ${GML} (V en mL) ; ρ en ${GL} : V en L.</p></div>
+    <div class="cle"><p>Solution : n = c × V (c en ${MOLL}, V en L).</p><p>Pourcentage massique P : m<sub>espèce</sub> = P × ρ × V.</p></div>
+  </section>
+
+  <section class="er-card" id="rendement">
+    <h3 class="cours-titre">Calculer un rendement</h3>
+    <div class="cle"><p>1. Réactifs : données → m → n.</p>
+      <p>2. Réactif limitant : plus petite valeur de n / coefficient = x<sub>max</sub> ; ${ix('n', 'attendue')} = coefficient du produit × x<sub>max</sub> ; ${ix('m', 'attendue')} = ${ix('n', 'attendue')} × M.</p>
+      <p>3. Produit recueilli : n = m / M (ou m = ρ × V puis n = m / M).</p>
+      <p>4. r = ${ix('n', 'obtenue')} / ${ix('n', 'attendue')}. Un rendement supérieur à 1 signale une erreur.</p></div>
+    <div class="cle"><p><b>Exemple</b> : acétate d'isoamyle.</p>
+      ${demo(['n<sub>alcool</sub> = 0,81 × 20,0 / 88,0 = 0,184 mol', 'n<sub>acide</sub> = 1,05 × 20,0 / 60,0 = 0,350 mol', '> Coefficients 1 et 1 : l\'alcool est limitant.', 'm<sub>attendue</sub> = 0,184 × 130 = 23,9 g', 'r = 18,2 / 23,9 = 0,76'])}</div>
+  </section>
+
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_1a_cours.html">Revoir le cours</a>
+    <a class="btn-primary" style="text-decoration:none" href="module_1_questions.html">Questions du module 1</a></div>`;
+SOR.menu('fiche_1');
+</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+/* ============================================================
+   Styles de l'outil partagé SYNTHESE (assets/synthese.js) : montage à
+   reflux, réfrigérant à air, Dean-Stark, ampoule à décanter.
+   Même style que PAILLASSE : contours --ink-2, verre --sheet, liquide
+   --cle-bg ; aucune couleur en dur (variables de assets/theme.css).
+   ============================================================ */
+.synth-figure { display: block; width: 100%; max-width: 420px; height: auto; margin: 8px auto; }
+.synth-scene { display: block; width: 100%; height: 100%; -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+.synth-verre { fill: var(--sheet); stroke: none; }
+.synth-trait { fill: none; stroke: var(--ink-2); stroke-width: 1.6; stroke-linejoin: round; }
+.synth-liquide { fill: var(--cle-bg); }
+.synth-surface { stroke: var(--cle-line); stroke-width: 1.4; }
+.synth-metal { fill: var(--paper-3); stroke: var(--ink-3); stroke-width: 1; }
+.synth-ciseaux { fill: none; stroke: var(--ink-3); stroke-width: 3; stroke-linecap: round; }
+.synth-boitier { fill: var(--paper-2); stroke: var(--ink-2); stroke-width: 1.4; }
+.synth-voyant { fill: var(--sheet); stroke: var(--ink-2); stroke-width: 1.2; }
+.synth-voyant.allume { fill: var(--accent); }
+.synth-chaleur { fill: none; stroke: var(--accent); stroke-width: 1.6; opacity: .7; }
+.synth-grain { fill: var(--paper-3); stroke: var(--ink-2); stroke-width: .8; }
+.synth-rodage { fill: var(--paper-2); stroke: var(--ink-2); stroke-width: 1.2; }
+.synth-eau { fill: var(--cle-bg); stroke: none; }
+.synth-eau-piege { fill: var(--paper-2); }
+.synth-grad { stroke: var(--ink-3); stroke-width: 1; }
+.synth-pince { fill: none; stroke: var(--ink-3); stroke-width: 4; stroke-linecap: round; }
+.synth-pince-m { fill: var(--paper-3); stroke: var(--ink-2); stroke-width: 1; }
+.synth-anneau { fill: none; stroke: var(--ink-3); stroke-width: 3; }
+.synth-robinet { fill: var(--paper-2); stroke: var(--ink-2); stroke-width: 1.2; }
+.synth-cle { fill: var(--ink-2); }
+.synth-bouchon { fill: var(--paper-3); stroke: var(--ink-2); stroke-width: 1.2; }
+.synth-evier { fill: var(--paper-2); stroke: var(--ink-2); stroke-width: 1.4; }
+.synth-tuyau-metal { fill: none; stroke: var(--ink-3); stroke-width: 5; stroke-linejoin: round; }
+.synth-tuyau { fill: none; stroke: var(--ink-3); stroke-width: 5; stroke-linecap: round; }
+.synth-flux { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 4 8; animation: synth-flux .8s linear infinite; }
+.synth-flux-inv { animation-direction: reverse; }
+@keyframes synth-flux { to { stroke-dashoffset: -12; } }
+.synth-fil { stroke: var(--ink-3); stroke-width: 1; }
+.synth-txt { font: 700 11px var(--font-sans); fill: var(--ink-2); }
+.synth-txt-p { font: 600 10px var(--font-sans); fill: var(--ink-2); }
+.synth-leg { font: 700 12px var(--font-sans); fill: var(--ink); }
+/* animation */
+.synth-bulle { fill: var(--sheet); stroke: var(--accent); stroke-width: .9; }
+.synth-vapeur { fill: var(--ink-3); }
+.synth-goutte { fill: var(--accent); }
+.synth-fuite { fill: var(--ink-3); }
+/* ampoule à décanter */
+.synth-trouble { fill: var(--cle-bg); opacity: .8; }
+.synth-aqueuse { fill: var(--paper-2); }
+.synth-organique { fill: var(--cle-bg); }
+.synth-interface { stroke: var(--ink-2); stroke-width: 1.6; }
+.synth-filet { stroke: var(--paper-3); stroke-width: 3; }
+.synth-zone-phase { fill: transparent; cursor: pointer; }
+.synth-zone-phase:hover { fill: var(--accent); fill-opacity: .08; }
+.synth-phase-nom { font: 800 12px var(--font-sans); fill: var(--accent-ink); pointer-events: none; }
+.synth-esp-nom { font: 600 10.5px var(--font-sans); fill: var(--ink); pointer-events: none; }
+.synth-agite { transform-box: fill-box; transform-origin: 50% 20%; animation: synth-agite .8s ease-in-out; }
+@keyframes synth-agite { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-10deg); } 60% { transform: rotate(9deg); } }
+/* cibles du montage (visibles quand un objet est pris) */
+.synth-cible { fill: transparent; stroke: none; }
+.synth-vise .synth-cible { fill: var(--cle-bg); fill-opacity: .55; stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 5 4; cursor: pointer; }
+/* légendes à placer */
+.synth-leg-cible { cursor: pointer; outline: none; }
+.synth-leg-cible circle { fill: var(--sheet); stroke: var(--accent); stroke-width: 2; }
+.synth-leg-cible text { font: 800 12px var(--font-sans); fill: var(--accent-ink); pointer-events: none; }
+.synth-leg-cible:focus-visible circle { stroke-width: 3.5; }
+.synth-leg-pt { fill: var(--accent); }
+.synth-leg-ok { font: 800 11px var(--font-sans); fill: var(--accent-ink); paint-order: stroke; stroke: var(--sheet); stroke-width: 3px; }
+/* palette de matériel et de gestes */
+.synth-pal-t { margin: 8px 0 4px; font-weight: 800; font-size: .86rem; }
+.synth-pal-aide { font-weight: 500; color: var(--ink-2); font-size: .8rem; }
+.synth-pal { display: flex; flex-wrap: wrap; gap: 6px; }
+.synth-obj, .synth-act { min-height: 40px; padding: 6px 12px; border-radius: 999px; border: 0; font: 650 .86rem var(--font-sans);
+  background: var(--sheet); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--paper-3); cursor: pointer;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.synth-obj { touch-action: none; }
+.synth-obj[aria-pressed="true"] { background: var(--cle-bg); box-shadow: inset 0 0 0 2px var(--accent); color: var(--accent-ink); }
+.synth-act { background: var(--paper); }
+.synth-obj:hover, .synth-act:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.synth-obj:focus-visible, .synth-act:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.synth-fantome { position: fixed; z-index: 1000; pointer-events: none; transform: translate(-50%, -120%); padding: 6px 12px; border-radius: 999px;
+  background: var(--cle-bg); color: var(--accent-ink); font: 700 .86rem var(--font-sans); box-shadow: 0 4px 12px rgba(0, 0, 0, .18); }
+.synth-etapes { margin: 0; padding: 0; list-style: none; max-height: 8.5em; overflow-y: auto; font-size: .84rem; }
+.synth-etapes li { padding: 2px 0; }
+.synth-etapes li.fait { color: var(--ink-2); }
+.synth-etapes li.encours { font-weight: 700; color: var(--accent-ink); }
+@media (prefers-reduced-motion: reduce) {
+  .synth-flux { animation: none; }
+  .synth-agite { animation: none; }
+}
