@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : fiche récapitulative — Électrolyse</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="ely.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="ely.js"></script>
+<script src="figures.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 1 */
+const { E, COUL, figPile } = ELY;
+const AG = { electrode: 'Ag', sol: 'Ag<sup>+</sup> + NO<sub>3</sub><sup>−</sup>', couleur: COUL.solution, metal: COUL.argent };
+const CU = { electrode: 'Cu', sol: 'Cu<sup>2+</sup> + SO<sub>4</sub><sup>2−</sup>', couleur: COUL.bleu, metal: COUL.cuivre };
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 1 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">De la pile à l'électrolyse</h2></div>
+
+  <section class="er-card" id="pile">
+    <h3 class="cours-titre">La pile : transformation spontanée</h3>
+    <div class="cle"><p>Dans une pile, Q<sub>r</sub> évolue spontanément vers K. Anode : oxydation, borne − ; cathode : réduction, borne +.</p>
+      <p>Quand Q<sub>r</sub> = K, la pile est usée : I = 0.</p></div>
+    ${figPile({ g: AG, d: CU, R: true, anode: 'd', voir: { pol: true, e: true, roles: true }, demiG: `Ag<sup>+</sup> + ${E} → Ag`, demiD: `Cu → Cu<sup>2+</sup> + 2 ${E}` })}
+  </section>
+
+  <section class="er-card" id="forcee">
+    <h3 class="cours-titre">Recharge : transformation forcée</h3>
+    <div class="cle"><p>Un générateur impose un courant de sens opposé : la réaction se fait dans le sens inverse, Q<sub>r</sub> s'éloigne de K. C'est une transformation <b>forcée</b>.</p>
+      <p>Les rôles s'échangent : l'électrode oxydée devient l'anode, reliée à la borne + du générateur ; la cathode est reliée à la borne −.</p>
+      <p>Pile cuivre-argent rechargée : Cu<sup>2+</sup> + 2 Ag → Cu + 2 Ag<sup>+</sup>.</p></div>
+    ${figPile({ g: AG, d: CU, gen: true, anode: 'g', voir: { pol: true, e: true, roles: true }, demiG: `Ag → Ag<sup>+</sup> + ${E}`, demiD: `Cu<sup>2+</sup> + 2 ${E} → Cu` })}
+  </section>
+
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_1_cours.html">Revoir le cours</a>
+    <a class="btn-secondary" style="text-decoration:none" href="module_1_simulation.html">Animation : recharger une pile</a>
+    <a class="btn-primary" style="text-decoration:none" href="module_1_questions.html">Questions du module 1</a></div>`;
+ELY.menu('fiche_1');
+</script>
+</body>
+</html>

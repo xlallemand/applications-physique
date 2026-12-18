@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : fiche récapitulative — Électrolyse</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="ely.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="ely.js"></script>
+<script src="figures.js"></script>
+<script src="schema.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 2 */
+const { E, solutionSchema, SITUATIONS } = ELY;
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 2 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">L'électrolyseur</h2></div>
+
+  <section class="er-card" id="electrolyseur">
+    <h3 class="cours-titre">Constitution</h3>
+    <div class="cle"><p>Électrolyseur : une solution électrolytique, deux électrodes (inertes : graphite, platine ; ou qui participent à la réaction), un générateur de tension continue.</p>
+      <p>Électrolyse : transformation <b>forcée</b> par un générateur.</p>
+      <p>Anode : oxydation, reliée à la borne + ; cathode : réduction, reliée à la borne −.</p>
+      <p>Électrons : de l'anode vers la borne + ; de la borne − vers la cathode. Les signes + et − s'écrivent sur le générateur.</p></div>
+    ${solutionSchema(SITUATIONS.find(s => s.id === 'chromage'))}
+  </section>
+
+  <section class="er-card" id="reaction">
+    <h3 class="cours-titre">Réaction forcée</h3>
+    <div class="cle"><p>1. Demi-équation de chaque électrode, dans le sens où elle se fait ; 2. même nombre d'électrons ; 3. somme, puis simplification.</p>
+      <p>Électrolyse de l'eau : (2 H<sup>+</sup> + 2 ${E} → H<sub>2</sub>) × 2 et 2 H<sub>2</sub>O → O<sub>2</sub> + 4 H<sup>+</sup> + 4 ${E}, soit 2 H<sub>2</sub>O → 2 H<sub>2</sub> + O<sub>2</sub>.</p></div>
+  </section>
+
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_2_cours.html">Revoir le cours</a>
+    <a class="btn-secondary" style="text-decoration:none" href="module_2_simulation.html">Atelier : schéma d'un électrolyseur</a>
+    <a class="btn-primary" style="text-decoration:none" href="module_2_questions.html">Questions du module 2</a></div>`;
+ELY.menu('fiche_2');
+</script>
+</body>
+</html>

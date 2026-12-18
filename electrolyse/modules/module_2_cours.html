@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : l'électrolyseur — Électrolyse</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="ely.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="ely.js"></script>
+<script src="figures.js"></script>
+<script src="schema.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · COURS</span>
+    <h2 class="er-titre">L'électrolyseur</h2>
+    <p class="er-contexte">Constitution d'un <b>électrolyseur</b>, rôle du <b>générateur</b>, <b>anode</b> et <b>cathode</b>, sens des <b>électrons</b>, puis l'écriture de la <b>réaction forcée</b> (électrolyse de l'eau).</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours du module 2 : l'électrolyseur.
+   1. Constitution, définition de l'électrolyse, anode et cathode, polarité du générateur ;
+      exemple : chromage d'une pièce ; « À toi » : schéma de l'argenture d'une bague (outil schema.js)
+   2. Réaction forcée et électrolyse de l'eau (exemple 2 du cours, question 1) ;
+      « À toi » : électrolyse d'une solution de chlorure de sodium, équation du chromage
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { o, demo, versCours, E, COUL, SITUATIONS, partieSchema, solutionSchema, figCuve } = ELY;
+const c = h => `<span class="c">${h}</span>`;
+const S = id => SITUATIONS.find(s => s.id === id);
+const choixBilan = sit => versCours({ type: 'choix', q: sit.bilan.q, colonne: true, options: sit.bilan.options.map(x => o(x[0], x[1])), bonne: sit.bilan.bonne, indices: sit.bilan.indices, solution: sit.bilan.solution });
+
+/* ---------- 1. Constitution, anode et cathode ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Constitution d\'un électrolyseur');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Électrolyseur.</b> Une cuve contenant une <b>solution électrolytique</b> (électrolyte), dans laquelle plongent <b>deux électrodes</b> reliées aux bornes d'un <b>générateur</b> de tension continue. Les électrodes sont en matériau <b>inerte</b> (graphite, platine) ou en métal qui <b>participe</b> à la réaction.</p></div>
+      <div class="cle"><p><b class="cle-titre">Électrolyse.</b> Procédé électrochimique au cours duquel une réaction est <b>forcée</b> grâce à un générateur électrique.</p></div>
+      <p>« Lysis » veut dire « coupure » : la première électrolyse a été celle de l'eau, qu'elle « coupe » en deux espèces (2 H<sub>2</sub>O → 2 H<sub>2</sub> + O<sub>2</sub>).</p>
+      <div class="cle"><p><b>Anode</b> = <b>o</b>xydation (deux voyelles), reliée à la borne <b>+</b> du générateur.</p>
+        <p><b>Cathode</b> = <b>r</b>éduction (deux consonnes), reliée à la borne <b>−</b>.</p>
+        <p>Les électrons sont produits à l'anode : ils en partent, entrent dans le générateur par sa borne +, en ressortent par la borne − et arrivent à la cathode, où ils sont consommés.</p></div>
+      <p class="crs-attention">Les signes + et − s'écrivent sur le générateur, pas sur les électrodes.</p>
+    </div>
+    ${exemple(`<p>Exemple 1 : <b>chromage</b> d'une pièce métallique. On dépose du chrome sur la pièce à partir d'ions chrome(III) : Cr<sup>3+</sup> + 3 ${E} → Cr.</p>
+      ${demo([`Cr<sup>3+</sup> + 3 ${E} → Cr`, '> Les électrons sont des réactifs : ils arrivent sur la pièce à chromer.', '> C\'est une réduction : la pièce est la cathode.',
+        '> Les électrons arrivent de la borne − du générateur : la pièce est reliée à la borne −.', `> L'autre électrode (inerte) est l'anode : l'eau y est oxydée (2 H<sub>2</sub>O → O<sub>2</sub> + 4 H<sup>+</sup> + 4 ${E}), elle est reliée à la borne +.`])}
+      ${solutionSchema(S('chromage'))}
+      <p class="er-petit">▶ Vidéo (facultative) : <a href="https://lycee.hachette-education.com/pc/tle/#VID_electrolysemp4" target="_blank" rel="noopener">l'électrolyse en vidéo, récapitulatif</a>.</p>`)}`);
+  const arg = S('argenture');
+  c_.aToi(carte, [
+    { titre: 'Argenture d\'une bague', enonce: arg.enonce, parties: [
+      partieSchema(arg, { q: 'Complète le schéma : demi-équations, nom des électrodes, sens des électrons, polarité du générateur.', solution: solutionSchema(arg) }),
+      choixBilan(arg) ] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Réaction forcée : électrolyse de l'eau ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Écrire la réaction forcée : l\'électrolyse de l\'eau');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>Pour écrire l'équation de la réaction forcée :</p>
+        <p>1. on écrit la demi-équation de chaque électrode, dans le sens où elle se fait (oxydation à l'anode, réduction à la cathode) ;</p>
+        <p>2. on les multiplie pour que le nombre d'électrons soit le même ;</p>
+        <p>3. on les additionne : les électrons disparaissent ; on simplifie ce qui apparaît des deux côtés.</p></div>
+    </div>
+    ${exemple(`<p>Exemple 2 : <b>électrolyse de l'eau</b> acidifiée, électrodes inertes. Couples : H<sup>+</sup>/H<sub>2</sub> et O<sub>2</sub>/H<sub>2</sub>O.</p>
+      ${demo([`2 H<sup>+</sup> + 2 ${E} → H<sub>2</sub> (× 2)`, '> réduction : cathode (dihydrogène)', `2 H<sub>2</sub>O → O<sub>2</sub> + 4 H<sup>+</sup> + 4 ${E}`, '> oxydation : anode (dioxygène)',
+        '4 H<sup>+</sup> + 2 H<sub>2</sub>O → 2 H<sub>2</sub> + O<sub>2</sub> + 4 H<sup>+</sup>', '> on simplifie les ions H<sup>+</sup> :', c('2 H<sub>2</sub>O → 2 H<sub>2</sub> + O<sub>2</sub>'),
+        '> Il se forme deux fois plus de dihydrogène que de dioxygène.'])}
+      ${figCuve({ g: { nom: 'électrode inerte', metal: '#5f6168', gaz: 'H<sub>2</sub>', tube: true }, d: { nom: 'électrode inerte', metal: '#5f6168', gaz: 'O<sub>2</sub>', tube: true },
+        sol: 'eau + H<sup>+</sup>', anode: 'd', voir: { pol: true, e: true, roles: true }, demiG: `2 H<sup>+</sup> + 2 ${E} → H<sub>2</sub>`, demiD: `2 H<sub>2</sub>O → O<sub>2</sub> + 4 H<sup>+</sup> + 4 ${E}` })}`)}`);
+  const sau = S('saumure'), chr = S('chromage');
+  c_.aToi(carte, [
+    { titre: 'Électrolyse d\'une solution de chlorure de sodium', enonce: sau.enonce, parties: [
+      partieSchema(sau, { quoi: ['demi', 'roles'], q: 'Choisis la demi-équation de chaque électrode et nomme les électrodes.', solution: solutionSchema(sau) }),
+      choixBilan(sau) ] },
+    { titre: 'Équation du chromage', enonce: `<p>Chromage : à la cathode, Cr<sup>3+</sup> + 3 ${E} → Cr ; à l'anode, 2 H<sub>2</sub>O → O<sub>2</sub> + 4 H<sup>+</sup> + 4 ${E}.</p>`, parties: [
+      choixBilan(chr) ] },
+  ]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Électrolyseur : électrolyte, deux électrodes (inertes ou non), générateur. L'électrolyse est une transformation <b>forcée</b>.</p></div>
+    <div class="cle"><p>Anode : oxydation, reliée à la borne + ; cathode : réduction, reliée à la borne −. Électrons : de l'anode vers la borne +, de la borne − vers la cathode.</p></div>
+    <div class="cle"><p>Réaction forcée : demi-équations dans le sens où elles se font, même nombre d'électrons, somme, simplification. Eau : 2 H<sub>2</sub>O → 2 H<sub>2</sub> + O<sub>2</sub>.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2_simulation.html">Atelier : schéma d'un électrolyseur →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#electrolyseur">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+ELY.menu('module_2_cours');
+</script>
+</body>
+</html>

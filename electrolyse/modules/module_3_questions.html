@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : questions — Électrolyse</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="ely.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="ely.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* ============================================================
+   Série du module 3 : 10 questions (valeurs tirées au hasard).
+   1. Q = I × Δt (minutes ou heures à convertir)   2. n(e⁻) = Q / F
+   3. constante de Faraday F = N_A × e              4. n(e⁻) d'après la demi-équation
+   5. expression de Δt                              6. masse de métal déposée
+   7. durée d'un dépôt, en minutes                  8. volume de gaz formé
+   9. intensité nécessaire                          10. charge en A·h
+   Diagnostics : coefficient des électrons oublié, minutes (ou heures) non converties,
+   F mal utilisée (multiplication à la place de la division, ou l'inverse).
+   ============================================================ */
+const { o, fq, fmt, cs, sci, proche, fr, demo, hasard, E } = ELY;
+const nb = (q, label, valeur, unite, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, rel: .03, calc: true, signe: false }, opts);
+const sc = (q, label, valeur, unite, opts) => Object.assign({ type: 'sci', q, label, valeur, unite, calc: true, cs: 2 }, opts);
+const F = 96500, NE = `n(${E})`, FTXT = 'F = 9,65 × 10<sup>4</sup> C·mol<sup>−1</sup>';
+// métaux déposés : ion, nombre d'électrons, masse molaire (g·mol⁻¹)
+const deX = X => (X.nom === 'or' ? 'd\'or' : 'de ' + X.nom);   // « de nickel », « d'or »
+const METAUX = [
+  { m: 'Ag', nom: 'argent', ion: 'Ag<sup>+</sup>', z: 1, M: 107.9 }, { m: 'Cu', nom: 'cuivre', ion: 'Cu<sup>2+</sup>', z: 2, M: 63.5 },
+  { m: 'Ni', nom: 'nickel', ion: 'Ni<sup>2+</sup>', z: 2, M: 58.7 }, { m: 'Zn', nom: 'zinc', ion: 'Zn<sup>2+</sup>', z: 2, M: 65.4 },
+  { m: 'Cr', nom: 'chrome', ion: 'Cr<sup>3+</sup>', z: 3, M: 52.0 }, { m: 'Au', nom: 'or', ion: 'Au<sup>3+</sup>', z: 3, M: 197.0 },
+];
+const METAUX_Z = METAUX.filter(X => X.z > 1);       // pour diagnostiquer l'oubli du coefficient des électrons
+const demiM = X => `${X.ion} + ${X.z > 1 ? X.z + ' ' : ''}${E} → ${X.m}`;
+// durées : texte, valeur en s, valeur dans l'unité affichée (pour reconnaître une durée non convertie)
+const DUREES = [['15 min', 900, 15], ['20 min', 1200, 20], ['30 min', 1800, 30], ['45 min', 2700, 45], ['1 h', 3600, 1], ['2 h', 7200, 2], ['1 h 30 min', 5400, 90]];
+
+function charge() {
+  const I = hasard([0.20, 0.50, 0.80, 1.5, 2.0, 3.0]), [dtT, dt, brut] = hasard(DUREES), Q = I * dt;
+  return { theme: 'Charge électrique', enonce: `<p>Un électrolyseur est traversé par un courant d'intensité I = ${fmt(I)} A pendant ${dtT}.</p>`,
+    parties: [sc('Calcule la charge Q qui a traversé l\'électrolyseur.', 'Q =', Q, 'C', {
+      diag: v => (proche(v, I * brut, .03) || proche(v, I * dt / 60, .03) || proche(v, I * dt / 3600, .03) ? 'Durée non convertie : Δt doit être en secondes (1 min = 60 s, 1 h = 3 600 s).' : proche(v, dt / I, .03) ? 'Q = I × Δt : on multiplie.' : 'Q = I × Δt, avec Δt en secondes.'),
+      solution: demo([`Δt = ${dtT}`, `= ${fmt(dt)} s`, 'Q = I × Δt', `= ${fmt(I)} × ${fmt(dt)}`, `= ${sci(Q, 2)} C`]) })] };
+}
+function electrons() {
+  const Q = hasard([450, 960, 1.2e3, 2.7e3, 5.4e3, 1.1e4]), n = Q / F;
+  return { theme: 'Quantité d\'électrons', enonce: `<p>Une charge Q = ${sci(Q, 2)} C a traversé un électrolyseur. ${FTXT}.</p>`,
+    parties: [sc(`Calcule la quantité de matière d'électrons échangés ${NE}.`, `${NE} =`, n, 'mol', {
+      diag: v => (proche(v, Q * F, .05) ? `F mal utilisée : Q = ${NE} × F, donc ${NE} = Q / F (on divise).` : proche(v, F / Q, .05) ? `${NE} = Q / F, pas F / Q.` : proche(v, Q / 6.02e23, .05) ? 'Divise par F (charge d\'une mole d\'électrons), pas par N<sub>A</sub>.' : `${NE} = Q / F.`),
+      solution: demo([`Q = ${NE} × F`, `⟺ ${NE} = ${fr('Q', 'F')}`, `= ${fr(sci(Q, 2), '9,65 × 10<sup>4</sup>')}`, `≈ ${sci(n, 2)} mol`]) })] };
+}
+function faraday() {
+  const Fv = 6.02e23 * 1.60e-19;
+  return { theme: 'Constante de Faraday', enonce: '<p>N<sub>A</sub> = 6,02 × 10<sup>23</sup> mol<sup>−1</sup> ; e = 1,60 × 10<sup>−19</sup> C.</p>',
+    parties: [sc('Calcule la constante de Faraday F, charge d\'une mole d\'électrons.', 'F =', Fv, 'C·mol<sup>−1</sup>', { cs: 3, rel: .01,
+      diag: v => (proche(v, 6.02e23 / 1.60e-19, .05) || proche(v, 1.60e-19 / 6.02e23, .05) ? 'F = N<sub>A</sub> × e : on multiplie.' : 'F = N<sub>A</sub> × e.'),
+      solution: demo(['F = N<sub>A</sub> × e', '= 6,02 × 10<sup>23</sup> × 1,60 × 10<sup>−19</sup>', `≈ ${sci(Fv, 3)} C·mol<sup>−1</sup>`, '> On retient F = 9,65 × 10<sup>4</sup> C·mol<sup>−1</sup> (valeur plus précise).']) })] };
+}
+function coefficient() {
+  const X = hasard(METAUX_Z), n = hasard([2.0e-3, 5.0e-3, 1.2e-2, 3.5e-2]), ne = X.z * n;
+  return { theme: 'Électrons et demi-équation', enonce: `<p>Au cours d'une électrolyse, n(${X.m}) = ${sci(n, 2)} mol ${deX(X)} se dépose sur la cathode : ${demiM(X)}.</p>`,
+    parties: [sc(`Calcule ${NE}.`, `${NE} =`, ne, 'mol', { calc: false,
+      diag: v => (proche(v, n, .03) ? `Coefficient des électrons oublié : la demi-équation donne ${X.z} électrons par atome ${deX(X)}.` : proche(v, n / X.z, .03) ? `Il faut ${X.z} électrons pour un atome : ${NE} est ${X.z} fois plus grand que n(${X.m}).` : `${NE} = ${X.z} × n(${X.m}).`),
+      solution: demo([demiM(X), `${fr(NE, X.z)} = ${fr(`n(${X.m})`, '1')}`, `${NE} = ${X.z} × n(${X.m})`, `= ${sci(ne, 2)} mol`]) })] };
+}
+function expression() {
+  const [cible, bonne, f1, f2] = hasard([
+    ['Δt', `Δt = ${fr(NE + ' × F', 'I')}`, `Δt = ${fr(NE + ' × I', 'F')}`, `Δt = ${fr('I', NE + ' × F')}`],
+    ['I', `I = ${fr(NE + ' × F', 'Δt')}`, `I = ${fr(NE, 'F × Δt')}`, `I = ${fr('Δt', NE + ' × F')}`],
+    [NE, `${NE} = ${fr('I × Δt', 'F')}`, `${NE} = I × Δt × F`, `${NE} = ${fr('F', 'I × Δt')}`],
+  ]);
+  return { theme: 'Exprimer une grandeur', enonce: `<p>Q = I × Δt = ${NE} × F.</p>`,
+    parties: [fq.choix(`Exprime ${cible}.`, [o('ok', bonne), o('f1', f1), o('f2', f2)], 'ok', { colonne: true,
+      indice: `Écris I × Δt = ${NE} × F, puis isole ${cible} : ce qui le multiplie passe en dénominateur de l'autre côté.`, solution: `<p>${bonne}</p>` })] };
+}
+function masse() {
+  const X = hasard(METAUX), I = hasard([0.50, 1.0, 1.5, 2.0]), [dtT, dt, brut] = hasard(DUREES.slice(0, 5));
+  const ne = I * dt / F, n = ne / X.z, m = n * X.M;
+  return { theme: 'Masse déposée', enonce: `<p>Dépôt ${deX(X)} : ${demiM(X)}. I = ${fmt(I)} A pendant ${dtT}. M(${X.m}) = ${fmt(X.M)} g·mol<sup>−1</sup> ; ${FTXT}.</p>`,
+    parties: [
+      sc(`Calcule ${NE}.`, `${NE} =`, ne, 'mol', {
+        diag: v => (proche(v, I * brut / F, .05) || proche(v, I * dt / 60 / F, .05) ? 'Durée non convertie : Δt en secondes.' : proche(v, I * dt * F, .05) ? `F mal utilisée : ${NE} = Q / F.` : `${NE} = ${fr('I × Δt', 'F')}`),
+        solution: demo([`${NE} = ${fr('I × Δt', 'F')}`, `= ${fr(`${fmt(I)} × ${fmt(dt)}`, '96 500')}`, `≈ ${sci(ne, 2)} mol`]) }),
+      nb(`Calcule la masse ${deX(X)} déposée.`, `m(${X.m}) =`, m, 'g', { affiche: cs(m, 2),
+        diag: v => (X.z > 1 && proche(v, ne * X.M, .04) ? `Coefficient des électrons oublié : n(${X.m}) = ${NE} / ${X.z}.` : proche(v, n / X.M, .05) ? 'm = n × M (on multiplie).' : `n(${X.m}) = ${X.z > 1 ? NE + ' / ' + X.z : NE}, puis m = n × M.`),
+        solution: demo([`n(${X.m}) = ${X.z > 1 ? fr(NE, X.z) : NE}`, `≈ ${sci(n, 2)} mol`, `m(${X.m}) = n(${X.m}) × M(${X.m})`, `≈ ${sci(n, 2)} × ${fmt(X.M)}`, `≈ ${cs(m, 2)} g`]) })] };
+}
+function duree() {
+  const X = hasard(METAUX_Z), m = hasard([0.20, 0.50, 1.0]), I = hasard([0.50, 0.80, 1.2]);
+  const n = m / X.M, ne = X.z * n, dt = ne * F / I;
+  return { theme: 'Durée d\'un dépôt', enonce: `<p>On veut déposer ${fmt(m)} g ${deX(X)} avec I = ${fmt(I)} A : ${demiM(X)}. M(${X.m}) = ${fmt(X.M)} g·mol<sup>−1</sup> ; ${FTXT}.</p>`,
+    parties: [nb('Calcule la durée de l\'électrolyse, en minutes.', 'Δt =', dt / 60, 'min', { affiche: cs(dt / 60, 2),
+      diag: v => (proche(v, dt, .03) ? 'Tu as la durée en secondes : divise par 60 pour l\'avoir en minutes.' : proche(v, dt / X.z / 60, .03) || proche(v, dt / X.z, .03) ? `Coefficient des électrons oublié : ${NE} = ${X.z} × n(${X.m}).` : proche(v, ne / (F * I) / 60, .05) || proche(v, ne * I / F / 60, .05) ? `F mal utilisée : Q = ${NE} × F, puis Δt = Q / I.` : `n = m / M ; ${NE} = ${X.z} n ; Δt = ${fr(NE + ' × F', 'I')}.`),
+      solution: demo([`n(${X.m}) = ${fr(fmt(m), fmt(X.M))}`, `≈ ${sci(n, 2)} mol`, `${NE} = ${X.z} × n(${X.m})`, `≈ ${sci(ne, 2)} mol`,
+        `Δt = ${fr(NE + ' × F', 'I')}`, `≈ ${fr(sci(ne, 2) + ' × 96 500', fmt(I))}`, `≈ ${sci(dt, 2)} s`, `≈ ${cs(dt / 60, 2)} min`]) })] };
+}
+function gaz() {
+  const [g, demi, z] = hasard([['H<sub>2</sub>', `2 H<sup>+</sup> + 2 ${E} → H<sub>2</sub>`, 2], ['O<sub>2</sub>', `2 H<sub>2</sub>O → O<sub>2</sub> + 4 H<sup>+</sup> + 4 ${E}`, 4], ['Cl<sub>2</sub>', `2 Cl<sup>−</sup> → Cl<sub>2</sub> + 2 ${E}`, 2]]);
+  const I = hasard([1.0, 2.0, 3.0, 5.0]), [dtT, dt, brut] = hasard(DUREES.slice(2)), ne = I * dt / F, n = ne / z, V = n * 24.0;
+  return { theme: 'Volume de gaz', enonce: `<p>Une électrolyse dure ${dtT} avec I = ${fmt(I)} A. Il se forme du ${g === 'H<sub>2</sub>' ? 'dihydrogène' : g === 'O<sub>2</sub>' ? 'dioxygène' : 'dichlore'} : ${demi}. V<sub>m</sub> = 24,0 L·mol<sup>−1</sup> ; ${FTXT}.</p>`,
+    parties: [nb(`Calcule le volume de ${g} formé, en litres.`, `V(${g}) =`, V, 'L', { affiche: cs(V, 2),
+      diag: v => (proche(v, ne * 24, .03) ? `Coefficient des électrons oublié : n(${g}) = ${NE} / ${z}.` : proche(v, I * brut / F / z * 24, .03) || proche(v, V / 60, .03) || proche(v, V / 3600, .03) ? 'Durée non convertie : Δt en secondes.' : proche(v, n / 24, .05) ? 'V = n × V<sub>m</sub> (on multiplie).' : `${NE} = I × Δt / F ; n(${g}) = ${NE} / ${z} ; V = n × V<sub>m</sub>.`),
+      solution: demo([`${NE} = ${fr('I × Δt', 'F')}`, `= ${fr(`${fmt(I)} × ${fmt(dt)}`, '96 500')}`, `≈ ${sci(ne, 2)} mol`, `n(${g}) = ${fr(NE, z)}`, `≈ ${sci(n, 2)} mol`, `V = n × V<sub>m</sub>`, `≈ ${sci(n, 2)} × 24,0`, `≈ ${cs(V, 2)} L`]) })] };
+}
+function intensite() {
+  const X = hasard(METAUX_Z), m = hasard([0.50, 1.0, 2.0]), [dtT, dt] = hasard(DUREES.slice(2));
+  const n = m / X.M, ne = X.z * n, I = ne * F / dt;
+  return { theme: 'Intensité nécessaire', enonce: `<p>On veut déposer ${fmt(m)} g ${deX(X)} en ${dtT} : ${demiM(X)}. M(${X.m}) = ${fmt(X.M)} g·mol<sup>−1</sup> ; ${FTXT}.</p>`,
+    parties: [nb('Calcule l\'intensité nécessaire.', 'I =', I, 'A', { affiche: cs(I, 2),
+      diag: v => (proche(v, I / X.z, .03) ? `Coefficient des électrons oublié : ${NE} = ${X.z} × n(${X.m}).` : proche(v, I * 60, .03) || proche(v, I * 3600, .03) ? 'Durée non convertie : Δt en secondes.' : proche(v, ne / (F * dt), .05) ? `F mal utilisée : Q = ${NE} × F.` : `I = ${fr(NE + ' × F', 'Δt')}`),
+      solution: demo([`n(${X.m}) = ${fr(fmt(m), fmt(X.M))}`, `≈ ${sci(n, 2)} mol`, `${NE} = ${X.z} × n(${X.m})`, `≈ ${sci(ne, 2)} mol`, `I = ${fr(NE + ' × F', 'Δt')}`, `≈ ${fr(sci(ne, 2) + ' × 96 500', fmt(dt))}`, `≈ ${cs(I, 2)} A`]) })] };
+}
+function ampereHeure() {
+  const Qah = hasard([2.0, 3.0, 4.0, 40, 60]), Q = Qah * 3600, n = Q / F;
+  return { theme: 'Charge en ampères-heures', enonce: `<p>Une batterie se charge avec Q = ${fmt(Qah)} A·h (1 A·h = 1 A pendant 1 h). ${FTXT}.</p>`,
+    parties: [
+      sc('Convertis Q en coulombs.', 'Q =', Q, 'C', { diag: v => (proche(v, Qah * 60, .03) ? '1 h = 3 600 s, pas 60 s.' : 'Q = I × Δt avec I en A et Δt en s : 1 A·h = 1 × 3 600 = 3 600 C.'),
+        solution: demo([`Q = ${fmt(Qah)} A·h`, `= ${fmt(Qah)} × 3 600`, `= ${sci(Q, 2)} C`]) }),
+      sc(`Calcule ${NE}.`, `${NE} =`, n, 'mol', { diag: v => (proche(v, Q * F, .05) ? `F mal utilisée : ${NE} = Q / F.` : proche(v, Qah / F, .05) ? 'Utilise Q en coulombs.' : `${NE} = Q / F.`),
+        solution: demo([`${NE} = ${fr('Q', 'F')}`, `= ${fr(sci(Q, 2), '96 500')}`, `≈ ${sci(n, 2)} mol`]) })] };
+}
+
+ELY.serie({
+  app: document.getElementById('app'),
+  badge: 'MODULE 3 · QUESTIONS', titre: 'Quantité de matière et durée',
+  intro: '<p class="er-contexte">Charge électrique, quantité d\'électrons, masse déposée, volume de gaz, durée et intensité d\'une électrolyse. Les valeurs changent à chaque série.</p>',
+  questions: () => [charge(), electrons(), faraday(), coefficient(), expression(), masse(), duree(), gaz(), intensite(), ampereHeure()],
+  revoir: { href: 'module_3_cours.html', label: 'Revoir le cours' },
+  suite: { href: 'module_4_cours.html', label: 'Module 4 : stocker et convertir l\'énergie →' },
+});
+ELY.menu('module_3_questions');
+</script>
+</body>
+</html>

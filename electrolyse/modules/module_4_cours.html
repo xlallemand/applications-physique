@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 4 : stocker et convertir l'énergie — Électrolyse</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="ely.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="ely.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 4 · COURS</span>
+    <h2 class="er-titre">Stocker et convertir l'énergie</h2>
+    <p class="er-contexte">L'énergie électrique se <b>stocke</b> sous forme chimique par une transformation <b>forcée</b> ; elle est <b>restituée</b> par une transformation <b>spontanée</b> : accumulateurs, pile à combustible, photosynthèse et respiration.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours du module 4 : stocker et convertir l'énergie.
+   1. Principe : stockage = transformation forcée, conversion = transformation spontanée ;
+      accumulateurs (plomb, lithium) ; chaînes énergétiques de la charge et de la décharge
+   2. Dihydrogène et pile à combustible (2 H₂ + O₂ → 2 H₂O) ; production du dihydrogène
+      (vaporeformage du méthane, électrolyse de l'eau)
+   3. Photosynthèse et respiration (stockage de l'énergie solaire, restitution)
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { o, demo, versCours, E, figChaine } = ELY;
+const c = h => `<span class="c">${h}</span>`;
+const SF = [o('s', 'spontanée'), o('f', 'forcée')];
+
+/* ---------- 1. Stocker et restituer : les accumulateurs ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Stocker et restituer : les accumulateurs');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>L'énergie chimique est une forme d'énergie stockée que l'on utilise tous les jours (piles, batteries).</p>
+      <div class="cle"><p><b>Stockage</b> de l'énergie électrique sous forme chimique : le dispositif est le siège d'une transformation <b>forcée</b> (électrolyse).</p>
+        <p><b>Conversion</b> de l'énergie chimique en énergie électrique : le dispositif est le siège d'une transformation <b>spontanée</b> (comme une pile).</p></div>
+      <div class="cle"><p><b class="cle-titre">Accumulateur.</b> Dispositif qui stocke l'énergie électrique sous forme chimique (charge, transformation forcée) puis la restitue (décharge, transformation spontanée). L'appellation « pile rechargeable » est erronée.</p></div>
+      <p>Exemples : la batterie au <b>plomb</b> pour démarrer les voitures à moteur thermique ; les batteries au <b>lithium</b> des smartphones et des voitures électriques : meilleure énergie massique (plus d'énergie stockée par kilogramme), mais plus chères et plus difficiles à recycler.</p>
+    </div>
+    ${exemple(`<p>Chaînes énergétiques d'un accumulateur.</p>
+      <p><b>Charge</b> (transformation forcée) :</p>
+      ${figChaine({ entree: 'E électrique', conv: 'accumulateur', sortie: 'E chimique' })}
+      <p><b>Décharge</b> (transformation spontanée) :</p>
+      ${figChaine({ entree: 'E chimique', conv: 'accumulateur', sortie: 'E électrique' })}
+      ${demo(['> Dans les deux cas, une partie de l\'énergie est perdue, principalement sous forme thermique : l\'accumulateur chauffe.'])}`)}`);
+  c_.aToi(carte, [
+    { titre: 'Stockage ou restitution ?', parties: [
+      versCours({ type: 'grille', q: 'Pour chaque situation, la transformation chimique est-elle spontanée ou forcée ?', options: SF,
+        lignes: [
+          { id: 1, label: 'On branche un téléphone sur le secteur pour le recharger.', bonne: 'f', indices: { s: 'Le chargeur impose le sens de la réaction : l\'énergie électrique est stockée.' } },
+          { id: 2, label: 'Une voiture électrique roule grâce à sa batterie.', bonne: 's', indices: { f: 'La batterie fournit de l\'énergie électrique : elle se décharge spontanément.' } },
+          { id: 3, label: 'La batterie au plomb fait démarrer le moteur.', bonne: 's', indices: { f: 'La batterie fournit le courant du démarreur : décharge, transformation spontanée.' } },
+          { id: 4, label: 'L\'alternateur de la voiture recharge la batterie au plomb.', bonne: 'f', indices: { s: 'L\'alternateur joue le rôle du générateur : il force la réaction.' } }],
+        solution: '<p>Stocker (charger) : transformation forcée. Restituer (décharger) : transformation spontanée.</p>' }),
+      versCours({ type: 'choix', q: 'Pendant la charge d\'un accumulateur, la conversion d\'énergie est :', colonne: true,
+        options: [o('ec', 'énergie électrique → énergie chimique'), o('ce', 'énergie chimique → énergie électrique'), o('th', 'énergie thermique → énergie chimique')], bonne: 'ec',
+        indices: { ce: 'C\'est la décharge : l\'accumulateur fournit de l\'énergie électrique.', th: 'L\'énergie thermique est perdue ; c\'est le générateur qui fournit l\'énergie.' },
+        solution: '<p>Charge : E électrique → E chimique (+ E perdue, thermique).</p>' }),
+      versCours({ type: 'choix', q: 'Un avantage des batteries au lithium par rapport aux batteries au plomb :', colonne: true,
+        options: [o('m', 'une énergie massique plus grande'), o('p', 'un prix plus bas'), o('r', 'un recyclage plus facile')], bonne: 'm',
+        indices: { p: 'Les batteries au lithium sont plus onéreuses.', r: 'Elles sont au contraire plus difficiles à recycler.' },
+        solution: '<p>Lithium : énergie massique plus grande, mais prix élevé et recyclage difficile.</p>' }) ] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Le dihydrogène et la pile à combustible ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Le dihydrogène et la pile à combustible');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Le dihydrogène est un combustible : il réagit avec le dioxygène en formant de l'eau et en libérant de l'énergie.</p>
+      <div class="cle"><p class="crs-formule">2 H<sub>2</sub>(g) + O<sub>2</sub>(g) → 2 H<sub>2</sub>O(ℓ)</p>
+        <p><b class="cle-titre">Pile à combustible</b> (pile à hydrogène) : cette transformation <b>spontanée</b> y a lieu ; H<sub>2</sub> et O<sub>2</sub>, dans des compartiments séparés, réagissent par l'intermédiaire d'un circuit extérieur et fournissent de l'énergie électrique.</p></div>
+      <p>Production du dihydrogène :</p>
+      <div class="cle"><p>• à partir du méthane (ressource fossile, non renouvelable et polluante) : CH<sub>4</sub> + 2 H<sub>2</sub>O → 4 H<sub>2</sub> + CO<sub>2</sub> ;</p>
+        <p>• par électrolyse de l'eau : 2 H<sub>2</sub>O → 2 H<sub>2</sub> + O<sub>2</sub>. Elle peut être non polluante (selon l'origine de l'électricité), mais son rendement est très faible.</p></div>
+    </div>
+    ${exemple(`<p>Le dihydrogène stocke l'énergie électrique.</p>
+      ${demo(['> ① Électrolyse de l\'eau (transformation forcée)', '2 H<sub>2</sub>O → 2 H<sub>2</sub> + O<sub>2</sub>', '> E électrique → E chimique : l\'énergie est stockée dans H<sub>2</sub>.',
+        '> ② Pile à combustible (transformation spontanée)', '2 H<sub>2</sub> + O<sub>2</sub> → 2 H<sub>2</sub>O', '> E chimique → E électrique : l\'énergie est restituée.',
+        `> Les deux réactions sont inverses l'une de l'autre, comme la charge et la décharge d'un accumulateur. Bilan : ${c('aucun rejet de CO<sub>2</sub>')} si l'électricité de l'électrolyse est d'origine renouvelable.`])}`)}`);
+  c_.aToi(carte, [
+    { titre: 'Pile à combustible', parties: [
+      versCours({ type: 'grille', q: 'Spontanée ou forcée ?', options: SF,
+        lignes: [
+          { id: 1, label: 'Fonctionnement d\'une pile à combustible.', bonne: 's', indices: { f: 'La pile fournit de l\'énergie électrique : la réaction est spontanée.' } },
+          { id: 2, label: 'Électrolyse de l\'eau.', bonne: 'f', indices: { s: 'Un générateur est nécessaire : la réaction est forcée.' } }],
+        solution: '<p>Électrolyse : forcée (stockage). Pile à combustible : spontanée (restitution).</p>' }),
+      versCours({ type: 'gabarit', q: 'Ajuste l\'équation de la réaction de la pile à combustible.',
+        morceaux: [{ v: 2, aria: 'Nombre de H2' }, ' H<sub>2</sub> + ', { v: 1, aria: 'Nombre de O2' }, ' O<sub>2</sub> → ', { v: 2, aria: 'Nombre de H2O' }, ' H<sub>2</sub>O'],
+        diag: v => (v[1] !== 1 ? 'Écris 1 devant O<sub>2</sub> et ajuste les autres.' : v[2] !== 2 ? 'Les O : 2 atomes dans O<sub>2</sub>, donc 2 H<sub>2</sub>O.' : 'Les H : 2 H<sub>2</sub>O contiennent 4 H, donc 2 H<sub>2</sub>.'),
+        solution: '<p>2 H<sub>2</sub> + O<sub>2</sub> → 2 H<sub>2</sub>O</p>' }),
+      versCours({ type: 'choix', q: 'Le dihydrogène produit par électrolyse de l\'eau :', colonne: true,
+        options: [o('b', 'peut être non polluant, mais le rendement est très faible'), o('f', 'provient d\'une ressource fossile'), o('r', 'a un excellent rendement')], bonne: 'b',
+        indices: { f: 'C\'est le dihydrogène produit à partir du méthane (CH<sub>4</sub> + 2 H<sub>2</sub>O → 4 H<sub>2</sub> + CO<sub>2</sub>).', r: 'Le rendement de l\'électrolyse de l\'eau est très faible.' },
+        solution: '<p>Électrolyse de l\'eau : non polluante si l\'électricité l\'est, mais de rendement très faible.</p>' }) ] },
+  ]);
+  return carte;
+}
+
+/* ---------- 3. Photosynthèse et respiration ---------- */
+function etape3(c_) {
+  const carte = c_.carte('3. Photosynthèse et respiration');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Les êtres vivants tirent l'essentiel de leur énergie de sucres comme le glucose C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>.</p>
+      <div class="cle"><p><b class="cle-titre">Respiration.</b> Dégradation du glucose, globalement équivalente à son oxydation par le dioxygène ; elle libère de l'énergie (transformation <b>spontanée</b>) :</p>
+        <p class="crs-formule">C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6 O<sub>2</sub> → 6 CO<sub>2</sub> + 6 H<sub>2</sub>O</p></div>
+      <div class="cle"><p><b class="cle-titre">Photosynthèse.</b> Bilan inverse : elle consomme l'énergie solaire et du dioxyde de carbone pour former du glucose et du dioxygène (transformation <b>forcée</b> par la lumière) :</p>
+        <p class="crs-formule">6 CO<sub>2</sub> + 6 H<sub>2</sub>O → C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6 O<sub>2</sub></p></div>
+      <div class="cle"><p>La photosynthèse <b>stocke</b> l'énergie lumineuse solaire sous forme d'énergie chimique (glucose) ; cette énergie est <b>restituée</b> lors de la respiration.</p></div>
+    </div>
+    ${exemple(`<p>Chaîne énergétique de la photosynthèse.</p>
+      ${figChaine({ entree: 'E lumineuse', conv: 'plante', sortie: 'E chimique', pertes: 'E perdue (thermique)' })}
+      ${demo(['> La plante joue le rôle de l\'électrolyseur, la lumière celui du générateur : la transformation est forcée.', '> La respiration restitue l\'énergie : transformation spontanée, comme une pile qui débite.'])}`)}`);
+  const sens = hasard(['photo', 'resp']);
+  c_.aToi(carte, [
+    { titre: 'Stockage dans le vivant', parties: [
+      versCours({ type: 'grille', q: 'Spontanée ou forcée ?', options: SF,
+        lignes: [
+          { id: 1, label: 'Photosynthèse.', bonne: 'f', indices: { s: 'Elle consomme de l\'énergie (lumière) : elle est forcée.' } },
+          { id: 2, label: 'Respiration.', bonne: 's', indices: { f: 'Elle libère de l\'énergie : elle est spontanée.' } }],
+        solution: '<p>Photosynthèse : forcée (stockage de l\'énergie solaire). Respiration : spontanée (restitution).</p>' }),
+      sens === 'photo'
+        ? versCours({ type: 'gabarit', q: 'Ajuste l\'équation de la photosynthèse.',
+          morceaux: [{ v: 6, aria: 'Nombre de CO2' }, ' CO<sub>2</sub> + ', { v: 6, aria: 'Nombre de H2O' }, ' H<sub>2</sub>O → C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + ', { v: 6, aria: 'Nombre de O2' }, ' O<sub>2</sub>'],
+          diag: v => (v[0] !== 6 ? 'Les C : 6 atomes dans le glucose, donc 6 CO<sub>2</sub>.' : v[1] !== 6 ? 'Les H : 12 atomes dans le glucose, donc 6 H<sub>2</sub>O.' : 'Les O : 6 × 2 + 6 = 18 à gauche ; 6 dans le glucose, il en reste 12, soit 6 O<sub>2</sub>.'),
+          solution: '<p>6 CO<sub>2</sub> + 6 H<sub>2</sub>O → C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6 O<sub>2</sub></p>' })
+        : versCours({ type: 'gabarit', q: 'Ajuste l\'équation de la respiration.',
+          morceaux: ['C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + ', { v: 6, aria: 'Nombre de O2' }, ' O<sub>2</sub> → ', { v: 6, aria: 'Nombre de CO2' }, ' CO<sub>2</sub> + ', { v: 6, aria: 'Nombre de H2O' }, ' H<sub>2</sub>O'],
+          diag: v => (v[1] !== 6 ? 'Les C : 6 atomes dans le glucose, donc 6 CO<sub>2</sub>.' : v[2] !== 6 ? 'Les H : 12 atomes dans le glucose, donc 6 H<sub>2</sub>O.' : 'Les O : 6 × 2 + 6 = 18 à droite ; 6 dans le glucose, il en faut 12, soit 6 O<sub>2</sub>.'),
+          solution: '<p>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6 O<sub>2</sub> → 6 CO<sub>2</sub> + 6 H<sub>2</sub>O</p>' }),
+      versCours({ type: 'choix', q: 'Dans la photosynthèse, la forme d\'énergie stockée sous forme chimique est l\'énergie :', options: [o('l', 'lumineuse'), o('e', 'électrique'), o('t', 'thermique')], bonne: 'l',
+        indices: { e: 'Pas de générateur ici : c\'est le Soleil qui fournit l\'énergie.', t: 'L\'énergie thermique est perdue ; la plante capte la lumière.' },
+        solution: '<p>La plante stocke l\'énergie lumineuse solaire sous forme d\'énergie chimique (glucose).</p>' }) ] },
+  ]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Stocker l'énergie sous forme chimique : transformation <b>forcée</b>. La restituer : transformation <b>spontanée</b>.</p></div>
+    <div class="cle"><p>Accumulateur : charge forcée (E électrique → E chimique), décharge spontanée (E chimique → E électrique). Plomb (voitures thermiques), lithium (smartphones, voitures électriques).</p></div>
+    <div class="cle"><p>Pile à combustible : 2 H<sub>2</sub> + O<sub>2</sub> → 2 H<sub>2</sub>O (spontanée). H<sub>2</sub> obtenu à partir du méthane (fossile) ou par électrolyse de l'eau (rendement faible).</p></div>
+    <div class="cle"><p>Photosynthèse (forcée, énergie solaire) : 6 CO<sub>2</sub> + 6 H<sub>2</sub>O → C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6 O<sub>2</sub> ; respiration : la réaction inverse (spontanée).</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_4_questions.html">Questions du module 4 →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="module_5.html">Exercices</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_4.html">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+ELY.menu('module_4_cours');
+</script>
+</body>
+</html>

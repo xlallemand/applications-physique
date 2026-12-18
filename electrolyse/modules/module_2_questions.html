@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : questions — Électrolyse</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="ely.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="ely.js"></script>
+<script src="figures.js"></script>
+<script src="schema.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* ============================================================
+   Série du module 2 : 10 questions (situations et valeurs tirées au hasard).
+   1. anode, cathode : oxydation ou réduction      2. borne du générateur
+   3. sens des électrons dans les fils             4. électrode inerte
+   5. électrode d'après ce qu'on y observe         6. pièce à recouvrir d'un métal : borne −
+   7. ajuster une demi-équation                    8. multiplier les demi-équations
+   9. schéma complet d'un électrolyseur (outil)    10. équation de la réaction forcée
+   ============================================================ */
+const { o, fq, demo, hasard, melanger, E, SITUATIONS, partieSchema, solutionSchema } = ELY;
+const H2O = 'H<sub>2</sub>O', HP = 'H<sup>+</sup>', O2 = 'O<sub>2</sub>', H2 = 'H<sub>2</sub>';
+const OXRED = [o('ox', 'une oxydation'), o('red', 'une réduction')];
+// métaux déposés : ion, nombre d'électrons
+const deX = X => (X.nom === 'or' ? 'd\'or' : 'de ' + X.nom);   // « de nickel », « d'or »
+const METAUX = [
+  { m: 'Ag', nom: 'argent', ion: 'Ag<sup>+</sup>', z: 1 }, { m: 'Cu', nom: 'cuivre', ion: 'Cu<sup>2+</sup>', z: 2 }, { m: 'Ni', nom: 'nickel', ion: 'Ni<sup>2+</sup>', z: 2 },
+  { m: 'Cr', nom: 'chrome', ion: 'Cr<sup>3+</sup>', z: 3 }, { m: 'Au', nom: 'or', ion: 'Au<sup>3+</sup>', z: 3 }, { m: 'Zn', nom: 'zinc', ion: 'Zn<sup>2+</sup>', z: 2 },
+];
+const ppcm = (a, b) => { let m = Math.max(a, b); while (m % a || m % b) m++; return m; };
+
+function roles() {
+  const [q, b, ind] = hasard([
+    ['À l\'anode d\'un électrolyseur a lieu :', 'ox', 'Anode et oxydation commencent par une voyelle.'],
+    ['À la cathode d\'un électrolyseur a lieu :', 'red', 'Cathode et réduction commencent par une consonne.'],
+  ]);
+  return { theme: 'Anode et cathode', parties: [fq.choix(q, OXRED, b, { melanger: false, indice: ind, solution: `<p>Anode : oxydation ; cathode : réduction (comme dans une pile).</p>` })] };
+}
+function borne() {
+  const [q, b] = hasard([['L\'anode d\'un électrolyseur est reliée à :', 'p'], ['La cathode d\'un électrolyseur est reliée à :', 'm']]);
+  return { theme: 'Polarité du générateur', parties: [fq.choix(q, [o('p', 'la borne + du générateur'), o('m', 'la borne − du générateur')], b, { melanger: false,
+    indice: 'L\'anode cède des électrons ; ils entrent dans le générateur par sa borne +.',
+    solution: '<p>Anode (oxydation) : borne + ; cathode (réduction) : borne −.</p>' })] };
+}
+function electrons() {
+  const [q, b, opts] = hasard([
+    ['Dans les fils, les électrons partent :', 'a', [o('a', 'de l\'anode'), o('c', 'de la cathode')]],
+    ['Les électrons sortent du générateur par :', 'm', [o('m', 'sa borne −'), o('p', 'sa borne +')]],
+  ]);
+  return { theme: 'Sens des électrons', parties: [fq.choix(q, opts, b, { melanger: false,
+    indice: 'L\'oxydation produit des électrons à l\'anode ; la réduction les consomme à la cathode.',
+    solution: '<p>Anode → borne + du générateur ; borne − → cathode.</p>' })] };
+}
+function inerte() {
+  return { theme: 'Électrode inerte', parties: [fq.choix('Une électrode inerte :', [o('i', 'ne participe pas à la réaction (graphite, platine)'), o('c', 'est consommée pendant l\'électrolyse'), o('g', 'est toujours la cathode')], 'i', { colonne: true,
+    indices: { c: 'C\'est le cas d\'une anode soluble, comme dans l\'affinage du cuivre.', g: 'Une électrode inerte peut être l\'anode ou la cathode.' },
+    solution: '<p>Une électrode inerte (graphite, platine) conduit le courant sans réagir : c\'est une espèce de la solution qui réagit à sa surface.</p>' })] };
+}
+function observation() {
+  const L = melanger([
+    { id: 'm', label: 'Un métal se dépose sur l\'électrode.', bonne: 'c' },
+    { id: 'h', label: 'Du dihydrogène se dégage.', bonne: 'c' },
+    { id: 'o', label: 'Du dioxygène se dégage (oxydation de l\'eau).', bonne: 'a' },
+    { id: 'cl', label: 'Du dichlore se dégage (à partir des ions Cl<sup>−</sup>).', bonne: 'a' },
+    { id: 'r', label: 'L\'électrode métallique se ronge.', bonne: 'a' },
+  ]).slice(0, 4);
+  return { theme: 'Reconnaître les électrodes', parties: [{ type: 'grille', q: 'À quelle électrode fait-on chaque observation ?', options: [o('a', 'anode'), o('c', 'cathode')],
+    lignes: L.map(l => Object.assign({}, l, { indices: l.bonne === 'a' ? { c: 'L\'espèce cède des électrons : c\'est une oxydation.' } : { a: 'L\'espèce capte des électrons : c\'est une réduction.' } })),
+    solution: '<p>Réduction (cathode) : dépôt métallique (M<sup>n+</sup> + n e<sup>−</sup> → M), dihydrogène. Oxydation (anode) : dioxygène, dichlore, métal qui se ronge.</p>' }] };
+}
+function piece() {
+  const X = hasard(METAUX);
+  return { theme: 'Recouvrir une pièce', enonce: `<p>On veut recouvrir une pièce d'une couche ${deX(X)}, à partir d'une solution contenant des ions ${X.ion}.</p>`,
+    parties: [fq.choix('La pièce doit être reliée à :', [o('m', 'la borne − du générateur'), o('p', 'la borne + du générateur')], 'm', { melanger: false,
+      indice: `${X.ion} + ${X.z > 1 ? X.z + ' ' : ''}${E} → ${X.m} est une réduction : où a-t-elle lieu ?`,
+      solution: `<p>${X.ion} + ${X.z > 1 ? X.z + ' ' : ''}${E} → ${X.m} : réduction, la pièce est la cathode, reliée à la borne −.</p>` })] };
+}
+function demiEquation() {
+  const c = hasard(['o2', 'h2', 'cl2']);
+  const P = {
+    o2: { q: `Ajuste la demi-équation d'oxydation de l'eau (couple ${O2}/${H2O}).`, m: [{ v: 2, aria: 'Nombre de H2O' }, ` ${H2O} → ${O2} + `, { v: 4, aria: 'Nombre de H+' }, ` ${HP} + `, { v: 4, aria: 'Nombre d\'électrons' }, ` ${E}`],
+      diag: v => (v[0] !== 2 ? 'Les O : 2 atomes dans O<sub>2</sub>, donc 2 H<sub>2</sub>O.' : v[1] !== 4 ? 'Les H : 2 H<sub>2</sub>O contiennent 4 H, donc 4 H<sup>+</sup>.' : 'Les charges : 4 charges + à droite, il faut 4 électrons.'),
+      sol: `2 ${H2O} → ${O2} + 4 ${HP} + 4 ${E}` },
+    h2: { q: `Ajuste la demi-équation de réduction des ions ${HP} (couple ${HP}/${H2}).`, m: [{ v: 2, aria: 'Nombre de H+' }, ` ${HP} + `, { v: 2, aria: 'Nombre d\'électrons' }, ` ${E} → ${H2}`],
+      diag: v => (v[0] !== 2 ? 'Les H : 2 atomes dans H<sub>2</sub>, donc 2 H<sup>+</sup>.' : 'Les charges : 2 charges + à gauche, il faut 2 électrons.'), sol: `2 ${HP} + 2 ${E} → ${H2}` },
+    cl2: { q: 'Ajuste la demi-équation d\'oxydation des ions chlorure (couple Cl<sub>2</sub>/Cl<sup>−</sup>).', m: [{ v: 2, aria: 'Nombre de Cl-' }, ' Cl<sup>−</sup> → Cl<sub>2</sub> + ', { v: 2, aria: 'Nombre d\'électrons' }, ` ${E}`],
+      diag: v => (v[0] !== 2 ? 'Les Cl : 2 atomes dans Cl<sub>2</sub>, donc 2 Cl<sup>−</sup>.' : 'Les charges : 2 charges − à gauche, il faut 2 électrons à droite.'), sol: `2 Cl<sup>−</sup> → Cl<sub>2</sub> + 2 ${E}` },
+  }[c];
+  return { theme: 'Demi-équation', parties: [{ type: 'gabarit', q: P.q, morceaux: P.m, diag: P.diag, solution: `<p>${P.sol}</p>` }] };
+}
+function multiplier() {
+  const X = hasard(METAUX), L = ppcm(X.z, 4), a = L / X.z, b = L / 4;
+  const red = `${X.ion} + ${X.z > 1 ? X.z + ' ' : ''}${E} → ${X.m}`;
+  return { theme: 'Même nombre d\'électrons', enonce: `<p>Dépôt ${deX(X)} : à la cathode, ${red} ; à l'anode, 2 ${H2O} → ${O2} + 4 ${HP} + 4 ${E}.</p>`,
+    parties: [
+      fq.nombre(`Par combien multiplies-tu la demi-équation de la cathode pour que le nombre d'électrons soit le même ?`, '×', a, '', { tol: 0,
+        diag: () => `${L} électrons au total : ${X.z} × ${a} = ${L} et 4 × ${b} = ${L}.`, solution: demo([`> ${X.z} électrons d'un côté, 4 de l'autre : ${L} électrons au total.`, `(${red}) × ${a}`]) }),
+      fq.nombre('Et celle de l\'anode ?', '×', b, '', { tol: 0, diag: () => `4 × ${b} = ${L} électrons.`,
+        solution: demo([`(2 ${H2O} → ${O2} + 4 ${HP} + 4 ${E}) × ${b}`, `> ${L} électrons échangés de chaque côté.`]) })] };
+}
+function schemaComplet() {
+  const sit = hasard(SITUATIONS);
+  return { theme: sit.nom, enonce: sit.enonce,
+    parties: [partieSchema(sit, { q: 'Complète le schéma : demi-équations, nom des électrodes, sens des électrons, polarité du générateur.', solution: solutionSchema(sit) })] };
+}
+function bilan() {
+  const sit = hasard(SITUATIONS.filter(s => s.id !== 'affinage'));
+  const B = sit.bilan, dm = id => sit.demi.find(x => x.id === id).h;
+  return { theme: 'Réaction forcée', enonce: `<p>${sit.nom} : à l'électrode de gauche, ${dm(sit.bon.g)} ; à l'électrode de droite, ${dm(sit.bon.d)}.</p>`,
+    parties: [fq.choix(B.q, B.options.map(x => o(x[0], x[1])), B.bonne, { colonne: true, indices: B.indices, solution: B.solution })] };
+}
+
+ELY.serie({
+  app: document.getElementById('app'),
+  badge: 'MODULE 2 · QUESTIONS', titre: 'L\'électrolyseur',
+  intro: '<p class="er-contexte">Anode et cathode, polarité du générateur, sens des électrons, demi-équations, schéma d\'un électrolyseur et réaction forcée. Les situations changent à chaque série.</p>',
+  questions: () => [roles(), borne(), electrons(), inerte(), observation(), piece(), demiEquation(), multiplier(), schemaComplet(), bilan()],
+  revoir: { href: 'module_2_cours.html', label: 'Revoir le cours' },
+  suite: { href: 'module_3_cours.html', label: 'Module 3 : quantité de matière et durée →' },
+});
+ELY.menu('module_2_questions');
+</script>
+</body>
+</html>

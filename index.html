@@ -662,6 +662,11 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
       mots: ['rendement', 'catalyseur', 'excès', 'chauffage à reflux', 'réfrigérant', 'Dean-Stark', 'ampoule à décanter', 'phase organique', 'phase aqueuse', 'relargage',
         'séchage', 'sulfate de magnésium anhydre', 'distillation', 'évaporateur rotatif', 'büchner', 'recristallisation', 'chromatographie sur colonne', 'CCM', 'banc Kofler',
         'température de fusion', 'substitution', 'addition', 'élimination', 'oxydoréduction', 'acide-base', 'protection', 'déprotection', 'polymère', 'chimie verte', 'utilisation atomique'] },
+    { titre: 'Électrolyse', dom: 'chimie', niv: ['spe'], dossier: 'electrolyse',
+      desc: "Transformation forcée, électrolyseur, anode et cathode, quantité d'électrons et durée, stockage et conversion de l'énergie.",
+      mots: ['électrolyse', 'transformation forcée', 'spontanée', 'générateur', 'électrolyseur', 'électrolyte', 'électrode inerte', 'anode', 'cathode', 'oxydation', 'réduction',
+        'recharge', 'Faraday', 'F = 96 500', 'charge électrique', 'Q = I × Δt', 'n(e⁻)', 'dépôt métallique', 'chromage', 'argenture', 'électrolyse de l\'eau', 'dihydrogène',
+        'accumulateur', 'batterie', 'pile à combustible', 'photosynthèse', 'respiration'] },
     { titre: 'Oxydoréduction', dom: 'chimie', niv: ['1re', 'spe'], dossier: 'oxydoreduction-spe',
       desc: "Équilibrer les demi-équations avec H₂O, H⁺ et e⁻, puis écrire les réactions d'oxydoréduction.",
       mots: ['demi-équation', 'oxydant', 'réducteur', 'électrons', 'H⁺', 'milieu acide', 'couple'] },
@@ -818,7 +823,7 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
       { titre: "Mouvements d'un fluide (mécanique des fluides)", app: 'mecanique-fluides' },
       { titre: 'Synthèse organique', app: 'synthese-organique', sims: ['chromatographie'] },
       { titre: 'Photons', app: 'photons' },
-      { titre: "Électrolyse (forcer le sens d'évolution d'un système)", dom: 'chimie', sims: ['oxydoreduction-spe'] }
+      { titre: "Électrolyse (forcer le sens d'évolution d'un système)", app: 'electrolyse', sims: ['oxydoreduction-spe'] }
     ] },
     // Première spécialité : chapitres du programme où une application ou un simulateur existe déjà
     { id: '1re', nom: 'Première spécialité', court: '1re spé', chapitres: [

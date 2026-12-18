@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : fiche récapitulative — Électrolyse</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="ely.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="ely.js"></script>
+<script src="figures.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 3 */
+const { E } = ELY;
+const NE = `n(${E})`;
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 3 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Quantité de matière et durée</h2></div>
+
+  <section class="er-card" id="charge">
+    <h3 class="cours-titre">Charge électrique</h3>
+    <div class="cle"><p class="som-formule">Q = I × Δt = ${NE} × F</p>
+      <p>Q en C, I en A, Δt en s (1 min = 60 s, 1 h = 3 600 s) ; F = N<sub>A</sub> × e = 9,65 × 10<sup>4</sup> C·mol<sup>−1</sup>.</p></div>
+  </section>
+
+  <section class="er-card" id="methode">
+    <h3 class="cours-titre">Méthode</h3>
+    <div class="cle"><p>① n de l'espèce : n = m / M (solide) ou n = V / V<sub>m</sub> (gaz).</p>
+      <p>② ${NE} avec les coefficients de la demi-équation : Cr<sup>3+</sup> + 3 ${E} → Cr donne ${NE} = 3 n(Cr).</p>
+      <p>③ Q = ${NE} × F.</p>
+      <p>④ Δt = Q / I ou I = Q / Δt.</p></div>
+    <div class="cle"><p>Erreurs fréquentes : oublier le coefficient des électrons, laisser la durée en minutes, multiplier par F au lieu de diviser.</p></div>
+  </section>
+
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_3_cours.html">Revoir le cours</a>
+    <a class="btn-primary" style="text-decoration:none" href="module_3_questions.html">Questions du module 3</a></div>`;
+ELY.menu('fiche_3');
+</script>
+</body>
+</html>
