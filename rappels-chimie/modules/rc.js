@@ -24,7 +24,8 @@
    RC.SOLIDES             banque de solides ioniques (questions du module 5) : { F, nom, ions: [{ x, n }], M }
 
    Autres fichiers : carte.js (carte des grandeurs, module 1), exercices.js (module 7) ;
-   le simulateur de dissolution du module 5 est l'application dissolution/ (page externe ↗) ; outils
+   les simulateurs du module 4 (dilution) et du module 5 (dissolution) sont les applications
+   dilution/ et dissolution/ (pages externes ↗) ; outils
    partagés assets/dilution.js (DILUTION) et assets/paillasse.js (PAILLASSE).
    Styles : rc.css (classes ph-… reprises des applications de chimie, classes rc-… propres).
    ============================================================ */
@@ -545,10 +546,11 @@
       parties: [{ nom: 'Utiliser les formules', cours: 'module_2_cours', questions: 'module_2_questions' }] },
     { n: 3, titre: 'Titre massique', desc: 'Pourcentage massique : la méthode avec un volume V quelconque, à partir de c, M et ρ', fiche: 'fiche_3',
       parties: [{ nom: 'Titre massique', cours: 'module_3_cours', questions: 'module_3_questions' }] },
-    { n: 4, titre: 'Dilution', desc: 'Schéma pipette → fiole, matériel, facteur de dilution, protocole', fiche: 'fiche_4', sousModules: true,
+    { n: 4, titre: 'Dilution', desc: 'À savoir faire : placer les données de l\'énoncé sur le schéma pipette → fiole, calculer f = c<sub>mère</sub> / c<sub>fille</sub> = V<sub>fille</sub> / V<sub>mère</sub>, choisir la pipette jaugée et la fiole jaugée, rédiger le protocole', fiche: 'fiche_4', sousModules: true,
+      // le simulateur (application « Dilution d'une solution », page externe ↗) entre le cours et les questions
       parties: [
         { nom: 'Dilution', slug: 'dilution', cours: 'module_4_cours', noms: { cours: 'Cours : dilution' } },
-        { nom: 'Manipulation', entrainement: 'module_4_manip', noms: { entrainement: 'Manipulation : la dilution' } },
+        { nom: 'Simulateur', externe: { app: 'dilution', page: 'index', nom: 'Simulateur : dilution', appNom: 'Dilution d\'une solution' } },
         { nom: 'Dilution', questions: 'module_4_questions' }] },
     { n: 5, titre: 'Dissolution et concentration des ions', desc: 'À savoir faire : écrire l\'équation de dissolution d\'un solide ionique (1 CuCl<sub>2</sub> libère 1 Cu<sup>2+</sup> et 2 Cl<sup>−</sup>), puis calculer c et chaque [ion] = nombre stœchiométrique × c', fiche: 'fiche_5', sousModules: true,
       // le simulateur (application « Dissolution d'un solide ionique », page externe ↗) entre le cours et les questions

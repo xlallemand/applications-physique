@@ -628,6 +628,10 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
       desc: "Simulateur : le solide se sépare en ions dans l'eau, équation de dissolution et concentration de chaque ion.",
       mots: ['dissolution', 'solide ionique', 'ions', 'cation', 'anion', 'équation de dissolution', 'concentration en soluté apporté',
         'concentration des ions', 'crochets', 'nombre stœchiométrique', 'aq', 'chlorure de cuivre', 'CuCl2', 'sulfate de cuivre', 'NaCl'] },
+    { titre: "Dilution d'une solution", dom: 'chimie', niv: ['2de', '1re', 'spe'], dossier: 'dilution',
+      desc: "Simulateur : schéma pipette → fiole, facteur de dilution, choix du matériel et protocole, en mol/L ou en g/L.",
+      mots: ['dilution', 'diluer', 'facteur de dilution', 'solution mère', 'solution fille', 'pipette jaugée', 'fiole jaugée', 'protocole',
+        'concentration molaire', 'concentration massique', 'cm', 'g/L', 'mol/L', 'c × V = c′ × V′', 'conservation de la quantité de matière', 'gestes', 'trait de jauge'] },
     { titre: 'Nomenclature', dom: 'chimie', niv: ['spe'], dossier: 'nomenclature',
       desc: 'Formules développée, semi-développée et topologique, noms des alcanes et des familles.',
       mots: ['alcane', 'alcool', 'aldéhyde', 'cétone', 'acide carboxylique', 'ester', 'amine', 'amide', 'formule topologique', 'groupe caractéristique'] },
@@ -781,7 +785,8 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
     'chromatographie': { nom: 'Chromatographie sur couche mince', lien: 'chromatographie/index.html' },
     'spectres-etoiles': { nom: 'Spectres et étoiles', lien: 'spectres-etoiles/index.html' },
     'carte-grandeurs': { nom: 'Carte des grandeurs (rappels de chimie, Tle spé)', lien: 'rappels-chimie/modules/module_1_carte.html' },
-    'dissolution': { nom: "Dissolution d'un solide ionique", lien: 'dissolution/index.html' }
+    'dissolution': { nom: "Dissolution d'un solide ionique", lien: 'dissolution/index.html' },
+    'dilution': { nom: "Dilution d'une solution", lien: 'dilution/index.html' }
   };
   const PROGRESSIONS = [
     { id: 'sti', nom: 'Terminale STI2D', court: 'Tle STI2D', chapitres: [
@@ -833,7 +838,7 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
     ] },
     // Première spécialité : chapitres du programme où une application ou un simulateur existe déjà
     { id: '1re', nom: 'Première spécialité', court: '1re spé', chapitres: [
-      { titre: 'Quantité de matière', dom: 'chimie', sims: ['carte-grandeurs', 'dissolution'] },
+      { titre: 'Quantité de matière', dom: 'chimie', sims: ['carte-grandeurs', 'dissolution', 'dilution'] },
       { titre: 'Oxydoréduction', app: 'oxydoreduction-spe' },
       { titre: "Suivi de l'évolution d'un système (avancement)", app: 'avancement-reaction', sims: ['equilibrer-reactions'] },
       { titre: 'Structure des entités organiques', app: 'nomenclature-1re' },
@@ -852,7 +857,7 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
       { titre: 'Lentilles minces convergentes', app: 'lentilles', sims: ['banc-optique', 'modele-oeil'] },
       { titre: 'Description des mouvements', dom: 'physique' },
       { titre: 'Forces', app: 'bilan-forces' },
-      { titre: 'Solutions aqueuses', dom: 'chimie', sims: ['dissolution'], notes: { dissolution: 'sans la partie calculs' } },
+      { titre: 'Solutions aqueuses', dom: 'chimie', sims: ['dissolution', 'dilution'], notes: { dissolution: 'sans la partie calculs' } },
       { titre: 'Mole et transformation chimique', app: 'avancement-reaction', sims: ['equilibrer-reactions'] },
       { titre: 'Électricité', app: 'montage-electrique', sims: ['oscilloscope'] },
       { titre: 'Synthèse', dom: 'chimie', sims: ['chromatographie'] }

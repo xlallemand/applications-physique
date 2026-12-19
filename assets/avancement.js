@@ -210,7 +210,7 @@
       'module_7_entrainement'] },
     'rappels-chimie': { ex: 9, pages: [
       'module_1_carte', 'module_2_cours', 'module_2_questions', 'module_3_cours', 'module_3_questions',
-      'module_4_cours', 'module_4_manip', 'module_4_questions', 'module_5_cours', '↗dissolution/index', 'module_5_questions',
+      'module_4_cours', '↗dilution/index', 'module_4_questions', 'module_5_cours', '↗dissolution/index', 'module_5_questions',
       'module_6_cours', 'module_6_questions'] },
     'nomenclature': { ex: 9, pages: [
       'module_1a_cours', 'module_1b_cours', 'module_1c_cours', 'module_1_dessin', 'module_1_libre', 'module_1_conversion', 'module_1_questions',

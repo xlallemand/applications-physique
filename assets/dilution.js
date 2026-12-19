@@ -1,7 +1,8 @@
 /* ============================================================
    DILUTION : manipulation de dilution (outil partagé, docs/prompts-tspe/00-commun.md §9)
-   Utilisé par « Rappels de chimie » (Terminale spécialité : concentrations molaire et
-   massique, gestes facultatifs) et prévu pour « Dissolution, dilution et échelle de
+   Utilisé par le simulateur « Dilution d'une solution » (dilution/ : concentrations molaires
+   ou massiques au choix, gestes facultatifs), par les pages du module 4 de « Rappels de
+   chimie » (schéma seul) et prévu pour « Dissolution, dilution et échelle de
    teinte » (Seconde : concentration massique seulement, gestes obligatoires, notations
    c_pipette, V_pipette, c_fiole, V_fiole). Aucun texte propre à une application.
 
@@ -39,7 +40,10 @@
      }
      situation = { nom (pastille), enonce (HTML), unite, cherche: 'cF' | 'VM' | 'cM' | null,
                    mere: { c, V, noms }, fille: { c, V, noms }  (V null : volume libre, au choix du matériel),
-                   f, materiel: [ids parmi le matériel] (liste de l'énoncé), textes (valeurs écrites, facultatif) }
+                   f, fDonne: true (f écrit dans l'énoncé : « diluer 20 fois »),
+                   materiel: [ids parmi le matériel] (liste de l'énoncé), textes (valeurs écrites, facultatif),
+                   etat (facultatif : état d'une situation déjà commencée, gardé quand la page est reconstruite) }
+     Renvoie { situations, choisir(k), onglet(id), courant() → { k, onglet } }.
    ============================================================ */
 (function () {
   'use strict';
@@ -131,7 +135,8 @@
     // la formule se construit avec les noms posés (noms génériques en attendant)
     function formule() {
       const n = (k, def) => (places[k] ? o[k.split('-')[0]].noms[k.split('-')[1]] : `<span class="dil-gris">${def}</span>`);
-      const cM = n('mere-c', 'c<sub>mère</sub>'), VM = n('mere-V', 'V<sub>mère</sub>'), cF = n('fille-c', 'c<sub>fille</sub>'), VF = n('fille-V', 'V<sub>fille</sub>');
+      const m = unite === 'g/L' ? `m${NB}` : '';   // concentration massique : c<sub>m mère</sub>
+      const cM = n('mere-c', `c<sub>${m}mère</sub>`), VM = n('mere-V', 'V<sub>mère</sub>'), cF = n('fille-c', `c<sub>${m}fille</sub>`), VF = n('fille-V', 'V<sub>fille</sub>');
       const f = zone.querySelector('.dil-formule');
       f.innerHTML = `<p>${cM} × ${VM} = ${cF} × ${VF}</p><p>f = ${fr(VF, VM)} = ${fr(cM, cF)}</p>`;
       return f.innerHTML;
@@ -263,7 +268,7 @@
       s.f = Math.round(s.f * 1000) / 1000;
       s.liste = s.materiel ? opts.materielListe.filter(m => s.materiel.indexOf(m.id) !== -1) : opts.materielListe;
       s.couples = couples(s, s.liste);
-      s.etat = { materiel: null, materielOk: false, places: false, calcul: 0, calculOk: false, protocoleOk: false, gestesOk: false };
+      s.etat = s.etat || { materiel: null, materielOk: false, places: false, calcul: 0, calculOk: false, protocoleOk: false, gestesOk: false };
       return s;
     }
     const gestesOn = opts.gestes !== false && window.PAILLASSE && window.ETAPES;
@@ -391,7 +396,7 @@
     /* ---------- onglet Schéma : données à placer, formule, calcul ---------- */
     function ongletSchema() {
       const v = volumes();
-      const mere = Object.assign({}, sit.mere, { V: sit.cherche === 'VM' ? null : v.VM });
+      const mere = Object.assign({}, sit.mere, { V: sit.cherche === 'VM' || (sit.mere.V == null && !sit.etat.materielOk) ? null : v.VM });
       const fille = Object.assign({}, sit.fille, { V: sit.fille.V == null && !sit.etat.materielOk ? null : v.VF });
       pan.innerHTML = `${enonce()}<p class="dil-q">Place les données sur le schéma, avec les noms de l'énoncé : touche une étiquette puis sa case, ou glisse-la.</p><div class="dil-reserve" data-a="reserve"></div><div data-a="calcul"></div>`;
       fig.innerHTML = '<div class="dil-fig-schema"></div>';
@@ -407,7 +412,7 @@
     // questions de calcul : f, puis la grandeur cherchée
     function questionsCalcul() {
       const n = N(), v = volumes(), qs = [];
-      qs.push({ id: 'f', label: 'f =', valeur: sit.f, unite: '', sol: sit.mere.vrai.c && sit.fille.c != null && sit.mere.c != null ? `f = ${fr(n.cM, n.cF)} = ${fr(texteC(sit.mere.vrai.c), texteC(sit.fille.vrai.c))} = ${fmt(sit.f)}` : `f = ${fr(n.VF, n.VM)} = ${fr(texteV(v.VF), texteV(v.VM))} = ${fmt(sit.f)}`,
+      qs.push({ id: 'f', label: 'f =', valeur: sit.f, unite: '', sol: sit.fDonne ? `f = ${fmt(sit.f)} : la solution est diluée ${fmt(sit.f)} fois.` : sit.mere.vrai.c && sit.fille.c != null && sit.mere.c != null ? `f = ${fr(n.cM, n.cF)} = ${fr(texteC(sit.mere.vrai.c), texteC(sit.fille.vrai.c))} = ${fmt(sit.f)}` : `f = ${fr(n.VF, n.VM)} = ${fr(texteV(v.VF), texteV(v.VM))} = ${fmt(sit.f)}`,
         diag: x => (proche(x, 1 / sit.f) ? `f = ${fr(n.VF, n.VM)} (grand V / petit V) : f est plus grand que 1.` : null) });
       const cM = sit.mere.vrai.c, cF = sit.fille.vrai.c;
       if (sit.cherche === 'cF') qs.push({ id: 'cF', label: `${n.cF} =`, valeur: cF, unite: sit.unite, sci: cF < .01, sol: `${n.cF} = ${fr(n.cM, 'f')} = ${fr(texteC(cM), fmt(sit.f))} = ${texteC(cF)}${NB}${sit.unite}`,
@@ -465,9 +470,12 @@
 
     /* ---------- onglet Protocole : phrase à compléter ---------- */
     function ongletProtocole() {
-      const v = volumes();
+      const v = volumes(), e = sit.etat;
+      // seules les valeurs données ou déjà trouvées (calcul, matériel) : l'onglet ne dévoile pas de réponse
+      const VMconnu = sit.mere.V != null || e.materielOk || (sit.cherche === 'VM' && e.calculOk), VFconnu = sit.fille.V != null || e.materielOk;
       fig.innerHTML = '<div class="dil-fig-schema"></div>';
-      schema(fig.firstChild, { mere: Object.assign({}, sit.mere, { V: v.VM, c: sit.mere.vrai.c }), fille: Object.assign({}, sit.fille, { V: v.VF, c: sit.fille.vrai.c }), unite: sit.unite, noms: textes });
+      schema(fig.firstChild, { mere: Object.assign({}, sit.mere, { V: VMconnu ? v.VM : null, c: sit.mere.c != null || e.calculOk ? sit.mere.vrai.c : null }),
+        fille: Object.assign({}, sit.fille, { V: VFconnu ? v.VF : null, c: sit.fille.c != null || e.calculOk ? sit.fille.vrai.c : null }), unite: sit.unite, noms: textes });
       const pip = sit.liste.filter(m => m.type === 'pipette').map(m => m.volume), fio = sit.liste.filter(m => m.type === 'fiole').map(m => m.volume);
       const sel = (x, options) => `<select class="dil-select" data-p="${x}" aria-label="Case à compléter"><option value="">…</option>${options.map(o => `<option value="${o}">${o}</option>`).join('')}</select>`;
       const volsP = Array.from(new Set(pip.concat([5, 10, 20, 25]))).sort((a, b) => a - b).map(x => fmt(x, 1));
@@ -631,7 +639,7 @@
     }
 
     afficher();
-    return { situations: sits, choisir: k => { sit = sits[k]; afficher(); }, onglet: choisirOnglet };
+    return { situations: sits, choisir: k => { sit = sits[k]; afficher(); }, onglet: choisirOnglet, courant: () => ({ k: sits.indexOf(sit), onglet }) };
   }
 
   window.DILUTION = { schema, manip, MATERIEL, couples, texteC };
