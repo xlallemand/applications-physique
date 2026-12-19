@@ -294,6 +294,7 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
   .prg-sim:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
   .prg-sim:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   .prg-sim span { color: var(--ink-3); }
+  .prg-sim-note { color: var(--ink-2); font-size: .9em; }
   .prg-aucun { color: var(--ink-3); }
   .prg-fl { width: 48px; text-align: right; }
   .prg-fl .app-f { display: inline-grid; }
@@ -851,7 +852,7 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
       { titre: 'Lentilles minces convergentes', app: 'lentilles', sims: ['banc-optique', 'modele-oeil'] },
       { titre: 'Description des mouvements', dom: 'physique' },
       { titre: 'Forces', app: 'bilan-forces' },
-      { titre: 'Solutions aqueuses', dom: 'chimie', sims: ['dissolution'] },
+      { titre: 'Solutions aqueuses', dom: 'chimie', sims: ['dissolution'], notes: { dissolution: 'sans la partie calculs' } },
       { titre: 'Mole et transformation chimique', app: 'avancement-reaction', sims: ['equilibrer-reactions'] },
       { titre: 'Électricité', app: 'montage-electrique', sims: ['oscilloscope'] },
       { titre: 'Synthèse', dom: 'chimie', sims: ['chromatographie'] }
@@ -867,7 +868,8 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
       c.a = c.app ? APPS.find(a => a.dossier === c.app) : null;
       if (c.app && !c.a) console.warn('Progression ' + P.id + ' : application inconnue', c.app);
       c.dom = c.a ? c.a.dom : c.dom;
-      c.sims = (c.sims || []).map(id => SIMULATEURS[id]).filter(Boolean);
+      // notes : précision propre au chapitre, affichée avec le lien (ex. partie du simulateur à laisser de côté)
+      c.sims = (c.sims || []).map(id => SIMULATEURS[id] && Object.assign({}, SIMULATEURS[id], { note: (c.notes || {})[id] })).filter(Boolean);
     });
   });
 
@@ -1350,7 +1352,7 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
     return `<span class="prg-av ${cl}" title="Avancement : ${av.fait} sur ${av.total} (${t})"><b>${cl === 'fini' ? '✓ ' : ''}${av.fait}/${av.total}</b>` +
       `<span class="barre" aria-hidden="true"><i style="width:${Math.round(100 * av.fait / av.total)}%"></i></span></span>`;
   }
-  const liensSims = c => c.sims.map(s => `<a class="prg-sim" href="./${s.lien}" target="_blank" rel="noopener" title="${esc(s.nom)} (nouvelle fenêtre)"><span aria-hidden="true">▸</span>${surligner(s.nom)}</a>`).join('');
+  const liensSims = c => c.sims.map(s => `<a class="prg-sim" href="./${s.lien}" target="_blank" rel="noopener" title="${esc(s.nom)} (nouvelle fenêtre)"><span aria-hidden="true">▸</span>${surligner(s.nom)}${s.note ? `<small class="prg-sim-note">(${esc(s.note)})</small>` : ''}</a>`).join('');
   function tableauProgression(P) {
     const cs = ACC.chapitres();
     const dispo = P.chapitres.filter(c => c.a && !c.hors && !c.outil).length, total = P.chapitres.filter(c => !c.hors && !c.outil).length;
