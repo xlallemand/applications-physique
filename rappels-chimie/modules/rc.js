@@ -21,8 +21,10 @@
    RC.serie(opts)         série de questions notée sur 20
    RC.PLAN, RC.menu(cle), RC.accueil(zone)   navigation (assets/sommaire.js)
 
-   Autres fichiers : carte.js (carte des grandeurs, module 1), atelier.js
-   (atelier de dissolution, module 5), exercices.js (module 7) ; outils
+   RC.SOLIDES             banque de solides ioniques (questions du module 5) : { F, nom, ions: [{ x, n }], M }
+
+   Autres fichiers : carte.js (carte des grandeurs, module 1), exercices.js (module 7) ;
+   le simulateur de dissolution du module 5 est l'application dissolution/ (page externe ↗) ; outils
    partagés assets/dilution.js (DILUTION) et assets/paillasse.js (PAILLASSE).
    Styles : rc.css (classes ph-… reprises des applications de chimie, classes rc-… propres).
    ============================================================ */
@@ -129,6 +131,26 @@
     const n = parseInt(c, 10) || 1;
     return /-/.test(c) ? -n : n;
   }
+
+  /* ---------- Banque de solides ioniques : formule, nom, ions [formule, nombre stœchiométrique] ----------
+     (questions du module 5 ; la même banque est dans le simulateur dissolution/modules/ds.js) */
+  const SOLIDES = [
+    ['NaCl', 'chlorure de sodium', [['Na^+', 1], ['Cl^-', 1]]],
+    ['KCl', 'chlorure de potassium', [['K^+', 1], ['Cl^-', 1]]],
+    ['CuSO4', 'sulfate de cuivre (II)', [['Cu^2+', 1], ['SO4^2-', 1]]],
+    ['CuCl2', 'chlorure de cuivre (II)', [['Cu^2+', 1], ['Cl^-', 2]]],
+    ['Na2SO4', 'sulfate de sodium', [['Na^+', 2], ['SO4^2-', 1]]],
+    ['FeCl3', 'chlorure de fer (III)', [['Fe^3+', 1], ['Cl^-', 3]]],
+    ['Al2(SO4)3', 'sulfate d\'aluminium', [['Al^3+', 2], ['SO4^2-', 3]]],
+    ['K2Cr2O7', 'dichromate de potassium', [['K^+', 2], ['Cr2O7^2-', 1]]],
+    ['KMnO4', 'permanganate de potassium', [['K^+', 1], ['MnO4^-', 1]]],
+    ['MgCl2', 'chlorure de magnésium', [['Mg^2+', 1], ['Cl^-', 2]]],
+    ['CaCl2', 'chlorure de calcium', [['Ca^2+', 1], ['Cl^-', 2]]],
+    ['Na3PO4', 'phosphate de sodium', [['Na^+', 3], ['PO4^3-', 1]]],
+    ['(NH4)2SO4', 'sulfate d\'ammonium', [['NH4^+', 2], ['SO4^2-', 1]]],
+    ['Fe2(SO4)3', 'sulfate de fer (III)', [['Fe^3+', 2], ['SO4^2-', 3]]],
+    ['NaOH', 'hydroxyde de sodium', [['Na^+', 1], ['HO^-', 1]]],
+  ].map(([F, nom, ions]) => ({ F, nom, ions: ions.map(([x, n]) => ({ x, n })), M: +M(F).toPrecision(4) }));
 
   /* ============================================================
      ÉCRITURES
@@ -528,10 +550,11 @@
         { nom: 'Dilution', slug: 'dilution', cours: 'module_4_cours', noms: { cours: 'Cours : dilution' } },
         { nom: 'Manipulation', entrainement: 'module_4_manip', noms: { entrainement: 'Manipulation : la dilution' } },
         { nom: 'Dilution', questions: 'module_4_questions' }] },
-    { n: 5, titre: 'Dissolution et concentration des ions', desc: 'Équation de dissolution, concentration en soluté apporté, [ion]', fiche: 'fiche_5', sousModules: true,
+    { n: 5, titre: 'Dissolution et concentration des ions', desc: 'À savoir faire : écrire l\'équation de dissolution d\'un solide ionique (1 CuCl<sub>2</sub> libère 1 Cu<sup>2+</sup> et 2 Cl<sup>−</sup>), puis calculer c et chaque [ion] = nombre stœchiométrique × c', fiche: 'fiche_5', sousModules: true,
+      // le simulateur (application « Dissolution d'un solide ionique », page externe ↗) entre le cours et les questions
       parties: [
         { nom: 'Dissolution', slug: 'dissolution', cours: 'module_5_cours', noms: { cours: 'Cours : dissolution et concentration des ions' } },
-        { nom: 'Atelier', simulation: 'module_5_simulation', noms: { simulation: 'Atelier : dissolution' } },
+        { nom: 'Simulateur', externe: { app: 'dissolution', page: 'index', nom: 'Simulateur : dissolution', appNom: 'Dissolution d\'un solide ionique' } },
         { nom: 'Dissolution', questions: 'module_5_questions' }] },
     { n: 6, titre: 'Tableau d\'avancement', desc: 'Réactif limitant, x<sub>max</sub>, état final, mélange stœchiométrique', fiche: 'fiche_6',
       parties: [{ nom: 'Tableau d\'avancement', cours: 'module_6_cours', questions: 'module_6_questions' }] },
@@ -607,7 +630,7 @@
     <p class="rc-mnemo-t">À gauche, « <b>c m</b> » ; à droite, « <b>c M</b> » : les mêmes lettres de chaque côté, m minuscule (masse) à gauche, M majuscule (masse molaire) à droite.</p></div>`;
 
   window.RC = Object.assign(window.RC || {}, {
-    NB, MOINS, fmt, cs, sci, decomposer, lire, proche, MA, f, atomes, M, Mdetail, charge, fr, CALC, demo, U,
+    NB, MOINS, fmt, cs, sci, decomposer, lire, proche, MA, f, atomes, M, Mdetail, charge, SOLIDES, fr, CALC, demo, U,
     el, secouer, melanger, hasard, entre, tirer, de, du, champ, champsSci, PARTIES, question, serie, confettis,
     menu, accueil, PLAN, flecheCourbe, mnemo,
   });

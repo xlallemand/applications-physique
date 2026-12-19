@@ -64,6 +64,7 @@ EXCEPTIONS = {
     'decroissance-radioactive': 'simulateur',
     'double-periodicite': 'simulateur',
     'audiogramme': 'simulateur',
+    'dissolution': 'simulateur',
     'travail-force': 'simulateur',
     'gaz-parfait': 'simulateur',
     'banc-optique': 'simulateur',

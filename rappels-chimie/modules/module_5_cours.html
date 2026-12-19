@@ -29,7 +29,7 @@
    Cours par étapes (assets/cours.js)
    1. Équation de dissolution (l'eau n'est pas un réactif ; atomes et charges conservés)
    2. Concentration en soluté apporté et concentration de chaque ion ; pourquoi [ion] = a × c,
-      avec un lien vers l'animation (module_5_animation.html : le solide se sépare en ions)
+      avec un lien vers le simulateur (application dissolution/, nouvelle fenêtre : le solide se sépare en ions)
    · À retenir
    ============================================================ */
 const { exemple } = COURS;
@@ -81,7 +81,7 @@ function etape2(c) {
       <div class="cle"><p><b class="cle-titre">Pourquoi ?</b> Chaque CuCl<sub>2</sub> qui se dissout libère <b>1</b> ion Cu<sup>2+</sup> et <b>2</b> ions Cl<sup>−</sup>. Si on dissout n<sub>CuCl₂</sub> mol de solide, la solution contient n<sub>CuCl₂</sub> mol d'ions Cu<sup>2+</sup> et <b>2 × n<sub>CuCl₂</sub></b> mol d'ions Cl<sup>−</sup>, tous dans le <b>même volume V</b> de solution :</p>
         ${demo([`[Cl<sup>−</sup>] = ${fr('n<sub>Cl⁻</sub>', 'V')}`, `= ${fr('2 × n<sub>CuCl₂</sub>', 'V')}`, '= 2 × c<sub>CuCl₂</sub>'])}</div>
       <div class="ph-lien-app"><p>Pas facile à imaginer ? Regarde le solide se séparer en ions, lentement, et compte-les.</p>
-        <span><a class="btn-small" href="module_5_animation.html">Voir l'animation : le solide se sépare en ions →</a></span></div>
+        <span><a class="btn-small" href="../../dissolution/index.html" target="_blank" rel="noopener">Simulateur : le solide se sépare en ions ↗</a></span></div>
     </div>
     ${exemple(`<p>On dissout 3,0 g de sulfate de sodium Na<sub>2</sub>SO<sub>4</sub> dans 10 mL de solution. M<sub>Na₂SO₄</sub> = 142 g/mol.</p>
       <p class="rc-formule">${eqD('Na2SO4', [[2, 'Na^+'], [1, 'SO4^2-']])}</p>
@@ -114,7 +114,7 @@ function aRetenir(c) {
   c.ajouter(carte, `<div class="cle"><p><b class="cle-titre">Dissolution.</b> Solide (s) → ions (aq), sans eau dans les réactifs ; atomes et charges conservés ; 2 Cl<sup>−</sup> et pas Cl<sub>2</sub><sup>−</sup>.</p></div>
     <div class="cle"><p><b class="cle-titre">Concentrations.</b> c<sub>soluté</sub> = n<sub>soluté</sub> / V<sub>solution</sub> ; [ion] = nombre stœchiométrique × c<sub>soluté</sub>. Crochets pour un ion : [Cu<sup>2+</sup>].</p></div>
     <div class="er-actions">
-      <a class="btn-primary" style="text-decoration:none" href="module_5_simulation.html">Atelier : dissolution →</a>
+      <a class="btn-primary" style="text-decoration:none" href="../../dissolution/index.html" target="_blank" rel="noopener">Simulateur : dissolution ↗</a>
       <a class="btn-secondary" style="text-decoration:none" href="module_5_questions.html">Questions sur la dissolution</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_5.html#dissolution">Fiche récapitulative</a>
     </div>`);
