@@ -234,7 +234,7 @@
   let s = null;                            // solide choisi
   let ions = [], unites = [], faites = 0, enCours = null, lecture = false, prochain = 0;
   let haut = 0, box = null;                // haut du solide, cadre du solide restant
-  let cache = false;                       // réponses masquées : la classe écrit l'équation et choisit les formules
+  let cache = true;                        // réponses masquées : la classe écrit l'équation et choisit les formules
   const eqm = { ions: [null, null], coefs: [1, 1], ok: false, msg: '' };   // équation en cours d'écriture
   const formules = {};                     // formules choisies dans les calculs (clé : mode et grandeur)
   const donnee = { mode: 'c', c: 4, m: 3, V: 1, ion: 4 };   // indices dans les listes de valeurs
@@ -248,7 +248,7 @@
             SOLIDES.forEach(S => { let G = g.find(x => x.nom === groupe(S)); if (!G) g.push(G = { nom: groupe(S), liste: [] }); G.liste.push(S); });
             return g.map(G => `<optgroup label="${G.nom}">${G.liste.map(S => `<option value="${S.F}">${uni(S.F)} : ${S.nom}</option>`).join('')}</optgroup>`).join('');
           })()}</select></label>
-        <button type="button" class="btn-small ds-masquer" data-a="masq" aria-pressed="false">Masquer les réponses</button>
+        <button type="button" class="btn-small ds-masquer" data-a="masq" aria-pressed="true">Afficher les réponses</button>
       </div>
       <div class="ds-fig"><svg viewBox="0 0 1000 500" data-a="svg" role="img"></svg></div>
       <div class="ds-cmd">
