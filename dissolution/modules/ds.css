@@ -93,6 +93,38 @@ body { margin: 0; }
   background: var(--cle-bg); color: var(--accent-ink); font: 800 1em var(--font-sans); line-height: 1.3; cursor: pointer;
 }
 .ds-q:hover { border-style: solid; }
+/* ion ou formule déjà choisis */
+.ds-q.rempli { border-style: solid; background: var(--sheet); color: var(--ink); }
+.ds-q.faux { border-style: solid; border-color: var(--danger); background: var(--danger-bg); color: var(--danger-text); }
+.ds-q .som-fr { vertical-align: middle; }
+/* nombre stœchiométrique réglé par la classe (▲ ▼) */
+.ds-cf { display: inline-flex; flex-direction: column; align-items: center; line-height: 1; margin-right: .1em; }
+.ds-cf b { color: var(--accent-ink); font-size: .85em; }
+.ds-cf button {
+  min-width: 34px; min-height: 22px; padding: 0 6px; border: 0; border-radius: 8px; background: var(--cle-bg);
+  color: var(--accent-ink); font: 800 max(.7rem, .36em) var(--font-sans); cursor: pointer;
+}
+.ds-cf button:hover { background: var(--app-accent-200); }
+.ds-cf button[disabled] { opacity: .35; cursor: default; }
+/* vérification de l'équation */
+.ds-eq-v { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px; margin-top: 6px; }
+.ds-eq-v button { min-height: 42px; font-size: max(.85rem, .75em); }
+.ds-eq-msg { flex: 1 1 100%; margin: 0; text-align: center; font-size: max(.85rem, .8em); color: var(--ink-2); }
+.ds-eq-msg.ok { margin-top: 4px; color: var(--success-text); font-weight: 700; }
+/* liste de choix (ions, formules) */
+.ds-pop {
+  position: fixed; z-index: 60; max-width: min(94vw, 560px); padding: 10px 12px; border-radius: 16px;
+  background: var(--sheet); border: 2px solid var(--accent); box-shadow: 0 12px 32px color-mix(in srgb, var(--ink) 28%, transparent);
+}
+.ds-pop-t { margin: 0 0 8px; font-size: clamp(.85rem, .5rem + .5vw, 1.2rem); font-weight: 800; color: var(--ink-2); }
+.ds-pop-l { display: flex; flex-wrap: wrap; gap: 8px; }
+.ds-pop-l button {
+  min-width: 64px; min-height: 52px; padding: 4px 14px; border: 0; border-radius: 12px; background: var(--paper);
+  box-shadow: inset 0 0 0 1.5px var(--line-strong); color: var(--ink); font: 800 clamp(1.1rem, .6rem + .9vw, 1.9rem) var(--font-sans); cursor: pointer;
+}
+.ds-pop-l button:hover, .ds-pop-l button:focus-visible { box-shadow: inset 0 0 0 2.5px var(--accent); background: var(--cle-bg); }
+/* explication d'une formule mal choisie */
+.ds-demo .ds-diag { color: var(--danger-text); }
 
 /* ---------- Carte de droite : onglets Calculs et Bilan ---------- */
 .ds-panneau { padding: 10px 14px; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
@@ -148,6 +180,10 @@ body { margin: 0; }
 .ds-bilan .cle p + p, .ds-bilan .cle .ds-demo + p { margin-top: 6px; }
 .ds-bilan .ds-demo { margin: 6px 0 0; background: var(--sheet); }
 .ds-formule { text-align: center; font-weight: 800; font-size: 1.12em; margin-top: 8px !important; white-space: nowrap; overflow-x: auto; }
+/* H₂O au-dessus de la flèche, la flèche sur la ligne du texte */
+.ds-formule .ds-fl { display: inline-block; position: relative; padding: 0 .25em; line-height: inherit; }
+.ds-formule .ds-fl small { position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, .45em); font-size: .62em; white-space: nowrap; }
+.ds-formule { padding-top: .5em; }
 
 /* ---------- Écran d'ordinateur peu haut : tout se resserre ---------- */
 @media (min-width: 900px) and (max-height: 720px) {

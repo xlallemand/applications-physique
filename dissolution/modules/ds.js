@@ -9,7 +9,7 @@
         regroupés par unités de la formule) reste au fond, à part ; une unité après
         l'autre quitte le solide, ses ions encore côte à côte, puis ils se séparent et
         se dispersent dans l'eau, où ils s'agitent sans cesse ;
-     2. CuCl₂ → Cu²⁺ + 2 Cl⁻ : UN seul CuCl₂ libère 1 Cu²⁺ et 2 Cl⁻ (pas 3 CuCl₂) :
+     2. CuCl₂ → Cu²⁺ + 2 Cl⁻ : UN seul CuCl₂ libère 1 Cu²⁺ et 2 Cl⁻ (des entités) :
         chaque unité est entourée dans le solide ; sous l'équation, les entités
         pour 1 unité, puis le compte des entités dissoutes ;
      3. automatiser [ion] = nombre stœchiométrique × c : les calculs se refont seuls
@@ -18,8 +18,9 @@
    Écran (ordinateur) : à gauche, la liste des solides, l'animation en haut, ses
    commandes, l'équation de dissolution en bas ; à droite, les onglets Calculs et
    Bilan. Téléphone : les deux cartes l'une sous l'autre.
-   « Masquer les réponses » : les ions de l'équation et les résultats des calculs
-   deviennent des « ? », à dévoiler un par un (questions à la classe).
+   « Masquer les réponses » : la classe écrit l'équation (choix du cation et de l'anion
+   dans des listes, nombres stœchiométriques avec ▲ ▼, puis vérification : ions, atomes,
+   charges) et choisit chaque formule des calculs ; les calculs numériques se font seuls.
    prefers-reduced-motion : les ions vont directement à leur place, sans s'agiter.
 
    API de test : DS.solide(F), DS.dissoudre(), DS.etat()
@@ -130,6 +131,7 @@
     ['CuCl2', 'chlorure de cuivre (II)', [['Cu^2+', 1], ['Cl^-', 2]]],
     ['MgCl2', 'chlorure de magnésium', [['Mg^2+', 1], ['Cl^-', 2]]],
     ['CaCl2', 'chlorure de calcium', [['Ca^2+', 1], ['Cl^-', 2]]],
+    ['FeCl2', 'chlorure de fer (II)', [['Fe^2+', 1], ['Cl^-', 2]]],
     ['Na2SO4', 'sulfate de sodium', [['Na^+', 2], ['SO4^2-', 1]]],
     ['(NH4)2SO4', 'sulfate d\'ammonium', [['NH4^+', 2], ['SO4^2-', 1]]],
     ['K2Cr2O7', 'dichromate de potassium', [['K^+', 2], ['Cr2O7^2-', 1]]],
@@ -147,8 +149,14 @@
     const [corps, ch] = ion.x.split('^');
     return /\d/.test(corps) ? `(${corps})${ion.n}^${ch}` : `${corps}${ion.n}^${ch}`;
   }
+  // flèche de la dissolution, H₂O écrit au-dessus (l'eau n'est pas un réactif)
+  const FLECHE = '<span class="ds-fl"><small>H<sub>2</sub>O</small>→</span>';
   // équation de dissolution en HTML
-  const equation = S => `${f(S.F)}(s) → ${S.ions.map(i => `${i.n > 1 ? i.n + ' ' : ''}${f(i.x)}(aq)`).join(' + ')}`;
+  const equation = S => `${f(S.F)}(s) ${FLECHE} ${S.ions.map(i => `${i.n > 1 ? i.n + ' ' : ''}${f(i.x)}(aq)`).join(' + ')}`;
+  // ions proposés quand la classe écrit l'équation : tous les cations, puis tous les anions de la banque (par charge)
+  const parCharge = t => [...new Set(t)].sort((a, b) => Math.abs(charge(a)) - Math.abs(charge(b)));
+  const CATIONS = parCharge(SOLIDES.map(S => S.ions[0].x));
+  const ANIONS = parCharge(SOLIDES.map(S => S.ions[1].x));
 
   /* ============================================================
      IONS DESSINÉS (SVG) : nom en grand dans la boule, chiffres en indice,
@@ -226,8 +234,9 @@
   let s = null;                            // solide choisi
   let ions = [], unites = [], faites = 0, enCours = null, lecture = false, prochain = 0;
   let haut = 0, box = null;                // haut du solide, cadre du solide restant
-  let cache = false;                       // réponses masquées
-  const vus = new Set();                   // réponses dévoilées une à une
+  let cache = false;                       // réponses masquées : la classe écrit l'équation et choisit les formules
+  const eqm = { ions: [null, null], coefs: [1, 1], ok: false, msg: '' };   // équation en cours d'écriture
+  const formules = {};                     // formules choisies dans les calculs (clé : mode et grandeur)
   const donnee = { mode: 'c', c: 4, m: 3, V: 1, ion: 4 };   // indices dans les listes de valeurs
 
   zone.innerHTML = `<div class="ds-sim">
@@ -429,37 +438,142 @@
   $('pas').onclick = () => { lecture = false; lancer(performance.now()); boutons(); };
   $('zero').onclick = () => { lecture = false; preparer(); rendreEq(); boutons(); annoncer(); };
 
-  /* ---------- Réponses masquées : « ? » à dévoiler ---------- */
-  const voir = cle => !cache || vus.has(cle);
-  const q = cle => `<button type="button" class="ds-q" data-v="${cle}" aria-label="Dévoiler la réponse">?</button>`;
+  /* ---------- Réponses masquées : la classe écrit l'équation et choisit les formules ---------- */
+  // liste de choix (ions ou formules) qui s'ouvre près du « ? » touché
+  const pop = document.createElement('div');
+  pop.className = 'ds-pop'; pop.hidden = true; pop.setAttribute('role', 'dialog');
+  zone.appendChild(pop);
+  let popBouton = null, popRetour = null;
+  function ouvrirListe(b, titre, options, retour) {
+    popBouton = b; popRetour = retour;
+    pop.innerHTML = `<p class="ds-pop-t">${titre}</p><div class="ds-pop-l">${options.map(o => `<button type="button" data-p="${o.v}">${o.h}</button>`).join('')}</div>`;
+    pop.hidden = false;
+    placerListe();
+    pop.querySelector('button').focus({ preventScroll: true });
+  }
+  // sous le bouton, ou au-dessus s'il n'y a pas la place ; jamais hors de l'écran
+  function placerListe() {
+    if (pop.hidden || !popBouton) return;
+    if (!popBouton.isConnected) { fermerListe(false); return; }
+    const r = popBouton.getBoundingClientRect(), p = pop.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) { fermerListe(false); return; }   // bouton sorti de l'écran
+    const x = Math.max(8, Math.min(r.left + r.width / 2 - p.width / 2, innerWidth - p.width - 8));
+    let y = r.bottom + 8;
+    if (y + p.height > innerHeight - 8) y = Math.max(8, r.top - 8 - p.height);
+    pop.style.left = x + 'px'; pop.style.top = y + 'px';
+  }
+  function fermerListe(rendre) {
+    if (pop.hidden) return;
+    pop.hidden = true;
+    if (rendre && popBouton && popBouton.isConnected) popBouton.focus({ preventScroll: true });
+    popBouton = popRetour = null;
+  }
+  pop.addEventListener('click', e => {
+    const o = e.target.closest('[data-p]');
+    if (!o) return;
+    const r = popRetour;
+    fermerListe(false); r(o.dataset.p);
+  });
+  // fermeture : toucher ailleurs, Échap, changement de taille ; la liste suit son bouton quand la page défile
+  document.addEventListener('pointerdown', e => {
+    if (!pop.hidden && !pop.contains(e.target) && !(popBouton && popBouton.contains(e.target))) fermerListe(false);
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') fermerListe(true); });
+  addEventListener('scroll', placerListe, true);
+  addEventListener('resize', () => fermerListe(false));
+  // un même « ? » ouvre et ferme sa liste
+  function basculerListe(b, titre, options, retour) {
+    if (!pop.hidden && popBouton === b) fermerListe(false);
+    else ouvrirListe(b, titre, options, retour);
+  }
+
+  // tout est à refaire : nouveau solide, réponses masquées ou affichées
+  function remettre() {
+    Object.assign(eqm, { ions: [null, null], coefs: [1, 1], ok: false, trouvee: false, msg: '' });
+    Object.keys(formules).forEach(k => delete formules[k]);
+    fermerListe(false);
+  }
   $('masq').onclick = () => {
-    cache = !cache; vus.clear();
+    cache = !cache; remettre();
     $('masq').setAttribute('aria-pressed', String(cache));
     $('masq').textContent = cache ? 'Afficher les réponses' : 'Masquer les réponses';
     rendreEq(); rendreCalc();
   };
-  zone.addEventListener('click', e => {
-    const b = e.target.closest('[data-v]');
+
+  /* ---------- Équation écrite par la classe : contrôle des ions, des atomes et des charges ---------- */
+  const corps = x => String(x).split('^')[0];
+  const signe = n => (n > 0 ? '+' : MOINS) + Math.abs(n);
+  function verifierEq() {
+    const [a, b] = eqm.ions;
+    if (!a || !b) return { ok: false, msg: `Choisis les deux ions${NB}: touche chaque «${NB}?${NB}».` };
+    // les ions choisis sont-ils ceux du solide ?
+    const faux = [];
+    eqm.ions.forEach((x, k) => {
+      const bon = s.ions[k].x;
+      if (x === bon) return;
+      if (corps(x) === corps(bon)) faux.push(`${f(x)}${NB}: les atomes conviennent, mais pas la charge. Le solide ${f(s.F)} est électriquement neutre${NB}: les charges de ses cations compensent celles de ses anions.`);
+      else faux.push(`${f(x)} ne provient pas de ${f(s.F)}${NB}: ses atomes ne sont pas tous dans la formule du solide.`);
+    });
+    if (faux.length) return { ok: false, msg: faux.join('<br>') };
+    // conservation des atomes, élément par élément
+    const gauche = atomes(s.F), droite = {};
+    s.ions.forEach((i, k) => { const t = atomes(i.x); Object.keys(t).forEach(e => { droite[e] = (droite[e] || 0) + eqm.coefs[k] * t[e]; }); });
+    const diff = Object.keys(gauche).filter(e => gauche[e] !== droite[e]);
+    if (!diff.length) return { ok: true, msg: '' };
+    const q = s.ions.reduce((t, i, k) => t + eqm.coefs[k] * charge(i.x), 0);
+    return { ok: false, msg: `Les atomes ne se conservent pas${NB}: ` + diff.map(e => `${e}, ${gauche[e]} à gauche et ${droite[e]} à droite`).join(NB + '; ') +
+      `.<br>Charges à droite${NB}: ${s.ions.map((i, k) => `${eqm.coefs[k]} × (${signe(charge(i.x))})`).join(' + ')} = ${q === 0 ? '0' : signe(q)}${q ? ', au lieu de 0 pour le solide' : ''}.` };
+  }
+  $('eq').addEventListener('click', e => {
+    const b = e.target.closest('button');
     if (!b) return;
-    vus.add(b.dataset.v);
-    rendreEq(); rendreCalc();
+    if (b.dataset.ion != null) {
+      const k = +b.dataset.ion, liste = k ? ANIONS : CATIONS;
+      basculerListe(b, k ? 'Anion (ion négatif)' : 'Cation (ion positif)', liste.map(x => ({ v: x, h: f(x) })), v => {
+        eqm.ions[k] = v; eqm.msg = '';
+        rendreEq(); garderFocus($('eq'), `[data-ion="${k}"]`);
+      });
+    } else if (b.dataset.cf != null) {
+      const k = +b.dataset.cf, d = +b.dataset.d;
+      eqm.coefs[k] = Math.max(1, Math.min(4, eqm.coefs[k] + d)); eqm.msg = '';
+      rendreEq(); garderFocus($('eq'), `[data-cf="${k}"][data-d="${d}"]`);
+    } else if (b.dataset.e === 'verif') {
+      const r = verifierEq();
+      eqm.ok = r.ok; eqm.trouvee = r.ok; eqm.msg = r.msg;
+      rendreEq(); garderFocus($('eq'), '[data-e="verif"]');
+    } else if (b.dataset.e === 'rep') {
+      Object.assign(eqm, { ions: s.ions.map(i => i.x), coefs: s.ions.map(i => i.n), ok: true, trouvee: false, msg: '' });
+      rendreEq();
+    }
   });
 
   /* ---------- Équation en bas : équation, entités pour 1 unité, entités dissoutes ---------- */
   function rendreEq() {
     const coef = n => `<span class="ds-coef${n === 1 ? ' un' : ''}"${n === 1 ? ' title="Nombre stœchiométrique 1 : on ne l\'écrit pas d\'habitude"' : ''}>${n}</span>`;
+    const ecrire = cache && !eqm.ok;                     // la classe écrit l'équation
     const ion = k => {
-      const i = s.ions[k], v = voir('p' + k);
+      const i = s.ions[k];
+      if (ecrire) {
+        const x = eqm.ions[k], n = eqm.coefs[k];
+        return {
+          eq: `<span class="ds-cf" role="group" aria-label="Nombre stœchiométrique ${k ? 'de l\'anion' : 'du cation'}">
+              <button type="button" data-cf="${k}" data-d="1" aria-label="Augmenter"${n >= 4 ? ' disabled' : ''}>▲</button><b>${n}</b>
+              <button type="button" data-cf="${k}" data-d="-1" aria-label="Diminuer"${n <= 1 ? ' disabled' : ''}>▼</button></span>
+            <button type="button" class="ds-q${x ? ' rempli' : ''}" data-ion="${k}" aria-label="Choisir ${k ? 'l\'anion' : 'le cation'}">${x ? f(x) : '?'}</button><span class="ds-esp">(aq)</span>`,
+          picto: '<span class="ds-cache">?</span>',
+          nb: '<span class="ds-cache">?</span>',
+        };
+      }
       return {
-        eq: v ? `${coef(i.n)}<span class="ds-esp">${f(i.x)}(aq)</span>` : q('p' + k),
-        picto: v ? pictoSVG(Array(i.n).fill(i.x), .62, false) : '<span class="ds-cache">?</span>',
-        nb: v ? `<span><b>${faites * i.n}</b>${NB}${f(i.x)}${i.n > 1 && faites ? `<small> = ${i.n} × ${faites}</small>` : ''}</span>` : '<span class="ds-cache">?</span>',
+        eq: `${coef(i.n)}<span class="ds-esp">${f(i.x)}(aq)</span>`,
+        picto: pictoSVG(Array(i.n).fill(i.x), .62, false),
+        nb: `<span><b>${faites * i.n}</b>${NB}${f(i.x)}${i.n > 1 && faites ? `<small> = ${i.n} × ${faites}</small>` : ''}</span>`,
       };
     };
     const a = ion(0), b = ion(1);
     $('eq').innerHTML = `<div class="ds-eq-g">
       <span class="ds-eq-lab">Équation</span>
-      <span class="ds-eq-c"><span class="ds-esp">${f(s.F)}(s)</span></span><span class="ds-fl"><small>eau</small>→</span>
+      <span class="ds-eq-c"><span class="ds-esp">${f(s.F)}(s)</span></span>${FLECHE}
       <span class="ds-eq-c">${a.eq}</span><span class="ds-plus">+</span><span class="ds-eq-c">${b.eq}</span>
       <span class="ds-eq-lab">Pour 1 <span class="ds-nt">${f(s.F)}</span></span>
       <span class="ds-eq-c">${pictoSVG(sequenceUnite(s), .62, true)}</span><span class="ds-fl ds-fl-p">→</span>
@@ -467,7 +581,11 @@
       <span class="ds-eq-lab">Dissous</span>
       <span class="ds-eq-c ds-eq-nb"><span><b>${faites}</b>${NB}${f(s.F)}</span></span><span class="ds-fl ds-fl-p">→</span>
       <span class="ds-eq-c ds-eq-nb">${a.nb}</span><span class="ds-plus">+</span><span class="ds-eq-c ds-eq-nb">${b.nb}</span>
-    </div>`;
+    </div>${ecrire ? `<div class="ds-eq-v">
+      <button type="button" class="btn-primary" data-e="verif">Vérifier l'équation</button>
+      <button type="button" class="btn-small" data-e="rep">Afficher la réponse</button>
+      <p class="ds-eq-msg" aria-live="polite">${eqm.msg || 'Choisis les ions (touche les «' + NB + '?' + NB + '»), puis règle les nombres stœchiométriques avec ▲ et ▼.'}</p></div>`
+      : cache && eqm.trouvee ? `<p class="ds-eq-msg ok" aria-live="polite">Équation juste${NB}: les atomes et les charges se conservent.</p>` : ''}`;
   }
 
   /* ---------- Calculs : à partir de c, de m et V, ou de la concentration d'un ion ---------- */
@@ -477,16 +595,31 @@
       <span class="ds-pas-val"><b>${valeur}</b>${NB}${unite}</span>
       <button type="button" data-g="${cle}" data-d="1" aria-label="Augmenter">+</button></div>`;
   }
+  // formule à choisir dans une liste (réponses masquées) ; diag : explication d'un mauvais choix
+  let listes = {};
+  function choix(cle, titre, options, juste, diag) {
+    listes[cle] = { titre, options };
+    const v = formules[cle], o = options.find(x => x.v === v);
+    if (v === juste) return { ok: true, html: o.h, msg: '' };
+    return {
+      ok: false, msg: v ? diag(v) : '',
+      html: `<button type="button" class="ds-q${o ? ' faux' : ''}" data-f="${cle}" aria-label="Choisir la formule">${o ? o.h : '?'}</button>`,
+    };
+  }
   function rendreCalc() {
     const cF = `c<sub>${f(s.F)}</sub>`, crochet = i => `[${f(i.x)}]`;
     const modes = [['c', cF], ['mV', 'm et V']].concat(s.ions.map((i, k) => ['i' + k, crochet(i)]));
     if (!modes.some(m => m[0] === donnee.mode)) donnee.mode = 'c';
     $('modes').innerHTML = modes.map(([id, nom]) => `<button type="button" data-m="${id}" aria-pressed="${donnee.mode === id}">${nom}</button>`).join('');
+    listes = {};
     const L = [];
-    let c, chiffres = 2, html;
+    let c, chiffres = 2, html, cTrouve = true, tout = true;
     // nombre stœchiométrique mis en valeur, comme dans l'équation
     const nb = i => `<span class="ds-coef${i.n === 1 ? ' un' : ''}">${i.n}</span>`;
-    const res = (cle, v) => (voir(cle) ? `<span class="c">${v}${NB}mol/L</span>` : q(cle));
+    const res = v => `<span class="c">${v}${NB}mol/L</span>`;
+    const diag = m => `> <span class="ds-diag">${m}</span>`;
+    // question posée sur l'équation : un seul solide libère combien de ces ions ?
+    const combien = i => `Regarde l'équation${NB}: un seul ${f(s.F)} libère combien d'ions ${f(i.x)}${NB}?`;
     if (donnee.mode === 'c') {
       c = C_VALS[donnee.c];
       html = pas('c', `${cF} =`, cs(c, 2), 'mol/L');
@@ -496,33 +629,66 @@
       c = +(m / (s.M * Vl)).toPrecision(3);
       html = pas('m', 'm =', fmt(m, m >= 10 ? 1 : 2), 'g') + pas('V', 'V =', fmt(V, 1), 'mL') +
         `<p class="ds-petit">M<sub>${f(s.F)}</sub> = ${detailM(s.F)} = ${fmt(s.M, 1)}${NB}g/mol</p>`;
-      L.push(`${cF} = ${fr(`n<sub>${f(s.F)}</sub>`, 'V<sub>solution</sub>')} = ${fr('m', 'M × V')}`,
-        `= ${fr(fmt(m, m >= 10 ? 1 : 2), `${fmt(s.M, 1)} × ${fmt(Vl, 4)}`)}`, `≈ ${res('c', cs(c, 3))}`,
+      const ch = cache && choix('mV', `Formule de ${cF}`, [
+        { v: 'mMV', h: fr('m', 'M × V') }, { v: 'mV', h: fr('m', 'V') }, { v: 'mxM', h: fr('m × M', 'V') }, { v: 'Mm', h: fr('M', 'm × V') },
+      ], 'mMV', v => (v === 'mV'
+        ? `${fr('m', 'V')} s'exprime en g/L${NB}: ce n'est pas une concentration en mol/L. Exprime d'abord la quantité de matière n<sub>${f(s.F)}</sub> à partir de m et de M.`
+        : v === 'mxM' ? `Unités${NB}: g × g/mol / L ne donne pas des mol/L. Exprime d'abord la quantité de matière n<sub>${f(s.F)}</sub> à partir de m et de M.`
+          : `Formule renversée${NB}: exprime d'abord la quantité de matière n<sub>${f(s.F)}</sub> à partir de m et de M, puis divise par le volume.`));
+      if (ch && !ch.ok) {
+        cTrouve = tout = false;
+        L.push(`${cF} = ${ch.html}`, ch.msg && diag(ch.msg));
+      } else L.push(`${cF} = ${fr(`n<sub>${f(s.F)}</sub>`, 'V<sub>solution</sub>')} = ${fr('m', 'M × V')}`,
+        `= ${fr(fmt(m, m >= 10 ? 1 : 2), `${fmt(s.M, 1)} × ${fmt(Vl, 4)}`)}`, `≈ ${res(cs(c, 3))}`,
         `> V = ${fmt(V, 1)}${NB}mL = ${fmt(Vl, 4)}${NB}L (le volume en litres).`);
     } else {
       const k = +donnee.mode[1], i = s.ions[k], v = C_VALS[donnee.ion];
       c = +(v / i.n).toPrecision(2);
       html = pas('ion', `${crochet(i)} =`, cs(v, 2), 'mol/L');
-      L.push(`${crochet(i)} = ${nb(i)} × ${cF}`);
-      if (i.n > 1) L.push(`⟺ ${cF} = ${fr(crochet(i), i.n)}`, `= ${fr(cs(v, 2), i.n)}`, `= ${res('c', cs(c, 2))}`);
-      else L.push(`⟺ ${cF} = ${crochet(i)}`, `= ${res('c', cs(c, 2))}`);
+      const ch = cache && choix('i' + k, `Formule de ${cF}`, [
+        { v: '1', h: crochet(i) }, { v: '2', h: `2 × ${crochet(i)}` }, { v: '3', h: `3 × ${crochet(i)}` },
+        { v: '/2', h: fr(crochet(i), 2) }, { v: '/3', h: fr(crochet(i), 3) },
+      ], i.n === 1 ? '1' : '/' + i.n, x => (x === '2' || x === '3'
+        ? `Il y a au moins autant d'ions ${f(i.x)} que de ${f(s.F)} dissous${NB}: ${cF} ne peut pas être plus grand que ${crochet(i)}.`
+        : combien(i)));
+      if (ch && !ch.ok) {
+        cTrouve = tout = false;
+        L.push(`${cF} = ${ch.html}`, ch.msg && diag(ch.msg));
+      } else {
+        L.push(`${crochet(i)} = ${nb(i)} × ${cF}`);
+        if (i.n > 1) L.push(`⟺ ${cF} = ${fr(crochet(i), i.n)}`, `= ${fr(cs(v, 2), i.n)}`, `= ${res(cs(c, 2))}`);
+        else L.push(`⟺ ${cF} = ${crochet(i)}`, `= ${res(cs(c, 2))}`);
+      }
     }
     $('donnees').innerHTML = html;
     // concentration de chaque ion : [ion] = nombre stœchiométrique × c
     s.ions.forEach((i, k) => {
       if (donnee.mode === 'i' + k) return;
-      L.push(`${crochet(i)} = ${nb(i)} × ${cF}`, `= ${i.n} × ${cs(c, chiffres)} = ${res('i' + k, cs(i.n * c, chiffres))}`);
+      const ch = cache && choix(donnee.mode + ':i' + k, `Formule de ${crochet(i)}`, [
+        { v: '1', h: cF }, { v: '2', h: `2 × ${cF}` }, { v: '3', h: `3 × ${cF}` }, { v: '/2', h: fr(cF, 2) }, { v: '/3', h: fr(cF, 3) },
+      ], String(i.n), x => (x[0] === '/'
+        ? `Il y a au moins autant d'ions ${f(i.x)} que de ${f(s.F)} dissous${NB}: ${crochet(i)} ne peut pas être plus petit que ${cF}.`
+        : combien(i)));
+      if (ch && !ch.ok) {
+        tout = false;
+        L.push(`${crochet(i)} = ${ch.html}`, ch.msg && diag(ch.msg));
+      } else {
+        L.push(`${crochet(i)} = ${nb(i)} × ${cF}`);
+        // le calcul numérique se fait dès que la formule et la valeur de c sont connues
+        if (cTrouve) L.push(`= ${i.n} × ${cs(c, chiffres)} = ${res(cs(i.n * c, chiffres))}`);
+      }
     });
     // le lien avec l'animation : dans 1 L, des moles d'entités
-    if (s.ions.every((i, k) => voir('i' + k) || donnee.mode === 'i' + k) && (donnee.mode === 'c' || voir('c')))
+    if (tout)
       L.push(`> Dans 1${NB}L de solution${NB}: ${cs(c, chiffres)}${NB}mol de ${f(s.F)} dissous libèrent ${s.ions.map(i => `${cs(i.n * c, chiffres)}${NB}mol d'ions ${f(i.x)}`).join(' et ')}.`);
     $('calcul').innerHTML = demo(L);
-    // le piège : nombre d'entités et masse
-    const plus = s.ions.find(i => i.n > 1), total = s.ions.reduce((t, i) => t + i.n, 0);
+    // à retenir : un seul solide libère tous ses ions (caché quand la classe cherche les formules)
+    const plus = s.ions.find(i => i.n > 1);
     const libere = s.ions.map(i => `${i.n} ${pluriel(i.n, 'ion')} ${f(i.x)}`).join(' et ');
+    $('piege').hidden = cache;
     $('piege').innerHTML = plus
-      ? `<p><b class="cle-titre">Attention.</b> <b>Un seul</b> ${f(s.F)} libère ${libere} : il ne faut pas ${total} ${f(s.F)}. Les nombres de l'équation comptent des <b>entités</b> (ou des moles), pas des grammes : il y a ${plus.n} fois plus d'ions ${f(plus.x)} que de ${f(s.F)} dissous, donc ${crochet(plus)} = ${plus.n} × ${cF}.</p>`
-      : `<p><b class="cle-titre">À remarquer.</b> Un seul ${f(s.F)} libère ${libere} : les deux ions ont la même concentration que le soluté apporté.</p>`;
+      ? `<p><b class="cle-titre">Attention.</b> <b>Un seul</b> ${f(s.F)} libère ${libere}${NB}: les nombres de l'équation comptent des <b>entités</b> (ou des moles). Il y a ${plus.n} fois plus d'ions ${f(plus.x)} que de ${f(s.F)} dissous, donc ${crochet(plus)} = ${plus.n} × ${cF}.</p>`
+      : `<p><b class="cle-titre">À remarquer.</b> Un seul ${f(s.F)} libère ${libere}${NB}: les deux ions ont la même concentration que le soluté apporté.</p>`;
   }
   $('modes').addEventListener('click', e => {
     const b = e.target.closest('[data-m]');
@@ -536,9 +702,18 @@
     if (!b) return;
     const g = b.dataset.g, d = b.dataset.d, liste = g === 'm' ? M_VALS : g === 'V' ? V_VALS : C_VALS;
     donnee[g] = Math.max(0, Math.min(liste.length - 1, donnee[g] + (+d)));
-    vus.clear();                                       // nouvelles valeurs : les réponses se masquent de nouveau
-    rendreCalc();
+    rendreCalc();                                      // les formules trouvées restent, les calculs suivent
     garderFocus($('donnees'), `[data-g="${g}"][data-d="${d}"]`);
+  });
+  // « ? » d'une formule : liste des formules possibles
+  $('calcul').addEventListener('click', e => {
+    const b = e.target.closest('[data-f]');
+    if (!b) return;
+    const cle = b.dataset.f, l = listes[cle];
+    basculerListe(b, l.titre, l.options, v => {
+      formules[cle] = v;
+      rendreCalc(); garderFocus($('calcul'), `[data-f="${cle}"]`);
+    });
   });
   // le bouton reconstruit reprend le focus (réglage au clavier)
   function garderFocus(z, sel) {
@@ -552,15 +727,14 @@
     const ionsDe = i => `${i.n} ${pluriel(i.n, 'ion')} ${f(i.x)}`;
     const nmol = i => (i.n > 1 ? `${i.n} n` : 'n');
     const charges = s.ions.map(i => `${i.n} × (${charge(i.x) > 0 ? '+' : MOINS}${Math.abs(charge(i.x))})`).join(' + ');
-    const total = s.ions.reduce((t, i) => t + i.n, 0);
     zone.querySelector('[data-s="bilan"]').innerHTML = `
-      <div class="cle"><p><b class="cle-titre">1. Le solide ionique.</b> C'est un empilement régulier d'ions positifs (cations) et d'ions négatifs (anions), immobiles. La formule donne leurs proportions, celles qui rendent le solide électriquement neutre : ${f(s.F)} contient ${ionsDe(A)} pour ${ionsDe(B)}.</p></div>
-      <div class="cle"><p><b class="cle-titre">2. La dissolution.</b> Dans l'eau, le solide se défait : ses ions se séparent les uns des autres et se dispersent dans toute la solution, où ils s'agitent sans cesse. Ce sont des ions en solution aqueuse, notés (aq). La solution ne contient plus de ${f(s.F)}, seulement des ions ${f(A.x)} et ${f(B.x)}.</p></div>
-      <div class="cle"><p><b class="cle-titre">3. L'équation de dissolution.</b> À gauche le solide (s), à droite les ions (aq). L'eau n'est pas un réactif : on peut l'écrire au-dessus de la flèche. Les atomes et les charges électriques se conservent.</p>
+      <div class="cle"><p><b class="cle-titre">1. Le solide ionique.</b> C'est un empilement régulier d'ions positifs (cations) et d'ions négatifs (anions). La formule donne leurs proportions, celles qui rendent le solide électriquement neutre : ${f(s.F)} contient ${ionsDe(A)} pour ${ionsDe(B)}.</p></div>
+      <div class="cle"><p><b class="cle-titre">2. La dissolution.</b> Dans l'eau, le solide se défait : ses ions se séparent les uns des autres et se dispersent dans toute la solution. Ce sont des ions en solution aqueuse, notés (aq). La solution ne contient plus de ${f(s.F)}, seulement des ions ${f(A.x)} et ${f(B.x)}.</p></div>
+      <div class="cle"><p><b class="cle-titre">3. L'équation de dissolution.</b> À gauche le solide (s), à droite les ions (aq). L'eau n'est pas un réactif : on l'écrit au-dessus de la flèche. Les atomes et les charges électriques se conservent.</p>
         <p class="ds-formule">${equation(s)}</p>
         <p>Charges${NB}: ${charges} = 0.</p>
         ${s.ions.filter(i => i.n > 1).map(i => `<p>Les ${i.n} ions ${f(i.x)} s'écrivent avec le nombre ${i.n} <b>devant</b> l'ion : ${i.n} ${f(i.x)}, jamais ${f(malForme(i))}.</p>`).join('')}</div>
-      <div class="cle"><p><b class="cle-titre">4. Les nombres de l'équation comptent des entités, pas des masses.</b> Un seul ${f(s.F)} qui se dissout libère ${ionsDe(A)} et ${ionsDe(B)}.${s.ions.some(i => i.n > 1) ? ` Il ne faut donc pas ${total} ${f(s.F)} pour obtenir ces ${total} ions : la formule ${f(s.F)} les contient déjà tous.` : ''} À l'échelle des moles : n mol de ${f(s.F)} dissous libèrent ${nmol(A)} mol d'ions ${f(A.x)} et ${nmol(B)} mol d'ions ${f(B.x)}.</p></div>
+      <div class="cle"><p><b class="cle-titre">4. Les nombres de l'équation comptent des entités.</b> Un seul ${f(s.F)} qui se dissout libère ${ionsDe(A)} et ${ionsDe(B)}. À l'échelle des moles : n mol de ${f(s.F)} dissous libèrent ${nmol(A)} mol d'ions ${f(A.x)} et ${nmol(B)} mol d'ions ${f(B.x)}.</p></div>
       <div class="cle"><p><b class="cle-titre">5. Concentration en soluté apporté.</b> C'est la quantité de ${f(s.F)} dissoute par litre de solution (V en L) :</p>
         ${demo([`${cF} = ${fr(`n<sub>${f(s.F)}</sub>`, 'V<sub>solution</sub>')} = ${fr('m', 'M × V<sub>solution</sub>')}`])}
         <p>Le solide n'existe plus dans la solution : on écrit ${cF}, jamais [${f(s.F)}].</p></div>
@@ -580,7 +754,7 @@
   function choisir(F) {
     s = trouver(F);
     $('sel').value = s.F;
-    lecture = false; vus.clear();
+    lecture = false; remettre();
     preparer(); rendreEq(); rendreCalc(); rendreBilan(); boutons(); annoncer();
   }
   $('sel').onchange = () => choisir($('sel').value);
