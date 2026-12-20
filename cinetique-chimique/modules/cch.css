@@ -706,3 +706,20 @@ sub, sup { font-size: .7em; line-height: 0; }
 @media (min-width: 900px) {
   html.projection .cch-ch-leg { font-size: 1rem; }
 }
+
+/* ---------- Atelier « dessiner les flèches courbes » (module 4) : zone de gauche ---------- */
+/* menu déroulant des mécanismes au-dessus de l'acte ; caractères plus grands dans la bande */
+.cch-mc .cch-sim-bande { display: flex; flex-direction: column; gap: 6px; font-size: 1.05rem; }
+.cch-mc .cch-bande { font-size: 1.05rem; }
+.cch-mc .cch-sim-msg-in { font-size: 1rem; }
+.cch-mc-sel { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-weight: 700; color: var(--ink-2); }
+.cch-mc-sel select { font: 600 16px var(--font-sans); min-height: 42px; padding: 4px 8px; border: none; border-radius: 12px;
+  box-shadow: inset 0 0 0 1.5px var(--paper-3); background: var(--sheet); color: var(--ink); max-width: 100%; cursor: pointer;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.cch-mc-sel select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 899px) {
+  .cch-mc .cch-sim-bande, .cch-mc .cch-bande, .cch-mc .cch-sim-msg-in { font-size: .9rem; }
+  .cch-mc-sel { gap: 6px; }
+  .cch-mc-sel > span { display: none; }
+  .cch-mc-sel select { min-height: 38px; width: 100%; }
+}

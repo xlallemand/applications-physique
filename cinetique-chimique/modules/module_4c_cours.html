@@ -31,6 +31,7 @@
 /* ============================================================
    Cours 4c : sites donneurs et accepteurs (outil A « départ puis arrivée »).
    1. Liaison polarisée : écart d'électronégativité > 0,4, δ− sur l'atome le plus électronégatif ;
+      C et H d'électronégativités voisines, O, N et halogènes plus électronégatifs (sans valeurs) ;
       « À toi » : placer δ+ / δ− et la flèche (SN1 étape 1 ou ex. 25 étape 1).
    2. Sites donneurs (doublet non liant, liaison multiple, liaison polarisée) et accepteurs (charge +, δ+) ;
       notation « d » / « a » ; ex. 2 bis ; « À toi » : flèches et sites.
@@ -47,10 +48,10 @@ function etape1(c_) {
   c_.ajouter(carte, `<div class="cours-bloc">
       <div class="cle"><p>L'<b>électronégativité</b> χ d'un atome traduit sa capacité à attirer vers lui les électrons d'une liaison.</p>
         <p>Une liaison est <b>polarisée</b> si l'écart d'électronégativité entre ses deux atomes dépasse 0,4 environ : l'atome le plus électronégatif porte une charge partielle <b>δ−</b>, l'autre <b>δ+</b>.</p></div>
-      <p>Valeurs utiles : χ(H) = 2,2 ; χ(C) = 2,6 ; χ(N) = 3,0 ; χ(O) = 3,4 ; χ(Cl) = 3,2 ; χ(Br) = 3,0.</p>
+      <p>À retenir : <b>C et H ont à peu près la même électronégativité</b> ; <b>O, N et les halogènes</b> (Cl, Br, I…) sont <b>plus électronégatifs que C et H</b>.</p>
     </div>
     ${exemple(`<p>Liaison C–Cl du 2-chloro-2-méthylpropane.</p>
-      ${demo(['écart : 3,16 − 2,55 = 0,61 > 0,4 : la liaison est polarisée.', `Cl est plus électronégatif : ${c('C<sup>δ+</sup>–Cl<sup>δ−</sup>')}.`, '> la liaison C–H (2,20 et 2,55 : écart 0,35) n\'est pas polarisée.'])}
+      ${demo(['> Cl est un halogène, plus électronégatif que C :', 'la liaison C–Cl est polarisée ;', `${c('C<sup>δ+</sup>–Cl<sup>δ−</sup>')}`, '> C et H ont à peu près la même électronégativité :', 'la liaison C–H n\'est pas polarisée.'])}
       ${CCH.dessinActe('sn1a', { deltas: 'donnes' })}`)}`);
   const id = hasard(['sn1a', 'ex25a']);
   c_.aToi(carte, [

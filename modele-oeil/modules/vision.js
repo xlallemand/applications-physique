@@ -299,10 +299,9 @@
         texte([xo, -3], 'A', 'mo-vis-nom');
         texte([xo, 8.6], `objet ${texteDist(D)}`, 'mo-vis-txt');
       } else {
-        // projection (assets/projection.js) : textes plus gros, placés sous l'axe pour ne pas toucher « cornée »
-        const yInf = window.PROJ && PROJ.k() > 1 ? -10.4 : 13.2;
-        texte([xGauche, yInf], 'objet A à l\'infini :', 'mo-vis-txt', 'start');
-        texte([xGauche, yInf - (yInf < 0 ? 2.8 : 1.8)], 'rayons parallèles', 'mo-vis-txt', 'start');
+        // texte au-dessus du faisceau, en quatre lignes courtes : il ne touche ni « cornée »
+        // ni les lunettes et leur vergence (écrite sous l'axe)
+        ['parallèles', 'rayons', 'à l\'infini :', 'objet A'].forEach((t, i) => texte([xGauche, 3.6 + 2.8 * i], t, 'mo-vis-txt', 'start'));
       }
 
       // noms des parties de l'œil

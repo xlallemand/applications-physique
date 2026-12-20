@@ -33,7 +33,7 @@
       exemple : [I₂](t) de l'ex. 16 (t½ = 45 s) ; « À toi » : lire t½ sur la courbe d'un produit.
    2. Sur un réactif : la moitié du chemin entre la valeur initiale et la valeur finale ([R]₀ / 2 si R est
       limitant) ; exemple : [N₂O₅](t) de l'ex. 12 (t½ = 20 min) ; « À toi » : réactif en excès (valeur
-      finale non nulle), lire t½.
+      finale non nulle), lire t½ ; « coucher de Soleil » : équation, n(S) et n(S₂O₃²⁻) donnent le même t½.
    ============================================================ */
 const { exemple, hasard } = COURS;
 const { fr, o, demo, fmt, cs, T12, COUL, ENCRE2 } = CCH;
@@ -87,6 +87,21 @@ function etape1(c_) {
   return carte;
 }
 
+/* « coucher de Soleil » : n(S₂O₃²⁻) de 6 à 0 mmol (limitant) et n(S) de 0 à 8 mmol (x_max = 2 mmol) ;
+   la moitié de chaque chemin (3 mmol et 4 mmol) est atteinte à la même date t½ = 2 min */
+function deuxCourbes() {
+  const k = Math.LN2 / 2, e = t => Math.exp(-k * t);
+  return CCH.fig(W => CCH.graphe(W, { x: [0, 10, 1, 't (min)'], y: [0, 9, 1, 'n (mmol)'], ratio: .58, largeur: 520,
+    courbes: [{ f: t => 6 * e(t), coul: COUL.R }, { f: t => 8 * (1 - e(t)), coul: COUL.P }],
+    traits: [{ x1: 0, y1: 8, x2: 10, y2: 8, coul: CCH.ENCRE, tirets: true, ep: 1.3 },
+      { x1: 0, y1: 3, x2: 2, y2: 3, coul: COUL.repere, tirets: true, ep: 1.4 }, { x1: 0, y1: 4, x2: 2, y2: 4, coul: COUL.repere, tirets: true, ep: 1.4 },
+      { x1: 2, y1: 4, x2: 2, y2: 0, coul: COUL.repere, tirets: true, ep: 1.4 }],
+    points: [{ x: 2, y: 3, coul: COUL.repere }, { x: 2, y: 4, coul: COUL.repere }],
+    textes: [{ x: 6, y: 8 * (1 - e(6)), t: 'n(S)', coul: COUL.P, dy: -10 }, { x: 6, y: 6 * e(6), t: 'n(S_2O_3^2−)', coul: COUL.R, dy: -8 },
+      { x: 2, y: 0, t: 't<tspan font-size="9" dy="3">1/2</tspan>', a: 'middle', dy: -6, dx: 14, coul: COUL.repere }],
+    aria: 'Réaction du coucher de Soleil : n(S2O3 2−) décroît de 6 à 0 mmol, n(S) croît de 0 à 8 mmol ; la moitié de chaque chemin, 3 mmol et 4 mmol, est atteinte à la même date t1/2 = 2 min' }));
+}
+
 /* ---------- 2. Sur un réactif ---------- */
 function etape2(c_) {
   const carte = c_.carte('2. Sur la courbe d\'un réactif');
@@ -95,7 +110,10 @@ function etape2(c_) {
       <div class="cle"><p>La concentration d'un réactif <b>diminue</b>. À ${T12}, il a parcouru la moitié du chemin entre sa valeur initiale et sa valeur finale.</p>
         <p>Si le réactif est <b>limitant</b> (valeur finale nulle) : à ${T12}, il en reste la moitié, [R] = [R]<sub>0</sub> / 2.</p>
         <p>S'il est <b>en excès</b> : à ${T12}, [R] = ([R]<sub>0</sub> + [R]<sub>f</sub>) / 2.</p></div>
-      <p>Sur toutes les courbes d'une même transformation (produits et réactifs), on lit le même ${T12}. Par exemple, dans la réaction du « coucher de Soleil », n(S) croît et n(S<sub>2</sub>O<sub>3</sub><sup>2−</sup>) décroît : les deux courbes donnent le même ${T12}.</p>
+      <p>Sur toutes les courbes d'une même transformation (produits et réactifs), on lit le même ${T12}. Par exemple, dans la réaction du « coucher de Soleil » :</p>
+      ${demo([`${c('3 S<sub>2</sub>O<sub>3</sub><sup>2−</sup> + 2 H<sub>3</sub>O<sup>+</sup> → 2 SO<sub>4</sub><sup>2−</sup> + 4 S + 3 H<sub>2</sub>O')}`])}
+      <p>n(S) croît et n(S<sub>2</sub>O<sub>3</sub><sup>2−</sup>) décroît : les deux courbes donnent le même ${T12}.</p>
+      ${deuxCourbes()}
     </div>
     ${exemple(`<p>Ex. 12 : décomposition du pentaoxyde de diazote (il disparaît entièrement).</p>
       ${graphe({ x: ex.x, y: ex.y, nx: `t (${ex.ut})`, ny: ex.grandeur, sous: ex.sous, f: CCH.fonctionCourbe(ex), pts: ex.pts, coul: COUL.R, construction: [0, 125, 20], aria: 'Concentration de N2O5 en fonction du temps, de 250 à 0 mmol/L ; moitié 125 mmol/L atteinte à 20 min' })}
