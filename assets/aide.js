@@ -3,7 +3,7 @@
    (bouton « Aide » du bandeau d'accueil, au-dessus de
    « Enregistrer ma progression »)
 
-   Reprend les explications du README : accès aux cours, sauvegarde
+   Reprend (à l'infinitif) les explications du README : accès aux cours, sauvegarde
    de la progression, révisions, applications pour smartphone.
    Illustrations seulement quand elles aident : schéma de la
    sauvegarde, boîte de révision, icônes des applications mobiles.
@@ -54,16 +54,16 @@
       '<section class="aide-partie">' +
         '<h3>Trouver ses cours</h3>' +
         '<ul class="prog-liste">' +
-          '<li><b>Choisis ta classe</b> dans les onglets : tes chapitres s\'affichent dans l\'ordre du cours, avec ton avancement.</li>' +
-          '<li><b>Toutes les applications</b> : cherche une notion, trie par domaine, niveau ou type (cours, simulateur, fiche…).</li>' +
-          '<li>Chaque cours avance par notions courtes : une notion, un exemple, puis « À toi » pour vérifier que tu as compris. Séries de questions notées sur 20, fiches récapitulatives et exercices en fin de chapitre.</li>' +
+          '<li><b>Choisir sa classe</b> dans les onglets : les chapitres s\'affichent dans l\'ordre du cours, avec l\'avancement.</li>' +
+          '<li><b>Toutes les applications</b> : chercher une notion, trier par domaine, niveau ou type (cours, simulateur, fiche…).</li>' +
+          '<li>Chaque cours avance par notions courtes : une notion, un exemple, puis « À toi » pour vérifier que la notion est comprise. Séries de questions notées sur 20, fiches récapitulatives et exercices en fin de chapitre.</li>' +
           '<li>Pas de compte ni d\'inscription. Tout marche sur ordinateur, tablette ou téléphone, à la souris comme au doigt.</li>' +
         '</ul>' +
       '</section>' +
 
       // ----- sauvegarde
       '<section class="aide-partie">' +
-        '<h3>Sauvegarde de ta progression</h3>' +
+        '<h3>Sauvegarde de la progression</h3>' +
         // schéma : navigateur → fichier → autre appareil
         '<div class="aide-flux" role="img" aria-label="La progression est gardée dans le navigateur ; un fichier permet de la reprendre sur un autre appareil">' +
           '<div class="aide-etape">' + ICONES.navigateur + '<span><b>Ce navigateur</b><small>sauvegarde automatique</small></span></div>' +
@@ -73,18 +73,18 @@
           '<div class="aide-etape">' + ICONES.appareils + '<span><b>Un autre appareil</b><small>ou un autre navigateur</small></span></div>' +
         '</div>' +
         '<ul class="prog-liste">' +
-          '<li><b>Automatique, dans le navigateur</b> : ta progression est enregistrée au fur et à mesure, sur l\'appareil que tu utilises. Elle y reste tant que le navigateur n\'efface pas les données du site.</li>' +
-          '<li>Elle est perdue si tu effaces les données de navigation, si tu travailles en navigation privée, ou si le navigateur fait le ménage tout seul (Safari efface un site que tu n\'as pas ouvert depuis une semaine). Elle n\'existe pas non plus dans un autre navigateur ou sur un autre appareil.</li>' +
-          '<li><b>Dans un fichier</b> : pour changer d\'appareil ou pour garder une sauvegarde sûre, touche « Enregistrer ma progression ». Tu obtiens un fichier <code>progression-physique-chimie-AAAA-MM-JJ.html</code> à garder (clé USB, cloud, mail…).</li>' +
-          '<li><b>Pour reprendre</b> : ouvre ce fichier avec un navigateur. Il ouvre le site et ajoute la progression enregistrée à celle déjà présente : ton meilleur résultat est toujours gardé. En secours : « Reprendre depuis un fichier ».</li>' +
-          '<li>Rien n\'est envoyé sur un serveur : tout reste dans ton navigateur ou dans ton fichier.</li>' +
+          '<li><b>Automatique, dans le navigateur</b> : la progression est enregistrée au fur et à mesure, sur l\'appareil utilisé. Elle y reste tant que le navigateur n\'efface pas les données du site.</li>' +
+          '<li>Elle est perdue en cas d\'effacement des données de navigation, en navigation privée, ou si le navigateur fait le ménage tout seul (Safari efface un site non ouvert depuis une semaine). Elle n\'existe pas non plus dans un autre navigateur ou sur un autre appareil.</li>' +
+          '<li><b>Dans un fichier</b> : pour changer d\'appareil ou pour garder une sauvegarde sûre, toucher « Enregistrer ma progression ». On obtient un fichier <code>progression-physique-chimie-AAAA-MM-JJ.html</code> à garder (clé USB, cloud, mail…).</li>' +
+          '<li><b>Pour reprendre</b> : ouvrir ce fichier avec un navigateur. Il ouvre le site et ajoute la progression enregistrée à celle déjà présente : le meilleur résultat est toujours gardé. En secours : « Reprendre depuis un fichier ».</li>' +
+          '<li>Rien n\'est envoyé sur un serveur : tout reste dans le navigateur ou dans le fichier.</li>' +
         '</ul>' +
       '</section>' +
 
       // ----- révisions
       '<section class="aide-partie">' +
         '<h3>Révisions</h3>' +
-        '<p>À la fin d\'un cours, range ses flashcards dans ta boîte de révision. Chaque carte revient après le délai de sa case :</p>' +
+        '<p>À la fin d\'un cours, ranger ses flashcards dans la boîte de révision. Chaque carte revient après le délai de sa case :</p>' +
         '<ol class="aide-boite" aria-label="Les 7 cases de la boîte et leur délai">' + cases + '</ol>' +
         '<div class="aide-regles">' +
           '<span class="aide-sue">Je savais : la carte avance d\'une case et revient plus tard</span>' +
@@ -99,7 +99,7 @@
         '<div class="aide-applis">' + applis + '</div>' +
         '<ul class="prog-liste">' +
           '<li>Conçues pour le téléphone : travail par séances de 5 questions qui ciblent les compétences à renforcer.</li>' +
-          '<li>Installe-les sur ton écran d\'accueil (bouton « Installer l\'application », ou menu du navigateur, « Ajouter à l\'écran d\'accueil ») : elles marchent ensuite hors ligne.</li>' +
+          '<li>Les installer sur l\'écran d\'accueil (bouton « Installer l\'application », ou menu du navigateur, « Ajouter à l\'écran d\'accueil ») : elles marchent ensuite hors ligne.</li>' +
           '<li>Chacune garde sa progression et propose sa propre copie de secours dans un fichier.</li>' +
         '</ul>' +
       '</section>';
