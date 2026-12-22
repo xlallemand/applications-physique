@@ -200,3 +200,11 @@
   fill: none; stroke: currentColor; stroke-width: var(--rac-ep); stroke-linejoin: round; stroke-linecap: round; }
 .ln-racine-sous { align-self: baseline; border-top: var(--rac-ep) solid currentColor; padding: .12em .15em 0 .12em; }
 .ln-racine-lu { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Calculs une étape par ligne (LN.demo) ---------- */
+.ln-demo { margin: 6px 0; font-size: 1.05rem; line-height: 1.5; font-variant-numeric: tabular-nums; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.ln-demo p, .er-etape .ln-demo p, .cours-exemple .ln-demo p { margin: 0; padding: 3px 0; }
+.ln-demo p.ln-demo-suite { padding-left: 1.6em; }
+.ln-demo p.ln-demo-com { color: var(--ink-2); font-size: .95rem; padding-top: 7px; }
+.ln-demo .c { color: var(--accent-ink); font-weight: 800; }
+@media (max-width: 480px) { .ln-demo { font-size: 1rem; } .ln-demo p.ln-demo-suite { padding-left: 1.1em; } }

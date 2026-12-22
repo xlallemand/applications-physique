@@ -11,6 +11,7 @@
    LN.SF, LN.SFX, LN.NUL, LN.V(n, s)    écritures : Σ F⃗, Σ F⃗ext, 0⃗, nom de vecteur
    LN.CALC                              icône calculatrice (après l'unité d'un champ)
    LN.rac(x)                            racine carrée dessinée (avec sa barre)
+   LN.demo(lignes)                      calcul présenté une étape par ligne
    LN.n, LN.fmt, LN.moins, LN.brut, LN.res   données et résultats avec leurs chiffres significatifs
    LN.partieReciproque(o)               tracer la force réciproque F⃗B/A dans un quadrillage
    LN.PHRASES, LN.COURTES               les six façons d'utiliser le principe d'inertie
@@ -69,6 +70,32 @@
   const rac = x => '<span class="ln-racine"><span class="ln-racine-signe"><span class="ln-racine-lu">√</span>' +
     '<svg viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0,62 L2.6,55 L5.6,99 L10,0" vector-effect="non-scaling-stroke"/></svg></span>' +
     `<span class="ln-racine-sous">${x}</span></span>`;
+
+  /* Calcul présenté une étape par ligne : LN.demo('a = F / m = 4,0 / 2,0 = 2,0 N ; …') ou LN.demo([ligne, …]).
+     Chaque « = », « ≈ » ou « ⟺ » (hors parenthèses et hors balises) ouvre une ligne décalée, chaque « ; » une
+     nouvelle ligne ; une ligne commençant par « > » est un commentaire. */
+  function demo(lignes) {
+    const res = [];
+    (Array.isArray(lignes) ? lignes : [lignes]).forEach(l => {
+      if (l[0] === '>') { res.push(`<p class="ln-demo-com">${l.slice(1).trim()}</p>`); return; }
+      let bal = 0, par = 0, debut = true, ligne = '';      // debut : pas encore de signe sur cette ligne de calcul
+      const poser = () => { const t = ligne.trim(); if (t) res.push(`<p${/^[=≈⟺]/.test(t) ? ' class="ln-demo-suite"' : ''}>${t}</p>`); ligne = ''; };
+      l.split(/(<[^>]+>|&\w+;)/).forEach((m, i) => {
+        if (i % 2) { if (m[0] === '<' && !/\/>$/.test(m)) bal += m[1] === '/' ? -1 : 1; ligne += m; return; }
+        for (const s of m) {
+          if (s === '(') par++; else if (s === ')') par--;
+          if (!bal && !par) {
+            if (s === ';') { poser(); debut = true; continue; }
+            if (s === '⟺') { poser(); debut = true; }
+            else if (s === '=' || s === '≈') { if (debut) debut = false; else poser(); }
+          }
+          ligne += s;
+        }
+      });
+      poser();
+    });
+    return `<div class="ln-demo">${res.join('')}</div>`;
+  }
 
   /* Données et résultats avec leurs chiffres significatifs.
      n('8,0') : nombre utilisable dans les calculs, qui garde son écriture (n('4,0 × 10<sup>5</sup>', 4e5) si elle ne se lit pas) ;
@@ -235,5 +262,5 @@
       } };
   }
 
-  window.LN = { PLAN, CALC, rac, n, fmt: fmtN, moins, brut, inter, res, V, SF, SFX, NUL, PHRASES, COURTES, fl, nom, svg, txt, chrono, mur, terreLune, optsPhrases, choixPhrase, partieReciproque, ENCRE, ENCRE2, ENCRE3 };
+  window.LN = { PLAN, CALC, rac, demo, n, fmt: fmtN, moins, brut, inter, res, V, SF, SFX, NUL, PHRASES, COURTES, fl, nom, svg, txt, chrono, mur, terreLune, optsPhrases, choixPhrase, partieReciproque, ENCRE, ENCRE2, ENCRE3 };
 })();

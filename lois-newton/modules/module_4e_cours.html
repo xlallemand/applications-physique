@@ -38,7 +38,7 @@
    Valeurs vérifiées par un script.
    ============================================================ */
 const { hasard, exemple } = COURS;
-const { V, SFX, CALC, fl, nom, svg, txt, n, fmt, brut, res } = LN;
+const { V, SFX, CALC, demo, fl, nom, svg, txt, n, fmt, brut, res } = LN;
 const { cs, COUL } = BF;
 const MS2 = 'm·s<sup>−2</sup>';
 const rad = d => d * Math.PI / 180;
@@ -87,14 +87,14 @@ function etape1(c_) {
       ${AXES}
     </div>
     ${exemple(`<p>${V('F')} de valeur F = 10 N fait un angle α = 30° avec l'axe Ox :</p>
-      <p class="crs-calc">F<sub>x</sub> = 10 × cos 30° = <span class="c">8,7 N</span> ; F<sub>y</sub> = 10 × sin 30° = <span class="c">5,0 N</span></p>`)}`);
+      ${demo(`F<sub>x</sub> = 10 × cos 30° = <span class="c">8,7 N</span> ; F<sub>y</sub> = 10 × sin 30° = <span class="c">5,0 N</span>`)}`)}`);
   const v = hasard(VECTEURS.slice(1)), Fx = v[0] * Math.cos(rad(v[1])), Fy = v[0] * Math.sin(rad(v[1]));
   c_.aToi(carte, [{ titre: 'Projeter un vecteur', enonce: `<p>Une force ${V('F')} de valeur F = ${fmt(v[0])} N fait un angle α = ${v[1]}° avec l'axe Ox (vers le haut et la droite).</p>`,
     parties: [
       { type: 'nombre', q: 'a) Calcule sa coordonnée sur l\'axe Ox (2 chiffres significatifs).', label: 'F<sub>x</sub> =', valeur: Fx, affiche: brut(Fx, 2), rel: .03, unite: 'N' + CALC,
-        diag: x => (Math.abs(x - Fy) < .02 * Fy ? 'Tu as pris le sinus : sur l\'axe de l\'angle, c\'est le <b>cosinus</b>.' : 'F<sub>x</sub> = F × cos α (calculatrice en degrés).'), solution: `<p class="crs-calc">F<sub>x</sub> = ${fmt(v[0])} × cos ${v[1]}° = ${res(Fx, 2, 'N')}</p>` },
+        diag: x => (Math.abs(x - Fy) < .02 * Fy ? 'Tu as pris le sinus : sur l\'axe de l\'angle, c\'est le <b>cosinus</b>.' : 'F<sub>x</sub> = F × cos α (calculatrice en degrés).'), solution: `${demo(`F<sub>x</sub> = ${fmt(v[0])} × cos ${v[1]}° = ${res(Fx, 2, 'N')}`)}` },
       { type: 'nombre', q: 'b) Calcule sa coordonnée sur l\'axe Oy.', label: 'F<sub>y</sub> =', valeur: Fy, affiche: brut(Fy, 2), rel: .03, unite: 'N' + CALC,
-        diag: x => (Math.abs(x - Fx) < .02 * Fx ? 'Sur l\'axe Oy, c\'est le <b>sinus</b> de l\'angle avec Ox.' : 'F<sub>y</sub> = F × sin α.'), solution: `<p class="crs-calc">F<sub>y</sub> = ${fmt(v[0])} × sin ${v[1]}° = ${res(Fy, 2, 'N')}</p>` }] }]);
+        diag: x => (Math.abs(x - Fx) < .02 * Fx ? 'Sur l\'axe Oy, c\'est le <b>sinus</b> de l\'angle avec Ox.' : 'F<sub>y</sub> = F × sin α.'), solution: `${demo(`F<sub>y</sub> = ${fmt(v[0])} × sin ${v[1]}° = ${res(Fy, 2, 'N')}`)}` }] }]);
   return carte;
 }
 
@@ -108,18 +108,20 @@ function etape2(c_) {
         <p>La réaction ${V('R', 'N')} est perpendiculaire à la pente : R<sub>N,x</sub> = 0.</p></div>
       ${PLAN}
     </div>
-    ${exemple(`<p>Un skieur descend une piste rectiligne d'angle α = 20°, sans frottements (référentiel terrestre supposé galiléen). D'après la deuxième loi de Newton, ${SFX} = ${V('P')} + ${V('R', 'N')} = m ${V('a')}. En projection sur l'axe x :</p>
-      <p class="crs-calc">m × g × sin α + 0 = m × a<sub>x</sub> ⟺ a<sub>x</sub> = g × sin α = 9,81 × sin 20° = <span class="c">3,36 ${MS2}</span></p>
+    ${exemple(`<p>Un skieur descend une piste rectiligne d'angle α = 20°, sans frottements (référentiel terrestre supposé galiléen). D'après la deuxième loi de Newton :</p>
+      ${demo(`${SFX} = m ${V('a')} ⟺ ${V('P')} + ${V('R', 'N')} = m ${V('a')}`)}
+      <p>En projection sur l'axe x :</p>
+      ${demo(`P<sub>x</sub> + R<sub>N,x</sub> = m × a<sub>x</sub> ⟺ m × g × sin α + 0 = m × a<sub>x</sub> ⟺ a<sub>x</sub> = g × sin α = 9,81 × sin 20° = <span class="c">3,36 ${MS2}</span>`)}
       <p>L'accélération ne dépend pas de la masse. Même idée pour le parapente de l'exercice 20 : on projette sur l'axe de la trajectoire.</p>`)}`);
   const p = hasard(PENTES), P = p[0] * 9.81, Px = P * Math.sin(rad(p[1])), a = 9.81 * Math.sin(rad(p[1]));
   c_.aToi(carte, [{ titre: 'Une luge sur une pente', enonce: `<p>Une luge et son passager (m = ${p[0]} kg) descendent une pente rectiligne d'angle α = ${p[1]}°, sans frottements ; g = 9,81 N·kg<sup>−1</sup>. Axe x le long de la pente, vers le bas.</p>`,
     parties: [
       { type: 'nombre', q: 'a) Calcule la coordonnée P<sub>x</sub> du poids.', label: 'P<sub>x</sub> =', valeur: Px, affiche: cs(Px, 3), rel: .015, unite: 'N' + CALC,
         diag: x => (Math.abs(x - P * Math.cos(rad(p[1]))) < .02 * P ? 'Le long de la pente, c\'est P × <b>sin</b> α (l\'angle α est entre le poids et l\'axe y).' : Math.abs(x - P) < .01 * P ? 'Seule une partie du poids est le long de la pente : P<sub>x</sub> = P × sin α.' : 'P<sub>x</sub> = m × g × sin α.'),
-        solution: `<p class="crs-calc">P<sub>x</sub> = m × g × sin α = ${p[0]} × 9,81 × sin ${p[1]}° = <span class="c">${cs(Px, 3)} N</span></p>` },
+        solution: `${demo(`P<sub>x</sub> = m × g × sin α = ${p[0]} × 9,81 × sin ${p[1]}° = <span class="c">${cs(Px, 3)} N</span>`)}` },
       { type: 'nombre', q: 'b) Déduis-en l\'accélération de la luge (deuxième loi de Newton projetée sur x).', label: 'a<sub>x</sub> =', valeur: a, affiche: cs(a, 3), rel: .015, unite: MS2 + CALC,
         diag: x => (Math.abs(x - Px) < .01 * Px ? 'Divise par la masse : a<sub>x</sub> = P<sub>x</sub> / m.' : 'm × a<sub>x</sub> = m × g × sin α, donc a<sub>x</sub> = g × sin α.'),
-        solution: `<p class="crs-calc">a<sub>x</sub> = g × sin α = 9,81 × sin ${p[1]}° = <span class="c">${cs(a, 3)} ${MS2}</span></p>` }] }]);
+        solution: `${demo(`a<sub>x</sub> = g × sin α = 9,81 × sin ${p[1]}° = <span class="c">${cs(a, 3)} ${MS2}</span>`)}` }] }]);
   return carte;
 }
 
