@@ -633,3 +633,10 @@ sub, sup { font-size: .7em; line-height: 0; }
 .et-sk-baton { stroke: var(--ink-2); stroke-width: 1.4; stroke-linecap: round; }
 .et-sk-tete { fill: var(--cle-bg); stroke: var(--accent); stroke-width: 1.5; }
 .et-sk-casque { fill: var(--accent); stroke: var(--accent); stroke-width: 1; }
+
+/* fin de série : thèmes ratés et cours à revoir */
+.et-revoir { text-align: left; background: var(--paper); border-radius: 14px; padding: 12px 16px; margin: 14px 0 4px; }
+.et-revoir ul { list-style: none; margin: 6px 0 0; padding: 0; }
+.et-revoir li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2px 14px; padding: 4px 0; }
+.et-revoir li + li { border-top: 1px solid var(--paper-3); }
+.et-revoir a { font-weight: 700; color: var(--accent-ink); padding: 7px 0; }
