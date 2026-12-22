@@ -47,6 +47,7 @@
      NOMBRES
      ============================================================ */
   // nombre écrit à la française : 2,3 ; −0,30 ; 1 000
+  // milliers séparés par une espace insécable : un nombre ne se coupe pas en fin de ligne
   function fmt(v, dec) {
     if (dec == null) {
       const r = Math.round(v * 1e9) / 1e9;
@@ -55,11 +56,11 @@
       const neg = s[0] === '-';
       if (neg) s = s.slice(1);
       let [e, d] = s.split('.');
-      e = e.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      e = e.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
       return (neg ? MOINS : '') + (d ? e + ',' + d : e);
     }
     const [e, d] = (Math.abs(v) < Math.pow(10, -dec) / 2 ? 0 : v).toFixed(dec).replace('-', MOINS).split('.');
-    return e.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + (d ? ',' + d : '');
+    return e.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + (d ? ',' + d : '');
   }
   // n chiffres significatifs, zéros finaux gardés : 4,70 ; −0,107
   function cs(v, n) {
@@ -557,7 +558,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : relis le cours, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>${niv ? `<p class="er-meta">Niveau ${nomNiv()}</p>` : ''}
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         ${aRevoir()}
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
@@ -801,7 +802,7 @@
         { nom: 'Vitesse et période', slug: 'vitesse', cours: 'module_1d_cours', noms: { cours: 'Cours : vitesse et période' } },
         { nom: 'Simulateur', simulation: 'module_1_simulation', noms: { simulation: 'Simulateur : satellite en orbite' } },
         { nom: 'Satellite en orbite circulaire', questions: 'module_1_questions' }] },
-    { n: 2, titre: 'Lois de Kepler', desc: '1re loi de Kepler, loi des orbites (ellipse, foyers, demi-grand axe), 2e loi, loi des aires (vitesse au périhélie et à l\'aphélie), 3e loi, loi des périodes T² / a³ = k, régression, masse de l\'astre central, satellite géostationnaire', fiche: 'fiche_2',
+    { n: 2, titre: 'Lois de Kepler', desc: '1re loi de Kepler, loi des orbites (ellipse, foyers, demi-grand axe), 2e loi, loi des aires (vitesse au périhélie et à l\'aphélie), 3e loi, loi des périodes T² / a³ = k, régression, masse de l\'astre central, satellite géostationnaire', fiche: 'fiche_2',
       // l'animation en tête (découverte), trois sous-modules de cours, puis les questions et la fiche
       sousModules: true,
       parties: [

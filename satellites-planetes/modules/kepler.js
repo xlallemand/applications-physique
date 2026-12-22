@@ -139,7 +139,7 @@
       // corde de 2a = 10,0 cm (crayon sur une feuille)
       const unite = 5 / 1;
       bande.innerHTML = `<span>e${NB}=${NB}<b>${fmt(e, 2)}</b></span><span>MF${NB}=${NB}<b>${fmt(d1 * unite, 1)}${NB}cm</b></span><span>MF′${NB}=${NB}<b>${fmt(d2 * unite, 1)}${NB}cm</b></span><span>MF${NB}+${NB}MF′${NB}=${NB}<b>${fmt((d1 + d2) * unite, 1)}${NB}cm${NB}=${NB}2a</b></span>
-        <span class="sp-etat">${e === 0 ? 'e = 0 : les deux foyers sont confondus, l\'ellipse est un cercle' : e < 0.1 ? 'Ellipse presque circulaire (orbites des planètes)' : e > 0.8 ? 'Ellipse très allongée (orbite d\'une comète)' : 'Ellipse'}</span>`.replace(/ : /g, NB + ': ');
+        <span class="sp-etat">${e === 0 ? 'e = 0 : les deux foyers sont confondus, l\'ellipse est un cercle' : e < 0.1 ? 'Ellipse presque circulaire (orbites des planètes)' : e > 0.8 ? 'Ellipse très allongée (orbite d\'une comète)' : 'Ellipse'}</span>`.replace(/ : /g, NB + ': ');
     }
 
     /* ---------- onglet Aires : loi des aires ---------- */
@@ -177,7 +177,7 @@
         s += fl(px, py, px + dx / n * L, py + dy / n * L, COUL.v, { ep: 3, lt: 11 }) + SPL.vnom(px + dx / n * L + 6, py + dy / n * L - 8, 'v', '', COUL.v, 17 * g.k);
       }
       s += `<circle cx="${f1(px)}" cy="${f1(py)}" r="${f1(8 * g.k)}" fill="#cfe3e8" stroke="#0e7490" stroke-width="1.5"/>`;
-      C.fig.innerHTML = `<svg viewBox="0 0 ${g.W} ${g.H}" role="img" aria-label="Loi des aires : secteurs balayés par le segment Soleil-planète pendant des durées égales T / ${N} ; leurs aires sont égales (${fmt(100 / N, 1)} % de l'ellipse chacun)." font-family="${POLICE}">${s}</svg>`;
+      C.fig.innerHTML = `<svg viewBox="0 0 ${g.W} ${g.H}" role="img" aria-label="Loi des aires : secteurs balayés par le segment Soleil-planète pendant des durées égales T / ${N} ; leurs aires sont égales (${fmt(100 / N, 1)} % de l'ellipse chacun)." font-family="${POLICE}">${s}</svg>`;
       const vp = Math.sqrt((1 + e) / (1 - e)), va = Math.sqrt((1 - e) / (1 + e));
       bande.innerHTML = `<span>e${NB}=${NB}<b>${fmt(e, 2)}</b></span><span>Δt${NB}=${NB}<b>T${NB}/${NB}${N}</b></span><span>chaque secteur${NB}: <b>${fmt(100 / N, 1)}${NB}%</b> de l'ellipse</span>
         <span>${fr('v', 'v<sub>moy</sub>')}${NB}=${NB}<b>${fmt(v, 2)}</b></span><span>${fr('v<sub>P</sub>', 'v<sub>A</sub>')}${NB}=${NB}<b>${e > 0.95 ? sci(vp / va, 2) : fmt(vp / va, 2)}</b></span>`;
