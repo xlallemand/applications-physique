@@ -45,10 +45,11 @@ function calcul() {
     parties: [nb(`Calcule ${WF} (3 chiffres significatifs).`, `${WF} =`, w, 'J', { diag: diagW(F, AB, a), solution: `<p>${WF} = ${F} × ${fmt(AB)} × cos ${a}° = ${r3(w)} J</p>` })] };
 }
 function resistant() {
-  const F = hasard([15, 40, 120]), AB = hasard([1.5, 2.0, 6.0]), a = hasard([110, 135, 160]), w = F * AB * cosd(a);
-  return { theme: 'Angle obtus', enonce: `<p>F = ${F} N, AB = ${fmt(AB)} m, α = ${a}°.</p>`,
+  const F = hasard([15, 40, 120]), AB = hasard([1.5, 2.0, 6.0]), a = hasard([50, 75, 110, 135, 160]), w = F * AB * cosd(a), mot = a < 90;
+  return { theme: 'Valeur et signe du travail', enonce: `<p>F = ${F} N, AB = ${fmt(AB)} m, α = ${a}°.</p>`,
     parties: [nb(`a) Calcule ${WF} (3 chiffres significatifs).`, `${WF} =`, w, 'J', { diag: diagW(F, AB, a), solution: `<p>${WF} = ${F} × ${fmt(AB)} × cos ${a}° = ${r3(w)} J</p>` }),
-      fq.choix('b) Ce travail est :', [o('m', 'moteur'), o('r', 'résistant'), o('n', 'nul')], 'r', { melanger: false, indice: '90° < α ≤ 180° : cos α < 0.', solution: '<p>W < 0 : travail résistant, la force ne favorise pas le déplacement.</p>' })] };
+      fq.choix('b) Ce travail est :', [o('m', 'moteur'), o('r', 'résistant'), o('n', 'nul')], mot ? 'm' : 'r', { melanger: false, indice: 'Regarde le signe de cos α : moteur si W > 0, résistant si W < 0.',
+        solution: mot ? '<p>W > 0 : travail moteur, la force favorise le déplacement.</p>' : '<p>W < 0 : travail résistant, la force ne favorise pas le déplacement.</p>' })] };
 }
 function signe() {
   const a = hasard([0, 45, 90, 100, 180]), bonne = a < 90 ? 'm' : a === 90 ? 'n' : 'r';
@@ -93,20 +94,40 @@ function electron() {
       { melanger: false, colonne: true, indice: 'L\'électron, négatif, est attiré par l\'armature +.', solution: `<p>L'électron est attiré par l'armature + : ${freine ? 'il s\'en éloigne, la force est résistante' : 'il s\'en approche, la force est motrice'}.</p>` }),
       sc(`b) Calcule ${WE}, avec son signe.`, `${WE} =`, w, 'J', { diag: v => (proche(v, -w, .03) ? 'Le signe : + si la force est motrice, − si elle est résistante.' : '|q| U, puis le signe.'), solution: `<p>${WE} = ${freine ? '−' : ''}e U = ${sci(w, 2)} J</p>` })] };
 }
+// travail nul, moteur ou résistant d'une force dans une situation concrète : [texte, bonne réponse, solution]
+const SITUATIONS = [
+  ['Un satellite est en orbite circulaire autour de la Terre. Le travail de l\'attraction de la Terre', 'n', 'Elle est dirigée vers le centre de l\'orbite, donc toujours perpendiculaire au mouvement.'],
+  ['La bille d\'un pendule oscille. Le travail de la tension du fil', 'n', 'Le fil est toujours perpendiculaire à la trajectoire.'],
+  ['Un palet glisse sur une table horizontale. Le travail du poids', 'n', 'Le poids est vertical et le déplacement horizontal.'],
+  ['Un skieur descend une piste. Le travail de la réaction normale de la neige', 'n', 'Elle est perpendiculaire à la piste, donc au mouvement, même sur une pente.'],
+  ['Une luge descend une pente. Le travail du poids', 'm', 'La luge descend : son altitude diminue, W = m g h avec h > 0.'],
+  ['Un parachutiste descend verticalement. Le travail du poids', 'm', 'Le poids et le mouvement ont le même sens (α = 0°).'],
+  ['Un cycliste monte une côte. Le travail du poids', 'r', 'Le cycliste monte : son altitude augmente, W = m g h avec h < 0.'],
+  ['Un parachutiste descend verticalement. Le travail des frottements de l\'air', 'r', 'Les frottements sont opposés au mouvement (α = 180°).'],
+];
 function nul() {
-  const s = hasard([['un satellite en orbite circulaire autour de la Terre : l\'attraction de la Terre', 'ok'], ['la bille d\'un pendule : la tension du fil', 'ok'], ['un palet qui glisse sur une table horizontale : le poids', 'ok']]);
-  return { theme: 'Travail nul', parties: [fq.choix(`Pour ${s[0]}, le travail au cours du mouvement est :`, [o('m', 'moteur'), o('r', 'résistant'), o('ok', 'nul : la force est toujours perpendiculaire au mouvement')], 'ok',
-    { melanger: false, colonne: true, indice: 'Regarde l\'angle entre la force et la vitesse, à chaque instant.', solution: '<p>Force toujours perpendiculaire au mouvement : travail toujours nul.</p>' })] };
+  const s = hasard(hasard([SITUATIONS.filter(x => x[1] === 'n'), SITUATIONS.filter(x => x[1] !== 'n')]));
+  return { theme: 'Force perpendiculaire ou non', parties: [fq.choix(`${s[0]} est :`, [o('m', 'moteur : la force favorise le mouvement'), o('r', 'résistant : la force s\'oppose au mouvement'), o('n', 'nul : la force est toujours perpendiculaire au mouvement')], s[1],
+    { melanger: false, colonne: true, indice: 'Regarde l\'angle entre la force et la vitesse, à chaque instant.', solution: `<p>${s[2]} Le travail est ${s[1] === 'n' ? '<b>nul</b>' : s[1] === 'm' ? '<b>moteur</b>' : '<b>résistant</b>'}.</p>` })] };
 }
 function chemin() {
-  return { theme: 'Chemin suivi', parties: [fq.choix('Un enfant descend d\'un toboggan droit, puis du même point, d\'un toboggan en spirale qui arrive au même endroit. Le travail de son poids est :', [o('ok', 'le même dans les deux cas'), o('s', 'plus grand pour la spirale (trajet plus long)'), o('d', 'plus grand pour le toboggan droit')], 'ok',
-    { colonne: true, indices: { s: 'Le travail du poids ne dépend que de l\'altitude descendue, pas de la longueur du trajet.', d: 'Le travail du poids ne dépend pas du chemin suivi.' }, solution: `<p>${WP} = m g h : seule l'altitude descendue compte.</p>` })] };
+  const c = hasard([
+    { q: 'Un enfant descend d\'un toboggan droit, puis, du même point, d\'un toboggan en spirale qui arrive au même endroit. Le travail de son poids est :', b: 'ok',
+      op: [['ok', 'le même dans les deux cas'], ['s', 'plus grand pour la spirale (trajet plus long)'], ['d', 'plus grand pour le toboggan droit']], fin: 'la même altitude descendue, donc le même travail.' },
+    { q: 'Deux randonneurs de même masse vont du refuge au sommet : l\'un par le sentier direct, l\'autre par le chemin en lacets, deux fois plus long. Le travail du poids est :', b: 'ok',
+      op: [['ok', 'le même pour les deux'], ['s', 'deux fois plus grand (en valeur absolue) par les lacets'], ['d', 'plus grand (en valeur absolue) par le sentier direct, plus raide']], fin: 'la même altitude gagnée, donc le même travail (résistant).' },
+    { q: 'Deux skieurs de même masse partent du même point. Le premier descend de 200 m d\'altitude par une piste raide de 600 m ; le second, de 100 m d\'altitude par une piste douce de 1 500 m. Le travail du poids est :', b: 'd',
+      op: [['ok', 'le même pour les deux'], ['s', 'plus grand pour le second (piste plus longue)'], ['d', 'plus grand pour le premier (il descend plus bas)']], fin: 'le premier descend deux fois plus d\'altitude : le travail est deux fois plus grand.' },
+    { q: 'On transporte un carton sur un sol horizontal, d\'abord sur 5 m, puis sur 20 m. Le travail de son poids est :', b: 'n',
+      op: [['n', 'nul dans les deux cas'], ['s', 'quatre fois plus grand sur 20 m'], ['d', 'le même dans les deux cas, mais pas nul']], fin: 'l\'altitude ne change pas (h = 0), donc W = 0.' }]);
+  return { theme: 'Chemin suivi', parties: [fq.choix(c.q, c.op.map(x => o(x[0], x[1])), c.b,
+    { colonne: true, indice: 'Le travail du poids ne dépend que de l\'altitude descendue ou gagnée, pas de la longueur du trajet.', solution: `<p>${WP} = m g h : ${c.fin}</p>` })] };
 }
 
 ET.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 1 · QUESTIONS', titre: 'Travail d\'une force',
-  intro: '<p class="er-contexte">10 questions : W = F × AB × cos α (calculatrice en <b>degrés</b>), signe du travail, travail du poids, travail d\'une force électrique, travail nul.</p>',
+  intro: '<p class="er-contexte">10 questions : W = F × AB × cos α (calculatrice en <b>degrés</b>), signe du travail, travail du poids, travail d\'une force électrique, force perpendiculaire au mouvement.</p>',
   questions: () => melanger([calcul(), resistant(), signe(), hasard([verticale, conversion])(), poidsDescente(), poidsMontee(), electrique(), electron(), nul(), chemin()]),
   revoir: { href: 'module_1a_cours.html', label: 'Revoir les cours' },
   suite: { href: 'fiche_1.html', label: 'Fiche récapitulative →' },

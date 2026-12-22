@@ -95,21 +95,39 @@ function transfert() {
   return { theme: 'Transferts', parties: [fq.choix(`Un wagonnet de montagnes russes ${m[0]} (sans frottements). Il y a un transfert d'énergie :`, [o('ok', m[1]), o('inv', m[0] === 'descend' ? 'cinétique en énergie potentielle' : 'potentielle en énergie cinétique'), o('th', 'mécanique en énergie thermique')], 'ok',
     { colonne: true, indices: { inv: m[0] === 'descend' ? 'En descendant, il perd de l\'altitude et gagne de la vitesse.' : 'En montant, il gagne de l\'altitude et perd de la vitesse.', th: 'Sans frottements, rien n\'est perdu.' }, solution: `<p>Énergie ${m[1]}.</p>` })] };
 }
+// évolution de E_m, énergie perdue : quatre situations (sans calcul)
 function perteQ() {
-  return { theme: 'Énergie perdue', enonce: `<p>Énergies d'une balle lancée vers le haut, <b>avec</b> des frottements de l'air.</p>${figEnergies({ frott: 5, Em0: 25 })}`,
-    parties: [fq.choix(`a) Pendant le mouvement, ${EM} :`, [o('aug', 'augmente'), o('cst', 'reste constante'), o('ok', 'diminue')], 'ok',
-        { melanger: false, indices: { cst: 'Avec des frottements, il y a des pertes : la courbe de E<sub>m</sub> descend.', aug: 'Les frottements ne fournissent pas d\'énergie : ils en font perdre.' }, solution: `<p>${EM} diminue : une partie de l'énergie est perdue.</p>` }),
-      fq.choix('b) L\'énergie perdue est transformée en :', [o('ok', 'énergie thermique (chaleur)'), o('pp', 'énergie potentielle de pesanteur'), o('c', 'énergie cinétique')], 'ok',
-        { colonne: true, indices: { pp: `${EPP} fait partie de ${EM} : elle n'est pas perdue.`, c: `${EC} fait partie de ${EM} : elle n'est pas perdue.` }, solution: '<p>Les frottements chauffent la balle et l\'air : énergie thermique.</p>' }),
-      fq.choix(`c) La variation ${DEM} est égale :`, [o('ok', 'au travail des forces de frottement'), o('p', 'au travail du poids'), o('c', 'à la variation d\'énergie cinétique')], 'ok',
-        { colonne: true, indices: { p: `Le travail du poids est déjà compté dans ${EPP}.`, c: 'ΔE<sub>c</sub> est la somme de tous les travaux.' }, solution: `<p>${DEM} = W(<span class="vec-nom">f</span>) < 0.</p>` })] };
+  const F = '<span class="vec-nom">f</span>', TH = ['ok', 'énergie thermique (chaleur)'];
+  const c = hasard([
+    { enonce: `<p>Énergies d'une balle lancée vers le haut, <b>avec</b> des frottements de l'air.</p>${figEnergies({ frott: 5, Em0: 25 })}`, a: 'dim', sa: `${EM} diminue : une partie de l'énergie est perdue.`,
+      b: ['L\'énergie perdue est transformée en :', [TH, ['pp', 'énergie potentielle de pesanteur'], ['c', 'énergie cinétique']], 'Les frottements chauffent la balle et l\'air : énergie thermique.'] },
+    { enonce: `<p>Énergies d'une balle lancée vers le haut, <b>sans</b> frottements.</p>${figEnergies({ frott: 0 })}`, a: 'cst', sa: `Sans frottements, ${EM} se conserve.`,
+      b: ['Pendant la montée, l\'énergie cinétique est transformée en :', [['ok', 'énergie potentielle de pesanteur'], ['th', 'énergie thermique (chaleur)'], ['m', 'énergie mécanique']], `La balle ralentit et gagne de l'altitude : ${EC} diminue, ${EPP} augmente d'autant.`] },
+    { enonce: '<p>Une voiture freine sur une route <b>horizontale</b>, jusqu\'à l\'arrêt.</p>', a: 'dim', sa: `${EPP} ne change pas et ${EC} diminue : ${EM} diminue.`,
+      b: ['L\'énergie cinétique perdue est transformée en :', [TH, ['pp', 'énergie potentielle de pesanteur'], ['m', 'énergie mécanique']], 'Les freins et les pneus chauffent : énergie thermique. L\'altitude ne change pas.'] },
+    { enonce: '<p>Un skieur descend une piste à vitesse <b>constante</b>, à cause des frottements.</p>', a: 'dim', sa: `${EC} ne change pas et ${EPP} diminue : ${EM} diminue.`,
+      b: ['L\'énergie potentielle perdue est transformée en :', [TH, ['c', 'énergie cinétique'], ['m', 'énergie mécanique']], 'La vitesse est constante, donc E<sub>c</sub> aussi : l\'énergie devient thermique (neige et skis chauffent).'] }]);
+  const cons = c.a === 'cst';
+  return { theme: 'Énergie perdue', enonce: c.enonce,
+    parties: [fq.choix(`a) Pendant le mouvement, ${EM} :`, [o('aug', 'augmente'), o('cst', 'reste constante'), o('dim', 'diminue')], c.a,
+        { melanger: false, indices: { cst: 'Avec des frottements, il y a des pertes. Regarde comment évoluent E<sub>c</sub> et E<sub>pp</sub>.', aug: 'Aucune force ne fournit d\'énergie mécanique ici : regarde E<sub>c</sub> + E<sub>pp</sub>.', dim: 'Sans frottements, il n\'y a pas de pertes.' }, solution: `<p>${c.sa}</p>` }),
+      fq.choix('b) ' + c.b[0], c.b[1].map(x => o(x[0], x[1])), 'ok',
+        { colonne: true, indices: { pp: `L'énergie potentielle ne dépend que de l'altitude, et elle fait partie de ${EM}.`, c: `L'énergie cinétique ne dépend que de la vitesse, et elle fait partie de ${EM}.`, th: 'Sans frottements, rien n\'est perdu en chaleur.', m: `${EM} = ${EC} + ${EPP} : c'est la somme des deux, pas une troisième forme d'énergie.` }, solution: `<p>${c.b[2]}</p>` }),
+      fq.choix(`c) La variation ${DEM} est :`, [o('z', 'nulle'), o('f', 'égale au travail des forces de frottement'), o('p', 'égale au travail du poids')], cons ? 'z' : 'f',
+        { colonne: true, indices: { p: `Le travail du poids est déjà compté dans ${EPP}.`, z: 'Elle est nulle seulement s\'il n\'y a pas de frottements.', f: 'Il n\'y a pas de frottements ici.' }, solution: cons ? `<p>${EM} se conserve : ${DEM} = 0.</p>` : `<p>${DEM} = W(${F}) < 0.</p>` })] };
 }
+// travail des forces sur une pente, puis relation ΔE_m = −f × d à utiliser dans un sens ou dans l'autre (sans calcul)
 function forceQ() {
-  return { theme: 'Force de frottement', enonce: `<p>Un objet glisse sur une distance d ; la force de frottement <span class="vec-nom">f</span> est constante et toujours opposée au mouvement.</p>`,
-    parties: [fq.choix('a) Le travail de la force de frottement est :', [o('m', 'moteur : W = f × d'), o('ok', 'résistant : W = −f × d'), o('0', 'nul')], 'ok',
-        { melanger: false, colonne: true, indices: { m: 'La force est opposée au mouvement : α = 180°, cos α = −1.', 0: 'La force n\'est pas perpendiculaire au mouvement : elle est opposée.' }, solution: '<p>α = 180° : W = f × d × cos 180° = −f × d.</p>' }),
-      fq.choix(`b) Connaissant la perte d'énergie mécanique ${DEM} sur la distance d, on trouve f par :`, [o('ok', `f = −${DEM} / d`), o('x', `f = ${DEM} × d`), o('s', `f = ${DEM} / d`)], 'ok',
-        { indices: { x: `${DEM} = −f × d : pour isoler f, on divise par d.`, s: `${DEM} est négative et f est une valeur positive : f = −${DEM} / d.` }, solution: `<p>${DEM} = W(<span class="vec-nom">f</span>) = −f × d ⟺ f = −${DEM} / d.</p>` })] };
+  const F = '<span class="vec-nom">f</span>';
+  const s = hasard([['de la force de frottement', 'r', 'Opposée au mouvement (α = 180°) : W = f × d × cos 180° = −f × d.'], ['du poids', 'm', 'Il descend de h : le poids favorise le mouvement, W = m g h.'], ['de la réaction normale', 'n', 'Elle est perpendiculaire à la pente, donc au mouvement (α = 90°) : W = 0.']]);
+  const r = hasard([
+    { q: `b) On connaît ${DEM} et d. On trouve f par :`, op: [['ok', `f = −${DEM} / d`], ['x', `f = ${DEM} × d`], ['s', `f = ${DEM} / d`]], ind: { x: `${DEM} = −f × d : pour isoler f, on divise par d.`, s: `${DEM} est négative et f est une valeur positive.` }, fin: ` ⟺ f = −${DEM} / d` },
+    { q: `b) On connaît f et d. On trouve ${DEM} par :`, op: [['ok', `${DEM} = −f × d`], ['p', `${DEM} = f × d`], ['q', `${DEM} = −f / d`]], ind: { p: 'L\'énergie mécanique diminue : sa variation est négative.', q: 'Un travail est une force <b>multipliée</b> par une distance.' }, fin: '' },
+    { q: `b) On connaît ${DEM} et f. On trouve la distance d par :`, op: [['ok', `d = −${DEM} / f`], ['x', `d = −${DEM} × f`], ['s', `d = ${DEM} / f`]], ind: { x: `${DEM} = −f × d : pour isoler d, on divise par f.`, s: `${DEM} est négative et une distance est positive.` }, fin: ` ⟺ d = −${DEM} / f` }]);
+  return { theme: 'Force de frottement', enonce: `<p>${hasard(['Une luge', 'Un skieur', 'Une caisse'])} glisse vers le bas d'une pente : distance parcourue d, hauteur descendue h. La force de frottement ${F} est constante et toujours opposée au mouvement.</p>`,
+    parties: [fq.choix(`a) Le travail ${s[0]} est :`, [o('m', 'moteur : W = m g h'), o('r', 'résistant : W = −f × d'), o('n', 'nul : W = 0')], s[1],
+        { melanger: false, colonne: true, indice: 'Regarde l\'angle entre cette force et le déplacement.', solution: `<p>${s[2]}</p>` }),
+      fq.choix(r.q, r.op.map(x => o(x[0], x[1])), 'ok', { indices: r.ind, solution: `<p>${DEM} = W(${F}) = −f × d${r.fin}.</p>` })] };
 }
 
 ET.serie({

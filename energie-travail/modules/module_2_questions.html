@@ -44,11 +44,11 @@ function energie() {
       solution: demo([`v = ${vk} / 3,6 = ${r3(v)} ${MS}`, `${EC} = ½ m v<sup>2</sup> = ½ × ${fmt(m)} × ${r3(v)}<sup>2</sup>`, `= ${sci(E, 2)} J`]) })] };
 }
 function variation() {
-  const m = hasard([2.0, 5.0, 0.4]), va = hasard([10, 12]), vb = hasard([4, 6]), d = .5 * m * (vb * vb - va * va);
+  const m = hasard([2.0, 5.0, 0.4]), accelere = Math.random() < .5, [va, vb] = accelere ? [hasard([2, 4]), hasard([7, 9])] : [hasard([10, 12]), hasard([4, 6])], d = .5 * m * (vb * vb - va * va);
   return { theme: 'Variation d\'énergie cinétique', enonce: `<p>Un objet de ${fmt(m)} kg passe de ${vA} = ${va} ${MS} à ${vB} = ${vb} ${MS}.</p>`,
     parties: [nb(`a) Calcule ${DEC}.`, `${DEC} =`, d, 'J', { signe: true, rel: .005, diag: x => (proche(x, -d) ? 'Δ = final (B) − initial (A).' : 'E<sub>c</sub>(B) − E<sub>c</sub>(A), en calculant chaque énergie.'),
       solution: demo([`${DEC} = ½ m ${v2(vB)} − ½ m ${v2(vA)}`, `= ½ × ${fmt(m)} × ${vb}<sup>2</sup> − ½ × ${fmt(m)} × ${va}<sup>2</sup>`, `= ${fmt(d)} J`]) }),
-      fq.choix('b) La somme des travaux des forces est :', [o('p', 'positive'), o('n', 'négative'), o('0', 'nulle')], 'n', { melanger: false, indice: `D'après le théorème, ΣW = ${DEC}.`, solution: '<p>ΣW = ΔE<sub>c</sub> < 0 : les forces ont freiné l\'objet.</p>' })] };
+      fq.choix('b) La somme des travaux des forces est :', [o('p', 'positive'), o('n', 'négative'), o('0', 'nulle')], accelere ? 'p' : 'n', { melanger: false, indice: `D'après le théorème, ΣW = ${DEC}.`, solution: accelere ? '<p>ΣW = ΔE<sub>c</sub> > 0 : les forces ont accéléré l\'objet.</p>' : '<p>ΣW = ΔE<sub>c</sub> < 0 : les forces ont freiné l\'objet.</p>' })] };
 }
 
 /* ---------- 3-6. Méthode détaillée ---------- */
