@@ -478,3 +478,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .cu-demo .c { color: var(--accent-ink); font-weight: 800; }
 .cu-demo .fr { font-size: .92em; }
 @media (max-width: 480px) { .cu-demo { font-size: 1rem; padding: 8px 10px; } .cu-demo .cu-demo-suite { padding-left: 1.1em; } }
+
+/* figure surlignée dans l'aide d'une question sur les coordonnées (module 2) */
+.cu-diag-fig { max-width: 340px; margin-top: 6px; }
+.cu-diag-fig .cu-fig-cadre { margin: 0; }
