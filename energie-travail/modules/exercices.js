@@ -265,7 +265,10 @@
         <p><b>La méthode PIXE</b> (Particle Induced X-ray Emission, émission de rayons X induite par des particules chargées) est la principale méthode utilisée pour étudier la composition des matériaux. Lorsqu'un proton du faisceau d'AGLAÉ bombarde un atome de l'objet à étudier, cet atome peut passer dans un état excité et émet alors des rayons X pour libérer son excès d'énergie. Chaque élément chimique peut être identifié par des valeurs d'énergie de rayons X émis qui lui sont propres.</p>
         <p>Pour ne pas endommager les œuvres, le faisceau de protons doit respecter certaines conditions. D'une part, l'énergie cinétique de chaque proton doit être comprise entre 1,4 et 4 MeV. D'autre part, le nombre de protons frappant la cible chaque seconde doit être adapté au matériau étudié. Ainsi, l'intensité du courant de protons ne doit pas dépasser quelques centaines de picoampères pour les matériaux fragiles tels que le papier, mais peut atteindre 50 nanoampères pour les métaux.</p>
         <p class="er-petit">D'après Philippe Walter, <i>Aglaé, ou la Beauté vue par la Science</i>, Fondation de la maison de la chimie, 2010 ; adapté du sujet de bac Nouvelle-Calédonie, 2016.</p>`,
-      parties: [
+      // 10 questions : l'accélérateur, puis la méthode PIXE (question ouverte), avec un bilan intermédiaire
+      sous: [{ k: '1', titre: 'l\'accélérateur', desc: 'Questions 1 à 5.3',
+        bilan: `<p><b class="cle-titre">Bilan de la partie 1.</b> À la sortie de l'accélérateur :</p><p>E<sub>c</sub>(B) = e U = 2,0 MeV, entre 1,4 et 4 MeV</p><p>v<sub>B</sub> = 1,96 × 10<sup>7</sup> ${MS}</p><p>Dans la partie 2, on compte les protons du faisceau.</p>`,
+        parties: [
         scient(`1. Exprimer la force électrique ${V('F')} s'exerçant sur un proton dans l'accélérateur et calculer sa norme :`, 'F =', F9, 'N',
           `<p>${V('F')} = e ${V('E')} et F = e ${fr('U', 'd')} :</p>${calc(`F = 1,60 × 10<sup>−19</sup> × ${fr('2 × 10<sup>6</sup>', '4')} = ${c_('8,0 × 10<sup>−14</sup> N')}`)}`, { diag: v => (proche(v, e9 * U9, .05) ? 'E = U / d : divise par d = 4 m.' : 'F = e E = e U / d.') }),
         scient('2. Calcule le poids du proton :', 'P =', P9, 'N', calc(`P = m g = 1,67 × 10<sup>−27</sup> × 9,81 = ${c_('1,64 × 10<sup>−26</sup> N')}`), { cs: 3, diag: () => 'P = m g.' }),
@@ -293,6 +296,9 @@
         scient('5.3. Avec la courbe x(t) ci-dessous, retrouve la vitesse de sortie : trace la tangente au point de sortie (x = 4,0 m) et mesure son coefficient directeur.', 'v<sub>B</sub> ≈', v9, MS,
           `<p>Sur le graphique, la sortie correspond à x = 4,0 m. La tangente en ce point coupe l'axe des temps environ 200 ns plus tôt : Δx = 4,0 m pour Δt ≈ 200 ns.</p>${calc(`v<sub>B</sub> = ${fr('Δx', 'Δt')} = ${fr('4,0', '200 × 10<sup>−9</sup>')} = ${c_('2,0 × 10<sup>7</sup> ' + MS)}`)}<p>On retrouve bien une valeur proche de la précédente (1,96 × 10<sup>7</sup> ${MS}).</p>`,
           { rel: .08, calc: false, figure: z => { z.innerHTML = figEx9x(); }, diag: v => (proche(v, 4 / 410e-9, .1) ? 'C\'est la vitesse moyenne (x / t) : il faut la pente de la <b>tangente</b> au point de sortie.' : 'Coefficient directeur de la tangente : Δx / Δt, avec Δt en secondes (1 ns = 10<sup>−9</sup> s).') }),
+        ] }, { k: '2', titre: 'la méthode PIXE', desc: 'Question 6 : ordre de grandeur, question ouverte',
+        rappel: `<p>Pour un métal, l'intensité du courant de protons peut atteindre 50 nA.</p><p>Chaque proton porte la charge e = 1,60 × 10<sup>−19</sup> C ; N<sub>A</sub> = 6,02 × 10<sup>23</sup> mol<sup>−1</sup>.</p>`,
+        parties: [
         complexe({ q: '6. Évalue l\'ordre de grandeur du nombre de protons nécessaires pour l\'étude d\'un métal par la méthode PIXE, sachant qu\'AGLAÉ fonctionne quelques minutes. Exprime ce résultat en moles.', label: 'n ≈', unite: 'mol', valeur: 1e-10, sci: true,
           juste: v => v > 0 && Math.abs(Math.log10(v) + 10) <= .7,
           reflexe: 'Commence par le courant de protons pour un métal (50 nA) : l\'intensité est un débit de charges, I = Q / Δt. Choisis une durée de quelques minutes (par exemple 5 min).',
@@ -304,7 +310,7 @@
             scient('Étape 1 : charge Q transportée en Δt = 5 min, avec I = 50 nA (Q = I Δt) :', 'Q =', 50e-9 * 300, 'C', calc('Q = 50 × 10<sup>−9</sup> × 5 × 60 = 1,5 × 10<sup>−5</sup> C'), { diag: v => (proche(v, 50e-9 * 5, .05) ? 'Δt en secondes : 5 min = 300 s.' : 'Q = I × Δt, I en A, Δt en s.') }),
             scient('Étape 2 : nombre de protons N<sub>p</sub> = Q / e :', 'N<sub>p</sub> =', N9, 'protons', calc('N<sub>p</sub> = 1,5 × 10<sup>−5</sup> / 1,60 × 10<sup>−19</sup> = 9,4 × 10<sup>13</sup>, ordre de grandeur 10<sup>14</sup>'), { diag: () => 'Chaque proton porte la charge e.' }),
             scient('Étape 3 : en moles, n = N<sub>p</sub> / N<sub>A</sub> :', 'n =', N9 / 6.02e23, 'mol', calc('n = 9,4 × 10<sup>13</sup> / 6,02 × 10<sup>23</sup> = 1,6 × 10<sup>−10</sup> mol, ordre de grandeur 10<sup>−10</sup> mol'), { diag: () => 'Divise par la constante d\'Avogadro.' }),
-          ] })] },
+          ] })] }] },
   ];
 
   ET.GROUPES_EX = [{ id: 'bases', titre: 'Travail, énergie mécanique et transferts (exercices 1 à 3)' }, { id: 'tec', titre: 'Théorème de l\'énergie cinétique, énergie mécanique et frottements (exercices 4 à 8)' }, { id: 'loin', titre: 'Pour aller plus loin (exercice 9)' }];
