@@ -318,6 +318,10 @@ sub, sup { font-size: .7em; line-height: 0; }
 .cu-puce.fait[aria-selected="true"] { box-shadow: inset 0 0 0 2px var(--success); }
 .cu-defi-t { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-size: .88rem; line-height: 1.4; }
 .cu-essayer { min-height: 40px; }
+.cu-defi-q { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+.cu-defi-choix { display: flex; flex-wrap: wrap; gap: 6px; }
+.cu-defi-choix .btn-secondary { min-height: 40px; padding: 6px 12px; font-size: .88rem; text-align: left; }
+.cu-defi-ind:empty { display: none; }
 .cu-defis-bilan:empty { display: none; }
 .cu-bilan { display: flex; flex-direction: column; gap: 8px; font-size: .88rem; line-height: 1.4; }
 .cu-bilan .cle { margin: 0; padding: 8px 12px; }
@@ -353,6 +357,10 @@ sub, sup { font-size: .7em; line-height: 0; }
   .cu-seg button { min-height: 40px; padding: 4px 10px; font-size: .8rem; }
   .cu-anim-mvt { font-size: .8rem; }
   .cu-defi-t { font-size: .8rem; }
+  /* défis : question ouverte, panneau plus haut et message (redondant) masqué pour garder les réponses visibles */
+  .cu-sim:has([data-s="defis"].actif .cu-defi-q) .cu-sim-corps { grid-template-rows: minmax(0, 1fr) 372px; }
+  .cu-sim:has([data-s="defis"].actif .cu-defi-q) .cu-sim-msg { display: none; }
+  .cu-defi-q { gap: 4px; }
   .cu-bilan { font-size: .74rem; gap: 4px; line-height: 1.3; }
   .cu-bilan .cle { padding: 5px 9px; }
   .cu-sim:has([data-s="bilan"].actif) .cu-sim-msg { display: none; }

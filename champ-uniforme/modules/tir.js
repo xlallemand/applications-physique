@@ -28,7 +28,7 @@
   const n3 = v => (Math.abs(v) < 1e-3 && v !== 0 ? CU.sci(v, 2) : fmt(+v.toPrecision(3)));
 
   function simTir(zone) {
-    const st = { v0: 8, al: 50, h: 2, astre: 'terre', objet: 'bille', cible: 'panier', t: 0, joue: false, vit: 1, plusieurs: false, courbe: 'y', lances: [] };
+    const st = { v0: 8, al: 50, h: 2, astre: 'terre', objet: 'bille', cible: 'panier', t: 0, joue: false, vit: 1, plusieurs: false, courbe: 'y', lances: [], pause: false };   // pause : animation arrêtée par l'élève
     const c = CU.cadre(zone, {
       badge: 'MODULE 3 · SIMULATEUR', titre: 'Tir dans le champ de pesanteur',
       bande: '<div class="cu-eqs" data-a="eqs"></div>',
@@ -52,7 +52,7 @@
             <div class="cle"><p>Au sommet, v<sub>y</sub> = 0. Pour h = 0, la portée est maximale pour α = 45°.</p></div>
             <div class="cle"><p>Plus g est faible (Lune, Mars, comète), plus le vol est long et haut.</p></div></div>` },
       ],
-      surOnglet: id => { if (id === 'bilan') window.SOM.marquer({ fait: true }); if (id === 'courbes') { courbe(); verifier(); } },
+      surOnglet: id => { if (id === 'courbes') { courbe(); verifier(); } },
     });
     const $ = c.$;
     const g = () => ASTRES.find(a => a.id === st.astre).g;
@@ -162,7 +162,7 @@
     }
     function lancer() {
       const m = modele();
-      if (st.joue) { arreter(); verifier(); return; }
+      if (st.joue) { arreter(); st.pause = true; verifier(); st.pause = false; return; }
       if (st.t >= m.tc) st.t = 0;
       c.message('');
       if (reduit) { pas(); return; }
@@ -172,8 +172,8 @@
       const m = modele();
       arreter();
       if (st.t >= m.tc) st.t = 0;
-      st.t = Math.min(m.tc, st.t + m.tc / 20);
-      if (st.t >= m.tc) finVol(m);
+      st.t = st.t + m.tc / 20;
+      if (st.t >= m.tc * (1 - 1e-9)) finVol(m);
       dessiner(); verifier(); majBoutons();
     }
     function recommencer() { arreter(); st.t = 0; c.message(''); dessiner(); verifier(); }
@@ -212,15 +212,19 @@
         ok: () => { const m = modele(), y = hauteurEn(m, 4.6), t = 4.6 / m.vx; return terre() && st.t >= m.tc && y != null && Math.abs(y - 3) < .2 && m.vit(t)[1] < 0; } },
       { t: 'Fais passer le ballon <b>sous la barre</b> du but (2,44 m, à 16 m), sans qu\'il touche le sol avant : lance-le.', preparer: prep({ cible: 'but', astre: 'terre', h: 0, v0: 16, al: 35 }),
         ok: () => { const m = modele(), y = hauteurEn(m, 16); return terre() && st.t >= m.tc && y != null && y > .2 && y < 2.44; } },
-      { t: 'Avec h = 0, trouve l\'angle qui donne la <b>portée maximale</b>, puis lance.', preparer: prep({ cible: 'aucune', h: 0, v0: 12, al: 30 }),
-        ok: () => st.h === 0 && st.al === 45 && st.v0 > 0 && st.t >= modele().tc },
+      { t: 'Avec h = 0, trouve l\'angle qui donne la <b>portée maximale</b> : compare plusieurs lancers, avec la même valeur de v<sub>0</sub>.', preparer: prep({ cible: 'aucune', h: 0, v0: 12, al: 30 }),
+        ok: () => st.h === 0 && st.al === 45 && st.v0 > 0 && st.t >= modele().tc && st.lances.some(a => a.h === 0 && a.v0 === st.v0 && a.astre === st.astre && a.al !== 45),
+        question: { q: 'Avec h = 0 et la même valeur de v<sub>0</sub>, quels angles donnent tous les deux la même portée ?', choix: [{ id: 'a', t: '30° et 45°' }, { id: 'b', t: '45° et 60°' }, { id: 'c', t: '30° et 60°' }], bonne: 'c', indice: 'Lance avec 30°, puis 45°, puis 60°, et lis x à l\'arrivée.' } },
       { t: 'Mets l\'animation en <b>pause au sommet</b> : vérifie que v<sub>y</sub> y est nulle (à 0,3 m·s<sup>−1</sup> près).', preparer: prep({ cible: 'aucune', astre: 'terre', h: 2, v0: 10, al: 60 }),
-        ok: () => { const m = modele(); return !st.joue && st.t > 0 && st.t < m.tc && m.vy > 1 && Math.abs(m.vit(st.t)[1]) <= .3; } },
-      { t: 'Montre que <b>v<sub>x</sub> reste constante</b> : affiche la courbe v<sub>x</sub>(t) (onglet « Courbes »).', preparer: () => { st.courbe = 'vx'; majReglages(); c.onglet('courbes'); courbe(); verifier(); },
-        ok: () => st.courbe === 'vx' && !!c.zone.querySelector('[data-s="courbes"].actif') },
+        ok: () => { const m = modele(); return (st.pause || defis.choisi() === 3) && !st.joue && st.t > 0 && st.t < m.tc && m.vy > 1 && Math.abs(m.vit(st.t)[1]) <= .3; },
+        question: { q: 'Au sommet, la vitesse de la balle est-elle nulle ?', choix: [{ id: 'oui', t: 'oui' }, { id: 'non', t: 'non, elle est horizontale' }], bonne: 'non', indice: 'Regarde le vecteur vitesse orange et la valeur de v<sub>x</sub>.' } },
+      { t: 'Trouve la grandeur qui <b>reste constante</b> pendant tout le vol : lance, puis compare les quatre courbes (onglet « Courbes »).', preparer: () => { prep({ cible: 'aucune', astre: 'terre', h: 2, v0: 10, al: 50, courbe: 'y' })(); c.onglet('courbes'); },
+        ok: () => st.courbe === 'vx' && st.t > 0 && Math.abs(modele().vx) > .5 && modele().vy > 1 && !!c.zone.querySelector('[data-s="courbes"].actif'),
+        question: { q: 'Pourquoi v<sub>x</sub> reste-t-elle constante ?', choix: [{ id: 'p', t: 'le poids est constant' }, { id: 'h', t: 'aucune force horizontale : a<sub>x</sub> = 0' }, { id: 'm', t: 'la balle est légère' }], bonne: 'h', indice: 'Quelle est la direction de la seule force qui agit ?' } },
       { t: 'Lance une <b>bille</b> puis une <b>plume</b> avec les mêmes réglages (sans air) : compare leurs mouvements.', preparer: prep({ objet: 'plume' }),
-        ok: () => st.lances.some(a => a.objet === 'bille' && st.lances.some(b => b.objet === 'plume' && b.v0 === a.v0 && b.al === a.al && b.h === a.h && b.astre === a.astre)) },
-    ], { bilan: '<b>Tous les défis sont réussis !</b> Ouvre le « Bilan ».', surReussite: () => { if (c.tel()) setTimeout(() => c.onglet('defis'), 0); } });
+        ok: () => st.lances.some(a => a.objet === 'bille' && st.lances.some(b => b.objet === 'plume' && b.v0 === a.v0 && b.al === a.al && b.h === a.h && b.astre === a.astre)),
+        question: { q: 'Laquelle a touché le sol en premier ?', choix: [{ id: 'b', t: 'la bille' }, { id: 'm', t: 'aucune : même durée' }, { id: 'p', t: 'la plume' }], bonne: 'm', indice: 'Compare les durées affichées à l\'arrivée des deux lancers.' } },
+    ], { bilan: '<b>Tous les défis sont réussis !</b> Ouvre le « Bilan ».', cle: 'champ-uniforme-defis-tir', surChangement: (r, ouverts) => { if (c.tel() || ouverts.length) setTimeout(() => c.onglet('defis'), 0); } });
     function verifier() { defis.verifier(); }
 
     const redim = () => dessiner();

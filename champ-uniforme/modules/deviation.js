@@ -30,7 +30,7 @@
   const nb = (v, c) => (v === 0 ? '0' : Math.abs(v) >= 1e4 || Math.abs(v) < 1e-2 ? sci(v, c || 2) : cs(v, c || 2));
 
   function simDeviation(zone) {
-    const st = { U: 400, haut: '+', L: 4, l: 10, part: 'p', lv: 6, al: 0, signes: {} };
+    const st = { U: 400, haut: '+', L: 4, l: 10, part: 'p', lv: 6, al: 0, signes: {}, touche: false };      // touche : l'élève a changé un réglage depuis « Essayer »
     const c = CU.cadre(zone, {
       badge: 'MODULE 4 · SIMULATEUR', titre: 'Déviation dans un condensateur',
       bande: '<p class="cu-eqs" data-a="analogie"></p>',
@@ -50,7 +50,6 @@
             <div class="cle"><p>${V('a')} = q ${V('E')} / m est constante : trajectoire parabolique, comme une chute libre où g serait remplacé par qE / m. q > 0 : déviation vers l'armature − ; q < 0 : vers l'armature +.</p></div>
             <div class="cle"><p>Sortie : le point S est au bout des armatures, x(t<sub>S</sub>) = ℓ donne t<sub>S</sub>, puis z<sub>S</sub> = z(t<sub>S</sub>) ; ensuite, plus aucune force : mouvement rectiligne uniforme.</p></div></div>` },
       ],
-      surOnglet: id => { if (id === 'bilan') window.SOM.marquer({ fait: true }); },
     });
     const $ = c.$;
     const champM = CU.champ({ signe: false, petit: true, aria: 'Masse de l\'électron, en 10 puissance moins 31 kg' });
@@ -140,7 +139,7 @@
       zone.querySelectorAll('[data-part]').forEach(b => b.setAttribute('aria-pressed', b.dataset.part === st.part));
     }
     function regler(k, v) {
-      st[k] = v;
+      st[k] = v; st.touche = true;
       const i = zone.querySelector(`[data-r="${k}"]`); if (i && +i.value !== v) i.value = v;
       majReglages(); dessiner(); verifier();
     }
@@ -160,17 +159,19 @@
     };
 
     /* ---------- Défis ---------- */
-    const prep = o => () => { Object.keys(o).forEach(k => { st[k] = o[k]; const i = zone.querySelector(`[data-r="${k}"]`); if (i) i.value = o[k]; }); majReglages(); dessiner(); verifier(); if (c.tel()) c.onglet('reg'); };
+    const prep = o => () => { st.touche = false; Object.keys(o).forEach(k => { st[k] = o[k]; const i = zone.querySelector(`[data-r="${k}"]`); if (i) i.value = o[k]; }); majReglages(); dessiner(); verifier(); if (c.tel()) c.onglet('reg'); };
     const defis = CU.defis($('defis'), [
       { t: 'Fais <b>sortir l\'électron sans qu\'il touche</b> une armature, avec une déviation d\'au moins un quart de L / 2 (règle U ou v<sub>0</sub>).', preparer: prep({ part: 'e', U: 1500, L: 3, l: 12, lv: 7, al: 0, haut: '+' }),
-        ok: () => { const m = modele(); return st.part === 'e' && m.tChoc == null && Math.abs(m.zS) >= m.L / 8; } },
+        ok: () => { const m = modele(); return st.touche && st.part === 'e' && m.tChoc == null && Math.abs(m.zS) >= m.L / 8; } },
       { t: '<b>Inverse la déviation</b> d\'une même particule : observe-la déviée vers le haut, puis vers le bas.', preparer: prep({ part: 'p', U: 800, L: 4, l: 8, lv: 6, al: 0 }),
-        ok: () => { const s = st.signes[st.part] || {}; return s.h && s.b; } },
-      { t: 'Vérifie que le <b>poids est négligeable</b> : mets U = 0 et regarde la déviation due au poids seul (onglet « Valeurs »).', preparer: prep({ part: 'e', U: 200 }),
-        ok: () => st.U === 0 },
+        ok: () => { const s = st.signes[st.part] || {}; return s.h && s.b; },
+        question: { q: 'Quels réglages inversent la déviation ?', choix: [{ id: 'v', t: 'v<sub>0</sub> ou ℓ' }, { id: 'l', t: 'U ou L' }, { id: 's', t: 'la polarité ou le signe de la charge' }], bonne: 's', indice: 'Change un seul réglage à la fois et regarde de quel côté va la particule.' } },
+      { t: 'Vérifie que le <b>poids est négligeable</b> : mets U = 0 et regarde la déviation due au poids seul (onglet « Valeurs »).', preparer: prep({ part: 'e', U: 200, l: 10, lv: 7 }),
+        ok: () => st.U === 0 && Math.abs(modele().zP) < 1e-10,
+        question: { q: 'La déviation due au poids seul est :', choix: [{ id: 'mm', t: 'de l\'ordre du millimètre' }, { id: 'mic', t: 'de l\'ordre du micromètre' }, { id: 'at', t: 'plus petite qu\'un atome (10<sup>−10</sup> m)' }], bonne: 'at', indice: 'Lis la dernière ligne de l\'onglet « Valeurs ».' } },
       { t: '<b>Masse de l\'électron</b> (exercice 14) : avec la déviation z<sub>S</sub> mesurée, calcule m (onglet « Valeurs »).', preparer: () => { prep({ part: 'e', U: 400, L: 4, l: 10, lv: Math.log10(2.5e7), al: 0, haut: '+' })(); c.onglet('val'); },
         ok: () => masseOk },
-    ], { bilan: '<b>Tous les défis sont réussis !</b> Ouvre le « Bilan ».', surReussite: () => { if (c.tel()) setTimeout(() => c.onglet('defis'), 0); } });
+    ], { bilan: '<b>Tous les défis sont réussis !</b> Ouvre le « Bilan ».', cle: 'champ-uniforme-defis-deviation', surChangement: (r, ouverts) => { if (c.tel() || ouverts.length) setTimeout(() => c.onglet('defis'), 0); } });
     function verifier() {
       const m = modele();
       if (st.U > 0 && Math.abs(m.az) > 0) { const s = st.signes[st.part] = st.signes[st.part] || {}; s[m.az > 0 ? 'h' : 'b'] = true; }
