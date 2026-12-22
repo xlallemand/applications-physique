@@ -252,6 +252,10 @@
       'module_1', 'module_2', 'module_3', 'module_4', 'module_5', 'module_6', 'module_7', 'module_8',
       'module_9'] },
     'lecture-graphique': { pages: ['module_1', 'module_2', 'module_3'] },
+    'incertitudes': { ex: 6, pages: [
+      'module_1_cours', 'module_1_questions', 'module_2_cours', 'module_2_calculatrice', 'module_2_questions',
+      'module_3a_cours', 'module_3b_cours', 'module_3_simulation', 'module_3_questions',
+      'module_4a_cours', 'module_4b_cours', 'module_4_questions'] },
     'equations-physique-mobile': { pages: ['decouverte', 'seance', 'suivi', 'fiches'] },
     'calcul-numerique': { pages: ['decouverte', 'seance', 'defi', 'suivi', 'fiches'] },
     'equations-college': { pages: ['seance', 'suivi', 'fiches'] },

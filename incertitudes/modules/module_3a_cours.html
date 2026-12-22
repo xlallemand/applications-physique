@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : incertitude de type B — Incertitudes de mesure</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="inc.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="inc.js"></script>
+<script src="figures.js"></script>
+<script src="situations.js"></script>
+<script src="calculatrices.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 3 · COURS</span>
+    <h2 class="er-titre">Incertitude de type B</h2>
+    <p class="er-contexte">On n'a fait <b>qu'une seule mesure</b> : pas de statistiques possibles. L'incertitude-type se calcule à partir de l'appareil.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours du module 3, première partie : incertitude de type B.
+   1. La formule est fournie : on remplace   2. Elle ne l'est pas : graduation / √3
+   ============================================================ */
+const { exemple } = COURS;
+const { o, fr, rac, demo, versCours, cs, proche, figRegle } = INC;
+// erreurs habituelles sur « h divisé par une racine »
+const diagU = (h, b) => v => (proche(v, h, .01) ? `Tu as oublié de diviser par √${b}.` : proche(v, h / b, .02) ? `Il faut diviser par la racine carrée de ${b}, pas par ${b}.` : proche(v, h * Math.sqrt(b), .02) ? 'Il faut diviser, pas multiplier.' : proche(v, h / 2 / Math.sqrt(b), .02) ? 'Pas de division par 2 dans cette formule.' : '');
+
+function etape1(c_) {
+  const carte = c_.carte('1. La formule est fournie');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Type B.</b> L'énoncé donne la formule de u(x) et les caractéristiques de l'appareil : tu remplaces et tu calcules.</p></div>
+      <div class="ph-defile"><table class="inc-tab"><thead><tr><th>Appareil</th><th>Formule fournie</th></tr></thead><tbody>
+        <tr><td>Verrerie jaugée, tolérance t</td><td>u(V) = ${fr('t', rac('3'))}</td></tr>
+        <tr><td>Règle (deux lectures)</td><td>u(L) = ${fr('graduation', rac('6'))}</td></tr>
+        <tr><td>Balance de précision d</td><td>u(m) = ${fr('d', `2 × ${rac('3')}`)}</td></tr></tbody></table></div>
+      <p>Ces formules ne sont pas à apprendre.</p>
+    </div>
+    ${exemple(`<p>Longueur mesurée avec une règle graduée au millimètre :</p>${figRegle({ L: 6.4 })}
+      ${demo(['L = 64 mm', `u(L) = ${fr('1', rac('6'))}`, '= 0,41 mm', '> Même dernière décimale (2 décimales) :'])}<p class="inc-res">L = 64,00 mm avec l'incertitude-type u(L) = 0,41 mm</p>`, 'Exemple : une règle')}
+    ${exemple(`<p>Pipette jaugée de 10 mL, tolérance ± 0,04 mL :</p>${demo([`u(V) = ${fr('0,04', rac('3'))}`, '= 0,023 mL'])}<p class="inc-res">V = 10,000 mL avec l'incertitude-type u(V) = 0,023 mL</p>`, 'Exemple : une pipette jaugée')}`);
+  c_.aToi(carte, [
+    { titre: 'Une fiole jaugée', enonce: `<p>Fiole jaugée de 250 mL, tolérance t = 0,15 mL. Formule fournie : u(V) = ${fr('t', rac('3'))}.</p>`, parties: [
+      versCours({ type: 'nombre', q: 'Calcule u(V).', label: 'u(V) =', valeur: .15 / Math.sqrt(3), unite: 'mL', signe: false, calc: true, rel: .02, affiche: '0,087', diag: diagU(.15, 3), solution: demo([`u(V) = ${fr('0,15', rac('3'))}`, '= 0,087 mL']) }),
+      versCours({ type: 'resultat', q: 'Écris le résultat.', nom: 'V', x: 250, u: .15 / Math.sqrt(3), unite: 'mL', solution: '<p class="inc-res">V = 250,000 mL avec l\'incertitude-type u(V) = 0,087 mL</p>' }) ] },
+    { titre: 'Une balance', enonce: `<p>m = 2,25 g sur une balance au centième de gramme : d = 0,01 g. Formule fournie : u(m) = ${fr('d', `2 × ${rac('3')}`)}.</p>`, parties: [
+      versCours({ type: 'nombre', q: 'Calcule u(m).', label: 'u(m) =', valeur: .01 / 2 / Math.sqrt(3), unite: 'g', signe: false, calc: true, rel: .03, affiche: '0,0029',
+        diag: v => (proche(v, .01 / Math.sqrt(3), .02) ? 'Tu as oublié le 2 du dénominateur.' : proche(v, .01 / 2 * Math.sqrt(3), .02) ? 'Mets le dénominateur entre parenthèses : 0,01 ÷ (2 × √3).' : ''), solution: demo([`u(m) = ${fr('0,01', `2 × ${rac('3')}`)}`, '= 0,0029 g']) }) ] }]);
+  return carte;
+}
+function etape2(c_) {
+  const carte = c_.carte('2. La formule n\'est pas fournie');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">La seule formule à connaître :</b></p><p class="ph-formule grand">u(x) = ${fr('graduation', rac('3'))}</p></div>
+      <p>La graduation est la valeur d'<b>une</b> division de l'appareil, dans l'unité de la mesure.</p>
+    </div>
+    ${exemple(`<p>On lit T = 21,5 °C sur un thermomètre gradué tous les 0,5 °C.</p>${demo([`u(T) = ${fr('0,5', rac('3'))}`, '= 0,29 °C'])}<p class="inc-res">T = 21,50 °C avec l'incertitude-type u(T) = 0,29 °C</p>`)}`);
+  c_.aToi(carte, [
+    { titre: 'Une éprouvette graduée', enonce: '<p>On lit V = 46 mL sur une éprouvette qui porte 10 divisions entre 40 mL et 50 mL.</p>', parties: [
+      versCours({ type: 'nombre', q: 'Que vaut une graduation ?', label: '1 graduation =', valeur: 1, unite: 'mL', signe: false, solution: demo([`${fr('50 − 40', '10')} = 1 mL`]), diag: v => (v === 10 ? '10 mL, c\'est l\'écart entre 40 et 50 : partage-le en 10.' : '') }),
+      versCours({ type: 'nombre', q: 'L\'énoncé ne donne aucune formule. Calcule u(V).', label: 'u(V) =', valeur: 1 / Math.sqrt(3), unite: 'mL', signe: false, calc: true, rel: .02, affiche: '0,58', diag: v => (proche(v, 1 / Math.sqrt(6), .02) ? 'Sans formule fournie, c\'est √3.' : diagU(1, 3)(v)), solution: demo([`u(V) = ${fr('1', rac('3'))}`, '= 0,58 mL']) }) ] },
+    { titre: 'Une burette', enonce: '<p>On lit V = 14,2 mL sur une burette graduée tous les 0,1 mL. Aucune formule n\'est fournie.</p>', parties: [
+      versCours({ type: 'resultat', q: 'Calcule u(V), puis écris le résultat.', nom: 'V', x: 14.2, u: .1 / Math.sqrt(3), unite: 'mL', solution: demo([`u(V) = ${fr('0,1', rac('3'))}`, '= 0,058 mL', 'V = 14,200 mL']) }) ] }]);
+  return carte;
+}
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Type B : une seule mesure. Formule fournie : je remplace.</p></div>
+    <div class="cle"><p>Aucune formule fournie :</p><p class="ph-formule">u(x) = ${fr('graduation', rac('3'))}</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3b_cours.html">Suite du cours : grandeur calculée →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html">Fiche récapitulative</a></div>`);
+  return carte;
+}
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+INC.menu('module_3a_cours');
+</script>
+</body>
+</html>

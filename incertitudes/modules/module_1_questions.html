@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : questions — Incertitudes de mesure</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="inc.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="inc.js"></script>
+<script src="figures.js"></script>
+<script src="situations.js"></script>
+<script src="calculatrices.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* ============================================================
+   Série du module 1 : 10 questions (valeurs tirées au hasard).
+   1. vocabulaire : associer   2. définition de u(x)      3. incertitude relative     4. mesure la moins dispersée
+   5. intervalle à 68 %        6. loi normale : 68, 95 %  7. chiffres significatifs   8 à 10. écrire un résultat, trouver l'erreur
+   ============================================================ */
+const { o, fq, fr, demo, fmt, cs, hasard, melanger, entre, proche, XREF, XEXP, figGauss, figIntervalle, ecrireU, ecrireX, decimales } = INC;
+const GL = INC.GL;
+
+function vocabulaire() {
+  const S = hasard([
+    { t: 'La masse volumique de l\'éthanol lue dans une table est 0,789 g·mL<sup>−1</sup>. Un groupe mesure 0,80 g·mL<sup>−1</sup>, avec une incertitude-type de 0,02 g·mL<sup>−1</sup>.', v: ['0,789 g·mL<sup>−1</sup>', '0,80 g·mL<sup>−1</sup>', '0,02 g·mL<sup>−1</sup>'] },
+    { t: 'Un vinaigre est étiqueté « 8,0 % ». Un titrage donne 7,8 %, avec une incertitude-type de 0,1 %.', v: ['8,0 %', '7,8 %', '0,1 %'] },
+    { t: 'La célérité du son dans l\'air à 20 °C est 343 m·s<sup>−1</sup>. Un élève trouve 338 m·s<sup>−1</sup>, avec une incertitude-type de 6 m·s<sup>−1</sup>.', v: ['343 m·s<sup>−1</sup>', '338 m·s<sup>−1</sup>', '6 m·s<sup>−1</sup>'] }]);
+  const B = ['ref', 'exp', 'u'], I = { ref: 'Cette valeur vient d\'une table ou d\'une étiquette : elle n\'a pas été mesurée ici.', exp: 'Cette valeur est le résultat de l\'expérience.', u: 'Cette valeur chiffre la dispersion : elle est petite devant la mesure.' };
+  return { theme: 'Vocabulaire', enonce: `<p>${S.t}</p>`, parties: [{ type: 'grille', q: 'Que représente chaque valeur ?', options: [o('ref', XREF), o('exp', XEXP), o('u', 'u(x)')], lignes: melanger(S.v.map((v, i) => ({ id: i, label: v, bonne: B[i], indice: I[B[i]] }))), solution: `<p>${XREF} : ${S.v[0]} ; ${XEXP} : ${S.v[1]} ; u(x) : ${S.v[2]}.</p>` }] };
+}
+function definition() {
+  return { theme: 'Incertitude-type', parties: [hasard([
+    fq.choix('L\'incertitude-type u(x) estime :', [o('v', 'la variabilité (dispersion) de la mesure'), o('e', 'l\'écart entre la mesure et la valeur de référence'), o('f', 'le nombre d\'erreurs de l\'expérimentateur')], 'v', { indices: { e: `Cet écart est |${XEXP} − ${XREF}|. u(x) existe même sans valeur de référence.`, f: 'L\'incertitude-type existe même quand la mesure est bien faite.' }, solution: '<p>u(x) estime la variabilité de la mesure.</p>' }),
+    fq.choix('Quelle est l\'unité de l\'incertitude-type sur une masse exprimée en grammes ?', [o('g', 'le gramme'), o('p', 'le pourcentage'), o('r', 'aucune unité')], 'g', { indices: { p: 'C\'est l\'incertitude <b>relative</b> qui s\'exprime en %.', r: 'C\'est l\'incertitude <b>relative</b> qui n\'a pas d\'unité.' }, solution: '<p>u(m) a la même unité que m.</p>' })])] };
+}
+function relative() {
+  const S = hasard([{ g: 'V', x: 12.4, u: .3, U: 'mL' }, { g: 'm', x: 5.2, u: .04, U: 'g' }, { g: 'T', x: 1.42, u: .05, U: 's' }, { g: 'd', x: 85, u: 2, U: 'cm' }]), r = S.u / S.x * 100;
+  return { theme: 'Incertitude relative', enonce: `<p>${S.g} = ${fmt(S.x)} ${S.U} et u(${S.g}) = ${fmt(S.u)} ${S.U}.</p>`, parties: [fq.nombre('Calcule l\'incertitude relative, en %.', `${fr(`u(${S.g})`, S.g)} =`, r, '%', { signe: false, calc: true, rel: .06, affiche: cs(r, 2),
+    diag: v => (proche(v, r / 100, .06) ? 'Multiplie par 100 pour l\'exprimer en %.' : proche(v, S.x / S.u, .05) || proche(v, S.x / S.u * 100, .05) ? 'Tu as inversé la fraction : u est au numérateur.' : ''),
+    solution: demo([`${fr(`u(${S.g})`, S.g)} = ${fr(fmt(S.u), fmt(S.x))}`, `= ${cs(r / 100, 2)}`, `= ${cs(r, 2)} %`]) })] };
+}
+function comparer() {
+  const L = hasard([[['m = 2,50 g ; u(m) = 0,05 g', 2], ['V = 50,0 mL ; u(V) = 0,5 mL', 1], ['T = 20 °C ; u(T) = 1 °C', 5]], [['d = 4,0 m ; u(d) = 0,1 m', 2.5], ['Δt = 12,0 s ; u(Δt) = 0,6 s', 5], ['F = 2,00 N ; u(F) = 0,02 N', 1]]]);
+  const bon = L.reduce((a, b) => (b[1] < a[1] ? b : a));
+  return { theme: 'Mesure la moins dispersée', parties: [fq.choix('Laquelle de ces mesures est la moins dispersée, en valeur relative ?', L.map((l, i) => o('x' + i, l[0])), 'x' + L.indexOf(bon), { colonne: true, indice: 'Calcule u(x) ÷ x pour chaque mesure : on cherche la plus petite incertitude <b>relative</b>, pas la plus petite incertitude-type.',
+    solution: `${L.map(l => `<p>${l[0]} : ${fmt(l[1])} %</p>`).join('')}` })] };
+}
+function intervalle() {
+  const S = hasard([{ g: 'V', x: 18.2, u: .3, U: 'mL', min: 17.2, max: 19.2, pas: .1, d: 1 }, { g: 'm', x: 5.18, u: .04, U: 'g', min: 5.06, max: 5.3, pas: .02, d: 2 }, { g: 'L', x: 143, u: 2, U: 'mm', min: 136, max: 150, pas: 1, d: 0 }]);
+  return { theme: 'Intervalle', enonce: `<p>${S.g} = ${fmt(S.x)} ${S.U} et u(${S.g}) = ${fmt(S.u)} ${S.U}.</p>`, parties: [{ type: 'gabarit', q: `Entre quelles valeurs ${S.g} a-t-elle environ 68 % de chances de se trouver ?`.replace('V a-t-elle', 'V a-t-il'), morceaux: ['entre', { v: +(S.x - S.u).toFixed(3), tol: 1e-6, aria: 'borne inférieure' }, `${S.U} et`, { v: +(S.x + S.u).toFixed(3), tol: 1e-6, aria: 'borne supérieure' }, S.U],
+    diag: v => (Math.abs(v[0] - S.x + 2 * S.u) < 1e-6 ? '68 % correspond à <b>une</b> incertitude-type de chaque côté. Avec 2 u, c\'est 95 %.' : Math.abs(v[0] - S.x + S.u / 2) < 1e-6 ? 'Enlève u entière d\'un côté, ajoute u entière de l\'autre.' : 'Enlève u, puis ajoute u.'),
+    solution: demo([`${fmt(S.x)} − ${fmt(S.u)} = ${fmt(S.x - S.u)} ${S.U}`, `${fmt(S.x)} + ${fmt(S.u)} = ${fmt(S.x + S.u)} ${S.U}`]) + figIntervalle({ x: S.x, u: S.u, nom: S.g, unite: S.U, min: S.min, max: S.max, pas: S.pas, dec: S.d }) }] };
+}
+function normale() {
+  const k = hasard([1, 2]);
+  return { theme: 'Loi normale', figure: z => { z.innerHTML = figGauss({ nb: k, muet: true }); }, parties: [fq.choix(`Quelle proportion des mesures se trouve entre ${XREF} − ${k > 1 ? '2 ' : ''}u(x) et ${XREF} + ${k > 1 ? '2 ' : ''}u(x) ?`, [o('50', '50 %'), o('68', '68 %'), o('95', '95 %'), o('100', '100 %')], k > 1 ? '95' : '68', { melanger: false,
+    indices: { 50: 'La moitié des mesures est de chaque côté du centre, ce n\'est pas la question.', 68: '68 % correspond à une seule incertitude-type de chaque côté.', 95: '95 % correspond à deux incertitudes-types de chaque côté.', 100: 'La courbe de Gauss ne s\'arrête jamais tout à fait : on n\'atteint pas 100 %.' }, solution: '<p>68 % à moins d\'une incertitude-type du centre, 95 % à moins de deux.</p>' })] };
+}
+function arrondirU() {
+  const L = melanger([['0,002813', '0,0028'], ['0,01964', '0,020'], ['0,2887', '0,29'], ['1,4142', '1,4'], ['0,0577', '0,058'], ['0,408', '0,41'], ['3,96', '4,0'], ['0,1249', '0,12']]).slice(0, 1)[0], v = INC.lire(L[0]);
+  const faux = [cs(v, 1), cs(v, 3), fmt(v, 2), fmt(v, 1)].filter((x, i, a) => x !== L[1] && a.indexOf(x) === i).slice(0, 3);
+  return { theme: 'Arrondir l\'incertitude-type', parties: [fq.choix(`La calculatrice affiche u = ${L[0]}. Quelle écriture garder ?`, [o('ok', L[1])].concat(faux.map((x, i) => o('f' + i, x))), 'ok', { colonne: false, indice: 'Il faut 2 chiffres significatifs. Les zéros de gauche ne comptent pas, un zéro final compte.', solution: `<p>2 chiffres significatifs : u = ${L[1]}.</p>` })] };
+}
+const RES = [['m', 'm', 5.18347, .01528, 'g'], ['V<sub>E</sub>', 'V<sub>E</sub>', 12.3857, .05773, 'mL'], ['c', 'c', .1, .00237, INC.MOLL], ['T', 'T', 1.4283, .0117, 's'], ['v', 'v', 341.62, 2.36, INC.MS], ['θ', 'θ', 21.5, .2887, '°C'], ['λ', 'λ', 651.8, 14.2, 'nm'], ['f \'', 'f \'', 12.4833, .0964, 'cm'], ['ρ', 'ρ', .7891, .00961, 'g·mL<sup>−1</sup>']];
+let tirage = [];
+function ecrire(k) {
+  const R = tirage[k], X = ecrireX(R[2], R[3]), U = ecrireU(R[3]), d = decimales(R[3]);
+  return { theme: 'Écrire un résultat', enonce: `<p>${R[0]} = ${fmt(R[2])} ${R[4]} et u(${R[1]}) = ${fmt(R[3])} ${R[4]}.</p>`, parties: [{ type: 'resultat', q: 'Écris le résultat comme dans un compte rendu.', nom: R[0], x: R[2], u: R[3], unite: R[4],
+    solution: demo(['> 2 chiffres significatifs :', `u(${R[1]}) = ${U} ${R[4]}`, `> ${d ? `${d} décimale${d > 1 ? 's' : ''}` : 'Aucune décimale'}, donc :`, `${R[0]} = ${X} ${R[4]}`]) }] };
+}
+function erreur() {
+  const S = hasard([
+    { q: 'V = 24,637 mL avec l\'incertitude-type u(V) = 0,18 mL', b: 'd', s: 'V = 24,64 mL avec l\'incertitude-type u(V) = 0,18 mL' },
+    { q: 'm = 0,54 g avec l\'incertitude-type u(m) = 0,0028 g', b: 'd', s: 'm = 0,5400 g avec l\'incertitude-type u(m) = 0,0028 g' },
+    { q: 'T = 1,427 s avec l\'incertitude-type u(T) = 0,012 s', b: 'ok', s: 'T = 1,427 s avec l\'incertitude-type u(T) = 0,012 s' },
+    { q: 'f \' = 12,483 cm avec l\'incertitude-type u(f \') = 0,096', b: 'u', s: 'f \' = 12,483 cm avec l\'incertitude-type u(f \') = 0,096 cm' },
+    { q: 'd = 1,2036 m avec l\'incertitude-type u(d) = 0,0031 m', b: 'ok', s: 'd = 1,2036 m avec l\'incertitude-type u(d) = 0,0031 m' },
+    { q: 'v = 341,6 m·s<sup>−1</sup> avec l\'incertitude-type u(v) = 2,361 m·s<sup>−1</sup>', b: 'c', s: 'v = 341,6 m·s<sup>−1</sup> avec l\'incertitude-type u(v) = 2,4 m·s<sup>−1</sup>' }]);
+  return { theme: 'Trouver l\'erreur', enonce: `<p>Un élève écrit :</p><p class="inc-res">${S.q}</p>`, parties: [fq.choix('Que faut-il en penser ?', [o('ok', 'Tout est correct.'), o('d', 'La valeur n\'a pas la même dernière décimale que l\'incertitude-type.'), o('c', 'L\'incertitude-type n\'a pas 2 chiffres significatifs.'), o('u', 'Il manque une unité.')], S.b, { colonne: true, melanger: false,
+    indice: 'Vérifie dans l\'ordre : unités, 2 chiffres significatifs pour u, même dernière décimale.', solution: `<p>Écriture correcte :</p><p class="inc-res">${S.s}</p>` })] };
+}
+INC.serie({ app: document.getElementById('app'), badge: 'MODULE 1 · QUESTIONS', titre: 'Vocabulaire et écriture d\'un résultat', intro: '<p class="er-contexte">Garde ta calculatrice à portée de main.</p>',
+  questions: () => { tirage = melanger(RES); return [vocabulaire(), definition(), relative(), comparer(), intervalle(), normale(), arrondirU(), ecrire(0), ecrire(1), erreur()]; },
+  revoir: { href: 'module_1_cours.html', label: 'Revoir le cours' }, suite: { href: 'module_2_cours.html', label: 'Module 2 : incertitude de type A →' } });
+INC.menu('module_1_questions');
+</script>
+</body>
+</html>

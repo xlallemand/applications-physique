@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : fiche récapitulative — Incertitudes de mesure</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="inc.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="inc.js"></script>
+<script src="figures.js"></script>
+<script src="situations.js"></script>
+<script src="calculatrices.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 3 */
+const { fr, rac, carre, demo, GL } = INC;
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 3 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Type B et grandeur calculée</h2></div>
+  <section class="er-card" id="type-b"><h3 class="cours-titre">Une seule mesure</h3>
+    <div class="cle"><p>Formule fournie : je remplace.</p><p>Aucune formule fournie, la seule à connaître :</p><p class="ph-formule grand">u(x) = ${fr('graduation', rac('3'))}</p></div>
+    <p>Exemples de formules fournies : verrerie de tolérance t, u(V) = ${fr('t', rac('3'))} ; règle, u(L) = ${fr('graduation', rac('6'))}.</p></section>
+  <section class="er-card" id="composee"><h3 class="cours-titre">Grandeur calculée : formule fournie</h3>
+    <div class="cle"><p class="ph-formule">${fr('u(G)', 'G')} = ${rac(`${carre('u(L)', 'L')} + ${carre('u(V)', 'V')} + …`)}</p><p>Je calcule la racine, puis je multiplie par G.</p></div>
+    <p>Exemple : c<sub>m</sub> = ${fr('m', 'V')} avec m = 2,25 g, u(m) = 0,0029 g, V = 0,1000 L, u(V) = 0,000058 L.</p>
+    ${demo([`c<sub>m</sub> = 22,5 ${GL}`, `${fr('u(c<sub>m</sub>)', 'c<sub>m</sub>')} = 0,00142`, 'u(c<sub>m</sub>) = 0,00142 × 22,5', `= 0,032 ${GL}`])}
+    <p class="inc-res">c<sub>m</sub> = 22,500 ${GL} avec l'incertitude-type u(c<sub>m</sub>) = 0,032 ${GL}</p></section>
+  <section class="er-card" id="monte-carlo"><h3 class="cours-titre">Grandeur calculée : Monte-Carlo</h3>
+    <div class="cle"><p>Dans le programme fourni, je complète les valeurs et les incertitudes-types, ou les tolérances si le programme divise par √3.</p><p>Je lance. Moyenne → G. Écart-type → u(G).</p></div>
+    <div class="er-actions"><a class="btn-secondary" style="text-decoration:none" href="module_3_simulation.html">Simulateur</a></div></section>
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_3a_cours.html">Revoir le cours</a>
+    <a class="btn-primary" style="text-decoration:none" href="module_3_questions.html">Questions du module 3</a></div>`;
+INC.menu('fiche_3');
+</script>
+</body>
+</html>

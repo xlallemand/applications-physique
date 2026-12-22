@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : grandeur calculée — Incertitudes de mesure</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="inc.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="inc.js"></script>
+<script src="figures.js"></script>
+<script src="situations.js"></script>
+<script src="calculatrices.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 3 · COURS</span>
+    <h2 class="er-titre">Grandeur calculée : formule ou Monte-Carlo</h2>
+    <p class="er-contexte">Une concentration, une vitesse… se <b>calculent</b> à partir de plusieurs mesures. Chacune apporte son incertitude au résultat.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours du module 3, seconde partie : incertitude d'une grandeur calculée.
+   1. Formule composée (fournie)   2. Simulation de Monte-Carlo (programme fourni)
+   Exemple de la fiche : c_m = m / V
+   ============================================================ */
+const { exemple } = COURS;
+const { o, fr, rac, carre, demo, versCours, cs, proche, GL, MOLL, COMPOSEES, incert, valeurs, uComposee, codeHtml, programme, partieProgramme } = INC;
+const CM = COMPOSEES[0], TI = COMPOSEES[2];
+const donnees = S => ({ v: valeurs(S), u: incert(S) });
+
+function etape1(c_) {
+  const carte = c_.carte('1. Avec la formule fournie');
+  const D = donnees(TI), rel = Math.sqrt(TI.gr.reduce((a, g) => a + Math.pow(D.u[g.id] / D.v[g.id], 2), 0)), uc = uComposee(TI, D.v, D.u);
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Une grandeur G se calcule avec des multiplications et des divisions de grandeurs mesurées L, V…</p>
+      <div class="cle"><p>L'incertitude relative de G se calcule avec les incertitudes relatives de chaque mesure. La formule est fournie :</p>
+        <p class="ph-formule">${fr('u(G)', 'G')} = ${rac(`${carre('u(L)', 'L')} + ${carre('u(V)', 'V')} + …`)}</p>
+        <p>Multiplie ensuite par G pour obtenir u(G).</p></div>
+    </div>
+    ${exemple(`<p>On dissout m = 2,25 g dans une fiole de V = 0,1000 L.</p><p>u(m) = 0,0029 g et u(V) = 0,000058 L.</p>
+      ${demo([`c<sub>m</sub> = ${fr('m', 'V')} = ${fr('2,25', '0,1000')}`, `= 22,5 ${GL}`, '> Incertitude relative :', `${fr('u(c<sub>m</sub>)', 'c<sub>m</sub>')} = ${rac(`${carre('0,0029', '2,25')} + ${carre('0,000058', '0,1000')}`)}`, '= 0,00142', '> On multiplie par c<sub>m</sub> :', 'u(c<sub>m</sub>) = 0,00142 × 22,5', `= 0,032 ${GL}`])}
+      <p class="inc-res">c<sub>m</sub> = 22,500 ${GL} avec l'incertitude-type u(c<sub>m</sub>) = 0,032 ${GL}</p>`)}`);
+  c_.aToi(carte, [{ titre: 'Un titrage', enonce: `<p>c<sub>A</sub> = ${fr('c<sub>B</sub> × V<sub>E</sub>', 'V<sub>A</sub>')} avec :</p>
+      <p>c<sub>B</sub> = 0,100 ${MOLL} et u(c<sub>B</sub>) = 0,0005 ${MOLL}</p><p>V<sub>E</sub> = 12,4 mL et u(V<sub>E</sub>) = 0,10 mL</p><p>V<sub>A</sub> = 10,0 mL et u(V<sub>A</sub>) = 0,012 mL</p>
+      <p>Formule fournie :</p><p class="ph-formule">${INC.formuleU(TI)}</p>`, parties: [
+    versCours({ type: 'nombre', q: 'Calcule la concentration.', label: 'c<sub>A</sub> =', valeur: .124, unite: MOLL, signe: false, calc: true, rel: .005, affiche: '0,124', solution: demo([`c<sub>A</sub> = ${fr('0,100 × 12,4', '10,0')}`, `= 0,124 ${MOLL}`]) }),
+    versCours({ type: 'nombre', q: 'Calcule l\'incertitude relative (en écriture décimale, sans %).', label: `${fr('u(c<sub>A</sub>)', 'c<sub>A</sub>')} =`, valeur: rel, unite: '', signe: false, calc: true, rel: .03, affiche: '0,0096',
+      diag: v => (proche(v, rel * rel, .05) ? 'Il manque la racine carrée.' : proche(v, .005 + .1 / 12.4 + .0012, .03) ? 'Chaque terme doit être élevé au carré avant d\'être ajouté.' : proche(v, rel * 100, .03) ? 'C\'est la valeur en % : divise par 100.' : ''),
+      solution: demo([`${fr('0,0005', '0,100')} = 0,0050`, `${fr('0,10', '12,4')} = 0,0081`, `${fr('0,012', '10,0')} = 0,0012`, `${rac('0,0050<sup>2</sup> + 0,0081<sup>2</sup> + 0,0012<sup>2</sup>')} = 0,0096`]) }),
+    versCours({ type: 'resultat', q: 'Calcule u(c<sub>A</sub>), puis écris le résultat.', nom: 'c<sub>A</sub>', x: .124, u: uc, unite: MOLL, diag: (vx, vu) => (vu != null && proche(vu, rel, .05) ? 'Tu as écrit l\'incertitude relative : multiplie-la par c<sub>A</sub>.' : ''),
+      solution: demo(['u(c<sub>A</sub>) = 0,0096 × 0,124', `= 0,0012 ${MOLL}`, `c<sub>A</sub> = 0,1240 ${MOLL}`]) }) ] }]);
+  return carte;
+}
+
+function etape2(c_) {
+  const carte = c_.carte('2. Avec une simulation de Monte-Carlo');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Principe.</b> Le programme simule un très grand nombre d'expériences. À chaque fois, il tire au hasard chaque grandeur mesurée autour de sa valeur, selon son incertitude-type, et calcule G.</p>
+        <p>La <b>moyenne</b> de toutes les valeurs de G donne G. Leur <b>écart-type</b> donne <b>u(G)</b>.</p></div>
+      <p>Le programme est fourni. Tu complètes seulement :</p>
+      <ul class="inc-liste"><li>la valeur de chaque grandeur mesurée ;</li><li>son incertitude-type, ou sa <b>tolérance</b> : dans ce cas le programme calcule lui-même u = tolérance ÷ √3.</li></ul>
+      <p>En Python, la virgule s'écrit avec un <b>point</b>.</p>
+    </div>
+    ${exemple(`<p>Même expérience : m = 2,25 g avec u(m) = 0,0029 g ; V = 0,1000 L, tolérance de la fiole 0,0001 L.</p>
+      ${codeHtml(programme(CM, valeurs(CM)))}
+      <p>Le programme affiche :</p>${codeHtml(['moyenne : 22.500087', 'écart-type : 0.031761'])}
+      <p class="inc-res">c<sub>m</sub> = 22,500 ${GL} avec l'incertitude-type u(c<sub>m</sub>) = 0,032 ${GL}</p>
+      <p>C'est le même résultat qu'avec la formule.</p>`)}`);
+  const RHO = COMPOSEES[4];
+  c_.aToi(carte, [
+    { titre: 'Complète le programme', enonce: '<p>On pèse 50 mL de liquide pour calculer sa masse volumique.</p><p>m = 39,45 g et u(m) = 0,003 g</p><p>V = 50 mL, tolérance de l\'éprouvette : 1 mL</p>', parties: [
+      versCours(partieProgramme({ S: RHO, v: valeurs(RHO), u: { m: { u: .003 }, V: { tol: 1 } }, q: 'Complète les quatre valeurs.', solution: '<p>Valeurs : 39.45 et 50. Incertitude-type de m : 0.003. Tolérance de V : 1.</p>' })),
+      versCours({ type: 'resultat', q: 'Le programme affiche « moyenne : 0.78911 » et « écart-type : 0.009122 ». Écris le résultat.', nom: 'ρ', x: .78911, u: .009122, unite: 'g·mL<sup>−1</sup>', solution: demo(['u(ρ) = 0,0091 g·mL<sup>−1</sup>', '> 4 décimales :', 'ρ = 0,7891 g·mL<sup>−1</sup>']) }) ] },
+    { titre: 'Le bon calcul', parties: [versCours({ type: 'choix', q: 'Pour obtenir u(G) avec la simulation, faut-il diviser l\'écart-type par √N ?', options: [o('n', 'Non'), o('o', 'Oui')], bonne: 'n', indices: { o: 'Chaque tirage représente <b>une</b> expérience entière. On cherche l\'incertitude sur une expérience : c\'est directement l\'écart-type.' }, solution: '<p>Non : l\'écart-type des résultats simulés est directement u(G).</p>' })] }]);
+  return carte;
+}
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Formule fournie : je calcule l'incertitude relative, puis je multiplie par G.</p></div>
+    <div class="cle"><p>Monte-Carlo : je complète les valeurs et les incertitudes-types (ou les tolérances). Moyenne → G. Écart-type → u(G).</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3_simulation.html">Simulateur : Monte-Carlo →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="module_3_questions.html">Questions du module 3</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html">Fiche récapitulative</a></div>`);
+  return carte;
+}
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+INC.menu('module_3b_cours');
+</script>
+</body>
+</html>
