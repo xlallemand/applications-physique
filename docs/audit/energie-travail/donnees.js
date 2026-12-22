@@ -25,7 +25,9 @@ window.AUDIT = {
    "page": "modules/module_4.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "ET-02",
@@ -39,7 +41,9 @@ window.AUDIT = {
    "page": "modules/module_3_questions.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "ET-03",
@@ -53,7 +57,9 @@ window.AUDIT = {
    "page": "modules/module_2c_cours.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "ET-04",
@@ -67,7 +73,9 @@ window.AUDIT = {
    "page": "modules/module_3b_cours.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "refuser",
+   "commentaire": ""
   },
   {
    "id": "ET-05",
@@ -81,7 +89,9 @@ window.AUDIT = {
    "page": "modules/module_3_questions.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "ET-06",
@@ -95,7 +105,9 @@ window.AUDIT = {
    "page": "modules/module_1d_cours.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "modifier",
+   "commentaire": "Toujours écrire W=|q| U et le signe d'après le sens de la force (travail moteur ou résistant)"
   },
   {
    "id": "ET-07",
@@ -109,7 +121,9 @@ window.AUDIT = {
    "page": "modules/module_3_simulation.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "ET-08",
@@ -123,7 +137,9 @@ window.AUDIT = {
    "page": "modules/module_1_questions.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "ET-09",
@@ -137,7 +153,9 @@ window.AUDIT = {
    "page": "modules/module_3_simulation.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "ET-10",
@@ -151,7 +169,9 @@ window.AUDIT = {
    "page": "modules/module_2_questions.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "ET-11",
@@ -165,7 +185,9 @@ window.AUDIT = {
    "page": "modules/module_4.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "ET-12",
@@ -179,7 +201,9 @@ window.AUDIT = {
    "page": "modules/module_4.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "ET-13",
@@ -193,7 +217,9 @@ window.AUDIT = {
    "page": "modules/module_2_questions.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "ET-14",
@@ -207,7 +233,9 @@ window.AUDIT = {
    "page": "modules/module_3c_cours.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "ET-15",
@@ -221,7 +249,9 @@ window.AUDIT = {
    "page": "modules/module_4.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "ET-16",
@@ -235,7 +265,9 @@ window.AUDIT = {
    "page": "modules/module_3c_cours.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   }
  ]
 };

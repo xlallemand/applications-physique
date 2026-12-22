@@ -27,7 +27,9 @@ window.AUDIT = {
    "commit": "1aebf2c",
    "fait": "Réalisée. Même contrôle pour Σ F et pour a.",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "LN-02",
@@ -44,7 +46,9 @@ window.AUDIT = {
    "commit": "13924bc",
    "fait": "Réalisée. L'ordre reste fixe pour oui / non, les six phrases et accéléré / ralenti / uniforme ; pour ceux-là, la bonne réponse n'est plus toujours en premier.",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "LN-03",
@@ -61,7 +65,9 @@ window.AUDIT = {
    "commit": "08ee5b2",
    "fait": "Réalisée. ",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "LN-04",
@@ -78,7 +84,9 @@ window.AUDIT = {
    "commit": "764e69b",
    "fait": "Réalisée. ",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "LN-05",
@@ -95,7 +103,9 @@ window.AUDIT = {
    "commit": "62f84fe",
    "fait": "Réalisée. ",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "LN-17",
@@ -112,7 +122,9 @@ window.AUDIT = {
    "commit": "b49fde9",
    "fait": "Réalisée. La série garde 10 questions : ces deux-là et la pente avec frottements remplacent une « accélération », une « résultante » et une question d'unités ou de conversion. Système et référentiel peuvent être échangés. Pas de capture « avant » : la question n'existait pas.",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "LN-06",
@@ -129,7 +141,9 @@ window.AUDIT = {
    "commit": "6810921",
    "fait": "Réalisée. ",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "LN-07",
@@ -146,7 +160,9 @@ window.AUDIT = {
    "commit": "8a54edb",
    "fait": "Réalisée. Les projections de la série et du cours 4e se donnent maintenant à 2 chiffres significatifs, comme les données.",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "LN-08",
@@ -163,7 +179,9 @@ window.AUDIT = {
    "commit": "bb3026a",
    "fait": "Réalisée. Contrôle par l'option --egal de typo.py et verif-typo.js. Elle reste facultative : les autres applications ne sont pas encore corrigées. Une espace reste dans la solution de l'exercice 3 : ce texte vient de bilan-forces.",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "LN-09",
@@ -180,7 +198,9 @@ window.AUDIT = {
    "commit": "7a83752",
    "fait": "Réalisée. ",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "LN-11",
@@ -197,7 +217,9 @@ window.AUDIT = {
    "commit": "5c0e588",
    "fait": "Réalisée. ",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "LN-12",
@@ -214,7 +236,9 @@ window.AUDIT = {
    "commit": "24bd7c9",
    "fait": "Réalisée. J'ai gardé tes deux phrases « Avant le choc » et « Au moment du choc » ; c'est l'annonce de l'exemple qui parle maintenant d'un obstacle heurté.",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "LN-13",
@@ -231,7 +255,9 @@ window.AUDIT = {
    "commit": "2cae3d7",
    "fait": "Réalisée. Pas de capture pour la conservation des défis : ils restent réussis après un rechargement (testé).",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "LN-15",
@@ -248,7 +274,9 @@ window.AUDIT = {
    "commit": "89f9ee2",
    "fait": "Réalisée. L'exercice compte dans la progression quand toutes ses situations sont faites. Les anciens scores restent affichés.",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "LN-16",
@@ -265,7 +293,9 @@ window.AUDIT = {
    "commit": "ac366ff",
    "fait": "Réalisée. La série contient maintenant une pente sans frottements et une avec. Le cours 4e et la fiche donnent les deux relations.",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "LN-18",
@@ -282,7 +312,9 @@ window.AUDIT = {
    "commit": "07e4e58",
    "fait": "Réalisée. bilan-forces et forces-vitesse affichent aussi les thèmes à revoir, sans lien de cours pour l'instant.",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "LN-10",
@@ -299,7 +331,9 @@ window.AUDIT = {
    "commit": "d82abf9",
    "fait": "Réalisée. ",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "LN-14",
@@ -316,7 +350,9 @@ window.AUDIT = {
    "commit": "8953493",
    "fait": "Réalisée. Rien à voir à l'écran : 2 réécritures en 1,5 s de lecture, contre 60 par seconde avant.",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "LN-19",

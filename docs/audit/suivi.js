@@ -8,34 +8,34 @@ window.SUIVI = {
    "dossier": "lois-newton",
    "titre": "Forces et mouvement : lois de Newton",
    "groupe": "Terminale spécialité",
-   "etape": "a-verifier",
+   "etape": "termine",
    "prefixe": "LN",
    "depart": "62d37a3",
-   "note": "18 modifications faites, LN-19 refusée. Attend le second tour de choix."
+   "note": "Second tour : 18 à garder, 0 à modifier, 0 à annuler"
   },
   {
    "dossier": "champ-uniforme",
    "titre": "Mouvement dans un champ uniforme",
    "groupe": "Terminale spécialité",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "CU",
-   "note": "19 propositions"
+   "note": "Premier tour : 19 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "energie-travail",
    "titre": "Énergie et travail",
    "groupe": "Terminale spécialité",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "ET",
-   "note": "16 propositions"
+   "note": "Premier tour : 14 validées, 1 à modifier, 1 refusées"
   },
   {
    "dossier": "satellites-planetes",
    "titre": "Mouvement des satellites et des planètes",
    "groupe": "Terminale spécialité",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "SP",
-   "note": "14 propositions"
+   "note": "Premier tour : 14 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "rappels-chimie",
