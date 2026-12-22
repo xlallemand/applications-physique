@@ -52,7 +52,8 @@ window.SUIVI = {
    "dossier": "nomenclature",
    "titre": "Nomenclature",
    "groupe": "Terminale spécialité",
-   "etape": "a-auditer"
+   "etape": "audit-en-cours",
+   "prefixe": "NO"
   },
   {
    "dossier": "analyse-physique",
