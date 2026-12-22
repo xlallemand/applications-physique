@@ -107,7 +107,7 @@ function etape2(c) {
   const [v0, l] = hasard([[2.0e7, 3.0], [2.0e7, 4.0], [4.0e7, 6.0], [3.0e7, 6.0], [2.0e7, 5.0], [4.0e7, 8.0]]), E = hasard([1.0e4, 1.5e4, 2.0e4]), ts = l / 100 / v0, z = E_CH * E * ts * ts / (2 * M_E);
   c.aToi(carte, [
     { titre: 'Pas à pas', enonce: `<p>Électron : v<sub>0</sub> = ${sci(v0, 2)} ${MS}, E = ${sci(E, 2)} ${VM}, armatures de longueur ℓ = ${fmt(l)} cm ; x(t) = v<sub>0</sub> t et z(t) = ${fr('eE', '2m')} ${t2}.</p>`,
-      parties: [{ type: 'choix', q: 'Quelle équation traduit « l\'électron sort du condensateur » ?', colonne: false, melanger: false, options: [o('ok', 'x(t<sub>S</sub>) = ℓ'), o('z', 'z(t<sub>S</sub>) = ℓ'), o('v', 'v<sub>z</sub>(t<sub>S</sub>) = 0')], bonne: 'ok',
+      parties: [{ type: 'choix', q: 'Quelle équation traduit « l\'électron sort du condensateur » ?', colonne: false, options: [o('ok', 'x(t<sub>S</sub>) = ℓ'), o('z', 'z(t<sub>S</sub>) = ℓ'), o('v', 'v<sub>z</sub>(t<sub>S</sub>) = 0')], bonne: 'ok',
         indices: { z: 'ℓ est la longueur des armatures : elle se mesure le long de l\'axe x.', v: 'v<sub>z</sub> ne s\'annule pas : l\'électron est dévié de plus en plus.' }, indice: aide6('le point de sortie S', 'il est au bout des armatures'),
         solution: '<p>S est au bout des armatures, à l\'abscisse ℓ : x(t<sub>S</sub>) = ℓ.</p>' },
       { type: 'sci', q: 'Date de sortie t<sub>S</sub> (2 chiffres significatifs) :', label: 't<sub>S</sub> =', valeur: ts, cs: 2, unite: 's' + CALC,
@@ -115,7 +115,7 @@ function etape2(c) {
       { type: 'nombre', q: 'Déviation z<sub>S</sub> = z(t<sub>S</sub>), en millimètres (2 chiffres significatifs) :', label: 'z<sub>S</sub> =', valeur: z * 1000, rel: .03, unite: 'mm' + CALC, signe: false,
         diag: v => (Math.abs(v / (z * 1000) - 2) < .05 ? 'z(t) = eE t² / (2m) : il y a un 2 au dénominateur.' : 'Remplace t par t<sub>S</sub> dans z(t), puis convertis en mm.'),
         solution: demo(`z<sub>S</sub> = ${fr('eE', '2m')} t<sub>S</sub><sup>2</sup> = ${fr(`1,60 × 10<sup>−19</sup> × ${sci(E, 2)}`, '2 × 9,11 × 10<sup>−31</sup>')} × (${sci(ts, 2)})<sup>2</sup> = ${sci(z, 2)} m = <span class="c">${cs(z * 1000, 2)} mm</span>`) },
-      { type: 'choix', q: 'Après la sortie du condensateur, le mouvement de l\'électron est :', colonne: false, melanger: false, options: [o('ok', 'rectiligne uniforme'), o('p', 'toujours parabolique'), o('arret', 'il s\'arrête')], bonne: 'ok',
+      { type: 'choix', q: 'Après la sortie du condensateur, le mouvement de l\'électron est :', colonne: false, options: [o('ok', 'rectiligne uniforme'), o('p', 'toujours parabolique'), o('arret', 'il s\'arrête')], bonne: 'ok',
         indices: { p: 'Hors du condensateur, il n\'y a plus de champ électrique.', arret: 'Aucune force ne le freine : principe d\'inertie.' }, solution: '<p>Plus de force (poids négligé) : principe d\'inertie, mouvement rectiligne uniforme.</p>' }] },
   ]);
   return carte;

@@ -130,7 +130,7 @@ function etape1(c) {
       { type: 'sci', q: 'Vitesse finale (2 chiffres significatifs) :', label: 'v =', valeur: v, cs: 2, unite: MS + CALC,
         diag: x => (Math.abs(x / (v / Math.sqrt(n)) - 1) < .05 ? 'Ça, c\'est la vitesse après un seul étage : prends U<sub>tot</sub>.' : 'Comme pour un seul condensateur de tension U<sub>tot</sub> : v<sup>2</sup> = 2 e U<sub>tot</sub> / m<sub>p</sub>.'),
         solution: `<p>v = ${rac(`2 × 1,60 × 10<sup>−19</sup> × ${sci(n * U, 1)} / 1,67 × 10<sup>−27</sup>`)} = ${sci(v, 2)} ${MS}</p>` }] },
-    { titre: 'Sans inversion ?', parties: [{ type: 'choix', q: 'Que se passerait-il si on n\'inversait pas la polarité quand la particule passe de C<sub>1</sub> à C<sub>2</sub> ?', colonne: true, melanger: false,
+    { titre: 'Sans inversion ?', parties: [{ type: 'choix', q: 'Que se passerait-il si on n\'inversait pas la polarité quand la particule passe de C<sub>1</sub> à C<sub>2</sub> ?', colonne: true,
       options: [o('ok', 'Elle serait freinée dans C<sub>2</sub>, puis repoussée en arrière.'), o('c', 'Elle continuerait à vitesse constante.'), o('a', 'Elle serait accélérée encore plus.')], bonne: 'ok',
       indices: { c: 'Dans C<sub>2</sub>, le champ est vers l\'arrière : une force agit.', a: 'Le champ de C<sub>2</sub> est opposé à celui de C<sub>1</sub>.' }, solution: '<p>Le champ de C<sub>2</sub> s\'oppose au mouvement : elle perd dans C<sub>2</sub> ce qu\'elle a gagné dans C<sub>1</sub>.</p>' }] },
   ]);
@@ -151,7 +151,7 @@ function etape2(c) {
     </div>
     ${exemple(`<p class="crs-calc">Électron d'un tube cathodique, U = 20 kV : v = ${rac(fr('2 × 1,60 × 10<sup>−19</sup> × 2,0 × 10<sup>4</sup>', '9,11 × 10<sup>−31</sup>'))} = <span class="c">8,4 × 10<sup>7</sup> ${MS}</span> (plus du quart de la vitesse de la lumière).</p>`)}`);
   c.aToi(carte, [
-    { parties: [{ type: 'choix', q: 'Dans un tube cathodique, à quoi servent les plaques placées après le canon à électrons ?', colonne: true, melanger: false,
+    { parties: [{ type: 'choix', q: 'Dans un tube cathodique, à quoi servent les plaques placées après le canon à électrons ?', colonne: true,
       options: [o('ok', 'À dévier le faisceau d\'électrons, pour viser un point de l\'écran.'), o('a', 'À accélérer encore les électrons.'), o('s', 'À arrêter les électrons.')], bonne: 'ok',
       indices: { a: 'Le champ entre ces plaques est perpendiculaire au faisceau.', s: 'Les électrons doivent atteindre l\'écran.' }, solution: '<p>Le champ perpendiculaire au faisceau courbe la trajectoire (déviation, module 4).</p>' }] },
   ]);

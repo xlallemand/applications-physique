@@ -120,7 +120,7 @@ function etape1(c) {
         solution: demo([`½ a t<sub>sortie</sub><sup>2</sup> = L ⟺ t<sub>sortie</sub> = ${rac(fr('2L', 'a'))}`, `t<sub>sortie</sub> = ${rac(fr(`2 × ${sci(L / 100, 2)}`, sci(a, 3)))} = ${sci(ts, 3)} s ≈ ${c1(`${sci(ts, 2)} s`)}`]) },
       { type: 'sci', q: 'Vitesse de sortie, v<sub>sortie</sub> = v<sub>x</sub>(t<sub>sortie</sub>) = a t<sub>sortie</sub> :', label: 'v =', valeur: v, cs: 2, rel: relArr(v, ar * tr), unite: MS + CALC,
         diag: () => 'v<sub>x</sub>(t) = a t : remplace t par t<sub>sortie</sub>.', solution: demo(`v<sub>sortie</sub> = a t<sub>sortie</sub> = ${sci(a, 3)} × ${sci(ts, 3)} = ${c1(`${sci(v, 2)} ${MS}`)}`) }] },
-    { titre: 'Et la largeur ?', parties: [{ type: 'choix', q: 'On double la distance L entre les armatures, à tension U égale. La vitesse de sortie :', colonne: false, melanger: false,
+    { titre: 'Et la largeur ?', parties: [{ type: 'choix', q: 'On double la distance L entre les armatures, à tension U égale. La vitesse de sortie :', colonne: false,
       options: [o('ok', 'ne change pas'), o('d', 'double'), o('m', 'est divisée par 2')], bonne: 'ok',
       indices: { d: 'E = U / L est divisé par 2, mais la particule est accélérée sur une distance deux fois plus grande.', m: 'Refais la dernière étape : en remplaçant E par U / L, L se simplifie.' },
       solution: `<p>v<sub>sortie</sub> = ${rac(fr('2qEL', 'm'))} et EL = U : L se simplifie.</p>` }] },
@@ -140,7 +140,7 @@ function etape2(c) {
   c.aToi(carte, [
     { titre: 'La tension', parties: [{ type: 'sci', q: `Quelle tension faut-il pour accélérer un proton, sans vitesse initiale, jusqu'à ${sci(v, 1)} ${MS} ? (2 chiffres significatifs)`, label: 'U =', valeur: U, cs: 2, unite: 'V' + CALC,
       diag: x => (Math.abs(x / (2 * U) - 1) < .05 ? 'U = m v² / (2q) : divise aussi par 2.' : 'U = m<sub>p</sub> v<sup>2</sup> / (2e).'), solution: `<p>U = 1,67 × 10<sup>−27</sup> × (${sci(v, 1)})<sup>2</sup> / (2 × 1,60 × 10<sup>−19</sup>) = ${sci(U, 2)} V</p>` }] },
-    { titre: 'Polarité', parties: [{ type: 'choix', q: 'Un électron est lâché sans vitesse près d\'une armature. Pour qu\'il soit accéléré vers l\'autre, cette armature de départ doit être :', colonne: false, melanger: false,
+    { titre: 'Polarité', parties: [{ type: 'choix', q: 'Un électron est lâché sans vitesse près d\'une armature. Pour qu\'il soit accéléré vers l\'autre, cette armature de départ doit être :', colonne: false,
       options: [o('m', 'négative'), o('p', 'positive')], bonne: 'm', indice: 'L\'électron est attiré par l\'armature + : elle doit être en face.', solution: '<p>Départ près de l\'armature −, qui le repousse vers l\'armature +.</p>' }] },
   ]);
   return carte;

@@ -59,7 +59,7 @@ function etape1(c) {
   const vy = v0 * Math.sin(rad(al)), ts = vy / G, ym = h + vy * vy / (2 * G);
   c.aToi(carte, [
     { titre: 'Altitude maximale', enonce: `<p>v<sub>0</sub> = ${fmt(v0)} ${MS}, α = ${al}°, h = ${fmt(h)} m.</p>`,
-      parties: [{ type: 'choix', q: 'Quelle équation traduit « la balle est au sommet » ?', colonne: false, melanger: false, options: [o('ok', 'v<sub>y</sub>(t<sub>S</sub>) = 0'), o('y', 'y(t<sub>S</sub>) = 0'), o('x', 'v<sub>x</sub>(t<sub>S</sub>) = 0')], bonne: 'ok',
+      parties: [{ type: 'choix', q: 'Quelle équation traduit « la balle est au sommet » ?', colonne: false, options: [o('ok', 'v<sub>y</sub>(t<sub>S</sub>) = 0'), o('y', 'y(t<sub>S</sub>) = 0'), o('x', 'v<sub>x</sub>(t<sub>S</sub>) = 0')], bonne: 'ok',
         indices: { y: 'y = 0 : c\'est le sol sur le schéma.', x: 'v<sub>x</sub> = v<sub>0</sub> cos α ne s\'annule jamais.' }, indice: aide6('le sommet', 'la vitesse y est horizontale'),
         solution: '<p>Au sommet, la vitesse est horizontale : v<sub>y</sub>(t<sub>S</sub>) = 0.</p>' },
       { type: 'nombre', q: 'Date t<sub>S</sub> du sommet (3 chiffres significatifs) :', label: 't<sub>S</sub> =', valeur: ts, rel: .01, unite: 's' + CALC, signe: false,

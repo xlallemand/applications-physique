@@ -30,9 +30,9 @@ const t2 = 't<sup>2</sup>';
 function equation() {
   return { theme: 'Équations horaires', enonce: `<p>Une balle est lancée depuis une hauteur h avec une vitesse ${V('v', '0')} faisant l'angle α avec l'horizontale (axe x horizontal, axe y vertical vers le haut, origine au sol).</p>`,
     parties: [fq.choix('a) Expression de x(t) :', melanger([o('ok', 'x(t) = (v<sub>0</sub> cos α) t'), o('sin', 'x(t) = (v<sub>0</sub> sin α) t'), o('g', `x(t) = −½ g ${t2} + (v<sub>0</sub> cos α) t`), o('h', 'x(t) = (v<sub>0</sub> cos α) t + h')]), 'ok',
-      { melanger: false, colonne: true, indices: { sin: 'Projection horizontale : côté adjacent à α, donc cos α.', g: 'Le poids est vertical : a<sub>x</sub> = 0.', h: 'x(0) = 0 : l\'origine est sous le point de lancer.' }, solution: '<p>a<sub>x</sub> = 0, v<sub>x</sub> = v<sub>0</sub> cos α, x(0) = 0.</p>' }),
+      { colonne: true, indices: { sin: 'Projection horizontale : côté adjacent à α, donc cos α.', g: 'Le poids est vertical : a<sub>x</sub> = 0.', h: 'x(0) = 0 : l\'origine est sous le point de lancer.' }, solution: '<p>a<sub>x</sub> = 0, v<sub>x</sub> = v<sub>0</sub> cos α, x(0) = 0.</p>' }),
     fq.choix('b) Expression de v<sub>y</sub>(t) :', melanger([o('ok', 'v<sub>y</sub>(t) = −g t + v<sub>0</sub> sin α'), o('p', 'v<sub>y</sub>(t) = g t + v<sub>0</sub> sin α'), o('cos', 'v<sub>y</sub>(t) = −g t + v<sub>0</sub> cos α'), o('c', 'v<sub>y</sub>(t) = v<sub>0</sub> sin α')]), 'ok',
-      { melanger: false, colonne: true, indices: { p: 'a<sub>y</sub> = −g : l\'axe y est vers le haut.', cos: 'v<sub>y</sub>(0) = v<sub>0</sub> sin α.', c: 'v<sub>y</sub> varie : a<sub>y</sub> = −g ≠ 0.' }, solution: '<p>Primitive de −g : −g t + C, et C = v<sub>y</sub>(0) = v<sub>0</sub> sin α.</p>' })] };
+      { colonne: true, indices: { p: 'a<sub>y</sub> = −g : l\'axe y est vers le haut.', cos: 'v<sub>y</sub>(0) = v<sub>0</sub> sin α.', c: 'v<sub>y</sub> varie : a<sub>y</sub> = −g ≠ 0.' }, solution: '<p>Primitive de −g : −g t + C, et C = v<sub>y</sub>(0) = v<sub>0</sub> sin α.</p>' })] };
 }
 function coords() {
   const v0 = hasard([6.0, 9.0, 12, 25]), al = hasard([20, 35, 55, 65]), vx = v0 * Math.cos(rad(al)), vy = v0 * Math.sin(rad(al));
@@ -52,7 +52,7 @@ function horizontal() {
 function sommet() {
   const v0 = hasard([10, 12, 15, 20]), al = hasard([30, 45, 60]), h = hasard([0, 1.8, 2.0]), vy = v0 * Math.sin(rad(al)), ym = h + vy * vy / (2 * G);
   return { theme: 'Altitude maximale', enonce: `<p>v<sub>0</sub> = ${fmt(v0)} ${MS}, α = ${al}°, h = ${fmt(h)} m, g = 9,81 ${MS2}.</p>`,
-    parties: [fq.choix('a) Au sommet de la trajectoire :', [o('ok', 'v<sub>y</sub> = 0'), o('vx', 'v<sub>x</sub> = 0'), o('v', 'v = 0'), o('y', 'y = 0')], 'ok', { melanger: false, colonne: false,
+    parties: [fq.choix('a) Au sommet de la trajectoire :', [o('ok', 'v<sub>y</sub> = 0'), o('vx', 'v<sub>x</sub> = 0'), o('v', 'v = 0'), o('y', 'y = 0')], 'ok', { colonne: false,
       indices: { vx: 'v<sub>x</sub> reste égale à v<sub>0</sub> cos α.', v: 'La balle avance toujours : seul v<sub>y</sub> s\'annule.', y: 'y = 0 : retour au sol.' }, indice: aide6('le sommet', 'la vitesse y est horizontale'), solution: '<p>Au sommet, ' + V('v') + ' est horizontal : v<sub>y</sub> = 0.</p>' }),
     fq.nombre('b) Altitude maximale (2 chiffres significatifs) :', 'y<sub>max</sub> =', ym, 'm', { calc: true, rel: .02, cs: 2, signe: false,
       diag: v => (Math.abs(v - (ym - h)) < .03 * ym ? 'N\'oublie pas la hauteur de départ h.' : 'v<sub>y</sub>(t<sub>S</sub>) = 0 donne t<sub>S</sub>, puis l\'équation de la position donne y<sub>max</sub> = y(t<sub>S</sub>).'),
@@ -70,7 +70,7 @@ function portee() {
 function trajectoire() {
   return { theme: 'Équation de la trajectoire', parties: [fq.choix(`En éliminant t entre x(t) = (v<sub>0</sub> cos α) t et y(t) = −½ g ${t2} + (v<sub>0</sub> sin α) t + h, on obtient :`,
     melanger([o('ok', `y = −${fr('g', '2(v<sub>0</sub> cos α)<sup>2</sup>')} x<sup>2</sup> + (tan α) x + h`), o('cos', `y = −${fr('g', '2v<sub>0</sub><sup>2</sup>')} x<sup>2</sup> + (tan α) x + h`), o('sin', `y = −${fr('g', '2(v<sub>0</sub> cos α)<sup>2</sup>')} x<sup>2</sup> + (sin α) x + h`), o('t', `y = −${fr('g', '2')} x<sup>2</sup> + (v<sub>0</sub> sin α) x + h`)]), 'ok',
-    { melanger: false, colonne: true, indices: { cos: 't = x / (v<sub>0</sub> cos α) : au carré, le cos α reste.', sin: 'v<sub>0</sub> sin α × x / (v<sub>0</sub> cos α) = (tan α) x.', t: 'Il faut remplacer t par x / (v<sub>0</sub> cos α), pas par x.' },
+    { colonne: true, indices: { cos: 't = x / (v<sub>0</sub> cos α) : au carré, le cos α reste.', sin: 'v<sub>0</sub> sin α × x / (v<sub>0</sub> cos α) = (tan α) x.', t: 'Il faut remplacer t par x / (v<sub>0</sub> cos α), pas par x.' },
       solution: '<p>t = x / (v<sub>0</sub> cos α), puis on remplace dans y(t) : c\'est une parabole.</p>' })] };
 }
 function lecture() {
@@ -78,7 +78,7 @@ function lecture() {
   return { theme: 'Lecture de courbe', enonce: `<p>Courbe de v<sub>y</sub>(t) pour un tir oblique (axe y vers le haut).</p>${courbes({ tmax: 1.6, ymin: -10, ymax: 10, pasT: .2, pasY: 2, nomY: 'vy (m·s⁻¹)', series: [{ f: t => vy0 - G * t, coul: COUL.traj }], aria: 'v_y(t) est une droite décroissante qui coupe l\'axe des temps' })}`,
     parties: [fq.nombre('a) Lis la date t<sub>S</sub> à laquelle la balle est au sommet de sa trajectoire :', 't<sub>S</sub> =', ts, 's', { tol: .05, signe: false, dec: 1,
       diag: v => (Math.abs(v) < .01 ? 'À t = 0, la balle part : le sommet est atteint quand v<sub>y</sub> s\'annule.' : 'Au sommet, v<sub>y</sub> = 0 : la droite coupe l\'axe des temps.'), solution: `<p>v<sub>y</sub>(t<sub>S</sub>) = 0 pour t<sub>S</sub> = ${fmt(ts)} s.</p>` }),
-    fq.choix('b) Que vaut le coefficient directeur de la droite ?', [o('ok', `−g = −9,81 ${MS2}`), o('p', `+9,81 ${MS2}`), o('v0', `v<sub>0</sub> sin α = ${fmt(+vy0.toFixed(1))} ${MS}`)], 'ok', { melanger: false, indices: { p: 'La droite descend.', v0: 'C\'est l\'ordonnée à l\'origine, v<sub>y</sub>(0).' }, solution: '<p>v<sub>y</sub>(t) = −g t + v<sub>0</sub> sin α.</p>' })] };
+    fq.choix('b) Que vaut le coefficient directeur de la droite ?', [o('ok', `−g = −9,81 ${MS2}`), o('p', `+9,81 ${MS2}`), o('v0', `v<sub>0</sub> sin α = ${fmt(+vy0.toFixed(1))} ${MS}`)], 'ok', { indices: { p: 'La droite descend.', v0: 'C\'est l\'ordonnée à l\'origine, v<sub>y</sub>(0).' }, solution: '<p>v<sub>y</sub>(t) = −g t + v<sub>0</sub> sin α.</p>' })] };
 }
 function vitesseSol() {
   const v0 = hasard([3.0, 5.0, 8.0]), h = hasard([5.0, 10, 20]), vy = Math.sqrt(2 * G * h), v = Math.hypot(v0, vy);
@@ -89,7 +89,7 @@ function vitesseSol() {
 }
 function masse() {
   return { theme: 'Influence de la masse', parties: [fq.choix('On lâche, sans vitesse initiale et sans frottements, une bille de 3 g et une boule de 5 kg de la même hauteur. Laquelle arrive au sol en premier ?', [o('ok', 'elles arrivent en même temps'), o('lourd', 'la boule de 5 kg'), o('leger', 'la bille de 3 g')], 'ok',
-    { melanger: false, colonne: true, indices: { lourd: `Le poids est plus grand, mais la masse aussi : ${V('a')} = ${V('g')} pour les deux.`, leger: 'Sans frottements, la masse ne joue aucun rôle.' }, solution: `<p>m ${V('a')} = m ${V('g')} donc ${V('a')} = ${V('g')} : même accélération, mêmes conditions initiales, même mouvement.</p>` })] };
+    { colonne: true, indices: { lourd: `Le poids est plus grand, mais la masse aussi : ${V('a')} = ${V('g')} pour les deux.`, leger: 'Sans frottements, la masse ne joue aucun rôle.' }, solution: `<p>m ${V('a')} = m ${V('g')} donc ${V('a')} = ${V('g')} : même accélération, mêmes conditions initiales, même mouvement.</p>` })] };
 }
 
 CU.serie({

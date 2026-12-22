@@ -38,9 +38,9 @@ function vSortie() {
 }
 function traduction() {
   return { theme: 'Traduire la question', parties: [fq.choix('Une particule part du repos en O sur une armature (axe x vers l\'autre armature, distante de L). Quelle équation traduit « elle sort par l\'autre armature » ?', [o('ok', 'x(t<sub>sortie</sub>) = L'), o('v', 'v<sub>x</sub>(t<sub>sortie</sub>) = 0'), o('z', 'x(t<sub>sortie</sub>) = 0')], 'ok',
-    { melanger: false, indices: { v: 'La particule sort avec une vitesse non nulle : c\'est une position qu\'il faut traduire.', z: 'x = 0 est le point de départ.' }, indice: CU.aide6('l\'autre armature', 'son abscisse'), solution: '<p>L\'autre armature est à l\'abscisse L : x(t<sub>sortie</sub>) = L.</p>' }),
+    { indices: { v: 'La particule sort avec une vitesse non nulle : c\'est une position qu\'il faut traduire.', z: 'x = 0 est le point de départ.' }, indice: CU.aide6('l\'autre armature', 'son abscisse'), solution: '<p>L\'autre armature est à l\'abscisse L : x(t<sub>sortie</sub>) = L.</p>' }),
     fq.choix('Une fois t<sub>sortie</sub> connu, la vitesse de sortie s\'obtient par :', [o('ok', 'v<sub>sortie</sub> = v<sub>x</sub>(t<sub>sortie</sub>)'), o('x', 'v<sub>sortie</sub> = x(t<sub>sortie</sub>) / t<sub>sortie</sub>'), o('a', 'v<sub>sortie</sub> = a<sub>x</sub> / t<sub>sortie</sub>')], 'ok',
-    { melanger: false, colonne: true, indices: { x: 'Ce serait une vitesse moyenne : la vitesse augmente pendant la traversée.', a: 'v<sub>x</sub>(t) = a<sub>x</sub> t.' }, solution: '<p>On remplace t par t<sub>sortie</sub> dans l\'équation de la vitesse.</p>' })] };
+    { colonne: true, indices: { x: 'Ce serait une vitesse moyenne : la vitesse augmente pendant la traversée.', a: 'v<sub>x</sub>(t) = a<sub>x</sub> t.' }, solution: '<p>On remplace t par t<sub>sortie</sub> dans l\'équation de la vitesse.</p>' })] };
 }
 function tension() {
   const p = hasard(PART), v = p[3] > 0 ? hasard([1.0e6, 4.0e6]) : hasard([1.0e7, 3.0e7]), U = p[1] * v * v / (2 * E_CH);
@@ -49,7 +49,7 @@ function tension() {
 }
 function largeur() {
   return { theme: 'Influence de la largeur', parties: [fq.choix('À tension égale, on remplace un condensateur de 2 cm de large par un condensateur de 10 cm. La vitesse de sortie d\'un proton :', [o('ok', 'est la même'), o('p', 'est 5 fois plus grande'), o('m', 'est 5 fois plus petite')], 'ok',
-    { melanger: false, indices: { p: 'E est 5 fois plus petit, sur une distance 5 fois plus grande.', m: 'Dans l\'expression obtenue par la méthode, en remplaçant E par U / L, L se simplifie.' }, solution: '<p>En remplaçant E par U / L dans l\'expression de v<sub>sortie</sub>, L se simplifie : elle n\'intervient pas.</p>' })] };
+    { indices: { p: 'E est 5 fois plus petit, sur une distance 5 fois plus grande.', m: 'Dans l\'expression obtenue par la méthode, en remplaçant E par U / L, L se simplifie.' }, solution: '<p>En remplaçant E par U / L dans l\'expression de v<sub>sortie</sub>, L se simplifie : elle n\'intervient pas.</p>' })] };
 }
 function etages() {
   const U = hasard([1.0e4, 2.0e4, 5.0e4]), vise = hasard([5.0e6, 8.0e6, 1.0e7]), Utot = M_P * vise * vise / (2 * E_CH), n = Math.ceil(Utot / U);
@@ -62,7 +62,7 @@ function polarite() {
   const p = hasard([['un proton', 1], ['un électron', -1]]);
   return { theme: 'Polarité', enonce: `<p>Dans un accélérateur linéaire, ${p[0]} vient de traverser le condensateur C<sub>1</sub> et entre dans C<sub>2</sub>, vers la droite.</p>`,
     parties: [fq.choix('a) Que doit-on faire au moment où il change de condensateur ?', [o('ok', 'inverser la polarité du générateur'), o('rien', 'ne rien changer'), o('couper', 'couper le générateur')], 'ok',
-      { melanger: false, colonne: true, indices: { rien: 'Le champ de C<sub>2</sub> serait opposé à celui de C<sub>1</sub> : il serait freiné.', couper: 'Sans champ, il ne serait plus accéléré.' }, solution: '<p>On inverse la polarité, pour que le champ dans C<sub>2</sub> l\'accélère.</p>' }),
+      { colonne: true, indices: { rien: 'Le champ de C<sub>2</sub> serait opposé à celui de C<sub>1</sub> : il serait freiné.', couper: 'Sans champ, il ne serait plus accéléré.' }, solution: '<p>On inverse la polarité, pour que le champ dans C<sub>2</sub> l\'accélère.</p>' }),
     fq.choix(`b) Dans C<sub>2</sub>, ${V('E')} doit alors être dirigé :`, [o('d', 'vers la droite'), o('g', 'vers la gauche')], p[1] > 0 ? 'd' : 'g',
       { melanger: false, indice: p[1] > 0 ? 'Charge positive : la force a le sens de ' + V('E') + '.' : 'Charge négative : la force est opposée à ' + V('E') + '.', solution: `<p>${p[1] > 0 ? 'Proton : ' + V('E') + ' dans le sens du mouvement.' : 'Électron : ' + V('E') + ' opposé au mouvement, pour que −e' + V('E') + ' soit vers la droite.'}</p>` })] };
 }
@@ -75,11 +75,11 @@ function duree() {
 }
 function application() {
   return { theme: 'Applications', parties: [fq.choix('Au CERN, avant d\'être injectés dans les grands anneaux, les protons sont :', [o('ok', 'accélérés dans des accélérateurs linéaires'), o('d', 'déviés par un seul condensateur'), o('r', 'ralentis')], 'ok',
-    { melanger: false, colonne: true, indices: { d: 'Il faut d\'abord leur donner de la vitesse.', r: 'Il s\'agit de les accélérer.' }, solution: '<p>Les accélérateurs linéaires sont la première étape de la chaîne d\'accélération.</p>' })] };
+    { colonne: true, indices: { d: 'Il faut d\'abord leur donner de la vitesse.', r: 'Il s\'agit de les accélérer.' }, solution: '<p>Les accélérateurs linéaires sont la première étape de la chaîne d\'accélération.</p>' })] };
 }
 function independance() {
   return { theme: 'Vitesse de sortie', parties: [fq.choix('La vitesse de sortie d\'un accélérateur linéaire dépend :', [o('ok', 'de la tension, de la charge et de la masse de la particule'), o('l', 'de la largeur des condensateurs'), o('t', 'seulement de la tension')], 'ok',
-    { melanger: false, colonne: true, indices: { l: 'En remplaçant E par U / L, L se simplifie.', t: 'Un électron et un proton n\'ont pas la même vitesse avec la même tension : a = qE / m.' }, solution: '<p>La méthode donne une vitesse qui dépend de U, de q et de m ; L se simplifie.</p>' })] };
+    { colonne: true, indices: { l: 'En remplaçant E par U / L, L se simplifie.', t: 'Un électron et un proton n\'ont pas la même vitesse avec la même tension : a = qE / m.' }, solution: '<p>La méthode donne une vitesse qui dépend de U, de q et de m ; L se simplifie.</p>' })] };
 }
 
 CU.serie({

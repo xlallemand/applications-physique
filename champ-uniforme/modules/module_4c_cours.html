@@ -52,7 +52,7 @@ function etape1(c) {
     { titre: 'Un proton', parties: [{ type: 'sci', q: `Accélération d'un proton (m<sub>p</sub> = 1,67 × 10<sup>−27</sup> kg) dans un champ E = ${sci(E, 2)} ${VM} (2 chiffres significatifs) :`, label: 'a =', valeur: a, cs: 2, unite: MS2 + CALC,
       diag: v => (Math.abs(v / (E_CH * E) - 1) < .05 ? 'Tu as calculé la force : divise par la masse.' : Math.abs(v / (E_CH * E * M_P) - 1) < .05 ? 'a = eE / m : on divise par m.' : 'a = e E / m<sub>p</sub>.'),
       solution: `<p>a = 1,60 × 10<sup>−19</sup> × ${sci(E, 2)} / 1,67 × 10<sup>−27</sup> = ${sci(a, 2)} ${MS2}</p>` }] },
-    { titre: 'Sens', parties: [{ type: 'choix', q: `Pour un électron, ${V('a')} est :`, colonne: false, melanger: false, options: [o('ok', `de sens opposé à ${V('E')}`), o('m', `de même sens que ${V('E')}`), o('n', 'nulle')], bonne: 'ok',
+    { titre: 'Sens', parties: [{ type: 'choix', q: `Pour un électron, ${V('a')} est :`, colonne: false, options: [o('ok', `de sens opposé à ${V('E')}`), o('m', `de même sens que ${V('E')}`), o('n', 'nulle')], bonne: 'ok',
       indices: { m: 'q = −e est négative.', n: 'La force électrique n\'est pas compensée.' }, solution: `<p>${V('a')} = −e ${V('E')} / m.</p>` }] },
   ]);
   return carte;
@@ -73,11 +73,11 @@ function etape2(c) {
     </div>
     ${exemple(`<p>Électron entrant avec ${V('v', '0')} horizontale (α = 0), ${V('E')} vers le bas : a<sub>z</sub> = −${fr('(−e)E', 'm<sub>e</sub>')} = +${fr('eE', 'm<sub>e</sub>')}, donc x(t) = v<sub>0</sub> t et z(t) = +${fr('eE', '2m<sub>e</sub>')} ${t2} : il monte, vers l'armature +.</p>`)}`);
   c.aToi(carte, [
-    { titre: 'Pour un proton', parties: [{ type: 'choix', q: `Un proton entre en O avec ${V('v', '0')} horizontale ; ${V('E')} est vertical vers le bas. Expression de z(t) :`, colonne: false, melanger: false,
+    { titre: 'Pour un proton', parties: [{ type: 'choix', q: `Un proton entre en O avec ${V('v', '0')} horizontale ; ${V('E')} est vertical vers le bas. Expression de z(t) :`, colonne: false,
       options: melanger([o('ok', `z(t) = −${fr('eE', '2m')} ${t2}`), o('p', `z(t) = ${fr('eE', '2m')} ${t2}`), o('g', `z(t) = −${fr('1', '2')} g ${t2}`), o('t', `z(t) = −${fr('eE', 'm')} t`)]), bonne: 'ok',
       indices: { p: 'Proton : q = +e, la force est vers le bas comme ' + V('E') + '.', g: 'Le poids est négligé : g est remplacé par eE / m.', t: 'C\'est v<sub>z</sub>(t) : intègre encore.' },
       solution: `<p>a<sub>z</sub> = −eE / m, v<sub>z</sub>(0) = 0, z(0) = 0 : z(t) = −${fr('eE', '2m')} ${t2}.</p>` }] },
-    { titre: 'Pour un électron', parties: [{ type: 'choix', q: 'Même situation avec un électron. v<sub>z</sub>(t) =', colonne: false, melanger: false,
+    { titre: 'Pour un électron', parties: [{ type: 'choix', q: 'Même situation avec un électron. v<sub>z</sub>(t) =', colonne: false,
       options: [o('ok', `+${fr('eE', 'm')} t`), o('m', `−${fr('eE', 'm')} t`), o('z', '0')], bonne: 'ok',
       indices: { m: 'q = −e : −(−e)E / m = +eE / m.', z: 'La force électrique est verticale : v<sub>z</sub> varie.' }, solution: '<p>a<sub>z</sub> = −qE / m = +eE / m, donc v<sub>z</sub>(t) = eE t / m.</p>' }] },
   ]);
@@ -95,7 +95,7 @@ function etape3(c) {
         <tbody><tr><td>${V('P')} = m ${V('g')}</td><td>${V('F', 'él')} = q ${V('E')}</td></tr><tr><td>${V('a')} = ${V('g')}</td><td>${V('a')} = q ${V('E')} / m</td></tr><tr><td>−½ g ${t2}</td><td>−(qE / 2m) ${t2}</td></tr></tbody></table></div>
     </div>`);
   c.aToi(carte, [
-    { parties: [{ type: 'choix', q: 'Pourquoi la trajectoire d\'une particule chargée entre les armatures est-elle une parabole, comme en chute libre ?', colonne: true, melanger: false,
+    { parties: [{ type: 'choix', q: 'Pourquoi la trajectoire d\'une particule chargée entre les armatures est-elle une parabole, comme en chute libre ?', colonne: true,
       options: [o('ok', 'Parce que son accélération est constante (champ uniforme), comme ' + V('g') + '.'), o('p', 'Parce qu\'elle est soumise à son poids.'), o('v', 'Parce que sa vitesse est constante.')], bonne: 'ok',
       indices: { p: 'Le poids est négligé.', v: 'Sa vitesse varie : elle est accélérée.' }, solution: '<p>' + V('a') + ' constante et non colinéaire à ' + V('v', '0') + ' : parabole.</p>' }] },
   ]);

@@ -59,11 +59,11 @@ function etape1(c) {
       <p class="crs-calc">x = 5,0 × 0,20 = <span class="c">1,0 m</span> ; y = −4,905 × 0,20<sup>2</sup> + 2,0 = <span class="c">1,8 m</span></p>`)}`);
   const v0 = hasard([3.0, 4.0, 6.0, 8.0]), t = hasard([0.1, 0.2, 0.3]);
   c.aToi(carte, [
-    { titre: 'Conditions initiales', parties: [{ type: 'choix', q: `Balle lancée horizontalement à v<sub>0</sub> depuis la hauteur h (axe x dans le sens de ${V('v', '0')}, axe y vers le haut, origine au sol). Coordonnées de ${V('v')}(0) :`, colonne: false, melanger: false,
+    { titre: 'Conditions initiales', parties: [{ type: 'choix', q: `Balle lancée horizontalement à v<sub>0</sub> depuis la hauteur h (axe x dans le sens de ${V('v', '0')}, axe y vers le haut, origine au sol). Coordonnées de ${V('v')}(0) :`, colonne: false,
       options: [o('ok', col('v<sub>x</sub>(0) = v<sub>0</sub>', 'v<sub>y</sub>(0) = 0')), o('inv', col('v<sub>x</sub>(0) = 0', 'v<sub>y</sub>(0) = v<sub>0</sub>')), o('h', col('v<sub>x</sub>(0) = v<sub>0</sub>', 'v<sub>y</sub>(0) = h'))], bonne: 'ok',
       indices: { inv: V('v', '0') + ' est horizontal : il est porté par l\'axe x.', h: 'h est une position (y(0) = h), pas une vitesse.' },
       solution: `<p>${V('v', '0')} est horizontal, dans le sens de l'axe x : v<sub>x</sub>(0) = v<sub>0</sub> et v<sub>y</sub>(0) = 0.</p>` }] },
-    { titre: 'Sur l\'axe horizontal', parties: [{ type: 'choix', q: 'Comment évolue v<sub>x</sub> au cours de la chute ?', colonne: true, melanger: false,
+    { titre: 'Sur l\'axe horizontal', parties: [{ type: 'choix', q: 'Comment évolue v<sub>x</sub> au cours de la chute ?', colonne: true,
       options: [o('ok', 'Elle reste égale à v<sub>0</sub> : aucune force horizontale.'), o('dim', 'Elle diminue, à cause du poids.'), o('z', 'Elle est nulle.')], bonne: 'ok',
       indices: { dim: 'Le poids est vertical : il ne modifie que v<sub>y</sub>.', z: 'v<sub>x</sub>(0) = v<sub>0</sub> et a<sub>x</sub> = 0.' },
       solution: '<p>a<sub>x</sub> = 0 donc v<sub>x</sub> est constante : v<sub>x</sub> = v<sub>0</sub>. Le mouvement horizontal est uniforme.</p>' }] },
@@ -118,7 +118,7 @@ function etape3(c) {
   const n = NOMS[ordre];
   const lib = { x: 'x(t)', y: 'y(t)', vx: 'v<sub>x</sub>(t)', vy: 'v<sub>y</sub>(t)' };
   c.aToi(carte, [
-    { titre: 'Reconnaître une courbe', parties: [{ type: 'choix', q: `Quelle grandeur est représentée par ${n[1]} ?`, colonne: false, melanger: false,
+    { titre: 'Reconnaître une courbe', parties: [{ type: 'choix', q: `Quelle grandeur est représentée par ${n[1]} ?`, colonne: false,
       options: Object.keys(lib).map(k => o(k, lib[k])), bonne: n[0], indice: 'x = v<sub>0</sub> t, y = −½ g t² + h, v<sub>x</sub> = v<sub>0</sub>, v<sub>y</sub> = −g t.',
       solution: `<p>${lib[n[0]]}.</p>` }] },
     { titre: 'Une pente', parties: [{ type: 'nombre', q: 'Que vaut le coefficient directeur de la droite v<sub>y</sub>(t) ?', label: 'coefficient =', valeur: -G, rel: .003, unite: MS2,

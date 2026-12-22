@@ -51,7 +51,7 @@ function etape1(c) {
   c.aToi(carte, [
     { titre: 'Valeur de la force', parties: [{ type: 'sci', q: `Un proton est placé dans un champ E = ${sci(E, 2)} ${VM}. Valeur de la force électrique (2 chiffres significatifs) :`, label: 'F<sub>él</sub> =', valeur: F, cs: 2, unite: 'N' + CALC,
       diag: v => (Math.abs(v / (E / E_CH) - 1) < .05 ? 'On multiplie : F = e × E.' : 'F<sub>él</sub> = e × E, avec e = 1,60 × 10<sup>−19</sup> C.'), solution: `<p>F<sub>él</sub> = 1,60 × 10<sup>−19</sup> × ${sci(E, 2)} = ${sci(F, 2)} N</p>` }] },
-    { titre: 'Sens', parties: [{ type: 'choix', q: `Pour un électron, ${V('F', 'él')} est :`, colonne: true, melanger: false,
+    { titre: 'Sens', parties: [{ type: 'choix', q: `Pour un électron, ${V('F', 'él')} est :`, colonne: true,
       options: [o('ok', `de sens opposé à ${V('E')}, car q = −e < 0`), o('meme', `de même sens que ${V('E')}`), o('perp', `perpendiculaire à ${V('E')}`)], bonne: 'ok',
       indices: { meme: 'C\'est le cas d\'une charge positive (proton).', perp: V('F', 'él') + ' = q ' + V('E') + ' : même direction que ' + V('E') + '.' },
       solution: `<p>${V('F', 'él')} = −e ${V('E')} : même direction, sens opposé.</p>` }] },

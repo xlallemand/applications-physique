@@ -50,7 +50,7 @@ function etape1(c) {
       diag: () => 'P = m<sub>e</sub> × g.', solution: `<p>P = 9,11 × 10<sup>−31</sup> × 9,81 = ${sci(P, 3)} N</p>` }] },
     { titre: 'La force électrique', parties: [{ type: 'sci', q: `Cet électron est dans un champ E = ${sci(E, 2)} ${VM}. Valeur de la force électrique (3 chiffres significatifs) :`, label: 'F<sub>él</sub> =', valeur: F, cs: 3, rel: .01, unite: 'N' + CALC,
       diag: () => 'F<sub>él</sub> = e × E (valeur : on prend e, positif).', solution: `<p>F<sub>él</sub> = 1,60 × 10<sup>−19</sup> × ${sci(E, 2)} = ${sci(F, 3)} N</p>` }] },
-    { titre: 'Conclure', parties: [{ type: 'choix', q: `Le rapport F<sub>él</sub> / P vaut environ ${sci(F / P, 1)}. Que conclure ?`, colonne: true, melanger: false,
+    { titre: 'Conclure', parties: [{ type: 'choix', q: `Le rapport F<sub>él</sub> / P vaut environ ${sci(F / P, 1)}. Que conclure ?`, colonne: true,
       options: [o('ok', 'Le poids est négligeable devant la force électrique.'), o('f', 'La force électrique est négligeable devant le poids.'), o('c', 'Les deux forces se compensent.')], bonne: 'ok',
       indices: { f: 'C\'est l\'inverse : F<sub>él</sub> est bien plus grande.', c: 'Elles n\'ont pas la même valeur.' }, solution: '<p>F<sub>él</sub> est des milliards de fois plus grande que P : on néglige le poids.</p>' }] },
   ]);
