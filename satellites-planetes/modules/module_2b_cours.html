@@ -36,6 +36,8 @@
    2. Cas d'une orbite circulaire : T² / r³ = 4π² / (G M) ; graphique T² = f(a³) (droite passant par
       l'origine, coefficient directeur k) ; masse de l'astre central M = 4π² / (G k) ;
       « À toi » : masse d'une planète à partir du k de ses satellites.
+   3. Tester la loi avec un programme Python (à copier) : T² en fonction de a³, droite modélisée ;
+      « À toi » : rôle d'une ligne, masse du Soleil.
    ============================================================ */
 const { exemple, hasard } = COURS;
 const { fr, rac, rac3, V, o, demo, fmt, cs, sci, proche, CALC, graphe } = SPL;
@@ -108,6 +110,73 @@ function etape2(c_) {
   return carte;
 }
 
+/* ---------- 3. Tester la loi avec un programme Python ---------- */
+// les espaces insécables (interdites en Python) sont remplacées par des espaces ordinaires
+const PROGRAMME = `import numpy as np
+import matplotlib.pyplot as plt
+
+# Demi-grands axes a (en m), de Mercure à Neptune
+a = np.array([5.791e10, 1.082e11, 1.496e11, 2.279e11,
+              7.786e11, 1.427e12, 2.872e12, 4.495e12])
+# Périodes T (en jours), converties en secondes
+T = np.array([87.97, 224.7, 365.3, 687.0,
+              4333, 10759, 30689, 60182])
+T = T * 86400
+
+# Grandeurs portées sur le graphique
+x = a**3
+y = T**2
+
+# Modélisation par la droite d'équation y = k x + b
+k, b = np.polyfit(x, y, 1)
+print("k =", k, "s²/m³")
+
+# Points de mesure et droite modélisée
+plt.plot(x, y, "+", label="planètes")
+plt.plot(x, k * x + b, label="modèle")
+plt.xlabel("a³ (m³)")
+plt.ylabel("T² (s²)")
+plt.legend()
+plt.show()
+`.replace(/\u00a0/g, ' ');
+
+function etape3(c_) {
+  const carte = c_.carte('3. Tester la loi avec un programme');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Ce programme Python porte T<sup>2</sup> en fonction de a<sup>3</sup> pour les huit planètes, puis modélise les points par une droite.</p>
+      <div class="sp-prog"><pre tabindex="0" aria-label="Programme Python"><code>${PROGRAMME.split('\n').map(l => (l[0] === '#' ? `<span class="sp-prog-com">${l}</span>` : l)).join('\n')}</code></pre></div>
+      <div class="er-actions"><button type="button" class="btn-secondary" data-copie>Copier le programme</button><span class="ph-msg" data-dit aria-live="polite"></span></div>
+      <p>Colle-le dans ton éditeur Python (EduPython, notebook en ligne…) et lance-le. Il affiche :</p>
+      <p class="crs-formule">k ≈ 2,98 × 10<sup>−19</sup> ${S2M3}</p>
+      <p>Les points sont alignés et l'ordonnée à l'origine b est négligeable devant les valeurs de T<sup>2</sup> : la droite passe par l'origine. La 3<sup>e</sup> loi de Kepler est vérifiée.</p>
+    </div>`);
+  const dire = ok => { carte.querySelector('[data-dit]').textContent = ok ? 'Programme copié.' : 'La copie est bloquée par le navigateur : sélectionne le programme pour le copier.'; };
+  // copie de secours (zone de texte cachée) quand le presse-papiers n'est pas accessible
+  const secours = () => {
+    const z = document.createElement('textarea');
+    z.value = PROGRAMME; z.style.cssText = 'position:fixed;left:-999px;top:0';
+    document.body.appendChild(z); z.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { /* rien */ }
+    z.remove(); dire(ok);
+  };
+  carte.querySelector('[data-copie]').onclick = () => {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(PROGRAMME).then(() => dire(true), secours); else secours();
+  };
+  const M = 4 * Math.PI ** 2 / (6.67e-11 * 2.98e-19);
+  c_.aToi(carte, [
+    { titre: 'Lire le programme', parties: [{ type: 'choix', q: 'À quoi sert la ligne <code class="sp-code">k, b = np.polyfit(x, y, 1)</code> ?', colonne: true,
+        options: [o('ok', 'à calculer le coefficient directeur k et l\'ordonnée à l\'origine b de la droite la plus proche des points'), o('pts', 'à placer les points sur le graphique'), o('conv', 'à convertir les périodes en secondes'), o('rap', 'à calculer T<sup>2</sup> / a<sup>3</sup> pour chaque planète')], bonne: 'ok',
+        indices: { pts: 'Les points sont placés par <code class="sp-code">plt.plot(x, y, "+")</code>, plus bas dans le programme.', conv: 'La conversion est faite par <code class="sp-code">T = T * 86400</code>.', rap: 'La ligne donne une seule valeur de k, pour l\'ensemble des points : relis le commentaire écrit juste au-dessus.' },
+        solution: '<p>Régression linéaire : la fonction cherche la droite d\'équation y = k x + b la plus proche des points (le 1 veut dire « polynôme de degré 1 », donc une droite).</p>' }] },
+    { titre: 'Masse du Soleil', enonce: `<p>Le programme affiche k = 2,98 × 10<sup>−19</sup> ${S2M3}. Pour une orbite circulaire, <span class="sp-nobr">k = ${fr('4π<sup>2</sup>', 'G M')}</span>, avec G = ${g6} N·m<sup>2</sup>·kg<sup>−2</sup>.</p>`,
+      parties: [{ type: 'sci', q: 'Que vaut la masse du Soleil (3 chiffres significatifs) ?', label: 'M =', valeur: M, rel: .01, cs: 3, unite: 'kg' + CALC,
+        diag: x => (proche(x, 1 / M, .05) ? `M = ${fr('4π<sup>2</sup>', 'G k')} : 4π<sup>2</sup> au numérateur.` : proche(x, M / (4 * Math.PI ** 2), .03) ? 'N\'oublie pas 4π<sup>2</sup>.' : `k = ${fr('4π<sup>2</sup>', 'G M')}, donc M = ${fr('4π<sup>2</sup>', 'G k')}.`),
+        solution: demo(['M = ' + fr('4π<sup>2</sup>', 'G k'), '= ' + fr('4π<sup>2</sup>', `${g6} × 2,98 × 10<sup>−19</sup>`), `≈ ${c(sci(M, 3) + ' kg')}`]) }] },
+  ]);
+  return carte;
+}
+
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
   c_.ajouter(carte, `<div class="cle"><p>3<sup>e</sup> loi de Kepler, loi des périodes : <span class="sp-nobr">${K} = k</span>, la même pour tous les astres qui tournent autour du même astre central.</p></div>
@@ -117,7 +186,7 @@ function aRetenir(c_) {
   return carte;
 }
 
-new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
 SPL.menu('module_2b_cours');
 </script>
 </body>

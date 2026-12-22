@@ -645,3 +645,10 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ph-faites[open] summary { margin-bottom: 8px; }
 .ph-ex-rappel { margin-top: 12px; padding: 0; }
 .ph-bilan + .cle { margin-top: 12px; }
+
+/* ---------- Programme Python (cours 2b) ---------- */
+.sp-prog { background: var(--sheet); border: 1.5px solid var(--paper-3); border-radius: 14px; margin: 10px 0; overflow: hidden; }
+.sp-prog pre { margin: 0; padding: 12px 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; font: 500 .86rem/1.55 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--ink); }
+.sp-prog code, .sp-code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.sp-prog-com { color: var(--accent-dark, var(--accent)); }
+.sp-code { display: inline-block; font-size: .9em; background: var(--paper); border-radius: 6px; padding: 1px 5px; }
