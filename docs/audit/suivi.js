@@ -139,7 +139,8 @@ window.SUIVI = {
    "dossier": "thermodynamique",
    "titre": "Thermodynamique",
    "groupe": "Terminale spécialité",
-   "etape": "a-auditer"
+   "etape": "audit-en-cours",
+   "prefixe": "TH"
   },
   {
    "dossier": "equilibre-piles",
