@@ -179,8 +179,9 @@ window.SUIVI = {
    "dossier": "photons",
    "titre": "Photons et effet photoélectrique",
    "groupe": "Terminale spécialité",
-   "etape": "audit-en-cours",
-   "prefixe": "PH"
+   "etape": "choix",
+   "prefixe": "PH",
+   "note": "9 propositions"
   },
   {
    "dossier": "electrolyse",
