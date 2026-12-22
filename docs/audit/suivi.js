@@ -323,7 +323,9 @@ window.SUIVI = {
    "dossier": "banc-optique",
    "titre": "Banc d'optique",
    "groupe": "Terminale spécialité",
-   "etape": "a-auditer"
+   "etape": "choix",
+   "prefixe": "BO",
+   "note": "4 propositions"
   },
   {
    "dossier": "modele-oeil",
