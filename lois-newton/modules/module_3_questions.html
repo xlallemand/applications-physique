@@ -73,6 +73,13 @@ BF.serie({
   badge: 'MODULE 3 · QUESTIONS', titre: 'Principe d\'inertie',
   intro: '<p class="er-contexte">10 questions : choisir la phrase du cours qui convient puis conclure (chute, glissement, choc, freinage, caddie, référentiels non galiléens), système isolé ou pseudo-isolé, chronophotographie, énoncé.</p>',
   questions: () => melanger(melanger(SITUATIONS).slice(0, 7).map(situation).concat([isole(), chronoQ(), enonce()])),
+  // cours à revoir pour chaque thème raté (écran de fin)
+  cours: {
+    'Principe d\'inertie': ['module_3b_cours.html', 'Cours : six façons de l\'utiliser'],
+    'Isolé, pseudo-isolé': ['module_3a_cours.html', 'Cours : énoncé du principe'],
+    'Chronophotographie': ['module_3a_cours.html', 'Cours : énoncé du principe'],
+    'Énoncé': ['module_3a_cours.html', 'Cours : énoncé du principe'],
+  },
   revoir: { href: 'module_3a_cours.html', label: 'Revoir les cours' },
   suite: { href: 'module_4a_cours.html', label: 'Module 4 : deuxième loi →' },
 });
