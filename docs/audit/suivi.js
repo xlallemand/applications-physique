@@ -195,7 +195,8 @@ window.SUIVI = {
    "dossier": "lewis",
    "titre": "Schémas de Lewis",
    "groupe": "Terminale spécialité",
-   "etape": "a-auditer"
+   "etape": "audit-en-cours",
+   "prefixe": "LE"
   },
   {
    "dossier": "equilibrer-reactions",
