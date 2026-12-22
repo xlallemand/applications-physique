@@ -203,7 +203,9 @@ window.SUIVI = {
    "dossier": "equilibrer-reactions",
    "titre": "Équilibrer une réaction",
    "groupe": "Terminale spécialité",
-   "etape": "a-auditer"
+   "etape": "choix",
+   "prefixe": "ER",
+   "note": "2 propositions"
   },
   {
    "dossier": "dissolution",
