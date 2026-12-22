@@ -734,9 +734,12 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
     { titre: 'Lecture graphique', dom: 'maths', niv: LYCEE, dossier: 'lecture-graphique',
       desc: 'Lire précisément une valeur sur un graphique.',
       mots: ['graphique', 'courbe', 'abscisse', 'ordonnée', 'échelle', 'lire une valeur'] },
-    { titre: 'Incertitudes de mesure', dom: 'maths', niv: ['spe'], dossier: 'incertitudes',
-      desc: 'Type A à la calculatrice, type B, Monte-Carlo, z-score et sources d\'erreur.',
-      mots: ['incertitude-type', 'incertitude relative', 'erreur', 'écart-type', 'moyenne', 'type A', 'type B', 'Monte-Carlo', 'z-score', 'tolérance', 'graduation', 'valeur de référence', 'dispersion', 'loi normale', 'chiffres significatifs', 'calculatrice', 'mode d\'emploi', 'NumWorks', 'Casio', 'TI-83', 'fx-92', 'protocole'] },
+    { titre: 'Incertitudes de mesure', dom: 'maths', niv: ['spe'], dossier: 'incertitudes', sims: ['monte-carlo'],
+      desc: 'Type A à la calculatrice, type B, notice d\'un appareil, Monte-Carlo, z-score et sources d\'erreur.',
+      mots: ['incertitude-type', 'incertitude relative', 'erreur', 'écart-type', 'moyenne', 'type A', 'type B', 'Monte-Carlo', 'z-score', 'tolérance', 'graduation', 'valeur de référence', 'dispersion', 'loi normale', 'chiffres significatifs', 'calculatrice', 'mode d\'emploi', 'NumWorks', 'Casio', 'TI-83', 'fx-92', 'protocole', 'digit', 'notice', 'multimètre', 'précision'] },
+    { titre: 'Incertitudes de mesure (STI2D)', dom: 'maths', niv: ['sti'], dossier: 'incertitudes-sti2d',
+      desc: 'Calculatrice, notice d\'un appareil, outil numérique, comparaison à une valeur de référence.',
+      mots: ['incertitude-type', 'incertitude relative', 'erreur', 'écart-type', 'moyenne', 'type A', 'type B', 'notice', 'digit', 'multimètre', 'précision', 'nombre d\'incertitudes-types', 'compatible', 'conformité', 'z-score', 'Monte-Carlo', 'outil numérique', 'incertitude composée', 'valeur de référence', 'chiffres significatifs', 'calculatrice', 'mode d\'emploi', 'NumWorks', 'Casio', 'TI-83', 'fx-92', 'protocole'] },
     { titre: 'Équations du 1er degré', dom: 'maths', niv: ['col'], dossier: 'equations-college', mobile: true,
       desc: 'Résoudre des équations comme sur une feuille, en séances guidées selon tes compétences.',
       mots: ['équation', 'inconnue', 'résoudre', 'isoler x', 'membre', 'développer', 'parenthèses', 'compétences', 'nombres relatifs', 'fraction irréductible'] },
@@ -765,7 +768,8 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
      PROGRESSIONS : un niveau par onglet { id, nom, court, chapitres }, dans l'ordre des onglets ;
        une nouvelle entrée (1re STI2D…) fait apparaître son onglet, rien d'autre à écrire ;
        les outils mathématiques du niveau (APPS de domaine maths qui portent ce niveau) sont
-       ajoutés tout seuls à la fin, sous l'intertitre « Outils mathématiques » (outil: true)
+       ajoutés tout seuls à la fin, sous l'intertitre « Outils mathématiques » (outil: true) ;
+       leurs liens annexes s'écrivent dans APPS (sims : ids de SIMULATEURS)
        chapitre = { titre, app, dom, sims, hors }
          titre : titre du chapitre (affiché dans le tableau)
          app   : dossier de l'application du chapitre (son avancement, sa description, le lien de la ligne) ;
@@ -796,7 +800,8 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
     'spectres-etoiles': { nom: 'Spectres et étoiles', lien: 'spectres-etoiles/index.html' },
     'carte-grandeurs': { nom: 'Carte des grandeurs (rappels de chimie, Tle spé)', lien: 'rappels-chimie/modules/module_1_carte.html' },
     'dissolution': { nom: "Dissolution d'un solide ionique", lien: 'dissolution/index.html' },
-    'dilution': { nom: "Dilution d'une solution", lien: 'dilution/index.html' }
+    'dilution': { nom: "Dilution d'une solution", lien: 'dilution/index.html' },
+    'monte-carlo': { nom: 'Simulateur de Monte-Carlo', lien: 'incertitudes/modules/module_3_simulation.html' }
   };
   const PROGRESSIONS = [
     { id: 'sti', nom: 'Terminale STI2D', court: 'Tle STI2D', chapitres: [
@@ -876,7 +881,7 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
   // Outils mathématiques du niveau à la fin ; numéro de chaque chapitre (null : hors numérotation), application et domaine
   PROGRESSIONS.forEach(P => {
     APPS.filter(a => a.dom === 'maths' && a.niv.includes(P.id))
-      .forEach(a => P.chapitres.push({ titre: a.titre, app: a.dossier, outil: true }));
+      .forEach(a => P.chapitres.push({ titre: a.titre, app: a.dossier, outil: true, sims: a.sims }));
     let n = 0;
     P.chapitres.forEach(c => {
       c.n = c.hors || c.outil ? null : ++n;

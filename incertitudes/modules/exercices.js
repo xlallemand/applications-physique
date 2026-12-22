@@ -8,6 +8,7 @@
      4. célérité du son : programme de Monte-Carlo, z-score, amélioration
      5. dilution : choisir la verrerie à partir des incertitudes relatives
      6. fraîcheur d'un lait (type bac) : burette, formule composée, z-score, sources, protocole
+     7. puissance d'un panneau solaire (type bac) : notice d'un multimètre (notice.js), formule composée, z-score, protocole
    Valeurs vérifiées par un script.
    ============================================================ */
 (function () {
@@ -98,5 +99,23 @@
       choix('Quelle source d\'erreur pèse le plus ?', [['b', 'c<sub>B</sub>'], ['e', 'V<sub>E</sub>'], ['a', 'V<sub>A</sub>']], 'b', demo([`${fr('0,0005', '0,0500')} = 1,0 %`, `${fr('0,058', '8,4')} = 0,69 %`, `${fr('0,017', '20,0')} = 0,087 %`]), { indice: 'Calcule u(x) ÷ x pour les trois grandeurs. Pour V<sub>A</sub>, u = 0,03 ÷ √3.', melanger: false }),
       grille('Ces propositions améliorent-elles nettement le protocole ?', [['Utiliser une solution titrante de concentration mieux connue', 'o', 'c<sub>B</sub> est la source principale.'], ['Remplacer la pipette de 20,0 mL par une plus précise', 'n', 'V<sub>A</sub> pèse seulement 0,087 %.'], ['Refaire le titrage plusieurs fois et faire la moyenne de V<sub>E</sub>', 'o', 'V<sub>E</sub> est la deuxième source : la répétition réduit son incertitude-type.'], ['Mesurer V<sub>A</sub> avec une éprouvette graduée', 'n', 'Une éprouvette est moins précise qu\'une pipette jaugée.']], '<p>On agit d\'abord sur c<sub>B</sub>, puis sur V<sub>E</sub>.</p>')] };
 
-  Object.assign(INC, { EXERCICES: [ex1, ex2, ex3, ex4, ex5, ex6], GROUPES_EX: [{ id: 'a', titre: 'Type A' }, { id: 'b', titre: 'Type B et formule composée' }, { id: 'c', titre: 'Monte-Carlo et choix du matériel' }, { id: 'd', titre: 'Type bac' }] });
+  /* ---------- 7. Panneau solaire : notice d'un multimètre (type bac) ---------- */
+  const NU = INC.ligneNotice('v20', 17.84), NI = INC.ligneNotice('i10', 4.52), u7U = .069, u7I = .081, P7 = 17.84 * 4.52, r7 = Math.sqrt((u7U / 17.84) ** 2 + (u7I / 4.52) ** 2), q7 = INC.partiesNotice(NU), i7 = INC.partiesNotice(NI);
+  const corr = p => { const c = Object.assign({}, p, { correction: p.solution }); delete c.solution; return c; };
+  const ex7 = { id: '7', groupe: 'd', titre: 'Puissance d\'un panneau solaire', desc: 'Notice d\'un multimètre (pourcentage et digits), formule composée, z-score, critique du protocole',
+    contexte: `<p>On mesure la tension et l'intensité continues fournies par un panneau solaire avec deux multimètres identiques.</p><p>Calibre 20 V : l'écran affiche 17,84 V.</p><p>Calibre 10 A : l'écran affiche 4,52 A.</p><p>Extrait de la notice :</p>${INC.tableNotice()}
+      <p>Formules fournies :</p><p>u(x) = ${fr('Δ', rac('3'))}</p><p>P = U × I</p><p>${fr('u(P)', 'P')} = ${rac(`${carre('u(U)', 'U')} + ${carre('u(I)', 'I')}`)}</p><p>Dans ces conditions, le constructeur annonce une puissance de 85,0 W.</p>`,
+    parties: () => [
+      Object.assign(corr(q7.digit), { q: 'Mesure de U : que vaut 1 digit ?', label: '1 digit =' }),
+      Object.assign(corr(q7.delta), { q: 'Calcule la précision Δ sur la tension.' }),
+      nombre('Calcule u(U).', 'u(U) =', INC.uNotice(NU), 'V', '0,069', demo(INC.demoU(NU)), { diag: v => (proche(v, INC.precision(NU), .02) ? 'C\'est Δ : divise par √3.' : '') }),
+      Object.assign(corr(i7.delta), { q: 'Calcule la précision Δ sur l\'intensité.' }),
+      nombre('Calcule u(I).', 'u(I) =', INC.uNotice(NI), 'A', '0,081', demo(INC.demoU(NI)), { diag: v => (proche(v, INC.precision(NI), .02) ? 'C\'est Δ : divise par √3.' : '') }),
+      nombre('Calcule la puissance P.', 'P =', P7, 'W', cs(P7, 4), demo(['P = 17,84 × 4,52', `= ${cs(P7, 4)} W`]), { rel: .004 }),
+      res('Calcule u(P), puis écris le résultat.', 'P', P7, P7 * r7, 'W', demo([`${fr('0,069', '17,84')} = 0,0039`, `${fr('0,081', '4,52')} = 0,018`, `${rac('0,0039<sup>2</sup> + 0,018<sup>2</sup>')} = 0,0183`, `u(P) = 0,0183 × ${cs(P7, 4)}`, '= 1,5 W', '> 1 décimale :', 'P = 80,6 W']), { diag: (vx, vu) => (vu != null && proche(vu, r7, .06) ? 'C\'est l\'incertitude relative : multiplie-la par P.' : '') }),
+      zs('P', 80.6, 85, 1.5, 1, 1), conclure(INC.Z(80.6, 85, 1.5), 'La mesure est compatible avec la valeur du constructeur.', 'La mesure n\'est pas compatible avec la valeur du constructeur.'),
+      choix('Quelle source d\'erreur pèse le plus ?', [['I', 'l\'intensité I'], ['U', 'la tension U']], 'I', '<p>1,8 % pour l\'intensité, 0,39 % pour la tension.</p>', { indice: 'Compare u(U) ÷ U et u(I) ÷ I.', melanger: false }),
+      grille('Ces propositions réduisent-elles nettement u(P) ?', [['Prendre un ampèremètre de précision ± (0,5 % + 2 digits)', 'o', 'L\'intensité est la source principale.'], ['Prendre un voltmètre dix fois plus précis', 'n', 'La tension pèse déjà très peu : 0,39 % contre 1,8 %.'], ['Écrire P avec plus de décimales', 'n', 'Des chiffres en plus ne rendent pas la mesure plus précise.']], '<p>Il faut agir sur la mesure de l\'intensité.</p>')] };
+
+  Object.assign(INC, { EXERCICES: [ex1, ex2, ex3, ex4, ex5, ex6, ex7], GROUPES_EX: [{ id: 'a', titre: 'Type A' }, { id: 'b', titre: 'Type B et formule composée' }, { id: 'c', titre: 'Monte-Carlo et choix du matériel' }, { id: 'd', titre: 'Type bac' }] });
 })();

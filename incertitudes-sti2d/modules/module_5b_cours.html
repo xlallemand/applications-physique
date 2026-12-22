@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 5 : s'adapter à l'énoncé — Incertitudes de mesure (STI2D)</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../incertitudes/modules/inc.css">
+<link rel="stylesheet" href="sti.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="plan.js"></script>
+<script src="../../incertitudes/modules/inc.js"></script>
+<script src="../../incertitudes/modules/figures.js"></script>
+<script src="../../incertitudes/modules/situations.js"></script>
+<script src="../../incertitudes/modules/calculatrices.js"></script>
+<script src="../../incertitudes/modules/notice.js"></script>
+<script src="sti.js"></script>
+<script src="glisser.js"></script>
+<script src="comparer.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 5 · COURS</span>
+    <h2 class="er-titre">S'adapter à l'énoncé</h2>
+    <p class="er-contexte">Au bac, la question n'est presque jamais « calcule z ». Il faut la <b>reconnaître</b>, trouver les trois valeurs, puis répondre <b>avec les mots du sujet</b>.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours du module 5, seconde partie : s'adapter aux différents énoncés.
+   1. Des mots différents, le même calcul   2. Trouver les trois valeurs   3. Répondre avec les mots du sujet
+   ============================================================ */
+const { exemple } = COURS;
+const { o, fr, demo, versCours, PHRASES, COMPARER, demoZC, partieTrouver, partieZ, partieConclure, partieTrier } = INC;
+const C = id => COMPARER.find(c => c.id === id);
+
+function etape1(c_) {
+  const carte = c_.carte('1. Des mots différents, le même calcul');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Toutes ces questions demandent la même chose :</p>
+      <ul class="inc-liste"><li>« Estimer l'écart <b>en nombre d'incertitudes-types</b>. »</li><li>« Ces deux valeurs sont-elles <b>compatibles</b> ? »</li><li>« Conclure sur la <b>conformité</b> de la batterie. »</li><li>« Discuter l'<b>accord</b> entre le modèle et la mesure. »</li><li>« La mesure est-elle <b>validée</b> ? »</li></ul>
+      <div class="cle"><p>Une mesure, une valeur attendue, une incertitude-type : je calcule <b>z</b> et je le compare à <b>2</b>.</p></div>
+      <p>Attention à ne pas confondre avec les questions qui demandent seulement de calculer u, ou d'écrire le résultat.</p>
+    </div>`);
+  const T = q => PHRASES.filter(p => q.includes(PHRASES.indexOf(p)));
+  c_.aToi(carte, [{ titre: 'Questions de bac', parties: [versCours(partieTrier(T([5, 0, 8, 3]))), versCours(partieTrier(T([2, 7, 9, 4])))] }]);
+  return carte;
+}
+function etape2(c_) {
+  const carte = c_.carte('2. Trouver les trois valeurs'), M = C('modele'), P = C('poele');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>La <b>valeur de référence</b> n'est pas toujours appelée comme ça. C'est la valeur <b>attendue</b>, celle qu'on n'a pas mesurée :</p></div>
+      <div class="ph-defile"><table class="inc-tab"><thead><tr><th>Dans l'énoncé</th><th>Rôle</th></tr></thead><tbody>
+        <tr><td>valeur du constructeur, du fabricant</td><td rowspan="4">valeur de référence</td></tr><tr><td>valeur de la notice, marquée sur l'appareil</td></tr><tr><td>valeur prévue par le modèle, la théorie</td></tr><tr><td>valeur du cahier des charges, de la norme</td></tr>
+        <tr><td>valeur relevée, moyenne des mesures</td><td>valeur mesurée</td></tr></tbody></table></div>
+      <p>L'incertitude-type est celle de la mesure. Si l'énoncé ne la donne pas, une question d'avant l'a fait calculer.</p>
+    </div>
+    ${exemple(`<p>${M.t}</p><p>Modèle → référence : 4,8 kWh</p><p>Compteur → mesure : 5,4 kWh</p>${demoZC(M)}`)}`);
+  c_.aToi(carte, [{ titre: 'Un poêle à granulés', enonce: `<p>${P.t}</p>`, parties: [versCours(partieTrouver(P)), versCours(partieZ(P))] }]);
+  return carte;
+}
+function etape3(c_) {
+  const carte = c_.carte('3. Répondre avec les mots du sujet'), R = C('resistance'), L = C('isolant');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>Une réponse complète contient trois choses :</p><p><b class="cle-titre">1.</b> la valeur de z ;</p><p><b class="cle-titre">2.</b> la comparaison à 2 ;</p><p><b class="cle-titre">3.</b> la conclusion, avec les mots de la question.</p></div>
+      <div class="ph-defile"><table class="inc-tab"><thead><tr><th>Question</th><th>Réponse si z = 1,3</th></tr></thead><tbody>
+        <tr><td>Les valeurs sont-elles compatibles ?</td><td>z ≤ 2 : elles sont compatibles.</td></tr><tr><td>La batterie est-elle conforme ?</td><td>z ≤ 2 : la batterie est conforme.</td></tr><tr><td>Le modèle est-il en accord avec la mesure ?</td><td>z ≤ 2 : le modèle est en accord avec la mesure.</td></tr></tbody></table></div>
+      <p><b>Deux mesures à comparer entre elles ?</b> Même méthode : l'une des deux joue le rôle de la référence.</p>
+    </div>
+    ${exemple(`<p>${R.t}</p><p>« ${R.dem} »</p>${demoZC(R)}<p class="inc-res">z > 2 : la valeur marquée et la valeur mesurée ne sont pas compatibles.</p>`)}`);
+  c_.aToi(carte, [
+    { titre: 'Un isolant', enonce: `<p>${L.t}</p><p>« ${L.dem} »</p>`, parties: [versCours(partieZ(L)), versCours(partieConclure(L))] },
+    { titre: 'Deux mesures', enonce: `<p>Deux élèves mesurent l'éclairement au même endroit : 786 ${INC.WM2} et 812 ${INC.WM2}. Dans les deux cas, u(E) = 28 ${INC.WM2}.</p><p>« Justifier que l'éclairement est le même pour les deux mesures. »</p>`, parties: [
+      versCours({ type: 'nombre', q: 'Calcule l\'écart en nombre d\'incertitudes-types.', label: 'z =', valeur: 26 / 28, unite: '', signe: false, calc: true, rel: .05, affiche: '0,93', diag: v => (INC.proche(v, 26, .01) ? 'C\'est l\'écart : divise-le par l\'incertitude-type.' : ''), solution: demo([`z = ${fr('|812 − 786|', '28')}`, `= ${fr('26', '28')}`, '= 0,93']) }),
+      versCours({ type: 'choix', q: 'Quelle réponse est complète ?', colonne: true, options: [o('b', 'z = 0,93 ≤ 2 : les deux mesures sont compatibles, l\'éclairement est le même.'), o('p', 'Les deux valeurs sont proches, donc l\'éclairement est le même.'), o('d', '786 ≠ 812, donc l\'éclairement n\'est pas le même.')], bonne: 'b', indices: { p: '« Proches » ne suffit pas : il faut comparer l\'écart à l\'incertitude-type.', d: 'Deux mesures ne donnent presque jamais exactement la même valeur.' }, solution: '<p>z, la comparaison à 2, puis la conclusion avec les mots du sujet.</p>' })] }]);
+  return carte;
+}
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>« compatible », « conforme », « en accord », « validé », « écart en nombre d'incertitudes-types » : je calcule z.</p></div><div class="cle"><p>Constructeur, notice, modèle : valeur de référence.</p></div><div class="cle"><p>Je réponds : z = …, comparé à 2, puis la conclusion avec les mots du sujet.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_5_questions.html">Questions du module 5 →</a><a class="btn-secondary" style="text-decoration:none" href="fiche_5.html">Fiche récapitulative</a><a class="btn-secondary" style="text-decoration:none" href="module_6.html">Exercices</a></div>`);
+  return carte;
+}
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+INC.menu('module_5b_cours');
+</script>
+</body>
+</html>

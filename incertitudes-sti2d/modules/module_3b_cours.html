@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : incertitude de type B — Incertitudes de mesure (STI2D)</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../incertitudes/modules/inc.css">
+<link rel="stylesheet" href="sti.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="plan.js"></script>
+<script src="../../incertitudes/modules/inc.js"></script>
+<script src="../../incertitudes/modules/figures.js"></script>
+<script src="../../incertitudes/modules/situations.js"></script>
+<script src="../../incertitudes/modules/calculatrices.js"></script>
+<script src="../../incertitudes/modules/notice.js"></script>
+<script src="sti.js"></script>
+<script src="glisser.js"></script>
+<script src="comparer.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 3 · COURS</span>
+    <h2 class="er-titre">Notice d'un appareil : pourcentage et digits</h2>
+    <p class="er-contexte">Voltmètre, wattmètre, thermomètre numérique… Leur notice donne une <b>précision</b> du type ± (0,5 % + 3 <b>digits</b>). On en déduit l'incertitude-type.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours du module 3, deuxième partie : précision donnée par la notice (étapes communes : modules/notice.js).
+   1. Qu'est-ce qu'un digit ?   2. De la notice à u(x)   3. Choisir la bonne ligne de la notice
+   ============================================================ */
+new COURS.Cours(document.getElementById('etapes'), INC.coursNotice({ suite: ['module_3_questions.html', 'Questions du module 3 →'], fiche: 'fiche_3.html#notice' }));
+INC.menu('module_3b_cours');
+</script>
+</body>
+</html>

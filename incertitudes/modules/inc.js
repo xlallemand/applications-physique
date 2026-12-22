@@ -44,6 +44,8 @@
       return (neg ? MOINS : '') + (d ? e + ',' + d : e);
     }
     let s = (Math.abs(v) < Math.pow(10, -dec) / 2 ? 0 : v).toFixed(dec);
+    // espace des milliers aussi, partie entière seulement
+    s = s.replace(/^(-?\d+)/, m => m.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0'));
     return s.replace('-', MOINS).replace('.', ',');
   }
   // n chiffres significatifs, zéros finaux gardés : 4,70 ; −0,107
@@ -363,6 +365,7 @@
 
   /* Écrire le résultat d'une mesure : p.nom, p.x, p.u (valeurs non arrondies), p.unite, p.gr (nom dans u(…))
      u attendue avec 2 chiffres significatifs, x avec la même dernière décimale : les zéros écrits comptent.
+     p.pm : écriture « x = … ± … » sur une seule ligne
      p.uLibre : tolérance relative sur u (arrondis des étapes précédentes), 0,5 % par défaut sur la valeur arrondie */
   function pResultat(zone, p, api) {
     const d = el('div', 'inc-resultat');
@@ -373,7 +376,15 @@
     l2.appendChild(cu.el); l2.insertAdjacentHTML('beforeend', `<span class="ph-unite">${p.unite}</span>`);
     // icône calculatrice quand l'incertitude-type est à calculer
     if (p.calc || /^Calcule/.test(p.q || '')) l2.insertAdjacentHTML('beforeend', CALC);
-    d.appendChild(l1); d.appendChild(l2); zone.appendChild(d);
+    if (p.pm) {
+      // « x = … ± … unité » : les deux cases sur la même ligne
+      l1.querySelector('.ph-unite').remove();
+      const s = el('span', 'inc-gab-grp', '<span class="ph-lab">±</span>');
+      s.appendChild(cu.el); s.insertAdjacentHTML('beforeend', `<span class="ph-unite">${p.unite}</span>`);
+      if (p.calc || /^Calcule/.test(p.q || '')) s.insertAdjacentHTML('beforeend', CALC);
+      l1.appendChild(s); d.appendChild(l1);
+    } else { d.appendChild(l1); d.appendChild(l2); }
+    zone.appendChild(d);
     const bVal = boutonValider(zone);
     [cx, cu].forEach((c, k) => {
       c.input.addEventListener('input', () => { c.el.classList.remove('ko'); api.effacer(); });
@@ -798,11 +809,12 @@
         { nom: 'Incertitude de type A', slug: 'type-a', cours: 'module_2_cours', noms: { cours: 'Cours : incertitude de type A' } },
         { nom: 'Ma calculatrice', simulation: 'module_2_calculatrice', noms: { simulation: 'Ma calculatrice : mode d\'emploi et vérification' } },
         { nom: 'Incertitude de type A', questions: 'module_2_questions' }] },
-    { n: 3, titre: 'Incertitude de type B et grandeur calculée', desc: 'Une seule mesure : graduation, tolérance, formules fournies ; grandeur calculée : formule composée ou simulation de Monte-Carlo', fiche: 'fiche_3',
+    { n: 3, titre: 'Incertitude de type B et grandeur calculée', desc: 'Une seule mesure : graduation, tolérance, notice d\'un appareil (digits et pourcentage) ; grandeur calculée : formule composée ou simulation de Monte-Carlo', fiche: 'fiche_3',
       sousModules: true,
       parties: [
         { nom: 'Incertitude de type B', slug: 'type-b', cours: 'module_3a_cours', noms: { cours: 'Cours a : incertitude de type B' } },
-        { nom: 'Grandeur calculée', slug: 'composee', cours: 'module_3b_cours', noms: { cours: 'Cours b : incertitude d\'une grandeur calculée' } },
+        { nom: 'Notice d\'un appareil', slug: 'notice', cours: 'module_3b_cours', noms: { cours: 'Cours b : notice d\'un appareil, pourcentage et digits' } },
+        { nom: 'Grandeur calculée', slug: 'composee', cours: 'module_3c_cours', noms: { cours: 'Cours c : incertitude d\'une grandeur calculée' } },
         { nom: 'Monte-Carlo', simulation: 'module_3_simulation', noms: { simulation: 'Simulateur : Monte-Carlo' } },
         { nom: 'Type B et grandeur calculée', questions: 'module_3_questions' }] },
     { n: 4, titre: 'Exploiter un résultat', desc: 'z-score : comparer à une valeur de référence ; comparer le poids des sources d\'erreur ; améliorer un protocole', fiche: 'fiche_4',
@@ -811,9 +823,11 @@
         { nom: 'Comparer à une valeur de référence', slug: 'z-score', cours: 'module_4a_cours', noms: { cours: 'Cours a : le z-score' } },
         { nom: 'Sources d\'erreur et protocole', slug: 'sources', cours: 'module_4b_cours', noms: { cours: 'Cours b : sources d\'erreur, améliorer un protocole' } },
         { nom: 'Exploiter un résultat', questions: 'module_4_questions' }] },
-    { n: 5, titre: 'Exercices', desc: 'Situations de laboratoire et de type bac, guidées pas à pas', exercices: 'module_5', exNom: 'Exercices 1 à 6', nbEx: 6 },
+    { n: 5, titre: 'Exercices', desc: 'Situations de laboratoire et de type bac, guidées pas à pas', exercices: 'module_5', exNom: 'Exercices 1 à 7', nbEx: 7 },
   ];
-  window.SOM.init({ nom: 'Incertitudes de mesure', id: 'incertitudes', cleEx: 'incertitudes-exercices', plan: PLAN });
+  // une autre application qui utilise ce moteur (incertitudes-sti2d/) déclare son plan avant ce fichier : window.INC_APP
+  const APP = window.INC_APP || { nom: 'Incertitudes de mesure', id: 'incertitudes', cleEx: 'incertitudes-exercices', plan: PLAN };
+  window.SOM.init(APP);
   const menu = cle => window.SOM.menu(cle);
   const accueil = zone => window.SOM.accueil(zone);
 
@@ -823,5 +837,5 @@
     rac, carre, XB, XREF, XEXP, SIG, stats, decimales, ecrireU, ecrireX, resultat,
     ENCRE, ENCRE2, ENCRE3, COUL, POLICE, f1, fl, txt, svg, svgTxt,
   });
-  window.INC.PLAN = PLAN; window.INC.menu = menu; window.INC.accueil = accueil;
+  window.INC.PLAN = APP.plan; window.INC.menu = menu; window.INC.accueil = accueil;
 })();

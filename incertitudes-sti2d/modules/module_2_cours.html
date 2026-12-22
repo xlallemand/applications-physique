@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : incertitude de type A — Incertitudes de mesure (STI2D)</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../incertitudes/modules/inc.css">
+<link rel="stylesheet" href="sti.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="plan.js"></script>
+<script src="../../incertitudes/modules/inc.js"></script>
+<script src="../../incertitudes/modules/figures.js"></script>
+<script src="../../incertitudes/modules/situations.js"></script>
+<script src="../../incertitudes/modules/calculatrices.js"></script>
+<script src="../../incertitudes/modules/notice.js"></script>
+<script src="sti.js"></script>
+<script src="glisser.js"></script>
+<script src="comparer.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · COURS</span>
+    <h2 class="er-titre">Incertitude de type A</h2>
+    <p class="er-contexte">On a fait <b>beaucoup de mesures</b> de la même grandeur : on les traite par le calcul statistique, à la calculatrice.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours du module 2.
+   1. Moyenne et écart-type σ(n−1), lus sur la calculatrice (outil numérique du programme)
+   2. Incertitude-type u = σ(n−1) / √n et écriture du résultat
+   ============================================================ */
+const { exemple } = COURS;
+const { o, fr, rac, demo, versCours, fmt, cs, SIG, stats, partiesSerie, tirerSerie, ecrireSerie, SERIES_A } = INC;
+const ST = stats(INC.SERIE_EX);
+
+/* ---------- 1. Moyenne et écart-type ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Moyenne et écart-type');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>On mesure n fois la même grandeur x et on obtient x<sub>1</sub>, x<sub>2</sub>, …, x<sub>n</sub>.</p>
+      <div class="cle"><p><b class="cle-titre">Moyenne</b> : la meilleure estimation de x. Elle se note x̄, ou x<sub>moy</sub>.</p>
+        <p class="ph-formule">x̄ = ${fr('1', 'n')} Σ x<sub>i</sub></p>
+        <p><b class="cle-titre">Écart-type</b> ${SIG} : la dispersion des mesures autour de la moyenne.</p>
+        <p class="ph-formule">${SIG} = ${rac(`${fr('1', 'n − 1')} Σ (x<sub>i</sub> − x̄)<sup>2</sup>`)}</p></div>
+      <p>Tu n'as pas à faire ces calculs à la main : la calculatrice donne les deux, en mode statistiques.</p>
+      <div class="cle"><p><b class="cle-titre">Attention : deux écarts-types s'affichent.</b> Pour des mesures, on prend celui qui divise par n − 1. Selon la calculatrice il s'appelle <b>s</b>, <b>sx</b> ou <b>Sx</b>. C'est toujours <b>le plus grand des deux</b> ; l'autre se note σ ou σx.</p></div>
+      <div class="er-actions"><button type="button" class="btn-primary" data-calculatrice="mode">Mode d'emploi de ma calculatrice</button></div>
+    </div>
+    ${exemple(`<p>On pèse cinq fois le même objet :</p>${ecrireSerie(ST.L, 2).replace('</p>', ' (en g)</p>')}
+      <p>La calculatrice affiche :</p>
+      ${demo([`m̄ = ${fmt(ST.moy, 3)} g`, `s = ${cs(ST.s, 4)} g`, `σ = ${cs(ST.sigma, 4)} g`, '> On garde le plus grand :', `${SIG} = ${cs(ST.s, 4)} g`])}`)}`);
+  c_.aToi(carte, [{ titre: 'Refais l\'exemple sur ta calculatrice', enonce: ecrireSerie(ST.L, 2).replace('</p>', ' (en g)</p>'), parties: [
+    versCours({ type: 'choix', q: 'Trouves-tu les mêmes valeurs ?', colonne: true, melanger: false, options: [o('oui', `Oui : m̄ = ${fmt(ST.moy, 3)} g et ${SIG} = ${cs(ST.s, 3)} g.`), o('non', 'Non, ou je ne sais pas faire.')], bonne: 'oui',
+      indices: { non: 'Pas de panique : ouvre le mode d\'emploi de ta calculatrice, onglet « Un souci ? ». <br><button type="button" class="btn-small" data-calculatrice="souci" style="margin-top:8px">Trouver ce qui ne va pas</button>' } }),
+    versCours({ type: 'choix', q: `Ta calculatrice affiche s = 0,084 et σ = 0,077. Quel est l'écart-type ${SIG} ?`, options: [o('s', '0,084'), o('g', '0,077'), o('m', '0,0805')], bonne: 's',
+      indices: { g: 'σ divise par n. Il faut celui qui divise par n − 1, un peu plus grand.', m: 'On ne fait pas la moyenne des deux : on prend s.' }, solution: '<p>On prend s, le plus grand des deux.</p>' }) ] }]);
+  return carte;
+}
+
+/* ---------- 2. Incertitude-type ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Incertitude-type de la moyenne');
+  const c = SERIES_A[0], { L, st } = tirerSerie(c, 8);
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Type A.</b> L'incertitude-type sur la moyenne de n mesures est :</p>
+        <p class="ph-formule grand">u(x) = ${fr(SIG, rac('n'))}</p></div>
+      <p>Plus on fait de mesures, plus u(x) est petite : avec 4 fois plus de mesures, u(x) est divisée par ${rac('4')}, donc par 2.</p>
+    </div>
+    ${exemple(`<p>Les cinq pesées : m̄ = ${fmt(ST.moy, 3)} g, ${SIG} = ${cs(ST.s, 4)} g, n = 5.</p>
+      ${demo([`u(m) = ${fr(SIG, rac('n'))}`, `= ${fr(cs(ST.s, 4), rac('5'))}`, `= ${cs(ST.u, 4)} g`, '> 2 chiffres significatifs, puis même dernière décimale :'])}
+      <p class="inc-res">m = 22,832 g avec l'incertitude-type u(m) = 0,014 g</p>`)}`);
+  c_.aToi(carte, [
+    { titre: 'Une série à traiter', enonce: `<p>${c.txt(8)}</p>${ecrireSerie(L, c.dec).replace('</p>', ` (en ${c.unite})</p>`)}`, parties: partiesSerie(st, { unite: c.unite, nom: c.gr, moy: c.moy, dec: c.dec }).map(versCours).concat([
+      versCours({ type: 'resultat', q: 'Écris le résultat.', nom: c.gr, x: st.moy, u: st.u, unite: c.unite, solution: `<p class="inc-res">${INC.resultat(c.gr, st.moy, st.u, c.unite)}</p>` })]) },
+    { titre: 'Plus de mesures', parties: [versCours({ type: 'choix', q: 'On passe de 5 à 20 mesures, avec la même dispersion. L\'incertitude-type est :', options: [o('2', 'divisée par 2'), o('4', 'divisée par 4'), o('m', 'inchangée')], bonne: '2', indices: { 4: 'n est multiplié par 4, mais on divise par √n.', m: 'L\'écart-type reste à peu près le même, mais √n change.' }, solution: demo([`${rac('20')} ÷ ${rac('5')} = ${rac('4')}`, '= 2']) })] }]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Type A : beaucoup de mesures. La calculatrice donne la moyenne x̄ et l'écart-type ${SIG} (noté s, sx ou Sx : le plus grand des deux).</p></div>
+    <div class="cle"><p class="ph-formule">u(x) = ${fr(SIG, rac('n'))}</p></div>
+    <div class="cle"><p>Vérifie toujours <b>n</b> sur la calculatrice : c'est le nombre de mesures.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2_calculatrice.html">S'entraîner sur ma calculatrice →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="module_2_questions.html">Questions du module 2</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html">Fiche récapitulative</a></div>`);
+  return carte;
+}
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+INC.menu('module_2_cours');
+</script>
+</body>
+</html>

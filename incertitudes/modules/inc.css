@@ -761,3 +761,10 @@ sub, sup { font-size: .7em; line-height: 0; }
 }
 .inc-mc-regl { order: -1; }   /* réglages en haut du panneau dès que la grandeur la moins précise est trouvée */
 [data-reg] .inc-seg button { min-width: 52px; }
+
+/* ---------- Notice d'un appareil (notice.js) ---------- */
+.inc-centre { text-align: center; }
+td.inc-nobr { display: table-cell; }
+@media (min-width: 561px) { .inc-notice td { white-space: nowrap; } }
+@media (max-width: 560px) { .inc-notice th, .inc-notice td { padding: 6px 5px; font-size: .84rem; } }
+.inc-tab tr.choisie td { background: var(--cle-bg); color: var(--accent-ink); font-weight: 800; }

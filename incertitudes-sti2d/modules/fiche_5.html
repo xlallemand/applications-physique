@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 5 : fiche récapitulative — Incertitudes de mesure (STI2D)</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../incertitudes/modules/inc.css">
+<link rel="stylesheet" href="sti.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="plan.js"></script>
+<script src="../../incertitudes/modules/inc.js"></script>
+<script src="../../incertitudes/modules/figures.js"></script>
+<script src="../../incertitudes/modules/situations.js"></script>
+<script src="../../incertitudes/modules/calculatrices.js"></script>
+<script src="../../incertitudes/modules/notice.js"></script>
+<script src="sti.js"></script>
+<script src="glisser.js"></script>
+<script src="comparer.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 5 */
+const { FZE, COMPARER, demoZC, figZC } = INC, I = COMPARER.find(c => c.id === 'icc');
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 5 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Comparer à une valeur de référence</h2></div>
+  <section class="er-card" id="ecart"><h3 class="cours-titre">Écart en nombre d'incertitudes-types</h3>
+    <div class="cle"><p class="ph-formule">${FZE}</p><p>z ≤ 2 : valeurs compatibles.</p><p>z > 2 : valeurs non compatibles.</p></div>
+    <p>${I.t}</p>${demoZC(I)}${figZC(I)}<p>z ≤ 2 : les deux valeurs sont compatibles.</p></section>
+  <section class="er-card" id="enonces"><h3 class="cours-titre">Reconnaître la question</h3>
+    <div class="ph-defile"><table class="inc-tab"><thead><tr><th>Dans le sujet</th><th>Ce que je fais</th></tr></thead><tbody>
+      <tr><td>écart en nombre d'incertitudes-types, compatibles, conforme, accord entre modèle et mesure, validé</td><td>je calcule z et je le compare à 2</td></tr>
+      <tr><td>valeur du constructeur, de la notice, du modèle, du cahier des charges</td><td>c'est la valeur de référence</td></tr>
+      <tr><td>déterminer u, évaluer l'incertitude-type</td><td>type A, ou notice de l'appareil</td></tr>
+      <tr><td>écrire le résultat, donner la plage de valeurs</td><td>x et u(x) bien arrondis, avec l'unité</td></tr></tbody></table></div></section>
+  <section class="er-card" id="rediger"><h3 class="cours-titre">Rédiger</h3><div class="cle"><p>z = …, comparé à 2, puis la conclusion avec les mots du sujet.</p></div></section>
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_5b_cours.html">Revoir le cours</a>
+    <a class="btn-primary" style="text-decoration:none" href="module_5_questions.html">Questions du module 5</a></div>`;
+INC.menu('fiche_5');
+</script>
+</body>
+</html>

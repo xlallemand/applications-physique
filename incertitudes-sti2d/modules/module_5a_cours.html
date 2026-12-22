@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 5 : écart en nombre d'incertitudes-types — Incertitudes de mesure (STI2D)</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../incertitudes/modules/inc.css">
+<link rel="stylesheet" href="sti.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="plan.js"></script>
+<script src="../../incertitudes/modules/inc.js"></script>
+<script src="../../incertitudes/modules/figures.js"></script>
+<script src="../../incertitudes/modules/situations.js"></script>
+<script src="../../incertitudes/modules/calculatrices.js"></script>
+<script src="../../incertitudes/modules/notice.js"></script>
+<script src="sti.js"></script>
+<script src="glisser.js"></script>
+<script src="comparer.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 5 · COURS</span>
+    <h2 class="er-titre">L'écart en nombre d'incertitudes-types</h2>
+    <p class="er-contexte">Ton résultat est-il compatible avec la valeur attendue ? On regarde combien d'<b>incertitudes-types</b> séparent les deux valeurs.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours du module 5, première partie.
+   1. Calculer l'écart en nombre d'incertitudes-types (noté z)   2. Conclure : comparer à 2
+   ============================================================ */
+const { exemple } = COURS;
+const { o, fr, fmt, demo, versCours, FZE, COMPARER, zDe, demoZC, figZC, partieTrouver, partieZ, partieConclure, figZ, XREF, XEXP } = INC;
+const C = id => COMPARER.find(c => c.id === id);
+
+function etape1(c_) {
+  const carte = c_.carte('1. Calculer l\'écart'), I = C('icc'), S = C('son');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Un écart de 0,08 A, est-ce beaucoup ? Cela dépend de l'incertitude-type. On compte donc l'écart en <b>nombre d'incertitudes-types</b>.</p>
+      <div class="cle"><p class="ph-formule">${FZE}</p><p>|…| : l'écart est toujours positif. z n'a pas d'unité.</p></div>
+      <p>Ce nombre s'appelle aussi <b>z-score</b>. Le sujet donne souvent la formule, mais pas toujours.</p>
+    </div>
+    ${exemple(`<p>${I.t}</p>${demoZC(I)}${figZC(I)}`, 'Exemple : un panneau photovoltaïque')}`);
+  c_.aToi(carte, [{ titre: 'La vitesse du son', enonce: `<p>${S.t}</p>`, parties: [versCours(partieTrouver(S)), versCours(partieZ(S))] }]);
+  return carte;
+}
+function etape2(c_) {
+  const carte = c_.carte('2. Conclure'), B = C('batterie'), E = C('electro');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>Si <b>z ≤ 2</b> : les deux valeurs sont <b>compatibles</b>.</p><p>Si <b>z > 2</b> : elles ne sont <b>pas compatibles</b>.</p></div>
+      <p>Partons d'une mesure à la limite, z ≈ 2. Deux façons de faire baisser z :</p>${figZ()}
+      <ul class="inc-liste"><li>${XEXP} plus proche de ${XREF} : la mesure est meilleure ;</li><li>u(x) plus grande : la mesure n'est pas meilleure, elle est <b>moins précise</b>.</li></ul>
+    </div>
+    ${exemple(`<p>${B.t}</p>${demoZC(B)}<p>z > 2 : les deux valeurs ne sont pas compatibles. La batterie n'est pas conforme.</p>${figZC(B)}<p>La valeur de référence est en dehors de l'intervalle à 2 u.</p>`, 'Exemple : la batterie d\'un robot')}`);
+  c_.aToi(carte, [{ titre: 'Un électrolyseur', enonce: `<p>${E.t}</p>`, parties: [versCours(partieZ(E)), versCours(partieConclure(E, 'Que conclure ?'))] },
+    { titre: 'Deux groupes', enonce: '<p>Même écart à la référence. Groupe A : u petite, z = 2,5. Groupe B : u grande, z = 0,8.</p>', parties: [
+      versCours({ type: 'choix', q: 'Le groupe B a-t-il fait une mesure plus précise ?', options: [o('n', 'Non'), o('o', 'Oui')], bonne: 'n', indices: { o: 'Son z est petit parce que son incertitude-type est <b>grande</b> : sa mesure est plus dispersée.' }, solution: '<p>Non : z est plus petit uniquement parce que u(x) est plus grande.</p>' }) ] }]);
+  return carte;
+}
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p class="ph-formule">${FZE}</p></div><div class="cle"><p>z ≤ 2 : valeurs compatibles. z > 2 : valeurs non compatibles.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_5b_cours.html">Suite du cours : s'adapter à l'énoncé →</a><a class="btn-secondary" style="text-decoration:none" href="fiche_5.html">Fiche récapitulative</a></div>`);
+  return carte;
+}
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+INC.menu('module_5a_cours');
+</script>
+</body>
+</html>

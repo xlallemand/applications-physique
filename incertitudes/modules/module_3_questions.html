@@ -13,6 +13,7 @@
 <script src="figures.js"></script>
 <script src="situations.js"></script>
 <script src="calculatrices.js"></script>
+<script src="notice.js"></script>
 </head>
 <body>
 <div id="app-nav"></div>
@@ -21,7 +22,8 @@
 <script>
 /* ============================================================
    Série du module 3 : 10 questions.
-   1. reconnaître type A et type B   2. quelle formule utiliser   3. formule fournie   4. graduation / √3   5. lire une graduation puis écrire le résultat
+   1. reconnaître type A et type B   2. quelle formule utiliser, ou formule fournie   3. valeur d'un digit (notice.js)   4. notice : pourcentage et digits
+   5. graduation / √3 puis écrire le résultat
    6. incertitude relative composée   7. u(G) à partir de l'incertitude relative   8. compléter le programme
    9. exploiter ce qu'il affiche   10. comprendre Monte-Carlo
    ============================================================ */
@@ -49,12 +51,8 @@ function fournie(k) {
   const S = F[k];
   return { theme: 'Formule fournie', enonce: `<p>On utilise ${S.nom} : ${S.donnee}.</p><p>Formule fournie : u(${S.gr}) = ${S.formule}</p>`, parties: [partieU(S)] };
 }
-function graduation() {
-  const S = G[0];
-  return { theme: 'Formule à connaître', enonce: `<p>On utilise ${S.nom}. Aucune formule n'est fournie.</p>`, parties: [partieU(S)] };
-}
 function graduation2() {
-  const S = G[1];
+  const S = G[0];
   return { theme: 'Écrire le résultat', enonce: `<p>Avec ${S.nom}, on lit ${S.gr} = ${fmt(S.x)} ${S.unite}. Aucune formule n'est fournie.</p>`, parties: [{ type: 'resultat', q: `Calcule u(${S.gr}), puis écris le résultat.`, nom: S.gr, x: S.x, u: S.u, unite: S.unite, solution: demo(calcB(S).concat([`> Même dernière décimale :`, `${S.gr} = ${ecrireX(S.x, S.u)} ${S.unite}`])) }] };
 }
 let R;
@@ -98,7 +96,7 @@ function comprendre() {
     fq.choix('Tu relances la même simulation. Que constates-tu ?', [o('p', 'Des résultats très légèrement différents'), o('i', 'Exactement les mêmes chiffres'), o('d', 'Des résultats sans rapport')], 'p', { colonne: true, indices: { i: 'Les tirages sont faits au hasard : les derniers chiffres changent.', d: 'Avec un très grand nombre de tirages, la moyenne et l\'écart-type changent très peu.' }, solution: '<p>Les tirages changent, mais ils sont si nombreux que la moyenne et l\'écart-type varient très peu.</p>' })])] };
 }
 INC.serie({ app: document.getElementById('app'), badge: 'MODULE 3 · QUESTIONS', titre: 'Type B et grandeur calculée', intro: '<p class="er-contexte">Garde ta calculatrice à portée de main.</p>',
-  questions: () => { F = melanger(TYPE_B.filter(a => a.fournie)); G = melanger(TYPE_B.filter(a => !a.fournie)); tirerR(); return [typeAB(), quelle(), fournie(0), graduation(), graduation2(), composee(), versU(), programmeQ(), exploiter(), comprendre()]; },
+  questions: () => { F = melanger(TYPE_B.filter(a => a.fournie)); G = melanger(TYPE_B.filter(a => !a.fournie)); tirerR(); return [typeAB(), hasard([quelle, () => fournie(0)])(), INC.QN.digit(), hasard([INC.QN.notice, INC.QN.ligne])(), graduation2(), composee(), versU(), programmeQ(), exploiter(), comprendre()]; },
   revoir: { href: 'module_3a_cours.html', label: 'Revoir le cours' }, suite: { href: 'module_4a_cours.html', label: 'Module 4 : exploiter un résultat →' } });
 INC.menu('module_3_questions');
 </script>

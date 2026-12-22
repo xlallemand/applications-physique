@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 4 : simulateur, incertitude composée — Incertitudes de mesure (STI2D)</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../incertitudes/modules/inc.css">
+<link rel="stylesheet" href="sti.css">
+<link rel="stylesheet" href="../../assets/plein-ecran.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="plan.js"></script>
+<script src="../../incertitudes/modules/inc.js"></script>
+<script src="../../incertitudes/modules/figures.js"></script>
+<script src="../../incertitudes/modules/situations.js"></script>
+<script src="../../incertitudes/modules/calculatrices.js"></script>
+<script src="../../incertitudes/modules/notice.js"></script>
+<script src="sti.js"></script>
+<script src="glisser.js"></script>
+<script src="comparer.js"></script>
+<script src="../../incertitudes/modules/sim.js"></script>
+<script src="../../incertitudes/modules/montages.js"></script>
+<script src="outil.js"></script>
+<script src="../../assets/plein-ecran.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<!-- Outil numérique : situations à traiter en glissant les données (modules/outil.js), puis montages à modifier -->
+<div class="er-page" id="zone"></div>
+
+<script>
+INC.menu('module_4_outil');
+INC.pageOutil(document.getElementById('zone'));
+PLEIN.bouton();
+</script>
+</body>
+</html>
