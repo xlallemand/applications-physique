@@ -29,7 +29,7 @@
    Valeurs choisies pour tomber juste (vérifiées par un script).
    ============================================================ */
 const { o, fq, cs, hasard, melanger, partieAcc } = BF;
-const { V, SF, SFX, NUL, CALC, chrono, demo, n, fmt, moins, brut, res } = LN;
+const { V, SF, SFX, NUL, CALC, chrono, demo, partieOrdre, n, fmt, moins, brut, res } = LN;
 const MS2 = 'm·s<sup>−2</sup>', MS = 'm·s<sup>−1</sup>';
 const rad = d => d * Math.PI / 180;
 const Maj = t => t[0].toUpperCase() + t.slice(1);
@@ -95,6 +95,29 @@ function penteFrottements() {
         diag: x => (Math.abs(x - 9.81 * Math.sin(rad(d[2]))) < .05 ? 'g × sin α, c\'est sans frottements.' : 'm × a<sub>x</sub> = Σ F<sub>x</sub> : divise par la masse.'),
         solution: demo(`m × a<sub>x</sub> = Σ F<sub>x</sub> ⟺ a<sub>x</sub> = Σ F<sub>x</sub> / m = ${cs(S, 3)} / ${d[1]} = <span class="c">${brut(a, 2)} ${MS2}</span>`) })] };
 }
+// rédaction : [énoncé, étapes de la copie (système, référentiel, bilan, loi, projection, calcul)]
+const ETAPES = [['sys', 'le système', 'Le système est défini en premier : c\'est lui qui subit les forces.', 1], ['ref', 'le référentiel', 'Le référentiel galiléen est annoncé dès le début, avec le système.', 1],
+  ['bil', 'le bilan des forces', 'Le bilan des forces vient après le système et le référentiel, et avant la deuxième loi.', 2], ['loi', 'la deuxième loi de Newton', 'La deuxième loi (vecteurs) s\'écrit après le bilan des forces, avant de projeter.', 3],
+  ['pro', 'la projection', 'On projette la relation vectorielle : la projection vient juste après la deuxième loi.', 4], ['cal', 'le calcul', 'L\'application numérique vient en dernier.', 5]];
+const COPIES = [
+  [`Une caisse de masse 25 kg est tirée sur un sol horizontal par une force horizontale F = 100 N ; les frottements valent f = 40 N. On cherche son accélération.`,
+    ['Système : {caisse}.', 'Référentiel terrestre supposé galiléen.', `Bilan des forces : ${V('P')}, ${V('R', 'N')}, ${V('F')} et ${V('f')}.`, `D'après la deuxième loi de Newton, ${V('P')} + ${V('R', 'N')} + ${V('F')} + ${V('f')} = m ${V('a')}.`,
+      'Sur l\'axe x (sens du mouvement) : 0 + 0 + F − f = m × a<sub>x</sub>.', `a<sub>x</sub> = (100 − 40) / 25 = 2,4 ${MS2}.`]],
+  [`Un skieur descend une piste rectiligne inclinée de α = 20°, sans frottements. On cherche son accélération.`,
+    ['Système : {skieur}.', 'Référentiel terrestre supposé galiléen.', `Bilan des forces : ${V('P')} et ${V('R', 'N')}.`, `D'après la deuxième loi de Newton, ${V('P')} + ${V('R', 'N')} = m ${V('a')}.`,
+      'Sur l\'axe x (le long de la pente, vers le bas) : m × g × sin α + 0 = m × a<sub>x</sub>.', `a<sub>x</sub> = 9,81 × sin 20° = 3,36 ${MS2}.`]],
+];
+function ordre(c) {
+  return { theme: 'Rédaction', enonce: `<p>${c[0]}</p>`,
+    parties: [partieOrdre({ q: 'Remets la rédaction dans l\'ordre : touche les étapes, de la première à la dernière.', etapes: c[1].map((t, i) => ({ t, rang: ETAPES[i][3], ind: ETAPES[i][2] })) })] };
+}
+function oubli(c) {
+  const k = Math.floor(Math.random() * 5);      // étape oubliée (jamais le calcul)
+  return { theme: 'Rédaction', enonce: `<p>${c[0]}</p><p>Copie d'un élève :</p><div class="ln-copie">${c[1].filter((t, i) => i !== k).map(t => `<p>${t}</p>`).join('')}</div>`,
+    parties: [fq.choix('Quelle étape a été oubliée ?', ETAPES.slice(0, 5).map(e => o(e[0], e[1])), ETAPES[k][0], { melanger: false, colonne: true,
+      indices: ETAPES.slice(0, 5).reduce((r, e, i) => (i === k ? r : Object.assign(r, { [e[0]]: `Cette étape est dans la copie : « ${c[1][i]} »` })), {}),
+      solution: `<p>Il manque ${ETAPES[k][1]} : « ${c[1][k]} »</p>` })] };
+}
 const VITESSES = [36, 54, 72, 90, 108, 126, 50];
 function conversion() {
   const v = hasard(VITESSES);
@@ -109,10 +132,10 @@ function enonceQ() {
 BF.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 4 · QUESTIONS', titre: 'Deuxième loi de Newton',
-  intro: '<p class="er-contexte">10 questions : accélération à partir des forces, résultante à partir du mouvement, sens de la résultante, projections, plan incliné (avec et sans frottements), conversions. Garde ta calculatrice à portée de main.</p>',
+  intro: '<p class="er-contexte">10 questions : accélération à partir des forces, résultante à partir du mouvement, sens de la résultante, projections, plan incliné (avec et sans frottements), rédaction. Garde ta calculatrice à portée de main.</p>',
   questions: () => {
-    const ch = melanger(CHRONOS);
-    return melanger([forcesA(), penteFrottements(), mouvementF(), mouvementF(), chronoQ(ch[0]), traceA(), projection(), pente(), conversion(), enonceQ()]);
+    const ch = melanger(CHRONOS), cop = melanger(COPIES);
+    return melanger([forcesA(), penteFrottements(), mouvementF(), ordre(cop[0]), oubli(cop[1]), chronoQ(ch[0]), traceA(), projection(), pente(), hasard([conversion, enonceQ])()]);
   },
   revoir: { href: 'module_4a_cours.html', label: 'Revoir les cours' },
   suite: { href: 'module_5.html', label: 'Module 5 : exercices →' },

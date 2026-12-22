@@ -11,6 +11,7 @@
    LN.SF, LN.SFX, LN.NUL, LN.V(n, s)    écritures : Σ F⃗, Σ F⃗ext, 0⃗, nom de vecteur
    LN.CALC                              icône calculatrice (après l'unité d'un champ)
    LN.rac(x)                            racine carrée dessinée (avec sa barre)
+   LN.partieOrdre(o)                    partie « remets la rédaction dans l'ordre » (série du module 4)
    LN.demo(lignes)                      calcul présenté une étape par ligne
    LN.n, LN.fmt, LN.moins, LN.brut, LN.res   données et résultats avec leurs chiffres significatifs
    LN.partieReciproque(o)               tracer la force réciproque F⃗B/A dans un quadrillage
@@ -262,5 +263,45 @@
       } };
   }
 
-  window.LN = { PLAN, CALC, rac, demo, n, fmt: fmtN, moins, brut, inter, res, V, SF, SFX, NUL, PHRASES, COURTES, fl, nom, svg, txt, chrono, mur, terreLune, optsPhrases, choixPhrase, partieReciproque, ENCRE, ENCRE2, ENCRE3 };
+  /* ============================================================
+     PARTIE « REMETS LA RÉDACTION DANS L'ORDRE »
+     o = { q, etapes: [{ t (HTML), rang, ind (indice si elle est mal placée) }] } données dans l'ordre ;
+     deux étapes de même rang peuvent être échangées. On touche les étapes dans l'ordre :
+     elles se numérotent ; on retouche une étape pour enlever son numéro.
+     ============================================================ */
+  function partieOrdre(o) {
+    return { type: 'perso', q: o.q, solution: `<ol class="ln-methode">${o.etapes.map(e => `<li>${e.t}</li>`).join('')}</ol>`,
+      monter(zone, api) {
+        const vues = window.BF.melanger(o.etapes), d = document.createElement('div');
+        let ordre = [];                                   // étapes choisies, dans l'ordre
+        d.innerHTML = `<div class="ln-ordre" role="group" aria-label="Étapes de la rédaction">${vues.map((e, i) => `<button type="button" class="ln-ordre-e" data-i="${i}"><span class="ln-ordre-n"></span><span>${e.t}</span></button>`).join('')}</div>
+          <div class="er-actions"><button type="button" class="btn-primary" data-v>Valider</button><button type="button" class="btn-secondary" data-z>Tout effacer</button></div>`;
+        zone.appendChild(d);
+        const boutons = Array.from(d.querySelectorAll('.ln-ordre-e')), bV = d.querySelector('[data-v]'), bZ = d.querySelector('[data-z]');
+        const maj = () => boutons.forEach((b, i) => {
+          const k = ordre.indexOf(vues[i]);
+          b.querySelector('.ln-ordre-n').textContent = k >= 0 ? k + 1 : '';
+          b.classList.toggle('pris', k >= 0);
+          b.setAttribute('aria-pressed', k >= 0 ? 'true' : 'false');
+        });
+        const fermer = () => { boutons.concat(bV, bZ).forEach(b => { b.disabled = true; }); };
+        boutons.forEach((b, i) => { b.onclick = () => {
+          const k = ordre.indexOf(vues[i]);
+          if (k >= 0) ordre.splice(k, 1); else ordre.push(vues[i]);
+          api.effacer(); maj();
+        }; });
+        bZ.onclick = () => { ordre = []; api.effacer(); maj(); };
+        bV.onclick = () => {
+          if (api.fini()) return;
+          if (ordre.length < vues.length) { api.message('Touche toutes les étapes, dans l\'ordre de la rédaction.'); return; }
+          const rangs = o.etapes.map(e => e.rang), k = ordre.findIndex((e, i) => e.rang !== rangs[i]);
+          if (k < 0) { fermer(); api.reussi(); return; }
+          api.erreur(`L'étape que tu as mise en n° ${k + 1} n'est pas à sa place. ${ordre[k].ind}`);
+        };
+        maj();
+        return { montrer() { ordre = o.etapes.slice(); maj(); fermer(); } };
+      } };
+  }
+
+  window.LN = { PLAN, CALC, rac, demo, n, fmt: fmtN, moins, brut, inter, res, V, SF, SFX, NUL, PHRASES, COURTES, fl, nom, svg, txt, chrono, mur, terreLune, optsPhrases, choixPhrase, partieOrdre, partieReciproque, ENCRE, ENCRE2, ENCRE3 };
 })();
