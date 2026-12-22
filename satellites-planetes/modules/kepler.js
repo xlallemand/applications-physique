@@ -7,7 +7,7 @@
        (longueur proportionnelle à v) ; vitesse maximale au périhélie, minimale à l'aphélie ;
      - Périodes : données réelles (les huit planètes du Système solaire, satellites de Jupiter),
        tableau a, T, T² / a³, graphique T² = f(a³) et modélisation par une droite passant par l'origine
-       (régression), planète fictive (Cérès) et masse de l'astre central à partir du coefficient directeur.
+       (régression), zoom sur les planètes telluriques, planète fictive (Cérès) et masse de l'astre central à partir du coefficient directeur.
    Mouvement réduit : l'animation démarre à l'arrêt.
    SPL.simKepler(zone)   construit la page (cadre SPL.cadre, défis SPL.defis : sim.js)
    ============================================================ */
@@ -25,6 +25,7 @@
   };
   const PRESETS = [['Terre', 0.017], ['Mars', 0.093], ['Mercure', 0.206], ['Halley', 0.967]];
   const CERES = 4.14e11;                                       // demi-grand axe de Cérès (m), planète « fictive »
+  const TELLURIQUES = ['Mercure', 'Vénus', 'Terre', 'Mars'];
   const SUP = n => String(n).replace('-', '−');
   // pas « joli » pour des graduations : 1, 2 ou 5 × 10ⁿ
   function pasJoli(max) {
@@ -62,6 +63,7 @@
         { id: 'per', html: `<div class="sp-seg" data-a="sys">${Object.keys(SYSTEMES).map(k => `<button type="button" data-k="${k}" aria-pressed="${k === 'sol'}">${SYSTEMES[k].nom}</button>`).join('')}</div>
           <span class="sp-lab">Ajouter au tableau</span><div class="sp-seg" data-a="astres"></div>
           <div class="sp-anim-ctrl"><button type="button" class="btn-secondary" data-a="tout">Tout ajouter</button><button type="button" class="btn-secondary" data-a="vider">Vider</button><button type="button" class="btn-primary" data-a="modele">Modéliser</button></div>
+          <button type="button" class="btn-secondary" data-a="zoom" aria-pressed="false"></button>
           <div data-a="modTxt"></div>` },
         { id: 'defis', html: '<div data-a="zoneDefis"></div>' },
         { id: 'bilan', html: bilanHTML }
@@ -71,7 +73,7 @@
 
     /* ---------- état ---------- */
     let ong = 'orb', e = 0.5, enMarche = !SPL.reduit(), vit = 1, t = 0;     // t : en périodes (aires) ou en tours (jardinier)
-    let jardin = null, N = 12, sys = 'sol';
+    let jardin = null, N = 12, sys = 'sol', zoom = false;     // zoom : graphique des périodes limité aux planètes telluriques
     const ajoutes = { sol: new Set(), jup: new Set() }, modeles = {};
     const vus = { cercle: false, jardin: false, secteurs: 0, peri: false, aph: false, ceres: false, msol: false, mjup: false };
     const R = SPL.lierReglages(zone, { e: { aff: x => fmt(x, 2) } }, v => { e = v.e; majPresets(); reinit(); });
@@ -184,6 +186,7 @@
     /* ---------- onglet Périodes : tableau, graphique T² = f(a³), modélisation ---------- */
     function majAstres() {
       const S = SYSTEMES[sys];
+      majZoom();
       $('astres').innerHTML = S.astres.map(([n]) => `<button type="button" data-n="${n}" aria-pressed="${ajoutes[sys].has(n)}">${n}</button>`).join('');
       $('astres').querySelectorAll('button').forEach(b => { b.onclick = () => { ajoutes[sys].add(b.dataset.n); delete modeles[sys]; majAstres(); dessiner(); verifier(); }; });
       const m = modeles[sys];
@@ -202,15 +205,28 @@
       modeles[sys] = { k, ecart, n: pts.length };
       C.message(''); majAstres(); dessiner(); verifier();
     };
+    /* zoom sur les planètes telluriques, sinon confondues avec l'origine (Neptune impose l'échelle) */
+    const zoome = () => zoom && sys === 'sol';
+    function majZoom() {
+      $('zoom').hidden = sys !== 'sol';
+      $('zoom').setAttribute('aria-pressed', String(zoome()));
+      $('zoom').textContent = zoome() ? 'Revoir les huit planètes' : `Zoom${NB}: planètes telluriques`;
+    }
+    $('zoom').onclick = () => {
+      zoom = !zoom; majZoom(); dessiner();
+      const manque = TELLURIQUES.filter(n => !ajoutes.sol.has(n));
+      C.message(!zoom ? '' : manque.length ? `Zoom sur les planètes telluriques${NB}: ajoute encore ${manque.join(', ')} au tableau.`
+        : modeles.sol ? `Mercure, Vénus, la Terre et Mars sont sur la même droite que les planètes géantes${NB}: même k.` : `Mercure, Vénus, la Terre et Mars semblent alignées avec l'origine${NB}: clique sur «${NB}Modéliser${NB}» pour tracer la droite.`);
+    };
     const points = () => SYSTEMES[sys].astres.filter(([n]) => ajoutes[sys].has(n)).map(([n, a, Tj]) => ({ n, a, Tj, x: a ** 3, y: (Tj * J) ** 2 }));
     function dessinPeriodes() {
-      const S = SYSTEMES[sys], pts = points(), m = modeles[sys];
+      const S = SYSTEMES[sys], pts = points(), m = modeles[sys], vues = S.astres.filter(x => !zoome() || TELLURIQUES.includes(x[0]));      // vues : astres qui fixent l'échelle
       const W = C.fig.clientWidth, H = C.fig.clientHeight, tel = W < 560;
-      const xmax0 = Math.max(...S.astres.map(x => x[1] ** 3)) * 1.08, ymax0 = Math.max(...S.astres.map(x => (x[2] * J) ** 2)) * 1.08;
+      const xmax0 = Math.max(...vues.map(x => x[1] ** 3)) * 1.08, ymax0 = Math.max(...vues.map(x => (x[2] * J) ** 2)) * 1.08;
       const px = Math.floor(Math.log10(xmax0)), py = Math.floor(Math.log10(ymax0));
       const xs = Math.pow(10, px), ys = Math.pow(10, py), xmax = xmax0 / xs, ymax = ymax0 / ys, dxp = pasJoli(xmax);
       let dyp = pasJoli(ymax);
-      const lignes = pts.map(p => `<tr><th scope="row">${p.n}</th><td>${sci(p.a, 4)}</td><td>${fmt(p.Tj)}</td><td>${sci(p.y / p.x, 3)}</td></tr>`).join('');
+      const lignes = pts.filter(p => vues.some(x => x[0] === p.n)).map(p => `<tr><th scope="row">${p.n}</th><td>${sci(p.a, 4)}</td><td>${fmt(p.Tj)}</td><td>${sci(p.y / p.x, 3)}</td></tr>`).join('');
       const tab = `<table class="ph-tableau sp-kep-tab"><thead><tr><th scope="col">${S.centre === 'Soleil' ? 'Planète' : 'Satellite'}</th><th scope="col">a (m)</th><th scope="col">T (jours)</th><th scope="col">${fr('T<sup>2</sup>', 'a<sup>3</sup>')} (s<sup>2</sup>·m<sup>−3</sup>)</th></tr></thead>
         <tbody>${lignes || `<tr><td colspan="4">Ajoute des ${S.centre === 'Soleil' ? 'planètes' : 'satellites'} avec le panneau (onglet Périodes).</td></tr>`}</tbody></table>`;
       C.fig.innerHTML = `<div class="sp-kep-per">${tab}<div class="sp-kep-graphe"></div></div>`;
@@ -229,13 +245,22 @@
       if (m) { const xm = Math.min(xmax, ymax * ys / (m.k * xs)); s += `<line x1="${f1(X(0))}" y1="${f1(Y(0))}" x2="${f1(X(xm))}" y2="${f1(Y(m.k * xm * xs / ys))}" stroke="${COUL.a}" stroke-width="2.4"/>`; }
       // points ; les noms de points trop proches (planètes près de l'origine) sont regroupés : « Mercure à Jupiter »
       const groupes = [];
-      pts.map(p => ({ n: p.n, x: X(p.x / xs), y: Y(p.y / ys) })).sort((u, w) => u.x - w.x).forEach(p => {
+      pts.filter(p => vues.some(x => x[0] === p.n)).map(p => ({ n: p.n, x: X(p.x / xs), y: Y(p.y / ys) })).sort((u, w) => u.x - w.x).forEach(p => {
         s += `<path d="M${f1(p.x - 6)},${f1(p.y)} L${f1(p.x + 6)},${f1(p.y)} M${f1(p.x)},${f1(p.y - 6)} L${f1(p.x)},${f1(p.y + 6)}" stroke="#16181d" stroke-width="2.2"/>`;
         const g = groupes[groupes.length - 1], d = g && g[g.length - 1];
-        if (d && Math.hypot(p.x - d.x, p.y - d.y) < 16) g.push(p); else groupes.push([p]);
+        if (d && Math.hypot(p.x - d.x, p.y - d.y) < (zoome() ? 34 : 16)) g.push(p); else groupes.push([p]);
       });
-      groupes.forEach(g => { const d = g[g.length - 1]; s += etiq(d.x - 7, d.y - 8, g.length > 1 ? `${g[0].n} à ${d.n}` : d.n, { t: 11, g: 700, c: '#55585f', a: g.length > 1 && d.x < Wg / 3 ? 'start' : 'end' }); });
-      zg.innerHTML = `<svg viewBox="0 0 ${Wg} ${Hg}" role="img" aria-label="Graphique T² en fonction de a³ : les points sont alignés sur une droite passant par l'origine." font-family="${POLICE}">${s}</svg>`;
+      groupes.forEach(g => {
+        const d = g[g.length - 1], nom = g.length > 2 ? `${g[0].n} à ${d.n}` : g.map(p => p.n).join(' et ');
+        // zoom : pas de place à gauche du point, le nom va sous la droite, à l'endroit où elle est assez haute
+        if (zoome() && d.x - 7 - 5.8 * nom.length < gx - 3) {
+          const pente = (Hg - bas - d.y) / (d.x - gx);
+          s += etiq(Math.max(gx + 18 / pente, g[0].x + 8), Hg - bas - 5, nom, { t: 11, g: 700, c: '#55585f' });
+          return;
+        }
+        s += etiq(d.x - 7, d.y - 8, nom, { t: 11, g: 700, c: '#55585f', a: g.length > 1 && d.x < Wg / 3 ? 'start' : 'end' });
+      });
+      zg.innerHTML = `<svg viewBox="0 0 ${Wg} ${Hg}" role="img" aria-label="Graphique T² en fonction de a³ : les points sont alignés sur une droite passant par l'origine${zoome() ? ' (zoom sur les planètes telluriques)' : ''}." font-family="${POLICE}">${s}</svg>`;
       bande.innerHTML = `<span>${S.nom}${NB}: astre central <b>${S.centre}</b></span><span>${pts.length} point${pts.length > 1 ? 's' : ''}</span>${m ? `<span>k${NB}=${NB}<b>${sci(m.k, 3)}${NB}s<sup>2</sup>·m<sup>−3</sup></b></span>` : ''}`;
     }
 
