@@ -14,7 +14,8 @@
    CU.PARTIES                                  parties : 'choix', 'nombre' (p.calc : icône calculatrice),
                                                'gabarit' (expression à trous), 'sci', 'perso'
    CU.question(zone, q, cb, mode)              question en plusieurs parties (série, exercice)
-   CU.serie(opts)                              série de 10 questions notée sur 20
+   CU.serie(opts)                              série de 10 questions notée sur 20 ;
+                              opts.cours = { <thème>: [href, titre] } : cours proposé à la fin pour chaque thème raté
    CU.fig(dessin), CU.outil(monter)            figure dessinée à la largeur disponible, outil placé dans du HTML
 
    ÉCRITURES
@@ -463,7 +464,7 @@
       setTimeout(() => { app.style.pointerEvents = ''; }, 350);
       question(app.querySelector('[data-a="parties"]'), q, {
         fin(p) {
-          score += p; recap.push({ n: idx + 1, p });
+          score += p; recap.push({ n: idx + 1, p, theme: q.theme });
           app.querySelector('[data-a="score"]').textContent = pts(score);
           const titre = p === 2 ? 'Bravo, juste du premier coup !' : p === 1 ? 'C\'est juste, après au moins une erreur.' : 'La réponse a été affichée.';
           app.querySelector('[data-a="retour"]').innerHTML = `<div class="${p ? 'callout-success' : 'callout'} er-retour ph-bilan"><p><b class="${p ? 'er-ok' : ''}">${titre}</b> +${pts(p)}</p>${q.bilan ? `<p>${q.bilan}</p>` : ''}</div>`;
@@ -477,6 +478,19 @@
       }, 'serie');
     }
 
+    // écran de fin : thèmes des questions ratées (après une erreur, ou réponse affichée), avec le cours à revoir
+    function aRevoir() {
+      const themes = [];
+      recap.filter(r => r.p < 2 && r.theme).forEach(r => {
+        const t = themes.find(x => x.nom === r.theme);
+        if (t) t.qs.push(r.n); else themes.push({ nom: r.theme, qs: [r.n] });
+      });
+      if (!themes.length) return '';
+      return `<div class="cu-revoir"><p><b>À revoir</b></p><ul>${themes.map(t => {
+        const c = (opts.cours || {})[t.nom];
+        return `<li><span>${t.nom} <span class="er-petit">(${t.qs.map(n => 'Q' + n).join(', ')})</span></span>${c ? `<a href="${c[0]}">${c[1]} →</a>` : ''}</li>`;
+      }).join('')}</ul></div>`;
+    }
     function fin() {
       const max = qs.length * 2, note = Math.round(score / max * 20 * 2) / 2, pct = Math.round(score / max * 100);
       window.SOM.marquer({ note });                                 // meilleure note sur 20 (sommaire, accueil)
@@ -486,6 +500,7 @@
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
         <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
+        ${aRevoir()}
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${niv ? '<button type="button" class="btn-secondary" data-a="niv">Changer de niveau</button>' : ''}
         ${opts.revoir ? `<a class="btn-secondary" style="text-decoration:none" href="${opts.revoir.href}">${opts.revoir.label}</a>` : ''}
