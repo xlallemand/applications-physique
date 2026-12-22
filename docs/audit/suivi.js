@@ -19,7 +19,8 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "a-appliquer",
    "prefixe": "CU",
-   "note": "Premier tour : 19 validées, 0 à modifier, 0 refusées"
+   "note": "Premier tour : 19 validées, 0 à modifier, 0 refusées",
+   "depart": "003ee7a"
   },
   {
    "dossier": "energie-travail",
@@ -27,7 +28,8 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "a-appliquer",
    "prefixe": "ET",
-   "note": "Premier tour : 14 validées, 1 à modifier, 1 refusées"
+   "note": "Premier tour : 14 validées, 1 à modifier, 1 refusées",
+   "depart": "003ee7a"
   },
   {
    "dossier": "satellites-planetes",
@@ -35,7 +37,8 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "a-appliquer",
    "prefixe": "SP",
-   "note": "Premier tour : 14 validées, 0 à modifier, 0 refusées"
+   "note": "Premier tour : 14 validées, 0 à modifier, 0 refusées",
+   "depart": "003ee7a"
   },
   {
    "dossier": "rappels-chimie",
