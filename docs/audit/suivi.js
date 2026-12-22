@@ -44,8 +44,9 @@ window.SUIVI = {
    "dossier": "rappels-chimie",
    "titre": "Rappels de chimie",
    "groupe": "Terminale spécialité",
-   "etape": "audit-en-cours",
-   "prefixe": "RC"
+   "etape": "choix",
+   "prefixe": "RC",
+   "note": "20 propositions"
   },
   {
    "dossier": "nomenclature",
