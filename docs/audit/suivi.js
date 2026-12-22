@@ -68,8 +68,9 @@ window.SUIVI = {
    "dossier": "transformations-acide-base",
    "titre": "Transformations acide-base",
    "groupe": "Terminale spécialité",
-   "etape": "audit-en-cours",
-   "prefixe": "AB"
+   "etape": "choix",
+   "prefixe": "AB",
+   "note": "15 propositions"
   },
   {
    "dossier": "cinematique",
