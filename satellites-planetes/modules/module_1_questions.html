@@ -19,12 +19,12 @@
 <script>
 /* ============================================================
    Série du module 1 : 10 questions (valeurs tirées au hasard).
-   Les expressions de v, T et M ne sont pas à connaître : données quand on les utilise (1, 2, 3, 10),
-   établies à la question 6.
-   1. vitesse v = √(G M / r)           2. période T = 2π √(r³ / (G M))     3. masse d'un astre M = 4π² r³ / (G T²)
-   4. force de gravitation F = G M m / r²                                  5. directions de v⃗, a⃗, F⃗ (grille)
-   6. établir v, T ou M (QCM)          7. démonstration : mouvement uniforme (deux QCM)
-   8. conditions d'un satellite géostationnaire (grille)
+   Les expressions de v, T et M ne sont pas à connaître : données quand on les utilise (2, 3, 4, 10),
+   établies à la question 7.
+   1. référentiel et bilan des forces (deux QCM)
+   2. vitesse v = √(G M / r)           3. période T = 2π √(r³ / (G M))     4. masse d'un astre M = 4π² r³ / (G T²)
+   5. force de gravitation F = G M m / r²                                  6. directions de v⃗, a⃗, F⃗ (grille)
+   7. établir v, T ou M (QCM)          8. démonstration : mouvement uniforme (deux QCM)
    9. vitesse d'un satellite de Jupiter : v = 2π r / T                    10. r doublé : T, v ou a (QCM)
    ============================================================ */
 const { o, fq, fmt, cs, sci, proche, fr, rac, V, demo, hasard, ASTRES, MS, MS2, newton, figSatellite } = SPL;
@@ -100,19 +100,23 @@ function uniforme() {
         indices: { acc: 'La valeur de la vitesse ne varie pas.', rect: 'L\'orbite est un cercle.' },
         solution: '<p>v est constante : le mouvement est circulaire uniforme.</p>' })] };
 }
-function geostationnaire() {
-  const opts = [o('oui', 'nécessaire'), o('non', 'pas nécessaire')];
-  const lignes = hasard([[
-    { id: 'eq', label: 'Orbite dans le plan de l\'équateur', bonne: 'oui', indices: { non: 'Sur une orbite inclinée, le satellite passerait au nord puis au sud de l\'équateur.' } },
-    { id: 'sens', label: 'Rotation dans le même sens que la Terre', bonne: 'oui', indices: { non: 'Sinon, la Terre et le satellite tourneraient l\'un par rapport à l\'autre.' } },
-    { id: 'T', label: 'Période égale à la période de rotation de la Terre', bonne: 'oui', indices: { non: 'Même vitesse angulaire que la Terre : même période.' } },
-    { id: 'm', label: 'Une masse du satellite bien précise', bonne: 'non', indices: { oui: 'v et T ne dépendent pas de la masse du satellite.' } }], [
-    { id: 'eq', label: 'Orbite dans le plan de l\'équateur', bonne: 'oui', indices: { non: 'Sur une orbite inclinée, le satellite passerait au nord puis au sud de l\'équateur.' } },
-    { id: 'h', label: 'Une altitude bien précise (environ 36 000 km)', bonne: 'oui', indices: { non: `La période est fixée, donc le rayon de l'orbite aussi : T = 2π ${rac(fr('r<sup>3</sup>', 'G M'))}.` } },
-    { id: 'pole', label: 'Une orbite qui passe au-dessus des pôles', bonne: 'non', indices: { oui: 'Un satellite géostationnaire est au-dessus de l\'équateur.' } },
-    { id: 'm', label: 'Une masse du satellite bien précise', bonne: 'non', indices: { oui: 'v et T ne dépendent pas de la masse du satellite.' } }]]);
-  return { theme: 'Satellite géostationnaire', parties: [{ type: 'grille', q: 'Un satellite géostationnaire reste toujours à la verticale du même point de la Terre. Pour chaque condition, dis si elle est nécessaire.', options: opts, lignes,
-    solution: '<p>Orbite circulaire dans le plan de l\'équateur, parcourue dans le sens de rotation de la Terre, en 24 h : sa période est fixée, donc son rayon aussi (h ≈ 36 000 km). Sa masse n\'intervient pas.</p>' }] };
+// référentiel d'étude, puis bilan des forces (début de toute démonstration)
+function referentiel() {
+  // [système, référentiel attendu, corps qui exerce la force, explication du référentiel]
+  const [sys, ref, astre, sol] = hasard([
+    ['le télescope spatial Hubble, en orbite circulaire autour de la Terre', 'geo', 'la Terre', 'Le référentiel géocentrique est lié au centre de la Terre, autour duquel tourne le satellite.'],
+    ['la Lune, en orbite quasi circulaire autour de la Terre', 'geo', 'la Terre', 'Le référentiel géocentrique est lié au centre de la Terre, autour duquel tourne la Lune.'],
+    ['Vénus, en orbite quasi circulaire autour du Soleil', 'helio', 'le Soleil', 'Le référentiel héliocentrique est lié au centre du Soleil, autour duquel tourne la planète.'],
+    ['la Terre, en orbite quasi circulaire autour du Soleil', 'helio', 'le Soleil', 'Le référentiel héliocentrique est lié au centre du Soleil, autour duquel tourne la Terre.']]);
+  const vide = 'Aucun moteur n\'est nécessaire : le système tourne grâce à son élan, et la gravitation courbe sa trajectoire.';
+  return { theme: 'Référentiel et bilan des forces', enonce: `<p>On étudie le mouvement du système suivant : ${sys}.</p>`,
+    parties: [
+      fq.choix('a) Quel référentiel, supposé galiléen, choisis-tu ?', [o('terr', 'le référentiel terrestre'), o('geo', 'le référentiel géocentrique'), o('helio', 'le référentiel héliocentrique')], ref, {
+        indices: { terr: 'Le référentiel terrestre est lié au sol : il convient pour un mouvement près de la surface de la Terre.', geo: 'Le référentiel géocentrique est lié au centre de la Terre. Ici, le système tourne autour du Soleil.', helio: 'Le référentiel héliocentrique est lié au centre du Soleil. Ici, le système tourne autour de la Terre.' },
+        solution: `<p>${sol}</p>` }),
+      fq.choix('b) Bilan des forces, dans le vide spatial :', [o('ok', `une seule force : la gravitation exercée par ${astre}`), o('mot', 'la gravitation et une force motrice, dans le sens du mouvement'), o('cen', 'la gravitation et une force dirigée vers l\'extérieur, qui la compense')], 'ok', { colonne: true,
+        indices: { mot: vide, cen: 'Si les forces se compensaient, le mouvement serait rectiligne uniforme (principe d\'inertie), pas circulaire.' },
+        solution: `<p>Une seule force, attractive : la force de gravitation exercée par ${astre} (frottements négligés dans le vide spatial).</p>` })] };
 }
 function jupiter() {
   const [nom, r, Tj] = hasard([['Io', 4.217e8, 1.769], ['Europe', 6.710e8, 3.551], ['Ganymède', 1.0704e9, 7.155], ['Callisto', 1.8827e9, 16.689]]), T = Tj * 86400, v = 2 * Math.PI * r / T;
@@ -132,8 +136,8 @@ function double() {
 SPL.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 1 · QUESTIONS', titre: 'Satellite en orbite circulaire',
-  intro: '<p class="er-contexte">Repère de Frenet, gravitation universelle, mouvement circulaire uniforme, vitesse, période et masse d\'un astre, satellite géostationnaire. Les valeurs changent à chaque série.</p>',
-  questions: () => [vitesse(), periode(), masse(), force(), directions(), expression(), uniforme(), geostationnaire(), jupiter(), double()],
+  intro: '<p class="er-contexte">Référentiel, repère de Frenet, gravitation universelle, mouvement circulaire uniforme, vitesse, période et masse d\'un astre. Les valeurs changent à chaque série.</p>',
+  questions: () => [referentiel(), vitesse(), periode(), masse(), force(), directions(), expression(), uniforme(), jupiter(), double()],
   revoir: { href: 'module_1a_cours.html', label: 'Revoir les cours' },
   suite: { href: 'module_2_simulation.html', label: 'Module 2 : lois de Kepler →' },
 });

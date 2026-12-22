@@ -21,8 +21,9 @@
    Série du module 2 : 10 questions (valeurs tirées au hasard).
    1. demi-grand axe a = (r_P + r_A) / 2          2. vocabulaire de l'ellipse (grille)
    3. loi des aires : où la vitesse est maximale / minimale (QCM)   4. loi des aires : aires et durées (QCM)
-   5. k = T² / a³ pour une planète                6. période à partir de k et de a (années)
-   7. demi-grand axe à partir de T et de k (∛)    8. établir k = 4π² / (G M) à partir de T (QCM), puis M = 4π² / (G k)
+   5. k = T² / a³ pour une planète                6. période à partir de k et de a (années), ou a à partir de T et de k (∛)
+   7. établir k = 4π² / (G M) à partir de T (QCM), puis M = 4π² / (G k)
+   8. conditions d'un satellite géostationnaire (grille)
    9. orbite stationnaire autour de la Terre ou de Mars : altitude (r = ∛(G M T² / (4π²)) donnée)
    10. troisième loi : comparaison ou établir r à partir de T (QCM)
    Expressions qui ne sont pas à connaître : T = 2π √(r³ / (G M)) est donnée, la 3e loi de Kepler ne l'est pas ;
@@ -101,6 +102,20 @@ function stationnaire() {
       diag: x => (proche(x, r / 1e3, .02) ? 'C\'est le rayon r de l\'orbite : h = r − R.' : proche(x, h * 1e3, .02) ? 'Donne h en km.' : `r = ∛${fr('G M T<sup>2</sup>', '4π<sup>2</sup>')} avec T en s, puis h = r − R.`),
       solution: demo(['r = ∛' + fr('G M T<sup>2</sup>', '4π<sup>2</sup>'), '= ∛' + fr(`${g6} × ${sci(M, 3)} × ${fmt(T)}<sup>2</sup>`, '4π<sup>2</sup>'), `≈ ${sci(r, 3)} m`, '> donc :', 'h = r − R', `≈ ${fmt(+h.toPrecision(3))} km`]) })] };
 }
+function geostationnaire() {
+  const opts = [o('oui', 'nécessaire'), o('non', 'pas nécessaire')];
+  const lignes = hasard([[
+    { id: 'eq', label: 'Orbite dans le plan de l\'équateur', bonne: 'oui', indices: { non: 'Sur une orbite inclinée, le satellite passerait au nord puis au sud de l\'équateur.' } },
+    { id: 'sens', label: 'Rotation dans le même sens que la Terre', bonne: 'oui', indices: { non: 'Sinon, la Terre et le satellite tourneraient l\'un par rapport à l\'autre.' } },
+    { id: 'T', label: 'Période égale à la période de rotation de la Terre', bonne: 'oui', indices: { non: 'Même vitesse angulaire que la Terre : même période.' } },
+    { id: 'm', label: 'Une masse du satellite bien précise', bonne: 'non', indices: { oui: 'v et T ne dépendent pas de la masse du satellite.' } }], [
+    { id: 'eq', label: 'Orbite dans le plan de l\'équateur', bonne: 'oui', indices: { non: 'Sur une orbite inclinée, le satellite passerait au nord puis au sud de l\'équateur.' } },
+    { id: 'h', label: 'Une altitude bien précise (environ 36 000 km)', bonne: 'oui', indices: { non: `La période est fixée, donc le rayon de l'orbite aussi : T = 2π ${rac(fr('r<sup>3</sup>', 'G M'))}.` } },
+    { id: 'pole', label: 'Une orbite qui passe au-dessus des pôles', bonne: 'non', indices: { oui: 'Un satellite géostationnaire est au-dessus de l\'équateur.' } },
+    { id: 'm', label: 'Une masse du satellite bien précise', bonne: 'non', indices: { oui: 'v et T ne dépendent pas de la masse du satellite.' } }]]);
+  return { theme: 'Satellite géostationnaire', parties: [{ type: 'grille', q: 'Un satellite géostationnaire reste toujours à la verticale du même point de la Terre. Pour chaque condition, dis si elle est nécessaire.', options: opts, lignes,
+    solution: '<p>Orbite circulaire dans le plan de l\'équateur, parcourue dans le sens de rotation de la Terre, en 24 h : sa période est fixée, donc son rayon aussi (h ≈ 36 000 km). Sa masse n\'intervient pas.</p>' }] };
+}
 function comparaison() {
   // [question, bonne réponse, options, indice, correction (facultative : l'indice sinon)]
   const [q, b, opts, ind, sol] = hasard([
@@ -117,7 +132,7 @@ SPL.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 2 · QUESTIONS', titre: 'Lois de Kepler',
   intro: '<p class="er-contexte">1<sup>re</sup>, 2<sup>e</sup> et 3<sup>e</sup> lois de Kepler (loi des orbites, loi des aires, loi des périodes T<sup>2</sup> / a<sup>3</sup> = k), masse de l\'astre central, orbite géostationnaire. Les valeurs changent à chaque série.</p>',
-  questions: () => [demiAxe(), vocabulaire(), vitesseAires(), airesDurees(), constanteK(), periode(), demiAxeT(), masseCentrale(), stationnaire(), comparaison()],
+  questions: () => [demiAxe(), vocabulaire(), vitesseAires(), airesDurees(), constanteK(), hasard([periode, demiAxeT])(), masseCentrale(), geostationnaire(), stationnaire(), comparaison()],
   revoir: { href: 'module_2a_cours.html', label: 'Revoir les cours' },
   suite: { href: 'module_3.html', label: 'Module 3 : exercices →' },
 });
