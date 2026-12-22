@@ -35,7 +35,7 @@
    Exemple du cours : v₀ = 5,0 m·s⁻¹, α = 40°, h = 2,0 m.
    ============================================================ */
 const { exemple, hasard } = COURS;
-const { V, fmt, cs, sys, fr, rac, MS, MS2, CALC, figTir, etapeM, trad, aide6 } = CU;
+const { V, fmt, cs, sys, fr, rac, MS, MS2, CALC, figTir, etapeM, trad, aide6, demo } = CU;
 const o = (id, label) => ({ id, label });
 const t2 = 't<sup>2</sup>';
 const G = 9.81, rad = d => d * Math.PI / 180;
@@ -82,8 +82,11 @@ function etape2(c) {
       ${etapeM(6, 'Distance et vitesse au point de chute', `${trad('Distance d du lancer : abscisse de C', 'd = x(t<sub>chute</sub>)')}
         ${trad('Vitesse en C', `v<sub>x</sub>(t<sub>chute</sub>) et v<sub>y</sub>(t<sub>chute</sub>), puis v = ${rac('v<sub>x</sub><sup>2</sup> + v<sub>y</sub><sup>2</sup>')}`)}`)}
     </div>
-    ${exemple(`<p class="crs-calc">−4,905 t<sup>2</sup> + 3,21 t + 2,0 = 0 ; Δ = 3,21<sup>2</sup> + 4 × 4,905 × 2,0 = 49,6 ; t<sub>chute</sub> = ${fr(`−3,21 − ${rac('49,6')}`, '2 × (−4,905)')} = 1,05 s</p>
-      <p class="crs-calc">d = x(1,05) = 3,83 × 1,05 = <span class="c">4,0 m</span> ; v<sub>y</sub> = −9,81 × 1,05 + 3,21 = −7,04 ${MS} ; v = ${rac('3,83<sup>2</sup> + 7,04<sup>2</sup>')} = <span class="c">8,0 ${MS}</span></p>`)}`);
+    ${exemple(`${demo([
+      '>On garde quatre chiffres dans les calculs intermédiaires :', `v<sub>0</sub> sin α = 5,0 × sin 40° = 3,214 ${MS}`, `v<sub>0</sub> cos α = 5,0 × cos 40° = 3,830 ${MS}`,
+      '>Point de chute, y(t<sub>chute</sub>) = 0 :', '−4,905 t<sub>chute</sub><sup>2</sup> + 3,214 t<sub>chute</sub> + 2,0 = 0', 'Δ = 3,214<sup>2</sup> + 4 × 4,905 × 2,0 = 49,57', `t<sub>chute</sub> = ${fr(`−3,214 − ${rac('49,57')}`, '2 × (−4,905)')} = 1,045 s ≈ <span class="c">1,05 s</span>`,
+      '>Distance du lancer :', 'd = x(t<sub>chute</sub>) = 3,830 × 1,045 = <span class="c">4,0 m</span>',
+      '>Vitesse au point de chute :', `v<sub>y</sub>(t<sub>chute</sub>) = −9,81 × 1,045 + 3,214 = −7,04 ${MS}`, `v = ${rac('3,83<sup>2</sup> + 7,04<sup>2</sup>')} = <span class="c">8,0 ${MS}</span>`])}`)}`);
   const v0 = hasard([6.0, 8.0, 10]), al = hasard([30, 45]), h = hasard([1.0, 2.0, 5.0]);
   const vx = v0 * Math.cos(rad(al)), vy = v0 * Math.sin(rad(al)), tc = (vy + Math.sqrt(vy * vy + 2 * G * h)) / G;
   c.aToi(carte, [
