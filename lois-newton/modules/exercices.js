@@ -382,7 +382,8 @@
         nombre('5. (suite) Incertitude-type u(C<sub>x</sub>) = 2 × C<sub>x</sub> × u(v) / v, avec u(v) = 1 m·s<sup>−1</sup> (un chiffre significatif, arrondi par excès) :', 'u(C<sub>x</sub>) =', .01, '',
           `${calc('u(C<sub>x</sub>) = 2 × 5,5 × 10<sup>−2</sup> × (1 / 11) = 9,97 × 10<sup>−3</sup>')}<p>On garde un seul chiffre significatif, arrondi par excès : ${c('u(C<sub>x</sub>) = 0,01')}. L'incertitude porte sur les centièmes : C<sub>x</sub> = 0,05 ± 0,01.</p>`, { diag: v => (Math.abs(v - .005) < .0003 ? 'N\'oublie pas le facteur 2.' : 'Remplace dans la formule : C<sub>x</sub> = 5,5 × 10<sup>−2</sup>, u(v) = 1 et v = 11 ; puis garde un seul chiffre significatif.'), rel: .05, calc: true }),
         choix('6. Forme de la voile :', [['prof', 'corps profilé (C<sub>x</sub> = 0,04)'], ['semi', 'semi-corps profilé (C<sub>x</sub> = 0,09)', `De quelle valeur C<sub>x</sub> = 0,05 ± 0,01 est-il le plus proche ?`]], 'prof', '<p>C<sub>x</sub> = 0,05 ± 0,01 est très proche de la valeur d\'un corps profilé (0,04) : la voile est profilée.</p>'),
-        nombre('Quotient |C<sub>x,mes</sub> − C<sub>x,réf</sub>| / u(C<sub>x</sub>) :', 'z =', 1, '', `${calc(`z = |0,05 − 0,04| / 0,01 = ${c('1')}`)}<p>z = 1 ≤ 3 : la mesure est en accord avec la valeur de référence.</p>`, { diag: v => 'Écart entre ta valeur et 0,04, divisé par u(C<sub>x</sub>) = 0,01.', tol: .3 }),
+        // de 1 (Cx arrondi à 0,05) à 1,5 (Cx = 0,055) : la conclusion est la même
+        nombre('Quotient |C<sub>x,mes</sub> − C<sub>x,réf</sub>| / u(C<sub>x</sub>) :', 'z =', 1.25, '', `${calc(`z = |0,05 − 0,04| / 0,01 = ${c('1')}`)}<p>z = 1 ≤ 3 : la mesure est en accord avec la valeur de référence.</p><p>Si tu gardes C<sub>x</sub> = 0,055, tu trouves z = 1,5 : l'arrondi change z, mais pas la conclusion (z ≤ 3).</p>`, { affiche: '1', diag: v => 'Écart entre ta valeur et 0,04, divisé par u(C<sub>x</sub>) = 0,01.', tol: .27 }),
       ] },
   ];
 
