@@ -9,7 +9,7 @@
 (function () {
   'use strict';
   const PLAN = [
-    { n: 1, titre: 'Vocabulaire et écriture d\'un résultat', desc: 'Valeur de référence, valeur mesurée, incertitude-type, incertitude relative, loi normale ; écrire x = … avec u(x) = …, ou x ± u(x)', fiche: 'fiche_1',
+    { n: 1, titre: 'Vocabulaire et écriture d\'un résultat', desc: 'Valeur de référence, valeur mesurée, incertitude-type, incertitude relative, loi normale ; écrire x = … avec u(x) = …', fiche: 'fiche_1',
       parties: [{ nom: 'Vocabulaire et écriture d\'un résultat', cours: 'module_1_cours', questions: 'module_1_questions' }] },
     { n: 2, titre: 'Incertitude de type A', desc: 'Beaucoup de mesures : moyenne, écart-type et incertitude-type à la calculatrice, mode d\'emploi illustré de ta calculatrice', fiche: 'fiche_2',
       sousModules: true,

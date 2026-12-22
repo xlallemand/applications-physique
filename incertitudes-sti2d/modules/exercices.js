@@ -4,7 +4,7 @@
    Situations du même type que celles du bac STI2D, avec des valeurs inventées (ce ne sont pas les données des sujets).
      1. batterie d'un robot : type A, conformité           2. passage d'un train : moyenne, σ donné, chiffres significatifs
      3. température d'une boisson : deux notices            4. dégivrage : notice d'un multimètre, choix du calibre
-     5. poêle à granulés : wattmètre, P ± u(P), écart       6. douche solaire : solarimètre, comparer deux mesures
+     5. poêle à granulés : wattmètre, écart (seule question avec P ± u(P))       6. douche solaire : solarimètre, comparer deux mesures
      7. effaroucheur d'oiseaux : outil numérique            8. rendement d'un panneau : outil, source, amélioration
      9. trou de forage : relation fournie                   10. électrolyseur : compatibilité, rôle de u
      11. panneau photovoltaïque : type A, écart en nombre d'incertitudes-types, interprétation
@@ -40,7 +40,7 @@
     parties: () => [
       nombre('Calcule la valeur moyenne du niveau sonore.', 'L<sub>moy</sub> =', 78.5, 'dB', '78,5', demo([`L<sub>moy</sub> = ${fr('628,0', '8')}`, '= 78,5 dB']), { rel: .0008 }),
       nombre('Calcule u(L).', 'u(L) =', u2, 'dB', '0,37', demo([`u(L) = ${fr('1,06', rac('8'))}`, '= 0,37 dB']), { diag: v => (proche(v, 1.06 / 8, .02) ? 'Divise par √8, pas par 8.' : proche(v, 1.06, .01) ? 'C\'est l\'écart-type : divise-le par √n.' : '') }),
-      res('Écris le résultat sous la forme L ± u(L).', 'L', 78.5, u2, 'dB', '<p class="inc-res">L = 78,50 ± 0,37 dB</p>', { pm: true }),
+      res('Écris le résultat.', 'L', 78.5, u2, 'dB', '<p class="inc-res">L = 78,50 dB avec l\'incertitude-type u(L) = 0,37 dB</p>'),
       choix('Comment justifier le nombre de chiffres de L ?', [['b', 'u(L) a 2 chiffres significatifs, donc 2 décimales : L s\'écrit aussi avec 2 décimales.'], ['m', 'Les mesures ont 1 décimale : L s\'écrit avec 1 décimale.'], ['t', 'On garde tous les chiffres de la calculatrice.']], 'b', '<p>La dernière décimale de L est la même que celle de u(L).</p>', { indices: { m: 'C\'est l\'incertitude-type qui fixe la dernière décimale.', t: 'Les chiffres au-delà de l\'incertitude-type n\'ont pas de sens.' } })] };
 
   /* ---------- 3. Température d'une boisson ---------- */
@@ -70,11 +70,11 @@
   /* ---------- 5. Poêle à granulés ---------- */
   const N5 = { gr: 'P', unite: 'W', x: 1262, res: 1, dec: 0, p: 1, nd: 5 }, P5 = INC.partiesNotice(N5);
   const C5 = { n: 'P', x: 1262, r: 1247, u: 10, U: 'W', d: 0, nr: 'la valeur de U × I', nx: 'la puissance mesurée', oui: 'P et U × I sont compatibles.', non: 'P et U × I ne sont pas compatibles.' };
-  const ex5 = { id: '5', groupe: 'a', titre: 'Le poêle à granulés', desc: 'Précision d\'un wattmètre, P ± u(P), comparer P et U × I',
+  const ex5 = { id: '5', groupe: 'a', titre: 'Le poêle à granulés', desc: 'Précision d\'un wattmètre, comparer P et U × I',
     contexte: `<p>Un wattmètre mesure la puissance P de la résistance d'allumage d'un poêle.</p>${INC.figEcran({ val: '1262', unite: 'W', nom: 'Wattmètre', digit: false })}<p>Notice : Δ = ± (1 % + 5 digits).</p><p>Formule fournie : ${FU('P')}</p><p>On a aussi mesuré U = 230 V et I = 5,42 A.</p>`,
     parties: () => [
       Object.assign(corr(P5.delta), { q: 'Détermine la précision Δ du wattmètre.' }), uDelta('P', INC.precision(N5), '10', 'W'),
-      res('Écris la puissance sous la forme P ± u(P).', 'P', 1262, INC.uNotice(N5), 'W', '<p class="inc-res">P = 1 262 ± 10 W</p>', { pm: true }),
+      res('Le sujet impose une écriture déconseillée : « Écrire la puissance sous la forme P ± u(P). »', 'P', 1262, INC.uNotice(N5), 'W', '<p class="inc-res">P = 1 262 ± 10 W</p><p>À éviter quand l\'énoncé ne l\'impose pas. Écris plutôt :</p><p class="inc-res">P = 1 262 W avec l\'incertitude-type u(P) = 10 W</p>', { pm: true }),
       nombre('Calcule U × I.', 'U × I =', 230 * 5.42, 'W', '1 247', demo(['230 × 5,42 = 1 247 W']), { rel: .001 }),
       zs(C5, 'Estime l\'écart entre U × I et P en nombre d\'incertitudes-types.'),
       choix('Conclus et interprète.', [['r', 'z ≤ 2 : P et U × I sont compatibles, la relation P = U × I est vérifiée pour cette résistance.'], ['n', 'z > 1 : P et U × I ne sont pas compatibles, le wattmètre est en panne.'], ['d', 'Il y a 15 W d\'écart : la relation P = U × I est fausse.']], 'r', '<p>L\'écart de 15 W s\'explique par l\'incertitude de mesure.</p>', { indices: { n: 'Le seuil est 2.', d: '15 W, c\'est seulement 1,5 incertitude-type.' } })] };
@@ -111,7 +111,7 @@
     parties: () => [
       nombre('Calcule g.', 'g =', g9, 'm·s<sup>−2</sup>', '9,77', demo(['g = 2 × 2,21<sup>2</sup>', '= 9,77 m·s<sup>−2</sup>']), { rel: .004, diag: v => (proche(v, 4 * k9 * k9, .01) ? 'Seul k est au carré, pas le 2.' : '') }),
       nombre(`Calcule ${fr('u(g)', 'g')}.`, `${fr('u(g)', 'g')} =`, 2 * .03 / k9, '', '0,027', demo([`${fr('u(g)', 'g')} = 2 × ${fr('0,03', '2,21')}`, '= 0,027']), { diag: v => (proche(v, .03 / k9, .04) ? 'Tu as oublié le 2.' : proche(v, 6 / k9, .04) ? 'C\'est la valeur en %. Écris-la ici sans le pourcentage.' : '') }),
-      res('Calcule u(g), puis écris le résultat sous la forme g ± u(g).', 'g', g9, u9, 'm·s<sup>−2</sup>', demo(['u(g) = 0,0271 × 9,77', '= 0,27 m·s<sup>−2</sup>', 'g = 9,77 ± 0,27 m·s<sup>−2</sup>']), { pm: true, calc: true, diag: (vx, vu) => (vu != null && proche(vu, 2 * .03 / k9, .06) ? 'C\'est l\'incertitude relative : multiplie-la par g.' : '') }),
+      res('Calcule u(g), puis écris le résultat.', 'g', g9, u9, 'm·s<sup>−2</sup>', demo(['u(g) = 0,0271 × 9,77', '= 0,27 m·s<sup>−2</sup>', '> Même dernière décimale :', 'g = 9,77 m·s<sup>−2</sup>']), { calc: true, diag: (vx, vu) => (vu != null && proche(vu, 2 * .03 / k9, .06) ? 'C\'est l\'incertitude relative : multiplie-la par g.' : '') }),
       zs(C9, 'Compare avec la valeur de la première expérience, en nombre d\'incertitudes-types.'), conclure(C9)] };
 
   /* ---------- 10. Électrolyseur ---------- */

@@ -66,3 +66,8 @@
   .sti-case { min-width: 84px; }
   .sti-poids-l, .sti-reg { grid-template-columns: minmax(0, 1fr); }
 }
+/* écriture déconseillée (x ± u(x)) */
+.sti-eviter { background: var(--danger-bg); border-radius: 18px; padding: 14px 18px; margin: 12px 0; }
+.sti-eviter p { margin: 0; }
+.sti-eviter p + p { margin-top: 8px; }
+.sti-eviter .cle-titre { color: var(--danger-text); }

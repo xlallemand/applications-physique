@@ -99,22 +99,24 @@ function etape3(c_) {
       <div class="cle"><p><b class="cle-titre">1.</b> Arrondis l'incertitude-type à <b>2 chiffres significatifs</b>.</p>
         <p><b class="cle-titre">2.</b> Arrondis la valeur à la <b>même dernière décimale</b>.</p>
         <p><b class="cle-titre">3.</b> Écris : « x = … avec l'incertitude-type u(x) = … », avec les unités.</p></div>
-      <p>Certains sujets demandent d'écrire <b>x ± u(x)</b> : ce sont les mêmes arrondis, sur une seule ligne.</p>
     </div>
     ${exemple(`<p>La calculatrice donne m = 0,54 g et u(m) = 0,002813657 g.</p>
       ${demo(['> 2 chiffres significatifs :', 'u(m) = 0,0028 g', '> u(m) a 4 décimales, donc m aussi : on ajoute des zéros.', 'm = 0,5400 g'])}
       <p>On écrit :</p><p class="inc-res">m = 0,5400 g avec l'incertitude-type u(m) = 0,0028 g</p>`)}
     ${exemple(`<p>V = 24,6371 mL et u(V) = 0,1836 mL.</p>
       ${demo(['u(V) = 0,18 mL', '> 2 décimales, donc 2 décimales pour V :', 'V = 24,64 mL'])}
-      <p class="inc-res">V = 24,64 mL avec l'incertitude-type u(V) = 0,18 mL</p><p>Ou bien :</p><p class="inc-res">V = 24,64 ± 0,18 mL</p>`)}`);
+      <p class="inc-res">V = 24,64 mL avec l'incertitude-type u(V) = 0,18 mL</p>`)}
+    <div class="sti-eviter"><p><b class="cle-titre">À éviter : V = 24,64 ± 0,18 mL</b></p>
+      <p>Cette écriture est déconseillée : elle laisse croire que la valeur est forcément entre 24,46 mL et 24,82 mL. Or environ 68 % des mesures seulement sont dans cet intervalle.</p>
+      <p>Tu peux la rencontrer dans un sujet de bac. Ne l'utilise que si l'énoncé l'impose, avec les mêmes arrondis.</p></div>`);
   c_.aToi(carte, [
     { titre: 'Combien de chiffres ?', parties: [
       versCours({ type: 'grille', q: 'Combien de chiffres significatifs ?', options: [o('1', '1'), o('2', '2'), o('3', '3')],
         lignes: [{ id: 1, label: '0,0028', bonne: '2', indice: 'Les zéros placés avant le premier chiffre non nul ne comptent pas.' }, { id: 2, label: '0,030', bonne: '2', indice: 'Le zéro de droite compte, ceux de gauche non.' }, { id: 3, label: '0,2', bonne: '1', indice: 'Un seul chiffre après le zéro de gauche.' }, { id: 4, label: '1,25', bonne: '3', indice: 'Tous les chiffres comptent.' }] }) ] },
     { titre: 'Une température', enonce: '<p>θ = 21,4833 °C et u(θ) = 0,28868 °C.</p>', parties: [
       versCours({ type: 'resultat', q: 'Écris le résultat.', nom: 'θ', x: 21.4833, u: .28868, unite: '°C', solution: demo(['u(θ) = 0,29 °C', '> 2 décimales :', 'θ = 21,48 °C']) }) ] },
-    { titre: 'Une puissance', enonce: '<p>P = 1 238,73 W et u(P) = 12,42 W. Le sujet demande d\'écrire P ± u(P).</p>', parties: [
-      versCours({ type: 'resultat', q: 'Écris le résultat.', nom: 'P', pm: true, x: 1238.73, u: 12.42, unite: 'W', solution: demo(['u(P) = 12 W', '> Aucune décimale :', 'P = 1 239 ± 12 W']) }) ] },
+    { titre: 'Une puissance', enonce: '<p>P = 1 238,73 W et u(P) = 12,42 W.</p>', parties: [
+      versCours({ type: 'resultat', q: 'Écris le résultat.', nom: 'P', x: 1238.73, u: 12.42, unite: 'W', solution: demo(['u(P) = 12 W', '> Aucune décimale :', 'P = 1 239 W']) }) ] },
   ]);
   return carte;
 }

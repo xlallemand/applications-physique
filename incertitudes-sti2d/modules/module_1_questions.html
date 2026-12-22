@@ -76,10 +76,10 @@ function arrondirU() {
 }
 const RES = [['m', 'm', 5.18347, .01528, 'g'], ['U', 'U', 12.3857, .05773, 'V'], ['I', 'I', .1, .00237, 'A'], ['Δt', 'Δt', 1.4283, .0117, 's'], ['v', 'v', 341.62, 2.36, INC.MS], ['T', 'T', 21.5, .2887, '°C'], ['P', 'P', 651.8, 14.2, 'W'], ['L', 'L', 78.4833, .4964, 'dB'], ['E', 'E', 786, 28.46, INC.WM2]];
 let tirage = [];
-// k = 1 : écriture x ± u(x), demandée dans certains sujets
+// k : numéro du tirage (deux résultats à écrire dans la série)
 function ecrire(k) {
   const R = tirage[k], X = ecrireX(R[2], R[3]), U = ecrireU(R[3]), d = decimales(R[3]);
-  return { theme: 'Écrire un résultat', enonce: `<p>${R[0]} = ${fmt(R[2])} ${R[4]} et u(${R[1]}) = ${fmt(R[3])} ${R[4]}.</p>`, parties: [{ type: 'resultat', q: k ? `Écris le résultat sous la forme ${R[0]} ± u(${R[1]}).` : 'Écris le résultat comme dans un compte rendu.', pm: !!k, nom: R[0], x: R[2], u: R[3], unite: R[4],
+  return { theme: 'Écrire un résultat', enonce: `<p>${R[0]} = ${fmt(R[2])} ${R[4]} et u(${R[1]}) = ${fmt(R[3])} ${R[4]}.</p>`, parties: [{ type: 'resultat', q: 'Écris le résultat comme dans un compte rendu.', nom: R[0], x: R[2], u: R[3], unite: R[4],
     solution: demo(['> 2 chiffres significatifs :', `u(${R[1]}) = ${U} ${R[4]}`, `> ${d ? `${d} décimale${d > 1 ? 's' : ''}` : 'Aucune décimale'}, donc :`, `${R[0]} = ${X} ${R[4]}`]) }] };
 }
 function erreur() {
