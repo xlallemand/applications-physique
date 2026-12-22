@@ -45,21 +45,21 @@
       g += `<path d="M${xA - R},${y} A${R},${R} 0 0 1 ${f1(xA + R * Math.cos(r))},${f1(y - R * Math.sin(r))}" fill="none" stroke="${ENCRE}" stroke-width="1.4"/>` +
         txt(xA - R - 6, y - 14, `${fmt(180 - a)}°`, { g: 800, c: ENCRE, t: 12, a: 'end' });
       g += `<path d="M${xA + 18},${y} A18,18 0 0 0 ${f1(xA + 18 * Math.cos(r))},${f1(y - 18 * Math.sin(r))}" fill="none" stroke="${COUL.traj}" stroke-width="1.4" stroke-dasharray="3 2"/>` +
-        txt(xA + 22, y - 22, `α = ${fmt(a)}°`, { g: 800, c: COUL.traj, t: 12 });
+        txt(xA + 22, y - 22, `α = ${fmt(a)}°`, { g: 800, c: COUL.traj, t: 12 });
       void b;
     } else if (a !== 0) {
       g += `<path d="M${xA + R},${y} A${R},${R} 0 0 ${a > 0 ? 0 : 1} ${f1(xA + R * Math.cos(r))},${f1(y - R * Math.sin(r))}" fill="none" stroke="${ENCRE}" stroke-width="1.4"/>` +
         txt(xA + (R + 14) * Math.cos(r / 2), y - (R + 14) * Math.sin(r / 2) + 5, o.arc || 'α', { g: 800, c: ENCRE, t: 13, a: 'middle' });
     }
-    return svg(o.W, o.H, g, o.aria || `Le solide va de A à B ; la force F fait un angle ${o.ref === 'BA' ? 'de ' + (180 - a) + '° avec la direction opposée au déplacement, soit α = ' + a + '°' : 'α avec le déplacement'}`);
+    return svg(o.W, o.H, g, o.aria || `Le solide va de A à B ; la force F fait un angle ${o.ref === 'BA' ? 'de ' + (180 - a) + '° avec la direction opposée au déplacement, soit α = ' + a + '°' : 'α avec le déplacement'}`);
   }
 
   // cercle trigonométrique : cos 0° = 1, cos 90° = 0, cos 180° = −1
   const CERCLE = svg(300, 150, `<line x1="40" y1="80" x2="262" y2="80" stroke="${ENCRE2}" stroke-width="1.4"/>` + fl(250, 80, 270, 80, ENCRE2, { ep: 1.4, lt: 8 }) + txt(272, 72, 'cos α', { t: 11 }) +
     `<line x1="150" y1="14" x2="150" y2="146" stroke="${ENCRE3}" stroke-width="1.2"/><circle cx="150" cy="80" r="56" fill="none" stroke="${ENCRE}" stroke-width="1.4"/>` +
-    pt(206, 80) + pt(150, 24) + pt(94, 80) + txt(212, 70, 'α = 0°', { g: 800, c: ENCRE, t: 12 }) + txt(158, 20, 'α = 90°', { g: 800, c: ENCRE, t: 12 }) + txt(88, 70, 'α = 180°', { g: 800, c: ENCRE, t: 12, a: 'end' }) +
+    pt(206, 80) + pt(150, 24) + pt(94, 80) + txt(212, 70, 'α = 0°', { g: 800, c: ENCRE, t: 12 }) + txt(158, 20, 'α = 90°', { g: 800, c: ENCRE, t: 12 }) + txt(88, 70, 'α = 180°', { g: 800, c: ENCRE, t: 12, a: 'end' }) +
     txt(206, 98, '1', { g: 700, c: COUL.traj, t: 12, a: 'middle' }) + txt(158, 98, '0', { g: 700, c: COUL.traj, t: 12 }) + txt(94, 98, '−1', { g: 700, c: COUL.traj, t: 12, a: 'middle' }),
-  'Cercle trigonométrique : cos 0° = 1, cos 90° = 0, cos 180° = −1');
+  'Cercle trigonométrique : cos 0° = 1, cos 90° = 0, cos 180° = −1');
 
   /* ---------- Exemple 2 : pétrolier remorqué ---------- */
   function figPetrolier() {
@@ -70,7 +70,7 @@
     g += fl(x0, y0, x0 + 80 * Math.cos(a), y0 - 80 * Math.sin(a), COULF.F, { ep: 2.8, lt: 12 }) + nom(x0 + 70, y0 - 40, 'F', '', COULF.F, { t: 15 });
     g += `<line x1="${x0}" y1="${y0}" x2="${x0 + 80}" y2="${y0}" stroke="${ENCRE3}" stroke-dasharray="4 4"/><path d="M${x0 + 34},${y0} A34,34 0 0 0 ${f1(x0 + 34 * Math.cos(a))},${f1(y0 - 34 * Math.sin(a))}" fill="none" stroke="${ENCRE}" stroke-width="1.4"/>` +
       txt(x0 + 44, y0 - 4, '20°', { g: 800, c: ENCRE, t: 12 });
-    g += dep(60, 124, 250, 124) + pt(60, 124) + pt(250, 124) + txt(60, 142, 'A', { g: 800, c: ENCRE, t: 13, a: 'middle' }) + txt(250, 142, 'B', { g: 800, c: ENCRE, t: 13, a: 'middle' }) + txt(155, 142, 'AB = 2,0 km', { t: 11, a: 'middle' });
+    g += dep(60, 124, 250, 124) + pt(60, 124) + pt(250, 124) + txt(60, 142, 'A', { g: 800, c: ENCRE, t: 13, a: 'middle' }) + txt(250, 142, 'B', { g: 800, c: ENCRE, t: 13, a: 'middle' }) + txt(155, 142, 'AB = 2,0 km', { t: 11, a: 'middle' });
     return svg(330, 150, g, 'Pétrolier remorqué par un câble : la force F du câble fait un angle de 20° avec l\'horizontale, le déplacement AB est horizontal');
   }
 
@@ -94,10 +94,10 @@
     // poids le long de la portion verticale (à côté du segment) et sur la portion horizontale
     const xv = monte ? C[0] + 26 : A[0] - 30, ym = (A[1] + B[1]) / 2;
     g += fl(xv, ym - 24, xv, ym + 16, COULF.P, { ep: 2.6 }) + nom(xv + (monte ? 14 : -14), ym + 2, 'P', '', COULF.P, { t: 13 });
-    g += txt(monte ? C[0] - 8 : xv - 18, ym + 4, monte ? 'α = 180°' : 'α = 0°', { g: 800, c: ENCRE, t: 11, a: 'end' });
+    g += txt(monte ? C[0] - 8 : xv - 18, ym + 4, monte ? 'α = 180°' : 'α = 0°', { g: 800, c: ENCRE, t: 11, a: 'end' });
     const xh = (A[0] + B[0]) / 2 + 20, yh = 150;
     g += fl(xh, yh + 2, xh, yh + 32, COULF.P, { ep: 2.6 }) + nom(xh + 14, yh + 28, 'P', '', COULF.P, { t: 13 });
-    g += txt(xh - 12, yh + 26, 'α = 90° : W = 0', { g: 800, c: ENCRE, t: 11, a: 'end' });
+    g += txt(xh - 12, yh + 26, 'α = 90° : W = 0', { g: 800, c: ENCRE, t: 11, a: 'end' });
     return svg(W, H, g, monte ? 'L\'objet monte de A à B : trajet décomposé en A vers C horizontal (poids perpendiculaire, travail nul), puis C vers B vertical vers le haut (poids opposé au déplacement)'
       : 'L\'objet descend de A à B : trajet décomposé en A vers C vertical vers le bas (poids dans le sens du déplacement), puis C vers B horizontal (poids perpendiculaire, travail nul)');
   }

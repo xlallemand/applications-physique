@@ -100,16 +100,16 @@
               ${ET.reglage({ id: 'fS', nom: 'frottements f (N)', min: 0, max: 150, pas: 5, val: st.fS, aria: 'Force de frottement sur le skieur' })}<p class="et-lab">Masse du skieur : ${st.mS} kg</p></div>
             <div class="et-reglages" data-a="rBalle" hidden>${ET.reglage({ id: 'v0', nom: 'v<sub>0</sub> (m·s<sup>−1</sup>)', min: 0, max: 16, pas: .5, val: st.v0, aria: 'Vitesse de lancer, vers le haut' })}${ET.reglage({ id: 'h', nom: 'départ (m)', min: 0, max: 5, pas: .5, val: st.h, aria: 'Hauteur de départ de la balle' })}
               ${ET.reglage({ id: 'mB', nom: 'masse (kg)', min: .05, max: 1, pas: .05, val: st.mB, aria: 'Masse de la balle' })}${ET.reglage({ id: 'fB', nom: 'frottements f (N)', min: 0, max: 1, pas: .02, val: st.fB, aria: 'Force de frottement de l\'air sur la balle' })}</div>
-            <p class="et-lab">Origine des altitudes (z = 0)</p>
+            <p class="et-lab">Origine des altitudes (z = 0)</p>
             <div class="et-orig"><button type="button" class="btn-secondary" data-z="1" aria-label="Monter l'origine de 0,5 m">▲</button><button type="button" class="btn-secondary" data-z="-1" aria-label="Descendre l'origine de 0,5 m">▼</button>
               <button type="button" class="btn-small" data-z="0">au sol</button><span data-a="z0Txt"></span></div>
             <div class="et-seg" role="group" aria-label="Valeurs des énergies"><button type="button" data-cache="0" aria-pressed="true">Valeurs montrées</button><button type="button" data-cache="1" aria-pressed="false">À trouver</button></div>` },
         { id: 'gr', html: `${'<div class="et-seg" role="group" aria-label="Graphique">'}<button type="button" data-gr="t" aria-pressed="true">E(t)</button><button type="button" data-gr="z" aria-pressed="false">E(z)</button></div>
             <svg class="et-mini" data-a="grTel" viewBox="0 0 300 170" role="img" aria-label="Énergies en fonction du temps ou de l'altitude"></svg>` },
         { id: 'defis', html: '<div data-a="defis"></div>' },
-        { id: 'bilan', html: `<div class="et-bilan"><div class="cle"><p>E<sub>m</sub> = E<sub>c</sub> + E<sub>pp</sub>, avec E<sub>c</sub> = ½ m v² et E<sub>pp</sub> = m g z.</p></div>
+        { id: 'bilan', html: `<div class="et-bilan"><div class="cle"><p>E<sub>m</sub> = E<sub>c</sub> + E<sub>pp</sub>, avec E<sub>c</sub> = ½ m v² et E<sub>pp</sub> = m g z.</p></div>
             <div class="cle"><p><b>Sans frottements, E<sub>m</sub> se conserve</b> : E<sub>c</sub> et E<sub>pp</sub> s'échangent. Le skieur ne peut pas monter plus haut que son point de départ.</p></div>
-            <div class="cle"><p><b>Avec frottements, E<sub>m</sub> diminue</b> : ΔE<sub>m</sub> = W(<span class="vec-nom">f</span>) = −f × d (énergie perdue, transformée en énergie thermique).</p></div>
+            <div class="cle"><p><b>Avec frottements, E<sub>m</sub> diminue</b> : ΔE<sub>m</sub> = W(<span class="vec-nom">f</span>) = −f × d (énergie perdue, transformée en énergie thermique).</p></div>
             <div class="cle"><p>E<sub>pp</sub> dépend de l'origine des altitudes ; ses variations, non.</p></div></div>` },
       ],
       surOnglet: id => { if (id === 'gr') grapheTel(); },
@@ -212,11 +212,11 @@
         d += `<line x1="${f1(px(X_SOM))}" y1="${f1(py(st.hS) - 4)}" x2="${f1(px(X_SOM))}" y2="${f1(py(st.hS) - 16)}" stroke="${ENCRE2}" stroke-width="1.6"/><path d="M${f1(px(X_SOM))},${f1(py(st.hS) - 16)} l12,4 l-12,4 Z" fill="${st.passe ? '#16a34a' : ENCRE2}"/>`;
       } else {
         d += `<line x1="${f1(px(0) - 40)}" y1="${f1(py(0))}" x2="${f1(px(0) + 40)}" y2="${f1(py(0))}" stroke="${ENCRE}" stroke-width="2.4"/>`;
-        if (st.zmax > st.h + .01) d += `<line x1="${f1(px(0) - 24)}" y1="${f1(py(st.zmax))}" x2="${f1(px(0) + 24)}" y2="${f1(py(st.zmax))}" stroke="${ENCRE3}" stroke-dasharray="4 3"/>` + txt(px(0) + 28, py(st.zmax) + 4, `z<tspan dy="3" font-size="8">max</tspan><tspan dy="-3"> = ${zMax()} m</tspan>`, { t: 10 });
+        if (st.zmax > st.h + .01) d += `<line x1="${f1(px(0) - 24)}" y1="${f1(py(st.zmax))}" x2="${f1(px(0) + 24)}" y2="${f1(py(st.zmax))}" stroke="${ENCRE3}" stroke-dasharray="4 3"/>` + txt(px(0) + 28, py(st.zmax) + 4, `z<tspan dy="3" font-size="8">max</tspan><tspan dy="-3"> = ${zMax()} m</tspan>`, { t: 10 });
       }
       // origine des altitudes (ligne à glisser)
       d += `<g data-a="origine" style="cursor:ns-resize"><line x1="${mg.g - 8}" y1="${f1(py(st.z0))}" x2="${Ws - 4}" y2="${f1(py(st.z0))}" stroke="${COUL.Epp}" stroke-width="1.6" stroke-dasharray="7 4"/>` +
-        `<rect x="${Ws - 70}" y="${f1(py(st.z0) - 22)}" width="62" height="20" rx="10" fill="${COUL.Epp}"/>` + txt(Ws - 39, py(st.z0) - 8, 'z = 0 ⇅', { g: 800, c: '#fff', t: 11, a: 'middle' }) +
+        `<rect x="${Ws - 70}" y="${f1(py(st.z0) - 22)}" width="62" height="20" rx="10" fill="${COUL.Epp}"/>` + txt(Ws - 39, py(st.z0) - 8, 'z = 0 ⇅', { g: 800, c: '#fff', t: 11, a: 'middle' }) +
         `<rect x="${mg.g}" y="${f1(py(st.z0) - 16)}" width="${f1(Ws - mg.g)}" height="32" fill="transparent"/></g>`;
       // l'objet
       const X = px(st.x), Y = py(alt(st.x));
@@ -300,7 +300,7 @@
     }
     function valeurs() {
       const z = alt(st.x) - st.z0, cache = st.cache, E = v => (cache ? '?' : n3(v) + ' J');
-      $('val').innerHTML = `t = <b>${n3(st.t)} s</b> · z = <b>${zCache() ? '?' : n3(z)} m</b> · v = <b>${n3(vitesse())} ${MS}</b> · E<sub>c</sub> = <b>${E(Ec())}</b> · E<sub>pp</sub> = <b>${E(Epp(st.x))}</b> · E<sub>m</sub> = <b>${E(Ec() + Epp(st.x))}</b> · perdue : <b>${E(st.perte)}</b>`;
+      $('val').innerHTML = `t = <b>${n3(st.t)} s</b> · z = <b>${zCache() ? '?' : n3(z)} m</b> · v = <b>${n3(vitesse())} ${MS}</b> · E<sub>c</sub> = <b>${E(Ec())}</b> · E<sub>pp</sub> = <b>${E(Epp(st.x))}</b> · E<sub>m</sub> = <b>${E(Ec() + Epp(st.x))}</b> · perdue : <b>${E(st.perte)}</b>`;
       $('z0Txt').innerHTML = st.z0 ? `origine à ${n3(st.z0)} m au-dessus du sol` : 'origine au sol';
       if (c.zone.querySelector('[data-s="gr"].actif')) grapheTel();
     }
@@ -333,7 +333,7 @@
     function finMouvement() {
       arreter();
       if (st.arret) c.message(`Le skieur s'est arrêté : les frottements ont dissipé ${n3(st.perte)} J.`, 'info');
-      else if (balle()) c.message(`La balle est retombée au sol après ${n3(st.t)} s ; altitude maximale atteinte : z = ${zMax()} m${zCache() ? ' (donne ta réponse dans le défi 2 pour la voir)' : ''}.`, 'info');
+      else if (balle()) c.message(`La balle est retombée au sol après ${n3(st.t)} s ; altitude maximale atteinte : z = ${zMax()} m${zCache() ? ' (donne ta réponse dans le défi 2 pour la voir)' : ''}.`, 'info');
       else c.message(`Le skieur a passé le sommet et termine la piste à ${n3(vitesse())} ${MS}.`, 'info');
       verifier();
     }
@@ -342,7 +342,7 @@
       dernier = ts;
       const avant = st.sommetVu;
       avancer(dt);
-      if (balle() && !avant && st.sommetVu) c.message(`Sommet : z<sub>max</sub> = ${zMax()} m ; E<sub>m</sub> = ${st.cache ? '?' : n3(Ec() + Epp(st.x)) + ' J'}.`, 'info');
+      if (balle() && !avant && st.sommetVu) c.message(`Sommet : z<sub>max</sub> = ${zMax()} m ; E<sub>m</sub> = ${st.cache ? '?' : n3(Ec() + Epp(st.x)) + ' J'}.`, 'info');
       dessiner();
       if (st.fini) { finMouvement(); return; }
       rafId = requestAnimationFrame(boucle);
@@ -402,14 +402,14 @@
     defis = ET.defis($('defis'), [
       { t: 'Le skieur part de 5 m : règle la piste pour qu\'il <b>passe le sommet suivant</b>, sans frottements, puis lance.', preparer: prep({ mode: 'piste', hA: 5, hS: 6, fS: 0, z0: 0 }),
         ok: () => st.mode === 'piste' && st.hA === 5 && st.fS === 0 && st.passe },
-      { t: `Balle lancée à 8,0 ${MS} depuis 1,0 m, sans frottements : <b>calcule son altitude maximale</b> (origine au sol), puis lance pour vérifier (z reste caché tant que tu n'as pas répondu).<br>` + CHAMP('zmax', 'z<sub>max</sub> =', 'm'), preparer: prep({ mode: 'balle', v0: 8, h: 1, fB: 0, z0: 0 }),
+      { t: `Balle lancée à 8,0 ${MS} depuis 1,0 m, sans frottements : <b>calcule son altitude maximale</b> (origine au sol), puis lance pour vérifier (z reste caché tant que tu n'as pas répondu).<br>` + CHAMP('zmax', 'z<sub>max</sub> =', 'm'), preparer: prep({ mode: 'balle', v0: 8, h: 1, fB: 0, z0: 0 }),
         ok: () => st.rep.zmax === true },
       { t: 'Sans frottements, lance un mouvement et <b>mets-le en pause à deux instants</b> différents : compare E<sub>m</sub>.', preparer: prep({ fS: 0, fB: 0 }),
         ok: () => { const p = st.pauses.filter(q => q.f === 0); return defis.choisi() === 2 && p.length >= 2 && Math.abs(p[p.length - 1].t - p[0].t) > .2 && Math.abs(p[p.length - 1].Em - p[0].Em) <= .001 * Math.abs(p[0].Em || 1); } },
-      { t: `Frottements de l'air <b>inconnus</b> : lance la balle depuis le sol (0,20 kg, 12 ${MS}) et attends qu'elle retombe. Sur tout le trajet, l'énergie perdue vaut −ΔE<sub>m</sub> = f × d, avec d = 2 z<sub>max</sub> (montée et descente) : lis l'énergie perdue et z<sub>max</sub>, puis <b>déduis f</b>.<br>` + CHAMP('f', 'f =', 'N'),
+      { t: `Frottements de l'air <b>inconnus</b> : lance la balle depuis le sol (0,20 kg, 12 ${MS}) et attends qu'elle retombe. Sur tout le trajet, l'énergie perdue vaut −ΔE<sub>m</sub> = f × d, avec d = 2 z<sub>max</sub> (montée et descente) : lis l'énergie perdue et z<sub>max</sub>, puis <b>déduis f</b>.<br>` + CHAMP('f', 'f =', 'N'),
         preparer: () => { prep({ mode: 'balle', v0: 12, h: 0, mB: .2, fInconnu: [0.1, 0.12, 0.16, 0.2][Math.floor(Math.random() * 4)], cache: false, z0: 0 })(); },
         ok: () => st.rep.f === true },
-      { t: 'Déplace l\'<b>origine des altitudes</b> (▲ ▼ ou glisse la ligne z = 0), puis lance : E<sub>pp</sub> change, mais pas ses variations.', preparer: prep({ z0: 0 }),
+      { t: 'Déplace l\'<b>origine des altitudes</b> (▲ ▼ ou glisse la ligne z = 0), puis lance : E<sub>pp</sub> change, mais pas ses variations.', preparer: prep({ z0: 0 }),
         ok: () => st.z0 !== 0 && st.lance },
       { t: 'Avec des frottements, fais <b>s\'arrêter le skieur</b> dans le creux : regarde l\'énergie perdue.', preparer: prep({ mode: 'piste', hA: 6, hS: 7, fS: 60, z0: 0 }),
         ok: () => st.mode === 'piste' && st.arret && st.fS > 0 },
@@ -431,8 +431,8 @@
           if (id === 'zmax') { attendu = zmaxTh(); bon = enSituation() && ET.proche(v, attendu - st.z0, .02); }
           else { attendu = st.fInconnu; bon = attendu != null && ET.proche(v, attendu, .06); }
           if (bon) { st.rep[id] = true; verifier(); return; }
-          msg.innerHTML = id === 'zmax' ? (!enSituation() ? 'Reviens à la situation du défi (bouton « Essayer »).' : 'Pas tout à fait : E<sub>m</sub> au départ = E<sub>m</sub> au sommet, avec v = 0 au sommet.')
-            : (attendu == null ? 'Clique d\'abord sur « Essayer ».' : 'Pas tout à fait : f = énergie perdue / d, avec d = 2 z<sub>max</sub> (la balle monte puis redescend).');
+          msg.innerHTML = id === 'zmax' ? (!enSituation() ? 'Reviens à la situation du défi (bouton « Essayer »).' : 'Pas tout à fait : E<sub>m</sub> au départ = E<sub>m</sub> au sommet, avec v = 0 au sommet.')
+            : (attendu == null ? 'Clique d\'abord sur « Essayer ».' : 'Pas tout à fait : f = énergie perdue / d, avec d = 2 z<sub>max</sub> (la balle monte puis redescend).');
         };
         bt.onclick = tester;
         inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); tester(); } });

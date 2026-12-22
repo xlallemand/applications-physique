@@ -622,7 +622,7 @@
     // exercice repris en route (q.reprise : détails des questions déjà faites) : elles sont repliées, avec leur correction
     const deja = (q.reprise || []).slice(0, n - 1);
     if (deja.length) {
-      const d = el('details', 'ph-faites', `<summary>${deja.length > 1 ? `Questions 1 ${deja.length > 2 ? 'à' : 'et'} ${deja.length}` : 'Question 1'} : déjà fait (revoir)</summary>`);
+      const d = el('details', 'ph-faites', `<summary>${deja.length > 1 ? `Questions 1 ${deja.length > 2 ? 'à' : 'et'} ${deja.length}` : 'Question 1'} : déjà fait (revoir)</summary>`);
       zone.appendChild(d);
       deja.forEach(x => {
         const p = q.parties[rendues++], c = el('div', 'ph-partie', `${p.q ? `<div class="ph-partie-q">${p.q}</div>` : ''}<div class="ph-partie-fig"></div><div class="callout er-retour ph-solution"><p><b>Correction</b></p><div>${p.solution || p.correction || ''}</div></div>`);
@@ -718,7 +718,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : relis le cours, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>${niv ? `<p class="er-meta">Niveau ${nomNiv()}</p>` : ''}
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         ${aRevoir()}
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
@@ -832,20 +832,20 @@
 
   /* ---------- rédaction des résolutions (cours, fiches, corrections) ---------- */
   // seconde loi de Newton, toujours la même phrase : newton('la balle', 'm g⃗', 'g⃗', ['a<sub>x</sub>(t) = 0', 'a<sub>y</sub>(t) = −g'])
-  const newton = (systeme, forces, a, proj) => `Dans le référentiel terrestre supposé galiléen, pour ${systeme} de masse constante, d'après la seconde loi de Newton, <span class="et-nobr">m ${V('a')} = Σ ${V('F', 'ext')}</span>` +
-    (forces ? ` = ${forces}` : '') + (a ? ` donc ${V('a')} = ${a}` : '') + (proj ? `, soit en projetant sur les axes : ${sys(...proj)}` : '.');
+  const newton = (systeme, forces, a, proj) => `Dans le référentiel terrestre supposé galiléen, pour ${systeme} de masse constante, d'après la seconde loi de Newton, <span class="et-nobr">m ${V('a')} = Σ ${V('F', 'ext')}</span>` +
+    (forces ? ` = ${forces}` : '') + (a ? ` donc ${V('a')} = ${a}` : '') + (proj ? `, soit en projetant sur les axes : ${sys(...proj)}` : '.');
   // une intégration rédigée comme dans la correction de l'exercice 1 : primitives, « avec, à t = 0, » constantes, « soit » résultat
   // quoi : 'v' (on intègre l'accélération) ou 'p' (on intègre la vitesse)
   const integ = (quoi, prim, cst, res) => `<div class="et-integ"><p>En intégrant ${quoi === 'v' ? 'l\'accélération, on obtient la vitesse' : 'la vitesse, on obtient la position'} :</p>` +
-    `<div class="et-integ-l">${S1(prim)}<span class="et-integ-m">avec, à t = 0,</span>${S1(cst)}<span class="et-integ-m">soit</span>${S1(res)}</div></div>`;
+    `<div class="et-integ-l">${S1(prim)}<span class="et-integ-m">avec, à t = 0,</span>${S1(cst)}<span class="et-integ-m">soit</span>${S1(res)}</div></div>`;
   const S1 = l => (l.length > 1 ? sys(...l) : `<span>${l[0]}</span>`);   // une seule coordonnée : pas d'accolade
   // conditions initiales, à placer à côté du schéma : ci({ v: ['v<sub>0</sub> cos α', 'v<sub>0</sub> sin α'], p: ['0', 'h'], ax: ['x', 'y'], vNom })
   const ci = o => {
     const ax = o.ax || ['x', 'y'], nul = o.v.every(x => x === '0');
-    if (ax.length === 1) return `<div class="et-ci"><p class="et-ci-t">Conditions initiales (t = 0)</p><p>v<sub>${ax[0]}</sub>(0) = ${o.v[0]}</p><p>${ax[0]}(0) = ${o.p[0]}</p></div>`;
-    return `<div class="et-ci"><p class="et-ci-t">Conditions initiales (t = 0)</p>` +
-      `<p>${V('v')}(0) = ${nul ? V('0') : (o.vNom || V('v', '0'))} ${col(`v<sub>${ax[0]}</sub>(0) = ${o.v[0]}`, `v<sub>${ax[1]}</sub>(0) = ${o.v[1]}`)}</p>` +
-      `<p>${V('OM')}(0) ${col(`${ax[0]}(0) = ${o.p[0]}`, `${ax[1]}(0) = ${o.p[1]}`)}</p></div>`;
+    if (ax.length === 1) return `<div class="et-ci"><p class="et-ci-t">Conditions initiales (t = 0)</p><p>v<sub>${ax[0]}</sub>(0) = ${o.v[0]}</p><p>${ax[0]}(0) = ${o.p[0]}</p></div>`;
+    return `<div class="et-ci"><p class="et-ci-t">Conditions initiales (t = 0)</p>` +
+      `<p>${V('v')}(0) = ${nul ? V('0') : (o.vNom || V('v', '0'))} ${col(`v<sub>${ax[0]}</sub>(0) = ${o.v[0]}`, `v<sub>${ax[1]}</sub>(0) = ${o.v[1]}`)}</p>` +
+      `<p>${V('OM')}(0) ${col(`${ax[0]}(0) = ${o.p[0]}`, `${ax[1]}(0) = ${o.p[1]}`)}</p></div>`;
   };
   // schéma de la situation et conditions initiales côte à côte
   const figCI = (fig, c) => `<div class="et-fig-ci">${fig}${c}</div>`;
@@ -946,22 +946,22 @@
     let c = '';
     for (let t = 0; t <= o.tmax + 1e-9; t += o.pasT) c += `<line x1="${f1(X(t))}" y1="${f1(Y(o.ymin))}" x2="${f1(X(t))}" y2="${f1(Y(o.ymax))}" stroke="${COUL.grille}" stroke-dasharray="3 3"/>` + txt(X(t), Y(Math.max(o.ymin, 0)) + 14, fmt(+t.toFixed(6)), { t: 10, a: 'middle' });
     for (let y = Math.ceil(o.ymin / o.pasY) * o.pasY; y <= o.ymax + 1e-9; y += o.pasY) c += `<line x1="${f1(X(0))}" y1="${f1(Y(y))}" x2="${f1(X(o.tmax))}" y2="${f1(Y(y))}" stroke="${COUL.grille}" stroke-dasharray="3 3"/>` + (Math.abs(y) > 1e-9 ? txt(X(0) - 5, Y(y) + 4, fmt(+y.toFixed(6)), { t: 10, a: 'end' }) : '');
-    c += fl(X(0), Y(Math.max(o.ymin, 0)), o.W - 8, Y(Math.max(o.ymin, 0)), ENCRE, { ep: 1.3, lt: 7 }) + fl(X(0), Y(o.ymin), X(0), 6, ENCRE, { ep: 1.3, lt: 7 });
-    c += txt(o.W - 8, Y(Math.max(o.ymin, 0)) - 6, o.nomX, { g: 700, c: ENCRE, t: 11, a: 'end' }) + txt(X(0) + 6, 13, o.nomY, { g: 700, c: ENCRE, t: 11 });
+    c += fl(X(0), Y(Math.max(o.ymin, 0)), o.W - 8, Y(Math.max(o.ymin, 0)), ENCRE, { ep: 1.3, lt: 7 }) + fl(X(0), Y(o.ymin), X(0), 6, ENCRE, { ep: 1.3, lt: 7 });
+    c += txt(o.W - 8, Y(Math.max(o.ymin, 0)) - 6, o.nomX, { g: 700, c: ENCRE, t: 11, a: 'end' }) + txt(X(0) + 6, 13, o.nomY, { g: 700, c: ENCRE, t: 11 });
     o.series.forEach(s => {
-      let p = '';
-      for (let k = 0; k <= 80; k++) { const t = o.tmax * k / 80, y = s.f(t); if (y < o.ymin - 1e-9 || y > o.ymax + 1e-9) continue; p += `${p ? 'L' : 'M'}${f1(X(t))},${f1(Y(y))}`; }
-      c += `<path d="${p}" fill="none" stroke="${s.coul || COUL.traj}" stroke-width="2.4"/>`;
+      let p = '';
+      for (let k = 0; k <= 80; k++) { const t = o.tmax * k / 80, y = s.f(t); if (y < o.ymin - 1e-9 || y > o.ymax + 1e-9) continue; p += `${p ? 'L' : 'M'}${f1(X(t))},${f1(Y(y))}`; }
+      c += `<path d="${p}" fill="none" stroke="${s.coul || COUL.traj}" stroke-width="2.4"/>`;
       // nom de la courbe près du point d'abscisse tNom, décalé de (dxNom, dyNom) pour ne pas être sur une courbe
-      if (s.nom) { const t = s.tNom == null ? o.tmax * .72 : s.tNom; c += txt(X(t) + 4 + (s.dxNom || 0), Y(s.f(t)) - 7 + (s.dyNom || 0), s.nom, { g: 800, c: s.coul || COUL.traj, t: 11, a: s.aNom }); }
+      if (s.nom) { const t = s.tNom == null ? o.tmax * .72 : s.tNom; c += txt(X(t) + 4 + (s.dxNom || 0), Y(s.f(t)) - 7 + (s.dyNom || 0), s.nom, { g: 800, c: s.coul || COUL.traj, t: 11, a: s.aNom }); }
     });
-    (o.points || []).forEach(([t, y, n]) => { c += `<circle cx="${f1(X(t))}" cy="${f1(Y(y))}" r="3.5" fill="${ENCRE}"/>` + (n ? txt(X(t) + 6, Y(y) - 6, n, { g: 700, c: ENCRE, t: 11 }) : ''); });
+    (o.points || []).forEach(([t, y, n]) => { c += `<circle cx="${f1(X(t))}" cy="${f1(Y(y))}" r="3.5" fill="${ENCRE}"/>` + (n ? txt(X(t) + 6, Y(y) - 6, n, { g: 700, c: ENCRE, t: 11 }) : ''); });
     return svg(o.W, o.H, c, o.aria || 'Graphique en fonction du temps', 'et-fig-courbe');
   }
 
   // case vide d'un schéma, où glisser une étiquette (partie 'schema')
-  const slot = id => `<span class="sc-slot" data-slot="${id}"><span class="sc-slot-ph">?</span></span>`;
-  const o_ = (id, label) => ({ id, label });
+  const slot = id => `<span class="sc-slot" data-slot="${id}"><span class="sc-slot-ph">?</span></span>`;
+  const o_ = (id, label) => ({ id, label });
 
   /* ============================================================
      NOMS DES FORCES (HTML et SVG), FLÈCHES
@@ -969,10 +969,10 @@
      orange, la réaction du support bleue, les frottements roses…
      (attributs de présentation des SVG, comme VEC.C)
      ============================================================ */
-  const NOMS = { P: ['P'], RN: ['R', 'N'], R: ['R', 'N'], N: ['R', 'N'], f: ['f'], Fm: ['F', 'm'], F: ['F'] };
-  const nomV = k => V(...NOMS[k]);
+  const NOMS = { P: ['P'], RN: ['R', 'N'], R: ['R', 'N'], N: ['R', 'N'], f: ['f'], Fm: ['F', 'm'], F: ['F'] };
+  const nomV = k => V(...NOMS[k]);
   // travail d'une force : W_AB(F⃗)
-  const W = (k, d) => `W<sub>${d || 'AB'}</sub>(${nomV(k)})`;
+  const W = (k, d) => `W<sub>${d || 'AB'}</sub>(${nomV(k)})`;
   const COULF = { P: '#d9480f', RN: '#1971c2', R: '#1971c2', N: '#1971c2', f: '#c2255c', Fm: '#b35c00', F: '#b35c00', port: '#5c940d' };
 
   // flèche d'origine (x, y), d'angle ang (degrés, 0 vers la droite, 90 vers le haut), de longueur L
@@ -1037,7 +1037,7 @@
   function ligneDonnee(nom, v) {
     if (v == null) return '';
     const h = String(v)[0] === '#' ? slot(String(v).slice(1)) : v === '?' ? '<span class="sc-val inconnue">?</span>' : `<span class="sc-val">${v}</span>`;
-    return `<div class="sc-ligne"><span class="sc-nom">${nom} =</span>${h}</div>`;
+    return `<div class="sc-ligne"><span class="sc-nom">${nom} =</span>${h}</div>`;
   }
   // luge et son passager, posés au point (x, y) d'une pente inclinée de a degrés vers la droite
   function luge(x, y, a) {
@@ -1065,8 +1065,8 @@
     const ANG = { P: 270, RN: 90 - a, f: 180 - a };
     (o.forces || []).forEach(k2 => { g += force(k2, G[0], G[1], ANG[k2], k2 === 'f' ? 50 : k2 === 'P' ? 56 : 52); });
     return `<div class="et-sch et-sch-h" ${role} aria-label="${aria}">
-        <div class="et-sch-haut"><div class="et-sch-col"><p class="et-sch-pt">A : départ</p>${ligneDonnee('m', vals.m)}${ligneDonnee('v<sub>A</sub>', vals.vA)}</div>
-          <div class="et-sch-col"><p class="et-sch-pt">B : arrivée</p>${ligneDonnee('v<sub>B</sub>', vals.vB)}</div></div>
+        <div class="et-sch-haut"><div class="et-sch-col"><p class="et-sch-pt">A : départ</p>${ligneDonnee('m', vals.m)}${ligneDonnee('v<sub>A</sub>', vals.vA)}</div>
+          <div class="et-sch-col"><p class="et-sch-pt">B : arrivée</p>${ligneDonnee('v<sub>B</sub>', vals.vB)}</div></div>
         <svg viewBox="0 0 360 198" class="et-sc" aria-hidden="true">${g}</svg>
         <div class="et-sch-bas">${ligneDonnee('h', vals.h)}${ligneDonnee('AB', vals.d)}${ligneDonnee('f', vals.f)}</div></div>`;
   }
@@ -1090,12 +1090,12 @@
         // direction du déplacement (référence des angles), puis arcs : 180° pour f⃗, angle droit pour les forces verticales
         g += `<line x1="${gx}" y1="${gy}" x2="${gx + 54}" y2="${gy}" class="et-sc-ref"/>`;
         // arc de 180° au-dessus de G, assez grand pour passer au-dessus de la poignée ; angle droit entre le déplacement et la verticale
-        if (fs.includes('f')) g += `<path d="M${gx + 30},${gy} A30,30 0 0 0 ${gx - 30},${gy}" class="et-sc-arc"/><text x="${gx - 28}" y="${gy - 26}" text-anchor="end" class="et-sc-alpha">α = 180°</text>`;
+        if (fs.includes('f')) g += `<path d="M${gx + 30},${gy} A30,30 0 0 0 ${gx - 30},${gy}" class="et-sc-arc"/><text x="${gx - 28}" y="${gy - 26}" text-anchor="end" class="et-sc-alpha">α = 180°</text>`;
         if (fs.some(k => ['P', 'RN', 'R', 'N'].includes(k))) g += `<path d="M${gx + 12},${gy} v-12 h-12" class="et-sc-arc"/>`;
       }
       const ANG = { P: 270, RN: 90, R: 90, N: 90, f: 180, Fm: 0 };
       fs.forEach(k => { g += force(k, gx, gy, ANG[k], ['f', 'Fm'].includes(k) ? 52 : k === 'P' ? 36 : 42); });
-      if (o.angles && fs.includes('Fm')) g += `<text x="${gx + 36}" y="${gy - 10}" text-anchor="middle" class="et-sc-alpha">α = 0°</text>`;
+      if (o.angles && fs.includes('Fm')) g += `<text x="${gx + 36}" y="${gy - 10}" text-anchor="middle" class="et-sc-alpha">α = 0°</text>`;
       return `<div class="et-sch et-sch-h" ${role} aria-label="${aria}">
         <div class="et-sch-haut"><div class="et-sch-col"><p class="et-sch-pt">A : départ</p>${ligneDonnee('m', vals.m)}${ligneDonnee('v<sub>A</sub>', vals.vA)}</div>
           <div class="et-sch-col"><p class="et-sch-pt">B : arrivée</p>${ligneDonnee('v<sub>B</sub>', vals.vB)}</div></div>
@@ -1114,7 +1114,7 @@
       ? `<circle cx="${x}" cy="${yA}" r="10" class="et-sc-sys"/><path d="M${x},${yA - 10} q2,-6 7,-7" class="et-sc-anse"/>`
       : `<circle cx="${x}" cy="${yA}" r="9" class="et-sc-sys"/>`;
     g += force('P', x, yA, 270, 46);
-    if (o.angles) g += `<text x="${x + 14}" y="${yA + 38}" class="et-sc-alpha">α = ${bas ? 0 : 180}°</text>`;
+    if (o.angles) g += `<text x="${x + 14}" y="${yA + 38}" class="et-sc-alpha">α = ${bas ? 0 : 180}°</text>`;
     const haut = bas ? ['A : départ', 'v<sub>A</sub>', vals.vA] : ['B : sommet (arrivée)', 'v<sub>B</sub>', vals.vB];
     const dessous = bas ? ['B : arrivée', 'v<sub>B</sub>', vals.vB] : ['A : départ', 'v<sub>A</sub>', vals.vA];
     return `<div class="et-sch et-sch-v" ${role} aria-label="${aria}">
@@ -1133,8 +1133,8 @@
     const nd = nomD(o);
     const IND = {
       m: 'La masse est celle du système : en kg (ou en g, à convertir).',
-      vA: 'v<sub>A</sub> est la vitesse au <b>départ</b>, en A. « Lâchée », « démarre » : v<sub>A</sub> = 0.',
-      vB: 'v<sub>B</sub> est la vitesse à l\'<b>arrivée</b>, en B. « S\'arrête », « s\'immobilise », « au sommet » : v<sub>B</sub> = 0.',
+      vA: 'v<sub>A</sub> est la vitesse au <b>départ</b>, en A. « Lâchée », « démarre » : v<sub>A</sub> = 0.',
+      vB: 'v<sub>B</sub> est la vitesse à l\'<b>arrivée</b>, en B. « S\'arrête », « s\'immobilise », « au sommet » : v<sub>B</sub> = 0.',
       h: 'h est la <b>hauteur</b> descendue (dénivelé, à la verticale), en mètres.',
       d: o.sens === 'pente' ? 'AB est la <b>longueur</b> de la pente, le long du trajet, en mètres.' : `${nd} est la ${nd === 'h' ? 'hauteur' : 'distance'} parcourue entre A et B, en mètres.`,
       f: 'f est la valeur de la force de frottement, en newtons (N).',
@@ -1180,9 +1180,9 @@
     const IND = {
       m: 'La masse est celle du système : en kg (ou en g, à convertir).',
       zA: 'z<sub>A</sub> est l\'altitude du <b>départ</b> A, mesurée depuis l\'origine (le sol).',
-      zB: 'z<sub>B</sub> est l\'altitude de l\'<b>arrivée</b> B. « Au sol » : z<sub>B</sub> = 0.',
-      vA: 'v<sub>A</sub> est la vitesse au <b>départ</b>. « Lâché » : v<sub>A</sub> = 0.',
-      vB: 'v<sub>B</sub> est la vitesse à l\'<b>arrivée</b>. « Au sommet » : v<sub>B</sub> = 0.',
+      zB: 'z<sub>B</sub> est l\'altitude de l\'<b>arrivée</b> B. « Au sol » : z<sub>B</sub> = 0.',
+      vA: 'v<sub>A</sub> est la vitesse au <b>départ</b>. « Lâché » : v<sub>A</sub> = 0.',
+      vB: 'v<sub>B</sub> est la vitesse à l\'<b>arrivée</b>. « Au sommet » : v<sub>B</sub> = 0.',
     };
     const cles = ['m', 'zA', 'vA', 'zB', 'vB'].filter(k => d[k] != null);
     const etiquettes = cles.map(k => ({ id: k, label: d[k] === '?' ? '?<span class="et-replique"> (on la cherche)</span>' : d[k], cible: k,
@@ -1197,28 +1197,28 @@
   // expression du travail de la force k (« 0 car ⊥ », « f × AB × (−1) »)
   function exprTravail(o, k) {
     const d = nomD(o), a = angleDe(o, k), w = W(k);
-    if (a === 90) return `${w} = 0 car ${nomV(k)} ⊥ au déplacement`;
-    if (k === 'P') return a === 0 ? `${w} = P × ${d} × cos 0° = m × g × ${d}` : `${w} = P × ${d} × cos 180° = −m × g × ${d}`;
+    if (a === 90) return `${w} = 0 car ${nomV(k)} ⊥ au déplacement`;
+    if (k === 'P') return a === 0 ? `${w} = P × ${d} × cos 0° = m × g × ${d}` : `${w} = P × ${d} × cos 180° = −m × g × ${d}`;
     const F = k === 'Fm' ? 'F<sub>m</sub>' : k;
-    return a === 0 ? `${w} = ${F} × ${d} × cos 0° = ${F} × ${d} × 1` : `${w} = ${F} × ${d} × cos 180° = ${F} × ${d} × (−1)`;
+    return a === 0 ? `${w} = ${F} × ${d} × cos 0° = ${F} × ${d} × 1` : `${w} = ${F} × ${d} × cos 180° = ${F} × ${d} × (−1)`;
   }
   // Descente d'une pente : travail de chaque force (h pour le poids, AB pour les frottements)
   function partieTravauxPente(o, opts) {
     opts = opts || {};
-    const w = { P: ['mgh', 'Le poids ne dépend que du dénivelé : W = m g × h. La longueur AB sert pour les frottements.', 'Le système descend : le poids favorise le déplacement, il travaille.'],
-      f: ['fAB', 'Les frottements agissent tout le long du trajet : W = −f × AB (longueur de la pente, pas la hauteur h).', 'Les frottements s\'opposent au mouvement (α = 180°) : travail résistant, pas nul.'] };
+    const w = { P: ['mgh', 'Le poids ne dépend que du dénivelé : W = m g × h. La longueur AB sert pour les frottements.', 'Le système descend : le poids favorise le déplacement, il travaille.'],
+      f: ['fAB', 'Les frottements agissent tout le long du trajet : W = −f × AB (longueur de la pente, pas la hauteur h).', 'Les frottements s\'opposent au mouvement (α = 180°) : travail résistant, pas nul.'] };
     return { type: 'grille', q: opts.q || 'Pour chaque force, choisis l\'expression de son travail entre A et B.',
       options: [o_('mgh', 'm g h'), o_('mgAB', 'm g × AB'), o_('fAB', '−f × AB'), o_('fh', '−f × h'), o_('0', '0')],
       lignes: (o.forces || []).map(k => {
         const [bon, conf, zero] = w[k] || ['0', '', ''], ind = {};
         ['mgh', 'mgAB', 'fAB', 'fh', '0'].filter(x => x !== bon).forEach(x => {
-          ind[x] = k === 'RN' ? 'La réaction normale est perpendiculaire à la pente, donc au déplacement (α = 90°) : elle ne travaille pas.'
-            : x === '0' ? zero : (k === 'P' && x === 'mgAB') || (k === 'f' && x === 'fh') ? `<b>h et AB confondus.</b> ${conf}` : k === 'P' ? 'La valeur du poids est P = m g.' : 'La valeur de cette force est f.';
+          ind[x] = k === 'RN' ? 'La réaction normale est perpendiculaire à la pente, donc au déplacement (α = 90°) : elle ne travaille pas.'
+            : x === '0' ? zero : (k === 'P' && x === 'mgAB') || (k === 'f' && x === 'fh') ? `<b>h et AB confondus.</b> ${conf}` : k === 'P' ? 'La valeur du poids est P = m g.' : 'La valeur de cette force est f.';
         });
         return { id: k, label: `${nomV(k)} <span class="et-grille-desc">${k === 'P' ? 'le poids, vertical vers le bas' : k === 'RN' ? 'la réaction normale, perpendiculaire à la pente' : 'les frottements, opposés au mouvement'}</span>`, bonne: bon, indices: ind,
-          apres: `<p class="et-expr">${k === 'P' ? `${W(k)} = m × g × h` : k === 'f' ? `${W(k)} = f × AB × cos 180° = −f × AB` : `${W(k)} = 0 car ${nomV(k)} ⊥ au déplacement`}</p>` };
+          apres: `<p class="et-expr">${k === 'P' ? `${W(k)} = m × g × h` : k === 'f' ? `${W(k)} = f × AB × cos 180° = −f × AB` : `${W(k)} = 0 car ${nomV(k)} ⊥ au déplacement`}</p>` };
       }),
-      solution: opts.solution || '<p>Poids : la <b>hauteur</b> h (moteur : le système descend). Frottements : la <b>longueur</b> AB (résistant). Réaction normale : 0.</p>', correction: opts.correction };
+      solution: opts.solution || '<p>Poids : la <b>hauteur</b> h (moteur : le système descend). Frottements : la <b>longueur</b> AB (résistant). Réaction normale : 0.</p>', correction: opts.correction };
   }
   // Angle α de chaque force avec le déplacement, puis l'expression de chaque travail
   function partieAngles(o, opts) {
@@ -1227,18 +1227,18 @@
     const lignes = (o.forces || ['P']).map(k => {
       const bon = angleDe(o, k), ind = {};
       [0, 90, 180].filter(a => a !== bon).forEach(a => {
-        ind[a] = k === 'f' ? 'Les frottements s\'opposent au mouvement : <span class="vec-nom">f</span> est dans le sens <b>contraire</b> du déplacement (α = 180°).'
-          : k === 'Fm' ? 'La force motrice fait avancer le système : elle est dans le <b>même sens</b> que le déplacement (α = 0°).'
+        ind[a] = k === 'f' ? 'Les frottements s\'opposent au mouvement : <span class="vec-nom">f</span> est dans le sens <b>contraire</b> du déplacement (α = 180°).'
+          : k === 'Fm' ? 'La force motrice fait avancer le système : elle est dans le <b>même sens</b> que le déplacement (α = 0°).'
           : k === 'P' && vertical ? (a === 90 ? 'Le déplacement est vertical, comme le poids : ils ne sont pas perpendiculaires.'
-            : bon === 0 ? 'Le système descend et le poids est dirigé vers le bas : <b>même sens</b> (α = 0°).' : 'Le système monte et le poids est dirigé vers le bas : sens <b>contraires</b> (α = 180°).')
-          : k === 'P' ? 'Le poids est vertical et le déplacement horizontal : ils sont <b>perpendiculaires</b> (α = 90°).'
-          : 'La réaction est perpendiculaire au support, donc au déplacement (α = 90°).';
+            : bon === 0 ? 'Le système descend et le poids est dirigé vers le bas : <b>même sens</b> (α = 0°).' : 'Le système monte et le poids est dirigé vers le bas : sens <b>contraires</b> (α = 180°).')
+          : k === 'P' ? 'Le poids est vertical et le déplacement horizontal : ils sont <b>perpendiculaires</b> (α = 90°).'
+          : 'La réaction est perpendiculaire au support, donc au déplacement (α = 90°).';
       });
       return { id: k, label: `${nomV(k)} <span class="et-grille-desc">${DESC_F[k]}</span>`, bonne: String(bon), indices: ind, apres: `<p class="et-expr">${exprTravail(o, k)}</p>` };
     });
     return { type: 'grille', q: opts.q || 'Pour chaque force, choisis l\'angle α entre la force et le déplacement A → B.',
-      options: [o_('0', 'α = 0°'), o_('90', 'α = 90°'), o_('180', 'α = 180°')], lignes,
-      solution: opts.solution || '<p>Une force perpendiculaire au déplacement ne travaille pas : W = 0, sans calcul. Pour α = 180°, cos α = −1.</p>',
+      options: [o_('0', 'α = 0°'), o_('90', 'α = 90°'), o_('180', 'α = 180°')], lignes,
+      solution: opts.solution || '<p>Une force perpendiculaire au déplacement ne travaille pas : W = 0, sans calcul. Pour α = 180°, cos α = −1.</p>',
       correction: opts.correction };
   }
   // Choisir le théorème écrit pour la situation (avec les travaux remplacés)
@@ -1265,12 +1265,12 @@
     const G = '½ m v<sub>B</sub><sup>2</sup> − ½ m v<sub>A</sub><sup>2</sup>', Ginv = '½ m v<sub>A</sub><sup>2</sup> − ½ m v<sub>B</sub><sup>2</sup>';
     const vertical = o.sens !== 'droite';
     return { type: 'choix', colonne: true, q: opts.q || 'Écris le théorème de l\'énergie cinétique pour cette situation : quelle égalité est juste ?',
-      options: [o_('ok', `${G} = ${membreDroit(o)}`), o_('inv', `${Ginv} = ${membreDroit(o)}`), o_('signe', `${G} = ${membreDroit(o, 'signe')}`), o_('perp', `${G} = ${membreDroit(o, 'perp')}`)],
+      options: [o_('ok', `${G} = ${membreDroit(o)}`), o_('inv', `${Ginv} = ${membreDroit(o)}`), o_('signe', `${G} = ${membreDroit(o, 'signe')}`), o_('perp', `${G} = ${membreDroit(o, 'perp')}`)],
       bonne: 'ok',
       indices: {
-        inv: 'ΔE<sub>c</sub> = E<sub>c</sub>(B) − E<sub>c</sub>(A) : l\'état <b>final</b> moins l\'état <b>initial</b>.',
-        signe: o.sens === 'pente' ? 'Les frottements s\'opposent au mouvement : leur travail est <b>négatif</b>.' : vertical ? 'Regarde l\'angle entre le poids et le déplacement : même sens, W = m g h ; sens contraires, W = −m g h.' : 'Pour α = 180°, cos α = −1 : le travail des frottements est <b>négatif</b>.',
-        perp: o.sens === 'pente' ? '<b>h et AB confondus</b> : la hauteur h pour le poids, la longueur AB pour les frottements.' : vertical ? 'Le travail du poids est P × h = m × g × h : il faut multiplier par la hauteur.' : 'Le poids est perpendiculaire au déplacement : son travail est <b>nul</b>.',
+        inv: 'ΔE<sub>c</sub> = E<sub>c</sub>(B) − E<sub>c</sub>(A) : l\'état <b>final</b> moins l\'état <b>initial</b>.',
+        signe: o.sens === 'pente' ? 'Les frottements s\'opposent au mouvement : leur travail est <b>négatif</b>.' : vertical ? 'Regarde l\'angle entre le poids et le déplacement : même sens, W = m g h ; sens contraires, W = −m g h.' : 'Pour α = 180°, cos α = −1 : le travail des frottements est <b>négatif</b>.',
+        perp: o.sens === 'pente' ? '<b>h et AB confondus</b> : la hauteur h pour le poids, la longueur AB pour les frottements.' : vertical ? 'Le travail du poids est P × h = m × g × h : il faut multiplier par la hauteur.' : 'Le poids est perpendiculaire au déplacement : son travail est <b>nul</b>.',
       },
       solution: opts.solution, correction: opts.correction };
   }
@@ -1281,7 +1281,7 @@
      PLAN DE L'APPLICATION ET NAVIGATION (voir assets/sommaire.js)
      ============================================================ */
   const PLAN = [
-    { n: 1, titre: 'Travail d\'une force', desc: 'À savoir faire : calculer W<sub>AB</sub>(<span class="vec-nom">F</span>) = F × AB × cos α (angle en degrés), dire si le travail est moteur, résistant ou nul, et utiliser le travail du poids (m g h) et celui d\'une force électrique (± |q| U)', fiche: 'fiche_1',
+    { n: 1, titre: 'Travail d\'une force', desc: 'À savoir faire : calculer W<sub>AB</sub>(<span class="vec-nom">F</span>) = F × AB × cos α (angle en degrés), dire si le travail est moteur, résistant ou nul, et utiliser le travail du poids (m g h) et celui d\'une force électrique (± |q| U)', fiche: 'fiche_1',
       // le simulateur (application « Travail d'une force », page externe ↗) en tête, cinq sous-modules de cours, puis les questions et la fiche
       sousModules: true,
       parties: [
@@ -1292,7 +1292,7 @@
         { nom: 'Travail d\'une force électrique', slug: 'electrique', cours: 'module_1d_cours', noms: { cours: 'Cours : travail d\'une force électrique' } },
         { nom: 'Force perpendiculaire au mouvement', slug: 'perpendiculaire', cours: 'module_1e_cours', noms: { cours: 'Cours : force perpendiculaire au mouvement' } },
         { nom: 'Travail d\'une force', questions: 'module_1_questions' }] },
-    { n: 2, titre: 'Théorème de l\'énergie cinétique', desc: 'E<sub>c</sub> = ½ m v², Δ<sub>AB</sub>E<sub>c</sub> = ΣW<sub>AB</sub>, méthode avec schéma : chute, lancer vers le haut, distance d\'arrêt, accélérateur linéaire', fiche: 'fiche_2',
+    { n: 2, titre: 'Théorème de l\'énergie cinétique', desc: 'E<sub>c</sub> = ½ m v², Δ<sub>AB</sub>E<sub>c</sub> = ΣW<sub>AB</sub>, méthode avec schéma : chute, lancer vers le haut, distance d\'arrêt, accélérateur linéaire', fiche: 'fiche_2',
       sousModules: true,
       parties: [
         { nom: 'Énergie cinétique', slug: 'energie-cinetique', cours: 'module_2a_cours', noms: { cours: 'Cours : énergie cinétique' } },
@@ -1300,7 +1300,7 @@
         { nom: 'Utilisation dans le champ de pesanteur', slug: 'pesanteur', cours: 'module_2c_cours', noms: { cours: 'Cours : utilisation dans le champ de pesanteur' } },
         { nom: 'Accélérateur linéaire', slug: 'accelerateur', cours: 'module_2d_cours', noms: { cours: 'Cours : accélérateur linéaire' } },
         { nom: 'Théorème de l\'énergie cinétique', questions: 'module_2_questions' }] },
-    { n: 3, titre: 'Énergie mécanique', desc: 'E<sub>m</sub> = E<sub>c</sub> + E<sub>pp</sub>, E<sub>pp</sub> = m g z, conservation sans frottements, énergie perdue par frottements', fiche: 'fiche_3',
+    { n: 3, titre: 'Énergie mécanique', desc: 'E<sub>m</sub> = E<sub>c</sub> + E<sub>pp</sub>, E<sub>pp</sub> = m g z, conservation sans frottements, énergie perdue par frottements', fiche: 'fiche_3',
       sousModules: true,
       parties: [
         { nom: 'Énergie potentielle et énergie mécanique', slug: 'energies', cours: 'module_3a_cours', noms: { cours: 'Cours : énergie potentielle et énergie mécanique' } },

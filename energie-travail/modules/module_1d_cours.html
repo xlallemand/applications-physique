@@ -19,9 +19,9 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 1 · COURS 4 / 5</span>
+    <span class="er-badge">MODULE 1 · COURS 4 / 5</span>
     <h2 class="er-titre">Travail d'une force électrique</h2>
-    <p class="er-contexte">Dans un condensateur plan, une particule chargée subit la force constante <span class="vec-nom">F</span><sub>él</sub> = q <span class="vec-nom">E</span>. La valeur de son travail entre les deux armatures est <b>|q| U</b> ; son signe se trouve avec le sens de la force : <b>+</b> si elle est motrice, <b>−</b> si elle est résistante.</p>
+    <p class="er-contexte">Dans un condensateur plan, une particule chargée subit la force constante <span class="vec-nom">F</span><sub>él</sub> = q <span class="vec-nom">E</span>. La valeur de son travail entre les deux armatures est <b>|q| U</b> ; son signe se trouve avec le sens de la force : <b>+</b> si elle est motrice, <b>−</b> si elle est résistante.</p>
   </div>
   <div id="etapes"></div>
 </div>
@@ -48,26 +48,26 @@ const WF = `W<sub>AB</sub>(${V('F', 'él')})`;
 
 /* ---------- 1. W = ± |q| U ---------- */
 function etape1(c_) {
-  const carte = c_.carte('1. W = ± |q| U');
+  const carte = c_.carte('1. W = ± |q| U');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <p>Une particule de charge q va d'un point A à un point B dans le champ électrique uniforme ${V('E')} d'un condensateur plan. Elle subit la force constante ${V('F', 'él')} = q ${V('E')}, de valeur F<sub>él</sub> = |q| E.</p>
-      <div class="cle"><p class="crs-formule">${WF} = ± |q| U</p>
-        <p><b>+ |q| U</b> si la force favorise le déplacement : travail <b>moteur</b> ;</p>
-        <p><b>− |q| U</b> si la force s'oppose au déplacement : travail <b>résistant</b>.</p>
-        <p>|q| : valeur de la charge sans son signe, en coulombs (C) ; U : tension entre les deux armatures (positive), en volts (V) ; ${WF} en J.</p></div>
-      <p><b>Démonstration</b> : le travail ne dépend pas du chemin suivi ; on le calcule sur le chemin A → C → B. Ici, la force est dans le sens A → C (α = 0°) : travail moteur.</p>
+      <p>Une particule de charge q va d'un point A à un point B dans le champ électrique uniforme ${V('E')} d'un condensateur plan. Elle subit la force constante ${V('F', 'él')} = q ${V('E')}, de valeur F<sub>él</sub> = |q| E.</p>
+      <div class="cle"><p class="crs-formule">${WF} = ± |q| U</p>
+        <p><b>+ |q| U</b> si la force favorise le déplacement : travail <b>moteur</b> ;</p>
+        <p><b>− |q| U</b> si la force s'oppose au déplacement : travail <b>résistant</b>.</p>
+        <p>|q| : valeur de la charge sans son signe, en coulombs (C) ; U : tension entre les deux armatures (positive), en volts (V) ; ${WF} en J.</p></div>
+      <p><b>Démonstration</b> : le travail ne dépend pas du chemin suivi ; on le calcule sur le chemin A → C → B. Ici, la force est dans le sens A → C (α = 0°) : travail moteur.</p>
       ${figCondoW()}
-      ${demo([`${WF} = W<sub>AC</sub>(${V('F', 'él')}) + W<sub>CB</sub>(${V('F', 'él')})`, '= |q|E × AC × cos 0° + 0', '= |q|E L', `= |q| ${fr('U', 'L')} L &nbsp; car E = ${fr('U', 'L')}`, '= + |q| U'])}
-      <p>Si la force est dans l'autre sens (α = 180°), cos 180° = −1 : ${WF} = − |q| U.</p>
+      ${demo([`${WF} = W<sub>AC</sub>(${V('F', 'él')}) + W<sub>CB</sub>(${V('F', 'él')})`, '= |q|E × AC × cos 0° + 0', '= |q|E L', `= |q| ${fr('U', 'L')} L &nbsp; car E = ${fr('U', 'L')}`, '= + |q| U'])}
+      <p>Si la force est dans l'autre sens (α = 180°), cos 180° = −1 : ${WF} = − |q| U.</p>
       <p>Si la particule va en ligne droite d'une armature à l'autre, on calcule directement le travail sur AC.</p>
     </div>
-    ${exemple(`<p>Un ion de charge q = 2e = 3,2 × 10<sup>−19</sup> C traverse un condensateur soumis à U = 1 000 V, de l'armature + vers l'armature −. La force l'y pousse : travail <b>moteur</b>, signe +.</p>
-      ${demo([`${WF} = + |q| U`, '= 3,2 × 10<sup>−19</sup> × 1 000', `= ${c('3,2 × 10<sup>−16</sup> J')}`])}`)}`);
+    ${exemple(`<p>Un ion de charge q = 2e = 3,2 × 10<sup>−19</sup> C traverse un condensateur soumis à U = 1 000 V, de l'armature + vers l'armature −. La force l'y pousse : travail <b>moteur</b>, signe +.</p>
+      ${demo([`${WF} = + |q| U`, '= 3,2 × 10<sup>−19</sup> × 1 000', `= ${c('3,2 × 10<sup>−16</sup> J')}`])}`)}`);
   const U = hasard([200, 400, 2500]), w = 1.6e-19 * U;
   c_.aToi(carte, [
-    { titre: 'Un proton', enonce: `<p>Un proton (q = e = 1,60 × 10<sup>−19</sup> C) va de l'armature + à l'armature − d'un condensateur soumis à U = ${fmt(U)} V.</p>`,
-      parties: [{ type: 'sci', q: `Calcule ${WF} (3 chiffres significatifs).`, label: `${WF} =`, valeur: w, cs: 3, rel: .01, unite: 'J' + CALC,
-        diag: v => (proche(v, -w, .02) ? 'Le proton est poussé vers l\'armature −, dans le sens du déplacement : travail moteur, positif.' : 'Travail moteur : W = + |q| U.'), solution: `<p>Le proton est poussé vers l'armature − : travail moteur, signe +.</p>${demo([`${WF} = + |q| U`, `= 1,60 × 10<sup>−19</sup> × ${fmt(U)}`, `= ${c(sci(w, 3) + ' J')}`])}` }] },
+    { titre: 'Un proton', enonce: `<p>Un proton (q = e = 1,60 × 10<sup>−19</sup> C) va de l'armature + à l'armature − d'un condensateur soumis à U = ${fmt(U)} V.</p>`,
+      parties: [{ type: 'sci', q: `Calcule ${WF} (3 chiffres significatifs).`, label: `${WF} =`, valeur: w, cs: 3, rel: .01, unite: 'J' + CALC,
+        diag: v => (proche(v, -w, .02) ? 'Le proton est poussé vers l\'armature −, dans le sens du déplacement : travail moteur, positif.' : 'Travail moteur : W = + |q| U.'), solution: `<p>Le proton est poussé vers l'armature − : travail moteur, signe +.</p>${demo([`${WF} = + |q| U`, `= 1,60 × 10<sup>−19</sup> × ${fmt(U)}`, `= ${c(sci(w, 3) + ' J')}`])}` }] },
   ]);
   return carte;
 }
@@ -76,36 +76,36 @@ function etape1(c_) {
 function etape2(c_) {
   const carte = c_.carte('2. Le signe du travail');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p><b class="cle-titre">Méthode</b> (pour toutes les particules) :</p>
-        <ol class="er-liste"><li>le <b>sens de la force</b> : une particule <b>positive</b> est poussée vers l'armature <b>−</b>, une particule <b>négative</b> (électron) est attirée par l'armature <b>+</b> ;</li>
-          <li>on le compare au <b>déplacement</b> : même sens, travail <b>moteur</b> ; sens contraires, travail <b>résistant</b> ;</li>
-          <li>${WF} = <b>+ |q| U</b> (moteur) ou <b>− |q| U</b> (résistant).</li></ol></div>
+      <div class="cle"><p><b class="cle-titre">Méthode</b> (pour toutes les particules) :</p>
+        <ol class="er-liste"><li>le <b>sens de la force</b> : une particule <b>positive</b> est poussée vers l'armature <b>−</b>, une particule <b>négative</b> (électron) est attirée par l'armature <b>+</b> ;</li>
+          <li>on le compare au <b>déplacement</b> : même sens, travail <b>moteur</b> ; sens contraires, travail <b>résistant</b> ;</li>
+          <li>${WF} = <b>+ |q| U</b> (moteur) ou <b>− |q| U</b> (résistant).</li></ol></div>
     </div>
-    ${exemple(`<p><b>Électron accéléré</b> (|q| = e) : il entre par l'armature − et sort par l'armature +. Il est attiré par l'armature + : la force ${V('F', 'él')} est dans le sens du mouvement, travail <b>moteur</b>.</p>
+    ${exemple(`<p><b>Électron accéléré</b> (|q| = e) : il entre par l'armature − et sort par l'armature +. Il est attiré par l'armature + : la force ${V('F', 'él')} est dans le sens du mouvement, travail <b>moteur</b>.</p>
       ${figAcc({ q: -1, d: 'L' })}
-      ${calc(`${WF} = + |q| U = ${c('+ e U')}`)}
-      <p><b>OU</b> avec la formule du travail (α = 0°) :</p>
-      ${demo([`${WF} = F<sub>él</sub> × AB × cos 0°`, '= eE × L × 1', `= + e U &nbsp; car E = ${fr('U', 'L')}`])}
-      <p><b>Particule positive ralentie</b> : elle va vers l'armature +, qui la repousse. La force est opposée au mouvement, travail <b>résistant</b> :</p>
-      ${calc(`${WF} = ${c('− |q| U')}`)}`)}`);
+      ${calc(`${WF} = + |q| U = ${c('+ e U')}`)}
+      <p><b>OU</b> avec la formule du travail (α = 0°) :</p>
+      ${demo([`${WF} = F<sub>él</sub> × AB × cos 0°`, '= eE × L × 1', `= + e U &nbsp; car E = ${fr('U', 'L')}`])}
+      <p><b>Particule positive ralentie</b> : elle va vers l'armature +, qui la repousse. La force est opposée au mouvement, travail <b>résistant</b> :</p>
+      ${calc(`${WF} = ${c('− |q| U')}`)}`)}`);
   const U = hasard([500, 1500, 3000]), w = 1.6e-19 * U;
   c_.aToi(carte, [
     { titre: 'Moteur ou résistant ?', parties: [{ type: 'choix', q: 'Un électron entre dans un condensateur par l\'armature + et se dirige vers l\'armature −. Le travail de la force électrique est :', colonne: false, melanger: false,
-      options: [o('m', 'moteur : W = + e U'), o('r', 'résistant : W = − e U')], bonne: 'r',
+      options: [o('m', 'moteur : W = + e U'), o('r', 'résistant : W = − e U')], bonne: 'r',
       indice: 'L\'électron, négatif, est attiré par l\'armature + : la force est dirigée vers l\'armature +, opposée à son mouvement.',
-      solution: '<p>La force est opposée au déplacement : l\'électron est freiné, W = − |q| U = − e U.</p>' }] },
-    { titre: 'Un électron accéléré', enonce: `<p>Un électron (e = 1,60 × 10<sup>−19</sup> C) traverse un condensateur de l'armature − à l'armature +, soumis à U = ${fmt(U)} V.</p>`,
-      parties: [{ type: 'sci', q: `Calcule ${WF} (2 chiffres significatifs, avec son signe).`, label: `${WF} =`, valeur: w, cs: 2, rel: .02, unite: 'J' + CALC,
+      solution: '<p>La force est opposée au déplacement : l\'électron est freiné, W = − |q| U = − e U.</p>' }] },
+    { titre: 'Un électron accéléré', enonce: `<p>Un électron (e = 1,60 × 10<sup>−19</sup> C) traverse un condensateur de l'armature − à l'armature +, soumis à U = ${fmt(U)} V.</p>`,
+      parties: [{ type: 'sci', q: `Calcule ${WF} (2 chiffres significatifs, avec son signe).`, label: `${WF} =`, valeur: w, cs: 2, rel: .02, unite: 'J' + CALC,
         diag: v => (proche(v, -w, .02) ? 'L\'électron est accéléré : la force favorise le déplacement, le travail est positif.' : '|q| U, puis le signe.'),
-        solution: `<p>L'électron est attiré par l'armature + : travail moteur, signe +.</p>${demo([`${WF} = + |q| U = + e U`, `= 1,60 × 10<sup>−19</sup> × ${fmt(U)}`, `= ${c(sci(w, 2) + ' J')}`])}` }] },
+        solution: `<p>L'électron est attiré par l'armature + : travail moteur, signe +.</p>${demo([`${WF} = + |q| U = + e U`, `= 1,60 × 10<sup>−19</sup> × ${fmt(U)}`, `= ${c(sci(w, 2) + ' J')}`])}` }] },
   ]);
   return carte;
 }
 
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p>${WF} = ± |q| U (|q| en C, U en V), démontré sur le chemin A → C → B avec E = U / L.</p></div>
-    <div class="cle"><p>Le signe vient du <b>sens de la force</b> : + si elle favorise le déplacement (travail moteur), − si elle s'y oppose (travail résistant).</p></div>
+  c_.ajouter(carte, `<div class="cle"><p>${WF} = ± |q| U (|q| en C, U en V), démontré sur le chemin A → C → B avec E = U / L.</p></div>
+    <div class="cle"><p>Le signe vient du <b>sens de la force</b> : + si elle favorise le déplacement (travail moteur), − si elle s'y oppose (travail résistant).</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1e_cours.html">Cours : force perpendiculaire au mouvement →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#electrique">Fiche récapitulative</a></div>`);
   return carte;
