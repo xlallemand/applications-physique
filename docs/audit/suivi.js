@@ -17,8 +17,9 @@ window.SUIVI = {
    "dossier": "champ-uniforme",
    "titre": "Mouvement dans un champ uniforme",
    "groupe": "Terminale spécialité",
-   "etape": "audit-en-cours",
-   "prefixe": "CU"
+   "etape": "choix",
+   "prefixe": "CU",
+   "note": "19 propositions"
   },
   {
    "dossier": "energie-travail",
