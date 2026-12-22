@@ -69,10 +69,12 @@ function chuteDetail() {
         solution: demo([`½ m ${v2(vB)} − 0 = m g h`, `⟺ ${vB} = ${rac('2 g h')}`, `= ${rac(`2 × 9,81 × ${don(h)}`)}`, `= ${r3(v)} ${MS}`]) })] };
 }
 function arretDetail() {
-  const m = hasard([0.17, 0.40, 2.0]), v = hasard([3.0, 5.0, 8.0]), f = hasard([0.20, 0.50, 1.5]), d = m * v * v / (2 * f);
+  // combinaisons réalistes (3 à 11 m) : palet de hockey sur glace, palet en bois, caisse sur sol lisse
+  const [ob, m, v, f] = hasard([['Un palet de hockey', 0.17, 3.0, 0.10], ['Un palet de hockey', 0.17, 5.0, 0.20], ['Un palet en bois', 0.40, 3.0, 0.50], ['Un palet en bois', 0.40, 5.0, 1.5], ['Une boîte', 2.0, 3.0, 1.5], ['Une boîte', 2.0, 4.0, 5.0]]), d = m * v * v / (2 * f);
+  const mas = m < 1 ? fmt(m * 1000) + ' g' : don(m) + ' kg', e = ob[2] === 'e' ? 'e' : '';
   const S = { sens: 'droite', objet: 'pierre', forces: ['P', 'RN', 'f'], d: 'AB' };
-  return { theme: 'Méthode : distance d\'arrêt', enonce: `<p>Un palet de ${fmt(m * 1000)} g glisse sur un sol horizontal, lancé à ${don(v)} ${MS}, jusqu'à l'arrêt ; les frottements valent f = ${don(f)} N. On cherche la distance parcourue.</p>`,
-    parties: [partieDonnees(S, { m: fmt(m * 1000) + ' g', vA: don(v) + ' ' + MS, vB: '0 ' + MS, d: '?', f: don(f) + ' N' }), partieAngles(S), partieEquation(S),
+  return { theme: 'Méthode : distance d\'arrêt', enonce: `<p>${ob} de ${mas} glisse sur un sol horizontal, lancé${e} à ${don(v)} ${MS}, jusqu'à l'arrêt ; les frottements valent f = ${don(f)} N. On cherche la distance parcourue.</p>`,
+    parties: [partieDonnees(S, { m: mas, vA: don(v) + ' ' + MS, vB: '0 ' + MS, d: '?', f: don(f) + ' N' }), partieAngles(S), partieEquation(S),
       nb('Isole AB et calcule-la (3 chiffres significatifs).', 'AB =', d, 'm', { diag: x => (proche(x, 2 * d, .02) ? 'AB = m v<sub>A</sub>² / (2 f) : n\'oublie pas le 2.' : proche(x, d * 1000, .02) ? 'La masse en kg.' : '0 − ½ m v<sub>A</sub>² = −f × AB.'),
         solution: demo([`0 − ½ m ${v2(vA)} = −f × AB`, `⟺ AB = ${fr(`m ${v2(vA)}`, '2 f')}`, `= ${fr(`${don(m)} × ${don(v)}<sup>2</sup>`, `2 × ${don(f)}`)}`, `= ${r3(d)} m`]) })] };
 }
