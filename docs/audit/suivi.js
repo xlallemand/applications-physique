@@ -279,8 +279,9 @@ window.SUIVI = {
    "dossier": "oxydoreduction-spe",
    "titre": "Oxydoréduction",
    "groupe": "Terminale spécialité",
-   "etape": "audit-en-cours",
-   "prefixe": "OX"
+   "etape": "choix",
+   "prefixe": "OX",
+   "note": "4 propositions"
   },
   {
    "dossier": "pile",
