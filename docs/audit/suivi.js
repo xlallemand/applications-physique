@@ -211,7 +211,9 @@ window.SUIVI = {
    "dossier": "dissolution",
    "titre": "Dissolution d'un solide ionique",
    "groupe": "Terminale spécialité",
-   "etape": "a-auditer"
+   "etape": "choix",
+   "prefixe": "DS",
+   "note": "4 propositions"
   },
   {
    "dossier": "titrage-ph",
