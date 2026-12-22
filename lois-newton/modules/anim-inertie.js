@@ -17,8 +17,11 @@
 
    Défis « À essayer » (dans n'importe quel ordre, cochés tout seuls) :
    MRU avec deux forces, ralentissement, trajectoire courbe, puis chacune
-   des six phrases du cours (cochée quand la situation observée la
-   réalise : au moins trois positions affichées).
+   des six phrases du cours (la situation observée doit la réaliser : au
+   moins trois positions affichées). Une situation compte seulement après un
+   réglage de l'élève. Phrases 1 et 2 (3 et 4) : même situation, l'élève dit
+   aussi ce qui est connu au départ, le mouvement ou la somme des forces.
+   Défis réussis gardés dans le navigateur (clé lois-newton-inertie).
    Lecture / Pause, Pas à pas, ↺ Recommencer, vitesse × 0,5, × 1, × 2 ;
    prefers-reduced-motion : pas d'animation automatique (pas à pas).
    Page marquée faite quand tous les défis sont réussis, ou à
@@ -70,9 +73,9 @@
     const $ = c.$;
 
     /* ---------- État ---------- */
-    const etat = { obj: 'palet', v0: 2, t: 0, joue: false, vitesse: 1 };
+    const etat = { obj: 'palet', v0: 2, t: 0, joue: false, vitesse: 1, touche: false };      // touche : l'élève a changé un réglage
     const forces = [{ nom: 'F1', coord: [0, 0], coul: COULS[0] }, { nom: 'F2', coord: [0, 0], coul: COULS[1] }, { nom: 'F3', coord: [0, 0], coul: COULS[2] }];
-    const grille = LN.grilleForces($('grille'), { forces, somme: true, onChange: changer, aria: 'Quadrillage des forces : glisse la pointe de la force choisie, depuis le point G' });
+    const grille = LN.grilleForces($('grille'), { forces, somme: true, onChange: reglage, aria: 'Quadrillage des forces : glisse la pointe de la force choisie, depuis le point G' });
 
     // accélération apparente (dans le référentiel de l'étude), en m·s⁻²
     const S = () => grille.somme();
@@ -150,7 +153,7 @@
       const vu = n >= 3;
       $('mvt').innerHTML = vu ? `Mouvement observé : <b>${mouvement()}</b>${mouvement() === 'rectiligne ralenti' ? ' (puis il repart en sens inverse)' : ''} · ${SF} ${So[0] || So[1] ? '≠' : '='} ${NUL}`
         : `${etat.joue ? 'Mouvement en cours…' : 'Lance l\'animation pour voir le mouvement'} · ${SF} ${So[0] || So[1] ? '≠' : '='} ${NUL}`;
-      if (vu) d.verifier(constat());
+      if (vu && etat.touche) d.verifier(constat());
     }
     // ce que l'on observe (pour les défis)
     function constat() {
@@ -168,8 +171,10 @@
     }
     // un réglage change : l'animation repart du début (elle continue si elle était lancée)
     function changer() { etat.t = 0; majReglages(); dessiner(); }
-    zone.querySelectorAll('[data-obj]').forEach(b => { b.onclick = () => { etat.obj = b.dataset.obj; changer(); }; });
-    zone.querySelectorAll('[data-v0]').forEach(b => { b.onclick = () => { etat.v0 = Math.max(0, Math.min(4, etat.v0 + +b.dataset.v0)); changer(); }; });
+    // réglage fait par l'élève (et non par le bouton « Essayer ») : la situation compte pour les défis
+    function reglage() { etat.touche = true; changer(); }
+    zone.querySelectorAll('[data-obj]').forEach(b => { b.onclick = () => { etat.obj = b.dataset.obj; reglage(); }; });
+    zone.querySelectorAll('[data-v0]').forEach(b => { b.onclick = () => { etat.v0 = Math.max(0, Math.min(4, etat.v0 + +b.dataset.v0)); reglage(); }; });
 
     /* ---------- Animation ---------- */
     let dernier = 0;
@@ -206,7 +211,7 @@
 
     /* ---------- Défis ---------- */
     const regler = (obj, v0, fs) => {
-      etat.obj = obj; etat.v0 = v0;
+      etat.obj = obj; etat.v0 = v0; etat.touche = false;
       forces.forEach((f, i) => { f.coord = (fs[i] || [0, 0]).slice(); });
       grille.choisir(fs.length && fs.length < 3 ? fs.length : 0);
       changer();
@@ -214,22 +219,31 @@
       c.message('Situation préparée : règle les forces (onglet Forces), puis lance l\'animation.', 'info');
     };
     const ph = (k, t) => ({ t: `<b>Phrase ${k}.</b> Réalise une situation qui illustre : « ${PHRASES[k - 1]} »${t ? ` <span class="ln-petit">${t}</span>` : ''}` });
+    // phrases 1 à 4 : ce qui est connu au départ, dans la phrase, est écrit avant « donc »
+    const connu = bonne => ({ q: 'Quand on utilise cette phrase, qu\'est-ce qui est <b>connu au départ</b> ?', choix: [{ id: 'mvt', t: 'Le mouvement' }, { id: 'somme', t: 'La somme des forces' }], bonne,
+      indice: 'Relis la phrase : ce que l\'on connaît est écrit avant « donc », ce que l\'on en déduit est écrit après.' });
     const liste = [
       { t: 'Obtiens un <b>mouvement rectiligne uniforme</b> avec <b>deux forces</b> (vitesse initiale non nulle).', ok: e => e.gal && e.v0 > 0 && e.n2 === 2 && e.nulle, preparer: () => regler('palet', 2, [[3, 0]]) },
       { t: 'Obtiens un <b>ralentissement</b> en ligne droite.', ok: e => e.gal && e.mv === 'rectiligne ralenti', preparer: () => regler('voiture', 3, []) },
       { t: 'Obtiens une <b>trajectoire courbe</b>.', ok: e => e.gal && e.mv === 'curviligne', preparer: () => regler('skieur', 2, []) },
-      Object.assign(ph(1, '(référentiel galiléen)'), { ok: e => e.gal && e.mru && e.nulle, preparer: () => regler('palet', 0, [[2, 0]]) }),
-      Object.assign(ph(2, '(référentiel galiléen)'), { ok: e => e.gal && e.nulle && e.mru, preparer: () => regler('voiture', 2, [[0, 2], [-2, 0]]) }),
-      Object.assign(ph(3, '(référentiel galiléen)'), { ok: e => e.gal && !e.mru && !e.nulle, preparer: () => regler('palet', 2, []) }),
-      Object.assign(ph(4, '(référentiel galiléen)'), { ok: e => e.gal && !e.nulle && !e.mru, preparer: () => regler('skieur', 0, []) }),
+      Object.assign(ph(1, '(référentiel galiléen)'), { question: connu('mvt'), ok: e => e.gal && e.mru && e.nulle, preparer: () => regler('palet', 0, [[2, 0]]) }),
+      Object.assign(ph(2, '(référentiel galiléen)'), { question: connu('somme'), ok: e => e.gal && e.nulle && e.mru, preparer: () => regler('voiture', 2, [[0, 2], [-2, 0]]) }),
+      Object.assign(ph(3, '(référentiel galiléen)'), { question: connu('mvt'), ok: e => e.gal && !e.mru && !e.nulle, preparer: () => regler('palet', 2, []) }),
+      Object.assign(ph(4, '(référentiel galiléen)'), { question: connu('somme'), ok: e => e.gal && !e.nulle && !e.mru, preparer: () => regler('skieur', 0, []) }),
       Object.assign(ph(5, '(passager du bus qui freine)'), { ok: e => !e.gal && e.mru && !e.nulle, preparer: () => regler('passager', 0, []) }),
       Object.assign(ph(6, '(passager du bus qui freine)'), { ok: e => !e.gal && !e.mru && e.nulle, preparer: () => regler('passager', 0, [[-2, 0]]) }),
     ];
     const d = LN.defis($('defis'), liste, {
-      surReussite: l => {
-        const n = l.map(i => i + 1), noms = n.length > 1 ? `Défis ${n.slice(0, -1).join(', ')} et ${n[n.length - 1]} réussis` : `Défi ${n[0]} réussi`;
-        const ph = l.filter(i => i >= 3).map(i => `phrase ${i - 2}`);
-        c.message(`<b>${noms} !</b>${ph.length ? ` La situation illustre la ${ph.join(' et la ')} du cours.` : ''}`, 'ok');
+      cle: 'lois-newton-inertie',
+      surChangement: (reussis, ouverts) => {
+        const et = l => (l.length > 1 ? l.slice(0, -1).join(', ') + ' et ' + l[l.length - 1] : String(l[0]));
+        const num = l => et(l.map(i => i + 1)), m = [];
+        if (reussis.length) {
+          const ph = reussis.filter(i => i >= 3).map(i => `la phrase ${i - 2}`);
+          m.push(`<b>${reussis.length > 1 ? `Défis ${num(reussis)} réussis` : `Défi ${num(reussis)} réussi`} !</b>${ph.length ? ` La situation illustre ${et(ph)} du cours.` : ''}`);
+        }
+        if (ouverts.length) m.push(`Situation obtenue pour ${ouverts.length > 1 ? 'les défis' : 'le défi'} ${num(ouverts)} : réponds à la question dans l'onglet « Défis ».`);
+        c.message(m.join(' '), 'ok');
       },
       bilan: 'Tous les défis sont réussis : ouvre l\'onglet « Bilan » pour retenir l\'essentiel.',
     });

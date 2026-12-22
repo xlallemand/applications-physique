@@ -80,6 +80,10 @@
 .ln-puce.fait[aria-selected="true"] { box-shadow: inset 0 0 0 2px var(--success); }
 .ln-defi-t { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-size: .88rem; line-height: 1.4; }
 .ln-essayer { min-height: 40px; }
+.ln-defi-q { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+.ln-defi-choix { display: flex; flex-wrap: wrap; gap: 6px; }
+.ln-defi-choix .btn-secondary { min-height: 40px; padding: 6px 12px; font-size: .88rem; }
+.ln-defi-ind:empty { display: none; }
 .ln-defis-bilan:empty { display: none; }
 .ln-bilan { display: flex; flex-direction: column; gap: 8px; font-size: .88rem; line-height: 1.4; }
 .ln-bilan .cle { margin: 0; padding: 8px 12px; }
@@ -169,6 +173,12 @@
   .ln-gf-svg { width: 140px; height: 140px; }
   .ln-gf-chip { min-height: 38px; }
   .ln-defi-t { font-size: .8rem; }
+  .ln-defis-puces { gap: 4px; }
+  .ln-puce { width: 33px; height: 33px; }
+  /* défis : question ouverte, panneau plus haut et message (redondant) masqué pour garder les réponses visibles */
+  .ln-sim:has([data-s="defis"].actif .ln-defi-q) .ln-sim-corps { grid-template-rows: minmax(0, 1fr) 372px; }
+  .ln-sim:has([data-s="defis"].actif .ln-defi-q) .ln-sim-msg { display: none; }
+  .ln-defi-q { gap: 4px; }
   .ln-bilan { font-size: .74rem; gap: 4px; line-height: 1.3; }
   .ln-bilan .cle { padding: 5px 9px; }
   .ln-phrases-courtes { font-size: .74rem; gap: 1px; line-height: 1.25; }
