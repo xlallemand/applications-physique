@@ -59,7 +59,7 @@ const POINTS = [['La Terre attire une pomme.', 'la force exercée par la pomme s
 function point() {
   const p = hasard(POINTS);
   return { theme: 'Point d\'application', enonce: `<p>${p[0]}</p>`, parties: [fq.choix(`Sur quel objet s'applique ${p[1]} ?`, p[3], p[2],
-    { melanger: false, indice: 'La force exercée par X sur Y s\'applique sur Y : c\'est Y qui la subit.', solution: `<p>${p[4]} Les deux forces réciproques s'appliquent sur deux objets différents.</p>` })] };
+    { indice: 'La force exercée par X sur Y s\'applique sur Y : c\'est Y qui la subit.', solution: `<p>${p[4]} Les deux forces réciproques s'appliquent sur deux objets différents.</p>` })] };
 }
 const LOURDS = [['Un camion percute une petite voiture.', 'la force exercée par le camion sur la voiture', 'celle exercée par la voiture sur le camion'],
   ['La Terre attire la Lune.', 'la force exercée par la Terre sur la Lune', 'celle exercée par la Lune sur la Terre'],
@@ -67,7 +67,7 @@ const LOURDS = [['Un camion percute une petite voiture.', 'la force exercée par
 function lourd() {
   const p = hasard(LOURDS);
   return { theme: 'Troisième loi', enonce: `<p>${p[0]}</p>`, parties: [fq.choix(`Comparer ${p[1]} et ${p[2]}.`, [o('egal', 'elles ont la même valeur'), o('plus', 'la première est plus grande'), o('moins', 'la première est plus petite')], 'egal',
-    { melanger: false, indices: { plus: 'Même si un objet est plus lourd, les deux forces réciproques ont la même valeur. C\'est l\'effet (le changement de vitesse) qui est plus grand sur l\'objet léger.', moins: 'Les deux forces réciproques ont toujours la même valeur.' },
+    { indices: { plus: 'Même si un objet est plus lourd, les deux forces réciproques ont la même valeur. C\'est l\'effet (le changement de vitesse) qui est plus grand sur l\'objet léger.', moins: 'Les deux forces réciproques ont toujours la même valeur.' },
       solution: '<p>D\'après la troisième loi de Newton, elles ont la même valeur. L\'objet le plus léger voit sa vitesse changer davantage (deuxième loi, module 4).</p>' })] };
 }
 function vectoriel() {

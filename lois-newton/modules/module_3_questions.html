@@ -46,7 +46,7 @@ const SITUATIONS = [
 function situation(s) {
   return { theme: 'Principe d\'inertie', enonce: `<p>${s[0]}</p>`,
     parties: [choixPhrase({ bonne: s[1], q: 'a) Quelle façon d\'utiliser le principe d\'inertie convient ici ?' }),
-      fq.choix(`b) ${s[2]}`, s[3].map(x => o(x[0], x[1])), s[4], { melanger: false, colonne: true, indice: `Applique la phrase ${s[1]} du cours.`, solution: `<p>${s[5]}</p>` })] };
+      fq.choix(`b) ${s[2]}`, s[3].map(x => o(x[0], x[1])), s[4], { colonne: true, indice: `Applique la phrase ${s[1]} du cours.`, solution: `<p>${s[5]}</p>` })] };
 }
 const SYSTEMES = [['Un livre posé sur une table.', 'pseudo', 'Le poids et la réaction de la table se compensent : pseudo-isolé.'], ['Une sonde spatiale loin de tout astre.', 'isole', 'Aucune force : isolé.'],
   ['Un mobile autoporteur sur une table à coussin d\'air horizontale.', 'pseudo', 'Le poids et la réaction du coussin d\'air se compensent : pseudo-isolé.'], ['Une pierre qui tombe, frottements négligés.', 'aucun', 'Seul le poids : ni isolée, ni pseudo-isolée.']];
