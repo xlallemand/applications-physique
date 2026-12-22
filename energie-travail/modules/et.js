@@ -62,7 +62,7 @@
       const neg = s[0] === '-';
       if (neg) s = s.slice(1);
       let [e, d] = s.split('.');
-      e = e.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      e = e.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');       // espace insécable : un nombre ne se coupe pas
       return (neg ? MOINS : '') + (d ? e + ',' + d : e);
     }
     let s = (Math.abs(v) < Math.pow(10, -dec) / 2 ? 0 : v).toFixed(dec);
