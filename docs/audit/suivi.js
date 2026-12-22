@@ -243,7 +243,9 @@ window.SUIVI = {
    "dossier": "travail-force",
    "titre": "Travail d'une force",
    "groupe": "Terminale spécialité",
-   "etape": "a-auditer"
+   "etape": "choix",
+   "prefixe": "TF",
+   "note": "3 propositions"
   },
   {
    "dossier": "double-periodicite",
