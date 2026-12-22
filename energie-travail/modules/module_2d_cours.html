@@ -105,7 +105,7 @@ function etape2(c_) {
       ${demo([`${vB} = ${rac(`${fr('2 e U', 'm<sub>e</sub>')} + ${v2(v0)}`)}`, `= ${rac(`${fr('2 × 1,60 × 10<sup>−19</sup> × 100', '9,11 × 10<sup>−31</sup>')} + (1,0 × 10<sup>6</sup>)<sup>2</sup>`)}`, `= ${c('6,0 × 10<sup>6</sup> ' + MS)}`])}`)}`);
   const U = hasard([50, 200, 400]), vi = hasard([2e6, 3e6]), v = Math.sqrt(2 * E_CH * U / M_E + vi * vi);
   c_.aToi(carte, [
-    { titre: 'Un électron accéléré', enonce: `<p>Un électron (m<sub>e</sub> = 9,11 × 10<sup>−31</sup> kg, e = 1,60 × 10<sup>−19</sup> C) entre en O à ${sci(vi, 1)} ${MS} dans un condensateur soumis à U = ${U} V ; il va de l'armature − vers l'armature +.</p>`,
+    { titre: 'Un électron accéléré', enonce: `<p>Un électron (m<sub>e</sub> = 9,11 × 10<sup>−31</sup> kg, e = 1,60 × 10<sup>−19</sup> C) entre en O à ${sci(vi, 2)} ${MS} dans un condensateur soumis à U = ${U} V ; il va de l'armature − vers l'armature +.</p>`,
       parties: [
         { type: 'choix', q: 'Le travail de la force électrique entre O et B vaut :', colonne: false,
           options: [o('p', '+e U'), o('m', '−e U'), o('0', '0')], bonne: 'p', indices: { m: 'L\'électron est attiré par l\'armature + : la force est dans le sens du mouvement, travail moteur.', 0: 'La force est parallèle au déplacement.' },
@@ -120,7 +120,7 @@ function etape2(c_) {
           solution: demo([`½ m ${v2(vB)} = e U + ½ m ${v2(v0)}`, `⟺ ${v2(vB)} = ${fr('2 e U', 'm')} + ${v2(v0)}`, `⟺ ${vB} = ${rac(`${fr('2 e U', 'm')} + ${v2(v0)}`)}`]) },
         { type: 'sci', q: 'Calcule sa vitesse de sortie (2 chiffres significatifs).', label: `${vB} =`, valeur: v, cs: 2, rel: .02, unite: MS + CALC,
           diag: x => (proche(x, Math.sqrt(2 * E_CH * U / M_E), .02) ? `N'oublie pas la vitesse initiale : + ${v2(v0)} sous la racine.` : proche(x, Math.sqrt(2 * E_CH * U / M_E) + vi, .02) ? 'On ajoute les carrés des vitesses (sous la racine), pas les vitesses.' : `${vB} = ${rac(`${fr('2 e U', 'm')} + ${v2(v0)}`)}.`),
-          solution: demo([`${vB} = ${rac(`${fr('2 e U', 'm')} + ${v2(v0)}`)}`, `= ${rac(`${fr(`2 × 1,60 × 10<sup>−19</sup> × ${U}`, '9,11 × 10<sup>−31</sup>')} + (${sci(vi, 1)})<sup>2</sup>`)}`, `= ${c(sci(v, 2) + ' ' + MS)}`]) }] },
+          solution: demo([`${vB} = ${rac(`${fr('2 e U', 'm')} + ${v2(v0)}`)}`, `= ${rac(`${fr(`2 × 1,60 × 10<sup>−19</sup> × ${U}`, '9,11 × 10<sup>−31</sup>')} + (${sci(vi, 2)})<sup>2</sup>`)}`, `= ${c(sci(v, 2) + ' ' + MS)}`]) }] },
   ]);
   return carte;
 }

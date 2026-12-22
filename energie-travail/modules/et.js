@@ -71,9 +71,11 @@
   // n chiffres significatifs, zéros finaux gardés : 4,70 ; −0,107
   function cs(v, n) {
     const e = Math.floor(Math.log10(Math.abs(v) || 1));
-    if (e >= n) return fmt(Math.round(v));
+    if (e >= n) return sci(v, n);        // plus de chiffres avant la virgule que de chiffres significatifs : 1,29 × 10³
     return v.toPrecision(n).replace('-', MOINS).replace('.', ',');
   }
+  // donnée d'un énoncé avec n chiffres significatifs (2 par défaut) : 5,0 ; 0,10 ; 200 ; 2,0 × 10³
+  const don = (v, n) => (v === 0 ? '0' : Math.abs(v) >= 1000 ? sci(v, n || 2) : Math.abs(v) >= Math.pow(10, n || 2) ? fmt(v) : cs(v, n || 2));
   function sci(v, c) {
     if (v === 0) return '0';
     let e = Math.floor(Math.log10(Math.abs(v)) + 1e-12), m = +(v / Math.pow(10, e)).toFixed((c || 2) - 1);
@@ -200,10 +202,10 @@
   // valeur affichée par « Afficher la réponse »
   function affichage(p) {
     if (p.affiche) return p.affiche;
-    if (p.cs) return cs(p.valeur, p.cs);
+    if (p.cs) return fmt(+p.valeur.toPrecision(p.cs));
     if (p.dec != null) return fmt(p.valeur, p.dec);
     if (p.tol != null && p.tol >= 1e-4) return fmt(p.valeur, Math.max(0, Math.ceil(-Math.log10(2 * p.tol) - 1e-9)));
-    return fmt(p.valeur);
+    return fmt(+p.valeur.toPrecision(3));
   }
 
   // icône calculatrice après l'unité (p.calc : valeur qui se calcule à la calculatrice, charte §7)
@@ -1284,7 +1286,7 @@
   const accueil = zone => window.SOM.accueil(zone);
 
   window.ET = Object.assign(window.ET || {}, {
-    MOINS, fmt, cs, sci, lire, proche, fr, demo, unite, o, fq, el, secouer, melanger, hasard, entre, champ, PARTIES, versCours, boutonValider, CALC,
+    MOINS, fmt, cs, don, sci, lire, proche, fr, demo, unite, o, fq, el, secouer, melanger, hasard, entre, champ, PARTIES, versCours, boutonValider, CALC,
     question, serie, confettis, fig, monter, outil, cap,
     V, NUL, col, sys, rac, newton, integ, ci, figCI, etapeM, trad, aide6, MS, MS2, VM, E_CH, M_P, M_E,
     ENCRE, ENCRE2, ENCRE3, COUL, fl, nom, txt, svg, condo, courbes,

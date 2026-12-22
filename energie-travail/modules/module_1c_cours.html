@@ -37,7 +37,7 @@
       dépend pas du chemin suivi) ; « À toi » : travail sur chaque portion
    ============================================================ */
 const { exemple, hasard } = COURS;
-const { fmt, proche, W, nomV, demo, figDecomp, CALC, o } = ET;
+const { fmt, don, cs, proche, W, nomV, demo, figDecomp, CALC, o } = ET;
 const calc = h => `<p class="crs-calc">${h}</p>`;
 const c = h => `<span class="c">${h}</span>`;
 const WP = W('P'), G = 'm·s<sup>−2</sup>';
@@ -55,10 +55,10 @@ function etape1(c_) {
       ${demo(['h = z<sub>A</sub> − z<sub>B</sub> = 1 850 − 1 730 = 120 m', '> il descend : h > 0', `${WP} = m g h`, '= 70 × 9,81 × 120', `= ${c('8,2 × 10<sup>4</sup> J')}`, '> travail moteur'])}`)}`);
   const m = hasard([0.50, 0.25, 2.0]), h = hasard([3.0, 4.5, 12]), w = m * 9.81 * h;
   c_.aToi(carte, [
-    { titre: 'Une montée', enonce: `<p>On soulève un sac de ${fmt(m * 1000)} g de ${fmt(h)} m (g = 9,81 ${G}).</p>`,
+    { titre: 'Une montée', enonce: `<p>On soulève un sac de ${fmt(m * 1000)} g de ${don(h)} m (g = 9,81 ${G}).</p>`,
       parties: [{ type: 'nombre', q: `Calcule ${WP} (3 chiffres significatifs).`, label: `${WP} =`, valeur: -w, rel: .01, unite: 'J' + CALC,
         diag: v => (proche(v, w, .01) ? 'Le sac <b>monte</b> : le poids s\'oppose au mouvement, le travail est <b>négatif</b>.' : proche(Math.abs(v), w * 1000, .01) ? 'La masse s\'exprime en <b>kg</b>.' : `${WP} = m g h, avec h = z<sub>A</sub> − z<sub>B</sub> négatif pour une montée.`),
-        solution: calc(`${WP} = m g h = ${fmt(m)} × 9,81 × (−${fmt(h)}) = ${c(fmt(+(-w).toPrecision(3)) + ' J')} : travail résistant`) }] },
+        solution: calc(`${WP} = m g h = ${don(m)} × 9,81 × (−${don(h)}) = ${c(cs((-w), 3) + ' J')} : travail résistant`) }] },
     { titre: 'Une descente', enonce: '<p>Une bille de 20 g roule le long d\'un toboggan qui part d\'une altitude z<sub>A</sub> = 1,50 m et arrive à z<sub>B</sub> = 0,30 m (g = 9,81 ' + G + ').</p>',
       parties: [{ type: 'nombre', q: `Calcule ${WP} (3 chiffres significatifs).`, label: `${WP} =`, valeur: 0.020 * 9.81 * 1.2, rel: .01, unite: 'J' + CALC,
         diag: v => (proche(v, 0.020 * 9.81 * 1.5, .01) ? 'h est l\'altitude <b>descendue</b> : z<sub>A</sub> − z<sub>B</sub>, pas z<sub>A</sub>.' : proche(v, -0.020 * 9.81 * 1.2, .01) ? 'La bille descend : travail moteur, positif.' : proche(v, 20 * 9.81 * 1.2, .01) ? 'La masse s\'exprime en <b>kg</b> : 20 g = 0,020 kg.' : `${WP} = m g (z<sub>A</sub> − z<sub>B</sub>).`),

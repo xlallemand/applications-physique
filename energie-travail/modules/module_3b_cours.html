@@ -41,7 +41,7 @@
    = 5,1 m ; « À toi » : 12,5 m·s⁻¹ (8,0 m, g = 9,81), etc.
    ============================================================ */
 const { exemple, hasard } = COURS;
-const { fmt, proche, fr, rac, demo, MS, CALC, figEnergies, versCours, schemaEm, partieDonneesEm, o } = ET;
+const { fmt, don, cs, proche, fr, rac, demo, MS, CALC, figEnergies, versCours, schemaEm, partieDonneesEm, o } = ET;
 const calc = h => `<p class="crs-calc">${h}</p>`;
 const c = h => `<span class="c">${h}</span>`;
 const G = 'm·s<sup>−2</sup>', EPP = 'E<sub>pp</sub>', EM = 'E<sub>m</sub>', EC = 'E<sub>c</sub>';
@@ -95,22 +95,22 @@ function etape2(c_) {
       <p>Les mêmes résultats qu'avec le théorème de l'énergie cinétique.</p>`, 'Exemple 2 (traité)')}`);
   const h = hasard([5.0, 8.0, 15]), v = Math.sqrt(2 * 9.81 * h), v0 = hasard([4.0, 7.0]), z = v0 * v0 / (2 * 9.81);
   c_.aToi(carte, [
-    { titre: 'Une chute', enonce: `<p>Un caillou de 200 g est lâché sans vitesse d'une hauteur de ${fmt(h)} m (g = 9,81 ${G}, sans frottements). On cherche sa vitesse au sol.</p>`,
+    { titre: 'Une chute', enonce: `<p>Un caillou de 200 g est lâché sans vitesse d'une hauteur de ${don(h)} m (g = 9,81 ${G}, sans frottements). On cherche sa vitesse au sol.</p>`,
       parties: [
-        versCours(partieDonneesEm(CHUTE, { m: '200 g', zA: fmt(h) + ' m', vA: '0 ' + MS, zB: '0 m', vB: '?' })),
+        versCours(partieDonneesEm(CHUTE, { m: '200 g', zA: don(h) + ' m', vA: '0 ' + MS, zB: '0 m', vB: '?' })),
         { type: 'choix', q: 'La conservation de l\'énergie mécanique entre A et B s\'écrit :', colonne: true,
           options: [o('ok', '0 + m g z<sub>A</sub> = ½ m v<sub>B</sub><sup>2</sup> + 0'), o('inv', '½ m v<sub>B</sub><sup>2</sup> + m g z<sub>A</sub> = 0'), o('z', '0 + m g z<sub>A</sub> = ½ m v<sub>B</sub><sup>2</sup> + m g z<sub>A</sub>')], bonne: 'ok',
           indices: { inv: `En A : ${EC}(A) = 0 (lâché) et ${EPP}(A) = m g z<sub>A</sub> ; en B : ${EC}(B) = ½ m v<sub>B</sub><sup>2</sup> et ${EPP}(B) = 0.`, z: 'En B, le caillou est au sol : z<sub>B</sub> = 0, donc E<sub>pp</sub>(B) = 0.' },
           solution: `<p>${EC}(A) + ${EPP}(A) = ${EC}(B) + ${EPP}(B) : 0 + m g z<sub>A</sub> = ½ m v<sub>B</sub><sup>2</sup> + 0.</p>` },
         { type: 'nombre', q: 'Isole v<sub>B</sub> et calcule-la (3 chiffres significatifs).', label: 'v<sub>B</sub> =', valeur: v, rel: .01, unite: MS + CALC, signe: false,
           diag: x => (proche(x, v * v, .02) ? 'Prends la racine carrée.' : proche(x, Math.sqrt(9.81 * h), .02) ? 'm g z<sub>A</sub> = ½ m v<sub>B</sub>² donne v<sub>B</sub>² = 2 g z<sub>A</sub>.' : 'm g z<sub>A</sub> = ½ m v<sub>B</sub>².'),
-          solution: demo(['m g z<sub>A</sub> = ½ m v<sub>B</sub><sup>2</sup>', `⟺ v<sub>B</sub> = ${rac('2 g z<sub>A</sub>')}`, `= ${rac(`2 × 9,81 × ${fmt(h)}`)}`, `= ${c(fmt(+v.toPrecision(3)) + ' ' + MS)}`]) }] },
-    { titre: 'Un lancer', enonce: `<p>Un caillou de 50 g est lancé verticalement vers le haut depuis le sol à ${fmt(v0)} ${MS} (g = 9,81 ${G}, sans frottements). On cherche l'altitude maximale atteinte.</p>`,
+          solution: demo(['m g z<sub>A</sub> = ½ m v<sub>B</sub><sup>2</sup>', `⟺ v<sub>B</sub> = ${rac('2 g z<sub>A</sub>')}`, `= ${rac(`2 × 9,81 × ${don(h)}`)}`, `= ${c(cs(v, 3) + ' ' + MS)}`]) }] },
+    { titre: 'Un lancer', enonce: `<p>Un caillou de 50 g est lancé verticalement vers le haut depuis le sol à ${don(v0)} ${MS} (g = 9,81 ${G}, sans frottements). On cherche l'altitude maximale atteinte.</p>`,
       parties: [
-        versCours(partieDonneesEm(LANCER, { m: '50 g', zA: '0 m', vA: fmt(v0) + ' ' + MS, zB: '?', vB: '0 ' + MS })),
+        versCours(partieDonneesEm(LANCER, { m: '50 g', zA: '0 m', vA: don(v0) + ' ' + MS, zB: '?', vB: '0 ' + MS })),
         { type: 'nombre', q: 'Écris la conservation de l\'énergie mécanique entre A et B, isole z<sub>B</sub> et calcule-la (3 chiffres significatifs).', label: 'z<sub>B</sub> =', valeur: z, rel: .01, unite: 'm' + CALC, signe: false,
           diag: x => (proche(x, 2 * z, .02) ? 'z<sub>B</sub> = v<sub>A</sub>² / (2 g).' : 'E<sub>m</sub>(A) = E<sub>m</sub>(B) : ½ m v<sub>A</sub>² + 0 = 0 + m g z<sub>B</sub>.'),
-          solution: demo([`${EC}(A) + ${EPP}(A) = ${EC}(B) + ${EPP}(B)`, '⟺ ½ m v<sub>A</sub><sup>2</sup> + 0 = 0 + m g z<sub>B</sub>', `⟺ z<sub>B</sub> = ${fr('v<sub>A</sub><sup>2</sup>', '2 g')}`, `= ${fr(fmt(v0) + '<sup>2</sup>', '2 × 9,81')}`, `= ${c(fmt(+z.toPrecision(3)) + ' m')}`]) }] },
+          solution: demo([`${EC}(A) + ${EPP}(A) = ${EC}(B) + ${EPP}(B)`, '⟺ ½ m v<sub>A</sub><sup>2</sup> + 0 = 0 + m g z<sub>B</sub>', `⟺ z<sub>B</sub> = ${fr('v<sub>A</sub><sup>2</sup>', '2 g')}`, `= ${fr(don(v0) + '<sup>2</sup>', '2 × 9,81')}`, `= ${c(cs(z, 3) + ' m')}`]) }] },
   ]);
   return carte;
 }

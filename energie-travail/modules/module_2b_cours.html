@@ -36,7 +36,7 @@
    ΣW = 8,0 J.
    ============================================================ */
 const { exemple, hasard } = COURS;
-const { fmt, cs, proche, fr, rac, demo, V, MS, CALC, o } = ET;
+const { fmt, don, cs, proche, fr, rac, demo, V, MS, CALC, o } = ET;
 const calc = h => `<p class="crs-calc">${h}</p>`;
 const c = h => `<span class="c">${h}</span>`;
 const DEC = 'Δ<sub>AB</sub>E<sub>c</sub>', SW = `ΣW<sub>AB</sub>(${V('F')})`;
@@ -56,10 +56,10 @@ function etape1(c_) {
       ${demo([`${SW} = ${DEC}`, '= ½ m v<sub>B</sub><sup>2</sup> − ½ m v<sub>A</sub><sup>2</sup>', '= ½ × 2,0 × 3,0<sup>2</sup> − ½ × 2,0 × 1,0<sup>2</sup>', '= 9,0 − 1,0', `= ${c('8,0 J')}`])}`)}`);
   const m = hasard([1.0, 4.0, 10]), vA = hasard([6, 8]), vB = hasard([2, 3]), d = .5 * m * (vB * vB - vA * vA);
   c_.aToi(carte, [
-    { titre: 'Un freinage', enonce: `<p>Un objet de ${fmt(m)} kg ralentit de v<sub>A</sub> = ${vA} ${MS} à v<sub>B</sub> = ${vB} ${MS}.</p>`,
+    { titre: 'Un freinage', enonce: `<p>Un objet de ${don(m)} kg ralentit de v<sub>A</sub> = ${don(vA)} ${MS} à v<sub>B</sub> = ${don(vB)} ${MS}.</p>`,
       parties: [{ type: 'nombre', q: `Calcule ${DEC}.`, label: `${DEC} =`, valeur: d, rel: .005, unite: 'J' + CALC,
         diag: x => (proche(x, -d) ? 'Δ = état <b>final</b> (B) moins état <b>initial</b> (A).' : proche(x, .5 * m * (vB - vA) ** 2) || proche(x, -.5 * m * (vB - vA) ** 2) ? 'Calcule chaque énergie cinétique, puis fais la différence : (v<sub>B</sub>² − v<sub>A</sub>²), pas (v<sub>B</sub> − v<sub>A</sub>)².' : 'E<sub>c</sub>(B) − E<sub>c</sub>(A).'),
-        solution: calc(`${DEC} = ½ × ${fmt(m)} × ${vB}<sup>2</sup> − ½ × ${fmt(m)} × ${vA}<sup>2</sup> = ${c(fmt(d) + ' J')}`) },
+        solution: calc(`${DEC} = ½ × ${don(m)} × ${don(vB)}<sup>2</sup> − ½ × ${don(m)} × ${don(vA)}<sup>2</sup> = ${c(cs(d, 3) + ' J')}`) },
       { type: 'choix', q: 'La somme des travaux des forces est donc :', colonne: false, melanger: false, options: [o('m', 'positive : motrice'), o('r', 'négative : résistante')], bonne: 'r',
         indice: `D'après le théorème, ${SW} = ${DEC}.`, solution: `<p>${SW} = ${DEC} < 0 : l'objet ralentit.</p>` }] },
     { titre: 'Trouver la vitesse', enonce: `<p>Un palet de 0,20 kg, lancé à v<sub>A</sub> = 5,0 ${MS}, reçoit en tout un travail de −1,6 J.</p>`,

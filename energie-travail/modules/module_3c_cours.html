@@ -37,11 +37,11 @@
    Valeurs (vérifiées par un script).
    ============================================================ */
 const { exemple, hasard } = COURS;
-const { fmt, proche, nomV, W, demo, fr, MS, CALC, figEnergies, o } = ET;
+const { fmt, don, cs, proche, nomV, W, demo, fr, MS, CALC, figEnergies, o } = ET;
 const calc = h => `<p class="crs-calc">${h}</p>`;
 const c = h => `<span class="c">${h}</span>`;
 const G = 'm·s<sup>−2</sup>', EPP = 'E<sub>pp</sub>', EM = 'E<sub>m</sub>', EC = 'E<sub>c</sub>', DEM = 'ΔE<sub>m</sub>', WFR = W('f');
-const r3 = v => fmt(+v.toPrecision(3));
+const r3 = v => cs(v, 3);
 
 /* ---------- 1. L'énergie perdue ---------- */
 function etape1(c_) {
@@ -55,13 +55,13 @@ function etape1(c_) {
       ${figEnergies({ frott: 5, Em0: 25, aria: 'Énergies d\'une balle lancée avec frottements : l\'énergie mécanique passe de 25 J à 20 J' })}`)}`);
   const m = hasard([0.045, 0.060]), v0 = hasard([10, 12]), z = hasard([3.5, 4.0]), dEc = -.5 * m * v0 * v0, dEp = m * 9.81 * z, dEm = dEc + dEp;
   c_.aToi(carte, [
-    { titre: 'Une balle freinée par l\'air', enonce: `<p>Une balle de ${fmt(m * 1000)} g, lancée verticalement vers le haut depuis le sol à ${v0} ${MS}, atteint une altitude maximale de ${fmt(z)} m (g = 9,81 ${G}).</p>`,
+    { titre: 'Une balle freinée par l\'air', enonce: `<p>Une balle de ${fmt(m * 1000)} g, lancée verticalement vers le haut depuis le sol à ${v0} ${MS}, atteint une altitude maximale de ${don(z)} m (g = 9,81 ${G}).</p>`,
       parties: [{ type: 'nombre', q: `a) Calcule la variation d'énergie cinétique ΔE<sub>c</sub> entre le départ et le sommet (3 chiffres significatifs).`, label: 'ΔE<sub>c</sub> =', valeur: dEc, rel: .01, unite: 'J' + CALC,
-        diag: x => (proche(x, -dEc, .02) ? 'Final (sommet, v = 0) moins initial : négatif.' : 'ΔE<sub>c</sub> = 0 − ½ m v<sub>0</sub>².'), solution: calc(`ΔE<sub>c</sub> = 0 − ½ × ${fmt(m)} × ${v0}<sup>2</sup> = ${c(r3(dEc) + ' J')}`) },
+        diag: x => (proche(x, -dEc, .02) ? 'Final (sommet, v = 0) moins initial : négatif.' : 'ΔE<sub>c</sub> = 0 − ½ m v<sub>0</sub>².'), solution: calc(`ΔE<sub>c</sub> = 0 − ½ × ${don(m)} × ${v0}<sup>2</sup> = ${c(r3(dEc) + ' J')}`) },
       { type: 'nombre', q: `b) Calcule ΔE<sub>pp</sub> (3 chiffres significatifs).`, label: 'ΔE<sub>pp</sub> =', valeur: dEp, rel: .01, unite: 'J' + CALC,
-        diag: x => (proche(x, -dEp, .02) ? 'La balle monte : E<sub>pp</sub> augmente.' : 'ΔE<sub>pp</sub> = m g z<sub>max</sub> − 0.'), solution: calc(`ΔE<sub>pp</sub> = ${fmt(m)} × 9,81 × ${fmt(z)} − 0 = ${c(r3(dEp) + ' J')}`) },
+        diag: x => (proche(x, -dEp, .02) ? 'La balle monte : E<sub>pp</sub> augmente.' : 'ΔE<sub>pp</sub> = m g z<sub>max</sub> − 0.'), solution: calc(`ΔE<sub>pp</sub> = ${don(m)} × 9,81 × ${don(z)} − 0 = ${c(r3(dEp) + ' J')}`) },
       { type: 'nombre', q: `c) Calcule ${DEM}, puis conclus : y a-t-il des frottements ? (2 chiffres significatifs)`, label: `${DEM} =`, valeur: dEm, rel: .03, unite: 'J' + CALC,
-        diag: () => `${DEM} = ΔE<sub>c</sub> + ΔE<sub>pp</sub>.`, solution: demo([`${DEM} = ΔE<sub>c</sub> + ΔE<sub>pp</sub>`, `= ${r3(dEc)} + ${r3(dEp)}`, `= ${c(fmt(+dEm.toPrecision(2)) + ' J')}`, `> ${EM} a diminué : il y a des frottements, ${WFR} = ${fmt(+dEm.toPrecision(2))} J.`]) }] },
+        diag: () => `${DEM} = ΔE<sub>c</sub> + ΔE<sub>pp</sub>.`, solution: demo([`${DEM} = ΔE<sub>c</sub> + ΔE<sub>pp</sub>`, `= ${r3(dEc)} + ${r3(dEp)}`, `= ${c(cs(dEm, 2) + ' J')}`, `> ${EM} a diminué : il y a des frottements, ${WFR} = ${cs(dEm, 2)} J.`]) }] },
   ]);
   return carte;
 }
@@ -78,11 +78,11 @@ function etape2(c_) {
       ${demo([`${DEM} = ΔE<sub>c</sub> &nbsp; (${EPP} ne change pas)`, '= 0 − ½ × 0,200 × 4,0<sup>2</sup>', '= −1,6 J', `f = ${fr('−' + DEM, 'd')} = ${fr('1,6', '5,0')} = ${c('0,32 N')}`])}`)}`);
   const m = hasard([0.5, 1.0]), h = hasard([2.0, 3.0]), v = hasard([5.0, 6.0]), L = hasard([4.0, 5.0]), dEm = .5 * m * v * v - m * 9.81 * h, f = -dEm / L;
   c_.aToi(carte, [
-    { titre: 'Une glissade', enonce: `<p>Un bloc de ${fmt(m)} kg part sans vitesse du haut d'une pente de ${fmt(L)} m de long et ${fmt(h)} m de dénivelé ; il arrive en bas à ${fmt(v)} ${MS} (g = 9,81 ${G}).</p>`,
+    { titre: 'Une glissade', enonce: `<p>Un bloc de ${don(m)} kg part sans vitesse du haut d'une pente de ${don(L)} m de long et ${don(h)} m de dénivelé ; il arrive en bas à ${don(v)} ${MS} (g = 9,81 ${G}).</p>`,
       parties: [{ type: 'nombre', q: `a) Calcule ${DEM} (3 chiffres significatifs).`, label: `${DEM} =`, valeur: dEm, rel: .01, unite: 'J' + CALC,
-        diag: x => (proche(x, -dEm, .02) ? 'Final (en bas) moins initial (en haut).' : 'ΔE<sub>m</sub> = ΔE<sub>c</sub> + ΔE<sub>pp</sub> = ½ m v² − m g h.'), solution: calc(`${DEM} = ½ × ${fmt(m)} × ${fmt(v)}<sup>2</sup> − ${fmt(m)} × 9,81 × ${fmt(h)} = ${c(r3(dEm) + ' J')}`) },
+        diag: x => (proche(x, -dEm, .02) ? 'Final (en bas) moins initial (en haut).' : 'ΔE<sub>m</sub> = ΔE<sub>c</sub> + ΔE<sub>pp</sub> = ½ m v² − m g h.'), solution: calc(`${DEM} = ½ × ${don(m)} × ${don(v)}<sup>2</sup> − ${don(m)} × 9,81 × ${don(h)} = ${c(r3(dEm) + ' J')}`) },
       { type: 'nombre', q: 'b) En déduis la force de frottement, constante (3 chiffres significatifs).', label: 'f =', valeur: f, rel: .01, unite: 'N' + CALC, signe: false,
-        diag: x => (proche(x, -dEm / h, .02) ? 'La distance parcourue est la longueur de la pente, pas le dénivelé.' : 'f = −ΔE<sub>m</sub> / d.'), solution: calc(`f = −${DEM} / L = ${r3(-dEm)} / ${fmt(L)} = ${c(r3(f) + ' N')}`) }] },
+        diag: x => (proche(x, -dEm / h, .02) ? 'La distance parcourue est la longueur de la pente, pas le dénivelé.' : 'f = −ΔE<sub>m</sub> / d.'), solution: calc(`f = −${DEM} / L = ${r3(-dEm)} / ${don(L)} = ${c(r3(f) + ' N')}`) }] },
   ]);
   return carte;
 }

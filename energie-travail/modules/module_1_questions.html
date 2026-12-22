@@ -25,12 +25,12 @@
    verticale), signe du travail, conversions, travail du poids (montée,
    descente), W = ± |q|U (signe d'après le sens de la force), travail nul, chemin suivi.
    ============================================================ */
-const { o, fq, fmt, cs, sci, proche, hasard, entre, melanger, W, nomV, V, figTravail, demo } = ET;
+const { o, don, fq, fmt, cs, sci, proche, hasard, entre, melanger, W, nomV, V, figTravail, demo } = ET;
 const cosd = a => Math.cos(a * Math.PI / 180), sind = a => Math.sin(a * Math.PI / 180);
 const WF = W('F'), WP = W('P'), WE = `W<sub>AB</sub>(${V('F', 'él')})`, G = 'm·s<sup>−2</sup>';
 const nb = (q, label, valeur, unite, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, rel: .01, calc: true }, opts);
 const sc = (q, label, valeur, unite, opts) => Object.assign({ type: 'sci', q, label, valeur, unite, cs: 2, rel: .03, calc: true }, opts);
-const r3 = v => fmt(+v.toPrecision(3));
+const r3 = v => cs(v, 3);
 function diagW(F, AB, a) {
   const w = F * AB * cosd(a);
   return v => (proche(v, F * AB * Math.cos(a), .02) ? `Ta calculatrice est en <b>radians</b> (cos ${a} ≈ ${r3(Math.cos(a))} au lieu de cos ${a}° ≈ ${r3(cosd(a))}) : passe-la en <b>degrés</b>.`
@@ -41,13 +41,13 @@ function diagW(F, AB, a) {
 
 function calcul() {
   const F = entre(2, 9) * 10, AB = hasard([2.0, 3.5, 5.0, 8.0]), a = hasard([20, 35, 50, 70]), w = F * AB * cosd(a);
-  return { theme: 'Calculer un travail', enonce: `<p>Une force constante de ${F} N fait un angle α = ${a}° avec le déplacement AB = ${fmt(AB)} m.</p>${figTravail({ alpha: a, W: 300, H: 130 })}`,
-    parties: [nb(`Calcule ${WF} (3 chiffres significatifs).`, `${WF} =`, w, 'J', { diag: diagW(F, AB, a), solution: `<p>${WF} = ${F} × ${fmt(AB)} × cos ${a}° = ${r3(w)} J</p>` })] };
+  return { theme: 'Calculer un travail', enonce: `<p>Une force constante de ${F} N fait un angle α = ${a}° avec le déplacement AB = ${don(AB)} m.</p>${figTravail({ alpha: a, W: 300, H: 130 })}`,
+    parties: [nb(`Calcule ${WF} (3 chiffres significatifs).`, `${WF} =`, w, 'J', { diag: diagW(F, AB, a), solution: `<p>${WF} = ${F} × ${don(AB)} × cos ${a}° = ${r3(w)} J</p>` })] };
 }
 function resistant() {
   const F = hasard([15, 40, 120]), AB = hasard([1.5, 2.0, 6.0]), a = hasard([50, 75, 110, 135, 160]), w = F * AB * cosd(a), mot = a < 90;
-  return { theme: 'Valeur et signe du travail', enonce: `<p>F = ${F} N, AB = ${fmt(AB)} m, α = ${a}°.</p>`,
-    parties: [nb(`a) Calcule ${WF} (3 chiffres significatifs).`, `${WF} =`, w, 'J', { diag: diagW(F, AB, a), solution: `<p>${WF} = ${F} × ${fmt(AB)} × cos ${a}° = ${r3(w)} J</p>` }),
+  return { theme: 'Valeur et signe du travail', enonce: `<p>F = ${F} N, AB = ${don(AB)} m, α = ${a}°.</p>`,
+    parties: [nb(`a) Calcule ${WF} (3 chiffres significatifs).`, `${WF} =`, w, 'J', { diag: diagW(F, AB, a), solution: `<p>${WF} = ${F} × ${don(AB)} × cos ${a}° = ${r3(w)} J</p>` }),
       fq.choix('b) Ce travail est :', [o('m', 'moteur'), o('r', 'résistant'), o('n', 'nul')], mot ? 'm' : 'r', { melanger: false, indice: 'Regarde le signe de cos α : moteur si W > 0, résistant si W < 0.',
         solution: mot ? '<p>W > 0 : travail moteur, la force favorise le déplacement.</p>' : '<p>W < 0 : travail résistant, la force ne favorise pas le déplacement.</p>' })] };
 }
@@ -58,16 +58,16 @@ function signe() {
 }
 function verticale() {
   const F = hasard([30, 50, 80]), AB = hasard([2.0, 4.0, 10]), b = hasard([20, 30, 40]), a = 90 - b, w = F * AB * cosd(a);
-  return { theme: 'Repérer l\'angle', enonce: `<p>On tire une caisse sur un sol horizontal, de A à B (AB = ${fmt(AB)} m), avec une corde qui fait un angle de ${b}° avec la <b>verticale</b> ; la tension de la corde vaut F = ${F} N.</p>`,
+  return { theme: 'Repérer l\'angle', enonce: `<p>On tire une caisse sur un sol horizontal, de A à B (AB = ${don(AB)} m), avec une corde qui fait un angle de ${b}° avec la <b>verticale</b> ; la tension de la corde vaut F = ${F} N.</p>`,
     parties: [fq.choix('a) Quel angle α faut-il utiliser dans la formule du travail ?', [o('ok', `α = ${a}°`), o('b', `α = ${b}°`), o('c', `α = ${180 - b}°`)], 'ok',
       { indices: { b: 'Cet angle est mesuré par rapport à la verticale : α se mesure par rapport au déplacement (horizontal).', c: 'La corde tire vers l\'avant et vers le haut : α est aigu.' }, solution: `<p>Le déplacement est horizontal : α = 90° − ${b}° = ${a}°.</p>` }),
-      nb(`b) Calcule ${WF} (3 chiffres significatifs).`, `${WF} =`, w, 'J', { diag: v => (proche(v, F * AB * cosd(b), .02) ? 'Tu as utilisé l\'angle avec la verticale.' : diagW(F, AB, a)(v)), solution: `<p>${WF} = ${F} × ${fmt(AB)} × cos ${a}° = ${r3(w)} J</p>` })] };
+      nb(`b) Calcule ${WF} (3 chiffres significatifs).`, `${WF} =`, w, 'J', { diag: v => (proche(v, F * AB * cosd(b), .02) ? 'Tu as utilisé l\'angle avec la verticale.' : diagW(F, AB, a)(v)), solution: `<p>${WF} = ${F} × ${don(AB)} × cos ${a}° = ${r3(w)} J</p>` })] };
 }
 function conversion() {
   const F = hasard([20, 60, 150]), d = hasard([1.2, 2.5, 4.0]), a = hasard([10, 25, 30]), w = F * 1e3 * d * 1e3 * cosd(a);
-  return { theme: 'Avec des conversions', enonce: `<p>Un câble tire une péniche sur ${fmt(d)} km avec une force de ${F} kN qui fait un angle de ${a}° avec le déplacement.</p>`,
+  return { theme: 'Avec des conversions', enonce: `<p>Un câble tire une péniche sur ${don(d)} km avec une force de ${F} kN qui fait un angle de ${a}° avec le déplacement.</p>`,
     parties: [sc(`Calcule ${WF}.`, `${WF} =`, w, 'J', { diag: v => (proche(v, w / 1e3, .05) || proche(v, w / 1e6, .05) ? 'Convertis : 1 kN = 10<sup>3</sup> N et 1 km = 10<sup>3</sup> m.' : proche(v, F * d * 1e6 * Math.cos(a), .05) ? 'Calculatrice en radians : passe-la en degrés.' : `${WF} = F × AB × cos α.`),
-      solution: `<p>${WF} = ${F} × 10<sup>3</sup> × ${fmt(d)} × 10<sup>3</sup> × cos ${a}° = ${sci(w, 2)} J</p>` })] };
+      solution: `<p>${WF} = ${F} × 10<sup>3</sup> × ${don(d)} × 10<sup>3</sup> × cos ${a}° = ${sci(w, 2)} J</p>` })] };
 }
 function poidsDescente() {
   const m = hasard([60, 75, 90]), zA = hasard([2100, 1850, 1620]), dz = hasard([150, 240, 320]), w = m * 9.81 * dz;
@@ -77,9 +77,9 @@ function poidsDescente() {
 }
 function poidsMontee() {
   const m = hasard([0.5, 1.2, 2.0]), h = hasard([1.5, 2.4, 5.0]), w = -m * 9.81 * h;
-  return { theme: 'Travail du poids, montée', enonce: `<p>On monte un objet de ${fmt(m)} kg sur une étagère située ${fmt(h)} m plus haut, en le faisant passer par un chemin quelconque ; g = 9,81 ${G}.</p>`,
-    parties: [nb(`Calcule ${WP} (3 chiffres significatifs, avec son signe).`, `${WP} =`, w, 'J', { diag: v => (proche(v, -w, .02) ? 'L\'objet <b>monte</b> : h, altitude descendue, est <b>négative</b> ; le travail est résistant.' : `${WP} = m g h, avec h = −${fmt(h)} m.`),
-      solution: `<p>${WP} = m g h = ${fmt(m)} × 9,81 × (−${fmt(h)}) = ${r3(w)} J : travail résistant, quel que soit le chemin.</p>` })] };
+  return { theme: 'Travail du poids, montée', enonce: `<p>On monte un objet de ${don(m)} kg sur une étagère située ${don(h)} m plus haut, en le faisant passer par un chemin quelconque ; g = 9,81 ${G}.</p>`,
+    parties: [nb(`Calcule ${WP} (3 chiffres significatifs, avec son signe).`, `${WP} =`, w, 'J', { diag: v => (proche(v, -w, .02) ? 'L\'objet <b>monte</b> : h, altitude descendue, est <b>négative</b> ; le travail est résistant.' : `${WP} = m g h, avec h = −${don(h)} m.`),
+      solution: `<p>${WP} = m g h = ${don(m)} × 9,81 × (−${don(h)}) = ${r3(w)} J : travail résistant, quel que soit le chemin.</p>` })] };
 }
 function electrique() {
   const U = hasard([500, 1200, 4000]), q = hasard([1, 2]), w = q * 1.6e-19 * U;

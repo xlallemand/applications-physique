@@ -29,11 +29,11 @@
         frottement, vitesse après une chute avec vitesse initiale,
         tension nécessaire
    ============================================================ */
-const { o, fq, fmt, cs, sci, proche, fr, rac, demo, hasard, W, V, nomV, MS, E_CH, M_P, M_E, schemaMvt, partieDonnees, partieAngles, partieTravauxPente, partieEquation } = ET;
+const { o, don, fq, fmt, cs, sci, proche, fr, rac, demo, hasard, W, V, nomV, MS, E_CH, M_P, M_E, schemaMvt, partieDonnees, partieAngles, partieTravauxPente, partieEquation } = ET;
 const G = 'm·s<sup>−2</sup>', g = 9.81, EC = 'E<sub>c</sub>', DEC = 'Δ<sub>AB</sub>E<sub>c</sub>';
 const nb = (q, label, valeur, unite, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, rel: .01, calc: true, signe: false }, opts);
 const sc = (q, label, valeur, unite, opts) => Object.assign({ type: 'sci', q, label, valeur, unite, cs: 2, rel: .03, calc: true }, opts);
-const r3 = v => fmt(+v.toPrecision(3));
+const r3 = v => cs(v, 3);
 const vA = 'v<sub>A</sub>', vB = 'v<sub>B</sub>', v2 = x => `${x}<sup>2</sup>`;
 
 /* ---------- 1-2. Énergie cinétique et sa variation ---------- */
@@ -45,9 +45,9 @@ function energie() {
 }
 function variation() {
   const m = hasard([2.0, 5.0, 0.4]), accelere = Math.random() < .5, [va, vb] = accelere ? [hasard([2, 4]), hasard([7, 9])] : [hasard([10, 12]), hasard([4, 6])], d = .5 * m * (vb * vb - va * va);
-  return { theme: 'Variation d\'énergie cinétique', enonce: `<p>Un objet de ${fmt(m)} kg passe de ${vA} = ${va} ${MS} à ${vB} = ${vb} ${MS}.</p>`,
+  return { theme: 'Variation d\'énergie cinétique', enonce: `<p>Un objet de ${don(m)} kg passe de ${vA} = ${don(va)} ${MS} à ${vB} = ${don(vb)} ${MS}.</p>`,
     parties: [nb(`a) Calcule ${DEC}.`, `${DEC} =`, d, 'J', { signe: true, rel: .005, diag: x => (proche(x, -d) ? 'Δ = final (B) − initial (A).' : 'E<sub>c</sub>(B) − E<sub>c</sub>(A), en calculant chaque énergie.'),
-      solution: demo([`${DEC} = ½ m ${v2(vB)} − ½ m ${v2(vA)}`, `= ½ × ${fmt(m)} × ${vb}<sup>2</sup> − ½ × ${fmt(m)} × ${va}<sup>2</sup>`, `= ${fmt(d)} J`]) }),
+      solution: demo([`${DEC} = ½ m ${v2(vB)} − ½ m ${v2(vA)}`, `= ½ × ${don(m)} × ${don(vb)}<sup>2</sup> − ½ × ${don(m)} × ${don(va)}<sup>2</sup>`, `= ${r3(d)} J`]) }),
       fq.choix('b) La somme des travaux des forces est :', [o('p', 'positive'), o('n', 'négative'), o('0', 'nulle')], accelere ? 'p' : 'n', { melanger: false, indice: `D'après le théorème, ΣW = ${DEC}.`, solution: accelere ? '<p>ΣW = ΔE<sub>c</sub> > 0 : les forces ont accéléré l\'objet.</p>' : '<p>ΣW = ΔE<sub>c</sub> < 0 : les forces ont freiné l\'objet.</p>' })] };
 }
 
@@ -62,19 +62,19 @@ function theoreme() {
 function chuteDetail() {
   const m = hasard([0.20, 0.50]), h = hasard([5.0, 12, 20]), v = Math.sqrt(2 * g * h);
   const S = { sens: 'bas', objet: 'balle', forces: ['P'], d: 'h' };
-  return { theme: 'Méthode : vitesse après une chute', enonce: `<p>Une balle de ${fmt(m * 1000)} g est lâchée sans vitesse d'une hauteur de ${fmt(h)} m (g = 9,81 ${G}, air négligé). On cherche sa vitesse en arrivant au sol.</p>`,
-    parties: [partieDonnees(S, { m: fmt(m * 1000) + ' g', vA: '0 ' + MS, vB: '?', d: fmt(h) + ' m' }), partieAngles(S), partieEquation(S),
+  return { theme: 'Méthode : vitesse après une chute', enonce: `<p>Une balle de ${fmt(m * 1000)} g est lâchée sans vitesse d'une hauteur de ${don(h)} m (g = 9,81 ${G}, air négligé). On cherche sa vitesse en arrivant au sol.</p>`,
+    parties: [partieDonnees(S, { m: fmt(m * 1000) + ' g', vA: '0 ' + MS, vB: '?', d: don(h) + ' m' }), partieAngles(S), partieEquation(S),
       nb(`Isole ${vB} (avec ${vA} = 0) et calcule-la (3 chiffres significatifs).`, `${vB} =`, v, MS, {
         diag: x => (proche(x, v * v, .02) ? 'Prends la racine carrée.' : proche(x, Math.sqrt(g * h), .02) ? `${v2(vB)} = 2 g h : n'oublie pas le 2.` : `½ m ${v2(vB)} = m g h.`),
-        solution: demo([`½ m ${v2(vB)} − 0 = m g h`, `⟺ ${vB} = ${rac('2 g h')}`, `= ${rac(`2 × 9,81 × ${fmt(h)}`)}`, `= ${r3(v)} ${MS}`]) })] };
+        solution: demo([`½ m ${v2(vB)} − 0 = m g h`, `⟺ ${vB} = ${rac('2 g h')}`, `= ${rac(`2 × 9,81 × ${don(h)}`)}`, `= ${r3(v)} ${MS}`]) })] };
 }
 function arretDetail() {
   const m = hasard([0.17, 0.40, 2.0]), v = hasard([3.0, 5.0, 8.0]), f = hasard([0.20, 0.50, 1.5]), d = m * v * v / (2 * f);
   const S = { sens: 'droite', objet: 'pierre', forces: ['P', 'RN', 'f'], d: 'AB' };
-  return { theme: 'Méthode : distance d\'arrêt', enonce: `<p>Un palet de ${fmt(m * 1000)} g glisse sur un sol horizontal, lancé à ${fmt(v)} ${MS}, jusqu'à l'arrêt ; les frottements valent f = ${fmt(f)} N. On cherche la distance parcourue.</p>`,
-    parties: [partieDonnees(S, { m: fmt(m * 1000) + ' g', vA: fmt(v) + ' ' + MS, vB: '0 ' + MS, d: '?', f: fmt(f) + ' N' }), partieAngles(S), partieEquation(S),
+  return { theme: 'Méthode : distance d\'arrêt', enonce: `<p>Un palet de ${fmt(m * 1000)} g glisse sur un sol horizontal, lancé à ${don(v)} ${MS}, jusqu'à l'arrêt ; les frottements valent f = ${don(f)} N. On cherche la distance parcourue.</p>`,
+    parties: [partieDonnees(S, { m: fmt(m * 1000) + ' g', vA: don(v) + ' ' + MS, vB: '0 ' + MS, d: '?', f: don(f) + ' N' }), partieAngles(S), partieEquation(S),
       nb('Isole AB et calcule-la (3 chiffres significatifs).', 'AB =', d, 'm', { diag: x => (proche(x, 2 * d, .02) ? 'AB = m v<sub>A</sub>² / (2 f) : n\'oublie pas le 2.' : proche(x, d * 1000, .02) ? 'La masse en kg.' : '0 − ½ m v<sub>A</sub>² = −f × AB.'),
-        solution: demo([`0 − ½ m ${v2(vA)} = −f × AB`, `⟺ AB = ${fr(`m ${v2(vA)}`, '2 f')}`, `= ${fr(`${fmt(m)} × ${fmt(v)}<sup>2</sup>`, `2 × ${fmt(f)}`)}`, `= ${r3(d)} m`]) })] };
+        solution: demo([`0 − ½ m ${v2(vA)} = −f × AB`, `⟺ AB = ${fr(`m ${v2(vA)}`, '2 f')}`, `= ${fr(`${don(m)} × ${don(v)}<sup>2</sup>`, `2 × ${don(f)}`)}`, `= ${r3(d)} m`]) })] };
 }
 function sortieDetail() {
   const p = hasard([['un proton', M_P, '1,67 × 10<sup>−27</sup>', 'p'], ['un électron', M_E, '9,11 × 10<sup>−31</sup>', 'e']]), U = hasard([100, 1000, 5000]), v = Math.sqrt(2 * E_CH * U / p[1]);
@@ -104,28 +104,28 @@ function pente() {
 /* ---------- 8-10. Résultat demandé directement ---------- */
 function hauteur() {
   const v = hasard([6.0, 9.0, 15]), h = v * v / (2 * g);
-  return { theme: 'Hauteur atteinte', parties: [nb(`Une balle est lancée verticalement vers le haut à ${fmt(v)} ${MS} (g = 9,81 ${G}, air négligé). Quelle hauteur gagne-t-elle ? (3 chiffres significatifs)`, 'h =', h, 'm',
+  return { theme: 'Hauteur atteinte', parties: [nb(`Une balle est lancée verticalement vers le haut à ${don(v)} ${MS} (g = 9,81 ${G}, air négligé). Quelle hauteur gagne-t-elle ? (3 chiffres significatifs)`, 'h =', h, 'm',
     { diag: x => (proche(x, v * v / g, .02) ? 'h = v<sub>A</sub>² / (2 g).' : proche(x, v / (2 * g), .02) ? 'La vitesse est au carré.' : 'Au sommet, v<sub>B</sub> = 0 : 0 − ½ m v<sub>A</sub>² = −m g h.'),
-      solution: demo([`> Poids seul, sens contraire du déplacement : ${DEC} = W<sub>AB</sub>(${V('P')}) = −m g h, avec ${vB} = 0 au sommet :`, `0 − ½ m ${v2(vA)} = −m g h`, `⟺ h = ${fr(v2(vA), '2 g')}`, `= ${fr(fmt(v) + '<sup>2</sup>', '2 × 9,81')}`, `= ${r3(h)} m`]) })] };
+      solution: demo([`> Poids seul, sens contraire du déplacement : ${DEC} = W<sub>AB</sub>(${V('P')}) = −m g h, avec ${vB} = 0 au sommet :`, `0 − ½ m ${v2(vA)} = −m g h`, `⟺ h = ${fr(v2(vA), '2 g')}`, `= ${fr(don(v) + '<sup>2</sup>', '2 × 9,81')}`, `= ${r3(h)} m`]) })] };
 }
 function frottement() {
   const m = hasard([18, 20]), v = hasard([1.5, 2.0]), d = hasard([25, 30]), f = m * v * v / (2 * d);
-  return { theme: 'Force de frottement', enonce: `<p>Une pierre de curling de ${m} kg, lancée à ${fmt(v)} ${MS}, s'arrête après ${d} m.</p>`,
+  return { theme: 'Force de frottement', enonce: `<p>Une pierre de curling de ${m} kg, lancée à ${don(v)} ${MS}, s'arrête après ${d} m.</p>`,
     parties: [nb('Calcule la valeur de la force de frottement, supposée constante (3 chiffres significatifs).', 'f =', f, 'N', { diag: x => (proche(x, 2 * f, .02) ? 'f = m v<sub>A</sub>² / (2 AB).' : 'D\'après le théorème : 0 − ½ m v<sub>A</sub>² = −f × AB.'),
-      solution: demo([`> Poids et réaction ⊥ au déplacement (travail nul), frottements à 180° :`, `0 − ½ m ${v2(vA)} = −f × AB`, `⟺ f = ${fr(`m ${v2(vA)}`, '2 AB')}`, `= ${fr(`${m} × ${fmt(v)}<sup>2</sup>`, `2 × ${d}`)}`, `= ${r3(f)} N`]) })] };
+      solution: demo([`> Poids et réaction ⊥ au déplacement (travail nul), frottements à 180° :`, `0 − ½ m ${v2(vA)} = −f × AB`, `⟺ f = ${fr(`m ${v2(vA)}`, '2 AB')}`, `= ${fr(`${m} × ${don(v)}<sup>2</sup>`, `2 × ${d}`)}`, `= ${r3(f)} N`]) })] };
 }
 function chute() {
   const h = hasard([5.0, 12, 20]), va = hasard([3.0, 4.0, 6.0]), v = Math.sqrt(va * va + 2 * g * h);
-  return { theme: 'Vitesse après une chute', enonce: `<p>Une pierre lancée vers le bas à ${fmt(va)} ${MS} tombe de ${fmt(h)} m (g = 9,81 ${G}, air négligé).</p>`,
+  return { theme: 'Vitesse après une chute', enonce: `<p>Une pierre lancée vers le bas à ${don(va)} ${MS} tombe de ${don(h)} m (g = 9,81 ${G}, air négligé).</p>`,
     parties: [nb('Calcule sa vitesse en arrivant en bas (3 chiffres significatifs).', `${vB} =`, v, MS, {
       diag: x => (proche(x, Math.sqrt(2 * g * h), .02) ? 'N\'oublie pas E<sub>c</sub>(A) : ½ m v<sub>B</sub>² − ½ m v<sub>A</sub>² = m g h.' : proche(x, v * v, .02) ? 'Prends la racine carrée.' : proche(x, Math.sqrt(va * va + g * h), .02) ? 'v<sub>B</sub>² = v<sub>A</sub>² + 2 g h.' : 'D\'après le théorème : ½ m v<sub>B</sub>² − ½ m v<sub>A</sub>² = m g h.'),
-      solution: demo([`½ m ${v2(vB)} − ½ m ${v2(vA)} = m g h`, `⟺ ${v2(vB)} = ${v2(vA)} + 2 g h`, `⟺ ${vB} = ${rac(`${v2(vA)} + 2 g h`)}`, `= ${rac(`${fmt(va)}<sup>2</sup> + 2 × 9,81 × ${fmt(h)}`)}`, `= ${r3(v)} ${MS}`]) })] };
+      solution: demo([`½ m ${v2(vB)} − ½ m ${v2(vA)} = m g h`, `⟺ ${v2(vB)} = ${v2(vA)} + 2 g h`, `⟺ ${vB} = ${rac(`${v2(vA)} + 2 g h`)}`, `= ${rac(`${don(va)}<sup>2</sup> + 2 × 9,81 × ${don(h)}`)}`, `= ${r3(v)} ${MS}`]) })] };
 }
 function tension() {
   const v = hasard([1.0e6, 2.0e6, 5.0e6]), U = M_P * v * v / (2 * E_CH);
-  return { theme: 'Tension nécessaire', parties: [sc(`Quelle tension faut-il pour accélérer un proton (m<sub>p</sub> = 1,67 × 10<sup>−27</sup> kg, e = 1,60 × 10<sup>−19</sup> C) du repos jusqu'à ${sci(v, 1)} ${MS} ?`, 'U =', U, 'V',
+  return { theme: 'Tension nécessaire', parties: [sc(`Quelle tension faut-il pour accélérer un proton (m<sub>p</sub> = 1,67 × 10<sup>−27</sup> kg, e = 1,60 × 10<sup>−19</sup> C) du repos jusqu'à ${sci(v, 2)} ${MS} ?`, 'U =', U, 'V',
     { diag: x => (proche(x, 2 * U, .05) ? 'U = m v² / (2e).' : '½ m v<sub>B</sub>² = e U : isole U.'),
-      solution: demo([`½ m ${v2(vB)} − 0 = e U`, `⟺ U = ${fr(`m ${v2(vB)}`, '2 e')}`, `= ${fr(`1,67 × 10<sup>−27</sup> × (${sci(v, 1)})<sup>2</sup>`, '2 × 1,60 × 10<sup>−19</sup>')}`, `= ${sci(U, 2)} V`]) })] };
+      solution: demo([`½ m ${v2(vB)} − 0 = e U`, `⟺ U = ${fr(`m ${v2(vB)}`, '2 e')}`, `= ${fr(`1,67 × 10<sup>−27</sup> × (${sci(v, 2)})<sup>2</sup>`, '2 × 1,60 × 10<sup>−19</sup>')}`, `= ${sci(U, 2)} V`]) })] };
 }
 
 ET.serie({
