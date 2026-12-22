@@ -25,7 +25,8 @@ window.SUIVI = {
    "dossier": "energie-travail",
    "titre": "Énergie et travail",
    "groupe": "Terminale spécialité",
-   "etape": "a-auditer"
+   "etape": "audit-en-cours",
+   "prefixe": "ET"
   },
   {
    "dossier": "satellites-planetes",
