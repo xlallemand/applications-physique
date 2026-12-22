@@ -56,14 +56,14 @@ function etape1(c) {
       ${triangle()}
       <div class="cle"><p class="crs-formule">${V('v', '0')} ${col('v<sub>0x</sub> = v<sub>0</sub> cos α', 'v<sub>0y</sub> = v<sub>0</sub> sin α')}</p></div>
     </div>
-    ${exemple(`<p class="crs-calc">v<sub>0</sub> = 5,0 ${MS}, α = 40° : v<sub>0x</sub> = 5,0 × cos 40° = <span class="c">3,8 ${MS}</span> ; v<sub>0y</sub> = 5,0 × sin 40° = <span class="c">3,2 ${MS}</span></p>
+    ${exemple(`<p>v<sub>0</sub> = 5,0 ${MS}, α = 40° :</p>${CU.demo([`v<sub>0x</sub> = 5,0 × cos 40° = <span class="c">3,8 ${MS}</span>`, `v<sub>0y</sub> = 5,0 × sin 40° = <span class="c">3,2 ${MS}</span>`])}
       <p>Calculatrice en mode <b>degrés</b>.</p>`)}`);
   const v0 = hasard([8.0, 10, 12, 15, 20]), al = hasard([25, 30, 50, 60, 70]), vx = v0 * Math.cos(rad(al)), vy = v0 * Math.sin(rad(al));
   c.aToi(carte, [
     { titre: 'Projeter', enonce: `<p>Un ballon est lancé à v<sub>0</sub> = ${don(v0, 3)} ${MS}, avec un angle α = ${al},0° au-dessus de l'horizontale.</p>`,
       parties: [{ type: 'champs', ligne: true, q: 'Coordonnées de ' + V('v', '0') + ' (3 chiffres significatifs) :', champs: [{ label: 'v<sub>0x</sub> =', valeur: vx, rel: .01, unite: MS + CALC }, { label: 'v<sub>0y</sub> =', valeur: vy, rel: .01, unite: MS + CALC }],
         diag: v => (Math.abs(v[0] - vy) < .02 * vy && Math.abs(v[1] - vx) < .02 * vx ? 'Coordonnées échangées : sur l\'axe horizontal, côté adjacent à α, c\'est le cosinus.' : Math.abs(v[0] - v0 * Math.cos(al)) < .05 * v0 ? 'Ta calculatrice est en radians : passe-la en degrés.' : 'v<sub>0x</sub> = v<sub>0</sub> cos α et v<sub>0y</sub> = v<sub>0</sub> sin α.'),
-        solution: `<p>v<sub>0x</sub> = ${don(v0, 3)} × cos ${al},0° = ${cs(vx, 3)} ${MS} ; v<sub>0y</sub> = ${don(v0, 3)} × sin ${al},0° = ${cs(vy, 3)} ${MS}</p>` }] },
+        solution: `${CU.demo(`v<sub>0x</sub> = ${don(v0, 3)} × cos ${al},0° = ${cs(vx, 3)} ${MS} ; v<sub>0y</sub> = ${don(v0, 3)} × sin ${al},0° = ${cs(vy, 3)} ${MS}`)}` }] },
     { titre: 'Cas particuliers', parties: [{ type: 'choix', q: 'Si α = 0° (lancer horizontal), que valent les coordonnées de ' + V('v', '0') + ' ?', colonne: false,
       options: [o('ok', col('v<sub>0</sub>', '0')), o('inv', col('0', 'v<sub>0</sub>')), o('z', col('0', '0'))], bonne: 'ok',
       indices: { inv: 'cos 0° = 1 et sin 0° = 0.', z: 'La balle est lancée : v<sub>0</sub> n\'est pas nulle.' }, solution: '<p>cos 0° = 1, sin 0° = 0 : on retrouve le lancer horizontal.</p>' }] },
@@ -84,7 +84,7 @@ function etape2(c) {
       ${etapeM(5, 'Position', integ('p', ['x(t) = (v<sub>0</sub> cos α) t + C<sub>3</sub>', `y(t) = −${fr('1', '2')} g ${t2} + (v<sub>0</sub> sin α) t + C<sub>4</sub>`], ['C<sub>3</sub> = x(0) = 0', 'C<sub>4</sub> = y(0) = h'], ['x(t) = (v<sub>0</sub> cos α) t', `y(t) = −${fr('1', '2')} g ${t2} + (v<sub>0</sub> sin α) t + h`]))}
       <div class="cle"><p>Seules les <b>conditions initiales</b> ont changé par rapport au lancer horizontal : la méthode est exactement la même.</p></div>
     </div>
-    ${exemple(`<p>v<sub>0</sub> = 5,0 ${MS}, α = 40°, h = 2,0 m : v<sub>0</sub> cos α = 3,83 ${MS} et v<sub>0</sub> sin α = 3,21 ${MS}, donc x(t) = 3,83 t ; y(t) = −4,905 ${t2} + 3,21 t + 2,0.</p>`)}`);
+    ${exemple(`<p>v<sub>0</sub> = 5,0 ${MS}, α = 40°, h = 2,0 m :</p>${CU.demo([`v<sub>0</sub> cos α = 5,0 × cos 40° = 3,83 ${MS}`, `v<sub>0</sub> sin α = 5,0 × sin 40° = 3,21 ${MS}`, `<span class="c">x(t) = 3,83 t</span>`, `<span class="c">y(t) = −4,905 ${t2} + 3,21 t + 2,0</span>`])}`)}`);
   const v0 = hasard([10, 12, 15]), al = hasard([30, 45, 60]), h = hasard([0, 1.5, 2.0]);
   const vy = v0 * Math.sin(rad(al));
   c.aToi(carte, [
@@ -105,12 +105,10 @@ function etape3(c) {
   const carte = c.carte('3. Équation de la trajectoire');
   c.ajouter(carte, `<div class="cours-bloc">
       <p>Comme pour le lancer horizontal, on <b>élimine t</b> entre x(t) et y(t) :</p>
-      <p class="crs-calc">x = (v<sub>0</sub> cos α) t ⟺ t = ${fr('x', 'v<sub>0</sub> cos α')}, que l'on remplace dans y(t) :</p>
-      <p class="crs-calc">y = −${fr('1', '2')} g ${fr('x<sup>2</sup>', '(v<sub>0</sub> cos α)<sup>2</sup>')} + v<sub>0</sub> sin α × ${fr('x', 'v<sub>0</sub> cos α')} + h &nbsp; et &nbsp; ${fr('sin α', 'cos α')} = tan α</p>
-      <p class="crs-calc">y = −${fr('g', '2 (v<sub>0</sub> cos α)<sup>2</sup>')} x<sup>2</sup> + (tan α) x + h</p>
+      ${CU.demo([`x = (v<sub>0</sub> cos α) t ⟺ t = ${fr('x', 'v<sub>0</sub> cos α')}`, `> On remplace t dans y(t) :`, `y = −${fr('1', '2')} g ${fr('x<sup>2</sup>', '(v<sub>0</sub> cos α)<sup>2</sup>')} + v<sub>0</sub> sin α × ${fr('x', 'v<sub>0</sub> cos α')} + h`, `> ${fr('sin α', 'cos α')} = tan α, donc :`, `<span class="c">y = −${fr('g', '2 (v<sub>0</sub> cos α)<sup>2</sup>')} x<sup>2</sup> + (tan α) x + h</span>`])}
       <div class="cle"><p>C'est l'équation d'une <b>parabole</b> (tournée vers le bas). Ce qu'il faut savoir refaire : isoler t dans x(t), puis le remplacer dans y(t).</p></div>
     </div>
-    ${exemple(`<p>v<sub>0</sub> = 5,0 ${MS}, α = 40°, h = 2,0 m : y = −${fr('9,81', '2 × (5,0 × cos 40°)<sup>2</sup>')} x<sup>2</sup> + (tan 40°) x + 2,0, soit <span class="c">y = −0,334 x<sup>2</sup> + 0,839 x + 2,0</span>.</p>`)}`);
+    ${exemple(`<p>v<sub>0</sub> = 5,0 ${MS}, α = 40°, h = 2,0 m :</p>${CU.demo([`y = −${fr('9,81', '2 × (5,0 × cos 40°)<sup>2</sup>')} x<sup>2</sup> + (tan 40°) x + 2,0 = <span class="c">−0,334 x<sup>2</sup> + 0,839 x + 2,0</span>`])}`)}`);
   c.aToi(carte, [
     { titre: 'Repérer l\'erreur', parties: [{ type: 'choix', q: 'Un élève écrit y = −g x<sup>2</sup> / (2 v<sub>0</sub><sup>2</sup>) + (tan α) x + h. Quelle est son erreur ?', colonne: true,
       options: [o('ok', 'Il manque cos<sup>2</sup> α au dénominateur.'), o('tan', 'Il faut sin α à la place de tan α.'), o('h', 'Il ne faut pas de h.')], bonne: 'ok',

@@ -56,7 +56,7 @@ function etape1(c) {
       <div class="cle"><p><b class="cle-titre">Mouvement plan.</b> Sur le troisième axe (horizontal, perpendiculaire à ${V('v', '0')}), a<sub>z</sub> = 0, v<sub>z</sub>(0) = 0 et z(0) = 0 donnent z(t) = 0 : le mouvement reste dans le plan vertical défini par ${V('g')} et ${V('v', '0')}.</p></div>
     </div>
     ${exemple(`<p>v<sub>0</sub> = 5,0 ${MS}, h = 2,0 m : x(t) = 5,0 t et y(t) = −4,905 ${t2} + 2,0. À t = 0,20 s :</p>
-      <p class="crs-calc">x = 5,0 × 0,20 = <span class="c">1,0 m</span> ; y = −4,905 × 0,20<sup>2</sup> + 2,0 = <span class="c">1,8 m</span></p>`)}`);
+      ${CU.demo(`x = 5,0 × 0,20 = <span class="c">1,0 m</span> ; y = −4,905 × 0,20<sup>2</sup> + 2,0 = <span class="c">1,8 m</span>`)}`)}`);
   const v0 = hasard([3.0, 4.0, 6.0, 8.0]), t = hasard([0.1, 0.2, 0.3]);
   c.aToi(carte, [
     { titre: 'Conditions initiales', parties: [{ type: 'choix', q: `Balle lancée horizontalement à v<sub>0</sub> depuis la hauteur h (axe x dans le sens de ${V('v', '0')}, axe y vers le haut, origine au sol). Coordonnées de ${V('v')}(0) :`, colonne: false,
@@ -70,7 +70,7 @@ function etape1(c) {
     { titre: 'Une position', enonce: `<p>Balle lancée horizontalement à v<sub>0</sub> = ${don(v0)} ${MS} depuis h = 2,0 m.</p>`,
       parties: [{ type: 'champs', ligne: true, q: `Position à t = ${don(t)} s (2 chiffres significatifs) :`, champs: [{ label: 'x =', valeur: v0 * t, rel: .02, unite: 'm' }, { label: 'y =', valeur: 2 - G * t * t / 2, rel: .02, unite: 'm' + CALC }],
         diag: v => (Math.abs(v[1] - (2 - G * t * t)) < .02 ? 'y(t) = −½ g t² + h : il manque le ½.' : 'x = v<sub>0</sub> t et y = −½ g t² + h.'),
-        solution: `<p>x = ${don(v0)} × ${don(t)} = ${cs(v0 * t, 2)} m ; y = −4,905 × ${don(t)}<sup>2</sup> + 2,0 = ${cs(2 - G * t * t / 2, 2)} m</p>` }] },
+        solution: `${CU.demo(`x = ${don(v0)} × ${don(t)} = ${cs(v0 * t, 2)} m ; y = −4,905 × ${don(t)}<sup>2</sup> + 2,0 = ${cs(2 - G * t * t / 2, 2)} m`)}` }] },
   ]);
   return carte;
 }
@@ -81,13 +81,13 @@ function etape2(c) {
   const carte = c.carte('2. Trajectoire, durée de chute et distance');
   c.ajouter(carte, `<div class="cours-bloc">
       <p><b>Équation de la trajectoire</b> y(x) : on <b>élimine t</b> entre x(t) et y(t).</p>
-      <p class="crs-calc">x = v<sub>0</sub> t ⟺ t = ${fr('x', 'v<sub>0</sub>')}, que l'on remplace dans y(t) : y = −${fr('1', '2')} g ${fr('x<sup>2</sup>', 'v<sub>0</sub><sup>2</sup>')} + h = −${fr('g', '2v<sub>0</sub><sup>2</sup>')} x<sup>2</sup> + h</p>
+      ${CU.demo([`x = v<sub>0</sub> t ⟺ t = ${fr('x', 'v<sub>0</sub>')}`, `> On remplace t dans y(t) :`, `y = −${fr('1', '2')} g ${fr('x<sup>2</sup>', 'v<sub>0</sub><sup>2</sup>')} + h = −${fr('g', '2v<sub>0</sub><sup>2</sup>')} x<sup>2</sup> + h`])}
       <p>C'est l'équation d'une <b>parabole</b>.</p>
       ${etapeM(6, 'Traduire la question', `${trad('Point de chute C : la balle touche le sol (y = 0 sur le schéma)', 'y(t<sub>chute</sub>) = 0')}
-        <p class="crs-calc">−${fr('1', '2')} g t<sub>chute</sub><sup>2</sup> + h = 0 ⟺ t<sub>chute</sub> = ${rac(fr('2h', 'g'))}</p>
+        ${CU.demo(`−${fr('1', '2')} g t<sub>chute</sub><sup>2</sup> + h = 0 ⟺ t<sub>chute</sub> = ${rac(fr('2h', 'g'))}`)}
         ${trad('Distance d du point de chute : abscisse de C', 'd = x(t<sub>chute</sub>) = v<sub>0</sub> t<sub>chute</sub>')}`)}
     </div>
-    ${exemple(`<p class="crs-calc">v<sub>0</sub> = 5,0 ${MS}, h = 2,0 m : t<sub>chute</sub> = ${rac(fr('2 × 2,0', '9,81'))} = 0,64 s &nbsp;;&nbsp; d = 5,0 × 0,64 = <span class="c">3,2 m</span></p>`)}`);
+    ${exemple(`<p>v<sub>0</sub> = 5,0 ${MS}, h = 2,0 m :</p>${CU.demo([`t<sub>chute</sub> = ${rac(fr('2 × 2,0', '9,81'))} = 0,64 s`, `d = 5,0 × 0,64 = <span class="c">3,2 m</span>`])}`)}`);
   const v0 = hasard([3.0, 6.0, 8.0]), h = hasard([1.2, 5.0, 20]), tc = Math.sqrt(2 * h / G);
   c.aToi(carte, [
     { titre: 'Éliminer t', enonce: '<p class="er-consigne">Isole t dans x = v<sub>0</sub> t (glisse v<sub>0</sub> de l\'autre côté), puis « Vérifier l\'étape ».</p>',
@@ -95,9 +95,9 @@ function etape2(c) {
     { titre: 'La distance', enonce: `<p>Une bille est lancée horizontalement à v<sub>0</sub> = ${don(v0)} ${MS} depuis une hauteur h = ${don(h)} m.</p>`,
       parties: [{ type: 'nombre', q: 'Durée de la chute (2 chiffres significatifs) :', label: 't<sub>chute</sub> =', valeur: tc, rel: .02, unite: 's' + CALC, signe: false,
         diag: v => (Math.abs(v - Math.sqrt(h / G)) < .02 * tc ? 'Repars de y(t<sub>chute</sub>) = 0 : −½ g t² + h = 0 donne t² = 2h / g.' : aide6('le point de chute', 'le sol est à y = 0, donc y(t<sub>chute</sub>) = 0')),
-        solution: `<p class="crs-calc">y(t<sub>chute</sub>) = 0 ⟺ t<sub>chute</sub> = ${rac(fr(`2 × ${don(h)}`, '9,81'))} = ${cs(tc, 2)} s</p>` },
+        solution: `${CU.demo(`y(t<sub>chute</sub>) = 0 ⟺ t<sub>chute</sub> = ${rac(fr(`2 × ${don(h)}`, '9,81'))} = ${cs(tc, 2)} s`)}` },
       { type: 'nombre', q: 'Distance d du point de chute (2 chiffres significatifs) :', label: 'd =', valeur: v0 * tc, rel: .02, unite: 'm' + CALC, signe: false,
-        diag: () => aide6('le point de chute', 'd est son abscisse, d = x(t<sub>chute</sub>) = v<sub>0</sub> t<sub>chute</sub>'), solution: `<p>d = x(t<sub>chute</sub>) = ${don(v0)} × ${cs(tc, 2)} = ${cs(v0 * tc, 2)} m</p>` }] },
+        diag: () => aide6('le point de chute', 'd est son abscisse, d = x(t<sub>chute</sub>) = v<sub>0</sub> t<sub>chute</sub>'), solution: `${CU.demo(`d = x(t<sub>chute</sub>) = ${don(v0)} × ${cs(tc, 2)} = ${cs(v0 * tc, 2)} m`)}` }] },
   ]);
   return carte;
 }
@@ -122,7 +122,7 @@ function etape3(c) {
       options: Object.keys(lib).map(k => o(k, lib[k])), bonne: n[0], indice: 'x = v<sub>0</sub> t, y = −½ g t² + h, v<sub>x</sub> = v<sub>0</sub>, v<sub>y</sub> = −g t.',
       solution: `<p>${lib[n[0]]}.</p>` }] },
     { titre: 'Une pente', parties: [{ type: 'nombre', q: 'Que vaut le coefficient directeur de la droite v<sub>y</sub>(t) ?', label: 'coefficient =', valeur: -G, rel: .003, unite: MS2,
-      diag: v => (Math.abs(v - G) < .01 ? 'La droite descend : le coefficient est négatif.' : 'v<sub>y</sub>(t) = −g t.'), solution: `<p>v<sub>y</sub>(t) = −g t : coefficient directeur −g = −9,81 ${MS2}, c'est a<sub>y</sub>.</p>` }] },
+      diag: v => (Math.abs(v - G) < .01 ? 'La droite descend : le coefficient est négatif.' : 'v<sub>y</sub>(t) = −g t.'), solution: `${CU.demo([`v<sub>y</sub>(t) = −g t`, `> Coefficient directeur (c'est a<sub>y</sub>) :`, `−g = −9,81 ${MS2}`])}` }] },
   ]);
   return carte;
 }

@@ -45,7 +45,7 @@ function traduction() {
 function tension() {
   const p = hasard(PART), v = p[3] > 0 ? hasard([1.0e6, 4.0e6]) : hasard([1.0e7, 3.0e7]), U = p[1] * v * v / (2 * E_CH);
   return { theme: 'Tension nécessaire', parties: [sciP(`Quelle tension faut-il pour accélérer ${p[0]} (m = ${p[2]} kg) du repos jusqu'à ${sci(v, 2)} ${MS} ?`, 'U =', U, 'V',
-    { diag: x => (Math.abs(x / (2 * U) - 1) < .05 ? 'Il y a un 2 : v<sup>2</sup> = 2eU / m.' : 'La méthode donne v<sub>sortie</sub><sup>2</sup> = 2eU / m : isole U.'), solution: `<p>v<sup>2</sup> = 2eU / m ⟺ U = m v<sup>2</sup> / (2e) = ${sci(U, 2)} V</p>` })] };
+    { diag: x => (Math.abs(x / (2 * U) - 1) < .05 ? 'Il y a un 2 : v<sup>2</sup> = 2eU / m.' : 'La méthode donne v<sub>sortie</sub><sup>2</sup> = 2eU / m : isole U.'), solution: `${CU.demo([`v<sup>2</sup> = ${fr('2eU', 'm')} ⟺ U = ${fr('m v<sup>2</sup>', '2e')}`, `U = ${fr(`${p[2]} × (${sci(v, 2)})<sup>2</sup>`, '2 × 1,60 × 10<sup>−19</sup>')} = ${sci(U, 2)} V`])}` })] };
 }
 function largeur() {
   return { theme: 'Influence de la largeur', parties: [fq.choix('À tension égale, on remplace un condensateur de 2 cm de large par un condensateur de 10 cm. La vitesse de sortie d\'un proton :', [o('ok', 'est la même'), o('p', 'est 5 fois plus grande'), o('m', 'est 5 fois plus petite')], 'ok',
@@ -56,7 +56,7 @@ function etages() {
   return { theme: 'Nombre d\'étages', enonce: `<p>Accélérateur linéaire : chaque étage est soumis à U = ${don(U / 1000)} kV. Pour amener un proton, parti du repos, à ${sci(vise, 2)} ${MS}, il faudrait un seul condensateur de tension U<sub>tot</sub> = ${cs(Utot / 1000, 3)} kV.</p>`,
     parties: [fq.nombre('Nombre minimal d\'étages (n étages de tension U accélèrent comme un seul condensateur de tension n U) :', 'n =', n, '', { tol: 1e-9, signe: false, calc: true, dec: 0,
       diag: x => (Math.abs(x - Utot / U) < 1 && x < n ? 'Avec ce nombre, la vitesse n\'est pas tout à fait atteinte : arrondis à l\'entier supérieur.' : 'n U ≥ U<sub>tot</sub>, donc n ≥ U<sub>tot</sub> / U, arrondi à l\'entier supérieur.'),
-      solution: `<p>n ≥ U<sub>tot</sub> / U = ${cs(Utot / U, 3)}, donc n = ${n}.</p>` })] };
+      solution: `${CU.demo([`${fr('U<sub>tot</sub>', 'U')} = ${fr(cs(Utot / 1000, 3), don(U / 1000))} = ${cs(Utot / U, 3)}`, `> n est un entier au moins égal à ${cs(Utot / U, 3)} :`, `n = ${n}`])}` })] };
 }
 function polarite() {
   const p = hasard([['un proton', 1], ['un électron', -1]]);

@@ -61,7 +61,7 @@ function etape1(c) {
   c.aToi(carte, [
     { titre: 'L\'accélération en chute libre', parties: [{ type: 'nombre', q: `Un objet de masse ${don(m)} kg est en chute libre (g = 9,81 N·kg<sup>−1</sup>). Que vaut son accélération ?`, label: 'a =', valeur: G, rel: .003, unite: MS2, signe: false,
       diag: v => (Math.abs(v - G * m) < .01 * G * m ? 'Tu as calculé le poids P = m g (en N). L\'accélération vaut a = P / m = g.' : 'En chute libre, ' + V('a') + ' = ' + V('g') + ' : elle ne dépend pas de la masse.'),
-      solution: `<p>m ${V('a')} = m ${V('g')}, donc ${V('a')} = ${V('g')} : a = g = 9,81 ${MS2}, quelle que soit la masse.</p>` }] },
+      solution: `${CU.demo([`m ${V('a')} = m ${V('g')} ⟺ ${V('a')} = ${V('g')}`, `a = g = 9,81 ${MS2}`, `> Quelle que soit la masse.`])}` }] },
     { titre: 'Les coordonnées de ' + V('g'), parties: [{ type: 'choix', q: `Dans un repère d'axe x horizontal et d'axe y vertical <b>vers le haut</b>, les coordonnées de ${V('g')} sont :`, colonne: false,
       options: [o('ok', col('g<sub>x</sub> = 0', 'g<sub>y</sub> = −g')), o('p', col('g<sub>x</sub> = 0', 'g<sub>y</sub> = g')), o('x', col('g<sub>x</sub> = −g', 'g<sub>y</sub> = 0'))], bonne: 'ok',
       indices: { p: V('g') + ' est vers le bas, l\'axe y vers le haut : la coordonnée est négative.', x: V('g') + ' est vertical : il n\'a de coordonnée que sur l\'axe vertical y.' },
@@ -83,19 +83,19 @@ function etape2(c) {
       <div class="cle"><p>Les constantes viennent toujours des <b>conditions initiales</b> écrites à côté du schéma : C<sub>1</sub> et C<sub>2</sub> de ${V('v')}(0), C<sub>3</sub> et C<sub>4</sub> de ${V('OM')}(0). Avec un autre repère (axe y vers le bas, origine au point de départ…), les équations changent, la méthode reste la même.</p></div>
     </div>
     ${exemple(`<p>Avec h = 2,0 m et g = 9,81 ${MS2} : y(t) = −4,905 ${t2} + 2,0. À t = 0,30 s :</p>
-      <p class="crs-calc">y = −4,905 × 0,30<sup>2</sup> + 2,0 = <span class="c">1,6 m</span> ; v<sub>y</sub> = −9,81 × 0,30 = <span class="c">−2,9 ${MS}</span> (négative : la balle descend)</p>`)}`);
+      ${CU.demo([`y = −4,905 × 0,30<sup>2</sup> + 2,0 = <span class="c">1,6 m</span>`, `v<sub>y</sub> = −9,81 × 0,30 = <span class="c">−2,9 ${MS}</span>`, `> Coordonnée négative : la balle descend.`])}`)}`);
   const h = hasard([1.5, 3.0, 5.0, 10]);
   c.aToi(carte, [
     { titre: 'Les constantes', enonce: `<p>Une pierre est lâchée sans vitesse initiale d'une hauteur h = ${don(h)} m (axe x horizontal, axe y vertical vers le haut, origine au sol).</p>`,
       parties: [{ type: 'choix', q: 'En intégrant, v<sub>y</sub>(t) = −g t + C<sub>2</sub>. Que vaut C<sub>2</sub> ?', colonne: false, options: [o('ok', 'C<sub>2</sub> = v<sub>y</sub>(0) = 0'), o('h', `C<sub>2</sub> = ${don(h)} m`), o('g', 'C<sub>2</sub> = −g')], bonne: 'ok',
         indices: { h: 'h est une position initiale (elle sert pour C<sub>4</sub>), pas une vitesse.', g: '−g est l\'accélération.' }, indice: 'Lis les conditions initiales : v<sub>y</sub>(0).',
-        solution: '<p>À t = 0 : v<sub>y</sub>(0) = −g × 0 + C<sub>2</sub> = C<sub>2</sub>, et la pierre est lâchée sans vitesse : C<sub>2</sub> = 0.</p>' },
+        solution: `${CU.demo([`v<sub>y</sub>(0) = −g × 0 + C<sub>2</sub> = C<sub>2</sub>`, `> La pierre est lâchée sans vitesse :`, `C<sub>2</sub> = 0`])}` },
       { type: 'choix', q: `En intégrant, y(t) = −${fr('1', '2')} g ${t2} + C<sub>4</sub>. Que vaut C<sub>4</sub> ?`, colonne: false, options: [o('ok', `C<sub>4</sub> = y(0) = ${don(h)} m`), o('z', 'C<sub>4</sub> = 0'), o('m', `C<sub>4</sub> = −${don(h)} m`)], bonne: 'ok',
         indices: { z: 'L\'origine est au sol, et la pierre part d\'en haut : y(0) n\'est pas nul.', m: 'L\'axe y est vers le haut : le point de départ a une ordonnée positive.' }, indice: 'Lis les conditions initiales : y(0).',
-        solution: `<p>C<sub>4</sub> = y(0) = h = ${don(h)} m, d'où y(t) = −${fr('1', '2')} g ${t2} + ${don(h)}.</p>` }] },
+        solution: `${CU.demo([`C<sub>4</sub> = y(0) = h = ${don(h)} m`, `y(t) = −${fr('1', '2')} g ${t2} + ${don(h)}`])}` }] },
     { titre: 'Une valeur', parties: [{ type: 'nombre', q: `Pour h = ${don(h)} m, que vaut l'altitude y à t = 0,40 s ? (2 chiffres significatifs)`, label: 'y =', valeur: -4.905 * .16 + h, rel: .02, unite: 'm' + CALC,
       diag: v => (Math.abs(v - (h - 9.81 * .16)) < .05 ? 'Il y a un ½ : −½ g t².' : Math.abs(v - 4.905 * .16) < .05 ? 'N\'oublie pas C<sub>4</sub> = h.' : 'y = −½ × 9,81 × 0,40<sup>2</sup> + h.'),
-      solution: `<p class="crs-calc">y = −0,5 × 9,81 × 0,40<sup>2</sup> + ${don(h)} = <span class="c">${cs(-4.905 * .16 + h, 2)} m</span></p>` }] },
+      solution: `${CU.demo(`y = −0,5 × 9,81 × 0,40<sup>2</sup> + ${don(h)} = <span class="c">${cs(-4.905 * .16 + h, 2)} m</span>`)}` }] },
   ]);
   return carte;
 }
@@ -107,11 +107,11 @@ function etape3(c) {
   c.ajouter(carte, `<div class="cours-bloc">
       <p>On regarde sur le schéma à quel endroit correspond la question : « la balle touche le sol ». Le sol est à l'altitude 0 : on le traduit dans l'équation de la position.</p>
       ${etapeM(6, 'Traduire la question', `${trad('La balle touche le sol (y = 0 sur le schéma)', 'y(t<sub>chute</sub>) = 0')}
-        <p class="crs-calc">−${fr('1', '2')} g t<sub>chute</sub><sup>2</sup> + h = 0 ⟺ ${fr('1', '2')} g t<sub>chute</sub><sup>2</sup> = h ⟺ t<sub>chute</sub><sup>2</sup> = ${fr('2h', 'g')} ⟺ t<sub>chute</sub> = ${rac(fr('2h', 'g'))}</p>
+        ${CU.demo(`−${fr('1', '2')} g t<sub>chute</sub><sup>2</sup> + h = 0 ⟺ ${fr('1', '2')} g t<sub>chute</sub><sup>2</sup> = h ⟺ t<sub>chute</sub><sup>2</sup> = ${fr('2h', 'g')} ⟺ t<sub>chute</sub> = ${rac(fr('2h', 'g'))}`)}
         <p>(la racine négative n'a pas de sens physique : t<sub>chute</sub> > 0)</p>`)}
       <div class="cle"><p>Ce qui compte : repérer le point (le sol), le traduire (<b>y = 0</b>) dans l'équation établie, puis résoudre. Le résultat se retrouve en quelques lignes ; il montre que la durée de chute ne dépend pas de la masse.</p></div>
     </div>
-    ${exemple(`<p class="crs-calc">h = 2,0 m : t<sub>chute</sub> = ${rac(fr('2 × 2,0', '9,81'))} = <span class="c">0,64 s</span></p>`)}`);
+    ${exemple(`<p>Avec h = 2,0 m :</p>${CU.demo([`t<sub>chute</sub> = ${rac(fr('2h', 'g'))} = ${rac(fr('2 × 2,0', '9,81'))} = <span class="c">0,64 s</span>`])}`)}`);
   const h = hasard([5.0, 10, 20, 45]), t = Math.sqrt(2 * h / G);
   c.aToi(carte, [
     { titre: 'Traduire', parties: [{ type: 'choix', q: 'Quelle équation traduit « la balle touche le sol » (axe y vers le haut, origine au sol) ?', colonne: false,
@@ -125,7 +125,7 @@ function etape3(c) {
       { solution: `<p>t = ${rac(fr('2h', 'g'))}</p>` })] },
     { titre: 'Calcule', parties: [{ type: 'nombre', q: `Une pierre tombe sans vitesse initiale d'une hauteur h = ${don(h)} m. Durée de la chute (2 chiffres significatifs) :`, label: 't<sub>chute</sub> =', valeur: t, rel: .02, unite: 's' + CALC, signe: false,
       diag: v => (Math.abs(v - Math.sqrt(h / G)) < .02 * t ? 'Repars de y(t<sub>chute</sub>) = 0 : −½ g t² + h = 0 donne t² = 2h / g (il manque le 2).' : Math.abs(v - 2 * h / G) < .03 ? 'Tu as calculé t<sub>chute</sub><sup>2</sup> : il reste la racine carrée.' : aide6('le sol', 'y(t<sub>chute</sub>) = 0, puis isole t<sub>chute</sub>')),
-      solution: `<p class="crs-calc">y(t<sub>chute</sub>) = 0 ⟺ t<sub>chute</sub> = ${rac(fr('2h', 'g'))} = ${rac(fr(`2 × ${don(h)}`, '9,81'))} = <span class="c">${cs(t, 2)} s</span></p>` }] },
+      solution: `${CU.demo(`y(t<sub>chute</sub>) = 0 ⟺ t<sub>chute</sub> = ${rac(fr('2h', 'g'))} = ${rac(fr(`2 × ${don(h)}`, '9,81'))} = <span class="c">${cs(t, 2)} s</span>`)}` }] },
   ]);
   return carte;
 }

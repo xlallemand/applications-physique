@@ -479,13 +479,15 @@ sub, sup { font-size: .7em; line-height: 0; }
 .cu-demo { margin: 8px 0; padding: 8px 14px; border-left: 4px solid var(--cle-line); border-radius: 4px 12px 12px 4px;
   background: var(--sheet); font-size: 1.05rem; line-height: 1.55; font-variant-numeric: tabular-nums; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .cours-exemple .cu-demo, .crs-solution .cu-demo, .ph-solution .cu-demo, .som-fiche .cu-demo { background: var(--paper); }
-.cu-demo p, .er-etape .cu-demo p, .cours-exemple .cu-demo p { margin: 0; padding: 3px 0; }
+.cu-demo p, .er-etape .cu-demo p, .cours-exemple .cu-demo p { margin: 0; padding-top: 3px; padding-bottom: 3px; }
 .cu-demo p:not(.cu-demo-com) { white-space: nowrap; }   /* une égalité ne se coupe pas : le bloc défile s'il le faut */
 .cu-demo .cu-demo-suite { padding-left: 1.8em; }
 .cu-demo .cu-demo-com { color: var(--ink-2); font-size: .95rem; padding-top: 7px; }
 .cu-demo .c { color: var(--accent-ink); font-weight: 800; }
 .cu-demo .fr { font-size: .92em; }
-@media (max-width: 480px) { .cu-demo { font-size: 1rem; padding: 8px 10px; } .cu-demo .cu-demo-suite { padding-left: 1.1em; } }
+@media (max-width: 480px) { .cu-demo { font-size: 1rem; padding: 8px 10px; } .cu-demo .cu-demo-suite { padding-left: 1.1em; }
+  /* téléphone : une ligne trop longue passe à la ligne au lieu d'être coupée au bord (jamais dans une fraction) */
+  .cu-demo p:not(.cu-demo-com) { white-space: normal; } .cu-demo .fr, .cu-demo sup, .cu-demo sub { white-space: nowrap; } }
 
 /* figure surlignée dans l'aide d'une question sur les coordonnées (module 2) */
 .cu-diag-fig { max-width: 340px; margin-top: 6px; }

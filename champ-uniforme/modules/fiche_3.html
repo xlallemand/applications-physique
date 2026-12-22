@@ -43,7 +43,8 @@
     <h3 class="cours-titre">Étape 6 : traduire la question</h3>
     <p>On regarde sur le schéma à quel endroit correspond la question, puis on le traduit dans l'une des équations établies (vitesse ou position).</p>
     <div class="cle" id="trad"></div>
-    <p>v<sub>0</sub> = 5,0 m·s<sup>−1</sup>, α = 40°, h = 2,0 m : y<sub>max</sub> = 2,5 m ; t<sub>chute</sub> = 1,05 s ; d = 4,0 m.</p>
+    <p>Exemple : v<sub>0</sub> = 5,0 m·s<sup>−1</sup>, α = 40°, h = 2,0 m.</p>
+    <div class="cu-demo"><p>y<sub>max</sub> = 2,5 m</p><p>t<sub>chute</sub> = 1,05 s</p><p>d = 4,0 m</p></div>
   </section>
 
   <div class="er-actions som-fiche-liens">
@@ -60,7 +61,7 @@ document.getElementById('methode').innerHTML =
   etapeM(3, 'Seconde loi de Newton', `<p>${newton('la balle', `m ${V('g')}`, V('g'), ['a<sub>x</sub>(t) = 0', 'a<sub>y</sub>(t) = −g'])}</p>`) +
   etapeM(4, 'Vitesse', integ('v', ['v<sub>x</sub>(t) = C<sub>1</sub>', 'v<sub>y</sub>(t) = −g t + C<sub>2</sub>'], ['C<sub>1</sub> = v<sub>x</sub>(0) = 0', 'C<sub>2</sub> = v<sub>y</sub>(0) = 0'], ['v<sub>x</sub>(t) = 0', 'v<sub>y</sub>(t) = −g t'])) +
   etapeM(5, 'Position', integ('p', ['x(t) = C<sub>3</sub>', `y(t) = −${fr('1', '2')} g ${t2} + C<sub>4</sub>`], ['C<sub>3</sub> = x(0) = 0', 'C<sub>4</sub> = y(0) = h'], ['x(t) = 0', `y(t) = −${fr('1', '2')} g ${t2} + h`])) +
-  etapeM(6, 'Traduire la question', `${trad('Le sol (y = 0 sur le schéma)', 'y(t<sub>chute</sub>) = 0')}<p>−½ g t<sub>chute</sub><sup>2</sup> + h = 0 ⟺ t<sub>chute</sub> = ${rac(fr('2h', 'g'))}</p>`);
+  etapeM(6, 'Traduire la question', `${trad('Le sol (y = 0 sur le schéma)', 'y(t<sub>chute</sub>) = 0')}${CU.demo([`−½ g t<sub>chute</sub><sup>2</sup> + h = 0 ⟺ t<sub>chute</sub><sup>2</sup> = ${fr('2h', 'g')} ⟺ t<sub>chute</sub> = ${rac(fr('2h', 'g'))}`])}`);
 document.getElementById('fig-hor').innerHTML = figCI(figTir({ h: 2, v0: 5, alpha: 0, aria: 'Balle lancée horizontalement depuis la hauteur h' }), ci({ v: ['v<sub>0</sub>', '0'], p: ['0', 'h'] }));
 document.getElementById('fig-tir').innerHTML = figCI(figTir({ h: 2, v0: 5, alpha: 40, sommet: 'v', chute: true, aria: 'Tir oblique : vitesse initiale faisant l\'angle alpha avec l\'horizontale, sommet S où la vitesse est horizontale, point de chute C' }), ci({ v: ['v<sub>0</sub> cos α', 'v<sub>0</sub> sin α'], p: ['0', 'h'] }));
 document.getElementById('trad').innerHTML = trad('Sommet S (vitesse horizontale)', 'v<sub>y</sub>(t<sub>S</sub>) = 0, puis y<sub>max</sub> = y(t<sub>S</sub>)') +

@@ -45,13 +45,13 @@ function etape1(c) {
       <div class="cle"><p>${newton('la particule', `q ${V('E')}`, fr(`q ${V('E')}`, 'm'))}</p>
         <p>${V('E')} est uniforme : l'accélération est <b>constante</b>, comme ${V('g')} en chute libre. Proton : on remplace q par e ; électron : par −e.</p></div>
     </div>
-    ${exemple(`<p class="crs-calc">Électron, E = 1,0 × 10<sup>4</sup> ${VM} : a = ${fr('e E', 'm<sub>e</sub>')} = ${fr('1,60 × 10<sup>−19</sup> × 1,0 × 10<sup>4</sup>', '9,11 × 10<sup>−31</sup>')} = <span class="c">1,8 × 10<sup>15</sup> ${MS2}</span></p>
+    ${exemple(`<p>Électron, E = 1,0 × 10<sup>4</sup> ${VM} :</p>${CU.demo([`a = ${fr('e E', 'm<sub>e</sub>')} = ${fr('1,60 × 10<sup>−19</sup> × 1,0 × 10<sup>4</sup>', '9,11 × 10<sup>−31</sup>')} = <span class="c">1,8 × 10<sup>15</sup> ${MS2}</span>`])}
       <p>Cent mille milliards de fois g : c'est pourquoi la trajectoire est très courbée sur quelques centimètres.</p>`)}`);
   const E = hasard([2.0e3, 5.0e3, 4.0e4]), a = E_CH * E / M_P;
   c.aToi(carte, [
     { titre: 'Un proton', parties: [{ type: 'sci', q: `Accélération d'un proton (m<sub>p</sub> = 1,67 × 10<sup>−27</sup> kg) dans un champ E = ${sci(E, 2)} ${VM} (2 chiffres significatifs) :`, label: 'a =', valeur: a, cs: 2, unite: MS2 + CALC,
       diag: v => (Math.abs(v / (E_CH * E) - 1) < .05 ? 'Tu as calculé la force : divise par la masse.' : Math.abs(v / (E_CH * E * M_P) - 1) < .05 ? 'a = eE / m : on divise par m.' : 'a = e E / m<sub>p</sub>.'),
-      solution: `<p>a = 1,60 × 10<sup>−19</sup> × ${sci(E, 2)} / 1,67 × 10<sup>−27</sup> = ${sci(a, 2)} ${MS2}</p>` }] },
+      solution: `${CU.demo([`a = ${fr('eE', 'm<sub>p</sub>')} = ${fr(`1,60 × 10<sup>−19</sup> × ${sci(E, 2)}`, '1,67 × 10<sup>−27</sup>')} = ${sci(a, 2)} ${MS2}`])}` }] },
     { titre: 'Sens', parties: [{ type: 'choix', q: `Pour un électron, ${V('a')} est :`, colonne: false, options: [o('ok', `de sens opposé à ${V('E')}`), o('m', `de même sens que ${V('E')}`), o('n', 'nulle')], bonne: 'ok',
       indices: { m: 'q = −e est négative.', n: 'La force électrique n\'est pas compensée.' }, solution: `<p>${V('a')} = −e ${V('E')} / m.</p>` }] },
   ]);
@@ -71,15 +71,15 @@ function etape2(c) {
       ${etapeM(5, 'Position', integ('p', ['x(t) = (v<sub>0</sub> cos α) t + C<sub>3</sub>', `z(t) = −${fr('qE', '2m')} ${t2} + (v<sub>0</sub> sin α) t + C<sub>4</sub>`], ['C<sub>3</sub> = x(0) = 0', 'C<sub>4</sub> = z(0) = 0'], ['x(t) = (v<sub>0</sub> cos α) t', `z(t) = −${fr('qE', '2m')} ${t2} + (v<sub>0</sub> sin α) t`]))}
       <div class="cle"><p>Même méthode qu'en chute libre. Pour un proton, on remplace q par e ; pour un électron, par −e : a<sub>z</sub> = +${fr('eE', 'm')}, la particule est déviée vers l'armature +.</p></div>
     </div>
-    ${exemple(`<p>Électron entrant avec ${V('v', '0')} horizontale (α = 0), ${V('E')} vers le bas : a<sub>z</sub> = −${fr('(−e)E', 'm<sub>e</sub>')} = +${fr('eE', 'm<sub>e</sub>')}, donc x(t) = v<sub>0</sub> t et z(t) = +${fr('eE', '2m<sub>e</sub>')} ${t2} : il monte, vers l'armature +.</p>`)}`);
+    ${exemple(`<p>Électron entrant avec ${V('v', '0')} horizontale (α = 0), ${V('E')} vers le bas :</p>${CU.demo([`a<sub>z</sub> = −${fr('(−e)E', 'm<sub>e</sub>')} = +${fr('eE', 'm<sub>e</sub>')}`, `x(t) = v<sub>0</sub> t`, `z(t) = +${fr('eE', '2m<sub>e</sub>')} ${t2}`, `> L'électron monte, vers l'armature +.`])}`)}`);
   c.aToi(carte, [
     { titre: 'Pour un proton', parties: [{ type: 'choix', q: `Un proton entre en O avec ${V('v', '0')} horizontale ; ${V('E')} est vertical vers le bas. Expression de z(t) :`, colonne: false,
       options: melanger([o('ok', `z(t) = −${fr('eE', '2m')} ${t2}`), o('p', `z(t) = ${fr('eE', '2m')} ${t2}`), o('g', `z(t) = −${fr('1', '2')} g ${t2}`), o('t', `z(t) = −${fr('eE', 'm')} t`)]), bonne: 'ok',
       indices: { p: 'Proton : q = +e, la force est vers le bas comme ' + V('E') + '.', g: 'Le poids est négligé : g est remplacé par eE / m.', t: 'C\'est v<sub>z</sub>(t) : intègre encore.' },
-      solution: `<p>a<sub>z</sub> = −eE / m, v<sub>z</sub>(0) = 0, z(0) = 0 : z(t) = −${fr('eE', '2m')} ${t2}.</p>` }] },
+      solution: `${CU.demo([`a<sub>z</sub> = −${fr('eE', 'm')}`, `> v<sub>z</sub>(0) = 0 et z(0) = 0 :`, `z(t) = −${fr('eE', '2m')} ${t2}`])}` }] },
     { titre: 'Pour un électron', parties: [{ type: 'choix', q: 'Même situation avec un électron. v<sub>z</sub>(t) =', colonne: false,
       options: [o('ok', `+${fr('eE', 'm')} t`), o('m', `−${fr('eE', 'm')} t`), o('z', '0')], bonne: 'ok',
-      indices: { m: 'q = −e : −(−e)E / m = +eE / m.', z: 'La force électrique est verticale : v<sub>z</sub> varie.' }, solution: '<p>a<sub>z</sub> = −qE / m = +eE / m, donc v<sub>z</sub>(t) = eE t / m.</p>' }] },
+      indices: { m: 'q = −e : −(−e)E / m = +eE / m.', z: 'La force électrique est verticale : v<sub>z</sub> varie.' }, solution: `${CU.demo([`a<sub>z</sub> = −${fr('qE', 'm')} = +${fr('eE', 'm')}`, `> v<sub>z</sub>(0) = 0 :`, `v<sub>z</sub>(t) = +${fr('eE', 'm')} t`])}` }] },
   ]);
   return carte;
 }
@@ -88,8 +88,7 @@ function etape2(c) {
 function etape3(c) {
   const carte = c.carte('3. Trajectoire : l\'analogie avec la chute libre');
   c.ajouter(carte, `<div class="cours-bloc">
-      <p>On élimine t comme pour la chute libre : x = (v<sub>0</sub> cos α) t donne t = ${fr('x', 'v<sub>0</sub> cos α')}, que l'on remplace dans z(t) :</p>
-      <p class="crs-calc">z = −${fr('qE', '2m (v<sub>0</sub> cos α)<sup>2</sup>')} x<sup>2</sup> + (tan α) x</p>
+      <p>On élimine t comme pour la chute libre :</p>${CU.demo([`x = (v<sub>0</sub> cos α) t ⟺ t = ${fr('x', 'v<sub>0</sub> cos α')}`, `> On remplace t dans z(t) :`, `z = −${fr('qE', '2m (v<sub>0</sub> cos α)<sup>2</sup>')} x<sup>2</sup> + (tan α) x`])}
       <div class="cle"><p>C'est une <b>parabole</b>. Tout se passe comme en chute libre, avec ${V('g')} remplacé par q ${V('E')} / m : même méthode, mêmes étapes.</p></div>
       <div class="crs-defile"><table class="crs-tab"><thead><tr><th>Chute libre</th><th>Particule chargée</th></tr></thead>
         <tbody><tr><td>${V('P')} = m ${V('g')}</td><td>${V('F', 'él')} = q ${V('E')}</td></tr><tr><td>${V('a')} = ${V('g')}</td><td>${V('a')} = q ${V('E')} / m</td></tr><tr><td>−½ g ${t2}</td><td>−(qE / 2m) ${t2}</td></tr></tbody></table></div>
