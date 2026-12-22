@@ -267,7 +267,9 @@ window.SUIVI = {
    "dossier": "oscilloscope",
    "titre": "Oscilloscope",
    "groupe": "Terminale spécialité",
-   "etape": "a-auditer"
+   "etape": "choix",
+   "prefixe": "OS",
+   "note": "4 propositions"
   },
   {
    "dossier": "montage-electrique",
