@@ -17,28 +17,28 @@ window.SUIVI = {
    "dossier": "champ-uniforme",
    "titre": "Mouvement dans un champ uniforme",
    "groupe": "Terminale spécialité",
-   "etape": "a-verifier",
+   "etape": "termine",
    "prefixe": "CU",
    "depart": "003ee7a",
-   "note": "19 modifications appliquées"
+   "note": "Second tour : 19 à garder, 0 à modifier, 0 à annuler"
   },
   {
    "dossier": "energie-travail",
    "titre": "Énergie et travail",
    "groupe": "Terminale spécialité",
-   "etape": "a-verifier",
+   "etape": "termine",
    "prefixe": "ET",
    "depart": "003ee7a",
-   "note": "15 modifications poussées, 1 refusée, rapport à valider"
+   "note": "Second tour : 15 à garder, 0 à modifier, 0 à annuler"
   },
   {
    "dossier": "satellites-planetes",
    "titre": "Mouvement des satellites et des planètes",
    "groupe": "Terminale spécialité",
-   "etape": "a-verifier",
+   "etape": "termine",
    "prefixe": "SP",
    "depart": "003ee7a",
-   "note": "14 modifications réalisées sur 14"
+   "note": "Second tour : 14 à garder, 0 à modifier, 0 à annuler"
   },
   {
    "dossier": "rappels-chimie",

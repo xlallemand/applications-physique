@@ -28,7 +28,9 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. Le résultat obtenu avec la valeur arrondie affichée est accepté aussi, y compris pour la vitesse de sortie du module 5."
+   "fait": "Réalisée. Le résultat obtenu avec la valeur arrondie affichée est accepté aussi, y compris pour la vitesse de sortie du module 5.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CU-02",
@@ -45,7 +47,9 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. Les choix qui ont un ordre (haut / bas, oui / non) restent en place, avec une bonne réponse qui varie."
+   "fait": "Réalisée. Les choix qui ont un ordre (haut / bas, oui / non) restent en place, avec une bonne réponse qui varie.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CU-03",
@@ -62,7 +66,9 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. Quatre chiffres gardés dans les calculs intermédiaires de l'exemple 2 du cours 3d ; exercice 12 repris de la même façon."
+   "fait": "Réalisée. Quatre chiffres gardés dans les calculs intermédiaires de l'exemple 2 du cours 3d ; exercice 12 repris de la même façon.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CU-04",
@@ -79,7 +85,9 @@ window.AUDIT = {
    "apres": "captures/04-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. La figure est reprise sous le message, avec le côté du triangle ou l'axe concerné en couleur."
+   "fait": "Réalisée. La figure est reprise sous le message, avec le côté du triangle ou l'axe concerné en couleur.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CU-05",
@@ -96,7 +104,9 @@ window.AUDIT = {
    "apres": "captures/05-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. Liens dans le cours 5a et dans les corrections des exercices 5, 7 et 12."
+   "fait": "Réalisée. Liens dans le cours 5a et dans les corrections des exercices 5, 7 et 12.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CU-06",
@@ -113,7 +123,9 @@ window.AUDIT = {
    "apres": "captures/06-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. Les grandes valeurs passent en écriture scientifique quand il le faut."
+   "fait": "Réalisée. Les grandes valeurs passent en écriture scientifique quand il le faut.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CU-07",
@@ -130,7 +142,9 @@ window.AUDIT = {
    "apres": "captures/07-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée."
+   "fait": "Réalisée.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CU-08",
@@ -147,7 +161,9 @@ window.AUDIT = {
    "apres": "captures/08-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée."
+   "fait": "Réalisée.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CU-09",
@@ -164,7 +180,9 @@ window.AUDIT = {
    "apres": "captures/09-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. « Essayer » seul ne valide plus aucun défi ; les défis réussis sont gardés, et la page n'est cochée que lorsqu'ils sont tous faits."
+   "fait": "Réalisée. « Essayer » seul ne valide plus aucun défi ; les défis réussis sont gardés, et la page n'est cochée que lorsqu'ils sont tous faits.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CU-10",
@@ -181,7 +199,9 @@ window.AUDIT = {
    "apres": "captures/10-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. Message à la sortie, sous le tableau des vitesses, et une phrase dans le cours 5b."
+   "fait": "Réalisée. Message à la sortie, sous le tableau des vitesses, et une phrase dans le cours 5b.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CU-11",
@@ -198,7 +218,9 @@ window.AUDIT = {
    "apres": "captures/11-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée dans les cours, la fiche 3, les séries et les 18 exercices."
+   "fait": "Réalisée dans les cours, la fiche 3, les séries et les 18 exercices.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CU-12",
@@ -215,7 +237,9 @@ window.AUDIT = {
    "apres": "captures/12-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. « Mouvement plan » dans le cours 3c et la série 3, « Passe-t-il au-dessus du mur ? » dans la série 3."
+   "fait": "Réalisée. « Mouvement plan » dans le cours 3c et la série 3, « Passe-t-il au-dessus du mur ? » dans la série 3.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CU-13",
@@ -232,7 +256,9 @@ window.AUDIT = {
    "apres": "captures/13-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. Nouvelles questions : signe de la charge d'après la déviation, tension nécessaire pour changer la vitesse de sortie, armature de départ, applications chiffrées (oscilloscope, Louvre, radiothérapie)."
+   "fait": "Réalisée. Nouvelles questions : signe de la charge d'après la déviation, tension nécessaire pour changer la vitesse de sortie, armature de départ, applications chiffrées (oscilloscope, Louvre, radiothérapie).",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CU-14",
@@ -249,7 +275,9 @@ window.AUDIT = {
    "apres": "captures/14-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée dans les cinq séries."
+   "fait": "Réalisée dans les cinq séries.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CU-15",
@@ -266,7 +294,9 @@ window.AUDIT = {
    "apres": "captures/15-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. Les questions déjà faites restent consultables, repliées. Les points déjà obtenus sont conservés à la reprise. La page des exercices est maintenant un fichier commun (assets/exercices-feuille.js), prêt pour « Énergie et travail » et « Satellites et planètes »."
+   "fait": "Réalisée. Les questions déjà faites restent consultables, repliées. Les points déjà obtenus sont conservés à la reprise. La page des exercices est maintenant un fichier commun (assets/exercices-feuille.js), prêt pour « Énergie et travail » et « Satellites et planètes ».",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CU-16",
@@ -283,7 +313,9 @@ window.AUDIT = {
    "apres": "captures/16-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée."
+   "fait": "Réalisée.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CU-17",
@@ -300,7 +332,9 @@ window.AUDIT = {
    "apres": "captures/17-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. Contrôle sur 25 tirages de la série et du cours : plus aucune écriture de ce type."
+   "fait": "Réalisée. Contrôle sur 25 tirages de la série et du cours : plus aucune écriture de ce type.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CU-18",
@@ -317,7 +351,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. Pas de capture : le changement ne se voit qu'en bout de ligne. Le contrôle automatique ne trouve plus aucune espace manquante."
+   "fait": "Réalisée. Pas de capture : le changement ne se voit qu'en bout de ligne. Le contrôle automatique ne trouve plus aucune espace manquante.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CU-19",
@@ -334,7 +370,9 @@ window.AUDIT = {
    "apres": "captures/19-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée, avec aussi le graphique de l'accélérateur (« attendue » chevauchait « v »)."
+   "fait": "Réalisée, avec aussi le graphique de l'accélérateur (« attendue » chevauchait « v »).",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

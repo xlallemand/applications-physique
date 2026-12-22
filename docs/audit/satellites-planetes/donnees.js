@@ -28,7 +28,9 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée dans les 47 questions à choix des exercices : chaque mauvais choix affiche une explication précise."
+   "fait": "Réalisée dans les 47 questions à choix des exercices : chaque mauvais choix affiche une explication précise.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "SP-02",
@@ -45,7 +47,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. L'ordre reste fixe seulement quand il a un sens (deux fois plus petite / la même / deux fois plus grande, oui / non). Pas de capture : l'ordre change à chaque affichage."
+   "fait": "Réalisée. L'ordre reste fixe seulement quand il a un sens (deux fois plus petite / la même / deux fois plus grande, oui / non). Pas de capture : l'ordre change à chaque affichage.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "SP-03",
@@ -62,7 +66,9 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. Série 1 : question 1, référentiel puis bilan des forces (Hubble, la Lune, Vénus ou la Terre). Série 2 : question 8, conditions d'un satellite géostationnaire. Pour garder dix questions en série 2, « Prévoir une période » et « Demi-grand axe et période » alternent : une seule des deux est posée à chaque série."
+   "fait": "Réalisée. Série 1 : question 1, référentiel puis bilan des forces (Hubble, la Lune, Vénus ou la Terre). Série 2 : question 8, conditions d'un satellite géostationnaire. Pour garder dix questions en série 2, « Prévoir une période » et « Demi-grand axe et période » alternent : une seule des deux est posée à chaque série.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "SP-04",
@@ -79,7 +85,9 @@ window.AUDIT = {
    "apres": "captures/04-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée : exercice D du module 3, sept étapes à toucher dans l'ordre et deux intruses. Si l'ordre est faux, la première étape mal placée est expliquée."
+   "fait": "Réalisée : exercice D du module 3, sept étapes à toucher dans l'ordre et deux intruses. Si l'ordre est faux, la première étape mal placée est expliquée.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "SP-05",
@@ -96,7 +104,9 @@ window.AUDIT = {
    "apres": "captures/05-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée dans le cours 2c, la correction du cours 2b, la fiche 2, la série 2 et l'exercice C. Le bouton « ∛ » de l'éditeur d'équations, commun à toutes les applications, n'a pas changé."
+   "fait": "Réalisée dans le cours 2c, la correction du cours 2b, la fiche 2, la série 2 et l'exercice C. Le bouton « ∛ » de l'éditeur d'équations, commun à toutes les applications, n'a pas changé.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "SP-06",
@@ -113,7 +123,9 @@ window.AUDIT = {
    "apres": "captures/06-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée dans les deux séries."
+   "fait": "Réalisée dans les deux séries.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "SP-07",
@@ -130,7 +142,9 @@ window.AUDIT = {
    "apres": "captures/07-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée pour tous les exercices et pour les défis des deux simulateurs. La page n'est cochée que lorsque tous les défis sont réussis."
+   "fait": "Réalisée pour tous les exercices et pour les défis des deux simulateurs. La page n'est cochée que lorsque tous les défis sont réussis.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "SP-08",
@@ -147,7 +161,9 @@ window.AUDIT = {
    "apres": "captures/08-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. Pendant le zoom, le tableau ne garde que Mercure, Vénus, la Terre et Mars : le graphique a plus de place sur téléphone."
+   "fait": "Réalisée. Pendant le zoom, le tableau ne garde que Mercure, Vénus, la Terre et Mars : le graphique a plus de place sur téléphone.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "SP-09",
@@ -164,7 +180,9 @@ window.AUDIT = {
    "apres": "captures/09-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée : partie 3 du cours 2b. Le programme copié depuis la page a été exécuté : il affiche k = 2,98 × 10<sup>−19</sup> s<sup>2</sup>·m<sup>−3</sup>. Il ne porte que sur la 3<sup>e</sup> loi, comme proposé."
+   "fait": "Réalisée : partie 3 du cours 2b. Le programme copié depuis la page a été exécuté : il affiche k = 2,98 × 10<sup>−19</sup> s<sup>2</sup>·m<sup>−3</sup>. Il ne porte que sur la 3<sup>e</sup> loi, comme proposé.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "SP-10",
@@ -181,7 +199,9 @@ window.AUDIT = {
    "apres": "captures/10-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. Le résultat est demandé « arrondi au dixième, comme les données »."
+   "fait": "Réalisée. Le résultat est demandé « arrondi au dixième, comme les données ».",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "SP-11",
@@ -198,7 +218,9 @@ window.AUDIT = {
    "apres": "captures/11-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. « Essayer » ouvre l'onglet Vue sans incliner l'orbite ; une fois l'orbite inclinée, la question oui / non s'affiche dans le défi."
+   "fait": "Réalisée. « Essayer » ouvre l'onglet Vue sans incliner l'orbite ; une fois l'orbite inclinée, la question oui / non s'affiche dans le défi.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "SP-12",
@@ -215,7 +237,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. Pas de capture : le changement ne se voit qu'en bout de ligne. Le contrôle automatique ne trouve plus aucune espace manquante."
+   "fait": "Réalisée. Pas de capture : le changement ne se voit qu'en bout de ligne. Le contrôle automatique ne trouve plus aucune espace manquante.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "SP-13",
@@ -232,7 +256,9 @@ window.AUDIT = {
    "apres": "captures/13-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée pour l'ellipse, la loi des aires, le graphique et le satellite géostationnaire. « Périhélie » et « aphélie » sont écrits sous la figure. Les autres figures (cours 1b et 1c) n'étaient pas dans la proposition : certains de leurs textes font encore 10 px sur téléphone."
+   "fait": "Réalisée pour l'ellipse, la loi des aires, le graphique et le satellite géostationnaire. « Périhélie » et « aphélie » sont écrits sous la figure. Les autres figures (cours 1b et 1c) n'étaient pas dans la proposition : certains de leurs textes font encore 10 px sur téléphone.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "SP-14",
@@ -249,7 +275,9 @@ window.AUDIT = {
    "apres": "captures/14-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. Cours 1a : v = 7,67 × 10<sup>3</sup> m·s<sup>−1</sup> et a = 8,69 m·s<sup>−2</sup> ; exercice 8 : hémisphère Nord précisé."
+   "fait": "Réalisée. Cours 1a : v = 7,67 × 10<sup>3</sup> m·s<sup>−1</sup> et a = 8,69 m·s<sup>−2</sup> ; exercice 8 : hémisphère Nord précisé.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

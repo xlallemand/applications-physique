@@ -28,7 +28,9 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. La réponse se saisit sous la forme « … × 10 … »."
+   "fait": "Réalisée. La réponse se saisit sous la forme « … × 10 … ».",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "ET-02",
@@ -45,7 +47,9 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée dans le cours, les séries et les exercices. Les choix qui ont un ordre (moteur / résistant / nul, oui / non, QCM a, b, c, d de l'énoncé) restent en place, avec une bonne réponse qui varie."
+   "fait": "Réalisée dans le cours, les séries et les exercices. Les choix qui ont un ordre (moteur / résistant / nul, oui / non, QCM a, b, c, d de l'énoncé) restent en place, avec une bonne réponse qui varie.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "ET-03",
@@ -62,7 +66,9 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. Exemple traité et « À toi » dans le cours 2c, fiche 2, et une question « Descente d'une pente » dans la série 2, avec un schéma où h et AB sont bien distingués."
+   "fait": "Réalisée. Exemple traité et « À toi » dans le cours 2c, fiche 2, et une question « Descente d'une pente » dans la série 2, avec un schéma où h et AB sont bien distingués.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "ET-04",
@@ -96,7 +102,9 @@ window.AUDIT = {
    "apres": "captures/05-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. Travail moteur, résistant ou nul, chemins et variations dans les deux sens : les situations et les bonnes réponses changent d'une série à l'autre."
+   "fait": "Réalisée. Travail moteur, résistant ou nul, chemins et variations dans les deux sens : les situations et les bonnes réponses changent d'une série à l'autre.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "ET-06",
@@ -113,7 +121,9 @@ window.AUDIT = {
    "apres": "captures/06-apres.jpg",
    "choix": "modifier",
    "commentaire": "Toujours écrire W=|q| U et le signe d'après le sens de la force (travail moteur ou résistant)",
-   "fait": "Réalisée selon ta consigne : W = ± |q| U partout, le signe vient du sens de la force (+ travail moteur, − travail résistant). Cours 1d et 2d, fiches 1 et 2, séries 1 et 2, exercices 1 et 9, sommaire. Une seule exception : l'équation à résoudre dans l'éditeur du cours 2d reste écrite avec e U."
+   "fait": "Réalisée selon ta consigne : W = ± |q| U partout, le signe vient du sens de la force (+ travail moteur, − travail résistant). Cours 1d et 2d, fiches 1 et 2, séries 1 et 2, exercices 1 et 9, sommaire. Une seule exception : l'équation à résoudre dans l'éditeur du cours 2d reste écrite avec e U.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "ET-07",
@@ -130,7 +140,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. Pas de capture : le changement ne se voit qu'en bout de ligne."
+   "fait": "Réalisée. Pas de capture : le changement ne se voit qu'en bout de ligne.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "ET-08",
@@ -147,7 +159,9 @@ window.AUDIT = {
    "apres": "captures/08-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. Données écrites avec leurs chiffres significatifs, réponses affichées arrondies à 3 chiffres."
+   "fait": "Réalisée. Données écrites avec leurs chiffres significatifs, réponses affichées arrondies à 3 chiffres.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "ET-09",
@@ -164,7 +178,9 @@ window.AUDIT = {
    "apres": "captures/09-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. « Essayer » seul ne valide plus un défi ; dans le défi 2, l'altitude maximale reste cachée tant que la réponse n'est pas donnée ; les défis réussis sont gardés, et la page n'est cochée que lorsqu'ils sont tous faits."
+   "fait": "Réalisée. « Essayer » seul ne valide plus un défi ; dans le défi 2, l'altitude maximale reste cachée tant que la réponse n'est pas donnée ; les défis réussis sont gardés, et la page n'est cochée que lorsqu'ils sont tous faits.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "ET-10",
@@ -181,7 +197,9 @@ window.AUDIT = {
    "apres": "captures/10-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée dans les trois séries."
+   "fait": "Réalisée dans les trois séries.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "ET-11",
@@ -198,7 +216,9 @@ window.AUDIT = {
    "apres": "captures/11-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. L'exercice 9 est découpé en deux parties : l'accélérateur (questions 1 à 5.3) et la méthode PIXE (question 6)."
+   "fait": "Réalisée. L'exercice 9 est découpé en deux parties : l'accélérateur (questions 1 à 5.3) et la méthode PIXE (question 6).",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "ET-12",
@@ -215,7 +235,9 @@ window.AUDIT = {
    "apres": "captures/12-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. L'affirmation 7 précise « Entre le début et la fin du mouvement »."
+   "fait": "Réalisée. L'affirmation 7 précise « Entre le début et la fin du mouvement ».",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "ET-13",
@@ -232,7 +254,9 @@ window.AUDIT = {
    "apres": "captures/13-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. Palet de hockey, palet en bois ou boîte, avec des distances d'arrêt de 3 à 11 m ; livre, boîte ou sac soulevé de 1,2 à 3,0 m."
+   "fait": "Réalisée. Palet de hockey, palet en bois ou boîte, avec des distances d'arrêt de 3 à 11 m ; livre, boîte ou sac soulevé de 1,2 à 3,0 m.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "ET-14",
@@ -249,7 +273,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. Pas de capture : le changement ne se voit qu'en bout de ligne. Le contrôle automatique ne trouve plus aucune espace manquante."
+   "fait": "Réalisée. Pas de capture : le changement ne se voit qu'en bout de ligne. Le contrôle automatique ne trouve plus aucune espace manquante.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "ET-15",
@@ -266,7 +292,9 @@ window.AUDIT = {
    "apres": "captures/15-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée, et étendue à toutes les corrections de l'application : le calcul est coupé automatiquement, une étape par ligne."
+   "fait": "Réalisée, et étendue à toutes les corrections de l'application : le calcul est coupé automatiquement, une étape par ligne.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "ET-16",
@@ -283,7 +311,9 @@ window.AUDIT = {
    "apres": "captures/16-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. Les graphiques d'énergies se dessinent à la largeur de l'écran."
+   "fait": "Réalisée. Les graphiques d'énergies se dessinent à la largeur de l'écran.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"
