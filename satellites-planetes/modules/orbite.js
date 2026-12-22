@@ -275,14 +275,15 @@
       { t: `L'ISS est à h${NB}=${NB}400${NB}km au-dessus de la Terre. Règle cette altitude${NB}: combien de temps met-elle pour faire le tour de la Terre${NB}?`, ok: () => astre === 'terre' && h === 400, preparer: () => { if (astre !== 'terre') choisirAstre('terre'); C.onglet('regl'); } },
       { t: `Passe dans le référentiel terrestre et trouve l'altitude d'un satellite qui reste toujours au-dessus du point marqué de l'équateur (orbite équatoriale).`, ok: () => terreGeo() && orbite === 'equat' && ref === 'terre', preparer: () => { if (astre !== 'terre') choisirAstre('terre'); orbite = 'equat'; presser('orb', 'equat'); choisirRef('terre'); C.onglet('regl'); } },
       { t: `Note la période T, puis double le rayon r de l'orbite (r${NB}=${NB}R${NB}+${NB}h, pas l'altitude). Par combien T est-elle multipliée${NB}?`, ok: () => { const n = vus.r.length; if (!n) return false; const [as, r2] = vus.r[n - 1]; return vus.r.some(([a1, r1]) => a1 === as && Math.abs(r2 / r1 - 2) < 0.01); }, preparer: () => C.onglet('regl') },
-      { t: `Avec la même période qu'au défi 3, incline l'orbite (onglet Vue). Le satellite reste-t-il au-dessus du même point${NB}?`, ok: () => terreGeo() && orbite === 'incl' && ref === 'terre', preparer: () => { if (astre !== 'terre') choisirAstre('terre'); orbite = 'incl'; presser('orb', 'incl'); choisirRef('terre'); changement(); C.onglet('vue'); } },
+      { t: `Avec la même période qu'au défi 3, incline toi-même l'orbite (onglet Vue), puis observe la trace du satellite dans le référentiel terrestre.`, ok: () => terreGeo() && orbite === 'incl' && ref === 'terre', preparer: () => { if (astre !== 'terre') choisirAstre('terre'); choisirRef('terre'); changement(); C.onglet('vue'); },
+        question: { q: `Laisse le satellite faire au moins un tour. Reste-t-il au-dessus du même point de la Terre${NB}?`, choix: [{ id: 'oui', t: 'oui' }, { id: 'non', t: 'non' }], bonne: 'non', indice: `Sa période est bien de 24${NB}h, mais regarde la trace et la vue de côté${NB}: le satellite passe-t-il au nord et au sud de l'équateur${NB}?` } },
       { t: `À la même altitude h${NB}=${NB}1${NB}000${NB}km, compare la vitesse d'un satellite autour de la Terre et autour de Jupiter. Pourquoi est-elle plus grande autour de Jupiter${NB}?`, ok: () => vus.h1000.has('terre') && vus.h1000.has('jupiter'), preparer: () => C.onglet('regl') },
       { t: `Onglet Valeurs${NB}: passe en «${NB}À trouver${NB}» et calcule la vitesse et la période du satellite.`, ok: () => vus.trouve, preparer: () => C.onglet('val') }
     ], {
       bilan: `Tous les défis sont réussis${NB}! Ouvre le Bilan.`,
       cle: 'satellites-planetes-defis-1',
       surChangement: (l, ouverts) => {
-        if (!l.length) { C.message(`Situation obtenue${NB}: réponds à la question du défi ${ouverts[0] + 1} (onglet Défis).`, 'ok'); return; }
+        if (!l.length) { C.message(`Orbite inclinée${NB}: observe la trace pendant un tour, puis réponds à la question du défi ${ouverts[0] + 1} (onglet Défis).`, 'ok'); return; }
         const q = grandeurs(), msg = {
           0: `Seule la force F${NB}=${NB}m${NB}a change${NB}: a, v et T ne dépendent pas de la masse du satellite.`,
           1: `T${NB}≈${NB}${duree(q.T)}${NB}: l'ISS fait environ 16 tours de la Terre par jour, à ${cs(q.v / 1e3, 3)}${NB}km·s<sup>−1</sup>.`,
