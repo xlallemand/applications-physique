@@ -123,7 +123,8 @@ window.SUIVI = {
    "dossier": "cinetique-chimique",
    "titre": "Cinétique chimique",
    "groupe": "Terminale spécialité",
-   "etape": "a-auditer"
+   "etape": "audit-en-cours",
+   "prefixe": "CC"
   },
   {
    "dossier": "transformations-nucleaires",
