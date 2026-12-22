@@ -1283,7 +1283,7 @@
       parties: [
         { nom: 'Le noyau', slug: 'noyau', cours: 'module_1a_cours', noms: { cours: 'Cours : constitution du noyau, isotopes' } },
         { nom: 'Diagramme (N, Z)', slug: 'diagramme', cours: 'module_1b_cours', noms: { cours: 'Cours : diagramme (N, Z) et stabilité' } },
-        { nom: 'Atelier', simulation: 'module_1_simulation', noms: { simulation: 'Atelier : diagramme de Segré' } },
+        { nom: 'Atelier', externe: { app: 'diagramme-segre', page: 'index', nom: 'Atelier : diagramme de Segré', appNom: 'Diagramme de Segré' } },
         { nom: 'Noyaux et stabilité', questions: 'module_1_questions' }] },
     { n: 2, titre: 'Désintégrations et équations', desc: 'Radioactivité α, β<sup>−</sup>, β<sup>+</sup>, rayonnement γ, conservation de la charge et du nombre de nucléons, particules à connaître, fission et fusion', fiche: 'fiche_2',
       sousModules: true,

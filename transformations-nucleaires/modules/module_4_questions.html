@@ -43,7 +43,7 @@ function qAgeC14() {
   const A0 = hasard([13.6, 15.3, 840, 250]), rap = hasard([.12, .2, .35, .5, .62, .8]), A = +(A0 * rap).toPrecision(3);
   const t = 5730 / Math.log(2) * Math.log(A0 / A);
   const u = A0 > 100 ? 'désintégrations par heure' : 'désintégrations par minute';
-  return { theme: 'Dater un échantillon', enonce: `<p>Un échantillon de bois ancien a une activité A = ${fmt(A)} ${u} ; un échantillon actuel de même masse, A<sub>0</sub> = ${fmt(A0)} ${u}. ${T12}(<sup>14</sup>C) = 5 730 ans.</p>`,
+  return { theme: 'Dater un échantillon', enonce: `<p>Un échantillon de bois ancien a une activité A = ${fmt(A)} ${u} ; un échantillon actuel de même masse, A<sub>0</sub> = ${fmt(A0)} ${u}. ${T12}(<sup>14</sup>C) = 5 730 ans.</p><p>On donne : t = ${fr(T12, 'ln 2')} ln(${fr('A<sub>0</sub>', 'A')})</p>`,
     parties: [{ type: 'nombre', q: 'Calcule son âge (en ans).', label: 't =', valeur: t, rel: .02, unite: 'ans', calc: true, signe: false,
       diag: v => (proche(v, 5730 * Math.log(A0 / A), .03) ? 'N\'oublie pas de diviser par ln 2.' : proche(v, 5730 / Math.log(2) * Math.log10(A0 / A), .03) ? 'Utilise ln, pas log.' : proche(v, 5730 * (A0 / A) / 2, .05) ? 'Ce n\'est pas une proportionnalité : t = (t<sub>1/2</sub> / ln 2) ln(A<sub>0</sub>/A).' : 't = (t<sub>1/2</sub> / ln 2) × ln(A<sub>0</sub>/A).'),
       solution: demo([`t = ${fr(T12, 'ln 2')} ln(${fr('A<sub>0</sub>', 'A')})`, `= ${fr('5 730', 'ln 2')} × ln(${fr(fmt(A0), fmt(A))})`, `≈ ${c_(cs(t, 3) + ' ans')}`]) }] };
@@ -97,7 +97,7 @@ function qMethode() {
 function qRbSr() {
   const rap = hasard([.012, .025, .04, .065, .07]), th = 4.9e10, t = th / Math.log(2) * Math.log(1 + rap);
   return { theme: 'Datation rubidium-strontium', consigne: 'Le rubidium 87 se désintègre en strontium 87 (t<sub>1/2</sub> = 4,9 × 10<sup>10</sup> ans). Dans une roche, tout le strontium 87 mesuré provient de cette désintégration.',
-    enonce: `<p>On mesure dans la roche : N(<sup>87</sup>Sr) / N(<sup>87</sup>Rb) = ${fmt(rap)}.</p>`,
+    enonce: `<p>On mesure dans la roche : N(<sup>87</sup>Sr) / N(<sup>87</sup>Rb) = ${fmt(rap)}.</p><p>On donne : t = ${fr(T12, 'ln 2')} ln(${fr('N<sub>0</sub>', 'N')})</p>`,
     parties: [
       TN.partieEquation({ g: [n(87, 37)], d: [n(87, 38), Object.assign(n(0, -1, 'e'), { inc: 'AZs' })] }, {
         q: 'Complète l\'équation de la désintégration du rubidium 87 (A et Z par conservation, puis la particule).',
@@ -112,7 +112,7 @@ function qRbSr() {
 function qPb210() {
   const A0 = hasard([400, 250, 180]), rap = hasard([.2, .35, .5, .25]), A = +(A0 * rap).toPrecision(2), th = 22.3, t = th / Math.log(2) * Math.log(A0 / A);
   return { theme: 'Datation au plomb 210', consigne: 'Le plomb 210 (t<sub>1/2</sub> = 22,3 ans), apporté par l\'atmosphère, se dépose avec les sédiments au fond d\'un lac ; enfoui, il n\'est plus renouvelé et décroît.',
-    enonce: `<p>Activité massique du plomb 210 dans les sédiments de surface : A<sub>0</sub> = ${fmt(A0)} Bq·kg<sup>−1</sup> ; dans une couche profonde : A = ${fmt(A)} Bq·kg<sup>−1</sup>.</p>`,
+    enonce: `<p>Activité massique du plomb 210 dans les sédiments de surface : A<sub>0</sub> = ${fmt(A0)} Bq·kg<sup>−1</sup> ; dans une couche profonde : A = ${fmt(A)} Bq·kg<sup>−1</sup>.</p><p>On donne : t = ${fr(T12, 'ln 2')} ln(${fr('A<sub>0</sub>', 'A')})</p>`,
     parties: [{ type: 'nombre', q: 'Depuis combien d\'années cette couche est-elle enfouie ?', label: 't =', valeur: t, rel: .02, unite: 'ans', calc: true, signe: false,
       diag: v => (proche(v, th * Math.log(A0 / A), .03) ? 'N\'oublie pas de diviser par ln 2.' : 't = (t<sub>1/2</sub> / ln 2) × ln(A<sub>0</sub>/A).'),
       solution: demo([`t = ${fr(T12, 'ln 2')} ln(${fr('A<sub>0</sub>', 'A')})`, `= ${fr('22,3', 'ln 2')} × ln(${fr(fmt(A0), fmt(A))})`, `≈ ${c_(cs(t, 3) + ' ans')}`]) }] };

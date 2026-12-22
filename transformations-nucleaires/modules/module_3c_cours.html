@@ -33,7 +33,7 @@
    Cours 3c (assets/cours.js, éditeur d'équations commun EQ) :
    1. Définition : N(t½) = N₀/2, N₀/4 après deux demi-vies
    2. Démonstration t½ = ln 2 / λ (EQ.demo, comme en chimie : t½ = ln 2 / k) ;
-      « À toi » : isoler λ (EQ), calculer t½ à partir de λ et λ à partir de t½
+      « À toi » : exprimer t½ à partir de N = N₀e^(−λt), isoler λ (EQ), calculer t½ à partir de λ et λ à partir de t½
    3. Isoler t dans N = N₀e^(−λt) (EQ.demo puis EQ, outil ln) : t = −(1/λ) ln(N/N₀)
    ============================================================ */
 const { exemple, hasard } = COURS;
@@ -41,7 +41,7 @@ const { o, fmt, cs, sci, demo, proche, fr, ex, T12, CALC } = TN;
 const c = h => `<span class="c">${h}</span>`;
 // libellés des grandeurs de l'éditeur
 const G = { N: 'N', N0: 'N<sub>0</sub>', l: 'λ', t: 't', th: 't<sub>1/2</sub>', deux: '2' };
-const MODE_EMPLOI = `<p class="eq-consigne"><b>Comment faire :</b> glisse un outil (×(−1), ln) de la réserve sur <b>un membre</b> de l'équation, puis sur l'autre membre : une opération se fait toujours des deux côtés. Glisse une grandeur pour la déplacer : un facteur passe de l'autre côté du signe = en divisant, un dénominateur en multipliant. ⇄ inverse les deux membres, ↶ annule. Après chaque étape : « Vérifier l'étape ».</p>`;
+const MODE_EMPLOI = `<p class="eq-consigne"><b>Comment faire :</b> glisse un outil (×(−1), ln) de la réserve sur <b>un membre</b> de l'équation, puis sur l'autre membre : une opération se fait toujours des deux côtés. Glisse une grandeur pour la déplacer : un facteur passe de l'autre côté du signe = en divisant, un dénominateur en multipliant. Pour diviser un membre qui contient ln : glisse dessus l'outil fraction (⋯ / ⋯), puis la grandeur au dénominateur. ⇄ inverse les deux membres, ↶ annule. Après chaque étape : « Vérifier l'étape ».</p>`;
 const r = (a, b) => a + Math.random() * (b - a);
 
 // étapes des démonstrations
@@ -108,6 +108,16 @@ function etape2(c_) {
       const l2 = Math.log(2) / th2;
       const uu = { an: 'ans', jour: 'jours', s: 's' }[u];
       c_.aToi(carte, [
+        { titre: `Exprime ${T12} en fonction de λ`, enonce: `<p>On part de la loi de décroissance : N = N<sub>0</sub> ${ex('−λt')}.</p>`,
+          parties: [
+            { type: 'choix', q: `Par quoi remplace-t-on N et t pour faire apparaître la demi-vie ?`, colonne: true,
+              options: [o('ok', `N par N<sub>0</sub> / 2 et t par ${T12}`), o('z', `N par 0 et t par ${T12}`), o('d', `N par N<sub>0</sub> et t par ${T12} / 2`)], bonne: 'ok',
+              indices: { z: 'Au bout d\'une demi-vie, il reste encore la moitié des noyaux.', d: 'N<sub>0</sub>, c\'est le nombre de noyaux à t = 0. Reprends la définition de la demi-vie.' },
+              solution: `À t = ${T12}, la moitié des noyaux s'est désintégrée : N = N<sub>0</sub> / 2.` },
+            EQ.partie(EQ.exercice({ eq: '[N0|deux] = N0 exp(- l th)', g: G, cible: 'th', outils: ['ln'], simplifier: true, simplifierMembres: true,
+              valeurs: () => { const N0v = r(1, 300), lv = r(.01, 2); return { N0: N0v, l: lv, th: Math.log(2) / lv, deux: 2 }; },
+              aides: ['N<sub>0</sub> multiplie les deux membres : touche N<sub>0</sub> à gauche, puis N<sub>0</sub> à droite, ils se simplifient.', 'Applique ln aux deux membres : glisse l\'outil ln sur un membre, puis sur l\'autre.', 'Le signe − gêne : applique ×(−1) aux deux membres.', 'λ multiplie t<sub>1/2</sub> : glisse l\'outil fraction (⋯ / ⋯) sur l\'autre membre, puis λ au dénominateur.', '⇄ inverse les deux membres : t<sub>1/2</sub> doit être à gauche.'] }),
+              { q: `Isole ${T12}.${MODE_EMPLOI}<p class="eq-consigne">Pour simplifier une grandeur présente des deux côtés : touche-la dans un membre, puis dans l'autre.</p>`, solution: `<p>ln(1 / 2) = −ln 2, donc ${T12} = ln 2 / λ.</p>`, etapes: DEMO_DEMI, g: G })] },
         { titre: 'Isole λ', enonce: `<p class="er-consigne">Isole λ dans ${T12} = ln 2 / λ.</p>${MODE_EMPLOI}`,
           parties: [EQ.partie(EQ.exercice({ eq: 'th = [ln(deux)|l]', g: G, cible: 'l', outils: [],
             valeurs: () => { const lv = r(.001, 2); return { l: lv, th: Math.log(2) / lv, deux: 2 }; },
@@ -143,7 +153,7 @@ function etape3(c_) {
         { titre: 'Isole t', enonce: `<p class="er-consigne">Isole t dans N = N<sub>0</sub>e<sup>−λt</sup>.</p>${MODE_EMPLOI}`,
           parties: [EQ.partie(EQ.exercice({ eq: 'N = N0 exp(- l t)', g: G, cible: 't', outils: ['ln'],
             valeurs: () => { const N0v = r(1, 300), lv = r(.01, 2), tv = r(.1, 50); return { N0: N0v, l: lv, t: tv, N: N0v * Math.exp(-lv * tv) }; },
-            aides: ['Isole d\'abord l\'exponentielle : glisse N<sub>0</sub> de l\'autre côté du signe =, il divisera.', 'Applique ln aux deux membres : glisse l\'outil ln sur un membre, puis sur l\'autre.', 'λ multiplie t : glisse-le de l\'autre côté, il divisera.', 'Il reste −t : applique ×(−1) aux deux membres.'] }),
+            aides: ['Isole d\'abord l\'exponentielle : glisse N<sub>0</sub> de l\'autre côté du signe =, il divisera.', 'Applique ln aux deux membres : glisse l\'outil ln sur un membre, puis sur l\'autre.', 'Le signe − gêne : applique ×(−1) aux deux membres.', 'λ multiplie t : glisse l\'outil fraction (⋯ / ⋯) sur l\'autre membre, puis λ au dénominateur.', '⇄ inverse les deux membres : t doit être à gauche.'] }),
             { solution: `<p>t = −ln(N / N<sub>0</sub>) / λ.</p>`, etapes: DEMO_T, g: G })] },
         { titre: 'Calcule la date', enonce: `<p>N<sub>0</sub> = ${sci(N0, 2)} noyaux ; λ = ${sci(l, 3)} ${u.replace(/s$/, '')}<sup>−1</sup>. Il reste N = ${sci(N, 2)} noyaux.</p>`,
           parties: [{ type: 'nombre', q: `À quelle date (en ${u}) ?`, label: 't =', valeur: t, rel: .02, unite: u + CALC, signe: false,

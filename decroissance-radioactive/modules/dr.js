@@ -9,12 +9,15 @@
          p = 1 − e^(−λ Δt) (p ≈ λ quand λ est petit) : ainsi la simulation
          suit exactement la loi N(t) = N₀ e^(−λt), sans biais.
      Mode « dés » : chaque noyau est un dé lancé à chaque seconde ; il se
-         désintègre quand il tombe sur une face colorée (1, 2 ou 3 faces) :
-         p = k / 6, et λ = −ln(1 − p).
+         désintègre quand il tombe sur le 6 (face colorée) : λ = 1/6 s⁻¹.
+         Même calcul de p que ci-dessus : le 6 sort avec la probabilité
+         1 − e^(−1/6) ≈ 0,154, pas 1/6, pour que N(t) suive la loi avec λ = 1/6.
+     L'élève ne voit que λ ; ce calcul est expliqué dans la seule remarque
+     « Pour l'enseignant » (bas de l'onglet Réglages, repliée).
    Figure : grille des noyaux (canvas ; N₀ = 10 000 : grille agrégée,
    1 case = 25 noyaux) et graphique en SVG : N(t) (points, courbe
-   théorique, lecture de t½, N₀/2ⁿ, modèle exponentiel par les moindres
-   carrés sur ln N, tirages superposés et leur moyenne) ou activité A(t)
+   théorique et son équation écrite en lettres puis avec les valeurs, lecture
+   de t½, N₀/2ⁿ, tirages superposés et leur moyenne) ou activité A(t)
    (histogramme des désintégrations par seconde, λN).
    Panneau à onglets : Réglages, Graphique, Défis (« À essayer », cochés
    tout seuls, dans n'importe quel ordre), Questions, Bilan.
@@ -151,15 +154,16 @@ const DR = (function () {
      ============================================================ */
   const st = {
     N0: 400, regle: 'lam', lam: 0.1, des: 0, symb: false, vitesse: 1,   // réglages
-    vue: 'N', theo: true, lnN: true, lect: false, demi: false, garder: false, modele: false,   // graphique
+    vue: 'N', theo: true, lnN: true, lect: false, demi: false, garder: false,   // graphique
     graine: nouvelleGraine(), t: 0, vivant: null, face: null, juste: [], N: [], A: [], sig1: null,
     tirages: [], sel: null, lecture: false,
     // mémoire des défis
     t12mes: {}, ecarts: {}, attente4: null, deuxTirages: false, vuA: false, lu: false, dix: false, reps: {},
   };
   let rng = hasard(st.graine);
-  const lamEff = () => (st.des ? -Math.log(1 - st.des / 6) : st.lam);
-  const proba = () => (st.des ? st.des / 6 : 1 - Math.exp(-st.lam));
+  const LAM_DE = 1 / 6;                                 // mode « dés » : une face colorée sur six
+  const lamEff = () => (st.des ? LAM_DE : st.lam);
+  const proba = () => 1 - Math.exp(-lamEff());          // probabilité pendant Δt = 1 s (voir l'en-tête)
   const t12 = () => LN2 / lamEff();
   const agregat = () => (st.N0 > 1000 ? 25 : 1);        // nombre de noyaux par case
   const cleLam = () => lamEff().toFixed(4);
@@ -177,14 +181,13 @@ const DR = (function () {
   function pas() {
     const n = st.N[st.t];
     if (n === 0) return false;
-    const p = proba(), seuil = 6 - st.des, j = [];
+    const p = proba(), j = [];
     for (let i = 0; i < st.N0; i++) {
       if (!st.vivant[i]) continue;
-      if (st.des) {
-        const f = 1 + Math.floor(rng() * 6);
-        st.face[i] = f;
-        if (f > seuil) { st.vivant[i] = 0; j.push(i); }
-      } else if (rng() < p) { st.vivant[i] = 0; j.push(i); }
+      const oui = rng() < p;
+      // dé : le 6 si le noyau se désintègre, sinon une face de 1 à 5
+      if (st.des) st.face[i] = oui ? 6 : 1 + Math.floor(rng() * 5);
+      if (oui) { st.vivant[i] = 0; j.push(i); }
     }
     st.juste = j; st.t++;
     st.N.push(n - j.length); st.A.push(j.length);
@@ -203,8 +206,8 @@ const DR = (function () {
   }
 
   // simulation complète, sans affichage (tirages superposés, tests)
-  function simuler(N0, lam, graine, des) {
-    const r = hasard(graine), p = des ? des / 6 : 1 - Math.exp(-lam), N = [N0];
+  function simuler(N0, lam, graine) {
+    const r = hasard(graine), p = 1 - Math.exp(-lam), N = [N0];
     let n = N0;
     while (n > 0 && N.length < 4000) {
       let d = 0;
@@ -243,19 +246,6 @@ const DR = (function () {
     return r;
   }
 
-  /* ---------- Modèle exponentiel : moindres carrés sur ln N ---------- */
-  function modeliser() {
-    const pts = [];
-    const min = Math.max(5, st.N0 * 0.05);
-    for (let k = 0; k <= st.t; k++) if (st.N[k] >= min) pts.push([k, Math.log(st.N[k])]);
-    if (pts.length < 3) return null;
-    const n = pts.length;
-    let sx = 0, sy = 0, sxx = 0, sxy = 0;
-    pts.forEach(([x, y]) => { sx += x; sy += y; sxx += x * x; sxy += x * y; });
-    const b = (n * sxy - sx * sy) / (n * sxx - sx * sx), a = (sy - b * sx) / n;
-    return { A: Math.exp(a), k: -b, n };
-  }
-
   /* ============================================================
      PAGE
      ============================================================ */
@@ -277,7 +267,7 @@ const DR = (function () {
       <div><p class="dr-lab">Nombre initial de noyaux N<sub>0</sub></p>
         ${SEG('N0', [['100', '100'], ['200', '200'], ['400', '400'], ['1000', '1' + NB + '000'], ['10000', '10' + NB + '000']], 'Nombre initial de noyaux')}</div>
       <div><p class="dr-lab">Mode</p>
-        ${SEG('des', [['0', 'Probabilité λ'], ['1', 'Dés : 1 face'], ['2', '2 faces'], ['3', '3 faces']], 'Mode : constante λ ou dés')}</div>
+        ${SEG('des', [['0', 'Noyaux'], ['1', 'Dés']], 'Mode : noyaux ou dés')}</div>
       <div data-a="blocLam">
         <div class="dr-ligne"><span class="dr-lab">Régler</span>${SEG('regle', [['lam', 'λ'], ['demi', 't<sub>1/2</sub>']], 'Grandeur réglée')}</div>
         <label class="dr-reglage"><span class="dr-reglage-l"><span data-a="nomCurseur">Constante radioactive λ</span><b data-a="valCurseur"></b></span>
@@ -286,7 +276,27 @@ const DR = (function () {
       </div>
       <div class="dr-valeurs" data-a="valeurs"></div>
       <div><p class="dr-lab">Noyaux</p>${SEG('symb', [['0', 'Couleurs'], ['1', '<sup>14</sup>C' + NB + '→' + NB + '<sup>14</sup>N']], 'Aspect des noyaux')}</div>
-      <div><p class="dr-lab">Vitesse de la lecture</p>${SEG('vit', [['0.5', '×' + NB + '0,5'], ['1', '×' + NB + '1'], ['2', '×' + NB + '2'], ['5', '×' + NB + '5']], 'Vitesse de la lecture')}</div>`;
+      <div><p class="dr-lab">Vitesse de la lecture</p>${SEG('vit', [['0.5', '×' + NB + '0,5'], ['1', '×' + NB + '1'], ['2', '×' + NB + '2'], ['5', '×' + NB + '5']], 'Vitesse de la lecture')}</div>
+      <details class="dr-prof"><summary>Pour l'enseignant : calcul des probabilités</summary>
+        <p>L'élève voit seulement λ, « probabilité de désintégration par unité de temps ». Le simulateur, lui, ne tire pas au sort avec la probabilité λ à chaque seconde.</p>
+        <p><b>Le problème.</b> La probabilité λ${NB}Δt n'est valable que si Δt est très petite devant 1/λ. Or le simulateur avance par pas de Δt = 1${NB}s. Avec p = λ, il resterait :</p>
+        <p class="dr-prof-l">après 1${NB}s : N<sub>0</sub>${NB}(1 − λ)</p>
+        <p class="dr-prof-l">après n secondes : N<sub>0</sub>${NB}(1 − λ)<sup>n</sup></p>
+        <p>et non N<sub>0</sub>${NB}${EXP('−λn')} : la décroissance serait trop rapide. Pour λ = 0,5${NB}s<sup>−1</sup>, la demi-vie serait de 1${NB}s, au lieu de ln${NB}2 / λ ≈ 1,39${NB}s.</p>
+        <p><b>Le calcul exact.</b> On coupe la seconde en k durées très courtes Δt / k. Pendant chacune, le noyau « survit » avec la probabilité 1 − λ${NB}Δt / k. Un noyau ne vieillit pas : ces probabilités se multiplient.</p>
+        <p class="dr-prof-l">P(survivre pendant Δt) = (1 − λ${NB}Δt / k)<sup>k</sup></p>
+        <p class="dr-prof-l">→ ${EXP('−λΔt')} quand k tend vers l'infini</p>
+        <p class="dr-prof-l"><b>p = 1 − ${EXP('−λΔt')}</b></p>
+        <p>C'est cette probabilité p que le simulateur utilise à chaque seconde. En moyenne, N(t) suit alors exactement N<sub>0</sub>${NB}${EXP('−λt')}, quel que soit λ.</p>
+        <table class="dr-prof-t"><thead><tr><th>λ (s<sup>−1</sup>)</th><th>p pendant 1${NB}s</th></tr></thead>
+          <tbody><tr><td>0,02</td><td>0,0198</td></tr><tr><td>0,1</td><td>0,0952</td></tr><tr><td>0,2</td><td>0,181</td></tr><tr><td>0,5</td><td>0,393</td></tr></tbody></table>
+        <p>p est proche de λ quand λ est petit ; l'écart grandit avec λ.</p>
+        <p><b>Mode « Dés ».</b> λ = 1/6${NB}s<sup>−1</sup>, donc le 6 sort avec la probabilité p = 1 − ${EXP('−1/6')} ≈ 0,154, un peu moins souvent qu'avec un vrai dé (1/6 ≈ 0,167).</p>
+        <p>Avec de vrais dés en classe, p = 1/6 par lancer :</p>
+        <p class="dr-prof-l">λ = −ln(1 − 1/6) ≈ 0,182 par lancer</p>
+        <p class="dr-prof-l">t<sub>1/2</sub> = ln${NB}2 / λ ≈ 3,8 lancers</p>
+        <p>contre 4,2${NB}s dans le simulateur.</p>
+      </details>`;
 
     const graphique = `
       <div class="dr-ligne"><span class="dr-lab">Graphique</span>${SEG('vue', [['N', 'N(t)'], ['A', 'Activité A(t)']], 'Grandeur représentée')}</div>
@@ -299,9 +309,6 @@ const DR = (function () {
         ${COCHE('lnN', 'λN (activité attendue)')}
         <p class="dr-p">Chaque barre : nombre de noyaux désintégrés pendant une seconde, c'est-à-dire l'activité A en becquerels (Bq).</p>
       </div>
-      <div class="dr-ligne"><span class="dr-lab">Modélisation exponentielle</span>
-        <button type="button" class="btn-small" data-b="modele" aria-pressed="false">Modéliser</button></div>
-      <div class="dr-modele" data-a="modele"></div>
       <div>${COCHE('garder', 'Garder les tirages précédents (superposés)')}
         <div class="dr-ligne" data-a="blocTirages"><button type="button" class="btn-small" data-b="cinq">+${NB}5 tirages</button>
           <button type="button" class="btn-small" data-b="effacer">Effacer les tirages</button></div>
@@ -332,7 +339,7 @@ const DR = (function () {
     // figure : grille des noyaux (canvas) et graphique (SVG)
     C.fig.innerHTML = `<div class="dr-vue">
       <div class="dr-cases"><div class="dr-leg" data-a="legCases"></div><div class="dr-canvas-z"><canvas data-a="cv" role="img" aria-label="Grille des noyaux"></canvas></div></div>
-      <div class="dr-graphe"><div class="dr-leg" data-a="legGraphe"></div><div class="dr-svg-z" data-a="svgz"></div></div></div>`;
+      <div class="dr-graphe"><div class="dr-leg" data-a="legGraphe"></div><div class="dr-svg-z"><div class="dr-svg-in" data-a="svgz"></div><div class="dr-equation" data-a="equation"></div></div></div></div>`;
     const cv = $('cv'), svgz = $('svgz');
 
     /* ---------- Grille des noyaux (canvas) ---------- */
@@ -375,11 +382,10 @@ const DR = (function () {
         if (st.des && cote >= 14) {
           // dé : face tirée (points), faces colorées en orange
           const f = st.face[k];
-          const colore = f > 6 - st.des;
           carre(x, y, vivant ? BLANC : vient ? (clignote ? JAUNE : FACE) : FILS);
           c.strokeStyle = vivant ? PERE : vient ? FACE : FILS; c.lineWidth = 1.5;
           c.beginPath(); if (c.roundRect) c.roundRect(x + .75, y + .75, cote - 1.5, cote - 1.5, rayon); else c.rect(x + .75, y + .75, cote - 1.5, cote - 1.5); c.stroke();
-          if (f && (vivant || vient)) points(c, x, y, cote, f, vivant ? ENCRE : BLANC, colore && vivant);
+          if (f && (vivant || vient)) points(c, x, y, cote, f, vivant ? ENCRE : BLANC);
           continue;
         }
         carre(x, y, vivant ? PERE : clignote ? JAUNE : FILS);
@@ -406,13 +412,16 @@ const DR = (function () {
       return (r <= 1 ? 1 : r <= 2 ? 2 : r <= 5 ? 5 : 10) * p;
     }
     let geom = null;
+    // étiquette de la figure : le halo blanc est dessiné d'abord, à part, sinon celui d'un caractère cache le précédent
+    const etiq = (x, y, cls, h) => `<text class="${cls} dr-halo" x="${x}" y="${y}" aria-hidden="true">${h}</text><text class="${cls}" x="${x}" y="${y}">${h}</text>`;
+    const N0T = 'N<tspan font-size="75%" dy="4">0</tspan><tspan dy="-4" dx="1.5">';   // N₀ en SVG, suivi du texte à fermer par </tspan>
     function dessinerGraphe() {
       // projection (assets/projection.js) : repère réduit de k, donc textes et traits agrandis de k
       const k = window.PROJ ? PROJ.k() : 1;
       const W = svgz.clientWidth / k, H = svgz.clientHeight / k;
       if (W < 40 || H < 40) return;
       const tel = C.tel();
-      const m = { g: tel ? 40 : 48, d: 14, h: 20, b: tel ? 34 : 38 };
+      const m = { g: tel ? 44 : 52, d: 14, h: 20, b: tel ? 36 : 40 };
       const th = t12(), lam = lamEff();
       const base = Math.max(4 * th, st.t, 8);
       const pasX = pasRond(base, tel ? 5 : 8), xMax = Math.ceil(base / pasX) * pasX;
@@ -425,7 +434,7 @@ const DR = (function () {
       geom = { X, Y, xMax, yMax, m, W, H };
       let s = '';
       // quadrillage et graduations
-      for (let v = 0; v <= xMax + 1e-9; v += pasX) s += `<line class="dr-grille" x1="${X(v)}" y1="${m.h}" x2="${X(v)}" y2="${H - m.b}"/><text class="dr-grad" x="${X(v)}" y="${H - m.b + 15}" text-anchor="middle">${grad(v)}</text>`;
+      for (let v = 0; v <= xMax + 1e-9; v += pasX) s += `<line class="dr-grille" x1="${X(v)}" y1="${m.h}" x2="${X(v)}" y2="${H - m.b}"/><text class="dr-grad" x="${X(v)}" y="${H - m.b + 16}" text-anchor="middle">${grad(v)}</text>`;
       for (let v = 0; v <= yMax + 1e-9; v += pasY) s += `<line class="dr-grille" x1="${m.g}" y1="${Y(v)}" x2="${W - m.d}" y2="${Y(v)}"/><text class="dr-grad" x="${m.g - 5}" y="${Y(v) + 4}" text-anchor="end">${ent(v)}</text>`;
       // axes avec leur flèche (pointe dans l'axe du trait)
       s += `<path class="dr-axe" d="M${m.g} ${H - m.b}H${W - 4}M${m.g} ${H - m.b}V4"/>`;
@@ -440,8 +449,6 @@ const DR = (function () {
         const moy = moyenne();
         if (moy && moy.length > 1) s += `<path class="dr-moy" d="${ligne(moy.slice(0, Math.ceil(xMax) + 1))}"/>`;
         if (st.theo) s += `<path class="dr-theo" d="${chemin(t => st.N0 * Math.exp(-lam * t), 0, xMax, 160)}"/>`;
-        const md = st.modele ? modeliser() : null;
-        if (md) s += `<path class="dr-mod" d="${chemin(t => md.A * Math.exp(-md.k * t), 0, xMax, 160)}"/>`;
         // points de la simulation
         s += `<path class="dr-trait" d="${ligne(st.N)}"/>`;
         if (st.t <= 150) s += st.N.map((v, k) => `<circle class="dr-pt" cx="${X(k).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="${tel ? 2.2 : 2.8}"/>`).join('');
@@ -451,7 +458,8 @@ const DR = (function () {
             const tn = n * th, v = st.N0 / Math.pow(2, n);
             if (tn > xMax || Y(v) > H - m.b - 3) break;
             s += `<path class="dr-niv" d="M${m.g} ${Y(v)}H${X(tn)}V${H - m.b}"/>`;
-            if (Y(v) < H - m.b - 12) s += `<text class="dr-niv-t" x="${X(tn) + 4}" y="${Y(v) - 4}">N<tspan font-size="8" dy="3">0</tspan><tspan dy="-3">/${n === 1 ? '2' : '2'}</tspan>${n > 1 ? `<tspan font-size="8" dy="-5">${n}</tspan>` : ''}</text>`;
+            // au-delà de la 3e demi-vie, les étiquettes se chevaucheraient au bas de la courbe ; N₀/2 est déjà écrit par la lecture de t½
+            if (Y(v) < H - m.b - 20 && !(n === 1 && st.lect)) s += etiq(X(tn) + 5, Y(v) - 5, 'dr-niv-t', `${N0T}/2</tspan>${n > 1 ? `<tspan font-size="75%" dy="-6">${n}</tspan>` : ''}`);
           }
         }
         // lecture de t½
@@ -460,9 +468,9 @@ const DR = (function () {
           if (st.t12exp != null) {
             const xt = X(st.t12exp);
             s += `<path class="dr-lect" d="M${m.g} ${y2}H${xt}V${H - m.b}"/><circle class="dr-sel-p" cx="${xt}" cy="${y2}" r="4"/>`;
-            s += `<text class="dr-lect-t" x="${xt + 6}" y="${H - m.b - 8}">t<tspan font-size="9" dy="3">1/2</tspan><tspan dy="-3"> ≈ ${fmt(st.t12exp, 2)} s</tspan></text>`;
+            s += etiq(xt + 6, H - m.b - 9, 'dr-lect-t', `t<tspan font-size="75%" dy="4">1/2</tspan><tspan dy="-4"> ≈ ${fmt(st.t12exp, 2)} s</tspan>`);
           } else s += `<path class="dr-lect" d="M${m.g} ${y2}H${W - m.d}"/>`;
-          s += `<text class="dr-lect-t" x="${m.g + 6}" y="${y2 - 6}">N<tspan font-size="9" dy="3">0</tspan><tspan dy="-3">/2</tspan></text>`;
+          s += etiq(st.t12exp != null ? X(st.t12exp) + 9 : m.g + 6, y2 - 7, 'dr-lect-t', `${N0T}/2</tspan>`);
         }
       } else {
         // activité : barres (désintégrations pendant chaque seconde) et λN
@@ -488,7 +496,7 @@ const DR = (function () {
       const k = st.sel, lam = lamEff();
       C.message(st.vue === 'N'
         ? `t${NB}=${NB}${k}${NB}s : N${NB}=${NB}${ent(st.N[k])} noyaux (loi : N<sub>0</sub>${NB}${EXP('−λt')}${NB}≈${NB}${ent(st.N0 * Math.exp(-lam * k))}).`
-        : `Entre t${NB}=${NB}${k - 1}${NB}s et t${NB}=${NB}${k}${NB}s : ${st.A[k]} désintégrations, A${NB}≈${NB}${st.A[k]}${NB}Bq (λN${NB}≈${NB}${fmt(lam * st.N[k - 1], 3)}${NB}Bq).`);
+        : `Entre t${NB}=${NB}${k - 1}${NB}s et t${NB}=${NB}${k}${NB}s : ${st.A[k]} désintégrations, A${NB}≈${NB}${st.A[k]}${NB}Bq (λN${NB}≈${NB}${fmt(lam * (st.N[k - 1] + st.N[k]) / 2, 3)}${NB}Bq).`);
       dessinerGraphe();
     });
 
@@ -496,12 +504,17 @@ const DR = (function () {
     function legendes() {
       const ag = agregat();
       $('legCases').innerHTML = (st.des
-        ? `<span><i class="dr-l-pere" style="background:var(--sheet);box-shadow:inset 0 0 0 1.5px var(--accent)"></i>dé (noyau père)</span><span><i class="dr-l-face"></i>face${st.des > 1 ? 's' : ''} colorée${st.des > 1 ? 's' : ''} : ${st.des > 1 ? `${6 - st.des + 1} à 6` : '6'}</span><span><i class="dr-l-fils"></i>désintégré</span>`
+        ? `<span><i class="dr-l-pere" style="background:var(--sheet);box-shadow:inset 0 0 0 1.5px var(--accent)"></i>dé (noyau père)</span><span><i class="dr-l-face"></i>6 : se désintègre</span><span><i class="dr-l-fils"></i>désintégré</span>`
         : `<span><i class="dr-l-pere"></i>${st.symb ? '<sup>14</sup>C (père)' : 'non désintégré'}</span><span><i class="dr-l-flash"></i>se désintègre</span><span><i class="dr-l-fils"></i>${st.symb ? '<sup>14</sup>N (fils)' : 'désintégré'}</span>`)
         + (ag > 1 ? `<span>1 case${NB}=${NB}${ag} noyaux</span>` : '');
       $('legGraphe').innerHTML = st.vue === 'N'
-        ? `<span><s></s>simulation</span>${st.theo ? `<span><s class="dr-s-theo"></s>N<sub>0</sub>${NB}${EXP('−λt')}</span>` : ''}${st.tirages.length ? `<span><s class="dr-s-autre"></s>autres tirages</span>` : ''}${moyenne() ? `<span><s class="dr-s-moy"></s>moyenne</span>` : ''}${st.modele ? `<span><s class="dr-s-mod"></s>modèle</span>` : ''}`
-        : `<span><i class="dr-l-barre"></i>A (désintégrations par seconde)</span>${st.lnN ? `<span><s class="dr-s-ln"></s>λN</span>` : ''}${st.theo ? `<span><s class="dr-s-theo"></s>λN<sub>0</sub>${NB}${EXP('−λt')}</span>` : ''}`;
+        ? `<span><s></s>simulation</span>${st.theo ? '<span><s class="dr-s-theo"></s>courbe théorique</span>' : ''}${st.tirages.length ? `<span><s class="dr-s-autre"></s>autres tirages</span>` : ''}${moyenne() ? `<span><s class="dr-s-moy"></s>moyenne</span>` : ''}`
+        : `<span><i class="dr-l-barre"></i>A (désintégrations par seconde)</span>${st.lnN ? `<span><s class="dr-s-ln"></s>λN</span>` : ''}${st.theo ? '<span><s class="dr-s-theo"></s>courbe théorique</span>' : ''}`;
+      // équation de la courbe théorique, en lettres puis avec les valeurs de N₀ et de λ
+      const lam = lamEff(), l = fmt(lam, lam < 0.1 ? 2 : st.des ? 3 : 2), expo = EXP(`−${l}${NB}t`);
+      $('equation').innerHTML = !st.theo ? '' : st.vue === 'N'
+        ? `<span>N(t) = N<sub>0</sub>${NB}${EXP('−λt')}</span><span>N(t) = ${ent(st.N0)} × ${expo}</span>`
+        : `<span>A(t) = λN<sub>0</sub>${NB}${EXP('−λt')}</span><span>A(t) = ${fmt(lam * st.N0, 3)} × ${expo}</span>`;
     }
     function compteurs() {
       const n = st.N[st.t];
@@ -515,11 +528,9 @@ const DR = (function () {
     function valeurs() {
       const lam = lamEff(), th = t12();
       $('valeurs').innerHTML = st.des
-        ? `<p>Probabilité de désintégration par lancer (1${NB}s) : <b>p${NB}=${NB}${st.des}/6</b>.</p>
-           <p>λ${NB}=${NB}−ln(1${NB}−${NB}p)${NB}=${NB}<b>${fmt(lam, 3)}${NB}s<sup>−1</sup></b> ${info(`Pour une petite probabilité p par seconde, λ${NB}≈${NB}p. Exactement, la probabilité de désintégration pendant Δt${NB}=${NB}1${NB}s vaut p${NB}=${NB}1${NB}−${NB}${EXP('−λΔt')}.`, 'Lien entre p et λ')}</p>
-           <p>t<sub>1/2</sub>${NB}=${NB}ln${NB}2${NB}/${NB}λ${NB}=${NB}<b>${fmt(th, 3)}${NB}s</b></p>`
-        : `<p>λ${NB}=${NB}<b>${fmt(lam, 3)}${NB}s<sup>−1</sup></b> ; t<sub>1/2</sub>${NB}=${NB}ln${NB}2${NB}/${NB}λ${NB}=${NB}<b>${fmt(th, 3)}${NB}s</b></p>
-           <p>Probabilité de désintégration pendant une seconde : p${NB}=${NB}1${NB}−${NB}${EXP('−λ')}${NB}=${NB}${fmt(proba(), 3)} ${info(`λ est la probabilité de désintégration par unité de temps. Pendant une durée Δt courte, la probabilité vaut λΔt ; pendant Δt${NB}=${NB}1${NB}s, elle vaut exactement p${NB}=${NB}1${NB}−${NB}${EXP('−λΔt')}, proche de λ quand λ est petit. C'est elle que le simulateur utilise.`, 'Probabilité pendant une seconde')}</p>`;
+        ? '<p>Chaque noyau est un dé, lancé toutes les secondes : il se désintègre quand il tombe sur le 6.</p>' : '';
+      $('valeurs').innerHTML += `<p class="dr-grand">λ = <b>${st.des ? '1/6 ≈ ' : ''}${fmt(lam, 3)}${NB}s<sup>−1</sup></b></p>
+        <p class="dr-grand">t<sub>1/2</sub> = ln${NB}2 / λ = <b>${fmt(th, 3)}${NB}s</b></p>`;
       const cur = $('curseur');
       if (st.regle === 'lam') {
         cur.min = 0.02; cur.max = 0.7; cur.step = 0.01; cur.value = st.lam;
@@ -538,15 +549,9 @@ const DR = (function () {
       qa('[data-c]').forEach(c => { c.checked = !!st[c.dataset.c]; });
       $('optN').style.display = st.vue === 'N' ? '' : 'none';
       $('optA').style.display = st.vue === 'A' ? '' : 'none';
-      q('[data-b="modele"]').setAttribute('aria-pressed', st.modele ? 'true' : 'false');
-      q('[data-b="modele"]').textContent = st.modele ? 'Cacher le modèle' : 'Modéliser';
       $('blocTirages').style.display = st.garder ? '' : 'none';
     }
     function panneauGraphe() {
-      // modèle exponentiel, comme un tableur ou Regressi
-      const md = st.modele ? modeliser() : null;
-      $('modele').innerHTML = !st.modele ? '' : !md ? 'Fais d\'abord quelques itérations.'
-        : `Modèle N(t)${NB}=${NB}a${NB}×${NB}${EXP('−k t')} (moindres carrés sur ln${NB}N, ${md.n} points) :<br>a${NB}=${NB}<b>${ent(md.A)}</b> ; k${NB}=${NB}<b>${fmt(md.k, 3)}${NB}s<sup>−1</sup></b><br>λ réglé : ${fmt(lamEff(), 3)}${NB}s<sup>−1</sup> ; ln${NB}2${NB}/${NB}k${NB}=${NB}${fmt(LN2 / md.k, 3)}${NB}s`;
       const v = aT12();
       if (st.garder && v.length >= 2) {
         const mi = Math.min(...v), ma = Math.max(...v), rel = (ma - mi) / (st.N0 / 2);
@@ -630,7 +635,7 @@ const DR = (function () {
       if (questions) questions.maj();
     }
     function cinqTirages() {
-      for (let i = 0; i < 5; i++) st.tirages.push({ N: simuler(st.N0, st.lam, nouvelleGraine(), st.des) });
+      for (let i = 0; i < 5; i++) st.tirages.push({ N: simuler(st.N0, lamEff(), nouvelleGraine()) });
       tout();
     }
 
@@ -641,7 +646,6 @@ const DR = (function () {
     q('[data-b="tirage"]').onclick = nouveauTirage;
     q('[data-b="cinq"]').onclick = cinqTirages;
     q('[data-b="effacer"]').onclick = () => { st.tirages = []; tout(); };
-    q('[data-b="modele"]').onclick = () => { st.modele = !st.modele; tout(); };
     qa('[data-seg]').forEach(g => g.querySelectorAll('button').forEach(b => {
       b.onclick = () => {
         const v = b.dataset.v;
@@ -663,7 +667,8 @@ const DR = (function () {
       const v = Number(cur.value);
       const lam = st.regle === 'lam' ? v : LN2 / v;
       $('valCurseur').innerHTML = st.regle === 'lam' ? `${fmt(v, 2)}${NB}s<sup>−1</sup>` : `${fmt(v, 3)}${NB}s`;
-      $('valeurs').querySelector('b').innerHTML = `${fmt(lam, 3)}${NB}s<sup>−1</sup>`;
+      const [bl, bt] = $('valeurs').querySelectorAll('b');
+      bl.innerHTML = `${fmt(lam, 3)}${NB}s<sup>−1</sup>`; bt.innerHTML = `${fmt(LN2 / lam, 3)}${NB}s`;
     });
     cur.addEventListener('change', () => { const v = Number(cur.value); regler({ lam: st.regle === 'lam' ? v : LN2 / v }); });
 
@@ -679,7 +684,7 @@ const DR = (function () {
       { t: `Affiche l'<b>activité A(t)</b> avec λN et fais au moins 10 itérations (N<sub>0</sub>${NB}≥${NB}400). ${QA.q}`, q: QA, ok: e => e.vuA && e.N0 >= 400 && e.reps.qa,
         preparer: () => { st.vue = 'A'; st.lnN = true; regler({ N0: 1000 }); C.onglet('graphe'); C.message('Lance la lecture et regarde les barres suivre λN.'); } },
       { t: `<b>Lis t<sub>1/2</sub></b> sur la courbe N(t) (quand N${NB}=${NB}N<sub>0</sub>/2), puis compare à ln${NB}2${NB}/${NB}λ.`, lire: true, ok: e => e.lu,
-        preparer: () => { st.vue = 'N'; regler({ N0: 1000 }); C.message('Avance jusqu\'à ce qu\'il reste moins de la moitié des noyaux ; « Lecture de t½ » (onglet Graphique) aide à lire.'); } },
+        preparer: () => { st.vue = 'N'; regler({ N0: 1000 }); C.message('Avance jusqu\'à ce qu\'il reste moins de la moitié des noyaux ; « Lecture de t½ » (onglet Graphe) aide à lire.'); } },
       { t: () => `Montre que la <b>demi-vie ne dépend pas de N<sub>0</sub></b> : avec le même λ, mesure t<sub>1/2</sub> pour deux valeurs de N<sub>0</sub>. Mesures : ${mesures()}.`,
         ok: e => Object.values(e.t12mes).some(m => Object.keys(m).length >= 2),
         preparer: () => { st.vue = 'N'; st.lect = true; regler({ N0: 400 }); C.message('Termine cette simulation, puis change N₀ et recommence.'); } },

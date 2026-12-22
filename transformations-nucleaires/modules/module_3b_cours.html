@@ -28,7 +28,7 @@
 <script>
 /* ============================================================
    Cours 3b (assets/cours.js) : notion → exemple → « À toi ».
-   1. Établir l'équation différentielle : A = −dN/dt et A = λN ⟹ dN/dt + λN = 0 (forme y′ + ay = 0)
+   1. L'équation différentielle donnée, puis l'établir en trois parties de même niveau : A = −dN/dt et A = λN ⟹ dN/dt + λN = 0 (forme y′ + ay = 0)
    2. Solution N(t) = N₀e^(−λt) : solutions de y′ = ay + b (y = K e^(at) − b/a), N(0) = N₀ ;
       vérification en dérivant (comme pour le circuit RC) ; même allure pour A(t) et m(t)
    ============================================================ */
@@ -39,13 +39,24 @@ const c = h => `<span class="c">${h}</span>`;
 /* ---------- 1. Établir l'équation différentielle ---------- */
 function etape1(c_) {
   const carte = c_.carte('1. L\'équation différentielle');
-  c_.ajouter(carte, `<div class="cours-bloc">
-      <p>Pendant une petite durée Δt, le nombre de noyaux radioactifs varie de ΔN, <b>négatif</b> (des noyaux disparaissent). Le nombre de désintégrations par seconde est donc :</p>
-      <div class="cle"><p class="crs-formule">A = −${fr('ΔN', 'Δt')}</p><p>et quand Δt tend vers 0 :</p><p class="crs-formule">A = −${dd('N')}</p></div>
-      <p>Or l'activité vaut aussi A = λN (cours précédent).</p>
-    </div>
-    ${exemple(demo([`A = −${dd('N')} et A = λ N`, `⟹ −${dd('N')} = λ N`, `⟺ ${c(`${dd('N')} + λ N = 0`)}`, '> à savoir établir.']), 'Démonstration')}
-    <div class="cle"><p>C'est une équation différentielle du premier ordre de la forme <b>y′ + a y = 0</b>, avec y = N et a = λ (comme la décharge d'un condensateur ou la cinétique d'ordre 1).</p></div>`);
+  c_.ajouter(carte, `<div class="cle"><p><b class="cle-titre">Équation différentielle.</b> Le nombre N(t) de noyaux radioactifs vérifie :</p>
+      <p class="crs-formule">${dd('N')} + λ N = 0</p>
+      <p>Elle est du premier ordre, de la forme <b>y′ + a y = 0</b>, avec y = N et a = λ (comme la décharge d'un condensateur ou la cinétique d'ordre 1).</p></div>
+    <div class="cours-bloc tn-etablir"><p class="tn-etablir-t">Savoir établir l'équation différentielle</p>
+      <section><h4><span>1</span>L'activité, variation du nombre de noyaux</h4>
+        <p class="crs-formule">A = −${dd('N')}</p>
+        <p>L'activité A est le nombre de noyaux qui se désintègrent par seconde.</p>
+        <p>Pendant Δt, N varie de ΔN, <b>négatif</b> car des noyaux disparaissent : −ΔN noyaux se sont désintégrés.</p>
+        <p>Donc A = −${fr('ΔN', 'Δt')}, et quand Δt tend vers 0 : A = −${dd('N')}.</p></section>
+      <section><h4><span>2</span>L'activité, proportionnelle au nombre de noyaux</h4>
+        <p class="crs-formule">A = λ N</p>
+        <p>λ est la probabilité qu'a un noyau de se désintégrer par unité de temps.</p>
+        <p>Avec N noyaux, il y a donc en moyenne λ × N désintégrations par seconde.</p></section>
+      <section><h4><span>3</span>On égale les deux expressions de A</h4>
+        <p class="crs-formule">−${dd('N')} = λ N</p>
+        <p>On ajoute ${dd('N')} aux deux membres : 0 = λ N + ${dd('N')}.</p>
+        <p class="crs-formule">⟺ <span class="c">${dd('N')} + λ N = 0</span></p></section>
+    </div>`);
   c_.aToi(carte, [
     { titre: 'Le signe −', parties: [{ type: 'choix', q: `Pourquoi y a-t-il un signe − dans A = −${dd('N')} ?`, colonne: true,
       options: [o('ok', `N diminue : ${dd('N')} est négatif, et l'activité est positive`), o('conv', 'C\'est une convention sans raison'), o('neg', 'Parce que l\'activité est négative')], bonne: 'ok',

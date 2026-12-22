@@ -649,7 +649,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .tn-nuc { display: inline-flex; align-items: center; vertical-align: middle; white-space: nowrap; }
 .tn-az { display: inline-flex; flex-direction: column; align-items: flex-end; font-size: .62em; line-height: 1.08; font-weight: 700; margin-right: .08em; font-variant-numeric: tabular-nums; }
 .tn-s { font-weight: 700; }
-.tn-eq { display: inline-flex; align-items: center; flex-wrap: nowrap; gap: .3em; white-space: nowrap; }
+.tn-eq { display: inline-flex; align-items: center; vertical-align: middle; flex-wrap: nowrap; gap: .3em; white-space: nowrap; }
 .tn-plus, .tn-fl { font-weight: 700; color: var(--ink-2); padding: 0 .12em; }
 .tn-fl { color: var(--ink); }
 .ph-formule .tn-eq, .ph-calc .tn-eq { font-size: 1em; }
@@ -767,7 +767,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .tn-carre { vertical-align: -2px; margin-right: 2px; }
 
 /* ============================================================
-   ATELIER « DIAGRAMME DE SEGRÉ » (module 1, modules/segre.js)
+   ATELIER « DIAGRAMME DE SEGRÉ » (application diagramme-segre/)
    ============================================================ */
 .tn-segre .tn-sim-fig > svg { touch-action: none; cursor: grab; }
 .tn-segre-carte { position: absolute; top: 6px; left: 36px; background: var(--sheet); border-radius: 8px; box-shadow: 0 0 0 1px var(--line); cursor: pointer; touch-action: none; line-height: 0; }
@@ -798,3 +798,15 @@ sub, sup { font-size: .7em; line-height: 0; }
   /* diagramme de Segré agrandi : la mini-carte reste à droite de l'axe Z */
   html.projection .tn-segre-carte { left: 52px; }
 }
+
+/* ---------- fiche 2 : tableau des types de radioactivité (dans un encadré .cle : cases blanches) ---------- */
+.cle .tn-tab-types { background: var(--sheet); margin: 10px 0; }
+.tn-tab-types td { vertical-align: middle; line-height: 1.45; }
+
+/* ---------- cours 3b : « Savoir établir », trois parties de même présentation, formules mises en avant ---------- */
+.tn-etablir-t { font-weight: 800; font-size: 1.1rem; }
+.tn-etablir section { background: var(--sheet); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; margin-top: 10px; }
+.tn-etablir h4 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 1rem; font-weight: 800; color: var(--accent-ink); }
+.tn-etablir h4 span { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--cle-bg); font-size: .9rem; }
+.tn-etablir .crs-formule { background: var(--cle-bg); border-radius: 12px; padding: 8px 12px; }
+.tn-etablir .crs-formule .c { color: var(--accent-ink); }

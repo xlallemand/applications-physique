@@ -1,9 +1,9 @@
 /* ============================================================
-   Cadre des pages sur un écran de l'application « Transformations nucléaires » (atelier du
-   diagramme de Segré), repris de cinetique-chimique/modules/sim.js (issu de circuit-rc/modules/sim.js ;
+   Cadre de la page sur un écran de l'application « Diagramme de Segré » (ancien atelier de
+   « Transformations nucléaires »), repris de cinetique-chimique/modules/sim.js (issu de circuit-rc/modules/sim.js ;
    modèle : atome-ions/, cadreSim et defis).
    TN.cadre(zone, cfg) → { $, zone, onglet, message, fig, tel(), courant() }
-     cfg = { badge, titre, cls (classe ajoutée), bande (HTML au-dessus de la figure), bas (HTML sous la figure),
+     cfg = { badge, titre, lien (HTML à droite du titre), cls (classe ajoutée), bande (HTML au-dessus de la figure), bas (HTML sous la figure),
              onglets: [{ id, nom, sections: [ids], sectionsOrdi, tel (onglet du téléphone seulement),
                          ordi (onglet de l'ordinateur seulement) }],
              sections: [{ id, html }], surOnglet(id) }
@@ -32,6 +32,7 @@
     zone.innerHTML = `<div class="tn-sim${cfg.cls ? " " + cfg.cls : ""}">
       <div class="er-card tn-sim-tete">
         <div class="tn-sim-titre"><span class="er-badge">${cfg.badge}</span><h2 class="er-titre">${cfg.titre}</h2></div>
+        ${cfg.lien || ''}
         <span data-plein></span>
       </div>
       <div class="tn-sim-corps">
@@ -115,7 +116,7 @@
       // (Essayer, réponses du défi 4) entre l'appui et le relâchement ferait perdre le clic
       if (faits.every(Boolean)) {
         zone.querySelector('[data-a="bilanDefis"]').innerHTML = opts.bilan ? `<div class="callout-success tn-sim-msg-in">${opts.bilan}</div>` : '';
-        if (!marque) { marque = true; window.SOM.marquer({ fait: true }); }
+        if (!marque) { marque = true; window.SOM.marquer({ fait: true }, 'index'); }
       }
     }
     return { verifier, faits, tousFaits: () => faits.every(Boolean), choisi: () => choisi };

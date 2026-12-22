@@ -62,6 +62,7 @@ NBSP = ' '
 # (clé : « dossier/page », ou « dossier » pour une application d'une seule page)
 EXCEPTIONS = {
     'decroissance-radioactive': 'simulateur',
+    'diagramme-segre': 'atelier',
     'double-periodicite': 'simulateur',
     'audiogramme': 'simulateur',
     'dissolution': 'simulateur',

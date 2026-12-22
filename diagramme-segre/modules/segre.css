@@ -1,0 +1,17 @@
+/* ============================================================
+   Diagramme de Segré — styles propres à l'atelier devenu application
+   (cadre, panneau et figure : transformations-nucleaires/modules/tn.css)
+   ============================================================ */
+body { margin: 0; }
+.er-page.segre-page { margin: 0; }
+/* hauteur de l'écran sous le bandeau du haut (60 px) */
+.segre-page .tn-sim, html.pe-actif .segre-page .tn-sim { height: calc(100vh - 60px - 20px); height: calc(100dvh - 60px - 20px); min-height: 540px; }
+/* lien vers la vidéo : dans le bandeau de l'atelier (ordinateur), au-dessus de la figure (téléphone, bandeau caché) */
+.segre-video { color: var(--accent-ink); font-weight: 700; font-size: .92rem; line-height: 1.3; }
+.segre-video:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.segre-page .tn-sim-tete .segre-video { margin-left: auto; text-align: right; }
+.segre-page .tn-sim-bande .segre-video { display: none; }
+@media (max-width: 899px) {
+  .segre-page .tn-sim { height: calc(100vh - 60px - 16px); height: calc(100dvh - 60px - 16px); min-height: 600px; }
+  .segre-page .tn-sim-bande .segre-video { display: block; font-size: .8rem; padding: 4px 0; }
+}
