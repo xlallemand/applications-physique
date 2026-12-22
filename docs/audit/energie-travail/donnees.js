@@ -22,7 +22,10 @@ window.AUDIT = {
    "constat": "Question 6, réponse attendue de l'ordre de 10<sup>−10</sup> mol. Le champ est un simple nombre : « 10^-10 » et « 1,6×10^-10 » sont refusés avec « Écris un nombre (avec une virgule si besoin) ». Il faut taper 1e-10 ou 0,0000000001, ce que rien n'indique. L'élève est bloqué sur une réponse juste.",
    "prop": "Mettre le champ en écriture scientifique utilisé partout ailleurs (« … × 10 … »), en gardant l'acceptation de l'ordre de grandeur.",
    "ou": "modules/exercices.js (fonction « complexe »)",
-   "page": "modules/module_4.html"
+   "page": "modules/module_4.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
   },
   {
    "id": "ET-02",
@@ -33,7 +36,10 @@ window.AUDIT = {
    "constat": "Série 3 : 43 bonnes réponses sur 45 sont en première position. Série 1 : 21 sur 26. Exercices : 14 sur 16. C'est pareil dans la plupart des « À toi ». Les questions « écris le théorème », elles, sont déjà mélangées.",
    "prop": "Mélanger les choix, sauf quand l'ordre a un sens (moteur / résistant / nul). Pour ceux-là, varier la position de la bonne réponse.",
    "ou": "séries 1 à 3, cours 1a à 3b, modules/exercices.js (fabrique « choix »)",
-   "page": "modules/module_3_questions.html"
+   "page": "modules/module_3_questions.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
   },
   {
    "id": "ET-03",
@@ -44,7 +50,10 @@ window.AUDIT = {
    "constat": "Les exemples et les questions du module 2 n'utilisent que des trajets verticaux ou horizontaux. La descente d'une pente, situation la plus courante dans les sujets, n'apparaît que dans l'exercice 8 et dans un « À toi » du cours 3c. L'élève n'apprend pas à distinguer la hauteur h (poids) de la longueur AB (frottements).",
    "prop": "Ajouter au cours 2c un exemple 4 « Une luge sur une pente avec frottements » : schéma avec h et AB, travail de chaque force, vitesse en bas. Ajouter cette situation à la série 2, avec le diagnostic « h et AB confondus ».",
    "ou": "modules/module_2c_cours.html, module_2_questions.html, modules/et.js (schéma)",
-   "page": "modules/module_2c_cours.html"
+   "page": "modules/module_2c_cours.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
   },
   {
    "id": "ET-04",
@@ -55,7 +64,10 @@ window.AUDIT = {
    "constat": "C'est un choix de ta part (corrections du 28 novembre), au cours 3b et dans la fiche 3. Mais la raison donnée (« dans les autres situations, il existe d'autres énergies potentielles ») n'est pas exacte pour une piste sans frottements : la réaction normale ne travaille pas, donc E<sub>pp</sub> suffit.<br>L'élève rencontre justement ces cas ailleurs : le skieur du simulateur, le wagonnet de la série 3, la « méthode 2 » de l'exercice 8 (tremplin).",
    "prop": "Garder la méthode sur la chute libre et ajouter une phrase : « Sur une piste sans frottements, la réaction normale ne travaille pas : E<sub>m</sub> se conserve aussi. » Si tu préfères garder la règle stricte, refuse : rien ne change.",
    "ou": "modules/module_3b_cours.html, fiche_3.html",
-   "page": "modules/module_3b_cours.html"
+   "page": "modules/module_3b_cours.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
   },
   {
    "id": "ET-05",
@@ -66,7 +78,10 @@ window.AUDIT = {
    "constat": "Série 1 : « Travail nul » a toujours pour réponse « nul », et « Angle obtus » b) toujours « résistant ». « Chemin suivi » est identique à chaque fois.<br>Série 2 : « La somme des travaux est… » est toujours négative.<br>Série 3 : « Énergie perdue » et « Force de frottement » (5 réponses à elles deux) ne changent jamais.",
    "prop": "Ajouter des cas contraires (accélération, poids sur une pente) et des contextes variés. Les questions sur les frottements de la série 3 restent sans calcul, comme tu l'as demandé.",
    "ou": "modules/module_1_questions.html, module_2_questions.html, module_3_questions.html",
-   "page": "modules/module_3_questions.html"
+   "page": "modules/module_3_questions.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
   },
   {
    "id": "ET-06",
@@ -77,7 +92,10 @@ window.AUDIT = {
    "constat": "Cours 1d : l'encadré donne W = q U avec « U : tension entre les deux armatures ». Pour un électron accéléré, q U = −e U, alors que le travail vaut +e U. L'explication vient ensuite, mais la fiche et l'exercice 1 mélangent U et U<sub>AB</sub>.",
    "prop": "Écrire W<sub>AB</sub> = q U<sub>AB</sub>, avec U<sub>AB</sub> = V<sub>A</sub> − V<sub>B</sub>, puis garder la « méthode simple » : |q| U et le signe d'après le sens de la force.",
    "ou": "modules/module_1d_cours.html, fiche_1.html, modules/exercices.js (ex. 1)",
-   "page": "modules/module_1d_cours.html"
+   "page": "modules/module_1d_cours.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
   },
   {
    "id": "ET-07",
@@ -88,7 +106,10 @@ window.AUDIT = {
    "constat": "Dans le simulateur, sur téléphone comme sur ordinateur, « 4 120 J » s'affiche « 4 » en fin de ligne et « 120 J » au début de la suivante. L'espace des milliers est une espace ordinaire dans tous les nombres calculés de l'application.",
    "prop": "Mettre une espace insécable dans la fonction qui écrit les nombres.",
    "ou": "modules/et.js (fmt)",
-   "page": "modules/module_3_simulation.html"
+   "page": "modules/module_3_simulation.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
   },
   {
    "id": "ET-08",
@@ -99,7 +120,10 @@ window.AUDIT = {
    "constat": "Les énoncés tirés au hasard perdent leurs zéros : « 2 kg », « AB = 5 m », « 3 m·s<sup>−1</sup> », alors que l'on demande un résultat avec 3 chiffres significatifs. Les corrections écrites à la main gardent, elles, 5,0 et 0,170.",
    "prop": "Afficher chaque donnée avec le nombre de chiffres significatifs voulu.",
    "ou": "séries 1 à 3, « À toi » des cours",
-   "page": "modules/module_1_questions.html"
+   "page": "modules/module_1_questions.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
   },
   {
    "id": "ET-09",
@@ -110,7 +134,10 @@ window.AUDIT = {
    "constat": "Défi 1 : le premier lancer avec les réglages de départ suffit (départ 6 m, alors que le défi demande 5 m).<br>Défi 2 : « calcule z<sub>max</sub> », mais la valeur (4,26 m) s'affiche sur la figure dès qu'on lance ; il suffit de la recopier.<br>Ouvrir l'onglet « Bilan » coche la page comme faite, sans aucun défi. Les défis réussis disparaissent au rechargement.",
    "prop": "Vérifier la situation demandée, masquer z<sub>max</sub> tant que la réponse n'est pas donnée, ne cocher la page qu'après les défis, et garder les défis réussis dans le navigateur.",
    "ou": "modules/energies.js, modules/sim.js",
-   "page": "modules/module_3_simulation.html"
+   "page": "modules/module_3_simulation.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
   },
   {
    "id": "ET-10",
@@ -121,7 +148,10 @@ window.AUDIT = {
    "constat": "La fin de série donne la note et un lien « Revoir les cours » qui mène toujours au premier cours du module, même si l'élève n'a raté que les frottements.",
    "prop": "Afficher les thèmes ratés, avec un lien vers le cours correspondant, comme dans « Lois de Newton ».",
    "ou": "modules/et.js, thèmes des séries 1 à 3",
-   "page": "modules/module_2_questions.html"
+   "page": "modules/module_2_questions.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
   },
   {
    "id": "ET-11",
@@ -132,7 +162,10 @@ window.AUDIT = {
    "constat": "L'exercice 9 (sujet de bac) compte 11 questions. Si la page se recharge, tout est à refaire : seul un exercice terminé est enregistré.",
    "prop": "Garder les questions déjà faites et proposer « Reprendre à la question 7 ». Séparer l'exercice 9 en deux : l'accélérateur, puis la méthode PIXE.",
    "ou": "modules/module_4.html, modules/exercices.js",
-   "page": "modules/module_4.html"
+   "page": "modules/module_4.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
   },
   {
    "id": "ET-12",
@@ -143,7 +176,10 @@ window.AUDIT = {
    "constat": "Les affirmations fausses sont corrigées, les vraies ne sont pas justifiées. La 7 (« Au cours du mouvement, ΔE<sub>c</sub> = ΔE<sub>pp</sub> = 0 ») surprend : les énergies varient sans arrêt pendant le mouvement. Elle n'est vraie qu'entre le début et la fin.",
    "prop": "Ajouter une phrase de justification à chaque affirmation vraie, et préciser « entre le début et la fin du mouvement » dans la 7.",
    "ou": "modules/exercices.js (ex. 7)",
-   "page": "modules/module_4.html"
+   "page": "modules/module_4.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
   },
   {
    "id": "ET-13",
@@ -154,7 +190,10 @@ window.AUDIT = {
    "constat": "Série 2, distance d'arrêt : un palet de 2 kg lancé à 8 m·s<sup>−1</sup> peut parcourir 320 m. Cours 1c : « on soulève un sac de 2 000 g de 12 m ».",
    "prop": "Restreindre les tirages à des combinaisons réalistes et écrire 2,0 kg.",
    "ou": "modules/module_2_questions.html, module_1c_cours.html",
-   "page": "modules/module_2_questions.html"
+   "page": "modules/module_2_questions.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
   },
   {
    "id": "ET-14",
@@ -165,7 +204,10 @@ window.AUDIT = {
    "constat": "Le contrôle automatique trouve 257 espaces ordinaires autour de « = » et « / » dans les pages affichées.",
    "prop": "Passer l'outil de correction du dépôt sur toute l'application, puis contrôler les pages affichées.",
    "ou": "toute l'application",
-   "page": "modules/module_3c_cours.html"
+   "page": "modules/module_3c_cours.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
   },
   {
    "id": "ET-15",
@@ -176,7 +218,10 @@ window.AUDIT = {
    "constat": "La plupart des démonstrations ont déjà une étape par ligne. Restent l'exercice 8 1. a. (« Méthode 1 » et « Méthode 2 » en une phrase), les exemples du cours 1a et le premier exemple du cours 3a.",
    "prop": "Les réécrire avec une étape par ligne.",
    "ou": "modules/exercices.js (ex. 8), module_1a_cours.html, module_3a_cours.html",
-   "page": "modules/module_4.html"
+   "page": "modules/module_4.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
   },
   {
    "id": "ET-16",
@@ -187,7 +232,10 @@ window.AUDIT = {
    "constat": "Cours 3c : « En déduis la force de frottement » est incorrect.<br>Schémas des cours 2c et 3b sur téléphone : « α = 180° » et les graduations font 9 px.<br>Simulateur : au départ, le skieur cache le nom de l'axe z.",
    "prop": "Écrire « Déduis-en la force de frottement », porter ces textes à 12 px, décaler le nom de l'axe.",
    "ou": "modules/module_3c_cours.html, modules/et.js, modules/energies.js",
-   "page": "modules/module_3c_cours.html"
+   "page": "modules/module_3c_cours.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
   }
  ]
 };
