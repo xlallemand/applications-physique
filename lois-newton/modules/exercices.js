@@ -61,6 +61,8 @@
     });
     return res;
   }
+  // exercice découpé : une situation par bilan (a, b, c…), chacune avec son propre score
+  const situations = liste => liste.map((s, i) => ({ k: 'abcdef'[i], titre: s.titre, parties: () => bilans([[s, `${'abcdef'[i]}) `]]) }));
 
   /* ---------- figures ---------- */
   const E = LN.ENCRE, E2 = LN.ENCRE2;
@@ -197,18 +199,18 @@
     /* ---------- Bilans des forces ---------- */
     { id: '1', groupe: 'bilan', titre: 'Bilans des forces', desc: 'Valise portée, valise posée, lancer du poids, bateau à voile, caravane',
       contexte: '<p>Faire le bilan des forces qui s\'exercent sur les objets et les représenter : valise portée ; valise posée sur le sol ; poids qui va être lancé ; poids qui vient d\'être lancé ; bateau à voile qui avance ; caravane tractée par une voiture qui freine.</p><p class="er-petit">Pour chaque objet : diagramme objet-action, puis tracé et noms des forces (outil de l\'application « Bilan des forces »).</p>',
-      parties: () => bilans([[S.valisePortee, 'a) '], [S.valisePosee, 'b) '], [S.poidsAvant, 'c) '], [S.poidsLance, 'd) '], [S.bateau, 'e) '], [S.caravane, 'f) ']]) },
+      sous: situations([S.valisePortee, S.valisePosee, S.poidsAvant, S.poidsLance, S.bateau, S.caravane]) },
     { id: '2', groupe: 'bilan', titre: 'Deux skieurs', desc: 'Skieur qui descend une piste, skieur tiré par un téléski',
       contexte: '<p>Faire le bilan des forces qui s\'exercent sur les skieurs et les représenter. Dans les deux cas, on néglige les frottements de l\'air ; si on néglige les frottements du sol, la réaction est perpendiculaire au sol.</p>',
-      parties: () => bilans([[S.skieur, 'a) '], [S.teleski, 'b) ']]) },
+      sous: situations([S.skieur, S.teleski]) },
     { id: '3', groupe: 'bilan', titre: 'Livre sur un plan incliné', desc: 'Livre immobile : les forces se compensent',
       contexte: '<p>Représenter un livre posé immobile sur un plan incliné et dessiner les forces qui s\'exercent dessus.</p>',
       parties: () => bilans([[S.livreIncline, '']], 'tout') },
     { id: '4', groupe: 'bilan', titre: 'Roues d\'une voiture', desc: 'Traction avant : au démarrage et au freinage',
       contexte: '<p>Dessiner les forces de contact des roues avant et arrière d\'une voiture (traction avant) au démarrage et au freinage.</p>',
-      parties: () => bilans([[S.voiture, 'a) '], [S.voitureFrein, 'b) ']]).concat([
+      sous: situations([S.voiture, S.voitureFrein]).concat({ k: 'c', titre: 'Sans frottement', parties: () => [
         choix('c) Sans frottement, au démarrage, que feraient les roues ?', [['ok', 'la roue arrière glisserait sans tourner, la roue avant patinerait sans avancer'], ['tout', 'les deux roues rouleraient normalement', `Pour rouler sans glisser, une roue a besoin des frottements du sol.`], ['inv', 'la roue avant glisserait sans tourner, la roue arrière patinerait', `Traction avant : c'est la roue avant qui est entraînée par le moteur.`]], 'ok',
-          '<p>Sans frottement : la roue arrière (non motrice) avancerait sans tourner, la roue avant (motrice) tournerait sans avancer (patinage). Au freinage, les deux roues glisseraient, bloquées.</p>')]) },
+          '<p>Sans frottement : la roue arrière (non motrice) avancerait sans tourner, la roue avant (motrice) tournerait sans avancer (patinage). Au freinage, les deux roues glisseraient, bloquées.</p>')] }) },
     /* ---------- Vecteurs ---------- */
     { id: '5', groupe: 'vecteurs', titre: 'Coordonnées de vecteurs', desc: 'Lire les coordonnées sur un quadrillage',
       contexte: `<p>Déterminer les coordonnées de chacun des vecteurs représentés ci-dessous.</p>${FIG5}`,

@@ -28,21 +28,30 @@
    Barème par question : 2 points juste du premier coup, 1 point après
    au moins une erreur, 0 point si la correction est affichée.
    Résultats gardés dans le navigateur (clé lois-newton-exercices).
+   Exercices 1, 2 et 4 : découpés en situations (e.sous), chacune avec son score
+   (clé lois-newton-situations) ; l'exercice est compté quand elles sont toutes faites.
    ============================================================ */
 const app = document.getElementById('app');
 const EX = LN.EXERCICES;
-const CLE = 'lois-newton-exercices';
+const CLE = 'lois-newton-exercices', CLE_S = 'lois-newton-situations';
 
-function lireResultats() {
-  try { return JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) { return {}; }
+function lireResultats(cle) {
+  try { return JSON.parse(localStorage.getItem(cle || CLE)) || {}; } catch (e) { return {}; }
 }
-function noterResultat(id, pts, max) {
+function noterResultat(id, pts, max, cle) {
+  cle = cle || CLE;
   try {
-    const r = lireResultats();
+    const r = lireResultats(cle);
     // on garde le meilleur résultat
     if (!r[id] || pts / max > r[id].pts / r[id].max) r[id] = { pts, max };
-    localStorage.setItem(CLE, JSON.stringify(r));
+    localStorage.setItem(cle, JSON.stringify(r));
   } catch (e) { /* stockage indisponible : rien à faire */ }
+}
+
+// situations faites d'un exercice découpé : { n, pts, max }
+function bilanSous(e) {
+  const r = lireResultats(CLE_S), l = e.sous.map(s => r[e.id + s.k]).filter(Boolean);
+  return { n: l.length, pts: l.reduce((t, x) => t + x.pts, 0), max: l.reduce((t, x) => t + x.max, 0) };
 }
 
 function liste() {
@@ -52,26 +61,50 @@ function liste() {
       <p class="er-petit" style="margin-top:8px">Barème de chaque question : 2 points juste du premier coup, 1 point après une erreur, 0 point si tu regardes la correction.</p></div>
     ${LN.GROUPES_EX.map(g => `<div class="er-card ph-ex-groupe"><h3 class="cours-titre">${g.titre}</h3><div class="ph-ex-liste">
       ${EX.filter(e => e.groupe === g.id).map(e => {
-        const r = res[e.id];
+        const r = res[e.id], b = e.sous ? bilanSous(e) : null;
         return `<button type="button" class="ph-ex-carte${r ? ' fait' : ''}" data-id="${e.id}">
           <span class="ph-ex-num">${r ? '✓' : e.id}</span>
           <span><span class="ph-ex-titre" style="display:block">Exercice ${e.id} : ${e.titre}</span><span class="ph-ex-desc" style="display:block">${e.desc}</span>
-          ${r ? `<span class="ph-ex-score" style="display:block">Meilleur score : ${r.pts} / ${r.max}</span>` : ''}</span></button>`;
+          ${r ? `<span class="ph-ex-score" style="display:block">Meilleur score : ${r.pts} / ${r.max}</span>` : b && b.n ? `<span class="ph-ex-score" style="display:block">${b.n} / ${e.sous.length} situations faites</span>` : ''}</span></button>`;
       }).join('')}</div></div>`).join('')}`;
   app.querySelectorAll('.ph-ex-carte').forEach(b => { b.onclick = () => exercice(EX.findIndex(e => e.id === b.dataset.id)); });
   window.scrollTo(0, 0);
 }
 
-function exercice(i) {
-  // les parties sont refaites à chaque fois (un bilan des forces garde son état : on repart de zéro)
-  const e = EX[i], ps = typeof e.parties === 'function' ? e.parties() : e.parties, max = ps.length * 2;
+// exercice découpé : la liste de ses situations
+function situations(i) {
+  const e = EX[i], res = lireResultats(CLE_S);
   app.innerHTML = `<div class="er-card"><div class="ph-ex-nav"><span class="er-badge" style="margin:0">MODULE 5 · EXERCICE ${e.id}</span>
       <button type="button" class="ph-retour-liste" data-a="liste">← Liste des exercices</button></div>
       <h2 class="er-titre" style="margin-top:8px">${e.titre}</h2></div>
     <div class="er-card ph-contexte">${e.contexte}</div>
+    <div class="er-card ph-ex-groupe"><h3 class="cours-titre">Choisis une situation</h3><div class="ph-ex-liste">
+      ${e.sous.map((s, k) => {
+        const r = res[e.id + s.k];
+        return `<button type="button" class="ph-ex-carte${r ? ' fait' : ''}" data-s="${k}"><span class="ph-ex-num">${r ? '✓' : s.k}</span>
+          <span><span class="ph-ex-titre" style="display:block">${s.k}) ${s.titre}</span>${r ? `<span class="ph-ex-score" style="display:block">Meilleur score : ${r.pts} / ${r.max}</span>` : ''}</span></button>`;
+      }).join('')}</div></div>`;
+  app.querySelector('[data-a="liste"]').onclick = liste;
+  app.querySelectorAll('[data-s]').forEach(b => { b.onclick = () => exercice(i, +b.dataset.s); });
+  // évite qu'un double appui ouvre aussitôt une situation
+  app.style.pointerEvents = 'none';
+  setTimeout(() => { app.style.pointerEvents = ''; }, 350);
+  window.scrollTo(0, 0);
+}
+
+// j : rang de la situation, pour un exercice découpé
+function exercice(i, j) {
+  if (EX[i].sous && j == null) { situations(i); return; }
+  // les parties sont refaites à chaque fois (un bilan des forces garde son état : on repart de zéro)
+  const e = EX[i], so = e.sous ? e.sous[j] : null, src = (so || e).parties, ps = typeof src === 'function' ? src() : src, max = ps.length * 2;
+  app.innerHTML = `<div class="er-card"><div class="ph-ex-nav"><span class="er-badge" style="margin:0">MODULE 5 · EXERCICE ${e.id}${so ? ` ${so.k})` : ''}</span>
+      <button type="button" class="ph-retour-liste" data-a="liste">← ${so ? 'Les situations' : 'Liste des exercices'}</button></div>
+      <h2 class="er-titre" style="margin-top:8px">${e.titre}</h2></div>
+    ${so ? '' : `<div class="er-card ph-contexte">${e.contexte}</div>`}
     <div class="er-card ph-question"><div data-a="parties"></div><div data-a="bilan"></div></div>`;
   window.scrollTo(0, 0);
-  app.querySelector('[data-a="liste"]').onclick = liste;
+  const retour = so ? () => situations(i) : liste;
+  app.querySelector('[data-a="liste"]').onclick = retour;
   // évite qu'un double appui sur « Exercice suivant » réponde à la nouvelle question
   app.style.pointerEvents = 'none';
   setTimeout(() => { app.style.pointerEvents = ''; }, 350);
@@ -79,17 +112,23 @@ function exercice(i) {
   BF.question(app.querySelector('[data-a="parties"]'), { parties }, {
     fin(_, etat) {
       const pts = etat.details.reduce((s, d) => s + (d.vue ? 0 : d.erreurs ? 1 : 2), 0);
-      noterResultat(e.id, pts, max);
-      const suivant = EX[i + 1];
+      if (so) {
+        noterResultat(e.id + so.k, pts, max, CLE_S);
+        const t = bilanSous(e);
+        if (t.n === e.sous.length) noterResultat(e.id, t.pts, t.max);      // toutes les situations faites : l'exercice compte
+      } else noterResultat(e.id, pts, max);
+      // la suite : situation suivante, puis exercice suivant
+      const autre = so && e.sous[j + 1], exSuiv = EX[i + 1];
+      const suivant = autre ? { nom: `Situation ${autre.k}) →`, aller: () => exercice(i, j + 1) } : exSuiv ? { nom: `Exercice ${exSuiv.id} →`, aller: () => exercice(i + 1) } : null;
       const b = app.querySelector('[data-a="bilan"]');
-      b.innerHTML = `<div class="${pts ? 'callout-success' : 'callout'} er-retour ph-bilan"><p><b class="${pts ? 'er-ok' : ''}">Exercice terminé : ${pts} / ${max} points.</b></p>
-          ${pts === max ? '<p>Tout juste du premier coup, bravo !</p>' : '<p>Relis les corrections, puis refais l\'exercice plus tard pour vérifier.</p>'}</div>
+      b.innerHTML = `<div class="${pts ? 'callout-success' : 'callout'} er-retour ph-bilan"><p><b class="${pts ? 'er-ok' : ''}">${so ? `Situation ${so.k}) terminée` : 'Exercice terminé'} : ${pts} / ${max} points.</b></p>
+          ${pts === max ? '<p>Tout juste du premier coup, bravo !</p>' : `<p>Relis les corrections, puis refais ${so ? 'la situation' : 'l\'exercice'} plus tard pour vérifier.</p>`}</div>
         <div class="er-actions"><button type="button" class="btn-secondary" data-a="re">↺ Refaire</button>
-          <button type="button" class="btn-secondary" data-a="liste2">Liste des exercices</button>
-          ${suivant ? `<button type="button" class="btn-primary" data-a="suiv">Exercice ${suivant.id} →</button>` : ''}</div>`;
-      b.querySelector('[data-a="re"]').onclick = () => exercice(i);
-      b.querySelector('[data-a="liste2"]').onclick = liste;
-      if (suivant) b.querySelector('[data-a="suiv"]').onclick = () => exercice(i + 1);
+          <button type="button" class="btn-secondary" data-a="liste2">${so ? 'Les situations' : 'Liste des exercices'}</button>
+          ${suivant ? `<button type="button" class="btn-primary" data-a="suiv">${suivant.nom}</button>` : ''}</div>`;
+      b.querySelector('[data-a="re"]').onclick = () => exercice(i, j);
+      b.querySelector('[data-a="liste2"]').onclick = retour;
+      if (suivant) b.querySelector('[data-a="suiv"]').onclick = suivant.aller;
       if (pts === max) BF.confettis();
       setTimeout(() => b.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
     },
