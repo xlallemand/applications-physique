@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "energie-travail",
  "titre": "Audit : énergie et travail",
  "date": "22/12/2026, branche TSpe",
- "resume": "<p><b>Cours clair, méthode bien détaillée et diagnostics d'erreur nombreux : c'est une application solide. 16 propositions.</b></p><p>Les plus urgentes : une question de l'exercice 9 impossible à remplir normalement, une règle trop restrictive sur la conservation de l'énergie mécanique, et une bonne réponse presque toujours placée en premier.</p>",
+ "resume": "<p><b>Cours clair, méthode bien détaillée et diagnostics d'erreur nombreux : c'est une application solide. 16 propositions.</b></p><p>Les plus urgentes : une question de l'exercice 9 impossible à remplir normalement, une bonne réponse presque toujours placée en premier, et le plan incliné absent du module 2.</p>",
  "verifie": [
   "Lecture complète du code propre à l'application : 11 pages de cours, fiches, séries, 9 exercices, simulateur, schémas à compléter.",
   "21 pages ouvertes à 1280 px et 390 px : aucune erreur, aucun débordement, cours entièrement dépliés.",
@@ -26,17 +26,6 @@ window.AUDIT = {
   },
   {
    "id": "ET-02",
-   "t": "Conservation de l'énergie mécanique réservée à la chute libre",
-   "type": "Erreur",
-   "prio": "haute",
-   "cout": "moyen (50 000 à 100 000 tokens)",
-   "constat": "Cours 3b et fiche 3 : « On n'utilise la conservation de E<sub>m</sub> que pour la chute libre (seul le poids agit) ». C'est trop restrictif : l'énergie mécanique se conserve aussi quand les autres forces ne travaillent pas (réaction normale d'une piste, tension du fil d'un pendule).<br>L'application se contredit : la série 3 parle d'un wagonnet de montagnes russes, l'exercice 8 applique la conservation au tremplin de saut à ski, et le simulateur montre un skieur sur une piste.",
-   "prop": "Écrire : « E<sub>m</sub> se conserve si seul le poids travaille : chute libre, piste sans frottements, pendule. » Définir en une phrase force conservative (le poids) et non conservative (les frottements), mots du programme déjà utilisés dans l'exercice 8. Ajouter un exemple traité : le skieur sur une piste.",
-   "ou": "modules/module_3b_cours.html, fiche_3.html",
-   "page": "modules/module_3b_cours.html"
-  },
-  {
-   "id": "ET-03",
    "t": "La bonne réponse est presque toujours la première",
    "type": "Pédagogie",
    "prio": "haute",
@@ -47,7 +36,7 @@ window.AUDIT = {
    "page": "modules/module_3_questions.html"
   },
   {
-   "id": "ET-04",
+   "id": "ET-03",
    "t": "Le plan incliné n'est jamais travaillé avec le théorème",
    "type": "Pédagogie",
    "prio": "haute",
@@ -58,13 +47,24 @@ window.AUDIT = {
    "page": "modules/module_2c_cours.html"
   },
   {
+   "id": "ET-04",
+   "t": "Conservation de l'énergie mécanique « en chute libre seulement » : à nuancer ?",
+   "type": "Pédagogie",
+   "prio": "moyenne",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "C'est un choix de ta part (corrections du 28 novembre), au cours 3b et dans la fiche 3. Mais la raison donnée (« dans les autres situations, il existe d'autres énergies potentielles ») n'est pas exacte pour une piste sans frottements : la réaction normale ne travaille pas, donc E<sub>pp</sub> suffit.<br>L'élève rencontre justement ces cas ailleurs : le skieur du simulateur, le wagonnet de la série 3, la « méthode 2 » de l'exercice 8 (tremplin).",
+   "prop": "Garder la méthode sur la chute libre et ajouter une phrase : « Sur une piste sans frottements, la réaction normale ne travaille pas : E<sub>m</sub> se conserve aussi. » Si tu préfères garder la règle stricte, refuse : rien ne change.",
+   "ou": "modules/module_3b_cours.html, fiche_3.html",
+   "page": "modules/module_3b_cours.html"
+  },
+  {
    "id": "ET-05",
    "t": "Des questions dont la réponse ne change jamais",
    "type": "Pédagogie",
    "prio": "moyenne",
    "cout": "moyen (50 000 à 100 000 tokens)",
    "constat": "Série 1 : « Travail nul » a toujours pour réponse « nul », et « Angle obtus » b) toujours « résistant ». « Chemin suivi » est identique à chaque fois.<br>Série 2 : « La somme des travaux est… » est toujours négative.<br>Série 3 : « Énergie perdue » et « Force de frottement » (5 réponses à elles deux) ne changent jamais.",
-   "prop": "Ajouter des cas contraires (accélération, poids sur une pente, frottements d'un pendule), des contextes variés et de petites valeurs numériques.",
+   "prop": "Ajouter des cas contraires (accélération, poids sur une pente) et des contextes variés. Les questions sur les frottements de la série 3 restent sans calcul, comme tu l'as demandé.",
    "ou": "modules/module_1_questions.html, module_2_questions.html, module_3_questions.html",
    "page": "modules/module_3_questions.html"
   },

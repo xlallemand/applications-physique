@@ -33,8 +33,9 @@ window.SUIVI = {
    "dossier": "satellites-planetes",
    "titre": "Mouvement des satellites et des planètes",
    "groupe": "Terminale spécialité",
-   "etape": "audit-en-cours",
-   "prefixe": "SP"
+   "etape": "choix",
+   "prefixe": "SP",
+   "note": "14 propositions"
   },
   {
    "dossier": "rappels-chimie",
