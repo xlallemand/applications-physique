@@ -2,7 +2,8 @@
    Exercices du module 3 (application « Mouvement des satellites et des
    planètes ») : les exercices 1 à 10 de la feuille, même ordre, même
    numérotation, puis le sujet de bac 2013 du cours (A) et deux contextes
-   de bac (B : masse de Mars par deux méthodes ; C : transit d'une exoplanète).
+   de bac (B : masse de Mars par deux méthodes ; C : transit d'une exoplanète),
+   enfin la démonstration complète à remettre dans l'ordre (D).
 
    Chaque exercice : { id, groupe, titre, desc, contexte (HTML), parties: [p] } ;
    chaque partie suit le format de SPL.PARTIES (modules/sp.js) avec p.q (question)
@@ -99,9 +100,50 @@
     } }, p);
   }
 
+  /* Partie « remets la démonstration dans l'ordre » (reprise de lois-newton/modules/ln.js, avec des étapes intruses)
+     o = { q, etapes: [{ t (HTML), ind (indice si elle est mal placée) }] données dans l'ordre, intrus: [{ t, ind }], solution }
+     On touche les étapes dans l'ordre : elles se numérotent ; on retouche une étape pour enlever son numéro. */
+  function partieOrdre(o_) {
+    return { type: 'perso', q: o_.q, correction: o_.solution, monter(zone, api) {
+      const intrus = o_.intrus || [], vues = SPL.melanger(o_.etapes.concat(intrus)), d = document.createElement('div');
+      let ordre = [];                                   // étapes choisies, dans l'ordre
+      d.innerHTML = `<div class="sp-ordre" role="group" aria-label="Étapes de la démonstration">${vues.map((e, i) => `<button type="button" class="sp-ordre-e" data-i="${i}"><span class="sp-ordre-n"></span><span>${e.t}</span></button>`).join('')}</div>
+        <div class="er-actions"><button type="button" class="btn-primary" data-v>Valider</button><button type="button" class="btn-secondary" data-z>Tout effacer</button></div>`;
+      zone.appendChild(d);
+      const boutons = Array.from(d.querySelectorAll('.sp-ordre-e')), bV = d.querySelector('[data-v]'), bZ = d.querySelector('[data-z]');
+      const maj = () => boutons.forEach((b, i) => {
+        const k = ordre.indexOf(vues[i]);
+        b.querySelector('.sp-ordre-n').textContent = k >= 0 ? k + 1 : '';
+        b.classList.toggle('pris', k >= 0);
+        b.setAttribute('aria-pressed', k >= 0 ? 'true' : 'false');
+      });
+      // fin : les intruses sont barrées, les boutons ne servent plus
+      const fermer = () => { boutons.concat(bV, bZ).forEach(b => { b.disabled = true; }); boutons.forEach((b, i) => b.classList.toggle('intrus', intrus.includes(vues[i]))); };
+      boutons.forEach((b, i) => { b.onclick = () => {
+        if (api.fini()) return;
+        const k = ordre.indexOf(vues[i]);
+        if (k >= 0) ordre.splice(k, 1); else ordre.push(vues[i]);
+        api.effacer(); maj();
+      }; });
+      bZ.onclick = () => { ordre = []; api.effacer(); maj(); };
+      bV.onclick = () => {
+        if (api.fini()) return;
+        const n = o_.etapes.length, faux = ordre.find(e => intrus.includes(e));
+        if (ordre.length < n) { api.message(`La démonstration a ${n} étapes : il en manque ${n - ordre.length}.`); return; }
+        if (faux) { api.erreur(`L'étape n° ${ordre.indexOf(faux) + 1} est une intruse. ${faux.ind}`); return; }
+        const k = ordre.findIndex((e, i) => e !== o_.etapes[i]);
+        if (k < 0) { fermer(); api.reussi(); return; }
+        api.erreur(`L'étape que tu as mise en n° ${k + 1} n'est pas à sa place. ${ordre[k].ind}`);
+      };
+      maj();
+      return { montrer() { ordre = o_.etapes.slice(); maj(); fermer(); } };
+    } };
+  }
+
   const GROUPES_EX = [
     { id: 'feuille', titre: 'Exercices de la feuille' },
     { id: 'bac', titre: 'Sujets et contextes de bac' },
+    { id: 'demo', titre: 'La démonstration du chapitre' },
   ];
 
   /* ---------- valeurs (vérifiées par un script) ---------- */
@@ -412,6 +454,30 @@
         choix('4. Compare a à la distance Terre-Soleil.', [['23', 'a est environ 23 fois plus petit.'], ['2', 'a est environ 2 fois plus petit.'], ['230', 'a est environ 230 fois plus petit.']], '23',
           demo([`${fr('1,496 × 10<sup>11</sup>', sci(EC.a, 2))} ≈ ${fmt(EC.rapport, 0)}`, '> La planète est environ 23 fois plus proche de son étoile que la Terre du Soleil (plus proche même que Mercure) : c\'est pour cela qu\'elle fait un tour en 3,5 jours seulement.']), {
             indices: { 2: 'Calcule le quotient d<sub>TS</sub> / a, avec les deux distances dans la même unité.', 230: 'Vérifie les puissances de 10 dans le quotient d<sub>TS</sub> / a : tu as un facteur 10 en trop.' } }),
+      ] },
+
+    /* ---------- D : la démonstration complète, à remettre dans l'ordre ---------- */
+    { id: 'D', groupe: 'demo', titre: 'Reconstruis la démonstration', desc: 'De la seconde loi de Newton jusqu\'à T² / r³ : sept étapes à remettre dans l\'ordre, deux intruses à écarter',
+      contexte: `<p>Un satellite de masse m décrit une orbite circulaire de rayon r autour de la Terre, de masse M<sub>T</sub>. On veut démontrer que son mouvement est uniforme, puis établir sa vitesse v, sa période T et le rapport ${fr('T<sup>2</sup>', 'r<sup>3</sup>')}.</p>`,
+      parties: [
+        partieOrdre({ q: 'Touche les sept étapes de la démonstration dans l\'ordre. Attention : deux étapes sont fausses, laisse-les de côté.',
+          etapes: [
+            { t: '<b>Système et référentiel.</b> Le satellite, de masse m constante, dans le référentiel géocentrique supposé galiléen.', ind: 'Le système et le référentiel se choisissent en tout premier : la seconde loi de Newton ne s\'applique que dans un référentiel galiléen.' },
+            { t: `<b>Bilan des forces.</b> Une seule force : <span class="sp-nobr">${V('F')} = G ${fr('M<sub>T</sub> m', 'r<sup>2</sup>')} ${uN}</span>`, ind: 'Le bilan des forces vient juste après le choix du système et du référentiel : il en faut le résultat dans la seconde loi de Newton.' },
+            { t: `<b>Seconde loi de Newton.</b> <span class="sp-nobr">m ${V('a')} = ${V('F')}</span>, donc <span class="sp-nobr">${V('a')} = ${fr('G M<sub>T</sub>', 'r<sup>2</sup>')} ${uN}</span>`, ind: 'La seconde loi de Newton utilise la force du bilan et donne l\'accélération, que l\'on compare ensuite avec le repère de Frenet.' },
+            { t: `<b>Repère de Frenet.</b> <span class="sp-nobr">${V('a')} = ${fr('dv', 'dt')} ${uT} + ${fr('v<sup>2</sup>', 'r')} ${uN}</span> ; par identification : ${fr('dv', 'dt')} = 0 (mouvement uniforme) et ${fr('v<sup>2</sup>', 'r')} = ${fr('G M<sub>T</sub>', 'r<sup>2</sup>')}`, ind: 'L\'identification compare deux expressions de l\'accélération : il faut déjà celle de la seconde loi de Newton. Elle prépare le calcul de v.' },
+            { t: `<b>Vitesse.</b> v = ${rac(fr('G M<sub>T</sub>', 'r'))}`, ind: 'La vitesse s\'obtient en isolant v dans v<sup>2</sup> / r = G M<sub>T</sub> / r<sup>2</sup>. Elle sert ensuite à établir la période.' },
+            { t: `<b>Période.</b> T = ${fr('2π r', 'v')} = 2π ${rac(fr('r<sup>3</sup>', 'G M<sub>T</sub>'))}`, ind: 'La période utilise l\'expression de v : elle vient après elle, et avant le rapport T<sup>2</sup> / r<sup>3</sup>.' },
+            { t: `<b>Troisième loi de Kepler.</b> ${fr('T<sup>2</sup>', 'r<sup>3</sup>')} = ${fr('4π<sup>2</sup>', 'G M<sub>T</sub>')}, qui ne dépend pas du satellite`, ind: 'C\'est la conclusion : on élève au carré l\'expression de T.' }],
+          intrus: [
+            { t: `<b>Forces compensées.</b> La gravitation est compensée par une force dirigée vers l'extérieur : <span class="sp-nobr">Σ${V('F')} = ${V('0')}</span>, donc le mouvement est uniforme`, ind: 'Aucune force n\'est dirigée vers l\'extérieur. Si les forces se compensaient, le mouvement serait rectiligne uniforme (principe d\'inertie).' },
+            { t: `<b>Rayon.</b> On remplace r par l'altitude h du satellite : <span class="sp-nobr">v = ${rac(fr('G M<sub>T</sub>', 'h'))}</span>`, ind: 'r se mesure depuis le centre de la Terre : r = R<sub>T</sub> + h, pas h.' }],
+          solution: demo(['> 1. Système : le satellite, dans le référentiel géocentrique supposé galiléen.', '> 2. Bilan des forces : la gravitation exercée par la Terre.', `${V('F')} = G ${fr('M<sub>T</sub> m', 'r<sup>2</sup>')} ${uN}`,
+            '> 3. Seconde loi de Newton, m constante :', `m ${V('a')} = ${V('F')}`, `⟺ ${V('a')} = ${fr('G M<sub>T</sub>', 'r<sup>2</sup>')} ${uN}`,
+            '> 4. Dans le repère de Frenet :', `${V('a')} = ${fr('dv', 'dt')} ${uT} + ${fr('v<sup>2</sup>', 'r')} ${uN}`, `> Selon ${uT} (v est constante, le mouvement est uniforme) :`, `${fr('dv', 'dt')} = 0`, `> Selon ${uN} :`, `${fr('v<sup>2</sup>', 'r')} = ${fr('G M<sub>T</sub>', 'r<sup>2</sup>')}`,
+            '> 5. Vitesse :', `v<sup>2</sup> = ${fr('G M<sub>T</sub>', 'r')}`, `⟺ v = ${rac(fr('G M<sub>T</sub>', 'r'))}`,
+            '> 6. Période, durée d\'un tour :', `T = ${fr('2π r', 'v')}`, `= 2π ${rac(fr('r<sup>3</sup>', 'G M<sub>T</sub>'))}`,
+            '> 7. En élevant au carré :', `T<sup>2</sup> = ${fr('4π<sup>2</sup> r<sup>3</sup>', 'G M<sub>T</sub>')}`, `⟺ ${c_(`${fr('T<sup>2</sup>', 'r<sup>3</sup>')} = ${fr('4π<sup>2</sup>', 'G M<sub>T</sub>')}`)}`]) }),
       ] },
   ];
 

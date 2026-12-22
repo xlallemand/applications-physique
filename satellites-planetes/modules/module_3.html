@@ -49,7 +49,7 @@ function noterResultat(id, pts, max) {
 function liste() {
   const res = lireResultats();
   app.innerHTML = `<div class="er-card"><span class="er-badge">MODULE 3 · EXERCICES</span><h2 class="er-titre">Les exercices de la feuille</h2>
-      <p class="er-contexte">Les exercices 1 à 10 de la feuille, dans le même ordre et avec la même numérotation, puis le sujet de bac 2013 du cours (A) et deux contextes de bac (B et C). Chaque exercice est guidé question par question ; la <b>correction détaillée</b> est toujours disponible. Garde ta calculatrice à portée de main.</p>
+      <p class="er-contexte">Les exercices 1 à 10 de la feuille, dans le même ordre et avec la même numérotation, puis le sujet de bac 2013 du cours (A) deux contextes de bac (B et C) et la démonstration du chapitre à reconstruire (D). Chaque exercice est guidé question par question ; la <b>correction détaillée</b> est toujours disponible. Garde ta calculatrice à portée de main.</p>
       <p class="er-petit" style="margin-top:8px">Barème de chaque question : 2 points juste du premier coup, 1 point après une erreur, 0 point si tu regardes la correction.</p></div>
     ${SPL.GROUPES_EX.map(g => `<div class="er-card ph-ex-groupe"><h3 class="cours-titre">${g.titre}</h3><div class="ph-ex-liste">
       ${EX.filter(e => e.groupe === g.id).map(e => {

@@ -780,7 +780,7 @@
         { nom: '3e loi de Kepler', slug: 'periodes', cours: 'module_2b_cours', noms: { cours: 'Cours : 3e loi de Kepler (loi des périodes)' } },
         { nom: 'Satellite géostationnaire', slug: 'geostationnaire', cours: 'module_2c_cours', noms: { cours: 'Cours : satellite géostationnaire' } },
         { nom: 'Lois de Kepler', questions: 'module_2_questions' }] },
-    { n: 3, titre: 'Exercices', desc: 'Les exercices 1 à 10 de la feuille, guidés pas à pas, puis le sujet de bac 2013 et deux contextes de bac : masse d\'un astre par deux méthodes, transit d\'une exoplanète', exercices: 'module_3', exNom: 'Exercices 1 à 10, A à C', nbEx: 13 },
+    { n: 3, titre: 'Exercices', desc: 'Les exercices 1 à 10 de la feuille, guidés pas à pas, puis le sujet de bac 2013 et deux contextes de bac : masse d\'un astre par deux méthodes, transit d\'une exoplanète, et la démonstration complète à reconstruire', exercices: 'module_3', exNom: 'Exercices 1 à 10, A à D', nbEx: 14 },
   ];
   window.SOM.init({ nom: 'Mouvement des satellites et des planètes', id: 'satellites-planetes', cleEx: 'satellites-planetes-exercices', plan: PLAN });
   const menu = cle => window.SOM.menu(cle);
