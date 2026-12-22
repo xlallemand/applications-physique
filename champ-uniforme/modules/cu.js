@@ -24,6 +24,7 @@
    CU.newton(sys, F, a, proj) phrase de la seconde loi de Newton (toujours la même)
    CU.integ(quoi, prim, cst, res)  intégration rédigée comme la correction de l'ex. 1 (trois systèmes)
    CU.ci(o), CU.figCI(fig, c) conditions initiales, à côté du schéma de la situation
+   CU.lienEnergie(texte, page) encadré vers un cours de l'application « Énergie et travail »
    CU.demo(lignes)            calcul présenté une étape par ligne
    CU.etapeM(n, titre, html)  étape numérotée de la méthode de résolution
    CU.trad(lieu, eq), CU.aide6(lieu, eq)  étape 6 : traduire la question (cours ; indices)
@@ -632,6 +633,8 @@
       `<p>${V('v')}(0) = ${nul ? V('0') : (o.vNom || V('v', '0'))} ${col(`v<sub>${ax[0]}</sub>(0) = ${o.v[0]}`, `v<sub>${ax[1]}</sub>(0) = ${o.v[1]}`)}</p>` +
       `<p>${V('OM')}(0) ${col(`${ax[0]}(0) = ${o.p[0]}`, `${ax[1]}(0) = ${o.p[1]}`)}</p></div>`;
   };
+  // renvoi vers le cours « accélérateur linéaire : par l'énergie » ou les autres cours d'« Énergie et travail »
+  const lienEnergie = (texte, page) => `<div class="ph-lien-app"><p>${texte}</p><a class="btn-small" href="../../energie-travail/modules/${page || 'module_2d_cours'}.html" target="_blank" rel="noopener">Énergie et travail ↗</a></div>`;
   // schéma de la situation et conditions initiales côte à côte
   const figCI = (fig, c) => `<div class="cu-fig-ci">${fig}${c}</div>`;
   // une étape de la méthode de résolution, numérotée (n de 1 à 6)
@@ -881,7 +884,7 @@
   window.CU = Object.assign(window.CU || {}, {
     MOINS, fmt, cs, sci, arr, relArr, lire, proche, fr, unite, o, fq, el, secouer, melanger, hasard, entre, champ, PARTIES, boutonValider, CALC,
     question, serie, confettis, fig, monter, outil, cap,
-    V, NUL, col, sys, rac, demo, newton, integ, ci, figCI, etapeM, trad, aide6, MS, MS2, VM, E_CH, M_P, M_E,
+    V, NUL, col, sys, rac, demo, newton, integ, ci, figCI, lienEnergie, etapeM, trad, aide6, MS, MS2, VM, E_CH, M_P, M_E,
     ENCRE, ENCRE2, ENCRE3, COUL, fl, nom, txt, svg, figTir, condo, courbes, partieConstante,
     PLAN, menu, accueil,
   });
