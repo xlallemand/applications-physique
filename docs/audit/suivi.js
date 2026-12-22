@@ -259,7 +259,9 @@ window.SUIVI = {
    "dossier": "audiogramme",
    "titre": "Passer un audiogramme",
    "groupe": "Terminale spécialité",
-   "etape": "a-auditer"
+   "etape": "choix",
+   "prefixe": "AU",
+   "note": "3 propositions"
   },
   {
    "dossier": "oscilloscope",
