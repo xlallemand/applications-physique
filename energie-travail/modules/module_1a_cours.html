@@ -41,7 +41,7 @@
    ============================================================ */
 const { exemple, hasard } = COURS;
 const { demo, don, fmt, cs, sci, proche, W, nomV, figTravail, figPetrolier, CERCLE, CALC } = ET;
-const calc = h => `<p class="crs-calc">${h}</p>`;
+const calc = ET.demo;            // une étape par ligne
 const c = h => `<span class="c">${h}</span>`;
 const WF = W('F');
 const cosd = a => Math.cos(a * Math.PI / 180);
@@ -70,9 +70,9 @@ function etape1(c_) {
       <p>Le travail ne dépend que de A et de B : il est <b>indépendant du chemin suivi</b> entre A et B.</p>
     </div>
     ${exemple(`<p>Exemple 1 : F = 10 N et AB = 1 m.</p>
-      ${calc(`α = 40° : ${WF} = 10 × 1 × cos 40° = ${c('7,66 J')}`)}
-      ${calc(`α = 90° : ${WF} = 10 × 1 × cos 90° = ${c('0 J')}`)}
-      ${calc(`α = 180° : ${WF} = 10 × 1 × cos 180° = 10 × 1 × (−1) = ${c('−10 J')}`)}
+      ${calc([`> α = 40° :`, `${WF} = 10 × 1 × cos 40° = ${c('7,66 J')}`])}
+      ${calc([`> α = 90° :`, `${WF} = 10 × 1 × cos 90° = ${c('0 J')}`])}
+      ${calc([`> α = 180° :`, `${WF} = 10 × 1 × cos 180° = 10 × 1 × (−1) = ${c('−10 J')}`])}
       ${figTravail({ alpha: 150, ref: 'BA', W: 320, H: 140 })}
       <p>Ici l'angle de 30° est repéré par rapport à la direction <b>opposée</b> au déplacement : l'angle avec <span class="vec-nom">AB</span> est α = 180° − 30° = 150°.</p>
       ${calc(`${WF} = 10 × 1 × cos 150° = ${c('−8,66 J')}`)}`)}`);

@@ -37,7 +37,7 @@
    ============================================================ */
 const { exemple, hasard } = COURS;
 const { fmt, don, cs, proche, demo, MS, CALC, figBalcon, o } = ET;
-const calc = h => `<p class="crs-calc">${h}</p>`;
+const calc = ET.demo;            // une étape par ligne
 const c = h => `<span class="c">${h}</span>`;
 const G = 'm·s<sup>−2</sup>', EPP = 'E<sub>pp</sub>', EM = 'E<sub>m</sub>', EC = 'E<sub>c</sub>';
 
@@ -52,7 +52,7 @@ function etape1(c_) {
         <p>m : masse (kg) ; g : intensité de la pesanteur (${G}) ; z : altitude de l'objet (m), sur un axe vertical vers le haut.</p></div>
     </div>
     ${exemple(`<p>Une balle de 60 g passe à 2,0 m d'altitude à la vitesse de 5,0 ${MS} (g = 9,81 ${G}).</p>
-      ${demo([`${EC} = ½ m v<sup>2</sup> = ½ × 0,060 × 5,0<sup>2</sup> = 0,75 J`, `${EPP} = m g z = 0,060 × 9,81 × 2,0 = 1,18 J`, `${EM} = ${EC} + ${EPP} = 0,75 + 1,18 = ${c('1,93 J')}`])}`)}`);
+      ${demo([`${EC} = ½ m v<sup>2</sup> = ½ × 0,060 × 5,0<sup>2</sup> = ${c('0,75 J')}`, `${EPP} = m g z = 0,060 × 9,81 × 2,0 = ${c('1,18 J')}`, `${EM} = ${EC} + ${EPP} = 0,75 + 1,18 = ${c('1,93 J')}`])}`)}`);
   const m = hasard([0.25, 0.40, 1.5]), z = hasard([1.2, 3.0, 8.0]), v = hasard([2.0, 4.0, 6.0]), Ep = m * 9.81 * z, Ec = .5 * m * v * v;
   c_.aToi(carte, [
     { titre: 'Énergies d\'un objet', enonce: `<p>Un objet de ${fmt(m * 1000)} g passe à l'altitude z = ${don(z)} m à la vitesse de ${don(v)} ${MS} (g = 9,81 ${G}).</p>`,

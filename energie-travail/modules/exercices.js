@@ -27,7 +27,7 @@
   'use strict';
   const ET = window.ET;
   const { o, fmt, sci, proche, V, fr, rac, demo, MS, fl, nom, txt, svg, COUL, ENCRE, ENCRE2, ENCRE3, figPente, schemaMvt } = ET;
-  const calc = h => `<p class="ph-calc">${h}</p>`;
+  const calc = ET.demo;            // une étape par ligne
   const c_ = h => `<span class="c">${h}</span>`;
   const G = 'm·s<sup>−2</sup>', g = 9.81, EC = 'E<sub>c</sub>', EPP = 'E<sub>pp</sub>', EM = 'E<sub>m</sub>';
   const TEC = 'D\'après le théorème de l\'énergie cinétique entre A et B, Δ<sub>AB</sub>E<sub>c</sub> = ΣW<sub>AB</sub>';
@@ -247,7 +247,7 @@
         choix('1. a. La vitesse est maximale si les frottements sont négligeables. Le sauteur subit alors :', [['ok', `son poids ${V('P')} et la réaction normale ${V('R', 'N')} de la piste`], ['p', `son poids ${V('P')} seulement`], ['f', `son poids, la réaction et les frottements`]], 'ok',
           `<p>Bilan des forces : ${V('P')} et ${V('R', 'N')} (réaction normale du sol), frottements négligés. W<sub>AB</sub>(${V('R', 'N')}) = 0 car ${V('R', 'N')} ⊥ à la trajectoire.</p>`, { indices: { p: 'Il est en contact avec la piste.', f: 'On cherche la vitesse maximale : frottements négligés.' } }),
         choix('1. a. Expression de v<sub>max</sub> :', [['ok', `v<sub>max</sub> = ${rac('2 g h')}`], ['h', `v<sub>max</sub> = ${rac('g h')}`], ['m', `v<sub>max</sub> = ${rac('2 m g h')}`]], 'ok',
-          `<p>Méthode 1 : ${TEC}(${V('P')}) + W<sub>AB</sub>(${V('R', 'N')}), avec W<sub>AB</sub>(${V('R', 'N')}) = 0 : ½ m v<sub>max</sub>² − 0 = m g h (poids moteur), donc v<sub>max</sub> = ${rac('2 g h')}.</p><p>Méthode 2 : conservation de E<sub>m</sub> : l'énergie cinétique à l'envol est égale à l'énergie potentielle de pesanteur perdue sur la hauteur h : ½ m v<sub>max</sub>² = m g h.</p>`,
+          `<p><b>Méthode 1.</b> ${TEC}(${V('P')}) + W<sub>AB</sub>(${V('R', 'N')}).</p>${demo([`> W<sub>AB</sub>(${V('R', 'N')}) = 0 et v<sub>A</sub> = 0 ; le poids est moteur :`, '½ m v<sub>max</sub>² − 0 = m g h', '⟺ v<sub>max</sub>² = 2 g h', `⟺ v<sub>max</sub> = ${rac('2 g h')}`])}<p><b>Méthode 2.</b> Conservation de E<sub>m</sub> entre A et B (origine des altitudes en B) :</p>${demo(['E<sub>c</sub>(A) + E<sub>pp</sub>(A) = E<sub>c</sub>(B) + E<sub>pp</sub>(B)', '0 + m g h = ½ m v<sub>max</sub>² + 0', `⟺ v<sub>max</sub> = ${rac('2 g h')}`])}`,
           { indices: { h: '½ m v² = m g h donne v² = 2 g h.', m: 'La masse se simplifie.' } }),
         nombre('1. a. Valeur de v<sub>max</sub> (3 chiffres significatifs) :', 'v<sub>max</sub> =', vmax8, MS, calc(`v<sub>max</sub> = ${rac('2 × 9,81 × 50,0')} = ${c_('31,3 ' + MS)}`),
           { rel: .005, diag: v => (proche(v, vmax8 * vmax8, .02) ? 'Prends la racine.' : `v<sub>max</sub> = ${rac('2 g h')}.`) }),
@@ -272,7 +272,7 @@
         scient(`1. Exprimer la force électrique ${V('F')} s'exerçant sur un proton dans l'accélérateur et calculer sa norme :`, 'F =', F9, 'N',
           `<p>${V('F')} = e ${V('E')} et F = e ${fr('U', 'd')} :</p>${calc(`F = 1,60 × 10<sup>−19</sup> × ${fr('2 × 10<sup>6</sup>', '4')} = ${c_('8,0 × 10<sup>−14</sup> N')}`)}`, { diag: v => (proche(v, e9 * U9, .05) ? 'E = U / d : divise par d = 4 m.' : 'F = e E = e U / d.') }),
         scient('2. Calcule le poids du proton :', 'P =', P9, 'N', calc(`P = m g = 1,67 × 10<sup>−27</sup> × 9,81 = ${c_('1,64 × 10<sup>−26</sup> N')}`), { cs: 3, diag: () => 'P = m g.' }),
-        choix('2. Peut-on négliger le poids du proton devant la force électrique ?', [['ok', 'oui : F / P ≈ 5 × 10<sup>12</sup>, P est négligeable'], ['non', 'non : il faut en tenir compte']], 'ok', calc(`${fr('F', 'P')} = ${fr('8,0 × 10<sup>−14</sup>', '1,64 × 10<sup>−26</sup>')} = 4,9 × 10<sup>12</sup> ≫ 1 : P est bien négligeable devant F.`), { melanger: false, indice: 'Calcule F / P.' }),
+        choix('2. Peut-on négliger le poids du proton devant la force électrique ?', [['ok', 'oui : F / P ≈ 5 × 10<sup>12</sup>, P est négligeable'], ['non', 'non : il faut en tenir compte']], 'ok', calc([`${fr('F', 'P')} = ${fr('8,0 × 10<sup>−14</sup>', '1,64 × 10<sup>−26</sup>')} = 4,9 × 10<sup>12</sup>`, '> F / P ≫ 1 : P est bien négligeable devant F.']), { melanger: false, indice: 'Calcule F / P.' }),
         choix('3. Pour qu\'un proton soit accéléré de l\'armature A vers l\'armature B, quelle armature doit être reliée à la borne positive du générateur ?', [['A', 'l\'armature A'], ['B', 'l\'armature B']], 'A', '<p>Le proton est positif : il est repoussé par l\'armature positive. L\'armature à relier à la borne positive est A.</p>', { melanger: false, indice: 'Le proton, positif, est repoussé par l\'armature +.' }),
         complexe({ q: '4.1. En utilisant le théorème de l\'énergie cinétique, montre qu\'une tension de 2 MV permet à chaque proton d\'atteindre une énergie cinétique adaptée à la méthode PIXE : donne E<sub>c</sub>(B) en MeV.', label: 'E<sub>c</sub>(B) =', unite: 'MeV', valeur: 2, rel: .02, affiche: '2,0',
           reflexe: 'Applique le théorème de l\'énergie cinétique entre A et B (le poids est négligeable, le proton part pratiquement sans vitesse), avec W = ± |q| U, le signe d\'après le sens de la force.',
@@ -281,7 +281,7 @@
           etapes: [
             choix('Étape 1 : le théorème de l\'énergie cinétique entre A et B s\'écrit :', [['ok', 'E<sub>c</sub>(B) − 0 = e U'], ['m', 'E<sub>c</sub>(B) − 0 = −e U'], ['d', 'E<sub>c</sub>(B) − 0 = e U d']], 'ok', '<p>Le proton part sans vitesse ; la force électrique est motrice : W = +e U.</p>', { indices: { m: 'Le proton est accéléré : travail moteur, positif.', d: 'W = ± |q| U : la distance est déjà dans U = E d.' } }),
             scient('Étape 2 : calcule E<sub>c</sub>(B) en joules :', 'E<sub>c</sub>(B) =', Ec9, 'J', calc('E<sub>c</sub>(B) = 1,60 × 10<sup>−19</sup> × 2 × 10<sup>6</sup> = 3,2 × 10<sup>−13</sup> J'), { diag: () => 'E<sub>c</sub>(B) = e U.' }),
-            nombre('Étape 3 : convertis en MeV (1 eV = 1,60 × 10<sup>−19</sup> J ; 1 MeV = 10<sup>6</sup> eV) :', 'E<sub>c</sub>(B) =', 2, 'MeV', calc('3,2 × 10<sup>−13</sup> / 1,60 × 10<sup>−19</sup> = 2,0 × 10<sup>6</sup> eV = 2,0 MeV, entre 1,4 et 4 MeV : adaptée.'), { diag: v => (proche(v, 2e6, .05) ? 'C\'est en eV.' : 'Divise par 1,60 × 10<sup>−19</sup>.') }),
+            nombre('Étape 3 : convertis en MeV (1 eV = 1,60 × 10<sup>−19</sup> J ; 1 MeV = 10<sup>6</sup> eV) :', 'E<sub>c</sub>(B) =', 2, 'MeV', calc(['E<sub>c</sub>(B) = 3,2 × 10<sup>−13</sup> / 1,60 × 10<sup>−19</sup> = 2,0 × 10<sup>6</sup> eV = 2,0 MeV', '> Entre 1,4 et 4 MeV : énergie adaptée.']), { diag: v => (proche(v, 2e6, .05) ? 'C\'est en eV.' : 'Divise par 1,60 × 10<sup>−19</sup>.') }),
           ] }),
         scient('4.2. Calcule la valeur de la vitesse atteinte par le proton à la sortie de l\'accélérateur (3 chiffres significatifs) :', 'v<sub>B</sub> =', v9, MS,
           demo(['E<sub>c</sub>(B) = ½ m v<sub>B</sub>²', `⟺ v<sub>B</sub> = ${rac(fr('2 E<sub>c</sub>(B)', 'm'))}`, `= ${rac(fr('2 × 3,2 × 10<sup>−13</sup>', '1,67 × 10<sup>−27</sup>'))}`, `= ${c_('1,96 × 10<sup>7</sup> ' + MS)}`]),

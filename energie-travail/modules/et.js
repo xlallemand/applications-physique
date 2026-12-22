@@ -105,14 +105,31 @@
 
   // fraction écrite sur deux étages
   const fr = (h, b) => `<span class="fr"><span>${h}</span><span>${b}</span></span>`;
-  /* Démonstration ou résolution d'équation : une étape par ligne.
-     lignes : tableau de chaînes HTML ; une ligne qui commence par « = », « ⟺ » ou « ⟹ » est décalée
-     (suite du calcul) ; une ligne qui commence par « > » est un commentaire (« donc », « avec … ») */
-  const demo = lignes => `<div class="et-demo">${lignes.filter(Boolean).map(l => {
-    const t = String(l).trim();
-    if (t[0] === '>') return `<p class="et-demo-com">${t.slice(1).trim()}</p>`;
-    return /^(=|⟺|⟹|≈)/.test(t) ? `<p class="et-demo-suite">${t}</p>` : `<p>${t}</p>`;
-  }).join('')}</div>`;
+  /* Calcul ou démonstration, une étape par ligne : demo('W = F × AB = 4,0 × 2,0 = 8,0 J ; …') ou demo([ligne, …]).
+     Le texte est coupé avant chaque « = » (sauf le premier de la ligne), « ≈ » et « ⟺ », et à chaque « ; »,
+     hors parenthèses, hors balises et hors justification (« car E = U / L ») ; une ligne qui commence par « > » est un commentaire. */
+  function demo(lignes) {
+    const res = [];
+    (Array.isArray(lignes) ? lignes : [lignes]).filter(Boolean).forEach(l => {
+      if (l[0] === '>') { res.push(`<p class="et-demo-com">${l.slice(1).trim()}</p>`); return; }
+      let bal = 0, par = 0, debut = true, ligne = '';      // debut : pas encore de signe sur cette ligne de calcul
+      const poser = () => { const t = ligne.trim(); if (t) res.push(`<p${/^[=≈⟺⟹]/.test(t) ? ' class="et-demo-suite"' : ''}>${t}</p>`); ligne = ''; };
+      l.split(/(<[^>]+>|&\w+;)/).forEach((m, i) => {
+        if (i % 2) { if (m[0] === '<' && !/\/>$/.test(m)) bal += m[1] === '/' ? -1 : 1; ligne += m; return; }
+        for (const s of m) {
+          if (s === '(') par++; else if (s === ')') par--;
+          if (!bal && !par) {
+            if (s === ';') { poser(); debut = true; continue; }
+            if (s === '⟺') { poser(); debut = true; }
+            else if (s === '=' || s === '≈') { if (debut) debut = false; else if (!/(^|[\s ;,])(car|avec|si|où)[\s ]/.test(ligne)) poser(); }
+          }
+          ligne += s;
+        }
+      });
+      poser();
+    });
+    return `<div class="et-demo">${res.join('')}</div>`;
+  }
 
   /* ============================================================
      OUTILS

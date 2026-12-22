@@ -41,7 +41,7 @@ function origine() {
   const m = hasard([0.5, 2.0, 5.0]), zO = hasard([3.0, 4.5, 10]), zObj = hasard([0, 1.0]), Ep = m * g * (zObj - zO);
   return { theme: 'Origine des altitudes', enonce: `<p>On choisit l'origine des altitudes à ${don(zO)} m au-dessus du sol. Un objet de ${don(m)} kg est ${zObj ? `à ${don(zObj)} m au-dessus du sol` : 'posé sur le sol'} (g = 9,81 ${G}).</p>`,
     parties: [nb(`Calcule son énergie potentielle de pesanteur ${EPP} (3 chiffres significatifs).`, `${EPP} =`, Ep, 'J', { diag: x => (proche(x, -Ep, .02) ? 'L\'objet est <b>sous</b> l\'origine : z < 0.' : proche(x, m * g * zObj, .02) ? 'z se compte depuis l\'origine choisie, pas depuis le sol.' : `${EPP} = m g z, z mesuré depuis l'origine.`),
-      solution: `<p>z = ${don(zObj)} − ${don(zO)} = ${don(zObj - zO)} m ; ${EPP} = ${don(m)} × 9,81 × (${don(zObj - zO)}) = ${r3(Ep)} J</p>` })] };
+      solution: demo([`z = ${don(zObj)} − ${don(zO)} = ${don(zObj - zO)} m`, `${EPP} = m g z = ${don(m)} × 9,81 × (${don(zObj - zO)}) = ${r3(Ep)} J`]) })] };
 }
 function mecanique() {
   const m = hasard([0.1, 0.6]), v = hasard([3.0, 8.0]), z = hasard([2.0, 12]), E = .5 * m * v * v + m * g * z;

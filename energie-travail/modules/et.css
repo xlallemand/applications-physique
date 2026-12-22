@@ -618,12 +618,12 @@ sub, sup { font-size: .7em; line-height: 0; }
   background: var(--sheet); font-size: 1.1rem; line-height: 1.55; font-variant-numeric: tabular-nums; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .cours-exemple .et-demo, .crs-solution .et-demo, .som-fiche .et-demo { background: var(--paper); }
 .er-etape .et-demo p, .et-demo p { margin: 0; padding: 4px 0; }
-.et-demo .et-demo-suite { padding-left: 1.8em; }
+.et-demo .et-demo-suite, .er-etape .et-demo .et-demo-suite { padding-left: 1.8em; }
 .et-demo p:not(.et-demo-com) { white-space: nowrap; }   /* une égalité ne se coupe pas : le bloc défile s'il le faut */
 .et-demo .et-demo-com { color: var(--ink-2); font-size: .95rem; padding-top: 8px; }
 .et-demo .c { color: var(--accent-ink); font-weight: 800; }
 .et-demo .fr { font-size: .95em; }
-@media (max-width: 480px) { .et-demo { font-size: 1rem; padding: 8px 10px; } .et-demo .et-demo-suite { padding-left: 1.1em; } }
+@media (max-width: 480px) { .et-demo { font-size: 1rem; padding: 8px 10px; } .et-demo .et-demo-suite, .er-etape .et-demo .et-demo-suite { padding-left: .5em; } .crs-solution .et-demo, .cours-exemple .et-demo { font-size: .94rem; } }
 
 /* skieur du simulateur des énergies (repris de bilan-forces : .bf-sc-*) */
 .et-sk-ski { fill: none; stroke: var(--accent); stroke-linecap: round; }
