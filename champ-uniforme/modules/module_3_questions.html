@@ -21,7 +21,8 @@
    Équations horaires à compléter, coordonnées de v⃗₀ (cos / sin,
    échange diagnostiqué), durée de chute, distance (lancer horizontal),
    altitude maximale, portée (second degré), équation de la trajectoire,
-   lecture de la courbe v_y(t), vitesse au sol, influence de la masse.
+   mouvement plan, passage au-dessus d'un mur, lecture de la courbe
+   v_y(t), vitesse au sol ou influence de la masse.
    ============================================================ */
 const { o, fq, fmt, don, cs, hasard, melanger, V, MS, MS2, fr, rac, aide6, courbes, COUL } = CU;
 const G = 9.81, rad = d => d * Math.PI / 180;
@@ -91,12 +92,40 @@ function masse() {
   return { theme: 'Influence de la masse', parties: [fq.choix('On lâche, sans vitesse initiale et sans frottements, une bille de 3 g et une boule de 5 kg de la même hauteur. Laquelle arrive au sol en premier ?', [o('ok', 'elles arrivent en même temps'), o('lourd', 'la boule de 5 kg'), o('leger', 'la bille de 3 g')], 'ok',
     { colonne: true, indices: { lourd: `Le poids est plus grand, mais la masse aussi : ${V('a')} = ${V('g')} pour les deux.`, leger: 'Sans frottements, la masse ne joue aucun rôle.' }, solution: `${CU.demo([`m ${V('a')} = m ${V('g')} ⟺ ${V('a')} = ${V('g')}`, `> Même accélération, mêmes conditions initiales : même mouvement.`])}` })] };
 }
+// à savoir justifier au bac : z(t) = 0 sur l'axe perpendiculaire au plan (g⃗, v⃗₀)
+function plan() {
+  const ob = hasard(['Un ballon est lancé', 'Une balle de golf est frappée', 'Un javelot est lancé', 'Une skieuse quitte un tremplin']), l = hasard(['', ' avec un angle α au-dessus de l\'horizontale']);
+  return { theme: 'Mouvement plan', enonce: `<p>${ob}${l}. On néglige l'air. L'axe z est horizontal, perpendiculaire au plan qui contient ${V('g')} et ${V('v', '0')} ; l'origine O est au point de départ.</p>`,
+    parties: [fq.choix('a) Pourquoi le mouvement est-il plan ?', melanger([o('ok', 'a<sub>z</sub> = 0, v<sub>z</sub>(0) = 0 et z(0) = 0 : z(t) reste nul'), o('par', 'la trajectoire est une parabole'), o('p', 'le poids est constant'), o('vx', 'a<sub>x</sub> = 0 : v<sub>x</sub> est constante')]), 'ok',
+      { colonne: true, indices: { par: 'C\'est une conséquence, pas une raison.', p: 'Ce n\'est pas sa valeur qui compte, mais sa direction : il n\'a pas de coordonnée sur l\'axe z.', vx: 'Regarde plutôt l\'axe perpendiculaire au plan.' },
+        solution: CU.demo(['a<sub>z</sub>(t) = g<sub>z</sub> = 0', `> ${V('v', '0')} n'a pas de coordonnée sur l'axe z :`, 'v<sub>z</sub>(t) = v<sub>z</sub>(0) = 0', 'z(t) = z(0) = 0']) }),
+    fq.choix('b) Dans quel plan a lieu le mouvement ?', [o('ok', `le plan vertical qui contient ${V('v', '0')}`), o('h', `le plan horizontal qui contient O`), o('p', `le plan vertical perpendiculaire à ${V('v', '0')}`)], 'ok',
+      { colonne: true, indices: { h: `${V('g')} est vertical : le mouvement n'est pas horizontal.`, p: `L'objet part dans la direction de ${V('v', '0')} : elle est dans le plan.` }, solution: `<p>Le plan défini par ${V('g')} (vertical) et ${V('v', '0')}.</p>` })] };
+}
+// la cible : passe-t-il au-dessus ? (jamais trop près de la limite, dans un sens comme dans l'autre)
+function mur() {
+  const CTX = [
+    { t: 'Un ballon est frappé depuis le sol vers un mur', quoi: 'du mur', v: [12, 14, 16], al: [35, 45, 55], h: [0], d: [8.0, 10, 12], H: [2.5, 3.0, 4.0] },
+    { t: 'Un ballon de volley est frappé vers le filet', quoi: 'du filet', v: [9.0, 10, 11], al: [20, 30, 40], h: [1.0, 2.0], d: [6.0, 7.0, 9.0], H: [2.43] },
+    { t: 'Un ballon de football est tiré vers un mur de joueurs', quoi: 'du mur de joueurs', v: [16, 18, 20], al: [10, 15, 20, 25], h: [0], d: [9.15], H: [1.9] }];
+  const dessus = Math.random() < .5;
+  let k, v0, al, h, d, H, y;
+  do { k = hasard(CTX); v0 = hasard(k.v); al = hasard(k.al); h = hasard(k.h); d = hasard(k.d); H = hasard(k.H); y = h + Math.tan(rad(al)) * d - G * d * d / (2 * Math.pow(v0 * Math.cos(rad(al)), 2)); }
+  while ((y > H) !== dessus || Math.abs(y - H) < .25 || y < .3);
+  const nH = fmt(H) + (Number.isInteger(H) ? ',0' : ''), nd = Number.isInteger(d) ? don(d) : fmt(d);
+  return { theme: 'Atteindre une cible', enonce: `<p>${k.t}, haut de H = ${nH} m et situé à d = ${nd} m. Au départ : v<sub>0</sub> = ${don(v0)} ${MS}, α = ${al}°, h = ${h ? don(h) : '0'} m (g = 9,81 ${MS2}).</p><p>On a établi : y = −${fr('g', '2(v<sub>0</sub> cos α)<sup>2</sup>')} x<sup>2</sup> + (tan α) x + h.</p>`,
+    parties: [fq.nombre(`a) Altitude du ballon à l'abscisse ${k.quoi} (2 chiffres significatifs) :`, 'y(d) =', y, 'm', { calc: true, rel: .03, cs: 2, signe: false,
+      diag: v => (h && Math.abs(v - (y - h)) < .03 * y ? 'N\'oublie pas la hauteur de départ h.' : Math.abs(v - (h + Math.tan(rad(al)) * d - G * d * d / (2 * v0 * v0 * Math.cos(rad(al))))) < .03 * y ? 'cos α est aussi au carré.' : aide6(k.quoi.replace(/^du /, 'le '), 'son abscisse est x = d : calcule y(d)')),
+      solution: CU.demo(`y(d) = −${fr(`9,81 × ${nd}<sup>2</sup>`, `2 × (${don(v0)} × cos ${al}°)<sup>2</sup>`)} + tan ${al}° × ${nd}${h ? ' + ' + don(h) : ''} = ${cs(y, 2)} m`) }),
+    fq.choix(`b) Passe-t-il au-dessus ${k.quoi} ?`, [o('oui', 'oui'), o('non', 'non')], dessus ? 'oui' : 'non', { melanger: false, indice: `Compare y(d) à la hauteur H = ${nH} m.`,
+      solution: `<p>y(d) ${dessus ? '>' : '<'} H (${cs(y, 2)} m ${dessus ? '>' : '<'} ${nH} m) : ${dessus ? 'il passe au-dessus' : 'il ne passe pas'}.</p>` })] };
+}
 
 CU.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 3 · QUESTIONS', titre: 'Chute libre dans un champ de pesanteur uniforme',
-  intro: '<p class="er-contexte">10 questions : équations horaires, coordonnées de la vitesse initiale, durée de chute, distance, altitude maximale, trajectoire, lecture de courbe. Garde ta calculatrice (en degrés) à portée de main.</p>',
-  questions: () => melanger([equation(), coords(), horizontal(), horizontal(), sommet(), portee(), trajectoire(), lecture(), vitesseSol(), masse()]),
+  intro: '<p class="er-contexte">10 questions : équations horaires, coordonnées de la vitesse initiale, durée de chute, distance, altitude maximale, trajectoire, cible à atteindre, mouvement plan, lecture de courbe. Garde ta calculatrice (en degrés) à portée de main.</p>',
+  questions: () => melanger([equation(), coords(), horizontal(), sommet(), portee(), trajectoire(), lecture(), plan(), mur(), hasard([vitesseSol, masse])()]),
   revoir: { href: 'module_3a_cours.html', label: 'Revoir les cours' },
   suite: { href: 'module_4a_cours.html', label: 'Module 4 : particule chargée →' },
 });

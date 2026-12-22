@@ -96,6 +96,12 @@ function etape2(c) {
       parties: [{ type: 'champs', ligne: true, q: `Complète y(t) = a ${t2} + b t + c (3 chiffres significatifs) :`, champs: [{ label: 'a =', valeur: -G / 2, rel: .003 }, { label: 'b =', valeur: vy, rel: .01, unite: CALC }, { label: 'c =', valeur: h, tol: 1e-9, signe: false }],
         diag: v => (Math.abs(v[0] - G / 2) < .01 ? 'a est négatif : −½ g.' : Math.abs(v[1] - v0 * Math.cos(rad(al))) < .02 * v0 ? 'b = v<sub>0</sub> sin α (pas cos).' : 'a = −½ g ; b = v<sub>0</sub> sin α ; c = h.'),
         solution: `<p>y(t) = −4,905 ${t2} + ${cs(vy, 3)} t${h ? ' + ' + don(h) : ''}</p>` }] },
+    // à savoir justifier au bac : le mouvement est plan
+    { titre: 'Un mouvement plan', enonce: `<p>On ajoute l'axe z, horizontal et perpendiculaire au plan qui contient ${V('g')} et ${V('v', '0')}.</p>`,
+      parties: [{ type: 'choix', q: 'Pourquoi le mouvement est-il plan ?', colonne: true,
+        options: melanger([o('ok', 'a<sub>z</sub> = 0, v<sub>z</sub>(0) = 0 et z(0) = 0 : z(t) reste nul.'), o('par', 'La trajectoire est une parabole.'), o('sol', 'Le ballon retombe sur un sol plat.'), o('vx', 'a<sub>x</sub> = 0 : le mouvement sur l\'axe x est uniforme.')]), bonne: 'ok',
+        indices: { par: 'C\'est une conséquence, pas une raison : on n\'obtient une parabole qu\'après avoir montré que z(t) = 0.', sol: 'Le sol n\'agit pas pendant le vol.', vx: 'Cela décrit le mouvement dans le plan ; il faut regarder l\'axe perpendiculaire à ce plan.' },
+        solution: CU.demo(['a<sub>z</sub>(t) = g<sub>z</sub> = 0', `> ${V('v', '0')} n'a pas de coordonnée sur l'axe z :`, 'v<sub>z</sub>(t) = v<sub>z</sub>(0) = 0', 'z(t) = z(0) = 0', `> Le mouvement a lieu dans le plan vertical défini par ${V('g')} et ${V('v', '0')}.`]) }] },
   ]);
   return carte;
 }
