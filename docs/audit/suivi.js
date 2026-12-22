@@ -147,8 +147,9 @@ window.SUIVI = {
    "dossier": "equilibre-piles",
    "titre": "Équilibre chimique et piles",
    "groupe": "Terminale spécialité",
-   "etape": "audit-en-cours",
-   "prefixe": "EP"
+   "etape": "choix",
+   "prefixe": "EP",
+   "note": "9 propositions"
   },
   {
    "dossier": "lunette-astronomique",
