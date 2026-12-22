@@ -171,8 +171,9 @@ window.SUIVI = {
    "dossier": "synthese-organique",
    "titre": "Synthèse organique",
    "groupe": "Terminale spécialité",
-   "etape": "audit-en-cours",
-   "prefixe": "SO"
+   "etape": "choix",
+   "prefixe": "SO",
+   "note": "10 propositions"
   },
   {
    "dossier": "photons",
