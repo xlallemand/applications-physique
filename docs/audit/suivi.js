@@ -76,8 +76,9 @@ window.SUIVI = {
    "dossier": "cinematique",
    "titre": "Cinématique",
    "groupe": "Terminale spécialité",
-   "etape": "audit-en-cours",
-   "prefixe": "CI"
+   "etape": "choix",
+   "prefixe": "CI",
+   "note": "12 propositions"
   },
   {
    "dossier": "titrages",
