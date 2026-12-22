@@ -203,8 +203,8 @@
       const X = t => mg + t / T * (W - mg - 8), Y = v => 10 + (vmax - v) / (vmax - vmin) * (H - 34);
       let d = `<line x1="${mg}" y1="${Y(0)}" x2="${W - 4}" y2="${Y(0)}" stroke="${ENCRE}" stroke-width="1.2"/><line x1="${mg}" y1="${Y(vmin)}" x2="${mg}" y2="4" stroke="${ENCRE}" stroke-width="1.2"/>`;
       for (let n = 1; n <= st.N; n++) d += `<line x1="${mg}" y1="${Y(vTh(n))}" x2="${W - 4}" y2="${Y(vTh(n))}" stroke="${COUL.grille}" stroke-dasharray="3 3"/>`;
-      d += txt(mg + 4, Y(vN) - 4, `attendue : ${sciTxt(vN)} m·s⁻¹`, { t: 9 });
-      d += txt(W - 4, Y(0) + 12, 't', { t: 10, a: 'end', g: 700, c: ENCRE }) + txt(mg + 4, 12, 'v', { t: 10, g: 700, c: ENCRE });
+      d += txt(mg + 4, Y(vN) - 4, `attendue : ${sciTxt(vN)} m·s⁻¹`, { t: 12 });
+      d += txt(W - 4, Y(0) + 14, 't', { t: 12, a: 'end', g: 700, c: ENCRE }) + txt(mg - 7, 14, 'v', { t: 12, a: 'end', g: 700, c: ENCRE });
       d += `<path d="${h.map((p, i) => `${i ? 'L' : 'M'}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join('')}" fill="none" stroke="${COUL.traj}" stroke-width="2.2"/>`;
       sv.innerHTML = d;
       $('tab').innerHTML = `<table class="cu-tableau-v"><thead><tr><th>étage n</th><th>v mesurée (m·s<sup>−1</sup>)</th><th>v attendue (tension n U)</th></tr></thead><tbody>${Array.from({ length: st.N }, (_, i) => `<tr><td>${i + 1}</td><td>${sim.etages[i] != null ? nb(sim.etages[i]) : '…'}</td><td>${nb(vTh(i + 1))}</td></tr>`).join('')}</tbody></table>${rapide(vN) ? `<p class="cu-petit">${AVERT}</p>` : ''}`;

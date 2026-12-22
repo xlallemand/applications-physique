@@ -91,10 +91,12 @@
       });
       // champ (si U ≠ 0) et flèche de U (vers l'armature +)
       if (st.U > 0) {
+        // noms de E et de U du côté opposé à la déviation, hors de l'axe pointillé
+        const yt = ((m.p.q > 0) !== haut) ? zc + 18 : zc - 8;
         const xe = px(m.l * .85), dz = Math.min(m.L * s * .3, 40) * (haut ? 1 : -1);
-        d += fl(xe, zc - dz, xe, zc + dz, COUL.E, { ep: 2.2 }) + nom(xe + 14, zc + 4, 'E', '', COUL.E, { t: 13 });
+        d += fl(xe, zc - dz, xe, zc + dz, COUL.E, { ep: 2.2 }) + nom(xe + 14, yt, 'E', '', COUL.E, { t: 13 });
         const xu = Math.min(W - 70, px(m.l) + 44), h2 = m.L * s / 2 - 6;
-        d += fl(xu, zc + (haut ? h2 : -h2), xu, zc - (haut ? h2 : -h2), ENCRE, { ep: 1.4, lt: 7 }) + txt(xu + 6, zc + 4, `U = ${fmt(st.U)} V`, { g: 800, c: ENCRE, t: 11 });
+        d += fl(xu, zc + (haut ? h2 : -h2), xu, zc - (haut ? h2 : -h2), ENCRE, { ep: 1.4, lt: 7 }) + txt(xu + 6, yt, `U = ${fmt(st.U)} V`, { g: 800, c: ENCRE, t: 12 });
       }
       d += `<line x1="${px(-.1 * m.l)}" y1="${zc}" x2="${W - 4}" y2="${zc}" stroke="${ENCRE3}" stroke-dasharray="3 4"/>` + txt(px(0) - 6, zc + 14, 'O', { g: 800, c: ENCRE, t: 12, a: 'end' });
       // trajectoire : parabole jusqu'au choc ou à la sortie, puis droite
