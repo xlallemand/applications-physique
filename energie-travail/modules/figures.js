@@ -9,7 +9,7 @@
    ET.figPetrolier()   pétrolier remorqué : câble à 20° de l'horizontale
    ET.figSignes(cas)   petite figure du tableau moteur / résistant / nul ('m', 'r', 'n')
    ET.figDecomp(sens)  travail du poids : trajet quelconque A → B décomposé en A → C → B ('descend' | 'monte')
-   ET.figCondoW()      condensateur : chemin A → C → B, force qE⃗, L (démonstration de W = qU)
+   ET.figCondoW()      condensateur : chemin A → C → B, force qE⃗, L (démonstration de W = ± |q|U)
    ET.figAcc(o)        condensateur aux armatures verticales (accélérateur) : o = { q: 1 | −1, v0 (vitesse initiale), d ('L') }
    ET.figPerp(k)       force toujours perpendiculaire : 'sat' (satellite), 'pendule', 'coussin' (table à coussin d'air)
    ET.figBalcon(o)     balle sur un balcon à 3 m : o = { origine: 'sol' | 'balcon' }
@@ -102,7 +102,7 @@
       : 'L\'objet descend de A à B : trajet décomposé en A vers C vertical vers le bas (poids dans le sens du déplacement), puis C vers B horizontal (poids perpendiculaire, travail nul)');
   }
 
-  /* ---------- Condensateur : chemin A → C → B (démonstration de W = qU) ---------- */
+  /* ---------- Condensateur : chemin A → C → B (démonstration de W = ± |q|U) ---------- */
   function figCondoW() {
     const yh = 30, yb = 150, xa = 90;
     let g = '';

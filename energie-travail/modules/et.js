@@ -1251,7 +1251,7 @@
      PLAN DE L'APPLICATION ET NAVIGATION (voir assets/sommaire.js)
      ============================================================ */
   const PLAN = [
-    { n: 1, titre: 'Travail d\'une force', desc: 'À savoir faire : calculer W<sub>AB</sub>(<span class="vec-nom">F</span>) = F × AB × cos α (angle en degrés), dire si le travail est moteur, résistant ou nul, et utiliser le travail du poids (m g h) et celui d\'une force électrique (q U)', fiche: 'fiche_1',
+    { n: 1, titre: 'Travail d\'une force', desc: 'À savoir faire : calculer W<sub>AB</sub>(<span class="vec-nom">F</span>) = F × AB × cos α (angle en degrés), dire si le travail est moteur, résistant ou nul, et utiliser le travail du poids (m g h) et celui d\'une force électrique (± |q| U)', fiche: 'fiche_1',
       // le simulateur (application « Travail d'une force », page externe ↗) en tête, cinq sous-modules de cours, puis les questions et la fiche
       sousModules: true,
       parties: [

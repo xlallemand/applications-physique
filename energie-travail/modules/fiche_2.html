@@ -52,7 +52,7 @@ document.getElementById('fiche').innerHTML = `
   <section class="er-card" id="accelerateur">
     <h3 class="cours-titre">Accélérateur linéaire</h3>
     <div class="cle"><p>Le théorème de l'énergie cinétique permet de calculer la <b>vitesse de sortie</b> d'un accélérateur linéaire, comme la seconde loi de Newton, mais <b>beaucoup plus rapidement</b>.</p>
-      <p><b>Méthode</b> : poids négligé ; théorème entre l'entrée O et la sortie B, avec le travail de la force électrique W<sub>OB</sub>(${V('F', 'él')}) = ± q U (+ si elle favorise le mouvement : travail moteur) ; on isole v<sub>B</sub>.</p>
+      <p><b>Méthode</b> : poids négligé ; théorème entre l'entrée O et la sortie B, avec le travail de la force électrique W<sub>OB</sub>(${V('F', 'él')}) = ± |q| U (+ si elle favorise le mouvement : travail moteur, − si elle s'y oppose : travail résistant) ; on isole v<sub>B</sub>.</p>
       <p class="som-formule">½ m v<sub>B</sub><sup>2</sup> − ½ m v<sub>0</sub><sup>2</sup> = W<sub>OB</sub>(${V('F', 'él')})</p>
       <p>L'expression de v<sub>B</sub> n'est pas à retenir : on la retrouve avec cette méthode.</p></div>
     <div class="som-fiche-figs">${figAcc({ q: 1 })}</div>

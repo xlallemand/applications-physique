@@ -23,7 +23,7 @@
   <div class="er-card">
     <span class="er-badge">MODULE 2 · COURS 4 / 4</span>
     <h2 class="er-titre">Accélérateur linéaire</h2>
-    <p class="er-contexte">La vitesse de sortie d'un condensateur se trouve en quelques lignes avec le <b>théorème de l'énergie cinétique</b> et le travail <b>W = q U</b> : le même résultat que par la méthode de Newton, bien plus vite.</p>
+    <p class="er-contexte">La vitesse de sortie d'un condensateur se trouve en quelques lignes avec le <b>théorème de l'énergie cinétique</b> et le travail <b>W = ± |q| U</b> : le même résultat que par la méthode de Newton, bien plus vite.</p>
   </div>
   <div id="etapes"></div>
 </div>
@@ -32,7 +32,7 @@
 /* ============================================================
    Cours par étapes (assets/cours.js) : notion → exemple → « À toi ».
    L'expression de la vitesse de sortie n'est PAS à retenir : c'est la
-   méthode (théorème de l'énergie cinétique entre O et B, travail q U et
+   méthode (théorème de l'énergie cinétique entre O et B, travail |q| U et
    son signe, isoler v_B) qui est travaillée.
    1. Particule q > 0 sans vitesse initiale : méthode, comparaison avec la
       seconde loi de Newton (lien facultatif) ; exemple : proton sous
@@ -52,7 +52,7 @@ const GV = { v: vB, q: 'e', U: 'U', m: 'm', deux: '2' };
 const METHODE = `<div class="cle"><p><b class="cle-titre">Méthode</b> (l'expression de ${vB} n'est pas à retenir : on la retrouve ainsi) :</p>
   <ol class="er-liste"><li><b>bilan des forces</b> : la force électrique ${V('F', 'él')} = q ${V('E')} ; le poids est négligeable ;</li>
     <li>« D'après le <b>théorème de l'énergie cinétique</b> entre O et B » : ${DEC} = ${WE} ;</li>
-    <li>le <b>travail</b> : ${WE} = q U, avec le signe <b>+</b> si la force favorise le mouvement (travail moteur) ;</li>
+    <li>le <b>travail</b> : ${WE} = ± |q| U, avec le signe <b>+</b> si la force favorise le mouvement (travail moteur), <b>−</b> si elle s'y oppose (travail résistant) ;</li>
     <li>on <b>isole</b> ${vB}, puis l'application numérique.</li></ol></div>`;
 
 /* ---------- 1. Particule sans vitesse initiale ---------- */
@@ -75,7 +75,7 @@ function etape1(c_) {
       parties: [
         { type: 'choix', q: `Le travail de la force électrique entre O et B vaut :`, colonne: false,
           options: [o('p', '+e U'), o('m', '−e U'), o('L', 'e U × L')], bonne: 'p',
-          indices: { m: 'Le proton est accéléré : la force favorise le mouvement, le travail est moteur (positif).', L: 'Le travail d\'une force électrique est q U : la largeur L est déjà dans U = E × L.' },
+          indices: { m: 'Le proton est accéléré : la force favorise le mouvement, le travail est moteur (positif).', L: 'Le travail d\'une force électrique est ± |q| U : la largeur L est déjà dans U = E × L.' },
           solution: `<p>Travail moteur : ${WE} = +e U.</p>` },
         { type: 'choix', q: 'D\'après le théorème de l\'énergie cinétique entre O et B :', colonne: true,
           options: [o('ok', `½ m<sub>p</sub> ${v2(vB)} − 0 = e U`), o('inv', `0 − ½ m<sub>p</sub> ${v2(vB)} = e U`), o('sq', `½ m<sub>p</sub> ${vB} = e U`)], bonne: 'ok',
@@ -128,7 +128,7 @@ function etape2(c_) {
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
   c_.ajouter(carte, `<div class="cle"><p>La vitesse de sortie d'un accélérateur se calcule avec le <b>théorème de l'énergie cinétique</b> entre l'entrée et la sortie : comme avec la seconde loi de Newton, mais beaucoup plus rapidement.</p></div>
-    <div class="cle"><p><b>Méthode</b> : poids négligé ; ½ m ${v2(vB)} − ½ m ${v2(v0)} = W<sub>OB</sub>(${V('F', 'él')}) = ± q U (+ si travail moteur) ; on isole ${vB}. L'expression de ${vB} n'est pas à retenir.</p></div>
+    <div class="cle"><p><b>Méthode</b> : poids négligé ; ½ m ${v2(vB)} − ½ m ${v2(v0)} = W<sub>OB</sub>(${V('F', 'él')}) = ± |q| U (+ si travail moteur, − si résistant) ; on isole ${vB}. L'expression de ${vB} n'est pas à retenir.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2_questions.html">Questions sur le théorème →</a>
       <a class="btn-secondary" style="text-decoration:none" href="module_3a_cours.html">Module 3 : énergie mécanique</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#accelerateur">Fiche récapitulative</a></div>`);

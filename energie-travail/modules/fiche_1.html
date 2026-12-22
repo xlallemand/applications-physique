@@ -51,9 +51,10 @@ document.getElementById('fiche').innerHTML = `
 
   <section class="er-card" id="electrique">
     <h3 class="cours-titre">Travail d'une force électrique</h3>
-    <div class="cle"><p class="som-formule">${WE} = q U</p>
-      <p>${V('F', 'él')} = q ${V('E')} ; q en C, U (tension entre les armatures) en V. Démonstration : chemin A → C → B, qE × L avec E = U / L.</p>
-      <p>Particule négative : |q| U, avec + si la force est motrice, − si elle est résistante (électron accéléré : W = e U).</p></div>
+    <div class="cle"><p class="som-formule">${WE} = ± |q| U</p>
+      <p><b>+</b> si la force favorise le déplacement (travail moteur), <b>−</b> si elle s'y oppose (travail résistant).</p>
+      <p>F<sub>él</sub> = |q| E ; |q| en C, U (tension entre les armatures) en V. Démonstration : chemin A → C → B, |q|E × L avec E = U / L.</p>
+      <p>Sens de la force : une particule positive est poussée vers l'armature −, une particule négative est attirée par l'armature + (électron accéléré : W = + e U).</p></div>
     <div class="som-fiche-figs">${figCondoW()}</div>
   </section>
 

@@ -24,7 +24,7 @@
    1-2. E_c = ½ m v² (unités) ; Δ E_c (final − initial) et signe de ΣW
    3-6. Méthode détaillée : angles et théorème écrit (schéma) ; chute
         (schéma à compléter, angles, théorème, vitesse) ; distance d'arrêt
-        (idem) ; accélérateur (travail qU et son signe, théorème, vitesse)
+        (idem) ; accélérateur (travail |q|U et son signe, théorème, vitesse)
    7-10. Résultat demandé directement : hauteur atteinte, force de
         frottement, vitesse après une chute avec vitesse initiale,
         tension nécessaire
@@ -81,7 +81,7 @@ function sortieDetail() {
   const WE = `W<sub>AB</sub>(${V('F', 'él')})`;
   return { theme: 'Méthode : accélérateur linéaire', enonce: `<p>${p[0][0].toUpperCase() + p[0].slice(1)} (m = ${p[2]} kg, |q| = e = 1,60 × 10<sup>−19</sup> C) entre en A sans vitesse initiale dans un condensateur soumis à U = ${fmt(U)} V, qui l'accélère jusqu'en B. Le poids est négligeable.</p>`,
     parties: [fq.choix(`Le travail ${WE} de la force électrique vaut :`, [o('p', '+e U'), o('m', '−e U'), o('0', '0')], 'p', {
-        indices: { m: 'La particule est accélérée : la force favorise le mouvement, le travail est moteur (positif).', 0: 'La force est parallèle au déplacement.' }, solution: `<p>Travail moteur : ${WE} = +e U.</p>` }),
+        indices: { m: 'La particule est accélérée : la force favorise le mouvement, le travail est moteur (positif).', 0: 'La force est parallèle au déplacement.' }, solution: `<p>La force accélère la particule, travail moteur : ${WE} = + |q| U = + e U.</p>` }),
       fq.choix('D\'après le théorème de l\'énergie cinétique entre A et B :', [o('ok', `½ m ${v2(vB)} − 0 = e U`), o('inv', `0 − ½ m ${v2(vB)} = e U`), o('sq', `½ m ${vB} = e U`)], 'ok', { colonne: true,
         indices: { inv: 'Δ = état <b>final</b> (B) moins état <b>initial</b> (A).', sq: 'E<sub>c</sub> = ½ m v<sup>2</sup> : la vitesse est au carré.' }, solution: `<p>${DEC} = ${WE} : ½ m ${v2(vB)} − 0 = e U.</p>` }),
       sc(`Isole ${vB} et calcule-la.`, `${vB} =`, v, MS, { diag: x => (proche(x, v * v, .05) ? 'Prends la racine.' : proche(x, v / Math.SQRT2, .03) ? 'v<sub>B</sub>² = 2 e U / m : le 2.' : '½ m v<sub>B</sub>² = e U.'),
