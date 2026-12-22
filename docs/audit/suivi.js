@@ -52,8 +52,9 @@ window.SUIVI = {
    "dossier": "nomenclature",
    "titre": "Nomenclature",
    "groupe": "Terminale spécialité",
-   "etape": "audit-en-cours",
-   "prefixe": "NO"
+   "etape": "choix",
+   "prefixe": "NO",
+   "note": "16 propositions"
   },
   {
    "dossier": "analyse-physique",
