@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 4 : questions — Incertitudes de mesure (2de)</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../incertitudes/modules/inc.css">
+<link rel="stylesheet" href="../../incertitudes/modules/bases.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="plan.js"></script>
+<script src="../../incertitudes/modules/inc.js"></script>
+<script src="../../incertitudes/modules/figures.js"></script>
+<script src="../../incertitudes/modules/situations.js"></script>
+<script src="../../incertitudes/modules/calculatrices.js"></script>
+<script src="../../incertitudes/modules/bases.js"></script>
+<script src="donnees.js"></script>
+<script src="../../incertitudes/modules/banque.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* Série du module 4 : 10 questions, valeurs tirées au hasard (incertitudes/modules/banque.js).
+   Tracer la barre, conclure, comparer plusieurs groupes, expliquer un désaccord. */
+const Q = INC.QB;
+INC.serie({ app: document.getElementById('app'), badge: 'MODULE 4 · QUESTIONS', titre: 'Comparer à une valeur de référence', intro: '<p class="er-contexte">Garde ta calculatrice à portée de main.</p>',
+  questions: () => { Q.melange(); return [Q.lireBarre(0), Q.comparer(1), Q.comparer(2), Q.groupes(), Q.lireBarre(3), Q.decale(), Q.pourquoi(), Q.comparer(4), Q.elargir(), Q.precision()]; },
+  revoir: { href: 'module_4_cours.html', label: 'Revoir le cours' }, suite: { href: 'module_5.html', label: 'Exercices →' } });
+INC.menu('module_4_questions');
+</script>
+</body>
+</html>

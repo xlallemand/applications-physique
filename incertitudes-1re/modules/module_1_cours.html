@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : exploiter une série de mesures — Incertitudes de mesure (1re spé)</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../incertitudes/modules/inc.css">
+<link rel="stylesheet" href="../../incertitudes/modules/bases.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="plan.js"></script>
+<script src="../../incertitudes/modules/inc.js"></script>
+<script src="../../incertitudes/modules/figures.js"></script>
+<script src="../../incertitudes/modules/situations.js"></script>
+<script src="../../incertitudes/modules/calculatrices.js"></script>
+<script src="../../incertitudes/modules/bases.js"></script>
+<script src="donnees.js"></script>
+<script src="../../assets/cours.js"></script>
+<script src="../../incertitudes/modules/etapes.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 1 · COURS</span>
+    <h2 class="er-titre">Exploiter une série de mesures</h2>
+    <p class="er-contexte">Recommence une mesure : tu trouves une valeur un peu différente. Un histogramme, une moyenne et un écart-type résument toute la série.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* Cours du module 1 : variabilité, instrument et protocole, histogramme, écart-type, calculatrice (étapes : incertitudes/modules/etapes.js) */
+const E = INC.ETAPES;
+const vals = (v0, pas, n) => Array.from({ length: n }, (_, i) => +(v0 + i * pas).toFixed(6));
+const D1 = { txt: 'Douze groupes mesurent la distance focale f \' de la même lentille.', L: [12.5, 12.4, 12.5, 12.6, 12.5, 12.3, 12.6, 12.5, 12.4, 12.7, 12.5, 12.6], vals: vals(12.3, .1, 5), dec: 1, nom: 'f \'', unite: 'cm' };
+const D2 = { txt: 'Dix groupes répètent le même titrage et notent le volume à l\'équivalence V<sub>E</sub>.', L: [12.4, 12.3, 12.5, 12.4, 12.2, 12.4, 12.5, 12.3, 12.4, 12.6], vals: vals(12.2, .1, 5), dec: 1, nom: 'V<sub>E</sub>', unite: 'mL' };
+// deux histogrammes à comparer : célérité du son, puis période d'un son
+const P = { txt: 'On mesure la célérité du son avec deux micros, placés à 0,50 m puis à 1,50 m l\'un de l\'autre.', nom: 'v', unite: INC.MS, dec: 0, vals: vals(328, 4, 7), a: ['Micros à 1,50 m', [0, 0, 3, 7, 2, 0, 0]], b: ['Micros à 0,50 m', [1, 2, 2, 3, 2, 1, 1]],
+  txt2: 'Deux groupes mesurent douze fois la période du même son.', p2: { nom: 'T', unite: 'ms', dec: 2, vals: vals(2.21, .02, 7), a: ['Groupe A', [2, 1, 2, 3, 1, 2, 1]], b: ['Groupe B', [0, 1, 3, 6, 2, 0, 0]], bon: 'b' } };
+new COURS.Cours(document.getElementById('etapes'), [
+  E.variabilite('1. La mesure varie'),
+  E.instrument('2. L\'instrument et le protocole'),
+  E.histogramme('3. L\'histogramme', D1, D2),
+  E.ecartType('4. Dispersion et écart-type', P),
+  E.alaCalculatrice('5. Moyenne et écart-type à la calculatrice', INC.SERIES_A.find(s => s.id === 'f'), 6),
+  E.retenir([
+    '<p>Quand on répète une mesure, on trouve des valeurs différentes : c\'est la <b>variabilité</b>. L\'instrument et le protocole changent la dispersion.</p>',
+    '<p>Histogramme : en abscisse la grandeur, en ordonnée le nombre de mesures.</p>',
+    `<p>Moyenne : meilleure estimation de la grandeur.</p><p>Écart-type ${INC.SIG} : dispersion des mesures.</p>`,
+  ], [['module_1_tableur.html', 'Atelier : histogramme au tableur →'], ['module_1_calculatrice.html', 'Ma calculatrice'], ['module_1_questions.html', 'Questions du module 1'], ['fiche_1.html', 'Fiche récapitulative']]),
+]);
+INC.menu('module_1_cours');
+</script>
+</body>
+</html>

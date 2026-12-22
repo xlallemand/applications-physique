@@ -261,6 +261,14 @@
       'module_3a_cours', 'module_3b_cours', 'module_3_questions',
       'module_4a_cours', 'module_4_outil', 'module_4b_cours', 'module_4_questions',
       'module_5a_cours', 'module_5b_cours', 'module_5_questions'] },
+    'incertitudes-1re': { ex: 6, pages: [
+      'module_1_cours', 'module_1_tableur', 'module_1_calculatrice', 'module_1_questions',
+      'module_2_cours', 'module_2_simulation', 'module_2_questions', 'module_3_cours', 'module_3_questions',
+      'module_4_cours', 'module_4_questions'] },
+    'incertitudes-2de': { ex: 6, pages: [
+      'module_1_cours', 'module_1_questions',
+      'module_2_cours', 'module_2_tableur', 'module_2_calculatrice', 'module_2_questions',
+      'module_3_cours', 'module_3_questions', 'module_4_cours', 'module_4_simulation', 'module_4_questions'] },
     'equations-physique-mobile': { pages: ['decouverte', 'seance', 'suivi', 'fiches'] },
     'calcul-numerique': { pages: ['decouverte', 'seance', 'defi', 'suivi', 'fiches'] },
     'equations-college': { pages: ['seance', 'suivi', 'fiches'] },

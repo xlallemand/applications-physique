@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : fiche récapitulative — Incertitudes de mesure (1re spé)</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../incertitudes/modules/inc.css">
+<link rel="stylesheet" href="../../incertitudes/modules/bases.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="plan.js"></script>
+<script src="../../incertitudes/modules/inc.js"></script>
+<script src="../../incertitudes/modules/figures.js"></script>
+<script src="../../incertitudes/modules/situations.js"></script>
+<script src="../../incertitudes/modules/calculatrices.js"></script>
+<script src="../../incertitudes/modules/bases.js"></script>
+<script src="donnees.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 2 */
+const { fr, rac, SIG, P95, figBarre, figHisto, figPoints } = INC;
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 2 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Incertitude-type de type A</h2></div>
+  <section class="er-card" id="sens"><h3 class="cours-titre">Incertitude-type u(x)</h3>${figBarre({ x: 48, u: .5, nom: 'c<sub>m</sub>', unite: INC.GL })}<div class="cle"><p>u(x) : étendue des valeurs que l'on peut raisonnablement donner à x. Même unité que x.</p><p>Environ ${P95} des mesures se trouveraient entre x − 2 u(x) et x + 2 u(x).</p></div></section>
+  <section class="er-card" id="type-a"><h3 class="cours-titre">Évaluation de type A</h3><div class="cle"><p>Plusieurs mesures. Résultat : la moyenne x̄.</p><p class="ph-formule">u(x) = ${fr(SIG, rac('n'))}</p><p>Plus de mesures : u(x) plus petite.</p></div></section>
+  <section class="er-card" id="ecriture"><h3 class="cours-titre">Écrire un résultat</h3><div class="cle"><p>u(x) avec <b>2 chiffres significatifs</b>.</p><p>x avec la <b>même dernière décimale</b>.</p><p class="inc-res">m = 5,183 g avec l'incertitude-type u(m) = 0,015 g</p></div></section>
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_2_cours.html">Revoir le cours</a>
+    <a class="btn-primary" style="text-decoration:none" href="module_2_questions.html">Questions du module 2</a></div>`;
+INC.menu('fiche_2');
+</script>
+</body>
+</html>

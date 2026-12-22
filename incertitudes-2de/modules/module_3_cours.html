@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : incertitude-type et écriture d'un résultat — Incertitudes de mesure (2de)</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../incertitudes/modules/inc.css">
+<link rel="stylesheet" href="../../incertitudes/modules/bases.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="plan.js"></script>
+<script src="../../incertitudes/modules/inc.js"></script>
+<script src="../../incertitudes/modules/figures.js"></script>
+<script src="../../incertitudes/modules/situations.js"></script>
+<script src="../../incertitudes/modules/calculatrices.js"></script>
+<script src="../../incertitudes/modules/bases.js"></script>
+<script src="donnees.js"></script>
+<script src="../../assets/cours.js"></script>
+<script src="../../incertitudes/modules/etapes.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 3 · COURS</span>
+    <h2 class="er-titre">Incertitude-type et écriture d'un résultat</h2>
+    <p class="er-contexte">Une mesure varie : il faut dire de combien. C'est le rôle de l'<b>incertitude-type</b>.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* Cours du module 3 : sens de u(x), évaluation statistique, écriture du résultat (étapes : incertitudes/modules/etapes.js) */
+const E = INC.ETAPES;
+const C1 = { t: 'On mesure V = 48,0 mL avec l\'incertitude-type u(V) = 0,5 mL.', n: 'V', x: 48, u: .5, U: 'mL', d: 1 };
+const C2 = { t: 'On mesure T = 1,42 s avec l\'incertitude-type u(T) = 0,02 s.', n: 'T', x: 1.42, u: .02, U: 's', d: 2 };
+new COURS.Cours(document.getElementById('etapes'), [
+  E.sens('1. Ce que veut dire l\'incertitude-type', C1, C2),
+  E.evaluer('2. L\'évaluer avec une série de mesures', { ex: { txt: '16 mesures d\'une masse m donnent un écart-type de 0,12 g.', n: 16, s: .12, gr: 'm', unite: 'g' }, at: { txt: '25 mesures d\'un volume V donnent un écart-type de 1,1 mL.', n: 25, s: 1.1, gr: 'V', unite: 'mL' } }),
+  E.ecrire('3. Écrire le résultat', { ex: [['m', 25.1347, .0318, 'g'], ['V', 48.2714, .5367, 'mL']], at: [['Une période', 'T', 1.41683, .01242, 's'], ['Une vitesse', 'v', 337.462, 2.174, INC.MS]] }),
+  E.retenir([
+    '<p>u(x) : étendue des valeurs que l\'on peut raisonnablement donner à x. Même unité que x.</p>',
+    `<p>Barre : 2 u(x) de chaque côté. Environ ${INC.P95} des mesures se trouveraient dans cet intervalle.</p>`,
+    `<p class="ph-formule">u(x) = ${INC.fr('écart-type', INC.rac('n'))}</p><p>Formule donnée dans l\'énoncé.</p>`,
+    '<p>u(x) avec 2 chiffres significatifs, x avec la même dernière décimale :</p><p class="inc-res">m = 25,135 g avec l\'incertitude-type u(m) = 0,032 g</p>',
+  ], [['module_3_questions.html', 'Questions du module 3 →'], ['module_4_cours.html', 'Module 4 : comparer'], ['fiche_3.html', 'Fiche récapitulative']]),
+]);
+INC.menu('module_3_cours');
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : fiche récapitulative — Incertitudes de mesure (2de)</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../incertitudes/modules/inc.css">
+<link rel="stylesheet" href="../../incertitudes/modules/bases.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="plan.js"></script>
+<script src="../../incertitudes/modules/inc.js"></script>
+<script src="../../incertitudes/modules/figures.js"></script>
+<script src="../../incertitudes/modules/situations.js"></script>
+<script src="../../incertitudes/modules/calculatrices.js"></script>
+<script src="../../incertitudes/modules/bases.js"></script>
+<script src="donnees.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 1 */
+const { fr, rac, SIG, P95, figBarre, figHisto, figPoints } = INC;
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 1 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">La mesure varie</h2></div>
+  <section class="er-card" id="variabilite"><h3 class="cours-titre">Variabilité</h3><div class="cle"><p>On répète une mesure : on trouve des valeurs différentes. C'est normal.</p></div></section>
+  <section class="er-card" id="dispersion"><h3 class="cours-titre">Dispersion</h3>${figPoints({ lignes: [{ nom: 'peu dispersées', L: [49, 50, 50, 50, 50, 51, 51] }, { nom: 'très dispersées', L: [46, 48, 49, 50, 51, 53, 54] }], nom: 'V', unite: 'mL', min: 44, max: 56, pas: 2, dec: 0 })}</section>
+  <section class="er-card" id="instrument"><h3 class="cours-titre">Instrument et protocole</h3><div class="cle"><p>Instrument plus précis : mesures plus resserrées.</p><p>Mesurer 10 périodes, 100 feuilles… puis diviser : l'erreur est partagée.</p></div></section>
+  <section class="er-card" id="decalage"><h3 class="cours-titre">Mesures décalées</h3>${figPoints({ lignes: [{ nom: 'appareil mal réglé', L: [102.5, 103, 103, 103, 103.5] }], nom: 'm', unite: 'g', min: 98, max: 104, pas: 1, dec: 0, ref: 100, nomRef: 'masse exacte' })}<div class="cle"><p>Des mesures resserrées ne sont pas forcément justes.</p></div></section>
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_1_cours.html">Revoir le cours</a>
+    <a class="btn-primary" style="text-decoration:none" href="module_1_questions.html">Questions du module 1</a></div>`;
+INC.menu('fiche_1');
+</script>
+</body>
+</html>

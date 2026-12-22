@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : atelier, histogramme au tableur — Incertitudes de mesure (2de)</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../incertitudes/modules/inc.css">
+<link rel="stylesheet" href="../../incertitudes/modules/bases.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="plan.js"></script>
+<script src="../../incertitudes/modules/inc.js"></script>
+<script src="../../incertitudes/modules/figures.js"></script>
+<script src="../../incertitudes/modules/situations.js"></script>
+<script src="../../incertitudes/modules/calculatrices.js"></script>
+<script src="../../incertitudes/modules/bases.js"></script>
+<script src="../../incertitudes/modules/tableur.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · ATELIER</span>
+    <h2 class="er-titre">Un histogramme au tableur</h2>
+    <p class="er-contexte">Complète la feuille de calcul en tapant les formules, puis choisis le graphique.</p>
+  </div>
+  <div id="zone"></div>
+</div>
+
+<script>
+/* Atelier : feuille de calcul à compléter (incertitudes/modules/tableur.js) */
+INC.menu('module_2_tableur');
+INC.atelierTableur(document.getElementById('zone'), { txt: 'Une classe a mesuré douze fois la période T d\'un pendule. Les mesures sont dans la colonne A.', L: [1.42, 1.40, 1.44, 1.42, 1.38, 1.42, 1.46, 1.40, 1.44, 1.42, 1.44, 1.42],
+  vals: [1.38, 1.40, 1.42, 1.44, 1.46], dec: 2, nom: 'T', unite: 's', suite: ['module_2_calculatrice.html', 'Ma calculatrice →'] });
+</script>
+</body>
+</html>

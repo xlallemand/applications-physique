@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : questions — Incertitudes de mesure (1re spé)</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../incertitudes/modules/inc.css">
+<link rel="stylesheet" href="../../incertitudes/modules/bases.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="plan.js"></script>
+<script src="../../incertitudes/modules/inc.js"></script>
+<script src="../../incertitudes/modules/figures.js"></script>
+<script src="../../incertitudes/modules/situations.js"></script>
+<script src="../../incertitudes/modules/calculatrices.js"></script>
+<script src="../../incertitudes/modules/bases.js"></script>
+<script src="donnees.js"></script>
+<script src="../../incertitudes/modules/banque.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* Série du module 3 : 10 questions, valeurs tirées au hasard (incertitudes/modules/banque.js).
+   Type A ou B ; lire une graduation ; calculer u avec la formule fournie ; choisir un instrument ; écrire le résultat. */
+const Q = INC.QB;
+const { o, fq, fr, fmt, melanger, hasard, entre, demo, ecrireU, figEchelle, formuleB, partieB, TYPES_B } = INC;
+let G = [], T = [];
+const ech = (b, x) => z => { z.innerHTML = figEchelle(Object.assign({ grad: b.a, x: x == null ? b.x : x, unite: b.U }, b.sc)); };
+// abscisse au hasard sur l'échelle, sur un trait non numéroté
+const auHasard = b => { const n = Math.round((b.sc.max - b.sc.min) / b.a); let i; do i = entre(2, n - 2); while (i % b.sc.num === 0); return +(b.sc.min + i * b.a).toFixed(6); };
+function type() {
+  G = melanger(TYPES_B.filter(b => b.sc)); T = melanger(TYPES_B.filter(b => !b.sc));
+  const A = melanger(['Huit groupes mesurent la même longueur d\'onde.', 'On répète dix fois la même pesée.', 'Douze élèves chronomètrent la même durée.']).slice(0, 2), B = melanger(['On lit une seule fois la tension d\'une pile sur un voltmètre.', 'On mesure un volume, une fois, avec une fiole jaugée.', 'On lit une longueur sur une règle graduée.']).slice(0, 2);
+  return { theme: 'Type A ou type B', parties: [{ type: 'grille', q: 'Quelle évaluation faut-il faire ?', options: [o('a', 'type A'), o('b', 'type B')], lignes: melanger(A.map((l, i) => ({ id: 'a' + i, label: l, bonne: 'a', indice: 'Plusieurs mesures de la même grandeur : on peut calculer un écart-type.' })).concat(B.map((l, i) => ({ id: 'b' + i, label: l, bonne: 'b', indice: 'Une seule mesure : on utilise les caractéristiques de l\'instrument.' })))), solution: '<p>Plusieurs mesures : type A. Une seule : type B.</p>' }] };
+}
+const valGrad = b => fq.nombre('Que vaut une graduation ?', '1 graduation =', b.a, b.U, { signe: false, tol: 1e-9, diag: v => (INC.proche(v, b.a * b.sc.num, .001) ? `C'est l'écart entre deux traits numérotés. Divise-le par le nombre d'intervalles : ${b.sc.num}.` : ''), indice: 'Compte les intervalles entre deux traits numérotés.', solution: `<p>${b.sc.num} intervalles pour ${fmt(b.a * b.sc.num)} ${b.U} :</p>${demo([`1 graduation = ${fr(fmt(b.a * b.sc.num), b.sc.num)}`, `= ${fmt(b.a)} ${b.U}`])}` });
+const valLue = (b, x) => fq.nombre('Quelle valeur lis-tu ?', `${b.gr} =`, x, b.U, { signe: false, tol: b.a * .01, indice: 'Pars du trait numéroté juste avant le repère, et compte les graduations.', solution: `<p>${b.gr} = ${fmt(x)} ${b.U}</p>` });
+function graduation() { const b = G[0]; return { theme: 'Lire une graduation', figure: ech(b), parties: [valGrad(b)] }; }
+function lire() { const b = G[1], x = auHasard(b); return { theme: 'Lire une valeur', figure: ech(b, x), parties: [valGrad(b), valLue(b, x)] }; }
+function calcul(k) { const b = G[2 + k]; return { theme: 'Instrument gradué', enonce: `<p>On fait une seule mesure avec ${b.nom} : ${b.gr} = ${fmt(b.x)} ${b.U}.</p><p>Formule fournie : ${formuleB(b)}</p>`, parties: [partieB(b)] }; }
+const enonceT = b => `<p>On utilise ${b.nom} : ${b.gr} = ${fmt(b.x)} ${b.U}.</p><p>La notice indique une ${b.quoi} = ${fmt(b.a)} ${b.U}.</p>`;
+function notice(k) { const b = T[k]; return { theme: 'Lire une notice', enonce: `${enonceT(b)}<p>Formule fournie : ${formuleB(b)}</p>`, parties: [partieB(b)] }; }
+function resultatB() { const b = T[2]; return { theme: 'Écrire un résultat', enonce: `${enonceT(b)}<p>Le calcul donne u(${b.gr}) = ${INC.cs(b.u, 4)} ${b.U}.</p>`, parties: [{ type: 'resultat', q: 'Écris le résultat.', nom: b.gr, x: b.x, u: b.u, unite: b.U, solution: `<p class="inc-res">${INC.resultat(b.gr, b.x, b.u, b.U)}</p>` }] }; }
+function precis() {
+  const S = hasard([['mesurer environ 20 mL d\'eau', ['une burette graduée tous les 0,1 mL', 'une éprouvette graduée tous les 0,5 mL', 'une éprouvette graduée tous les 1 mL']], ['mesurer une force d\'environ 2 N', ['un dynamomètre gradué tous les 0,05 N', 'un dynamomètre gradué tous les 0,1 N', 'un dynamomètre gradué tous les 0,5 N']], ['mesurer une température', ['un thermomètre gradué tous les 0,2 °C', 'un thermomètre gradué tous les 0,5 °C', 'un thermomètre gradué tous les 1 °C']]]);
+  return { theme: 'Choisir un instrument', parties: [fq.choix(`Quel instrument donne la plus petite incertitude-type pour ${S[0]} ?`, S[1].map((x, i) => o('i' + i, x)), 'i0', { colonne: true, indice: 'u(x) = graduation ÷ √3 : cherche la plus petite graduation.', solution: '<p>Plus la graduation est petite, plus l\'incertitude-type est petite.</p>' })] };
+}
+INC.serie({ app: document.getElementById('app'), badge: 'MODULE 3 · QUESTIONS', titre: 'Incertitude-type de type B', intro: '<p class="er-contexte">Garde ta calculatrice à portée de main.</p>',
+  questions: () => { Q.melange(); return [type(), graduation(), calcul(0), notice(0), lire(), calcul(1), notice(1), precis(), resultatB(), Q.barre(0)]; },
+  revoir: { href: 'module_3_cours.html', label: 'Revoir le cours' }, suite: { href: 'module_4_cours.html', label: 'Module 4 : comparer →' } });
+INC.menu('module_3_questions');
+</script>
+</body>
+</html>
