@@ -251,7 +251,9 @@ window.SUIVI = {
    "dossier": "double-periodicite",
    "titre": "Double périodicité d'une onde",
    "groupe": "Terminale spécialité",
-   "etape": "a-auditer"
+   "etape": "choix",
+   "prefixe": "DP",
+   "note": "3 propositions"
   },
   {
    "dossier": "audiogramme",
