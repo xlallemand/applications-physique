@@ -35,10 +35,10 @@ window.SUIVI = {
    "dossier": "satellites-planetes",
    "titre": "Mouvement des satellites et des planètes",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "SP",
-   "note": "Premier tour : 14 validées, 0 à modifier, 0 refusées",
-   "depart": "003ee7a"
+   "depart": "003ee7a",
+   "note": "14 modifications réalisées sur 14"
   },
   {
    "dossier": "rappels-chimie",

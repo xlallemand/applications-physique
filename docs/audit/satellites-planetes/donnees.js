@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "satellites-planetes",
  "titre": "Audit : satellites et planètes",
  "date": "22/12/2026, branche TSpe",
- "resume": "<p><b>Physique juste, démonstrations claires, deux simulateurs réussis : la meilleure des trois applications de ce lot. 14 propositions.</b></p><p>La priorité est pédagogique : dans les exercices, aucune mauvaise réponse à un choix n'est expliquée, et dans les séries la bonne réponse est presque toujours la première.</p>",
+ "resume": "<p><b>14 modifications réalisées sur 14.</b> Chaque modification a son propre commit : on peut en annuler une sans toucher aux autres, ou presque (les plus anciennes peuvent demander une retouche).</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p><p>Non testé : Safari sur iPhone, un vrai lecteur d'écran et le glisser au doigt.</p>",
  "verifie": [
   "Lecture complète des 7 pages de cours, des 2 séries, des 13 exercices et des défis des deux simulateurs. Aucune erreur de physique trouvée.",
   "15 pages ouvertes à 1280 px et 390 px : aucune erreur, aucun débordement, cours entièrement dépliés.",
@@ -23,11 +23,12 @@ window.AUDIT = {
    "prop": "Écrire une phrase par mauvais choix, comme dans les cours et les séries. Par exemple : « La distance se mesure depuis le centre de la Terre : R<sub>T</sub> + h. »",
    "ou": "modules/exercices.js",
    "page": "modules/module_3.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "489a69a",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée dans les 47 questions à choix des exercices : chaque mauvais choix affiche une explication précise."
   },
   {
    "id": "SP-02",
@@ -39,11 +40,12 @@ window.AUDIT = {
    "prop": "Mélanger les choix partout, sauf quand l'ordre a un sens (périhélie / aphélie…).",
    "ou": "séries 1 et 2, cours 1a à 2c",
    "page": "modules/module_1_questions.html",
-   "commit": "",
+   "commit": "4bab84b",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. L'ordre reste fixe seulement quand il a un sens (deux fois plus petite / la même / deux fois plus grande, oui / non). Pas de capture : l'ordre change à chaque affichage."
   },
   {
    "id": "SP-03",
@@ -55,11 +57,12 @@ window.AUDIT = {
    "prop": "Déplacer la question dans la série 2. La remplacer dans la série 1 par une question sur le référentiel et le bilan des forces, jamais interrogés dans les séries.",
    "ou": "modules/module_1_questions.html, module_2_questions.html",
    "page": "modules/module_1_questions.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "eb27490",
+   "avant": "captures/03.jpg",
+   "apres": "captures/03-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. Série 1 : question 1, référentiel puis bilan des forces (Hubble, la Lune, Vénus ou la Terre). Série 2 : question 8, conditions d'un satellite géostationnaire. Pour garder dix questions en série 2, « Prévoir une période » et « Demi-grand axe et période » alternent : une seule des deux est posée à chaque série."
   },
   {
    "id": "SP-04",
@@ -71,11 +74,12 @@ window.AUDIT = {
    "prop": "Ajouter un exercice « Reconstruis la démonstration » : remettre les étapes dans l'ordre (système et référentiel, force, seconde loi, repère de Frenet, v, T, T<sup>2</sup> / r<sup>3</sup>), avec deux étapes intruses et une explication si l'ordre est faux.",
    "ou": "modules/module_1_questions.html ou modules/exercices.js",
    "page": "modules/module_1c_cours.html",
-   "commit": "",
+   "commit": "e8fe098",
    "avant": "",
-   "apres": "",
+   "apres": "captures/04-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée : exercice D du module 3, sept étapes à toucher dans l'ordre et deux intruses. Si l'ordre est faux, la première étape mal placée est expliquée."
   },
   {
    "id": "SP-05",
@@ -87,11 +91,12 @@ window.AUDIT = {
    "prop": "Dessiner la racine cubique comme la racine carrée, avec un petit 3, partout où elle apparaît.",
    "ou": "modules/sp.js, cours 2b et 2c, série 2, exercice C",
    "page": "modules/module_2c_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "fe86213",
+   "avant": "captures/05.jpg",
+   "apres": "captures/05-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée dans le cours 2c, la correction du cours 2b, la fiche 2, la série 2 et l'exercice C. Le bouton « ∛ » de l'éditeur d'équations, commun à toutes les applications, n'a pas changé."
   },
   {
    "id": "SP-06",
@@ -103,11 +108,12 @@ window.AUDIT = {
    "prop": "Afficher les thèmes ratés, avec un lien vers le cours correspondant, comme dans « Lois de Newton ».",
    "ou": "modules/sp.js, thèmes des séries",
    "page": "modules/module_2_questions.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "74ae5bf",
+   "avant": "captures/06.jpg",
+   "apres": "captures/06-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée dans les deux séries."
   },
   {
    "id": "SP-07",
@@ -119,11 +125,12 @@ window.AUDIT = {
    "prop": "Garder les questions et les défis réussis dans le navigateur, proposer « Reprendre à la question 5 », et ne cocher la page qu'après les défis.",
    "ou": "modules/module_3.html, sim.js, orbite.js, kepler.js",
    "page": "modules/module_3.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "7ac4121",
+   "avant": "captures/07.jpg",
+   "apres": "captures/07-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée pour tous les exercices et pour les défis des deux simulateurs. La page n'est cochée que lorsque tous les défis sont réussis."
   },
   {
    "id": "SP-08",
@@ -135,11 +142,12 @@ window.AUDIT = {
    "prop": "Ajouter un bouton « Zoom : planètes telluriques », qui montre que Mercure, Vénus, la Terre et Mars sont sur la même droite.",
    "ou": "modules/kepler.js",
    "page": "modules/module_2_simulation.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "351402d",
+   "avant": "captures/08.jpg",
+   "apres": "captures/08-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. Pendant le zoom, le tableau ne garde que Mercure, Vénus, la Terre et Mars : le graphique a plus de place sur téléphone."
   },
   {
    "id": "SP-09",
@@ -151,11 +159,12 @@ window.AUDIT = {
    "prop": "Ajouter au cours 2b un court programme Python commenté (T<sup>2</sup> en fonction de a<sup>3</sup>, droite modélisée), à copier, avec deux questions : à quoi sert telle ligne, que vaut la masse du Soleil ?",
    "ou": "modules/module_2b_cours.html",
    "page": "modules/module_2b_cours.html",
-   "commit": "",
+   "commit": "49eff73",
    "avant": "",
-   "apres": "",
+   "apres": "captures/09-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée : partie 3 du cours 2b. Le programme copié depuis la page a été exécuté : il affiche k = 2,98 × 10<sup>−19</sup> s<sup>2</sup>·m<sup>−3</sup>. Il ne porte que sur la 3<sup>e</sup> loi, comme proposé."
   },
   {
    "id": "SP-10",
@@ -167,11 +176,12 @@ window.AUDIT = {
    "prop": "Écrire 46,0 et 84,0, et arrondir les résultats comme les données.",
    "ou": "modules/module_2_questions.html, module_2a_cours.html",
    "page": "modules/module_2_questions.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "043faee",
+   "avant": "captures/10.jpg",
+   "apres": "captures/10-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. Le résultat est demandé « arrondi au dixième, comme les données »."
   },
   {
    "id": "SP-11",
@@ -183,11 +193,12 @@ window.AUDIT = {
    "prop": "Laisser l'élève incliner l'orbite, puis lui demander si le satellite reste au-dessus du même point (oui / non).",
    "ou": "modules/orbite.js",
    "page": "modules/module_1_simulation.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "4c8191c",
+   "avant": "captures/11.jpg",
+   "apres": "captures/11-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. « Essayer » ouvre l'onglet Vue sans incliner l'orbite ; une fois l'orbite inclinée, la question oui / non s'affiche dans le défi."
   },
   {
    "id": "SP-12",
@@ -199,11 +210,12 @@ window.AUDIT = {
    "prop": "Passer l'outil de correction du dépôt, mettre une espace insécable dans les nombres (fonction fmt), puis contrôler les pages affichées.",
    "ou": "toute l'application, modules/sp.js",
    "page": "modules/module_2c_cours.html",
-   "commit": "",
+   "commit": "8b7a62c",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. Pas de capture : le changement ne se voit qu'en bout de ligne. Le contrôle automatique ne trouve plus aucune espace manquante."
   },
   {
    "id": "SP-13",
@@ -215,11 +227,12 @@ window.AUDIT = {
    "prop": "Porter ces textes à 12 px au moins sur téléphone.",
    "ou": "modules/figures.js",
    "page": "modules/module_2a_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "d84b098",
+   "avant": "captures/13.jpg",
+   "apres": "captures/13-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée pour l'ellipse, la loi des aires, le graphique et le satellite géostationnaire. « Périhélie » et « aphélie » sont écrits sous la figure. Les autres figures (cours 1b et 1c) n'étaient pas dans la proposition : certains de leurs textes font encore 10 px sur téléphone."
   },
   {
    "id": "SP-14",
@@ -231,11 +244,13 @@ window.AUDIT = {
    "prop": "Prendre les mêmes valeurs partout et ajouter « dans l'hémisphère Nord ».",
    "ou": "modules/module_1a_cours.html, modules/exercices.js",
    "page": "modules/module_1a_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "82153c6",
+   "avant": "captures/14.jpg",
+   "apres": "captures/14-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. Cours 1a : v = 7,67 × 10<sup>3</sup> m·s<sup>−1</sup> et a = 8,69 m·s<sup>−2</sup> ; exercice 8 : hémisphère Nord précisé."
   }
- ]
+ ],
+ "phase": "resultat"
 };
