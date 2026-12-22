@@ -174,7 +174,7 @@
     if (o.lettres !== false) {
       s += point(cx - a, cy, ENCRE, 3.5) + txt(cx - a - 6, cy - 6, 'P', { t: 16, g: 800, c: ENCRE, a: 'end' });
       s += point(cx + a, cy, ENCRE, 3.5) + txt(cx + a + 6, cy - 6, 'A', { t: 16, g: 800, c: ENCRE });
-      s += txt(cx, H - 8, `P${NB}: périhélie ; A${NB}: aphélie`.replace(' ;', NB + ';'), { t: 15, g: 700, c: ENCRE, a: 'middle' });
+      s += txt(cx, H - 8, `P${NB}: périhélie ; A${NB}: aphélie`.replace(' ;', NB + ';'), { t: 15, g: 700, c: ENCRE, a: 'middle' });
     }
     if (o.planete != null) { const px = X(o.planete), py = Y(o.planete); s += `<circle cx="${f1(px)}" cy="${f1(py)}" r="7" fill="${TERRE}" stroke="${TERRE_BORD}" stroke-width="1.5"/>`; }
     return svg(W, H, s, `Ellipse de demi-grand axe a : le Soleil occupe un foyer F, le second foyer F′ est vide ; périhélie P (point le plus proche du Soleil) et aphélie A (le plus éloigné).`, 'sp-fig-moyenne');
