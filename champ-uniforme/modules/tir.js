@@ -59,9 +59,11 @@
 
     /* ---------- Modèle ---------- */
     function modele() {
-      const a = rad(st.al), vx = st.v0 * Math.cos(a), vy = st.v0 * Math.sin(a), G = g();
+      // les erreurs d'arrondi de l'ordinateur (cos 90° = 6 × 10⁻¹⁷) sont ramenées à 0
+      const net = (v, ref) => (Math.abs(v) < 1e-9 * ref ? 0 : v);
+      const a = rad(st.al), vx = net(st.v0 * Math.cos(a), st.v0), vy = net(st.v0 * Math.sin(a), st.v0), G = g();
       const tc = (vy + Math.sqrt(vy * vy + 2 * G * st.h)) / G || 0;
-      return { vx, vy, G, tc, pos: t => [vx * t, st.h + vy * t - G * t * t / 2], vit: t => [vx, vy - G * t] };
+      return { vx, vy, G, tc, pos: t => [vx * t, net(st.h + vy * t - G * t * t / 2, st.h + st.v0)], vit: t => [vx, net(vy - G * t, st.v0 + Math.sqrt(G * st.h))] };
     }
     // durée de l'animation : temps réel, ou comprimé à 4 s pour un vol long
     const facteur = m => Math.max(1, m.tc / 4);
