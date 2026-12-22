@@ -331,7 +331,9 @@ window.SUIVI = {
    "dossier": "modele-oeil",
    "titre": "Modèle de l'œil",
    "groupe": "Terminale spécialité",
-   "etape": "a-auditer"
+   "etape": "choix",
+   "prefixe": "MO",
+   "note": "3 propositions"
   },
   {
    "dossier": "chromatographie",
