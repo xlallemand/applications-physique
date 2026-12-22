@@ -149,7 +149,8 @@ function etape2(c) {
       </div>
       <p>Autres dispositifs : accélérateur de Van de Graaff, cyclotron, imprimante à jet d'encre (gouttes chargées déviées par un condensateur), expérience de Millikan (gouttelettes chargées en équilibre).</p>
     </div>
-    ${exemple(`<p class="crs-calc">Électron d'un tube cathodique, U = 20 kV : v = ${rac(fr('2 × 1,60 × 10<sup>−19</sup> × 2,0 × 10<sup>4</sup>', '9,11 × 10<sup>−31</sup>'))} = <span class="c">8,4 × 10<sup>7</sup> ${MS}</span> (plus du quart de la vitesse de la lumière).</p>`)}`);
+    ${exemple(`<p class="crs-calc">Électron d'un tube cathodique, U = 20 kV : v = ${rac(fr('2 × 1,60 × 10<sup>−19</sup> × 2,0 × 10<sup>4</sup>', '9,11 × 10<sup>−31</sup>'))} = <span class="c">8,4 × 10<sup>7</sup> ${MS}</span></p>
+      <p>C'est plus du quart de la vitesse de la lumière. Au-delà de 10 % de cette vitesse, la mécanique de Newton ne suffit plus : la vitesse réelle est un peu plus faible.</p>`)}`);
   c.aToi(carte, [
     { parties: [{ type: 'choix', q: 'Dans un tube cathodique, à quoi servent les plaques placées après le canon à électrons ?', colonne: true,
       options: [o('ok', 'À dévier le faisceau d\'électrons, pour viser un point de l\'écran.'), o('a', 'À accélérer encore les électrons.'), o('s', 'À arrêter les électrons.')], bonne: 'ok',

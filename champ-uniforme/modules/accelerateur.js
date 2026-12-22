@@ -69,6 +69,9 @@
     });
     const $ = c.$;
     const P = () => PARTS[st.part];
+    // au-delà de 10 % de la vitesse de la lumière (c = 3,00 × 10⁸ m·s⁻¹) : le calcul de Newton surestime la vitesse
+    const rapide = v => v > 3e7;
+    const AVERT = '<b>Plus de 10 % de la vitesse de la lumière :</b> la mécanique de Newton ne suffit plus, la vitesse réelle est plus faible.';
 
     /* ---------- Géométrie et modèle ---------- */
     // vitesse théorique après n étages (non relativiste)
@@ -130,7 +133,7 @@
       const vN = vTh(st.N);
       if (sim.fin === 'sortie') {
         st.essais.push({ part: st.part, U: st.U, N: st.N, L: st.L, mode: st.mode, v: sim.v, ratio: sim.v / vN });
-        c.message(`Sortie après ${st.N} étage${st.N > 1 ? 's' : ''} : v = <b>${nb(sim.v)} m·s<sup>−1</sup></b> ; vitesse attendue (un seul condensateur de tension ${st.N} U) : ${nb(vN)} m·s<sup>−1</sup>.`, sim.v > .98 * vN ? 'ok' : 'info');
+        c.message(`Sortie après ${st.N} étage${st.N > 1 ? 's' : ''} : v = <b>${nb(sim.v)} m·s<sup>−1</sup></b> ; vitesse attendue (un seul condensateur de tension ${st.N} U) : ${nb(vN)} m·s<sup>−1</sup>.${rapide(sim.v) ? ' ' + AVERT : ''}`, sim.v > .98 * vN ? 'ok' : 'info');
       } else if (sim.fin === 'recul') c.message(`La particule est repoussée vers l'arrière : le champ du premier condensateur n'est pas dans le bon sens pour ${st.part === 'e' ? 'un électron (charge négative)' : 'un proton'}. Change la polarité de départ.`, 'refus');
       else c.message(st.mode === 'sans' ? 'Sans inversion : accélérée dans le premier condensateur, freinée dans le deuxième, elle repart en arrière et oscille.' : 'La particule n\'est pas sortie : l\'inversion tombe au mauvais moment (règle la fréquence).', 'info');
       verifier();
@@ -204,7 +207,7 @@
       d += txt(W - 4, Y(0) + 12, 't', { t: 10, a: 'end', g: 700, c: ENCRE }) + txt(mg + 4, 12, 'v', { t: 10, g: 700, c: ENCRE });
       d += `<path d="${h.map((p, i) => `${i ? 'L' : 'M'}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join('')}" fill="none" stroke="${COUL.traj}" stroke-width="2.2"/>`;
       sv.innerHTML = d;
-      $('tab').innerHTML = `<table class="cu-tableau-v"><thead><tr><th>étage n</th><th>v mesurée (m·s<sup>−1</sup>)</th><th>v attendue (tension n U)</th></tr></thead><tbody>${Array.from({ length: st.N }, (_, i) => `<tr><td>${i + 1}</td><td>${sim.etages[i] != null ? nb(sim.etages[i]) : '…'}</td><td>${nb(vTh(i + 1))}</td></tr>`).join('')}</tbody></table>`;
+      $('tab').innerHTML = `<table class="cu-tableau-v"><thead><tr><th>étage n</th><th>v mesurée (m·s<sup>−1</sup>)</th><th>v attendue (tension n U)</th></tr></thead><tbody>${Array.from({ length: st.N }, (_, i) => `<tr><td>${i + 1}</td><td>${sim.etages[i] != null ? nb(sim.etages[i]) : '…'}</td><td>${nb(vTh(i + 1))}</td></tr>`).join('')}</tbody></table>${rapide(vN) ? `<p class="cu-petit">${AVERT}</p>` : ''}`;
     }
 
     /* ---------- Animation ---------- */
