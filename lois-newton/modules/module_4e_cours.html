@@ -105,7 +105,9 @@ function etape2(c_) {
   c_.ajouter(carte, `<div class="cours-bloc">
       <div class="cle"><p><b class="cle-titre">Axe le long de la pente.</b> On choisit l'axe x le long de la pente (vers le bas) et l'axe y perpendiculaire. Pour une pente d'angle α :</p>
         <p class="crs-formule">P<sub>x</sub> = P × sin α &nbsp;&nbsp; P<sub>y</sub> = −P × cos α</p>
-        <p>La réaction ${V('R', 'N')} est perpendiculaire à la pente : R<sub>N,x</sub> = 0.</p></div>
+        <p>La réaction ${V('R', 'N')} est perpendiculaire à la pente : R<sub>N,x</sub> = 0 et R<sub>N,y</sub> = R<sub>N</sub>.</p>
+        <p>Le système reste sur la pente : a<sub>y</sub> = 0, donc R<sub>N</sub> − P × cos α = 0.</p>
+        <p>Avec des frottements de valeur f, opposés au mouvement : m × g × sin α − f = m × a<sub>x</sub>.</p></div>
       ${PLAN}
     </div>
     ${exemple(`<p>Un skieur descend une piste rectiligne d'angle α = 20°, sans frottements (référentiel terrestre supposé galiléen). D'après la deuxième loi de Newton :</p>
@@ -113,7 +115,7 @@ function etape2(c_) {
       <p>En projection sur l'axe x :</p>
       ${demo(`P<sub>x</sub> + R<sub>N,x</sub> = m × a<sub>x</sub> ⟺ m × g × sin α + 0 = m × a<sub>x</sub> ⟺ a<sub>x</sub> = g × sin α = 9,81 × sin 20° = <span class="c">3,36 ${MS2}</span>`)}
       <p>L'accélération ne dépend pas de la masse. Même idée pour le parapente de l'exercice 20 : on projette sur l'axe de la trajectoire.</p>`)}`);
-  const p = hasard(PENTES), P = p[0] * 9.81, Px = P * Math.sin(rad(p[1])), a = 9.81 * Math.sin(rad(p[1]));
+  const p = hasard(PENTES), P = p[0] * 9.81, Px = P * Math.sin(rad(p[1])), RN = P * Math.cos(rad(p[1])), a = 9.81 * Math.sin(rad(p[1]));
   c_.aToi(carte, [{ titre: 'Une luge sur une pente', enonce: `<p>Une luge et son passager (m = ${p[0]} kg) descendent une pente rectiligne d'angle α = ${p[1]}°, sans frottements ; g = 9,81 N·kg<sup>−1</sup>. Axe x le long de la pente, vers le bas.</p>`,
     parties: [
       { type: 'nombre', q: 'a) Calcule la coordonnée P<sub>x</sub> du poids.', label: 'P<sub>x</sub> =', valeur: Px, affiche: cs(Px, 3), rel: .015, unite: 'N' + CALC,
@@ -121,14 +123,17 @@ function etape2(c_) {
         solution: `${demo(`P<sub>x</sub> = m × g × sin α = ${p[0]} × 9,81 × sin ${p[1]}° = <span class="c">${cs(Px, 3)} N</span>`)}` },
       { type: 'nombre', q: 'b) Déduis-en l\'accélération de la luge (deuxième loi de Newton projetée sur x).', label: 'a<sub>x</sub> =', valeur: a, affiche: cs(a, 3), rel: .015, unite: MS2 + CALC,
         diag: x => (Math.abs(x - Px) < .01 * Px ? 'Divise par la masse : a<sub>x</sub> = P<sub>x</sub> / m.' : 'm × a<sub>x</sub> = m × g × sin α, donc a<sub>x</sub> = g × sin α.'),
-        solution: `${demo(`a<sub>x</sub> = g × sin α = 9,81 × sin ${p[1]}° = <span class="c">${cs(a, 3)} ${MS2}</span>`)}` }] }]);
+        solution: `${demo(`a<sub>x</sub> = g × sin α = 9,81 × sin ${p[1]}° = <span class="c">${cs(a, 3)} ${MS2}</span>`)}` },
+      { type: 'nombre', q: 'c) L\'axe y est perpendiculaire à la pente, vers le haut. Calcule la valeur R<sub>N</sub> de la réaction de la pente.', label: 'R<sub>N</sub> =', valeur: RN, affiche: cs(RN, 3), rel: .015, unite: 'N' + CALC, signe: false,
+        diag: x => (Math.abs(x - Px) < .01 * Px ? 'P × sin α est la composante le long de la pente (axe x). Sur l\'axe y, c\'est P × <b>cos</b> α.' : Math.abs(x - P) < .01 * P ? 'La réaction compense seulement la partie du poids perpendiculaire à la pente.' : 'Sur l\'axe y, a<sub>y</sub> = 0 : R<sub>N</sub> − P × cos α = 0.'),
+        solution: `<p>En projection sur y (a<sub>y</sub> = 0) :</p>${demo(`P<sub>y</sub> + R<sub>N,y</sub> = 0 ⟺ −P × cos α + R<sub>N</sub> = 0 ⟺ R<sub>N</sub> = m × g × cos α = ${p[0]} × 9,81 × cos ${p[1]}° = <span class="c">${cs(RN, 3)} N</span>`)}` }] }]);
   return carte;
 }
 
 /* ---------- À retenir ---------- */
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p>F<sub>x</sub> = F cos α, F<sub>y</sub> = F sin α (α : angle avec Ox). Plan incliné, axe x le long de la pente : P<sub>x</sub> = P sin α ; sans frottements, a = g sin α.</p></div>
+  c_.ajouter(carte, `<div class="cle"><p>F<sub>x</sub> = F cos α, F<sub>y</sub> = F sin α (α : angle avec Ox). Plan incliné, axe x le long de la pente : P<sub>x</sub> = P sin α ; R<sub>N</sub> = P cos α ; sans frottements, a = g sin α ; avec frottements, a = g sin α − f / m.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_4_simulation.html">Atelier : somme des forces et accélération →</a>
       <a class="btn-secondary" style="text-decoration:none" href="module_4_questions.html">Questions</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_4.html#projections">Fiche récapitulative</a></div>`);

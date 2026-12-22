@@ -83,6 +83,18 @@ function pente() {
       diag: x => (Math.abs(x - 9.81 * Math.cos(rad(al))) < .02 * 9.81 ? 'Le long de la pente : P<sub>x</sub> = P sin α, donc a<sub>x</sub> = g sin α.' : Math.abs(x - 9.81) < .05 ? 'Seule la composante du poids le long de la pente fait accélérer le skieur.' : 'Projette la deuxième loi sur x : m g sin α = m a<sub>x</sub>.'),
       solution: `<p>En projection sur x :</p>${demo(`P<sub>x</sub> + R<sub>N,x</sub> = m × a<sub>x</sub> ⟺ m × g × sin α + 0 = m × a<sub>x</sub> ⟺ a<sub>x</sub> = g × sin α = 9,81 × sin ${al}° = <span class="c">${cs(a, 3)} ${MS2}</span>`)}` })] };
 }
+// pente avec frottements : [système, m (kg), α (°), f (N)]
+const PENTES_F = [['un skieur', 80, 20, 60], ['une luge', 60, 15, 50], ['un skieur', 75, 25, 90], ['une caisse', 25, 30, 40]];
+function penteFrottements() {
+  const d = hasard(PENTES_F), Px = d[1] * 9.81 * Math.sin(rad(d[2])), S = Px - d[3], a = S / d[1];
+  return { theme: 'Plan incliné', enonce: `<p>${Maj(d[0])} de masse m = ${d[1]} kg descend en ligne droite une pente inclinée de α = ${d[2]}° sur l'horizontale. Les frottements, opposés au mouvement, valent f = ${d[3]} N ; g = 9,81 N·kg<sup>−1</sup>. Axe x le long de la pente, vers le bas (référentiel terrestre supposé galiléen).</p>`,
+    parties: [fq.nombre('a) Coordonnée sur x de la résultante des forces (3 chiffres significatifs) :', 'Σ F<sub>x</sub> =', S, 'N', { signe: false, rel: .015, calc: true, cs: 3,
+        diag: x => (Math.abs(x - Px) < .01 * Px ? 'Tu as oublié les frottements, opposés au mouvement.' : Math.abs(x - Px - d[3]) < .01 * Px ? 'Les frottements sont opposés à l\'axe x : on soustrait f.' : Math.abs(x - d[1] * 9.81 * Math.cos(rad(d[2])) + d[3]) < .01 * d[1] * 9.81 ? 'Le long de la pente, c\'est P × sin α.' : 'Σ F<sub>x</sub> = m × g × sin α − f (la réaction normale a une coordonnée nulle sur x).'),
+        solution: demo(`Σ F<sub>x</sub> = m × g × sin α − f = ${d[1]} × 9,81 × sin ${d[2]}° − ${d[3]} = <span class="c">${cs(S, 3)} N</span>`) }),
+      fq.nombre('b) Valeur de l\'accélération (2 chiffres significatifs) :', 'a<sub>x</sub> =', a, MS2, { signe: false, rel: .03, calc: true, affiche: brut(a, 2),
+        diag: x => (Math.abs(x - 9.81 * Math.sin(rad(d[2]))) < .05 ? 'g × sin α, c\'est sans frottements.' : 'm × a<sub>x</sub> = Σ F<sub>x</sub> : divise par la masse.'),
+        solution: demo(`m × a<sub>x</sub> = Σ F<sub>x</sub> ⟺ a<sub>x</sub> = Σ F<sub>x</sub> / m = ${cs(S, 3)} / ${d[1]} = <span class="c">${brut(a, 2)} ${MS2}</span>`) })] };
+}
 const VITESSES = [36, 54, 72, 90, 108, 126, 50];
 function conversion() {
   const v = hasard(VITESSES);
@@ -97,10 +109,10 @@ function enonceQ() {
 BF.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 4 · QUESTIONS', titre: 'Deuxième loi de Newton',
-  intro: '<p class="er-contexte">10 questions : accélération à partir des forces, résultante à partir du mouvement, sens de la résultante, projections, plan incliné, conversions. Garde ta calculatrice à portée de main.</p>',
+  intro: '<p class="er-contexte">10 questions : accélération à partir des forces, résultante à partir du mouvement, sens de la résultante, projections, plan incliné (avec et sans frottements), conversions. Garde ta calculatrice à portée de main.</p>',
   questions: () => {
     const ch = melanger(CHRONOS);
-    return melanger([forcesA(), forcesA(), mouvementF(), mouvementF(), chronoQ(ch[0]), traceA(), projection(), pente(), conversion(), enonceQ()]);
+    return melanger([forcesA(), penteFrottements(), mouvementF(), mouvementF(), chronoQ(ch[0]), traceA(), projection(), pente(), conversion(), enonceQ()]);
   },
   revoir: { href: 'module_4a_cours.html', label: 'Revoir les cours' },
   suite: { href: 'module_5.html', label: 'Module 5 : exercices →' },
