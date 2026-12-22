@@ -190,3 +190,13 @@
 /* ---------- Méthode (liste numérotée dans un encadré) ---------- */
 .ln-methode { margin: 6px 0 0 1.3em; padding: 0; display: flex; flex-direction: column; gap: 4px; line-height: 1.45; }
 .ln-methode li::marker { font-weight: 800; color: var(--accent-ink); }
+
+/* ---------- Racine carrée dessinée (LN.rac) ----------
+   le signe √ s'étire à la hauteur du contenu, la barre est le bord haut du contenu
+   (même racine que dans l'application « Énergie cinétique ») */
+.ln-racine { --rac-ep: 1.5px; display: inline-flex; align-items: stretch; vertical-align: baseline; white-space: nowrap; margin: 0 .05em; }
+.ln-racine-signe { position: relative; flex: none; width: .62em; }
+.ln-racine-signe svg { position: absolute; left: 0; top: calc(var(--rac-ep) / 2); width: 100%; height: calc(100% - var(--rac-ep) / 2); overflow: visible;
+  fill: none; stroke: currentColor; stroke-width: var(--rac-ep); stroke-linejoin: round; stroke-linecap: round; }
+.ln-racine-sous { align-self: baseline; border-top: var(--rac-ep) solid currentColor; padding: .12em .15em 0 .12em; }
+.ln-racine-lu { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

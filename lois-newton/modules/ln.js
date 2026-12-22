@@ -10,6 +10,7 @@
 
    LN.SF, LN.SFX, LN.NUL, LN.V(n, s)    écritures : Σ F⃗, Σ F⃗ext, 0⃗, nom de vecteur
    LN.CALC                              icône calculatrice (après l'unité d'un champ)
+   LN.rac(x)                            racine carrée dessinée (avec sa barre)
    LN.n, LN.fmt, LN.moins, LN.brut, LN.res   données et résultats avec leurs chiffres significatifs
    LN.partieReciproque(o)               tracer la force réciproque F⃗B/A dans un quadrillage
    LN.PHRASES, LN.COURTES               les six façons d'utiliser le principe d'inertie
@@ -63,6 +64,11 @@
   const SF = `Σ ${V('F')}`, SFX = `Σ ${V('F', 'ext')}`, NUL = V('0');
   // icône calculatrice, à placer après l'unité d'un champ dont la valeur se calcule à la calculatrice (charte §7)
   const CALC = ' <span class="calc-icone" role="img" aria-label="À calculer à la calculatrice" title="À calculer à la calculatrice"></span>';
+
+  // racine carrée dessinée : signe √ étiré à la hauteur du contenu, barre au-dessus de tout le contenu
+  const rac = x => '<span class="ln-racine"><span class="ln-racine-signe"><span class="ln-racine-lu">√</span>' +
+    '<svg viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0,62 L2.6,55 L5.6,99 L10,0" vector-effect="non-scaling-stroke"/></svg></span>' +
+    `<span class="ln-racine-sous">${x}</span></span>`;
 
   /* Données et résultats avec leurs chiffres significatifs.
      n('8,0') : nombre utilisable dans les calculs, qui garde son écriture (n('4,0 × 10<sup>5</sup>', 4e5) si elle ne se lit pas) ;
@@ -229,5 +235,5 @@
       } };
   }
 
-  window.LN = { PLAN, CALC, n, fmt: fmtN, moins, brut, inter, res, V, SF, SFX, NUL, PHRASES, COURTES, fl, nom, svg, txt, chrono, mur, terreLune, optsPhrases, choixPhrase, partieReciproque, ENCRE, ENCRE2, ENCRE3 };
+  window.LN = { PLAN, CALC, rac, n, fmt: fmtN, moins, brut, inter, res, V, SF, SFX, NUL, PHRASES, COURTES, fl, nom, svg, txt, chrono, mur, terreLune, optsPhrases, choixPhrase, partieReciproque, ENCRE, ENCRE2, ENCRE3 };
 })();
