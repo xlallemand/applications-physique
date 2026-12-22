@@ -155,7 +155,8 @@ window.SUIVI = {
    "dossier": "lunette-astronomique",
    "titre": "Lunette astronomique",
    "groupe": "Terminale spécialité",
-   "etape": "a-auditer"
+   "etape": "audit-en-cours",
+   "prefixe": "LA"
   },
   {
    "dossier": "mecanique-fluides",
