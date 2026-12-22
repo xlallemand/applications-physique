@@ -34,7 +34,7 @@
    1. Phrases 1 à 4 (référentiel galiléen) : ballon posé, bagages sur
       le toit d'une voiture qui démarre, ballon pendant la frappe.
    2. Phrases 5 et 6 (référentiel non galiléen) : passager d'une
-      voiture qui freine brusquement, dans le référentiel de la voiture.
+      voiture qui heurte un obstacle, dans le référentiel de la voiture.
    « À toi » : choisir la phrase qui convient (LN.choixPhrase).
    ============================================================ */
 const { hasard, melanger, exemple } = COURS;
@@ -75,7 +75,7 @@ function etape2(c_) {
   c_.ajouter(carte, `<div class="cours-bloc">
       <div class="cle">${liste(5, 6)}</div>
     </div>
-    ${exemple(`<p><b>Système : passager assis dans une voiture qui freine brusquement.</b> On considère le mouvement dans le référentiel voiture.</p>
+    ${exemple(`<p><b>Système : passager assis dans une voiture qui heurte un obstacle (choc).</b> On considère le mouvement dans le référentiel voiture.</p>
       <ul class="er-liste"><li>Avant le choc : le passager est immobile, d'après le principe d'inertie ${SF} = ${NUL}.</li>
         <li>Au moment du choc, rapide : ${SF} = ${NUL} (les forces n'ont pas eu le temps de changer) mais le passager n'est plus immobile, il est projeté vers l'avant. Donc la voiture n'est pas un référentiel galiléen (phrase 6).</li></ul>`)}`);
   c_.aToi(carte, melanger(CAS_NON).slice(0, 2).map((c, k) => ({ titre: `Situation ${k + 1}`, enonce: `<p>${c[0]}</p>`, parties: [choixPhrase({ bonne: c[1], solution: c[2] })] })));
