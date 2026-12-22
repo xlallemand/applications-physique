@@ -100,7 +100,8 @@ window.SUIVI = {
    "dossier": "ondes-doppler",
    "titre": "Ondes sonores et effet Doppler",
    "groupe": "Terminale spécialité",
-   "etape": "a-auditer"
+   "etape": "choix",
+   "note": "7 propositions"
   },
   {
    "dossier": "diffraction-interferences",

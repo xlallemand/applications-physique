@@ -1,0 +1,115 @@
+// Audit de ondes-doppler : constats et propositions (format : docs/audit/audit.js)
+window.AUDIT = {
+ "dossier": "ondes-doppler",
+ "titre": "Audit : ondes et effet Doppler",
+ "date": "22/12/2026, branche TSpe",
+ "resume": "<p>Cours clairs, démonstrations bien découpées, simulateurs justes. Trois erreurs de physique à corriger, dont la correction de l'exercice 13 (émetteur et récepteur mobiles), qui contredit la formule donnée dans l'exercice 11. Les 29 questions à choix des exercices ont toutes la bonne réponse en premier.</p><p><b>7 propositions</b> (OD-01 à OD-07). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "verifie": [
+  "Lecture du texte affiché par les 10 cours, les 3 séries, les 15 exercices et les 3 fiches, réponses et corrections comprises.",
+  "20 pages ouvertes à 1280 px et 390 px : aucune erreur JavaScript, aucun débordement de la page.",
+  "100 tirages de chaque série (3 000 questions) : aucune réponse affichée n'est refusée, tous les mauvais choix ont une explication.",
+  "Valeurs affichées à l'ouverture des deux simulateurs recalculées (99,0 dB ; 458 Hz et 283 Hz) : justes.",
+  "Rechargement d'une page au milieu d'un exercice.",
+  "Non testé : le son des simulateurs, tous les défis, Safari sur iPhone."
+ ],
+ "props": [
+  {
+   "id": "OD-01",
+   "t": "Exercice 13 : la formule avec récepteur mobile est fausse",
+   "type": "Erreur",
+   "prio": "haute",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "La réponse attendue est Δf = f<sub>E</sub> × (v<sub>R</sub> + v<sub>E</sub>) / (c − v<sub>R</sub> − v<sub>E</sub>), obtenue en remplaçant t<sub>3</sub> − t<sub>1</sub> par T<sub>E</sub> « comme dans la correction ». L'approximation est inutile : T<sub>R</sub> × (1 + v<sub>R</sub> / c) = T<sub>E</sub> × (1 − v<sub>E</sub> / c) donne le résultat exact. La formule contredit aussi la relation générale de l'exercice 11, f<sub>R</sub> = f<sub>E</sub> × (v − v<sub>R</sub>) / (v − v<sub>E</sub>). La remarque finale (« on remplace v<sub>E</sub> par v<sub>E</sub> + v<sub>R</sub> ») est fausse pour le son : le milieu compte.",
+   "prop": "Réponse attendue : Δf = f<sub>E</sub> × (v<sub>R</sub> + v<sub>E</sub>) / (c − v<sub>E</sub>), sans approximation, une étape par ligne ; retirer la remarque, renvoyer à la relation de l'exercice 11.",
+   "ou": "modules/exercices.js:301-308",
+   "page": "modules/module_4.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "OD-02",
+   "t": "Exercices : la bonne réponse est toujours la première",
+   "type": "Pédagogie",
+   "prio": "haute",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "29 questions à choix sur 29 dans les exercices : l'ordre est fixe et la bonne réponse est en tête. Dans les cours, 17 fois sur 19.",
+   "prop": "Mélanger les choix à chaque ouverture, sauf les listes ordonnées et oui / non.",
+   "ou": "modules/exercices.js, cours",
+   "page": "modules/module_4.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "OD-03",
+   "t": "Exercices : aucun mauvais choix n'est expliqué",
+   "type": "Pédagogie",
+   "prio": "moyenne",
+   "cout": "moyen (50 000 à 100 000 tokens)",
+   "constat": "Les 47 mauvais choix des exercices ne donnent aucune explication, alors que tous ceux des cours et des séries en ont une. Exemples : exercice 3, d = Δt × (v<sub>P</sub> − v<sub>S</sub>) ; exercice 13, t<sub>3</sub> = T<sub>E</sub> + D / c.",
+   "prop": "Une phrase par mauvais choix. Exemple : « Le 2<sup>e</sup> bip ne parcourt plus D : E s'est rapproché de v<sub>E</sub> T<sub>E</sub>. »",
+   "ou": "modules/exercices.js",
+   "page": "modules/module_4.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "OD-04",
+   "t": "Un ultrason de 500 Hz",
+   "type": "Erreur",
+   "prio": "moyenne",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "Cours 1b, exemple : « Une onde ultrasonore se propage dans l'eau ; sa période est T = 2,0 ms ». Cela fait 500 Hz : c'est un son audible, pas un ultrason (plus de 20 kHz, comme le dit le cours 2a).",
+   "prop": "T = 2,0 µs (500 kHz) : λ = 1 500 × 2,0 × 10<sup>−6</sup> = 3,0 × 10<sup>−3</sup> m, soit 3,0 mm. Ou garder 2,0 ms et écrire « une onde sonore ».",
+   "ou": "module_1b_cours.html",
+   "page": "modules/module_1b_cours.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "OD-05",
+   "t": "Exercice en cours perdu au rechargement",
+   "type": "Pédagogie",
+   "prio": "moyenne",
+   "cout": "moyen (50 000 à 100 000 tokens)",
+   "constat": "Recharger la page ramène à la liste des exercices et tout est à refaire.",
+   "prop": "Garder les questions déjà faites dans le navigateur et proposer « Reprendre à la question n ».",
+   "ou": "modules/module_4.html",
+   "page": "modules/module_4.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "OD-06",
+   "t": "Schéma de la démonstration illisible sur téléphone",
+   "type": "Présentation",
+   "prio": "moyenne",
+   "cout": "moyen (50 000 à 100 000 tokens)",
+   "constat": "Au cours 3b, les textes du schéma « 1<sup>er</sup> bip, 2<sup>e</sup> bip » font 5,6 px à 390 px : toute la démonstration s'appuie dessus. Les spectres du cours 3d (6,4 px) et la figure λ du cours 1b (6,9 px) sont aussi trop petits.",
+   "prop": "Une version plus haute du schéma sur téléphone (les trois instants l'un sous l'autre), textes à 12 px au moins.",
+   "ou": "modules/figures.js, fiches 1 et 3",
+   "page": "modules/module_3b_cours.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "OD-07",
+   "t": "Espaces insécables",
+   "type": "Présentation",
+   "prio": "basse",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "124 espaces manquantes à l'affichage autour de = et / (cours 3c, 3d, exercices).",
+   "prop": "Lancer la correction automatique, puis revérifier les pages affichées.",
+   "ou": "od.js, sonometre.js, module_4.html",
+   "page": "modules/module_3c_cours.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  }
+ ]
+};
