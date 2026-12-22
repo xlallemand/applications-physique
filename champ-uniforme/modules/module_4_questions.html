@@ -23,7 +23,7 @@
    équations (q remplacé par e ou −e), nature de la trajectoire, poids
    négligeable (rapport des ordres de grandeur), déviation à la sortie.
    ============================================================ */
-const { o, fq, fmt, cs, sci, hasard, melanger, V, MS, MS2, VM, fr, condo, E_CH, M_P, M_E } = CU;
+const { o, fq, fmt, cs, sci, hasard, melanger, V, MS, MS2, VM, fr, condo, demo, E_CH, M_P, M_E } = CU;
 const G = 9.81;
 const sciP = (q, label, valeur, unite, opts) => Object.assign({ type: 'sci', q, label, valeur, unite, cs: 2, rel: .03, calc: true }, opts);
 
@@ -76,12 +76,13 @@ function poids() {
       fq.choix('b) Conclusion :', [o('ok', 'le poids est négligeable'), o('f', 'la force électrique est négligeable'), o('c', 'il faut tenir compte des deux forces')], 'ok', { melanger: false, colonne: true, indice: 'Le rapport est énorme.', solution: '<p>F<sub>él</sub> est bien plus grande que P : on néglige le poids.</p>' })] };
 }
 function deviation() {
-  const v0 = hasard([2.0e7, 3.0e7]), E = hasard([1.0e4, 2.0e4]), l = hasard([5.0, 8.0]), ts = l / 100 / v0, z = E_CH * E * ts * ts / (2 * M_E);
+  // t_S tombe juste (1,5 ; 2,0 ou 2,5 × 10⁻⁹ s)
+  const [v0, l] = hasard([[2.0e7, 3.0], [2.0e7, 4.0], [2.0e7, 5.0], [3.0e7, 6.0], [4.0e7, 6.0], [4.0e7, 8.0]]), E = hasard([1.0e4, 2.0e4]), ts = l / 100 / v0, z = E_CH * E * ts * ts / (2 * M_E);
   return { theme: 'Déviation', enonce: `<p>Un électron (m<sub>e</sub> = 9,11 × 10<sup>−31</sup> kg) entre en O parallèlement aux armatures avec v<sub>0</sub> = ${sci(v0, 1)} ${MS} ; E = ${sci(E, 1)} ${VM} ; longueur des armatures ℓ = ${fmt(l)} cm. On a établi x(t) = v<sub>0</sub> t et z(t) = eE t<sup>2</sup> / (2 m<sub>e</sub>).</p>`,
     parties: [fq.choix('a) L\'électron sort du condensateur au point S. Comment le traduire ?', [o('ok', 'x(t<sub>S</sub>) = ℓ'), o('z', 'z(t<sub>S</sub>) = ℓ'), o('v', 'v<sub>z</sub>(t<sub>S</sub>) = 0')], 'ok',
       { melanger: false, indices: { z: 'ℓ se mesure le long des armatures, sur l\'axe x.', v: 'v<sub>z</sub> ne s\'annule pas : l\'électron est de plus en plus dévié.' }, indice: CU.aide6('le point de sortie S', 'il est au bout des armatures'), solution: '<p>S est au bout des armatures : x(t<sub>S</sub>) = ℓ, donc t<sub>S</sub> = ℓ / v<sub>0</sub>.</p>' }),
       fq.nombre('b) Déviation à la sortie z<sub>S</sub> = z(t<sub>S</sub>), en mm (2 chiffres significatifs) :', 'z<sub>S</sub> =', z * 1000, 'mm', { calc: true, rel: .03, cs: 2, signe: false,
-      diag: v => (Math.abs(v / (z * 1000) - 2) < .05 ? 'N\'oublie pas le 2 du dénominateur de z(t).' : 't<sub>S</sub> = ℓ / v<sub>0</sub> (ℓ en mètres), puis z<sub>S</sub> = z(t<sub>S</sub>), converti en mm.'), solution: `<p>t<sub>S</sub> = ${fmt(l / 100)} / ${sci(v0, 1)} = ${sci(ts, 2)} s ; z<sub>S</sub> = z(t<sub>S</sub>) = ${sci(z, 2)} m = ${cs(z * 1000, 2)} mm</p>` })] };
+      diag: v => (Math.abs(v / (z * 1000) - 2) < .05 ? 'N\'oublie pas le 2 du dénominateur de z(t).' : 't<sub>S</sub> = ℓ / v<sub>0</sub> (ℓ en mètres), puis z<sub>S</sub> = z(t<sub>S</sub>), converti en mm.'), solution: demo([`t<sub>S</sub> = ${fr('ℓ', 'v<sub>0</sub>')} = ${fr(sci(l / 100, 2), sci(v0, 2))} = ${sci(ts, 2)} s`, `z<sub>S</sub> = z(t<sub>S</sub>) = ${fr(`1,60 × 10<sup>−19</sup> × ${sci(E, 2)}`, '2 × 9,11 × 10<sup>−31</sup>')} × (${sci(ts, 2)})<sup>2</sup> = ${sci(z, 2)} m = <span class="c">${cs(z * 1000, 2)} mm</span>`]) })] };
 }
 
 CU.serie({

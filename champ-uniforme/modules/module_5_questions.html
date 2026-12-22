@@ -22,16 +22,19 @@
    traduction de la sortie, tension nécessaire, influence de L, nombre
    d'étages, polarité au bon moment, durée de traversée, applications.
    ============================================================ */
-const { o, fq, fmt, cs, sci, hasard, melanger, V, MS, MS2, VM, fr, rac, E_CH, M_P, M_E } = CU;
+const { o, fq, fmt, cs, sci, hasard, melanger, V, MS, MS2, VM, fr, rac, demo, arr, relArr, E_CH, M_P, M_E } = CU;
+const c1 = h => `<span class="c">${h}</span>`;
 const sciP = (q, label, valeur, unite, opts) => Object.assign({ type: 'sci', q, label, valeur, unite, cs: 2, rel: .03, calc: true }, opts);
 const PART = [['un proton', M_P, '1,67 × 10<sup>−27</sup>', 1], ['un électron', M_E, '9,11 × 10<sup>−31</sup>', -1]];
 
 function vSortie() {
   const p = hasard(PART), U = hasard([200, 1000, 4.0e3]), L = hasard([2.0, 4.0, 5.0]), E = U / (L / 100), a = E_CH * E / p[1], t = Math.sqrt(2 * (L / 100) / a), v = a * t;
+  // mêmes calculs avec les valeurs arrondies déjà écrites par l'élève : acceptés aussi
+  const ar = arr(E_CH * arr(E) / p[1]), tr = arr(Math.sqrt(2 * (L / 100) / ar));
   return { theme: 'Vitesse de sortie, étape par étape', enonce: `<p>${p[0][0].toUpperCase() + p[0].slice(1)} (m = ${p[2]} kg) part du repos sur une armature d'un condensateur de largeur L = ${fmt(L)} cm soumis à U = ${fmt(U)} V (E = U / L). On prend l'axe x de son mouvement, d'origine O au point de départ.</p>`,
-    parties: [sciP('a) Seconde loi de Newton, poids négligé : valeur de l\'accélération a = eE / m :', 'a =', a, MS2, { diag: x => (Math.abs(x / (E_CH * U / p[1]) - 1) < .05 ? 'E = U / L avec L en mètres.' : 'E = U / L, puis a = eE / m.'), solution: `<p>E = ${fmt(U)} / ${fmt(L / 100)} = ${sci(E, 2)} ${VM} ; a = 1,60 × 10<sup>−19</sup> × ${sci(E, 2)} / ${p[2]} = ${sci(a, 2)} ${MS2}</p>` }),
-      sciP('b) La sortie se traduit par x(t<sub>sortie</sub>) = L, avec x(t) = ½ a t² : date de sortie :', 't<sub>sortie</sub> =', t, 's', { diag: x => (Math.abs(x / (t * t) - 1) < .05 ? 'Tu as calculé t² : prends la racine.' : '½ a t<sub>sortie</sub><sup>2</sup> = L donne t<sub>sortie</sub><sup>2</sup> = 2L / a.'), solution: `<p>½ a t<sub>sortie</sub><sup>2</sup> = L ⟺ t<sub>sortie</sub> = ${rac(fr('2L', 'a'))} = ${sci(t, 2)} s</p>` }),
-      sciP('c) Vitesse de sortie, v<sub>sortie</sub> = v<sub>x</sub>(t<sub>sortie</sub>) = a t<sub>sortie</sub> :', 'v =', v, MS, { diag: () => 'v<sub>x</sub>(t) = a t : remplace t par t<sub>sortie</sub>.', solution: `<p>v<sub>sortie</sub> = ${sci(a, 2)} × ${sci(t, 2)} = ${sci(v, 2)} ${MS}</p>` })] };
+    parties: [sciP('a) Seconde loi de Newton, poids négligé : valeur de l\'accélération a = eE / m :', 'a =', a, MS2, { rel: relArr(a, ar), diag: x => (Math.abs(x / (E_CH * U / p[1]) - 1) < .05 ? 'E = U / L avec L en mètres.' : 'E = U / L, puis a = eE / m.'), solution: demo([`E = ${fr('U', 'L')} = ${fr(fmt(U), sci(L / 100, 2))} = ${sci(E, 3)} ${VM}`, `a = ${fr('eE', 'm')} = ${fr(`1,60 × 10<sup>−19</sup> × ${sci(E, 3)}`, p[2])} = ${sci(a, 3)} ${MS2} ≈ ${c1(`${sci(a, 2)} ${MS2}`)}`]) }),
+      sciP('b) La sortie se traduit par x(t<sub>sortie</sub>) = L, avec x(t) = ½ a t² : date de sortie :', 't<sub>sortie</sub> =', t, 's', { rel: relArr(t, tr), diag: x => (Math.abs(x / (t * t) - 1) < .05 ? 'Tu as calculé t² : prends la racine.' : '½ a t<sub>sortie</sub><sup>2</sup> = L donne t<sub>sortie</sub><sup>2</sup> = 2L / a.'), solution: demo([`½ a t<sub>sortie</sub><sup>2</sup> = L ⟺ t<sub>sortie</sub> = ${rac(fr('2L', 'a'))}`, `t<sub>sortie</sub> = ${rac(fr(`2 × ${sci(L / 100, 2)}`, sci(a, 3)))} = ${sci(t, 3)} s ≈ ${c1(`${sci(t, 2)} s`)}`]) }),
+      sciP('c) Vitesse de sortie, v<sub>sortie</sub> = v<sub>x</sub>(t<sub>sortie</sub>) = a t<sub>sortie</sub> :', 'v =', v, MS, { rel: relArr(v, ar * tr), diag: () => 'v<sub>x</sub>(t) = a t : remplace t par t<sub>sortie</sub>.', solution: demo(`v<sub>sortie</sub> = a t<sub>sortie</sub> = ${sci(a, 3)} × ${sci(t, 3)} = ${c1(`${sci(v, 2)} ${MS}`)}`) })] };
 }
 function traduction() {
   return { theme: 'Traduire la question', parties: [fq.choix('Une particule part du repos en O sur une armature (axe x vers l\'autre armature, distante de L). Quelle équation traduit « elle sort par l\'autre armature » ?', [o('ok', 'x(t<sub>sortie</sub>) = L'), o('v', 'v<sub>x</sub>(t<sub>sortie</sub>) = 0'), o('z', 'x(t<sub>sortie</sub>) = 0')], 'ok',
@@ -65,9 +68,10 @@ function polarite() {
 }
 function duree() {
   const U = hasard([1.0e3, 5.0e3]), L = hasard([2.0, 5.0]), E = U / (L / 100), a = E_CH * E / M_P, t = Math.sqrt(2 * (L / 100) / a);
+  const ar = arr(E_CH * arr(E) / M_P), tr = arr(Math.sqrt(2 * (L / 100) / ar));
   return { theme: 'Durée de la traversée', enonce: `<p>Un proton part du repos dans un condensateur de largeur L = ${fmt(L)} cm soumis à U = ${fmt(U)} V (m<sub>p</sub> = 1,67 × 10<sup>−27</sup> kg).</p>`,
-    parties: [sciP('a) Accélération du proton :', 'a =', a, MS2, { diag: () => 'E = U / L (L en m), puis a = eE / m<sub>p</sub>.', solution: `<p>E = ${fmt(U)} / ${fmt(L / 100)} = ${sci(E, 2)} ${VM} ; a = eE / m<sub>p</sub> = ${sci(a, 2)} ${MS2}</p>` }),
-      sciP('b) Durée de la traversée (la sortie se traduit par x(t) = ½ a t² = L) :', 't =', t, 's', { diag: () => '½ a t² = L donne t² = 2L / a, avec L en m.', solution: `<p>½ a t<sup>2</sup> = L ⟺ t = ${rac(fr(`2 × ${fmt(L / 100)}`, sci(a, 2)))} = ${sci(t, 2)} s</p>` })] };
+    parties: [sciP('a) Accélération du proton :', 'a =', a, MS2, { rel: relArr(a, ar), diag: () => 'E = U / L (L en m), puis a = eE / m<sub>p</sub>.', solution: demo([`E = ${fr('U', 'L')} = ${fr(fmt(U), sci(L / 100, 2))} = ${sci(E, 3)} ${VM}`, `a = ${fr('eE', 'm<sub>p</sub>')} = ${fr(`1,60 × 10<sup>−19</sup> × ${sci(E, 3)}`, '1,67 × 10<sup>−27</sup>')} = ${sci(a, 3)} ${MS2} ≈ ${c1(`${sci(a, 2)} ${MS2}`)}`]) }),
+      sciP('b) Durée de la traversée (la sortie se traduit par x(t) = ½ a t² = L) :', 't =', t, 's', { rel: relArr(t, tr), diag: () => '½ a t² = L donne t² = 2L / a, avec L en m.', solution: demo([`½ a t<sup>2</sup> = L ⟺ t = ${rac(fr('2L', 'a'))}`, `t = ${rac(fr(`2 × ${sci(L / 100, 2)}`, sci(a, 3)))} = ${sci(t, 3)} s ≈ ${c1(`${sci(t, 2)} s`)}`]) })] };
 }
 function application() {
   return { theme: 'Applications', parties: [fq.choix('Au CERN, avant d\'être injectés dans les grands anneaux, les protons sont :', [o('ok', 'accélérés dans des accélérateurs linéaires'), o('d', 'déviés par un seul condensateur'), o('r', 'ralentis')], 'ok',

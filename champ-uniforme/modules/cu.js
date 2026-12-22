@@ -7,6 +7,8 @@
 
    NOMBRES ET QUESTIONS
    CU.fmt, CU.cs, CU.sci, CU.lire, CU.proche  écriture et lecture des nombres (virgule)
+   CU.arr(v, n)                                valeur arrondie à n chiffres significatifs (2 par défaut)
+   CU.relArr(v, approche, rel)                 tolérance qui accepte le calcul fait avec les valeurs arrondies
    CU.o, CU.fq.choix, CU.fq.nombre             fabriques d'options et de parties de question
    CU.PARTIES                                  parties : 'choix', 'nombre' (p.calc : icône calculatrice),
                                                'gabarit' (expression à trous), 'sci', 'perso'
@@ -22,6 +24,7 @@
    CU.newton(sys, F, a, proj) phrase de la seconde loi de Newton (toujours la même)
    CU.integ(quoi, prim, cst, res)  intégration rédigée comme la correction de l'ex. 1 (trois systèmes)
    CU.ci(o), CU.figCI(fig, c) conditions initiales, à côté du schéma de la situation
+   CU.demo(lignes)            calcul présenté une étape par ligne
    CU.etapeM(n, titre, html)  étape numérotée de la méthode de résolution
    CU.trad(lieu, eq), CU.aide6(lieu, eq)  étape 6 : traduire la question (cours ; indices)
    CU.CALC                    icône calculatrice (après l'unité d'un champ)
@@ -79,6 +82,11 @@
     if (Math.abs(m) >= 10) { m /= 10; e++; }
     return `${fmt(m, (c || 2) - 1)} × 10<sup>${String(e).replace('-', MOINS)}</sup>`;
   }
+  // valeur arrondie à n chiffres significatifs (celle que l'élève a écrite à la question précédente)
+  const arr = (v, n) => Number(v.toPrecision(n || 2));
+  // tolérance relative d'un résultat obtenu avec des valeurs intermédiaires : accepte aussi le calcul
+  // fait avec les valeurs arrondies affichées (approche)
+  const relArr = (v, approche, rel) => Math.max(rel || .03, Math.abs(approche / v - 1) + .03);
   // lecture d'une saisie : « 2,3 », « −0,5 »
   function lire(s) {
     const t = String(s == null ? '' : s).trim().replace(/[\s  ]/g, '').replace(',', '.').replace(/[−–]/g, '-');
@@ -586,6 +594,31 @@
   // seconde loi de Newton, toujours la même phrase : newton('la balle', 'm g⃗', 'g⃗', ['a<sub>x</sub>(t) = 0', 'a<sub>y</sub>(t) = −g'])
   const newton = (systeme, forces, a, proj) => `Dans le référentiel terrestre supposé galiléen, pour ${systeme} de masse constante, d'après la seconde loi de Newton, <span class="cu-nobr">m ${V('a')} = Σ ${V('F', 'ext')}</span>` +
     (forces ? ` = ${forces}` : '') + (a ? ` donc ${V('a')} = ${a}` : '') + (proj ? `, soit en projetant sur les axes : ${sys(...proj)}` : '.');
+  /* Calcul présenté une étape par ligne : demo('a = F / m = 4,0 / 2,0 = 2,0 ; …') ou demo([ligne, …]).
+     Le texte est coupé avant chaque « = » (sauf le premier de la ligne), « ≈ » et « ⟺ », et à chaque « ; »,
+     hors parenthèses et hors balises ; une ligne qui commence par « > » est un commentaire. */
+  function demo(lignes) {
+    const res = [];
+    (Array.isArray(lignes) ? lignes : [lignes]).filter(Boolean).forEach(l => {
+      if (l[0] === '>') { res.push(`<p class="cu-demo-com">${l.slice(1).trim()}</p>`); return; }
+      let bal = 0, par = 0, debut = true, ligne = '';      // debut : pas encore de signe sur cette ligne de calcul
+      const poser = () => { const t = ligne.trim(); if (t) res.push(`<p${/^[=≈⟺]/.test(t) ? ' class="cu-demo-suite"' : ''}>${t}</p>`); ligne = ''; };
+      l.split(/(<[^>]+>|&\w+;)/).forEach((m, i) => {
+        if (i % 2) { if (m[0] === '<' && !/\/>$/.test(m)) bal += m[1] === '/' ? -1 : 1; ligne += m; return; }
+        for (const s of m) {
+          if (s === '(') par++; else if (s === ')') par--;
+          if (!bal && !par) {
+            if (s === ';') { poser(); debut = true; continue; }
+            if (s === '⟺') { poser(); debut = true; }
+            else if (s === '=' || s === '≈') { if (debut) debut = false; else poser(); }
+          }
+          ligne += s;
+        }
+      });
+      poser();
+    });
+    return `<div class="cu-demo">${res.join('')}</div>`;
+  }
   // une intégration rédigée comme dans la correction de l'exercice 1 : primitives, « avec, à t = 0, » constantes, « soit » résultat
   // quoi : 'v' (on intègre l'accélération) ou 'p' (on intègre la vitesse)
   const integ = (quoi, prim, cst, res) => `<div class="cu-integ"><p>En intégrant ${quoi === 'v' ? 'l\'accélération, on obtient la vitesse' : 'la vitesse, on obtient la position'} :</p>` +
@@ -846,9 +879,9 @@
   const accueil = zone => window.SOM.accueil(zone);
 
   window.CU = Object.assign(window.CU || {}, {
-    MOINS, fmt, cs, sci, lire, proche, fr, unite, o, fq, el, secouer, melanger, hasard, entre, champ, PARTIES, boutonValider, CALC,
+    MOINS, fmt, cs, sci, arr, relArr, lire, proche, fr, unite, o, fq, el, secouer, melanger, hasard, entre, champ, PARTIES, boutonValider, CALC,
     question, serie, confettis, fig, monter, outil, cap,
-    V, NUL, col, sys, rac, newton, integ, ci, figCI, etapeM, trad, aide6, MS, MS2, VM, E_CH, M_P, M_E,
+    V, NUL, col, sys, rac, demo, newton, integ, ci, figCI, etapeM, trad, aide6, MS, MS2, VM, E_CH, M_P, M_E,
     ENCRE, ENCRE2, ENCRE3, COUL, fl, nom, txt, svg, figTir, condo, courbes, partieConstante,
     PLAN, menu, accueil,
   });
