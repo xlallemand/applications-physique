@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "energie-travail",
  "titre": "Audit : énergie et travail",
  "date": "22/12/2026, branche TSpe",
- "resume": "<p><b>Cours clair, méthode bien détaillée et diagnostics d'erreur nombreux : c'est une application solide. 16 propositions.</b></p><p>Les plus urgentes : une question de l'exercice 9 impossible à remplir normalement, une bonne réponse presque toujours placée en premier, et le plan incliné absent du module 2.</p>",
+ "resume": "<p><b>15 modifications réalisées sur 16, 1 refusée (ET-04).</b> Chaque modification a son propre commit : on peut en annuler une sans toucher aux autres, ou presque (les plus anciennes peuvent demander une retouche).</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p><p>Non testé : Safari sur iPhone, un vrai lecteur d'écran et le glisser au doigt.</p>",
  "verifie": [
   "Lecture complète du code propre à l'application : 11 pages de cours, fiches, séries, 9 exercices, simulateur, schémas à compléter.",
   "21 pages ouvertes à 1280 px et 390 px : aucune erreur, aucun débordement, cours entièrement dépliés.",
@@ -23,11 +23,12 @@ window.AUDIT = {
    "prop": "Mettre le champ en écriture scientifique utilisé partout ailleurs (« … × 10 … »), en gardant l'acceptation de l'ordre de grandeur.",
    "ou": "modules/exercices.js (fonction « complexe »)",
    "page": "modules/module_4.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "81659ed",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. La réponse se saisit sous la forme « … × 10 … »."
   },
   {
    "id": "ET-02",
@@ -39,11 +40,12 @@ window.AUDIT = {
    "prop": "Mélanger les choix, sauf quand l'ordre a un sens (moteur / résistant / nul). Pour ceux-là, varier la position de la bonne réponse.",
    "ou": "séries 1 à 3, cours 1a à 3b, modules/exercices.js (fabrique « choix »)",
    "page": "modules/module_3_questions.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "2721d6d",
+   "avant": "captures/02.jpg",
+   "apres": "captures/02-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée dans le cours, les séries et les exercices. Les choix qui ont un ordre (moteur / résistant / nul, oui / non, QCM a, b, c, d de l'énoncé) restent en place, avec une bonne réponse qui varie."
   },
   {
    "id": "ET-03",
@@ -55,11 +57,12 @@ window.AUDIT = {
    "prop": "Ajouter au cours 2c un exemple 4 « Une luge sur une pente avec frottements » : schéma avec h et AB, travail de chaque force, vitesse en bas. Ajouter cette situation à la série 2, avec le diagnostic « h et AB confondus ».",
    "ou": "modules/module_2c_cours.html, module_2_questions.html, modules/et.js (schéma)",
    "page": "modules/module_2c_cours.html",
-   "commit": "",
+   "commit": "31a7398",
    "avant": "",
-   "apres": "",
+   "apres": "captures/03-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. Exemple traité et « À toi » dans le cours 2c, fiche 2, et une question « Descente d'une pente » dans la série 2, avec un schéma où h et AB sont bien distingués."
   },
   {
    "id": "ET-04",
@@ -75,7 +78,8 @@ window.AUDIT = {
    "avant": "",
    "apres": "",
    "choix": "refuser",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Refusée : rien n'a été changé, le cours garde « chute libre seulement »."
   },
   {
    "id": "ET-05",
@@ -87,11 +91,12 @@ window.AUDIT = {
    "prop": "Ajouter des cas contraires (accélération, poids sur une pente) et des contextes variés. Les questions sur les frottements de la série 3 restent sans calcul, comme tu l'as demandé.",
    "ou": "modules/module_1_questions.html, module_2_questions.html, module_3_questions.html",
    "page": "modules/module_3_questions.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "3bfdf7e",
+   "avant": "captures/05.jpg",
+   "apres": "captures/05-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. Travail moteur, résistant ou nul, chemins et variations dans les deux sens : les situations et les bonnes réponses changent d'une série à l'autre."
   },
   {
    "id": "ET-06",
@@ -103,11 +108,12 @@ window.AUDIT = {
    "prop": "Écrire W<sub>AB</sub> = q U<sub>AB</sub>, avec U<sub>AB</sub> = V<sub>A</sub> − V<sub>B</sub>, puis garder la « méthode simple » : |q| U et le signe d'après le sens de la force.",
    "ou": "modules/module_1d_cours.html, fiche_1.html, modules/exercices.js (ex. 1)",
    "page": "modules/module_1d_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "503eb6e",
+   "avant": "captures/06.jpg",
+   "apres": "captures/06-apres.jpg",
    "choix": "modifier",
-   "commentaire": "Toujours écrire W=|q| U et le signe d'après le sens de la force (travail moteur ou résistant)"
+   "commentaire": "Toujours écrire W=|q| U et le signe d'après le sens de la force (travail moteur ou résistant)",
+   "fait": "Réalisée selon ta consigne : W = ± |q| U partout, le signe vient du sens de la force (+ travail moteur, − travail résistant). Cours 1d et 2d, fiches 1 et 2, séries 1 et 2, exercices 1 et 9, sommaire. Une seule exception : l'équation à résoudre dans l'éditeur du cours 2d reste écrite avec e U."
   },
   {
    "id": "ET-07",
@@ -119,11 +125,12 @@ window.AUDIT = {
    "prop": "Mettre une espace insécable dans la fonction qui écrit les nombres.",
    "ou": "modules/et.js (fmt)",
    "page": "modules/module_3_simulation.html",
-   "commit": "",
+   "commit": "b5a3073",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. Pas de capture : le changement ne se voit qu'en bout de ligne."
   },
   {
    "id": "ET-08",
@@ -135,11 +142,12 @@ window.AUDIT = {
    "prop": "Afficher chaque donnée avec le nombre de chiffres significatifs voulu.",
    "ou": "séries 1 à 3, « À toi » des cours",
    "page": "modules/module_1_questions.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "48c905f",
+   "avant": "captures/08.jpg",
+   "apres": "captures/08-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. Données écrites avec leurs chiffres significatifs, réponses affichées arrondies à 3 chiffres."
   },
   {
    "id": "ET-09",
@@ -151,11 +159,12 @@ window.AUDIT = {
    "prop": "Vérifier la situation demandée, masquer z<sub>max</sub> tant que la réponse n'est pas donnée, ne cocher la page qu'après les défis, et garder les défis réussis dans le navigateur.",
    "ou": "modules/energies.js, modules/sim.js",
    "page": "modules/module_3_simulation.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "6f85770",
+   "avant": "captures/09.jpg",
+   "apres": "captures/09-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. « Essayer » seul ne valide plus un défi ; dans le défi 2, l'altitude maximale reste cachée tant que la réponse n'est pas donnée ; les défis réussis sont gardés, et la page n'est cochée que lorsqu'ils sont tous faits."
   },
   {
    "id": "ET-10",
@@ -167,11 +176,12 @@ window.AUDIT = {
    "prop": "Afficher les thèmes ratés, avec un lien vers le cours correspondant, comme dans « Lois de Newton ».",
    "ou": "modules/et.js, thèmes des séries 1 à 3",
    "page": "modules/module_2_questions.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "fc3a088",
+   "avant": "captures/10.jpg",
+   "apres": "captures/10-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée dans les trois séries."
   },
   {
    "id": "ET-11",
@@ -183,11 +193,12 @@ window.AUDIT = {
    "prop": "Garder les questions déjà faites et proposer « Reprendre à la question 7 ». Séparer l'exercice 9 en deux : l'accélérateur, puis la méthode PIXE.",
    "ou": "modules/module_4.html, modules/exercices.js",
    "page": "modules/module_4.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "730b873",
+   "avant": "captures/11.jpg",
+   "apres": "captures/11-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. L'exercice 9 est découpé en deux parties : l'accélérateur (questions 1 à 5.3) et la méthode PIXE (question 6)."
   },
   {
    "id": "ET-12",
@@ -199,11 +210,12 @@ window.AUDIT = {
    "prop": "Ajouter une phrase de justification à chaque affirmation vraie, et préciser « entre le début et la fin du mouvement » dans la 7.",
    "ou": "modules/exercices.js (ex. 7)",
    "page": "modules/module_4.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "fdd8cd2",
+   "avant": "captures/12.jpg",
+   "apres": "captures/12-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. L'affirmation 7 précise « Entre le début et la fin du mouvement »."
   },
   {
    "id": "ET-13",
@@ -215,11 +227,12 @@ window.AUDIT = {
    "prop": "Restreindre les tirages à des combinaisons réalistes et écrire 2,0 kg.",
    "ou": "modules/module_2_questions.html, module_1c_cours.html",
    "page": "modules/module_2_questions.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "35ec817",
+   "avant": "captures/13.jpg",
+   "apres": "captures/13-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. Palet de hockey, palet en bois ou boîte, avec des distances d'arrêt de 3 à 11 m ; livre, boîte ou sac soulevé de 1,2 à 3,0 m."
   },
   {
    "id": "ET-14",
@@ -231,11 +244,12 @@ window.AUDIT = {
    "prop": "Passer l'outil de correction du dépôt sur toute l'application, puis contrôler les pages affichées.",
    "ou": "toute l'application",
    "page": "modules/module_3c_cours.html",
-   "commit": "",
+   "commit": "1d348d2",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. Pas de capture : le changement ne se voit qu'en bout de ligne. Le contrôle automatique ne trouve plus aucune espace manquante."
   },
   {
    "id": "ET-15",
@@ -247,11 +261,12 @@ window.AUDIT = {
    "prop": "Les réécrire avec une étape par ligne.",
    "ou": "modules/exercices.js (ex. 8), module_1a_cours.html, module_3a_cours.html",
    "page": "modules/module_4.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "bed8730",
+   "avant": "captures/15.jpg",
+   "apres": "captures/15-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée, et étendue à toutes les corrections de l'application : le calcul est coupé automatiquement, une étape par ligne."
   },
   {
    "id": "ET-16",
@@ -263,11 +278,13 @@ window.AUDIT = {
    "prop": "Écrire « Déduis-en la force de frottement », porter ces textes à 12 px, décaler le nom de l'axe.",
    "ou": "modules/module_3c_cours.html, modules/et.js, modules/energies.js",
    "page": "modules/module_3c_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "312e15a",
+   "avant": "captures/16.jpg",
+   "apres": "captures/16-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. Les graphiques d'énergies se dessinent à la largeur de l'écran."
   }
- ]
+ ],
+ "phase": "resultat"
 };

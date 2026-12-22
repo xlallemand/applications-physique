@@ -26,10 +26,10 @@ window.SUIVI = {
    "dossier": "energie-travail",
    "titre": "Énergie et travail",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "ET",
-   "note": "Premier tour : 14 validées, 1 à modifier, 1 refusées",
-   "depart": "003ee7a"
+   "depart": "003ee7a",
+   "note": "15 modifications poussées, 1 refusée, rapport à valider"
   },
   {
    "dossier": "satellites-planetes",
