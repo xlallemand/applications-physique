@@ -139,8 +139,9 @@ window.SUIVI = {
    "dossier": "thermodynamique",
    "titre": "Thermodynamique",
    "groupe": "Terminale spécialité",
-   "etape": "audit-en-cours",
-   "prefixe": "TH"
+   "etape": "choix",
+   "prefixe": "TH",
+   "note": "9 propositions"
   },
   {
    "dossier": "equilibre-piles",
