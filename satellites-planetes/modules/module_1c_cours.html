@@ -63,7 +63,7 @@ function etape1(c_) {
         diag: x => (proche(x, 6.67e-11 * A.M / (h * h * 1e6), .03) ? 'r est la distance au <b>centre</b> de l\'astre : r = R + h.' : proche(x, 6.67e-11 * A.M / r, .03) ? 'r est au carré.' : `a = ${fr('G M', 'r<sup>2</sup>')} avec r = R + h en mètres.`),
         solution: demo(['r = R + h', `= ${fmt(A.R / 1e3 + h)} km`, `≈ ${sci(r, 3)} m`, '> donc :', 'a = ' + fr('G M', 'r<sup>2</sup>'), '= ' + fr(`${g6} × ${sci(A.M, 3)}`, `(${sci(r, 3)})<sup>2</sup>`), `≈ ${c(cs(a, 3) + ' ' + MS2)}`]) }] },
     { titre: 'Et la masse du satellite ?', parties: [{ type: 'choix', q: 'Un second satellite, deux fois plus lourd, est sur la même orbite. Son accélération est :', melanger: false,
-        options: [o('meme', 'la même'), o('x2', 'deux fois plus grande'), o('d2', 'deux fois plus petite')], bonne: 'meme',
+        options: [o('d2', 'deux fois plus petite'), o('meme', 'la même'), o('x2', 'deux fois plus grande')], bonne: 'meme',
         indices: { x2: `La force est deux fois plus grande, mais la masse aussi : m se simplifie, ${V('a')} = ${fr('G M', 'r<sup>2</sup>')} ${UN}.`, d2: `m se simplifie dans m ${V('a')} = ${fr('G M m', 'r<sup>2</sup>')} ${UN} : a ne dépend pas de m.` },
         solution: `<p>${V('a')} = ${fr('G M', 'r<sup>2</sup>')} ${UN} ne dépend que de la masse M de l'astre et de r.</p>` }] },
   ]);
@@ -87,15 +87,15 @@ function etape2(c_) {
   c_.aToi(carte, [
     { titre: 'Démonstration guidée', enonce: '<p>Un satellite décrit une orbite circulaire autour de Mars. Retrouve, étape par étape, la démonstration.</p>',
       parties: [
-        { type: 'choix', q: '1. Quelle loi relie la force exercée sur le satellite à son accélération ?', melanger: false,
+        { type: 'choix', q: '1. Quelle loi relie la force exercée sur le satellite à son accélération ?', 
           options: [o('n2', 'la seconde loi de Newton'), o('n3', 'la troisième loi de Newton'), o('n1', 'le principe d\'inertie')], bonne: 'n2',
           indices: { n3: 'La troisième loi parle de deux forces réciproques (action-réaction), pas de l\'accélération.', n1: 'Le principe d\'inertie concerne un système sans force (ou à forces qui se compensent) : ce n\'est pas le cas ici.' },
           solution: `<p>${newton('le satellite', 'marsocentrique')} m ${V('a')} = ${V('F')}.</p>` },
-        { type: 'choix', q: '2. On en déduit :', colonne: true, melanger: false,
+        { type: 'choix', q: '2. On en déduit :', colonne: true, 
           options: [o('ok', `${V('a')} = ${fr('G M<sub>Mars</sub>', 'r<sup>2</sup>')} ${UN}`), o('m', `${V('a')} = ${fr('G M<sub>Mars</sub> m', 'r<sup>2</sup>')} ${UN}`), o('r', `${V('a')} = ${fr('G M<sub>Mars</sub>', 'r')} ${UN}`)], bonne: 'ok',
           indices: { m: `On divise les deux membres par m : m disparaît.`, r: 'La force de gravitation varie en 1 / r<sup>2</sup>.' },
           solution: `<p>m ${V('a')} = ${fr('G M<sub>Mars</sub> m', 'r<sup>2</sup>')} ${UN}, donc ${V('a')} = ${fr('G M<sub>Mars</sub>', 'r<sup>2</sup>')} ${UN}.</p>` },
-        { type: 'choix', q: `3. En comparant avec ${V('a')} = ${fr('dv', 'dt')} ${UT} + ${fr('v<sup>2</sup>', 'r')} ${UN}, on conclut :`, colonne: true, melanger: false,
+        { type: 'choix', q: `3. En comparant avec ${V('a')} = ${fr('dv', 'dt')} ${UT} + ${fr('v<sup>2</sup>', 'r')} ${UN}, on conclut :`, colonne: true, 
           options: [o('ok', `${fr('dv', 'dt')} = 0 : le mouvement est uniforme`), o('acc', `${fr('dv', 'dt')} > 0 : le satellite accélère`), o('v0', 'v = 0 : le satellite est immobile')], bonne: 'ok',
           indices: { acc: `${V('a')} n'a pas de coordonnée selon ${UT} : a<sub>t</sub> = ${fr('dv', 'dt')} = 0.`, v0: `C'est la <b>dérivée</b> de v qui est nulle, pas v : v est constante.` },
           solution: `<p>Selon ${UT} : ${fr('dv', 'dt')} = 0, donc v est constante : le mouvement circulaire est uniforme.</p>` },

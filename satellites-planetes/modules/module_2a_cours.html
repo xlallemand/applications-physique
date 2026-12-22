@@ -63,7 +63,7 @@ function etape1(c_) {
       parties: [{ type: 'nombre', q: `Calcule le demi-grand axe a de l'orbite, en ${u}.`, label: 'a =', valeur: a, rel: .005, unite: u + CALC, signe: false,
         diag: x => (proche(x, rP + rA, .01) ? 'r<sub>P</sub> + r<sub>A</sub> = 2a : divise par 2.' : proche(x, (rA - rP) / 2, .02) ? 'Le grand axe PA est la somme des deux distances au Soleil.' : 'a = (r<sub>P</sub> + r<sub>A</sub>) / 2.'),
         solution: demo(['a = ' + fr('r<sub>P</sub> + r<sub>A</sub>', '2'), '= ' + fr(`${fmt(rP)} + ${fmt(rA)}`, '2'), `= ${c(fmt(a) + ' ' + u)}`]) }] },
-    { titre: 'La place du Soleil', parties: [{ type: 'choix', q: 'Sur l\'orbite elliptique d\'une planète, le Soleil se trouve :', melanger: false,
+    { titre: 'La place du Soleil', parties: [{ type: 'choix', q: 'Sur l\'orbite elliptique d\'une planète, le Soleil se trouve :', 
         options: [o('ok', 'à l\'un des foyers'), o('c', 'au centre de l\'ellipse'), o('2', 'aux deux foyers')], bonne: 'ok',
         indices: { c: 'Le centre de l\'ellipse n\'est occupé par rien : c\'est le cas seulement pour un cercle.', 2: 'Le second foyer est vide.' },
         solution: '<p>Le Soleil occupe l\'un des foyers ; l\'autre foyer est vide.</p>' }] },
@@ -87,7 +87,7 @@ function etape2(c_) {
         indices: { a: 'À l\'aphélie, le secteur est long et étroit : l\'arc parcouru est court.', m: 'Seule l\'aire balayée par unité de temps est constante, pas la vitesse.' },
         solution: '<p>Au périhélie, le segment Soleil-comète est court : pour balayer la même aire, l\'arc parcouru est plus long. La vitesse y est maximale.</p>' }] },
     { titre: 'Durées et aires', parties: [{ type: 'choix', q: 'Une planète met 30 jours pour balayer une aire 𝒜 près du périhélie. Pour balayer la même aire 𝒜 près de l\'aphélie, elle met :', melanger: false,
-        options: [o('ok', '30 jours'), o('plus', 'plus de 30 jours'), o('moins', 'moins de 30 jours')], bonne: 'ok',
+        options: [o('moins', 'moins de 30 jours'), o('ok', '30 jours'), o('plus', 'plus de 30 jours')], bonne: 'ok',
         indices: { plus: 'Elle va moins vite à l\'aphélie, mais l\'arc parcouru est plus court : la loi des aires relie l\'aire à la durée.', moins: 'Des aires égales sont balayées pendant des durées égales.' },
         solution: '<p>Aires égales ⟺ durées égales : 30 jours.</p>' }] },
   ]);

@@ -59,12 +59,12 @@ function etape1(c_) {
     ${exemple(`<p>Un point de l'équateur (r = 6 370 km) et un satellite géostationnaire (r ≈ 42 200 km) font tous les deux un tour en 24 h.</p>
       ${demo(['v<sub>équateur</sub> = ' + fr('2π × 6,37 × 10<sup>6</sup>', '86 400'), '≈ 463 ' + MS, 'v<sub>satellite</sub> = ' + fr('2π × 4,22 × 10<sup>7</sup>', '86 400'), `≈ ${c('3,07 × 10<sup>3</sup> ' + MS)}`, '> même vitesse angulaire (un tour en 24 h), mais pas la même vitesse.'])}`)}`);
   c_.aToi(carte, [
-    { titre: 'Pourquoi l\'altitude est-elle fixée ?', parties: [{ type: 'choix', q: 'Tous les satellites géostationnaires sont à la même altitude, car :', colonne: true, melanger: false,
+    { titre: 'Pourquoi l\'altitude est-elle fixée ?', parties: [{ type: 'choix', q: 'Tous les satellites géostationnaires sont à la même altitude, car :', colonne: true, 
         options: [o('ok', 'leur période est fixée (24 h), donc le rayon de l\'orbite aussi'), o('v', 'ils ont la même vitesse que la surface de la Terre'), o('m', 'ils ont tous la même masse')], bonne: 'ok',
         indices: { v: 'Ils ont la même vitesse <b>angulaire</b> (un tour en 24 h), pas la même vitesse : leur vitesse est d\'environ 3 km·s<sup>−1</sup>.', m: 'La masse du satellite n\'intervient ni dans v, ni dans T.' },
         solution: `<p>T = 2π ${rac(fr('r<sup>3</sup>', 'G M'))} : puisque la <b>période</b> est fixée, le rayon r l'est aussi (troisième loi de Kepler).</p>` }] },
     { titre: 'Une orbite polaire ?', parties: [{ type: 'choix', q: 'Un satellite tourne en 24 h sur une orbite circulaire qui passe au-dessus des pôles. Est-il géostationnaire ?', melanger: false,
-        options: [o('non', 'non'), o('oui', 'oui')], bonne: 'non',
+        options: [o('oui', 'oui'), o('non', 'non')], bonne: 'non',
         indice: 'Son orbite n\'est pas dans le plan de l\'équateur : il passe au-dessus des pôles.',
         solution: '<p>Non : seule une orbite dans le plan de l\'équateur permet de rester au-dessus du même point.</p>' }] },
   ]);

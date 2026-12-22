@@ -62,7 +62,7 @@ function etape1(c_) {
         diag: x => (proche(x, F * d, .02) ? 'La distance est au carré : d<sup>2</sup>.' : proche(x, F * 1e6, .03) ? 'd est déjà en mètres.' : `F = ${fr('G m<sub>A</sub> m<sub>B</sub>', 'd<sup>2</sup>')} avec G = ${g6} ${GU}.`),
         solution: demo(['F = ' + fr('G m<sub>A</sub> m<sub>B</sub>', 'd<sup>2</sup>'), '= ' + fr(`${g6} × ${sci(mA, 3)} × ${sci(mB, 3)}`, `(${sci(d, 3)})<sup>2</sup>`), `≈ ${c(sci(F, 3) + ' N')}`]) }] },
     { titre: 'Deux fois plus loin', parties: [{ type: 'choix', q: 'Si la distance entre les centres des deux corps double, la force d\'attraction gravitationnelle est :', melanger: false,
-        options: [o('4', 'divisée par 4'), o('2', 'divisée par 2'), o('x2', 'multipliée par 2')], bonne: '4',
+        options: [o('x2', 'multipliée par 2'), o('2', 'divisée par 2'), o('4', 'divisée par 4')], bonne: '4',
         indices: { 2: 'La distance est au carré dans la formule : (2 d)<sup>2</sup> = 4 d<sup>2</sup>.', x2: 'La force diminue quand la distance augmente : d est au dénominateur.' },
         solution: demo(['F′ = ' + fr('G m<sub>A</sub> m<sub>B</sub>', '(2 d)<sup>2</sup>'), '= ' + fr('G m<sub>A</sub> m<sub>B</sub>', '4 d<sup>2</sup>'), `= ${c(fr('F', '4'))}`]) }] },
   ]);
@@ -93,7 +93,7 @@ function etape2(c_) {
         { type: 'sci', q: `Masse du satellite : m = ${fmt(m)} kg. Calcule la valeur de la force exercée par la Terre sur le satellite (M<sub>T</sub> = 5,97 × 10<sup>24</sup> kg).`, label: 'F =', valeur: F, rel: .015, cs: 3, unite: 'N' + CALC,
         diag: x => (proche(x, F * r * r / (h * h * 1e6), .03) ? 'Utilise r = R<sub>T</sub> + h, pas l\'altitude seule.' : proche(x, F * r, .03) ? 'r est au carré.' : `F = ${fr('G M<sub>T</sub> m', 'r<sup>2</sup>')}, tout en unités SI.`),
         solution: demo(['F = ' + fr('G M<sub>T</sub> m', 'r<sup>2</sup>'), '= ' + fr(`${g6} × 5,97 × 10<sup>24</sup> × ${sci(m, 3)}`, `(${sci(r, 3)})<sup>2</sup>`), `≈ ${c(sci(F, 3) + ' N')}`]) }] },
-    { titre: 'Le sens de la force', parties: [{ type: 'choix', q: `Dans le repère de Frenet lié au satellite, la force de gravitation exercée par la Terre s'écrit :`, melanger: false,
+    { titre: 'Le sens de la force', parties: [{ type: 'choix', q: `Dans le repère de Frenet lié au satellite, la force de gravitation exercée par la Terre s'écrit :`, 
         options: [o('ok', `${V('F')} = ${fr('G M m', 'r<sup>2</sup>')} ${UN}`), o('moins', `${V('F')} = − ${fr('G M m', 'r<sup>2</sup>')} ${UN}`), o('ut', `${V('F')} = ${fr('G M m', 'r<sup>2</sup>')} ${V('u', 't')}`)], bonne: 'ok',
         indices: { moins: `${UN} est dirigé vers le centre de la Terre, comme la force (attractive) : pas de signe moins.`, ut: `La force est dirigée vers le centre de la Terre : elle est portée par ${UN}, pas par ${V('u', 't')}.` },
         solution: `<p>La force est attractive, dirigée du satellite vers le centre de la Terre, comme ${UN}.</p>` }] },

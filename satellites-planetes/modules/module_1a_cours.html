@@ -57,11 +57,11 @@ function etape1(c_) {
     ${exemple(`<p>La Station spatiale internationale (ISS) se déplace à 7,66 km·s<sup>−1</sup> sur une orbite circulaire.</p>
       ${demo([`${V('v')} = v ${UT}`, `= 7,66 × 10<sup>3</sup> ${UT} (en ${MS})`, '> coordonnées dans le repère de Frenet :', `v<sub>t</sub> = ${c('7,66 × 10<sup>3</sup> ' + MS)} et v<sub>n</sub> = ${c('0')}`])}`)}`);
   c_.aToi(carte, [
-    { titre: 'Coordonnées de la vitesse', parties: [{ type: 'choix', q: `Dans le repère de Frenet, les coordonnées du vecteur vitesse ${V('v')} d'un point en mouvement circulaire sont :`, melanger: false,
+    { titre: 'Coordonnées de la vitesse', parties: [{ type: 'choix', q: `Dans le repère de Frenet, les coordonnées du vecteur vitesse ${V('v')} d'un point en mouvement circulaire sont :`, 
         options: [o('ok', 'v<sub>t</sub> = v et v<sub>n</sub> = 0'), o('n', 'v<sub>t</sub> = 0 et v<sub>n</sub> = v'), o('xy', 'v<sub>x</sub> et v<sub>y</sub>')], bonne: 'ok',
         indices: { n: `${V('v')} est tangent à la trajectoire : il est porté par ${UT}, pas par ${UN}.`, xy: 'v<sub>x</sub> et v<sub>y</sub> sont les coordonnées dans un repère cartésien fixe, pas dans le repère de Frenet.' },
         solution: `<p>${V('v')} = v ${UT} : v<sub>t</sub> = v et v<sub>n</sub> = 0.</p>` }] },
-    { titre: 'Le vecteur normal', parties: [{ type: 'choix', q: `Sur une trajectoire circulaire, le vecteur ${UN} est dirigé :`, colonne: true, melanger: false,
+    { titre: 'Le vecteur normal', parties: [{ type: 'choix', q: `Sur une trajectoire circulaire, le vecteur ${UN} est dirigé :`, colonne: true, 
         options: [o('ok', 'du point M vers le centre du cercle'), o('ext', 'du centre du cercle vers le point M'), o('mvt', 'dans le sens du mouvement')], bonne: 'ok',
         indices: { ext: `${UN} est orienté vers l'intérieur de la courbe, donc vers le centre.`, mvt: `C'est ${UT} qui est orienté dans le sens du mouvement.` },
         solution: `<p>${UN} part du point M et pointe vers le centre du cercle.</p>` }] },
@@ -83,7 +83,7 @@ function etape2(c_) {
       ${demo(['a<sub>n</sub> = ' + fr('v<sup>2</sup>', 'r'), '= ' + fr('(7,66 × 10<sup>3</sup>)<sup>2</sup>', '6,77 × 10<sup>6</sup>'), `≈ ${c('8,67 ' + MS2)}`])}`)}`);
   const [v, r] = hasard([[3.07e3, 4.22e7], [7.80e3, 6.55e6], [1.02e3, 3.84e8], [3.87e3, 2.66e7]]), an = v * v / r;
   c_.aToi(carte, [
-    { titre: 'Coordonnées de l\'accélération', parties: [{ type: 'choix', q: `Dans le repère de Frenet, les coordonnées du vecteur accélération ${V('a')} d'un point en mouvement circulaire de rayon r sont :`, colonne: true, melanger: false,
+    { titre: 'Coordonnées de l\'accélération', parties: [{ type: 'choix', q: `Dans le repère de Frenet, les coordonnées du vecteur accélération ${V('a')} d'un point en mouvement circulaire de rayon r sont :`, colonne: true, 
         options: [o('ok', `a<sub>t</sub> = ${fr('dv', 'dt')} et a<sub>n</sub> = ${fr('v<sup>2</sup>', 'r')}`), o('dn', `a<sub>t</sub> = ${fr('dv<sub>t</sub>', 'dt')} et a<sub>n</sub> = ${fr('dv<sub>n</sub>', 'dt')}`), o('inv', `a<sub>t</sub> = ${fr('v<sup>2</sup>', 'r')} et a<sub>n</sub> = ${fr('dv', 'dt')}`)], bonne: 'ok',
         indices: { dn: `Le repère de Frenet tourne avec le point : on ne dérive pas les coordonnées une à une. a<sub>n</sub> = ${fr('v<sup>2</sup>', 'r')}.`, inv: `C'est la partie normale (vers le centre) qui vaut ${fr('v<sup>2</sup>', 'r')}.` },
         solution: `<p>${V('a')} = ${fr('dv', 'dt')} ${UT} + ${fr('v<sup>2</sup>', 'r')} ${UN}.</p>` }] },
@@ -141,7 +141,7 @@ function etape3(c_) {
       <p>C'est le raisonnement qu'on fera pour un satellite.</p>`)}`);
   c_.aToi(carte, [
     { titre: `Tracer ${V('v')} et ${V('a')}`, parties: [partieTrace()] },
-    { titre: 'Accélération nulle ?', parties: [{ type: 'choix', q: 'Un point décrit un cercle à vitesse de valeur constante. Son accélération :', colonne: true, melanger: false,
+    { titre: 'Accélération nulle ?', parties: [{ type: 'choix', q: 'Un point décrit un cercle à vitesse de valeur constante. Son accélération :', colonne: true, 
         options: [o('ok', 'n\'est pas nulle : elle est dirigée vers le centre'), o('nul', 'est nulle, car la vitesse est constante'), o('tan', 'est tangente à la trajectoire')], bonne: 'ok',
         indices: { nul: `La <b>valeur</b> de la vitesse est constante, mais sa <b>direction</b> change : a<sub>n</sub> = ${fr('v<sup>2</sup>', 'r')} n'est pas nulle.`, tan: `a<sub>t</sub> = ${fr('dv', 'dt')} = 0 : il ne reste que la partie normale.` },
         solution: `<p>${V('a')} = ${fr('v<sup>2</sup>', 'r')} ${UN} : l'accélération est centripète, de valeur constante non nulle.</p>` }] },
