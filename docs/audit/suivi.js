@@ -107,7 +107,8 @@ window.SUIVI = {
    "dossier": "diffraction-interferences",
    "titre": "Diffraction et interférences",
    "groupe": "Terminale spécialité",
-   "etape": "a-auditer"
+   "etape": "audit-en-cours",
+   "prefixe": "DI"
   },
   {
    "dossier": "circuit-rc",
