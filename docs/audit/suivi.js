@@ -17,10 +17,10 @@ window.SUIVI = {
    "dossier": "champ-uniforme",
    "titre": "Mouvement dans un champ uniforme",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "CU",
-   "note": "Premier tour : 19 validées, 0 à modifier, 0 refusées",
-   "depart": "003ee7a"
+   "depart": "003ee7a",
+   "note": "19 modifications appliquées"
   },
   {
    "dossier": "energie-travail",

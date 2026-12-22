@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "champ-uniforme",
  "titre": "Audit : mouvement dans un champ uniforme",
  "date": "22/12/2026, branche TSpe",
- "resume": "<p><b>L'application est solide : aucune page en erreur et une physique juste dans l'ensemble. 19 propositions.</b></p><p>Les plus urgentes : des réponses justes refusées à cause d'arrondis, une bonne réponse presque toujours placée en premier, et quelques valeurs fausses dans un exemple, une correction et un simulateur.</p>",
+ "resume": "<p><b>19 modifications réalisées sur 19.</b> Chaque modification a son propre commit : on peut en annuler une sans toucher aux autres, ou presque (les plus anciennes peuvent demander une retouche).</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p><p>Non testé : Safari sur iPhone, un vrai lecteur d'écran, le glisser au doigt et le lien vers la vidéo du CEA.</p>",
  "verifie": [
   "Lecture complète du code propre à l'application : 5 modules de cours, fiches, séries, 18 exercices, 3 simulateurs, repère interactif.",
   "27 pages ouvertes à 1280 px et 390 px : aucune erreur, aucun débordement, cours entièrement dépliés.",
@@ -23,11 +23,12 @@ window.AUDIT = {
    "prop": "Choisir des valeurs qui tombent juste (t<sub>S</sub> = 2,0 ; 1,5 ; 2,5 × 10<sup>−9</sup> s), et accepter aussi le résultat obtenu avec la valeur arrondie affichée. Même règle pour la vitesse de sortie (module 5), où la correction affichée ne redonne pas toujours son résultat.",
    "ou": "modules/module_4d_cours.html, module_4_questions.html, module_5a_cours.html, module_5_questions.html",
    "page": "modules/module_4d_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "f469804",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. Le résultat obtenu avec la valeur arrondie affichée est accepté aussi, y compris pour la vitesse de sortie du module 5."
   },
   {
    "id": "CU-02",
@@ -39,11 +40,12 @@ window.AUDIT = {
    "prop": "Mélanger les choix, sauf quand l'ordre a un sens (haut / bas, oui / non). Pour ceux-là, varier la position de la bonne réponse.",
    "ou": "modules/exercices.js (fabrique « choix »), séries 3 à 5, cours 3a à 5b",
    "page": "modules/module_6.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "f58630e",
+   "avant": "captures/02.jpg",
+   "apres": "captures/02-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. Les choix qui ont un ordre (haut / bas, oui / non) restent en place, avec une bonne réponse qui varie."
   },
   {
    "id": "CU-03",
@@ -55,11 +57,12 @@ window.AUDIT = {
    "prop": "Reprendre ces calculs avec une valeur intermédiaire suffisamment précise, et écrire la même valeur partout.",
    "ou": "modules/module_3d_cours.html (exemple 2), modules/exercices.js (ex. 12)",
    "page": "modules/module_3d_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "cfd4370",
+   "avant": "captures/03.jpg",
+   "apres": "captures/03-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. Quatre chiffres gardés dans les calculs intermédiaires de l'exemple 2 du cours 3d ; exercice 12 repris de la même façon."
   },
   {
    "id": "CU-04",
@@ -71,11 +74,12 @@ window.AUDIT = {
    "prop": "Un diagnostic par erreur : sin et cos échangés, signe oublié sur x, signe oublié sur y, coordonnées inversées. Surligner sur la figure le côté du triangle ou le sens de l'axe concerné.",
    "ou": "modules/coord.js",
    "page": "modules/module_2_questions.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "98fde0c",
+   "avant": "captures/04.jpg",
+   "apres": "captures/04-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. La figure est reprise sous le message, avec le côté du triangle ou l'axe concerné en couleur."
   },
   {
    "id": "CU-05",
@@ -87,11 +91,12 @@ window.AUDIT = {
    "prop": "Ajouter un lien vers le cours correspondant d'« Énergie et travail » à la fin du cours 5a et dans les corrections des exercices 5, 7 et 12.",
    "ou": "modules/module_5a_cours.html, modules/exercices.js",
    "page": "modules/module_5a_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "b4fa243",
+   "avant": "captures/05.jpg",
+   "apres": "captures/05-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. Liens dans le cours 5a et dans les corrections des exercices 5, 7 et 12."
   },
   {
    "id": "CU-06",
@@ -103,11 +108,12 @@ window.AUDIT = {
    "prop": "Afficher chaque donnée avec le nombre de chiffres significatifs voulu, et passer en écriture scientifique quand c'est nécessaire.",
    "ou": "modules/cu.js (cs), séries et « À toi » des modules 2 à 5",
    "page": "modules/module_4_questions.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "cd14604",
+   "avant": "captures/06.jpg",
+   "apres": "captures/06-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. Les grandes valeurs passent en écriture scientifique quand il le faut."
   },
   {
    "id": "CU-07",
@@ -119,11 +125,12 @@ window.AUDIT = {
    "prop": "Afficher 0 pour toute valeur négligeable devant v<sub>0</sub> ou h.",
    "ou": "modules/tir.js",
    "page": "modules/module_3_simulation.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "b7ccc73",
+   "avant": "captures/07.jpg",
+   "apres": "captures/07-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée."
   },
   {
    "id": "CU-08",
@@ -135,11 +142,12 @@ window.AUDIT = {
    "prop": "Écrire « au moins 10<sup>9</sup> dans les situations usuelles » et corriger le test des unités (0,0091 au lieu de 9 110).",
    "ou": "modules/deviation.js",
    "page": "modules/module_4_simulation.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "359cb25",
+   "avant": "captures/08.jpg",
+   "apres": "captures/08-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée."
   },
   {
    "id": "CU-09",
@@ -151,11 +159,12 @@ window.AUDIT = {
    "prop": "Partir de réglages qui ne donnent pas la solution, demander une observation (question courte) après « Essayer », ne cocher la page qu'après les défis, et garder les défis réussis dans le navigateur.",
    "ou": "modules/sim.js, tir.js, deviation.js, accelerateur.js",
    "page": "modules/module_5_simulation.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "2c4766b",
+   "avant": "captures/09.jpg",
+   "apres": "captures/09-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. « Essayer » seul ne valide plus aucun défi ; les défis réussis sont gardés, et la page n'est cochée que lorsqu'ils sont tous faits."
   },
   {
    "id": "CU-10",
@@ -167,11 +176,12 @@ window.AUDIT = {
    "prop": "Afficher au-delà de 10 % de c : « À cette vitesse, la mécanique de Newton ne suffit plus : la vitesse réelle est plus faible. »",
    "ou": "modules/accelerateur.js, une phrase dans modules/module_5b_cours.html",
    "page": "modules/module_5_simulation.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "eb3face",
+   "avant": "captures/10.jpg",
+   "apres": "captures/10-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. Message à la sortie, sous le tableau des vitesses, et une phrase dans le cours 5b."
   },
   {
    "id": "CU-11",
@@ -183,11 +193,12 @@ window.AUDIT = {
    "prop": "Réécrire les démonstrations, exemples et corrections avec une étape par ligne (relation, valeurs, résultat), comme dans « Lois de Newton ».",
    "ou": "cours 1, 3a à 5b, fiche 3, corrections des séries 3 à 5, modules/exercices.js",
    "page": "modules/module_4d_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "d256c52",
+   "avant": "captures/11.jpg",
+   "apres": "captures/11-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée dans les cours, la fiche 3, les séries et les 18 exercices."
   },
   {
    "id": "CU-12",
@@ -199,11 +210,12 @@ window.AUDIT = {
    "prop": "Ajouter une question « Pourquoi le mouvement est-il plan ? » et une question « Passe-t-il au-dessus du mur ? » avec valeurs tirées au hasard, à la place des doublons de la proposition suivante.",
    "ou": "modules/module_3_questions.html, un « À toi » du cours 3c",
    "page": "modules/module_3_questions.html",
-   "commit": "",
+   "commit": "0913426",
    "avant": "",
-   "apres": "",
+   "apres": "captures/12-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. « Mouvement plan » dans le cours 3c et la série 3, « Passe-t-il au-dessus du mur ? » dans la série 3."
   },
   {
    "id": "CU-13",
@@ -215,11 +227,12 @@ window.AUDIT = {
    "prop": "Interdire deux tirages identiques, fusionner largeur et indépendance, varier les contextes. Remplacer « Applications » par une question chiffrée (radiothérapie, tube cathodique).",
    "ou": "modules/module_3_questions.html, module_4_questions.html, module_5_questions.html",
    "page": "modules/module_5_questions.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "38fb205",
+   "avant": "captures/13.jpg",
+   "apres": "captures/13-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. Nouvelles questions : signe de la charge d'après la déviation, tension nécessaire pour changer la vitesse de sortie, armature de départ, applications chiffrées (oscilloscope, Louvre, radiothérapie)."
   },
   {
    "id": "CU-14",
@@ -231,11 +244,12 @@ window.AUDIT = {
    "prop": "Afficher les thèmes ratés, avec un lien vers le cours correspondant, comme dans « Lois de Newton ».",
    "ou": "modules/cu.js, thèmes des séries 1 à 5",
    "page": "modules/module_3_questions.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "aedd7a0",
+   "avant": "captures/14.jpg",
+   "apres": "captures/14-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée dans les cinq séries."
   },
   {
    "id": "CU-15",
@@ -247,11 +261,12 @@ window.AUDIT = {
    "prop": "Garder les questions déjà faites et proposer « Reprendre à la question 5 ». Couper l'exercice 8 en deux parties, avec un bilan intermédiaire.",
    "ou": "modules/module_6.html, modules/exercices.js",
    "page": "modules/module_6.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "f360d8a",
+   "avant": "captures/15.jpg",
+   "apres": "captures/15-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. Les questions déjà faites restent consultables, repliées. Les points déjà obtenus sont conservés à la reprise. La page des exercices est maintenant un fichier commun (assets/exercices-feuille.js), prêt pour « Énergie et travail » et « Satellites et planètes »."
   },
   {
    "id": "CU-16",
@@ -263,11 +278,12 @@ window.AUDIT = {
    "prop": "Ajouter « Le poids est négligé » aux énoncés des exercices 12 et 13.",
    "ou": "modules/exercices.js",
    "page": "modules/module_6.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "c4f3d12",
+   "avant": "captures/16.jpg",
+   "apres": "captures/16-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée."
   },
   {
    "id": "CU-17",
@@ -279,11 +295,12 @@ window.AUDIT = {
    "prop": "Écrire t<sup>2</sup>, t + C et −t.",
    "ou": "modules/module_1_cours.html, module_1_questions.html",
    "page": "modules/module_1_questions.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "e1fe9b3",
+   "avant": "captures/17.jpg",
+   "apres": "captures/17-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. Contrôle sur 25 tirages de la série et du cours : plus aucune écriture de ce type."
   },
   {
    "id": "CU-18",
@@ -295,11 +312,12 @@ window.AUDIT = {
    "prop": "Passer l'outil de correction du dépôt sur toute l'application, mettre une espace insécable dans les nombres (fonction fmt), puis contrôler les pages affichées.",
    "ou": "toute l'application",
    "page": "modules/module_3a_cours.html",
-   "commit": "",
+   "commit": "9032631",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. Pas de capture : le changement ne se voit qu'en bout de ligne. Le contrôle automatique ne trouve plus aucune espace manquante."
   },
   {
    "id": "CU-19",
@@ -311,11 +329,13 @@ window.AUDIT = {
    "prop": "Porter les légendes à 12 px au moins et décaler l'étiquette de U.",
    "ou": "modules/module_5b_cours.html, modules/deviation.js",
    "page": "modules/module_5b_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "ff7c589",
+   "avant": "captures/19.jpg",
+   "apres": "captures/19-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée, avec aussi le graphique de l'accélérateur (« attendue » chevauchait « v »)."
   }
- ]
+ ],
+ "phase": "resultat"
 };

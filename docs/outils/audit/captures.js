@@ -25,7 +25,7 @@ const sortie = path.join(racine, 'docs/audit', dossier, 'captures');
       const el = await s.faire(p, version);
       if (el) {
         // le bandeau du sommaire, fixé en haut sur téléphone, masquerait la capture
-        await p.addStyleTag({ content: '.som-bandeau{display:none!important}' });
+        await p.addStyleTag({ content: '.som-bandeau,.som-barre{display:none!important}' });
         await p.waitForTimeout(400);
         await el.screenshot({ path: path.join(sortie, s.n + (version === 'avant' ? '' : '-apres') + '.jpg'), type: 'jpeg', quality: 72 });
       }

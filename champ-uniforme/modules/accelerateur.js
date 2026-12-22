@@ -203,7 +203,7 @@
       const X = t => mg + t / T * (W - mg - 8), Y = v => 10 + (vmax - v) / (vmax - vmin) * (H - 34);
       let d = `<line x1="${mg}" y1="${Y(0)}" x2="${W - 4}" y2="${Y(0)}" stroke="${ENCRE}" stroke-width="1.2"/><line x1="${mg}" y1="${Y(vmin)}" x2="${mg}" y2="4" stroke="${ENCRE}" stroke-width="1.2"/>`;
       for (let n = 1; n <= st.N; n++) d += `<line x1="${mg}" y1="${Y(vTh(n))}" x2="${W - 4}" y2="${Y(vTh(n))}" stroke="${COUL.grille}" stroke-dasharray="3 3"/>`;
-      d += txt(mg + 4, Y(vN) - 4, `attendue : ${sciTxt(vN)} m·s⁻¹`, { t: 12 });
+      d += txt(mg + 4, Y(vN) - 4, `attendue : ${sciTxt(vN)} m·s⁻¹`, { t: 12 });
       d += txt(W - 4, Y(0) + 14, 't', { t: 12, a: 'end', g: 700, c: ENCRE }) + txt(mg - 7, 14, 'v', { t: 12, a: 'end', g: 700, c: ENCRE });
       d += `<path d="${h.map((p, i) => `${i ? 'L' : 'M'}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join('')}" fill="none" stroke="${COUL.traj}" stroke-width="2.2"/>`;
       sv.innerHTML = d;
