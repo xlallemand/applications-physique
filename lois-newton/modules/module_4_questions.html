@@ -34,11 +34,11 @@ const MS2 = 'm·s<sup>−2</sup>', MS = 'm·s<sup>−1</sup>';
 const rad = d => d * Math.PI / 180;
 const Maj = t => t[0].toUpperCase() + t.slice(1);
 
-// a à partir des forces : [système, m (kg), F (N), f (N)]
-const POUSSEES = [['une caisse', 25, 100, 40], ['un traîneau', 40, 90, 30], ['un palet', 0.20, 1.5, 0.30], ['une barque', 150, 400, 250], ['un chariot', 8.0, 30, 6.0]];
+// a à partir des forces : [système, m (kg), F (N), f (N)] (accord du participe : une… → tirée)
+const POUSSEES = [['une caisse', 25, 100, 40], ['un traîneau', 40, 90, 30], ['un palet', 0.20, 1.5, 0.30], ['une malle', 150, 400, 250], ['un chariot', 8.0, 30, 6.0]];
 function forcesA() {
   const d = hasard(POUSSEES), S = d[2] - d[3], a = S / d[1];
-  return { theme: 'Accélération connaissant les forces', enonce: `<p>${Maj(d[0])} de masse ${fmt(d[1])} kg est tiré horizontalement par une force F = ${fmt(d[2])} N ; les frottements valent f = ${fmt(d[3])} N ; le poids et la réaction normale se compensent (référentiel terrestre supposé galiléen).</p>`,
+  return { theme: 'Accélération connaissant les forces', enonce: `<p>${Maj(d[0])} de masse ${fmt(d[1])} kg est ${d[0].startsWith('une ') ? 'tirée' : 'tiré'} horizontalement par une force F = ${fmt(d[2])} N ; les frottements valent f = ${fmt(d[3])} N ; le poids et la réaction normale se compensent (référentiel terrestre supposé galiléen).</p>`,
     parties: [fq.nombre('a) Valeur de la résultante des forces :', 'Σ F<sub>ext</sub> =', S, 'N', { signe: false, rel: .005, diag: x => (Math.abs(x - d[2] - d[3]) < 1e-9 ? 'Les frottements s\'opposent au mouvement : on soustrait.' : 'Σ F<sub>ext</sub> = F − f.'), solution: `<p>Σ F<sub>ext</sub> = F − f = ${fmt(d[2])} − ${fmt(d[3])} = ${fmt(S)} N</p>` }),
       fq.nombre('b) Valeur de l\'accélération :', 'a =', a, MS2, { signe: false, rel: .01, calc: true, diag: x => (Math.abs(x - d[2] / d[1]) < 1e-9 ? 'Utilise la résultante, pas seulement F.' : Math.abs(x - S * d[1]) < 1e-6 ? 'a = Σ F / m : on divise.' : 'D\'après la deuxième loi de Newton, a = Σ F<sub>ext</sub> / m.'),
         solution: `<p>Dans le référentiel terrestre supposé galiléen, d'après la deuxième loi de Newton : a = Σ F<sub>ext</sub> / m = ${fmt(S)} / ${fmt(d[1])} = ${fmt(a)} ${MS2}</p>` })] };
