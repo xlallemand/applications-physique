@@ -7,6 +7,7 @@
 
    NOMBRES ET QUESTIONS
    CU.fmt, CU.cs, CU.sci, CU.lire, CU.proche  écriture et lecture des nombres (virgule)
+   CU.poly(a, b, c)                           a t² + b t + c bien écrit (ni 1t², ni + −3, ni terme nul)
    CU.don(v, n)                                donnée d'énoncé avec n chiffres significatifs (2 par défaut) : 5,0
    CU.arr(v, n)                                valeur arrondie à n chiffres significatifs (2 par défaut)
    CU.relArr(v, approche, rel)                 tolérance qui accepte le calcul fait avec les valeurs arrondies
@@ -72,6 +73,12 @@
     }
     let s = (Math.abs(v) < Math.pow(10, -dec) / 2 ? 0 : v).toFixed(dec);
     return s.replace('-', MOINS).replace('.', ',');
+  }
+  // écrit a t² + b t + c sans termes nuls ni coefficients 1 : t² − 3t + 5 (et non 1t² + −3t + 5)
+  function poly(a, b, c) {
+    const t = [[a, 't<sup>2</sup>'], [b, 't'], [c, '']].filter(x => x[0]);
+    if (!t.length) return '0';
+    return t.map(([k, p], i) => (k < 0 ? (i ? ' − ' : '−') : (i ? ' + ' : '')) + (Math.abs(k) === 1 && p ? '' : fmt(Math.abs(k))) + p).join('');
   }
   // n chiffres significatifs, zéros finaux gardés : 4,70 ; −0,107
   function cs(v, n) {
@@ -915,7 +922,7 @@
   const accueil = zone => window.SOM.accueil(zone);
 
   window.CU = Object.assign(window.CU || {}, {
-    MOINS, fmt, cs, sci, don, arr, relArr, lire, proche, fr, unite, o, fq, el, secouer, melanger, hasard, entre, champ, PARTIES, boutonValider, CALC,
+    MOINS, fmt, poly, cs, sci, don, arr, relArr, lire, proche, fr, unite, o, fq, el, secouer, melanger, hasard, entre, champ, PARTIES, boutonValider, CALC,
     question, serie, confettis, fig, monter, outil, cap,
     V, NUL, col, sys, rac, demo, newton, integ, ci, figCI, lienEnergie, etapeM, trad, aide6, MS, MS2, VM, E_CH, M_P, M_E,
     ENCRE, ENCRE2, ENCRE3, COUL, fl, nom, txt, svg, figTir, condo, courbes, partieConstante,
