@@ -84,7 +84,8 @@ window.SUIVI = {
    "dossier": "titrages",
    "titre": "Titrages",
    "groupe": "Terminale spécialité",
-   "etape": "a-auditer"
+   "etape": "audit-en-cours",
+   "prefixe": "TI"
   },
   {
    "dossier": "force-acides-bases",
