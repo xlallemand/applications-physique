@@ -163,8 +163,9 @@ window.SUIVI = {
    "dossier": "mecanique-fluides",
    "titre": "Mouvements d'un fluide",
    "groupe": "Terminale spécialité",
-   "etape": "audit-en-cours",
-   "prefixe": "MF"
+   "etape": "choix",
+   "prefixe": "MF",
+   "note": "7 propositions"
   },
   {
    "dossier": "synthese-organique",

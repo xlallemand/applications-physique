@@ -1,0 +1,115 @@
+// Audit de mecanique-fluides : constats et propositions (format : docs/audit/audit.js)
+window.AUDIT = {
+ "dossier": "mecanique-fluides",
+ "titre": "Audit : mécanique des fluides",
+ "date": "22/12/2026, branche TSpe",
+ "resume": "<p>Application juste et complète : Archimède, débit, Bernoulli, Venturi et ses applications, avec toutes les erreurs expliquées. Le vrai défaut : la bonne réponse est la première dans 47 questions sur 49.</p><p><b>7 propositions</b> (MF-01 à MF-07). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "verifie": [
+  "Lecture du texte affiché par les 9 cours, les 3 séries, les 6 exercices et les 3 fiches, réponses et corrections comprises.",
+  "18 pages ouvertes à 1280 px et 390 px : aucune erreur JavaScript, aucun débordement de la page.",
+  "Valeurs recalculées, sens des forces et relation de Bernoulli vérifiés dans les 6 exercices.",
+  "Séries tirées des centaines de fois, la réponse affichée saisie telle quelle.",
+  "Rechargement d'une page au milieu d'un exercice.",
+  "Simulateur ouvert à 390 px, défis non joués. Non testé : démonstration animée et éditeur d'équation au doigt, Safari sur iPhone."
+ ],
+ "props": [
+  {
+   "id": "MF-01",
+   "t": "La bonne réponse est presque toujours la première",
+   "type": "Pédagogie",
+   "prio": "haute",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "Ordre des choix fixe partout : bonne réponse en tête 16 fois sur 17 dans les cours, 15 sur 16 dans les séries, 16 sur 16 dans les exercices. Un élève réussit sans lire.",
+   "prop": "Mélanger les choix à chaque ouverture.",
+   "ou": "cours, séries, exercices.js",
+   "page": "modules/module_4.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "MF-02",
+   "t": "Arrondis corrects refusés dans les séries",
+   "type": "Erreur",
+   "prio": "haute",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "La réponse affichée par la correction est comptée fausse si on la saisit : pression « 1,3 × 10<sup>5</sup> Pa » (valeur 125 000), débit « 1,3 × 10<sup>−3</sup> m³·s<sup>−1</sup> » (0,00125), portance « 1,3 × 10<sup>4</sup> N » (12 600).",
+   "prop": "Accepter tout arrondi correct à 2 chiffres significatifs, en plus de la tolérance actuelle.",
+   "ou": "séries 1, 2 et 3",
+   "page": "modules/module_2_questions.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "MF-03",
+   "t": "Exercice en cours perdu au rechargement",
+   "type": "Pédagogie",
+   "prio": "moyenne",
+   "cout": "moyen (50 000 à 100 000 tokens)",
+   "constat": "Recharger la page ramène à la liste et tout est à refaire. « La couronne du roi Hiéron » compte 11 questions, « La montgolfière » 7.",
+   "prop": "Garder les questions déjà faites dans le navigateur et proposer « Reprendre à la question n ».",
+   "ou": "modules/module_4.html",
+   "page": "modules/module_4.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "MF-04",
+   "t": "Chiffres significatifs des données et des résultats",
+   "type": "Erreur",
+   "prio": "basse",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "Données à 1 chiffre pour un résultat à 2 ou 3 : « 4 × 10<sup>5</sup> Pa », « 0,04 m² », « 2 L ». L'inverse aussi : « ≈ 7 m·s<sup>−1</sup> » et « ≈ 0,05 m » alors que 2 chiffres sont demandés. Couronne : V₂ − V₁ = 8 mL par différence d'arrondis, 8,7 mL en réalité.",
+   "prop": "Écrire 4,0 × 10<sup>5</sup> Pa ; 0,040 m² ; 2,0 L ; 7,0 m·s<sup>−1</sup> ; 0,050 m ; et 9 mL pour la couronne.",
+   "ou": "cours 1a, 1b, 2c, 2d, séries, exercices.js",
+   "page": "modules/module_2c_cours.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "MF-05",
+   "t": "Fautes dans les énoncés",
+   "type": "Présentation",
+   "prio": "basse",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "« Un bloc du chêne sec est maintenu au fond d'un récipient de l'huile », « une bûche de chêne […] totalement immergé », « En déduis la masse totale », « En déduis l'expression de la pression ».",
+   "prop": "« Un bloc de chêne sec », « un récipient d'huile », « immergée », « Déduis-en ».",
+   "ou": "module_1_questions.html, module_1c_cours.html, exercices.js",
+   "page": "modules/module_1_questions.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "MF-06",
+   "t": "Tableaux des fiches et encadrés à faire défiler",
+   "type": "Présentation",
+   "prio": "basse",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "À 390 px, le tableau du peuplier (fiche 1) fait 555 px pour 328 et celui des énergies volumiques (cours 2b) 409 pour 296 : la valeur est hors de l'écran.",
+   "prop": "Laisser le texte des cellules passer à la ligne.",
+   "ou": "fiche_1.html, module_2b_cours.html",
+   "page": "modules/fiche_1.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "MF-07",
+   "t": "Espaces insécables",
+   "type": "Présentation",
+   "prio": "basse",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "124 espaces manquantes à l'affichage autour de = et /, surtout aux cours 3a et 3b.",
+   "prop": "Correction automatique des fichiers.",
+   "ou": "module_3a_cours.html, module_3b_cours.html, venturi.js",
+   "page": "modules/module_3a_cours.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  }
+ ]
+};
