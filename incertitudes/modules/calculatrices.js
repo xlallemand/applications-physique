@@ -331,11 +331,16 @@
      CHOIX DU MODÈLE, GARDÉ D'UNE PAGE À L'AUTRE
      ============================================================ */
   const CLE = 'incertitudes-calculatrice';
+  let choisie = null;   // si le navigateur interdit le stockage : gardée le temps de la page
   function maCalculatrice() {
-    try { const id = JSON.parse(localStorage.getItem(CLE)); return MODELES.find(m => m.id === id) || null; } catch (e) { return null; }
+    let id = null;
+    try { id = JSON.parse(localStorage.getItem(CLE)); } catch (e) { /* stockage indisponible */ }
+    return MODELES.find(m => m.id === (id || choisie)) || null;
   }
+  const gardee = () => { try { return JSON.parse(localStorage.getItem(CLE)) != null; } catch (e) { return false; } };
   const suivis = new Set();
   function choisirCalculatrice(id) {
+    choisie = id;
     try { localStorage.setItem(CLE, JSON.stringify(id)); } catch (e) { /* stockage indisponible */ }
     suivis.forEach(f => f());
   }
@@ -470,7 +475,7 @@
       const m = maCalculatrice();
       if (o.surModele) o.surModele(m);
       if (!m || etat.choix) { choix(); return; }
-      zone.innerHTML = `<div class="inc-cal-tete">${silhouette(m.dessin)}<p><b>${m.nom}</b><small>${m.detail}</small></p><button type="button" class="btn-small" data-change>Changer</button></div>
+      zone.innerHTML = `<div class="inc-cal-tete">${silhouette(m.dessin)}<p><b>${m.nom}</b><small>${m.detail}</small>${gardee() ? '<small class="inc-cal-memo">Gardée en mémoire sur cet appareil.</small>' : ''}</p><button type="button" class="btn-small" data-change>Changer</button></div>
         <div class="inc-cal-onglets" role="tablist"><button type="button" role="tab" data-t="mode" aria-selected="${etat.onglet === 'mode'}">Mode d'emploi</button><button type="button" role="tab" data-t="souci" aria-selected="${etat.onglet === 'souci'}">Un souci ?</button></div><div data-z></div>`;
       zone.querySelector('[data-change]').onclick = () => { etat.choix = true; rendre(); };
       zone.querySelectorAll('[data-t]').forEach(b => { b.onclick = () => { etat.onglet = b.dataset.t; rendre(); }; });

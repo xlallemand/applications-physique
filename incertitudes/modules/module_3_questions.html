@@ -21,12 +21,18 @@
 <script>
 /* ============================================================
    Série du module 3 : 10 questions.
-   1. quelle formule utiliser   2-3. formule fournie   4. graduation / √3   5. lire une graduation puis écrire le résultat
+   1. reconnaître type A et type B   2. quelle formule utiliser   3. formule fournie   4. graduation / √3   5. lire une graduation puis écrire le résultat
    6. incertitude relative composée   7. u(G) à partir de l'incertitude relative   8. compléter le programme
    9. exploiter ce qu'il affiche   10. comprendre Monte-Carlo
    ============================================================ */
 const { o, fq, fr, rac, carre, demo, fmt, cs, hasard, melanger, proche, TYPE_B, COMPOSEES, incert, valeurs, uComposee, relatives, codeHtml, partieProgramme, ecrireU, ecrireX, decimales } = INC;
-const un = x => x;
+function typeAB() {
+  return { theme: 'Type A ou type B', parties: [{ type: 'grille', q: 'Quel type d\'évaluation de l\'incertitude-type faut-il faire ?', options: [o('a', 'type A'), o('b', 'type B')], lignes: melanger([
+    { id: 1, label: '12 groupes mesurent la même distance focale.', bonne: 'a', indice: 'Plusieurs mesures de la même grandeur : on peut faire des statistiques.' },
+    { id: 2, label: 'On pèse une seule fois un solide.', bonne: 'b', indice: 'Avec une seule mesure, pas de statistiques possibles.' },
+    { id: 3, label: 'On chronomètre 10 fois la même chute.', bonne: 'a', indice: 'Plusieurs mesures de la même grandeur : on peut faire des statistiques.' },
+    { id: 4, label: 'On prélève une fois 10,0 mL à la pipette jaugée.', bonne: 'b', indice: 'Une seule mesure : on utilise la tolérance de la pipette.' }]).slice(0, 3), solution: '<p>Type A : beaucoup de mesures de la même grandeur, traitées par statistiques. Type B : une seule mesure.</p>' }] };
+}
 function quelle() {
   const S = hasard(TYPE_B.filter(a => !a.fournie));
   return { theme: 'Choisir la formule', enonce: `<p>On fait une seule mesure avec ${S.nom}. L'énoncé ne donne aucune formule d'incertitude.</p>`, parties: [fq.choix(`Que vaut u(${S.gr}) ?`, [o('3', fr('graduation', rac('3'))), o('6', fr('graduation', rac('6'))), o('n', fr('σ<sub>n−1</sub>', rac('n'))), o('2', fr('graduation', '2'))], '3', { indices: { 6: 'Cette formule (règle, deux lectures) serait fournie. Celle à connaître est avec √3.', n: 'C\'est le type A : il faudrait plusieurs mesures.', 2: 'La formule à connaître est avec √3.' }, solution: `<p>u(${S.gr}) = ${fr('graduation', rac('3'))}, la seule formule à connaître.</p>` })] };
@@ -92,7 +98,7 @@ function comprendre() {
     fq.choix('Tu relances la même simulation. Que constates-tu ?', [o('p', 'Des résultats très légèrement différents'), o('i', 'Exactement les mêmes chiffres'), o('d', 'Des résultats sans rapport')], 'p', { colonne: true, indices: { i: 'Les tirages sont faits au hasard : les derniers chiffres changent.', d: 'Avec un très grand nombre de tirages, la moyenne et l\'écart-type changent très peu.' }, solution: '<p>Les tirages changent, mais ils sont si nombreux que la moyenne et l\'écart-type varient très peu.</p>' })])] };
 }
 INC.serie({ app: document.getElementById('app'), badge: 'MODULE 3 · QUESTIONS', titre: 'Type B et grandeur calculée', intro: '<p class="er-contexte">Garde ta calculatrice à portée de main.</p>',
-  questions: () => { F = melanger(TYPE_B.filter(a => a.fournie)); G = melanger(TYPE_B.filter(a => !a.fournie)); tirerR(); return [quelle(), fournie(0), fournie(1), graduation(), graduation2(), composee(), versU(), programmeQ(), exploiter(), comprendre()]; },
+  questions: () => { F = melanger(TYPE_B.filter(a => a.fournie)); G = melanger(TYPE_B.filter(a => !a.fournie)); tirerR(); return [typeAB(), quelle(), fournie(0), graduation(), graduation2(), composee(), versU(), programmeQ(), exploiter(), comprendre()]; },
   revoir: { href: 'module_3a_cours.html', label: 'Revoir le cours' }, suite: { href: 'module_4a_cours.html', label: 'Module 4 : exploiter un résultat →' } });
 INC.menu('module_3_questions');
 </script>

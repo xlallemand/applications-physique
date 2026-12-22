@@ -46,7 +46,7 @@ function graphique() {
   const Q = melanger([{ x: 12.2, u: .15, nom: 'A' }, { x: 12.9, u: .3, nom: 'B' }, { x: 13.05, u: .1, nom: 'C' }]).map((l, i) => Object.assign(l, { nom: 'ABC'[i] }));
   const bon = Q.find(l => l.u === .3).nom;   // z : 2 (non), 1,33 et 5 avec la référence 12,5
   Q.find(l => l.u === .15).x = 12.1;
-  return { theme: 'Lire un graphique', enonce: `<p>Trois groupes mesurent le même volume V. Chaque barre va de V − 2 u(V) à V + 2 u(V).</p>`, figure: z => { z.innerHTML = figIntervalle({ k: 2, ref: 12.5, nom: 'V', unite: 'mL', min: 11.6, max: 13.6, pas: .2, dec: 1, lignes: Q.map(l => ({ x: l.x, u: l.u, nom: 'groupe ' + l.nom })) }); },
+  return { theme: 'Lire un graphique', enonce: `<p>Trois groupes mesurent le même volume V. Chaque barre va de V − 2 u(V) à V + 2 u(V).</p>`, figure: z => { z.innerHTML = figIntervalle({ k: 2, ref: 12.5, nom: 'V', unite: 'mL', min: 11.6, max: 13.8, pas: .2, dec: 1, lignes: Q.map(l => ({ x: l.x, u: l.u, nom: 'groupe ' + l.nom })) }); },
     parties: [fq.choix('Quel groupe a un résultat compatible avec la valeur de référence (z ≤ 2) ?', [o('A', 'A'), o('B', 'B'), o('C', 'C')], bon, { melanger: false, indice: 'z ≤ 2 veut dire que la valeur de référence est à l\'intérieur de la barre ± 2 u.', solution: `<p>La valeur de référence n'est à l'intérieur que de la barre du groupe ${bon}.</p>` })] };
 }
 function varie() {

@@ -1,6 +1,6 @@
 /* ============================================================
    Cadre des pages sur un écran de l'application « Incertitudes de mesure » (simulateur de
-   Monte-Carlo), repris de electrolyse/modules/sim.js (modèle : atome-ions/, cadreSim et defis).
+   Monte-Carlo), repris de electrolyse/modules/sim.js (modèle : atome-ions/, cadreSim).
    INC.cadre(zone, cfg) → { $, zone, onglet, message, fig, tel(), courant() }
      cfg = { badge, titre, cls (classe ajoutée), bande (HTML au-dessus de la figure), bas (HTML sous la figure),
              onglets: [{ id, nom, sections: [ids], sectionsOrdi, tel (onglet du téléphone seulement),
@@ -8,10 +8,6 @@
              sections: [{ id, html }], surOnglet(id) }
      Ordinateur : figure à gauche, panneau à onglets à droite (≈ 330 px).
      Téléphone (< 900 px) : figure en haut, panneau à onglets dessous, dans l'écran.
-   INC.defis(zone, liste, opts) → { verifier(etat), faits, tousFaits() }
-     liste = [{ t (texte), ok(etat), preparer() }] ; cochés tout seuls, dans n'importe quel ordre ;
-     opts.surReussite([i]), opts.bilan (HTML affiché quand tout est réussi),
-     opts.apres(i, zoneTexte) : appelé après l'affichage du texte du défi i (champ de réponse…).
    INC.reglage(o) → HTML d'un curseur : o = { id, nom, min, max, pas, val, aff(v) }
    INC.lierReglages(zone, defs, rappel) → { lire(), mettre(id, val) } : defs = { id: { aff(v) } },
      rappel(valeurs) à chaque mouvement d'un curseur
@@ -79,47 +75,6 @@
     return { $, zone, onglet, message, fig: $('fig'), tel: () => mq.matches, courant: () => courant };
   }
 
-  /* ---------- Défis « À essayer » ---------- */
-  function defis(zone, liste, opts) {
-    opts = opts || {};
-    zone.innerHTML = `<div class="inc-defis-puces" role="tablist" aria-label="Défis">${liste.map((d, i) => `<button type="button" role="tab" class="inc-puce" data-p="${i}" aria-selected="false" aria-label="Défi ${i + 1}">${i + 1}</button>`).join('')}</div>
-      <div class="inc-defi-t" data-a="defiTexte"></div><div class="inc-defis-bilan" data-a="bilanDefis" aria-live="polite"></div>`;
-    const faits = liste.map(() => false), puces = Array.from(zone.querySelectorAll('.inc-puce'));
-    let choisi = 0, marque = false;
-    function choisir(i) {
-      choisi = i;
-      puces.forEach((p, k) => p.setAttribute('aria-selected', k === i ? 'true' : 'false'));
-      const d = liste[i];
-      zone.querySelector('[data-a="defiTexte"]').innerHTML = `<p>${faits[i] ? '<b class="inc-ok">✓ Réussi :</b> ' : ''}${d.t}</p>${!faits[i] && d.preparer ? '<button type="button" class="btn-small inc-essayer" data-go>Essayer</button>' : ''}`;
-      const go = zone.querySelector('[data-go]');
-      if (go) go.onclick = () => d.preparer();
-      if (opts.apres) opts.apres(i, zone.querySelector('[data-a="defiTexte"]'));
-    }
-    puces.forEach((p, i) => { p.onclick = () => choisir(i); });
-    choisir(0);
-    function verifier(etat) {
-      const nouveaux = [];
-      liste.forEach((d, i) => {
-        if (!faits[i] && d.ok(etat)) { faits[i] = true; nouveaux.push(i); }
-        puces[i].classList.toggle('fait', faits[i]);
-        puces[i].setAttribute('aria-label', `Défi ${i + 1}${faits[i] ? ', réussi' : ''}`);
-      });
-      // des défis réussis (parfois plusieurs à la fois) : le suivant pas encore fait est montré
-      if (nouveaux.length) {
-        const der = nouveaux[nouveaux.length - 1], suivant = faits.findIndex((f, i) => !f && i > der);
-        choisir(suivant >= 0 ? suivant : faits.indexOf(false) >= 0 ? faits.indexOf(false) : der);
-        if (opts.surReussite) opts.surReussite(nouveaux);
-      }
-      // sinon rien n'est reconstruit : la vérification tourne en continu et recréer les boutons
-      // (Essayer, réponses du défi 4) entre l'appui et le relâchement ferait perdre le clic
-      if (faits.every(Boolean)) {
-        zone.querySelector('[data-a="bilanDefis"]').innerHTML = opts.bilan ? `<div class="callout-success inc-sim-msg-in">${opts.bilan}</div>` : '';
-        if (!marque) { marque = true; window.SOM.marquer({ fait: true }); }
-      }
-    }
-    return { verifier, faits, tousFaits: () => faits.every(Boolean), choisi: () => choisi };
-  }
-
   /* ---------- Curseur de réglage (étiquette, valeur affichée, input range) ---------- */
   function reglage(o) {
     return `<label class="inc-reglage"><span class="inc-reglage-l"><span>${o.nom}</span><b data-v="${o.id}"></b></span>
@@ -180,5 +135,5 @@
   const reduit = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const couleur = nom => getComputedStyle(document.documentElement).getPropertyValue(nom).trim() || '#16181d';
 
-  Object.assign(INC, { cadre, defis, reglage, lierReglages, el2, glisser, repeter, reduit, couleur });
+  Object.assign(INC, { cadre, reglage, lierReglages, el2, glisser, repeter, reduit, couleur });
 })();

@@ -21,18 +21,14 @@
 <script>
 /* ============================================================
    Série du module 2 : 10 questions.
-   1. reconnaître le type A      2. quel écart-type lire (écran de SA calculatrice)   3. que vérifier : n
+   1. rôle de l'écart-type      2. quel écart-type lire (écran de SA calculatrice)   3. que vérifier : n
    4. série : moyenne            5. même série : écart-type       6. même série : u     7. écrire ce résultat
    8. u à partir de σ et n       9. effet du nombre de mesures   10. un résultat bizarre : trouver la cause
    ============================================================ */
 const { o, fq, fr, rac, demo, fmt, cs, hasard, melanger, entre, SIG, tirerSerie, ecrireSerie, partiesSerie, SERIES_A, diagSerie, proche } = INC;
 
-function typeA() {
-  return { theme: 'Type A ou type B', parties: [{ type: 'grille', q: 'Dans quel cas fait-on une évaluation de type A ?', options: [o('a', 'type A'), o('b', 'type B')], lignes: melanger([
-    { id: 1, label: '12 groupes mesurent la même distance focale.', bonne: 'a', indice: 'Plusieurs mesures de la même grandeur : on peut faire des statistiques.' },
-    { id: 2, label: 'On pèse une seule fois un solide.', bonne: 'b', indice: 'Avec une seule mesure, pas de statistiques possibles.' },
-    { id: 3, label: 'On chronomètre 10 fois la même chute.', bonne: 'a', indice: 'Plusieurs mesures de la même grandeur : on peut faire des statistiques.' },
-    { id: 4, label: 'On prélève une fois 10,0 mL à la pipette jaugée.', bonne: 'b', indice: 'Une seule mesure : on utilise la tolérance de la pipette.' }]).slice(0, 3), solution: '<p>Type A : beaucoup de mesures de la même grandeur, traitées par statistiques. Type B : une seule mesure.</p>' }] };
+function dispersion() {
+  return { theme: 'Le rôle de l\'écart-type', parties: [fq.choix('Tu as répété 10 fois la même mesure. Que t\'apprend l\'écart-type ?', [o('d', 'Si les mesures sont dispersées ou resserrées autour de la moyenne.'), o('r', 'L\'écart entre la moyenne et la valeur de référence.'), o('p', 'La différence entre la plus grande et la plus petite mesure.')], 'd', { colonne: true, indices: { r: 'L\'écart-type se calcule avec les mesures seules, sans valeur de référence.', p: 'C\'est l\'étendue. L\'écart-type tient compte de toutes les mesures.' }, solution: '<p>Plus l\'écart-type est petit, plus les mesures sont resserrées autour de la moyenne.</p>' })] };
 }
 function lireEcran() {
   const m = INC.maCalculatrice() || INC.CALCULATRICES[0], st = tirerSerie(SERIES_A[1], 6).st, a = v => String(+v.toPrecision(6)).replace('.', m.sep);
@@ -69,7 +65,7 @@ function bizarre() {
   return { theme: 'Résultat bizarre', enonce: `<p>${Q.t}</p>`, parties: [fq.choix('Quelle est la cause la plus probable ?', [o('v', 'Une valeur a été tapée sans son séparateur décimal.'), o('c', 'La variance a été lue à la place de l\'écart-type.'), o('o', 'Une valeur a été oubliée.'), o('d', 'La calculatrice est en radians.')], Q.b, { colonne: true, indices: { d: 'Degrés ou radians : aucun effet sur les statistiques.' }, indice: Q.i, solution: `<p>${Q.i}</p>` })] };
 }
 INC.serie({ app: document.getElementById('app'), badge: 'MODULE 2 · QUESTIONS', titre: 'Incertitude de type A', intro: '<p class="er-contexte">Prends ta calculatrice : il y a une série de mesures à traiter. Le mode d\'emploi reste disponible avec le bouton « Ma calculatrice ».</p>',
-  questions: () => { C = hasard(SERIES_A); S = tirerSerie(C, entre(6, 9)); return [typeA(), lireEcran(), verifierN(), deLaSerie(0), deLaSerie(1), deLaSerie(2), deLaSerie(3), depuisSigma(), nombre(), bizarre()]; },
+  questions: () => { C = hasard(SERIES_A); S = tirerSerie(C, entre(6, 9)); return [dispersion(), lireEcran(), verifierN(), deLaSerie(0), deLaSerie(1), deLaSerie(2), deLaSerie(3), depuisSigma(), nombre(), bizarre()]; },
   revoir: { href: 'module_2_calculatrice.html', label: 'Revoir ma calculatrice' }, suite: { href: 'module_3a_cours.html', label: 'Module 3 : type B →' } });
 INC.menu('module_2_questions');
 </script>

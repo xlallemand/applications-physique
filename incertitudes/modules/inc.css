@@ -730,3 +730,34 @@ sub, sup { font-size: .7em; line-height: 0; }
 
 /* énoncés : de l'air entre les lignes (fractions) */
 .ph-contexte p + p, .ph-enonce p + p { margin-top: 6px; }
+
+/* simulateur : défi toujours affiché au-dessus de la figure, montage à modifier */
+.inc-sim-mc .inc-sim-bande { padding: 8px 12px; border-radius: 14px; background: var(--cle-bg); color: var(--ink); font-size: .95rem; }
+.inc-sim-bande p { margin: 0; }
+.inc-mc-defi { margin-top: 6px !important; }
+.inc-sim-mc .inc-puce { background: var(--sheet); }
+.inc-sim-mc .inc-puce[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.inc-sim-mc .inc-puce.fait { background: var(--success-bg); }
+.inc-sim-mc .inc-puce.fait[aria-pressed="true"] { color: var(--success-text); box-shadow: inset 0 0 0 2.5px var(--success); }
+.inc-mc-pan, .inc-mc-regl { display: flex; flex-direction: column; gap: 10px; }
+.inc-mc-ctrl [hidden] { display: none; }
+.inc-mc-ecr { padding: 8px 10px; border-radius: 14px; box-shadow: inset 0 0 0 2px var(--accent); }
+.inc-mc-src { display: flex; flex-direction: column; gap: 8px; padding: 8px 10px; border-radius: 14px; background: var(--paper); font-size: .86rem; line-height: 1.4; }
+.inc-mc-src p, .inc-mc-ch p { margin: 0; }
+.inc-mc-barre { display: flex; align-items: center; gap: 6px; padding-right: 58px; }
+.inc-mc-barre i { display: block; height: 12px; min-width: 2px; border-radius: 4px; }
+.inc-mc-barre span { margin-right: -58px; font-weight: 800; white-space: nowrap; }
+.inc-mc-ch p { margin-bottom: 4px; font-size: .85rem; font-weight: 800; color: var(--ink-2); }
+.inc-mc-pan .calc-icone { vertical-align: middle; }
+.inc-mc-montage .inc-sim-fig > svg { touch-action: none; }
+.inc-cal-memo { display: block; }
+@media (max-width: 899px) {
+  .inc-sim-mc .inc-sim-bande { padding: 5px 8px; font-size: .82rem; }
+  .inc-sim-mc .inc-defis-puces { justify-content: space-between; }
+  .inc-mc-defi { margin-top: 4px !important; }
+  .inc-mc-montage .inc-sim-corps { grid-template-rows: minmax(0, 1fr) 270px; }
+  .inc-mc-src { font-size: .8rem; gap: 4px; padding: 6px 8px; }
+  .inc-mc-pan, .inc-mc-regl { gap: 7px; }
+}
+.inc-mc-regl { order: -1; }   /* réglages en haut du panneau dès que la grandeur la moins précise est trouvée */
+[data-reg] .inc-seg button { min-width: 52px; }

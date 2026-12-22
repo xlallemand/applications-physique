@@ -75,7 +75,7 @@
 
   function monteCarlo(S, v, u, N) {
     const L = new Float64Array(N); let som = 0;
-    const w = {};
+    const w = Object.assign({}, v);   // les grandeurs sans incertitude gardent leur valeur
     for (let i = 0; i < N; i++) { S.gr.forEach(g => { w[g.id] = v[g.id] + u[g.id] * gauss(); }); L[i] = S.calc(w); som += L[i]; }
     const moy = som / N; let c = 0; for (let i = 0; i < N; i++) c += (L[i] - moy) * (L[i] - moy);
     return { L, moy, s: Math.sqrt(c / (N - 1)) };

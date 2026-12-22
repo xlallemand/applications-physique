@@ -7,7 +7,7 @@
      3. dissolution : verrerie, formule composée, poids des sources
      4. célérité du son : programme de Monte-Carlo, z-score, amélioration
      5. dilution : choisir la verrerie à partir des incertitudes relatives
-     6. fraîcheur d'un lait (type bac) : burette, Monte-Carlo, z-score, sources, protocole
+     6. fraîcheur d'un lait (type bac) : burette, formule composée, z-score, sources, protocole
    Valeurs vérifiées par un script.
    ============================================================ */
 (function () {
@@ -84,14 +84,15 @@
       res(`Avec l'éprouvette, ${fr('u(c<sub>1</sub>)', 'c<sub>1</sub>')} = 0,0116 et c<sub>1</sub> = 0,0100 ${MOLL}. Écris le résultat.`, 'c<sub>1</sub>', .01, u5, MOLL, demo(['u(c<sub>1</sub>) = 0,0116 × 0,0100', `= 0,00012 ${MOLL}`, '> 5 décimales :', `c<sub>1</sub> = 0,01000 ${MOLL}`]))] };
 
   /* ---------- 6. Lait (type bac) ---------- */
-  const S6 = { id: 'lait', G: 'C<sub>m</sub>', py: 'Cm', unite: GL, pyf: 'cB_sim * VE_sim / VA_sim * 90.0', calc: v => v.cB * v.VE / v.VA * 90, gr: [{ id: 'cB', nom: 'c<sub>B</sub>', e: 1 }, { id: 'VE', nom: 'V<sub>E</sub>', e: 1 }, { id: 'VA', nom: 'V<sub>A</sub>', e: -1 }] };
-  const v6 = { cB: .05, VE: 8.4, VA: 20 }, M6 = 1.890031, D6 = .023039;
-  const ex6 = { id: '6', groupe: 'd', titre: 'Ce lait est-il encore frais ?', desc: 'Situation de type bac : titrage, Monte-Carlo, z-score, critique du protocole',
-    contexte: `<p>Un lait est frais si sa concentration en masse d'acide lactique ne dépasse pas 1,80 ${GL}. On titre V<sub>A</sub> de lait par une solution d'hydroxyde de sodium :</p><p>C<sub>m</sub> = ${fr('c<sub>B</sub> × V<sub>E</sub>', 'V<sub>A</sub>')} × M, avec M = 90,0 g·mol<sup>−1</sup></p><p>c<sub>B</sub> = 0,0500 ${MOLL} et u(c<sub>B</sub>) = 0,0005 ${MOLL}</p><p>V<sub>A</sub> = 20,0 mL, tolérance de la pipette : 0,03 mL</p><p>V<sub>E</sub> = 8,4 mL, lu sur une burette graduée tous les 0,1 mL</p>`,
+  const uE6 = .1 / Math.sqrt(3), uA6 = .03 / Math.sqrt(3), r6 = Math.sqrt(.01 ** 2 + (uE6 / 8.4) ** 2 + (uA6 / 20) ** 2);
+  const ex6 = { id: '6', groupe: 'd', titre: 'Ce lait est-il encore frais ?', desc: 'Situation de type bac : titrage, formule composée, z-score, critique du protocole',
+    contexte: `<p>Un lait est frais si sa concentration en masse d'acide lactique ne dépasse pas 1,80 ${GL}. On titre V<sub>A</sub> de lait par une solution d'hydroxyde de sodium :</p><p>C<sub>m</sub> = ${fr('c<sub>B</sub> × V<sub>E</sub>', 'V<sub>A</sub>')} × M, avec M = 90,0 g·mol<sup>−1</sup></p><p>c<sub>B</sub> = 0,0500 ${MOLL} et u(c<sub>B</sub>) = 0,0005 ${MOLL}</p><p>V<sub>A</sub> = 20,0 mL, pipette de tolérance t = 0,03 mL</p><p>V<sub>E</sub> = 8,4 mL, lu sur une burette graduée tous les 0,1 mL</p><p>Formules fournies :</p><p>u(V<sub>A</sub>) = ${fr('t', rac('3'))}</p><p>${fr('u(C<sub>m</sub>)', 'C<sub>m</sub>')} = ${rac(`${carre('u(c<sub>B</sub>)', 'c<sub>B</sub>')} + ${carre('u(V<sub>E</sub>)', 'V<sub>E</sub>')} + ${carre('u(V<sub>A</sub>)', 'V<sub>A</sub>')}`)}</p>`,
     parties: () => [
-      nombre('Calcule u(V<sub>E</sub>). Aucune formule n\'est fournie.', 'u(V<sub>E</sub>) =', .1 / Math.sqrt(3), 'mL', '0,058', demo([`u(V<sub>E</sub>) = ${fr('0,1', rac('3'))}`, '= 0,058 mL'])),
-      partieProgramme({ S: S6, v: v6, u: { cB: { u: .0005 }, VE: { u: .058 }, VA: { tol: .03 } }, q: 'Complète le programme fourni.', correction: codeHtml(['cB = 0.05', 'u_cB = 0.0005', 'VE = 8.4', 'u_VE = 0.058', 'VA = 20', 'u_VA = 0.03 / np.sqrt(3)   # tolérance']) }),
-      res(`Il affiche « moyenne : ${M6} » et « écart-type : ${D6} ». Écris le résultat.`, 'C<sub>m</sub>', M6, D6, GL, demo([`u(C<sub>m</sub>) = 0,023 ${GL}`, '> 3 décimales :', `C<sub>m</sub> = 1,890 ${GL}`])),
+      nombre('Calcule C<sub>m</sub>.', 'C<sub>m</sub> =', 1.89, GL, '1,89', demo([`C<sub>m</sub> = ${fr('0,0500 × 8,4', '20,0')} × 90,0`, `= 1,89 ${GL}`]), { rel: .006, diag: v => (proche(v, .021, .02) ? 'Multiplie par la masse molaire M.' : '') }),
+      nombre('Calcule u(V<sub>E</sub>). Aucune formule n\'est fournie.', 'u(V<sub>E</sub>) =', uE6, 'mL', '0,058', demo([`u(V<sub>E</sub>) = ${fr('graduation', rac('3'))}`, `= ${fr('0,1', rac('3'))}`, '= 0,058 mL'])),
+      nombre('Calcule u(V<sub>A</sub>).', 'u(V<sub>A</sub>) =', uA6, 'mL', '0,017', demo([`u(V<sub>A</sub>) = ${fr('0,03', rac('3'))}`, '= 0,017 mL'])),
+      nombre('Calcule l\'incertitude relative sur C<sub>m</sub>, en %.', `${fr('u(C<sub>m</sub>)', 'C<sub>m</sub>')} =`, r6 * 100, '%', cs(r6 * 100, 2), demo([`${fr('0,0005', '0,0500')} = 0,010`, `${fr('0,058', '8,4')} = 0,0069`, `${fr('0,017', '20,0')} = 0,00085`, `${rac('0,010<sup>2</sup> + 0,0069<sup>2</sup> + 0,00085<sup>2</sup>')} = 0,012`, `= ${cs(r6 * 100, 2)} %`]), { rel: .05, diag: v => (proche(v, r6, .05) ? 'Multiplie par 100 pour l\'avoir en %.' : proche(v, 1.776, .03) ? 'Mets chaque terme au carré avant de les ajouter, puis prends la racine carrée.' : proche(v, r6 * r6, .08) || proche(v, r6 * r6 * 100, .08) ? 'Il manque la racine carrée.' : '') }),
+      res('Calcule u(C<sub>m</sub>), puis écris le résultat.', 'C<sub>m</sub>', 1.89, 1.89 * r6, GL, demo(['u(C<sub>m</sub>) = 0,012 × 1,89', `= 0,023 ${GL}`, '> 3 décimales :', `C<sub>m</sub> = 1,890 ${GL}`]), { diag: (vx, vu) => (vu != null && proche(vu, r6, .05) ? 'C\'est l\'incertitude relative : multiplie-la par C<sub>m</sub>.' : '') }),
       Object.assign(zs('C', 1.89, 1.8, .023, 3, 3), { q: `Calcule le z-score, avec la limite 1,80 ${GL} comme valeur de référence.` }),
       choix('Que conclure ?', [['n', 'z > 2 : la valeur mesurée n\'est pas compatible avec la limite, le lait n\'est plus frais.'], ['c', 'z ≤ 2 : la valeur mesurée est compatible avec la limite.'], ['r', '1,89 est proche de 1,80 : le lait est frais.']], 'n', '<p>z = 3,9 > 2 : l\'écart ne s\'explique pas par l\'incertitude. La concentration dépasse la limite.</p>', { indices: { c: 'Regarde ta valeur de z.', r: '« Proche » ne suffit pas : on compare l\'écart à l\'incertitude-type.' } }),
       choix('Quelle source d\'erreur pèse le plus ?', [['b', 'c<sub>B</sub>'], ['e', 'V<sub>E</sub>'], ['a', 'V<sub>A</sub>']], 'b', demo([`${fr('0,0005', '0,0500')} = 1,0 %`, `${fr('0,058', '8,4')} = 0,69 %`, `${fr('0,017', '20,0')} = 0,087 %`]), { indice: 'Calcule u(x) ÷ x pour les trois grandeurs. Pour V<sub>A</sub>, u = 0,03 ÷ √3.', melanger: false }),

@@ -33,7 +33,7 @@
    1. Calculer le z-score   2. Conclure, et comprendre ce qui le fait varier
    ============================================================ */
 const { exemple } = COURS;
-const { o, fr, demo, versCours, cs, proche, XREF, XEXP, FZ, demoZ, figIntervalle } = INC;
+const { o, fr, demo, versCours, cs, proche, XREF, XEXP, FZ, demoZ, figIntervalle, figZ } = INC;
 const NKG = 'N·kg<sup>−1</sup>';
 const diagZ = (x, r, u) => v => (proche(v, Math.abs(x - r), .02) ? 'C\'est seulement l\'écart : divise-le par u(x).' : proche(v, u / Math.abs(x - r), .02) ? 'Tu as inversé la fraction.' : proche(v, Math.abs(x - r) / r, .02) || proche(v, Math.abs(x - r) / r * 100, .02) ? 'Divise par l\'incertitude-type, pas par la valeur de référence.' : v < 0 ? 'La valeur absolue est toujours positive.' : '');
 
@@ -56,11 +56,12 @@ function etape2(c_) {
   c_.ajouter(carte, `<div class="cours-bloc">
       <div class="cle"><p>Si <b>z ≤ 2</b> : la valeur mesurée est <b>compatible</b> avec la valeur de référence.</p><p>Si <b>z > 2</b> : elle n'est <b>pas compatible</b>.</p></div>
       <p>Le seuil 2 est le plus courant. Un seuil plus faible est plus exigeant.</p>
-      <p>z diminue quand :</p><ul class="inc-liste"><li>${XEXP} se rapproche de ${XREF} ;</li><li>ou u(x) augmente. Attention : dans ce cas la mesure n'est pas meilleure, elle est moins précise.</li></ul>
+      <p>Partons d'une mesure à la limite, z ≈ 2. Deux façons de faire baisser z :</p>${figZ()}
+      <ul class="inc-liste"><li>${XEXP} plus proche de ${XREF} : l'écart diminue. La mesure est meilleure.</li><li>u(x) plus grande : l'écart est le même, mais il est divisé par un plus grand nombre. La mesure n'est pas meilleure, elle est <b>moins précise</b>.</li></ul>
     </div>
     ${exemple(`<p>Un sérum est étiqueté 9,0 g·L<sup>−1</sup>. Un dosage donne 8,5 g·L<sup>−1</sup> avec u = 0,2 g·L<sup>−1</sup>.</p>
       ${demoZ('x', 8.5, 9, .2, 1, 1)}<p>z > 2 : le résultat n'est pas compatible avec l'étiquette.</p>
-      ${figIntervalle({ k: 2, lignes: [{ x: 8.5, u: .2, nom: 'mesure ± 2 u' }], ref: 9, nom: 'x', unite: 'g·L<sup>−1</sup>', min: 7.8, max: 9.4, pas: .2, dec: 1 })}<p>La valeur de référence est en dehors de l'intervalle à 2 u(x).</p>`)}`);
+      ${figIntervalle({ k: 2, lignes: [{ x: 8.5, u: .2, nom: 'mesure ± 2 u(x)' }], ref: 9, nom: 'x', unite: 'g·L<sup>−1</sup>', min: 7.8, max: 9.4, pas: .2, dec: 1 })}<p>La valeur de référence est en dehors de l'intervalle à 2 u(x).</p>`)}`);
   c_.aToi(carte, [
     { titre: 'Une vitamine C', enonce: '<p>Étiquette d\'un comprimé : 500 mg. Un titrage donne m = 486 mg avec u(m) = 9 mg.</p>', parties: [
       versCours({ type: 'nombre', q: 'Calcule le z-score.', label: 'z =', signe: false, valeur: 14 / 9, unite: '', calc: true, rel: .04, affiche: '1,6', diag: diagZ(486, 500, 9), solution: demoZ('m', 486, 500, 9, 0, 0) }),
