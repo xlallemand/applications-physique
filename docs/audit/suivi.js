@@ -115,7 +115,8 @@ window.SUIVI = {
    "dossier": "circuit-rc",
    "titre": "Circuit RC",
    "groupe": "Terminale spécialité",
-   "etape": "a-auditer"
+   "etape": "audit-en-cours",
+   "prefixe": "RCC"
   },
   {
    "dossier": "cinetique-chimique",
