@@ -227,19 +227,19 @@
         <ol class="er-liste"><li>À t = 0 s, E<sub>c</sub> est nulle, E<sub>pp</sub> est maximale et égale à E<sub>m</sub>.</li><li>À t = t<sub>1</sub> et t = t<sub>3</sub>, E<sub>c</sub> = E<sub>pp</sub> = (1/2) E<sub>m</sub>.</li>
           <li>À t = t<sub>2</sub>, E<sub>c</sub> est nulle, E<sub>pp</sub> est maximale et E<sub>m</sub> est égale à E<sub>pp</sub>.</li><li>À la fin du mouvement, E<sub>c</sub> = E<sub>m</sub> car E<sub>pp</sub> = 0 J.</li>
           <li>Au cours du mouvement, ΔE<sub>m</sub> < 0 : il y a dissipation d'énergie car le travail de la force qui modélise l'action des frottements est non négligeable.</li>
-          <li>Entre t = 0 s et t = t<sub>2</sub>, ΔE<sub>c</sub> < 0, ΔE<sub>pp</sub> > 0 et ΔE<sub>c</sub> + ΔE<sub>pp</sub> = 0.</li><li>Au cours du mouvement, ΔE<sub>c</sub> = ΔE<sub>pp</sub> = 0.</li>
+          <li>Entre t = 0 s et t = t<sub>2</sub>, ΔE<sub>c</sub> < 0, ΔE<sub>pp</sub> > 0 et ΔE<sub>c</sub> + ΔE<sub>pp</sub> = 0.</li><li>Entre le début et la fin du mouvement, ΔE<sub>c</sub> = ΔE<sub>pp</sub> = 0.</li>
           <li>Il y a un transfert d'énergie potentielle en énergie cinétique entre t = 0 s et t = t<sub>2</sub>, puis d'énergie cinétique en énergie potentielle.</li></ol>`,
       parties: [
         grille('Indique si chaque affirmation est vraie ou fausse :', [['v', 'vraie'], ['f', 'fausse']],
           [{ id: '1', label: 'Affirmation 1', bonne: 'f', apres: '<p>Corrigée : à t = 0 s, E<sub>pp</sub> est nulle, E<sub>c</sub> est maximale et égale à E<sub>m</sub> (inverser E<sub>c</sub> et E<sub>pp</sub>).</p>' },
-            { id: '2', label: 'Affirmation 2', bonne: 'v' },
+            { id: '2', label: 'Affirmation 2', bonne: 'v', apres: '<p>À t<sub>1</sub> et t<sub>3</sub>, les courbes de E<sub>c</sub> et E<sub>pp</sub> se croisent : E<sub>c</sub> = E<sub>pp</sub>. Leur somme vaut E<sub>m</sub>, donc chacune vaut (1/2) E<sub>m</sub>.</p>' },
             { id: '3', label: 'Affirmation 3', bonne: 'f', apres: '<p>Corrigée : à t<sub>2</sub>, E<sub>c</sub> est minimale (pas nulle), E<sub>pp</sub> est maximale et E<sub>m</sub> = E<sub>pp</sub> + E<sub>c</sub>.</p>' },
-            { id: '4', label: 'Affirmation 4', bonne: 'v' },
+            { id: '4', label: 'Affirmation 4', bonne: 'v', apres: '<p>Le ballon est revenu au sol : E<sub>pp</sub> = 0 J, donc E<sub>m</sub> = E<sub>c</sub> + 0 = E<sub>c</sub>.</p>' },
             { id: '5', label: 'Affirmation 5', bonne: 'f', apres: '<p>Corrigée : ΔE<sub>m</sub> = 0 : il n\'y a pas de dissipation d\'énergie, car le travail de la force de frottements est négligeable.</p>' },
-            { id: '6', label: 'Affirmation 6', bonne: 'v' },
-            { id: '7', label: 'Affirmation 7', bonne: 'v' },
+            { id: '6', label: 'Affirmation 6', bonne: 'v', apres: '<p>Le ballon monte : E<sub>c</sub> diminue, E<sub>pp</sub> augmente d\'autant, car E<sub>m</sub> est constante (ΔE<sub>m</sub> = 0).</p>' },
+            { id: '7', label: 'Affirmation 7', bonne: 'v', apres: '<p>E<sub>c</sub> et E<sub>pp</sub> ont la même valeur au début et à la fin : leur variation totale est nulle. Entre les deux, elles varient.</p>' },
             { id: '8', label: 'Affirmation 8', bonne: 'f', apres: '<p>Corrigée : transfert d\'énergie cinétique en énergie potentielle entre 0 et t<sub>2</sub>, puis d\'énergie potentielle en énergie cinétique (inverser potentielle et cinétique).</p>' }],
-          '<p>Vraies : 2, 4, 6, 7. Fausses : 1, 3, 5, 8 (corrections ci-dessus).</p>', { diag: () => 'E<sub>m</sub> est la droite horizontale ; E<sub>pp</sub> part de 0 et passe par un maximum à t<sub>2</sub> ; E<sub>c</sub> part de E<sub>m</sub> et passe par un minimum non nul à t<sub>2</sub>.' })] },
+          '<p>Vraies : 2, 4, 6, 7. Fausses : 1, 3, 5, 8 (explications ci-dessus).</p>', { diag: () => 'E<sub>m</sub> est la droite horizontale ; E<sub>pp</sub> part de 0 et passe par un maximum à t<sub>2</sub> ; E<sub>c</sub> part de E<sub>m</sub> et passe par un minimum non nul à t<sub>2</sub>.' })] },
     { id: '8', groupe: 'tec', titre: 'Tremplin de saut à ski', desc: 'Vitesse maximale théorique, énergie dissipée par frottements',
       contexte: `<p>Un tremplin de saut à ski présentant un dénivelé h = 50,0 m permet à un sauteur (de masse m = 75,0 kg) d'atteindre une vitesse d'envol v<sub>G</sub> = 26,5 ${MS} (g = 9,81 ${G}).</p>${figPente({ A: 'A', B: 'B (envol)', vB: 'max', aria: 'Tremplin : le sauteur part de A sans vitesse et descend d\'un dénivelé h jusqu\'au point d\'envol B' })}
         <ol class="er-liste"><li>a. Exprimer la vitesse maximale théorique v<sub>max</sub> d'envol en fonction des données de l'énoncé, puis calculer sa valeur. b. Commenter le résultat en termes de transferts d'énergie.</li><li>a. Déterminer la valeur de l'énergie dissipée. b. Quelle en est la cause et comment réduire sa valeur ?</li></ol>`,
