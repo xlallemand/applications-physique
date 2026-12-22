@@ -219,7 +219,9 @@ window.SUIVI = {
    "dossier": "titrage-ph",
    "titre": "TP : titrage pH-métrique du Destop",
    "groupe": "Terminale spécialité",
-   "etape": "a-auditer"
+   "etape": "choix",
+   "prefixe": "TP",
+   "note": "5 propositions"
   },
   {
    "dossier": "titrage-conductimetrique",
