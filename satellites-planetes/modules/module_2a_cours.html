@@ -57,12 +57,12 @@ function etape1(c_) {
     ${exemple(`<p>La Terre est à r<sub>P</sub> = 147,1 millions de km du Soleil au périhélie et à r<sub>A</sub> = 152,1 millions de km à l'aphélie. Sur le grand axe, PA = r<sub>P</sub> + r<sub>A</sub> = 2a :</p>
       ${demo(['a = ' + fr('r<sub>P</sub> + r<sub>A</sub>', '2'), '= ' + fr('147,1 + 152,1', '2'), `= ${c('149,6 millions de km')}`, '> les deux distances diffèrent de 3 % seulement : l\'orbite de la Terre est presque un cercle.'])}`)}`);
   const [nom, rP, rA, u] = hasard([['Mars', 206.6, 249.2, 'millions de km'], ['Mercure', 46.0, 69.8, 'millions de km'], ['la comète de Halley', 0.586, 35.1, 'UA'], ['Jupiter', 740.6, 816.4, 'millions de km']]);
-  const a = (rP + rA) / 2;
+  const a = Math.round((rP + rA) * 5) / 10, dP = x => fmt(x, x < 1 ? 3 : 1);      // une décimale, comme les données
   c_.aToi(carte, [
-    { titre: 'Le demi-grand axe', enonce: `<p>${nom[0].toUpperCase() + nom.slice(1)} : r<sub>P</sub> = ${fmt(rP)} ${u} au périhélie et r<sub>A</sub> = ${fmt(rA)} ${u} à l'aphélie.</p>`,
-      parties: [{ type: 'nombre', q: `Calcule le demi-grand axe a de l'orbite, en ${u}.`, label: 'a =', valeur: a, rel: .005, unite: u + CALC, signe: false,
+    { titre: 'Le demi-grand axe', enonce: `<p>${nom[0].toUpperCase() + nom.slice(1)} : r<sub>P</sub> = ${dP(rP)} ${u} au périhélie et r<sub>A</sub> = ${fmt(rA, 1)} ${u} à l'aphélie.</p>`,
+      parties: [{ type: 'nombre', q: `Calcule le demi-grand axe a de l'orbite, en ${u} (arrondis au dixième).`, label: 'a =', valeur: a, rel: .005, unite: u + CALC, signe: false,
         diag: x => (proche(x, rP + rA, .01) ? 'r<sub>P</sub> + r<sub>A</sub> = 2a : divise par 2.' : proche(x, (rA - rP) / 2, .02) ? 'Le grand axe PA est la somme des deux distances au Soleil.' : 'a = (r<sub>P</sub> + r<sub>A</sub>) / 2.'),
-        solution: demo(['a = ' + fr('r<sub>P</sub> + r<sub>A</sub>', '2'), '= ' + fr(`${fmt(rP)} + ${fmt(rA)}`, '2'), `= ${c(fmt(a) + ' ' + u)}`]) }] },
+        solution: demo(['a = ' + fr('r<sub>P</sub> + r<sub>A</sub>', '2'), '= ' + fr(`${dP(rP)} + ${fmt(rA, 1)}`, '2'), `${Math.abs((rP + rA) / 2 - a) < 1e-6 ? '=' : '≈'} ${c(fmt(a, 1) + ' ' + u)}`]) }] },
     { titre: 'La place du Soleil', parties: [{ type: 'choix', q: 'Sur l\'orbite elliptique d\'une planète, le Soleil se trouve :', 
         options: [o('ok', 'à l\'un des foyers'), o('c', 'au centre de l\'ellipse'), o('2', 'aux deux foyers')], bonne: 'ok',
         indices: { c: 'Le centre de l\'ellipse n\'est occupé par rien : c\'est le cas seulement pour un cercle.', 2: 'Le second foyer est vide.' },
