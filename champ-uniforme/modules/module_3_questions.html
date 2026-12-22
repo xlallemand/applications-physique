@@ -28,12 +28,27 @@ const { o, fq, fmt, don, cs, hasard, melanger, V, MS, MS2, fr, rac, aide6, courb
 const G = 9.81, rad = d => d * Math.PI / 180;
 const t2 = 't<sup>2</sup>';
 
+// trois situations : lancer oblique d'une hauteur h, lancer oblique depuis le sol, lancer horizontal
 function equation() {
-  return { theme: 'Équations horaires', enonce: `<p>Une balle est lancée depuis une hauteur h avec une vitesse ${V('v', '0')} faisant l'angle α avec l'horizontale (axe x horizontal, axe y vertical vers le haut, origine au sol).</p>`,
-    parties: [fq.choix('a) Expression de x(t) :', melanger([o('ok', 'x(t) = (v<sub>0</sub> cos α) t'), o('sin', 'x(t) = (v<sub>0</sub> sin α) t'), o('g', `x(t) = −½ g ${t2} + (v<sub>0</sub> cos α) t`), o('h', 'x(t) = (v<sub>0</sub> cos α) t + h')]), 'ok',
-      { colonne: true, indices: { sin: 'Projection horizontale : côté adjacent à α, donc cos α.', g: 'Le poids est vertical : a<sub>x</sub> = 0.', h: 'x(0) = 0 : l\'origine est sous le point de lancer.' }, solution: `${CU.demo([`a<sub>x</sub>(t) = 0`, `v<sub>x</sub>(t) = v<sub>0</sub> cos α`, `> x(0) = 0 :`, `x(t) = (v<sub>0</sub> cos α) t`])}` }),
-    fq.choix('b) Expression de v<sub>y</sub>(t) :', melanger([o('ok', 'v<sub>y</sub>(t) = −g t + v<sub>0</sub> sin α'), o('p', 'v<sub>y</sub>(t) = g t + v<sub>0</sub> sin α'), o('cos', 'v<sub>y</sub>(t) = −g t + v<sub>0</sub> cos α'), o('c', 'v<sub>y</sub>(t) = v<sub>0</sub> sin α')]), 'ok',
-      { colonne: true, indices: { p: 'a<sub>y</sub> = −g : l\'axe y est vers le haut.', cos: 'v<sub>y</sub>(0) = v<sub>0</sub> sin α.', c: 'v<sub>y</sub> varie : a<sub>y</sub> = −g ≠ 0.' }, solution: `${CU.demo([`v<sub>y</sub>(t) = −g t + C`, `C = v<sub>y</sub>(0) = v<sub>0</sub> sin α`, `v<sub>y</sub>(t) = −g t + v<sub>0</sub> sin α`])}` })] };
+  const cas = hasard(['h', 'sol', 'horiz']), X = cas === 'horiz' ? 'v<sub>0</sub> t' : '(v<sub>0</sub> cos α) t', VY = cas === 'horiz' ? '' : ' + v<sub>0</sub> sin α';
+  const ob = hasard(['Une balle', 'Un ballon', 'Un caillou']), h = cas !== 'sol';
+  const enonce = `<p>${ob} est lancé${ob === 'Une balle' ? 'e' : ''} ${h ? 'depuis une hauteur h' : 'depuis le sol, au point O,'} avec une vitesse ${V('v', '0')} ${cas === 'horiz' ? 'horizontale' : 'faisant l\'angle α avec l\'horizontale'} (axe x horizontal, axe y vertical vers le haut, origine O au sol${h ? ', sous le point de lancer' : ''}).</p>`;
+  const a = cas === 'horiz'
+    ? fq.choix('a) Expression de x(t) :', melanger([o('ok', 'x(t) = v<sub>0</sub> t'), o('g', `x(t) = −½ g ${t2} + v<sub>0</sub> t`), o('h', 'x(t) = v<sub>0</sub> t + h'), o('z', 'x(t) = 0')]), 'ok',
+      { indices: { g: 'Le poids est vertical : a<sub>x</sub> = 0.', h: 'x(0) = 0 : l\'origine est sous le point de lancer.', z: 'v<sub>x</sub>(0) = v<sub>0</sub> : l\'objet avance.' }, solution: CU.demo(['a<sub>x</sub>(t) = 0', 'v<sub>x</sub>(t) = v<sub>0</sub>', '> x(0) = 0 :', 'x(t) = v<sub>0</sub> t']) })
+    : fq.choix('a) Expression de x(t) :', melanger([o('ok', 'x(t) = (v<sub>0</sub> cos α) t'), o('sin', 'x(t) = (v<sub>0</sub> sin α) t'), o('g', `x(t) = −½ g ${t2} + (v<sub>0</sub> cos α) t`), h ? o('h', 'x(t) = (v<sub>0</sub> cos α) t + h') : o('v', 'x(t) = v<sub>0</sub> t')]), 'ok',
+      { colonne: true, indices: { sin: 'Projection horizontale : côté adjacent à α, donc cos α.', g: 'Le poids est vertical : a<sub>x</sub> = 0.', h: 'x(0) = 0 : l\'origine est sous le point de lancer.', v: `${V('v', '0')} est inclinée : seule sa coordonnée horizontale compte.` }, solution: CU.demo(['a<sub>x</sub>(t) = 0', 'v<sub>x</sub>(t) = v<sub>0</sub> cos α', '> x(0) = 0 :', 'x(t) = (v<sub>0</sub> cos α) t']) });
+  // b) : la vitesse ou la position, au hasard
+  const b = Math.random() < .5
+    ? fq.choix('b) Expression de v<sub>y</sub>(t) :', melanger([o('ok', `v<sub>y</sub>(t) = −g t${VY}`), o('p', `v<sub>y</sub>(t) = g t${VY}`), cas === 'horiz' ? o('v0', 'v<sub>y</sub>(t) = −g t + v<sub>0</sub>') : o('cos', 'v<sub>y</sub>(t) = −g t + v<sub>0</sub> cos α'), cas === 'horiz' ? o('hh', 'v<sub>y</sub>(t) = −g t + h') : o('c', 'v<sub>y</sub>(t) = v<sub>0</sub> sin α')]), 'ok',
+      { colonne: true, indices: { p: 'a<sub>y</sub> = −g : l\'axe y est vers le haut.', cos: 'v<sub>y</sub>(0) = v<sub>0</sub> sin α.', c: 'v<sub>y</sub> varie : a<sub>y</sub> = −g ≠ 0.', v0: `${V('v', '0')} est horizontale : v<sub>y</sub>(0) = 0.`, hh: 'h est la position initiale, pas la vitesse initiale.' },
+        solution: CU.demo(['v<sub>y</sub>(t) = −g t + C', `C = v<sub>y</sub>(0) = ${VY ? 'v<sub>0</sub> sin α' : '0'}`, `v<sub>y</sub>(t) = −g t${VY}`]) })
+    : fq.choix('b) Expression de y(t) :', melanger([[1, 1, 'ok'], [1, 0, 'h'], [0, 1, 'd'], [2, 1, 's']].map(([k, ch, id]) => {
+        const T = VY ? ' + (v<sub>0</sub> sin α) t' : '', H = (ch ? h : !h) ? ' + h' : '';
+        return o(id, `y(t) = ${k === 1 ? '−½ g ' + t2 : k === 0 ? '−g ' + t2 : '½ g ' + t2}${T}${H}`);
+      })), 'ok', { colonne: true, indices: { h: h ? 'y(0) = h : le lancer part de la hauteur h.' : 'y(0) = 0 : le lancer part du sol.', d: 'Primitive de −g t : −½ g t².', s: 'a<sub>y</sub> = −g : l\'axe y est vers le haut.' },
+        solution: CU.demo([`v<sub>y</sub>(t) = −g t${VY}`, `> On intègre, avec y(0) = ${h ? 'h' : '0'} :`, `y(t) = −½ g ${t2}${VY ? ' + (v<sub>0</sub> sin α) t' : ''}${h ? ' + h' : ''}`]) });
+  return { theme: 'Équations horaires', enonce, parties: [a, b] };
 }
 function coords() {
   const v0 = hasard([6.0, 9.0, 12, 25]), al = hasard([20, 35, 55, 65]), vx = v0 * Math.cos(rad(al)), vy = v0 * Math.sin(rad(al));
@@ -89,8 +104,10 @@ function vitesseSol() {
       solution: `${CU.demo([`v = ${rac('v<sub>x</sub><sup>2</sup> + v<sub>y</sub><sup>2</sup>')} = ${rac(`${don(v0)}<sup>2</sup> + ${cs(vy, 3)}<sup>2</sup>`)} = ${cs(v, 2)} ${MS}`])}` })] };
 }
 function masse() {
-  return { theme: 'Influence de la masse', parties: [fq.choix('On lâche, sans vitesse initiale et sans frottements, une bille de 3 g et une boule de 5 kg de la même hauteur. Laquelle arrive au sol en premier ?', [o('ok', 'elles arrivent en même temps'), o('lourd', 'la boule de 5 kg'), o('leger', 'la bille de 3 g')], 'ok',
-    { colonne: true, indices: { lourd: `Le poids est plus grand, mais la masse aussi : ${V('a')} = ${V('g')} pour les deux.`, leger: 'Sans frottements, la masse ne joue aucun rôle.' }, solution: `${CU.demo([`m ${V('a')} = m ${V('g')} ⟺ ${V('a')} = ${V('g')}`, `> Même accélération, mêmes conditions initiales : même mouvement.`])}` })] };
+  const [lourd, leger] = hasard([['une boule de 5 kg', 'une bille de 3 g'], ['un marteau', 'une plume, sur la Lune où il n\'y a pas d\'air'], ['un sac de 20 kg', 'un caillou de 100 g']]), vh = hasard([false, true]);
+  const nl = leger.split(',')[0].replace(/ de .*/, ''), le = x => x.replace(/^une /, 'la ').replace(/^un /, 'le ');
+  return { theme: 'Influence de la masse', parties: [fq.choix(`On ${vh ? 'lance horizontalement, avec la même valeur de v<sub>0</sub>' : 'lâche, sans vitesse initiale'} et sans frottements, ${lourd} et ${leger}, de la même hauteur. Quel objet arrive au sol en premier ?`, [o('ok', 'ils arrivent en même temps'), o('lourd', le(lourd)), o('leger', le(nl))], 'ok',
+    { colonne: true, indices: { lourd: `Le poids est plus grand, mais la masse aussi : ${V('a')} = ${V('g')} pour les deux.`, leger: 'Sans frottements, la masse ne joue aucun rôle.' }, solution: CU.demo([`m ${V('a')} = m ${V('g')} ⟺ ${V('a')} = ${V('g')}`, `> Même accélération, mêmes conditions initiales : même mouvement.`]) })] };
 }
 // à savoir justifier au bac : z(t) = 0 sur l'axe perpendiculaire au plan (g⃗, v⃗₀)
 function plan() {

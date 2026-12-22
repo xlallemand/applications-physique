@@ -19,8 +19,9 @@
 /* ============================================================
    Série du module 5 : 10 questions.
    Vitesse de sortie par la méthode, étape par étape (q = e ou −e),
-   traduction de la sortie, tension nécessaire, influence de L, nombre
-   d'étages, polarité au bon moment, durée de traversée, applications.
+   traduction de la question, tension nécessaire, influence de L et de U,
+   nombre d'étages, polarité au départ et au bon moment, durée de
+   traversée, applications chiffrées (oscilloscope, Louvre, radiothérapie).
    ============================================================ */
 const { o, fq, fmt, don, cs, sci, hasard, melanger, V, MS, MS2, VM, fr, rac, demo, arr, relArr, E_CH, M_P, M_E } = CU;
 const c1 = h => `<span class="c">${h}</span>`;
@@ -36,20 +37,32 @@ function vSortie() {
       sciP('b) La sortie se traduit par x(t<sub>sortie</sub>) = L, avec x(t) = ½ a t² : date de sortie :', 't<sub>sortie</sub> =', t, 's', { rel: relArr(t, tr), diag: x => (Math.abs(x / (t * t) - 1) < .05 ? 'Tu as calculé t² : prends la racine.' : '½ a t<sub>sortie</sub><sup>2</sup> = L donne t<sub>sortie</sub><sup>2</sup> = 2L / a.'), solution: demo([`½ a t<sub>sortie</sub><sup>2</sup> = L ⟺ t<sub>sortie</sub> = ${rac(fr('2L', 'a'))}`, `t<sub>sortie</sub> = ${rac(fr(`2 × ${sci(L / 100, 2)}`, sci(a, 3)))} = ${sci(t, 3)} s ≈ ${c1(`${sci(t, 2)} s`)}`]) }),
       sciP('c) Vitesse de sortie, v<sub>sortie</sub> = v<sub>x</sub>(t<sub>sortie</sub>) = a t<sub>sortie</sub> :', 'v =', v, MS, { rel: relArr(v, ar * tr), diag: () => 'v<sub>x</sub>(t) = a t : remplace t par t<sub>sortie</sub>.', solution: demo(`v<sub>sortie</sub> = a t<sub>sortie</sub> = ${sci(a, 3)} × ${sci(t, 3)} = ${c1(`${sci(v, 2)} ${MS}`)}`) })] };
 }
+// trois situations : sortie, milieu du condensateur, vitesse atteinte
 function traduction() {
-  return { theme: 'Traduire la question', parties: [fq.choix('Une particule part du repos en O sur une armature (axe x vers l\'autre armature, distante de L). Quelle équation traduit « elle sort par l\'autre armature » ?', [o('ok', 'x(t<sub>sortie</sub>) = L'), o('v', 'v<sub>x</sub>(t<sub>sortie</sub>) = 0'), o('z', 'x(t<sub>sortie</sub>) = 0')], 'ok',
-    { indices: { v: 'La particule sort avec une vitesse non nulle : c\'est une position qu\'il faut traduire.', z: 'x = 0 est le point de départ.' }, indice: CU.aide6('l\'autre armature', 'son abscisse'), solution: '<p>L\'autre armature est à l\'abscisse L : x(t<sub>sortie</sub>) = L.</p>' }),
-    fq.choix('Une fois t<sub>sortie</sub> connu, la vitesse de sortie s\'obtient par :', [o('ok', 'v<sub>sortie</sub> = v<sub>x</sub>(t<sub>sortie</sub>)'), o('x', 'v<sub>sortie</sub> = x(t<sub>sortie</sub>) / t<sub>sortie</sub>'), o('a', 'v<sub>sortie</sub> = a<sub>x</sub> / t<sub>sortie</sub>')], 'ok',
-    { colonne: true, indices: { x: 'Ce serait une vitesse moyenne : la vitesse augmente pendant la traversée.', a: 'v<sub>x</sub>(t) = a<sub>x</sub> t.' }, solution: '<p>On remplace t par t<sub>sortie</sub> dans l\'équation de la vitesse.</p>' })] };
+  const cas = hasard(['sortie', 'milieu', 'vitesse']), p = hasard(['Un proton', 'Un électron', 'Un ion']);
+  const T = cas === 'sortie' ? 't<sub>sortie</sub>' : 't<sub>1</sub>';
+  const quoi = { sortie: 'elle sort par l\'autre armature', milieu: 'elle arrive au milieu du condensateur', vitesse: 'elle atteint la vitesse v<sub>1</sub>' }[cas].replace(/^elle/, 'il');
+  const bon = { sortie: `x(${T}) = L`, milieu: `x(${T}) = L / 2`, vitesse: `v<sub>x</sub>(${T}) = v<sub>1</sub>` }[cas];
+  return { theme: 'Traduire la question', enonce: `<p>${p} part du repos en O sur une armature ; l'axe x est dirigé vers l'autre armature, distante de L.</p>`, parties: [fq.choix(`a) Quelle équation traduit « ${quoi} » ?`,
+      cas === 'vitesse' ? [o('ok', bon), o('x', `x(${T}) = v<sub>1</sub>`), o('a', `a<sub>x</sub>(${T}) = v<sub>1</sub>`)] : [o('ok', bon), o('v', `v<sub>x</sub>(${T}) = 0`), cas === 'milieu' ? o('l', `x(${T}) = L`) : o('z', `x(${T}) = 0`)], 'ok',
+    { indices: { v: 'La vitesse n\'est pas nulle : c\'est une position qu\'il faut traduire.', z: 'x = 0 est le point de départ.', l: 'x = L est l\'autre armature.', x: 'x est une position, pas une vitesse.', a: 'L\'accélération est constante.' }, indice: cas === 'vitesse' ? 'Quelle équation donne la vitesse ?' : CU.aide6(cas === 'milieu' ? 'le milieu' : 'l\'autre armature', 'son abscisse'), solution: `<p>${cas === 'vitesse' ? 'C\'est une vitesse' : cas === 'milieu' ? 'Le milieu est à l\'abscisse L / 2' : 'L\'autre armature est à l\'abscisse L'} : ${bon}.</p>` }),
+    cas === 'vitesse'
+      ? fq.choix(`b) Une fois ${T} connu, la distance parcourue s'obtient par :`, [o('ok', `x(${T})`), o('x', `v<sub>1</sub> × ${T}`), o('a', `a<sub>x</sub> × ${T}`)], 'ok', { colonne: true, indices: { x: 'La vitesse augmente : v<sub>1</sub> n\'est atteinte qu\'à la fin.', a: 'Ce produit donne la vitesse.' }, solution: `<p>On remplace t par ${T} dans l'équation de la position.</p>` })
+      : fq.choix(`b) Une fois ${T} connu, la vitesse en ce point s'obtient par :`, [o('ok', `v<sub>x</sub>(${T})`), o('x', `x(${T}) / ${T}`), o('a', `a<sub>x</sub> / ${T}`)], 'ok',
+        { colonne: true, indices: { x: 'Ce serait une vitesse moyenne : la vitesse augmente pendant la traversée.', a: 'v<sub>x</sub>(t) = a<sub>x</sub> t.' }, solution: `<p>On remplace t par ${T} dans l'équation de la vitesse.</p>` })] };
 }
 function tension() {
   const p = hasard(PART), v = p[3] > 0 ? hasard([1.0e6, 4.0e6]) : hasard([1.0e7, 3.0e7]), U = p[1] * v * v / (2 * E_CH);
   return { theme: 'Tension nécessaire', parties: [sciP(`Quelle tension faut-il pour accélérer ${p[0]} (m = ${p[2]} kg) du repos jusqu'à ${sci(v, 2)} ${MS} ?`, 'U =', U, 'V',
     { diag: x => (Math.abs(x / (2 * U) - 1) < .05 ? 'Il y a un 2 : v<sup>2</sup> = 2eU / m.' : 'La méthode donne v<sub>sortie</sub><sup>2</sup> = 2eU / m : isole U.'), solution: `${CU.demo([`v<sup>2</sup> = ${fr('2eU', 'm')} ⟺ U = ${fr('m v<sup>2</sup>', '2e')}`, `U = ${fr(`${p[2]} × (${sci(v, 2)})<sup>2</sup>`, '2 × 1,60 × 10<sup>−19</sup>')} = ${sci(U, 2)} V`])}` })] };
 }
+// influence de L et grandeurs dont dépend la vitesse de sortie
 function largeur() {
-  return { theme: 'Influence de la largeur', parties: [fq.choix('À tension égale, on remplace un condensateur de 2 cm de large par un condensateur de 10 cm. La vitesse de sortie d\'un proton :', [o('ok', 'est la même'), o('p', 'est 5 fois plus grande'), o('m', 'est 5 fois plus petite')], 'ok',
-    { indices: { p: 'E est 5 fois plus petit, sur une distance 5 fois plus grande.', m: 'Dans l\'expression obtenue par la méthode, en remplaçant E par U / L, L se simplifie.' }, solution: '<p>En remplaçant E par U / L dans l\'expression de v<sub>sortie</sub>, L se simplifie : elle n\'intervient pas.</p>' })] };
+  const p = hasard(['d\'un proton', 'd\'un électron', 'd\'un ion He<sup>2+</sup>']), L1 = hasard([2, 3, 4]), k = hasard([2, 3, 5]), plus = Math.random() < .5, La = plus ? L1 : L1 * k, Lb = plus ? L1 * k : L1;
+  return { theme: 'De quoi dépend la vitesse de sortie ?', parties: [fq.choix(`a) À tension égale, on remplace un condensateur de ${La} cm de large par un condensateur de ${Lb} cm. La vitesse de sortie ${p} :`, [o('ok', 'est la même'), o('p', `est ${k} fois plus grande`), o('m', `est ${k} fois plus petite`)], 'ok',
+    { indice: `E est ${k} fois plus ${plus ? 'petit' : 'grand'}, sur une distance ${k} fois plus ${plus ? 'grande' : 'petite'}.`, solution: '<p>En remplaçant E par U / L dans l\'expression de v<sub>sortie</sub>, L se simplifie.</p>' }),
+  fq.choix('b) La vitesse de sortie dépend :', [o('ok', 'de la tension, de la charge et de la masse de la particule'), o('l', 'de la tension et de la largeur du condensateur'), o('t', 'seulement de la tension')], 'ok',
+    { colonne: true, indices: { l: 'Reprends ta réponse au a).', t: 'Un électron et un proton n\'ont pas la même vitesse avec la même tension : a = qE / m.' }, solution: `<p>La méthode donne v<sub>sortie</sub> = ${rac(fr('2qU', 'm'))}.</p>` })] };
 }
 function etages() {
   const U = hasard([1.0e4, 2.0e4, 5.0e4]), vise = hasard([5.0e6, 8.0e6, 1.0e7]), Utot = M_P * vise * vise / (2 * E_CH), n = Math.ceil(Utot / U);
@@ -73,20 +86,42 @@ function duree() {
     parties: [sciP('a) Accélération du proton :', 'a =', a, MS2, { rel: relArr(a, ar), diag: () => 'E = U / L (L en m), puis a = eE / m<sub>p</sub>.', solution: demo([`E = ${fr('U', 'L')} = ${fr(don(U), sci(L / 100, 2))} = ${sci(E, 3)} ${VM}`, `a = ${fr('eE', 'm<sub>p</sub>')} = ${fr(`1,60 × 10<sup>−19</sup> × ${sci(E, 3)}`, '1,67 × 10<sup>−27</sup>')} = ${sci(a, 3)} ${MS2} ≈ ${c1(`${sci(a, 2)} ${MS2}`)}`]) }),
       sciP('b) Durée de la traversée (la sortie se traduit par x(t) = ½ a t² = L) :', 't =', t, 's', { rel: relArr(t, tr), diag: () => '½ a t² = L donne t² = 2L / a, avec L en m.', solution: demo([`½ a t<sup>2</sup> = L ⟺ t = ${rac(fr('2L', 'a'))}`, `t = ${rac(fr(`2 × ${sci(L / 100, 2)}`, sci(a, 3)))} = ${sci(t, 3)} s ≈ ${c1(`${sci(t, 2)} s`)}`]) })] };
 }
+// trois applications chiffrées ; vitesses inférieures à 10 % de celle de la lumière (mécanique de Newton)
 function application() {
-  return { theme: 'Applications', parties: [fq.choix('Au CERN, avant d\'être injectés dans les grands anneaux, les protons sont :', [o('ok', 'accélérés dans des accélérateurs linéaires'), o('d', 'déviés par un seul condensateur'), o('r', 'ralentis')], 'ok',
-    { colonne: true, indices: { d: 'Il faut d\'abord leur donner de la vitesse.', r: 'Il s\'agit de les accélérer.' }, solution: '<p>Les accélérateurs linéaires sont la première étape de la chaîne d\'accélération.</p>' })] };
+  const cas = hasard(['tube', 'louvre', 'radio']);
+  if (cas === 'radio') {
+    const U = hasard([50, 60, 100]), Ut = hasard([6.0, 9.0]), n = Ut * 1000 / U;
+    return { theme: 'Applications', enonce: `<p><b>Radiothérapie.</b> Pour atteindre la tumeur, les électrons du faisceau doivent recevoir autant d'énergie que s'ils traversaient un seul condensateur de tension ${don(Ut)} MV. L'accélérateur linéaire est une succession d'étages de ${U} kV.</p>`,
+      parties: [fq.nombre('Combien d\'étages faut-il ?', 'n =', n, '', { tol: .01, signe: false, calc: true, dec: 0, diag: x => (Math.abs(x - Ut / U) < 1e-3 || Math.abs(x * 1000 - n) < 1 ? 'Convertis : 1 MV = 1 000 kV.' : 'n étages de tension U équivalent à un seul condensateur de tension n U.'),
+        solution: demo(['n U = U<sub>tot</sub> ⟺ n = ' + fr('U<sub>tot</sub>', 'U'), `n = ${fr(`${don(Ut)} × 10<sup>3</sup>`, U)} = ${c1(fmt(n))}`]) })] };
+  }
+  const tube = cas === 'tube', U = tube ? hasard([1.0e3, 1.5e3, 2.0e3]) : hasard([1.0e6, 2.0e6, 3.0e6]), m = tube ? M_E : M_P, v = Math.sqrt(2 * E_CH * U / m);
+  return { theme: 'Applications', enonce: tube ? `<p><b>Oscilloscope.</b> Dans le canon à électrons d'un oscilloscope, les électrons (m = 9,11 × 10<sup>−31</sup> kg) partent du repos et sont accélérés sous une tension U = ${don(U / 1000)} kV.</p>`
+      : `<p><b>Analyse d'œuvres d'art.</b> Au Louvre, un accélérateur envoie sur les objets des protons (m = 1,67 × 10<sup>−27</sup> kg) accélérés depuis le repos sous une tension U = ${don(U / 1e6)} MV.</p>`,
+    parties: [sciP(`Valeur de la vitesse des ${tube ? 'électrons' : 'protons'}, sachant que la méthode donne v = ${rac(fr('2eU', 'm'))} :`, 'v =', v, MS,
+      { diag: x => (Math.abs(x / (v * v) - 1) < .05 ? 'Tu as calculé v² : prends la racine.' : Math.abs(x / (v / Math.sqrt(tube ? 1e3 : 1e6)) - 1) < .05 ? `Convertis U en volts : 1 ${tube ? 'kV = 10<sup>3</sup>' : 'MV = 10<sup>6</sup>'} V.` : `U en volts, m en kilogrammes, puis la racine carrée.`),
+        solution: demo([`U = ${don(U / (tube ? 1000 : 1e6))} ${tube ? 'kV' : 'MV'} = ${sci(U, 2)} V`, `v = ${rac(fr('2eU', 'm'))} = ${rac(fr(`2 × 1,60 × 10<sup>−19</sup> × ${sci(U, 2)}`, tube ? '9,11 × 10<sup>−31</sup>' : '1,67 × 10<sup>−27</sup>'))} = ${c1(`${sci(v, 2)} ${MS}`)}`]) })] };
 }
-function independance() {
-  return { theme: 'Vitesse de sortie', parties: [fq.choix('La vitesse de sortie d\'un accélérateur linéaire dépend :', [o('ok', 'de la tension, de la charge et de la masse de la particule'), o('l', 'de la largeur des condensateurs'), o('t', 'seulement de la tension')], 'ok',
-    { colonne: true, indices: { l: 'En remplaçant E par U / L, L se simplifie.', t: 'Un électron et un proton n\'ont pas la même vitesse avec la même tension : a = qE / m.' }, solution: '<p>La méthode donne une vitesse qui dépend de U, de q et de m ; L se simplifie.</p>' })] };
+// proportionnalité : v est proportionnelle à la racine de U
+function facteur() {
+  const k = hasard([2, 3, 4]), plus = Math.random() < .5;
+  return { theme: 'Tension et vitesse', parties: [fq.nombre(`Un proton sort d'un condensateur avec une vitesse v<sub>1</sub>. Par combien faut-il ${plus ? 'multiplier' : 'diviser'} la tension U pour que sa vitesse de sortie soit ${k} fois plus ${plus ? 'grande' : 'petite'} ?`, 'facteur :', k * k, '', { tol: 1e-9, signe: false,
+    diag: x => (Math.abs(x - k) < 1e-9 ? 'U est proportionnelle à v<sup>2</sup>, pas à v.' : 'La méthode donne v<sup>2</sup> = 2eU / m : que devient v<sup>2</sup> ?'),
+    solution: demo([`v<sup>2</sup> = ${fr('2eU', 'm')} ⟺ U = ${fr('m v<sup>2</sup>', '2e')}`, `> v est ${plus ? 'multipliée' : 'divisée'} par ${k}, donc v<sup>2</sup> et U sont ${plus ? 'multipliées' : 'divisées'} par :`, `${k}<sup>2</sup> = ${c1(k * k)}`]) })] };
+}
+// d'où doit partir la particule ? (polarité au départ)
+function depart() {
+  const [nom, q] = hasard([['un proton', 1], ['un électron', -1], ['un ion Mg<sup>2+</sup>', 1], ['un ion Cl<sup>−</sup>', -1]]);
+  return { theme: 'Polarité', enonce: `<p>On veut accélérer ${nom}, sans vitesse initiale, d'une armature d'un condensateur vers l'autre.</p>`,
+    parties: [fq.choix('a) Il doit partir de l\'armature chargée :', [o('p', 'positivement'), o('m', 'négativement')], q > 0 ? 'p' : 'm', { melanger: false, indice: 'L\'armature de départ doit le repousser.', solution: `<p>Charge ${q > 0 ? 'positive : l\'armature +' : 'négative : l\'armature −'} le repousse, l'autre l'attire.</p>` }),
+      fq.choix(`b) Pendant la traversée, ${V('E')} est :`, [o('s', 'dans le sens du mouvement'), o('op', 'opposé au mouvement')], q > 0 ? 's' : 'op', { indice: `${V('F', 'él')} = q ${V('E')}, et la force doit être dans le sens du mouvement.`, solution: `<p>${V('E')} va de l'armature + vers l'armature − : ${q > 0 ? 'dans le sens du mouvement' : 'en sens inverse du mouvement'}.</p>` })] };
 }
 
 CU.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 5 · QUESTIONS', titre: 'Accélérateurs de particules',
   intro: '<p class="er-contexte">10 questions : vitesse de sortie, tension nécessaire, nombre d\'étages, polarité au bon moment, applications.</p>',
-  questions: () => melanger([vSortie(), traduction(), tension(), largeur(), etages(), polarite(), duree(), application(), independance(), vSortie()]),
+  questions: () => melanger([vSortie(), traduction(), tension(), largeur(), etages(), polarite(), duree(), application(), facteur(), depart()]),
   revoir: { href: 'module_5a_cours.html', label: 'Revoir les cours' },
   suite: { href: 'module_6.html', label: 'Module 6 : exercices →' },
 });

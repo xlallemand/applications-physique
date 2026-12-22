@@ -18,7 +18,7 @@
 <script>
 /* ============================================================
    Série du module 4 : 10 questions.
-   Sens de F⃗ (proton, électron, ion), sens de E⃗ et de la flèche de U,
+   Sens de F⃗ (proton, électron, ion), signe d'une charge, sens de E⃗ et de la flèche de U,
    valeur de E = U / L (conversion des cm), valeur de F, accélération,
    équations (q remplacé par e ou −e), nature de la trajectoire, poids
    négligeable (rapport des ordres de grandeur), déviation à la sortie.
@@ -34,6 +34,15 @@ function sensF() {
   return { theme: 'Sens de la force', enonce: `<p>${p[0][0].toUpperCase() + p[0].slice(1)} se trouve entre les armatures d'un condensateur dont l'armature du haut est chargée ${haut === '+' ? 'positivement' : 'négativement'}.</p>`,
     parties: [fq.choix(`a) Sens de ${V('E')} :`, [o('h', 'vers le haut'), o('b', 'vers le bas')], haut === '+' ? 'b' : 'h', { melanger: false, indice: V('E') + ' va de l\'armature + vers l\'armature −.', solution: '<p>De + vers −.</p>' }),
       fq.choix(`b) Sens de ${V('F', 'él')} :`, [o('h', 'vers le haut'), o('b', 'vers le bas')], bas ? 'b' : 'h', { melanger: false, indice: p[1] > 0 ? 'Charge positive : même sens que ' + V('E') + '.' : 'Charge négative : sens opposé à ' + V('E') + '.', solution: `<p>${V('F', 'él')} = q ${V('E')} avec q ${p[1] > 0 ? '> 0 : même sens' : '< 0 : sens opposé'}.</p>` })] };
+}
+// question inverse : la déviation est observée, on en déduit le signe de la charge
+function signeCharge() {
+  const haut = hasard(['+', '−']), vers = hasard(['h', 'b']), neg = (vers === 'h') === (haut === '+');
+  return { theme: 'Sens de la force', enonce: `<p>Une particule inconnue entre dans un condensateur, parallèlement aux armatures. L'armature du haut est chargée ${haut === '+' ? 'positivement' : 'négativement'}. La particule est déviée vers le ${vers === 'h' ? 'haut' : 'bas'} (poids négligeable).</p>`,
+    parties: [fq.choix('a) Quel est le signe de sa charge ?', [o('p', 'positif'), o('n', 'négatif')], neg ? 'n' : 'p', { melanger: false, indice: `Elle est attirée par l'armature ${neg ? '+' : '−'} : des charges de signes contraires s'attirent.`,
+      solution: `<p>Elle va vers l'armature ${neg ? '+ : sa charge est négative' : '− : sa charge est positive'}.</p>` }),
+    fq.choix('b) Cette particule peut être :', melanger([o('e', 'un électron'), o('p', 'un proton'), o('n', 'un neutron')]), neg ? 'e' : 'p', { indices: { n: 'Un neutron n\'a pas de charge : il ne serait pas dévié.' }, indice: 'Compare avec le signe trouvé en a).',
+      solution: `<p>${neg ? 'Un électron : q = −e.' : 'Un proton : q = +e.'}</p>` })] };
 }
 function sensU() {
   const haut = hasard(['+', '−']);
@@ -89,7 +98,7 @@ CU.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 4 · QUESTIONS', titre: 'Particule chargée dans un champ électrique uniforme',
   intro: '<p class="er-contexte">10 questions : sens de la force et du champ, E = U / L, force, accélération, équations, trajectoire, poids négligeable, déviation.</p>',
-  questions: () => melanger([sensF(), sensU(), champE(), force(), acceleration(), equation(), nature(), poids(), deviation(), sensF()]),
+  questions: () => melanger([sensF(), sensU(), champE(), force(), acceleration(), equation(), nature(), poids(), deviation(), signeCharge()]),
   revoir: { href: 'module_4a_cours.html', label: 'Revoir les cours' },
   suite: { href: 'module_5a_cours.html', label: 'Module 5 : accélérateurs →' },
 });
