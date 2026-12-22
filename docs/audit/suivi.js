@@ -339,7 +339,9 @@ window.SUIVI = {
    "dossier": "chromatographie",
    "titre": "Chromatographie sur couche mince",
    "groupe": "Terminale spécialité",
-   "etape": "a-auditer"
+   "etape": "choix",
+   "prefixe": "CM",
+   "note": "4 propositions"
   },
   {
    "dossier": "energie-puissance",
