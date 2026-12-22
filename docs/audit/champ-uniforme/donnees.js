@@ -202,12 +202,12 @@ window.AUDIT = {
   },
   {
    "id": "CU-18",
-   "t": "Espaces insécables autour de = et /",
+   "t": "Égalités et grands nombres coupés en fin de ligne",
    "type": "Présentation",
    "prio": "basse",
    "cout": "faible (20 000 à 40 000 tokens)",
-   "constat": "Le contrôle automatique trouve 301 espaces ordinaires autour de « = » et « / » dans les pages affichées : une égalité peut se couper en fin de ligne sur téléphone.",
-   "prop": "Passer l'outil de correction du dépôt sur toute l'application, puis contrôler les pages affichées.",
+   "constat": "Le contrôle automatique trouve 301 espaces ordinaires autour de « = » et « / » dans les pages affichées : une égalité peut se couper en fin de ligne sur téléphone. Les nombres calculés supérieurs à 1 000 ont le même défaut entre le « 1 » et le « 000 ».",
+   "prop": "Passer l'outil de correction du dépôt sur toute l'application, mettre une espace insécable dans les nombres (fonction fmt), puis contrôler les pages affichées.",
    "ou": "toute l'application",
    "page": "modules/module_3a_cours.html"
   },
