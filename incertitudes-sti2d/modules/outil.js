@@ -36,7 +36,7 @@
     const chips = [].concat(...S.gr.map(g => [{ id: g.id + '.x', h: `${g.xt} ${g.unite}` }, { id: g.id + '.u', h: `${g.ut} ${g.unite}` }].concat(g.dt ? [{ id: g.id + '.d', h: `${g.dt} ${g.unite}` }] : [])));
     const bonnes = {}; S.gr.forEach(g => { bonnes[g.id + '.x'] = g.id + '.x'; bonnes[g.id + '.u'] = g.id + '.u'; });
     const p1 = partieGlisser({ q: opt.q || 'Glisse les valeurs dans l\'outil, puis lance la simulation.', html, chips, bonnes, bouton: 'Lancer la simulation',
-      solution: `<p>Sur chaque ligne : la valeur, puis l'incertitude-type u.${S.gr.some(g => g.d) ? ' La précision Δ ne va pas dans l\'outil.' : ''}</p>`,
+      solution: `<p>Sur chaque ligne : la valeur, puis l'incertitude-type u.${S.gr.some(g => g.d) ? ' La précision Δ ne va pas dans l\'outil.' : ''}</p>`,
       verif(v) {
         const f = {};
         Object.keys(bonnes).forEach(k => {
