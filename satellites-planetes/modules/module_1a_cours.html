@@ -54,8 +54,8 @@ function etape1(c_) {
       ${figFrenet({ sansA: true })}
       ${LIEN}
     </div>
-    ${exemple(`<p>La Station spatiale internationale (ISS) se déplace à 7,66 km·s<sup>−1</sup> sur une orbite circulaire.</p>
-      ${demo([`${V('v')} = v ${UT}`, `= 7,66 × 10<sup>3</sup> ${UT} (en ${MS})`, '> coordonnées dans le repère de Frenet :', `v<sub>t</sub> = ${c('7,66 × 10<sup>3</sup> ' + MS)} et v<sub>n</sub> = ${c('0')}`])}`)}`);
+    ${exemple(`<p>La Station spatiale internationale (ISS) se déplace à 7,67 km·s<sup>−1</sup> sur une orbite circulaire.</p>
+      ${demo([`${V('v')} = v ${UT}`, `= 7,67 × 10<sup>3</sup> ${UT} (en ${MS})`, '> coordonnées dans le repère de Frenet :', `v<sub>t</sub> = ${c('7,67 × 10<sup>3</sup> ' + MS)} et v<sub>n</sub> = ${c('0')}`])}`)}`);
   c_.aToi(carte, [
     { titre: 'Coordonnées de la vitesse', parties: [{ type: 'choix', q: `Dans le repère de Frenet, les coordonnées du vecteur vitesse ${V('v')} d'un point en mouvement circulaire sont :`, 
         options: [o('ok', 'v<sub>t</sub> = v et v<sub>n</sub> = 0'), o('n', 'v<sub>t</sub> = 0 et v<sub>n</sub> = v'), o('xy', 'v<sub>x</sub> et v<sub>y</sub>')], bonne: 'ok',
@@ -79,8 +79,8 @@ function etape2(c_) {
       ${figFrenet({})}
       <p>a<sub>t</sub> traduit la variation de la <b>valeur</b> de la vitesse ; a<sub>n</sub> traduit le changement de <b>direction</b> de la vitesse : elle n'est jamais nulle sur un cercle.</p>
     </div>
-    ${exemple(`<p>L'ISS : v = 7,66 × 10<sup>3</sup> ${MS} sur un cercle de rayon r = 6,77 × 10<sup>6</sup> m.</p>
-      ${demo(['a<sub>n</sub> = ' + fr('v<sup>2</sup>', 'r'), '= ' + fr('(7,66 × 10<sup>3</sup>)<sup>2</sup>', '6,77 × 10<sup>6</sup>'), `≈ ${c('8,67 ' + MS2)}`])}`)}`);
+    ${exemple(`<p>L'ISS : v = 7,67 × 10<sup>3</sup> ${MS} sur un cercle de rayon r = 6,77 × 10<sup>6</sup> m.</p>
+      ${demo(['a<sub>n</sub> = ' + fr('v<sup>2</sup>', 'r'), '= ' + fr('(7,67 × 10<sup>3</sup>)<sup>2</sup>', '6,77 × 10<sup>6</sup>'), `≈ ${c('8,69 ' + MS2)}`])}`)}`);
   const [v, r] = hasard([[3.07e3, 4.22e7], [7.80e3, 6.55e6], [1.02e3, 3.84e8], [3.87e3, 2.66e7]]), an = v * v / r;
   c_.aToi(carte, [
     { titre: 'Coordonnées de l\'accélération', parties: [{ type: 'choix', q: `Dans le repère de Frenet, les coordonnées du vecteur accélération ${V('a')} d'un point en mouvement circulaire de rayon r sont :`, colonne: true, 
