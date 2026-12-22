@@ -62,7 +62,7 @@ function etape1(c_) {
         { id: 'epp', label: EPP, bonne: 'cloche', indice: `${EPP} = m g z suit l'altitude : maximale au sommet.` },
         { id: 'ec', label: EC, bonne: 'creux', indice: 'La vitesse est minimale au sommet.' }],
       solution: `<p>${EM} constante ; ${EPP} suit l'altitude ; ${EC} = ${EM} − ${EPP}.</p>` })] },
-    { titre: 'Le transfert', parties: [{ type: 'choix', q: 'Pendant la montée de la balle, il y a un transfert :', colonne: true, melanger: false,
+    { titre: 'Le transfert', parties: [{ type: 'choix', q: 'Pendant la montée de la balle, il y a un transfert :', colonne: true,
       options: [o('ok', 'd\'énergie cinétique en énergie potentielle'), o('inv', 'd\'énergie potentielle en énergie cinétique')], bonne: 'ok',
       indice: 'En montant, la balle ralentit et gagne de l\'altitude.', solution: `<p>${EC} diminue, ${EPP} augmente.</p>` }] },
   ]);
@@ -98,7 +98,7 @@ function etape2(c_) {
     { titre: 'Une chute', enonce: `<p>Un caillou de 200 g est lâché sans vitesse d'une hauteur de ${fmt(h)} m (g = 9,81 ${G}, sans frottements). On cherche sa vitesse au sol.</p>`,
       parties: [
         versCours(partieDonneesEm(CHUTE, { m: '200 g', zA: fmt(h) + ' m', vA: '0 ' + MS, zB: '0 m', vB: '?' })),
-        { type: 'choix', q: 'La conservation de l\'énergie mécanique entre A et B s\'écrit :', colonne: true, melanger: false,
+        { type: 'choix', q: 'La conservation de l\'énergie mécanique entre A et B s\'écrit :', colonne: true,
           options: [o('ok', '0 + m g z<sub>A</sub> = ½ m v<sub>B</sub><sup>2</sup> + 0'), o('inv', '½ m v<sub>B</sub><sup>2</sup> + m g z<sub>A</sub> = 0'), o('z', '0 + m g z<sub>A</sub> = ½ m v<sub>B</sub><sup>2</sup> + m g z<sub>A</sub>')], bonne: 'ok',
           indices: { inv: `En A : ${EC}(A) = 0 (lâché) et ${EPP}(A) = m g z<sub>A</sub> ; en B : ${EC}(B) = ½ m v<sub>B</sub><sup>2</sup> et ${EPP}(B) = 0.`, z: 'En B, le caillou est au sol : z<sub>B</sub> = 0, donc E<sub>pp</sub>(B) = 0.' },
           solution: `<p>${EC}(A) + ${EPP}(A) = ${EC}(B) + ${EPP}(B) : 0 + m g z<sub>A</sub> = ½ m v<sub>B</sub><sup>2</sup> + 0.</p>` },

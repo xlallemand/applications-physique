@@ -60,7 +60,7 @@ function etape1(c_) {
       parties: [{ type: 'nombre', q: `Calcule ${DEC}.`, label: `${DEC} =`, valeur: d, rel: .005, unite: 'J' + CALC,
         diag: x => (proche(x, -d) ? 'Δ = état <b>final</b> (B) moins état <b>initial</b> (A).' : proche(x, .5 * m * (vB - vA) ** 2) || proche(x, -.5 * m * (vB - vA) ** 2) ? 'Calcule chaque énergie cinétique, puis fais la différence : (v<sub>B</sub>² − v<sub>A</sub>²), pas (v<sub>B</sub> − v<sub>A</sub>)².' : 'E<sub>c</sub>(B) − E<sub>c</sub>(A).'),
         solution: calc(`${DEC} = ½ × ${fmt(m)} × ${vB}<sup>2</sup> − ½ × ${fmt(m)} × ${vA}<sup>2</sup> = ${c(fmt(d) + ' J')}`) },
-      { type: 'choix', q: 'La somme des travaux des forces est donc :', colonne: false, melanger: false, options: [o('r', 'négative : résistante'), o('m', 'positive : motrice')], bonne: 'r',
+      { type: 'choix', q: 'La somme des travaux des forces est donc :', colonne: false, melanger: false, options: [o('m', 'positive : motrice'), o('r', 'négative : résistante')], bonne: 'r',
         indice: `D'après le théorème, ${SW} = ${DEC}.`, solution: `<p>${SW} = ${DEC} < 0 : l'objet ralentit.</p>` }] },
     { titre: 'Trouver la vitesse', enonce: `<p>Un palet de 0,20 kg, lancé à v<sub>A</sub> = 5,0 ${MS}, reçoit en tout un travail de −1,6 J.</p>`,
       parties: [{ type: 'nombre', q: 'Calcule sa vitesse v<sub>B</sub> (2 chiffres significatifs).', label: 'v<sub>B</sub> =', valeur: 3, rel: .01, unite: MS + CALC, signe: false,

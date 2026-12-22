@@ -73,11 +73,11 @@ function etape1(c_) {
   c_.aToi(carte, [
     { titre: 'Un proton accéléré', enonce: `<p>Un proton (m<sub>p</sub> = 1,67 × 10<sup>−27</sup> kg, e = 1,60 × 10<sup>−19</sup> C) part du repos en O et est accéléré jusqu'en B sous U = ${fmt(U)} V.</p>`,
       parties: [
-        { type: 'choix', q: `Le travail de la force électrique entre O et B vaut :`, colonne: false, melanger: false,
+        { type: 'choix', q: `Le travail de la force électrique entre O et B vaut :`, colonne: false,
           options: [o('p', '+e U'), o('m', '−e U'), o('L', 'e U × L')], bonne: 'p',
           indices: { m: 'Le proton est accéléré : la force favorise le mouvement, le travail est moteur (positif).', L: 'Le travail d\'une force électrique est q U : la largeur L est déjà dans U = E × L.' },
           solution: `<p>Travail moteur : ${WE} = +e U.</p>` },
-        { type: 'choix', q: 'D\'après le théorème de l\'énergie cinétique entre O et B :', colonne: true, melanger: false,
+        { type: 'choix', q: 'D\'après le théorème de l\'énergie cinétique entre O et B :', colonne: true,
           options: [o('ok', `½ m<sub>p</sub> ${v2(vB)} − 0 = e U`), o('inv', `0 − ½ m<sub>p</sub> ${v2(vB)} = e U`), o('sq', `½ m<sub>p</sub> ${vB} = e U`)], bonne: 'ok',
           indices: { inv: 'ΔE<sub>c</sub> = E<sub>c</sub>(B) − E<sub>c</sub>(O) : l\'état <b>final</b> moins l\'état <b>initial</b> (v<sub>0</sub> = 0).', sq: 'E<sub>c</sub> = ½ m v<sup>2</sup> : la vitesse est au carré.' },
           solution: `<p>${DEC} = ${WE} : ½ m<sub>p</sub> ${v2(vB)} − 0 = e U.</p>` },
@@ -107,14 +107,14 @@ function etape2(c_) {
   c_.aToi(carte, [
     { titre: 'Un électron accéléré', enonce: `<p>Un électron (m<sub>e</sub> = 9,11 × 10<sup>−31</sup> kg, e = 1,60 × 10<sup>−19</sup> C) entre en O à ${sci(vi, 1)} ${MS} dans un condensateur soumis à U = ${U} V ; il va de l'armature − vers l'armature +.</p>`,
       parties: [
-        { type: 'choix', q: 'Le travail de la force électrique entre O et B vaut :', colonne: false, melanger: false,
+        { type: 'choix', q: 'Le travail de la force électrique entre O et B vaut :', colonne: false,
           options: [o('p', '+e U'), o('m', '−e U'), o('0', '0')], bonne: 'p', indices: { m: 'L\'électron est attiré par l\'armature + : la force est dans le sens du mouvement, travail moteur.', 0: 'La force est parallèle au déplacement.' },
           solution: '<p>Travail moteur : W = +e U.</p>' },
-        { type: 'choix', q: 'D\'après le théorème de l\'énergie cinétique entre O et B :', colonne: true, melanger: false,
+        { type: 'choix', q: 'D\'après le théorème de l\'énergie cinétique entre O et B :', colonne: true,
           options: [o('ok', `½ m ${v2(vB)} − ½ m ${v2(v0)} = e U`), o('sans', `½ m ${v2(vB)} = e U`), o('inv', `½ m ${v2(v0)} − ½ m ${v2(vB)} = e U`)], bonne: 'ok',
           indices: { sans: `L'électron a une vitesse initiale : E<sub>c</sub>(O) = ½ m ${v2(v0)} n'est pas nulle.`, inv: 'ΔE<sub>c</sub> = état <b>final</b> (B) moins état <b>initial</b> (O).' },
           solution: `<p>½ m ${v2(vB)} − ½ m ${v2(v0)} = e U.</p>` },
-        { type: 'choix', q: `On isole ${vB} :`, colonne: false, melanger: false,
+        { type: 'choix', q: `On isole ${vB} :`, colonne: false,
           options: [o('ok', `${vB} = ${rac(`${fr('2 e U', 'm')} + ${v2(v0)}`)}`), o('add', `${vB} = ${rac(fr('2 e U', 'm'))} + ${v0}`), o('moins', `${vB} = ${rac(`${fr('2 e U', 'm')} − ${v2(v0)}`)}`)], bonne: 'ok',
           indices: { add: 'La racine d\'une somme n\'est pas la somme des racines : isole d\'abord v<sub>B</sub><sup>2</sup>.', moins: `½ m ${v2(v0)} passe de l'autre côté du signe = : il change de signe.` },
           solution: demo([`½ m ${v2(vB)} = e U + ½ m ${v2(v0)}`, `⟺ ${v2(vB)} = ${fr('2 e U', 'm')} + ${v2(v0)}`, `⟺ ${vB} = ${rac(`${fr('2 e U', 'm')} + ${v2(v0)}`)}`]) },

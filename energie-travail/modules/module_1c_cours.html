@@ -83,10 +83,10 @@ function etape2(c_) {
       ${calc(`${WP} = m g h = 0,050 × 9,81 × 2,0 = ${c('0,98 J')}`)}`)}`);
   c_.aToi(carte, [
     { titre: 'Sur chaque portion', enonce: '<p>Un objet descend de A à B ; on décompose : A → C vertical vers le bas, puis C → B horizontal.</p>',
-      parties: [{ type: 'choix', q: `Sur la portion horizontale C → B, W<sub>CB</sub>(${nomV('P')}) vaut :`, colonne: false, melanger: false,
+      parties: [{ type: 'choix', q: `Sur la portion horizontale C → B, W<sub>CB</sub>(${nomV('P')}) vaut :`, colonne: false,
         options: [o('0', '0'), o('pc', 'P × CB'), o('mc', '−P × CB')], bonne: '0', indice: 'Le poids est vertical : il est perpendiculaire au déplacement horizontal (α = 90°).',
         solution: '<p>α = 90°, cos 90° = 0 : le poids ne travaille pas sur un trajet horizontal.</p>' },
-      { type: 'choix', q: `Sur la portion verticale A → C (vers le bas), W<sub>AC</sub>(${nomV('P')}) vaut :`, colonne: false, melanger: false,
+      { type: 'choix', q: `Sur la portion verticale A → C (vers le bas), W<sub>AC</sub>(${nomV('P')}) vaut :`, colonne: false,
         options: [o('p', 'P × AC'), o('m', '−P × AC'), o('0', '0')], bonne: 'p', indices: { m: 'Le poids et le déplacement sont vers le bas : α = 0°, cos 0° = 1.', 0: 'Ici, le déplacement est vertical, comme le poids.' },
         solution: '<p>α = 0° : W<sub>AC</sub> = P × AC = m g h.</p>' }] },
   ]);

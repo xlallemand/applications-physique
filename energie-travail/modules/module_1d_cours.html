@@ -83,7 +83,7 @@ function etape2(c_) {
   const U = hasard([500, 1500, 3000]), w = 1.6e-19 * U;
   c_.aToi(carte, [
     { titre: 'Moteur ou résistant ?', parties: [{ type: 'choix', q: 'Un électron entre dans un condensateur par l\'armature + et se dirige vers l\'armature −. Le travail de la force électrique est :', colonne: false, melanger: false,
-      options: [o('r', 'résistant : W = −e U'), o('m', 'moteur : W = e U')], bonne: 'r',
+      options: [o('m', 'moteur : W = e U'), o('r', 'résistant : W = −e U')], bonne: 'r',
       indice: 'L\'électron, négatif, est attiré par l\'armature + : la force est dirigée vers l\'armature +, opposée à son mouvement.',
       solution: '<p>La force est opposée au déplacement : l\'électron est freiné, W = −e U.</p>' }] },
     { titre: 'Un électron accéléré', enonce: `<p>Un électron (e = 1,60 × 10<sup>−19</sup> C) traverse un condensateur de l'armature − à l'armature +, soumis à U = ${fmt(U)} V.</p>`,

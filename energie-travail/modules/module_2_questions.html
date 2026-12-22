@@ -48,7 +48,7 @@ function variation() {
   return { theme: 'Variation d\'énergie cinétique', enonce: `<p>Un objet de ${fmt(m)} kg passe de ${vA} = ${va} ${MS} à ${vB} = ${vb} ${MS}.</p>`,
     parties: [nb(`a) Calcule ${DEC}.`, `${DEC} =`, d, 'J', { signe: true, rel: .005, diag: x => (proche(x, -d) ? 'Δ = final (B) − initial (A).' : 'E<sub>c</sub>(B) − E<sub>c</sub>(A), en calculant chaque énergie.'),
       solution: demo([`${DEC} = ½ m ${v2(vB)} − ½ m ${v2(vA)}`, `= ½ × ${fmt(m)} × ${vb}<sup>2</sup> − ½ × ${fmt(m)} × ${va}<sup>2</sup>`, `= ${fmt(d)} J`]) }),
-      fq.choix('b) La somme des travaux des forces est :', [o('n', 'négative'), o('p', 'positive'), o('0', 'nulle')], 'n', { melanger: false, indice: `D'après le théorème, ΣW = ${DEC}.`, solution: '<p>ΣW = ΔE<sub>c</sub> < 0 : les forces ont freiné l\'objet.</p>' })] };
+      fq.choix('b) La somme des travaux des forces est :', [o('p', 'positive'), o('n', 'négative'), o('0', 'nulle')], 'n', { melanger: false, indice: `D'après le théorème, ΣW = ${DEC}.`, solution: '<p>ΣW = ΔE<sub>c</sub> < 0 : les forces ont freiné l\'objet.</p>' })] };
 }
 
 /* ---------- 3-6. Méthode détaillée ---------- */
@@ -80,9 +80,9 @@ function sortieDetail() {
   const p = hasard([['un proton', M_P, '1,67 × 10<sup>−27</sup>', 'p'], ['un électron', M_E, '9,11 × 10<sup>−31</sup>', 'e']]), U = hasard([100, 1000, 5000]), v = Math.sqrt(2 * E_CH * U / p[1]);
   const WE = `W<sub>AB</sub>(${V('F', 'él')})`;
   return { theme: 'Méthode : accélérateur linéaire', enonce: `<p>${p[0][0].toUpperCase() + p[0].slice(1)} (m = ${p[2]} kg, |q| = e = 1,60 × 10<sup>−19</sup> C) entre en A sans vitesse initiale dans un condensateur soumis à U = ${fmt(U)} V, qui l'accélère jusqu'en B. Le poids est négligeable.</p>`,
-    parties: [fq.choix(`Le travail ${WE} de la force électrique vaut :`, [o('p', '+e U'), o('m', '−e U'), o('0', '0')], 'p', { melanger: false,
+    parties: [fq.choix(`Le travail ${WE} de la force électrique vaut :`, [o('p', '+e U'), o('m', '−e U'), o('0', '0')], 'p', {
         indices: { m: 'La particule est accélérée : la force favorise le mouvement, le travail est moteur (positif).', 0: 'La force est parallèle au déplacement.' }, solution: `<p>Travail moteur : ${WE} = +e U.</p>` }),
-      fq.choix('D\'après le théorème de l\'énergie cinétique entre A et B :', [o('ok', `½ m ${v2(vB)} − 0 = e U`), o('inv', `0 − ½ m ${v2(vB)} = e U`), o('sq', `½ m ${vB} = e U`)], 'ok', { melanger: false, colonne: true,
+      fq.choix('D\'après le théorème de l\'énergie cinétique entre A et B :', [o('ok', `½ m ${v2(vB)} − 0 = e U`), o('inv', `0 − ½ m ${v2(vB)} = e U`), o('sq', `½ m ${vB} = e U`)], 'ok', { colonne: true,
         indices: { inv: 'Δ = état <b>final</b> (B) moins état <b>initial</b> (A).', sq: 'E<sub>c</sub> = ½ m v<sup>2</sup> : la vitesse est au carré.' }, solution: `<p>${DEC} = ${WE} : ½ m ${v2(vB)} − 0 = e U.</p>` }),
       sc(`Isole ${vB} et calcule-la.`, `${vB} =`, v, MS, { diag: x => (proche(x, v * v, .05) ? 'Prends la racine.' : proche(x, v / Math.SQRT2, .03) ? 'v<sub>B</sub>² = 2 e U / m : le 2.' : '½ m v<sub>B</sub>² = e U.'),
         solution: demo([`½ m ${v2(vB)} = e U`, `⟺ ${vB} = ${rac(fr('2 e U', 'm'))}`, `= ${rac(fr(`2 × 1,60 × 10<sup>−19</sup> × ${fmt(U)}`, p[2]))}`, `= ${sci(v, 2)} ${MS}`]) })] };

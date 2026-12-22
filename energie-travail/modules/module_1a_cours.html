@@ -81,7 +81,7 @@ function etape1(c_) {
       parties: [{ type: 'nombre', q: `Calcule ${WF}.`, label: `${WF} =`, valeur: 50, unite: 'J' + CALC, rel: .01, diag: diagW(25, 4, 60), solution: calc(`${WF} = 25 × 4,0 × cos 60° = 25 × 4,0 × 0,5 = ${c('50 J')}`) }] },
     { titre: 'Calcul 2', enonce: '<p>F = 12 N, AB = 3,0 m, α = 135°.</p>',
       parties: [{ type: 'nombre', q: `Calcule ${WF} (3 chiffres significatifs).`, label: `${WF} =`, valeur: 12 * 3 * cosd(135), unite: 'J' + CALC, rel: .01, diag: diagW(12, 3, 135), solution: calc(`${WF} = 12 × 3,0 × cos 135° = ${c('−25,5 J')}`) }] },
-    { titre: 'L\'angle', parties: [{ type: 'choix', q: 'Une force fait un angle de 20° avec la direction <b>opposée</b> au déplacement. Quel angle α faut-il mettre dans la formule ?', colonne: false, melanger: false,
+    { titre: 'L\'angle', parties: [{ type: 'choix', q: 'Une force fait un angle de 20° avec la direction <b>opposée</b> au déplacement. Quel angle α faut-il mettre dans la formule ?', colonne: false,
       options: [o('160', 'α = 160°'), o('20', 'α = 20°'), o('70', 'α = 70°')], bonne: '160',
       indices: { 20: 'α se mesure entre la force et le déplacement A → B, pas avec la direction opposée.', 70: '70° = 90° − 20° : l\'angle est mesuré à partir du déplacement, pas de sa perpendiculaire.' },
       solution: '<p>α = 180° − 20° = 160° : le travail sera négatif.</p>' }] },

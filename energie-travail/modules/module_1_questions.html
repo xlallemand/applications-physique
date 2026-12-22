@@ -48,7 +48,7 @@ function resistant() {
   const F = hasard([15, 40, 120]), AB = hasard([1.5, 2.0, 6.0]), a = hasard([110, 135, 160]), w = F * AB * cosd(a);
   return { theme: 'Angle obtus', enonce: `<p>F = ${F} N, AB = ${fmt(AB)} m, α = ${a}°.</p>`,
     parties: [nb(`a) Calcule ${WF} (3 chiffres significatifs).`, `${WF} =`, w, 'J', { diag: diagW(F, AB, a), solution: `<p>${WF} = ${F} × ${fmt(AB)} × cos ${a}° = ${r3(w)} J</p>` }),
-      fq.choix('b) Ce travail est :', [o('r', 'résistant'), o('m', 'moteur'), o('n', 'nul')], 'r', { melanger: false, indice: '90° < α ≤ 180° : cos α < 0.', solution: '<p>W < 0 : travail résistant, la force ne favorise pas le déplacement.</p>' })] };
+      fq.choix('b) Ce travail est :', [o('m', 'moteur'), o('r', 'résistant'), o('n', 'nul')], 'r', { melanger: false, indice: '90° < α ≤ 180° : cos α < 0.', solution: '<p>W < 0 : travail résistant, la force ne favorise pas le déplacement.</p>' })] };
 }
 function signe() {
   const a = hasard([0, 45, 90, 100, 180]), bonne = a < 90 ? 'm' : a === 90 ? 'n' : 'r';
@@ -59,7 +59,7 @@ function verticale() {
   const F = hasard([30, 50, 80]), AB = hasard([2.0, 4.0, 10]), b = hasard([20, 30, 40]), a = 90 - b, w = F * AB * cosd(a);
   return { theme: 'Repérer l\'angle', enonce: `<p>On tire une caisse sur un sol horizontal, de A à B (AB = ${fmt(AB)} m), avec une corde qui fait un angle de ${b}° avec la <b>verticale</b> ; la tension de la corde vaut F = ${F} N.</p>`,
     parties: [fq.choix('a) Quel angle α faut-il utiliser dans la formule du travail ?', [o('ok', `α = ${a}°`), o('b', `α = ${b}°`), o('c', `α = ${180 - b}°`)], 'ok',
-      { melanger: false, indices: { b: 'Cet angle est mesuré par rapport à la verticale : α se mesure par rapport au déplacement (horizontal).', c: 'La corde tire vers l\'avant et vers le haut : α est aigu.' }, solution: `<p>Le déplacement est horizontal : α = 90° − ${b}° = ${a}°.</p>` }),
+      { indices: { b: 'Cet angle est mesuré par rapport à la verticale : α se mesure par rapport au déplacement (horizontal).', c: 'La corde tire vers l\'avant et vers le haut : α est aigu.' }, solution: `<p>Le déplacement est horizontal : α = 90° − ${b}° = ${a}°.</p>` }),
       nb(`b) Calcule ${WF} (3 chiffres significatifs).`, `${WF} =`, w, 'J', { diag: v => (proche(v, F * AB * cosd(b), .02) ? 'Tu as utilisé l\'angle avec la verticale.' : diagW(F, AB, a)(v)), solution: `<p>${WF} = ${F} × ${fmt(AB)} × cos ${a}° = ${r3(w)} J</p>` })] };
 }
 function conversion() {
@@ -95,12 +95,12 @@ function electron() {
 }
 function nul() {
   const s = hasard([['un satellite en orbite circulaire autour de la Terre : l\'attraction de la Terre', 'ok'], ['la bille d\'un pendule : la tension du fil', 'ok'], ['un palet qui glisse sur une table horizontale : le poids', 'ok']]);
-  return { theme: 'Travail nul', parties: [fq.choix(`Pour ${s[0]}, le travail au cours du mouvement est :`, [o('ok', 'nul : la force est toujours perpendiculaire au mouvement'), o('m', 'moteur'), o('r', 'résistant')], 'ok',
+  return { theme: 'Travail nul', parties: [fq.choix(`Pour ${s[0]}, le travail au cours du mouvement est :`, [o('m', 'moteur'), o('r', 'résistant'), o('ok', 'nul : la force est toujours perpendiculaire au mouvement')], 'ok',
     { melanger: false, colonne: true, indice: 'Regarde l\'angle entre la force et la vitesse, à chaque instant.', solution: '<p>Force toujours perpendiculaire au mouvement : travail toujours nul.</p>' })] };
 }
 function chemin() {
   return { theme: 'Chemin suivi', parties: [fq.choix('Un enfant descend d\'un toboggan droit, puis du même point, d\'un toboggan en spirale qui arrive au même endroit. Le travail de son poids est :', [o('ok', 'le même dans les deux cas'), o('s', 'plus grand pour la spirale (trajet plus long)'), o('d', 'plus grand pour le toboggan droit')], 'ok',
-    { melanger: false, colonne: true, indices: { s: 'Le travail du poids ne dépend que de l\'altitude descendue, pas de la longueur du trajet.', d: 'Le travail du poids ne dépend pas du chemin suivi.' }, solution: `<p>${WP} = m g h : seule l'altitude descendue compte.</p>` })] };
+    { colonne: true, indices: { s: 'Le travail du poids ne dépend que de l\'altitude descendue, pas de la longueur du trajet.', d: 'Le travail du poids ne dépend pas du chemin suivi.' }, solution: `<p>${WP} = m g h : seule l'altitude descendue compte.</p>` })] };
 }
 
 ET.serie({

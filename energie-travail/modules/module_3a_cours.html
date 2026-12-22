@@ -82,7 +82,7 @@ function etape2(c_) {
       parties: [{ type: 'nombre', q: `Calcule ${EPP} du pot <b>s'il tombe au sol</b>.`, label: `${EPP} =`, valeur: -m * 10 * z, tol: .01, unite: 'J', dec: 0,
         diag: x => (proche(x, m * 10 * z) ? `Le sol est <b>sous</b> l'origine : z<sub>sol</sub> = −${fmt(z)} m.` : `${EPP} = m g z<sub>sol</sub>, avec z<sub>sol</sub> = −${fmt(z)} m.`),
         solution: calc(`${EPP} = ${fmt(m)} × 10 × (−${fmt(z)}) = ${c(fmt(-m * 10 * z) + ' J')}`) },
-      { type: 'choix', q: `Avec l'origine au sol, la variation de ${EPP} pendant la chute serait :`, colonne: false, melanger: false,
+      { type: 'choix', q: `Avec l'origine au sol, la variation de ${EPP} pendant la chute serait :`, colonne: false,
         options: [o('meme', `la même : −${fmt(m * 10 * z)} J`), o('opp', `+${fmt(m * 10 * z)} J`), o('nul', '0 J')], bonne: 'meme',
         indice: `${EPP} change avec l'origine, pas sa variation.`, solution: `<p>De ${fmt(m * 10 * z)} J à 0 J : la même variation, −${fmt(m * 10 * z)} J.</p>` }] },
   ]);
