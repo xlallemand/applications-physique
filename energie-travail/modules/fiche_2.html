@@ -42,7 +42,9 @@ document.getElementById('fiche').innerHTML = `
       <thead><tr><th>Situation</th><th>Théorème</th><th>Résultat</th></tr></thead>
       <tbody><tr><td>pomme lâchée de 10 m (g = 10)</td><td>½ m v<sub>B</sub>² − 0 = m g h</td><td>v<sub>B</sub> = ${rac('2 g h')} ≈ 14 ${MS}</td></tr>
         <tr><td>pomme lancée à 10 ${MS} (g = 9,81)</td><td>0 − ½ m v<sub>A</sub>² = −m g h</td><td>h = v<sub>A</sub>² / (2g) = 5,1 m</td></tr>
-        <tr><td>curling : 18 kg, 1 ${MS}, f = 0,7 N</td><td>0 − ½ m v<sub>A</sub>² = −f × AB</td><td>AB = m v<sub>A</sub>² / (2f) ≈ 13 m</td></tr></tbody></table></div>
+        <tr><td>curling : 18 kg, 1 ${MS}, f = 0,7 N</td><td>0 − ½ m v<sub>A</sub>² = −f × AB</td><td>AB = m v<sub>A</sub>² / (2f) ≈ 13 m</td></tr>
+        <tr><td>luge sur une pente : 30 kg, h = 8,0 m, AB = 50 m, f = 20 N</td><td>½ m v<sub>B</sub>² − 0 = m g h − f × AB</td><td>v<sub>B</sub> = ${rac('2 (m g h − f × AB) / m')} = 9,5 ${MS}</td></tr></tbody></table></div>
+    <p><b>Sur une pente</b> : la <b>hauteur h</b> pour le poids, la <b>longueur AB</b> pour les frottements.</p>
     <div class="som-fiche-figs">${schemaMvt({ sens: 'bas', objet: 'pomme', forces: ['P'], d: 'h', angles: true }, { vA: '0', vB: '?', d: '10 m' })}
       ${schemaMvt({ sens: 'droite', objet: 'pierre', forces: ['P', 'RN', 'f'], d: 'AB', angles: true }, { vA: '1 ' + MS, vB: '0', d: '?', f: '0,7 N' })}</div>
   </section>

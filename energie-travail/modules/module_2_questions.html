@@ -29,7 +29,7 @@
         frottement, vitesse après une chute avec vitesse initiale,
         tension nécessaire
    ============================================================ */
-const { o, fq, fmt, cs, sci, proche, fr, rac, demo, hasard, W, V, nomV, MS, E_CH, M_P, M_E, schemaMvt, partieDonnees, partieAngles, partieEquation } = ET;
+const { o, fq, fmt, cs, sci, proche, fr, rac, demo, hasard, W, V, nomV, MS, E_CH, M_P, M_E, schemaMvt, partieDonnees, partieAngles, partieTravauxPente, partieEquation } = ET;
 const G = 'm·s<sup>−2</sup>', g = 9.81, EC = 'E<sub>c</sub>', DEC = 'Δ<sub>AB</sub>E<sub>c</sub>';
 const nb = (q, label, valeur, unite, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, rel: .01, calc: true, signe: false }, opts);
 const sc = (q, label, valeur, unite, opts) => Object.assign({ type: 'sci', q, label, valeur, unite, cs: 2, rel: .03, calc: true }, opts);
@@ -88,7 +88,20 @@ function sortieDetail() {
         solution: demo([`½ m ${v2(vB)} = e U`, `⟺ ${vB} = ${rac(fr('2 e U', 'm'))}`, `= ${rac(fr(`2 × 1,60 × 10<sup>−19</sup> × ${fmt(U)}`, p[2]))}`, `= ${sci(v, 2)} ${MS}`]) })] };
 }
 
-/* ---------- 7-10. Résultat demandé directement ---------- */
+// descente d'une pente : la hauteur h pour le poids, la longueur AB pour les frottements
+function pente() {
+  const [t, m, AB, h, f, objet] = hasard([['Un enfant sur sa luge (40 kg en tout)', 40, 60, 9.0, 25, 'luge'], ['Un skieur de 75 kg', 75, 120, 20, 50, 'bloc'], ['Une caisse de 25 kg, sur un toboggan de livraison,', 25, 6.0, 2.5, 55, 'bloc']]);
+  const E = m * g * h - f * AB, v = Math.sqrt(2 * E / m), F2 = x => cs(x, 2), S = { sens: 'pente', objet, forces: ['P', 'RN', 'f'] };
+  return { theme: 'Descente d\'une pente', enonce: `<p>${t} part sans vitesse du haut d'une pente : longueur AB = ${F2(AB)} m, dénivelé h = ${F2(h)} m, frottements f = ${F2(f)} N (g = 9,81 ${G}).</p>`,
+    parties: [partieTravauxPente(S, { solution: `<p>Le poids travaille sur la <b>hauteur</b> h, les frottements sur la <b>longueur</b> AB ; la réaction normale ne travaille pas.</p>` }),
+      nb('Calcule sa vitesse en bas de la pente (3 chiffres significatifs).', `${vB} =`, v, MS, {
+        diag: x => (proche(x, v * v, .02) ? 'Prends la racine carrée.' : proche(x, Math.sqrt(2 * g * h), .02) ? 'Tu as oublié les frottements : − f × AB.'
+          : [m * g * AB - f * h, m * g * h - f * h, m * g * AB - f * AB].some(e => e > 0 && proche(x, Math.sqrt(2 * e / m), .02)) ? '<b>h et AB confondus</b> : la hauteur h pour le poids, la longueur AB pour les frottements.'
+          : proche(x, Math.sqrt(2 * (E + 2 * f * AB) / m), .02) ? 'Le travail des frottements est négatif : − f × AB.' : `½ m ${v2(vB)} − 0 = m g h − f × AB.`),
+        solution: `${schemaMvt(Object.assign({ angles: true }, S), { m: m + ' kg', vA: '0', vB: '?', h: F2(h) + ' m', d: F2(AB) + ' m', f: F2(f) + ' N' })}${demo([`½ m ${v2(vB)} − 0 = m g h − f × AB`, `⟺ ${vB} = ${rac(fr('2 (m g h − f × AB)', 'm'))}`, `= ${rac(fr(`2 × (${m} × 9,81 × ${F2(h)} − ${F2(f)} × ${F2(AB)})`, m))}`, `= ${r3(v)} ${MS}`])}` })] };
+}
+
+/* ---------- 8-10. Résultat demandé directement ---------- */
 function hauteur() {
   const v = hasard([6.0, 9.0, 15]), h = v * v / (2 * g);
   return { theme: 'Hauteur atteinte', parties: [nb(`Une balle est lancée verticalement vers le haut à ${fmt(v)} ${MS} (g = 9,81 ${G}, air négligé). Quelle hauteur gagne-t-elle ? (3 chiffres significatifs)`, 'h =', h, 'm',
@@ -118,8 +131,8 @@ function tension() {
 ET.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 2 · QUESTIONS', titre: 'Théorème de l\'énergie cinétique',
-  intro: '<p class="er-contexte">10 questions : énergie cinétique, puis le théorème de l\'énergie cinétique avec la méthode détaillée (schéma, angles, théorème écrit), et pour finir des résultats à trouver directement (hauteur, force de frottement, vitesse, tension).</p>',
-  questions: () => [energie(), variation(), theoreme(), chuteDetail(), arretDetail(), sortieDetail(), hauteur(), frottement(), chute(), tension()],
+  intro: '<p class="er-contexte">10 questions : énergie cinétique, puis le théorème de l\'énergie cinétique avec la méthode détaillée (schéma, angles, théorème écrit), une descente de pente, et pour finir des résultats à trouver directement (hauteur ou vitesse, force de frottement, tension).</p>',
+  questions: () => [energie(), variation(), theoreme(), chuteDetail(), arretDetail(), sortieDetail(), pente(), hasard([hauteur, chute])(), frottement(), tension()],
   revoir: { href: 'module_2a_cours.html', label: 'Revoir les cours' },
   suite: { href: 'fiche_2.html', label: 'Fiche récapitulative →' },
 });

@@ -40,7 +40,7 @@
       « À toi » : palet de 170 g à 6,0 m·s⁻¹, f = 0,30 N : 10,2 m
    ============================================================ */
 const { exemple } = COURS;
-const { fmt, proche, fr, rac, demo, W, V, nomV, MS, CALC, schemaMvt, partieDonnees, partieAngles, partieEquation, versCours } = ET;
+const { fmt, proche, fr, rac, demo, W, V, nomV, MS, CALC, schemaMvt, partieDonnees, partieAngles, partieTravauxPente, partieEquation, versCours } = ET;
 const calc = h => `<p class="crs-calc">${h}</p>`;
 const c = h => `<span class="c">${h}</span>`;
 const DEC = 'Δ<sub>AB</sub>E<sub>c</sub>', vA = 'v<sub>A</sub>', vB = 'v<sub>B</sub>', G = 'm·s<sup>−2</sup>';
@@ -116,15 +116,50 @@ function etape3(c_) {
   return carte;
 }
 
+/* ---------- 4. Exemple 4 : descente d'une pente avec frottements ---------- */
+const PENTE = { sens: 'pente', objet: 'luge', forces: ['P', 'RN', 'f'] };
+function etape4(c_) {
+  const carte = c_.carte('4. Une pente avec des frottements');
+  c_.ajouter(carte, `<div class="cours-bloc"><p>Sur une pente, il y a <b>deux longueurs</b> à ne pas confondre :</p>
+      <ul class="er-liste"><li>la <b>hauteur h</b> (dénivelé, à la verticale) pour le <b>poids</b> : ${W('P')} = m g h, quel que soit le chemin ;</li>
+        <li>la <b>longueur AB</b> de la pente (distance parcourue) pour les <b>frottements</b> : ${W('f')} = −f × AB.</li></ul>
+      <p>La réaction normale est perpendiculaire à la pente : ${W('RN')} = 0.</p></div>
+    ${exemple(`<p>Exemple 4 : un enfant sur sa luge (m = 30 kg en tout) part sans vitesse du haut d'une pente enneigée de longueur AB = 50 m et de dénivelé h = 8,0 m. Les frottements valent f = 20 N. Quelle est sa vitesse en bas ? (g = 9,81 ${G})</p>
+      ${schemaMvt(Object.assign({ angles: true }, PENTE), { m: '30 kg', vA: '0', vB: '?', h: '8,0 m', d: '50 m', f: '20 N' })}
+      <p>Bilan des forces : poids ${nomV('P')}, réaction normale ${nomV('RN')}, frottements ${nomV('f')}.</p>
+      <p><b>Travail de chaque force</b> :</p>
+      ${demo([`${W('P')} = m g h`, '= 30 × 9,81 × 8,0', `= ${c('2,35 × 10<sup>3</sup> J')}`, '> moteur : la luge descend'])}
+      ${demo([`${W('f')} = f × AB × cos 180°`, '= −20 × 50', `= ${c('−1,0 × 10<sup>3</sup> J')}`, '> résistant'])}
+      ${demo([`${W('RN')} = ${c('0')}`, `> ${nomV('RN')} ⊥ au déplacement`])}
+      <p>D'après le théorème de l'énergie cinétique entre A et B :</p>
+      ${demo([`${DEC} = ${W('P')} + ${W('RN')} + ${W('f')}`, `⟺ ½ m ${v2(vB)} − ½ m ${v2(vA)} = m g h + 0 − f × AB`, `> avec ${vA} = 0 :`, `½ m ${v2(vB)} = m g h − f × AB`, `⟺ ${vB} = ${rac(fr('2 (m g h − f × AB)', 'm'))}`, `= ${rac(fr('2 × (30 × 9,81 × 8,0 − 20 × 50)', '30'))}`, `= ${c('9,5 ' + MS)}`])}
+      <p>Sans frottements, elle arriverait à ${rac('2 g h')} = 13 ${MS}.</p>`, 'Exemple 4 (traité)')}`);
+  // skieur : 70 kg, AB = 80 m, h = 15 m, f = 60 N
+  const m = 70, h = 15, L = 80, f = 60, E = m * 9.81 * h - f * L, v = Math.sqrt(2 * E / m);
+  c_.aToi(carte, [{ titre: 'Une descente en luge', enonce: `<p>Une personne sur sa luge (<b>70 kg</b> en tout) part sans vitesse du haut d'une pente de longueur AB = <b>80 m</b> et de dénivelé h = <b>15 m</b>. Les frottements valent f = <b>60 N</b>. Quelle est sa vitesse en bas ? (g = 9,81 ${G})</p>`,
+    parties: [
+      versCours(partieDonnees(PENTE, { m: '70 kg', vA: '0 ' + MS, vB: '?', h: '15 m', d: '80 m', f: '60 N' })),
+      versCours(partieTravauxPente(PENTE)),
+      partieEquation(PENTE, { solution: `<p>Le poids sur la hauteur h, les frottements sur la longueur AB : ½ m ${v2(vB)} − ½ m ${v2(vA)} = m g h − f × AB.</p>` }),
+      { type: 'nombre', q: `Isole ${vB} (avec ${vA} = 0) et calcule-la (3 chiffres significatifs).`, label: `${vB} =`, valeur: v, rel: .01, unite: MS + CALC, signe: false,
+        diag: x => (proche(x, v * v, .02) ? 'Tu as trouvé v² : prends la <b>racine carrée</b>.' : proche(x, Math.sqrt(2 * 9.81 * h), .02) ? 'Tu as oublié les frottements : − f × AB.'
+          : proche(x, Math.sqrt(2 * (m * 9.81 * L - f * h) / m), .02) || proche(x, Math.sqrt(2 * (m * 9.81 * h - f * h) / m), .02) || proche(x, Math.sqrt(2 * (m * 9.81 * L - f * L) / m), .02) ? '<b>h et AB confondus</b> : la hauteur h pour le poids, la longueur AB pour les frottements.'
+          : proche(x, Math.sqrt(2 * (E + 2 * f * L) / m), .02) ? 'Le travail des frottements est négatif : − f × AB.' : proche(x, v / Math.SQRT2, .02) ? 'N\'oublie pas le 2, qui vient de ½ m v².' : `½ m ${v2(vB)} = m g h − f × AB.`),
+        solution: demo([`½ m ${v2(vB)} = m g h − f × AB`, `⟺ ${vB} = ${rac(fr('2 (m g h − f × AB)', 'm'))}`, `= ${rac(fr('2 × (70 × 9,81 × 15 − 60 × 80)', '70'))}`, `= ${c('12,5 ' + MS)}`]) },
+    ] }]);
+  return carte;
+}
+
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p><b>Méthode</b> : schéma (A, B, données) ; bilan des forces et angles ; théorème ${DEC} = Σ W<sub>AB</sub> (⊥ → 0) ; isoler l'inconnue.</p></div>
+  c_.ajouter(carte, `<div class="cle"><p><b>Méthode</b> : schéma (A, B, données) ; bilan des forces et angles ; théorème ${DEC} = Σ W<sub>AB</sub> (⊥ → 0) ; isoler l'inconnue.</p></div>
+    <div class="cle"><p><b>Sur une pente</b> : la hauteur h pour le poids (m g h), la longueur AB pour les frottements (−f × AB).</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2d_cours.html">Cours : accélérateur linéaire →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#pesanteur">Fiche récapitulative</a></div>`);
   return carte;
 }
 
-new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, etape4, aRetenir]);
 ET.menu('module_2c_cours');
 </script>
 </body>

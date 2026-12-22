@@ -970,11 +970,12 @@
      SCHÉMA DU THÉORÈME DE L'ÉNERGIE CINÉTIQUE
      ET.schemaMvt(o, vals)
        o = { sens: 'droite' (déplacement horizontal de A vers B) | 'bas' (chute de A vers B)
-                   | 'haut' (lancer vers le haut, de A jusqu'au sommet B),
+                   | 'haut' (lancer vers le haut, de A jusqu'au sommet B)
+                   | 'pente' (descente d'une pente : hauteur h et longueur AB),
              objet: 'voiture' | 'camion' | 'pierre' | 'bloc' | 'pomme' | 'balle',
              forces: ['P', 'RN', 'f', 'Fm'] (clés de NOMS), d: 'AB' | 'h' | 'ℓ' (nom de la distance),
              angles: true (angles α marqués : schéma d'un exemple traité), aria }
-       vals = { m, vA, vB, d, f } : HTML de chaque case (f : frottements, sous le schéma horizontal) ; '#clé' → case vide (ET.slot), '?' → grandeur cherchée
+       vals = { m, vA, vB, h (pente seulement), d, f } : HTML de chaque case (f : frottements, sous le schéma horizontal) ; '#clé' → case vide (ET.slot), '?' → grandeur cherchée
      Déplacement horizontal : les données au-dessus du dessin (A à gauche, B à droite),
      la distance en dessous. Déplacement vertical : les données à droite du dessin.
      ============================================================ */
@@ -983,7 +984,7 @@
     R: 'la réaction de la route, perpendiculaire à la route', N: 'la réaction de la glace, perpendiculaire à la glace',
     f: 'les frottements, opposés au mouvement', Fm: 'la force motrice, vers l\'avant',
   };
-  const nomD = o => o.d || (o.sens === 'droite' ? 'AB' : 'h');
+  const nomD = o => o.d || (o.sens === 'droite' || o.sens === 'pente' ? 'AB' : 'h');
   // angle entre la force k et le déplacement
   function angleDe(o, k) {
     if (o.sens === 'droite') return k === 'f' ? 180 : k === 'Fm' ? 0 : 90;
@@ -1008,12 +1009,44 @@
     const h = String(v)[0] === '#' ? slot(String(v).slice(1)) : v === '?' ? '<span class="sc-val inconnue">?</span>' : `<span class="sc-val">${v}</span>`;
     return `<div class="sc-ligne"><span class="sc-nom">${nom} =</span>${h}</div>`;
   }
+  // luge et son passager, posés au point (x, y) d'une pente inclinée de a degrés vers la droite
+  function luge(x, y, a) {
+    return `<g transform="translate(${f1(x)},${f1(y)}) rotate(${f1(a)})"><path d="M-27,-2 H20 q8,0 9,-9" class="et-sc-anse"/><path d="M-18,-2 V-9 M12,-2 V-9" class="et-sc-anse"/>` +
+      `<rect x="-24" y="-13" width="44" height="5" rx="2" class="et-sc-sys"/><path d="M-12,-14 q-3,-20 6,-20 q7,0 7,12 l13,3 q3,2 1,5 Z" class="et-sc-sys"/><circle cx="-5" cy="-41" r="7" class="et-sc-sys"/></g>`;
+  }
+  // descente d'une pente : h (dénivelé, vertical) et AB (longueur de la pente) bien distingués
+  function schemaPente(o, vals, role, aria) {
+    const A = [70, 52], B = [318, 172], L = Math.hypot(B[0] - A[0], B[1] - A[1]), u = [(B[0] - A[0]) / L, (B[1] - A[1]) / L], a = Math.atan2(u[1], u[0]) * 180 / Math.PI;
+    const P = t => [A[0] + t * (B[0] - A[0]), A[1] + t * (B[1] - A[1])];
+    const s0 = P(.36), G = [s0[0] + 17 * u[1], s0[1] - 17 * u[0]];       // G au-dessus de la pente (normale : (u_y, −u_x))
+    let g = `<path d="M${A[0]},${A[1]} L${B[0]},${B[1]} H${A[0]} Z" class="et-sc-colline"/>`;
+    g += `<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" class="et-sc-sol"/><line x1="20" y1="${B[1]}" x2="346" y2="${B[1]}" class="et-sc-ref"/><line x1="20" y1="${A[1]}" x2="${A[0]}" y2="${A[1]}" class="et-sc-ref"/>`;
+    // hauteur h, verticale
+    g += `<line x1="28" y1="${A[1]}" x2="28" y2="${B[1]}" class="et-sc-cote"/><path d="M28,${A[1]} l-4,8 h8 Z M28,${B[1]} l-4,-8 h8 Z" class="et-sc-cote-p"/><text x="36" y="${(A[1] + B[1]) / 2 + 5}" class="et-sc-pt">h</text>`;
+    // déplacement AB le long de la pente (flèche au-dessus du sol, après la luge)
+    const d1 = P(.56), d2 = P(1), k = 9, n = [u[1] * k, -u[0] * k], p2 = [d2[0] + n[0], d2[1] + n[1]], q2 = [p2[0] - 11 * u[0], p2[1] - 11 * u[1]];
+    g += `<line x1="${f1(d1[0] + n[0])}" y1="${f1(d1[1] + n[1])}" x2="${f1(q2[0])}" y2="${f1(q2[1])}" class="et-sc-dep"/><path d="M${f1(p2[0])},${f1(p2[1])} L${f1(q2[0] - 5 * u[1])},${f1(q2[1] + 5 * u[0])} L${f1(q2[0] + 5 * u[1])},${f1(q2[1] - 5 * u[0])} Z" class="et-sc-dep-p"/>`;
+    const m = P(.79), mt = [m[0] + u[1] * 19, m[1] - u[0] * 19];
+    g += `<text transform="translate(${f1(mt[0])},${f1(mt[1])}) rotate(${f1(a)})" text-anchor="middle" class="et-sc-txt">déplacement <tspan class="et-sc-pt">AB</tspan></text>`;
+    [[A, 'A', -4, -10], [B, 'B', 4, 20]].forEach(([p, nm, dx, dy]) => { g += `<circle cx="${p[0]}" cy="${p[1]}" r="3.8" class="et-sc-point"/><text x="${p[0] + dx}" y="${p[1] + dy}" text-anchor="middle" class="et-sc-pt">${nm}</text>`; });
+    g += o.objet === 'luge' ? luge(s0[0], s0[1], a) : `<rect x="-22" y="-34" width="44" height="34" rx="3" class="et-sc-sys" transform="translate(${f1(s0[0])},${f1(s0[1])}) rotate(${f1(a)})"/>`;
+    // angle droit entre la réaction normale et la pente
+    if (o.angles) g += `<path d="M${f1(G[0] + 11 * u[0])},${f1(G[1] + 11 * u[1])} l${f1(11 * u[1])},${f1(-11 * u[0])} l${f1(-11 * u[0])},${f1(-11 * u[1])}" class="et-sc-arc"/>`;
+    const ANG = { P: 270, RN: 90 - a, f: 180 - a };
+    (o.forces || []).forEach(k2 => { g += force(k2, G[0], G[1], ANG[k2], k2 === 'f' ? 50 : k2 === 'P' ? 56 : 52); });
+    return `<div class="et-sch et-sch-h" ${role} aria-label="${aria}">
+        <div class="et-sch-haut"><div class="et-sch-col"><p class="et-sch-pt">A : départ</p>${ligneDonnee('m', vals.m)}${ligneDonnee('v<sub>A</sub>', vals.vA)}</div>
+          <div class="et-sch-col"><p class="et-sch-pt">B : arrivée</p>${ligneDonnee('v<sub>B</sub>', vals.vB)}</div></div>
+        <svg viewBox="0 0 360 198" class="et-sc" aria-hidden="true">${g}</svg>
+        <div class="et-sch-bas">${ligneDonnee('h', vals.h)}${ligneDonnee('AB', vals.d)}${ligneDonnee('f', vals.f)}</div></div>`;
+  }
   function schemaMvt(o, vals) {
     vals = vals || {};
     const fs = o.forces || ['P'], d = nomD(o), vides = Object.keys(vals).some(k => String(vals[k])[0] === '#');
     const role = vides ? 'role="group"' : 'role="img"';
     const aria = o.aria || `Schéma : le système va de A à B ; forces ${fs.map(k => DESC_F[k]).join(', ')}`;
     let g = '';
+    if (o.sens === 'pente') return schemaPente(o, vals, role, aria);
     if (o.sens === 'droite') {
       // sol, A et B, déplacement de A vers B ; le système en A et ses forces
       const sol = 112, xA = 90, xB = 270, ob = objetH(o.objet, xA, sol), [gx, gy] = ob.G;
@@ -1072,10 +1105,11 @@
       m: 'La masse est celle du système : en kg (ou en g, à convertir).',
       vA: 'v<sub>A</sub> est la vitesse au <b>départ</b>, en A. « Lâchée », « démarre » : v<sub>A</sub> = 0.',
       vB: 'v<sub>B</sub> est la vitesse à l\'<b>arrivée</b>, en B. « S\'arrête », « s\'immobilise », « au sommet » : v<sub>B</sub> = 0.',
-      d: `${nd} est la ${nd === 'h' ? 'hauteur' : 'distance'} parcourue entre A et B, en mètres.`,
+      h: 'h est la <b>hauteur</b> descendue (dénivelé, à la verticale), en mètres.',
+      d: o.sens === 'pente' ? 'AB est la <b>longueur</b> de la pente, le long du trajet, en mètres.' : `${nd} est la ${nd === 'h' ? 'hauteur' : 'distance'} parcourue entre A et B, en mètres.`,
       f: 'f est la valeur de la force de frottement, en newtons (N).',
     };
-    const cles = ['m', 'vA', 'vB', 'd', 'f'].filter(k => d[k] != null);
+    const cles = ['m', 'vA', 'vB', 'h', 'd', 'f'].filter(k => d[k] != null);
     const etiquettes = cles.map(k => ({ id: k, label: d[k] === '?' ? '?<span class="et-replique"> (on la cherche)</span>' : d[k], cible: k,
       indice: d[k] === '?' ? 'Le « ? » se place sur la grandeur que l\'on cherche.' : IND[k] }))
       .concat((opts.intrus || []).map((x, i) => ({ id: 'intrus' + i, label: x.label, cible: null, indice: x.indice })));
@@ -1138,6 +1172,24 @@
     const F = k === 'Fm' ? 'F<sub>m</sub>' : k;
     return a === 0 ? `${w} = ${F} × ${d} × cos 0° = ${F} × ${d} × 1` : `${w} = ${F} × ${d} × cos 180° = ${F} × ${d} × (−1)`;
   }
+  // Descente d'une pente : travail de chaque force (h pour le poids, AB pour les frottements)
+  function partieTravauxPente(o, opts) {
+    opts = opts || {};
+    const w = { P: ['mgh', 'Le poids ne dépend que du dénivelé : W = m g × h. La longueur AB sert pour les frottements.', 'Le système descend : le poids favorise le déplacement, il travaille.'],
+      f: ['fAB', 'Les frottements agissent tout le long du trajet : W = −f × AB (longueur de la pente, pas la hauteur h).', 'Les frottements s\'opposent au mouvement (α = 180°) : travail résistant, pas nul.'] };
+    return { type: 'grille', q: opts.q || 'Pour chaque force, choisis l\'expression de son travail entre A et B.',
+      options: [o_('mgh', 'm g h'), o_('mgAB', 'm g × AB'), o_('fAB', '−f × AB'), o_('fh', '−f × h'), o_('0', '0')],
+      lignes: (o.forces || []).map(k => {
+        const [bon, conf, zero] = w[k] || ['0', '', ''], ind = {};
+        ['mgh', 'mgAB', 'fAB', 'fh', '0'].filter(x => x !== bon).forEach(x => {
+          ind[x] = k === 'RN' ? 'La réaction normale est perpendiculaire à la pente, donc au déplacement (α = 90°) : elle ne travaille pas.'
+            : x === '0' ? zero : (k === 'P' && x === 'mgAB') || (k === 'f' && x === 'fh') ? `<b>h et AB confondus.</b> ${conf}` : k === 'P' ? 'La valeur du poids est P = m g.' : 'La valeur de cette force est f.';
+        });
+        return { id: k, label: `${nomV(k)} <span class="et-grille-desc">${k === 'P' ? 'le poids, vertical vers le bas' : k === 'RN' ? 'la réaction normale, perpendiculaire à la pente' : 'les frottements, opposés au mouvement'}</span>`, bonne: bon, indices: ind,
+          apres: `<p class="et-expr">${k === 'P' ? `${W(k)} = m × g × h` : k === 'f' ? `${W(k)} = f × AB × cos 180° = −f × AB` : `${W(k)} = 0 car ${nomV(k)} ⊥ au déplacement`}</p>` };
+      }),
+      solution: opts.solution || '<p>Poids : la <b>hauteur</b> h (moteur : le système descend). Frottements : la <b>longueur</b> AB (résistant). Réaction normale : 0.</p>', correction: opts.correction };
+  }
   // Angle α de chaque force avec le déplacement, puis l'expression de chaque travail
   function partieAngles(o, opts) {
     opts = opts || {};
@@ -1161,6 +1213,8 @@
   }
   // Choisir le théorème écrit pour la situation (avec les travaux remplacés)
   function membreDroit(o, variante) {
+    // pente : poids sur la hauteur h, frottements sur la longueur AB ; « perp » : h et AB échangés
+    if (o.sens === 'pente') return variante === 'perp' ? 'm × g × AB − f × h' : variante === 'signe' ? 'm × g × h + f × AB' : 'm × g × h − f × AB';
     const d = nomD(o), fs = o.forces || ['P'];
     const sansF = !fs.includes('f');
     const t = fs.map(k => {
@@ -1185,8 +1239,8 @@
       bonne: 'ok',
       indices: {
         inv: 'ΔE<sub>c</sub> = E<sub>c</sub>(B) − E<sub>c</sub>(A) : l\'état <b>final</b> moins l\'état <b>initial</b>.',
-        signe: vertical ? 'Regarde l\'angle entre le poids et le déplacement : même sens, W = m g h ; sens contraires, W = −m g h.' : 'Pour α = 180°, cos α = −1 : le travail des frottements est <b>négatif</b>.',
-        perp: vertical ? 'Le travail du poids est P × h = m × g × h : il faut multiplier par la hauteur.' : 'Le poids est perpendiculaire au déplacement : son travail est <b>nul</b>.',
+        signe: o.sens === 'pente' ? 'Les frottements s\'opposent au mouvement : leur travail est <b>négatif</b>.' : vertical ? 'Regarde l\'angle entre le poids et le déplacement : même sens, W = m g h ; sens contraires, W = −m g h.' : 'Pour α = 180°, cos α = −1 : le travail des frottements est <b>négatif</b>.',
+        perp: o.sens === 'pente' ? '<b>h et AB confondus</b> : la hauteur h pour le poids, la longueur AB pour les frottements.' : vertical ? 'Le travail du poids est P × h = m × g × h : il faut multiplier par la hauteur.' : 'Le poids est perpendiculaire au déplacement : son travail est <b>nul</b>.',
       },
       solution: opts.solution, correction: opts.correction };
   }
@@ -1234,7 +1288,7 @@
     question, serie, confettis, fig, monter, outil, cap,
     V, NUL, col, sys, rac, newton, integ, ci, figCI, etapeM, trad, aide6, MS, MS2, VM, E_CH, M_P, M_E,
     ENCRE, ENCRE2, ENCRE3, COUL, fl, nom, txt, svg, condo, courbes,
-    slot, NOMS, nomV, W, COULF, fleche, nomSVG, force, schemaMvt, partieDonnees, schemaEm, partieDonneesEm, partieAngles, partieEquation, angleDe, exprTravail,
+    slot, NOMS, nomV, W, COULF, fleche, nomSVG, force, schemaMvt, partieDonnees, schemaEm, partieDonneesEm, partieAngles, partieTravauxPente, partieEquation, angleDe, exprTravail,
     PLAN, menu, accueil,
   });
 })();

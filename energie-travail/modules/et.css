@@ -530,6 +530,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .et-sc-sys .et-sc-vitre, .et-sc-vitre { fill: var(--sheet); stroke: var(--accent); stroke-width: 1.2; }
 .et-sc-roue { fill: var(--ink-2); stroke: var(--ink); stroke-width: 1.5; }
 .et-sc-anse { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
+.et-sc-colline { fill: var(--paper-2); }
 .et-sc-dep { stroke: var(--accent); stroke-width: 2.4; stroke-dasharray: 7 5; }
 .et-sc-dep-p { fill: var(--accent); }
 .et-sc-marque { stroke: var(--ink); stroke-width: 2; }
