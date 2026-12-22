@@ -188,6 +188,11 @@
       const p = st.tip[sel], bon = sel === 'S' ? st.S : st.A, n = sel === 'S' ? SF : V('a');
       if (st.ok[sel]) { c.message(`${n} est juste.`, 'ok'); return; }
       if (!bon[0] && !bon[1]) {
+        // une flèche est tracée alors que la somme est nulle : ce n'est pas juste
+        if (p && (p[0] || p[1])) {
+          c.message(`<b>Ce n'est pas ça.</b> ${sel === 'S' ? 'Ces forces se compensent-elles ? Additionne leurs coordonnées sur x, puis sur y.' : `Si ${SF} = ${V('0')}, que vaut ${V('a')} ?`} Ramène la pointe en G si le vecteur est nul.`, 'refus');
+          return;
+        }
         c.message(`Les forces se compensent : ${SF} = ${V('0')}, donc ${V('a')} = ${V('0')}. Il n'y a rien à tracer : ${sel === 'S' ? 'la flèche revient au point G' : 'principe d\'inertie'}.`, 'ok');
         reussir(sel); if (sel === 'S' && !st.ok.a) sel = 'a'; dessiner(); return;
       }
