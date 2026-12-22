@@ -92,8 +92,9 @@ window.SUIVI = {
    "dossier": "force-acides-bases",
    "titre": "Force des acides et des bases",
    "groupe": "Terminale spécialité",
-   "etape": "audit-en-cours",
-   "prefixe": "FA"
+   "etape": "choix",
+   "prefixe": "FA",
+   "note": "9 propositions"
   },
   {
    "dossier": "ondes-doppler",
