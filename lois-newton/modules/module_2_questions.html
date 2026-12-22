@@ -40,15 +40,15 @@ const PAIRES = [['La Terre attire un satellite', 'le satellite sur la Terre', 'F
 function valeur() {
   const p = hasard(PAIRES), v = hasard(p[3]);
   return { theme: 'Troisième loi', enonce: `<p>${p[0]} avec une force de valeur ${fmt(v)} ${p[4]}.</p>`,
-    parties: [fq.nombre(`Quelle est la valeur de la force exercée par ${p[1]} ?`, `${p[2]} =`, +v, p[4], { affiche: fmt(v), signe: false,
+    parties: [fq.nombre(`Quelle est la valeur de la force exercée par ${p[1]} ?`, `${p[2]} =`, +v, p[4], { affiche: fmt(v), signe: false,
       diag: x => (x === 0 ? 'Les deux forces ne se compensent pas : elles ont la même valeur, mais s\'appliquent sur deux objets différents.' : 'D\'après la troisième loi de Newton, les deux forces ont la <b>même valeur</b>.'),
       solution: `<p>D'après la troisième loi de Newton, les deux forces ont la même valeur : ${fmt(v)} ${p[4]}.</p>` })] };
 }
 function caracteristiques() {
   return { theme: 'Troisième loi', parties: [fq.choix(`Les forces ${FAB} et ${FBA} ont :`, [o('ok', 'la même direction, des sens opposés, la même valeur'), o('sens', 'la même direction, le même sens, la même valeur'),
     o('val', 'la même direction, des sens opposés, des valeurs différentes'), o('dir', 'des directions différentes')], 'ok',
-  { indices: { sens: `${FAB} = −${FBA} : le signe moins inverse le sens.`, val: 'Les deux forces ont toujours la même valeur, quels que soient les objets.', dir: 'Les deux forces sont portées par la même droite.' },
-    solution: `<p>${FAB} = −${FBA} : même direction, sens opposés, même valeur.</p>` })] };
+  { indices: { sens: `${FAB} = −${FBA} : le signe moins inverse le sens.`, val: 'Les deux forces ont toujours la même valeur, quels que soient les objets.', dir: 'Les deux forces sont portées par la même droite.' },
+    solution: `<p>${FAB} = −${FBA} : même direction, sens opposés, même valeur.</p>` })] };
 }
 const POINTS = [['La Terre attire une pomme.', 'la force exercée par la pomme sur la Terre', 'terre', [o('terre', 'sur la Terre'), o('pomme', 'sur la pomme'), o('deux', 'sur les deux à la fois')],
   'La force exercée par la pomme <b>sur la Terre</b> s\'applique sur la Terre (au centre de la Terre).'],
@@ -71,9 +71,9 @@ function lourd() {
       solution: '<p>D\'après la troisième loi de Newton, elles ont la même valeur. L\'objet le plus léger voit sa vitesse changer davantage (deuxième loi, module 4).</p>' })] };
 }
 function vectoriel() {
-  return { theme: 'Troisième loi', parties: [fq.choix(`Quelle relation traduit la troisième loi de Newton ?`, [o('ok', `${FAB} = −${FBA}`), o('eg', `${FAB} = ${FBA}`), o('nul', `${FAB} + ${FBA} = ${V('0')} sur le système B`), o('val', `F<sub>A/B</sub> = −F<sub>B/A</sub> (valeurs)`)], 'ok',
+  return { theme: 'Troisième loi', parties: [fq.choix(`Quelle relation traduit la troisième loi de Newton ?`, [o('ok', `${FAB} = −${FBA}`), o('eg', `${FAB} = ${FBA}`), o('nul', `${FAB} + ${FBA} = ${V('0')} sur le système B`), o('val', `F<sub>A/B</sub> = −F<sub>B/A</sub> (valeurs)`)], 'ok',
     { indices: { eg: 'Les deux vecteurs sont de sens opposés.', nul: 'Les deux forces ne s\'appliquent pas sur le même système : elles ne se compensent pas sur B.', val: 'Une valeur est toujours positive : c\'est entre les <b>vecteurs</b> qu\'il y a un signe moins.' },
-      solution: `<p>${FAB} = −${FBA} : relation entre vecteurs ; les valeurs, elles, sont égales.</p>` })] };
+      solution: `<p>${FAB} = −${FBA} : relation entre vecteurs ; les valeurs, elles, sont égales.</p>` })] };
 }
 // tracer F⃗B/A dans le quadrillage : [F⃗A/B (appliquée en B), A, B, position de A, position de B] ;
 // la droite (AB) porte les deux forces
@@ -81,8 +81,8 @@ const TRACES = [[[3, 0], 'la personne (A)', 'le mur (B)', [-1, 0], [1, 0]], [[2,
   [[1, -2], 'la raquette (A)', 'la balle (B)', [-1, 2], [1, -2]], [[0, 2], 'la table (A)', 'le livre (B)', [0, -1], [0, 1]]];
 function trace() {
   const t = hasard(TRACES), A = t[3], B = t[4], sujet = t[1].replace(' (A)', '');
-  return { theme: 'Tracer la force réciproque', enonce: `<p>${sujet[0].toUpperCase() + sujet.slice(1)} (A) exerce sur ${t[2].replace(' (B)', '')} (B) la force ${FAB}, tracée depuis B (1 carreau = 1 N).</p>`,
-    parties: [partieReciproque({ fab: t[0], A, B, nA: t[1], nB: t[2], solution: `<p>${FBA} = −${FAB} : même direction, sens opposé, même longueur ; elle s'applique sur A. Les deux forces sont portées par la même droite.</p>` })] };
+  return { theme: 'Tracer la force réciproque', enonce: `<p>${sujet[0].toUpperCase() + sujet.slice(1)} (A) exerce sur ${t[2].replace(' (B)', '')} (B) la force ${FAB}, tracée depuis B (1 carreau = 1 N).</p>`,
+    parties: [partieReciproque({ fab: t[0], A, B, nA: t[1], nB: t[2], solution: `<p>${FBA} = −${FAB} : même direction, sens opposé, même longueur ; elle s'applique sur A. Les deux forces sont portées par la même droite.</p>` })] };
 }
 // référentiel galiléen
 const ETUDES = [['la chute d\'une balle pendant 2 s', 'terrestre', 'Moins de quelques minutes : le référentiel terrestre convient.'], ['le décollage d\'un avion (1 min)', 'terrestre', 'Moins de quelques minutes : le référentiel terrestre convient.'],

@@ -38,7 +38,7 @@
       parties: [
         { nom: 'Bilan des forces', slug: 'bilan', cours: 'module_1_cours', noms: { cours: 'Cours : bilan des forces en résumé' } },
         { nom: 'Atelier', externe: { app: 'bilan-forces', page: 'module_6_simulation', nom: 'Atelier : bilan des forces', appNom: 'Bilan des forces' } }] },
-    { n: 2, titre: 'Troisième loi et référentiel galiléen', desc: 'Actions réciproques <span class="vec-nom">F</span><sub>A/B</sub> = −<span class="vec-nom">F</span><sub>B/A</sub> ; référentiels héliocentrique, géocentrique, terrestre', fiche: 'fiche_2',
+    { n: 2, titre: 'Troisième loi et référentiel galiléen', desc: 'Actions réciproques <span class="vec-nom">F</span><sub>A/B</sub> = −<span class="vec-nom">F</span><sub>B/A</sub> ; référentiels héliocentrique, géocentrique, terrestre', fiche: 'fiche_2',
       parties: [{ nom: 'Troisième loi et référentiel galiléen', cours: 'module_2_cours', questions: 'module_2_questions' }] },
     { n: 3, titre: 'Principe d\'inertie', desc: 'Première loi de Newton, système isolé ou pseudo-isolé, les six façons d\'utiliser le principe d\'inertie', fiche: 'fiche_3',
       sousModules: true,
@@ -46,7 +46,7 @@
         { nom: 'Énoncé du principe d\'inertie', slug: 'enonce', cours: 'module_3a_cours', noms: { cours: 'Cours : énoncé du principe d\'inertie' } },
         { nom: 'Six façons de l\'utiliser', slug: 'six', cours: 'module_3b_cours', noms: { cours: 'Cours : six façons d\'utiliser le principe d\'inertie' } },
         { nom: 'Principe d\'inertie', simulation: 'module_3_simulation', questions: 'module_3_questions', noms: { simulation: 'Animation : le principe d\'inertie' } }] },
-    { n: 4, titre: 'Deuxième loi de Newton', desc: 'Σ <span class="vec-nom">F</span><sub>ext</sub> = m <span class="vec-nom">a</span> : résultante connaissant le mouvement, accélération connaissant les forces, sens de la résultante, projections', fiche: 'fiche_4',
+    { n: 4, titre: 'Deuxième loi de Newton', desc: 'Σ <span class="vec-nom">F</span><sub>ext</sub> = m <span class="vec-nom">a</span> : résultante connaissant le mouvement, accélération connaissant les forces, sens de la résultante, projections', fiche: 'fiche_4',
       sousModules: true,
       parties: [
         { nom: 'Énoncé de la deuxième loi', slug: 'enonce', cours: 'module_4a_cours', noms: { cours: 'Cours : énoncé de la deuxième loi' } },
@@ -116,25 +116,25 @@
     const BF = window.BF, arrondi = +(+v).toPrecision(k), exact = Math.abs(arrondi - v) <= 1e-9 * Math.abs(v);
     const fin = rang(v) >= k ? BF.sci(v, k) : BF.cs(arrondi, k), avant = exact ? BF.fmt(+(+v).toPrecision(k)) : BF.cs(+(+v).toPrecision(k + 2), k + 2).replace(/(,\d*?)0+$/, '$1');
     const r = `<span class="c">${fin}${u ? ' ' + u : ''}</span>`;
-    return exact && rang(v) < k ? r : `${avant} ${exact ? '=' : '≈'} ${r}`;
+    return exact && rang(v) < k ? r : `${avant} ${exact ? '=' : '≈'} ${r}`;
   }
 
   // les six façons d'utiliser le principe d'inertie (phrases du cours, telles quelles)
   const PHRASES = [
-    `Le système est immobile / a un mouvement rectiligne uniforme donc, d'après le principe d'inertie, la résultante des forces qui s'exercent sur le système est nulle (${SFX} = ${NUL}).`,
-    `La résultante des forces qui s'exercent sur le système est nulle (${SFX} = ${NUL}) donc, d'après le principe d'inertie, le système reste immobile / a un mouvement rectiligne uniforme.`,
-    `Le système n'a pas un mouvement rectiligne uniforme donc, d'après le principe d'inertie, la résultante des forces qui s'exercent sur le système est non nulle (${SFX} ≠ ${NUL}).`,
-    `La résultante des forces qui s'exercent sur le système n'est pas nulle (${SFX} ≠ ${NUL}) donc, d'après le principe d'inertie, le système ne reste pas immobile / n'a pas un mouvement rectiligne uniforme.`,
-    'Le système est immobile / a un mouvement rectiligne uniforme et la résultante des forces qui s\'exercent sur le système n\'est pas nulle donc, d\'après le principe d\'inertie, le référentiel n\'est pas galiléen.',
+    `Le système est immobile / a un mouvement rectiligne uniforme donc, d'après le principe d'inertie, la résultante des forces qui s'exercent sur le système est nulle (${SFX} = ${NUL}).`,
+    `La résultante des forces qui s'exercent sur le système est nulle (${SFX} = ${NUL}) donc, d'après le principe d'inertie, le système reste immobile / a un mouvement rectiligne uniforme.`,
+    `Le système n'a pas un mouvement rectiligne uniforme donc, d'après le principe d'inertie, la résultante des forces qui s'exercent sur le système est non nulle (${SFX} ≠ ${NUL}).`,
+    `La résultante des forces qui s'exercent sur le système n'est pas nulle (${SFX} ≠ ${NUL}) donc, d'après le principe d'inertie, le système ne reste pas immobile / n'a pas un mouvement rectiligne uniforme.`,
+    'Le système est immobile / a un mouvement rectiligne uniforme et la résultante des forces qui s\'exercent sur le système n\'est pas nulle donc, d\'après le principe d\'inertie, le référentiel n\'est pas galiléen.',
     'Le système n\'a pas un mouvement rectiligne uniforme et la résultante des forces qui s\'exercent sur le système est nulle donc, d\'après le principe d\'inertie, le référentiel n\'est pas galiléen.',
   ];
   const COURTES = [
-    `immobile / MRU, donc ${SF} = ${NUL}`,
-    `${SF} = ${NUL}, donc immobile / MRU`,
-    `pas de MRU, donc ${SF} ≠ ${NUL}`,
-    `${SF} ≠ ${NUL}, donc ni immobile ni MRU`,
-    `immobile / MRU et ${SF} ≠ ${NUL} : référentiel non galiléen`,
-    `pas de MRU et ${SF} = ${NUL} : référentiel non galiléen`,
+    `immobile / MRU, donc ${SF} = ${NUL}`,
+    `${SF} = ${NUL}, donc immobile / MRU`,
+    `pas de MRU, donc ${SF} ≠ ${NUL}`,
+    `${SF} ≠ ${NUL}, donc ni immobile ni MRU`,
+    `immobile / MRU et ${SF} ≠ ${NUL} : référentiel non galiléen`,
+    `pas de MRU et ${SF} = ${NUL} : référentiel non galiléen`,
   ];
 
   /* ============================================================

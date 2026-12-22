@@ -433,7 +433,7 @@ Avec Playwright / Chromium (déjà installé, ne pas relancer `playwright instal
 3. Mode « Afficher tout le cours » : tout se déplie, la position du bouton ne bouge pas, les réponses ne sont pas affichées.
 4. Aucune erreur dans la console, aucun défilement horizontal de la page.
    Après chaque validation, la question suivante est visible sans remonter dans la page ; chaque champ dont la valeur se calcule à la calculatrice porte l'icône calculatrice (§7).
-   Typographie : `python3 docs/outils/typo.py DOSSIER` ne signale rien, et aucune espace insécable ne manque dans les textes affichés pendant les parcours (`SURVEILLANCE` de `docs/outils/verif-typo.js`, §7).
+   Typographie : `python3 docs/outils/typo.py DOSSIER` ne signale rien, (ajouter `--egal`, aussi pour `verif-typo.js`, pour contrôler les espaces autour de `=` et `/`) et aucune espace insécable ne manque dans les textes affichés pendant les parcours (`SURVEILLANCE` de `docs/outils/verif-typo.js`, §7).
 5. Navigation : la page en cours est encadrée dans le sommaire, déplier un autre module ne change pas de page, chaque lien du sommaire mène à la bonne page, ancres de fiche, sommaire du téléphone (ouverture, fermeture, voile), bouton Reprendre, ✓ et notes (profil persistant), lien vers le portail.
 6. Tous les liens internes pointent vers des pages existantes. Les liens vers une autre application s'ouvrent dans une nouvelle fenêtre.
 7. Tracés de vecteurs : glisser à la souris, au doigt (CDP), flèches ; valeur affichée en direct.

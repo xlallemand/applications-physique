@@ -64,8 +64,8 @@
               <span class="ln-pm"><button type="button" class="btn-secondary" data-v0="-1" aria-label="Diminuer la vitesse initiale">${MOINS}</button><b data-a="v0"></b><button type="button" class="btn-secondary" data-v0="1" aria-label="Augmenter la vitesse initiale">+</button></span></div>` },
         { id: 'forces', html: '<p class="ln-lab">Forces (<span data-a="unite"></span>)</p><div data-a="grille"></div>' },
         { id: 'defis', html: '<div data-a="defis"></div>' },
-        { id: 'bilan', html: `<div class="ln-bilan"><div class="cle"><p><b>Principe d'inertie</b> : dans un référentiel galiléen, ${SF} = ${NUL} ⟺ le système est immobile ou en mouvement rectiligne uniforme.</p>
-            <p>Si ${SF} ≠ ${NUL}, la vitesse change : sa valeur (accéléré, ralenti) ou sa direction (courbe).</p></div>
+        { id: 'bilan', html: `<div class="ln-bilan"><div class="cle"><p><b>Principe d'inertie</b> : dans un référentiel galiléen, ${SF} = ${NUL} ⟺ le système est immobile ou en mouvement rectiligne uniforme.</p>
+            <p>Si ${SF} ≠ ${NUL}, la vitesse change : sa valeur (accéléré, ralenti) ou sa direction (courbe).</p></div>
             <ol class="ln-phrases ln-phrases-courtes">${COURTES.map(t => `<li>${t}</li>`).join('')}</ol></div>` },
       ],
       surOnglet: id => { if (id === 'bilan') window.SOM.marquer({ fait: true }); },
@@ -147,12 +147,12 @@
         s += fl(X(p[0]), Y(p[1]), X(p[0]) + So[0] * lf, Y(p[1]) - So[1] * lf, LN.ENCRE, { ep: 3.4, tirets: true, lt: 10 });
         s += LN.nom(X(p[0]) + So[0] * lf + (So[0] >= 0 ? 16 : -16), Y(p[1]) - So[1] * lf + (So[1] > 0 ? -6 : 18), 'ΣF', '', LN.ENCRE, { t: 13 });
       }
-      s += LN.txt(X(.4), Y(.5), 'Vu de dessus · Δt = 0,5 s entre deux positions', { t: 11 });
+      s += LN.txt(X(.4), Y(.5), 'Vu de dessus · Δt = 0,5 s entre deux positions', { t: 11 });
       c.fig.innerHTML = `<svg viewBox="0 0 ${geo.Wp} ${geo.Hp}" class="ln-sim-svg" role="img" aria-label="Chronophotographie du système vu de dessus, forces et somme des forces">${s}</svg>`;
       // mouvement en deux mots, une fois quelques positions affichées
       const vu = n >= 3;
-      const texteMvt = vu ? `Mouvement observé : <b>${mouvement()}</b>${mouvement() === 'rectiligne ralenti' ? ' (puis il repart en sens inverse)' : ''} · ${SF} ${So[0] || So[1] ? '≠' : '='} ${NUL}`
-        : `${etat.joue ? 'Mouvement en cours…' : 'Lance l\'animation pour voir le mouvement'} · ${SF} ${So[0] || So[1] ? '≠' : '='} ${NUL}`;
+      const texteMvt = vu ? `Mouvement observé : <b>${mouvement()}</b>${mouvement() === 'rectiligne ralenti' ? ' (puis il repart en sens inverse)' : ''} · ${SF} ${So[0] || So[1] ? '≠' : '='} ${NUL}`
+        : `${etat.joue ? 'Mouvement en cours…' : 'Lance l\'animation pour voir le mouvement'} · ${SF} ${So[0] || So[1] ? '≠' : '='} ${NUL}`;
       // réécrit seulement s'il change (zone annoncée par les lecteurs d'écran)
       if (texteMvt !== mvtAffiche) { mvtAffiche = texteMvt; $('mvt').innerHTML = texteMvt; }
       if (vu && etat.touche) d.verifier(constat());
@@ -168,8 +168,8 @@
       const o = OBJETS[etat.obj];
       zone.querySelectorAll('[data-obj]').forEach(b => b.setAttribute('aria-pressed', b.dataset.obj === etat.obj ? 'true' : 'false'));
       $('v0').textContent = `${fmt(etat.v0)} m·s⁻¹`;
-      $('unite').textContent = `1 carreau = ${o.unite}`;
-      $('info').innerHTML = `<b>${o.lib}</b> · m = ${o.m} · référentiel ${o.ref} · ${o.galileen ? 'le poids et la réaction du sol se compensent (verticaux, non dessinés)' : `le bus ralentit de 0,5 m·s<sup>${MOINS}2</sup> par rapport au sol`}`;
+      $('unite').textContent = `1 carreau = ${o.unite}`;
+      $('info').innerHTML = `<b>${o.lib}</b> · m = ${o.m} · référentiel ${o.ref} · ${o.galileen ? 'le poids et la réaction du sol se compensent (verticaux, non dessinés)' : `le bus ralentit de 0,5 m·s<sup>${MOINS}2</sup> par rapport au sol`}`;
     }
     // un réglage change : l'animation repart du début (elle continue si elle était lancée)
     function changer() { etat.t = 0; majReglages(); dessiner(); }

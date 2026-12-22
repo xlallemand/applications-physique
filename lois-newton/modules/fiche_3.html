@@ -25,7 +25,7 @@
   <section class="er-card" id="enonce">
     <h3 class="cours-titre">Énoncé du principe d'inertie</h3>
     <div class="cle"><p>Dans un référentiel galiléen, si un système est <b>isolé</b> (aucune force) ou <b>pseudo-isolé</b> (forces qui se compensent), il est <b>immobile</b> ou en <b>mouvement rectiligne uniforme</b>, et réciproquement.</p>
-      <p class="som-formule">Σ <span class="vec-nom">F</span><sub>ext</sub> = <span class="vec-nom">0</span> ⟺ <span class="vec-nom">v</span> constant</p></div>
+      <p class="som-formule">Σ <span class="vec-nom">F</span><sub>ext</sub> = <span class="vec-nom">0</span> ⟺ <span class="vec-nom">v</span> constant</p></div>
     <div class="som-fiche-figs" id="chronos"></div>
   </section>
 
@@ -43,8 +43,8 @@
 
 <script>
 document.getElementById('phrases').innerHTML = LN.PHRASES.map(p => `<li>${p}</li>`).join('');
-document.getElementById('chronos').innerHTML = `<figure><figcaption>Mouvement rectiligne uniforme : Σ <span class="vec-nom">F</span> = <span class="vec-nom">0</span></figcaption>${LN.chrono({ type: 'uniforme' })}</figure>
-  <figure><figcaption>Vitesse qui change : Σ <span class="vec-nom">F</span> ≠ <span class="vec-nom">0</span></figcaption>${LN.chrono({ type: 'accelere' })}</figure>`;
+document.getElementById('chronos').innerHTML = `<figure><figcaption>Mouvement rectiligne uniforme : Σ <span class="vec-nom">F</span> = <span class="vec-nom">0</span></figcaption>${LN.chrono({ type: 'uniforme' })}</figure>
+  <figure><figcaption>Vitesse qui change : Σ <span class="vec-nom">F</span> ≠ <span class="vec-nom">0</span></figcaption>${LN.chrono({ type: 'accelere' })}</figure>`;
 BF.menu('fiche_3');
 </script>
 </body>

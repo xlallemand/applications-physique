@@ -20,7 +20,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 4 · COURS 4 / 5</span>
+    <span class="er-badge">MODULE 4 · COURS 4 / 5</span>
     <h2 class="er-titre">Sens et direction de la résultante</h2>
     <p class="er-contexte">La résultante des forces a la <b>même direction</b> et le <b>même sens</b> que l'accélération, donc que la <b>variation du vecteur vitesse</b> : on la devine en regardant le mouvement.</p>
   </div>
@@ -45,21 +45,21 @@ const LIEN = '<div class="ph-lien-app"><p>Revois les vecteurs vitesse et accél�
 const FORCES = [[[0, 2], [3, 0], [0, -2]], [[-1, 0], [0, 3], [0, -1], [3, 0]], [[0, -3], [2, 0], [0, 1]], [[0, 2], [-2, 0], [0, -4]]];
 const CHRONOS = [['accelere', 'avant', 'Les écarts augmentent : la vitesse augmente, Δ<span class="vec-nom">v</span> et Σ <span class="vec-nom">F</span> sont dans le sens du mouvement.'],
   ['ralenti', 'arriere', 'Les écarts diminuent : la vitesse diminue, Δ<span class="vec-nom">v</span> et Σ <span class="vec-nom">F</span> sont dans le sens opposé au mouvement.'],
-  ['uniforme', 'nulle', 'Mouvement rectiligne uniforme : Δ<span class="vec-nom">v</span> = <span class="vec-nom">0</span>, donc Σ <span class="vec-nom">F</span> = <span class="vec-nom">0</span>.'],
+  ['uniforme', 'nulle', 'Mouvement rectiligne uniforme : Δ<span class="vec-nom">v</span> = <span class="vec-nom">0</span>, donc Σ <span class="vec-nom">F</span> = <span class="vec-nom">0</span>.'],
   ['courbe', 'interieur', 'La trajectoire tourne : Σ <span class="vec-nom">F</span> est dirigée vers l\'intérieur du virage.']];
 function etape1(c_) {
   const carte = c_.carte('1. Même direction et même sens que l\'accélération');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p><b class="cle-titre">Règle.</b> ${SFX} = m ${V('a')} avec m &gt; 0 : ${SFX} et ${V('a')} ont la <b>même direction</b> et le <b>même sens</b>.</p>
-        <p>Or ${V('a')} ≈ Δ${V('v')} / Δt (cinématique) : la résultante a la direction et le sens de la <b>variation du vecteur vitesse</b>.</p></div>
+      <div class="cle"><p><b class="cle-titre">Règle.</b> ${SFX} = m ${V('a')} avec m &gt; 0 : ${SFX} et ${V('a')} ont la <b>même direction</b> et le <b>même sens</b>.</p>
+        <p>Or ${V('a')} ≈ Δ${V('v')} / Δt (cinématique) : la résultante a la direction et le sens de la <b>variation du vecteur vitesse</b>.</p></div>
       <ul class="er-liste"><li>Mouvement rectiligne accéléré : ${SF} dans le sens du mouvement.</li><li>Mouvement rectiligne ralenti : ${SF} dans le sens opposé au mouvement.</li>
-        <li>Mouvement rectiligne uniforme : ${SF} = ${NUL}.</li><li>Trajectoire courbe : ${SF} vers l'intérieur de la courbe.</li></ul>
+        <li>Mouvement rectiligne uniforme : ${SF} = ${NUL}.</li><li>Trajectoire courbe : ${SF} vers l'intérieur de la courbe.</li></ul>
       ${LIEN}
     </div>
     ${exemple(`<p>Une voiture roule vers la droite et freine en ligne droite : les écarts entre les positions diminuent. Δ${V('v')} est vers la gauche, donc ${V('a')} et ${SF} aussi : les frottements l'emportent sur la force motrice.</p>${chrono({ type: 'ralenti', aria: 'Chronophotographie : les écarts diminuent, la voiture ralentit' })}`)}`);
   const c = hasard(CHRONOS), sens = hasard([1, -1]);
   c_.aToi(carte, [
-    { titre: 'Tracer l\'accélération', enonce: `<p>Des forces s'exercent sur un palet ; leur somme ${SF} est tracée en noir (1 carreau = 1 N).</p>`,
+    { titre: 'Tracer l\'accélération', enonce: `<p>Des forces s'exercent sur un palet ; leur somme ${SF} est tracée en noir (1 carreau = 1 N).</p>`,
       parties: [partieAcc({ forces: hasard(FORCES).map((x, i) => ({ nom: `F_${i + 1}`, coord: x })), etendue: 4, solution: `<p>${V('a')} a la même direction et le même sens que ${SF} ; sa longueur dépend de la masse.</p>` })] },
     { titre: 'D\'après le mouvement', enonce: `<p>Chronophotographie d'un système (positions à intervalles de temps égaux), vers la ${sens > 0 ? 'droite' : 'gauche'}.</p>${chrono({ type: c[0], sens })}`,
       parties: [{ type: 'choix', q: `Comment est dirigée la résultante ${SF} ?`, options: [o('avant', 'dans le sens du mouvement'), o('arriere', 'dans le sens opposé au mouvement'), o('interieur', 'vers l\'intérieur de la courbe'), o('nulle', 'elle est nulle')], bonne: c[1], melanger: false, colonne: true,
