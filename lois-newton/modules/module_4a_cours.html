@@ -34,15 +34,14 @@
    « À toi » : Σ F = m × a ; a = Σ F / m avec une masse en grammes.
    ============================================================ */
 const { hasard, melanger, exemple } = COURS;
-const { V, SFX, NUL, CALC } = LN;
-const { fmt } = BF;
+const { V, SFX, NUL, CALC, n, fmt, brut, res } = LN;
 const o = (id, label) => ({ id, label });
 const MS2 = 'm·s<sup>−2</sup>';
 
 // [système, m (kg), a (m·s⁻²)] : Σ F = m a
-const PRODUITS = [['une voiture', 1200, 2.5], ['un cycliste et son vélo', 75, 1.2], ['un palet', 0.50, 4.0], ['un camion', 8000, 0.50]];
+const PRODUITS = [['une voiture', 1200, 2.5], ['un cycliste et son vélo', 75, 1.2], ['un palet', n('0,50'), n('4,0')], ['un camion', 8000, n('0,50')]];
 // [système, m (g), Σ F (N)] : a = Σ F / m
-const QUOTIENTS = [['une balle', 250, 2.0], ['un mobile', 500, 3.0], ['une petite voiture', 200, 0.50]];
+const QUOTIENTS = [['une balle', 250, n('2,0')], ['un mobile', 500, n('3,0')], ['une petite voiture', 200, n('0,50')]];
 function etape1(c_) {
   const carte = c_.carte('1. La deuxième loi de Newton');
   c_.ajouter(carte, `<div class="cours-bloc">
@@ -58,13 +57,13 @@ function etape1(c_) {
   const p = hasard(PRODUITS), q = hasard(QUOTIENTS), F = p[1] * p[2], a = q[2] / (q[1] / 1000);
   c_.aToi(carte, [
     { titre: 'La résultante', enonce: `<p>${p[0][0].toUpperCase() + p[0].slice(1)}, de masse ${fmt(p[1])} kg, a une accélération de ${fmt(p[2])} ${MS2}.</p>`,
-      parties: [{ type: 'nombre', q: 'Calcule la valeur de la résultante des forces Σ F<sub>ext</sub>.', label: 'Σ F<sub>ext</sub> =', valeur: F, rel: .01, unite: 'N' + CALC, signe: false,
+      parties: [{ type: 'nombre', q: 'Calcule la valeur de la résultante des forces Σ F<sub>ext</sub>.', label: 'Σ F<sub>ext</sub> =', valeur: F, affiche: brut(F, 2), rel: .01, unite: 'N' + CALC, signe: false,
         diag: v => (Math.abs(v - p[1] / p[2]) < 1e-6 * p[1] ? 'Tu as divisé : Σ F<sub>ext</sub> = m × a.' : 'Σ F<sub>ext</sub> = m × a, avec m en kg et a en m·s<sup>−2</sup>.'),
-        solution: `<p class="crs-calc">Σ F<sub>ext</sub> = m × a = ${fmt(p[1])} × ${fmt(p[2])} = <span class="c">${fmt(F)} N</span></p>` }] },
+        solution: `<p class="crs-calc">Σ F<sub>ext</sub> = m × a = ${fmt(p[1])} × ${fmt(p[2])} = ${res(F, 2, 'N')}</p>` }] },
     { titre: 'L\'accélération', enonce: `<p>La résultante des forces qui s'exercent sur ${q[0]} de masse ${fmt(q[1])} g vaut ${fmt(q[2])} N.</p>`,
-      parties: [{ type: 'nombre', q: 'Calcule la valeur de son accélération.', label: 'a =', valeur: a, rel: .01, unite: MS2 + CALC, signe: false,
+      parties: [{ type: 'nombre', q: 'Calcule la valeur de son accélération.', label: 'a =', valeur: a, affiche: brut(a, 2), rel: .01, unite: MS2 + CALC, signe: false,
         diag: v => (Math.abs(v - q[2] / q[1]) < 1e-9 + 1e-3 * q[2] / q[1] ? 'Convertis d\'abord la masse en kilogrammes.' : Math.abs(v - q[2] * q[1] / 1000) < 1e-6 ? 'a = Σ F<sub>ext</sub> / m : on divise par la masse.' : 'a = Σ F<sub>ext</sub> / m, avec m en kg.'),
-        solution: `<p class="crs-calc">m = ${fmt(q[1])} g = ${fmt(q[1] / 1000)} kg ; a = Σ F<sub>ext</sub> / m = ${fmt(q[2])} / ${fmt(q[1] / 1000)} = <span class="c">${fmt(a)} ${MS2}</span></p>` }] },
+        solution: `<p class="crs-calc">m = ${fmt(q[1])} g = ${brut(q[1] / 1000, 3)} kg ; a = Σ F<sub>ext</sub> / m = ${fmt(q[2])} / ${brut(q[1] / 1000, 3)} = ${res(a, 2, MS2)}</p>` }] },
   ]);
   return carte;
 }

@@ -35,8 +35,7 @@
    « À toi » : conversion km/h → m/s, a = Δv / Δt, Σ F = m a.
    ============================================================ */
 const { hasard, exemple } = COURS;
-const { V, SFX, CALC, fl, nom, svg, txt } = LN;
-const { fmt, cs } = BF;
+const { V, SFX, CALC, fl, nom, svg, txt, n, fmt, brut, inter, res } = LN;
 const MS2 = 'm·s<sup>−2</sup>', MS = 'm·s<sup>−1</sup>';
 const METHODE = `<ol class="ln-methode"><li>Définir le système étudié.</li><li>Définir le référentiel d'étude et vérifier qu'il est galiléen.</li><li>Faire un schéma de la situation.</li>
   <li>« Dans le référentiel … supposé galiléen, d'après la deuxième loi de Newton pour le système de masse constante, ${SFX} = m ${V('a')} ».</li></ol>`;
@@ -48,7 +47,7 @@ const SCHEMA = svg(330, 92, `<line x1="10" y1="70" x2="320" y2="70" stroke="#161
   txt(155, 30, 'Δt = 2,5 s', { a: 'middle', t: 12, g: 800, c: '#16181d' }), 'Schéma : la voiture part de l\'arrêt et atteint 27,8 mètres par seconde en 2,5 secondes');
 
 // [système, m (kg), vitesse atteinte (km/h), Δt (s)] : départ arrêté
-const DONNEES = [['une moto', 180, 90, 5.0], ['un cycliste et son vélo', 80, 36, 8.0], ['un TGV', 4.0e5, 108, 300], ['une voiture', 1000, 72, 8.0]];
+const DONNEES = [['une moto', 180, 90, n('5,0')], ['un cycliste et son vélo', 80, 36, n('8,0')], ['un TGV', n('4,0 × 10<sup>5</sup>', 4e5), 108, 300], ['une voiture', 1000, 72, n('8,0')]];
 function etape1(c_) {
   const carte = c_.carte('1. Déterminer la résultante des forces connaissant l\'accélération');
   c_.ajouter(carte, `<div class="cours-bloc"><div class="cle"><p><b class="cle-titre">Méthode.</b></p>${METHODE}</div></div>
@@ -64,11 +63,11 @@ function etape1(c_) {
     parties: [
       { type: 'nombre', q: 'a) Convertis la vitesse atteinte en m·s<sup>−1</sup>.', label: 'v =', valeur: v, affiche: fmt(+v.toFixed(2)), rel: .01, unite: MS, signe: false,
         diag: x => (Math.abs(x - d[2] * 3.6) < 1e-6 * d[2] ? 'Pour passer des km/h aux m/s, on <b>divise</b> par 3,6.' : '1 km/h = 1 000 m / 3 600 s : on divise par 3,6.'), solution: `<p class="crs-calc">v = ${fmt(d[2])} / 3,6 = <span class="c">${fmt(v)} ${MS}</span></p>` },
-      { type: 'nombre', q: 'b) Calcule son accélération.', label: 'a =', valeur: a, affiche: fmt(+a.toPrecision(3)), rel: .02, unite: MS2 + CALC, signe: false,
-        diag: x => (Math.abs(x - d[2] / d[3]) < 1e-6 * d[2] ? 'Utilise la vitesse en m·s<sup>−1</sup>.' : 'a = Δv / Δt, avec Δv = v − 0.'), solution: `<p class="crs-calc">a = Δv / Δt = (${fmt(v)} − 0) / ${fmt(d[3])} = <span class="c">${fmt(a)} ${MS2}</span></p>` },
-      { type: 'nombre', q: 'c) Déduis-en la résultante des forces qui s\'exercent sur le système.', label: 'Σ F<sub>ext</sub> =', valeur: F, rel: .02, unite: 'N' + CALC, signe: false,
+      { type: 'nombre', q: 'b) Calcule son accélération.', label: 'a =', valeur: a, affiche: brut(a, 2), rel: .05, unite: MS2 + CALC, signe: false,
+        diag: x => (Math.abs(x - d[2] / d[3]) < 1e-6 * d[2] ? 'Utilise la vitesse en m·s<sup>−1</sup>.' : 'a = Δv / Δt, avec Δv = v − 0.'), solution: `<p class="crs-calc">a = Δv / Δt = (${fmt(v)} − 0) / ${fmt(d[3])} = ${res(a, 2, MS2)}</p>` },
+      { type: 'nombre', q: 'c) Déduis-en la résultante des forces qui s\'exercent sur le système.', label: 'Σ F<sub>ext</sub> =', valeur: F, affiche: brut(F, 2), rel: .05, unite: 'N' + CALC, signe: false,
         diag: x => (Math.abs(x - d[1] / a) < 1e-6 * d[1] / a ? 'Σ F<sub>ext</sub> = m × a : on multiplie.' : 'D\'après la deuxième loi de Newton, Σ F<sub>ext</sub> = m × a.'),
-        solution: `<p>Dans le référentiel terrestre supposé galiléen, d'après la deuxième loi de Newton pour le système de masse constante, ${SFX} = m ${V('a')} :</p><p class="crs-calc">Σ F<sub>ext</sub> = ${fmt(d[1])} × ${fmt(a)} = <span class="c">${F >= 1e4 ? BF.sci(F, 2) : fmt(F)} N</span></p>` }] }]);
+        solution: `<p>Dans le référentiel terrestre supposé galiléen, d'après la deuxième loi de Newton pour le système de masse constante, ${SFX} = m ${V('a')} :</p><p class="crs-calc">Σ F<sub>ext</sub> = ${fmt(d[1])} × ${inter(a)} = ${res(F, 2, 'N')}</p>` }] }]);
   return carte;
 }
 

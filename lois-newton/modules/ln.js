@@ -10,6 +10,7 @@
 
    LN.SF, LN.SFX, LN.NUL, LN.V(n, s)    écritures : Σ F⃗, Σ F⃗ext, 0⃗, nom de vecteur
    LN.CALC                              icône calculatrice (après l'unité d'un champ)
+   LN.n, LN.fmt, LN.moins, LN.brut, LN.res   données et résultats avec leurs chiffres significatifs
    LN.partieReciproque(o)               tracer la force réciproque F⃗B/A dans un quadrillage
    LN.PHRASES, LN.COURTES               les six façons d'utiliser le principe d'inertie
                                         (phrases du cours, et version courte)
@@ -62,6 +63,27 @@
   const SF = `Σ ${V('F')}`, SFX = `Σ ${V('F', 'ext')}`, NUL = V('0');
   // icône calculatrice, à placer après l'unité d'un champ dont la valeur se calcule à la calculatrice (charte §7)
   const CALC = ' <span class="calc-icone" role="img" aria-label="À calculer à la calculatrice" title="À calculer à la calculatrice"></span>';
+
+  /* Données et résultats avec leurs chiffres significatifs.
+     n('8,0') : nombre utilisable dans les calculs, qui garde son écriture (n('4,0 × 10<sup>5</sup>', 4e5) si elle ne se lit pas) ;
+     fmtN(v)  : écriture d'une donnée (celle de n, sinon BF.fmt) ;
+     moins(a, b) : différence, avec le nombre de décimales de la donnée la moins précise ;
+     brut(v, k) : valeur à écrire dans un champ (k chiffres significatifs) ;
+     res(v, k, u) : résultat d'un calcul, « 1,25 ≈ 1,3 m·s⁻² » ou « 900 = 9,0 × 10² N » (résultat arrondi en évidence). */
+  const n = (t, v) => Object.assign(new Number(v == null ? +t.replace(/\s/g, '').replace(',', '.') : v), { txt: t });
+  const fmtN = v => (v && v.txt) || window.BF.fmt(+v);
+  const decim = v => ((v && v.txt) || String(+v).replace('.', ',')).split(',')[1] || '';
+  const moins = (a, b) => { const k = Math.min(decim(a).length, decim(b).length), v = +(a - b).toFixed(9); return n(window.BF.fmt(v, k), v); };
+  // valeur intermédiaire réutilisée dans un calcul : 2 chiffres significatifs, ou plus si elle ne tombe pas juste (1,25)
+  const inter = v => (Math.abs(+(+v).toPrecision(2) - v) < 1e-9 ? brut(v, 2) : window.BF.fmt(+v));
+  const rang = v => Math.floor(Math.log10(Math.abs(v)) + 1e-9);
+  const brut = (v, k) => (rang(v) >= k ? window.BF.fmt(+v) : window.BF.cs(+(+v).toPrecision(k), k));
+  function res(v, k, u) {
+    const BF = window.BF, arrondi = +(+v).toPrecision(k), exact = Math.abs(arrondi - v) <= 1e-9 * Math.abs(v);
+    const fin = rang(v) >= k ? BF.sci(v, k) : BF.cs(arrondi, k), avant = exact ? BF.fmt(+(+v).toPrecision(k)) : BF.cs(+(+v).toPrecision(k + 2), k + 2).replace(/(,\d*?)0+$/, '$1');
+    const r = `<span class="c">${fin}${u ? ' ' + u : ''}</span>`;
+    return exact && rang(v) < k ? r : `${avant} ${exact ? '=' : '≈'} ${r}`;
+  }
 
   // les six façons d'utiliser le principe d'inertie (phrases du cours, telles quelles)
   const PHRASES = [
@@ -207,5 +229,5 @@
       } };
   }
 
-  window.LN = { PLAN, CALC, V, SF, SFX, NUL, PHRASES, COURTES, fl, nom, svg, txt, chrono, mur, terreLune, optsPhrases, choixPhrase, partieReciproque, ENCRE, ENCRE2, ENCRE3 };
+  window.LN = { PLAN, CALC, n, fmt: fmtN, moins, brut, inter, res, V, SF, SFX, NUL, PHRASES, COURTES, fl, nom, svg, txt, chrono, mur, terreLune, optsPhrases, choixPhrase, partieReciproque, ENCRE, ENCRE2, ENCRE3 };
 })();

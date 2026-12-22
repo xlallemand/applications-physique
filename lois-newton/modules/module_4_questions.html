@@ -28,31 +28,31 @@
    conversions km/h → m/s ; énoncé et unités de la deuxième loi.
    Valeurs choisies pour tomber juste (vérifiées par un script).
    ============================================================ */
-const { o, fq, fmt, cs, sci, hasard, melanger, partieAcc } = BF;
-const { V, SF, SFX, NUL, CALC, chrono } = LN;
+const { o, fq, cs, hasard, melanger, partieAcc } = BF;
+const { V, SF, SFX, NUL, CALC, chrono, n, fmt, moins, brut, res } = LN;
 const MS2 = 'm·s<sup>−2</sup>', MS = 'm·s<sup>−1</sup>';
 const rad = d => d * Math.PI / 180;
 const Maj = t => t[0].toUpperCase() + t.slice(1);
 
 // a à partir des forces : [système, m (kg), F (N), f (N)] (accord du participe : une… → tirée)
-const POUSSEES = [['une caisse', 25, 100, 40], ['un traîneau', 40, 90, 30], ['un palet', 0.20, 1.5, 0.30], ['une malle', 150, 400, 250], ['un chariot', 8.0, 30, 6.0]];
+const POUSSEES = [['une caisse', 25, 100, 40], ['un traîneau', 40, 90, 30], ['un palet', n('0,20'), 1.5, n('0,30')], ['une malle', 150, 400, 250], ['un chariot', n('8,0'), 30, n('6,0')]];
 function forcesA() {
-  const d = hasard(POUSSEES), S = d[2] - d[3], a = S / d[1];
+  const d = hasard(POUSSEES), S = moins(d[2], d[3]), a = S / d[1];
   return { theme: 'Accélération connaissant les forces', enonce: `<p>${Maj(d[0])} de masse ${fmt(d[1])} kg est ${d[0].startsWith('une ') ? 'tirée' : 'tiré'} horizontalement par une force F = ${fmt(d[2])} N ; les frottements valent f = ${fmt(d[3])} N ; le poids et la réaction normale se compensent (référentiel terrestre supposé galiléen).</p>`,
-    parties: [fq.nombre('a) Valeur de la résultante des forces :', 'Σ F<sub>ext</sub> =', S, 'N', { signe: false, rel: .005, diag: x => (Math.abs(x - d[2] - d[3]) < 1e-9 ? 'Les frottements s\'opposent au mouvement : on soustrait.' : 'Σ F<sub>ext</sub> = F − f.'), solution: `<p>Σ F<sub>ext</sub> = F − f = ${fmt(d[2])} − ${fmt(d[3])} = ${fmt(S)} N</p>` }),
-      fq.nombre('b) Valeur de l\'accélération :', 'a =', a, MS2, { signe: false, rel: .01, calc: true, diag: x => (Math.abs(x - d[2] / d[1]) < 1e-9 ? 'Utilise la résultante, pas seulement F.' : Math.abs(x - S * d[1]) < 1e-6 ? 'a = Σ F / m : on divise.' : 'D\'après la deuxième loi de Newton, a = Σ F<sub>ext</sub> / m.'),
-        solution: `<p>Dans le référentiel terrestre supposé galiléen, d'après la deuxième loi de Newton : a = Σ F<sub>ext</sub> / m = ${fmt(S)} / ${fmt(d[1])} = ${fmt(a)} ${MS2}</p>` })] };
+    parties: [fq.nombre('a) Valeur de la résultante des forces :', 'Σ F<sub>ext</sub> =', +S, 'N', { affiche: fmt(S), signe: false, rel: .005, diag: x => (Math.abs(x - (+d[2] + +d[3])) < 1e-9 ? 'Les frottements s\'opposent au mouvement : on soustrait.' : 'Σ F<sub>ext</sub> = F − f.'), solution: `<p>Σ F<sub>ext</sub> = F − f = ${fmt(d[2])} − ${fmt(d[3])} = ${fmt(S)} N</p>` }),
+      fq.nombre('b) Valeur de l\'accélération :', 'a =', a, MS2, { affiche: brut(a, 2), signe: false, rel: .01, calc: true, diag: x => (Math.abs(x - d[2] / d[1]) < 1e-9 ? 'Utilise la résultante, pas seulement F.' : Math.abs(x - S * d[1]) < 1e-6 ? 'a = Σ F / m : on divise.' : 'D\'après la deuxième loi de Newton, a = Σ F<sub>ext</sub> / m.'),
+        solution: `<p>Dans le référentiel terrestre supposé galiléen, d'après la deuxième loi de Newton : a = Σ F<sub>ext</sub> / m = ${fmt(S)} / ${fmt(d[1])} = ${res(a, 2, MS2)}</p>` })] };
 }
 // Σ F à partir du mouvement : [système, m (kg), v1 (km/h), v2 (km/h), Δt (s)]
-const MOUVEMENTS = [['une moto', 200, 0, 72, 4.0], ['une voiture', 1200, 72, 0, 4.0], ['un bus', 1.2e4, 0, 36, 10], ['un scooter', 120, 0, 54, 6.0], ['une voiture', 1000, 90, 0, 5.0]];
+const MOUVEMENTS = [['une moto', 200, 0, 72, n('4,0')], ['une voiture', 1200, 72, 0, n('4,0')], ['un bus', n('1,2 × 10<sup>4</sup>', 1.2e4), 0, 36, 10], ['un scooter', 120, 0, 54, n('6,0')], ['une voiture', 1000, 90, 0, n('5,0')]];
 function mouvementF() {
   const d = hasard(MOUVEMENTS), v1 = d[2] / 3.6, v2 = d[3] / 3.6, a = (v2 - v1) / d[4], F = d[1] * Math.abs(a), frein = v2 < v1;
   return { theme: 'Résultante connaissant le mouvement', enonce: `<p>${Maj(d[0])} de masse ${fmt(d[1])} kg passe en ligne droite de ${fmt(d[2])} km/h à ${fmt(d[3])} km/h en ${fmt(d[4])} s, avec une accélération constante (référentiel terrestre supposé galiléen).</p>`,
-    parties: [fq.nombre(`a) Valeur de l'accélération (a = |Δv| / Δt, vitesses en ${MS}) :`, 'a =', Math.abs(a), MS2, { signe: false, rel: .01, calc: true,
+    parties: [fq.nombre(`a) Valeur de l'accélération (a = |Δv| / Δt, vitesses en ${MS}) :`, 'a =', Math.abs(a), MS2, { affiche: brut(a < 0 ? -a : a, 2), signe: false, rel: .01, calc: true,
         diag: x => (Math.abs(x - Math.abs(d[3] - d[2]) / d[4]) < 1e-6 ? 'Convertis d\'abord les vitesses en m·s<sup>−1</sup> (on divise par 3,6).' : 'a = |v<sub>2</sub> − v<sub>1</sub>| / Δt, vitesses en m·s<sup>−1</sup>.'),
-        solution: `<p>${fmt(Math.max(d[2], d[3]))} km/h = ${fmt(Math.max(v1, v2))} ${MS} ; a = ${fmt(Math.max(v1, v2))} / ${fmt(d[4])} = ${fmt(Math.abs(a))} ${MS2}</p>` }),
-      fq.nombre('b) Valeur de la résultante des forces :', 'Σ F<sub>ext</sub> =', F, 'N', { signe: false, rel: .01, calc: true, diag: () => 'D\'après la deuxième loi de Newton, Σ F<sub>ext</sub> = m × a.',
-        solution: `<p>Σ F<sub>ext</sub> = m × a = ${fmt(d[1])} × ${fmt(Math.abs(a))} = ${F >= 1e4 ? sci(F, 2) : fmt(F)} N</p>` }),
+        solution: `<p>${fmt(Math.max(d[2], d[3]))} km/h = ${fmt(Math.max(v1, v2))} ${MS} ; a = ${fmt(Math.max(v1, v2))} / ${fmt(d[4])} = ${res(Math.abs(a), 2, MS2)}</p>` }),
+      fq.nombre('b) Valeur de la résultante des forces :', 'Σ F<sub>ext</sub> =', F, 'N', { affiche: brut(F, 2), signe: false, rel: .01, calc: true, diag: () => 'D\'après la deuxième loi de Newton, Σ F<sub>ext</sub> = m × a.',
+        solution: `<p>Σ F<sub>ext</sub> = m × a = ${fmt(d[1])} × ${brut(Math.abs(a), 2)} = ${res(F, 2, 'N')}</p>` }),
       fq.choix(`c) Sens de ${SF} :`, [o('avant', 'dans le sens du mouvement'), o('arriere', 'dans le sens opposé au mouvement')], frein ? 'arriere' : 'avant', { melanger: false,
         indice: `${SF} a le sens de Δ${V('v')} : la vitesse augmente-t-elle ou diminue-t-elle ?`, solution: `<p>${frein ? 'Le véhicule ralentit : Σ <span class="vec-nom">F</span> est vers l\'arrière.' : 'Le véhicule accélère : Σ <span class="vec-nom">F</span> est vers l\'avant.'}</p>` })] };
 }
@@ -68,12 +68,12 @@ function traceA() {
   return { theme: 'Sens de la résultante', enonce: `<p>Des forces s'exercent sur un système ; leur somme ${SF} est tracée en noir.</p>`,
     parties: [partieAcc({ forces: hasard(FORCES).map((x, i) => ({ nom: `F_${i + 1}`, coord: x })), etendue: 4, solution: `<p>${V('a')} = ${SF} / m : même direction et même sens.</p>` })] };
 }
-const VECTEURS = [[10, 30], [20, 60], [15, 40], [12, 20], [8.0, 50], [25, 35]];
+const VECTEURS = [[10, 30], [20, 60], [15, 40], [12, 20], [n('8,0'), 50], [25, 35]];
 function projection() {
   const v = hasard(VECTEURS), Fx = v[0] * Math.cos(rad(v[1])), Fy = v[0] * Math.sin(rad(v[1]));
   return { theme: 'Projections', enonce: `<p>Une force de valeur F = ${fmt(v[0])} N fait un angle α = ${v[1]}° avec l'axe Ox, vers le haut et la droite.</p>`,
-    parties: [fq.nombre('a) Coordonnée sur Ox (3 chiffres significatifs) :', 'F<sub>x</sub> =', Fx, 'N', { rel: .015, calc: true, cs: 3, diag: x => (Math.abs(x - Fy) < .02 * Fy ? 'Sur l\'axe de l\'angle, c\'est le cosinus.' : 'F<sub>x</sub> = F × cos α (calculatrice en degrés).'), solution: `<p>F<sub>x</sub> = ${fmt(v[0])} × cos ${v[1]}° = ${cs(Fx, 3)} N</p>` }),
-      fq.nombre('b) Coordonnée sur Oy :', 'F<sub>y</sub> =', Fy, 'N', { rel: .015, calc: true, cs: 3, diag: x => (Math.abs(x - Fx) < .02 * Fx ? 'Sur Oy, c\'est le sinus de l\'angle avec Ox.' : 'F<sub>y</sub> = F × sin α.'), solution: `<p>F<sub>y</sub> = ${fmt(v[0])} × sin ${v[1]}° = ${cs(Fy, 3)} N</p>` })] };
+    parties: [fq.nombre('a) Coordonnée sur Ox (2 chiffres significatifs) :', 'F<sub>x</sub> =', Fx, 'N', { rel: .045, calc: true, affiche: brut(Fx, 2), diag: x => (Math.abs(x - Fy) < .02 * Fy ? 'Sur l\'axe de l\'angle, c\'est le cosinus.' : 'F<sub>x</sub> = F × cos α (calculatrice en degrés).'), solution: `<p>F<sub>x</sub> = ${fmt(v[0])} × cos ${v[1]}° = ${res(Fx, 2, 'N')}</p>` }),
+      fq.nombre('b) Coordonnée sur Oy :', 'F<sub>y</sub> =', Fy, 'N', { rel: .045, calc: true, affiche: brut(Fy, 2), diag: x => (Math.abs(x - Fx) < .02 * Fx ? 'Sur Oy, c\'est le sinus de l\'angle avec Ox.' : 'F<sub>y</sub> = F × sin α.'), solution: `<p>F<sub>y</sub> = ${fmt(v[0])} × sin ${v[1]}° = ${res(Fy, 2, 'N')}</p>` })] };
 }
 const PENTES = [10, 15, 20, 25, 30];
 function pente() {

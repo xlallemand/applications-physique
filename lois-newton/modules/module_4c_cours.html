@@ -36,8 +36,8 @@
    « À toi » : Σ F = F − f, puis a = Σ F / m.
    ============================================================ */
 const { hasard, exemple } = COURS;
-const { V, SFX, NUL, CALC, fl, nom, svg, txt } = LN;
-const { fmt, COUL } = BF;
+const { V, SFX, NUL, CALC, fl, nom, svg, txt, n, fmt, moins, brut, res } = LN;
+const { COUL } = BF;
 const MS2 = 'm·s<sup>−2</sup>';
 const METHODE = `<ol class="ln-methode"><li>Définir le système étudié.</li><li>Définir le référentiel d'étude et vérifier qu'il est galiléen.</li><li>Faire un schéma de la situation.</li><li>Faire un bilan des forces et calculer la résultante des forces.</li>
   <li>« Dans le référentiel … supposé galiléen, d'après la deuxième loi de Newton pour le système de masse constante, m ${V('a')} = ${SFX} ».</li></ol>`;
@@ -49,7 +49,7 @@ const PALET = svg(330, 150, `<line x1="20" y1="100" x2="310" y2="100" stroke="#1
   fl(230, 30, 290, 30, '#8d8f94', { ep: 1.6, lt: 8 }) + txt(236, 24, 'mouvement', { t: 11 }), 'Schéma du palet poussé sur la glace : réaction normale vers le haut, poids vers le bas, force de poussée vers la droite, frottements vers la gauche');
 
 // [système, m (kg), F (N), f (N)]
-const DONNEES = [['une caisse', 20, 80, 30], ['une luge', 12, 30, 6.0], ['un palet', 0.40, 3.0, 1.0], ['un chariot', 50, 120, 45]];
+const DONNEES = [['une caisse', 20, 80, 30], ['une luge', 12, 30, n('6,0')], ['un palet', n('0,40'), n('3,0'), n('1,0')], ['un chariot', 50, 120, 45]];
 function etape1(c_) {
   const carte = c_.carte('1. Déterminer l\'accélération connaissant la résultante des forces');
   c_.ajouter(carte, `<div class="cours-bloc"><div class="cle"><p><b class="cle-titre">Méthode.</b></p>${METHODE}</div>
@@ -59,14 +59,14 @@ function etape1(c_) {
       <p class="crs-calc">${SFX} = ${V('R', 'N')} + ${V('P')} + ${V('F')} + ${V('f')} avec ${V('R', 'N')} + ${V('P')} = ${NUL} ; Σ F<sub>ext</sub> = F − f = 5,0 − 1,0 = <span class="c">4,0 N</span></p>
       <p>Dans le référentiel terrestre supposé galiléen, d'après la deuxième loi de Newton pour le palet de masse constante, ${SFX} = m ${V('a')}, donc m × a = Σ F<sub>ext</sub> :</p>
       <p class="crs-calc">a<sub>palet</sub> = Σ F<sub>ext</sub> / m<sub>palet</sub> = 4,0 / (500 × 10<sup>−3</sup>) = <span class="c">8,0 ${MS2}</span></p>`)}`);
-  const d = hasard(DONNEES), S = d[2] - d[3], a = S / d[1];
+  const d = hasard(DONNEES), S = moins(d[2], d[3]), a = S / d[1];
   c_.aToi(carte, [{ titre: 'Poussée et frottements', enonce: `<p>On pousse ${d[0]} de masse ${fmt(d[1])} kg sur un sol horizontal avec une force horizontale constante F = ${fmt(d[2])} N. Les frottements valent f = ${fmt(d[3])} N ; le poids et la réaction normale du sol se compensent (référentiel terrestre supposé galiléen).</p>`,
     parties: [
-      { type: 'nombre', q: 'a) Calcule la valeur de la résultante des forces.', label: 'Σ F<sub>ext</sub> =', valeur: S, rel: .005, unite: 'N', signe: false,
+      { type: 'nombre', q: 'a) Calcule la valeur de la résultante des forces.', label: 'Σ F<sub>ext</sub> =', valeur: +S, affiche: fmt(S), rel: .005, unite: 'N', signe: false,
         diag: x => (Math.abs(x - (d[2] + d[3])) < 1e-9 ? 'Les frottements sont opposés au mouvement : on soustrait leur valeur.' : 'Σ F<sub>ext</sub> = F − f (le poids et la réaction se compensent).'), solution: `<p class="crs-calc">Σ F<sub>ext</sub> = F − f = ${fmt(d[2])} − ${fmt(d[3])} = <span class="c">${fmt(S)} N</span></p>` },
-      { type: 'nombre', q: 'b) Déduis-en son accélération.', label: 'a =', valeur: a, rel: .01, unite: MS2 + CALC, signe: false,
+      { type: 'nombre', q: 'b) Déduis-en son accélération.', label: 'a =', valeur: a, affiche: brut(a, 2), rel: .01, unite: MS2 + CALC, signe: false,
         diag: x => (Math.abs(x - d[2] / d[1]) < 1e-9 ? 'Utilise la résultante, pas seulement la force de poussée.' : Math.abs(x - S * d[1]) < 1e-6 ? 'a = Σ F<sub>ext</sub> / m : on divise.' : 'D\'après la deuxième loi de Newton, a = Σ F<sub>ext</sub> / m.'),
-        solution: `<p>D'après la deuxième loi de Newton, m × a = Σ F<sub>ext</sub> :</p><p class="crs-calc">a = Σ F<sub>ext</sub> / m = ${fmt(S)} / ${fmt(d[1])} = <span class="c">${fmt(a)} ${MS2}</span></p>` }] }]);
+        solution: `<p>D'après la deuxième loi de Newton, m × a = Σ F<sub>ext</sub> :</p><p class="crs-calc">a = Σ F<sub>ext</sub> / m = ${fmt(S)} / ${fmt(d[1])} = ${res(a, 2, MS2)}</p>` }] }]);
   return carte;
 }
 

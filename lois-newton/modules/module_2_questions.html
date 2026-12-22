@@ -28,19 +28,19 @@
    Référentiel galiléen : définition, choix selon le mouvement et la durée,
    galiléen ou non selon le mouvement du référentiel.
    ============================================================ */
-const { o, fq, fmt, hasard, melanger, entre } = BF;
-const { V, partieReciproque } = LN;
+const { o, fq, hasard, melanger, entre } = BF;
+const { V, partieReciproque, n, fmt } = LN;
 const FAB = V('F', 'A/B'), FBA = V('F', 'B/A');
 
 // valeur de la force réciproque
 const PAIRES = [['La Terre attire un satellite', 'le satellite sur la Terre', 'F<sub>satellite/Terre</sub>', [800, 1200, 1500, 2300], 'N'],
   ['Une raquette frappe une balle de tennis', 'la balle sur la raquette', 'F<sub>balle/raquette</sub>', [120, 150, 240, 300], 'N'],
-  ['Un aimant attire un clou', 'le clou sur l\'aimant', 'F<sub>clou/aimant</sub>', [0.2, 0.35, 0.5, 0.8], 'N'],
+  ['Un aimant attire un clou', 'le clou sur l\'aimant', 'F<sub>clou/aimant</sub>', [n('0,20'), n('0,35'), n('0,50'), n('0,80')], 'N'],
   ['Un camion pousse une voiture en panne', 'la voiture sur le camion', 'F<sub>voiture/camion</sub>', [900, 1500, 2400], 'N']];
 function valeur() {
   const p = hasard(PAIRES), v = hasard(p[3]);
   return { theme: 'Troisième loi', enonce: `<p>${p[0]} avec une force de valeur ${fmt(v)} ${p[4]}.</p>`,
-    parties: [fq.nombre(`Quelle est la valeur de la force exercée par ${p[1]} ?`, `${p[2]} =`, v, p[4], { signe: false,
+    parties: [fq.nombre(`Quelle est la valeur de la force exercée par ${p[1]} ?`, `${p[2]} =`, +v, p[4], { affiche: fmt(v), signe: false,
       diag: x => (x === 0 ? 'Les deux forces ne se compensent pas : elles ont la même valeur, mais s\'appliquent sur deux objets différents.' : 'D\'après la troisième loi de Newton, les deux forces ont la <b>même valeur</b>.'),
       solution: `<p>D'après la troisième loi de Newton, les deux forces ont la même valeur : ${fmt(v)} ${p[4]}.</p>` })] };
 }

@@ -38,8 +38,8 @@
    Valeurs vérifiées par un script.
    ============================================================ */
 const { hasard, exemple } = COURS;
-const { V, SFX, CALC, fl, nom, svg, txt } = LN;
-const { fmt, cs, COUL } = BF;
+const { V, SFX, CALC, fl, nom, svg, txt, n, fmt, brut, res } = LN;
+const { cs, COUL } = BF;
 const MS2 = 'm·s<sup>−2</sup>';
 const rad = d => d * Math.PI / 180;
 
@@ -74,7 +74,7 @@ const PLAN = (() => {
 })();
 
 /* ---------- 1. Coordonnées d'un vecteur ---------- */
-const VECTEURS = [[10, 30], [20, 60], [5.0, 45], [12, 20], [8.0, 50]];
+const VECTEURS = [[10, 30], [20, 60], [n('5,0'), 45], [12, 20], [n('8,0'), 50]];
 function etape1(c_) {
   const carte = c_.carte('1. Coordonnées d\'un vecteur');
   c_.ajouter(carte, `<div class="cours-bloc">
@@ -88,10 +88,10 @@ function etape1(c_) {
   const v = hasard(VECTEURS.slice(1)), Fx = v[0] * Math.cos(rad(v[1])), Fy = v[0] * Math.sin(rad(v[1]));
   c_.aToi(carte, [{ titre: 'Projeter un vecteur', enonce: `<p>Une force ${V('F')} de valeur F = ${fmt(v[0])} N fait un angle α = ${v[1]}° avec l'axe Ox (vers le haut et la droite).</p>`,
     parties: [
-      { type: 'nombre', q: 'a) Calcule sa coordonnée sur l\'axe Ox (2 ou 3 chiffres significatifs).', label: 'F<sub>x</sub> =', valeur: Fx, affiche: cs(Fx, 3), rel: .015, unite: 'N' + CALC,
-        diag: x => (Math.abs(x - Fy) < .02 * Fy ? 'Tu as pris le sinus : sur l\'axe de l\'angle, c\'est le <b>cosinus</b>.' : 'F<sub>x</sub> = F × cos α (calculatrice en degrés).'), solution: `<p class="crs-calc">F<sub>x</sub> = ${fmt(v[0])} × cos ${v[1]}° = <span class="c">${cs(Fx, 3)} N</span></p>` },
-      { type: 'nombre', q: 'b) Calcule sa coordonnée sur l\'axe Oy.', label: 'F<sub>y</sub> =', valeur: Fy, affiche: cs(Fy, 3), rel: .015, unite: 'N' + CALC,
-        diag: x => (Math.abs(x - Fx) < .02 * Fx ? 'Sur l\'axe Oy, c\'est le <b>sinus</b> de l\'angle avec Ox.' : 'F<sub>y</sub> = F × sin α.'), solution: `<p class="crs-calc">F<sub>y</sub> = ${fmt(v[0])} × sin ${v[1]}° = <span class="c">${cs(Fy, 3)} N</span></p>` }] }]);
+      { type: 'nombre', q: 'a) Calcule sa coordonnée sur l\'axe Ox (2 chiffres significatifs).', label: 'F<sub>x</sub> =', valeur: Fx, affiche: brut(Fx, 2), rel: .03, unite: 'N' + CALC,
+        diag: x => (Math.abs(x - Fy) < .02 * Fy ? 'Tu as pris le sinus : sur l\'axe de l\'angle, c\'est le <b>cosinus</b>.' : 'F<sub>x</sub> = F × cos α (calculatrice en degrés).'), solution: `<p class="crs-calc">F<sub>x</sub> = ${fmt(v[0])} × cos ${v[1]}° = ${res(Fx, 2, 'N')}</p>` },
+      { type: 'nombre', q: 'b) Calcule sa coordonnée sur l\'axe Oy.', label: 'F<sub>y</sub> =', valeur: Fy, affiche: brut(Fy, 2), rel: .03, unite: 'N' + CALC,
+        diag: x => (Math.abs(x - Fx) < .02 * Fx ? 'Sur l\'axe Oy, c\'est le <b>sinus</b> de l\'angle avec Ox.' : 'F<sub>y</sub> = F × sin α.'), solution: `<p class="crs-calc">F<sub>y</sub> = ${fmt(v[0])} × sin ${v[1]}° = ${res(Fy, 2, 'N')}</p>` }] }]);
   return carte;
 }
 
