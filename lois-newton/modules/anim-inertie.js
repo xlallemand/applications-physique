@@ -100,7 +100,7 @@
     }
 
     /* ---------- Dessin ---------- */
-    let geo = null;
+    let geo = null, mvtAffiche = '';
     function mesurer() {
       const r = c.fig.getBoundingClientRect(), Wp = Math.max(200, r.width), Hp = Math.max(120, r.height);
       const s = Math.min((Wp - 16) / W, (Hp - 16) / H);
@@ -151,8 +151,10 @@
       c.fig.innerHTML = `<svg viewBox="0 0 ${geo.Wp} ${geo.Hp}" class="ln-sim-svg" role="img" aria-label="Chronophotographie du système vu de dessus, forces et somme des forces">${s}</svg>`;
       // mouvement en deux mots, une fois quelques positions affichées
       const vu = n >= 3;
-      $('mvt').innerHTML = vu ? `Mouvement observé : <b>${mouvement()}</b>${mouvement() === 'rectiligne ralenti' ? ' (puis il repart en sens inverse)' : ''} · ${SF} ${So[0] || So[1] ? '≠' : '='} ${NUL}`
+      const texteMvt = vu ? `Mouvement observé : <b>${mouvement()}</b>${mouvement() === 'rectiligne ralenti' ? ' (puis il repart en sens inverse)' : ''} · ${SF} ${So[0] || So[1] ? '≠' : '='} ${NUL}`
         : `${etat.joue ? 'Mouvement en cours…' : 'Lance l\'animation pour voir le mouvement'} · ${SF} ${So[0] || So[1] ? '≠' : '='} ${NUL}`;
+      // réécrit seulement s'il change (zone annoncée par les lecteurs d'écran)
+      if (texteMvt !== mvtAffiche) { mvtAffiche = texteMvt; $('mvt').innerHTML = texteMvt; }
       if (vu && etat.touche) d.verifier(constat());
     }
     // ce que l'on observe (pour les défis)
