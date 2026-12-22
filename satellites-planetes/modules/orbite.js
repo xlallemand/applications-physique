@@ -280,7 +280,9 @@
       { t: `Onglet Valeurs${NB}: passe en «${NB}À trouver${NB}» et calcule la vitesse et la période du satellite.`, ok: () => vus.trouve, preparer: () => C.onglet('val') }
     ], {
       bilan: `Tous les défis sont réussis${NB}! Ouvre le Bilan.`,
-      surReussite: l => {
+      cle: 'satellites-planetes-defis-1',
+      surChangement: (l, ouverts) => {
+        if (!l.length) { C.message(`Situation obtenue${NB}: réponds à la question du défi ${ouverts[0] + 1} (onglet Défis).`, 'ok'); return; }
         const q = grandeurs(), msg = {
           0: `Seule la force F${NB}=${NB}m${NB}a change${NB}: a, v et T ne dépendent pas de la masse du satellite.`,
           1: `T${NB}≈${NB}${duree(q.T)}${NB}: l'ISS fait environ 16 tours de la Terre par jour, à ${cs(q.v / 1e3, 3)}${NB}km·s<sup>−1</sup>.`,
@@ -299,7 +301,7 @@
       defis.verifier({});
     }
     const ong = C.onglet;
-    C.onglet = id => { ong(id); if (id === 'bilan') window.SOM.marquer({ fait: true }); setTimeout(dessiner, 0); };
+    C.onglet = id => { ong(id); setTimeout(dessiner, 0); };
     zone.querySelectorAll('[data-o]').forEach(b => { b.onclick = () => C.onglet(b.dataset.o); });
     addEventListener('resize', dessiner);
     majLire(); choisirRef('geo'); trouverMaj(); RM.lire();

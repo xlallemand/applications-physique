@@ -282,10 +282,10 @@
       { t: `Même méthode avec les satellites de Jupiter${NB}: modélise, puis calcule la masse de Jupiter.`, ok: () => vus.mjup, preparer: () => { sys = 'jup'; presser('sys', sys); majAstres(); C.onglet('per'); } }
     ], {
       bilan: `Tous les défis sont réussis${NB}! Ouvre le Bilan.`,
-      apres: (i, z) => {
+      apres: (i, z, fait) => {
         const champs = { 6: ['ceres', 'T', 'jours', () => Math.sqrt(kVrai('sol') * CERES ** 3) / J, .02], 7: ['msol', 'M', 'kg', () => 4 * Math.PI ** 2 / (G * kVrai('sol')), .03], 8: ['mjup', 'M', 'kg', () => 4 * Math.PI ** 2 / (G * kVrai('jup')), .03] };
         const c = champs[i];
-        if (!c || vus[c[0]]) return;
+        if (!c || fait || vus[c[0]]) return;
         const sciM = c[2] === 'kg';
         const div = document.createElement('div');
         div.className = 'sp-trouver';
@@ -306,7 +306,9 @@
           dire(`<b>Pas encore.</b> ${diag}`.replace(' : ', NB + ': '));
         };
       },
-      surReussite: l => {
+      cle: 'satellites-planetes-defis-2',
+      surChangement: (l, ouverts) => {
+        if (!l.length) { C.message(`Situation obtenue${NB}: réponds à la question du défi ${ouverts[0] + 1} (onglet Défis).`, 'ok'); return; }
         const msg = {
           0: `e${NB}=${NB}0${NB}: les deux foyers sont confondus au centre, l'ellipse est un cercle. Les orbites des planètes sont presque circulaires (e${NB}=${NB}0,017 pour la Terre).`,
           1: `MF${NB}+${NB}MF′${NB}=${NB}2a en tout point M de l'ellipse.`,
@@ -331,7 +333,6 @@
     C.onglet = id => {
       ongC(id);
       if (['orb', 'aires', 'per'].includes(id)) { ong = id; if (id === 'per') majAstres(); }
-      if (id === 'bilan') window.SOM.marquer({ fait: true });
       setTimeout(() => { dessiner(); verifier(); }, 0);
     };
     zone.querySelectorAll('[data-o]').forEach(b => { b.onclick = () => C.onglet(b.dataset.o); });
