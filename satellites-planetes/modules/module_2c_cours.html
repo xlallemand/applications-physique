@@ -39,7 +39,7 @@
       « À toi » : isoler r (éditeur EQ, ∛), calcul de v.
    ============================================================ */
 const { exemple, hasard } = COURS;
-const { fr, rac, V, o, demo, fmt, cs, sci, proche, MS, CALC, figGeo } = SPL;
+const { fr, rac, rac3, V, o, demo, fmt, cs, sci, proche, MS, CALC, figGeo } = SPL;
 const c = h => `<span class="c">${h}</span>`;
 const g6 = '6,67 × 10<sup>−11</sup>';
 const MODE_EMPLOI = `<p class="eq-consigne"><b>Comment faire :</b> glisse une grandeur pour la déplacer : un facteur passe de l'autre côté du signe = en divisant, un dénominateur en multipliant. Glisse un outil de la réserve (comme ∛) sur <b>un membre</b>, puis sur l'autre : une opération se fait toujours des deux côtés. ⇄ inverse les deux membres, ↶ annule. Après chaque étape : « Vérifier l'étape ».</p>`;
@@ -77,20 +77,20 @@ function etape2(c_) {
   const bulle = BULLE.info('La Terre fait un tour sur elle-même, par rapport aux étoiles, en 23 h 56 min (jour sidéral) et non 24 h. Avec cette période, on trouve h ≈ 35 800 km : c\'est la valeur des sujets de bac.', 'Période de rotation exacte de la Terre');
   c_.ajouter(carte, `<div class="cours-bloc">
       <p>Pour une orbite circulaire, on part de l'expression de la période (établie au module 1) :</p>
-      ${demo(['T = 2π ' + rac(fr('r<sup>3</sup>', 'G M<sub>T</sub>')), '⟺ T<sup>2</sup> = ' + fr('4π<sup>2</sup> r<sup>3</sup>', 'G M<sub>T</sub>'), '⟺ r<sup>3</sup> = ' + fr('G M<sub>T</sub> T<sup>2</sup>', '4π<sup>2</sup>'), '⟺ r = ∛' + fr('G M<sub>T</sub> T<sup>2</sup>', '4π<sup>2</sup>')])}
+      ${demo(['T = 2π ' + rac(fr('r<sup>3</sup>', 'G M<sub>T</sub>')), '⟺ T<sup>2</sup> = ' + fr('4π<sup>2</sup> r<sup>3</sup>', 'G M<sub>T</sub>'), '⟺ r<sup>3</sup> = ' + fr('G M<sub>T</sub> T<sup>2</sup>', '4π<sup>2</sup>'), '⟺ r = ' + rac3(fr('G M<sub>T</sub> T<sup>2</sup>', '4π<sup>2</sup>'))])}
       <div class="cle"><p><b class="cle-titre">Rayon de l'orbite géostationnaire.</b> Avec T = 24 h = 86 400 s, M<sub>T</sub> = 5,97 × 10<sup>24</sup> kg et R<sub>T</sub> = 6 370 km :</p>
         <p class="crs-formule">r ≈ 4,22 × 10<sup>7</sup> m, soit h = r − R<sub>T</sub> ≈ 36 000 km ${bulle}</p>
         <p>L'expression de r n'est <b>pas à apprendre</b> : elle se retrouve à partir de T = 2π ${rac(fr('r<sup>3</sup>', 'G M'))}.</p></div>
     </div>
     ${exemple(`<p>Calcul du rayon, puis de l'altitude :</p>
-      ${demo(['r = ∛' + fr('G M<sub>T</sub> T<sup>2</sup>', '4π<sup>2</sup>'), '= ∛' + fr(`${g6} × 5,97 × 10<sup>24</sup> × 86 400<sup>2</sup>`, '4π<sup>2</sup>'), '≈ 4,22 × 10<sup>7</sup> m', '> donc :', 'h = r − R<sub>T</sub>', '= 42 230 − 6 370', `≈ ${c('35 900 km')}`])}`)}`);
+      ${demo(['r = ' + rac3(fr('G M<sub>T</sub> T<sup>2</sup>', '4π<sup>2</sup>')), '= ' + rac3(fr(`${g6} × 5,97 × 10<sup>24</sup> × 86 400<sup>2</sup>`, '4π<sup>2</sup>')), '≈ 4,22 × 10<sup>7</sup> m', '> donc :', 'h = r − R<sub>T</sub>', '= 42 230 − 6 370', `≈ ${c('35 900 km')}`])}`)}`);
   const h = hasard([35800, 35786, 35900]), r = 6.37e6 + h * 1e3, v = Math.sqrt(6.67e-11 * 5.97e24 / r);
   c_.aToi(carte, [
     { titre: 'Isole r', enonce: `<p class="er-consigne">La période d'un satellite en orbite circulaire est T = 2π ${rac(fr('r<sup>3</sup>', 'G M'))}. Élevée au carré : T<sup>2</sup> = ${fr('4π<sup>2</sup> r<sup>3</sup>', 'G M')}. Pars de cette relation et isole le rayon r de l'orbite.</p>${MODE_EMPLOI}`,
       parties: [EQ.partie(EQ.exercice({ eq: 'T^2 = [quatre pi^2 r^3|G M]', g: { T: 'T', quatre: '4', pi: 'π', r: 'r', G: 'G', M: 'M' }, cible: 'r', outils: ['cbrt'],
         valeurs: () => { const M = 1e24 * (1 + Math.random() * 9), r = 1e7 * (1 + Math.random() * 9); return { M, r, G: 6.67e-11, quatre: 4, pi: Math.PI, T: 2 * Math.PI * Math.sqrt(r ** 3 / (6.67e-11 * M)) }; },
         aides: ['G M divise : glisse G puis M de l\'autre côté du signe =, ils multiplieront T<sup>2</sup>.', 'Glisse 4 et π<sup>2</sup> de l\'autre côté : ils diviseront.', 'Applique l\'outil ∛ aux deux membres, puis inverse les membres avec ⇄.'] }),
-        { solution: `<p>r = ∛${fr('G M T<sup>2</sup>', '4π<sup>2</sup>')}</p>` })] },
+        { solution: `<p>r = ${rac3(fr('G M T<sup>2</sup>', '4π<sup>2</sup>'))}</p>` })] },
     { titre: 'Vitesse du satellite', enonce: `<p>Un satellite géostationnaire est à h = ${fmt(h)} km d'altitude (R<sub>T</sub> = 6 370 km ; M<sub>T</sub> = 5,97 × 10<sup>24</sup> kg). On donne : <span class="sp-nobr">v = ${rac(fr('G M<sub>T</sub>', 'r'))}</span>.</p>`,
       parties: [{ type: 'sci', q: 'Calcule sa vitesse dans le référentiel géocentrique (3 chiffres significatifs).', label: 'v =', valeur: v, rel: .01, cs: 3, unite: MS + CALC,
         diag: x => (proche(x, Math.sqrt(6.67e-11 * 5.97e24 / (h * 1e3)), .03) ? 'r = R<sub>T</sub> + h.' : proche(x, 463, .05) ? 'C\'est la vitesse d\'un point de l\'équateur, pas celle du satellite.' : `v = ${rac(fr('G M<sub>T</sub>', 'r'))}.`),

@@ -23,7 +23,7 @@
 (function () {
   'use strict';
   const SPL = window.SPL;
-  const { o, fmt, sci, fr, rac, V, demo, CALC, MS, MS2, newton, figMercure, figTrajectoires, figSolstices, figTransfert, figBohr, figTransit, figForceChoix } = SPL;
+  const { o, fmt, sci, fr, rac, rac3, V, demo, CALC, MS, MS2, newton, figMercure, figTrajectoires, figSolstices, figTransfert, figBohr, figTransit, figForceChoix } = SPL;
   const NB = ' ';
   const c_ = h => `<span class="c">${h}</span>`;
   // grandes parenthèses autour d'une fraction : (a / b)³
@@ -440,17 +440,17 @@
         nombre('2. Lis sur la courbe la période de révolution T de la planète, en jours.', 'T =', EC.T, 'jours',
           demo(['> Les transits ont lieu vers 1,2 j, 4,7 j et 8,2 j. On mesure sur deux périodes, pour être plus précis :', `2T = 8,2 − 1,2 = 7,0 jours`, `⟺ ${c_('T = 3,5 jours')}`]),
           { tol: .15, calc: false, affiche: '3,5', diag: x => (proche(x, 2 * EC.T, .05) ? 'Tu as mesuré deux périodes : divise par 2.' : 'Mesure la durée entre deux baisses successives de luminosité.') }),
-        choix('3.a. À partir de l\'expression de la période, le rayon a de l\'orbite s\'exprime :', [['ok', `a = ∛${par(fr('G M T<sup>2</sup>', '4π<sup>2</sup>'))}`], ['inv', `a = ∛${par(fr('4π<sup>2</sup>', 'G M T<sup>2</sup>'))}`], ['carre', `a = ${rac(fr('G M T<sup>2</sup>', '4π<sup>2</sup>'))}`]], 'ok',
-          demo([`T = 2π ${rac(fr('a<sup>3</sup>', 'G M'))}`, `⟺ T<sup>2</sup> = ${fr('4π<sup>2</sup> a<sup>3</sup>', 'G M')}`, `⟺ a<sup>3</sup> = ${fr('G M T<sup>2</sup>', '4π<sup>2</sup>')}`, `⟺ ${c_(`a = ∛${par(fr('G M T<sup>2</sup>', '4π<sup>2</sup>'))}`)}`]), { colonne: false, indices: { inv: 'L\'expression est à l\'envers : pars de T<sup>2</sup> = 4π<sup>2</sup> a<sup>3</sup> / (G M) et isole a<sup>3</sup>.', carre: 'On obtient a<sup>3</sup>, pas a<sup>2</sup> : il faut une racine cubique.' } }),
+        choix('3.a. À partir de l\'expression de la période, le rayon a de l\'orbite s\'exprime :', [['ok', `a = ${rac3(fr('G M T<sup>2</sup>', '4π<sup>2</sup>'))}`], ['inv', `a = ${rac3(fr('4π<sup>2</sup>', 'G M T<sup>2</sup>'))}`], ['carre', `a = ${rac(fr('G M T<sup>2</sup>', '4π<sup>2</sup>'))}`]], 'ok',
+          demo([`T = 2π ${rac(fr('a<sup>3</sup>', 'G M'))}`, `⟺ T<sup>2</sup> = ${fr('4π<sup>2</sup> a<sup>3</sup>', 'G M')}`, `⟺ a<sup>3</sup> = ${fr('G M T<sup>2</sup>', '4π<sup>2</sup>')}`, `⟺ ${c_(`a = ${rac3(fr('G M T<sup>2</sup>', '4π<sup>2</sup>'))}`)}`]), { colonne: false, indices: { inv: 'L\'expression est à l\'envers : pars de T<sup>2</sup> = 4π<sup>2</sup> a<sup>3</sup> / (G M) et isole a<sup>3</sup>.', carre: 'On obtient a<sup>3</sup>, pas a<sup>2</sup> : il faut une racine cubique.' } }),
         complexe({ q: '3.b. Calcule le rayon a de l\'orbite de la planète.', label: 'a =', valeur: EC.a, unite: 'm', rel: .03, sci: true,
           reflexe: 'Dans l\'expression de a, T est en secondes : convertis d\'abord les jours en secondes.',
-          diag: v => (proche(v, Math.cbrt(G * EC.M * EC.T * EC.T / PI2), .05) ? 'T doit être en secondes, pas en jours.' : proche(v, Math.sqrt(G * EC.M * EC.Ts * EC.Ts / PI2), .05) ? 'C\'est une racine cubique, pas une racine carrée.' : 'a = ∛(G M T² / (4π²)), avec T en s.'),
+          diag: v => (proche(v, Math.cbrt(G * EC.M * EC.T * EC.T / PI2), .05) ? 'T doit être en secondes, pas en jours.' : proche(v, Math.sqrt(G * EC.M * EC.Ts * EC.Ts / PI2), .05) ? 'C\'est une racine cubique, pas une racine carrée.' : `a = ${rac3(fr('G M T<sup>2</sup>', '4π<sup>2</sup>'))}, avec T en s.`),
           etapes: [
             scient('Convertis T en secondes.', 'T =', EC.Ts, 's', demo(['T = 3,5 × 24 × 3 600', `≈ ${c_(P(sci(EC.Ts, 3), 's'))}`])),
             scient('Calcule a.', 'a =', EC.a, 'm',
-              demo([`a = ∛${par(fr(`6,67 × 10<sup>−11</sup> × 1,79 × 10<sup>30</sup> × (${sci(EC.Ts, 3)})<sup>2</sup>`, '4π<sup>2</sup>'))}`, `≈ ${c_(P(sci(EC.a, 2), 'm'))}`])),
+              demo([`a = ${rac3(fr(`6,67 × 10<sup>−11</sup> × 1,79 × 10<sup>30</sup> × (${sci(EC.Ts, 3)})<sup>2</sup>`, '4π<sup>2</sup>'))}`, `≈ ${c_(P(sci(EC.a, 2), 'm'))}`])),
           ],
-          correction: demo(['T = 3,5 × 24 × 3 600 ≈ ' + P(sci(EC.Ts, 3), 's'), `a = ∛${par(fr('G M T<sup>2</sup>', '4π<sup>2</sup>'))}`, `= ∛${par(fr(`6,67 × 10<sup>−11</sup> × 1,79 × 10<sup>30</sup> × (${sci(EC.Ts, 3)})<sup>2</sup>`, '4π<sup>2</sup>'))}`, `≈ ${c_(P(sci(EC.a, 2), 'm'))}`]) }),
+          correction: demo(['T = 3,5 × 24 × 3 600 ≈ ' + P(sci(EC.Ts, 3), 's'), `a = ${rac3(fr('G M T<sup>2</sup>', '4π<sup>2</sup>'))}`, `= ${rac3(fr(`6,67 × 10<sup>−11</sup> × 1,79 × 10<sup>30</sup> × (${sci(EC.Ts, 3)})<sup>2</sup>`, '4π<sup>2</sup>'))}`, `≈ ${c_(P(sci(EC.a, 2), 'm'))}`]) }),
         choix('4. Compare a à la distance Terre-Soleil.', [['23', 'a est environ 23 fois plus petit.'], ['2', 'a est environ 2 fois plus petit.'], ['230', 'a est environ 230 fois plus petit.']], '23',
           demo([`${fr('1,496 × 10<sup>11</sup>', sci(EC.a, 2))} ≈ ${fmt(EC.rapport, 0)}`, '> La planète est environ 23 fois plus proche de son étoile que la Terre du Soleil (plus proche même que Mercure) : c\'est pour cela qu\'elle fait un tour en 3,5 jours seulement.']), {
             indices: { 2: 'Calcule le quotient d<sub>TS</sub> / a, avec les deux distances dans la même unité.', 230: 'Vérifie les puissances de 10 dans le quotient d<sub>TS</sub> / a : tu as un facteur 10 en trop.' } }),

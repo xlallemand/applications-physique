@@ -18,7 +18,7 @@
 
 <script>
 /* Fiche récapitulative du module 2 : une section par sous-module de cours (ancres du PLAN) */
-const { fr, rac, figEllipse, figAires, figGeo } = SPL;
+const { fr, rac, rac3, figEllipse, figAires, figGeo } = SPL;
 document.getElementById('fiche').innerHTML = `
   <div class="er-card"><span class="er-badge">MODULE 2 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Lois de Kepler</h2></div>
 
@@ -40,7 +40,7 @@ document.getElementById('fiche').innerHTML = `
   <section class="er-card" id="geostationnaire">
     <h3 class="cours-titre">Satellite géostationnaire</h3>
     <div class="cle"><p>Immobile dans le référentiel terrestre : orbite circulaire dans le <b>plan de l'équateur</b>, même sens de rotation et même <b>vitesse angulaire</b> que la Terre (<b>T = 24 h</b>).</p>
-      <p>Sa <b>période</b> est fixée, donc son rayon aussi : <span class="sp-nobr">r = ∛${fr('G M<sub>T</sub> T<sup>2</sup>', '4π<sup>2</sup>')}</span> ≈ 4,22 × 10<sup>7</sup> m (expression à retrouver à partir de T), <span class="sp-nobr">h ≈ 36 000 km</span>, <span class="sp-nobr">v ≈ 3,07 km·s<sup>−1</sup></span>.</p></div>
+      <p>Sa <b>période</b> est fixée, donc son rayon aussi : <span class="sp-nobr">r = ${rac3(fr('G M<sub>T</sub> T<sup>2</sup>', '4π<sup>2</sup>'))}</span> ≈ 4,22 × 10<sup>7</sup> m (expression à retrouver à partir de T), <span class="sp-nobr">h ≈ 36 000 km</span>, <span class="sp-nobr">v ≈ 3,07 km·s<sup>−1</sup></span>.</p></div>
     <div class="som-fiche-figs">${figGeo()}</div>
   </section>
 

@@ -184,6 +184,9 @@ sub, sup { font-size: .7em; line-height: 0; }
   fill: none; stroke: currentColor; stroke-width: var(--rac-ep); stroke-linejoin: round; stroke-linecap: round; }
 .racine-sous { align-self: baseline; border-top: var(--rac-ep) solid currentColor; padding: .12em .15em 0 .12em; }
 .racine-lu { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* racine cubique : le petit 3 dans le creux du signe, sur la gauche */
+.racine-3 { margin-left: .3em; }
+.racine-ind { position: absolute; right: 62%; bottom: 52%; font-size: .68em; line-height: 1; font-weight: 700; }
 .sp-nobr { white-space: nowrap; display: inline-block; }
 
 /* tableaux du cours */

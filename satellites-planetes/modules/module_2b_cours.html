@@ -38,7 +38,7 @@
       « À toi » : masse d'une planète à partir du k de ses satellites.
    ============================================================ */
 const { exemple, hasard } = COURS;
-const { fr, rac, V, o, demo, fmt, cs, sci, proche, CALC, graphe } = SPL;
+const { fr, rac, rac3, V, o, demo, fmt, cs, sci, proche, CALC, graphe } = SPL;
 const c = h => `<span class="c">${h}</span>`;
 const g6 = '6,67 × 10<sup>−11</sup>', K = fr('T<sup>2</sup>', 'a<sup>3</sup>'), S2M3 = 's<sup>2</sup>·m<sup>−3</sup>';
 const AN = 3.156e7;
@@ -66,7 +66,7 @@ function etape1(c_) {
       parties: [EQ.partie(EQ.exercice({ eq: 'T^2 = k a^3', g: { T: 'T', k: 'k', a: 'a' }, cible: 'a', outils: ['cbrt'],
         valeurs: () => { const k = 1e-19 * (1 + Math.random() * 5), a = 1e11 * (1 + Math.random() * 9); return { k, a, T: Math.sqrt(k * a ** 3) }; },
         aides: ['k multiplie a<sup>3</sup> : glisse-le de l\'autre côté du signe =, il divisera T<sup>2</sup>.', 'Applique l\'outil ∛ aux deux membres pour passer de a<sup>3</sup> à a.', 'Inverse les deux membres avec ⇄ pour avoir a à gauche.'] }),
-        { solution: '<p>a = ∛(T<sup>2</sup> / k) : la racine cubique de T<sup>2</sup> / k.</p>' })] },
+        { solution: `<p>a = ${rac3(fr('T<sup>2</sup>', 'k'))} : la racine cubique de T<sup>2</sup> / k.</p>` })] },
   ]);
   return carte;
 }

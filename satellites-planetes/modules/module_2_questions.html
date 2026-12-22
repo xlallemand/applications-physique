@@ -29,12 +29,12 @@
    Expressions qui ne sont pas à connaître : T = 2π √(r³ / (G M)) est donnée, la 3e loi de Kepler ne l'est pas ;
    r = ∛(G M T² / (4π²)) est donnée quand on l'utilise.
    ============================================================ */
-const { o, fq, fmt, cs, sci, proche, fr, rac, demo, hasard, figEllipse, figAires } = SPL;
+const { o, fq, fmt, cs, sci, proche, fr, rac, rac3, demo, hasard, figEllipse, figAires } = SPL;
 const nb = (q, label, valeur, unite, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, rel: .015, calc: true, signe: false }, opts);
 const sc = (q, label, valeur, unite, opts) => Object.assign({ type: 'sci', q, label, valeur, unite, rel: .015, calc: true, cs: 3 }, opts);
 const G = 6.67e-11, g6 = '6,67 × 10<sup>−11</sup>', K = 2.97e-19, AN = 3.156e7, S2M3 = 's<sup>2</sup>·m<sup>−3</sup>';
 // période d'un satellite en orbite circulaire (donnée : elle n'est pas à connaître)
-const FT = `T = 2π ${rac(fr('r<sup>3</sup>', 'G M'))}`, FR = `r = ∛${fr('G M T<sup>2</sup>', '4π<sup>2</sup>')}`;
+const FT = `T = 2π ${rac(fr('r<sup>3</sup>', 'G M'))}`, FR = `r = ${rac3(fr('G M T<sup>2</sup>', '4π<sup>2</sup>'))}`;
 
 function demiAxe() {
   const [nom, rP, rA] = hasard([['Mars', 206.6, 249.2], ['Mercure', 46.0, 69.8], ['Saturne', 1352.6, 1514.5], ['Vénus', 107.5, 108.9]]), a = (rP + rA) / 2;
@@ -81,8 +81,8 @@ function demiAxeT() {
   const [nom, Tan] = hasard([['Uranus', 84.0], ['Neptune', 164.8], ['Jupiter', 11.86], ['la comète de Halley', 75.3]]), T = Tan * AN, a = Math.cbrt(T * T / K);
   return { theme: 'Demi-grand axe et période', enonce: `<p>${nom[0].toUpperCase() + nom.slice(1)} fait le tour du Soleil en T = ${fmt(Tan)} ans (1 an = 3,156 × 10<sup>7</sup> s). Pour le Système solaire, k = 2,97 × 10<sup>−19</sup> ${S2M3}.</p>`,
     parties: [sc('Calcule le demi-grand axe a de son orbite, en mètres.', 'a =', a, 'm', { rel: .02,
-      diag: x => (proche(x, Math.sqrt(T * T / K), .05) ? 'a est au cube : racine cubique, pas racine carrée.' : proche(x, Math.cbrt(Tan * Tan / K), .05) ? 'T en secondes.' : 'T<sup>2</sup> = k a<sup>3</sup> ⟺ a = ∛(T<sup>2</sup> / k).'),
-      solution: demo([`T = ${fmt(Tan)} × 3,156 × 10<sup>7</sup>`, `≈ ${sci(T, 3)} s`, '> donc :', 'a = ∛' + fr('T<sup>2</sup>', 'k'), '= ∛' + fr(`(${sci(T, 3)})<sup>2</sup>`, '2,97 × 10<sup>−19</sup>'), `≈ ${sci(a, 3)} m`]) })] };
+      diag: x => (proche(x, Math.sqrt(T * T / K), .05) ? 'a est au cube : racine cubique, pas racine carrée.' : proche(x, Math.cbrt(Tan * Tan / K), .05) ? 'T en secondes.' : `T<sup>2</sup> = k a<sup>3</sup> ⟺ a = ${rac3(fr('T<sup>2</sup>', 'k'))}.`),
+      solution: demo([`T = ${fmt(Tan)} × 3,156 × 10<sup>7</sup>`, `≈ ${sci(T, 3)} s`, '> donc :', 'a = ' + rac3(fr('T<sup>2</sup>', 'k')), '= ' + rac3(fr(`(${sci(T, 3)})<sup>2</sup>`, '2,97 × 10<sup>−19</sup>')), `≈ ${sci(a, 3)} m`]) })] };
 }
 function masseCentrale() {
   const [nom, M] = hasard([['Jupiter', 1.90e27], ['Saturne', 5.68e26], ['la Terre', 5.97e24], ['Uranus', 8.68e25]]), k = +(4 * Math.PI ** 2 / (G * M)).toPrecision(3), Mc = 4 * Math.PI ** 2 / (G * k);
@@ -99,8 +99,8 @@ function stationnaire() {
   const r = Math.cbrt(G * M * T * T / (4 * Math.PI ** 2)), h = (r - R) / 1e3;
   return { theme: 'Orbite stationnaire', enonce: `<p>${nom[0].toUpperCase() + nom.slice(1)} tourne sur elle-même en ${Ttxt}. Masse : ${sci(M, 3)} kg ; rayon : ${fmt(R / 1e3)} km. Le rayon de l'orbite circulaire d'un satellite de période T est <span class="sp-nobr">${FR}</span>.</p>`,
     parties: [nb(`Calcule l'altitude h d'un satellite qui reste au-dessus du même point de ${nom}, en km (3 chiffres significatifs).`, 'h =', h, 'km', {
-      diag: x => (proche(x, r / 1e3, .02) ? 'C\'est le rayon r de l\'orbite : h = r − R.' : proche(x, h * 1e3, .02) ? 'Donne h en km.' : `r = ∛${fr('G M T<sup>2</sup>', '4π<sup>2</sup>')} avec T en s, puis h = r − R.`),
-      solution: demo(['r = ∛' + fr('G M T<sup>2</sup>', '4π<sup>2</sup>'), '= ∛' + fr(`${g6} × ${sci(M, 3)} × ${fmt(T)}<sup>2</sup>`, '4π<sup>2</sup>'), `≈ ${sci(r, 3)} m`, '> donc :', 'h = r − R', `≈ ${fmt(+h.toPrecision(3))} km`]) })] };
+      diag: x => (proche(x, r / 1e3, .02) ? 'C\'est le rayon r de l\'orbite : h = r − R.' : proche(x, h * 1e3, .02) ? 'Donne h en km.' : `r = ${rac3(fr('G M T<sup>2</sup>', '4π<sup>2</sup>'))} avec T en s, puis h = r − R.`),
+      solution: demo(['r = ' + rac3(fr('G M T<sup>2</sup>', '4π<sup>2</sup>')), '= ' + rac3(fr(`${g6} × ${sci(M, 3)} × ${fmt(T)}<sup>2</sup>`, '4π<sup>2</sup>')), `≈ ${sci(r, 3)} m`, '> donc :', 'h = r − R', `≈ ${fmt(+h.toPrecision(3))} km`]) })] };
 }
 function geostationnaire() {
   const opts = [o('oui', 'nécessaire'), o('non', 'pas nécessaire')];
@@ -120,7 +120,7 @@ function comparaison() {
   // [question, bonne réponse, options, indice, correction (facultative : l'indice sinon)]
   const [q, b, opts, ind, sol] = hasard([
     ['Neptune est 30 fois plus loin du Soleil que la Terre. Sa période de révolution est :', 'plus', [o('moins', 'plus petite que 30 ans'), o('30', 'égale à 30 ans'), o('plus', 'plus grande que 30 ans')], 'T<sup>2</sup> = k a<sup>3</sup> : T est proportionnelle à a<sup>3/2</sup>, et 30<sup>3/2</sup> ≈ 164 ans.'],
-    [`Pour une orbite circulaire, ${FT}. Établis l'expression du rayon r de l'orbite :`, 'r', [o('r', FR), o('inv', `r = ∛${fr('4π<sup>2</sup>', 'G M T<sup>2</sup>')}`), o('sq', `r = ${rac(fr('G M T<sup>2</sup>', '4π<sup>2</sup>'))}`)],
+    [`Pour une orbite circulaire, ${FT}. Établis l'expression du rayon r de l'orbite :`, 'r', [o('r', FR), o('inv', `r = ${rac3(fr('4π<sup>2</sup>', 'G M T<sup>2</sup>'))}`), o('sq', `r = ${rac(fr('G M T<sup>2</sup>', '4π<sup>2</sup>'))}`)],
       'Élève T au carré pour faire disparaître la racine, puis isole r<sup>3</sup> et prends la racine cubique.',
       demo([FT, '⟺ T<sup>2</sup> = ' + fr('4π<sup>2</sup> r<sup>3</sup>', 'G M'), '⟺ r<sup>3</sup> = ' + fr('G M T<sup>2</sup>', '4π<sup>2</sup>'), '⟺ ' + FR])],
     [`Pour une orbite circulaire, ${FT}. Sur le graphique T<sup>2</sup> = f(a<sup>3</sup>) des planètes, le coefficient directeur de la droite est :`, 'k', [o('k', 'k = 4π<sup>2</sup> / (G M<sub>Soleil</sub>)'), o('G', 'la constante G'), o('m', 'la masse des planètes')], 'T<sup>2</sup> = k a<sup>3</sup> avec k = 4π<sup>2</sup> / (G M), M masse du Soleil.'],

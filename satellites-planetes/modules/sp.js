@@ -634,6 +634,8 @@
   const rac = x => '<span class="racine"><span class="racine-signe"><span class="racine-lu">√</span>' +
     '<svg viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0,62 L2.6,55 L5.6,99 L10,0" vector-effect="non-scaling-stroke"/></svg></span>' +
     `<span class="racine-sous">${x}</span></span>`;
+  // racine cubique : même dessin, avec un petit 3 au-dessus du signe
+  const rac3 = x => rac(x).replace('class="racine"', 'class="racine racine-3"').replace('√</span>', '∛</span><span class="racine-ind" aria-hidden="true">3</span>');
   // nom de vecteur surmonté d'une flèche, indice hors de la flèche : V('u', 'n') → u⃗ₙ
   const V = (nom, ind) => `<span class="vec-nom">${nom}</span>${ind ? `<sub>${ind}</sub>` : ''}`;
   const MS = 'm·s<sup>−1</sup>', MS2 = 'm·s<sup>−2</sup>', GU = 'N·m<sup>2</sup>·kg<sup>−2</sup>';
@@ -787,7 +789,7 @@
   const accueil = zone => window.SOM.accueil(zone);
 
   window.SPL = Object.assign(window.SPL || {}, {
-    MOINS, fmt, cs, sci, lire, proche, fr, rac, V, demo, unite, o, fq, el, secouer, melanger, hasard, entre, champ, PARTIES, versCours, boutonValider, CALC,
+    MOINS, fmt, cs, sci, lire, proche, fr, rac, rac3, V, demo, unite, o, fq, el, secouer, melanger, hasard, entre, champ, PARTIES, versCours, boutonValider, CALC,
     question, serie, confettis, fig, monter, outil, cap, fenetre, newton, MS, MS2, GU,
     G, ASTRES, vitesse, periode, rayon, duree,
     ENCRE, ENCRE2, ENCRE3, COUL, POLICE, f1, fl, txt, svg,
