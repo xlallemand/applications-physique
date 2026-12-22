@@ -187,11 +187,12 @@
   function figEnergies(o) {
     o = Object.assign({ frott: 0, Em0: 20, W: 330, H: 190 }, o);
     const T = 1, Epp = t => (o.Em0 - 8) * 4 * t * (1 - t) * (1 - o.frott / o.Em0 * .3 * t), Em = t => o.Em0 - o.frott * t, Ec = t => Em(t) - Epp(t);
-    return ET.courbes({ tmax: T, ymin: 0, ymax: o.Em0 + 4, pasT: .2, pasY: 5, W: o.W, H: o.H, nomY: 'E (J)', series: [
-      { f: Em, coul: COUL.Em, nom: 'E<tspan dy="3" font-size="8">m</tspan>', tNom: .08 },
-      { f: Ec, coul: COUL.Ec, nom: 'E<tspan dy="3" font-size="8">c</tspan>', tNom: .86, dxNom: 6, dyNom: 22 },
-      { f: Epp, coul: COUL.Epp, nom: 'E<tspan dy="3" font-size="8">pp</tspan>', tNom: .5, dxNom: -4, dyNom: -6, aNom: 'middle' }],
-      aria: o.aria || (o.frott ? 'Énergies d\'une balle lancée avec frottements : l\'énergie mécanique diminue' : 'Énergies d\'une balle lancée sans frottements : l\'énergie mécanique reste constante, l\'énergie cinétique et l\'énergie potentielle s\'échangent') });
+    // dessiné à la largeur disponible : les textes restent à 12 px sur un téléphone
+    return ET.fig(large => ET.courbes({ tmax: T, ymin: 0, ymax: o.Em0 + 4, pasT: .2, pasY: 5, W: Math.max(240, Math.min(o.W, large)), H: o.H, nomY: 'E (J)', series: [
+      { f: Em, coul: COUL.Em, nom: 'E<tspan dy="3" font-size="10">m</tspan>', tNom: .08 },
+      { f: Ec, coul: COUL.Ec, nom: 'E<tspan dy="3" font-size="10">c</tspan>', tNom: .86, dxNom: 6, dyNom: 22 },
+      { f: Epp, coul: COUL.Epp, nom: 'E<tspan dy="3" font-size="10">pp</tspan>', tNom: .5, dxNom: -4, dyNom: -6, aNom: 'middle' }],
+      aria: o.aria || (o.frott ? 'Énergies d\'une balle lancée avec frottements : l\'énergie mécanique diminue' : 'Énergies d\'une balle lancée sans frottements : l\'énergie mécanique reste constante, l\'énergie cinétique et l\'énergie potentielle s\'échangent') }));
   }
 
   /* ---------- Pente (piste, tremplin) de dénivelé h ----------

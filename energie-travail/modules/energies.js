@@ -202,7 +202,7 @@
       for (let z = Math.ceil((zBas - st.z0) / pasZ) * pasZ; py(z + st.z0) >= mg.h - 2; z += pasZ) {
         d += `<line x1="${mg.g}" y1="${f1(py(z + st.z0))}" x2="${Ws - 6}" y2="${f1(py(z + st.z0))}" stroke="${COUL.grille}" stroke-dasharray="3 3"/>` + txt(mg.g - 5, py(z + st.z0) + 4, n3(z), { t: 10, a: 'end' });
       }
-      d += fl(mg.g, Hs - 6, mg.g, 6, ENCRE, { ep: 1.2, lt: 7 }) + txt(mg.g + 6, 14, 'z (m)', { g: 700, c: ENCRE, t: 11 });
+      d += fl(mg.g, Hs - 6, mg.g, 6, ENCRE, { ep: 1.2, lt: 7 }) + txt(mg.g - 6, 11, 'z (m)', { g: 700, c: ENCRE, t: 11, a: 'end' });
       // sol
       d += `<line x1="${mg.g}" y1="${f1(py(0))}" x2="${Ws - 4}" y2="${f1(py(0))}" stroke="${ENCRE2}" stroke-width="1.4"/>`;
       if (!balle()) {

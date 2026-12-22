@@ -961,16 +961,16 @@
     const g = 40, d = 26, h = 22, b = 26;
     const X = t => g + t / o.tmax * (o.W - g - d), Y = y => h + (o.ymax - y) / (o.ymax - o.ymin) * (o.H - h - b);
     let c = '';
-    for (let t = 0; t <= o.tmax + 1e-9; t += o.pasT) c += `<line x1="${f1(X(t))}" y1="${f1(Y(o.ymin))}" x2="${f1(X(t))}" y2="${f1(Y(o.ymax))}" stroke="${COUL.grille}" stroke-dasharray="3 3"/>` + txt(X(t), Y(Math.max(o.ymin, 0)) + 14, fmt(+t.toFixed(6)), { t: 10, a: 'middle' });
-    for (let y = Math.ceil(o.ymin / o.pasY) * o.pasY; y <= o.ymax + 1e-9; y += o.pasY) c += `<line x1="${f1(X(0))}" y1="${f1(Y(y))}" x2="${f1(X(o.tmax))}" y2="${f1(Y(y))}" stroke="${COUL.grille}" stroke-dasharray="3 3"/>` + (Math.abs(y) > 1e-9 ? txt(X(0) - 5, Y(y) + 4, fmt(+y.toFixed(6)), { t: 10, a: 'end' }) : '');
+    for (let t = 0; t <= o.tmax + 1e-9; t += o.pasT) c += `<line x1="${f1(X(t))}" y1="${f1(Y(o.ymin))}" x2="${f1(X(t))}" y2="${f1(Y(o.ymax))}" stroke="${COUL.grille}" stroke-dasharray="3 3"/>` + txt(X(t), Y(Math.max(o.ymin, 0)) + 14, fmt(+t.toFixed(6)), { t: 12, a: 'middle' });
+    for (let y = Math.ceil(o.ymin / o.pasY) * o.pasY; y <= o.ymax + 1e-9; y += o.pasY) c += `<line x1="${f1(X(0))}" y1="${f1(Y(y))}" x2="${f1(X(o.tmax))}" y2="${f1(Y(y))}" stroke="${COUL.grille}" stroke-dasharray="3 3"/>` + (Math.abs(y) > 1e-9 ? txt(X(0) - 5, Y(y) + 4, fmt(+y.toFixed(6)), { t: 12, a: 'end' }) : '');
     c += fl(X(0), Y(Math.max(o.ymin, 0)), o.W - 8, Y(Math.max(o.ymin, 0)), ENCRE, { ep: 1.3, lt: 7 }) + fl(X(0), Y(o.ymin), X(0), 6, ENCRE, { ep: 1.3, lt: 7 });
-    c += txt(o.W - 8, Y(Math.max(o.ymin, 0)) - 6, o.nomX, { g: 700, c: ENCRE, t: 11, a: 'end' }) + txt(X(0) + 6, 13, o.nomY, { g: 700, c: ENCRE, t: 11 });
+    c += txt(o.W - 8, Y(Math.max(o.ymin, 0)) - 6, o.nomX, { g: 700, c: ENCRE, t: 12, a: 'end' }) + txt(X(0) + 6, 13, o.nomY, { g: 700, c: ENCRE, t: 12 });
     o.series.forEach(s => {
       let p = '';
       for (let k = 0; k <= 80; k++) { const t = o.tmax * k / 80, y = s.f(t); if (y < o.ymin - 1e-9 || y > o.ymax + 1e-9) continue; p += `${p ? 'L' : 'M'}${f1(X(t))},${f1(Y(y))}`; }
       c += `<path d="${p}" fill="none" stroke="${s.coul || COUL.traj}" stroke-width="2.4"/>`;
       // nom de la courbe près du point d'abscisse tNom, décalé de (dxNom, dyNom) pour ne pas être sur une courbe
-      if (s.nom) { const t = s.tNom == null ? o.tmax * .72 : s.tNom; c += txt(X(t) + 4 + (s.dxNom || 0), Y(s.f(t)) - 7 + (s.dyNom || 0), s.nom, { g: 800, c: s.coul || COUL.traj, t: 11, a: s.aNom }); }
+      if (s.nom) { const t = s.tNom == null ? o.tmax * .72 : s.tNom; c += txt(X(t) + 4 + (s.dxNom || 0), Y(s.f(t)) - 7 + (s.dyNom || 0), s.nom, { g: 800, c: s.coul || COUL.traj, t: 13, a: s.aNom }); }
     });
     (o.points || []).forEach(([t, y, n]) => { c += `<circle cx="${f1(X(t))}" cy="${f1(Y(y))}" r="3.5" fill="${ENCRE}"/>` + (n ? txt(X(t) + 6, Y(y) - 6, n, { g: 700, c: ENCRE, t: 11 }) : ''); });
     return svg(o.W, o.H, c, o.aria || 'Graphique en fonction du temps', 'et-fig-courbe');
@@ -1099,7 +1099,7 @@
       const sol = 112, xA = 90, xB = 270, ob = objetH(o.objet, xA, sol), [gx, gy] = ob.G;
       g += `<line x1="14" y1="${sol}" x2="346" y2="${sol}" class="et-sc-sol"/>`;
       g += `<line x1="${xA}" y1="${sol}" x2="${xB - 10}" y2="${sol}" class="et-sc-dep"/><path d="M${xB},${sol} l-11,-5 v10 Z" class="et-sc-dep-p"/>`;
-      g += `<text x="${(xA + xB) / 2 + 24}" y="${sol + 18}" text-anchor="middle" class="et-sc-txt">déplacement</text>`;
+      g += `<text x="${(xA + xB) / 2 + 17}" y="${sol + 18}" text-anchor="middle" class="et-sc-txt">déplacement</text>`;
       // A et B sous le sol, un peu à gauche de leur repère (le nom du poids s'écrit à droite de sa flèche)
       [[xA, 'A'], [xB, 'B']].forEach(([x, n]) => { g += `<line x1="${x}" y1="${sol - 5}" x2="${x}" y2="${sol + 5}" class="et-sc-marque"/><text x="${x - 12}" y="${sol + 20}" text-anchor="middle" class="et-sc-pt">${n}</text>`; });
       g += ob.svg;

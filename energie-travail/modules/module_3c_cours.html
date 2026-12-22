@@ -81,7 +81,7 @@ function etape2(c_) {
     { titre: 'Une glissade', enonce: `<p>Un bloc de ${don(m)} kg part sans vitesse du haut d'une pente de ${don(L)} m de long et ${don(h)} m de dénivelé ; il arrive en bas à ${don(v)} ${MS} (g = 9,81 ${G}).</p>`,
       parties: [{ type: 'nombre', q: `a) Calcule ${DEM} (3 chiffres significatifs).`, label: `${DEM} =`, valeur: dEm, rel: .01, unite: 'J' + CALC,
         diag: x => (proche(x, -dEm, .02) ? 'Final (en bas) moins initial (en haut).' : 'ΔE<sub>m</sub> = ΔE<sub>c</sub> + ΔE<sub>pp</sub> = ½ m v² − m g h.'), solution: calc(`${DEM} = ½ × ${don(m)} × ${don(v)}<sup>2</sup> − ${don(m)} × 9,81 × ${don(h)} = ${c(r3(dEm) + ' J')}`) },
-      { type: 'nombre', q: 'b) En déduis la force de frottement, constante (3 chiffres significatifs).', label: 'f =', valeur: f, rel: .01, unite: 'N' + CALC, signe: false,
+      { type: 'nombre', q: 'b) Déduis-en la force de frottement, constante (3 chiffres significatifs).', label: 'f =', valeur: f, rel: .01, unite: 'N' + CALC, signe: false,
         diag: x => (proche(x, -dEm / h, .02) ? 'La distance parcourue est la longueur de la pente, pas le dénivelé.' : 'f = −ΔE<sub>m</sub> / d.'), solution: calc(`f = −${DEM} / L = ${r3(-dEm)} / ${don(L)} = ${c(r3(f) + ' N')}`) }] },
   ]);
   return carte;

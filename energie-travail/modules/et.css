@@ -555,13 +555,23 @@ sub, sup { font-size: .7em; line-height: 0; }
 .et-sc-avion { fill: var(--paper-2); stroke: var(--ink-2); stroke-width: 1.5; }
 .et-sc-face { fill: var(--accent); opacity: .75; }
 .et-sc-forme { fill: var(--cle-bg); stroke: var(--accent); stroke-width: 2; }
+/* téléphone : schémas plus larges et textes agrandis (au moins 12 px affichés) */
+@media (max-width: 640px) {
+  .et-sch { padding: 8px 6px; }
+  .et-sch-h .et-sc-txt, .et-sch-h .et-sc-alpha { font-size: 16.2px; }
+  .et-sch-h .et-sc-pt { font-size: 17px; }
+  .et-sch-h .et-nom text { font-size: 17px; }
+  .et-sch .et-nom tspan { font-size: 13px; }
+  .et-sch-v .et-sc-alpha { font-size: 14px; }
+  .et-sch-v .et-sc-pt { font-size: 15px; }
+}
 
 .et-sch { background: var(--sheet); border: 1px solid var(--line); border-radius: 16px; padding: 10px 10px 8px; margin: 6px auto 10px; max-width: 560px; }
 .et-sch-haut { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .et-sch-col { display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .et-sch-pt { font-size: .78rem; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; color: var(--accent); }
 .et-sch-bas { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 24px; margin-top: -2px; }
-.et-sch-v { display: grid; grid-template-columns: minmax(100px, 38%) minmax(0, 1fr); gap: 6px; align-items: stretch; max-width: 460px; }
+.et-sch-v { display: grid; grid-template-columns: minmax(132px, 38%) minmax(0, 1fr); gap: 6px; align-items: stretch; max-width: 460px; }
 .et-sch .sc-ligne { flex-wrap: wrap; }
 .sc-slot .et-replique { display: none; }
 .et-sch-v .et-sc { max-height: 280px; }
