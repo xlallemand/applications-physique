@@ -225,7 +225,8 @@ window.SUIVI = {
    "dossier": "bilan-forces",
    "titre": "Bilan des forces",
    "groupe": "Terminale spécialité",
-   "etape": "a-auditer"
+   "etape": "audit-en-cours",
+   "prefixe": "BF"
   },
   {
    "dossier": "travail-force",
