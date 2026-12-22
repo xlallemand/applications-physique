@@ -131,7 +131,8 @@ window.SUIVI = {
    "dossier": "transformations-nucleaires",
    "titre": "Transformations nucléaires",
    "groupe": "Terminale spécialité",
-   "etape": "a-auditer"
+   "etape": "audit-en-cours",
+   "prefixe": "TN"
   },
   {
    "dossier": "thermodynamique",
