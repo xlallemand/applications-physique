@@ -291,7 +291,9 @@ window.SUIVI = {
    "dossier": "decroissance-radioactive",
    "titre": "Désintégration radioactive",
    "groupe": "Terminale spécialité",
-   "etape": "a-auditer"
+   "etape": "choix",
+   "prefixe": "DR",
+   "note": "4 propositions"
   },
   {
    "dossier": "gaz-parfait",
