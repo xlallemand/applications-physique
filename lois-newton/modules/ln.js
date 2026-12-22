@@ -179,13 +179,17 @@
      cinematique/modules/vecteurs.js, à charger avant)
      o = { fab: [x, y] (F⃗A/B, appliquée en B), A: [x, y], B: [x, y], nA, nB (noms des objets), solution }
      L'élève trace F⃗B/A depuis le point A (sur l'objet A).
+     A et B doivent être alignés avec la force : les deux forces réciproques sont
+     portées par la même droite.
      ============================================================ */
   function partieReciproque(o) {
     const fba = [-o.fab[0], -o.fab[1]];
+    let fini = false;   // réponse connue : la droite (AB), qui porte les deux forces, est tracée en pointillés
     return { type: 'perso', q: o.q || `Trace la force ${V('F', 'B/A')} exercée par ${o.nB} sur ${o.nA}, depuis le point A (glisse la pointe, ou utilise les flèches), puis valide.`, solution: o.solution,
       monter(zone, api) {
         const rep = new window.VEC.Repere(zone, { xmin: -5, xmax: 5, ymin: -4, ymax: 4, axes: false, unitaires: false, mode: 'mixte',
           points: [{ nom: 'A', x: o.A[0], y: o.A[1], dx: -12, dy: 16 }, { nom: 'B', x: o.B[0], y: o.B[1], dx: 8, dy: 16 }], aria: 'Quadrillage : la force exercée par A sur B est tracée depuis B',
+          extra: g => (fini ? window.VEC.pointille(g.px(o.A[0]), g.py(o.A[1]), g.px(o.B[0]), g.py(o.B[1]), ENCRE3, 1.6) : ''),
           vecteurs: [{ nom: 'F_A/B', dep: o.B, coord: o.fab, fixe: true, coul: '#c2255c' }, { nom: 'F_B/A', dep: o.A, coord: fba }] });
         const bVal = window.BF.boutonValider(zone);
         bVal.onclick = () => {
@@ -194,12 +198,12 @@
           if (!v.fin) { api.message(`Trace d'abord ${V('F', 'B/A')} depuis le point A.`); return; }
           const d = [v.fin[0] - v.dep[0], v.fin[1] - v.dep[1]];
           const r = rep.verifier()[0];
-          if (r.code === 'ok') { bVal.fermer(); api.reussi(); return; }
+          if (r.code === 'ok') { fini = true; rep.dessiner(); bVal.fermer(); api.reussi(); return; }
           api.erreur(d[0] === o.fab[0] && d[1] === o.fab[1] ? `Même direction et même valeur, mais ${V('F', 'B/A')} est de <b>sens opposé</b> à ${V('F', 'A/B')}.`
             : Math.abs(d[0] * fba[1] - d[1] * fba[0]) < 1e-9 && d[0] * fba[0] + d[1] * fba[1] > 0 ? 'La direction et le sens sont bons, mais pas la valeur : les deux forces ont la <b>même valeur</b> (même longueur).'
             : `${V('F', 'B/A')} a la même direction que ${V('F', 'A/B')}, le sens opposé et la même valeur.`);
         };
-        return { montrer() { rep.montrer(); bVal.fermer(); } };
+        return { montrer() { fini = true; rep.montrer(); bVal.fermer(); } };
       } };
   }
 

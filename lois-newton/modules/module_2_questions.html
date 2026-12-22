@@ -75,12 +75,14 @@ function vectoriel() {
     { indices: { eg: 'Les deux vecteurs sont de sens opposés.', nul: 'Les deux forces ne s\'appliquent pas sur le même système : elles ne se compensent pas sur B.', val: 'Une valeur est toujours positive : c\'est entre les <b>vecteurs</b> qu\'il y a un signe moins.' },
       solution: `<p>${FAB} = −${FBA} : relation entre vecteurs ; les valeurs, elles, sont égales.</p>` })] };
 }
-// tracer F⃗B/A dans le quadrillage (A à gauche, B à droite ; F⃗A/B appliquée en B)
-const TRACES = [[[3, 0], 'la personne (A)', 'le mur (B)'], [[2, 1], 'le pied (A)', 'le ballon (B)'], [[-2, 0], 'l\'aimant (A)', 'le clou (B)'], [[1, -2], 'la raquette (A)', 'la balle (B)'], [[0, 2], 'la table (A)', 'le livre (B)']];
+// tracer F⃗B/A dans le quadrillage : [F⃗A/B (appliquée en B), A, B, position de A, position de B] ;
+// la droite (AB) porte les deux forces
+const TRACES = [[[3, 0], 'la personne (A)', 'le mur (B)', [-1, 0], [1, 0]], [[2, 1], 'le pied (A)', 'le ballon (B)', [-2, -1], [2, 1]], [[-2, 0], 'l\'aimant (A)', 'le clou (B)', [-3, 0], [3, 0]],
+  [[1, -2], 'la raquette (A)', 'la balle (B)', [-1, 2], [1, -2]], [[0, 2], 'la table (A)', 'le livre (B)', [0, -1], [0, 1]]];
 function trace() {
-  const t = hasard(TRACES), A = [-2, 0], B = [2, 0];
-  return { theme: 'Tracer la force réciproque', enonce: `<p>${t[1].replace(' (A)', '')} (A) exerce sur ${t[2].replace(' (B)', '')} (B) la force ${FAB}, tracée depuis B (1 carreau = 1 N).</p>`,
-    parties: [partieReciproque({ fab: t[0], A, B, nA: t[1], nB: t[2], solution: `<p>${FBA} = −${FAB} : même direction, sens opposé, même longueur ; elle s'applique sur A.</p>` })] };
+  const t = hasard(TRACES), A = t[3], B = t[4], sujet = t[1].replace(' (A)', '');
+  return { theme: 'Tracer la force réciproque', enonce: `<p>${sujet[0].toUpperCase() + sujet.slice(1)} (A) exerce sur ${t[2].replace(' (B)', '')} (B) la force ${FAB}, tracée depuis B (1 carreau = 1 N).</p>`,
+    parties: [partieReciproque({ fab: t[0], A, B, nA: t[1], nB: t[2], solution: `<p>${FBA} = −${FAB} : même direction, sens opposé, même longueur ; elle s'applique sur A. Les deux forces sont portées par la même droite.</p>` })] };
 }
 // référentiel galiléen
 const ETUDES = [['la chute d\'une balle pendant 2 s', 'terrestre', 'Moins de quelques minutes : le référentiel terrestre convient.'], ['le décollage d\'un avion (1 min)', 'terrestre', 'Moins de quelques minutes : le référentiel terrestre convient.'],
