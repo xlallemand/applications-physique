@@ -46,7 +46,7 @@
             <div class="cle cu-masse"><p><b>Masse de l'électron</b> (exercice 14) : à partir de la déviation mesurée, m = e U ℓ<sup>2</sup> / (2 L v<sub>0</sub><sup>2</sup> z<sub>S</sub>).</p>
               <p class="cu-at-champs">m = <span data-a="chM"></span> × 10<sup>−31</sup> kg <button type="button" class="btn-small" data-a="okM">Vérifier</button></p><p class="cu-petit" data-a="msgM" aria-live="polite"></p></div>` },
         { id: 'defis', html: '<div data-a="defis"></div>' },
-        { id: 'bilan', html: `<div class="cu-bilan"><div class="cle"><p>Entre les armatures : ${V('E')} uniforme, de + vers −, E = U / L ; ${V('F', 'él')} = q ${V('E')} ; le poids est négligeable (F / P de l'ordre de 10<sup>12</sup> et plus).</p></div>
+        { id: 'bilan', html: `<div class="cu-bilan"><div class="cle"><p>Entre les armatures : ${V('E')} uniforme, de + vers −, E = U / L ; ${V('F', 'él')} = q ${V('E')} ; le poids est négligeable (F / P vaut au moins 10<sup>9</sup> dans les situations usuelles).</p></div>
             <div class="cle"><p>${V('a')} = q ${V('E')} / m est constante : trajectoire parabolique, comme une chute libre où g serait remplacé par qE / m. q > 0 : déviation vers l'armature − ; q < 0 : vers l'armature +.</p></div>
             <div class="cle"><p>Sortie : le point S est au bout des armatures, x(t<sub>S</sub>) = ℓ donne t<sub>S</sub>, puis z<sub>S</sub> = z(t<sub>S</sub>) ; ensuite, plus aucune force : mouvement rectiligne uniforme.</p></div></div>` },
       ],
@@ -156,7 +156,7 @@
       if (isNaN(v)) { $('msgM').textContent = 'Écris un nombre (avec une virgule si besoin).'; return; }
       if (!situation14()) { $('msgM').innerHTML = 'Prépare d\'abord la situation de l\'exercice 14 (défi 4, bouton « Essayer ») : U = 400 V, L = 4,0 cm, ℓ = 10 cm, v<sub>0</sub> = 2,5 × 10<sup>7</sup> m·s<sup>−1</sup>.'; return; }
       if (Math.abs(v - 9.11) <= .25) { masseOk = true; $('msgM').innerHTML = '<b class="cu-ok">Juste !</b> m = e U ℓ<sup>2</sup> / (2 L v<sub>0</sub><sup>2</sup> z<sub>S</sub>) ≈ 9,1 × 10<sup>−31</sup> kg, proche de la valeur admise aujourd\'hui (9,11 × 10<sup>−31</sup> kg).'; verifier(); return; }
-      $('msgM').innerHTML = Math.abs(v - 9.11 * 1e3) < 300 ? 'Attention aux unités : z<sub>S</sub> en mètres (14 mm = 1,4 × 10<sup>−2</sup> m).' : 'Ce n\'est pas ça : lis z<sub>S</sub> (en m) et utilise m = e U ℓ<sup>2</sup> / (2 L v<sub>0</sub><sup>2</sup> z<sub>S</sub>), toutes les longueurs en mètres.';
+      $('msgM').innerHTML = Math.abs(v - 9.11e-3) < 4e-4 ? 'Attention aux unités, ta masse est 1 000 fois trop petite : z<sub>S</sub> doit être en mètres (14 mm = 1,4 × 10<sup>−2</sup> m).' : 'Ce n\'est pas ça : lis z<sub>S</sub> (en m) et utilise m = e U ℓ<sup>2</sup> / (2 L v<sub>0</sub><sup>2</sup> z<sub>S</sub>), toutes les longueurs en mètres.';
     };
 
     /* ---------- Défis ---------- */
