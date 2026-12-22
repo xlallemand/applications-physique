@@ -76,8 +76,8 @@ function etape1(c_) {
 /* ---------- 2. Cas circulaire et masse de l'astre central ---------- */
 function etape2(c_) {
   const carte = c_.carte('2. Orbite circulaire et masse de l\'astre central');
-  const fig = graphe({ W: 380, H: 250, xmax: 1.2, ymax: 0.4, xpas: 0.2, ypas: 0.1, xlab: 'a³ (× 10³⁴ m³)', ylab: 'T² (× 10¹⁶ s²)',
-    points: [[0.0194, 0.00578], [0.1267, 0.0377], [0.3348, 0.0996], [1.184, 0.3523]], nomsPoints: ['Mercure', 'Vénus', 'Terre', 'Mars'], k: 0.2975,
+  const fig = graphe({ W: 340, H: 264, xmax: 1.2, ymax: 0.4, xpas: 0.2, ypas: 0.1, xlab: 'a³ (× 10³⁴ m³)', ylab: 'T² (× 10¹⁶ s²)',
+    points: [[0.0194, 0.00578], [0.1267, 0.0377], [0.3348, 0.0996], [1.184, 0.3523]], nomsPoints: ['', 'Mercure et Vénus', 'Terre', 'Mars'], nomsSous: [1], k: 0.2975,
     aria: 'Graphique T² en fonction de a³ pour les quatre planètes telluriques : les points sont alignés sur une droite passant par l\'origine, de coefficient directeur k.' });
   c_.ajouter(carte, `<div class="cours-bloc">
       <p>Pour une orbite circulaire de rayon r (a = r), on a établi au module 1 :</p>
