@@ -283,7 +283,9 @@ window.SUIVI = {
    "dossier": "diagramme-segre",
    "titre": "Diagramme de Segré",
    "groupe": "Terminale spécialité",
-   "etape": "a-auditer"
+   "etape": "choix",
+   "prefixe": "SG",
+   "note": "5 propositions"
   },
   {
    "dossier": "decroissance-radioactive",
