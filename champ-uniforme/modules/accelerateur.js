@@ -62,7 +62,7 @@
         { id: 'defis', html: '<div data-a="defis"></div>' },
         { id: 'bilan', html: `<div class="cu-bilan"><div class="cle"><p>Dans chaque condensateur, la particule est accélérée si la force q${V('E')} est dans le sens du mouvement : il faut <b>inverser la polarité chaque fois qu'elle change de condensateur</b>.</p></div>
             <div class="cle"><p>Sans inversion, elle est freinée dans le condensateur suivant et repart en arrière.</p></div>
-            <div class="cle"><p>Chaque étage apporte la même énergie qU : après n étages, la particule a la vitesse que lui donnerait un seul condensateur de tension n U, qui ne dépend pas de L. Un électron (q = −e) demande la polarité inverse de celle du proton.</p></div>
+            <div class="cle"><p>Chaque étage apporte la même énergie qU : après n étages, la particule a la vitesse que lui donnerait un seul condensateur de tension n U, qui ne dépend pas de L. Un électron (q = −e) demande la polarité inverse de celle du proton.</p></div>
             <div class="cle"><p>Avec un générateur de fréquence fixe, les étages s'allongent (la particule va de plus en plus vite) pour que chaque traversée dure une demi-période.</p></div></div>` },
       ],
       surOnglet: id => { if (id === 'vit') graphe(); },
@@ -71,7 +71,7 @@
     const P = () => PARTS[st.part];
     // au-delà de 10 % de la vitesse de la lumière (c = 3,00 × 10⁸ m·s⁻¹) : le calcul de Newton surestime la vitesse
     const rapide = v => v > 3e7;
-    const AVERT = '<b>Plus de 10 % de la vitesse de la lumière :</b> la mécanique de Newton ne suffit plus, la vitesse réelle est plus faible.';
+    const AVERT = '<b>Plus de 10 % de la vitesse de la lumière :</b> la mécanique de Newton ne suffit plus, la vitesse réelle est plus faible.';
 
     /* ---------- Géométrie et modèle ---------- */
     // vitesse théorique après n étages (non relativiste)
@@ -133,7 +133,7 @@
       const vN = vTh(st.N);
       if (sim.fin === 'sortie') {
         st.essais.push({ part: st.part, U: st.U, N: st.N, L: st.L, mode: st.mode, v: sim.v, ratio: sim.v / vN });
-        c.message(`Sortie après ${st.N} étage${st.N > 1 ? 's' : ''} : v = <b>${nb(sim.v)} m·s<sup>−1</sup></b> ; vitesse attendue (un seul condensateur de tension ${st.N} U) : ${nb(vN)} m·s<sup>−1</sup>.${rapide(sim.v) ? ' ' + AVERT : ''}`, sim.v > .98 * vN ? 'ok' : 'info');
+        c.message(`Sortie après ${st.N} étage${st.N > 1 ? 's' : ''} : v = <b>${nb(sim.v)} m·s<sup>−1</sup></b> ; vitesse attendue (un seul condensateur de tension ${st.N} U) : ${nb(vN)} m·s<sup>−1</sup>.${rapide(sim.v) ? ' ' + AVERT : ''}`, sim.v > .98 * vN ? 'ok' : 'info');
       } else if (sim.fin === 'recul') c.message(`La particule est repoussée vers l'arrière : le champ du premier condensateur n'est pas dans le bon sens pour ${st.part === 'e' ? 'un électron (charge négative)' : 'un proton'}. Change la polarité de départ.`, 'refus');
       else c.message(st.mode === 'sans' ? 'Sans inversion : accélérée dans le premier condensateur, freinée dans le deuxième, elle repart en arrière et oscille.' : 'La particule n\'est pas sortie : l\'inversion tombe au mauvais moment (règle la fréquence).', 'info');
       verifier();
@@ -195,7 +195,7 @@
     }
     function etat() {
       const k = gapDe(sim.x), mode = MODES.find(m => m[0] === st.mode)[1];
-      $('etat').innerHTML = `<b>${mode}</b> · inversions de polarité : <b${performance.now() < flashJusqua ? ' class="cu-vif"' : ''}>${sim.flips}</b> · ${k >= 0 ? `étage <b>${k + 1}/${st.N}</b>` : sim.x >= sim.X[st.N] ? 'sortie' : 'hors de l\'accélérateur'} · v = <b>${nb(Math.abs(sim.v))} m·s<sup>−1</sup></b>${sim.v < 0 ? ' (vers l\'arrière)' : ''} · t = ${nb(sim.t)} s`;
+      $('etat').innerHTML = `<b>${mode}</b> · inversions de polarité : <b${performance.now() < flashJusqua ? ' class="cu-vif"' : ''}>${sim.flips}</b> · ${k >= 0 ? `étage <b>${k + 1}/${st.N}</b>` : sim.x >= sim.X[st.N] ? 'sortie' : 'hors de l\'accélérateur'} · v = <b>${nb(Math.abs(sim.v))} m·s<sup>−1</sup></b>${sim.v < 0 ? ' (vers l\'arrière)' : ''} · t = ${nb(sim.t)} s`;
     }
     function graphe() {
       const sv = $('graphe'), W = 300, H = 150, mg = 40, h = sim.hist, vN = vTh(st.N);
@@ -257,7 +257,7 @@
       zone.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === st.mode));
       zone.querySelectorAll('[data-part]').forEach(b => b.setAttribute('aria-pressed', b.dataset.part === st.part));
       zone.querySelectorAll('[data-pol]').forEach(b => b.setAttribute('aria-pressed', b.dataset.pol === st.pol));
-      $('regTxt').innerHTML = st.mode === 'freq' ? `Étages conçus pour une fréquence f<sub>0</sub> à trouver ; ici f = ${sim ? cs(st.fr * sim.f0 / 1e6, 3) : ''} MHz. La largeur L est celle du premier étage.` : st.mode === 'sans' ? 'La polarité ne change jamais. La particule part du repos au quart du premier condensateur.' : 'La polarité s\'inverse quand la particule change de condensateur.';
+      $('regTxt').innerHTML = st.mode === 'freq' ? `Étages conçus pour une fréquence f<sub>0</sub> à trouver ; ici f = ${sim ? cs(st.fr * sim.f0 / 1e6, 3) : ''} MHz. La largeur L est celle du premier étage.` : st.mode === 'sans' ? 'La polarité ne change jamais. La particule part du repos au quart du premier condensateur.' : 'La polarité s\'inverse quand la particule change de condensateur.';
     }
     function regler(k, v) {
       st[k] = v;
@@ -277,16 +277,16 @@
         ok: () => sortie(e => e.part === 'p' && e.v >= 3e6) },
       { t: 'Accélère un <b>électron</b> jusqu\'à la sortie.', preparer: prep({ part: 'e', pol: '+', mode: 'sync' }),
         ok: () => sortie(e => e.part === 'e' && e.ratio > .98),
-        question: { q: 'Pourquoi demande-t-il l\'autre polarité ?', choix: [{ id: 'm', t: 'sa masse est plus faible' }, { id: 'q', t: 'sa charge est négative' }, { id: 'v', t: 'il va plus vite' }], bonne: 'q', indice: 'La force s\'écrit q' + V('E') + ' : que change le signe de q ?' } },
+        question: { q: 'Pourquoi demande-t-il l\'autre polarité ?', choix: [{ id: 'm', t: 'sa masse est plus faible' }, { id: 'q', t: 'sa charge est négative' }, { id: 'v', t: 'il va plus vite' }], bonne: 'q', indice: 'La force s\'écrit q' + V('E') + ' : que change le signe de q ?' } },
       { t: 'Montre que la vitesse de sortie <b>ne dépend pas de L</b> : deux lancers complets avec des L différents, mêmes U, étages et particule.', preparer: prep({ mode: 'sync', pol: '+', part: 'p', L: 5 }),
         ok: () => st.essais.some(a => a.mode === 'sync' && st.essais.some(b => b.mode === 'sync' && b.part === a.part && b.U === a.U && b.N === a.N && b.L !== a.L && Math.abs(b.v / a.v - 1) < .01)),
-        question: { q: 'Comment l\'expliquer ?', choix: [{ id: 'e', t: 'E ne dépend pas de L' }, { id: 't', t: 'la traversée dure autant' }, { id: 'c', t: 'L plus grand : E plus faible, sur une distance plus grande' }], bonne: 'c', indice: 'E = U / L, et la particule est accélérée sur toute la largeur L.' } },
-      { t: 'Mode <b>sans inversion</b> : lance et observe la particule dans le deuxième condensateur.', preparer: prep({ mode: 'sans', pol: '+', part: 'p', N: 3 }),
+        question: { q: 'Comment l\'expliquer ?', choix: [{ id: 'e', t: 'E ne dépend pas de L' }, { id: 't', t: 'la traversée dure autant' }, { id: 'c', t: 'L plus grand : E plus faible, sur une distance plus grande' }], bonne: 'c', indice: 'E = U / L, et la particule est accélérée sur toute la largeur L.' } },
+      { t: 'Mode <b>sans inversion</b> : lance et observe la particule dans le deuxième condensateur.', preparer: prep({ mode: 'sans', pol: '+', part: 'p', N: 3 }),
         ok: () => st.recul,
-        question: { q: 'Dans le deuxième condensateur, la particule :', choix: [{ id: 'a', t: 'continue d\'accélérer' }, { id: 'f', t: 'est freinée, puis repart en arrière' }, { id: 'c', t: 'avance à vitesse constante' }], bonne: 'f', indice: 'Regarde le sens du champ dans C2 et la flèche de la vitesse.' } },
+        question: { q: 'Dans le deuxième condensateur, la particule :', choix: [{ id: 'a', t: 'continue d\'accélérer' }, { id: 'f', t: 'est freinée, puis repart en arrière' }, { id: 'c', t: 'avance à vitesse constante' }], bonne: 'f', indice: 'Regarde le sens du champ dans C2 et la flèche de la vitesse.' } },
       { t: 'Mode <b>fréquence fixe</b> : règle f pour que la particule sorte avec la vitesse maximale, celle que donnerait un seul condensateur de tension N U (à 2 % près).', preparer: prep({ mode: 'freq', pol: '+', part: 'p', fr: 0.85 }),
         ok: () => sortie(e => e.mode === 'freq' && e.ratio > .98) },
-    ], { bilan: '<b>Tous les défis sont réussis !</b> Ouvre le « Bilan ».', cle: 'champ-uniforme-defis-accelerateur', surChangement: (r, ouverts) => { if (c.tel() || ouverts.length) setTimeout(() => c.onglet('defis'), 0); } });
+    ], { bilan: '<b>Tous les défis sont réussis !</b> Ouvre le « Bilan ».', cle: 'champ-uniforme-defis-accelerateur', surChangement: (r, ouverts) => { if (c.tel() || ouverts.length) setTimeout(() => c.onglet('defis'), 0); } });
     function verifier() { defis.verifier(); }
 
     const redim = () => { if (sim) dessiner(); };

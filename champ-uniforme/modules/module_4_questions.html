@@ -33,16 +33,16 @@ function sensF() {
   const bas = (p[1] > 0) === (haut === '+');
   return { theme: 'Sens de la force', enonce: `<p>${p[0][0].toUpperCase() + p[0].slice(1)} se trouve entre les armatures d'un condensateur dont l'armature du haut est chargée ${haut === '+' ? 'positivement' : 'négativement'}.</p>`,
     parties: [fq.choix(`a) Sens de ${V('E')} :`, [o('h', 'vers le haut'), o('b', 'vers le bas')], haut === '+' ? 'b' : 'h', { melanger: false, indice: V('E') + ' va de l\'armature + vers l\'armature −.', solution: '<p>De + vers −.</p>' }),
-      fq.choix(`b) Sens de ${V('F', 'él')} :`, [o('h', 'vers le haut'), o('b', 'vers le bas')], bas ? 'b' : 'h', { melanger: false, indice: p[1] > 0 ? 'Charge positive : même sens que ' + V('E') + '.' : 'Charge négative : sens opposé à ' + V('E') + '.', solution: `<p>${V('F', 'él')} = q ${V('E')} avec q ${p[1] > 0 ? '> 0 : même sens' : '< 0 : sens opposé'}.</p>` })] };
+      fq.choix(`b) Sens de ${V('F', 'él')} :`, [o('h', 'vers le haut'), o('b', 'vers le bas')], bas ? 'b' : 'h', { melanger: false, indice: p[1] > 0 ? 'Charge positive : même sens que ' + V('E') + '.' : 'Charge négative : sens opposé à ' + V('E') + '.', solution: `<p>${V('F', 'él')} = q ${V('E')} avec q ${p[1] > 0 ? '> 0 : même sens' : '< 0 : sens opposé'}.</p>` })] };
 }
 // question inverse : la déviation est observée, on en déduit le signe de la charge
 function signeCharge() {
   const haut = hasard(['+', '−']), vers = hasard(['h', 'b']), neg = (vers === 'h') === (haut === '+');
   return { theme: 'Sens de la force', enonce: `<p>Une particule inconnue entre dans un condensateur, parallèlement aux armatures. L'armature du haut est chargée ${haut === '+' ? 'positivement' : 'négativement'}. La particule est déviée vers le ${vers === 'h' ? 'haut' : 'bas'} (poids négligeable).</p>`,
-    parties: [fq.choix('a) Quel est le signe de sa charge ?', [o('p', 'positif'), o('n', 'négatif')], neg ? 'n' : 'p', { melanger: false, indice: `Elle est attirée par l'armature ${neg ? '+' : '−'} : des charges de signes contraires s'attirent.`,
-      solution: `<p>Elle va vers l'armature ${neg ? '+ : sa charge est négative' : '− : sa charge est positive'}.</p>` }),
-    fq.choix('b) Cette particule peut être :', melanger([o('e', 'un électron'), o('p', 'un proton'), o('n', 'un neutron')]), neg ? 'e' : 'p', { indices: { n: 'Un neutron n\'a pas de charge : il ne serait pas dévié.' }, indice: 'Compare avec le signe trouvé en a).',
-      solution: `<p>${neg ? 'Un électron : q = −e.' : 'Un proton : q = +e.'}</p>` })] };
+    parties: [fq.choix('a) Quel est le signe de sa charge ?', [o('p', 'positif'), o('n', 'négatif')], neg ? 'n' : 'p', { melanger: false, indice: `Elle est attirée par l'armature ${neg ? '+' : '−'} : des charges de signes contraires s'attirent.`,
+      solution: `<p>Elle va vers l'armature ${neg ? '+ : sa charge est négative' : '− : sa charge est positive'}.</p>` }),
+    fq.choix('b) Cette particule peut être :', melanger([o('e', 'un électron'), o('p', 'un proton'), o('n', 'un neutron')]), neg ? 'e' : 'p', { indices: { n: 'Un neutron n\'a pas de charge : il ne serait pas dévié.' }, indice: 'Compare avec le signe trouvé en a).',
+      solution: `<p>${neg ? 'Un électron : q = −e.' : 'Un proton : q = +e.'}</p>` })] };
 }
 function sensU() {
   const haut = hasard(['+', '−']);
@@ -52,26 +52,26 @@ function sensU() {
 }
 function champE() {
   const U = hasard([150, 300, 450, 2000]), L = hasard([1.5, 3.0, 5.0, 10]), E = U / (L / 100);
-  return { theme: 'Valeur du champ', parties: [sciP(`Tension U = ${don(U)} V entre deux armatures distantes de L = ${don(L)} cm. Valeur du champ électrique (2 chiffres significatifs) :`, 'E =', E, VM,
-    { diag: v => (Math.abs(v / (U / L) - 1) < .05 ? 'L doit être en mètres.' : Math.abs(v / (U * L / 100) - 1) < .05 ? 'E = U / L : on divise.' : 'E = U / L, L en m.'), solution: `${CU.demo([`E = ${fr('U', 'L')} = ${fr(don(U), don(L / 100))} = ${sci(E, 2)} ${VM}`])}` })] };
+  return { theme: 'Valeur du champ', parties: [sciP(`Tension U = ${don(U)} V entre deux armatures distantes de L = ${don(L)} cm. Valeur du champ électrique (2 chiffres significatifs) :`, 'E =', E, VM,
+    { diag: v => (Math.abs(v / (U / L) - 1) < .05 ? 'L doit être en mètres.' : Math.abs(v / (U * L / 100) - 1) < .05 ? 'E = U / L : on divise.' : 'E = U / L, L en m.'), solution: `${CU.demo([`E = ${fr('U', 'L')} = ${fr(don(U), don(L / 100))} = ${sci(E, 2)} ${VM}`])}` })] };
 }
 function force() {
   const E = hasard([2.5e3, 8.0e3, 1.2e4, 6.0e5]), F = E_CH * E;
-  return { theme: 'Force électrique', parties: [sciP(`Valeur de la force subie par un électron dans un champ E = ${sci(E, 2)} ${VM} (e = 1,60 × 10<sup>−19</sup> C) :`, 'F<sub>él</sub> =', F, 'N',
-    { diag: () => 'F<sub>él</sub> = e × E (une valeur est positive).', solution: `${CU.demo([`F<sub>él</sub> = e E = 1,60 × 10<sup>−19</sup> × ${sci(E, 2)} = ${sci(F, 2)} N`])}` })] };
+  return { theme: 'Force électrique', parties: [sciP(`Valeur de la force subie par un électron dans un champ E = ${sci(E, 2)} ${VM} (e = 1,60 × 10<sup>−19</sup> C) :`, 'F<sub>él</sub> =', F, 'N',
+    { diag: () => 'F<sub>él</sub> = e × E (une valeur est positive).', solution: `${CU.demo([`F<sub>él</sub> = e E = 1,60 × 10<sup>−19</sup> × ${sci(E, 2)} = ${sci(F, 2)} N`])}` })] };
 }
 function acceleration() {
   const p = hasard([['un électron', M_E, '9,11 × 10<sup>−31</sup>'], ['un proton', M_P, '1,67 × 10<sup>−27</sup>']]), E = hasard([1.0e3, 4.0e3, 2.5e4]), a = E_CH * E / p[1];
-  return { theme: 'Accélération', parties: [sciP(`Accélération de ${p[0]} (m = ${p[2]} kg) dans un champ E = ${sci(E, 2)} ${VM}, poids négligé :`, 'a =', a, MS2,
-    { diag: v => (Math.abs(v / (E_CH * E) - 1) < .05 ? 'C\'est la force : divise par m.' : Math.abs(v / G - 1) < .05 ? 'Le poids est négligé : a = eE / m.' : 'D\'après la seconde loi de Newton, a = eE / m.'), solution: `${CU.demo([`a = ${fr('eE', 'm')} = ${fr(`1,60 × 10<sup>−19</sup> × ${sci(E, 2)}`, p[2])} = ${sci(a, 2)} ${MS2}`])}` })] };
+  return { theme: 'Accélération', parties: [sciP(`Accélération de ${p[0]} (m = ${p[2]} kg) dans un champ E = ${sci(E, 2)} ${VM}, poids négligé :`, 'a =', a, MS2,
+    { diag: v => (Math.abs(v / (E_CH * E) - 1) < .05 ? 'C\'est la force : divise par m.' : Math.abs(v / G - 1) < .05 ? 'Le poids est négligé : a = eE / m.' : 'D\'après la seconde loi de Newton, a = eE / m.'), solution: `${CU.demo([`a = ${fr('eE', 'm')} = ${fr(`1,60 × 10<sup>−19</sup> × ${sci(E, 2)}`, p[2])} = ${sci(a, 2)} ${MS2}`])}` })] };
 }
 function equation() {
   const p = hasard([['un proton', 1], ['un électron', -1]]);
   const bonne = p[1] > 0 ? 'moins' : 'plus';
   return { theme: 'Équations du mouvement', enonce: `<p>${p[0][0].toUpperCase() + p[0].slice(1)} entre en O avec ${V('v', '0')} horizontale ; ${V('E')} est vertical vers le bas ; axe z vers le haut.</p>`,
-    parties: [fq.choix('Expression de z(t) :', [o('moins', `z(t) = −${fr('eE', '2m')} t<sup>2</sup>`), o('plus', `z(t) = +${fr('eE', '2m')} t<sup>2</sup>`), o('g', 'z(t) = −½ g t<sup>2</sup>'), o('v', `z(t) = −${fr('eE', '2m')} t<sup>2</sup> + v<sub>0</sub> t`)], bonne,
-      { indices: { g: 'Le poids est négligé : g est remplacé par qE / m.', v: 'v<sub>0</sub> est horizontale : v<sub>z</sub>(0) = 0.', [bonne === 'moins' ? 'plus' : 'moins']: p[1] > 0 ? 'q = +e : force dans le sens de ' + V('E') + ', vers le bas.' : 'q = −e : force opposée à ' + V('E') + ', vers le haut.' },
-        solution: `${CU.demo([`> q = ${p[1] > 0 ? 'e' : '−e'} :`, `a<sub>z</sub> = −${fr('qE', 'm')} = ${p[1] > 0 ? '−' : '+'}${fr('eE', 'm')}`, `> v<sub>z</sub>(0) = 0 et z(0) = 0 :`, `z(t) = ${p[1] > 0 ? '−' : '+'}${fr('eE', '2m')} t<sup>2</sup>`])}` })] };
+    parties: [fq.choix('Expression de z(t) :', [o('moins', `z(t) = −${fr('eE', '2m')} t<sup>2</sup>`), o('plus', `z(t) = +${fr('eE', '2m')} t<sup>2</sup>`), o('g', 'z(t) = −½ g t<sup>2</sup>'), o('v', `z(t) = −${fr('eE', '2m')} t<sup>2</sup> + v<sub>0</sub> t`)], bonne,
+      { indices: { g: 'Le poids est négligé : g est remplacé par qE / m.', v: 'v<sub>0</sub> est horizontale : v<sub>z</sub>(0) = 0.', [bonne === 'moins' ? 'plus' : 'moins']: p[1] > 0 ? 'q = +e : force dans le sens de ' + V('E') + ', vers le bas.' : 'q = −e : force opposée à ' + V('E') + ', vers le haut.' },
+        solution: `${CU.demo([`> q = ${p[1] > 0 ? 'e' : '−e'} :`, `a<sub>z</sub> = −${fr('qE', 'm')} = ${p[1] > 0 ? '−' : '+'}${fr('eE', 'm')}`, `> v<sub>z</sub>(0) = 0 et z(0) = 0 :`, `z(t) = ${p[1] > 0 ? '−' : '+'}${fr('eE', '2m')} t<sup>2</sup>`])}` })] };
 }
 function nature() {
   const ang = hasard([0, 30]);
@@ -80,24 +80,24 @@ function nature() {
 }
 function poids() {
   const E = hasard([5.0e2, 1.0e3, 2.0e4]), r = E_CH * E / (M_P * G);
-  return { theme: 'Poids négligeable', enonce: `<p>Proton (m<sub>p</sub> = 1,67 × 10<sup>−27</sup> kg) dans un champ E = ${sci(E, 2)} ${VM} ; g = 9,81 N·kg<sup>−1</sup>.</p>`,
-    parties: [sciP('a) Rapport F<sub>él</sub> / P (1 chiffre significatif) :', 'F<sub>él</sub> / P =', r, '', { cs: 1, rel: .12, diag: v => (Math.abs(v * r - 1) < .2 ? 'Tu as calculé P / F<sub>él</sub>.' : 'F<sub>él</sub> = eE, P = m<sub>p</sub> g.'), solution: `${CU.demo([`${fr('F<sub>él</sub>', 'P')} = ${fr('eE', 'm<sub>p</sub> g')} = ${fr(`1,60 × 10<sup>−19</sup> × ${sci(E, 2)}`, '1,67 × 10<sup>−27</sup> × 9,81')} ≈ ${sci(r, 1)}`])}` }),
+  return { theme: 'Poids négligeable', enonce: `<p>Proton (m<sub>p</sub> = 1,67 × 10<sup>−27</sup> kg) dans un champ E = ${sci(E, 2)} ${VM} ; g = 9,81 N·kg<sup>−1</sup>.</p>`,
+    parties: [sciP('a) Rapport F<sub>él</sub> / P (1 chiffre significatif) :', 'F<sub>él</sub> / P =', r, '', { cs: 1, rel: .12, diag: v => (Math.abs(v * r - 1) < .2 ? 'Tu as calculé P / F<sub>él</sub>.' : 'F<sub>él</sub> = eE, P = m<sub>p</sub> g.'), solution: `${CU.demo([`${fr('F<sub>él</sub>', 'P')} = ${fr('eE', 'm<sub>p</sub> g')} = ${fr(`1,60 × 10<sup>−19</sup> × ${sci(E, 2)}`, '1,67 × 10<sup>−27</sup> × 9,81')} ≈ ${sci(r, 1)}`])}` }),
       fq.choix('b) Conclusion :', [o('ok', 'le poids est négligeable'), o('f', 'la force électrique est négligeable'), o('c', 'il faut tenir compte des deux forces')], 'ok', { colonne: true, indice: 'Le rapport est énorme.', solution: '<p>F<sub>él</sub> est bien plus grande que P : on néglige le poids.</p>' })] };
 }
 function deviation() {
   // t_S tombe juste (1,5 ; 2,0 ou 2,5 × 10⁻⁹ s)
   const [v0, l] = hasard([[2.0e7, 3.0], [2.0e7, 4.0], [2.0e7, 5.0], [3.0e7, 6.0], [4.0e7, 6.0], [4.0e7, 8.0]]), E = hasard([1.0e4, 2.0e4]), ts = l / 100 / v0, z = E_CH * E * ts * ts / (2 * M_E);
-  return { theme: 'Déviation', enonce: `<p>Un électron (m<sub>e</sub> = 9,11 × 10<sup>−31</sup> kg) entre en O parallèlement aux armatures avec v<sub>0</sub> = ${sci(v0, 2)} ${MS} ; E = ${sci(E, 2)} ${VM} ; longueur des armatures ℓ = ${don(l)} cm. On a établi x(t) = v<sub>0</sub> t et z(t) = eE t<sup>2</sup> / (2 m<sub>e</sub>).</p>`,
-    parties: [fq.choix('a) L\'électron sort du condensateur au point S. Comment le traduire ?', [o('ok', 'x(t<sub>S</sub>) = ℓ'), o('z', 'z(t<sub>S</sub>) = ℓ'), o('v', 'v<sub>z</sub>(t<sub>S</sub>) = 0')], 'ok',
-      { indices: { z: 'ℓ se mesure le long des armatures, sur l\'axe x.', v: 'v<sub>z</sub> ne s\'annule pas : l\'électron est de plus en plus dévié.' }, indice: CU.aide6('le point de sortie S', 'il est au bout des armatures'), solution: `${CU.demo([`> S est au bout des armatures :`, `x(t<sub>S</sub>) = ℓ ⟺ t<sub>S</sub> = ${fr('ℓ', 'v<sub>0</sub>')}`])}` }),
-      fq.nombre('b) Déviation à la sortie z<sub>S</sub> = z(t<sub>S</sub>), en mm (2 chiffres significatifs) :', 'z<sub>S</sub> =', z * 1000, 'mm', { calc: true, rel: .03, cs: 2, signe: false,
-      diag: v => (Math.abs(v / (z * 1000) - 2) < .05 ? 'N\'oublie pas le 2 du dénominateur de z(t).' : 't<sub>S</sub> = ℓ / v<sub>0</sub> (ℓ en mètres), puis z<sub>S</sub> = z(t<sub>S</sub>), converti en mm.'), solution: demo([`t<sub>S</sub> = ${fr('ℓ', 'v<sub>0</sub>')} = ${fr(sci(l / 100, 2), sci(v0, 2))} = ${sci(ts, 2)} s`, `z<sub>S</sub> = z(t<sub>S</sub>) = ${fr(`1,60 × 10<sup>−19</sup> × ${sci(E, 2)}`, '2 × 9,11 × 10<sup>−31</sup>')} × (${sci(ts, 2)})<sup>2</sup> = ${sci(z, 2)} m = <span class="c">${cs(z * 1000, 2)} mm</span>`]) })] };
+  return { theme: 'Déviation', enonce: `<p>Un électron (m<sub>e</sub> = 9,11 × 10<sup>−31</sup> kg) entre en O parallèlement aux armatures avec v<sub>0</sub> = ${sci(v0, 2)} ${MS} ; E = ${sci(E, 2)} ${VM} ; longueur des armatures ℓ = ${don(l)} cm. On a établi x(t) = v<sub>0</sub> t et z(t) = eE t<sup>2</sup> / (2 m<sub>e</sub>).</p>`,
+    parties: [fq.choix('a) L\'électron sort du condensateur au point S. Comment le traduire ?', [o('ok', 'x(t<sub>S</sub>) = ℓ'), o('z', 'z(t<sub>S</sub>) = ℓ'), o('v', 'v<sub>z</sub>(t<sub>S</sub>) = 0')], 'ok',
+      { indices: { z: 'ℓ se mesure le long des armatures, sur l\'axe x.', v: 'v<sub>z</sub> ne s\'annule pas : l\'électron est de plus en plus dévié.' }, indice: CU.aide6('le point de sortie S', 'il est au bout des armatures'), solution: `${CU.demo([`> S est au bout des armatures :`, `x(t<sub>S</sub>) = ℓ ⟺ t<sub>S</sub> = ${fr('ℓ', 'v<sub>0</sub>')}`])}` }),
+      fq.nombre('b) Déviation à la sortie z<sub>S</sub> = z(t<sub>S</sub>), en mm (2 chiffres significatifs) :', 'z<sub>S</sub> =', z * 1000, 'mm', { calc: true, rel: .03, cs: 2, signe: false,
+      diag: v => (Math.abs(v / (z * 1000) - 2) < .05 ? 'N\'oublie pas le 2 du dénominateur de z(t).' : 't<sub>S</sub> = ℓ / v<sub>0</sub> (ℓ en mètres), puis z<sub>S</sub> = z(t<sub>S</sub>), converti en mm.'), solution: demo([`t<sub>S</sub> = ${fr('ℓ', 'v<sub>0</sub>')} = ${fr(sci(l / 100, 2), sci(v0, 2))} = ${sci(ts, 2)} s`, `z<sub>S</sub> = z(t<sub>S</sub>) = ${fr(`1,60 × 10<sup>−19</sup> × ${sci(E, 2)}`, '2 × 9,11 × 10<sup>−31</sup>')} × (${sci(ts, 2)})<sup>2</sup> = ${sci(z, 2)} m = <span class="c">${cs(z * 1000, 2)} mm</span>`]) })] };
 }
 
 CU.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 4 · QUESTIONS', titre: 'Particule chargée dans un champ électrique uniforme',
-  intro: '<p class="er-contexte">10 questions : sens de la force et du champ, E = U / L, force, accélération, équations, trajectoire, poids négligeable, déviation.</p>',
+  intro: '<p class="er-contexte">10 questions : sens de la force et du champ, E = U / L, force, accélération, équations, trajectoire, poids négligeable, déviation.</p>',
   questions: () => melanger([sensF(), sensU(), champE(), force(), acceleration(), equation(), nature(), poids(), deviation(), signeCharge()]),
   cours: {
     'Sens de la force': ['module_4a_cours.html', 'Champ électrique et condensateur plan'],

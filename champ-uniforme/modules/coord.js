@@ -203,22 +203,22 @@
     const sens = s.type === 'incline' ? (k === 0 ? [(s.long ? s.vdesc : 1) > 0 ? 'vers le bas de la pente' : 'vers le haut de la pente', s.desc > 0 ? 'vers le bas de la pente' : 'vers le haut de la pente'] : ['vers la pente', 'en s\'éloignant de la pente'])
       : k === 0 ? [(s.type === 'axe' ? s.dir === 'd' : s.dh > 0) ? 'vers la droite' : 'vers la gauche', s.sx > 0 ? 'vers la droite' : 'vers la gauche']
         : [(s.type === 'axe' ? s.dir === 'h' : s.dv > 0) ? 'vers le haut' : 'vers le bas', s.sy > 0 ? 'vers le haut' : 'vers le bas'];
-    const signe = `Compare les sens : ${s.type === 'incline' || porte ? '' : 'la projection de '}${v} va ${sens[0]}, l'axe ${ax} est orienté ${sens[1]}. ${c[0] > 0 ? 'Même sens : la coordonnée est positive.' : 'Sens opposés : il faut un signe −.'}`;
+    const signe = `Compare les sens : ${s.type === 'incline' || porte ? '' : 'la projection de '}${v} va ${sens[0]}, l'axe ${ax} est orienté ${sens[1]}. ${c[0] > 0 ? 'Même sens : la coordonnée est positive.' : 'Sens opposés : il faut un signe −.'}`;
     const titreSigne = c[0] > 0 ? `<b>Signe en trop sur ${ax}.</b>` : `<b>Signe oublié sur ${ax}.</b>`;
     if (porte) {
-      if (t[1] === 'cos' || t[1] === 'sin') return avec(`${v} est parallèle à un axe : pas de triangle à tracer, donc ni cos ni sin.`, 'axe');
-      if (c[1] === '0') return avec(`${v} est perpendiculaire à l'axe ${ax} : sa projection sur cet axe est nulle.`, 'axe');
-      if (t[1] === '0') return avec(`${v} est parallèle à l'axe ${ax} : sa coordonnée sur cet axe n'est pas nulle.`, 'axe');
+      if (t[1] === 'cos' || t[1] === 'sin') return avec(`${v} est parallèle à un axe : pas de triangle à tracer, donc ni cos ni sin.`, 'axe');
+      if (c[1] === '0') return avec(`${v} est perpendiculaire à l'axe ${ax} : sa projection sur cet axe est nulle.`, 'axe');
+      if (t[1] === '0') return avec(`${v} est parallèle à l'axe ${ax} : sa coordonnée sur cet axe n'est pas nulle.`, 'axe');
       return avec(`${titreSigne} ${signe}`, 'axe');
     }
     const a = s.angNom, adj = c[1] === 'cos', cote = adj ? `adjacent à ${a}` : `opposé à ${a}`;
-    if (t[1] === '0') return avec(`${v} n'est pas perpendiculaire à l'axe ${ax} : sa projection (en violet) n'est pas nulle.`, 'cote');
-    if (t[1] === 'N') return avec(`${v} n'est pas parallèle à l'axe ${ax} : sa projection (en violet) est plus courte que lui. Utilise cos ${a} ou sin ${a}.`, 'cote');
+    if (t[1] === '0') return avec(`${v} n'est pas perpendiculaire à l'axe ${ax} : sa projection (en violet) n'est pas nulle.`, 'cote');
+    if (t[1] === 'N') return avec(`${v} n'est pas parallèle à l'axe ${ax} : sa projection (en violet) est plus courte que lui. Utilise cos ${a} ou sin ${a}.`, 'cote');
     if (t[1] === c[1]) return avec(`${titreSigne} ${signe}`, 'axe');
     const ech = `la projection sur l'axe ${ax} (en violet) est le côté ${cote}, ce qui donne un ${adj ? 'cosinus' : 'sinus'}. ${s.type === 'incline' ? '' : `Attention, ${a} est repéré par rapport à ${s.ref === 'h' ? 'l\'horizontale' : 'la verticale'}. `}`;
-    if (t[0] === c[0]) return avec(`<b>Cos et sin échangés</b> : ${ech}${lienTrigo}`, 'cote');
-    if (t[0] === autre[0] && t[1] === autre[1]) return avec(`<b>Coordonnées inversées</b> : tu as écrit celle de l'axe ${s.ax[1 - k]}. Pour l'axe ${ax}, ${ech}`, 'cote');
-    return avec(`<b>Deux erreurs</b>, cos et sin échangés, et le signe : ${ech}Compare ensuite le sens de ${v} et celui de l'axe ${ax}.`, 'cote');
+    if (t[0] === c[0]) return avec(`<b>Cos et sin échangés</b> : ${ech}${lienTrigo}`, 'cote');
+    if (t[0] === autre[0] && t[1] === autre[1]) return avec(`<b>Coordonnées inversées</b> : tu as écrit celle de l'axe ${s.ax[1 - k]}. Pour l'axe ${ax}, ${ech}`, 'cote');
+    return avec(`<b>Deux erreurs</b>, cos et sin échangés, et le signe : ${ech}Compare ensuite le sens de ${v} et celui de l'axe ${ax}.`, 'cote');
   }
   // les sept réponses possibles (0, ±N, ±N cos, ±N sin), sauf la bonne : { id : diagnostic }
   function indicesCoord(s, k) {
@@ -232,15 +232,15 @@
     const t = [[1, '0']].concat(...[1, -1].map(g => ['N', 'cos', 'sin'].map(f => [g, f]))).find(u => id(u) !== id(c) && Math.abs(valeur(s, u, N, ang) - x) <= .012 * N && Math.abs(valeur(s, u, N, ang) - bon) > .02 * N);
     if (t) return diagnostic(s, k, t);
     const r = ang * 180 / Math.PI;                                     // calculatrice restée en radians
-    if (/cos|sin/.test(c[1]) && Math.abs(Math.abs(valeur(s, c, N, r)) - Math.abs(x)) <= .01 * N) return 'Ta calculatrice est en radians : passe-la en degrés.';
+    if (/cos|sin/.test(c[1]) && Math.abs(Math.abs(valeur(s, c, N, r)) - Math.abs(x)) <= .01 * N) return 'Ta calculatrice est en radians : passe-la en degrés.';
     return aideCoord(s, k);
   }
   // valeurs numériques
   function partiesNum(s) {
     const N = hasard(s.vec.val), ang = s.type === 'incline' ? s.beta : s.ang, v = nomV(s.vec);
     const vals = s.coords.map(c => valeur(s, c, N, ang || 0));
-    const donnees = `${s.vec.N} = ${cs(N, 3)} ${s.vec.u}${ang ? ` ; ${s.angNom} = ${ang},0°` : ''}`;
-    const sol = solution(s) + `<p>${vals.map((x, k) => `${ecrire(s, s.coords[k])} = ${cs(x, 3)} ${s.vec.u}`).join(' ; ')}</p>`;
+    const donnees = `${s.vec.N} = ${cs(N, 3)} ${s.vec.u}${ang ? ` ; ${s.angNom} = ${ang},0°` : ''}`;
+    const sol = solution(s) + `<p>${vals.map((x, k) => `${ecrire(s, s.coords[k])} = ${cs(x, 3)} ${s.vec.u}`).join(' ; ')}</p>`;
     return { donnees, parties: [0, 1].map(k => ({ type: 'nombre', q: `Coordonnée de ${v} sur l'axe ${s.ax[k]} (3 chiffres significatifs) :`, label: `${s.ax[k]} :`, valeur: vals[k], rel: .01, tol: vals[k] === 0 ? 1e-9 : undefined, affiche: fmt(+vals[k].toPrecision(3)), unite: s.vec.u + (vals[k] && s.coords[k][1] !== 'N' ? CU.CALC : ''),
       diag: x => diagValeur(s, k, N, ang || 0, x), solution: sol, correction: sol })) };
   }

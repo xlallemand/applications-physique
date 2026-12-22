@@ -68,7 +68,7 @@
       const neg = s[0] === '-';
       if (neg) s = s.slice(1);
       let [e, d] = s.split('.');
-      e = e.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      e = e.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
       return (neg ? MOINS : '') + (d ? e + ',' + d : e);
     }
     let s = (Math.abs(v) < Math.pow(10, -dec) / 2 ? 0 : v).toFixed(dec);
@@ -423,7 +423,7 @@
     // exercice repris en route (q.reprise : détails des questions déjà faites) : elles sont repliées, avec leur correction
     const deja = (q.reprise || []).slice(0, n - 1);
     if (deja.length) {
-      const d = el('details', 'ph-faites', `<summary>${deja.length > 1 ? `Questions 1 ${deja.length > 2 ? 'à' : 'et'} ${deja.length}` : 'Question 1'} : déjà fait (revoir)</summary>`);
+      const d = el('details', 'ph-faites', `<summary>${deja.length > 1 ? `Questions 1 ${deja.length > 2 ? 'à' : 'et'} ${deja.length}` : 'Question 1'} : déjà fait (revoir)</summary>`);
       zone.appendChild(d);
       deja.forEach(x => {
         const p = q.parties[rendues++], c = el('div', 'ph-partie', `${p.q ? `<div class="ph-partie-q">${p.q}</div>` : ''}<div class="ph-partie-fig"></div><div class="callout er-retour ph-solution"><p><b>Correction</b></p><div>${p.solution || p.correction || ''}</div></div>`);
@@ -519,7 +519,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : relis le cours, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>${niv ? `<p class="er-meta">Niveau ${nomNiv()}</p>` : ''}
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         ${aRevoir()}
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
@@ -633,8 +633,8 @@
 
   /* ---------- rédaction des résolutions (cours, fiches, corrections) ---------- */
   // seconde loi de Newton, toujours la même phrase : newton('la balle', 'm g⃗', 'g⃗', ['a<sub>x</sub>(t) = 0', 'a<sub>y</sub>(t) = −g'])
-  const newton = (systeme, forces, a, proj) => `Dans le référentiel terrestre supposé galiléen, pour ${systeme} de masse constante, d'après la seconde loi de Newton, <span class="cu-nobr">m ${V('a')} = Σ ${V('F', 'ext')}</span>` +
-    (forces ? ` = ${forces}` : '') + (a ? ` donc ${V('a')} = ${a}` : '') + (proj ? `, soit en projetant sur les axes : ${sys(...proj)}` : '.');
+  const newton = (systeme, forces, a, proj) => `Dans le référentiel terrestre supposé galiléen, pour ${systeme} de masse constante, d'après la seconde loi de Newton, <span class="cu-nobr">m ${V('a')} = Σ ${V('F', 'ext')}</span>` +
+    (forces ? ` = ${forces}` : '') + (a ? ` donc ${V('a')} = ${a}` : '') + (proj ? `, soit en projetant sur les axes : ${sys(...proj)}` : '.');
   /* Calcul présenté une étape par ligne : demo('a = F / m = 4,0 / 2,0 = 2,0 ; …') ou demo([ligne, …]).
      Le texte est coupé avant chaque « = » (sauf le premier de la ligne), « ≈ » et « ⟺ », et à chaque « ; »,
      hors parenthèses et hors balises ; une ligne qui commence par « > » est un commentaire. */
@@ -663,15 +663,15 @@
   // une intégration rédigée comme dans la correction de l'exercice 1 : primitives, « avec, à t = 0, » constantes, « soit » résultat
   // quoi : 'v' (on intègre l'accélération) ou 'p' (on intègre la vitesse)
   const integ = (quoi, prim, cst, res) => `<div class="cu-integ"><p>En intégrant ${quoi === 'v' ? 'l\'accélération, on obtient la vitesse' : 'la vitesse, on obtient la position'} :</p>` +
-    `<div class="cu-integ-l">${S1(prim)}<span class="cu-integ-m">avec, à t = 0,</span>${S1(cst)}<span class="cu-integ-m">soit</span>${S1(res)}</div></div>`;
+    `<div class="cu-integ-l">${S1(prim)}<span class="cu-integ-m">avec, à t = 0,</span>${S1(cst)}<span class="cu-integ-m">soit</span>${S1(res)}</div></div>`;
   const S1 = l => (l.length > 1 ? sys(...l) : `<span>${l[0]}</span>`);   // une seule coordonnée : pas d'accolade
   // conditions initiales, à placer à côté du schéma : ci({ v: ['v<sub>0</sub> cos α', 'v<sub>0</sub> sin α'], p: ['0', 'h'], ax: ['x', 'y'], vNom })
   const ci = o => {
     const ax = o.ax || ['x', 'y'], nul = o.v.every(x => x === '0');
-    if (ax.length === 1) return `<div class="cu-ci"><p class="cu-ci-t">Conditions initiales (t = 0)</p><p>v<sub>${ax[0]}</sub>(0) = ${o.v[0]}</p><p>${ax[0]}(0) = ${o.p[0]}</p></div>`;
-    return `<div class="cu-ci"><p class="cu-ci-t">Conditions initiales (t = 0)</p>` +
-      `<p>${V('v')}(0) = ${nul ? V('0') : (o.vNom || V('v', '0'))} ${col(`v<sub>${ax[0]}</sub>(0) = ${o.v[0]}`, `v<sub>${ax[1]}</sub>(0) = ${o.v[1]}`)}</p>` +
-      `<p>${V('OM')}(0) ${col(`${ax[0]}(0) = ${o.p[0]}`, `${ax[1]}(0) = ${o.p[1]}`)}</p></div>`;
+    if (ax.length === 1) return `<div class="cu-ci"><p class="cu-ci-t">Conditions initiales (t = 0)</p><p>v<sub>${ax[0]}</sub>(0) = ${o.v[0]}</p><p>${ax[0]}(0) = ${o.p[0]}</p></div>`;
+    return `<div class="cu-ci"><p class="cu-ci-t">Conditions initiales (t = 0)</p>` +
+      `<p>${V('v')}(0) = ${nul ? V('0') : (o.vNom || V('v', '0'))} ${col(`v<sub>${ax[0]}</sub>(0) = ${o.v[0]}`, `v<sub>${ax[1]}</sub>(0) = ${o.v[1]}`)}</p>` +
+      `<p>${V('OM')}(0) ${col(`${ax[0]}(0) = ${o.p[0]}`, `${ax[1]}(0) = ${o.p[1]}`)}</p></div>`;
   };
   // renvoi vers le cours « accélérateur linéaire : par l'énergie » ou les autres cours d'« Énergie et travail »
   const lienEnergie = (texte, page) => `<div class="ph-lien-app"><p>${texte}</p><a class="btn-small" href="../../energie-travail/modules/${page || 'module_2d_cours'}.html" target="_blank" rel="noopener">Énergie et travail ↗</a></div>`;
@@ -818,33 +818,33 @@
     let c = '';
     for (let t = 0; t <= o.tmax + 1e-9; t += o.pasT) c += `<line x1="${f1(X(t))}" y1="${f1(Y(o.ymin))}" x2="${f1(X(t))}" y2="${f1(Y(o.ymax))}" stroke="${COUL.grille}" stroke-dasharray="3 3"/>` + txt(X(t), Y(Math.max(o.ymin, 0)) + 14, fmt(+t.toFixed(6)), { t: 10, a: 'middle' });
     for (let y = Math.ceil(o.ymin / o.pasY) * o.pasY; y <= o.ymax + 1e-9; y += o.pasY) c += `<line x1="${f1(X(0))}" y1="${f1(Y(y))}" x2="${f1(X(o.tmax))}" y2="${f1(Y(y))}" stroke="${COUL.grille}" stroke-dasharray="3 3"/>` + (Math.abs(y) > 1e-9 ? txt(X(0) - 5, Y(y) + 4, fmt(+y.toFixed(6)), { t: 10, a: 'end' }) : '');
-    c += fl(X(0), Y(Math.max(o.ymin, 0)), o.W - 8, Y(Math.max(o.ymin, 0)), ENCRE, { ep: 1.3, lt: 7 }) + fl(X(0), Y(o.ymin), X(0), 6, ENCRE, { ep: 1.3, lt: 7 });
-    c += txt(o.W - 8, Y(Math.max(o.ymin, 0)) - 6, o.nomX, { g: 700, c: ENCRE, t: 11, a: 'end' }) + txt(X(0) + 6, 13, o.nomY, { g: 700, c: ENCRE, t: 11 });
+    c += fl(X(0), Y(Math.max(o.ymin, 0)), o.W - 8, Y(Math.max(o.ymin, 0)), ENCRE, { ep: 1.3, lt: 7 }) + fl(X(0), Y(o.ymin), X(0), 6, ENCRE, { ep: 1.3, lt: 7 });
+    c += txt(o.W - 8, Y(Math.max(o.ymin, 0)) - 6, o.nomX, { g: 700, c: ENCRE, t: 11, a: 'end' }) + txt(X(0) + 6, 13, o.nomY, { g: 700, c: ENCRE, t: 11 });
     o.series.forEach(s => {
-      let p = '';
-      for (let k = 0; k <= 80; k++) { const t = o.tmax * k / 80, y = s.f(t); if (y < o.ymin - 1e-9 || y > o.ymax + 1e-9) continue; p += `${p ? 'L' : 'M'}${f1(X(t))},${f1(Y(y))}`; }
-      c += `<path d="${p}" fill="none" stroke="${s.coul || COUL.traj}" stroke-width="2.4"/>`;
-      if (s.nom) { const t = s.tNom == null ? o.tmax * .72 : s.tNom; c += txt(X(t) + 4, Y(s.f(t)) - 7, s.nom, { g: 800, c: s.coul || COUL.traj, t: 11 }); }
+      let p = '';
+      for (let k = 0; k <= 80; k++) { const t = o.tmax * k / 80, y = s.f(t); if (y < o.ymin - 1e-9 || y > o.ymax + 1e-9) continue; p += `${p ? 'L' : 'M'}${f1(X(t))},${f1(Y(y))}`; }
+      c += `<path d="${p}" fill="none" stroke="${s.coul || COUL.traj}" stroke-width="2.4"/>`;
+      if (s.nom) { const t = s.tNom == null ? o.tmax * .72 : s.tNom; c += txt(X(t) + 4, Y(s.f(t)) - 7, s.nom, { g: 800, c: s.coul || COUL.traj, t: 11 }); }
     });
-    (o.points || []).forEach(([t, y, n]) => { c += `<circle cx="${f1(X(t))}" cy="${f1(Y(y))}" r="3.5" fill="${ENCRE}"/>` + (n ? txt(X(t) + 6, Y(y) - 6, n, { g: 700, c: ENCRE, t: 11 }) : ''); });
+    (o.points || []).forEach(([t, y, n]) => { c += `<circle cx="${f1(X(t))}" cy="${f1(Y(y))}" r="3.5" fill="${ENCRE}"/>` + (n ? txt(X(t) + 6, Y(y) - 6, n, { g: 700, c: ENCRE, t: 11 }) : ''); });
     return svg(o.W, o.H, c, o.aria || 'Graphique en fonction du temps', 'cu-fig-courbe');
   }
 
   /* ============================================================
      ATELIER « PRIMITIVE ET CONDITION INITIALE » (partie 'perso')
-     o = { q, A, forme ('lin' : A t + C ; 'quad' : ½ A t² + C), C0 (condition initiale),
+     o = { q, A, forme ('lin' : A t + C ; 'quad' : ½ A t² + C), C0 (condition initiale),
            nom ('v'), unite (HTML), ymin, ymax, tmax, solution }
      La courbe de la primitive (forme donnée par la dérivée) se glisse
      verticalement (doigt, souris, boutons ▲ ▼, flèches du clavier) jusqu'à
      passer par le point de la condition initiale ; « Valider » vérifie C.
      ============================================================ */
   function partieConstante(o) {
-    o = Object.assign({ forme: 'lin', nom: 'v', tmax: 4, ymin: -6, ymax: 12 }, o);
-    const f = (t, C) => (o.forme === 'lin' ? o.A * t + C : o.A * t * t / 2 + C);
+    o = Object.assign({ forme: 'lin', nom: 'v', tmax: 4, ymin: -6, ymax: 12 }, o);
+    const f = (t, C) => (o.forme === 'lin' ? o.A * t + C : o.A * t * t / 2 + C);
     return { type: 'perso', q: o.q, solution: o.solution, monter(zone, api) {
-      let C = o.depart == null ? 0 : o.depart, fini = false;
-      const d = el('div', 'cu-cst');
-      d.innerHTML = `<div class="cu-cst-corps"><svg class="cu-cst-svg" tabindex="0" role="img" aria-label="Graphique de ${o.nom}(t) : glisse la courbe vers le haut ou vers le bas"></svg>
+      let C = o.depart == null ? 0 : o.depart, fini = false;
+      const d = el('div', 'cu-cst');
+      d.innerHTML = `<div class="cu-cst-corps"><svg class="cu-cst-svg" tabindex="0" role="img" aria-label="Graphique de ${o.nom}(t) : glisse la courbe vers le haut ou vers le bas"></svg>
         <div class="cu-cst-pad" role="group" aria-label="Déplacer la courbe"><button type="button" data-d="1" aria-label="Monter la courbe d'une unité">▲</button><button type="button" data-d="-1" aria-label="Descendre la courbe d'une unité">▼</button></div></div>
         <p class="cu-cst-val" aria-live="polite"></p>`;
       zone.appendChild(d);
@@ -857,13 +857,13 @@
         for (let t = 0; t <= o.tmax; t++) c += `<line x1="${f1(X(t))}" y1="${Y(o.ymin)}" x2="${f1(X(t))}" y2="${Y(o.ymax)}" stroke="${COUL.grille}"/>` + (t ? txt(X(t), Y(0) + 13, fmt(t), { t: 10, a: 'middle' }) : '');
         c += fl(X(0), Y(0), W - 4, Y(0), ENCRE, { ep: 1.3, lt: 7 }) + fl(X(0), Y(o.ymin), X(0), 4, ENCRE, { ep: 1.3, lt: 7 }) + txt(W - 6, Y(0) - 5, 't', { g: 800, c: ENCRE, t: 12, a: 'end' }) + txt(X(0) + 5, 12, o.nom, { g: 800, c: ENCRE, t: 12 });
         // condition initiale
-        c += `<circle cx="${X(0)}" cy="${f1(Y(o.C0))}" r="7" fill="none" stroke="${COUL.v}" stroke-width="2"/>` + txt(X(0) + 10, Y(o.C0) + (o.C0 >= o.ymax - 2 ? 14 : -8), `${o.nom}(0) = ${fmt(o.C0)}`, { g: 800, c: COUL.v, t: 11 });
+        c += `<circle cx="${X(0)}" cy="${f1(Y(o.C0))}" r="7" fill="none" stroke="${COUL.v}" stroke-width="2"/>` + txt(X(0) + 10, Y(o.C0) + (o.C0 >= o.ymax - 2 ? 14 : -8), `${o.nom}(0) = ${fmt(o.C0)}`, { g: 800, c: COUL.v, t: 11 });
         let p = '';
         for (let k = 0; k <= 60; k++) { const t = o.tmax * k / 60, y = f(t, C); if (y < o.ymin || y > o.ymax) { if (p) break; continue; } p += `${p ? 'L' : 'M'}${f1(X(t))},${f1(Y(y))}`; }
         c += `<path d="${p}" fill="none" stroke="${fini ? '#16a34a' : COUL.traj}" stroke-width="3"/>`;
         s.innerHTML = c;
         const k = o.forme === 'lin' ? o.A : o.A / 2, ex = `${k === 1 ? '' : fmt(k)}t${o.forme === 'lin' ? '' : '<sup>2</sup>'}`;
-        d.querySelector('.cu-cst-val').innerHTML = `${o.nom}(t) = ${ex} ${C < 0 ? '−' : '+'} <b>${fmt(Math.abs(C))}</b> &nbsp;·&nbsp; ${o.nom}(0) = ${fmt(C)}`;
+        d.querySelector('.cu-cst-val').innerHTML = `${o.nom}(t) = ${ex} ${C < 0 ? '−' : '+'} <b>${fmt(Math.abs(C))}</b> &nbsp;·&nbsp; ${o.nom}(0) = ${fmt(C)}`;
       }
       function poser(c) { if (fini || api.fini()) return; C = Math.max(o.ymin, Math.min(o.ymax, c)); api.effacer(); dessiner(); }
       d.querySelectorAll('[data-d]').forEach(bt => { bt.onclick = () => poser(C + Number(bt.dataset.d)); });
@@ -878,7 +878,7 @@
       bVal.onclick = () => {
         if (api.fini()) return;
         if (C === o.C0) { fini = true; dessiner(); bVal.fermer(); api.reussi(); return; }
-        api.erreur(`À t = 0, ta courbe donne ${o.nom}(0) = ${fmt(C)} : elle doit passer par le point de la condition initiale, ${o.nom}(0) = ${fmt(o.C0)}. Fais-la glisser (ou utilise ▲ ▼).`);
+        api.erreur(`À t = 0, ta courbe donne ${o.nom}(0) = ${fmt(C)} : elle doit passer par le point de la condition initiale, ${o.nom}(0) = ${fmt(o.C0)}. Fais-la glisser (ou utilise ▲ ▼).`);
       };
       dessiner();
       return { montrer() { C = o.C0; fini = true; dessiner(); bVal.fermer(); } };
@@ -901,7 +901,7 @@
         { nom: 'Vitesse initiale quelconque', slug: 'quelconque', cours: 'module_3c_cours', noms: { cours: 'Cours : vitesse initiale quelconque' } },
         { nom: 'Exploiter les équations', slug: 'exploiter', cours: 'module_3d_cours', noms: { cours: 'Cours : exploiter les équations' } },
         { nom: 'Chute libre', simulation: 'module_3_simulation', questions: 'module_3_questions', noms: { simulation: 'Simulateur : tir dans le champ de pesanteur' } }] },
-    { n: 4, titre: 'Particule chargée dans un champ électrique uniforme', desc: 'Condensateur plan, E = U / L, force q<span class="vec-nom">E</span>, poids négligeable, équations du mouvement, déviation', fiche: 'fiche_4',
+    { n: 4, titre: 'Particule chargée dans un champ électrique uniforme', desc: 'Condensateur plan, E = U / L, force q<span class="vec-nom">E</span>, poids négligeable, équations du mouvement, déviation', fiche: 'fiche_4',
       sousModules: true,
       parties: [
         { nom: 'Champ électrique et condensateur plan', slug: 'condensateur', cours: 'module_4a_cours', noms: { cours: 'Cours : champ électrique et condensateur plan' } },

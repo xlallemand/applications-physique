@@ -69,7 +69,7 @@
   // « En cours : question 5 / 9 »
   function texteEnCours(e, so) {
     const n = partiesDe(so || e).length, d = enCours(cleDe(e, so), n);
-    return d ? `En cours : question ${d.length + 1} / ${n}` : '';
+    return d ? `En cours : question ${d.length + 1} / ${n}` : '';
   }
   // évite qu'un double appui sur « Exercice suivant » réponde à la nouvelle question
   function pause() {
@@ -83,14 +83,14 @@
     const res = lire();
     O.app.innerHTML = `<div class="er-card"><span class="er-badge">${O.badge} · EXERCICES</span><h2 class="er-titre">Les exercices de la feuille</h2>
         <p class="er-contexte">${O.intro}</p>
-        <p class="er-petit" style="margin-top:8px">Barème de chaque question : 2 points juste du premier coup, 1 point après une erreur, 0 point si tu regardes la correction. Si tu t'arrêtes en route, tu pourras reprendre à la même question.</p></div>
+        <p class="er-petit" style="margin-top:8px">Barème de chaque question : 2 points juste du premier coup, 1 point après une erreur, 0 point si tu regardes la correction. Si tu t'arrêtes en route, tu pourras reprendre à la même question.</p></div>
       ${O.moteur.GROUPES_EX.map(g => `<div class="er-card ph-ex-groupe"><h3 class="cours-titre">${g.titre}</h3><div class="ph-ex-liste">
         ${EX.filter(e => e.groupe === g.id).map(e => {
           const r = res[e.id], b = e.sous ? bilanSous(e) : null;
           return `<button type="button" class="ph-ex-carte${r ? ' fait' : ''}" data-id="${e.id}">
             <span class="ph-ex-num">${r ? '✓' : e.id}</span>
-            <span><span class="ph-ex-titre" style="display:block">Exercice ${e.id} : ${e.titre}</span><span class="ph-ex-desc" style="display:block">${e.desc}</span>
-            ${score(r ? `Meilleur score : ${r.pts} / ${r.max}` : b && b.n ? `${b.n} partie${b.n > 1 ? 's' : ''} faite${b.n > 1 ? 's' : ''} sur ${e.sous.length}` : '')}${e.sous ? '' : score(texteEnCours(e))}</span></button>`;
+            <span><span class="ph-ex-titre" style="display:block">Exercice ${e.id} : ${e.titre}</span><span class="ph-ex-desc" style="display:block">${e.desc}</span>
+            ${score(r ? `Meilleur score : ${r.pts} / ${r.max}` : b && b.n ? `${b.n} partie${b.n > 1 ? 's' : ''} faite${b.n > 1 ? 's' : ''} sur ${e.sous.length}` : '')}${e.sous ? '' : score(texteEnCours(e))}</span></button>`;
         }).join('')}</div></div>`).join('')}`;
     O.app.querySelectorAll('.ph-ex-carte').forEach(b => { b.onclick = () => ouvrir(EX.findIndex(e => e.id === b.dataset.id)); });
     window.scrollTo(0, 0);
@@ -98,7 +98,7 @@
 
   const entete = (e, so, retour) => `<div class="er-card"><div class="ph-ex-nav"><span class="er-badge" style="margin:0">${O.badge} · EXERCICE ${e.id}${so ? ` · PARTIE ${so.k}` : ''}</span>
       <button type="button" class="ph-retour-liste" data-a="liste">← ${retour}</button></div>
-      <h2 class="er-titre" style="margin-top:8px">${e.titre}${so ? ` : ${so.titre}` : ''}</h2></div>`;
+      <h2 class="er-titre" style="margin-top:8px">${e.titre}${so ? ` : ${so.titre}` : ''}</h2></div>`;
 
   // exercice découpé : le choix de la partie
   function sommaireParties(i) {
@@ -109,7 +109,7 @@
         ${e.sous.map((s, k) => {
           const r = res[cleDe(e, s)];
           return `<button type="button" class="ph-ex-carte${r ? ' fait' : ''}" data-s="${k}"><span class="ph-ex-num">${r ? '✓' : s.k}</span>
-            <span><span class="ph-ex-titre" style="display:block">Partie ${s.k} : ${s.titre}</span>${s.desc ? `<span class="ph-ex-desc" style="display:block">${s.desc}</span>` : ''}${score(r ? `Meilleur score : ${r.pts} / ${r.max}` : '')}${score(texteEnCours(e, s))}</span></button>`;
+            <span><span class="ph-ex-titre" style="display:block">Partie ${s.k} : ${s.titre}</span>${s.desc ? `<span class="ph-ex-desc" style="display:block">${s.desc}</span>` : ''}${score(r ? `Meilleur score : ${r.pts} / ${r.max}` : '')}${score(texteEnCours(e, s))}</span></button>`;
         }).join('')}</div></div>`;
     O.app.querySelector('[data-a="liste"]').onclick = liste;
     O.app.querySelectorAll('[data-s]').forEach(b => { b.onclick = () => ouvrir(i, +b.dataset.s); });
@@ -154,10 +154,10 @@
         } else noter(e.id, pts, max);
         // la suite : partie suivante, puis exercice suivant
         const autre = so && e.sous[j + 1], exSuiv = EX[i + 1];
-        const suivant = autre ? { nom: `Partie ${autre.k} : ${autre.titre} →`, aller: () => ouvrir(i, j + 1) } : exSuiv ? { nom: `Exercice ${exSuiv.id} →`, aller: () => ouvrir(i + 1) } : null;
+        const suivant = autre ? { nom: `Partie ${autre.k} : ${autre.titre} →`, aller: () => ouvrir(i, j + 1) } : exSuiv ? { nom: `Exercice ${exSuiv.id} →`, aller: () => ouvrir(i + 1) } : null;
         const b = O.app.querySelector('[data-a="bilan"]');
-        b.innerHTML = `<div class="${pts ? 'callout-success' : 'callout'} er-retour ph-bilan"><p><b class="${pts ? 'er-ok' : ''}">${so ? `Partie ${so.k} terminée` : 'Exercice terminé'} : ${pts} / ${max} points.</b></p>
-            ${pts === max ? '<p>Tout juste du premier coup, bravo !</p>' : `<p>Relis les corrections, puis refais ${so ? 'cette partie' : 'l\'exercice'} plus tard pour vérifier.</p>`}</div>
+        b.innerHTML = `<div class="${pts ? 'callout-success' : 'callout'} er-retour ph-bilan"><p><b class="${pts ? 'er-ok' : ''}">${so ? `Partie ${so.k} terminée` : 'Exercice terminé'} : ${pts} / ${max} points.</b></p>
+            ${pts === max ? '<p>Tout juste du premier coup, bravo !</p>' : `<p>Relis les corrections, puis refais ${so ? 'cette partie' : 'l\'exercice'} plus tard pour vérifier.</p>`}</div>
           ${so && so.bilan ? `<div class="cle">${so.bilan}</div>` : ''}
           <div class="er-actions"><button type="button" class="btn-secondary" data-a="re">↺ Refaire</button>
             <button type="button" class="btn-secondary" data-a="liste2">${so ? 'Les parties' : 'Liste des exercices'}</button>

@@ -17,7 +17,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 4 · COURS 4 / 4</span>
+    <span class="er-badge">MODULE 4 · COURS 4 / 4</span>
     <h2 class="er-titre">Déviation d'une particule chargée</h2>
     <p class="er-contexte">Selon le <b>signe de sa charge</b>, la particule est déviée vers une armature ou vers l'autre. À la sortie du condensateur, on calcule sa <b>déviation</b>.</p>
   </div>
@@ -60,12 +60,12 @@ function figSortie() {
   s += `<circle cx="${xe}" cy="${ym - zs}" r="4" fill="${ENCRE}"/>` + txt(xe - 4, ym - zs - 8, 'S', { g: 800, c: ENCRE, t: 13, a: 'end' });
   // cotes : ℓ (sous l'armature) et z_S
   s += `<line x1="${xe}" y1="${ym - zs}" x2="${xe}" y2="${ym}" stroke="${ENCRE2}" stroke-dasharray="3 3"/>`;
-  s += fl(xe + 12, ym, xe + 12, ym - zs, ENCRE2, { ep: 1.2, lt: 6 }) + fl(xe + 12, ym - zs, xe + 12, ym, ENCRE2, { ep: 1.2, lt: 6 }) + txt(xe + 18, ym - zs / 2 + 4, 'z(ℓ) = z<tspan dy="3" font-size="9">S</tspan>', { g: 800, c: ENCRE, t: 12 });
+  s += fl(xe + 12, ym, xe + 12, ym - zs, ENCRE2, { ep: 1.2, lt: 6 }) + fl(xe + 12, ym - zs, xe + 12, ym, ENCRE2, { ep: 1.2, lt: 6 }) + txt(xe + 18, ym - zs / 2 + 4, 'z(ℓ) = z<tspan dy="3" font-size="9">S</tspan>', { g: 800, c: ENCRE, t: 12 });
   s += fl(x0, yb + 34, xe, yb + 34, ENCRE2, { ep: 1.2, lt: 6 }) + fl(xe, yb + 34, x0, yb + 34, ENCRE2, { ep: 1.2, lt: 6 }) + txt((x0 + xe) / 2, yb + 30, 'ℓ', { g: 800, c: ENCRE, t: 13, a: 'middle' });
-  s += txt(xe + 6, yb + 38, 'sortie : x = ℓ', { g: 800, c: ENCRE, t: 12 });
+  s += txt(xe + 6, yb + 38, 'sortie : x = ℓ', { g: 800, c: ENCRE, t: 12 });
   // après S
   s += txt(396, ym - 38, 'après S : droite', { g: 700, c: COUL.v, t: 11, a: 'end' }) + txt(396, ym - 24, '(P négligé,', { g: 600, c: ENCRE2, t: 10.5, a: 'end' }) + txt(396, ym - 11, 'aucune force)', { g: 600, c: ENCRE2, t: 10.5, a: 'end' });
-  return svg(400, 214, s, 'Électron entrant en O avec une vitesse horizontale entre deux armatures de longueur l ; il sort au point S d\'abscisse x = l et d\'ordonnée z(l) = zS ; après S, sa trajectoire est une droite, car il n\'est plus soumis à aucune force (poids négligé)');
+  return svg(400, 214, s, 'Électron entrant en O avec une vitesse horizontale entre deux armatures de longueur l ; il sort au point S d\'abscisse x = l et d\'ordonnée z(l) = zS ; après S, sa trajectoire est une droite, car il n\'est plus soumis à aucune force (poids négligé)');
 }
 
 /* ---------- 1. Le sens de la déviation ---------- */
@@ -92,29 +92,29 @@ function etape2(c) {
   const carte = c.carte('2. La déviation à la sortie');
   c.ajouter(carte, `<div class="cours-bloc">
       <p>Un électron entre en O avec ${V('v', '0')} parallèle aux armatures, de longueur ℓ ; l'armature du haut est +. Les étapes 1 à 5 (cours précédent) donnent :</p>
-      <p class="crs-calc">${sys('x(t) = v<sub>0</sub> t', `z(t) = ${fr('eE', '2m')} ${t2}`)}</p>
+      <p class="crs-calc">${sys('x(t) = v<sub>0</sub> t', `z(t) = ${fr('eE', '2m')} ${t2}`)}</p>
       ${figSortie()}
       ${etapeM(6, 'Traduire la question : où sort l\'électron ?', `<p>Sur le schéma, il sort au point S, au bout des armatures.</p>
-        ${trad('Sortie S : bout des armatures', 'x(t<sub>S</sub>) = ℓ (équation de la position)')}
-        ${CU.demo(`v<sub>0</sub> t<sub>S</sub> = ℓ ⟺ t<sub>S</sub> = ${fr('ℓ', 'v<sub>0</sub>')}`)}
-        ${trad('Déviation à la sortie : ordonnée de S', 'z<sub>S</sub> = z(t<sub>S</sub>)')}`)}
-      <div class="cle"><p>Ce qui compte : le <b>point de sortie</b> S sur le schéma, sa traduction <b>x = ℓ</b>, puis <b>z<sub>S</sub> = z(t<sub>S</sub>)</b>. L'expression de z<sub>S</sub> n'est pas à retenir : elle se retrouve en deux lignes.</p>
+        ${trad('Sortie S : bout des armatures', 'x(t<sub>S</sub>) = ℓ (équation de la position)')}
+        ${CU.demo(`v<sub>0</sub> t<sub>S</sub> = ℓ ⟺ t<sub>S</sub> = ${fr('ℓ', 'v<sub>0</sub>')}`)}
+        ${trad('Déviation à la sortie : ordonnée de S', 'z<sub>S</sub> = z(t<sub>S</sub>)')}`)}
+      <div class="cle"><p>Ce qui compte : le <b>point de sortie</b> S sur le schéma, sa traduction <b>x = ℓ</b>, puis <b>z<sub>S</sub> = z(t<sub>S</sub>)</b>. L'expression de z<sub>S</sub> n'est pas à retenir : elle se retrouve en deux lignes.</p>
         <p><b>Après S</b>, l'électron n'est soumis à aucune force (poids négligé, plus de champ) : d'après le principe d'inertie, sa trajectoire est une <b>droite</b>, parcourue à vitesse constante.</p></div>
     </div>
-    ${exemple(`<p>v<sub>0</sub> = 2,0 × 10<sup>7</sup> ${MS}, E = 1,0 × 10<sup>4</sup> ${VM}, ℓ = 5,0 cm, m<sub>e</sub> = 9,11 × 10<sup>−31</sup> kg :</p>
-      ${CU.demo(`t<sub>S</sub> = ${fr('5,0 × 10<sup>−2</sup>', '2,0 × 10<sup>7</sup>')} = 2,5 × 10<sup>−9</sup> s ; z<sub>S</sub> = ${fr('1,60 × 10<sup>−19</sup> × 1,0 × 10<sup>4</sup>', '2 × 9,11 × 10<sup>−31</sup>')} × (2,5 × 10<sup>−9</sup>)<sup>2</sup> = <span class="c">5,5 × 10<sup>−3</sup> m = 5,5 mm</span>`)}`)}`);
+    ${exemple(`<p>v<sub>0</sub> = 2,0 × 10<sup>7</sup> ${MS}, E = 1,0 × 10<sup>4</sup> ${VM}, ℓ = 5,0 cm, m<sub>e</sub> = 9,11 × 10<sup>−31</sup> kg :</p>
+      ${CU.demo(`t<sub>S</sub> = ${fr('5,0 × 10<sup>−2</sup>', '2,0 × 10<sup>7</sup>')} = 2,5 × 10<sup>−9</sup> s ; z<sub>S</sub> = ${fr('1,60 × 10<sup>−19</sup> × 1,0 × 10<sup>4</sup>', '2 × 9,11 × 10<sup>−31</sup>')} × (2,5 × 10<sup>−9</sup>)<sup>2</sup> = <span class="c">5,5 × 10<sup>−3</sup> m = 5,5 mm</span>`)}`)}`);
   // valeurs choisies pour que t_S tombe juste (1,5 ; 2,0 ou 2,5 × 10⁻⁹ s) : l'élève peut réutiliser sa réponse
   const [v0, l] = hasard([[2.0e7, 3.0], [2.0e7, 4.0], [4.0e7, 6.0], [3.0e7, 6.0], [2.0e7, 5.0], [4.0e7, 8.0]]), E = hasard([1.0e4, 1.5e4, 2.0e4]), ts = l / 100 / v0, z = E_CH * E * ts * ts / (2 * M_E);
   c.aToi(carte, [
-    { titre: 'Pas à pas', enonce: `<p>Électron : v<sub>0</sub> = ${sci(v0, 2)} ${MS}, E = ${sci(E, 2)} ${VM}, armatures de longueur ℓ = ${don(l)} cm ; x(t) = v<sub>0</sub> t et z(t) = ${fr('eE', '2m')} ${t2}.</p>`,
-      parties: [{ type: 'choix', q: 'Quelle équation traduit « l\'électron sort du condensateur » ?', colonne: false, options: [o('ok', 'x(t<sub>S</sub>) = ℓ'), o('z', 'z(t<sub>S</sub>) = ℓ'), o('v', 'v<sub>z</sub>(t<sub>S</sub>) = 0')], bonne: 'ok',
+    { titre: 'Pas à pas', enonce: `<p>Électron : v<sub>0</sub> = ${sci(v0, 2)} ${MS}, E = ${sci(E, 2)} ${VM}, armatures de longueur ℓ = ${don(l)} cm ; x(t) = v<sub>0</sub> t et z(t) = ${fr('eE', '2m')} ${t2}.</p>`,
+      parties: [{ type: 'choix', q: 'Quelle équation traduit « l\'électron sort du condensateur » ?', colonne: false, options: [o('ok', 'x(t<sub>S</sub>) = ℓ'), o('z', 'z(t<sub>S</sub>) = ℓ'), o('v', 'v<sub>z</sub>(t<sub>S</sub>) = 0')], bonne: 'ok',
         indices: { z: 'ℓ est la longueur des armatures : elle se mesure le long de l\'axe x.', v: 'v<sub>z</sub> ne s\'annule pas : l\'électron est dévié de plus en plus.' }, indice: aide6('le point de sortie S', 'il est au bout des armatures'),
-        solution: '<p>S est au bout des armatures, à l\'abscisse ℓ : x(t<sub>S</sub>) = ℓ.</p>' },
-      { type: 'sci', q: 'Date de sortie t<sub>S</sub> (2 chiffres significatifs) :', label: 't<sub>S</sub> =', valeur: ts, cs: 2, unite: 's' + CALC,
-        diag: v => (Math.abs(v / (ts * 100) - 1) < .05 ? 'Convertis ℓ en mètres.' : 'v<sub>0</sub> t<sub>S</sub> = ℓ, donc t<sub>S</sub> = ℓ / v<sub>0</sub>.'), solution: demo(`t<sub>S</sub> = ${fr('ℓ', 'v<sub>0</sub>')} = ${fr(sci(l / 100, 2), sci(v0, 2))} = <span class="c">${sci(ts, 2)} s</span>`) },
-      { type: 'nombre', q: 'Déviation z<sub>S</sub> = z(t<sub>S</sub>), en millimètres (2 chiffres significatifs) :', label: 'z<sub>S</sub> =', valeur: z * 1000, rel: .03, unite: 'mm' + CALC, signe: false,
-        diag: v => (Math.abs(v / (z * 1000) - 2) < .05 ? 'z(t) = eE t² / (2m) : il y a un 2 au dénominateur.' : 'Remplace t par t<sub>S</sub> dans z(t), puis convertis en mm.'),
-        solution: demo(`z<sub>S</sub> = ${fr('eE', '2m')} t<sub>S</sub><sup>2</sup> = ${fr(`1,60 × 10<sup>−19</sup> × ${sci(E, 2)}`, '2 × 9,11 × 10<sup>−31</sup>')} × (${sci(ts, 2)})<sup>2</sup> = ${sci(z, 2)} m = <span class="c">${cs(z * 1000, 2)} mm</span>`) },
+        solution: '<p>S est au bout des armatures, à l\'abscisse ℓ : x(t<sub>S</sub>) = ℓ.</p>' },
+      { type: 'sci', q: 'Date de sortie t<sub>S</sub> (2 chiffres significatifs) :', label: 't<sub>S</sub> =', valeur: ts, cs: 2, unite: 's' + CALC,
+        diag: v => (Math.abs(v / (ts * 100) - 1) < .05 ? 'Convertis ℓ en mètres.' : 'v<sub>0</sub> t<sub>S</sub> = ℓ, donc t<sub>S</sub> = ℓ / v<sub>0</sub>.'), solution: demo(`t<sub>S</sub> = ${fr('ℓ', 'v<sub>0</sub>')} = ${fr(sci(l / 100, 2), sci(v0, 2))} = <span class="c">${sci(ts, 2)} s</span>`) },
+      { type: 'nombre', q: 'Déviation z<sub>S</sub> = z(t<sub>S</sub>), en millimètres (2 chiffres significatifs) :', label: 'z<sub>S</sub> =', valeur: z * 1000, rel: .03, unite: 'mm' + CALC, signe: false,
+        diag: v => (Math.abs(v / (z * 1000) - 2) < .05 ? 'z(t) = eE t² / (2m) : il y a un 2 au dénominateur.' : 'Remplace t par t<sub>S</sub> dans z(t), puis convertis en mm.'),
+        solution: demo(`z<sub>S</sub> = ${fr('eE', '2m')} t<sub>S</sub><sup>2</sup> = ${fr(`1,60 × 10<sup>−19</sup> × ${sci(E, 2)}`, '2 × 9,11 × 10<sup>−31</sup>')} × (${sci(ts, 2)})<sup>2</sup> = ${sci(z, 2)} m = <span class="c">${cs(z * 1000, 2)} mm</span>`) },
       { type: 'choix', q: 'Après la sortie du condensateur, le mouvement de l\'électron est :', colonne: false, options: [o('ok', 'rectiligne uniforme'), o('p', 'toujours parabolique'), o('arret', 'il s\'arrête')], bonne: 'ok',
         indices: { p: 'Hors du condensateur, il n\'y a plus de champ électrique.', arret: 'Aucune force ne le freine : principe d\'inertie.' }, solution: '<p>Plus de force (poids négligé) : principe d\'inertie, mouvement rectiligne uniforme.</p>' }] },
   ]);
@@ -124,7 +124,7 @@ function etape2(c) {
 function aRetenir(c) {
   const carte = c.carte('À retenir');
   c.ajouter(carte, `<div class="cle"><p>q > 0 : déviation vers l'armature − ; q < 0 : vers l'armature +.</p></div>
-    <div class="cle"><p><b>Sortie</b> : on repère le point de sortie S sur le schéma ; x(t<sub>S</sub>) = ℓ donne t<sub>S</sub>, puis z<sub>S</sub> = z(t<sub>S</sub>).</p></div>
+    <div class="cle"><p><b>Sortie</b> : on repère le point de sortie S sur le schéma ; x(t<sub>S</sub>) = ℓ donne t<sub>S</sub>, puis z<sub>S</sub> = z(t<sub>S</sub>).</p></div>
     <div class="cle"><p><b>Après S</b> : poids négligé, plus aucune force : mouvement rectiligne uniforme.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_4_simulation.html">Simulateur : déviation dans un condensateur →</a>
       <a class="btn-secondary" style="text-decoration:none" href="module_4_questions.html">Questions du module 4</a>
