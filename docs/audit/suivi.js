@@ -60,8 +60,9 @@ window.SUIVI = {
    "dossier": "analyse-physique",
    "titre": "Méthodes physiques d'analyse",
    "groupe": "Terminale spécialité",
-   "etape": "audit-en-cours",
-   "prefixe": "AP"
+   "etape": "choix",
+   "prefixe": "AP",
+   "note": "18 propositions"
   },
   {
    "dossier": "transformations-acide-base",
