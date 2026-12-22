@@ -468,6 +468,7 @@ Limite connue : Safari iOS n'est pas testable dans cet environnement ; le dire e
 | Exemple de cours avec le moteur commun (pages séparées / une seule page / outils `perso`) | `combustions/modules/module_3_cours.html` / `puissances-10/index.html` / `equilibrer-reactions/modules/module_2.html` |
 | Questions, graphiques, exercices | `cinematique/modules/cin.css` |
 | Moteur de questions, séries | `cinematique/modules/cin.js` |
+| Page des exercices d'une feuille : liste, exercice découpé en parties, reprise à la question où l'élève s'est arrêté (moteur commun `FEUILLE`) | `assets/exercices-feuille.js` ; exemple : `champ-uniforme/modules/module_6.html` |
 | Repère et tracé de vecteurs, écritures vectorielles | `cinematique/modules/vecteurs.js` |
 | Figures SVG | `cinematique/modules/figures.js` |
 | Exercices (format des données) | `cinematique/modules/exercices.js`, `module_6.html` |
