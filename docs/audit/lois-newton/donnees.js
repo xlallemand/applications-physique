@@ -2,8 +2,8 @@
 window.AUDIT = {
  "dossier": "lois-newton",
  "titre": "Audit : lois de Newton",
- "date": "Pilote du 22/12/2026, branche TSpe, version 9637e1c",
- "resume": "<p><b>L'application est solide</b> : aucune erreur JavaScript, aucune page qui déborde, aucun résultat numérique faux repéré. Les points faibles sont dans les exercices (réponse souvent en premier, erreurs peu expliquées) et dans quelques cas particuliers.</p><p>19 propositions, dont 6 prioritaires. Choisis Valider, Modifier ou Refuser, commente si besoin, puis « Copier mes choix » et colle le texte dans la conversation. Tes choix restent dans ce navigateur.</p>",
+ "date": "Modifications du 22/12/2026, branche TSpe (version d'origine : 9637e1c)",
+ "resume": "<p><b>18 modifications réalisées, 1 refusée (LN-19).</b> Chaque modification a son propre commit : on peut en annuler une sans toucher aux autres, ou presque (les plus anciennes peuvent demander une retouche).</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture complète du code propre à l'application : cours, fiches, séries, exercices, animation, atelier. Le moteur partagé <code>bf.js</code> n'a été lu qu'en partie.",
   "20 pages ouvertes à 1280 px et 390 px : erreurs, débordements, cours entièrement dépliés.",
@@ -23,8 +23,9 @@ window.AUDIT = {
    "ou": "modules/atelier.js, fonction de « Vérifier »",
    "page": "modules/module_4_simulation.html",
    "avant": "captures/01.jpg",
-   "apres": "",
-   "commit": ""
+   "apres": "captures/01-apres.jpg",
+   "commit": "1aebf2c",
+   "fait": "Réalisée. Même contrôle pour Σ F et pour a."
   },
   {
    "id": "LN-02",
@@ -36,9 +37,10 @@ window.AUDIT = {
    "prop": "Mélanger les choix, sauf quand l'ordre a un sens (oui / non, phrases 1 à 6, accéléré / ralenti / uniforme). Pour ces derniers, varier la position de la bonne réponse.",
    "ou": "modules/exercices.js (fabrique « choix »), modules/module_3_questions.html (« situation »)",
    "page": "modules/module_5.html",
-   "avant": "",
-   "apres": "",
-   "commit": ""
+   "avant": "captures/02.jpg",
+   "apres": "captures/02-apres.jpg",
+   "commit": "13924bc",
+   "fait": "Réalisée. L'ordre reste fixe pour oui / non, les six phrases et accéléré / ralenti / uniforme ; pour ceux-là, la bonne réponse n'est plus toujours en premier."
   },
   {
    "id": "LN-03",
@@ -51,8 +53,9 @@ window.AUDIT = {
    "ou": "modules/exercices.js",
    "page": "modules/module_5.html",
    "avant": "captures/03.jpg",
-   "apres": "",
-   "commit": ""
+   "apres": "captures/03-apres.jpg",
+   "commit": "08ee5b2",
+   "fait": "Réalisée. "
   },
   {
    "id": "LN-04",
@@ -65,8 +68,9 @@ window.AUDIT = {
    "ou": "modules/module_2_questions.html (TRACES, trace)",
    "page": "modules/module_2_questions.html",
    "avant": "captures/04.jpg",
-   "apres": "",
-   "commit": ""
+   "apres": "captures/04-apres.jpg",
+   "commit": "764e69b",
+   "fait": "Réalisée. "
   },
   {
    "id": "LN-05",
@@ -78,9 +82,10 @@ window.AUDIT = {
    "prop": "Accorder le participe et remplacer la barque par un objet posé au sol (une malle).",
    "ou": "modules/module_4_questions.html (POUSSEES, forcesA)",
    "page": "modules/module_4_questions.html",
-   "avant": "",
-   "apres": "",
-   "commit": ""
+   "avant": "captures/05.jpg",
+   "apres": "captures/05-apres.jpg",
+   "commit": "62f84fe",
+   "fait": "Réalisée. "
   },
   {
    "id": "LN-17",
@@ -93,8 +98,9 @@ window.AUDIT = {
    "ou": "module_4b_cours.html, module_4c_cours.html, module_4_questions.html",
    "page": "modules/module_4_questions.html",
    "avant": "",
-   "apres": "",
-   "commit": ""
+   "apres": "captures/17-apres.jpg",
+   "commit": "b49fde9",
+   "fait": "Réalisée. La série garde 10 questions : ces deux-là et la pente avec frottements remplacent une « accélération », une « résultante » et une question d'unités ou de conversion. Système et référentiel peuvent être échangés. Pas de capture « avant » : la question n'existait pas."
   },
   {
    "id": "LN-06",
@@ -106,9 +112,10 @@ window.AUDIT = {
    "prop": "Accepter de 1 à 1,5 et expliquer dans la correction que l'arrondi de C<sub>x</sub> change z, pas la conclusion.",
    "ou": "modules/exercices.js, exercice 20, dernière question",
    "page": "modules/module_5.html",
-   "avant": "",
-   "apres": "",
-   "commit": ""
+   "avant": "captures/06.jpg",
+   "apres": "captures/06-apres.jpg",
+   "commit": "6810921",
+   "fait": "Réalisée. "
   },
   {
    "id": "LN-07",
@@ -120,9 +127,10 @@ window.AUDIT = {
    "prop": "Écrire les données avec leurs chiffres significatifs, et arrondir les résultats en accord avec les données, dans les cours 4a à 4e et les séries.",
    "ou": "module_4a à 4e, module_4_questions, module_2_cours",
    "page": "modules/module_4c_cours.html",
-   "avant": "",
-   "apres": "",
-   "commit": ""
+   "avant": "captures/07.jpg",
+   "apres": "captures/07-apres.jpg",
+   "commit": "8a54edb",
+   "fait": "Réalisée. Les projections de la série et du cours 4e se donnent maintenant à 2 chiffres significatifs, comme les données."
   },
   {
    "id": "LN-08",
@@ -135,8 +143,9 @@ window.AUDIT = {
    "ou": "lois-newton/modules/*, docs/outils/",
    "page": "modules/module_4c_cours.html",
    "avant": "captures/08.jpg",
-   "apres": "",
-   "commit": ""
+   "apres": "captures/08-apres.jpg",
+   "commit": "bb3026a",
+   "fait": "Réalisée. Contrôle par l'option --egal de typo.py et verif-typo.js. Elle reste facultative : les autres applications ne sont pas encore corrigées. Une espace reste dans la solution de l'exercice 3 : ce texte vient de bilan-forces."
   },
   {
    "id": "LN-09",
@@ -149,8 +158,9 @@ window.AUDIT = {
    "ou": "module_4b, 4c, 4e, exercices.js",
    "page": "modules/module_4c_cours.html",
    "avant": "captures/09.jpg",
-   "apres": "",
-   "commit": ""
+   "apres": "captures/09-apres.jpg",
+   "commit": "7a83752",
+   "fait": "Réalisée. "
   },
   {
    "id": "LN-11",
@@ -163,8 +173,9 @@ window.AUDIT = {
    "ou": "modules/module_4e_cours.html (PLAN)",
    "page": "modules/module_4e_cours.html",
    "avant": "captures/11.jpg",
-   "apres": "",
-   "commit": ""
+   "apres": "captures/11-apres.jpg",
+   "commit": "5c0e588",
+   "fait": "Réalisée. "
   },
   {
    "id": "LN-12",
@@ -176,9 +187,10 @@ window.AUDIT = {
    "prop": "Cours : garder ta phrase, mais parler partout de choc (ou partout de freinage). Série : remplacer le passager par une valise à roulettes, pour laquelle le bilan est exact.",
    "ou": "module_3b_cours.html, module_3_questions.html",
    "page": "modules/module_3b_cours.html",
-   "avant": "",
-   "apres": "",
-   "commit": ""
+   "avant": "captures/12.jpg",
+   "apres": "captures/12-apres.jpg",
+   "commit": "24bd7c9",
+   "fait": "Réalisée. J'ai gardé tes deux phrases « Avant le choc » et « Au moment du choc » ; c'est l'annonce de l'exemple qui parle maintenant d'un obstacle heurté."
   },
   {
    "id": "LN-13",
@@ -190,9 +202,10 @@ window.AUDIT = {
    "prop": "Ne compter un défi qu'après un réglage de l'élève. Pour les phrases 1 à 4, demander ce qui est connu au départ (le mouvement ou la somme des forces) avant de valider. Garder les défis dans le navigateur, comme dans l'atelier.",
    "ou": "modules/anim-inertie.js, modules/sim.js",
    "page": "modules/module_3_simulation.html",
-   "avant": "",
-   "apres": "",
-   "commit": ""
+   "avant": "captures/13.jpg",
+   "apres": "captures/13-apres.jpg",
+   "commit": "2cae3d7",
+   "fait": "Réalisée. Pas de capture pour la conservation des défis : ils restent réussis après un rechargement (testé)."
   },
   {
    "id": "LN-15",
@@ -204,9 +217,10 @@ window.AUDIT = {
    "prop": "Découper les exercices 1, 2 et 4 par situation (a, b, c…), chacune avec son score gardé. La numérotation de la feuille ne change pas.",
    "ou": "modules/module_5.html, modules/exercices.js",
    "page": "modules/module_5.html",
-   "avant": "",
-   "apres": "",
-   "commit": ""
+   "avant": "captures/15.jpg",
+   "apres": "captures/15-apres.jpg",
+   "commit": "89f9ee2",
+   "fait": "Réalisée. L'exercice compte dans la progression quand toutes ses situations sont faites. Les anciens scores restent affichés."
   },
   {
    "id": "LN-16",
@@ -218,9 +232,10 @@ window.AUDIT = {
    "prop": "Dans « À toi », ajouter la projection sur y (R<sub>N</sub> = P cos α). Dans la série, ajouter une pente avec frottements : a<sub>x</sub> = g sin α − f / m.",
    "ou": "module_4e_cours.html, module_4_questions.html, fiche_4.html",
    "page": "modules/module_4e_cours.html",
-   "avant": "",
-   "apres": "",
-   "commit": ""
+   "avant": "captures/16.jpg",
+   "apres": "captures/16-apres.jpg",
+   "commit": "ac366ff",
+   "fait": "Réalisée. La série contient maintenant une pente sans frottements et une avec. Le cours 4e et la fiche donnent les deux relations."
   },
   {
    "id": "LN-18",
@@ -232,9 +247,10 @@ window.AUDIT = {
    "prop": "Lister les thèmes ratés avec un lien vers le bon cours. Le moteur étant celui de <code>bilan-forces</code>, les applications qui l'utilisent en profiteraient aussi : à tester sur elles.",
    "ou": "bilan-forces/modules/bf.js (serie)",
    "page": "modules/module_4_questions.html",
-   "avant": "",
-   "apres": "",
-   "commit": ""
+   "avant": "captures/18.jpg",
+   "apres": "captures/18-apres.jpg",
+   "commit": "07e4e58",
+   "fait": "Réalisée. bilan-forces et forces-vitesse affichent aussi les thèmes à revoir, sans lien de cours pour l'instant."
   },
   {
    "id": "LN-10",
@@ -246,9 +262,10 @@ window.AUDIT = {
    "prop": "Utiliser la racine dessinée de <code>energie-cinetique</code>.",
    "ou": "modules/exercices.js",
    "page": "modules/module_5.html",
-   "avant": "",
-   "apres": "",
-   "commit": ""
+   "avant": "captures/10.jpg",
+   "apres": "captures/10-apres.jpg",
+   "commit": "d82abf9",
+   "fait": "Réalisée. "
   },
   {
    "id": "LN-14",
@@ -262,7 +279,8 @@ window.AUDIT = {
    "page": "modules/module_3_simulation.html",
    "avant": "",
    "apres": "",
-   "commit": ""
+   "commit": "8953493",
+   "fait": "Réalisée. Rien à voir à l'écran : 2 réécritures en 1,5 s de lecture, contre 60 par seconde avant."
   },
   {
    "id": "LN-19",
@@ -276,7 +294,9 @@ window.AUDIT = {
    "page": "index.html",
    "avant": "",
    "apres": "",
-   "commit": ""
+   "commit": "",
+   "fait": "Refusée : rien n'a été fait."
   }
- ]
+ ],
+ "phase": "resultat"
 };
