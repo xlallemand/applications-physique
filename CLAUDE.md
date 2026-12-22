@@ -10,6 +10,8 @@ Elle décrit le style, la présentation des pages, la navigation (sommaire de to
 
 **Application mobile** (installable sur téléphone, séances guidées par les compétences, comme `fractions-college/`, `equations-college/` et `equations-physique-mobile/`) : lis aussi en entier [docs/applications-mobiles.md](docs/applications-mobiles.md).
 
+**Audit des applications** (branche `TSpe`) : si le message parle de l'audit (« continue l'audit », choix collés « Audit DOSSIER : mes choix »…), suis [docs/audit/METHODE.md](docs/audit/METHODE.md) ; l'avancement est dans `docs/audit/suivi.js`.
+
 ## Règles permanentes
 
 - Réponses et textes de l'interface en français, tutoiement, ton direct.

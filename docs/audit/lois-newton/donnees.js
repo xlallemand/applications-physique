@@ -25,7 +25,9 @@ window.AUDIT = {
    "avant": "captures/01.jpg",
    "apres": "captures/01-apres.jpg",
    "commit": "1aebf2c",
-   "fait": "Réalisée. Même contrôle pour Σ F et pour a."
+   "fait": "Réalisée. Même contrôle pour Σ F et pour a.",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "LN-02",
@@ -40,7 +42,9 @@ window.AUDIT = {
    "avant": "captures/02.jpg",
    "apres": "captures/02-apres.jpg",
    "commit": "13924bc",
-   "fait": "Réalisée. L'ordre reste fixe pour oui / non, les six phrases et accéléré / ralenti / uniforme ; pour ceux-là, la bonne réponse n'est plus toujours en premier."
+   "fait": "Réalisée. L'ordre reste fixe pour oui / non, les six phrases et accéléré / ralenti / uniforme ; pour ceux-là, la bonne réponse n'est plus toujours en premier.",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "LN-03",
@@ -55,7 +59,9 @@ window.AUDIT = {
    "avant": "captures/03.jpg",
    "apres": "captures/03-apres.jpg",
    "commit": "08ee5b2",
-   "fait": "Réalisée. "
+   "fait": "Réalisée. ",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "LN-04",
@@ -70,7 +76,9 @@ window.AUDIT = {
    "avant": "captures/04.jpg",
    "apres": "captures/04-apres.jpg",
    "commit": "764e69b",
-   "fait": "Réalisée. "
+   "fait": "Réalisée. ",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "LN-05",
@@ -85,7 +93,9 @@ window.AUDIT = {
    "avant": "captures/05.jpg",
    "apres": "captures/05-apres.jpg",
    "commit": "62f84fe",
-   "fait": "Réalisée. "
+   "fait": "Réalisée. ",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "LN-17",
@@ -100,7 +110,9 @@ window.AUDIT = {
    "avant": "",
    "apres": "captures/17-apres.jpg",
    "commit": "b49fde9",
-   "fait": "Réalisée. La série garde 10 questions : ces deux-là et la pente avec frottements remplacent une « accélération », une « résultante » et une question d'unités ou de conversion. Système et référentiel peuvent être échangés. Pas de capture « avant » : la question n'existait pas."
+   "fait": "Réalisée. La série garde 10 questions : ces deux-là et la pente avec frottements remplacent une « accélération », une « résultante » et une question d'unités ou de conversion. Système et référentiel peuvent être échangés. Pas de capture « avant » : la question n'existait pas.",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "LN-06",
@@ -115,7 +127,9 @@ window.AUDIT = {
    "avant": "captures/06.jpg",
    "apres": "captures/06-apres.jpg",
    "commit": "6810921",
-   "fait": "Réalisée. "
+   "fait": "Réalisée. ",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "LN-07",
@@ -130,7 +144,9 @@ window.AUDIT = {
    "avant": "captures/07.jpg",
    "apres": "captures/07-apres.jpg",
    "commit": "8a54edb",
-   "fait": "Réalisée. Les projections de la série et du cours 4e se donnent maintenant à 2 chiffres significatifs, comme les données."
+   "fait": "Réalisée. Les projections de la série et du cours 4e se donnent maintenant à 2 chiffres significatifs, comme les données.",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "LN-08",
@@ -145,7 +161,9 @@ window.AUDIT = {
    "avant": "captures/08.jpg",
    "apres": "captures/08-apres.jpg",
    "commit": "bb3026a",
-   "fait": "Réalisée. Contrôle par l'option --egal de typo.py et verif-typo.js. Elle reste facultative : les autres applications ne sont pas encore corrigées. Une espace reste dans la solution de l'exercice 3 : ce texte vient de bilan-forces."
+   "fait": "Réalisée. Contrôle par l'option --egal de typo.py et verif-typo.js. Elle reste facultative : les autres applications ne sont pas encore corrigées. Une espace reste dans la solution de l'exercice 3 : ce texte vient de bilan-forces.",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "LN-09",
@@ -160,7 +178,9 @@ window.AUDIT = {
    "avant": "captures/09.jpg",
    "apres": "captures/09-apres.jpg",
    "commit": "7a83752",
-   "fait": "Réalisée. "
+   "fait": "Réalisée. ",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "LN-11",
@@ -175,7 +195,9 @@ window.AUDIT = {
    "avant": "captures/11.jpg",
    "apres": "captures/11-apres.jpg",
    "commit": "5c0e588",
-   "fait": "Réalisée. "
+   "fait": "Réalisée. ",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "LN-12",
@@ -190,7 +212,9 @@ window.AUDIT = {
    "avant": "captures/12.jpg",
    "apres": "captures/12-apres.jpg",
    "commit": "24bd7c9",
-   "fait": "Réalisée. J'ai gardé tes deux phrases « Avant le choc » et « Au moment du choc » ; c'est l'annonce de l'exemple qui parle maintenant d'un obstacle heurté."
+   "fait": "Réalisée. J'ai gardé tes deux phrases « Avant le choc » et « Au moment du choc » ; c'est l'annonce de l'exemple qui parle maintenant d'un obstacle heurté.",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "LN-13",
@@ -205,7 +229,9 @@ window.AUDIT = {
    "avant": "captures/13.jpg",
    "apres": "captures/13-apres.jpg",
    "commit": "2cae3d7",
-   "fait": "Réalisée. Pas de capture pour la conservation des défis : ils restent réussis après un rechargement (testé)."
+   "fait": "Réalisée. Pas de capture pour la conservation des défis : ils restent réussis après un rechargement (testé).",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "LN-15",
@@ -220,7 +246,9 @@ window.AUDIT = {
    "avant": "captures/15.jpg",
    "apres": "captures/15-apres.jpg",
    "commit": "89f9ee2",
-   "fait": "Réalisée. L'exercice compte dans la progression quand toutes ses situations sont faites. Les anciens scores restent affichés."
+   "fait": "Réalisée. L'exercice compte dans la progression quand toutes ses situations sont faites. Les anciens scores restent affichés.",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "LN-16",
@@ -235,7 +263,9 @@ window.AUDIT = {
    "avant": "captures/16.jpg",
    "apres": "captures/16-apres.jpg",
    "commit": "ac366ff",
-   "fait": "Réalisée. La série contient maintenant une pente sans frottements et une avec. Le cours 4e et la fiche donnent les deux relations."
+   "fait": "Réalisée. La série contient maintenant une pente sans frottements et une avec. Le cours 4e et la fiche donnent les deux relations.",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "LN-18",
@@ -250,7 +280,9 @@ window.AUDIT = {
    "avant": "captures/18.jpg",
    "apres": "captures/18-apres.jpg",
    "commit": "07e4e58",
-   "fait": "Réalisée. bilan-forces et forces-vitesse affichent aussi les thèmes à revoir, sans lien de cours pour l'instant."
+   "fait": "Réalisée. bilan-forces et forces-vitesse affichent aussi les thèmes à revoir, sans lien de cours pour l'instant.",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "LN-10",
@@ -265,7 +297,9 @@ window.AUDIT = {
    "avant": "captures/10.jpg",
    "apres": "captures/10-apres.jpg",
    "commit": "d82abf9",
-   "fait": "Réalisée. "
+   "fait": "Réalisée. ",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "LN-14",
@@ -280,7 +314,9 @@ window.AUDIT = {
    "avant": "",
    "apres": "",
    "commit": "8953493",
-   "fait": "Réalisée. Rien à voir à l'écran : 2 réécritures en 1,5 s de lecture, contre 60 par seconde avant."
+   "fait": "Réalisée. Rien à voir à l'écran : 2 réécritures en 1,5 s de lecture, contre 60 par seconde avant.",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "LN-19",
@@ -295,7 +331,9 @@ window.AUDIT = {
    "avant": "",
    "apres": "",
    "commit": "",
-   "fait": "Refusée : rien n'a été fait."
+   "fait": "Refusée : rien n'a été fait.",
+   "choix": "refuser",
+   "commentaire": ""
   }
  ],
  "phase": "resultat"

@@ -1,0 +1,505 @@
+// Suivi des audits : seule source de l'avancement (étapes : docs/audit/METHODE.md). Modifier avec docs/outils/audit/suivi.py
+window.SUIVI = {
+ "branche": "TSpe",
+ "maj": "22/12/2026",
+ "lot": 3,
+ "apps": [
+  {
+   "dossier": "lois-newton",
+   "titre": "Forces et mouvement : lois de Newton",
+   "groupe": "Terminale spécialité",
+   "etape": "a-verifier",
+   "prefixe": "LN",
+   "depart": "62d37a3",
+   "note": "18 modifications faites, LN-19 refusée. Attend le second tour de choix."
+  },
+  {
+   "dossier": "champ-uniforme",
+   "titre": "Mouvement dans un champ uniforme",
+   "groupe": "Terminale spécialité",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "energie-travail",
+   "titre": "Énergie et travail",
+   "groupe": "Terminale spécialité",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "satellites-planetes",
+   "titre": "Mouvement des satellites et des planètes",
+   "groupe": "Terminale spécialité",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "rappels-chimie",
+   "titre": "Rappels de chimie",
+   "groupe": "Terminale spécialité",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "nomenclature",
+   "titre": "Nomenclature",
+   "groupe": "Terminale spécialité",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "analyse-physique",
+   "titre": "Méthodes physiques d'analyse",
+   "groupe": "Terminale spécialité",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "transformations-acide-base",
+   "titre": "Transformations acide-base",
+   "groupe": "Terminale spécialité",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "cinematique",
+   "titre": "Cinématique",
+   "groupe": "Terminale spécialité",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "titrages",
+   "titre": "Titrages",
+   "groupe": "Terminale spécialité",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "force-acides-bases",
+   "titre": "Force des acides et des bases",
+   "groupe": "Terminale spécialité",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "ondes-doppler",
+   "titre": "Ondes sonores et effet Doppler",
+   "groupe": "Terminale spécialité",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "diffraction-interferences",
+   "titre": "Diffraction et interférences",
+   "groupe": "Terminale spécialité",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "circuit-rc",
+   "titre": "Circuit RC",
+   "groupe": "Terminale spécialité",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "cinetique-chimique",
+   "titre": "Cinétique chimique",
+   "groupe": "Terminale spécialité",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "transformations-nucleaires",
+   "titre": "Transformations nucléaires",
+   "groupe": "Terminale spécialité",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "thermodynamique",
+   "titre": "Thermodynamique",
+   "groupe": "Terminale spécialité",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "equilibre-piles",
+   "titre": "Équilibre chimique et piles",
+   "groupe": "Terminale spécialité",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "lunette-astronomique",
+   "titre": "Lunette astronomique",
+   "groupe": "Terminale spécialité",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "mecanique-fluides",
+   "titre": "Mouvements d'un fluide",
+   "groupe": "Terminale spécialité",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "synthese-organique",
+   "titre": "Synthèse organique",
+   "groupe": "Terminale spécialité",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "photons",
+   "titre": "Photons et effet photoélectrique",
+   "groupe": "Terminale spécialité",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "electrolyse",
+   "titre": "Électrolyse",
+   "groupe": "Terminale spécialité",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "lewis",
+   "titre": "Schémas de Lewis",
+   "groupe": "Terminale spécialité",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "equilibrer-reactions",
+   "titre": "Équilibrer une réaction",
+   "groupe": "Terminale spécialité",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "dissolution",
+   "titre": "Dissolution d'un solide ionique",
+   "groupe": "Terminale spécialité",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "titrage-ph",
+   "titre": "TP : titrage pH-métrique du Destop",
+   "groupe": "Terminale spécialité",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "titrage-conductimetrique",
+   "titre": "Titrage conductimétrique",
+   "groupe": "Terminale spécialité",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "bilan-forces",
+   "titre": "Bilan des forces",
+   "groupe": "Terminale spécialité",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "travail-force",
+   "titre": "Travail d'une force",
+   "groupe": "Terminale spécialité",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "double-periodicite",
+   "titre": "Double périodicité d'une onde",
+   "groupe": "Terminale spécialité",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "audiogramme",
+   "titre": "Passer un audiogramme",
+   "groupe": "Terminale spécialité",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "oscilloscope",
+   "titre": "Oscilloscope",
+   "groupe": "Terminale spécialité",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "montage-electrique",
+   "titre": "Réaliser un montage électrique",
+   "groupe": "Terminale spécialité",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "diagramme-segre",
+   "titre": "Diagramme de Segré",
+   "groupe": "Terminale spécialité",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "decroissance-radioactive",
+   "titre": "Désintégration radioactive",
+   "groupe": "Terminale spécialité",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "gaz-parfait",
+   "titre": "Gaz parfait : PV = nRT",
+   "groupe": "Terminale spécialité",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "oxydoreduction-spe",
+   "titre": "Oxydoréduction",
+   "groupe": "Terminale spécialité",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "pile",
+   "titre": "Schéma d'une pile",
+   "groupe": "Terminale spécialité",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "banc-optique",
+   "titre": "Banc d'optique",
+   "groupe": "Terminale spécialité",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "modele-oeil",
+   "titre": "Modèle de l'œil",
+   "groupe": "Terminale spécialité",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "chromatographie",
+   "titre": "Chromatographie sur couche mince",
+   "groupe": "Terminale spécialité",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "energie-puissance",
+   "titre": "Chapitre 1 : Énergie et puissance",
+   "groupe": "Terminale STI2D",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "piles-accumulateurs",
+   "titre": "Chapitre 2 : Piles et accumulateurs",
+   "groupe": "Terminale STI2D",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "puissance-active",
+   "titre": "Chapitre 3 : Puissances active et apparente",
+   "groupe": "Terminale STI2D",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "transport-electricite",
+   "titre": "Chapitre 4 : Transport et distribution de l'électricité",
+   "groupe": "Terminale STI2D",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "transferts-thermiques",
+   "titre": "Chapitre 5 : Flux et transferts thermiques",
+   "groupe": "Terminale STI2D",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "principe-dynamique",
+   "titre": "Chapitre 6 : Principe fondamental de la dynamique",
+   "groupe": "Terminale STI2D",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "energie-cinetique",
+   "titre": "Chapitre 7 : Théorème de l'énergie cinétique",
+   "groupe": "Terminale STI2D",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "mouvements-rotation",
+   "titre": "Chapitre 8 : Mouvements de rotation",
+   "groupe": "Terminale STI2D",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "statique-fluides",
+   "titre": "Chapitre 9 : Statique des fluides",
+   "groupe": "Terminale STI2D",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "energie-lumiere",
+   "titre": "Chapitre 10 : Énergie transportée par la lumière",
+   "groupe": "Terminale STI2D",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "changements-etat",
+   "titre": "Chapitre 11 : Changements d'état et transferts thermiques",
+   "groupe": "Terminale STI2D",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "radioactivite",
+   "titre": "Chapitre 12 : Radioactivité",
+   "groupe": "Terminale STI2D",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "energie-nucleaire",
+   "titre": "Chapitre 13 : Énergie nucléaire",
+   "groupe": "Terminale STI2D",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "rappels-1ere-sti2d",
+   "titre": "Rappels de 1ère STI2D",
+   "groupe": "Terminale STI2D",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "combustions",
+   "titre": "Chapitre 14 : Combustions",
+   "groupe": "Terminale STI2D",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "oxydoreduction-STI2D",
+   "titre": "Chapitre 15 : Oxydoréduction (piles et accumulateurs)",
+   "groupe": "Terminale STI2D",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "acides-bases",
+   "titre": "Chapitre 16 : Acides et bases",
+   "groupe": "Terminale STI2D",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "spectre-signal",
+   "titre": "Chapitre 17 : Spectre d'un signal périodique",
+   "groupe": "Terminale STI2D",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "ondes-sonores",
+   "titre": "Chapitre 18 : Ondes sonores",
+   "groupe": "Terminale STI2D",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "ondes-electromagnetiques",
+   "titre": "Chapitre 19 : Ondes électromagnétiques",
+   "groupe": "Terminale STI2D",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "atome-ions",
+   "titre": "Atome et ions",
+   "groupe": "Autres applications",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "avancement-reaction",
+   "titre": "Avancement d'une réaction",
+   "groupe": "Autres applications",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "calcul-numerique",
+   "titre": "Calcul numérique",
+   "groupe": "Autres applications",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "classification-periodique",
+   "titre": "Classification périodique",
+   "groupe": "Autres applications",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "conversions",
+   "titre": "Conversions",
+   "groupe": "Autres applications",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "dilution",
+   "titre": "Dilution d'une solution",
+   "groupe": "Autres applications",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "equations-college",
+   "titre": "Équations du 1er degré",
+   "groupe": "Autres applications",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "equations-en-physique",
+   "titre": "Équations en physique",
+   "groupe": "Autres applications",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "equations-physique-mobile",
+   "titre": "Équations en physique (smartphone)",
+   "groupe": "Autres applications",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "forces-vitesse",
+   "titre": "Somme des forces et variation de la vitesse",
+   "groupe": "Autres applications",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "fractions-college",
+   "titre": "Fractions",
+   "groupe": "Autres applications",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "lecture-graphique",
+   "titre": "Lecture graphique",
+   "groupe": "Autres applications",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "lentilles",
+   "titre": "Image par une lentille convergente",
+   "groupe": "Autres applications",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "nomenclature-1re",
+   "titre": "Nomenclature (Structure des entités organiques)",
+   "groupe": "Autres applications",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "periode-frequence",
+   "titre": "Période et fréquence d'un signal",
+   "groupe": "Autres applications",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "proportionnalite",
+   "titre": "Proportionnalité",
+   "groupe": "Autres applications",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "puissances-10",
+   "titre": "Puissances de 10",
+   "groupe": "Autres applications",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "refraction",
+   "titre": "Réfraction et loi de Snell-Descartes",
+   "groupe": "Autres applications",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "spectres-etoiles",
+   "titre": "Spectres et étoiles",
+   "groupe": "Autres applications",
+   "etape": "a-auditer"
+  }
+ ],
+ "jauge": [
+  {
+   "date": "22/12/2026",
+   "quoi": "lois-newton : audit et 18 modifications",
+   "avant": 38,
+   "apres": 39
+  }
+ ]
+};
