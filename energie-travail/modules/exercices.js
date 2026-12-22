@@ -38,7 +38,7 @@
   const grille = (q, options, lignes, correction, opts) => Object.assign({ type: 'grille', q, options: options.map(x => o(x[0], x[1])), lignes, correction }, opts);
 
   /* ---------- question complexe ----------
-     p = { q, label, valeur, rel, juste(v) (facultatif), unite, diag, etapes: [parties], reflexe } : la question
+     p = { q, label, valeur, rel, juste(v) (facultatif), sci (champ « … × 10 … »), unite, diag, etapes: [parties], reflexe } : la question
      telle quelle, puis, sur demande, les étapes ; demander les étapes compte comme une erreur. */
   function complexe(p) {
     return Object.assign({ type: 'perso', monter(zone, api) {
@@ -48,14 +48,30 @@
         <div class="er-actions"><button type="button" class="btn-primary" data-v>Valider</button><button type="button" class="btn-secondary" data-e>Je ne sais pas par où commencer</button></div>
         <div class="et-complexe-etapes" hidden></div>`;
       zone.appendChild(d);
-      const ch = ET.champ({ signe: false });
-      d.querySelector('[data-ch]').appendChild(ch.el);
+      const zc = d.querySelector('[data-ch]');
+      let ch, chE;                                   // chE : exposant (p.sci, écriture scientifique)
+      if (p.sci) {
+        ch = ET.champ({ petit: true, aria: 'Nombre devant la puissance de 10' }); chE = ET.champ({ petit: true, aria: 'Exposant de la puissance de 10' });
+        chE.el.classList.add('ph-exposant');
+        zc.className = 'ph-sci';
+        zc.appendChild(ch.el); zc.insertAdjacentHTML('beforeend', '<span class="ph-x10">× 10</span>'); zc.appendChild(chE.el);
+      } else { ch = ET.champ({ signe: false }); zc.appendChild(ch.el); }
+      const champs = chE ? [ch, chE] : [ch];
+      champs.forEach(x => {
+        x.input.addEventListener('input', () => api.effacer());
+        x.input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); bV.click(); } });
+      });
       const bV = d.querySelector('[data-v]'), bE = d.querySelector('[data-e]'), et = d.querySelector('.et-complexe-etapes');
-      const finir = () => { ch.desactiver(true); bV.disabled = true; bE.disabled = true; };
+      const finir = () => { champs.forEach(x => x.desactiver(true)); bV.disabled = true; bE.disabled = true; };
       bV.onclick = () => {
         if (api.fini()) return;
-        const v = ET.lire(ch.input.value);
-        if (isNaN(v)) { api.message('Écris un nombre (avec une virgule si besoin).'); return; }
+        let v = ET.lire(ch.input.value);
+        if (isNaN(v)) { api.message(p.sci ? 'Écris le nombre devant la puissance de 10.' : 'Écris un nombre (avec une virgule si besoin).'); return; }
+        if (chE) {
+          const n = ET.lire(chE.input.value);
+          if (isNaN(n) || !Number.isInteger(n)) { api.message('Écris l\'exposant de la puissance de 10 (un nombre entier).'); return; }
+          v *= Math.pow(10, n);
+        }
         if (p.juste ? p.juste(v) : ET.proche(v, p.valeur, p.rel)) { finir(); et.hidden = true; api.reussi(); return; }
         api.erreur((p.diag && p.diag(v)) || 'Vérifie ton raisonnement, ou demande les étapes.');
       };
@@ -66,7 +82,10 @@
         et.innerHTML = `<p class="ph-msg">${p.reflexe}</p><div></div>`;
         ET.question(et.lastElementChild, { parties: p.etapes.map(x => Object.assign({}, x)) }, { fin() { finir(); api.reussi(); } }, 'exercice');
       };
-      return { montrer() { ch.input.value = p.affiche || ET.fmt(p.valeur); finir(); et.hidden = true; } };
+      return { montrer() {
+        if (chE) { const e = Math.floor(Math.log10(p.valeur) + 1e-9); ch.input.value = ET.fmt(+(p.valeur / Math.pow(10, e)).toPrecision(2)); chE.input.value = String(e).replace('-', '−'); }
+        else ch.input.value = p.affiche || ET.fmt(p.valeur);
+        finir(); et.hidden = true; } };
     } }, p);
   }
 
@@ -274,7 +293,7 @@
         scient('5.3. Avec la courbe x(t) ci-dessous, retrouve la vitesse de sortie : trace la tangente au point de sortie (x = 4,0 m) et mesure son coefficient directeur.', 'v<sub>B</sub> ≈', v9, MS,
           `<p>Sur le graphique, la sortie correspond à x = 4,0 m. La tangente en ce point coupe l'axe des temps environ 200 ns plus tôt : Δx = 4,0 m pour Δt ≈ 200 ns.</p>${calc(`v<sub>B</sub> = ${fr('Δx', 'Δt')} = ${fr('4,0', '200 × 10<sup>−9</sup>')} = ${c_('2,0 × 10<sup>7</sup> ' + MS)}`)}<p>On retrouve bien une valeur proche de la précédente (1,96 × 10<sup>7</sup> ${MS}).</p>`,
           { rel: .08, calc: false, figure: z => { z.innerHTML = figEx9x(); }, diag: v => (proche(v, 4 / 410e-9, .1) ? 'C\'est la vitesse moyenne (x / t) : il faut la pente de la <b>tangente</b> au point de sortie.' : 'Coefficient directeur de la tangente : Δx / Δt, avec Δt en secondes (1 ns = 10<sup>−9</sup> s).') }),
-        complexe({ q: '6. Évalue l\'ordre de grandeur du nombre de protons nécessaires pour l\'étude d\'un métal par la méthode PIXE, sachant qu\'AGLAÉ fonctionne quelques minutes. Exprime ce résultat en moles.', label: 'n ≈', unite: 'mol', valeur: 1e-10, affiche: '1 × 10⁻¹⁰',
+        complexe({ q: '6. Évalue l\'ordre de grandeur du nombre de protons nécessaires pour l\'étude d\'un métal par la méthode PIXE, sachant qu\'AGLAÉ fonctionne quelques minutes. Exprime ce résultat en moles.', label: 'n ≈', unite: 'mol', valeur: 1e-10, sci: true,
           juste: v => v > 0 && Math.abs(Math.log10(v) + 10) <= .7,
           reflexe: 'Commence par le courant de protons pour un métal (50 nA) : l\'intensité est un débit de charges, I = Q / Δt. Choisis une durée de quelques minutes (par exemple 5 min).',
           diag: v => (Math.abs(Math.log10(Math.abs(v) || 1) - 14) <= .7 ? 'C\'est le nombre de protons : divise par N<sub>A</sub> pour l\'avoir en moles.' : 'Q = I Δt, puis le nombre de protons N = Q / e, puis n = N / N<sub>A</sub>.'),
