@@ -299,7 +299,9 @@ window.SUIVI = {
    "dossier": "gaz-parfait",
    "titre": "Gaz parfait : PV = nRT",
    "groupe": "Terminale spécialité",
-   "etape": "a-auditer"
+   "etape": "choix",
+   "prefixe": "GP",
+   "note": "4 propositions"
   },
   {
    "dossier": "oxydoreduction-spe",
