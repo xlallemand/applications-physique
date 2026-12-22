@@ -315,7 +315,9 @@ window.SUIVI = {
    "dossier": "pile",
    "titre": "Schéma d'une pile",
    "groupe": "Terminale spécialité",
-   "etape": "a-auditer"
+   "etape": "choix",
+   "prefixe": "PI",
+   "note": "5 propositions"
   },
   {
    "dossier": "banc-optique",
