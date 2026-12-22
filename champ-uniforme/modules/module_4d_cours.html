@@ -33,7 +33,7 @@
       rectiligne ensuite (poids négligé : aucune force)
    ============================================================ */
 const { exemple, hasard } = COURS;
-const { V, fmt, cs, sci, sys, fr, MS, VM, CALC, condo, E_CH, M_E, svg, fl, nom, txt, COUL, ENCRE, ENCRE2, ENCRE3, etapeM, trad, aide6, demo } = CU;
+const { V, fmt, don, cs, sci, sys, fr, MS, VM, CALC, condo, E_CH, M_E, svg, fl, nom, txt, COUL, ENCRE, ENCRE2, ENCRE3, etapeM, trad, aide6, demo } = CU;
 const o = (id, label) => ({ id, label });
 const t2 = 't<sup>2</sup>';
 
@@ -106,7 +106,7 @@ function etape2(c) {
   // valeurs choisies pour que t_S tombe juste (1,5 ; 2,0 ou 2,5 × 10⁻⁹ s) : l'élève peut réutiliser sa réponse
   const [v0, l] = hasard([[2.0e7, 3.0], [2.0e7, 4.0], [4.0e7, 6.0], [3.0e7, 6.0], [2.0e7, 5.0], [4.0e7, 8.0]]), E = hasard([1.0e4, 1.5e4, 2.0e4]), ts = l / 100 / v0, z = E_CH * E * ts * ts / (2 * M_E);
   c.aToi(carte, [
-    { titre: 'Pas à pas', enonce: `<p>Électron : v<sub>0</sub> = ${sci(v0, 2)} ${MS}, E = ${sci(E, 2)} ${VM}, armatures de longueur ℓ = ${fmt(l)} cm ; x(t) = v<sub>0</sub> t et z(t) = ${fr('eE', '2m')} ${t2}.</p>`,
+    { titre: 'Pas à pas', enonce: `<p>Électron : v<sub>0</sub> = ${sci(v0, 2)} ${MS}, E = ${sci(E, 2)} ${VM}, armatures de longueur ℓ = ${don(l)} cm ; x(t) = v<sub>0</sub> t et z(t) = ${fr('eE', '2m')} ${t2}.</p>`,
       parties: [{ type: 'choix', q: 'Quelle équation traduit « l\'électron sort du condensateur » ?', colonne: false, options: [o('ok', 'x(t<sub>S</sub>) = ℓ'), o('z', 'z(t<sub>S</sub>) = ℓ'), o('v', 'v<sub>z</sub>(t<sub>S</sub>) = 0')], bonne: 'ok',
         indices: { z: 'ℓ est la longueur des armatures : elle se mesure le long de l\'axe x.', v: 'v<sub>z</sub> ne s\'annule pas : l\'électron est dévié de plus en plus.' }, indice: aide6('le point de sortie S', 'il est au bout des armatures'),
         solution: '<p>S est au bout des armatures, à l\'abscisse ℓ : x(t<sub>S</sub>) = ℓ.</p>' },

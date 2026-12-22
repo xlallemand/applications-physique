@@ -148,7 +148,7 @@
     const ref = s.type === 'axe' ? null : s.ref === 'h' ? [s.dh, 0] : [0, -s.dv];
     const cote = ref ? (nx * ref[0] + ny * ref[1] > 0 ? -1 : 1) : 1;
     c += nom(mx + nx * 16 * cote, my + ny * 16 * cote + 5, s.vec.n, s.vec.s, s.vec.c, { t: 14 });
-    const sens = s.type === 'axe' ? { d: 'vers la droite', g: 'vers la gauche', h: 'vers le haut', b: 'vers le bas' }[s.dir] : `faisant l'angle ${s.angNom} avec la ${s.ref === 'h' ? 'horizontale' : 'verticale'}, ${s.dh > 0 ? 'vers la droite' : 'vers la gauche'} et ${s.dv > 0 ? 'vers le haut' : 'vers le bas'}`;
+    const sens = s.type === 'axe' ? { d: 'vers la droite', g: 'vers la gauche', h: 'vers le haut', b: 'vers le bas' }[s.dir] : `faisant l'angle ${s.angNom} avec ${s.ref === 'h' ? 'l\'horizontale' : 'la verticale'}, ${s.dh > 0 ? 'vers la droite' : 'vers la gauche'} et ${s.dv > 0 ? 'vers le haut' : 'vers le bas'}`;
     return svg(W, H, c, `Repère : axe ${s.ax[0]} horizontal vers la ${s.sx > 0 ? 'droite' : 'gauche'}, axe ${s.ax[1]} vertical vers le ${s.sy > 0 ? 'haut' : 'bas'} ; vecteur ${sens}${s.loin ? ', placé loin de l\'origine' : ', placé à l\'origine'}`, 'cu-fig-coord');
   }
 
@@ -163,7 +163,7 @@
       t = s.long ? `<p>${v} est parallèle à la pente, donc porté par l'axe ${s.ax[0]} ; il est ${c[0][0] > 0 ? 'dans le sens' : 'de sens opposé'} de cet axe.</p>`
         : `<p>${v} est vertical. L'angle entre ${v} et l'axe ${s.ax[1]} (perpendiculaire à la pente) vaut β : la projection sur ${s.ax[1]} est le côté adjacent (${N} cos β), celle sur ${s.ax[0]} le côté opposé (${N} sin β). ${v} pointe ${c[0][0] > 0 ? 'vers le bas de la pente, dans le sens' : 'vers le bas de la pente, en sens opposé'} de l'axe ${s.ax[0]}, et vers la pente, en sens opposé de l'axe ${s.ax[1]}.</p>`;
     } else {
-      t = `<p>L'angle ${s.angNom} est repéré par rapport à la <b>${s.ref === 'h' ? 'horizontale' : 'verticale'}</b> : la projection sur l'axe ${s.ref === 'h' ? 'horizontal' : 'vertical'} est le côté adjacent (${N} cos ${s.angNom}), celle sur l'axe ${s.ref === 'h' ? 'vertical' : 'horizontal'} le côté opposé (${N} sin ${s.angNom}).</p>
+      t = `<p>L'angle ${s.angNom} est repéré par rapport à <b>${s.ref === 'h' ? 'l\'horizontale' : 'la verticale'}</b> : la projection sur l'axe ${s.ref === 'h' ? 'horizontal' : 'vertical'} est le côté adjacent (${N} cos ${s.angNom}), celle sur l'axe ${s.ref === 'h' ? 'vertical' : 'horizontal'} le côté opposé (${N} sin ${s.angNom}).</p>
         <p>Signes : ${v} va ${s.dh > 0 ? 'vers la droite' : 'vers la gauche'}, l'axe ${s.ax[0]} ${s.sx > 0 ? 'vers la droite' : 'vers la gauche'} (${c[0][0] > 0 ? '+' : '−'}) ; ${v} va ${s.dv > 0 ? 'vers le haut' : 'vers le bas'}, l'axe ${s.ax[1]} ${s.sy > 0 ? 'vers le haut' : 'vers le bas'} (${c[1][0] > 0 ? '+' : '−'}).</p>`;
     }
     t += `<p>${v} ${col(ecrire(s, c[0]), ecrire(s, c[1]))} dans le repère (O ; ${s.ax[0]}, ${s.ax[1]})${s.loin ? '. L\'endroit où le vecteur est dessiné ne change rien à ses coordonnées.' : '.'}</p>`;
@@ -215,7 +215,7 @@
     if (t[1] === '0') return avec(`${v} n'est pas perpendiculaire à l'axe ${ax} : sa projection (en violet) n'est pas nulle.`, 'cote');
     if (t[1] === 'N') return avec(`${v} n'est pas parallèle à l'axe ${ax} : sa projection (en violet) est plus courte que lui. Utilise cos ${a} ou sin ${a}.`, 'cote');
     if (t[1] === c[1]) return avec(`${titreSigne} ${signe}`, 'axe');
-    const ech = `la projection sur l'axe ${ax} (en violet) est le côté ${cote}, ce qui donne un ${adj ? 'cosinus' : 'sinus'}. ${s.type === 'incline' ? '' : `Attention, ${a} est repéré par rapport à la ${s.ref === 'h' ? 'horizontale' : 'verticale'}. `}`;
+    const ech = `la projection sur l'axe ${ax} (en violet) est le côté ${cote}, ce qui donne un ${adj ? 'cosinus' : 'sinus'}. ${s.type === 'incline' ? '' : `Attention, ${a} est repéré par rapport à ${s.ref === 'h' ? 'l\'horizontale' : 'la verticale'}. `}`;
     if (t[0] === c[0]) return avec(`<b>Cos et sin échangés</b> : ${ech}${lienTrigo}`, 'cote');
     if (t[0] === autre[0] && t[1] === autre[1]) return avec(`<b>Coordonnées inversées</b> : tu as écrit celle de l'axe ${s.ax[1 - k]}. Pour l'axe ${ax}, ${ech}`, 'cote');
     return avec(`<b>Deux erreurs</b>, cos et sin échangés, et le signe : ${ech}Compare ensuite le sens de ${v} et celui de l'axe ${ax}.`, 'cote');
@@ -239,9 +239,9 @@
   function partiesNum(s) {
     const N = hasard(s.vec.val), ang = s.type === 'incline' ? s.beta : s.ang, v = nomV(s.vec);
     const vals = s.coords.map(c => valeur(s, c, N, ang || 0));
-    const donnees = `${s.vec.N} = ${Number.isInteger(N) && N < 10 ? fmt(N) + ',0' : fmt(N)} ${s.vec.u}${ang ? ` ; ${s.angNom} = ${ang}°` : ''}`;
+    const donnees = `${s.vec.N} = ${cs(N, 3)} ${s.vec.u}${ang ? ` ; ${s.angNom} = ${ang},0°` : ''}`;
     const sol = solution(s) + `<p>${vals.map((x, k) => `${ecrire(s, s.coords[k])} = ${cs(x, 3)} ${s.vec.u}`).join(' ; ')}</p>`;
-    return { donnees, parties: [0, 1].map(k => ({ type: 'nombre', q: `Coordonnée de ${v} sur l'axe ${s.ax[k]} (3 chiffres significatifs) :`, label: `${s.ax[k]} :`, valeur: vals[k], rel: .01, tol: vals[k] === 0 ? 1e-9 : undefined, unite: s.vec.u + (vals[k] && s.coords[k][1] !== 'N' ? CU.CALC : ''),
+    return { donnees, parties: [0, 1].map(k => ({ type: 'nombre', q: `Coordonnée de ${v} sur l'axe ${s.ax[k]} (3 chiffres significatifs) :`, label: `${s.ax[k]} :`, valeur: vals[k], rel: .01, tol: vals[k] === 0 ? 1e-9 : undefined, affiche: fmt(+vals[k].toPrecision(3)), unite: s.vec.u + (vals[k] && s.coords[k][1] !== 'N' ? CU.CALC : ''),
       diag: x => diagValeur(s, k, N, ang || 0, x), solution: sol, correction: sol })) };
   }
 

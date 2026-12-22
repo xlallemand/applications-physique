@@ -7,6 +7,7 @@
 
    NOMBRES ET QUESTIONS
    CU.fmt, CU.cs, CU.sci, CU.lire, CU.proche  écriture et lecture des nombres (virgule)
+   CU.don(v, n)                                donnée d'énoncé avec n chiffres significatifs (2 par défaut) : 5,0
    CU.arr(v, n)                                valeur arrondie à n chiffres significatifs (2 par défaut)
    CU.relArr(v, approche, rel)                 tolérance qui accepte le calcul fait avec les valeurs arrondies
    CU.o, CU.fq.choix, CU.fq.nombre             fabriques d'options et de parties de question
@@ -74,9 +75,12 @@
   // n chiffres significatifs, zéros finaux gardés : 4,70 ; −0,107
   function cs(v, n) {
     const e = Math.floor(Math.log10(Math.abs(v) || 1));
-    if (e >= n) return fmt(Math.round(v));
+    // plus de chiffres avant la virgule que de chiffres significatifs : écriture scientifique (1,29 × 10³)
+    if (e >= n) return sci(v, n);
     return v.toPrecision(n).replace('-', MOINS).replace('.', ',');
   }
+  // donnée d'un énoncé avec n chiffres significatifs (2 par défaut) : 5,0 ; 0,10 ; 200 ; 2,0 × 10³
+  const don = (v, n) => (v === 0 ? '0' : Math.abs(v) >= 1000 ? sci(v, n || 2) : Math.abs(v) >= Math.pow(10, n || 2) ? fmt(v) : cs(v, n || 2));
   function sci(v, c) {
     if (v === 0) return '0';
     let e = Math.floor(Math.log10(Math.abs(v)) + 1e-12), m = +(v / Math.pow(10, e)).toFixed((c || 2) - 1);
@@ -200,7 +204,7 @@
   // valeur affichée par « Afficher la réponse »
   function affichage(p) {
     if (p.affiche) return p.affiche;
-    if (p.cs) return cs(p.valeur, p.cs);
+    if (p.cs) return Math.abs(p.valeur) >= Math.pow(10, p.cs) ? fmt(+p.valeur.toPrecision(p.cs)) : cs(p.valeur, p.cs);
     if (p.dec != null) return fmt(p.valeur, p.dec);
     if (p.tol != null && p.tol >= 1e-4) return fmt(p.valeur, Math.max(0, Math.ceil(-Math.log10(2 * p.tol) - 1e-9)));
     return fmt(p.valeur);
@@ -882,7 +886,7 @@
   const accueil = zone => window.SOM.accueil(zone);
 
   window.CU = Object.assign(window.CU || {}, {
-    MOINS, fmt, cs, sci, arr, relArr, lire, proche, fr, unite, o, fq, el, secouer, melanger, hasard, entre, champ, PARTIES, boutonValider, CALC,
+    MOINS, fmt, cs, sci, don, arr, relArr, lire, proche, fr, unite, o, fq, el, secouer, melanger, hasard, entre, champ, PARTIES, boutonValider, CALC,
     question, serie, confettis, fig, monter, outil, cap,
     V, NUL, col, sys, rac, demo, newton, integ, ci, figCI, lienEnergie, etapeM, trad, aide6, MS, MS2, VM, E_CH, M_P, M_E,
     ENCRE, ENCRE2, ENCRE3, COUL, fl, nom, txt, svg, figTir, condo, courbes, partieConstante,

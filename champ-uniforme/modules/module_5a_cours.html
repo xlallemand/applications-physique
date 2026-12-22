@@ -39,7 +39,7 @@
       polarité inversée
    ============================================================ */
 const { exemple, hasard } = COURS;
-const { V, fmt, cs, sci, sys, fr, rac, MS, MS2, VM, CALC, E_CH, M_P, M_E, svg, fl, nom, txt, COUL, ENCRE, ENCRE2, newton, integ, ci, figCI, etapeM, trad, aide6, demo, arr, relArr } = CU;
+const { V, fmt, don, cs, sci, sys, fr, rac, MS, MS2, VM, CALC, E_CH, M_P, M_E, svg, fl, nom, txt, COUL, ENCRE, ENCRE2, newton, integ, ci, figCI, etapeM, trad, aide6, demo, arr, relArr } = CU;
 const o = (id, label) => ({ id, label });
 const t2 = 't<sup>2</sup>';
 
@@ -110,9 +110,9 @@ function etape1(c) {
         messages: { CONTINUE: 'Étape correcte, continue : il doit rester v<sub>sortie</sub> = √(…), avec seulement q, U et m, simplifiée.' },
         aides: ['Glisse l\'outil « t<sub>sortie</sub> = … » de la réserve sur t<sub>sortie</sub>.', 'Glisse q, E (au numérateur) et m (au dénominateur) sur la racine : ils y entrent au carré.', 'Sous la racine, touche q au numérateur, puis q au dénominateur : ils se barrent. Fais de même avec E et m, puis vérifie l\'étape : les termes barrés s\'effacent.', 'Glisse l\'outil « E = … » sur E, puis simplifie L.'] }),
       { solution: `<p class="crs-calc">v<sub>sortie</sub> = ${fr('qE', 'm')} ${rac(fr('2mL', 'qE'))} = ${rac(fr('q<sup>2</sup>E<sup>2</sup> × 2mL', 'm<sup>2</sup> × qE'))} = ${rac(fr('2qEL', 'm'))} = ${rac(fr('2qUL', 'mL'))} = ${rac(fr('2qU', 'm'))}</p>` })] },
-    { titre: 'Étape par étape', enonce: `<p>Un électron (m<sub>e</sub> = 9,11 × 10<sup>−31</sup> kg) part sans vitesse initiale de l'armature − d'un condensateur de largeur L = ${fmt(L)} cm, soumis à U = ${fmt(U)} V. Résultats à 2 chiffres significatifs ; garde les valeurs non arrondies dans ta calculatrice pour la suite.</p>`,
+    { titre: 'Étape par étape', enonce: `<p>Un électron (m<sub>e</sub> = 9,11 × 10<sup>−31</sup> kg) part sans vitesse initiale de l'armature − d'un condensateur de largeur L = ${don(L)} cm, soumis à U = ${don(U)} V. Résultats à 2 chiffres significatifs ; garde les valeurs non arrondies dans ta calculatrice pour la suite.</p>`,
       parties: [{ type: 'sci', q: 'Valeur du champ, E = U / L :', label: 'E =', valeur: E, cs: 2, unite: VM + CALC,
-        diag: x => (Math.abs(x / (U / L) - 1) < .05 ? 'Convertis L en mètres.' : 'E = U / L, avec L en mètres.'), solution: demo(`E = ${fr('U', 'L')} = ${fr(fmt(U), sci(L / 100, 2))} = ${c1(`${sci(E, 3)} ${VM}`)}`) },
+        diag: x => (Math.abs(x / (U / L) - 1) < .05 ? 'Convertis L en mètres.' : 'E = U / L, avec L en mètres.'), solution: demo(`E = ${fr('U', 'L')} = ${fr(don(U), sci(L / 100, 2))} = ${c1(`${sci(E, 3)} ${VM}`)}`) },
       { type: 'sci', q: 'Valeur de l\'accélération, a = eE / m<sub>e</sub> (seconde loi de Newton, poids négligé) :', label: 'a =', valeur: a, cs: 2, rel: relArr(a, ar), unite: MS2 + CALC,
         diag: x => (Math.abs(x / (E_CH * E) - 1) < .05 ? 'Tu as calculé la force : divise par la masse.' : 'a = e E / m<sub>e</sub>.'), solution: demo(`a = ${fr('eE', 'm<sub>e</sub>')} = ${fr(`1,60 × 10<sup>−19</sup> × ${sci(E, 3)}`, '9,11 × 10<sup>−31</sup>')} = ${sci(a, 3)} ${MS2} ≈ ${c1(`${sci(a, 2)} ${MS2}`)}`) },
       { type: 'sci', q: 'Date de sortie : x(t<sub>sortie</sub>) = L, avec x(t) = ½ a t² :', label: 't<sub>sortie</sub> =', valeur: ts, cs: 2, rel: relArr(ts, tr), unite: 's' + CALC,
@@ -138,8 +138,8 @@ function etape2(c) {
     ${exemple(`<p class="crs-calc">Proton à v = 1,0 × 10<sup>6</sup> ${MS} : U = ${fr('1,67 × 10<sup>−27</sup> × (1,0 × 10<sup>6</sup>)<sup>2</sup>', '2 × 1,60 × 10<sup>−19</sup>')} = <span class="c">5,2 × 10<sup>3</sup> V</span></p>`)}`);
   const v = hasard([2.0e6, 3.0e6, 5.0e5]), U = M_P * v * v / (2 * E_CH);
   c.aToi(carte, [
-    { titre: 'La tension', parties: [{ type: 'sci', q: `Quelle tension faut-il pour accélérer un proton, sans vitesse initiale, jusqu'à ${sci(v, 1)} ${MS} ? (2 chiffres significatifs)`, label: 'U =', valeur: U, cs: 2, unite: 'V' + CALC,
-      diag: x => (Math.abs(x / (2 * U) - 1) < .05 ? 'U = m v² / (2q) : divise aussi par 2.' : 'U = m<sub>p</sub> v<sup>2</sup> / (2e).'), solution: `<p>U = 1,67 × 10<sup>−27</sup> × (${sci(v, 1)})<sup>2</sup> / (2 × 1,60 × 10<sup>−19</sup>) = ${sci(U, 2)} V</p>` }] },
+    { titre: 'La tension', parties: [{ type: 'sci', q: `Quelle tension faut-il pour accélérer un proton, sans vitesse initiale, jusqu'à ${sci(v, 2)} ${MS} ? (2 chiffres significatifs)`, label: 'U =', valeur: U, cs: 2, unite: 'V' + CALC,
+      diag: x => (Math.abs(x / (2 * U) - 1) < .05 ? 'U = m v² / (2q) : divise aussi par 2.' : 'U = m<sub>p</sub> v<sup>2</sup> / (2e).'), solution: `<p>U = 1,67 × 10<sup>−27</sup> × (${sci(v, 2)})<sup>2</sup> / (2 × 1,60 × 10<sup>−19</sup>) = ${sci(U, 2)} V</p>` }] },
     { titre: 'Polarité', parties: [{ type: 'choix', q: 'Un électron est lâché sans vitesse près d\'une armature. Pour qu\'il soit accéléré vers l\'autre, cette armature de départ doit être :', colonne: false,
       options: [o('m', 'négative'), o('p', 'positive')], bonne: 'm', indice: 'L\'électron est attiré par l\'armature + : elle doit être en face.', solution: '<p>Départ près de l\'armature −, qui le repousse vers l\'armature +.</p>' }] },
   ]);

@@ -32,7 +32,7 @@
    3. Équation de la trajectoire (éliminer t)
    ============================================================ */
 const { exemple, hasard, melanger } = COURS;
-const { V, fmt, cs, sys, fr, col, MS, MS2, CALC, figTir, svg, fl, nom, txt, COUL, ENCRE, ENCRE2, ENCRE3, newton, integ, ci, figCI, etapeM } = CU;
+const { V, fmt, don, cs, sys, fr, col, MS, MS2, CALC, figTir, svg, fl, nom, txt, COUL, ENCRE, ENCRE2, ENCRE3, newton, integ, ci, figCI, etapeM } = CU;
 const o = (id, label) => ({ id, label });
 const t2 = 't<sup>2</sup>';
 const G = 9.81, rad = d => d * Math.PI / 180;
@@ -60,10 +60,10 @@ function etape1(c) {
       <p>Calculatrice en mode <b>degrés</b>.</p>`)}`);
   const v0 = hasard([8.0, 10, 12, 15, 20]), al = hasard([25, 30, 50, 60, 70]), vx = v0 * Math.cos(rad(al)), vy = v0 * Math.sin(rad(al));
   c.aToi(carte, [
-    { titre: 'Projeter', enonce: `<p>Un ballon est lancé à v<sub>0</sub> = ${fmt(v0)} ${MS}, avec un angle α = ${al}° au-dessus de l'horizontale.</p>`,
+    { titre: 'Projeter', enonce: `<p>Un ballon est lancé à v<sub>0</sub> = ${don(v0, 3)} ${MS}, avec un angle α = ${al},0° au-dessus de l'horizontale.</p>`,
       parties: [{ type: 'champs', ligne: true, q: 'Coordonnées de ' + V('v', '0') + ' (3 chiffres significatifs) :', champs: [{ label: 'v<sub>0x</sub> =', valeur: vx, rel: .01, unite: MS + CALC }, { label: 'v<sub>0y</sub> =', valeur: vy, rel: .01, unite: MS + CALC }],
         diag: v => (Math.abs(v[0] - vy) < .02 * vy && Math.abs(v[1] - vx) < .02 * vx ? 'Coordonnées échangées : sur l\'axe horizontal, côté adjacent à α, c\'est le cosinus.' : Math.abs(v[0] - v0 * Math.cos(al)) < .05 * v0 ? 'Ta calculatrice est en radians : passe-la en degrés.' : 'v<sub>0x</sub> = v<sub>0</sub> cos α et v<sub>0y</sub> = v<sub>0</sub> sin α.'),
-        solution: `<p>v<sub>0x</sub> = ${fmt(v0)} × cos ${al}° = ${cs(vx, 3)} ${MS} ; v<sub>0y</sub> = ${fmt(v0)} × sin ${al}° = ${cs(vy, 3)} ${MS}</p>` }] },
+        solution: `<p>v<sub>0x</sub> = ${don(v0, 3)} × cos ${al},0° = ${cs(vx, 3)} ${MS} ; v<sub>0y</sub> = ${don(v0, 3)} × sin ${al},0° = ${cs(vy, 3)} ${MS}</p>` }] },
     { titre: 'Cas particuliers', parties: [{ type: 'choix', q: 'Si α = 0° (lancer horizontal), que valent les coordonnées de ' + V('v', '0') + ' ?', colonne: false,
       options: [o('ok', col('v<sub>0</sub>', '0')), o('inv', col('0', 'v<sub>0</sub>')), o('z', col('0', '0'))], bonne: 'ok',
       indices: { inv: 'cos 0° = 1 et sin 0° = 0.', z: 'La balle est lancée : v<sub>0</sub> n\'est pas nulle.' }, solution: '<p>cos 0° = 1, sin 0° = 0 : on retrouve le lancer horizontal.</p>' }] },
@@ -92,10 +92,10 @@ function etape2(c) {
       options: melanger([o('ok', `y(t) = −${fr('1', '2')} g ${t2} + (v<sub>0</sub> sin α) t + h`), o('cos', `y(t) = −${fr('1', '2')} g ${t2} + (v<sub>0</sub> cos α) t + h`), o('h', `y(t) = −${fr('1', '2')} g ${t2} + (v<sub>0</sub> sin α) t`), o('g', `y(t) = −g ${t2} + (v<sub>0</sub> sin α) t + h`)]), bonne: 'ok',
       indices: { cos: 'Sur l\'axe vertical, la vitesse initiale est v<sub>0</sub> sin α.', h: 'Le lancer part de la hauteur h : y(0) = h.', g: 'Primitive de −g t : −½ g t².' },
       solution: '<p>y(t) = −½ g t² + (v<sub>0</sub> sin α) t + h.</p>' }] },
-    { titre: 'Avec les valeurs', enonce: `<p>v<sub>0</sub> = ${fmt(v0)} ${MS}, α = ${al}°, h = ${fmt(h)} m, g = 9,81 ${MS2}.</p>`,
+    { titre: 'Avec les valeurs', enonce: `<p>v<sub>0</sub> = ${don(v0)} ${MS}, α = ${al}°, h = ${don(h)} m, g = 9,81 ${MS2}.</p>`,
       parties: [{ type: 'champs', ligne: true, q: `Complète y(t) = a ${t2} + b t + c (3 chiffres significatifs) :`, champs: [{ label: 'a =', valeur: -G / 2, rel: .003 }, { label: 'b =', valeur: vy, rel: .01, unite: CALC }, { label: 'c =', valeur: h, tol: 1e-9, signe: false }],
         diag: v => (Math.abs(v[0] - G / 2) < .01 ? 'a est négatif : −½ g.' : Math.abs(v[1] - v0 * Math.cos(rad(al))) < .02 * v0 ? 'b = v<sub>0</sub> sin α (pas cos).' : 'a = −½ g ; b = v<sub>0</sub> sin α ; c = h.'),
-        solution: `<p>y(t) = −4,905 ${t2} + ${cs(vy, 3)} t${h ? ' + ' + fmt(h) : ''}</p>` }] },
+        solution: `<p>y(t) = −4,905 ${t2} + ${cs(vy, 3)} t${h ? ' + ' + don(h) : ''}</p>` }] },
   ]);
   return carte;
 }

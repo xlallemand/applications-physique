@@ -37,7 +37,7 @@
    3. Les courbes vₓ(t), v_y(t), x(t), y(t) commentées
    ============================================================ */
 const { exemple, hasard, melanger } = COURS;
-const { V, fmt, cs, sys, fr, rac, col, MS, MS2, CALC, figTir, courbes, COUL, newton, integ, ci, figCI, etapeM, trad, aide6 } = CU;
+const { V, fmt, don, cs, sys, fr, rac, col, MS, MS2, CALC, figTir, courbes, COUL, newton, integ, ci, figCI, etapeM, trad, aide6 } = CU;
 const o = (id, label) => ({ id, label });
 const t2 = 't<sup>2</sup>';
 const G = 9.81;
@@ -67,10 +67,10 @@ function etape1(c) {
       options: [o('ok', 'Elle reste égale à v<sub>0</sub> : aucune force horizontale.'), o('dim', 'Elle diminue, à cause du poids.'), o('z', 'Elle est nulle.')], bonne: 'ok',
       indices: { dim: 'Le poids est vertical : il ne modifie que v<sub>y</sub>.', z: 'v<sub>x</sub>(0) = v<sub>0</sub> et a<sub>x</sub> = 0.' },
       solution: '<p>a<sub>x</sub> = 0 donc v<sub>x</sub> est constante : v<sub>x</sub> = v<sub>0</sub>. Le mouvement horizontal est uniforme.</p>' }] },
-    { titre: 'Une position', enonce: `<p>Balle lancée horizontalement à v<sub>0</sub> = ${fmt(v0)} ${MS} depuis h = 2,0 m.</p>`,
-      parties: [{ type: 'champs', ligne: true, q: `Position à t = ${fmt(t)} s (2 chiffres significatifs) :`, champs: [{ label: 'x =', valeur: v0 * t, rel: .02, unite: 'm' }, { label: 'y =', valeur: 2 - G * t * t / 2, rel: .02, unite: 'm' + CALC }],
+    { titre: 'Une position', enonce: `<p>Balle lancée horizontalement à v<sub>0</sub> = ${don(v0)} ${MS} depuis h = 2,0 m.</p>`,
+      parties: [{ type: 'champs', ligne: true, q: `Position à t = ${don(t)} s (2 chiffres significatifs) :`, champs: [{ label: 'x =', valeur: v0 * t, rel: .02, unite: 'm' }, { label: 'y =', valeur: 2 - G * t * t / 2, rel: .02, unite: 'm' + CALC }],
         diag: v => (Math.abs(v[1] - (2 - G * t * t)) < .02 ? 'y(t) = −½ g t² + h : il manque le ½.' : 'x = v<sub>0</sub> t et y = −½ g t² + h.'),
-        solution: `<p>x = ${fmt(v0)} × ${fmt(t)} = ${cs(v0 * t, 2)} m ; y = −4,905 × ${fmt(t)}<sup>2</sup> + 2,0 = ${cs(2 - G * t * t / 2, 2)} m</p>` }] },
+        solution: `<p>x = ${don(v0)} × ${don(t)} = ${cs(v0 * t, 2)} m ; y = −4,905 × ${don(t)}<sup>2</sup> + 2,0 = ${cs(2 - G * t * t / 2, 2)} m</p>` }] },
   ]);
   return carte;
 }
@@ -92,12 +92,12 @@ function etape2(c) {
   c.aToi(carte, [
     { titre: 'Éliminer t', enonce: '<p class="er-consigne">Isole t dans x = v<sub>0</sub> t (glisse v<sub>0</sub> de l\'autre côté), puis « Vérifier l\'étape ».</p>',
       parties: [EQ.partie(EQ.exercice({ eq: 'x = v t', g: GE, cible: 't', valeurs: () => { const v = 1 + Math.random() * 20, t = Math.random() * 5 + .2; return { v, t, x: v * t }; } }), { solution: `<p>t = ${fr('x', 'v<sub>0</sub>')}</p>` })] },
-    { titre: 'La distance', enonce: `<p>Une bille est lancée horizontalement à v<sub>0</sub> = ${fmt(v0)} ${MS} depuis une hauteur h = ${fmt(h)} m.</p>`,
+    { titre: 'La distance', enonce: `<p>Une bille est lancée horizontalement à v<sub>0</sub> = ${don(v0)} ${MS} depuis une hauteur h = ${don(h)} m.</p>`,
       parties: [{ type: 'nombre', q: 'Durée de la chute (2 chiffres significatifs) :', label: 't<sub>chute</sub> =', valeur: tc, rel: .02, unite: 's' + CALC, signe: false,
         diag: v => (Math.abs(v - Math.sqrt(h / G)) < .02 * tc ? 'Repars de y(t<sub>chute</sub>) = 0 : −½ g t² + h = 0 donne t² = 2h / g.' : aide6('le point de chute', 'le sol est à y = 0, donc y(t<sub>chute</sub>) = 0')),
-        solution: `<p class="crs-calc">y(t<sub>chute</sub>) = 0 ⟺ t<sub>chute</sub> = ${rac(fr(`2 × ${fmt(h)}`, '9,81'))} = ${cs(tc, 2)} s</p>` },
+        solution: `<p class="crs-calc">y(t<sub>chute</sub>) = 0 ⟺ t<sub>chute</sub> = ${rac(fr(`2 × ${don(h)}`, '9,81'))} = ${cs(tc, 2)} s</p>` },
       { type: 'nombre', q: 'Distance d du point de chute (2 chiffres significatifs) :', label: 'd =', valeur: v0 * tc, rel: .02, unite: 'm' + CALC, signe: false,
-        diag: () => aide6('le point de chute', 'd est son abscisse, d = x(t<sub>chute</sub>) = v<sub>0</sub> t<sub>chute</sub>'), solution: `<p>d = x(t<sub>chute</sub>) = ${fmt(v0)} × ${cs(tc, 2)} = ${cs(v0 * tc, 2)} m</p>` }] },
+        diag: () => aide6('le point de chute', 'd est son abscisse, d = x(t<sub>chute</sub>) = v<sub>0</sub> t<sub>chute</sub>'), solution: `<p>d = x(t<sub>chute</sub>) = ${don(v0)} × ${cs(tc, 2)} = ${cs(v0 * tc, 2)} m</p>` }] },
   ]);
   return carte;
 }

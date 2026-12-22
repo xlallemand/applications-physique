@@ -248,7 +248,7 @@
       zone.querySelector('[data-v="U"]').textContent = fmt(st.U);
       zone.querySelector('[data-v="N"]').textContent = st.N;
       zone.querySelector('[data-v="L"]').textContent = fmt(st.L);
-      zone.querySelector('[data-v="fr"]').textContent = sim ? cs(st.fr * sim.f0 / 1e6, 3) : '';
+      zone.querySelector('[data-v="fr"]').innerHTML = sim ? cs(st.fr * sim.f0 / 1e6, 3) : '';
       $('regF').hidden = st.mode !== 'freq';
       zone.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === st.mode));
       zone.querySelectorAll('[data-part]').forEach(b => b.setAttribute('aria-pressed', b.dataset.part === st.part));

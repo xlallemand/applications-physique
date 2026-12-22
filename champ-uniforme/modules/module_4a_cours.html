@@ -33,7 +33,7 @@
    3. Qui est attiré par quelle armature ?
    ============================================================ */
 const { exemple, hasard, melanger } = COURS;
-const { V, fmt, cs, sci, fr, MS, VM, CALC, condo, E_CH } = CU;
+const { V, fmt, don, cs, sci, fr, MS, VM, CALC, condo, E_CH } = CU;
 const o = (id, label) => ({ id, label });
 
 /* ---------- 1. La force électrique ---------- */
@@ -72,9 +72,9 @@ function etape2(c) {
     ${exemple(`<p class="crs-calc">U = 600 V, L = 6,0 cm = 6,0 × 10<sup>−2</sup> m : E = ${fr('600', '6,0 × 10<sup>−2</sup>')} = <span class="c">1,0 × 10<sup>4</sup> ${VM}</span></p>`)}`);
   const U = hasard([200, 400, 1000, 1500]), L = hasard([2.0, 4.0, 5.0, 8.0]), E = U / (L / 100), haut = hasard(['+', '−']);
   c.aToi(carte, [
-    { titre: 'Valeur du champ', parties: [{ type: 'sci', q: `U = ${fmt(U)} V, armatures distantes de L = ${fmt(L)} cm. Valeur de E (2 chiffres significatifs) :`, label: 'E =', valeur: E, cs: 2, unite: VM + CALC,
-      diag: v => (Math.abs(v / (U / L) - 1) < .05 ? 'Convertis L en mètres : ' + fmt(L) + ' cm = ' + fmt(L / 100) + ' m.' : Math.abs(v / (U * L / 100) - 1) < .05 ? 'E = U / L : on divise.' : 'E = U / L, avec L en mètres.'),
-      solution: `<p>E = ${fmt(U)} / ${fmt(L / 100)} = ${sci(E, 2)} ${VM}</p>` }] },
+    { titre: 'Valeur du champ', parties: [{ type: 'sci', q: `U = ${don(U)} V, armatures distantes de L = ${don(L)} cm. Valeur de E (2 chiffres significatifs) :`, label: 'E =', valeur: E, cs: 2, unite: VM + CALC,
+      diag: v => (Math.abs(v / (U / L) - 1) < .05 ? 'Convertis L en mètres : ' + don(L) + ' cm = ' + don(L / 100) + ' m.' : Math.abs(v / (U * L / 100) - 1) < .05 ? 'E = U / L : on divise.' : 'E = U / L, avec L en mètres.'),
+      solution: `<p>E = ${don(U)} / ${don(L / 100)} = ${sci(E, 2)} ${VM}</p>` }] },
     { titre: 'Sens du champ', enonce: condo({ haut, E: false, U: false, aria: `Condensateur dont l'armature du haut est chargée ${haut === '+' ? 'positivement' : 'négativement'}` }),
       parties: [{ type: 'choix', q: `Comment est orienté ${V('E')} entre ces armatures ?`, colonne: false, melanger: false, options: [o('h', 'vers le haut'), o('b', 'vers le bas')], bonne: haut === '+' ? 'b' : 'h',
         indice: V('E') + ' va de l\'armature + vers l\'armature −.', solution: `<p>De l'armature + (${haut === '+' ? 'en haut' : 'en bas'}) vers l'armature − : ${haut === '+' ? 'vers le bas' : 'vers le haut'}.</p>` },

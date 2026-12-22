@@ -35,7 +35,7 @@
    Exemple du cours : v₀ = 5,0 m·s⁻¹, α = 40°, h = 2,0 m.
    ============================================================ */
 const { exemple, hasard } = COURS;
-const { V, fmt, cs, sys, fr, rac, MS, MS2, CALC, figTir, etapeM, trad, aide6, demo } = CU;
+const { V, fmt, don, cs, sys, fr, rac, MS, MS2, CALC, figTir, etapeM, trad, aide6, demo } = CU;
 const o = (id, label) => ({ id, label });
 const t2 = 't<sup>2</sup>';
 const G = 9.81, rad = d => d * Math.PI / 180;
@@ -58,15 +58,15 @@ function etape1(c) {
   const v0 = hasard([8.0, 10, 12]), al = hasard([30, 45, 60]), h = hasard([0, 1.0, 2.0]);
   const vy = v0 * Math.sin(rad(al)), ts = vy / G, ym = h + vy * vy / (2 * G);
   c.aToi(carte, [
-    { titre: 'Altitude maximale', enonce: `<p>v<sub>0</sub> = ${fmt(v0)} ${MS}, α = ${al}°, h = ${fmt(h)} m.</p>`,
+    { titre: 'Altitude maximale', enonce: `<p>v<sub>0</sub> = ${don(v0)} ${MS}, α = ${al}°, h = ${don(h)} m.</p>`,
       parties: [{ type: 'choix', q: 'Quelle équation traduit « la balle est au sommet » ?', colonne: false, options: [o('ok', 'v<sub>y</sub>(t<sub>S</sub>) = 0'), o('y', 'y(t<sub>S</sub>) = 0'), o('x', 'v<sub>x</sub>(t<sub>S</sub>) = 0')], bonne: 'ok',
         indices: { y: 'y = 0 : c\'est le sol sur le schéma.', x: 'v<sub>x</sub> = v<sub>0</sub> cos α ne s\'annule jamais.' }, indice: aide6('le sommet', 'la vitesse y est horizontale'),
         solution: '<p>Au sommet, la vitesse est horizontale : v<sub>y</sub>(t<sub>S</sub>) = 0.</p>' },
       { type: 'nombre', q: 'Date t<sub>S</sub> du sommet (3 chiffres significatifs) :', label: 't<sub>S</sub> =', valeur: ts, rel: .01, unite: 's' + CALC, signe: false,
-        diag: v => (Math.abs(v - v0 * Math.cos(rad(al)) / G) < .02 * ts ? 'C\'est v<sub>y</sub> qui s\'annule : v<sub>y</sub>(t) = −g t + v<sub>0</sub> sin α.' : 'Résous −g t<sub>S</sub> + v<sub>0</sub> sin α = 0.'), solution: `<p>−g t<sub>S</sub> + v<sub>0</sub> sin α = 0 ⟺ t<sub>S</sub> = ${fmt(v0)} × sin ${al}° / 9,81 = ${cs(ts, 3)} s</p>` },
+        diag: v => (Math.abs(v - v0 * Math.cos(rad(al)) / G) < .02 * ts ? 'C\'est v<sub>y</sub> qui s\'annule : v<sub>y</sub>(t) = −g t + v<sub>0</sub> sin α.' : 'Résous −g t<sub>S</sub> + v<sub>0</sub> sin α = 0.'), solution: `<p>−g t<sub>S</sub> + v<sub>0</sub> sin α = 0 ⟺ t<sub>S</sub> = ${don(v0)} × sin ${al}° / 9,81 = ${cs(ts, 3)} s</p>` },
       { type: 'nombre', q: 'Altitude maximale (2 chiffres significatifs) :', label: 'y<sub>max</sub> =', valeur: ym, rel: .02, unite: 'm' + CALC, signe: false,
         diag: v => (Math.abs(v - (ym - h)) < .02 * ym ? 'N\'oublie pas h dans y(t).' : 'L\'altitude du sommet est donnée par l\'équation de la position : y<sub>max</sub> = y(t<sub>S</sub>).'),
-        solution: `<p>y<sub>max</sub> = y(t<sub>S</sub>) = −4,905 × ${cs(ts, 3)}<sup>2</sup> + ${cs(vy, 3)} × ${cs(ts, 3)} + ${fmt(h)} = ${cs(ym, 2)} m</p>` }] },
+        solution: `<p>y<sub>max</sub> = y(t<sub>S</sub>) = −4,905 × ${cs(ts, 3)}<sup>2</sup> + ${cs(vy, 3)} × ${cs(ts, 3)} + ${don(h)} = ${cs(ym, 2)} m</p>` }] },
   ]);
   return carte;
 }
@@ -90,10 +90,10 @@ function etape2(c) {
   const v0 = hasard([6.0, 8.0, 10]), al = hasard([30, 45]), h = hasard([1.0, 2.0, 5.0]);
   const vx = v0 * Math.cos(rad(al)), vy = v0 * Math.sin(rad(al)), tc = (vy + Math.sqrt(vy * vy + 2 * G * h)) / G;
   c.aToi(carte, [
-    { titre: 'Durée et distance', enonce: `<p>v<sub>0</sub> = ${fmt(v0)} ${MS}, α = ${al}°, h = ${fmt(h)} m.</p>`,
+    { titre: 'Durée et distance', enonce: `<p>v<sub>0</sub> = ${don(v0)} ${MS}, α = ${al}°, h = ${don(h)} m.</p>`,
       parties: [{ type: 'nombre', q: 'Durée de la chute (3 chiffres significatifs) :', label: 't<sub>chute</sub> =', valeur: tc, rel: .01, unite: 's' + CALC, signe: false,
         diag: v => (Math.abs(v - 2 * vy / G) < .02 * tc ? 'Ce serait la durée pour revenir à l\'altitude de départ : C est sur le sol, à y = 0.' : Math.abs(v - Math.sqrt(2 * h / G)) < .02 ? 'La vitesse initiale verticale n\'est pas nulle : y(t) contient (v<sub>0</sub> sin α) t.' : aide6('le point de chute', 'y(t<sub>chute</sub>) = 0, équation du second degré dont on garde la racine positive')),
-        solution: `<p>y(t<sub>chute</sub>) = 0 : Δ = ${cs(vy, 3)}<sup>2</sup> + 2 × 9,81 × ${fmt(h)} = ${cs(vy * vy + 2 * G * h, 3)} ; t<sub>chute</sub> = (${cs(vy, 3)} + ${rac('Δ')}) / 9,81 = ${cs(tc, 3)} s</p>` },
+        solution: `<p>y(t<sub>chute</sub>) = 0 : Δ = ${cs(vy, 3)}<sup>2</sup> + 2 × 9,81 × ${don(h)} = ${cs(vy * vy + 2 * G * h, 3)} ; t<sub>chute</sub> = (${cs(vy, 3)} + ${rac('Δ')}) / 9,81 = ${cs(tc, 3)} s</p>` },
       { type: 'nombre', q: 'Distance du lancer (2 chiffres significatifs) :', label: 'd =', valeur: vx * tc, rel: .02, unite: 'm' + CALC, signe: false,
         diag: v => (Math.abs(v - v0 * tc) < .02 * v0 * tc ? 'd = x(t<sub>chute</sub>), avec x(t) = (v<sub>0</sub> cos α) t.' : aide6('le point de chute', 'd est son abscisse, d = x(t<sub>chute</sub>)')), solution: `<p>d = x(t<sub>chute</sub>) = ${cs(vx, 3)} × ${cs(tc, 3)} = ${cs(vx * tc, 2)} m</p>` }] },
   ]);

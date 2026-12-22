@@ -22,7 +22,7 @@
    traduction de la sortie, tension nécessaire, influence de L, nombre
    d'étages, polarité au bon moment, durée de traversée, applications.
    ============================================================ */
-const { o, fq, fmt, cs, sci, hasard, melanger, V, MS, MS2, VM, fr, rac, demo, arr, relArr, E_CH, M_P, M_E } = CU;
+const { o, fq, fmt, don, cs, sci, hasard, melanger, V, MS, MS2, VM, fr, rac, demo, arr, relArr, E_CH, M_P, M_E } = CU;
 const c1 = h => `<span class="c">${h}</span>`;
 const sciP = (q, label, valeur, unite, opts) => Object.assign({ type: 'sci', q, label, valeur, unite, cs: 2, rel: .03, calc: true }, opts);
 const PART = [['un proton', M_P, '1,67 × 10<sup>−27</sup>', 1], ['un électron', M_E, '9,11 × 10<sup>−31</sup>', -1]];
@@ -31,8 +31,8 @@ function vSortie() {
   const p = hasard(PART), U = hasard([200, 1000, 4.0e3]), L = hasard([2.0, 4.0, 5.0]), E = U / (L / 100), a = E_CH * E / p[1], t = Math.sqrt(2 * (L / 100) / a), v = a * t;
   // mêmes calculs avec les valeurs arrondies déjà écrites par l'élève : acceptés aussi
   const ar = arr(E_CH * arr(E) / p[1]), tr = arr(Math.sqrt(2 * (L / 100) / ar));
-  return { theme: 'Vitesse de sortie, étape par étape', enonce: `<p>${p[0][0].toUpperCase() + p[0].slice(1)} (m = ${p[2]} kg) part du repos sur une armature d'un condensateur de largeur L = ${fmt(L)} cm soumis à U = ${fmt(U)} V (E = U / L). On prend l'axe x de son mouvement, d'origine O au point de départ.</p>`,
-    parties: [sciP('a) Seconde loi de Newton, poids négligé : valeur de l\'accélération a = eE / m :', 'a =', a, MS2, { rel: relArr(a, ar), diag: x => (Math.abs(x / (E_CH * U / p[1]) - 1) < .05 ? 'E = U / L avec L en mètres.' : 'E = U / L, puis a = eE / m.'), solution: demo([`E = ${fr('U', 'L')} = ${fr(fmt(U), sci(L / 100, 2))} = ${sci(E, 3)} ${VM}`, `a = ${fr('eE', 'm')} = ${fr(`1,60 × 10<sup>−19</sup> × ${sci(E, 3)}`, p[2])} = ${sci(a, 3)} ${MS2} ≈ ${c1(`${sci(a, 2)} ${MS2}`)}`]) }),
+  return { theme: 'Vitesse de sortie, étape par étape', enonce: `<p>${p[0][0].toUpperCase() + p[0].slice(1)} (m = ${p[2]} kg) part du repos sur une armature d'un condensateur de largeur L = ${don(L)} cm soumis à U = ${don(U)} V (E = U / L). On prend l'axe x de son mouvement, d'origine O au point de départ.</p>`,
+    parties: [sciP('a) Seconde loi de Newton, poids négligé : valeur de l\'accélération a = eE / m :', 'a =', a, MS2, { rel: relArr(a, ar), diag: x => (Math.abs(x / (E_CH * U / p[1]) - 1) < .05 ? 'E = U / L avec L en mètres.' : 'E = U / L, puis a = eE / m.'), solution: demo([`E = ${fr('U', 'L')} = ${fr(don(U), sci(L / 100, 2))} = ${sci(E, 3)} ${VM}`, `a = ${fr('eE', 'm')} = ${fr(`1,60 × 10<sup>−19</sup> × ${sci(E, 3)}`, p[2])} = ${sci(a, 3)} ${MS2} ≈ ${c1(`${sci(a, 2)} ${MS2}`)}`]) }),
       sciP('b) La sortie se traduit par x(t<sub>sortie</sub>) = L, avec x(t) = ½ a t² : date de sortie :', 't<sub>sortie</sub> =', t, 's', { rel: relArr(t, tr), diag: x => (Math.abs(x / (t * t) - 1) < .05 ? 'Tu as calculé t² : prends la racine.' : '½ a t<sub>sortie</sub><sup>2</sup> = L donne t<sub>sortie</sub><sup>2</sup> = 2L / a.'), solution: demo([`½ a t<sub>sortie</sub><sup>2</sup> = L ⟺ t<sub>sortie</sub> = ${rac(fr('2L', 'a'))}`, `t<sub>sortie</sub> = ${rac(fr(`2 × ${sci(L / 100, 2)}`, sci(a, 3)))} = ${sci(t, 3)} s ≈ ${c1(`${sci(t, 2)} s`)}`]) }),
       sciP('c) Vitesse de sortie, v<sub>sortie</sub> = v<sub>x</sub>(t<sub>sortie</sub>) = a t<sub>sortie</sub> :', 'v =', v, MS, { rel: relArr(v, ar * tr), diag: () => 'v<sub>x</sub>(t) = a t : remplace t par t<sub>sortie</sub>.', solution: demo(`v<sub>sortie</sub> = a t<sub>sortie</sub> = ${sci(a, 3)} × ${sci(t, 3)} = ${c1(`${sci(v, 2)} ${MS}`)}`) })] };
 }
@@ -44,7 +44,7 @@ function traduction() {
 }
 function tension() {
   const p = hasard(PART), v = p[3] > 0 ? hasard([1.0e6, 4.0e6]) : hasard([1.0e7, 3.0e7]), U = p[1] * v * v / (2 * E_CH);
-  return { theme: 'Tension nécessaire', parties: [sciP(`Quelle tension faut-il pour accélérer ${p[0]} (m = ${p[2]} kg) du repos jusqu'à ${sci(v, 1)} ${MS} ?`, 'U =', U, 'V',
+  return { theme: 'Tension nécessaire', parties: [sciP(`Quelle tension faut-il pour accélérer ${p[0]} (m = ${p[2]} kg) du repos jusqu'à ${sci(v, 2)} ${MS} ?`, 'U =', U, 'V',
     { diag: x => (Math.abs(x / (2 * U) - 1) < .05 ? 'Il y a un 2 : v<sup>2</sup> = 2eU / m.' : 'La méthode donne v<sub>sortie</sub><sup>2</sup> = 2eU / m : isole U.'), solution: `<p>v<sup>2</sup> = 2eU / m ⟺ U = m v<sup>2</sup> / (2e) = ${sci(U, 2)} V</p>` })] };
 }
 function largeur() {
@@ -53,7 +53,7 @@ function largeur() {
 }
 function etages() {
   const U = hasard([1.0e4, 2.0e4, 5.0e4]), vise = hasard([5.0e6, 8.0e6, 1.0e7]), Utot = M_P * vise * vise / (2 * E_CH), n = Math.ceil(Utot / U);
-  return { theme: 'Nombre d\'étages', enonce: `<p>Accélérateur linéaire : chaque étage est soumis à U = ${fmt(U / 1000)} kV. Pour amener un proton, parti du repos, à ${sci(vise, 1)} ${MS}, il faudrait un seul condensateur de tension U<sub>tot</sub> = ${cs(Utot / 1000, 3)} kV.</p>`,
+  return { theme: 'Nombre d\'étages', enonce: `<p>Accélérateur linéaire : chaque étage est soumis à U = ${don(U / 1000)} kV. Pour amener un proton, parti du repos, à ${sci(vise, 2)} ${MS}, il faudrait un seul condensateur de tension U<sub>tot</sub> = ${cs(Utot / 1000, 3)} kV.</p>`,
     parties: [fq.nombre('Nombre minimal d\'étages (n étages de tension U accélèrent comme un seul condensateur de tension n U) :', 'n =', n, '', { tol: 1e-9, signe: false, calc: true, dec: 0,
       diag: x => (Math.abs(x - Utot / U) < 1 && x < n ? 'Avec ce nombre, la vitesse n\'est pas tout à fait atteinte : arrondis à l\'entier supérieur.' : 'n U ≥ U<sub>tot</sub>, donc n ≥ U<sub>tot</sub> / U, arrondi à l\'entier supérieur.'),
       solution: `<p>n ≥ U<sub>tot</sub> / U = ${cs(Utot / U, 3)}, donc n = ${n}.</p>` })] };
@@ -69,8 +69,8 @@ function polarite() {
 function duree() {
   const U = hasard([1.0e3, 5.0e3]), L = hasard([2.0, 5.0]), E = U / (L / 100), a = E_CH * E / M_P, t = Math.sqrt(2 * (L / 100) / a);
   const ar = arr(E_CH * arr(E) / M_P), tr = arr(Math.sqrt(2 * (L / 100) / ar));
-  return { theme: 'Durée de la traversée', enonce: `<p>Un proton part du repos dans un condensateur de largeur L = ${fmt(L)} cm soumis à U = ${fmt(U)} V (m<sub>p</sub> = 1,67 × 10<sup>−27</sup> kg).</p>`,
-    parties: [sciP('a) Accélération du proton :', 'a =', a, MS2, { rel: relArr(a, ar), diag: () => 'E = U / L (L en m), puis a = eE / m<sub>p</sub>.', solution: demo([`E = ${fr('U', 'L')} = ${fr(fmt(U), sci(L / 100, 2))} = ${sci(E, 3)} ${VM}`, `a = ${fr('eE', 'm<sub>p</sub>')} = ${fr(`1,60 × 10<sup>−19</sup> × ${sci(E, 3)}`, '1,67 × 10<sup>−27</sup>')} = ${sci(a, 3)} ${MS2} ≈ ${c1(`${sci(a, 2)} ${MS2}`)}`]) }),
+  return { theme: 'Durée de la traversée', enonce: `<p>Un proton part du repos dans un condensateur de largeur L = ${don(L)} cm soumis à U = ${don(U)} V (m<sub>p</sub> = 1,67 × 10<sup>−27</sup> kg).</p>`,
+    parties: [sciP('a) Accélération du proton :', 'a =', a, MS2, { rel: relArr(a, ar), diag: () => 'E = U / L (L en m), puis a = eE / m<sub>p</sub>.', solution: demo([`E = ${fr('U', 'L')} = ${fr(don(U), sci(L / 100, 2))} = ${sci(E, 3)} ${VM}`, `a = ${fr('eE', 'm<sub>p</sub>')} = ${fr(`1,60 × 10<sup>−19</sup> × ${sci(E, 3)}`, '1,67 × 10<sup>−27</sup>')} = ${sci(a, 3)} ${MS2} ≈ ${c1(`${sci(a, 2)} ${MS2}`)}`]) }),
       sciP('b) Durée de la traversée (la sortie se traduit par x(t) = ½ a t² = L) :', 't =', t, 's', { rel: relArr(t, tr), diag: () => '½ a t² = L donne t² = 2L / a, avec L en m.', solution: demo([`½ a t<sup>2</sup> = L ⟺ t = ${rac(fr('2L', 'a'))}`, `t = ${rac(fr(`2 × ${sci(L / 100, 2)}`, sci(a, 3)))} = ${sci(t, 3)} s ≈ ${c1(`${sci(t, 2)} s`)}`]) })] };
 }
 function application() {

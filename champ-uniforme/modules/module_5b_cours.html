@@ -34,7 +34,7 @@
       (tube cathodique), CERN, radiothérapie, analyse d'œuvres d'art
    ============================================================ */
 const { exemple, hasard } = COURS;
-const { V, fmt, cs, sci, fr, rac, MS, CALC, E_CH, M_P, M_E, svg, fl, nom, txt, COUL, ENCRE, ENCRE2, ENCRE3 } = CU;
+const { V, fmt, don, cs, sci, fr, rac, MS, CALC, E_CH, M_P, M_E, svg, fl, nom, txt, COUL, ENCRE, ENCRE2, ENCRE3 } = CU;
 const o = (id, label) => ({ id, label });
 
 // trois condensateurs C₁, C₂, C₃ côte à côte (grilles percées) ; etat 1 : particule dans C₁ ; etat 2 : dans C₂, polarité inversée
@@ -124,9 +124,9 @@ function etape1(c) {
       <p class="crs-calc">v = ${rac(fr('2 × 1,60 × 10<sup>−19</sup> × 1,0 × 10<sup>5</sup>', '1,67 × 10<sup>−27</sup>'))} = <span class="c">4,4 × 10<sup>6</sup> ${MS}</span></p>`)}`);
   const n = hasard([4, 6, 8]), U = hasard([5.0e3, 2.0e4]), v = Math.sqrt(2 * n * E_CH * U / M_P);
   c.aToi(carte, [
-    { titre: 'Après n étages', enonce: `<p>Un proton traverse ${n} étages de ${fmt(U / 1000)} kV chacun, en partant du repos.</p>`,
+    { titre: 'Après n étages', enonce: `<p>Un proton traverse ${n} étages de ${don(U / 1000)} kV chacun, en partant du repos.</p>`,
       parties: [{ type: 'nombre', q: 'Tension du condensateur unique qui donnerait la même vitesse :', label: 'U<sub>tot</sub> =', valeur: n * U / 1000, tol: 1e-9, unite: 'kV', signe: false,
-        diag: x => (Math.abs(x - U / 1000) < 1e-9 ? `Ça, c'est la tension d'un seul étage : il y en a ${n}.` : `Chaque étage compte : ${n} × ${fmt(U / 1000)} kV.`), solution: `<p>U<sub>tot</sub> = ${n} × ${fmt(U / 1000)} = ${fmt(n * U / 1000)} kV</p>` },
+        diag: x => (Math.abs(x - U / 1000) < 1e-9 ? `Ça, c'est la tension d'un seul étage : il y en a ${n}.` : `Chaque étage compte : ${n} × ${don(U / 1000)} kV.`), solution: `<p>U<sub>tot</sub> = ${n} × ${don(U / 1000)} = ${fmt(n * U / 1000)} kV</p>` },
       { type: 'sci', q: 'Vitesse finale (2 chiffres significatifs) :', label: 'v =', valeur: v, cs: 2, unite: MS + CALC,
         diag: x => (Math.abs(x / (v / Math.sqrt(n)) - 1) < .05 ? 'Ça, c\'est la vitesse après un seul étage : prends U<sub>tot</sub>.' : 'Comme pour un seul condensateur de tension U<sub>tot</sub> : v<sup>2</sup> = 2 e U<sub>tot</sub> / m<sub>p</sub>.'),
         solution: `<p>v = ${rac(`2 × 1,60 × 10<sup>−19</sup> × ${sci(n * U, 1)} / 1,67 × 10<sup>−27</sup>`)} = ${sci(v, 2)} ${MS}</p>` }] },
