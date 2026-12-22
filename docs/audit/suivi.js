@@ -187,7 +187,8 @@ window.SUIVI = {
    "dossier": "electrolyse",
    "titre": "Électrolyse",
    "groupe": "Terminale spécialité",
-   "etape": "a-auditer"
+   "etape": "audit-en-cours",
+   "prefixe": "EL"
   },
   {
    "dossier": "lewis",
