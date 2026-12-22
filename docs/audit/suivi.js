@@ -227,7 +227,9 @@ window.SUIVI = {
    "dossier": "titrage-conductimetrique",
    "titre": "Titrage conductimétrique",
    "groupe": "Terminale spécialité",
-   "etape": "a-auditer"
+   "etape": "choix",
+   "prefixe": "TC",
+   "note": "3 propositions"
   },
   {
    "dossier": "bilan-forces",
