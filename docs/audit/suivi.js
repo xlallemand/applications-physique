@@ -275,7 +275,9 @@ window.SUIVI = {
    "dossier": "montage-electrique",
    "titre": "Réaliser un montage électrique",
    "groupe": "Terminale spécialité",
-   "etape": "a-auditer"
+   "etape": "choix",
+   "prefixe": "ME",
+   "note": "3 propositions"
   },
   {
    "dossier": "diagramme-segre",
