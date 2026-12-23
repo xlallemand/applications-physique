@@ -579,7 +579,9 @@ window.SUIVI = {
    "dossier": "forces-vitesse",
    "titre": "Somme des forces et variation de la vitesse",
    "groupe": "Autres applications",
-   "etape": "a-auditer"
+   "etape": "choix",
+   "prefixe": "FV",
+   "note": "4 propositions"
   },
   {
    "dossier": "fractions-college",
