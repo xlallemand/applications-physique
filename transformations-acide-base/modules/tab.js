@@ -209,7 +209,7 @@
       if (api.fini()) return;
       const v = lire(ch.input.value);
       if (isNaN(v)) { secouer(d); api.message('Écris un nombre (avec une virgule si besoin).'); return; }
-      if (juste(v)) { ch.desactiver(true); bVal.fermer(); api.reussi(); return; }
+      if (juste(v) || bienArrondi(ch.input.value, p.valeur, p, affichage(p))) { ch.desactiver(true); bVal.fermer(); api.reussi(); return; }
       api.erreur((p.diag && p.diag(v)) || p.indice || 'Vérifie ton calcul.');
       secouer(d);
     }
@@ -217,6 +217,20 @@
     return {
       montrer() { ch.input.value = affichage(p); ch.desactiver(true); bVal.fermer(); },
     };
+  }
+
+  /* Arrondi correct : la saisie s est la valeur attendue arrondie au même rang qu'elle, avec au moins
+     2 chiffres significatifs (3 si la question les demande), ou la réponse telle qu'on l'affiche.
+     Elle est alors juste, même si l'arrondi l'éloigne de plus de p.rel de la valeur exacte
+     (sauf calcul exact : p.rel < 1 %). */
+  function bienArrondi(s, valeur, p, affichee) {
+    if (p.tol != null || p.rel == null && affichee != null || p.rel < .01) return false;
+    const v = lire(s);
+    if (isNaN(v)) return false;
+    if (affichee != null && v === lire(affichee)) return true;
+    const t = String(s).replace(/[^\d.,]/g, '').replace(',', '.'), d = (t.split('.')[1] || '').length;
+    const chiffres = t.replace('.', '').replace(/^0+/, '').length;
+    return chiffres >= (/(3|trois) chiffres/.test(p.q || '') ? 3 : 2) && Math.abs(v - valeur) <= .5 * Math.pow(10, -d) * (1 + 1e-6);
   }
 
   // Réponse affichée dans le champ (« Afficher la réponse ») : arrondie comme la réponse attendue
@@ -274,7 +288,7 @@
         api.message((r.err === 'mantisse' ? 'Écris le nombre devant la puissance de 10.' : 'Écris l\'exposant de la puissance de 10 (un nombre entier, avec le bouton ± s\'il est négatif).') + calc);
         return;
       }
-      if (proche(r.v, p.valeur, p.rel == null ? .03 : p.rel)) { s.desactiver(true); bVal.fermer(); api.reussi(); return; }
+      if (proche(r.v, p.valeur, p.rel == null ? .03 : p.rel) || bienArrondi(s.a.input.value, p.valeur / Math.pow(10, lire(s.n.input.value)), p)) { s.desactiver(true); bVal.fermer(); api.reussi(); return; }
       api.erreur((p.diag && p.diag(r.v)) || p.indice || 'Vérifie ton calcul.');
       secouer(d);
     }
@@ -318,7 +332,7 @@
         if (x.col.trouver === 'c') {
           const r = x.saisie.valeur();
           if (r.err) { vide = true; return; }
-          v = r.v; ok = proche(v, x.col.c, .03);
+          v = r.v; ok = proche(v, x.col.c, .03) || bienArrondi(x.saisie.a.input.value, x.col.c / Math.pow(10, lire(x.saisie.n.input.value)), {});
           if (!ok) faux.push({ k, d: diagC(v, x.col.c, x.col.ph) });
         } else {
           v = lire(x.saisie.input.value);
