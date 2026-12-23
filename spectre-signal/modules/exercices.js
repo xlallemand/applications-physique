@@ -110,7 +110,7 @@
       choix('b) Quels sont les rangs des raies (fondamental compris) ?', [o('ok', '1, 3, 5, 7, 9, 11 et 13'), o('pos', '1, 2, 3, 4, 5, 6 et 7'), o('f', '100, 300, 500, 700, 900, 1 100 et 1 300')], 'ok',
         calc(`n = ${fr('f<sub>n</sub>', 'f<sub>1</sub>')} : ${fr('300', '100')} = 3, ${fr('500', '100')} = 5… ${fr('1 300', '100')} = 13`) + '<p>Le rang 1 est le fondamental ; les harmoniques ont les rangs 3, 5, 7, 9, 11 et 13. Seuls les rangs impairs sont présents.</p>',
         { indices: { pos: 'Le rang n\'est pas la position de la raie : n = f<sub>n</sub> / f<sub>1</sub>. Calcule 300 / 100.', f: 'Ce sont les fréquences. Le rang est n = f<sub>n</sub> / f<sub>1</sub>.' } }),
-      gabarit('c) On souhaite transmettre le fondamental et les harmoniques jusqu'au rang 7. Quel intervalle de fréquences choisit-on ?', ['[', { v: 100, tol: 5 }, 'Hz ;', { v: 700, tol: 5 }, 'Hz ]'],
+      gabarit('c) On souhaite transmettre le fondamental et les harmoniques jusqu\'au rang 7. Quel intervalle de fréquences choisit-on ?', ['[', { v: 100, tol: 5 }, 'Hz ;', { v: 700, tol: 5 }, 'Hz ]'],
         calc(`Rang 1 : ${fn(1)} = 100 Hz ; rang 7 : ${fn(7)} = 7 × 100 = 700 Hz. Il faut transmettre ${c('[100 Hz ; 700 Hz]')}`),
         { diag: v => (proche(v[1], 800) ? 'La borne haute est la fréquence du rang 7 : 7 × 100 Hz.' : proche(v[0], 0) ? 'La borne basse est la fréquence du rang 1.' : 'De f<sub>1</sub> à f<sub>7</sub> = 7 × f<sub>1</sub>.') }),
       nombre('Quelle est la largeur de cet intervalle ?', 'Δf =', 600, 'Hz', calc(`Δf = 700 − 100 = ${c('600 Hz')}`),
