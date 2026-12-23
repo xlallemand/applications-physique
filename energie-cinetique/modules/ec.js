@@ -1233,7 +1233,7 @@
         { nom: 'Retrouver la vitesse', slug: 'vitesse', cours: 'module_3c_cours', noms: { cours: 'Cours : retrouver la vitesse' } },
         { nom: 'Si la vitesse double', slug: 'double', cours: 'module_3d_cours', noms: { cours: 'Cours : si la vitesse double' } },
         { nom: 'Énergie cinétique', questions: 'module_3_questions' }] },
-    { n: 4, titre: 'Théorème de l\'énergie cinétique', desc: 'ΔE<sub>c</sub> = Σ W, méthode avec schéma : chute, lancé vers le haut, freinage, distance d\'arrêt, démarrage', fiche: 'fiche_4',
+    { n: 4, titre: 'Théorème de l\'énergie cinétique', desc: 'ΔE<sub>c</sub> = Σ W, méthode avec schéma : chute, lancé vers le haut, freinage, distance de freinage, démarrage', fiche: 'fiche_4',
       // l'énoncé puis cinq utilisations (sous-modules de cours), une seule série de questions et la fiche
       sousModules: true,
       parties: [
@@ -1241,7 +1241,7 @@
         { nom: 'Chute', slug: 'chute', cours: 'module_4b_cours', noms: { cours: 'Utilisation : chute' } },
         { nom: 'Lancé vers le haut', slug: 'lancer', cours: 'module_4c_cours', noms: { cours: 'Utilisation : lancé vers le haut' } },
         { nom: 'Freinage', slug: 'freinage', cours: 'module_4d_cours', noms: { cours: 'Utilisation : freinage' } },
-        { nom: 'Distance d\'arrêt', slug: 'arret', cours: 'module_4e_cours', noms: { cours: 'Utilisation : distance d\'arrêt' } },
+        { nom: 'Distance de freinage', slug: 'arret', cours: 'module_4e_cours', noms: { cours: 'Utilisation : distance de freinage' } },
         { nom: 'Démarrage', slug: 'demarrage', cours: 'module_4f_cours', noms: { cours: 'Utilisation : démarrage' } },
         { nom: 'Théorème de l\'énergie cinétique', questions: 'module_4_questions' }] },
     { n: 5, titre: 'Exercices', desc: 'Exercices 18 et 19 p. 98, puis exercices 1 à 4 (monte-charge, mouton de battage, avion, patineuse), guidés pas à pas', exercices: 'module_5', exNom: 'Exercices 18, 19 et 1 à 4', nbEx: 6 },

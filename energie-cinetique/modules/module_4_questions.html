@@ -19,7 +19,7 @@
 /* ============================================================
    10 questions tirées au hasard, une série pour tout le module 4 :
    énoncé du théorème (1), chute (2), lancé vers le haut (2), freinage (2),
-   distance d'arrêt (1), démarrage (1), angle de chaque force ou théorème
+   distance de freinage (1), démarrage (1), angle de chaque force ou théorème
    écrit pour la situation (1). Valeurs aléatoires, choisies pour des
    calculs propres (g = 10 m·s⁻² ou 9,81 m·s⁻²).
    Corrections : la méthode du cours (EC.resolution) : énergies cinétiques
@@ -127,12 +127,12 @@ function qForce(avecEq) {
   return { theme: 'Force de freinage', enonce: `<p>Une voiture de ${fmt(m)} kg roule à ${kmh} km/h. Elle freine et s'arrête sur ${d} m. Les frottements sont supposés constants.</p>`,
     figure: z => { z.innerHTML = schemaMvt(FREIN, { m: fmt(m) + ' kg', vA: kmh + ' km/h', vB: '0', d: d + ' m', f: '?' }); }, parties: ps };
 }
-/* ---------- Distance d'arrêt ---------- */
+/* ---------- Distance de freinage ---------- */
 function qDistance() {
   const m = hasard([800, 1000, 1200]), kmh = hasard([36, 54, 72, 90, 108]), f = hasard([5000, 6000, 8000, 9000, 10000]), v = kmh / 3.6, ec = .5 * m * v * v, AB = ec / f;
-  return { theme: 'Distance d\'arrêt', enonce: `<p>Une voiture de ${fmt(m)} kg roule à ${kmh} km/h et freine jusqu'à l'arrêt. La force de frottement vaut f = ${sci(f, 2)} N.</p>`,
+  return { theme: 'Distance de freinage', enonce: `<p>Une voiture de ${fmt(m)} kg roule à ${kmh} km/h et freine jusqu'à l'arrêt. La force de frottement vaut f = ${sci(f, 2)} N.</p>`,
     figure: z => { z.innerHTML = schemaMvt(FREIN, { m: fmt(m) + ' kg', vA: kmh + ' km/h', vB: '0', d: '?', f: sci(f, 2) + ' N' }); },
-    parties: [fq.nombre('Calcule la distance d\'arrêt AB (3 chiffres significatifs).', 'AB =', AB, 'm', { signe: false, rel: .01, affiche: fmt(r3(AB)),
+    parties: [fq.nombre('Calcule la distance de freinage AB (3 chiffres significatifs).', 'AB =', AB, 'm', { signe: false, rel: .01, affiche: fmt(r3(AB)),
       diag: x => (proche(x, .5 * m * kmh * kmh / f, .02) ? 'Convertis la vitesse en m/s (÷ 3,6).' : proche(x, 2 * AB, .02) ? 'N\'oublie pas le ½.' : proche(x, -AB, .02) ? 'Une distance est positive.' : 'AB = ½ m v<sub>A</sub>² / f.'),
       solution: resolution({
         ecA: ['> En A :', `${vA} = ${fr(kmh, '3,6')} = ${fmt(v)} m/s`, `${ECA} = ½ m ${v2(vA)}`, `= ½ × ${fmt(m)} × ${fmt(v)}<sup>2</sup>`, `= ${sci(ec, 3)} J`],
@@ -178,7 +178,7 @@ const ANGLES = [
   },
 ];
 
-// tirage : énoncé 1, chute 2, lancé 2, freinage 2, distance d'arrêt 1, démarrage 1, angles ou théorème 1
+// tirage : énoncé 1, chute 2, lancé 2, freinage 2, distance de freinage 1, démarrage 1, angles ou théorème 1
 function tirage() {
   return [hasard(ENONCE)(), qChute(10, true), hasard([() => qChute(9.81, false), qChuteLancee])(), qHauteur(true), qHauteur(false),
     qForce(true), qForce(false), qDistance(), qDemarrage(), hasard(ANGLES)()];
@@ -187,7 +187,7 @@ function tirage() {
 EC.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 4 · QUESTIONS', titre: 'Théorème de l\'énergie cinétique',
-  intro: '<p class="er-contexte">10 questions tirées au hasard : énoncé du théorème, chute, lancé vers le haut, freinage, distance d\'arrêt, démarrage, angles et théorème. Calculatrice à portée de main.</p>',
+  intro: '<p class="er-contexte">10 questions tirées au hasard : énoncé du théorème, chute, lancé vers le haut, freinage, distance de freinage, démarrage, angles et théorème. Calculatrice à portée de main.</p>',
   questions: tirage,
   revoir: { href: 'module_4a_cours.html', label: 'Revoir le cours' },
   suite: { href: 'module_5.html', label: 'Module 5 : exercices →' },

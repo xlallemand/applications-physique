@@ -51,7 +51,7 @@ const travauxFrein = AB => [[`${W('P')} = 0`, `> car ${nomV('P')} ⊥ au déplac
 const FREIN = { sens: 'droite', objet: 'voiture', forces: ['P', 'RN', 'f'] };
 function etape1(c_) {
   const carte = c_.carte('1. La force de freinage (exemple 3)');
-  c_.ajouter(carte, exemple(`<p>Une voiture de masse m = 900 kg, qui roule à v = 50 km/h, freine pour s'arrêter. La distance d'arrêt est de 10 m. Calculer la valeur de la force de frottement pendant le freinage (supposée constante).</p>
+  c_.ajouter(carte, exemple(`<p>Une voiture de masse m = 900 kg, qui roule à v = 50 km/h, freine pour s'arrêter. La distance de freinage est de 10 m. Calculer la valeur de la force de frottement pendant le freinage (supposée constante).</p>
       ${resolution({
         schema: schemaMvt(Object.assign({ angles: true }, FREIN), { m: '900 kg', vA: '50 km/h', vB: '0 m/s', d: '10 m', f: '?' }),
         ecA: ['> En A :', `${vA} = ${fr('50', '3,6')} = 13,9 m/s`, `${ECA} = ½ m ${v2(vA)}`, `= ½ × 900 × (${fr('50', '3,6')})<sup>2</sup>`, '= 8,68 × 10<sup>4</sup> J'],
@@ -88,7 +88,7 @@ function aRetenir(c_) {
   c_.ajouter(carte, `<div class="cle"><p>Sur une route horizontale, ${nomV('P')} et ${nomV('RN')} sont ⊥ au déplacement : leurs travaux sont <b>nuls</b>. Les frottements (α = 180°) : ${W('f')} = −f × AB.</p></div>
     <div class="cle"><p>Freinage jusqu'à l'arrêt (${ECB} = 0) : 0 − ${ECA} = −f × AB, donc f = ${fr(ECA, 'AB')}.</p></div>
     <div class="cle"><p>Vitesses en <b>m/s</b> (÷ 3,6) avant de calculer l'énergie cinétique.</p></div>
-    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_4e_cours.html">Utilisation : distance d'arrêt →</a>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_4e_cours.html">Utilisation : distance de freinage →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_4.html#freinage">Fiche récapitulative</a></div>`);
   return carte;
 }
