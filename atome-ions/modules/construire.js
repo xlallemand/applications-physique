@@ -28,7 +28,8 @@
       titre: 'Construire un atome',
       infos: `<div class="at-sim-cases" data-a="cases"></div>
         <div class="at-sim-bloc-config"><p class="at-sim-lab">Configuration électronique</p><p class="at-config" data-a="config"></p></div>
-        <p class="at-compte" data-a="compte"></p>`,
+        <p class="at-compte" data-a="compte"></p>
+        <p class="at-aussi">Le dessin n'est pas à l'échelle : l'atome est environ 100 000 fois plus grand que son noyau.</p>`,
       onglets: [
         { id: 'element', nom: 'Élément', html: '<div data-a="choix" data-bande></div>', tel: true },
         { id: 'electrons', nom: 'Électrons', html: `
