@@ -692,6 +692,8 @@
   const BORNES_DOM = { gamma: 'λ < 10<sup>−11</sup> m', X: '10<sup>−11</sup> m à 10<sup>−8</sup> m', UV: '10 nm à 400 nm', visible: '400 nm à 800 nm',
     IR: '800 nm à 1 mm', micro: '1 mm à 30 cm', radio: 'λ > 30 cm' };
 
+  // « domaine du visible », « des infrarouges » ; et le domaine avec ses bornes, en phrase
+  const DU_DOM = { gamma: 'des rayons γ', X: 'des rayons X', UV: 'des ultraviolets', visible: 'du visible', IR: 'des infrarouges', micro: 'des micro-ondes', radio: 'des ondes radio' };
   // partie de question : domaine d'une onde de longueur d'onde l (en m), écrite « texte »
   function partieDomaine(l, texte, q) {
     const d = domaine(l);
@@ -699,7 +701,7 @@
       indices: { radio: d.id === 'micro' ? 'Les micro-ondes vont de 1 mm à 30 cm : c\'est le domaine précis de cette onde.' : 'Les ondes radio ont des longueurs d\'onde supérieures à 30 cm.',
         micro: 'Les micro-ondes ont des longueurs d\'onde de 1 mm à 30 cm.' },
       indice: 'Écris λ en mètres (avec une puissance de 10), puis compare aux bornes des domaines.',
-      solution: `<p>λ = ${texte} : domaine ${d.id === 'visible' ? 'du <b>visible</b>' : `des <b>${d.nom}</b>`} (${BORNES_DOM[d.id]}).</p>` };
+      solution: `<p>λ = ${texte} : domaine <b>${DU_DOM[d.id]}</b> (${BORNES_DOM[d.id]}).</p>` };
   }
 
   // couleur d'une radiation visible (λ en nm), en attribut SVG (comme VEC.C), reprise du chapitre 10
@@ -861,7 +863,7 @@
     return {
       type: 'perso', cible,                  // cible : log10 λ (utile pour vérifier l'application)
       q: o.q || `Place sur l'échelle une onde de ${o.donnee === 'f' ? 'fréquence' : 'longueur d\'onde'} <b>${o.donnee === 'f' ? 'f' : 'λ'} = ${o.texte}</b>, puis valide.`,
-      solution: o.solution || `<p>${o.donnee === 'f' ? `On lit f = ${o.texte} sur l'axe du bas (ou on calcule λ = c / f = ${txtL(l, 2)}).` : `On lit λ = ${o.texte} sur l'axe du haut.`} Cette onde est dans le domaine des <b>${dom.nom}</b>.</p>`,
+      solution: o.solution || `<p>${o.donnee === 'f' ? `On lit f = ${o.texte} sur l'axe du bas (ou on calcule λ = c / f = ${txtL(l, 2)}).` : `On lit λ = ${o.texte} sur l'axe du haut.`} Cette onde est dans le domaine <b>${DU_DOM[dom.id]}</b>.</p>`,
       monter(zone, api) {
         const ech = monterEchelle(zone, { lg: cible > -4.5 ? -9 : 1, lecture: false });
         ech.surChange(() => api.effacer());
