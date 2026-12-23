@@ -135,11 +135,11 @@ function mystere() {
 // 10. prévoir les bandes d'une molécule
 function prevoir() {
   const [nom, smi, ph, bonnes] = hasard([
-    ['éthanol', 'CCO', 'liquide', { ohl: 'p', ohg: 'a', oha: 'a', co: 'a' }],
-    ['éthanol', 'CCO', 'gazeux', { ohl: 'a', ohg: 'p', oha: 'a', co: 'a' }],
-    ['acide éthanoïque', 'CC(=O)O', 'liquide', { ohl: 'a', ohg: 'a', oha: 'p', co: 'p' }],
-    ['butanone', 'CCC(=O)C', 'liquide', { ohl: 'a', ohg: 'a', oha: 'a', co: 'p' }],
-    ['3-hydroxybutanal', 'CC(O)CC=O', 'liquide', { ohl: 'p', ohg: 'a', oha: 'a', co: 'p' }]]);
+    ['de l\'éthanol', 'CCO', 'liquide', { ohl: 'p', ohg: 'a', oha: 'a', co: 'a' }],
+    ['de l\'éthanol', 'CCO', 'gazeux', { ohl: 'a', ohg: 'p', oha: 'a', co: 'a' }],
+    ['de l\'acide éthanoïque', 'CC(=O)O', 'liquide', { ohl: 'a', ohg: 'a', oha: 'p', co: 'p' }],
+    ['de la butanone', 'CCC(=O)C', 'liquide', { ohl: 'a', ohg: 'a', oha: 'a', co: 'p' }],
+    ['du 3-hydroxybutanal', 'CC(O)CC=O', 'liquide', { ohl: 'p', ohg: 'a', oha: 'a', co: 'p' }]]);
   const L = [
     ['ohg', 'Bande fine vers 3 600 – 3 650 cm<sup>−1</sup> (O–H libre)'],
     ['ohl', 'Bande large et forte vers 3 200 – 3 400 cm<sup>−1</sup> (O–H lié)'],
@@ -151,7 +151,7 @@ function prevoir() {
     oha: { p: 'Cette molécule n\'a pas de groupe carboxyle COOH.', a: 'Le groupe carboxyle COOH donne une bande O–H très large qui descend jusqu\'à 2 500 cm<sup>−1</sup>.' },
     co: { p: 'Cette molécule n\'a pas de liaison C=O.', a: 'Cherche la double liaison C=O dans la molécule.' },
   };
-  return { theme: 'Prévoir un spectre', enonce: `<p>On enregistre le spectre IR du ${nom} ${ph}.</p>`, figure: z => { z.innerHTML = `<div class="ap-molc ap-molc-seul">${mol(smi, nom)}</div>`; },
+  return { theme: 'Prévoir un spectre', enonce: `<p>On enregistre le spectre IR ${nom} ${ph}.</p>`, figure: z => { z.innerHTML = `<div class="ap-molc ap-molc-seul">${mol(smi, nom.replace(/^(du |de la |de l')/, ''))}</div>`; },
     parties: [{ type: 'grille', q: 'Pour chaque bande, indique si elle sera présente ou absente.', options: [{ id: 'p', label: 'Présente' }, { id: 'a', label: 'Absente' }],
       lignes: L.map(([id, label]) => ({ id, label, bonne: bonnes[id], indices: ind[id] })),
       solution: `<p>${L.filter(([id]) => bonnes[id] === 'p').map(l => l[1]).join(' ; ')}. Et toujours des bandes C–H vers 2 900 – 3 100 cm<sup>−1</sup>.</p>` }] };
