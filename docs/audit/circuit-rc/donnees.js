@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "circuit-rc",
  "titre": "Audit : circuit RC",
  "date": "22/12/2026, branche TSpe",
- "resume": "<p>Cours complet et rigoureux (lois, équation différentielle par deux méthodes, τ, ln), simulateur utile avec de vrais défis. À corriger d'abord : quatre questions qui refusent la réponse que la correction affiche, le schéma du simulateur illisible sur téléphone et la bonne réponse toujours en premier dans les exercices.</p><p><b>10 propositions</b> (RCC-01 à RCC-10). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>10 modifications réalisées</b>. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : 19 pages sans erreur à 390 et 1280 px, 17 exercices et 3 parties du sujet de bac ouverts, repris et terminés à 390 px, réponses affichées acceptées, aucun choix en double, typographie. Non testé : téléphone réel, Safari sur iPhone.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture du texte affiché par les 10 cours, les 3 séries, les 18 exercices (sujet de bac compris) et les 3 fiches, réponses et corrections comprises.",
   "19 pages ouvertes à 1280 px et 390 px : aucune erreur JavaScript, aucun débordement de la page.",
@@ -23,11 +23,12 @@ window.AUDIT = {
    "prop": "Accepter tout arrondi correct à 2 chiffres significatifs en plus de la tolérance actuelle, dans la fonction commune des trois séries.",
    "ou": "module_1_questions.html, module_2_questions.html, module_3_questions.html",
    "page": "modules/module_3_questions.html",
-   "commit": "",
+   "commit": "abde830",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Tout arrondi correct à 2 chiffres significatifs au moins est accepté, dans les séries et les exercices."
   },
   {
    "id": "RCC-02",
@@ -39,11 +40,12 @@ window.AUDIT = {
    "prop": "Une version téléphone du schéma, qui occupe toute la largeur, avec des lettres à 12 px au moins et une zone de toucher de 44 px sur K.",
    "ou": "modules/simulateur.js",
    "page": "modules/module_3_simulation.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "72fedb2",
+   "avant": "captures/02.jpg",
+   "apres": "captures/02-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Téléphone tenu droit : schéma sur toute la largeur, lettres à 13 px, zone de toucher de K de 57 × 48 px. La page s'allonge d'environ 90 px."
   },
   {
    "id": "RCC-03",
@@ -55,11 +57,12 @@ window.AUDIT = {
    "prop": "Mélanger les choix à chaque ouverture, comme les séries le permettent déjà.",
    "ou": "modules/exercices.js, cours",
    "page": "modules/module_4.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "fc87cc1",
+   "avant": "captures/03.jpg",
+   "apres": "captures/03-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Choix mélangés à chaque ouverture dans les exercices et les cours, sauf oui / non, schémas nommés et sens de flèches."
   },
   {
    "id": "RCC-04",
@@ -71,11 +74,12 @@ window.AUDIT = {
    "prop": "Une phrase par mauvais choix. Exemple : « C'est l'équation de la charge : pendant la décharge, il n'y a pas de générateur dans la maille. »",
    "ou": "modules/exercices.js",
    "page": "modules/module_4.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "9262825",
+   "avant": "captures/04.jpg",
+   "apres": "captures/04-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Une explication écrite pour chaque mauvais choix, étapes de l'exercice 16 comprises."
   },
   {
    "id": "RCC-05",
@@ -87,11 +91,12 @@ window.AUDIT = {
    "prop": "Garder les questions déjà faites dans le navigateur, proposer « Reprendre à la question n », et permettre d'ouvrir directement la partie 1, 2 ou 3 du sujet.",
    "ou": "modules/module_4.html",
    "page": "modules/module_4.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "089d4c3",
+   "avant": "captures/05.jpg",
+   "apres": "captures/05-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Un exercice commencé reprend à la question où l'on s'est arrêté. « L'airbag » s'ouvre partie par partie, avec un score et une reprise pour chacune."
   },
   {
    "id": "RCC-06",
@@ -103,11 +108,12 @@ window.AUDIT = {
    "prop": "Un court paragraphe au cours 2a (nuage et sol, câble coaxial, membrane d'une cellule) et une question « condensateur ou pas ? » dans la série 2.",
    "ou": "modules/module_2a_cours.html, module_2_questions.html",
    "page": "modules/module_2a_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "9050c3f",
+   "avant": "captures/06.jpg",
+   "apres": "captures/06-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Encadré « Comportement capacitif » au cours 2a (nuage et sol, câble coaxial, cellule) et question « Condensateur ou pas ? » dans la série 2, qui passe à 11 questions."
   },
   {
    "id": "RCC-07",
@@ -119,11 +125,12 @@ window.AUDIT = {
    "prop": "Écrire « schéma a » et « schéma b » au-dessus des figures ; ajouter la courbe commentée à l'exercice 14.",
    "ou": "modules/exercices.js",
    "page": "modules/module_4.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "228bbb7",
+   "avant": "captures/07.jpg",
+   "apres": "captures/07-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« Schéma a » et « Schéma b » écrits au-dessus des figures de l'exercice 8 ; correction de l'exercice 14 commentée (u<sub>C</sub> à t = 0, à τ et à 5τ) avec la courbe."
   },
   {
    "id": "RCC-08",
@@ -135,11 +142,12 @@ window.AUDIT = {
    "prop": "Données à 2 chiffres (6,0 V ; 0,10 A), résultats à 2 chiffres (0,030 A ; 4,0 V), et 1,39 × 10<sup>−2</sup> C dans le calcul intermédiaire.",
    "ou": "cours 1 et 2a, série 1, exercices.js",
    "page": "modules/module_1_cours.html",
-   "commit": "",
+   "commit": "ca23e57",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Données et résultats à 2 chiffres significatifs dans les cours 1 et 2a et la série 1 ; 1,39 × 10<sup>−2</sup> C dans le calcul de l'exercice 4."
   },
   {
    "id": "RCC-09",
@@ -151,11 +159,12 @@ window.AUDIT = {
    "prop": "Supprimer les deux notes ; écrire « Aux bornes du générateur ».",
    "ou": "exercices.js, module_1_questions.html",
    "page": "modules/module_4.html",
-   "commit": "",
+   "commit": "c61d154",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Les deux notes de travail sont retirées ; « Aux bornes du générateur », « de la résistance », « du condensateur »."
   },
   {
    "id": "RCC-10",
@@ -167,11 +176,13 @@ window.AUDIT = {
    "prop": "Lancer la correction automatique puis revérifier les pages affichées.",
    "ou": "module_3e_cours.html, simulateur.js, module_4.html",
    "page": "modules/module_3e_cours.html",
-   "commit": "",
+   "commit": "5ed5b78",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Espaces insécables ajoutées partout ; 0 manque sur les pages affichées."
   }
- ]
+ ],
+ "phase": "resultat"
 };

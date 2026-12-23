@@ -125,10 +125,10 @@ window.SUIVI = {
    "dossier": "circuit-rc",
    "titre": "Circuit RC",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "RCC",
-   "note": "Premier tour : 10 validées, 0 à modifier, 0 refusées",
-   "depart": "3a014a6"
+   "depart": "3a014a6",
+   "note": "10 modifications"
   },
   {
    "dossier": "cinetique-chimique",
