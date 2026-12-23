@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "piles-accumulateurs",
  "titre": "Audit : piles et accumulateurs",
  "date": "23/12/2026, branche TSpe",
- "resume": "<p>Chapitre court et clair, calculs justes, trois méthodes bien présentées pour l'énergie massique. Peu à corriger : quelques affichages de nombres et l'ordre des choix.</p><p><b>7 propositions</b> (PA-01 à PA-07). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>7 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>Ce dossier avait été appliqué avec les autres chapitres, mais son rapport manquait.</p>",
  "verifie": [
   "Lecture du texte affiché par les 4 cours, les 4 séries, les 5 exercices et les 4 fiches, réponses et corrections comprises.",
   "Séries tirées 60 fois (600 questions par série) : la réponse affichée par la correction est toujours acceptée.",
@@ -21,11 +21,12 @@ window.AUDIT = {
    "prop": "Écrire 24 ; 45,8 h ; 29,4 et 34,5 Wh/kg.",
    "ou": "pa2.js (affichage), module_2_cours.html, exercices.js",
    "page": "modules/module_4_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "582b996",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Nombres de cellules entiers et trois chiffres significatifs dans les réponses affichées (24 ; 45,8 h ; 29,4 et 34,5 Wh/kg)."
   },
   {
    "id": "PA-02",
@@ -37,11 +38,12 @@ window.AUDIT = {
    "prop": "Accepter 7 avec ce commentaire.",
    "ou": "modules/exercices.js, exercice 7",
    "page": "modules/module_5.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "f17a6dc",
+   "avant": "captures/02.jpg",
+   "apres": "captures/02-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "7 Wh est accepté à l'exercice 7, comme dans la correction."
   },
   {
    "id": "PA-03",
@@ -53,11 +55,12 @@ window.AUDIT = {
    "prop": "« D'après le tableau du cours, quelle technologie… ? », et préciser dans la correction que le Li-ion se généralise.",
    "ou": "module_1_questions.html, tableau du cours 1",
    "page": "modules/module_1_questions.html",
-   "commit": "",
+   "commit": "af6134d",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "La question sur les véhicules hybrides et le Li-ion est posée d'après le tableau."
   },
   {
    "id": "PA-04",
@@ -69,11 +72,12 @@ window.AUDIT = {
    "prop": "Mélanger les choix.",
    "ou": "modules/exercices.js, module_4_questions.html",
    "page": "modules/module_5.html",
-   "commit": "",
+   "commit": "6a37e83",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Les choix sont mélangés à chaque ouverture, dans les exercices et la série 4."
   },
   {
    "id": "PA-05",
@@ -85,11 +89,12 @@ window.AUDIT = {
    "prop": "Garder les questions déjà faites dans le navigateur et proposer « Reprendre à la question n », comme dans « Mouvement dans un champ uniforme ».",
    "ou": "modules/module_5.html, moteur de questions",
    "page": "modules/module_5.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "f3d1462",
+   "avant": "captures/05.jpg",
+   "apres": "captures/05-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Les exercices reprennent là où l'élève s'est arrêté."
   },
   {
    "id": "PA-06",
@@ -101,11 +106,12 @@ window.AUDIT = {
    "prop": "Sur téléphone, mettre la colonne « Utilisation » en texte sous le tableau : les nombres tiennent alors à l'écran.",
    "ou": "module_1_cours.html, fiche_1.html",
    "page": "modules/module_1_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "51eb655",
+   "avant": "captures/06.jpg",
+   "apres": "captures/06-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Le tableau des technologies tient en entier sur téléphone, les utilisations sont écrites dessous."
   },
   {
    "id": "PA-07",
@@ -117,11 +123,13 @@ window.AUDIT = {
    "prop": "Correction automatique avec l'outil du dépôt, puis nouveau contrôle des pages affichées.",
    "ou": "pa2.js, pages des modules",
    "page": "modules/module_1_cours.html",
-   "commit": "",
+   "commit": "81e15af",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Espaces insécables corrigées."
   }
- ]
+ ],
+ "phase": "resultat"
 };

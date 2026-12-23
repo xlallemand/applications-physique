@@ -395,10 +395,10 @@ window.SUIVI = {
    "dossier": "piles-accumulateurs",
    "titre": "Chapitre 2 : Piles et accumulateurs",
    "groupe": "Terminale STI2D",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "PA",
-   "note": "Premier tour : 7 validées, 0 à modifier, 0 refusées",
-   "depart": "929a1ba"
+   "depart": "929a1ba",
+   "note": "7 modifications"
   },
   {
    "dossier": "puissance-active",
