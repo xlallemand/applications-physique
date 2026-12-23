@@ -455,3 +455,8 @@ sub, sup { font-size: .7em; line-height: 0; }
   .el-num { display: inline-grid; }
   .el-pose .el-dessin .el-t { font-size: 17px; }
 }
+
+/* ---------- exercice repris en route : questions déjà faites, repliées ---------- */
+.ph-faites { background: var(--paper); border-radius: 14px; padding: 10px 14px; margin-bottom: 14px; }
+.ph-faites summary { cursor: pointer; font-weight: 700; color: var(--ink-2); min-height: 28px; }
+.ph-faites[open] summary { margin-bottom: 8px; }
