@@ -329,7 +329,7 @@
     // sans décimale : séparateur des milliers (1 200 µs)
     const fmt = L.dec ? v => OS.fmt(v, L.dec) : v => OS.fmt(Math.round(v));
     const src = L.type === 'Y' ? `<span class="osc-src osc-src-${e.source + 1}">CH${e.source + 1}</span>` : '';
-    return `${src}<span>CurA = <b>${fmt(L.va)} ${L.u}</b></span><span>CurB = <b>${fmt(L.vb)} ${L.u}</b></span><span class="osc-delta">${L.type === 'X' ? 'ΔX' : 'ΔY'} = <b>${fmt(L.delta)} ${L.u}</b></span>`;
+    return `${src}<span>CurA = <b>${fmt(L.va)} ${L.u}</b></span><span>CurB = <b>${fmt(L.vb)} ${L.u}</b></span><span class="osc-delta">${L.type === 'X' ? 'ΔX' : 'ΔY'} = <b>${fmt(L.delta)} ${L.u}</b></span>`;
   }
 
   /* ============================================================
@@ -590,15 +590,15 @@
     champs.className = 'osc-champs';
     champs.innerHTML = `<div data-a="pCompte">
         ${champ('car', 'Nombre de carreaux de n périodes :', 'carreaux')}
-        ${champ('n', 'Nombre de périodes : n =', 'périodes', true)}
+        ${champ('n', 'Nombre de périodes : n =', 'périodes', true)}
         <div class="er-actions"><button type="button" class="btn-primary" data-a="vCompte">Vérifier</button></div></div>
       <div data-a="pT" hidden>
         <p class="osc-rappel" data-a="rappel"></p>
-        ${champ('T', 'T = (nombre de carreaux × base de temps) / n =', '', false, true)}
+        ${champ('T', 'T = (nombre de carreaux × base de temps) / n =', '', false, true)}
         <div class="er-actions"><button type="button" class="btn-primary" data-a="vT">Vérifier</button></div></div>
       <div data-a="pCur" hidden>
-        ${champ('nc', 'Nombre de périodes entre les curseurs A et B : n =', 'périodes', true)}
-        ${champ('Tc', 'T = ΔX / n =', '', false, true)}
+        ${champ('nc', 'Nombre de périodes entre les curseurs A et B : n =', 'périodes', true)}
+        ${champ('Tc', 'T = ΔX / n =', '', false, true)}
         <div class="er-actions"><button type="button" class="btn-primary" data-a="vCur">Vérifier</button></div></div>
       <div data-a="msg" aria-live="polite"></div>`;
     zC.appendChild(champs);
@@ -641,12 +641,12 @@
       if (avecCarreaux && (p(v, c / n) || p(v, c))) d.push('Tu as donné des carreaux, pas une durée : multiplie le nombre de carreaux par la base de temps (Time).');
       if (avecCarreaux && (p(v, c * sv / n) || p(v, c * sv))) d.push('Tu as utilisé la sensibilité verticale (CH1, en V/carreau) : pour une durée, on utilise la base de temps (Time).');
       const duree = avecCarreaux ? c * b : c;
-      if (n > 1 && p(v, duree)) d.push(`Tu as la durée de ${n} périodes : divise par n = ${n}.`);
+      if (n > 1 && p(v, duree)) d.push(`Tu as la durée de ${n} périodes : divise par n = ${n}.`);
       if (n > 1 && p(v, duree * n)) d.push('Il faut diviser par n, pas multiplier.');
       if (u() === 'µs' && p(v, duree / n / 1000)) d.push('La base de temps est en µs : écris T en µs.');
       if (!d.length && avecCarreaux && (p(v, c / b / n) || p(v, c / b))) d.push('On multiplie le nombre de carreaux par la base de temps, on ne divise pas.');
-      if (d.length > 1) return ['T = (nombre de carreaux × base de temps) / n : vérifie les points suivants.', ...d.map(x => '<br>· ' + x)];
-      return [d[0] || (avecCarreaux ? 'T = (nombre de carreaux × base de temps) / n, avec la base de temps lue après « Time ».' : 'T = ΔX / n, avec ΔX lu sous l\'écran.')];
+      if (d.length > 1) return ['T = (nombre de carreaux × base de temps) / n : vérifie les points suivants.', ...d.map(x => '<br>· ' + x)];
+      return [d[0] || (avecCarreaux ? 'T = (nombre de carreaux × base de temps) / n, avec la base de temps lue après « Time ».' : 'T = ΔX / n, avec ΔX lu sous l\'écran.')];
     }
     // une période entière ne tient pas sur l'écran : base de temps à augmenter
     const tropLong = () => {
@@ -713,7 +713,7 @@
       marque('T', ok);
       if (!ok) { erreur(diagT(v, c, n, true)); return; }
       inp('T').disabled = true; refs.vT.disabled = true;
-      msg(`<p class="ph-ok">✓ T = (${fmt(c)} × ${fmt(bU())}) / ${n} = ${fmt(+T.toPrecision(3))} ${u()}</p>`);
+      msg(`<p class="ph-ok">✓ T = (${fmt(c)} × ${fmt(bU())}) / ${n} = ${fmt(+T.toPrecision(3))} ${u()}</p>`);
       finir(n, T, 'carreaux');
     }
     /* ----- Avec les curseurs : n et T = ΔX / n ----- */
@@ -743,7 +743,7 @@
       ['nc', 'Tc'].forEach(x => { inp(x).disabled = true; });
       refs.vCur.disabled = true;
       ecran.activerBase(false);
-      msg(`<p class="ph-ok">✓ T = ${fmt(dX, dec)} / ${k} ${OS.egal(T)} ${OS.court(T)} ${u()}</p>${conseil(k)}`);
+      msg(`<p class="ph-ok">✓ T = ${fmt(dX, dec)} / ${k} ${OS.egal(T)} ${OS.court(T)} ${u()}</p>${conseil(k)}`);
       finir(k, v, 'curseurs');
     }
     refs.vCompte.onclick = verifierCompte;

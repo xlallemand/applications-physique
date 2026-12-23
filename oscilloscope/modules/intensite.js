@@ -81,11 +81,11 @@
       const D = tirer(), Imax = D.A / D.R * 1000;          // mA
       const etapes = [
         `Appuie sur <b>Cursor</b>, règle <b>Mode${NB}: Manuel</b> (1<sup>er</sup> bouton), puis appuie sur <b>Type</b> (2<sup>e</sup> bouton) pour passer en <b>Y</b>${NB}: curseurs verticaux, pour mesurer une tension.`,
-        `Place les curseurs A et B au <b>maximum</b> et au <b>minimum</b> de u<sub>R</sub>. Lis <b>ΔY</b>, puis calcule <b>U<sub>max</sub> = ΔY / 2</b>.`,
-        `Calcule l'intensité maximale <b>I<sub>max</sub> = U<sub>max</sub> / R</b>, avec R = ${ohm(D.R)}${NB}: U<sub>max</sub> en V et R en Ω donnent I<sub>max</sub> en A. Puis convertis-la en mA.`,
+        `Place les curseurs A et B au <b>maximum</b> et au <b>minimum</b> de u<sub>R</sub>. Lis <b>ΔY</b>, puis calcule <b>U<sub>max</sub> = ΔY / 2</b>.`,
+        `Calcule l'intensité maximale <b>I<sub>max</sub> = U<sub>max</sub> / R</b>, avec R = ${ohm(D.R)}${NB}: U<sub>max</sub> en V et R en Ω donnent I<sub>max</sub> en A. Puis convertis-la en mA.`,
       ];
       corps.innerHTML = `<div class="os-manip os-manip-osc">
-          <div class="os-manip-fig"><p class="os-fig-t">La voie 1 affiche la tension u<sub>R</sub> aux bornes de la résistance <b>R = ${ohm(D.R)}</b>. Mesure l'intensité maximale I<sub>max</sub> du courant.</p>
+          <div class="os-manip-fig"><p class="os-fig-t">La voie 1 affiche la tension u<sub>R</sub> aux bornes de la résistance <b>R = ${ohm(D.R)}</b>. Mesure l'intensité maximale I<sub>max</sub> du courant.</p>
             <p class="osc-aide">Appuie sur <b>Cursor</b>, règle le menu avec les boutons à droite de l'écran, choisis <b>CurA</b> et/ou <b>CurB</b>, puis tourne le <b>bouton de réglage</b> (ou appuie sur sa moitié gauche ou droite).</p><div data-a="ecran"></div></div>
           <div class="os-manip-panneau">
             <ol class="os-deroule">${etapes.map((t, k) => `<li><span>${t}</span><div class="os-li-zone" data-z="${k}"></div></li>`).join('')}</ol>
@@ -114,7 +114,7 @@
 
       const parties = [null, [
         {
-          type: 'nombre', label: 'ΔY =', unite: 'V',
+          type: 'nombre', label: 'ΔY =', unite: 'V',
           verifier(v) {
             const m = ecran.mesure(), E = ecran.extremes(0);
             if (!m.actifs || m.type !== 'Y') return { format: `Affiche d'abord les curseurs de tension${NB}: appuie sur <b>Cursor</b>, règle <b>Mode${NB}: Manuel</b> et <b>Type${NB}: Y</b>.` };
@@ -127,50 +127,50 @@
             if (proche(v, Math.abs(L.va), 0.01) || proche(v, Math.abs(L.vb), 0.01)) return { diag: 'Tu as lu la valeur d\'un curseur. ΔY est l\'écart entre les deux curseurs.' };
             return { diag: 'Lis ΔY sous l\'écran.' };
           },
-          solution: () => `ΔY = <b>${lu(ecran.lecture().delta)}${NB}V</b>`,
+          solution: () => `ΔY = <b>${lu(ecran.lecture().delta)}${NB}V</b>`,
           remplir(ins) { const E = ecran.extremes(0); ecran.ouvrirCurseurs('Y', 0); ecran.poser(E.max, E.min); ins[0].value = lu(ecran.lecture().delta).replace(/\s/g, ''); },
         },
         {
-          type: 'nombre', label: 'U<sub>max</sub> = ΔY / 2 =', unite: 'V',
+          type: 'nombre', label: 'U<sub>max</sub> = ΔY / 2 =', unite: 'V',
           verifier(v) {
             const dY = ecran.lecture().delta;
             if (proche(v, dY / 2, 0.01) || proche(v, D.A, 0.025)) { Umes = v; return { ok: true }; }
             if (proche(v, dY, 0.01)) return { diag: `ΔY va du minimum au maximum${NB}: c'est deux fois U<sub>max</sub>. Divise ΔY par 2.` };
             if (proche(v, 2 * dY, 0.01)) return { diag: 'Divise ΔY par 2, ne le multiplie pas.' };
-            return { diag: 'U<sub>max</sub> = ΔY / 2.' };
+            return { diag: 'U<sub>max</sub> = ΔY / 2.' };
           },
-          solution: () => `U<sub>max</sub> = ${lu(ecran.lecture().delta)} / 2 ${OS.egal(ecran.lecture().delta / 2)} <b>${OS.court(ecran.lecture().delta / 2)}${NB}V</b>`,
+          solution: () => `U<sub>max</sub> = ${lu(ecran.lecture().delta)} / 2 ${OS.egal(ecran.lecture().delta / 2)} <b>${OS.court(ecran.lecture().delta / 2)}${NB}V</b>`,
           remplir(ins) { Umes = +(ecran.lecture().delta / 2).toPrecision(3); ins[0].value = fmt(Umes); },
         },
       ], [
         {
-          type: 'nombre', sci: true, label: 'I<sub>max</sub> = U<sub>max</sub> / R =', unite: 'A', calc: true,
+          type: 'nombre', sci: true, label: 'I<sub>max</sub> = U<sub>max</sub> / R =', unite: 'A', calc: true,
           aide: `Écris le nombre, puis l'exposant de 10 (laisse 0 si tu écris un nombre décimal comme 0,002).`,
           verifier(v) {
             const U = Umes || D.A, I = U / D.R;
             if (proche(v, I, 0.02) || proche(v, Imax / 1000, 0.02)) { Ia = v; return { ok: true }; }
             if (proche(v, I * 1000, 0.02)) return { diag: `C'est la valeur en mA. Avec U<sub>max</sub> en V et R en Ω, la loi d'Ohm donne I<sub>max</sub> en <b>ampères</b>${NB}: écris-la en A (la conversion vient ensuite).` };
-            if (proche(v, U * D.R, 0.02) || proche(v, U * D.R * 1000, 0.02) || proche(v, U * D.R / 1000, 0.02)) return { diag: `i = u<sub>R</sub> / R${NB}: on divise la tension par R, on ne multiplie pas.` };
-            if (proche(v, 2 * I, 0.02) || proche(v, 2 * I * 1000, 0.02)) return { diag: `Tu as divisé ΔY par R. Divise U<sub>max</sub> (= ΔY / 2) par R.` };
-            if (proche(v, D.R / U, 0.02) || proche(v, D.R / U / 1000, 0.02)) return { diag: `I<sub>max</sub> = U<sub>max</sub> / R${NB}: c'est la tension divisée par la résistance.` };
-            return { diag: `I<sub>max</sub> = U<sub>max</sub> / R, avec U<sub>max</sub> en V et R en Ω${NB}: le résultat est en A.` };
+            if (proche(v, U * D.R, 0.02) || proche(v, U * D.R * 1000, 0.02) || proche(v, U * D.R / 1000, 0.02)) return { diag: `i = u<sub>R</sub> / R${NB}: on divise la tension par R, on ne multiplie pas.` };
+            if (proche(v, 2 * I, 0.02) || proche(v, 2 * I * 1000, 0.02)) return { diag: `Tu as divisé ΔY par R. Divise U<sub>max</sub> (= ΔY / 2) par R.` };
+            if (proche(v, D.R / U, 0.02) || proche(v, D.R / U / 1000, 0.02)) return { diag: `I<sub>max</sub> = U<sub>max</sub> / R${NB}: c'est la tension divisée par la résistance.` };
+            return { diag: `I<sub>max</sub> = U<sub>max</sub> / R, avec U<sub>max</sub> en V et R en Ω${NB}: le résultat est en A.` };
           },
-          solution: () => { const U = Umes || D.A, I = U / D.R; return `I<sub>max</sub> = ${fmt(U)} / ${fmt(D.R)} ${OS.egal(I)} <b>${OS.sciCourt(I)}${NB}A</b> (${OS.court(I)}${NB}A)`; },
+          solution: () => { const U = Umes || D.A, I = U / D.R; return `I<sub>max</sub> = ${fmt(U)} / ${fmt(D.R)} ${OS.egal(I)} <b>${OS.sciCourt(I)}${NB}A</b> (${OS.court(I)}${NB}A)`; },
           remplir(ins) { Ia = (Umes || D.A) / D.R; remplirSci(ins, Ia); },
         },
         {
           type: 'nombre', sci: true, q: 'Convertis I<sub>max</sub> en milliampères.',
-          label: () => `I<sub>max</sub> = ${OS.sciCourt(Ia)}${NB}A =`, unite: 'mA',
+          label: () => `I<sub>max</sub> = ${OS.sciCourt(Ia)}${NB}A =`, unite: 'mA',
           lien: OS.revois(['conversions']),
           verifier(v) {
             const I = Ia * 1000;
             if (proche(v, I, 0.012) || proche(v, Imax, 0.012)) return { ok: true };
-            if (proche(v, Ia / 1000, 0.02)) return { diag: `1${NB}mA = 10<sup>−3</sup>${NB}A${NB}: une intensité en mA s'écrit avec un nombre plus grand qu'en A.` };
-            if (proche(v, Ia, 0.02)) return { diag: 'Tu as recopié la valeur en A : convertis-la en mA (1 mA = 10<sup>−3</sup> A).' };
-            if (proche(v, Ia * 1e6, 0.02)) return { diag: `1${NB}mA = 10<sup>−3</sup>${NB}A (10<sup>−6</sup>${NB}A, c'est 1${NB}µA).` };
-            return { diag: `1${NB}mA = 10<sup>−3</sup>${NB}A${NB}: multiplie la valeur en A par 10<sup>3</sup>.` };
+            if (proche(v, Ia / 1000, 0.02)) return { diag: `1${NB}mA = 10<sup>−3</sup>${NB}A${NB}: une intensité en mA s'écrit avec un nombre plus grand qu'en A.` };
+            if (proche(v, Ia, 0.02)) return { diag: 'Tu as recopié la valeur en A : convertis-la en mA (1 mA = 10<sup>−3</sup> A).' };
+            if (proche(v, Ia * 1e6, 0.02)) return { diag: `1${NB}mA = 10<sup>−3</sup>${NB}A (10<sup>−6</sup>${NB}A, c'est 1${NB}µA).` };
+            return { diag: `1${NB}mA = 10<sup>−3</sup>${NB}A${NB}: multiplie la valeur en A par 10<sup>3</sup>.` };
           },
-          solution: () => `I<sub>max</sub> = ${OS.sciCourt(Ia)}${NB}A = <b>${OS.court(Ia * 1000)}${NB}mA</b>`,
+          solution: () => `I<sub>max</sub> = ${OS.sciCourt(Ia)}${NB}A = <b>${OS.court(Ia * 1000)}${NB}mA</b>`,
           remplir(ins) { ins[0].value = OS.court(Ia * 1000).replace(/\s/g, ''); ins[1].value = '0'; },
         },
       ]];
@@ -183,7 +183,7 @@
       }
       function terminer() {
         ecran.verrouiller();
-        OS.finDefi($('fin'), `L'oscilloscope mesure la tension u<sub>R</sub> aux bornes de R${NB}; l'intensité lui est proportionnelle${NB}: <b>i = u<sub>R</sub> / R</b>. Avec les curseurs au minimum et au maximum, U<sub>max</sub> = ΔY / 2, puis <b>I<sub>max</sub> = U<sub>max</sub> / R</b>.`,
+        OS.finDefi($('fin'), `L'oscilloscope mesure la tension u<sub>R</sub> aux bornes de R${NB}; l'intensité lui est proportionnelle${NB}: <b>i = u<sub>R</sub> / R</b>. Avec les curseurs au minimum et au maximum, U<sub>max</sub> = ΔY / 2, puis <b>I<sub>max</sub> = U<sub>max</sub> / R</b>.`,
           { fiche: 'fiche_4.html' }, () => afficher());
       }
     }

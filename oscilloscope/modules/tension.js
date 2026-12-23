@@ -89,9 +89,9 @@
         `Deux signaux centrés sur 0${NB}V${NB}: un sur la ${VOIE(0)}, un sur la ${VOIE(1)}, chacun avec sa sensibilité verticale. Mesure la tension maximale U<sub>max</sub> de chacun en comptant les carreaux.`,
         `Touche l'écran (ou fais glisser ton doigt ou la souris)${NB}: un trait horizontal en pointillés t'aide à repérer les niveaux.`,
         [`Signal jaune (voie 1)${NB}: compte les carreaux entre le <b>0${NB}V</b> (repère 1 ▸, ici l'axe central) et le <b>maximum</b> du signal.`,
-         'Calcule <b>U<sub>max</sub> = nombre de carreaux × sensibilité verticale de CH1</b>.',
+         'Calcule <b>U<sub>max</sub> = nombre de carreaux × sensibilité verticale de CH1</b>.',
          `Signal bleu (voie 2)${NB}: compte les carreaux entre le 0${NB}V (repère 2 ▸) et le <b>maximum</b> du signal.`,
-         'Calcule <b>U<sub>max</sub> = nombre de carreaux × sensibilité verticale de CH2</b>.']);
+         'Calcule <b>U<sub>max</sub> = nombre de carreaux × sensibilité verticale de CH2</b>.']);
       const ecran = OSC.monter($('ecran'), { voies: voies(D), baseTemps: BASE, trait: 'h' });
       const n = [D.n1, D.n2], s = [D.s1, D.s2], A = [D.A1, D.A2];
 
@@ -115,7 +115,7 @@
       });
       // U_max = nombre de carreaux × sensibilité de la voie k
       const calculer = k => ({
-        type: 'nombre', label: `U<sub>max</sub> =`, unite: 'V',
+        type: 'nombre', label: `U<sub>max</sub> =`, unite: 'V',
         verifier(v) {
           const U = A[k];
           if (proche(v, U, 0.01)) return { ok: true };
@@ -123,11 +123,11 @@
           if (s[k] !== 1 && proche(v, n[k], 0.01)) return { diag: `Tu as donné des carreaux. Multiplie par la sensibilité verticale de CH${k + 1} (tension d'un carreau).` };
           if (proche(v, n[k] / s[k], 0.01)) return { diag: 'On multiplie le nombre de carreaux par la sensibilité, on ne divise pas.' };
           if (proche(v, 2 * U, 0.01)) return { diag: `C'est la tension du minimum au maximum. U<sub>max</sub> se mesure depuis le 0${NB}V.` };
-          if (s[k] < 1 && proche(v, U * 1000, 0.01)) return { diag: `La sensibilité de CH${k + 1} est en mV${NB}: 1${NB}mV = 0,001${NB}V. Donne U<sub>max</sub> en volts.` };
+          if (s[k] < 1 && proche(v, U * 1000, 0.01)) return { diag: `La sensibilité de CH${k + 1} est en mV${NB}: 1${NB}mV = 0,001${NB}V. Donne U<sub>max</sub> en volts.` };
           if (proche(v, n[k] * BASE, 0.01)) return { diag: 'La base de temps (Time) sert aux durées. Pour une tension, on utilise la sensibilité verticale de la voie.' };
-          return { diag: `U<sub>max</sub> = nombre de carreaux × sensibilité verticale de CH${k + 1}, lue sous l'écran.` };
+          return { diag: `U<sub>max</sub> = nombre de carreaux × sensibilité verticale de CH${k + 1}, lue sous l'écran.` };
         },
-        solution: `U<sub>max</sub> = ${fmt(n[k])} × ${OSC.sensTexte(s[k])} = <b>${V(A[k])}</b>`,
+        solution: `U<sub>max</sub> = ${fmt(n[k])} × ${OSC.sensTexte(s[k])} = <b>${V(A[k])}</b>`,
         remplir(ins) { ins[0].value = OS.court(A[k]).replace(/\s/g, ''); },
       });
       const etapes = [compter(0), calculer(0), compter(1), calculer(1)];
@@ -139,7 +139,7 @@
       }
       function terminer() {
         ecran.verrouiller();
-        OS.finDefi($('fin'), `<b>U<sub>max</sub> = nombre de carreaux × sensibilité verticale</b>, en comptant depuis le 0${NB}V. Chaque voie a sa propre sensibilité${NB}: on lit celle de la voie du signal mesuré (CH1 pour le jaune, CH2 pour le bleu).`,
+        OS.finDefi($('fin'), `<b>U<sub>max</sub> = nombre de carreaux × sensibilité verticale</b>, en comptant depuis le 0${NB}V. Chaque voie a sa propre sensibilité${NB}: on lit celle de la voie du signal mesuré (CH1 pour le jaune, CH2 pour le bleu).`,
           { fiche: 'fiche_3.html#carreaux', suite: { href: 'module_3b_curseurs.html', label: 'Utiliser les curseurs →' } }, () => afficher());
       }
       etape(0);
@@ -155,8 +155,8 @@
         `Appuie sur <b>Cursor</b>, règle le menu avec les boutons à droite de l'écran, choisis <b>CurA</b> et/ou <b>CurB</b>, puis tourne le <b>bouton de réglage</b> (ou appuie sur sa moitié gauche ou droite).`,
         [`Appuie sur <b>Cursor</b>, règle <b>Mode${NB}: Manuel</b> (1<sup>er</sup> bouton), puis appuie sur <b>Type</b> (2<sup>e</sup> bouton) pour passer en <b>Y</b>${NB}: curseurs verticaux, pour mesurer une tension. Vérifie <b>Source${NB}: CH1</b> (3<sup>e</sup> bouton).`,
          `Choisis <b>CurA</b> (4<sup>e</sup> bouton) et place le curseur A sur le <b>maximum</b> du signal jaune. Le signal est <b>centré sur 0${NB}V</b>${NB}: la valeur du curseur au maximum, lue sous l'écran, est directement U<sub>max</sub>.`,
-         `Choisis <b>CurB</b> (5<sup>e</sup> bouton) et place le curseur B sur le <b>minimum</b> du signal jaune. Lis <b>ΔY</b>, puis calcule <b>U<sub>max</sub> = ΔY / 2</b>.`,
-         `Appuie sur <b>Source</b> (3<sup>e</sup> bouton) pour passer sur <b>CH2</b>${NB}: les curseurs prennent l'échelle de la voie 2. Place-les au maximum et au minimum du signal bleu, puis calcule <b>U<sub>max</sub> = ΔY / 2</b>.`,
+         `Choisis <b>CurB</b> (5<sup>e</sup> bouton) et place le curseur B sur le <b>minimum</b> du signal jaune. Lis <b>ΔY</b>, puis calcule <b>U<sub>max</sub> = ΔY / 2</b>.`,
+         `Appuie sur <b>Source</b> (3<sup>e</sup> bouton) pour passer sur <b>CH2</b>${NB}: les curseurs prennent l'échelle de la voie 2. Place-les au maximum et au minimum du signal bleu, puis calcule <b>U<sub>max</sub> = ΔY / 2</b>.`,
          `Le signal jaune n'est plus centré sur 0${NB}V. Reviens sur <b>Source${NB}: CH1</b> et place un curseur sur le <b>maximum</b> du signal jaune.`]);
       let etape = 0, decale = false;
       OS.deroule(lis, 0);
@@ -188,7 +188,7 @@
           return `Les curseurs sont sur le signal ${NOM[1 - k]}. Place-les sur le signal ${NOM[k]} (voie ${k + 1}).`;
         if (pres(m.a, E.max) && pres(m.b, E.max)) return `Les deux curseurs sont au maximum. Place l'un au <b>maximum</b>, l'autre au <b>minimum</b> du signal ${NOM[k]}.`;
         const zero = OSC.NY / 2 - (ecran.o.voies[k].pos || 0);
-        if ([m.a, m.b].some(c => pres(c, zero))) return `Un curseur est sur le 0${NB}V. Place l'un au <b>maximum</b>, l'autre au <b>minimum</b> du signal ${NOM[k]}${NB}: U<sub>max</sub> = ΔY / 2.`;
+        if ([m.a, m.b].some(c => pres(c, zero))) return `Un curseur est sur le 0${NB}V. Place l'un au <b>maximum</b>, l'autre au <b>minimum</b> du signal ${NOM[k]}${NB}: U<sub>max</sub> = ΔY / 2.`;
         return `Place un curseur sur le point le plus haut (maximum) et l'autre sur le point le plus bas (minimum) du signal ${NOM[k]}.`;
       }
       const montrerMinMax = k => { const E = ecran.extremes(k); ecran.ouvrirCurseurs('Y', k); ecran.poser(E.max, E.min); };
@@ -222,7 +222,7 @@
       });
       // ΔY avec les curseurs au maximum et au minimum de la voie k
       const deltaY = k => ({
-        type: 'nombre', label: 'ΔY =', unite: 'V',
+        type: 'nombre', label: 'ΔY =', unite: 'V',
         verifier(v) {
           const r = reglage(k); if (r) return r;
           const d = minMax(k); if (d) return { diag: d };
@@ -232,20 +232,20 @@
           if (proche(v, L.delta / 2, 0.01)) return { diag: 'Écris d\'abord ΔY tel qu\'il est affiché. La division par 2 vient ensuite.' };
           return { diag: 'Lis ΔY sous l\'écran.' };
         },
-        solution: () => `ΔY = <b>${lu(ecran.lecture().delta)}${NB}V</b>`,
+        solution: () => `ΔY = <b>${lu(ecran.lecture().delta)}${NB}V</b>`,
         remplir(ins) { montrerMinMax(k); ins[0].value = lu(ecran.lecture().delta).replace(/\s/g, ''); },
       });
       // U_max = ΔY / 2 (voie k)
       const moitie = k => ({
-        type: 'nombre', label: 'U<sub>max</sub> = ΔY / 2 =', unite: 'V',
+        type: 'nombre', label: 'U<sub>max</sub> = ΔY / 2 =', unite: 'V',
         verifier(v) {
           const dY = ecran.lecture().delta;
           if (proche(v, dY / 2, 0.01) || proche(v, A[k], 0.025)) return { ok: true };
           if (proche(v, dY, 0.01)) return { diag: `ΔY va du minimum au maximum${NB}: c'est deux fois U<sub>max</sub>. Divise ΔY par 2.` };
           if (proche(v, 2 * dY, 0.01)) return { diag: 'Divise ΔY par 2, ne le multiplie pas.' };
-          return { diag: 'U<sub>max</sub> = ΔY / 2.' };
+          return { diag: 'U<sub>max</sub> = ΔY / 2.' };
         },
-        solution: () => `U<sub>max</sub> = ${lu(ecran.lecture().delta)} / 2 ${OS.egal(ecran.lecture().delta / 2)} <b>${V(ecran.lecture().delta / 2)}</b>`,
+        solution: () => `U<sub>max</sub> = ${lu(ecran.lecture().delta)} / 2 ${OS.egal(ecran.lecture().delta / 2)} <b>${V(ecran.lecture().delta / 2)}</b>`,
         remplir(ins) { ins[0].value = OS.court(ecran.lecture().delta / 2).replace(/\s/g, ''); },
       });
       const piege = {
@@ -261,13 +261,13 @@
           oui: `Regarde le repère 1 ▸${NB}: le 0${NB}V n'est plus au milieu du signal. La valeur du curseur au maximum ajoute la tension continue à U<sub>max</sub>.`,
           source: `La Source donne la bonne échelle, mais le 0${NB}V n'est plus au milieu du signal${NB}: la valeur du curseur au maximum n'est pas U<sub>max</sub>.`,
         },
-        solution: `Non${NB}: le signal est décalé. U<sub>max</sub> se mesure avec les deux curseurs, au minimum et au maximum${NB}: U<sub>max</sub> = ΔY / 2.`,
+        solution: `Non${NB}: le signal est décalé. U<sub>max</sub> se mesure avec les deux curseurs, au minimum et au maximum${NB}: U<sub>max</sub> = ΔY / 2.`,
       };
 
       /* ---------- enchaînement des étapes ---------- */
       const PARTIES = [
         null,
-        [valeurMax(`U<sub>max</sub> = valeur du curseur =`, true)],
+        [valeurMax(`U<sub>max</sub> = valeur du curseur =`, true)],
         [deltaY(0), moitie(0)],
         [deltaY(1), moitie(1)],
         [valeurMax(`Valeur du curseur au maximum${NB}:`, false), piege, deltaY(0), moitie(0)],
@@ -287,7 +287,7 @@
       }
       function terminer() {
         ecran.verrouiller();
-        OS.finDefi($('fin'), `Avec les curseurs de type Y, <b>Source</b> choisit l'échelle (CH1 ou CH2). Lire un seul curseur au maximum donne U<sub>max</sub> seulement si le signal est centré sur 0${NB}V. Avec les curseurs au minimum et au maximum, <b>U<sub>max</sub> = ΔY / 2</b> convient toujours, centré ou non.`,
+        OS.finDefi($('fin'), `Avec les curseurs de type Y, <b>Source</b> choisit l'échelle (CH1 ou CH2). Lire un seul curseur au maximum donne U<sub>max</sub> seulement si le signal est centré sur 0${NB}V. Avec les curseurs au minimum et au maximum, <b>U<sub>max</sub> = ΔY / 2</b> convient toujours, centré ou non.`,
           { fiche: 'fiche_3.html#curseurs', suite: { href: 'module_4_intensite.html', label: `Module 4${NB}: mesurer une intensité →` } }, () => afficher());
       }
     }

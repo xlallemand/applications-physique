@@ -85,7 +85,7 @@
         `Un même signal arrive sur la ${VOIE1}, puis, plus tard, sur la ${VOIE2}. Mesure le décalage temporel Δt entre les deux signaux, en comptant les carreaux.`,
         `Touche l'écran (ou fais glisser ton doigt ou la souris)${NB}: un trait vertical en pointillés t'aide à repérer où tu es sur l'axe des temps.`,
         [`Repère le <b>départ</b> de chaque signal${NB}: l'endroit où il quitte sa ligne horizontale. Compte les <b>carreaux</b> entre le départ du signal de la voie 1 et le départ du signal de la voie 2.`,
-         'Calcule <b>Δt = nombre de carreaux × base de temps</b>.']);
+         'Calcule <b>Δt = nombre de carreaux × base de temps</b>.']);
       let etape = 0, nC = null;
       const etapeA = n => { etape = n; OS.deroule(lis, n); };
       const ecran = OSC.monter($('ecran'), {
@@ -137,16 +137,16 @@
         etapeA(1);
         const uu = u(), T = nC * bU();
         OS.question(Z(1), { parties: [{
-          type: 'nombre', label: 'Δt =', unite: uu,
+          type: 'nombre', label: 'Δt =', unite: uu,
           verifier(v) {
             if (proche(v, T, 0.015)) return { ok: true };
             if (proche(v, nC)) return { diag: 'Tu as donné des carreaux, pas une durée. Multiplie le nombre de carreaux par la base de temps (Time).' };
             if (proche(v, nC / bU())) return { diag: 'On multiplie le nombre de carreaux par la base de temps, on ne divise pas.' };
             if (uu === 'µs' && proche(v, T / 1000)) return { diag: `La base de temps est en µs${NB}: écris Δt en µs.` };
             if (uu === 'ms' && proche(v, T * 1000)) return { diag: `La base de temps est en ms${NB}: écris Δt en ms.` };
-            return { diag: `Δt = nombre de carreaux × base de temps, avec la base de temps lue après «${NB}Time${NB}».` };
+            return { diag: `Δt = nombre de carreaux × base de temps, avec la base de temps lue après «${NB}Time${NB}».` };
           },
-          solution: () => `Δt = ${fmt(nC)} × ${fmt(bU())} ${OS.egal(T)} <b>${OS.court(T)} ${uu}</b>`,
+          solution: () => `Δt = ${fmt(nC)} × ${fmt(bU())} ${OS.egal(T)} <b>${OS.court(T)} ${uu}</b>`,
           remplir(ins) { ins[0].value = OS.court(T).replace(/\s/g, ''); },
         }] }, { fin: terminer }, 'manip');
         OS.amener(Z(1));
@@ -155,7 +155,7 @@
         etapeA(2);
         ecran.effacerMotif();
         ecran.marquer(OSC.reperesX(D.t1 / b(), (D.t1 + D.tau) / b(), 0.9, 'Δt'));
-        OS.finDefi($('fin'), `La voie 2 est en retard de <b>Δt = nombre de carreaux × base de temps</b> sur la voie 1. On mesure entre deux points qui se correspondent sur les deux signaux${NB}: le départ de chacun.`,
+        OS.finDefi($('fin'), `La voie 2 est en retard de <b>Δt = nombre de carreaux × base de temps</b> sur la voie 1. On mesure entre deux points qui se correspondent sur les deux signaux${NB}: le départ de chacun.`,
           { fiche: 'fiche_1.html#carreaux', suite: { href: 'module_1b_curseurs.html', label: 'Utiliser les curseurs →' } }, () => afficher());
       }
       compter(false);
@@ -201,7 +201,7 @@
       /* 2. curseurs aux deux départs, Δt = ΔX */
       function mesurer() {
         OS.question(Z(1), { parties: [{
-          type: 'nombre', label: 'Δt = ΔX =', unite: u(),
+          type: 'nombre', label: 'Δt = ΔX =', unite: u(),
           verifier(v) {
             const m = ecran.mesure();
             if (!m.actifs || m.type !== 'X') return { format: `Affiche d'abord les curseurs de temps${NB}: appuie sur <b>Cursor</b>, puis règle <b>Mode${NB}: Manuel</b> et <b>Type${NB}: X</b>.` };
@@ -214,7 +214,7 @@
             if (u() === 'ms' && proche(v, L.delta * 1000)) return { diag: `ΔX est affiché en ms${NB}: écris Δt en ms.` };
             return { diag: `Lis ΔX sous l'écran${NB}: c'est la durée entre les deux curseurs.` };
           },
-          solution: () => { const L = ecran.lecture(); return `Les curseurs sont aux départs des deux signaux${NB}: Δt = ΔX = <b>${L.dec ? fmt(L.delta, L.dec) : fmt(Math.round(L.delta))} ${L.u}</b>.`; },
+          solution: () => { const L = ecran.lecture(); return `Les curseurs sont aux départs des deux signaux${NB}: Δt = ΔX = <b>${L.dec ? fmt(L.delta, L.dec) : fmt(Math.round(L.delta))} ${L.u}</b>.`; },
           remplir(ins) {
             ecran.ouvrirCurseurs('X');
             ecran.poser(D.t1 / b(), (D.t1 + D.tau) / b());
@@ -227,7 +227,7 @@
       function terminer() {
         etape = 2; OS.deroule(lis, 2);
         ecran.verrouiller();
-        OS.finDefi($('fin'), `Les curseurs se placent au <b>même endroit</b> sur les deux signaux (le départ de chacun)${NB}: le décalage de la voie 2 sur la voie 1 est <b>Δt = ΔX</b>.`,
+        OS.finDefi($('fin'), `Les curseurs se placent au <b>même endroit</b> sur les deux signaux (le départ de chacun)${NB}: le décalage de la voie 2 sur la voie 1 est <b>Δt = ΔX</b>.`,
           { fiche: 'fiche_1.html#curseurs', suite: { href: 'module_2a_carreaux.html', label: `Module 2${NB}: mesurer une fréquence →` } }, () => afficher());
       }
     }
