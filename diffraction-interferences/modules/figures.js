@@ -542,33 +542,35 @@
 
   /* ---------- Ex. 15 : couche antireflet ---------- */
   function figAntireflet() {
+    const g = petit() ? 1.3 : 1;   // textes agrandis sur téléphone
     const W = 420, H = 210, x1 = 220, x2 = 260;
     let s = `<rect x="${x1}" y="10" width="${x2 - x1}" height="190" fill="#d8eef0"/><rect x="${x2}" y="10" width="140" height="190" fill="#e6ecf9"/>`;
-    s += txt((x1 + x2) / 2, 30, 'n', { a: 'middle', t: 15, g: 800, c: ENCRE }) + txt(330, 30, 'verre N', { a: 'middle', t: 14, g: 700, c: ENCRE });
+    s += txt((x1 + x2) / 2, 30, 'n', { a: 'middle', t: 15 * g, g: 800, c: ENCRE }) + txt(330, 30, 'verre N', { a: 'middle', t: 14 * g, g: 700, c: ENCRE });
     s += fl(30, 70, x1, 100, ROUGE, { ep: 2, lt: 9 }) + ligne(x1, 100, x2, 106, ROUGE, 2) + fl(x2, 106, 400, 130, ROUGE, { ep: 2, lt: 9 });
-    s += fl(x1, 100, 40, 130, ROUGE, { ep: 2, lt: 9 }) + txt(32, 140, '1', { t: 15, g: 800, c: ENCRE });
-    s += ligne(x2, 106, x1, 114, ROUGE, 2) + fl(x1, 114, 40, 150, ROUGE, { ep: 2, lt: 9 }) + txt(32, 166, '2', { t: 15, g: 800, c: ENCRE });
-    s += fl(x1, 186, x2, 186, ENCRE, { double: true, ep: 1.4, lt: 6 }) + txt((x1 + x2) / 2, 180, 'e', { a: 'middle', t: 15, g: 800, c: ENCRE });
+    s += fl(x1, 100, 40, 130, ROUGE, { ep: 2, lt: 9 }) + txt(32, 140, '1', { t: 15 * g, g: 800, c: ENCRE });
+    s += ligne(x2, 106, x1, 114, ROUGE, 2) + fl(x1, 114, 40, 150, ROUGE, { ep: 2, lt: 9 }) + txt(32, 166, '2', { t: 15 * g, g: 800, c: ENCRE });
+    s += fl(x1, 186, x2, 186, ENCRE, { double: true, ep: 1.4, lt: 6 }) + txt((x1 + x2) / 2, 180, 'e', { a: 'middle', t: 15 * g, g: 800, c: ENCRE });
     return svg(W, H, s, 'Couche antireflet d’indice n et d’épaisseur e sur le verre d’indice N : le rayon 1 est réfléchi sur la face d’entrée de la couche, le rayon 2 sur le verre, après un aller-retour dans la couche.', 'di-fig-moyenne');
   }
 
   /* ---------- Ex. 16 : film de savon ---------- */
   function figBulle() {
     // portion du film (plane), épaisseur très agrandie ; réfraction calculée (incidence 48°, n = 1,33)
+    const g = petit() ? 1.3 : 1;   // textes agrandis sur téléphone
     const W = 400, H = 200, y1 = 104, y2 = 154, e = y2 - y1, n = 1.33;
     const ai = 48 * Math.PI / 180, ar = Math.asin(Math.sin(ai) / n), L = 120;
     const A = [150, y1], B = [A[0] + e * Math.tan(ar), y2], C = [B[0] + e * Math.tan(ar), y1];
     const dx = L * Math.sin(ai), dy = L * Math.cos(ai);                     // direction des rayons dans l'air
     let s = `<rect x="14" y="${y1}" width="${W - 28}" height="${e}" fill="#e6ecf9" stroke="${ENCRE2}" stroke-width="1.5"/>`;
-    s += txt(20, 40, 'air', { t: 13, c: ENCRE }) + txt(20, H - 10, 'air', { t: 13, c: ENCRE }) + txt(22, y1 + 30, 'film d’indice n', { t: 13, c: ENCRE });
+    s += txt(20, g > 1 ? 60 : 40, 'air', { t: 13 * g, c: ENCRE }) + txt(20, H - 10, 'air', { t: 13 * g, c: ENCRE }) + txt(22, y1 + 30, 'film d’indice n', { t: 13 * g, c: ENCRE });
     s += ligne(A[0], y1 - 46, A[0], y1 + 20, ENCRE3, 1.2, '4 4');                               // normale en A
     s += fl(A[0] - dx, y1 - dy, A[0], A[1], ENCRE, { ep: 2, lt: 9 });                            // rayon incident
     s += fl(A[0], A[1], A[0] + dx, y1 - dy, ENCRE, { ep: 2, lt: 9 });                            // rayon 1 : réfléchi en A
     s += ligne(A[0], A[1], B[0], B[1], ENCRE, 2) + ligne(B[0], B[1], C[0], C[1], ENCRE, 2);       // aller-retour dans le film
     s += fl(C[0], C[1], C[0] + dx, y1 - dy, ENCRE, { ep: 2, lt: 9 });                            // rayon 2 : réfracté en sortie, parallèle au rayon 1
-    s += txt(A[0] + dx + 6, y1 - dy + 6, '1', { t: 15, g: 800, c: ENCRE }) + txt(C[0] + dx + 6, y1 - dy + 6, '2', { t: 15, g: 800, c: ENCRE });
-    s += txt(A[0] - dx - 4, y1 - dy - 8, 'lumière incidente', { t: 12, c: ENCRE2 }) + txt((A[0] + C[0]) / 2 + dx, 12, 'rayons réfléchis parallèles', { a: 'middle', t: 12, c: ENCRE2 });
-    s += fl(W - 40, y1, W - 40, y2, ENCRE, { double: true, ep: 1.4, lt: 6 }) + txt(W - 32, (y1 + y2) / 2 + 6, 'e', { t: 16, g: 800, c: ENCRE });
+    s += txt(A[0] + dx + 6, y1 - dy + 6, '1', { t: 15 * g, g: 800, c: ENCRE }) + txt(C[0] + dx + 6, y1 - dy + 6, '2', { t: 15 * g, g: 800, c: ENCRE });
+    s += txt(A[0] - dx - 4, y1 - dy - 8, 'lumière incidente', { t: 12 * g, c: ENCRE2 }) + txt((A[0] + C[0]) / 2 + dx, g > 1 ? 14 : 12, g > 1 ? 'rayons réfléchis' : 'rayons réfléchis parallèles', { a: 'middle', t: 12 * g, c: ENCRE2 });
+    s += fl(W - 40, y1, W - 40, y2, ENCRE, { double: true, ep: 1.4, lt: 6 }) + txt(W - 32, (y1 + y2) / 2 + 6, 'e', { t: 16 * g, g: 800, c: ENCRE });
     return svg(W, H, s, 'Film de savon d’épaisseur e et d’indice n entre deux couches d’air : le rayon 1 est réfléchi sur la face supérieure ; le rayon 2 entre dans le film, se réfléchit sur la face inférieure et ressort par réfraction, parallèle au rayon 1. Le rayon 2 a parcouru un chemin plus long : les deux rayons interfèrent.', 'di-fig-moyenne');
   }
 
