@@ -53,6 +53,9 @@
 
   <!-- Réglages, valeurs, animation, démonstration -->
   <aside class="er-card dp-panneau" aria-label="Réglages">
+    <!-- Défi : mesurer T et λ sur les graphes, puis calculer c (rempli par dp.js) -->
+    <div class="dp-bloc dp-defi" id="dp-defi" hidden></div>
+
     <div class="dp-bloc">
       <p class="dp-lab">Forme de l'onde</p>
       <div class="dp-seg" role="group" aria-label="Forme de l'onde">
@@ -81,7 +84,7 @@
       <p class="dp-val">Longueur d'onde : <b>λ = c / f = <span id="dp-vl">2,00 m</span></b></p>
     </div>
 
-    <div class="dp-bloc">
+    <div class="dp-bloc dp-anim">
       <p class="dp-lab">Animation</p>
       <div class="dp-boutons">
         <button type="button" class="btn-primary" id="dp-lecture">▶ Lecture</button>
@@ -103,6 +106,10 @@
     <div class="dp-bloc">
       <button type="button" class="btn-secondary dp-suivre" id="dp-suivre">Suivre l'onde pendant T</button>
       <div class="dp-message" id="dp-msg" aria-live="polite"></div>
+    </div>
+
+    <div class="dp-bloc">
+      <button type="button" class="btn-secondary dp-suivre" id="dp-bdefi">Défi : mesurer la célérité</button>
     </div>
   </aside>
 </div>

@@ -132,6 +132,21 @@ body { margin: 0; }
 .dp-message p + p { margin-top: 6px; }
 .dp-message .dp-calc { font-weight: 700; font-variant-numeric: tabular-nums; }
 
+/* défi : seuls restent le défi et l'animation */
+.dp-ecran.en-defi .dp-panneau > .dp-bloc:not(.dp-defi):not(.dp-anim) { display: none; }
+.dp-defi[hidden] { display: none; }
+.dp-defi p { margin: 0; font-size: .95rem; line-height: 1.45; }
+.dp-defi .dp-q { font-weight: 700; }
+.dp-defi .dp-fait { color: var(--success-text); font-weight: 700; }
+.dp-saisie { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-weight: 700; }
+.dp-saisie input {
+  width: 84px; min-height: 44px; box-sizing: border-box; padding: 4px 10px; text-align: center;
+  border: 1.5px solid var(--paper-3); border-radius: 12px; background: var(--sheet); color: var(--ink); font: 700 1.05rem var(--font-sans);
+}
+.dp-saisie input:focus { outline: none; border-color: var(--accent); }
+.dp-saisie .btn-primary { padding: 10px 16px; }
+.dp-defi-bas { display: flex; flex-wrap: wrap; gap: 8px; }
+
 /* ---------- Téléphone et tablette : une colonne, la page défile ---------- */
 @media (max-width: 899px) {
   .er-page.dp-ecran { display: block; height: auto; padding: 10px; }
@@ -153,6 +168,11 @@ body { margin: 0; }
   .dp-carte { padding: 8px 10px 4px; margin-bottom: 10px; }
   .dp-tete { flex-wrap: nowrap; }
   .dp-svg { min-height: 130px; height: clamp(130px, calc((100vh - 250px) / 2), 260px); height: clamp(130px, calc((100dvh - 250px) / 2), 260px); }
+  /* défi : graphes un peu moins hauts, la question tient dessous */
+  .en-defi .dp-svg { height: clamp(130px, calc((100vh - 440px) / 2), 230px); height: clamp(130px, calc((100dvh - 440px) / 2), 230px); }
+  .en-defi .dp-carte { margin-bottom: 6px; }
+  .dp-defi, .dp-message { scroll-margin-bottom: 84px; }   /* au-dessus de la barre fixe */
+  .en-defi .dp-panneau { padding: 10px 12px; }
   .dp-boutons {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; box-sizing: border-box;
     padding: 9px 12px calc(9px + env(safe-area-inset-bottom, 0px));
