@@ -371,7 +371,9 @@ window.SUIVI = {
    "dossier": "transport-electricite",
    "titre": "Chapitre 4 : Transport et distribution de l'électricité",
    "groupe": "Terminale STI2D",
-   "etape": "a-auditer"
+   "etape": "choix",
+   "prefixe": "TE",
+   "note": "10 propositions"
   },
   {
    "dossier": "transferts-thermiques",
