@@ -75,14 +75,15 @@
 
   /* ---------- diagrammes objet-action des ex. 11 et 5 (sans dessin : la figure est dans l'énoncé) ---------- */
   const [TERRE, , AIR] = GOLF.acteurs;
+  const terre = nom => Object.assign({}, TERRE, { pourquoi: `elle attire ${nom}, à distance (le poids)` });   // nom du système de l'exercice
   const BLOC = { id: 'bloc', titre: 'Bloc tiré par une corde', systeme: 'le bloc',
-    acteurs: [TERRE, { id: 'sol', nom: 'le sol', pourquoi: 'il touche le bloc', manque: 'Le sol touche le bloc : il exerce une force de contact.' },
+    acteurs: [terre('le bloc'), { id: 'sol', nom: 'le sol', pourquoi: 'il touche le bloc', manque: 'Le sol touche le bloc : il exerce une force de contact.' },
       { id: 'corde', nom: 'la corde', pourquoi: 'elle touche le bloc et le tire', manque: 'La corde touche le bloc : elle exerce une force de contact.' }, AIR],
     air: { neglige: true, raison: 'Le bloc n\'est pas très léger pour son volume, et rien n\'indique une grande vitesse : on néglige la force de l\'air.' },
     distracteurs: [{ id: 'tireur', nom: 'la personne qui tire', diag: 'La personne tient la corde, mais elle ne touche pas le bloc : c\'est la corde qui le tire.' }],
     forces: [{ acteur: 'terre', type: 'distance', noms: ['P'] }, { acteur: 'sol', type: 'contact', noms: ['R'] }, { acteur: 'corde', type: 'contact', noms: ['F'] }] };
   const AUTO = { id: 'auto', titre: 'Automobile qui démarre', systeme: 'la voiture',
-    acteurs: [TERRE, { id: 'route', nom: 'la route', pourquoi: 'elle touche les roues', manque: 'La route touche les roues : elle exerce une force de contact.' },
+    acteurs: [terre('la voiture'), { id: 'route', nom: 'la route', pourquoi: 'elle touche les roues', manque: 'La route touche les roues : elle exerce une force de contact.' },
       Object.assign({}, AIR, { pourquoi: 'il touche la voiture et la freine (frottements)' })],
     air: { neglige: false, cause: 'frottements', raison: 'Une voiture a une grande surface face à l\'air : ses frottements ne sont pas négligeables (l\'énoncé évalue les frottements à f = 250 N).', indice: 'L\'énoncé parle de forces de frottement.' },
     distracteurs: [{ id: 'moteur', nom: 'le moteur', diag: 'Le moteur fait partie de la voiture (le système) : il n\'exerce pas de force extérieure. C\'est la route qui pousse les roues motrices vers l\'avant.' },
