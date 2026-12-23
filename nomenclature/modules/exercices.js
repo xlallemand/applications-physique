@@ -2,8 +2,8 @@
    Exercices du module 4 (application « Nomenclature ») :
    ceux de la feuille, dans le même ordre et avec la même numérotation,
    « Exercices 2 à 10 » (sans 1 : exercices en ligne, remplacés par les
-   séries ; le 4 est fait avec le 2 et le 3). L'énoncé du 8 (isomères)
-   a été écrit pour l'application.
+   séries ; le 4 est fait avec le 2 et le 3). Pour le 8
+   (isomères), le nombre d'isomères à trouver est donné.
 
    Chaque exercice : { id, num, groupe, titre, desc, contexte (HTML), parties: () => [p] }
    Chaque partie suit le format de NOM.PARTIES ; p.correction : correction
@@ -76,13 +76,16 @@
   const duNom = (liste, ec) => () => liste.map(([l, s, nom]) => Object.assign(
     O.partieDessin(mol(s), { ecriture: ec, nom, nomDirect: 'erreur', q: `<b>${l}.</b> ${nom}` }), { correction: corrige(s, ec, { groupes: false }) }));
 
-  /* ---------- Ex. 8 : isomères de constitution (énoncé écrit pour l'application) ---------- */
-  const { ISOMERES, partieIsomeres } = window.NOM;
-  const iso = id => ISOMERES.find(x => x.id === id);
-  const ex8 = () => [['a', 'C5H12'], ['b', 'C3H7Cl'], ['c', 'C4H10O'], ['d', 'C4H8O']].map(([l, id]) => {
-    const x = iso(id);
-    return partieIsomeres(x, { combien: false, q: `<b>${l}.</b> Dessine tous les isomères de formule brute ${O.formuleHTML(id)}${x.quoi ? ' ' + x.quoi : ''}, un par un.` });
-  });
+  /* ---------- Ex. 8 : isomères de constitution ---------- */
+  // le nombre d'isomères est donné ; b : 6 isomères au choix (libre), la correction montre les acides et les esters
+  const { partieIsomeres } = window.NOM;
+  const EX8 = [
+    ['a', 'les 8', { id: 'C4H11N', mols: ['CCCCN', 'CCC(C)N', 'CC(C)CN', 'CC(C)(C)N', 'CCCNC', 'CC(C)NC', 'CCNCC', 'CCN(C)C'],
+      note: 'N lié à un seul C : isomères 1 à 4. N lié à deux C : isomères 5 à 7. N lié à trois C : isomère 8.' }],
+    ['b', '6', { id: 'C4H8O2', libre: true, mols: ['CCCC(=O)O', 'CC(C)C(=O)O', 'CCC(=O)OC', 'CC(=O)OCC', 'C(=O)OCCC', 'C(=O)OC(C)C'],
+      note: 'Six réponses possibles : les 2 acides carboxyliques, puis les 4 esters. Toute autre molécule de formule brute C₄H₈O₂ est juste aussi, par exemple CH₂=CH–CH(OH)–CH₂–OH ou CH₃–CH₂–O–CH₂–CHO.' }],
+  ];
+  const ex8 = () => EX8.map(([l, combien, x]) => partieIsomeres(x, { q: `<b>${l}.</b> Trouve ${combien} isomères de formule brute ${O.formuleHTML(x.id)}, un par un.${x.libre ? ' Il y en a d\'autres : choisis ceux que tu veux.' : ''}` }));
 
   /* ---------- Ex. 9 : compléter le tableau (pour chaque ligne, les deux cases vides) ---------- */
   // [n°, SMILES, case donnée ('semi', 'topo' ou 'nom'), nom écrit sur la feuille]
@@ -123,8 +126,8 @@
     { id: '7', num: '7', groupe: 'noms', titre: 'Exercice 7 : écrire une formule topologique à partir d\'un nom', desc: '8 noms : dessiner la formule topologique',
       contexte: CTX('Exercice 7 : écrire une formule topologique à partir d\'un nom.', 'Écrire les formules topologiques des molécules suivantes.'),
       parties: duNom(EX7, 'topo') },
-    { id: '8', num: '8', groupe: 'isomeres', titre: 'Exercice 8 : isomères de constitution', desc: 'Quatre formules brutes : dessiner tous les isomères demandés',
-      contexte: CTX('Exercice 8 : isomères de constitution.', 'Pour chaque formule brute, dessiner tous les isomères demandés. Quand tu penses les avoir tous, touche « Je les ai tous ».'),
+    { id: '8', num: '8', groupe: 'isomeres', titre: 'Exercice 8 : isomères de constitution', desc: 'Les 8 isomères de C₄H₁₁N, puis 6 isomères de C₄H₈O₂',
+      contexte: CTX('Exercice 8 : isomères.', 'Trouver les formules semi-développées des isomères demandés pour chaque formule brute.'),
       parties: ex8 },
     { id: '9a', num: '9', groupe: 'noms', titre: 'Exercice 9 : compléter le tableau (lignes 1 à 7)', desc: 'Pour chaque ligne, les deux cases vides : semi-développée, topologique ou nom',
       contexte: CTX('Exercice 9 : compléter les tableaux suivants (lignes 1 à 7).', 'Chaque ligne donne une case : formule semi-développée, formule topologique ou nom. Complète les deux autres.'), parties: ex9(1, 7) },

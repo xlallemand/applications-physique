@@ -56,7 +56,7 @@ window.SUIVI = {
    "etape": "a-verifier",
    "prefixe": "NO",
    "depart": "3a014a6",
-   "note": "Exercice 8 : énoncé écrit pour l'application, à relire"
+   "note": "Exercice 8 : les 8 isomères de C4H11N puis 6 isomères de C4H8O2, comme sur la feuille"
   },
   {
    "dossier": "analyse-physique",
