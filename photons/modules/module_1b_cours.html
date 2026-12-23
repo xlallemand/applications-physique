@@ -120,9 +120,9 @@ function etape3(c_) {
   const ej = hasard([2.4e-19, 3.2e-19, 4.8e-19, 6.4e-19, 8.0e-19]), ev = hasard([1.5, 2.5, 3.5, 4.3, 6.2]);
   c_.aToi(carte, [
     { titre: 'Des joules aux électronvolts', parties: [
-      versCours({ type: 'nombre', q: `Convertis E = ${sci(ej, 2)} J en électronvolts.`, label: 'E =', valeur: ej / EV, unite: 'eV', rel: .01, signe: false, affiche: fmt(ej / EV),
+      versCours({ type: 'nombre', q: `Convertis E = ${sci(ej, 2)} J en électronvolts.`, label: 'E =', valeur: ej / EV, unite: 'eV', rel: .01, signe: false, affiche: PHO.cs(ej / EV, 2),
         diag: v => (proche(v, ej * EV, .05) ? 'Pour passer des joules aux électronvolts, on divise par 1,60 × 10<sup>−19</sup>.' : 'E (eV) = E (J) / 1,60 × 10<sup>−19</sup>.'),
-        solution: demo([`E = ${fr(sci(ej, 2), '1,60 × 10<sup>−19</sup>')} eV`, `= ${fmt(ej / EV)} eV`]) }) ] },
+        solution: demo([`E = ${fr(sci(ej, 2), '1,60 × 10<sup>−19</sup>')} eV`, `= ${PHO.cs(ej / EV, 2)} eV`]) }) ] },
     { titre: 'Des électronvolts aux joules', parties: [
       versCours({ type: 'sci', q: `Convertis E = ${fmt(ev)} eV en joules.`, label: 'E =', valeur: ev * EV, unite: 'J', calc: true, cs: 3,
         diag: v => (proche(v, ev / EV, .05) ? 'Pour passer des électronvolts aux joules, on multiplie par 1,60 × 10<sup>−19</sup>.' : 'E (J) = E (eV) × 1,60 × 10<sup>−19</sup>.'),

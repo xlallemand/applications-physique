@@ -97,7 +97,7 @@ function etape2(c_) {
         diag: () => 'P<sub>élec</sub> = U × I.', solution: demo(['P<sub>élec</sub> = U × I', `= ${k.U} × ${cs(k.I, 2)}`, `= ${fmt(k.Pe)} W`]) }),
       versCours({ type: 'nombre', q: 'Calcule le rendement η du panneau, en pourcentage.', label: 'η =', valeur: k.eta * 100, unite: '%', calc: true, tol: .6, signe: false, affiche: fmt(Math.round(k.eta * 100)),
         diag: v => (proche(v, k.eta, .03) ? 'Tu as η sous forme décimale : multiplie par 100 pour l\'avoir en %.' : proche(v, 100 / k.eta, .03) ? `η = ${fr('P<sub>élec</sub>', 'P<sub>lum</sub>')}, pas l'inverse.` : `η = ${fr('P<sub>élec</sub>', 'P<sub>lum</sub>')}.`),
-        solution: demo([`η = ${fr('P<sub>élec</sub>', 'P<sub>lum</sub>')}`, `= ${fr(fmt(k.Pe), fmt(k.Pl))}`, `≈ ${fmt(+k.eta.toFixed(3))} ≈ ${fmt(Math.round(k.eta * 100))} %`]) }),
+        solution: demo([`η = ${fr('P<sub>élec</sub>', 'P<sub>lum</sub>')}`, `= ${fr(fmt(k.Pe), fmt(k.Pl))}`, `≈ ${PHO.cs(k.eta, 2)}`, `= ${fmt(Math.round(k.eta * 100))} %`]) }),
     ] },
     { titre: 'Avec les énergies', enonce: `<p>Une installation de ${Sa} m² de panneaux, de rendement η = ${Math.round(ea * 100)} %, reçoit en un an une énergie lumineuse de ${fmt(Ea)} kWh par mètre carré.</p>`, parties: [
       versCours({ type: 'nombre', q: 'Calcule l\'énergie électrique E<sub>élec</sub> produite en un an, en kWh.', label: 'E<sub>élec</sub> =', valeur: Ee, unite: 'kWh', calc: true, rel: .01, signe: false, affiche: fmt(Math.round(Ee)),
