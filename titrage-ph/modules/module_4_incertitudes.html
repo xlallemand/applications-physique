@@ -32,6 +32,7 @@
           <button type="button" class="btn-small" id="plus">+ Groupe</button><button type="button" class="btn-small" id="moins">− Groupe</button>
           <button type="button" class="btn-small" id="simul">Revenir aux valeurs simulées</button>
           <span class="tph-petit">Tu peux remplacer les V<sub>eq</sub> des autres groupes par les vraies valeurs de ta classe.</span>
+          <span class="tph-petit" id="arrondi"></span>
         </div>
       </div>
       <div class="tph-col tph-inc-calc" id="calc"></div>
@@ -69,6 +70,10 @@ function tableau() {
     <tr><th>Groupe</th>${L.map((v, i) => `<th>${i === 0 ? '1 (toi)' : i + 1}</th>`).join('')}</tr>
     <tr><th>V<sub>eq</sub> (mL)</th>${L.map(cell).join('')}</tr>
     <tr><th>t (%)</th>${L.map(v => `<td>${tAff(v)}</td>`).join('')}</tr></tbody></table>`;
+  // module 3 : t au nombre de chiffres significatifs de Veq (2 si Veq < 10 mL) ; ici, 3 pour tout le monde
+  document.getElementById('arrondi').innerHTML = veqToi() < 10
+    ? `Au module 3, tu as écrit t = ${cs(titre(veqToi()), 2)}${NB}% (2 chiffres significatifs). Ici, on garde un chiffre de plus pour les calculs statistiques${NB}: on arrondit à la fin.`
+    : 'On garde 3 chiffres significatifs pour les calculs statistiques' + NB + ': on arrondit à la fin.';
   z.querySelectorAll('input').forEach(inp => inp.addEventListener('change', () => {
     const v = TITRAGE.ui.lire(inp.value), gg = groupes();
     if (isFinite(v) && v > 0 && v < 25) { gg.veq[+inp.dataset.g - 1] = v; TPH.tpEcrire({ groupes: gg }); }
