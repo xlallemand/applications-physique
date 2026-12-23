@@ -75,8 +75,8 @@ function productionH2() {
       { id: 1, label: 'Utilise une ressource fossile, non renouvelable.', bonne: 'm' },
       { id: 2, label: 'Rejette du dioxyde de carbone.', bonne: 'm' },
       { id: 3, label: 'Peut être non polluant, selon l\'origine de l\'électricité.', bonne: 'e' },
-      { id: 4, label: 'A un rendement très faible.', bonne: 'e' }]),
-    solution: `<p>Méthane : CH<sub>4</sub> + 2 ${H2O} → 4 ${H2} + ${CO2} (fossile, polluant). Électrolyse : 2 ${H2O} → 2 ${H2} + ${O2} (propre si l'électricité l'est, rendement très faible).</p>` }] };
+      { id: 4, label: 'Consomme de l\'énergie électrique, dont environ 30 % seulement est récupérée avec une pile à combustible.', bonne: 'e' }]),
+    solution: `<p>Méthane : CH<sub>4</sub> + 2 ${H2O} → 4 ${H2} + ${CO2} (fossile, polluant). Électrolyse : 2 ${H2O} → 2 ${H2} + ${O2} (propre si l'électricité l'est).</p><p>La chaîne complète électricité → ${H2} → électricité a un rendement faible (environ 30 %).</p>` }] };
 }
 function vaporeformage() {
   return { theme: 'Dihydrogène et méthane', parties: [{ type: 'gabarit', q: 'Ajuste l\'équation de la production de dihydrogène à partir du méthane.',

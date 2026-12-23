@@ -85,7 +85,8 @@ function etape2(c_) {
         <p><b class="cle-titre">Pile à combustible</b> (pile à hydrogène) : cette transformation <b>spontanée</b> y a lieu ; H<sub>2</sub> et O<sub>2</sub>, dans des compartiments séparés, réagissent par l'intermédiaire d'un circuit extérieur et fournissent de l'énergie électrique.</p></div>
       <p>Production du dihydrogène :</p>
       <div class="cle"><p>• à partir du méthane (ressource fossile, non renouvelable et polluante) : CH<sub>4</sub> + 2 H<sub>2</sub>O → 4 H<sub>2</sub> + CO<sub>2</sub> ;</p>
-        <p>• par électrolyse de l'eau : 2 H<sub>2</sub>O → 2 H<sub>2</sub> + O<sub>2</sub>. Elle peut être non polluante (selon l'origine de l'électricité), mais son rendement est très faible.</p></div>
+        <p>• par électrolyse de l'eau : 2 H<sub>2</sub>O → 2 H<sub>2</sub> + O<sub>2</sub>. Elle peut être non polluante (selon l'origine de l'électricité).</p>
+        <p>La chaîne complète électricité → H<sub>2</sub> → électricité (électrolyse, compression, pile à combustible) a un rendement faible : environ 30 %.</p></div>
     </div>
     ${exemple(`<p>Le dihydrogène stocke l'énergie électrique.</p>
       ${demo(['> ① Électrolyse de l\'eau (transformation forcée)', '2 H<sub>2</sub>O → 2 H<sub>2</sub> + O<sub>2</sub>', '> E électrique → E chimique : l\'énergie est stockée dans H<sub>2</sub>.',
@@ -103,9 +104,9 @@ function etape2(c_) {
         diag: v => (v[1] !== 1 ? 'Écris 1 devant O<sub>2</sub> et ajuste les autres.' : v[2] !== 2 ? 'Les O : 2 atomes dans O<sub>2</sub>, donc 2 H<sub>2</sub>O.' : 'Les H : 2 H<sub>2</sub>O contiennent 4 H, donc 2 H<sub>2</sub>.'),
         solution: '<p>2 H<sub>2</sub> + O<sub>2</sub> → 2 H<sub>2</sub>O</p>' }),
       versCours({ type: 'choix', q: 'Le dihydrogène produit par électrolyse de l\'eau :', colonne: true,
-        options: [o('b', 'peut être non polluant, mais le rendement est très faible'), o('f', 'provient d\'une ressource fossile'), o('r', 'a un excellent rendement')], bonne: 'b',
-        indices: { f: 'C\'est le dihydrogène produit à partir du méthane (CH<sub>4</sub> + 2 H<sub>2</sub>O → 4 H<sub>2</sub> + CO<sub>2</sub>).', r: 'Le rendement de l\'électrolyse de l\'eau est très faible.' },
-        solution: '<p>Électrolyse de l\'eau : non polluante si l\'électricité l\'est, mais de rendement très faible.</p>' }) ] },
+        options: [o('b', 'peut être non polluant, mais la chaîne électricité → H<sub>2</sub> → électricité a un rendement faible'), o('f', 'provient d\'une ressource fossile'), o('r', 'restitue presque toute l\'énergie électrique de départ')], bonne: 'b',
+        indices: { f: 'C\'est le dihydrogène produit à partir du méthane (CH<sub>4</sub> + 2 H<sub>2</sub>O → 4 H<sub>2</sub> + CO<sub>2</sub>).', r: 'La chaîne complète électricité → H<sub>2</sub> → électricité ne restitue qu\'environ 30 % de l\'énergie de départ.' },
+        solution: '<p>Électrolyse de l\'eau : non polluante si l\'électricité l\'est.</p><p>La chaîne complète électricité → H<sub>2</sub> → électricité a un rendement faible (environ 30 %).</p>' }) ] },
   ]);
   return carte;
 }
@@ -152,7 +153,7 @@ function aRetenir(c_) {
   const carte = c_.carte('À retenir');
   c_.ajouter(carte, `<div class="cle"><p>Stocker l'énergie sous forme chimique : transformation <b>forcée</b>. La restituer : transformation <b>spontanée</b>.</p></div>
     <div class="cle"><p>Accumulateur : charge forcée (E électrique → E chimique), décharge spontanée (E chimique → E électrique). Plomb (voitures thermiques), lithium (smartphones, voitures électriques).</p></div>
-    <div class="cle"><p>Pile à combustible : 2 H<sub>2</sub> + O<sub>2</sub> → 2 H<sub>2</sub>O (spontanée). H<sub>2</sub> obtenu à partir du méthane (fossile) ou par électrolyse de l'eau (rendement faible).</p></div>
+    <div class="cle"><p>Pile à combustible : 2 H<sub>2</sub> + O<sub>2</sub> → 2 H<sub>2</sub>O (spontanée). H<sub>2</sub> obtenu à partir du méthane (fossile) ou par électrolyse de l'eau (chaîne électricité → H<sub>2</sub> → électricité : rendement d'environ 30 %).</p></div>
     <div class="cle"><p>Photosynthèse (forcée, énergie solaire) : 6 CO<sub>2</sub> + 6 H<sub>2</sub>O → C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6 O<sub>2</sub> ; respiration : la réaction inverse (spontanée).</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_4_questions.html">Questions du module 4 →</a>
       <a class="btn-secondary" style="text-decoration:none" href="module_5.html">Exercices</a>
