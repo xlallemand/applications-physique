@@ -119,16 +119,16 @@
         correction: `<p>C'est une ${c('fusion')} car le noyau le plus lourd est à droite (³₂He, 3 nucléons) : deux noyaux fusionnent en un plus gros.</p>` }),
       partieDefaut(R3, { q: '2. La perte de masse : coefficients (Valider), puis Δm.',
         correction: `${calc('Δm = m(³₂He) − m(¹₁H) − m(²₁H)')}${calc(`Δm = 5,0064 × 10<sup>−27</sup> − 1,6726 × 10<sup>−27</sup> − 3,3434 × 10<sup>−27</sup> = ${c('−9,6 × 10<sup>−30</sup> kg')}`)}` }),
-      scient('3. L\'énergie libérée, en joules.', 'E =', E3, 'J', `${calc('E = |Δm| × c²')}${calc(`E = 9,6 × 10<sup>−30</sup> kg × (3,00 × 10<sup>8</sup> m·s<sup>−1</sup>)² = ${c('8,64 × 10<sup>−13</sup> J')}`)}`, { diag: v => diagE(v, DM3, C) }),
-      nombre('3. La même énergie en MeV (3 chiffres significatifs).', 'E =', E3 / EV / 1e6, 'MeV',
-        `${calc(`E = 8,64 × 10<sup>−13</sup> / 1,602177 × 10<sup>−19</sup> = 5,39 × 10<sup>6</sup> eV`)}${calc(`E = ${c('5,39 MeV')} (1 MeV = 10<sup>6</sup> eV)`)}`, { cs: 3, rel: .006, diag: v => diagMeV(v, E3) }),
+      scient('3. L\'énergie libérée, en joules (2 chiffres significatifs, comme Δm).', 'E =', E3, 'J', `${calc('E = |Δm| × c²')}${calc(`E = 9,6 × 10<sup>−30</sup> kg × (3,00 × 10<sup>8</sup> m·s<sup>−1</sup>)² = 8,64 × 10<sup>−13</sup> J ≈ ${c('8,6 × 10<sup>−13</sup> J')}`)}<p>Δm = −9,6 × 10<sup>−30</sup> kg n'a que 2 chiffres significatifs : E aussi. Pour la suite des calculs, garde 8,64 × 10<sup>−13</sup> J.</p>`, { cs: 2, diag: v => diagE(v, DM3, C) }),
+      nombre('3. La même énergie en MeV (2 chiffres significatifs).', 'E =', E3 / EV / 1e6, 'MeV',
+        `${calc(`E = 8,64 × 10<sup>−13</sup> / 1,602177 × 10<sup>−19</sup> = 5,39 × 10<sup>6</sup> eV`)}${calc(`E ≈ ${c('5,4 MeV')} (1 MeV = 10<sup>6</sup> eV)`)}`, { cs: 2, rel: .01, diag: v => diagMeV(v, E3) }),
       scient('4. a) Le nombre de noyaux d\'hélium 3 dans 5,00 g.', 'N =', N3, 'noyaux',
         `<p>E est l'énergie libérée lors de la formation d'<b>un</b> noyau d'hélium : il faut compter les noyaux d'hélium dans 5,00 g.</p>
           ${calc(`N = m / m(1 noyau) = 5,00 × 10<sup>−3</sup> kg / 5,0064 × 10<sup>−27</sup> kg = ${c('9,99 × 10<sup>23</sup> noyaux')}`)}
           <p><span class="nuc-ou">OU</span></p><div class="ph-defile"><table class="ph-tableau"><thead><tr><th>N (noyaux)</th><th>m (kg)</th></tr></thead><tbody><tr><td>1</td><td>5,0064 × 10<sup>−27</sup></td></tr><tr><td>N</td><td>5 g = 5 × 10<sup>−3</sup> kg</td></tr></tbody></table></div>`,
         { diag: v => diagN(v, 5, 5.0064e-27, '5,00 g') }),
       scient('4. b) L\'énergie libérée lors de la formation de 5,00 g d\'hélium 3.', 'E =', N3 * E3, 'J',
-        calc(`E<sub>5 g</sub> = N × E = 9,99 × 10<sup>23</sup> × 8,64 × 10<sup>−13</sup> J = ${c('8,63 × 10<sup>11</sup> J')}`), { diag: v => diagEtot(v, N3, E3) }),
+        calc(`E<sub>5 g</sub> = N × E = 9,99 × 10<sup>23</sup> × 8,64 × 10<sup>−13</sup> J = 8,63 × 10<sup>11</sup> J ≈ ${c('8,6 × 10<sup>11</sup> J')}`), { cs: 2, diag: v => diagEtot(v, N3, E3) }),
       nombre('5. La masse de pétrole qui libère la même énergie.', 'm =', N3 * E3 / PC, 'kg',
         `<div class="ph-defile"><table class="ph-tableau"><thead><tr><th>m (kg)</th><th>E (J)</th></tr></thead><tbody><tr><td>1</td><td>42 MJ = 42 × 10<sup>6</sup> J</td></tr><tr><td>m</td><td>8,63 × 10<sup>11</sup></td></tr></tbody></table></div>
           ${calc(`m<sub>pétrole</sub> = 1 × 8,63 × 10<sup>11</sup> / 42 × 10<sup>6</sup> ≈ ${c('2,1 × 10<sup>4</sup> kg')}`)}<p>2 chiffres significatifs, comme 42 MJ (2,05 × 10<sup>4</sup> kg avant d'arrondir). Soit environ 21 tonnes de pétrole !</p>`,

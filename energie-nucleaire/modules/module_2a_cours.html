@@ -59,7 +59,8 @@ function etape1(c) {
     ${exemple(`<p class="crs-calc">${L(equation([esp(2, 1), esp(2, 1)], [esp(3, 2), n]))}</p>
       <p>Données : m(²H) = 3,3436 × 10<sup>−27</sup> kg ; m(³He) = 5,0064 × 10<sup>−27</sup> kg ; m(n) = 1,6749 × 10<sup>−27</sup> kg.</p>
       <p class="crs-calc">Δm = m(³He) + m(n) − m(²H) − m(²H)</p>
-      <p class="crs-calc">Δm = 5,0064 × 10<sup>−27</sup> + 1,6749 × 10<sup>−27</sup> − 3,3436 × 10<sup>−27</sup> − 3,3436 × 10<sup>−27</sup> = <span class="c">−5,9 × 10<sup>−30</sup> kg</span></p>`)}`);
+      <p class="crs-calc">Δm = 5,0064 × 10<sup>−27</sup> + 1,6749 × 10<sup>−27</sup> − 3,3436 × 10<sup>−27</sup> − 3,3436 × 10<sup>−27</sup> = <span class="c">−5,9 × 10<sup>−30</sup> kg</span></p>`)}
+    <div class="crs-attention"><p><b>On perd des chiffres en soustrayant.</b> Les masses ont 5 chiffres significatifs, mais elles sont presque égales : Δm n'en a plus que 2. Garde toutes les décimales des masses jusqu'à la fin du calcul.</p></div>`);
   const dm = 6.6446e-27 - 5.0074e-27 - 1.6726e-27;
   c.aToi(carte, [
     { titre: 'Le signe de Δm', parties: [{ type: 'choix', q: 'Pour une réaction nucléaire, on trouve Δm < 0. Cela signifie :', colonne: true,

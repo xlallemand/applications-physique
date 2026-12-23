@@ -51,6 +51,8 @@ const EN_U = [
 ];
 const somme = l => l.reduce((s, m) => s + m.x.k * m.m.v, 0);
 const dmDe = r => somme(r.d) - somme(r.g);
+// Δm très petit devant les masses (fusions de deutérium) : il ne reste que 2 chiffres significatifs
+const csDe = r => (!r.unite && Math.abs(dmDe(r)) < 1e-29 ? 2 : 3), nCs = r => `${csDe(r)} chiffres significatifs`;
 const eqDe = r => L(equation(r.g.map(m => m.x), r.d.map(m => m.x)));
 const donnees = r => `<p class="ph-donnees">${r.g.concat(r.d).filter((m, i, t) => t.findIndex(u => u.x.A === m.x.A && u.x.Z === m.x.Z && u.x.s === m.x.s) === i)
   .map(m => `${NUC.mDe(m.x)} = ${m.m.t} ${r.unite || 'kg'}`).join(' ; ')}.</p>`;
@@ -62,14 +64,14 @@ const nombre = (q, label, valeur, unite, diag, correction, opts) => Object.assig
 function qDm() {
   const r = hasard(KG)();
   return { theme: 'Défaut de masse', consigne: 'Calcule le défaut de masse de cette réaction avec le tableau.', enonce: `<p class="ph-calc">${eqDe(r)}</p>${donnees(r)}`,
-    parties: [partieDefaut(r, { q: 'Coefficients (Valider), puis Δm (3 chiffres significatifs au moins).', solution: `<p>Δm = m<sub>produits</sub> − m<sub>réactifs</sub> = ${sciCourt(dmDe(r), 4)} kg.</p>` })] };
+    parties: [partieDefaut(r, { q: 'Coefficients (Valider), puis Δm (' + nCs(r) + ' au moins).', solution: `<p>Δm = m<sub>produits</sub> − m<sub>réactifs</sub> = ${sciCourt(dmDe(r), 4)} kg.</p>` })] };
 }
 // énergie libérée en joules
 function qE() {
   const r = hasard(KG)(), dm = dmDe(r), c = cDonne(), E = Math.abs(dm) * c.v * c.v;
   return { theme: 'Énergie libérée', enonce: `<p class="ph-calc">${eqDe(r)}</p><p>Δm = ${sciCourt(dm, 5)} kg. ${c.t}</p>`,
-    parties: [sci('Calcule l\'énergie libérée en joules.', 'E<sub>lib</sub> =', E, 'J', v => diagE(v, dm, c.v),
-      `<p class="ph-calc">E<sub>lib</sub> = |Δm| × c² = ${sciCourt(Math.abs(dm), 5)} × ${c.v === C ? '(3,00 × 10<sup>8</sup>)²' : '299 792 458²'} = ${sciTxt(E, 3)} J</p>${c.v === C ? '<p>c n\'est pas donné : on prend c = 3,00 × 10<sup>8</sup> m·s<sup>−1</sup>.</p>' : ''}`)] };
+    parties: [sci(`Calcule l'énergie libérée en joules (${nCs(r)}).`, 'E<sub>lib</sub> =', E, 'J', v => diagE(v, dm, c.v),
+      `<p class="ph-calc">E<sub>lib</sub> = |Δm| × c² = ${sciCourt(Math.abs(dm), 5)} × ${c.v === C ? '(3,00 × 10<sup>8</sup>)²' : '299 792 458²'} = ${sciTxt(E, csDe(r))} J</p>${c.v === C ? '<p>c n\'est pas donné : on prend c = 3,00 × 10<sup>8</sup> m·s<sup>−1</sup>.</p>' : ''}`, { cs: csDe(r) })] };
 }
 // conversion J → MeV ou MeV → J
 function qMeV() {
@@ -119,8 +121,8 @@ function qNotion() {
 function qChaine() {
   const r = hasard(KG)(), dm = dmDe(r), c = cDonne(), E = Math.abs(dm) * c.v * c.v;
   return { theme: 'Énergie en J puis en MeV', enonce: `<p class="ph-calc">${eqDe(r)}</p><p>Δm = ${sciCourt(dm, 5)} kg. ${c.t} 1 MeV = 1,60 × 10<sup>−13</sup> J.</p>`,
-    parties: [sci('a) L\'énergie libérée en joules.', 'E =', E, 'J', v => diagE(v, dm, c.v), `<p class="ph-calc">E = ${sciCourt(Math.abs(dm), 5)} × ${c.v === C ? '(3,00 × 10<sup>8</sup>)²' : '299 792 458²'} = ${sciTxt(E, 3)} J</p>`),
-      nombre('b) La même énergie en MeV (3 chiffres significatifs).', 'E =', E / MEV, 'MeV', v => diagMeV(v, E), `<p class="ph-calc">E = ${sciTxt(E, 3)} / 1,60 × 10<sup>−13</sup> = ${fmt(+(E / MEV).toPrecision(3))} MeV</p>`, { cs: 3 })] };
+    parties: [sci(`a) L'énergie libérée en joules (${nCs(r)}).`, 'E =', E, 'J', v => diagE(v, dm, c.v), `<p class="ph-calc">E = ${sciCourt(Math.abs(dm), 5)} × ${c.v === C ? '(3,00 × 10<sup>8</sup>)²' : '299 792 458²'} = ${sciTxt(E, csDe(r))} J</p>`, { cs: csDe(r) }),
+      nombre(`b) La même énergie en MeV (${nCs(r)}).`, 'E =', E / MEV, 'MeV', v => diagMeV(v, E), `<p class="ph-calc">E = ${sciTxt(E, 3)} / 1,60 × 10<sup>−13</sup> = ${fmt(+(E / MEV).toPrecision(csDe(r)))} MeV</p>`, { cs: csDe(r), rel: csDe(r) === 2 ? .02 : .01 })] };
 }
 
 function tirage() {
