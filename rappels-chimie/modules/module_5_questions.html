@@ -32,8 +32,11 @@ const pres = (a, b, t) => Math.abs(a - b) <= (t || .02) * Math.abs(b);
 const diag = (v, l) => { const x = l.find(x => x && pres(v, x[0])); return x ? x[1] : null; };
 const aq = x => `${f(x)}(aq)`;
 const eq = s => `${f(s.F)}(s) → ${s.ions.map(i => `${i.n > 1 ? i.n + ' ' : ''}${aq(i.x)}`).join(' + ')}`;
-const avecCoef = () => hasard(RC.SOLIDES.filter(s => s.ions.some(i => i.n > 1)));
-const solide = () => hasard(RC.SOLIDES);
+// solides tirés sans remise dans une série : jamais deux fois la même équation de dissolution
+const paquets = {};
+const piocher = (cle, liste) => { if (!paquets[cle] || !paquets[cle].length) paquets[cle] = melanger(liste); return paquets[cle].pop(); };
+const avecCoef = () => piocher('coef', RC.SOLIDES.filter(s => s.ions.some(i => i.n > 1)));
+const solide = () => piocher('tous', RC.SOLIDES);
 const ionMult = s => s.ions.find(i => i.n > 1) || s.ions[1];
 
 /* ---------- équation de dissolution ---------- */
@@ -117,7 +120,7 @@ function magnesium() {
 RC.serie({
   app: document.getElementById('app'), badge: 'MODULE 5 · QUESTIONS', titre: 'Dissolution et concentration des ions',
   intro: '<p class="er-contexte">Dix questions : équations de dissolution, concentration en soluté apporté, concentration des ions et l\'inverse, notations, masse à dissoudre.</p>',
-  questions: () => [equation(), solute(), ions(), versSolute(), notation(), equation(), ions(), masse(), magnesium(), hasard([solute, versSolute, masse])()],
+  questions: () => { delete paquets.coef; delete paquets.tous; return [equation(), solute(), ions(), versSolute(), notation(), equation(), ions(), masse(), magnesium(), hasard([solute, versSolute, masse])()]; },
   revoir: { href: 'module_5_cours.html', label: 'Revoir le cours' },
   suite: { href: 'module_6_cours.html', label: 'Module 6 : tableau d\'avancement →' },
 });
