@@ -41,7 +41,7 @@ const fH = MOL.formuleHTML;
 const f = v => AV.fmt(v);
 const eq = q => `<p class="av-equation">${AV.equationHTML(q)}</p>`;
 const xm = 'x<sub>max</sub>';
-const melange = q => `On mélange ${q.r.map((s, k) => `${f(q.n0[k])} mol de ${fH(s)}`).join(' et ')}.`;
+const melange = q => `On mélange ${q.r.map((s, k) => `${AV.fmt(q.n0[k], q.mode)} mol de ${fH(s)}`).join(' et ')}.`;
 // Tableau guidé en mol (AV.Exercice étape par étape)
 const guide = q => AV.partieExercice(Object.assign({}, q, { unite: 'mol', mode: q.mode || 'decimal', etapes: ['initial', 'cours', 'hyp', 'concl', 'final'] }));
 const hyp = s => `Si ${fH(s)} est limitant : ${xm} =`;
