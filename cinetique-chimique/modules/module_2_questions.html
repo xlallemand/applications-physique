@@ -57,10 +57,11 @@ function t12Reactif() {
       solution: demo([`> [R]<sub>0</sub> / 2 = ${fmt(c0 / 2)} mmol·L<sup>−1</sup>`, `${T12} ≈ ${fmt(t12)} s`]) })] };
 }
 function excesMilieu() {
-  const [n0, nf] = hasard([[.45, .20], [.80, .30], [.60, .25], [1.2, .40]]), m = (n0 + nf) / 2;
-  return { theme: 'Réactif en excès', enonce: `<p>Un réactif en excès passe de ${fmt(n0)} mol au début à ${fmt(nf)} mol à la fin de la transformation.</p>`,
+  const [n0, nf] = hasard([[.45, .20], [.80, .30], [.60, .24], [1.2, .40]]), m = (n0 + nf) / 2;
+  const q = v => fmt(v, 2);      // quantités écrites avec 2 décimales
+  return { theme: 'Réactif en excès', enonce: `<p>Un réactif en excès passe de ${q(n0)} mol au début à ${q(nf)} mol à la fin de la transformation.</p>`,
     parties: [nb(`Quelle quantité en reste-t-il à ${T12} ?`, 'n =', m, 'mol', { diag: v => (Math.abs(v - n0 / 2) < .01 ? 'Il est en excès : la moitié du chemin est entre la valeur initiale et la valeur finale, pas la moitié de la valeur initiale.' : 'Mi-chemin entre la valeur initiale et la valeur finale.'),
-      solution: demo([`n(${T12}) = ${fr(fmt(n0) + ' + ' + fmt(nf), '2')}`, `= ${fmt(m)} mol`]) })] };
+      solution: demo([`n(${T12}) = ${fr(q(n0) + ' + ' + q(nf), '2')}`, `${Math.abs(m * 100 - Math.round(m * 100)) > .01 ? '≈' : '='} ${q(m)} mol`]) })] };
 }
 function vApp() {
   const cf = hasard([20, 30]), t12 = hasard([4, 6]), k = Math.LN2 / t12, pente = cf * k;
@@ -74,16 +75,16 @@ function vDisp() {
   const cas = hasard([{ a: [0, 250], b: [34.7, 0], t: 0 }, { a: [10, 62], b: [20, 37], t: 15 }, { a: [0, .625], b: [24, 0], t: 0 }]);
   const pente = (cas.b[1] - cas.a[1]) / (cas.b[0] - cas.a[0]), v = -pente;
   const u = cas.a[1] < 1 ? 'mol·L<sup>−1</sup>·h<sup>−1</sup>' : cas.a[1] > 200 ? MLM : 'mmol·L<sup>−1</sup>·h<sup>−1</sup>';
-  return { theme: 'Vitesse de disparition', enonce: `<p>La tangente à la courbe de concentration d'un réactif R à la date t = ${cas.t} passe par A(${fmt(cas.a[0])} ; ${fmt(cas.a[1])}) et B(${fmt(cas.b[0])} ; ${fmt(cas.b[1])}).</p>`,
+  return { theme: 'Vitesse de disparition', enonce: `<p>La tangente à la courbe de concentration d'un réactif R à la date t = ${cas.t}${cas.t ? ' h' : ''} passe par A(${fmt(cas.a[0])} ; ${fmt(cas.a[1])}) et B(${fmt(cas.b[0])} ; ${fmt(cas.b[1])}).</p>`,
     parties: [nb('Calcule la vitesse volumique de disparition de R à cette date.', 'v<sub>disp</sub> =', v, u, { calc: true, signe: true,
       diag: x => (Math.abs(x + v) < .02 * v ? 'Une vitesse de disparition est positive : v<sub>disp</sub> = −d[R]/dt.' : 'Coefficient directeur de la tangente, puis changement de signe.'),
       solution: demo([`> coefficient directeur : ${fr(`${fmt(cas.b[1])} − ${fmt(cas.a[1])}`, `${fmt(cas.b[0])} − ${fmt(cas.a[0])}`)} ≈ −${cs(v, 2)}`, `v<sub>disp</sub> = −${dd('[R]')} ≈ ${cs(v, 2)} ${u}`]) })] };
 }
 function conversion() {
   const v = hasard([1.5, 2.4, 0.60, 7.2]), r = v * 1e-3 / 60;
-  return { theme: 'Unités de vitesse', parties: [{ type: 'sci', q: `Convertis v = ${fmt(v)} ${MLM} en mol·L<sup>−1</sup>·s<sup>−1</sup>.`, label: 'v =', valeur: r, cs: 2, unite: 'mol·L<sup>−1</sup>·s<sup>−1</sup>', calc: true,
+  return { theme: 'Unités de vitesse', parties: [{ type: 'sci', q: `Convertis v = ${cs(v, 2)} ${MLM} en mol·L<sup>−1</sup>·s<sup>−1</sup>.`, label: 'v =', valeur: r, cs: 2, unite: 'mol·L<sup>−1</sup>·s<sup>−1</sup>', calc: true,
     diag: x => (Math.abs(x - v * 1e-3 * 60) < .03 * v * 0.06 ? '1 min = 60 s : une vitesse par seconde est 60 fois plus petite qu\'une vitesse par minute.' : '1 mmol = 10<sup>−3</sup> mol ; 1 min = 60 s.'),
-    solution: demo([`v = ${fr(`${fmt(v)} × 10<sup>−3</sup> mol`, 'L × 60 s')}`, `≈ ${sci(r, 2)} mol·L<sup>−1</sup>·s<sup>−1</sup>`]) }] };
+    solution: demo([`v = ${fr(`${cs(v, 2)} × 10<sup>−3</sup> mol`, 'L × 60 s')}`, `≈ ${sci(r, 2)} mol·L<sup>−1</sup>·s<sup>−1</sup>`]) }] };
 }
 function evolution() {
   return { theme: 'Évolution de la vitesse', parties: [choix('Au cours d\'une transformation à température constante, la vitesse volumique de disparition d\'un réactif :',
@@ -92,16 +93,16 @@ function evolution() {
 }
 function absorbance() {
   const [Af, k] = hasard([[0.80, 320], [1.2, 400], [0.60, 250], [0.96, 480]]), c = Af / k;
-  return { theme: 'Absorbance et concentration', enonce: `<p>On suit la formation du diiode, seule espèce colorée, par spectrophotométrie : A = k [I<sub>2</sub>] avec k = ${k} L·mol<sup>−1</sup>. À la fin, A = ${fmt(Af)}.</p>`,
+  return { theme: 'Absorbance et concentration', enonce: `<p>On suit la formation du diiode, seule espèce colorée, par spectrophotométrie : A = k [I<sub>2</sub>] avec k = ${k} L·mol<sup>−1</sup>. À la fin, A = ${cs(Af, 2)}.</p>`,
     parties: [{ type: 'sci', q: 'Calcule la concentration finale en diiode.', label: '[I<sub>2</sub>]<sub>f</sub> =', valeur: c, cs: 2, unite: 'mol·L<sup>−1</sup>', calc: true,
       diag: x => (Math.abs(x - Af * k) < .05 * Af * k ? 'A = k c donne c = A / k : on divise.' : 'c = A / k.'),
-      solution: demo([`[I<sub>2</sub>]<sub>f</sub> = ${fr('A', 'k')}`, `= ${fr(fmt(Af), String(k))}`, `≈ ${sci(c, 2)} mol·L<sup>−1</sup>`]) }] };
+      solution: demo([`[I<sub>2</sub>]<sub>f</sub> = ${fr('A', 'k')}`, `= ${fr(cs(Af, 2), String(k))}`, `≈ ${sci(c, 2)} mol·L<sup>−1</sup>`]) }] };
 }
 function conductivite() {
   const [n0, sinf, s] = hasard([[1.8, 8.4, 6.1], [1.8, 8.4, 4.0], [2.5, 10.0, 7.5], [3.0, 12.0, 4.8]]), x = n0 * s / sinf;
-  return { theme: 'Conductivité et avancement', enonce: `<p>Hydrolyse de n<sub>0</sub> = ${fmt(n0)} mmol de chlorure de tertiobutyle : des ions sont formés, la conductivité est proportionnelle à l'avancement, x = n<sub>0</sub> σ / σ<sub>∞</sub>. À la fin, σ<sub>∞</sub> = ${fmt(sinf)} mS·cm<sup>−1</sup>.</p>`,
-    parties: [nb(`Calcule l'avancement quand σ = ${fmt(s)} mS·cm<sup>−1</sup>.`, 'x =', x, 'mmol', { calc: true, diag: () => 'x = n<sub>0</sub> × σ / σ<sub>∞</sub>.',
-      solution: demo([`x = n<sub>0</sub> × ${fr('σ', 'σ<sub>∞</sub>')}`, `= ${fmt(n0)} × ${fr(fmt(s), fmt(sinf))}`, `≈ ${cs(x, 2)} mmol`]) })] };
+  return { theme: 'Conductivité et avancement', enonce: `<p>Hydrolyse de n<sub>0</sub> = ${fmt(n0, 1)} mmol de chlorure de tertiobutyle : des ions sont formés, la conductivité est proportionnelle à l'avancement, x = n<sub>0</sub> σ / σ<sub>∞</sub>. À la fin, σ<sub>∞</sub> = ${fmt(sinf, 1)} mS·cm<sup>−1</sup>.</p>`,
+    parties: [nb(`Calcule l'avancement quand σ = ${fmt(s, 1)} mS·cm<sup>−1</sup>.`, 'x =', x, 'mmol', { calc: true, diag: () => 'x = n<sub>0</sub> × σ / σ<sub>∞</sub>.',
+      solution: demo([`x = n<sub>0</sub> × ${fr('σ', 'σ<sub>∞</sub>')}`, `= ${fmt(n0, 1)} × ${fr(fmt(s, 1), fmt(sinf, 1))}`, `≈ ${cs(x, 2)} mmol`]) })] };
 }
 function coefficients() {
   const v = hasard([2.6, 1.8, 3.4]);
