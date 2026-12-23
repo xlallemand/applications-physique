@@ -78,7 +78,9 @@ function etape1(c) {
       <p class="co-eq">${CO.equation('CH4')}</p>
       <p class="co-formule">${relation('CH4')}</p>
       <p>Si 3 mol de ${fH('CH4')} brûlent :</p>
-      <p class="crs-calc">n(${fH('O2')}) = 2 × 3 = <span class="c">6 mol</span> consommées · n(${fH('CO2')}) = <span class="c">3 mol</span> et n(${fH('H2O')}) = 2 × 3 = <span class="c">6 mol</span> formées</p>`)}`);
+      <p class="crs-calc">n(${fH('O2')}) = 2 × 3 = <span class="c">6 mol</span> consommées · n(${fH('CO2')}) = <span class="c">3 mol</span> et n(${fH('H2O')}) = 2 × 3 = <span class="c">6 mol</span> formées</p>`)}
+    <div class="cle"><p><b class="cle-titre">Dans l'air, le dioxygène est en excès</b> · Il y en a toujours assez : le combustible brûle entièrement. C'est donc le combustible qui fixe les quantités formées.</p>
+      <p>Si la quantité de dioxygène est limitée, on cherche d'abord le <b>réactif limitant</b> : voir l'exemple de l'exercice 15.</p></div>`);
   const n1 = hasard([2, 4, 5]), n2 = hasard([0.5, 1.5, 2.5]);
   c.aToi(carte, [
     itemRel('Le dioxygène consommé', 'CH4', 0, n1, 1, `${n1} mol de méthane brûlent.`, 'Quelle quantité de dioxygène est consommée ?'),

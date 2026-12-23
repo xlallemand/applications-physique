@@ -112,6 +112,14 @@
       <p>• Il reste du réactif B en excès : n(B)<sub>f</sub> = n(B)<sub>i</sub> − ${frac('<i>b</i>', '<i>a</i>')} × n(A)<sub>i</sub>.</p>
     </div>`;
 
+  // exemple traité, avec un autre combustible : c'est le dioxygène qui est limitant
+  const exempleLimitant = `<div class="cours-exemple"><p class="cours-exemple-t">Exemple</p>
+      <p>On enflamme 2 mol de propane avec 8 mol de dioxygène.</p>
+      <p class="co-eq">${equation('C3H8')}</p>
+      ${calc(`${frac(n('C3H8'), 1)} = ${frac('2', '1')} = 2 mol`)}${calc(`${frac(n('O2'), 5)} = ${frac('8', '5')} = 1,6 mol`)}
+      <p>1,6 &lt; 2 : le <b>dioxygène</b> est le réactif limitant, même s'il y a plus de moles de dioxygène.</p>
+      <p>Les produits se calculent avec le plus petit quotient :</p>${calc(`${n('CO2')} = 3 × 1,6 = ${c('4,8 mol')}`)}</div>`;
+
   // chaudière à condensation (exercice 21), redessinée
   const chaudiere = `<svg class="co-fig" viewBox="0 0 440 230" role="img" aria-label="Chaudière à condensation : le brûleur chauffe l'eau du circuit (partie évaporation) ; les fumées passent ensuite sur le serpentin où revient l'eau froide du radiateur : la vapeur d'eau s'y condense (partie condensation) et l'eau liquide est évacuée.">
       <g font-family="Hanken Grotesk, Arial, sans-serif" font-size="12" fill="#16181d">
@@ -336,6 +344,7 @@
         <p class="er-contexte"><b>a)</b> Écrire et équilibrer l'équation-bilan de la réaction considérée comme totale. <b>b)</b> Calculer le nombre de moles d'éthanol introduit. <b>c)</b> En déduire le réactif limitant.
           <b>d)</b> Déterminer le nombre de moles des différents produits formés. <b>e)</b> En déduire la masse de CO<sub>2</sub> et la masse de vapeur d'eau générées. <b>f)</b> Quelle est l'énergie libérée par la combustion totale de l'alcool ?</p>
         ${encadreLimitant}
+        ${exempleLimitant}
         ${lienApp('../../avancement-reaction/modules/module_7.html', 'Revoir le réactif limitant : application « Avancement d\'une réaction », module 7.', 'Réactif limitant')}`,
       parties: [
         schema('C2H5OH', { m0: '#m', n0: '?', n1: '#o2', n2: '?', n3: '?', m2: '?', m3: '?', E: [['PC', '#pc'], ['E', '?']] }, [
