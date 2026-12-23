@@ -44,9 +44,9 @@ const lineaire = n => 'C'.repeat(n);
 
 /* ---------- 1. Les alcanes ---------- */
 function etape1(c) {
-  const carte = c.carte('1. Les alcanes à chaîne ouverte : CₙH₂ₙ₊₂');
+  const carte = c.carte('1. Les alcanes à chaîne ouverte : CₙH₂ₙ₊₂');
   c.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p><b class="cle-titre">Définition.</b> Un <b>alcane</b> est un hydrocarbure <b>saturé</b> : il ne contient que des atomes C et H, liés par des <b>liaisons simples</b>. À <b>chaîne ouverte</b> (pas de cycle), sa formule brute est <b>C<sub>n</sub>H<sub>2n+2</sub></b> (n : nombre de C).</p></div>
+      <div class="cle"><p><b class="cle-titre">Définition.</b> Un <b>alcane</b> est un hydrocarbure <b>saturé</b> : il ne contient que des atomes C et H, liés par des <b>liaisons simples</b>. À <b>chaîne ouverte</b> (pas de cycle), sa formule brute est <b>C<sub>n</sub>H<sub>2n+2</sub></b> (n : nombre de C).</p></div>
     </div>
     ${exemple(`<div class="nom-mols">${molHTML('CCC', { titre: 'Propane', ecriture: 'semi' })}</div>
       <p>Le propane a 3 C : 2 × 3 + 2 = 8 H, formule brute C<sub>3</sub>H<sub>8</sub>. On le vérifie : 3 + 2 + 3 = 8 H.</p>`)}`);
@@ -84,7 +84,7 @@ function etape2(c) {
 /* ---------- À retenir ---------- */
 function aRetenir(c) {
   const carte = c.carte('À retenir');
-  c.ajouter(carte, `<div class="cle"><p>Un <b>alcane</b> : C et H, liaisons simples ; à chaîne ouverte, formule brute <b>C<sub>n</sub>H<sub>2n+2</sub></b>.</p></div>
+  c.ajouter(carte, `<div class="cle"><p>Un <b>alcane</b> : C et H, liaisons simples ; à chaîne ouverte, formule brute <b>C<sub>n</sub>H<sub>2n+2</sub></b>.</p></div>
     <div class="cle"><p>Méthane, éthane, propane, butane, pentane, hexane, heptane, octane, nonane, décane : 1 à 10 C.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2b_cours.html">Cours : nommer un alcane ramifié →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#lineaires">Fiche récapitulative</a></div>`);

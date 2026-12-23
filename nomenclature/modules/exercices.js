@@ -2,14 +2,14 @@
    Exercices du module 4 (application « Nomenclature ») :
    ceux de la feuille, dans le même ordre et avec la même numérotation,
    « Exercices 2 à 10 » (sans 1 : exercices en ligne, remplacés par les
-   séries ; sans 8 : isomères, hors de cette application ; le 4 est fait
-   avec le 2 et le 3).
+   séries ; le 4 est fait avec le 2 et le 3). L'énoncé du 8 (isomères)
+   a été écrit pour l'application.
 
    Chaque exercice : { id, num, groupe, titre, desc, contexte (HTML), parties: () => [p] }
    Chaque partie suit le format de NOM.PARTIES ; p.correction : correction
    détaillée (la molécule dessinée par le moteur, groupe entouré, nom du
    groupe et famille entre parenthèses, nom en couleurs).
-   Une partie par lettre (ex. 2, 3, 5, 6, 7, 10) ou par ligne du tableau
+   Une partie par lettre (ex. 2, 3, 5, 6, 7, 8, 10) ou par ligne du tableau
    (ex. 9) ; plusieurs outils à la suite dans une partie : NOM.enchainer.
 
    Données vérifiées par un script (noms et SMILES du prompt, ORGA.nommer).
@@ -76,6 +76,14 @@
   const duNom = (liste, ec) => () => liste.map(([l, s, nom]) => Object.assign(
     O.partieDessin(mol(s), { ecriture: ec, nom, nomDirect: 'erreur', q: `<b>${l}.</b> ${nom}` }), { correction: corrige(s, ec, { groupes: false }) }));
 
+  /* ---------- Ex. 8 : isomères de constitution (énoncé écrit pour l'application) ---------- */
+  const { ISOMERES, partieIsomeres } = window.NOM;
+  const iso = id => ISOMERES.find(x => x.id === id);
+  const ex8 = () => [['a', 'C5H12'], ['b', 'C3H7Cl'], ['c', 'C4H10O'], ['d', 'C4H8O']].map(([l, id]) => {
+    const x = iso(id);
+    return partieIsomeres(x, { combien: false, q: `<b>${l}.</b> Dessine tous les isomères de formule brute ${O.formuleHTML(id)}${x.quoi ? ' ' + x.quoi : ''}, un par un.` });
+  });
+
   /* ---------- Ex. 9 : compléter le tableau (pour chaque ligne, les deux cases vides) ---------- */
   // [n°, SMILES, case donnée ('semi', 'topo' ou 'nom'), nom écrit sur la feuille]
   const EX9 = [[1, 'C=C(C)CC', 'semi'], [2, 'CC(C)C(C)C(C)(C)C', 'topo'], [3, 'CCCC(CC)C(C)C', 'nom'], [4, 'CCC(C)(O)C(C)C', 'semi'], [5, 'C=C(CC)CC(C)C', 'topo'], [6, 'CCCC(C)C(=O)O', 'nom'],
@@ -115,6 +123,9 @@
     { id: '7', num: '7', groupe: 'noms', titre: 'Exercice 7 : écrire une formule topologique à partir d\'un nom', desc: '8 noms : dessiner la formule topologique',
       contexte: CTX('Exercice 7 : écrire une formule topologique à partir d\'un nom.', 'Écrire les formules topologiques des molécules suivantes.'),
       parties: duNom(EX7, 'topo') },
+    { id: '8', num: '8', groupe: 'isomeres', titre: 'Exercice 8 : isomères de constitution', desc: 'Quatre formules brutes : dessiner tous les isomères demandés',
+      contexte: CTX('Exercice 8 : isomères de constitution.', 'Pour chaque formule brute, dessiner tous les isomères demandés. Quand tu penses les avoir tous, touche « Je les ai tous ».'),
+      parties: ex8 },
     { id: '9a', num: '9', groupe: 'noms', titre: 'Exercice 9 : compléter le tableau (lignes 1 à 7)', desc: 'Pour chaque ligne, les deux cases vides : semi-développée, topologique ou nom',
       contexte: CTX('Exercice 9 : compléter les tableaux suivants (lignes 1 à 7).', 'Chaque ligne donne une case : formule semi-développée, formule topologique ou nom. Complète les deux autres.'), parties: ex9(1, 7) },
     { id: '9b', num: '9', groupe: 'noms', titre: 'Exercice 9 : compléter le tableau (lignes 8 à 15)', desc: 'Pour chaque ligne, les deux cases vides',
@@ -128,6 +139,7 @@
     { id: 'ecritures', titre: 'Changer d\'écriture et reconnaître le groupe' },
     { id: 'groupes', titre: 'Plusieurs groupes caractéristiques' },
     { id: 'noms', titre: 'Nommer et dessiner' },
+    { id: 'isomeres', titre: 'Isomères' },
   ];
   window.NOM.EXERCICES = EXERCICES;
   window.NOM.GROUPES_EX = GROUPES_EX;

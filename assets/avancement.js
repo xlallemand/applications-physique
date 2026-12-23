@@ -212,8 +212,8 @@
       'module_1_carte', 'module_2_cours', 'module_2_questions', 'module_3_cours', 'module_3_questions',
       'module_4_cours', '↗dilution/index', 'module_4_questions', 'module_5_cours', '↗dissolution/index', 'module_5_questions',
       'module_6_cours', 'module_6_questions'] },
-    'nomenclature': { ex: 9, pages: [
-      'module_1a_cours', 'module_1b_cours', 'module_1c_cours', 'module_1_dessin', 'module_1_libre', 'module_1_conversion', 'module_1_questions',
+    'nomenclature': { ex: 10, pages: [
+      'module_1a_cours', 'module_1b_cours', 'module_1c_cours', 'module_1d_cours', 'module_1_dessin', 'module_1_libre', 'module_1_conversion', 'module_1_isomeres', 'module_1_questions',
       'module_2a_cours', 'module_2b_cours', 'module_2c_cours', 'module_2d_cours', 'module_2_nommer', 'module_2_dessiner', 'module_2_questions',
       'module_3a_cours', 'module_3b_cours', 'module_3c_cours', 'module_3d_cours', 'module_3e_cours', 'module_3_entourer', 'module_3_nommer', 'module_3_dessiner', 'module_3_questions'] },
     'analyse-physique': { ex: 21, pages: [

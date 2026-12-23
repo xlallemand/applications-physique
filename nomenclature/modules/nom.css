@@ -239,6 +239,14 @@ sub, sup { font-size: .7em; line-height: 0; }
 /* Encadré « Pour t'entraîner, sans fin » des ateliers à molécules tirées au hasard */
 .nom-mode { margin-top: 12px; }
 
+/* isomères : liste des isomères trouvés, compteur, isomère déjà trouvé mis en valeur */
+.nom-isos { grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); }
+.nom-isos:empty { display: none; }
+.nom-isos .nom-mol { background: var(--paper); }
+.nom-iso-compte { margin: 4px 0; }
+.nom-iso-deja { outline: 3px solid var(--danger); }
+.nom-iso-reg { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+
 /* ---------- exercices : lettres déjà faites, repliées ---------- */
 .ph-faites { background: var(--paper); border-radius: 14px; padding: 10px 14px; margin-bottom: 14px; }
 .ph-faites summary { cursor: pointer; font-weight: 700; color: var(--ink-2); min-height: 28px; }

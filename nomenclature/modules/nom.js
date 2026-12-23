@@ -32,6 +32,9 @@
    NOM.atelier(o)                     atelier « infini » : une tâche à la fois, au hasard ou dans l'ordre (faites gardées dans « nomenclature-ateliers »)
    NOM.aidesAtelier(cle, liste), NOM.aidesNommer(liste)   aides d'un atelier, réglées une à une
    NOM.reglagesAides(zone, aides, surChange)   une case à cocher par aide (carte « Réglages » de l'atelier)
+   NOM.ISOMERES, NOM.partieIsomeres(x, op)   dessiner tous les isomères d'une formule brute, un par un
+   NOM.partieUnIsomere(m, exemple, fb)   dessiner un isomère de m, n'importe lequel
+   NOM.paireIsomeres(cas), NOM.autrement(mol)   deux dessins à comparer : isomères, même molécule ou formules différentes
    NOM.partieAutres(fabriquer, op)    partie à refaire avec une autre molécule (« À toi »)
    NOM.PLAN, NOM.menu(cle), NOM.accueil(zone), NOM.marquer(info)
 
@@ -205,7 +208,7 @@
     // exercice : range une partie terminée dans un bloc à déplier (« a. : juste (revoir) »)
     function plier(d, p, x, k) {
       const nom = (/<b>(.*?)<\/b>/.exec(p.q || '') || [])[1] || `Partie ${k + 1}`;
-      const b = el('details', 'ph-faites', `<summary>${nom.replace(/\.$/, '')} : ${x.vue ? 'correction affichée' : x.erreurs ? 'juste après une erreur' : 'juste ✓'} (revoir)</summary>`);
+      const b = el('details', 'ph-faites', `<summary>${nom.replace(/\.$/, '')} : ${x.vue ? 'correction affichée' : x.erreurs ? 'juste après une erreur' : 'juste ✓'} (revoir)</summary>`);
       d.replaceWith(b);
       b.appendChild(d);
     }
@@ -531,7 +534,7 @@
           const s = zone.querySelector('[data-a="suite"]');
           const dernier = opts.ordre && items.indexOf(element) === items.length - 1;
           s.innerHTML = `<button type="button" class="${dernier ? 'btn-secondary' : 'btn-primary'}">${dernier ? opts.recommencer || '↺ Recommencer depuis le début' : opts.suivant || 'Molécule suivante →'}</button>`;
-          if (etat.vue) s.insertAdjacentHTML('afterbegin', '<p class="er-petit" style="flex-basis:100%">Réponse affichée : cette tâche ne compte pas pour finir l\'atelier.</p>');
+          if (etat.vue) s.insertAdjacentHTML('afterbegin', '<p class="er-petit" style="flex-basis:100%">Réponse affichée : cette tâche ne compte pas pour finir l\'atelier.</p>');
           s.querySelector('button').onclick = () => nouvelle(true);
           setTimeout(() => s.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
         },
@@ -572,6 +575,121 @@
         return { montrer() { premiere = false; const b = zone.querySelector('.ph-partie-aide button'); if (b) b.click(); } };
       },
     };
+  }
+
+  /* ============================================================
+     ISOMÈRES DE CONSTITUTION (cours 1d, atelier, série 1, exercice 8)
+     ISOMERES : pour chaque formule brute, toutes les molécules à trouver ; quoi : précision de l'énoncé
+       (« alcools »), hors : ce qu'on répond à un isomère qui n'est pas demandé.
+     partieIsomeres(x, op) : l'élève dessine les isomères un par un ; chaque dessin est comparé
+       (ORGA.meme) à ceux déjà trouvés ; op.combien (false : le nombre d'isomères n'est pas donné).
+     ============================================================ */
+  const ISOMERES = [
+    { id: 'C4H10', mols: ['CCCC', 'CC(C)C'] },
+    { id: 'C3H7Cl', mols: ['CCCCl', 'CC(Cl)C'] },
+    { id: 'C5H12', mols: ['CCCCC', 'CC(C)CC', 'CC(C)(C)C'] },
+    { id: 'C3H8O', mols: ['CCCO', 'CC(O)C', 'CCOC'], note: 'CH₃–CH₂–O–CH₃ n\'est pas un alcool : l\'O est au milieu de la chaîne, entre deux C.' },
+    { id: 'C4H8', quoi: 'avec une double liaison', mols: ['C=CCC', 'CC=CC', 'C=C(C)C'], hors: 'c\'est bien un isomère, mais il est cyclique : ici, on cherche ceux qui ont une double liaison' },
+    { id: 'C3H9N', mols: ['CCCN', 'CC(N)C', 'CCNC', 'CN(C)C'], note: 'Le N fait 3 liaisons : il peut être au bout de la chaîne ou au milieu, lié à deux ou trois C.' },
+    { id: 'C4H10O', quoi: 'avec un groupe –OH', mols: ['CCCCO', 'CCC(O)C', 'CC(C)CO', 'CC(C)(O)C'], hors: 'c\'est bien un isomère, mais il n\'a pas de groupe –OH : ici, l\'O doit être au bout d\'une liaison, avec son H' },
+    { id: 'C4H8O', quoi: 'avec un groupe C=O', mols: ['CCCC=O', 'CC(C)C=O', 'CCC(C)=O'], hors: 'c\'est bien un isomère, mais il n\'a pas de groupe C=O' },
+    { id: 'C6H14', mols: ['CCCCCC', 'CC(C)CCC', 'CCC(C)CC', 'CC(C)(C)CC', 'CC(C)C(C)C'] },
+  ];
+  const bruteHTML = b => O.formuleHTML(b);
+  // un dessin de la liste : semi-développée, avec un numéro
+  const vignette = (m, k) => `<div class="nom-mol"><div class="nom-mol-t">Isomère ${k}</div>${O.dessinHTML(m, { ecriture: 'semi' })}</div>`;
+  function partieIsomeres(x, op) {
+    op = op || {};
+    const cibles = x.mols.map(mol), n = cibles.length, combien = op.combien !== false;
+    const toutes = `<div class="nom-mols nom-isos">${cibles.map((m, k) => vignette(m, k + 1)).join('')}</div>${x.note ? `<p>${x.note}</p>` : ''}`;
+    return {
+      type: 'perso',
+      q: op.q != null ? op.q : `Dessine ${combien ? `les <b>${n}</b>` : '<b>tous</b> les'} isomères de formule brute <b>${bruteHTML(x.id)}</b>${x.quoi ? ` <b>${x.quoi}</b>` : ''}, un par un.`,
+      solution: x.note ? `<p>${x.note}</p>` : '', correction: toutes,
+      monter(zone, api) {
+        const trouves = [];                                      // indices dans cibles, dans l'ordre où l'élève les trouve
+        const liste = el('div', 'nom-mols nom-isos'), compte = el('p', 'nom-iso-compte'), z = el('div');
+        zone.append(compte, liste, z);
+        const els = ['C'].concat([...new Set(cibles[0].atomes.map(a => a.el))].filter(e => e !== 'C'));
+        const ed = O.editeur(z, { ecriture: op.ecriture || 'semi', ecritures: ['semi', 'topo'], elements: els, choixH: false, surChange: () => api.effacer() });
+        const act = el('div', 'er-actions orga-actions-partie', `<button type="button" class="btn-primary">Ajouter cet isomère</button>${combien ? '' : '<button type="button" class="btn-secondary">Je les ai tous</button>'}`);
+        zone.appendChild(act);
+        const maj = () => {
+          compte.innerHTML = combien ? `Isomères trouvés : <b>${trouves.length} / ${n}</b>` : `Isomères trouvés : <b>${trouves.length}</b>`;
+          liste.innerHTML = trouves.map((i, k) => vignette(cibles[i], k + 1)).join('');
+        };
+        const finir = note => { act.remove(); z.remove(); api.reussi(note); };
+        act.querySelector('.btn-primary').onclick = () => {
+          if (api.fini()) return;
+          const m = ed.mol, b = O.formuleBrute(m);
+          const rate = h => { secouer(ed.zoneSvg); api.erreur(h); };
+          if (b !== x.id) return rate(`Ta molécule a pour formule brute ${bruteHTML(b)}, il faut ${bruteHTML(x.id)}. ${b.replace(/H\d*/, '') === x.id.replace(/H\d*/, '') ? 'Les C sont bons, pas les H : vérifie les doubles liaisons et les cycles.' : 'Compte les atomes.'}`);
+          const i = cibles.findIndex(c => O.meme(c, m));
+          if (i < 0) return rate(`Même formule brute : ${x.hors || 'mais cette molécule n\'est pas attendue ici'}.`);
+          const deja = trouves.indexOf(i);
+          if (deja >= 0) {
+            const v = liste.children[deja];
+            v.classList.add('nom-iso-deja'); setTimeout(() => v.classList.remove('nom-iso-deja'), 2500);
+            return rate(`C'est l'<b>isomère ${deja + 1}</b>, dessiné autrement : les atomes y sont liés de la même façon.`);
+          }
+          trouves.push(i); maj(); api.effacer();
+          if (combien && trouves.length === n) return finir(`Tu as trouvé les ${n} isomères.`);
+          ed.charger('C', {});
+          api.message(combien ? `Isomère ${trouves.length} ajouté. Il en reste ${n - trouves.length}.` : `Isomère ${trouves.length} ajouté. Continue, ou touche « Je les ai tous ».`);
+        };
+        const bTous = act.querySelector('.btn-secondary');
+        if (bTous) bTous.onclick = () => {
+          if (api.fini()) return;
+          if (trouves.length === n) return finir(`Il y a bien ${n} isomères.`);
+          secouer(bTous);
+          const m = trouves.map(i => cibles[i]), l = Math.max(...cibles.filter((c, i) => !trouves.includes(i)).map(c => O.cheminsLesPlusLongs(c, c.atomes.map(a => a.el === 'C'))[0].length));
+          api.erreur(m.length ? `Il en manque. Cherche du côté d'une chaîne de ${l} C.` : 'Tu n\'en as encore ajouté aucun.');
+        };
+        maj();
+        return { montrer() { act.remove(); z.remove(); compte.remove(); liste.innerHTML = cibles.map((m, k) => vignette(m, k + 1)).join(''); } };
+      },
+    };
+  }
+  // dessiner un isomère de m, n'importe lequel ; solution : un exemple ; fb : formule brute (HTML)
+  const partieUnIsomere = (m, exemple, fb) => ({ type: 'perso', q: '', solution: `<p>Même formule brute ${fb}, atomes liés autrement.</p>`,
+    correction: `<div class="nom-mols">${`<div class="nom-mol"><div class="nom-mol-t">Un isomère possible</div>${O.dessinHTML(exemple, { ecriture: 'semi' })}</div>`}</div><p>Même formule brute ${fb}, atomes liés autrement.</p>`,
+    monter(zone, api) {
+      const ed = O.editeur(zone, { ecriture: 'semi', ecritures: ['semi', 'topo'], choixH: false, surChange: () => api.effacer() });
+      const act = el('div', 'er-actions orga-actions-partie', '<button type="button" class="btn-primary">Valider</button>');
+      zone.appendChild(act);
+      act.firstChild.onclick = () => {
+        if (api.fini()) return;
+        const b = O.formuleBrute(ed.mol), voulue = O.formuleBrute(m);
+        const h = b !== voulue ? `Ta molécule a pour formule brute ${O.formuleHTML(b)}, il faut ${O.formuleHTML(voulue)}.` : O.meme(ed.mol, m) ? 'C\'est la molécule de l\'énoncé, dessinée autrement : change la place d\'un atome.' : null;
+        if (h) { secouer(ed.zoneSvg); return api.erreur(h); }
+        act.remove(); ed.figer(); api.reussi();
+      };
+      return { montrer() { zone.innerHTML = ''; } };
+    } });
+  /* La même molécule dessinée autrement (semi-développée) : un C du bout est replié à angle droit
+     et le dessin est retourné ; renvoie les options de ORGA.dessinHTML. */
+  function autrement(m) {
+    const ech = O.ECHELLES.affichage.semi, pos = O.disposer(m, 'semi', { echelle: ech }).map(p => ({ x: -p.x, y: p.y }));
+    const adj = O.adjacence(m), libre = q => pos.every(p => O.geo.dist(p, q) > .7);
+    for (const i of melanger(m.atomes.map((a, k) => k).filter(k => m.atomes[k].el === 'C' && adj[k].length === 1 && adj[k][0].o === 1))) {
+      const v = pos[adj[i][0].j], a0 = O.geo.angleDe(v, pos[i]);
+      const a = melanger([90, 270, 0, 180]).find(x => O.geo.ecart(x, a0) > 45 && O.geo.ecart(x, a0) < 135 && libre({ x: v.x + O.geo.vec(x).x, y: v.y + O.geo.vec(x).y }));
+      if (a != null) { pos[i] = { x: v.x + O.geo.vec(a).x, y: v.y + O.geo.vec(a).y }; break; }
+    }
+    return { ecriture: 'semi', pos };
+  }
+  // deux dessins à comparer : 'iso' (isomères), 'meme' (même molécule), 'autre' (formules brutes différentes)
+  const PAIRES = [['CCCCO', 'CCC(O)C', 'CCCO'], ['CC(C)CO', 'CC(C)(O)C', 'CCCO'], ['CCC(C)CC', 'CC(C)CCC', 'CCCCC'], ['CCC=O', 'CC(C)=O', 'CCCO'], ['CCC(=O)O', 'CC(=O)OC', 'CC(=O)O'],
+    ['CCNC', 'CCCN', 'CCN'], ['CC(Cl)CC', 'CCCCCl', 'CCCCl'], ['CCC(C)=O', 'CCCC=O', 'CCC(O)C'], ['CC(C)C(C)C', 'CC(C)(C)CC', 'CC(C)CC'], ['CCOC', 'CCCO', 'CCO']];
+  function paireIsomeres(cas) {
+    cas = cas || hasard(['iso', 'iso', 'meme', 'autre']);
+    const p = hasard(PAIRES), a = mol(p[0]), b = cas === 'meme' ? a : mol(p[cas === 'iso' ? 1 : 2]);
+    const fa = bruteHTML(O.formuleBrute(a)), fb = bruteHTML(O.formuleBrute(b));
+    return { mol: p[0], enonce: `<div class="nom-mols">${`<div class="nom-mol"><div class="nom-mol-t">Dessin 1</div>${O.dessinHTML(a, { ecriture: 'semi' })}</div>`}<div class="nom-mol"><div class="nom-mol-t">Dessin 2</div>${O.dessinHTML(b, autrement(b))}</div></div>`,
+      parties: [{ type: 'choix', q: 'Que peux-tu dire de ces deux dessins ?', melanger: false,
+        options: [o('iso', 'ce sont deux isomères'), o('meme', 'c\'est la même molécule'), o('autre', 'ni l\'un ni l\'autre : deux molécules sans rapport')], bonne: cas,
+        indice: 'Écris d\'abord les deux formules brutes. Si elles sont identiques, regarde à quoi chaque atome est lié.',
+        solution: `<p>Dessin 1 : ${fa}</p><p>Dessin 2 : ${fb}</p><p>${{ iso: 'Même formule brute, atomes liés autrement : <b>isomères</b>.', meme: 'Même formule brute, et chaque atome est lié aux mêmes atomes : <b>même molécule</b>, dessinée autrement.', autre: 'Formules brutes différentes : <b>pas isomères</b>.' }[cas]}</p>` }] };
   }
 
   /* ============================================================
@@ -865,15 +983,17 @@
      PLAN DE L'APPLICATION ET NAVIGATION (voir assets/sommaire.js)
      ============================================================ */
   const PLAN = [
-    { n: 1, titre: 'Représenter les molécules', desc: 'Combien de liaisons ; formules développée, semi-développée et topologique ; passer de l\'une à l\'autre', fiche: 'fiche_1',
+    { n: 1, titre: 'Représenter les molécules', desc: 'Combien de liaisons ; formules développée, semi-développée et topologique ; passer de l\'une à l\'autre ; isomères de constitution', fiche: 'fiche_1',
       sousModules: true,
       parties: [
         { nom: 'Combien de liaisons ?', slug: 'liaisons', cours: 'module_1a_cours', noms: { cours: 'Cours : combien de liaisons ?' } },
         { nom: 'Les trois écritures', slug: 'ecritures', cours: 'module_1b_cours', noms: { cours: 'Cours : les trois écritures' } },
         { nom: 'Passer d\'une écriture à l\'autre', slug: 'passer', cours: 'module_1c_cours', noms: { cours: 'Cours : passer d\'une écriture à l\'autre' } },
+        { nom: 'Isomères de constitution', slug: 'isomeres', cours: 'module_1d_cours', noms: { cours: 'Cours : isomères de constitution' } },
         { nom: 'Prise en main de l\'outil de dessin', simulation: 'module_1_dessin', noms: { simulation: 'Atelier : prise en main de l\'outil de dessin des molécules' } },
         { nom: 'Dessin libre', simulation: 'module_1_libre', noms: { simulation: 'Atelier : dessin libre de molécules' } },
         { nom: 'Changer d\'écriture', simulation: 'module_1_conversion', noms: { simulation: 'Atelier : changer d\'écriture' } },
+        { nom: 'Trouver tous les isomères', simulation: 'module_1_isomeres', noms: { simulation: 'Atelier : trouver tous les isomères' } },
         { nom: 'Représenter les molécules', questions: 'module_1_questions' }] },
     { n: 2, titre: 'Nommer les alcanes', desc: 'Les dix alcanes linéaires, nommer un alcane ramifié et le dessiner à partir de son nom, alcanes cycliques', fiche: 'fiche_2',
       sousModules: true,
@@ -897,7 +1017,7 @@
         { nom: 'Nommer une molécule', simulation: 'module_3_nommer', noms: { simulation: 'Atelier : nommer une molécule' } },
         { nom: 'Dessiner à partir du nom', simulation: 'module_3_dessiner', noms: { simulation: 'Atelier : dessiner une molécule à partir de son nom' } },
         { nom: 'Les familles', questions: 'module_3_questions' }] },
-    { n: 4, titre: 'Exercices', desc: 'Exercices 2 à 10 de la feuille, guidés pas à pas', exercices: 'module_4', exNom: 'Exercices 2 à 10', nbEx: 9 },
+    { n: 4, titre: 'Exercices', desc: 'Exercices 2 à 10 de la feuille, guidés pas à pas', exercices: 'module_4', exNom: 'Exercices 2 à 10', nbEx: 10 },
   ];
   window.SOM.init({ nom: 'Nomenclature', id: 'nomenclature', cleEx: 'nomenclature-exercices', plan: PLAN, flashcards: true });
   const menu = cle => window.SOM.menu(cle);
@@ -908,6 +1028,7 @@
     MOINS, fmt, lire, el, secouer, melanger, hasard, entre, o, mol, dessin, PARTIES,
     question, serie, sansDoublon, confettis, atelier, aidesAtelier, aidesNommer, reglagesAides, partieAutres, CLE_AIDES: 'nomenclature-aides',
     EC, video, molHTML, trois, familles, partieNom, enchainer, motif, classif, NOMS_EL, diagBrute, partieBrute, nomsFaux, aideTopo, PLUSIEURS, partiesPlusieurs,
+    ISOMERES, partieIsomeres, partieUnIsomere, paireIsomeres, autrement,
     PLAN, menu, accueil, marquer,
   });
 })();

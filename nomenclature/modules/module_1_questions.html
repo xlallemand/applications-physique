@@ -20,13 +20,13 @@
 
 <script>
 /* ============================================================
-   10 questions tirées au hasard, une par type : liaisons d'un atome ou
-   position dans la classification, H manquants d'une semi-développée,
-   reconnaître une écriture, formule brute d'une topologique et d'une
-   semi-développée avec une écriture abrégée (C₂H₅, bulle ⓘ), formule
-   impossible, une conversion guidée, et 3 molécules à dessiner directement
-   dans l'éditeur en développée, semi-développée et topologique, avec les
-   H automatiques ou à écrire soi-même.
+   10 questions tirées au hasard, une par type : liaisons d'un atome,
+   position dans la classification ou formule impossible, H manquants d'une
+   semi-développée, reconnaître une écriture, formule brute d'une topologique
+   et d'une semi-développée avec une écriture abrégée (C₂H₅, bulle ⓘ), une
+   conversion guidée, deux dessins à comparer (isomères ou non), et 3 dessins
+   dans l'éditeur : une topologique, une développée ou une semi-développée
+   (H automatiques ou à écrire soi-même), un isomère d'une molécule donnée.
    Erreurs diagnostiquées : en topologique, oublier les C des bouts de
    traits, oublier les H implicites ; effacer le H d'un OH ; ajouter un C
    au bout d'un trait qui porte déjà O ou N ; C à 3 ou 5 liaisons.
@@ -108,6 +108,14 @@ const G = {
     return { mol: s, theme: 'Changer d\'écriture', consigne: `De la formule ${EC[de].toLowerCase()} à la formule ${EC[vers].toLowerCase()}.`,
       parties: [ORGA.partieConversion(s, de, vers, { compterH: de === 'developpee' })] };
   },
+  // deux dessins : isomères, même molécule, ou formules brutes différentes
+  paire() { return Object.assign(NOM.paireIsomeres(), { theme: 'Isomères' }); },
+  // dessiner un isomère d'une molécule donnée (n'importe lequel)
+  isomere() {
+    const s = hasard(['CCCO', 'CCCCl', 'CC(C)C', 'CCC(C)=O', 'CCCN', 'CC(C)CO', 'CCC(=O)O', 'CC(C)CC']), m = mol(s), fb = ORGA.formuleHTML(ORGA.formuleBrute(m));
+    const autre = { CCCO: 'CC(O)C', CCCCl: 'CC(Cl)C', 'CC(C)C': 'CCCC', 'CCC(C)=O': 'CCCC=O', CCCN: 'CC(N)C', 'CC(C)CO': 'CCCCO', 'CCC(=O)O': 'CC(=O)OC', 'CC(C)CC': 'CCCCC' }[s];
+    return { mol: s, theme: 'Isomères', consigne: 'Dessine un <b>isomère</b> de cette molécule (les H se placent tout seuls).', enonce: fig(m, { ecriture: 'semi', label: 'Formule semi-développée' }), parties: [NOM.partieUnIsomere(m, mol(autre), fb)] };
+  },
   // dessiner directement la molécule dans l'écriture demandée ; hydro : 'auto' (H automatiques) ou 'eleve' (H à écrire)
   dessin(s, de, vers, hydro) {
     const eleve = hydro === 'eleve' && vers !== 'topo';
@@ -120,10 +128,11 @@ const G = {
 function tirage() {
   // une question par type, 3 dessins au plus, jamais deux fois la même molécule
   const n = sansDoublon();
-  return [() => hasard([G.liaisons, G.classif])(), G.h, G.ecriture, G.bruteTopo, G.bruteCondensee, G.impossible, G.conversion,
+  const versSemi = Math.random() < .5;
+  return [() => hasard([G.liaisons, G.classif, G.impossible])(), G.h, G.ecriture, G.bruteTopo, G.bruteCondensee, G.conversion, G.paire,
     () => G.dessin(hasard(CONV), hasard(['semi', 'developpee']), 'topo'),
-    () => G.dessin(hasard(PETITES), hasard(['semi', 'topo']), 'developpee', hasard(['auto', 'eleve'])),
-    () => G.dessin(hasard(CONV), hasard(['topo', 'developpee']), 'semi', 'eleve')]
+    () => (versSemi ? G.dessin(hasard(CONV), hasard(['topo', 'developpee']), 'semi', 'eleve') : G.dessin(hasard(PETITES), hasard(['semi', 'topo']), 'developpee', hasard(['auto', 'eleve']))),
+    G.isomere]
     // la même molécule peut avoir deux écritures SMILES : on compare les noms
     .map(f => n(() => { const q = f(); if (q.mol) q.mol = ORGA.nommer(mol(q.mol)).nom; return q; }));
 }
@@ -131,7 +140,7 @@ function tirage() {
 NOM.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 1 · QUESTIONS', titre: 'Représenter les molécules',
-  intro: '<p class="er-contexte">10 questions tirées au hasard : liaisons d\'un atome, compléter les H, reconnaître une écriture, formule brute, formule impossible, une <b>conversion</b> d\'une écriture à l\'autre et trois molécules à <b>dessiner</b> directement, avec ou sans H automatiques.</p>',
+  intro: '<p class="er-contexte">10 questions tirées au hasard : liaisons d\'un atome ou formule impossible, compléter les H, reconnaître une écriture, formule brute, une <b>conversion</b> d\'une écriture à l\'autre, des <b>isomères</b> à reconnaître et trois molécules à <b>dessiner</b>, dont un isomère.</p>',
   questions: tirage,
   revoir: { href: 'module_1b_cours.html', label: 'Revoir le cours' },
   suite: { href: 'module_2a_cours.html', label: 'Module 2 : nommer les alcanes →' },
