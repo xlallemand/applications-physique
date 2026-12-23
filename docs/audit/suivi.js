@@ -674,10 +674,10 @@ window.SUIVI = {
    "dossier": "lentilles",
    "titre": "Image par une lentille convergente",
    "groupe": "Autres applications",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "LC",
-   "note": "Premier tour : 4 validées, 0 à modifier, 0 refusées",
-   "depart": "929a1ba"
+   "depart": "929a1ba",
+   "note": "4 modifications"
   },
   {
    "dossier": "nomenclature-1re",

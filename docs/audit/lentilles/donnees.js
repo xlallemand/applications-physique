@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "lentilles",
  "titre": "Audit : image par une lentille convergente",
  "date": "23/12/2026, branche TSpe",
- "resume": "<p>Les constructions et les calculs sont justes et très bien corrigés. Mais il n'y a ni cours ni fiche, la série demande une cinquantaine de réponses, et le banc d'optique s'ouvre au mauvais endroit de la page.</p><p><b>4 propositions</b> (LC-01 à LC-04). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>4 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>L'accueil affiche maintenant un cours et une fiche pour le module 1. La série compte 27 réponses, contre 49 auparavant.</p>",
  "verifie": [
   "Toutes les configurations recalculées à partir du code : positions, tailles, grandissements et arrondis justes.",
   "Série jouée 4 fois, réponses affichées : tout est cohérent, une erreur sur le sens de l'image reçoit une explication.",
@@ -22,11 +22,12 @@ window.AUDIT = {
    "prop": "Rester en haut de la page à l'ouverture ; ne défiler qu'après une validation.",
    "ou": "modules/banc.js",
    "page": "modules/module_2_simulation.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "47b1662",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "La page reste en haut à l'ouverture ; elle défile seulement après une validation."
   },
   {
    "id": "LC-02",
@@ -38,11 +39,12 @@ window.AUDIT = {
    "prop": "Une page de cours courte (foyers, trois rayons, construction pas à pas, grandissement), avec l'outil de figure existant, et une fiche.",
    "ou": "modules/ (nouvelles pages), lt.js (PLAN)",
    "page": "index.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "47b1662",
+   "avant": "captures/02.jpg",
+   "apres": "captures/02-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Cours en quatre étapes : foyers, trois rayons, construction pas à pas, grandissement. Dans les « À toi », l'élève place un foyer, trace un rayon ou place B′ avec l'outil de la série. Fiche d'une page avec la construction terminée."
   },
   {
    "id": "LC-03",
@@ -54,11 +56,12 @@ window.AUDIT = {
    "prop": "Garder trois constructions complètes et remplacer les autres par des questions d'une ou deux étapes (tracer un seul rayon, choisir le bon rayon émergent, lire une image déjà construite).",
    "ou": "modules/construction.js (questionsSerie)",
    "page": "modules/module_1_questions.html",
-   "commit": "",
+   "commit": "47b1662",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Trois constructions complètes : l'image de AB, l'objet à retrouver, γ donné. Sept questions d'une ou deux étapes : placer les foyers, tracer un rayon, choisir le bon rayon émergent parmi trois, lire une image construite, trois calculs. Le barème de 2 points par question est inchangé."
   },
   {
    "id": "LC-04",
@@ -70,11 +73,13 @@ window.AUDIT = {
    "prop": "Faire tenir tout le banc dans la largeur, avec des graduations moins nombreuses ; les boutons ± assurent déjà la précision.",
    "ou": "modules/banc.js, lt.css",
    "page": "modules/module_2_simulation.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "47b1662",
+   "avant": "captures/04.jpg",
+   "apres": "captures/04-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "À 390 px, tout le banc tient dans la largeur : une graduation tous les 5 cm, un nombre tous les 20 cm. Le schéma « Afficher la construction » suit, avec des hauteurs agrandies 5 fois au lieu de 3. L'échelle change si l'élève tourne son téléphone."
   }
- ]
+ ],
+ "phase": "resultat"
 };
