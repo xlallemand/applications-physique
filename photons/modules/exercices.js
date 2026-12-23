@@ -11,10 +11,9 @@
 
    Valeurs vérifiées par un script. Écarts avec la feuille et les corrections :
      ex. 1 : E_c = 1,91 × 10⁻¹⁷ J = 119,6 eV : la correction écrit 119 eV, on accepte 120 eV ;
-     ex. 2 : la feuille donne W_ext(Zn) = 9,41 eV (la valeur tabulée est d'environ 4,3 eV) :
-       la valeur de la feuille est gardée ; la correction calcule E_c avec ν_s arrondi
-       (4,77 × 10⁻¹⁹ J = 2,98 eV) : sans arrondi intermédiaire, E_c ≈ 4,83 × 10⁻¹⁹ J ≈ 3,02 eV
-       et v ≈ 1,03 × 10⁶ m·s⁻¹ (les deux valeurs sont acceptées) ;
+     ex. 2 : la feuille donne W_ext(Zn) = 9,41 eV ; on prend la valeur réelle, 4,31 eV, celle du cours,
+       de la série 1 et du simulateur : ν_s = 1,04 × 10¹⁵ Hz, E_c = 1,30 × 10⁻¹⁸ J ≈ 8,1 eV,
+       v ≈ 1,69 × 10⁶ m·s⁻¹ ;
      ex. 3 et 5 : c = 3,00 × 10⁸ m·s⁻¹ n'est pas dans les données de la feuille : il est ajouté ;
      ex. A : la figure 1 du sujet (photographie de panneaux sur un toit) n'est pas reproduite ;
      ex. B : la figure 3 (fiche technique du téléphone) est remplacée par sa donnée utile
@@ -45,8 +44,8 @@
   // ex. 1 : bassine en cuivre, ν = 3,00 × 10¹⁶ Hz, W_ext = 7,53 × 10⁻¹⁹ J
   const E1 = { nu: 3.00e16, w: 7.53e-19 };
   E1.nus = E1.w / H; E1.E = H * E1.nu; E1.ec = E1.E - E1.w; E1.ecEV = E1.ec / EV; E1.v = vit(E1.ec);
-  // ex. 2 : UV-C λ = 100 nm, zinc W_ext = 9,41 eV (valeur de la feuille)
-  const E2 = { l: 100e-9, wEV: 9.41 };
+  // ex. 2 : UV-C λ = 100 nm, zinc W_ext = 4,31 eV (valeur réelle, comme dans le cours ; la feuille donne 9,41 eV)
+  const E2 = { l: 100e-9, wEV: 4.31 };
   E2.w = E2.wEV * EV; E2.nus = E2.w / H; E2.nu = C3 / E2.l; E2.ec = H * (E2.nu - E2.nus); E2.ecEV = E2.ec / EV; E2.v = vit(E2.ec);
   // ex. 3 : césium, λ = 0,44 µm, λ_s = 0,64 µm
   const E3 = { l: 0.44e-6, ls: 0.64e-6 };
@@ -110,21 +109,21 @@
     /* ---------- 2 ---------- */
     { id: '2', groupe: 'effet', titre: 'Lampe UV-C et plaque de zinc', desc: 'Fréquence seuil du zinc, fréquence du rayonnement, effet observable, énergie cinétique, vitesse',
       contexte: `<p>Les UV-C sont les ultraviolets les plus énergétiques et donc les plus nocifs pour le corps humain. Des lampes émettrices d'UV-C sont utilisées dans les laboratoires de biologie pour stériliser le matériel. Une plaque de zinc est éclairée par une lampe à UV-C émettant un rayonnement de longueur d'onde λ = 100 nm.</p>
-        ${donnees([`constante de Planck : h = ${HT} J·s`, `travail d'extraction du zinc : ${WEXT}(Zn) = 9,41 eV`, `1 eV = ${EVT} J`, `masse de l'électron : m = ${MT} kg`, `célérité de la lumière dans le vide : c = ${CT} ${MS}`])}`,
+        ${donnees([`constante de Planck : h = ${HT} J·s`, `travail d'extraction du zinc : ${WEXT}(Zn) = 4,31 eV`, `1 eV = ${EVT} J`, `masse de l'électron : m = ${MT} kg`, `célérité de la lumière dans le vide : c = ${CT} ${MS}`])}`,
       parties: () => [
         scient(`1. Détermine la fréquence seuil ${NUS} du zinc.`, `${NUS} =`, E2.nus, 'Hz',
-          demo([`${WEXT} = 9,41 × ${EVT} ≈ ${sci(E2.w, 3)} J`, `${NUS} = ${fr(WEXT, 'h')}`, `= ${fr(sci(E2.w, 3), HT)}`, `≈ ${c(sci(E2.nus, 3) + ' Hz')}`]),
+          demo([`${WEXT} = 4,31 × ${EVT} ≈ ${sci(E2.w, 3)} J`, `${NUS} = ${fr(WEXT, 'h')}`, `= ${fr(sci(E2.w, 3), HT)}`, `≈ ${c(sci(E2.nus, 3) + ' Hz')}`]),
           { diag: v => (proche(v, E2.wEV / H, .05) ? `${WEXT} doit être en joules : 1 eV = ${EVT} J.` : `${WEXT} = h${NUS}, avec ${WEXT} en J.`) }),
         scient('2. Détermine la fréquence ν du rayonnement émis par la lampe.', 'ν =', E2.nu, 'Hz',
           demo([`ν = ${fr('c', 'λ')}`, `= ${fr(CT, '100 × 10<sup>−9</sup>')}`, `= ${c(sci(E2.nu, 3) + ' Hz')}`]),
           { diag: v => (proche(v, 1 / E2.nu, .05) ? `ν = ${fr('c', 'λ')}, pas l'inverse.` : `ν = ${fr('c', 'λ')}, avec λ en m.`) }),
         choix('3. L\'effet photoélectrique est-il observable ?', [['o', `oui, car ν > ${NUS}`], ['n', `non, car ν < ${NUS}`]], 'o',
-          `<p>ν = 3,00 × 10<sup>15</sup> Hz > ${NUS} ≈ 2,27 × 10<sup>15</sup> Hz : l'effet photoélectrique est observable.</p>`, { melanger: false, indice: 'Compare ν à la fréquence seuil.' }),
+          `<p>ν = 3,00 × 10<sup>15</sup> Hz > ${NUS} ≈ ${sci(E2.nus, 3)} Hz : l'effet photoélectrique est observable.</p>`, { melanger: false, indice: 'Compare ν à la fréquence seuil.' }),
         scient(`4. Détermine l'énergie cinétique ${EC} des électrons éjectés, en joules.`, `${EC} =`, E2.ec, 'J',
-          demo([`${EC} = hν − ${WEXT} = h(ν − ${NUS})`, `= ${HT} × (3,00 × 10<sup>15</sup> − ${sci(E2.nus, 3)})`, `≈ ${c(sci(E2.ec, 3) + ' J')}`, '> la correction trouve 4,77 × 10<sup>−19</sup> J en arrondissant ν<sub>s</sub> à 2,28 × 10<sup>15</sup> Hz.']),
+          demo([`${EC} = hν − ${WEXT} = h(ν − ${NUS})`, `= ${HT} × (3,00 × 10<sup>15</sup> − ${sci(E2.nus, 3)})`, `≈ ${c(sci(E2.ec, 3) + ' J')}`]),
           { diag: v => (proche(v, H * E2.nu, .03) ? `C'est l'énergie du photon : retranche ${WEXT}.` : `${EC} = hν − ${WEXT}.`) }),
         nombre('Donne-la en électron-volts.', `${EC} =`, E2.ecEV, 'eV',
-          demo([`${EC} = ${fr(sci(E2.ec, 3), EVT)}`, `≈ ${c(cs(E2.ecEV, 3) + ' eV')}`, '> ou directement : 12,4 − 9,41 ≈ 3,0 eV (énergie du photon : hc / λ ≈ 12,4 eV).']),
+          demo([`${EC} = ${fr(sci(E2.ec, 3), EVT)}`, `≈ ${c(cs(E2.ecEV, 3) + ' eV')}`, '> ou directement : 12,4 − 4,31 ≈ 8,1 eV (énergie du photon : hc / λ ≈ 12,4 eV).']),
           { rel: .03, affiche: cs(E2.ecEV, 3), diag: v => (proche(v, E2.ec * EV, .05) ? 'On divise par 1,60 × 10<sup>−19</sup> pour passer en eV.' : 'E(eV) = E(J) / 1,60 × 10<sup>−19</sup>.') }),
         scient('5. Déduis-en leur vitesse v.', 'v =', E2.v, MS,
           demo([`v = ${rac(fr(`2 ${EC}`, 'm'))}`, `= ${rac(fr(`2 × ${sci(E2.ec, 3)}`, MT))}`, `≈ ${c(sci(E2.v, 3) + ' ' + MS)}`]),
