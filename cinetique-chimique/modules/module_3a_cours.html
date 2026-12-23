@@ -112,7 +112,8 @@ function etape2(c_) {
     </div>
     ${exemple(`<p>Ex. 14 : deux expériences avec des concentrations initiales différentes en arsenic(III), l'eau oxygénée en large excès.</p>${ex14}
       ${demo(['> expérience A : de 0,20 à 0,10 mol·L<sup>−1</sup> en 20 min ; expérience B : de 0,10 à 0,05 mol·L<sup>−1</sup> en 20 min.', `${T12} = 20 min dans les deux cas : il ne dépend pas de ${R0}.`, `${c('ordre 1')} par rapport à l'arsenic(III).`])}`)}`);
-  const ex = CCH.COURBES.find(x => x.id === hasard(['ex12', 'ex18'])), g = grapheLn(ex, { aria: 'ln de la concentration relative en fonction du temps : droite' });
+  const id = hasard(['ex12', 'ex18']);      // tiré une seule fois, avant la recherche
+  const ex = CCH.COURBES.find(x => x.id === id), g = grapheLn(ex, { aria: 'ln de la concentration relative en fonction du temps : droite' });
   const k = -g.pente;
   const [t1, t2, b] = hasard([[12, 12, 'oui'], [8, 16, 'non'], [30, 30, 'oui'], [20, 10, 'non']]);
   c_.aToi(carte, [
