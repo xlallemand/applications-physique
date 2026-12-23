@@ -10,7 +10,7 @@
 (function () {
   'use strict';
 
-  const { COMB, M, calculM, coefs, equation, fmt, fH, hasard, melanger } = window.CO;
+  const { COMB, M, calculM, coefs, equation, fmt, fH, hasard, melanger, egal } = window.CO;
   const DONNEES = 'Données : M(C) = 12 g/mol ; M(H) = 1 g/mol ; M(O) = 16 g/mol.';
   const nf = f => `n(${fH(f)})`, mf = f => `m(${fH(f)})`, Mf = f => `M(${fH(f)})`;
   const nom = f => COMB[f] ? COMB[f].nom : '';
@@ -21,6 +21,25 @@
   const leNom = f => (elide(f) ? 'l\'' : 'le ') + nom(f);
   // fraction écrite en HTML
   const frac = (a, b) => `<span class="co-frac"><span>${a}</span><span>${b}</span></span>`;
+
+  /* erreurs classiques reconnues (v : réponse de l'élève, dans l'unité du résultat ; '' si l'erreur n'est pas reconnue) */
+  // les nombres 1 ne changent rien au résultat : une « erreur » qui donne la bonne valeur n'est pas testée (réponse déjà acceptée)
+  const diagN = (f, m) => v => (egal(v, m * M(f)) ? 'Tu as multiplié m par M. Vérifie avec les unités : g × (g/mol) ne donne pas des moles.'
+    : egal(v, M(f) / m) ? 'Tu as calculé M / m : le rapport est inversé. C\'est la masse qu\'on divise.' : egal(v, m / M(f) / 1000) ? 'La masse doit rester en <b>grammes</b> : la masse molaire est en g/mol.' : '');
+  const diagMasse = (f, n) => v => (egal(v, n / M(f)) || egal(v, M(f) / n) ? 'Tu as divisé. Vérifie avec les unités : mol × (g/mol) = g, il faut multiplier.' : '');
+  const diagM = f => {
+    const at = window.MOL.analyser(f), une = at.reduce((s, a) => s + window.CO.MASSES[a.el], 0), nb = at.reduce((s, a) => s + a.n, 0);
+    return v => (egal(v, une, 0) ? 'Tu as compté chaque élément une seule fois : regarde les indices de la formule.' : egal(v, nb, 0) ? 'Tu as compté les atomes : additionne leurs <b>masses molaires</b>.' : '');
+  };
+  // de n(S) (nombre stœchiométrique a) à n(C) (nombre b)
+  const diagRel = (nS, a, b, S, C) => v => (a !== b && egal(v, nS * a / b) ? `Le rapport est inversé. Compare les nombres de l'équation : ${a} devant ${fH(S)}, ${b} devant ${fH(C)}. Il ${C === 'CO2' || C === 'H2O' ? 'se forme' : 'faut'} ${b > a ? 'plus' : 'moins'} de ${fH(C)} que de ${fH(S)}.`
+    : a !== 1 && egal(v, nS * b) ? `Tu as oublié le ${a} devant ${fH(S)}.`
+      : b !== 1 && egal(v, nS / a) ? `Tu as oublié le ${b} devant ${fH(C)}.`
+        : egal(v, nS) ? `Tu as recopié ${nf(S)} : regarde les nombres devant ${fH(S)} et ${fH(C)} dans l'équation.` : '');
+  const diagE = (PC, mkg) => v => (egal(v, PC * mkg * 1000) ? 'La masse doit être en <b>kg</b> : le pouvoir calorifique est en MJ par kg.'
+    : egal(v, PC / mkg) || egal(v, mkg / PC) ? 'Tu as divisé. 1 kg libère PC : pour m kilogrammes, on multiplie.' : '');
+  const diagME = (PC, E) => v => (egal(v, E * PC) ? 'Tu as multiplié. Vérifie avec les unités : MJ ÷ (MJ/kg) = kg.' : egal(v, PC / E) ? 'Le rapport est inversé : c\'est l\'énergie E qu\'on divise.'
+    : egal(v, E / PC * 1000) || egal(v, E / PC / 1000) ? 'Vérifie l\'unité : avec PC en MJ/kg, la masse obtenue est en <b>kg</b>.' : '');
 
   /* ============================================================
      MODULE 2 : équilibrer des combustions (entraînement)
@@ -81,17 +100,17 @@
   });
   const pM = f => ({
     type: 'valeur', q: `Calcule la masse molaire ${Mf(f)}.`, label: `${Mf(f)} =`, valeur: M(f), unite: 'gmol', unites: ['g', 'mol', 'gmol'],
-    indice: `Additionne les masses molaires de tous les atomes de la molécule : chaque masse est multipliée par le nombre d'atomes (l'indice).`,
+    indice: `Additionne les masses molaires de tous les atomes de la molécule : chaque masse est multipliée par le nombre d'atomes (l'indice).`, diag: diagM(f),
     solution: calculM(f),
   });
   const pN = (f, m) => ({
     type: 'valeur', q: `Calcule la quantité de matière ${nf(f)}.`, label: `${nf(f)} =`, valeur: m / M(f), unite: 'mol', unites: ['g', 'mol', 'gmol'],
-    indice: 'n = m / M, avec m en g et M en g/mol.',
+    indice: 'n = m / M, avec m en g et M en g/mol.', diag: diagN(f, m),
     solution: `${nf(f)} = ${frac(mf(f), Mf(f))} = ${frac(fmt(m), M(f))} = ${fmt(m / M(f))} mol`,
   });
   const pMasse = (f, n) => ({
     type: 'valeur', q: `Calcule la masse ${mf(f)}.`, label: `${mf(f)} =`, valeur: n * M(f), unite: 'g', unites: ['g', 'mol', 'gmol'],
-    indice: 'm = n × M, avec n en mol et M en g/mol.',
+    indice: 'm = n × M, avec n en mol et M en g/mol.', diag: diagMasse(f, n),
     solution: `${mf(f)} = ${nf(f)} × ${Mf(f)} = ${fmt(n)} × ${M(f)} = ${fmt(n * M(f))} g`,
   });
 
@@ -144,7 +163,7 @@
     const coefTxt = c[kSrc] === 1 ? `${c[kCib]}` : `${frac(c[kCib], c[kSrc])}`;
     return {
       type: 'valeur', q: `Quelle quantité de ${fH(C)} est ${verbe} ?`, label: `${nf(C)} =`, valeur: v, unite: 'mol', unites: ['mol', 'g', 'gmol'],
-      indice: `Utilise la relation ${frac(nf(S), c[kSrc])} = ${frac(nf(C), c[kCib])}.`,
+      indice: `Repère les nombres devant ${fH(S)} et ${fH(C)}, puis écris la relation : chaque quantité de matière est divisée par <b>son</b> nombre stœchiométrique.`, diag: diagRel(nSrc, c[kSrc], c[kCib], S, C),
       solution: `${frac(nf(S), c[kSrc])} = ${frac(nf(C), c[kCib])} donc ${nf(C)} = ${coefTxt} × ${nf(S)} = ${coefTxt} × ${fmt(nSrc)} = ${fmt(v)} mol`,
     };
   }
@@ -211,19 +230,19 @@
     const PC = COMB[f].PC, E = PC * mkg;
     return {
       type: 'valeur', q: 'Calcule l\'énergie libérée.', label: 'E =', valeur: E, unite: 'MJ', unites: ['MJ', 'kg', 'MJkg'],
-      indice: `Le pouvoir calorifique est l'énergie libérée par 1 kg : E = PC × m, avec m en kg.`,
+      indice: `Le pouvoir calorifique est l'énergie libérée par 1 kg : E = PC × m, avec m en kg.`, diag: diagE(PC, mkg),
       solution: `${table([fmt(PC), '<b class="x">E</b>'], ['1', fmt(mkg)])}E = ${fmt(PC)} × ${fmt(mkg)} = ${fmt(E)} MJ`,
     };
   };
   const pConv = g => ({
     type: 'valeur', q: `Convertis la masse en kg.`, label: 'm =', valeur: g / 1000, unite: 'kg', uniteFixe: true,
-    indice: '1 kg = 1 000 g : divise par 1 000.', solution: `m = ${fmt(g)} g = ${fmt(g)} / 1 000 kg = ${fmt(g / 1000)} kg`,
+    indice: '1 kg = 1 000 g : divise par 1 000.', diag: v => (egal(v, g * 1000) ? 'Tu as multiplié. 1 g est plus petit que 1 kg : le nombre de kg est plus petit que le nombre de g.' : egal(v, g / 100) || egal(v, g / 10) || egal(v, g / 10000) ? 'La virgule n\'est pas à la bonne place : divise par 1 000 (3 rangs).' : ''), solution: `m = ${fmt(g)} g = ${fmt(g)} / 1 000 kg = ${fmt(g / 1000)} kg`,
   });
   const pMasseE = (f, E, unites) => {
     const PC = COMB[f].PC, m = E / PC;
     return {
       type: 'valeur', q: `Calcule la masse ${deDu(f)} à brûler.`, label: 'm =', valeur: m, unite: 'kg', unites: unites || ['kg', 'MJ', 'MJkg'],
-      indice: `1 kg libère ${fmt(PC)} MJ : m = E / PC, résultat en kg.`,
+      indice: `1 kg libère ${fmt(PC)} MJ : m = E / PC, résultat en kg.`, diag: diagME(PC, E),
       solution: `${table([fmt(PC), fmt(E)], ['1', '<b class="x">m</b>'])}m = ${fmt(E)} / ${fmt(PC)} = ${fmt(m)} kg${m < 1 ? ` = ${fmt(m * 1000)} g` : ''}`,
     };
   };
