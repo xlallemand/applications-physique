@@ -109,8 +109,8 @@ function qEtiquettes([ka, kb]) {
 function qCouples([ka, kb]) {
   const ca = CP[ka], cb = CP[kb], eq = equation(ca, cb, Math.random() < .5);
   return { theme: 'Couples d\'une réaction', enonce: `<p class="ph-calc">${eq.texte}</p>`,
-    parties: [{ type: 'choix', q: 'Quels sont les deux couples acide / base mis en jeu ?', colonne: true,
-      options: [o('ok', `${couple(ca)} et ${couple(cb)}`), o('reac', `${f(ca.a)} / ${f(cb.b)} et ${f(cb.a)} / ${f(ca.b)}`), o('inv', `${f(ca.b)} / ${f(ca.a)} et ${f(cb.b)} / ${f(cb.a)}`)],
+    parties: [{ type: 'choix', q: 'Quels sont les deux couples acide / base mis en jeu ?', colonne: true,
+      options: [o('ok', `${couple(ca)} et ${couple(cb)}`), o('reac', `${f(ca.a)} / ${f(cb.b)} et ${f(cb.a)} / ${f(ca.b)}`), o('inv', `${f(ca.b)} / ${f(ca.a)} et ${f(cb.b)} / ${f(cb.a)}`)],
       bonne: 'ok',
       indices: { reac: 'Les deux réactifs ne forment pas un couple : un couple, c\'est un réactif et le produit qu\'il devient.', inv: 'Dans un couple, on écrit l\'acide en premier.' },
       solution: `<p>Couples <b>${couple(ca)}</b> et <b>${couple(cb)}</b>.</p>` }] };

@@ -50,7 +50,7 @@ function qRole(c, acide) {
 // l'acide (ou la base) d'un couple, espèces données dans un ordre au hasard
 function qDansCouple(c, quoi) {
   const paire = melanger([c.a, c.b]);
-  return { theme: 'Lire un couple', enonce: `<p>${f(paire[0])} et ${f(paire[1])} forment un couple acide / base.</p>`,
+  return { theme: 'Lire un couple', enonce: `<p>${f(paire[0])} et ${f(paire[1])} forment un couple acide / base.</p>`,
     parties: [{ type: 'choix', q: `Quelle est ${quoi === 'a' ? 'l\'espèce acide' : 'l\'espèce basique'} ?`, melanger: false,
       options: paire.map(e => o(f(e) === f(c.a) ? 'a' : 'b', f(e))), bonne: quoi,
       indices: { b: `L'acide est celui qui a le plus de H : ${f(c.a)}.`, a: `La base est celle qui a un H de moins : ${f(c.b)}.` },
@@ -61,10 +61,10 @@ function qDemi(c) {
   const sansCharge = f(esp(c.b.pre, c.b.h, c.b.post, c.a.q));
   return { theme: 'Demi-équation',
     parties: [{ type: 'choix', q: `Quelle est la demi-équation du couple ${couple(c)} ?`, colonne: true,
-      options: [o('ok', demi(c)), o('cote', `${f(c.a)} + ${H} = ${f(c.b)}`), o('inv', `${f(c.b)} = ${f(c.a)} + ${H}`), o('q', `${f(c.a)} = ${sansCharge} + ${H}`)],
+      options: [o('ok', demi(c)), o('cote', `${f(c.a)} + ${H} = ${f(c.b)}`), o('inv', `${f(c.b)} = ${f(c.a)} + ${H}`), o('q', `${f(c.a)} = ${sansCharge} + ${H}`)],
       bonne: 'ok',
       indices: {
-        cote: `${H} est du mauvais côté : l'acide le libère, il s'écrit à droite, avec la base (AH = A<sup>−</sup> + ${H}).`,
+        cote: `${H} est du mauvais côté : l'acide le libère, il s'écrit à droite, avec la base (AH = A<sup>−</sup> + ${H}).`,
         inv: `Acide et base sont inversés : l'acide ${f(c.a)} (le plus de H) s'écrit à gauche.`,
         q: `La charge n'est pas conservée : en libérant ${H}, l'acide perd une charge + : sa base a une charge diminuée de 1.` },
       solution: `<p><b>${demi(c)}</b></p>` }] };
@@ -72,7 +72,7 @@ function qDemi(c) {
 // couple d'une demi-équation écrite à l'envers (ex. 7.2)
 function qDemiInv(c) {
   return { theme: 'Retrouver le couple', enonce: `<p class="ph-calc">${demiInv(c)}</p>`,
-    parties: [{ type: 'choix', q: 'Quel est le couple acide / base ?', options: [o('ok', couple(c)), o('inv', `${f(c.b)} / ${f(c.a)}`)], bonne: 'ok',
+    parties: [{ type: 'choix', q: 'Quel est le couple acide / base ?', options: [o('ok', couple(c)), o('inv', `${f(c.b)} / ${f(c.a)}`)], bonne: 'ok',
       indices: { inv: `On écrit l'acide en premier : ${f(c.a)}, celui qui a le plus de H. La demi-équation est seulement écrite dans l'autre sens.` },
       solution: `<p>${f(c.b)} capte ${H} : c'est la base. Couple <b>${couple(c)}</b>.</p>` }] };
 }
