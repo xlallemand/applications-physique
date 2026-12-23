@@ -459,8 +459,9 @@ window.SUIVI = {
    "dossier": "combustions",
    "titre": "Chapitre 14 : Combustions",
    "groupe": "Terminale STI2D",
-   "etape": "audit-en-cours",
-   "prefixe": "CO"
+   "etape": "choix",
+   "prefixe": "CO",
+   "note": "8 propositions"
   },
   {
    "dossier": "oxydoreduction-STI2D",

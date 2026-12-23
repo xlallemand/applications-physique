@@ -1,0 +1,128 @@
+// Audit de combustions : constats et propositions (format : docs/audit/audit.js)
+window.AUDIT = {
+ "dossier": "combustions",
+ "titre": "Audit : combustions",
+ "date": "23/12/2026, branche TSpe",
+ "resume": "<p>Application très réussie : une seule méthode, un schéma repris du cours aux sujets de bac, des calculs simples au début. Un arrondi faux dans le sujet du poêle à bois, et la combustion incomplète (le monoxyde de carbone) est passée sous silence.</p><p><b>8 propositions</b> (CO-01 à CO-08). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "verifie": [
+  "Lecture du texte affiché par les 6 pages de cours, les 4 séries et l'exercice complet, les 9 exercices et les 5 fiches, réponses et corrections comprises.",
+  "Séries tirées 60 fois (600 questions par série) : la réponse affichée par la correction est toujours acceptée avec son unité.",
+  "Équations, masses molaires, masses de CO<sub>2</sub> et énergies recalculées : justes, sauf l'arrondi du constat CO1.",
+  "Pages ouvertes à 1280 px et 390 px : aucune erreur JavaScript, aucun débordement de page.",
+  "Non testé : placement des données sur le schéma au doigt, Safari sur iPhone."
+ ],
+ "props": [
+  {
+   "id": "CO-01",
+   "t": "Poêle à bois : 407 kg « arrondi » à 4,0 × 10<sup>2</sup> kg",
+   "type": "Erreur",
+   "prio": "haute",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "Sujet B, question 2.2 : la correction écrit « 4,07 × 10<sup>5</sup> g ≈ 4,0 × 10<sup>2</sup> kg » et « les deux arrondissent à 4,0 × 10<sup>2</sup> kg ». Or 407 kg s'arrondit à 4,1 × 10<sup>2</sup> kg. La case, elle, affiche 4,1 × 10<sup>2</sup>.",
+   "prop": "« ≈ 4,1 × 10<sup>2</sup> kg », puis « avec n arrondi à 1,5 × 10<sup>3</sup> mol, on trouve 396 kg ≈ 4,0 × 10<sup>2</sup> kg : les deux réponses sont acceptées ».",
+   "ou": "modules/exercices.js (sujet B)",
+   "page": "modules/module_7.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "CO-02",
+   "t": "Combustion incomplète : absente du cours",
+   "type": "Pédagogie",
+   "prio": "haute",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "Le cours et la fiche 2 disent que CO<sub>2</sub> et H<sub>2</sub>O sont « <b>toujours</b> les produits ». C'est vrai seulement pour une combustion complète. S'il manque du dioxygène, il se forme du monoxyde de carbone CO, gaz mortel sans odeur, et de la suie. On ne l'apprend que dans un message d'erreur de l'exercice 16.",
+   "prop": "« Combustion complète : assez de dioxygène, toujours CO<sub>2</sub> et H<sub>2</sub>O. » Une remarque sur la combustion incomplète et l'intoxication au CO, avec une question « à toi ».",
+   "ou": "module_2_cours.html (étape 4), fiche_2.html, banque.js",
+   "page": "modules/module_2_cours.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "CO-03",
+   "t": "Exercice en cours perdu au rechargement",
+   "type": "Pédagogie",
+   "prio": "moyenne",
+   "cout": "moyen (50 000 à 100 000 tokens)",
+   "constat": "Seul le score final est gardé. Recharger ou quitter la page au milieu d'un exercice ramène à la liste et tout est à refaire. L'exercice 2 compte 15 questions, l'exercice 15 et le sujet B en comptent 11.",
+   "prop": "Garder les questions déjà faites dans le navigateur et proposer « Reprendre à la question n », comme dans « Mouvement dans un champ uniforme ».",
+   "ou": "modules/module_7.html, moteur de questions",
+   "page": "modules/module_7.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "CO-04",
+   "t": "Réponse affichée et correction : pas les mêmes chiffres",
+   "type": "Présentation",
+   "prio": "moyenne",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "La case affiche 4 chiffres et la correction 2 ou 3 : 55,56 mol et 56 mol, 0,1313 et 0,13, 2,925 g et 2,9 g, 16,19 g et 16 g, 36,15 t alors qu'on demande un nombre entier. La correction explique pourtant « 2 chiffres significatifs, comme les données ».",
+   "prop": "Afficher dans la case la valeur arrondie de la correction, et préciser le nombre de chiffres attendu dans la question.",
+   "ou": "modules/exercices.js, modules/co.js",
+   "page": "modules/module_7.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "CO-05",
+   "t": "Séries : la même aide pour toutes les erreurs",
+   "type": "Pédagogie",
+   "prio": "moyenne",
+   "cout": "moyen (50 000 à 100 000 tokens)",
+   "constat": "Dans les séries 3, 4 et 5, une erreur renvoie toujours la même aide, et celle de la série 4 donne la relation toute faite. Les erreurs classiques ne sont pas reconnues (nombre stœchiométrique oublié, rapport inversé, masse laissée en grammes), alors que les exercices le font.",
+   "prop": "Reconnaître ces trois erreurs : « Tu as oublié le 2 devant C<sub>4</sub>H<sub>10</sub> », « La masse doit être en kg ».",
+   "ou": "modules/banque.js",
+   "page": "modules/module_4.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "CO-06",
+   "t": "Réactif limitant : seulement dans un encadré de l'exercice 15",
+   "type": "Pédagogie",
+   "prio": "basse",
+   "cout": "moyen (50 000 à 100 000 tokens)",
+   "constat": "La règle (comparer les quotients) arrive sans exemple dans l'énoncé d'un exercice de 11 questions. Le cours suppose toujours le dioxygène en excès, sans le dire.",
+   "prop": "Une phrase dans le cours 4 (« dans l'air, le dioxygène est en excès ») et un exemple traité avec deux quantités données avant l'exercice 15.",
+   "ou": "module_4_cours.html, exercices.js",
+   "page": "modules/module_4_cours.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "CO-07",
+   "t": "Une faute et des lettres trop petites",
+   "type": "Présentation",
+   "prio": "basse",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "Exercice 16 : « En déduis la quantité de matière… ». À 390 px, les symboles H, C, O de la molécule d'éthanol font 8 px (cours 1).",
+   "prop": "« Déduis-en la quantité de matière… » ; agrandir la molécule.",
+   "ou": "exercices.js, module_1.html",
+   "page": "modules/module_7.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "CO-08",
+   "t": "Espaces insécables",
+   "type": "Présentation",
+   "prio": "basse",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "Le contrôle automatique relève 93 espaces ordinaires autour de « = » et « / » ou devant une ponctuation double, dans les pages affichées.",
+   "prop": "Correction automatique avec l'outil du dépôt, puis nouveau contrôle des pages affichées.",
+   "ou": "co.js, banque.js, pages des modules",
+   "page": "index.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  }
+ ]
+};
