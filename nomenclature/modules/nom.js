@@ -12,6 +12,7 @@
                                       api.reussi(note) · api.erreur(h) · api.compterErreur() · api.effacer() · api.message(h) · api.fini()
    NOM.question(zone, q, cb, mode)    question en parties successives ('serie', 'exercice', 'cours')
    NOM.serie(opts)                    série de questions notée sur 20
+   NOM.sansDoublon()                  tirage d'une série : jamais deux fois la même molécule
    NOM.confettis()
    NOM.mol(smiles)                    ORGA.lire
    NOM.dessin(smiles ou mol, o)       dessin d'une molécule (ORGA.dessinHTML) dans un cadre blanc
@@ -267,6 +268,17 @@
       if (x) r[PAGE_SERIE] = x; else delete r[PAGE_SERIE];
       localStorage.setItem(CLE_SERIES, JSON.stringify(r));
     } catch (e) { /* stockage indisponible : rien à faire */ }
+  }
+  /* Tirage sans doublon : neuve = sansDoublon() ; neuve(fabrique) refait la question tant que sa molécule
+     (q.mol : nom ou texte qui l'identifie) est déjà dans la série. */
+  function sansDoublon() {
+    const vus = new Set();
+    return fabrique => {
+      let q;
+      for (let k = 0; k < 60; k++) { q = fabrique(); if (!vus.has(q.mol)) break; }
+      if (q.mol) vus.add(q.mol);
+      return q;
+    };
   }
   // exécute f() avec un hasard reproductible (graine g), puis rend le hasard du navigateur
   function avecGraine(g, f) {
@@ -867,7 +879,7 @@
 
   window.NOM = Object.assign(window.NOM || {}, {
     MOINS, fmt, lire, el, secouer, melanger, hasard, entre, o, mol, dessin, PARTIES,
-    question, serie, confettis, atelier, aidesAtelier, aidesNommer, reglagesAides, partieAutres, CLE_AIDES: 'nomenclature-aides',
+    question, serie, sansDoublon, confettis, atelier, aidesAtelier, aidesNommer, reglagesAides, partieAutres, CLE_AIDES: 'nomenclature-aides',
     EC, video, molHTML, trois, familles, partieNom, enchainer, motif, classif, NOMS_EL, diagBrute, partieBrute, nomsFaux, aideTopo, PLUSIEURS, partiesPlusieurs,
     PLAN, menu, accueil, marquer,
   });

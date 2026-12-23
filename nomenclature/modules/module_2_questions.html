@@ -28,7 +28,7 @@
    2-éthylpentane, numérotation inversée, ordre alphabétique, di oublié,
    tirets) ; pour finir, un nom à écrire directement, sans l'outil.
    ============================================================ */
-const { o, hasard, melanger, entre, partieBrute, partieNom, nomsFaux } = NOM;
+const { o, hasard, melanger, entre, partieBrute, partieNom, nomsFaux, sansDoublon } = NOM;
 const NOMS = ['méthane', 'éthane', 'propane', 'butane', 'pentane', 'hexane', 'heptane', 'octane', 'nonane', 'décane'];
 const brute = n => `C${n > 1 ? `<sub>${n}</sub>` : ''}H<sub>${2 * n + 2}</sub>`;
 const fig = (m, op) => `<div class="nom-fig">${ORGA.dessinHTML(m, op || {})}</div>`;
@@ -38,40 +38,45 @@ const CONDENSEES = [['CCC(CC)CC', [3, 4]], ['CC(C)C(CC)C', [4, 5]], ['CCC(C)(CC)
 const CHAINES = ['CCCC(C)CC', 'CC(C)CC(C)C', 'CCC(CC)CC', 'CC(CC)CCC', 'CCC(C)(CC)C', 'CCCC(CCC)C', 'CC(C)C(CC)CC'];
 const CYCLES = ['CC1CCCCC1', 'CCC1CCCC1', 'CC1CCC(C)CC1', 'CC1CC(CC)CCC1', 'CC1CCCC1C', 'CCCC1CCCCC1'];
 
+// nom d'une molécule : chaque question le donne (q.mol) pour ne pas poser deux fois la même
+const nomDe = m => ORGA.nommer(NOM.mol(m)).nom;
+
 const G = {
   lineaireNom() {
     const n = entre(1, 10);
     return hasard([
-      { theme: 'Alcanes linéaires', parties: [{ type: 'choix', q: `Comment s'appelle l'alcane linéaire à ${n} atome${n > 1 ? 's' : ''} de carbone ?`, options: opts(n), bonne: String(n), melanger: false, indice: 'méth 1, éth 2, prop 3, but 4, pent 5, hex 6, hept 7, oct 8, non 9, déc 10.', solution: `<p><b>${NOMS[n - 1]}</b>, ${brute(n)}.</p>` }] },
-      { theme: 'Alcanes linéaires', parties: [{ type: 'choix', q: `Quel alcane a pour formule brute ${brute(n)} ?`, options: opts(n), bonne: String(n), melanger: false, indice: 'Le nombre de C donne le nom.', solution: `<p>${n} C : <b>${NOMS[n - 1]}</b>.</p>` }] },
+      { mol: NOMS[n - 1], theme: 'Alcanes linéaires', parties: [{ type: 'choix', q: `Comment s'appelle l'alcane linéaire à ${n} atome${n > 1 ? 's' : ''} de carbone ?`, options: opts(n), bonne: String(n), melanger: false, indice: 'méth 1, éth 2, prop 3, but 4, pent 5, hex 6, hept 7, oct 8, non 9, déc 10.', solution: `<p><b>${NOMS[n - 1]}</b>, ${brute(n)}.</p>` }] },
+      { mol: NOMS[n - 1], theme: 'Alcanes linéaires', parties: [{ type: 'choix', q: `Quel alcane a pour formule brute ${brute(n)} ?`, options: opts(n), bonne: String(n), melanger: false, indice: 'Le nombre de C donne le nom.', solution: `<p>${n} C : <b>${NOMS[n - 1]}</b>.</p>` }] },
     ]);
   },
   lineaireBrute() {
     const n = entre(3, 10);
-    return { theme: 'Alcanes linéaires', parties: [partieBrute(NOM.mol('C'.repeat(n)), { ecriture: 'semi', partie: { q: `Écris la formule brute du ${NOMS[n - 1]}.`, diag: v => `${NOMS[n - 1]} : ${n} C ; C<sub>n</sub>H<sub>2n+2</sub>.` } })] };
+    return { mol: NOMS[n - 1], theme: 'Alcanes linéaires', parties: [partieBrute(NOM.mol('C'.repeat(n)), { ecriture: 'semi', partie: { q: `Écris la formule brute du ${NOMS[n - 1]}.`, diag: v => `${NOMS[n - 1]} : ${n} C ; C<sub>n</sub>H<sub>2n+2</sub>.` } })] };
   },
   chaine(s, ec) {
-    return { theme: 'La chaîne la plus longue', parties: [ORGA.partieChaine(s || hasard(CHAINES), { ecriture: ec || hasard(['semi', 'topo']) })] };
+    s = s || hasard(CHAINES);
+    return { mol: nomDe(s), theme: 'La chaîne la plus longue', parties: [ORGA.partieChaine(s, { ecriture: ec || hasard(['semi', 'topo']) })] };
   },
   nommer(ec) {
     const x = ORGA.fabriqueAlcane(ec === 'developpee' ? { min: 4, max: 5, ramMin: 1, ramMax: 2 } : { min: 5, max: 8, ramMin: 1, ramMax: 3 });
-    return { theme: 'Nommer un alcane', parties: [partieNom(x.mol, { ecriture: ec })] };
+    return { mol: x.nom, theme: 'Nommer un alcane', parties: [partieNom(x.mol, { ecriture: ec })] };
   },
   condensee() {
     const [s, at] = hasard(CONDENSEES);
-    return { theme: 'Nommer un alcane', consigne: 'Attention : C₂H₅ est écrit en abrégé (touche ⓘ).', parties: [partieNom(s, { condenser: [{ atomes: at, texte: 'C2H5' }] })] };
+    return { mol: nomDe(s), theme: 'Nommer un alcane', consigne: 'Attention : C₂H₅ est écrit en abrégé (touche ⓘ).', parties: [partieNom(s, { condenser: [{ atomes: at, texte: 'C2H5' }] })] };
   },
   cycle(s) {
-    return { theme: 'Alcane cyclique', parties: [partieNom(s || hasard(CYCLES), { ecriture: 'topo' })] };
+    s = s || hasard(CYCLES);
+    return { mol: nomDe(s), theme: 'Alcane cyclique', parties: [partieNom(s, { ecriture: 'topo' })] };
   },
   // nom écrit directement, sans l'outil de construction du nom (s : alcane cyclique)
   libre(ec, s) {
     const m = s || ORGA.fabriqueAlcane({ min: 5, max: 8, ramMin: 1, ramMax: 3 }).mol;
-    return { theme: 'Nommer sans aide', consigne: 'Écris directement le nom de cette molécule.', parties: [partieNom(m, { ecriture: ec, sansAide: true, q: '' })] };
+    return { mol: nomDe(m), theme: 'Nommer sans aide', consigne: 'Écris directement le nom de cette molécule.', parties: [partieNom(m, { ecriture: ec, sansAide: true, q: '' })] };
   },
   dessiner(ec) {
     const x = ORGA.fabriqueAlcane({ min: 4, max: 7, ramMin: 1, ramMax: 2 });
-    return { theme: 'Du nom à la formule', consigne: `Dessine en ${NOM.EC[ec].toLowerCase()} le <b>${x.nom}</b>.`, parties: [ORGA.partieDessin(x.mol, { ecriture: ec, nom: x.nom, nomDirect: false, q: '' })] };
+    return { mol: x.nom, theme: 'Du nom à la formule', consigne: `Dessine en ${NOM.EC[ec].toLowerCase()} le <b>${x.nom}</b>.`, parties: [ORGA.partieDessin(x.mol, { ecriture: ec, nom: x.nom, nomDirect: false, q: '' })] };
   },
   erreur() {
     const x = ORGA.fabriqueAlcane({ min: 5, max: 7, ramMin: 2, ramMax: 3 });
@@ -81,17 +86,17 @@ const G = {
     // type de l'erreur fabriquée par nomsFaux ; des chiffres simplement échangés entre deux ramifications (3-éthyl-4-méthyl… → 4-éthyl-3-méthyl…)
     // laissent l'ordre alphabétique juste : c'est la numérotation qui est fausse
     const bonne = { chaine: 'chaine', numeros: 'numero', multi: 'regroupe', alpha: 'alpha', format: 'ecriture' }[f.type];
-    return { theme: 'Trouver l\'erreur', enonce: `${fig(x.mol)}<p>Un élève a nommé cette molécule <b>${f.nom}</b>.</p>`,
+    return { mol: x.nom, theme: 'Trouver l\'erreur', enonce: `${fig(x.mol)}<p>Un élève a nommé cette molécule <b>${f.nom}</b>.</p>`,
       parties: [{ type: 'choix', q: 'Quelle est son erreur ?', options: OPTS, bonne, colonne: true, melanger: false, indice: d, solution: `<p>${d} Le nom juste : ${ORGA.nomHTML(x.res.parties)}.</p>` }] };
   },
 };
 
 function tirage() {
-  // molécules différentes d'une question à l'autre
-  const chaines = melanger(CHAINES), cycles = melanger(CYCLES);
+  // jamais deux fois la même molécule
+  const n = sansDoublon();
   // une question par type
-  return [G.lineaireNom(), G.lineaireBrute(), G.chaine(chaines[0]), G.nommer(hasard(['semi', 'developpee'])), G.nommer('topo'),
-    G.condensee(), G.cycle(cycles[0]), G.dessiner(hasard(['semi', 'topo'])), G.erreur(), G.libre(hasard(['semi', 'topo']))];
+  return [G.lineaireNom, G.lineaireBrute, G.chaine, () => G.nommer(hasard(['semi', 'developpee'])), () => G.nommer('topo'),
+    G.condensee, G.cycle, () => G.dessiner(hasard(['semi', 'topo'])), G.erreur, () => G.libre(hasard(['semi', 'topo']))].map(f => n(() => f()));
 }
 
 NOM.serie({
