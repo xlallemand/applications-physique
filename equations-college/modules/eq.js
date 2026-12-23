@@ -377,9 +377,17 @@
   const notes = () => suivi.notes.slice();
 
   /* ---------- Rappel d'une compétence (aide pendant une question) ---------- */
+  // test d'un nombre v : « Pour x = 4 : à gauche…, à droite… », puis la conclusion
+  function testHTML(depart, v) {
+    const e = C.membres(depart, v), oui = X.Q.egal(e.g.v, e.d.v), n = X.m(X.Q.ecrire(v));
+    return '<p><b>Pour x\u00a0=\u00a0' + n + '\u00a0:</b></p>' + C.verification(depart, v).map(l => '<p>' + l + '</p>').join('') +
+      '<p>' + (oui ? 'Les deux membres sont égaux\u00a0: ' + n + ' <b>est solution</b>.' : 'Les deux membres sont différents\u00a0: ' + n + ' <b>n’est pas solution</b>.') + '</p>';
+  }
   // exemple de la fiche : calcul aligné sur le signe =, flèches « même opération » masquées au départ
   function exempleHTML(c) {
     const e = c.exemple;
+    // compétence « tester un nombre » : les deux membres calculés, puis la conclusion
+    if (e.test) return '<div class="eq-ex-t">Exemple</div><div class="eq-verif eq-verif-ex"><p><b>' + C.texte(e.consigne) + '</b></p>' + testHTML(e.depart, X.Q.red(e.essai, 1)) + '</div>';
     const lignes = [{ l: e.depart, cls: 'eq-mo-l0' }].concat(e.lignes);
     return '<div class="eq-ex-t">Exemple' + (e.consigne ? ' · ' + C.texte(e.consigne) : '') + '</div><div class="eq-mo-bloc">' + X.calcul(lignes, { fleches: false }) + '</div>';
   }
@@ -410,7 +418,7 @@
     const c = R[id], b = el('div', 'eq-rappel');
     b.innerHTML = '<p class="eq-rappel-t">' + esc(c.titre) + '</p>' + contenuHTML(c) +
       '<a class="eq-lien-fiche" href="fiches.html#' + id + '" target="_blank" rel="noopener">Voir la fiche ↗</a>';
-    if (!c.principe) b.insertBefore(boutonFleches(b), b.children[1]);
+    if (!c.principe && !c.exemple.test) b.insertBefore(boutonFleches(b), b.children[1]);
     requestAnimationFrame(() => X.tracerArcs(b));                  // flèches des raccourcis, une fois le rappel affiché
     return b;
   }
@@ -572,7 +580,7 @@
       if (FI.comp === c.id) {
         const pre = c.prerequis.length ? '<p class="eq-petit">Avant : ' + c.prerequis.map(p => '<a class="eq-lien-fiche" href="#' + p + '">' + esc(R[p].titre) + '</a>').join(' · ') + '</p>' : '';
         const x = el('div', 'eq-fr-c', contenuHTML(c) + '<div class="eq-piege"><b class="cle-titre">Attention.</b> ' + C.texte(c.piege) + '</div>' + pre);
-        if (!c.principe) x.insertBefore(boutonFleches(x), x.firstChild);
+        if (!c.principe && !c.exemple.test) x.insertBefore(boutonFleches(x), x.firstChild);
         const a = el('a', 'btn-secondary eq-pt', 'M’entraîner sur cette compétence →');
         a.href = 'seance.html#comp=' + c.id;
         const r = el('div', 'eq-rangee'); r.appendChild(a); x.appendChild(r);
@@ -610,7 +618,7 @@
   Object.assign(EQ, {
     PLAN, NOMC, LIBS, el, bouton, esc, virg, pluriel, versVue, confettis,
     menu, reglages: () => S, regler: changer, ouvrirReglages, fermerReglages, surReglages: fn => ecoutes.push(fn), resumeReglages, compsChoisies,
-    enregistrer, statut: id => statut(id), taux, stats, priorites, planSeance, niveauDe, notes, blocRappel, exempleHTML,
+    enregistrer, statut: id => statut(id), taux, stats, priorites, planSeance, niveauDe, notes, blocRappel, exempleHTML, testHTML,
     accueil, pageSuivi, pageFiches
   });
 })();

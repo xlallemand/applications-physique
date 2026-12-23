@@ -31,7 +31,7 @@
   // compétences maîtrisées au moins une fois
   const maitrisees = E => C.liste.filter(c => (E.e.maitrisees || []).indexOf(c.id) >= 0).length;
   // icône de chaque famille (succès de famille)
-  const ICONES = { TA: '➕', MU: '✖️', DE: '🪜', FR: '½', PA: '( )' };
+  const ICONES = { TA: '➕', MU: '✖️', DE: '🪜', FR: '½', PA: '( )', VE: '✅' };
 
   const categories = [
     { nom: 'Régularité', succes: [

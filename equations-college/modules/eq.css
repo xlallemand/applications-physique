@@ -148,6 +148,14 @@
 .eq-aides { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 2px; }
 .eq-aides .btn-small[disabled] { opacity: .55; cursor: default; }
 .eq-aide:empty { display: none; }
+/* vérification d'une solution (résolutions détaillées) et question « tester un nombre » */
+.eq-verif { margin: 6px 0; padding: 8px 12px; border-radius: 12px; background: var(--sheet); box-shadow: inset 0 0 0 1px var(--line); overflow-x: auto; }
+.eq-feuille-s .eq-verif { margin: 0; padding: 2px 0 6px; box-shadow: none; }
+.eq-verif p, .eq-essai p { margin: 2px 0 4px !important; line-height: 1.6; }
+.eq-essai { padding: 4px 10px; font-size: 1.1rem; }
+.eq-essai .eq-ligne, .eq-verif .eq-ligne { font-size: inherit; vertical-align: middle; }
+.eq-test-nom { flex-shrink: 0; padding-left: 10px; font-weight: 700; font-size: 1.05rem; }
+.eq-pli-l small { display: block; font-size: .85rem; font-weight: 600; color: var(--ink-2); }
 /* pavé replié pendant la lecture d'une aide (téléphone) : dernière ligne et bouton « Continuer » */
 .eq-pli { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .eq-pli[hidden] { display: none; }
@@ -163,7 +171,8 @@
 .er-score small { font-size: 1.4rem; color: var(--ink-3); }
 
 /* ---------- petits éléments communs ---------- */
-.eq-mode { margin-top: 14px; }
+.eq-mode { margin-top: 14px !important; }
+.eq-petit + .eq-petit { margin-top: 6px !important; }
 .eq-petit { font-size: .86rem; color: var(--ink-2); line-height: 1.45; }
 .eq-h3 { margin: 0 0 8px; font-size: 1.08rem; font-weight: 800; letter-spacing: -.01em; }
 .eq-lab { display: block; margin: 14px 0 6px; font-size: .78rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); }

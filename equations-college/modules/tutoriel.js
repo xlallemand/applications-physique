@@ -51,7 +51,7 @@
   /* ---------- Dessins ---------- */
   // logo : « x = ? » (même dessin que les icônes de l'application)
   const LOGO = '<svg viewBox="0 0 120 120" aria-hidden="true"><g fill="currentColor" font-family="Arial, Helvetica, sans-serif" font-weight="700">' +
-    '<text x="60" y="74" font-size="38" text-anchor="middle"><tspan font-style="italic">x</tspan> = ?</text></g></svg>';
+    '<text x="60" y="74" font-size="38" text-anchor="middle"><tspan font-style="italic">x</tspan> = ?</text></g></svg>';
 
   // image du menu déroulant (bandeau « où suis-je » + sommaire), mêmes libellés que l'application ;
   // data-z : écran(s) de la visite où la zone est entourée (les autres zones sont grisées)
