@@ -29,7 +29,7 @@
    Cours par étapes (assets/cours.js) : notion → exemple → « À toi ».
    Sous-module 1 du module 3 : intensité sonore et distance (A, 4A,
    9A, sans calcul : seulement la figure du cours), niveau sonore L = 10 log(I / I0), réciproque I = I0 × 10^(L/10),
-   audible ou non (L > 0 dB).
+   audible ou non (L > 0 dB), niveaux dangereux pour l'oreille.
    Erreurs diagnostiquées : I0 oublié, log et ln confondus, facteur 10
    oublié, L/10 oublié dans 10^(L/10), distance et surface confondues
    (lecture de la figure).
@@ -110,6 +110,10 @@ function etape3(c_) {
         <p class="crs-formule">I = I<sub>0</sub> × 10<sup>L/10</sup></p>
         <p>Elle aussi est toujours donnée. À la calculatrice : touche <b>10<sup>x</sup></b> (souvent 2nde log).</p></div>
       <div class="cle"><p><b class="cle-titre">Audible ou non.</b> Si I &gt; I<sub>0</sub>, c'est-à-dire <b>L &gt; 0 dB</b>, le son peut être entendu. Si L &lt; 0 dB, il est trop faible.</p></div>
+      <div class="cle"><p><b class="cle-titre">Protéger son audition.</b> L'oreille peut être abîmée <b>bien avant la douleur</b> : dès 80 dB si l'exposition dure la journée, plus vite si le son est plus fort.</p><p>+ 3 dB double l'intensité sonore : la durée d'écoute sans risque est <b>divisée par deux</b>.</p></div>
+      <div class="os-echelle" role="img" aria-label="Échelle de niveaux sonores : 60 dB conversation, 80 dB risque si l'exposition dure la journée, 100 dB concert, 120 dB seuil de la douleur">
+        <p class="os-ech-4"><b>120 dB</b><span>seuil de la douleur</span></p><p class="os-ech-3"><b>100 dB</b><span>concert</span></p>
+        <p class="os-ech-2"><b>80 dB</b><span>risque si l'exposition dure la journée</span></p><p class="os-ech-1"><b>60 dB</b><span>conversation</span></p></div>
     </div>
     ${exemple(`<p>Une conversation : L = 60 dB.</p>
       ${calc(`I = I<sub>0</sub> × 10<sup>L/10</sup> = 1,0 × 10<sup>−12</sup> × 10<sup>60/10</sup> = 10<sup>−12</sup> × 10<sup>6</sup> = ${c('1,0 × 10<sup>−6</sup> W·m<sup>−2</sup>')}`)}`)}`);
@@ -131,7 +135,7 @@ function aRetenir(c_) {
   const carte = c_.carte('À retenir');
   c_.ajouter(carte, `<div class="cle"><p><b>Intensité sonore</b> I : puissance reçue par unité de surface, en W·m<sup>−2</sup>. On dit aussi intensité acoustique. Elle diminue quand on s'éloigne de la source.</p></div>
     <div class="cle"><p><b>Niveau sonore</b> : L = 10 log(I / I<sub>0</sub>) en dB, avec I<sub>0</sub> = 1,0 × 10<sup>−12</sup> W·m<sup>−2</sup> ; réciproque : I = I<sub>0</sub> × 10<sup>L/10</sup>.</p></div>
-    <div class="cle"><p>L &gt; 0 dB (I &gt; I<sub>0</sub>) : le son peut être entendu.</p></div>
+    <div class="cle"><p>L &gt; 0 dB (I &gt; I<sub>0</sub>) : le son peut être entendu. Dès 80 dB, l'oreille peut être abîmée si l'exposition dure.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3b_cours.html">Cours : additionner des sons →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#niveau">Fiche récapitulative</a></div>`);
   return carte;
