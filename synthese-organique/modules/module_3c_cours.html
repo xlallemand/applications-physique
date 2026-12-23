@@ -51,9 +51,9 @@ function etape1(c_) {
   const [mono, motif, nom] = hasard([['CH<sub>2</sub>=CHCl', '–CH<sub>2</sub>–CHCl–', 'PVC'], ['CH<sub>2</sub>=CH–CH<sub>3</sub>', '–CH<sub>2</sub>–CH(CH<sub>3</sub>)–', 'polypropylène'], ['CF<sub>2</sub>=CF<sub>2</sub>', '–CF<sub>2</sub>–CF<sub>2</sub>–', 'PTFE (téflon)']]);
   c_.aToi(carte, [
     { titre: 'Monomère et motif', enonce: `<p>Le ${nom} s'obtient par polyaddition du monomère ${mono}.</p>`, parties: [
-      { type: 'choix', q: 'Son motif est :', options: [o('m', motif), o('d', mono), o('x', '–CH<sub>2</sub>–')], bonne: 'm', melanger: false,
+      { type: 'choix', q: 'Son motif est :', options: [o('m', motif), o('d', mono), o('x', '–CH<sub>2</sub>–')], bonne: 'm',
         indice: 'La double liaison s\'ouvre : chaque monomère devient un motif à liaisons simples.', solution: `<p>Motif : ${motif}.</p>` },
-      { type: 'choix', q: 'La polyaddition est une suite de réactions :', options: [o('a', 'd\'addition'), o('e', 'd\'élimination'), o('s', 'de substitution')], bonne: 'a', melanger: false,
+      { type: 'choix', q: 'La polyaddition est une suite de réactions :', options: [o('a', 'd\'addition'), o('e', 'd\'élimination'), o('s', 'de substitution')], bonne: 'a',
         indice: 'Une liaison double disparaît.', solution: '<p>La double liaison disparaît à chaque étape : addition.</p>' }] },
   ]);
   return carte;

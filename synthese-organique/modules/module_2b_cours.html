@@ -56,9 +56,9 @@ function etape1(c_) {
     { titre: 'Où sont les phases ?', enonce: `<p>On extrait un produit avec du ${solv} (d = ${fmt(d)}), non miscible à l'eau (d = 1,00).</p>`, parties: [
       { type: 'choix', q: 'La phase organique est :', options: [o('org', 'en haut'), o('aq', 'en bas')], bonne: haut, melanger: false,
         indice: 'La phase la moins dense est en haut : compare les densités.', solution: `<p>${d < 1 ? `${fmt(d)} < 1,00 : la phase organique est en haut.` : `${fmt(d)} > 1,00 : la phase organique est en bas.`}</p>` },
-      { type: 'choix', q: 'Les ions sodium et chlorure (sel) sont :', options: [o('aq', 'dans la phase aqueuse'), o('org', 'dans la phase organique')], bonne: 'aq', melanger: false,
+      { type: 'choix', q: 'Les ions sodium et chlorure (sel) sont :', options: [o('aq', 'dans la phase aqueuse'), o('org', 'dans la phase organique')], bonne: 'aq',
         indice: 'Les ions sont très solubles dans l\'eau, pas dans un solvant organique.', solution: '<p>Les ions restent dans la phase aqueuse.</p>' },
-      { type: 'choix', q: 'Avant d\'ouvrir le robinet pour vider la phase du bas, il faut :', options: [o('b', 'ôter le bouchon'), o('a', 'agiter encore')], bonne: 'b', melanger: false,
+      { type: 'choix', q: 'Avant d\'ouvrir le robinet pour vider la phase du bas, il faut :', options: [o('b', 'ôter le bouchon'), o('a', 'agiter encore')], bonne: 'b',
         indice: 'L\'air doit pouvoir entrer par le haut pour que le liquide s\'écoule.', solution: '<p>On ôte le bouchon : sinon le liquide ne s\'écoule pas.</p>' }] },
   ]);
   return carte;
@@ -78,7 +78,7 @@ function etape2(c_) {
         indices: { s: 'Le séchage se fait ensuite, avec un solide anhydre.', c: 'La réaction est terminée.' }, solution: '<p>Relargage : le produit est moins soluble dans l\'eau salée, et la phase aqueuse plus dense.</p>' },
       { type: 'choix', q: 'Le sulfate de magnésium anhydre :', options: [o('e', 'capte l\'eau restant dans la phase organique'), o('p', 'réagit avec le produit'), o('d', 'dissout le produit')], bonne: 'e', colonne: true,
         indices: { p: 'C\'est un desséchant : il ne réagit pas avec le produit.', d: 'C\'est un solide qu\'on retire ensuite par filtration.' }, solution: '<p>Il capte l\'eau (pâte hydratée) ; on le retire par filtration.</p>' },
-      { type: 'choix', q: 'Après le séchage, on :', options: [o('f', 'filtre'), o('d', 'décante'), o('c', 'chauffe à reflux')], bonne: 'f', melanger: false,
+      { type: 'choix', q: 'Après le séchage, on :', options: [o('f', 'filtre'), o('d', 'décante'), o('c', 'chauffe à reflux')], bonne: 'f',
         indice: 'Il faut séparer un solide d\'un liquide.', solution: '<p>On filtre pour séparer le solide hydraté de la phase organique.</p>' }] },
   ], 'Ce qu\'il faut retenir →');
   return carte;

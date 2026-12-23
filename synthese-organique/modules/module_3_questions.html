@@ -76,15 +76,15 @@ function pourquoi() {
 function quelGroupe() {
   return hasard([
     () => ({ theme: 'Protection', enonce: `<p>On veut obtenir l'acide 3-hydroxybutanoïque à partir du 3-hydroxybutanal, en oxydant le groupe carbonyle par MnO<sub>4</sub><sup>−</sup>.</p>${R([{ s: 'CC(O)CC=O', nom: '3-hydroxybutanal' }, '→', { s: 'CC(O)CC(=O)O', nom: 'acide 3-hydroxybutanoïque' }])}`,
-      parties: [fq.choix('Quel groupe faut-il protéger ?', [o('h', 'le groupe hydroxyle'), o('c', 'le groupe carbonyle'), o('a', 'aucun')], 'h', { melanger: false,
+      parties: [fq.choix('Quel groupe faut-il protéger ?', [o('h', 'le groupe hydroxyle'), o('c', 'le groupe carbonyle'), o('a', 'aucun')], 'h', { 
         indices: { c: 'C\'est lui qui doit être oxydé.', a: 'MnO<sub>4</sub><sup>−</sup> oxyde aussi un alcool secondaire.' }, solution: '<p>MnO<sub>4</sub><sup>−</sup> oxyderait aussi l\'hydroxyle (en cétone) : on le protège (estérification), puis on le déprotège (hydrolyse).</p>' })] }),
     () => ({ theme: 'Protection', enonce: `<p>On veut obtenir la glycine à partir du 2-aminoéthanol, en oxydant le groupe hydroxyle par MnO<sub>4</sub><sup>−</sup>, qui oxyde aussi –NH<sub>2</sub> en –NO<sub>2</sub>.</p>${R([{ s: 'NCCO', nom: '2-aminoéthanol' }, '→', { s: 'NCC(=O)O', nom: 'glycine' }])}`,
-      parties: [fq.choix('Quel groupe faut-il protéger ?', [o('n', 'le groupe amino'), o('h', 'le groupe hydroxyle'), o('a', 'aucun')], 'n', { melanger: false,
+      parties: [fq.choix('Quel groupe faut-il protéger ?', [o('n', 'le groupe amino'), o('h', 'le groupe hydroxyle'), o('a', 'aucun')], 'n', { 
         indices: { h: 'C\'est lui qui doit être oxydé.', a: 'Le groupe amino serait oxydé en –NO<sub>2</sub>.' }, solution: '<p>Le groupe amino serait oxydé : on le protège (par le méthanal), puis on le déprotège (hydrolyse).</p>' })] }),
   ])();
 }
 function ordre() {
-  return { theme: 'Synthèse multi-étapes', parties: [fq.choix('Dans quel ordre fait-on les étapes ?', [o('b', 'protection, réaction, déprotection'), o('r', 'réaction, protection, déprotection'), o('d', 'protection, déprotection, réaction')], 'b', { colonne: true, melanger: false,
+  return { theme: 'Synthèse multi-étapes', parties: [fq.choix('Dans quel ordre fait-on les étapes ?', [o('b', 'protection, réaction, déprotection'), o('r', 'réaction, protection, déprotection'), o('d', 'protection, déprotection, réaction')], 'b', { colonne: true,
     indices: { r: 'Le groupe doit être protégé avant la réaction.', d: 'Déprotégé avant la réaction, le groupe serait transformé.' },
     solution: '<p>On protège d\'abord le groupe à garder, puis on fait la réaction voulue, et on déprotège à la fin.</p>' })] };
 }
@@ -107,18 +107,18 @@ function ua() {
 function motif() {
   const [mono, mot, nom] = hasard([['CH<sub>2</sub>=CHCl', '–CH<sub>2</sub>–CHCl–', 'PVC'], ['CH<sub>2</sub>=CH–CH<sub>3</sub>', '–CH<sub>2</sub>–CH(CH<sub>3</sub>)–', 'polypropylène'], ['CF<sub>2</sub>=CF<sub>2</sub>', '–CF<sub>2</sub>–CF<sub>2</sub>–', 'PTFE (téflon)'], ['CH<sub>2</sub>=CH<sub>2</sub>', '–CH<sub>2</sub>–CH<sub>2</sub>–', 'polyéthylène']]);
   return hasard([
-    { theme: 'Polymère', enonce: `<p>Le ${nom} s'obtient par polyaddition de ${mono}.</p>`, parties: [fq.choix('Son motif est :', [o('m', mot), o('d', mono)], 'm', { melanger: false,
+    { theme: 'Polymère', enonce: `<p>Le ${nom} s'obtient par polyaddition de ${mono}.</p>`, parties: [fq.choix('Son motif est :', [o('m', mot), o('d', mono)], 'm', { 
       indice: 'La double liaison s\'ouvre : le motif n\'a que des liaisons simples.', solution: `<p>Motif : ${mot}, répété n fois.</p>` })] },
-    { theme: 'Polymère', enonce: `<p>Le motif du ${nom} est ${mot}.</p>`, parties: [fq.choix('Son monomère est :', [o('d', mono), o('m', mot)], 'd', { melanger: false,
+    { theme: 'Polymère', enonce: `<p>Le motif du ${nom} est ${mot}.</p>`, parties: [fq.choix('Son monomère est :', [o('d', mono), o('m', mot)], 'd', { 
       indice: 'Le monomère a une double liaison C=C, qui s\'ouvre pendant la polyaddition.', solution: `<p>Monomère : ${mono}.</p>` })] },
   ]);
 }
 function vert() {
   return hasard([
     () => ({ theme: 'Chimie verte', enonce: '<p>Deux procédés donnent le même produit. Procédé A : UA = 0,45, rendement 70 %, solvant chloré. Procédé B : UA = 0,92, rendement 72 %, dans l\'eau.</p>',
-      parties: [fq.choix('Quel procédé respecte le mieux la chimie verte ?', [o('b', 'le procédé B'), o('a', 'le procédé A')], 'b', { melanger: false,
+      parties: [fq.choix('Quel procédé respecte le mieux la chimie verte ?', [o('b', 'le procédé B'), o('a', 'le procédé A')], 'b', { 
         indice: 'Compare les déchets (UA) et les solvants.', solution: '<p>B : UA proche de 1 (peu de sous-produits) et l\'eau comme solvant.</p>' })] }),
-    () => ({ theme: 'Chimie verte', parties: [fq.choix('Quelle réaction a toujours une utilisation atomique égale à 1 ?', [o('a', 'une addition'), o('s', 'une substitution'), o('e', 'une élimination')], 'a', { melanger: false,
+    () => ({ theme: 'Chimie verte', parties: [fq.choix('Quelle réaction a toujours une utilisation atomique égale à 1 ?', [o('a', 'une addition'), o('s', 'une substitution'), o('e', 'une élimination')], 'a', { 
       indices: { s: 'Le groupe remplacé part dans un autre produit.', e: 'Une petite molécule est éliminée.' }, solution: '<p>Addition : tous les atomes des réactifs sont dans un seul produit, UA = 1.</p>' })] }),
     () => ({ theme: 'Chimie verte', parties: [fq.choix('Remplacer un réactif en excès par un catalyseur rend un procédé plus « vert » car :', [o('c', 'le catalyseur n\'est pas consommé : moins de déchets'), o('r', 'le catalyseur augmente le rendement'), o('t', 'le catalyseur augmente la température')], 'c', { colonne: true,
       indices: { r: 'Un catalyseur accélère la réaction sans changer l\'état final.', t: 'Il ne change pas la température.' }, solution: '<p>Un catalyseur est utilisé en petite quantité et régénéré : moins de déchets (et souvent moins d\'énergie).</p>' })] }),

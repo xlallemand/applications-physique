@@ -59,7 +59,7 @@ function etape1(c_) {
   c_.aToi(carte, [
     { titre: 'Saponification', enonce: `<p>oléine + 3 HO<sup>−</sup> → glycérol + 3 ions oléate</p>
       <p>${fmt(mo, 1)} g d'oléine (M = ${fmt(E.oleine.M)} ${GMOL}) et ${fmt(VmL, 1)} mL de soude à ${fmt(cc, 1)} ${MOLL}.</p>`, parties: [
-      { type: 'choix', q: `n(oléine) = ${cs(nO, 3)} mol et n(HO<sup>−</sup>) = ${cs(nH, 3)} mol. Le réactif limitant est :`, options: [o('ol', 'l\'oléine'), o('ho', 'les ions hydroxyde')], bonne: lim, melanger: false,
+      { type: 'choix', q: `n(oléine) = ${cs(nO, 3)} mol et n(HO<sup>−</sup>) = ${cs(nH, 3)} mol. Le réactif limitant est :`, options: [o('ol', 'l\'oléine'), o('ho', 'les ions hydroxyde')], bonne: lim,
         indice: `Compare n(oléine) / 1 = ${cs(nO, 3)} et n(HO<sup>−</sup>) / 3 = ${cs(nH / 3, 3)} : il faut 3 HO<sup>−</sup> par oléine.`,
         solution: demo([`${fr('n(oléine)', '1')} = ${cs(nO, 3)} mol`, `${fr('n(HO<sup>−</sup>)', '3')} = ${cs(nH / 3, 3)} mol`, `> Le plus petit : ${lim === 'ol' ? 'l\'oléine' : 'les ions hydroxyde'}, x<sub>max</sub> = ${cs(x, 3)} mol.`]) },
       { type: 'nombre', q: 'Calcule la quantité d\'ions oléate attendue (3 chiffres significatifs).', label: `${ix('n', 'attendue')} =`, valeur: nS, rel: .02, signe: false, affiche: cs(nS, 3), unite: 'mol' + CALC,

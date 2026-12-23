@@ -50,7 +50,7 @@ function principe() {
   return hasard([
     { theme: 'Chauffage à reflux', parties: [fq.choix('Le chauffage à reflux permet :', [o('b', 'de chauffer sans perte de matière'), o('r', 'd\'augmenter le rendement'), o('s', 'de séparer le produit')], 'b', { colonne: true,
       indices: { r: 'La température accélère la réaction ; elle ne change pas l\'état final.', s: 'Tout reste dans le ballon.' }, solution: '<p>On chauffe (réaction plus rapide) sans perte de matière : les vapeurs se condensent et retombent.</p>' })] },
-    { theme: 'Sécurité', parties: [fq.choix('Que faire en premier : ouvrir l\'eau ou allumer le chauffage ?', [o('e', 'ouvrir l\'eau'), o('c', 'allumer le chauffage')], 'e', { melanger: false,
+    { theme: 'Sécurité', parties: [fq.choix('Que faire en premier : ouvrir l\'eau ou allumer le chauffage ?', [o('e', 'ouvrir l\'eau'), o('c', 'allumer le chauffage')], 'e', { 
       indice: 'Sans eau, les vapeurs ne sont pas condensées.', solution: '<p>On ouvre l\'eau avant de chauffer : sinon les vapeurs s\'échappent.</p>' })] },
   ]);
 }
@@ -63,7 +63,7 @@ function phases() {
 }
 function espece() {
   const [e, sol, raison] = hasard([['l\'acide éthanoïque', true, 'très soluble dans l\'eau'], ['l\'acétate d\'isoamyle', false, 'très peu soluble dans l\'eau'], ['les ions sulfate', true, 'les ions sont solubles dans l\'eau'], ['le cyclohexène', false, 'très peu soluble dans l\'eau'], ['l\'ion éthanoate', true, 'les ions sont solubles dans l\'eau']]);
-  return { theme: 'Extraction', parties: [fq.choix(`Après agitation et décantation, ${e} se trouve :`, [o('a', 'dans la phase aqueuse'), o('o', 'dans la phase organique')], sol ? 'a' : 'o', { melanger: false,
+  return { theme: 'Extraction', parties: [fq.choix(`Après agitation et décantation, ${e} se trouve :`, [o('a', 'dans la phase aqueuse'), o('o', 'dans la phase organique')], sol ? 'a' : 'o', { 
     indice: 'Une espèce va dans la phase où elle est le plus soluble.', solution: `<p>${raison.charAt(0).toUpperCase() + raison.slice(1)} : ${sol ? 'phase aqueuse' : 'phase organique'}.</p>` })] };
 }
 function traitement() {
@@ -78,7 +78,7 @@ function technique() {
   const [cas, bonne] = hasard([
     ['Le produit solide est en suspension dans l\'eau.', 'b'], ['Le produit liquide est mélangé à un autre liquide miscible, de température d\'ébullition bien différente.', 'd'],
     ['Le produit est dissous dans un solvant très volatil qu\'il faut éliminer.', 'e'], ['Le produit est dans une phase organique non miscible à la phase aqueuse.', 'a']]);
-  return { theme: 'Choisir une technique', enonce: `<p>${cas}</p>`, parties: [fq.choix('Technique adaptée :', [o('b', 'filtration sur büchner'), o('d', 'distillation'), o('e', 'évaporateur rotatif'), o('a', 'ampoule à décanter')], bonne, { colonne: true, melanger: false,
+  return { theme: 'Choisir une technique', enonce: `<p>${cas}</p>`, parties: [fq.choix('Technique adaptée :', [o('b', 'filtration sur büchner'), o('d', 'distillation'), o('e', 'évaporateur rotatif'), o('a', 'ampoule à décanter')], bonne, { colonne: true,
     indices: { b: 'Le büchner sépare un solide d\'un liquide.', d: 'La distillation sépare des liquides miscibles par leurs températures d\'ébullition.', e: 'L\'évaporateur rotatif élimine un solvant volatil.', a: 'L\'ampoule sépare deux liquides non miscibles.' },
     solution: `<p>${({ b: 'Solide et liquide : filtration sur büchner.', d: 'Liquides miscibles, θ<sub>éb</sub> différentes : distillation.', e: 'Solvant volatil : évaporateur rotatif, sous pression réduite.', a: 'Deux phases non miscibles : ampoule à décanter.' })[bonne]}</p>` })] };
 }

@@ -76,7 +76,7 @@ function limitant() {
   // oléine + 3 HO⁻ → glycérol + 3 ions oléate ; cas où le plus petit n n'est pas le limitant
   const [nO, nH] = hasard([[0.010, 0.025], [0.020, 0.050], [0.015, 0.060], [0.012, 0.030]]), lim = nO < nH / 3 ? 'ol' : 'ho';
   return { theme: 'Réactif limitant', enonce: `<p>oléine + 3 HO<sup>−</sup> → glycérol + 3 ions oléate</p><p>n(oléine) = ${cs(nO, 2)}${NB}mol ; n(HO<sup>−</sup>) = ${cs(nH, 2)}${NB}mol.</p>`,
-    parties: [fq.choix('Le réactif limitant est :', [o('ol', 'l\'oléine'), o('ho', 'les ions hydroxyde')], lim, { melanger: false,
+    parties: [fq.choix('Le réactif limitant est :', [o('ol', 'l\'oléine'), o('ho', 'les ions hydroxyde')], lim, { 
       indice: 'Compare n / coefficient : n(HO<sup>−</sup>) est à diviser par 3.',
       solution: demo([`${fr("n(oléine)", "1")} = ${cs(nO, 2)}${NB}mol`, `${fr('n(HO<sup>−</sup>)', '3')} = ${cs(nH / 3, 3)}${NB}mol`, `> Le plus petit désigne le réactif limitant : ${lim === 'ol' ? 'l\'oléine' : 'les ions hydroxyde'}.`]) }),
       num('Quantité d\'ions oléate attendue (3 chiffres significatifs) :', 'n<sub>attendue</sub> =', 3 * Math.min(nO, nH / 3), 'mol', {

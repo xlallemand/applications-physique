@@ -54,10 +54,10 @@ function etape1(c_) {
       ${demo(['Acide sulfurique : catalyseur.', '> Absent de l\'équation, il accélère la réaction.', 'Chauffage à reflux : facteur cinétique température.', '> Le produit se forme plus vite, sans perte de matière.'])}`)}`);
   c_.aToi(carte, [
     { titre: 'Facteurs cinétiques', parties: [
-      { type: 'choix', q: 'Dans le protocole, l\'acide sulfurique est :', options: [o('cat', 'un catalyseur'), o('rea', 'un réactif'), o('pro', 'un produit')], bonne: 'cat', melanger: false,
+      { type: 'choix', q: 'Dans le protocole, l\'acide sulfurique est :', options: [o('cat', 'un catalyseur'), o('rea', 'un réactif'), o('pro', 'un produit')], bonne: 'cat',
         indices: { rea: 'Il n\'apparaît pas dans l\'équation de la réaction.', pro: 'Il est introduit au départ et n\'apparaît pas dans l\'équation.' },
         solution: '<p>Introduit en petite quantité, absent de l\'équation : c\'est un catalyseur.</p>' },
-      { type: 'choix', q: 'Chauffer le mélange :', options: [o('v', 'accélère la réaction, sans changer le rendement'), o('r', 'augmente le rendement'), o('rien', 'ne change rien')], bonne: 'v', colonne: true, melanger: false,
+      { type: 'choix', q: 'Chauffer le mélange :', options: [o('v', 'accélère la réaction, sans changer le rendement'), o('r', 'augmente le rendement'), o('rien', 'ne change rien')], bonne: 'v', colonne: true,
         indices: { r: 'La température est un facteur cinétique : elle agit sur la vitesse, pas sur l\'état final.', rien: 'La température est un facteur cinétique.' },
         solution: '<p>La température est un facteur cinétique : l\'état final est atteint plus vite, mais il est le même.</p>' },
       { type: 'choix', q: 'Pour accélérer la réaction, on peut aussi :', options: [o('c', 'utiliser des réactifs plus concentrés'), o('d', 'diluer le mélange avec de l\'eau'), o('f', 'refroidir le mélange')], bonne: 'c', colonne: true,
@@ -85,7 +85,7 @@ function etape2(c_) {
       { type: 'nombre', q: 'Calcule le rendement r (en pourcentage, au % près).', label: 'r =', valeur: r * 100, tol: 1, signe: false, unite: '%' + CALC,
         diag: v => (proche(v, ma / mo * 100, .03) ? 'C\'est l\'inverse : r = m<sub>obtenue</sub> / m<sub>attendue</sub> (toujours inférieur à 100 %).' : proche(v, r, .03) ? 'Exprime-le en pourcentage : multiplie par 100.' : 'r = m<sub>obtenue</sub> / m<sub>attendue</sub>.'),
         solution: demo([`r = ${fr(fmt(mo, 1), fmt(ma, 1))}`, `= ${cs(r, 2)}`, `soit ${fmt(Math.round(r * 100))} %`]) },
-      { type: 'choix', q: 'Un élève trouve r = 115 %. Que penser ?', options: [o('err', 'c\'est impossible : il faut revoir le calcul de la quantité attendue'), o('ok', 'la synthèse est très réussie')], bonne: 'err', colonne: true, melanger: false,
+      { type: 'choix', q: 'Un élève trouve r = 115 %. Que penser ?', options: [o('err', 'c\'est impossible : il faut revoir le calcul de la quantité attendue'), o('ok', 'la synthèse est très réussie')], bonne: 'err', colonne: true,
         indice: 'On ne peut pas obtenir plus que ce que donne une transformation totale.',
         solution: '<p>r ≤ 1 : un rendement supérieur à 100 % vient d\'une erreur (réactif limitant, masse molaire) ou d\'un produit impur (mouillé).</p>' }] },
   ]);

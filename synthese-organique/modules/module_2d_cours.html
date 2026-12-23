@@ -60,9 +60,9 @@ function etape1(c_) {
   const fini = Math.random() < .5, m30 = fini ? ['sorP', 'sorR2'] : ['sorR1', 'sorP', 'sorR2'];
   c_.aToi(carte, [
     { titre: 'Lis la CCM', enonce: `<p>CCM de suivi d'une autre synthèse (R1 est le réactif limitant) :</p>${plaque(m30)}`, parties: [
-      { type: 'choix', q: 'Le produit s\'est-il formé ?', options: [o('o', 'oui : M30 a une tache à la hauteur de P<sub>ref</sub>'), o('n', 'non : M30 n\'a pas la tache de R1')], bonne: 'o', colonne: true, melanger: false,
+      { type: 'choix', q: 'Le produit s\'est-il formé ?', options: [o('o', 'oui : M30 a une tache à la hauteur de P<sub>ref</sub>'), o('n', 'non : M30 n\'a pas la tache de R1')], bonne: 'o', colonne: true,
         indice: 'Cherche dans M30 une tache à la hauteur de celle de P<sub>ref</sub>.', solution: '<p>Une tache de M30 est à la hauteur de P<sub>ref</sub> : le produit P est présent.</p>' },
-      { type: 'choix', q: 'La transformation est-elle terminée ?', options: [o('t', 'oui : il n\'y a plus de R1 dans M30'), o('n', 'non : il reste du R1 dans M30')], bonne: fini ? 't' : 'n', colonne: true, melanger: false,
+      { type: 'choix', q: 'La transformation est-elle terminée ?', options: [o('t', 'oui : il n\'y a plus de R1 dans M30'), o('n', 'non : il reste du R1 dans M30')], bonne: fini ? 't' : 'n', colonne: true,
         indice: 'Le réactif limitant R1 est-il encore présent dans M30 ?', solution: fini ? '<p>Plus de tache à la hauteur de R1 : le réactif limitant est consommé.</p>' : '<p>Il reste une tache à la hauteur de R1 : la transformation n\'est pas terminée.</p>' }] },
   ]);
   return carte;
@@ -85,7 +85,7 @@ function etape2(c_) {
     { titre: 'Pureté', enonce: `<p>Aspirine (θ<sub>fus</sub> = 135 °C) ; le solide obtenu fond à ${t} °C au banc Kofler.</p>`, parties: [
       { type: 'choix', q: 'Le solide est-il pur ?', options: [o('p', 'oui'), o('i', 'non')], bonne: pur ? 'p' : 'i', melanger: false,
         indice: 'Un solide impur fond plus bas que la valeur des tables.', solution: pur ? '<p>Il fond à la température des tables : il est pur (aux erreurs de mesure près).</p>' : '<p>Il fond plus bas que 135 °C : il est impur.</p>' },
-      { type: 'choix', q: 'Dans le spectre IR d\'un ester obtenu à partir d\'un acide, l\'absence de bande large vers 2 500 à 3 200 cm<sup>−1</sup> montre :', options: [o('a', 'qu\'il ne reste pas d\'acide carboxylique'), o('e', 'qu\'il n\'y a pas d\'ester')], bonne: 'a', colonne: true, melanger: false,
+      { type: 'choix', q: 'Dans le spectre IR d\'un ester obtenu à partir d\'un acide, l\'absence de bande large vers 2 500 à 3 200 cm<sup>−1</sup> montre :', options: [o('a', 'qu\'il ne reste pas d\'acide carboxylique'), o('e', 'qu\'il n\'y a pas d\'ester')], bonne: 'a', colonne: true,
         indice: 'Cette bande large est celle de la liaison O–H d\'un acide carboxylique.', solution: '<p>Pas de bande O–H d\'acide : l\'acide a été éliminé.</p>' }] },
   ], 'Ce qu\'il faut retenir →');
   return carte;

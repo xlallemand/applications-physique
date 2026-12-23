@@ -50,9 +50,9 @@ function etape1(c_) {
       ${demo(['Transformation : acide salicylique et anhydride éthanoïque chauffés.', 'Traitement : on ajoute de l\'eau froide, l\'aspirine cristallise ; filtration sur büchner, recristallisation.', 'Identification : CCM, température de fusion.'])}`)}`);
   c_.aToi(carte, [
     { titre: 'Les trois étapes', parties: [
-      { type: 'choix', q: 'Une distillation qui sépare l\'ester des réactifs restants fait partie :', options: [o('t', 'du traitement'), o('r', 'de la transformation'), o('i', 'de l\'identification')], bonne: 't', melanger: false,
+      { type: 'choix', q: 'Une distillation qui sépare l\'ester des réactifs restants fait partie :', options: [o('t', 'du traitement'), o('r', 'de la transformation'), o('i', 'de l\'identification')], bonne: 't',
         indices: { r: 'La réaction est déjà faite : on sépare le produit.', i: 'On ne vérifie pas l\'identité du produit : on l\'isole.' }, solution: '<p>Séparer et purifier le produit : c\'est le traitement.</p>' },
-      { type: 'choix', q: 'Mesurer la température de fusion du solide obtenu fait partie :', options: [o('i', 'de l\'identification'), o('t', 'du traitement'), o('r', 'de la transformation')], bonne: 'i', melanger: false,
+      { type: 'choix', q: 'Mesurer la température de fusion du solide obtenu fait partie :', options: [o('i', 'de l\'identification'), o('t', 'du traitement'), o('r', 'de la transformation')], bonne: 'i',
         indices: { t: 'On ne modifie pas le produit : on le caractérise.', r: 'La réaction est terminée.' }, solution: '<p>On vérifie l\'identité et la pureté : c\'est l\'identification.</p>' }] },
   ]);
   return carte;
@@ -74,7 +74,7 @@ function etape2(c_) {
         indice: 'Par le haut, l\'eau s\'écoulerait sans remplir le réfrigérant.', solution: '<p>Entrée en bas, sortie en haut : le réfrigérant est rempli d\'eau.</p>' },
       { type: 'choix', q: 'Le principe du chauffage à reflux :', options: [o('p', 'chauffer sans perte de matière : les vapeurs se condensent et retombent'), o('e', 'éliminer les vapeurs formées'), o('r', 'refroidir le mélange réactionnel')], bonne: 'p', colonne: true,
         indices: { e: 'Les vapeurs sont condensées et retournent dans le ballon.', r: 'Le mélange est chauffé ; seules les vapeurs sont refroidies.' }, solution: '<p>Les vapeurs sont condensées par le réfrigérant et retombent dans le ballon.</p>' },
-      { type: 'choix', q: 'Pourquoi ne faut-il pas boucher le haut du réfrigérant ?', options: [o('p', 'la pression monterait dans le montage'), o('v', 'les vapeurs ne pourraient pas se condenser')], bonne: 'p', colonne: true, melanger: false,
+      { type: 'choix', q: 'Pourquoi ne faut-il pas boucher le haut du réfrigérant ?', options: [o('p', 'la pression monterait dans le montage'), o('v', 'les vapeurs ne pourraient pas se condenser')], bonne: 'p', colonne: true,
         indice: 'En chauffant, le gaz du montage se dilate.', solution: '<p>Un montage chauffé ne doit jamais être fermé : la pression y monterait.</p>' }] },
   ]);
   return carte;
@@ -92,7 +92,7 @@ function etape3(c_) {
     { titre: 'Autres montages', parties: [
       { type: 'choix', q: 'Le Dean-Stark augmente le rendement d\'une estérification car :', options: [o('e', 'l\'eau formée est retirée du mélange réactionnel'), o('v', 'il accélère la réaction'), o('c', 'il refroidit le mélange')], bonne: 'e', colonne: true,
         indices: { v: 'Il agit sur l\'état final, pas sur la vitesse.', c: 'Le mélange reste chauffé.' }, solution: '<p>Un produit est éliminé : Q<sub>r</sub> diminue, l\'équilibre est déplacé dans le sens direct.</p>' },
-      { type: 'choix', q: 'Dans le tube gradué, l\'eau se trouve en bas car :', options: [o('d', 'elle est plus dense que le solvant organique'), o('s', 'elle est soluble dans le solvant')], bonne: 'd', melanger: false,
+      { type: 'choix', q: 'Dans le tube gradué, l\'eau se trouve en bas car :', options: [o('d', 'elle est plus dense que le solvant organique'), o('s', 'elle est soluble dans le solvant')], bonne: 'd', 
         indice: 'Deux liquides non miscibles : le plus dense est en dessous.', solution: '<p>Liquides non miscibles : le plus dense, l\'eau, est en dessous.</p>' }] },
   ], 'Ce qu\'il faut retenir →');
   return carte;

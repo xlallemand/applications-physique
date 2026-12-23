@@ -54,7 +54,7 @@ function etape1(c_) {
     { titre: 'Protection', parties: [
       { type: 'choix', q: 'Pourquoi protège-t-on le groupe hydroxyle avant l\'oxydation ?', options: [o('o', 'parce que l\'oxydant l\'oxyderait aussi'), o('v', 'pour accélérer l\'oxydation'), o('r', 'pour augmenter le rendement de l\'estérification')], bonne: 'o', colonne: true,
         indices: { v: 'La protection n\'agit pas sur la vitesse.', r: 'L\'estérification n\'est qu\'un moyen de protéger.' }, solution: '<p>KMnO<sub>4</sub> oxyderait l\'alcool secondaire en cétone : on le protège.</p>' },
-      { type: 'choix', q: 'La dernière étape, la déprotection :', options: [o('r', 'redonne le groupe de départ'), o('n', 'forme un nouveau groupe caractéristique')], bonne: 'r', colonne: true, melanger: false,
+      { type: 'choix', q: 'La dernière étape, la déprotection :', options: [o('r', 'redonne le groupe de départ'), o('n', 'forme un nouveau groupe caractéristique')], bonne: 'r', colonne: true,
         indice: 'On veut retrouver le groupe hydroxyle.', solution: '<p>La déprotection redonne le groupe protégé, ici le groupe hydroxyle.</p>' }] },
   ]);
   return carte;
