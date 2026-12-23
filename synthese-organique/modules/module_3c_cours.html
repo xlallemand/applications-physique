@@ -72,7 +72,7 @@ function etape2(c_) {
   const [nom, Mp, Ms, sous] = hasard([['l\'aspirine avec l\'anhydride éthanoïque', 180, 60, 'acide éthanoïque (60,0)'], ['l\'aspirine avec l\'acide éthanoïque', 180, 18, 'eau (18,0)'], ['l\'acétate d\'isoamyle', 130, 18, 'eau (18,0)']]);
   const ua = Mp / (Mp + Ms);
   c_.aToi(carte, [
-    { titre: 'Calcule une utilisation atomique', enonce: `<p>Synthèse de ${nom} : produit désiré M = ${fmt(Mp)} ${GMOL} ; autre produit : ${sous} ${GMOL} (coefficients 1).</p>`, parties: [
+    { titre: 'Calcule une utilisation atomique', enonce: `<p>Synthèse ${SOR.de(nom)} : produit désiré M = ${fmt(Mp)} ${GMOL} ; autre produit : ${sous} ${GMOL} (coefficients 1).</p>`, parties: [
       { type: 'nombre', q: 'Calcule l\'utilisation atomique (2 chiffres significatifs).', label: 'UA =', valeur: ua, rel: .02, signe: false, affiche: cs(ua, 2), unite: CALC,
         diag: v => (proche(v, Mp / Ms, .03) || proche(v, Ms / Mp, .03) ? 'Au dénominateur : la somme des masses molaires de tous les produits.' : proche(v, ua * 100, .03) ? 'UA est un nombre entre 0 et 1.' : 'UA = M(produit désiré) / M(tous les produits).'),
         solution: demo([`UA = ${fr(fmt(Mp), `${fmt(Mp)} + ${fmt(Ms)}`)}`, `= ${cs(ua, 2)}`]) },

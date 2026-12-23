@@ -86,13 +86,13 @@ function etape2(c_) {
   const V = Math.round(hasard([.55, .65, .75, .85]) * na * e.M / e.d * 2) / 2;
   const m = e.d * V, n = m / e.M, r = n / na;
   c_.aToi(carte, [
-    { titre: 'Rendement à partir d\'un volume', enonce: `<p>On attend ${fmt(na)} mol de ${e.nom} (M = ${fmt(e.M)} ${GMOL}, d = ${fmt(e.d)}). On en recueille V = ${fmt(V, 1)} mL.</p>`, parties: [
+    { titre: 'Rendement à partir d\'un volume', enonce: `<p>On attend ${fmt(na, 3)} mol ${SOR.de(e.nom)} (M = ${fmt(e.M)} ${GMOL}, d = ${fmt(e.d)}). On en recueille V = ${fmt(V, 1)} mL.</p>`, parties: [
       { type: 'nombre', q: 'Calcule la quantité obtenue (3 chiffres significatifs).', label: `${ix('n', 'obtenue')} =`, valeur: n, rel: .02, signe: false, affiche: cs(n, 3), unite: 'mol' + CALC,
         diag: v => (proche(v, V / e.M, .03) ? 'Calcule d\'abord la masse : m = ρ × V.' : proche(v, V * e.M / e.d, .1) || proche(v, e.M / m, .03) ? 'n = m / M, avec m = ρ × V.' : 'm = ρ × V (ρ = d en g·mL<sup>−1</sup>), puis n = m / M.'),
         solution: demo([`m = ${fmt(e.d)} × ${fmt(V, 1)}`, `= ${cs(m, 3)} g`, `${ix('n', 'obtenue')} = ${fr(cs(m, 3), fmt(e.M))}`, `= ${cs(n, 3)} mol`]) },
       { type: 'nombre', q: 'Calcule le rendement (en %, au % près).', label: 'r =', valeur: r * 100, tol: 1.5, signe: false, unite: '%' + CALC,
         diag: v => (v > 100 ? 'Impossible : r ≤ 100 %. Vérifie n<sub>attendue</sub> et le sens de la division.' : proche(v, r, .05) ? 'Exprime-le en pourcentage.' : 'r = n<sub>obtenue</sub> / n<sub>attendue</sub>.'),
-        solution: demo([`r = ${fr(cs(n, 3), fmt(na))}`, `= ${cs(r, 2)}`, `soit ${fmt(Math.round(r * 100))} %`]) }] },
+        solution: demo([`r = ${fr(cs(n, 3), fmt(na, 3))}`, `= ${cs(r, 2)}`, `soit ${fmt(Math.round(r * 100))} %`]) }] },
   ], 'Ce qu\'il faut retenir →');
   return carte;
 }

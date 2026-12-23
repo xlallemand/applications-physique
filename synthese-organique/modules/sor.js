@@ -693,6 +693,8 @@
       return mol(t.s, t);
     }).join('')}</div>`;
   }
+  // « de » devant un nom, avec élision et contraction : d'éthanol, du savon, des grains, de l'ampoule
+  const de = n => (/^le /.test(n) ? 'du ' + n.slice(3) : /^les /.test(n) ? 'des ' + n.slice(4) : /^[aeiouyàâéèêîôûh]/i.test(n) ? 'd\'' + n : 'de ' + n);
   const CATEGORIES = [['substitution', 'substitution'], ['addition', 'addition'], ['elimination', 'élimination'], ['redox', 'oxydoréduction'], ['acidobase', 'acide-base']];
   const optionsCat = ids => CATEGORIES.filter(c => !ids || ids.indexOf(c[0]) >= 0).map(c => o(c[0], c[1]));
 
@@ -931,7 +933,7 @@
   window.SOR = Object.assign(window.SOR || {}, {
     MOINS, fmt, cs, sci, lire, proche, fr, demo, o, fq, el, secouer, melanger, hasard, entre, champ, PARTIES, versCours, boutonValider, CALC,
     question, serie, confettis, fig, monter, outil, cap, fenetre,
-    MOLL, GMOL, GML, GL, ix, video, mol, reaction, CATEGORIES, optionsCat, ATOMES, masseMolaire, formule, ESPECES,
+    MOLL, GMOL, GML, GL, ix, video, mol, reaction, CATEGORIES, optionsCat, de, ATOMES, masseMolaire, formule, ESPECES,
     tableau, partieTableau,
     ENCRE, ENCRE2, ENCRE3, COUL, POLICE, f1, fl, txt, svg, svgTxt,
   });

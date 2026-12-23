@@ -53,7 +53,7 @@ function etape1(c_) {
   const e = hasard([E.aminophenol, E.aspirine, E.paracetamol, E.salicylique]);
   const m = hasard([2.0, 3.0, 4.0, 6.5]), n = m / e.M;
   c_.aToi(carte, [
-    { titre: 'Calcule une quantité de matière', enonce: `<p>On pèse m = ${fmt(m, 1)} g de ${e.nom} ${e.formule}.</p>`, parties: [
+    { titre: 'Calcule une quantité de matière', enonce: `<p>On pèse m = ${fmt(m, 1)} g ${SOR.de(e.nom)} ${e.formule}.</p>`, parties: [
       { type: 'nombre', q: 'Calcule sa masse molaire M.', label: 'M =', valeur: e.M, tol: .05, signe: false, unite: GMOL + CALC,
         diag: () => `Additionne les masses de tous les atomes : M = ${detailM(e)}.`,
         solution: demo([`M = ${detailM(e)}`, `= ${fmt(e.M)} ${GMOL}`]) },
@@ -82,7 +82,7 @@ function etape2(c_) {
   const m = e.d * V, n = m / e.M;
   const donnee = forme === 'd' ? `densité d = ${fmt(e.d)}` : forme === 'gml' ? `masse volumique ρ = ${fmt(e.d)} ${GML}` : `masse volumique ρ = ${fmt(e.d * 1000)} ${GL}`;
   c_.aToi(carte, [
-    { titre: 'Liquide pur', enonce: `<p>On prélève V = ${fmt(V, 1)} mL de ${e.nom} ${e.formule} : ${donnee}, M = ${fmt(e.M)} ${GMOL}.</p>`, parties: [
+    { titre: 'Liquide pur', enonce: `<p>On prélève V = ${fmt(V, 1)} mL ${SOR.de(e.nom)} ${e.formule} : ${donnee}, M = ${fmt(e.M)} ${GMOL}.</p>`, parties: [
       { type: 'nombre', q: 'Calcule la masse m prélevée.', label: 'm =', valeur: m, rel: .02, signe: false, affiche: cs(m, 3), unite: 'g' + CALC,
         diag: v => (proche(v, m / 1000, .03) ? (forme === 'gl' ? 'Avec ρ en g·L<sup>−1</sup>, convertis le volume en litres.' : `La densité s'utilise comme ρ en ${GML} : garde V en mL.`)
           : proche(v, m * 1000, .03) ? 'Avec ρ en g·L<sup>−1</sup>, le volume doit être en litres.' : proche(v, V / e.d, .03) ? 'On multiplie : m = ρ × V.' : `m = ρ × V, avec ρ = ${fmt(e.d)} ${GML} et V en mL.`),

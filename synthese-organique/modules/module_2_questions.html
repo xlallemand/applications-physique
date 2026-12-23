@@ -39,7 +39,7 @@ function role() {
     ['l\'ampoule de coulée', 'ajouter un réactif progressivement', 'séparer deux phases', 'condenser les vapeurs'],
   ]);
   return { theme: 'Montage à reflux', enonce: SYNTHESE.figure('reflux', { legendes: true, aria: 'Montage à reflux légendé' }),
-    parties: [fq.choix(`Quel est le rôle de ${el} ?`, [o('b', bonne), o('f1', faux1), o('f2', faux2)], 'b', { colonne: true,
+    parties: [fq.choix(`Quel est le rôle ${SOR.de(el)} ?`, [o('b', bonne), o('f1', faux1), o('f2', faux2)], 'b', { colonne: true,
       indice: 'Pense à ce qui se passerait sans cet élément.', solution: `<p>${el.charAt(0).toUpperCase() + el.slice(1)} : ${bonne}.</p>` })] };
 }
 function eau() {

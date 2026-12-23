@@ -99,7 +99,7 @@ function ua() {
   ]);
 
   const u = Mp / Mt;
-  return { theme: 'Utilisation atomique', enonce: `<p>Synthèse de ${nom} : ${eq}.</p>`,
+  return { theme: 'Utilisation atomique', enonce: `<p>Synthèse ${SOR.de(nom)} : ${eq}.</p>`,
     parties: [fq.nombre('Calcule l\'utilisation atomique (2 chiffres significatifs).', 'UA =', u, '', { rel: .02, signe: false, calc: true, affiche: cs(u, 2),
       diag: v => (proche(v, Mt / Mp, .03) ? 'C\'est l\'inverse : le produit désiré est au numérateur.' : proche(v, u * 100, .03) ? 'UA est un nombre entre 0 et 1.' : Mp > 900 && proche(v, 304 / 396, .03) ? 'Tiens compte du coefficient 3 du savon.' : 'UA = M(produit désiré) / M(tous les produits).'),
       solution: demo([`UA = ${fr(detail[0], detail[1])}`, `= ${cs(u, 2)}`]) })] };

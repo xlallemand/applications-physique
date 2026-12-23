@@ -34,19 +34,19 @@ const num = (q, label, valeur, unite, opts) => fq.nombre(q, label, valeur, unite
 function masseMolaire() {
   const e = hasard([E.isoamylique, E.acetateIsoamyle, E.aspirine, E.paracetamol, E.acetateButyle, E.salicylique]);
   return { theme: 'Masse molaire', enonce: `<p>Masses molaires atomiques : C 12,0 ; H 1,0 ; O 16,0 ; N 14,0 ${GMOL}.</p>`,
-    parties: [num(`Calcule la masse molaire de ${e.nom} ${e.formule}.`, 'M =', e.M, GMOL, { rel: 0, tol: .05, affiche: fM(e.M),
+    parties: [num(`Calcule la masse molaire ${SOR.de(e.nom)} ${e.formule}.`, 'M =', e.M, GMOL, { rel: 0, tol: .05, affiche: fM(e.M),
       diag: () => 'Additionne les masses de tous les atomes de la formule brute.', solution: demo([`M = ${detailM(e)}`, `= ${fM(e.M)}${NB}${GMOL}`]) })] };
 }
 function solide() {
   const e = hasard([E.salicylique, E.aminophenol, E.oleine]), m = hasard([2.5, 4.0, 5.0, 10.0]), n = m / e.M;
-  return { theme: 'Masse pesée', enonce: `<p>On pèse ${fmt(m, 1)}${NB}g de ${e.nom} (M = ${fM(e.M)}${NB}${GMOL}).</p>`,
+  return { theme: 'Masse pesée', enonce: `<p>On pèse ${fmt(m, 1)}${NB}g ${SOR.de(e.nom)} (M = ${fM(e.M)}${NB}${GMOL}).</p>`,
     parties: [num('Calcule la quantité de matière (3 chiffres significatifs).', 'n =', n, 'mol', {
       diag: v => (proche(v, e.M / m, .03) ? 'C\'est l\'inverse : n = m / M.' : proche(v, m * e.M, .03) ? 'On divise : n = m / M.' : 'n = m / M.'),
       solution: demo([`n = ${fr(fmt(m, 1), fM(e.M))}`, `= ${cs(n, 3)}${NB}mol`]) })] };
 }
 function masseLiquide() {
   const e = hasard([E.isoamylique, E.ethanoique, E.butanol, E.ethanol, E.anhydride]), V = hasard([5.0, 10.0, 12.0, 25.0]), m = e.d * V;
-  return { theme: 'Masse d\'un liquide', enonce: `<p>On prélève ${fmt(V, 1)}${NB}mL de ${e.nom}, de densité d = ${fmt(e.d)}.</p>`,
+  return { theme: 'Masse d\'un liquide', enonce: `<p>On prélève ${fmt(V, 1)}${NB}mL ${SOR.de(e.nom)}, de densité d = ${fmt(e.d)}.</p>`,
     parties: [num('Calcule la masse prélevée.', 'm =', m, 'g', {
       diag: v => (proche(v, m / 1000, .03) ? `ρ = d en ${GML} : garde V en mL.` : proche(v, V / e.d, .03) ? 'On multiplie : m = ρ × V.' : `m = ρ × V, avec ρ = ${fmt(e.d)}${NB}${GML}.`),
       solution: demo([`ρ = ${fmt(e.d)}${NB}${GML}`, `m = ${fmt(e.d)} × ${fmt(V, 1)}`, `= ${cs(m, 3)}${NB}g`]) })] };
@@ -54,7 +54,7 @@ function masseLiquide() {
 function nLiquide() {
   const e = hasard([E.isoamylique, E.ethanoique, E.butanol, E.ethanol]), V = hasard([10.0, 15.0, 20.0]), gl = Math.random() < .5, m = e.d * V, n = m / e.M;
   const rho = gl ? `ρ = ${fmt(e.d * 1000)}${NB}${GL}` : `ρ = ${fmt(e.d)}${NB}${GML}`;
-  return { theme: 'Liquide pur', enonce: `<p>${fmt(V, 1)}${NB}mL de ${e.nom} : ${rho}, M = ${fM(e.M)}${NB}${GMOL}.</p>`,
+  return { theme: 'Liquide pur', enonce: `<p>${fmt(V, 1)}${NB}mL ${SOR.de(e.nom)} : ${rho}, M = ${fM(e.M)}${NB}${GMOL}.</p>`,
     parties: [num('Calcule la quantité de matière (3 chiffres significatifs).', 'n =', n, 'mol', {
       diag: v => (proche(v, V / e.M, .03) ? 'V × ρ oublié : calcule d\'abord la masse m = ρ × V.' : proche(v, n * 1000, .03) ? `ρ en ${GL} : V en litres.` : proche(v, n / 1000, .03) ? `ρ en ${GML} : V en mL.` : 'm = ρ × V, puis n = m / M.'),
       solution: demo([gl ? `m = ${fmt(e.d * 1000)} × ${fmt(V / 1000)}` : `m = ${fmt(e.d)} × ${fmt(V, 1)}`, `= ${cs(m, 3)}${NB}g`, `n = ${fr(cs(m, 3), fM(e.M))}`, `= ${cs(n, 3)}${NB}mol`]) })] };
@@ -93,7 +93,7 @@ function masseAttendue() {
 function rendement() {
   const e = hasard([E.acetateIsoamyle, E.acetateButyle, E.methanoateEthyle]), ma = hasard([12.4, 18.3, 23.9]), V = Math.round(ma * hasard([.5, .6, .7, .8]) / e.d * 10) / 10;
   const m = e.d * V, r = m / ma;
-  return { theme: 'Rendement', enonce: `<p>On attend ${fmt(ma, 1)}${NB}g de ${e.nom} (d = ${fmt(e.d)}). On en recueille ${fmt(V, 1)}${NB}mL.</p>`,
+  return { theme: 'Rendement', enonce: `<p>On attend ${fmt(ma, 1)}${NB}g ${SOR.de(e.nom)} (d = ${fmt(e.d)}). On en recueille ${fmt(V, 1)}${NB}mL.</p>`,
     parties: [num('Calcule le rendement (en %, au % près).', 'r =', r * 100, '%', { rel: 0, tol: 1.5, affiche: fmt(Math.round(r * 100)),
       diag: v => (proche(v, V / ma * 100, .03) ? 'Le volume n\'est pas une masse : m<sub>obtenue</sub> = ρ × V.' : v > 100 ? 'Impossible : r ≤ 100 %.' : proche(v, r, .05) ? 'En pourcentage : multiplie par 100.' : 'r = m<sub>obtenue</sub> / m<sub>attendue</sub>, avec m<sub>obtenue</sub> = ρ × V.'),
       solution: demo([`m<sub>obtenue</sub> = ${fmt(e.d)} × ${fmt(V, 1)}`, `= ${cs(m, 3)}${NB}g`, `r = ${fr(cs(m, 3), fmt(ma, 1))}`, `= ${cs(r, 2)}`, `soit ${fmt(Math.round(r * 100))}${NB}%`]) })] };
