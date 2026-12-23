@@ -57,29 +57,29 @@ function equation() {
 /* ---------- concentration en soluté apporté ---------- */
 function solute() {
   const s = solide(), c = hasard([0.050, 0.10, 0.20, 0.25]), V = hasard([100, 200, 250, 500]), m = +(c * V / 1000 * s.M).toPrecision(3), cv = m / s.M / (V / 1000);
-  return { theme: 'Concentration en soluté apporté', enonce: `<p>On dissout ${cs(m, 3)} g ${RC.de(s.nom)} ${f(s.F)} dans une fiole jaugée de ${V},0 mL. M<sub>${f(s.F)}</sub> = ${fmt(s.M, 1)} g/mol.</p>`,
-    parties: [{ type: 'nombre', q: 'Concentration en soluté apporté :', label: `c<sub>${f(s.F)}</sub> =`, valeur: cv, cs: 2, unite: `mol/L ${CALC}`, rel: .02,
-      diag: v => diag(v, [[m / s.M / V, `Le volume doit être en L : ${V},0 mL = ${fmt(V / 1000, 4)} L.`], [m / (V / 1000), 'Tu as calculé la concentration massique : divise d\'abord la masse par M.'], [m * s.M / (V / 1000), 'n = m / M : on divise par M.']]),
-      solution: demo([`c<sub>${f(s.F)}</sub> = ${fr('m', 'M × V')}`, `= ${fr(cs(m, 3), `${fmt(s.M, 1)} × ${fmt(V / 1000, 4)}`)}`, `≈ <span class="c">${cs(cv, 2)} mol/L</span>`]) }] };
+  return { theme: 'Concentration en soluté apporté', enonce: `<p>On dissout ${cs(m, 3)} g ${RC.de(s.nom)} ${f(s.F)} dans une fiole jaugée de ${V},0 mL. M<sub>${f(s.F)}</sub> = ${fmt(s.M, 1)} g/mol.</p>`,
+    parties: [{ type: 'nombre', q: 'Concentration en soluté apporté :', label: `c<sub>${f(s.F)}</sub> =`, valeur: cv, cs: 2, unite: `mol/L ${CALC}`, rel: .02,
+      diag: v => diag(v, [[m / s.M / V, `Le volume doit être en L : ${V},0 mL = ${fmt(V / 1000, 4)} L.`], [m / (V / 1000), 'Tu as calculé la concentration massique : divise d\'abord la masse par M.'], [m * s.M / (V / 1000), 'n = m / M : on divise par M.']]),
+      solution: demo([`c<sub>${f(s.F)}</sub> = ${fr('m', 'M × V')}`, `= ${fr(cs(m, 3), `${fmt(s.M, 1)} × ${fmt(V / 1000, 4)}`)}`, `≈ <span class="c">${cs(cv, 2)} mol/L</span>`]) }] };
 }
 
 /* ---------- concentration des ions ---------- */
 function ions() {
   const s = avecCoef(), c = hasard([0.010, 0.020, 0.050, 0.10, 0.15, 0.20]);
-  return { theme: 'Concentration des ions', enonce: `<p>Solution ${RC.de(s.nom)} ${f(s.F)} à c = ${cs(c, 2)} mol/L.</p><p class="rc-formule">${eq(s)}</p>`,
-    parties: [{ type: 'champs', q: 'Concentration de chaque ion :', champs: s.ions.map(i => ({ label: `[${f(i.x)}] =`, valeur: i.n * c, cs: 2, unite: 'mol/L', rel: .01 })),
+  return { theme: 'Concentration des ions', enonce: `<p>Solution ${RC.de(s.nom)} ${f(s.F)} à c = ${cs(c, 2)} mol/L.</p><p class="rc-formule">${eq(s)}</p>`,
+    parties: [{ type: 'champs', q: 'Concentration de chaque ion :', champs: s.ions.map(i => ({ label: `[${f(i.x)}] =`, valeur: i.n * c, cs: 2, unite: 'mol/L', rel: .01 })),
       diag: vs => { const k = s.ions.findIndex((i, j) => !pres(vs[j], i.n * c, .01)); if (k < 0) return null; const i = s.ions[k];
-        return i.n > 1 && pres(vs[k], c, .01) ? `Une mole de ${f(s.F)} donne ${i.n} moles de ${f(i.x)} : [${f(i.x)}] = ${i.n} × c.` : `[${f(i.x)}] = ${i.n > 1 ? i.n + ' × ' : ''}c (nombre devant l'ion dans l'équation).`; },
-      solution: demo(s.ions.map(i => `[${f(i.x)}] = ${i.n > 1 ? i.n + ' × ' : ''}c = <span class="c">${cs(i.n * c, 2)} mol/L</span>`)) }] };
+        return i.n > 1 && pres(vs[k], c, .01) ? `Une mole de ${f(s.F)} donne ${i.n} moles de ${f(i.x)} : [${f(i.x)}] = ${i.n} × c.` : `[${f(i.x)}] = ${i.n > 1 ? i.n + ' × ' : ''}c (nombre devant l'ion dans l'équation).`; },
+      solution: demo(s.ions.map(i => `[${f(i.x)}] = ${i.n > 1 ? i.n + ' × ' : ''}c = <span class="c">${cs(i.n * c, 2)} mol/L</span>`)) }] };
 }
 
 /* ---------- soluté à partir d'un ion ---------- */
 function versSolute() {
   const s = avecCoef(), im = ionMult(s), c = hasard([0.010, 0.020, 0.050, 0.10, 0.15]), ci = im.n * c;
-  return { theme: 'De l\'ion au soluté', enonce: `<p>Une solution ${RC.de(s.nom)} ${f(s.F)} contient des ions ${f(im.x)} à [${f(im.x)}] = ${cs(ci, 2)} mol/L.</p>`,
-    parties: [{ type: 'nombre', q: 'Concentration en soluté apporté :', label: `c<sub>${f(s.F)}</sub> =`, valeur: c, cs: 2, unite: 'mol/L', rel: .01,
-      diag: v => diag(v, [[ci * im.n, `[${f(im.x)}] = ${im.n} × c, donc c = [${f(im.x)}] / ${im.n}.`], [ci, `Il y a ${im.n} fois plus d'ions ${f(im.x)} que de ${f(s.F)} dissous.`]]),
-      solution: demo([eq(s), `[${f(im.x)}] = ${im.n} × c`, `⟺ c = ${fr(`[${f(im.x)}]`, im.n)} = <span class="c">${cs(c, 2)} mol/L</span>`]) }] };
+  return { theme: 'De l\'ion au soluté', enonce: `<p>Une solution ${RC.de(s.nom)} ${f(s.F)} contient des ions ${f(im.x)} à [${f(im.x)}] = ${cs(ci, 2)} mol/L.</p>`,
+    parties: [{ type: 'nombre', q: 'Concentration en soluté apporté :', label: `c<sub>${f(s.F)}</sub> =`, valeur: c, cs: 2, unite: 'mol/L', rel: .01,
+      diag: v => diag(v, [[ci * im.n, `[${f(im.x)}] = ${im.n} × c, donc c = [${f(im.x)}] / ${im.n}.`], [ci, `Il y a ${im.n} fois plus d'ions ${f(im.x)} que de ${f(s.F)} dissous.`]]),
+      solution: demo([eq(s), `[${f(im.x)}] = ${im.n} × c`, `⟺ c = ${fr(`[${f(im.x)}]`, im.n)} = <span class="c">${cs(c, 2)} mol/L</span>`]) }] };
 }
 
 /* ---------- notation ---------- */
@@ -94,27 +94,27 @@ function notation() {
 /* ---------- masse à dissoudre pour une concentration d'ion ---------- */
 function masse() {
   const s = avecCoef(), im = ionMult(s), c = hasard([0.050, 0.10, 0.20]), ci = im.n * c, V = hasard([100, 250, 500]), m = c * V / 1000 * s.M;
-  return { theme: 'Masse à dissoudre', enonce: `<p>On veut préparer ${V},0 mL d'une solution où [${f(im.x)}] = ${cs(ci, 2)} mol/L, en dissolvant ${RC.du(s.nom)} ${f(s.F)} (M = ${fmt(s.M, 1)} g/mol).</p>`,
+  return { theme: 'Masse à dissoudre', enonce: `<p>On veut préparer ${V},0 mL d'une solution où [${f(im.x)}] = ${cs(ci, 2)} mol/L, en dissolvant ${RC.du(s.nom)} ${f(s.F)} (M = ${fmt(s.M, 1)} g/mol).</p>`,
     parties: [
-      { type: 'nombre', q: 'Concentration en soluté apporté nécessaire :', label: `c<sub>${f(s.F)}</sub> =`, valeur: c, cs: 2, unite: 'mol/L', rel: .01,
-        diag: v => diag(v, [[ci, `Il y a ${im.n} ions ${f(im.x)} par ${f(s.F)} : c = [${f(im.x)}] / ${im.n}.`], [ci * im.n, `c = [${f(im.x)}] / ${im.n} : on divise.`]]),
-        solution: demo([`c = ${fr(`[${f(im.x)}]`, im.n)} = <span class="c">${cs(c, 2)} mol/L</span>`]) },
-      { type: 'nombre', q: 'Masse de solide à peser :', label: 'm =', valeur: m, cs: 3, unite: `g ${CALC}`, rel: .02,
-        diag: v => diag(v, [[c * V * s.M, `Le volume doit être en L : ${V},0 mL = ${fmt(V / 1000, 4)} L.`], [ci * V / 1000 * s.M, `C'est la concentration en soluté, ${cs(c, 2)} mol/L, qui sert ici.`]]),
-        solution: demo([`n = c × V = ${cs(c, 2)} × ${fmt(V / 1000, 4)} = ${RC.sci(c * V / 1000, 2)} mol`, `m = n × M = ${RC.sci(c * V / 1000, 2)} × ${fmt(s.M, 1)} ≈ <span class="c">${cs(m, 3)} g</span>`, RC.deuxCS(m, 'g')]) }] };
+      { type: 'nombre', q: 'Concentration en soluté apporté nécessaire :', label: `c<sub>${f(s.F)}</sub> =`, valeur: c, cs: 2, unite: 'mol/L', rel: .01,
+        diag: v => diag(v, [[ci, `Il y a ${im.n} ions ${f(im.x)} par ${f(s.F)} : c = [${f(im.x)}] / ${im.n}.`], [ci * im.n, `c = [${f(im.x)}] / ${im.n} : on divise.`]]),
+        solution: demo([`c = ${fr(`[${f(im.x)}]`, im.n)} = <span class="c">${cs(c, 2)} mol/L</span>`]) },
+      { type: 'nombre', q: 'Masse de solide à peser :', label: 'm =', valeur: m, cs: 3, unite: `g ${CALC}`, rel: .02,
+        diag: v => diag(v, [[c * V * s.M, `Le volume doit être en L : ${V},0 mL = ${fmt(V / 1000, 4)} L.`], [ci * V / 1000 * s.M, `C'est la concentration en soluté, ${cs(c, 2)} mol/L, qui sert ici.`]]),
+        solution: demo([`n = c × V = ${cs(c, 2)} × ${fmt(V / 1000, 4)} = ${RC.sci(c * V / 1000, 2)} mol`, `m = n × M = ${RC.sci(c * V / 1000, 2)} × ${fmt(s.M, 1)} ≈ <span class="c">${cs(m, 3)} g</span>`, RC.deuxCS(m, 'g')]) }] };
 }
 
 /* ---------- chlorure de magnésium ---------- */
 function magnesium() {
   const ci = hasard([0.020, 0.040, 0.060, 0.10, 0.12]), V = hasard([100, 200, 250]), M = +RC.M('MgCl2').toPrecision(4), c = ci / 2;
-  return { theme: 'Chlorure de magnésium', enonce: `<p>Une mesure donne la concentration des ions chlorure d'une solution de chlorure de magnésium MgCl<sub>2</sub> : [Cl<sup>−</sup>] = ${cs(ci, 2)} mol/L. M<sub>MgCl₂</sub> = ${fmt(M, 1)} g/mol.</p>`,
+  return { theme: 'Chlorure de magnésium', enonce: `<p>Une mesure donne la concentration des ions chlorure d'une solution de chlorure de magnésium MgCl<sub>2</sub> : [Cl<sup>−</sup>] = ${cs(ci, 2)} mol/L. M<sub>MgCl₂</sub> = ${fmt(M, 1)} g/mol.</p>`,
     parties: [
-      { type: 'nombre', q: 'Concentration en soluté apporté :', label: 'c<sub>MgCl₂</sub> =', valeur: c, cs: 2, unite: 'mol/L', rel: .01,
-        diag: v => diag(v, [[ci, 'MgCl<sub>2</sub>(s) → Mg<sup>2+</sup>(aq) + 2 Cl<sup>−</sup>(aq) : [Cl<sup>−</sup>] = 2c.'], [2 * ci, 'c = [Cl<sup>−</sup>] / 2 : on divise.']]),
-        solution: demo(['MgCl<sub>2</sub>(s) → Mg<sup>2+</sup>(aq) + 2 Cl<sup>−</sup>(aq)', '[Cl<sup>−</sup>] = 2c', `⟺ c = ${fr(cs(ci, 2), 2)} = <span class="c">${cs(c, 2)} mol/L</span>`]) },
-      { type: 'nombre', q: `Masse de chlorure de magnésium dissoute dans ${V} mL :`, label: 'm =', valeur: c * V / 1000 * M, cs: 3, unite: `g ${CALC}`, rel: .02,
-        diag: v => diag(v, [[c * V * M, `${V} mL = ${fmt(V / 1000, 3)} L.`], [ci * V / 1000 * M, 'Utilise c<sub>MgCl₂</sub>, pas [Cl<sup>−</sup>].']]),
-        solution: demo([`m = c × V × M = ${cs(c, 2)} × ${fmt(V / 1000, 3)} × ${fmt(M, 1)} ≈ <span class="c">${cs(c * V / 1000 * M, 3)} g</span>`, RC.deuxCS(c * V / 1000 * M, 'g')]) }] };
+      { type: 'nombre', q: 'Concentration en soluté apporté :', label: 'c<sub>MgCl₂</sub> =', valeur: c, cs: 2, unite: 'mol/L', rel: .01,
+        diag: v => diag(v, [[ci, 'MgCl<sub>2</sub>(s) → Mg<sup>2+</sup>(aq) + 2 Cl<sup>−</sup>(aq) : [Cl<sup>−</sup>] = 2c.'], [2 * ci, 'c = [Cl<sup>−</sup>] / 2 : on divise.']]),
+        solution: demo(['MgCl<sub>2</sub>(s) → Mg<sup>2+</sup>(aq) + 2 Cl<sup>−</sup>(aq)', '[Cl<sup>−</sup>] = 2c', `⟺ c = ${fr(cs(ci, 2), 2)} = <span class="c">${cs(c, 2)} mol/L</span>`]) },
+      { type: 'nombre', q: `Masse de chlorure de magnésium dissoute dans ${V} mL :`, label: 'm =', valeur: c * V / 1000 * M, cs: 3, unite: `g ${CALC}`, rel: .02,
+        diag: v => diag(v, [[c * V * M, `${V} mL = ${fmt(V / 1000, 3)} L.`], [ci * V / 1000 * M, 'Utilise c<sub>MgCl₂</sub>, pas [Cl<sup>−</sup>].']]),
+        solution: demo([`m = c × V × M = ${cs(c, 2)} × ${fmt(V / 1000, 3)} × ${fmt(M, 1)} ≈ <span class="c">${cs(c * V / 1000 * M, 3)} g</span>`, RC.deuxCS(c * V / 1000 * M, 'g')]) }] };
 }
 
 RC.serie({

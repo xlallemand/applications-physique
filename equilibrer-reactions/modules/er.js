@@ -91,7 +91,7 @@
     cpt.classList.toggle('hidden', !c.comptes);
     if (c.comptes) {
       cpt.innerHTML = analyser(f).map(a => `<div class="er-compte" data-el="${a.el}">` +
-        (c.detail ? `<span class="er-calc">${coef} × ${a.n} = </span>` : '') +
+        (c.detail ? `<span class="er-calc">${coef} × ${a.n} = </span>` : '') +
         `<b>${coef * a.n}</b>&nbsp;${a.el}</div>`).join('');
     }
     des.classList.toggle('hidden', !c.dessins);
@@ -205,7 +205,7 @@
     const simple = termes.length === 1 && d.termes[0].m === 1;
     if (coef > 1) expr = `${coef} × ` + (simple ? expr : `(${expr})`);
     if (simple && coef === 1) return par === 1 ? 'pas d\'indice → 1' : `indice ${par} → ${par}`;
-    return `${expr} = ${coef * par}`;
+    return `${expr} = ${coef * par}`;
   }
 
   /* ============================================================
@@ -342,7 +342,7 @@
           <span class="er-badge">${opts.badge}</span>
           <h2 class="er-titre">Entraînement terminé !</h2>
           ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-          <div class="er-score">${score} / ${max}</div>
+          <div class="er-score">${score} / ${max}</div>
           <p class="er-score-pct">${pct} %</p>
           <p class="er-contexte">${msg}</p>
           <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
@@ -494,7 +494,7 @@
       return `${E} apparaît à plusieurs endroits de la formule : additionne tous ses atomes.`;
     }
     if (d.termes.length === 1 && par === 1) {
-      return `${E} n'a pas d'indice : il compte pour 1 atome par molécule${coef > 1 ? `, donc ${coef} × 1 = ${coef}` : ''}.`;
+      return `${E} n'a pas d'indice : il compte pour 1 atome par molécule${coef > 1 ? `, donc ${coef} × 1 = ${coef}` : ''}.`;
     }
     if (d.termes.length === 1 && !tPar && v === coef) {
       return `L'indice ${par} est écrit juste après ${E} : il porte sur ${el}${coef > 1 ? `, puis on multiplie par ${coef}` : ''}.`;
@@ -613,7 +613,7 @@
     const fh = formuleHTML(f);
     return {
       type: 'perso', q: cfg.q,
-      solution: `<p class="crs-calc">${bon} ${fh} : ${bon} × ${n} = <span class="c">${cfg.cible} atomes ${el}</span></p>`,
+      solution: `<p class="crs-calc">${bon} ${fh} : ${bon} × ${n} = <span class="c">${cfg.cible} atomes ${el}</span></p>`,
       monter(zone, api) {
         const mem = cfg.memoire || {};
         const box = creer('div', null, '<div data-c="switch"></div><div data-c="r"></div>');
@@ -635,9 +635,9 @@
           secouer(r.el);
           const at = k * n > 1 ? 'atomes' : 'atome';
           if (k === cfg.cible) {
-            api.erreur(`Tu as écrit ${k} molécules : ${k} × ${n} = ${k * n} atomes ${el}. Chaque molécule ${fh} contient déjà ${n} atomes ${el} (l'indice).`);
+            api.erreur(`Tu as écrit ${k} molécules : ${k} × ${n} = ${k * n} atomes ${el}. Chaque molécule ${fh} contient déjà ${n} atomes ${el} (l'indice).`);
           } else {
-            api.erreur(`Avec ${k > 1 ? k + ' ' : ''}${fh}, il y a ${k} × ${n} = ${k * n} ${at} ${el}. Il en faut ${cfg.cible} : ${k * n < cfg.cible ? 'augmente' : 'diminue'} le nombre stœchiométrique.`);
+            api.erreur(`Avec ${k > 1 ? k + ' ' : ''}${fh}, il y a ${k} × ${n} = ${k * n} ${at} ${el}. Il en faut ${cfg.cible} : ${k * n < cfg.cible ? 'augmente' : 'diminue'} le nombre stœchiométrique.`);
           }
         }
         act.querySelector('button').onclick = valider;

@@ -138,7 +138,7 @@
       const m = unite === 'g/L' ? `m${NB}` : '';   // concentration massique : c<sub>m mère</sub>
       const cM = n('mere-c', `c<sub>${m}mère</sub>`), VM = n('mere-V', 'V<sub>mère</sub>'), cF = n('fille-c', `c<sub>${m}fille</sub>`), VF = n('fille-V', 'V<sub>fille</sub>');
       const f = zone.querySelector('.dil-formule');
-      f.innerHTML = `<p>${cM} × ${VM} = ${cF} × ${VF}</p><p>f = ${fr(VF, VM)} = ${fr(cM, cF)}</p>`;
+      f.innerHTML = `<p>${cM} × ${VM} = ${cF} × ${VF}</p><p>f = ${fr(VF, VM)} = ${fr(cM, cF)}</p>`;
       return f.innerHTML;
     }
     function nbPlaces() { return cases.filter(k => places[k]).length; }

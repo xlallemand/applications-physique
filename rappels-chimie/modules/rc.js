@@ -189,14 +189,14 @@
   // ligne écrite en toutes lettres (trois mots ou plus) : elle peut aller à la ligne, un calcul non
   const phrase = t => (t.replace(/<su[bp]>.*?<\/su[bp]>/g, '').replace(/<[^>]+>/g, ' ').match(/[a-zà-ÿœ]{4,}/gi) || []).length > 2;
   const demo = lignes => `<div class="rc-demo">${[].concat(...lignes.filter(Boolean).map(etapes)).map(l => {
-    const t = String(l).trim();
+    const t = String(l).trim().replace(/^(=|≈|⟺) /, `$1${NB}`);
     if (t[0] === '>') return `<p class="rc-demo-com">${t.slice(1).trim()}</p>`;
     if (t.slice(0, 2) === '- ') return `<p class="rc-demo-pt">• ${t.slice(2)}</p>`;
     const c = [/^(=|⟺|⟹|≈)/.test(t) ? 'rc-demo-suite' : '', phrase(t) ? 'rc-demo-txt' : ''].filter(Boolean).join(' ');
     return `<p${c ? ` class="${c}"` : ''}>${t}</p>`;
   }).join('')}</div>`;
   // résultat avec 2 chiffres significatifs, comme les données (ligne de commentaire de RC.demo)
-  const deuxCS = (v, unite) => `> 2 chiffres significatifs, comme les données : ${cs(v, 2)} ${unite}`;
+  const deuxCS = (v, unite) => `> 2 chiffres significatifs, comme les données : ${cs(v, 2)} ${unite}`;
   // signe devant un résultat écrit avec n chiffres significatifs : « = » s'il est exact, « ≈ » s'il est arrondi
   const egal = (v, n) => (Math.abs(+v.toPrecision(n) - v) <= 1e-9 * Math.abs(v) ? '=' : '≈');
   // unités usuelles
@@ -492,7 +492,7 @@
     // exercice repris en route (q.reprise : détails des questions déjà faites) : elles sont repliées, avec leur correction
     const deja = (q.reprise || []).slice(0, n - 1);
     if (deja.length) {
-      const d = el('details', 'ph-faites', `<summary>${deja.length > 1 ? `Questions 1 ${deja.length > 2 ? 'à' : 'et'} ${deja.length}` : 'Question 1'} : déjà fait (revoir)</summary>`);
+      const d = el('details', 'ph-faites', `<summary>${deja.length > 1 ? `Questions 1 ${deja.length > 2 ? 'à' : 'et'} ${deja.length}` : 'Question 1'} : déjà fait (revoir)</summary>`);
       zone.appendChild(d);
       deja.forEach(x => {
         const p = q.parties[rendues++];
@@ -567,7 +567,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : relis le cours, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${Math.round(score / max * 20 * 2) / 2 === 20 ? '20' : fmt(Math.round(score / max * 20 * 2) / 2)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${Math.round(score / max * 20 * 2) / 2 === 20 ? '20' : fmt(Math.round(score / max * 20 * 2) / 2)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${opts.revoir ? `<a class="btn-secondary" style="text-decoration:none" href="${opts.revoir.href}">${opts.revoir.label}</a>` : ''}
@@ -610,7 +610,7 @@
         { nom: 'Dilution', slug: 'dilution', cours: 'module_4_cours', noms: { cours: 'Cours : dilution' } },
         { nom: 'Simulateur', externe: { app: 'dilution', page: 'index', nom: 'Simulateur : dilution', appNom: 'Dilution d\'une solution' } },
         { nom: 'Dilution', questions: 'module_4_questions' }] },
-    { n: 5, titre: 'Dissolution et concentration des ions', desc: 'À savoir faire : écrire l\'équation de dissolution d\'un solide ionique (1 CuCl<sub>2</sub> libère 1 Cu<sup>2+</sup> et 2 Cl<sup>−</sup>), puis calculer c et chaque [ion] = nombre stœchiométrique × c', fiche: 'fiche_5', sousModules: true,
+    { n: 5, titre: 'Dissolution et concentration des ions', desc: 'À savoir faire : écrire l\'équation de dissolution d\'un solide ionique (1 CuCl<sub>2</sub> libère 1 Cu<sup>2+</sup> et 2 Cl<sup>−</sup>), puis calculer c et chaque [ion] = nombre stœchiométrique × c', fiche: 'fiche_5', sousModules: true,
       // le simulateur (application « Dissolution d'un solide ionique », page externe ↗) entre le cours et les questions
       parties: [
         { nom: 'Dissolution', slug: 'dissolution', cours: 'module_5_cours', noms: { cours: 'Cours : dissolution et concentration des ions' } },
@@ -686,7 +686,7 @@
 
   /* Moyen mnémotechnique de c_m = c × M : les mêmes lettres de chaque côté,
      « c m » à gauche (m minuscule : masse), « c M » à droite (M majuscule : masse molaire). */
-  const mnemo = () => `<div class="rc-mnemo"><p class="rc-mnemo-f"><span class="rc-mnemo-g"><b>c</b><sub><b>m</b></sub></span> = <span class="rc-mnemo-d"><b>c</b> × <b>M</b></span></p>
+  const mnemo = () => `<div class="rc-mnemo"><p class="rc-mnemo-f"><span class="rc-mnemo-g"><b>c</b><sub><b>m</b></sub></span> = <span class="rc-mnemo-d"><b>c</b> × <b>M</b></span></p>
     <p class="rc-mnemo-t">À gauche, « <b>c m</b> » ; à droite, « <b>c M</b> » : les mêmes lettres de chaque côté, m minuscule (masse) à gauche, M majuscule (masse molaire) à droite.</p></div>`;
 
   window.RC = Object.assign(window.RC || {}, {
