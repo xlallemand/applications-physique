@@ -11,6 +11,7 @@
 <script src="../../assets/sommaire.js"></script>
 <script src="bf.js"></script>
 <script src="situations.js"></script>
+<script src="terminale.js"></script>
 </head>
 <body>
 <div id="app-nav"></div>
@@ -104,7 +105,9 @@ const COURTES = [
 // tirage : 2 bilans complets + 8 questions courtes (dont une de chaque sorte), situations du niveau
 function tirage(niv) {
   TOUTES = PARCOURS.map(id => S[id]).filter(s => RANG[s.niv] <= RANG[niv]);
-  const courtes = COURTES.map(f => f()).concat([hasard(COURTES)()]);
+  // Terminale : somme des forces et mouvement, valeur d'une force à l'équilibre (terminale.js), à la place de « distance ou contact »
+  const T = BF.TERMINALE;
+  const courtes = niv === 'Tle' ? COURTES.filter(f => f.name !== 'type').map(f => f()).concat([T.somme(), T.valeur()]) : COURTES.map(f => f()).concat([hasard(COURTES)()]);
   return [complet(), complet()].concat(melanger(courtes));
 }
 
@@ -112,7 +115,7 @@ BF.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 6 · QUESTIONS', titre: 'Bilan des forces : questions de synthèse',
   niveaux: [{ id: '2de', nom: '2de' }, { id: '1re', nom: '1re' }, { id: 'Tle', nom: 'Terminale' }],
-  intro: '<p class="er-contexte">10 questions sur des situations de ton niveau, tirées au hasard : deux bilans complets (le diagramme objet-action, puis les forces sur le schéma), puis des questions courtes (diagramme objet-action, distance ou contact, point de départ, direction et sens, nom du vecteur, compensation, poids).</p>',
+  intro: '<p class="er-contexte">10 questions sur des situations de ton niveau, tirées au hasard : deux bilans complets (le diagramme objet-action, puis les forces sur le schéma), puis des questions courtes (diagramme objet-action, distance ou contact, point de départ, direction et sens, nom du vecteur, compensation, poids ; en Terminale, somme des forces et mouvement, valeur d\'une force à l\'équilibre).</p>',
   questions: tirage,
   revoir: { href: 'module_2_cours.html', label: 'Revoir la méthode du diagramme objet-action' },
   suite: { href: 'module_6_simulation.html', label: 'Retour à l\'atelier →' },

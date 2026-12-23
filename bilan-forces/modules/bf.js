@@ -1601,7 +1601,7 @@
       sousModules: true,
       parties: [
         { nom: 'Forces qui se compensent', slug: 'compensation', cours: 'module_5a_cours', noms: { cours: 'Cours : forces qui se compensent · 2de' } },
-        { nom: 'Principe d\'inertie', slug: 'inertie', cours: 'module_5b_cours', noms: { cours: 'Cours : principe d\'inertie · 2de' } },
+        { nom: 'Principe d\'inertie', slug: 'inertie', cours: 'module_5b_cours', noms: { cours: 'Cours : principe d\'inertie · 2de à Tle' } },
         { nom: 'Forces qui se compensent', questions: 'module_5_questions', noms: { questions: 'Questions · 2de à Tle' } }] },
     { n: 6, titre: 'Atelier : bilan des forces', desc: 'Toutes les situations, de la 2de à la Terminale, dans n\'importe quel ordre, puis une série de synthèse',
       parties: [{ nom: 'Bilan des forces', simulation: 'module_6_simulation', questions: 'module_6_questions', noms: { simulation: 'Atelier : bilan des forces · 2de à Tle', questions: 'Questions de synthèse · 2de à Tle' } }] },

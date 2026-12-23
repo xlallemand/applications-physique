@@ -11,6 +11,7 @@
 <script src="../../assets/sommaire.js"></script>
 <script src="bf.js"></script>
 <script src="situations.js"></script>
+<script src="terminale.js"></script>
 </head>
 <body>
 <div id="app-nav"></div>
@@ -102,10 +103,12 @@ const QUESTIONS = [
 // sortes de questions de chaque niveau (10 questions ; une sorte peut revenir, avec un autre énoncé)
 const Q = {};
 QUESTIONS.forEach(f => { Q[f.name] = f; });
+// Terminale : somme des forces et mouvement, valeur d'une force à l'équilibre (terminale.js)
+Object.assign(Q, BF.TERMINALE);
 const SORTES = {
   '2de': ['poids', 'masse', 'lune', 'reaction', 'tension', 'air', 'nom', 'tension', 'air', 'nom'],
   '1re': ['poids', 'masse', 'lune', 'reaction', 'tension', 'air', 'nom', 'frottements', 'decompose', 'archimede'],
-  Tle: ['poids', 'masse', 'lune', 'reaction', 'tension', 'archimede', 'air', 'nom', 'frottements', 'decompose'],
+  Tle: ['poids', 'somme', 'valeur', 'reaction', 'tension', 'archimede', 'air', 'nom', 'frottements', 'decompose'],
 };
 function tirage(niv) {
   TOUTES = PARCOURS.map(id => S[id]).filter(s => RANG[s.niv] <= RANG[niv]);
@@ -123,7 +126,7 @@ function tirage(niv) {
 BF.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 3 · QUESTIONS', titre: 'Les forces usuelles',
-  intro: '<p class="er-contexte">10 questions : poids et masse, réaction du support, tension d\'un fil, force de l\'air, noms des forces ; en 1re et en Terminale, frottements solides et poussée d\'Archimède.</p>',
+  intro: '<p class="er-contexte">10 questions : poids et masse, réaction du support, tension d\'un fil, force de l\'air, noms des forces ; en 1re et en Terminale, frottements solides et poussée d\'Archimède ; en Terminale, somme des forces et mouvement, valeur d\'une force à l\'équilibre.</p>',
   niveaux: [{ id: '2de', nom: '2de' }, { id: '1re', nom: '1re' }, { id: 'Tle', nom: 'Terminale' }],
   questions: tirage,
   revoir: { href: 'module_3a_cours.html', label: 'Revoir les cours' },
