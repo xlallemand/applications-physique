@@ -216,7 +216,7 @@
       if (!saisie || !ligne) { dejaOuverte = false; return; }
       const r = el('div', 'sim-saisie');
       if (saisie.type === 'dec') {
-        r.appendChild(texte('span', val(saisie.t) + ' ='));
+        r.appendChild(texte('span', val(saisie.t) + ' ='));
         r.appendChild(texte('span', typo(saisie.txt.replace(/×/g, ' × ')), 'sim-case actif'));
         r.appendChild(boutonOk());
         const a = el('button', 'sim-lien'); a.type = 'button'; a.textContent = 'Montrer une décomposition (0 point)';
@@ -269,7 +269,7 @@
         if (m.length < 2) return erreur('Écris ' + n + ' comme un produit d’au moins deux nombres, avec ×.');
         if (m.some(x => x < 2)) return erreur('Multiplier par 1 ne décompose rien : utilise des nombres plus grands que 1.');
         const p = m.reduce((a, x) => a * x, 1);
-        if (p !== n) return erreur(m.join(' × ') + ' = ' + p + ', pas ' + n + '.');
+        if (p !== n) return erreur(m.join(' × ') + ' = ' + p + ', pas ' + n + '.');
         // le nombre est remplacé par ses facteurs, séparés par ×
         const ou = chercher(ligne.modele, t);
         const nv = m.map(v => ({ nb: true, id: nid++, vals: [v], cols: [] }));

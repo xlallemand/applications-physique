@@ -85,7 +85,7 @@
         if (d2 !== d1 && d2 % d1 === 0) {
           const k = d2 / d1;
           return n2 === n1 ? 'Tu as multiplié le dénominateur de ' + f1 + ' par ' + k + ' sans changer le numérateur : multiplie aussi le numérateur par ' + k + '.'
-            : 'Tu as multiplié le dénominateur de ' + f1 + ' par ' + k + ' : multiplie aussi le numérateur par ' + k + ' (' + (n1 < 0 ? '(−' + (-n1) + ')' : n1) + ' × ' + k + ' = ' + (n1 * k < 0 ? '−' + (-n1 * k) : n1 * k) + ').';
+            : 'Tu as multiplié le dénominateur de ' + f1 + ' par ' + k + ' : multiplie aussi le numérateur par ' + k + ' (' + (n1 < 0 ? '(−' + (-n1) + ')' : n1) + ' × ' + k + ' = ' + (n1 * k < 0 ? '−' + (-n1 * k) : n1 * k) + ').';
         }
         if (n2 !== 0 && d1 % d2 === 0 && n1 % n2 === 0 && n1 / n2 !== d1 / d2 && n1 / n2 > 0) return 'Tu as divisé le numérateur par ' + (n1 / n2) + ' et le dénominateur par ' + (d1 / d2) + ' : il faut diviser les deux par le même nombre.';
         if (d2 === d1) return 'Tu as changé le numérateur de ' + f1 + ' sans changer son dénominateur.';
@@ -181,7 +181,7 @@
         const oui = !zRap.firstChild;
         if (oui) aide = true;
         zRap.innerHTML = '';
-        if (oui) { zRap.appendChild(FRA.blocRappel(q.comp)); FRA.versVue(zRap); }
+        if (oui) { zRap.appendChild(FRA.blocRappel(q.comp)); lire(zRap); } else if (!aideOuverte()) replier(false);
         bRap.setAttribute('aria-expanded', oui);
       });
       bRap.setAttribute('aria-expanded', 'false');
@@ -192,7 +192,7 @@
         zInd.appendChild(d);
         nInd++;
         majInd();
-        FRA.versVue(d);
+        lire(d);
       });
       const majInd = () => {
         bInd.innerHTML = nInd >= q.indices.length ? '💡 Tous les indices sont affichés' : nInd ? '💡 Indice suivant (' + (nInd + 1) + '/' + q.indices.length + ')' : '💡 Indice';
@@ -207,10 +207,10 @@
         b.innerHTML = '<p class="fra-rappel-t">Exemple avec d’autres nombres</p>' + (e.consigne !== q.consigne ? '<p>' + e.consigne + '</p>' : '') + solutionHTML(e);
         const r2 = el('div', 'fra-rangee');
         r2.appendChild(bouton('btn-small', '↻ Un autre exemple', montrerExemple));
-        r2.appendChild(bouton('btn-small', 'Fermer', () => { zEx.innerHTML = ''; }));
+        r2.appendChild(bouton('btn-small', 'Fermer', () => { zEx.innerHTML = ''; if (!aideOuverte()) replier(false); montrer(cour); }));
         b.appendChild(r2);
         zEx.appendChild(b);
-        FRA.versVue(b);
+        lire(b);
       }
       const bSol = bouton('btn-small', 'Afficher la solution', () => {
         if (fini) return;
@@ -220,7 +220,6 @@
       });
       [bRap, bInd, bEx, bSol].forEach(b => barre.appendChild(b));
       c.appendChild(barre);
-      c.appendChild(zRap); c.appendChild(zInd); c.appendChild(zEx);
       // la feuille : ligne de départ, lignes écrites, ligne en cours
       const feuille = el('div', 'fra-feuille');
       const l0 = el('div', 'fra-l fra-l0', q.affiche ? '<span class="fra-pre"></span>' + q.affiche : '<span class="fra-pre">' + esc(q.prefixe) + '</span>' + X.m(q.depart));
@@ -241,6 +240,8 @@
       const retour = el('div', 'fra-retour');
       retour.setAttribute('aria-live', 'polite');
       c.appendChild(retour);
+      // rappel, indices et exemple : sous la feuille, le calcul reste au-dessus
+      c.appendChild(zRap); c.appendChild(zInd); c.appendChild(zEx);
       c.appendChild(zSol);
       const ed = new X.Editeur(zEd, { surValider: valider, surChange: () => { cour.classList.remove('fra-ko'); garderVisible(); } });
       // décomposer et simplifier sur la dernière ligne de la feuille (modules/simplifier.js)
@@ -263,7 +264,15 @@
       const routeur = { touche: k => { if (!sim.touche(k)) ed.touche(k); }, get zone() { return ed.zone; }, get actif() { return ed.actif; } };
       const modes = { dec: () => sim.basculer('dec'), sim: () => sim.basculer('sim') };
       const zPave = el('div', 'fra-pave-z');
-      zPave.appendChild(X.pave(routeur, { modes }));
+      const zTouches = el('div');
+      zTouches.appendChild(X.pave(routeur, { modes }));
+      // pavé replié (téléphone, aide ouverte) : la dernière ligne écrite reste visible en bas, avec un bouton pour continuer
+      const zPli = el('div', 'fra-pli');
+      const zPliL = el('div', 'fra-pli-l');
+      zPli.appendChild(zPliL);
+      zPli.appendChild(bouton('btn-primary', 'Continuer', () => { replier(false); montrer(cour); }));
+      zPli.hidden = true;
+      zPave.appendChild(zTouches); zPave.appendChild(zPli);
       zPave.hidden = !pave();
       c.appendChild(zPave);
       [['dec', 'Décomposer'], ['sim', 'Simplifier']].forEach(([k, lib]) => {
@@ -286,6 +295,17 @@
       // début de la question : en-tête en haut de l'écran, puis la ligne à écrire au-dessus du pavé
       zone.firstChild.scrollIntoView({ block: 'start' });
       setTimeout(garderVisible, 30);
+
+      function replier(oui) {
+        oui = oui && !fini && matchMedia('(max-width: 700px)').matches;
+        zTouches.hidden = oui; zPli.hidden = !oui;
+        if (oui) zPliL.innerHTML = q.affiche && !feuille.querySelector('.fra-juste') ? q.affiche : X.html(precedent);
+      }
+      // une aide à lire est ouverte : pavé replié, puis l'aide amenée à l'écran
+      function lire(n) { replier(true); if (n.offsetHeight > innerHeight * .6) FRA.versVue(n, 'start'); else montrer(n); }
+      const aideOuverte = () => zRap.firstChild || zEx.firstChild;
+      // toucher la ligne en cours : le pavé revient
+      zEd.addEventListener('pointerdown', () => replier(false));
 
       // la ligne en cours ne doit jamais être cachée par le pavé (collé en bas de l'écran)
       function garderVisible() {
