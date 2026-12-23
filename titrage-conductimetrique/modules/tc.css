@@ -217,6 +217,22 @@ html.tc-plein .tc-montage { flex-basis: 40%; }
   .tc-titrages { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
   .tc-titrages button { flex-shrink: 0; white-space: nowrap; }
 }
+/* petite courbe à la place du montage : seulement sur téléphone, dès les premiers mL versés */
+.tc-mini { display: none; }
+.tc-mini svg { display: block; width: 100%; height: auto; }
+.tc-mini-axe { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.tc-mini-fl { fill: var(--ink); }
+.tc-mini-l { fill: none; stroke: var(--accent); stroke-width: 1.6; }
+.tc-mini-p { fill: var(--accent-ink); }
+.tc-mini-p.ici { fill: var(--accent); stroke: var(--sheet); stroke-width: 1.5; }
+.tc-mini-t { font: 800 14px var(--font-sans); fill: var(--ink); }
+.tc-mini-ve { fill: var(--accent-ink); }
+.tc-mini-v { font: 800 15px var(--font-sans); fill: var(--accent-ink); font-variant-numeric: tabular-nums; }
+@media (max-width: 599px) {
+  .tc-fig.tc-verse .tc-montage { display: none; }
+  .tc-fig.tc-verse .tc-mini { display: block; flex: 0 0 41%; min-width: 0; }
+  .tc-fig.tc-verse { gap: 2%; }
+}
 @media (prefers-reduced-motion: reduce) {
   .tc-pop, .tc-eclair, .tc-goutte, .tc-loupe.tc-eq-flash { animation: none; }
   .tc-loupe-parts .tc-p { transition: none; }
