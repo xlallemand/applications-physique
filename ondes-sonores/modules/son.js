@@ -644,7 +644,10 @@
   const reduit = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   function air(zone, opts) {
     const o = Object.assign({ suivi: true }, opts);
-    const W = 600, H = 200, xa = 92, xb = 520, pas = 9, lam = 150, A = 10, T = 1.6, rangs = 6;
+    // téléphone : dessin plus court (deux longueurs d'onde au lieu de trois), textes lisibles
+    const petit = (zone.clientWidth || window.innerWidth) < 480;
+    const W = petit ? 340 : 600, H = 200, xa = petit ? 64 : 92, xb = petit ? 264 : 520, pas = petit ? 8 : 9, lam = petit ? 100 : 150, A = petit ? 7 : 10, T = 1.6, rangs = 6;
+    const dHp = petit ? -14 : 0, dOr = petit ? -258 : 0, xM = 70 + dHp;             // décalages du haut-parleur et de l'oreille
     const k = 2 * Math.PI / lam, w = 2 * Math.PI / T;
     const racine = el('div', 'son-air');
     const cols = [];
@@ -653,8 +656,8 @@
     const pts = [];
     let s = '';
     // haut-parleur (membrane mobile) et oreille
-    s += '<path class="son-hp" d="M14,78 h26 l26,-30 v104 l-26,-30 h-26 z"/><line class="son-membrane" data-a="mb" x1="70" y1="52" x2="70" y2="148"/>';
-    s += '<path class="son-oreille" d="M560,62 c22,0 30,18 30,36 c0,16 -10,22 -16,30 c-6,8 -4,18 -14,20 c-10,2 -16,-6 -16,-12 M562,84 c8,0 12,6 12,12 c0,6 -6,8 -8,12"/>';
+    s += `<path class="son-hp" transform="translate(${dHp} 0)" d="M${petit ? 18 : 14},78 h${petit ? 22 : 26} l26,-30 v104 l-26,-30 h-${petit ? 22 : 26} z"/><line class="son-membrane" data-a="mb" x1="${xM}" y1="52" x2="${xM}" y2="148"/>`;
+    s += `<path class="son-oreille" transform="translate(${dOr} 0)" d="M560,62 c22,0 30,18 30,36 c0,16 -10,22 -16,30 c-6,8 -4,18 -14,20 c-10,2 -16,-6 -16,-12 M562,84 c8,0 12,6 12,12 c0,6 -6,8 -8,12"/>`;
     s += '<g data-a="zc"></g><g data-a="pts">';
     for (let r = 0; r < rangs; r++) {
       cols.forEach((x, i) => {
@@ -665,8 +668,8 @@
     s += '</g>';
     if (o.suivi) s += `<line class="son-repos" x1="${cols[iSuivi]}" y1="38" x2="${cols[iSuivi]}" y2="160"/>`;
     s += '<g data-a="cd"></g>';
-    s += `<text class="son-txt" x="40" y="186" text-anchor="middle">haut-parleur</text><text class="son-txt" x="566" y="186" text-anchor="middle">oreille</text>`;
-    s += `<line class="son-sens" x1="250" y1="176" x2="360" y2="176"/><path class="son-sens-p" d="M368,176 l-9,-4.5 v9 z"/><text class="son-txt" x="305" y="194" text-anchor="middle">sens de propagation</text>`;
+    s += `<text class="son-txt" x="${petit ? 2 : 40}" y="186" text-anchor="${petit ? 'start' : 'middle'}">haut-parleur</text><text class="son-txt" x="${566 + dOr}" y="186" text-anchor="middle">oreille</text>`;
+    s += `<line class="son-sens" x1="${petit ? 125 : 250}" y1="176" x2="${petit ? 225 : 360}" y2="176"/><path class="son-sens-p" d="M${petit ? 233 : 368},176 l-9,-4.5 v9 z"/><text class="son-txt" x="${petit ? 179 : 305}" y="194" text-anchor="middle">sens de propagation</text>`;
     racine.innerHTML = `<svg class="son-air-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Points d'air entre un haut-parleur et une oreille : chaque point oscille autour de sa position, les zones de compression et de dilatation avancent vers l'oreille">${s}</svg>
       <div class="son-air-l">
         <button type="button" class="btn-secondary" data-a="anim"${reduit() ? ' hidden' : ''}>⏸ Pause</button>
@@ -680,13 +683,14 @@
     const depl = (x0, tt) => A * Math.sin(w * tt - k * x0);
     function dessiner() {
       pts.forEach(p => p.c.setAttribute('cx', (p.x0 + depl(p.x0, t)).toFixed(2)));
-      mb.setAttribute('x1', 70 + depl(70, t) * .8); mb.setAttribute('x2', 70 + depl(70, t) * .8);
+      const xm = xM + depl(xM, t) * .8;
+      mb.setAttribute('x1', xm); mb.setAttribute('x2', xm);
       // densité ∝ 1 − dx/dx₀ = 1 + Ak cos(ωt − kx₀) : compressions où ωt − kx₀ = 2πm
       // (les points voisins y sont le plus rapprochés) ; dilatations à mi-chemin
       let h = '', z = '';
       for (let m = -3; m <= 6; m++) {
-        const xc = (w * t - 2 * Math.PI * m) / k, xd = xc - lam / 2;
-        if (xc >= xa + 4 && xc <= xb - 4) { z += `<rect class="son-zone-c" x="${xc - 14}" y="40" width="28" height="118" rx="8"/>`; h += `<text class="son-cd" x="${xc}" y="32" text-anchor="middle">C</text>`; }
+        const dz = petit ? 10 : 14, xc = (w * t - 2 * Math.PI * m) / k, xd = xc - lam / 2;
+        if (xc >= xa + 4 && xc <= xb - 4) { z += `<rect class="son-zone-c" x="${xc - dz}" y="40" width="${2 * dz}" height="118" rx="8"/>`; h += `<text class="son-cd" x="${xc}" y="32" text-anchor="middle">C</text>`; }
         if (xd >= xa + 4 && xd <= xb - 4) h += `<text class="son-cd son-cd-d" x="${xd}" y="32" text-anchor="middle">D</text>`;
       }
       cd.innerHTML = h; zc.innerHTML = z;                     // zones sous les points, lettres au-dessus
