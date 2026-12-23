@@ -23,7 +23,7 @@
    formule à choisir (1).
    Erreurs diagnostiquées : cm² converti comme des cm (× 10⁻²), mm²
    avec 10⁻³, bar ou hPa non convertis, P = S / F ou F × S, masse au lieu
-   du poids (g = 9,81 N/kg).
+   du poids (g = 9,81 N·kg<sup>−1</sup>).
    ============================================================ */
 const { o, fq, fmt, sci, hasard, melanger, proche, fr, partieSurfaces } = SF;
 const calc = h => `<p class="ph-calc">${h}</p>`;
@@ -55,7 +55,7 @@ function qPcm2() {
 function qMasse() {
   const [qui, m, S] = hasard([['Un pot de fleurs de 5,0 kg', 5, 80], ['Un livre de 1,2 kg', 1.2, 400], ['Une bouteille de 1,5 kg', 1.5, 50], ['Un haltère de 2,0 kg', 2, 20]]);
   const F = m * G, P = F / (S * 1e-4);
-  return { theme: 'Pression d\'un objet posé', enonce: `<p>${qui} est posé sur une table. Il la touche sur une surface de ${S} cm² (g = 9,81 N/kg).</p>`,
+  return { theme: 'Pression d\'un objet posé', enonce: `<p>${qui} est posé sur une table. Il la touche sur une surface de ${S} cm² (g = 9,81 N·kg<sup>−1</sup>).</p>`,
     parties: [fq.sci('Calcule la pression exercée sur la table (2 chiffres significatifs).', 'P =', P, 'Pa', { cs: 2, rel: .03,
       diag: v => (pr(v, m / (S * 1e-4)) ? 'La force pressante est le <b>poids</b> : F = m × g.' : pr(v, F / (S * 1e-2)) ? '1 cm² = 10<sup>−4</sup> m² (pas 10<sup>−2</sup>).' : pr(v, F / S) ? 'Convertis la surface en m².' : 'F = m × g, S en m², puis P = F / S.'),
       solution: calc(`F = m × g = ${fmt(m)} × 9,81 ≈ ${fmt(+F.toPrecision(3))} N ; S = ${S} × 10<sup>−4</sup> m²`) + calc(`P = ${fr('F', 'S')} ≈ ${c(s2(P) + ' Pa')}`) })] };

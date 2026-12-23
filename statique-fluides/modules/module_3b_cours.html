@@ -28,12 +28,12 @@
 <script>
 /* ============================================================
    Cours par étapes (assets/cours.js) : les trois exemples du cours
-   du professeur (ρ = 1 000 kg·m⁻³, g = 9,8 m·s⁻², P_atm = 10⁵ Pa) :
+   du professeur (ρ = 1 000 kg·m⁻³, g = 9,81 N·kg⁻¹, P_atm = 10⁵ Pa) :
      point bas : maison 50 m sous la surface du château d'eau,
-       P_M = 10⁵ + 1 000 × 9,8 × 50 = 5,9 × 10⁵ Pa ;
+       P_M = 10⁵ + 1 000 × 9,81 × 50 ≈ 5,9 × 10⁵ Pa ;
      point haut : combles 8 m au-dessus du réducteur réglé à 3 bar,
-       P_C = 3 × 10⁵ − 1 000 × 9,8 × 8 ≈ 2,2 × 10⁵ Pa ;
-     hauteur : 3 bar dans la maison, h = (3 × 10⁵ − 10⁵) / (1 000 × 9,8) ≈ 20,4 m
+       P_C = 3 × 10⁵ − 1 000 × 9,81 × 8 ≈ 2,2 × 10⁵ Pa ;
+     hauteur : 3 bar dans la maison, h = (3 × 10⁵ − 10⁵) / (1 000 × 9,81) ≈ 20,4 m
        (« OU mieux : h = (P_M − P_C) / (ρ g) ») ;
    puis deux liquides superposés (deux paires point haut / point bas).
    « À toi » : schéma à compléter (SF.partieSchema), choix de la formule
@@ -48,7 +48,7 @@ const { proche, fr, sci, dessin, schemaFig, partieSchema, choixFormule, diagHydr
 const calc = h => `<p class="crs-calc">${h}</p>`;
 const c = h => `<span class="c">${h}</span>`;
 const pr = (a, b) => proche(a, b, .02);
-const G = 9.8;
+const G = 9.81;
 const ATM = 'P<sub>atm</sub> = 10<sup>5</sup> Pa';
 const VIDE = { label: '0 Pa', indice: '0 Pa, c\'est le vide. À la surface libre d\'un liquide à l\'air libre, P = P<sub>atm</sub>.' };
 const iSurface = 'À la surface libre de l\'eau, la pression est connue : P = P<sub>atm</sub> = 10<sup>5</sup> Pa.';
@@ -67,7 +67,7 @@ function etape1(c_) {
       ${schemaFig('chateau', {}, [{ pt: 'C', desc: 'surface', role: 'haut', p: ATM }, { pt: 'M', desc: 'maison', role: 'bas', p: '?' }, { h: true, v: '50 m' }])}
       <p>C : surface de l'eau du château, à l'air libre : P<sub>C</sub> = P<sub>atm</sub> = 1 bar = 10<sup>5</sup> Pa. L'inconnue est P<sub>M</sub>, au point bas.</p>
       ${calc('D\'après le principe fondamental de l\'hydrostatique : P<sub>M</sub> = P<sub>C</sub> + ρ<sub>eau</sub> × g × h')}
-      ${calc(`P<sub>M</sub> = 10<sup>5</sup> Pa + 1 000 kg·m<sup>−3</sup> × 9,8 m·s<sup>−2</sup> × 50 m = ${c('5,9 × 10<sup>5</sup> Pa')}`)}`)}`);
+      ${calc(`P<sub>M</sub> = 10<sup>5</sup> Pa + 1 000 kg·m<sup>−3</sup> × 9,81 N·kg<sup>−1</sup> × 50 m ≈ ${c('5,9 × 10<sup>5</sup> Pa')}`)}`)}`);
   c_.aToi(carte, [
     { titre: 'Une autre maison', enonce: '<p>Une autre maison est alimentée par le même château d\'eau. Son arrivée d\'eau est <b>35 m</b> sous la surface de l\'eau du château.</p>',
       parties: [
@@ -78,7 +78,7 @@ function etape1(c_) {
         versCours(choixFormule({ haut: 'C', bas: 'M', cherche: 'bas' })),
         { type: 'sci', q: 'Calcule P<sub>M</sub> (2 chiffres significatifs).', label: 'P<sub>M</sub> =', valeur: 1e5 + 1000 * G * 35, unite: 'Pa', cs: 2, rel: .02,
           diag: diagHydro({ cherche: 'bas', Ph: 1e5, rho: 1000, g: G, h: 35, surface: true }),
-          solution: calc(`P<sub>M</sub> = P<sub>C</sub> + ρ × g × h = 10<sup>5</sup> + 1 000 × 9,8 × 35 ≈ ${c('4,4 × 10<sup>5</sup> Pa')}`) },
+          solution: calc(`P<sub>M</sub> = P<sub>C</sub> + ρ × g × h = 10<sup>5</sup> + 1 000 × 9,81 × 35 ≈ ${c('4,4 × 10<sup>5</sup> Pa')}`) },
       ] },
   ]);
   return carte;
@@ -95,7 +95,7 @@ function etape2(c_) {
       ${schemaFig('combles', {}, [{ pt: 'C', desc: 'combles', role: 'haut', p: '?' }, { pt: 'A', desc: 'arrivée', role: 'bas', p: '3 bar' }, { h: true, v: '8 m' }])}
       ${calc('P<sub>A</sub> = 3 bar = 3 × 10<sup>5</sup> Pa (on convertit en Pa)')}
       ${calc('P<sub>C</sub> = P<sub>A</sub> − ρ<sub>eau</sub> × g × h')}
-      ${calc(`P<sub>C</sub> = 3 × 10<sup>5</sup> Pa − 1 000 kg·m<sup>−3</sup> × 9,8 m·s<sup>−2</sup> × 8 m ≈ ${c('2,2 × 10<sup>5</sup> Pa')}`)}`)}`);
+      ${calc(`P<sub>C</sub> = 3 × 10<sup>5</sup> Pa − 1 000 kg·m<sup>−3</sup> × 9,81 N·kg<sup>−1</sup> × 8 m ≈ ${c('2,2 × 10<sup>5</sup> Pa')}`)}`)}`);
   c_.aToi(carte, [
     { titre: 'Un réducteur à 2,5 bar', enonce: '<p>Le réducteur d\'une autre maison est réglé à <b>2,5 bar</b>. Les combles sont <b>6,0 m</b> au-dessus de l\'arrivée d\'eau.</p>',
       parties: [
@@ -107,7 +107,7 @@ function etape2(c_) {
         versCours(choixFormule({ haut: 'C', bas: 'A', cherche: 'haut' })),
         { type: 'sci', q: 'Calcule P<sub>C</sub> (2 chiffres significatifs).', label: 'P<sub>C</sub> =', valeur: 2.5e5 - 1000 * G * 6, unite: 'Pa', cs: 2, rel: .02,
           diag: diagHydro({ cherche: 'haut', Pb: 2.5e5, rho: 1000, g: G, h: 6, bar: true }),
-          solution: calc('P<sub>A</sub> = 2,5 bar = 2,5 × 10<sup>5</sup> Pa') + calc(`P<sub>C</sub> = P<sub>A</sub> − ρ × g × h = 2,5 × 10<sup>5</sup> − 1 000 × 9,8 × 6,0 ≈ ${c('1,9 × 10<sup>5</sup> Pa')}`) },
+          solution: calc('P<sub>A</sub> = 2,5 bar = 2,5 × 10<sup>5</sup> Pa') + calc(`P<sub>C</sub> = P<sub>A</sub> − ρ × g × h = 2,5 × 10<sup>5</sup> − 1 000 × 9,81 × 6,0 ≈ ${c('1,9 × 10<sup>5</sup> Pa')}`) },
       ] },
   ]);
   return carte;
@@ -123,8 +123,8 @@ function etape3(c_) {
     ${exemple(`<p>La maison doit avoir une pression d'au moins <b>3 bar</b>. Quelle doit être la hauteur minimale h du château d'eau (entre la surface de l'eau et la maison) ?</p>
       ${schemaFig('chateau', {}, [{ pt: 'C', desc: 'surface', role: 'haut', p: ATM }, { pt: 'M', desc: 'maison', role: 'bas', p: '3 bar' }, { h: true, v: '?' }])}
       ${calc('P<sub>M</sub> = P<sub>C</sub> + ρ<sub>eau</sub> × g × h')}
-      ${calc('3 × 10<sup>5</sup> = 1 × 10<sup>5</sup> + 1 000 × 9,8 × h &nbsp;(car P<sub>C</sub> = pression atmosphérique)')}
-      ${calc(`h = ${fr('3 × 10<sup>5</sup> − 1 × 10<sup>5</sup>', '1 000 × 9,8')} ≈ ${c('20,4 m')}`)}
+      ${calc('3 × 10<sup>5</sup> = 1 × 10<sup>5</sup> + 1 000 × 9,81 × h &nbsp;(car P<sub>C</sub> = pression atmosphérique)')}
+      ${calc(`h = ${fr('3 × 10<sup>5</sup> − 1 × 10<sup>5</sup>', '1 000 × 9,81')} ≈ ${c('20,4 m')}`)}
       <p>OU mieux, en isolant h d'abord : h = ${fr('P<sub>M</sub> − P<sub>C</sub>', 'ρ<sub>eau</sub> × g')}.</p>`)}`);
   c_.aToi(carte, [
     { titre: 'Pour 4 bar', enonce: '<p>On veut maintenant une pression d\'au moins <b>4,0 bar</b> dans la maison.</p>',
@@ -137,7 +137,7 @@ function etape3(c_) {
         versCours(choixFormule({ haut: 'C', bas: 'M', cherche: 'h' })),
         { type: 'nombre', q: 'Calcule la hauteur h (3 chiffres significatifs).', label: 'h =', valeur: 3e5 / (1000 * G), unite: 'm', signe: false, rel: .01, affiche: '30,6',
           diag: diagHydro({ cherche: 'h', Pb: 4e5, Ph: 1e5, rho: 1000, g: G, bar: true }),
-          solution: calc(`h = ${fr('P<sub>M</sub> − P<sub>C</sub>', 'ρ × g')} = ${fr('4,0 × 10<sup>5</sup> − 1,0 × 10<sup>5</sup>', '1 000 × 9,8')} ≈ ${c('30,6 m')}`) },
+          solution: calc(`h = ${fr('P<sub>M</sub> − P<sub>C</sub>', 'ρ × g')} = ${fr('4,0 × 10<sup>5</sup> − 1,0 × 10<sup>5</sup>', '1 000 × 9,81')} ≈ ${c('30,6 m')}`) },
       ] },
   ]);
   return carte;
@@ -154,8 +154,8 @@ function etape4(c_) {
     </div>
     ${exemple(`<p>Une cuve contient 30 cm d'huile (ρ<sub>1</sub> = 900 kg·m<sup>−3</sup>) au-dessus de 80 cm d'eau.</p>
       ${dessin('reservoir', { liq1: liq('huile', 1, 900), liq2: liq('eau', 2, '1 000'), h1: 'h<tspan dy="4" font-size="10">1</tspan><tspan dy="-4"> = 30 cm</tspan>', h2: 'h<tspan dy="4" font-size="10">2</tspan><tspan dy="-4"> = 80 cm</tspan>' })}
-      ${calc(`P<sub>I</sub> = P<sub>S</sub> + ρ<sub>1</sub> × g × h<sub>1</sub> = 10<sup>5</sup> + 900 × 9,8 × 0,30 ≈ 102 646 Pa ≈ ${c('1,03 × 10<sup>5</sup> Pa')}`)}
-      ${calc(`P<sub>F</sub> = P<sub>I</sub> + ρ<sub>2</sub> × g × h<sub>2</sub> = 102 646 + 1 000 × 9,8 × 0,80 ≈ ${c('1,10 × 10<sup>5</sup> Pa')}`)}`)}`);
+      ${calc(`P<sub>I</sub> = P<sub>S</sub> + ρ<sub>1</sub> × g × h<sub>1</sub> = 10<sup>5</sup> + 900 × 9,81 × 0,30 ≈ 102 649 Pa ≈ ${c('1,03 × 10<sup>5</sup> Pa')}`)}
+      ${calc(`P<sub>F</sub> = P<sub>I</sub> + ρ<sub>2</sub> × g × h<sub>2</sub> = 102 649 + 1 000 × 9,81 × 0,80 ≈ ${c('1,10 × 10<sup>5</sup> Pa')}`)}`)}`);
   const PI = 1e5 + 800 * G * 0.2, PF = PI + 1000 * G * 1.5;
   const diagF = v => (pr(v, PI + 800 * G * 1.5) ? 'Entre I et F, le liquide est de l\'<b>eau</b> : ρ<sub>2</sub> = 1 000 kg·m<sup>−3</sup>.' : pr(v, 1e5 + 1000 * G * 1.5) ? 'Le point haut est maintenant I (interface) : pars de P<sub>I</sub>, pas de P<sub>atm</sub>.' : diagHydro({ cherche: 'bas', Ph: PI, rho: 1000, g: G, h: 1.5 })(v));
   c_.aToi(carte, [
@@ -168,14 +168,14 @@ function etape4(c_) {
           solution: '<p>Dans l\'huile : S (surface) est le point haut, I (interface) le point bas. h<sub>1</sub> = 20 cm = 0,20 m.</p>' })),
         { type: 'sci', q: 'Calcule P<sub>I</sub> (3 chiffres significatifs).', label: 'P<sub>I</sub> =', valeur: PI, unite: 'Pa', cs: 3, rel: .006,
           diag: v => (pr(v, 1e5 + 1000 * G * 0.2) ? 'Au-dessus de I, c\'est de l\'<b>huile</b> : ρ<sub>1</sub> = 800 kg·m<sup>−3</sup>.' : diagHydro({ cherche: 'bas', Ph: 1e5, rho: 800, g: G, h: 0.2, hcm: true, surface: true })(v)),
-          solution: calc(`P<sub>I</sub> = P<sub>S</sub> + ρ<sub>1</sub> × g × h<sub>1</sub> = 10<sup>5</sup> + 800 × 9,8 × 0,20 ≈ 101 568 Pa ≈ ${c('1,02 × 10<sup>5</sup> Pa')}`) },
+          solution: calc(`P<sub>I</sub> = P<sub>S</sub> + ρ<sub>1</sub> × g × h<sub>1</sub> = 10<sup>5</sup> + 800 × 9,81 × 0,20 ≈ 101 570 Pa ≈ ${c('1,02 × 10<sup>5</sup> Pa')}`) },
         versCours(partieSchema({ type: 'reservoir', dessin: { etape: 2 }, q: '<b>Étape 2</b>, dans l\'eau : repère le nouveau point haut et le nouveau point bas, puis place les valeurs connues.',
           points: [{ pt: 'I', desc: 'interface', role: 'haut', p: '1,02 × 10<sup>5</sup> Pa', indice: 'C\'est la pression de l\'interface, calculée à l\'étape 1.', indiceVide: 'La pression de l\'interface est connue : tu viens de la calculer.' },
             { pt: 'F', desc: 'fond', role: 'bas', p: null }],
           h: { nom: 'h<sub>2</sub>', label: '1,5 m' }, intrus: [{ label: ATM, indice: 'I n\'est pas à l\'air libre : sa pression est celle calculée à l\'étape 1.' }],
           solution: '<p>Dans l\'eau : I est maintenant le point haut (P<sub>I</sub> ≈ 1,02 × 10<sup>5</sup> Pa), F le point bas. h<sub>2</sub> = 1,5 m.</p>' })),
         { type: 'sci', q: 'Calcule P<sub>F</sub>, la pression au fond (3 chiffres significatifs).', label: 'P<sub>F</sub> =', valeur: PF, unite: 'Pa', cs: 3, rel: .006, diag: diagF,
-          solution: calc(`P<sub>F</sub> = P<sub>I</sub> + ρ<sub>2</sub> × g × h<sub>2</sub> = 101 568 + 1 000 × 9,8 × 1,5 ≈ ${c('1,16 × 10<sup>5</sup> Pa')}`) },
+          solution: calc(`P<sub>F</sub> = P<sub>I</sub> + ρ<sub>2</sub> × g × h<sub>2</sub> = 101 570 + 1 000 × 9,81 × 1,5 ≈ ${c('1,16 × 10<sup>5</sup> Pa')}`) },
       ] },
   ]);
   return carte;

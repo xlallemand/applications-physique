@@ -218,7 +218,7 @@
     id: '22', groupe: 'hydro', titre: 'Exercice 22 p. 121 : le baromètre de Torricelli', desc: 'Vide, points à la même altitude, pression atmosphérique et hauteur de mercure',
     contexte: `<p class="er-contexte">Un baromètre de Torricelli est un dispositif de mesure de la pression atmosphérique mis au point par Evangelista Torricelli à Florence, au XVII<sup>e</sup> siècle. On remplit complètement un tube de mercure, on le bouche pour empêcher l'air de rentrer, puis on le renverse sur un bassin lui aussi rempli de mercure. Le tube ne se vide pas complètement : une colonne de mercure reste dans le tube.</p>
       ${dessin('barometre')}
-      <p class="ph-donnees">Données : masse volumique du mercure ρ = 13 600 kg·m<sup>−3</sup> ; g = 9,81 m·s<sup>−2</sup>.</p>`,
+      <p class="ph-donnees">Données : masse volumique du mercure ρ = 13 600 kg·m<sup>−3</sup> ; g = 9,81 N·kg<sup>−1</sup>.</p>`,
     parties: () => [
       choix('a) Détermine la différence de pression entre les points B et C.', [o('ok', 'Elle est nulle : p<sub>B</sub> = p<sub>C</sub>'), o('rgh', 'p<sub>B</sub> − p<sub>C</sub> = ρ × g × h'), o('atm', 'p<sub>B</sub> − p<sub>C</sub> = P<sub>atm</sub>')], 'ok',
         '<p>p<sub>B</sub> = p<sub>C</sub> car B et C sont à la même altitude, dans le même liquide (le mercure).</p>',
@@ -230,7 +230,7 @@
         calc('p<sub>B</sub> = p<sub>A</sub> + ρ × g × h = 0 + ρ × g × h, donc p<sub>B</sub> = ρ × g × h') + '<p>ρ : masse volumique du mercure ; g : intensité de la pesanteur ; h : hauteur de la colonne de mercure.</p>',
         { indices: { atm: 'Le point haut est A, où p<sub>A</sub> = 0 Pa (vide), pas P<sub>atm</sub>.', moins: 'Le principe fondamental entre A (haut) et B (bas) : p<sub>B</sub> = p<sub>A</sub> + ρ × g × h.', sans: 'Il manque la hauteur h de la colonne.' } }),
       scient('d) Par beau temps, au niveau de la mer, h = 760 mm. Calcule la pression atmosphérique (3 chiffres significatifs).', 'P<sub>atm</sub> =', RHG * G * 0.76, 'Pa',
-        calc('p<sub>B</sub> = P<sub>atm</sub> (B à la même altitude que C, à la surface libre), donc P<sub>atm</sub> = ρ × g × h') + calc(`P<sub>atm</sub> = 13 600 kg·m<sup>−3</sup> × 9,81 m·s<sup>−2</sup> × 760 × 10<sup>−3</sup> m ≈ ${c('101 396 Pa')}`),
+        calc('p<sub>B</sub> = P<sub>atm</sub> (B à la même altitude que C, à la surface libre), donc P<sub>atm</sub> = ρ × g × h') + calc(`P<sub>atm</sub> = 13 600 kg·m<sup>−3</sup> × 9,81 N·kg<sup>−1</sup> × 760 × 10<sup>−3</sup> m ≈ ${c('101 396 Pa')}`),
         { cs: 3, rel: .005, diag: v => (pr(v, RHG * G * 760) ? 'h doit être en mètres : 760 mm = 760 × 10<sup>−3</sup> m.' : pr(v, 1e5 + RHG * G * 0.76) ? 'En A, c\'est le vide : P<sub>atm</sub> = ρ × g × h, sans rien ajouter.' : pr(v, 1000 * G * 0.76) ? 'C\'est du mercure : ρ = 13 600 kg·m<sup>−3</sup>.' : 'P<sub>atm</sub> = ρ × g × h, h en m.') }),
       partieSchema({ type: 'barometre', q: 'e) À l\'approche d\'une tempête, la pression atmosphérique chute à 960 hPa. Sur le schéma, repère le point haut et le point bas, puis place les valeurs connues. Laisse vide la case de l\'inconnue.',
         points: [{ pt: 'A', desc: 'vide', role: 'haut', p: '0 Pa', indice: '0 Pa est la pression du vide, en A.', indiceVide: 'En A, c\'est le vide : sa pression est connue, 0 Pa.' },

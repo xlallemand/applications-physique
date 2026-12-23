@@ -29,14 +29,14 @@
    Cours par étapes (assets/cours.js) : notion → exemple → « À toi ».
    Transmission : P_A = P_B (même altitude) ; P = F₁ / S₁ ; F₂ = P × S₂ ;
    S = π R². Torricelli : P_A = 0 (vide), P_B = P_C = P_atm,
-   P_atm = ρ_Hg × g × h (ρ_Hg = 13 600 kg·m⁻³, g = 9,8 m·s⁻²).
+   P_atm = ρ_Hg × g × h (ρ_Hg = 13 600 kg·m⁻³, g = 9,81 N·kg⁻¹).
    Erreurs diagnostiquées : R non élevé au carré, diamètre au lieu du
    rayon, R en cm, rapport des rayons au lieu des surfaces, h en mm,
    hPa non convertis.
    Valeurs (vérifiées par un script) : exemple R₁ = 1,0 cm, R₂ = 10 cm,
    F₁ = 200 N → S₁ = 3,14 × 10⁻⁴ m², P = 6,37 × 10⁵ Pa, F₂ = 2,0 × 10⁴ N ;
    « À toi » R₁ = 1,5 cm, R₂ = 12 cm, F₁ = 100 N → 7,07 × 10⁻⁴ m²,
-   1,41 × 10⁵ Pa, 6,4 × 10³ N ; 750 mm → 99 960 Pa ; 740 mm → 9,86 × 10⁴ Pa ;
+   1,41 × 10⁵ Pa, 6,4 × 10³ N ; 750 mm → 100 062 Pa ; 740 mm → 9,87 × 10⁴ Pa ;
    1 020 hPa → 765 mm.
    ============================================================ */
 const { exemple } = COURS;
@@ -44,7 +44,7 @@ const { o, proche, fr, dessin } = SF;
 const calc = h => `<p class="crs-calc">${h}</p>`;
 const c = h => `<span class="c">${h}</span>`;
 const pr = (a, b) => proche(a, b, .02);
-const G = 9.8, RHG = 13600;
+const G = 9.81, RHG = 13600;
 
 /* ---------- 1. Transmission de la pression ---------- */
 function etape1(c_) {
@@ -93,7 +93,7 @@ function etape2(c_) {
         <p>ρ<sub>Hg</sub> = 13 600 kg·m<sup>−3</sup>. La hauteur de mercure mesure la pression : le <b>« mm de mercure »</b> est une unité de pression.</p></div>
     </div>
     ${exemple(`<p>La colonne de mercure mesure h = 750 mm.</p>
-      ${calc(`P<sub>atm</sub> = ρ<sub>Hg</sub> × g × h = 13 600 × 9,8 × 0,750 = 99 960 Pa ≈ ${c('1,0 × 10<sup>5</sup> Pa')}`)}`)}`);
+      ${calc(`P<sub>atm</sub> = ρ<sub>Hg</sub> × g × h = 13 600 × 9,81 × 0,750 = 100 062 Pa ≈ ${c('1,0 × 10<sup>5</sup> Pa')}`)}`)}`);
   c_.aToi(carte, [
     { titre: 'En haut du tube',
       parties: [{ type: 'choix', q: 'Que vaut la pression P<sub>A</sub> en haut de la colonne de mercure ?', options: [o('zero', '0 Pa'), o('atm', 'P<sub>atm</sub>'), o('rgh', 'ρ<sub>Hg</sub> × g × h')], bonne: 'zero', melanger: false,
@@ -101,12 +101,12 @@ function etape2(c_) {
         solution: '<p>Au-dessus du mercure, c\'est le vide : P<sub>A</sub> = 0 Pa (à retenir).</p>' }] },
     { titre: 'Un jour de beau temps', enonce: '<p>La colonne de mercure mesure h = 740 mm.</p>',
       parties: [{ type: 'sci', q: 'Calcule la pression atmosphérique (3 chiffres significatifs).', label: 'P<sub>atm</sub> =', valeur: RHG * G * 0.74, unite: 'Pa', cs: 3, rel: .006,
-        diag: v => (pr(v, RHG * G * 740) ? 'h doit être en <b>mètres</b> : 740 mm = 0,740 m.' : pr(v, 1000 * G * 0.74) ? 'C\'est du mercure : ρ<sub>Hg</sub> = 13 600 kg·m<sup>−3</sup>.' : pr(v, 1e5 + RHG * G * 0.74) ? 'En A, c\'est le vide (0 Pa) : P<sub>atm</sub> = ρ<sub>Hg</sub> × g × h, sans rien ajouter.' : 'P<sub>atm</sub> = 13 600 × 9,8 × 0,740.'),
-        solution: calc(`P<sub>atm</sub> = 13 600 × 9,8 × 0,740 ≈ ${c('9,86 × 10<sup>4</sup> Pa')}`) }] },
+        diag: v => (pr(v, RHG * G * 740) ? 'h doit être en <b>mètres</b> : 740 mm = 0,740 m.' : pr(v, 1000 * G * 0.74) ? 'C\'est du mercure : ρ<sub>Hg</sub> = 13 600 kg·m<sup>−3</sup>.' : pr(v, 1e5 + RHG * G * 0.74) ? 'En A, c\'est le vide (0 Pa) : P<sub>atm</sub> = ρ<sub>Hg</sub> × g × h, sans rien ajouter.' : 'P<sub>atm</sub> = 13 600 × 9,81 × 0,740.'),
+        solution: calc(`P<sub>atm</sub> = 13 600 × 9,81 × 0,740 ≈ ${c('9,87 × 10<sup>4</sup> Pa')}`) }] },
     { titre: 'La hauteur de mercure', enonce: '<p>La pression atmosphérique vaut 1 020 hPa.</p>',
       parties: [{ type: 'nombre', q: 'Quelle hauteur de mercure indique le baromètre (en mm) ?', label: 'h =', valeur: 102000 / (RHG * G) * 1000, unite: 'mm', signe: false, rel: .006, affiche: '765',
         diag: v => (pr(v, 102000 / (RHG * G)) ? 'C\'est la hauteur en <b>mètres</b> : convertis en mm.' : pr(v, 1020 / (RHG * G) * 1000) ? 'Convertis d\'abord la pression en Pa : 1 020 hPa = 102 000 Pa.' : pr(v, 102000 / (1000 * G) * 1000) ? 'Prends ρ<sub>Hg</sub> = 13 600 kg·m<sup>−3</sup>.' : 'h = P<sub>atm</sub> / (ρ<sub>Hg</sub> × g), en m, puis en mm.'),
-        solution: calc(`h = ${fr('P<sub>atm</sub>', 'ρ<sub>Hg</sub> × g')} = ${fr('102 000', '13 600 × 9,8')} ≈ 0,765 m = ${c('765 mm')}`) }] },
+        solution: calc(`h = ${fr('P<sub>atm</sub>', 'ρ<sub>Hg</sub> × g')} = ${fr('102 000', '13 600 × 9,81')} ≈ 0,765 m = ${c('765 mm')}`) }] },
   ]);
   return carte;
 }

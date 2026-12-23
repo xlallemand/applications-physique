@@ -21,7 +21,7 @@
    dans le liquide (1), force sur le grand piston (3, dont une avec les
    surfaces données), facteur multiplicateur (1), rayon nécessaire (1),
    baromètre : P en A (1), hauteur de mercure (1), P_atm (1).
-   ρ_Hg = 13 600 kg·m⁻³, g = 9,8 m·s⁻².
+   ρ_Hg = 13 600 kg·m⁻³, g = 9,81 N·kg⁻¹.
    Erreurs diagnostiquées : R non élevé au carré, diamètre, R en cm,
    rapport des rayons au lieu des surfaces, h en mm, hPa non convertis.
    ============================================================ */
@@ -29,7 +29,7 @@ const { o, fq, fmt, sci, hasard, melanger, proche, fr } = SF;
 const calc = h => `<p class="ph-calc">${h}</p>`;
 const c = h => `<span class="c">${h}</span>`;
 const pr = (a, b) => proche(a, b, .02);
-const G = 9.8, RHG = 13600, PI = Math.PI;
+const G = 9.81, RHG = 13600, PI = Math.PI;
 const s = (v, n) => sci(v, n || 2);
 const figCric = z => { z.innerHTML = SF.dessin('cric'); };
 
@@ -97,14 +97,14 @@ function qHg() {
   return { theme: 'Hauteur de mercure', enonce: `<p>La pression atmosphérique vaut ${fmt(hpa)} hPa.</p>`, figure: figBaro,
     parties: [fq.nombre('Quelle est la hauteur h de la colonne de mercure (en mm) ?', 'h =', h, 'mm', { signe: false, rel: .006, affiche: fmt(Math.round(h)),
       diag: v => (pr(v, h / 1000) ? 'C\'est la hauteur en mètres : convertis en mm.' : pr(v, h / 100) ? 'Convertis la pression en Pa : 1 hPa = 100 Pa.' : pr(v, hpa * 100 / (1000 * G) * 1000) ? 'Prends ρ<sub>Hg</sub> = 13 600 kg·m<sup>−3</sup>.' : 'h = P<sub>atm</sub> / (ρ<sub>Hg</sub> × g).'),
-      solution: calc(`h = ${fr('P<sub>atm</sub>', 'ρ<sub>Hg</sub> × g')} = ${fr(fmt(hpa * 100), '13 600 × 9,8')} ≈ ${fmt(+(h / 1000).toFixed(3))} m = ${c(fmt(Math.round(h)) + ' mm')}`) })] };
+      solution: calc(`h = ${fr('P<sub>atm</sub>', 'ρ<sub>Hg</sub> × g')} = ${fr(fmt(hpa * 100), '13 600 × 9,81')} ≈ ${fmt(+(h / 1000).toFixed(3))} m = ${c(fmt(Math.round(h)) + ' mm')}`) })] };
 }
 function qPatm() {
   const h = hasard([735, 750, 760, 770]), P = RHG * G * h / 1000;
   return { theme: 'Mesurer la pression atmosphérique', enonce: `<p>La colonne de mercure d'un baromètre mesure ${h} mm.</p>`, figure: figBaro,
     parties: [fq.sci('Calcule la pression atmosphérique (3 chiffres significatifs).', 'P<sub>atm</sub> =', P, 'Pa', { cs: 3, rel: .006,
       diag: v => (pr(v, P * 1000) ? 'h doit être en mètres.' : pr(v, 1000 * G * h / 1000) ? 'Prends ρ<sub>Hg</sub> = 13 600 kg·m<sup>−3</sup>.' : pr(v, 1e5 + P) ? 'En A, c\'est le vide : P<sub>atm</sub> = ρ<sub>Hg</sub> × g × h, sans ajouter 10<sup>5</sup> Pa.' : 'P<sub>atm</sub> = ρ<sub>Hg</sub> × g × h, h en m.'),
-      solution: calc(`P<sub>atm</sub> = ρ<sub>Hg</sub> × g × h = 13 600 × 9,8 × ${fmt(h / 1000)} ≈ ${c(s(P, 3) + ' Pa')}`) })] };
+      solution: calc(`P<sub>atm</sub> = ρ<sub>Hg</sub> × g × h = 13 600 × 9,81 × ${fmt(h / 1000)} ≈ ${c(s(P, 3) + ' Pa')}`) })] };
 }
 
 // tirage : 2 + 5 + 3 questions
@@ -115,7 +115,7 @@ function tirage() {
 SF.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 4 · QUESTIONS', titre: 'Presse, cric hydraulique et baromètre',
-  intro: '<p class="er-contexte">10 questions tirées au hasard : surface d\'un piston, pression transmise, force sur le grand piston, rayon nécessaire, baromètre de Torricelli. Données : ρ<sub>Hg</sub> = 13 600 kg·m<sup>−3</sup>, g = 9,8 m·s<sup>−2</sup>.</p>',
+  intro: '<p class="er-contexte">10 questions tirées au hasard : surface d\'un piston, pression transmise, force sur le grand piston, rayon nécessaire, baromètre de Torricelli. Données : ρ<sub>Hg</sub> = 13 600 kg·m<sup>−3</sup>, g = 9,81 N·kg<sup>−1</sup>.</p>',
   questions: tirage,
   revoir: { href: 'module_4_cours.html', label: 'Revoir le cours' },
   suite: { href: 'module_5.html', label: 'Module 5 : exercices →' },

@@ -105,7 +105,7 @@ function etape3(c_) {
       <p>Pour une même force, plus la surface est petite, plus la pression est grande.</p>
     </div>
     ${exemple(`<p>Un bécher de masse 0,1 kg est posé sur la table. Son fond a une surface de 30 cm². Quelle pression exerce-t-il sur la table ?</p>
-      <p>La force pressante est le poids du bécher : F = m × g = 0,1 kg × 9,81 N/kg = 0,981 N.</p>
+      <p>La force pressante est le poids du bécher : F = m × g = 0,1 kg × 9,81 N·kg<sup>−1</sup> = 0,981 N.</p>
       ${calc('S = 30 cm² = 30 × 10<sup>−4</sup> m²')}
       ${calc(`P = ${fr('F', 'S')} = ${fr('0,981 N', '30 × 10<sup>−4</sup> m²')} ≈ ${c('327 Pa')}`)}`)}`);
   c_.aToi(carte, [
@@ -113,7 +113,7 @@ function etape3(c_) {
       parties: [{ type: 'sci', q: 'Calcule la pression exercée sur le sol.', label: 'P =', valeur: 4000, unite: 'Pa', cs: 2, rel: .02,
         diag: v => (pr(v, 0.05 / 200) ? 'Tu as calculé S / F : c\'est P = F / S.' : pr(v, 10) ? 'Tu as multiplié : P = F / S.' : 'P = F / S = 200 / 0,050.'),
         solution: calc(`P = ${fr('F', 'S')} = ${fr('200 N', '0,050 m²')} = ${c('4,0 × 10<sup>3</sup> Pa')}`) }] },
-    { titre: 'Une brique', enonce: '<p>Une brique de masse 2,5 kg est posée sur sa grande face, de surface 200 cm² (g = 9,81 N/kg).</p>',
+    { titre: 'Une brique', enonce: '<p>Une brique de masse 2,5 kg est posée sur sa grande face, de surface 200 cm² (g = 9,81 N·kg<sup>−1</sup>).</p>',
       parties: [{ type: 'sci', q: 'Calcule la pression exercée par la brique sur le sol.', label: 'P =', valeur: 2.5 * 9.81 / 200e-4, unite: 'Pa', cs: 2, rel: .03,
         diag: v => (pr(v, 2.5 * 9.81 / 2) ? 'Tu as converti les cm² comme des cm (× 10<sup>−2</sup>) : 1 cm² = 10<sup>−4</sup> m².' : pr(v, 2.5 / 200e-4) ? 'La force est le <b>poids</b> F = m × g, pas la masse.' : pr(v, 2.5 * 9.81 / 200) ? 'Convertis d\'abord la surface en m² : 200 cm² = 200 × 10<sup>−4</sup> m².' : 'F = m × g, S en m², puis P = F / S.'),
         solution: calc('F = m × g = 2,5 × 9,81 ≈ 24,5 N ; S = 200 × 10<sup>−4</sup> m²') + calc(`P = ${fr('24,5 N', '200 × 10<sup>−4</sup> m²')} ≈ ${c('1,2 × 10<sup>3</sup> Pa')}`) }] },
