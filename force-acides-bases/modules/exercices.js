@@ -182,12 +182,12 @@
       nb('e. Calcule le taux d\'avancement final τ<sub>f</sub> (deux chiffres significatifs).', 'τ<sub>f</sub> =', h12 / c12, 0, demo([`τ<sub>f</sub> = <span class="som-fr"><span>${xf}</span><span>${xm}</span></span>`, '> x<sub>max</sub> = c V (AH a disparu) ; x<sub>f</sub> = [H<sub>3</sub>O<sup>+</sup>]<sub>éq</sub> × V',
         `τ<sub>f</sub> = <span class="som-fr"><span>${H3O}<sub>éq</sub> × V</span><span>c × V</span></span> = <span class="som-fr"><span>1,48 × 10<sup>${M}3</sup></span><span>1,6 × 10<sup>${M}2</sup></span></span>`, '= <span class="c">0,093</span>', '> τ<sub>f</sub> < 1 : ce n\'est pas une réaction totale, AH est un acide faible']),
         { tol: undefined, rel: .03, affiche: '0,093', diag: v => (TAB.proche(v, c12 / h12, .03) ? 'C\'est l\'inverse : τ = x<sub>f</sub> / x<sub>max</sub>.' : null) }),
-      ch('Que peut-on en conclure pour l\'acide AH ?', [['fa', 'τ<sub>f</sub> < 1 : réaction non totale, AH est un acide faible'], ['f', 'AH est un acide fort']], 'fa', '<p>τ<sub>f</sub> < 1 : ce n\'est pas une réaction totale, AH est donc un acide faible.</p>', { melanger: false }),
+      ch('Que peut-on en conclure pour l\'acide AH ?', [['fa', 'τ<sub>f</sub> < 1 : réaction non totale, AH est un acide faible'], ['f', 'AH est un acide fort']], 'fa', '<p>τ<sub>f</sub> < 1 : ce n\'est pas une réaction totale, AH est donc un acide faible.</p>'),
       sc(`f. Calcule la constante d'acidité ${KA} du couple AH / A<sup>${M}</sup>.`, `${KA} =`, h12 * h12 / (c12 - h12), '', 2,
         demo([`${KA} = <span class="som-fr"><span>[A<sup>${M}</sup>] × ${H3O}</span><span>[AH]</span></span> = <span class="som-fr"><span>(1,48 × 10<sup>${M}3</sup>)<sup>2</sup></span><span>1,45 × 10<sup>${M}2</sup></span></span>`, `= <span class="c">1,5 × 10<sup>${M}4</sup></span>`]),
         { diag: v => (TAB.proche(v, h12 * h12 / c12, .02) ? 'Au dénominateur : [AH] = 1,45 × 10<sup>−2</sup>, pas c.' : null) }),
       ch('Que penser de la précision de cette détermination ?', [['ok', 'elle dépend de la précision de la mesure du pH (les pH-mètres sont souvent peu précis) et de celle de la concentration c'], ['p', 'elle est parfaite : le calcul est exact']], 'ok',
-        '<p>La précision dépend de celle de la mesure du pH (les pH-mètres sont souvent peu précis) et de celle de la concentration c.</p>', { melanger: false }),
+        '<p>La précision dépend de celle de la mesure du pH (les pH-mètres sont souvent peu précis) et de celle de la concentration c.</p>'),
     ] });
 
   /* ============================================================
@@ -210,7 +210,7 @@
       ch('2. Quelle est la forme prédominante dans la solution ?', [['a', 'CH<sub>3</sub>COOH'], ['b', `CH<sub>3</sub>COO<sup>${M}</sup>`]], 'a', `<p>À pH = 3,2, CH<sub>3</sub>COOH prédomine (pH < ${PKA}).</p>`, { colonne: false }),
       ch(`3. Faut-il ajouter un acide ou une base pour que le pH prenne la valeur du ${PKA} ?`, [['b', 'une base'], ['a', 'un acide']], 'b', '<p>Il faut ajouter une base pour faire remonter le pH de 3,2 à 4,8.</p>', { colonne: false }),
       ch('4. Quelle est alors la forme majoritaire ?', [['e', `aucune : [CH<sub>3</sub>COOH] = [CH<sub>3</sub>COO<sup>${M}</sup>]`], ['a', 'CH<sub>3</sub>COOH'], ['b', `CH<sub>3</sub>COO<sup>${M}</sup>`]], 'e',
-        `<p>Si pH = ${PKA}, il n'y a pas de forme majoritaire : [CH<sub>3</sub>COOH] = [CH<sub>3</sub>COO<sup>${M}</sup>].</p>`, { melanger: false }),
+        `<p>Si pH = ${PKA}, il n'y a pas de forme majoritaire : [CH<sub>3</sub>COOH] = [CH<sub>3</sub>COO<sup>${M}</sup>].</p>`),
     ] });
 
   EX.push({ id: 'E7', groupe: 'diagrammes', titre: 'Exercice 7 : espèce prédominante', desc: 'Acide lactique dans le lait',
@@ -221,15 +221,15 @@
       FAB.partiePredo({ pKa: [3.9], esp: ['CH<sub>3</sub>–CH(OH)–CO<sub>2</sub>H', `CH<sub>3</sub>–CH(OH)–CO<sub>2</sub><sup>${M}</sup>`], q: '2. Complète le diagramme de prédominance de ce couple.',
         solution: FAB.predo({ pKa: [3.9], esp: ['CH<sub>3</sub>–CH(OH)–CO<sub>2</sub>H', `CH<sub>3</sub>–CH(OH)–CO<sub>2</sub><sup>${M}</sup>`], marques: [6.5] }) }),
       ch('3. Le pH du lait frais est voisin de 6,5. Sous quelle forme l\'acide lactique y est-il majoritairement présent ?', [['b', `sous sa forme basique CH<sub>3</sub>–CH(OH)–CO<sub>2</sub><sup>${M}</sup>`], ['a', 'sous sa forme acide CH<sub>3</sub>–CH(OH)–CO<sub>2</sub>H']], 'b',
-        `<p>Pour pH = 6,5 (> 3,9), l'acide lactique est majoritairement présent sous sa forme basique CH<sub>3</sub>–CH(OH)–CO<sub>2</sub><sup>${M}</sup>.</p>`, { melanger: false }),
+        `<p>Pour pH = 6,5 (> 3,9), l'acide lactique est majoritairement présent sous sa forme basique CH<sub>3</sub>–CH(OH)–CO<sub>2</sub><sup>${M}</sup>.</p>`),
     ] });
 
   const AL = { pKa: [2.3, 9.7], esp: [CAT, ZW, AN] };
   EX.push({ id: 'E13', groupe: 'diagrammes', titre: 'Exercice 13 : un acide aminé', desc: 'Alanine : zwitterion, couples, diagramme à trois domaines',
     contexte: `<p>L'alanine est un des acides aminés les plus fréquents dans les protéines. À pH = 7, elle existe sous la forme d'un zwitterion dont la formule semi-développée est donnée ci-dessous.</p><div class="fab-figs">${FAB.alanine(1)}</div>`,
     parties: [
-      ch('a. Quel est l\'acide conjugué du zwitterion ?', [['c', CAT], ['a', AN]], 'c', `<div class="fab-figs"><figure>${FAB.alanine(2)}<figcaption>acide conjugué : le groupe COO<sup>−</sup> a capté un H<sup>+</sup></figcaption></figure></div>`, { melanger: false }),
-      ch('Quelle est sa base conjuguée ?', [['a', AN], ['c', CAT]], 'a', `<div class="fab-figs"><figure>${FAB.alanine(0)}<figcaption>base conjuguée : le groupe NH<sub>3</sub><sup>+</sup> a perdu un H<sup>+</sup></figcaption></figure></div>`, { melanger: false }),
+      ch('a. Quel est l\'acide conjugué du zwitterion ?', [['c', CAT], ['a', AN]], 'c', `<div class="fab-figs"><figure>${FAB.alanine(2)}<figcaption>acide conjugué : le groupe COO<sup>−</sup> a capté un H<sup>+</sup></figcaption></figure></div>`),
+      ch('Quelle est sa base conjuguée ?', [['a', AN], ['c', CAT]], 'a', `<div class="fab-figs"><figure>${FAB.alanine(0)}<figcaption>base conjuguée : le groupe NH<sub>3</sub><sup>+</sup> a perdu un H<sup>+</sup></figcaption></figure></div>`),
       ch('b. Comment appelle-t-on une espèce comme le zwitterion, qui appartient à deux couples (acide de l\'un, base de l\'autre) ?', [['amph', 'une espèce amphotère'], ['f', 'un acide fort'], ['s', 'un ion spectateur']], 'amph',
         `<p>Couples : ${CAT} / ${ZW} et ${ZW} / ${AN}. Le zwitterion est une espèce amphotère.</p>`, { colonne: false }),
       ch('c. Les pK<sub>a</sub> valent 2,3 et 9,7. Sachant que les acides carboxyliques R–COOH sont plus forts que les ions carboxylammonium R–NH<sub>3</sub><sup>+</sup>, quelle attribution est juste ?', [
@@ -255,7 +255,7 @@
       nb('Lis le pH de la deuxième limite, où [HIn] = 2,5 × 10<sup>−5</sup> mol·L<sup>−1</sup>.', 'pH =', 6.4, .15, '<p>La zone de virage est comprise entre 6,4 et 8,0.</p>', { calc: false }),
       nb('b. Pour quelle valeur du pH y a-t-il autant d\'espèce acide que d\'espèce basique ?', 'pH =', 7.2, .15, `<p>pH = 7,2 (pH où les courbes se croisent).</p>`, { calc: false }),
       ch(`Déduis-en le ${PKA} du couple du BBT et justifie.`, [['ok', `${PKA} = 7,2 : si [In<sup>${M}</sup>] = [HIn], ${KA} = ${H3O}, donc ${PKA} = pH`], ['n', `${PKA} = 7, car la solution est neutre`]], 'ok',
-        demo([`${KA} = <span class="som-fr"><span>[In<sup>${M}</sup>] × ${H3O}</span><span>[HIn]</span></span>`, `> pour [In<sup>${M}</sup>] = [HIn] :`, `${KA} = ${H3O}`, `⟺ ${M}log ${KA} = ${M}log ${H3O}`, `⟺ ${PKA} = pH = <span class="c">7,2</span>`]), { melanger: false }),
+        demo([`${KA} = <span class="som-fr"><span>[In<sup>${M}</sup>] × ${H3O}</span><span>[HIn]</span></span>`, `> pour [In<sup>${M}</sup>] = [HIn] :`, `${KA} = ${H3O}`, `⟺ ${M}log ${KA} = ${M}log ${H3O}`, `⟺ ${PKA} = pH = <span class="c">7,2</span>`])),
     ] });
 
   // exercice 15 : acide phosphorique, distribution en %, courbes numérotées
@@ -313,7 +313,7 @@
         demo([`pH' = ${M}log ${H3O} = ${M}log(n / V)`, `= ${M}log(1,0 × 10<sup>${M}4</sup> / 200 × 10<sup>${M}3</sup>)`, '= <span class="c">3,30</span>']),
         { diag: v => (Math.abs(v - 4) < .01 ? 'Calcule la concentration : n / V, avec V = 0,200 L.' : null) }),
       ch('Conclusion :', [['ok', 'dans l\'eau (pH 7 avant l\'ajout), le pH varie de 3,7 ; dans la solution tampon de 0,007 : son pH varie effectivement très peu'], ['n', 'les deux pH varient autant']], 'ok',
-        '<p>Avant l\'ajout, l\'eau était neutre (pH = 7) : la variation de pH est de 3,7. Pour la solution tampon, elle est de 0,007 : son pH varie effectivement très peu.</p>', { melanger: false }),
+        '<p>Avant l\'ajout, l\'eau était neutre (pH = 7) : la variation de pH est de 3,7. Pour la solution tampon, elle est de 0,007 : son pH varie effectivement très peu.</p>'),
     ] });
 
   const Ka17 = Math.pow(10, -2.87), C17 = 5.0e-2, h17 = (-Ka17 + Math.sqrt(Ka17 * Ka17 + 4 * Ka17 * C17)) / 2;
@@ -387,14 +387,14 @@
       ch('4. b. D\'après la relation 1, σ<sup>2</sup>/c = −K<sub>a</sub> a c° (σ/c) + K<sub>a</sub> a<sup>2</sup> c°. Quels sont le coefficient directeur et l\'ordonnée à l\'origine de la droite σ<sup>2</sup>/c en fonction de σ/c ?', [
         ['ok', 'coefficient directeur −K<sub>a</sub> a c° ; ordonnée à l\'origine K<sub>a</sub> a<sup>2</sup> c°'], ['inv', 'coefficient directeur K<sub>a</sub> a<sup>2</sup> c° ; ordonnée à l\'origine −K<sub>a</sub> a c°']], 'ok',
         demo([`${KA} = ${xf}<sup>2</sup> / ((c V ${M} ${xf}) c° V)`, `⟺ ${xf}<sup>2</sup> + ${KA} c° V ${xf} ${M} ${KA} c c° V<sup>2</sup> = 0`, `> or ${xf} = σ V / a :`, `σ<sup>2</sup>V<sup>2</sup> / a<sup>2</sup> + ${KA} c° V × σ V / a ${M} ${KA} c c° V<sup>2</sup> = 0`, '> on multiplie par a<sup>2</sup> et on divise par V<sup>2</sup> c :',
-          `σ<sup>2</sup> / c + ${KA} c° σ a / c ${M} ${KA} c° a<sup>2</sup> = 0`, `⟺ σ<sup>2</sup> / c = ${M}${KA} a c° × (σ / c) + ${KA} a<sup>2</sup> c°`]), { melanger: false }),
+          `σ<sup>2</sup> / c + ${KA} c° σ a / c ${M} ${KA} c° a<sup>2</sup> = 0`, `⟺ σ<sup>2</sup> / c = ${M}${KA} a c° × (σ / c) + ${KA} a<sup>2</sup> c°`])),
       sc('Avec la relation 2 (σ<sup>2</sup>/c = −1,52 × 10<sup>−6</sup> × σ/c + 5,81 × 10<sup>−8</sup>), calcule a (3 chiffres significatifs).', 'a =', a18, 'S·m<sup>2</sup>·mol<sup>−1</sup>', 3,
         demo([`① ${M}${KA} a c° = ${M}1,52 × 10<sup>${M}6</sup>`, `② ${KA} a<sup>2</sup> c° = 5,81 × 10<sup>${M}8</sup>`, '> on remplace c° par 1 ; ② / ① :', 'a = <span class="som-fr"><span>5,81 × 10<sup>−8</sup></span><span>1,52 × 10<sup>−6</sup></span></span>', '= <span class="c">3,82 × 10<sup>−2</sup></span>']),
         { rel: .01, diag: v => (TAB.proche(v, 1 / a18, .02) ? 'C\'est l\'inverse : a = (K<sub>a</sub> a<sup>2</sup>) / (K<sub>a</sub> a) = 5,81 × 10<sup>−8</sup> / 1,52 × 10<sup>−6</sup>.' : null) }),
       sc(`Calcule la valeur de ${KA} à 20 °C (3 chiffres significatifs).`, `${KA} =`, Ka18b, '', 3,
         demo([`① ⟹ ${KA} = <span class="som-fr"><span>1,52 × 10<sup>${M}6</sup></span><span>a</span></span>`, `= <span class="c">3,98 × 10<sup>${M}5</sup></span>`, '> valeur à 20 °C']), { rel: .01 }),
       ch('Compare à la valeur donnée à 25 °C.', [['ok', `les deux valeurs sont différentes (6,46 × 10<sup>${M}5</sup> à 25 °C) : la constante d'acidité dépend de la température`], ['e', 'les deux valeurs sont égales']], 'ok',
-        `<p>La valeur de ${KA} à 25 °C est 10<sup>${M}4,19</sup> = 6,46 × 10<sup>${M}5</sup>. Les deux valeurs sont différentes : la constante d'acidité dépend de la température.</p>`, { melanger: false }),
+        `<p>La valeur de ${KA} à 25 °C est 10<sup>${M}4,19</sup> = 6,46 × 10<sup>${M}5</sup>. Les deux valeurs sont différentes : la constante d'acidité dépend de la température.</p>`),
     ] });
 
   FAB.GROUPES_EX = [
