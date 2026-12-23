@@ -48,7 +48,7 @@ const HY = [{ nom: 'E<sub>1</sub>', e: -13.6 }, { nom: 'E<sub>2</sub>', e: -3.40
 // transitions de l'hydrogène proposées : [niveau de départ, niveau d'arrivée]
 const et = n => n.t || fmt(n.e);   // énergie écrite (zéros gardés : −3,40)
 const TRANS = [[2, 1], [3, 1], [1, 0], [3, 2], [0, 1], [1, 2]];
-const lien = '<div class="ph-lien-app"><p>Pour revoir les niveaux d\'énergie et les photons (STI2D).</p><a class="btn-small" href="../../energie-lumiere/modules/module_3b_cours.html">Énergie transportée par la lumière : photons et niveaux d\'énergie</a></div>';
+const lien = '<div class="ph-lien-app"><p>Pour revoir les niveaux d\'énergie et les photons (STI2D).</p><a class="btn-small" href="../../energie-lumiere/modules/module_3b_cours.html" target="_blank" rel="noopener">Énergie transportée par la lumière : photons et niveaux d\'énergie ↗</a></div>';
 function etape1(c_) {
   const carte = c_.carte('1. Niveaux d\'énergie, absorption et émission');
   c_.ajouter(carte, `<div class="cours-bloc">
