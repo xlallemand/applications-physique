@@ -397,7 +397,7 @@
     if (pres(v, Math.sqrt(st.s / st.n), .02)) return 'La racine ne porte que sur n, pas sur toute la fraction.';
     if (pres(v, st.s / Math.sqrt(st.n - 1), .02)) return 'Le n − 1 est déjà dans le calcul de l\'écart-type : ici, divise par √n.';
     for (const k of [.1, .01, .001, 10, 100]) if (pres(v, st.u * k, .03)) return 'La valeur est à une puissance de 10 près : compte bien les zéros après la virgule.';
-    return `u = écart-type ÷ √n, avec n = ${st.n}. Reprends l'écart-type avec au moins 3 chiffres significatifs.`;
+    return `u = écart-type ÷ √n, avec n = ${st.n}. Reprends l'écart-type avec au moins 3 chiffres significatifs.`;
   }
 
   /* ============================================================
@@ -450,7 +450,7 @@
         + bloc('Les résultats s\'affichent bizarrement (réglages)', m.reglages.map(x => `<div class="inc-msg-e"><p><b>${x[0]}</b></p><p>${x[1]}</p></div>`).join('')
           + '<div class="inc-msg-e"><p><b>Degrés ou radians ?</b></p><p>Aucune importance ici : ce réglage ne sert que pour les sinus et cosinus.</p></div>')
         + bloc('Les pièges les plus fréquents', `<ul class="er-liste"><li>L'ancienne série n'a pas été effacée : <b>regarde toujours n</b>.</li><li>Le mauvais écart-type : il faut <b>${m.nomS}</b>, pas ${m.nomSig}. C'est toujours le plus grand des deux.</li>
-          <li>Le séparateur décimal est ${m.sep === ',' ? 'la virgule' : 'le point, pas la virgule'} sur ta calculatrice.</li><li>L'écart-type n'est pas encore l'incertitude-type : il reste à diviser par √n.</li><li>Un écart-type recopié avec un seul chiffre donne une incertitude-type fausse : garde au moins 3 chiffres significatifs pour le calcul.</li></ul>`);
+          <li>Le séparateur décimal est ${m.sep === ',' ? 'la virgule' : 'le point, pas la virgule'} sur ta calculatrice.</li><li>L'écart-type n'est pas encore l'incertitude-type : il reste à diviser par √n.</li><li>Un écart-type recopié avec un seul chiffre donne une incertitude-type fausse : garde au moins 3 chiffres significatifs pour le calcul.</li></ul>`);
       const ch = {};
       ['n', 'moy', 's'].forEach(k => { ch[k] = champ({ signe: false, petit: true, aria: k === 'n' ? 'n affiché' : k === 'moy' ? 'moyenne affichée' : 'écart-type affiché' }); z.querySelector(`[data-c="${k}"]`).appendChild(ch[k].el); });
       const r = z.querySelector('[data-r]');
@@ -462,7 +462,7 @@
         const k = ['n', 'moy', 's'].find(x => !isNaN(v[x]) && !ok[x]);
         const manque = ['n', 'moy', 's'].filter(x => isNaN(v[x])).length;
         r.innerHTML = k ? `<div class="callout-danger er-retour"><p><b class="er-ko">${{ n: 'n', moy: 'La moyenne', s: 'L\'écart-type' }[k]} : voilà le problème.</b> ${diagSerie(ST, k, v[k], m)}</p></div>`
-          : `<div class="callout-success er-retour"><p><b class="er-ok">${manque ? 'Ce que tu as recopié est juste.' : 'Tout est juste.'}</b> ${manque ? 'Vérifie aussi les autres lignes.' : `Il reste à calculer u = ${aff(ST.s, 4, ',')} ÷ √5 = ${ecrireU(ST.u)} g.`}</p></div>`;
+          : `<div class="callout-success er-retour"><p><b class="er-ok">${manque ? 'Ce que tu as recopié est juste.' : 'Tout est juste.'}</b> ${manque ? 'Vérifie aussi les autres lignes.' : `Il reste à calculer u = ${aff(ST.s, 4, ',')} ÷ √5 = ${ecrireU(ST.u)} g.`}</p></div>`;
         r.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       };
       z.querySelector('[data-go]').onclick = go;
@@ -537,10 +537,10 @@
     return [
       p({ type: 'nombre', q: 'Tape la série dans ta calculatrice. Quelle est la moyenne ?', label: `${o.moy || 'x̄'} =`, valeur: st.moy, unite: o.unite, tol: Math.pow(10, -o.dec) * .51, dec: o.dec + 1, diag: v => diagSerie(st, 'moy', v, m()) },
         `<p>${o.moy || 'x̄'} = ${fmt(st.moy, o.dec + 1)} ${o.unite}</p>`),
-      p({ type: 'nombre', q: `Quel est l'écart-type ${SIG} ? (Garde au moins 3 chiffres significatifs.)`, label: `${SIG} =`, valeur: st.s, unite: o.unite, rel: .015, affiche: INC.cs(st.s, 4), diag: v => diagSerie(st, 's', v, m()) },
+      p({ type: 'nombre', q: `Quel est l'écart-type ${SIG} ? (Garde au moins 3 chiffres significatifs.)`, label: `${SIG} =`, valeur: st.s, unite: o.unite, rel: .015, affiche: INC.cs(st.s, 4), diag: v => diagSerie(st, 's', v, m()) },
         `<p>${SIG} = ${INC.cs(st.s, 4)} ${o.unite}</p>`),
       p({ type: 'nombre', q: `Calcule l'incertitude-type u(${o.nom || 'x'}).`, label: `u(${o.nom || 'x'}) =`, valeur: st.u, unite: o.unite, tol: Math.pow(10, -INC.decimales(st.u)) * .51 + st.u * .01, affiche: ecrireU(st.u), diag: v => diagSerie(st, 'u', v, m()) },
-        demo([`u(${o.nom || 'x'}) = ${fr(SIG, rac('n'))}`, `= ${fr(INC.cs(st.s, 4), rac(st.n))}`, `= ${INC.cs(st.u, 4)} ${o.unite}`, '> 2 chiffres significatifs :', `u(${o.nom || 'x'}) = ${ecrireU(st.u)} ${o.unite}`])),
+        demo([`u(${o.nom || 'x'}) = ${fr(SIG, rac('n'))}`, `= ${fr(INC.cs(st.s, 4), rac(st.n))}`, `= ${INC.cs(st.u, 4)} ${o.unite}`, '> 2 chiffres significatifs :', `u(${o.nom || 'x'}) = ${ecrireU(st.u)} ${o.unite}`])),
     ];
   }
 

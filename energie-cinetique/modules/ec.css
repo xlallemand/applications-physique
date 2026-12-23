@@ -633,3 +633,8 @@ sub, sup { font-size: .7em; line-height: 0; }
   .eqe-egal { font-size: 1.3rem; margin: 0 4px; }
   .eqe-inverser { width: 38px; height: 38px; font-size: 1.1rem; margin-left: 4px; }
 }
+
+/* ---------- exercice repris en route : questions déjà faites, repliées ---------- */
+.ph-faites { background: var(--paper); border-radius: 14px; padding: 10px 14px; margin-bottom: 14px; }
+.ph-faites summary { cursor: pointer; font-weight: 700; color: var(--ink-2); min-height: 28px; }
+.ph-faites[open] summary { margin-bottom: 8px; }

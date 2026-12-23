@@ -2,6 +2,7 @@
    Moteur des séries d'exercices — application « Spectres et étoiles »
 
    EX.serie(options)     série de questions notée sur 20 (intro, questions, score)
+   EX.partie(q, indice)  question d'une série reprise dans un « À toi » de cours
    EX.menu(cle)          bandeau et menu communs aux modules
    EX.astre(T)           étoile dessinée sur fond de ciel
 
@@ -316,7 +317,7 @@
       const rg = g.getBoundingClientRect(), r0 = etoile.z.getBoundingClientRect();
       if (!rg.width) return;
       regle.style.left = (r0.left - rg.left + etoile.s.x(lambda)) + 'px';
-      poignee.textContent = `λ = ${Math.round(lambda)} nm`;
+      poignee.textContent = `λ = ${Math.round(lambda)} nm`;
       svg.innerHTML = '';
       if (!avecProjection) return;
       cases.filter(L => L.cb.checked).forEach(L => {
@@ -376,9 +377,24 @@
 
   const TYPES = { choix: tChoix, ordre: tOrdre, comparateur: tComparateur, profil: tProfil, elements: tElements };
 
+  /* Question d'une série reprise dans un « À toi » de cours (assets/cours.js) :
+     même outil, sans points ni aides ; « indice » : texte affiché après une erreur
+     (chaîne, ou objet { réponse choisie: texte } pour un choix). */
+  function partie(q, indice) {
+    const texte = id => (indice && typeof indice === 'object' ? indice[id] : indice) || '';
+    const copie = Object.assign({}, q, q.type === 'choix' ? { indice: texte } : {});
+    return {
+      type: 'perso', q: q.consigne, solution: `<p>${q.explication}</p>`,
+      monter(zone, api) {
+        const ctx = TYPES[q.type](zone, copie, { fini: api.fini, repondre(ok, h) { if (ok) api.reussi(); else api.erreur(h || texte()); } });
+        return { montrer: ctx.solution };
+      },
+    };
+  }
+
   /* ============================================================
      SÉRIE DE QUESTIONS
-     opts = { app, badge, titre, intro, questions: () => [q], suite: { href, label } }
+     opts = { app, badge, titre, intro, questions: () => [q], revoir: href du cours, suite: { href, label } }
      q = { type, theme, consigne, explication, aides: [{ id, titre, html, apres?(div), action?(ctx) }], … }
      ============================================================ */
   function serie(opts) {
@@ -494,9 +510,10 @@
         : pct >= 50 ? 'Pas mal ! Recommence : les questions changent à chaque fois.' : 'Continue à t\'entraîner : lis bien les aides et les corrections.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${virgule(note)} / 20</div><p class="er-score-pct">${max === 20 ? '' : `${virgule(score)} points sur ${max} · `}${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${virgule(note)} / 20</div><p class="er-score-pct">${max === 20 ? '' : `${virgule(score)} points sur ${max} · `}${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 0 ? 'ko' : 'moyen'}">Q${r.n}<b>${virgule(r.p)}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
+        ${opts.revoir ? `<a class="btn-secondary" style="text-decoration:none" href="${opts.revoir}">Revoir le cours</a>` : ''}
         ${opts.suite ? `<a class="btn-primary" style="text-decoration:none" href="${opts.suite.href}">${opts.suite.label}</a>` : ''}</div></div>`;
       app.querySelector('[data-a="re"]').onclick = demarrer;
       window.scrollTo(0, 0);
@@ -520,14 +537,14 @@
   }
 
   /* ---------- Plan de l'application et navigation (voir assets/sommaire.js) ---------- */
-  // pas de cours dans cette application : une série de questions par module, donc pas de fiche
+  // modules 1 à 3 : cours, série de questions, fiche ; module 4 : série bilan
   const PLAN = [
-    { n: 1, titre: 'Les types de spectres', desc: 'Émission ou absorption, continu ou de raies, et la source qui les produit',
-      parties: [{ nom: 'Les types de spectres', questions: 'module_1' }] },
-    { n: 2, titre: 'Température d\'un corps chauffé', desc: 'Classer des spectres selon la température, couleur des étoiles',
-      parties: [{ nom: 'Température', questions: 'module_2' }] },
-    { n: 3, titre: 'Composition d\'une étoile', desc: 'Identifier les éléments chimiques grâce aux raies noires du spectre',
-      parties: [{ nom: 'Composition', questions: 'module_3' }] },
+    { n: 1, titre: 'Les types de spectres', desc: 'Émission ou absorption, continu ou de raies, et la source qui les produit', fiche: 'fiche_1',
+      parties: [{ nom: 'Les types de spectres', cours: 'module_1_cours', questions: 'module_1' }] },
+    { n: 2, titre: 'Température d\'un corps chauffé', desc: 'Classer des spectres selon la température, couleur des étoiles', fiche: 'fiche_2',
+      parties: [{ nom: 'Température', cours: 'module_2_cours', questions: 'module_2' }] },
+    { n: 3, titre: 'Composition d\'une étoile', desc: 'Identifier les éléments chimiques grâce aux raies noires du spectre', fiche: 'fiche_3',
+      parties: [{ nom: 'Composition', cours: 'module_3_cours', questions: 'module_3' }] },
     { n: 4, titre: 'Bilan : mission astronome', desc: 'Type de spectre, température et composition de trois étoiles',
       parties: [{ nom: 'Mission astronome', questions: 'module_4' }] },
   ];
@@ -535,5 +552,5 @@
   const menu = cle => window.SOM.menu(cle);
   const accueil = zone => window.SOM.accueil(zone);
 
-  window.EX = { serie, menu, accueil, PLAN, astre, ligne, milliers };
+  window.EX = { serie, partie, menu, accueil, PLAN, astre, ligne, milliers };
 })();

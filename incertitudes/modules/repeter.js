@@ -2,7 +2,7 @@
    Simulateur « Répéter une mesure » (2de et 1re spécialité), sur un écran (cadre INC.cadre, sim.js).
    Chaque mesure est tirée au hasard (loi normale) ; l'histogramme se construit, la moyenne, l'écart-type et
    l'incertitude-type u = écart-type / √n sont recalculés ; sous l'axe, la moyenne et sa barre de 2 u de chaque côté.
-   Les 95 % concernent les MOYENNES : si on refaisait toute la série, pas chaque mesure de l'histogramme.
+   Les 95 % concernent les MOYENNES : si on refaisait toute la série, pas chaque mesure de l'histogramme.
    Onglets : Défis (pendule, six défis) ; Libre (grandeur au choix).
    INC.simRepeter(zone, o)   o = { badge }
    ============================================================ */
@@ -16,7 +16,7 @@
     { id: 'volume', nom: 'Volume prélevé', gr: 'V', moy: 'V̄', unite: 'mL', ref: 50, min: 44, max: 56, cl: .4, dec: 1, dx: 2, dm: 0, biais: 1.4, nb: 'Lecture toujours au-dessus du trait',
       prot: [{ nom: 'Bécher', s: 1.9 }, { nom: 'Éprouvette graduée', s: .6 }, { nom: 'Pipette jaugée', s: .15 }] },
     { id: 'son', nom: 'Vitesse du son', gr: 'v', moy: 'v̄', unite: 'm·s<sup>−1</sup>', ref: 340, min: 300, max: 380, cl: 2.5, dec: 0, dx: 10, dm: 0, biais: 14, nb: 'Distance entre les micros mal mesurée',
-      prot: [{ nom: 'Micros distants de 0,50 m', s: 11 }, { nom: 'Micros distants de 1,50 m', s: 3.8 }] },
+      prot: [{ nom: 'Micros distants de 0,50 m', s: 11 }, { nom: 'Micros distants de 1,50 m', s: 3.8 }] },
   ];
   // défis : depart (réglages), but, ok(e, st), fin (ce qu'il faut retenir)
   const DEFIS = [
@@ -103,7 +103,7 @@
           // l'étiquette se place du côté où elle ne croise pas la ligne de référence
           droite = W - b > lt + 8 && !(xr > b && xr < b + lt), libre = a > lt + 8 && !(xr < a && xr > a - lt), gauche = droite ? false : libre || m > W * .5;
         c += `<rect x="${f1(a)}" y="${f1(y - 9)}" width="${f1(b - a)}" height="18" fill="${COUL.bande}" fill-opacity=".7"/><path d="M${f1(a)},${f1(y - 9)} v18 M${f1(b)},${f1(y - 9)} v18 M${f1(a)},${f1(y)} H${f1(b)}" stroke="${COUL.x}" stroke-width="2.2" fill="none"/><circle cx="${f1(m)}" cy="${f1(y)}" r="${b - a < 14 ? 3 : 4.5}" fill="${COUL.x}"/>`
-          + halo(gauche ? a - 8 : b + 8, y + 4, svgTxt(`moyenne et 2 u(${S.gr})`, 12), { t: 12, g: 800, c: COUL.xTexte, a: gauche ? 'end' : 'start' });
+          + halo(gauche ? a - 8 : b + 8, y + 4, svgTxt(`moyenne et 2 u(${S.gr})`, 12), { t: 12, g: 800, c: COUL.xTexte, a: gauche ? 'end' : 'start' });
       }
       C.fig.innerHTML = `<svg viewBox="0 0 ${f1(W)} ${f1(H)}" role="img" aria-label="Histogramme de ${e.n} mesures">${c}</svg>`;
       const u = S.unite, D = S.dec + 1;

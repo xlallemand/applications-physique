@@ -40,7 +40,7 @@ def main():
         log = subprocess.run(['git', 'log', '--reverse', '--format=%h %s', s['depart'] + '..HEAD'], cwd=RACINE, capture_output=True, text=True, check=True).stdout
     for x in d['props']:
         n = x['id'].split('-')[1]
-        x['commit'] = ' '.join(re.findall(r'(?m)^(\w+) .*\(' + re.escape(x['id']) + r'\)$', log))
+        x['commit'] = ' '.join(re.findall(r'(?m)^(\w+) .*\([^()]*\b' + re.escape(x['id']) + r'\b[^()]*\)$', log))
         for c, suite in (('avant', ''), ('apres', '-apres')):
             image = f'captures/{n}{suite}.jpg'
             x[c] = image if os.path.exists(os.path.join(AUDIT, a.dossier, image)) else ''

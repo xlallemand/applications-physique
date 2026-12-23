@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "periode-frequence",
  "titre": "Audit : période et fréquence d'un signal",
  "date": "23/12/2026, branche TSpe",
- "resume": "<p>Très bonne application : progression claire du motif à l'oscilloscope, simulateur fidèle, erreurs bien expliquées. Peu de corrections : des situations impossibles dans la série, un vocabulaire trompeur sur les curseurs, et beaucoup d'espaces insécables.</p><p><b>5 propositions</b> (PF-01 à PF-05). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>5 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>L'accueil affiche maintenant une fiche pour le module 1. La série garde quatre mesures complètes et compte six questions courtes.</p>",
  "verifie": [
   "Code des quatre types de questions relu : périodes, conversions, fréquences et messages d'erreur justes.",
   "Série jouée 3 fois avec les réponses affichées : aucune incohérence.",
@@ -22,9 +22,12 @@ window.AUDIT = {
    "prop": "Réserver les périodes hors du domaine de l'instrument au générateur (GBF).",
    "ou": "modules/series.js (axeGradue)",
    "page": "modules/module_4_questions.html",
-   "commit": "",
+   "commit": "d90077a",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Chaque instrument n'est tiré que pour une période qu'il peut produire. En dehors, le signal vient d'un générateur (GBF). 800 tirages : diapason de 1,5 à 4,2 ms, clarinette et trompette de 1,5 à 6 ms."
   },
   {
    "id": "PF-02",
@@ -36,9 +39,12 @@ window.AUDIT = {
    "prop": "« Type : X (deux traits verticaux, pour mesurer une durée sur l'axe horizontal) », et l'inverse pour Y.",
    "ou": "modules/module_3b_curseurs.html, fiche_3.html, simulation.js",
    "page": "modules/module_3b_curseurs.html",
-   "commit": "",
-   "avant": "",
-   "apres": ""
+   "commit": "d90077a",
+   "avant": "captures/02.jpg",
+   "apres": "captures/02-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "« Type : X (deux traits verticaux, pour mesurer une durée sur l'axe horizontal) » dans la consigne, la fiche et la bulle ; l'inverse pour Y."
   },
   {
    "id": "PF-03",
@@ -50,9 +56,12 @@ window.AUDIT = {
    "prop": "Garder quatre mesures complètes ; les autres questions portent sur une seule étape : reconnaître un signal périodique, trouver l'erreur dans un motif, choisir la bonne base de temps, comparer deux fréquences.",
    "ou": "modules/series.js (questionsSerie)",
    "page": "modules/module_4_questions.html",
-   "commit": "",
+   "commit": "d90077a",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Quatre mesures complètes : deux axes gradués, un signal à l'échelle, un oscilloscope. Six questions courtes : trouver le signal non périodique, juger un motif surligné, choisir la base de temps, comparer deux fréquences sur deux écrans, calculer f, calculer T. Chaque choix faux a son explication."
   },
   {
    "id": "PF-04",
@@ -64,9 +73,12 @@ window.AUDIT = {
    "prop": "Une fiche courte avec un signal périodique, un signal non périodique et un motif surligné.",
    "ou": "modules/ (fiche_1.html), pf.js (PLAN)",
    "page": "modules/module_1_manip.html",
-   "commit": "",
+   "commit": "d90077a",
    "avant": "",
-   "apres": ""
+   "apres": "captures/04-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Fiche d'une page : signal périodique et non périodique, motif surligné avec T, et les deux erreurs classiques (morceau trop court, deux motifs)."
   },
   {
    "id": "PF-05",
@@ -78,9 +90,13 @@ window.AUDIT = {
    "prop": "Passer l'outil typographique et coller la bulle au mot qui précède.",
    "ou": "modules/*.html, *.js",
    "page": "modules/module_2_manip.html",
-   "commit": "",
+   "commit": "d90077a",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Espaces insécables ajoutées. La bulle ⓘ reste collée au mot qui précède et à la ponctuation qui suit."
   }
- ]
+ ],
+ "phase": "resultat"
 };

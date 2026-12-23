@@ -37,9 +37,9 @@
   // la ligne donnée est fausse
   function diagLigne(Z, l) {
     const p = CP.position(Z), v = CP.valenceCase(Z), d = derniere(Z);
-    if (l === v && l !== p.ligne) return `La ligne donne la couche externe (n = ${p.ligne}), pas le nombre d'électrons de valence.`;
-    if (l === p.ligne - 1) return `La dernière couche qui a des électrons est n = ${p.ligne} (${d[0]}<sup>${d[1]}</sup>) : ligne ${p.ligne}.`;
-    return `Le numéro de la ligne est celui de la couche externe : ici la dernière couche qui a des électrons est n = ${p.ligne} (${d[0]}<sup>${d[1]}</sup>).`;
+    if (l === v && l !== p.ligne) return `La ligne donne la couche externe (n = ${p.ligne}), pas le nombre d'électrons de valence.`;
+    if (l === p.ligne - 1) return `La dernière couche qui a des électrons est n = ${p.ligne} (${d[0]}<sup>${d[1]}</sup>) : ligne ${p.ligne}.`;
+    return `Le numéro de la ligne est celui de la couche externe : ici la dernière couche qui a des électrons est n = ${p.ligne} (${d[0]}<sup>${d[1]}</sup>).`;
   }
   // la colonne donnée est fausse (lignes justes)
   function diagColonne(Z, col) {
@@ -47,16 +47,16 @@
     if (v >= 3 && col === v) return `Avec ${v} électrons de valence, l'élément est dans la colonne ${v + 10} : le tableau saute les 10 colonnes cachées.`;
     const vCol = col <= 2 ? col : col - 10;
     if (ext.length > 1 && vCol === d[1]) {
-      return `Les électrons de valence sont ceux de toute la couche n = ${p.ligne} : ${ext.map(t => `${t[0]}<sup>${t[1]}</sup>`).join(' et ')}, soit ${ext.map(t => t[1]).join(' + ')} = ${v} → colonne ${p.col}.`;
+      return `Les électrons de valence sont ceux de toute la couche n = ${p.ligne} : ${ext.map(t => `${t[0]}<sup>${t[1]}</sup>`).join(' et ')}, soit ${ext.map(t => t[1]).join(' + ')} = ${v} → colonne ${p.col}.`;
     }
     if (col === p.ligne && p.ligne !== p.col) return `La colonne donne le nombre d'électrons de valence (${v}), pas la couche externe.`;
-    return `Compte les électrons de la couche n = ${p.ligne} : ${v}. ${v <= 2 ? `${v} électron${v > 1 ? 's' : ''} de valence → colonne ${v}.` : `${v} électrons de valence → colonne ${v + 10} (${v}<sup>e</sup> case de la ligne).`}`;
+    return `Compte les électrons de la couche n = ${p.ligne} : ${v}. ${v <= 2 ? `${v} électron${v > 1 ? 's' : ''} de valence → colonne ${v}.` : `${v} électrons de valence → colonne ${v + 10} (${v}<sup>e</sup> case de la ligne).`}`;
   }
   // nombre d'électrons de valence faux
   function diagValence(Z, rep) {
     const p = CP.position(Z), v = CP.valenceCase(Z), ext = extHTML(Z), d = derniere(Z);
-    if (rep === p.ligne && rep !== v) return `La ligne ${p.ligne} donne la couche externe (n = ${p.ligne}), pas le nombre d'électrons de valence. Lis la colonne.`;
-    if (ext.length > 1 && rep === d[1]) return `${d[0]}<sup>${d[1]}</sup> seulement ? Les électrons de valence sont ceux de toute la couche externe : ${ext.map(t => `${t[0]}<sup>${t[1]}</sup>`).join(' ')}, soit ${ext.map(t => t[1]).join(' + ')} = ${v}.`;
+    if (rep === p.ligne && rep !== v) return `La ligne ${p.ligne} donne la couche externe (n = ${p.ligne}), pas le nombre d'électrons de valence. Lis la colonne.`;
+    if (ext.length > 1 && rep === d[1]) return `${d[0]}<sup>${d[1]}</sup> seulement ? Les électrons de valence sont ceux de toute la couche externe : ${ext.map(t => `${t[0]}<sup>${t[1]}</sup>`).join(' ')}, soit ${ext.map(t => t[1]).join(' + ')} = ${v}.`;
     if (rep === p.col) return `Colonne ${p.col} : on retire les 10 colonnes cachées.`;
     return `Lis la colonne : colonnes 1 et 2 → 1 et 2 électrons de valence ; colonnes 13 à 18 → 3 à 8 (on retire les 10 colonnes cachées).`;
   }
@@ -70,7 +70,7 @@
   }
 
   function manipLiens(zone) {
-    const st = { n: 0, faites: SITUATIONS.map(() => false), marque: false };
+    const st = { n: 0, faites: CP.lireFaits('situations', SITUATIONS.length), marque: false };      // situations déjà réussies (gardées dans le navigateur)
     let pas = null;          // pas en cours : { type, ... }
 
     const c = CP.cadre(zone, {
@@ -134,7 +134,7 @@
         b.classList.toggle('cp-fait', st.faites[k]);
         b.setAttribute('aria-label', `Situation ${k + 1}${st.faites[k] ? ', réussie' : ''}`);
       });
-      $('num').innerHTML = `Situation ${i + 1} / ${SITUATIONS.length} · <b>${TITRES[s.type]}</b>`;
+      $('num').innerHTML = `Situation ${i + 1} / ${SITUATIONS.length} · <b>${TITRES[s.type]}</b>`;
       $('acquis').innerHTML = '';
       retour('');
       $('aide').hidden = true;
@@ -145,6 +145,7 @@
     }
     function finSituation(vue, explication) {
       st.faites[st.n] = true;
+      CP.garderFaits('situations', st.faites);
       const b = zone.querySelector(`[data-sit="${st.n}"]`);
       b.classList.add('cp-fait');
       b.setAttribute('aria-label', `Situation ${st.n + 1}, réussie`);
@@ -177,7 +178,7 @@
         if (z === Z) {
           T.ecrire(Z, `<b class="cp-sym">${e.sym}</b><span class="cp-val">${CP.valHTML(Z)}</span>`);
           T.choisir(Z);
-          reussi(`${e.sym} : ligne ${p.ligne}, colonne ${p.col}`, `Couche externe n = ${p.ligne} → <b>ligne ${p.ligne}</b> ; ${pl(CP.valenceCase(Z), 'électron')} de valence → <b>colonne ${p.col}</b> : c'est ${le(Z)}, <b>${e.sym}</b>.`);
+          reussi(`${e.sym} : ligne ${p.ligne}, colonne ${p.col}`, `Couche externe n = ${p.ligne} → <b>ligne ${p.ligne}</b> ; ${pl(CP.valenceCase(Z), 'électron')} de valence → <b>colonne ${p.col}</b> : c'est ${le(Z)}, <b>${e.sym}</b>.`);
           return;
         }
         erreur(q.ligne !== p.ligne ? diagLigne(Z, q.ligne) : diagColonne(Z, q.col));
@@ -217,17 +218,17 @@
         const r = ATOME.verifierConfig(s, Z, { texteTotal: () => null });
         if (r.code && r.code !== 'total') { if (r.code === 'vide') { retour(r.diag, 'info'); return; } erreur(r.diag); return; }
         const n = ATOME.derniereCouche(s), val = ATOME.valence(s);
-        if (n !== p.ligne) { erreur(`La case est dans la ligne ${p.ligne} : la couche externe est n = ${p.ligne}. Ta configuration finit par la couche n = ${n}.`); return; }
-        if (val !== v) { erreur(`La case est dans la colonne ${p.col} : ${pl(v, 'électron')} de valence${p.col > 2 ? ` (${p.col} ${MOINS} 10)` : ''}. Ta couche n = ${n} en contient ${val}.`); return; }
+        if (n !== p.ligne) { erreur(`La case est dans la ligne ${p.ligne} : la couche externe est n = ${p.ligne}. Ta configuration finit par la couche n = ${n}.`); return; }
+        if (val !== v) { erreur(`La case est dans la colonne ${p.col} : ${pl(v, 'électron')} de valence${p.col > 2 ? ` (${p.col} ${MOINS} 10)` : ''}. Ta couche n = ${n} en contient ${val}.`); return; }
         if (r.code) { erreur(r.diag); return; }
         comp.bloquer(true);
         $('ok').disabled = true;
-        reussi(`Configuration : ${ATOME.configHTML(Z)}`, `Ligne ${p.ligne} → couche externe n = ${p.ligne} ; colonne ${p.col} → ${pl(v, 'électron')} de valence : ${ATOME.configHTML(Z, { entourer: true })}.`);
+        reussi(`Configuration : ${ATOME.configHTML(Z)}`, `Ligne ${p.ligne} → couche externe n = ${p.ligne} ; colonne ${p.col} → ${pl(v, 'électron')} de valence : ${ATOME.configHTML(Z, { entourer: true })}.`);
       }
       $('ok').onclick = valider;
       nouveauPas({
         type: 'config',
-        montrer: () => { comp.fixer(ATOME.config(Z)); comp.bloquer(true); $('ok').disabled = true; reussi(`Configuration : ${ATOME.configHTML(Z)}`, `${ATOME.configHTML(Z, { entourer: true })} : couche externe n = ${p.ligne}, ${pl(v, 'électron')} de valence.`); },
+        montrer: () => { comp.fixer(ATOME.config(Z)); comp.bloquer(true); $('ok').disabled = true; reussi(`Configuration : ${ATOME.configHTML(Z)}`, `${ATOME.configHTML(Z, { entourer: true })} : couche externe n = ${p.ligne}, ${pl(v, 'électron')} de valence.`); },
       });
     }
 
@@ -238,7 +239,7 @@
       const p = CP.position(Z), v = CP.valenceCase(Z), e = ATOME.element(Z);
       $('consigne').innerHTML = `Combien d'électrons de valence a l'élément de la case surlignée (${e.sym}) ?`;
       $('zone').innerHTML = `<div class="cp-nb" role="group" aria-label="Nombre d'électrons de valence">${[1, 2, 3, 4, 5, 6, 7, 8].map(k => `<button type="button" class="btn-secondary" data-k="${k}">${k}</button>`).join('')}</div>`;
-      const expl = `Colonne ${p.col}${p.col > 2 ? ` → ${p.col} ${MOINS} 10` : ''} = <b>${v}</b> électrons de valence (${ATOME.configHTML(Z, { entourer: true })}).`;
+      const expl = `Colonne ${p.col}${p.col > 2 ? ` → ${p.col} ${MOINS} 10` : ''} = <b>${v}</b> électrons de valence (${ATOME.configHTML(Z, { entourer: true })}).`;
       nouveauPas({
         type: 'valence',
         montrer: () => { $('zone').querySelectorAll('[data-k]').forEach(b => { b.disabled = true; if (+b.dataset.k === v) b.classList.add('juste'); }); reussi(`${v} électrons de valence`, expl); },
@@ -335,7 +336,7 @@
       });
     }
 
-    situation(0);
+    situation(Math.max(0, st.faites.indexOf(false)));
     CP.manipEnCours = { st, T, cadre: c, situation, pas: () => pas };          // utile pour vérifier l'application
     return CP.manipEnCours;
   }

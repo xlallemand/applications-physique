@@ -27,9 +27,9 @@ document.getElementById('fiche').innerHTML = `
     <div class="cle"><p>x : grandeur physique</p><p>${XREF} : valeur de référence</p><p>${XEXP} : valeur expérimentale (mesurée)</p><p>u(x) : incertitude-type, estimation de la variabilité de la mesure</p>
       <p>${fr('u(x)', 'x')} : incertitude relative, souvent en %. Plus elle est faible, moins la mesure est dispersée.</p></div></section>
   <section class="er-card" id="loi-normale"><h3 class="cours-titre">Loi normale</h3>${figGauss({ nb: 2 })}
-    <div class="cle"><p>68 % des mesures à moins de u(x) du centre, 95 % à moins de 2 u(x), 99,7 % à moins de 3 u(x).</p></div></section>
+    <div class="cle"><p>68 % des mesures à moins de u(x) du centre, 95 % à moins de 2 u(x), 99,7 % à moins de 3 u(x).</p></div></section>
   <section class="er-card" id="ecriture"><h3 class="cours-titre">Écrire un résultat</h3>
-    <div class="cle"><p>u(x) avec <b>2 chiffres significatifs</b>.</p><p>x avec la <b>même dernière décimale</b> que u(x).</p><p class="inc-res">m = 0,5400 g avec l'incertitude-type u(m) = 0,0028 g</p></div></section>
+    <div class="cle"><p>u(x) avec <b>2 chiffres significatifs</b>.</p><p>x avec la <b>même dernière décimale</b> que u(x).</p><p class="inc-res">m = 0,5400 g avec l'incertitude-type u(m) = 0,0028 g</p></div></section>
   <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_1_cours.html">Revoir le cours</a>
     <a class="btn-primary" style="text-decoration:none" href="module_1_questions.html">Questions du module 1</a></div>`;
 INC.menu('fiche_1');

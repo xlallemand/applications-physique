@@ -1,0 +1,53 @@
+/* ============================================================
+   Séries notées (serie.js) : en-tête, questions, choix de la méthode
+   ============================================================ */
+/* ---------- Série ---------- */
+.pt-tete { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 14px; margin-bottom: 8px; }
+.pt-tete .er-badge { margin-bottom: 0; }
+.pt-tete .er-titre { margin: 0; }
+.ph-tete { padding-top: 14px; padding-bottom: 14px; }
+.ph-tete .er-meta { margin: 0 0 0 auto !important; }
+@media (max-width: 899px) { .ph-tete .er-meta { margin: 0 !important; width: 100%; } }
+.ph-enonce { margin-bottom: 12px; line-height: 1.55; }
+.ph-enonce p + p { margin-top: 6px; }
+.ph-partie + .ph-partie { margin-top: 16px; padding-top: 14px; border-top: 1.5px dashed var(--paper-3); }
+.ph-partie { animation: pt-apparait .35s ease-out; }
+@keyframes pt-apparait { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ph-partie { animation: none; } }
+.ph-partie-num { font-size: .78rem !important; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: 4px !important; }
+.ph-partie-suite { margin-top: 10px; }
+.ph-partie-q { font-weight: 800; font-size: 1.08rem; color: var(--ink); margin-bottom: 10px !important; line-height: 1.45; }
+.ph-partie-aide { margin-top: 10px; }
+.ph-partie-aide .btn-small { color: var(--ink-2); }
+.ph-partie-fig:empty { display: none; }
+.ph-partie-retour:empty { display: none; }
+.ph-partie-retour { margin-top: 10px; }
+.ph-msg { margin-top: 10px !important; font-size: .92rem; color: var(--ink-2); font-weight: 600; }
+.ph-ok { margin-top: 8px !important; color: var(--success-text); font-weight: 800; }
+.ph-bilan { margin-top: 16px; }
+.ph-solution { line-height: 1.6; }
+.ph-question .er-consigne { margin-bottom: 8px !important; }
+.ph-choix { display: flex; flex-wrap: wrap; gap: 8px; }
+.ph-choix-col { flex-direction: column; align-items: stretch; }
+.ph-choix button { min-height: 46px; text-align: left; line-height: 1.4; border-radius: 16px; padding: 10px 18px; }
+.ph-choix button:disabled { cursor: default; opacity: 1; }
+.ph-choix button.juste { box-shadow: inset 0 0 0 2px var(--success); background: var(--success-bg); color: var(--success-text); }
+.ph-choix button.faux { box-shadow: inset 0 0 0 2px var(--danger); background: var(--danger-bg); color: var(--danger-text); }
+
+/* choix de la méthode de calcul */
+.pt-methodes { margin-bottom: 14px; }
+.pt-methodes-b { display: flex; flex-wrap: wrap; gap: 8px; }
+.pt-methodes-b button { flex: 1 1 130px; justify-content: center; text-align: center; min-height: 46px; }
+.pt-methodes-b button[aria-pressed="true"] { background: var(--ink); color: var(--sheet); box-shadow: none; }
+.pt-methode-imposee { display: inline-block; background: var(--paper); font-weight: 800; font-size: .85rem; padding: 5px 12px; border-radius: 999px; margin-bottom: 8px; }
+
+/* étiquettes à classer */
+.basket-grid { grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); }
+.pt-tri .basket-card { line-height: 1.4; }
+.pt-tri .pt-graph { max-width: 200px; margin: 0 auto; }
+.pt-tri .pt-palette:has(.pt-graph) { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+@media (max-width: 640px) { .basket-grid { grid-template-columns: minmax(0, 1fr); } .basket-grid:has(.basket:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* étiquettes et cases : mêmes couleurs que le reste du portail */
+.ph-question .pt-graph { max-width: 340px; }
+.ph-question .pt-tableau-val { margin: 10px auto; }

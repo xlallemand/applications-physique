@@ -386,345 +386,388 @@ window.SUIVI = {
    "dossier": "energie-puissance",
    "titre": "Chapitre 1 : Énergie et puissance",
    "groupe": "Terminale STI2D",
-   "etape": "choix",
+   "etape": "a-verifier",
    "prefixe": "PU",
-   "note": "7 propositions"
+   "depart": "929a1ba",
+   "note": "7 modifications"
   },
   {
    "dossier": "piles-accumulateurs",
    "titre": "Chapitre 2 : Piles et accumulateurs",
    "groupe": "Terminale STI2D",
-   "etape": "choix",
+   "etape": "a-verifier",
    "prefixe": "PA",
-   "note": "7 propositions"
+   "depart": "929a1ba",
+   "note": "7 modifications"
   },
   {
    "dossier": "puissance-active",
    "titre": "Chapitre 3 : Puissances active et apparente",
    "groupe": "Terminale STI2D",
-   "etape": "choix",
+   "etape": "a-verifier",
    "prefixe": "PT",
-   "note": "7 propositions"
+   "depart": "929a1ba",
+   "note": "7 modifications"
   },
   {
    "dossier": "transport-electricite",
    "titre": "Chapitre 4 : Transport et distribution de l'électricité",
    "groupe": "Terminale STI2D",
-   "etape": "choix",
+   "etape": "a-verifier",
    "prefixe": "TE",
-   "note": "10 propositions"
+   "depart": "929a1ba",
+   "note": "10 modifications"
   },
   {
    "dossier": "transferts-thermiques",
    "titre": "Chapitre 5 : Flux et transferts thermiques",
    "groupe": "Terminale STI2D",
-   "etape": "choix",
+   "etape": "a-verifier",
    "prefixe": "TR",
-   "note": "8 propositions"
+   "depart": "929a1ba",
+   "note": "8 modifications"
   },
   {
    "dossier": "principe-dynamique",
    "titre": "Chapitre 6 : Principe fondamental de la dynamique",
    "groupe": "Terminale STI2D",
-   "etape": "choix",
+   "etape": "a-verifier",
    "prefixe": "PD",
-   "note": "8 propositions"
+   "depart": "929a1ba",
+   "note": "8 modifications"
   },
   {
    "dossier": "energie-cinetique",
    "titre": "Chapitre 7 : Théorème de l'énergie cinétique",
    "groupe": "Terminale STI2D",
-   "etape": "choix",
+   "etape": "a-verifier",
    "prefixe": "EC",
-   "note": "9 propositions"
+   "depart": "929a1ba",
+   "note": "9 modifications"
   },
   {
    "dossier": "mouvements-rotation",
    "titre": "Chapitre 8 : Mouvements de rotation",
    "groupe": "Terminale STI2D",
-   "etape": "choix",
+   "etape": "a-verifier",
    "prefixe": "MR",
-   "note": "8 propositions"
+   "depart": "929a1ba",
+   "note": "7 modifications"
   },
   {
    "dossier": "statique-fluides",
    "titre": "Chapitre 9 : Statique des fluides",
    "groupe": "Terminale STI2D",
-   "etape": "choix",
+   "etape": "a-verifier",
    "prefixe": "FL",
-   "note": "7 propositions"
+   "depart": "929a1ba",
+   "note": "7 modifications"
   },
   {
    "dossier": "energie-lumiere",
    "titre": "Chapitre 10 : Énergie transportée par la lumière",
    "groupe": "Terminale STI2D",
-   "etape": "choix",
+   "etape": "a-verifier",
    "prefixe": "LU",
-   "note": "9 propositions"
+   "depart": "929a1ba",
+   "note": "9 modifications"
   },
   {
    "dossier": "changements-etat",
    "titre": "Chapitre 11 : Changements d'état et transferts thermiques",
    "groupe": "Terminale STI2D",
-   "etape": "choix",
+   "etape": "a-verifier",
    "prefixe": "CE",
-   "note": "10 propositions"
+   "depart": "929a1ba",
+   "note": "10 modifications"
   },
   {
    "dossier": "radioactivite",
    "titre": "Chapitre 12 : Radioactivité",
    "groupe": "Terminale STI2D",
-   "etape": "choix",
+   "etape": "a-verifier",
    "prefixe": "RA",
-   "note": "9 propositions"
+   "depart": "929a1ba",
+   "note": "8 modifications"
   },
   {
    "dossier": "energie-nucleaire",
    "titre": "Chapitre 13 : Énergie nucléaire",
    "groupe": "Terminale STI2D",
-   "etape": "choix",
+   "etape": "a-verifier",
    "prefixe": "NU",
-   "note": "7 propositions"
+   "depart": "929a1ba",
+   "note": "7 modifications"
   },
   {
    "dossier": "rappels-1ere-sti2d",
    "titre": "Rappels de 1ère STI2D",
    "groupe": "Terminale STI2D",
-   "etape": "choix",
+   "etape": "a-verifier",
    "prefixe": "RP",
-   "note": "5 propositions"
+   "depart": "929a1ba",
+   "note": "5 modifications"
   },
   {
    "dossier": "combustions",
    "titre": "Chapitre 14 : Combustions",
    "groupe": "Terminale STI2D",
-   "etape": "choix",
+   "etape": "a-verifier",
    "prefixe": "CO",
-   "note": "8 propositions"
+   "depart": "929a1ba",
+   "note": "8 modifications"
   },
   {
    "dossier": "oxydoreduction-STI2D",
    "titre": "Chapitre 15 : Oxydoréduction (piles et accumulateurs)",
    "groupe": "Terminale STI2D",
-   "etape": "choix",
+   "etape": "a-verifier",
    "prefixe": "OR",
-   "note": "9 propositions"
+   "depart": "929a1ba",
+   "note": "8 modifications"
   },
   {
    "dossier": "acides-bases",
    "titre": "Chapitre 16 : Acides et bases",
    "groupe": "Terminale STI2D",
-   "etape": "choix",
+   "etape": "a-verifier",
    "prefixe": "AC",
-   "note": "8 propositions"
+   "depart": "929a1ba",
+   "note": "7 modifications"
   },
   {
    "dossier": "spectre-signal",
    "titre": "Chapitre 17 : Spectre d'un signal périodique",
    "groupe": "Terminale STI2D",
-   "etape": "choix",
+   "etape": "a-verifier",
    "prefixe": "SS",
-   "note": "7 propositions"
+   "depart": "929a1ba",
+   "note": "6 modifications"
   },
   {
    "dossier": "ondes-sonores",
    "titre": "Chapitre 18 : Ondes sonores",
    "groupe": "Terminale STI2D",
-   "etape": "choix",
+   "etape": "a-verifier",
    "prefixe": "SN",
-   "note": "8 propositions"
+   "depart": "929a1ba",
+   "note": "8 modifications"
   },
   {
    "dossier": "ondes-electromagnetiques",
    "titre": "Chapitre 19 : Ondes électromagnétiques",
    "groupe": "Terminale STI2D",
-   "etape": "choix",
+   "etape": "a-verifier",
    "prefixe": "EM",
-   "note": "11 propositions"
+   "depart": "929a1ba",
+   "note": "11 modifications"
   },
   {
    "dossier": "atome-ions",
    "titre": "Atome et ions",
    "groupe": "Autres applications",
-   "etape": "choix",
+   "etape": "a-verifier",
    "prefixe": "AI",
-   "note": "7 propositions"
+   "depart": "929a1ba",
+   "note": "7 modifications"
   },
   {
    "dossier": "avancement-reaction",
    "titre": "Avancement d'une réaction",
    "groupe": "Autres applications",
-   "etape": "choix",
+   "etape": "a-verifier",
    "prefixe": "AV",
-   "note": "10 propositions"
+   "depart": "929a1ba",
+   "note": "8 modifications"
   },
   {
    "dossier": "calcul-numerique",
    "titre": "Calcul numérique",
    "groupe": "Autres applications",
-   "etape": "choix",
+   "etape": "a-verifier",
    "prefixe": "CN",
-   "note": "9 propositions"
+   "depart": "929a1ba",
+   "note": "8 modifications"
   },
   {
    "dossier": "classification-periodique",
    "titre": "Classification périodique",
    "groupe": "Autres applications",
-   "etape": "choix",
+   "etape": "a-verifier",
    "prefixe": "CL",
-   "note": "6 propositions"
+   "depart": "929a1ba",
+   "note": "6 modifications"
   },
   {
    "dossier": "conversions",
    "titre": "Conversions",
    "groupe": "Autres applications",
-   "etape": "choix",
+   "etape": "a-verifier",
    "prefixe": "CV",
-   "note": "8 propositions"
+   "depart": "929a1ba",
+   "note": "8 modifications"
   },
   {
    "dossier": "dilution",
    "titre": "Dilution d'une solution",
    "groupe": "Autres applications",
-   "etape": "choix",
+   "etape": "a-verifier",
    "prefixe": "DL",
-   "note": "5 propositions"
+   "depart": "929a1ba",
+   "note": "5 modifications"
   },
   {
    "dossier": "equations-college",
    "titre": "Équations du 1er degré",
    "groupe": "Autres applications",
-   "etape": "choix",
+   "etape": "a-verifier",
    "prefixe": "EG",
-   "note": "4 propositions"
+   "depart": "929a1ba",
+   "note": "4 modifications"
   },
   {
    "dossier": "equations-en-physique",
    "titre": "Équations en physique",
    "groupe": "Autres applications",
-   "etape": "choix",
+   "etape": "a-verifier",
    "prefixe": "EQ",
-   "note": "5 propositions"
+   "depart": "929a1ba",
+   "note": "4 modifications"
   },
   {
    "dossier": "equations-physique-mobile",
    "titre": "Équations en physique (smartphone)",
    "groupe": "Autres applications",
-   "etape": "choix",
+   "etape": "a-verifier",
    "prefixe": "EPM",
-   "note": "3 propositions"
+   "depart": "929a1ba",
+   "note": "1 modifications"
   },
   {
    "dossier": "forces-vitesse",
    "titre": "Somme des forces et variation de la vitesse",
    "groupe": "Autres applications",
-   "etape": "choix",
+   "etape": "a-verifier",
    "prefixe": "FV",
-   "note": "4 propositions"
+   "depart": "929a1ba",
+   "note": "4 modifications"
   },
   {
    "dossier": "fractions-college",
    "titre": "Fractions",
    "groupe": "Autres applications",
-   "etape": "choix",
+   "etape": "a-verifier",
    "prefixe": "FR",
-   "note": "4 propositions"
+   "depart": "929a1ba",
+   "note": "4 modifications"
   },
   {
    "dossier": "lecture-graphique",
    "titre": "Lecture graphique",
    "groupe": "Autres applications",
-   "etape": "choix",
+   "etape": "a-verifier",
    "prefixe": "LG",
-   "note": "5 propositions"
+   "depart": "929a1ba",
+   "note": "4 modifications"
   },
   {
    "dossier": "lentilles",
    "titre": "Image par une lentille convergente",
    "groupe": "Autres applications",
-   "etape": "choix",
+   "etape": "a-verifier",
    "prefixe": "LC",
-   "note": "4 propositions"
+   "depart": "929a1ba",
+   "note": "4 modifications"
   },
   {
    "dossier": "nomenclature-1re",
    "titre": "Nomenclature (Structure des entités organiques)",
    "groupe": "Autres applications",
-   "etape": "choix",
+   "etape": "a-verifier",
    "prefixe": "NP",
-   "note": "5 propositions"
+   "depart": "929a1ba",
+   "note": "5 modifications"
   },
   {
    "dossier": "periode-frequence",
    "titre": "Période et fréquence d'un signal",
    "groupe": "Autres applications",
-   "etape": "choix",
+   "etape": "a-verifier",
    "prefixe": "PF",
-   "note": "5 propositions"
+   "depart": "929a1ba",
+   "note": "5 modifications"
   },
   {
    "dossier": "proportionnalite",
    "titre": "Proportionnalité",
    "groupe": "Autres applications",
-   "etape": "choix",
+   "etape": "a-verifier",
    "prefixe": "PN",
-   "note": "7 propositions"
+   "depart": "929a1ba",
+   "note": "7 modifications"
   },
   {
    "dossier": "puissances-10",
    "titre": "Puissances de 10",
    "groupe": "Autres applications",
-   "etape": "choix",
+   "etape": "a-verifier",
    "prefixe": "PX",
-   "note": "7 propositions"
+   "depart": "929a1ba",
+   "note": "7 modifications"
   },
   {
    "dossier": "refraction",
    "titre": "Réfraction et loi de Snell-Descartes",
    "groupe": "Autres applications",
-   "etape": "choix",
+   "etape": "a-verifier",
    "prefixe": "RF",
-   "note": "5 propositions"
+   "depart": "929a1ba",
+   "note": "5 modifications"
   },
   {
    "dossier": "spectres-etoiles",
    "titre": "Spectres et étoiles",
    "groupe": "Autres applications",
-   "etape": "choix",
+   "etape": "a-verifier",
    "prefixe": "SE",
-   "note": "6 propositions"
+   "depart": "929a1ba",
+   "note": "6 modifications"
   },
   {
    "dossier": "incertitudes",
    "titre": "Incertitudes de mesure",
    "groupe": "Autres applications",
-   "etape": "choix",
+   "etape": "a-verifier",
    "prefixe": "IN",
-   "note": "3 propositions"
+   "depart": "929a1ba",
+   "note": "3 modifications"
   },
   {
    "dossier": "incertitudes-sti2d",
    "titre": "Incertitudes de mesure (STI2D)",
    "groupe": "Autres applications",
-   "etape": "choix",
+   "etape": "a-verifier",
    "prefixe": "IT",
-   "note": "4 propositions"
+   "depart": "929a1ba",
+   "note": "4 modifications"
   },
   {
    "dossier": "incertitudes-1re",
    "titre": "Incertitudes de mesure (1re spé)",
    "groupe": "Autres applications",
-   "etape": "choix",
+   "etape": "a-verifier",
    "prefixe": "IP",
-   "note": "3 propositions"
+   "depart": "929a1ba",
+   "note": "3 modifications"
   },
   {
    "dossier": "incertitudes-2de",
    "titre": "Incertitudes de mesure (2de)",
    "groupe": "Autres applications",
-   "etape": "choix",
+   "etape": "a-verifier",
    "prefixe": "IS",
-   "note": "2 propositions"
+   "depart": "929a1ba",
+   "note": "2 modifications"
   }
  ],
  "jauge": [

@@ -17,9 +17,9 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 2 · COURS 2 / 2</span>
+    <span class="er-badge">MODULE 2 · COURS 2 / 2</span>
     <h2 class="er-titre">Équations de désintégration</h2>
-    <p class="er-contexte">Dans une équation de désintégration, le nombre de nucléons <b>A</b> et le nombre de charge <b>Z</b> se <b>conservent</b>. Tu vas t'en servir pour compléter une équation, puis trouver l'élément d'après Z. Chaque désintégration s'accompagne d'un <b>rayonnement γ</b>.</p>
+    <p class="er-contexte">Dans une équation de désintégration, le nombre de nucléons <b>A</b> et le nombre de charge <b>Z</b> se <b>conservent</b>. Tu vas t'en servir pour compléter une équation, puis trouver l'élément d'après Z. Une désintégration s'accompagne souvent d'un <b>rayonnement γ</b> (gamma).</p>
   </div>
   <div id="etapes"></div>
 </div>
@@ -44,25 +44,25 @@ function etape1(c) {
   c.ajouter(carte, `<div class="cours-bloc">
       <div class="cle"><p><b class="cle-titre">Lois de conservation.</b> Au cours d'une désintégration, le <b>nombre de nucléons A</b> et le <b>nombre de charge Z</b> se conservent : la somme des A est la même à gauche et à droite de la flèche, la somme des Z aussi.</p></div>
     </div>
-    ${exemple(`<p class="crs-calc rad-lisible">${equation([n(235, 92)], [n(4, 2, 'He'), n(231, 90)])}</p><p>A : 235 = 4 + 231 ; Z : 92 = 2 + 90.</p>
-      <p class="crs-calc rad-lisible">${equation([n(14, 6)], [n(0, -1, 'e'), n(14, 7)])}</p><p>A : 14 = 0 + 14 ; Z : 6 = 7 − 1 (l'électron compte pour −1).</p>`, 'Exemples du cours')}`);
+    ${exemple(`<p class="crs-calc rad-lisible">${equation([n(235, 92)], [n(4, 2, 'He'), n(231, 90)])}</p><p>A : 235 = 4 + 231 ; Z : 92 = 2 + 90.</p>
+      <p class="crs-calc rad-lisible">${equation([n(14, 6)], [n(0, -1, 'e'), n(14, 7)])}</p><p>A : 14 = 0 + 14 ; Z : 6 = 7 − 1 (l'électron compte pour −1).</p>`, 'Exemples du cours')}`);
   c.aToi(carte, [
     { titre: 'Vérifier la conservation', enonce: `<p class="crs-calc rad-lisible">${equation([n(226, 88)], [n(222, 86), n(4, 2, 'He')])}</p>`, parties: [
-      { type: 'nombre', q: 'Somme des A à droite de la flèche ?', label: 'somme des A =', valeur: 226, tol: 0, signe: false,
+      { type: 'nombre', q: 'Somme des A à droite de la flèche ?', label: 'somme des A =', valeur: 226, tol: 0, signe: false,
         diag: v => (v === 218 ? 'On additionne les A : 222 + 4.' : v === 88 ? 'Ça, c\'est la somme des Z. Les A sont les nombres du haut.' : 'Additionne les nombres du haut, à droite : 222 + 4.'),
-        solution: '222 + 4 = 226 : c\'est le A du radium, à gauche. A est conservé.' },
-      { type: 'nombre', q: 'Somme des Z à droite de la flèche ?', label: 'somme des Z =', valeur: 88, tol: 0, signe: false,
+        solution: '222 + 4 = 226 : c\'est le A du radium, à gauche. A est conservé.' },
+      { type: 'nombre', q: 'Somme des Z à droite de la flèche ?', label: 'somme des Z =', valeur: 88, tol: 0, signe: false,
         diag: v => (v === 84 ? 'On additionne les Z : 86 + 2.' : 'Additionne les nombres du bas, à droite : 86 + 2.'),
-        solution: '86 + 2 = 88 : c\'est le Z du radium. Z est conservé.' }] },
+        solution: '86 + 2 = 88 : c\'est le Z du radium. Z est conservé.' }] },
     { enonce: `<p class="crs-calc rad-lisible">${equation([n(15, 8)], [n(0, 1, 'e'), n(15, 7)])}</p>`, parties: [
-      { type: 'nombre', q: 'Somme des Z à droite de la flèche ?', label: 'somme des Z =', valeur: 8, tol: 0,
-        diag: v => (v === 6 ? 'Le positron a Z = +1 : 1 + 7.' : v === 7 ? 'N\'oublie pas le Z du positron, +1.' : 'Additionne les nombres du bas : 1 + 7.'),
-        solution: '1 + 7 = 8 : c\'est le Z de l\'oxygène. Z est conservé.' }] },
+      { type: 'nombre', q: 'Somme des Z à droite de la flèche ?', label: 'somme des Z =', valeur: 8, tol: 0,
+        diag: v => (v === 6 ? 'Le positron a Z = +1 : 1 + 7.' : v === 7 ? 'N\'oublie pas le Z du positron, +1.' : 'Additionne les nombres du bas : 1 + 7.'),
+        solution: '1 + 7 = 8 : c\'est le Z de l\'oxygène. Z est conservé.' }] },
     { titre: 'Une équation juste ?', enonce: `<p class="crs-calc rad-lisible">${equation([n(60, 27)], [n(60, 28), n(0, 1, 'e')])}</p>`, parties: [
       { type: 'choix', q: 'Cette équation est-elle juste ?', melanger: false, colonne: true,
         options: [o('z', 'Non : Z n\'est pas conservé'), o('a', 'Non : A n\'est pas conservé'), o('ok', 'Oui, elle est juste')], bonne: 'z',
-        indices: { a: 'A : 60 = 60 + 0, A est bien conservé. Vérifie Z.', ok: 'Vérifie Z : 28 + 1 = 29, mais 27 à gauche.' },
-        solution: 'A : 60 = 60 + 0, conservé ; Z : 27 ≠ 28 + 1 = 29, pas conservé. Le cobalt 60 émet en fait un électron : Z = 28 − 1 = 27.' }] },
+        indices: { a: 'A : 60 = 60 + 0, A est bien conservé. Vérifie Z.', ok: 'Vérifie Z : 28 + 1 = 29, mais 27 à gauche.' },
+        solution: 'A : 60 = 60 + 0, conservé ; Z : 27 ≠ 28 + 1 = 29, pas conservé. Le cobalt 60 émet en fait un électron : Z = 28 − 1 = 27.' }] },
   ]);
   return carte;
 }
@@ -77,14 +77,14 @@ function etape2(c) {
           <li>On trouve l'élément d'après Z dans la classification périodique (Z fixe l'élément).</li></ol></div>
     </div>
     ${exemple(`<p class="crs-calc rad-lisible">${equation([n(238, 92)], [n('A', 'Z', 'X'), n(4, 2, 'He')])}</p>
-      <p class="crs-calc">A : 238 = A + 4, donc A = 238 − 4 = <span class="c">234</span></p>
-      <p class="crs-calc">Z : 92 = Z + 2, donc Z = 92 − 2 = <span class="c">90</span></p>
-      <p>Dans la classification, Z = 90 est le <b>thorium</b> Th : ${L(nuc(234, 90, 'Th'))}.</p>`)}`);
+      <p class="crs-calc">A : 238 = A + 4, donc A = 238 − 4 = <span class="c">234</span></p>
+      <p class="crs-calc">Z : 92 = Z + 2, donc Z = 92 − 2 = <span class="c">90</span></p>
+      <p>Dans la classification, Z = 90 est le <b>thorium</b> Th : ${L(nuc(234, 90, 'Th'))}.</p>`)}`);
   const trou = (g, d, sol, titre) => ({ titre, parties: [partieEquation({ g, d }, { q: 'Complète A et Z par conservation (Valider), puis trouve le symbole.', solution: sol })] });
   c.aToi(carte, [
-    trou([n(226, 88)], [Object.assign(n(222, 86), { inc: 'AZs' }), n(4, 2, 'He')], `226 − 4 = 222 ; 88 − 2 = 86 : Z = 86, c'est le radon : ${L(nuc(222, 86, 'Rn'))}.`, 'Équation à compléter'),
-    trou([n(131, 53)], [Object.assign(n(131, 54), { inc: 'AZs' }), n(0, -1, 'e')], `A : 131 − 0 = 131 ; Z : 53 = Z − 1, donc Z = 54 : c'est le xénon, ${L(nuc(131, 54, 'Xe'))}.`),
-    trou([n(18, 9)], [n(18, 8), Object.assign(n(0, 1, 'e'), { inc: 'AZs' })], `A : 18 − 18 = 0 ; Z : 9 − 8 = 1 : A = 0 et Z = +1, c'est un positron ${L(nuc(0, 1, 'e'))} : radioactivité β<sup>+</sup>.`),
+    trou([n(226, 88)], [Object.assign(n(222, 86), { inc: 'AZs' }), n(4, 2, 'He')], `226 − 4 = 222 ; 88 − 2 = 86 : Z = 86, c'est le radon : ${L(nuc(222, 86, 'Rn'))}.`, 'Équation à compléter'),
+    trou([n(131, 53)], [Object.assign(n(131, 54), { inc: 'AZs' }), n(0, -1, 'e')], `A : 131 − 0 = 131 ; Z : 53 = Z − 1, donc Z = 54 : c'est le xénon, ${L(nuc(131, 54, 'Xe'))}.`),
+    trou([n(18, 9)], [n(18, 8), Object.assign(n(0, 1, 'e'), { inc: 'AZs' })], `A : 18 − 18 = 0 ; Z : 9 − 8 = 1 : A = 0 et Z = +1, c'est un positron ${L(nuc(0, 1, 'e'))} : radioactivité β<sup>+</sup> (bêta plus).`),
   ]);
   return carte;
 }
@@ -93,27 +93,67 @@ function etape2(c) {
 function etape3(c) {
   const carte = c.carte('3. Le rayonnement γ (gamma)');
   c.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><ul class="er-liste"><li>Chaque type de radioactivité s'accompagne d'un rayonnement (<b>onde électromagnétique</b>) appelé <b>rayonnement γ</b>.</li>
-        <li>Le noyau fils est obtenu dans un <b>état excité</b> (noté Y*) qui se désexcite en émettant un rayonnement γ : <b>Y* → Y + γ</b>.</li>
-        <li>Le rayonnement γ est <b>très pénétrant</b> et <b>très énergétique</b> : il faut une vingtaine de centimètres de plomb pour s'en protéger.</li></ul></div>
-      <p>Son énergie est celle d'un photon : <b>E = h × f</b> (chapitre 10), avec une fréquence f supérieure à 10<sup>18</sup> Hz.</p>
+      <div class="cle"><ul class="er-liste"><li>Une désintégration s'accompagne souvent d'un rayonnement (<b>onde électromagnétique</b>) appelé <b>rayonnement γ</b> (gamma).</li>
+        <li>Le noyau fils est souvent obtenu dans un <b>état excité</b> (noté Y*) : il se désexcite alors en émettant un rayonnement γ (gamma) : <b>Y* → Y + γ</b>.</li>
+        <li>Le rayonnement γ (gamma) est <b>très pénétrant</b> et <b>très énergétique</b> : il faut une vingtaine de centimètres de plomb pour s'en protéger.</li></ul></div>
+      <p>Son énergie est celle d'un photon : <b>E = h × f</b> (chapitre 10), avec une fréquence f supérieure à 10<sup>18</sup> Hz.</p>
       <div class="ph-lien-app"><p>Revoir l'énergie d'un photon</p><a class="btn-small" href="../../energie-lumiere/modules/module_3b_cours.html" target="_blank" rel="noopener">Chapitre 10 : photons ↗</a></div>
     </div>
     ${exemple(`<p class="crs-calc rad-lisible">${equation([n(60, 27)], [n(60, 28, 'Ni*'), n(0, -1, 'e')])} &nbsp; puis &nbsp; ${equation([n(60, 28, 'Ni*')], [n(60, 28), 'γ'])}</p>
-      <p>Le cobalt 60 se désintègre (β<sup>−</sup>) en nickel 60 excité, qui se désexcite en émettant un rayonnement γ.</p>`)}`);
+      <p>Le cobalt 60 se désintègre (β<sup>−</sup>, bêta moins) en nickel 60 excité, qui se désexcite en émettant un rayonnement γ (gamma).</p>`)}`);
   c.aToi(carte, [
-    { titre: 'Le rayonnement γ', parties: [{ type: 'choix', q: 'Le rayonnement γ est :', colonne: true,
+    { titre: 'Le rayonnement γ (gamma)', parties: [{ type: 'choix', q: 'Le rayonnement γ (gamma) est :', colonne: true,
       options: [o('onde', 'une onde électromagnétique'), o('he', 'un noyau d\'hélium'), o('e', 'un électron')], bonne: 'onde',
-      indices: { he: 'Le noyau d\'hélium est la particule α.', e: 'L\'électron est la particule β<sup>−</sup>.' },
-      solution: 'Une onde électromagnétique, de très grande énergie, qui accompagne chaque désintégration.' }] },
+      indices: { he: 'Le noyau d\'hélium est la particule α (alpha).', e: 'L\'électron est la particule β<sup>−</sup> (bêta moins).' },
+      solution: 'Une onde électromagnétique, de très grande énergie, qui accompagne souvent une désintégration.' }] },
     { enonce: `<p class="crs-calc rad-lisible">${equation([n(234, 90, 'Th*')], [n(234, 90), '…'])}</p>`, parties: [{ type: 'choix', q: 'Qu\'est-ce qui est émis ?', melanger: false,
-      options: [o('g', 'γ'), o('he', L(nuc(4, 2, 'He'))), o('e', L(nuc(0, -1, 'e')))], bonne: 'g',
+      options: [o('g', 'γ (gamma)'), o('he', L(nuc(4, 2, 'He'))), o('e', L(nuc(0, -1, 'e')))], bonne: 'g',
       indices: { he: 'A et Z ne changent pas (234 et 90 des deux côtés) : aucune particule n\'est émise.', e: 'Z ne change pas : aucun électron n\'est émis.' },
-      solution: 'Th* est le noyau excité : il se désexcite en émettant un rayonnement γ, sans changer A ni Z.' }] },
-    { parties: [{ type: 'choix', q: 'Pour se protéger du rayonnement γ, il faut :', colonne: true,
+      solution: 'Th* est le noyau excité : il se désexcite en émettant un rayonnement γ (gamma), sans changer A ni Z.' }] },
+    { parties: [{ type: 'choix', q: 'Pour se protéger du rayonnement γ (gamma), il faut :', colonne: true,
       options: [o('pb', 'une vingtaine de centimètres de plomb'), o('papier', 'une feuille de papier'), o('rien', 'rien : il n\'est pas dangereux')], bonne: 'pb',
-      indices: { papier: 'Le rayonnement γ est très pénétrant : une feuille de papier ne l\'arrête pas.', rien: 'Il est très énergétique : il peut détruire des cellules.' },
+      indices: { papier: 'Le rayonnement γ (gamma) est très pénétrant : une feuille de papier ne l\'arrête pas.', rien: 'Il est très énergétique : il peut détruire des cellules.' },
       solution: 'Il est très pénétrant : il faut une vingtaine de centimètres de plomb.' }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 4. Se protéger des rayonnements ---------- */
+// schéma : α, β et γ devant une feuille de papier, une plaque d'aluminium et du plomb
+function figPenetration() {
+  const X = { papier: 104, alu: 178, plomb: 252 }, Y = { a: 46, b: 88, g: 130 };
+  const fleche = (y, fin, onde) => `<path d="${onde ? `M48,${y} ` + Array.from({ length: Math.round((fin - 62) / 10) }, () => 'q2.5,-8 5,0 q2.5,8 5,0').join(' ') + ` L${fin - 8},${y}` : `M48,${y} H${fin - 8}`}" fill="none" stroke="var(--accent)" stroke-width="2.5"/><path d="M${fin},${y} l-10,-5 v10 Z" fill="var(--accent)"/>`;
+  const t = (x, y, s, ancre, taille) => `<text x="${x}" y="${y}" text-anchor="${ancre || 'middle'}" style="font:700 ${taille || 13}px var(--font-sans);fill:var(--ink)">${s}</text>`;
+  return `<svg viewBox="0 0 320 190" role="img" aria-label="Le rayonnement alpha est arrêté par une feuille de papier, bêta par quelques millimètres d'aluminium ; gamma traverse les deux et n'est fortement affaibli que par une grande épaisseur de plomb" style="display:block;width:100%;max-width:460px;margin:8px auto">
+    <rect x="${X.papier}" y="24" width="3" height="124" fill="var(--ink-3)"/><rect x="${X.alu}" y="24" width="9" height="124" fill="var(--paper-2)" stroke="var(--ink-3)"/><rect x="${X.plomb}" y="24" width="44" height="124" fill="var(--ink-2)"/>
+    ${t(X.papier + 1, 164, 'papier', '', 12)}${t(X.alu + 4, 164, 'aluminium', '', 12)}${t(X.alu + 4, 179, '(quelques mm)', '', 11)}${t(X.plomb + 22, 164, 'plomb', '', 12)}${t(X.plomb + 22, 179, '(20 cm)', '', 11)}
+    ${t(6, Y.a + 5, 'α', 'start', 17)}${t(6, Y.b + 5, 'β', 'start', 17)}${t(6, Y.g + 5, 'γ', 'start', 17)}
+    ${fleche(Y.a, X.papier - 1)}${fleche(Y.b, X.alu - 1)}${fleche(Y.g, X.plomb - 1, true)}</svg>`;
+}
+function etape4(c) {
+  const carte = c.carte('4. Dangers et protection');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <p>Les rayonnements α (alpha), β (bêta) et γ (gamma) peuvent abîmer ou détruire les <b>cellules</b> vivantes. Ils ne traversent pas tous la même épaisseur de matière :</p>
+      ${figPenetration()}
+      <div class="cle"><ul class="er-liste"><li><b>α</b> (alpha) : arrêté par une <b>feuille de papier</b> (dangereux surtout si on respire ou si on avale la source) ;</li>
+        <li><b>β</b> (bêta) : arrêté par quelques millimètres d'<b>aluminium</b> ;</li>
+        <li><b>γ</b> (gamma) : très affaibli par une vingtaine de centimètres de <b>plomb</b>.</li></ul></div>
+      <div class="cle"><p><b class="cle-titre">Se protéger :</b></p><ul class="er-liste"><li>augmenter la <b>distance</b> à la source ;</li><li>placer un <b>écran</b> entre la source et soi ;</li><li>réduire la <b>durée</b> d'exposition.</li></ul></div>
+      <div class="cle"><p><b class="cle-titre">Mesurer la dose reçue :</b></p><ul class="er-liste"><li>le <b>gray</b> (Gy) : énergie reçue par kilogramme de matière, 1 Gy = 1 J·kg<sup>−1</sup> ;</li>
+        <li>le <b>sievert</b> (Sv) : effet biologique de cette dose sur le corps ; il tient compte du type de rayonnement et de l'organe touché.</li></ul></div>
+    </div>
+    ${exemple(`<p>En France, la radioactivité naturelle donne à chacun une dose de l'ordre de <b>3 mSv par an</b>.</p>
+      <p>Un manipulateur en radiologie se place <b>loin</b>, derrière une <b>vitre au plomb</b>, et l'image est prise en une <b>fraction de seconde</b> : distance, écran, durée.</p>`)}`);
+  c.aToi(carte, [
+    { titre: 'Quel écran ?', parties: [RAD.versCours({ type: 'grille', q: 'Quel est l\'écran le plus mince qui suffit ?', options: [o('p', 'feuille de papier'), o('a', 'aluminium (quelques mm)'), o('pb', 'plomb (20 cm)')],
+      lignes: [{ id: 'g', label: 'γ (gamma)', bonne: 'pb', indice: 'γ (gamma) est le plus pénétrant : il traverse le papier et l\'aluminium.' },
+        { id: 'a', label: 'α (alpha)', bonne: 'p', indice: 'α (alpha) est le moins pénétrant : inutile de mettre du métal.' },
+        { id: 'b', label: 'β (bêta)', bonne: 'a', indice: 'β (bêta) traverse le papier, mais pas quelques millimètres d\'aluminium.' }],
+      solution: 'α (alpha) : papier ; β (bêta) : aluminium ; γ (gamma) : plomb.' })] },
+    { titre: 'La bonne unité', parties: [{ type: 'choix', q: 'Quelle unité indique l\'effet biologique de la dose reçue par une personne ?', melanger: false,
+      options: [o('bq', 'le becquerel (Bq)'), o('gy', 'le gray (Gy)'), o('sv', 'le sievert (Sv)')], bonne: 'sv',
+      indices: { bq: 'Le becquerel compte les désintégrations par seconde de la source, pas ce que reçoit le corps.', gy: 'Le gray mesure l\'énergie reçue par kilogramme, sans tenir compte de l\'effet sur les organes.' },
+      solution: 'Le sievert (Sv) : il tient compte du type de rayonnement et de l\'organe touché.' }] },
   ]);
   return carte;
 }
@@ -123,7 +163,8 @@ function aRetenir(c) {
   const carte = c.carte('À retenir');
   c.ajouter(carte, `<div class="cle"><p><b class="cle-titre">Conservation.</b> Même somme des A et même somme des Z à gauche et à droite de la flèche.</p></div>
     <div class="cle"><p><b class="cle-titre">Compléter une équation.</b> A, puis Z par conservation ; l'élément se trouve d'après Z dans la classification.</p></div>
-    <div class="cle"><p><b class="cle-titre">Rayonnement γ.</b> Onde électromagnétique émise par le noyau fils excité : Y* → Y + γ. Très pénétrant, très énergétique (E = h × f).</p></div>
+    <div class="cle"><p><b class="cle-titre">Rayonnement γ (gamma).</b> Onde électromagnétique émise par le noyau fils excité : Y* → Y + γ. Très pénétrant, très énergétique (E = h × f).</p></div>
+    <div class="cle"><p><b class="cle-titre">Se protéger.</b> Distance, écran, durée. α (alpha) : papier ; β (bêta) : aluminium ; γ (gamma) : plomb. Dose : gray (énergie par kg), sievert (effet biologique).</p></div>
     <div class="er-actions">
       <a class="btn-primary" style="text-decoration:none" href="module_2_questions.html">Questions sur les types et les équations →</a>
       <a class="btn-secondary" style="text-decoration:none" href="module_3_cours.html">Module 3 : activité</a>
@@ -132,7 +173,7 @@ function aRetenir(c) {
   return carte;
 }
 
-new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, etape4, aRetenir]);
 RAD.menu('module_2b_cours');
 </script>
 </body>

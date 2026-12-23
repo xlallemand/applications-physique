@@ -32,7 +32,7 @@
     if (r.erreur) return { format: r.erreur };
     if (p.entier && Math.round(r.v) !== r.v) return { format: 'Écris un nombre entier.' };
     if (N.egal(r.v, p.v, p.rel)) {
-      if (p.forme === 'sci' && !r.sci) return { faux: 'La valeur est juste, mais ce n’est pas l’écriture scientifique : le nombre devant la puissance de 10 doit être compris entre 1 et 10 (1 ≤ a &lt; 10).' };
+      if (p.forme === 'sci' && !r.sci) return { faux: 'La valeur est juste, mais ce n’est pas l’écriture scientifique : le nombre devant la puissance de 10 doit être compris entre 1 et 10 (1 ≤ a &lt; 10).' };
       if (p.forme === 'dec' && r.e !== null) return { faux: 'La valeur est juste, mais écris-la en écriture décimale, sans puissance de 10.' };
       if (p.cs && !(r.csMin <= p.cs && p.cs <= r.cs)) return { faux: 'La valeur est juste, mais elle est écrite avec ' + r.cs + ' chiffre' + (r.cs > 1 ? 's' : '') + ' significatif' + (r.cs > 1 ? 's' : '') + ' : il en faut ' + p.cs + (r.cs < p.cs ? '. Garde les zéros qui comptent (par exemple 3,0 ou 10,0).' : '.') };
       return { ok: true };
@@ -51,6 +51,7 @@
     if (p.aff) return p.aff + (p.apres ? '&nbsp;' + p.apres : '');
     if (p.entier && p.sup) return '10<sup>' + N.ent(p.v) + '</sup>';
     if (p.entier) return N.ent(p.v);
+    if (p.forme === 'dec') return (p.cs ? N.txtCS(p.v, p.cs) : N.nb(p.v)) + (p.apres ? '&nbsp;' + p.apres : '');   // écriture décimale demandée
     const d = N.decompose(p.v);
     const t = p.cs ? (p.forme === 'sci' || Math.abs(d.n) > 4 ? N.sci(p.v, p.cs) : N.txtCS(p.v, p.cs))
       : p.forme === 'sci' || Math.abs(d.n) > 6 ? N.sci(p.v) : N.nb(p.v);
@@ -210,7 +211,7 @@
         const g = el('div', 'cn-choix');
         g.setAttribute('role', 'group');
         p.options.forEach(o => {
-          const b = bouton('btn-secondary', o.label, () => {
+          const b = bouton('btn-secondary', '<span>' + o.label + '</span>', () => {   // un seul élément dans le bouton : exposants à leur place
             if (fini || b.disabled) return;
             if (o.id === p.bonne) { b.classList.add('cn-bon'); finir(true); return; }
             b.classList.add('cn-mauvais');

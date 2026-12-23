@@ -573,6 +573,9 @@ html.te-nav { scroll-padding-top: 66px; }
 
 /* tableau électrique : défile de côté sur un petit écran */
 .sch-tableau { display: block; width: 100%; min-width: 560px; height: auto; margin: 6px 0; }
+/* sur téléphone, le tableau est plus large que l'écran : l'annoncer */
+.sch-glisse { display: none; }
+@media (max-width: 660px) { .sch-glisse { display: block; margin: 8px 0 0 !important; font-size: .9rem; font-weight: 700; color: var(--accent-ink); } }
 .sch-tableau text { font-family: var(--font-sans); }
 
 /* rapport de transformation : fractions, celle des intensités (« à l'envers ») mise en valeur */
@@ -590,3 +593,8 @@ html.te-nav { scroll-padding-top: 66px; }
 .te-plaque p { font-weight: 700; font-size: 1rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
 .te-plaque .te-plaque-t { font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); border-bottom: 1.5px solid var(--line-strong); padding-bottom: 3px; margin-bottom: 4px !important; }
 .te-fig-cadre.te-fig-etroite .te-fig { min-width: 0; }
+
+/* ---------- exercice repris en route : questions déjà faites, repliées ---------- */
+.ph-faites { background: var(--paper); border-radius: 14px; padding: 10px 14px; margin-bottom: 14px; }
+.ph-faites summary { cursor: pointer; font-weight: 700; color: var(--ink-2); min-height: 28px; }
+.ph-faites[open] summary { margin-bottom: 8px; }

@@ -33,14 +33,15 @@
         <div class="at-sim-cases" data-a="cases"></div>
         <div class="at-sim-bloc-config"><p class="at-config" data-a="config"></p></div>
         <div class="at-charges" data-a="charges" data-tel="charges"></div>
-        <div class="at-stab" data-a="stabBloc"><p data-a="stab" aria-live="polite"></p>
-          <div class="at-gaz" data-a="gaz" data-tel="charges" aria-label="Configurations des gaz nobles"></div></div>`,
+        <div class="at-stab" data-a="stabBloc" data-tel="charges"><p data-a="stab" aria-live="polite"></p>
+          <div class="at-gaz" data-a="gaz" aria-label="Configurations des gaz nobles"></div>
+          <p class="at-aussi">À connaître aussi : K<sup>+</sup> (potassium) et Ca<sup>2+</sup> (calcium), éléments après l'argon.</p></div>`,
       onglets: [
         { id: 'element', nom: 'Élément', html: '<div data-a="choix" data-bande></div>', tel: true },
         { id: 'electrons', nom: 'Électrons', html: `
           <p class="at-rappel">On <b>enlève</b> un électron → charge <b>+</b> ; on <b>ajoute</b> un électron → charge <b>${MOINS}</b> (à l'envers !).</p>
-          <div class="at-ligne at-ligne-res"><div class="at-reserve-gros" data-a="reserve"></div>
-            <p class="at-aide-t">Glisse un électron de la réserve à sa place pour en ajouter un ; touche un électron de l'atome, ou glisse-le hors de l'atome, pour le retirer.</p></div>
+          <div class="at-ligne at-ligne-res at-ligne-ion"><div class="at-reserve-gros" data-a="reserve"></div>
+            <p class="at-aide-t at-aide-tel">Glisse un électron de la réserve à sa place pour en ajouter un ; touche un électron de l'atome, ou glisse-le hors de l'atome, pour le retirer.</p></div>
           <div class="at-ligne"><button type="button" class="btn-secondary at-b" data-a="neutre">↺ Recommencer : atome neutre</button></div>
           <div class="at-chemins-bloc" data-tel="charges"><label class="at-coche-l"><input type="checkbox" data-a="voirChemins"> Montrer les chemins vers un gaz noble</label>
             <p class="at-chemins" data-a="chemins" aria-live="polite" hidden></p></div>` },
@@ -96,16 +97,15 @@
     function maj(e, action) {
       const el = ATOME.element(e.Z), q = e.charge;
       const type = !q ? 'atome (neutre)' : q > 0 ? 'cation (ion positif)' : 'anion (ion négatif)';
-      const nom = NOMS[`${e.Z}:${q}`];
+      const nom = NOMS[`${e.Z}:${q}`], s = stabilite(e);
       $('nota').innerHTML = `<span class="at-nota-x">${ATOME.notation(e.A, e.Z, el.sym, q)}</span><span class="at-nota-nom">${el.nom}</span>
         <span class="at-nota-c">${AT.LEGENDE.p}${pl(e.Z, 'proton')}</span><span class="at-nota-c">${AT.LEGENDE.n}${pl(e.A - e.Z, 'neutron')}</span>`;
-      $('ion').innerHTML = `<b>${type}</b>${nom ? ` · <span class="at-ion-nom">${nom}</span> (à connaître)` : ''}`;
+      $('ion').innerHTML = `<b>${type}</b>${nom ? ` · <span class="at-ion-nom">${nom}</span> (à connaître)` : ''}<span class="at-ion-stab"> · ${s.ok ? 'stable' : 'pas stable'}</span>`;
       $('noyau').innerHTML = q ? `Même noyau (${pl(e.Z, 'proton')}) : c'est toujours l'élément ${el.nom}.` : '';
       $('noyau').hidden = !q;
       $('config').innerHTML = ATOME.configHTML(e.config, { entourer: true, vide: '<span class="atm-vide">aucun électron</span>' });
       $('charges').innerHTML = `${ATOME.paires(e.Z, e.electrons)}
         <p class="at-charges-t">${AT.LEGENDE.p}${e.Z} et ${AT.LEGENDE.e}${e.electrons} par paires → charge${q ? ' restante' : ''} <b>${ATOME.chargeTexte(q)}</b>${q ? '' : ' (neutre)'}</p>`;
-      const s = stabilite(e);
       $('stab').innerHTML = s.h;
       $('stabBloc').className = 'at-stab' + (s.ok ? ' at-stab-ok' : '');
       $('gaz').innerHTML = [2, 10, 18].map(k => `<span class="${k === e.electrons ? 'at-gaz-ici' : ''}">${ATOME.element(k).sym} : ${ATOME.configHTML(k)}</span>`).join('');
@@ -148,11 +148,13 @@
       { t: 'Forme les <b>ions à connaître</b> : H<sup>+</sup>, Na<sup>+</sup>, Mg<sup>2+</sup>, F<sup>−</sup> et Cl<sup>−</sup>. Lis leur nom.', ok: () => vu(1, 1) && vu(11, 1) && vu(12, 2) && vu(9, -1) && vu(17, -1), preparer: preparer(1),
         bravo: 'Ion hydrogène H<sup>+</sup>, ion sodium Na<sup>+</sup>, ion magnésium Mg<sup>2+</sup>, ion fluorure F<sup>−</sup>, ion chlorure Cl<sup>−</sup>.' },
     ], {
+      cle: 'ion', oublier: () => { etat.vus = {}; },
       bilan: '<b>Bravo !</b> Un atome perd ou gagne des électrons pour avoir la configuration du gaz noble le plus proche : il forme un ion stable. Perdre des électrons donne un <b>cation</b> (charge +), en gagner donne un <b>anion</b> (charge −).',
       surReussite: dd => cadre.message(`<b>✓ Défi réussi.</b> ${dd.bravo}`, 'ok'),
     });
     maj(d.etat(), 'debut');
-    cadre.message('Retire un électron de la couche externe (touche-le, ou glisse-le hors de l\'atome) ou ajoute-en un : la charge et la formule s\'écrivent.', 'info');
+    // sur téléphone, cette consigne est déjà dans l'onglet « Électrons »
+    if (matchMedia('(min-width: 900px)').matches) cadre.message('Retire un électron de la couche externe (touche-le, ou glisse-le hors de l\'atome) ou ajoute-en un : la charge et la formule s\'écrivent.', 'info');
     AT.ionEnCours = { d, etat, defis, cadre };          // utile pour vérifier l'application
     return AT.ionEnCours;
   }

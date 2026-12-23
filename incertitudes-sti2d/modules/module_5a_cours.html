@@ -45,7 +45,7 @@ const C = id => COMPARER.find(c => c.id === id);
 function etape1(c_) {
   const carte = c_.carte('1. Calculer l\'écart'), I = C('icc'), S = C('son');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <p>Un écart de 0,08 A, est-ce beaucoup ? Cela dépend de l'incertitude-type. On compte donc l'écart en <b>nombre d'incertitudes-types</b>.</p>
+      <p>Un écart de 0,08 A, est-ce beaucoup ? Cela dépend de l'incertitude-type. On compte donc l'écart en <b>nombre d'incertitudes-types</b>.</p>
       <div class="cle"><p class="ph-formule">${FZE}</p><p>|…| : l'écart est toujours positif. z n'a pas d'unité.</p></div>
       <p>Ce nombre s'appelle aussi <b>z-score</b>. Le sujet donne souvent la formule, mais pas toujours.</p>
     </div>

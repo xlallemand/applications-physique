@@ -225,7 +225,7 @@
       S.arc('arcs', I, a.a1, a.a2, a.r, 'opt-arc-pose');
       S.etiquette('textes', a.ancre, iH(k[1]) + (e.valeurs && e.valeurs[k] ? ' =\u00a0' + e.valeurs[k] : ''), { taille: 14 });
     });
-    if (e.angle0) S.etiquette('textes', V.add(V.mul(g.N1, 60), V.mul(g.u, 42)), e.angle0 === 'i1' ? `${iH(1)} = 0°` : `${iH(1)} = ${iH(2)} = 0°`);
+    if (e.angle0) S.etiquette('textes', V.add(V.mul(g.N1, 60), V.mul(g.u, 42)), e.angle0 === 'i1' ? `${iH(1)} = 0°` : `${iH(1)} = ${iH(2)} = 0°`);
     // prisme : le rayon arrive perpendiculairement à la face d'entrée (angle droit)
     if (e.entreeDroit && g.externe) {
       const dE = V.norm(V.sub(g.externe[1], g.externe[0]));
@@ -361,9 +361,9 @@
 
     // incidence normale : i₁ = 0° (k = '1'), puis i₂ = 0° (k = '2')
     function choixAngle(k) {
-      $cmd.innerHTML = `<div class="ph-choix"><button type="button" class="btn-secondary" data-r="0">${iH(k)} = 0°</button><button type="button" class="btn-secondary" data-r="90">${iH(k)} = 90°</button></div>`;
-      const fin = k === '1' ? `Le rayon incident est confondu avec la normale : ${iH(1)} = 0°.`
-        : `Le rayon n'est pas dévié : le rayon réfracté est aussi confondu avec la normale, ${iH(2)} = 0°.`;
+      $cmd.innerHTML = `<div class="ph-choix"><button type="button" class="btn-secondary" data-r="0">${iH(k)} = 0°</button><button type="button" class="btn-secondary" data-r="90">${iH(k)} = 90°</button></div>`;
+      const fin = k === '1' ? `Le rayon incident est confondu avec la normale : ${iH(1)} = 0°.`
+        : `Le rayon n'est pas dévié : le rayon réfracté est aussi confondu avec la normale, ${iH(2)} = 0°.`;
       const diag = k === '1' ? 'Les angles se mesurent depuis la normale, pas depuis la surface : ici, le rayon incident est confondu avec la normale.'
         : 'Les angles se mesurent depuis la normale, pas depuis la surface : le rayon n\'est pas dévié, le rayon réfracté est confondu avec la normale.';
       const reussir = vue => { e.angle0 = k === '1' ? 'i1' : 'i1i2'; suivant(fin, vue); };
@@ -547,7 +547,7 @@
       },
       // 7. placer les milieux
       milieux() {
-        const lib = mm => `${mm.nom} (${nH(mm.sym)} = ${RF.fmt(mm.n, 2)})`;
+        const lib = mm => `${mm.nom} (${nH(mm.sym)} = ${RF.fmt(mm.n, 2)})`;
         $cmd.innerHTML = '<p class="rf-aide-t">Glisse chaque étiquette dans son milieu, ou touche une étiquette puis touche le milieu.</p><div class="rf-bac"></div>';
         let restants = 2;
         const fin = 'Le milieu 1 contient le rayon incident ; le milieu 2 contient le rayon réfracté.';
@@ -649,7 +649,7 @@
     function situation(item, n) {
       const sit = item.sit, pas = listePas(sit);
       const carte = RF.el('div', 'er-card');
-      carte.innerHTML = `<div class="rf-sit-tete"><h3 class="rf-sit-titre">${sit.titre}</h3><span class="rf-sit-num">Situation ${n} / ${ordre.length}</span></div>
+      carte.innerHTML = `<div class="rf-sit-tete"><h3 class="rf-sit-titre">${sit.titre}</h3><span class="rf-sit-num">Situation ${n} / ${ordre.length}</span></div>
         <div class="rf-manip rf-manip-1">
           <div class="rf-manip-fig"><p class="rf-fig-t">${sit.texte}</p><div class="rf-fig"></div></div>
           <div class="rf-manip-panneau"><ol class="rf-deroule rf-deroule-court">${pas.map(p => `<li><span>${textePas(p, sit)}</span></li>`).join('')}</ol>

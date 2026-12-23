@@ -31,15 +31,15 @@
     const c = CAS[cle], m1 = RF.MILIEUX[c.m1], m2 = RF.MILIEUX[c.m2];
     const p = m1.n * RF.sinD(c.i1), i2 = RF.asinD(p / m2.n);
     const s = Object.assign({}, sit(c.base), { i1: c.i1, m1: c.m1, m2: c.m2, reflechi: false, source: 'lampe',
-      etiq1: `${m1.nom} : ${nH(1)} = ${fmt(m1.n, 2)}<br>${nH(1)} × sin(${iH(1)}) = ${fmt(p, 3)}`,
-      etiq2: `${m2.nom} : ${nH(2)} = ${fmt(m2.n, 2)}<br>${nH(2)} × sin(${iH(2)}) = ${fmt(p, 3)}` });
+      etiq1: `${m1.nom} : ${nH(1)} = ${fmt(m1.n, 2)}<br>${nH(1)} × sin(${iH(1)}) = ${fmt(p, 3)}`,
+      etiq2: `${m2.nom} : ${nH(2)} = ${fmt(m2.n, 2)}<br>${nH(2)} × sin(${iH(2)}) = ${fmt(p, 3)}` });
     return RF.figure(zone, s, null, { valeurs: { i1: fmt(c.i1, 0) + '°', i2: fmt(i2, 1) + '°' }, aria: `Réfraction de ${m1.le} vers ${m2.le}` });
   }
   // fenêtre d'aide : schéma générique et loi
   function aideLoi(zone) {
     return RF.boutonAide(zone, '📖 La loi de Descartes', 'La loi de Descartes', corps => {
       corps.innerHTML = `<div class="rf-ref"><div class="rf-ref-fig"></div><div>
-        <div class="cle"><p class="rf-loi">${nH(1)} × sin(${iH(1)}) = ${nH(2)} × sin(${iH(2)})</p></div>
+        <div class="cle"><p class="rf-loi">${nH(1)} × sin(${iH(1)}) = ${nH(2)} × sin(${iH(2)})</p></div>
         <ul class="rf-legende"><li><b>Milieu 1</b> : celui du rayon incident, d'indice ${nH(1)} ; ${iH(1)} : angle d'incidence.</li>
           <li><b>Milieu 2</b> : celui du rayon réfracté, d'indice ${nH(2)} ; ${iH(2)} : angle de réfraction.</li>
           <li>On adapte les notations à la situation : ${nH('air')}, ${nH('eau')}, ${nH('verre')}…</li></ul></div></div>`;
@@ -80,15 +80,15 @@
   function donnees(c) {
     const m1 = RF.MILIEUX[c.m1], m2 = RF.MILIEUX[c.m2];
     const ind = c.inconnue === 'n2' ? [m1] : [m1, m2];
-    const ang = c.inconnue === 's1' ? [`${iH(2)} = ${angle(c.i2, c.dec)}`] : [`${iH(1)} = ${angle(c.i1, c.dec)}`].concat(c.inconnue === 'n2' ? [`${iH(2)} = ${angle(c.i2, c.dec)}`] : []);
-    const cherche = { s2: `l'angle de réfraction ${iH(2)}`, s1: `l'angle d'incidence ${iH(1)}`, n2: `l'indice ${nH(m2.sym)} du ${m2.nom}` }[c.inconnue];
-    return `<p><b>Données :</b> ${ind.map(m => `${nH(m.sym)} = ${fmt(m.n, 2)}`).join(' ; ')} ; ${ang.join(' ; ')}.</p><p><b>On cherche</b> ${cherche}.</p>`;
+    const ang = c.inconnue === 's1' ? [`${iH(2)} = ${angle(c.i2, c.dec)}`] : [`${iH(1)} = ${angle(c.i1, c.dec)}`].concat(c.inconnue === 'n2' ? [`${iH(2)} = ${angle(c.i2, c.dec)}`] : []);
+    const cherche = { s2: `l'angle de réfraction ${iH(2)}`, s1: `l'angle d'incidence ${iH(1)}`, n2: `l'indice ${nH(m2.sym)} ${m2.du}` }[c.inconnue];
+    return `<p><b>Données :</b> ${ind.map(m => `${nH(m.sym)} = ${fmt(m.n, 2)}`).join(' ; ')} ; ${ang.join(' ; ')}.</p><p><b>On cherche</b> ${cherche}.</p>`;
   }
 
   // carte d'une situation : figure à gauche ; à droite, les questions et l'aide
   function carteSituation(zone, titre, texte, n, total) {
     const carte = RF.el('div', 'er-card');
-    carte.innerHTML = `<div class="rf-sit-tete"><h3 class="rf-sit-titre">${titre}</h3><span class="rf-sit-num">Situation ${n} / ${total}</span></div>
+    carte.innerHTML = `<div class="rf-sit-tete"><h3 class="rf-sit-titre">${titre}</h3><span class="rf-sit-num">Situation ${n} / ${total}</span></div>
       <div class="rf-manip">
         <div class="rf-manip-fig"><p class="rf-fig-t">${texte}</p><div class="rf-fig"></div></div>
         <div class="rf-manip-panneau"><div data-a="donnees"></div><div data-a="parties"></div><div data-a="suite"></div><div data-a="aide"></div></div>
@@ -136,7 +136,7 @@
       SOM.marquer({ fait: true });
       const carte = RF.el('div', 'er-card');
       carte.innerHTML = `<span class="er-badge">TERMINÉ</span>
-        <div class="cle"><p><b class="cle-titre">À retenir.</b> ${nH(1)} × sin(${iH(1)}) = ${nH(2)} × sin(${iH(2)}), en adaptant les notations : le milieu 1 est celui du rayon incident.</p></div>
+        <div class="cle"><p><b class="cle-titre">À retenir.</b> ${nH(1)} × sin(${iH(1)}) = ${nH(2)} × sin(${iH(2)}), en adaptant les notations : le milieu 1 est celui du rayon incident.</p></div>
         <div class="er-actions"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer</button>
           <a class="btn-primary" style="text-decoration:none" href="module_3c_manip.html">Utiliser la loi de Descartes →</a></div>`;
       zone.appendChild(carte);
@@ -185,6 +185,13 @@
       carte.querySelector('[data-a="donnees"]').innerHTML = `<div class="rf-donnees">${donnees(c)}</div>`;
       if (parcours === 'specialite' && n === 1) {
         carte.querySelector('[data-a="donnees"]').insertAdjacentHTML('beforeend', `<div class="callout-accent rf-liens-spe"><p>Pour t'entraîner à isoler une grandeur et à utiliser la fonction réciproque du sinus (Arcsin) :</p>${RF.revois(['reciproque', 'mobile'])}</div>`);
+      }
+      // sortie dans l'air, parcours 2 : que se passe-t-il quand la calculatrice affiche une erreur ?
+      if (parcours === 'specialite' && c.m2 === 'air' && c.inconnue === 's2') {
+        const m1 = RF.MILIEUX[c.m1], p = fmt(m1.n * RF.sinD(50), 2);
+        carte.insertAdjacentHTML('beforeend', `<div class="callout-accent rf-totale"><p><b>Pour aller plus loin (facultatif) : et si l'angle d'incidence est plus grand ?</b></p>
+          <p>Avec ${iH(1)} = 50° :</p><p>sin(${iH(2)}) = ${fmt(m1.n, 2)} × sin(50°) ÷ 1,00</p><p>sin(${iH(2)}) ≈ ${p}</p>
+          <p>Un sinus ne dépasse jamais 1 : la calculatrice affiche « Erreur ». Si sin(${iH(2)}) dépasse 1, <b>il n'y a pas de rayon réfracté</b> : toute la lumière est réfléchie. C'est la <b>réflexion totale</b>.</p></div>`);
       }
       aideLoi(carte.querySelector('[data-a="aide"]'));
       // situations 1 et 2 : calcul détaillé (produit connu, puis division)

@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "incertitudes-1re",
  "titre": "Audit : incertitudes de mesure (1re spé)",
  "date": "23/12/2026, branche TSpe",
- "resume": "<p>Application très aboutie : progression claire, histogramme à construire, atelier tableur, simulateur « répéter une mesure », barre à tracer. Une seule formulation à corriger sur le fond.</p><p><b>3 propositions</b> (IP-01 à IP-03). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>3 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>La barre est présentée comme ayant environ 95 % de chances de contenir la vraie valeur ; trois questions ont des variantes.</p>",
  "verifie": [
   "Tous les textes lus ; exemples et corrections des 6 exercices recalculés : justes.",
   "Les quatre séries jouées deux ou trois fois, avec les bonnes réponses puis toutes les mauvaises : aucune anomalie.",
@@ -22,9 +22,12 @@ window.AUDIT = {
    "prop": "Écrire « la barre a environ 95 % de chances de contenir la vraie valeur », et sur les barres « environ 95 % de chances ». La phrase est écrite une seule fois pour la 2de et la 1re. Si tu préfères la simplification actuelle, refuse.",
    "ou": "incertitudes/modules/bases.js, banque.js ; module_2_cours.html, fiche_2.html, fiche_4.html",
    "page": "modules/module_2_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": ""
+   "commit": "0ea4a23",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "« La barre a environ 95 % de chances de contenir la vraie valeur » dans le cours, les fiches, les questions et les corrections ; « environ 95 % de chances » sur les barres. Le simulateur, déjà prudent, garde sa phrase."
   },
   {
    "id": "IP-02",
@@ -37,8 +40,11 @@ window.AUDIT = {
    "ou": "incertitudes/modules/banque.js (nombre, pourquoi, elargir)",
    "page": "modules/module_4_questions.html",
    "commit": "",
-   "avant": "",
-   "apres": ""
+   "avant": "captures/02.jpg",
+   "apres": "captures/02-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Trois variantes pour le nombre de mesures (plus de mesures, moins de mesures, autre instrument), trois pour les explications d'une mesure non compatible, trois pour la barre plus longue. Les réponses affichées sont maintenant expliquées."
   },
   {
    "id": "IP-03",
@@ -52,7 +58,11 @@ window.AUDIT = {
    "page": "modules/module_2_cours.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Espace insécable entre le nombre et l'unité dans toute l'application."
   }
- ]
+ ],
+ "phase": "resultat"
 };

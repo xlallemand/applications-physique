@@ -25,11 +25,11 @@
 
   /* ---------- Plan de l'application (sommaire, accueil, progression) ---------- */
   const PLAN = [
-    { n: 1, titre: 'Construire un atome', desc: 'Noyau et écriture conventionnelle, électrons placés un à un sur les couches et dans les cases, configuration électronique, électrons de valence',
+    { n: 1, titre: 'Construire un atome', desc: 'Noyau et écriture conventionnelle, électrons placés un à un sur les couches et dans les cases, configuration électronique, électrons de valence', fiche: 'fiche_1',
       parties: [{ nom: 'Construire un atome', simulation: 'module_1_simulation', noms: { simulation: 'Simulateur : construire un atome' } }] },
     { n: 2, titre: 'Configuration électronique', desc: 'Série notée sur 20 : composition du noyau, configuration électronique, électrons de valence',
       parties: [{ nom: 'Configuration électronique', questions: 'module_2_questions', noms: { questions: 'Entraînement : configuration électronique' } }] },
-    { n: 3, titre: 'Former un ion', desc: 'Perdre ou gagner des électrons : charge, cation et anion, configuration d\'un gaz noble (règles du duet et de l\'octet)',
+    { n: 3, titre: 'Former un ion', desc: 'Perdre ou gagner des électrons : charge, cation et anion, configuration d\'un gaz noble (règles du duet et de l\'octet)', fiche: 'fiche_3',
       parties: [{ nom: 'Former un ion', simulation: 'module_3_simulation', noms: { simulation: 'Simulateur : former un ion' } }] },
     { n: 4, titre: 'Ions et composés ioniques', desc: 'Série notée sur 20 : ion stable, charge, nom des ions, atome, molécule, cation ou anion, formule des composés ioniques',
       parties: [{ nom: 'Ions et composés ioniques', questions: 'module_4_questions', noms: { questions: 'Entraînement : ions et composés ioniques' } }] },
@@ -274,7 +274,7 @@
     let rendues = 0, finies = 0;
     function partie() {
       const p = q.parties[rendues++];
-      const num = n > 1 && mode === 'serie' ? `<p class="ph-partie-num">Question ${rendues} / ${n}</p>` : '';
+      const num = n > 1 && mode === 'serie' ? `<p class="ph-partie-num">Question ${rendues} / ${n}</p>` : '';
       const d = el('div', 'ph-partie', `${num}${p.q ? `<div class="ph-partie-q">${p.q}</div>` : ''}<div class="ph-partie-fig"></div><div class="ph-partie-zone"></div><div class="ph-partie-retour" aria-live="polite"></div>
         <div class="ph-partie-aide"${mode === 'manip' ? ' hidden' : ''}><button type="button" class="btn-small">Afficher la réponse</button></div>`);
       zone.appendChild(d);
@@ -383,7 +383,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : recommence, les questions changent à chaque fois.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${opts.revoir ? `<a class="btn-secondary" style="text-decoration:none" href="${opts.revoir.href}">${opts.revoir.label}</a>` : ''}
@@ -503,9 +503,9 @@
     zone.classList.add('at-choix');
     zone.innerHTML = `<div class="at-z" role="group" aria-label="Numéro atomique Z">
         <button type="button" class="btn-secondary at-z-pm" data-d="-1" aria-label="Z moins 1">${MOINS}</button>
-        <span class="at-z-val"><span>Z = <b data-a="zv"></b></span><span class="at-z-nom" data-a="zn"></span></span>
+        <span class="at-z-val"><span>Z = <b data-a="zv"></b></span><span class="at-z-nom" data-a="zn"></span></span>
         <button type="button" class="btn-secondary at-z-pm" data-d="1" aria-label="Z plus 1">+</button></div>
-      <div class="at-grille" role="group" aria-label="Éléments de Z = 1 à 18">${ATOME.ELEMENTS.slice(1, 19).map(e => `<button type="button" class="at-g-b" data-z="${e.Z}" aria-pressed="false" aria-label="${e.nom}, Z = ${e.Z}"><small>${e.Z}</small>${e.sym}</button>`).join('')}</div>`;
+      <div class="at-grille" role="group" aria-label="Éléments de Z = 1 à 18">${ATOME.ELEMENTS.slice(1, 19).map(e => `<button type="button" class="at-g-b" data-z="${e.Z}" aria-pressed="false" aria-label="${e.nom}, Z = ${e.Z}"><small>${e.Z}</small>${e.sym}</button>`).join('')}</div>`;
     let Z = 1;
     function montrer(z) {
       Z = z;
@@ -522,6 +522,7 @@
 
   /* ---------- « À essayer » : défis cochés automatiquement, dans n'importe quel ordre ----------
      liste : [{ t (texte), ok(etat) → bool, preparer() (facultatif : bouton « Essayer »), bravo }]
+     opts : { bilan, surReussite, cle (défis gardés au rechargement), oublier() (« Refaire les défis ») }
      → { verifier(etat), faits, tousFaits() } ; tous faits → page marquée faite (SOM.marquer) */
   //   pastilles numérotées (cochées quand le défi est réussi) et texte du défi choisi, avec « Essayer »
   function defis(zone, liste, opts) {
@@ -530,7 +531,12 @@
     zone.innerHTML = `<div class="at-defis-c"><div class="at-defis-puces" role="tablist" aria-label="Défis">${liste.map((d, i) => `<button type="button" role="tab" class="at-puce" data-p="${i}" aria-selected="false" aria-label="Défi ${i + 1}">${i + 1}</button>`).join('')}</div>
         <p class="at-defi-c-t" data-a="defiTexte"></p></div>
       <div class="at-defis-bilan" data-a="bilan" aria-live="polite"></div>`;
-    const faits = liste.map(() => false);
+    // défis réussis gardés dans le navigateur (opts.cle : une clé par simulateur)
+    const cle = opts.cle && 'atome-ions-defis-' + opts.cle;
+    let gardes = [];
+    try { gardes = (cle && JSON.parse(localStorage.getItem(cle))) || []; } catch (e) { gardes = []; }
+    const faits = liste.map((d, i) => gardes[i] === true);
+    const garder = () => { try { if (cle) localStorage.setItem(cle, JSON.stringify(faits)); } catch (e) { /* stockage indisponible : rien à faire */ } };
     const puces = Array.from(zone.querySelectorAll('.at-puce'));
     let marque = false, choisi = 0;
     zone.addEventListener('click', ev => { const b = ev.target.closest('[data-go]'); if (b) liste[+b.dataset.go].preparer(); });
@@ -541,11 +547,19 @@
       zone.querySelector('[data-a="defiTexte"]').innerHTML = `<span>${faits[i] ? '✓ ' : ''}${liste[i].t}</span>${faits[i] ? '' : go(i)}`;
     }
     puces.forEach((p, i) => { p.onclick = () => choisir(i); });
-    choisir(0);
+    choisir(Math.max(0, faits.indexOf(false)));
+    // tout refaire : défis effacés, y compris ce que le simulateur a retenu (opts.oublier)
+    zone.addEventListener('click', ev => {
+      if (!ev.target.closest('[data-refaire]')) return;
+      faits.fill(false); garder(); if (opts.oublier) opts.oublier();
+      zone.querySelector('[data-a="bilan"]').innerHTML = '';
+      puces.forEach((p, i) => { p.classList.remove('at-fait'); p.setAttribute('aria-label', `Défi ${i + 1}`); });
+      choisir(0);
+    });
     function verifier(etat) {
       let nouveau = -1;
       liste.forEach((d, i) => {
-        if (!faits[i] && d.ok(etat)) { faits[i] = true; nouveau = i; }
+        if (!faits[i] && d.ok(etat)) { faits[i] = true; nouveau = i; garder(); }
         puces[i].classList.toggle('at-fait', faits[i]);
         puces[i].setAttribute('aria-label', `Défi ${i + 1}${faits[i] ? ', réussi' : ''}`);
       });
@@ -556,7 +570,7 @@
       }
       if (nouveau >= 0 && opts.surReussite) opts.surReussite(liste[nouveau], nouveau);
       if (faits.every(Boolean)) {
-        zone.querySelector('[data-a="bilan"]').innerHTML = opts.bilan ? `<div class="callout-success at-bilan">${opts.bilan}</div>` : '';
+        zone.querySelector('[data-a="bilan"]').innerHTML = opts.bilan ? `<div class="callout-success at-bilan">${opts.bilan}<br><button type="button" class="btn-small at-refaire" data-refaire>↺ Refaire les défis</button></div>` : '';
         if (!marque) { marque = true; SOM.marquer({ fait: true }); }
       }
     }

@@ -129,10 +129,10 @@
     'forces-vitesse': { pages: ['↗bilan-forces/module_6_simulation', 'module_2_cours', 'module_2_questions'] },
     'principe-dynamique': { ex: 11, pages: [
       'module_1_cours', 'module_1_questions', '↗bilan-forces/module_6_simulation',
-      'module_3a_cours', 'module_3b_cours', 'module_3c_cours', 'module_3d_cours', 'module_3e_cours',
+      'module_3a_cours', 'module_3b_cours', 'module_3c_cours', 'module_3d_cours', 'module_3f_cours', 'module_3e_cours',
       'module_3_questions', 'module_4a_cours', 'module_4b_cours', 'module_4c_cours', 'module_4d_cours',
       'module_4_simulation', 'module_4_questions'] },
-    'energie-cinetique': { ex: 6, pages: [
+    'energie-cinetique': { ex: 7, pages: [
       'module_1_simulation', 'module_1_cours', 'module_1_questions', '↗travail-force/index',
       'module_2a_cours', 'module_2b_cours', 'module_2c_cours', 'module_2d_cours', 'module_2_questions',
       'module_3a_cours', 'module_3b_cours', 'module_3c_cours', 'module_3d_cours', 'module_3_questions',
@@ -170,10 +170,10 @@
       'module_1a_cours', 'module_1b_cours', 'module_1_questions', 'module_2a_cours', 'module_2b_cours',
       'module_2_questions', 'module_3_simulation', 'module_3a_cours', 'module_3b_cours',
       'module_3_questions', 'module_4_cours', 'module_4_questions'] },
-    'spectres-etoiles': { pages: ['module_1', 'module_2', 'module_3', 'module_4'] },
+    'spectres-etoiles': { pages: ['module_1_cours', 'module_1', 'module_2_cours', 'module_2', 'module_3_cours', 'module_3', 'module_4'] },
     'periode-frequence': { pages: ['module_1_manip', 'module_2_manip', 'module_3a_carreaux', 'module_3b_curseurs', 'module_4_questions'] },
     'refraction': { pages: ['module_1_manip', 'module_2_simulation', 'module_3a_cours', 'module_3b_manip', 'module_3c_manip', 'module_4_questions', 'module_5_simulation', 'module_5_manip'] },
-    'lentilles': { pages: ['module_1_questions', 'module_2_simulation', '↗modele-oeil/module_1_manip', '↗modele-oeil/module_2_simulation'] },
+    'lentilles': { pages: ['module_1_cours', 'module_1_questions', 'module_2_simulation', '↗modele-oeil/module_1_manip', '↗modele-oeil/module_2_simulation'] },
     'modele-oeil': { pages: ['module_1_manip', 'module_2_simulation', 'module_2_questions'] },
     'montage-electrique': { pages: ['module_1a_manip', 'module_1b_simulateur', 'module_2_manip', 'module_3_manip', 'module_3b_oscilloscope'] },
     'oscilloscope': { pages: ['module_1a_carreaux', 'module_1b_curseurs', 'module_2a_carreaux', 'module_2b_curseurs',
@@ -205,7 +205,7 @@
       'module_2a_cours', 'module_2b_cours', 'module_2_questions', 'module_3_cours', 'module_3_questions',
       'module_4_cours', 'module_4'] },
     'equilibrer-reactions': { pages: ['module_1', 'module_2', 'module_3', 'module_4'] },
-    'avancement-reaction': { pages: [
+    'avancement-reaction': { ex: 5, pages: [
       'module_1', 'module_2', 'module_3', 'module_4', 'module_5', 'module_6', 'module_7',
       'module_7_entrainement'] },
     'rappels-chimie': { ex: 9, pages: [
@@ -254,11 +254,11 @@
     'lecture-graphique': { pages: ['module_1', 'module_2', 'module_3'] },
     'incertitudes': { ex: 7, pages: [
       'module_1_cours', 'module_1_questions', 'module_2_cours', 'module_2_calculatrice', 'module_2_questions',
-      'module_3a_cours', 'module_3b_cours', 'module_3c_cours', 'module_3_simulation', 'module_3_questions',
+      'module_3a_cours', 'module_3b_cours', 'module_3b2_cours', 'module_3c_cours', 'module_3_simulation', 'module_3_questions',
       'module_4a_cours', 'module_4b_cours', 'module_4_questions'] },
     'incertitudes-sti2d': { ex: 11, pages: [
       'module_1_cours', 'module_1_questions', 'module_2_cours', 'module_2_calculatrice', 'module_2_questions',
-      'module_3a_cours', 'module_3b_cours', 'module_3_questions',
+      'module_3a_cours', 'module_3b_cours', 'module_3b2_cours', 'module_3_questions',
       'module_4a_cours', 'module_4_outil', 'module_4b_cours', 'module_4_questions',
       'module_5a_cours', 'module_5b_cours', 'module_5_questions'] },
     'incertitudes-1re': { ex: 6, pages: [

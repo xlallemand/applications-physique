@@ -81,7 +81,7 @@
       zone.innerHTML = '';
       // en-tête : numéro, score, barre de progression
       const t = el('div', 'er-card pm-entete-q');
-      t.innerHTML = '<span class="er-badge">SÉANCE · QUESTION ' + (k + 1) + '/' + NB + '</span><p class="pm-petit pm-score">Question ' + (k + 1) + '/' + NB + ' · Score : ' + points + ' pts</p>' +
+      t.innerHTML = '<div class="pm-ligne-q"><span class="er-badge">SÉANCE · QUESTION ' + (k + 1) + '/' + NB + '</span><p class="pm-petit pm-score">Score : ' + points + ' pts</p></div>' +
         '<div class="progress-bar"><div class="progress-fill" style="width:' + (100 * k / NB) + '%"></div></div>';
       zone.appendChild(t);
       const c = el('div', 'er-card pm-q');
@@ -93,7 +93,7 @@
           points += pts;
           res.push({ comp: p.comp, niv: q.diff, pts, cle: q.cle });
           EPM.enregistrer([{ r: p.comp, ok: pts / 2, diff: info.diff, aide: info.aide }], null);
-          t.querySelector('.pm-score').textContent = 'Question ' + (k + 1) + '/' + NB + ' · Score : ' + points + ' pts';
+          t.querySelector('.pm-score').textContent = 'Score : ' + points + ' pts';
           t.querySelector('.progress-fill').style.width = (100 * (k + 1) / NB) + '%';
           const dernier = k === NB - 1;
           const b = bouton('btn-primary', dernier ? 'Voir mon résultat →' : 'Question suivante →', () => {

@@ -13,6 +13,7 @@
 <script src="plan.js"></script>
 <script src="../../incertitudes/modules/inc.js"></script>
 <script src="../../incertitudes/modules/figures.js"></script>
+<script src="../../incertitudes/modules/variantes.js"></script>
 <script src="../../incertitudes/modules/situations.js"></script>
 <script src="../../incertitudes/modules/calculatrices.js"></script>
 <script src="../../incertitudes/modules/notice.js"></script>
@@ -34,22 +35,11 @@ const { o, fq, fr, demo, fmt, cs, hasard, melanger, entre, proche, XREF, XEXP, F
 let L, T;
 function sens() {
   const z = hasard(['1,4', '0,8', '2,6']);
-  return { theme: 'Que veut dire z ?', enonce: `<p>En comparant une mesure à la valeur du constructeur, on trouve z = ${z}.</p>`, parties: [fq.choix('Que signifie ce nombre ?', [o('n', `L'écart entre les deux valeurs vaut ${z} incertitude${z === '2,6' ? 's' : ''}-type${z === '2,6' ? 's' : ''}.`), o('p', `L'écart entre les deux valeurs est de ${z} %.`), o('u', `L'incertitude-type vaut ${z}.`)], 'n', { colonne: true, indices: { p: 'On ne divise pas par la valeur de référence : ce n\'est pas un pourcentage.', u: 'z n\'est pas une incertitude-type : on a divisé l\'écart par elle.' }, solution: `<p>${FZE}</p>` })] };
+  return { theme: 'Que veut dire z ?', enonce: `<p>En comparant une mesure à la valeur du constructeur, on trouve z = ${z}.</p>`, parties: [fq.choix('Que signifie ce nombre ?', [o('n', `L'écart entre les deux valeurs vaut ${z} incertitude${z === '2,6' ? 's' : ''}-type${z === '2,6' ? 's' : ''}.`), o('p', `L'écart entre les deux valeurs est de ${z} %.`), o('u', `L'incertitude-type vaut ${z}.`)], 'n', { colonne: true, indices: { p: 'On ne divise pas par la valeur de référence : ce n\'est pas un pourcentage.', u: 'z n\'est pas une incertitude-type : on a divisé l\'écart par elle.' }, solution: `<p>${FZE}</p>` })] };
 }
 const trier = k => ({ theme: 'Reconnaître la question', enonce: '<p>Questions de sujets de bac :</p>', parties: [partieTrier(T.slice(3 * k, 3 * k + 3))] });
 const placer = () => ({ theme: 'Trouver les trois valeurs', enonce: `<p>${L[0].t}</p>`, parties: [partieTrouver(L[0]), partieZ(L[0]), partieConclure(L[0])] });
 const complet = k => ({ theme: 'Répondre à la question', enonce: `<p>${L[k].t}</p><p>« ${L[k].dem} »</p>`, parties: [partieZ(L[k], 'Quel nombre faut-il calculer pour répondre ? Calcule-le.'), partieConclure(L[k])] });
-function graphique() {
-  const Q = melanger([{ x: 12.2, u: .15, nom: 'A' }, { x: 12.9, u: .3, nom: 'B' }, { x: 13.05, u: .1, nom: 'C' }]).map((l, i) => Object.assign(l, { nom: 'ABC'[i] }));
-  const bon = Q.find(l => l.u === .3).nom;   // z : 2 (non), 1,33 et 5 avec la référence 12,5
-  Q.find(l => l.u === .15).x = 12.1;
-  return { theme: 'Lire un graphique', enonce: `<p>Trois groupes mesurent la même tension U. Chaque barre va de U − 2 u(U) à U + 2 u(U).</p>`, figure: z => { z.innerHTML = figIntervalle({ k: 2, ref: 12.5, nom: 'U', unite: 'V', min: 11.6, max: 13.8, pas: .2, dec: 1, lignes: Q.map(l => ({ x: l.x, u: l.u, nom: 'groupe ' + l.nom })) }); },
-    parties: [fq.choix('Quel groupe a un résultat compatible avec la valeur de référence (z ≤ 2) ?', [o('A', 'A'), o('B', 'B'), o('C', 'C')], bon, { melanger: false, indice: 'z ≤ 2 veut dire que la valeur de référence est à l\'intérieur de la barre ± 2 u.', solution: `<p>La valeur de référence n'est à l'intérieur que de la barre du groupe ${bon}.</p>` })] };
-}
-function varie() {
-  return { theme: 'Ce qui change z', parties: [{ type: 'grille', q: 'Comment évolue z ?', options: [o('m', 'z diminue'), o('p', 'z augmente')], lignes: melanger([
-    { id: 1, label: `${XEXP} se rapproche de ${XREF}, même u(x)`, bonne: 'm', indice: 'L\'écart, au numérateur, diminue.' }, { id: 2, label: 'u(x) est plus grande, même écart', bonne: 'm', indice: 'On divise par un nombre plus grand.' }, { id: 3, label: 'u(x) est plus petite, même écart', bonne: 'p', indice: 'On divise par un nombre plus petit.' }]), solution: `<p>${FZE}</p>` }] };
-}
 function copie() {
   const C = L[3], z = zDe(C), e = Math.abs(C.x - C.r), ok = z <= 2, F = hasard([
     { id: 'i', t: `z = ${cs(1 / z, 2)}` }, { id: 'r', t: `z = ${cs(e / C.r, 2)}` }, { id: 's', t: `z = ${cs(z, 2)}, donc ${ok ? 'les valeurs ne sont pas compatibles' : 'les valeurs sont compatibles'}` }]);
@@ -57,7 +47,7 @@ function copie() {
 }
 function deuxMesures() {
   const S = hasard([{ g: 'T', q: 'la température de l\'eau, avant et après avoir déplacé le capteur', a: 21.4, b: 21.9, u: .3, U: '°C', d: 1 }, { g: 'E', q: 'l\'éclairement en deux points d\'une toiture', a: 790, b: 875, u: 28, U: INC.WM2, d: 0 }, { g: 'U', q: 'la tension d\'une batterie, avec deux voltmètres', a: 12.42, b: 12.56, u: .05, U: 'V', d: 2 }]), e = S.b - S.a, z = +(e / S.u).toPrecision(6);
-  return { theme: 'Comparer deux mesures', enonce: `<p>On mesure ${S.q} : ${fmt(S.a, S.d)} ${S.U} et ${fmt(S.b, S.d)} ${S.U}. Pour chaque mesure, u(${S.g}) = ${fmt(S.u)} ${S.U}.</p>`, parties: [
+  return { theme: 'Comparer deux mesures', enonce: `<p>On mesure ${S.q} : ${fmt(S.a, S.d)} ${S.U} et ${fmt(S.b, S.d)} ${S.U}. Pour chaque mesure, u(${S.g}) = ${fmt(S.u)} ${S.U}.</p>`, parties: [
     fq.nombre('Calcule l\'écart en nombre d\'incertitudes-types.', 'z =', z, '', { signe: false, calc: true, rel: .05, affiche: cs(z, 2), diag: v => (proche(v, e, .02) ? 'C\'est l\'écart : divise-le par l\'incertitude-type.' : proche(v, 1 / z, .03) ? 'Tu as inversé la fraction.' : ''), solution: demo([`z = ${fr(`|${fmt(S.b, S.d)} − ${fmt(S.a, S.d)}|`, fmt(S.u))}`, `= ${cs(z, 2)}`]) }),
     fq.choix('Peut-on dire que la valeur est la même dans les deux cas ?', [o('o', 'oui'), o('n', 'non')], z <= 2 ? 'o' : 'n', { melanger: false, indice: 'Compare z à 2.', solution: `<p>z ${z <= 2 ? '≤' : '>'} 2 : les deux mesures ${z <= 2 ? 'sont' : 'ne sont pas'} compatibles.</p>` })] };
 }
@@ -67,7 +57,7 @@ INC.serie({ app: document.getElementById('app'), badge: 'MODULE 5 · QUESTIONS',
     // une question de chaque sorte (calculer u, écrire, comparer) à chaque tri
     const g = b => melanger(PHRASES.filter(p => p.b === b)), u = g('u'), e = g('e'), z = g('z');
     T = melanger([u[0], e[0], z[0]]).concat(melanger([u[1], z[1], z[2]]));
-    return [sens(), trier(0), placer(), complet(1), complet(2), trier(1), graphique(), varie(), copie(), deuxMesures()];
+    return [sens(), trier(0), placer(), complet(1), complet(2), trier(1), INC.VAR.graphique('STI'), INC.VAR.varie(FZE), copie(), deuxMesures()];
   },
   revoir: { href: 'module_5b_cours.html', label: 'Revoir le cours' }, suite: { href: 'module_6.html', label: 'Module 6 : exercices →' } });
 INC.menu('module_5_questions');

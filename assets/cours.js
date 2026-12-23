@@ -172,9 +172,18 @@
   // Réponse affichée dans le champ (« Afficher la réponse ») : arrondie comme la réponse attendue
   function affichage(p) {
     if (p.affiche) return p.affiche;
-    if (p.dec != null) return fmt(p.valeur, p.dec);
-    if (p.tol != null && p.tol >= 1e-4) return fmt(p.valeur, Math.max(0, Math.ceil(-Math.log10(2 * p.tol) - 1e-9)));
-    return fmt(p.valeur);
+    if (p.entier || p.dec != null) return fmt(p.valeur, p.entier ? 0 : p.dec);
+    if (p.tol != null && p.tol >= 1e-4) {                      // zéros inutiles retirés (14 et pas 14,00), sauf arrondi demandé
+      const d = Math.max(0, Math.ceil(-Math.log10(2 * p.tol) - 1e-9));
+      return !/dixième|centième|décimale/.test(p.q || '') && Math.abs(+p.valeur.toFixed(d) - p.valeur) < 1e-9 ? fmt(p.valeur) : fmt(p.valeur, d);
+    }
+    const v = p.valeur, n = (/(\d|deux|trois) chiffres significatifs(?! au plus)/.exec(p.q || '') || [])[1];
+    if (n && v) {                                              // « 2 chiffres significatifs » : 0,60 et pas 0,6
+      const k = { deux: 2, trois: 3 }[n] || +n, r = +v.toPrecision(k), d = k - 1 - Math.floor(Math.log10(Math.abs(r)) + 1e-9);
+      return d > 0 ? fmt(r, d) : fmt(r);
+    }
+    // sinon : la valeur exacte si elle est courte, 3 chiffres significatifs si elle ne l'est pas (93,3 et pas 93,3333)
+    return Number.isInteger(v) || p.tol != null || p.rel < .005 || Math.abs(v - +v.toPrecision(4)) < 1e-9 * Math.abs(v) ? fmt(v) : fmt(+v.toPrecision(3));
   }
   const juste = (p, v) => (p.tol != null ? Math.abs(v - p.valeur) <= p.tol + 1e-12 : proche(v, p.valeur, p.rel));
 

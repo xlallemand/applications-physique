@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "oxydoreduction-STI2D",
  "titre": "Audit : oxydoréduction (STI2D)",
  "date": "23/12/2026, branche TSpe",
- "resume": "<p>Chapitre complet et bien construit : 20 réactions à aide décroissante, schéma de la méthode, animation des électrons. Un point de fond : l'exemple qui sert de fil conducteur (Cu<sup>2+</sup> avec Fe<sup>2+</sup>) est une réaction qui ne se produit pas. Le schéma de la pile est illisible sur téléphone.</p><p><b>9 propositions</b> (OR-01 à OR-09). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>8 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>Le cours et les fiches prennent une réaction qui se produit (Fe³⁺ attaque le cuivre), les espèces des exercices 2 et 3 sont échangées, les réponses à 2 chiffres sont acceptées et les corrections de quantité de matière sont écrites ligne par ligne.</p>",
  "verifie": [
   "Lecture du texte affiché par les 6 pages de cours, les 3 séries, les 2 entraînements, les 11 exercices et les 5 fiches, réponses et corrections comprises.",
   "Séries tirées 60 fois (600 questions par série) : la réponse affichée par la correction est toujours acceptée.",
@@ -22,9 +22,12 @@ window.AUDIT = {
    "prop": "Dans les cours et les fiches, prendre Fe<sup>3+</sup> et Cu : 2 Fe<sup>3+</sup> + Cu → 2 Fe<sup>2+</sup> + Cu<sup>2+</sup> (mêmes nombres 1 et 2). Pour les exercices 2 et 3 de ta feuille : garder l'énoncé avec une phrase « réaction écrite pour s'entraîner : elle ne se produit pas spontanément », ou échanger les espèces.",
    "ou": "module_2_cours.html, module_3a_cours.html, fiche_2.html, fiche_3.html, exercices.js",
    "page": "modules/module_2_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": ""
+   "commit": "23a6544 92b1fab",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
+   "choix": "modifier",
+   "commentaire": "Pour les exercices 2 et 3 de la feuille, échanger les espèces.",
+   "fait": "Cours 2, fiches 2 et 3 : 2 Fe³⁺ + Cu → 2 Fe²⁺ + Cu²⁺. Exercice 2 : on consomme 3,5 g de fer (M = 56 g/mol), n(Cu) formé = 0,063 mol. Exercice 3 : Fe³⁺ (0,25 mol/L, 30 mL) réagit avec Cu : n(Cu²⁺) = 3,75 × 10⁻³ mol, c = 0,125 mol/L, 0,24 g de cuivre consommé."
   },
   {
    "id": "OR-02",
@@ -37,8 +40,11 @@ window.AUDIT = {
    "ou": "ox.js (figPile), module_5_cours.html, fiche_5.html",
    "page": "modules/module_5_cours.html",
    "commit": "",
-   "avant": "",
-   "apres": ""
+   "avant": "captures/02.jpg",
+   "apres": "captures/02-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Déjà en place : le schéma étroit de la pile s'affiche sous 560 px, dans le cours et la fiche ; vérifié à 390 px."
   },
   {
    "id": "OR-03",
@@ -50,9 +56,12 @@ window.AUDIT = {
    "prop": "Garder les questions déjà faites dans le navigateur et proposer « Reprendre à la question n », comme dans « Mouvement dans un champ uniforme ».",
    "ou": "modules/module_6.html, moteur de questions",
    "page": "modules/module_6.html",
-   "commit": "",
+   "commit": "495722d",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Exercice repris à la question où il avait été laissé."
   },
   {
    "id": "OR-04",
@@ -66,7 +75,9 @@ window.AUDIT = {
    "page": "modules/module_5_pile.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "refuser",
+   "commentaire": ""
   },
   {
    "id": "OR-05",
@@ -78,9 +89,12 @@ window.AUDIT = {
    "prop": "Une petite fonction « de » : d'argent, d'aluminium, d'étain.",
    "ou": "ox.js, module_3_questions.html, module_5_cours.html",
    "page": "modules/module_3_questions.html",
-   "commit": "",
+   "commit": "6246d36",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "« d'argent », « d'aluminium », « d'étain », « d'ions » partout."
   },
   {
    "id": "OR-06",
@@ -92,9 +106,12 @@ window.AUDIT = {
    "prop": "« Fe est un réactif, mais dans Fe<sup>2+</sup> + 2 e<sup>−</sup> = Fe il est à droite : inverse cette demi-équation. »",
    "ou": "exercices.js, ox.js",
    "page": "modules/module_6.html",
-   "commit": "",
+   "commit": "987ba44",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Chaque ligne fausse nomme le réactif et sa demi-équation : « Cu est un réactif, mais dans Cu²⁺ + 2 e⁻ = Cu il est à droite : inverse cette demi-équation. »"
   },
   {
    "id": "OR-07",
@@ -106,9 +123,12 @@ window.AUDIT = {
    "prop": "Une ligne pour la relation, une ligne pour le calcul, sans répétition.",
    "ou": "ox.js",
    "page": "modules/module_6.html",
-   "commit": "",
-   "avant": "",
-   "apres": ""
+   "commit": "7a262bc",
+   "avant": "captures/07.jpg",
+   "apres": "captures/07-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Une ligne pour la relation, une pour le calcul ; pas de répétition quand les nombres stœchiométriques sont égaux."
   },
   {
    "id": "OR-08",
@@ -120,9 +140,12 @@ window.AUDIT = {
    "prop": "Écrire « 3 chiffres significatifs » dans la question, ou accepter 2 chiffres.",
    "ou": "module_3_questions.html",
    "page": "modules/module_3_questions.html",
-   "commit": "",
+   "commit": "277d991",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "modifier",
+   "commentaire": "accepter 2 chiffres.",
+   "fait": "Réponses à 2 chiffres acceptées dans la série 3 et les exercices, y compris quand elles partent d'un résultat précédent arrondi à 2 chiffres. Les autres erreurs restent refusées."
   },
   {
    "id": "OR-09",
@@ -134,9 +157,13 @@ window.AUDIT = {
    "prop": "Correction automatique avec l'outil du dépôt, puis nouveau contrôle des pages affichées.",
    "ou": "ox.js, exercices.js, pages des modules",
    "page": "index.html",
-   "commit": "",
+   "commit": "1af0570",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Espaces insécables corrigées, pages affichées recontrôlées."
   }
- ]
+ ],
+ "phase": "resultat"
 };

@@ -225,3 +225,12 @@ sub, sup { font-size: .7em; line-height: 0; }
 .pf-saisie .pf-revois { margin-top: 8px !important; }
 .pf-saisie-l .calc-icone { margin-left: 2px; }
 .pf-fig-large { max-width: 640px; }
+
+/* bulle ⓘ : jamais séparée du mot qui la précède ni de la ponctuation qui la suit */
+.pf-colle { white-space: nowrap; }
+.pf-colle .bul-info { margin-right: 0; }
+.pf-colle .bul-bulle { white-space: normal; }
+
+/* série : signaux à comparer (deux écrans d'oscilloscope côte à côte) */
+.pf-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 600px) { .pf-duo { grid-template-columns: minmax(0, 1fr); } }

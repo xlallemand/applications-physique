@@ -64,7 +64,7 @@
   // « M(C2H6O) = 2 × 12 + 6 × 1 + 16 = 46 g/mol »
   function calculM(f, sansResultat) {
     const t = MOL.analyser(f).map(a => (a.n > 1 ? `${a.n} × ${MASSES[a.el]}` : `${MASSES[a.el]}`)).join(' + ');
-    return `M(${fH(f)}) = ${t}${sansResultat ? '' : ` = ${M(f)} g/mol`}`;
+    return `M(${fH(f)}) = ${t}${sansResultat ? '' : ` = ${M(f)} g/mol`}`;
   }
   const equation = (f, c) => ER.equationHTML([f, 'O2'], ['CO2', 'H2O'], c || coefs(f));
 
@@ -141,6 +141,11 @@
 
   // Valeur numérique et unité : p.label, p.valeur, p.unite, p.unites (choix proposés), p.uniteFixe, p.tol, p.indice,
   // p.diag(v) : diagnostic ciblé (v convertie dans l'unité attendue)
+  // réponse affichée dans la case : le résultat arrondi que donne la correction (dernier nombre en couleur, .c), sinon la valeur
+  function affichee(p) {
+    const l = String(p.solution || p.correction || '').match(/<span class="c">[^<]*/g), t = l && /[\d\s\u00a0\u202f]*\d(,\d+)?/.exec(l[l.length - 1].slice(16));
+    return t && egal(lire(t[0]), p.valeur, p.tol) ? t[0].trim() : fmt(p.valeur);
+  }
   function pValeur(zone, p, api) {
     const U = UNITES[p.unite], liste = p.unites || ['mol', 'g', 'gmol'];
     const d = el('div', 'co-valeur', `<span class="co-lab">${p.label}</span>
@@ -185,7 +190,7 @@
     function fermer() { champ.disabled = true; bVal.disabled = true; bUnites.forEach(b => { b.disabled = true; }); }
     return {
       montrer() {
-        champ.value = fmt(p.valeur);
+        champ.value = affichee(p);
         choisie = p.unite;
         bUnites.forEach((b, k) => b.classList.toggle('actif', liste[k] === p.unite));
         fermer();
@@ -506,6 +511,7 @@
         finie = true;
         bRep.parentNode.remove();
         etat.details.push({ vue, erreurs: erreursIci });
+        if (cb.apres) cb.apres(etat);      // exercices : garde les questions déjà faites
         const sol = p.solution || p.correction;
         if (ex) {
           // exercice : la correction détaillée (formule, grandeur isolée, application numérique)
@@ -522,7 +528,19 @@
         else { etat.fini = true; cb.fin(etat.vue ? 0 : etat.erreurs ? 1 : 2, etat); }
       }
     }
+    // exercice repris en route (q.reprise : détails des questions déjà faites) : elles sont repliées, avec leur correction
+    const deja = (q.reprise || []).slice(0, q.parties.length - 1);
+    if (deja.length) {
+      const d = el('details', 'co-faites', `<summary>${deja.length > 1 ? `Questions 1 ${deja.length > 2 ? 'à' : 'et'} ${deja.length}` : 'Question 1'} : déjà fait (revoir)</summary>`);
+      zone.appendChild(d);
+      deja.forEach(x => {
+        const p = q.parties[k++], sol = p.solution || p.correction, bon = p.options && p.options.find(y => y.id === p.bonne);
+        d.appendChild(el('div', 'co-partie', `${p.q ? `<p class="co-partie-q">${p.q}</p>` : ''}<div class="callout er-retour co-correction"><p><b>Correction</b></p><div>${sol || (bon ? `<p>${bon.label}</p>` : '')}</div></div>`));
+        etat.erreurs += x.erreurs; etat.vue = etat.vue || x.vue; etat.details.push(x);
+      });
+    }
     partie();
+    if (deja.length) setTimeout(() => zone.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
   }
 
   /* ============================================================
@@ -549,7 +567,7 @@
     function afficher() {
       if (idx >= qs.length) return fin();
       const q = qs[idx];
-      window.CO.question = q;               // question en cours (utile pour vérifier l'application)
+      window.CO.questionEnCours = q;        // question en cours (utile pour vérifier l'application)
       app.innerHTML = `<div class="er-card"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">${opts.titre}</h2>
           <p class="er-meta">${opts.etiquette || 'Question'} ${idx + 1}/${qs.length} · Score : <b data-a="score">${pts(score)}</b></p>
           <div class="progress-bar"><div class="progress-fill" style="width:${Math.round(idx / qs.length * 100)}%"></div></div></div>
@@ -589,7 +607,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser.' : 'Continue à t\'entraîner : relis bien les corrections.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">${opts.finTitre || 'Série terminée !'}</h2>
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${String(note).replace('.', ',')} / 20</div><p class="er-score-pct">${max === 20 ? '' : `${String(score).replace('.', ',')} points sur ${max} · `}${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${String(note).replace('.', ',')} / 20</div><p class="er-score-pct">${max === 20 ? '' : `${String(score).replace('.', ',')} points sur ${max} · `}${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">${opts.recapNom || 'Q'}${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">${opts.recommencer || '↺ Recommencer avec d\'autres questions'}</button>
         ${opts.suite ? `<a class="btn-primary" style="text-decoration:none" href="${opts.suite.href}">${opts.suite.label}</a>` : ''}</div></div>`;
@@ -606,7 +624,7 @@
       parties: [{ nom: 'La méthode', cours: 'module_1' }] },
     { n: 2, titre: 'Équilibrer une combustion', desc: 'Rappel sur l\'équilibrage, méthode C, H puis O, entraînement noté', fiche: 'fiche_2',
       parties: [{ nom: 'Équilibrer une combustion', cours: 'module_2_cours', entrainement: 'module_2' }] },
-    { n: 3, titre: 'Masse, quantité de matière, masse molaire', desc: 'n = m / M, masse molaire d\'une molécule ; avec un volume, m = ρ × V et n = c × V', fiche: 'fiche_3',
+    { n: 3, titre: 'Masse, quantité de matière, masse molaire', desc: 'n = m / M, masse molaire d\'une molécule ; avec un volume, m = ρ × V et n = c × V', fiche: 'fiche_3',
       // deux sous-modules de cours (avec une masse, avec un volume), puis les questions et la fiche
       sousModules: true,
       parties: [
@@ -615,7 +633,7 @@
         { nom: 'Masse et quantité de matière', questions: 'module_3' }] },
     { n: 4, titre: 'Les relations stœchiométriques', desc: 'Quantités consommées et formées, proportionnelles aux nombres stœchiométriques', fiche: 'fiche_4',
       parties: [{ nom: 'Relations stœchiométriques', cours: 'module_4_cours', questions: 'module_4' }] },
-    { n: 5, titre: 'L\'énergie libérée', desc: 'Pouvoir calorifique, E = PC × m', fiche: 'fiche_5',
+    { n: 5, titre: 'L\'énergie libérée', desc: 'Pouvoir calorifique, E = PC × m', fiche: 'fiche_5',
       parties: [{ nom: 'L\'énergie libérée', cours: 'module_5_cours', questions: 'module_5' }] },
     { n: 6, titre: 'L\'exemple du cours, pas à pas', desc: 'L\'exercice type résolu étape par étape, un deuxième exemple, puis des exercices complets d\'entraînement',
       parties: [{ nom: 'L\'exemple du cours', exemple: 'module_6', entrainement: 'module_6_entrainement', noms: { entrainement: 'Entraînement : exercices complets' } }] },
@@ -650,13 +668,13 @@
       ${fl([0])}
       ${cell(0, val(`m(${fH(f)})`, `${fmt(m)} g`), 'co-sch-v')}
       ${fl([0])}
-      ${cell(0, val(`n = m / M`, `${fmt(n)} mol`), 'co-sch-v')}
+      ${cell(0, val(`n = m / M`, `${fmt(n)} mol`), 'co-sch-v')}
       ${fl([0].concat(autresK, [2]), autresK)}
       ${esp.map((e, k) => `<div class="co-sch-c co-sch-rel" style="grid-column:${k + 1}"${k ? ' data-op="="' : ''}>${frac(`n(${fH(e)})`, c[k])}</div>`).join('')}
       ${fl([2].concat(autresK), autresK)}
       ${[2].concat(autresK).sort().map(k => cell(k, val(`n(${fH(esp[k])})`, `${fmt(ns[k])} mol`), 'co-sch-v' + (k === 2 ? '' : ' pointille'))).join('')}
       ${fl([2])}
-      ${cell(2, val(`m = n × M`, `${fmt(ns[2] * 44)} g`), 'co-sch-v')}
+      ${cell(2, val(`m = n × M`, `${fmt(ns[2] * 44)} g`), 'co-sch-v')}
     </div>`;
   }
 
@@ -698,7 +716,7 @@
     }
     h += fl([0]);
     r++;
-    h += cell(0, lig('n = m / M', def(v.n0) ? v.n0 : '?'), 'co-sch-v');
+    h += cell(0, lig('n = m / M', def(v.n0) ? v.n0 : '?'), 'co-sch-v');
     h += fl([0].concat(bas));
     r++;
     h += esp.map((e, k) => cell(k, frac(`n(${fH(e)})`, o.coefs ? c[k] : `<i>${c[k]}</i>`), 'co-sch-rel', k ? ' data-op="="' : '')).join('');
@@ -710,18 +728,18 @@
     if (masses.length) {
       h += fl(masses);
       r++;
-      h += masses.map(k => cell(k, lig(`m = n × M`, v['m' + k]), 'co-sch-v')).join('');
+      h += masses.map(k => cell(k, lig(`m = n × M`, v['m' + k]), 'co-sch-v')).join('');
     }
     if (v.E) {
       r++;
-      h += `<div class="co-sch-c co-sch-e" style="grid-column:1 / -1;grid-row:${r}"><span class="co-sch-e-t">Énergie · ${v.formuleE || 'E = PC × m'}</span>
-        <span class="co-sch-e-l">${v.E.map(([nom, x]) => `<span>${nom} = ${contenu(x)}</span>`).join('')}</span></div>`;
+      h += `<div class="co-sch-c co-sch-e" style="grid-column:1 / -1;grid-row:${r}"><span class="co-sch-e-t">Énergie · ${v.formuleE || 'E = PC × m'}</span>
+        <span class="co-sch-e-l">${v.E.map(([nom, x]) => `<span>${nom} = ${contenu(x)}</span>`).join('')}</span></div>`;
     }
     return `<div class="co-schema co-schema-donnees" role="group" aria-label="Schéma de la méthode : une colonne par espèce de l'équation">${h}</div>`;
   }
 
   window.CO = {
     COMB, MASSES, coefs, M, calculM, equation, fmt, lire, egal, UNITES, PARTIES, question, serie, indiceCombustion, menu, accueil, PLAN,
-    hasard, melanger: ER.melanger, fH, schema, schemaDonnees,
+    hasard, melanger: ER.melanger, fH, schema, schemaDonnees, affichee, confettis: ER.confettis,
   };
 })();

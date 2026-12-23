@@ -158,7 +158,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .co-pourquoi > div:not(.co-pq-fl) { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 120px; }
 .co-pourquoi b { font-size: 1.1rem; }
 .co-pourquoi span { font-size: .85rem; color: var(--ink-2); }
-.co-pq-mol { display: flex; gap: 8px; align-items: center; justify-content: center; min-height: 56px; --er-k: 1.1; }
+.co-pq-mol { display: flex; gap: 8px; align-items: center; justify-content: center; min-height: 56px; --er-k: 1.75; }
 .co-pq-fl { font-size: 2rem; font-weight: 800; }
 .cours-bloc .co-pourquoi { background: var(--sheet); }
 @media (max-width: 560px) { .co-pourquoi { flex-direction: column; gap: 6px; } .co-pq-fl { transform: rotate(90deg); line-height: 1; } }
@@ -300,3 +300,8 @@ sub, sup { font-size: .7em; line-height: 0; }
 /* Module 1 : énoncé d'une autre combustion que l'exemple (premier « À toi ») */
 .co-autre { background: var(--cle-bg); border-left: 4px solid var(--accent); border-radius: 12px; padding: 8px 12px; margin-bottom: 8px; }
 .co-autre-t { font-size: .74rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: 4px !important; }
+
+/* exercice repris en route : questions déjà faites, repliées */
+.co-faites { background: var(--paper); border-radius: 14px; padding: 10px 14px; margin-bottom: 14px; }
+.co-faites summary { cursor: pointer; font-weight: 700; color: var(--ink-2); min-height: 28px; }
+.co-faites[open] summary { margin-bottom: 8px; }

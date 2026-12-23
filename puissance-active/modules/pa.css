@@ -414,3 +414,13 @@ sub { font-size: .72em; }
 }
 /* pas de zoom par double appui sur les cases (iOS) */
 .sc-slot, .sc-palette { touch-action: manipulation; }
+
+/* ---------- graphiques u(t), i(t) et règle sur téléphone : textes d'au moins 10 px à l'écran ----------
+   (1 unité du dessin = 1 mm papier ; le graphique fait 180 mm de large) */
+@media (max-width: 640px) {
+  .lg-figure svg text, .lg-svg .lg-graphe text { font-size: 6.2px; }
+  .lg-svg .lg-r-corps text { font-size: 5.6px; }
+  .lg-figure .lg-mesure text, .lg-svg .lg-mesure text { font-size: 3.3px; }
+  .lg-figure .lg-mesure, .lg-svg .lg-mesure { transform: translateY(-1px) scale(1.85); }
+  .lg-figure .lg-impair, .lg-svg .lg-impair { display: none; }
+}

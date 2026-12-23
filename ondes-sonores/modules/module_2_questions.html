@@ -58,19 +58,19 @@ function purSpectre() {
 function hauteurSpectre() {
   const f = hasard([200, 300, 400, 500, 600, 700]), k = hasard(['violon', 'guitare', 'clarinette', 'flute']);
   return { theme: 'Hauteur d\'un son', enonce: `<p>Voici le spectre d'un son.</p>${figSpe(f, I[k].a, axeF(Math.ceil((f * (I[k].a.length + .5)) / 500) * 500))}`,
-    parties: [fq.nombre('Quelle est la hauteur de ce son (la fréquence de son fondamental) ?', 'f<sub>1</sub> =', f, 'Hz', { tol: 20, signe: false,
+    parties: [fq.nombre('Quelle est la hauteur de ce son (la fréquence de son fondamental) ?', 'f<sub>1</sub> =', f, 'Hz', { tol: 20, signe: false,
       diag: v => (proche(v, 2 * f, .05) ? 'C\'est l\'harmonique de rang 2 (la raie la plus haute, peut-être). La hauteur est donnée par le <b>fondamental</b> : la première raie.' : 'Lis la fréquence de la première raie (une ligne verticale tous les 100 Hz).'),
       solution: `<p>La première raie est à ${c(fmt(f) + ' Hz')} : c'est la fréquence du fondamental, la hauteur du son.</p>` })] };
 }
 function hauteurSignal() {
   const T = hasard([2, 2.5, 4, 5]), f = 1000 / T, k = hasard(['violon', 'clarinette', 'flute']), n = Math.floor(10 / T);
   return { theme: 'Fréquence d\'un son', enonce: `<p>Voici le signal d'un son (une ligne verticale par milliseconde).</p>${figSig(f, I[k].a)}`,
-    parties: [fq.nombre('Quelle est la période T du signal ? (Lis la durée de plusieurs motifs, puis divise.)', 'T =', T, 'ms', { tol: .1, signe: false,
+    parties: [fq.nombre('Quelle est la période T du signal ? (Lis la durée de plusieurs motifs, puis divise.)', 'T =', T, 'ms', { tol: .1, signe: false,
       diag: v => (proche(v, n * T) ? `C'est la durée de ${n} périodes : divise par ${n}.` : v > T ? 'C\'est plus que la durée d\'un motif : compte les motifs qui se répètent.' : 'Le motif complet se répète : cherche deux sommets les plus hauts voisins.'),
-      solution: calc(`${n} motifs durent ${fmt(n * T)} ms : T = ${fr(fmt(n * T) + ' ms', n)} = ${c(fmt(T) + ' ms')}`) }),
-      fq.nombre('Calcule la fréquence f de ce son.', 'f =', f, 'Hz', { rel: .01, signe: false,
-        diag: v => (proche(v, 1 / T, .02) ? 'T doit être en <b>secondes</b> : ' + fmt(T) + ' ms = ' + fmt(T / 1000) + ' s.' : 'f = 1 / T, avec T en s.'),
-        solution: calc(`f = ${fr('1', 'T')} = ${fr('1', fmt(T / 1000) + ' s')} = ${c(fmt(f) + ' Hz')}`) })] };
+      solution: calc(`${n} motifs durent ${fmt(n * T)} ms : T = ${fr(fmt(n * T) + ' ms', n)} = ${c(fmt(T) + ' ms')}`) }),
+      fq.nombre('Calcule la fréquence f de ce son.', 'f =', f, 'Hz', { rel: .01, signe: false,
+        diag: v => (proche(v, 1 / T, .02) ? 'T doit être en <b>secondes</b> : ' + fmt(T) + ' ms = ' + fmt(T / 1000) + ' s.' : 'f = 1 / T, avec T en s.'),
+        solution: calc(`f = ${fr('1', 'T')} = ${fr('1', fmt(T / 1000) + ' s')} = ${c(fmt(f) + ' Hz')}`) })] };
 }
 
 /* ---------- Groupe 3 : note jouée ---------- */
@@ -100,23 +100,23 @@ const G4 = () => melanger([[true, false], [false, true], [false, false]]).slice(
 /* ---------- Groupe 5 : harmoniques ---------- */
 function harmoniques() {
   const f = hasard([110, 125, 196, 220, 262, 330, 440]);
-  return { theme: 'Fréquences des harmoniques', enonce: `<p>Un instrument joue une note de fréquence f<sub>1</sub> = ${fmt(f)} Hz.</p>`,
-    parties: [{ type: 'gabarit', q: 'Quelles sont les fréquences de ses harmoniques de rangs 2, 3 et 4 ?', morceaux: ['f<sub>2</sub> =', { v: 2 * f }, 'Hz ; f<sub>3</sub> =', { v: 3 * f }, 'Hz ; f<sub>4</sub> =', { v: 4 * f }, 'Hz'],
-      diag: v => (proche(v[0], f + 2) || proche(v[1], f + 3) ? 'On multiplie par le rang : f<sub>n</sub> = n × f<sub>1</sub>.' : proche(v[0], f / 2) ? 'Les harmoniques ont des fréquences <b>plus grandes</b> que le fondamental : f<sub>n</sub> = n × f<sub>1</sub>.' : 'f<sub>n</sub> = n × f<sub>1</sub>.'),
-      solution: calc(`f<sub>2</sub> = 2 × ${fmt(f)} = ${c(fmt(2 * f) + ' Hz')} ; f<sub>3</sub> = 3 × ${fmt(f)} = ${c(fmt(3 * f) + ' Hz')} ; f<sub>4</sub> = 4 × ${fmt(f)} = ${c(fmt(4 * f) + ' Hz')}`) }] };
+  return { theme: 'Fréquences des harmoniques', enonce: `<p>Un instrument joue une note de fréquence f<sub>1</sub> = ${fmt(f)} Hz.</p>`,
+    parties: [{ type: 'gabarit', q: 'Quelles sont les fréquences de ses harmoniques de rangs 2, 3 et 4 ?', morceaux: ['f<sub>2</sub> =', { v: 2 * f }, 'Hz ; f<sub>3</sub> =', { v: 3 * f }, 'Hz ; f<sub>4</sub> =', { v: 4 * f }, 'Hz'],
+      diag: v => (proche(v[0], f + 2) || proche(v[1], f + 3) ? 'On multiplie par le rang : f<sub>n</sub> = n × f<sub>1</sub>.' : proche(v[0], f / 2) ? 'Les harmoniques ont des fréquences <b>plus grandes</b> que le fondamental : f<sub>n</sub> = n × f<sub>1</sub>.' : 'f<sub>n</sub> = n × f<sub>1</sub>.'),
+      solution: calc(`f<sub>2</sub> = 2 × ${fmt(f)} = ${c(fmt(2 * f) + ' Hz')} ; f<sub>3</sub> = 3 × ${fmt(f)} = ${c(fmt(3 * f) + ' Hz')} ; f<sub>4</sub> = 4 × ${fmt(f)} = ${c(fmt(4 * f) + ' Hz')}`) }] };
 }
 function rang() {
   const f = hasard([100, 125, 200, 250]), n = entre(3, 9);
   return { theme: 'Rang d\'un harmonique', enonce: `<p>Le fondamental d'un son est à ${fmt(f)} Hz. Son spectre a une raie à ${fmt(n * f)} Hz.</p>`,
-    parties: [fq.nombre('Quel est le rang de cet harmonique ?', 'n =', n, '', { tol: .01, signe: false,
-      diag: v => (proche(v, n * f) ? 'Le rang est un nombre sans unité : n = f<sub>n</sub> / f<sub>1</sub>.' : 'n = f<sub>n</sub> / f<sub>1</sub>.'),
-      solution: calc(`n = ${fr('f<sub>n</sub>', 'f<sub>1</sub>')} = ${fr(fmt(n * f) + ' Hz', fmt(f) + ' Hz')} = ${c(String(n))}`) })] };
+    parties: [fq.nombre('Quel est le rang de cet harmonique ?', 'n =', n, '', { tol: .01, signe: false,
+      diag: v => (proche(v, n * f) ? 'Le rang est un nombre sans unité : n = f<sub>n</sub> / f<sub>1</sub>.' : 'n = f<sub>n</sub> / f<sub>1</sub>.'),
+      solution: calc(`n = ${fr('f<sub>n</sub>', 'f<sub>1</sub>')} = ${fr(fmt(n * f) + ' Hz', fmt(f) + ' Hz')} = ${c(String(n))}`) })] };
 }
 
 /* ---------- Groupe 6 : vocabulaire ---------- */
 const VOCAB = [
   () => fq.choix('Deux instruments différents jouent la même note. Leurs sons ont :', [o('ok', 'la même hauteur et des timbres différents'), o('inv', 'des hauteurs différentes et le même timbre'), o('tout', 'la même hauteur et le même timbre')], 'ok',
-    { colonne: true, indices: { inv: 'Même note = même fondamental = même hauteur.', tout: 'On reconnaît pourtant chaque instrument : les harmoniques diffèrent.' }, solution: '<p>Même note : même hauteur. Instruments différents : harmoniques différents, timbres différents.</p>' }),
+    { colonne: true, indices: { inv: 'Même note = même fondamental = même hauteur.', tout: 'On reconnaît pourtant chaque instrument : les harmoniques diffèrent.' }, solution: '<p>Même note : même hauteur. Instruments différents : harmoniques différents, timbres différents.</p>' }),
   () => fq.choix('Un son est d\'autant plus aigu que :', [o('ok', 'la fréquence de son fondamental est grande'), o('amp', 'son amplitude est grande'), o('harm', 'il a beaucoup d\'harmoniques')], 'ok',
     { colonne: true, indices: { amp: 'L\'amplitude donne un son plus fort, pas plus aigu.', harm: 'Les harmoniques changent le timbre, pas la hauteur.' }, solution: '<p>Son aigu : grande fréquence du fondamental. Son grave : petite fréquence.</p>' }),
   () => fq.choix('Le timbre d\'un son dépend :', [o('ok', 'de ses harmoniques (nombre et amplitudes), donc de la forme du signal'), o('f1', 'de la fréquence de son fondamental'), o('T', 'de la période du signal')], 'ok',

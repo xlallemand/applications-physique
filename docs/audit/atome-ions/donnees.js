@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "atome-ions",
  "titre": "Audit : atome et ions",
  "date": "23/12/2026, branche TSpe",
- "resume": "<p>Application juste et bien pensée : simulateurs clairs, séries variées, chaque mauvaise réponse a son explication. Le défaut principal est sur téléphone : dans le module « Former un ion », le dessin de l'atome devient minuscule et des textes se superposent.</p><p><b>7 propositions</b> (AI-01 à AI-07). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>7 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>Le dessin de « Former un ion » garde une taille utilisable sur tout téléphone, K⁺ et Ca²⁺ sont dans la série et le simulateur, et deux fiches « À retenir » sont ajoutées.</p>",
  "verifie": [
   "Lecture de tout le code des simulateurs et des deux séries (questions, corrections, messages d'erreur).",
   "Séries tirées 12 fois chacune (environ 240 questions) : réponses numériques affichées puis retapées, toutes acceptées ; toutes les mauvaises options essayées, toutes ont une explication ; ordre des réponses mélangé.",
@@ -22,9 +22,12 @@ window.AUDIT = {
    "prop": "Sur petit écran, laisser la page défiler et garantir au moins 180 px au dessin ; placer « atome (neutre) » sous les nombres de protons et de neutrons ; ne garder les deux encadrés de texte que dans l'onglet « Charges ».",
    "ou": "at.css (page de simulation), ion.js",
    "page": "modules/module_3_simulation.html",
-   "commit": "",
-   "avant": "",
-   "apres": ""
+   "commit": "d25d6c6 f202817",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "La page défile quand l'écran est court : dessin d'au moins 185 px (42 px avant), jamais sous les textes. L'encadré sur la stabilité est dans l'onglet « Charges » (« stable » ou « pas stable » reste écrit à côté du nom de l'ion), la consigne dans l'onglet « Électrons ». Même réglage au module 1."
   },
   {
    "id": "AI-02",
@@ -36,9 +39,12 @@ window.AUDIT = {
    "prop": "Ajouter K<sup>+</sup> et Ca<sup>2+</sup> à la question sur les noms (elle ne demande pas de configuration), et une phrase dans le simulateur : « À connaître aussi : K<sup>+</sup> (potassium) et Ca<sup>2+</sup> (calcium), éléments après l'argon ».",
    "ou": "series.js (IONS_NOMS), ion.js (NOMS)",
    "page": "modules/module_4_questions.html",
-   "commit": "",
-   "avant": "",
-   "apres": ""
+   "commit": "8db5a52",
+   "avant": "captures/02.jpg",
+   "apres": "captures/02-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "K⁺ et Ca²⁺ dans la question sur les noms, et une phrase dans le simulateur."
   },
   {
    "id": "AI-03",
@@ -50,9 +56,12 @@ window.AUDIT = {
    "prop": "Une fiche « À retenir » par thème (l'atome, les ions), au format des autres applications, avec le lien vers la série.",
    "ou": "nouvelles pages fiche_1.html et fiche_2.html, PLAN de at.js",
    "page": "index.html",
-   "commit": "",
+   "commit": "d797d9a",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Fiche du module 1 (l'atome) et fiche du module 3 (les ions), avec les liens vers le simulateur et la série."
   },
   {
    "id": "AI-04",
@@ -64,9 +73,12 @@ window.AUDIT = {
    "prop": "Une phrase sous le dessin : « Le dessin n'est pas à l'échelle : l'atome est environ 100 000 fois plus grand que son noyau », et deux questions dans la série du module 2 : rapport des tailles, masse approchée d'un atome (A × masse d'un nucléon).",
    "ou": "construire.js, series.js",
    "page": "modules/module_1_simulation.html",
-   "commit": "",
-   "avant": "",
-   "apres": ""
+   "commit": "26015b4",
+   "avant": "captures/04.jpg",
+   "apres": "captures/04-apres.jpg",
+   "choix": "modifier",
+   "commentaire": "seulement la phrase sous le dessin (pas de questions)",
+   "fait": "Phrase ajoutée à côté du dessin du module 1 ; pas de nouvelles questions."
   },
   {
    "id": "AI-05",
@@ -78,9 +90,12 @@ window.AUDIT = {
    "prop": "Titre « Cet ion est-il stable ? » et conclusion « cet ion n'est pas stable », comme dans le simulateur.",
    "ou": "series.js (qExiste)",
    "page": "modules/module_4_questions.html",
-   "commit": "",
+   "commit": "65a97cd",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "« Cet ion est-il stable ? » et « cet ion n'est pas stable »."
   },
   {
    "id": "AI-06",
@@ -92,9 +107,12 @@ window.AUDIT = {
    "prop": "Garder les défis réussis dans le navigateur.",
    "ou": "at.js (AT.defis)",
    "page": "modules/module_3_simulation.html",
-   "commit": "",
+   "commit": "4ff750e",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Défis gardés au rechargement ; bouton « Refaire les défis » quand tous sont réussis."
   },
   {
    "id": "AI-07",
@@ -106,9 +124,13 @@ window.AUDIT = {
    "prop": "Correction automatique avec l'outil du dépôt, puis nouveau contrôle des pages affichées.",
    "ou": "at.js, construire.js, series.js",
    "page": "modules/module_1_simulation.html",
-   "commit": "",
+   "commit": "0249992",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Espaces insécables corrigées, y compris dans les dessins de l'atome (partagés avec « Classification périodique » et « Lewis »)."
   }
- ]
+ ],
+ "phase": "resultat"
 };

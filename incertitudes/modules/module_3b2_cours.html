@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : incertitude de type B — Incertitudes de mesure</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="inc.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="inc.js"></script>
+<script src="figures.js"></script>
+<script src="situations.js"></script>
+<script src="calculatrices.js"></script>
+<script src="notice.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 3 · COURS</span>
+    <h2 class="er-titre">Choisir la bonne ligne de la notice</h2>
+    <p class="er-contexte">Un multimètre mesure des tensions et des intensités, sur plusieurs calibres. Sa notice donne une précision Δ pour chaque cas.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours du module 3, deuxième partie (suite) : précision donnée par la notice (étapes communes : modules/notice.js).
+   Choisir la bonne ligne de la notice d'un multimètre.
+   ============================================================ */
+new COURS.Cours(document.getElementById('etapes'), INC.coursNotice({ partie: 'ligne', suite: ['module_3c_cours.html', 'Suite du cours : grandeur calculée →'], fiche: 'fiche_3.html#ligne' }));
+INC.menu('module_3b2_cours');
+</script>
+</body>
+</html>

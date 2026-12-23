@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "equations-physique-mobile",
  "titre": "Audit : équations en physique (smartphone)",
  "date": "23/12/2026, branche TSpe",
- "resume": "<p>Application très riche et sans erreur : 110 grandeurs à isoler et 108 combinaisons d'équations, toutes vérifiées par le calcul. À revoir : le réglage « Ma classe », qui laisse passer des formules de Terminale en Seconde.</p><p><b>3 propositions</b> (EPM-01 à EPM-03). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>1 modification réalisée</b>. Chaque modification a ses propres commits.</p><p>Sur téléphone, la question, l'éditeur et « Vérifier l'étape » tiennent dans l'écran pour la plupart des équations.</p>",
  "verifie": [
   "110 résolutions vérifiées ligne par ligne avec 5 jeux de valeurs chacune (2 015 lignes) : toutes les égalités sont justes, toutes les résolutions finissent sur la grandeur demandée.",
   "108 questions de combinaison : la résolution affichée et la forme attendue donnent la même valeur dans tous les cas.",
@@ -24,7 +24,9 @@ window.AUDIT = {
    "page": "modules/seance.html#comp=MU3",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "refuser",
+   "commentaire": ""
   },
   {
    "id": "EPM-02",
@@ -38,7 +40,9 @@ window.AUDIT = {
    "page": "modules/decouverte.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "refuser",
+   "commentaire": ""
   },
   {
    "id": "EPM-03",
@@ -50,9 +54,13 @@ window.AUDIT = {
    "prop": "Tant que l'élève n'a rien fait, ne pas répéter l'équation dans « Ta résolution » ; mettre les quatre boutons d'aide sur une seule ligne.",
    "ou": "modules/question.js, epm.css",
    "page": "modules/seance.html",
-   "commit": "",
-   "avant": "",
-   "apres": ""
+   "commit": "3343600",
+   "avant": "captures/03.jpg",
+   "apres": "captures/03-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Les quatre aides sont sur une ligne, l'équation n'apparaît dans « Ta résolution » qu'après la première étape juste, l'en-tête et la consigne sont plus courts. À 390 × 844 px, « Vérifier l'étape » est visible dès le début pour la plupart des compétences ; il reste sous l'écran pour les équations les plus hautes (sinus, racines, puissances) et pour les questions à plusieurs équations."
   }
- ]
+ ],
+ "phase": "resultat"
 };

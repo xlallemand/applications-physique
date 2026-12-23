@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "refraction",
  "titre": "Audit : réfraction",
  "date": "23/12/2026, branche TSpe",
- "resume": "<p>Application solide : manipulations soignées, simulateur proche du TP, calculs guidés pas à pas. Une panne à corriger en priorité : environ une série notée sur cinq se bloque avant la fin.</p><p><b>5 propositions</b> (RF-01 à RF-05). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>5 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>La série notée ne peut plus se bloquer, les énoncés écrivent « du verre », la loi se construit sur deux lignes sur téléphone et le parcours 2 explique la réflexion totale en quelques lignes.</p>",
  "verifie": [
   "Textes des 10 pages lus, valeurs du cours et des exercices recalculées : justes.",
   "Série du module 4 : 1 750 questions générées et leurs figures dessinées, pour repérer les tirages impossibles ; blocage reproduit à l'écran.",
@@ -22,9 +22,12 @@ window.AUDIT = {
    "prop": "Limiter l'angle à 38° du verre vers l'air et à 45° de l'eau vers l'air dans ces deux types de questions.",
    "ou": "modules/series.js (schemaCorrect, ecrireLoi)",
    "page": "modules/module_4_questions.html",
-   "commit": "",
+   "commit": "bf63dc2",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Angle d'incidence limité à 38° du verre vers l'air et à 45° de l'eau vers l'air. 1 500 questions tirées et dessinées sans erreur."
   },
   {
    "id": "RF-02",
@@ -36,9 +39,12 @@ window.AUDIT = {
    "prop": "Ajouter la forme « du verre », « du plexiglas », « de l'eau » à chaque milieu.",
    "ou": "modules/series.js, rf.js (MILIEUX)",
    "page": "modules/module_4_questions.html",
-   "commit": "",
+   "commit": "bf63dc2",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Chaque milieu a sa forme : « de l'air », « de l'eau », « du verre », « du plexiglas », « du milieu inconnu »."
   },
   {
    "id": "RF-03",
@@ -50,9 +56,12 @@ window.AUDIT = {
    "prop": "Passer à la ligne après le signe =, un membre par ligne.",
    "ou": "modules/rf.js, rf.css",
    "page": "modules/module_3b_manip.html",
-   "commit": "",
-   "avant": "",
-   "apres": ""
+   "commit": "bf63dc2",
+   "avant": "captures/03.jpg",
+   "apres": "captures/03-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Quand les sept cases ne tiennent pas, le second membre passe à la ligne après la case du signe =."
   },
   {
    "id": "RF-04",
@@ -64,9 +73,12 @@ window.AUDIT = {
    "prop": "Un encart facultatif dans le parcours 2 : « si sin(i₂) dépasse 1, il n'y a pas de rayon réfracté ».",
    "ou": "modules/module_3c_manip.html",
    "page": "modules/module_3c_manip.html",
-   "commit": "",
+   "commit": "bf63dc2",
    "avant": "",
-   "apres": ""
+   "apres": "captures/04-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Encart facultatif dans le parcours 2, sous la situation du prisme (sortie du verre vers l'air) : avec 50°, sin(i₂) ≈ 1,15, donc pas de rayon réfracté."
   },
   {
    "id": "RF-05",
@@ -78,9 +90,13 @@ window.AUDIT = {
    "prop": "Passer l'outil typographique.",
    "ou": "modules/*.js, *.html",
    "page": "modules/module_3a_cours.html",
-   "commit": "",
+   "commit": "bf63dc2",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "133 espaces insécables ajoutées. Il reste quatre textes de figures signalés par l'outil, sans effet : le texte d'un schéma ne passe jamais à la ligne."
   }
- ]
+ ],
+ "phase": "resultat"
 };

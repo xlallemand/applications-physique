@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "proportionnalite",
  "titre": "Audit : proportionnalité",
  "date": "23/12/2026, branche TSpe",
- "resume": "<p>Cours clair, trois méthodes bien montrées et beaucoup de contextes de physique-chimie. Le point faible, ce sont les séries : la bonne réponse est presque toujours la première, les questions ne changent jamais et la correction n'explique pas.</p><p><b>7 propositions</b> (PN-01 à PN-07). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>7 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>Les six séries partagent maintenant un seul moteur : 10 questions tirées au hasard, choix mélangés, valeurs qui changent, explication à chaque question, 2 points du premier coup, 1 après une erreur, 0 si la réponse est affichée. Les fiches écrivent un calcul par ligne.</p>",
  "verifie": [
   "Code des six séries relu en entier : classements directe / inverse / aucune et réponses justes.",
   "Exemples des cours et des trois fiches recalculés : justes.",
@@ -22,9 +22,12 @@ window.AUDIT = {
    "prop": "Mélanger les choix à l'affichage (sauf la liste fixe directe / inverse / aucune).",
    "ou": "module_5.html, module_8.html, module_9.html",
    "page": "modules/module_5.html",
-   "commit": "",
+   "commit": "43d7c97",
    "avant": "",
-   "apres": ""
+   "apres": "captures/01-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Les choix sont mélangés à chaque question, sauf la liste fixe directe / inverse / aucune des deux."
   },
   {
    "id": "PN-02",
@@ -36,9 +39,12 @@ window.AUDIT = {
    "prop": "Une réserve de 15 à 20 situations par série avec des valeurs tirées au hasard, et 10 questions par essai.",
    "ou": "module_2, 3, 5, 6, 8 et 9.html",
    "page": "modules/module_3.html",
-   "commit": "",
+   "commit": "43d7c97",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Réserves : 18 et 22 situations écrites, tableaux de valeurs tirés au hasard, 20 situations de calcul (8 avec une valeur pour 1 unité, 7 sans, 5 inverses), 8 questions sur les méthodes, 12 contextes de graphiques. Chaque essai en tire 10."
   },
   {
    "id": "PN-03",
@@ -50,9 +56,12 @@ window.AUDIT = {
    "prop": "Une phrase par situation : le rapport ou le produit qui reste constant, ou un contre-exemple chiffré (côté 2 → aire 4 ; côté 4 → aire 16).",
    "ou": "module_2.html, module_3.html, module_5.html",
    "page": "modules/module_2.html",
-   "commit": "",
+   "commit": "43d7c97",
    "avant": "",
-   "apres": ""
+   "apres": "captures/03-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Chaque situation a sa phrase : le rapport ou le produit constant, ou un contre-exemple chiffré (côté de 2 cm : 4 cm² ; côté de 4 cm : 16 cm²)."
   },
   {
    "id": "PN-04",
@@ -64,9 +73,12 @@ window.AUDIT = {
    "prop": "Points complets au premier essai, moitié après une erreur, 0 si la réponse est affichée, comme dans les applications plus récentes.",
    "ou": "module_5.html, module_6.html, module_9.html",
    "page": "modules/module_6.html",
-   "commit": "",
+   "commit": "43d7c97",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "2 points du premier coup, 1 point après au moins une erreur, 0 si la réponse est affichée ; note sur 20."
   },
   {
    "id": "PN-05",
@@ -78,9 +90,12 @@ window.AUDIT = {
    "prop": "Remplacer trois situations : deux inverses (Boyle-Mariotte, durée et vitesse) et une sans le 1 (60 Wh pour 0,4 kg).",
    "ou": "module_6.html",
    "page": "modules/module_6.html",
-   "commit": "",
+   "commit": "43d7c97",
    "avant": "",
-   "apres": ""
+   "apres": "captures/05-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "L'entraînement du module 2 contient à chaque essai deux proportionnalités inverses (gaz, trajet, pompes, batterie, longueur d'onde) et trois situations directes sans le 1."
   },
   {
    "id": "PN-06",
@@ -92,9 +107,12 @@ window.AUDIT = {
    "prop": "Remplacer ces styles par ceux du portail. Même réglage à faire dans conversions, equations-en-physique et puissances-10.",
    "ou": "module_2, 3, 5, 6, 8 et 9.html",
    "page": "modules/module_5.html",
-   "commit": "",
+   "commit": "43d7c97",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Les six pages n'utilisent plus que les styles du portail : elles fonctionnent sans connexion."
   },
   {
    "id": "PN-07",
@@ -106,9 +124,13 @@ window.AUDIT = {
    "prop": "Passer l'outil typographique et mettre un calcul par ligne.",
    "ou": "fiche_1.html, fiche_2.html, fiche_3.html",
    "page": "modules/fiche_2.html",
-   "commit": "",
-   "avant": "",
-   "apres": ""
+   "commit": "43d7c97",
+   "avant": "captures/07.jpg",
+   "apres": "captures/07-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Fiches 1, 2 et 3 : vraies fractions, un calcul par ligne, espaces insécables. Le nom de l'axe vertical des graphiques ne recouvre plus la graduation du haut."
   }
- ]
+ ],
+ "phase": "resultat"
 };

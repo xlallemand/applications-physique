@@ -37,7 +37,7 @@
 const { exemple } = COURS;
 const { o, fq, fr, rac, demo, fmt, versCours, ecrireU, ecrireX, figEchelle, figBarre, formuleB, partieB, TYPES_B } = INC;
 const B = id => TYPES_B.find(b => b.id === id), ech = b => figEchelle(Object.assign({ grad: b.a, x: b.x, unite: b.U }, b.sc));
-const calcul = b => demo([formuleB(b), `= ${fr(fmt(b.a), rac('3'))}`, `= ${ecrireU(b.u)} ${b.U}`]);
+const calcul = b => demo([formuleB(b), `= ${fr(fmt(b.a), rac('3'))}`, `= ${ecrireU(b.u)} ${b.U}`]);
 const res = b => `<p class="inc-res">${INC.resultat(b.gr, b.x, b.u, b.U)}</p>`;
 
 /* ---------- 1. Type A ou type B ---------- */
@@ -57,7 +57,7 @@ function etape2(c) {
     ${exemple(`<p>On lit un volume sur une éprouvette.</p>${ech(b)}<p>De 40 à 45 mL, il y a 5 intervalles : une graduation vaut 1 mL.</p><p>V = 46 mL</p>${calcul(b)}${res(b)}`)}`);
   c.aToi(k, [{ titre: 'Un thermomètre', enonce: ech(t), parties: [
     versCours(fq.nombre('Que vaut une graduation ?', '1 graduation =', .5, '°C', { signe: false, tol: 0, diag: v => (v === 1 ? '1 °C, c\'est l\'écart entre deux traits numérotés : il y a 2 intervalles entre eux.' : 'Compte les intervalles entre deux traits numérotés.'), solution: '<p>De 19 à 20 °C, il y a 2 intervalles : 0,5 °C chacun.</p>' })),
-    versCours(fq.nombre('Quelle température lis-tu ?', 'θ =', 21.5, '°C', { signe: false, tol: 0, indice: 'Pars du trait numéroté juste avant le repère, et compte les graduations.', solution: '<p>Une graduation après 21 °C : 21,5 °C.</p>' })),
+    versCours(fq.nombre('Quelle température lis-tu ?', 'θ =', 21.5, '°C', { signe: false, tol: 0, indice: 'Pars du trait numéroté juste avant le repère, et compte les graduations.', solution: '<p>Une graduation après 21 °C : 21,5 °C.</p>' })),
     versCours(partieB(t, { q: `Formule fournie : ${formuleB(t)}. Calcule l'incertitude-type.` })),
     versCours({ type: 'resultat', q: 'Écris le résultat.', nom: 'θ', x: t.x, u: t.u, unite: '°C', solution: res(t) })] }]);
   return k;
@@ -66,7 +66,7 @@ function etape2(c) {
 function etape3(c) {
   const k = c.carte('3. Lire une notice'), b = B('pipette'), m = B('balance');
   c.ajouter(k, `<div class="cours-bloc"><p>Sans graduation à lire, on utilise l'indication du fabricant.</p><div class="cle"><p>Verrerie jaugée, <b>tolérance t</b> :</p><p class="ph-formule">u(x) = ${fr('t', rac('3'))}</p><p>Appareil à affichage numérique, <b>précision Δ</b> :</p><p class="ph-formule">u(x) = ${fr('Δ', rac('3'))}</p></div><p>Ces formules sont données dans l'énoncé.</p></div>
-    ${exemple(`<p>Sur une pipette jaugée est écrit « 10 mL ± 0,04 mL ». La tolérance est t = 0,04 mL.</p>${calcul(b)}${res(b)}${figBarre({ x: b.x, u: .023, nom: 'V', unite: 'mL' })}`)}`);
+    ${exemple(`<p>Sur une pipette jaugée est écrit « 10 mL ± 0,04 mL ». La tolérance est t = 0,04 mL.</p>${calcul(b)}${res(b)}${figBarre({ x: b.x, u: .023, nom: 'V', unite: 'mL' })}`)}`);
   c.aToi(k, [{ titre: 'Une balance', enonce: `<p>Une balance affiche 2,25 g. Sa notice indique une précision Δ = 0,02 g.</p><p>Formule fournie : ${formuleB(m)}</p>`, parties: [
     versCours(partieB(m)), versCours({ type: 'resultat', q: 'Écris le résultat.', nom: 'm', x: m.x, u: m.u, unite: 'g', solution: res(m) })] }]);
   return k;

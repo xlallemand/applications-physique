@@ -76,7 +76,7 @@ const at = NOM.atelier({ zone: document.getElementById('tache'), cle: 'prise-en-
   tache(x) {
     const k = TACHES.indexOf(x) + 1, nomEc = x.ec === 'semi' ? 'semi-développée' : 'développée';
     return {
-      titre: `${k} / ${TACHES.length} · ${x.titre}`,
+      titre: `${k} / ${TACHES.length} · ${x.titre}`,
       enonce: `<p>${x.consigne}</p><p>Reproduis cette formule ${nomEc}, puis valide.</p>${NOM.dessin(x.s, { ecriture: x.ec, label: 'Formule à reproduire' })}`,
       parties: [ORGA.partieDessin(x.s, { ecriture: x.ec, hydrogenes: 'eleve', brute: AIDES.active('brute'), q: '' })],
     };

@@ -13,6 +13,7 @@
 <script src="../tuiles.js"></script>
 <script src="../fiches.js"></script>
 <script src="../aide-rules.js"></script>
+<script src="../solutions.js"></script>
 <style>
     :root {
         --app-accent-50:  var(--paper);
@@ -1078,8 +1079,7 @@ function resetSolveExercise() {
 function verifyStep() {
     if (isSlotEmpty(state.left) || isSlotEmpty(state.right)) {
         showFeedback("✕ Complète les deux membres de l'équation avant de vérifier.", false);
-        hadError = true;
-        return;
+        return;                                  // case oubliée : pas une erreur de calcul
     }
     let equationTrue = true;
     for (let i = 0; i < 5 && equationTrue; i++) {
@@ -1265,8 +1265,8 @@ function renderModule7Intro() {
         <span class="content-module-badge">MODULE 3 · ENTRAÎNEMENT</span>
         <h2 class="text-2xl font-bold text-indigo-900 mb-3">Entraînement</h2>
         <p class="text-gray-700 mb-2">Tu vas résoudre des équations comportant des termes additifs (+ et −), issues de situations physiques variées. Les équations sont déjà écrites : il ne reste qu'à déplacer les éléments pour isoler la grandeur demandée.</p>
-        <p class="text-gray-700 mb-2"><b>Notation :</b> 2 points si l'équation est résolue en plusieurs étapes sans aucune erreur, 1 point s'il y a eu au moins une erreur avant d'y arriver, 0 point en cas d'abandon. La note finale est donnée en pourcentage.</p>
-        <p class="text-gray-700 mb-2"><b>Bonus ultime :</b> si l'équation est résolue en une seule étape, de tête, vous remportez 3 points. La note finale peut alors dépasser 100% !</p>
+        <p class="text-gray-700 mb-2"><b>Notation :</b> 2 points si l'équation est résolue en plusieurs étapes sans aucune erreur, 1 point s'il y a eu au moins une erreur avant d'y arriver, 0 point si tu affiches la solution. La note finale est donnée en pourcentage.</p>
+        <p class="text-gray-700 mb-2"><b>Bonus ultime :</b> si l'équation est résolue en une seule étape, de tête, tu remportes 3 points. La note finale peut alors dépasser 100% !</p>
         <button onclick="startModule7Graded()" type="button" class="btn-primary mt-2">Commencer →</button>
       </div>`;
 }
@@ -1290,7 +1290,7 @@ function renderModule7Question() {
         <p class="unit-legend mb-2">${q.legend}</p>
         <div class="eq-line-static text-lg md:text-2xl my-4">${q.staticEqHtml}</div>
         <p class="font-bold text-indigo-900">Exprimer ${targetLabel(q)}.</p>
-        <div class="text-right mt-2"><button onclick="abandonQuestion7()" type="button" class="btn-small">Abandonner cette question →</button></div>
+        <div class="text-right mt-2"><button id="epSolution" onclick="afficherSolution()" type="button" class="btn-small">Afficher la solution</button></div>
       </div>
       <div class="bg-white rounded-xl shadow-lg p-6">${solveEditorHTML()}</div>`;
     startSolveExercise({
@@ -1306,9 +1306,14 @@ function renderModule7Question() {
     });
 }
 function nextModule7Question(){ m7Idx++; renderModule7Question(); }
-function abandonQuestion7(){
+// « Afficher la solution » : 0 point, résolution étape par étape (../solutions.js), puis question suivante
+function afficherSolution() {
+    if (resolved) return;
+    resolved = true;
+    if (window.DragDrop) DragDrop.cleanupGhosts();
+    document.getElementById('epSolution').disabled = true;
     m7Answers.push({ num: m7Idx+1, pts: 0, max: 2 });
-    m7Idx++; renderModule7Question();
+    EPS.montrer(EPS.m7[m7Idx], '<button onclick="nextModule7Question()" type="button" class="btn-primary">Question suivante →</button>');
 }
 function finishModule7() {
     const pct = Math.round(m7Score / m7MaxScore * 100);
@@ -1320,8 +1325,8 @@ function finishModule7() {
       <div class="bg-white rounded-xl shadow-lg p-8 text-center">
         <h2 class="text-2xl font-bold text-indigo-900 mb-2">Entraînement terminé !</h2>
         ${isMax ? `<p class="text-lg font-bold text-amber-600 mb-2">🏆 Score maximal ! Bravo, c'est un sans-faute parfait !</p>` : ''}
-        <p style="font-size:2.6rem;font-weight:900;color:var(--accent);letter-spacing:-.03em;line-height:1.1;margin:6px 0 4px">${String(note).replace('.', ',')} / 20</p>
-        <p class="text-lg text-gray-700 mb-4">Score : ${m7Score} / ${m7MaxScore} points (${pct}%)</p>
+        <p style="font-size:2.6rem;font-weight:900;color:var(--accent);letter-spacing:-.03em;line-height:1.1;margin:6px 0 4px">${String(note).replace('.', ',')} / 20</p>
+        <p class="text-lg text-gray-700 mb-4">Score : ${m7Score} / ${m7MaxScore} points (${pct}%)</p>
         <button onclick="startModule7Graded()" type="button" class="btn-secondary">↺ Recommencer l'entraînement</button>
         <a href="module_8.html" class="inline-block btn-primary ml-2" style="text-decoration:none">Module 4 : les fonctions réciproques →</a>
         <div class="text-sm font-bold text-gray-500 mt-6 mb-2 text-left">Détail des points</div>

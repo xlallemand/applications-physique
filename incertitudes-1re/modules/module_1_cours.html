@@ -39,7 +39,7 @@ const vals = (v0, pas, n) => Array.from({ length: n }, (_, i) => +(v0 + i * pas)
 const D1 = { txt: 'Douze groupes mesurent la distance focale f \' de la même lentille.', L: [12.5, 12.4, 12.5, 12.6, 12.5, 12.3, 12.6, 12.5, 12.4, 12.7, 12.5, 12.6], vals: vals(12.3, .1, 5), dec: 1, nom: 'f \'', unite: 'cm' };
 const D2 = { txt: 'Dix groupes répètent le même titrage et notent le volume à l\'équivalence V<sub>E</sub>.', L: [12.4, 12.3, 12.5, 12.4, 12.2, 12.4, 12.5, 12.3, 12.4, 12.6], vals: vals(12.2, .1, 5), dec: 1, nom: 'V<sub>E</sub>', unite: 'mL' };
 // deux histogrammes à comparer : célérité du son, puis période d'un son
-const P = { txt: 'On mesure la célérité du son avec deux micros, placés à 0,50 m puis à 1,50 m l\'un de l\'autre.', nom: 'v', unite: INC.MS, dec: 0, vals: vals(328, 4, 7), a: ['Micros à 1,50 m', [0, 0, 3, 7, 2, 0, 0]], b: ['Micros à 0,50 m', [1, 2, 2, 3, 2, 1, 1]],
+const P = { txt: 'On mesure la célérité du son avec deux micros, placés à 0,50 m puis à 1,50 m l\'un de l\'autre.', nom: 'v', unite: INC.MS, dec: 0, vals: vals(328, 4, 7), a: ['Micros à 1,50 m', [0, 0, 3, 7, 2, 0, 0]], b: ['Micros à 0,50 m', [1, 2, 2, 3, 2, 1, 1]],
   txt2: 'Deux groupes mesurent douze fois la période du même son.', p2: { nom: 'T', unite: 'ms', dec: 2, vals: vals(2.21, .02, 7), a: ['Groupe A', [2, 1, 2, 3, 1, 2, 1]], b: ['Groupe B', [0, 1, 3, 6, 2, 0, 0]], bon: 'b' } };
 new COURS.Cours(document.getElementById('etapes'), [
   E.variabilite('1. La mesure varie'),

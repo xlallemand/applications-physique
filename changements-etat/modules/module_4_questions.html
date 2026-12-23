@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 4 : questions sur Q = m L — Chapitre 11 : Changements d'état et transferts thermiques</title>
+<title>Module 4 : questions sur Q = m L — Chapitre 11 : Changements d'état et transferts thermiques</title>
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
 <link rel="stylesheet" href="ce.css">
@@ -43,17 +43,17 @@ const SOL = [['eau', 334, '{m} d\'eau liquide se solidifient à 0 °C.', 'L<sub>
 
 function diagL(v, Q) {
   if (pr(v, -Q)) return Q > 0 ? 'Le corps reçoit de l\'énergie pour ce changement d\'état : Q > 0.' : 'Pour ce changement d\'état, le corps cède de l\'énergie : L < 0, donc Q < 0.';
-  if (pr(v, Q * 1000) || pr(v, -Q * 1000)) return 'La masse doit être en kg : 1 g = 10<sup>−3</sup> kg.';
-  if (pr(v, Q / 1000) || pr(v, -Q / 1000)) return 'Convertis L en J·kg<sup>−1</sup> : 1 kJ = 10<sup>3</sup> J.';
-  return 'Q = m × L, avec m en kg et L en J·kg<sup>−1</sup>.';
+  if (pr(v, Q * 1000) || pr(v, -Q * 1000)) return 'La masse doit être en kg : 1 g = 10<sup>−3</sup> kg.';
+  if (pr(v, Q / 1000) || pr(v, -Q / 1000)) return 'Convertis L en J·kg<sup>−1</sup> : 1 kJ = 10<sup>3</sup> J.';
+  return 'Q = m × L, avec m en kg et L en J·kg<sup>−1</sup>.';
 }
 function qL(theme, liste, signe, nomL) {
   const [, L, phrase, nl] = hasard(liste), [m, mTxt, mKg] = hasard(MASSES), Q = signe * m * L * 1000;
   const sym = nomL || nl;
-  return { theme, enonce: `<p>${phrase.replace('{m}', mTxt)}</p><p class="ph-donnees">Donnée : ${sym} = ${fmt(L)} ${ULk}.</p>`,
-    parties: [fq.sci('Calcule l\'énergie Q reçue (3 chiffres significatifs, signe compris).', 'Q =', Q, 'J', { cs: 3, rel: .01, diag: v => diagL(v, Q),
-      solution: (mKg ? calc(`m = ${mTxt} = ${mKg}`) : '') + calc(`Q = m × ${signe < 0 ? `(−${sym})` : sym} = ${fmt(m)} × ${signe < 0 ? `(−${fmt(L)} × 10<sup>3</sup>)` : `${fmt(L)} × 10<sup>3</sup>`}`) +
-        calc(`Q = ${c_(sci(Q, 3) + ' J')}`) + (signe < 0 ? '<p>Q < 0 : le corps cède cette énergie.</p>' : '') })] };
+  return { theme, enonce: `<p>${phrase.replace('{m}', mTxt)}</p><p class="ph-donnees">Donnée : ${sym} = ${fmt(L)} ${ULk}.</p>`,
+    parties: [fq.sci('Calcule l\'énergie Q reçue (3 chiffres significatifs, signe compris).', 'Q =', Q, 'J', { cs: 3, rel: .01, diag: v => diagL(v, Q),
+      solution: (mKg ? calc(`m = ${mTxt} = ${mKg}`) : '') + calc(`Q = m × ${signe < 0 ? `(−${sym})` : sym} = ${fmt(m)} × ${signe < 0 ? `(−${fmt(L)} × 10<sup>3</sup>)` : `${fmt(L)} × 10<sup>3</sup>`}`) +
+        calc(`Q = ${c_(sci(Q, 3) + ' J')}`) + (signe < 0 ? '<p>Q < 0 : le corps cède cette énergie.</p>' : '') })] };
 }
 const qFus = () => qL('Énergie de fusion', FUS.map(x => [x[0], x[1], x[2], 'L<sub>fus</sub>']), 1);
 const qVap = () => qL('Énergie de vaporisation', VAP.map(x => [x[0], x[1], x[2], 'L<sub>vap</sub>']), 1);
@@ -82,7 +82,7 @@ function qChoixL(t) {
   const T = TRANS[t], corps = hasard(CORPS3), [m, mTxt, mKg] = hasard(MASSES);
   const L = T.s * corps.L[T.dir], Q = m * L * 1000;
   const autres = ['fus', 'vap', 'sub'].filter(x => x !== T.dir);
-  const inv = T.s < 0 ? `La ${T.nom} est la transformation inverse de la ${TRANS[T.dir].nom} : ${SYM[t]} = −${SYM[T.dir]}.` : '';
+  const inv = T.s < 0 ? `La ${T.nom} est la transformation inverse de la ${TRANS[T.dir].nom} : ${SYM[t]} = −${SYM[T.dir]}.` : '';
   const diagL1 = v => {
     if (pr(v, -L)) return T.s < 0 ? `${inv} Vers un état plus ordonné, le corps cède de l'énergie : L < 0.` : `La ${T.nom} a besoin d'énergie (vers un état plus désordonné) : L > 0.`;
     const x = autres.find(a => pr(Math.abs(v), corps.L[a]));
@@ -90,29 +90,29 @@ function qChoixL(t) {
     return `Ici, c'est une ${T.nom} (${T.de} → ${T.vers}) : choisis la bonne chaleur latente dans les données${T.s < 0 ? ' (ou celle de la transformation inverse)' : ''}.`;
   };
   return { theme: 'Choisir la bonne valeur de L',
-    enonce: `<p>${corps.phrases[t].replace('{m}', mTxt)}</p><p class="ph-donnees">Données (${corps.nom}) : L<sub>fus</sub> = ${fmt(corps.L.fus)} ${ULk} ; L<sub>vap</sub> = ${fmt(corps.L.vap)} ${ULk} ; L<sub>sub</sub> = ${fmt(corps.L.sub)} ${ULk}.</p>`,
+    enonce: `<p>${corps.phrases[t].replace('{m}', mTxt)}</p><p class="ph-donnees">Données (${corps.nom}) : L<sub>fus</sub> = ${fmt(corps.L.fus)} ${ULk} ; L<sub>vap</sub> = ${fmt(corps.L.vap)} ${ULk} ; L<sub>sub</sub> = ${fmt(corps.L.sub)} ${ULk}.</p>`,
     parties: [
-      fq.nombre(`a) Quelle est la valeur de la chaleur latente de ${T.nom}, ${SYM[t]} ?`, SYM[t] + ' =', L, ULk, { signe: true, tol: .5, affiche: fmt(L), diag: diagL1,
-        solution: `<p>${T.s < 0 ? inv : `La ${T.nom} est donnée :`} ${SYM[t]} = ${c_(fmt(L) + ' ' + ULk)}${T.s < 0 ? ' : même valeur, signe opposé.' : '.'}</p>` }),
-      fq.sci('b) Calcule l\'énergie Q reçue (3 chiffres significatifs, signe compris).', 'Q =', Q, 'J', { cs: 3, rel: .01, diag: v => diagL(v, Q),
-        solution: (mKg ? calc(`m = ${mTxt} = ${mKg}`) : '') + calc(`Q = m × ${SYM[t]} = ${fmt(m)} × ${L < 0 ? '(' : ''}${fmt(L)} × 10<sup>3</sup>${L < 0 ? ')' : ''}`) +
-          calc(`Q = ${c_(sci(Q, 3) + ' J')}`) + (L < 0 ? '<p>Q < 0 : le corps cède cette énergie.</p>' : '') }),
+      fq.nombre(`a) Quelle est la valeur de la chaleur latente de ${T.nom}, ${SYM[t]} ?`, SYM[t] + ' =', L, ULk, { signe: true, tol: .5, affiche: fmt(L), diag: diagL1,
+        solution: `<p>${T.s < 0 ? inv : `La ${T.nom} est donnée :`} ${SYM[t]} = ${c_(fmt(L) + ' ' + ULk)}${T.s < 0 ? ' : même valeur, signe opposé.' : '.'}</p>` }),
+      fq.sci('b) Calcule l\'énergie Q reçue (3 chiffres significatifs, signe compris).', 'Q =', Q, 'J', { cs: 3, rel: .01, diag: v => diagL(v, Q),
+        solution: (mKg ? calc(`m = ${mTxt} = ${mKg}`) : '') + calc(`Q = m × ${SYM[t]} = ${fmt(m)} × ${L < 0 ? '(' : ''}${fmt(L)} × 10<sup>3</sup>${L < 0 ? ')' : ''}`) +
+          calc(`Q = ${c_(sci(Q, 3) + ' J')}`) + (L < 0 ? '<p>Q < 0 : le corps cède cette énergie.</p>' : '') }),
     ] };
 }
 
 function qConvK() {
   const L = hasard([334, 2257, 855, 397, 233.7]);
-  return { theme: 'Conversion de L', enonce: `<p>Une chaleur latente vaut L = ${fmt(L)} ${ULk}.</p>`,
-    parties: [fq.nombre('Écris-la en J·kg<sup>−1</sup>.', 'L =', L * 1000, 'J·kg<sup>−1</sup>', { signe: false, tol: .5,
-      diag: v => (pr(v, L / 1000) ? '1 kJ = 1 000 J : on multiplie par 1 000.' : pr(v, L * 100) || pr(v, L * 1e4) ? 'Multiplie par 1 000 exactement (10<sup>3</sup>).' : `L = ${fmt(L)} × 10<sup>3</sup> J·kg<sup>−1</sup>.`),
-      solution: calc(`L = ${fmt(L)} × 10<sup>3</sup> = ${c_(fmt(L * 1000) + ' J·kg<sup>−1</sup>')}`) })] };
+  return { theme: 'Conversion de L', enonce: `<p>Une chaleur latente vaut L = ${fmt(L)} ${ULk}.</p>`,
+    parties: [fq.nombre('Écris-la en J·kg<sup>−1</sup>.', 'L =', L * 1000, 'J·kg<sup>−1</sup>', { signe: false, tol: .5,
+      diag: v => (pr(v, L / 1000) ? '1 kJ = 1 000 J : on multiplie par 1 000.' : pr(v, L * 100) || pr(v, L * 1e4) ? 'Multiplie par 1 000 exactement (10<sup>3</sup>).' : `L = ${fmt(L)} × 10<sup>3</sup> J·kg<sup>−1</sup>.`),
+      solution: calc(`L = ${fmt(L)} × 10<sup>3</sup> = ${c_(fmt(L * 1000) + ' J·kg<sup>−1</sup>')}`) })] };
 }
 function qConvG() {
   const L = hasard([334, 2257, 108, 855]);
-  return { theme: 'Conversion de L', enonce: `<p>Une chaleur latente vaut L = ${fmt(L)} J·g<sup>−1</sup>.</p>`,
-    parties: [fq.nombre('Écris-la en J·kg<sup>−1</sup>.', 'L =', L * 1000, 'J·kg<sup>−1</sup>', { signe: false, tol: .5,
-      diag: v => (pr(v, L / 1000) ? '1 kg = 1 000 g : pour 1 kg, il faut 1 000 fois plus d\'énergie que pour 1 g.' : `${fmt(L)} J pour 1 g, donc ${fmt(L)} × 1 000 J pour 1 kg.`),
-      solution: calc(`L = ${fmt(L)} J·g<sup>−1</sup> = ${fmt(L)} × 10<sup>3</sup> J·kg<sup>−1</sup> = ${c_(fmt(L * 1000) + ' J·kg<sup>−1</sup>')}`) })] };
+  return { theme: 'Conversion de L', enonce: `<p>Une chaleur latente vaut L = ${fmt(L)} J·g<sup>−1</sup>.</p>`,
+    parties: [fq.nombre('Écris-la en J·kg<sup>−1</sup>.', 'L =', L * 1000, 'J·kg<sup>−1</sup>', { signe: false, tol: .5,
+      diag: v => (pr(v, L / 1000) ? '1 kg = 1 000 g : pour 1 kg, il faut 1 000 fois plus d\'énergie que pour 1 g.' : `${fmt(L)} J pour 1 g, donc ${fmt(L)} × 1 000 J pour 1 kg.`),
+      solution: calc(`L = ${fmt(L)} J·g<sup>−1</sup> = ${fmt(L)} × 10<sup>3</sup> J·kg<sup>−1</sup> = ${c_(fmt(L * 1000) + ' J·kg<sup>−1</sup>')}`) })] };
 }
 function qPalier() {
   return hasard([
@@ -136,7 +136,7 @@ function tirage() {
 CE.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 4 · QUESTIONS', titre: 'Énergie et changement d\'état',
-  intro: '<p class="er-contexte">10 questions tirées au hasard : énergie Q = m × L de fusion, de vaporisation, de solidification, choix de la bonne valeur de L parmi les données (signe de L), conversions d\'unités de L, palier de température.</p>',
+  intro: '<p class="er-contexte">10 questions tirées au hasard : énergie Q = m × L de fusion, de vaporisation, de solidification, choix de la bonne valeur de L parmi les données (signe de L), conversions d\'unités de L, palier de température.</p>',
   questions: tirage,
   revoir: { href: 'module_4_cours.html', label: 'Revoir le cours' },
   suite: { href: 'module_5a_cours.html', label: 'Module 5 : le schéma des étapes →' },

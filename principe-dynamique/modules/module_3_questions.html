@@ -18,12 +18,13 @@
 <script>
 /* ============================================================
    10 questions tirées au hasard : a = Δv / Δt avec conversions
-   km/h → m/s (4), dérivées simples de v(t) (3), signe de a (2),
-   unité (1).
+   km/h → m/s (3), dérivées simples de v(t) (2), vitesse constante en ligne
+   droite ou dans un virage (1), graphique v(t) (2), signe de a (1), unité (1).
    Erreurs diagnostiquées : km/h non convertis (ou multipliés par 3,6),
-   Δv à l'envers, constante non dérivée, rapport inversé.
+   Δv à l'envers, constante non dérivée, rapport inversé,
+   a = 0 dans un virage, palier pris pour un arrêt.
    ============================================================ */
-const { o, fq, fmt, fr, hasard, melanger, proche } = PFD;
+const { o, fq, fmt, fr, hasard, melanger, proche, courbeV, eg } = PFD;
 const calc = h => `<p class="ph-calc">${h}</p>`;
 const c = h => `<span class="c">${h}</span>`;
 const r3 = v => +v.toPrecision(3);
@@ -34,28 +35,28 @@ const G1 = [
   function demarrage() {
     const [v, t] = hasard([[27.8, 2.5], [20, 4], [30, 5], [12, 3], [25, 2]]);
     return { theme: 'Accélération', enonce: `<p>Un véhicule passe de 0 à ${fmt(v)} m/s en ${fmt(t)} s, avec une accélération constante.</p>`,
-      parties: [fq.nombre('Calcule son accélération (3 chiffres significatifs).', 'a =', v / t, MS2, { signe: false, rel: .01, affiche: fmt(r3(v / t)),
-        diag: x => proche(x, t / v, .02) ? 'Rapport inversé : a = Δv / Δt.' : proche(x, v * t, .02) ? 'On divise : a = Δv / Δt.' : 'a = Δv / Δt.', solution: calc(`a = ${fr('Δv', 'Δt')} = ${fr(fmt(v) + ' − 0', fmt(t))} ≈ ${c(fmt(r3(v / t)) + ' ' + MS2)}`) })] };
+      parties: [fq.nombre('Calcule son accélération (3 chiffres significatifs).', 'a =', v / t, MS2, { signe: false, rel: .01, affiche: fmt(r3(v / t)),
+        diag: x => proche(x, t / v, .02) ? 'Rapport inversé : a = Δv / Δt.' : proche(x, v * t, .02) ? 'On divise : a = Δv / Δt.' : 'a = Δv / Δt.', solution: calc(`a = ${fr('Δv', 'Δt')} = ${fr(fmt(v) + ' − 0', fmt(t))} ${eg(v / t)} ${c(fmt(r3(v / t)) + ' ' + MS2)}`) })] };
   },
   function kmh() {
     const [v, t] = hasard([[100, 2.5], [100, 8], [90, 10], [50, 5], [72, 4], [130, 12]]);
     return { theme: 'Accélération et km/h', enonce: `<p>Une voiture passe de 0 à ${v} km/h en ${fmt(t)} s.</p>`,
-      parties: [fq.nombre('Convertis la vitesse finale en m/s (3 chiffres significatifs).', 'v =', v / 3.6, 'm/s', { signe: false, rel: .01, affiche: fmt(r3(v / 3.6)),
-          diag: x => proche(x, v * 3.6, .02) ? 'Des km/h aux m/s, on <b>divise</b> par 3,6.' : 'v (m/s) = v (km/h) / 3,6.', solution: calc(`v = ${fr(v, '3,6')} ≈ ${c(fmt(r3(v / 3.6)) + ' m/s')}`) }),
-        fq.nombre('Calcule son accélération (3 chiffres significatifs).', 'a =', v / 3.6 / t, MS2, { signe: false, rel: .01, affiche: fmt(r3(v / 3.6 / t)),
-          diag: x => proche(x, v / t, .02) ? 'Utilise la vitesse en m/s.' : 'a = Δv / Δt.', solution: calc(`a = ${fr(fmt(r3(v / 3.6)), fmt(t))} ≈ ${c(fmt(r3(v / 3.6 / t)) + ' ' + MS2)}`) })] };
+      parties: [fq.nombre('Convertis la vitesse finale en m/s (3 chiffres significatifs).', 'v =', v / 3.6, 'm/s', { signe: false, rel: .01, affiche: fmt(r3(v / 3.6)),
+          diag: x => proche(x, v * 3.6, .02) ? 'Des km/h aux m/s, on <b>divise</b> par 3,6.' : 'v (m/s) = v (km/h) / 3,6.', solution: calc(`v = ${fr(v, '3,6')} ${eg(v / 3.6)} ${c(fmt(r3(v / 3.6)) + ' m/s')}`) }),
+        fq.nombre('Calcule son accélération (3 chiffres significatifs).', 'a =', v / 3.6 / t, MS2, { signe: false, rel: .01, affiche: fmt(r3(v / 3.6 / t)),
+          diag: x => proche(x, v / t, .02) ? 'Utilise la vitesse en m/s.' : 'a = Δv / Δt.', solution: calc(`a = ${fr(fmt(r3(v / 3.6)), fmt(t))} ${eg(v / 3.6 / t)} ${c(fmt(r3(v / 3.6 / t)) + ' ' + MS2)}`) })] };
   },
   function deuxVitesses() {
     const [a, b, t] = hasard([[5, 15, 4], [10, 25, 6], [8, 20, 3], [2, 14, 4]]);
     return { theme: 'Accélération', enonce: `<p>Un cycliste passe de ${a} m/s à ${b} m/s en ${t} s.</p>`,
-      parties: [fq.nombre('Calcule son accélération (3 chiffres significatifs).', 'a =', (b - a) / t, MS2, { signe: false, rel: .01, affiche: fmt(r3((b - a) / t)),
-        diag: x => proche(x, b / t, .02) ? `Δv = ${b} − ${a}.` : proche(x, (a + b) / t, .02) ? 'Δv est une différence.' : 'a = (v<sub>fin</sub> − v<sub>début</sub>) / Δt.', solution: calc(`a = ${fr(b + ' − ' + a, t)} ≈ ${c(fmt(r3((b - a) / t)) + ' ' + MS2)}`) })] };
+      parties: [fq.nombre('Calcule son accélération (3 chiffres significatifs).', 'a =', (b - a) / t, MS2, { signe: false, rel: .01, affiche: fmt(r3((b - a) / t)),
+        diag: x => proche(x, b / t, .02) ? `Δv = ${b} − ${a}.` : proche(x, (a + b) / t, .02) ? 'Δv est une différence.' : 'a = (v<sub>fin</sub> − v<sub>début</sub>) / Δt.', solution: calc(`a = ${fr(b + ' − ' + a, t)} ${eg((b - a) / t)} ${c(fmt(r3((b - a) / t)) + ' ' + MS2)}`) })] };
   },
   function duree() {
     const [v, a] = hasard([[20, 4], [27.8, 11.1], [30, 2.5], [12, 1.5]]);
     return { theme: 'Durée', enonce: `<p>Un véhicule accélère de 0 à ${fmt(v)} m/s avec une accélération constante de ${fmt(a)} ${MS2}.</p>`,
-      parties: [fq.nombre('Combien de temps lui faut-il (3 chiffres significatifs) ?', 'Δt =', v / a, 's', { signe: false, rel: .01, affiche: fmt(r3(v / a)),
-        diag: x => proche(x, v * a, .02) ? 'a = Δv / Δt donc Δt = Δv / a : on divise.' : proche(x, a / v, .02) ? 'Rapport inversé : Δt = Δv / a.' : 'Δt = Δv / a.', solution: calc(`a = ${fr('Δv', 'Δt')} donc Δt = ${fr('Δv', 'a')} = ${fr(fmt(v), fmt(a))} ≈ ${c(fmt(r3(v / a)) + ' s')}`) })] };
+      parties: [fq.nombre('Combien de temps lui faut-il (3 chiffres significatifs) ?', 'Δt =', v / a, 's', { signe: false, rel: .01, affiche: fmt(r3(v / a)),
+        diag: x => proche(x, v * a, .02) ? 'a = Δv / Δt donc Δt = Δv / a : on divise.' : proche(x, a / v, .02) ? 'Rapport inversé : Δt = Δv / a.' : 'Δt = Δv / a.', solution: calc(`a = ${fr('Δv', 'Δt')} donc Δt = ${fr('Δv', 'a')} = ${fr(fmt(v), fmt(a))} ${eg(v / a)} ${c(fmt(r3(v / a)) + ' s')}`) })] };
   },
 ];
 
@@ -63,17 +64,17 @@ const G1 = [
 const G2 = [
   function lineaire() {
     const k = hasard([7.25, 3.2, 9.81, 2.5, 6]);
-    return { theme: 'Accélération et dérivée', enonce: `<p>Un avion démarre avec v = ${fmt(k)} t (v en m/s, t en s).</p>`,
-      parties: [fq.nombre('Quelle est son accélération ?', 'a =', k, MS2, { signe: false, diag: () => 'a = v′ : la dérivée de k t est k.', solution: calc(`a = v′ = ${c(fmt(k) + ' ' + MS2)}`) })] };
+    return { theme: 'Accélération et dérivée', enonce: `<p>Un avion démarre avec v = ${fmt(k)} t (v en m/s, t en s).</p>`,
+      parties: [fq.nombre('Quelle est son accélération ?', 'a =', k, MS2, { signe: false, diag: () => 'a = v′ : la dérivée de k t est k.', solution: calc(`a = v′ = ${c(fmt(k) + ' ' + MS2)}`) })] };
   },
   function affine() {
     const [k, v0] = hasard([[4, 5], [1.5, 12], [0.8, 3], [2.4, 10]]);
-    return { theme: 'Accélération et dérivée', enonce: `<p>v = ${fmt(k)} t + ${v0} (v en m/s, t en s).</p>`,
-      parties: [fq.nombre('Quelle est l\'accélération ?', 'a =', k, MS2, { signe: false, diag: x => proche(x, k + v0) || proche(x, v0) ? `La dérivée d'une constante est nulle : ${v0} disparaît.` : 'a = v′.', solution: calc(`a = v′ = ${fmt(k)} + 0 = ${c(fmt(k) + ' ' + MS2)}`) })] };
+    return { theme: 'Accélération et dérivée', enonce: `<p>v = ${fmt(k)} t + ${v0} (v en m/s, t en s).</p>`,
+      parties: [fq.nombre('Quelle est l\'accélération ?', 'a =', k, MS2, { signe: false, diag: x => proche(x, k + v0) || proche(x, v0) ? `La dérivée d'une constante est nulle : ${v0} disparaît.` : 'a = v′.', solution: calc(`a = v′ = ${fmt(k)} + 0 = ${c(fmt(k) + ' ' + MS2)}`) })] };
   },
   function derivee() {
     return { theme: 'Définition', parties: [fq.choix('L\'accélération est :', [o('ok', 'la dérivée de la vitesse par rapport au temps'), o('a', 'la vitesse divisée par la distance'), o('b', 'la dérivée de la position')], 'ok',
-      { melanger: false, indices: { a: 'L\'accélération mesure la variation de la vitesse au cours du <b>temps</b>.', b: 'La dérivée de la position est la vitesse.' }, solution: '<p>a = dv/dt : la variation de la vitesse au cours du temps.</p>' })] };
+      { melanger: false, indices: { a: 'L\'accélération mesure la variation de la vitesse au cours du <b>temps</b>.', b: 'La dérivée de la position est la vitesse.' }, solution: '<p>a = dv/dt : la variation de la vitesse au cours du temps.</p>' })] };
   },
 ];
 
@@ -82,13 +83,40 @@ const G3 = [
   function freinage() {
     const [v, t] = hasard([[18, 6], [12, 4], [30, 10], [10, 4]]);
     return { theme: 'Signe de l\'accélération', enonce: `<p>Un véhicule passe de ${v} m/s à l'arrêt en ${t} s.</p>`,
-      parties: [fq.nombre('Calcule Δv / Δt, avec son signe.', 'a =', -v / t, MS2, { rel: .01, diag: x => proche(x, v / t, .02) ? `Δv = 0 − ${v} : le résultat est négatif.` : 'a = (v<sub>fin</sub> − v<sub>début</sub>) / Δt.', solution: calc(`a = ${fr('0 − ' + v, t)} = ${c(fmt(-v / t) + ' ' + MS2)}`) }),
+      parties: [fq.nombre('Calcule Δv / Δt, avec son signe.', 'a =', -v / t, MS2, { rel: .01, diag: x => proche(x, v / t, .02) ? `Δv = 0 − ${v} : le résultat est négatif.` : 'a = (v<sub>fin</sub> − v<sub>début</sub>) / Δt.', solution: calc(`a = ${fr('0 − ' + v, t)} = ${c(fmt(-v / t) + ' ' + MS2)}`) }),
         fq.choix('Que signifie ce signe ?', [o('ok', 'le véhicule ralentit'), o('a', 'le véhicule recule'), o('b', 'le véhicule accélère')], 'ok', { melanger: false, indices: { a: 'Le signe de a ne dit pas le sens du déplacement.', b: 'La vitesse diminue.' }, solution: '<p>a &lt; 0 : la vitesse diminue, le véhicule ralentit. La valeur de l\'accélération est le nombre positif.</p>' })] };
   },
   function norme() {
     const [v, t] = hasard([[10, 4], [15, 5], [8, 2]]);
     return { theme: 'Valeur de l\'accélération', enonce: `<p>Une balle roule sur un green : sa vitesse passe de ${v} m/s à 0 en ${t} s.</p>`,
-      parties: [fq.nombre('Quelle est la valeur (norme) de son accélération ?', 'a =', v / t, MS2, { signe: false, rel: .01, diag: x => proche(x, -v / t, .02) ? 'Pour une valeur, on garde le nombre positif.' : 'a = |Δv| / Δt.', solution: calc(`Δv / Δt = ${fr('0 − ' + v, t)} = ${fmt(-v / t)} ${MS2} : la valeur est ${c(fmt(v / t) + ' ' + MS2)}`) })] };
+      parties: [fq.nombre('Quelle est la valeur (norme) de son accélération ?', 'a =', v / t, MS2, { signe: false, rel: .01, diag: x => proche(x, -v / t, .02) ? 'Pour une valeur, on garde le nombre positif.' : 'a = |Δv| / Δt.', solution: calc(`Δv / Δt = ${fr('0 − ' + v, t)} = ${fmt(-v / t)} ${MS2} : la valeur est ${c(fmt(v / t) + ' ' + MS2)}`) })] };
+  },
+];
+
+// question piège : uniforme mais pas rectiligne
+function virage() {
+  const [txt, qui] = hasard([['Une moto prend un virage à 60 km/h constants.', 'la moto'], ['Un satellite tourne autour de la Terre, sur un cercle, à vitesse constante.', 'le satellite'], ['La nacelle d\'une grande roue tourne à vitesse constante.', 'la nacelle'], ['Une voiture roule en ligne droite à 80 km/h constants.', '']]);
+  return { theme: 'Vitesse constante', enonce: `<p>${txt}</p>`,
+    parties: [fq.choix('Que vaut son accélération ?', [o('nulle', 'elle est nulle'), o('non', 'elle n\'est pas nulle')], qui ? 'non' : 'nulle',
+      { melanger: false, indices: { nulle: 'La valeur de la vitesse est constante, mais sa direction change.', non: 'Ligne droite et vitesse constante : la vitesse ne varie pas du tout.' },
+        solution: qui ? `<p>La direction de la vitesse change : l'accélération de ${qui} n'est <b>pas nulle</b>, même à vitesse constante.</p>` : '<p>Mouvement rectiligne uniforme : a = 0.</p>' })] };
+}
+
+/* ---------- Graphique v(t) ---------- */
+const GR = [
+  function pente() {
+    const [v0, v1, T] = hasard([[0, 12, 6], [4, 16, 8], [4, 12, 4], [16, 4, 6], [12, 0, 8], [16, 0, 10]]), a = (v1 - v0) / T;
+    return { theme: 'Lire a sur un graphique', enonce: `<p>Un véhicule roule en ligne droite :</p>${courbeV({ pts: [[0, v0], [T, v1]], tmax: 10, dt: 2, vmax: 16, dv: 4, marques: [{ t: 0, v: v0 }, { t: T, v: v1 }] })}`,
+      parties: [fq.nombre('Calcule son accélération, avec son signe.', 'a =', a, MS2, { rel: .01,
+        diag: x => proche(x, -a, .01) ? (a < 0 ? 'La droite descend : Δv est négatif.' : 'La droite monte : Δv est positif.') : proche(Math.abs(x), Math.abs(1 / a), .01) ? 'Rapport inversé : a = Δv / Δt.' : v0 && v1 && proche(Math.abs(x), v1 / T, .01) ? `La droite ne part pas de 0 : Δv = ${v1} − ${v0}.` : 'a = Δv / Δt, avec les deux points marqués.',
+        solution: calc(`a = ${fr(v1 + ' − ' + v0, T + ' − 0')} = ${c(fmt(a) + ' ' + MS2)}`) })] };
+  },
+  function phases() {
+    const [V, ta, tb, tc] = hasard([[12, 8, 16, 20], [16, 8, 12, 20], [8, 4, 16, 20], [12, 4, 12, 18]]);
+    const [q, bonne, sol] = hasard([['l\'accélération est-elle nulle ?', 'B', 'Palier : la vitesse est constante, en ligne droite : a = 0.'], ['l\'accélération est-elle négative ?', 'C', 'La droite descend : la vitesse diminue, a < 0.'.replace('<', '&lt;')], ['la vitesse augmente-t-elle ?', 'A', 'La droite monte : la vitesse augmente.']]);
+    const ind = { A: 'Phase A : la droite monte, la vitesse augmente.', B: 'Phase B : la vitesse ne change pas, la rame roule sans accélérer.', C: 'Phase C : la droite descend, la vitesse diminue.' };
+    return { theme: 'Lire a sur un graphique', enonce: `<p>Une rame de métro roule en ligne droite entre deux stations :</p>${courbeV({ pts: [[0, 0], [ta, V], [tb, V], [tc, 0]], tmax: 20, dt: 4, vmax: 16, dv: 4, phases: true })}`,
+      parties: [fq.choix('Pendant quelle phase ' + q, [o('A', 'phase A'), o('B', 'phase B'), o('C', 'phase C')], bonne, { melanger: false, indices: ind, solution: `<p>Phase ${bonne}. ${sol}</p>` })] };
   },
 ];
 
@@ -96,19 +124,19 @@ const G3 = [
 const G4 = [
   function unite() {
     return { theme: 'Unité', parties: [fq.choix('L\'accélération s\'exprime en :', [o('ok', 'm·s<sup>−2</sup>'), o('a', 'm·s<sup>−1</sup>'), o('b', 'N'), o('c', 'm')], 'ok',
-      { indices: { a: 'm·s<sup>−1</sup> est l\'unité de la vitesse ; on la divise encore par des secondes.', b: 'Le newton est l\'unité des forces.', c: 'Le mètre est une unité de longueur.' }, solution: '<p>a = Δv / Δt : (m/s) / s = m/s<sup>2</sup> = m·s<sup>−2</sup>.</p>' })] };
+      { indices: { a: 'm·s<sup>−1</sup> est l\'unité de la vitesse ; on la divise encore par des secondes.', b: 'Le newton est l\'unité des forces.', c: 'Le mètre est une unité de longueur.' }, solution: '<p>a = Δv / Δt : (m/s) / s = m/s<sup>2</sup> = m·s<sup>−2</sup>.</p>' })] };
   },
 ];
 
-// tirage : 4 + 3 + 2 + 1 questions
+// tirage : 3 + 2 + 1 + 2 + 1 + 1 questions
 function tirage() {
-  return G1.map(f => f()).concat(G2.map(f => f()), G3.map(f => f()), G4.map(f => f()));
+  return melanger(G1).slice(0, 3).map(f => f()).concat(melanger(G2).slice(0, 2).map(f => f()), [virage()], GR.map(f => f()), [hasard(G3)(), G4[0]()]);
 }
 
 PFD.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 3 · QUESTIONS', titre: 'Accélération',
-  intro: '<p class="er-contexte">10 questions tirées au hasard : a = Δv / Δt avec conversions de km/h en m/s, dérivées de la vitesse, signe et valeur de l\'accélération.</p>',
+  intro: '<p class="er-contexte">10 questions tirées au hasard : a = Δv / Δt avec conversions de km/h en m/s, dérivées de la vitesse, lecture d\'un graphique v(t), vitesse constante, signe et valeur de l\'accélération.</p>',
   questions: tirage,
   revoir: { href: 'module_3a_cours.html', label: 'Revoir les cours' },
   suite: { href: 'module_4a_cours.html', label: 'Module 4 : principe fondamental de la dynamique →' },

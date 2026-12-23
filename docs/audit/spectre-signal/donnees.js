@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "spectre-signal",
  "titre": "Audit : spectre d'un signal",
  "date": "23/12/2026, branche TSpe",
- "resume": "<p>Excellente application : le simulateur à poignées fait vraiment comprendre la somme de sinusoïdes, et les spectres se lisent bien, même sur téléphone. Il ne reste que des retouches.</p><p><b>7 propositions</b> (SS-01 à SS-07). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>6 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>Le fondamental n'est plus compté parmi les harmoniques, les messages d'erreur font le calcul sur la fréquence choisie, et les étiquettes des spectres ne se touchent plus sur téléphone.</p>",
  "verifie": [
   "Lecture du texte affiché par les 5 pages de cours, la simulation, les 3 séries, les 6 exercices et les 3 fiches, réponses et corrections comprises.",
   "Séries tirées 60 fois (600 questions par série) : aucune réponse juste refusée.",
@@ -22,9 +22,12 @@ window.AUDIT = {
    "prop": "Garder les questions déjà faites dans le navigateur et proposer « Reprendre à la question n », comme dans « Mouvement dans un champ uniforme ».",
    "ou": "modules/module_4.html, moteur de questions",
    "page": "modules/module_4.html",
-   "commit": "",
+   "commit": "2515a6c",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Exercice repris à la question où il avait été laissé."
   },
   {
    "id": "SS-02",
@@ -36,9 +39,12 @@ window.AUDIT = {
    "prop": "Une seule règle partout, celle du cours. Dans l'exercice 11, demander « les rangs des raies » ou accepter la liste sans le 1.",
    "ou": "modules/exercices.js",
    "page": "modules/module_4.html",
-   "commit": "",
+   "commit": "7d4a8eb 0181388",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Exercice 11 : la question porte sur « les rangs des raies (fondamental compris) » ; la correction distingue le rang 1 et les harmoniques. La question c parle du fondamental et des harmoniques jusqu'au rang 7."
   },
   {
    "id": "SS-03",
@@ -52,7 +58,9 @@ window.AUDIT = {
    "page": "modules/module_2a_cours.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "refuser",
+   "commentaire": ""
   },
   {
    "id": "SS-04",
@@ -64,9 +72,12 @@ window.AUDIT = {
    "prop": "« 750 / 300 = 2,5 : ce n'est pas un nombre entier. »",
    "ou": "module_1_questions.html, module_2_questions.html",
    "page": "modules/module_1_questions.html",
-   "commit": "",
-   "avant": "",
-   "apres": ""
+   "commit": "3d3573c 097f7b2",
+   "avant": "captures/04.jpg",
+   "apres": "captures/04-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "« 750 / 300 = 2,5 : ce n'est pas un nombre entier » ; pour la raie impossible, le rang de chaque raie possible est donné."
   },
   {
    "id": "SS-05",
@@ -78,9 +89,12 @@ window.AUDIT = {
    "prop": "Laisser une marge au-dessus de la plus haute raie ; écrire « bande passante » à droite de a<sub>1</sub>.",
    "ou": "sp.js (figSpectre)",
    "page": "modules/module_2a_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": ""
+   "commit": "b82bcff",
+   "avant": "captures/05.jpg",
+   "apres": "captures/05-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Marge au-dessus de la plus haute raie ; « bande passante » à droite de a₁."
   },
   {
    "id": "SS-06",
@@ -92,9 +106,12 @@ window.AUDIT = {
    "prop": "« Le rang 5 » ; des parenthèses seulement pour un nombre négatif.",
    "ou": "module_3_questions.html, module_1_cours.html, module_1_questions.html",
    "page": "modules/module_3_questions.html",
-   "commit": "",
+   "commit": "f7977ac",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "« Le rang 5 » ; parenthèses seulement pour un nombre négatif."
   },
   {
    "id": "SS-07",
@@ -106,9 +123,13 @@ window.AUDIT = {
    "prop": "Correction automatique avec l'outil du dépôt, puis nouveau contrôle des pages affichées.",
    "ou": "sp.js, exercices.js, pages des modules",
    "page": "index.html",
-   "commit": "",
+   "commit": "af77163 be2abc0",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Espaces insécables corrigées, y compris dans le simulateur commun avec « Ondes sonores »."
   }
- ]
+ ],
+ "phase": "resultat"
 };

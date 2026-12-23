@@ -19,8 +19,29 @@
 body { --font-sans: 'Nu physique', 'Hanken Grotesk', system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
 
 /* ---------- question : aides, retours ---------- */
-.pm-entete-q .pm-score { margin: 8px 0 !important; }
-.pm-aides { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 2px; }
+.pm-entete-q .pm-ligne-q { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.pm-entete-q .pm-ligne-q > * { margin: 0 !important; }
+.pm-aides { display: flex; gap: 5px; margin: 4px 0 2px; }      /* les quatre aides sur une seule ligne */
+.pm-aides .btn-small { flex: 1 1 auto; padding-left: 5px; padding-right: 5px; gap: 4px; font-size: .8rem; white-space: nowrap; }
+@media (max-width: 359px) { .pm-aides { flex-wrap: wrap; } }
+/* avant la première étape juste, l'équation n'est pas répétée au-dessus de l'éditeur */
+.pm-editeur .ed-hist:not(:has(.ed-ligne:not(.ed-ligne0))) { display: none; }
+@media (max-width: 480px) {
+  .pm-editeur .ed { margin-top: 10px; }
+  .pm-editeur .ed-hist { margin-bottom: 8px; }
+  .pm-editeur .ed-verif { margin-top: 10px; }
+  .pm-editeur .ed-pal-t { margin: 8px 0 4px; font-size: .76rem; letter-spacing: 0; text-transform: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pm-editeur .ed-zone { padding-bottom: 10px; }
+  .pm-q .pm-enonce { padding-top: 4px; padding-bottom: 4px; }
+  .pm-q .pm-enonce .eq-row { zoom: .88; }
+  .pm-editeur .ed-aide-t { display: none; }            /* déjà dit par la consigne et par le titre de la réserve */
+  .pm-editeur .ed-tete { flex-wrap: nowrap; gap: 6px; }
+  .pm-editeur .ed-tete-b { gap: 6px; }
+  .pm-editeur .ed-tete .btn-small { padding: 6px 10px; min-height: 40px; white-space: nowrap; }
+  .pm-editeur .ed-titre { font-size: .74rem; letter-spacing: .02em; }
+  /* en-tête de la séance : numéro et score sur une ligne */
+  .pm-entete-q { padding-top: 10px !important; padding-bottom: 12px !important; }
+}
 .pm-aides .btn-small[disabled] { opacity: .55; cursor: default; }
 .pm-aide:empty { display: none; }
 .pm-indice { background: var(--cle-bg); border-radius: 12px; padding: 9px 12px; margin-top: 8px; line-height: 1.6; }

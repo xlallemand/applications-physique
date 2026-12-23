@@ -54,12 +54,12 @@ function etape1(c_) {
       <p>Cette méthode s'appelle la simulation de Monte-Carlo.</p>
       <div class="cle"><p>Moyenne → <b>P</b></p><p>Écart-type → <b>u(P)</b>, directement</p></div>
     </div>
-    ${exemple(`<p>U = 12,47 V avec u(U) = 0,053 V ; I = 2,45 A avec u(I) = 0,057 A.</p><p>L'outil affiche :</p>
-      <div class="sti-res"><p>moyenne : <b>30,552 W</b></p><p>écart-type : <b>0,7230 W</b></p></div>
-      ${demo(['> 2 chiffres significatifs :', 'u(P) = 0,72 W', '> Même dernière décimale :', 'P = 30,55 W'])}<p class="inc-res">P = 30,55 W avec l'incertitude-type u(P) = 0,72 W</p>`)}`);
-  c_.aToi(carte, [{ titre: 'Lire l\'affichage', enonce: `<p>Pour une vitesse v = ${fr('d', 'Δt')}, l'outil affiche :</p><div class="sti-res"><p>moyenne : <b>13,819 m·s<sup>−1</sup></b></p><p>écart-type : <b>0,3061 m·s<sup>−1</sup></b></p></div>`, parties: [
+    ${exemple(`<p>U = 12,47 V avec u(U) = 0,053 V ; I = 2,45 A avec u(I) = 0,057 A.</p><p>L'outil affiche :</p>
+      <div class="sti-res"><p>moyenne : <b>30,552 W</b></p><p>écart-type : <b>0,7230 W</b></p></div>
+      ${demo(['> 2 chiffres significatifs :', 'u(P) = 0,72 W', '> Même dernière décimale :', 'P = 30,55 W'])}<p class="inc-res">P = 30,55 W avec l'incertitude-type u(P) = 0,72 W</p>`)}`);
+  c_.aToi(carte, [{ titre: 'Lire l\'affichage', enonce: `<p>Pour une vitesse v = ${fr('d', 'Δt')}, l'outil affiche :</p><div class="sti-res"><p>moyenne : <b>13,819 m·s<sup>−1</sup></b></p><p>écart-type : <b>0,3061 m·s<sup>−1</sup></b></p></div>`, parties: [
     versCours({ type: 'choix', q: 'Que vaut u(v) ?', options: [o('e', 'l\'écart-type'), o('r', 'l\'écart-type divisé par √n'), o('m', 'la moyenne')], bonne: 'e', colonne: true, indices: { r: 'On divise par √n pour la moyenne de n vraies mesures (type A). Ici, l\'écart-type simulé est directement u(v).', m: 'La moyenne donne v.' }, solution: '<p>L\'écart-type est directement u(v).</p>' }),
-    versCours({ type: 'resultat', q: 'Écris le résultat.', nom: 'v', x: 13.819, u: .3061, unite: INC.MS, solution: demo([`u(v) = 0,31 ${INC.MS}`, '> 2 décimales :', `v = 13,82 ${INC.MS}`]) }) ] }]);
+    versCours({ type: 'resultat', q: 'Écris le résultat.', nom: 'v', x: 13.819, u: .3061, unite: INC.MS, solution: demo([`u(v) = 0,31 ${INC.MS}`, '> 2 décimales :', `v = 13,82 ${INC.MS}`]) }) ] }]);
   return carte;
 }
 function etape2(c_) {

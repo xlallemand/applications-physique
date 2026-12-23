@@ -1,12 +1,9 @@
 /* ============================================================
-   Outils communs à l'application "Proportionnalité" (partagés par
-   les modules de cours, de vérification des connaissances et
-   d'entraînement de ce dossier uniquement — pas mutualisés avec
-   les autres applications).
+   Outils communs aux pages de « Proportionnalité » (cours et séries ;
+   pas partagés avec les autres applications). Les séries elles-mêmes
+   sont dans serie.js.
 
    Fournit :
-   - l'en-tête de quiz (badge, titre, barre de progression, score)
-   - l'écran de fin (score, détail, confettis si sans-faute)
    - un moteur de glisser-déposer "étiquette → case" à repositionnement
      libre : les étiquettes peuvent être déplacées dans n'importe
      quelle case (ou remises dans la palette), la correction ne se
@@ -32,69 +29,6 @@
       s = s.replace(/0+$/, '').replace(/\.$/, '');
     }
     return s.replace('.', ',');
-  }
-
-  /* ---------- En-tête de quiz ---------- */
-  function ptHeader(opts) {
-    const pct = Math.round((opts.idx / opts.total) * 100);
-    return `
-      <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
-        <span class="content-module-badge">${opts.badge}</span>
-        <h2 class="text-2xl font-bold text-[var(--app-accent-800)] mb-1">${opts.title}</h2>
-        <p class="text-xs text-gray-400 uppercase font-bold mb-2">Question ${opts.idx + 1}/${opts.total} &middot; Score : <span class="score-badge">${opts.score} pt${opts.score > 1 ? 's' : ''}</span></p>
-        <div class="progress-bar-outer"><div class="progress-bar-inner" style="width:${pct}%"></div></div>
-      </div>`;
-  }
-
-  /* Bouton "Passer" commun (permet de passer une question sans répondre) */
-  function ptSkipBtn(fn) {
-    return `<button type="button" class="btn-skip" onclick="${fn}">Passer →</button>`;
-  }
-
-  /* ---------- Écran de fin ---------- */
-  function ptFinish(opts) {
-    const pct = Math.round((opts.score / opts.max) * 100);
-    const note = Math.round(opts.score / opts.max * 20 * 2) / 2;
-    if (window.SOM) window.SOM.marquer({ note });                   // meilleure note sur 20 (sommaire, accueil)
-    const isMax = opts.score >= (opts.trueMax !== undefined ? opts.trueMax : opts.max);
-    const recapHtml = (opts.recap || []).map(a =>
-      `<div class="recap-item">Q${a.num}<br><b>${a.pts}/${a.max}</b></div>`).join('');
-    const nextHtml = opts.nextHref
-      ? `<a href="${opts.nextHref}" class="btn-primary inline-block no-underline ml-2">${opts.nextLabel || 'Suite →'}</a>` : '';
-    setTimeout(() => { if (isMax) ptConfetti(); }, 50);
-    return `
-      <div class="bg-white rounded-xl shadow-lg p-8 text-center">
-        <h2 class="text-2xl font-bold text-[var(--app-accent-800)] mb-2">${opts.title || 'Terminé !'}</h2>
-        ${isMax ? `<p class="text-lg font-bold text-amber-600 mb-2">🏆 Score maximal ! Sans-faute !</p>` : ''}
-        <p class="pt-note">${String(note).replace('.', ',')} / 20</p>
-        <p class="text-lg text-gray-700 mb-4">Score : ${opts.score} / ${opts.max} points (${pct}%)</p>
-        <button onclick="${opts.restartFn}" class="btn-primary">↺ Recommencer</button>
-        ${nextHtml}
-        ${recapHtml ? `<div class="text-sm font-bold text-gray-500 mt-6 mb-2 text-left">Détail des points</div>
-        <div class="recap-grid">${recapHtml}</div>` : ''}
-      </div>`;
-  }
-
-  let confettiInterval = null;
-  function ptConfetti() {
-    if (confettiInterval) return;
-    const colors = ['#7c3aed', '#22c55e', '#f59e0b', '#ef4444', '#06b6d4'];
-    function burst() {
-      for (let i = 0; i < 24; i++) {
-        const el = document.createElement('div');
-        el.className = 'confetti-piece';
-        el.style.left = (Math.random() * 100) + 'vw';
-        el.style.background = colors[Math.floor(Math.random() * colors.length)];
-        el.style.animationDuration = (2.5 + Math.random() * 1.5) + 's';
-        el.style.animationDelay = (Math.random() * 0.4) + 's';
-        el.style.transform = `rotate(${Math.random() * 360}deg)`;
-        document.body.appendChild(el);
-        setTimeout(() => el.remove(), 4500);
-      }
-    }
-    burst();
-    confettiInterval = setInterval(burst, 700);
-    setTimeout(() => { clearInterval(confettiInterval); confettiInterval = null; }, 2200);
   }
 
   /* ---------- Étiquettes / cases à glisser-déposer (repositionnement libre) ----------
@@ -203,27 +137,15 @@
     const acceptStr = Array.isArray(accept) ? accept.join(',') : accept;
     return `<span class="pt-slot" data-accept="${acceptStr}"><span class="pt-slot-ph">?</span></span>`;
   }
-  /* Fraction glisser-déposer : case numérateur / case dénominateur,
-     avec le résultat calculé et affiché en direct (id = liveId). L'unité
-     n'est pas fixée à l'avance : elle est déduite automatiquement des
-     étiquettes réellement posées (voir ptSlotEngine, liveGroups.dynamicUnit). */
-  function ptFraction(numAccept, denAccept, liveId) {
-    return `<span class="pt-frac">
-        <span class="pt-frac-num">${ptSlot(numAccept)}</span>
-        <span class="pt-frac-line"></span>
-        <span class="pt-frac-den">${ptSlot(denAccept)}</span>
-      </span>
-      <span class="pt-frac-eq">= <span id="${liveId}" class="pt-live">?</span></span>`;
-  }
-
   /* ---------- Petit graphique SVG (droite + 2 points repérés) ----------
      opts: { xMax, yMax, xMin, yMin (def. 0 : mettre >0 pour ne pas
      montrer l'origine), xLabel, yLabel, k, intercept, curved, curveFn,
      pointA:[x,y], pointB:[x,y], showPoints, nx, ny (nb de graduations) }
      La droite est toujours tracée avec la vraie pente k, rognée aux
      bords visibles (jamais déformée même si xMin/yMin > 0). */
+  // mini : vignette (pas de graduations chiffrées, noms des axes plus gros)
   function ptGraphSvg(opts) {
-    const W = 300, H = 230, padL = 46, padB = 34, padT = 14, padR = 14;
+    const W = 300, H = 242, padL = 46, padB = 34, padT = 26, padR = 14;
     const plotW = W - padL - padR, plotH = H - padT - padB;
     const xMax = opts.xMax, yMax = opts.yMax;
     const xMin = opts.xMin || 0, yMin = opts.yMin || 0;
@@ -235,12 +157,12 @@
     for (let i = 0; i <= nx; i++) {
       const x = xMin + ((xMax - xMin) / nx) * i;
       gridLines += `<line x1="${sx(x)}" y1="${padT}" x2="${sx(x)}" y2="${padT + plotH}" stroke="var(--line)" stroke-width="1"/>`;
-      gridLines += `<text x="${sx(x)}" y="${padT + plotH + 16}" font-size="9" fill="var(--ink-3)" text-anchor="middle">${ptFmt(x, 2)}</text>`;
+      if (!opts.mini) gridLines += `<text x="${sx(x)}" y="${padT + plotH + 16}" font-size="9" fill="var(--ink-3)" text-anchor="middle">${ptFmt(x, 2)}</text>`;
     }
     for (let i = 0; i <= ny; i++) {
       const y = yMin + ((yMax - yMin) / ny) * i;
       gridLines += `<line x1="${padL}" y1="${sy(y)}" x2="${padL + plotW}" y2="${sy(y)}" stroke="var(--line)" stroke-width="1"/>`;
-      gridLines += `<text x="${padL - 6}" y="${sy(y) + 3}" font-size="9" fill="var(--ink-3)" text-anchor="end">${ptFmt(y, 2)}</text>`;
+      if (!opts.mini) gridLines += `<text x="${padL - 6}" y="${sy(y) + 3}" font-size="9" fill="var(--ink-3)" text-anchor="end">${ptFmt(y, 2)}</text>`;
     }
 
     let curve = '';
@@ -280,8 +202,8 @@
       <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="var(--ink)" stroke-width="1.5"/>
       ${curve}
       ${pts}
-      <text x="${padL + plotW}" y="${padT + plotH + 28}" font-size="10" fill="var(--ink)" text-anchor="end" font-weight="700">${opts.xLabel}</text>
-      <text x="${padL - 34}" y="${padT + 8}" font-size="10" fill="var(--ink)" text-anchor="start" font-weight="700">${opts.yLabel}</text>
+      <text x="${padL + plotW}" y="${padT + plotH + (opts.mini ? 22 : 28)}" font-size="${opts.mini ? 17 : 10}" fill="var(--ink)" text-anchor="end" font-weight="700">${opts.xLabel}</text>
+      <text x="${opts.mini ? padL - 4 : padL - 38}" y="${padT - (opts.mini ? 8 : 12)}" font-size="${opts.mini ? 17 : 10}" fill="var(--ink)" text-anchor="start" font-weight="700">${opts.yLabel}</text>
     </svg>`;
   }
 
@@ -326,102 +248,6 @@
     </svg>`;
   }
 
-  /* ---------- Flux en deux étapes "Tableau puis formule" ----------
-     Étape 1 : on place a, b, c dans le tableau de proportionnalité.
-     Une fois validé, le tableau reste affiché et une formule vide
-     ? = (... × ...) / ... apparaît juste dessous, avec un nouveau
-     jeu des mêmes étiquettes à reporter dedans (glisser les données
-     du tableau vers la formule). onDone() est appelé une fois la
-     formule validée à son tour.
-     opts: { labelA, unitA, labelB, unitB, a1:{label,value},
-     b1:{label,value}, a2:{label,value}, distractors:[{id,label}],
-     inverse (bool), onDone } */
-  function ptTableauFlow(root, opts) {
-    const distractors = opts.distractors || [];
-    function chipsHtml(suffix) {
-      return [
-        ptChip('a1' + suffix, opts.a1.label, opts.a1.value),
-        ptChip('b1' + suffix, opts.b1.label, opts.b1.value),
-        ptChip('a2' + suffix, opts.a2.label, opts.a2.value),
-      ].concat(distractors.map(d => ptChip(d.id + suffix, d.label))).join('');
-    }
-
-    function renderPhase1() {
-      // reverseCols : n'affecte que l'ordre visuel des colonnes (pour
-      // rester cohérent avec l'exemple qui précède), sans changer le rôle
-      // de chaque grandeur dans le calcul (a1/b1/a2 gardent le même sens).
-      const headL = opts.reverseCols ? `${opts.labelB} (${opts.unitB})` : `${opts.labelA} (${opts.unitA})`;
-      const headR = opts.reverseCols ? `${opts.labelA} (${opts.unitA})` : `${opts.labelB} (${opts.unitB})`;
-      const row1L = opts.reverseCols ? ptSlot('b1_t') : ptSlot('a1_t');
-      const row1R = opts.reverseCols ? ptSlot('a1_t') : ptSlot('b1_t');
-      // case de l'inconnue : « ? » mis en valeur, comme dans les « À toi » du cours
-      const inconnue = '<td class="pt-inconnue">?</td>';
-      const row2L = opts.reverseCols ? inconnue : `<td>${ptSlot('a2_t')}</td>`;
-      const row2R = opts.reverseCols ? `<td>${ptSlot('a2_t')}</td>` : inconnue;
-      root.innerHTML = `
-        <div class="pt-palette">${chipsHtml('_t')}</div>
-        <div class="pt-defile"><table class="pt-table">
-          <thead><tr><th>${headL}</th><th>${headR}</th></tr></thead>
-          <tbody>
-            <tr><td>${row1L}</td><td>${row1R}</td></tr>
-            <tr>${row2L}${row2R}</tr>
-          </tbody>
-        </table></div>
-        <div class="text-center mt-3"><button type="button" class="btn-primary" id="ptfBtn1">Vérifier le tableau</button></div>
-        <p id="ptfMsg1" class="verif-msg"></p>`;
-      const eng = ptSlotEngine(root);
-      let done1 = false;
-      root.querySelector('#ptfBtn1').addEventListener('click', () => {
-        if (done1) return;
-        const r = eng.verify();
-        const msg = root.querySelector('#ptfMsg1');
-        if (r.correct === r.total) {
-          done1 = true;
-          msg.style.color = '#166534';
-          msg.innerHTML = '✓ Tableau correct ! Reporte maintenant ces mêmes grandeurs dans la formule ci-dessous.';
-          root.querySelector('#ptfBtn1').disabled = true;
-          renderPhase2();
-        } else {
-          msg.style.color = '#991b1b';
-          msg.textContent = `${r.correct}/${r.total} cases correctes.`;
-        }
-      });
-    }
-
-    function renderPhase2() {
-      const nIds = (opts.inverse ? ['a1', 'b1'] : ['a2', 'b1']).map(x => x + '_f');
-      const dId = (opts.inverse ? 'a2' : 'a1') + '_f';
-      const div = document.createElement('div');
-      div.className = 'pt-formula-phase';
-      div.innerHTML = `
-        <p class="text-sm font-bold text-gray-500 mb-2 mt-4">Reporte les grandeurs dans la formule (les deux grandeurs du numérateur peuvent être posées dans n'importe quel ordre) :</p>
-        <div class="pt-palette">${chipsHtml('_f')}</div>
-        <div class="formula-line">? = ( ${ptSlot(nIds)} &times; ${ptSlot(nIds)} ) / ${ptSlot(dId)}</div>
-        <div class="text-center mt-3"><button type="button" class="btn-primary" id="ptfBtn2">Vérifier la formule</button></div>
-        <p id="ptfMsg2" class="verif-msg"></p>`;
-      root.appendChild(div);
-      const eng2 = ptSlotEngine(div);
-      let done2 = false;
-      div.querySelector('#ptfBtn2').addEventListener('click', () => {
-        if (done2) return;
-        const r = eng2.verify();
-        const msg = div.querySelector('#ptfMsg2');
-        if (r.correct === r.total) {
-          done2 = true;
-          msg.style.color = '#166534';
-          msg.textContent = '✓ Formule correcte !';
-          div.querySelector('#ptfBtn2').disabled = true;
-          if (opts.onDone) opts.onDone();
-        } else {
-          msg.style.color = '#991b1b';
-          msg.textContent = `${r.correct}/${r.total} cases correctes.`;
-        }
-      });
-    }
-
-    renderPhase1();
-  }
-
   /* ============================================================
      COURS : parties « perso » des « À toi » (moteur assets/cours.js)
      Glisser-déposer d'étiquettes dans les cases d'un tableau ou
@@ -437,7 +263,8 @@
        opts.html(caseVide, resultat) → HTML du tableau ou de la formule :
            caseVide(nom) insère une case, resultat(nom) un résultat calculé en direct
        opts.direct : [{ nom, num, den }] : résultat num / den affiché en direct
-           dès que les deux cases sont remplies (unité déduite des étiquettes)
+           dès que les deux cases sont remplies (unité déduite des étiquettes, ou g.unite) ;
+           produit: true → num × den
        opts.diag(placees, E) → diagnostic ; placees = { nom: id | null }, E = { id: étiquette }
      ptDiagTableau(colonnes, indiceLigne) → diag d'un tableau,
        colonnes = { nom de case: unité attendue dans cette colonne }
@@ -473,9 +300,9 @@
             const n = caseDe(g.num).querySelector('.pt-chip'), q = caseDe(g.den).querySelector('.pt-chip');
             if (!cible) return;
             if (n && q && parseFloat(q.dataset.value)) {
-              const u = [n.dataset.unit, q.dataset.unit].filter(Boolean);
-              const unite = n.dataset.unit && q.dataset.unit ? `${n.dataset.unit}/${q.dataset.unit}` : u.join('');
-              cible.textContent = ptFmt(parseFloat(n.dataset.value) / parseFloat(q.dataset.value), 3) + (unite ? ' ' + unite : '');
+              const u = [n.dataset.unit, q.dataset.unit].filter(Boolean), a = parseFloat(n.dataset.value), b = parseFloat(q.dataset.value);
+              const unite = g.unite ? g.unite : n.dataset.unit && q.dataset.unit ? `${n.dataset.unit}/${q.dataset.unit}` : u.join('');
+              cible.textContent = ptFmt(g.produit ? a * b : a / b, Math.abs(a / b) < 0.01 && !g.produit ? 5 : 3) + (unite ? ' ' + unite : '');
               cible.classList.add('pt-live-filled');
             } else { cible.textContent = '?'; cible.classList.remove('pt-live-filled'); }
           });
@@ -537,15 +364,9 @@
   window.ptPartieGlisser = ptPartieGlisser;
   window.ptDiagTableau = ptDiagTableau;
   window.ptFmt = ptFmt;
-  window.ptHeader = ptHeader;
-  window.ptSkipBtn = ptSkipBtn;
-  window.ptFinish = ptFinish;
-  window.ptConfetti = ptConfetti;
   window.ptSlotEngine = ptSlotEngine;
-  window.ptTableauFlow = ptTableauFlow;
   window.ptChip = ptChip;
   window.ptSlot = ptSlot;
-  window.ptFraction = ptFraction;
   window.ptGraphSvg = ptGraphSvg;
   window.ptCrossDiagramSvg = ptCrossDiagramSvg;
   window.ptCrossDiagramInverseSvg = ptCrossDiagramInverseSvg;

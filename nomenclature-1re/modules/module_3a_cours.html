@@ -20,7 +20,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 3 · COURS 1 / 2</span>
+    <span class="er-badge">MODULE 3 · COURS 1 / 2</span>
     <h2 class="er-titre">Alcools, aldéhydes, cétones, acides carboxyliques</h2>
     <p class="er-contexte">Une molécule appartient à une <b>famille</b> (classe fonctionnelle) selon son <b>groupe caractéristique</b> (groupe fonctionnel). Savoir <b>entourer</b> le groupe, le <b>nommer</b> et donner la <b>famille</b> : c'est le plus important du chapitre.</p>
   </div>
@@ -95,7 +95,7 @@ function etape3(c) {
       <div class="cle"><p><b class="cle-titre">Le C=O et un OH sur le même C.</b></p>
         <ul class="nom-extraits"><li>${extrait('CC(=O)O', [0], 'groupe carboxyle : C, =O et OH')}<span>groupe <b>carboxyle</b>, famille des <b>acides carboxyliques</b>.</span></li></ul>
         <p>On entoure les trois : C, =O et OH.</p></div>
-      <div class="cle"><p><b class="cle-titre">Attention.</b> <b>Acide ≠ alcool + cétone</b> : le OH et le =O sur le même C forment un seul groupe, le groupe carboxyle. <b>Aldéhyde ≠ cétone</b> : regarde où est le C=O.</p></div>
+      <div class="cle"><p><b class="cle-titre">Attention.</b> <b>Acide ≠ alcool + cétone</b> : le OH et le =O sur le même C forment un seul groupe, le groupe carboxyle. <b>Aldéhyde ≠ cétone</b> : regarde où est le C=O.</p></div>
     </div>
     ${exemple(`<div class="nom-mols">${ent('CC(C)CC(=O)O')}${ent('CCC(=O)O', 'developpee')}</div>`)}`);
   const x = ORGA.fabriqueFamille(hasard(FAMS), { min: 3, max: 6, ramMax: 1 });
@@ -108,7 +108,7 @@ function aRetenir(c) {
   const carte = c.carte('À retenir');
   c.ajouter(carte, `<div class="cle">${familles(FAMS)}</div>
     <div class="cle"><p>On entoure le groupe, on écrit son nom, puis la famille entre parenthèses : « groupe hydroxyle (alcools) ».</p></div>
-    <div class="cle"><p>Acide ≠ alcool + cétone ; aldéhyde ≠ cétone.</p></div>
+    <div class="cle"><p>Acide ≠ alcool + cétone ; aldéhyde ≠ cétone.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3b_cours.html">Cours : nommer alcools, aldéhydes, cétones, acides carboxyliques →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#familles">Fiche récapitulative</a></div>`);
   return carte;

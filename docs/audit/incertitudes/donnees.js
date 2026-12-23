@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "incertitudes",
  "titre": "Audit : incertitudes de mesure (Tle spé)",
  "date": "23/12/2026, branche TSpe",
- "resume": "<p>Une des meilleures applications du dépôt : cours complet, diagnostics d'erreurs précis, modes d'emploi de calculatrices, simulateur utile. Aucune erreur trouvée ; il reste du confort et de la variété.</p><p><b>3 propositions</b> (IN-01 à IN-03). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>3 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>Les séries varient, le cours sur la notice est coupé en deux pages et les nombres ne sont plus séparés de leur unité.</p>",
  "verifie": [
   "Tous les textes lus ; exemples du cours et corrections des 7 exercices recalculés : justes.",
   "Les quatre séries jouées trois fois ou plus, avec les bonnes réponses puis toutes les mauvaises : aucune anomalie, chaque erreur reçoit une explication.",
@@ -21,9 +21,12 @@ window.AUDIT = {
    "prop": "Trois ou quatre situations tirées au hasard : autre grandeur et autres valeurs pour le graphique, autre expérience pour le tri. La formule du z-score, elle, peut rester fixe.",
    "ou": "modules/module_4_questions.html, module_2_questions.html",
    "page": "modules/module_4_questions.html",
-   "commit": "",
-   "avant": "",
-   "apres": ""
+   "commit": "0ea4a23",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Quatre variantes tirées au hasard pour le rôle de l'écart-type, trois pour « ce qui change z », quatre expériences pour le tri, quatre grandeurs et quatre formes de graphique (on cherche tantôt le groupe compatible, tantôt celui qui ne l'est pas). La formule du z-score reste fixe."
   },
   {
    "id": "IN-02",
@@ -37,7 +40,10 @@ window.AUDIT = {
    "page": "modules/module_3b_cours.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "captures/02-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Cours b : le digit et la précision Δ. Cours c (nouvelle page) : choisir la bonne ligne de la notice. La grandeur calculée devient le cours d. Sur téléphone, tout le cours affiché fait 8 800 px et 4 000 px. La fiche 3 rappelle le choix de la ligne."
   },
   {
    "id": "IN-03",
@@ -50,8 +56,12 @@ window.AUDIT = {
    "ou": "modules/module_2_cours.html, module_3b_cours.html",
    "page": "modules/module_2_cours.html",
    "commit": "",
-   "avant": "",
-   "apres": ""
+   "avant": "captures/03.jpg",
+   "apres": "captures/03-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Espace insécable entre le nombre et l'unité (ou le %) dans tous les textes. Contrôlé sur les pages affichées : aucune espace ordinaire restante."
   }
- ]
+ ],
+ "phase": "resultat"
 };

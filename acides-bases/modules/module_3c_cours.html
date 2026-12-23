@@ -17,7 +17,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 3 · COURS 3 / 3</span>
+    <span class="er-badge">MODULE 3 · COURS 3 / 3</span>
     <h2 class="er-titre">Évolution du pH</h2>
     <p class="er-contexte">Le pH et la concentration en ions oxonium varient <b>en sens inverse</b>. Tu vas prévoir comment évolue le pH quand on ajoute un <b>acide</b>, une <b>base</b>, ou quand on <b>dilue</b> une solution.</p>
   </div>
@@ -38,29 +38,29 @@ const { o, fmt, CH, H3O, UNITE, figEchelle } = AB;
 function etape1(c) {
   const carte = c.carte('1. ' + CH + ' et pH varient en sens inverse');
   c.ajouter(carte, `<div class="cours-bloc">
-      <p>Avec pH = −log(${CH}) : plus il y a d'ions ${H3O}, plus le pH est petit.</p>
+      <p>Avec pH = −log(${CH}) : plus il y a d'ions ${H3O}, plus le pH est petit.</p>
       <div class="cle"><p>Quand ${CH} <b>augmente</b>, le pH <b>diminue</b> (et inversement).</p>
         <p>Quand ${CH} est <b>multipliée par 10</b>, le pH <b>diminue de 1</b>. Plus une solution est acide, plus son pH est <b>petit</b>.</p></div>
     </div>
     ${figEchelle({ conc: true, fleches: true })}
-    ${exemple(`<p>Solution A : pH = 3, ${CH} = 10<sup>−3</sup> ${UNITE.c}. Solution B : pH = 5, ${CH} = 10<sup>−5</sup> ${UNITE.c}.</p>
+    ${exemple(`<p>Solution A : pH = 3, ${CH} = 10<sup>−3</sup> ${UNITE.c}. Solution B : pH = 5, ${CH} = 10<sup>−5</sup> ${UNITE.c}.</p>
       <p>A contient 100 fois plus d'ions ${H3O} que B : A est <b>plus acide</b>, et son pH est <b>plus petit</b>.</p>`)}`);
   const [a, b] = melanger([1.8, 2.6, 3.4, 4.1, 5.2, 6.3]).slice(0, 2);
   const p0 = hasard([3, 4, 5, 9, 10]);
   c.aToi(carte, [
     { parties: [{ type: 'choix', q: `Si ${CH} augmente, le pH :`, melanger: false,
       options: [o('aug', 'augmente'), o('dim', 'diminue'), o('meme', 'ne change pas')], bonne: 'dim',
-      indices: { aug: `pH = −log(${CH}) : à cause du signe −, le pH varie en sens inverse de ${CH}.`, meme: `Le pH se calcule à partir de ${CH} : s'il change, le pH change aussi.` },
+      indices: { aug: `pH = −log(${CH}) : à cause du signe −, le pH varie en sens inverse de ${CH}.`, meme: `Le pH se calcule à partir de ${CH} : s'il change, le pH change aussi.` },
       solution: `<p>${CH} augmente, donc le pH <b>diminue</b>.</p>` }] },
-    { enonce: `<p>Solution A : pH = ${fmt(a)} ; solution B : pH = ${fmt(b)}.</p>`,
+    { enonce: `<p>Solution A : pH = ${fmt(a)} ; solution B : pH = ${fmt(b)}.</p>`,
       parties: [{ type: 'choix', q: 'Quelle solution est la plus acide&nbsp;?', melanger: false,
         options: [o('A', 'la solution A'), o('B', 'la solution B')], bonne: a < b ? 'A' : 'B',
         indice: 'Attention : plus une solution est acide, plus son pH est <b>petit</b> (elle contient plus d\'ions H<sub>3</sub>O<sup>+</sup>).',
-        solution: `<p>La plus acide a le pH le plus petit : la solution <b>${a < b ? 'A' : 'B'}</b> (pH = ${fmt(Math.min(a, b))}).</p>` }] },
+        solution: `<p>La plus acide a le pH le plus petit : la solution <b>${a < b ? 'A' : 'B'}</b> (pH = ${fmt(Math.min(a, b))}).</p>` }] },
     { enonce: `<p>Une solution a un pH de ${p0}. On multiplie ${CH} par 10.</p>`,
-      parties: [{ type: 'nombre', q: 'Que vaut le nouveau pH&nbsp;?', label: 'pH =', valeur: p0 - 1, tol: .01, signe: false,
+      parties: [{ type: 'nombre', q: 'Que vaut le nouveau pH&nbsp;?', label: 'pH =', valeur: p0 - 1, tol: .01, signe: false,
         diag: v => (Math.abs(v - (p0 + 1)) < .01 ? `${CH} augmente : le pH diminue. Il baisse de 1.` : Math.abs(v - p0 * 10) < .01 || Math.abs(v - p0 / 10) < .01 ? `Le pH ne se multiplie pas : quand ${CH} est multipliée par 10, le pH diminue de 1.` : 'Quand [H<sub>3</sub>O<sup>+</sup>] est multipliée par 10, le pH diminue de 1.'),
-        solution: `<p>10<sup>−${p0}</sup> × 10 = 10<sup>−${p0 - 1}</sup> : le nouveau pH vaut <b>${p0 - 1}</b>.</p>` }] },
+        solution: `<p>10<sup>−${p0}</sup> × 10 = 10<sup>−${p0 - 1}</sup> : le nouveau pH vaut <b>${p0 - 1}</b>.</p>` }] },
   ]);
   return carte;
 }

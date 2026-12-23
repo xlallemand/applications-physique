@@ -150,7 +150,7 @@
       const c = S.plusProche(ev, cibles, 16);
       if (!c) return;
       const ret = z.querySelector('[data-a="t-ret"]');
-      if (c.id <= 470) { toucherActif = false; passer(`Juste : le rayon le plus dévié est le bleu-violet (petite longueur d'onde λ = ${c.id} nm).`); return; }
+      if (c.id <= 470) { toucherActif = false; passer(`Juste : le rayon le plus dévié est le bleu-violet (petite longueur d'onde λ = ${c.id} nm).`); return; }
       errTouche++;
       ret.innerHTML = `<div class="callout-danger er-retour"><p><b class="er-ko">Ce n'est pas ça.</b> ${c.id >= 600 ? 'Ce rayon est rouge : c\'est le moins dévié. Compare la direction de chaque rayon avec celle de la lumière qui arrive sur le prisme.' : 'Cherche le rayon qui s\'écarte le plus de la direction de la lumière qui arrive sur le prisme.'}</p>${errTouche >= 2 ? '<p class="er-petit">C\'est le rayon du bord du pinceau, du côté du bleu et du violet.</p>' : ''}</div>`;
     });
@@ -196,7 +196,7 @@
         sous = 1;
         choix('La lumière monochromatique est-elle décomposée par le prisme ?', [{ id: 'n', label: 'Non : une seule tache, de la couleur de la source' }, { id: 'o', label: 'Oui : un spectre se forme sur l\'écran' }], 'n',
           { o: 'Regarde l\'écran : il n\'y a qu\'une tache, de la couleur de la source.' },
-          () => passer(`Une lumière monochromatique ne peut pas être décomposée : elle est caractérisée par sa longueur d'onde λ dans le vide ou dans l'air (en m, souvent en nm : 1 nm = 10<sup>−9</sup> m). La lumière blanche est polychromatique.`));
+          () => passer(`Une lumière monochromatique ne peut pas être décomposée : elle est caractérisée par sa longueur d'onde λ dans le vide ou dans l'air (en m, souvent en nm : 1 nm = 10<sup>−9</sup> m). La lumière blanche est polychromatique.`));
       } else if (k === 3 && etat.normales) {
         passer('La lumière est réfractée à l\'entrée puis à la sortie du prisme : la séparation des couleurs est accentuée.');
       }
@@ -244,7 +244,7 @@
       <div class="rf-manip">
         <div class="rf-manip-fig"><p class="rf-fig-t">${SIT_PRISME.texte}</p><div class="rf-fig"></div><div class="rf-cmd-zone"></div></div>
         <div class="rf-manip-panneau">
-          <div class="rf-donnees"><p><b>Données :</b> angle au sommet A = 30,0° ; prisme en verre flint : ${nH('b')} = 1,673 pour le bleu, ${nH('r')} = 1,609 pour le rouge ; ${nH('air')} = 1,00.</p></div>
+          <div class="rf-donnees"><p><b>Données :</b> angle au sommet A = 30,0° ; prisme en verre flint : ${nH('b')} = 1,673 pour le bleu, ${nH('r')} = 1,609 pour le rouge ; ${nH('air')} = 1,00.</p></div>
           <ol class="rf-deroule">${ETAPES.map(t => `<li><span>${t}</span><div class="rf-li-zone"></div></li>`).join('')}</ol><div data-a="fin"></div></div>
       </div>`;
     zone.appendChild(carte);
@@ -287,7 +287,7 @@
       poser([{
         type: 'perso', q: `Calcule l'angle d'incidence ${iH(1)} en J.`,
         monter(z, api) {
-          const box = RF.el('div', 'rf-saisie', `<div class="rf-saisie-l"><span class="rf-saisie-t">${iH(1)} =</span><input type="text" class="ph-champ" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="i1"><span class="rf-unite">°</span></div>
+          const box = RF.el('div', 'rf-saisie', `<div class="rf-saisie-l"><span class="rf-saisie-t">${iH(1)} =</span><input type="text" class="ph-champ" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="i1"><span class="rf-unite">°</span></div>
             <div class="er-actions"><button type="button" class="btn-primary" data-a="ok">Valider</button><button type="button" class="btn-small" data-a="aide">Aide : passer par l'angle en J</button></div>
             <div data-a="aideZ"></div>`);
           z.appendChild(box);
@@ -297,7 +297,7 @@
             const v = RF.lire(inp.value);
             if (isNaN(v)) { api.message('Écris un nombre.'); return; }
             if (Math.abs(v - 30) <= 0.05) { inp.disabled = true; box.querySelectorAll('button').forEach(b => { b.disabled = true; }); api.reussi(); return; }
-            if (Math.abs(v - 60) <= 0.05) api.erreur(`60° est l'angle en J entre la face AB et le rayon. ${iH(1)} se mesure depuis la normale : ${iH(1)} = 90° − 60°.`);
+            if (Math.abs(v - 60) <= 0.05) api.erreur(`60° est l'angle en J entre la face AB et le rayon. ${iH(1)} se mesure depuis la normale : ${iH(1)} = 90° − 60°.`);
             else if (Math.abs(v - 90) <= 0.05) api.erreur(`90° est l'angle entre la normale et la face AB ; ${iH(1)} est entre la normale et le rayon incident.`);
             else api.erreur('Utilise l\'aide : calcule d\'abord l\'angle en J dans le triangle AIJ.');
           };
@@ -314,21 +314,21 @@
             const d = RF.el('div');
             az.querySelector('[data-a="jq"]').appendChild(d);
             RF.question(d, { parties: [{
-              type: 'nombre', q: 'Calcule l\'angle en J du triangle AIJ (entre la face AB et le rayon).', label: 'angle en J =', unite: '°', focus: false,
+              type: 'nombre', q: 'Calcule l\'angle en J du triangle AIJ (entre la face AB et le rayon).', label: 'angle en J =', unite: '°', focus: false,
               verifier(v) {
                 if (Math.abs(v - 60) <= 0.05) return { ok: true };
                 if (Math.abs(v - 150) <= 0.05) return { diag: 'Il faut retirer les deux autres angles : 180° − 90° − 30,0°.' };
                 if (Math.abs(v - 120) <= 0.05 || Math.abs(v - 90) <= 0.05) return { diag: 'Retire les deux autres angles du triangle : 180° − 90° − 30,0°.' };
-                return { diag: 'Angle en J = 180° − (angle en I) − (angle en A) = 180° − 90° − 30,0°.' };
+                return { diag: 'Angle en J = 180° − (angle en I) − (angle en A) = 180° − 90° − 30,0°.' };
               },
               remplir(i) { i.value = '60'; },
-              solution: `Angle en J = 180° − 90° − 30,0° = 60,0°. La normale est perpendiculaire à la face AB : ${iH(1)} = 90° − 60,0°.`,
+              solution: `Angle en J = 180° − 90° − 30,0° = 60,0°. La normale est perpendiculaire à la face AB : ${iH(1)} = 90° − 60,0°.`,
             }] }, { fin: () => { angleJ = '60,0°'; sc.redessiner(); } }, 'manip');
             RF.defiler(az);
           };
           return { montrer() { inp.value = '30,0'; inp.disabled = true; box.querySelectorAll('button').forEach(b => { b.disabled = true; }); } };
         },
-        solution: `Dans le triangle AIJ, l'angle en J vaut 180° − 90° − 30,0° = 60,0°. La normale en J est perpendiculaire à la face AB : ${iH(1)} = 90° − 60,0° = <b>30,0°</b>.`,
+        solution: `Dans le triangle AIJ, l'angle en J vaut 180° − 90° − 30,0° = 60,0°. La normale en J est perpendiculaire à la face AB : ${iH(1)} = 90° − 60,0° = <b>30,0°</b>.`,
       }], () => { suivant(); bleu(); });
     }
     const commun = { m1: 'verre', m2: 'air', i1: 30, dec: 1, inconnue: 's2', csAngle: 3, sansExpression: true, jetons: JETONS, le1: 'le verre', le2: 'l\'air',
@@ -353,8 +353,8 @@
       poser([
         { type: 'choix', q: 'Quel est le rayon le plus dévié ?', melanger: false,
           options: [{ id: 'b', label: 'le rayon bleu' }, { id: 'r', label: 'le rayon rouge' }, { id: 'e', label: 'les deux sont déviés de la même façon' }], bonne: 'b',
-          indices: { r: `${iH('2b')} = 56,8° et ${iH('2r')} = 53,6° : le rayon bleu s'écarte davantage de la direction du rayon incident.`, e: `Compare ${iH('2b')} = 56,8° et ${iH('2r')} = 53,6° : ils sont différents.` },
-          solution: `${iH('2b')} = 56,8° > ${iH('2r')} = 53,6° : le bleu est le plus dévié.` },
+          indices: { r: `${iH('2b')} = 56,8° et ${iH('2r')} = 53,6° : le rayon bleu s'écarte davantage de la direction du rayon incident.`, e: `Compare ${iH('2b')} = 56,8° et ${iH('2r')} = 53,6° : ils sont différents.` },
+          solution: `${iH('2b')} = 56,8° > ${iH('2r')} = 53,6° : le bleu est le plus dévié.` },
         { type: 'choix', q: 'Comment s\'appelle ce phénomène ?', melanger: false,
           options: [{ id: 'd', label: 'la dispersion' }, { id: 'r', label: 'la réflexion' }, { id: 'f', label: 'la diffraction' }], bonne: 'd',
           indices: { r: 'La lumière traverse le prisme : elle n\'est pas renvoyée par une surface.', f: 'Les couleurs sont séparées parce que l\'indice du verre dépend de la longueur d\'onde.' },

@@ -61,7 +61,7 @@ function etape2(c_) {
     </div>
     ${exemple(`<p>Un sérum est étiqueté 9,0 g·L<sup>−1</sup>. Un dosage donne 8,5 g·L<sup>−1</sup> avec u = 0,2 g·L<sup>−1</sup>.</p>
       ${demoZ('x', 8.5, 9, .2, 1, 1)}<p>z > 2 : le résultat n'est pas compatible avec l'étiquette.</p>
-      ${figIntervalle({ k: 2, lignes: [{ x: 8.5, u: .2, nom: 'mesure ± 2 u(x)' }], ref: 9, nom: 'x', unite: 'g·L<sup>−1</sup>', min: 7.8, max: 9.4, pas: .2, dec: 1 })}<p>La valeur de référence est en dehors de l'intervalle à 2 u(x).</p>`)}`);
+      ${figIntervalle({ k: 2, lignes: [{ x: 8.5, u: .2, nom: 'mesure ± 2 u(x)' }], ref: 9, nom: 'x', unite: 'g·L<sup>−1</sup>', min: 7.8, max: 9.4, pas: .2, dec: 1 })}<p>La valeur de référence est en dehors de l'intervalle à 2 u(x).</p>`)}`);
   c_.aToi(carte, [
     { titre: 'Une vitamine C', enonce: '<p>Étiquette d\'un comprimé : 500 mg. Un titrage donne m = 486 mg avec u(m) = 9 mg.</p>', parties: [
       versCours({ type: 'nombre', q: 'Calcule le z-score.', label: 'z =', signe: false, valeur: 14 / 9, unite: '', calc: true, rel: .04, affiche: '1,6', diag: diagZ(486, 500, 9), solution: demoZ('m', 486, 500, 9, 0, 0) }),

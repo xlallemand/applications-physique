@@ -33,8 +33,9 @@
   // durée lisible : « 1 min 32 s », « 48,5 s »
   function duree(t) {
     const s = t / 10;
-    if (s < 60) return String(Math.round(s * 10) / 10).replace('.', ',') + ' s';
-    return Math.floor(s / 60) + ' min ' + String(Math.round(s % 60)).padStart(2, '0') + ' s';
+    if (s < 59.95) return String(Math.round(s * 10) / 10).replace('.', ',') + ' s';
+    const e = Math.round(s);                     // arrondi à la seconde avant de séparer minutes et secondes
+    return Math.floor(e / 60) + ' min ' + String(e % 60).padStart(2, '0') + ' s';
   }
   const meilleur = (a, b) => !b || a.j > b.j || (a.j === b.j && a.t < b.t);
   function recordDefi() { const d = lireDefi(); return d.meilleur ? d.meilleur.j + '/' + NB + ' en ' + duree(d.meilleur.t) : ''; }

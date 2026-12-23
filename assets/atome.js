@@ -236,10 +236,10 @@
     if (ext.length > 1 && rep === der[1]) {
       return `Les électrons de valence sont ceux de toute la dernière couche : ${ext.map(t => t[0]).join(' et ')}, soit ${ext.map(t => t[1]).join(' + ')} = ${v}.`;
     }
-    if (rep === total(c)) return `Ce sont tous les électrons de l'atome. Seuls ceux de la dernière couche (n = ${n}) sont des électrons de valence : ${v}.`;
+    if (rep === total(c)) return `Ce sont tous les électrons de l'atome. Seuls ceux de la dernière couche (n = ${n}) sont des électrons de valence : ${v}.`;
     const avant = c.filter(t => couche(t[0]) === n - 1);
-    if (avant.length && rep === avant.reduce((s, t) => s + t[1], 0)) return `Tu as compté la couche n = ${n - 1}. La dernière couche qui a des électrons est la couche n = ${n}.`;
-    return `Compte les électrons de la dernière couche qui a des électrons (n = ${n}).`;
+    if (avant.length && rep === avant.reduce((s, t) => s + t[1], 0)) return `Tu as compté la couche n = ${n - 1}. La dernière couche qui a des électrons est la couche n = ${n}.`;
+    return `Compte les électrons de la dernière couche qui a des électrons (n = ${n}).`;
   }
   // charges qui se compensent : une colonne par paire ⊕ / ⊖, les charges sans partenaire en évidence
   function paires(Z, nb) {
@@ -261,12 +261,12 @@
     pleine: nom => `La sous-couche ${nom} est pleine : une sous-couche ${SC[nom].type} contient au plus ${SC[nom].max} électrons (${SC[nom].type === 's' ? 'p : 6' : 's : 2'}).`,
     sautee: nom => `Les sous-couches se remplissent dans l'ordre : 1s, 2s, 2p, 3s, 3p. Remplis d'abord ${nom}.`,
     couchePleine: n => (n === 1 ? 'La couche n = 1 est pleine : elle contient au plus 2 électrons (1s<sup>2</sup>).'
-      : `La couche n = ${n} est pleine : ${n}s et ${n}p contiennent au plus 2 + 6 = 8 électrons.`),
+      : `La couche n = ${n} est pleine : ${n}s et ${n}p contiennent au plus 2 + 6 = 8 électrons.`),
     troisD: () => 'Pour les 18 premiers éléments, la sous-couche 3d reste vide.',
     plein18: () => 'La sous-couche 3p est pleine : on s\'arrête à 18 électrons (la sous-couche 3d reste vide).',
     interne: () => 'On retire les électrons de la couche externe.',
     vide: () => 'Il n\'y a plus d\'électron à retirer.',
-    toucherInterne: (n, ext) => `La couche n = ${n} n'est pas la dernière couche qui a des électrons : c'est la couche n = ${ext}.`,
+    toucherInterne: (n, ext) => `La couche n = ${n} n'est pas la dernière couche qui a des électrons : c'est la couche n = ${ext}.`,
   };
 
   // géométrie des cercles (unités du dessin, centre en 0)
@@ -342,7 +342,7 @@
         if (opts.etiquettes) {
           // nom posé sur le cercle, entre deux places d'électrons (fond blanc qui coupe le pointillé)
           const a = ANGLE_NOM[n] * Math.PI / 180;
-          svgEl('text', { x: r1(R[n] * Math.cos(a)), y: r1(R[n] * Math.sin(a) + 6), class: 'atm-couche-nom', 'text-anchor': 'middle' }, gFond).textContent = `n = ${n}`;
+          svgEl('text', { x: r1(R[n] * Math.cos(a)), y: r1(R[n] * Math.sin(a) + 6), class: 'atm-couche-nom', 'text-anchor': 'middle' }, gFond).textContent = `n = ${n}`;
         }
       }
       // zones à toucher : un anneau large et transparent par couche (sous les électrons, qui se touchent aussi)
@@ -366,7 +366,7 @@
       [1, 2, 3].forEach(n => {
         const cs = CASES.filter(c => c.n === n && !c.d);
         const x0 = cs[0].x, x1 = cs[cs.length - 1].x + cs[cs.length - 1].l;
-        svgEl('text', { x: (x0 + x1) / 2, y: 16, class: 'atm-k-couche', 'text-anchor': 'middle' }, gK).textContent = `n = ${n}`;
+        svgEl('text', { x: (x0 + x1) / 2, y: 16, class: 'atm-k-couche', 'text-anchor': 'middle' }, gK).textContent = `n = ${n}`;
       });
       CASES.forEach(c => {
         svgEl('rect', { x: c.x, y: KY, width: c.l, height: KH, rx: 9, class: 'atm-case' + (c.d ? ' atm-case-d' : '') }, gK);
@@ -452,7 +452,7 @@
           svgEl('circle', { r: re, class: 'atm-anneau' }, gAnneau);
         }
         svgC.setAttribute('aria-label', `Modèle de l'atome : noyau de ${st.Z} proton${st.Z > 1 ? 's' : ''} et ${st.A - st.Z} neutron${st.A - st.Z > 1 ? 's' : ''}, ${st.n} électron${st.n > 1 ? 's' : ''} sur les couches`
-          + (st.n ? ` (${[1, 2, 3].map(n => `couche n = ${n} : ${parCouche()[n]}`).join(', ')})` : ''));
+          + (st.n ? ` (${[1, 2, 3].map(n => `couche n = ${n} : ${parCouche()[n]}`).join(', ')})` : ''));
       }
       // cases
       if (svgK) {

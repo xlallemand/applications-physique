@@ -239,5 +239,11 @@ sub, sup { font-size: .7em; line-height: 0; }
 /* Module 5 (hors programme de 1re) : encart en tête des pages */
 .nom-hp { margin-top: 12px; }
 
-/* Encadré « Pour t'entraîner, sans fin » des ateliers à molécules tirées au hasard */
-.nom-mode { margin-top: 12px; }
+/* Ateliers à molécules tirées au hasard : conseils repliés, l'outil reste en haut de l'écran */
+.nom-mode { margin-top: 12px; padding-top: 0; padding-bottom: 0; }
+.nom-mode summary { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 800; color: var(--accent-ink); cursor: pointer; list-style: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.nom-mode summary::-webkit-details-marker { display: none; }
+.nom-mode summary::after { content: '▾'; transition: transform .15s; }
+.nom-mode[open] summary::after { transform: rotate(180deg); }
+.nom-mode[open] { padding-bottom: 12px; }
+@media (prefers-reduced-motion: reduce) { .nom-mode summary::after { transition: none; } }

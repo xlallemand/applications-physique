@@ -145,6 +145,7 @@
           ? `<div class="${vue ? 'callout' : 'callout-success'} er-retour ph-solution"><p><b class="${vue ? '' : 'er-ok'}">${titre}</b></p>${sol ? `<div>${sol}</div>` : ''}</div>`
           : '<p class="ph-ok">✓ Juste</p>';
         finies++;
+        if (cb.apres) cb.apres(etat);      // exercices : garde les questions déjà faites
         if (finies < n) {
           if (rendues < n) {
             partie();
@@ -157,7 +158,21 @@
         }
       }
     }
+    // exercice repris en route (q.reprise : détails des questions déjà faites) : elles sont repliées, avec leur correction
+    const deja = (q.reprise || []).slice(0, n - 1);
+    if (deja.length) {
+      const d = el('details', 'ph-faites', `<summary>${deja.length > 1 ? `Questions 1 ${deja.length > 2 ? 'à' : 'et'} ${deja.length}` : 'Question 1'} : déjà fait (revoir)</summary>`);
+      zone.appendChild(d);
+      deja.forEach(x => {
+        const p = q.parties[rendues++], bon = p.options && p.options.find(y => y.id === p.bonne);
+        const c = el('div', 'ph-partie', `${p.q ? `<div class="ph-partie-q">${p.q}</div>` : ''}<div class="ph-partie-fig"></div><div class="callout er-retour ph-solution"><p><b>Correction</b></p><div>${p.solution || p.correction || (bon ? `<p>${bon.label}</p>` : '<p>Question déjà faite.</p>')}</div></div>`);
+        d.appendChild(c);
+        if (p.figure) p.figure(c.querySelector('.ph-partie-fig'));
+        finies++; etat.erreurs += x.erreurs; etat.vue = etat.vue || x.vue; etat.details.push(x);
+      });
+    }
     partie();
+    if (deja.length) setTimeout(() => zone.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
   }
 
   /* ============================================================
@@ -222,7 +237,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : relis le cours, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${opts.revoir ? `<a class="btn-secondary" style="text-decoration:none" href="${opts.revoir.href}">${opts.revoir.label}</a>` : ''}
@@ -282,6 +297,8 @@
     butanoique: { nom: 'acide butanoïque', chaine: [{ t: 'H3C' }, { t: 'CH2' }, { t: 'CH2' }, { t: 'C', haut: O2 }, { t: 'OH' }] },
     lactique: { nom: 'acide lactique', chaine: [{ t: 'H3C' }, { t: 'CH', haut: { t: 'OH' } }, { t: 'C', haut: O2 }, { t: 'OH' }] },
     glycolique: { nom: 'acide glycolique', chaine: [{ t: 'HO' }, { t: 'CH2' }, { t: 'C', haut: O2 }, { t: 'OH' }] },
+    // piège : un =O sans OH, ce n'est pas un groupe carboxyle
+    acetone: { nom: 'acétone', chaine: [{ t: 'H3C' }, { t: 'C', haut: O2 }, { t: 'CH3' }] },
     propane: { nom: 'propane', chaine: [{ t: 'H3C' }, { t: 'CH2' }, { t: 'CH3' }] },
     // le groupe carboxyle seul (tableau des groupes) : le premier élément vide laisse la liaison —C
     carboxyle: { nom: 'groupe carboxyle', chaine: [{ t: '' }, { t: 'C', haut: O2 }, { t: 'OH' }] },
@@ -356,7 +373,7 @@
     });
     // (outil « entourer » : sans le nom de la molécule, qui donnerait sa famille)
     const desc = `Formule semi-développée${m.nom && !o.boutons ? ' : ' + m.nom : ''}`;
-    return `<div class="rp-defile"><div class="rp-mol${o.boutons ? ' rp-mol-outil' : ''}"${o.entoure ? ` data-entoure="${m.cle || ''}"` : ''} role="${o.boutons ? 'group' : 'img'}" aria-label="${desc}">${h}</div></div>`;
+    return `<div class="rp-defile"><div class="rp-mol${o.boutons ? ' rp-mol-outil' : ''}"${o.entoure ? ` data-entoure="${m.cle || ''}"${o.nb != null ? ` data-nb="${o.nb}"` : ''}` : ''} role="${o.boutons ? 'group' : 'img'}" aria-label="${desc}">${h}</div></div>`;
   }
 
   /* Place la liaison verticale et l'atome lié au-dessus (au-dessous) juste sur le C de l'atome qui les porte
@@ -402,7 +419,7 @@
     l.forEach(x => {
       if (x.dataset.vu) return;
       x.dataset.vu = '1';
-      if (x.dataset.entoure && MOL[x.dataset.entoure]) { cercles(x, groupes(MOL[x.dataset.entoure])); return; }   // (cercles() aligne aussi)
+      if (x.dataset.entoure && MOL[x.dataset.entoure]) { cercles(x, groupes(MOL[x.dataset.entoure]).slice(0, x.dataset.nb ? +x.dataset.nb : undefined)); return; }   // (data-nb : les premiers groupes seulement)   // (cercles() aligne aussi)
       aligner(x);
       if (window.ResizeObserver) new ResizeObserver(() => aligner(x)).observe(x);
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => aligner(x));

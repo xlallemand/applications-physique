@@ -153,16 +153,16 @@
             <div class="pfd-ligne"><span class="pfd-at-val" data-a="val"></span><button type="button" class="btn-small" data-a="verif">Vérifier</button></div>` },
         { id: 'valeurs', html: `<p class="pfd-lab">Valeurs</p>
             <div data-a="valFacile">
-              <div class="pfd-at-champs"><span>Σ F =</span><span data-c="S"></span><span>N</span><button type="button" class="btn-small" data-ok="vS">Valider</button></div>
-              <div class="pfd-at-champs"><span>a =</span><span data-c="a"></span><span>${MS2}</span><button type="button" class="btn-small" data-ok="va">Valider</button></div>
+              <div class="pfd-at-champs"><span>Σ F =</span><span data-c="S"></span><span>N</span><button type="button" class="btn-small" data-ok="vS">Valider</button></div>
+              <div class="pfd-at-champs"><span>a =</span><span data-c="a"></span><span>${MS2}</span><button type="button" class="btn-small" data-ok="va">Valider</button></div>
             </div>
             <div class="callout pfd-at-pytha" data-a="valPytha"><p>Ici, ${SF} n'est ni horizontale ni verticale : on ne te demande pas de calculer sa valeur, ni celle de a.</p>
               <p>On pourrait les calculer en utilisant le <b>théorème de Pythagore</b>.</p></div>` },
         { id: 'sits', html: `<p class="pfd-lab">Situations (dans n'importe quel ordre)</p><div class="pfd-at-sits" data-a="pastilles"></div><p class="pfd-petit" data-a="compte"></p>` },
         { id: 'bilan', html: `<div class="pfd-bilan"><div class="cle"><p><b>Somme des forces</b> : on met les flèches bout à bout (ou règle du parallélogramme) ; ${SF} va de G à l'extrémité de la dernière flèche.</p>
               <p>Forces de même direction : on ajoute les valeurs si elles sont de même sens, on les retranche si elles sont de sens opposés.</p></div>
-            <div class="cle"><p><b>Principe fondamental de la dynamique</b> : ${SF} = m ${V('a')}, donc ${V('a')} = ${SF} / m : même direction, même sens que ${SF} ; a = Σ F / m.</p></div>
-            <div class="cle"><p>Si ${SF} = ${V('0')}, alors ${V('a')} = ${V('0')} : principe d'inertie.</p></div>
+            <div class="cle"><p><b>Principe fondamental de la dynamique</b> : ${SF} = m ${V('a')}, donc ${V('a')} = ${SF} / m : même direction, même sens que ${SF} ; a = Σ F / m.</p></div>
+            <div class="cle"><p>Si ${SF} = ${V('0')}, alors ${V('a')} = ${V('0')} : principe d'inertie.</p></div>
             <div class="cle"><p>${SF} ni horizontale ni verticale : sa valeur se calcule avec le théorème de Pythagore.</p></div></div>` },
       ],
       surOnglet: id => { if (id === 'bilan') window.SOM.marquer({ fait: true }); },
@@ -190,7 +190,7 @@
       $('valPytha').hidden = fac;
       $('sitTitre').textContent = `Situation ${i + 1} : ${sit.titre}`;
       // masse donnée seulement quand la valeur de a est à calculer ; pas d'échelle pour a⃗
-      $('sitInfo').innerHTML = `${fac ? ` · m = ${sit.mTxt}` : ''} · forces : 1 carreau = 1 N`;
+      $('sitInfo').innerHTML = `${fac ? ` · m = ${sit.mTxt}` : ''} · forces : 1 carreau = 1 N`;
       c.message('');
       pastilles();
       dessiner();
@@ -250,7 +250,7 @@
       zone.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === sel ? 'true' : 'false'));
       const p = st.tip[sel];
       $('val').innerHTML = !p ? 'Glisse la pointe depuis G, ou utilise les flèches.'
-        : sel === 'S' ? `Σ F tracé : valeur représentée ≈ ${fmt(+Math.hypot(p[0], p[1]).toFixed(1))} N`
+        : sel === 'S' ? `Σ F tracé : valeur représentée ≈ ${fmt(+Math.hypot(p[0], p[1]).toFixed(1))} N`
         : `${V('a')} tracé : pas d'échelle, choisis la longueur.`;
       zone.querySelectorAll('[data-ok]').forEach(b => { b.disabled = !!st.ok[b.dataset.ok]; });
     }
@@ -285,7 +285,7 @@
       const p = st.tip[sel], bon = sel === 'S' ? st.S : st.A, n = sel === 'S' ? SF : V('a');
       if (st.ok[sel]) { c.message(`${n} est juste.`, 'ok'); return; }
       if (!bon[0] && !bon[1]) {
-        c.message(`Les forces se compensent : ${SF} = ${V('0')}, donc ${V('a')} = ${V('0')}. Il n'y a rien à tracer : ${sel === 'S' ? 'la flèche revient au point G' : 'principe d\'inertie'}.`, 'ok');
+        c.message(`Les forces se compensent : ${SF} = ${V('0')}, donc ${V('a')} = ${V('0')}. Il n'y a rien à tracer : ${sel === 'S' ? 'la flèche revient au point G' : 'principe d\'inertie'}.`, 'ok');
         reussir(sel); if (sel === 'S' && !st.ok.a) sel = 'a'; dessiner(); return;
       }
       if (!p || (!p[0] && !p[1])) { c.message(`Trace d'abord ${n} depuis G.`, 'refus'); return; }
@@ -316,11 +316,11 @@
         if (eg(v, bon)) { cv.desactiver(true); reussir(k); dessiner(); return; }
         let m;
         if (eg(v, -bon)) m = 'Une valeur est toujours positive.';
-        else if (k === 'vS' && eg(v, sit.forces.reduce((t, f) => t + Math.hypot(f[2][0], f[2][1]), 0))) m = `Tu as ajouté les valeurs de toutes les forces : celles de sens opposés se retranchent. Compte les carreaux de ${SF} (1 carreau = 1 N).`;
-        else if (k === 'vS') m = `Compte les carreaux de ${SF} (1 carreau = 1 N) : les forces de même sens s'ajoutent, celles de sens opposés se retranchent.`;
-        else if (sit.m !== 1 && eg(v, st.vS)) m = `C'est la valeur de Σ F : divise par m = ${sit.mTxt}.`;
-        else if (eg(v, st.vS * sit.m)) m = 'a = Σ F / m : on divise par la masse, on ne multiplie pas.';
-        else m = `a = Σ F / m, avec m = ${sit.mTxt}.`;
+        else if (k === 'vS' && eg(v, sit.forces.reduce((t, f) => t + Math.hypot(f[2][0], f[2][1]), 0))) m = `Tu as ajouté les valeurs de toutes les forces : celles de sens opposés se retranchent. Compte les carreaux de ${SF} (1 carreau = 1 N).`;
+        else if (k === 'vS') m = `Compte les carreaux de ${SF} (1 carreau = 1 N) : les forces de même sens s'ajoutent, celles de sens opposés se retranchent.`;
+        else if (sit.m !== 1 && eg(v, st.vS)) m = `C'est la valeur de Σ F : divise par m = ${sit.mTxt}.`;
+        else if (eg(v, st.vS * sit.m)) m = 'a = Σ F / m : on divise par la masse, on ne multiplie pas.';
+        else m = `a = Σ F / m, avec m = ${sit.mTxt}.`;
         c.message(`<b>Ce n'est pas ça.</b> ${m}`, 'refus');
       };
     });
@@ -332,7 +332,7 @@
       st.ok[k] = true;
       const tous = Object.keys(st.ok).every(x => st.ok[x]);
       const txt = { S: `${SF} est juste.`, a: `${V('a')} est juste : même direction et même sens que ${SF}.`,
-        vS: `Σ F = ${fmt(st.vS)} N.`, va: `a = Σ F / m = ${fmt(st.vS)} / ${fmt(sit.m)} = ${fmt(st.vS / sit.m)} ${MS2}.` }[k];
+        vS: `Σ F = ${fmt(st.vS)} N.`, va: `a = Σ F / m = ${fmt(st.vS)} / ${fmt(sit.m)} = ${fmt(st.vS / sit.m)} ${MS2}.` }[k];
       if (tous) {
         faitsSits[sit.id] = true; noter(sit.id); pastilles();
         const suiv = SITUATIONS.findIndex(s => !faitsSits[s.id]);

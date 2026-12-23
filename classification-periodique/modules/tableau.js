@@ -1,5 +1,5 @@
 /* ============================================================
-   Tableau périodique simplifié (Z = 1 à 20) de l'application
+   Tableau périodique simplifié (Z = 1 à 20) de l'application
    « Classification périodique » : données de position, ion et liaisons
    lus sur le tableau, dessin du tableau et des flèches de case en case.
    Données des éléments : outil ATOME (assets/atome.js).
@@ -30,7 +30,9 @@
      opts.contenu   'complet' (Z, symbole, couche externe ; défaut), 'symboles' (symbole seul), 'vide'
      opts.surToucher(Z, case)        une case d'élément est touchée
      opts.surFantome(ligne)          le gaz noble écrit à gauche d'une ligne est touché (fantômes en boutons)
-     opts.min, opts.max              taille d'une case (46 à 84 px par défaut) ; le tableau défile dans son
+     opts.min, opts.max              taille d'une case (46 à 84 px par défaut) ; sur téléphone, cases de 34 à 46 px :
+                                     les 8 colonnes tiennent dans 390 px (sous 44 px, la configuration ne s'écrit
+                                     plus dans les cases : elle est dans le panneau) ; le tableau défile dans son
                                      conteneur s'il ne tient pas en largeur
    api :
      cellule(Z)                      bouton de la case
@@ -160,14 +162,14 @@
     COLS.forEach(c => { h += `<span class="cp-tab-num" data-col="${c}" style="grid-row:1;grid-column:${gCol(c)}">${c}</span>`; });
     h += '<span class="cp-tab-gap" style="grid-row:2 / span 4;grid-column:4"><span>10 colonnes cachées</span></span>';
     for (let l = 1; l <= 4; l++) {
-      h += `<span class="cp-tab-lig" data-ligne="${l}" style="grid-row:${l + 1};grid-column:1"><b>${l}</b><small>n = ${l}</small></span>`;
+      h += `<span class="cp-tab-lig" data-ligne="${l}" style="grid-row:${l + 1};grid-column:1"><b>${l}</b><small>n = ${l}</small></span>`;
       COLS.forEach(c => {
         const z = aLaPlace(l, c), pos = `grid-row:${l + 1};grid-column:${gCol(c)}`;
         if (z) h += `<button type="button" class="cp-c" data-z="${z}" data-ligne="${l}" data-col="${c}" style="${pos}"></button>`;
         else if (l === 4) h += `<span class="cp-c-vide" style="${pos}" aria-hidden="true"></span>`;
       });
     }
-    zone.innerHTML = `<div class="cp-tab-defile"><div class="cp-tab" role="group" aria-label="Tableau périodique simplifié, Z = 1 à 20">${h}
+    zone.innerHTML = `<div class="cp-tab-defile"><div class="cp-tab" role="group" aria-label="Tableau périodique simplifié, Z = 1 à 20">${h}
       <svg class="cp-tab-svg" aria-hidden="true"><g data-g="fam"></g><g data-g="arcs"></g></svg><div class="cp-tab-calque"></div></div></div>`;
     const defile = zone.querySelector('.cp-tab-defile'), grille = zone.querySelector('.cp-tab');
     const svg = grille.querySelector('svg'), gFam = svg.querySelector('[data-g="fam"]'), gArcs = svg.querySelector('[data-g="arcs"]');
@@ -185,7 +187,7 @@
         else txt = `<small class="cp-z">${z}</small><b class="cp-sym">${e.sym}</b><span class="cp-val">${valHTML(z)}</span>`;
         b.innerHTML = txt;
         const lu = st.contenu === 'vide' && st.ecrit[z] == null ? `case vide, ligne ${p.ligne}, colonne ${p.col}`
-          : `${nom(z)}${st.contenu === 'complet' ? `, Z = ${z}` : ''}, ligne ${p.ligne}, colonne ${p.col}`;
+          : `${nom(z)}${st.contenu === 'complet' ? `, Z = ${z}` : ''}, ligne ${p.ligne}, colonne ${p.col}`;
         b.setAttribute('aria-label', lu);
       });
     }
@@ -193,14 +195,17 @@
     /* ----- Taille des cases : tout le tableau dans la place disponible ----- */
     function ajuster() {
       const tel = matchMedia('(max-width: 899px)').matches;
-      const L = tel ? 40 : 48, G = tel ? 22 : 26, gap = tel ? 3 : 4, bas = 26;
+      const petit = defile.clientWidth < 460;             // téléphone : tout est resserré
+      const L = petit ? 34 : tel ? 40 : 48, G = petit ? 11 : tel ? 22 : 26, gap = petit ? 2 : tel ? 3 : 4, bas = 26;
+      const min = petit ? 34 : opts.min;
       grille.style.setProperty('--cp-l', L + 'px');
       grille.style.setProperty('--cp-g', G + 'px');
       grille.style.setProperty('--cp-gap', gap + 'px');
       const W = defile.clientWidth - 8, H = defile.clientHeight - 8;
       let s = Math.floor((W - L - G - 9 * gap) / 8);
       if (H > 40) s = Math.min(s, Math.floor((H - 20 - bas - 4 * gap - 8) / 4));
-      s = Math.max(opts.min, Math.min(opts.max, s));
+      s = Math.max(min, Math.min(opts.max, s));
+      grille.classList.toggle('cp-serre', s < 44);
       grille.style.setProperty('--cp-c', s + 'px');
       redessiner();
     }
@@ -254,6 +259,11 @@
         n.style.left = ((x0 + x1) / 2) + 'px';
         n.style.top = y1 + 'px';
         calque.appendChild(n);
+        // petites cases : noms des colonnes 17 et 18 alignés à droite de leur cadre, l'un en haut, l'autre en bas
+        if (grille.classList.contains('cp-serre') && f.col > 13) {
+          n.style.left = (x1 - n.offsetWidth / 2) + 'px';
+          if (f.col === 17) n.style.top = y0 + 'px';
+        }
       });
     }
     function familles(liste) { st.familles = (liste || []).slice(); dessinerFamilles(); }

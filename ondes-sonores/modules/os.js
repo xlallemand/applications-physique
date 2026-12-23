@@ -182,10 +182,19 @@
   // valeur affichée par « Afficher la réponse »
   function affichage(p) {
     if (p.affiche) return p.affiche;
+    if (p.entier || p.dec != null) return fmt(p.valeur, p.entier ? 0 : p.dec);
     if (p.cs) return cs(p.valeur, p.cs);
-    if (p.dec != null) return fmt(p.valeur, p.dec);
-    if (p.tol != null && p.tol >= 1e-4) return fmt(p.valeur, Math.max(0, Math.ceil(-Math.log10(2 * p.tol) - 1e-9)));
-    return fmt(p.valeur);
+    const v = p.valeur, n = (/(\d|deux|trois) chiffres significatifs(?! au plus)/.exec(p.q || '') || [])[1];
+    if (n && v) {                                              // « 2 chiffres significatifs » : 3,0 et pas 3
+      const k = { deux: 2, trois: 3 }[n] || +n, r = +v.toPrecision(k), d = k - 1 - Math.floor(Math.log10(Math.abs(r)) + 1e-9);
+      return d > 0 ? fmt(r, d) : fmt(r);
+    }
+    if (p.tol != null && p.tol >= 1e-4) {                      // zéros inutiles retirés (14 et pas 14,00), sauf arrondi demandé
+      const d = Math.max(0, Math.ceil(-Math.log10(2 * p.tol) - 1e-9));
+      return !/dixième|centième|décimale/.test(p.q || '') && Math.abs(+v.toFixed(d) - v) < 1e-9 ? fmt(v) : fmt(v, d);
+    }
+    // sinon : la valeur exacte si elle est courte, 3 chiffres significatifs si elle ne l'est pas
+    return Number.isInteger(v) || p.tol != null || p.rel < .005 || Math.abs(v - +v.toPrecision(4)) < 1e-9 * Math.abs(v) ? fmt(v) : fmt(+v.toPrecision(3));
   }
 
   // Valeur numérique : p.label, p.valeur, p.tol (écart absolu) ou p.rel (écart relatif), p.unite, p.diag(v), p.indice
@@ -607,6 +616,7 @@
           ret.innerHTML = '<p class="ph-ok">✓ Juste</p>';
         } else ret.innerHTML = '';
         finies++;
+        if (cb.apres) cb.apres(etat);      // exercices : garde les questions déjà faites
         if (finies < n) {
           // partie suivante (déjà affichée si tout le cours est déplié)
           if (!deplie && rendues < n) {
@@ -622,7 +632,21 @@
       }
     }
     if (mode === 'cours') vivants.add(inst);
+    // exercice repris en route (q.reprise : détails des questions déjà faites) : elles sont repliées, avec leur correction
+    const deja = (q.reprise || []).slice(0, n - 1);
+    if (deja.length) {
+      const d = el('details', 'ph-faites', `<summary>${deja.length > 1 ? `Questions 1 ${deja.length > 2 ? 'à' : 'et'} ${deja.length}` : 'Question 1'} : déjà fait (revoir)</summary>`);
+      zone.appendChild(d);
+      deja.forEach(x => {
+        const p = q.parties[rendues++], bon = p.options && p.options.find(y => y.id === p.bonne);
+        const c = el('div', 'ph-partie', `${p.q ? `<div class="ph-partie-q">${p.q}</div>` : ''}<div class="ph-partie-fig"></div><div class="callout er-retour ph-solution"><p><b>Correction</b></p><div>${p.solution || p.correction || (bon ? `<p>${bon.label}</p>` : '<p>Question déjà faite.</p>')}</div></div>`);
+        d.appendChild(c);
+        if (p.figure) p.figure(c.querySelector('.ph-partie-fig'));
+        finies++; etat.erreurs += x.erreurs; etat.vue = etat.vue || x.vue; etat.details.push(x);
+      });
+    }
     partie();
+    if (deja.length) setTimeout(() => zone.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
     if (mode === 'cours' && window.OS.tout) inst.deplier();
   }
 
@@ -690,7 +714,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : relis le cours, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${opts.revoir ? `<a class="btn-secondary" style="text-decoration:none" href="${opts.revoir.href}">${opts.revoir.label}</a>` : ''}
@@ -863,7 +887,7 @@
           f1: spec.f1, a0: spec.a0 || 0, a: spec.a, tmax: o.tmax, pasT: o.pasT, ymin: o.ymin, ymax: o.ymax, pasY: o.pasY, nom: o.nom || 'u', unite: o.unite || 'V', titreY: o.titreY });
         sim.surChange(() => api.effacer());
         const v = el('div', 'os-mesure-n');
-        v.innerHTML = '<span class="ph-lab">Nombre de périodes entre les curseurs : n =</span>';
+        v.innerHTML = '<span class="ph-lab">Nombre de périodes entre les curseurs : n =</span>';
         const cn = champ({ signe: false, aria: 'Nombre de périodes encadrées' });
         v.appendChild(cn.el);
         d.appendChild(v);
@@ -1052,7 +1076,7 @@
         { pts: SEUIL, cls: 'os-c-seuil', label: noms ? 'seuil d\'audibilité' : '', lf: 1000, ly: 7, dy: 0 },
         { pts: DOULEUR, cls: 'os-c-douleur', label: noms ? 'seuil de la douleur' : '', lf: 1000, dy: -8 },
       ],
-      textes: noms && o.textes !== false ? [{ f: 32, y: 16, t: 'inaudible', cls: 'os-txt-zone os-txt-pale', ancre: 'middle' }, { f: 45, y: 95, t: 'audible', cls: 'os-txt-zone os-txt-pale' }] : [],
+      textes: noms && o.textes !== false ? [{ f: 23, y: 5, t: 'inaudible', cls: 'os-txt-zone os-txt-pale', ancre: 'start' }, { f: 45, y: 95, t: 'audible', cls: 'os-txt-zone os-txt-pale' }] : [],
       aria: 'Audiogramme : seuil d\'audibilité et seuil de la douleur en fonction de la fréquence, zones de la conversation et de la musique',
     }, o));
   }
@@ -1076,11 +1100,11 @@
     const mode = o.mode || 'placer', f = o.f, L = o.L, aud = estAudible(f, L);
     const solution = o.solution || (mode === 'placer'
       ? `<p>Le point (${fmtHz(f)} ; ${fmt(L)} dB) est ${aud ? '<b>au-dessus</b>' : '<b>en dessous</b>'} du seuil d'audibilité : le son est <b>${aud ? 'audible' : 'inaudible'}</b>.</p>`
-      : `<p>Le point est sur le trait de ${fmtHz(f)} et à L = ${fmt(L)} dB.</p>`);
+      : `<p>Le point est sur le trait de ${fmtHz(f)} et à L = ${fmt(L)} dB.</p>`);
     return {
       type: 'perso', solution,
       q: o.q || (mode === 'placer'
-        ? `Place le son de fréquence <b>f = ${fmtHz(f)}</b> et de niveau <b>L = ${fmt(L)} dB</b> : fais glisser le point (ou utilise les flèches). Valide, puis dis s'il est audible.`
+        ? `Place le son de fréquence <b>f = ${fmtHz(f)}</b> et de niveau <b>L = ${fmt(L)} dB</b> : fais glisser le point (ou utilise les flèches). Valide, puis dis s'il est audible.`
         : 'Lis la fréquence et le niveau sonore du point placé sur l\'audiogramme.'),
       monter(zone, api) {
         const d = el('div', 'os-ag');
@@ -1108,7 +1132,7 @@
             svg = svg.replace('</svg>', `<g class="fo-tire os-ag-tire" data-pt="1"><circle cx="${x}" cy="${y}" r="24" fill="transparent"/><circle class="os-pt-mobile" cx="${x}" cy="${y}" r="9"/></g></svg>`);
           }
           zf.innerHTML = svg;
-          if (mode === 'placer') lect.innerHTML = `Ton point : <b>f = ${fmtHz(fp())}</b> ; <b>L = ${fmt(pt.L)} dB</b>`;
+          if (mode === 'placer') lect.innerHTML = `Ton point : <b>f = ${fmtHz(fp())}</b> ; <b>L = ${fmt(pt.L)} dB</b>`;
         }
         const point = e => {
           const svg = zf.querySelector('svg'), r = svg.getBoundingClientRect(), k = (+svg.getAttribute('width')) / r.width;
@@ -1148,9 +1172,9 @@
         // mode « lire » : fréquence et niveau du point
         if (mode === 'lire') {
           const v = el('div', 'ph-valeur');
-          v.innerHTML = '<span class="ph-lab">f =</span>';
+          v.innerHTML = '<span class="ph-lab">f =</span>';
           const cf = champ({ signe: false, aria: 'Fréquence du point, en hertz' }), cl = champ({ aria: 'Niveau sonore du point, en décibels' });
-          v.appendChild(cf.el); v.appendChild(el('span', 'ph-unite', 'Hz ;')); v.appendChild(el('span', 'ph-lab', 'L =')); v.appendChild(cl.el); v.appendChild(el('span', 'ph-unite', 'dB'));
+          v.appendChild(cf.el); v.appendChild(el('span', 'ph-unite', 'Hz ;')); v.appendChild(el('span', 'ph-lab', 'L =')); v.appendChild(cl.el); v.appendChild(el('span', 'ph-unite', 'dB'));
           d.appendChild(v);
           const bVal = boutonValider(d);
           [cf, cl].forEach(c => { c.input.addEventListener('input', () => api.effacer()); c.input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); valider(); } }); });
@@ -1225,9 +1249,11 @@
      INTENSITÉ ET DISTANCE : la même puissance se répartit sur A, 4A, 9A
      à r, 2r, 3r de la source (SVG à la largeur de son conteneur)
      ============================================================ */
-  function svgDistance() {
-    const S = [40, 130], s = [];
-    const cote = k => 40 * k, X = k => 40 + 140 * k;
+  const svgDistance = () => fig(W => dessinDistance(W < 480));
+  // petit : dessin plus étroit pour le téléphone, textes à la même taille
+  function dessinDistance(petit) {
+    const S = [petit ? 16 : 40, 130], s = [];
+    const cote = k => 40 * k, X = k => S[0] + (petit ? 88 : 140) * k;
     // rayons issus de la source vers les coins du plus grand carré
     [-1, 1].forEach(sg => s.push(`<line class="os-rayon" x1="${S[0]}" y1="${S[1]}" x2="${X(3) + 30}" y2="${S[1] + sg * (cote(3) / 2) * (X(3) + 30 - S[0]) / (X(3) - S[0])}"/>`));
     [1, 2, 3].forEach(k => {
@@ -1241,7 +1267,7 @@
       s.push(`<text class="os-txt-fig" x="${(S[0] + x) / 2 + 30}" y="${252 - 22 * (3 - k) - 8}" text-anchor="middle">${k === 1 ? 'r' : k + 'r'}</text>`);
     });
     s.push(`<circle class="os-source" cx="${S[0]}" cy="${S[1]}" r="9"/><text class="os-txt-fig" x="${S[0]}" y="${S[1] - 16}" text-anchor="middle">S</text>`);
-    return `<svg class="os-svg" viewBox="0 0 560 262" role="img" aria-label="La puissance de la source S traverse une surface A à la distance r, 4A à 2r et 9A à 3r">${s.join('')}</svg>`;
+    return `<svg class="os-svg" viewBox="0 0 ${petit ? 330 : 560} 262" role="img" aria-label="La puissance de la source S traverse une surface A à la distance r, 4A à 2r et 9A à 3r">${s.join('')}</svg>`;
   }
 
   /* ============================================================
@@ -1356,7 +1382,7 @@
       parties: [{ nom: 'L\'onde sonore', cours: 'module_1_cours', questions: 'module_1_questions' }] },
     { n: 2, titre: 'Son pur, son complexe', desc: 'Spectre d\'un son, hauteur (note) et timbre, mesure de la fréquence', fiche: 'fiche_2',
       parties: [{ nom: 'Son pur, son complexe', simulation: 'module_2_simulation', cours: 'module_2_cours', questions: 'module_2_questions', noms: { simulation: 'Simulateur : notes et instruments' } }] },
-    { n: 3, titre: 'Intensité et niveau sonores', desc: 'Intensité I en W·m<sup>−2</sup>, niveau L = 10 log(I / I<sub>0</sub>) en dB, les intensités s\'additionnent', fiche: 'fiche_3',
+    { n: 3, titre: 'Intensité et niveau sonores', desc: 'Intensité I en W·m<sup>−2</sup>, niveau L = 10 log(I / I<sub>0</sub>) en dB, les intensités s\'additionnent', fiche: 'fiche_3',
       // deux sous-modules de cours, puis une seule série de questions et la fiche
       sousModules: true,
       parties: [

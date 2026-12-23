@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "energie-nucleaire",
  "titre": "Audit : énergie nucléaire",
  "date": "23/12/2026, branche TSpe",
- "resume": "<p>Application très soignée : le tableau réactifs / produits rend le défaut de masse clair, et les données sont variées. La règle de classement met en défaut la radioactivité α, et la réaction en chaîne et la centrale ne sont jamais expliquées.</p><p><b>7 propositions</b> (NU-01 à NU-07). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>7 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>7 propositions appliquées. 14 pages, les séries 1 et 2 et les 7 exercices rejoués sans erreur.</p>",
  "verifie": [
   "Lecture du texte affiché par les 6 pages de cours, les 3 séries, les 7 exercices et les 3 fiches, réponses et corrections comprises.",
   "Séries tirées 60 fois (600 questions par série) : la réponse affichée par la correction est toujours acceptée.",
@@ -22,9 +22,12 @@ window.AUDIT = {
    "prop": "Deux questions dans l'ordre : 1. « Un seul noyau à gauche ? » → radioactivité, et la particule émise donne α, β<sup>−</sup> ou β<sup>+</sup>. 2. Sinon, plus grand A à gauche → fission ; à droite → fusion.",
    "ou": "module_1a_cours.html, module_1b_cours.html, fiche_1.html, nuc.js (messages)",
    "page": "modules/module_1a_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": ""
+   "commit": "5a12dfb",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Méthode en deux questions : « Un seul noyau à gauche ? », puis « Où est le plus grand A ? ». Même ordre dans l'outil (une étape de comptage en plus), le cours, la fiche, la série et l'exercice 1."
   },
   {
    "id": "NU-02",
@@ -36,9 +39,12 @@ window.AUDIT = {
    "prop": "Une étape courte à la fin du cours 1 : schéma de la réaction en chaîne (les neutrons libérés provoquent d'autres fissions), barres de contrôle qui absorbent des neutrons, chaîne énergétique de la centrale. Deux questions dans la série 1.",
    "ou": "module_1a_cours.html, module_1_questions.html, fiche_1.html",
    "page": "modules/module_1a_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": ""
+   "commit": "4bba58e",
+   "avant": "captures/02.jpg",
+   "apres": "captures/02-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Étape 4 du cours 1 : schéma de la réaction en chaîne, barres de contrôle, chaîne énergétique de la centrale. Deux questions dans la série 1, une carte dans la fiche."
   },
   {
    "id": "NU-03",
@@ -50,9 +56,12 @@ window.AUDIT = {
    "prop": "Garder les questions déjà faites dans le navigateur et proposer « Reprendre à la question n », comme dans « Mouvement dans un champ uniforme ».",
    "ou": "modules/module_4.html, moteur de questions",
    "page": "modules/module_4.html",
-   "commit": "",
+   "commit": "a487f88",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "L'exercice commencé est gardé : « Reprendre à la question n »."
   },
   {
    "id": "NU-04",
@@ -64,9 +73,12 @@ window.AUDIT = {
    "prop": "Accepter la valeur à 2 chiffres et afficher dans la case la valeur arrondie de la correction.",
    "ou": "modules/exercices.js",
    "page": "modules/module_4.html",
-   "commit": "",
+   "commit": "98c860a",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "2,1 × 10⁴ kg accepté et affiché (21 000 kg) ; exercice 4 : 9 000 kg."
   },
   {
    "id": "NU-05",
@@ -78,9 +90,12 @@ window.AUDIT = {
    "prop": "Une remarque dans le cours 1 du module 2 : « on perd des chiffres en soustrayant : garde toutes les décimales des masses » ; demander 2 chiffres dans ces cas.",
    "ou": "module_2a_cours.html, module_2b_cours.html, exercices.js",
    "page": "modules/module_2a_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": ""
+   "commit": "651b711",
+   "avant": "captures/05.jpg",
+   "apres": "captures/05-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Remarque « on perd des chiffres en soustrayant » dans le cours 2 ; 2 chiffres demandés quand Δm n'en a que 2 (cours, série 2, exercice 3)."
   },
   {
    "id": "NU-06",
@@ -92,9 +107,12 @@ window.AUDIT = {
    "prop": "Un message par ligne : « 2 H<sub>2</sub> + O<sub>2</sub> : ce sont des molécules, c'est une réaction chimique. »",
    "ou": "modules/exercices.js",
    "page": "modules/module_4.html",
-   "commit": "",
+   "commit": "b96fe26",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Les messages existaient, mais ne disaient pas de quelle ligne ils parlaient : chacun commence maintenant par le nom de la ligne fausse."
   },
   {
    "id": "NU-07",
@@ -106,9 +124,13 @@ window.AUDIT = {
    "prop": "Correction automatique avec l'outil du dépôt, puis nouveau contrôle des pages affichées.",
    "ou": "nuc.js, exercices.js, pages des modules",
    "page": "index.html",
-   "commit": "",
+   "commit": "3b7f7cb",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Espaces insécables corrigées, contrôle sans reste."
   }
- ]
+ ],
+ "phase": "resultat"
 };

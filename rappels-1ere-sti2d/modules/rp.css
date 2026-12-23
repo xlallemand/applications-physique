@@ -158,3 +158,8 @@ sub, sup { font-size: .7em; line-height: 0; }
 /* groupe carboxyle complet pendant la sélection : un seul cercle autour du groupe */
 .rp-mol-outil .rp-at.choisi.dans-groupe { box-shadow: none; }
 .rp-cercle.provisoire { border-style: solid; }
+
+/* ---------- exercice repris en route : questions déjà faites, repliées ---------- */
+.ph-faites { background: var(--paper); border-radius: 14px; padding: 10px 14px; margin-bottom: 14px; }
+.ph-faites summary { cursor: pointer; font-weight: 700; color: var(--ink-2); min-height: 28px; }
+.ph-faites[open] summary { margin-bottom: 8px; }

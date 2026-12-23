@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "statique-fluides",
  "titre": "Audit : statique des fluides",
  "date": "23/12/2026, branche TSpe",
- "resume": "<p>Cours clair, avec une vraie méthode (schéma, point haut, point bas, inconnue) et des calculs justes. Une contradiction de fond : le module 2 dit que la pression des canalisations est relative, le module 3 l'utilise comme une pression absolue.</p><p><b>7 propositions</b> (FL-01 à FL-07). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>7 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>7 propositions appliquées. 15 pages, les séries 1, 3 et 4 et les exercices rejoués sans erreur.</p>",
  "verifie": [
   "Lecture du texte affiché par les 6 pages de cours, les 4 séries, les 9 exercices et les 4 fiches, réponses et corrections comprises.",
   "Séries tirées 60 fois (600 questions par série) : la réponse affichée par la correction est acceptée, à la précision demandée.",
@@ -21,9 +21,12 @@ window.AUDIT = {
    "prop": "Écrire « pression absolue » dans les énoncés du module 3 (cours, série, fiche), et rappeler en une phrase le lien avec ce que lirait un manomètre. Pour l'exercice 20, ajouter une remarque dans la correction sans changer l'énoncé.",
    "ou": "module_3b_cours.html, module_3_questions.html, fiche_3.html, exercices.js",
    "page": "modules/module_3b_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": ""
+   "commit": "51a42c6",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Module 3 : « pression absolue » dans les énoncés (cours, série, fiche) et un encadré sur le manomètre (3 bar absolus = 2 bar lus). Exercice 20 : remarque dans la correction, énoncé inchangé."
   },
   {
    "id": "FL-02",
@@ -35,9 +38,12 @@ window.AUDIT = {
    "prop": "Une remarque dans le module 4 : F<sub>1</sub> × d<sub>1</sub> = F<sub>2</sub> × d<sub>2</sub>, avec les valeurs de l'exemple (100 cm d'un côté, 1 cm de l'autre).",
    "ou": "module_4_cours.html, fiche_4.html",
    "page": "modules/module_4_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": ""
+   "commit": "3190b57",
+   "avant": "captures/02.jpg",
+   "apres": "captures/02-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Encadré « La force est multipliée, pas l'énergie » : F₁ × d₁ = F₂ × d₂, 100 cm contre 1 cm (cours 4 et fiche 4)."
   },
   {
    "id": "FL-03",
@@ -49,9 +55,12 @@ window.AUDIT = {
    "prop": "Mélanger les choix, sauf les listes de formules.",
    "ou": "modules/exercices.js, module_1_questions.html à module_4_questions.html",
    "page": "modules/module_5.html",
-   "commit": "",
+   "commit": "d967e7d",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Les choix sont mélangés, sauf les listes de formules."
   },
   {
    "id": "FL-04",
@@ -63,9 +72,12 @@ window.AUDIT = {
    "prop": "Garder les questions déjà faites dans le navigateur et proposer « Reprendre à la question n », comme dans « Mouvement dans un champ uniforme ».",
    "ou": "modules/module_5.html, moteur de questions",
    "page": "modules/module_5.html",
-   "commit": "",
+   "commit": "4ecde6a",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "L'exercice commencé est gardé : « Reprendre à la question n »."
   },
   {
    "id": "FL-05",
@@ -77,9 +89,12 @@ window.AUDIT = {
    "prop": "Le couper en deux parties dans la liste : « L'eau d'un chalet : la pression » et « L'eau d'un chalet : la consommation ».",
    "ou": "modules/exercices.js",
    "page": "modules/module_5.html",
-   "commit": "",
-   "avant": "",
-   "apres": ""
+   "commit": "7ac5376",
+   "avant": "captures/05.jpg",
+   "apres": "captures/05-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "L'exercice 20 s'ouvre sur deux parties : la pression (a à e) et la consommation (f à h)."
   },
   {
    "id": "FL-06",
@@ -91,9 +106,12 @@ window.AUDIT = {
    "prop": "Une valeur et une unité partout : 9,81 N·kg<sup>−1</sup> ; pour la mer, préciser « on prend la même masse volumique que l'eau douce ».",
    "ou": "pages des modules 1, 3 et 4",
    "page": "modules/module_3a_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": ""
+   "commit": "b8048de",
+   "avant": "captures/06.jpg",
+   "apres": "captures/06-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "g = 9,81 N·kg⁻¹ partout, valeurs recalculées. Mer : « même masse volumique que l'eau douce »."
   },
   {
    "id": "FL-07",
@@ -105,9 +123,13 @@ window.AUDIT = {
    "prop": "Correction automatique avec l'outil du dépôt, puis nouveau contrôle des pages affichées.",
    "ou": "sf.js, pages des modules",
    "page": "index.html",
-   "commit": "",
+   "commit": "d3d876c",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Espaces insécables corrigées, contrôle sans reste."
   }
- ]
+ ],
+ "phase": "resultat"
 };

@@ -138,7 +138,7 @@
       S.cercle('textes', [0, 0], 3.5, 'opt-point');
       S.texte('textes', [-12, 14], '<b>I</b>', { taille: 14 });
       const i2T = etat.masquerI2 ? 'lis-le sur le disque' : `${fmt(c.i2, 1)}°`;
-      $('mes').innerHTML = `<span>${iH(1)} (angle d'incidence) = <b>${c.i1}°</b></span><span>${iH(2)} (angle de réfraction) : <b>${i2T}</b></span>`;
+      $('mes').innerHTML = `<span>${iH(1)} (angle d'incidence) = <b>${c.i1}°</b></span><span>${iH(2)} (angle de réfraction) : <b>${i2T}</b></span>`;
       verifier();
     }
 
@@ -212,10 +212,10 @@
           sous = 1;
           choix(z.querySelector('[data-a="d-q"]'), `Quand ${iH(1)} augmente, ${iH(2)} :`, [{ id: 'aug', label: 'augmente' }, { id: 'dim', label: 'diminue' }, { id: 'cst', label: 'ne change pas' }], 'aug',
             { dim: `Augmente ${iH(1)} et regarde le rayon réfracté : il s'écarte de la normale.`, cst: `Fais varier ${iH(1)} et regarde la valeur de ${iH(2)} : elle change.` },
-            () => { sous = 2; z.querySelector('[data-a="d-msg"]').innerHTML = `Règle maintenant ${iH(1)} = 0°.`; verifier(); });
+            () => { sous = 2; z.querySelector('[data-a="d-msg"]').innerHTML = `Règle maintenant ${iH(1)} = 0°.`; verifier(); });
         } else if (sous === 2 && c.i1 === 0) {
           sous = 3;
-          conclure(`Quand ${iH(1)} augmente, ${iH(2)} augmente aussi. Pour ${iH(1)} = 0°, ${iH(2)} = 0° : le rayon qui arrive perpendiculairement à la surface n'est pas dévié.`);
+          conclure(`Quand ${iH(1)} augmente, ${iH(2)} augmente aussi. Pour ${iH(1)} = 0°, ${iH(2)} = 0° : le rayon qui arrive perpendiculairement à la surface n'est pas dévié.`);
         }
       };
     }
@@ -234,7 +234,7 @@
         z.querySelectorAll('tr[data-j]').forEach(tr => tr.classList.toggle('rf-ligne-ici', +tr.dataset.j === ligne));
         const inp = z.querySelector(`tr[data-j="${ligne}"] input`);
         if (inp) inp.disabled = !(bon && c.i1 === a);
-        msg.innerHTML = !bon ? 'Choisis le plexiglas (milieu 2).' : c.i1 !== a ? `Tourne le disque pour avoir ${iH(1)} = ${a}°.` : `Lis ${iH(2)} sur les graduations du disque (au degré près) et écris-le dans le tableau.`;
+        msg.innerHTML = !bon ? 'Choisis le plexiglas (milieu 2).' : c.i1 !== a ? `Tourne le disque pour avoir ${iH(1)} = ${a}°.` : `Lis ${iH(2)} sur les graduations du disque (au degré près) et écris-le dans le tableau.`;
       }
       verif = maj;
       function valider() {
@@ -272,7 +272,7 @@
     /* ----- 3. Graphique i₁ en fonction de i₂ ----- */
     function grapheAngles(z) {
       const m = lesMesures();
-      z.innerHTML = '<div data-a="g"></div><p class="rf-li-aide">La droite en pointillés passe par l\'origine et par le point mesuré pour i<sub>1</sub> = 10°.</p><div data-a="g-q"></div>';
+      z.innerHTML = '<div data-a="g"></div><p class="rf-li-aide">La droite en pointillés passe par l\'origine et par le point mesuré pour i<sub>1</sub> = 10°.</p><div data-a="g-q"></div>';
       const G = graphe(z.querySelector('[data-a="g"]'), { pts: m.map(p => [p.i2, p.i1]), xNom: `${iH(2)} (°)`, yNom: `${iH(1)} (°)`, aria: 'Graphique de i1 en fonction de i2' });
       const p10 = m.find(p => p.i1 === 10) || m[1];
       const kp = p10.i1 / p10.i2, xf = Math.min(G.xMax, G.yMax / kp), [a, b] = G.px(xf, kp * xf);
@@ -311,7 +311,7 @@
         err++;
         let diag;
         if (x === 'i' && y === 'i') diag = 'C\'est le graphique précédent : les points ne sont pas sur une droite qui passe par l\'origine.';
-        else if (x === 'cos' || y === 'cos') diag = 'Avec un cosinus, les points ne passent pas par l\'origine : cos(0°) = 1.';
+        else if (x === 'cos' || y === 'cos') diag = 'Avec un cosinus, les points ne passent pas par l\'origine : cos(0°) = 1.';
         else if (x === y) diag = 'Les points sont sur une courbe, pas sur une droite.';
         else diag = 'Les points ne sont pas alignés sur une droite qui passe par l\'origine. Essaie la même fonction pour les deux angles.';
         ret.innerHTML = `<div class="callout-danger er-retour"><p><b class="er-ko">Ce n'est pas ça.</b> ${diag}</p>${err >= 3 ? '<p class="er-petit">Essaie sin(i<sub>2</sub>) en abscisse et sin(i<sub>1</sub>) en ordonnée.</p>' : ''}</div>`;
@@ -386,16 +386,16 @@
     function relation(z) {
       const q = { parties: [{
         type: 'nombre', q: 'Écris la relation de proportionnalité entre sin(i<sub>1</sub>) et sin(i<sub>2</sub>), avec le coefficient directeur de ta droite.',
-        label: `sin(${iH(1)}) =`, unite: `× sin(${iH(2)})`, focus: false,
+        label: `sin(${iH(1)}) =`, unite: `× sin(${iH(2)})`, focus: false,
         verifier(v) {
           if (Math.abs(v - pente) <= 0.011 || Math.abs(v - kOpt) <= 0.03) return { ok: true };
-          if (Math.abs(v - 1 / pente) <= 0.02) return { diag: `C'est l'inverse : sin(${iH(1)}) est sur l'axe des ordonnées, sin(${iH(1)}) = coefficient directeur × sin(${iH(2)}).` };
-          return { diag: `Le coefficient directeur de ta droite vaut ${fmt(pente, 2)} : sin(${iH(1)}) = ${fmt(pente, 2)} × sin(${iH(2)}).` };
+          if (Math.abs(v - 1 / pente) <= 0.02) return { diag: `C'est l'inverse : sin(${iH(1)}) est sur l'axe des ordonnées, sin(${iH(1)}) = coefficient directeur × sin(${iH(2)}).` };
+          return { diag: `Le coefficient directeur de ta droite vaut ${fmt(pente, 2)} : sin(${iH(1)}) = ${fmt(pente, 2)} × sin(${iH(2)}).` };
         },
         remplir(i) { i.value = fmt(pente, 2); },
-        solution: () => `sin(${iH(1)}) = ${fmt(pente, 2)} × sin(${iH(2)})`,
+        solution: () => `sin(${iH(1)}) = ${fmt(pente, 2)} × sin(${iH(2)})`,
       }] };
-      RF.question(z, q, { fin: () => conclure(`sin(${iH(1)}) = ${fmt(pente, 2)} × sin(${iH(2)}). On choisit d'appeler ce coefficient de proportionnalité <b>n</b>, l'<b>indice de réfraction</b> du milieu : sin(${iH(1)}) = n × sin(${iH(2)}), avec ${nH('plexi')} ≈ ${fmt(RF.MILIEUX.plexi.n, 2)} pour le plexiglas.`, autresMesures()) }, 'manip');
+      RF.question(z, q, { fin: () => conclure(`sin(${iH(1)}) = ${fmt(pente, 2)} × sin(${iH(2)}). On choisit d'appeler ce coefficient de proportionnalité <b>n</b>, l'<b>indice de réfraction</b> du milieu : sin(${iH(1)}) = n × sin(${iH(2)}), avec ${nH('plexi')} ≈ ${fmt(RF.MILIEUX.plexi.n, 2)} pour le plexiglas.`, autresMesures()) }, 'manip');
       RF.defiler(z);
     }
 
@@ -440,9 +440,9 @@
           faux.forEach(j => { const [a, b] = G.px(sinD(v[j]), sinD(TP[j])); G.el('circle', { cx: a, cy: b, r: 11, class: 'rf-g-faux' }); });
           const j0 = faux[0], a0 = TP[j0], i20 = vrai(a0);
           let diag = `Lis ${iH(2)} entre la normale (graduation 0) et le rayon réfracté.`;
-          if (a0 > 0 && Math.abs(v[j0] - (90 - i20)) <= 1.5) diag = `Pour ${iH(1)} = ${a0}° : les angles se mesurent depuis la normale (graduation 0), pas depuis la surface.`;
-          else if (a0 > 0 && Math.abs(v[j0] - a0) <= 1) diag = `Pour ${iH(1)} = ${a0}°, tu as recopié ${iH(1)} : lis l'angle du rayon réfracté, dans le demi-cylindre.`;
-          ret.innerHTML = `<div class="callout-danger er-retour"><p><b class="er-ko">${faux.length === 1 ? '1 valeur est fausse' : `${faux.length} valeurs sont fausses`}.</b> ${faux.length === 1 ? 'Elle est entourée' : 'Elles sont entourées'} sur le graphique et en rouge dans le tableau (${iH(1)} = ${faux.map(j => TP[j] + '°').join(', ')}). ${diag} Corrige, puis trace à nouveau.</p></div>`;
+          if (a0 > 0 && Math.abs(v[j0] - (90 - i20)) <= 1.5) diag = `Pour ${iH(1)} = ${a0}° : les angles se mesurent depuis la normale (graduation 0), pas depuis la surface.`;
+          else if (a0 > 0 && Math.abs(v[j0] - a0) <= 1) diag = `Pour ${iH(1)} = ${a0}°, tu as recopié ${iH(1)} : lis l'angle du rayon réfracté, dans le demi-cylindre.`;
+          ret.innerHTML = `<div class="callout-danger er-retour"><p><b class="er-ko">${faux.length === 1 ? '1 valeur est fausse' : `${faux.length} valeurs sont fausses`}.</b> ${faux.length === 1 ? 'Elle est entourée' : 'Elles sont entourées'} sur le graphique et en rouge dans le tableau (${iH(1)} = ${faux.map(j => TP[j] + '°').join(', ')}). ${diag} Corrige, puis trace à nouveau.</p></div>`;
           RF.defiler(ret);
           return;
         }
@@ -456,7 +456,7 @@
         droiteReglable(z.querySelector('[data-a="dr"]'), G, kBon, p => {
           RF.question(z.querySelector('[data-a="rel"]'), { parties: [{
             type: 'nombre', q: `Écris l'indice de réfraction ${FAC[id]}.`,
-            label: `${nH(id === 'eau' ? 'eau' : 'verre')} =`, focus: false,
+            label: `${nH(id === 'eau' ? 'eau' : 'verre')} =`, focus: false,
             verifier(x) {
               if (Math.abs(x - p) <= 0.011 || Math.abs(x - kBon) <= 0.03) return { ok: true };
               if (Math.abs(x - 1 / p) <= 0.02) return { diag: 'C\'est l\'inverse : l\'indice est le coefficient directeur de la droite de sin(i<sub>1</sub>) en fonction de sin(i<sub>2</sub>).' };
@@ -465,7 +465,7 @@
             remplir(i) { i.value = fmt(p, 2); },
           }] }, { fin: () => {
             facFaits.push(id);
-            conclure(`D'après tes mesures, ${nH(id === 'eau' ? 'eau' : 'verre')} ≈ ${fmt(p, 2)} (valeur des tables : ${fmt(n, 2)}).`, autresMesures(), reprendre);
+            conclure(`D'après tes mesures, ${nH(id === 'eau' ? 'eau' : 'verre')} ≈ ${fmt(p, 2)} (valeur des tables : ${fmt(n, 2)}).`, autresMesures(), reprendre);
           } }, 'manip');
           RF.defiler(z.querySelector('[data-a="rel"]'));
         });
@@ -490,8 +490,8 @@
         pose = true;
         const q = { parties: [{
           type: 'nombre', q: `Règle un angle ${iH(1)} d'au moins 30°, lis ${iH(2)} sur le disque, puis calcule l'indice du milieu inconnu (3 chiffres significatifs).`,
-          label: `${nH('inconnu')} = ${RF.fr(`sin(${iH(1)})`, `sin(${iH(2)})`)} =`, calc: true, focus: false,
-          aide: `Avec l'air, sin(${iH(1)}) = n × sin(${iH(2)}) : on divise sin(${iH(1)}) par sin(${iH(2)}). Calculatrice en degrés.`,
+          label: `${nH('inconnu')} = ${RF.fr(`sin(${iH(1)})`, `sin(${iH(2)})`)} =`, calc: true, focus: false,
+          aide: `Avec l'air, sin(${iH(1)}) = n × sin(${iH(2)}) : on divise sin(${iH(1)}) par sin(${iH(2)}). Calculatrice en degrés.`,
           avant: zz => RF.aideDegres(zz),
           verifier(v) {
             const c = calcul();
@@ -502,36 +502,36 @@
             if (v >= nA - 0.01 && v <= nB + 0.01) return { ok: true };
             if (v < 1) return { diag: 'Un indice de réfraction est toujours supérieur ou égal à 1 : tu as peut-être renversé la fraction.' };
             if (Math.abs(v - c.i1 / c.i2) <= 0.05) return { diag: `Il manque le sinus : divise sin(${iH(1)}) par sin(${iH(2)}), pas les angles.` };
-            return { diag: `Calcule sin(${iH(1)}) ÷ sin(${iH(2)}), avec ${iH(1)} = ${c.i1}° et ${iH(2)} lu sur le disque, calculatrice en degrés.` };
+            return { diag: `Calcule sin(${iH(1)}) ÷ sin(${iH(2)}), avec ${iH(1)} = ${c.i1}° et ${iH(2)} lu sur le disque, calculatrice en degrés.` };
           },
           remplir(i) { i.value = fmt(nInconnu, 2); },
-          solution: () => `Le milieu inconnu a pour indice <b>${nH('inconnu')} = ${fmt(nInconnu, 2)}</b>.`,
+          solution: () => `Le milieu inconnu a pour indice <b>${nH('inconnu')} = ${fmt(nInconnu, 2)}</b>.`,
         }] };
-        RF.question(z.querySelector('[data-a="d-q"]'), q, { fin: () => { etat.masquerI2 = false; dessiner(); conclure(`En mesurant ${iH(1)} et ${iH(2)}, on trouve l'indice d'un milieu : ${nH('inconnu')} = sin(${iH(1)}) / sin(${iH(2)}) ≈ ${fmt(nInconnu, 2)}.`); } }, 'manip');
+        RF.question(z.querySelector('[data-a="d-q"]'), q, { fin: () => { etat.masquerI2 = false; dessiner(); conclure(`En mesurant ${iH(1)} et ${iH(2)}, on trouve l'indice d'un milieu : ${nH('inconnu')} = sin(${iH(1)}) / sin(${iH(2)}) ≈ ${fmt(nInconnu, 2)}.`); } }, 'manip');
       };
     }
 
     /* ----- 7. Généraliser : deux milieux quelconques ----- */
     function generaliser(z) {
-      z.innerHTML = `<p class="rf-li-aide">On donne aussi un indice à l'air : ${nH('air')} = 1,00. Quand la lumière passe d'un milieu 1 d'indice ${nH(1)} à un milieu 2 d'indice ${nH(2)}, quelle relation est juste ?</p><div data-a="g-q"></div>`;
+      z.innerHTML = `<p class="rf-li-aide">On donne aussi un indice à l'air : ${nH('air')} = 1,00. Quand la lumière passe d'un milieu 1 d'indice ${nH(1)} à un milieu 2 d'indice ${nH(2)}, quelle relation est juste ?</p><div data-a="g-q"></div>`;
       const sym = 'Si on échange les milieux 1 et 2 (la lumière peut faire le chemin inverse), la relation doit rester la même : n<sub>1</sub> va donc avec sin(i<sub>1</sub>), comme n<sub>2</sub> avec sin(i<sub>2</sub>).';
       const d = RF.el('div');
       z.querySelector('[data-a="g-q"]').appendChild(d);
       RF.question(d, { parties: [{
         type: 'choix', q: 'La relation entre les deux milieux :', colonne: true,
         options: [
-          { id: 'ok', label: `${nH(1)} × sin(${iH(1)}) = ${nH(2)} × sin(${iH(2)})` },
-          { id: 'inv', label: `${nH(2)} × sin(${iH(1)}) = ${nH(1)} × sin(${iH(2)})` },
-          { id: 'prod', label: `sin(${iH(1)}) = ${nH(1)} × ${nH(2)} × sin(${iH(2)})` },
-          { id: 'sans', label: `sin(${iH(1)}) = ${nH(2)} × sin(${iH(2)})` },
+          { id: 'ok', label: `${nH(1)} × sin(${iH(1)}) = ${nH(2)} × sin(${iH(2)})` },
+          { id: 'inv', label: `${nH(2)} × sin(${iH(1)}) = ${nH(1)} × sin(${iH(2)})` },
+          { id: 'prod', label: `sin(${iH(1)}) = ${nH(1)} × ${nH(2)} × sin(${iH(2)})` },
+          { id: 'sans', label: `sin(${iH(1)}) = ${nH(2)} × sin(${iH(2)})` },
         ],
         bonne: 'ok',
         indices: {
-          inv: `Avec l'air, on a trouvé sin(${iH(1)}) = n × sin(${iH(2)}) : l'indice du milieu 2 est du même côté que sin(${iH(2)}), comme vu précédemment. Ici, ${nH(2)} est du côté de sin(${iH(1)}).`,
+          inv: `Avec l'air, on a trouvé sin(${iH(1)}) = n × sin(${iH(2)}) : l'indice du milieu 2 est du même côté que sin(${iH(2)}), comme vu précédemment. Ici, ${nH(2)} est du côté de sin(${iH(1)}).`,
           prod: `${nH(2)} est bien du même côté que sin(${iH(2)}), comme vu précédemment. ${sym}`,
-          sans: `C'est la relation trouvée quand le milieu 1 est l'air (${nH('air')} = 1,00). Si le milieu 1 n'est pas de l'air, son indice compte aussi. ${sym}`,
+          sans: `C'est la relation trouvée quand le milieu 1 est l'air (${nH('air')} = 1,00). Si le milieu 1 n'est pas de l'air, son indice compte aussi. ${sym}`,
         },
-      }] }, { fin: () => conclure(`C'est la <b>loi de Snell-Descartes</b> pour la réfraction : <b>${nH(1)} × sin(${iH(1)}) = ${nH(2)} × sin(${iH(2)})</b>. Avec l'air comme milieu 1 (${nH('air')} = 1,00), on retrouve sin(${iH(1)}) = ${nH(2)} × sin(${iH(2)}).`) }, 'manip');
+      }] }, { fin: () => conclure(`C'est la <b>loi de Snell-Descartes</b> pour la réfraction : <b>${nH(1)} × sin(${iH(1)}) = ${nH(2)} × sin(${iH(2)})</b>. Avec l'air comme milieu 1 (${nH('air')} = 1,00), on retrouve sin(${iH(1)}) = ${nH(2)} × sin(${iH(2)}).`) }, 'manip');
     }
 
     /* ----- Bilan ----- */
@@ -539,8 +539,8 @@
       k = ETAPES.length; marquer();
       SOM.marquer({ fait: true });
       $e.innerHTML = `<div class="cle rf-bilan"><p><b class="cle-titre">Bilan.</b> Un rayon perpendiculaire à la surface n'est pas dévié. Quand ${iH(1)} augmente, ${iH(2)} augmente, mais ${iH(1)} n'est pas proportionnel à ${iH(2)}.</p>
-          <p>De l'air vers un milieu transparent : sin(${iH(1)}) = n × sin(${iH(2)}) ; n est l'<b>indice de réfraction</b> du milieu (${nH('air')} = 1,00).</p>
-          <p>Entre deux milieux quelconques : <b>${nH(1)} × sin(${iH(1)}) = ${nH(2)} × sin(${iH(2)})</b> (loi de Snell-Descartes).</p></div>
+          <p>De l'air vers un milieu transparent : sin(${iH(1)}) = n × sin(${iH(2)}) ; n est l'<b>indice de réfraction</b> du milieu (${nH('air')} = 1,00).</p>
+          <p>Entre deux milieux quelconques : <b>${nH(1)} × sin(${iH(1)}) = ${nH(2)} × sin(${iH(2)})</b> (loi de Snell-Descartes).</p></div>
         ${RF.revois(['proportionnalite'])}
         <div class="er-actions"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer</button>
           <a class="btn-primary" style="text-decoration:none" href="module_3a_cours.html">Module 3 : la loi de Descartes →</a></div>`;

@@ -207,7 +207,7 @@
   <div class="er-card">
     <span class="er-badge">MODULE 3 · MÉTHODE</span>
     <h2 class="er-titre">Gérer les + et les −</h2>
-    <p class="er-contexte">Un terme relié aux autres par un <b>+</b> ou un <b>−</b> peut lui aussi passer de l'autre côté du signe = : il change alors de <b>signe</b>. Tu vas voir aussi comment traiter une somme multipliée, une grandeur isolée négative et une somme à diviser, puis le faire dans l'éditeur, par glisser-déposer.</p>
+    <p class="er-contexte">Un terme relié aux autres par un <b>+</b> ou un <b>−</b> peut lui aussi passer de l'autre côté du signe = : il change alors de <b>signe</b>. Tu vas voir aussi comment traiter une somme multipliée, une grandeur isolée négative et une somme à diviser, puis le faire dans l'éditeur, par glisser-déposer.</p>
   </div>
   <div id="etapes"></div>
 </div>
@@ -1077,7 +1077,7 @@ function monterEditeur(hote, cfg, api) {
 // un terme additif (id, nom lab) devait passer du côté « cote » avec le signe « signe »
 function diagTerme(st, id, lab, cote, signe) {
     const ici = findTermSign(st[cote], id), la = findTermSign(st[cote === 'left' ? 'right' : 'left'], id);
-    if (ici === null && la !== null) return `${lab} doit passer de l'autre côté du signe = : glisse-le sur l'autre membre de l'équation.`;
+    if (ici === null && la !== null) return `${lab} doit passer de l'autre côté du signe = : glisse-le sur l'autre membre de l'équation.`;
     if (ici !== null && ici !== signe) return `${lab} a changé de côté : il doit aussi changer de signe.`;
     return `Seul ${lab} doit changer de côté : les autres termes restent à leur place. Clique sur ↺ Recommencer pour repartir de l'équation de départ.`;
 }
@@ -1096,7 +1096,7 @@ const m6Start = {
 // Déplacer un terme additif
 const M_TERME = [
     {   titre: 'Faire passer P₂ de l\'autre côté',
-        instruction: "Voici l'équation P<sub>2</sub> − P<sub>1</sub> = ρ×g×(z<sub>1</sub>−z<sub>2</sub>). Glisse <b>P<sub>2</sub></b> (positif, à gauche) vers l'autre côté.",
+        instruction: "Voici l'équation P<sub>2</sub> − P<sub>1</sub> = ρ×g×(z<sub>1</sub>−z<sub>2</sub>). Glisse <b>P<sub>2</sub></b> (positif, à gauche) vers l'autre côté.",
         left: m6Start.left, right: m6Start.right,
         opDiagram: { label: '−P₂', noteLeft: '(retire le +P₂)', noteRight: '(ajoute un −P₂)' },
         check: (st) => {
@@ -1177,7 +1177,7 @@ const M_SOMME = [
 // Une grandeur isolée négative
 const M_NEG = [
     {   titre: 'Multiplier les deux membres par −1',
-        instruction: "Si on repart de P<sub>2</sub> − P<sub>1</sub> = ρ×g×(z<sub>1</sub>−z<sub>2</sub>) et qu'on déplace P<sub>2</sub> vers la droite (comme dans la première manipulation), on obtient <b>−P<sub>1</sub> = ρ×g×(z<sub>1</sub>−z<sub>2</sub>) − P<sub>2</sub></b>. La grandeur isolée à gauche est négative : pour obtenir +P<sub>1</sub>, il faut multiplier les <b>deux membres</b> de l'équation par −1. Glisse l'outil ×(−1) une fois à gauche, puis une fois à droite.",
+        instruction: "Si on repart de P<sub>2</sub> − P<sub>1</sub> = ρ×g×(z<sub>1</sub>−z<sub>2</sub>) et qu'on déplace P<sub>2</sub> vers la droite (comme dans la première manipulation), on obtient <b>−P<sub>1</sub> = ρ×g×(z<sub>1</sub>−z<sub>2</sub>) − P<sub>2</sub></b>. La grandeur isolée à gauche est négative : pour obtenir +P<sub>1</sub>, il faut multiplier les <b>deux membres</b> de l'équation par −1. Glisse l'outil ×(−1) une fois à gauche, puis une fois à droite.",
         left:  () => seq([sumNode([term1(-1,[simple([P1])])])]),
         right: () => seq([simple([RHO, G]), z1MoinsZ2()]),
         showNegTool: true,
@@ -1203,7 +1203,7 @@ const M_NEG = [
 // Diviser une somme
 const M_DIV = [
     {   titre: 'Mettre une somme dans une fraction',
-        instruction: "On veut maintenant diviser l'équation P<sub>2</sub> − P<sub>1</sub> = ρ×g×(z<sub>1</sub>−z<sub>2</sub>) par ρ×g. Mais (P<sub>2</sub> − P<sub>1</sub>) n'est pas une seule grandeur, c'est une somme : impossible de la glisser directement dans une fraction. Glisse d'abord l'outil <b>( )</b> sur le côté gauche pour en faire un seul bloc, PUIS glisse l'outil fraction dessus.",
+        instruction: "On veut maintenant diviser l'équation P<sub>2</sub> − P<sub>1</sub> = ρ×g×(z<sub>1</sub>−z<sub>2</sub>) par ρ×g. Mais (P<sub>2</sub> − P<sub>1</sub>) n'est pas une seule grandeur, c'est une somme : impossible de la glisser directement dans une fraction. Glisse d'abord l'outil <b>( )</b> sur le côté gauche pour en faire un seul bloc, PUIS glisse l'outil fraction dessus.",
         left: m6Start.left, right: m6Start.right,
         showParenTool: true, showFracTool: true,
         check: (st) => {
@@ -1244,7 +1244,7 @@ function etape1(c) {
       </div>
       ${exemple(DUO(
           PA('op', CA(LI('v', 'v<sub>0</sub> + a × t', { op: '− v<sub>0</sub>' }),
-                      LI('v − v<sub>0</sub>', '<span class="fi-zero">v<sub>0</sub> − v<sub>0</sub></span> + a × t', { note: 'v<sub>0</sub> − v<sub>0</sub> = 0' }),
+                      LI('v − v<sub>0</sub>', '<span class="fi-zero">v<sub>0</sub> − v<sub>0</sub></span> + a × t', { note: 'v<sub>0</sub> − v<sub>0</sub> = 0' }),
                       LI('v − v<sub>0</sub>', 'a × t'))),
           PA('dep', CA(LI(VERS('a', 'v'), FDEP('a', 'v<sub>0</sub>', '− v<sub>0</sub>') + ' + a × t'),
                        LI('v − v<sub>0</sub>', 'a × t')))))}
@@ -1292,7 +1292,7 @@ function etape4(c) {
       </div>
       ${exemple(DUO(
           PA('op', CA(LI('(v − v<sub>0</sub>)', 'a × t', { op: '÷ t' }),
-                      LI(FFR('(v − v<sub>0</sub>)', 't'), '<span class="fi-zero">' + FFR('a × t', 't') + '</span>', { note: 't ÷ t = 1' }),
+                      LI(FFR('(v − v<sub>0</sub>)', 't'), '<span class="fi-zero">' + FFR('a × t', 't') + '</span>', { note: 't ÷ t = 1' }),
                       LI(FFR('(v − v<sub>0</sub>)', 't'), 'a'))),
           PA('dep', CA(LI(VERS('c', '(v − v<sub>0</sub>)', 'bas'), 'a × ' + FDEP('c', 't')),
                        LI(FFR('(v − v<sub>0</sub>)', 't'), 'a')))))}`);
@@ -1306,7 +1306,7 @@ const FFR = (a, b) => `<span class="fi-fr"><span>${a}</span><span>${b}</span></s
 const FDEP = EPF.de, VERS = EPF.vers;   // terme déplacé ; endroit où il arrive (même ligne)
 function aRetenir(c) {
     const carte = c.carte('À retenir');
-    c.ajouter(carte, `<div class="cle"><p><b class="cle-titre">Terme additif.</b> Un terme relié aux autres par un + ou un − passe de l'autre côté du signe = en <b>changeant de signe</b> : + devient −, − devient +. Il ne passe ni en haut ni en bas.</p>
+    c.ajouter(carte, `<div class="cle"><p><b class="cle-titre">Terme additif.</b> Un terme relié aux autres par un + ou un − passe de l'autre côté du signe = en <b>changeant de signe</b> : + devient −, − devient +. Il ne passe ni en haut ni en bas.</p>
         <div class="fi-bloc"><div class="fi-calc">
           <div class="fi-l"><span>${VERS('a', 'v')}</span><span>${FDEP('a', 'v<sub>0</sub>', '− v<sub>0</sub>')} + a × t</span></div>
           <div class="fi-l"><span>v − v<sub>0</sub></span><span>a × t</span></div>

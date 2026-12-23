@@ -90,9 +90,9 @@
           <div class="pf-manip-panneau">
             <ol class="pf-deroule">
               <li><span>Compte les carreaux de <b>n périodes</b> (le plus grand nombre lisible).</span><div class="pf-li-zone" data-z="0"></div></li>
-              <li><span>Calcule <b>T = (nombre de carreaux × base de temps) / n</b>.</span><div class="pf-li-zone" data-z="1"></div></li>
-              <li><span>Change la <b>base de temps</b> (boutons − / + sous l'oscilloscope).</span><div class="pf-li-zone" data-z="2"></div></li>
-              <li><span>Calcule la fréquence <b>f = 1 / T</b>.</span><div class="pf-li-zone" data-z="3"></div></li>
+              <li><span>Calcule <b>T = (nombre de carreaux × base de temps) / n</b>.</span><div class="pf-li-zone" data-z="1"></div></li>
+              <li><span>Change la <b>base de temps</b> (boutons − / + sous l'oscilloscope).</span><div class="pf-li-zone" data-z="2"></div></li>
+              <li><span>Calcule la fréquence <b>f = 1 / T</b>.</span><div class="pf-li-zone" data-z="3"></div></li>
               <li><span>Bilan : coche la bonne relation.</span><div class="pf-li-zone" data-z="4"></div></li>
             </ol>
             <div data-a="fin"></div>
@@ -143,7 +143,7 @@
           ],
           bonne: 'non',
           indice: 'Le signal du générateur n\'a pas changé : seule l\'échelle de l\'écran a changé. Le nombre de carreaux d\'une période change, mais chaque carreau vaut une autre durée.',
-          solution: `Avec ${OSC.baseTexte(base0)} par carreau, une période occupe ${fmt(+n0.toFixed(2))} carreaux ; avec ${OSC.baseTexte(b)} par carreau, ${fmt(+n1.toFixed(2))} carreaux. Dans les deux cas, T = ${PF.court(OSC.enU(D.periode, u))} ${u} : <b>la période ne dépend pas de la base de temps</b>.`,
+          solution: `Avec ${OSC.baseTexte(base0)} par carreau, une période occupe ${fmt(+n0.toFixed(2))} carreaux ; avec ${OSC.baseTexte(b)} par carreau, ${fmt(+n1.toFixed(2))} carreaux. Dans les deux cas, T = ${PF.court(OSC.enU(D.periode, u))} ${u} : <b>la période ne dépend pas de la base de temps</b>.`,
         }] }, { fin() { oq.activerBase(true); etapeA(3); frequence(Z(3), info, D, () => { etapeA(4); bilan(); }); } }, 'manip');
         PF.amener(Z(2));
       }
@@ -154,9 +154,9 @@
           type: 'choix', colonne: true,
           q: 'Quelle relation permet de trouver la période sur un écran d\'oscilloscope ?',
           options: [
-            { id: 'ok', label: 'T = nombre de carreaux d\'une période × base de temps' },
-            { id: 'sens', label: 'T = nombre de carreaux d\'une période × sensibilité verticale' },
-            { id: 'div', label: 'T = nombre de carreaux d\'une période / base de temps' },
+            { id: 'ok', label: 'T = nombre de carreaux d\'une période × base de temps' },
+            { id: 'sens', label: 'T = nombre de carreaux d\'une période × sensibilité verticale' },
+            { id: 'div', label: 'T = nombre de carreaux d\'une période / base de temps' },
             { id: 'dep', label: 'T dépend de la base de temps choisie' },
           ],
           bonne: 'ok',
@@ -168,7 +168,7 @@
         }] }, {
           fin() {
             etapeA(5);
-            finDefi($('fin'), '<b>T = nombre de carreaux × base de temps</b> (pour une période ; pour n périodes, on divise ensuite par n). La base de temps change l\'affichage, pas le signal. Puis f = 1 / T, avec T en secondes.',
+            finDefi($('fin'), '<b>T = nombre de carreaux × base de temps</b> (pour une période ; pour n périodes, on divise ensuite par n). La base de temps change l\'affichage, pas le signal. Puis f = 1 / T, avec T en secondes.',
               { href: 'module_3b_curseurs.html', label: 'Utiliser les curseurs →' });
           },
         }, 'manip');
@@ -185,9 +185,9 @@
           <div class="pf-manip-fig"><p class="pf-fig-t">Un générateur délivre un signal dont la fréquence est masquée. Mesure sa période avec les curseurs de l'oscilloscope.</p><div data-a="fig"></div></div>
           <div class="pf-manip-panneau">
             <ol class="pf-deroule">
-              <li><span>Appuie sur <b>Cursor</b>, puis règle <b>Mode : Manuel</b> (1<sup>er</sup> bouton à droite de l'écran) et vérifie <b>Type : X</b> (2<sup>e</sup> bouton) : curseurs horizontaux, pour mesurer une durée.</span><div class="pf-li-zone" data-z="0"></div></li>
+              <li><span>Appuie sur <b>Cursor</b>, puis règle <b>Mode : Manuel</b> (1<sup>er</sup> bouton à droite de l'écran) et vérifie <b>Type : X</b> (2<sup>e</sup> bouton) : deux traits verticaux, pour mesurer une durée sur l'axe horizontal.</span><div class="pf-li-zone" data-z="0"></div></li>
               <li><span>Choisis <b>CurA</b> (4<sup>e</sup> bouton) et tourne le <b>bouton de réglage</b> pour placer le curseur A sur un sommet. Choisis ensuite <b>CurB</b> (5<sup>e</sup> bouton) et place le curseur B <b>n périodes</b> plus loin (le plus grand nombre possible). Lis <b>ΔX</b> sous l'écran.</span><div class="pf-li-zone" data-z="1"></div></li>
-              <li><span>Calcule la fréquence <b>f = 1 / T</b>.</span><div class="pf-li-zone" data-z="2"></div></li>
+              <li><span>Calcule la fréquence <b>f = 1 / T</b>.</span><div class="pf-li-zone" data-z="2"></div></li>
             </ol>
             <p class="pf-li-aide">Astuce : CurA et CurB choisis ensemble bougent en même temps.</p>
             <div data-a="fin"></div>
@@ -205,7 +205,7 @@
           etape = 2; deroule(lis, 2);
           frequence(Z(2), info, D, () => {
             deroule(lis, 3);
-            finDefi($('fin'), 'Avec les curseurs : <b>Cursor</b>, <b>Mode : Manuel</b>, <b>Type : X</b>, puis CurA et CurB sur deux points qui se correspondent, n périodes plus loin. L\'oscilloscope affiche <b>ΔX</b>, la durée entre les curseurs : <b>T = ΔX / n</b>. Puis f = 1 / T, avec T en secondes.',
+            finDefi($('fin'), 'Avec les curseurs : <b>Cursor</b>, <b>Mode : Manuel</b>, <b>Type : X</b>, puis CurA et CurB sur deux points qui se correspondent, n périodes plus loin. L\'oscilloscope affiche <b>ΔX</b>, la durée entre les curseurs : <b>T = ΔX / n</b>. Puis f = 1 / T, avec T en secondes.',
               { href: 'module_4_questions.html', label: 'Module 4 : entraînement →' });
           });
         },

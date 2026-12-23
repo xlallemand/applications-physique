@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "forces-vitesse",
  "titre": "Audit : somme des forces et variation de la vitesse",
  "date": "23/12/2026, branche TSpe",
- "resume": "<p>Application courte et juste : la série de 10 questions est variée et bien corrigée. Il manque surtout des schémas dans le cours, qui explique des vecteurs uniquement avec des phrases.</p><p><b>4 propositions</b> (FV-01 à FV-04). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>4 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>Les règles du cours sont dessinées, et l'élève construit maintenant Δv à partir de v₁ et v₂.</p>",
  "verifie": [
   "Série jouée 4 fois en entier, réponses affichées puis mauvaises réponses essayées : tout est cohérent, chaque erreur reçoit une explication.",
   "Toutes les données relues : sommes de forces, sens de Σ F, bilans, 5 calculs de Δv. Tout est juste.",
@@ -22,8 +22,11 @@ window.AUDIT = {
    "ou": "modules/module_2_cours.html, fiche_2.html",
    "page": "modules/module_2_cours.html",
    "commit": "",
-   "avant": "",
-   "apres": ""
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Quatre figures dans le cours et la fiche : forces opposées, forces perpendiculaires (bout à bout et rectangle), construction de Δv dans un virage, skieur avec P, R_N, Σ F et Δv."
   },
   {
    "id": "FV-02",
@@ -36,8 +39,11 @@ window.AUDIT = {
    "ou": "modules/module_2_cours.html, module_2_questions.html",
    "page": "modules/module_2_cours.html",
    "commit": "",
-   "avant": "",
-   "apres": ""
+   "avant": "captures/02.jpg",
+   "apres": "captures/02-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Nouveau « À toi » et nouvelle question (à la place du second « Tracer Δv ») : v₁ et v₂ sur la trajectoire, puis reportés sur un quadrillage ; l'élève trace Δv et en déduit le sens de Σ F. Cinq mouvements : virage, bille au bout d'un fil, ballon qui monte, ballon qui descend, rebond."
   },
   {
    "id": "FV-03",
@@ -50,8 +56,11 @@ window.AUDIT = {
    "ou": "modules/module_2_questions.html (sens, bilan)",
    "page": "modules/module_2_questions.html",
    "commit": "",
-   "avant": "",
-   "apres": ""
+   "avant": "captures/03.jpg",
+   "apres": "captures/03-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "« La force n'indique pas le sens du mouvement, mais celui de la variation de vitesse » pour ce choix, dans les deux types de questions ; explications propres aussi pour « aucune » et « verticale » sur la pente. Choix « horizontale, vers la droite » ajouté pour la voiture qui freine."
   },
   {
    "id": "FV-04",
@@ -65,7 +74,11 @@ window.AUDIT = {
    "page": "modules/module_2_questions.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Espaces insécables corrigées."
   }
- ]
+ ],
+ "phase": "resultat"
 };

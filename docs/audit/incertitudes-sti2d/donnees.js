@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "incertitudes-sti2d",
  "titre": "Audit : incertitudes de mesure (STI2D)",
  "date": "23/12/2026, branche TSpe",
- "resume": "<p>Excellente préparation au bac STI2D : vrais mots des sujets, notices avec digits, outil à étiquettes qui repère la confusion entre Δ et u, 11 exercices. Aucune erreur de calcul trouvée.</p><p><b>4 propositions</b> (IT-01 à IT-04). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>4 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>Les séries varient avec des situations STI2D, le cours sur la notice est coupé en deux pages, et deux écritures des exercices sont reprises.</p>",
  "verifie": [
   "Tous les textes lus ; exemples et corrections des 11 exercices recalculés : justes.",
   "Les cinq séries jouées deux ou trois fois, avec les bonnes réponses puis toutes les mauvaises : aucune anomalie.",
@@ -21,9 +21,12 @@ window.AUDIT = {
    "prop": "Espace insécable entre le nombre et l'unité dans toutes les données, les énoncés et l'outil.",
    "ou": "modules/sti.js, outil.js, module_1_cours.html, module_4b_cours.html, module_5a_cours.html, module_5b_cours.html, module_5_questions.html",
    "page": "modules/module_4_outil.html",
-   "commit": "",
-   "avant": "",
-   "apres": ""
+   "commit": "0ea4a23",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Espace insécable entre le nombre et l'unité (ou le %) dans les données, les énoncés et l'outil. Contrôlé sur les pages affichées : aucune espace ordinaire restante."
   },
   {
    "id": "IT-02",
@@ -36,8 +39,11 @@ window.AUDIT = {
    "ou": "module_2_questions.html, module_4_questions.html, module_5_questions.html",
    "page": "modules/module_5_questions.html",
    "commit": "",
-   "avant": "",
-   "apres": ""
+   "avant": "captures/02.jpg",
+   "apres": "captures/02-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Quatre variantes pour l'écart-type, quatre expériences STI2D pour le tri (capteur, panneau solaire, véhicule électrique, chauffage de l'eau), trois pour « ce qui change z », quatre grandeurs et quatre formes de graphique."
   },
   {
    "id": "IT-03",
@@ -51,7 +57,10 @@ window.AUDIT = {
    "page": "modules/module_3b_cours.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "captures/03-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Comme en spécialité : cours b, le digit et la précision Δ ; cours c (nouvelle page), choisir la bonne ligne de la notice."
   },
   {
    "id": "IT-04",
@@ -64,8 +73,12 @@ window.AUDIT = {
    "ou": "modules/exercices.js",
    "page": "modules/module_6.html",
    "commit": "",
-   "avant": "",
-   "apres": ""
+   "avant": "captures/04.jpg",
+   "apres": "captures/04-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Exercice 3 : 0,5 sur √3. Exercice 10 : « l'écart de 7 points est réel »."
   }
- ]
+ ],
+ "phase": "resultat"
 };

@@ -35,6 +35,9 @@
        materiel: [{ type: 'pipette' | 'fiole' | 'eprouvette' | 'becher' | 'erlenmeyer', volume }],
        bilan: HTML de l'onglet Bilan (par défaut : méthodes et protocole),
        textes: { mere, fille },     noms des deux solutions (par défaut « solution mère », « solution fille »)
+       hasard: [situations],        situations au hasard d'une visite précédente (sinon elles sont tirées)
+       garder(situations),          appelé à chaque changement : la page peut garder l'avancement
+       effacer(),                   bouton « Tout remettre à zéro » (onglet Bilan, dès qu'une situation est commencée)
        surReussite(situation),      une situation réussie
        fait(),                      page à marquer comme faite (toutes les situations réussies, ou Bilan affiché)
      }
@@ -239,16 +242,20 @@
       cM = +(hasard([1.0, 2.0, 5.0, 1.5, 4.0, 2.5, 3.0, 6.0, 8.0]) * Math.pow(10, massique ? hasard([-1, 0, 1]) : hasard([-3, -2, -1]))).toPrecision(2);
       cF = cM / f;
     } while (Math.abs(+cF.toPrecision(2) - cF) > 1e-9 * cF && ++essai < 200);
-    const cherche = hasard(['cF', 'cF', 'VM', 'cM']);
+    // 'f' : diluer f fois ; 'c' : obtenir une concentration donnée ; dans ces deux cas pipette et fiole sont à choisir
+    const cas = hasard(['cF', 'VM', 'cM', 'f', 'c']), choix = cas === 'f' || cas === 'c';
+    const cherche = cas === 'f' ? 'cF' : cas === 'c' ? 'VM' : cas;
     const sit = {
-      nom: `Au hasard ${k + 1}`, aleatoire: true, unite, f, cherche,
-      mere: { c: cherche === 'cM' ? null : cM, V: cherche === 'VM' ? null : VM, noms: { c: N.cM, V: N.VM }, vrai: { c: cM, V: VM } },
-      fille: { c: cherche === 'cF' ? null : cF, V: VF, noms: { c: N.cF, V: N.VF }, vrai: { c: cF, V: VF } },
+      nom: `Au hasard ${k + 1}`, aleatoire: true, unite, f, cherche, fDonne: cas === 'f',
+      mere: { c: cherche === 'cM' ? null : cM, V: choix || cherche === 'VM' ? null : VM, noms: { c: N.cM, V: N.VM }, vrai: { c: cM, V: VM } },
+      fille: { c: cherche === 'cF' ? null : cF, V: choix ? null : VF, noms: { c: N.cF, V: N.VF }, vrai: { c: cF, V: VF } },
     };
     const C = v => `${texteC(v)}${NB}${unite}`;
-    if (cherche === 'cF') sit.enonce = `<p>On prélève ${N.VM} = ${texteV(VM)} mL d'une solution ${N.sM} de concentration ${N.cM} = ${C(cM)}. On la verse dans une fiole jaugée de ${N.VF} = ${texteV(VF)} mL, que l'on complète avec de l'eau distillée.</p><p><b>Quelle est la concentration ${N.cF} de la solution ${N.sF} obtenue ?</b></p>`;
-    if (cherche === 'VM') sit.enonce = `<p>On dispose d'une solution ${N.sM} de concentration ${N.cM} = ${C(cM)}. On veut préparer ${N.VF} = ${texteV(VF)} mL d'une solution ${N.sF} de concentration ${N.cF} = ${C(cF)}.</p><p><b>Quel volume ${N.VM} de ${N.sM} faut-il prélever ?</b></p>`;
-    if (cherche === 'cM') sit.enonce = `<p>On a obtenu ${N.VF} = ${texteV(VF)} mL d'une solution ${N.sF} de concentration ${N.cF} = ${C(cF)} en diluant ${N.VM} = ${texteV(VM)} mL d'une solution ${N.sM}.</p><p><b>Quelle était la concentration ${N.cM} de ${N.sM} ?</b></p>`;
+    if (cas === 'f') sit.enonce = `<p>On veut <b>diluer ${fmt(f)} fois</b> une solution ${N.sM} de concentration ${N.cM} = ${C(cM)}, pour obtenir une solution ${N.sF}.</p><p><b>Quelle pipette jaugée et quelle fiole jaugée choisir ? Quelle sera la concentration ${N.cF} ?</b></p>`;
+    if (cas === 'c') sit.enonce = `<p>On dispose d'une solution ${N.sM} de concentration ${N.cM} = ${C(cM)}. On veut préparer une solution ${N.sF} de concentration ${N.cF} = ${C(cF)}.</p><p><b>Quel matériel choisir ? Quel volume ${N.VM} prélever ?</b></p>`;
+    if (cas === 'cF') sit.enonce = `<p>On prélève ${N.VM} = ${texteV(VM)} mL d'une solution ${N.sM} de concentration ${N.cM} = ${C(cM)}. On la verse dans une fiole jaugée de ${N.VF} = ${texteV(VF)} mL, que l'on complète avec de l'eau distillée.</p><p><b>Quelle est la concentration ${N.cF} de la solution ${N.sF} obtenue ?</b></p>`;
+    if (cas === 'VM') sit.enonce = `<p>On dispose d'une solution ${N.sM} de concentration ${N.cM} = ${C(cM)}. On veut préparer ${N.VF} = ${texteV(VF)} mL d'une solution ${N.sF} de concentration ${N.cF} = ${C(cF)}.</p><p><b>Quel volume ${N.VM} de ${N.sM} faut-il prélever ?</b></p>`;
+    if (cas === 'cM') sit.enonce = `<p>On a obtenu ${N.VF} = ${texteV(VF)} mL d'une solution ${N.sF} de concentration ${N.cF} = ${C(cF)} en diluant ${N.VM} = ${texteV(VM)} mL d'une solution ${N.sM}.</p><p><b>Quelle était la concentration ${N.cM} de ${N.sM} ?</b></p>`;
     return sit;
   }
 
@@ -260,7 +267,8 @@
     opts.materielListe = (opts.materiel || MATERIEL).map(m => Object.assign({ id: `${m.type}-${m.volume}` }, m));
     const textes = Object.assign({ mere: 'Solution mère', fille: 'Solution fille' }, opts.textes);
     const sits = (opts.situations || []).map(s => preparer(s));
-    for (let k = 0; k < opts.aleatoires; k++) sits.push(preparer(aleatoire(opts, k)));
+    const nEcrites = sits.length;
+    for (let k = 0; k < opts.aleatoires; k++) sits.push(preparer((opts.hasard && opts.hasard[k]) || aleatoire(opts, k)));
     function preparer(s) {
       s.mere.vrai = s.mere.vrai || { c: s.mere.c, V: s.mere.V };
       s.fille.vrai = s.fille.vrai || { c: s.fille.c, V: s.fille.V };
@@ -302,9 +310,21 @@
     }
     function marquer() { if (!marque) { marque = true; if (opts.fait) opts.fait(); } }
     const reussie = s => s.etat.materielOk && s.etat.calculOk && s.etat.protocoleOk && (opts.gestes === true && gestesOn ? s.etat.gestesOk : true);
+    const commencee = s => s.etat.places || s.etat.materielOk || s.etat.protocoleOk;
+    // nouvelle situation tirée à la place de celle qui est réussie
+    function autreSituation() {
+      const k = sits.indexOf(sit);
+      sits[k] = preparer(aleatoire(opts, k - nEcrites));
+      sit = sits[k]; selection = []; onglet = 'schema';
+      message(''); afficher();
+    }
     function pastilles() {
       const b = zone.querySelector('.dil-sits');
-      b.innerHTML = sits.map((s, k) => `<button type="button" role="tab" data-sit="${k}" aria-selected="${s === sit}" class="${reussie(s) ? 'fait' : ''}">${reussie(s) ? '✓ ' : ''}${s.nom}</button>`).join('');
+      b.innerHTML = sits.map((s, k) => `<button type="button" role="tab" data-sit="${k}" aria-selected="${s === sit}" class="${reussie(s) ? 'fait' : ''}">${reussie(s) ? '✓ ' : ''}${s.nom}</button>`).join('')
+        + (sit.aleatoire && reussie(sit) ? '<button type="button" class="dil-autre" data-autre>↻ Autre situation</button>' : '');
+      const autre = b.querySelector('[data-autre]');
+      if (autre) autre.onclick = autreSituation;
+      if (opts.garder) opts.garder(sits);
       b.querySelectorAll('[data-sit]').forEach(x => { x.onclick = () => { sit = sits[+x.dataset.sit]; selection = []; message(''); afficher(); }; });
       zone.querySelectorAll('[data-c]').forEach(c => {
         const e = sit.etat, ok = { materiel: e.materielOk, schema: e.calculOk, protocole: e.protocoleOk, gestes: e.gestesOk }[c.dataset.c];
@@ -316,7 +336,9 @@
       pastilles();
       if (reussie(sit) && !sit.etat.annonce) {
         sit.etat.annonce = true;
-        message(`<b>Situation réussie.</b> ${sits.every(reussie) ? 'Toutes les situations sont réussies : bravo !' : 'Choisis une autre situation (pastilles au-dessus de la figure).'}`, 'ok');
+        message(`<b>Situation réussie.</b> ${sits.every(reussie) ? 'Toutes les situations sont réussies : bravo !' : sit.aleatoire ? 'Touche « Autre situation » pour en avoir une nouvelle.' : 'Choisis une autre situation (pastilles au-dessus de la figure).'}${sit.aleatoire ? ' <button type="button" class="btn-small" data-autre2>↻ Autre situation</button>' : ''}`, 'ok');
+        const a2 = msgZ.querySelector('[data-autre2]');
+        if (a2) a2.onclick = autreSituation;
         if (opts.surReussite) opts.surReussite(sit);
       }
     }
@@ -365,9 +387,10 @@
       const sel = selection.map(id => sit.liste.find(m => m.id === id));
       pan.innerHTML = `${enonce()}<p class="dil-q">Choisis la verrerie : de quoi <b>prélever</b> la solution mère et de quoi <b>préparer</b> la solution fille (touche deux objets).</p>
         <p class="dil-choix">${sel.length ? sel.map(nomMat).join(' + ') : '<span class="dil-gris">Aucun objet choisi</span>'}</p>
-        ${sit.etat.materielOk ? `<div class="callout-success dil-ok"><p><b>Juste !</b> ${solMateriel()}</p></div><p class="dil-suite">${sit.etat.calculOk ? 'Ensuite : rédige le protocole (onglet <b>Protocole</b>).' : 'Ensuite : reviens au schéma pour finir le calcul (onglet <b>Schéma</b>).'}</p>` : '<div class="er-actions"><button type="button" class="btn-primary" data-a="valMat">Valider</button></div>'}`;
-      const v = $('valMat');
+        ${sit.etat.materielOk ? `<div class="${sit.etat.materielVu ? 'callout-accent' : 'callout-success'} dil-ok"><p><b>${sit.etat.materielVu ? 'Réponse :' : 'Juste !'}</b> ${solMateriel()}</p></div><p class="dil-suite">${sit.etat.calculOk ? 'Ensuite : rédige le protocole (onglet <b>Protocole</b>).' : 'Ensuite : reviens au schéma pour finir le calcul (onglet <b>Schéma</b>).'}</p>` : `<div class="er-actions"><button type="button" class="btn-primary" data-a="valMat">Valider</button>${sit.etat.fauxMat >= 2 ? '<button type="button" class="btn-small" data-a="repMat">Afficher la réponse</button>' : ''}</div>`}`;
+      const v = $('valMat'), rep = $('repMat');
       if (v) v.onclick = validerMateriel;
+      if (rep) rep.onclick = () => { sit.etat.materiel = sit.couples[0]; sit.etat.materielOk = true; sit.etat.materielVu = true; message(''); ongletMateriel(); reussite(); };
     }
     function solMateriel() {
       const c = sit.etat.materiel;
@@ -388,7 +411,11 @@
         else if (Math.abs(F / p - sit.f) > 1e-9) msg = `f = ${fr('V<sub>fiole</sub>', 'V<sub>pipette</sub>')} = ${fr(F, p)} = ${fmt(F / p)} : il faut f = ${fmt(sit.f)}${sit.mere.vrai.c && sit.fille.vrai.c ? ` (f = ${fr(sit.mere.noms.c, sit.fille.noms.c)})` : ''}.`;
         else { sit.etat.materiel = [p, F]; sit.etat.materielOk = true; }
       }
-      if (msg) { message(`<b>Ce n'est pas ça.</b> ${msg}`, 'refus'); secouer(fig.querySelector('.dil-etagere')); return; }
+      if (msg) {
+        if (sel.length === 2) sit.etat.fauxMat = (sit.etat.fauxMat || 0) + 1;      // « Afficher la réponse » après deux essais faux
+        ongletMateriel();
+        message(`<b>Ce n'est pas ça.</b> ${msg}`, 'refus'); secouer(fig.querySelector('.dil-etagere')); return;
+      }
       message('');
       ongletMateriel(); reussite();
     }
@@ -404,7 +431,7 @@
         mere, fille, unite: sit.unite, aPlacer: !sit.etat.places, reserve: $('reserve'), textes: sit.textes, noms: textes,
         onRefus: m => message(`<b>Ce n'est pas ça.</b> ${m}`, 'refus'),
         onPlace: () => message(''),
-        onFini: () => { sit.etat.places = true; calcul(); },
+        onFini: () => { sit.etat.places = true; calcul(); if (opts.garder) opts.garder(sits); },
       });
       if (sit.etat.places) { $('reserve').remove(); calcul(); }
       return sch;
@@ -468,30 +495,43 @@
       if (der) setTimeout(() => der.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
     }
 
+    // schéma où ne sont écrites que les valeurs données ou déjà trouvées (calcul, matériel) : « ? » pour les autres
+    function schemaConnu() {
+      const v = volumes(), e = sit.etat;
+      const VMconnu = sit.mere.V != null || e.materielOk || (sit.cherche === 'VM' && e.calculOk), VFconnu = sit.fille.V != null || e.materielOk;
+      const cMconnu = sit.mere.c != null || e.calculOk, cFconnu = sit.fille.c != null || e.calculOk;
+      fig.innerHTML = '<div class="dil-fig-schema"></div>';
+      schema(fig.firstChild, { mere: Object.assign({}, sit.mere, { V: VMconnu ? v.VM : null, c: cMconnu ? sit.mere.vrai.c : null }),
+        fille: Object.assign({}, sit.fille, { V: VFconnu ? v.VF : null, c: cFconnu ? sit.fille.vrai.c : null }), unite: sit.unite, noms: textes });
+      return VMconnu && VFconnu && cMconnu && cFconnu;                 // tout est trouvé
+    }
+
     /* ---------- onglet Protocole : phrase à compléter ---------- */
     function ongletProtocole() {
-      const v = volumes(), e = sit.etat;
-      // seules les valeurs données ou déjà trouvées (calcul, matériel) : l'onglet ne dévoile pas de réponse
-      const VMconnu = sit.mere.V != null || e.materielOk || (sit.cherche === 'VM' && e.calculOk), VFconnu = sit.fille.V != null || e.materielOk;
-      fig.innerHTML = '<div class="dil-fig-schema"></div>';
-      schema(fig.firstChild, { mere: Object.assign({}, sit.mere, { V: VMconnu ? v.VM : null, c: sit.mere.c != null || e.calculOk ? sit.mere.vrai.c : null }),
-        fille: Object.assign({}, sit.fille, { V: VFconnu ? v.VF : null, c: sit.fille.c != null || e.calculOk ? sit.fille.vrai.c : null }), unite: sit.unite, noms: textes });
+      schemaConnu();
       const pip = sit.liste.filter(m => m.type === 'pipette').map(m => m.volume), fio = sit.liste.filter(m => m.type === 'fiole').map(m => m.volume);
       const sel = (x, options) => `<select class="dil-select" data-p="${x}" aria-label="Case à compléter"><option value="">…</option>${options.map(o => `<option value="${o}">${o}</option>`).join('')}</select>`;
       const volsP = Array.from(new Set(pip.concat([5, 10, 20, 25]))).sort((a, b) => a - b).map(x => fmt(x, 1));
       const volsF = Array.from(new Set(fio.concat([50, 100, 200, 250]))).sort((a, b) => a - b).map(x => fmt(x, 1));
       pan.innerHTML = `${enonce()}<p class="dil-q">Complète le protocole ♡ (à savoir par cœur).</p>
         <p class="dil-protocole">Prélever à l'aide d'une ${sel('i1', ['pipette jaugée', 'éprouvette graduée', 'bécher'])} ${sel('v1', volsP)}${NB}mL de la solution mère, les introduire dans une ${sel('i2', ['fiole jaugée', 'bécher', 'erlenmeyer'])} de ${sel('v2', volsF)}${NB}mL et compléter avec de l'eau distillée jusqu'au trait de jauge.</p>
-        <div data-a="retP"></div>${sit.etat.protocoleOk ? '' : '<div class="er-actions"><button type="button" class="btn-primary" data-a="valP">Valider</button></div>'}`;
+        <div data-a="retP"></div>${sit.etat.protocoleOk ? '' : '<div class="er-actions"><button type="button" class="btn-primary" data-a="valP">Valider</button><button type="button" class="btn-small" data-a="repP" hidden>Afficher la réponse</button></div>'}`;
       const S = x => pan.querySelector(`[data-p="${x}"]`);
       if (sit.etat.protocoleOk) {
         const c = sit.etat.protocole;
         S('i1').value = 'pipette jaugée'; S('v1').value = fmt(c[0], 1); S('i2').value = 'fiole jaugée'; S('v2').value = fmt(c[1], 1);
         pan.querySelectorAll('select').forEach(s => { s.disabled = true; });
-        $('retP').innerHTML = '<div class="callout-success dil-ok"><p><b>Juste !</b> C\'est le protocole à savoir par cœur.</p></div>';
+        $('retP').innerHTML = `<div class="${sit.etat.protocoleVu ? 'callout-accent' : 'callout-success'} dil-ok"><p><b>${sit.etat.protocoleVu ? 'Réponse.' : 'Juste !'}</b> C'est le protocole à savoir par cœur.</p></div>`;
         return;
       }
       pan.querySelectorAll('select').forEach(s => s.addEventListener('change', () => { $('retP').innerHTML = ''; }));
+      const repP = $('repP');
+      repP.hidden = !(sit.etat.fauxProt >= 2);
+      repP.onclick = () => {
+        sit.etat.protocole = (sit.etat.materielOk && sit.etat.materiel) || sit.couples[0];
+        sit.etat.protocoleOk = true; sit.etat.protocoleVu = true;
+        ongletProtocole(); reussite();
+      };
       $('valP').onclick = () => {
         const i1 = S('i1').value, v1 = lire(S('v1').value), i2 = S('i2').value, v2 = lire(S('v2').value);
         let msg = null;
@@ -504,6 +544,7 @@
           else if (sit.mere.V != null && v1 !== sit.mere.V) msg = `On prélève ${texteV(sit.mere.V)}${NB}mL de solution mère.`;
           else msg = `Avec ces volumes, f = ${fr(fmt(v2, 1), fmt(v1, 1))} = ${fmt(v2 / v1)} : il faut f = ${fmt(sit.f)}.`;
         }
+        if (msg && msg !== 'Complète les quatre cases.') { sit.etat.fauxProt = (sit.etat.fauxProt || 0) + 1; repP.hidden = sit.etat.fauxProt < 2; }
         if (msg) { $('retP').innerHTML = `<div class="callout-danger dil-ok"><p><b>Ce n'est pas ça.</b> ${msg}</p></div>`; secouer(pan.querySelector('.dil-protocole')); return; }
         sit.etat.protocoleOk = true; sit.etat.protocole = [v1, v2];
         ongletProtocole(); reussite();
@@ -627,15 +668,24 @@
 
     /* ---------- onglet Bilan ---------- */
     function ongletBilan() {
-      const v = volumes();
-      fig.innerHTML = '<div class="dil-fig-schema"></div>';
-      schema(fig.firstChild, { mere: Object.assign({}, sit.mere, { V: v.VM, c: sit.mere.vrai.c }), fille: Object.assign({}, sit.fille, { V: v.VF, c: sit.fille.vrai.c }), unite: sit.unite, noms: textes });
-      pan.innerHTML = opts.bilan || `<div class="dil-bilan">
+      const tout = schemaConnu();
+      const note = tout ? '' : '<p class="dil-petit">Sur le schéma, « ? » : valeur que tu n\'as pas encore trouvée.</p>';
+      pan.innerHTML = note + (opts.bilan || `<div class="dil-bilan">
         <div class="cle"><p><b>Schéma d'abord</b> : écris sur la pipette et sur la fiole les noms et les valeurs de l'énoncé ; la formule s'écrit alors avec ces noms.</p></div>
         <div class="cle"><p><b>Facteur de dilution</b> : f = ${fr('c<sub>mère</sub>', 'c<sub>fille</sub>')} = ${fr('V<sub>fille</sub>', 'V<sub>mère</sub>')} (plus grand que 1).</p></div>
         <div class="cle"><p><b>OU conservation de la quantité de matière</b> : c<sub>mère</sub> × V<sub>mère</sub> = c<sub>fille</sub> × V<sub>fille</sub>.</p></div>
         <div class="cle"><p><b>Matériel</b> : pipette jaugée pour prélever, fiole jaugée pour la solution fille ; ni bécher, ni éprouvette, ni erlenmeyer (pas assez précis).</p></div>
-        <div class="cle"><p><b>Protocole ♡</b> : prélever à l'aide d'une pipette jaugée 10,0 mL de la solution mère, les introduire dans une fiole jaugée de 50,0 mL et compléter avec de l'eau distillée jusqu'au trait de jauge.</p></div></div>`;
+        <div class="cle"><p><b>Protocole ♡</b> : prélever à l'aide d'une pipette jaugée 10,0 mL de la solution mère, les introduire dans une fiole jaugée de 50,0 mL et compléter avec de l'eau distillée jusqu'au trait de jauge.</p></div></div>`);
+      // remise à zéro des situations, en deux appuis (le premier demande confirmation)
+      if (opts.effacer && sits.some(commencee)) {
+        pan.insertAdjacentHTML('beforeend', '<div class="er-actions"><button type="button" class="btn-small" data-zero>↺ Tout remettre à zéro</button></div>');
+        const zero = pan.querySelector('[data-zero]');
+        zero.onclick = () => {
+          if (zero.dataset.sur) { opts.effacer(); return; }
+          zero.dataset.sur = '1'; zero.textContent = 'Effacer toutes les réussites ? Touche encore';
+          setTimeout(() => { delete zero.dataset.sur; zero.textContent = '↺ Tout remettre à zéro'; }, 4000);
+        };
+      }
     }
 
     afficher();

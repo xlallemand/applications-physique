@@ -424,6 +424,7 @@
           ret.innerHTML = '<p class="ph-ok">✓ Juste</p>';
         } else ret.innerHTML = '';
         finies++;
+        if (cb.apres) cb.apres(etat);      // exercices : garde les questions déjà faites
         if (finies < n) {
           // partie suivante (déjà affichée si tout le cours est déplié)
           if (!deplie && rendues < n) {
@@ -439,7 +440,21 @@
       }
     }
     if (mode === 'cours') vivants.add(inst);
+    // exercice repris en route (q.reprise : détails des questions déjà faites) : elles sont repliées, avec leur correction
+    const deja = (q.reprise || []).slice(0, n - 1);
+    if (deja.length) {
+      const d = el('details', 'ph-faites', `<summary>${deja.length > 1 ? `Questions 1 ${deja.length > 2 ? 'à' : 'et'} ${deja.length}` : 'Question 1'} : déjà fait (revoir)</summary>`);
+      zone.appendChild(d);
+      deja.forEach(x => {
+        const p = q.parties[rendues++], bon = p.options && p.options.find(y => y.id === p.bonne);
+        const c = el('div', 'ph-partie', `${p.q ? `<div class="ph-partie-q">${p.q}</div>` : ''}<div class="ph-partie-fig"></div><div class="callout er-retour ph-solution"><p><b>Correction</b></p><div>${p.solution || p.correction || (bon ? `<p>${bon.label}</p>` : '<p>Question déjà faite.</p>')}</div></div>`);
+        d.appendChild(c);
+        if (p.figure) p.figure(c.querySelector('.ph-partie-fig'));
+        finies++; etat.erreurs += x.erreurs; etat.vue = etat.vue || x.vue; etat.details.push(x);
+      });
+    }
     partie();
+    if (deja.length) setTimeout(() => zone.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
     if (mode === 'cours' && window.SP.tout) inst.deplier();
   }
 
@@ -507,7 +522,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : relis le cours, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${opts.revoir ? `<a class="btn-secondary" style="text-decoration:none" href="${opts.revoir.href}">${opts.revoir.label}</a>` : ''}
@@ -693,8 +708,8 @@
     const sp = o.sp || spectreAuHasard(), mode = o.mode || 'harmonique';
     const U = sp.unite, nomF = n => `f<sub>${n}</sub>`, nomA = n => `a<sub>${n}</sub>`;
     const solution = o.solution || (mode === 'fondamental'
-      ? `<p>Le fondamental est la première raie après 0 Hz : ${nomF(1)} = ${fmt(sp.f1)} Hz, ${nomA(1)} = ${fmt(sp.a[0])} ${U}.${sp.a0 ? ` La raie à 0 Hz (${fmt(sp.a0)} ${U}) est la composante continue a<sub>0</sub>.` : ''}</p>`
-      : `<p>Le fondamental est à ${nomF(1)} = ${fmt(sp.f1)} Hz. Le rang d'une raie est n = f<sub>n</sub> / ${nomF(1)}.</p>`);
+      ? `<p>Le fondamental est la première raie après 0 Hz : ${nomF(1)} = ${fmt(sp.f1)} Hz, ${nomA(1)} = ${fmt(sp.a[0])} ${U}.${sp.a0 ? ` La raie à 0 Hz (${fmt(sp.a0)} ${U}) est la composante continue a<sub>0</sub>.` : ''}</p>`
+      : `<p>Le fondamental est à ${nomF(1)} = ${fmt(sp.f1)} Hz. Le rang d'une raie est n = f<sub>n</sub> / ${nomF(1)}.</p>`);
     return {
       type: 'perso', q: o.q || (mode === 'fondamental'
         ? 'Touche la raie du <b>fondamental</b>, puis écris sa fréquence et son amplitude.'
@@ -728,9 +743,9 @@
         dessiner();
         // champs : fréquence et amplitude, puis rang
         const v = el('div', 'ph-valeur');
-        v.innerHTML = '<span class="ph-lab">f =</span>';
+        v.innerHTML = '<span class="ph-lab">f =</span>';
         const cf = champ({ signe: false, aria: 'Fréquence de la raie, en hertz' }), ca = champ({ signe: false, aria: `Amplitude de la raie, en ${U}` });
-        v.appendChild(cf.el); v.appendChild(el('span', 'ph-unite', 'Hz ;')); v.appendChild(el('span', 'ph-lab', 'a =')); v.appendChild(ca.el); v.appendChild(el('span', 'ph-unite', U));
+        v.appendChild(cf.el); v.appendChild(el('span', 'ph-unite', 'Hz ;')); v.appendChild(el('span', 'ph-lab', 'a =')); v.appendChild(ca.el); v.appendChild(el('span', 'ph-unite', U));
         d.appendChild(v);
         const bVal = boutonValider(d);
         [cf, ca].forEach(c => { c.input.addEventListener('input', () => api.effacer()); c.input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); valider1(); } }); });
@@ -766,7 +781,7 @@
           phase = 2; api.effacer();
           // phase 2 : le rang de l'harmonique
           const v2 = el('div', 'ph-valeur');
-          v2.innerHTML = `<p class="ph-partie-q" style="width:100%;margin:12px 0 4px !important">Quel est le rang n de cet harmonique ? (Lis d'abord la fréquence ${nomF(1)} du fondamental.)</p><span class="ph-lab">n =</span>`;
+          v2.innerHTML = `<p class="ph-partie-q" style="width:100%;margin:12px 0 4px !important">Quel est le rang n de cet harmonique ? (Lis d'abord la fréquence ${nomF(1)} du fondamental.)</p><span class="ph-lab">n =</span>`;
           cn = champ({ signe: false, aria: 'Rang de l\'harmonique' });
           v2.appendChild(cn.el);
           d.appendChild(v2);
@@ -782,9 +797,9 @@
           if (isNaN(vn)) { secouer(cn.el); api.message('Écris le rang (un nombre entier).'); return; }
           if (vn === r.n) { cn.desactiver(true); bVal2.fermer(); phase = 3; api.reussi(); return; }
           const k = sp.raies.filter(x => x.f && x.f <= r.f).length;
-          api.erreur(vn === k && k !== r.n ? `Le rang n'est pas la position de la raie sur le dessin (des harmoniques peuvent manquer) : le rang est f<sub>n</sub> / ${nomF(1)}.`
-            : vn === r.n - 1 ? `Le fondamental est le rang 1 (la raie à 0 Hz ne compte pas) : le rang est f<sub>n</sub> / ${nomF(1)}.`
-            : `Le rang est f<sub>n</sub> / ${nomF(1)} : divise la fréquence de la raie par celle du fondamental.`);
+          api.erreur(vn === k && k !== r.n ? `Le rang n'est pas la position de la raie sur le dessin (des harmoniques peuvent manquer) : le rang est f<sub>n</sub> / ${nomF(1)}.`
+            : vn === r.n - 1 ? `Le fondamental est le rang 1 (la raie à 0 Hz ne compte pas) : le rang est f<sub>n</sub> / ${nomF(1)}.`
+            : `Le rang est f<sub>n</sub> / ${nomF(1)} : divise la fréquence de la raie par celle du fondamental.`);
           secouer(cn.el);
         }
         bVal.onclick = valider1;
@@ -801,7 +816,7 @@
               cf.desactiver(true); ca.desactiver(true); bVal.fermer();
               if (mode === 'fondamental') { phase = 3; return; }
               phase = 1.5;
-              const v2 = el('div', 'ph-valeur', '<span class="ph-lab">n =</span>');
+              const v2 = el('div', 'ph-valeur', '<span class="ph-lab">n =</span>');
               cn = champ({ signe: false }); v2.appendChild(cn.el); d.appendChild(v2);
             }
             if (cn) { cn.input.value = String(raie().n); cn.desactiver(true); }
@@ -840,7 +855,7 @@
           f1: spec.f1, a0: spec.a0, a: spec.a, tmax: o.tmax, pasT: o.pasT, ymin: o.ymin, ymax: o.ymax, pasY: o.pasY, nom: o.nom || 'u', unite: o.unite || 'V', titreY: o.titreY });
         sim.surChange(() => api.effacer());
         const v = el('div', 'sp-mesure-n');
-        v.innerHTML = '<span class="ph-lab">Nombre de périodes entre les curseurs : n =</span>';
+        v.innerHTML = '<span class="ph-lab">Nombre de périodes entre les curseurs : n =</span>';
         const cn = champ({ signe: false, aria: 'Nombre de périodes encadrées' });
         v.appendChild(cn.el);
         d.appendChild(v);
@@ -912,7 +927,7 @@
      PLAN DE L'APPLICATION ET NAVIGATION (voir assets/sommaire.js)
      ============================================================ */
   const PLAN = [
-    { n: 1, titre: 'Analyse de Fourier', desc: 'Somme de sinusoïdes, composante continue a<sub>0</sub>, pulsation ω = 2πf, harmoniques f<sub>n</sub> = n × f<sub>1</sub>', fiche: 'fiche_1',
+    { n: 1, titre: 'Analyse de Fourier', desc: 'Somme de sinusoïdes, composante continue a<sub>0</sub>, pulsation ω = 2πf, harmoniques f<sub>n</sub> = n × f<sub>1</sub>', fiche: 'fiche_1',
       parties: [{ nom: 'Analyse de Fourier', simulation: 'module_1_simulation', cours: 'module_1_cours', questions: 'module_1_questions', noms: { simulation: 'Simulateur : synthèse de Fourier' } }] },
     { n: 2, titre: 'Le spectre', desc: 'Raie à 0 Hz, fondamental, harmoniques, amplitudes et rang d\'une raie', fiche: 'fiche_2',
       // deux sous-modules de cours, puis une seule série de questions et la fiche
@@ -921,7 +936,7 @@
         { nom: 'Lire un spectre', slug: 'lire', cours: 'module_2a_cours', noms: { cours: 'Cours : lire un spectre' } },
         { nom: 'Rang d\'un harmonique', slug: 'rang', cours: 'module_2b_cours', noms: { cours: 'Cours : rang d\'un harmonique' } },
         { nom: 'Le spectre', questions: 'module_2_questions' }] },
-    { n: 3, titre: 'Exploiter les graphiques', desc: 'Période mesurée sur plusieurs périodes, f = 1 / T, intervalle de fréquences, bande passante', fiche: 'fiche_3',
+    { n: 3, titre: 'Exploiter les graphiques', desc: 'Période mesurée sur plusieurs périodes, f = 1 / T, intervalle de fréquences, bande passante', fiche: 'fiche_3',
       sousModules: true,
       parties: [
         { nom: 'Fréquence d\'un signal', slug: 'frequence', cours: 'module_3a_cours', noms: { cours: 'Cours : fréquence d\'un signal' } },

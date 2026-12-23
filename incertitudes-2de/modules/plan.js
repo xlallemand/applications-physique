@@ -18,7 +18,7 @@
         { nom: 'Histogramme au tableur', simulation: 'module_2_tableur', noms: { simulation: 'Atelier : histogramme au tableur' } },
         { nom: 'Ma calculatrice', simulation: 'module_2_calculatrice', noms: { simulation: 'Ma calculatrice : mode d\'emploi et vérification' } },
         { nom: 'Exploiter une série de mesures', questions: 'module_2_questions' }] },
-    { n: 3, titre: 'Incertitude-type et écriture d\'un résultat', desc: 'Ce que veut dire u(x), la barre de 2 u(x) de chaque côté, écrire x = … avec u(x) = …', fiche: 'fiche_3',
+    { n: 3, titre: 'Incertitude-type et écriture d\'un résultat', desc: 'Ce que veut dire u(x), la barre de 2 u(x) de chaque côté, écrire x = … avec u(x) = …', fiche: 'fiche_3',
       parties: [{ nom: 'Incertitude-type et écriture d\'un résultat', cours: 'module_3_cours', questions: 'module_3_questions' }] },
     { n: 4, titre: 'Comparer à une valeur de référence', desc: 'Sur un graphique : la valeur de référence est-elle dans la barre ?', fiche: 'fiche_4',
       sousModules: true,

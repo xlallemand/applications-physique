@@ -23,8 +23,8 @@
 
   /* ---------- Plan de l'application (sommaire, accueil, progression) ---------- */
   const PLAN = [
-    { n: 1, titre: 'Construire l\'image A′B′', desc: 'Série notée sur 20 : foyers, rayons particuliers, position, taille et sens de l\'image, grandissement',
-      parties: [{ nom: 'Construire l\'image A′B′', questions: 'module_1_questions', noms: { questions: 'Entraînement : construire l\'image' } }] },
+    { n: 1, titre: 'Construire l\'image A′B′', desc: 'Foyers, trois rayons particuliers, construction pas à pas, grandissement ; série notée sur 20', fiche: 'fiche_1',
+      parties: [{ nom: 'Construire l\'image A′B′', cours: 'module_1_cours', questions: 'module_1_questions', noms: { cours: 'Cours : foyers, rayons, image et grandissement', questions: 'Entraînement : construire l\'image' } }] },
     { n: 2, titre: 'Le banc d\'optique', desc: 'Chercher l\'image nette sur l\'écran, mesurer, calculer le grandissement',
       parties: [{ nom: 'Le banc d\'optique', simulation: 'module_2_simulation', noms: { simulation: 'Simulateur : le banc d\'optique' } }] },
     // module 3 : ses deux pages sont dans l'application « Modèle de l'œil » (pages externes ↗, assets/sommaire.js)
@@ -254,7 +254,7 @@
     let rendues = 0, finies = 0;
     function partie() {
       const p = q.parties[rendues++];
-      const num = n > 1 && mode === 'serie' ? `<p class="ph-partie-num">Question ${rendues} / ${n}</p>` : '';
+      const num = n > 1 && mode === 'serie' ? `<p class="ph-partie-num">Question ${rendues} / ${n}</p>` : '';
       const d = el('div', 'ph-partie', `${num}${p.q ? `<div class="ph-partie-q">${p.q}</div>` : ''}<div class="ph-partie-fig"></div><div class="ph-partie-zone"></div><div class="ph-partie-retour" aria-live="polite"></div>
         <div class="ph-partie-aide"${mode === 'manip' ? ' hidden' : ''}><button type="button" class="btn-small">Afficher la réponse</button></div>`);
       zone.appendChild(d);
@@ -368,7 +368,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : recommence, les questions changent à chaque fois.';
       app.innerHTML = `<div class="er-card er-fin"><span class="lt-pe" data-a="pe"></span><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${opts.revoir ? `<a class="btn-secondary" style="text-decoration:none" href="${opts.revoir.href}">${opts.revoir.label}</a>` : ''}

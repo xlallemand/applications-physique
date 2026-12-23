@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "mouvements-rotation",
  "titre": "Audit : mouvements de rotation",
  "date": "23/12/2026, branche TSpe",
- "resume": "<p>Cours clair et bien outillé (disque réglable, clé orientable, conversions ligne par ligne), calculs justes. Il manque la relation P = C × ω, au cœur des moteurs en STI2D, et la plaque signalétique est mal décrite.</p><p><b>8 propositions</b> (MR-01 à MR-08). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>7 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>7 propositions appliquées, MR-02 refusée. 15 pages, la série 4 et les exercices rejoués sans erreur.</p>",
  "verifie": [
   "Lecture du texte affiché par les 5 pages de cours, les 4 séries, les 9 exercices et les 4 fiches, réponses et corrections comprises.",
   "Séries tirées 60 fois (600 questions par série) : la réponse affichée par la correction est toujours acceptée.",
@@ -21,9 +21,12 @@ window.AUDIT = {
    "prop": "« Sur la plaque, on lit la puissance utile nominale et la fréquence de rotation nominale », et changer la bonne réponse de la série.",
    "ou": "module_4_cours.html, module_4_questions.html, fiche_4.html",
    "page": "modules/module_4_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": ""
+   "commit": "2c9d600",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Plaque du moteur : puissance utile nominale et fréquence de rotation nominale (cours 4, fiche 4, question de la série 4)."
   },
   {
    "id": "MR-02",
@@ -37,7 +40,9 @@ window.AUDIT = {
    "page": "modules/module_4_cours.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "refuser",
+   "commentaire": ""
   },
   {
    "id": "MR-03",
@@ -51,7 +56,10 @@ window.AUDIT = {
    "page": "modules/module_5.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Exercice 16 : toute valeur de 500 à 540 tr/min est acceptée. Exercice 17 : la case affiche 25,5 N·m, comme la correction."
   },
   {
    "id": "MR-04",
@@ -65,7 +73,10 @@ window.AUDIT = {
    "page": "modules/module_5.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Les deux phrases destinées au professeur sont supprimées."
   },
   {
    "id": "MR-05",
@@ -77,9 +88,12 @@ window.AUDIT = {
    "prop": "Mélanger les choix.",
    "ou": "modules/exercices.js, module_4_questions.html",
    "page": "modules/module_4_questions.html",
-   "commit": "",
+   "commit": "8a5359e",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Les choix sont mélangés."
   },
   {
    "id": "MR-06",
@@ -91,9 +105,12 @@ window.AUDIT = {
    "prop": "Garder les questions déjà faites dans le navigateur et proposer « Reprendre à la question n », comme dans « Mouvement dans un champ uniforme ».",
    "ou": "modules/module_5.html, moteur de questions",
    "page": "modules/module_5.html",
-   "commit": "",
+   "commit": "0167012",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "L'exercice commencé est gardé : « Reprendre à la question n »."
   },
   {
    "id": "MR-07",
@@ -106,8 +123,11 @@ window.AUDIT = {
    "ou": "rot.js, module_1_cours.html, module_3b_cours.html, fiche_3.html, fiche_4.html",
    "page": "modules/module_3b_cours.html",
    "commit": "",
-   "avant": "",
-   "apres": ""
+   "avant": "captures/07.jpg",
+   "apres": "captures/07-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "« D = 30 cm » ne sort plus du cadre, P ne recouvre plus « départ », le « 10 » n'est plus sur la courbe ; « 1 100 tr/min » avec l'espace."
   },
   {
    "id": "MR-08",
@@ -121,7 +141,11 @@ window.AUDIT = {
    "page": "index.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Espaces insécables corrigées, contrôle sans reste."
   }
- ]
+ ],
+ "phase": "resultat"
 };

@@ -186,7 +186,7 @@
       el.innerHTML = `
         <div class="pa-card pa-quiz">
           <div class="pa-quiz-tete">
-            <span class="pa-quiz-num">Question ${n + 1} / ${total}</span>
+            <span class="pa-quiz-num">Question ${n + 1} / ${total}</span>
             <div class="progress-bar"><div class="progress-fill" style="width:${Math.round(n / total * 100)}%"></div></div>
           </div>
           <p class="pa-question">${q.texte}</p>
@@ -382,8 +382,8 @@
     const a = Math.abs(deg), signe = deg < 0 ? '−' : '';
     if (a === 0) return '0 rad';
     const approx = fmt(a * Math.PI / 180, 2);
-    if (FRACTIONS_PI[a]) return court ? `${signe}${FRACTIONS_PI[a]} rad` : `${signe}${FRACTIONS_PI[a]} rad ≈ ${signe}${approx} rad`;
-    return `≈ ${signe}${approx} rad`;
+    if (FRACTIONS_PI[a]) return court ? `${signe}${FRACTIONS_PI[a]} rad` : `${signe}${FRACTIONS_PI[a]} rad ≈ ${signe}${approx} rad`;
+    return `≈ ${signe}${approx} rad`;
   }
 
   /* ============================================================
@@ -393,9 +393,9 @@
   const PLAN = [
     { n: 1, titre: 'La valeur efficace', desc: 'Pourquoi la puissance reçue vaut U<sub>eff</sub> × I<sub>eff</sub> ; l\'énergie, aire sous la courbe p(t)', fiche: 'fiche_1',
       parties: [{ nom: 'La valeur efficace', cours: 'module_1', noms: { cours: 'Activité' } }] },
-    { n: 2, titre: 'Comprendre la puissance active', desc: 'Déphasage entre u et i, P = U<sub>eff</sub> × I<sub>eff</sub> × cos φ, pertes en ligne', fiche: 'fiche_2',
+    { n: 2, titre: 'Comprendre la puissance active', desc: 'Déphasage entre u et i, P = U<sub>eff</sub> × I<sub>eff</sub> × cos φ, pertes en ligne', fiche: 'fiche_2',
       parties: [{ nom: 'La puissance active', cours: 'module_2', noms: { cours: 'Activité' } }] },
-    { n: 3, titre: 'Mesurer un déphasage', desc: 'Qui est en avance, u ou i ? φ = 2π × Δt / T, mesures à la règle', fiche: 'fiche_3',
+    { n: 3, titre: 'Mesurer un déphasage', desc: 'Qui est en avance, u ou i ? φ = 2π × Δt / T, mesures à la règle', fiche: 'fiche_3',
       parties: [{ nom: 'Mesurer un déphasage', cours: 'module_3_cours', questions: 'module_3_questions' }] },
     { n: 4, titre: 'La puissance active en exercices', desc: 'Schéma de conversion, puissances apparente, active, utile et perdue, facteur de puissance', fiche: 'fiche_4',
       parties: [{ nom: 'La puissance active en exercices', cours: 'module_4_cours', questions: 'module_4_exercices', noms: { questions: 'Exercices' } }] },

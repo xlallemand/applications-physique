@@ -179,10 +179,19 @@
   // valeur affichée par « Afficher la réponse »
   function affichage(p) {
     if (p.affiche) return p.affiche;
+    if (p.entier || p.dec != null) return fmt(p.valeur, p.entier ? 0 : p.dec);
     if (p.cs) return cs(p.valeur, p.cs);
-    if (p.dec != null) return fmt(p.valeur, p.dec);
-    if (p.tol != null && p.tol >= 1e-4) return fmt(p.valeur, Math.max(0, Math.ceil(-Math.log10(2 * p.tol) - 1e-9)));
-    return fmt(p.valeur);
+    const v = p.valeur, n = (/(\d|deux|trois) chiffres significatifs(?! au plus)/.exec(p.q || '') || [])[1];
+    if (n && v) {                                              // « 2 chiffres significatifs » : 3,0 et pas 3
+      const k = { deux: 2, trois: 3 }[n] || +n, r = +v.toPrecision(k), d = k - 1 - Math.floor(Math.log10(Math.abs(r)) + 1e-9);
+      return d > 0 ? fmt(r, d) : fmt(r);
+    }
+    if (p.tol != null && p.tol >= 1e-4) {                      // zéros inutiles retirés (14 et pas 14,00), sauf arrondi demandé
+      const d = Math.max(0, Math.ceil(-Math.log10(2 * p.tol) - 1e-9));
+      return !/dixième|centième|décimale/.test(p.q || '') && Math.abs(+v.toFixed(d) - v) < 1e-9 ? fmt(v) : fmt(v, d);
+    }
+    // sinon : la valeur exacte si elle est courte, 3 chiffres significatifs si elle ne l'est pas
+    return Number.isInteger(v) || p.tol != null || p.rel < .005 || Math.abs(v - +v.toPrecision(4)) < 1e-9 * Math.abs(v) ? fmt(v) : fmt(+v.toPrecision(3));
   }
 
   // Valeur numérique : p.label, p.valeur, p.tol (écart absolu) ou p.rel (écart relatif), p.unite, p.diag(v), p.indice,
@@ -432,6 +441,7 @@
           ret.innerHTML = '<p class="ph-ok">✓ Juste</p>';
         } else ret.innerHTML = '';
         finies++;
+        if (cb.apres) cb.apres(etat);      // exercices : garde les questions déjà faites
         if (finies < n) {
           // partie suivante (déjà affichée si tout le cours est déplié)
           if (!deplie && rendues < n) {
@@ -447,7 +457,21 @@
       }
     }
     if (mode === 'cours') vivants.add(inst);
+    // exercice repris en route (q.reprise : détails des questions déjà faites) : elles sont repliées, avec leur correction
+    const deja = (q.reprise || []).slice(0, n - 1);
+    if (deja.length) {
+      const d = el('details', 'ph-faites', `<summary>${deja.length > 1 ? `Questions 1 ${deja.length > 2 ? 'à' : 'et'} ${deja.length}` : 'Question 1'} : déjà fait (revoir)</summary>`);
+      zone.appendChild(d);
+      deja.forEach(x => {
+        const p = q.parties[rendues++], bon = p.options && p.options.find(y => y.id === p.bonne);
+        const c = el('div', 'ph-partie', `${p.q ? `<div class="ph-partie-q">${p.q}</div>` : ''}<div class="ph-partie-fig"></div><div class="callout er-retour ph-solution"><p><b>Correction</b></p><div>${p.solution || p.correction || (bon ? `<p>${bon.label}</p>` : '<p>Question déjà faite.</p>')}</div></div>`);
+        d.appendChild(c);
+        if (p.figure) p.figure(c.querySelector('.ph-partie-fig'));
+        finies++; etat.erreurs += x.erreurs; etat.vue = etat.vue || x.vue; etat.details.push(x);
+      });
+    }
     partie();
+    if (deja.length) setTimeout(() => zone.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
     if (mode === 'cours' && window.OEM.tout) inst.deplier();
   }
 
@@ -515,7 +539,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : relis le cours, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${opts.revoir ? `<a class="btn-secondary" style="text-decoration:none" href="${opts.revoir.href}">${opts.revoir.label}</a>` : ''}
@@ -637,21 +661,21 @@
   // diagnostics d'un calcul λ = c / f : f en Hz, fNum : nombre écrit devant le préfixe (100 pour 100 MHz)
   function diagLambda(v, f, fNum, unite) {
     const k = unite ? ({ km: 1e3, m: 1, cm: 1e-2, mm: 1e-3 })[unite] : 1, l = C / f / k;
-    if (fNum != null && fNum !== f && proche(v, C / fNum / k, .02)) return 'Convertis d\'abord f en Hz : 1 kHz = 10<sup>3</sup> Hz, 1 MHz = 10<sup>6</sup> Hz, 1 GHz = 10<sup>9</sup> Hz.';
-    if (proche(v, f / C / k, .02)) return 'λ = c / f, et non f / c.';
-    if (proche(v, C * f / k, .02)) return 'On divise : λ = c / f.';
+    if (fNum != null && fNum !== f && proche(v, C / fNum / k, .02)) return 'Convertis d\'abord f en Hz : 1 kHz = 10<sup>3</sup> Hz, 1 MHz = 10<sup>6</sup> Hz, 1 GHz = 10<sup>9</sup> Hz.';
+    if (proche(v, f / C / k, .02)) return 'λ = c / f, et non f / c.';
+    if (proche(v, C * f / k, .02)) return 'On divise : λ = c / f.';
     if ([1e3, 1e-3, 1e6, 1e-6].some(x => proche(v, l * x, .02))) return 'Erreur de puissance de 10 : ne confonds pas 10<sup>3</sup> (kilo) et 10<sup>6</sup> (méga), ni 10<sup>6</sup> et 10<sup>9</sup> (giga).' + (unite && unite !== 'm' ? ` Le résultat est demandé en ${unite}.` : '');
-    return 'λ = c / f, avec c = 3,00 × 10<sup>8</sup> m·s<sup>−1</sup> et f en Hz.';
+    return 'λ = c / f, avec c = 3,00 × 10<sup>8</sup> m·s<sup>−1</sup> et f en Hz.';
   }
   // diagnostics d'un calcul f = c / λ : λ en m, lNum : nombre écrit devant l'unité (12 pour 12 cm) ; k : unité du résultat (1e6 pour MHz)
   function diagFreq(v, l, lNum, k) {
     k = k || 1;
     const f = C / l / k;
-    if (lNum != null && lNum !== l && proche(v, C / lNum / k, .02)) return 'Convertis d\'abord λ en mètres (1 cm = 10<sup>−2</sup> m, 1 mm = 10<sup>−3</sup> m, 1 km = 10<sup>3</sup> m).';
-    if (proche(v, l / C / k, .02)) return 'f = c / λ, et non λ / c.';
-    if (proche(v, C * l / k, .02)) return 'On divise : f = c / λ.';
+    if (lNum != null && lNum !== l && proche(v, C / lNum / k, .02)) return 'Convertis d\'abord λ en mètres (1 cm = 10<sup>−2</sup> m, 1 mm = 10<sup>−3</sup> m, 1 km = 10<sup>3</sup> m).';
+    if (proche(v, l / C / k, .02)) return 'f = c / λ, et non λ / c.';
+    if (proche(v, C * l / k, .02)) return 'On divise : f = c / λ.';
     if ([1e3, 1e-3, 1e6, 1e-6].some(x => proche(v, f * x, .02))) return 'Erreur de puissance de 10 : vérifie la conversion des unités (10<sup>3</sup> et 10<sup>6</sup> ne sont pas interchangeables).';
-    return 'f = c / λ, avec λ en m : le résultat est en Hz.';
+    return 'f = c / λ, avec λ en m : le résultat est en Hz.';
   }
   // puissance de 10 dans un texte SVG : 10⁻¹²
   const p10 = e => `10<tspan dy="-6" font-size="0.72em">${String(e).replace('-', MOINS)}</tspan><tspan dy="6"></tspan>`;
@@ -677,14 +701,24 @@
   const BORNES_DOM = { gamma: 'λ < 10<sup>−11</sup> m', X: '10<sup>−11</sup> m à 10<sup>−8</sup> m', UV: '10 nm à 400 nm', visible: '400 nm à 800 nm',
     IR: '800 nm à 1 mm', micro: '1 mm à 30 cm', radio: 'λ > 30 cm' };
 
+  // « domaine du visible », « des infrarouges » ; et le domaine avec ses bornes, en phrase
+  const DU_DOM = { gamma: 'des rayons γ', X: 'des rayons X', UV: 'des ultraviolets', visible: 'du visible', IR: 'des infrarouges', micro: 'des micro-ondes', radio: 'des ondes radio' };
+  const PHRASE_DOM = { gamma: 'Les rayons γ ont une longueur d\'onde inférieure à 10<sup>−11</sup> m', X: 'Les rayons X vont de 10<sup>−11</sup> m à 10<sup>−8</sup> m', UV: 'Les ultraviolets vont de 10 nm à 400 nm',
+    visible: 'Le visible va de 400 nm à 800 nm', IR: 'Les infrarouges vont de 800 nm à 1 mm', micro: 'Les micro-ondes vont de 1 mm à 30 cm', radio: 'Les ondes radio ont une longueur d\'onde supérieure à 30 cm' };
+  // message propre à chaque domaine faux : ses bornes, et la comparaison avec λ
+  function indicesDomaine(d, texte) {
+    const j = DOMAINES.indexOf(d), I = {};
+    DOMAINES.forEach((x, i) => { if (x !== d) I[x.id] = `${PHRASE_DOM[x.id]} : ${texte} est plus ${i < j ? 'grand' : 'petit'}.`; });
+    if (d.id === 'micro') I.radio = 'Les micro-ondes vont de 1 mm à 30 cm : c\'est le domaine précis de cette onde.';
+    return I;
+  }
   // partie de question : domaine d'une onde de longueur d'onde l (en m), écrite « texte »
   function partieDomaine(l, texte, q) {
     const d = domaine(l);
-    return { type: 'choix', q: q || `Dans quel domaine est une onde de longueur d'onde λ = ${texte} ?`, options: optionsDomaine(), bonne: d.id, melanger: false,
-      indices: { radio: d.id === 'micro' ? 'Les micro-ondes vont de 1 mm à 30 cm : c\'est le domaine précis de cette onde.' : 'Les ondes radio ont des longueurs d\'onde supérieures à 30 cm.',
-        micro: 'Les micro-ondes ont des longueurs d\'onde de 1 mm à 30 cm.' },
+    return { type: 'choix', q: q || `Dans quel domaine est une onde de longueur d'onde λ = ${texte} ?`, options: optionsDomaine(), bonne: d.id, melanger: false,
+      indices: indicesDomaine(d, texte),
       indice: 'Écris λ en mètres (avec une puissance de 10), puis compare aux bornes des domaines.',
-      solution: `<p>λ = ${texte} : domaine ${d.id === 'visible' ? 'du <b>visible</b>' : `des <b>${d.nom}</b>`} (${BORNES_DOM[d.id]}).</p>` };
+      solution: `<p>λ = ${texte} : domaine <b>${DU_DOM[d.id]}</b> (${BORNES_DOM[d.id]}).</p>` };
   }
 
   // couleur d'une radiation visible (λ en nm), en attribut SVG (comme VEC.C), reprise du chapitre 10
@@ -768,7 +802,7 @@
       <p class="oem-em-lect" aria-live="polite"></p>
       ${opts.saisie ? `<div class="oem-em-saisie"><div class="oem-em-g" role="group" aria-label="Grandeur donnée">
           <button type="button" class="oem-pill" data-g="f" aria-pressed="true">Je donne f</button><button type="button" class="oem-pill" data-g="l" aria-pressed="false">Je donne λ</button></div>
-        <div class="oem-em-ligne"><span class="ph-lab" data-a="lab">f =</span><span data-a="champ"></span>
+        <div class="oem-em-ligne"><span class="ph-lab" data-a="lab">f =</span><span data-a="champ"></span>
           <select class="oem-select" data-a="unite" aria-label="Unité"></select>
           <button type="button" class="btn-secondary" data-a="placer">Placer sur l'échelle</button></div><p class="oem-em-msg"></p></div>` : ''}`;
     zone.appendChild(d);
@@ -786,7 +820,7 @@
       if (rep && g) rep.setAttribute('transform', `translate(${r1(g.X(lg))},0)`);
       range.value = String(Math.round((lg - EM.lmin) * 100));
       const l = Math.pow(10, lg), f = C / l;
-      lect.innerHTML = voir ? `λ = <b>${txtL(l, 2)}</b> ; f = <b>${txtF(f, 2)}</b> ; domaine : <b>${domaine(l).nom}</b>` : 'Place le repère, puis valide.';
+      lect.innerHTML = voir ? `λ = <b>${txtL(l, 2)}</b> ; f = <b>${txtF(f, 2)}</b> ; domaine : <b>${domaine(l).nom}</b>` : 'Place le repère, puis valide.';
       if (!silencieux) ecouteurs.forEach(fn => fn(lg));
     }
     // glisser sur l'échelle (souris, doigt) ou la toucher
@@ -811,7 +845,7 @@
       let gr = 'f';
       const remplir = () => {
         sel.innerHTML = (gr === 'f' ? UF : UL).map(([u, k]) => `<option value="${k}"${u === (gr === 'f' ? 'MHz' : 'm') ? ' selected' : ''}>${u}</option>`).join('');
-        d.querySelector('[data-a="lab"]').textContent = gr === 'f' ? 'f =' : 'λ =';
+        d.querySelector('[data-a="lab"]').textContent = gr === 'f' ? 'f =' : 'λ =';
         d.querySelectorAll('[data-g]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.g === gr)));
       };
       d.querySelectorAll('[data-g]').forEach(b => { b.onclick = () => { gr = b.dataset.g; remplir(); msg.textContent = ''; }; });
@@ -845,8 +879,8 @@
     const dom = domaine(l);
     return {
       type: 'perso', cible,                  // cible : log10 λ (utile pour vérifier l'application)
-      q: o.q || `Place sur l'échelle une onde de ${o.donnee === 'f' ? 'fréquence' : 'longueur d\'onde'} <b>${o.donnee === 'f' ? 'f' : 'λ'} = ${o.texte}</b>, puis valide.`,
-      solution: o.solution || `<p>${o.donnee === 'f' ? `On lit f = ${o.texte} sur l'axe du bas (ou on calcule λ = c / f = ${txtL(l, 2)}).` : `On lit λ = ${o.texte} sur l'axe du haut.`} Cette onde est dans le domaine des <b>${dom.nom}</b>.</p>`,
+      q: o.q || `Place sur l'échelle une onde de ${o.donnee === 'f' ? 'fréquence' : 'longueur d\'onde'} <b>${o.donnee === 'f' ? 'f' : 'λ'} = ${o.texte}</b>, puis valide.`,
+      solution: o.solution || `<p>${o.donnee === 'f' ? `On lit f = ${o.texte} sur l'axe du bas (ou on calcule λ = c / f = ${txtL(l, 2)}).` : `On lit λ = ${o.texte} sur l'axe du haut.`} Cette onde est dans le domaine <b>${DU_DOM[dom.id]}</b>.</p>`,
       monter(zone, api) {
         const ech = monterEchelle(zone, { lg: cible > -4.5 ? -9 : 1, lecture: false });
         ech.surChange(() => api.effacer());
@@ -858,10 +892,10 @@
           let diag;
           const v = Math.log10(o.valeur);
           if (o.donnee === 'f' && Math.abs(x - v) <= .3) diag = 'Tu as placé la fréquence sur l\'axe des <b>longueurs d\'onde</b> (en haut). La fréquence se lit sur l\'axe du <b>bas</b>, f (Hz).';
-          else if (Math.abs(Math.abs(ecart) - 3) <= .3 || Math.abs(Math.abs(ecart) - 6) <= .3) diag = 'Ton repère est à 3 ou 6 graduations près : vérifie la conversion du préfixe (1 kHz = 10<sup>3</sup> Hz, 1 MHz = 10<sup>6</sup> Hz, 1 GHz = 10<sup>9</sup> Hz ; 1 mm = 10<sup>−3</sup> m, 1 nm = 10<sup>−9</sup> m).';
+          else if (Math.abs(Math.abs(ecart) - 3) <= .3 || Math.abs(Math.abs(ecart) - 6) <= .3) diag = 'Ton repère est à 3 ou 6 graduations près : vérifie la conversion du préfixe (1 kHz = 10<sup>3</sup> Hz, 1 MHz = 10<sup>6</sup> Hz, 1 GHz = 10<sup>9</sup> Hz ; 1 mm = 10<sup>−3</sup> m, 1 nm = 10<sup>−9</sup> m).';
           else diag = ecart > 0 ? 'Ton repère est trop à <b>droite</b> : la longueur d\'onde y est trop grande (la fréquence trop petite).'
             : 'Ton repère est trop à <b>gauche</b> : la longueur d\'onde y est trop petite (la fréquence trop grande).';
-          api.erreur(diag + ' Une graduation = une puissance de 10.');
+          api.erreur(diag + ' Une graduation = une puissance de 10.');
         };
         return { montrer() { ech.placer(cible, true); ech.bloquer(); ech.lecture(true); bVal.fermer(); } };
       },
@@ -887,12 +921,12 @@
   function diagBande(f, id, viaLambda) {
     const b = bande(f), i = BANDES.findIndex(x => x.id === id), j = BANDES.indexOf(b);
     if (!b || i < 0) return '';
-    if (Math.abs(i - j) === 3) return 'Tu t\'es trompé de préfixe : 1 GHz = 1 000 MHz, 1 MHz = 1 000 kHz.';
-    if (viaLambda && Math.abs(i - j) >= 1) return 'Calcule d\'abord la fréquence f = c / λ (λ en m), puis compare-la aux bornes des bandes.';
+    if (Math.abs(i - j) === 3) return 'Tu t\'es trompé de préfixe : 1 GHz = 1 000 MHz, 1 MHz = 1 000 kHz.';
+    if (viaLambda && Math.abs(i - j) >= 1) return 'Calcule d\'abord la fréquence f = c / λ (λ en m), puis compare-la aux bornes des bandes.';
     return `La bande ${id} va de ${BANDES[i].bornes}. Les bornes sont des « 3 × 10<sup>n</sup> » : compare ${txtF(f)} à ces bornes.`;
   }
 
-  // échelle des bandes (SVG, largeur fixe, défile sur un petit écran)
+  // échelle des bandes (SVG) ; sur un petit écran : listeBandes
   // o = { usages: [{ f, lignes: ['Wi-Fi', …] }], marques: [{ f, txt }], aria }
   function svgBandes(o) {
     o = o || {};
@@ -923,28 +957,35 @@
     });
     return s + '</svg>';
   }
-  const figBandes = o => `<div class="oem-defile"><div class="oem-bandes">${svgBandes(o)}</div></div>`;
+  // version étroite (téléphone) : une bande par ligne, de la plus haute fréquence à la plus basse
+  function listeBandes(o) {
+    o = o || {};
+    const dans = (l, b) => (l || []).filter(u => bande(u.f) === b);
+    return `<div class="oem-bl" role="img" aria-label="${o.aria || 'Bandes de fréquences radio, de 300 GHz en haut à 30 kHz en bas : EHF, SHF, UHF, VHF, HF (ondes courtes), MF (petites ondes), BF (grandes ondes)'}">` +
+      BANDES.map(b => `<div class="oem-bl-l"><b>${b.id}</b><div><p>${b.bornes}</p><p class="oem-bl-n">${b.nom.replace('fréq.', 'fréquences,')} ${b.nom2}</p>${dans(o.usages, b).map(u => `<p class="oem-bl-u">${u.lignes.join(u.lignes[0] === 'grandes' ? ' ' : ', ')}</p>`).join('')}${dans(o.marques, b).map(m => `<p class="oem-bl-u">▸ ${m.txt}</p>`).join('')}</div></div>`).join('') + '</div>';
+  }
+  const figBandes = o => fig(W => (W < 540 ? listeBandes(o) : `<div class="oem-bandes">${svgBandes(o)}</div>`));
 
   /* ---------- usages à placer dans les bandes (outil « étiquettes ») ---------- */
   const USAGES = [
     { id: 'fm', nom: 'Radio FM', f: 100e6, txt: '100 MHz' },
     { id: 'go', nom: 'Radio grandes ondes', f: 162e3, txt: '162 kHz' },
-    { id: 'po', nom: 'Radio petites ondes', f: 1e6, txt: 'λ = 300 m', l: 300 },
+    { id: 'po', nom: 'Radio petites ondes', f: 1e6, txt: 'λ = 300 m', l: 300 },
     { id: 'oc', nom: 'Radio ondes courtes', f: 6e6, txt: '6 MHz' },
     { id: 'cb', nom: 'Cibi (CB)', f: 27e6, txt: '27 MHz' },
     { id: 'rfid', nom: 'Carte RFID de cantine', f: 13.56e6, txt: '13,56 MHz' },
     { id: 'badge', nom: 'Badge RFID', f: 135e3, txt: '135 kHz' },
-    { id: 'tnt', nom: 'TNT', f: 6e8, txt: 'λ = 0,50 m', l: .5 },
-    { id: '4g', nom: '4G', f: 3e8 / .43, txt: 'λ = 0,43 m', l: .43 },
+    { id: 'tnt', nom: 'TNT', f: 6e8, txt: 'λ = 0,50 m', l: .5 },
+    { id: '4g', nom: '4G', f: 3e8 / .43, txt: 'λ = 0,43 m', l: .43 },
     { id: 'wifi', nom: 'Wi-Fi', f: 2.4e9, txt: '2,4 GHz' },
-    { id: 'wifi5', nom: 'Wi-Fi', f: 5e9, txt: 'λ = 6,0 cm', l: .06 },
+    { id: 'wifi5', nom: 'Wi-Fi', f: 5e9, txt: 'λ = 6,0 cm', l: .06 },
     { id: 'radar', nom: 'Radar météo', f: 10e9, txt: '10 GHz' },
     { id: '5g', nom: '5G en ville', f: 26e9, txt: '26 GHz' },
     { id: 'auto', nom: 'Radar de voiture', f: 77e9, txt: '77 GHz' },
     { id: 'tw', nom: 'Talkie-walkie', f: 446e6, txt: '446 MHz' },
-    { id: 'avion', nom: 'Radio des avions', f: 120e6, txt: 'λ = 2,5 m', l: 2.5 },
+    { id: 'avion', nom: 'Radio des avions', f: 120e6, txt: 'λ = 2,5 m', l: 2.5 },
     { id: 'horloge', nom: 'Horloge radio-pilotée', f: 77.5e3, txt: '77,5 kHz' },
-    { id: 'gps', nom: 'GPS', f: 3e8 / .19, txt: 'λ = 19 cm', l: .19 },
+    { id: 'gps', nom: 'GPS', f: 3e8 / .19, txt: 'λ = 19 cm', l: .19 },
   ];
   // tirage de n usages, de bandes le plus possible différentes, avec au moins une longueur d'onde
   function tirerUsages(n) {
@@ -961,8 +1002,8 @@
     const us = o.usages || tirerUsages(o.n || 4);
     return {
       type: 'perso', usages: us,             // usages tirés (utile pour vérifier l'application)
-      q: o.q || 'Place chaque étiquette dans la bonne bande (calcule d\'abord f = c / λ quand on te donne la longueur d\'onde).',
-      solution: o.solution || `<ul class="er-liste">${us.map(u => `<li><b>${u.nom}</b> : ${u.l ? `f = c / λ = ${fmt(C)} / ${fmt(u.l)} ≈ ${txtF(u.f, 2)}, ` : `f = ${u.txt}, `}bande <b>${bande(u.f).id}</b> (${bande(u.f).bornes}).</li>`).join('')}</ul>`,
+      q: o.q || 'Place chaque étiquette dans la bonne bande (calcule d\'abord f = c / λ quand on te donne la longueur d\'onde).',
+      solution: o.solution || `<ul class="er-liste">${us.map(u => `<li><b>${u.nom}</b> : ${u.l ? `f = c / λ = ${fmt(C)} / ${fmt(u.l)} ≈ ${txtF(u.f, 2)}, ` : `f = ${u.txt}, `}bande <b>${bande(u.f).id}</b> (${bande(u.f).bornes}).</li>`).join('')}</ul>`,
       monter(zone, api) {
         const d = el('div', 'oem-et');
         d.innerHTML = `<div class="oem-et-palette"><p class="oem-et-palette-t">Étiquettes à placer <span>· fais-les glisser dans une bande, ou touche une étiquette puis une bande</span></p>
@@ -1038,18 +1079,20 @@
   // o = { W, n (nombre de longueurs d'onde dessinées), D (distance totale), unite ('m'), pas (graduation), lambda (true : accolade λ) }
   function svgLambda(o) {
     o = o || {};
-    const W = Math.max(260, Math.round(o.W || 560)), H = 150, n = o.n || 3, D = o.D, x0 = 26, x1 = W - 70, y0 = 78, A = 34;
+    const W = Math.max(260, Math.round(o.W || 560)), H = 170, n = o.n || 3, D = o.D, x0 = 26, x1 = W - 34, y0 = 78, A = 34;
     const X = x => x0 + x / D * (x1 - x0), lam = D / n;
     let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="oem-svg" role="img" aria-label="${o.aria || `Onde dessinée en fonction de la distance : ${n} longueurs d'onde sur ${fmt(D)} ${o.unite || 'm'}`}">`;
     if (o.pas) {
-      for (let x = 0; x <= D + 1e-9; x += o.pas) {
+      // un nombre écrit sur 1, 2 ou 5 graduations : au moins 34 px entre deux nombres
+      const dx = o.pas / D * (x1 - x0), saut = [1, 2, 5, 10].find(k => k * dx >= 34) || 10;
+      for (let i = 0, x = 0; x <= D + 1e-9; i++, x = i * o.pas) {
         s += `<line class="mod-grille" x1="${r1(X(x))}" y1="${y0 - A - 6}" x2="${r1(X(x))}" y2="${y0 + A + 6}"/>`;
-        s += `<text class="mod-txt" x="${r1(X(x))}" y="${y0 + A + 22}" text-anchor="middle">${fmt(+x.toFixed(6))}</text>`;
+        if (i % saut === 0) s += `<text class="mod-txt" x="${r1(X(x))}" y="${y0 + A + 22}" text-anchor="middle">${fmt(+x.toFixed(6))}</text>`;
       }
     }
     s += `<line class="mod-axe" x1="${x0}" y1="${y0}" x2="${x1 + 14}" y2="${y0}"/><path class="mod-pointe" d="M${x1 + 19},${y0} l-7,-3.5 v7 z"/>`;
     s += `<line class="mod-axe" x1="${x0}" y1="${y0 + A + 10}" x2="${x0}" y2="${y0 - A - 12}"/>`;
-    s += `<text class="mod-txt mod-titre-axe" x="${x1 + 20}" y="${y0 + 18}" text-anchor="end">distance (${o.unite || 'm'})</text>`;
+    s += `<text class="mod-txt mod-titre-axe" x="${x1 + 20}" y="${y0 + A + 42}" text-anchor="end">distance (${o.unite || 'm'})</text>`;
     let p = '';
     for (let k = 0; k <= 400; k++) { const x = D * k / 400; p += (k ? 'L' : 'M') + r1(X(x)) + ',' + r1(y0 - A * Math.sin(2 * Math.PI * x / lam)); }
     s += `<path class="mod-courbe" d="${p}"/>`;
@@ -1068,7 +1111,7 @@
     o = o || {};
     const W = Math.max(260, Math.round(o.W || 520)), H = 170, n = o.n || 2, x0 = 30, x1 = W - 30, yS = 46, A = 20, yA = 128;
     const L = (x1 - x0) / n, xm = x0 + L / 2;
-    let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="oem-svg" role="img" aria-label="${o.aria || `Une longueur d'onde λ, et une antenne ${n === 2 ? 'demi-onde de longueur L = λ / 2' : 'quart d\'onde de longueur L = λ / 4'}`}">`;
+    let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="oem-svg" role="img" aria-label="${o.aria || `Une longueur d'onde λ, et une antenne ${n === 2 ? 'demi-onde de longueur L = λ / 2' : 'quart d\'onde de longueur L = λ / 4'}`}">`;
     let p = '';
     for (let k = 0; k <= 300; k++) { const x = x0 + (x1 - x0) * k / 300; p += (k ? 'L' : 'M') + r1(x) + ',' + r1(yS - A * Math.sin(2 * Math.PI * k / 300)); }
     s += `<line class="mod-grille" x1="${x0}" y1="${yS}" x2="${x1}" y2="${yS}"/><path class="mod-courbe" d="${p}"/>`;
@@ -1079,7 +1122,7 @@
     // antenne : deux brins alimentés en leur milieu
     s += `<line class="oem-brin" x1="${r1(x0)}" y1="${yA}" x2="${r1(xm - 5)}" y2="${yA}"/><line class="oem-brin" x1="${r1(xm + 5)}" y1="${yA}" x2="${r1(x0 + L)}" y2="${yA}"/>`;
     s += `<path class="oem-cable" d="M${r1(xm - 5)},${yA} V${yA + 26} M${r1(xm + 5)},${yA} V${yA + 26}"/>`;
-    s += fl(x0, x0 + L, yA - 14, n === 2 ? 'L = λ / 2' : 'L = λ / 4');
+    s += fl(x0, x0 + L, yA - 14, n === 2 ? 'L = λ / 2' : 'L = λ / 4');
     s += `<text class="mod-txt" x="${r1(xm + 12)}" y="${yA + 24}">alimentation</text>`;
     return s + '</svg>';
   }
@@ -1120,7 +1163,7 @@
      PLAN DE L'APPLICATION ET NAVIGATION (voir assets/sommaire.js)
      ============================================================ */
   const PLAN = [
-    { n: 1, titre: 'Longueur d\'onde et fréquence', desc: 'Onde électromagnétique, c = 3,00 × 10<sup>8</sup> m·s<sup>−1</sup>, λ = c / f, domaines des ondes', fiche: 'fiche_1',
+    { n: 1, titre: 'Longueur d\'onde et fréquence', desc: 'Onde électromagnétique, c = 3,00 × 10<sup>8</sup> m·s<sup>−1</sup>, λ = c / f, domaines des ondes', fiche: 'fiche_1',
       // deux sous-modules de cours, puis une seule série de questions et la fiche
       sousModules: true,
       parties: [
@@ -1141,7 +1184,7 @@
         { nom: 'Transposition et modulation', slug: 'modulation', cours: 'module_3a_cours', noms: { cours: 'Cours : transposition et modulation' } },
         { nom: 'Spectre et bande passante', slug: 'spectre', cours: 'module_3b_cours', noms: { cours: 'Cours : spectre et bande passante' } },
         { nom: 'Modulation', questions: 'module_3_questions' }] },
-    { n: 4, titre: 'Antennes', desc: 'Antenne demi-onde L = λ / 2, quart d\'onde L = λ / 4, antenne bobinée', fiche: 'fiche_4',
+    { n: 4, titre: 'Antennes', desc: 'Antenne demi-onde L = λ / 2, quart d\'onde L = λ / 4, antenne bobinée', fiche: 'fiche_4',
       parties: [{ nom: 'Antennes', cours: 'module_4_cours', questions: 'module_4_questions' }] },
     { n: 5, titre: 'Exercices', desc: 'Exercices 9, 10, 11, 12 et 17 du manuel, exercices de bac « Carte RFID » et « Le talkie-walkie »', exercices: 'module_5', exNom: 'Exercices 9 à 17 et bac', nbEx: 7 },
   ];

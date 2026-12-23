@@ -85,7 +85,7 @@
         const c = s[i];
         if (fin.indexOf(c) >= 0) return l;
         i++;
-        if (c === ' ' || c === ' ') continue;
+        if (/\s/.test(c)) continue;                // espace ordinaire ou insécable
         if (c === '[') {
           const num = liste('|');
           i++;                                   // « | »
@@ -126,7 +126,7 @@
       const e = l[i];
       if (typeof e === 'object') {
         if (!e.num.length || !e.den.length) erreur('Complète le numérateur et le dénominateur de chaque fraction.');
-        if (e.num.indexOf('=') >= 0 || e.den.indexOf('=') >= 0) erreur('Le signe = ne se met pas dans une fraction.');
+        if (e.num.indexOf('=') >= 0 || e.den.indexOf('=') >= 0) erreur('Le signe = ne se met pas dans une fraction.');
         t.push({ t: 'fr', num: analyser(e.num), den: analyser(e.den) });
       } else if (estChiffre(e)) {
         let v = e;
@@ -188,7 +188,7 @@
       if (k.t) { prendre(); return k; }
       if (k.o === MOINS || k.o === '+') erreur('Après un signe opératoire, écris un nombre négatif entre parenthèses : × (−3).');
       if (k.o === ')') erreur('Il y a une parenthèse fermante « ) » en trop.');
-      if (k.o === '=') erreur('Écris une seule fois le signe = sur la ligne.');
+      if (k.o === '=') erreur('Écris une seule fois le signe = sur la ligne.');
       erreur('Il manque un nombre avant « ' + k.o + ' ».');
     }
     const a = expr();
@@ -201,7 +201,7 @@
     l.forEach((e, i) => { if (e === '=') p.push(i); });
     if (!l.length) erreur('Écris une équation sur la ligne.');
     if (!p.length) erreur('Écris une équation : il manque le signe =.');
-    if (p.length > 1) erreur('Écris une seule fois le signe = sur la ligne.');
+    if (p.length > 1) erreur('Écris une seule fois le signe = sur la ligne.');
     const G = l.slice(0, p[0]), D = l.slice(p[0] + 1);
     if (!G.length) erreur('Il manque le membre de gauche, avant le signe =.');
     if (!D.length) erreur('Il manque le membre de droite, après le signe =.');
@@ -254,8 +254,8 @@
   /* Développements faux (erreurs classiques d'élève). f = { nom, i } : seul le i-ième
      développement possible de la ligne est faussé (tous si i est absent) ; f.k compte les développements. */
   const FAUTIFS = {
-    devPremier: 'Tu n’as multiplié que le premier terme de la parenthèse. Pour développer, multiplie chaque terme de la parenthèse par le facteur devant : k(a + b) = ka + kb.',
-    devSigne: 'Un signe − devant une parenthèse change le signe de tous les termes de la parenthèse, pas seulement du premier : −(a − b) = −a + b.',
+    devPremier: 'Tu n’as multiplié que le premier terme de la parenthèse. Pour développer, multiplie chaque terme de la parenthèse par le facteur devant : k(a + b) = ka + kb.',
+    devSigne: 'Un signe − devant une parenthèse change le signe de tous les termes de la parenthèse, pas seulement du premier : −(a − b) = −a + b.',
     devAbs: 'Attention aux signes en développant : chaque terme de la parenthèse est multiplié par le facteur avec son signe (règle des signes).'
   };
   const cible = f => { f.k = (f.k || 0) + 1; return f.i == null || f.i === f.k - 1; };

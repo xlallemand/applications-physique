@@ -17,7 +17,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 2 · COURS 2 / 2</span>
+    <span class="er-badge">MODULE 2 · COURS 2 / 2</span>
     <h2 class="er-titre">Changement d'état et pression</h2>
     <p class="er-contexte">Chauffer à pression constante, c'est suivre une <b>flèche horizontale</b> sur le diagramme d'état : ses croisements avec les courbes donnent les <b>températures de changement d'état</b>, qui dépendent de la <b>pression</b>.</p>
   </div>
@@ -78,14 +78,14 @@ function etape2(c) {
   const Teb = P => tVap(COURBES.eau, P), r22 = COURBES.r22;
   c.aToi(carte, [
     { titre: 'En altitude', enonce: `${figPT('eau', {})}<p>En haute montagne, la pression de l'air est d'environ 0,5 bar.</p>`,
-      parties: [{ type: 'nombre', q: 'Lis la température d\'ébullition de l\'eau à 0,5 bar (au degré près).', label: 'T =', valeur: Teb(.5), unite: '°C', signe: false, tol: 3, affiche: '81',
+      parties: [{ type: 'nombre', q: 'Lis la température d\'ébullition de l\'eau à 0,5 bar (au degré près).', label: 'T =', valeur: Teb(.5), unite: '°C', signe: false, tol: 3, affiche: '81',
         diag: v => (v >= 98 ? 'À 0,5 bar, la pression est plus faible qu\'à 1 bar : l\'eau bout en dessous de 100 °C.' : 'Pars de 0,5 bar sur l\'axe vertical, rejoins la courbe, puis descends lire la température.'),
         solution: '<p>À 0,5 bar, l\'eau bout vers <b>81 °C</b> : en montagne, les pâtes cuisent moins bien.</p>' }] },
-    { titre: 'Le fluide R22', enonce: `${figPT('r22', {})}<p>Le R22 est un fluide de climatisation. Sa pression est une <b>pression relative</b> : la pression par rapport à la pression atmosphérique (0 bar relatif = pression atmosphérique).</p>`,
-      parties: [{ type: 'nombre', q: 'Lis la pression relative de vaporisation du R22 à 0 °C (une décimale).', label: 'P =', valeur: r22.f(0), unite: 'bar', signe: false, tol: .3, dec: 1,
+    { titre: 'Le fluide R22', enonce: `${figPT('r22', {})}<p>Le R22 est un fluide de climatisation. Sa pression est une <b>pression relative</b> : la pression par rapport à la pression atmosphérique (0 bar relatif = pression atmosphérique).</p>`,
+      parties: [{ type: 'nombre', q: 'Lis la pression relative de vaporisation du R22 à 0 °C (une décimale).', label: 'P =', valeur: r22.f(0), unite: 'bar', signe: false, tol: .3, dec: 1,
         diag: v => (v < .5 ? 'Pars de 0 °C sur l\'axe horizontal, monte jusqu\'à la courbe, puis lis la pression à gauche.' : 'Repère bien les graduations : un petit carreau vaut 1 bar.'),
-        solution: '<p>À 0 °C : P ≈ <b>3,5 bar</b> (pression relative).</p>' },
-      { type: 'nombre', q: 'À quelle température le R22 se vaporise-t-il sous une pression relative de 2 bar ?', label: 'T =', valeur: tVap(r22, 2), unite: '°C', tol: 2.5, affiche: '−11',
+        solution: '<p>À 0 °C : P ≈ <b>3,5 bar</b> (pression relative).</p>' },
+      { type: 'nombre', q: 'À quelle température le R22 se vaporise-t-il sous une pression relative de 2 bar ?', label: 'T =', valeur: tVap(r22, 2), unite: '°C', tol: 2.5, affiche: '−11',
         diag: v => (v > 0 ? 'Sous 2 bar, la température de vaporisation est négative : la courbe passe 2 bar à gauche de 0 °C.' : 'Pars de 2 bar sur l\'axe vertical, rejoins la courbe, puis descends lire la température.'),
         solution: '<p>Sous 2 bar (relatifs), le R22 se vaporise vers <b>−11 °C</b> ; plus la pression est grande, plus cette température est grande.</p>' }] },
   ]);

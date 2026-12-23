@@ -318,7 +318,7 @@
       svg, taille: T, largeur: W, hauteur: H, calques,
       calque: n => calques[n],
       vider(n) { const g = cal(n); while (g.firstChild) g.removeChild(g.firstChild); },
-      echelle() { const w = svg.getBoundingClientRect().width; return w > 0 ? w / W : 1; },
+      echelle() { const w = svg.getBoundingClientRect().width; return w > 0 ? w / (svg.viewBox.baseVal.width || W) : 1; },
       u(px) { return px / S.echelle(); },
       point(evt) {
         const m = svg.getScreenCTM();

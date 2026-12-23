@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "ondes-sonores",
  "titre": "Audit : ondes sonores",
  "date": "23/12/2026, branche TSpe",
- "resume": "<p>Très bonne application : tous les mauvais choix des exercices sont expliqués, l'audiogramme se manipule et le simulateur fait entendre le timbre. Aucune erreur de physique trouvée. Le schéma animé du cours 1 est trop petit sur téléphone.</p><p><b>8 propositions</b> (SN-01 à SN-08). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>8 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>L'animation du son et la figure de la distance sont lisibles sur téléphone ; le cours parle de la protection de l'audition, des infrasons et des ultrasons.</p>",
  "verifie": [
   "Lecture du texte affiché par les 6 pages de cours, la simulation, les 4 séries, les 8 exercices et les 4 fiches, réponses et corrections comprises.",
   "Séries tirées 60 fois (600 questions par série) : aucune réponse juste refusée.",
@@ -22,9 +22,12 @@ window.AUDIT = {
    "prop": "Dessin plus court en version étroite (deux longueurs d'onde au lieu de trois), textes à 11 px au minimum.",
    "ou": "son.js, module_1_cours.html, fiche_1.html",
    "page": "modules/module_1_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": ""
+   "commit": "ebe8804",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Sous 480 px, dessin plus court : deux longueurs d'onde, textes d'environ 12 px."
   },
   {
    "id": "SN-02",
@@ -36,9 +39,12 @@ window.AUDIT = {
    "prop": "Garder les questions déjà faites dans le navigateur et proposer « Reprendre à la question n », comme dans « Mouvement dans un champ uniforme ».",
    "ou": "modules/module_5.html, moteur de questions",
    "page": "modules/module_5.html",
-   "commit": "",
+   "commit": "d151409",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Exercice repris à la question où il avait été laissé."
   },
   {
    "id": "SN-03",
@@ -50,9 +56,12 @@ window.AUDIT = {
    "prop": "Deux lignes et une petite échelle de niveaux dans le module 3 : 60 dB conversation, 80 dB risque si l'exposition dure la journée, 100 dB concert, 120 dB douleur. Rappeler que + 3 dB double l'intensité, donc divise par deux la durée d'écoute sans risque.",
    "ou": "module_3a_cours.html, fiche_3.html",
    "page": "modules/module_3a_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": ""
+   "commit": "652d232",
+   "avant": "captures/03.jpg",
+   "apres": "captures/03-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Cours 1 du module 3 et fiche 3 : deux phrases et une échelle à quatre niveaux (60, 80, 100, 120 dB)."
   },
   {
    "id": "SN-04",
@@ -64,9 +73,12 @@ window.AUDIT = {
    "prop": "Une phrase dans le cours sur l'audiogramme et dans la fiche 4 : « l'oreille entend de 20 Hz à 20 kHz ; en dessous, infrasons ; au-dessus, ultrasons ».",
    "ou": "module_4a_cours.html, fiche_4.html",
    "page": "modules/module_4a_cours.html",
-   "commit": "",
+   "commit": "8c7ff54",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Phrase ajoutée dans le cours sur l'audiogramme et la fiche 4."
   },
   {
    "id": "SN-05",
@@ -78,9 +90,12 @@ window.AUDIT = {
    "prop": "Décaler le mot vers le bas et vers la droite, sous la courbe.",
    "ou": "son.js",
    "page": "modules/module_4a_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": ""
+   "commit": "3204d1f acebcb0",
+   "avant": "captures/05.jpg",
+   "apres": "captures/05-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Le mot est à droite de l'axe, sous la courbe."
   },
   {
    "id": "SN-06",
@@ -92,9 +107,12 @@ window.AUDIT = {
    "prop": "Textes à 11 px au minimum.",
    "ou": "son.js, module_3a_cours.html, fiche_3.html",
    "page": "modules/module_3a_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": ""
+   "commit": "65c9ac2",
+   "avant": "captures/06.jpg",
+   "apres": "captures/06-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Version étroite de la figure, textes de 15 px."
   },
   {
    "id": "SN-07",
@@ -106,9 +124,12 @@ window.AUDIT = {
    "prop": "Afficher la valeur telle que dans la correction.",
    "ou": "os.js",
    "page": "modules/module_4b_cours.html",
-   "commit": "",
+   "commit": "f1dc636",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "25 dB, 42 dB et n = 5 s'affichent sans zéros inutiles."
   },
   {
    "id": "SN-08",
@@ -120,9 +141,13 @@ window.AUDIT = {
    "prop": "Correction automatique avec l'outil du dépôt, puis nouveau contrôle des pages affichées.",
    "ou": "son.js, exercices.js, pages des modules",
    "page": "index.html",
-   "commit": "",
+   "commit": "d574f50",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Espaces insécables corrigées, pages affichées recontrôlées."
   }
- ]
+ ],
+ "phase": "resultat"
 };

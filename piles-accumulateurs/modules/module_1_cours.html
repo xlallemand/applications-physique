@@ -92,20 +92,20 @@ function etape3(c_) {
   const carte = c_.carte('3. Tension à vide et capacité');
   c_.ajouter(carte, `<div class="cours-bloc">
       <div class="cle"><p><b class="cle-titre">Force électromotrice.</b> La f.é.m. d'une pile est sa <b>tension nominale</b>, c'est-à-dire sa <b>tension à vide</b> : la tension entre ses bornes quand rien n'est branché.</p></div>
-      <div class="cle"><p><b class="cle-titre">Capacité.</b> La capacité Q est la <b>quantité d'électricité</b> que peut fournir la pile. Elle s'exprime en ampères-heures (<b>Ah</b>) ou en milliampères-heures (<b>mAh</b>) : 1 Ah = 1 000 mAh.</p></div>
+      <div class="cle"><p><b class="cle-titre">Capacité.</b> La capacité Q est la <b>quantité d'électricité</b> que peut fournir la pile. Elle s'exprime en ampères-heures (<b>Ah</b>) ou en milliampères-heures (<b>mAh</b>) : 1 Ah = 1 000 mAh.</p></div>
     </div>
     ${exemple(`${batterie({ lignes: ['Li-ion', '3,7 V · 2 600 mAh'], aria: 'Accumulateur Li-ion marqué 3,7 V et 2 600 mAh' })}
-      <p>Tension à vide : U = 3,7 V ; capacité : Q = 2 600 mAh = 2,6 Ah.</p>`)}`);
+      <p>Tension à vide : U = 3,7 V ; capacité : Q = 2 600 mAh = 2,6 Ah.</p>`)}`);
   const [U, Q] = hasard([[1.5, 2400], [1.2, 2000], [3.6, 3400], [7.4, 900], [1.55, 105]]);
   const Qa = hasard([800, 1500, 2600, 4500]);
   c_.aToi(carte, [
     { titre: 'Lire une étiquette', enonce: batterie({ lignes: [`${fmt(U)} V · ${fmt(Q)} mAh`], aria: `Pile marquée ${fmt(U)} V et ${fmt(Q)} mAh` }),
-      parties: [{ type: 'champs', q: 'Quelles sont la tension à vide et la capacité ?', champs: [{ label: 'U =', valeur: U, unite: 'V', signe: false }, { label: 'Q =', valeur: Q, unite: 'mAh', signe: false }],
+      parties: [{ type: 'champs', q: 'Quelles sont la tension à vide et la capacité ?', champs: [{ label: 'U =', valeur: U, unite: 'V', signe: false }, { label: 'Q =', valeur: Q, unite: 'mAh', signe: false }],
         diag: vs => proche(vs[0], Q) ? 'Tu as inversé : la tension est en V, la capacité en mAh.' : 'La tension est en volts (V), la capacité en milliampères-heures (mAh).',
-        solution: `<p>U = ${fmt(U)} V (tension à vide) ; Q = ${fmt(Q)} mAh (capacité).</p>` }] },
+        solution: `<p>U = ${fmt(U)} V (tension à vide) ; Q = ${fmt(Q)} mAh (capacité).</p>` }] },
     { titre: 'Convertir une capacité', enonce: `<p>Une batterie a une capacité de ${fmt(Qa)} mAh.</p>`,
-      parties: [{ type: 'nombre', q: 'Convertis-la en ampères-heures.', label: 'Q =', valeur: Qa / 1000, unite: 'Ah', signe: false,
-        diag: v => proche(v, Qa * 1000) ? 'On divise par 1 000 : 1 Ah = 1 000 mAh.' : '1 Ah = 1 000 mAh.', solution: `<p class="crs-calc">Q = ${fmt(Qa)} mAh = ${fmt(Qa)} / 1 000 = ${c(fmt(Qa / 1000) + ' Ah')}</p>` }] },
+      parties: [{ type: 'nombre', q: 'Convertis-la en ampères-heures.', label: 'Q =', valeur: Qa / 1000, unite: 'Ah', signe: false,
+        diag: v => proche(v, Qa * 1000) ? 'On divise par 1 000 : 1 Ah = 1 000 mAh.' : '1 Ah = 1 000 mAh.', solution: `<p class="crs-calc">Q = ${fmt(Qa)} mAh = ${fmt(Qa)} / 1 000 = ${c(fmt(Qa / 1000) + ' Ah')}</p>` }] },
     { titre: 'Tension à vide', parties: [{ type: 'choix', q: 'La tension à vide d\'une pile se mesure :', melanger: false,
       options: [{ id: 'ok', label: 'avec un voltmètre, quand rien n\'est branché sur la pile' }, { id: 'a', label: 'quand la pile alimente un moteur' }, { id: 'b', label: 'avec un ampèremètre' }], bonne: 'ok',
       indices: { a: '« À vide » : rien n\'est branché sur la pile.', b: 'Une tension se mesure avec un voltmètre.' }, solution: '<p>« À vide » signifie que la pile ne débite pas : rien n\'est branché.</p>' }] },
@@ -124,7 +124,7 @@ function etape4(c_) {
   const T = TECHNOS.map(t => ({ id: t.nom, label: t.nom }));
   c_.aToi(carte, [
     QCM('La batterie d\'une voiture thermique', 'Quelle technologie équipe la batterie d\'une voiture thermique ?', T, 'Plomb-acide',
-      { 'Li-ion': 'Le Li-ion équipe les téléphones et les voitures électriques.', 'Ni-MH': 'Le Ni-MH équipe les voitures hybrides.', 'Ni-Cd': 'Le Ni-Cd est réservé à des usages industriels.' }, '<p>L\'accumulateur au <b>plomb</b> est le plus répandu : batteries des voitures thermiques.</p>'),
+      { 'Li-ion': 'Le Li-ion équipe les téléphones et les voitures électriques.', 'Ni-MH': 'Le Ni-MH équipe des voitures hybrides.', 'Ni-Cd': 'Le Ni-Cd est réservé à des usages industriels.' }, '<p>L\'accumulateur au <b>plomb</b> est le plus répandu : batteries des voitures thermiques.</p>'),
     QCM('La plus grande f.é.m.', 'Quel élément a la plus grande force électromotrice ?', T, 'Li-ion', null, '<p>Li-ion : 3,6 V par élément (contre 2,1 V pour le plomb et 1,2 V pour les Ni-Cd et Ni-MH).</p>'),
     QCM('Le plus de cycles', 'Quel accumulateur supporte le plus de cycles de charge ?', T, 'Ni-Cd', null, '<p>Ni-Cd : 2 000 cycles ; il est très fiable et a une longue durée de vie.</p>'),
   ]);
@@ -136,7 +136,7 @@ function aRetenir(c_) {
   const carte = c_.carte('À retenir');
   c_.ajouter(carte, `<div class="cle">${chaine(['espèces chimiques', { fl: 'énergie chimique' }, 'pile', { fl: 'énergie électrique' }, 'appareil'])}</div>
     <div class="cle"><p>Une <b>pile</b> n'est pas réversible ; un <b>accumulateur</b> est réversible (on peut le recharger).</p></div>
-    <div class="cle"><p><b>f.é.m.</b> = tension nominale = <b>tension à vide</b> (rien de branché). <b>Capacité</b> Q : quantité d'électricité que peut fournir la pile, en Ah ou mAh (1 Ah = 1 000 mAh).</p></div>
+    <div class="cle"><p><b>f.é.m.</b> = tension nominale = <b>tension à vide</b> (rien de branché). <b>Capacité</b> Q : quantité d'électricité que peut fournir la pile, en Ah ou mAh (1 Ah = 1 000 mAh).</p></div>
     <div class="cle"><p>Technologies : plomb-acide (voitures), Ni-Cd (fiable, polluant), Ni-MH (portables, hybrides), Li-ion (électronique, voitures électriques).</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1_questions.html">Questions sur les piles et accumulateurs →</a>
       <a class="btn-secondary" style="text-decoration:none" href="module_2_cours.html">Module 2 : capacité et énergie</a>

@@ -97,7 +97,7 @@
         return;
       }
       const e = ATOME.element(z), p = CP.position(z);
-      $('fiche').innerHTML = `<span class="cp-fiche-sym">${e.sym}</span><span class="cp-fiche-t"><b>${CP.nom(z)}</b><span>Z = ${z} · ligne ${p.ligne} · colonne ${p.col}</span></span>`;
+      $('fiche').innerHTML = `<span class="cp-fiche-sym">${e.sym}</span><span class="cp-fiche-t"><b>${CP.nom(z)}</b><span>Z = ${z} · ligne ${p.ligne} · colonne ${p.col}</span></span>`;
       majPosition(z);
       majIon(z, anime);
       majLiaisons(z);
@@ -109,13 +109,13 @@
       const zone = $('position');
       let conf;
       if (z <= 18) conf = `<p class="cp-config">${ATOME.configHTML(z, { entourer: true })}</p><div class="cp-cases" data-a="cases"></div>`;
-      else conf = `<p class="cp-rub-p cp-k">Z = ${z} : configuration non étudiée (au-delà de Z = 18). Tout se lit sur le tableau.</p>`;
+      else conf = `<p class="cp-rub-p cp-k">Z = ${z} : configuration non étudiée (au-delà de Z = 18). Tout se lit sur le tableau.</p>`;
       let col;
-      if (z === 2) col = `<b>Colonne 18</b>, mais He n'a que <b>2 électrons de valence</b> (1s<sup>2</sup>, couche n = 1 pleine) : c'est l'exception.`;
+      if (z === 2) col = `<b>Colonne 18</b>, mais He n'a que <b>2 électrons de valence</b> (1s<sup>2</sup>, couche n = 1 pleine) : c'est l'exception.`;
       else if (p.col <= 2) col = `<b>Colonne ${p.col}</b> → <b>${pl(v, 'électron')} de valence</b>.`;
-      else col = `<b>Colonne ${p.col}</b> → ${p.col} ${MOINS} 10 = <b>${v} électrons de valence</b> ${BULLE.info('Entre les colonnes 2 et 13, le tableau saute 10 colonnes cachées (elles commencent à la ligne 4, après le calcium). Les colonnes 13 à 18 sont les 3<sup>e</sup> à 8<sup>e</sup> cases de la ligne.', 'Pourquoi retirer 10')}`;
+      else col = `<b>Colonne ${p.col}</b> → ${p.col} ${MOINS} 10 = <b>${v} électrons de valence</b> ${BULLE.info('Entre les colonnes 2 et 13, le tableau saute 10 colonnes cachées (elles commencent à la ligne 4, après le calcium). Les colonnes 13 à 18 sont les 3<sup>e</sup> à 8<sup>e</sup> cases de la ligne.', 'Pourquoi retirer 10')}`;
       zone.innerHTML = `${conf}
-        <p class="cp-rub-p"><b>Ligne ${p.ligne}</b> → la couche externe est <b>n = ${p.ligne}</b>.</p>
+        <p class="cp-rub-p"><b>Ligne ${p.ligne}</b> → la couche externe est <b>n = ${p.ligne}</b>.</p>
         <p class="cp-rub-p">${col}</p>`;
       if (z <= 18) {
         // configuration en cases, couche externe entourée (outil ATOME)
@@ -166,7 +166,7 @@
         <div class="cp-liai-t">
           <p class="cp-rub-p">${pl(l.valence, 'électron')} de valence.</p>
           <p class="cp-rub-p">Électrons à gagner pour avoir la configuration d'un gaz noble (${gaz.sym}, règle ${l.regle === 'duet' ? 'du duet' : 'de l\'octet'}) : <b>${l.gagner}</b> → <b>${pl(l.liaisons, 'liaison')}</b>.</p>
-          <p class="cp-rub-p">${reste ? `Il reste ${l.valence} ${MOINS} ${l.gagner} = ${pl(reste, 'électron')} de valence → <b>${CP.doublets(l.doublets)}</b>.` : 'Il ne reste aucun électron de valence : <b>aucun doublet non liant</b>.'}</p>
+          <p class="cp-rub-p">${reste ? `Il reste ${l.valence} ${MOINS} ${l.gagner} = ${pl(reste, 'électron')} de valence → <b>${CP.doublets(l.doublets)}</b>.` : 'Il ne reste aucun électron de valence : <b>aucun doublet non liant</b>.'}</p>
         </div></div>
         <p class="cp-rub-p cp-petit">Dans une liaison covalente, chacun des deux atomes gagne un électron.</p>
         ${CP.revois(['lewis'])}`;
@@ -191,10 +191,10 @@
     defis = CP.defis($('defis'), [
       { t: 'Touche les éléments de la <b>ligne 2</b> dans l\'ordre, de Li à Ne. Que devient Z d\'une case à la suivante ?',
         ok: () => egal(fin(8), [3, 4, 5, 6, 7, 8, 9, 10]), preparer: preparer(null, 'position', 'Touche Li, puis chaque case de la ligne 2 jusqu\'à Ne.'),
-        bravo: 'Dans une ligne, les éléments sont rangés par Z croissant : une case vers la droite = <b>1 proton et 1 électron en plus</b>.' },
+        bravo: 'Dans une ligne, les éléments sont rangés par Z croissant : une case vers la droite = <b>1 proton et 1 électron en plus</b>.' },
       { t: 'Touche <b>Na</b> puis <b>Cl</b>. Qu\'ont-ils en commun ?',
         ok: () => egal(fin(2), [11, 17]), preparer: preparer(null, 'position', 'Touche Na, puis Cl.'),
-        bravo: 'Na et Cl sont dans la même ligne (ligne 3) : <b>même couche externe, n = 3</b> (3s<sup>1</sup> et 3s<sup>2</sup> 3p<sup>5</sup>).' },
+        bravo: 'Na et Cl sont dans la même ligne (ligne 3) : <b>même couche externe, n = 3</b> (3s<sup>1</sup> et 3s<sup>2</sup> 3p<sup>5</sup>).' },
       { t: 'Touche <b>Li</b>, <b>Na</b> et <b>K</b>. Qu\'ont-ils en commun ?',
         ok: () => [3, 11, 19].every(z => st.touches.indexOf(z) >= 0), preparer: preparer(null, 'position', 'Touche Li, Na et K, dans l\'ordre que tu veux.'),
         bravo: 'Li, Na et K sont dans la même colonne (colonne 1) : <b>1 électron de valence</b>, donc des propriétés chimiques communes : c\'est une <b>famille</b> (les alcalins).' },

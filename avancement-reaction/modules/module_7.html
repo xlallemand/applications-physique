@@ -51,7 +51,7 @@ const guide = (q, mode, frise) => AV.partieExercice(Object.assign({}, q, { unite
 function partieXmax(q) {
   const K = AV.calculer(q), P = v => AV.fmt(v, 'puissance');
   return AV.partieValeurs({ mode: 'puissance', q: `Quelle est la valeur de ${xm} ?`,
-    champs: [{ lab: `${xm} =`, valeur: K.xmax, unite: 'mol', aria: 'x max' }],
+    champs: [{ lab: `${xm} =`, valeur: K.xmax, unite: 'mol', aria: 'x max' }],
     diag: vs => {
       const v = vs[0];
       if (AV.egal(v, Math.max(...K.xm))) return 'C\'est la plus grande des deux valeurs. La réaction s\'arrête au premier réactif épuisé : on garde la plus petite.';
@@ -60,7 +60,7 @@ function partieXmax(q) {
       if (puiss10(v / K.xmax)) return 'Le nombre devant est juste, mais pas la puissance de 10.';
       return 'Calcule n<sub>initial</sub> ÷ nombre stœchiométrique pour chaque réactif et garde la plus petite valeur.';
     },
-    solution: `${AV.calculsRapports(q, 'puissance')}<p>On garde la plus petite valeur : <b>${xm} = ${P(K.xmax)} mol</b>.</p>` });
+    solution: `${AV.calculsRapports(q, 'puissance')}<p>On garde la plus petite valeur : <b>${xm} = ${P(K.xmax)} mol</b>.</p>` });
 }
 
 /* ---------- 1. Réactif limitant et x_max sans tableau ---------- */
@@ -68,7 +68,7 @@ function etape1(c) {
   const carte = c.carte('1. Réactif limitant et x<sub>max</sub> sans tableau');
   const q = { r: ['CH4', 'O2'], p: ['CO2', 'H2O'], c: [1, 2, 1, 2], n0: [3, 4, 0, 0] };
   const d = c.ajouter(carte, `<div class="cours-bloc">
-      <p>Chaque fois que l'avancement x augmente de 1 mol, chaque réactif perd « nombre stœchiométrique » mol. Un réactif serait donc épuisé pour x = n<sub>initial</sub> ÷ nombre stœchiométrique.</p>
+      <p>Chaque fois que l'avancement x augmente de 1 mol, chaque réactif perd « nombre stœchiométrique » mol. Un réactif serait donc épuisé pour x = n<sub>initial</sub> ÷ nombre stœchiométrique.</p>
       <div class="cle"><p><b class="cle-titre">Réactif limitant et ${xm} sans tableau</b> : pour chaque réactif, on calcule</p>
         <p class="av-formule-cle">n<sub>initial</sub> ÷ nombre stœchiométrique</p>
         <p>Le réactif qui donne la <b>plus petite</b> valeur est le réactif limitant, et cette valeur est ${xm}.</p></div>
@@ -76,8 +76,8 @@ function etape1(c) {
     ${exemple(`${eq(q)}
       <p>On mélange 3 mol de CH<sub>4</sub> et 4 mol de O<sub>2</sub>. Chaque fois que x augmente de 1 mol, 1 mol de CH<sub>4</sub> et 2 mol de O<sub>2</sub> disparaissent.</p>
       <div class="av-hyp" style="margin-top:12px">
-        <div><p class="av-hyp-q">CH<sub>4</sub> serait épuisé pour</p><p class="av-hyp-calc">x = 3 ÷ 1 = <b>3 mol</b></p></div>
-        <div class="gagne"><p class="av-hyp-q">O<sub>2</sub> serait épuisé pour</p><p class="av-hyp-calc">x = 4 ÷ 2 = <b>2 mol</b></p></div>
+        <div><p class="av-hyp-q">CH<sub>4</sub> serait épuisé pour</p><p class="av-hyp-calc">x = 3 ÷ 1 = <b>3 mol</b></p></div>
+        <div class="gagne"><p class="av-hyp-q">O<sub>2</sub> serait épuisé pour</p><p class="av-hyp-calc">x = 4 ÷ 2 = <b>2 mol</b></p></div>
       </div>
       <div class="av-frise" data-x="frise"></div>
       <div class="er-actions" style="justify-content:center" data-x="lancer"><button type="button" class="btn-primary" data-x="go">Faire avancer la réaction ▶</button></div>
@@ -89,15 +89,15 @@ function etape1(c) {
   d.querySelector('[data-x="go"]').onclick = () => {
     d.querySelector('[data-x="lancer"]').remove();
     AV.animerFrise(zf, murs, 'decimal', () => {
-      d.querySelector('[data-x="suite"]').innerHTML = '<div class="av-concl"><p>La réaction s\'arrête au premier mur : <b>x<sub>max</sub> = 2 mol</b>, et le réactif limitant est <b>O<sub>2</sub></b>.</p></div>';
+      d.querySelector('[data-x="suite"]').innerHTML = '<div class="av-concl"><p>La réaction s\'arrête au premier mur : <b>x<sub>max</sub> = 2 mol</b>, et le réactif limitant est <b>O<sub>2</sub></b>.</p></div>';
     });
   };
 
   const a = BANQUE.quantites(hasard(BANQUE.REACTIONS.quatre.filter(x => x.r[0] !== 'CH4')), BANQUE.NIVEAUX.dixieme);
   const b = BANQUE.quantites(hasard(BANQUE.REACTIONS.ions1.filter(x => x.c[1] === 2 && x.r[0] !== 'Pb2+')), BANQUE.NIVEAUX.puissance(hasard([-2, -3])));
   c.aToi(carte, [
-    { titre: a.nom, enonce: `${eq(a)}<p>${melange(a, 'decimal')}</p>`,
-      parties: [AV.partieRapports(a, 'decimal', rapport, 'Calcule n<sub>initial</sub> ÷ nombre stœchiométrique pour chaque réactif.'), AV.partieLimitant(a, 'decimal')] },
+    { titre: a.nom, enonce: `${eq(a)}<p>${melange(a, a.mode)}</p>`,
+      parties: [AV.partieRapports(a, a.mode, rapport, 'Calcule n<sub>initial</sub> ÷ nombre stœchiométrique pour chaque réactif.'), AV.partieLimitant(a, a.mode)] },
     { titre: b.nom, enonce: `${eq(b)}<p>${melange(b, 'puissance')}</p>`,
       parties: [partieXmax(b), AV.partieLimitant(b, 'puissance')] },
   ]);
@@ -110,20 +110,20 @@ function etape2(c) {
   c.ajouter(carte, `<div class="cours-bloc">
       <p>Une fois ${xm} connu, on calcule directement les quantités à la fin de la réaction.</p>
       <div class="cle"><p><b class="cle-titre">Quantités à l'état final</b></p>
-        <p class="av-formule-cle">réactif : n<sub>final</sub> = n<sub>initial</sub> − nombre stœchiométrique × ${xm}<br>produit : n<sub>final</sub> = n<sub>initial</sub> + nombre stœchiométrique × ${xm}</p>
+        <p class="av-formule-cle">réactif : n<sub>final</sub> = n<sub>initial</sub> − nombre stœchiométrique × ${xm}<br>produit : n<sub>final</sub> = n<sub>initial</sub> + nombre stœchiométrique × ${xm}</p>
         <p>Le réactif limitant finit à 0 mol.</p></div>
     </div>
     ${exemple(`<p class="av-equation">CH<sub>4</sub> + <span class="av-c">2</span>&nbsp;O<sub>2</sub> → CO<sub>2</sub> + <span class="av-c">2</span>&nbsp;H<sub>2</sub>O</p>
-      <p>3 mol de CH<sub>4</sub> et 4 mol de O<sub>2</sub> : ${xm} = 2 mol (O<sub>2</sub> est le réactif limitant).</p>
-      <p class="crs-calc">n(CH<sub>4</sub>) = 3 − 1 × 2 = <span class="c">1 mol</span><br>n(O<sub>2</sub>) = 4 − 2 × 2 = <span class="c">0 mol</span><br>n(CO<sub>2</sub>) = 0 + 1 × 2 = <span class="c">2 mol</span><br>n(H<sub>2</sub>O) = 0 + 2 × 2 = <span class="c">4 mol</span></p>`)}`);
+      <p>3 mol de CH<sub>4</sub> et 4 mol de O<sub>2</sub> : ${xm} = 2 mol (O<sub>2</sub> est le réactif limitant).</p>
+      <p class="crs-calc">n(CH<sub>4</sub>) = 3 − 1 × 2 = <span class="c">1 mol</span><br>n(O<sub>2</sub>) = 4 − 2 × 2 = <span class="c">0 mol</span><br>n(CO<sub>2</sub>) = 0 + 1 × 2 = <span class="c">2 mol</span><br>n(H<sub>2</sub>O) = 0 + 2 × 2 = <span class="c">4 mol</span></p>`)}`);
 
   const a = BANQUE.quantites(hasard(BANQUE.REACTIONS.quatre.filter(x => x.r[0] !== 'CH4')), BANQUE.NIVEAUX.dixieme);
   const b = BANQUE.quantites(hasard(BANQUE.REACTIONS.ions2.filter(x => x.p.length === 1)), BANQUE.NIVEAUX.puissance(hasard([-2, -3])));
   const Ka = AV.calculer(a), Kb = AV.calculer(b);
-  const donne = (q, K, mode) => `${melange(q, mode)} Le réactif limitant est ${fH(q.r[K.L])} et ${xm} = ${AV.fmt(K.xmax, mode)} mol.`;
+  const donne = (q, K, mode) => `${melange(q, mode)} Le réactif limitant est ${fH(q.r[K.L])} et ${xm} = ${AV.fmt(K.xmax, mode)} mol.`;
   c.aToi(carte, [
-    { titre: a.nom, enonce: `${eq(a)}<p>${donne(a, Ka, 'decimal')}</p>`,
-      parties: [AV.partieFinal(a, 'decimal', 'Calcule les quantités à l\'état final.')] },
+    { titre: a.nom, enonce: `${eq(a)}<p>${donne(a, Ka, a.mode)}</p>`,
+      parties: [AV.partieFinal(a, a.mode, 'Calcule les quantités à l\'état final.')] },
     { titre: b.nom, enonce: `${eq(b)}<p>${donne(b, Kb, 'puissance')}</p>`,
       parties: [AV.partieFinal(b, 'puissance', 'Calcule les quantités à l\'état final.')] },
   ]);
@@ -141,9 +141,9 @@ function etape3(c) {
         <p><b class="cle-titre">3.</b> État final : réactif n<sub>initial</sub> − nombre stœchiométrique × ${xm} ; produit n<sub>initial</sub> + nombre stœchiométrique × ${xm}.</p></div>
     </div>
     ${exemple(`${eq(q)}<p>On mélange 2,0 × 10<sup>−3</sup> mol d'ions Cu<sup>2+</sup> et 5,0 × 10<sup>−3</sup> mol d'ions HO<sup>−</sup>.</p>
-      <p class="crs-calc">Cu<sup>2+</sup> : 2,0 × 10<sup>−3</sup> ÷ 1 = 2,0 × 10<sup>−3</sup> mol<br>HO<sup>−</sup> : 5,0 × 10<sup>−3</sup> ÷ 2 = 2,5 × 10<sup>−3</sup> mol</p>
-      <p>La plus petite valeur : <b>${xm} = 2,0 × 10<sup>−3</sup> mol</b>, Cu<sup>2+</sup> est le réactif limitant.</p>
-      <p class="crs-calc">Cu<sup>2+</sup> : 2,0 × 10<sup>−3</sup> − 2,0 × 10<sup>−3</sup> = <span class="c">0 mol</span><br>HO<sup>−</sup> : 5,0 × 10<sup>−3</sup> − 2 × 2,0 × 10<sup>−3</sup> = <span class="c">1,0 × 10<sup>−3</sup> mol</span><br>Cu(OH)<sub>2</sub> : 0 + 2,0 × 10<sup>−3</sup> = <span class="c">2,0 × 10<sup>−3</sup> mol</span></p>`)}`);
+      <p class="crs-calc">Cu<sup>2+</sup> : 2,0 × 10<sup>−3</sup> ÷ 1 = 2,0 × 10<sup>−3</sup> mol<br>HO<sup>−</sup> : 5,0 × 10<sup>−3</sup> ÷ 2 = 2,5 × 10<sup>−3</sup> mol</p>
+      <p>La plus petite valeur : <b>${xm} = 2,0 × 10<sup>−3</sup> mol</b>, Cu<sup>2+</sup> est le réactif limitant.</p>
+      <p class="crs-calc">Cu<sup>2+</sup> : 2,0 × 10<sup>−3</sup> − 2,0 × 10<sup>−3</sup> = <span class="c">0 mol</span><br>HO<sup>−</sup> : 5,0 × 10<sup>−3</sup> − 2 × 2,0 × 10<sup>−3</sup> = <span class="c">1,0 × 10<sup>−3</sup> mol</span><br>Cu(OH)<sub>2</sub> : 0 + 2,0 × 10<sup>−3</sup> = <span class="c">2,0 × 10<sup>−3</sup> mol</span></p>`)}`);
 
   const eau = { r: ['H2', 'O2'], p: ['H2O'], c: [2, 1, 2], n0: [0.8, 0.5, 0] };
   const pb = { r: ['Pb2+', 'I-'], p: ['PbI2'], c: [1, 2, 1], n0: [6.0e-3, 1.0e-2, 0] };
@@ -163,7 +163,7 @@ function aRetenir(c) {
       <p class="av-formule-cle">n<sub>initial</sub> ÷ nombre stœchiométrique</p>
       <p>Le réactif qui donne la <b>plus petite</b> valeur est le réactif limitant, et cette valeur est ${xm}.</p></div>
     <div class="cle"><p><b class="cle-titre">Quantités à l'état final</b></p>
-      <p class="av-formule-cle">réactif : n<sub>final</sub> = n<sub>initial</sub> − nombre stœchiométrique × ${xm}<br>produit : n<sub>final</sub> = n<sub>initial</sub> + nombre stœchiométrique × ${xm}</p></div>
+      <p class="av-formule-cle">réactif : n<sub>final</sub> = n<sub>initial</sub> − nombre stœchiométrique × ${xm}<br>produit : n<sub>final</sub> = n<sub>initial</sub> + nombre stœchiométrique × ${xm}</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_7_entrainement.html">S'entraîner sans tableau →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_7.html">Fiche récapitulative</a></div>`);
   return carte;

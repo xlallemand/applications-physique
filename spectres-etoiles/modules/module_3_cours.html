@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : cours, composition d'une étoile — Spectres et étoiles</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="sp.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="sp.js"></script>
+<script src="exo.js"></script>
+<script src="banque.js"></script>
+<script src="lecon.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page sp-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 3 · COURS</span>
+    <h2 class="er-titre">Composition d'une étoile</h2>
+    <p class="er-contexte">Le spectre d'une étoile montre un <b>fond coloré</b> et des <b>raies noires</b>. Les raies noires permettent de savoir quels éléments chimiques l'étoile contient, sans jamais y aller.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours par étapes (assets/cours.js) : notion → exemple → « À toi ».
+   1. Origine du fond coloré et des raies noires ;
+   2. reconnaître les éléments présents ;
+   3. l'élément le plus abondant.
+   Étoile de l'exemple : hydrogène et sodium (lecon.js).
+   ============================================================ */
+const { exemple } = COURS;
+const Q = BANQUE.Q, S = BANQUE.S, E = SP.ELEMENTS;
+// étoile fictive : [[élément, abondance]]
+const etoile = (T, liste) => S.etoile(T, liste.map(([id, ab]) => ({ raies: E[id].raies, ab })));
+const refs = ids => ids.map(id => ({ id, nom: E[id].nom, raies: E[id].raies }));
+
+/* ---------- 1. Le fond coloré et les raies noires ---------- */
+function etape1(c) {
+  const carte = c.carte('1. D\'où viennent le fond coloré et les raies noires ?');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <div data-lec="trajet"></div>
+      <div class="cle"><p><b class="cle-titre">Le fond coloré.</b> Les <b>régions internes</b>, très chaudes, émettent un spectre <b>continu</b>. Il renseigne sur la <b>température</b>.</p>
+        <p><b class="cle-titre">Les raies noires.</b> Cette lumière traverse les <b>couches superficielles</b>, plus froides. Leurs éléments chimiques <b>absorbent</b> certaines radiations. Ces raies renseignent sur la <b>composition</b>.</p></div>
+    </div>
+    ${exemple('<div data-lec="etoile"></div><p>Des raies noires et fines sur un fond coloré : le spectre d\'une étoile est un spectre d\'<b>absorption de raies</b>.</p>')}`);
+  LEC.figures(carte);
+  c.aToi(carte, [
+    { titre: 'Le fond coloré', parties: [{ type: 'choix', q: 'D\'où provient le fond coloré continu du spectre d\'une étoile ?', colonne: true,
+      options: [{ id: 'int', label: 'Des régions internes de l\'étoile, très chaudes' }, { id: 'sup', label: 'Des éléments chimiques des couches superficielles' }, { id: 'terre', label: 'De l\'atmosphère de la Terre' }], bonne: 'int',
+      indices: { sup: 'Les éléments des couches superficielles absorbent de la lumière : ils donnent les raies noires.', terre: 'La lumière est émise par l\'étoile, pas par la Terre.' },
+      solution: '<p>Les régions internes, très chaudes, se comportent comme un corps chauffé : elles émettent un spectre continu.</p>' }] },
+    { titre: 'Les raies noires', parties: [{ type: 'choix', q: 'Pourquoi observe-t-on des raies noires ?', colonne: true,
+      options: [{ id: 'abs', label: 'Les éléments des couches superficielles absorbent certaines radiations.' }, { id: 'em', label: 'Les régions internes de l\'étoile émettent des raies noires.' }, { id: 'trou', label: 'Certaines zones de l\'étoile n\'émettent aucune lumière.' }], bonne: 'abs',
+      indices: { em: 'On ne peut pas émettre du noir : une raie noire, c\'est une couleur qui manque.', trou: 'Le spectre mélange la lumière de toute la surface : une zone sombre n\'enlèverait pas une couleur précise.' },
+      solution: '<p>Les éléments des couches superficielles absorbent les radiations qu\'ils sont capables d\'émettre : ces couleurs manquent dans la lumière reçue.</p>' }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Quels éléments sont présents ? ---------- */
+function etape2(c) {
+  const carte = c.carte('2. Quels éléments sont présents ?');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <p>On place le spectre de l'étoile au-dessus des spectres d'émission des éléments, avec la même graduation.</p>
+      <div class="cle"><p><b class="cle-titre">Règle.</b> Un élément est <b>présent</b> si <b>chacune</b> de ses raies d'émission se retrouve, à la même longueur d'onde, en raie noire dans le spectre de l'étoile. S'il en manque une seule, il est absent.</p></div>
+    </div>
+    ${exemple(`<div data-lec="comparaison"></div>
+      <p>Hydrogène : ses quatre raies (410, 434, 486 et 656 nm) se retrouvent en noir, il est <b>présent</b>.</p>
+      <p>Hélium : il n'y a pas de raie noire à 502 nm, il est <b>absent</b>.</p>
+      <p>Sodium : toutes ses raies se retrouvent en noir, il est <b>présent</b>.</p>`)}`);
+  LEC.figures(carte);
+  const tous = 'Coche les éléments présents dans les couches superficielles de cette étoile.';
+  c.aToi(carte, [
+    { titre: 'Avec la règle', parties: [EX.partie(Q.qElements({ presents: ['Mg'], refs: refs(['Ca', 'Mg']), o: etoile(5000, [['Mg', 1]]) }, '', 'Cette étoile ne contient qu\'un seul des deux éléments. Coche celui qui est présent.', null, 'A'))] },
+    { titre: 'En prolongeant les raies', parties: [EX.partie(Q.qElements({ presents: ['H', 'Ca'], refs: refs(['Na', 'H', 'Ca', 'Ba']), o: etoile(5500, [['H', 1], ['Ca', .8]]) }, '', tous, null, 'B'))] },
+  ]);
+  return carte;
+}
+
+/* ---------- 3. L'élément le plus abondant ---------- */
+function etape3(c) {
+  const carte = c.carte('3. Quel élément est le plus abondant ?');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Règle.</b> Plus un élément est <b>abondant</b> dans les couches superficielles, plus ses raies noires sont <b>marquées</b>.</p></div>
+    </div>
+    ${exemple('<div data-lec="etoile"></div><p>Les raies de l\'hydrogène (410, 434, 486 et 656 nm) sont plus noires que celles du sodium (589 nm) : l\'hydrogène est le plus abondant.</p>')}`);
+  LEC.figures(carte);
+  const raies = id => ({ nom: E[id].nom, o: { fond: 'noir', emission: E[id].raies, hauteur: 30, axe: false } });
+  c.aToi(carte, [
+    { titre: 'Deux éléments', parties: [EX.partie({ type: 'choix', consigne: 'Cette étoile contient du lithium et du magnésium. Lequel est le plus abondant dans ses couches superficielles ?',
+      spectres: [{ nom: 'Étoile', o: etoile(6000, [['Li', .5], ['Mg', 1]]) }, raies('Li'), raies('Mg')],
+      options: [{ id: 'Li', label: 'Lithium' }, { id: 'Mg', label: 'Magnésium' }], bonne: 'Mg',
+      explication: 'Les raies du magnésium sont les plus noires : c\'est l\'élément le plus abondant.' }, 'Repère les raies de chaque élément, puis compare leur noirceur dans le spectre de l\'étoile.')] },
+  ]);
+  return carte;
+}
+
+/* ---------- À retenir ---------- */
+function aRetenir(c) {
+  const carte = c.carte('À retenir');
+  c.ajouter(carte, `<div class="cle"><p>Le <b>fond coloré</b> vient des régions internes, très chaudes : il renseigne sur la température.</p></div>
+    <div class="cle"><p>Les <b>raies noires</b> viennent des couches superficielles, plus froides : elles renseignent sur la composition.</p></div>
+    <div class="cle"><p>Un élément est présent si <b>toutes</b> ses raies se retrouvent en noir, aux mêmes longueurs d'onde. Plus elles sont noires, plus il est abondant.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3.html">Questions →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+EX.menu('module_3_cours');
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+</script>
+</body>
+</html>

@@ -7,7 +7,7 @@
    INC.partieZ(C)        calculer z          INC.partieConclure(C)   choisir la phrase de conclusion
    INC.partieTrier(L)    associer chaque question de bac à ce qu'il faut faire (INC.PHRASES)
    INC.demoZC(C)         calcul, une étape par ligne
-   INC.figZC(C)          mesure ± 2 u(x) et valeur de référence sur un axe
+   INC.figZC(C)          mesure ± 2 u(x) et valeur de référence sur un axe
    ============================================================ */
 (function () {
   'use strict';
@@ -23,7 +23,7 @@
   }
   const partieTrouver = (C, q) => partieGlisser({ q: q || 'Place chaque valeur de l\'énoncé dans la formule.', bonnes: { a: 'x', b: 'r', c: 'u' }, bouton: 'Valider',
     html: `<p class="sti-formule"><span>z =</span> <span class="sti-fr"><span>| ${laCase('a', 'valeur mesurée')} − ${laCase('b', 'valeur de référence')} |</span><span>${laCase('c', 'incertitude-type')}</span></span></p><p class="er-petit sti-leg">| mesure − référence | en haut, incertitude-type en bas</p>`,
-    chips: [{ id: 'x', h: `${val(C, C.x)} ${C.U}` }, { id: 'r', h: `${val(C, C.r)} ${C.U}` }, { id: 'u', h: `${fmt(C.u)} ${C.U}` }],
+    chips: [{ id: 'x', h: `${val(C, C.x)} ${C.U}` }, { id: 'r', h: `${val(C, C.r)} ${C.U}` }, { id: 'u', h: `${fmt(C.u)} ${C.U}` }],
     verif(v) {
       const f = {};
       if (v.c !== 'u') { f.c = 'En bas, il faut l\'<b>incertitude-type</b> u : la petite valeur, celle de la dispersion.'; return f; }
@@ -31,7 +31,7 @@
       if (v.a === 'r') { f.a = `Le résultat de z serait le même, mais repère bien les rôles : ${C.nr} est la référence.`; f.b = ''; }
       return f;
     },
-    solution: `<p>${C.nx.charAt(0).toUpperCase() + C.nx.slice(1)} : ${val(C, C.x)} ${C.U}</p><p>${C.nr.charAt(0).toUpperCase() + C.nr.slice(1)} (référence) : ${val(C, C.r)} ${C.U}</p><p>Incertitude-type : ${fmt(C.u)} ${C.U}</p>` });
+    solution: `<p>${C.nx.charAt(0).toUpperCase() + C.nx.slice(1)} : ${val(C, C.x)} ${C.U}</p><p>${C.nr.charAt(0).toUpperCase() + C.nr.slice(1)} (référence) : ${val(C, C.r)} ${C.U}</p><p>Incertitude-type : ${fmt(C.u)} ${C.U}</p>` });
   const partieZ = (C, q) => {
     const z = zDe(C), e = Math.abs(C.x - C.r);
     return fq.nombre(q || 'Calcule l\'écart en nombre d\'incertitudes-types.', 'z =', z, '', { signe: false, calc: true, rel: .05, affiche: cs(z, 2),

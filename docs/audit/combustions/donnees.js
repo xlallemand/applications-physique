@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "combustions",
  "titre": "Audit : combustions",
  "date": "23/12/2026, branche TSpe",
- "resume": "<p>Application très réussie : une seule méthode, un schéma repris du cours aux sujets de bac, des calculs simples au début. Un arrondi faux dans le sujet du poêle à bois, et la combustion incomplète (le monoxyde de carbone) est passée sous silence.</p><p><b>8 propositions</b> (CO-01 à CO-08). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>8 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>8 propositions appliquées. 19 pages, les séries 2 à 5 et les 9 exercices rejoués sans erreur.</p>",
  "verifie": [
   "Lecture du texte affiché par les 6 pages de cours, les 4 séries et l'exercice complet, les 9 exercices et les 5 fiches, réponses et corrections comprises.",
   "Séries tirées 60 fois (600 questions par série) : la réponse affichée par la correction est toujours acceptée avec son unité.",
@@ -22,9 +22,12 @@ window.AUDIT = {
    "prop": "« ≈ 4,1 × 10<sup>2</sup> kg », puis « avec n arrondi à 1,5 × 10<sup>3</sup> mol, on trouve 396 kg ≈ 4,0 × 10<sup>2</sup> kg : les deux réponses sont acceptées ».",
    "ou": "modules/exercices.js (sujet B)",
    "page": "modules/module_7.html",
-   "commit": "",
+   "commit": "a59931a",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "407 kg ≈ 4,1 × 10² kg ; 396 kg (n arrondi) donne 4,0 × 10² kg : les deux réponses sont acceptées."
   },
   {
    "id": "CO-02",
@@ -36,9 +39,12 @@ window.AUDIT = {
    "prop": "« Combustion complète : assez de dioxygène, toujours CO<sub>2</sub> et H<sub>2</sub>O. » Une remarque sur la combustion incomplète et l'intoxication au CO, avec une question « à toi ».",
    "ou": "module_2_cours.html (étape 4), fiche_2.html, banque.js",
    "page": "modules/module_2_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": ""
+   "commit": "99eb729",
+   "avant": "captures/02.jpg",
+   "apres": "captures/02-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "« Combustion complète : assez de dioxygène », encadré sur le monoxyde de carbone et la suie, question « Un chauffage mal réglé », fiche 2."
   },
   {
    "id": "CO-03",
@@ -50,9 +56,12 @@ window.AUDIT = {
    "prop": "Garder les questions déjà faites dans le navigateur et proposer « Reprendre à la question n », comme dans « Mouvement dans un champ uniforme ».",
    "ou": "modules/module_7.html, moteur de questions",
    "page": "modules/module_7.html",
-   "commit": "",
+   "commit": "11dd700",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "La page des exercices utilise la liste commune à tes autres applications : « Reprendre à la question n », anciens scores conservés."
   },
   {
    "id": "CO-04",
@@ -64,9 +73,12 @@ window.AUDIT = {
    "prop": "Afficher dans la case la valeur arrondie de la correction, et préciser le nombre de chiffres attendu dans la question.",
    "ou": "modules/exercices.js, modules/co.js",
    "page": "modules/module_7.html",
-   "commit": "",
+   "commit": "4823367",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "La case affiche le résultat arrondi de la correction ; chaque question dont le résultat est arrondi précise le nombre de chiffres significatifs."
   },
   {
    "id": "CO-05",
@@ -78,9 +90,12 @@ window.AUDIT = {
    "prop": "Reconnaître ces trois erreurs : « Tu as oublié le 2 devant C<sub>4</sub>H<sub>10</sub> », « La masse doit être en kg ».",
    "ou": "modules/banque.js",
    "page": "modules/module_4.html",
-   "commit": "",
+   "commit": "36f7393",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Nombre stœchiométrique oublié, rapport inversé, masse en g au lieu de kg, multiplication au lieu de division : un message chacun. L'aide de la série 4 ne donne plus la relation."
   },
   {
    "id": "CO-06",
@@ -92,9 +107,12 @@ window.AUDIT = {
    "prop": "Une phrase dans le cours 4 (« dans l'air, le dioxygène est en excès ») et un exemple traité avec deux quantités données avant l'exercice 15.",
    "ou": "module_4_cours.html, exercices.js",
    "page": "modules/module_4_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": ""
+   "commit": "3558c50 bbd204e",
+   "avant": "captures/06.jpg",
+   "apres": "captures/06-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Cours 4 : « dans l'air, le dioxygène est en excès ». Exemple traité (2 mol de propane, 8 mol de dioxygène) dans l'énoncé de l'exercice 15."
   },
   {
    "id": "CO-07",
@@ -106,9 +124,12 @@ window.AUDIT = {
    "prop": "« Déduis-en la quantité de matière… » ; agrandir la molécule.",
    "ou": "exercices.js, module_1.html",
    "page": "modules/module_7.html",
-   "commit": "",
-   "avant": "",
-   "apres": ""
+   "commit": "518136e",
+   "avant": "captures/07.jpg",
+   "apres": "captures/07-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "« Déduis-en la quantité de matière… » ; molécules agrandies dans le cours 1."
   },
   {
    "id": "CO-08",
@@ -120,9 +141,13 @@ window.AUDIT = {
    "prop": "Correction automatique avec l'outil du dépôt, puis nouveau contrôle des pages affichées.",
    "ou": "co.js, banque.js, pages des modules",
    "page": "index.html",
-   "commit": "",
+   "commit": "1580384",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Espaces insécables corrigées, contrôle sans reste."
   }
- ]
+ ],
+ "phase": "resultat"
 };

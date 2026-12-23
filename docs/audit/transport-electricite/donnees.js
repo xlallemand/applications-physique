@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "transport-electricite",
  "titre": "Audit : transport de l'électricité et risque électrique",
  "date": "23/12/2026, branche TSpe",
- "resume": "<p>Chapitre très complet : le schéma du réseau à remplir et le choix de la formule « à une seule inconnue » sont de vrais points forts. Deux affirmations sont à corriger d'abord : le calibre d'un fusible et « 50 V ».</p><p><b>10 propositions</b> (TE-01 à TE-10). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>10 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>Contrôles : 14 pages sans erreur à 390 et 1280 px, 320 questions tirées dans chacune des 3 séries sans anomalie, typographie. Non testé : glisser le tableau au doigt, Safari sur iPhone. Les exercices 8, 12 et 14 changent : à reporter sur la feuille.</p>",
  "verifie": [
   "Lecture du texte affiché par les 4 cours, la simulation, les 3 séries, les 14 exercices et les 4 fiches, réponses et corrections comprises.",
   "Séries tirées 60 fois (600 à 720 questions par série) : la réponse affichée par la correction est acceptée.",
@@ -21,9 +21,12 @@ window.AUDIT = {
    "prop": "« Oui : I<sub>eff</sub> = 11,3 A est inférieure au calibre 16 A », et transformer « on compare la valeur maximale » en mauvais choix expliqué.",
    "ou": "module_4_exercices.html, exercice 12",
    "page": "modules/module_4_exercices.html",
-   "commit": "",
-   "avant": "",
-   "apres": ""
+   "commit": "c7e1950",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Exercice 12 d : « oui : Ieff = 11,3 A est inférieure au calibre 16 A ». Comparer Imax est devenu un mauvais choix expliqué."
   },
   {
    "id": "TE-02",
@@ -35,9 +38,12 @@ window.AUDIT = {
    "prop": "« pour que la tension soit adaptée aux appareils domestiques », et rappeler dans la correction que 230 V reste mortel.",
    "ou": "module_2_questions.html",
    "page": "modules/module_2_questions.html",
-   "commit": "",
-   "avant": "",
-   "apres": ""
+   "commit": "7fa194e",
+   "avant": "captures/02.jpg",
+   "apres": "captures/02-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "« adaptée aux appareils domestiques » ; la correction rappelle que 230 V reste mortel."
   },
   {
    "id": "TE-03",
@@ -49,9 +55,12 @@ window.AUDIT = {
    "prop": "Garder le calcul (25 mA), mais conclure : « 50 V est la limite haute ; on choisit 25 V ou 12 V quand la peau est mouillée », et l'ajouter à la fiche 3.",
    "ou": "module_4_exercices.html, module_3_cours.html, fiche_3.html",
    "page": "modules/module_4_exercices.html",
-   "commit": "",
-   "avant": "",
-   "apres": ""
+   "commit": "372ec1f",
+   "avant": "captures/03.jpg",
+   "apres": "captures/03-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Exercice 14, cours 3 et fiche 3 : 50 V est la limite haute, 25 V ou 12 V quand la peau est mouillée."
   },
   {
    "id": "TE-04",
@@ -63,9 +72,12 @@ window.AUDIT = {
    "prop": "800 kVA, et « on considère le transformateur parfait : ses pertes, de l'ordre du pour cent, sont négligées ».",
    "ou": "module_2_cours.html, module_4_cours.html, module_4_exercices.html, fiches 2 et 4",
    "page": "modules/module_2_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": ""
+   "commit": "d6e1ac7",
+   "avant": "captures/04.jpg",
+   "apres": "captures/04-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "S en kVA (exercice 8, cours 2, fiche 2, série 2) et transformateur « considéré parfait : pertes de l'ordre du pour cent, négligées »."
   },
   {
    "id": "TE-05",
@@ -77,9 +89,12 @@ window.AUDIT = {
    "prop": "« Le gestionnaire du réseau impose… ».",
    "ou": "module_1_cours.html, module_1_questions.html, fiche_1.html, module_4_exercices.html",
    "page": "modules/module_1_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": ""
+   "commit": "2fb7f15 9473a39",
+   "avant": "captures/05.jpg",
+   "apres": "captures/05-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "« Le gestionnaire du réseau impose cos φ ≥ 0,93 » ; S est « fournie par le réseau »."
   },
   {
    "id": "TE-06",
@@ -91,9 +106,12 @@ window.AUDIT = {
    "prop": "Une phrase par erreur, au moins pour les questions sur le carré, le sens des rapports et le rôle des protections.",
    "ou": "module_1_questions.html, module_2_questions.html, module_3_questions.html",
    "page": "modules/module_1_questions.html",
-   "commit": "",
-   "avant": "",
-   "apres": ""
+   "commit": "2520ec7 2536df5",
+   "avant": "captures/06.jpg",
+   "apres": "captures/06-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Séries 1 à 3 : une explication par mauvais choix. Corrigé en plus : pour « intensité × 2 », le choix « multipliées par 4 » apparaissait deux fois, une fois compté faux."
   },
   {
    "id": "TE-07",
@@ -105,9 +123,12 @@ window.AUDIT = {
    "prop": "Garder les questions déjà faites dans le navigateur et proposer « Reprendre à la question n », comme dans « Mouvement dans un champ uniforme ».",
    "ou": "modules/module_4_exercices.html, moteur de questions",
    "page": "modules/module_4_exercices.html",
-   "commit": "",
-   "avant": "",
-   "apres": ""
+   "commit": "b36f08f",
+   "avant": "captures/07.jpg",
+   "apres": "captures/07-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Un exercice commencé se reprend à la question où l'élève s'est arrêté."
   },
   {
    "id": "TE-08",
@@ -119,9 +140,12 @@ window.AUDIT = {
    "prop": "Accepter 2 chiffres significatifs, ou écrire « 3 chiffres significatifs » dans la question.",
    "ou": "module_4_exercices.html",
    "page": "modules/module_4_exercices.html",
-   "commit": "",
-   "avant": "",
-   "apres": ""
+   "commit": "ab9c63d",
+   "avant": "captures/08.jpg",
+   "apres": "captures/08-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Exercices 9, 11, 12, C et D : arrondi à 2 chiffres accepté pour les intensités."
   },
   {
    "id": "TE-09",
@@ -133,9 +157,12 @@ window.AUDIT = {
    "prop": "Sur téléphone, répartir chaque rangée sur deux lignes, ou annoncer « fais glisser le tableau ».",
    "ou": "dessin du tableau électrique (cours 3, série 3, fiche 3)",
    "page": "modules/module_3_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": ""
+   "commit": "c993943",
+   "avant": "captures/09.jpg",
+   "apres": "captures/09-apres.jpg",
+   "choix": "modifier",
+   "commentaire": "annoncer « fais glisser le tableau »",
+   "fait": "Sur téléphone, « Fais glisser le tableau pour voir tous les circuits » au-dessus du tableau électrique."
   },
   {
    "id": "TE-10",
@@ -147,9 +174,13 @@ window.AUDIT = {
    "prop": "Correction automatique avec l'outil du dépôt, puis nouveau contrôle des pages affichées.",
    "ou": "fichier JavaScript commun, pages des modules",
    "page": "index.html",
-   "commit": "",
+   "commit": "b3c9bd8",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Espaces insécables corrigées, contrôle des pages affichées."
   }
- ]
+ ],
+ "phase": "resultat"
 };

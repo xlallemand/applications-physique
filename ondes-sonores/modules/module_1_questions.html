@@ -31,7 +31,7 @@ const { o, fq, fmt, cs, hasard, melanger, proche, fr } = OS;
 const calc = h => `<p class="ph-calc">${h}</p>`;
 const c = h => `<span class="c">${h}</span>`;
 const V = 340;
-const diagL = (v, f) => (proche(v, f / V, .02) ? 'λ = v / f : la vitesse est au <b>numérateur</b>.' : proche(v, V * f, .02) ? 'On <b>divise</b> la vitesse par la fréquence : λ = v / f.' : 'λ = v / f, avec v = 340 m·s<sup>−1</sup> et f en Hz.');
+const diagL = (v, f) => (proche(v, f / V, .02) ? 'λ = v / f : la vitesse est au <b>numérateur</b>.' : proche(v, V * f, .02) ? 'On <b>divise</b> la vitesse par la fréquence : λ = v / f.' : 'λ = v / f, avec v = 340 m·s<sup>−1</sup> et f en Hz.');
 
 /* ---------- Groupe 1 : vrai ou faux ---------- */
 const AFFIRMATIONS = [
@@ -77,9 +77,9 @@ const situation = f => ({ theme: 'Propagation du son', parties: [f()] });
 /* ---------- Groupe 3 : longueur d'onde (rappel du chapitre 10 : une seule question) ---------- */
 function longueurOnde() {
   const f = hasard([170, 262, 440, 523, 850, 1000, 1700, 3400]);
-  return { theme: 'Longueur d\'onde', enonce: `<p>Un son de fréquence f = ${fmt(f)} Hz se propage dans l'air (v = 340 m·s<sup>−1</sup>). Rappel : λ = v / f.</p>`,
-    parties: [fq.nombre('Calcule sa longueur d\'onde λ.', 'λ =', V / f, 'm', { rel: .01, signe: false, affiche: cs(V / f, 3), diag: v => diagL(v, f),
-      solution: calc(`λ = ${fr('v', 'f')} = ${fr('340 m·s<sup>−1</sup>', fmt(f) + ' Hz')} ≈ ${c(cs(V / f, 3) + ' m')}`) })] };
+  return { theme: 'Longueur d\'onde', enonce: `<p>Un son de fréquence f = ${fmt(f)} Hz se propage dans l'air (v = 340 m·s<sup>−1</sup>). Rappel : λ = v / f.</p>`,
+    parties: [fq.nombre('Calcule sa longueur d\'onde λ.', 'λ =', V / f, 'm', { rel: .01, signe: false, affiche: cs(V / f, 3), diag: v => diagL(v, f),
+      solution: calc(`λ = ${fr('v', 'f')} = ${fr('340 m·s<sup>−1</sup>', fmt(f) + ' Hz')} ≈ ${c(cs(V / f, 3) + ' m')}`) })] };
 }
 
 /* ---------- Groupe 4 : compressions et dilatations ---------- */
@@ -115,7 +115,7 @@ const G5 = [
   () => ({ theme: 'Vitesse du son', parties: [fq.choix('Quelle est la vitesse du son dans l\'air ?',
     [o('ok', '340 m·s<sup>−1</sup>'), o('lum', '3,00 × 10<sup>8</sup> m·s<sup>−1</sup>'), o('km', '340 km·s<sup>−1</sup>'), o('34', '34 m·s<sup>−1</sup>')], 'ok',
     { indices: { lum: 'C\'est la vitesse de la lumière : le son est beaucoup plus lent.', km: 'Attention à l\'unité : 340 <b>mètres</b> par seconde.', 34: 'C\'est 10 fois trop petit.' },
-      solution: '<p>Dans l\'air, le son se propage à <b>v = 340 m·s<sup>−1</sup></b>.</p>' })] }),
+      solution: '<p>Dans l\'air, le son se propage à <b>v = 340 m·s<sup>−1</sup></b>.</p>' })] }),
   () => ({ theme: 'Vitesse du son', parties: [fq.choix('Pendant un orage, on voit l\'éclair avant d\'entendre le tonnerre. Pourquoi ?',
     [o('ok', 'Le son (340 m·s<sup>−1</sup>) est beaucoup plus lent que la lumière'), o('apres', 'Le tonnerre est produit après l\'éclair'), o('lent', 'La lumière est plus lente que le son')], 'ok',
     { colonne: true, indices: { apres: 'L\'éclair et le tonnerre sont produits en même temps : c\'est le trajet jusqu\'à toi qui ne dure pas le même temps.', lent: 'C\'est l\'inverse : la lumière (3,00 × 10<sup>8</sup> m·s<sup>−1</sup>) arrive presque instantanément.' },
@@ -132,7 +132,7 @@ function tirage() {
 OS.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 1 · QUESTIONS', titre: 'L\'onde sonore',
-  intro: '<p class="er-contexte">10 questions tirées au hasard : propagation du son (vide, matière, énergie), vitesse du son, compressions et dilatations, et un rappel sur la longueur d\'onde λ = v / f.</p>',
+  intro: '<p class="er-contexte">10 questions tirées au hasard : propagation du son (vide, matière, énergie), vitesse du son, compressions et dilatations, et un rappel sur la longueur d\'onde λ = v / f.</p>',
   questions: tirage,
   revoir: { href: 'module_1_cours.html', label: 'Revoir le cours' },
   suite: { href: 'module_2_simulation.html', label: 'Module 2 : son pur, son complexe →' },

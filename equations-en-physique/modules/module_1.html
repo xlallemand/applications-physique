@@ -578,7 +578,7 @@ const dSurT = () => frac([tile('d','d')], [tile('t','t')]);
 // Règle 2 : terme multiplicatif au numérateur
 const M_NUM = [
     {   titre: 'Faire passer v de l\'autre côté',
-        instruction: "Voici l'équation v/1 = d/t. Déplace <b>v</b> de l'autre côté : il doit rejoindre le dénominateur (en bas), à droite.",
+        instruction: "Voici l'équation v/1 = d/t. Déplace <b>v</b> de l'autre côté : il doit rejoindre le dénominateur (en bas), à droite.",
         left: vSur1, right: dSurT,
         highlight: 'v',
         opDiagram: { label: '÷v', noteLeft: '(supprime le v en haut)', noteRight: '(ajoute un v en bas)' },
@@ -590,7 +590,7 @@ const M_NUM = [
         explication: '<p>On a divisé les deux côtés par v : v disparaît en haut à gauche (il y reste 1) et apparaît en bas à droite.</p>',
     },
     {   titre: 'Faire passer d de l\'autre côté',
-        instruction: "Reprenons la même équation v/1 = d/t. Cette fois, déplace <b>d</b> de l'autre côté : il doit rejoindre le dénominateur (en bas), à gauche.",
+        instruction: "Reprenons la même équation v/1 = d/t. Cette fois, déplace <b>d</b> de l'autre côté : il doit rejoindre le dénominateur (en bas), à gauche.",
         left: vSur1, right: dSurT,
         highlight: 'd',
         opDiagram: { label: '÷d', noteLeft: '(ajoute un d en bas)', noteRight: '(supprime le d en haut)' },
@@ -606,7 +606,7 @@ const M_NUM = [
 // Règle 3 : terme multiplicatif au dénominateur
 const M_DEN = [
     {   titre: 'Faire passer t à gauche',
-        instruction: "Équation v/1 = d/t. Déplace <b>t</b> de l'autre côté : il doit rejoindre le numérateur (en haut), à gauche.",
+        instruction: "Équation v/1 = d/t. Déplace <b>t</b> de l'autre côté : il doit rejoindre le numérateur (en haut), à gauche.",
         left: vSur1, right: dSurT,
         highlight: 't',
         opDiagram: { label: '×t', noteLeft: '(ajoute un t en haut)', noteRight: '(supprime le t en bas)' },
@@ -618,7 +618,7 @@ const M_DEN = [
         explication: '<p>On a multiplié les deux côtés par t : t disparaît en bas à droite (la fraction disparaît, il reste d) et apparaît en haut à gauche.</p>',
     },
     {   titre: 'L\'équation écrite dans l\'autre sens',
-        instruction: "Même équation, écrite cette fois dans l'autre sens : d/t = v/1. Déplace <b>t</b> de l'autre côté : il doit rejoindre le numérateur (en haut), à droite.",
+        instruction: "Même équation, écrite cette fois dans l'autre sens : d/t = v/1. Déplace <b>t</b> de l'autre côté : il doit rejoindre le numérateur (en haut), à droite.",
         left: dSurT, right: vSur1,
         highlight: 't',
         opDiagram: { label: '×t', noteLeft: '(supprime le t en bas)', noteRight: '(ajoute un t en haut)' },
@@ -634,7 +634,7 @@ const M_DEN = [
 // Règle 4 : le rôle du « 1 »
 const M_UN = [
     {   titre: 'Un numérateur vidé',
-        instruction: "Repartons de l'équation v/1 = d/t. Passe <b>v</b> de l'autre côté : il doit rejoindre le dénominateur (en bas), à droite.",
+        instruction: "Repartons de l'équation v/1 = d/t. Passe <b>v</b> de l'autre côté : il doit rejoindre le dénominateur (en bas), à droite.",
         left: vSur1, right: dSurT,
         highlight: 'v',
         noNumAutoOne: true,
@@ -652,7 +652,7 @@ const M_UN = [
         explication: '<p>Le numérateur vidé ne reste pas vide : on y écrit 1.</p>',
     },
     {   titre: 'Un dénominateur vidé',
-        instruction: "Repartons encore de v/1 = d/t. Cette fois, passe <b>t</b> de l'autre côté : il doit rejoindre le numérateur (en haut), à gauche.",
+        instruction: "Repartons encore de v/1 = d/t. Cette fois, passe <b>t</b> de l'autre côté : il doit rejoindre le numérateur (en haut), à gauche.",
         left: vSur1, right: dSurT,
         highlight: 't',
         noDenAutoCollapse: true,
@@ -672,7 +672,7 @@ const M_UN = [
         explication: '<p>Le dénominateur qui vaut 1 se supprime : la fraction disparaît, il reste d.</p>',
     },
     {   titre: 'Supprimer directement un dénominateur vide',
-        instruction: "Repartons une dernière fois de v/1 = d/t. Passe <b>t</b> de l'autre côté, comme dans l'exemple précédent.",
+        instruction: "Repartons une dernière fois de v/1 = d/t. Passe <b>t</b> de l'autre côté, comme dans l'exemple précédent.",
         left: vSur1, right: dSurT,
         highlight: 't',
         noDenAutoCollapse: true,
@@ -698,7 +698,7 @@ const M_UN = [
             ? 'Glisse l\'icône fraction (···/···) de la palette sur la case de v, à gauche.'
             : 'v doit rester seul au numérateur, avec 1 au dénominateur : clique sur ↺ Recommencer.',
         solution: () => ({ left: frac([tile('v','v')], [ONE]), right: dSurT() }),
-        explication: '<p>v = v/1 : écrire un terme sous forme de fraction ne change pas sa valeur.</p>',
+        explication: '<p>v = v/1 : écrire un terme sous forme de fraction ne change pas sa valeur.</p>',
     },
     {   titre: 'Mettre le 1 toi-même',
         instruction: "Refais la même manipulation : glisse l'icône fraction sur <b>v</b>. Cette fois, le 1 n'apparaît pas tout seul au dénominateur : va le chercher dans la palette et glisse-le toi-même.",
@@ -712,7 +712,7 @@ const M_UN = [
             : (!st.left.den.items.length ? 'Le dénominateur est vide : glisse le 1 de la palette dans la case du bas.'
                 : 'v doit rester seul au numérateur, avec seulement 1 au dénominateur : clique sur ↺ Recommencer.'),
         solution: () => ({ left: frac([tile('v','v')], [ONE]), right: dSurT() }),
-        explication: '<p>Un dénominateur ne reste jamais vide : on y met 1, et v/1 = v.</p>',
+        explication: '<p>Un dénominateur ne reste jamais vide : on y met 1, et v/1 = v.</p>',
     },
     {   titre: 'La grandeur isolée sort de la fraction',
         instruction: "La grandeur isolée ne doit pas être dans une fraction. S'il y a un « 1 » au dénominateur, il faut l'enlever. Ici, la grandeur à isoler est <b>t</b> : efface le 1 du dénominateur (touche-le, puis touche sa croix ✕).",
@@ -720,7 +720,7 @@ const M_UN = [
         check: (st) => st.left.kind === 'simple' && setEq(idsOf(st.left.items), ['t']),
         diag: () => 't doit rester seul à gauche, sans fraction : efface le 1 du dénominateur (touche le 1, puis sa croix ✕), pas t. Clique sur ↺ Recommencer si besoin.',
         solution: () => ({ left: simple([tile('t','t')]), right: frac([tile('d','d')], [tile('v','v')]) }),
-        explication: '<p>t/1 = t : sans dénominateur, t est complètement isolé.</p>',
+        explication: '<p>t/1 = t : sans dénominateur, t est complètement isolé.</p>',
     },
 ];
 
@@ -732,7 +732,7 @@ const M_SENS = [
         check: (st) => isIsolated(st.left, 'd'),
         diag: () => 'Ne déplace aucune tuile : le bouton ⇄ écrit l\'équation dans l\'autre sens. Clique sur ↺ Recommencer, puis sur ⇄.',
         solution: () => ({ left: simple([tile('d','d')]), right: simple([tile('v','v'), tile('t','t')]) }),
-        explication: '<p>v × t = d et d = v × t disent la même chose : d est isolé à gauche.</p>',
+        explication: '<p>v × t = d et d = v × t disent la même chose : d est isolé à gauche.</p>',
     },
     {   titre: 'Amener t à gauche',
         instruction: "Le terme <b>t</b> est déjà isolé, mais il est à droite. Utilise le bouton ⇄ pour l'amener à gauche.",
@@ -745,7 +745,7 @@ const M_SENS = [
         partialMessage: "C'est bon, mais il faut encore effacer le 1 du dénominateur (touche-le, puis touche sa croix ✕) pour que ce soit complet.",
         diag: () => 'Ne déplace aucune tuile : clique sur ⇄ pour écrire l\'équation dans l\'autre sens, puis efface le 1 du dénominateur (touche-le, puis touche sa croix ✕). Clique sur ↺ Recommencer si besoin.',
         solution: () => ({ left: simple([tile('t','t')]), right: frac([tile('v','v')], [tile('d','d')]) }),
-        explication: '<p>t est isolé à gauche, sans fraction : t = v/d.</p>',
+        explication: '<p>t est isolé à gauche, sans fraction : t = v/d.</p>',
     },
 ];
 
@@ -771,24 +771,24 @@ function etape1(c) {
         <div class="cle"><p><b class="cle-titre">Règle 1.</b> Deux grandeurs écrites côte à côte sont <b>multipliées</b> : le signe × peut ne pas être écrit.</p></div>
       </div>
       ${exemple(`<div class="fi-memo">
-          <div><span class="fi-m">d = <i>v</i><i>t</i> &nbsp;=&nbsp; v × t</span><small>Dans une formule</small></div>
+          <div><span class="fi-m">d = <i>v</i><i>t</i> &nbsp;=&nbsp; v × t</span><small>Dans une formule</small></div>
           <div>${eqStat(simple([T('d')]), simple([T('v'), T('t')]))}<small>Dans l'éditeur : deux tuiles dans la même case</small></div>
         </div>`)}`);
     c.aToi(carte, [
         { titre: 'Lire une formule',
-          parties: [{ type: 'choix', q: 'Que signifie P = UI (puissance électrique) ?', melanger: false,
-            options: [{ id: 'fois', label: 'P = U × I' }, { id: 'plus', label: 'P = U + I' }, { id: 'une', label: 'UI est une seule grandeur' }],
+          parties: [{ type: 'choix', q: 'Que signifie P = UI (puissance électrique) ?', melanger: false,
+            options: [{ id: 'fois', label: 'P = U × I' }, { id: 'plus', label: 'P = U + I' }, { id: 'une', label: 'UI est une seule grandeur' }],
             bonne: 'fois',
             indices: { plus: 'Rien n\'est écrit entre U et I : le signe sous-entendu est ×, pas +.',
                        une: 'U (la tension) et I (l\'intensité) sont deux grandeurs différentes : écrites côte à côte, elles sont multipliées.' },
-            solution: '<p>P = UI signifie P = U × I.</p>' }] },
+            solution: '<p>P = UI signifie P = U × I.</p>' }] },
         { titre: 'Compter les grandeurs multipliées',
-          parties: [{ type: 'choix', q: 'Dans E<sub>p</sub> = mgh, combien de grandeurs sont multipliées ?', melanger: false,
+          parties: [{ type: 'choix', q: 'Dans E<sub>p</sub> = mgh, combien de grandeurs sont multipliées ?', melanger: false,
             options: [{ id: '1', label: '1' }, { id: '2', label: '2' }, { id: '3', label: '3' }],
             bonne: '3',
             indices: { '1': 'mgh n\'est pas une seule grandeur : m, g et h sont écrites côte à côte, donc multipliées.',
                        '2': 'Compte chaque lettre : m, g et h.' },
-            solution: '<p>E<sub>p</sub> = m × g × h : trois grandeurs multipliées.</p>' }] },
+            solution: '<p>E<sub>p</sub> = m × g × h : trois grandeurs multipliées.</p>' }] },
     ]);
     return carte;
 }
@@ -798,11 +798,11 @@ function etape2(c) {
     const carte = c.carte('2. Un terme multiplicatif au numérateur');
     aj(c, carte, `<div class="cours-bloc">
         <div class="cle"><p><b class="cle-titre">Règle 2.</b> Un terme qui multiplie, <b>en haut</b>, passe <b>en bas</b> de l'autre côté : on <b>divise</b> les deux membres par ce terme.</p></div>
-        <p>Dans l'éditeur, chaque membre est une fraction : ρ = ${fr('ρ', '1')}.</p>
+        <p>Dans l'éditeur, chaque membre est une fraction : ρ = ${fr('ρ', '1')}.</p>
       </div>
       ${exemple(DUO(
           PA('op', CA(LI(FFR('ρ', '1'), FFR('m', 'V'), { op: '÷ ρ' }),
-                    LI(`<span class="fi-zero">${FFR('ρ', 'ρ')}</span>`, FFR('m', 'V × ρ'), { note: 'ρ ÷ ρ = 1' }),
+                    LI(`<span class="fi-zero">${FFR('ρ', 'ρ')}</span>`, FFR('m', 'V × ρ'), { note: 'ρ ÷ ρ = 1' }),
                     LI('1', FFR('m', 'V × ρ')))),
           PA('dep', CA(LI(FFR(FDEP('a', 'ρ'), '1'), FFR('m', VERS('a', 'V', 'droite'))),
                      LI('1', FFR('m', 'V × ρ'))))))}
@@ -831,14 +831,14 @@ function etape3(c) {
 function etape4(c) {
     const carte = c.carte('4. Le rôle du « 1 »');
     aj(c, carte, `<div class="cours-bloc">
-        <div class="cle"><p><b class="cle-titre">Règle 4.</b> Numérateur vidé → on écrit <b>1</b>. Dénominateur vidé → la fraction <b>disparaît</b>. L'icône « ··· / ··· » met un terme en fraction.</p></div>
+        <div class="cle"><p><b class="cle-titre">Règle 4.</b> Numérateur vidé → on écrit <b>1</b>. Dénominateur vidé → la fraction <b>disparaît</b>. L'icône « ··· / ··· » met un terme en fraction.</p></div>
       </div>
       ${exemple(`${DUO(
           PA('dep', CA(LI(FFR(FDEP('c', 'R'), '1'), FFR('U', VERS('c', 'I', 'droite'))),
                      LI(FFR('<span class="fi-zero">1</span>', '1'), FFR('U', 'I × R'))), 'Numérateur vidé → 1'),
           PA('dep', CA(LI(FFR(VERS('d', 'R', 'droite'), '1'), FFR('U', FDEP('d', 'I'))),
                      LI('R × I', '<span class="fi-zero">U</span>')), 'Dénominateur vidé → plus de fraction'))}
-        <div class="fi-memo"><div><span class="fi-m">U = ${fr('U', '1')}</span><small>Icône « ··· / ··· » : un 1 au dénominateur ne change rien</small></div></div>`)}`);
+        <div class="fi-memo"><div><span class="fi-m">U = ${fr('U', '1')}</span><small>Icône « ··· / ··· » : un 1 au dénominateur ne change rien</small></div></div>`)}`);
     c.aToi(carte, M_UN.map(manip));
     return carte;
 }
@@ -849,7 +849,7 @@ function etape5(c) {
     aj(c, carte, `<div class="cours-bloc">
         <div class="cle"><p><b class="cle-titre">Règle 5.</b> Le bouton <b>⇄</b> échange les deux membres, sans déplacer aucun terme.</p></div>
       </div>
-      ${exemple(`<div class="fi-memo"><div><span class="fi-m">${fr('U', 'I')} = R &nbsp;⇄&nbsp; R = ${fr('U', 'I')}</span><small>R est isolé à gauche</small></div></div>`)}`);
+      ${exemple(`<div class="fi-memo"><div><span class="fi-m">${fr('U', 'I')} = R &nbsp;⇄&nbsp; R = ${fr('U', 'I')}</span><small>R est isolé à gauche</small></div></div>`)}`);
     c.aToi(carte, M_SENS.map(manip));
     return carte;
 }
@@ -860,8 +860,8 @@ const FFR = (a, b) => `<span class="fi-fr"><span>${a}</span><span>${b}</span></s
 const FDEP = EPF.de, VERS = EPF.vers;   // terme déplacé ; endroit où il arrive (même ligne)
 function aRetenir(c) {
     const carte = c.carte('À retenir');
-    c.ajouter(carte, `<div class="cle"><p><b class="cle-titre">Le principe.</b> Une équation reste vraie si on fait <b>la même opération des deux côtés</b> du signe =. Isoler une grandeur, c'est l'écrire seule, en haut, à gauche : <span class="fi-m">t = ${fr('d', 'v')}</span>.</p></div>
-      <div class="cle"><p><b class="cle-titre">Règle 1.</b> Le signe × peut ne pas être écrit : <span class="fi-m">d = <i>v</i><i>t</i></span> signifie <span class="fi-m">d = v × t</span>.</p></div>
+    c.ajouter(carte, `<div class="cle"><p><b class="cle-titre">Le principe.</b> Une équation reste vraie si on fait <b>la même opération des deux côtés</b> du signe =. Isoler une grandeur, c'est l'écrire seule, en haut, à gauche : <span class="fi-m">t = ${fr('d', 'v')}</span>.</p></div>
+      <div class="cle"><p><b class="cle-titre">Règle 1.</b> Le signe × peut ne pas être écrit : <span class="fi-m">d = <i>v</i><i>t</i></span> signifie <span class="fi-m">d = v × t</span>.</p></div>
       <div class="cle"><p><b class="cle-titre">Règle 2.</b> Un terme qui multiplie, <b>en haut</b>, passe <b>en bas</b> de l'autre côté (on divise les deux membres par ce terme).</p>
         <div class="fi-bloc"><div class="fi-calc">
           <div class="fi-l"><span>v × ${FDEP('a', 't')}</span><span>${VERS('a', 'd', 'bas')}</span></div>
@@ -873,9 +873,9 @@ function aRetenir(c) {
           <div class="fi-l"><span>v × t</span><span>d</span></div>
         </div></div>
         <p>Un terme qui multiplie ou divise ne change pas de signe : il change de place (haut ↔ bas).</p></div>
-      <div class="cle"><p><b class="cle-titre">Règle 4.</b> Numérateur vidé → on y écrit <b>1</b>. Dénominateur vidé, ou égal à 1 → la fraction disparaît. Un 1 qui multiplie s'efface : <span class="fi-m">1 × t = t</span>.</p></div>
+      <div class="cle"><p><b class="cle-titre">Règle 4.</b> Numérateur vidé → on y écrit <b>1</b>. Dénominateur vidé, ou égal à 1 → la fraction disparaît. Un 1 qui multiplie s'efface : <span class="fi-m">1 × t = t</span>.</p></div>
       <div class="cle"><p><b class="cle-titre">Règle 5.</b> On peut échanger les deux membres (bouton ⇄) sans déplacer aucun terme : la grandeur isolée se met à gauche.</p>
-        <p class="crs-formule fi-m">${fr('d', 'v')} = t &nbsp;⇔&nbsp; t = ${fr('d', 'v')}</p></div>
+        <p class="crs-formule fi-m">${fr('d', 'v')} = t &nbsp;⇔&nbsp; t = ${fr('d', 'v')}</p></div>
       <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2.html">Exemple d'application →</a>
         <a class="btn-secondary" style="text-decoration:none" href="module_4.html">Module 2 : les fractions</a>
         <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html">Fiche récapitulative</a></div>`);

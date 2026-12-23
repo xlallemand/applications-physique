@@ -40,29 +40,29 @@ function qSignal() {
   const spec = { f1, a0: 0, a };
   return { theme: 'Période et fréquence d\'un signal', enonce: `<p>Voici un signal périodique. La flèche encadre ${n} périodes.</p>${SP.figSignal(spec, { tmax: 20, pasT: 1, ymin: -4, ymax: 4, pasY: 1, H: 220, Wmax: 620, mesure: { t1: 0, t2: n * T, label: n + 'T' } })}`,
     parties: [
-      fq.nombre(`Lis la durée de ces ${n} périodes.`, `${n}T =`, n * T, 'ms', { tol: .25, signe: false, diag: v => (proche(v, T, .05) ? `C'est la durée d'<b>une</b> période : lis la durée totale de la flèche (${n} périodes).` : 'Lis l\'instant où finit la flèche sur l\'axe des temps.'), solution: `<p>${n}T = ${c(fmt(n * T) + ' ms')}.</p>` }),
-      fq.nombre('Calcule la période T.', 'T =', T, 'ms', { rel: .02, signe: false, diag: v => (proche(v, n * T) ? `Divise par le nombre de périodes, ${n}.` : `T = durée / ${n}.`), solution: calc(`T = ${fr(fmt(n * T) + ' ms', n)} = ${c(fmt(T) + ' ms')}`) }),
-      fq.nombre('Calcule la fréquence f du signal.', 'f =', f1, 'Hz', { rel: .02, signe: false, diag: v => (proche(v, 1 / T, .02) ? `T doit être en secondes : ${fmt(T)} ms = ${fmt(T / 1000)} s.` : 'f = 1 / T, avec T en s.'), solution: calc(`f = ${fr('1', fmt(T / 1000) + ' s')} = ${c(fmt(f1) + ' Hz')}`) })] };
+      fq.nombre(`Lis la durée de ces ${n} périodes.`, `${n}T =`, n * T, 'ms', { tol: .25, signe: false, diag: v => (proche(v, T, .05) ? `C'est la durée d'<b>une</b> période : lis la durée totale de la flèche (${n} périodes).` : 'Lis l\'instant où finit la flèche sur l\'axe des temps.'), solution: `<p>${n}T = ${c(fmt(n * T) + ' ms')}.</p>` }),
+      fq.nombre('Calcule la période T.', 'T =', T, 'ms', { rel: .02, signe: false, diag: v => (proche(v, n * T) ? `Divise par le nombre de périodes, ${n}.` : `T = durée / ${n}.`), solution: calc(`T = ${fr(fmt(n * T) + ' ms', n)} = ${c(fmt(T) + ' ms')}`) }),
+      fq.nombre('Calcule la fréquence f du signal.', 'f =', f1, 'Hz', { rel: .02, signe: false, diag: v => (proche(v, 1 / T, .02) ? `T doit être en secondes : ${fmt(T)} ms = ${fmt(T / 1000)} s.` : 'f = 1 / T, avec T en s.'), solution: calc(`f = ${fr('1', fmt(T / 1000) + ' s')} = ${c(fmt(f1) + ' Hz')}`) })] };
 }
 function qFreqT() {
   const [T, u, Ts] = hasard([[2.5, 'ms', 2.5e-3], [8, 'ms', 8e-3], [20, 'ms', 20e-3], [500, 'µs', 500e-6], [125, 'µs', 125e-6]]), f = 1 / Ts;
-  return { theme: 'Fréquence à partir de la période', enonce: `<p>On mesure la période d'un signal : T = ${fmt(T)} ${u}.</p>`,
-    parties: [fq.nombre('Quelle est la fréquence f<sub>1</sub> de son fondamental ?', 'f<sub>1</sub> =', f, 'Hz', { rel: .01, signe: false,
-      diag: v => (proche(v, 1 / T, .02) ? `Convertis d'abord T en secondes : ${fmt(T)} ${u} = ${SP.sci(Ts, 2)} s.` : 'La fréquence du fondamental est celle du signal : f = 1 / T, T en s.'),
-      solution: calc(`f<sub>1</sub> = f = ${fr('1', 'T')} = ${fr('1', SP.sci(Ts, 2) + ' s')} = ${c(fmt(f) + ' Hz')}`) })] };
+  return { theme: 'Fréquence à partir de la période', enonce: `<p>On mesure la période d'un signal : T = ${fmt(T)} ${u}.</p>`,
+    parties: [fq.nombre('Quelle est la fréquence f<sub>1</sub> de son fondamental ?', 'f<sub>1</sub> =', f, 'Hz', { rel: .01, signe: false,
+      diag: v => (proche(v, 1 / T, .02) ? `Convertis d'abord T en secondes : ${fmt(T)} ${u} = ${SP.sci(Ts, 2)} s.` : 'La fréquence du fondamental est celle du signal : f = 1 / T, T en s.'),
+      solution: calc(`f<sub>1</sub> = f = ${fr('1', 'T')} = ${fr('1', SP.sci(Ts, 2) + ' s')} = ${c(fmt(f) + ' Hz')}`) })] };
 }
 
 /* ---------- Intervalle de fréquences ---------- */
 function qIntervalle() {
   const f1 = hasard([100, 150, 200, 250, 300, 400]), k = entre(3, 8);
-  return { theme: 'Intervalle de fréquences', enonce: `<p>Un signal a un fondamental de fréquence f<sub>1</sub> = ${f1} Hz. On veut transmettre le fondamental et les harmoniques jusqu'au rang ${k}.</p>`,
+  return { theme: 'Intervalle de fréquences', enonce: `<p>Un signal a un fondamental de fréquence f<sub>1</sub> = ${f1} Hz. On veut transmettre le fondamental et les harmoniques jusqu'au rang ${k}.</p>`,
     parties: [
       { type: 'gabarit', q: 'Quel intervalle de fréquences faut-il transmettre ?', morceaux: ['[', { v: f1, aria: 'Borne basse, en Hz' }, 'Hz ;', { v: k * f1, aria: 'Borne haute, en Hz' }, 'Hz ]'],
         diag: v => (proche(v[1], (k + 1) * f1) ? `La borne haute est la fréquence du rang ${k} : ${k} × ${f1} Hz.` : proche(v[0], 0) ? 'La borne basse est la fréquence du fondamental.' : proche(v[1], k) ? `${k} est le rang : sa fréquence est ${k} × f<sub>1</sub>.` : `De f<sub>1</sub> à ${k} × f<sub>1</sub>.`),
-        solution: calc(`De f<sub>1</sub> = ${f1} Hz à f<sub>${k}</sub> = ${k} × ${f1} = ${fmt(k * f1)} Hz : ${c(`[${f1} Hz ; ${fmt(k * f1)} Hz]`)}`) },
-      fq.nombre('Quelle est sa largeur ?', 'Δf =', (k - 1) * f1, 'Hz', { signe: false,
-        diag: v => (proche(v, (k + 1) * f1) ? 'On soustrait les bornes.' : proche(v, k * f1) ? `On retire la borne basse : ${fmt(k * f1)} − ${f1}.` : 'Δf = borne haute − borne basse.'),
-        solution: calc(`Δf = ${fmt(k * f1)} − ${f1} = ${c(fmt((k - 1) * f1) + ' Hz')}`) })] };
+        solution: calc(`De f<sub>1</sub> = ${f1} Hz à f<sub>${k}</sub> = ${k} × ${f1} = ${fmt(k * f1)} Hz : ${c(`[${f1} Hz ; ${fmt(k * f1)} Hz]`)}`) },
+      fq.nombre('Quelle est sa largeur ?', 'Δf =', (k - 1) * f1, 'Hz', { signe: false,
+        diag: v => (proche(v, (k + 1) * f1) ? 'On soustrait les bornes.' : proche(v, k * f1) ? `On retire la borne basse : ${fmt(k * f1)} − ${f1}.` : 'Δf = borne haute − borne basse.'),
+        solution: calc(`Δf = ${fmt(k * f1)} − ${f1} = ${c(fmt((k - 1) * f1) + ' Hz')}`) })] };
 }
 
 /* ---------- Harmoniques transmis par une bande ---------- */
@@ -71,16 +71,16 @@ function qTransmis() {
   const rangs = Array.from({ length: N }, (_, i) => i + 1).filter(n => !impairs || n % 2);
   const fa = hasard([0, f1 / 2, 1.5 * f1, 2 * f1]), fb = fa + hasard([3, 4, 5, 6]) * f1 + f1 / 2;
   const dedans = rangs.filter(n => n * f1 >= fa && n * f1 <= fb);
-  const lib = l => (l.length ? `Les rangs ${l.slice(0, -1).join(', ')}${l.length > 1 ? ' et ' : ''}${l[l.length - 1]}` : 'Aucun');
+  const lib = l => (!l.length ? 'Aucun' : l.length === 1 ? `Le rang ${l[0]}` : `Les rangs ${l.slice(0, -1).join(', ')} et ${l[l.length - 1]}`);
   const plus = rangs.filter(n => n * f1 > fb)[0], moins = dedans[0];
   const opts = [o('ok', lib(dedans))];
   if (plus) opts.push(o('plus', lib(dedans.concat([plus]))));
   if (dedans.length > 1) opts.push(o('moins', lib(dedans.slice(1))));
   opts.push(o('tous', lib(rangs)));
   const uniques = opts.filter((x, i) => opts.findIndex(y => y.label === x.label) === i);
-  return { theme: 'Harmoniques transmis', enonce: `<p>Un signal de fréquence f<sub>1</sub> = ${f1} Hz contient ${impairs ? 'les harmoniques de rang impair' : 'tous les harmoniques'} jusqu'au rang ${N}. Il traverse un système de bande passante [${fmt(fa)} Hz ; ${fmt(fb)} Hz].</p>`,
+  return { theme: 'Harmoniques transmis', enonce: `<p>Un signal de fréquence f<sub>1</sub> = ${f1} Hz contient ${impairs ? 'les harmoniques de rang impair' : 'tous les harmoniques'} jusqu'au rang ${N}. Il traverse un système de bande passante [${fmt(fa)} Hz ; ${fmt(fb)} Hz].</p>`,
     parties: [fq.choix('Quels rangs sont transmis ?', uniques, 'ok', { colonne: true,
-      indices: { plus: `Le rang ${plus} est à ${plus} × ${f1} = ${fmt(plus * f1)} Hz : au-dessus de ${fmt(fb)} Hz.`, moins: `Le rang ${moins} est à ${fmt(moins * f1)} Hz : il est bien dans la bande.`, tous: 'Seuls les harmoniques dont la <b>fréquence</b> n × f<sub>1</sub> est dans la bande passante sont transmis.' },
+      indices: { plus: `Le rang ${plus} est à ${plus} × ${f1} = ${fmt(plus * f1)} Hz : au-dessus de ${fmt(fb)} Hz.`, moins: `Le rang ${moins} est à ${fmt(moins * f1)} Hz : il est bien dans la bande.`, tous: 'Seuls les harmoniques dont la <b>fréquence</b> n × f<sub>1</sub> est dans la bande passante sont transmis.' },
       solution: `<p>Fréquences des harmoniques : ${rangs.map(n => fmt(n * f1)).join(', ')} Hz. Dans [${fmt(fa)} ; ${fmt(fb)}] Hz : ${dedans.map(n => fmt(n * f1)).join(', ')} Hz, soit ${lib(dedans).toLowerCase()}.</p>` })] };
 }
 
@@ -88,9 +88,9 @@ function qTransmis() {
 function qLargeur() {
   const [txt, a, b, ua, ub] = hasard([['l\'oreille humaine', 20, 20000, '20 Hz', '20 kHz'], ['une ligne téléphonique', 300, 3400, '300 Hz', '3,4 kHz'], ['un petit haut-parleur', 150, 15000, '150 Hz', '15 kHz'], ['un système de transmission', 0, 2000, '0 Hz', '2 kHz']]);
   return { theme: 'Largeur d\'une bande passante', enonce: `<p>La bande passante de ${txt} va de ${ua} à ${ub}.</p>`,
-    parties: [fq.nombre('Quelle est sa largeur, en Hz ?', 'Δf =', b - a, 'Hz', { signe: false,
-      diag: v => (proche(v, b + a) ? 'On soustrait les bornes.' : proche(v, b / 1000 - a, .01) ? `Convertis d'abord ${ub} en Hz.` : 'Δf = borne haute − borne basse, toutes deux en Hz.'),
-      solution: calc(`Δf = ${fmt(b)} − ${fmt(a)} = ${c(fmt(b - a) + ' Hz')}`) })] };
+    parties: [fq.nombre('Quelle est sa largeur, en Hz ?', 'Δf =', b - a, 'Hz', { signe: false,
+      diag: v => (proche(v, b + a) ? 'On soustrait les bornes.' : proche(v, b / 1000 - a, .01) ? `Convertis d'abord ${ub} en Hz.` : 'Δf = borne haute − borne basse, toutes deux en Hz.'),
+      solution: calc(`Δf = ${fmt(b)} − ${fmt(a)} = ${c(fmt(b - a) + ' Hz')}`) })] };
 }
 
 /* ---------- Qualité de la transmission ---------- */

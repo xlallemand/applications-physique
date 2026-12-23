@@ -85,7 +85,7 @@
     /* ----- Périodique ou non ? Trois signaux ----- */
     function tri(liste, q) {
       const carte = el('div', 'er-card');
-      carte.innerHTML = `<div class="pf-sit-tete"><h3 class="pf-sit-titre">Périodique ou non ?</h3><span class="pf-sit-num">Avant de commencer · question ${q + 1} / 2</span></div>
+      carte.innerHTML = `<div class="pf-sit-tete"><h3 class="pf-sit-titre">Périodique ou non ?</h3><span class="pf-sit-num">Avant de commencer · question ${q + 1} / 2</span></div>
         <div class="pf-consigne"><p>Un signal est <b>périodique</b> s'il se répète à l'identique à intervalle de temps régulier. Sous chaque signal, touche <b>Périodique</b> ou <b>Non périodique</b>.</p></div>
         <div class="pf-tri"></div><div data-a="suite"></div>`;
       zone.appendChild(carte);
@@ -121,7 +121,7 @@
     function situation(sit, num) {
       const def = complet(sit.def), R = LG.repere(def), A = LG.analyser(def, R), T = def.signal.periode;
       const carte = el('div', 'er-card');
-      carte.innerHTML = `<div class="pf-sit-tete"><h3 class="pf-sit-titre">${sit.titre}</h3><span class="pf-sit-num">Situation ${num} / 6</span></div>
+      carte.innerHTML = `<div class="pf-sit-tete"><h3 class="pf-sit-titre">${sit.titre}</h3><span class="pf-sit-num">Situation ${num} / 6</span></div>
         <div class="pf-manip">
           <div class="pf-manip-fig">
             <p class="pf-fig-t">${sit.texte}</p>
@@ -215,5 +215,28 @@
     afficher();
   }
 
+  /* ---------- Figure fixe : le morceau du signal entre t1 et t2 surligné ----------
+     Deux points aux extrémités, double flèche au-dessus (texte facultatif : « T »). */
+  function figureMotif(def, t1, t2, texte) {
+    def = complet(def);
+    const R = LG.repere(def), A = LG.analyser(def, R), y = t => R.sy(A.f(t));
+    let d = '', haut = Infinity;
+    for (let i = 0; i <= 240; i++) {
+      const t = t1 + (t2 - t1) * i / 240;
+      haut = Math.min(haut, y(t));
+      d += (i ? 'L' : 'M') + R.sx(t).toFixed(2) + ',' + y(t).toFixed(2);
+    }
+    const x1 = R.sx(t1), x2 = R.sx(t2), yF = Math.max(R.P.yTop - 5, haut - 5), xm = (x1 + x2) / 2;
+    const bout = t => `<line x1="${R.sx(t)}" y1="${yF}" x2="${R.sx(t)}" y2="${y(t)}" stroke="var(--accent-ink)" stroke-width=".35" stroke-dasharray="1,.8"/>
+      <circle cx="${R.sx(t)}" cy="${y(t)}" r="1.5" fill="var(--accent-ink)" stroke="#fff" stroke-width=".4"/>`;
+    const ajout = `<path d="${d}" fill="none" stroke="var(--accent)" stroke-width="2.8" stroke-opacity=".4" stroke-linejoin="round" stroke-linecap="round"/>${bout(t1)}${bout(t2)}
+      <line x1="${x1 + 1}" y1="${yF}" x2="${x2 - 1}" y2="${yF}" stroke="var(--accent-ink)" stroke-width=".6"/>
+      <path d="M${x1},${yF} l2.2,-1.2 v2.4z M${x2},${yF} l-2.2,-1.2 v2.4z" fill="var(--accent-ink)"/>
+      ${texte ? `<rect x="${xm - 2.6}" y="${yF - 2.6}" width="5.2" height="5.2" rx="1" fill="#fff"/><text x="${xm}" y="${yF + 1.6}" font-size="4.6" font-weight="800" text-anchor="middle" fill="var(--accent-ink)">${texte}</text>` : ''}`;
+    return LG.figure(def, [], true).replace('</svg>', ajout + '</svg>');
+  }
+  PF.figureSignal = def => LG.figure(complet(def), [], true);
+  PF.figureMotif = figureMotif;
+  PF.signaux = { bruit, battements, axe, AY, AY_ECG };
   PF.motif = motif;
 })();

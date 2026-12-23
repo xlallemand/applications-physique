@@ -43,23 +43,23 @@ function etape1(c_) {
   const carte = c_.carte('1. Degrés Celsius et kelvins');
   c_.ajouter(carte, `<div class="cours-bloc">
       <p>Dans la vie courante, on repère la température θ en <b>degrés Celsius</b> (°C). En physique, on utilise la température <b>absolue</b> T, en <b>kelvins</b> (K) : elle part du <b>zéro absolu</b>, la température la plus basse possible.</p>
-      <div class="cle"><p class="crs-formule">T (K) = θ (°C) + 273</p><p>donc θ (°C) = T (K) − 273 ; le zéro absolu : 0 K = −273 °C. On écrit « 293 K », sans « degré ».</p></div>
+      <div class="cle"><p class="crs-formule">T (K) = θ (°C) + 273</p><p>donc θ (°C) = T (K) − 273 ; le zéro absolu : 0 K = −273 °C. On écrit « 293 K », sans « degré ».</p></div>
       ${echelles()}
     </div>
-    ${exemple(`<p class="crs-calc">θ = 20 °C : T = 20 + 273 = <span class="c">293 K</span><br>T = 77 K (azote liquide) : θ = 77 − 273 = <span class="c">−196 °C</span></p>`)}`);
+    ${exemple(`<p class="crs-calc">θ = 20 °C : T = 20 + 273 = <span class="c">293 K</span><br>T = 77 K (azote liquide) : θ = 77 − 273 = <span class="c">−196 °C</span></p>`)}`);
   const t1 = hasard([15, 25, 37, 60, 100]), t2 = hasard([-20, -3, -18, -40, -10]), T3 = hasard([300, 250, 373, 263, 4]);
   c_.aToi(carte, [
-    { titre: 'Des °C aux kelvins', enonce: `<p>La température d'une pièce est θ = ${fmt(t1)} °C.</p>`,
-      parties: [{ type: 'nombre', q: 'Quelle est sa température absolue ?', label: 'T =', valeur: t1 + 273, unite: 'K', tol: .5,
-        diag: v => proche(v, t1 - 273) ? 'Pour passer des °C aux K, on <b>ajoute</b> 273.' : 'T = θ + 273.', solution: `<p class="crs-calc">T = ${fmt(t1)} + 273 = ${c(fmt(t1 + 273) + ' K')}</p>` }] },
-    { titre: 'Une température négative', enonce: `<p>Dehors, il fait θ = ${fmt(t2)} °C.</p>`,
-      parties: [{ type: 'nombre', q: 'Quelle est la température absolue ?', label: 'T =', valeur: t2 + 273, unite: 'K', tol: .5,
-        diag: v => proche(v, -t2 + 273) ? `Attention au signe : T = (${fmt(t2)}) + 273 = 273 − ${fmt(-t2)}.` : proche(v, t2 - 273) ? 'On ajoute 273.' : 'T = θ + 273.',
-        solution: `<p class="crs-calc">T = ${fmt(t2)} + 273 = ${c(fmt(t2 + 273) + ' K')}</p><p>Une température en kelvins n'est jamais négative.</p>` }] },
-    { titre: 'Des kelvins aux °C', enonce: `<p>Un objet est à la température absolue T = ${fmt(T3)} K.</p>`,
-      parties: [{ type: 'nombre', q: 'Quelle est sa température en degrés Celsius ?', label: 'θ =', valeur: T3 - 273, unite: '°C', tol: .5,
-        diag: v => proche(v, T3 + 273) ? 'Des K aux °C, on <b>retire</b> 273.' : proche(v, 273 - T3) ? 'Attention au signe : θ = T − 273.' : 'θ = T − 273.',
-        solution: `<p class="crs-calc">θ = ${fmt(T3)} − 273 = ${c(fmt(T3 - 273) + ' °C')}</p>` }] },
+    { titre: 'Des °C aux kelvins', enonce: `<p>La température d'une pièce est θ = ${fmt(t1)} °C.</p>`,
+      parties: [{ type: 'nombre', q: 'Quelle est sa température absolue ?', label: 'T =', valeur: t1 + 273, unite: 'K', tol: .5,
+        diag: v => proche(v, t1 - 273) ? 'Pour passer des °C aux K, on <b>ajoute</b> 273.' : 'T = θ + 273.', solution: `<p class="crs-calc">T = ${fmt(t1)} + 273 = ${c(fmt(t1 + 273) + ' K')}</p>` }] },
+    { titre: 'Une température négative', enonce: `<p>Dehors, il fait θ = ${fmt(t2)} °C.</p>`,
+      parties: [{ type: 'nombre', q: 'Quelle est la température absolue ?', label: 'T =', valeur: t2 + 273, unite: 'K', tol: .5,
+        diag: v => proche(v, -t2 + 273) ? `Attention au signe : T = (${fmt(t2)}) + 273 = 273 − ${fmt(-t2)}.` : proche(v, t2 - 273) ? 'On ajoute 273.' : 'T = θ + 273.',
+        solution: `<p class="crs-calc">T = ${fmt(t2)} + 273 = ${c(fmt(t2 + 273) + ' K')}</p><p>Une température en kelvins n'est jamais négative.</p>` }] },
+    { titre: 'Des kelvins aux °C', enonce: `<p>Un objet est à la température absolue T = ${fmt(T3)} K.</p>`,
+      parties: [{ type: 'nombre', q: 'Quelle est sa température en degrés Celsius ?', label: 'θ =', valeur: T3 - 273, unite: '°C', tol: .5,
+        diag: v => proche(v, T3 + 273) ? 'Des K aux °C, on <b>retire</b> 273.' : proche(v, 273 - T3) ? 'Attention au signe : θ = T − 273.' : 'θ = T − 273.',
+        solution: `<p class="crs-calc">θ = ${fmt(T3)} − 273 = ${c(fmt(T3 - 273) + ' °C')}</p>` }] },
   ]);
   return carte;
 }
@@ -69,28 +69,28 @@ function etape2(c_) {
   const carte = c_.carte('2. Une différence de température');
   c_.ajouter(carte, `<div class="cours-bloc">
       <p>Pour un transfert thermique, on calcule souvent l'<b>écart</b> entre la température du côté chaud et celle du côté froid.</p>
-      <div class="cle"><p class="crs-formule">ΔT = T<sub>chaud</sub> − T<sub>froid</sub></p><p>Une <b>différence</b> de température a la <b>même valeur</b> en kelvins et en degrés Celsius : les « + 273 » s'annulent.</p></div>
+      <div class="cle"><p class="crs-formule">ΔT = T<sub>chaud</sub> − T<sub>froid</sub></p><p>Une <b>différence</b> de température a la <b>même valeur</b> en kelvins et en degrés Celsius : les « + 273 » s'annulent.</p></div>
     </div>
     ${exemple(`<p>Intérieur à 19 °C, extérieur à 5 °C :</p>
-      <p class="crs-calc">ΔT = 19 − 5 = 14 °C, soit <span class="c">ΔT = 14 K</span><br>(en kelvins : 292 − 278 = 14 K, le même écart)</p>
+      <p class="crs-calc">ΔT = 19 − 5 = 14 °C, soit <span class="c">ΔT = 14 K</span><br>(en kelvins : 292 − 278 = 14 K, le même écart)</p>
       <p>Avec des températures négatives, attention aux signes : hôtel de glace à −3 °C, extérieur à −20 °C :</p>
-      <p class="crs-calc">ΔT = −3 − (−20) = −3 + 20 = <span class="c">17 K</span></p>`)}`);
+      <p class="crs-calc">ΔT = −3 − (−20) = −3 + 20 = <span class="c">17 K</span></p>`)}`);
   const [a, b] = hasard([[2, -12], [4, -9], [1, -15], [3, -18], [5, -8]]);   // une seule température négative
   const [x, y] = hasard([[22, 35], [20, 31], [24, 38]]);
   const d = hasard([12, 17, 25, 30]);
   c_.aToi(carte, [
     { titre: 'Une température négative', enonce: `<p>Il fait ${fmt(a)} °C d'un côté d'une paroi et ${fmt(b)} °C de l'autre.</p>`,
-      parties: [{ type: 'nombre', q: 'Calcule l\'écart de température ΔT = T<sub>chaud</sub> − T<sub>froid</sub>.', label: 'ΔT =', valeur: a - b, unite: 'K', tol: .01, signe: true,
-        diag: v => proche(v, a + b) || proche(v, -(a + b)) || proche(v, Math.abs(a) - Math.abs(b)) ? `Soustraire un nombre négatif, c'est ajouter son opposé : ${fmt(a)} − (${fmt(b)}) = ${fmt(a)} + ${fmt(-b)}.` : proche(v, b - a) ? 'Commence par la température la plus chaude : ΔT est positif.' : 'ΔT = T<sub>chaud</sub> − T<sub>froid</sub>.',
-        solution: `<p class="crs-calc">Le côté chaud est à ${fmt(a)} °C.<br>ΔT = ${fmt(a)} − (${fmt(b)}) = ${fmt(a)} + ${fmt(-b)} = ${c(fmt(a - b) + ' K')}</p>` }] },
+      parties: [{ type: 'nombre', q: 'Calcule l\'écart de température ΔT = T<sub>chaud</sub> − T<sub>froid</sub>.', label: 'ΔT =', valeur: a - b, unite: 'K', tol: .01, signe: true,
+        diag: v => proche(v, a + b) || proche(v, -(a + b)) || proche(v, Math.abs(a) - Math.abs(b)) ? `Soustraire un nombre négatif, c'est ajouter son opposé : ${fmt(a)} − (${fmt(b)}) = ${fmt(a)} + ${fmt(-b)}.` : proche(v, b - a) ? 'Commence par la température la plus chaude : ΔT est positif.' : 'ΔT = T<sub>chaud</sub> − T<sub>froid</sub>.',
+        solution: `<p class="crs-calc">Le côté chaud est à ${fmt(a)} °C.<br>ΔT = ${fmt(a)} − (${fmt(b)}) = ${fmt(a)} + ${fmt(-b)} = ${c(fmt(a - b) + ' K')}</p>` }] },
     { titre: 'L\'extérieur plus chaud', enonce: `<p>En été, il fait ${x} °C dans un bureau climatisé et ${y} °C dehors.</p>`,
-      parties: [{ type: 'nombre', q: 'Calcule l\'écart de température.', label: 'ΔT =', valeur: y - x, unite: 'K', tol: .01,
-        diag: v => proche(v, x - y) ? 'Le côté chaud est l\'extérieur : ΔT = T<sub>chaud</sub> − T<sub>froid</sub> est positif.' : 'ΔT = T<sub>chaud</sub> − T<sub>froid</sub>.',
-        solution: `<p class="crs-calc">ΔT = ${y} − ${x} = ${c(fmt(y - x) + ' K')}</p>` }] },
-    QCM('En kelvins ?', '', `Un écart de température vaut ΔT = ${d} °C. Combien vaut-il en kelvins ?`,
-      [o('ok', `${d} K`), o('a', `${d + 273} K`), o('b', `${d - 273} K`)], 'ok',
+      parties: [{ type: 'nombre', q: 'Calcule l\'écart de température.', label: 'ΔT =', valeur: y - x, unite: 'K', tol: .01,
+        diag: v => proche(v, x - y) ? 'Le côté chaud est l\'extérieur : ΔT = T<sub>chaud</sub> − T<sub>froid</sub> est positif.' : 'ΔT = T<sub>chaud</sub> − T<sub>froid</sub>.',
+        solution: `<p class="crs-calc">ΔT = ${y} − ${x} = ${c(fmt(y - x) + ' K')}</p>` }] },
+    QCM('En kelvins ?', '', `Un écart de température vaut ΔT = ${d} °C. Combien vaut-il en kelvins ?`,
+      [o('ok', `${d} K`), o('a', `${d + 273} K`), o('b', `${fmt(d - 273)} K`)], 'ok',
       { a: 'On ajoute 273 à une température, pas à un écart : les « + 273 » des deux températures s\'annulent.', b: 'Un écart garde la même valeur : on n\'ajoute ni ne retire 273.' },
-      `<p>ΔT = ${d} K : une différence de température a la même valeur en K et en °C.</p>`),
+      `<p>ΔT = ${d} K : une différence de température a la même valeur en K et en °C.</p>`),
   ]);
   return carte;
 }
@@ -164,7 +164,7 @@ function etape4(c_) {
 /* ---------- À retenir ---------- */
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p class="crs-formule">T (K) = θ (°C) + 273</p><p>0 K = −273 °C (zéro absolu). Une différence de température a la même valeur en K et en °C.</p></div>
+  c_.ajouter(carte, `<div class="cle"><p class="crs-formule">T (K) = θ (°C) + 273</p><p>0 K = −273 °C (zéro absolu). Une différence de température a la même valeur en K et en °C.</p></div>
     <div class="cle"><p>Trois modes de transfert thermique : <b>conduction</b> (solide, de proche en proche), <b>convection</b> (déplacement d'un fluide), <b>rayonnement</b> (sans support matériel).</p></div>
     <div class="cle"><p>Le transfert thermique va toujours <b>du chaud vers le froid</b>.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1_questions.html">Questions sur la température et les transferts →</a>

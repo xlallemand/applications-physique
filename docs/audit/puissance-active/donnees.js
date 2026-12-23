@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "puissance-active",
  "titre": "Audit : puissances active et apparente",
  "date": "23/12/2026, branche TSpe",
- "resume": "<p>Très bonnes activités guidées sur la valeur efficace et le déphasage, calculs justes. À corriger d'abord : ce que dit la plaque d'un moteur ou d'un micro-ondes, et les graphiques illisibles sur téléphone.</p><p><b>7 propositions</b> (PT-01 à PT-07). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>7 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>Contrôles : 11 pages sans erreur à 390 et 1280 px, 640 questions de la série 4 et 320 de la série 3 tirées sans anomalie, typographie. Le composant des graphiques avec règle est partagé : lecture graphique et période et fréquence recontrôlées. Non testé : règle au doigt, Safari sur iPhone.</p>",
  "verifie": [
   "Lecture du texte affiché par les 2 cours, les 2 séries et les 4 fiches, et de toutes les questions des 2 activités (11 et 14), explications comprises.",
   "Séries tirées 60 fois (600 questions par série) : la réponse affichée par la correction est toujours acceptée.",
@@ -21,9 +21,12 @@ window.AUDIT = {
    "prop": "Limiter la règle aux appareils domestiques, ajouter une phrase : « Sur la plaque d'un moteur, la puissance indiquée est souvent la puissance utile P<sub>u</sub> : lis bien l'énoncé », et retirer le micro-ondes du tirage.",
    "ou": "module_4_cours.html, fiche_4.html, module_4_exercices.html",
    "page": "modules/module_4_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": ""
+   "commit": "a4cad7e",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "La règle « puissance marquée = P » est limitée aux appareils domestiques ; un encadré prévient pour la plaque d'un moteur (cours, bilan, fiche). Les énoncés de moteurs disent maintenant « absorbe » ou « utiles ». Micro-ondes retiré."
   },
   {
    "id": "PT-02",
@@ -35,9 +38,12 @@ window.AUDIT = {
    "prop": "Dessiner les graphiques à la largeur de l'écran, avec des textes d'au moins 10 px, comme dans les activités 1 et 2.",
    "ou": "pa-outils.js (graphiques et règle)",
    "page": "modules/module_3_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": ""
+   "commit": "9bb6db0",
+   "avant": "captures/02.jpg",
+   "apres": "captures/02-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Sur téléphone, tous les textes des graphiques et de la règle font au moins 10 px ; une graduation sur deux quand elles sont serrées."
   },
   {
    "id": "PT-03",
@@ -49,9 +55,12 @@ window.AUDIT = {
    "prop": "Prendre VA partout pour S, et accepter W en le signalant.",
    "ou": "module_4_cours.html, module_4_exercices.html, fiche_4.html",
    "page": "modules/module_4_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": ""
+   "commit": "739dccb",
+   "avant": "captures/03.jpg",
+   "apres": "captures/03-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "S est en VA dans le cours, la fiche et la série ; une phrase signale que certains énoncés écrivent W."
   },
   {
    "id": "PT-04",
@@ -63,9 +72,12 @@ window.AUDIT = {
    "prop": "« ≈ 1,04 × 10<sup>3</sup> VA » ou 1 035 VA ; 4,00 A ; demander le rendement et k à 2 chiffres.",
    "ou": "module_4_exercices.html",
    "page": "modules/module_4_exercices.html",
-   "commit": "",
-   "avant": "",
-   "apres": ""
+   "commit": "eba4fe9",
+   "avant": "captures/04.jpg",
+   "apres": "captures/04-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "« S = 230 × 4,5 = 1 035 VA », « 4,00 A » ; k et η demandés à 2 chiffres significatifs."
   },
   {
    "id": "PT-05",
@@ -77,9 +89,12 @@ window.AUDIT = {
    "prop": "Une phrase dans le bilan et la fiche 2, une question dans la série 4.",
    "ou": "module_2.html, fiche_2.html, module_4_exercices.html",
    "page": "modules/module_2.html",
-   "commit": "",
-   "avant": "",
-   "apres": ""
+   "commit": "fed1203",
+   "avant": "captures/05.jpg",
+   "apres": "captures/05-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Condensateurs : un encadré dans le bilan de l'activité 2 et la fiche 2, une question dans la série 4."
   },
   {
    "id": "PT-06",
@@ -91,9 +106,12 @@ window.AUDIT = {
    "prop": "Une explication par mauvais résultat : « 1 290 W = P / η : la puissance utile est plus petite que P. »",
    "ou": "module_4_exercices.html",
    "page": "modules/module_4_exercices.html",
-   "commit": "",
-   "avant": "",
-   "apres": ""
+   "commit": "03b3b0f",
+   "avant": "captures/06.jpg",
+   "apres": "captures/06-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Chaque mauvais résultat des questions « Calcul » a son explication."
   },
   {
    "id": "PT-07",
@@ -105,9 +123,13 @@ window.AUDIT = {
    "prop": "Correction automatique avec l'outil du dépôt, puis nouveau contrôle des pages affichées.",
    "ou": "pa.js, pages des modules",
    "page": "modules/module_3_questions.html",
-   "commit": "",
+   "commit": "e5f96b3",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Espaces insécables corrigées, contrôle des pages affichées."
   }
- ]
+ ],
+ "phase": "resultat"
 };

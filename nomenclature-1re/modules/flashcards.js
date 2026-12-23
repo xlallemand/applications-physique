@@ -63,13 +63,13 @@
           ] },
           { id: 'nom1-1a-classif', type: 'savoir', competence: 'Retrouver le nombre de liaisons avec la classification : cases vers la droite jusqu\'à la colonne des gaz nobles', faces: [
             { q: `<p>Comment retrouver le nombre de liaisons d'un atome avec la classification périodique ?</p>${fig(F.classifSans)}`,
-              r: `<p><b>Nombre de liaisons = nombre de cases vers la droite jusqu'à la colonne des gaz nobles.</b></p>${fig(F.classif)}<p>C : 4 cases jusqu'au néon, 4 liaisons.</p>` },
+              r: `<p><b>Nombre de liaisons = nombre de cases vers la droite jusqu'à la colonne des gaz nobles.</b></p>${fig(F.classif)}<p>C : 4 cases jusqu'au néon, 4 liaisons.</p>` },
           ] },
         ] },
       { id: 'm1b', module: 1, titre: 'Formules développée et semi-développée', apres: ['module_1b_cours'], cartes: [
           { id: 'nom1-1b-ecritures', type: 'schema', competence: 'Reconnaître les deux écritures d\'une même molécule : semi-développée, développée', faces: [
             { q: `<p>Une même molécule, dessinée deux fois : comment s'appelle chaque écriture ① et ② ?</p>${fig(F.deux)}`,
-              r: `${fig(F.deuxNoms)}<p>① formule <b>semi-développée</b> ; ② formule <b>développée</b> (de Lewis).</p>` },
+              r: `${fig(F.deuxNoms)}<p>① formule <b>semi-développée</b> ; ② formule <b>développée</b> (avec les doublets non liants : schéma de Lewis).</p>` },
           ] },
           { id: 'nom1-1b-dev-semi', type: 'methode', competence: 'Passer de la formule développée à la formule semi-développée (« on enlève les liaisons des H et on les regroupe sur leur atome »)', outils: ['crayon'], faces: [
             { q: `<p>Écris la formule semi-développée de cette molécule.</p>${fig(F.devQ)}`,
@@ -77,7 +77,7 @@
           ] },
           { id: 'nom1-1b-brute', type: 'methode', competence: 'Écrire la formule brute d\'une molécule donnée en formule semi-développée', faces: [
             { q: `<p>Écris la formule brute de cette molécule.</p>${fig(F.brute)}`,
-              r: `${formule('C<sub>5</sub>H<sub>10</sub>O<sub>2</sub>')}<p>5 C ; H : 3 + 1 + 3 + 2 + 1 (OH) = 10 ; 2 O. D'abord les C, puis les H, puis les O.</p>` },
+              r: `${formule('C<sub>5</sub>H<sub>10</sub>O<sub>2</sub>')}<p>5 C ; H : 3 + 1 + 3 + 2 + 1 (OH) = 10 ; 2 O. D'abord les C, puis les H, puis les O.</p>` },
           ] },
         ] },
 
@@ -91,7 +91,7 @@
           ] },
           { id: 'nom1-2a-brute', type: 'formule', competence: 'Connaître la formule brute des alcanes CₙH₂ₙ₊₂ (n : nombre de C)', faces: [
             { q: '<p>La formule brute d\'un alcane ?</p><small>Que représente n ?</small>',
-              r: `${formule('C<sub>n</sub>H<sub>2n+2</sub>')}<p class="rev-unites">n : nombre d'atomes de carbone</p><p>Exemple : pentane, n = 5 : C<sub>5</sub>H<sub>12</sub>.</p>` },
+              r: `${formule('C<sub>n</sub>H<sub>2n+2</sub>')}<p class="rev-unites">n : nombre d'atomes de carbone</p><p>Exemple : pentane, n = 5 : C<sub>5</sub>H<sub>12</sub>.</p>` },
             { q: '<p>Données : un alcane à n atomes de carbone. Que peux-tu écrire ? Avec quelle formule ?</p>',
               r: `<p><b>Sa formule brute</b>, avec 2n + 2 atomes H :</p>${formule('C<sub>n</sub>H<sub>2n+2</sub>')}` },
           ] },
@@ -132,15 +132,15 @@
       { id: 'm3a', module: 3, titre: 'Alcools, aldéhydes, cétones, acides carboxyliques', apres: ['module_3a_cours'], cartes: [
           { id: 'nom1-3a-groupe', type: 'definition', competence: 'Donner les synonymes de famille (classe fonctionnelle) et de groupe fonctionnel (groupe caractéristique)', faces: [
             { q: '<p>Quel autre nom pour une <b>famille</b> de molécules ? Et pour un <b>groupe fonctionnel</b> ?</p>',
-              r: '<p>Famille = <b>classe fonctionnelle</b>.</p><p>Groupe fonctionnel = <b>groupe caractéristique</b> (le plus utilisé).</p>' },
+              r: '<p>Famille = <b>classe fonctionnelle</b>.</p><p>Groupe fonctionnel = <b>groupe caractéristique</b> (le plus utilisé).</p>' },
             { q: '<p>Quel autre nom pour une <b>classe fonctionnelle</b> ? Et pour un <b>groupe caractéristique</b> ?</p>',
-              r: '<p>Classe fonctionnelle = <b>famille</b>.</p><p>Groupe caractéristique = <b>groupe fonctionnel</b>.</p>' },
+              r: '<p>Classe fonctionnelle = <b>famille</b>.</p><p>Groupe caractéristique = <b>groupe fonctionnel</b>.</p>' },
           ] },
           { id: 'nom1-3a-carbonyle', type: 'reflexe', competence: 'Distinguer un aldéhyde d\'une cétone : place du C=O', faces: [
             { q: '<p>Une molécule a un groupe carbonyle C=O. Comment sais-tu si c\'est un aldéhyde ou une cétone ?</p>',
               r: `<p>On regarde <b>où est le C=O</b> : <b>au bout de la chaîne</b> (le C porte un H) : <b>aldéhyde</b> ; <b>entre deux C</b> : <b>cétone</b>.</p>${fig(F.ald)}${fig(F.cet)}` },
           ] },
-          { id: 'nom1-3a-carboxyle', type: 'reflexe', competence: 'Reconnaître le groupe carboxyle : acide ≠ alcool + cétone', faces: [
+          { id: 'nom1-3a-carboxyle', type: 'reflexe', competence: 'Reconnaître le groupe carboxyle : acide ≠ alcool + cétone', faces: [
             { q: `<p>Un élève voit un OH et un =O dans cette molécule : « un alcool et une cétone ». A-t-il raison ?</p>${fig(F.acideQ)}`,
               r: `<p><b>Non.</b> Le =O et le OH sont <b>sur le même C</b> : ensemble, ils forment un seul groupe, le <b>groupe carboxyle</b> (famille des acides carboxyliques).</p>${fig(F.acideE)}` },
           ] },
