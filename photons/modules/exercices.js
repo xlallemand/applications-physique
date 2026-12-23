@@ -133,7 +133,7 @@
     /* ---------- 3 ---------- */
     { id: '3', groupe: 'effet', titre: 'Une plaque de césium', desc: 'Travail d\'extraction à partir de λ_s, effet prévu sans calcul, énergie cinétique et vitesse maximales',
       contexte: `<p>Du césium est éclairé par une lumière monochromatique de longueur d'onde λ = 0,44 µm. La longueur d'onde seuil du césium pour l'effet photoélectrique est ${LS} = 0,64 µm.</p>
-        ${donnees([`constante de Planck : h = ${HT} J·s`, `masse d'un électron : m<sub>e</sub> = ${MT} kg`, `célérité de la lumière dans le vide : c = ${CT} ${MS} (ajoutée)`])}`,
+        ${donnees([`constante de Planck : h = ${HT} J·s`, `masse d'un électron : m<sub>e</sub> = ${MT} kg`, `célérité de la lumière dans le vide : c = ${CT} ${MS}`])}`,
       parties: () => [
         scient(`1. Calcule le travail d'extraction ${WEXT} du césium.`, `${WEXT} =`, E3.w, 'J',
           demo([`${WEXT} = ${fr('hc', LS)}`, `= ${fr(`${HT} × ${CT}`, '0,64 × 10<sup>−6</sup>')}`, `≈ ${c(sci(E3.w, 2) + ' J')}`]),
@@ -175,7 +175,7 @@
         ${PHO.figLenard()}
         <p>Une tension est appliquée entre le métal et le collecteur : elle empêche les électrons de rejoindre le collecteur. La tension nécessaire pour que l'intensité du courant soit nulle est appelée tension d'arrêt U<sub>a</sub>. L'énergie cinétique maximale des électrons émis vaut alors ${EC}<sub>max</sub> = e × U<sub>a</sub> (${EC}<sub>max</sub> en J, e en C, U<sub>a</sub> en V).</p>
         <p>Une plaque de cuivre est illuminée par une radiation ultraviolette de longueur d'onde λ = 171 nm : on trouve une tension d'arrêt U<sub>a</sub> = 2,80 V.</p>
-        ${donnees([`constante de Planck : h = ${HT} J·s`, `charge élémentaire : e = ${EVT} C`, `masse de l'électron : m<sub>e</sub> = ${MT} kg`, `célérité de la lumière dans le vide : c = ${CT} ${MS} (ajoutée)`])}`,
+        ${donnees([`constante de Planck : h = ${HT} J·s`, `charge élémentaire : e = ${EVT} C`, `masse de l'électron : m<sub>e</sub> = ${MT} kg`, `célérité de la lumière dans le vide : c = ${CT} ${MS}`])}`,
       parties: () => [
         scient(`1. a. Calcule l'énergie cinétique maximale ${EC}<sub>max</sub> acquise par les électrons.`, `${EC}<sub>max</sub> =`, E5.ec, 'J',
           demo([`${EC}<sub>max</sub> = e × U<sub>a</sub>`, `= ${EVT} × 2,80`, `≈ ${c(sci(E5.ec, 3) + ' J')}`]), { diag: () => `${EC}<sub>max</sub> = e × U<sub>a</sub>.` }),
