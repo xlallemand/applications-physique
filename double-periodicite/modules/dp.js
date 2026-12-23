@@ -360,16 +360,22 @@ const DP = (function () {
     avancer(T() / 20);
     rendre();
   });
+  // téléphone : les graphes reviennent à l'écran quand on y affiche quelque chose
+  function versGraphes() {
+    if (matchMedia('(max-width: 640px)').matches) window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
   $('dp-zero').addEventListener('click', zero);
   bSuivre.addEventListener('click', () => {
     if (etat.demo && etat.demo.phase === 'fin') etat.demo = null;
     suivre();
+    versGraphes();
   });
   bPeriodes.addEventListener('click', () => {
     etat.periodes = !etat.periodes;
     bPeriodes.setAttribute('aria-pressed', etat.periodes);
     bPeriodes.textContent = etat.periodes ? 'Masquer les périodes' : 'Afficher les périodes';
     rendre();
+    if (etat.periodes) versGraphes();
   });
   bMasquer.addEventListener('click', () => {
     etat.masque = !etat.masque;

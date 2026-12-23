@@ -144,6 +144,21 @@ body { margin: 0; }
   .dp-panneau { overflow: visible; }
   .dp-tete { flex-wrap: wrap; }
 }
+/* tablette : dessins de mise en situation assez larges pour lire leurs légendes */
+@media (min-width: 641px) and (max-width: 899px) { .dp-situ > div { width: 150px; } }
+/* téléphone : les deux graphes tiennent ensemble au-dessus de la barre de lecture, fixée en bas */
+@media (max-width: 640px) {
+  .er-page.dp-ecran { padding-bottom: 78px; }
+  .dp-situ, .dp-tete h2 small { display: none; }
+  .dp-carte { padding: 8px 10px 4px; margin-bottom: 10px; }
+  .dp-tete { flex-wrap: nowrap; }
+  .dp-svg { min-height: 130px; height: clamp(130px, calc((100vh - 250px) / 2), 260px); height: clamp(130px, calc((100dvh - 250px) / 2), 260px); }
+  .dp-boutons {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; box-sizing: border-box;
+    padding: 9px 12px calc(9px + env(safe-area-inset-bottom, 0px));
+    background: var(--sheet); border-top: 1px solid var(--paper-3);
+  }
+}
 /* écran d'ordinateur peu haut : on resserre */
 @media (min-width: 900px) and (max-height: 700px) {
   .dp-panneau { gap: 10px; padding: 10px 14px; }
