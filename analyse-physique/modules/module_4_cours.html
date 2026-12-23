@@ -58,12 +58,13 @@ function etape1(c_) {
   c_.aToi(carte, [
     { titre: 'Peut-on boire cette eau ?', enonce: `<p>La norme de potabilité impose moins de 50 mg d'ions nitrate par litre. On dose les ions nitrate d'une eau de puits par spectrophotométrie (après réaction avec un réactif coloré) : la droite d'étalonnage a pour équation A = ${fmt(k)} × c<sub>m</sub> (c<sub>m</sub> en mg·L<sup>−1</sup>). L'eau du puits donne A = ${fmt(A)}. <b>Peut-on boire cette eau ?</b></p>`,
       parties: [
-        { type: 'choix', q: 'Par quoi commences-tu ?', options: [{ id: 'ok', label: 'Calculer la concentration en ions nitrate de l\'eau du puits' }, { id: 'n', label: 'Calculer l\'absorbance qu\'aurait une eau à 50 mg·L<sup>−1</sup>' }, { id: 'm', label: 'Calculer la masse d\'ions nitrate dans 1 L d\'eau' }], bonne: 'ok', colonne: true,
-          indices: { n: 'C\'est possible, mais le réflexe est plus sûr : calcule d\'abord la concentration inconnue, puis compare-la à la norme.', m: 'Pour trouver une masse, il faut d\'abord la concentration : c\'est le réflexe.' },
+        { type: 'choix', q: 'Par quoi commences-tu ?', options: [{ id: 'ok', label: 'Calculer la concentration en ions nitrate de l\'eau du puits' }, { id: 'n', label: 'Comparer directement A à 50' }, { id: 'm', label: 'Calculer la masse d\'ions nitrate dans 1 L d\'eau' }], bonne: 'ok', colonne: true,
+          indices: { n: 'A est une absorbance, 50 une concentration en mg·L<sup>−1</sup> : on ne compare que deux grandeurs de même nature.', m: 'Pour trouver une masse, il faut d\'abord la concentration : c\'est le réflexe.' },
           solution: '<p>La concentration d\'abord : c<sub>m</sub> = A / k.</p>' },
         { type: 'nombre', q: 'Calcule la concentration massique en ions nitrate de l\'eau du puits.', label: 'c<sub>m</sub> =', valeur: cm, rel: .015, signe: false, unite: 'mg·L<sup>−1</sup>' + CALC,
           diag: v => (proche(v, A * k, .03) ? 'c<sub>m</sub> = A / k : on divise par k.' : 'A = k × c<sub>m</sub> ⟺ c<sub>m</sub> = A / k.'),
-          solution: demo([`c<sub>m</sub> = ${fr('A', 'k')}`, `= ${fr(fmt(A), fmt(k))}`, `≈ ${c(cs(cm, 2) + ' mg·L<sup>−1</sup>')}`, `> ${cs(cm, 2)} mg·L<sup>−1</sup> ${cm < 50 ? '< 50 mg·L<sup>−1</sup> : l\'eau est potable (pour les nitrates)' : '> 50 mg·L<sup>−1</sup> : l\'eau n\'est pas potable'}`]) }] },
+          solution: demo([`c<sub>m</sub> = ${fr('A', 'k')}`, `= ${fr(fmt(A), fmt(k))}`, `≈ ${c(cs(cm, 2) + ' mg·L<sup>−1</sup>')}`, `> ${cs(cm, 2)} mg·L<sup>−1</sup> ${cm < 50 ? '< 50 mg·L<sup>−1</sup> : l\'eau est potable (pour les nitrates)' : '> 50 mg·L<sup>−1</sup> : l\'eau n\'est pas potable'}`,
+            '> autre méthode, juste aussi : comparer les absorbances', 'A<sub>limite</sub> = k × 50', `= ${fmt(k)} × 50`, '= 0,80', `> A = ${fmt(A)} ${A < .8 ? '&lt;' : '&gt;'} 0,80 : ${A < .8 ? 'moins' : 'plus'} de 50 mg·L<sup>−1</sup>`]) }] },
   ]);
   return carte;
 }

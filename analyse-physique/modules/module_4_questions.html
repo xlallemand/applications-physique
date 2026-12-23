@@ -58,10 +58,11 @@ function serum() {
 function nitrates() {
   const A = hasard([.58, .72, .86, .94]), k = 1.6e-2, cm = A / k;
   return { theme: 'Eau de puits', enonce: `<p>La norme de potabilité impose moins de 50 mg d'ions nitrate par litre. Droite d'étalonnage : A = ${fmt(k)} × c<sub>m</sub> (c<sub>m</sub> en mg·L<sup>−1</sup>). L'eau du puits donne A = ${fmt(A)}.</p><p><b>Peut-on boire cette eau ?</b></p>`,
-    parties: [commencer([['n', 'Calculer l\'absorbance d\'une eau à 50 mg·L<sup>−1</sup>, puis comparer'], ['m', 'Calculer la masse d\'eau à boire']]),
+    parties: [commencer([['n', 'Comparer directement A à 50'], ['m', 'Calculer la masse d\'eau à boire']]),
       nb('b) Calcule la concentration massique en ions nitrate de l\'eau. Conclus.', 'c<sub>m</sub> =', cm, 'mg·L<sup>−1</sup>', { rel: .015,
         diag: v => (proche(v, A * k, .03) ? 'c<sub>m</sub> = A / k : on divise.' : 'c<sub>m</sub> = A / k.'),
-        solution: demo([`c<sub>m</sub> = ${fr('A', 'k')}`, `= ${fr(fmt(A), fmt(k))}`, `≈ ${cs(cm, 2)} mg·L<sup>−1</sup>`, `> ${cm < 50 ? 'moins de 50 mg·L<sup>−1</sup> : eau potable (pour les nitrates)' : 'plus de 50 mg·L<sup>−1</sup> : eau non potable'}`]) })] };
+        solution: demo([`c<sub>m</sub> = ${fr('A', 'k')}`, `= ${fr(fmt(A), fmt(k))}`, `≈ ${cs(cm, 2)} mg·L<sup>−1</sup>`, `> ${cm < 50 ? 'moins de 50 mg·L<sup>−1</sup> : eau potable (pour les nitrates)' : 'plus de 50 mg·L<sup>−1</sup> : eau non potable'}`,
+          '> autre méthode, juste aussi : comparer les absorbances', 'A<sub>limite</sub> = k × 50', `= ${fmt(k)} × 50`, '= 0,80', `> A = ${fmt(A)} ${A < .8 ? '&lt;' : '&gt;'} 0,80 : ${A < .8 ? 'moins' : 'plus'} de 50 mg·L<sup>−1</sup>`]) })] };
 }
 function bonbon() {
   const A = hasard([.48, .52, .61]), k = .130, M = 792.8, c = A / k, m = c * 1e-6 * M * .100 * 1e3;
