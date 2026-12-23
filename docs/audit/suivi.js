@@ -611,7 +611,9 @@ window.SUIVI = {
    "dossier": "nomenclature-1re",
    "titre": "Nomenclature (Structure des entités organiques)",
    "groupe": "Autres applications",
-   "etape": "a-auditer"
+   "etape": "choix",
+   "prefixe": "NP",
+   "note": "5 propositions"
   },
   {
    "dossier": "periode-frequence",
