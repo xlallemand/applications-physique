@@ -96,16 +96,16 @@ function qPoint() {
 /* ---------- Groupe 3 : vocabulaire ---------- */
 const VOCAB = [
   () => fq.choix('Au point de fonctionnement d\'un moteur et de sa charge :', [o('eg', `${Tu} = ${Tr}`), o('max', `${Tu} est maximal`), o('zero', `${Tu} = 0`), o('sup', `${Tu} > ${Tr}`)], 'eg',
-    { melanger: false, indices: { max: 'Le couple maximal est le sommet de la caractéristique du moteur, pas le point de fonctionnement.', zero: `${Tu} = 0, c'est le fonctionnement à vide (sans charge).`, sup: 'Le point de fonctionnement est sur les deux courbes à la fois.' },
+    { indices: { max: 'Le couple maximal est le sommet de la caractéristique du moteur, pas le point de fonctionnement.', zero: `${Tu} = 0, c'est le fonctionnement à vide (sans charge).`, sup: 'Le point de fonctionnement est sur les deux courbes à la fois.' },
       solution: `<p>Le point de fonctionnement est l'intersection des deux caractéristiques : ${Tu} = ${Tr}.</p>` }),
   () => fq.choix('La zone utile d\'un moteur se situe :', [o('ok', 'entre la fréquence nominale et la fréquence à vide'), o('dem', 'entre le démarrage et le couple maximal'), o('max', 'autour du couple maximal'), o('vide', 'au-delà de la fréquence à vide')], 'ok',
-    { melanger: false, colonne: true, indices: { dem: 'Au démarrage, le moteur n\'est pas dans son régime de fonctionnement normal.', max: 'La zone utile est sur la partie de la courbe qui <b>descend</b>.', vide: 'Au-delà de la fréquence à vide, le moteur ne fournit plus de couple.' },
+    { colonne: true, indices: { dem: 'Au démarrage, le moteur n\'est pas dans son régime de fonctionnement normal.', max: 'La zone utile est sur la partie de la courbe qui <b>descend</b>.', vide: 'Au-delà de la fréquence à vide, le moteur ne fournit plus de couple.' },
       solution: '<p>La zone utile, meilleure zone de fonctionnement, est entre la fréquence nominale et la fréquence à vide.</p>' }),
   () => fq.choix('Un moteur tourne « à vide ». Cela signifie que :', [o('ok', 'son couple utile est nul'), o('arret', 'il est à l\'arrêt'), o('max', 'il fournit son couple maximal'), o('nom', 'il tourne à sa fréquence nominale')], 'ok',
-    { melanger: false, colonne: true, indices: { arret: 'À vide, il tourne (et même à sa plus grande fréquence) : il n\'entraîne simplement aucune charge.', max: 'Sans charge, il n\'a aucun couple à fournir.', nom: 'La fréquence nominale est plus faible que la fréquence à vide.' },
+    { colonne: true, indices: { arret: 'À vide, il tourne (et même à sa plus grande fréquence) : il n\'entraîne simplement aucune charge.', max: 'Sans charge, il n\'a aucun couple à fournir.', nom: 'La fréquence nominale est plus faible que la fréquence à vide.' },
       solution: '<p>À vide, sans charge, T<sub>u</sub> = 0 : c\'est là que la caractéristique coupe l\'axe horizontal.</p>' }),
   () => fq.choix('Quelles grandeurs sont écrites sur la plaque signalétique d\'un moteur ?', [o('ok', 'le couple maximal et la fréquence nominale'), o('vide', 'la fréquence à vide et le couple au démarrage'), o('pt', 'le point de fonctionnement')], 'ok',
-    { melanger: false, colonne: true, indices: { vide: 'Ces valeurs se lisent sur la caractéristique, mais ne sont pas celles qu\'on écrit sur le moteur.', pt: 'Le point de fonctionnement dépend de la charge entraînée : il n\'est pas écrit sur le moteur.' },
+    { colonne: true, indices: { vide: 'Ces valeurs se lisent sur la caractéristique, mais ne sont pas celles qu\'on écrit sur le moteur.', pt: 'Le point de fonctionnement dépend de la charge entraînée : il n\'est pas écrit sur le moteur.' },
       solution: '<p>Le couple maximal et la fréquence nominale sont écrits sur le moteur.</p>' }),
 ];
 function qVocab(k) { return { theme: 'Vocabulaire', parties: [VOCAB[k]()] }; }

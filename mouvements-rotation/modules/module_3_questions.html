@@ -93,7 +93,7 @@ function qForceCouple() {
 function qVersAxe() {
   return { theme: 'Bras de levier', enonce: '<p>On tire sur une clé avec une force dont la droite d\'action passe par l\'axe de l\'écrou.</p>',
     parties: [fq.choix('Que vaut le moment de cette force ?', [o('zero', 'M = 0'), o('FOA', 'M = F × OA'), o('max', 'Il est maximal'), o('neg', 'Il est négatif')], 'zero',
-      { melanger: false, indices: { FOA: 'Le bras de levier est la distance de l\'axe à la <b>droite d\'action</b> : ici elle est nulle.', max: 'Une force dirigée vers l\'axe ne fait pas tourner la clé.', neg: 'Le bras de levier est nul.' },
+      { indices: { FOA: 'Le bras de levier est la distance de l\'axe à la <b>droite d\'action</b> : ici elle est nulle.', max: 'Une force dirigée vers l\'axe ne fait pas tourner la clé.', neg: 'Le bras de levier est nul.' },
         solution: '<p>d = 0, donc M = F × 0 = 0 : la clé ne tourne pas.</p>' })] };
 }
 function qRegler() {
