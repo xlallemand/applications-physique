@@ -23,7 +23,9 @@ window.AUDIT = {
    "page": "modules/module_2.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "LG-02",
@@ -37,7 +39,9 @@ window.AUDIT = {
    "page": "modules/module_3.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "LG-03",
@@ -51,7 +55,9 @@ window.AUDIT = {
    "page": "modules/module_3.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "refuser",
+   "commentaire": ""
   },
   {
    "id": "LG-04",
@@ -65,7 +71,9 @@ window.AUDIT = {
    "page": "modules/module_2.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "LG-05",
@@ -79,7 +87,9 @@ window.AUDIT = {
    "page": "modules/fiche_1.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   }
  ]
 };

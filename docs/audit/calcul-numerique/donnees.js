@@ -24,7 +24,9 @@ window.AUDIT = {
    "page": "modules/seance.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "CN-02",
@@ -38,7 +40,9 @@ window.AUDIT = {
    "page": "modules/seance.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "CN-03",
@@ -52,7 +56,9 @@ window.AUDIT = {
    "page": "modules/seance.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "CN-04",
@@ -66,7 +72,9 @@ window.AUDIT = {
    "page": "modules/seance.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "CN-05",
@@ -80,7 +88,9 @@ window.AUDIT = {
    "page": "modules/seance.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "CN-06",
@@ -94,7 +104,9 @@ window.AUDIT = {
    "page": "modules/decouverte.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "refuser",
+   "commentaire": ""
   },
   {
    "id": "CN-07",
@@ -108,7 +120,9 @@ window.AUDIT = {
    "page": "modules/defi.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "CN-08",
@@ -122,7 +136,9 @@ window.AUDIT = {
    "page": "modules/seance.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "CN-09",
@@ -136,7 +152,9 @@ window.AUDIT = {
    "page": "modules/seance.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   }
  ]
 };

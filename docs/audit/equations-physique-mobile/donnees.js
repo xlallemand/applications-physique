@@ -24,7 +24,9 @@ window.AUDIT = {
    "page": "modules/seance.html#comp=MU3",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "refuser",
+   "commentaire": ""
   },
   {
    "id": "EPM-02",
@@ -38,7 +40,9 @@ window.AUDIT = {
    "page": "modules/decouverte.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "refuser",
+   "commentaire": ""
   },
   {
    "id": "EPM-03",
@@ -52,7 +56,9 @@ window.AUDIT = {
    "page": "modules/seance.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   }
  ]
 };

@@ -23,7 +23,9 @@ window.AUDIT = {
    "page": "modules/module_3.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "EQ-02",
@@ -37,7 +39,9 @@ window.AUDIT = {
    "page": "modules/module_3.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "refuser",
+   "commentaire": ""
   },
   {
    "id": "EQ-03",
@@ -51,7 +55,9 @@ window.AUDIT = {
    "page": "modules/module_7.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "EQ-04",
@@ -65,7 +71,9 @@ window.AUDIT = {
    "page": "modules/module_3.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "modifier",
+   "commentaire": "garder 3 points. Corriger seulement un membre vide donne juste le message."
   },
   {
    "id": "EQ-05",
@@ -79,7 +87,9 @@ window.AUDIT = {
    "page": "modules/module_3.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   }
  ]
 };

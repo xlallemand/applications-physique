@@ -24,7 +24,9 @@ window.AUDIT = {
    "page": "modules/seance.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "EG-02",
@@ -38,7 +40,9 @@ window.AUDIT = {
    "page": "modules/fiches.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "EG-03",
@@ -52,7 +56,9 @@ window.AUDIT = {
    "page": "modules/seance.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "EG-04",
@@ -66,7 +72,9 @@ window.AUDIT = {
    "page": "modules/suivi.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   }
  ]
 };

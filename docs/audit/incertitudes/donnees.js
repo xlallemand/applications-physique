@@ -23,7 +23,9 @@ window.AUDIT = {
    "page": "modules/module_4_questions.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "IN-02",
@@ -37,7 +39,9 @@ window.AUDIT = {
    "page": "modules/module_3b_cours.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "IN-03",
@@ -51,7 +55,9 @@ window.AUDIT = {
    "page": "modules/module_2_cours.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   }
  ]
 };

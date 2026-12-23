@@ -24,7 +24,9 @@ window.AUDIT = {
    "page": "index.html#training-4",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "PX-02",
@@ -38,7 +40,9 @@ window.AUDIT = {
    "page": "index.html#training-2",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "PX-03",
@@ -52,7 +56,9 @@ window.AUDIT = {
    "page": "index.html#training-1",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "PX-04",
@@ -66,7 +72,9 @@ window.AUDIT = {
    "page": "index.html#training-3",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "PX-05",
@@ -80,7 +88,9 @@ window.AUDIT = {
    "page": "index.html#training-3",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "PX-06",
@@ -94,7 +104,9 @@ window.AUDIT = {
    "page": "index.html#training-4",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "PX-07",
@@ -108,7 +120,9 @@ window.AUDIT = {
    "page": "index.html#training-1",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   }
  ]
 };

@@ -23,7 +23,9 @@ window.AUDIT = {
    "page": "modules/module_4_exercices.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "TE-02",
@@ -37,7 +39,9 @@ window.AUDIT = {
    "page": "modules/module_2_questions.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "TE-03",
@@ -51,7 +55,9 @@ window.AUDIT = {
    "page": "modules/module_4_exercices.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "TE-04",
@@ -65,7 +71,9 @@ window.AUDIT = {
    "page": "modules/module_2_cours.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "TE-05",
@@ -79,7 +87,9 @@ window.AUDIT = {
    "page": "modules/module_1_cours.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "TE-06",
@@ -93,7 +103,9 @@ window.AUDIT = {
    "page": "modules/module_1_questions.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "TE-07",
@@ -107,7 +119,9 @@ window.AUDIT = {
    "page": "modules/module_4_exercices.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "TE-08",
@@ -121,7 +135,9 @@ window.AUDIT = {
    "page": "modules/module_4_exercices.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "TE-09",
@@ -135,7 +151,9 @@ window.AUDIT = {
    "page": "modules/module_3_cours.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "modifier",
+   "commentaire": "annoncer « fais glisser le tableau »"
   },
   {
    "id": "TE-10",
@@ -149,7 +167,9 @@ window.AUDIT = {
    "page": "index.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   }
  ]
 };

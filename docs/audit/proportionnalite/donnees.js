@@ -24,7 +24,9 @@ window.AUDIT = {
    "page": "modules/module_5.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "PN-02",
@@ -38,7 +40,9 @@ window.AUDIT = {
    "page": "modules/module_3.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "PN-03",
@@ -52,7 +56,9 @@ window.AUDIT = {
    "page": "modules/module_2.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "PN-04",
@@ -66,7 +72,9 @@ window.AUDIT = {
    "page": "modules/module_6.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "PN-05",
@@ -80,7 +88,9 @@ window.AUDIT = {
    "page": "modules/module_6.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "PN-06",
@@ -94,7 +104,9 @@ window.AUDIT = {
    "page": "modules/module_5.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "PN-07",
@@ -108,7 +120,9 @@ window.AUDIT = {
    "page": "modules/fiche_2.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   }
  ]
 };

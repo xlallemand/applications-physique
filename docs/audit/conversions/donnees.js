@@ -24,7 +24,9 @@ window.AUDIT = {
    "page": "index.html#niveau-1",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "CV-02",
@@ -38,7 +40,9 @@ window.AUDIT = {
    "page": "index.html#niveau-4",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "modifier",
+   "commentaire": "il faut quand même être sûr de couvrir tous les préfixes"
   },
   {
    "id": "CV-03",
@@ -52,7 +56,9 @@ window.AUDIT = {
    "page": "index.html#niveau-3",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "CV-04",
@@ -66,7 +72,9 @@ window.AUDIT = {
    "page": "index.html#prefixes",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "CV-05",
@@ -80,7 +88,9 @@ window.AUDIT = {
    "page": "index.html#ex-sq",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "CV-06",
@@ -94,7 +104,9 @@ window.AUDIT = {
    "page": "index.html#niveau-1",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "CV-07",
@@ -108,7 +120,9 @@ window.AUDIT = {
    "page": "index.html#niveau-2",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "CV-08",
@@ -122,7 +136,9 @@ window.AUDIT = {
    "page": "index.html#astuces",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "modifier",
+   "commentaire": "Pour la phrase Mon Micro N'a Pas froid, mettre les bons guillemets, sans modifier la phrase."
   }
  ]
 };

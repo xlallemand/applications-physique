@@ -23,7 +23,9 @@ window.AUDIT = {
    "page": "modules/module_5c_cours.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "CE-02",
@@ -37,7 +39,9 @@ window.AUDIT = {
    "page": "modules/module_3_cours.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "CE-03",
@@ -51,7 +55,9 @@ window.AUDIT = {
    "page": "modules/module_5_questions.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "CE-04",
@@ -65,7 +71,9 @@ window.AUDIT = {
    "page": "modules/module_6.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "CE-05",
@@ -79,7 +87,9 @@ window.AUDIT = {
    "page": "modules/module_1_cours.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "modifier",
+   "commentaire": "ajouter que condensation pour gaz → liquide est un terme courant"
   },
   {
    "id": "CE-06",
@@ -93,7 +103,9 @@ window.AUDIT = {
    "page": "modules/module_3_cours.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "CE-07",
@@ -107,7 +119,9 @@ window.AUDIT = {
    "page": "modules/module_6.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "CE-08",
@@ -121,7 +135,9 @@ window.AUDIT = {
    "page": "modules/module_4_cours.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "CE-09",
@@ -135,7 +151,9 @@ window.AUDIT = {
    "page": "modules/module_3_questions.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "CE-10",
@@ -149,7 +167,9 @@ window.AUDIT = {
    "page": "index.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   }
  ]
 };

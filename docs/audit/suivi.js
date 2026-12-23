@@ -386,345 +386,345 @@ window.SUIVI = {
    "dossier": "energie-puissance",
    "titre": "Chapitre 1 : Énergie et puissance",
    "groupe": "Terminale STI2D",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "PU",
-   "note": "7 propositions"
+   "note": "Premier tour : 7 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "piles-accumulateurs",
    "titre": "Chapitre 2 : Piles et accumulateurs",
    "groupe": "Terminale STI2D",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "PA",
-   "note": "7 propositions"
+   "note": "Premier tour : 7 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "puissance-active",
    "titre": "Chapitre 3 : Puissances active et apparente",
    "groupe": "Terminale STI2D",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "PT",
-   "note": "7 propositions"
+   "note": "Premier tour : 7 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "transport-electricite",
    "titre": "Chapitre 4 : Transport et distribution de l'électricité",
    "groupe": "Terminale STI2D",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "TE",
-   "note": "10 propositions"
+   "note": "Premier tour : 9 validées, 1 à modifier, 0 refusées"
   },
   {
    "dossier": "transferts-thermiques",
    "titre": "Chapitre 5 : Flux et transferts thermiques",
    "groupe": "Terminale STI2D",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "TR",
-   "note": "8 propositions"
+   "note": "Premier tour : 8 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "principe-dynamique",
    "titre": "Chapitre 6 : Principe fondamental de la dynamique",
    "groupe": "Terminale STI2D",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "PD",
-   "note": "8 propositions"
+   "note": "Premier tour : 8 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "energie-cinetique",
    "titre": "Chapitre 7 : Théorème de l'énergie cinétique",
    "groupe": "Terminale STI2D",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "EC",
-   "note": "9 propositions"
+   "note": "Premier tour : 8 validées, 1 à modifier, 0 refusées"
   },
   {
    "dossier": "mouvements-rotation",
    "titre": "Chapitre 8 : Mouvements de rotation",
    "groupe": "Terminale STI2D",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "MR",
-   "note": "8 propositions"
+   "note": "Premier tour : 7 validées, 0 à modifier, 1 refusées"
   },
   {
    "dossier": "statique-fluides",
    "titre": "Chapitre 9 : Statique des fluides",
    "groupe": "Terminale STI2D",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "FL",
-   "note": "7 propositions"
+   "note": "Premier tour : 7 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "energie-lumiere",
    "titre": "Chapitre 10 : Énergie transportée par la lumière",
    "groupe": "Terminale STI2D",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "LU",
-   "note": "9 propositions"
+   "note": "Premier tour : 9 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "changements-etat",
    "titre": "Chapitre 11 : Changements d'état et transferts thermiques",
    "groupe": "Terminale STI2D",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "CE",
-   "note": "10 propositions"
+   "note": "Premier tour : 9 validées, 1 à modifier, 0 refusées"
   },
   {
    "dossier": "radioactivite",
    "titre": "Chapitre 12 : Radioactivité",
    "groupe": "Terminale STI2D",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "RA",
-   "note": "9 propositions"
+   "note": "Premier tour : 6 validées, 2 à modifier, 1 refusées"
   },
   {
    "dossier": "energie-nucleaire",
    "titre": "Chapitre 13 : Énergie nucléaire",
    "groupe": "Terminale STI2D",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "NU",
-   "note": "7 propositions"
+   "note": "Premier tour : 7 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "rappels-1ere-sti2d",
    "titre": "Rappels de 1ère STI2D",
    "groupe": "Terminale STI2D",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "RP",
-   "note": "5 propositions"
+   "note": "Premier tour : 5 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "combustions",
    "titre": "Chapitre 14 : Combustions",
    "groupe": "Terminale STI2D",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "CO",
-   "note": "8 propositions"
+   "note": "Premier tour : 8 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "oxydoreduction-STI2D",
    "titre": "Chapitre 15 : Oxydoréduction (piles et accumulateurs)",
    "groupe": "Terminale STI2D",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "OR",
-   "note": "9 propositions"
+   "note": "Premier tour : 6 validées, 2 à modifier, 1 refusées"
   },
   {
    "dossier": "acides-bases",
    "titre": "Chapitre 16 : Acides et bases",
    "groupe": "Terminale STI2D",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "AC",
-   "note": "8 propositions"
+   "note": "Premier tour : 7 validées, 0 à modifier, 1 refusées"
   },
   {
    "dossier": "spectre-signal",
    "titre": "Chapitre 17 : Spectre d'un signal périodique",
    "groupe": "Terminale STI2D",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "SS",
-   "note": "7 propositions"
+   "note": "Premier tour : 6 validées, 0 à modifier, 1 refusées"
   },
   {
    "dossier": "ondes-sonores",
    "titre": "Chapitre 18 : Ondes sonores",
    "groupe": "Terminale STI2D",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "SN",
-   "note": "8 propositions"
+   "note": "Premier tour : 8 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "ondes-electromagnetiques",
    "titre": "Chapitre 19 : Ondes électromagnétiques",
    "groupe": "Terminale STI2D",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "EM",
-   "note": "11 propositions"
+   "note": "Premier tour : 11 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "atome-ions",
    "titre": "Atome et ions",
    "groupe": "Autres applications",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "AI",
-   "note": "7 propositions"
+   "note": "Premier tour : 6 validées, 1 à modifier, 0 refusées"
   },
   {
    "dossier": "avancement-reaction",
    "titre": "Avancement d'une réaction",
    "groupe": "Autres applications",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "AV",
-   "note": "10 propositions"
+   "note": "Premier tour : 8 validées, 0 à modifier, 2 refusées"
   },
   {
    "dossier": "calcul-numerique",
    "titre": "Calcul numérique",
    "groupe": "Autres applications",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "CN",
-   "note": "9 propositions"
+   "note": "Premier tour : 8 validées, 0 à modifier, 1 refusées"
   },
   {
    "dossier": "classification-periodique",
    "titre": "Classification périodique",
    "groupe": "Autres applications",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "CL",
-   "note": "6 propositions"
+   "note": "Premier tour : 6 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "conversions",
    "titre": "Conversions",
    "groupe": "Autres applications",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "CV",
-   "note": "8 propositions"
+   "note": "Premier tour : 6 validées, 2 à modifier, 0 refusées"
   },
   {
    "dossier": "dilution",
    "titre": "Dilution d'une solution",
    "groupe": "Autres applications",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "DL",
-   "note": "5 propositions"
+   "note": "Premier tour : 5 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "equations-college",
    "titre": "Équations du 1er degré",
    "groupe": "Autres applications",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "EG",
-   "note": "4 propositions"
+   "note": "Premier tour : 4 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "equations-en-physique",
    "titre": "Équations en physique",
    "groupe": "Autres applications",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "EQ",
-   "note": "5 propositions"
+   "note": "Premier tour : 3 validées, 1 à modifier, 1 refusées"
   },
   {
    "dossier": "equations-physique-mobile",
    "titre": "Équations en physique (smartphone)",
    "groupe": "Autres applications",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "EPM",
-   "note": "3 propositions"
+   "note": "Premier tour : 1 validées, 0 à modifier, 2 refusées"
   },
   {
    "dossier": "forces-vitesse",
    "titre": "Somme des forces et variation de la vitesse",
    "groupe": "Autres applications",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "FV",
-   "note": "4 propositions"
+   "note": "Premier tour : 4 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "fractions-college",
    "titre": "Fractions",
    "groupe": "Autres applications",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "FR",
-   "note": "4 propositions"
+   "note": "Premier tour : 4 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "lecture-graphique",
    "titre": "Lecture graphique",
    "groupe": "Autres applications",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "LG",
-   "note": "5 propositions"
+   "note": "Premier tour : 4 validées, 0 à modifier, 1 refusées"
   },
   {
    "dossier": "lentilles",
    "titre": "Image par une lentille convergente",
    "groupe": "Autres applications",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "LC",
-   "note": "4 propositions"
+   "note": "Premier tour : 4 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "nomenclature-1re",
    "titre": "Nomenclature (Structure des entités organiques)",
    "groupe": "Autres applications",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "NP",
-   "note": "5 propositions"
+   "note": "Premier tour : 5 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "periode-frequence",
    "titre": "Période et fréquence d'un signal",
    "groupe": "Autres applications",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "PF",
-   "note": "5 propositions"
+   "note": "Premier tour : 5 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "proportionnalite",
    "titre": "Proportionnalité",
    "groupe": "Autres applications",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "PN",
-   "note": "7 propositions"
+   "note": "Premier tour : 7 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "puissances-10",
    "titre": "Puissances de 10",
    "groupe": "Autres applications",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "PX",
-   "note": "7 propositions"
+   "note": "Premier tour : 7 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "refraction",
    "titre": "Réfraction et loi de Snell-Descartes",
    "groupe": "Autres applications",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "RF",
-   "note": "5 propositions"
+   "note": "Premier tour : 5 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "spectres-etoiles",
    "titre": "Spectres et étoiles",
    "groupe": "Autres applications",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "SE",
-   "note": "6 propositions"
+   "note": "Premier tour : 6 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "incertitudes",
    "titre": "Incertitudes de mesure",
    "groupe": "Autres applications",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "IN",
-   "note": "3 propositions"
+   "note": "Premier tour : 3 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "incertitudes-sti2d",
    "titre": "Incertitudes de mesure (STI2D)",
    "groupe": "Autres applications",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "IT",
-   "note": "4 propositions"
+   "note": "Premier tour : 4 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "incertitudes-1re",
    "titre": "Incertitudes de mesure (1re spé)",
    "groupe": "Autres applications",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "IP",
-   "note": "3 propositions"
+   "note": "Premier tour : 3 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "incertitudes-2de",
    "titre": "Incertitudes de mesure (2de)",
    "groupe": "Autres applications",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "IS",
-   "note": "2 propositions"
+   "note": "Premier tour : 2 validées, 0 à modifier, 0 refusées"
   }
  ],
  "jauge": [
