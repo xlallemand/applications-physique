@@ -79,13 +79,13 @@
       zone.innerHTML = '';
       const s = enCours();
       if (s) {
-        zone.appendChild(carteReprise('Ta séance en cours', CN.pluriel(s.res.length, 'question') + ' sur ' + NB + ' · Score : ' + s.points + ' pts', s.res.length, NB, () => {
+        zone.appendChild(carteReprise('Ta séance en cours', CN.pluriel(s.res.length, 'question') + ' sur ' + NB + ' · Score : ' + s.points + ' pts', s.res.length, NB, () => {
           ({ plan, points, res } = s); k = res.length;
           if (k < NB) question(); else fin();
         }));
       }
       const c = el('div', 'er-card');
-      c.appendChild(el('h3', 'cn-h3', (s ? 'Nouvelle séance' : 'Ta séance') + ' : ' + NB + ' questions'));
+      c.appendChild(el('h3', 'cn-h3', (s ? 'Nouvelle séance' : 'Ta séance') + ' : ' + NB + ' questions'));
       // thème (mode automatique)
       if (auto) {
         c.appendChild(el('p', 'cn-lab', 'Thème'));

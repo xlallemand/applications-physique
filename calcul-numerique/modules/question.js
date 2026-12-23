@@ -32,7 +32,7 @@
     if (r.erreur) return { format: r.erreur };
     if (p.entier && Math.round(r.v) !== r.v) return { format: 'Écris un nombre entier.' };
     if (N.egal(r.v, p.v, p.rel)) {
-      if (p.forme === 'sci' && !r.sci) return { faux: 'La valeur est juste, mais ce n’est pas l’écriture scientifique : le nombre devant la puissance de 10 doit être compris entre 1 et 10 (1 ≤ a &lt; 10).' };
+      if (p.forme === 'sci' && !r.sci) return { faux: 'La valeur est juste, mais ce n’est pas l’écriture scientifique : le nombre devant la puissance de 10 doit être compris entre 1 et 10 (1 ≤ a &lt; 10).' };
       if (p.forme === 'dec' && r.e !== null) return { faux: 'La valeur est juste, mais écris-la en écriture décimale, sans puissance de 10.' };
       if (p.cs && !(r.csMin <= p.cs && p.cs <= r.cs)) return { faux: 'La valeur est juste, mais elle est écrite avec ' + r.cs + ' chiffre' + (r.cs > 1 ? 's' : '') + ' significatif' + (r.cs > 1 ? 's' : '') + ' : il en faut ' + p.cs + (r.cs < p.cs ? '. Garde les zéros qui comptent (par exemple 3,0 ou 10,0).' : '.') };
       return { ok: true };

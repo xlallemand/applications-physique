@@ -508,11 +508,11 @@
      note : avertissement (stockage séparé de l'application installée sur iPhone, iPad et Mac) */
   const NOTE_SEPAREE = 'L’application installée ne reprend pas ce que tu as fait dans le navigateur : enregistre d’abord une copie ici, puis, dans l’application, touche « Restaurer une copie ».';
   const SITUATIONS = {
-    'ios-safari': { groupe: 'Téléphone ou tablette', nom: 'iPhone / iPad · Safari', note: NOTE_SEPAREE, etapes: [
+    'ios-safari': { groupe: 'Téléphone ou tablette', nom: 'iPhone / iPad · Safari', note: NOTE_SEPAREE, etapes: [
       'Touche le bouton <b>Partager</b> (carré avec une flèche vers le haut). Tu ne le vois pas ? Touche d’abord <b>⋯</b> à côté de l’adresse.',
       'Fais défiler et choisis « <b>Sur l’écran d’accueil</b> ».',
       'Touche « <b>Ajouter</b> », puis ouvre l’application depuis son icône.'] },
-    'ios-autre': { groupe: 'Téléphone ou tablette', nom: 'iPhone / iPad · Chrome, Edge ou Firefox', note: NOTE_SEPAREE, etapes: [
+    'ios-autre': { groupe: 'Téléphone ou tablette', nom: 'iPhone / iPad · Chrome, Edge ou Firefox', note: NOTE_SEPAREE, etapes: [
       'Touche le bouton <b>Partager</b> (carré avec une flèche vers le haut), dans la barre d’adresse ou dans le menu <b>⋯</b>.',
       'Choisis « <b>Sur l’écran d’accueil</b> », puis « <b>Ajouter</b> ».',
       'Tu ne trouves pas « Sur l’écran d’accueil » ? Ouvre cette page dans <b>Safari</b> et suis la marche à suivre de Safari.'] },

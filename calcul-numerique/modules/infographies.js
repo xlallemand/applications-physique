@@ -45,7 +45,7 @@
       h += caseC('1', '', 'un');
       leg = p10(n) + ' : <b>' + (-n) + ' zéro' + (-n > 1 ? 's' : '') + '</b> (en comptant celui avant la virgule), puis le 1';
     }
-    return '<figure class="cn-fig"><div class="cn-cases" role="img" aria-label="' + N.nb(Math.pow(10, n)) + '">' + h + '</div><figcaption>' + leg + ' : ' + p10(n) + ' = ' + N.nb(Math.pow(10, n)) + '</figcaption></figure>';
+    return '<figure class="cn-fig"><div class="cn-cases" role="img" aria-label="' + N.nb(Math.pow(10, n)) + '">' + h + '</div><figcaption>' + leg + ' : ' + p10(n) + ' = ' + N.nb(Math.pow(10, n)) + '</figcaption></figure>';
   }
 
   /* ---------- La virgule qui saute ---------- */
@@ -108,7 +108,7 @@
       h += k <= n ? caseC(c, k, 'cs') : k === n + 1 ? caseC(c, '?', 'suiv') : caseC(c, '', 'gris');
     }
     // le chiffre suivant décide : 5 ou plus, le dernier chiffre gardé augmente ; sinon il reste
-    const dit = suiv >= 5 ? suiv + ' ≥ 5 : on augmente de 1 le dernier chiffre gardé' : suiv + ' &lt; 5 : on garde le dernier chiffre tel quel';
+    const dit = suiv >= 5 ? suiv + ' ≥ 5 : on augmente de 1 le dernier chiffre gardé' : suiv + ' &lt; 5 : on garde le dernier chiffre tel quel';
     return '<figure class="cn-fig"><div class="cn-cases" role="img" aria-label="' + t + ' arrondi à ' + n + ' chiffres significatifs : ' + res + '">' + h + '</div><figcaption>On garde ' + n + ' chiffres ; le <span class="cn-suiv">suivant</span> vaut ' + dit + ' → <b>' + res + '</b></figcaption></figure>';
   }
 
@@ -133,7 +133,7 @@
   function echellePref() {
     return '<figure class="cn-fig cn-fig-large"><div class="cn-echelle">' +
       '<div class="cn-ech-col cn-ech-g"><p class="cn-ech-t">Les grands <small>exposant positif</small></p><ul>' + GRANDS.map(rangP).join('') + '</ul></div>' +
-      '<div class="cn-ech-u"><b>unité</b> ' + p10(0) + ' = 1<small>m, g, s, A, W, L…</small></div>' +
+      '<div class="cn-ech-u"><b>unité</b> ' + p10(0) + ' = 1<small>m, g, s, A, W, L…</small></div>' +
       '<div class="cn-ech-col cn-ech-p"><p class="cn-ech-t">Les petits <small>exposant négatif</small></p><ul>' + PETITS.map(rangP).join('') + '</ul></div>' +
       '</div><figcaption>En gras : les préfixes qui vont de 3 en 3, les plus utilisés en physique.</figcaption></figure>';
   }
@@ -144,8 +144,8 @@
       carte('3️⃣', 'De 3 en 3', '<p class="cn-memo-l"><span class="cn-nw"><b>k</b> 10<sup>3</sup></span> → <span class="cn-nw"><b>M</b> 10<sup>6</sup></span> → <span class="cn-nw"><b>G</b> 10<sup>9</sup></span> → <span class="cn-nw"><b>T</b> 10<sup>12</sup></span></p><p class="cn-memo-l"><span class="cn-nw"><b>m</b> 10<sup>−3</sup></span> → <span class="cn-nw"><b>µ</b> 10<sup>−6</sup></span> → <span class="cn-nw"><b>n</b> 10<sup>−9</sup></span> → <span class="cn-nw"><b>p</b> 10<sup>−12</sup></span> → <span class="cn-nw"><b>f</b> 10<sup>−15</sup></span></p>') +
       carte('💾', 'Les grands : les fichiers', '<ul class="cn-memo-li"><li>un texte : quelques <b>k</b>o <span>10<sup>3</sup></span></li><li>une photo : quelques <b>M</b>o <span>10<sup>6</sup></span></li><li>un film : quelques <b>G</b>o <span>10<sup>9</sup></span></li><li>un disque dur : quelques <b>T</b>o <span>10<sup>12</sup></span></li></ul>') +
       carte('🎤', 'Les petits : « Mon Micro N’a Pas Froid »', '<div class="cn-mots">' + mot('Mon', 'milli', -3) + mot('Micro', 'micro', -6) + mot('N’a', 'nano', -9) + mot('Pas', 'pico', -12) + mot('Froid', 'femto', -15) + '</div>') +
-      carte('🪙', 'Centi et déci : la vie courante', '<ul class="cn-memo-li"><li>un <b>c</b>entime = 1/100 d’euro : <span>c = 10<sup>−2</sup></span></li><li>un <b>d</b>ixième (la 1<sup>re</sup> décimale) : <span>d = 10<sup>−1</sup></span></li></ul>') +
-      carte('🏅', 'Déca et hecto : 10 et 100', '<ul class="cn-memo-li"><li>un <b>déca</b>thlon : 10 épreuves : <span>da = 10<sup>1</sup></span></li><li>un <b>h</b>ectare : 100 ares : <span>h = 10<sup>2</sup></span></li></ul>') +
+      carte('🪙', 'Centi et déci : la vie courante', '<ul class="cn-memo-li"><li>un <b>c</b>entime = 1/100 d’euro : <span>c = 10<sup>−2</sup></span></li><li>un <b>d</b>ixième (la 1<sup>re</sup> décimale) : <span>d = 10<sup>−1</sup></span></li></ul>') +
+      carte('🏅', 'Déca et hecto : 10 et 100', '<ul class="cn-memo-li"><li>un <b>déca</b>thlon : 10 épreuves : <span>da = 10<sup>1</sup></span></li><li>un <b>h</b>ectare : 100 ares : <span>h = 10<sup>2</sup></span></li></ul>') +
       '</div>';
   }
   // tableau des préfixes (femto compris)
@@ -158,25 +158,25 @@
     for (let i = 1; i < 10; i++) g += '<line x1="' + (20 + i * 10) + '" y1="20" x2="' + (20 + i * 10) + '" y2="120" class="cn-sv-gr"/><line x1="20" y1="' + (20 + i * 10) + '" x2="120" y2="' + (20 + i * 10) + '" class="cn-sv-gr"/>';
     return '<figure class="cn-fig"><div class="cn-fig-r"><svg class="cn-svg" viewBox="0 0 140 140" width="140" height="140" role="img" aria-label="Un carré de 1 m de côté">' +
       '<rect x="20" y="20" width="100" height="100" class="cn-sv-fond"/>' + g + '<rect x="20" y="20" width="10" height="10" class="cn-sv-petit"/><rect x="20" y="20" width="100" height="100" class="cn-sv-bord"/>' +
-      '<text x="70" y="137" class="cn-sv-l">1 m = 10² cm</text><text x="12" y="70" class="cn-sv-l" transform="rotate(-90 12 70)">1 m = 10² cm</text></svg>' +
-      '<p class="cn-fig-t">1 m² = 1 m × 1 m<br>= 10<sup>2</sup> cm × 10<sup>2</sup> cm<br>= <b>10<sup>4</sup> cm²</b></p></div>' +
-      '<figcaption>Le grand carré contient 10<sup>2</sup> × 10<sup>2</sup> = 10<sup>4</sup> carrés de 1 cm² (schéma simplifié) : l’exposant des longueurs est multiplié par 2.</figcaption></figure>';
+      '<text x="70" y="137" class="cn-sv-l">1 m = 10² cm</text><text x="12" y="70" class="cn-sv-l" transform="rotate(-90 12 70)">1 m = 10² cm</text></svg>' +
+      '<p class="cn-fig-t">1 m² = 1 m × 1 m<br>= 10<sup>2</sup> cm × 10<sup>2</sup> cm<br>= <b>10<sup>4</sup> cm²</b></p></div>' +
+      '<figcaption>Le grand carré contient 10<sup>2</sup> × 10<sup>2</sup> = 10<sup>4</sup> carrés de 1 cm² (schéma simplifié) : l’exposant des longueurs est multiplié par 2.</figcaption></figure>';
   }
   function cube() {
     return '<figure class="cn-fig"><div class="cn-fig-r"><svg class="cn-svg" viewBox="0 0 150 140" width="150" height="140" role="img" aria-label="Un cube de 1 m d’arête">' +
       '<path d="M20 50 L90 50 L90 120 L20 120 Z" class="cn-sv-fond"/><path d="M20 50 L50 25 L120 25 L90 50 Z" class="cn-sv-fond2"/><path d="M90 50 L120 25 L120 95 L90 120 Z" class="cn-sv-fond3"/>' +
       '<path d="M20 50 L90 50 L90 120 L20 120 Z M20 50 L50 25 L120 25 L90 50 M90 120 L120 95 L120 25" class="cn-sv-bord"/>' +
-      '<text x="55" y="136" class="cn-sv-l">1 m = 10² cm</text></svg>' +
-      '<p class="cn-fig-t">1 m³ = 1 m × 1 m × 1 m<br>= (10<sup>2</sup> cm)<sup>3</sup><br>= <b>10<sup>6</sup> cm³</b></p></div>' +
+      '<text x="55" y="136" class="cn-sv-l">1 m = 10² cm</text></svg>' +
+      '<p class="cn-fig-t">1 m³ = 1 m × 1 m × 1 m<br>= (10<sup>2</sup> cm)<sup>3</sup><br>= <b>10<sup>6</sup> cm³</b></p></div>' +
       '<figcaption>Trois longueurs : l’exposant des longueurs est multiplié par 3.</figcaption></figure>';
   }
 
   /* ---------- Volumes : litres et m³ ---------- */
   function relationsL() {
     return '<div class="cn-rel">' +
-      '<div class="cn-rel-c cn-rel-1"><b>1 m³ = 1' + NB + '000 L</b><small>soit 10<sup>3</sup> L</small></div>' +
-      '<div class="cn-rel-c"><b>1 L = 1 dm³</b><small>un cube de 10 cm de côté</small></div>' +
-      '<div class="cn-rel-c"><b>1 mL = 1 cm³</b><small>un cube de 1 cm de côté</small></div>' +
+      '<div class="cn-rel-c cn-rel-1"><b>1 m³ = 1' + NB + '000 L</b><small>soit 10<sup>3</sup> L</small></div>' +
+      '<div class="cn-rel-c"><b>1 L = 1 dm³</b><small>un cube de 10 cm de côté</small></div>' +
+      '<div class="cn-rel-c"><b>1 mL = 1 cm³</b><small>un cube de 1 cm de côté</small></div>' +
       '</div>';
   }
 
@@ -189,8 +189,8 @@
   /* ---------- Le repère de la marche ---------- */
   function marche() {
     return '<figure class="cn-fig"><div class="cn-marche"><span class="cn-marche-ic" aria-hidden="true">🚶</span>' +
-      '<span class="cn-marche-c"><b>1 m</b> en <b>1 s</b><small>≈ 1 m/s</small></span><span class="cn-marche-eg" aria-hidden="true">≈</span>' +
-      '<span class="cn-marche-c"><b>4 km</b> en <b>1 h</b><small>≈ 4 km/h</small></span></div>' +
+      '<span class="cn-marche-c"><b>1 m</b> en <b>1 s</b><small>≈ 1 m/s</small></span><span class="cn-marche-eg" aria-hidden="true">≈</span>' +
+      '<span class="cn-marche-c"><b>4 km</b> en <b>1 h</b><small>≈ 4 km/h</small></span></div>' +
       '<figcaption>Pour la même vitesse, la valeur en km/h est la plus <b>grande</b>.</figcaption></figure>';
   }
 
