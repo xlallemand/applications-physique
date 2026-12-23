@@ -202,17 +202,31 @@
 
   /* -------------------- CV7 : écrire une unité composée -------------------- */
   // [écriture avec /, écriture avec puissances négatives, mauvaises écritures « / », mauvaises écritures « · », difficulté]
+  // chaque mauvaise écriture est suivie de l'explication de l'erreur
+  const s_ = (u, n) => u + '<sup>' + ent(n) + '</sup>';
+  const INV = 'Le numérateur et le dénominateur sont échangés.';
+  const produit = (a, b, n) => a + ' × ' + b + ' est un produit : ici, ' + b + ' a l’exposant ' + ent(n) + ', on divise par ' + b + '.';
+  const denom = a => 'Ici, ' + a + ' n’a pas d’exposant négatif : il reste au numérateur.';
+  const neg = (u, n) => u + ' est au dénominateur : il prend l’exposant ' + ent(n) + '.';
+  const expo = (u, h, n) => 'L’exposant de ' + u + ' est ' + (-n) + ' dans ' + h + ' : il devient ' + ent(n) + '.';
+  const doubleInv = (u, h, n) => 'Deux inverses de trop : diviser par ' + s_(u, n) + ', c’est multiplier par ' + h + '. ' + s_(u, n) + ' s’écrit ' + h + ' au dénominateur.';
+  const simple = (a, b) => [a + '/' + b, a + '·' + s_(b, -1), [[a + ' × ' + b, produit(a, b, -1)], [b + '/' + a, INV], ['1/(' + a + '·' + b + ')', denom(a)]],
+    [[a + '·' + b, neg(b, -1)], [b + '·' + s_(a, -1), INV], [s_(a, -1) + '·' + b, INV]]];
   const ECR = [
-    ['m/s', 'm·s<sup>−1</sup>', ['m × s', 's/m', '1/(m·s)'], ['m·s', 's·m<sup>−1</sup>', 'm<sup>−1</sup>·s'], 1],
-    ['g/L', 'g·L<sup>−1</sup>', ['g × L', 'L/g', '1/(g·L)'], ['g·L', 'L·g<sup>−1</sup>', 'g<sup>−1</sup>·L'], 1],
-    ['km/h', 'km·h<sup>−1</sup>', ['km × h', 'h/km', '1/(km·h)'], ['km·h', 'h·km<sup>−1</sup>', 'km<sup>−1</sup>·h'], 1],
-    ['kg/m³', 'kg·m<sup>−3</sup>', ['kg × m³', 'm³/kg', 'kg/m<sup>−3</sup>'], ['kg·m³', 'kg·m<sup>−1</sup>', 'm<sup>3</sup>·kg<sup>−1</sup>'], 2],
-    ['mol/L', 'mol·L<sup>−1</sup>', ['mol × L', 'L/mol', '1/(mol·L)'], ['mol·L', 'L·mol<sup>−1</sup>', 'mol<sup>−1</sup>·L'], 2],
-    ['m/s²', 'm·s<sup>−2</sup>', ['m × s²', 's²/m', 'm/s<sup>−2</sup>'], ['m·s<sup>2</sup>', 'm·s<sup>−1</sup>', 's<sup>−2</sup>·m<sup>−1</sup>'], 2],
-    ['J/(kg·K)', 'J·kg<sup>−1</sup>·K<sup>−1</sup>', ['J/kg·K', '(kg·K)/J', 'J·K/kg'], ['J·kg<sup>−1</sup>·K', 'J·kg·K<sup>−1</sup>', 'J<sup>−1</sup>·kg·K'], 3],
-    ['N/m²', 'N·m<sup>−2</sup>', ['N × m²', 'm²/N', 'N/m<sup>−2</sup>'], ['N·m<sup>2</sup>', 'N·m<sup>−1</sup>', 'N<sup>−1</sup>·m<sup>2</sup>'], 3],
-    ['mol/(L·s)', 'mol·L<sup>−1</sup>·s<sup>−1</sup>', ['mol/L·s', 'mol·s/L', '(L·s)/mol'], ['mol·L<sup>−1</sup>·s', 'mol·L·s<sup>−1</sup>', 'mol<sup>−1</sup>·L·s'], 3],
-    ['W/(m²·K)', 'W·m<sup>−2</sup>·K<sup>−1</sup>', ['W/m²·K', 'W·K/m²', '(m²·K)/W'], ['W·m<sup>2</sup>·K<sup>−1</sup>', 'W·m<sup>−2</sup>·K', 'W·m<sup>−1</sup>·K<sup>−1</sup>'], 3]];
+    [...simple('m', 's'), 1], [...simple('g', 'L'), 1], [...simple('km', 'h'), 1],
+    ['kg/m³', 'kg·' + s_('m', -3), [['kg × m³', 'kg × m³ est un produit : ici, m a l’exposant −3, on divise par m³.'], ['m³/kg', INV], ['kg/' + s_('m', -3), doubleInv('m', 'm³', -3)]],
+      [['kg·m³', neg('m³', -3).replace('il prend', 'm prend')], ['kg·' + s_('m', -1), expo('m', 'm³', -3)], [s_('m', 3) + '·' + s_('kg', -1), INV]], 2],
+    [...simple('mol', 'L'), 2],
+    ['m/s²', 'm·' + s_('s', -2), [['m × s²', 'm × s² est un produit : ici, s a l’exposant −2, on divise par s².'], ['s²/m', INV], ['m/' + s_('s', -2), doubleInv('s', 's²', -2)]],
+      [['m·' + s_('s', 2), neg('s²', -2).replace('il prend', 's prend')], ['m·' + s_('s', -1), expo('s', 's²', -2)], [s_('s', -2) + '·' + s_('m', -1), 'm est au numérateur : il ne prend pas d’exposant négatif.']], 2],
+    ['J/(kg·K)', 'J·' + s_('kg', -1) + '·' + s_('K', -1), [['J/kg·K', 'Il manque les parenthèses : sans elles, on divise seulement par kg, pas par K.'], ['(kg·K)/J', INV], ['J·K/kg', 'K a l’exposant −1 : il va au dénominateur, avec kg.']],
+      [['J·' + s_('kg', -1) + '·K', neg('K', -1).replace('est au', 'est aussi au')], ['J·kg·' + s_('K', -1), neg('kg', -1).replace('est au', 'est aussi au')], [s_('J', -1) + '·kg·K', INV]], 3],
+    ['N/m²', 'N·' + s_('m', -2), [['N × m²', 'N × m² est un produit : ici, m a l’exposant −2, on divise par m².'], ['m²/N', INV], ['N/' + s_('m', -2), doubleInv('m', 'm²', -2)]],
+      [['N·' + s_('m', 2), neg('m²', -2).replace('il prend', 'm prend')], ['N·' + s_('m', -1), expo('m', 'm²', -2)], [s_('N', -1) + '·' + s_('m', 2), INV]], 3],
+    ['mol/(L·s)', 'mol·' + s_('L', -1) + '·' + s_('s', -1), [['mol/L·s', 'Il manque les parenthèses : sans elles, on divise seulement par L, pas par s.'], ['mol·s/L', 's a l’exposant −1 : il va au dénominateur, avec L.'], ['(L·s)/mol', INV]],
+      [['mol·' + s_('L', -1) + '·s', neg('s', -1).replace('est au', 'est aussi au')], ['mol·L·' + s_('s', -1), neg('L', -1).replace('est au', 'est aussi au')], [s_('mol', -1) + '·L·s', INV]], 3],
+    ['W/(m²·K)', 'W·' + s_('m', -2) + '·' + s_('K', -1), [['W/m²·K', 'Il manque les parenthèses : sans elles, on divise seulement par m², pas par K.'], ['W·K/m²', 'K a l’exposant −1 : il va au dénominateur, avec m².'], ['(m²·K)/W', INV]],
+      [['W·' + s_('m', 2) + '·' + s_('K', -1), neg('m²', -2).replace('il prend', 'm prend').replace('est au', 'est aussi au')], ['W·' + s_('m', -2) + '·K', neg('K', -1).replace('est au', 'est aussi au')], ['W·' + s_('m', -1) + '·' + s_('K', -1), expo('m', 'm²', -2)]], 3]];
   ajouter({ id: 'CV7', famille: 'CV', niveau: 3, prerequis: ['PU1'], titre: 'Écrire m/s ou m·s<sup>−1</sup>',
     regle: 'Diviser par une unité, c’est la multiplier par cette unité à la puissance −1 : <b>m/s = m·s<sup>−1</sup></b>, g/L = g·L<sup>−1</sup>, kg/m³ = kg·m<sup>−3</sup>. Le point · se lit « fois ».',
     schema: '<figure class="cn-fig"><div class="cn-fig-r"><span class="cn-frac"><span class="cn-frac-n">m</span><span class="cn-frac-d">s</span></span><b class="cn-grand">=</b><b class="cn-grand">m·s<sup>−1</sup></b></div><figcaption>Le s du dénominateur passe à côté du m, avec l’exposant −1. Le point se lit « fois ».</figcaption></figure>',
@@ -223,8 +237,8 @@
       const [sl, pt, faux1, faux2] = hasard(ECR.filter(t => t[4] === niv));
       const versPt = Math.random() < 0.5;
       const bonne = versPt ? pt : sl, depart = versPt ? sl : pt, faux = versPt ? faux2 : faux1;
-      const ops = melanger([{ id: 'ok', label: bonne }].concat(faux.map((f, i) => ({ id: 'f' + i, label: f }))));
-      const ind = { f0: 'Regarde les puissances : une unité au dénominateur prend un exposant négatif.', f1: 'Le numérateur et le dénominateur sont échangés.', f2: 'Chaque unité du dénominateur prend l’exposant opposé (s → s<sup>−1</sup>, m² → m<sup>−2</sup>) ; celles du numérateur ne changent pas.' };
+      const ops = melanger([{ id: 'ok', label: bonne }].concat(faux.map((f, i) => ({ id: 'f' + i, label: f[0] }))));
+      const ind = { f0: faux[0][1], f1: faux[1][1], f2: faux[2][1] };
       return question('CV7', niv, 'CV7:' + sl + versPt, 'Choisis l’autre écriture de cette unité.', [
         choixP('Quelle est l’autre écriture de <b>' + depart + '</b> ?', ops, 'ok', ind)],
         calc(sl + ' = ' + c(pt)) + '<p>Une unité au dénominateur passe à côté des autres avec l’exposant opposé.</p>',
