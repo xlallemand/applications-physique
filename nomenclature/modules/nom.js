@@ -582,7 +582,9 @@
      ISOMERES : pour chaque formule brute, toutes les molécules à trouver ; quoi : précision de l'énoncé
        (« alcools »), hors : ce qu'on répond à un isomère qui n'est pas demandé.
      partieIsomeres(x, op) : l'élève dessine les isomères un par un ; chaque dessin est comparé
-       (ORGA.meme) à ceux déjà trouvés ; op.combien (false : le nombre d'isomères n'est pas donné).
+       (ORGA.meme) à ceux déjà trouvés ; op.combien (false : le nombre d'isomères n'est pas donné) ;
+       x.libre : on demande x.mols.length isomères parmi beaucoup d'autres : toute molécule de la bonne
+       formule brute est acceptée, x.mols donne les exemples de la correction (exercice 8 b).
      ============================================================ */
   const ISOMERES = [
     { id: 'C4H10', mols: ['CCCC', 'CC(C)C'] },
@@ -607,7 +609,7 @@
       q: op.q != null ? op.q : `Dessine ${combien ? `les <b>${n}</b>` : '<b>tous</b> les'} isomères de formule brute <b>${bruteHTML(x.id)}</b>${x.quoi ? ` <b>${x.quoi}</b>` : ''}, un par un.`,
       solution: x.note ? `<p>${x.note}</p>` : '', correction: toutes,
       monter(zone, api) {
-        const trouves = [];                                      // indices dans cibles, dans l'ordre où l'élève les trouve
+        const trouves = [];                                      // molécules trouvées par l'élève, dans l'ordre
         const liste = el('div', 'nom-mols nom-isos'), compte = el('p', 'nom-iso-compte'), z = el('div');
         zone.append(compte, liste, z);
         const els = ['C'].concat([...new Set(cibles[0].atomes.map(a => a.el))].filter(e => e !== 'C'));
@@ -616,7 +618,7 @@
         zone.appendChild(act);
         const maj = () => {
           compte.innerHTML = combien ? `Isomères trouvés : <b>${trouves.length} / ${n}</b>` : `Isomères trouvés : <b>${trouves.length}</b>`;
-          liste.innerHTML = trouves.map((i, k) => vignette(cibles[i], k + 1)).join('');
+          liste.innerHTML = trouves.map((m, k) => vignette(m, k + 1)).join('');
         };
         const finir = note => { act.remove(); z.remove(); api.reussi(note); };
         act.querySelector('.btn-primary').onclick = () => {
@@ -624,16 +626,16 @@
           const m = ed.mol, b = O.formuleBrute(m);
           const rate = h => { secouer(ed.zoneSvg); api.erreur(h); };
           if (b !== x.id) return rate(`Ta molécule a pour formule brute ${bruteHTML(b)}, il faut ${bruteHTML(x.id)}. ${b.replace(/H\d*/, '') === x.id.replace(/H\d*/, '') ? 'Les C sont bons, pas les H : vérifie les doubles liaisons et les cycles.' : 'Compte les atomes.'}`);
-          const i = cibles.findIndex(c => O.meme(c, m));
-          if (i < 0) return rate(`Même formule brute : ${x.hors || 'mais cette molécule n\'est pas attendue ici'}.`);
-          const deja = trouves.indexOf(i);
+          const c = cibles.find(y => O.meme(y, m)) || (x.libre ? O.copier(m) : null);
+          if (!c) return rate(`Même formule brute : ${x.hors || 'mais cette molécule n\'est pas attendue ici'}.`);
+          const deja = trouves.findIndex(y => O.meme(y, c));
           if (deja >= 0) {
             const v = liste.children[deja];
             v.classList.add('nom-iso-deja'); setTimeout(() => v.classList.remove('nom-iso-deja'), 2500);
             return rate(`C'est l'<b>isomère ${deja + 1}</b>, dessiné autrement : les atomes y sont liés de la même façon.`);
           }
-          trouves.push(i); maj(); api.effacer();
-          if (combien && trouves.length === n) return finir(`Tu as trouvé les ${n} isomères.`);
+          trouves.push(c); maj(); api.effacer();
+          if (combien && trouves.length === n) return finir(`Tu as trouvé ${x.libre ? '' : 'les '}${n} isomères.`);
           ed.charger('C', {});
           api.message(combien ? `Isomère ${trouves.length} ajouté. Il en reste ${n - trouves.length}.` : `Isomère ${trouves.length} ajouté. Continue, ou touche « Je les ai tous ».`);
         };
@@ -642,8 +644,8 @@
           if (api.fini()) return;
           if (trouves.length === n) return finir(`Il y a bien ${n} isomères.`);
           secouer(bTous);
-          const m = trouves.map(i => cibles[i]), l = Math.max(...cibles.filter((c, i) => !trouves.includes(i)).map(c => O.cheminsLesPlusLongs(c, c.atomes.map(a => a.el === 'C'))[0].length));
-          api.erreur(m.length ? `Il en manque. Cherche du côté d'une chaîne de ${l} C.` : 'Tu n\'en as encore ajouté aucun.');
+          const l = Math.max(...cibles.filter(c => !trouves.includes(c)).map(c => O.cheminsLesPlusLongs(c, c.atomes.map(a => a.el === 'C'))[0].length));
+          api.erreur(trouves.length ? `Il en manque. Cherche du côté d'une chaîne de ${l} C.` : 'Tu n\'en as encore ajouté aucun.');
         };
         maj();
         return { montrer() { act.remove(); z.remove(); compte.remove(); liste.innerHTML = cibles.map((m, k) => vignette(m, k + 1)).join(''); } };

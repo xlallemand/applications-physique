@@ -18,9 +18,9 @@
      ex. 11 : courbe retracée en exponentielle ([Fe³⁺] = 25 e^(−t/17)) : la tangente à l'origine est celle de
        la correction (25 / 17) ; à 30 min, v ≈ 0,25 mmol·L⁻¹·min⁻¹ (la correction lit 15 / 48 ≈ 0,31) ;
      ex. 12 : 262 / 36,5 = 7,2 et non 7,0 ; la tangente est retracée sur la courbe lissée des mesures ;
-     ex. 13 : courbes retracées pour que les deux se coupent à t₁ = 22 h (correction) avec la stœchiométrie
-       ([NO₃⁻] = ([HNO₂]₀ − [HNO₂]) / 2) : vitesses lues sur ces courbes (la correction : 2,6 × 10⁻² et 1,1 × 10⁻²
-       mol·L⁻¹·h⁻¹ à t = 0, dont le rapport n'est pas 2) ;
+     ex. 13 : équation de l'ancienne feuille (2 HNO₂ → NO + 2 H⁺ + NO₃⁻) non équilibrée en charges : remplacée par
+       3 HNO₂ → 2 NO + H⁺ + NO₃⁻ + H₂O ; courbes calculées : [HNO₂] = 0,625 e^(−t/20) (t en h) et
+       [NO₃⁻] = ([HNO₂]₀ − [HNO₂]) / 3 : palier à 0,21 mol·L⁻¹, intersection à t₁ = 20 ln 4 ≈ 28 h ;
      ex. 16 : les mesures (4,4 et 9,1 mmol·L⁻¹ à 20 et 40 s) donnent une tangente à l'origine de pente ≈ 0,23 mmol·L⁻¹·s⁻¹ ;
        la correction trace 20 / 80 = 0,25 (accepté aussi) ;
      ex. 9 : courbe de σ retracée en exponentielle (σ∞ = 8,4 ; t½ = 5,3 min ; σ(10) = 6,1 mS·cm⁻¹) ;
@@ -74,8 +74,8 @@
   E11.A = [0, 25]; E11.B = [17, 0]; E11.v0 = 25 / 17;
   E11.C = [0, E11.f(30) * (1 + 30 / E11.tau)]; E11.D = [30 + E11.tau, 0]; E11.v30 = E11.C[1] / E11.D[0];
   const E12 = { c: courbeEx('ex12') };
-  const E13 = { c0: .625, t1: 22 }; E13.tau = E13.t1 / Math.log(3); E13.h = t => E13.c0 * Math.exp(-t / E13.tau); E13.n = t => (E13.c0 - E13.h(t)) / 2;
-  E13.vh0 = E13.c0 / E13.tau; E13.vn0 = E13.vh0 / 2; E13.c1 = E13.h(E13.t1); E13.vh1 = E13.c1 / E13.tau; E13.vn1 = E13.vh1 / 2;
+  const E13 = { c0: .625, tau: 20 }; E13.t1 = E13.tau * Math.log(4); E13.h = t => E13.c0 * Math.exp(-t / E13.tau); E13.n = t => (E13.c0 - E13.h(t)) / 3;
+  E13.vh0 = E13.c0 / E13.tau; E13.vn0 = E13.vh0 / 3; E13.c1 = E13.h(E13.t1); E13.vh1 = E13.c1 / E13.tau; E13.vn1 = E13.vh1 / 3;
   const E15 = { t: [0, 5, 10, 20, 30, 40, 50, 60], c: [250, 210, 176, 125, 89, 62, 43, 31] };
   E15.v = E15.c.slice(0, -1).map((x, i) => (x - E15.c[i + 1]) / (E15.t[i + 1] - E15.t[i]));
   E15.k = E15.c.slice(0, -1).reduce((s, x, i) => s + E15.v[i] * x, 0) / E15.c.slice(0, -1).reduce((s, x) => s + x * x, 0);
@@ -118,7 +118,7 @@
   }
   const fig13 = () => G(tangente(tangente({ x: [0, 120, 20, 't (h)'], y: [0, .7, .1, 'c (mol/L)'], sous: [4, 5], fmtY: v => fmt(+v.toFixed(1)),
     courbes: [{ f: E13.h, coul: COUL.R }, { f: E13.n, coul: COUL.P }], textes: [{ x: 8, y: E13.h(8), t: '[HNO_2]', coul: COUL.R, dx: 6 }, { x: 95, y: E13.n(95), t: '[NO_3^−]', coul: COUL.P, dy: -8 }],
-    aria: 'Concentrations : HNO2 de 0,625 vers 0, NO3− de 0 vers 0,31 mol/L ; tangentes à l\'origine' },
+    aria: 'Concentrations : HNO2 de 0,625 vers 0, NO3− de 0 vers 0,21 mol/L ; tangentes à l\'origine' },
   [0, E13.c0], [E13.tau, 0], ['A', 'B']), [0, 0], [40, 40 * E13.vn0], ['O', 'C']));
   const fig13b = () => G(tangente({ x: [0, 120, 20, 't (h)'], y: [0, .7, .1, 'c (mol/L)'], sous: [4, 5], fmtY: v => fmt(+v.toFixed(1)),
     courbes: [{ f: E13.h, coul: COUL.R }, { f: E13.n, coul: COUL.P }], aria: 'Concentrations et tangente à la courbe de HNO2 à la date t1' },
@@ -296,16 +296,16 @@
       } },
     /* ---------- 13 ---------- */
     { id: '13', groupe: 'vitesse', titre: 'Vitesses volumiques (acide nitreux)', desc: 'Disparition, apparition, intersection des courbes',
-      contexte: `<p>En solution aqueuse, l'acide nitreux HNO<sub>2</sub> se transforme lentement : 2 HNO<sub>2</sub> → NO + H<sup>+</sup> + NO<sub>3</sub><sup>−</sup>. On suit les concentrations dans 100 mL d'acide nitreux de concentration initiale c<sub>0</sub> = 0,625 mol·L<sup>−1</sup>. Tangentes tracées à l'origine.</p>${fig13()}
+      contexte: `<p>En solution aqueuse, l'acide nitreux HNO<sub>2</sub> se transforme lentement : 3 HNO<sub>2</sub> → 2 NO + H<sup>+</sup> + NO<sub>3</sub><sup>−</sup> + H<sub>2</sub>O. On suit les concentrations dans 100 mL d'acide nitreux de concentration initiale c<sub>0</sub> = 0,625 mol·L<sup>−1</sup>. Tangentes tracées à l'origine.</p>${fig13()}
         <p>A ${fmtP([0, .625])} ; B ${fmtP([+E13.tau.toFixed(0), 0])} ; O ${fmtP([0, 0])} ; C ${fmtP([40, +(40 * E13.vn0).toFixed(3)])} (mol·L<sup>−1</sup> et h).</p>`,
       parties: [
-        choix('a. Tableau d\'avancement (n<sub>0</sub> = c<sub>0</sub> V = 6,25 × 10<sup>−2</sup> mol) : à l\'instant t ?', [['a', 'n(HNO<sub>2</sub>) = n<sub>0</sub> − 2x ; n(NO<sub>3</sub><sup>−</sup>) = x'], ['b', 'n(HNO<sub>2</sub>) = n<sub>0</sub> − x ; n(NO<sub>3</sub><sup>−</sup>) = x'], ['c', 'n(HNO<sub>2</sub>) = n<sub>0</sub> − 2x ; n(NO<sub>3</sub><sup>−</sup>) = 2x']], 'a', '<p>Coefficient 2 devant HNO<sub>2</sub> : n<sub>0</sub> − 2x ; NO, H<sup>+</sup> et NO<sub>3</sub><sup>−</sup> : x.</p>', { indices: { b: 'Le coefficient de HNO<sub>2</sub> n\'est pas 1 : relis l\'équation.', c: 'Le coefficient de NO<sub>3</sub><sup>−</sup> est 1 : il s\'en forme x.' } }),
+        choix('a. Tableau d\'avancement (n<sub>0</sub> = c<sub>0</sub> V = 6,25 × 10<sup>−2</sup> mol) : à l\'instant t ?', [['a', 'n(HNO<sub>2</sub>) = n<sub>0</sub> − 3x ; n(NO<sub>3</sub><sup>−</sup>) = x'], ['b', 'n(HNO<sub>2</sub>) = n<sub>0</sub> − x ; n(NO<sub>3</sub><sup>−</sup>) = x'], ['c', 'n(HNO<sub>2</sub>) = n<sub>0</sub> − 3x ; n(NO<sub>3</sub><sup>−</sup>) = 3x']], 'a', '<p>Coefficient 3 devant HNO<sub>2</sub> : n<sub>0</sub> − 3x.</p><p>Coefficient 2 devant NO : 2x.</p><p>Coefficient 1 devant H<sup>+</sup> et NO<sub>3</sub><sup>−</sup> : x.</p>', { indices: { b: 'Le coefficient de HNO<sub>2</sub> n\'est pas 1 : relis l\'équation.', c: 'Le coefficient de NO<sub>3</sub><sup>−</sup> est 1 : il s\'en forme x.' } }),
         nombre('b. Vitesse volumique de disparition de HNO<sub>2</sub> à t = 0 (en mol·L<sup>−1</sup>·h<sup>−1</sup>) :', 'v<sub>disp</sub>(0) =', E13.vh0, 'mol·L<sup>−1</sup>·h<sup>−1</sup>', demo(['v<sub>disp</sub> = − coefficient directeur de (AB)', `= ${fr('0,625', fmt(+E13.tau.toFixed(0)))}`, `≈ ${sci(E13.vh0, 2)} mol·L<sup>−1</sup>·h<sup>−1</sup>`]), { rel: .05 }),
-        nombre('b. (suite) Vitesse volumique d\'apparition de NO<sub>3</sub><sup>−</sup> à t = 0 :', 'v<sub>app</sub>(0) =', E13.vn0, 'mol·L<sup>−1</sup>·h<sup>−1</sup>', demo(['v<sub>app</sub> = coefficient directeur de (OC)', `= ${fr(fmt(+(40 * E13.vn0).toFixed(3)), '40')}`, `≈ ${sci(E13.vn0, 2)} mol·L<sup>−1</sup>·h<sup>−1</sup>`]) + '<p>C\'est la moitié de la vitesse de disparition de HNO<sub>2</sub> : il disparaît 2 HNO<sub>2</sub> quand il apparaît 1 NO<sub>3</sub><sup>−</sup>.</p>', { rel: .06 }),
-        lecture('c. Déterminer la date t<sub>1</sub> à laquelle les deux courbes se coupent.', 't<sub>1</sub> ≈', 22, 'h', 3, '<p>Les deux courbes se coupent vers t<sub>1</sub> ≈ 22 h.</p>'),
-        nombre('c. (suite) Composition du mélange à t<sub>1</sub> : [HNO<sub>2</sub>] = [NO<sub>3</sub><sup>−</sup>] = ? (mol·L<sup>−1</sup>)', 'c =', E13.c1, 'mol·L<sup>−1</sup>', demo(['c<sub>0</sub> − 2 [NO<sub>3</sub><sup>−</sup>] = [NO<sub>3</sub><sup>−</sup>]', 'donc c = c<sub>0</sub> / 3', '= 0,625 / 3', '≈ 0,21 mol·L<sup>−1</sup>']) + '<p>[NO] = [H<sup>+</sup>] = 0,21 mol·L<sup>−1</sup> aussi.</p>', { rel: .06, calc: false }),
+        nombre('b. (suite) Vitesse volumique d\'apparition de NO<sub>3</sub><sup>−</sup> à t = 0 :', 'v<sub>app</sub>(0) =', E13.vn0, 'mol·L<sup>−1</sup>·h<sup>−1</sup>', demo(['v<sub>app</sub> = coefficient directeur de (OC)', `= ${fr(fmt(+(40 * E13.vn0).toFixed(3)), '40')}`, `≈ ${sci(E13.vn0, 2)} mol·L<sup>−1</sup>·h<sup>−1</sup>`]) + '<p>C\'est le tiers de la vitesse de disparition de HNO<sub>2</sub> : il disparaît 3 HNO<sub>2</sub> quand il apparaît 1 NO<sub>3</sub><sup>−</sup>.</p>', { rel: .06 }),
+        lecture('c. Déterminer la date t<sub>1</sub> à laquelle les deux courbes se coupent.', 't<sub>1</sub> ≈', 28, 'h', 3, '<p>Les deux courbes se coupent vers t<sub>1</sub> ≈ 28 h.</p>'),
+        nombre('c. (suite) Composition du mélange à t<sub>1</sub> : [HNO<sub>2</sub>] = [NO<sub>3</sub><sup>−</sup>] = ? (mol·L<sup>−1</sup>)', 'c =', E13.c1, 'mol·L<sup>−1</sup>', demo(['c<sub>0</sub> − 3 [NO<sub>3</sub><sup>−</sup>] = [NO<sub>3</sub><sup>−</sup>]', 'donc c = c<sub>0</sub> / 4', '= 0,625 / 4', '≈ 0,156 mol·L<sup>−1</sup>']) + demo(['[H<sup>+</sup>] = [NO<sub>3</sub><sup>−</sup>] ≈ 0,156 mol·L<sup>−1</sup>', 'NO est un gaz : il s\'en est formé n(NO) = 2x', '= 2 × 0,156 × 0,100', '≈ 3,1 × 10<sup>−2</sup> mol']), { rel: .06, calc: false }),
         nombre(`d. Vitesse de disparition de HNO<sub>2</sub> à t<sub>1</sub> (tangente (DE)) :${fig13b()}<p>D ${fmtP([0, +(E13.c1 * (1 + E13.t1 / E13.tau)).toFixed(3)])} ; E ${fmtP([+(E13.t1 + E13.tau).toFixed(0), 0])}.</p>`, 'v<sub>disp</sub>(t<sub>1</sub>) =', E13.vh1, 'mol·L<sup>−1</sup>·h<sup>−1</sup>',
-          demo(['v<sub>disp</sub> = − coefficient directeur de (DE)', `≈ ${sci(E13.vh1, 2)} mol·L<sup>−1</sup>·h<sup>−1</sup>`, `> v<sub>app</sub>(NO<sub>3</sub><sup>−</sup>) = v<sub>disp</sub> / 2 ≈ ${sci(E13.vn1, 2)} mol·L<sup>−1</sup>·h<sup>−1</sup>`]), { rel: .08 }),
+          demo(['v<sub>disp</sub> = − coefficient directeur de (DE)', `≈ ${sci(E13.vh1, 2)} mol·L<sup>−1</sup>·h<sup>−1</sup>`, `> v<sub>app</sub>(NO<sub>3</sub><sup>−</sup>) = v<sub>disp</sub> / 3 ≈ ${sci(E13.vn1, 2)} mol·L<sup>−1</sup>·h<sup>−1</sup>`]), { rel: .08 }),
       ] },
     /* ---------- 14 ---------- */
     { id: '14', groupe: 'vitesse', titre: 'Ordre de réaction (arsenic)', desc: 't<sub>1/2</sub> indépendant de la concentration initiale',
