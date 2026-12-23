@@ -1020,8 +1020,10 @@
       parties: [{ nom: 'Entraînement', entrainement: 'module_6' }] },
     { n: 7, titre: 'Aller plus loin : sans tableau', desc: 'Première · n<sub>initial</sub> ÷ nombre stœchiométrique, puis l\'état final', fiche: 'fiche_7',
       parties: [{ nom: 'Sans tableau', cours: 'module_7', entrainement: 'module_7_entrainement' }] },
+    { n: 8, titre: 'Exercices : masses et solutions', desc: 'Première · quantités initiales à calculer (n = m / M, n = C × V), puis masse ou concentration finale',
+      exercices: 'module_8', exNom: 'Exercices : masses et solutions', nbEx: 5 },
   ];
-  window.SOM.init({ nom: 'Avancement d\'une réaction', id: 'avancement-reaction', plan: PLAN });
+  window.SOM.init({ nom: 'Avancement d\'une réaction', id: 'avancement-reaction', cleEx: 'avancement-reaction-exercices', plan: PLAN });
   const menu = cle => window.SOM.menu(cle);
   const accueil = zone => window.SOM.accueil(zone);
 

@@ -205,7 +205,7 @@
       'module_2a_cours', 'module_2b_cours', 'module_2_questions', 'module_3_cours', 'module_3_questions',
       'module_4_cours', 'module_4'] },
     'equilibrer-reactions': { pages: ['module_1', 'module_2', 'module_3', 'module_4'] },
-    'avancement-reaction': { pages: [
+    'avancement-reaction': { ex: 5, pages: [
       'module_1', 'module_2', 'module_3', 'module_4', 'module_5', 'module_6', 'module_7',
       'module_7_entrainement'] },
     'rappels-chimie': { ex: 9, pages: [

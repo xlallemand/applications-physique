@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 8 : exercices, masses et solutions — Avancement d'une réaction</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../assets/molecules.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<link rel="stylesheet" href="av.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/molecules.js"></script>
+<script src="../../assets/cours.js"></script>
+<script src="av.js"></script>
+<script src="../../assets/exercices-feuille.js"></script>
+<script src="exercices.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="av-page" id="app"></div>
+<script>
+// Cinq exercices : quantités initiales à calculer à partir d'une masse ou d'une solution,
+// réactif limitant, x_max, puis masse ou concentration finale (contenu : exercices.js)
+FEUILLE.init({
+  app: document.getElementById('app'), moteur: AVEX, cle: 'avancement-reaction-exercices', badge: 'MODULE 8',
+  titre: 'Exercices : masses et solutions',
+  intro: 'Les quantités initiales ne sont plus données en mol : calcule-les d\'abord avec n = m / M ou n = C × V. Trouve ensuite le réactif limitant et x<sub>max</sub>, puis la masse ou la concentration demandée à l\'état final.',
+});
+AV.menu('module_8');
+</script>
+</body>
+</html>
