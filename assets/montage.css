@@ -35,6 +35,7 @@
 .mt-marque { font-size: 7.5px; font-weight: 700; letter-spacing: .06em; fill: var(--ink-3); }
 .mt-signe { font-size: 17px; font-weight: 800; fill: var(--ink); }
 .mt-signe-petit { font-size: 14px; font-weight: 800; fill: var(--ink); }
+.mt-armatures { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; }
 .mt-valeur { font-size: 11.5px; font-weight: 800; fill: var(--ink); }
 .mt-piste { fill: none; stroke: var(--ink-3); stroke-width: 1.6; }
 
@@ -139,6 +140,7 @@
 .mt-osc-grille { stroke: var(--ink-2); stroke-width: .7; }
 .mt-osc-grille.axe { stroke: var(--ink-3); stroke-dasharray: 2 2; }
 .mt-osc-cadre { fill: none; stroke: var(--ink-3); stroke-width: 1; }
+.mt-osc-t1, .mt-osc-t2 { fill: none; stroke-linejoin: round; }
 .mt-osc-t1 { stroke: var(--osc-ch1); stroke-width: 2.2; }
 .mt-osc-t2 { stroke: var(--osc-ch2); stroke-width: 2.2; }
 .mt-osc-c1 { fill: var(--osc-ch1); }

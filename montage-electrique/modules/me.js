@@ -232,12 +232,24 @@
       tensions: [UG(150), { nom: 'U_DEL', x1: 224, y1: 156, x2: 196, y2: 156, cote: 'haut' }] },
       ['G.a', [40, 40], 'nc', 'n1', 'L.a>b', 'n2', [260, 40], 'G.b'], ['n1', [40, 180], 'R.a>b', 'n3', 'D.a>b', 'nm', 'n2'],
       ['nc', 'Y1.a>b', 'nm'], ['n3', 'Y2.a>b', 'nm']),
+    // circuit RC : générateur, inverseur (1 : charge, 2 : décharge), résistance et condensateur (RC = 1 s) ;
+    // CH1 aux bornes du condensateur
+    rc: () => C({ vb: [322, 222], tension: 6, masse: { x: 176, y: 190 },
+      dipoles: [D('G', 'generateur', 44, 115, 90), D('K', 'inverseur', 104, 50), D('R', 'resistance', 176, 50, 0, { valeur: 10000 }),
+        D('C', 'condensateur', 250, 128, 90, { valeur: '100 µF', capacite: 1e-4 }), Y(1, 250, 78, 'droite', 'u_C')],
+      noeuds: [{ id: 'n2', x: 250, y: 78 }, { id: 'n1', x: 92, y: 190 }, { id: 'nm', x: 176, y: 190 }],
+      textes: [{ x: 232, y: 128, t: '100 µF', a: 'end' }],
+      tensions: [{ nom: 'u_C', x1: 278, y1: 150, x2: 278, y2: 106, cote: 'droite' }] },
+      ['G.a', [44, 40], 'K.a>b', 'R.a>b', [250, 50], 'n2', 'C.a>b', [250, 190], 'nm', 'n1', [44, 190], 'G.b'],
+      ['K.c', 'n1'], ['n2', 'Y1.a>b', 'nm']),
   };
 
   const RAPPEL_A = '<b>L\'ampèremètre se branche en série</b> : on débranche un fil et il prend sa place, le courant doit le traverser. Bornes <b>10A et COM</b> (calibre 10 A), puis <b>mA</b> si l\'intensité est petite. L\'indication est positive quand le courant sort par COM.';
   const RAPPEL_V = '<b>Le voltmètre se branche en dérivation</b>, sur les bornes du dipôle, sans modifier le circuit : bornes <b>V et COM</b>. Il indique une tension positive si sa borne COM est reliée du côté de la borne − du générateur.';
   const RAPPEL_OSC = '<b>L\'oscilloscope se branche en dérivation</b>, comme un voltmètre, sans débrancher aucun fil. Chaque voie a sa fiche : borne <b>rouge</b> au point où arrive la flèche de la voie (CH1 ou CH2) sur le schéma, borne <b>noire</b> au point marqué du symbole de masse. Les deux bornes noires sont reliées dans l\'appareil : elles vont au même point du circuit.';
   const RAPPEL_CAL = '<b>Calibre</b> : on commence par le plus grand, puis on choisit le plus petit calibre qui reste plus grand que la valeur mesurée. « 1 » à gauche de l\'écran : la valeur dépasse le calibre.';
+
+  const RAPPEL_RC = '<b>L\'inverseur</b> est un interrupteur à deux positions : sa borne commune est reliée soit au plot 1, soit au plot 2. En position 1, le générateur charge le condensateur à travers la résistance ; en position 2, le condensateur se décharge dans la résistance, sans le générateur.';
 
   // en-tête d'une page de manipulation : titre, rappel ⓘ, numéro
   const tete = (titre, num, rappel) => `<div class="me-sit-tete"><h3 class="me-sit-titre">${titre}${rappel ? BULLE.info(rappel, 'Rappel') : ''}</h3>${num ? `<span class="me-sit-num">${num}</span>` : ''}</div>`;
@@ -285,6 +297,7 @@
     { id: 'oscL', titre: 'Une lampe et un oscilloscope', circuit: S.oscL },
     { id: 'oscRR', titre: 'Deux résistances en série, oscilloscope à deux voies', circuit: () => S.oscRR({ deux: true }) },
     { id: 'oscDeriv', titre: 'Une lampe en dérivation avec une DEL et sa résistance, oscilloscope à deux voies', circuit: S.oscDeriv },
+    { id: 'rc', titre: 'Circuit RC : charge et décharge d\'un condensateur, avec un oscilloscope', circuit: S.rc },
   ];
   // schémas réussis (identifiants), gardés dans le navigateur (clé « montage-electrique-simulateur »)
   const CLE_SIM = 'montage-electrique-simulateur';
@@ -308,7 +321,7 @@
     }
     function liste() {
       const faits = lireFaits();
-      zone.innerHTML = `${tete('Choisis un schéma', `${faits.size} / ${MONTAGES.length} réussi${faits.size > 1 ? 's' : ''}`)}
+      zone.innerHTML = `${tete('Choisis un schéma', `${faits.size} / ${MONTAGES.length} réussi${faits.size > 1 ? 's' : ''}`)}
         <div class="me-liste">${MONTAGES.map((s, i) => `<a class="me-carte${faits.has(s.id) ? ' ok' : ''}" href="#schema-${i + 1}">
           <span class="me-carte-num">${faits.has(s.id) ? '✓' : i + 1}</span><span class="me-carte-fig" aria-hidden="true"></span>
           <span class="me-carte-titre">${s.titre}</span></a>`).join('')}</div>`;
@@ -316,9 +329,9 @@
     }
     function poste(k) {
       const s = MONTAGES[k - 1], der = k === MONTAGES.length, c = s.circuit();
-      const rappel = c.dipoles.some(d => d.type === 'voie') ? RAPPEL_OSC : RAPPEL_A + '<br><br>' + RAPPEL_V;
+      const rappel = s.id === 'rc' ? RAPPEL_RC + '<br><br>' + RAPPEL_OSC : c.dipoles.some(d => d.type === 'voie') ? RAPPEL_OSC : RAPPEL_A + '<br><br>' + RAPPEL_V;
       zone.innerHTML = `<p class="me-retour-liste"><a class="btn-small" href="#">← Liste des schémas</a></p>
-        ${tete(s.titre, `Schéma ${k} / ${MONTAGES.length}`, rappel)}
+        ${tete(s.titre, `Schéma ${k} / ${MONTAGES.length}`, rappel)}
         <div class="me-poste"></div><div class="me-bilan" aria-live="polite"></div>
         <div class="er-actions"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer</button>
           <a class="btn-primary" style="text-decoration:none" href="${der ? '#' : '#schema-' + (k + 1)}">${der ? 'Liste des schémas' : 'Schéma suivant →'}</a></div>`;
@@ -371,7 +384,7 @@
     function afficher() {
       const L = LECTURES[k], c = L.circuit();
       const st = { etape: 'boucle', choisis: [], boucle: [], touches: [], derivs: [], diag: null, ok: null, cerne: null };
-      zone.innerHTML = `<div class="me-sit-tete"><h3 class="me-sit-titre">${L.titre}</h3><span class="me-sit-num">Schéma ${k + 1} / ${LECTURES.length}</span></div>
+      zone.innerHTML = `<div class="me-sit-tete"><h3 class="me-sit-titre">${L.titre}</h3><span class="me-sit-num">Schéma ${k + 1} / ${LECTURES.length}</span></div>
         <div class="me-lire"><div class="me-lire-schema"></div><div class="mt-consigne me-lire-cons" aria-live="polite"></div></div>
         <ol class="mt-deroule"></ol><div class="me-bilan"></div>
         <div class="er-actions"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer</button>
@@ -477,7 +490,7 @@
     const faits = new Set();
     function afficher() {
       const s = MESURES[k];
-      zone.innerHTML = `${tete(s.titre, `Situation ${k + 1} / ${MESURES.length}`, s.rappel + '<br><br>' + RAPPEL_CAL)}
+      zone.innerHTML = `${tete(s.titre, `Situation ${k + 1} / ${MESURES.length}`, s.rappel + '<br><br>' + RAPPEL_CAL)}
         <div class="me-poste"></div><div class="me-bilan" aria-live="polite"></div>
         <div class="er-actions"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer</button>
           <button type="button" class="btn-primary" data-a="suite" disabled>${k < MESURES.length - 1 ? 'Situation suivante →' : 'Brancher un oscilloscope →'}</button></div>`;
@@ -485,7 +498,7 @@
       ME.posteEnCours = MONTAGE.monter(zone.querySelector('.me-poste'), c, {
         mode: 'mesurer', mesurer: s.mesurer, com: true,
         onFin(b) {
-          const l = Object.keys(b.mesures).map(id => `${ind(c.dipoles.find(d => d.id === id).mesure)} = ${b.mesures[id]}`).join(' ; ');
+          const l = Object.keys(b.mesures).map(id => `${ind(c.dipoles.find(d => d.id === id).mesure)} = ${b.mesures[id]}`).join(' ; ');
           zone.querySelector('.me-bilan').innerHTML = bravo(`${l}. ${s.bilan}`);
           zone.querySelector('[data-a="suite"]').disabled = false;
           faits.add(k);
@@ -522,7 +535,7 @@
     const faits = new Set();
     function afficher() {
       const s = OSCILLOS[k];
-      zone.innerHTML = `${tete(s.titre, `Situation ${k + 1} / ${OSCILLOS.length}`, RAPPEL_OSC)}
+      zone.innerHTML = `${tete(s.titre, `Situation ${k + 1} / ${OSCILLOS.length}`, RAPPEL_OSC)}
         <div class="me-poste"></div><div class="me-bilan" aria-live="polite"></div>
         <div class="er-actions"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer</button>
           <button type="button" class="btn-primary" data-a="suite" disabled>${k < OSCILLOS.length - 1 ? 'Situation suivante →' : 'Accueil de l\'application'}</button></div>`;
