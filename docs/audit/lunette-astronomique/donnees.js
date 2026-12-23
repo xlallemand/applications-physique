@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "lunette-astronomique",
  "titre": "Audit : lunette astronomique",
  "date": "22/12/2026, branche TSpe",
- "resume": "<p>L'une des applications les plus abouties : constructions de rayons à faire soi-même, progression claire jusqu'au cercle oculaire, tous les mauvais choix expliqués, physique juste. Restent des réponses arrondies refusées et des schémas aux textes trop petits sur téléphone.</p><p><b>6 propositions</b> (LA-01 à LA-06). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>6 modifications réalisées</b>. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : 16 pages sans erreur à 390 et 1280 px, 11 exercices ouverts, repris et terminés à 390 px, réponses affichées acceptées, aucun choix en double, typographie. Non testé : téléphone réel, Safari sur iPhone.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture du texte affiché par les 6 cours, les 3 séries, les 11 exercices et les 3 fiches, réponses et corrections comprises.",
   "16 pages ouvertes à 1280 px et 390 px : aucune erreur JavaScript, aucun débordement de la page.",
@@ -23,11 +23,12 @@ window.AUDIT = {
    "prop": "Accepter tout arrondi correct à 2 chiffres significatifs, en plus de la tolérance actuelle.",
    "ou": "module_1_questions.html, module_3_questions.html, exercices.js",
    "page": "modules/module_3_questions.html",
-   "commit": "",
+   "commit": "22142cf",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Tout arrondi correct à 2 chiffres significatifs au moins est accepté."
   },
   {
    "id": "LA-02",
@@ -39,11 +40,12 @@ window.AUDIT = {
    "prop": "Sur téléphone, figure plus haute et textes à 11 px au moins.",
    "ou": "modules/figures.js",
    "page": "modules/module_3c_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "39be7b1",
+   "avant": "captures/02.jpg",
+   "apres": "captures/02-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Sous 520 px de large, la lunette est dessinée avec f′<sub>1</sub> = 6 carreaux au lieu de 8 : carreaux plus grands, noms à 13 px, indices à 10 px, étiquettes écartées des rayons. Même chose pour le cercle oculaire. Écran large inchangé."
   },
   {
    "id": "LA-03",
@@ -55,11 +57,12 @@ window.AUDIT = {
    "prop": "Garder les questions déjà faites dans le navigateur et proposer « Reprendre à la question n ».",
    "ou": "modules/module_4.html",
    "page": "modules/module_4.html",
-   "commit": "",
+   "commit": "64753b5",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Un exercice commencé reprend à la question où l'on s'est arrêté, constructions comprises."
   },
   {
    "id": "LA-04",
@@ -71,11 +74,12 @@ window.AUDIT = {
    "prop": "Mélanger les choix à chaque ouverture.",
    "ou": "modules/exercices.js, séries",
    "page": "modules/module_4.html",
-   "commit": "",
+   "commit": "e8b9644",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Choix mélangés dans les exercices et les séries. L'ordre reste fixe pour oui / non et pour les figures nommées a, b, c des exercices 1 et 3."
   },
   {
    "id": "LA-05",
@@ -87,11 +91,12 @@ window.AUDIT = {
    "prop": "Une ligne dans la correction : écart de 13 % environ, dû à la lecture de A₁B₁ (2 carreaux) sur le schéma.",
    "ou": "modules/exercices.js",
    "page": "modules/module_4.html",
-   "commit": "",
+   "commit": "07d73d3",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Deux phrases dans la correction de l'exercice 9 : distance moyenne 3,84 × 10<sup>5</sup> km, écart d'environ 13 % et son origine."
   },
   {
    "id": "LA-06",
@@ -103,11 +108,13 @@ window.AUDIT = {
    "prop": "Laisser la phrase passer à la ligne ; correction automatique des espaces.",
    "ou": "la.css, module_3b_cours.html, module_3d_cours.html, module_4.html",
    "page": "modules/module_3b_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "d6be369",
+   "avant": "captures/06.jpg",
+   "apres": "captures/06-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Les phrases passent à la ligne ; plus aucun encadré ne défile à 390 px. Espaces insécables ajoutées."
   }
- ]
+ ],
+ "phase": "resultat"
 };
