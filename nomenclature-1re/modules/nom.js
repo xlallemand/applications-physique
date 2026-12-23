@@ -67,7 +67,7 @@
   Object.assign(O.TEXTES, { pasUnGroupe: 'il faut un atome O', groupeOublie: 'repère les atomes O' });
   Object.assign(O.CONFUSIONS, {
     cetone: [['cetone', 'aldehyde', 'Le C du C=O est entre deux C (il ne porte pas de H) : famille des <b>cétones</b>.'], ['alcool', 'alcool', 'Le O est lié au C par une double liaison : C=O, groupe <b>carbonyle</b>.'], ['acide', 'acide', 'Il n\'y a pas de OH sur ce C : ce n\'est pas un groupe carboxyle.']],
-    acide: [['alcool', 'alcool', 'Acide ≠ alcool : le OH est sur un C qui porte aussi un =O ; ensemble, c\'est un groupe <b>carboxyle</b>.'], ['cetone', 'cetone', 'Acide ≠ cétone : le C du C=O porte aussi un OH ; ensemble, c\'est un groupe <b>carboxyle</b>.'], ['aldehyde', 'aldehyde', 'Acide ≠ aldéhyde : le C du C=O porte un OH, pas seulement un H ; ensemble, c\'est un groupe <b>carboxyle</b>.']],
+    acide: [['alcool', 'alcool', 'Acide ≠ alcool : le OH est sur un C qui porte aussi un =O ; ensemble, c\'est un groupe <b>carboxyle</b>.'], ['cetone', 'cetone', 'Acide ≠ cétone : le C du C=O porte aussi un OH ; ensemble, c\'est un groupe <b>carboxyle</b>.'], ['aldehyde', 'aldehyde', 'Acide ≠ aldéhyde : le C du C=O porte un OH, pas seulement un H ; ensemble, c\'est un groupe <b>carboxyle</b>.']],
   });
 
   /* ============================================================
@@ -238,6 +238,7 @@
       let finie = false, erreursIci = 0;
       const api = {
         fini: () => finie || etat.fini,
+        cadreApres: mode !== 'cours',        // séries et exercices : les groupes ne s'entourent qu'après « Valider »
         effacer() { if (!finie) ret.innerHTML = ''; },
         message(h) { if (!finie) ret.innerHTML = `<p class="ph-msg">${h}</p>`; },
         compterErreur() { etat.erreurs++; erreursIci++; aide.classList.remove('hidden'); },
@@ -279,21 +280,59 @@
      SÉRIE DE QUESTIONS NOTÉE SUR 20
      opts = { app, badge, titre, intro, questions: () => [q], revoir, suite }
      q = { theme, consigne, enonce, figure(zone), parties, bilan }
+     Série commencée : gardée dans localStorage « nomenclature-1re-series » : { <page>: { g, r: [points] } }.
+     g est la graine du tirage : la même graine redonne les mêmes questions, on reprend donc à la question
+     où l'on s'est arrêté, sans enregistrer les énoncés.
      ============================================================ */
+  const CLE_SERIES = 'nomenclature-1re-series', PAGE_SERIE = location.pathname.split('/').pop().replace('.html', '');
+  function lireSerie() {
+    try { const x = (JSON.parse(localStorage.getItem(CLE_SERIES)) || {})[PAGE_SERIE]; return x && Array.isArray(x.r) && x.r.length ? x : null; } catch (e) { return null; }
+  }
+  function garderSerie(x) {
+    try {
+      const r = JSON.parse(localStorage.getItem(CLE_SERIES)) || {};
+      if (x) r[PAGE_SERIE] = x; else delete r[PAGE_SERIE];
+      localStorage.setItem(CLE_SERIES, JSON.stringify(r));
+    } catch (e) { /* stockage indisponible : rien à faire */ }
+  }
+  // exécute f() avec un hasard reproductible (graine g), puis rend le hasard du navigateur
+  function avecGraine(g, f) {
+    const alea = Math.random;
+    let s = g >>> 0;
+    Math.random = () => { s = (s + 0x6D2B79F5) >>> 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    try { return f(); } finally { Math.random = alea; }
+  }
   function serie(opts) {
     const app = opts.app;
-    let qs = [], idx = 0, score = 0, recap = [];
+    let qs = [], idx = 0, score = 0, recap = [], graine = 0;
     const pts = v => `${v} pt${v > 1 ? 's' : ''}`;
 
     function intro() {
+      // série commencée et pas finie : on refait le même tirage
+      let deja = lireSerie();
+      if (deja) { qs = avecGraine(deja.g, opts.questions); if (deja.r.length >= qs.length) deja = null; }
       app.innerHTML = `<div class="er-card"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">${opts.titre}</h2>${opts.intro || ''}
         <div class="cle" style="margin:14px 0"><p><b class="cle-titre">Barème</b> · ${opts.nombre || 10} questions, notées sur 20 :</p>
           <ul class="er-liste"><li><b>2 points</b> si tout est juste du premier coup ;</li><li><b>1 point</b> si tu y arrives après au moins une erreur ;</li><li><b>0 point</b> si tu affiches la réponse.</li></ul></div>
-        <button type="button" class="btn-primary" data-a="go">Commencer →</button></div>`;
+        ${deja ? `<p class="ph-partie-q">Tu en étais à la question ${deja.r.length + 1} sur ${qs.length}.</p>
+          <div class="er-actions"><button type="button" class="btn-primary" data-a="reprendre">Reprendre à la question ${deja.r.length + 1} →</button>
+          <button type="button" class="btn-secondary" data-a="go">↺ Commencer une nouvelle série</button></div>`
+          : '<button type="button" class="btn-primary" data-a="go">Commencer →</button>'}</div>`;
       app.querySelector('[data-a="go"]').onclick = demarrer;
+      if (deja) app.querySelector('[data-a="reprendre"]').onclick = () => {
+        graine = deja.g; idx = deja.r.length;
+        recap = deja.r.map((p, k) => ({ n: k + 1, p }));
+        score = deja.r.reduce((s, p) => s + p, 0);
+        afficher();
+      };
       window.scrollTo(0, 0);
     }
-    function demarrer() { qs = opts.questions(); idx = 0; score = 0; recap = []; afficher(); }
+    function demarrer() {
+      garderSerie(null);
+      graine = Math.floor(Math.random() * 4294967296);
+      qs = avecGraine(graine, opts.questions);
+      idx = 0; score = 0; recap = []; afficher();
+    }
 
     function afficher() {
       if (idx >= qs.length) return fin();
@@ -319,6 +358,7 @@
       question(app.querySelector('[data-a="parties"]'), q, {
         fin(p) {
           score += p; recap.push({ n: idx + 1, p });
+          garderSerie(recap.length < qs.length ? { g: graine, r: recap.map(x => x.p) } : null);
           app.querySelector('[data-a="score"]').textContent = pts(score);
           const titre = p === 2 ? 'Bravo, juste du premier coup !' : p === 1 ? 'C\'est juste, après au moins une erreur.' : 'La réponse a été affichée.';
           app.querySelector('[data-a="retour"]').innerHTML = `<div class="${p ? 'callout-success' : 'callout'} er-retour ph-bilan"><p><b class="${p ? 'er-ok' : ''}">${titre}</b> +${pts(p)}</p>${q.bilan ? `<p>${q.bilan}</p>` : ''}</div>`;
@@ -339,7 +379,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : relis le cours, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${opts.revoir ? `<a class="btn-secondary" style="text-decoration:none" href="${opts.revoir.href}">${opts.revoir.label}</a>` : ''}
@@ -542,7 +582,7 @@
     return `<div class="nom-mol">${op.titre ? `<div class="nom-mol-t">${op.titre}</div>` : ''}${d}${nom ? `<div class="nom-mol-n">${nom}</div>` : ''}${op.legende || ''}</div>`;
   }
   // la même molécule dans les trois écritures, côte à côte
-  const trois = (s, op) => `<div class="nom-mols nom-mols-3">${['developpee', 'semi', 'topo'].map(ec => molHTML(s, Object.assign({ titre: EC[ec], ecriture: ec }, op))).join('')}</div>`;
+  const trois = (s, op) => `<div class="nom-mols nom-mols-3">${['developpee', 'semi', 'topo'].map(ec => molHTML(s, Object.assign({ titre: EC[ec] + (ec === 'developpee' ? ' (schéma de Lewis)' : ''), ecriture: ec }, op))).join('')}</div>`;
   /* ---------- Familles et groupes caractéristiques côte à côte (présentation du cours 3a) ----------
      familles(cles, op) → HTML : une ligne par famille : la famille ; le groupe écrit et entouré, son nom, une précision.
      op.exemples : true : une colonne de plus, un exemple en semi-développée, groupe entouré, avec son nom (fiche).
@@ -675,7 +715,7 @@
     const lignesH = Cs.map(i => {
       const nv = O.adjacence(m)[i].length, traits = O.somme(m, i), h = O.nbH(m, i), dbl = traits > nv;
       const quoi = nv === 1 ? 'bout de trait' : 'sommet';
-      return `<li><b>${nomC(i)}</b> (${quoi}) : ${traits} trait${traits > 1 ? 's' : ''}${dbl ? ' (une double liaison compte pour 2)' : ''} → 4 − ${traits} = <b>${h} H</b></li>`;
+      return `<li><b>${nomC(i)}</b> (${quoi}) : ${traits} trait${traits > 1 ? 's' : ''}${dbl ? ' (une double liaison compte pour 2)' : ''} → 4 − ${traits} = <b>${h} H</b></li>`;
     }).join('');
     const autres = m.atomes.map((a, i) => i).filter(i => m.atomes[i].el !== 'C');
     const txtAutres = autres.length ? autres.map(i => { const h = O.nbH(m, i); return `<b>${O.etiquetteH(m.atomes[i].el, h, true)}</b> : 1 ${m.atomes[i].el}${h ? ` et ${h} H` : ''}`; }).join(' ; ') : 'aucun';
@@ -766,6 +806,7 @@
           let finie = false;
           const sous = {
             fini: () => finie || fini || api.fini(),
+            cadreApres: api.cadreApres,
             effacer() { if (!finie) { ret.innerHTML = ''; api.effacer(); } },
             message: h => { if (!finie) api.message(h); },
             compterErreur: () => api.compterErreur(),
@@ -846,7 +887,14 @@
   const accueil = zone => window.SOM.accueil(zone);
   const marquer = info => window.SOM.marquer(info);
 
+  // élision devant une voyelle ou un h muet : « de l'éthane », « du propane » ; « l'acide… », « le 2-méthylpropane »
+  // (balise : le nom est mis en gras)
+  const elision = nom => /^[aâeéèêiîoôuûyh]/i.test(nom);
+  const duNom = nom => (elision(nom) ? `de l'${nom}` : `du ${nom}`);
+  const leNom = (nom, gras) => (elision(nom) ? 'l\'' : 'le ') + (gras ? `<b>${nom}</b>` : nom);
+
   window.NOM = Object.assign(window.NOM || {}, {
+    duNom, leNom,
     MOINS, fmt, lire, el, secouer, melanger, hasard, entre, o, mol, dessin, PARTIES,
     FAMS, question, serie, confettis, atelier, aidesAtelier, aidesNommer, reglagesAides, partieAutres, CLE_AIDES: 'nomenclature-1re-aides',
     EC, video, molHTML, trois, familles, partieNom, enchainer, motif, classif, NOMS_EL, diagBrute, partieBrute, nomsFaux, aideTopo, PLUSIEURS, partiesPlusieurs,

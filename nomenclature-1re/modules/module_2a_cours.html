@@ -20,7 +20,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 2 · COURS 1 / 4</span>
+    <span class="er-badge">MODULE 2 · COURS 1 / 4</span>
     <h2 class="er-titre">Les alcanes à chaîne linéaire</h2>
     <p class="er-contexte">Les <b>alcanes</b> ne contiennent que des atomes de carbone et d'hydrogène, liés par des liaisons simples. Les noms des <b>dix premiers</b> sont à connaître par cœur : ils servent à nommer toutes les molécules.</p>
   </div>
@@ -49,13 +49,13 @@ function etape1(c) {
       <div class="cle"><p><b class="cle-titre">Définition.</b> Un <b>alcane</b> est un hydrocarbure <b>saturé</b> : il ne contient que des atomes C et H, liés par des <b>liaisons simples</b>. Sa formule brute est <b>C<sub>n</sub>H<sub>2n+2</sub></b> (n : nombre de C).</p></div>
     </div>
     ${exemple(`<div class="nom-mols">${molHTML('CCC', { titre: 'Propane', ecriture: 'semi' })}</div>
-      <p>Le propane a 3 C : 2 × 3 + 2 = 8 H, formule brute C<sub>3</sub>H<sub>8</sub>. On le vérifie : 3 + 2 + 3 = 8 H.</p>`)}`);
+      <p>Le propane a 3 C : 2 × 3 + 2 = 8 H, formule brute C<sub>3</sub>H<sub>8</sub>. On le vérifie : 3 + 2 + 3 = 8 H.</p>`)}`);
   const [a, b] = melanger([4, 5, 6, 7, 8]).slice(0, 2);
   c.aToi(carte, [
     { titre: `Un alcane à ${a} C`, parties: [partieBrute(NOM.mol(lineaire(a)), { ecriture: 'semi', partie: { q: `Écris la formule brute de l'alcane qui a ${a} atomes de carbone.`,
-      diag: v => (/H/.test(v) && !v.includes(String(2 * a + 2)) ? `H : 2 × ${a} + 2.` : `C<sub>n</sub>H<sub>2n+2</sub> avec n = ${a}.`) } })] },
-    { titre: 'Combien de C ?', parties: [{ type: 'nombre', q: `Un alcane a pour formule brute C<sub>n</sub>H<sub>${2 * b + 2}</sub>. Combien a-t-il d'atomes de carbone ?`, label: 'n =', valeur: b, entier: true, signe: false, tol: 0,
-      diag: v => (v === 2 * b + 2 ? 'Ça, c\'est le nombre de H.' : `2n + 2 = ${2 * b + 2}, donc 2n = ${2 * b}.`), solution: `<p>2n + 2 = ${2 * b + 2} : n = <b>${b}</b>.</p>` }] },
+      diag: v => (/H/.test(v) && !v.includes(String(2 * a + 2)) ? `H : 2 × ${a} + 2.` : `C<sub>n</sub>H<sub>2n+2</sub> avec n = ${a}.`) } })] },
+    { titre: 'Combien de C ?', parties: [{ type: 'nombre', q: `Un alcane a pour formule brute C<sub>n</sub>H<sub>${2 * b + 2}</sub>. Combien a-t-il d'atomes de carbone ?`, label: 'n =', valeur: b, entier: true, signe: false, tol: 0,
+      diag: v => (v === 2 * b + 2 ? 'Ça, c\'est le nombre de H.' : `2n + 2 = ${2 * b + 2}, donc 2n = ${2 * b}.`), solution: `<p>2n + 2 = ${2 * b + 2} : n = <b>${b}</b>.</p>` }] },
   ]);
   return carte;
 }
@@ -74,7 +74,7 @@ function etape2(c) {
   const opts = n => melanger([n, ...melanger([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].filter(x => x !== n)).slice(0, 3)]).map(x => o(String(x), NOMS[x - 1]));
   c.aToi(carte, [
     { titre: 'Du nombre de C au nom', parties: [{ type: 'choix', q: `Comment s'appelle l'alcane linéaire à ${a} C ?`, options: opts(a), bonne: String(a), melanger: false, indice: 'méth 1, éth 2, prop 3, but 4, pent 5, hex 6, hept 7, oct 8, non 9, déc 10.', solution: `<p>${a} C : <b>${NOMS[a - 1]}</b>, ${brute(a)}.</p>` }] },
-    { titre: 'Du nom à la formule', parties: [partieBrute(NOM.mol(lineaire(b)), { ecriture: 'semi', partie: { q: `Écris la formule brute du ${NOMS[b - 1]}.` } })] },
+    { titre: 'Du nom à la formule', parties: [partieBrute(NOM.mol(lineaire(b)), { ecriture: 'semi', partie: { q: `Écris la formule brute ${NOM.duNom(NOMS[b - 1])}.` } })] },
     { titre: 'De la formule au nom', parties: [{ type: 'choix', q: `Quel alcane a pour formule brute ${brute(d)} ?`, options: opts(d), bonne: String(d), melanger: false, indice: 'Le nombre de C donne le nom : méth 1, éth 2, prop 3, but 4, pent 5…', solution: `<p>${d} C : <b>${NOMS[d - 1]}</b>.</p>` }] },
     { titre: 'Sans aide', parties: [NOM.partieNom(lineaire(e), { sansAide: true, q: 'Écris directement le nom de cet alcane.' })] },
   ]);
