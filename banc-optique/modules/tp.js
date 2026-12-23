@@ -7,7 +7,8 @@
      lunette         objet à l'infini, objectif et oculaire, image intermédiaire,
                      œil, grossissement, cercle oculaire
 
-   Chaque TP : { menu, titre, banc (longueur, cm), montage() → composants de départ,
+   Chaque TP : { menu, titre, banc (longueur, cm), mesures (objet des mesures de l'élève, gardé dans le
+                 navigateur avec l'étape et les composants), montage() → composants de départ,
                  etapes: [{ titre, rendre(api) }] } (api : voir apiEtape dans bo.js).
    Les questions utilisent le moteur commun assets/cours.js (COURS.question) ;
    une manipulation sur le banc est une partie « perso » (api.manip) réussie dès que
@@ -55,7 +56,7 @@
   const CJ = { mesures: [], premiere: null, modele: null };
   const SERIE = [-15, -20, -25, -40, -60];
   BO.TP.conjugaison = {
-    menu: 'TP : relation de conjugaison', titre: 'Relation de conjugaison', banc: 100,
+    menu: 'TP : relation de conjugaison', titre: 'Relation de conjugaison', banc: 100, mesures: CJ,
     montage() {
       CJ.mesures = []; CJ.premiere = null; CJ.modele = null;
       return [{ type: 'lampe', x: 0, AB: 2, verrou: { suppr: true } }, { type: 'cv', x: 25, f: 10, D: 4, verrou: { f: true } }, { type: 'ecran', x: 60 }];
@@ -222,7 +223,7 @@
      ============================================================ */
   const AC = { xL: null };
   BO.TP.autocollimation = {
-    menu: 'TP : autocollimation', titre: 'Autocollimation', banc: 100,
+    menu: 'TP : autocollimation', titre: 'Autocollimation', banc: 100, mesures: AC,
     montage() {
       AC.xL = null;
       return [{ type: 'lampe', x: 0, AB: 1, verrou: { suppr: true } },
@@ -314,7 +315,7 @@
   const BS = { lignes: [], f: [] };
   const DISTANCES = [70, 80, 90];
   BO.TP.bessel = {
-    menu: 'TP : méthode de Bessel', titre: 'Méthode de Bessel', banc: 100,
+    menu: 'TP : méthode de Bessel', titre: 'Méthode de Bessel', banc: 100, mesures: BS,
     montage() {
       BS.lignes = []; BS.f = [];
       return [{ type: 'lampe', x: 0, AB: 1, verrou: { suppr: true } },
@@ -460,7 +461,7 @@
     api.placer(e, c.x + FO);
   }
   BO.TP.lunette = {
-    menu: 'TP : lunette astronomique', titre: 'Lunette astronomique', banc: 150,
+    menu: 'TP : lunette astronomique', titre: 'Lunette astronomique', banc: 150, mesures: LU,
     montage() {
       LU.hp = null; LU.h = null;
       return [{ type: 'lampe', x: 0, AB: 0.6, verrou: { suppr: true } },

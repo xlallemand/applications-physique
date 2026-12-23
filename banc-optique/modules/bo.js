@@ -10,7 +10,7 @@
      mystere (focale cachée), revele, verrou: { f, D, suppr } (réglages imposés par un TP).
 
    API pour les TP (tp.js) :
-     BO.TP[id] = { titre, menu, banc, faisceau (case « Faisceau » cochée au départ),
+     BO.TP[id] = { titre, menu, banc, faisceau (case « Faisceau » cochée au départ), mesures (objet gardé dans le navigateur),
                    montage() → [composants], etapes: [{ titre, rendre(api) }] }
      BO.demarrer(racine)                 construit la page
      BO.composants()                     composants du banc
@@ -204,6 +204,7 @@
     dessinerVues();
     barreSel();
     ecouteurs.forEach(f => { try { f(); } catch (e) { console.error(e); } });
+    garderTp();
   }
   function cible(c) {
     return aJour().cibles.find(t => t.comp === c) || null;
@@ -266,6 +267,7 @@
     document.addEventListener('keydown', clavier);
     // mise en page à la taille de l'écran
     addEventListener('resize', () => { miseEnPage(); maintenant(); });
+    addEventListener('pagehide', () => { if (minuteurTp) ecrireTp(); });
     const mq = matchMedia('(max-height: 520px)');
     court = mq.matches;
     mq.addEventListener ? mq.addEventListener('change', () => { court = mq.matches; tpReplie = court; miseEnPage(); tpRendreTete(); maintenant(); }) : null;
@@ -829,10 +831,47 @@
      MANIPULATIONS : banc libre et TP guidés (panneau du bas)
      ============================================================ */
   const libreSauve = { comps: null, L: 100 };
+  /* ---------- TP gardés dans le navigateur : étape atteinte, mesures, composants du banc ----------
+     { conjugaison: { etape, faites, mesures, comps, L, prochainId, faisceau }, … } ; « Recommencer » efface le TP. */
+  const CLE_TP = 'banc-optique-tp';
+  let minuteurTp = null;
+  function lireTp() {
+    try { return JSON.parse(localStorage.getItem(CLE_TP)) || {}; } catch (e) { return {}; }
+  }
+  function ecrireTp() {
+    clearTimeout(minuteurTp); minuteurTp = null;
+    const def = BO.TP[etat.mode];
+    if (!def || !def.etapes) return;
+    const t = lireTp();
+    t[etat.mode] = { etape: tpEtape, faites: [...tpFaites], mesures: def.mesures || null, comps: etat.comps, L: etat.L, prochainId: etat.prochainId, faisceau: etat.faisceau };
+    try { localStorage.setItem(CLE_TP, JSON.stringify(t)); } catch (e) { /* pas de stockage : rien n'est gardé */ }
+  }
+  // enregistrement groupé : au plus une écriture toutes les 300 ms pendant qu'on glisse un composant
+  const garderTp = () => { if (!minuteurTp) minuteurTp = setTimeout(ecrireTp, 300); };
+  // remet le TP comme il était ; faux si rien n'est gardé (ou si les données ne sont pas lisibles)
+  function reprendreTp(def) {
+    const s = lireTp()[etat.mode];
+    if (!s || !Array.isArray(s.comps) || !s.comps.length || !s.comps.every(c => c && TYPES[c.type] && isFinite(c.x)) || !def.etapes[s.etape]) return false;
+    etat.comps = s.comps;
+    etat.prochainId = Math.max(+s.prochainId || 1, ...s.comps.map(c => c.id + 1));
+    regleBanc(BANCS.includes(s.L) ? s.L : def.banc || 100);
+    etat.faisceau = !!s.faisceau;
+    D.faisceau.checked = etat.faisceau;
+    if (def.mesures && s.mesures) Object.assign(def.mesures, s.mesures);
+    tpEtape = s.etape;
+    tpFaites = new Set((s.faites || []).filter(i => def.etapes[i]));
+    return true;
+  }
+  function recommencerTp(def) {
+    montage(def); etat.sel = null; tpEtape = 0; tpFaites = new Set();
+    tpRendre(); maintenant(); ecrireTp();
+  }
+
   let ouvreEtape = false;                 // vrai pendant la construction d'une étape
   let tpEtape = 0, tpFaites = new Set(), tpReplie = false, ecouteursEtape = [];
 
   function choisirMode(mode, parUtilisateur) {
+    if (minuteurTp) ecrireTp();             // TP quitté : dernières mesures gardées
     // le banc libre est gardé quand on passe à un TP
     if (etat.mode === 'libre' && parUtilisateur) { libreSauve.comps = etat.comps; libreSauve.L = etat.L; }
     etat.mode = mode;
@@ -843,6 +882,7 @@
     if (mode === 'libre' && libreSauve.comps) { etat.comps = libreSauve.comps; regleBanc(libreSauve.L); }
     else montage(def);
     tpEtape = 0; tpFaites = new Set();
+    if (def.etapes) reprendreTp(def);
     D.tpZone.hidden = !def.etapes;
     miseEnPage();
     if (def.etapes) tpRendre();
@@ -892,7 +932,7 @@
       <span class="bo-tp-bt"><button type="button" class="bo-mini" data-a3="refaire" title="Remettre le montage de départ et revenir à l'étape 1">↺ Recommencer</button>
       <button type="button" class="bo-mini" data-a3="plier" aria-expanded="${!tpReplie}">${tpReplie ? '▴ Ouvrir le TP' : '▾ Replier'}</button></span>`;
     t.querySelectorAll('.bo-etape').forEach(b => b.addEventListener('click', () => { tpEtape = +b.dataset.i; tpReplie = false; tpRendre(); miseEnPage(); maintenant(); }));
-    t.querySelector('[data-a3="refaire"]').addEventListener('click', () => { montage(def); etat.sel = null; tpEtape = 0; tpFaites = new Set(); tpRendre(); maintenant(); });
+    t.querySelector('[data-a3="refaire"]').addEventListener('click', () => recommencerTp(def));
     t.querySelector('[data-a3="plier"]').addEventListener('click', () => {
       tpReplie = !tpReplie;
       D.tpZone.classList.toggle('replie', tpReplie);
@@ -926,7 +966,7 @@
         q.parties.forEach(reponseDefaut);
         const z = el('div', 'bo-q');
         zone.appendChild(z);
-        COURS.question(z, q, { fin() { if (fin) fin(); } });
+        COURS.question(z, q, { fin() { if (fin) fin(); garderTp(); } });
         defiler(z);
         return z;
       },
@@ -957,7 +997,7 @@
         const a = el('div', 'er-actions bo-suite');
         if (der) {
           a.innerHTML = '<button type="button" class="btn-secondary">↺ Recommencer le TP</button><button type="button" class="btn-primary">Banc libre →</button>';
-          a.children[0].addEventListener('click', () => { montage(def); tpEtape = 0; tpFaites = new Set(); tpRendre(); maintenant(); });
+          a.children[0].addEventListener('click', () => recommencerTp(def));
           a.children[1].addEventListener('click', () => { tpFaites.add(tpEtape); choisirMode('libre', true); });
           tpFaites.add(tpEtape); tpRendreTete();
         } else {
