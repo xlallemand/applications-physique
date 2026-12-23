@@ -261,10 +261,19 @@
       [['86', '8 α et 6 β<sup>−</sup>'], ['68', '6 α et 8 β<sup>−</sup>'], ['14', '14 α']], '86', 'Compte les flèches jaunes (α) et bleues (β⁻) du chemin, ou fais le défi 6.');
     const Q8 = choixQ('q8', 'Les noyaux radioactifs β<sup>−</sup> (en bleu) ont, par rapport aux noyaux stables du même élément :',
       [['n', 'trop de neutrons'], ['p', 'trop de protons'], ['l', 'trop de nucléons pour être stables, comme les α']], 'n', 'Regarde une ligne : les cases bleues sont à droite des noires, avec plus de neutrons.');
+    // questions posées après le geste (défis 1 et 3)
+    const Q1 = choixQ('q1', '', [['oui', 'Oui, il est stable'], ['non', 'Non, il est radioactif']], 'non',
+      'Regarde sa couleur : les noyaux stables sont en noir, pas le carbone 14.');
+    Q1.juste = 'Le carbone 14 n\'est pas stable : il est radioactif β<sup>−</sup>.';
+    const Q3 = choixQ('q3', '', [['hg', 'Une ligne plus haut, une colonne à gauche'], ['bd', 'Une ligne plus bas, une colonne à droite'], ['h', 'Une ligne plus haut, même colonne']], 'hg',
+      'Suis la flèche bleue : un neutron devient un proton, donc Z augmente de 1 et N diminue de 1.');
+    Q3.juste = 'Le noyau fils est une ligne plus haut et une colonne à gauche : Z + 1 et N − 1.';
+    const moins = e => e.chemin.some(d => d.type === 'moins');
+    // geste : ce qu'il faut faire avant que la question soit posée (q) ; sans geste, la question est posée tout de suite
     const LISTE = [
-      { t: 'Touche le <b>carbone 14</b>. Est-il stable ?', ok: e => e.sel && e.sel.Z === 6 && e.sel.A === 14, preparer: () => allerA(6) },
+      { t: 'Touche le <b>carbone 14</b>. Est-il stable ?', q: Q1, geste: e => e.touches.has(cle(6, 8)), ok: e => e.reps.q1, preparer: () => allerA(6) },
       { t: `Touche un à un les <b>isotopes radioactifs du sodium</b> (Z${NB}=${NB}11) : <b data-a="nNa"></b>`, ok: e => NA.every(x => e.touches.has(cle(x.Z, x.N))), preparer: () => allerA(11) },
-      { t: 'Fais une <b>désintégration β<sup>−</sup></b> (essaie le carbone 14). Où va le noyau fils ?', ok: e => e.chemin.some(d => d.type === 'moins'), preparer: () => { allerA(6); choisir(noyauNZ(6, 8)); } },
+      { t: 'Fais une <b>désintégration β<sup>−</sup></b> (essaie le carbone 14). Où va le noyau fils ?', q: Q3, geste: moins, ok: e => e.reps.q3, preparer: () => { allerA(6); choisir(noyauNZ(6, 8)); } },
       { t: 'Fais une <b>désintégration β<sup>+</sup></b> (essaie l\'oxygène 15).', ok: e => e.chemin.some(d => d.type === 'plus'), preparer: () => { allerA(8); choisir(noyauNZ(8, 7)); } },
       { t: 'Fais une <b>désintégration α</b> (essaie le radium 226).', ok: e => e.chemin.some(d => d.type === 'alpha'), preparer: () => { allerA(88); choisir(noyauNZ(88, 138)); } },
       { t: 'Suis la <b>famille de l\'uranium 238</b> : désintègre-le, puis chaque fils, jusqu\'à un noyau stable.', ok: e => famille(e.chemin), preparer: () => { st.chemin = []; st.zoom = Math.min(st.zoom, 1); allerA(92); choisir(noyauNZ(92, 146)); } },
@@ -283,22 +292,27 @@
       apres: (i, zt) => {
         const nb = zt.querySelector('[data-a="nNa"]');
         if (nb) nb.textContent = `${NA.filter(x => st.touches.has(cle(x.Z, x.N))).length}${NB}/${NB}${NA.length}`;
-        const q = LISTE[i].q;
-        if (!q || st.reps[q.id]) return;
-        const box = document.createElement('div');
-        box.className = 'tn-seg tn-segre-q';
-        box.innerHTML = q.opts.map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="false">${l}</button>`).join('');
-        zt.appendChild(box);
-        box.querySelectorAll('button').forEach(b => {
-          b.onclick = () => {
-            if (b.dataset.v === q.bonne) { st.reps[q.id] = true; C.message(`Juste ! ${q.opts.find(x => x[0] === q.bonne)[1]}.`, 'ok'); verifier(); }
-            else { b.disabled = true; C.message(`Ce n'est pas ça. ${q.diag}`, 'refus'); }
-          };
-        });
+        poserQ(i, zt);
       },
     });
+    // boutons de réponse sous le texte du défi i, une seule fois, quand le geste demandé est fait
+    function poserQ(i, zt) {
+      const { q, geste } = LISTE[i];
+      if (!q || st.reps[q.id] || (geste && !geste(st)) || zt.querySelector('.tn-segre-q')) return;
+      const box = document.createElement('div');
+      box.className = 'tn-seg tn-segre-q';
+      box.innerHTML = q.opts.map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="false">${l}</button>`).join('');
+      zt.appendChild(box);
+      box.querySelectorAll('button').forEach(b => {
+        b.onclick = () => {
+          if (b.dataset.v === q.bonne) { st.reps[q.id] = true; C.message(`Juste ! ${q.juste || q.opts.find(x => x[0] === q.bonne)[1] + '.'}`, 'ok'); verifier(); }
+          else { b.disabled = true; C.message(`Ce n'est pas ça. ${q.diag}`, 'refus'); }
+        };
+      });
+    }
     function verifier() {
       D.verifier(st);
+      poserQ(D.choisi(), C.$('defiTexte'));
       const nb = zone.querySelector('[data-a="nNa"]');
       if (nb) nb.textContent = `${NA.filter(x => st.touches.has(cle(x.Z, x.N))).length}${NB}/${NB}${NA.length}`;
     }
