@@ -54,7 +54,7 @@
     function rendre(nv) {
       if (nv) opts = Object.assign({}, opts, nv);
       const etat = { atomes: mol.atomes.map((a, i) => ({ el: a.el, x: pos[i].x, y: pos[i].y, d: a.d })), liaisons: mol.liaisons };
-      const r = LW.rendu(etat, { f, cache, choisi: opts.choisi, marques: opts.marques, etiquettes: opts.etiquettes });
+      const r = LW.rendu(etat, { f, cache, choisi: opts.choisi, marques: opts.marques, etiquettes: opts.etiquettes, charges: opts.charges, lacunes: opts.lacunes });
       svg.innerHTML = r.html;
       geo = r.geo;
     }

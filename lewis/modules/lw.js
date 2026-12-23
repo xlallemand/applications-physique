@@ -32,6 +32,8 @@
       parties: [{ nom: 'Compléter un schéma', entrainement: 'module_3_manip', noms: { entrainement: 'Manipulation : compléter un schéma' } }] },
     { n: 4, titre: 'Entraînement', desc: 'Série notée sur 20 : construire, vérifier et compléter des schémas de Lewis',
       parties: [{ nom: 'Entraînement', questions: 'module_4_questions', noms: { questions: 'Entraînement' } }] },
+    { n: 5, titre: 'Ions et lacune (1re et Tle)', desc: 'Compter les électrons d\'un atome dans l\'édifice, en déduire sa charge, repérer une lacune électronique : H₃O⁺, HO⁻, NH₄⁺, ion carboxylate, BF₃, AlCl₃',
+      parties: [{ nom: 'Ions et lacune (1re et Tle)', entrainement: 'module_5_manip', noms: { entrainement: 'Manipulation : ions et lacune (1re et Tle)' } }] },
   ];
   SOM.init({ nom: 'Schémas de Lewis', id: 'lewis', plan: PLAN });
 

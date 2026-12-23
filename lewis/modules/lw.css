@@ -204,6 +204,9 @@ sub, sup { font-size: .7em; line-height: 0; }
 .lw-faux { fill: none; stroke: var(--danger); stroke-width: 2.5; }
 .lw-ne { fill: var(--ink-2); font-family: var(--font-sans); font-weight: 700; text-anchor: middle; }
 .lw-ne-faux { fill: var(--danger-text); }
+.lw-chg circle { fill: var(--sheet); stroke: var(--accent-ink); stroke-width: 1.6; }
+.lw-chg path { fill: none; stroke: var(--accent-ink); stroke-width: 2; stroke-linecap: round; }
+.lw-lac { fill: var(--sheet); stroke: var(--danger); }
 .lw-mini { display: block; margin: 0 auto; }
 .lw-petit { font-size: .82rem; color: var(--ink-2); line-height: 1.38; }
 

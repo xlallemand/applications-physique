@@ -26,7 +26,7 @@
    LW.rendu(etat, o)              code SVG d'un état (positions en px) et géométrie des cibles :
                                   { html, geo: { stubs, doublets, liaisons, atomes } }
      etat : { atomes: [{ el, x, y, d, libres, inconnu }], liaisons } ; o : { f, choisi, marques (Set),
-            etiquettes ([texte]), stubChoisi ({ i, k }), provisoire ({ x1, y1, x2, y2 }), cache (dispositions) }
+            etiquettes ([texte]), charges ([+1 | −1 | 0]), lacunes ([booléen]), stubChoisi ({ i, k }), provisoire ({ x1, y1, x2, y2 }), cache (dispositions) }
    ============================================================ */
 (function () {
   'use strict';
@@ -413,6 +413,23 @@
       const r = bord(a.el, f, g, f * (g % 90 === 0 ? .95 : 1.05));
       const x = a.x + Math.cos(g * RAD) * r, y = a.y + Math.sin(g * RAD) * r;
       out.push(`<text class="lw-ne${t.faux ? ' lw-ne-faux' : ''}" x="${r1(x)}" y="${r1(y)}" dy=".35em" font-size="${r1(Math.max(10.5, f * .5))}">${t.t || t}</text>`);
+    });
+    // charges (signe entouré) et lacunes électroniques (petit rectangle vide) : première direction libre
+    if (o.charges || o.lacunes) at.forEach((a, i) => {
+      const occ = angles[i].concat(dispo[i].stubs, dispo[i].doublets);
+      const libre = t => { const x = t.find(y => occ.every(z => ecart(y, z) >= 35)); return x == null ? t[0] : x; };
+      const q = o.charges && o.charges[i];
+      if (o.lacunes && o.lacunes[i]) {
+        const g = libre([270, 90, 0, 180, 315, 45, 135, 225]), r = bord(a.el, f, g, f * .24), w = f * .78, h = f * .26;
+        const x = a.x + Math.cos(g * RAD) * r, y = a.y + Math.sin(g * RAD) * r;
+        occ.push(g);
+        out.push(`<rect class="lw-lac" x="${r1(x - w / 2)}" y="${r1(y - h / 2)}" width="${r1(w)}" height="${r1(h)}" transform="rotate(${r1(g + 90)} ${r1(x)} ${r1(y)})" stroke-width="${r1(ep * .8)}"/>`);
+      }
+      if (q) {
+        const g = libre([315, 45, 225, 135, 0, 180, 270, 90]), r = bord(a.el, f, g, f * .74), R = f * .36;
+        const x = a.x + Math.cos(g * RAD) * r, y = a.y + Math.sin(g * RAD) * r, t = R * .52;
+        out.push(`<g class="lw-chg"><circle cx="${r1(x)}" cy="${r1(y)}" r="${r1(R)}"/><path d="M${r1(x - t)} ${r1(y)} h${r1(2 * t)}${q > 0 ? ` M${r1(x)} ${r1(y - t)} v${r1(2 * t)}` : ''}"/></g>`);
+      }
     });
     if (o.provisoire) {
       const p = o.provisoire;
