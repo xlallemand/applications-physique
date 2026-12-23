@@ -1594,7 +1594,7 @@
     }
     const neg = et.n === 'sol' || et.n === 'liq';
     return `<p class="ph-calc">${Qn} = m × ${neg ? `(−${sym})` : sym} = ${m} × ${neg ? `(−${val})` : val}</p><p class="ph-calc">${Qn} ${aff ? '≈' : '='} <span class="c">${sci(et.Q, 3)} J</span></p>` +
-      (neg ? `<p>Pour une ${NOMS_TRANS[et.n]}, L = −${sym} : le système cède de l'énergie.</p>` : '');
+      (neg ? `<p>Pour une ${NOMS_TRANS[et.n]}, L<sub>${NOMS_TRANS[et.n]}</sub> = −${sym} : le système cède de l'énergie.</p>` : '');
   }
   function outilFleche(zone, o, api) {
     const pb = o.pb, et = pb.etapes[o.k], Qn = nomQ(pb, o.k);
@@ -1631,7 +1631,7 @@
           return `${dT > 0 ? 'La température monte' : 'La température baisse'} : T<sub>f</sub> − T<sub>i</sub> = ${fmt(et.b.t)} − ${par(et.a.t)} = ${fmt(dT)} °C, donc ${Qn} ${dT > 0 ? '> 0' : '< 0'}.`;
         }
         return et.n === 'fus' || et.n === 'vap' ? `Pour une ${NOMS_TRANS[et.n]}, le système reçoit de l'énergie : L > 0, donc ${Qn} > 0.`
-          : `Pour une ${NOMS_TRANS[et.n]}, L = −L<sub>${et.tr}</sub> : ${Qn} est négative (le système cède de l'énergie).`;
+          : `Pour une ${NOMS_TRANS[et.n]}, L<sub>${NOMS_TRANS[et.n]}</sub> = −L<sub>${et.tr}</sub> : ${Qn} est négative (le système cède de l'énergie).`;
       }
       if (/g$/.test(pb.mTxt) && !/kg$/.test(pb.mTxt) && proche(x, Q * 1000, .01)) return `La masse doit être en kg : ${pb.mTxt} = ${pb.mKg}.`;
       if (proche(x, Q / 1000, .01) || proche(x, -Q / 1000, .01)) return dd.k ? `Convertis la donnée en J : ${dd.html} = ${dd.html.split(' = ')[1].replace(/^([\d ,]+) k/, (m0, nb) => `${nb.trim()} × 10<sup>3</sup> `)}.` : `Donne ${Qn} en joules (J).`;
