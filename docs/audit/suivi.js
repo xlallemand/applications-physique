@@ -443,19 +443,23 @@ window.SUIVI = {
    "dossier": "energie-nucleaire",
    "titre": "Chapitre 13 : Énergie nucléaire",
    "groupe": "Terminale STI2D",
-   "etape": "a-auditer"
+   "etape": "choix",
+   "prefixe": "NU",
+   "note": "7 propositions"
   },
   {
    "dossier": "rappels-1ere-sti2d",
    "titre": "Rappels de 1ère STI2D",
    "groupe": "Terminale STI2D",
-   "etape": "a-auditer"
+   "etape": "audit-en-cours",
+   "prefixe": "RP"
   },
   {
    "dossier": "combustions",
    "titre": "Chapitre 14 : Combustions",
    "groupe": "Terminale STI2D",
-   "etape": "a-auditer"
+   "etape": "audit-en-cours",
+   "prefixe": "CO"
   },
   {
    "dossier": "oxydoreduction-STI2D",
