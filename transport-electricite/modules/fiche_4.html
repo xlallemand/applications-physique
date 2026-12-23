@@ -33,7 +33,7 @@ document.getElementById('fiche').innerHTML = `
     <h3 class="cours-titre">Le schéma complet</h3>
     ${SCH.reseau({ U1: '?', I1: '?', S1: `${U(1)} × ${I(1)}`, U2: '?', I2: '?', S2: `${U(2)} × ${I(2)}`, U3: '?', I3: '?', S3: `${U(3)} × ${I(3)}`, P: 'k × S', k: 'P / S', eta: `${PU} / P`, Pu: 'η × P', Pp: `P − ${PU}` }, { charge: 'charge' })}
     <div class="cle"><p>Production (moyenne tension) — T<sub>1</sub> élévateur — transport (haute tension) — T<sub>2</sub> abaisseur — distribution (230 V) — charge (k, η) — puissance utile.</p>
-      <p>Dans chaque partie : U, I et la puissance apparente S = U × I, <b>la même partout</b> (pas de pertes dans les transformateurs). Juste avant la charge : S, puis la puissance active P. Sous chaque transformateur : ses trois formules.</p></div>
+      <p>Dans chaque partie : U, I et la puissance apparente S = U × I, <b>la même partout</b> (transformateurs considérés parfaits : leurs pertes, de l'ordre du pour cent, sont négligées). Juste avant la charge : S, puis la puissance active P. Sous chaque transformateur : ses trois formules.</p></div>
   </section>
 
   <section class="er-card">

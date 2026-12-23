@@ -92,14 +92,14 @@
   const EXERCICES = [
 
     /* ============================ EXERCICE 8 ============================ */
-    { id: '8', groupe: 'transfo', titre: 'Exercice 8 : transport sous haute tension', desc: 'Centrale nucléaire : 20 kV → 400 kV, 800 kW.',
-      contexte: '<p class="er-contexte">À la sortie d\'une centrale nucléaire, un transformateur va faire passer la tension d\'environ 20 kV à 400 kV pour être injectée sur le réseau de transport d\'électricité. La puissance à l\'entrée du transformateur est de 800 kW.</p>',
+    { id: '8', groupe: 'transfo', titre: 'Exercice 8 : transport sous haute tension', desc: 'Centrale nucléaire : 20 kV → 400 kV, 800 kVA.',
+      contexte: '<p class="er-contexte">À la sortie d\'une centrale nucléaire, un transformateur va faire passer la tension d\'environ 20 kV à 400 kV pour être injectée sur le réseau de transport d\'électricité. La puissance apparente à l\'entrée du transformateur est de 800 kVA.</p>',
       parties: [
         schema(null, window.SCH.transfo1({ U1: '#U1', I1: '?', S1: '#S', U2: '#U2', I2: '?', S2: '?', m: '?' }), [
-          etiq('a', '20 kV', 'U1', 'La tension d\'entrée est au primaire.'), etiq('b', '400 kV', 'U2', 'La tension de sortie est au secondaire.'), etiq('c', '800 kW', 'S', 'La puissance est donnée à l\'entrée du transformateur : elle se place avec U<sub>1</sub> et I<sub>1</sub>.')],
-          `<p>Primaire : ${U(1)} = 20 kV et la puissance S = 800 kW ; secondaire : ${U(2)} = 400 kV. Le transformateur ne perd pas de puissance : on retrouve la même puissance S au secondaire. Les trois formules de m sont sous le transformateur.</p>`),
+          etiq('a', '20 kV', 'U1', 'La tension d\'entrée est au primaire.'), etiq('b', '400 kV', 'U2', 'La tension de sortie est au secondaire.'), etiq('c', '800 kVA', 'S', 'La puissance est donnée à l\'entrée du transformateur : elle se place avec U<sub>1</sub> et I<sub>1</sub>.')],
+          `<p>Primaire : ${U(1)} = 20 kV et la puissance S = 800 kVA ; secondaire : ${U(2)} = 400 kV. On considère le transformateur parfait (ses pertes, de l'ordre du pour cent, sont négligées) : on retrouve la même puissance S au secondaire. Les trois formules de m sont sous le transformateur.</p>`),
         nombre('a. Déterminer le courant à l\'entrée du transformateur.', `${I(1)} =`, 40, 'A', calc(`S = ${U(1)} × ${I(1)} donc ${I(1)} = ${rap('S', U(1))} = ${rap('800 × 10<sup>3</sup>', '20 × 10<sup>3</sup>')} = ${c('40 A')}`),
-          { diag: v => proche(v, .04) || proche(v, 40000) ? 'Convertis : 800 kW = 800 000 W et 20 kV = 20 000 V.' : `${I(1)} = S / ${U(1)}.` }),
+          { diag: v => proche(v, .04) || proche(v, 40000) ? 'Convertis : 800 kVA = 800 000 VA et 20 kV = 20 000 V.' : `${I(1)} = S / ${U(1)}.` }),
         T(['U1', 'U2', 'S1', 'I1'], 'm'),
         nombre('b. Calculer le rapport de transformation de ce transformateur.', 'm =', 20, '', calc(`m = ${rap(U(2), U(1))} = ${rap('400', '20')} = ${c('20')} (la tension est multipliée par 20)`),
           { diag: v => proche(v, .05) ? `m = ${U(2)} / ${U(1)} (sortie sur entrée).` : `m = ${U(2)} / ${U(1)}.` }),
