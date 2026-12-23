@@ -75,7 +75,7 @@ function etape1(c_) {
     { titre: 'Calcule une intensité', enonce: `<p>Une charge Q = ${fmt(Q, 1)} C traverse un fil en ${fmt(mn, 1)} min.</p>`,
       parties: [{ type: 'nombre', q: 'Calcule l\'intensité du courant, en ampères.', label: 'I =', valeur: I, rel: .02, unite: 'A' + CALC, signe: false,
         diag: v => (proche(v, Q / mn, .03) ? 'Convertis la durée en secondes : 1 min = 60 s.' : proche(v, Q * mn * 60, .03) ? 'I = Q / Δt : on divise la charge par la durée.' : 'I = Q / Δt, avec Δt en secondes.'),
-        solution: demo([`Δt = ${fmt(mn)} × 60`, `= ${fmt(mn * 60)} s`, '> donc :', 'I = ' + fr('Q', 'Δt'), '= ' + fr(fmt(Q, 1), fmt(mn * 60)), `= ${c(fmt(+I.toPrecision(2)) + ' A')}`]) }] },
+        solution: demo([`Δt = ${fmt(mn, 1)} × 60`, `= ${fmt(mn * 60)} s`, '> donc :', 'I = ' + fr('Q', 'Δt'), '= ' + fr(fmt(Q, 1), fmt(mn * 60)), `= ${c(cs(I, 2) + ' A')}`]) }] },
     { titre: 'Le signe de i', parties: [{ type: 'choix', q: 'Sur un fil, i est fléchée vers la droite. Un ampèremètre indique i = −2,0 mA. Le courant circule :', melanger: false,
       options: [o('g', 'vers la gauche'), o('d', 'vers la droite'), o('r', 'on ne peut pas savoir')], bonne: 'g',
       indices: { d: 'i est négative : le courant circule dans le sens opposé à la flèche.', r: 'Le signe de i indique le sens du courant par rapport à la flèche.' },
@@ -108,10 +108,10 @@ function etape2(c_) {
         options: [o('recepteur', 'récepteur'), o('generateur', 'générateur')], bonne: cas[1],
         indices: { recepteur: 'Compare le sens des deux flèches : ici, u et i sont de même sens.', generateur: 'Compare le sens des deux flèches : ici, u et i sont de sens opposés.' },
         solution: `<p>Les flèches de u et de i sont ${cas[1] === 'recepteur' ? 'de sens opposés : convention récepteur' : 'de même sens : convention générateur'}.</p>` }] },
-    { titre: 'Puissance reçue', enonce: `<p>Un dipôle fléché en convention récepteur a une tension u = ${fmt(U)} V à ses bornes et est traversé par i = ${fmt(I)} A.</p>`,
+    { titre: 'Puissance reçue', enonce: `<p>Un dipôle fléché en convention récepteur a une tension u = ${cs(U, 2)} V à ses bornes et est traversé par i = ${cs(I, 2)} A.</p>`,
       parties: [{ type: 'nombre', q: 'Calcule la puissance qu\'il reçoit.', label: 'p =', valeur: U * I, rel: .01, unite: 'W' + CALC, signe: false,
         diag: v => (proche(v, U / I, .02) ? 'p = u × i : on multiplie.' : 'p = u × i.'),
-        solution: demo(['p = u × i', `= ${fmt(U)} × ${fmt(I)}`, `= ${c(fmt(+(U * I).toPrecision(3)) + ' W')}`]) }] },
+        solution: demo(['p = u × i', `= ${cs(U, 2)} × ${cs(I, 2)}`, `= ${c(cs(U * I, 2) + ' W')}`]) }] },
   ]);
   return carte;
 }
@@ -136,7 +136,7 @@ function etape3(c_) {
     { titre: 'Calcule une intensité', enonce: `<p>On mesure ${uR} = ${fmt(U, 1)} V aux bornes d'une résistance R = ${fmt(R)} Ω.</p>`,
       parties: [{ type: 'nombre', q: 'Calcule l\'intensité du courant qui la traverse, en milliampères.', label: 'i =', valeur: I, rel: .02, unite: 'mA' + CALC, signe: false,
         diag: v => (proche(v, I / 1e3, .03) ? 'Donne le résultat en milliampères : 1 A = 1 000 mA.' : proche(v, U * R, .03) || proche(v, U * R * 1e3, .03) ? `${uR} = R i donne i = ${uR} / R : on divise.` : `i = ${uR} / R.`),
-        solution: demo([`${uR} = R i`, `⟺ i = ${fr(uR, 'R')}`, '= ' + fr(fmt(U, 1), fmt(R)), `≈ ${fmt(+(I / 1e3).toPrecision(2))} A`, `= ${c(fmt(+I.toPrecision(2)) + ' mA')}`]) }] },
+        solution: demo([`${uR} = R i`, `⟺ i = ${fr(uR, 'R')}`, '= ' + fr(fmt(U, 1), fmt(R)), `≈ ${cs(I / 1e3, 2)} A`, `= ${c(cs(I, 2) + ' mA')}`]) }] },
   ]);
   return carte;
 }
@@ -176,18 +176,18 @@ function etape4(c_) {
   // circuit à deux mailles (R1 en série, puis R2 et R3 en parallèle) : E, u_R1, puis i et i1 en mA
   const [E2, u1, I, I1] = hasard([[12, 5.0, 60, 25], [9.0, 3.5, 45, 15], [6.0, 2.4, 80, 50], [10, 6.5, 30, 12]]);
   c_.aToi(carte, [
-    { titre: 'Loi des mailles', enonce: `<p>Dans le circuit de charge de l'exemple, E = ${fmt(E)} V et, à un instant donné, ${uR} = ${fmt(u)} V.</p>`,
+    { titre: 'Loi des mailles', enonce: `<p>Dans le circuit de charge de l'exemple, E = ${cs(E, 2)} V et, à un instant donné, ${uR} = ${cs(u, 2)} V.</p>`,
       parties: [{ type: 'nombre', q: `Calcule ${uC} à cet instant.`, label: `${uC} =`, valeur: E - u, tol: .01, unite: 'V', signe: false,
         diag: v => (proche(v, E + u, .01) ? `Fais le tour de la maille : ${uR} et ${uC} sont dans le sens inverse de la boucle, E − ${uR} − ${uC} = 0.` : `Loi des mailles : E − ${uR} − ${uC} = 0.`),
-        solution: demo([`E − ${uR} − ${uC} = 0`, `⟺ ${uC} = E − ${uR}`, `= ${fmt(E)} − ${fmt(u)}`, `= ${c(fmt(E - u, 1) + ' V')}`]) }] },
+        solution: demo([`E − ${uR} − ${uC} = 0`, `⟺ ${uC} = E − ${uR}`, `= ${cs(E, 2)} − ${cs(u, 2)}`, `= ${c(fmt(E - u, 1) + ' V')}`]) }] },
     { titre: 'Un circuit à deux mailles', enonce: `${CRC.schema(CRC.circuit('echelle', { E: true, i: true, u: true, mailles: true }), { aria: 'Circuit à deux mailles : source E, R1 en série, puis R2 et R3 en parallèle ; mailles orientées dans le sens horaire' })}
-        <p>E = ${fmt(E2)} V ; on mesure ${R1} = ${fmt(u1, 1)} V, i = ${fmt(I)} mA et i<sub>1</sub> = ${fmt(I1)} mA.</p>`,
+        <p>E = ${cs(E2, 2)} V ; on mesure ${R1} = ${fmt(u1, 1)} V, i = ${fmt(I)} mA et i<sub>1</sub> = ${fmt(I1)} mA.</p>`,
       parties: [{ type: 'nombre', q: 'Loi des nœuds : calcule i<sub>2</sub>.', label: 'i<sub>2</sub> =', valeur: I - I1, tol: .01, unite: 'mA', signe: false,
           diag: v => (proche(v, I + I1, .01) ? 'Au nœud du haut, i arrive ; i<sub>1</sub> et i<sub>2</sub> en partent : i = i<sub>1</sub> + i<sub>2</sub>.' : 'Loi des nœuds : i = i<sub>1</sub> + i<sub>2</sub>.'),
           solution: demo(['i = i<sub>1</sub> + i<sub>2</sub>', '⟺ i<sub>2</sub> = i − i<sub>1</sub>', `= ${fmt(I)} − ${fmt(I1)}`, `= ${c(fmt(I - I1) + ' mA')}`]) },
         { type: 'nombre', q: `Maille 1 : calcule ${R2}.`, label: `${R2} =`, valeur: E2 - u1, tol: .01, unite: 'V', signe: false,
           diag: v => (proche(v, E2 + u1, .01) ? `${R1} et ${R2} sont dans le sens inverse de la boucle : E − ${R1} − ${R2} = 0.` : `Fais le tour de la maille 1 : E − ${R1} − ${R2} = 0.`),
-          solution: demo([`> E dans le sens de la boucle (+) ; ${R1} et ${R2} dans le sens inverse (−) :`, `E − ${R1} − ${R2} = 0`, `⟺ ${R2} = E − ${R1}`, `= ${fmt(E2)} − ${fmt(u1, 1)}`, `= ${c(fmt(E2 - u1, 1) + ' V')}`]) },
+          solution: demo([`> E dans le sens de la boucle (+) ; ${R1} et ${R2} dans le sens inverse (−) :`, `E − ${R1} − ${R2} = 0`, `⟺ ${R2} = E − ${R1}`, `= ${cs(E2, 2)} − ${fmt(u1, 1)}`, `= ${c(fmt(E2 - u1, 1) + ' V')}`]) },
         { type: 'nombre', q: `Maille 2 : calcule ${R3}.`, label: `${R3} =`, valeur: E2 - u1, tol: .01, unite: 'V', signe: false,
           diag: () => `Fais le tour de la maille 2 : ${R2} est dans le sens de la boucle (+), ${R3} dans le sens inverse (−).`,
           solution: demo([`> ${R2} dans le sens de la boucle (+) ; ${R3} dans le sens inverse (−) :`, `${R2} − ${R3} = 0`, `⟺ ${R3} = ${R2}`, `= ${c(fmt(E2 - u1, 1) + ' V')}`, '> Deux dipôles en dérivation ont la même tension.']) }] },

@@ -41,7 +41,7 @@
       régime permanent (u_C = u_R2).
    ============================================================ */
 const { exemple, hasard } = COURS;
-const { fr, o, demo, fmt, sci, proche, CALC, uC, uR, dd } = CRC;
+const { fr, o, demo, fmt, cs, sci, proche, CALC, uC, uR, dd } = CRC;
 const c = h => `<span class="c">${h}</span>`;
 const VIDEO = `<div class="ph-lien-app"><p>Pour voir un condensateur se charger, puis se décharger (vidéo facultative) :</p>
   <span class="er-actions" style="margin:0"><a class="btn-small" href="https://www.youtube.com/watch?v=A-0Wf2xaYa0" target="_blank" rel="noopener">▶ La « condensation de l'électricité » ↗</a></span></div>`;
@@ -142,7 +142,7 @@ function etape3(c_) {
           indices: { E: `i = 0, donc ${uR} = 0 ; la loi des mailles −${uR} − ${uC} = 0 donne ${uC} = 0.` },
           solution: demo([`${uR} = R i`, '= 0', '> loi des mailles :', `−${uR} − ${uC} = 0`, `⟺ ${uC} = −${uR}`, '= 0', '> le condensateur est déchargé.']) }] },
     { titre: 'Un circuit à deux mailles', enonce: `${CRC.schema(CRC.circuit('echelle', { E: true, i: true, u: true, C3: true, mailles: true, R1: 'R₁', R2: 'R₂' }), { aria: 'Circuit à deux mailles : source E, R1 en série, puis R2 et le condensateur C en parallèle ; mailles orientées dans le sens horaire' })}
-        <p>E = ${fmt(E)} V ; R<sub>1</sub> = ${kO(R1)} ; R<sub>2</sub> = ${kO(R2)}. Le condensateur est chargé : régime permanent.</p>`,
+        <p>E = ${cs(E, 2)} V ; R<sub>1</sub> = ${kO(R1)} ; R<sub>2</sub> = ${kO(R2)}. Le condensateur est chargé : régime permanent.</p>`,
       parties: [
         { type: 'choix', q: 'Que vaut l\'intensité i<sub>2</sub> dans la branche du condensateur ?',
           options: [o('0', '0'), o('i', 'i'), o('i1', 'i<sub>1</sub>')], bonne: '0',
@@ -151,8 +151,8 @@ function etape3(c_) {
             ${CRC.schema(CRC.circuit('echelle', { E: true, u: true, C3: true, ouvert: true, mailles: true, R1: 'R₁', R2: 'R₂' }), { aria: 'Le même circuit, le condensateur remplacé par un interrupteur ouvert' })}` },
         { type: 'nombre', q: `Calcule ${uC}.`, label: `${uC} =`, valeur: U, rel: .02, unite: 'V' + CALC, signe: false,
           diag: v => (proche(v, E, .02) ? `${uC} n'est pas égale à E : il y a aussi R<sub>1</sub>. Calcule d'abord i avec la maille 1, puis ${uC} avec la maille 2.` : proche(v, E - U, .02) ? `Tu as calculé u<sub>R1</sub>. La maille 2 donne ${uC} = u<sub>R2</sub>.` : `Maille 1 : E − R<sub>1</sub> i − R<sub>2</sub> i = 0 donne i ; maille 2 : ${uC} = u<sub>R2</sub> = R<sub>2</sub> i.`),
-          solution: demo(['> maille 1, avec la loi d\'Ohm (i<sub>2</sub> = 0, même courant i dans R<sub>1</sub> et R<sub>2</sub>) :', 'E − R<sub>1</sub> i − R<sub>2</sub> i = 0', '⟺ i = ' + fr('E', 'R<sub>1</sub> + R<sub>2</sub>'), '= ' + fr(fmt(E), `(${fmt(R1, 1)} + ${fmt(R2, 1)}) × 10<sup>3</sup>`), `= ${fmt(I, 1)} × 10<sup>−3</sup> A`,
-            '> maille 2 : u<sub>R2</sub> est dans le sens de la boucle (+), ' + uC + ' dans le sens inverse (−) :', `u<sub>R2</sub> − ${uC} = 0`, `⟺ ${uC} = R<sub>2</sub> i`, `= ${fmt(R2, 1)} × 10<sup>3</sup> × ${fmt(I, 1)} × 10<sup>−3</sup>`, `= ${c(fmt(+U.toPrecision(2)) + ' V')}`]) }] },
+          solution: demo(['> maille 1, avec la loi d\'Ohm (i<sub>2</sub> = 0, même courant i dans R<sub>1</sub> et R<sub>2</sub>) :', 'E − R<sub>1</sub> i − R<sub>2</sub> i = 0', '⟺ i = ' + fr('E', 'R<sub>1</sub> + R<sub>2</sub>'), '= ' + fr(cs(E, 2), `(${fmt(R1, 1)} + ${fmt(R2, 1)}) × 10<sup>3</sup>`), `= ${fmt(I, 1)} × 10<sup>−3</sup> A`,
+            '> maille 2 : u<sub>R2</sub> est dans le sens de la boucle (+), ' + uC + ' dans le sens inverse (−) :', `u<sub>R2</sub> − ${uC} = 0`, `⟺ ${uC} = R<sub>2</sub> i`, `= ${fmt(R2, 1)} × 10<sup>3</sup> × ${fmt(I, 1)} × 10<sup>−3</sup>`, `= ${c(cs(U, 2) + ' V')}`]) }] },
   ], 'Ce qu\'il faut retenir →');
   return carte;
 }

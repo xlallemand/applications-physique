@@ -400,9 +400,9 @@
         <p>Il est chargé par un générateur de courant qui délivre une intensité de 2,0 mA.</p><p>Que vaut la durée de charge maximale qui permet de rester dans la limite de fonctionnement du composant ?</p>`,
       parties: [
         scient('1. Calcule la charge maximale Q que peut porter le condensateur (tension 42 V).', 'Q =', E4.Q, 'C',
-          demo(['Q = C × U', '= 330 × 10<sup>−6</sup> × 42', `= ${sci(E4.Q, 2)} C`]), { diag: v => (proche(v, 330 * 42, .05) ? 'Convertis C en farads : 330 µF = 330 × 10<sup>−6</sup> F.' : '') }),
+          demo(['Q = C × U', '= 330 × 10<sup>−6</sup> × 42', `= ${sci(E4.Q, 3)} C`, `≈ ${sci(E4.Q, 2)} C`]), { diag: v => (proche(v, 330 * 42, .05) ? 'Convertis C en farads : 330 µF = 330 × 10<sup>−6</sup> F.' : '') }),
         nombre('2. Le courant est constant : Q = I × Δt. Calcule la durée de charge maximale Δt.', 'Δt =', E4.dt, 's',
-          demo(['Δt = Q / I', `= ${sci(E4.Q, 2)} / 2,0 × 10<sup>−3</sup>`, `= ${fmt(E4.dt, 1)} s`]) + '<p>Au-delà, la tension dépasserait 42 V.</p>',
+          demo(['Δt = Q / I', `= ${sci(E4.Q, 3)} / 2,0 × 10<sup>−3</sup>`, `= ${fmt(E4.dt, 1)} s`]) + '<p>Au-delà, la tension dépasserait 42 V.</p>',
           { diag: v => (proche(v, E4.dt * 1e3, .05) ? 'Convertis I en ampères : 2,0 mA = 2,0 × 10<sup>−3</sup> A.' : '') }),
       ] },
 
