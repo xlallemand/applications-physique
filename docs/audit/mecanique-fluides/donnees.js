@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "mecanique-fluides",
  "titre": "Audit : mécanique des fluides",
  "date": "22/12/2026, branche TSpe",
- "resume": "<p>Application juste et complète : Archimède, débit, Bernoulli, Venturi et ses applications, avec toutes les erreurs expliquées. Le vrai défaut : la bonne réponse est la première dans 47 questions sur 49.</p><p><b>7 propositions</b> (MF-01 à MF-07). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>7 modifications réalisées</b>. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : 18 pages sans erreur à 390 et 1280 px, 6 exercices ouverts, repris et terminés à 390 px, réponses affichées acceptées, aucun choix en double, typographie. Non testé : téléphone réel, Safari sur iPhone.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture du texte affiché par les 9 cours, les 3 séries, les 6 exercices et les 3 fiches, réponses et corrections comprises.",
   "18 pages ouvertes à 1280 px et 390 px : aucune erreur JavaScript, aucun débordement de la page.",
@@ -23,11 +23,12 @@ window.AUDIT = {
    "prop": "Mélanger les choix à chaque ouverture.",
    "ou": "cours, séries, exercices.js",
    "page": "modules/module_4.html",
-   "commit": "",
+   "commit": "07ac119 e4f529b",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Choix mélangés dans les cours, les séries et les exercices. L'ordre reste fixe pour augmente / diminue, remonte / coule et oui / non."
   },
   {
    "id": "MF-02",
@@ -39,11 +40,12 @@ window.AUDIT = {
    "prop": "Accepter tout arrondi correct à 2 chiffres significatifs, en plus de la tolérance actuelle.",
    "ou": "séries 1, 2 et 3",
    "page": "modules/module_2_questions.html",
-   "commit": "",
+   "commit": "4ca7953",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Tout arrondi correct à 2 chiffres significatifs au moins est accepté."
   },
   {
    "id": "MF-03",
@@ -55,11 +57,12 @@ window.AUDIT = {
    "prop": "Garder les questions déjà faites dans le navigateur et proposer « Reprendre à la question n ».",
    "ou": "modules/module_4.html",
    "page": "modules/module_4.html",
-   "commit": "",
+   "commit": "8338e08",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Un exercice commencé reprend à la question où l'on s'est arrêté."
   },
   {
    "id": "MF-04",
@@ -71,11 +74,12 @@ window.AUDIT = {
    "prop": "Écrire 4,0 × 10<sup>5</sup> Pa ; 0,040 m² ; 2,0 L ; 7,0 m·s<sup>−1</sup> ; 0,050 m ; et 9 mL pour la couronne.",
    "ou": "cours 1a, 1b, 2c, 2d, séries, exercices.js",
    "page": "modules/module_2c_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "3fdee2b",
+   "avant": "captures/04.jpg",
+   "apres": "captures/04-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Données et résultats écrits avec 2 chiffres au moins, y compris les durées de la baignoire (cours 2a). Couronne : V₂ − V₁ calculé avec un chiffre de plus (1,123 et 1,036 × 10<sup>−1</sup> L), soit 8,7 mL ≈ 9 mL ; 8 à 10 mL acceptés."
   },
   {
    "id": "MF-05",
@@ -87,11 +91,12 @@ window.AUDIT = {
    "prop": "« Un bloc de chêne sec », « un récipient d'huile », « immergée », « Déduis-en ».",
    "ou": "module_1_questions.html, module_1c_cours.html, exercices.js",
    "page": "modules/module_1_questions.html",
-   "commit": "",
+   "commit": "5bb3c05",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« Un bloc de chêne sec », « un récipient d'huile », « Déduis-en » ; accord fait aussi pour une brique, une bille et une bûche : « immergée », « elle coule »."
   },
   {
    "id": "MF-06",
@@ -103,11 +108,12 @@ window.AUDIT = {
    "prop": "Laisser le texte des cellules passer à la ligne.",
    "ou": "fiche_1.html, module_2b_cours.html",
    "page": "modules/fiche_1.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "f6c44b1 68b9049",
+   "avant": "captures/06.jpg",
+   "apres": "captures/06-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Les textes des deux tableaux passent à la ligne. Un calcul trop long pour l'écran passe à la ligne avant le signe = ; plus aucun encadré ne défile à 390 px, dans les cours comme dans les corrections."
   },
   {
    "id": "MF-07",
@@ -119,11 +125,13 @@ window.AUDIT = {
    "prop": "Correction automatique des fichiers.",
    "ou": "module_3a_cours.html, module_3b_cours.html, venturi.js",
    "page": "modules/module_3a_cours.html",
-   "commit": "",
+   "commit": "c634c9c",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Espaces insécables ajoutées, y compris dans les textes de la simulation du tube de Venturi."
   }
- ]
+ ],
+ "phase": "resultat"
 };

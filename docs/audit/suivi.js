@@ -179,10 +179,10 @@ window.SUIVI = {
    "dossier": "mecanique-fluides",
    "titre": "Mouvements d'un fluide",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "MF",
-   "note": "Premier tour : 7 validées, 0 à modifier, 0 refusées",
-   "depart": "3a014a6"
+   "depart": "3a014a6",
+   "note": "7 modifications"
   },
   {
    "dossier": "synthese-organique",

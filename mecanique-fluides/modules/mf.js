@@ -116,7 +116,7 @@
     return m;
   };
   // une phrase (au moins 4 mots) passe à la ligne ; un calcul trop long pour l'écran ne se coupe qu'avant un signe = ou après un « ; »
-  const phrase = t => ((t.replace(/<[^>]+>/g, '').match(/[a-zàâéèêîôûç]{2,}/gi) || []).length >= 4);
+  const phrase = t => ((t.replace(/<su[bp]>.*?<\/su[bp]>|<[^>]+>/g, '').match(/[a-zàâéèêîôûç]{2,}/gi) || []).length >= 4);
   const demo = lignes => `<div class="mf-demo">${lignes.filter(Boolean).map(l => {
     const t = String(l).trim();
     if (t[0] === '>') return `<p class="mf-demo-com">${t.slice(1).trim()}</p>`;
