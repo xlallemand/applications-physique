@@ -211,6 +211,7 @@
       let finie = false, erreursIci = 0;
       const api = {
         fini: () => finie || etat.fini,
+        cadreApres: mode !== 'cours',        // séries et exercices : les groupes ne s'entourent qu'après « Valider »
         effacer() { if (!finie) ret.innerHTML = ''; },
         message(h) { if (!finie) ret.innerHTML = `<p class="ph-msg">${h}</p>`; },
         compterErreur() { etat.erreurs++; erreursIci++; aide.classList.remove('hidden'); },
@@ -747,6 +748,7 @@
           let finie = false;
           const sous = {
             fini: () => finie || fini || api.fini(),
+            cadreApres: api.cadreApres,
             effacer() { if (!finie) { ret.innerHTML = ''; api.effacer(); } },
             message: h => { if (!finie) api.message(h); },
             compterErreur: () => api.compterErreur(),

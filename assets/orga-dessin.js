@@ -1706,6 +1706,7 @@
   const entouresDe = gs => gs.map((g, k) => ({ atomes: g.at, avecH: g.aH, numero: gs.length > 1 ? k + 1 : null }));
   // entourages provisoires pendant que l'élève touche les atomes : chaque groupe dont tous les atomes
   // sont touchés, et toute liaison double ou triple entre deux C touchés, sont entourés tout de suite
+  // (sauf si l'application le demande avec api.cadreApres : questions notées, le cadre donnerait la réponse)
   function entouragesProvisoires(mol, gs, choisis) {
     const res = gs.filter(g => g.at.every(i => choisis.has(i))).map(g => ({ atomes: g.at, avecH: [], provisoire: true }));
     const couverts = new Set(res.flatMap(e => e.atomes));
@@ -1779,8 +1780,9 @@
         const choisis = new Set(), choisisH = new Set();
         let fige = false;
         // groupe dont tous les atomes sont touchés (ou C=C dont les deux C sont touchés) : entouré tout de suite, sans numéro
+        // (api.cadreApres : seulement après « Valider »)
         const rendre = () => da.rendre(fige ? { entourer: entouresDe(gs), fige: true }
-          : { choisis, choisisH, entourer: entouragesProvisoires(md, gs, choisis) });
+          : { choisis, choisisH, entourer: api.cadreApres ? null : entouragesProvisoires(md, gs, choisis) });
         da.surToucher = c => {
           if (fige || api.fini()) return;
           const s = c.type === 'atome' ? choisis : choisisH, k = c.type === 'atome' ? c.i : c.k;
@@ -1974,7 +1976,7 @@
       const gsAt = O.groupes(mol).map(g => Object.assign({}, g, { at: g.atomes, aH: g.avecH }));
       const rendre = () => (md !== mol ? da.rendre({ fige: fini || st.etape === 'nom' }) : da.rendre({
         choisis: st.choisis, couleurs: couleursActuelles(), numeros: st.ordre && !(st.res.cyclo && st.res.ramifs.length < 2) ? st.ordre : null,
-        entourer: st.groupeFait ? O.groupes(mol).map(g => ({ atomes: g.atomes, avecH: g.avecH })) : st.etape === 'groupe' ? entouragesProvisoires(mol, gsAt, st.choisis) : null,
+        entourer: st.groupeFait ? O.groupes(mol).map(g => ({ atomes: g.atomes, avecH: g.avecH })) : st.etape === 'groupe' && !api.cadreApres ? entouragesProvisoires(mol, gsAt, st.choisis) : null,
         fige: fini || st.etape === 'nom' || st.etape === 'groupeNom',
       }));
       const ramifsATrouver = () => st.res.ramifs.map((r, k) => k).filter(k => !st.res.ramifs[k].halo);
@@ -2263,7 +2265,7 @@
        l'élève dessine la molécule cible dans l'écriture demandée ; validation : même molécule
        (et H justes si « H à compléter » ; en topologique, les H des atomes autres que C). o.nom : le nom
        est donné (du nom au dessin) : le nom de ce qui est dessiné s'affiche en direct et sert au diagnostic ;
-       nomDirect : false : pas de nom en direct ; brute : false : pas de formule brute sous le dessin ;
+       nomDirect : false : pas de nom en direct ; 'erreur' : seulement après une première erreur ; brute : false : pas de formule brute sous le dessin ;
        sansAide : ni nom en direct, ni formule brute sous le dessin.
      partieH(mol, { ecriture }) : compléter les H d'une formule donnée (structure figée)
      partieConversion(mol, de, vers, { compterH }) : la conversion guidée par les gestes du cours
