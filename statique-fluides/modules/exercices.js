@@ -255,7 +255,7 @@
       <div class="ph-defile"><table class="ph-tableau"><tr><th>Usage</th><th>Alimentation</th><th>Vaisselle</th><th>Hygiène corporelle</th><th>Lessive</th><th>Nettoyage</th><th>WC</th><th>Arrosage</th></tr>
         <tr><th>Consommation (L)</th><td>11</td><td>8</td><td>60</td><td>18</td><td>10</td><td>50</td><td>5</td></tr></table></div>
       <p class="ph-donnees">Donnée : g = 9,81 N·kg<sup>−1</sup> ; ρ<sub>eau</sub> = 1 000 kg·m<sup>−3</sup>.</p>`,
-    parties: () => [
+    sous: [{ k: '1', titre: 'la pression', desc: 'Questions a) à e)', parties: () => [
       choix('a) Quelle est la pression p<sub>0</sub> à la surface libre du réservoir ?', [o('ok', 'p<sub>0</sub> = P<sub>atm</sub> = 920 hPa'), o('mer', 'p<sub>0</sub> = 1 013 hPa'), o('zero', 'p<sub>0</sub> = 0 Pa'), o('rgh', 'p<sub>0</sub> = ρ × g × h')], 'ok',
         '<p>p<sub>0</sub> = p<sub>atm</sub> = 920 hPa : c\'est la pression atmosphérique (à 860 m d\'altitude).</p>',
         { indices: { mer: '1 013 hPa, c\'est au niveau de la mer. L\'énoncé donne la pression atmosphérique à 860 m.', zero: 'La surface libre est à l\'air libre, pas dans le vide.', rgh: 'Au-dessus de la surface libre, il n\'y a pas d\'eau.' } }),
@@ -283,6 +283,7 @@
       choix('e) Faut-il mettre en place un réducteur de pression sur le circuit d\'arrivée d\'eau ?', [o('oui', 'Oui : 6,5 bar est supérieur à 2 bars'), o('non', 'Non : 6,5 bar est inférieur à 2 bars'), o('rdc', 'Non : seul le rez-de-chaussée compte')], 'oui',
         '<p>p<sub>3</sub> ≈ 6,5 × 10<sup>5</sup> Pa, soit 6,5 bar. Un réducteur s\'impose car la pression est supérieure à 2 bars.</p><p>Remarque : p<sub>3</sub> est une pression absolue. Un manomètre lirait la pression relative, 6,5 − 0,92 ≈ 5,6 bar : le réducteur est nécessaire dans les deux cas.</p>',
         { indices: { non: '6,5 × 10<sup>5</sup> Pa = 6,5 bar, plus de trois fois 2 bars.', rdc: 'La condition porte sur les robinets de l\'étage : moins de 2 bars.' } }),
+    ] }, { k: '2', titre: 'la consommation', desc: 'Questions f) à h)', parties: () => [
       nombre('f) Quel volume d\'eau une famille de 4 personnes consomme-t-elle en moyenne chaque jour ?', 'V =', 648, 'L',
         calc('Par personne : 11 + 8 + 60 + 18 + 10 + 50 + 5 = 162 L') + calc(`Consommation moyenne d'une famille : 162 × 4 = ${c('648 L')}`),
         { rel: .001, diag: v => (pr(v, 162) ? 'C\'est la consommation d\'<b>une</b> personne : multiplie par 4.' : 'Additionne les consommations d\'une personne, puis multiplie par 4.') }),
@@ -291,7 +292,7 @@
       nombre('h) Quel volume d\'eau potable pourrait être économisé chaque jour en utilisant de l\'eau de pluie ?', 'V =', 332, 'L',
         calc('L\'eau de pluie peut servir pour les WC, l\'arrosage, le nettoyage et la lessive : 50 + 5 + 10 + 18 = 83 L par personne') + calc(`soit 83 × 4 = ${c('332 L')}`),
         { rel: .001, diag: v => (pr(v, 83) ? 'C\'est pour <b>une</b> personne : multiplie par 4.' : pr(v, 65 * 4) ? 'La lessive peut aussi se faire à l\'eau de pluie.' : pr(v, 73 * 4) ? 'Le nettoyage peut aussi se faire à l\'eau de pluie.' : 'Eau de pluie : WC, arrosage, nettoyage et lessive (pas l\'alimentation, la vaisselle ni l\'hygiène).') }),
-    ],
+    ] }],
   };
 
   window.SF.EXERCICES = [ex7, ex8, ex11, ex14, ex21, ex18, ex15, ex22, ex20];
