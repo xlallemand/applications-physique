@@ -103,7 +103,7 @@ function etape2(c_) {
     { titre: 'Calcule la durée', enonce: `<p>${T0} = ${fmt(a)} °C ; ${Tth} = ${fmt(b)} °C ; τ = ${fmt(tau)} min.</p>`,
       parties: [{ type: 'nombre', q: `Au bout de combien de temps la température vaut-elle ${fmt(T)} °C ? (en minutes)`, label: 't =', valeur: t, rel: .02, unite: 'min' + CALC, signe: false,
         diag: v => (proche(v, -t, .03) ? 'Attention au signe : une durée est positive.' : proche(v, tau * Math.log10((a - b) / (T - b)), .03) ? 'Utilise ln, pas log.' : proche(v, tau * Math.log(a / T), .03) ? `Ce sont les écarts à ${Tth} qui comptent : (${T0} − ${Tth}) et (T − ${Tth}).` : `t = τ ln((${T0} − ${Tth}) / (T − ${Tth})).`),
-        solution: demo([`t = τ ln(${fr(`${T0} − ${Tth}`, `T − ${Tth}`)})`, `= ${fmt(tau)} × ln(${fr(`${fmt(a)} − (${fmt(b)})`, `${fmt(T)} − (${fmt(b)})`)})`, `≈ ${cs(t, 2)} min`]) }] },
+        solution: demo([`t = τ ln(${fr(`${T0} − ${Tth}`, `T − ${Tth}`)})`, `= ${fmt(tau)} × ln(${fr(`${fmt(a)} − ${TH.par(b)}`, `${fmt(T)} − ${TH.par(b)}`)})`, `≈ ${cs(t, 2)} min`]) }] },
   ], 'Ce qu\'il faut retenir →');
   return carte;
 }

@@ -52,7 +52,7 @@ function etape1(c_) {
     { titre: 'Calcule le flux', enonce: `<p>Un objet à ${fmt(T)} °C est dans un fluide à ${fmt(Tt)} °C ; h S = ${fmt(hS)} W·K<sup>−1</sup>.</p>`, parties: [
       { type: 'nombre', q: 'Calcule le flux Φ reçu par l\'objet (avec son signe).', label: 'Φ =', valeur: phi, tol: .05, unite: 'W',
         diag: v => (proche(v, -phi, .01) ? `Attention au signe : Φ = h S (${Tth} − T).` : `Φ = h S (${Tth} − T).`),
-        solution: demo([`Φ = h S (${Tth} − T)`, `= ${fmt(hS)} × (${fmt(Tt)} − (${fmt(T)}))`, `= ${fmt(phi)} W`]) },
+        solution: demo([`Φ = h S (${Tth} − T)`, `= ${fmt(hS)} × (${fmt(Tt)} − ${TH.par(T)})`, `= ${fmt(phi)} W`]) },
       { type: 'choix', q: 'La température de l\'objet va :', options: [o('m', 'augmenter'), o('d', 'diminuer')], bonne: phi > 0 ? 'm' : 'd',
         indice: 'Φ > 0 : l\'objet reçoit de l\'énergie ; Φ < 0 : il en cède.', solution: `<p>Φ ${phi > 0 ? '> 0 : l\'objet reçoit de l\'énergie, il se réchauffe' : '< 0 : l\'objet cède de l\'énergie, il refroidit'}.</p>` }] },
   ]);

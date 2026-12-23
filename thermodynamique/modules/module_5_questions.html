@@ -37,7 +37,7 @@ function fluxNewton() {
   const phi = hS * (Tt - T);
   return { theme: 'Loi de Newton', enonce: `<p>Un système à ${fmt(T)} °C est placé dans un thermostat à ${fmt(Tt)} °C ; h S = ${fmt(hS)} W·K<sup>−1</sup>.</p>`,
     parties: [nb('Calcule le flux Φ reçu par le système (avec son signe).', 'Φ =', phi, 'W', { signe: true, rel: .01,
-      diag: v => (proche(v, -phi, .02) ? `Φ = h S (${Tth} − T) : attention au signe.` : `Φ = h S (${Tth} − T).`), solution: demo([`Φ = h S (${Tth} − T)`, `= ${fmt(hS)} × (${fmt(Tt)} − (${fmt(T)}))`, `≈ ${cs(phi, 2)} W`]) })] };
+      diag: v => (proche(v, -phi, .02) ? `Φ = h S (${Tth} − T) : attention au signe.` : `Φ = h S (${Tth} − T).`), solution: demo([`Φ = h S (${Tth} − T)`, `= ${fmt(hS)} × (${fmt(Tt)} − ${TH.par(T)})`, `≈ ${cs(phi, 2)} W`]) })] };
 }
 function equadiff() {
   return { theme: 'Équation différentielle', enonce: `<p>Pendant Δt très petit : m c ΔT = h S (${Tth} − T) Δt.</p>`,
@@ -58,8 +58,8 @@ function verifier() {
 }
 function limites() {
   const [a, b] = hasard([[85, 20], [5, 22], [60, -18]]);
-  return { theme: 'Valeurs initiale et finale', enonce: `<p>T(t) = ${fmt(a - b)} ${E_T} + ${fmt(b)} (en °C).</p>`,
-    parties: [nb('Que vaut T à t = 0 ?', 'T(0) =', a, '°C', { rel: null, tol: .01, calc: false, signe: true, cs: null, diag: () => 'e<sup>0</sup> = 1.', solution: `<p>T(0) = ${fmt(a - b)} + ${fmt(b)} = ${fmt(a)} °C.</p>` }),
+  return { theme: 'Valeurs initiale et finale', enonce: `<p>T(t) = ${fmt(a - b)} ${E_T} ${TH.plus(b)} (en °C).</p>`,
+    parties: [nb('Que vaut T à t = 0 ?', 'T(0) =', a, '°C', { rel: null, tol: .01, calc: false, signe: true, cs: null, diag: () => 'e<sup>0</sup> = 1.', solution: `<p>T(0) = ${fmt(a - b)} ${TH.plus(b)} = ${fmt(a)} °C.</p>` }),
       nb('Vers quelle valeur tend T quand t tend vers l\'infini ?', 'T(∞) =', b, '°C', { rel: null, tol: .01, calc: false, signe: true, cs: null, diag: () => `${E_T} tend vers 0.`, solution: `<p>T tend vers ${fmt(b)} °C, la température du thermostat.</p>` })] };
 }
 function Tt() {
@@ -67,7 +67,7 @@ function Tt() {
   const T = newton(a, b, ta, t);
   return { theme: 'Température à une date', enonce: `<p>${T0} = ${fmt(a)} °C ; ${Tth} = ${fmt(b)} °C ; τ = ${fmt(ta)} min.</p>`,
     parties: [nb(`Calcule T à t = ${fmt(t)} min.`, 'T =', T, '°C', { rel: null, tol: .3, signe: true, cs: null, dec: 1,
-      diag: v => (proche(v, (a - b) * Math.exp(-t / ta), .02) ? `Ajoute ${Tth}.` : `T = (${T0} − ${Tth}) ${E_T} + ${Tth}.`), solution: demo([`T = (${fmt(a)} − (${fmt(b)})) e<sup class="th-exp">−${fmt(t)}/${fmt(ta)}</sup> + (${fmt(b)})`, `≈ ${fmt(T, 1)} °C`]) })] };
+      diag: v => (proche(v, (a - b) * Math.exp(-t / ta), .02) ? `Ajoute ${Tth}.` : `T = (${T0} − ${Tth}) ${E_T} + ${Tth}.`), solution: demo([`T = (${fmt(a)} − ${TH.par(b)}) e<sup class="th-exp">−${fmt(t)}/${fmt(ta)}</sup> ${TH.plus(b)}`, `≈ ${fmt(T, 1)} °C`]) })] };
 }
 function tangente() {
   const [a, b, ta, p] = hasard([[80, 20, 4, 2], [90, 25, 6, 3], [70, 10, 10, 5]]);
@@ -94,7 +94,7 @@ function duree() {
   return { theme: 'Durée pour atteindre une température', enonce: `<p>${T0} = ${fmt(a)} °C ; ${Tth} = ${fmt(b)} °C ; τ = ${fmt(ta)} min.</p>`,
     parties: [ed, nb(`Au bout de combien de temps T vaut-elle ${fmt(T)} °C ? (en minutes)`, 't =', t, 'min', {
       diag: v => (proche(v, -t, .03) ? 'Une durée est positive.' : proche(v, ta * Math.log10((a - b) / (T - b)), .03) ? 'ln, pas log.' : `t = τ ln((${T0} − ${Tth}) / (T − ${Tth})).`),
-      solution: demo([`t = τ ln(${fr(`${T0} − ${Tth}`, `T − ${Tth}`)})`, `= ${fmt(ta)} × ln(${fr(`${fmt(a)} − (${fmt(b)})`, `${fmt(T)} − (${fmt(b)})`)})`, `≈ ${cs(t, 2)} min`]) })] };
+      solution: demo([`t = τ ln(${fr(`${T0} − ${Tth}`, `T − ${Tth}`)})`, `= ${fmt(ta)} × ln(${fr(`${fmt(a)} − ${TH.par(b)}`, `${fmt(T)} − ${TH.par(b)}`)})`, `≈ ${cs(t, 2)} min`]) })] };
 }
 function plusVite() {
   const [q, b, ind] = hasard([

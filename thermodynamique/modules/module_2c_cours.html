@@ -56,7 +56,7 @@ function etape1(c_) {
         diag: () => 'Énergie reçue par le système : positive ; énergie cédée : négative.', solution: `<p>W = ${fmt(W)} J ; Q = ${fmt(Q)} J.</p>` },
       { type: 'nombre', q: 'Calcule ΔU.', label: 'ΔU =', valeur: W + Q, tol: .5, unite: 'J',
         diag: v => (proche(v, Math.abs(W) + Math.abs(Q), .01) ? 'Tiens compte des signes : une énergie cédée compte négativement.' : 'ΔU = W + Q.'),
-        solution: demo(['ΔU = W + Q', `= ${fmt(W)} + (${fmt(Q)})`, `= ${fmt(W + Q)} J`]) }] },
+        solution: demo(['ΔU = W + Q', `= ${fmt(W)} + ${TH.par(Q)}`, `= ${fmt(W + Q)} J`]) }] },
   ]);
   return carte;
 }

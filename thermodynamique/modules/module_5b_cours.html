@@ -53,7 +53,7 @@ function etape1(c_) {
     { titre: 'Calcule T(t)', enonce: `<p>${a < b ? 'Une boisson sortie du réfrigérateur' : 'Une boisson chaude'} : ${T0} = ${fmt(a)} °C, ${Tth} = ${fmt(b)} °C, τ = ${fmt(tau)} min.</p>`, parties: [
       { type: 'nombre', q: `Calcule sa température à t = ${fmt(t)} min.`, label: 'T =', valeur: T, tol: .3, unite: '°C' + CALC, dec: 1,
         diag: v => (proche(v, (a - b) * Math.exp(-t / tau), .02) ? `N'oublie pas d'ajouter ${Tth}.` : proche(v, a * Math.exp(-t / tau) + b, .02) ? `Le facteur devant l'exponentielle est ${T0} − ${Tth}.` : `T = (${T0} − ${Tth}) ${E_T} + ${Tth}.`),
-        solution: demo([`T = (${fmt(a)} − ${fmt(b)}) e<sup class="th-exp">−${fmt(t)}/${fmt(tau)}</sup> + ${fmt(b)}`, `≈ ${fmt(T, 1)} °C`]) }] },
+        solution: demo([`T = (${fmt(a)} − ${TH.par(b)}) e<sup class="th-exp">−${fmt(t)}/${fmt(tau)}</sup> ${TH.plus(b)}`, `≈ ${fmt(T, 1)} °C`]) }] },
   ]);
   return carte;
 }

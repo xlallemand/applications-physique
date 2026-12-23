@@ -70,7 +70,7 @@ function etape2(c_) {
     { titre: 'Calcule ΔU', enonce: `<p>${nom} (m = ${fmt(mg)} g, c = ${fmt(cm)} ${UNITES.c}) passe de ${fmt(ti)} °C à ${fmt(tf)} °C.</p>`,
       parties: [{ type: 'sci', q: 'Calcule sa variation d\'énergie interne ΔU (avec son signe).', label: 'ΔU =', valeur: dU, unite: 'J' + CALC, rel: .02,
         diag: v => (proche(v, -dU, .03) ? 'Attention au signe : ΔT = T<sub>f</sub> − T<sub>i</sub>.' : proche(v, dU * 1e3, .03) ? 'La masse doit être en kg.' : 'ΔU = m c (T<sub>f</sub> − T<sub>i</sub>), m en kg.'),
-        solution: demo(['ΔU = m c (T<sub>f</sub> − T<sub>i</sub>)', `= ${fmt(mg * 1e-3)} × ${fmt(cm)} × (${fmt(tf)} − ${fmt(ti)})`, `≈ ${sci(dU, 2)} J`]) }] },
+        solution: demo(['ΔU = m c (T<sub>f</sub> − T<sub>i</sub>)', `= ${fmt(mg * 1e-3)} × ${fmt(cm)} × (${fmt(tf)} − ${TH.par(ti)})`, `≈ ${sci(dU, 2)} J`]) }] },
   ]);
   return carte;
 }
@@ -90,7 +90,7 @@ function etape3(c_) {
     { titre: 'Calcule ΔU', enonce: `<p>Un objet de capacité thermique C = ${sci(C, 2)} ${UNITES.C} passe de ${fmt(ti)} °C à ${fmt(tf)} °C.</p>`,
       parties: [{ type: 'sci', q: 'Calcule ΔU (avec son signe).', label: 'ΔU =', valeur: dU, unite: 'J' + CALC, rel: .02,
         diag: v => (proche(v, -dU, .03) ? 'Attention au signe : ΔT = T<sub>f</sub> − T<sub>i</sub>.' : proche(v, C * (tf - ti + 273.15), .05) ? 'Un écart de température est le même en K et en °C : n\'ajoute pas 273.' : 'ΔU = C (T<sub>f</sub> − T<sub>i</sub>).'),
-        solution: demo(['ΔU = C (T<sub>f</sub> − T<sub>i</sub>)', `= ${sci(C, 2)} × (${fmt(tf)} − ${fmt(ti)})`, `= ${sci(dU, 2)} J`]) }] },
+        solution: demo(['ΔU = C (T<sub>f</sub> − T<sub>i</sub>)', `= ${sci(C, 2)} × (${fmt(tf)} − ${TH.par(ti)})`, `= ${sci(dU, 2)} J`]) }] },
   ], 'Ce qu\'il faut retenir →');
   return carte;
 }

@@ -86,10 +86,10 @@ function etape3(c_) {
         <tr><td>mer, océans</td><td>0,05 à 0,15</td></tr><tr><td>forêt</td><td>0,05 à 0,20</td></tr><tr><td>sable</td><td>0,25 à 0,45</td></tr><tr><td>neige fraîche, glace</td><td>0,8</td></tr><tr><td>Terre (moyenne)</td><td>0,30</td></tr></table></div>
     </div>
     ${exemple(`<p>La Terre (α = 0,30) reçoit en moyenne 340 W·m<sup>−2</sup>.</p>${demo(['p<sub>abs</sub> = (1 − α) × 340', '= 0,70 × 340', `= ${c('238 W·m<sup>−2</sup>')}`, '> 30 % sont réfléchis, 70 % absorbés'])}`)}`);
-  const [nom, a] = hasard([['de la neige fraîche', 0.80], ['de l\'océan', 0.10], ['du sable', 0.35], ['d\'une forêt', 0.15]]);
+  const [nom, a] = hasard([['De la neige fraîche', 0.80], ['L\'océan', 0.10], ['Du sable', 0.35], ['Une forêt', 0.15]]);
   c_.aToi(carte, [
     { titre: 'Puissance absorbée', parties: [
-      { type: 'nombre', q: `Une surface ${nom} (α = ${fmt(a)}) reçoit 500 W·m<sup>−2</sup>. Quelle puissance surfacique absorbe-t-elle ?`, label: 'p<sub>abs</sub> =', valeur: (1 - a) * 500, tol: .5, unite: UNITES.p, signe: false,
+      { type: 'nombre', q: `${nom} (α = ${fmt(a, 2)}) reçoit 500 W·m<sup>−2</sup>. Quelle puissance surfacique absorbe-t-elle ?`, label: 'p<sub>abs</sub> =', valeur: (1 - a) * 500, tol: .5, unite: UNITES.p, signe: false,
         diag: v => (proche(v, a * 500, .01) ? 'α × 500 est la puissance réfléchie : la puissance absorbée est (1 − α) × 500.' : 'p<sub>abs</sub> = (1 − α) × 500.'),
         solution: demo(['p<sub>abs</sub> = (1 − α) × 500', `= ${fmt(1 - a)} × 500`, `= ${fmt((1 - a) * 500)} ${UNITES.p}`]) },
       { type: 'choix', q: 'Les glaces fondent et laissent place à l\'océan. L\'albédo de la région :', options: [o('d', 'diminue : la région absorbe plus'), o('a', 'augmente : la région absorbe plus'), o('i', 'ne change pas')], bonne: 'd', colonne: true,

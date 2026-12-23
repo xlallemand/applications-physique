@@ -68,7 +68,7 @@ function etape2(c_) {
     { titre: 'Durée du chauffage', enonce: `<p>Une bouilloire de ${fmt(P)} W chauffe ${fmt(VmL)} mL d'eau de ${fmt(ti)} °C à ${fmt(tf)} °C (ρ = 1,00 kg·L<sup>−1</sup> ; c = 4 180 ${UNITES.c} ; pas de perte).</p>`,
       parties: [{ type: 'nombre', q: 'Calcule la durée du chauffage, en secondes.', label: 'Δt =', valeur: dt, rel: .02, unite: 's' + CALC, signe: false,
         diag: v => (proche(v, dt * 1e3, .03) ? 'La masse doit être en kg : 500 mL d\'eau ont une masse de 0,500 kg.' : proche(v, dU * P, .05) ? 'Δt = ΔU / P (on divise).' : 'ΔU = m c ΔT, puis Δt = ΔU / P.'),
-        solution: demo(['ΔU = m c ΔT', `= ${fmt(VmL * 1e-3)} × 4 180 × (${fmt(tf)} − ${fmt(ti)})`, `≈ ${sci(dU, 3)} J`, `Δt = ${fr('ΔU', 'P')}`, `≈ ${cs(dt, 3)} s`]) }] },
+        solution: demo(['ΔU = m c ΔT', `= ${fmt(VmL * 1e-3)} × 4 180 × (${fmt(tf)} − ${TH.par(ti)})`, `≈ ${sci(dU, 3)} J`, `Δt = ${fr('ΔU', 'P')}`, `≈ ${cs(dt, 3)} s`]) }] },
   ], 'Ce qu\'il faut retenir →');
   return carte;
 }

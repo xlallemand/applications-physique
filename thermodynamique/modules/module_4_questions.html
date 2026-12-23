@@ -49,8 +49,8 @@ function temp() {
     solution: demo([`T = ${rac4(fr('P', 'σ'))}`, `= ${rac4(fr(fmt(P), '5,67 × 10<sup>−8</sup>'))}`, `≈ ${cs(T, 3)} K`]) })] };
 }
 function albedo() {
-  const [Pi, Pr, nom] = hasard([[1000, 800, 'neige fraîche'], [500, 50, 'océan'], [800, 280, 'sable']]);
-  return { theme: 'Albédo', enonce: `<p>Une surface de ${nom} reçoit ${fmt(Pi)} ${UNITES.p} et en réfléchit ${fmt(Pr)} ${UNITES.p}.</p>`,
+  const [Pi, Pr, nom] = hasard([[1000, 800, 'Une surface de neige fraîche'], [500, 50, 'Une surface d\'océan'], [800, 280, 'Une étendue de sable']]);
+  return { theme: 'Albédo', enonce: `<p>${nom} reçoit ${fmt(Pi)} ${UNITES.p} et en réfléchit ${fmt(Pr)} ${UNITES.p}.</p>`,
     parties: [nb('Calcule son albédo.', 'α =', Pr / Pi, '', { calc: false, rel: .005, cs: 2,
       diag: v => (proche(v, Pi / Pr, .01) ? 'C\'est l\'inverse : α = P<sub>r</sub> / P<sub>i</sub>, entre 0 et 1.' : proche(v, 1 - Pr / Pi, .01) ? 'C\'est la part absorbée.' : 'α = P<sub>r</sub> / P<sub>i</sub>.'), solution: `<p>α = ${fmt(Pr)} / ${fmt(Pi)} = ${fmt(Pr / Pi)}.</p>` })] };
 }

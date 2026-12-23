@@ -54,7 +54,7 @@ function etape1(c_) {
       { type: 'choix', q: 'Le flux thermique traverse la paroi :', options: [o('i', 'de l\'intérieur vers l\'extérieur'), o('e', 'de l\'extérieur vers l\'intérieur')], bonne: 'i', indice: 'Du côté chaud vers le côté froid.', solution: '<p>Du chaud (intérieur) vers le froid (extérieur).</p>' },
       { type: 'nombre', q: 'Calcule Φ.', label: 'Φ =', valeur: phi, rel: .01, unite: 'W' + CALC, signe: false,
         diag: v => (proche(v, (ti - te) * R, .02) ? `Φ = écart de température divisé par ${Rth}.` : proche(v, (ti - te + 273.15) / R, .02) || proche(v, (ti + te) / R, .02) ? 'Utilise l\'écart de température T<sub>c</sub> − T<sub>f</sub>.' : `Φ = (T<sub>c</sub> − T<sub>f</sub>) / ${Rth}.`),
-        solution: demo([`Φ = ${fr('T<sub>c</sub> − T<sub>f</sub>', Rth)}`, `= ${fr(`${fmt(ti)} − (${fmt(te)})`, TH.donnee(R))}`, `≈ ${cs(phi, 2)} W`]) }] },
+        solution: demo([`Φ = ${fr('T<sub>c</sub> − T<sub>f</sub>', Rth)}`, `= ${fr(`${fmt(ti)} − ${TH.par(te)}`, TH.donnee(R))}`, `≈ ${cs(phi, 2)} W`]) }] },
   ]);
   return carte;
 }
@@ -100,7 +100,7 @@ function etape3(c_) {
         diag: () => 'Les couches sont accolées : les résistances s\'ajoutent.', solution: `<p>${Rth} = ${TH.donnee(r1)} + ${TH.donnee(r2)} = ${TH.donnee(+Rt.toFixed(4))} ${UNITES.Rth}.</p>` },
       { type: 'nombre', q: 'Calcule le flux à travers le mur isolé.', label: 'Φ =', valeur: phi, rel: .01, unite: 'W' + CALC, signe: false,
         diag: v => (proche(v, (ti - te) / r1, .02) ? 'Utilise la résistance totale, pas celle du mur seul.' : `Φ = (T<sub>c</sub> − T<sub>f</sub>) / ${Rth}.`),
-        solution: demo([`Φ = ${fr('T<sub>c</sub> − T<sub>f</sub>', Rth)}`, `= ${fr(`${fmt(ti)} − (${fmt(te)})`, TH.donnee(+Rt.toFixed(4)))}`, `≈ ${cs(phi, 2)} W`]) }] },
+        solution: demo([`Φ = ${fr('T<sub>c</sub> − T<sub>f</sub>', Rth)}`, `= ${fr(`${fmt(ti)} − ${TH.par(te)}`, TH.donnee(+Rt.toFixed(4)))}`, `≈ ${cs(phi, 2)} W`]) }] },
   ], 'Ce qu\'il faut retenir →');
   return carte;
 }

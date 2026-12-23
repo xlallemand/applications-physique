@@ -34,7 +34,7 @@ function mcdt() {
   return { theme: 'ΔU = m c ΔT', enonce: `<p>${nom} (m = ${fmt(mg)} g ; c = ${fmt(c)} ${UNITES.c}) passe de ${fmt(ti)} °C à ${fmt(tf)} °C.</p>`,
     parties: [sc('Calcule sa variation d\'énergie interne (avec son signe).', 'ΔU =', dU, 'J', {
       diag: v => (proche(v, -dU, .03) ? 'ΔT = T<sub>f</sub> − T<sub>i</sub> : attention au signe.' : proche(v, dU * 1e3, .03) ? 'La masse doit être en kg.' : 'ΔU = m c (T<sub>f</sub> − T<sub>i</sub>).'),
-      solution: demo(['ΔU = m c (T<sub>f</sub> − T<sub>i</sub>)', `= ${fmt(mg * 1e-3)} × ${fmt(c)} × (${fmt(tf)} − ${fmt(ti)})`, `≈ ${sci(dU, 2)} J`]) })] };
+      solution: demo(['ΔU = m c (T<sub>f</sub> − T<sub>i</sub>)', `= ${fmt(mg * 1e-3)} × ${fmt(c)} × (${fmt(tf)} − ${TH.par(ti)})`, `≈ ${sci(dU, 2)} J`]) })] };
 }
 function cdt() {
   const [nom, C, ti, tf] = hasard([['Un bol de soupe', 1.05e3, 50, 42], ['Une théière pleine', 4.6e3, 85, 60], ['Une brique', 1.8e3, 15, 45]]);
@@ -42,7 +42,7 @@ function cdt() {
   return { theme: 'ΔU = C ΔT', enonce: `<p>${nom} (C = ${sci(C, 2)} ${UNITES.C}) passe de ${fmt(ti)} °C à ${fmt(tf)} °C.</p>`,
     parties: [sc('Calcule ΔU (avec son signe).', 'ΔU =', dU, 'J', {
       diag: v => (proche(v, -dU, .03) ? 'Attention au signe : ΔT = T<sub>f</sub> − T<sub>i</sub>.' : 'ΔU = C (T<sub>f</sub> − T<sub>i</sub>) ; l\'écart est le même en °C et en K.'),
-      solution: demo(['ΔU = C (T<sub>f</sub> − T<sub>i</sub>)', `= ${sci(C, 2)} × (${fmt(tf)} − ${fmt(ti)})`, `= ${sci(dU, 2)} J`]) })] };
+      solution: demo(['ΔU = C (T<sub>f</sub> − T<sub>i</sub>)', `= ${sci(C, 2)} × (${fmt(tf)} − ${TH.par(ti)})`, `= ${sci(dU, 2)} J`]) })] };
 }
 function sens() {
   const [q, b, opts, ind] = hasard([
@@ -71,7 +71,7 @@ function premier() {
   return { theme: 'Premier principe', enonce: `<p>${txt}</p>`,
     parties: [nb('Calcule la variation d\'énergie interne du système.', 'ΔU =', W + Q, 'J', { rel: null, tol: .5, calc: false, signe: true, cs: null,
       diag: v => (proche(v, Math.abs(W) + Math.abs(Q), .01) ? 'Une énergie cédée compte négativement.' : 'ΔU = W + Q, avec les signes.'),
-      solution: demo(['ΔU = W + Q', `= ${fmt(W)} + (${fmt(Q)})`, `= ${fmt(W + Q)} J`]) })] };
+      solution: demo(['ΔU = W + Q', `= ${fmt(W)} + ${TH.par(Q)}`, `= ${fmt(W + Q)} J`]) })] };
 }
 function cycle() {
   const pac = hasard([true, false]);

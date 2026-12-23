@@ -41,7 +41,7 @@ function flux() {
   return { theme: 'Φ = (T<sub>c</sub> − T<sub>f</sub>) / R<sub>th</sub>', enonce: `<p>Paroi de résistance thermique ${Rth} = ${TH.donnee(R)} ${UNITES.Rth} ; ${fmt(ti)} °C d'un côté, ${fmt(te)} °C de l'autre.</p>`,
     parties: [nb('Calcule le flux thermique Φ.', 'Φ =', phi, 'W', { cs: 2,
       diag: v => (proche(v, (ti - te) * R, .02) ? `On divise par ${Rth}.` : proche(v, (ti + te) / R, .02) ? 'Utilise l\'écart de température.' : `Φ = (${DT}) / ${Rth}.`),
-      solution: demo([`Φ = ${fr(DT, Rth)}`, `= ${fr(`${fmt(ti)} − (${fmt(te)})`, TH.donnee(R))}`, `≈ ${cs(phi, 2)} W`]) })] };
+      solution: demo([`Φ = ${fr(DT, Rth)}`, `= ${fr(`${fmt(ti)} − ${TH.par(te)}`, TH.donnee(R))}`, `≈ ${cs(phi, 2)} W`]) })] };
 }
 function resistance() {
   const [phi, ti, te] = hasard([[30, 19, 10], [200, 20, 5], [85, 21, 4]]);
