@@ -355,8 +355,9 @@ window.SUIVI = {
    "dossier": "piles-accumulateurs",
    "titre": "Chapitre 2 : Piles et accumulateurs",
    "groupe": "Terminale STI2D",
-   "etape": "audit-en-cours",
-   "prefixe": "PA"
+   "etape": "choix",
+   "prefixe": "PA",
+   "note": "7 propositions"
   },
   {
    "dossier": "puissance-active",
