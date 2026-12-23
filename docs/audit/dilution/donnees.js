@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "dilution",
  "titre": "Audit : dilution d'une solution",
  "date": "23/12/2026, branche TSpe",
- "resume": "<p>Simulateur juste et bien construit : schéma, matériel, protocole et gestes s'enchaînent, et chaque refus est expliqué. Une faille : l'onglet Bilan affiche la réponse de la situation avant que l'élève ait cherché.</p><p><b>5 propositions</b> (DL-01 à DL-05). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>5 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>Le Bilan ne donne plus la réponse, les réussites sont gardées et les situations au hasard se renouvellent.</p>",
  "verifie": [
   "Les 8 situations et des situations au hasard menées jusqu'au bout par un script, en mol/L puis en g/L : étiquettes, facteur de dilution, calcul, matériel, protocole. Toutes se terminent, valeurs et corrections justes.",
   "Couples pipette et fiole recalculés : chaque situation a au moins une solution avec le matériel proposé.",
@@ -22,11 +22,12 @@ window.AUDIT = {
    "prop": "Même règle que dans Protocole : afficher « ? » pour ce qui n'a pas encore été trouvé. Les règles du bilan restent visibles.",
    "ou": "assets/dilution.js (ongletBilan) ; touche aussi le module 4 de Rappels de chimie s'il utilise la page complète",
    "page": "index.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "798e770",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Le schéma du Bilan écrit « ? » pour ce qui n'a pas encore été trouvé, avec une phrase qui l'explique ; les règles restent visibles."
   },
   {
    "id": "DL-02",
@@ -38,11 +39,12 @@ window.AUDIT = {
    "prop": "Garder les situations réussies, avec un bouton pour tout remettre à zéro.",
    "ou": "modules/dl.js",
    "page": "index.html",
-   "commit": "",
+   "commit": "03b9854",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Situations commencées et réussies gardées dans le navigateur ; « Tout remettre à zéro » dans l'onglet Bilan, en deux appuis."
   },
   {
    "id": "DL-03",
@@ -54,11 +56,12 @@ window.AUDIT = {
    "prop": "Une fois une situation au hasard réussie, un bouton « Autre situation » qui en tire une nouvelle.",
    "ou": "assets/dilution.js, modules/dl.js",
    "page": "index.html",
-   "commit": "",
+   "commit": "c97214f",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Bouton « Autre situation » au bout des pastilles et dans le message de réussite."
   },
   {
    "id": "DL-04",
@@ -70,11 +73,12 @@ window.AUDIT = {
    "prop": "Ajouter ce cas au tirage.",
    "ou": "assets/dilution.js (aleatoire)",
    "page": "index.html",
-   "commit": "",
+   "commit": "f7b083b",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Deux nouveaux cas au tirage : « diluer f fois » et « obtenir une concentration donnée », avec pipette et fiole à choisir."
   },
   {
    "id": "DL-05",
@@ -86,11 +90,13 @@ window.AUDIT = {
    "prop": "Proposer « Afficher la réponse » après deux essais faux dans ces deux onglets.",
    "ou": "assets/dilution.js",
    "page": "index.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "018195d",
+   "avant": "captures/05.jpg",
+   "apres": "captures/05-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« Afficher la réponse » après deux essais faux dans Matériel et dans Protocole."
   }
- ]
+ ],
+ "phase": "resultat"
 };

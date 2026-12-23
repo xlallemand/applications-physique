@@ -611,10 +611,10 @@ window.SUIVI = {
    "dossier": "dilution",
    "titre": "Dilution d'une solution",
    "groupe": "Autres applications",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "DL",
-   "note": "Premier tour : 5 validées, 0 à modifier, 0 refusées",
-   "depart": "929a1ba"
+   "depart": "929a1ba",
+   "note": "5 modifications"
   },
   {
    "dossier": "equations-college",
