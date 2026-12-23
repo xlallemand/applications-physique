@@ -120,7 +120,7 @@ function etape2(c_) {
   const Pa = hasard([800, 1000, 1200, 1500, 2000, 2500]), eta = hasard([.6, .7, .75, .8, .9]), Pu = Pa * eta, Pp = Pa - Pu;
   const Pa2 = hasard([60, 80, 100, 120]), Pu2 = hasard([12, 15, 18, 20, 24]);
   c_.aToi(carte, [
-    { titre: `Les formes d'énergie : ${ap.un}`, parties: [glisser(`Place les formes d'énergie sur le schéma de conversion de <b>${ap.un}</b> (une étiquette est en trop).`,
+    { titre: `Les formes d'énergie : ${ap.un}`, parties: [glisser(`Place les formes d'énergie sur le schéma de conversion d'<b>${ap.un}</b> (une étiquette est en trop).`,
       conv({ appareil: ap.nom, a: { f: slot('a') }, u: { f: slot('u') }, p: { f: slot('p') } }), etiqs,
       `<p>${ap.un.charAt(0).toUpperCase() + ap.un.slice(1)} : énergie ${FORMES[ap.a]} → énergie ${FORMES[ap.u]} (utile) + énergie ${FORMES[ap.p]} (perdue).</p>`, 'Formes d\'énergie')] },
     { titre: 'Les valeurs sur le schéma', enonce: `<p>Un moteur électrique reçoit une puissance de ${fmt(Pa)} W. Il fournit une puissance mécanique de ${fmt(Pu)} W ; le reste, ${fmt(Pp)} W, est perdu en chaleur.</p>`,

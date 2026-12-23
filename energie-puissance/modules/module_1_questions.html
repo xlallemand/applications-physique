@@ -151,7 +151,7 @@ const G3 = [
   function schemaFormes() {
     const ap = hasard(APPAREILS.filter(a => a.u !== 'th'));
     const intrus = hasard(Object.keys(FORMES).filter(k => ![ap.a, ap.u, 'th'].includes(k)));
-    return { theme: 'Schéma de conversion', enonce: `<p>Complète le schéma de conversion de ${ap.un}.</p>`,
+    return { theme: 'Schéma de conversion', enonce: `<p>Complète le schéma de conversion d'${ap.un}.</p>`,
       parties: [{ type: 'schema', q: 'Place les formes d\'énergie (une étiquette est en trop).', titrePalette: 'Formes d\'énergie',
         schema: conv({ appareil: ap.un.replace(/^une? /, ''), a: { f: slot('a') }, u: { f: slot('u') }, p: { f: slot('p') } }),
         etiquettes: [etiq('a', 'énergie ' + FORMES[ap.a], 'a', 'L\'énergie apportée est celle que l\'appareil reçoit.'), etiq('u', 'énergie ' + FORMES[ap.u], 'u', 'L\'énergie utile est celle qu\'on attend de l\'appareil.'),
