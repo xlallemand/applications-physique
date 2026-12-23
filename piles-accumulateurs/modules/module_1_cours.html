@@ -124,7 +124,7 @@ function etape4(c_) {
   const T = TECHNOS.map(t => ({ id: t.nom, label: t.nom }));
   c_.aToi(carte, [
     QCM('La batterie d\'une voiture thermique', 'Quelle technologie équipe la batterie d\'une voiture thermique ?', T, 'Plomb-acide',
-      { 'Li-ion': 'Le Li-ion équipe les téléphones et les voitures électriques.', 'Ni-MH': 'Le Ni-MH équipe les voitures hybrides.', 'Ni-Cd': 'Le Ni-Cd est réservé à des usages industriels.' }, '<p>L\'accumulateur au <b>plomb</b> est le plus répandu : batteries des voitures thermiques.</p>'),
+      { 'Li-ion': 'Le Li-ion équipe les téléphones et les voitures électriques.', 'Ni-MH': 'Le Ni-MH équipe des voitures hybrides.', 'Ni-Cd': 'Le Ni-Cd est réservé à des usages industriels.' }, '<p>L\'accumulateur au <b>plomb</b> est le plus répandu : batteries des voitures thermiques.</p>'),
     QCM('La plus grande f.é.m.', 'Quel élément a la plus grande force électromotrice ?', T, 'Li-ion', null, '<p>Li-ion : 3,6 V par élément (contre 2,1 V pour le plomb et 1,2 V pour les Ni-Cd et Ni-MH).</p>'),
     QCM('Le plus de cycles', 'Quel accumulateur supporte le plus de cycles de charge ?', T, 'Ni-Cd', null, '<p>Ni-Cd : 2 000 cycles ; il est très fiable et a une longue durée de vie.</p>'),
   ]);

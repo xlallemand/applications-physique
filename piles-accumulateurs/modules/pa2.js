@@ -918,7 +918,7 @@
   const TECHNOS = [
     { nom: 'Plomb-acide', em: [30, 50], fem: 2.1, cycles: '400 - 1 200', usage: 'voitures thermiques, alimentations électriques de secours' },
     { nom: 'Ni-Cd', em: [45, 80], fem: 1.2, cycles: '2 000', usage: 'usages industriels : très fiable, longue durée de vie (12 à 15 ans) ; cadmium polluant et toxique' },
-    { nom: 'Ni-MH', em: [60, 110], fem: 1.2, cycles: '1 500', usage: 'appareils portables, voitures hybrides' },
+    { nom: 'Ni-MH', em: [60, 110], fem: 1.2, cycles: '1 500', usage: 'appareils portables, voitures hybrides (le Li-ion les remplace peu à peu)' },
     { nom: 'Li-ion', em: [150, 250], fem: 3.6, cycles: '500 - 1 000', usage: 'électronique portable, voitures électriques' },
   ];
   const NOTE_LIION = 'Le manuel indique 1 500 - 2 500 Wh·kg<sup>−1</sup> pour le Li-ion : c\'est une coquille (un facteur 10). Les accumulateurs Li-ion stockent en réalité 150 à 250 Wh·kg<sup>−1</sup>.';

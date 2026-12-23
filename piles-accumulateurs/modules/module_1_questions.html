@@ -110,7 +110,7 @@ const G4 = [
     const [q, bonne, sol] = hasard([
       ['Quelle technologie équipe la batterie d\'une voiture thermique ?', 'Plomb-acide', 'L\'accumulateur au plomb équipe les voitures thermiques.'],
       ['Quelle technologie équipe les téléphones et les ordinateurs portables ?', 'Li-ion', 'Le Li-ion domine l\'électronique portable.'],
-      ['Quelle technologie équipe les voitures hybrides ?', 'Ni-MH', 'Le Ni-MH est plus sûr que le lithium : il équipe les voitures hybrides.'],
+      ['D\'après le tableau du cours, quelle technologie équipe les voitures hybrides ?', 'Ni-MH', 'Le Ni-MH est plus sûr que le lithium : il équipe des voitures hybrides. Mais le Li-ion se généralise : beaucoup d\'hybrides récentes, et toutes les hybrides rechargeables, l\'utilisent.'],
       ['Quel accumulateur n\'est plus vendu au grand public car il contient un métal polluant ?', 'Ni-Cd', 'Le cadmium est polluant et toxique.'],
     ]);
     return { theme: 'Technologies', parties: [fq.choix(q, T, bonne, { melanger: false, indice: 'Relis le tableau des technologies (doc. 2 de l\'activité 2).', solution: `<p>${sol}</p>` })] };
