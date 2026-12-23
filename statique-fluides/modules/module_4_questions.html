@@ -69,7 +69,7 @@ function qFacteur() {
   const k = hasard([3, 5, 10, 20]);
   return { theme: 'Facteur multiplicateur', enonce: `<p>Le rayon du grand piston d'un cric est ${k} fois plus grand que celui du petit piston.</p>`,
     parties: [fq.choix('Par combien la force est-elle multipliée ?', [o('k2', fmt(k * k)), o('k', fmt(k)), o('2k', fmt(2 * k)), o('k3', fmt(k ** 3))], 'k2',
-      { melanger: false, indices: { k: 'La force est multipliée par le rapport des <b>surfaces</b>, pas des rayons.', '2k': 'S = π × R² : le rayon est élevé au carré.', k3: 'S = π × R² : au carré, pas au cube.' },
+      { indices: { k: 'La force est multipliée par le rapport des <b>surfaces</b>, pas des rayons.', '2k': 'S = π × R² : le rayon est élevé au carré.', k3: 'S = π × R² : au carré, pas au cube.' },
         solution: `<p>S = π × R² : si R est ${k} fois plus grand, S est ${k}² = ${k * k} fois plus grande, et F<sub>2</sub> = P × S<sub>2</sub> aussi.</p>` })] };
 }
 function qRayon() {
@@ -86,9 +86,9 @@ const figBaro = z => { z.innerHTML = SF.dessin('barometre'); };
 function qVide() {
   return hasard([
     () => ({ theme: 'Baromètre de Torricelli', figure: figBaro, parties: [fq.choix('Que vaut la pression en A, en haut de la colonne de mercure ?', [o('zero', '0 Pa'), o('atm', 'P<sub>atm</sub>'), o('rgh', 'ρ<sub>Hg</sub> × g × h')], 'zero',
-      { melanger: false, indices: { atm: 'Le tube est fermé : au-dessus du mercure, c\'est le vide.', rgh: 'C\'est la pression en B.' }, solution: '<p>Vide : P<sub>A</sub> = 0 Pa.</p>' })] }),
+      { indices: { atm: 'Le tube est fermé : au-dessus du mercure, c\'est le vide.', rgh: 'C\'est la pression en B.' }, solution: '<p>Vide : P<sub>A</sub> = 0 Pa.</p>' })] }),
     () => ({ theme: 'Baromètre de Torricelli', figure: figBaro, parties: [fq.choix('Que vaut la pression en B, dans le tube au niveau de la surface de la cuve ?', [o('atm', 'P<sub>atm</sub>, comme en C'), o('zero', '0 Pa'), o('plus', 'P<sub>atm</sub> + ρ<sub>Hg</sub> × g × h')], 'atm',
-      { melanger: false, colonne: true, indices: { zero: 'Le vide est en A, en haut du tube.', plus: 'P<sub>B</sub> = P<sub>A</sub> + ρ g h avec P<sub>A</sub> = 0 ; et B est à la même altitude que C.' },
+      { colonne: true, indices: { zero: 'Le vide est en A, en haut du tube.', plus: 'P<sub>B</sub> = P<sub>A</sub> + ρ g h avec P<sub>A</sub> = 0 ; et B est à la même altitude que C.' },
         solution: '<p>B et C sont dans le mercure à la même altitude : P<sub>B</sub> = P<sub>C</sub> = P<sub>atm</sub> (C est à la surface libre).</p>' })] }),
   ])();
 }

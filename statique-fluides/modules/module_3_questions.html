@@ -145,7 +145,7 @@ function qTete() {
   const opts = [o('ok', `≈ ${bon} bar`), o('oubli', `≈ ${bon - 1} bar`), o('x10', `≈ ${d} bar`), o('plus', `≈ ${d + 1} bar`)];
   return { theme: 'Calcul de tête', enonce: `<p>Un plongeur descend à ${d} m sous la surface de la mer. À la surface, la pression vaut 1 bar.</p>`,
     parties: [fq.choix('Sans calculatrice, estime la pression absolue qu\'il subit.', opts, 'ok',
-      { melanger: false, indices: { oubli: 'N\'oublie pas le bar de l\'air à la surface.', x10: 'On gagne 1 bar tous les <b>10 m</b>, pas tous les mètres.', plus: 'On gagne 1 bar tous les <b>10 m</b>, pas tous les mètres.' },
+      { indices: { oubli: 'N\'oublie pas le bar de l\'air à la surface.', x10: 'On gagne 1 bar tous les <b>10 m</b>, pas tous les mètres.', plus: 'On gagne 1 bar tous les <b>10 m</b>, pas tous les mètres.' },
         solution: `<p>Tous les 10 m d'eau, on gagne 1 bar : P ≈ 1 + ${d / 10} = ${bon} bar.</p>` })] };
 }
 

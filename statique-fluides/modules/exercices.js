@@ -41,7 +41,7 @@
   const G = 9.81, PI = Math.PI;
   const ATM = 'P<sub>atm</sub> = 10<sup>5</sup> Pa';
   // fabriques de parties
-  const choix = (q, options, bonne, correction, opts) => Object.assign({ type: 'choix', q, options, bonne, correction, melanger: false, colonne: options.some(x => x.label.replace(/<[^>]+>/g, '').length > 24) }, opts);
+  const choix = (q, options, bonne, correction, opts) => Object.assign({ type: 'choix', q, options, bonne, correction, colonne: options.some(x => x.label.replace(/<[^>]+>/g, '').length > 24) }, opts);
   const nombre = (q, label, valeur, unite, correction, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, correction, signe: false }, opts);
   const scient = (q, label, valeur, unite, correction, opts) => Object.assign({ type: 'sci', q, label, valeur, unite, correction, cs: 2, rel: .02 }, opts);
   const donnees = '<p class="ph-donnees">Données : P<sub>atm</sub> = 1 bar = 10<sup>5</sup> Pa ; g = 9,81 N·kg<sup>−1</sup>.</p>';

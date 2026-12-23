@@ -123,11 +123,11 @@ function qFormule() {
   return hasard([
     () => ({ theme: 'La bonne formule', enonce: '<p>On connaît la pression P d\'un fluide et la surface S d\'une paroi.</p>',
       parties: [fq.choix('Quelle formule donne la force pressante F sur la paroi ?', [o('ok', 'F = P × S'), o('div', 'F = P / S'), o('inv', 'F = S / P'), o('add', 'F = P + S')], 'ok',
-        { melanger: false, indices: { div: 'De P = F / S, on tire F en multipliant par S.', inv: 'De P = F / S, on tire F en multipliant les deux côtés par S.', add: 'On ne peut pas additionner une pression et une surface.' },
+        { indices: { div: 'De P = F / S, on tire F en multipliant par S.', inv: 'De P = F / S, on tire F en multipliant les deux côtés par S.', add: 'On ne peut pas additionner une pression et une surface.' },
           solution: '<p>P = F / S, donc F = P × S.</p>' })] }),
     () => ({ theme: 'Une question d\'unités', enonce: '<p>On veut calculer une pression en pascals avec P = F / S.</p>',
       parties: [fq.choix('Dans quelles unités faut-il écrire F et S ?', [o('ok', 'F en N et S en m²'), o('cm', 'F en N et S en cm²'), o('kg', 'F en kg et S en m²'), o('bar', 'F en bar et S en m²')], 'ok',
-        { melanger: false, colonne: true, indices: { cm: 'Le pascal correspond à des N par <b>m²</b> : convertis les cm² en m².', kg: 'Une force s\'exprime en newtons (N) ; le kilogramme est l\'unité de masse.', bar: 'Le bar est une unité de pression, pas de force.' },
+        { colonne: true, indices: { cm: 'Le pascal correspond à des N par <b>m²</b> : convertis les cm² en m².', kg: 'Une force s\'exprime en newtons (N) ; le kilogramme est l\'unité de masse.', bar: 'Le bar est une unité de pression, pas de force.' },
           solution: '<p>1 Pa = 1 N/m² : F en newtons, S en mètres carrés.</p>' })] }),
   ])();
 }

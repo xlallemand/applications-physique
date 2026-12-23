@@ -81,19 +81,19 @@ function qGrille() {
 function qVide() {
   return { theme: 'Le vide', enonce: '<p>On a fait le vide dans une enceinte : il n\'y a plus aucune molécule.</p>',
     parties: [fq.choix('Que vaut la pression absolue dans l\'enceinte ?', [o('zero', '0 Pa'), o('atm', '10<sup>5</sup> Pa'), o('moins', '−10<sup>5</sup> Pa'), o('un', '1 bar')], 'zero',
-      { melanger: false, indices: { atm: 'C\'est la pression de l\'air ambiant. Sans molécule, il n\'y a plus de chocs.', moins: '−10<sup>5</sup> Pa serait la pression <b>relative</b> du vide. La pression absolue ne peut pas être négative.', un: '1 bar, c\'est l\'air ambiant.' },
+      { indices: { atm: 'C\'est la pression de l\'air ambiant. Sans molécule, il n\'y a plus de chocs.', moins: '−10<sup>5</sup> Pa serait la pression <b>relative</b> du vide. La pression absolue ne peut pas être négative.', un: '1 bar, c\'est l\'air ambiant.' },
         solution: '<p>Sans molécule, plus de chocs : P<sub>abs</sub> = 0 Pa. (Sa pression relative vaut 0 − 10<sup>5</sup> = −10<sup>5</sup> Pa.)</p>' })] };
 }
 function qAir() {
   return { theme: 'L\'air ambiant', enonce: '<p>On mesure la pression de l\'air de la classe.</p>',
     parties: [fq.choix('Que vaut sa pression relative ?', [o('zero', '0'), o('bar', '1 bar'), o('pa', '10<sup>5</sup> Pa'), o('hpa', '1 000 hPa')], 'zero',
-      { melanger: false, indices: { bar: 'C\'est sa pression absolue. La pression relative est l\'écart avec P<sub>atm</sub>.', pa: 'C\'est sa pression absolue.', hpa: '1 000 hPa = 1 bar : c\'est sa pression absolue.' },
+      { indices: { bar: 'C\'est sa pression absolue. La pression relative est l\'écart avec P<sub>atm</sub>.', pa: 'C\'est sa pression absolue.', hpa: '1 000 hPa = 1 bar : c\'est sa pression absolue.' },
         solution: '<p>P<sub>rel</sub> = P<sub>abs</sub> − P<sub>atm</sub> = P<sub>atm</sub> − P<sub>atm</sub> = 0.</p>' })] };
 }
 function qMano() {
   return { theme: 'Le manomètre', enonce: '<p>Après une crevaison, le pneu est à l\'air libre : son manomètre indique 0 bar.</p>',
     parties: [fq.choix('Quelle est la pression absolue de l\'air dans le pneu ?', [o('un', '1 bar'), o('zero', '0 bar'), o('deux', '2 bar'), o('moins', '−1 bar')], 'un',
-      { melanger: false, indices: { zero: '0 bar, c\'est la pression relative lue sur le manomètre. Il reste de l\'air dans le pneu.', deux: 'P<sub>abs</sub> = P<sub>rel</sub> + P<sub>atm</sub> = 0 + 1.', moins: 'P<sub>abs</sub> = P<sub>rel</sub> + P<sub>atm</sub> : on ajoute.' },
+      { indices: { zero: '0 bar, c\'est la pression relative lue sur le manomètre. Il reste de l\'air dans le pneu.', deux: 'P<sub>abs</sub> = P<sub>rel</sub> + P<sub>atm</sub> = 0 + 1.', moins: 'P<sub>abs</sub> = P<sub>rel</sub> + P<sub>atm</sub> : on ajoute.' },
         solution: '<p>P<sub>abs</sub> = P<sub>rel</sub> + P<sub>atm</sub> = 0 + 1 = 1 bar : l\'air du pneu est à la pression atmosphérique.</p>' })] };
 }
 
