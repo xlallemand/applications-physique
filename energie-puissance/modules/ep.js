@@ -617,7 +617,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : relis le cours, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${opts.revoir ? `<a class="btn-secondary" style="text-decoration:none" href="${opts.revoir.href}">${opts.revoir.label}</a>` : ''}
@@ -819,8 +819,8 @@
      ============================================================ */
   function partieAire(o) {
     const ut = o.ut || 's';
-    return { type: 'perso', aire: o, q: o.q || `Règle le début et la fin de l'intervalle : de t = ${fmt(o.de)} ${ut} à t = ${fmt(o.a)} ${ut}. L'aire sous la courbe se hachure.`,
-      solution: o.solution || `<p>Intervalle de t = ${fmt(o.de)} ${ut} à t = ${fmt(o.a)} ${ut}.</p>`, monter: (zone, api) => outilAire(zone, o, api) };
+    return { type: 'perso', aire: o, q: o.q || `Règle le début et la fin de l'intervalle : de t = ${fmt(o.de)} ${ut} à t = ${fmt(o.a)} ${ut}. L'aire sous la courbe se hachure.`,
+      solution: o.solution || `<p>Intervalle de t = ${fmt(o.de)} ${ut} à t = ${fmt(o.a)} ${ut}.</p>`, monter: (zone, api) => outilAire(zone, o, api) };
   }
   function outilAire(zone, o, api) {
     const g = Object.assign({ mh: 40, decalNomY: 18 }, o.g), pas = o.pas || g.pasX, ut = o.ut || 's';
@@ -856,8 +856,8 @@
       svg.setAttribute('viewBox', `0 0 ${W} ${ech.H}`);
       svg.setAttribute('width', W); svg.setAttribute('height', ech.H);
       svg.innerHTML = ech.contenu;
-      d.querySelector('[data-v="1"]').textContent = `t₁ = ${fmt(t1)} ${ut}`;
-      d.querySelector('[data-v="2"]').textContent = `t₂ = ${fmt(t2)} ${ut}`;
+      d.querySelector('[data-v="1"]').textContent = `t₁ = ${fmt(t1)} ${ut}`;
+      d.querySelector('[data-v="2"]').textContent = `t₂ = ${fmt(t2)} ${ut}`;
     }
     const caler = t => Math.max(xmin, Math.min(xmax, Math.round((t - xmin) / pas) * pas + xmin));
     function bouger(k, t) {
@@ -903,8 +903,8 @@
       if (okA && okB) { t1 = a; t2 = b; figer(); api.reussi(); return; }
       if (a === b) { secouer(boite); api.message('Écarte les deux poignées : l\'intervalle est vide.'); return; }
       const msg = [];
-      if (!okA) msg.push(`le <b>début</b> de l'intervalle doit être à t = ${fmt(o.de)} ${ut} (tu as mis ${fmt(a)} ${ut})`);
-      if (!okB) msg.push(`la <b>fin</b> de l'intervalle doit être à t = ${fmt(o.a)} ${ut} (tu as mis ${fmt(b)} ${ut})`);
+      if (!okA) msg.push(`le <b>début</b> de l'intervalle doit être à t = ${fmt(o.de)} ${ut} (tu as mis ${fmt(a)} ${ut})`);
+      if (!okB) msg.push(`la <b>fin</b> de l'intervalle doit être à t = ${fmt(o.a)} ${ut} (tu as mis ${fmt(b)} ${ut})`);
       api.erreur(msg.join(' ; ').replace(/^l/, 'L') + '. Lis les dates sous l\'axe des temps.');
       secouer(boite);
     };
@@ -1017,8 +1017,8 @@
         : `<path d="M${xm + lf / 2},${yl + 18} h-${lf - 10}" class="ep-s-elec"/><path d="M${xm - lf / 2},${yl + 18} l11,-6 v12 z" class="ep-s-elec-f"/>`;
       s += `<text x="${xl}" y="${yl + 42}" text-anchor="end" class="ep-s-t2">${T ? 'électricité produite' : 'électricité consommée'}</text>`;
       // altitudes et noms des bassins
-      s += `<text x="${Math.max(6, xh - lh)}" y="${yh - 26}" class="ep-s-t">Bassin supérieur</text><text x="${Math.max(6, xh - lh)}" y="${yh - 10}" class="ep-s-v">z = 1 590 m</text>`;
-      s += `<text x="${Math.min(W - 6, xb + lb)}" y="${yb + 40}" text-anchor="end" class="ep-s-t">Bassin inférieur</text><text x="${Math.min(W - 6, xb + lb)}" y="${yb + 56}" text-anchor="end" class="ep-s-v">z = 770 m</text>`;
+      s += `<text x="${Math.max(6, xh - lh)}" y="${yh - 26}" class="ep-s-t">Bassin supérieur</text><text x="${Math.max(6, xh - lh)}" y="${yh - 10}" class="ep-s-v">z = 1 590 m</text>`;
+      s += `<text x="${Math.min(W - 6, xb + lb)}" y="${yb + 40}" text-anchor="end" class="ep-s-t">Bassin inférieur</text><text x="${Math.min(W - 6, xb + lb)}" y="${yb + 56}" text-anchor="end" class="ep-s-v">z = 770 m</text>`;
       // débit, dans la montagne sous la pente
       const mx = (xs1 + xs2) / 2 - 16, my = (yh + yb) / 2 + 40;
       s += `<text x="${mx}" y="${my}" text-anchor="end" class="ep-s-v">${T ? '216' : '135'} m³/s</text>`;
@@ -1045,11 +1045,11 @@
      PLAN DE L'APPLICATION ET NAVIGATION (voir assets/sommaire.js)
      ============================================================ */
   const PLAN = [
-    { n: 1, titre: 'Rendement et schéma de conversion', desc: 'Formes d\'énergie, schéma de conversion, rendement η = P<sub>u</sub> / P<sub>a</sub>', fiche: 'fiche_1',
+    { n: 1, titre: 'Rendement et schéma de conversion', desc: 'Formes d\'énergie, schéma de conversion, rendement η = P<sub>u</sub> / P<sub>a</sub>', fiche: 'fiche_1',
       parties: [{ nom: 'Rendement et schéma de conversion', simulation: 'module_1_simulation', cours: 'module_1_cours', questions: 'module_1_questions', noms: { simulation: 'Activité : la STEP' } }] },
-    { n: 2, titre: 'Puissance moyenne et instantanée', desc: 'P = E / Δt ; la puissance instantanée est la dérivée de l\'énergie', fiche: 'fiche_2',
+    { n: 2, titre: 'Puissance moyenne et instantanée', desc: 'P = E / Δt ; la puissance instantanée est la dérivée de l\'énergie', fiche: 'fiche_2',
       parties: [{ nom: 'Puissance moyenne et instantanée', cours: 'module_2_cours', questions: 'module_2_questions' }] },
-    { n: 3, titre: 'Calcul de l\'énergie', desc: 'E = P × Δt, aire sous la courbe P(t), autonomie', fiche: 'fiche_3',
+    { n: 3, titre: 'Calcul de l\'énergie', desc: 'E = P × Δt, aire sous la courbe P(t), autonomie', fiche: 'fiche_3',
       parties: [{ nom: 'Calcul de l\'énergie', cours: 'module_3_cours', questions: 'module_3_questions' }] },
     { n: 4, titre: 'Exercices du manuel', desc: 'Les exercices 7 à 16 (p. 30 à 32), guidés pas à pas', exercices: 'module_4', exNom: 'Exercices 7 à 16', nbEx: 10 },
   ];
