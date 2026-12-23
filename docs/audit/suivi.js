@@ -350,10 +350,10 @@ window.SUIVI = {
    "dossier": "pile",
    "titre": "Schéma d'une pile",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "PI",
-   "note": "Premier tour : 5 validées, 0 à modifier, 0 refusées",
-   "depart": "3a014a6"
+   "depart": "3a014a6",
+   "note": "5 propositions appliquées"
   },
   {
    "dossier": "banc-optique",

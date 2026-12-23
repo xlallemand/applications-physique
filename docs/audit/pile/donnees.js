@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "pile",
  "titre": "Audit : schéma d'une pile",
  "date": "22/12/2026, branche TSpe",
- "resume": "<p>Cours clair et entraînement complet ; schéma, demi-équations et équation corrigés sont justes. L'entraînement explique peu les erreurs et fait beaucoup défiler sur téléphone.</p><p><b>5 propositions</b> (PI-01 à PI-05). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>5 modifications réalisées</b>. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : deux séries de 10 questions faites en entier (390 et 1280 px), avec schéma vide, tout faux puis tout juste ; 60 séries tirées au hasard ; pages des applications qui utilisent le même outil (oxydoréduction STI2D, équilibre et piles) ouvertes sans erreur ; typographie. Non testé : glisser au doigt sur un téléphone réel.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture de tous les textes, questions et messages d'erreur du code.",
   "Corrections affichées contrôlées sur deux tirages : pile zinc-plomb (téléphone) et chrome-étain (ordinateur), polarité, ions et équation justes.",
@@ -21,11 +21,12 @@ window.AUDIT = {
    "prop": "Une phrase par erreur, tirée du cours : « les électrons partent de l'anode, borne − », « les anions vont vers l'anode, dans le même sens que les électrons ». Distinguer « à compléter » et « à corriger ».",
    "ou": "pile.js (vérification du schéma)",
    "page": "modules/module_1_pile.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "ba27ce4",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Deux listes : « À corriger », avec une phrase du cours par erreur, et « À compléter » pour les cases vides. Les deux polarités comptent maintenant pour une seule erreur. Les demi-piles ont aussi les deux listes, mais sans explication. Une case vide coûte toujours le point de la première vérification, comme avant."
   },
   {
    "id": "PI-02",
@@ -37,11 +38,12 @@ window.AUDIT = {
    "prop": "Consignes ouvertes à la première question, repliées sur une ligne « Consignes » ensuite.",
    "ou": "pile.js, pile.css",
    "page": "modules/module_1_pile.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "09d206e",
+   "avant": "captures/02.jpg",
+   "apres": "captures/02-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Consignes ouvertes à la question 1, repliées sur une ligne de 64 px ensuite ; un toucher les rouvre."
   },
   {
    "id": "PI-03",
@@ -53,11 +55,12 @@ window.AUDIT = {
    "prop": "Reprendre pour le cours et la fiche la mise en page étroite du schéma de l'entraînement.",
    "ou": "oxydoreduction-STI2D/modules/ox.js (figPile)",
    "page": "modules/module_1_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "656b9da",
+   "avant": "captures/03.jpg",
+   "apres": "captures/03-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Dessin étroit à la place du dessin large sous 560 px : plus petit texte 10 px (au lieu de 4,6). Le dessin large est inchangé. Vaut aussi pour les pages du chapitre 15 de STI2D, qui utilisent la même figure."
   },
   {
    "id": "PI-04",
@@ -69,11 +72,12 @@ window.AUDIT = {
    "prop": "Refuser au tirage les couples dont les potentiels diffèrent de moins de 0,2 V.",
    "ou": "pile.js (tirage)",
    "page": "modules/module_1_pile.html",
-   "commit": "",
+   "commit": "c330995",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Écart d'au moins 0,2 V : étain-plomb, nickel-plomb, nickel-étain et zinc-chrome ne sortent plus. Une même pile ne revient plus deux fois dans une série."
   },
   {
    "id": "PI-05",
@@ -85,11 +89,13 @@ window.AUDIT = {
    "prop": "Corriger avec l'outil du dépôt puis relancer le contrôle des pages affichées.",
    "ou": "pile.js et cours",
    "page": "modules/module_1_pile.html",
-   "commit": "",
+   "commit": "d2b7138",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "86 espaces corrigées dans l'application, et 193 dans le fichier de figures partagé avec STI2D ; contrôle des pages affichées : 0 manque."
   }
- ]
+ ],
+ "phase": "resultat"
 };
