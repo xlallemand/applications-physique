@@ -296,10 +296,10 @@ window.SUIVI = {
    "dossier": "oscilloscope",
    "titre": "Oscilloscope",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "OS",
-   "note": "Premier tour : 2 validées, 1 à modifier, 1 refusées",
-   "depart": "3a014a6"
+   "depart": "3a014a6",
+   "note": "3 modifications"
   },
   {
    "dossier": "montage-electrique",
