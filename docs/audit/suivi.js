@@ -440,10 +440,10 @@ window.SUIVI = {
    "dossier": "energie-cinetique",
    "titre": "Chapitre 7 : Théorème de l'énergie cinétique",
    "groupe": "Terminale STI2D",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "EC",
-   "note": "Premier tour : 8 validées, 1 à modifier, 0 refusées",
-   "depart": "929a1ba"
+   "depart": "929a1ba",
+   "note": "9 modifications"
   },
   {
    "dossier": "mouvements-rotation",

@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "energie-cinetique",
  "titre": "Audit : travail et énergie cinétique",
  "date": "23/12/2026, branche TSpe",
- "resume": "<p>Application très aboutie : la même méthode en quatre temps (schéma, énergies, travaux, théorème) du cours aux corrections, calculs justes. Deux formulations à corriger : l'effet d'un travail moteur et la « distance d'arrêt ».</p><p><b>9 propositions</b> (EC-01 à EC-09). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>9 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>9 propositions appliquées, dont EC-07 modifiée (g = 9,81 N·kg⁻¹ partout). 27 pages et les séries 2 et 4 rejouées sans erreur.</p>",
  "verifie": [
   "Lecture du texte affiché par les 15 pages de cours, l'activité, les 4 séries, les 6 exercices et les 4 fiches, réponses et corrections comprises.",
   "Séries tirées 60 fois (600 questions par série) : la réponse affichée par la correction est toujours acceptée, à une exception près (EC-04).",
@@ -21,11 +21,12 @@ window.AUDIT = {
    "prop": "« La force fournit de l'énergie au solide ; elle tend à augmenter sa vitesse », « la force lui en retire ; elle tend à la diminuer », puis renvoyer au module 4 pour la somme.",
    "ou": "module_2b_cours.html, fiche_2.html, cartes de révision",
    "page": "modules/module_2b_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "54dbff9",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Cours 2, fiche 2 : une force motrice fournit de l'énergie, une force résistante en retire ; la vitesse dépend de la somme des travaux (renvoi au module 4)."
   },
   {
    "id": "EC-02",
@@ -37,11 +38,12 @@ window.AUDIT = {
    "prop": "« Distance de freinage » partout, avec une remarque : distance d'arrêt = distance de réaction + distance de freinage.",
    "ou": "module_4d_cours.html, module_4e_cours.html, module_4_questions.html, fiche_4.html, sommaire",
    "page": "modules/module_4e_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "04ae4de",
+   "avant": "captures/02.jpg",
+   "apres": "captures/02-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« Distance de freinage » partout ; encadré « distance d'arrêt = distance de réaction + distance de freinage » dans le cours et la fiche 4."
   },
   {
    "id": "EC-03",
@@ -53,11 +55,12 @@ window.AUDIT = {
    "prop": "Un exercice 5 « Le skieur » dans le module 5, avec le même déroulé, et une question de ce type dans la série 4.",
    "ou": "modules/exercices.js, module_4_questions.html",
    "page": "modules/module_5.html",
-   "commit": "",
+   "commit": "7f81171",
    "avant": "",
-   "apres": "",
+   "apres": "captures/03-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Exercice 5 « Le skieur » (pente, dénivelé 12 m, frottements), avec un schéma de pente ; une question de descente dans la série 4."
   },
   {
    "id": "EC-04",
@@ -69,11 +72,12 @@ window.AUDIT = {
    "prop": "Accepter 190 N (2 chiffres significatifs, comme les données).",
    "ou": "module_1_cours.html",
    "page": "modules/module_1_cours.html",
-   "commit": "",
+   "commit": "e70e46f",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "190 N accepté, et la correction le dit."
   },
   {
    "id": "EC-05",
@@ -85,11 +89,12 @@ window.AUDIT = {
    "prop": "Mélanger les choix à chaque ouverture.",
    "ou": "modules/exercices.js",
    "page": "modules/module_5.html",
-   "commit": "",
+   "commit": "4a971d3",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Les choix sont mélangés à chaque ouverture."
   },
   {
    "id": "EC-06",
@@ -101,11 +106,12 @@ window.AUDIT = {
    "prop": "Garder les questions déjà faites dans le navigateur et proposer « Reprendre à la question n », comme dans « Mouvement dans un champ uniforme ».",
    "ou": "modules/module_5.html, moteur de questions",
    "page": "modules/module_5.html",
-   "commit": "",
+   "commit": "01e47aa",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "L'exercice commencé est gardé : « Reprendre à la question n »."
   },
   {
    "id": "EC-07",
@@ -117,11 +123,12 @@ window.AUDIT = {
    "prop": "Même unité partout (N·kg<sup>−1</sup>), et une phrase au début du module 4 : « on prend g = 10 pour simplifier les calculs ».",
    "ou": "pages du module 4, module_4_questions.html",
    "page": "modules/module_4b_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "1a6ccd7",
+   "avant": "captures/07.jpg",
+   "apres": "captures/07-apres.jpg",
    "choix": "modifier",
-   "commentaire": "Prendre g=9,81 partout"
+   "commentaire": "Prendre g=9,81 partout",
+   "fait": "Ton choix : g = 9,81 N·kg⁻¹ partout (cours 4, séries, fiche 4, exercices 19, 1 et 2). La pomme arrive à 14,0 m/s au lieu de 14,1 ; la force du pieu reste 1,56 × 10⁵ N."
   },
   {
    "id": "EC-08",
@@ -137,7 +144,8 @@ window.AUDIT = {
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Boutons des cartes de révision corrigés dans le module commun."
   },
   {
    "id": "EC-09",
@@ -149,11 +157,13 @@ window.AUDIT = {
    "prop": "Correction automatique avec l'outil du dépôt, puis nouveau contrôle des pages affichées.",
    "ou": "fichiers JavaScript, pages des modules",
    "page": "index.html",
-   "commit": "",
+   "commit": "00316e6",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Espaces insécables corrigées dans toute l'application."
   }
- ]
+ ],
+ "phase": "resultat"
 };
