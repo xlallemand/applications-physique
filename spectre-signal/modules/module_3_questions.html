@@ -71,7 +71,7 @@ function qTransmis() {
   const rangs = Array.from({ length: N }, (_, i) => i + 1).filter(n => !impairs || n % 2);
   const fa = hasard([0, f1 / 2, 1.5 * f1, 2 * f1]), fb = fa + hasard([3, 4, 5, 6]) * f1 + f1 / 2;
   const dedans = rangs.filter(n => n * f1 >= fa && n * f1 <= fb);
-  const lib = l => (l.length ? `Les rangs ${l.slice(0, -1).join(', ')}${l.length > 1 ? ' et ' : ''}${l[l.length - 1]}` : 'Aucun');
+  const lib = l => (!l.length ? 'Aucun' : l.length === 1 ? `Le rang ${l[0]}` : `Les rangs ${l.slice(0, -1).join(', ')} et ${l[l.length - 1]}`);
   const plus = rangs.filter(n => n * f1 > fb)[0], moins = dedans[0];
   const opts = [o('ok', lib(dedans))];
   if (plus) opts.push(o('plus', lib(dedans.concat([plus]))));

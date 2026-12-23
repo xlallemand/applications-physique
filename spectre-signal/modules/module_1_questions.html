@@ -46,7 +46,7 @@ const G1 = [
     return { theme: 'Composante continue', enonce: `<p>Ce signal est une sinusoïde à laquelle on a ajouté une composante continue.</p>${SP.figSignal(spec, { tmax: 10, pasT: 1, ymin: -4, ymax: 4, pasY: .5, etiqY: [-4, -3, -2, -1, 0, 1, 2, 3, 4], H: 220, Wmax: 560 })}`,
       parties: [fq.nombre(`Quelle est sa composante continue ${an(0)} ?`, `${an(0)} =`, a0, 'V', { tol: .05,
         diag: v => (proche(v, a0 + a1) ? 'C\'est le maximum : la valeur moyenne est au milieu, entre le maximum et le minimum.' : proche(v, a0 - a1) ? 'C\'est le minimum : la valeur moyenne est au milieu, entre le maximum et le minimum.' : proche(v, a1) ? 'C\'est l\'amplitude de la sinusoïde, pas sa valeur moyenne.' : '(maximum + minimum) / 2.'),
-        solution: calc(`${an(0)} = ${fr(`${fmt(a0 + a1)} + (${fmt(a0 - a1)})`, '2')} = ${c(fmt(a0) + ' V')}`) })] };
+        solution: calc(`${an(0)} = ${fr(`${fmt(a0 + a1)} + ${a0 - a1 < 0 ? `(${fmt(a0 - a1)})` : fmt(a0 - a1)}`, '2')} = ${c(fmt(a0) + ' V')}`) })] };
   },
   function definitionA0() {
     return { theme: 'Composante continue', parties: [fq.choix(`La composante continue ${an(0)} d'un signal périodique est :`,

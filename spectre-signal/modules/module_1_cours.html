@@ -126,7 +126,7 @@ function etape3(c_) {
       { type: 'nombre', q: `Lis sa valeur maximale et sa valeur minimale, puis donne sa composante continue ${an(0)} (sa valeur moyenne, au milieu).`, label: `${an(0)} =`, valeur: A0, unite: 'V', tol: .05,
         diag: v => (proche(v, A0 + A1) ? 'C\'est la valeur <b>maximale</b>. La moyenne est au milieu, entre le maximum et le minimum.' : proche(v, A0 - A1) ? 'C\'est la valeur <b>minimale</b>. La moyenne est au milieu, entre le maximum et le minimum.'
           : proche(v, A1) ? 'C\'est l\'amplitude de la sinusoïde. a<sub>0</sub> est la valeur autour de laquelle le signal oscille.' : proche(v, -A0) ? 'Attention au signe : regarde si le milieu est au-dessus ou en dessous de 0.' : 'a<sub>0</sub> = (maximum + minimum) / 2 pour une sinusoïde décalée.'),
-        solution: calc(`${an(0)} = ${fr(`${fmt(A0 + A1)} + (${fmt(A0 - A1)})`, '2')} = ${c(fmt(A0) + ' V')}`) }] },
+        solution: calc(`${an(0)} = ${fr(`${fmt(A0 + A1)} + ${A0 - A1 < 0 ? `(${fmt(A0 - A1)})` : fmt(A0 - A1)}`, '2')} = ${c(fmt(A0) + ' V')}`) }] },
     { titre: 'Un signal symétrique', enonce: `<p>Voici le signal de l'exercice 6.</p>${SP.figSignal(SP.SPEC.ex6, Object.assign({ Wmax: 560, H: 220 }, SP.DOCS.ex6Signal.opts))}`, parties: [
       { type: 'choix', q: `Que vaut sa composante continue ${an(0)} ?`, options: [o('0', '0 V'), o('max', '1,6 V'), o('5', '5 V')], bonne: '0', melanger: false,
         indices: { max: '1,6 V est la valeur maximale. Le signal est-il autant au-dessus qu\'en dessous de l\'axe ?', 5: '5 ms est la période du signal, pas sa valeur moyenne.' },
