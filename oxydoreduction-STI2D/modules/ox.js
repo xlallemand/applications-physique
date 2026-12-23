@@ -1029,6 +1029,13 @@
      ============================================================ */
   const FARADAY = 96500;
   const UNITE = { M: 'g·mol<sup>−1</sup>', c: 'mol·L<sup>−1</sup>', F: 'C·mol<sup>−1</sup>' };
+  /* Correction « n(B) d'après n(A) » : la relation sur une ligne, le calcul sur la suivante, sans répétition
+     quand les nombres stœchiométriques a et b sont égaux. nA, nB : valeurs écrites ; cl : classe des lignes */
+  function relationCalcul(fA, fB, a, b, nA, nB, cl) {
+    const l = h => `<p class="${cl || 'ph-calc'}">${h}</p>`, k = b === 1 ? '' : b + ' × ', rel = l(`${fr(`n(${fB})`, b)} = ${fr(`n(${fA})`, a)}`);
+    if (a === b) return `${rel}${l(`donc n(${fB}) = n(${fA}) = <span class="c">${nB} mol</span>`)}`;
+    return `${rel}${l(`donc n(${fB}) = ${k}${a === 1 ? `n(${fA})` : fr(`n(${fA})`, a)}`)}${l(`n(${fB}) = ${k}${a === 1 ? nA : fr(nA, a)} = <span class="c">${nB} mol</span>`)}`;
+  }
   function methode(def) {
     const E = def.especes, d = def.depart, c = def.cible, A = E[d.k], B = E[c.k], a = A.coef, b = B.coef;
     const n0 = def.cs || 3, sans = def.sans || [], qs = def.q || {};
@@ -1108,9 +1115,8 @@
     }
     if (!sans.includes('relation')) parties.push(window.SCHM.choixRelation({ especes: E, depart: d, cible: c }, qs.relation ? { q: qs.relation } : {}));
     if (!sans.includes('nB')) {
-      const calc = `${fr(`n(${B.f})`, b)} = ${fr(`n(${A.f})`, a)} donc n(${B.f}) = ${b === 1 ? '' : b + ' × '}${a === 1 ? `n(${A.f})` : fr(`n(${A.f})`, a)} = ${b === 1 ? '' : b + ' × '}${a === 1 ? ecr(nA) : fr(ecr(nA), a)} = <span class="c">${ecr(nB)} mol</span>`;
       parties.push(num(nB, `n(${B.f}) =`, 'mol', qs.nB || `Calcule la quantité de matière de ${B.f} ${verbe(c.k)}.`,
-        v => diagRel(v, nA, a, b, A.f, B.f), `<p class="ph-calc">${calc}</p>`));
+        v => diagRel(v, nA, a, b, A.f, B.f), relationCalcul(A.f, B.f, a, b, ecr(nA), ecr(nB))));
     }
     if (c.quoi !== 'n' && !sans.includes('res')) {
       if (c.quoi === 'm') {
@@ -1159,7 +1165,7 @@
     MOINS, fmt, cs, sci, lire, proche, fr, o, fq, de, el, secouer, melanger, hasard, entre, champ, boutonValider, PARTIES, versCours,
     question, serie, confettis, figure,
     ESP, ELEC, nE, kE, sPl, texte, charge, R, gcd, lcm, egal, CP, demi, reduc, oxyd, couple, equation, REACTIONS, reaction,
-    diagNm, diagNcV, diagRel, diagMasse, diagC, svgTxt, figPile, infoCharges, infoPile, animPile, chaine, CHAINES, FARADAY, UNITE, methode,
+    diagNm, diagNcV, diagRel, diagMasse, diagC, relationCalcul, svgTxt, figPile, infoCharges, infoPile, animPile, chaine, CHAINES, FARADAY, UNITE, methode,
     PLAN, menu, accueil, marquer,
   });
 })();

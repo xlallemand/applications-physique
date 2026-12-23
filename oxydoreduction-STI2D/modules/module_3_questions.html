@@ -30,7 +30,7 @@
    stœchiométriques oubliés ou inversés (n(Fe³⁺) = 2 n(Cu²⁺) et non
    n(Cu²⁺) / 2), masse molaire de la mauvaise espèce, Q = n / F.
    ============================================================ */
-const { o, fmt, cs, sci, fr, hasard, melanger, egal, CP, reaction, methode, diagNm, diagNcV, diagRel, diagMasse, diagC, nE, UNITE, FARADAY, de } = OX;
+const { o, fmt, cs, sci, fr, hasard, melanger, egal, CP, reaction, methode, diagNm, diagNcV, diagRel, diagMasse, diagC, relationCalcul, nE, UNITE, FARADAY, de } = OX;
 const E = 'e<sup>−</sup>';
 const ecr = v => (v < 0.01 || v >= 1e5 ? sci(v, 3) : cs(v, 3));
 const r3 = v => +v.toPrecision(3);
@@ -70,7 +70,7 @@ function qNB() {
   const A = R.especes[i], B = R.especes[j], nA = hasard([0.0300, 0.0600, 0.0900, 0.120]), nB = nA * B.coef / A.coef;
   return { theme: 'Quantité consommée ou formée', enonce: `${eqHTML(R)}<p>Il ${i < 2 ? 'est consommé' : 'se forme'} n(${A.f}) = ${cs(nA, 3)} mol.</p>`,
     parties: [nombre(`Quelle quantité de ${B.f} ${j < 2 ? 'est consommée' : 'se forme'} ?`, `n(${B.f}) =`, nB, 'mol', v => diagRel(v, nA, A.coef, B.coef, A.f, B.f),
-      `<p class="ph-calc">${fr(`n(${A.f})`, A.coef)} = ${fr(`n(${B.f})`, B.coef)} donc n(${B.f}) = ${B.coef === 1 ? '' : B.coef + ' × '}${A.coef === 1 ? cs(nA, 3) : fr(cs(nA, 3), A.coef)} = <span class="c">${ecr(nB)} mol</span></p>`)] };
+      relationCalcul(A.f, B.f, A.coef, B.coef, cs(nA, 3), ecr(nB)))] };
 }
 // masse formée d'après n
 function qMasse() {
@@ -107,7 +107,7 @@ function qNe() {
   const X = hasard([CP.Zn, CP.Al, CP.Cu, CP.Fe, CP.Ag]), n = hasard([0.0200, 0.0500, 0.100]);
   return { theme: 'Électrons échangés', enonce: `<p class="ph-calc">${X.red} = ${X.ox} + ${nE(X.n)}</p><p>Il est consommé n(${X.red}) = ${cs(n, 3)} mol.</p>`,
     parties: [nombre('Quelle quantité d\'électrons est cédée ?', `n(${E}) =`, n * X.n, 'mol', v => diagRel(v, n, 1, X.n, X.red, E),
-      `<p class="ph-calc">${fr(`n(${X.red})`, 1)} = ${fr(`n(${E})`, X.n)} donc n(${E}) = ${X.n === 1 ? '' : X.n + ' × '}${cs(n, 3)} = <span class="c">${cs(n * X.n, 3)} mol</span></p>`)] };
+      relationCalcul(X.red, E, 1, X.n, cs(n, 3), cs(n * X.n, 3)))] };
 }
 // charge électrique
 function qQ() {
