@@ -531,6 +531,14 @@ sub, sup { font-size: .7em; line-height: 0; }
   .crc-rcsim .crc-anim-ctrl .crc-seg { flex-wrap: nowrap; gap: 2px; }
   .crc-rcsim .crc-anim-ctrl .crc-seg button { padding: 4px 7px; }
   .crc-rcsim .crc-pas-tel { display: none; }
+  /* téléphone tenu droit : schéma sur toute la largeur, lettres à 12 px au moins ; la page s'allonge d'autant */
+  @media (orientation: portrait) {
+    .crc-sim.crc-rcsim { min-height: 850px; }
+    .crc-rcsim .crc-rc { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .crc-rcsim .crc-rc-sch { aspect-ratio: 305 / 182; max-height: 230px; }
+    .crc-rcsim .crc-rc-ms text { font-size: 12px; }
+    .crc-rcsim .crc-rc-ms .ms-ind { font-size: 9.5px; }
+  }
 }
 .crc-attention { color: var(--danger-text); font-weight: 700; }
 .crc-fleches { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
