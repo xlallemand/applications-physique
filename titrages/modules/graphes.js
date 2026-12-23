@@ -103,6 +103,9 @@
     BBT: { nom: 'bleu de bromothymol (BBT)', court: 'BBT', bas: 6.0, haut: 7.6, acide: 'jaune', base: 'bleu' },
     phenolphtaleine: { nom: 'phénolphtaléine', bas: 8.2, haut: 10.0, acide: 'incolore', base: 'rose' },
   };
+  // tableau des indicateurs (cours 2a, fiche 2, série 2) : une bande colorée par indicateur, lisible sur téléphone
+  const bandesIndicateurs = () => `<div class="ti-bandes"><div class="ti-bandes-l"><span>Forme acide<br>(pH bas)</span><span>Zone de<br>virage</span><span>Forme basique<br>(pH haut)</span></div>${Object.values(INDIC).map(i =>
+    `<div><div class="ti-bande-n">${T.cap(i.nom)}</div><div class="ti-bande"><div><i style="background:${i.cA}"></i><span>${i.acide}</span></div><div><i style="background:linear-gradient(90deg,${i.cA},${i.cB})"></i><span><b>${i.zone}</b></span></div><div><i style="background:${i.cB}"></i><span>${i.base}</span></div></div></div>`).join('')}</div>`;
   // zone de virage écrite comme dans le cours : « 6,0 – 7,6 », « 8,2 – 10 »
   const zv = x => (x % 1 || x < 10 ? fmt(x, 1) : fmt(x));
   Object.keys(INDIC).forEach(k => { INDIC[k].id = k; INDIC[k].cA = IC[k] ? rgba(IC[k].acide) : '#fff'; INDIC[k].cB = IC[k] ? rgba(IC[k].base) : '#fff'; INDIC[k].court = INDIC[k].court || INDIC[k].nom; INDIC[k].zone = `${zv(INDIC[k].bas)} – ${zv(INDIC[k].haut)}`; });
@@ -516,5 +519,5 @@
     return o.cle ? html.replace('<div class="ti-fig"', `<div data-graphe="${o.cle}" class="ti-fig"`) : html;
   }
 
-  Object.assign(T, { TITRAGES, nomTitrage, modele, points, graphe, saut, INDIC, indicateurAdapte, becher, mesures, tangentesConstr, partieOutil, partieIntersection, droitesPoignees, droitesCond, constrCond, virage, surChoixIndic, animDerivee });
+  Object.assign(T, { TITRAGES, nomTitrage, modele, points, graphe, saut, INDIC, bandesIndicateurs, indicateurAdapte, becher, mesures, tangentesConstr, partieOutil, partieIntersection, droitesPoignees, droitesCond, constrCond, virage, surChoixIndic, animDerivee });
 })();

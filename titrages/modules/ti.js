@@ -111,7 +111,9 @@
   const demo = lignes => `<div class="ti-demo">${lignes.filter(Boolean).map(l => {
     const t = String(l).trim();
     if (t[0] === '>') return `<p class="ti-demo-com">${t.slice(1).trim()}</p>`;
-    return /^(=|⟺|⟹|≈|\+)/.test(t) ? `<p class="ti-demo-suite">${t}</p>` : `<p>${t}</p>`;
+    if (/^(=|⟺|⟹|≈|\+)/.test(t)) return `<p class="ti-demo-suite">${t}</p>`;
+    // une phrase (au moins 3 mots de 4 lettres) passe à la ligne ; une égalité ne se coupe pas
+    return (t.replace(/<[^>]*>/g, '').match(/[a-zà-ÿœ]{4,}/gi) || []).length >= 3 ? `<p class="ti-demo-phrase">${t}</p>` : `<p>${t}</p>`;
   }).join('')}</div>`;
 
   /* ============================================================

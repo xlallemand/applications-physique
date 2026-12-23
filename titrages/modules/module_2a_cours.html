@@ -85,12 +85,11 @@ const COURBES = ['HCl-soude', 'ethanoique-soude', 'soude-HCl', 'HCl-ammoniaque']
 const bandesIndic = () => Object.values(INDIC).map(i => ({ de: i.bas, a: i.haut, coul: i.id === 'phenolphtaleine' ? i.cB : i.cB, op: 0.3, txt: i.court }));
 function etape3(c_) {
   const carte = c_.carte('3. Un indicateur coloré (titrage acide-base)');
-  const lignes = Object.values(INDIC).map(i => `<tr><td>${i.nom}</td><td><span class="ti-indic" style="background:${i.cA}"></span> ${i.acide}</td><td>${i.zone}</td><td><span class="ti-indic" style="background:${i.cB}"></span> ${i.base}</td></tr>`).join('');
   const id = 'HCl-soude', S = saut(id), m = modele(id);
   c_.ajouter(carte, `<div class="cours-bloc">
       <div class="cle"><p>Un <b>indicateur coloré</b> est un couple acide/base dont les deux formes n'ont pas la même couleur. Il change de couleur dans sa <b>zone de virage</b>.</p>
         <p><b>Choix${NB}:</b> la zone de virage doit être <b>dans le saut de pH</b> (le mieux${NB}: elle contient le pH à l'équivalence).</p></div>
-      <div class="crs-defile"><table class="crs-tab"><thead><tr><th>Indicateur</th><th>Forme acide (pH bas)</th><th>Zone de virage</th><th>Forme basique (pH haut)</th></tr></thead><tbody>${lignes}</tbody></table></div>
+      ${TI.bandesIndicateurs()}
     </div>
     ${exemple(`<p>${TI.nomTitrage('HCl-soude')}${NB}: quel indicateur choisir${NB}?</p>
       ${graphe({ courbes: [{ f: m.pH }], bandes: bandesIndic(), verticales: [{ x: 10, txt: 'V<tspan font-size="8" dy="3">éq</tspan>' }], points: [{ x: 10, y: S.pHeq, txt: 'E' }], titre: 'pH = f(V) et zones de virage' })}
