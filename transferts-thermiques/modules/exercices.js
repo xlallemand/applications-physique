@@ -138,7 +138,8 @@
         scient('d) Calcule la résistance thermique de la paroi (3 chiffres significatifs).', 'R<sub>th</sub> =', .004 / .81, KW, calc(`R<sub>th</sub> = ${fr('e', 'λ × S')} = ${fr('4 × 10<sup>−3</sup>', '0,810 × 1,0')} ≈ ${c('4,94 × 10<sup>−3</sup> ' + KW)}`),
           { cs: 3, rel: .01, diag: v => dR(v, .004, .81, 1, 'mm') }),
         scient('d) Calcule le flux thermique (2 chiffres significatifs).', 'Φ =', 25 / (.004 / .81), 'W', calc(`Φ = ${fr('ΔT', 'R<sub>th</sub>')} = ${fr('25', '4,94 × 10<sup>−3</sup>')} ≈ ${c('5,1 × 10<sup>3</sup> W')}, du chaud vers le froid`) +
-          '<p class="tt-note">Un flux s\'exprime en watts. Une paroi aussi mince et aussi conductrice laisse passer un très grand flux.</p>',
+          '<p class="tt-note">Un flux s\'exprime en watts. Une paroi aussi mince et aussi conductrice laisse passer un très grand flux.</p>' +
+          '<p class="tt-note"><b>Attention.</b> Ce résultat suppose 25 °C d\'écart entre les deux <b>faces</b> du verre. Pour une vraie vitre, une couche d\'air immobile de chaque côté isole aussi : avec 25 °C d\'écart entre l\'air de la pièce et l\'air du dehors, le flux n\'est que d\'environ 150 W.</p>',
           { signe: true, aussi: neg(25 / (.004 / .81)), diag: v => proche(v, 25 * .004 / .81, .03) ? 'Φ = ΔT / R : on divise par R.' : proche(v, 25 / 4.94, .03) ? 'Attention à la puissance de 10 : R = 4,94 × 10<sup>−3</sup> K·W<sup>−1</sup>.' : 'Φ = ΔT / R.' }),
       ] },
 
@@ -312,8 +313,9 @@
           { signe: true, aussi: neg(phiS, EXT_INT, INT_EXT), diag: v => dPhi(v, 22, Rv) }),
         nombre('e) Calcule l\'énergie perdue en un jour avec ce simple vitrage, en kWh (3 chiffres significatifs).', 'E =', phiS * 24 / 1000, 'kWh', calc(`E = 8 900 W × 24 h ≈ 214 × 10<sup>3</sup> Wh = ${c('214 kWh')}`),
           { rel: .01, affiche: '214', diag: v => proche(v, phiS * 24, .02) ? 'Ce sont des Wh : divise par 1 000.' : proche(v, phiS * 86400 / 1000, .02) ? 'Avec Δt en h, Φ × Δt est en Wh.' : 'E = Φ × Δt, Δt = 24 h, puis en kWh.' }),
-        choix('e) Conclure.', [o('ok', 'l\'isolation avec un simple vitrage est beaucoup plus mauvaise : environ 100 fois plus d\'énergie perdue'), o('a', 'le simple vitrage isole presque aussi bien'), o('b', 'le simple vitrage isole mieux, car il a moins de verre')], 'ok',
-          '<p>214 kWh par jour contre 2,1 et 1,6 kWh : l\'isolation avec un simple vitrage est beaucoup plus mauvaise. C\'est la lame d\'air immobile qui isole.</p>',
+        choix('e) Conclure.', [o('ok', 'd\'après ce calcul, l\'isolation avec un simple vitrage est beaucoup plus mauvaise : environ 100 fois plus d\'énergie perdue'), o('a', 'le simple vitrage isole presque aussi bien'), o('b', 'le simple vitrage isole mieux, car il a moins de verre')], 'ok',
+          '<p>214 kWh par jour contre 2,1 et 1,6 kWh : l\'isolation avec un simple vitrage est beaucoup plus mauvaise. C\'est la lame d\'air immobile qui isole.</p>' +
+          '<p class="tt-note"><b>Attention.</b> Ce résultat est irréaliste : il suppose les deux faces du verre à 20 °C et −2 °C. En vrai, une couche d\'air immobile de chaque côté limite le flux à environ 250 W, soit 6 kWh par jour : le simple vitrage reste nettement moins isolant, mais pas 100 fois moins.</p>',
           { indices: { a: 'Compare 214 kWh avec 2,1 kWh.', b: 'Le verre conduit bien l\'énergie : c\'est l\'air qui isole.' } }),
       ] },
   ];
