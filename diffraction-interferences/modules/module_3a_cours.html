@@ -83,7 +83,7 @@ function etape2(c_) {
       parties: [{ type: 'nombre', q: 'Calcule la longueur d\'onde, en nm.', label: 'λ =', valeur: l2, dec: 0, rel: .015, signe: false, unite: 'nm' + CALC,
         diag: x => (proche(x, l2 * 1e-9, .03) ? 'Ce résultat est en mètres : donne λ en nm.' : 'i = λD / a ⟺ λ = a × i / D.'),
         solution: demo(['i = ' + fr('λD', 'a'), '⟺ λ = ' + fr('a × i', 'D'), '= ' + fr(`${fmt(a2, 2)} × 10<sup>−3</sup> × ${fmt(i2)} × 10<sup>−3</sup>`, fmt(D2, 2)), `= ${sci(l2 * 1e-9, 2)} m`, `= ${c(fmt(Math.round(l2)) + ' nm')}`]) }] },
-    { titre: 'Écarter les fentes', parties: [{ type: 'choix', q: 'On écarte les deux fentes (a double). L\'interfrange :', melanger: false,
+    { titre: 'Écarter les fentes', parties: [{ type: 'choix', q: 'On écarte les deux fentes (a double). L\'interfrange :',
         options: [o('div', 'est divisé par 2'), o('mul', 'double'), o('pareil', 'ne change pas')], bonne: 'div',
         indices: { mul: 'i = λD / a : a est au dénominateur.', pareil: 'i = λD / a dépend de a.' },
         solution: '<p>i = λD / a : si a double, i est divisé par 2.</p>' }] },

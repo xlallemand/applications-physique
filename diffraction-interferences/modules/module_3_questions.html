@@ -84,7 +84,7 @@ function rangK() {
       diag: x => (proche(x, -k * i, .01) ? 'Attention au signe de k.' : 'x = k i.'), solution: demo([`x = k i = ${String(k).replace('-', '−')} × ${fmt(i)}`, `= ${fmt(k * i)} mm`]) })] };
 }
 function etablir() {
-  const c3 = (q, opts, b, ind) => fq.choix(q, opts, b, { melanger: false, colonne: true, indice: ind });
+  const c3 = (q, opts, b, ind) => fq.choix(q, opts, b, { colonne: true, indice: ind });
   return { theme: 'Établir i = λD / a', enonce: '<p>On utilise δ = a x / D et la frange brillante de rang k.</p>',
     parties: [c3('À la frange brillante k, δ vaut :', [o('a', 'kλ'), o('b', '(k + ½)λ'), o('c', 'k i')], 'a', 'Frange brillante : constructive.'),
       c3('Son abscisse vaut :', [o('a', 'x = k i'), o('b', 'x = kλ'), o('c', 'x = i / k')], 'a', 'Les franges brillantes sont espacées de i à partir de O.'),
@@ -103,7 +103,7 @@ function qualit() {
     ['On remplace le laser rouge par un laser vert. L\'interfrange :', 'dim', [o('aug', 'augmente'), o('dim', 'diminue'), o('pareil', 'ne change pas')], 'i = λD / a : λ diminue.'],
     ['En lumière blanche, la frange centrale (δ = 0) est :', 'blanc', [o('blanc', 'blanche'), o('rouge', 'rouge'), o('noir', 'sombre')], 'δ = 0 : constructive pour toutes les radiations.'],
     ['Une couche antireflet fonctionne grâce à des interférences :', 'des', [o('des', 'destructives'), o('con', 'constructives')], 'Les deux rayons réfléchis doivent s\'annuler.']]);
-  return { theme: 'Influence et applications', parties: [fq.choix(q, opts, b, { melanger: false, indice: ind, solution: `<p>${ind}</p>` })] };
+  return { theme: 'Influence et applications', parties: [fq.choix(q, opts, b, { indice: ind, solution: `<p>${ind}</p>` })] };
 }
 
 /* ---------- Interférences et diffraction (questions 11 à 15) ---------- */

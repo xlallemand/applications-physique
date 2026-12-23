@@ -30,7 +30,8 @@
   const NB = '\u00a0';
   const c_ = h => `<span class="c">${h}</span>`;
   // fabriques de parties
-  const choix = (q, options, bonne, correction, opts) => Object.assign({ type: 'choix', q, options: options.map(x => o(x[0], x[1])), bonne, correction, melanger: false, colonne: options.some(x => x[1].replace(/<[^>]+>/g, '').length > 22) }, opts);
+  // choix mélangés à chaque ouverture, sauf oui / non
+  const choix = (q, options, bonne, correction, opts) => Object.assign({ type: 'choix', q, options: options.map(x => o(x[0], x[1])), bonne, correction, melanger: options.every(x => /^(oui|non)\b/.test(x[1])) ? false : undefined, colonne: options.some(x => x[1].replace(/<[^>]+>/g, '').length > 22) }, opts);
   const nombre = (q, label, valeur, unite, correction, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, correction, signe: false, rel: .02, calc: true, cs: 3 }, opts);
   const scient = (q, label, valeur, unite, correction, opts) => Object.assign({ type: 'sci', q, label, valeur, unite, correction, cs: 2, rel: .03, calc: true }, opts);
   const proche = (a, b, r) => Math.abs(a - b) <= r * Math.abs(b);

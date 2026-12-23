@@ -45,20 +45,20 @@ function natureDelta() {
         solution: `<p>δ = ${rLambda(r)} : interférences ${Number.isInteger(r) ? 'constructives' : 'destructives'}.</p>` })] };
 }
 function condC() {
-  return { theme: 'Condition constructive', parties: [fq.choix('Sources en phase : les interférences sont constructives en M si :', [o('a', 'δ = kλ (k entier)'), o('b', 'δ = (k + ½)λ (k entier)'), o('c', 'δ = 0 seulement')], 'a', { melanger: false, colonne: true,
+  return { theme: 'Condition constructive', parties: [fq.choix('Sources en phase : les interférences sont constructives en M si :', [o('a', 'δ = kλ (k entier)'), o('b', 'δ = (k + ½)λ (k entier)'), o('c', 'δ = 0 seulement')], 'a', { colonne: true,
     indices: { b: 'C\'est la condition des interférences destructives.', c: 'δ = 0 est un cas particulier (k = 0) ; δ = λ, 2λ… conviennent aussi.' },
     solution: '<p>Constructives : ondes en phase, δ = kλ.</p>' })] };
 }
 function condD() {
-  return { theme: 'Condition destructive', parties: [fq.choix('En un point où les interférences sont destructives, les deux ondes arrivent :', [o('opp', 'en opposition de phase'), o('ph', 'en phase'), o('q', 'décalées d\'un quart de période')], 'opp', { melanger: false, colonne: true,
+  return { theme: 'Condition destructive', parties: [fq.choix('En un point où les interférences sont destructives, les deux ondes arrivent :', [o('opp', 'en opposition de phase'), o('ph', 'en phase'), o('q', 'décalées d\'un quart de période')], 'opp', { colonne: true,
     indices: { ph: 'En phase, elles se renforcent.', q: 'Destructives : décalées d\'une demi-période (opposition de phase).' },
     solution: '<p>Destructives : opposition de phase, δ = (k + ½)λ.</p>' })] };
 }
 function synchrones() {
   const [q, b] = hasard([['Comment obtenir deux sources lumineuses synchrones ?', 'laser'], ['Deux haut-parleurs sont synchrones s\'ils sont :', 'gbf']]);
-  if (b === 'laser') return { theme: 'Sources synchrones', parties: [fq.choix(q, [o('laser', 'éclairer deux fentes avec le même laser'), o('deux', 'utiliser deux lasers identiques'), o('lampes', 'utiliser deux lampes identiques')], b, { melanger: false, colonne: true,
+  if (b === 'laser') return { theme: 'Sources synchrones', parties: [fq.choix(q, [o('laser', 'éclairer deux fentes avec le même laser'), o('deux', 'utiliser deux lasers identiques'), o('lampes', 'utiliser deux lampes identiques')], b, { colonne: true,
     indice: 'Deux sources lumineuses distinctes ne sont jamais synchrones.', solution: '<p>Les deux sources doivent venir du même laser.</p>' })] };
-  return { theme: 'Sources synchrones', parties: [fq.choix(q, [o('gbf', 'reliés au même générateur'), o('meme', 'de la même marque'), o('loin', 'à la même distance de M')], b, { melanger: false, colonne: true,
+  return { theme: 'Sources synchrones', parties: [fq.choix(q, [o('gbf', 'reliés au même générateur'), o('meme', 'de la même marque'), o('loin', 'à la même distance de M')], b, { colonne: true,
     indice: 'Même fréquence et émission en même temps : il faut une seule source de signal.', solution: '<p>Même générateur : même fréquence, émission en même temps.</p>' })] };
 }
 function ultrasons() {
@@ -92,7 +92,7 @@ function young() {
     ['Fentes d\'Young : en un point d\'une frange brillante, les interférences sont :', 'c', optsCD, 'Brillante : les ondes se renforcent.'],
     ['Fentes d\'Young : on cache une fente. Sur l\'écran :', 'diff', [o('diff', 'il ne reste que la figure de diffraction d\'une fente'), o('memes', 'les franges restent'), o('noir', 'l\'écran devient noir')], 'Il n\'y a plus qu\'une onde : plus d\'interférences, la diffraction reste.'],
     ['Fentes d\'Young : à l\'intérieur de quelle figure voit-on les franges ?', 'tache', [o('tache', 'la tache de diffraction d\'une fente'), o('cercle', 'des anneaux'), o('rien', 'aucune')], 'Chaque fente diffracte ; les franges sont dans la tache de diffraction.']]);
-  return { theme: 'Fentes d\'Young', parties: [fq.choix(q, opts, b, { melanger: false, colonne: true, indice: ind, solution: `<p>${ind}</p>` })] };
+  return { theme: 'Fentes d\'Young', parties: [fq.choix(q, opts, b, { colonne: true, indice: ind, solution: `<p>${ind}</p>` })] };
 }
 
 DI.serie({

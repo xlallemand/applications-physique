@@ -48,7 +48,7 @@ function etape1(c_) {
     </div>
     ${exemple('<p>Le bord de la tache centrale est bleuté côté intérieur et rougeâtre côté extérieur : le rouge, de plus grande longueur d\'onde, est le plus diffracté.</p>')}`);
   c_.aToi(carte, [
-    { titre: 'La plus diffractée', parties: [{ type: 'choix', q: 'En lumière blanche, quelle radiation donne la tache centrale la plus large ?', melanger: false,
+    { titre: 'La plus diffractée', parties: [{ type: 'choix', q: 'En lumière blanche, quelle radiation donne la tache centrale la plus large ?',
         options: [o('bleu', 'le bleu (450 nm)'), o('vert', 'le vert (530 nm)'), o('rouge', 'le rouge (650 nm)')], bonne: 'rouge',
         indices: { bleu: 'θ = λ / a : la plus grande longueur d\'onde donne le plus grand angle.', vert: 'θ = λ / a : la plus grande longueur d\'onde donne le plus grand angle.' },
         solution: '<p>θ = λ / a : le rouge, de plus grande longueur d\'onde, est le plus diffracté.</p>' }] },
@@ -71,7 +71,7 @@ function etape2(c_) {
       parties: [{ type: 'nombre', q: 'Calcule sa longueur d\'onde.', label: 'λ =', valeur: lam, rel: .01, signe: false, unite: 'm' + CALC,
         diag: x => (proche(x, f / 340, .02) || proche(x, f * 340, .02) ? 'λ = c / f.' : 'λ = c / f, avec c en m·s<sup>−1</sup> et f en Hz.'),
         solution: demo(['λ = ' + fr('c', 'f'), '= ' + fr('340', fmt(f)), `= ${c(fmt(lam) + ' m')}`]) }] },
-    { titre: 'BluRay', parties: [{ type: 'choix', q: 'Pourquoi le lecteur BluRay utilise-t-il un laser bleu plutôt que rouge ?', colonne: true, melanger: false,
+    { titre: 'BluRay', parties: [{ type: 'choix', q: 'Pourquoi le lecteur BluRay utilise-t-il un laser bleu plutôt que rouge ?', colonne: true,
         options: [o('ok', 'λ plus petite : moins de diffraction, tache plus fine'), o('plus', 'λ plus grande : plus de diffraction'), o('couleur', 'le bleu traverse mieux le disque')], bonne: 'ok',
         indices: { plus: 'Le bleu a une longueur d\'onde plus petite que le rouge.', couleur: 'C\'est une question de diffraction : θ = λ / a.' },
         solution: '<p>θ = λ / a : avec λ plus petite, la tache est plus fine et on lit des informations plus petites.</p>' }] },

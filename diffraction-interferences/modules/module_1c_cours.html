@@ -61,7 +61,7 @@ function etape1(c_) {
       parties: [{ type: 'nombre', q: 'Calcule la longueur d\'onde du laser, en nm.', label: 'λ =', valeur: lam, rel: .01, signe: false, unite: 'nm' + CALC,
         diag: x => (proche(x, lam * 1e-9, .02) ? 'Ce résultat est en mètres : donne λ en nm (1 nm = 10<sup>−9</sup> m).' : proche(x, 1 / (lam * 1e-9), .02) || proche(x, 1e9 / lam, .02) ? 'Le coefficient directeur est θ ÷ (1/a), pas l\'inverse.' : 'λ est le coefficient directeur : θ ÷ (1/a).'),
         solution: demo(['> coefficient directeur lu au point P de la droite :', 'λ = ' + fr('θ', '1/a'), '= ' + fr(sci(th, 3), `${fmt(pt, 1)} × 10<sup>4</sup>`), `= ${sci(lam * 1e-9, 2)} m`, `= ${c(lam + ' nm')}`]) }] },
-    { titre: 'Autre laser', parties: [{ type: 'choix', q: 'Avec un laser de plus grande longueur d\'onde, la droite θ = f(1/a) :', colonne: true, melanger: false,
+    { titre: 'Autre laser', parties: [{ type: 'choix', q: 'Avec un laser de plus grande longueur d\'onde, la droite θ = f(1/a) :', colonne: true,
         options: [o('raide', 'est plus pentue'), o('moins', 'est moins pentue'), o('meme', 'ne change pas')], bonne: 'raide',
         indices: { moins: 'Le coefficient directeur est λ : il augmente.', meme: 'Le coefficient directeur est λ : il dépend du laser.' },
         solution: '<p>Le coefficient directeur est λ : plus λ est grande, plus la droite est pentue.</p>' }] },

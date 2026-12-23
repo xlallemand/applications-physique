@@ -50,7 +50,7 @@ function etape1(c_) {
       <div class="cle"><p>On observe des franges rectilignes, alternativement brillantes et sombres, à l'intérieur de la tache de diffraction d'un trou.</p></div>
     </div>`);
   c_.aToi(carte, [
-    { titre: 'Deux figures', parties: [{ type: 'choix', q: 'Avec des trous d\'Young, les franges apparaissent :', colonne: true, melanger: false,
+    { titre: 'Deux figures', parties: [{ type: 'choix', q: 'Avec des trous d\'Young, les franges apparaissent :', colonne: true,
         options: [o('rond', 'dans une tache ronde (diffraction par un trou)'), o('bande', 'dans une bande étroite (diffraction par une fente)')], bonne: 'rond',
         indices: { bande: 'Chaque trou est une ouverture circulaire : sa figure de diffraction est ronde.' },
         solution: '<p>Les franges d\'interférences sont dans la tache de diffraction d\'un trou, ronde.</p>' }] },
@@ -99,7 +99,7 @@ function etape3(c_) {
     </div>
     ${exemple(`<p><b>Exemple 1 : la k-ième frange brillante.</b> Elle est à l'abscisse x = k i et la différence de marche y vaut δ = kλ.</p>
       ${demo(['δ = ' + fr('a x', 'D'), '> à la k-ième frange brillante, δ = kλ et x = k i :', 'kλ = ' + fr('a × k i', 'D'), '> on divise par k :', 'λ = ' + fr('a i', 'D'), `⟺ ${c('i = ' + fr('λD', 'a'))}`])}`)}`);
-  const nb = (q, opts, bonne, ind, sol) => ({ type: 'choix', q, options: opts, bonne, melanger: false, colonne: true, indice: ind, solution: sol });
+  const nb = (q, opts, bonne, ind, sol) => ({ type: 'choix', q, options: opts, bonne, colonne: true, indice: ind, solution: sol });
   c_.aToi(carte, [
     { titre: 'Exemple 2 : la première frange sombre', enonce: '<p>On part de la première frange sombre au-dessus du centre O.</p>',
       parties: [

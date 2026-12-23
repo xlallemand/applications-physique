@@ -79,11 +79,11 @@ function etape1(c_) {
       ${demo(['> i : interférences entre les deux fentes, distantes de ' + a12 + ' :', 'i = ' + fr('λD', a12), '= ' + fr('650 × 10<sup>−9</sup> × 2,00', '0,50 × 10<sup>−3</sup>'), '= 2,6 × 10<sup>−3</sup> m', `= ${c('2,6 mm')}`])}
       <p>ℓ est 10 fois plus grand que i${NB}: une dizaine d'interfranges dans la tache centrale.</p>`)}`);
   c_.aToi(carte, [
-    { titre: 'Largeur de la tache centrale', parties: [{ type: 'choix', q: 'Sur une figure de fentes d\'Young, la largeur ℓ de la tache centrale dépend :', melanger: false,
+    { titre: 'Largeur de la tache centrale', parties: [{ type: 'choix', q: 'Sur une figure de fentes d\'Young, la largeur ℓ de la tache centrale dépend :',
         options: [o('larg', 'de la largeur d\'une fente'), o('ecart', 'de la distance entre les fentes')], bonne: 'larg',
         indices: { ecart: 'ℓ vient de la diffraction par chaque fente : elle dépend de la largeur d\'une fente.' },
         solution: `<p>ℓ vient de la diffraction par chaque fente${NB}: elle dépend de la largeur d'une fente.</p>` }] },
-    { titre: 'Interfrange', parties: [{ type: 'choix', q: 'L\'interfrange i dépend :', melanger: false,
+    { titre: 'Interfrange', parties: [{ type: 'choix', q: 'L\'interfrange i dépend :',
         options: [o('larg', 'de la largeur d\'une fente'), o('ecart', 'de la distance entre les fentes')], bonne: 'ecart',
         indices: { larg: 'i vient des interférences entre les deux fentes : il dépend de la distance entre les fentes.' },
         solution: `<p>i vient des interférences entre les deux fentes${NB}: il dépend de la distance entre les fentes.</p>` }] },

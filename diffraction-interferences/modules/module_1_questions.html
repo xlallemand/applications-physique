@@ -55,7 +55,7 @@ function fenteTache() {
   const [nm, D, l] = hasard([[650, 2.0, 13], [633, 1.5, 9.5], [532, 2.5, 19], [650, 2.0, 17]]), a = 2 * nm * 1e-9 * D / (l * 1e-3) * 1e6;
   return { theme: 'Démonstration, puis largeur de la fente', enonce: `<p>Laser λ = ${nm} nm, écran à D = ${fmt(D, 2)} m${' '}: la tache centrale mesure ℓ = ${fmt(l)} mm.</p>${figMontage({ ell: true })}`,
     parties: [
-      fq.choix('Dans le triangle rectangle formé par D et la demi-largeur ℓ / 2, puis pour un petit angle en radian :', [o('ok', 'θ = tan θ = (ℓ / 2) / D = ℓ / (2D)'), o('b', 'θ = tan θ = ℓ / D'), o('c', 'θ = tan θ = D / (ℓ / 2)')], 'ok', { melanger: false, colonne: true,
+      fq.choix('Dans le triangle rectangle formé par D et la demi-largeur ℓ / 2, puis pour un petit angle en radian :', [o('ok', 'θ = tan θ = (ℓ / 2) / D = ℓ / (2D)'), o('b', 'θ = tan θ = ℓ / D'), o('c', 'θ = tan θ = D / (ℓ / 2)')], 'ok', { colonne: true,
         indices: { b: 'Le côté opposé à θ est la demi-largeur ℓ / 2, pas ℓ.', c: 'tan θ = côté opposé / côté adjacent.' },
         solution: figTriangle({ ell: true }) + demo(lignesTan('ℓ')) }),
       nb('Calcule la largeur a de la fente, en µm (2 chiffres significatifs).', 'a =', a, 'µm', { rel: .03,
@@ -66,13 +66,13 @@ function demonstration() {
   // démonstration pas à pas de ℓ = 2λD / a : tan θ, petit angle, égalité des deux expressions de θ
   return { theme: 'Démonstration : ℓ = 2λD / a', enonce: `<p>Une fente de largeur a est éclairée par un laser de longueur d'onde λ${' '}; la tache centrale a une largeur ℓ sur un écran à la distance D.</p>${figMontage({ ell: true })}`,
     parties: [
-      fq.choix('Dans le triangle rectangle, tan θ vaut :', [o('ok', '(ℓ / 2) / D'), o('b', 'ℓ / D'), o('c', 'D / (ℓ / 2)')], 'ok', { melanger: false,
+      fq.choix('Dans le triangle rectangle, tan θ vaut :', [o('ok', '(ℓ / 2) / D'), o('b', 'ℓ / D'), o('c', 'D / (ℓ / 2)')], 'ok', { ,
         indices: { b: 'Le côté opposé à θ est la demi-largeur ℓ / 2.', c: 'tan θ = côté opposé / côté adjacent.' },
         solution: figTriangle({ ell: true }) + demo(['tan θ = ' + fr('côté opposé', 'côté adjacent'), '= ' + fr('ℓ / 2', 'D')]) }),
-      fq.choix('L\'angle θ est petit et exprimé en radian. On peut donc écrire :', [o('ok', 'θ = tan θ = ℓ / (2D)'), o('b', 'θ = 2 tan θ = ℓ / D'), o('c', 'θ = 1 / tan θ = 2D / ℓ')], 'ok', { melanger: false, colonne: true,
+      fq.choix('L\'angle θ est petit et exprimé en radian. On peut donc écrire :', [o('ok', 'θ = tan θ = ℓ / (2D)'), o('b', 'θ = 2 tan θ = ℓ / D'), o('c', 'θ = 1 / tan θ = 2D / ℓ')], 'ok', { colonne: true,
         indice: 'Pour un petit angle en radian, θ et tan θ ont la même valeur.',
         solution: demo(['> petit angle en radian :', 'θ = tan θ', '= ' + fr('ℓ', '2D')]) }),
-      fq.choix('Avec θ = λ / a, on en déduit :', [o('ok', 'ℓ = 2λD / a'), o('b', 'ℓ = λD / a'), o('c', 'ℓ = 2aD / λ')], 'ok', { melanger: false,
+      fq.choix('Avec θ = λ / a, on en déduit :', [o('ok', 'ℓ = 2λD / a'), o('b', 'ℓ = λD / a'), o('c', 'ℓ = 2aD / λ')], 'ok', { ,
         indice: 'Égale les deux expressions de θ, puis isole ℓ.',
         solution: demo([fr('λ', 'a') + ' = ' + fr('ℓ', '2D'), '⟺ ℓ = ' + fr('2λD', 'a')]) })] };
 }
@@ -108,14 +108,14 @@ function influence() {
     ['On remplace le laser rouge (650 nm) par un laser bleu (450 nm). La tache centrale :', 'moins', 'θ = λ / a : λ diminue, θ aussi.'],
     ['On éloigne l\'écran (D double). La largeur ℓ de la tache :', 'x2l', 'ℓ = 2λD / a : ℓ est proportionnelle à D.']]);
   const opts = b === 'moins' ? [o('moins', 'rétrécit'), o('plus', 's\'élargit'), o('meme', 'ne change pas')] : b === 'x2' ? [o('x2', 'double'), o('d2', 'est divisé par 2'), o('meme', 'ne change pas')] : [o('x2l', 'double'), o('d2', 'est divisée par 2'), o('meme', 'ne change pas')];
-  return { theme: 'Influence des paramètres', parties: [fq.choix(q, opts, b, { melanger: false, indice: ind, solution: `<p>${ind}</p>` })] };
+  return { theme: 'Influence des paramètres', parties: [fq.choix(q, opts, b, { indice: ind, solution: `<p>${ind}</p>` })] };
 }
 function figure() {
   const [q, b, opts, ind] = hasard([
     ['En lumière blanche, le bord de la tache centrale le plus éloigné du centre est :', 'rouge', [o('rouge', 'rouge'), o('bleu', 'bleu'), o('blanc', 'blanc')], 'θ = λ / a : le rouge (λ grand) est le plus diffracté.'],
     ['Un laser éclaire un fil vertical. Les taches sur l\'écran sont alignées :', 'h', [o('h', 'horizontalement'), o('v', 'verticalement'), o('a', 'en anneaux')], 'La figure s\'étale perpendiculairement au fil.'],
     ['Une tache ronde entourée d\'anneaux est obtenue avec :', 't', [o('t', 'un trou'), o('f', 'une fente'), o('l', 'un fil')], 'Ouverture circulaire : anneaux.']]);
-  return { theme: 'Figure de diffraction', parties: [fq.choix(q, opts, b, { melanger: false, indice: ind, solution: `<p>${ind}</p>` })] };
+  return { theme: 'Figure de diffraction', parties: [fq.choix(q, opts, b, { indice: ind, solution: `<p>${ind}</p>` })] };
 }
 
 DI.serie({

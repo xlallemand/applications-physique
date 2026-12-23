@@ -53,7 +53,7 @@ function etape1(c_) {
     </div>
     ${exemple('<p>Le film de savon est fait de molécules à tête hydrophile et à queue hydrophobe, qui emprisonnent une fine couche d\'eau. En s\'écoulant, il s\'amincit en haut : les couleurs défilent, jusqu\'à une zone noire quand l\'épaisseur devient très petite.</p>')}`);
   c_.aToi(carte, [
-    { titre: 'Pourquoi des couleurs ?', parties: [{ type: 'choix', q: 'Les couleurs d\'une bulle de savon viennent :', colonne: true, melanger: false,
+    { titre: 'Pourquoi des couleurs ?', parties: [{ type: 'choix', q: 'Les couleurs d\'une bulle de savon viennent :', colonne: true,
         options: [o('int', 'des interférences entre les rayons réfléchis sur les deux faces du film'), o('pig', 'de pigments colorés dans le savon'), o('diff', 'de la diffraction par une fente')], bonne: 'int',
         indices: { pig: 'Le savon est incolore : la couleur vient de la superposition de deux ondes.', diff: 'Il n\'y a pas de fente : deux rayons réfléchis se superposent.' },
         solution: '<p>Ce sont des couleurs interférentielles : interférences entre les deux rayons réfléchis, qui dépendent de l\'épaisseur du film et de λ.</p>' }] },
@@ -71,11 +71,11 @@ function etape2(c_) {
       <div class="cle"><p><b class="cle-titre">Mesures de très petites distances.</b> Un déplacement d'une demi-longueur d'onde fait passer d'une frange brillante à une frange sombre${' '}: on mesure des distances de l'ordre du nanomètre (interféromètres).</p></div>
     </div>`);
   c_.aToi(carte, [
-    { titre: 'Antireflet', parties: [{ type: 'choix', q: 'Pour supprimer la réflexion, les deux rayons réfléchis doivent donner des interférences :', melanger: false,
+    { titre: 'Antireflet', parties: [{ type: 'choix', q: 'Pour supprimer la réflexion, les deux rayons réfléchis doivent donner des interférences :',
         options: [o('d', 'destructives'), o('c', 'constructives')], bonne: 'd',
         indices: { c: 'Constructives : la réflexion serait renforcée.' },
         solution: '<p>Destructives : les deux rayons réfléchis s\'annulent.</p>' }] },
-    { titre: 'Casque antibruit', parties: [{ type: 'choix', q: 'Le casque émet une onde qui, au niveau de l\'oreille, est par rapport au bruit :', colonne: true, melanger: false,
+    { titre: 'Casque antibruit', parties: [{ type: 'choix', q: 'Le casque émet une onde qui, au niveau de l\'oreille, est par rapport au bruit :', colonne: true,
         options: [o('opp', 'en opposition de phase'), o('phase', 'en phase')], bonne: 'opp',
         indices: { phase: 'En phase, le bruit serait renforcé.' },
         solution: '<p>En opposition de phase : interférences destructives, le bruit est atténué.</p>' }] },

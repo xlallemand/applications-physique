@@ -62,7 +62,7 @@ function etape1(c_) {
     { titre: 'Diffraction marquée ?', parties: [versCours({ type: 'grille', q: 'Pour chaque situation, la diffraction est-elle marquée ?', lignes,
         options: [o('oui', 'marquée'), o('non', 'négligeable')],
         solution: '<p>On compare a et λ : la diffraction est marquée quand a n\'est pas très grand devant λ (rapport a / λ de l\'ordre de 1 à 100), négligeable quand a / λ est immense.</p>' })] },
-    { titre: 'Plus petite ouverture', parties: [{ type: 'choix', q: 'On réduit la largeur d\'une fente éclairée par un laser. La diffraction :', melanger: false,
+    { titre: 'Plus petite ouverture', parties: [{ type: 'choix', q: 'On réduit la largeur d\'une fente éclairée par un laser. La diffraction :',
         options: [o('plus', 'augmente'), o('moins', 'diminue'), o('pareil', 'ne change pas')], bonne: 'plus',
         indices: { moins: 'Plus l\'ouverture est petite, plus la diffraction est marquée.', pareil: 'La diffraction dépend de la taille de l\'ouverture comparée à λ.' },
         solution: '<p>La diffraction est d\'autant plus marquée que l\'ouverture est petite.</p>' }] },
@@ -85,11 +85,11 @@ function etape2(c_) {
     ${exemple('<p>Un cheveu tendu verticalement devant un laser donne sur l\'écran une ligne horizontale de taches, comme une fente verticale de même largeur.</p>')}`);
   const [objet, bonne] = hasard([['une fente horizontale', 'vert'], ['un fil vertical', 'horiz'], ['une fente verticale', 'horiz'], ['un fil horizontal', 'vert']]);
   c_.aToi(carte, [
-    { titre: 'Orientation', parties: [{ type: 'choix', q: `Un laser éclaire ${objet}. Les taches sur l'écran sont alignées :`, melanger: false,
+    { titre: 'Orientation', parties: [{ type: 'choix', q: `Un laser éclaire ${objet}. Les taches sur l'écran sont alignées :`,
         options: [o('horiz', 'horizontalement'), o('vert', 'verticalement'), o('anneaux', 'en anneaux')], bonne,
         indices: { anneaux: 'Les anneaux viennent d\'une ouverture circulaire.', horiz: 'La figure s\'étale perpendiculairement à l\'objet.', vert: 'La figure s\'étale perpendiculairement à l\'objet.' },
         solution: '<p>La figure de diffraction s\'étale perpendiculairement à la fente ou au fil.</p>' }] },
-    { titre: 'Quel objet ?', parties: [{ type: 'choix', q: 'Sur l\'écran : une tache ronde entourée d\'anneaux. L\'objet diffractant est :', colonne: true, melanger: false,
+    { titre: 'Quel objet ?', parties: [{ type: 'choix', q: 'Sur l\'écran : une tache ronde entourée d\'anneaux. L\'objet diffractant est :', colonne: true,
         options: [o('trou', 'une ouverture circulaire'), o('fil', 'un fil'), o('fente', 'une fente')], bonne: 'trou',
         indices: { fil: 'Un fil donne des taches alignées.', fente: 'Une fente donne des taches alignées.' },
         solution: '<p>Une ouverture circulaire donne une tache centrale ronde entourée d\'anneaux.</p>' }] },

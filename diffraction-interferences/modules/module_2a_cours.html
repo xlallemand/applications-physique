@@ -67,7 +67,7 @@ function etape1(c_) {
         options: [o('oui', 'sources synchrones'), o('non', 'sources non synchrones')], bonne,
         indices: { oui: 'Deux sources de lumière distinctes ne sont pas synchrones : il faut qu\'elles viennent du même laser.', non: 'Elles émettent à la même fréquence, en même temps : elles viennent d\'une même source.' },
         solution: '<p>Synchrones : même générateur, ou même laser.</p>' }] },
-    { titre: 'Définition', parties: [{ type: 'choix', q: 'Deux sources synchrones émettent des ondes :', colonne: true, melanger: false,
+    { titre: 'Définition', parties: [{ type: 'choix', q: 'Deux sources synchrones émettent des ondes :', colonne: true,
         options: [o('ok', 'de même fréquence, en même temps'), o('amp', 'de même amplitude'), o('dir', 'dans la même direction')], bonne: 'ok',
         indices: { amp: 'L\'amplitude peut être différente : c\'est la fréquence et le moment d\'émission qui comptent.', dir: 'La direction n\'intervient pas dans la définition.' },
         solution: '<p>Synchrones : même fréquence et émission en même temps.</p>' }] },
