@@ -52,7 +52,7 @@ function diagT(v, r, l) {
 // question « calcule t » : r = N/N₀ (ou A/A₀), λ avec son unité
 function calculT(enonce, rTxt, r, l, lTxt, unite, titre) {
   const t = Math.log(r) / -l;
-  return { titre, enonce, parties: [{ type: 'nombre', q: `Calcule t (3 chiffres significatifs).`, label: 't =', valeur: t, unite, rel: .01, signe: false,
+  return { titre, enonce, parties: [{ type: 'nombre', q: `Calcule t (3 chiffres significatifs).`, label: 't =', valeur: t, unite, affiche: fmt(+t.toPrecision(3)), rel: .01, signe: false,
     diag: v => diagT(v, r, l),
     solution: `t = ${fr(`ln(${rTxt})`, `${M}${lTxt}`)} = ${fr(fmt(+Math.log(r).toPrecision(4)), `${M}${lTxt}`)} ≈ ${fmt(+t.toPrecision(3))} ${unite}` }] };
 }
