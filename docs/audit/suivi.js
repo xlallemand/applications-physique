@@ -507,7 +507,9 @@ window.SUIVI = {
    "dossier": "atome-ions",
    "titre": "Atome et ions",
    "groupe": "Autres applications",
-   "etape": "a-auditer"
+   "etape": "choix",
+   "prefixe": "AI",
+   "note": "7 propositions"
   },
   {
    "dossier": "avancement-reaction",
