@@ -22,7 +22,7 @@
      NUC.analyse(g, d), NUC.partieClasse   fission, fusion ou radioactivité α, β⁻, β⁺ (méthode du professeur :
                                            le plus grand nombre de nucléons, à gauche ou à droite ; un seul réactif)
      NUC.partieReaction(def, opts)         outil : équation à trous (A, Z, nombre x de neutrons, élément d'après Z
-                                           ou particule), puis repérer le plus grand A et classer la réaction
+                                           ou particule), puis compter les noyaux à gauche, repérer le plus grand A et classer la réaction
      NUC.masse('3,902170e-25')             masse écrite comme dans l'énoncé (valeur, texte, dernier chiffre)
      NUC.partieDefaut(def, opts)           outil : tableau du défaut de masse (réactifs | produits, coefficient ×
                                            masse, neutrons simplifiés, somme de chaque colonne, Δm)
@@ -623,8 +623,7 @@
      1. repérer le plus grand nombre de nucléons A ;
      2. à gauche : fission (un gros noyau donne des noyaux plus petits) ;
      3. à droite : fusion (des petits noyaux en donnent un plus gros) ;
-     4. le même à gauche et à droite : radioactivité.
-     Un seul réactif : radioactivité (une fission demande le neutron en plus du noyau).
+     Un seul noyau à gauche : radioactivité (α, β⁻ ou β⁺ selon la particule émise). Sinon, plus grand A à gauche : fission ; à droite : fusion.
      ============================================================ */
   const lesNoyaux = l => l.filter(x => x !== 'γ');
   function analyse(g, d) {
@@ -661,12 +660,10 @@
   }
   // justification rédigée
   function explication(a) {
-    if (a.type === 'fission') return `Le plus grand nombre de nucléons, ${a.max}, est à gauche : un gros noyau donne des noyaux plus petits. C'est une <b>fission</b>.`;
-    if (a.type === 'fusion') return `Le plus grand nombre de nucléons, ${a.max}, est à droite : des petits noyaux en donnent un plus gros. C'est une <b>fusion</b>.`;
-    const debut = a.maxG > a.maxD ? `Le plus grand nombre de nucléons, ${a.max}, est à gauche, mais il n'y a qu'un seul réactif : ce n'est pas une fission.`
-      : `Le plus grand nombre de nucléons, ${a.max}, est le même à gauche et à droite.`;
+    if (a.type === 'fission') return `${a.reactifs === 2 ? 'Deux' : a.reactifs} noyaux ou particules à gauche : ce n'est pas une radioactivité. Le plus grand nombre de nucléons, ${a.max}, est à gauche : un gros noyau donne des noyaux plus petits. C'est une <b>fission</b>.`;
+    if (a.type === 'fusion') return `${a.reactifs === 2 ? 'Deux' : a.reactifs} noyaux à gauche : ce n'est pas une radioactivité. Le plus grand nombre de nucléons, ${a.max}, est à droite : des petits noyaux en donnent un plus gros. C'est une <b>fusion</b>.`;
     const p = PARTICULES[a.type];
-    return `${debut} Un noyau seul se désintègre en émettant un ${p.nom} ${lisible(noyau(p.A, p.Z, p.s))} : c'est une <b>${NOM_TYPE[a.type]}</b>.`;
+    return `Un seul noyau à gauche : c'est une radioactivité. Il se désintègre en émettant un ${p.nom} ${lisible(noyau(p.A, p.Z, p.s))} : c'est une <b>${NOM_TYPE[a.type]}</b>.`;
   }
   // partie « Quelle est la nature de cette transformation ? »
   const partieClasse = (g, d, opts) => {
@@ -719,9 +716,10 @@
     const etapes = [];
     if (cases.length) etapes.push('nombres');
     if (symbole) etapes.push('symbole');
-    if (def.reperer) etapes.push('reperer');
+    // méthode : 1. un seul noyau à gauche ? (radioactivité) ; 2. sinon, où est le plus grand A ?
+    if (def.reperer) { etapes.push('compter'); if (a.reactifs > 1) etapes.push('reperer'); }
     if (def.classer) etapes.push('classer');
-    let phase = null, bVal = null, grille = null, consigneRep = null, ctxClasse = null;
+    let phase = null, bVal = null, grille = null, consigneRep = null, ctxClasse = null, ctxCompte = null;
     const faites = new Set();
     function suivante() {
       // première étape : pas de défilement (l'outil vient d'être affiché, par exemple par « Afficher tout le cours »)
@@ -729,6 +727,7 @@
       if (phase) faites.add(phase);
       phase = etapes.find(e => !faites.has(e)) || 'fin';
       if (phase === 'symbole') choisir();
+      else if (phase === 'compter') compter();
       else if (phase === 'reperer') reperer();
       else if (phase === 'classer') classer();
       else if (phase === 'fin') { api.reussi(); return; }
@@ -828,6 +827,26 @@
       if (grille) grille.querySelectorAll('button').forEach(b => { b.disabled = true; });
     }
 
+    /* 2 bis. combien de noyaux à gauche ? un seul : radioactivité */
+    function compter() {
+      const z = el('div', 'nuc-classe'), seul = a.reactifs === 1;
+      z.innerHTML = '<p class="nuc-choixs-t">Combien de noyaux (ou particules) à gauche de la flèche ?</p><div></div><p class="nuc-explic" hidden></p>';
+      suite.appendChild(z);
+      const expl = z.querySelector('.nuc-explic');
+      const conclure = () => {
+        expl.innerHTML = seul ? '<b>Un seul noyau</b> à gauche : c\'est une radioactivité. La particule émise dit laquelle.' : `<b>${a.reactifs === 2 ? 'Deux' : a.reactifs}</b> à gauche : ce n'est pas une radioactivité. Il reste à comparer les nombres de nucléons.`;
+        expl.hidden = false;
+      };
+      ctxCompte = PARTIES.choix(z.querySelector('div'), { options: [o('un', 'Un seul'), o('plus', 'Deux ou plus')], bonne: seul ? 'un' : 'plus', melanger: false,
+        indices: { un: 'Compte aussi le neutron et les nombres écrits devant les symboles : à gauche de la flèche, il y en a plusieurs.', plus: 'Regarde à gauche de la flèche : un seul noyau se transforme, sans être percuté.' } }, {
+        fini: () => api.fini() || phase !== 'compter',
+        erreur: h => api.erreur(h),
+        effacer: () => api.effacer(),
+        reussi: () => { conclure(); suivante(); },
+      });
+      ctxCompte.conclure = conclure;
+    }
+
     /* 3. entourer le plus grand nombre de nucléons : chaque A devient un bouton */
     function reperer() {
       ligne.innerHTML = `<span class="nuc-eq">${['g', 'd'].map(c => cotes[c].map(x => (x === 'γ' ? ecrire(x)
@@ -846,7 +865,7 @@
     }
     function entourer() {
       ligne.querySelectorAll('.nuc-a-b').forEach(b => { b.disabled = true; b.classList.remove('faux'); if (+b.dataset.a === a.max) b.classList.add('entoure'); });
-      if (consigneRep) consigneRep.innerHTML = `Le plus grand nombre de nucléons, <b>${a.max}</b>, est ${a.maxG > a.maxD ? '<b>à gauche</b>' : a.maxD > a.maxG ? '<b>à droite</b>' : '<b>le même à gauche et à droite</b>'}${a.reactifs === 1 ? ', avec <b>un seul réactif</b>' : ''}.`;
+      if (consigneRep) consigneRep.innerHTML = `Le plus grand nombre de nucléons, <b>${a.max}</b>, est <b>${a.maxG > a.maxD ? 'à gauche' : 'à droite'}</b>.`;
     }
 
     /* 4. fission, fusion ou radioactivité */
@@ -877,7 +896,11 @@
           if (b) b.classList.add('juste');
           remplir();
         }
-        if (def.reperer) { if (!consigneRep) reperer(); entourer(); }
+        if (def.reperer) {
+          if (!ctxCompte) compter();
+          ctxCompte.montrer(); ctxCompte.conclure();
+          if (a.reactifs > 1) { if (!consigneRep) reperer(); entourer(); }
+        }
         if (def.classer) { if (!ctxClasse) classer(); ctxClasse.montrer(); ctxClasse.expl(); }
         phase = 'fin';
       },

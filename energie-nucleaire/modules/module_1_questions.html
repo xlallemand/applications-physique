@@ -78,7 +78,7 @@ const eqHTML = (g, d) => `<p class="ph-calc">${L(equation(g, d))}</p>`;
 function qClasser(f) {
   const [g, d] = famille(f);
   return { theme: 'Fission, fusion ou radioactivité', consigne: 'Classe cette réaction nucléaire avec la méthode du cours.',
-    parties: [partieReaction({ g, d, reperer: true, classer: true }, { q: 'Repère le plus grand nombre de nucléons, puis choisis.', solution: `<p>${explication(analyse(g, d))}</p>` })] };
+    parties: [partieReaction({ g, d, reperer: true, classer: true }, { q: 'Compte les noyaux à gauche, puis classe la réaction.', solution: `<p>${explication(analyse(g, d))}</p>` })] };
 }
 // nombre x de neutrons d'une fission (et parfois Z d'un fragment), puis classer
 function qX() {

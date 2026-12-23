@@ -100,7 +100,7 @@ function etape2(c) {
 function etape3(c) {
   const carte = c.carte('3. Compléter, puis classer');
   c.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p><b class="cle-titre">Une fois l'équation complète</b>, on la classe avec la méthode du cours 1 : plus grand nombre de nucléons à gauche (fission), à droite (fusion) ou le même des deux côtés (radioactivité) ; un seul réactif : radioactivité α, β<sup>−</sup> ou β<sup>+</sup> selon la particule émise.</p></div>
+      <div class="cle"><p><b class="cle-titre">Une fois l'équation complète</b>, on la classe avec la méthode du cours 1 : <b>un seul noyau à gauche</b>, radioactivité α, β<sup>−</sup> ou β<sup>+</sup> selon la particule émise ; <b>sinon</b>, plus grand nombre de nucléons à gauche (fission) ou à droite (fusion).</p></div>
     </div>
     ${exemple(`<p class="crs-calc">${L(equation([esp(235, 92)], [helium(), esp('A', 'Z', 'Th')]))}</p>
       <p class="crs-calc">A : 235 = 4 + A, donc A = <span class="c">231</span> ; Z : 92 = 2 + Z, donc Z = <span class="c">90</span></p>

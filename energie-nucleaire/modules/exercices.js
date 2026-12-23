@@ -72,7 +72,7 @@
         return partieReaction(def, { q, correction: `${redaction(def.g, def.d)}<p>${explication(analyse(def.g, def.d))}${plus || ''}</p>` });
       };
       return [
-        r('a', 'a) Trouve Z et x par conservation (Valider), repère le plus grand nombre de nucléons, puis classe la réaction.'),
+        r('a', 'a) Trouve Z et x par conservation (Valider), compte les noyaux à gauche, puis classe la réaction.'),
         r('b', 'b) Trouve A et Z, puis classe la réaction.'),
         r('c', 'c) Trouve Z, l\'élément X et x, puis classe la réaction.', ' Ce n\'est pas une radioactivité α : il y a deux noyaux à gauche.'),
         r('d', 'd) Trouve A et Z, puis classe la réaction.'),
@@ -115,7 +115,7 @@
         <li>5. Calculer la masse de pétrole libérant, par combustion, la même énergie.</li></ul>
       ${donnees(['m(¹₁H) = 1,6726 × 10<sup>−27</sup> kg', 'm(²₁H) = 3,3434 × 10<sup>−27</sup> kg', 'm(³₂He) = 5,0064 × 10<sup>−27</sup> kg', 'c = 3,00 × 10<sup>8</sup> m·s<sup>−1</sup>', '1 eV = 1,602177 × 10<sup>−19</sup> J', 'pouvoir calorifique du pétrole : 42 MJ·kg<sup>−1</sup> (c\'est l\'énergie libérable par la combustion d\'un kilogramme de pétrole)'])}`,
     parties: () => [
-      partieReaction({ g: R3.g.map(l => l.x), d: R3.d.map(l => l.x), reperer: true, classer: true }, { q: '1. Repère le plus grand nombre de nucléons, puis donne le type de réaction.',
+      partieReaction({ g: R3.g.map(l => l.x), d: R3.d.map(l => l.x), reperer: true, classer: true }, { q: '1. Compte les noyaux à gauche, repère le plus grand nombre de nucléons, puis donne le type de réaction.',
         correction: `<p>C'est une ${c('fusion')} car le noyau le plus lourd est à droite (³₂He, 3 nucléons) : deux noyaux fusionnent en un plus gros.</p>` }),
       partieDefaut(R3, { q: '2. La perte de masse : coefficients (Valider), puis Δm.',
         correction: `${calc('Δm = m(³₂He) − m(¹₁H) − m(²₁H)')}${calc(`Δm = 5,0064 × 10<sup>−27</sup> − 1,6726 × 10<sup>−27</sup> − 3,3434 × 10<sup>−27</sup> = ${c('−9,6 × 10<sup>−30</sup> kg')}`)}` }),

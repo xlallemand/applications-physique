@@ -30,10 +30,8 @@
 
   <section class="er-card">
     <h3 class="cours-titre">Reconnaître la réaction d'après son équation</h3>
-    <div class="cle"><ol class="nuc-methode"><li>Repérer le <b>plus grand nombre de nucléons A</b>.</li>
-      <li><b>À gauche</b> : <b>fission</b> (un gros noyau donne des noyaux plus petits).</li>
-      <li><b>À droite</b> : <b>fusion</b> (des petits noyaux en donnent un plus gros).</li>
-      <li><b>Le même à gauche et à droite</b> : <b>radioactivité</b>.</li></ol></div>
+    <div class="cle"><ol class="nuc-methode"><li><b>Un seul noyau à gauche</b> : <b>radioactivité</b>. La particule émise dit laquelle : α (noyau d'hélium), β<sup>−</sup> (électron), β<sup>+</sup> (positron).</li>
+      <li><b>Sinon</b>, repérer le <b>plus grand nombre de nucléons A</b> :<br><b>à gauche</b>, <b>fission</b> (un gros noyau donne des noyaux plus petits) ;<br><b>à droite</b>, <b>fusion</b> (des petits noyaux en donnent un plus gros).</li></ol></div>
     <p class="nuc-lisible" id="remarque" style="margin-top:10px"></p>
   </section>
 
@@ -58,7 +56,7 @@ const n = neutron();
 document.getElementById('figs').innerHTML = `<div>${figFission()}</div><div>${figFusion()}</div>`;
 document.getElementById('exFission').innerHTML = equation([n, esp(235, 92)], [esp(94, 38), esp(140, 54), neutron(2)]);
 document.getElementById('exFusion').innerHTML = equation([esp(2, 1), esp(3, 1)], [helium(), n]);
-document.getElementById('remarque').innerHTML = `Un seul réactif : jamais une fission. ${equation([esp(235, 92)], [esp(231, 90), helium()])} est une radioactivité α ; ${equation([esp(14, 6)], [esp(0, -1, 'e'), esp(14, 7)])} une radioactivité β<sup>−</sup>.`;
+document.getElementById('remarque').innerHTML = `Un seul noyau à gauche : jamais une fission. ${equation([esp(235, 92)], [esp(231, 90), helium()])} est une radioactivité α ; ${equation([esp(14, 6)], [esp(0, -1, 'e'), esp(14, 7)])} une radioactivité β<sup>−</sup>.`;
 document.getElementById('neutron').innerHTML = noyau(1, 0, 'n');
 document.getElementById('exemple').innerHTML = equation([esp(235, 92), n], [esp(85, 35), esp(148, 'Z', 'X'), esp(1, 0, 'n', 'x')]);
 NUC.menu('fiche_1');

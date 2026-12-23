@@ -97,16 +97,16 @@ function etape3(c) {
   const carte = c.carte('3. Fission, fusion ou radioactivité ?');
   const R = a => `<span class="nuc-rond">${a}</span>`;
   c.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p><b class="cle-titre">Méthode.</b> Pour reconnaître la réaction d'après son équation :</p>
-        <ol class="nuc-methode"><li>repérer le <b>nombre de nucléons A le plus grand</b> ;</li>
-          <li>s'il est <b>à gauche</b> : c'est une <b>fission</b> (un gros noyau donne des noyaux plus petits) ;</li>
-          <li>s'il est <b>à droite</b> : c'est une <b>fusion</b> (des petits noyaux en donnent un plus gros) ;</li>
-          <li>si c'est <b>le même à gauche et à droite</b> : c'est une <b>radioactivité</b>.</li></ol></div>
-      <div class="callout-danger" style="margin-top:12px"><p><b class="cle-titre">Attention.</b> ${L(equation([U235], [esp(231, 90), helium()]))} est une <b>radioactivité α</b> : un seul réactif. Pour une fission, il faut deux réactifs (le neutron qui percute le noyau).</p></div>
+      <div class="cle"><p><b class="cle-titre">Méthode.</b> Pour reconnaître la réaction d'après son équation, deux questions dans l'ordre :</p>
+        <ol class="nuc-methode"><li><b>Un seul noyau à gauche ?</b> C'est une <b>radioactivité</b>. La particule émise dit laquelle : noyau d'hélium, <b>α</b> (alpha) ; électron, <b>β<sup>−</sup></b> (bêta moins) ; positron, <b>β<sup>+</sup></b> (bêta plus).</li>
+          <li><b>Sinon</b>, repérer le <b>nombre de nucléons A le plus grand</b> :<br>
+            <b>à gauche</b>, c'est une <b>fission</b> (un gros noyau donne des noyaux plus petits) ;<br>
+            <b>à droite</b>, c'est une <b>fusion</b> (des petits noyaux en donnent un plus gros).</li></ol></div>
+      <div class="callout-danger" style="margin-top:12px"><p><b class="cle-titre">Attention.</b> ${L(equation([U235], [esp(231, 90), helium()]))} est une <b>radioactivité α</b> (alpha), pas une fission : il n'y a qu'un noyau à gauche. Pour une fission, il faut aussi le <b>neutron</b> qui percute le noyau.</p></div>
     </div>
-    ${exemple(`<p class="crs-calc">${L(equation([U235, n], [esp(85, 35), esp(148, 57), neutron(3)]).replace('<span>235</span>', `<span>${R(235)}</span>`))}</p><p>235, le plus grand, est à gauche : <b>fission</b>.</p>
-      <p class="crs-calc">${L(equation([esp(3, 2), esp(3, 2)], [helium(), esp(1, 1, 'H', 2)]).replace('<span>4</span>', `<span>${R(4)}</span>`))}</p><p>4, le plus grand, est à droite : <b>fusion</b>.</p>
-      <p class="crs-calc">${L(equation([esp(14, 6)], [electron(), esp(14, 7)]).replace(/<span>14<\/span>/g, `<span>${R(14)}</span>`))}</p><p>14 à gauche et 14 à droite : <b>radioactivité</b>. Un électron est émis : β<sup>−</sup>.</p>`, 'Exemples du cours')}`);
+    ${exemple(`<p class="crs-calc">${L(equation([U235, n], [esp(85, 35), esp(148, 57), neutron(3)]).replace('<span>235</span>', `<span>${R(235)}</span>`))}</p><p>Un noyau et un neutron à gauche ; 235, le plus grand, est à gauche : <b>fission</b>.</p>
+      <p class="crs-calc">${L(equation([esp(3, 2), esp(3, 2)], [helium(), esp(1, 1, 'H', 2)]).replace('<span>4</span>', `<span>${R(4)}</span>`))}</p><p>Deux noyaux à gauche ; 4, le plus grand, est à droite : <b>fusion</b>.</p>
+      <p class="crs-calc">${L(equation([esp(14, 6)], [electron(), esp(14, 7)]))}</p><p>Un seul noyau à gauche : <b>radioactivité</b>. Un électron est émis : β<sup>−</sup> (bêta moins).</p>`, 'Exemples du cours')}`);
   const classe = (g, d, titre) => ({ titre, parties: [partieReaction({ g, d, reperer: true, classer: true }, { q: 'Classe cette réaction avec la méthode.' })] });
   c.aToi(carte, [
     classe([esp(2, 1), esp(1, 1)], [esp(3, 2)], 'Exemples du cours à classer'),
@@ -122,7 +122,7 @@ function aRetenir(c) {
   const carte = c.carte('À retenir');
   c.ajouter(carte, `<div class="cle"><p><b class="cle-titre">Fission.</b> Un noyau lourd, percuté par un neutron, se scinde en deux noyaux plus légers.</p></div>
     <div class="cle"><p><b class="cle-titre">Fusion.</b> Deux noyaux légers s'associent pour former un noyau plus lourd.</p></div>
-    <div class="cle"><p><b class="cle-titre">Reconnaître la réaction.</b> Plus grand nombre de nucléons à gauche : fission ; à droite : fusion ; le même des deux côtés : radioactivité. Un seul réactif : jamais une fission.</p></div>
+    <div class="cle"><p><b class="cle-titre">Reconnaître la réaction.</b> 1. Un seul noyau à gauche : radioactivité (α, β<sup>−</sup> ou β<sup>+</sup> selon la particule émise). 2. Sinon, plus grand nombre de nucléons à gauche : fission ; à droite : fusion.</p></div>
     <div class="er-actions">
       <a class="btn-primary" style="text-decoration:none" href="module_1b_cours.html">Cours : compléter une équation →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#reconnaitre">Fiche récapitulative</a>
