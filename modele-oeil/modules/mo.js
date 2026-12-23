@@ -24,7 +24,7 @@
     { n: 1, titre: 'Le modèle de l\'œil réduit', desc: 'Relier les parties de l\'œil (pupille et iris, cristallin, rétine) au diaphragme, à la lentille convergente et à l\'écran',
       parties: [{ nom: 'Le modèle de l\'œil réduit', entrainement: 'module_1_manip', noms: { entrainement: 'Manipulation : le modèle de l\'œil réduit' } }] },
     { n: 2, titre: 'Voir net : accommoder, corriger', desc: 'Accommodation, œil myope, hypermétrope, presbytie et correction par des lunettes',
-      parties: [{ nom: 'Voir net : accommoder, corriger', simulation: 'module_2_simulation', noms: { simulation: 'Simulateur : accommodation et correction de la vision' } }] },
+      parties: [{ nom: 'Voir net : accommoder, corriger', simulation: 'module_2_simulation', noms: { simulation: 'Simulateur : accommoder, corriger' } }] },
   ];
 
   /* ---------- Migration de la progression enregistrée dans lentilles/ (pages déplacées) ---------- */
