@@ -47,27 +47,31 @@ const o = (id, label) => ({ id, label });
 // tableau du cours, avec les flèches des quantités initiales (énoncé → ligne « initial »)
 function tableauCours() {
   return `<div class="rc-tav-zone" id="tav">
-    <p class="rc-tav-enonce">On fait réagir <span class="rc-entoure" data-f="a">1 mol</span> de dihydrogène avec <span class="rc-entoure" data-f="b">2 mol</span> de dioxygène. Le produit obtenu est de l'eau.</p>
+    <p>On fait réagir du dihydrogène avec du dioxygène. Le produit obtenu est de l'eau. Quantités de l'énoncé :</p>
+    <p class="rc-tav-enonce"><span class="rc-entoure" data-f="a">1 mol</span> de H<sub>2</sub> et <span class="rc-entoure" data-f="b">2 mol</span> de O<sub>2</sub></p>
     <div class="crs-defile"><table class="crs-tab rc-tav">
-      <thead><tr><th>État</th><th>Avancement</th><th><span data-c="2">2</span> H<sub>2</sub></th><th>+ O<sub>2</sub></th><th>→ 2 H<sub>2</sub>O</th></tr></thead>
+      <thead><tr><th>État</th><th><span class="long">Avancement</span><span class="court">Av.</span></th><th><span data-c="2">2</span> H<sub>2</sub></th><th>+ O<sub>2</sub></th><th>→ 2 H<sub>2</sub>O</th></tr></thead>
       <tbody><tr><td>initial</td><td>0</td><td data-t="a">1</td><td data-t="b">2</td><td>0</td></tr>
-        <tr><td>intermédiaire</td><td>x</td><td>1 − 2x</td><td>2 − x</td><td>0 + 2x</td></tr>
+        <tr><td><span class="long">intermédiaire</span><span class="court">interm.</span></td><td>x</td><td>1 − 2x</td><td>2 − x</td><td>0 + 2x</td></tr>
         <tr><td>final</td><td>x<sub>max</sub></td><td>1 − 2x<sub>max</sub></td><td>2 − x<sub>max</sub></td><td>2x<sub>max</sub></td></tr>
         <tr><td></td><td colspan="4" class="rc-tav-unite">en mol</td></tr></tbody>
     </table></div><svg class="rc-tav-fl" aria-hidden="true"></svg></div>`;
 }
-// flèches courbes des quantités entourées vers leurs cases (pointe alignée sur la fin du trait)
+// flèches courbes des quantités entourées vers leurs cases (pointe alignée sur la fin du trait) ;
+// les quantités sont sur la dernière ligne de l'énoncé : les flèches passent dessous, jamais sur le texte
 function fleches() {
   const z = document.getElementById('tav');
   if (!z) return;
   const svg = z.querySelector('.rc-tav-fl'), R = z.getBoundingClientRect();
   svg.setAttribute('viewBox', `0 0 ${R.width} ${R.height}`);
   svg.setAttribute('width', R.width); svg.setAttribute('height', R.height);
+  const cadre = z.querySelector('.crs-defile').getBoundingClientRect();
   let h = '';
   ['a', 'b'].forEach(k => {
     const s = z.querySelector(`[data-f="${k}"]`).getBoundingClientRect(), c = z.querySelector(`[data-t="${k}"]`).getBoundingClientRect();
-    const p0 = { x: s.left + s.width / 2 - R.left, y: s.bottom - R.top + 2 }, p2 = { x: c.left + c.width / 2 - R.left - 8, y: c.top - R.top + 8 };
-    const p1 = { x: (p0.x + p2.x) / 2 + 30, y: p0.y + (p2.y - p0.y) * .3 };
+    if (c.left + c.width / 2 > cadre.right || c.left + c.width / 2 < cadre.left) return;      // case hors du cadre (tableau défilé)
+    const p0 = { x: s.left + s.width / 2 - R.left, y: s.bottom - R.top + 2 }, p2 = { x: c.left - R.left + 10, y: c.top - R.top + 10 };
+    const p1 = { x: p2.x, y: p0.y + (p2.y - p0.y) * .3 };      // arrivée verticale, à gauche du nombre et de la formule
     const f = RC.flecheCourbe([p0, p1, p2], { L: 9, w: 4.5 });
     h += `<path d="${f.trait}" class="rc-tav-trait"/><path d="${f.pointe}" class="rc-tav-pointe"/>`;
   });
@@ -90,7 +94,7 @@ function etape1(c) {
       ${demo(['> si c\'est H₂ :', '1 − 2x<sub>max</sub> = 0 ⟺ x<sub>max</sub> = ' + fr('1', '2') + ' = 0,5 mol', '> si c\'est O₂ :', '2 − x<sub>max</sub> = 0 ⟺ x<sub>max</sub> = 2 mol', '> x<sub>max</sub> est la plus petite valeur :', 'x<sub>max</sub> = <span class="c">0,5 mol</span> ; le réactif limitant est H<sub>2</sub>',
         '> état final :', 'n<sub>H₂</sub> = 1 − 2 × 0,5 = 0 mol', 'n<sub>O₂</sub> = 2 − 0,5 = 1,5 mol', 'n<sub>H₂O</sub> = 2 × 0,5 = 1 mol'])}
       <p>Mélange stœchiométrique : pour 2 H<sup>+</sup> + Mg → H<sub>2</sub> + Mg<sup>2+</sup>, 2 mol de Mg demandent n<sub>H⁺</sub> = 2 × 2 = 4 mol de H<sup>+</sup> (${fr('n<sub>H⁺</sub>', '2')} = ${fr('n<sub>Mg</sub>', '1')}).</p>`, 'Exemple du cours')}`);
-  setTimeout(fleches, 0); setTimeout(fleches, 300);
+  setTimeout(() => { fleches(); document.querySelector('#tav .crs-defile').addEventListener('scroll', fleches); }, 0); setTimeout(fleches, 300);
   c.aToi(carte, [
     { titre: 'Un tableau complet', enonce: '<p class="er-consigne">Combustion du méthane : CH<sub>4</sub> + 2 O<sub>2</sub> → CO<sub>2</sub> + 2 H<sub>2</sub>O, avec 1,0 mol de méthane et 3,0 mol de dioxygène.</p>',
       parties: [AV.partieExercice({ r: ['CH4', 'O2'], p: ['CO2', 'H2O'], c: [1, 2, 1, 2], n0: [1.0, 3.0, 0, 0], unite: 'mol', mode: 'decimal', etapes: ['initial', 'cours', 'hyp', 'concl', 'final'] }, 'Complète le tableau étape par étape.')] },

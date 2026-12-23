@@ -154,6 +154,10 @@ sub, sup { font-size: .7em; line-height: 0; }
 .cours-exemple .rc-trois > div { background: var(--paper); }
 .rc-trois h4 { margin: 0 0 6px; font-size: .82rem; text-transform: uppercase; letter-spacing: .04em; color: var(--accent-ink); }
 @media (max-width: 760px) { .rc-trois { grid-template-columns: 1fr; } }
+/* deux méthodes côte à côte, une par ligne sur téléphone ; une égalité ne se coupe pas */
+.rc-trois.rc-deux { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rc-trois.rc-deux .rc-formule { white-space: nowrap; overflow-x: auto; overflow-y: hidden; }
+@media (max-width: 640px) { .rc-trois.rc-deux { grid-template-columns: 1fr; } }
 .rc-video { font-size: .9rem; color: var(--ink-2); margin: 8px 0 !important; }
 .rc-mnemo { background: var(--cle-bg); border-radius: 14px; padding: 10px 14px; margin: 10px 0; }
 .rc-mnemo p { margin: 0; }
@@ -259,11 +263,19 @@ sub, sup { font-size: .7em; line-height: 0; }
 
 /* ---------- Tableau d'avancement du cours (flèches de l'énoncé vers la ligne « initial ») ---------- */
 .rc-tav-zone { position: relative; }
-.rc-tav-enonce { margin-bottom: 30px !important; line-height: 1.8; }
+.rc-tav-enonce { margin-bottom: 30px !important; line-height: 1.8; text-align: center; }
 .rc-tav-fl { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
 .rc-tav-trait { fill: none; stroke: var(--accent); stroke-width: 1.8; }
 .rc-tav-pointe { fill: var(--accent); }
 .rc-tav td, .rc-tav th { min-width: 70px; }
+.rc-tav .court { display: none; }
+/* téléphone : tableau resserré, toutes les espèces dans le cadre */
+@media (max-width: 560px) {
+  .crs-tab.rc-tav { font-size: .82rem; }
+  .crs-tab.rc-tav td, .crs-tab.rc-tav th { min-width: 0; padding: 7px 3px; white-space: nowrap; }
+  .rc-tav .long { display: none; }
+  .rc-tav .court { display: inline; }
+}
 .rc-tav td.rc-tav-unite { color: var(--ink-2); font-size: .9rem; }
 .er-card .ph-lien-app span { display: flex; flex-wrap: wrap; gap: 6px; }
 .ph-lien-app .btn-small { text-decoration: none; }

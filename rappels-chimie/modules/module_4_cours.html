@@ -53,7 +53,7 @@ function etape1(c) {
       <p>On prélève un volume V<sub>mère</sub> de solution mère avec une <b>pipette jaugée</b>, on le verse dans une <b>fiole jaugée</b> de volume V<sub>fille</sub> et on complète avec de l'eau distillée jusqu'au trait de jauge.</p>
       ${sch({ mere: { c: 0.20, V: 10, noms: N }, fille: { c: 0.040, V: 50, noms: NF }, unite: 'mol/L' })}
       <p><b>Deux méthodes</b> :</p>
-      <div class="rc-trois" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <div class="rc-trois rc-deux">
         <div><h4>Facteur de dilution</h4><p class="rc-formule">f = ${fr('c<sub>mère</sub>', 'c<sub>fille</sub>')} = ${fr('V<sub>fille</sub>', 'V<sub>mère</sub>')}</p><p>f est plus grand que 1 : la concentration est <b>divisée</b> par f, le volume <b>multiplié</b> par f.</p></div>
         <div><h4>OU conservation de la quantité de matière</h4><p class="rc-formule">c<sub>mère</sub> × V<sub>mère</sub> = c<sub>fille</sub> × V<sub>fille</sub></p><p>n<sub>mère</sub> = n<sub>fille</sub> : la quantité de soluté prélevée est celle de la fiole.</p></div>
       </div>
