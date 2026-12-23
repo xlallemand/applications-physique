@@ -46,8 +46,12 @@ function equilibrer() {
     parties: [ER.partieEquilibrer({ r: R.r, p: R.p, solution: R.c, direct: false, comptes: true, dessins: false })], bilan: '' };
 }
 // réaction et quantités initiales tirées par la banque de « Avancement d'une réaction »
-const reaction = () => BANQUE.quantites(hasard(BANQUE.REACTIONS.simples.concat(BANQUE.REACTIONS.quatre)), BANQUE.NIVEAUX.dixieme);
-const enonceR = q => `<p class="av-equation">${AV.equationHTML(q)}</p><p>Quantités initiales : ${q.r.map((s, k) => `${fmt(q.n0[k])} mol de ${f(s)}`).join(' et ')} ; pas de produit au départ.</p>`;
+// (acide chlorhydrique sur le fer et le zinc : écrits avec les ions H⁺, comme dans l'exercice 4, à la place de « 2 HCl »)
+const avecIons = R => (R.r.includes('HCl') ? BANQUE.REACTIONS.ions1.find(x => x.r[0] === R.r[0] && x.r[1] === 'H+') : R);
+const REACTIONS = BANQUE.REACTIONS.simples.concat(BANQUE.REACTIONS.quatre).map(avecIons);
+const fR = MOL.formuleHTML;            // formules écrites comme dans la banque : 'Fe2+', 'H+'
+const reaction = () => BANQUE.quantites(hasard(REACTIONS), BANQUE.NIVEAUX.dixieme);
+const enonceR = q => `<p class="av-equation">${AV.equationHTML(q)}</p><p>Quantités initiales : ${q.r.map((s, k) => `${fmt(q.n0[k])} mol de ${fR(s)}`).join(' et ')} ; pas de produit au départ.</p>`;
 
 function tableau() {
   const q = reaction();
@@ -57,11 +61,11 @@ function tableau() {
 function limitant() {
   const q = reaction();
   return { theme: 'Réactif limitant', enonce: enonceR(q),
-    parties: [AV.partieRapports(q, 'decimal', s => `Si ${f(s)} est limitant, x<sub>max</sub> =`, 'Pour chaque réactif, calcule x<sub>max</sub> dans l\'hypothèse où il est limitant.'), AV.partieLimitant(q, 'decimal')] };
+    parties: [AV.partieRapports(q, 'decimal', s => `Si ${fR(s)} est limitant, x<sub>max</sub> =`, 'Pour chaque réactif, calcule x<sub>max</sub> dans l\'hypothèse où il est limitant.'), AV.partieLimitant(q, 'decimal')] };
 }
 function final() {
   const q = reaction(), K = AV.calculer(q);
-  return { theme: 'État final', enonce: enonceR(q) + `<p>Le réactif limitant est ${f(q.r[K.L])} et x<sub>max</sub> = ${fmt(K.xmax)} mol.</p>`,
+  return { theme: 'État final', enonce: enonceR(q) + `<p>Le réactif limitant est ${fR(q.r[K.L])} et x<sub>max</sub> = ${fmt(K.xmax)} mol.</p>`,
     parties: [AV.partieFinal(q, 'decimal', 'Calcule les quantités de matière à l\'état final.')] };
 }
 // masse ou volume de produit (V = n × Vm)
