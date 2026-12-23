@@ -1039,9 +1039,9 @@
   /* Correction « n(B) d'après n(A) » : la relation sur une ligne, le calcul sur la suivante, sans répétition
      quand les nombres stœchiométriques a et b sont égaux. nA, nB : valeurs écrites ; cl : classe des lignes */
   function relationCalcul(fA, fB, a, b, nA, nB, cl) {
-    const l = h => `<p class="${cl || 'ph-calc'}">${h}</p>`, k = b === 1 ? '' : b + ' × ', rel = l(`${fr(`n(${fB})`, b)} = ${fr(`n(${fA})`, a)}`);
-    if (a === b) return `${rel}${l(`donc n(${fB}) = n(${fA}) = <span class="c">${nB} mol</span>`)}`;
-    return `${rel}${l(`donc n(${fB}) = ${k}${a === 1 ? `n(${fA})` : fr(`n(${fA})`, a)}`)}${l(`n(${fB}) = ${k}${a === 1 ? nA : fr(nA, a)} = <span class="c">${nB} mol</span>`)}`;
+    const l = h => `<p class="${cl || 'ph-calc'}">${h}</p>`, k = b === 1 ? '' : b + ' × ', rel = l(`${fr(`n(${fB})`, b)} = ${fr(`n(${fA})`, a)}`);
+    if (a === b) return `${rel}${l(`donc n(${fB}) = n(${fA}) = <span class="c">${nB} mol</span>`)}`;
+    return `${rel}${l(`donc n(${fB}) = ${k}${a === 1 ? `n(${fA})` : fr(`n(${fA})`, a)}`)}${l(`n(${fB}) = ${k}${a === 1 ? nA : fr(nA, a)} = <span class="c">${nB} mol</span>`)}`;
   }
   function methode(def) {
     const E = def.especes, d = def.depart, c = def.cible, A = E[d.k], B = E[c.k], a = A.coef, b = B.coef;
@@ -1133,15 +1133,15 @@
       if (c.quoi === 'm') {
         parties.push(num(res, `m(${B.f}) =`, 'g', qs.res || `Calcule la masse ${de(nom(B))} ${verbe(c.k)}.`,
           v => (d.M && d.M !== c.M && egal(v, nB * d.M) ? `Tu as pris la masse molaire ${de(nom(A))} : prends celle ${de(nom(B))}, M(${B.f}) = ${fmt(c.M)} ${UNITE.M}.` : diagMasse(v, nB, c.M)),
-          `<p class="ph-calc">m(${B.f}) = n(${B.f}) × M(${B.f}) = ${ecr(nB)} mol × ${fmt(c.M)} ${UNITE.M} = <span class="c">${ecr(res)} g</span></p>`, res2));
+          `<p class="ph-calc">m(${B.f}) = n(${B.f}) × M(${B.f}) = ${ecr(nB)} mol × ${fmt(c.M)} ${UNITE.M} = <span class="c">${ecr(res)} g</span></p>`, res2));
       } else if (c.quoi === 'c') {
         parties.push(num(res, `c(${B.f}) =`, UNITE.c, qs.res || `Calcule la concentration de ${B.f} (V en litres).`,
           v => diagC(v, nB, c.V),
-          `<p class="ph-calc">c(${B.f}) = ${fr(`n(${B.f})`, 'V')} = ${fr(`${ecr(nB)} mol`, `${fmt(c.V / 1000)} L`)} = <span class="c">${ecr(res)} ${UNITE.c}</span></p>`, res2));
+          `<p class="ph-calc">c(${B.f}) = ${fr(`n(${B.f})`, 'V')} = ${fr(`${ecr(nB)} mol`, `${fmt(c.V / 1000)} L`)} = <span class="c">${ecr(res)} ${UNITE.c}</span></p>`, res2));
       } else {
         parties.push(num(res, 'Q =', 'C', qs.res || 'Calcule la charge électrique Q qui a circulé.',
           v => (egal(v, nB / FARADAY) ? 'Q = n(e<sup>−</sup>) × F : on multiplie par F.' : egal(v, nB) ? 'Ça, c\'est n(e<sup>−</sup>). Multiplie-le par F = 96 500 C·mol<sup>−1</sup>.' : `Q = n(e<sup>−</sup>) × F = ${ecr(nB)} × ${fmt(FARADAY)}.`),
-          `<p class="ph-calc">Q = n(${B.f}) × F = ${ecr(nB)} mol × ${fmt(FARADAY)} ${UNITE.F} = <span class="c">${ecr(res)} C</span></p>`, res2));
+          `<p class="ph-calc">Q = n(${B.f}) × F = ${ecr(nB)} mol × ${fmt(FARADAY)} ${UNITE.F} = <span class="c">${ecr(res)} C</span></p>`, res2));
       }
     }
     return { nA, nB, res, ecr, schema: schemaPlein, parties, etiquettes: et };

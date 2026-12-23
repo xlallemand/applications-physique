@@ -75,7 +75,7 @@ function etape1(c) {
     { titre: 'Compter les électrons',
       enonce: `<p>${t.de} devient ${t.vers}.</p>`,
       parties: [
-        { type: 'nombre', q: `Combien d'électrons ${t.de} échange-t-il pour devenir ${t.vers}&nbsp;?`, label: 'n =', unite: 'électron(s)', valeur: n, tol: 0, entier: true, signe: false,
+        { type: 'nombre', q: `Combien d'électrons ${t.de} échange-t-il pour devenir ${t.vers}&nbsp;?`, label: 'n =', unite: 'électron(s)', valeur: n, tol: 0, entier: true, signe: false,
           diag: v => {
             if (v === t.qb && t.qa !== 0) return `Tu as pris la charge de ${t.vers} seulement. ${t.de} est déjà chargé (${charge(t.qa)}) : compare les deux charges.`;
             if (v === t.qa && t.qb !== 0) return `Tu as pris la charge de ${t.de} seulement. ${t.vers} est encore chargé (${charge(t.qb)}) : compare les deux charges.`;
@@ -91,15 +91,15 @@ function etape1(c) {
 
 /* ---------- 2. Couple et demi-équation ---------- */
 function etape2(c) {
-  const carte = c.carte('2. Couple oxydant / réducteur et demi-équation');
+  const carte = c.carte('2. Couple oxydant / réducteur et demi-équation');
   c.ajouter(carte, `<div class="cours-bloc">
-      <p>Un oxydant et le réducteur qu'il devient en captant des électrons forment un <b>couple</b>. On le note <b>Oxydant / Réducteur</b> : l'oxydant toujours en premier.</p>
+      <p>Un oxydant et le réducteur qu'il devient en captant des électrons forment un <b>couple</b>. On le note <b>Oxydant / Réducteur</b> : l'oxydant toujours en premier.</p>
       <div class="cle"><p>À ce couple correspond une <b>demi-équation</b> :</p>
-        <p class="crs-formule">Oxydant + n e<sup>−</sup> = Réducteur</p>
+        <p class="crs-formule">Oxydant + n e<sup>−</sup> = Réducteur</p>
         <p>n est le nombre d'électrons échangés. Les électrons s'écrivent <b>du côté de l'oxydant</b> : c'est lui qui les capte.</p></div>
     </div>
-    ${exemple(`<p>Couple Cu<sup>2+</sup> / Cu :</p><p class="crs-calc">Cu<sup>2+</sup> + 2 e<sup>−</sup> = Cu</p>
-      <p>Couple Fe<sup>3+</sup> / Fe<sup>2+</sup> :</p><p class="crs-calc">Fe<sup>3+</sup> + e<sup>−</sup> = Fe<sup>2+</sup></p>`, 'Exemples')}`);
+    ${exemple(`<p>Couple Cu<sup>2+</sup> / Cu :</p><p class="crs-calc">Cu<sup>2+</sup> + 2 e<sup>−</sup> = Cu</p>
+      <p>Couple Fe<sup>3+</sup> / Fe<sup>2+</sup> :</p><p class="crs-calc">Fe<sup>3+</sup> + e<sup>−</sup> = Fe<sup>2+</sup></p>`, 'Exemples')}`);
   const k1 = hasard(['Ag', 'Zn', 'Al', 'Sn', 'I', 'Pb']), c1 = CP[k1], quoi = hasard(['ox', 'red']);
   const c2 = CP[hasard(['Zn', 'Pb', 'Ni', 'Al', 'Cr', 'Fe'].filter(k => k !== k1))];
   const c3 = CP[hasard(['Fe3', 'Sn', 'I', 'Ag'].filter(k => k !== k1))];
@@ -107,22 +107,22 @@ function etape2(c) {
     { titre: 'Lire un couple',
       parties: [{ type: 'choix', q: `Dans le couple ${couple(c1)}, quel est ${quoi === 'ox' ? 'l\'oxydant' : 'le réducteur'}&nbsp;?`, melanger: false,
         options: [{ id: 'ox', label: c1.ox }, { id: 'red', label: c1.red }], bonne: quoi,
-        indices: { red: `Un couple s'écrit Oxydant / Réducteur : l'oxydant est écrit en premier. ${c1.red} est le réducteur.`,
-                   ox: `Un couple s'écrit Oxydant / Réducteur : le réducteur est écrit en second. ${c1.ox} est l'oxydant.` },
-        solution: `<p>Couple Oxydant / Réducteur : l'oxydant est ${c1.ox}, le réducteur est ${c1.red}.</p>` }] },
+        indices: { red: `Un couple s'écrit Oxydant / Réducteur : l'oxydant est écrit en premier. ${c1.red} est le réducteur.`,
+                   ox: `Un couple s'écrit Oxydant / Réducteur : le réducteur est écrit en second. ${c1.ox} est l'oxydant.` },
+        solution: `<p>Couple Oxydant / Réducteur : l'oxydant est ${c1.ox}, le réducteur est ${c1.red}.</p>` }] },
     { titre: 'Écrire la demi-équation',
       parties: [{ type: 'choix', q: `Quelle est la demi-équation du couple ${couple(c2)}&nbsp;?`, colonne: true,
-        options: [{ id: 'ok', label: demi(c2) }, { id: 'cote', label: `${c2.red} + ${nE(c2.n)} = ${c2.ox}` },
-                  { id: 'droite', label: `${c2.ox} = ${c2.red} + ${nE(c2.n)}` }, { id: 'nb', label: `${c2.ox} + ${nE(c2.n - 1)} = ${c2.red}` }],
+        options: [{ id: 'ok', label: demi(c2) }, { id: 'cote', label: `${c2.red} + ${nE(c2.n)} = ${c2.ox}` },
+                  { id: 'droite', label: `${c2.ox} = ${c2.red} + ${nE(c2.n)}` }, { id: 'nb', label: `${c2.ox} + ${nE(c2.n - 1)} = ${c2.red}` }],
         bonne: 'ok',
         indices: {
           cote: `Les électrons sont du mauvais côté : c'est l'oxydant ${c2.ox} qui les capte, ils s'écrivent avec lui.`,
-          droite: 'Les électrons sont du mauvais côté : ils s\'écrivent avec l\'oxydant, avant le signe = (Oxydant + n e<sup>−</sup> = Réducteur).',
+          droite: 'Les électrons sont du mauvais côté : ils s\'écrivent avec l\'oxydant, avant le signe = (Oxydant + n e<sup>−</sup> = Réducteur).',
           nb: `Le nombre d'électrons ne va pas : la charge passe de ${charge(c2.qo)} (${c2.ox}) à ${charge(c2.qr)} (${c2.red}).` },
         solution: `<p>${demi(c2)} : l'oxydant ${c2.ox} capte ${c2.n} électrons pour devenir ${c2.red}.</p>` }] },
     { titre: 'Retrouver le couple',
       parties: [{ type: 'choix', q: `La demi-équation ${demi(c3)} est celle du couple :`,
-        options: [{ id: 'ok', label: couple(c3) }, { id: 'inv', label: `${c3.red} / ${c3.ox}` }], bonne: 'ok',
+        options: [{ id: 'ok', label: couple(c3) }, { id: 'inv', label: `${c3.red} / ${c3.ox}` }], bonne: 'ok',
         indices: { inv: `On écrit l'oxydant en premier. L'oxydant est l'espèce qui capte les électrons, celle qui est écrite avec eux : ${c3.ox}.` },
         solution: `<p>${c3.ox} capte les électrons : c'est l'oxydant. Le couple s'écrit <b>${couple(c3)}</b>.</p>` }] },
   ]);
@@ -183,8 +183,8 @@ function etape3(c) {
 function aRetenir(c) {
   const carte = c.carte('À retenir');
   c.ajouter(carte, `<div class="cle"><p>Un <b>oxydant</b> capte des électrons ; un <b>réducteur</b> cède des électrons.</p></div>
-    <div class="cle"><p>Un couple se note <b>Oxydant / Réducteur</b>. Sa demi-équation, avec les électrons du côté de l'oxydant :</p>
-      <p class="crs-formule">Oxydant + n e<sup>−</sup> = Réducteur</p></div>
+    <div class="cle"><p>Un couple se note <b>Oxydant / Réducteur</b>. Sa demi-équation, avec les électrons du côté de l'oxydant :</p>
+      <p class="crs-formule">Oxydant + n e<sup>−</sup> = Réducteur</p></div>
     <div class="cle"><p>Une <b>réduction</b> forme le réducteur : Oxydant + n e<sup>−</sup> → Réducteur (demi-équation lue dans le sens →).</p>
       <p>Une <b>oxydation</b> forme l'oxydant : Réducteur → Oxydant + n e<sup>−</sup> (demi-équation lue dans le sens ←).</p></div>
     <div class="er-actions">

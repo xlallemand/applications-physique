@@ -40,7 +40,7 @@ const { o, CP, nE, reaction, figPile, infoCharges, animPile, versCours, de } = O
 const E = 'e<sup>−</sup>';
 // piles des « À toi » : [métal oxydé à l'anode, métal de la cathode]
 const PILES = [['Fe', 'Cu'], ['Zn', 'Ag'], ['Cu', 'Ag'], ['Pb', 'Ag'], ['Ni', 'Cu'], ['Zn', 'Pb'], ['Al', 'Cu'], ['Fe', 'Ag'], ['Zn', 'Ni']];
-const demiA = A => `${A.red} = ${A.ox} + ${nE(A.n)}`, demiC = C => `${C.ox} + ${nE(C.n)} = ${C.red}`;
+const demiA = A => `${A.red} = ${A.ox} + ${nE(A.n)}`, demiC = C => `${C.ox} + ${nE(C.n)} = ${C.red}`;
 const equationPile = (kA, kC) => reaction(kC, kA).equation;
 const zinc = CP.Zn, cuivre = CP.Cu;
 
@@ -49,14 +49,14 @@ function etape1(c) {
   const carte = c.carte('1. Anode et cathode');
   c.ajouter(carte, `<div class="cours-bloc">
       <div class="cle"><p><b class="cle-titre">Moyens mnémotechniques.</b> <b>R</b>éduction à la <b>C</b>athode (consonne – consonne) ; <b>O</b>xydation à l'<b>A</b>node (voyelle – voyelle).</p></div>
-      <div class="cle"><p>À la <b>cathode</b>, une <b>réduction</b> : des électrons y <b>arrivent</b>. &nbsp;ox<sub>1</sub> + ${E} = red<sub>1</sub></p>
-        <p>À l'<b>anode</b>, une <b>oxydation</b> : des électrons en <b>partent</b>. &nbsp;red<sub>2</sub> = ox<sub>2</sub> + ${E}</p>
+      <div class="cle"><p>À la <b>cathode</b>, une <b>réduction</b> : des électrons y <b>arrivent</b>. &nbsp;ox<sub>1</sub> + ${E} = red<sub>1</sub></p>
+        <p>À l'<b>anode</b>, une <b>oxydation</b> : des électrons en <b>partent</b>. &nbsp;red<sub>2</sub> = ox<sub>2</sub> + ${E}</p>
         <p>Équation de fonctionnement de la pile, sans électrons :</p>
         <p class="crs-formule">ox<sub>1</sub> + red<sub>2</sub> → ox<sub>2</sub> + red<sub>1</sub></p></div>
     </div>
     ${exemple(`<p>Pile zinc-cuivre : le zinc est consommé, du cuivre se dépose.</p>
       ${figPile({ g: 'Zn', d: 'Cu', anode: 'g', appareil: 'A', voir: { pol: false, e: false, I: false, ions: false, com: false } })}
-      <p class="crs-calc">Anode (oxydation) : Zn = Zn<sup>2+</sup> + 2 ${E}<br>Cathode (réduction) : Cu<sup>2+</sup> + 2 ${E} = Cu</p>
+      <p class="crs-calc">Anode (oxydation) : Zn = Zn<sup>2+</sup> + 2 ${E}<br>Cathode (réduction) : Cu<sup>2+</sup> + 2 ${E} = Cu</p>
       <p class="crs-calc"><span class="c">Zn + Cu<sup>2+</sup> → Zn<sup>2+</sup> + Cu</span></p>`, 'Exemple : la pile zinc-cuivre')}`);
   const [kA, kC] = hasard(PILES), A = CP[kA], C = CP[kC];
   const [kA2, kC2] = hasard(PILES.filter(p => p[0] !== kA || p[1] !== kC)), A2 = CP[kA2], C2 = CP[kC2];
@@ -114,7 +114,7 @@ function etape3(c) {
   const carte = c.carte('3. Placer I et les électrons : deux méthodes');
   const bloc = c.ajouter(carte, `<div class="cours-bloc">
       <div class="cle"><p><b class="cle-titre">Si on connaît l'électricité</b> (un multimètre affiche une valeur positive) : la borne <b>COM</b> est branchée sur le <b>−</b>. On place + et − ; I va du + vers le − dans le circuit extérieur, les ${E} du − vers le +. On en déduit le sens des demi-équations : au −, les électrons partent, c'est l'oxydation (anode).</p></div>
-      <div class="cle"><p><b class="cle-titre">Si on connaît la chimie</b> (l'espèce consommée ou formée) : à l'électrode où red<sub>2</sub> = ox<sub>2</sub> + ${E}, les électrons <b>partent</b> : c'est le <b>−</b>. On en déduit le +, et le sens de I.</p></div>
+      <div class="cle"><p><b class="cle-titre">Si on connaît la chimie</b> (l'espèce consommée ou formée) : à l'électrode où red<sub>2</sub> = ox<sub>2</sub> + ${E}, les électrons <b>partent</b> : c'est le <b>−</b>. On en déduit le +, et le sens de I.</p></div>
       <div class="cle"><p><b class="cle-titre">Lire une demi-équation.</b> Des électrons écrits du côté des <b>produits</b> (à droite du =) sont <b>produits</b> à l'électrode : ils en <b>partent</b>. Des électrons écrits du côté des <b>réactifs</b> (à gauche du =) sont <b>consommés</b> : ils doivent y <b>arriver</b>.</p></div>
     </div>
     ${exemple(`<p>Pile zinc-cuivre : l'ampèremètre affiche une valeur positive, sa borne COM est reliée au zinc. Le zinc est donc la borne −, le cuivre la borne + ; les électrons vont du zinc vers le cuivre dans les fils, le courant du cuivre vers le zinc.</p>
@@ -123,12 +123,12 @@ function etape3(c) {
       <p>Quelques demi-équations lues de la même façon :</p>
       <div class="crs-defile"><table class="crs-tab">
         <thead><tr><th>Demi-équation</th><th>Électrons</th><th>À l'électrode</th></tr></thead>
-        <tbody><tr><td>Zn = Zn<sup>2+</sup> + 2 ${E}</td><td>produits</td><td>ils partent : borne −</td></tr>
-          <tr><td>Cu<sup>2+</sup> + 2 ${E} = Cu</td><td>consommés</td><td>ils arrivent : borne +</td></tr>
-          <tr><td>Ag<sup>+</sup> + ${E} = Ag</td><td>consommés</td><td>ils arrivent : borne +</td></tr>
-          <tr><td>Cu = Cu<sup>2+</sup> + 2 ${E}</td><td>produits</td><td>ils partent : borne −</td></tr></tbody>
+        <tbody><tr><td>Zn = Zn<sup>2+</sup> + 2 ${E}</td><td>produits</td><td>ils partent : borne −</td></tr>
+          <tr><td>Cu<sup>2+</sup> + 2 ${E} = Cu</td><td>consommés</td><td>ils arrivent : borne +</td></tr>
+          <tr><td>Ag<sup>+</sup> + ${E} = Ag</td><td>consommés</td><td>ils arrivent : borne +</td></tr>
+          <tr><td>Cu = Cu<sup>2+</sup> + 2 ${E}</td><td>produits</td><td>ils partent : borne −</td></tr></tbody>
       </table></div>
-      <p>Le cuivre peut faire les deux : dans la pile zinc-cuivre, les ions Cu<sup>2+</sup> captent des électrons (borne +) ; dans la pile cuivre-argent, le cuivre métal en produit (borne −). C'est le côté du = où sont écrits les électrons qui compte.</p>`, 'Exemples avec la chimie : électrons produits ou consommés ?')}`);
+      <p>Le cuivre peut faire les deux : dans la pile zinc-cuivre, les ions Cu<sup>2+</sup> captent des électrons (borne +) ; dans la pile cuivre-argent, le cuivre métal en produit (borne −). C'est le côté du = où sont écrits les électrons qui compte.</p>`, 'Exemples avec la chimie : électrons produits ou consommés ?')}`);
   animPile(bloc.querySelector('.ox-anim-zone'));                 // animation : électrons produits ou consommés
   // « À toi » « Avec la chimie » : d'abord trois demi-équations à lire, au moins une de chaque sorte (électrons produits / consommés)
   const lire = melanger(['Zn', 'Cu', 'Ag', 'Fe', 'Pb', 'Ni', 'Al']).slice(0, 3), produits = melanger([true, false, Math.random() < .5]);
@@ -156,7 +156,7 @@ function etape3(c) {
       ] },
     { titre: 'Électrons produits ou consommés ?', parties: [versCours({ type: 'grille', q: 'Pour chaque demi-équation, les électrons sont-ils produits ou consommés à l\'électrode ?',
       options: [o('prod', 'produits : ils partent'), o('cons', 'consommés : ils arrivent')], lignes: lignesLire,
-      solution: '<p>Électrons à droite du = (produits) : ils partent de l\'électrode, c\'est la borne −. Électrons à gauche du = (réactifs) : ils arrivent sur l\'électrode, c\'est la borne +.</p>' })] },
+      solution: '<p>Électrons à droite du = (produits) : ils partent de l\'électrode, c\'est la borne −. Électrons à gauche du = (réactifs) : ils arrivent sur l\'électrode, c\'est la borne +.</p>' })] },
     { titre: 'Avec la chimie', enonce: `<p>Pile ${A2.nom} – ${C2.nom}. On observe qu'un dépôt ${de(C2.nom)} se forme et que l'électrode ${de(A2.nom)} est consommée.</p>`,
       parties: [{ type: 'choix', q: 'Quelle électrode est la borne − ?', melanger: false, options: [o('A', `l'électrode ${de(A2.nom)}`), o('C', `l'électrode ${de(C2.nom)}`)], bonne: 'A',
         indices: { C: `À l'électrode ${de(C2.nom)}, les ions ${C2.ox} captent des électrons (${demiC(C2)}) : les électrons y arrivent, c'est le +.` },
@@ -168,7 +168,7 @@ function etape3(c) {
 /* ---------- À retenir ---------- */
 function aRetenir(c) {
   const carte = c.carte('À retenir');
-  c.ajouter(carte, `<div class="cle"><p><b class="cle-titre">Électrodes.</b> Réduction à la cathode (+), des électrons y arrivent : ox<sub>1</sub> + ${E} = red<sub>1</sub>. Oxydation à l'anode (−), des électrons en partent : red<sub>2</sub> = ox<sub>2</sub> + ${E}. Équation de la pile : ox<sub>1</sub> + red<sub>2</sub> → ox<sub>2</sub> + red<sub>1</sub>.</p></div>
+  c.ajouter(carte, `<div class="cle"><p><b class="cle-titre">Électrodes.</b> Réduction à la cathode (+), des électrons y arrivent : ox<sub>1</sub> + ${E} = red<sub>1</sub>. Oxydation à l'anode (−), des électrons en partent : red<sub>2</sub> = ox<sub>2</sub> + ${E}. Équation de la pile : ox<sub>1</sub> + red<sub>2</sub> → ox<sub>2</sub> + red<sub>1</sub>.</p></div>
     <div class="cle"><p><b class="cle-titre">Circuit.</b> Électrons dans les fils, du − vers le + ; I du + vers le −. Ions dans le pont salin, qui ferme le circuit : anions dans le sens des ${E} (vers l'anode), cations dans le sens de I (vers la cathode).</p></div>
     <div class="cle"><p><b class="cle-titre">Deux méthodes.</b> Multimètre (valeur positive) : COM sur le −. Chimie : l'électrode où l'espèce est oxydée (consommée) est le −.</p></div>
     ${figPile({ g: 'Zn', d: 'Cu', anode: 'g', appareil: 'A' })}
