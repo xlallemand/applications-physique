@@ -58,9 +58,13 @@ function qAutoprotolyse() {
     parties: [partieGamma({ haut: CP.H3O, bas: CP.EAU, reactifs: ['b1', 'a2'] },
       { solution: '<p class="ph-calc">H<sub>2</sub>O + H<sub>2</sub>O → H<sub>3</sub>O<sup>+</sup> + HO<sup>−</sup>, que l\'on écrit 2 H<sub>2</sub>O → H<sub>3</sub>O<sup>+</sup> + HO<sup>−</sup></p><p>L\'eau est un ampholyte : une molécule joue le rôle d\'acide, l\'autre celui de base.</p>' })] };
 }
-// avec qui un acide peut-il réagir ?
+// avec qui un acide peut-il réagir ? La bonne réponse est une vraie base (Cl⁻ et NO3⁻ ne captent pas de proton
+// dans l'eau) : NH3, CH3NH2, HO⁻, CO3²⁻, ou CH3COO⁻ avec un acide fort
 function qAvecQui() {
-  const [ca, cb, cc] = melanger(['ACE', 'NH4', 'MET', 'HF', 'HNO3', 'HCL', 'MA']).slice(0, 3).map(k => CP[k]);
+  const ka = hasard(['ACE', 'NH4', 'MET', 'HF', 'HNO3', 'HCL']), fort = ['HNO3', 'HCL'].includes(ka);
+  const kb = hasard(['NH4', 'MA', 'EAU', 'HCO3'].concat(fort ? ['ACE'] : []).filter(k => k !== ka));
+  const kc = hasard(['ACE', 'NH4', 'MET', 'HF', 'HNO3', 'HCL', 'MA'].filter(k => k !== ka && k !== kb));
+  const [ca, cb, cc] = [ka, kb, kc].map(k => CP[k]);
   return { theme: 'Qui réagit avec qui ?',
     parties: [{ type: 'choix', q: `Avec quelle espèce l'acide ${f(ca.a)} peut-il réagir ?`,
       options: [o('ok', f(cb.b)), o('acide', f(cc.a)), o('conj', f(ca.b))], bonne: 'ok',

@@ -102,8 +102,13 @@ function qAmpholyte() {
       solution: `<p><b>${f(amph)}</b> peut libérer un proton (${f(conj(amph, -1))}) et en capter un (${f(conj(amph, 1))}) : c'est un ampholyte.</p>` }] };
 }
 
+// Cl⁻ et NO3⁻ ne captent pas de proton dans l'eau : on ne demande pas si ce sont des bases
+const BASE_INERTE = ['HCL', 'HNO3'];
+
 function tirage() {
-  const cs = melanger(POOL).map(k => CP[k]);
+  // les deux premiers couples servent à « acide ou base ? »
+  const tous = melanger(POOL), role = tous.filter(k => !BASE_INERTE.includes(k)).slice(0, 2);
+  const cs = role.concat(tous.filter(k => !role.includes(k))).map(k => CP[k]);
   const deux = melanger([true, false]);
   return [qDefinition(hasard([true, false])), qRole(cs[0], deux[0]), qRole(cs[1], deux[1]), qDansCouple(cs[2], 'a'), qDansCouple(cs[3], 'b'),
     qDemi(cs[4]), qDemiInv(cs[5]), qConstruire(cs[6], true), qConstruire(cs[7], false), hasard([qChoisirConj(cs[8]), qAmpholyte()])];
