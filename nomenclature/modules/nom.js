@@ -193,13 +193,22 @@
      mode : 'serie'    bouton « Afficher la réponse » (0 point pour la question)
             'exercice' bouton « Voir la correction » toujours disponible
             'cours'    « Afficher la réponse » proposé après une erreur
+     exercice : une partie par lettre ; les lettres terminées se replient (on garde ouverte la dernière faite) ;
+     q.reprise : détails des parties déjà faites (exercice repris en route), cb.apres(etat) après chaque partie
      cb.fin(points, etat) : 2 sans erreur, 1 après au moins une erreur, 0 si une réponse est affichée
      ============================================================ */
   function question(zone, q, cb, mode) {
     mode = mode || 'serie';
     const etat = { erreurs: 0, vue: false, fini: false, details: [] };
     const n = q.parties.length;
-    let rendues = 0, finies = 0;
+    let rendues = 0, finies = 0, derniere = null;
+    // exercice : range une partie terminée dans un bloc à déplier (« a. : juste (revoir) »)
+    function plier(d, p, x, k) {
+      const nom = (/<b>(.*?)<\/b>/.exec(p.q || '') || [])[1] || `Partie ${k + 1}`;
+      const b = el('details', 'ph-faites', `<summary>${nom.replace(/\.$/, '')} : ${x.vue ? 'correction affichée' : x.erreurs ? 'juste après une erreur' : 'juste ✓'} (revoir)</summary>`);
+      d.replaceWith(b);
+      b.appendChild(d);
+    }
     const libAide = mode === 'exercice' ? 'Voir la correction' : 'Afficher la réponse';
     function partie() {
       const p = q.parties[rendues++];
@@ -235,6 +244,11 @@
           ret.innerHTML = `<div class="${vue ? 'callout' : 'callout-success'} er-retour ph-solution"><p><b class="${vue ? '' : 'er-ok'}">${titre}</b>${note ? ' ' + note : ''}</p>${sol ? `<div>${sol}</div>` : ''}</div>`;
         } else ret.innerHTML = '<p class="ph-ok">✓ Juste</p>';
         finies++;
+        if (cb.apres) cb.apres(etat);          // exercices : garde les parties déjà faites
+        if (mode === 'exercice') {
+          if (derniere) plier(derniere.d, derniere.p, derniere.x, derniere.k);
+          derniere = { d, p, x: etat.details[etat.details.length - 1], k: finies - 1 };
+        }
         if (finies < n) {
           if (rendues < n) {
             partie();
@@ -247,7 +261,16 @@
         }
       }
     }
+    // exercice repris en route : les parties déjà faites sont repliées, avec leur correction
+    const deja = (q.reprise || []).slice(0, n - 1);
+    deja.forEach((x, k) => {
+      const p = q.parties[rendues++], d = el('div', 'ph-partie', `${p.q ? `<div class="ph-partie-q">${p.q}</div>` : ''}<div class="callout er-retour ph-solution"><p><b>Correction</b></p><div>${p.correction || p.solution || ''}</div></div>`);
+      zone.appendChild(d);
+      plier(d, p, x, k);
+      finies++; etat.erreurs += x.erreurs; etat.vue = etat.vue || x.vue; etat.details.push(x);
+    });
     partie();
+    if (deja.length) setTimeout(() => zone.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
   }
 
   /* ============================================================
