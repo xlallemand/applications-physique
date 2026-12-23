@@ -143,10 +143,10 @@ window.SUIVI = {
    "dossier": "transformations-nucleaires",
    "titre": "Transformations nucléaires",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "TN",
-   "note": "Premier tour : 9 validées, 0 à modifier, 0 refusées",
-   "depart": "3a014a6"
+   "depart": "3a014a6",
+   "note": "9 modifications"
   },
   {
    "dossier": "thermodynamique",

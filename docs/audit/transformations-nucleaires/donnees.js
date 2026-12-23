@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "transformations-nucleaires",
  "titre": "Audit : transformations nucléaires",
  "date": "22/12/2026, branche TSpe",
- "resume": "<p>Application juste, bien découpée, avec des erreurs expliquées presque partout. Une question de série propose deux fois la bonne réponse, dont une comptée fausse : à corriger d'abord. Le reste est de la finition : arrondis trop précis, accords (« du oxygène »), exercice perdu au rechargement.</p><p><b>9 propositions</b> (TN-01 à TN-09). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>9 modifications réalisées</b>. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : 21 pages sans erreur à 390 et 1280 px, 12 exercices ouverts, repris et terminés à 390 px, réponses affichées acceptées, aucun choix en double, typographie. Non testé : téléphone réel, Safari sur iPhone.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture du texte affiché par les 11 cours, les 4 séries, les 12 exercices et les 4 fiches, réponses et corrections comprises.",
   "21 pages ouvertes à 1280 px et 390 px : aucune erreur JavaScript, aucun débordement de la page.",
@@ -23,11 +23,12 @@ window.AUDIT = {
    "prop": "Pour ces noyaux, remplacer le choix en double par un autre piège, par exemple Z + A en haut.",
    "ou": "modules/module_1_questions.html, ligne 49",
    "page": "modules/module_1_questions.html",
-   "commit": "",
+   "commit": "99708df",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Pour ces noyaux, le mauvais choix a maintenant Z + A en haut, avec son explication."
   },
   {
    "id": "TN-02",
@@ -39,11 +40,12 @@ window.AUDIT = {
    "prop": "Accepter tout arrondi correct à 2 chiffres significatifs, en plus de la tolérance actuelle.",
    "ou": "modules/module_3_questions.html",
    "page": "modules/module_3_questions.html",
-   "commit": "",
+   "commit": "4026b28",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Tout arrondi correct à 2 chiffres significatifs au moins est accepté."
   },
   {
    "id": "TN-03",
@@ -55,11 +57,12 @@ window.AUDIT = {
    "prop": "Arrondir partout à 2 ou 3 chiffres significatifs selon les données : 1,5 × 10<sup>6</sup> Bq, 5,73 × 10<sup>3</sup> ans, 3,96 × 10<sup>3</sup> ans.",
    "ou": "module_3_questions.html, module_4_questions.html, exercices.js",
    "page": "modules/module_3_questions.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "a21dd5c",
+   "avant": "captures/03.jpg",
+   "apres": "captures/03-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Activités et âges à 2 ou 3 chiffres significatifs : 1,5 × 10<sup>6</sup> Bq, 5,73 × 10<sup>3</sup> ans, 3,96 × 10<sup>3</sup> ans. Les activités initiales élevées sont aussi en écriture scientifique."
   },
   {
    "id": "TN-04",
@@ -71,11 +74,12 @@ window.AUDIT = {
    "prop": "Garder les questions déjà faites dans le navigateur et proposer « Reprendre à la question n ».",
    "ou": "modules/module_5.html",
    "page": "modules/module_5.html",
-   "commit": "",
+   "commit": "534976d",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Un exercice commencé reprend à la question où l'on s'est arrêté."
   },
   {
    "id": "TN-05",
@@ -88,10 +92,11 @@ window.AUDIT = {
    "ou": "modules/fiche_2.html, module_4a_cours.html",
    "page": "modules/fiche_2.html",
    "commit": "",
-   "avant": "",
-   "apres": "",
+   "avant": "captures/05.jpg",
+   "apres": "captures/05-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Sous 520 px de large, une carte par radioactivité (fiche 2) et une par méthode de datation (cours 4a)."
   },
   {
    "id": "TN-06",
@@ -104,10 +109,11 @@ window.AUDIT = {
    "ou": "tn.css, module_2b_cours.html",
    "page": "modules/module_2b_cours.html",
    "commit": "",
-   "avant": "",
-   "apres": "",
+   "avant": "captures/06.jpg",
+   "apres": "captures/06-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réactifs sur une ligne, flèche et produits en dessous quand la place manque ; un « + » reste avec le noyau qui le suit. Plus rien ne défile à 390 px."
   },
   {
    "id": "TN-07",
@@ -119,11 +125,12 @@ window.AUDIT = {
    "prop": "Une petite fonction qui choisit l'article : « de l'oxygène », « L'oxygène 15 », « d'iode 131 ».",
    "ou": "module_1_questions.html, module_2_questions.html, module_3_questions.html",
    "page": "modules/module_2_questions.html",
-   "commit": "",
+   "commit": "3798b5f",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« de l'oxygène », « L'azote 13 », « c'est l'azote », « d'iode 131 », « de l'iode 131 »."
   },
   {
    "id": "TN-08",
@@ -135,11 +142,12 @@ window.AUDIT = {
    "prop": "Reprendre les phrases du cours 2a : « Pour β<sup>−</sup>, Z augmente de 1 et A ne change pas. »",
    "ou": "modules/exercices.js",
    "page": "modules/module_5.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "724f5c7",
+   "avant": "captures/08.jpg",
+   "apres": "captures/08-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "14 explications écrites, avec les valeurs de A et Z de chaque désintégration."
   },
   {
    "id": "TN-09",
@@ -151,11 +159,13 @@ window.AUDIT = {
    "prop": "Correction automatique des espaces ; ouvrir le lien dans une nouvelle fenêtre.",
    "ou": "tn.js, module_4b_cours.html, module_4c_cours.html, module_2_questions.html",
    "page": "modules/module_2_questions.html",
-   "commit": "",
+   "commit": "89d57cb",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Espaces insécables ajoutées ; le simulateur s'ouvre dans une nouvelle fenêtre."
   }
- ]
+ ],
+ "phase": "resultat"
 };
