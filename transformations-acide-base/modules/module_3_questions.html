@@ -89,6 +89,18 @@ function lewisIon() {
     indices: { q: 'Il manque la charge ⊕ de N.', d: 'Le doublet non liant de N est devenu la liaison avec H<sup>+</sup>.', a: 'C\'est la méthylamine elle-même : son acide conjugué a capté H<sup>+</sup>.' },
     solution: '<p>Ion méthylammonium : N forme 4 liaisons, sans doublet non liant, charge ⊕.</p>' }] };
 }
+// formule semi-développée d'un acide carboxylique, d'un ion carboxylate, d'une amine ou d'un ion ammonium
+function semiDev() {
+  const [R, ac, am] = hasard([['CH<sub>3</sub>', 'éthano', 'méthyl'], ['CH<sub>3</sub>–CH<sub>2</sub>', 'propano', 'éthyl']]);
+  const f = { acide: `${R}–COOH`, carbo: `${R}–COO<sup>−</sup>`, amine: `${R}–NH<sub>2</sub>`, ammo: `${R}–NH<sub>3</sub><sup>+</sup>` };
+  const noms = { acide: `l'acide ${ac}ïque`, carbo: `l'ion ${ac}ate`, amine: `${am === 'éthyl' ? 'l\'' : 'la '}${am}amine`, ammo: `l'ion ${am}ammonium` };
+  const fam = { acide: 'Le groupe –COOH est celui d\'un acide carboxylique.', carbo: 'Le groupe –COO<sup>−</sup> est celui d\'un ion carboxylate (–COOH qui a perdu H<sup>+</sup>).',
+    amine: 'Le groupe –NH<sub>2</sub> est celui d\'une amine.', ammo: 'Le groupe –NH<sub>3</sub><sup>+</sup> est celui d\'un ion ammonium (–NH<sub>2</sub> qui a capté H<sup>+</sup>).' };
+  const bon = hasard(Object.keys(f)), indices = {};
+  Object.keys(f).forEach(k => { if (k !== bon) indices[k] = fam[k]; });
+  return { theme: 'Formule semi-développée', parties: [{ type: 'choix', q: `Quelle est la formule semi-développée de ${noms[bon]} ?`,
+    options: Object.keys(f).map(k => o(k, f[k])), bonne: bon, indices, solution: `<p>${f[bon]}</p><p>${fam[bon]}</p>` }] };
+}
 function doubletsAtome() {
   const x = hasard([['O', 2, 2], ['N', 3, 1], ['C', 4, 0], ['Cl', 1, 3]]);
   return { theme: 'Schéma de Lewis', parties: [{ type: 'choix', q: `Dans une molécule, combien de doublets non liants porte un atome ${x[0]} qui forme ${x[1]} liaison${x[1] > 1 ? 's' : ''} ?`, melanger: false,
@@ -96,12 +108,12 @@ function doubletsAtome() {
 }
 
 function tirage() {
-  return [doubletsAtome(), plusElectro(), polarite(), polarite(), hAcide(), hAcide(), justifAcide(), justifBase(), lewisIon(), lewisIon()];
+  return [doubletsAtome(), plusElectro(), polarite(), polarite(), hAcide(), semiDev(), justifAcide(), justifBase(), lewisIon(), lewisIon()];
 }
 TAB.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 3 · QUESTIONS', titre: 'Polarisation et caractère acide',
-  intro: '<p class="er-contexte">10 questions : électronégativité, liaisons polarisées (δ<sup>+</sup>, δ<sup>−</sup>), H acide à toucher sur un schéma de Lewis, justifications et schémas de Lewis d\'ions.</p>',
+  intro: '<p class="er-contexte">10 questions : électronégativité, liaisons polarisées (δ<sup>+</sup>, δ<sup>−</sup>), H acide à toucher sur un schéma de Lewis, formule semi-développée, justifications et schémas de Lewis d\'ions.</p>',
   questions: tirage,
   revoir: { href: 'module_3a_cours.html', label: 'Revoir le cours' },
   suite: { href: 'module_4_cours.html', label: 'Module 4 : réactions acide-base →' },

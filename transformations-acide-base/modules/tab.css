@@ -454,3 +454,8 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ph-faites { background: var(--paper); border-radius: 14px; padding: 10px 14px; margin-bottom: 14px; }
 .ph-faites summary { cursor: pointer; font-weight: 700; color: var(--ink-2); min-height: 28px; }
 .ph-faites[open] summary { margin-bottom: 8px; }
+
+/* ---------- schéma de Lewis à compléter (TAB.partieLewis) ---------- */
+.tab-lw-outils { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.tab-lw-outils [aria-pressed="true"] { background: var(--accent); color: var(--sheet); border-color: var(--accent); }
+.tab-lw-place .tab-lw-cible { fill: transparent; }

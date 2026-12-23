@@ -446,8 +446,9 @@
 
     { id: 'E17', groupe: 'cours', titre: 'Exercice 17 : l\'acide iodhydrique', desc: 'Couple acide / base, équation, pH d\'une solution.',
       contexte: `<p class="er-contexte">Bernard Courtois a découvert l'iode en 1811 et a mis en évidence l'acide iodhydrique HI(g) en 1813. On prépare 1 L de solution par barbotage de 20 mL de HI(g) dans l'eau. L'acide réagit totalement avec l'eau.</p>
-        <p class="ph-donnees">Donnée : volume molaire des gaz à température ambiante V<sub>m</sub> = 24 L·mol<sup>−1</sup>. (La question 1, schéma de Lewis, n'est pas reprise ici.)</p>`,
+        <p class="ph-donnees">Donnée : volume molaire des gaz à température ambiante V<sub>m</sub> = 24 L·mol<sup>−1</sup>.</p>`,
       parties: [
+        TAB.partieLewis('hi', { q: '1. Compléter le schéma de Lewis de l\'acide iodhydrique HI.', solution: '<p>I forme 1 liaison et porte 3 doublets non liants : 4 doublets en tout.</p><p>H n\'a que le doublet de la liaison.</p>' }),
         choix('2. Justifier le caractère acide de HI.', [
           { id: 'ok', label: 'HI peut céder un ion H<sup>+</sup> : c\'est un acide de Brønsted.' },
           { id: 'a', label: 'HI peut capter un ion H<sup>+</sup>.' },

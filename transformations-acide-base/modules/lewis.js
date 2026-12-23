@@ -11,9 +11,11 @@
            liaisons: [[a, b, ordre]], fleches: [{ de: [a, b] (milieu de la liaison), vers: a, cote }] }
        t : texte de l'atome ('C', 'O', 'CH3', '(CH2)14') : les chiffres sont écrits en indice ;
        x, y : position en unités de liaison (y vers le haut).
-     o = { u (px par unité, 52), label (aria-label), touche: true (les H se touchent : data-at) }
+     o = { u (px par unité, 52), label (aria-label), touche: true (les H se touchent : data-at),
+           toucheTout: true (tous les atomes se touchent) }
    TAB.LEWIS     schémas du cours (eau, ammoniac, CO₂, acide propanoïque, acide éthanoïque, ion éthanoate,
                  méthylamine, ion méthylammonium, HCl, éthanol, Br–Mg–CH₂, pyridine, ion pyridinium, acide palmitique…)
+   TAB.partieLewis(cle, o)    partie 'perso' : placer les doublets non liants et la charge en touchant les atomes
    TAB.partieHAcide(cle, o)   partie 'perso' : toucher le H responsable du caractère acide
    ============================================================ */
 (function () {
@@ -68,9 +70,9 @@
     // atomes, doublets non liants, charges, δ
     m.atomes.forEach((a, i) => {
       const p = P(a);
-      const touche = o.touche && /^H$/.test(a.t);
-      s += `<g class="tab-lw-at${a.c ? ' ' + a.c : ''}${touche ? ' tab-lw-touche' : ''}"${touche ? ` data-at="${i}" role="button" tabindex="0" aria-label="atome H n° ${i}"` : ''}>
-        ${touche ? `<circle cx="${p.x}" cy="${p.y}" r="17" class="tab-lw-cible"/>` : ''}
+      const touche = o.toucheTout || (o.touche && /^H$/.test(a.t));
+      s += `<g class="tab-lw-at${a.c ? ' ' + a.c : ''}${touche ? ' tab-lw-touche' : ''}"${touche ? ` data-at="${i}" role="button" tabindex="0" aria-label="atome ${a.t} n° ${i}"` : ''}>
+        ${touche ? `<circle cx="${p.x}" cy="${p.y}" r="${o.toucheTout ? Math.max(15, demi(a) + 3) : 17}" class="tab-lw-cible"/>` : ''}
         <text x="${p.x}" y="${p.y + 6}" text-anchor="middle" class="tab-lw-t">${texte(a.t)}</text></g>`;
       (a.d || []).forEach(ang => {
         const { x: cx, y: cy } = autour(p, a, ang, 6);
@@ -182,5 +184,78 @@
     };
   }
 
-  Object.assign(TAB, { lewis, LEWIS, partieHAcide });
+  /* ---------- Compléter un schéma de Lewis : doublets non liants et charge ---------- */
+  // o = { q, solution, nom (nom de l'espèce), charge: false pour une molécule }
+  const ANGLES = [90, -90, 0, 180, 45, 135, -45, -135];
+  const ecart = (a, b) => Math.abs(((a - b) % 360 + 540) % 360 - 180);
+  function partieLewis(cle, o) {
+    o = o || {};
+    const M = LEWIS[cle], nd = M.atomes.map(a => a.d.length);
+    // directions libres autour d'un atome (pas sur une liaison), celles du schéma attendu en premier
+    const libres = M.atomes.map((a, i) => {
+      const pris = M.liaisons.filter(l => l[0] === i || l[1] === i).map(l => { const b = M.atomes[l[0] === i ? l[1] : l[0]]; return Math.atan2(b.y - a.y, b.x - a.x) / RAD; });
+      const l = a.d.slice();
+      ANGLES.forEach(g => { if (pris.every(x => ecart(x, g) > 40) && l.every(x => ecart(x, g) > 60)) l.push(g); });
+      return l;
+    });
+    return {
+      type: 'perso', q: o.q, solution: o.solution, aide: false,
+      monter(zone, api) {
+        const etat = M.atomes.map(() => ({ d: 0, q: null }));
+        const outils = [['d', 'Doublet non liant'], ['+', 'Charge ⊕'], ['−', 'Charge ⊖'], ['x', 'Effacer']];
+        let outil = 'd', fini = false;
+        const bloc = TAB.el('div', 'tab-lw-place', `<p class="er-petit">Choisis un outil, puis touche un atome.</p>
+          <div class="tab-lw-outils">${outils.map(([k, t]) => `<button type="button" class="btn-small" data-o="${k}" aria-pressed="${k === 'd'}">${t}</button>`).join('')}</div>
+          <div class="tab-lw-zone"></div><div class="er-actions"><button type="button" class="btn-primary" data-a="ok">Valider</button></div>`);
+        zone.appendChild(bloc);
+        const zs = bloc.querySelector('.tab-lw-zone');
+        const dessiner = () => {
+          zs.innerHTML = lewis({ atomes: M.atomes.map((a, i) => {
+            const d = libres[i].slice(0, etat[i].d);
+            // charge : direction du schéma attendu, sinon la première qui ne touche pas un doublet
+            const qa = a.q ? a.qa : ANGLES.slice(4).find(g => d.every(x => ecart(x, g) > 30));
+            return Object.assign({}, a, { d, q: etat[i].q, qa: qa == null ? 45 : qa });
+          }), liaisons: M.liaisons }, { toucheTout: !fini, label: 'Schéma de Lewis à compléter' });
+        };
+        const appliquer = g => {
+          if (fini || (api.fini && api.fini())) return;
+          const e = etat[+g.dataset.at], i = +g.dataset.at;
+          if (outil === 'd') e.d = e.d < Math.min(4, libres[i].length) ? e.d + 1 : 0;
+          else if (outil === 'x') { e.d = 0; e.q = null; } else e.q = e.q === outil ? null : outil;
+          api.effacer();
+          dessiner();
+          const s = zs.querySelector(`[data-at="${i}"]`);
+          if (s && g === document.activeElement) s.focus();
+        };
+        zs.addEventListener('click', ev => { const g = ev.target.closest('[data-at]'); if (g) appliquer(g); });
+        zs.addEventListener('keydown', ev => { const g = ev.target.closest('[data-at]'); if (g && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); appliquer(g); } });
+        bloc.querySelectorAll('[data-o]').forEach(b => { b.onclick = () => { outil = b.dataset.o; bloc.querySelectorAll('[data-o]').forEach(x => x.setAttribute('aria-pressed', x === b)); }; });
+        // premier défaut trouvé, ou '' si le schéma est juste
+        const defaut = () => {
+          const nl = i => M.liaisons.reduce((s, l) => s + (l[0] === i || l[1] === i ? l[2] : 0), 0);
+          for (let i = 0; i < etat.length; i++) {
+            const t = M.atomes[i].t, a = etat[i].d, b = nd[i];
+            if (a === b) continue;
+            if (/^H$/.test(t)) return 'H n\'a que deux électrons, ceux de sa liaison : il ne porte jamais de doublet non liant.';
+            if (/^C/.test(t)) return 'C forme déjà quatre liaisons : il ne porte pas de doublet non liant.';
+            return `Compte les doublets autour de ${t} : ${nl(i)} liaison${nl(i) > 1 ? 's' : ''} et ${a} doublet${a > 1 ? 's' : ''} non liant${a > 1 ? 's' : ''}, soit ${nl(i) + a} doublets. Il en faut quatre en tout.`;
+          }
+          const mal = etat.findIndex((e, i) => (e.q || null) !== (M.atomes[i].q || null));
+          if (mal < 0) return '';
+          const bon = M.atomes.find(a => a.q);
+          if (!bon) return 'C\'est une molécule : elle ne porte pas de charge.';
+          if (etat.every(e => !e.q)) return 'Les doublets sont justes, mais c\'est un ion : place aussi sa charge.';
+          if (etat.filter(e => e.q).length > 1) return 'Une seule charge : l\'ion porte une charge élémentaire.';
+          return etat.find(e => e.q).q !== bon.q ? 'Le signe de la charge ne correspond pas à l\'ion.' : `La charge n'est pas sur le bon atome : ${bon.q === '−' ? 'c\'est l\'atome qui a gardé le doublet de la liaison rompue.' : 'c\'est l\'atome qui a partagé son doublet avec H<sup>+</sup>.'}`;
+        };
+        const terminer = () => { fini = true; bloc.querySelector('.tab-lw-outils').remove(); bloc.querySelector('.er-petit').remove(); bloc.querySelector('.er-actions').remove(); dessiner(); };
+        bloc.querySelector('[data-a="ok"]').onclick = () => { const d = defaut(); if (d) api.erreur(d); else { terminer(); api.reussi(); } };
+        dessiner();
+        return { montrer() { M.atomes.forEach((a, i) => { etat[i] = { d: nd[i], q: a.q || null }; }); terminer(); } };
+      },
+    };
+  }
+  LEWIS.hi = { atomes: [A('H', 0, 0), A('I', 1, 0, [90, 0, -90])], liaisons: [[0, 1, 1]] };
+
+  Object.assign(TAB, { lewis, LEWIS, partieHAcide, partieLewis });
 })();

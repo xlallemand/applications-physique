@@ -108,6 +108,11 @@ function etape3(c) {
       options: [o('ok', lewis(LEWIS.methylammonium)), o('q', lewis(sansCharge(LEWIS.methylammonium))), o('d', lewis(avecDoublet))], bonne: 'ok',
       indices: { q: 'Il manque la charge ⊕ portée par N.', d: 'Le doublet non liant de N a servi à capter H<sup>+</sup> : il est devenu la liaison N–H.' },
       solution: '<p>N forme 4 liaisons, n\'a plus de doublet non liant et porte la charge ⊕.</p>' }] },
+    // l'élève construit lui-même le schéma
+    { parties: [TAB.partieLewis('ethanoate', { q: 'À toi de l\'écrire : complète le schéma de Lewis de l\'ion éthanoate CH<sub>3</sub>–COO<sup>−</sup> (doublets non liants et charge).',
+      solution: '<p>O de la double liaison : 2 doublets non liants.</p><p>O qui a perdu H : 3 doublets non liants et la charge ⊖.</p>' })] },
+    { parties: [TAB.partieLewis('methylammonium', { q: 'Complète le schéma de Lewis de l\'ion méthylammonium CH<sub>3</sub>–NH<sub>3</sub><sup>+</sup>.',
+      solution: '<p>N forme 4 liaisons : aucun doublet non liant, et la charge ⊕.</p>' })] },
   ]);
   return carte;
 }
