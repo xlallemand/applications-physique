@@ -98,6 +98,24 @@
   /* ===== Cours des modules 1, 3 et 4 (moteur commun assets/cours.js) ===== */
   .er-etape .cv-regle { text-align: center; font-size: 1.05rem; font-weight: 800; margin: 10px 0; line-height: 1.5; color: var(--ink); }
   .er-etape .cv-ecart { margin-top: 12px; }
+  /* tableaux des préfixes sur téléphone : tout tient dans la largeur, l'exemple passe sous la valeur */
+  .cv-ex-tel { display: none; }
+  @media (max-width: 480px) {
+    .cv-tab-prefixes .cv-ex-col { display: none; }
+    .cv-tab-prefixes .cv-ex-tel { display: block; font-size: .85em; color: var(--ink-2); }
+    .cv-tab-prefixes .cv-egal { display: block; }
+    .cours-bloc > .crs-defile:has(.cv-tab-prefixes) { margin: 0 -10px; max-width: none; }
+    .crs-tab.cv-tab-prefixes th, .som-tab.cv-tab-prefixes th { white-space: normal; padding: 5px 4px; font-size: .8rem; }
+    .crs-tab.cv-tab-prefixes td, .som-tab.cv-tab-prefixes td { padding: 5px 4px; }
+  }
+  @media (max-width: 375px) {
+    .crs-tab.cv-tab-prefixes th, .som-tab.cv-tab-prefixes th { padding: 5px 3px; font-size: .7rem; }
+    .crs-tab.cv-tab-prefixes td, .som-tab.cv-tab-prefixes td { padding: 5px 3px; font-size: .8rem; }
+  }
+  @media (max-width: 345px) {
+    .crs-tab.cv-tab-prefixes th, .som-tab.cv-tab-prefixes th { padding: 5px 2px; font-size: .66rem; }
+    .crs-tab.cv-tab-prefixes td, .som-tab.cv-tab-prefixes td { padding: 5px 2px; font-size: .76rem; }
+  }
   .crs-tab tr.cv-base td { background: var(--cle-bg); font-weight: 800; }
   /* figure : 1 dm² = 100 cm² */
   .cv-fig { margin: 14px 0 0; text-align: center; }
@@ -424,7 +442,7 @@
   <section class="er-card">
     <h3 class="cours-titre">Les préfixes SI</h3>
     <div class="cle"><p>Chaque préfixe correspond à une <b>puissance de 10</b> : 1 km = 10<sup>3</sup> m = 1 000 m.</p></div>
-    <div class="som-defile"><table class="som-tab"><tr><th>Préfixe</th><th>Symbole</th><th>Puissance de 10</th><th>Valeur</th></tr><tr><td>téra</td><td><b>T</b></td><td>10<sup>12</sup></td><td>1 000 000 000 000</td></tr><tr><td>giga</td><td><b>G</b></td><td>10<sup>9</sup></td><td>1 000 000 000</td></tr><tr><td>méga</td><td><b>M</b></td><td>10<sup>6</sup></td><td>1 000 000</td></tr><tr><td>kilo</td><td><b>k</b></td><td>10<sup>3</sup></td><td>1 000</td></tr><tr><td>hecto</td><td><b>h</b></td><td>10<sup>2</sup></td><td>100</td></tr><tr><td>déca</td><td><b>da</b></td><td>10<sup>1</sup></td><td>10</td></tr><tr><td>(aucun)</td><td><b>—</b></td><td>10<sup>0</sup></td><td>1</td></tr><tr><td>déci</td><td><b>d</b></td><td>10<sup>−1</sup></td><td>0,1</td></tr><tr><td>centi</td><td><b>c</b></td><td>10<sup>−2</sup></td><td>0,01</td></tr><tr><td>milli</td><td><b>m</b></td><td>10<sup>−3</sup></td><td>0,001</td></tr><tr><td>micro</td><td><b>µ</b></td><td>10<sup>−6</sup></td><td>0,000 001</td></tr><tr><td>nano</td><td><b>n</b></td><td>10<sup>−9</sup></td><td>0,000 000 001</td></tr></table></div>
+    <div class="som-defile"><table class="som-tab cv-tab-prefixes"><tr><th>Préfixe</th><th>Symbole</th><th>Puissance de 10</th><th>Valeur</th></tr><tr><td>téra</td><td><b>T</b></td><td>10<sup>12</sup></td><td>1 000 000 000 000</td></tr><tr><td>giga</td><td><b>G</b></td><td>10<sup>9</sup></td><td>1 000 000 000</td></tr><tr><td>méga</td><td><b>M</b></td><td>10<sup>6</sup></td><td>1 000 000</td></tr><tr><td>kilo</td><td><b>k</b></td><td>10<sup>3</sup></td><td>1 000</td></tr><tr><td>hecto</td><td><b>h</b></td><td>10<sup>2</sup></td><td>100</td></tr><tr><td>déca</td><td><b>da</b></td><td>10<sup>1</sup></td><td>10</td></tr><tr><td>(aucun)</td><td><b>—</b></td><td>10<sup>0</sup></td><td>1</td></tr><tr><td>déci</td><td><b>d</b></td><td>10<sup>−1</sup></td><td>0,1</td></tr><tr><td>centi</td><td><b>c</b></td><td>10<sup>−2</sup></td><td>0,01</td></tr><tr><td>milli</td><td><b>m</b></td><td>10<sup>−3</sup></td><td>0,001</td></tr><tr><td>micro</td><td><b>µ</b></td><td>10<sup>−6</sup></td><td>0,000 001</td></tr><tr><td>nano</td><td><b>n</b></td><td>10<sup>−9</sup></td><td>0,000 000 001</td></tr></table></div>
     <p>Les exposants des préfixes principaux vont de 3 en 3 : +12 (T), +9 (G), +6 (M), +3 (k), 0, −3 (m), −6 (µ), −9 (n).</p>
   </section>
   <section class="er-card">
@@ -1449,17 +1467,17 @@ const CV = (function () {
 
   function m1e1(c) {
     const carte = c.carte('1. Les préfixes : des puissances de 10');
-    const L = (n, s, e, v, ex) => `<tr${s ? '' : ' class="cv-base"'}><td>${n}</td><td><b>${s || '—'}</b></td><td>${pw(e)}${s ? '' : ' = 1'}</td><td>${v}</td><td>${ex}</td></tr>`;
+    const L = (n, s, e, v, ex) => `<tr${s ? '' : ' class="cv-base"'}><td>${n}</td><td><b>${s || '—'}</b></td><td>${pw(e)}${s ? '' : '<span class="cv-egal"> = 1</span>'}</td><td>${v}<span class="cv-ex-tel">${ex}</span></td><td class="cv-ex-col">${ex}</td></tr>`;
     c.ajouter(carte, `<div class="cours-bloc">
         <p>Dans le Système International (SI), on ajoute des <b>préfixes</b> devant les unités de base (mètre, gramme, seconde, ampère, litre…) pour exprimer des grandeurs très grandes ou très petites, sans écrire de longues suites de zéros.</p>
         <div class="cle"><p>Chaque préfixe correspond à une <b>puissance de 10</b>. Par exemple, le préfixe <b>k</b> (kilo) vaut 10<sup>3</sup> = 1&nbsp;000, donc <b>1 km = 1&nbsp;000 m</b>.</p></div>
         <p class="cv-ecart"><b>Le tableau des préfixes SI</b></p>
-        <div class="crs-defile"><table class="crs-tab">
-          <tr><th>Préfixe</th><th>Symbole</th><th>Puissance de 10</th><th>Valeur décimale</th><th>Exemple</th></tr>
+        <div class="crs-defile"><table class="crs-tab cv-tab-prefixes">
+          <tr><th>Préfixe</th><th>Symbole</th><th>Puissance de 10</th><th>Valeur décimale<span class="cv-ex-tel">et exemple</span></th><th class="cv-ex-col">Exemple</th></tr>
           ${L('téra', 'T', 12, '1 000 000 000 000', '1 To (téraoctet)')}${L('giga', 'G', 9, '1 000 000 000', '1 Go (gigaoctet)')}
           ${L('méga', 'M', 6, '1 000 000', '1 MHz (mégahertz)')}${L('kilo', 'k', 3, '1 000', '1 km (kilomètre)')}
           ${L('hecto', 'h', 2, '100', '1 hPa (hectopascal)')}${L('déca', 'da', 1, '10', '1 dam (décamètre)')}
-          ${L('— (aucun)', '', 0, '1', '1 m (mètre)')}${L('déci', 'd', -1, '0,1', '1 dL (décilitre)')}
+          ${L('<span class="cv-ex-col">— (</span>aucun<span class="cv-ex-col">)</span>', '', 0, '1', '1 m (mètre)')}${L('déci', 'd', -1, '0,1', '1 dL (décilitre)')}
           ${L('centi', 'c', -2, '0,01', '1 cm (centimètre)')}${L('milli', 'm', -3, '0,001', '1 mA (milliampère)')}
           ${L('micro', 'µ', -6, '0,000 001', '1 µm (micromètre)')}${L('nano', 'n', -9, '0,000 000 001', '1 nm (nanomètre)')}
         </table></div>

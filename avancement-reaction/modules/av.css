@@ -147,11 +147,22 @@ sub, sup { font-size: .7em; line-height: 0; }
 @media (max-width: 560px) {
   .av-tab { font-size: .82rem; }
   .av-tab th, .av-tab td { padding: 6px 5px; white-space: normal; }
-  .av-tab thead th.av-esp { padding-left: 9px; padding-right: 9px; }
-  .av-tete-mol { --er-k: .7; }
+  .av-tab thead th.av-esp { padding-left: 8px; padding-right: 8px; }
+  .cours-exemple .av-tab-wrap { margin-left: -12px; margin-right: -12px; }   /* tableau d'un exemple : toute la largeur de l'encadré */
+  .av-tete-mol { --er-k: .55; }
   .av-long { display: none; }
   .av-court { display: inline; }
   .av-egal { display: block; white-space: nowrap; }   /* résultat du calcul sur sa propre ligne */
+}
+
+/* très petit téléphone : le tableau tient encore sans défiler */
+@media (max-width: 345px) {
+  .av-tab { font-size: .74rem; }
+  .av-tab tr.pont td { font-size: .72rem; }
+  .av-tab th, .av-tab td { padding: 6px 3px; }
+  .av-tab thead th.av-esp { padding-left: 6px; padding-right: 6px; }
+  .av-tab thead th.av-op-fleche { padding-left: 10px; }
+  .av-tete-mol { --er-k: .45; }
 }
 
 /* ---------- Étapes de l'exercice ---------- */

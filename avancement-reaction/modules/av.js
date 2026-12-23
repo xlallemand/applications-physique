@@ -725,7 +725,7 @@
     }
     if (ouvert('cours')) corps += `<tr><td class="etat">en cours</td><td class="x">x</td>${esp.map((_, j) => `<td>${cas('cours', j, `${fmt(c.n0[j], c.mode)} ${k.signe(j)} ${coefX(c.c[j])}x`)}</td>`).join('')}</tr>`;
     if (!guide || this.saisies.final || this.saisies.hyp || this.saisies.concl) {
-      corps += `<tr class="final"><td class="etat">final</td><td class="x">x<sub>max</sub>${this.cases.xmax ? ' = ' + this.cases.xmax : ''}</td>${esp.map((_, j) => `<td>${cas('final', j, '')}</td>`).join('')}</tr>`;
+      corps += `<tr class="final"><td class="etat">final</td><td class="x">x<sub>max</sub>${this.cases.xmax ? '<span class="av-egal"> = ' + this.cases.xmax + '</span>' : ''}</td>${esp.map((_, j) => `<td>${cas('final', j, '')}</td>`).join('')}</tr>`;
     }
     const t = this.el.querySelector('[data-x="tab"]');
     t.innerHTML = `<table class="av-tab"><thead>${tete}</thead><tbody>${corps}</tbody></table>` +
@@ -911,7 +911,7 @@
     const K = calculer(q), mode = o.mode || 'decimal', f = v => fmt(v, mode);
     const tete = `<tr><th>État</th><th><span class="av-long">Avancement</span><span class="av-court">Av.</span></th>${enteteEspeces(q, o.molecules)}</tr>`;
     let corps = `<tr><td class="etat">initial</td><td class="x">0</td>${K.esp.map((_, j) => `<td>${f(q.n0[j])}</td>`).join('')}</tr>`;
-    if (o.pont) corps += `<tr class="pont"><td class="etat">à chaque fois</td><td class="x">+1</td>${K.esp.map((s, j) => `<td>${K.signe(j)}${q.c[j]} ${fH(s)}</td>`).join('')}</tr>`;
+    if (o.pont) corps += `<tr class="pont"><td class="etat">à chaque fois</td><td class="x">+1</td>${K.esp.map((s, j) => `<td>${K.signe(j)}${q.c[j]} <span class="av-egal">${fH(s)}</span></td>`).join('')}</tr>`;
     corps += `<tr><td class="etat">en cours</td><td class="x">x</td>${K.esp.map((_, j) => `<td>${f(q.n0[j])} ${K.signe(j)} ${coefX(q.c[j])}x</td>`).join('')}</tr>`;
     corps += `<tr class="final"><td class="etat">final</td><td class="x">x<sub>max</sub><span class="av-egal"> = ${f(K.xmax)}</span></td>${K.esp.map((_, j) => `<td>${caseFinale(q, K, j, mode)}</td>`).join('')}</tr>`;
     return `<div class="av-tab-wrap"><table class="av-tab"><thead>${tete}</thead><tbody>${corps}</tbody></table>` +
