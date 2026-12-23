@@ -86,7 +86,7 @@
   const EXERCICES = [
     /* ---------- Exercice 1 ---------- */
     { id: '1', groupe: 'equilibre', titre: 'Déterminer un taux d\'avancement final', desc: 'Tableau d\'avancement, x<sub>f</sub>, x<sub>max</sub> et τ',
-      contexte: `<p>On introduit de la poudre de zinc (Zn) en excès dans un volume V = 200 mL d'une solution de chlorure d'argent (Ag<sup>+</sup>(aq) + Cl<sup>−</sup>(aq)) à la concentration C = 1,0 × 10<sup>−1</sup> ${MOLL}.</p>
+      contexte: `<p>On introduit de la poudre de zinc (Zn) en excès dans un volume V = 200 mL d'une solution de nitrate d'argent (Ag<sup>+</sup>(aq) + NO<sub>3</sub><sup>−</sup>(aq)) à la concentration C = 1,0 × 10<sup>−1</sup> ${MOLL}.</p>
         <p>La transformation est modélisée par la réaction d'équation : 2 Ag<sup>+</sup>(aq) + Zn(s) ⇄ 2 Ag(s) + Zn<sup>2+</sup>(aq)</p>
         <p>Dans l'état final, on mesure [Zn<sup>2+</sup>]<sub>f</sub> = 5,0 × 10<sup>−2</sup> ${MOLL}.</p>`,
       parties: () => [
