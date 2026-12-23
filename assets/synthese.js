@@ -195,6 +195,20 @@
     }).join('');
   }
 
+  /* Petit écran (téléphone) : les légendes, trop petites dans le dessin, sont remplacées par des numéros,
+     expliqués sous la figure dans une liste en taille normale.
+     reperes(l, vb) : l = [[x1, y1, x2, y2, texte]…] (trait de l'objet au numéro) ; vb : largeur de la figure */
+  const petit = () => window.innerWidth < 520;
+  function reperes(l, vb) {
+    const k = vb / 310;
+    return l.map(([x1, y1, x2, y2], i) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="synth-fil"/><circle cx="${x2}" cy="${y2}" r="${r1(11 * k)}" class="synth-num"/>` +
+      `<text x="${x2}" y="${r1(y2 + 4.5 * k)}" text-anchor="middle" class="synth-num-t" style="font-size:${r1(13 * k)}px">${i + 1}</text>`).join('');
+  }
+  const avecListe = (svg, textes) => `<div class="synth-etroit">${svg}<ol class="synth-legende">${textes.map((x, i) => `<li><b>${i + 1}</b><span>${x}</span></li>`).join('')}</ol></div>`;
+  // place des numéros du montage à reflux : point visé, puis centre du numéro
+  const REP_REFLUX = { refrigerant: [161, 222, 98, 226], sortie: [206, 108, 246, 72], entree: [206, 280, 250, 244], ballon: [141, 368, 84, 352], melange: [180, 396, 258, 392],
+    chauffe: [127, 400, 84, 392], support: [125, 470, 84, 470], potence: [36, 270, 72, 284], grains: [168, 405, 240, 425], ampouleCoulee: [250, 262, 268, 214] };
+
   // figure fixe : montage à reflux, réfrigérant à air, Dean-Stark, ampoule
   let nFig = 0;
   function figure(type, o) {
@@ -206,28 +220,35 @@
     const e = { support: true, chauffe: true, ballon: true, niveau: .55, grains: true, fixe: true, refrigerant: true, arrivee: 'bas', sortie: 'haut',
       eau: o.eau !== false, chauffage: o.chauffage, bicol: o.bicol || o.ampouleCoulee, ampouleCoulee: o.ampouleCoulee };
     let leg = o.legendes === true ? ['refrigerant', 'sortie', 'entree', 'ballon', 'melange', 'chauffe', 'support', 'potence'].concat(o.ampouleCoulee ? ['ampouleCoulee'] : []) : (o.legendes || []);
+    if (leg.length && petit()) {
+      const l = leg.map(k => REP_REFLUX[k].concat([esc((o.textes && o.textes[k]) || LEGENDES[k])]));
+      return avecListe(`<svg viewBox="0 20 320 515" class="synth-figure" role="img" aria-label="${esc(o.aria || 'Montage de chauffage à reflux')}">${dessinReflux(e, id)}${reperes(l, 320)}</svg>`, l.map(x => x[4]));
+    }
     return `<svg viewBox="${leg.length ? -80 : 0} 20 ${leg.length ? 530 : 320} 515" class="synth-figure" role="img" aria-label="${esc(o.aria || 'Montage de chauffage à reflux')}">${dessinReflux(e, id)}${legendes(leg, o.textes)}</svg>`;
   }
   function figureAir(o) {
-    const leg = o.legendes !== false;
-    return `<svg viewBox="0 0 380 300" class="synth-figure" role="img" aria-label="Chauffage avec un réfrigérant à air">
-      <rect x="20" y="284" width="340" height="6" class="synth-metal"/><rect x="40" y="30" width="6" height="254" class="synth-metal"/>
+    const leg = o.legendes !== false, et = leg && petit();
+    const l = [[171, 70, 212, 62, 'réfrigérant à air'], [186, 212, 232, 192, 'erlenmeyer'], [172, 226, 232, 222, 'réactifs'], [236, 262, 268, 262, 'agitateur magnétique chauffant']];
+    const s = `<svg viewBox="${et ? '10 22 280 276' : '0 0 380 300'}" class="synth-figure" role="img" aria-label="Chauffage avec un réfrigérant à air">
+      <rect x="20" y="284" width="${et ? 260 : 340}" height="6" class="synth-metal"/><rect x="40" y="30" width="6" height="254" class="synth-metal"/>
       <rect x="90" y="246" width="150" height="38" rx="8" class="synth-boitier"/><circle cx="112" cy="265" r="6" class="synth-metal"/><circle cx="218" cy="265" r="6" class="synth-metal"/>
       <path d="M140,246 L148,180 L148,150 L182,150 L182,180 L190,246 Z" class="synth-verre"/>
       <path d="M143,246 L149,200 L181,200 L187,246 Z" class="synth-liquide"/><rect x="157" y="236" width="16" height="5" rx="2.5" class="synth-grain"/>
       <path d="M140,246 L148,180 L148,150 M182,150 L182,180 L190,246 Z" class="synth-trait"/>
       <rect x="159" y="40" width="12" height="118" class="synth-verre"/><path d="M159,40 L159,158 M171,40 L171,158" class="synth-trait"/>
       ${bouchon(165, 158)}<path d="M46,120 L160,120" class="synth-pince"/>
-      ${leg ? `<line x1="171" y1="70" x2="250" y2="60" class="synth-fil"/>${txt(254, 64, 'réfrigérant à air', 'synth-leg', 'start')}
+      ${et ? reperes(l, 280) : leg ? `<line x1="171" y1="70" x2="250" y2="60" class="synth-fil"/>${txt(254, 64, 'réfrigérant à air', 'synth-leg', 'start')}
       <line x1="186" y1="220" x2="250" y2="200" class="synth-fil"/>${txt(254, 204, 'erlenmeyer', 'synth-leg', 'start')}
       <line x1="165" y1="232" x2="250" y2="228" class="synth-fil"/>${txt(254, 232, 'réactifs', 'synth-leg', 'start')}
       <line x1="236" y1="262" x2="250" y2="262" class="synth-fil"/>${txt(254, 260, 'agitateur magnétique', 'synth-leg', 'start')}${txt(254, 274, 'chauffant', 'synth-leg', 'start')}` : ''}
     </svg>`;
+    return et ? avecListe(s, l.map(x => x[4])) : s;
   }
   function figureDeanStark(o) {
-    const leg = o.legendes !== false;
+    const leg = o.legendes !== false, et = leg && petit();
+    const l = [[213, 80, 252, 80, 'réfrigérant'], [208, 232, 252, 222, 'phase organique (retombe dans le ballon)'], [208, 290, 252, 280, 'eau piégée (plus dense, au fond)'], [212, 330, 252, 334, 'tube gradué à robinet'], [62, 318, 36, 284, 'mélange réactionnel']];
     // ballon à gauche, bras latéral, tube gradué (piège) sous le réfrigérant
-    return `<svg viewBox="0 0 380 420" class="synth-figure" role="img" aria-label="Montage Dean-Stark">
+    const s = `<svg viewBox="${et ? '-5 5 300 412' : '0 0 380 420'}" class="synth-figure" role="img" aria-label="Montage Dean-Stark">
       <circle cx="90" cy="330" r="40" class="synth-verre"/><clipPath id="ds-cl"><circle cx="90" cy="330" r="39"/></clipPath>
       <rect x="40" y="335" width="100" height="40" class="synth-liquide" clip-path="url(#ds-cl)"/>
       <circle cx="90" cy="330" r="40" class="synth-trait" fill="none"/>
@@ -241,12 +262,13 @@
       <rect x="185" y="30" width="28" height="122" rx="9" class="synth-eau"/><rect x="195" y="16" width="8" height="150" class="synth-verre"/>
       <path d="M195,16 L195,166 M203,16 L203,166" class="synth-trait"/><rect x="185" y="30" width="28" height="122" rx="9" class="synth-trait"/>
       <rect x="50" y="370" width="80" height="40" rx="6" class="synth-boitier"/>
-      ${leg ? `<line x1="213" y1="80" x2="250" y2="80" class="synth-fil"/>${txt(254, 84, 'réfrigérant', 'synth-leg', 'start')}
+      ${et ? reperes(l, 300) : leg ? `<line x1="213" y1="80" x2="250" y2="80" class="synth-fil"/>${txt(254, 84, 'réfrigérant', 'synth-leg', 'start')}
       <line x1="208" y1="232" x2="250" y2="214" class="synth-fil"/>${txt(254, 210, 'phase organique', 'synth-leg', 'start')}${txt(254, 224, '(retombe dans le ballon)', 'synth-txt-p', 'start')}
       <line x1="208" y1="290" x2="250" y2="290" class="synth-fil"/>${txt(254, 286, 'eau piégée', 'synth-leg', 'start')}${txt(254, 300, '(plus dense, au fond)', 'synth-txt-p', 'start')}
       <line x1="212" y1="330" x2="250" y2="340" class="synth-fil"/>${txt(254, 344, 'tube gradué à robinet', 'synth-leg', 'start')}
       <line x1="50" y1="345" x2="20" y2="300" class="synth-fil"/>${txt(10, 294, 'mélange réactionnel', 'synth-leg', 'start')}` : ''}
     </svg>`;
+    return et ? avecListe(s, l.map(x => x[4])) : s;
   }
 
   /* ============================================================
@@ -308,6 +330,10 @@
   function figureAmpoule(o, id) {
     const e = { volume: .8, decante: true };
     const lg = o.legendes !== false;
+    if (lg && petit()) {
+      const l = [[A.cx + 50, 200, 246, 186, esc((o.haut && o.haut.nom) || 'phase la moins dense')], [A.cx + 30, 285, 236, 282, esc((o.bas && o.bas.nom) || 'phase la plus dense')], [A.cx + 16, A.robinet, 216, A.robinet + 4, 'robinet']];
+      return avecListe(`<svg viewBox="0 25 300 450" class="synth-figure" role="img" aria-label="${esc(o.aria || 'Ampoule à décanter : deux phases non miscibles')}">${dessinAmpoule(e, id)}${reperes(l, 300)}</svg>`, l.map(x => x[4]));
+    }
     return `<svg viewBox="0 0 ${lg ? 420 : 300} 480" class="synth-figure" role="img" aria-label="${esc(o.aria || 'Ampoule à décanter : deux phases non miscibles')}">${dessinAmpoule(e, id)}
       ${lg ? `<line x1="${A.cx + 50}" y1="200" x2="240" y2="190" class="synth-fil"/>${txt(244, 186, esc((o.haut && o.haut.nom) || 'phase la moins dense'), 'synth-leg', 'start')}
       <line x1="${A.cx + 30}" y1="285" x2="240" y2="290" class="synth-fil"/>${txt(244, 294, esc((o.bas && o.bas.nom) || 'phase la plus dense'), 'synth-leg', 'start')}

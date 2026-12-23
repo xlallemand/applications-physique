@@ -86,3 +86,13 @@
   .synth-flux { animation: none; }
   .synth-agite { animation: none; }
 }
+
+/* petit écran : numéros sur le dessin, légendes dessous */
+.synth-num { fill: var(--sheet); stroke: var(--accent); stroke-width: 1.6; }
+.synth-num-t { font: 800 13px var(--font-sans); fill: var(--accent-ink); }
+.synth-legende { list-style: none; margin: 6px 0 14px; padding: 0; display: grid; gap: 5px; font-size: .95rem; line-height: 1.35; }
+.synth-legende li { display: grid; grid-template-columns: 1.7em 1fr; gap: 8px; align-items: start; margin: 0; }
+.synth-legende b { box-sizing: border-box; width: 1.7em; height: 1.7em; display: grid; place-items: center; font-size: .85rem; border: 1.6px solid var(--accent); border-radius: 50%; color: var(--accent-ink); background: var(--sheet); }
+.synth-legende span { padding-top: .1em; }
+.synth-legende b.synth-gras { display: inline; width: auto; height: auto; border: none; background: none; font-size: 1em; color: var(--ink); }
+.synth-etroit .synth-txt, .synth-etroit .synth-txt-p { font-size: 12.5px; }
