@@ -279,8 +279,8 @@
   /* ============================================================
      SPECTRE
      ============================================================ */
-  function geomSpectre(W, H, fmax, amax, mb) {
-    const x0 = 50, x1 = W - 18, y0 = 30, y1 = H - (mb || 30);
+  function geomSpectre(W, H, fmax, amax, mb, marge) {
+    const x0 = 50, x1 = W - 18, y0 = 30 + (marge || 0), y1 = H - (mb || 30);
     return {
       W, H, x0, x1, y0, y1, fmax, amax,
       X: f => x0 + f / fmax * (x1 - x0),
@@ -295,7 +295,9 @@
     const fmax = o.fmax || plafondJoli(Math.max(...liste.map(r => r.f)) * 1.15 || 100);
     const amax = o.amax || plafondJoli(Math.max(...liste.map(r => r.a)) * 1.1 || 1);
     const bas = o.titreBas !== false;
-    return Object.assign(geomSpectre(o.W, o.H + (bas ? 16 : 0), fmax, amax, bas ? 46 : 30), { bas });
+    // étiquettes a₁, a₂… : marge en plus quand la plus haute raie arrive près du titre de l'axe
+    const marge = o.etiquettes && Math.max(...liste.map(r => r.a)) > .85 * amax ? 16 : 0;
+    return Object.assign(geomSpectre(o.W, o.H + (bas ? 16 : 0) + marge, fmax, amax, bas ? 46 : 30, marge), { bas, marge });
   }
   function svgSpectre(liste, o) {
     o = Object.assign({ H: 200, unite: 'V', uniteF: 'Hz', epais: 3 }, o);
@@ -306,7 +308,9 @@
     if (o.bande) {
       const xa = g.X(borne(o.bande[0], 0, fmax)), xb = g.X(borne(o.bande[1], 0, fmax));
       s.push(`<rect class="fo-bande" x="${xa}" y="${g.y0}" width="${Math.max(0, xb - xa)}" height="${g.y1 - g.y0}"/>`);
-      if (xb - xa > 60) s.push(`<text class="fo-txt fo-txt-bande" x="${(xa + xb) / 2}" y="${g.y0 + 13}" text-anchor="middle">bande passante</text>`);
+      // texte au milieu de la bande ; à droite de l'étiquette d'une raie qui se trouve à sa hauteur
+      const xm = (xa + xb) / 2, gene = o.etiquettes ? liste.filter(r => r.f && Math.abs(g.X(r.f) - xm) < 54 && g.Y(Math.min(r.a, amax)) < g.y0 + 32).pop() : null;
+      if (xb - xa > 60) s.push(`<text class="fo-txt fo-txt-bande" x="${gene ? g.X(gene.f) + 11 : xm}" y="${g.y0 + 13}" text-anchor="${gene ? 'start' : 'middle'}">bande passante</text>`);
     }
     // graduations verticales
     const pasA = o.pasA || pasExact(amax, [4, 5, 8, 10, 6, 3]);
@@ -326,8 +330,8 @@
       if (!o.etiqF || dans(o.etiqF, f)) s.push(`<text class="fo-txt" x="${x}" y="${g.y1 + 17}" text-anchor="middle">${etiq(f / kF)}</text>`);
     });
     s.push(`<line class="fo-axe" x1="${g.x0}" y1="${g.y1}" x2="${g.x1 + 4}" y2="${g.y1}"/>${pointe(g.x1 + 4, g.y1, 'droite')}`);
-    s.push(`<line class="fo-axe" x1="${g.x0}" y1="${g.y1}" x2="${g.x0}" y2="${g.y0 - 14}"/>${pointe(g.x0, g.y0 - 14, 'haut')}`);
-    s.push(`<text class="fo-titre" x="${g.x0 + 9}" y="${g.y0 - 12}">${o.titreA || sub('a', 'n', o.unite ? ` (en ${o.unite})` : '')}</text>`);
+    s.push(`<line class="fo-axe" x1="${g.x0}" y1="${g.y1}" x2="${g.x0}" y2="${g.y0 - 14 - g.marge}"/>${pointe(g.x0, g.y0 - 14 - g.marge, 'haut')}`);
+    s.push(`<text class="fo-titre" x="${g.x0 + 9}" y="${g.y0 - 12 - g.marge}">${o.titreA || sub('a', 'n', o.unite ? ` (en ${o.unite})` : '')}</text>`);
     s.push(`<text class="fo-titre" x="${g.x1 + 4}" y="${bas ? g.y1 + 36 : g.y1 - 8}" text-anchor="end">${o.titreF || `Fréquence (en ${o.uniteF})`}</text>`);
     // raies verticales fines
     liste.forEach(r => {
