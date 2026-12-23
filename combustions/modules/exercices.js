@@ -31,11 +31,11 @@
      bac A : 2 C10H22 + 31 O2 → 20 CO2 + 22 H2O ; nk = 500 × 10³ / 142 = 3 521 mol ;
        n(CO2) = 3,52 × 10⁴ mol ; m = 1 549 kg ; 1 549 × 560 / 24 ≈ 36 t ;
      bac B : m = 1 000 / 4,0 = 250 kg ; M = 162 g/mol ; n = 1 543 mol ≈ 1,5 × 10³ mol ;
-       n(CO2) = 6 × 1 543 = 9 259 mol ; m = 407 kg ≈ 4,0 × 10² kg.
+       n(CO2) = 6 × 1 543 = 9 259 mol ; m = 407 kg ≈ 4,1 × 10² kg.
    Écart avec la correction :
      bac B 2.2 : la correction arrondit n à 1,5 × 10³ mol avant de multiplier
        (9 × 10³ mol, donc 396 kg) ; avec n = 1 543 mol on trouve 407 kg.
-       On attend m ≈ 4,0 × 10² kg (les deux valeurs sont acceptées) et la
+       On attend m ≈ 4,1 × 10² kg (les deux valeurs sont acceptées) et la
        correction explique l'arrondi.
    ============================================================ */
 (function () {
@@ -486,9 +486,9 @@
           calc(`${frac(n('CO2'), 6)} = ${frac(n('C6H10O5'), 1)} donc ${n('CO2')} = 6 × ${n('C6H10O5')} = 6 × 1 543 = ${c(p10('9,26', '3') + ' mol')}`),
           { tol: .04, cs: 3, diag: v => (egal(v, 250e3 / 162, .04) ? 'Une molécule de cellulose donne 6 molécules de CO<sub>2</sub> : multiplie par 6.' : '') }),
         sci('Calcule la masse de dioxyde de carbone libérée pour obtenir 1 MWh.', `${m('CO2')} =`, 6 * 250e3 / 162 * 44 / 1e3, 'kg',
-          `${calc(`${m('CO2')} = ${n('CO2')} × ${Mf('CO2')} = ${p10('9,26', '3')} mol × 44 g/mol = ${p10('4,07', '5')} g ≈ ${c(p10('4,0', '2') + ' kg')}`)}
-          <p>La correction arrondit d'abord n à ${p10('1,5', '3')} mol : n(CO<sub>2</sub>) = 6 × ${p10('1,5', '3')} = ${p10('9', '3')} mol, puis m = ${p10('9', '3')} × 44 = 396 kg. Avec n = 1 543 mol, on trouve 407 kg.
-            Les deux arrondissent à ${p10('4,0', '2')} kg ; pour éviter cet écart, on garde la valeur non arrondie dans la calculatrice et on n'arrondit que le résultat final.</p>`,
+          `${calc(`${m('CO2')} = ${n('CO2')} × ${Mf('CO2')} = ${p10('9,26', '3')} mol × 44 g/mol = ${p10('4,07', '5')} g ≈ ${c(p10('4,1', '2') + ' kg')}`)}
+          <p>La correction arrondit d'abord n à ${p10('1,5', '3')} mol : n(CO<sub>2</sub>) = 6 × ${p10('1,5', '3')} = ${p10('9', '3')} mol, puis m = ${p10('9', '3')} × 44 = 396 kg. Cela fait environ ${p10('4,0', '2')} kg : les deux réponses sont acceptées.
+            Pour éviter cet écart, on garde la valeur non arrondie dans la calculatrice et on n'arrondit que le résultat final.</p>`,
           { tol: .04, diag: v => (egal(v, 6 * 250e3 / 162 * 44, .04) ? 'Ce résultat est en grammes : convertis en kg (÷ 1 000).' : egal(v, 250e3 / 162 * 44 / 1e3, .04) ? 'Utilise n(CO<sub>2</sub>) = 6 × n(cellulose), pas la quantité de cellulose.' : '') }),
         choix('2.3. Pourquoi la valeur trouvée est-elle très supérieure aux 40 kg par MWh de l\'ADEME ?', [
           o('pc', 'le pouvoir calorifique du bois est surestimé'),
