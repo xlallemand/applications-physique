@@ -435,8 +435,9 @@ window.SUIVI = {
    "dossier": "radioactivite",
    "titre": "Chapitre 12 : Radioactivité",
    "groupe": "Terminale STI2D",
-   "etape": "audit-en-cours",
-   "prefixe": "RA"
+   "etape": "choix",
+   "prefixe": "RA",
+   "note": "9 propositions"
   },
   {
    "dossier": "energie-nucleaire",
