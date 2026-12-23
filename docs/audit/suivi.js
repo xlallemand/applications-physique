@@ -635,7 +635,9 @@ window.SUIVI = {
    "dossier": "puissances-10",
    "titre": "Puissances de 10",
    "groupe": "Autres applications",
-   "etape": "a-auditer"
+   "etape": "choix",
+   "prefixe": "PX",
+   "note": "7 propositions"
   },
   {
    "dossier": "refraction",
