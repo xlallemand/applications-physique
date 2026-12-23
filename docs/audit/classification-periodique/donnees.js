@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "classification-periodique",
  "titre": "Audit : classification périodique",
  "date": "23/12/2026, branche TSpe",
- "resume": "<p>Application solide et sans erreur de chimie : chaque réponse fausse a une explication précise. Le vrai problème est sur téléphone : les colonnes des halogènes et des gaz nobles sont hors de l'écran.</p><p><b>6 propositions</b> (CL-01 à CL-06). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>6 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>Le tableau tient en entier sur un téléphone, les défis et situations réussis sont gardés, une fiche récapitulative est ajoutée.</p>",
  "verifie": [
   "Lecture du code de la série et des diagnostics, des situations du module 2 et des défis du module 1.",
   "Série « Défis » tirée 24 fois (240 questions) : toutes les mauvaises options essayées, 241 explications relevées et relues par sondage ; réponses numériques affichées puis retapées, toutes acceptées.",
@@ -22,11 +22,12 @@ window.AUDIT = {
    "prop": "Réduire les cases à 36 px sur téléphone (l'écriture de la configuration ne s'affiche alors que dans le panneau) et la bande « 10 colonnes cachées » à 10 px : les 8 colonnes tiennent dans 390 px.",
    "ou": "cp.css, tableau.js (ajuster)",
    "page": "modules/module_2_manip.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "76bc2bd",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Cases de 34 px à 390 px de large : les 8 colonnes sont visibles, la configuration est dans le panneau, le panneau gagne 40 px de hauteur. Les noms « halogènes » et « gaz nobles » ne se recouvrent plus."
   },
   {
    "id": "CL-02",
@@ -38,11 +39,12 @@ window.AUDIT = {
    "prop": "Garder dans le navigateur les pastilles déjà réussies.",
    "ou": "manip.js, cp.js (défis)",
    "page": "modules/module_2_manip.html",
-   "commit": "",
+   "commit": "5a34fe4",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Pastilles gardées dans le navigateur ; le module 2 s'ouvre sur la première situation pas encore faite."
   },
   {
    "id": "CL-03",
@@ -54,11 +56,12 @@ window.AUDIT = {
    "prop": "Une fiche d'une page avec le tableau légendé et quatre règles, au format des autres applications.",
    "ou": "nouvelle page fiche_1.html, PLAN de cp.js",
    "page": "index.html",
-   "commit": "",
+   "commit": "b34f5e5",
    "avant": "",
-   "apres": "",
+   "apres": "captures/03-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Fiche rattachée au module 1 : tableau légendé, ligne et colonne, ion, liaisons, familles."
   },
   {
    "id": "CL-04",
@@ -70,11 +73,12 @@ window.AUDIT = {
    "prop": "Garder cette phrase pour la correction et le message d'erreur ; consigne : « Utilise la configuration électronique de l'atome. »",
    "ou": "series.js (qLiaisons)",
    "page": "modules/module_3_questions.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "d1097e7",
+   "avant": "captures/04.jpg",
+   "apres": "captures/04-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Consigne : « Utilise la configuration électronique de l'atome. »"
   },
   {
    "id": "CL-05",
@@ -90,7 +94,8 @@ window.AUDIT = {
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Numéro en haut de la case, symbole en dessous."
   },
   {
    "id": "CL-06",
@@ -102,11 +107,13 @@ window.AUDIT = {
    "prop": "Correction automatique avec l'outil du dépôt, puis nouveau contrôle des pages affichées.",
    "ou": "cp.js, tableau.js, explorer.js",
    "page": "modules/module_1_simulation.html",
-   "commit": "",
+   "commit": "c6e0b29",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Espaces corrigées, pages affichées recontrôlées."
   }
- ]
+ ],
+ "phase": "resultat"
 };

@@ -593,10 +593,10 @@ window.SUIVI = {
    "dossier": "classification-periodique",
    "titre": "Classification périodique",
    "groupe": "Autres applications",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "CL",
-   "note": "Premier tour : 6 validées, 0 à modifier, 0 refusées",
-   "depart": "929a1ba"
+   "depart": "929a1ba",
+   "note": "6 modifications"
   },
   {
    "dossier": "conversions",
