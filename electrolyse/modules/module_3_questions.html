@@ -31,7 +31,7 @@ const nb = (q, label, valeur, unite, opts) => Object.assign({ type: 'nombre', q,
 const sc = (q, label, valeur, unite, opts) => Object.assign({ type: 'sci', q, label, valeur, unite, calc: true, cs: 2 }, opts);
 const F = 96500, NE = `n(${E})`, FTXT = 'F = 9,65 × 10<sup>4</sup> C·mol<sup>−1</sup>';
 // métaux déposés : ion, nombre d'électrons, masse molaire (g·mol⁻¹)
-const deX = X => (X.nom === 'or' ? 'd\'or' : 'de ' + X.nom);   // « de nickel », « d'or »
+const deX = X => (/^[aeo]/.test(X.nom) ? 'd\'' + X.nom : 'de ' + X.nom);   // « de nickel », « d'or », « d'argent »
 const METAUX = [
   { m: 'Ag', nom: 'argent', ion: 'Ag<sup>+</sup>', z: 1, M: 107.9 }, { m: 'Cu', nom: 'cuivre', ion: 'Cu<sup>2+</sup>', z: 2, M: 63.5 },
   { m: 'Ni', nom: 'nickel', ion: 'Ni<sup>2+</sup>', z: 2, M: 58.7 }, { m: 'Zn', nom: 'zinc', ion: 'Zn<sup>2+</sup>', z: 2, M: 65.4 },
