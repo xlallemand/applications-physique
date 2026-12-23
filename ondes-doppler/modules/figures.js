@@ -72,8 +72,12 @@
     return svg(W, H, s, `Écran d’oscilloscope${NB}: signal sinusoïdal${o.sens ? ', ' + o.sens.replace(/<[^>]+>/g, '') : ''}.`, 'od-fig-moyenne');
   }
 
+  // téléphone : les figures larges ont une version étroite, textes à 12 px au moins
+  const petit = () => window.innerWidth < 640;
+
   /* ---------- Longueur d'onde : l'onde à un instant donné ---------- */
   function figLambda() {
+    if (petit()) return figLambdaEtroite();
     const W = 470, H = 150, x0 = 40, lam = 120, yc = 80, A = 34;
     const p = [];
     for (let x = x0; x <= 450; x += 2) p.push([x, yc - A * Math.cos(2 * Math.PI * (x - x0 - 30) / lam)]);
@@ -83,6 +87,21 @@
     [xa, xb].forEach((x, i) => { s += `<circle cx="${x}" cy="${yc - A}" r="5" fill="${ENCRE}"/>` + txt(x, yc - A - 10, i ? 'B' : 'A', { a: 'middle', t: 13, g: 800, c: ENCRE }); });
     s += `<line x1="${xa}" y1="${yc - A}" x2="${xa}" y2="${yc + A + 14}" stroke="${ENCRE3}" stroke-dasharray="4 4"/><line x1="${xb}" y1="${yc - A}" x2="${xb}" y2="${yc + A + 14}" stroke="${ENCRE3}" stroke-dasharray="4 4"/>`;
     s += fl(xa, yc + A + 12, xb, yc + A + 12, ENCRE, { double: true, ep: 1.8, lt: 8 }) + `<rect x="${(xa + xb) / 2 - 11}" y="${yc + A - 2}" width="22" height="13" fill="#fff"/>` + txt((xa + xb) / 2, yc + A + 9, 'λ', { a: 'middle', t: 15, g: 800, c: ENCRE });
+    return svg(W, H, s, `Onde sinusoïdale à un instant donné${NB}: A et B, en phase, sont distants d’une longueur d’onde λ.`, 'od-fig-moyenne');
+  }
+
+  // la même figure sur 300 px de large
+  function figLambdaEtroite() {
+    const W = 300, H = 158, x0 = 36, lam = 84, yc = 78, A = 34, p = [];
+    for (let x = x0; x <= 284; x += 2) p.push([x, yc - A * Math.cos(2 * Math.PI * (x - x0 - 22) / lam)]);
+    let s = `<rect x="12" y="${yc - 18}" width="20" height="36" rx="4" fill="${COUL.E}"/>` + txt(4, yc + 34, 'source', { t: 13 });
+    s += path(p, { c: COUL.onde, ep: 2.4 }) + fl(36, 148, 290, 148, ENCRE2, { ep: 1.2, lt: 7 }) + txt(288, 141, 'x', { a: 'end', t: 13 });
+    const xa = x0 + 22 + lam, xb = xa + lam;
+    [xa, xb].forEach((x, i) => {
+      s += `<circle cx="${x}" cy="${yc - A}" r="5" fill="${ENCRE}"/>` + txt(x, yc - A - 10, i ? 'B' : 'A', { a: 'middle', t: 14, g: 800, c: ENCRE });
+      s += `<line x1="${x}" y1="${yc - A}" x2="${x}" y2="${yc + A + 22}" stroke="${ENCRE3}" stroke-dasharray="4 4"/>`;
+    });
+    s += fl(xa, yc + A + 20, xb, yc + A + 20, ENCRE, { double: true, ep: 1.8, lt: 8 }) + txt((xa + xb) / 2, yc + A + 15, 'λ', { a: 'middle', t: 16, g: 800, c: ENCRE });
     return svg(W, H, s, `Onde sinusoïdale à un instant donné${NB}: A et B, en phase, sont distants d’une longueur d’onde λ.`, 'od-fig-moyenne');
   }
 
@@ -160,6 +179,7 @@
   // etape : 0 (t = 0 seul), 1 (t = t₂ = T_E, sans les distances), 2 (tout, avec t₃ et T_R)
   function figDemo(etape) {
     etape = etape == null ? 2 : etape;
+    if (petit()) return figDemoEtroite(etape);
     const W = 580, xe0 = 110, xr = 500, xe2 = 220, y1 = 74, y2 = 214, H = etape ? (etape >= 2 ? 330 : 250) : 124;
     // émetteur et récepteur dessinés comme des petits boîtiers posés sur une ligne
     const boite = (x, y, c, n) => `<rect x="${x - 9}" y="${y - 20}" width="18" height="20" rx="3" fill="#fff" stroke="${c}" stroke-width="2.2"/>` + txt(x, y - 26, n, { a: 'middle', t: 14, g: 800, c });
@@ -186,6 +206,36 @@
       }
     }
     return svg(W, H, s, etape ? `Schéma de la démonstration${NB}: à t${NB}=${NB}0, E émet le premier bip, à la distance d de R, reçu à t₁${NB}=${NB}d${NB}/${NB}v${NB}; à t₂${NB}=${NB}T_E, E a avancé de v_E × T_E et émet le second bip, qui parcourt d − v_E × T_E et arrive à t₃${NB}=${NB}T_E + (d − v_E × T_E)${NB}/${NB}v${NB}; période reçue T_R${NB}=${NB}t₃ − t₁.` : `À t${NB}=${NB}0, E émet le premier bip, à la distance d de R${NB}; il arrive en R à t₁${NB}=${NB}d${NB}/${NB}v.`, 'od-fig-large');
+  }
+
+  // la même figure sur téléphone : les instants l'un sous l'autre (t = 0, t₂, t₃)
+  function figDemoEtroite(etape) {
+    const W = 312, xe0 = 34, xe2 = 104, xr = 284, y1 = 96, y2 = 236, y3 = 392, H = etape >= 2 ? 474 : etape ? 268 : 126;
+    const boite = (x, y, c, n) => `<rect x="${x - 9}" y="${y - 20}" width="18" height="20" rx="3" fill="#fff" stroke="${c}" stroke-width="2.2"/>` + txt(x, y - 26, n, { a: 'middle', t: 14, g: 800, c });
+    const T = (x, y, t, o) => txt(x, y, ecr(t), o);
+    const axe = y => `<line x1="8" y1="${y}" x2="${W - 8}" y2="${y}" stroke="${ENCRE2}" stroke-width="1.4"/>`;
+    const titre = (y, a) => T(8, y, a, { t: 13, g: 800, c: ENCRE });
+    // t = 0 : premier bip
+    let s = titre(18, 't = 0 : E émet le 1^{er} bip') + axe(y1) + boite(xe0, y1, COUL.E, 'E') + boite(xr, y1, COUL.R, 'R');
+    s += fl(xe0 + 14, y1 - 12, xr - 14, y1 - 12, COUL.onde, { double: true, ep: 1.6, lt: 8 }) + T((xe0 + xr) / 2, y1 - 20, 'd', { a: 'middle', t: 14, g: 800, c: COUL.onde });
+    s += T(W - 8, y1 + 20, '1^{er} bip reçu en R à t_1 = d / v', { a: 'end', t: 13, g: 700, c: COUL.R });
+    if (etape >= 1) {
+      // t = t₂ = T_E : second bip, une période plus tard
+      s += titre(y2 - 74, 't = t_2 = T_E : E émet le 2^{e} bip') + axe(y2) + boite(xe2, y2, COUL.E, 'E') + boite(xr, y2, COUL.R, 'R');
+      s += `<line x1="${xe0}" y1="${y2 - 26}" x2="${xe0}" y2="${y2 + 18}" stroke="${ENCRE3}" stroke-dasharray="4 4"/>`;
+      if (etape >= 2) {
+        s += `<line x1="${xe2}" y1="${y2}" x2="${xe2}" y2="${y2 + 18}" stroke="${ENCRE3}" stroke-dasharray="4 4"/>`;
+        s += fl(xe0, y2 + 14, xe2, y2 + 14, COUL.E, { double: true, ep: 1.8, lt: 7 }) + T(xe0, y2 + 33, 'v_E × T_E', { t: 13, g: 700, c: COUL.E });
+        s += fl(xe2 + 14, y2 - 12, xr - 14, y2 - 12, COUL.dist, { double: true, ep: 1.8, lt: 8 }) + T((xe2 + xr) / 2, y2 - 20, 'd − v_E × T_E', { a: 'middle', t: 14, g: 800, c: COUL.dist });
+        // t = t₃ : le second bip a parcouru d − v_E T_E
+        s += titre(y3 - 84, 't = t_3 : R reçoit le 2^{e} bip') + axe(y3) + boite(xr, y3, COUL.R, 'R');
+        s += `<line x1="${xe2}" y1="${y3 - 26}" x2="${xe2}" y2="${y3}" stroke="${ENCRE3}" stroke-dasharray="4 4"/>` + fl(xe2, y3 - 12, xr - 12, y3 - 12, COUL.onde, { ep: 1.8, lt: 8 }) + T((xe2 + xr) / 2 - 6, y3 - 20, 'trajet du 2^{e} bip', { a: 'middle', t: 13, c: COUL.onde });
+        s += T(W - 8, y3 + 20, 't_3 = T_E + (d − v_E × T_E) / v', { a: 'end', t: 13, g: 700, c: COUL.R });
+        s += T(W - 8, y3 + 37, 'moment d’émission + durée du trajet', { a: 'end', t: 13, c: ENCRE2 });
+        s += `<rect x="26" y="${y3 + 46}" width="260" height="30" rx="8" fill="#f3f0fa"/>` + T(W / 2, y3 + 66, 'période reçue : T_R = t_3 − t_1', { a: 'middle', t: 14, g: 800, c: ENCRE });
+      }
+    }
+    return svg(W, H, s, `Schéma de la démonstration${NB}: ${etape ? `à t${NB}=${NB}0, E émet le premier bip, reçu à t₁${NB}=${NB}d${NB}/${NB}v${NB}; à t₂${NB}=${NB}T_E, E a avancé de v_E × T_E et émet le second bip, reçu à t₃${NB}=${NB}T_E + (d − v_E × T_E)${NB}/${NB}v${NB}; période reçue T_R${NB}=${NB}t₃ − t₁.` : `E émet le premier bip à la distance d de R${NB}; il arrive en R à t₁${NB}=${NB}d${NB}/${NB}v.`}`, 'od-fig-large');
   }
 
   /* ---------- Vitesse radiale ---------- */
@@ -224,13 +274,13 @@
   }
   function figSpectre(o) {
     o = Object.assign({ k: 1.05, ref: true }, o);
-    const W = 460, L0 = 400, L1 = 700, x = 30, w = 400, h = 30;
+    const e = petit(), W = e ? 306 : 460, L0 = 400, L1 = 700, x = e ? 14 : 30, w = e ? 278 : 400, h = 30, tt = e ? 13 : 11;
     let s = '';
     let y = 18;
-    if (o.ref) { s += txt(x, y - 4, 'Spectre de référence (hydrogène au laboratoire)', { t: 11, c: ENCRE }) + bandeSpectre(x, y, w, h, RAIES_H, L0, L1); y += h + 26; }
-    s += txt(x, y - 4, 'Spectre de l’astre', { t: 11, c: ENCRE }) + bandeSpectre(x, y, w, h, RAIES_H.map(l => l * o.k), L0, L1);
+    if (o.ref) { s += txt(x, y - 4, 'Spectre de référence (hydrogène au laboratoire)', { t: tt, c: ENCRE }) + bandeSpectre(x, y, w, h, RAIES_H, L0, L1); y += h + 26; }
+    s += txt(x, y - 4, 'Spectre de l’astre', { t: tt, c: ENCRE }) + bandeSpectre(x, y, w, h, RAIES_H.map(l => l * o.k), L0, L1);
     y += h;
-    for (let l = L0; l <= L1; l += 50) s += `<line x1="${f1(x + (l - L0) / (L1 - L0) * w)}" y1="${y}" x2="${f1(x + (l - L0) / (L1 - L0) * w)}" y2="${y + 5}" stroke="${ENCRE2}"/>` + txt(x + (l - L0) / (L1 - L0) * w, y + 17, l === L1 ? '700 nm' : String(l), { a: l === L1 ? 'end' : 'middle', t: 10 });
+    for (let l = L0; l <= L1; l += 50) s += `<line x1="${f1(x + (l - L0) / (L1 - L0) * w)}" y1="${y}" x2="${f1(x + (l - L0) / (L1 - L0) * w)}" y2="${y + 5}" stroke="${ENCRE2}"/>` + txt(x + (l - L0) / (L1 - L0) * w, y + 17, l === L1 ? '700 nm' : e && l === 650 ? '' : String(l), { a: l === L1 ? 'end' : 'middle', t: e ? 12.5 : 10 });
     return svg(W, y + 24, s, `Raies d’absorption de l’hydrogène${NB}: spectre de référence et spectre de l’astre, décalé vers ${o.k > 1 ? 'le rouge' : 'le bleu'}.`, 'od-fig-large');
   }
 
