@@ -89,7 +89,7 @@
     if (donnee !== 'semi') etapes.push(O.partieDessin(m, { ecriture: 'semi', q: 'Formule semi-développée :' }));
     if (donnee !== 'topo') etapes.push(O.partieDessin(m, { ecriture: 'topo', q: 'Formule topologique :' }));
     if (donnee !== 'nom') etapes.push(partieNom(m, { ecriture: donnee, q: 'Nom :' }));
-    return enchainer(`<p><b>Ligne ${n}</b> : ${CASES[donnee]} donnée.</p>${donne}`, etapes,
+    return enchainer(`<p><b>Ligne ${n}</b> : ${CASES[donnee]} ${donnee === 'nom' ? 'donné' : 'donnée'}.</p>${donne}`, etapes,
       `<div class="nom-mols">${O.dessinHTML(m, { ecriture: 'semi', couleurs: r.couleurs, numeros: r.numeros })}${O.dessinHTML(m, { ecriture: 'topo', couleurs: r.couleurs, numeros: r.numeros })}</div><p class="nom-mol-n">${O.nomHTML(r.parties)}</p>${r.variantes.length ? `<p class="orga-note">On regroupe les deux méthyl (l'un sur le N, l'autre sur le C n° 4) : N,4-diméthyl ; le nom de la feuille, ${r.variantes[0]}, est accepté aussi.</p>` : ''}`);
   }
   const ex9 = (de, a) => () => EX9.slice(de - 1, a).map(ligne9);
