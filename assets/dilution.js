@@ -35,6 +35,9 @@
        materiel: [{ type: 'pipette' | 'fiole' | 'eprouvette' | 'becher' | 'erlenmeyer', volume }],
        bilan: HTML de l'onglet Bilan (par défaut : méthodes et protocole),
        textes: { mere, fille },     noms des deux solutions (par défaut « solution mère », « solution fille »)
+       hasard: [situations],        situations au hasard d'une visite précédente (sinon elles sont tirées)
+       garder(situations),          appelé à chaque changement : la page peut garder l'avancement
+       effacer(),                   bouton « Tout remettre à zéro » (affiché dès qu'une situation est commencée)
        surReussite(situation),      une situation réussie
        fait(),                      page à marquer comme faite (toutes les situations réussies, ou Bilan affiché)
      }
@@ -264,7 +267,8 @@
     opts.materielListe = (opts.materiel || MATERIEL).map(m => Object.assign({ id: `${m.type}-${m.volume}` }, m));
     const textes = Object.assign({ mere: 'Solution mère', fille: 'Solution fille' }, opts.textes);
     const sits = (opts.situations || []).map(s => preparer(s));
-    for (let k = 0; k < opts.aleatoires; k++) sits.push(preparer(aleatoire(opts, k)));
+    const nEcrites = sits.length;
+    for (let k = 0; k < opts.aleatoires; k++) sits.push(preparer((opts.hasard && opts.hasard[k]) || aleatoire(opts, k)));
     function preparer(s) {
       s.mere.vrai = s.mere.vrai || { c: s.mere.c, V: s.mere.V };
       s.fille.vrai = s.fille.vrai || { c: s.fille.c, V: s.fille.V };
@@ -306,9 +310,23 @@
     }
     function marquer() { if (!marque) { marque = true; if (opts.fait) opts.fait(); } }
     const reussie = s => s.etat.materielOk && s.etat.calculOk && s.etat.protocoleOk && (opts.gestes === true && gestesOn ? s.etat.gestesOk : true);
+    const commencee = s => s.etat.places || s.etat.materielOk || s.etat.protocoleOk;
+    // nouvelle situation tirée à la place de celle qui est réussie
+    function autreSituation() {
+      const k = sits.indexOf(sit);
+      sits[k] = preparer(aleatoire(opts, k - nEcrites));
+      sit = sits[k]; selection = []; onglet = 'schema';
+      message(''); afficher();
+    }
     function pastilles() {
       const b = zone.querySelector('.dil-sits');
-      b.innerHTML = sits.map((s, k) => `<button type="button" role="tab" data-sit="${k}" aria-selected="${s === sit}" class="${reussie(s) ? 'fait' : ''}">${reussie(s) ? '✓ ' : ''}${s.nom}</button>`).join('');
+      b.innerHTML = sits.map((s, k) => `<button type="button" role="tab" data-sit="${k}" aria-selected="${s === sit}" class="${reussie(s) ? 'fait' : ''}">${reussie(s) ? '✓ ' : ''}${s.nom}</button>${s === sit && s.aleatoire && reussie(s) ? '<button type="button" class="dil-autre" data-autre>↻ Autre situation</button>' : ''}`).join('')
+        + (opts.effacer && sits.some(commencee) ? '<button type="button" class="dil-autre" data-zero>↺ Tout remettre à zéro</button>' : '');
+      const autre = b.querySelector('[data-autre]'), zero = b.querySelector('[data-zero]');
+      if (autre) autre.onclick = autreSituation;
+      // deux appuis : le premier demande confirmation
+      if (zero) zero.onclick = () => { if (zero.dataset.sur) { opts.effacer(); return; } zero.dataset.sur = '1'; zero.textContent = 'Tout effacer ? Touche encore'; setTimeout(() => { delete zero.dataset.sur; zero.textContent = '↺ Tout remettre à zéro'; }, 4000); };
+      if (opts.garder) opts.garder(sits);
       b.querySelectorAll('[data-sit]').forEach(x => { x.onclick = () => { sit = sits[+x.dataset.sit]; selection = []; message(''); afficher(); }; });
       zone.querySelectorAll('[data-c]').forEach(c => {
         const e = sit.etat, ok = { materiel: e.materielOk, schema: e.calculOk, protocole: e.protocoleOk, gestes: e.gestesOk }[c.dataset.c];
@@ -320,7 +338,9 @@
       pastilles();
       if (reussie(sit) && !sit.etat.annonce) {
         sit.etat.annonce = true;
-        message(`<b>Situation réussie.</b> ${sits.every(reussie) ? 'Toutes les situations sont réussies : bravo !' : 'Choisis une autre situation (pastilles au-dessus de la figure).'}`, 'ok');
+        message(`<b>Situation réussie.</b> ${sits.every(reussie) ? 'Toutes les situations sont réussies : bravo !' : sit.aleatoire ? 'Touche « Autre situation » pour en avoir une nouvelle.' : 'Choisis une autre situation (pastilles au-dessus de la figure).'}${sit.aleatoire ? ' <button type="button" class="btn-small" data-autre2>↻ Autre situation</button>' : ''}`, 'ok');
+        const a2 = msgZ.querySelector('[data-autre2]');
+        if (a2) a2.onclick = autreSituation;
         if (opts.surReussite) opts.surReussite(sit);
       }
     }
@@ -413,7 +433,7 @@
         mere, fille, unite: sit.unite, aPlacer: !sit.etat.places, reserve: $('reserve'), textes: sit.textes, noms: textes,
         onRefus: m => message(`<b>Ce n'est pas ça.</b> ${m}`, 'refus'),
         onPlace: () => message(''),
-        onFini: () => { sit.etat.places = true; calcul(); },
+        onFini: () => { sit.etat.places = true; calcul(); if (opts.garder) opts.garder(sits); },
       });
       if (sit.etat.places) { $('reserve').remove(); calcul(); }
       return sch;
