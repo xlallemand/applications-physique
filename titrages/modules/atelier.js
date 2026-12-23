@@ -390,8 +390,11 @@
     const L = [`${fr(nT(S), a)} = ${fr(nB(S), b)}`, `⟺ ${fr(cvT(S), a)} = ${fr(cvB(S), b)}`,
       `⟺ ${S.bec.c.s} = ${fr(kx(b, cvT(S).replace(`${NB}×${NB}`, NB)), kx(a, S.bec.V.s))}`];
     if (cB != null) {
-      const nb = x => x.t.replace(/\s*(mol·L<sup>−1<\/sup>|mL)$/, '');
-      L.push(`= ${fr(kn(b, `${nb(S.bur.c)}${NB}×${NB}${nb(S.bur.V)}`), kn(a, nb(S.bec.V)))}`);
+      // concentration donnée avec sa conversion (« 20 mmol·L⁻¹ = 2,0 × 10⁻² mol·L⁻¹ ») : la conversion a sa ligne, le calcul garde la valeur en mol·L⁻¹
+      const conv = /\s=\s/.test(S.bur.c.t);
+      if (conv) L.push(`> conversion${NB}: ${S.bur.c.s} = ${S.bur.c.t}`);
+      const nb = x => x.t.split(/\s=\s/).pop().replace(/\s*(mol·L<sup>−1<\/sup>|mL)$/, '');
+      L.push(`${conv ? S.bec.c.s + ' ' : ''}= ${fr(kn(b, `${nb(S.bur.c)}${NB}×${NB}${nb(S.bur.V)}`), kn(a, nb(S.bec.V)))}`);
       L.push('> les deux volumes sont dans la même unité (mL)${NB}: pas de conversion.'.replace('${NB}', NB));
       L.push(`≈ <span class="c">${sci(cB, S.cs || 2)} ${MOLL}</span>`);
     }
