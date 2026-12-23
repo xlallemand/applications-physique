@@ -86,7 +86,7 @@ function etape2(c_) {
       <p>Production du dihydrogène :</p>
       <div class="cle"><p>• à partir du méthane (ressource fossile, non renouvelable et polluante) : CH<sub>4</sub> + 2 H<sub>2</sub>O → 4 H<sub>2</sub> + CO<sub>2</sub> ;</p>
         <p>• par électrolyse de l'eau : 2 H<sub>2</sub>O → 2 H<sub>2</sub> + O<sub>2</sub>. Elle peut être non polluante (selon l'origine de l'électricité).</p>
-        <p>La chaîne complète électricité → H<sub>2</sub> → électricité (électrolyse, compression, pile à combustible) a un rendement faible : environ 30 %.</p></div>
+        <p>La chaîne complète électricité → H<sub>2</sub> → électricité (électrolyse, compression, pile à combustible) a un rendement faible : environ 30 %.</p></div>
     </div>
     ${exemple(`<p>Le dihydrogène stocke l'énergie électrique.</p>
       ${demo(['> ① Électrolyse de l\'eau (transformation forcée)', '2 H<sub>2</sub>O → 2 H<sub>2</sub> + O<sub>2</sub>', '> E électrique → E chimique : l\'énergie est stockée dans H<sub>2</sub>.',
@@ -136,11 +136,11 @@ function etape3(c_) {
       sens === 'photo'
         ? versCours({ type: 'gabarit', q: 'Ajuste l\'équation de la photosynthèse.',
           morceaux: [{ v: 6, aria: 'Nombre de CO2' }, ' CO<sub>2</sub> + ', { v: 6, aria: 'Nombre de H2O' }, ' H<sub>2</sub>O → C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + ', { v: 6, aria: 'Nombre de O2' }, ' O<sub>2</sub>'],
-          diag: v => (v[0] !== 6 ? 'Les C : 6 atomes dans le glucose, donc 6 CO<sub>2</sub>.' : v[1] !== 6 ? 'Les H : 12 atomes dans le glucose, donc 6 H<sub>2</sub>O.' : 'Les O : 6 × 2 + 6 = 18 à gauche ; 6 dans le glucose, il en reste 12, soit 6 O<sub>2</sub>.'),
+          diag: v => (v[0] !== 6 ? 'Les C : 6 atomes dans le glucose, donc 6 CO<sub>2</sub>.' : v[1] !== 6 ? 'Les H : 12 atomes dans le glucose, donc 6 H<sub>2</sub>O.' : 'Les O : 6 × 2 + 6 = 18 à gauche ; 6 dans le glucose, il en reste 12, soit 6 O<sub>2</sub>.'),
           solution: '<p>6 CO<sub>2</sub> + 6 H<sub>2</sub>O → C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6 O<sub>2</sub></p>' })
         : versCours({ type: 'gabarit', q: 'Ajuste l\'équation de la respiration.',
           morceaux: ['C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + ', { v: 6, aria: 'Nombre de O2' }, ' O<sub>2</sub> → ', { v: 6, aria: 'Nombre de CO2' }, ' CO<sub>2</sub> + ', { v: 6, aria: 'Nombre de H2O' }, ' H<sub>2</sub>O'],
-          diag: v => (v[1] !== 6 ? 'Les C : 6 atomes dans le glucose, donc 6 CO<sub>2</sub>.' : v[2] !== 6 ? 'Les H : 12 atomes dans le glucose, donc 6 H<sub>2</sub>O.' : 'Les O : 6 × 2 + 6 = 18 à droite ; 6 dans le glucose, il en faut 12, soit 6 O<sub>2</sub>.'),
+          diag: v => (v[1] !== 6 ? 'Les C : 6 atomes dans le glucose, donc 6 CO<sub>2</sub>.' : v[2] !== 6 ? 'Les H : 12 atomes dans le glucose, donc 6 H<sub>2</sub>O.' : 'Les O : 6 × 2 + 6 = 18 à droite ; 6 dans le glucose, il en faut 12, soit 6 O<sub>2</sub>.'),
           solution: '<p>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6 O<sub>2</sub> → 6 CO<sub>2</sub> + 6 H<sub>2</sub>O</p>' }),
       versCours({ type: 'choix', q: 'Dans la photosynthèse, la forme d\'énergie stockée sous forme chimique est l\'énergie :', options: [o('l', 'lumineuse'), o('e', 'électrique'), o('t', 'thermique')], bonne: 'l',
         indices: { e: 'Pas de générateur ici : c\'est le Soleil qui fournit l\'énergie.', t: 'L\'énergie thermique est perdue ; la plante capte la lumière.' },
@@ -153,7 +153,7 @@ function aRetenir(c_) {
   const carte = c_.carte('À retenir');
   c_.ajouter(carte, `<div class="cle"><p>Stocker l'énergie sous forme chimique : transformation <b>forcée</b>. La restituer : transformation <b>spontanée</b>.</p></div>
     <div class="cle"><p>Accumulateur : charge forcée (E électrique → E chimique), décharge spontanée (E chimique → E électrique). Plomb (voitures thermiques), lithium (smartphones, voitures électriques).</p></div>
-    <div class="cle"><p>Pile à combustible : 2 H<sub>2</sub> + O<sub>2</sub> → 2 H<sub>2</sub>O (spontanée). H<sub>2</sub> obtenu à partir du méthane (fossile) ou par électrolyse de l'eau (chaîne électricité → H<sub>2</sub> → électricité : rendement d'environ 30 %).</p></div>
+    <div class="cle"><p>Pile à combustible : 2 H<sub>2</sub> + O<sub>2</sub> → 2 H<sub>2</sub>O (spontanée). H<sub>2</sub> obtenu à partir du méthane (fossile) ou par électrolyse de l'eau (chaîne électricité → H<sub>2</sub> → électricité : rendement d'environ 30 %).</p></div>
     <div class="cle"><p>Photosynthèse (forcée, énergie solaire) : 6 CO<sub>2</sub> + 6 H<sub>2</sub>O → C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6 O<sub>2</sub> ; respiration : la réaction inverse (spontanée).</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_4_questions.html">Questions du module 4 →</a>
       <a class="btn-secondary" style="text-decoration:none" href="module_5.html">Exercices</a>

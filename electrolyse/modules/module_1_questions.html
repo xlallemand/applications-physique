@@ -47,27 +47,27 @@ function spontanee() {
 function quotient() {
   const [cu, ag] = hasard([[1.0e-2, 1.0e-2], [0.10, 1.0e-2], [0.50, 2.0e-3], [0.20, 5.0e-2], [1.0e-2, 1.0e-1]]);
   const Q = cu / (ag * ag);
-  return { theme: 'Quotient de réaction', enonce: `<p>Pile cuivre-argent : Cu(s) + 2 Ag<sup>+</sup>(aq) ⇄ Cu<sup>2+</sup>(aq) + 2 Ag(s).</p><p>[Cu<sup>2+</sup>] = ${sci(cu, 2)} ${MOLL} ; [Ag<sup>+</sup>] = ${sci(ag, 2)} ${MOLL}.</p>`,
-    parties: [sc(`Calcule ${QR}.`, `${QR} =`, Q, '', {
+  return { theme: 'Quotient de réaction', enonce: `<p>Pile cuivre-argent : Cu(s) + 2 Ag<sup>+</sup>(aq) ⇄ Cu<sup>2+</sup>(aq) + 2 Ag(s).</p><p>[Cu<sup>2+</sup>] = ${sci(cu, 2)} ${MOLL} ; [Ag<sup>+</sup>] = ${sci(ag, 2)} ${MOLL}.</p>`,
+    parties: [sc(`Calcule ${QR}.`, `${QR} =`, Q, '', {
       diag: v => (proche(v, cu / ag, .03) ? 'Le coefficient 2 de Ag<sup>+</sup> devient un exposant : [Ag<sup>+</sup>]<sup>2</sup>.' : proche(v, ag * ag / cu, .03) ? 'Les produits au numérateur, les réactifs au dénominateur.' : 'Les solides n\'apparaissent pas dans Q<sub>r</sub>.'),
-      solution: demo([`${QR} = ${fr('[Cu<sup>2+</sup>]', '[Ag<sup>+</sup>]<sup>2</sup>')}`, `= ${fr(sci(cu, 2), `(${sci(ag, 2)})<sup>2</sup>`)}`, `= ${sci(Q, 2)}`]) })] };
+      solution: demo([`${QR} = ${fr('[Cu<sup>2+</sup>]', '[Ag<sup>+</sup>]<sup>2</sup>')}`, `= ${fr(sci(cu, 2), `(${sci(ag, 2)})<sup>2</sup>`)}`, `= ${sci(Q, 2)}`]) })] };
 }
 function sens() {
   const [qr, K] = hasard([['1,0 × 10<sup>2</sup>', '2,1 × 10<sup>15</sup>'], ['3,5', '1,9 × 10<sup>37</sup>'], ['5,0 × 10<sup>−3</sup>', '2,1 × 10<sup>15</sup>']]);
-  return { theme: 'Sens d\'évolution', enonce: `<p>Une pile est fabriquée avec ${QR}<sub>,i</sub> = ${qr} et K = ${K}.</p>`,
+  return { theme: 'Sens d\'évolution', enonce: `<p>Une pile est fabriquée avec ${QR}<sub>,i</sub> = ${qr} et K = ${K}.</p>`,
     parties: [fq.choix('La pile :', [o('d', 'débite : le système évolue dans le sens direct'), o('i', 'débite : le système évolue dans le sens inverse'), o('n', 'ne débite pas')], 'd', { colonne: true, melanger: false,
-      indices: { i: `${QR} < K : ${QR} doit augmenter pour atteindre K, donc sens direct.`, n: `${QR} ≠ K : le système n'est pas à l'équilibre, il évolue.` },
+      indices: { i: `${QR} < K : ${QR} doit augmenter pour atteindre K, donc sens direct.`, n: `${QR} ≠ K : le système n'est pas à l'équilibre, il évolue.` },
       solution: `<p>${QR} < K : évolution spontanée dans le sens direct, la pile débite.</p>` })] };
 }
 function usee() {
   const [q, b, opts, ind] = hasard([
-    ['Une pile est usée quand :', 'k', [o('k', `${QR} = K`), o('z', `${QR} = 0`), o('c', 'les concentrations sont égales')], 'Usée = à l\'équilibre : Q<sub>r</sub> = K, le système n\'évolue plus.'],
-    ['L\'intensité du courant débité par une pile usée vaut :', '0', [o('0', 'I = 0'), o('m', 'I maximale'), o('k', 'I = K')], 'À l\'équilibre, plus aucun électron n\'est échangé : I = 0.'],
+    ['Une pile est usée quand :', 'k', [o('k', `${QR} = K`), o('z', `${QR} = 0`), o('c', 'les concentrations sont égales')], 'Usée = à l\'équilibre : Q<sub>r</sub> = K, le système n\'évolue plus.'],
+    ['L\'intensité du courant débité par une pile usée vaut :', '0', [o('0', 'I = 0'), o('m', 'I maximale'), o('k', 'I = K')], 'À l\'équilibre, plus aucun électron n\'est échangé : I = 0.'],
   ]);
   return { theme: 'Pile usée', parties: [fq.choix(q, opts, b, { colonne: true, melanger: false, indice: ind, solution: `<p>${ind}</p>` })] };
 }
 function recharge() {
-  return { theme: 'Recharge', enonce: `<p>On recharge une pile usée (${QR} = K) avec un générateur.</p>`,
+  return { theme: 'Recharge', enonce: `<p>On recharge une pile usée (${QR} = K) avec un générateur.</p>`,
     parties: [fq.choix(`Pendant la recharge, ${QR} :`, [o('e', 's\'éloigne de K'), o('r', 'se rapproche de K'), o('k', 'reste égal à K')], 'e', { colonne: true, melanger: false,
       indices: { r: 'Se rapprocher de K, c\'est l\'évolution spontanée (la pile qui débite).', k: 'Le générateur force la réaction : les concentrations changent, donc Q<sub>r</sub> aussi.' },
       solution: `<p>La transformation est forcée : ${QR} s'éloigne de K.</p>` })] };
@@ -105,7 +105,7 @@ function critere() {
     ['1,0 × 10<sup>2</sup>', '4,0 × 10<sup>8</sup>', 's'], ['2,1 × 10<sup>15</sup>', '1,0 × 10<sup>6</sup>', 'f'],
     ['0', '25', 'f'], ['5,0 × 10<sup>12</sup>', '3,0 × 10<sup>4</sup>', 'f'], ['1,0', '1,0 × 10<sup>12</sup>', 's']]);
   const K = qi === '0' ? '8,2 × 10<sup>−26</sup>' : '2,1 × 10<sup>15</sup>';
-  return { theme: 'Critère d\'évolution', enonce: `<p>K = ${K}. Au cours de la transformation, ${QR} passe de ${QR}<sub>,i</sub> = ${qi} à ${QR}<sub>,f</sub> = ${qf}.</p>`,
+  return { theme: 'Critère d\'évolution', enonce: `<p>K = ${K}. Au cours de la transformation, ${QR} passe de ${QR}<sub>,i</sub> = ${qi} à ${QR}<sub>,f</sub> = ${qf}.</p>`,
     parties: [fq.choix('La transformation est :', [o('s', `spontanée : ${QR} se rapproche de K`), o('f', `forcée : ${QR} s'éloigne de K`)], b, { colonne: true, melanger: false,
       indice: `Compare ${QR}<sub>,i</sub> et ${QR}<sub>,f</sub> à K : ${QR} va-t-il vers K ou s'en éloigne-t-il ?`,
       solution: `<p>${b === 's' ? `${QR} augmente vers K : évolution spontanée.` : `${QR} s'éloigne de K : le critère d'évolution spontanée n'est pas respecté, la transformation est forcée.`}</p>` })] };

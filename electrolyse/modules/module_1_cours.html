@@ -54,22 +54,22 @@ function etape1(c_) {
         <p>Les électrons vont de l'anode vers la cathode dans les fils, le courant en sens inverse.</p></div>
       <div class="ph-lien-app"><p>Revois les piles en détail, si tu en as besoin.</p><a class="btn-small" href="../../equilibre-piles/modules/module_3c_cours.html" target="_blank" rel="noopener">Fonctionnement d'une pile →</a><a class="btn-small" href="../../pile/index.html" target="_blank" rel="noopener">Schéma d'une pile →</a></div>
       ${figPile({ g: AG, d: CU, R: true, anode: 'd', voir: { pol: true, e: true, I: true, ions: true, roles: true }, demiG: `Ag<sup>+</sup> + ${E} → Ag`, demiD: `Cu → Cu<sup>2+</sup> + 2 ${E}` })}
-      <div class="cle"><p>Quand ${QR} = K, l'équilibre est atteint : le système n'évolue plus, la pile ne débite plus (I = 0). La pile est <b>usée</b>.</p></div>
+      <div class="cle"><p>Quand ${QR} = K, l'équilibre est atteint : le système n'évolue plus, la pile ne débite plus (I = 0). La pile est <b>usée</b>.</p></div>
     </div>
-    ${exemple(`<p>Pile cuivre-argent : Cu(s) + 2 Ag<sup>+</sup>(aq) ⇄ Cu<sup>2+</sup>(aq) + 2 Ag(s), K<sub>1</sub> = 2,1 × 10<sup>15</sup>.</p>
-      <p><b>Pile neuve</b> : [Ag<sup>+</sup>] = [Cu<sup>2+</sup>] = 1,0 × 10<sup>−2</sup> ${MOLL}.</p>
-      ${demo([`${QR} = ${fr('[Cu<sup>2+</sup>]', '[Ag<sup>+</sup>]<sup>2</sup>')}`, `= ${fr('1,0 × 10<sup>−2</sup>', '(1,0 × 10<sup>−2</sup>)<sup>2</sup>')}`, `= ${c('1,0 × 10<sup>2</sup>')}`,
+    ${exemple(`<p>Pile cuivre-argent : Cu(s) + 2 Ag<sup>+</sup>(aq) ⇄ Cu<sup>2+</sup>(aq) + 2 Ag(s), K<sub>1</sub> = 2,1 × 10<sup>15</sup>.</p>
+      <p><b>Pile neuve</b> : [Ag<sup>+</sup>] = [Cu<sup>2+</sup>] = 1,0 × 10<sup>−2</sup> ${MOLL}.</p>
+      ${demo([`${QR} = ${fr('[Cu<sup>2+</sup>]', '[Ag<sup>+</sup>]<sup>2</sup>')}`, `= ${fr('1,0 × 10<sup>−2</sup>', '(1,0 × 10<sup>−2</sup>)<sup>2</sup>')}`, `= ${c('1,0 × 10<sup>2</sup>')}`,
         `> ${QR} < K<sub>1</sub> : la réaction se fait dans le sens direct, la pile débite.`])}
-      <p><b>Pile usée</b> : Cu / Cu<sup>2+</sup> (1,0 ${MOLL}) // Ag<sup>+</sup> (2,2 × 10<sup>−8</sup> ${MOLL}) / Ag.</p>
-      ${demo([`${QR} = ${fr('1,0', '(2,2 × 10<sup>−8</sup>)<sup>2</sup>')}`, `≈ ${c('2,1 × 10<sup>15</sup>')}`, `> ${QR} = K<sub>1</sub> : l'équilibre est atteint, plus de courant (I = 0 A).`])}`)}`);
+      <p><b>Pile usée</b> : Cu / Cu<sup>2+</sup> (1,0 ${MOLL}) // Ag<sup>+</sup> (2,2 × 10<sup>−8</sup> ${MOLL}) / Ag.</p>
+      ${demo([`${QR} = ${fr('1,0', '(2,2 × 10<sup>−8</sup>)<sup>2</sup>')}`, `≈ ${c('2,1 × 10<sup>15</sup>')}`, `> ${QR} = K<sub>1</sub> : l'équilibre est atteint, plus de courant (I = 0 A).`])}`)}`);
   const s = hasard(ETATS), Q = s.cu / (s.ag * s.ag), use = Math.abs(Math.log10(Q / K1)) < 0.05;
   c_.aToi(carte, [
-    { titre: 'Pile neuve ou usée ?', enonce: `<p>Pile cuivre-argent (K<sub>1</sub> = 2,1 × 10<sup>15</sup>) : [Cu<sup>2+</sup>] = ${ELY.cs(s.cu, 2)} ${MOLL} ; [Ag<sup>+</sup>] = ${sci(s.ag, 2)} ${MOLL}.</p>`, parties: [
-      versCours({ type: 'sci', q: `Calcule ${QR}.`, label: `${QR} =`, valeur: Q, unite: CALC, cs: 2, rel: .04,
-        diag: v => (proche(v, s.cu / s.ag, .05) ? '[Ag<sup>+</sup>] est élevée au carré (nombre stœchiométrique 2).' : proche(v, 1 / Q, .05) ? 'Produits au numérateur : [Cu<sup>2+</sup>] en haut.' : `${QR} = ${fr('[Cu<sup>2+</sup>]', '[Ag<sup>+</sup>]<sup>2</sup>')}`),
-        solution: demo([`${QR} = ${fr(ELY.cs(s.cu, 2), `(${sci(s.ag, 2)})<sup>2</sup>`)}`, `≈ ${sci(Q, 2)}`]) }),
+    { titre: 'Pile neuve ou usée ?', enonce: `<p>Pile cuivre-argent (K<sub>1</sub> = 2,1 × 10<sup>15</sup>) : [Cu<sup>2+</sup>] = ${ELY.cs(s.cu, 2)} ${MOLL} ; [Ag<sup>+</sup>] = ${sci(s.ag, 2)} ${MOLL}.</p>`, parties: [
+      versCours({ type: 'sci', q: `Calcule ${QR}.`, label: `${QR} =`, valeur: Q, unite: CALC, cs: 2, rel: .04,
+        diag: v => (proche(v, s.cu / s.ag, .05) ? '[Ag<sup>+</sup>] est élevée au carré (nombre stœchiométrique 2).' : proche(v, 1 / Q, .05) ? 'Produits au numérateur : [Cu<sup>2+</sup>] en haut.' : `${QR} = ${fr('[Cu<sup>2+</sup>]', '[Ag<sup>+</sup>]<sup>2</sup>')}`),
+        solution: demo([`${QR} = ${fr(ELY.cs(s.cu, 2), `(${sci(s.ag, 2)})<sup>2</sup>`)}`, `≈ ${sci(Q, 2)}`]) }),
       versCours({ type: 'choix', q: 'La pile :', options: [o('d', 'débite encore (sens direct)'), o('u', 'est usée : elle ne débite plus')], bonne: use ? 'u' : 'd', melanger: false,
-        indice: `Compare ${QR} à K<sub>1</sub>.`, solution: use ? `<p>${QR} ≈ K<sub>1</sub> : l'équilibre est atteint, la pile est usée (I = 0).</p>` : `<p>${QR} < K<sub>1</sub> : sens direct, la pile débite encore.</p>` }) ] },
+        indice: `Compare ${QR} à K<sub>1</sub>.`, solution: use ? `<p>${QR} ≈ K<sub>1</sub> : l'équilibre est atteint, la pile est usée (I = 0).</p>` : `<p>${QR} < K<sub>1</sub> : sens direct, la pile débite encore.</p>` }) ] },
   ]);
   return carte;
 }
@@ -93,14 +93,14 @@ function etape2(c_) {
       ${figPile({ g: AG, d: CU, gen: true, anode: 'g', voir: { pol: true, e: true, roles: true }, demiG: `Ag → Ag<sup>+</sup> + ${E}`, demiD: `Cu<sup>2+</sup> + 2 ${E} → Cu` })}
       ${demo(['> Le générateur force les électrons à aller de l\'argent vers le cuivre :', `Ag → Ag<sup>+</sup> + ${E} (× 2) : oxydation, l'argent est l'anode (reliée à la borne +)`,
         `Cu<sup>2+</sup> + 2 ${E} → Cu : réduction, le cuivre est la cathode (reliée à la borne −)`, c('Cu<sup>2+</sup> + 2 Ag → Cu + 2 Ag<sup>+</sup>'),
-        `> Au départ, la pile est usée : ${QR} = K<sub>1</sub>.`, `${QR} = ${fr('[Cu<sup>2+</sup>]', '[Ag<sup>+</sup>]<sup>2</sup>')}`,
+        `> Au départ, la pile est usée : ${QR} = K<sub>1</sub>.`, `${QR} = ${fr('[Cu<sup>2+</sup>]', '[Ag<sup>+</sup>]<sup>2</sup>')}`,
         '> Cu<sup>2+</sup> est consommé et Ag<sup>+</sup> est formé : Q<sub>r</sub> diminue, il s\'éloigne de K<sub>1</sub>.'])}`)}`);
   const P = hasard(PILES);
   c_.aToi(carte, [
     { titre: 'Le quotient de réaction', enonce: '<p>On recharge la pile cuivre-argent usée avec un générateur.</p>', parties: [
-      versCours({ type: 'choix', q: `Pendant la recharge, ${QR} = [Cu<sup>2+</sup>] / [Ag<sup>+</sup>]<sup>2</sup> :`, colonne: true,
+      versCours({ type: 'choix', q: `Pendant la recharge, ${QR} = [Cu<sup>2+</sup>] / [Ag<sup>+</sup>]<sup>2</sup> :`, colonne: true,
         options: [o('ok', 'diminue : il s\'éloigne de K'), o('pr', 'augmente : il se rapproche de K'), o('eg', 'reste égal à K')], bonne: 'ok',
-        indices: { pr: 'C\'est ce qui se passe quand la pile débite (transformation spontanée).', eg: 'La pile est usée au départ (Q<sub>r</sub> = K), mais la réaction forcée change les concentrations.' },
+        indices: { pr: 'C\'est ce qui se passe quand la pile débite (transformation spontanée).', eg: 'La pile est usée au départ (Q<sub>r</sub> = K), mais la réaction forcée change les concentrations.' },
         solution: '<p>Cu<sup>2+</sup> est consommé, Ag<sup>+</sup> est formé : Q<sub>r</sub> diminue et s\'éloigne de K (transformation forcée).</p>' }) ] },
     { titre: 'Recharger une autre pile', enonce: `<p>Quand la pile ${P.a}-${P.b} débite : ${P.eq}. On la recharge avec un générateur.</p>`, parties: [
       versCours({ type: 'choix', q: 'Pendant la recharge, l\'anode (oxydation) est l\'électrode de :', options: [o('a', P.a), o('b', P.b)], bonne: 'b', melanger: false,
@@ -121,9 +121,9 @@ function etape2(c_) {
 
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p>Transformation <b>spontanée</b> (pile qui débite) : ${QR} se rapproche de K. Pile usée : ${QR} = K, I = 0.</p></div>
+  c_.ajouter(carte, `<div class="cle"><p>Transformation <b>spontanée</b> (pile qui débite) : ${QR} se rapproche de K. Pile usée : ${QR} = K, I = 0.</p></div>
     <div class="cle"><p>Transformation <b>forcée</b> : un générateur impose le sens de circulation des électrons ; la réaction se fait dans le sens inverse, ${QR} <b>s'éloigne de K</b>.</p></div>
-    <div class="cle"><p>Anode = oxydation, cathode = réduction, toujours.</p></div>
+    <div class="cle"><p>Anode = oxydation, cathode = réduction, toujours.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1_simulation.html">Animation : recharger une pile →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#pile">Fiche récapitulative</a></div>`);
   return carte;

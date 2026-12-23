@@ -80,8 +80,8 @@
       }
       if (v.roles) {
         const pa = o.gen ? '' : ' (−)', pc = o.gen ? '' : ' (+)';
-        s += T(cg, 273, anG ? `anode${pa} : oxydation` : `cathode${pc} : réduction`, { t: 14.5, c: COUL.eTexte });
-        s += T(cd, 273, anG ? `cathode${pc} : réduction` : `anode${pa} : oxydation`, { t: 14.5, c: COUL.eTexte });
+        s += T(cg, 273, anG ? `anode${pa} : oxydation` : `cathode${pc} : réduction`, { t: 14.5, c: COUL.eTexte });
+        s += T(cd, 273, anG ? `cathode${pc} : réduction` : `anode${pa} : oxydation`, { t: 14.5, c: COUL.eTexte });
       }
     }
     if (o.demiG) s += T(cg, 300, o.demiG, { t: 15, g: 600 });
@@ -210,7 +210,7 @@
   function figPiscine() {
     let s = `<path d="M60 60 L150 30 H470 L380 60 Z" fill="${COUL.bleu}" stroke="${ENCRE}" stroke-width="1.6"/>`;
     s += `<path d="M60 60 V150 H380 V60 M380 150 L470 120 V30" fill="none" stroke="${ENCRE}" stroke-width="1.6"/><rect x="62" y="62" width="316" height="86" fill="${COUL.bleu}" opacity=".7"/>`;
-    s += T(100, 38, 'ℓ = 15 m', { t: 13, a: 'end' }) + T(310, 24, 'L = 25 m', { t: 13 }) + T(482, 80, '2,5 m', { t: 13, a: 'start' });
+    s += T(100, 38, 'ℓ = 15 m', { t: 13, a: 'end' }) + T(310, 24, 'L = 25 m', { t: 13 }) + T(482, 80, '2,5 m', { t: 13, a: 'start' });
     s += `<path d="M30 110 H58 M30 110 V210 H200 M382 110 H420 V210 H280" fill="none" stroke="${ENCRE2}" stroke-width="4"/>`;
     s += `<rect x="200" y="186" width="80" height="48" rx="6" fill="#fff" stroke="${ENCRE}" stroke-width="1.8"/>` + T(240, 214, 'électrolyseur', { t: 12, g: 700 });
     return cadre(520, 244, s, 'Piscine de largeur 15 m, de longueur 25 m et de profondeur 2,5 m ; l\'eau circule dans un électrolyseur.', 500);

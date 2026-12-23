@@ -208,7 +208,7 @@
       const k = faux[0][0], c = faux[0][1];
       let diag = '';
       if (k === 'demi') diag = diagDemi(c);
-      else if (k === 'roles') diag = 'Anode = oxydation (les électrons y sont produits), cathode = réduction (ils y sont consommés), comme dans une pile.';
+      else if (k === 'roles') diag = 'Anode = oxydation (les électrons y sont produits), cathode = réduction (ils y sont consommés), comme dans une pile.';
       else if (k === 'e') diag = 'Les électrons sont produits à l\'anode : ils en partent vers le générateur ; ils arrivent à la cathode, où ils sont consommés.';
       else diag = etat.pol.g === etat.pol.d ? 'Un générateur a une borne + et une borne −.' : 'Les électrons partis de l\'anode entrent dans le générateur par sa borne + ; ils en ressortent par la borne −, vers la cathode. La polarité s\'écrit sur le générateur.';
       api.erreur(`${faux.length > 1 ? `${faux.length} éléments sont faux (en rouge).` : 'Un élément est faux (en rouge).'} ${diag}`);

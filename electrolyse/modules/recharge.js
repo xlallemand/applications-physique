@@ -37,7 +37,7 @@
 
   function simRecharge(zone) {
     const bilan = `<div class="ely-bilan">
-      <div class="cle"><p>Une pile qui débite est le siège d'une transformation <b>spontanée</b> : ${QR} augmente jusqu'à K. Quand ${QR} = K, I = 0 : la pile est <b>usée</b>.</p></div>
+      <div class="cle"><p>Une pile qui débite est le siège d'une transformation <b>spontanée</b> : ${QR} augmente jusqu'à K. Quand ${QR} = K, I = 0 : la pile est <b>usée</b>.</p></div>
       <div class="cle"><p>Un générateur impose un courant de sens opposé : la réaction se fait dans le sens inverse, ${QR} <b>s'éloigne</b> de K. C'est une transformation <b>forcée</b> : la pile se recharge.</p></div>
       <div class="cle"><p>Les rôles s'échangent : pendant la recharge, l'argent est oxydé (anode, reliée à la borne + du générateur) et les ions cuivre(II) sont réduits (cathode, borne −).</p></div></div>`;
     const C_ = ELY.cadre(zone, {
@@ -57,8 +57,8 @@
             <button type="button" data-k="deb" aria-pressed="true">Débiter dans une lampe</button><button type="button" data-k="rech" aria-pressed="false">Brancher le générateur</button></div>
           <span class="ely-lab">Noms des électrodes</span><div class="ely-seg" data-a="noms" role="group" aria-label="Noms des électrodes">
             <button type="button" data-k="oui" aria-pressed="true">Montrés</button><button type="button" data-k="non" aria-pressed="false">À trouver</button></div>
-          <p class="ely-p ely-petit">Cu(s) + 2 Ag<sup>+</sup>(aq) ⇄ Cu<sup>2+</sup>(aq) + 2 Ag(s) ; K = ${KTXT}.</p>
-          <p class="ely-p ely-petit">État initial : [Ag<sup>+</sup>] = [Cu<sup>2+</sup>] = 1,0 × 10<sup>−2</sup> ${MOLL}, soit ${QR} = 1,0 × 10<sup>2</sup>.</p>` },
+          <p class="ely-p ely-petit">Cu(s) + 2 Ag<sup>+</sup>(aq) ⇄ Cu<sup>2+</sup>(aq) + 2 Ag(s) ; K = ${KTXT}.</p>
+          <p class="ely-p ely-petit">État initial : [Ag<sup>+</sup>] = [Cu<sup>2+</sup>] = 1,0 × 10<sup>−2</sup> ${MOLL}, soit ${QR} = 1,0 × 10<sup>2</sup>.</p>` },
         { id: 'defis', html: '<div data-a="zoneDefis"></div>' },
         { id: 'bilan', html: bilan },
       ],
@@ -79,7 +79,7 @@
         if (LK - l2 < 0.02) { l2 = LK; st.usee = true; st.aEteUsee = true; }
         st.d = st.usee ? D_USEE : dDe(Math.pow(10, l2));
         st.sensQ = 1;
-        if (st.usee) { arreter(); C_.message(`${QR} = K : la pile ne débite plus (I = 0), elle est <b>usée</b>. Branche le générateur pour la recharger.`, 'ok'); }
+        if (st.usee) { arreter(); C_.message(`${QR} = K : la pile ne débite plus (I = 0), elle est <b>usée</b>. Branche le générateur pour la recharger.`, 'ok'); }
       } else {
         if (st.d >= DMAX) return;
         st.d = Math.min(DMAX, Math.max(st.d, D_USEE) + dt * 0.0012);
@@ -100,7 +100,7 @@
       if (st.enMarche) st.anim = requestAnimationFrame(boucle);
     }
     function lancer() {
-      if (st.mode === 'deb' && st.usee) { C_.message(`La pile est usée (${QR} = K) : elle ne débite plus. Branche le générateur.`); return; }
+      if (st.mode === 'deb' && st.usee) { C_.message(`La pile est usée (${QR} = K) : elle ne débite plus. Branche le générateur.`); return; }
       if (st.mode === 'rech' && st.d >= DMAX) { C_.message('Les ions Cu<sup>2+</sup> sont épuisés : débite d\'abord dans la lampe, ou ↺ Recommencer.'); return; }
       st.enMarche = true; st.t = null; majLire();
       if (st.mode === 'deb') C_.message(`La pile débite : transformation spontanée, ${QR} augmente vers K.`);
@@ -112,7 +112,7 @@
     $('lire').onclick = () => { if (st.enMarche) arreter(); else lancer(); };
     $('pas').onclick = () => {
       arreter();
-      if (st.mode === 'deb' && st.usee) { C_.message(`La pile est usée (${QR} = K) : rien ne change.`); maj(); return; }
+      if (st.mode === 'deb' && st.usee) { C_.message(`La pile est usée (${QR} = K) : rien ne change.`); maj(); return; }
       const avant = lq();
       avancer(st.vit);
       glisserE(st.vit * 0.25);
@@ -200,7 +200,7 @@
       if (st.noms) {
         s += T(120, 286, role(anodeAg), { t: 16, g: 800, c: anodeAg ? COUL.Q : COUL.eTexte }) + T(360, 286, role(!anodeAg), { t: 16, g: 800, c: anodeAg ? COUL.eTexte : COUL.Q });
         if (act) s += T(120, 308, demiAg, { t: 15, g: 600 }) + T(360, 308, demiCu, { t: 15, g: 600 });
-        else s += T(240, 308, 'aucune réaction : I = 0', { t: 15, g: 600, c: ENCRE2 });
+        else s += T(240, 308, 'aucune réaction : I = 0', { t: 15, g: 600, c: ENCRE2 });
       } else {
         s += T(120, 286, 'anode ou cathode ?', { t: 16, g: 700, c: ENCRE2 }) + T(360, 286, 'anode ou cathode ?', { t: 16, g: 700, c: ENCRE2 });
       }
@@ -221,15 +221,15 @@
       j += `<circle cx="${f1(xQ)}" cy="${yj}" r="7" fill="${COUL.Q}" stroke="#fff" stroke-width="2"/>` + (Math.abs(xQ - xK) < 24 && !(st.enMarche && st.sensQ) ? tg(xQ - 12, yj - 8, QR, { t: 14, c: COUL.Q, g: 800, fond: true, a: 'end' })
         : tg(Math.min(W - 30, Math.max(30, xQ)), yj - (st.enMarche && st.sensQ ? 30 : 14), QR, { t: 14, c: COUL.Q, g: 800, fond: true }));
       svg += j;
-      const desc = `Pile cuivre-argent ${rech ? 'reliée à un générateur, borne + du côté de l\'argent' : 'qui débite dans une lampe'} ; Q_r = ${sci(Math.pow(10, lq()), 2).replace(/<sup>/g, '^').replace(/<[^>]+>/g, '')} ; K = 2,1 × 10^15.`;
+      const desc = `Pile cuivre-argent ${rech ? 'reliée à un générateur, borne + du côté de l\'argent' : 'qui débite dans une lampe'} ; Q_r = ${sci(Math.pow(10, lq()), 2).replace(/<sup>/g, '^').replace(/<[^>]+>/g, '')} ; K = 2,1 × 10^15.`;
       fig.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="ely-sim-svg" role="img" aria-label="${desc}">${svg}</svg>`;
     }
 
     function maj() {
       const I = intensite(), q = Math.pow(10, lq());
       const etat = st.mode === 'rech' ? (st.d >= DMAX ? 'recharge terminée' : st.enMarche ? 'recharge (forcée)' : 'générateur branché') : st.usee ? 'pile usée' : st.enMarche ? 'la pile débite (spontanée)' : 'pile prête à débiter';
-      $('valeurs').innerHTML = `<span class="ely-etat">${etat}</span><span>[Ag<sup>+</sup>] = <b>${sci(2 * st.d, 2)}</b> ${MOLL}</span><span>[Cu<sup>2+</sup>] = <b>${sci(0.015 - st.d, 2)}</b> ${MOLL}</span>` +
-        `<span>${QR} = <b style="color:${COUL.Q}">${st.usee ? KTXT : sci(q, 2)}</b></span><span>K = <b style="color:${COUL.K}">${KTXT}</b></span><span>I ≈ <b>${fmt(Math.round(I * 1000))}</b> mA</span>`;
+      $('valeurs').innerHTML = `<span class="ely-etat">${etat}</span><span>[Ag<sup>+</sup>] = <b>${sci(2 * st.d, 2)}</b> ${MOLL}</span><span>[Cu<sup>2+</sup>] = <b>${sci(0.015 - st.d, 2)}</b> ${MOLL}</span>` +
+        `<span>${QR} = <b style="color:${COUL.Q}">${st.usee ? KTXT : sci(q, 2)}</b></span><span>K = <b style="color:${COUL.K}">${KTXT}</b></span><span>I ≈ <b>${fmt(Math.round(I * 1000))}</b> mA</span>`;
       dessin();
       D.verifier({ usee: st.usee, aEteUsee: st.aEteUsee, mode: st.mode, lq: lq(), rep: st.rep });
     }
