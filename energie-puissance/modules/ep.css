@@ -359,3 +359,8 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ep-donnees { margin: 6px 0 0; padding-left: 18px; line-height: 1.6; }
 .ep-sim .cours-titre { margin-top: 0; }
 .ep-fig-leg { text-align: center; font-weight: 600; font-size: .9rem; color: var(--ink-2); margin: -4px 0 10px !important; }
+
+/* ---------- exercice repris en route : questions déjà faites, repliées ---------- */
+.ph-faites { background: var(--paper); border-radius: 14px; padding: 10px 14px; margin-bottom: 14px; }
+.ph-faites summary { cursor: pointer; font-weight: 700; color: var(--ink-2); min-height: 28px; }
+.ph-faites[open] summary { margin-bottom: 8px; }
