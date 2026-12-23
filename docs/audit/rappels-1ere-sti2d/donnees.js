@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "rappels-1ere-sti2d",
  "titre": "Audit : rappels de 1ère STI2D",
  "date": "23/12/2026, branche TSpe",
- "resume": "<p>Petite application claire et sans défaut de fonctionnement : chaque mauvais choix a son explication et la typographie est faite. Une question sur le dioxygène refuse une réponse vraie, et rien n'oblige l'élève à vérifier le OH à côté du =O.</p><p><b>5 propositions</b> (RP-01 à RP-05). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>5 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>5 propositions appliquées. 8 pages, les séries 1 et 2 et les 6 exercices rejoués sans erreur.</p>",
  "verifie": [
   "Lecture du texte affiché par les 2 pages de cours, les 2 séries, les 6 exercices et les 2 fiches, réponses et corrections comprises.",
   "Séries tirées 60 fois (600 questions par série) : aucune réponse juste refusée en dehors du constat RP1.",
@@ -22,11 +22,12 @@ window.AUDIT = {
    "prop": "Demander « Le dioxygène fait brûler les autres produits : quel pictogramme signale ce danger ? », ou remplacer « gaz sous pression » par un autre choix. Le bilan précise que la bouteille porte les deux.",
    "ou": "module_2_questions.html (question « Inflammable ou comburant ? »)",
    "page": "modules/module_2_questions.html",
-   "commit": "",
+   "commit": "519cbba",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "La question porte sur le danger « comburant » ; le bilan précise qu'une bouteille de dioxygène porte aussi « gaz sous pression »."
   },
   {
    "id": "RP-02",
@@ -38,11 +39,12 @@ window.AUDIT = {
    "prop": "Ajouter une molécule piège, l'acétone : « le C porte un =O mais pas de OH : ce n'est pas un groupe carboxyle » (sans demander le nom du groupe).",
    "ou": "rp.js, module_1_cours.html, module_1_questions.html",
    "page": "modules/module_1_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "5e5bdc8",
+   "avant": "captures/02.jpg",
+   "apres": "captures/02-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "L'acétone (un =O sans OH) dans le cours 1, la fiche et la série 1 : « ce n'est pas un groupe carboxyle », sans nommer le groupe."
   },
   {
    "id": "RP-03",
@@ -54,11 +56,12 @@ window.AUDIT = {
    "prop": "« Il en manque : compte aussi le OH du milieu », et mettre les groupes trouvés en évidence sur la molécule.",
    "ou": "module_1_questions.html",
    "page": "modules/module_1_questions.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "7b5bd04",
+   "avant": "captures/03.jpg",
+   "apres": "captures/03-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Un message par nombre faux ; quand il en manque, les groupes déjà comptés sont entourés sur la molécule."
   },
   {
    "id": "RP-04",
@@ -70,11 +73,12 @@ window.AUDIT = {
    "prop": "Ajouter des questions en situation : « du kérosène est renversé près d'un moteur chaud : que faire en premier ? » ou « quels équipements pour déboucher un évier à la soude ? ».",
    "ou": "module_2_questions.html, rp.js",
    "page": "modules/module_2_questions.html",
-   "commit": "",
+   "commit": "7c42fd1 777e69c",
    "avant": "",
-   "apres": "",
+   "apres": "captures/04-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "5 situations (kérosène, soude, white-spirit, butane, eau oxygénée), deux tirées à chaque série."
   },
   {
    "id": "RP-05",
@@ -86,11 +90,13 @@ window.AUDIT = {
    "prop": "Garder les questions déjà faites dans le navigateur et proposer « Reprendre à la question n », comme dans « Mouvement dans un champ uniforme ».",
    "ou": "modules/module_3.html, moteur de questions",
    "page": "modules/module_3.html",
-   "commit": "",
+   "commit": "3d1e6f7",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "L'exercice commencé est gardé : « Reprendre à la question n »."
   }
- ]
+ ],
+ "phase": "resultat"
 };

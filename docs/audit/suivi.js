@@ -503,10 +503,10 @@ window.SUIVI = {
    "dossier": "rappels-1ere-sti2d",
    "titre": "Rappels de 1ère STI2D",
    "groupe": "Terminale STI2D",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "RP",
-   "note": "Premier tour : 5 validées, 0 à modifier, 0 refusées",
-   "depart": "929a1ba"
+   "depart": "929a1ba",
+   "note": "5 modifications"
   },
   {
    "dossier": "combustions",
