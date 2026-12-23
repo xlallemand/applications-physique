@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terminale spé : exercices et corrections papier à modifier</title>
+<style>
+  /* Fichier autonome : mêmes noms de couleurs que assets/theme.css */
+  :root { --paper:#f3f1ec; --sheet:#fff; --ink:#16181d; --ink-2:#55585f; --line:#dfdbd2; --accent:#2952c8;
+    --cle-bg:#e6ecf9; --success-bg:#e7f3ed; --success-text:#075c40; --danger-bg:#fbecea; --danger-text:#8f2821; --encours-bg:#f8e9dc; --encours-text:#8f3f08; }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: 64px; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  main { max-width: 1240px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 8px; }
+  h2 { font-size: 1.2rem; margin: 0 0 12px; }
+  h3 { font-size: 1rem; margin: 16px 0 4px; }
+  p { margin: 6px 0; max-width: 80ch; }
+  nav, section { background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; margin: 16px 0; }
+  nav ul { margin: 0; padding: 0; list-style: none; columns: 3; column-gap: 24px; }
+  nav a { color: var(--accent); text-decoration: none; display: block; padding: 5px 0; }
+  nav a:hover { text-decoration: underline; }
+  nav span { color: var(--ink-2); font-size: .85rem; white-space: nowrap; }
+  /* filtres, toujours visibles en haut */
+  .filtres { position: sticky; top: 0; z-index: 2; background: var(--paper); border-bottom: 1px solid var(--line); padding: 10px 0; display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center; }
+  .filtres label { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; cursor: pointer; }
+  .filtres b { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; }
+  input { width: 20px; height: 20px; accent-color: var(--accent); margin: 0; }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  th { text-align: left; font-size: .85rem; color: var(--ink-2); font-weight: 600; padding: 4px 8px; border-bottom: 1px solid var(--line); }
+  td { vertical-align: top; padding: 9px 8px; border-bottom: 1px solid var(--line); overflow-wrap: break-word; }
+  tbody tr:last-child td { border-bottom: 0; }
+  .case { width: 52px; } .ex { width: 116px; } .doc { width: 100px; font-size: .92rem; } .pq { width: 25%; font-size: .92rem; color: var(--ink-2); }
+  .dE, .dC { font-weight: 600; }
+  .dE { color: var(--accent); } .dC { color: var(--success-text); }
+  .apres { font-weight: 600; }
+  .t { display: inline-block; font-size: .8rem; font-weight: 600; padding: 1px 8px; border-radius: 6px; margin-right: 4px; }
+  .err { background: var(--danger-bg); color: var(--danger-text); }
+  .aj { background: var(--encours-bg); color: var(--encours-text); }
+  .fac { background: var(--paper); color: var(--ink-2); }
+  .u { white-space: nowrap; }
+  sub, sup { line-height: 0; font-size: .75em; }
+  tr.fait td:not(.case) { opacity: .45; }
+  [hidden] { display: none !important; }
+  .choix { background: var(--cle-bg); }
+  .choix ul { margin: 4px 0 10px; padding-left: 22px; }
+  /* téléphone : une fiche par modification */
+  @media (max-width: 760px) {
+    html { scroll-padding-top: 100px; }
+    nav ul { columns: 1; }
+    section { padding: 14px; }
+    thead { display: none; }
+    table, tbody { display: block; }
+    tr { display: grid; grid-template-columns: 34px 1fr auto; gap: 4px 8px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    td { display: block; padding: 0; border: 0; width: auto !important; }
+    .doc { text-align: right; }
+    .avant, .apres, .pq { grid-column: 2 / 4; }
+    .avant::before, .apres::before { content: attr(data-t); display: block; font-size: .8rem; font-weight: 400; color: var(--ink-2); }
+  }
+  /* impression A4 */
+  @media print {
+    @page { size: A4; margin: 12mm; }
+    body { background: none; font-size: 10pt; line-height: 1.35; }
+    main { max-width: none; padding: 0; }
+    .filtres, nav { display: none; }
+    section { border: 0; padding: 0; margin: 14px 0; background: none; }
+    h2 { break-after: avoid; } tr { break-inside: avoid; }
+    td { padding: 5px 6px; } .case { width: 34px; } .ex { width: 92px; } .doc { width: 80px; }
+    .t { border: 1px solid currentColor; }
+    input { width: 14px; height: 14px; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>Terminale spé : exercices et corrections papier à modifier</h1>
+<p>151 modifications, chapitres 1 à 23. Les pages sont celles des fichiers PDF. Les cases cochées restent enregistrées dans ce navigateur.</p>
+<p><span class="t err">À corriger</span> erreur ou faute &nbsp; <span class="t aj">À ajouter</span> donnée ou réponse absente &nbsp; <span class="t fac">Facultatif</span> arrondi, lecture graphique, présentation</p>
+<section class="choix" id="choix"><h2>Deux choix à faire</h2>
+<h3>1. Chapitre 2, exercice 8 (isomères)</h3>
+<p>C₄H₈O₂ a beaucoup trop d’isomères : la correction finit par « + … » et n’écrit pas les esters. L’application a déjà un autre énoncé.</p>
+<p><b>A (conseillé)</b> : reprendre l’énoncé de l’application, avec ces réponses :</p>
+<ul><li>a. C₅H₁₂ : 3 isomères (pentane, 2-méthylbutane, 2,2-diméthylpropane)</li>
+<li>b. C₃H₇Cl : 2 isomères (1-chloropropane, 2-chloropropane)</li>
+<li>c. C₄H₁₀O avec un groupe –OH : 4 isomères (butan-1-ol, butan-2-ol, 2-méthylpropan-1-ol, 2-méthylpropan-2-ol)</li>
+<li>d. C₄H₈O avec une liaison C=O : 3 isomères (butanal, 2-méthylpropanal, butanone)</li></ul>
+<p><b>B</b> : garder la feuille, mais limiter la question b aux acides carboxyliques et aux esters : 6 isomères (acide butanoïque, acide 2-méthylpropanoïque, méthanoate de propyle, méthanoate de 1-méthyléthyle, éthanoate d’éthyle, propanoate de méthyle).</p>
+<h3>2. Chapitre 15, exercice 13 (acide nitreux)</h3>
+<p>L’équation de la feuille, 2 HNO₂ → NO + 2 H⁺ + NO₃⁻, n’est pas équilibrée en charges. Les courbes suivent ce rapport 2.</p>
+<p><b>A (conseillé)</b> : écrire la vraie équation, 3 HNO₂ → 2 NO + H⁺ + NO₃⁻ + H₂O. Il faut alors :</p>
+<ul><li>retracer la courbe de NO₃⁻ : palier à 0,625 / 3 = 0,21 <span class="u">mol·L⁻¹</span> ;</li>
+<li>tableau d’avancement : n₀ − 3x ; 2x ; x ; x ;</li>
+<li>les courbes se coupent quand c₀ − 3c = c, soit c = 0,625 / 4 = 0,156 <span class="u">mol·L⁻¹</span> (vers 28 h) ;</li>
+<li>la vitesse d’apparition de NO₃⁻ est égale à la vitesse de disparition de HNO₂ divisée par 3.</li></ul>
+<p><b>B</b> : garder les courbes et écrire sous l’équation « équation simplifiée, non équilibrée ».</p>
+</section>
+<nav aria-label="Chapitres"><ul><li><a href="#c1">1. Révisions de chimie <span data-c="c1"></span></a></li><li><a href="#c2">2. Nomenclature <span data-c="c2"></span></a></li><li><a href="#c3">3. Analyse physique <span data-c="c3"></span></a></li><li><a href="#c4">4. Transformations acide-base <span data-c="c4"></span></a></li><li><a href="#c5">5. Cinématique <span data-c="c5"></span></a></li><li><a href="#c6">6. Titrages <span data-c="c6"></span></a></li><li><a href="#c7">7. Lois de Newton <span data-c="c7"></span></a></li><li><a href="#c8">8. Mouvement dans un champ uniforme <span data-c="c8"></span></a></li><li><a href="#c9">9. Énergie, travail <span data-c="c9"></span></a></li><li><a href="#c10">10. Force des acides et des bases <span data-c="c10"></span></a></li><li><a href="#c11">11. Ondes sonores, effet Doppler <span data-c="c11"></span></a></li><li><a href="#c12">12. Diffraction, interférences <span data-c="c12"></span></a></li><li><a href="#c13">13. Mouvement des satellites <span data-c="c13"></span></a></li><li><a href="#c14">14. Circuit RC <span data-c="c14"></span></a></li><li><a href="#c15">15. Cinétique chimique <span data-c="c15"></span></a></li><li><a href="#c16">16. Transformations nucléaires <span data-c="c16"></span></a></li><li><a href="#c17">17. Thermodynamique <span data-c="c17"></span></a></li><li><a href="#c18">18. Équilibre chimique, piles <span data-c="c18"></span></a></li><li><a href="#c19">19. Lunette astronomique <span data-c="c19"></span></a></li><li><a href="#c20">20. Mouvement d’un fluide <span data-c="c20"></span></a></li><li><a href="#c21">21. Synthèse organique <span data-c="c21"></span></a></li><li><a href="#c22">22. Photons <span data-c="c22"></span></a></li><li><a href="#c23">23. Électrolyse <span data-c="c23"></span></a></li></ul></nav>
+<div class="filtres">
+<label><input type="radio" name="doc" value="" checked> Tout</label>
+<label><input type="radio" name="doc" value="E"> Énoncés</label>
+<label><input type="radio" name="doc" value="C"> Corrections</label>
+<label><input type="checkbox" id="fac" checked> Afficher le facultatif</label>
+<b id="compte" aria-live="polite"></b>
+</div>
+<section id="c1"><h2>Chapitre 1 : Révisions de chimie</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Feuille</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="E e" data-cle="1-0">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 1, exercice 2, ligne 1"></td>
+<td class="ex"><b>Ex. 2</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>p. 3</td>
+<td class="avant" data-t="Écrit actuellement">gradée</td><td class="apres" data-t="À écrire">graduée</td>
+<td class="pq"><span class="t err">À corriger</span> faute</td></tr>
+<tr class="E f" data-cle="1-1">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 1, exercice 7, ligne 2"></td>
+<td class="ex"><b>Ex. 7</b><br>q. 3</td>
+<td class="doc"><span class="dE">Énoncé</span><br>p. 3</td>
+<td class="avant" data-t="Écrit actuellement">5 g</td><td class="apres" data-t="À écrire">5,0 g</td>
+<td class="pq"><span class="t fac">Facultatif</span> même précision que les autres données</td></tr>
+<tr class="C e" data-cle="1-2">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 1, exercice 7, ligne 3"></td>
+<td class="ex"><b>Ex. 7</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 7</td>
+<td class="avant" data-t="Écrit actuellement">0,16 / 2 = 7,8 × 10⁻² mol<br>0,16 − 2 × 3,0 × 10⁻²<br>= 9,6 × 10⁻² mol</td><td class="apres" data-t="À écrire">0,156 / 2 = 7,8 × 10⁻² mol<br>0,156 − 2 × 3,0 × 10⁻²<br>= 9,6 × 10⁻² mol</td>
+<td class="pq"><span class="t err">À corriger</span> le calcul est fait avec 0,156, pas avec 0,16</td></tr>
+<tr class="C e" data-cle="1-3">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 1, exercice 8, ligne 4"></td>
+<td class="ex"><b>Ex. 8</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 8</td>
+<td class="avant" data-t="Écrit actuellement">c = 0,27 / 17 = 1,6 × 10⁻² <span class="u">mol·L⁻¹</span></td><td class="apres" data-t="À écrire">c = 0,27 / 17 = 1,6 × 10⁻² <span class="u">mol·mL⁻¹</span><br>soit c = 16 <span class="u">mol·L⁻¹</span></td>
+<td class="pq"><span class="t err">À corriger</span> unité : 0,27 est en <span class="u">g·mL⁻¹</span> (la réponse de la feuille, 15,6 <span class="u">mol·L⁻¹</span>, vient de 266 <span class="u">g·L⁻¹</span>)</td></tr>
+</tbody></table></section>
+<section id="c2"><h2>Chapitre 2 : Nomenclature</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Feuille</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="E f" data-cle="2-0">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 2, exercice 6 h, ligne 1"></td>
+<td class="ex"><b>Ex. 6 h</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>p. 1</td>
+<td class="avant" data-t="Écrit actuellement">N-éthyl-butan-1-amine</td><td class="apres" data-t="À écrire">N-éthylbutan-1-amine</td>
+<td class="pq"><span class="t fac">Facultatif</span> pas de tiret entre deux mots</td></tr>
+<tr class="E f" data-cle="2-1">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 2, exercice 6 j, ligne 2"></td>
+<td class="ex"><b>Ex. 6 j</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>p. 1</td>
+<td class="avant" data-t="Écrit actuellement">N-méthyl-éthanamide</td><td class="apres" data-t="À écrire">N-méthyléthanamide</td>
+<td class="pq"><span class="t fac">Facultatif</span> pas de tiret entre deux mots</td></tr>
+<tr class="E e" data-cle="2-2">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 2, exercice 7 a, ligne 3"></td>
+<td class="ex"><b>Ex. 7 a</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>p. 1</td>
+<td class="avant" data-t="Écrit actuellement">5-méthylhex-3-ène</td><td class="apres" data-t="À écrire">2-méthylhex-3-ène</td>
+<td class="pq"><span class="t err">À corriger</span> la double liaison porte le n° 3 dans les deux sens : le méthyle prend le plus petit numéro</td></tr>
+<tr class="E f" data-cle="2-3">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 2, exercice 7 g, ligne 4"></td>
+<td class="ex"><b>Ex. 7 g</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>p. 1</td>
+<td class="avant" data-t="Écrit actuellement">N-éthyl- N-méthylpropan-2-amine</td><td class="apres" data-t="À écrire">N-éthyl-N-méthylpropan-2-amine</td>
+<td class="pq"><span class="t fac">Facultatif</span> espace en trop</td></tr>
+<tr class="E e" data-cle="2-4">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 2, exercice 8, ligne 5"></td>
+<td class="ex"><b>Ex. 8</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>p. 2</td>
+<td class="avant" data-t="Écrit actuellement">a. C₄H₁₁N<br>b. C₄H₈O₂</td><td class="apres" data-t="À écrire">Voir le choix n° 1, en haut du fichier</td>
+<td class="pq"><span class="t err">À corriger</span> trop d’isomères pour C₄H₈O₂</td></tr>
+<tr class="C e" data-cle="2-5">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 2, exercice 8 a, ligne 6"></td>
+<td class="ex"><b>Ex. 8 a</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 3</td>
+<td class="avant" data-t="Écrit actuellement">CH₃–CH₂–CH(CH₃)–NH₂ et CH₃–CH₂–CH(NH₂)–CH₃ comptées comme deux isomères</td><td class="apres" data-t="À écrire">En garder une seule<br>8 isomères, pas 9</td>
+<td class="pq"><span class="t err">À corriger</span> c’est la même molécule : la butan-2-amine</td></tr>
+<tr class="E f" data-cle="2-6">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 2, exercice 9, ligne 7"></td>
+<td class="ex"><b>Ex. 9</b><br>dernière ligne</td>
+<td class="doc"><span class="dE">Énoncé</span><br>p. 4</td>
+<td class="avant" data-t="Écrit actuellement">N-éthyl-N-méthyl-4-méthylpentanamide</td><td class="apres" data-t="À écrire">N-éthyl-N,4-diméthylpentanamide</td>
+<td class="pq"><span class="t fac">Facultatif</span> les deux groupes méthyle se regroupent en « diméthyl » (à reporter dans la correction, p. 6)</td></tr>
+<tr class="C f" data-cle="2-7">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 2, exercice 11, ligne 8"></td>
+<td class="ex"><b>Ex. 11</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 6</td>
+<td class="avant" data-t="Écrit actuellement">« ce polymère est artificiel, car non biodégradable »</td><td class="apres" data-t="À écrire">« ce polymère est artificiel, car il est fabriqué par une réaction de polymérisation faite par l’Homme »</td>
+<td class="pq"><span class="t fac">Facultatif</span> être non biodégradable ne prouve pas qu’un polymère est artificiel</td></tr>
+</tbody></table></section>
+<section id="c3"><h2>Chapitre 3 : Analyse physique</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Feuille</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="C e" data-cle="3-0">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 3, exercice 16, ligne 1"></td>
+<td class="ex"><b>Ex. 16</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 5</td>
+<td class="avant" data-t="Écrit actuellement">2,58 × 10⁻² en mol/µg</td><td class="apres" data-t="À écrire">2,58 × 10⁻² <span class="u">L·µmol⁻¹</span></td>
+<td class="pq"><span class="t err">À corriger</span> unité du coefficient directeur de A = k × c</td></tr>
+<tr class="C e" data-cle="3-1">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 3, exercice 16, ligne 2"></td>
+<td class="ex"><b>Ex. 16</b><br>graphique</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 5</td>
+<td class="avant" data-t="Écrit actuellement">axe : c (µg/L)</td><td class="apres" data-t="À écrire">axe : c (<span class="u">µmol·L⁻¹</span>)</td>
+<td class="pq"><span class="t err">À corriger</span> unité</td></tr>
+<tr class="E e" data-cle="3-2">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 3, exercice 18, ligne 3"></td>
+<td class="ex"><b>Ex. 18</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>p. 4</td>
+<td class="avant" data-t="Écrit actuellement">ions hydrogénophosphate HPO₄⁻</td><td class="apres" data-t="À écrire">ions hydrogénophosphate HPO₄²⁻</td>
+<td class="pq"><span class="t err">À corriger</span> charge de l’ion</td></tr>
+<tr class="C f" data-cle="3-3">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 3, exercice 19, ligne 4"></td>
+<td class="ex"><b>Ex. 19</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 7</td>
+<td class="avant" data-t="Écrit actuellement">lecture : c<sub>S</sub> ≈ 14,5</td><td class="apres" data-t="À écrire">c<sub>S</sub> ≈ 14,3</td>
+<td class="pq"><span class="t fac">Facultatif</span> valeur donnée par le calcul</td></tr>
+</tbody></table></section>
+<section id="c4"><h2>Chapitre 4 : Transformations acide-base</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Feuille</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="E e" data-cle="4-0">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 4, exercice 7, ligne 1"></td>
+<td class="ex"><b>Ex. 7</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>p. 2</td>
+<td class="avant" data-t="Écrit actuellement">l’espère de formule HCO₂H</td><td class="apres" data-t="À écrire">l’espèce de formule HCO₂H</td>
+<td class="pq"><span class="t err">À corriger</span> faute</td></tr>
+<tr class="E e" data-cle="4-1">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 4, exercice 13, ligne 2"></td>
+<td class="ex"><b>Ex. 13</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>p. 3</td>
+<td class="avant" data-t="Écrit actuellement">Le pH du sang artériel d’un être humain est en bonne santé varie</td><td class="apres" data-t="À écrire">Le pH du sang artériel d’un être humain en bonne santé varie</td>
+<td class="pq"><span class="t err">À corriger</span> mot en trop</td></tr>
+<tr class="E e" data-cle="4-2">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 4, exercice 15, ligne 3"></td>
+<td class="ex"><b>Ex. 15</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>p. 4</td>
+<td class="avant" data-t="Écrit actuellement">de la boisson des [H₃O⁺]</td><td class="apres" data-t="À écrire">de la boisson est [H₃O⁺]</td>
+<td class="pq"><span class="t err">À corriger</span> faute</td></tr>
+<tr class="C a" data-cle="4-3">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 4, exercice 15, ligne 4"></td>
+<td class="ex"><b>Ex. 15</b><br>q. 3</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 5</td>
+<td class="avant" data-t="Écrit actuellement">(pas de réponse)</td><td class="apres" data-t="À écrire">a. [H₃O⁺] = 10<sup>−5,7</sup><br>= 2,0 × 10⁻⁶ <span class="u">mol·L⁻¹</span><br>b. 3,2 × 10⁻³ &gt; 2,0 × 10⁻⁶ (pH de 2,5 &lt; 5,7) : oui, il y a un risque.</td>
+<td class="pq"><span class="t aj">À ajouter</span> question 3 non corrigée</td></tr>
+<tr class="E e" data-cle="4-4">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 4, exercice 16, ligne 5"></td>
+<td class="ex"><b>Ex. 16</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>p. 4</td>
+<td class="avant" data-t="Écrit actuellement">H30⁺</td><td class="apres" data-t="À écrire">H₃O⁺</td>
+<td class="pq"><span class="t err">À corriger</span> un zéro à la place du O</td></tr>
+<tr class="C a" data-cle="4-5">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 4, exercice 16, ligne 6"></td>
+<td class="ex"><b>Ex. 16</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 5</td>
+<td class="avant" data-t="Écrit actuellement">pipette de 40,0 mL</td><td class="apres" data-t="À écrire">Ajouter : « Cette pipette n’existe pas dans le matériel courant : prendre une pipette jaugée de 20,0 mL et l’utiliser deux fois. »</td>
+<td class="pq"><span class="t aj">À ajouter</span> matériel</td></tr>
+</tbody></table></section>
+<section id="c5"><h2>Chapitre 5 : Cinématique</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Feuille</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="E e" data-cle="5-0">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 5, exercice 4 b, ligne 1"></td>
+<td class="ex"><b>Ex. 4 b</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>p. 1</td>
+<td class="avant" data-t="Écrit actuellement">ses vecteur</td><td class="apres" data-t="À écrire">ses vecteurs</td>
+<td class="pq"><span class="t err">À corriger</span> faute</td></tr>
+<tr class="E e" data-cle="5-1">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 5, exercice 5 c, ligne 2"></td>
+<td class="ex"><b>Ex. 5 c</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>p. 1</td>
+<td class="avant" data-t="Écrit actuellement">les l’expression</td><td class="apres" data-t="À écrire">l’expression</td>
+<td class="pq"><span class="t err">À corriger</span> mot en trop</td></tr>
+<tr class="C e" data-cle="5-2">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 5, exercice 5, ligne 3"></td>
+<td class="ex"><b>Ex. 5</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 2</td>
+<td class="avant" data-t="Écrit actuellement">réponses b, c, d, e, f</td><td class="apres" data-t="À écrire">réponses a, b, c, d, e</td>
+<td class="pq"><span class="t err">À corriger</span> lettres décalées par rapport à l’énoncé</td></tr>
+<tr class="C e" data-cle="5-3">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 5, exercice 13, ligne 4"></td>
+<td class="ex"><b>Ex. 13</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 3</td>
+<td class="avant" data-t="Écrit actuellement">20,9² / 8,0 = 54,8<br>10,5² / 4,0 = 27,4</td><td class="apres" data-t="À écrire">20,94² / 8,0 = 54,8 <span class="u">m·s⁻²</span><br>10,47² / 4,0 = 27,4 <span class="u">m·s⁻²</span></td>
+<td class="pq"><span class="t err">À corriger</span> unités absentes ; avec 20,9 et 10,5, on ne trouve pas ces résultats</td></tr>
+<tr class="C e" data-cle="5-4">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 5, exercice 14 b, ligne 5"></td>
+<td class="ex"><b>Ex. 14 b</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 4</td>
+<td class="avant" data-t="Écrit actuellement">4,0 × 10⁷ / (24 × 3600)<br>= 465 <span class="u">m·s⁻¹</span></td><td class="apres" data-t="À écrire">4,02 × 10⁷ / (24 × 3600)<br>= 465 <span class="u">m·s⁻¹</span></td>
+<td class="pq"><span class="t err">À corriger</span> avec 4,0 × 10⁷, on trouve 463</td></tr>
+<tr class="E e" data-cle="5-5">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 5, exercice 15, ligne 6"></td>
+<td class="ex"><b>Ex. 15</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>p. 3</td>
+<td class="avant" data-t="Écrit actuellement">de 40 00 m à 1 000 m</td><td class="apres" data-t="À écrire">de 4 000 m à 1 000 m</td>
+<td class="pq"><span class="t err">À corriger</span> espace mal placée</td></tr>
+<tr class="E e" data-cle="5-6">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 5, exercice 15, ligne 7"></td>
+<td class="ex"><b>Ex. 15</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>p. 3</td>
+<td class="avant" data-t="Écrit actuellement">et continu sa descente</td><td class="apres" data-t="À écrire">et continue sa descente</td>
+<td class="pq"><span class="t err">À corriger</span> faute</td></tr>
+<tr class="E e" data-cle="5-7">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 5, exercice 15, ligne 8"></td>
+<td class="ex"><b>Ex. 15</b><br>graphique</td>
+<td class="doc"><span class="dE">Énoncé</span><br>p. 3</td>
+<td class="avant" data-t="Écrit actuellement">la vitesse atteint 50 <span class="u">m·s⁻¹</span> presque tout de suite</td><td class="apres" data-t="À écrire">Montée arrondie jusqu’à 50 <span class="u">m·s⁻¹</span> en une quinzaine de secondes, avec une pente égale à g au départ</td>
+<td class="pq"><span class="t err">À corriger</span> sur le graphique, l’accélération dépasse g</td></tr>
+<tr class="C e" data-cle="5-8">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 5, exercice 15, ligne 9"></td>
+<td class="ex"><b>Ex. 15</b><br>q. 1</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 4</td>
+<td class="avant" data-t="Écrit actuellement">(1) de 0 à quelques secondes<br>(2) jusqu’à 50 s</td><td class="apres" data-t="À écrire">(1) de 0 à 15 s environ<br>(2) de 15 à 50 s</td>
+<td class="pq"><span class="t err">À corriger</span> si le graphique de l’énoncé est corrigé</td></tr>
+<tr class="C a" data-cle="5-9">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 5, exercice 15, ligne 10"></td>
+<td class="ex"><b>Ex. 15</b><br>q. 1</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 4</td>
+<td class="avant" data-t="Écrit actuellement">« chute libre accélérée »</td><td class="apres" data-t="À écrire">Ajouter : « Chute libre est ici le mot des parachutistes. En physique, une chute libre se fait sans frottements. »</td>
+<td class="pq"><span class="t aj">À ajouter</span> sens du mot</td></tr>
+<tr class="C e" data-cle="5-10">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 5, exercice 16, ligne 11"></td>
+<td class="ex"><b>Ex. 16</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 5</td>
+<td class="avant" data-t="Écrit actuellement">a₃</td><td class="apres" data-t="À écrire">a₂</td>
+<td class="pq"><span class="t err">À corriger</span> l’énoncé demande l’accélération au point A₂</td></tr>
+</tbody></table></section>
+<section id="c6"><h2>Chapitre 6 : Titrages</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Feuille</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="C e" data-cle="6-0">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 6, exercice 1, ligne 1"></td>
+<td class="ex"><b>Ex. 1</b><br>q. 2.a</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 1</td>
+<td class="avant" data-t="Écrit actuellement">réponse 3</td><td class="apres" data-t="À écrire">réponse 1</td>
+<td class="pq"><span class="t err">À corriger</span> avant l’équivalence, le réactif titrant est limitant</td></tr>
+<tr class="C f" data-cle="6-1">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 6, exercice 2, ligne 2"></td>
+<td class="ex"><b>Ex. 2</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 1</td>
+<td class="avant" data-t="Écrit actuellement">a. schéma<br>b. solution titrante, solution titrée</td><td class="apres" data-t="À écrire">Intervertir les lettres a et b</td>
+<td class="pq"><span class="t fac">Facultatif</span> réponses dans l’ordre inverse des questions</td></tr>
+<tr class="E e" data-cle="6-2">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 6, exercice 9, ligne 3"></td>
+<td class="ex"><b>Ex. 9</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>p. 3</td>
+<td class="avant" data-t="Écrit actuellement">u(c<sub>B</sub>) = 0,02 <span class="u">mol·L⁻¹</span></td><td class="apres" data-t="À écrire">u(c<sub>B</sub>) = 0,02 × 10⁻² <span class="u">mol·L⁻¹</span></td>
+<td class="pq"><span class="t err">À corriger</span> puissance de 10 absente</td></tr>
+<tr class="C f" data-cle="6-3">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 6, exercice 9, ligne 4"></td>
+<td class="ex"><b>Ex. 9</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 4</td>
+<td class="avant" data-t="Écrit actuellement">z = 1,6</td><td class="apres" data-t="À écrire">z = 1,7</td>
+<td class="pq"><span class="t fac">Facultatif</span> arrondi</td></tr>
+<tr class="E e" data-cle="6-4">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 6, exercice 11, ligne 5"></td>
+<td class="ex"><b>Ex. 11</b><br>graphique</td>
+<td class="doc"><span class="dE">Énoncé</span><br>p. 3</td>
+<td class="avant" data-t="Écrit actuellement">graduation du bas de l’axe : 0,3</td><td class="apres" data-t="À écrire">0,03 (en <span class="u">S·m⁻¹</span>)</td>
+<td class="pq"><span class="t err">À corriger</span> erreur de graduation</td></tr>
+<tr class="C e" data-cle="6-5">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 6, exercice 12, ligne 6"></td>
+<td class="ex"><b>Ex. 12</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 5</td>
+<td class="avant" data-t="Écrit actuellement">loi de Kohlrausch écrite avec les ions de l’exercice 10</td><td class="apres" data-t="À écrire">σ = λ(Ag⁺) [Ag⁺]<br>+ λ(NO₃⁻) [NO₃⁻]<br>+ λ(Cl⁻) [Cl⁻]</td>
+<td class="pq"><span class="t err">À corriger</span> ions de cet exercice</td></tr>
+<tr class="C e" data-cle="6-6">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 6, exercice 12, ligne 7"></td>
+<td class="ex"><b>Ex. 12</b><br>« autre rédaction »</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 5</td>
+<td class="avant" data-t="Écrit actuellement">λ(NO₃⁻) &gt; λ(Cl⁻)</td><td class="apres" data-t="À écrire">λ(Cl⁻) &gt; λ(NO₃⁻)</td>
+<td class="pq"><span class="t err">À corriger</span> 7,63 &gt; 7,1 <span class="u">mS·m²·mol⁻¹</span></td></tr>
+<tr class="C f" data-cle="6-7">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 6, exercice 12, ligne 8"></td>
+<td class="ex"><b>Ex. 12</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 5</td>
+<td class="avant" data-t="Écrit actuellement">c<sub>m</sub> = 3,9 × 10² <span class="u">mg·L⁻¹</span></td><td class="apres" data-t="À écrire">c<sub>S</sub> = 1,14 × 10⁻² <span class="u">mol·L⁻¹</span><br>c<sub>m</sub> = 4,0 × 10² <span class="u">mg·L⁻¹</span></td>
+<td class="pq"><span class="t fac">Facultatif</span> sans arrondi intermédiaire</td></tr>
+</tbody></table></section>
+<section id="c7"><h2>Chapitre 7 : Lois de Newton</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Feuille</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="C f" data-cle="7-4">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 7, exercice 9, ligne 5"></td>
+<td class="ex"><b>Ex. 9</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 3</td>
+<td class="avant" data-t="Écrit actuellement">a = 5,63 <span class="u">m·s⁻²</span><br>a = 1,25 <span class="u">m·s⁻²</span></td><td class="apres" data-t="À écrire">a = 5,6 <span class="u">m·s⁻²</span><br>a = 1,3 <span class="u">m·s⁻²</span></td>
+<td class="pq"><span class="t fac">Facultatif</span> 2 chiffres significatifs</td></tr>
+<tr class="E a" data-cle="7-0">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 7, exercice 12, ligne 1"></td>
+<td class="ex"><b>Ex. 12</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>p. 2</td>
+<td class="avant" data-t="Écrit actuellement">(donnée absente)</td><td class="apres" data-t="À écrire">g = 10 <span class="u">N·kg⁻¹</span></td>
+<td class="pq"><span class="t aj">À ajouter</span> la correction s’en sert</td></tr>
+<tr class="C a" data-cle="7-1">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 7, exercice 20, ligne 2"></td>
+<td class="ex"><b>Ex. 20</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 12-13</td>
+<td class="avant" data-t="Écrit actuellement">v = 11 <span class="u">m·s⁻¹</span></td><td class="apres" data-t="À écrire">Ajouter : soit environ 40 <span class="u">km·h⁻¹</span></td>
+<td class="pq"><span class="t aj">À ajouter</span> unité demandée</td></tr>
+<tr class="C e" data-cle="7-2">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 7, exercice 20, ligne 3"></td>
+<td class="ex"><b>Ex. 20</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 12-13</td>
+<td class="avant" data-t="Écrit actuellement">g = 9,81</td><td class="apres" data-t="À écrire">g = 9,80</td>
+<td class="pq"><span class="t err">À corriger</span> valeur de l’énoncé</td></tr>
+<tr class="C e" data-cle="7-3">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 7, exercice 20, ligne 4"></td>
+<td class="ex"><b>Ex. 20</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 12-13</td>
+<td class="avant" data-t="Écrit actuellement">z = 1 &lt; 2</td><td class="apres" data-t="À écrire">z = 1 ≤ 3</td>
+<td class="pq"><span class="t err">À corriger</span> critère de l’énoncé</td></tr>
+</tbody></table></section>
+<section id="c8"><h2>Chapitre 8 : Mouvement dans un champ uniforme</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Feuille</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="E a" data-cle="8-0">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 8, exercice 4 à 7, ligne 1"></td>
+<td class="ex"><b>Ex. 4 à 7</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>p. 5</td>
+<td class="avant" data-t="Écrit actuellement">(donnée absente)</td><td class="apres" data-t="À écrire">g = 10 <span class="u">N·kg⁻¹</span></td>
+<td class="pq"><span class="t aj">À ajouter</span> la correction s’en sert</td></tr>
+<tr class="C f" data-cle="8-4">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 8, exercice 5, ligne 5"></td>
+<td class="ex"><b>Ex. 5</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 6</td>
+<td class="avant" data-t="Écrit actuellement">v = 32,0 <span class="u">m·s⁻¹</span></td><td class="apres" data-t="À écrire">v = 32,1 <span class="u">m·s⁻¹</span></td>
+<td class="pq"><span class="t fac">Facultatif</span> arrondi</td></tr>
+<tr class="E a" data-cle="8-1">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 8, exercice 6, ligne 2"></td>
+<td class="ex"><b>Ex. 6</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>p. 5</td>
+<td class="avant" data-t="Écrit actuellement">(donnée absente)</td><td class="apres" data-t="À écrire">un étage = 3 m</td>
+<td class="pq"><span class="t aj">À ajouter</span> la correction s’en sert</td></tr>
+<tr class="E a" data-cle="8-2">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 8, exercice 12 et 13, ligne 3"></td>
+<td class="ex"><b>Ex. 12 et 13</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>p. 7</td>
+<td class="avant" data-t="Écrit actuellement">(hypothèse absente)</td><td class="apres" data-t="À écrire">Le poids est négligé.</td>
+<td class="pq"><span class="t aj">À ajouter</span> la correction ne compte que la force électrique</td></tr>
+<tr class="C e" data-cle="8-3">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 8, exercice 13 f, ligne 4"></td>
+<td class="ex"><b>Ex. 13 f</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 13</td>
+<td class="avant" data-t="Écrit actuellement">E devra être plus grand</td><td class="apres" data-t="À écrire">E devra être plus faible</td>
+<td class="pq"><span class="t err">À corriger</span> E = m v₁ / (q t₁) : la masse est plus petite, donc E aussi</td></tr>
+<tr class="C f" data-cle="8-5">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 8, exercice 15, ligne 6"></td>
+<td class="ex"><b>Ex. 15</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 15</td>
+<td class="avant" data-t="Écrit actuellement">d = 61,7 m</td><td class="apres" data-t="À écrire">d = 61,6 m</td>
+<td class="pq"><span class="t fac">Facultatif</span> arrondi</td></tr>
+<tr class="C f" data-cle="8-6">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 8, exercice 16, ligne 7"></td>
+<td class="ex"><b>Ex. 16</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 17</td>
+<td class="avant" data-t="Écrit actuellement">t<sub>B</sub> = 22,4 s</td><td class="apres" data-t="À écrire">t<sub>B</sub> = 22,3 s</td>
+<td class="pq"><span class="t fac">Facultatif</span> arrondi</td></tr>
+</tbody></table></section>
+<section id="c9"><h2>Chapitre 9 : Énergie, travail</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Feuille</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="C f" data-cle="9-0">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 9, exercice 1, ligne 1"></td>
+<td class="ex"><b>Ex. 1</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 1</td>
+<td class="avant" data-t="Écrit actuellement">signe de W</td><td class="apres" data-t="À écrire">Écrire comme à l’exercice 9 :<br>W = ± |q| × U<br>W &gt; 0 si la force est motrice<br>W &lt; 0 si elle est résistante</td>
+<td class="pq"><span class="t fac">Facultatif</span> même méthode partout</td></tr>
+<tr class="C e" data-cle="9-1">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 9, exercice 5, ligne 2"></td>
+<td class="ex"><b>Ex. 5</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 2</td>
+<td class="avant" data-t="Écrit actuellement">0 − ½ m v₀²<br>= ½ × 45 × 10⁻³ × 12,0²<br>= −3,24 J</td><td class="apres" data-t="À écrire">0 − ½ m v₀²<br>= −½ × 45 × 10⁻³ × 12,0²<br>= −3,24 J</td>
+<td class="pq"><span class="t err">À corriger</span> signe − oublié</td></tr>
+<tr class="C f" data-cle="9-2">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 9, exercice 5, ligne 3"></td>
+<td class="ex"><b>Ex. 5</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 2</td>
+<td class="avant" data-t="Écrit actuellement">4.a et 4.b</td><td class="apres" data-t="À écrire">3.a et 3.b</td>
+<td class="pq"><span class="t fac">Facultatif</span> numéros de l’énoncé</td></tr>
+<tr class="C e" data-cle="9-3">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 9, exercice 6, ligne 4"></td>
+<td class="ex"><b>Ex. 6</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 2</td>
+<td class="avant" data-t="Écrit actuellement">E<sub>pp</sub></td><td class="apres" data-t="À écrire">E<sub>pe</sub> (énergie potentielle élastique)</td>
+<td class="pq"><span class="t err">À corriger</span> l’énoncé parle d’énergie potentielle élastique, pas de pesanteur</td></tr>
+<tr class="E e" data-cle="9-4">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 9, exercice 7, ligne 5"></td>
+<td class="ex"><b>Ex. 7</b><br>affirmation 7</td>
+<td class="doc"><span class="dE">Énoncé</span><br>p. 1</td>
+<td class="avant" data-t="Écrit actuellement">Au cours du mouvement, ΔE<sub>c</sub> = ΔE<sub>pp</sub> = 0.</td><td class="apres" data-t="À écrire">Entre le début et la fin du mouvement, ΔE<sub>c</sub> = ΔE<sub>pp</sub> = 0.</td>
+<td class="pq"><span class="t err">À corriger</span> pendant le mouvement, E<sub>c</sub> et E<sub>pp</sub> changent</td></tr>
+<tr class="C a" data-cle="9-5">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 9, exercice 7, ligne 6"></td>
+<td class="ex"><b>Ex. 7</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 2</td>
+<td class="avant" data-t="Écrit actuellement">2, 4, 6 et 7 : « vrai »</td><td class="apres" data-t="À écrire">Justifier chaque affirmation vraie :<br>2. les courbes E<sub>c</sub> et E<sub>pp</sub> se croisent à t₁ et t₃, à la moitié de E<sub>m</sub><br>4. à la fin, E<sub>pp</sub> = 0 J donc E<sub>m</sub> = E<sub>c</sub><br>6. de 0 à t₂, E<sub>c</sub> diminue, E<sub>pp</sub> augmente et E<sub>m</sub> est constante<br>7. E<sub>c</sub> et E<sub>pp</sub> ont la même valeur au début et à la fin</td>
+<td class="pq"><span class="t aj">À ajouter</span> justification absente</td></tr>
+<tr class="C f" data-cle="9-6">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 9, exercice 8, ligne 7"></td>
+<td class="ex"><b>Ex. 8</b><br>q. 2.a</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 3</td>
+<td class="avant" data-t="Écrit actuellement">E<sub>diss</sub> = 1,04 × 10⁴ J</td><td class="apres" data-t="À écrire">E<sub>diss</sub> = 1,05 × 10⁴ J</td>
+<td class="pq"><span class="t fac">Facultatif</span> sans arrondi intermédiaire</td></tr>
+<tr class="C e" data-cle="9-7">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 9, exercice 9, ligne 8"></td>
+<td class="ex"><b>Ex. 9</b><br>q. 5.3</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 6</td>
+<td class="avant" data-t="Écrit actuellement">v<sub>B</sub> = 2,0 × 10⁷ <span class="u">m·s⁻²</span></td><td class="apres" data-t="À écrire">v<sub>B</sub> = 2,0 × 10⁷ <span class="u">m·s⁻¹</span></td>
+<td class="pq"><span class="t err">À corriger</span> unité d’une vitesse</td></tr>
+</tbody></table></section>
+<section id="c10"><h2>Chapitre 10 : Force des acides et des bases</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Feuille</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="C e" data-cle="10-0">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 10, exercice 11, ligne 1"></td>
+<td class="ex"><b>Ex. 11</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 4</td>
+<td class="avant" data-t="Écrit actuellement">K<sub>A2</sub> &gt; K<sub>A2</sub></td><td class="apres" data-t="À écrire">K<sub>A2</sub> &gt; K<sub>A1</sub></td>
+<td class="pq"><span class="t err">À corriger</span> indice</td></tr>
+<tr class="C f" data-cle="10-1">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 10, exercice 15, ligne 2"></td>
+<td class="ex"><b>Ex. 15</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 7-8</td>
+<td class="avant" data-t="Écrit actuellement">pK<sub>a3</sub> ≈ 12,3<br>pH ≈ 11,3</td><td class="apres" data-t="À écrire">pK<sub>a3</sub> ≈ 12,2<br>pH ≈ 11,4</td>
+<td class="pq"><span class="t fac">Facultatif</span> lecture graphique</td></tr>
+<tr class="E f" data-cle="10-2">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 10, exercice 17, ligne 3"></td>
+<td class="ex"><b>Ex. 17</b><br>q. 4</td>
+<td class="doc"><span class="dE">Énoncé</span><br>p. 3</td>
+<td class="avant" data-t="Écrit actuellement">équation dont la solution est « l’avancement final »</td><td class="apres" data-t="À écrire">équation dont la solution est [H₃O⁺] à l’équilibre</td>
+<td class="pq"><span class="t fac">Facultatif</span> l’inconnue de l’équation est une concentration</td></tr>
+</tbody></table></section>
+<section id="c11"><h2>Chapitre 11 : Ondes sonores, effet Doppler</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Feuille</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="C a" data-cle="11-0">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 11, exercice 2, ligne 1"></td>
+<td class="ex"><b>Ex. 2</b><br>q. 1</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 1</td>
+<td class="avant" data-t="Écrit actuellement">T = 20 µs</td><td class="apres" data-t="À écrire">Ajouter :<br>f = 1 / T<br>f = 1 / (20 × 10⁻⁶)<br>f = 5,0 × 10⁴ Hz = 50 kHz</td>
+<td class="pq"><span class="t aj">À ajouter</span> la fréquence est demandée</td></tr>
+<tr class="C e" data-cle="11-1">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 11, exercice 13, ligne 2"></td>
+<td class="ex"><b>Ex. 13</b><br>q. 2</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 7</td>
+<td class="avant" data-t="Écrit actuellement">t₂ − t₁ = T<sub>E</sub><br>f<sub>R</sub> = f<sub>E</sub> × c / (c − v<sub>R</sub> − v<sub>E</sub>)<br>Δf = f<sub>E</sub> × (v<sub>R</sub> + v<sub>E</sub>) / (c − v<sub>R</sub> − v<sub>E</sub>)</td><td class="apres" data-t="À écrire">t₂ − t₁ = T<sub>R</sub>, donc :<br>T<sub>R</sub> = T<sub>E</sub> − (v<sub>R</sub> T<sub>R</sub> + v<sub>E</sub> T<sub>E</sub>) / c<br>T<sub>R</sub> (c + v<sub>R</sub>) = T<sub>E</sub> (c − v<sub>E</sub>)<br>f<sub>R</sub> = f<sub>E</sub> × (c + v<sub>R</sub>) / (c − v<sub>E</sub>)<br>Δf = f<sub>E</sub> × (v<sub>R</sub> + v<sub>E</sub>) / (c − v<sub>E</sub>)</td>
+<td class="pq"><span class="t err">À corriger</span> l’écart entre les deux réceptions est T<sub>R</sub>, pas T<sub>E</sub></td></tr>
+<tr class="C e" data-cle="11-2">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 11, exercice 13, ligne 3"></td>
+<td class="ex"><b>Ex. 13</b><br>remarque</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 7</td>
+<td class="avant" data-t="Écrit actuellement">« il suffit de remplacer v<sub>E</sub> par v<sub>E</sub> + v<sub>R</sub> »</td><td class="apres" data-t="À écrire">Supprimer la remarque</td>
+<td class="pq"><span class="t err">À corriger</span> faux : le son se déplace à la vitesse c par rapport à l’air, pas par rapport au récepteur</td></tr>
+<tr class="C e" data-cle="11-3">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 11, exercice 15, ligne 4"></td>
+<td class="ex"><b>Ex. 15</b><br>q. 3</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 8</td>
+<td class="avant" data-t="Écrit actuellement">dénominateur : 4 340,27</td><td class="apres" data-t="À écrire">4 340,47 (en Å)</td>
+<td class="pq"><span class="t err">À corriger</span> valeur de l’énoncé</td></tr>
+<tr class="C e" data-cle="11-4">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 11, exercice 15, ligne 5"></td>
+<td class="ex"><b>Ex. 15</b><br>q. 4.b</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 8</td>
+<td class="avant" data-t="Écrit actuellement">se rapproche</td><td class="apres" data-t="À écrire">s’éloigne</td>
+<td class="pq"><span class="t err">À corriger</span> décalage vers le rouge</td></tr>
+</tbody></table></section>
+<section id="c12"><h2>Chapitre 12 : Diffraction, interférences</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Feuille</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="E f" data-cle="12-0">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 12, exercice 2, ligne 1"></td>
+<td class="ex"><b>Ex. 2</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>p. 1</td>
+<td class="avant" data-t="Écrit actuellement">questions 1, 3, 4</td><td class="apres" data-t="À écrire">questions 1, 2, 3 (aussi dans la correction)</td>
+<td class="pq"><span class="t fac">Facultatif</span> il manque le numéro 2</td></tr>
+<tr class="C f" data-cle="12-1">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 12, exercice 2, ligne 2"></td>
+<td class="ex"><b>Ex. 2</b><br>dernière question</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 1</td>
+<td class="avant" data-t="Écrit actuellement">voir cours</td><td class="apres" data-t="À écrire">Rédiger : il faut une longueur d’onde plus petite.</td>
+<td class="pq"><span class="t fac">Facultatif</span> réponse absente</td></tr>
+<tr class="C f" data-cle="12-2">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 12, exercice 6, ligne 3"></td>
+<td class="ex"><b>Ex. 6</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 4</td>
+<td class="avant" data-t="Écrit actuellement">k ≈ 2,0 × 10⁻⁶ m²<br>λ ≈ 667 nm</td><td class="apres" data-t="À écrire">k ≈ 1,92 × 10⁻⁶ m²<br>λ ≈ 639 nm</td>
+<td class="pq"><span class="t fac">Facultatif</span> lecture plus précise de la pente</td></tr>
+<tr class="E e" data-cle="12-3">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 12, exercice 9, ligne 4"></td>
+<td class="ex"><b>Ex. 9</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>p. 3</td>
+<td class="avant" data-t="Écrit actuellement">donnée i = λ D / a</td><td class="apres" data-t="À écrire">La supprimer</td>
+<td class="pq"><span class="t err">À corriger</span> elle ne sert pas dans l’exercice</td></tr>
+<tr class="E f" data-cle="12-4">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 12, exercice 11, ligne 5"></td>
+<td class="ex"><b>Ex. 11</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>p. 3</td>
+<td class="avant" data-t="Écrit actuellement">a : largeur des fentes<br>b : distance entre les fentes</td><td class="apres" data-t="À écrire">a : distance entre les fentes<br>b : largeur des fentes<br>(alors i = λ D / a et θ = λ / b, aussi dans la correction)</td>
+<td class="pq"><span class="t fac">Facultatif</span> notations inversées par rapport au cours</td></tr>
+<tr class="E e" data-cle="12-5">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 12, exercice 12, ligne 6"></td>
+<td class="ex"><b>Ex. 12</b><br>q. 4</td>
+<td class="doc"><span class="dE">Énoncé</span><br>p. 4</td>
+<td class="avant" data-t="Écrit actuellement">question barrée et réécrite à la main</td><td class="apres" data-t="À écrire">4. Calculer u(λ₀).</td>
+<td class="pq"><span class="t err">À corriger</span> à retaper ; à la question 3, retirer alors « et évaluer son incertitude… »</td></tr>
+<tr class="C e" data-cle="12-6">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 12, exercice 12, ligne 7"></td>
+<td class="ex"><b>Ex. 12</b><br>q. 3</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 6</td>
+<td class="avant" data-t="Écrit actuellement">λ₀ = 6,00 × 10⁷ m</td><td class="apres" data-t="À écrire">λ₀ = 6,0 × 10⁻⁷ m = 600 nm</td>
+<td class="pq"><span class="t err">À corriger</span> signe − de la puissance</td></tr>
+<tr class="C e" data-cle="12-7">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 12, exercice 12, ligne 8"></td>
+<td class="ex"><b>Ex. 12</b><br>q. 4</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 6</td>
+<td class="avant" data-t="Écrit actuellement">u(λ₀) = 32 nm écrit à la question 3</td><td class="apres" data-t="À écrire">Placer le calcul de u(λ₀) à la question 4</td>
+<td class="pq"><span class="t err">À corriger</span> pour suivre l’énoncé</td></tr>
+<tr class="C e" data-cle="12-8">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 12, exercice 14 b, ligne 9"></td>
+<td class="ex"><b>Ex. 14 b</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 7</td>
+<td class="avant" data-t="Écrit actuellement">x = 2,0.</td><td class="apres" data-t="À écrire">x = 2,0 × 10⁻³ m = 2,0 mm</td>
+<td class="pq"><span class="t err">À corriger</span> unité absente</td></tr>
+</tbody></table></section>
+<section id="c13"><h2>Chapitre 13 : Mouvement des satellites</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Feuille</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="C a" data-cle="13-0">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 13, exercice 2, ligne 1"></td>
+<td class="ex"><b>Ex. 2</b><br>q. 5</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 1</td>
+<td class="avant" data-t="Écrit actuellement">(valeur absente)</td><td class="apres" data-t="À écrire">v = √(G M<sub>S</sub> / r), avec<br>G M<sub>S</sub> = 6,67 × 10⁻¹¹ × 1,99 × 10³⁰<br>r = 149,6 × 10⁹ m<br>v ≈ 2,98 × 10⁴ <span class="u">m·s⁻¹</span></td>
+<td class="pq"><span class="t aj">À ajouter</span> la valeur est demandée</td></tr>
+<tr class="E f" data-cle="13-1">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 13, exercice 8, ligne 2"></td>
+<td class="ex"><b>Ex. 8</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>p. 2</td>
+<td class="avant" data-t="Écrit actuellement">solstice d’été, solstice d’hiver</td><td class="apres" data-t="À écrire">Préciser « dans l’hémisphère Nord »</td>
+<td class="pq"><span class="t fac">Facultatif</span> les saisons sont inversées au Sud</td></tr>
+</tbody></table></section>
+<section id="c14"><h2>Chapitre 14 : Circuit RC</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Feuille</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="E e" data-cle="14-0">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 14, exercice 10, ligne 1"></td>
+<td class="ex"><b>Ex. 10</b><br>q. 4</td>
+<td class="doc"><span class="dE">Énoncé</span><br>p. 2</td>
+<td class="avant" data-t="Écrit actuellement">totalement déchargé</td><td class="apres" data-t="À écrire">totalement chargé</td>
+<td class="pq"><span class="t err">À corriger</span> erreur de l’énoncé</td></tr>
+<tr class="E f" data-cle="14-1">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 14, exercice 13, ligne 2"></td>
+<td class="ex"><b>Ex. 13</b><br>graphique</td>
+<td class="doc"><span class="dE">Énoncé</span><br>p. 3</td>
+<td class="avant" data-t="Écrit actuellement">la courbe n’est pas une exponentielle : 37 % lus à 2,1 ms, tangente à 1,7 ms</td><td class="apres" data-t="À écrire">Retracer la courbe avec τ = 2,0 ms</td>
+<td class="pq"><span class="t fac">Facultatif</span> les deux méthodes ne donnent pas le même τ</td></tr>
+<tr class="C f" data-cle="14-2">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 14, exercice 13, ligne 3"></td>
+<td class="ex"><b>Ex. 13</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 6</td>
+<td class="avant" data-t="Écrit actuellement">C = 1,7 µF</td><td class="apres" data-t="À écrire">C = 2,0 µF</td>
+<td class="pq"><span class="t fac">Facultatif</span> si la courbe est retracée</td></tr>
+<tr class="C e" data-cle="14-3">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 14, exercice 14, ligne 4"></td>
+<td class="ex"><b>Ex. 14</b><br>q. 2</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 7</td>
+<td class="avant" data-t="Écrit actuellement">soit u<sub>C</sub>(t) = A e<sup>−t/RC</sup></td><td class="apres" data-t="À écrire">soit u<sub>C</sub>(t) = E e<sup>−t/RC</sup></td>
+<td class="pq"><span class="t err">À corriger</span> on vient de montrer que A = E</td></tr>
+<tr class="C a" data-cle="14-4">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 14, exercice 17, ligne 5"></td>
+<td class="ex"><b>Ex. 17</b><br>q. 2</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 10</td>
+<td class="avant" data-t="Écrit actuellement">(valeur de E absente)</td><td class="apres" data-t="À écrire">E ≈ 1 450 V</td>
+<td class="pq"><span class="t aj">À ajouter</span> le palier est un peu au-dessus de 1 400 V (l’application prend 1 400 V)</td></tr>
+<tr class="C e" data-cle="14-5">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 14, exercice 17, ligne 6"></td>
+<td class="ex"><b>Ex. 17</b><br>q. 4</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 10</td>
+<td class="avant" data-t="Écrit actuellement">1 064 Ω = 1,0 kΩ</td><td class="apres" data-t="À écrire">1 064 Ω ≈ 1,1 kΩ</td>
+<td class="pq"><span class="t err">À corriger</span> arrondi</td></tr>
+<tr class="C e" data-cle="14-6">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 14, exercice 17, ligne 7"></td>
+<td class="ex"><b>Ex. 17</b><br>q. 5</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 10</td>
+<td class="avant" data-t="Écrit actuellement">1 500 / 50 = 30 A</td><td class="apres" data-t="À écrire">1 450 / 50 = 29 A</td>
+<td class="pq"><span class="t err">À corriger</span> même valeur de E qu’à la question 2</td></tr>
+</tbody></table></section>
+<section id="c15"><h2>Chapitre 15 : Cinétique chimique</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Feuille</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="C a" data-cle="15-0">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 15, exercice 5, ligne 1"></td>
+<td class="ex"><b>Ex. 5</b><br>q. 1</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 2</td>
+<td class="avant" data-t="Écrit actuellement">(rôle non dit)</td><td class="apres" data-t="À écrire">Les trois espèces sont des catalyseurs.</td>
+<td class="pq"><span class="t aj">À ajouter</span> le rôle est demandé</td></tr>
+<tr class="C a" data-cle="15-1">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 15, exercice 5, ligne 2"></td>
+<td class="ex"><b>Ex. 5</b><br>q. 2</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 2</td>
+<td class="avant" data-t="Écrit actuellement">(troisième catalyse absente)</td><td class="apres" data-t="À écrire">Catalyse homogène : l’acide sulfurique et l’éthanol sont dans la même phase liquide.</td>
+<td class="pq"><span class="t aj">À ajouter</span> il manque un cas sur trois</td></tr>
+<tr class="C e" data-cle="15-2">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 15, exercice 8, ligne 3"></td>
+<td class="ex"><b>Ex. 8</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 3</td>
+<td class="avant" data-t="Écrit actuellement">t = 30 min : A = 0,75 ; n = 46,9 µmol<br>t = 2 min : A = 0,1</td><td class="apres" data-t="À écrire">t = 30 min : A = 0,74 ; n = 46,3 µmol<br>t = 2 min : A = 0,13</td>
+<td class="pq"><span class="t err">À corriger</span> valeurs de l’énoncé</td></tr>
+<tr class="C e" data-cle="15-3">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 15, exercice 9, ligne 4"></td>
+<td class="ex"><b>Ex. 9</b><br>q. 5</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 5</td>
+<td class="avant" data-t="Écrit actuellement">[RCl] en 10⁻³ <span class="u">mol·L⁻¹</span></td><td class="apres" data-t="À écrire">[RCl] en 10⁻² <span class="u">mol·L⁻¹</span></td>
+<td class="pq"><span class="t err">À corriger</span> n₀ / V = 1,8 × 10⁻³ / 0,100 = 1,8 × 10⁻² <span class="u">mol·L⁻¹</span> (le graphique est juste)</td></tr>
+<tr class="C f" data-cle="15-4">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 15, exercice 10, ligne 5"></td>
+<td class="ex"><b>Ex. 10</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 5</td>
+<td class="avant" data-t="Écrit actuellement">tangente à l’origine : v(0) ≈ 1,7</td><td class="apres" data-t="À écrire">v(0) ≈ 1,3 <span class="u">mmol·L⁻¹·min⁻¹</span></td>
+<td class="pq"><span class="t fac">Facultatif</span> la tangente tracée ne suit pas la courbe</td></tr>
+<tr class="C f" data-cle="15-5">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 15, exercice 11, ligne 6"></td>
+<td class="ex"><b>Ex. 11</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 6</td>
+<td class="avant" data-t="Écrit actuellement">v(30) ≈ 0,31</td><td class="apres" data-t="À écrire">v(30) ≈ 0,25 <span class="u">mmol·L⁻¹·min⁻¹</span></td>
+<td class="pq"><span class="t fac">Facultatif</span> lecture sur la tangente</td></tr>
+<tr class="E e" data-cle="15-6">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 15, exercice 13, ligne 7"></td>
+<td class="ex"><b>Ex. 13</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>p. 3</td>
+<td class="avant" data-t="Écrit actuellement">2 HNO₂ → NO + 2 H⁺ + NO₃⁻</td><td class="apres" data-t="À écrire">Voir le choix n° 2, en haut du fichier</td>
+<td class="pq"><span class="t err">À corriger</span> charges non équilibrées : 0 à gauche, +1 à droite</td></tr>
+<tr class="C f" data-cle="15-7">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 15, exercice 13, ligne 8"></td>
+<td class="ex"><b>Ex. 13</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 7</td>
+<td class="avant" data-t="Écrit actuellement">à t = 0 : 2,6 × 10⁻² et 1,1 × 10⁻² <span class="u">mol·L⁻¹·h⁻¹</span></td><td class="apres" data-t="À écrire">Retracer les tangentes pour que le rapport des vitesses soit égal à 2 (à 3 avec la vraie équation)</td>
+<td class="pq"><span class="t fac">Facultatif</span> rapport 2,4 actuellement</td></tr>
+<tr class="C f" data-cle="15-8">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 15, exercice 16, ligne 9"></td>
+<td class="ex"><b>Ex. 16</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 10</td>
+<td class="avant" data-t="Écrit actuellement">pente à l’origine : 0,25 <span class="u">mmol·L⁻¹·s⁻¹</span></td><td class="apres" data-t="À écrire">0,23 <span class="u">mmol·L⁻¹·s⁻¹</span></td>
+<td class="pq"><span class="t fac">Facultatif</span> lecture sur la tangente</td></tr>
+<tr class="C e" data-cle="15-9">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 15, exercice 17, ligne 10"></td>
+<td class="ex"><b>Ex. 17</b><br>partie 2.a</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 11</td>
+<td class="avant" data-t="Écrit actuellement">vitesse volumique d’apparition<br>v<sub>A</sub>(RBr) = − d[RBr] / dt</td><td class="apres" data-t="À écrire">vitesse volumique de disparition<br>v<sub>D</sub>(RBr) = − d[RBr] / dt</td>
+<td class="pq"><span class="t err">À corriger</span> RBr est un réactif</td></tr>
+<tr class="C e" data-cle="15-10">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 15, exercice 17, ligne 11"></td>
+<td class="ex"><b>Ex. 17</b><br>partie 2.b</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 11</td>
+<td class="avant" data-t="Écrit actuellement">relation de la question b</td><td class="apres" data-t="À écrire">relation de la question a</td>
+<td class="pq"><span class="t err">À corriger</span> renvoi</td></tr>
+<tr class="C e" data-cle="15-11">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 15, exercice 18, ligne 12"></td>
+<td class="ex"><b>Ex. 18</b><br>q. 2.c</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 13</td>
+<td class="avant" data-t="Écrit actuellement">k = 0,0612 s⁻¹</td><td class="apres" data-t="À écrire">k = 0,0612 min⁻¹<br>k = 0,0612 / 60 = 1,02 × 10⁻³ s⁻¹</td>
+<td class="pq"><span class="t err">À corriger</span> le temps du graphique est en minutes, l’énoncé demande des s⁻¹</td></tr>
+<tr class="C e" data-cle="15-12">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 15, exercice 23, ligne 13"></td>
+<td class="ex"><b>Ex. 23</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 16</td>
+<td class="avant" data-t="Écrit actuellement">« une fois comme réducteur et une fois comme réducteur »</td><td class="apres" data-t="À écrire">« une fois comme réducteur et une fois comme oxydant »</td>
+<td class="pq"><span class="t err">À corriger</span> faute</td></tr>
+</tbody></table></section>
+<section id="c16"><h2>Chapitre 16 : Transformations nucléaires</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Feuille</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="C e" data-cle="16-0">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 16, exercice 2, ligne 1"></td>
+<td class="ex"><b>Ex. 2</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 1</td>
+<td class="avant" data-t="Écrit actuellement">mercure : β⁻</td><td class="apres" data-t="À écrire">mercure : β⁺</td>
+<td class="pq"><span class="t err">À corriger</span> type de désintégration</td></tr>
+<tr class="C a" data-cle="16-1">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 16, exercice 2, ligne 2"></td>
+<td class="ex"><b>Ex. 2</b><br>q. 2</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 1</td>
+<td class="avant" data-t="Écrit actuellement">(noyau fils non nommé)</td><td class="apres" data-t="À écrire">¹⁸⁴Pb → ¹⁸⁰Hg + ⁴He : le noyau fils est le mercure 180.</td>
+<td class="pq"><span class="t aj">À ajouter</span> réponse incomplète</td></tr>
+<tr class="C a" data-cle="16-2">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 16, exercice 7, ligne 3"></td>
+<td class="ex"><b>Ex. 7</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 2</td>
+<td class="avant" data-t="Écrit actuellement">noyaux restants : 1,15 × 10¹⁹</td><td class="apres" data-t="À écrire">Ajouter les noyaux désintégrés :<br>10²⁰ − 1,15 × 10¹⁹ = 8,85 × 10¹⁹</td>
+<td class="pq"><span class="t aj">À ajouter</span> la question porte sur les noyaux désintégrés</td></tr>
+<tr class="C e" data-cle="16-3">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 16, exercice 7, ligne 4"></td>
+<td class="ex"><b>Ex. 7</b><br>remarque</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 2</td>
+<td class="avant" data-t="Écrit actuellement">« ce n’est pas égal à 10²⁰ / 2<sup>3,1</sup> »</td><td class="apres" data-t="À écrire">Supprimer la remarque</td>
+<td class="pq"><span class="t err">À corriger</span> N₀ / 2<sup>t / t½</sup> est exact, même si t / t½ n’est pas entier</td></tr>
+<tr class="E a" data-cle="16-4">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 16, exercice 8, ligne 5"></td>
+<td class="ex"><b>Ex. 8</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>p. 1</td>
+<td class="avant" data-t="Écrit actuellement">(données absentes)</td><td class="apres" data-t="À écrire">M(²⁴¹Pu) = 241 <span class="u">g·mol⁻¹</span><br>N<sub>A</sub> = 6,02 × 10²³ mol⁻¹</td>
+<td class="pq"><span class="t aj">À ajouter</span> la correction s’en sert</td></tr>
+<tr class="C e" data-cle="16-5">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 16, exercice 8, ligne 6"></td>
+<td class="ex"><b>Ex. 8</b><br>q. 3</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 3</td>
+<td class="avant" data-t="Écrit actuellement">au bout de 15 ans : 0,53 kg<br>soit 1,3 × 10²⁴ noyaux</td><td class="apres" data-t="À écrire">au bout de 30 ans : 0,27 kg<br>soit 6,8 × 10²³ noyaux</td>
+<td class="pq"><span class="t err">À corriger</span> l’énoncé demande 30 ans</td></tr>
+<tr class="C e" data-cle="16-6">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 16, exercice 9, ligne 7"></td>
+<td class="ex"><b>Ex. 9</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 4</td>
+<td class="avant" data-t="Écrit actuellement">« Il manque dans l’énoncé le λ du carbone 14 »</td><td class="apres" data-t="À écrire">Supprimer la phrase</td>
+<td class="pq"><span class="t err">À corriger</span> la demi-vie (5 730 ans) est dans l’énoncé</td></tr>
+<tr class="C f" data-cle="16-7">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 16, exercice 9, ligne 8"></td>
+<td class="ex"><b>Ex. 9</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 4</td>
+<td class="avant" data-t="Écrit actuellement">3 964 ans</td><td class="apres" data-t="À écrire">3,96 × 10³ ans</td>
+<td class="pq"><span class="t fac">Facultatif</span> chiffres significatifs</td></tr>
+<tr class="C e" data-cle="16-8">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 16, exercice 10, ligne 9"></td>
+<td class="ex"><b>Ex. 10</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 4</td>
+<td class="avant" data-t="Écrit actuellement">m(1 an) = 0,156 g</td><td class="apres" data-t="À écrire">m(1 an) = 0,160 g</td>
+<td class="pq"><span class="t err">À corriger</span> erreur de calcul</td></tr>
+<tr class="C e" data-cle="16-9">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 16, exercice 12, ligne 10"></td>
+<td class="ex"><b>Ex. 12</b><br>q. 2</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 5</td>
+<td class="avant" data-t="Écrit actuellement">t<sub>1/4</sub></td><td class="apres" data-t="À écrire">t<sub>1/2</sub> = 4,0 jours</td>
+<td class="pq"><span class="t err">À corriger</span> indice</td></tr>
+<tr class="C e" data-cle="16-10">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 16, exercice 12, ligne 11"></td>
+<td class="ex"><b>Ex. 12</b><br>q. 3</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 5</td>
+<td class="avant" data-t="Écrit actuellement">A(16 j) = 1,0 × 10⁶ Bq</td><td class="apres" data-t="À écrire">A(16 j) = 5,0 × 10⁵ Bq</td>
+<td class="pq"><span class="t err">À corriger</span> 16 jours = 4 demi-vies</td></tr>
+</tbody></table></section>
+<section id="c17"><h2>Chapitre 17 : Thermodynamique</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Feuille</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="C e" data-cle="17-0">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 17, exercice 3, ligne 1"></td>
+<td class="ex"><b>Ex. 3</b><br>q. 2.c et 2.d</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 2</td>
+<td class="avant" data-t="Écrit actuellement">V<sub>m</sub> = 2,4 × 10⁻² <span class="u">mol·m⁻³</span><br>V<sub>m</sub> = 2,2 × 10⁻² <span class="u">mol·m⁻³</span></td><td class="apres" data-t="À écrire">V<sub>m</sub> = 2,4 × 10⁻² <span class="u">m³·mol⁻¹</span><br>V<sub>m</sub> = 2,2 × 10⁻² <span class="u">m³·mol⁻¹</span></td>
+<td class="pq"><span class="t err">À corriger</span> unité</td></tr>
+<tr class="C e" data-cle="17-1">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 17, exercice 3, ligne 2"></td>
+<td class="ex"><b>Ex. 3</b><br>q. 2.d</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 2</td>
+<td class="avant" data-t="Écrit actuellement">« De même à −10 °C on trouvera V<sub>m</sub> = 2,2 × 10⁻²… »</td><td class="apres" data-t="À écrire">À −10 °C, le butane est liquide (ébullition à −1 °C) : ce résultat ne s’applique pas.</td>
+<td class="pq"><span class="t err">À corriger</span> état physique</td></tr>
+<tr class="C e" data-cle="17-2">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 17, exercice 7, ligne 3"></td>
+<td class="ex"><b>Ex. 7</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 5</td>
+<td class="avant" data-t="Écrit actuellement">air extérieur et air intérieur : noms inversés</td><td class="apres" data-t="À écrire">air extérieur = source froide, Q<sub>f</sub> &gt; 0 (reçu)<br>air intérieur = source chaude, Q<sub>c</sub> &lt; 0 (cédé)</td>
+<td class="pq"><span class="t err">À corriger</span> sources inversées</td></tr>
+<tr class="C e" data-cle="17-3">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 17, exercice 8, ligne 4"></td>
+<td class="ex"><b>Ex. 8</b><br>q. 2.a</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 6</td>
+<td class="avant" data-t="Écrit actuellement">sources chaude et froide inversées</td><td class="apres" data-t="À écrire">source chaude : eau de la piscine<br>source froide : air extérieur</td>
+<td class="pq"><span class="t err">À corriger</span> sources inversées</td></tr>
+<tr class="C e" data-cle="17-4">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 17, exercice 8, ligne 5"></td>
+<td class="ex"><b>Ex. 8</b><br>q. 2.b</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 6</td>
+<td class="avant" data-t="Écrit actuellement">schéma</td><td class="apres" data-t="À écrire">Schéma avec Q<sub>f</sub> &gt; 0 (reçu de l’air) et Q<sub>c</sub> &lt; 0 (cédé à l’eau)</td>
+<td class="pq"><span class="t err">À corriger</span> suite de la question 2.a</td></tr>
+<tr class="C e" data-cle="17-5">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 17, exercice 8, ligne 6"></td>
+<td class="ex"><b>Ex. 8</b><br>remarque</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 6</td>
+<td class="avant" data-t="Écrit actuellement">E<sub>élec</sub> + Q<sub>c</sub></td><td class="apres" data-t="À écrire">E<sub>élec</sub> + Q<sub>f</sub></td>
+<td class="pq"><span class="t err">À corriger</span> suite de la question 2.a</td></tr>
+</tbody></table></section>
+<section id="c18"><h2>Chapitre 18 : Équilibre chimique, piles</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Feuille</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="E e" data-cle="18-0">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 18, exercice 1, ligne 1"></td>
+<td class="ex"><b>Ex. 1</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>p. 1</td>
+<td class="avant" data-t="Écrit actuellement">chlorure d’argent (Ag⁺ + Cl⁻)</td><td class="apres" data-t="À écrire">nitrate d’argent (Ag⁺ + NO₃⁻)</td>
+<td class="pq"><span class="t err">À corriger</span> le chlorure d’argent est insoluble dans l’eau</td></tr>
+<tr class="E a" data-cle="18-1">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 18, exercice 9, ligne 2"></td>
+<td class="ex"><b>Ex. 9</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>p. 2</td>
+<td class="avant" data-t="Écrit actuellement">I seulement lisible sur l’appareil</td><td class="apres" data-t="À écrire">Écrire I = 50 mA dans le texte</td>
+<td class="pq"><span class="t aj">À ajouter</span> donnée peu lisible</td></tr>
+<tr class="C e" data-cle="18-2">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 18, exercice 9, ligne 3"></td>
+<td class="ex"><b>Ex. 9</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 5</td>
+<td class="avant" data-t="Écrit actuellement">calcul de Δt :<br>n(e⁻) = 1,71 × 10⁻¹ mol<br>Δt = 3,29 × 10³ s</td><td class="apres" data-t="À écrire">n(e⁻) = 1,71 × 10⁻² mol<br>Δt = 3,29 × 10⁴ s</td>
+<td class="pq"><span class="t err">À corriger</span> le résultat 9,1 h est juste</td></tr>
+</tbody></table></section>
+<section id="c19"><h2>Chapitre 19 : Lunette astronomique</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Feuille</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="C e" data-cle="19-0">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 19, exercice 2, ligne 1"></td>
+<td class="ex"><b>Ex. 2</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 1</td>
+<td class="avant" data-t="Écrit actuellement">B₁ est dans le plan focal image de L₂</td><td class="apres" data-t="À écrire">B₁ est dans le plan focal objet de L₂</td>
+<td class="pq"><span class="t err">À corriger</span> pour avoir une image à l’infini</td></tr>
+<tr class="C f" data-cle="19-1">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 19, exercice 9, ligne 2"></td>
+<td class="ex"><b>Ex. 9</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 6</td>
+<td class="avant" data-t="Écrit actuellement">433 × 10³ km</td><td class="apres" data-t="À écrire">4,3 × 10⁵ km, à comparer à 3,84 × 10⁵ km (13 % d’écart)</td>
+<td class="pq"><span class="t fac">Facultatif</span> chiffres significatifs</td></tr>
+<tr class="C e" data-cle="19-2">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 19, exercice 10, ligne 3"></td>
+<td class="ex"><b>Ex. 10</b><br>q. 1</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 7</td>
+<td class="avant" data-t="Écrit actuellement">R₁ = 100 mm, R₂ = 120 mm</td><td class="apres" data-t="À écrire">R₁ = 50 mm, R₂ = 60 mm</td>
+<td class="pq"><span class="t err">À corriger</span> 100 et 120 mm sont les diamètres (le rapport 1,44 ne change pas)</td></tr>
+<tr class="E e" data-cle="19-3">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 19, exercice 11, ligne 4"></td>
+<td class="ex"><b>Ex. 11</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>p. 3</td>
+<td class="avant" data-t="Écrit actuellement">f′₂ = 20,0 cm</td><td class="apres" data-t="À écrire">f′₂ = 20,0 mm</td>
+<td class="pq"><span class="t err">À corriger</span> erreur de l’énoncé</td></tr>
+<tr class="C e" data-cle="19-4">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 19, exercice 11, ligne 5"></td>
+<td class="ex"><b>Ex. 11</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 8-9</td>
+<td class="avant" data-t="Écrit actuellement">calcul avec 200 mm et phrase « erreur dans l’énoncé »</td><td class="apres" data-t="À écrire">Les supprimer et garder :<br>O₂O′₁ = 20,5 mm<br>γ₂ = −2,5 × 10⁻²<br>cercle oculaire : 1,8 mm &lt; 7 mm</td>
+<td class="pq"><span class="t err">À corriger</span> une fois l’énoncé corrigé</td></tr>
+</tbody></table></section>
+<section id="c20"><h2>Chapitre 20 : Mouvement d’un fluide</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Feuille</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="C f" data-cle="20-0">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 20, exercice 1, ligne 1"></td>
+<td class="ex"><b>Ex. 1</b><br>q. 1.c</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 1</td>
+<td class="avant" data-t="Écrit actuellement">V₂ − V₁ = 8 mL</td><td class="apres" data-t="À écrire">V₂ − V₁ = 8,7 ≈ 9 mL</td>
+<td class="pq"><span class="t fac">Facultatif</span> arrondi</td></tr>
+<tr class="C e" data-cle="20-1">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 20, exercice 1, ligne 2"></td>
+<td class="ex"><b>Ex. 1</b><br>q. 2.a</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 1</td>
+<td class="avant" data-t="Écrit actuellement">F<sub>P1</sub> = 0,991 N</td><td class="apres" data-t="À écrire">F<sub>P1</sub> = 1,02 N</td>
+<td class="pq"><span class="t err">À corriger</span> erreur de calcul</td></tr>
+<tr class="C f" data-cle="20-2">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 20, exercice 2, ligne 3"></td>
+<td class="ex"><b>Ex. 2</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 2</td>
+<td class="avant" data-t="Écrit actuellement">m = 2 706 kg ; 2 206 kg</td><td class="apres" data-t="À écrire">m = 2 701 kg ; 2 201 kg</td>
+<td class="pq"><span class="t fac">Facultatif</span> sans arrondi intermédiaire</td></tr>
+<tr class="C f" data-cle="20-3">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 20, exercice 3, ligne 4"></td>
+<td class="ex"><b>Ex. 3</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 3</td>
+<td class="avant" data-t="Écrit actuellement">553 m</td><td class="apres" data-t="À écrire">551 m</td>
+<td class="pq"><span class="t fac">Facultatif</span> sans arrondi intermédiaire</td></tr>
+<tr class="E e" data-cle="20-4">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 20, exercice 4, ligne 5"></td>
+<td class="ex"><b>Ex. 4</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>p. 7</td>
+<td class="avant" data-t="Écrit actuellement">une hauteur E</td><td class="apres" data-t="À écrire">une hauteur H</td>
+<td class="pq"><span class="t err">À corriger</span> lettre</td></tr>
+<tr class="C f" data-cle="20-5">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 20, exercice 4, ligne 6"></td>
+<td class="ex"><b>Ex. 4</b><br>q. 3</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 4</td>
+<td class="avant" data-t="Écrit actuellement">(conclusion absente)</td><td class="apres" data-t="À écrire">P<sub>B</sub> = P₀ − ρ g H</td>
+<td class="pq"><span class="t fac">Facultatif</span> écrire le résultat final</td></tr>
+<tr class="C f" data-cle="20-6">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 20, exercice 5, ligne 7"></td>
+<td class="ex"><b>Ex. 5</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 5</td>
+<td class="avant" data-t="Écrit actuellement">360 Pa ; 2,2 × 10³ N</td><td class="apres" data-t="À écrire">356 Pa ; 2,1 × 10³ N</td>
+<td class="pq"><span class="t fac">Facultatif</span> sans arrondi intermédiaire</td></tr>
+</tbody></table></section>
+<section id="c21"><h2>Chapitre 21 : Synthèse organique</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Feuille</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="C f" data-cle="21-0">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 21, exercice 2, ligne 1"></td>
+<td class="ex"><b>Ex. 2</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 1</td>
+<td class="avant" data-t="Écrit actuellement">r₁ = 48 %<br>r₂ = 89 %</td><td class="apres" data-t="À écrire">r₁ ≈ 49 %<br>r₂ ≈ 87 %</td>
+<td class="pq"><span class="t fac">Facultatif</span> sans arrondi intermédiaire</td></tr>
+<tr class="C a" data-cle="21-1">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 21, exercice 3, ligne 2"></td>
+<td class="ex"><b>Ex. 3</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 1</td>
+<td class="avant" data-t="Écrit actuellement">(exercice 3 absent du fichier)</td><td class="apres" data-t="À écrire">Ajouter la correction (elle est rédigée dans l’application, module Exercices)</td>
+<td class="pq"><span class="t aj">À ajouter</span> correction absente</td></tr>
+<tr class="E e" data-cle="21-2">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 21, exercice 4 e, ligne 3"></td>
+<td class="ex"><b>Ex. 4 e</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>p. 6</td>
+<td class="avant" data-t="Écrit actuellement">3-hydroxypropane</td><td class="apres" data-t="À écrire">propan-1-ol</td>
+<td class="pq"><span class="t err">À corriger</span> nom de la molécule</td></tr>
+<tr class="C e" data-cle="21-3">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 21, exercice 7, ligne 4"></td>
+<td class="ex"><b>Ex. 7</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 2</td>
+<td class="avant" data-t="Écrit actuellement">réponse numérotée 5</td><td class="apres" data-t="À écrire">4</td>
+<td class="pq"><span class="t err">À corriger</span> numéro de l’énoncé</td></tr>
+<tr class="E e" data-cle="21-4">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 21, exercice 9, ligne 5"></td>
+<td class="ex"><b>Ex. 9</b><br>q. 2</td>
+<td class="doc"><span class="dE">Énoncé</span><br>p. 6</td>
+<td class="avant" data-t="Écrit actuellement">2 méthyl-propanol</td><td class="apres" data-t="À écrire">2-méthylpropan-1-ol</td>
+<td class="pq"><span class="t err">À corriger</span> nom de la molécule</td></tr>
+<tr class="C e" data-cle="21-5">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 21, exercice 10, ligne 6"></td>
+<td class="ex"><b>Ex. 10</b><br>q. 2</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 5</td>
+<td class="avant" data-t="Écrit actuellement">« Si les deux fonctions alcools précédentes TsCl pourrait réagir avec les trois fonctions. »</td><td class="apres" data-t="À écrire">« Si les deux fonctions alcool précédentes n’étaient pas protégées, TsCl pourrait réagir avec les trois fonctions. »</td>
+<td class="pq"><span class="t err">À corriger</span> phrase incomplète</td></tr>
+<tr class="C e" data-cle="21-6">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 21, exercice 11, ligne 7"></td>
+<td class="ex"><b>Ex. 11</b><br>q. 2.a</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 5</td>
+<td class="avant" data-t="Écrit actuellement">A : 2-chloro-3-méthylpentan-4-ol<br>B : 3-méthylpentan-2,4-diol<br>C : 3-méthyl-2,4-dichloropentane<br>E : 4-hydroxy-3-méthylpent-2-ène<br>F : 3-méthylpentan-2,3-diol</td><td class="apres" data-t="À écrire">A : 4-chloro-3-méthylpentan-2-ol<br>B : 3-méthylpentane-2,4-diol<br>C : 2,4-dichloro-3-méthylpentane<br>E : 3-méthylpent-3-én-2-ol<br>F : 3-méthylpentane-2,3-diol</td>
+<td class="pq"><span class="t err">À corriger</span> noms (D est juste)</td></tr>
+<tr class="C e" data-cle="21-7">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 21, exercice 11, ligne 8"></td>
+<td class="ex"><b>Ex. 11</b><br>q. 2.b</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 5</td>
+<td class="avant" data-t="Écrit actuellement">de A à C : E puis AE (Z) puis SN</td><td class="apres" data-t="À écrire">de A à C : SN</td>
+<td class="pq"><span class="t err">À corriger</span> une seule substitution suffit : OH est remplacé par Cl</td></tr>
+<tr class="E f" data-cle="21-8">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 21, exercice 12, ligne 9"></td>
+<td class="ex"><b>Ex. 12</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>p. 8</td>
+<td class="avant" data-t="Écrit actuellement">Fiche 9 p. 460</td><td class="apres" data-t="À écrire">Fiche 9 ci-dessous (aussi dans la correction)</td>
+<td class="pq"><span class="t fac">Facultatif</span> la fiche est sous l’énoncé</td></tr>
+</tbody></table></section>
+<section id="c22"><h2>Chapitre 22 : Photons</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Feuille</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="E e" data-cle="22-0">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 22, exercice 2, ligne 1"></td>
+<td class="ex"><b>Ex. 2</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>p. 3</td>
+<td class="avant" data-t="Écrit actuellement">W<sub>ext</sub>(Zn) = 9,41 eV</td><td class="apres" data-t="À écrire">W<sub>ext</sub>(Zn) = 4,31 eV</td>
+<td class="pq"><span class="t err">À corriger</span> valeur réelle du zinc</td></tr>
+<tr class="C e" data-cle="22-1">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 22, exercice 2, ligne 2"></td>
+<td class="ex"><b>Ex. 2</b><br>q. 1</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 1</td>
+<td class="avant" data-t="Écrit actuellement">W<sub>ext</sub> = 1,51 × 10⁻¹⁸ J<br>ν<sub>S</sub> = 2,28 × 10¹⁵ Hz</td><td class="apres" data-t="À écrire">W<sub>ext</sub> = 4,31 × 1,60 × 10⁻¹⁹<br>= 6,90 × 10⁻¹⁹ J<br>ν<sub>S</sub> = 1,04 × 10¹⁵ Hz</td>
+<td class="pq"><span class="t err">À corriger</span> avec 4,31 eV</td></tr>
+<tr class="C e" data-cle="22-2">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 22, exercice 2, ligne 3"></td>
+<td class="ex"><b>Ex. 2</b><br>q. 4 et 5</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 1</td>
+<td class="avant" data-t="Écrit actuellement">E<sub>c</sub> = 4,77 × 10⁻¹⁹ J = 2,98 eV<br>v = 1,02 × 10⁶ <span class="u">m·s⁻¹</span></td><td class="apres" data-t="À écrire">E<sub>c</sub> = 1,30 × 10⁻¹⁸ J ≈ 8,1 eV<br>v = 1,69 × 10⁶ <span class="u">m·s⁻¹</span></td>
+<td class="pq"><span class="t err">À corriger</span> avec 4,31 eV</td></tr>
+<tr class="E a" data-cle="22-3">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 22, exercice 3, ligne 4"></td>
+<td class="ex"><b>Ex. 3</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>p. 3</td>
+<td class="avant" data-t="Écrit actuellement">(donnée absente)</td><td class="apres" data-t="À écrire">c = 3,00 × 10⁸ <span class="u">m·s⁻¹</span></td>
+<td class="pq"><span class="t aj">À ajouter</span> la correction s’en sert</td></tr>
+<tr class="E a" data-cle="22-4">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 22, exercice 5, ligne 5"></td>
+<td class="ex"><b>Ex. 5</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>p. 4</td>
+<td class="avant" data-t="Écrit actuellement">(donnée absente)</td><td class="apres" data-t="À écrire">c = 3,00 × 10⁸ <span class="u">m·s⁻¹</span></td>
+<td class="pq"><span class="t aj">À ajouter</span> la correction s’en sert</td></tr>
+</tbody></table></section>
+<section id="c23"><h2>Chapitre 23 : Électrolyse</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Feuille</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="C f" data-cle="23-0">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 23, exercice 8, ligne 1"></td>
+<td class="ex"><b>Ex. 8</b><br>q. 4</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 7</td>
+<td class="avant" data-t="Écrit actuellement">0,11 / 300 = 3,6 × 10⁻⁴ <span class="u">mol·L⁻¹</span></td><td class="apres" data-t="À écrire">0,11 / 300 = 3,7 × 10⁻⁴ <span class="u">mol·L⁻¹</span></td>
+<td class="pq"><span class="t fac">Facultatif</span> arrondi</td></tr>
+<tr class="C e" data-cle="23-1">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 23, exercice 9, ligne 2"></td>
+<td class="ex"><b>Ex. 9</b><br>q. 4</td>
+<td class="doc"><span class="dC">Correction</span><br>p. 7</td>
+<td class="avant" data-t="Écrit actuellement">40 × 3,6 × 10⁻³ / (4 × 96 500)<br>= 0,37 mol</td><td class="apres" data-t="À écrire">40 × 3,6 × 10³ / (4 × 96 500)<br>= 0,37 mol</td>
+<td class="pq"><span class="t err">À corriger</span> signe de la puissance (le résultat est juste)</td></tr>
+<tr class="E e" data-cle="23-2">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 23, exercice 10, ligne 3"></td>
+<td class="ex"><b>Ex. 10</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>p. 3</td>
+<td class="avant" data-t="Écrit actuellement">ρ(Au) = 21,4 <span class="u">g·cm⁻³</span></td><td class="apres" data-t="À écrire">ρ(Au) = 19,3 <span class="u">g·cm⁻³</span></td>
+<td class="pq"><span class="t err">À corriger</span> 21,4 est la valeur du platine</td></tr>
+<tr class="C e" data-cle="23-3">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 23, exercice 10, ligne 4"></td>
+<td class="ex"><b>Ex. 10</b></td>
+<td class="doc"><span class="dC">Correction</span><br>p. 8</td>
+<td class="avant" data-t="Écrit actuellement">m = 35,2 × 10⁻³ g<br>n(Au) = 1,79 × 10⁻⁴ mol<br>n(e⁻) = 5,36 × 10⁻⁴ mol<br>Δt = 1,7 × 10² s</td><td class="apres" data-t="À écrire">m = 19,3 × 1,65 × 10⁻³<br>= 3,18 × 10⁻² g<br>n(Au) = 1,62 × 10⁻⁴ mol<br>n(e⁻) = 4,85 × 10⁻⁴ mol<br>Δt ≈ 1,6 × 10² s</td>
+<td class="pq"><span class="t err">À corriger</span> avec 19,3 <span class="u">g·cm⁻³</span></td></tr>
+<tr class="E a" data-cle="23-4">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 23, exercice 11, ligne 5"></td>
+<td class="ex"><b>Ex. 11</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>p. 3</td>
+<td class="avant" data-t="Écrit actuellement">(donnée absente)</td><td class="apres" data-t="À écrire">M(O) = 16,0 <span class="u">g·mol⁻¹</span></td>
+<td class="pq"><span class="t aj">À ajouter</span> la correction s’en sert</td></tr>
+</tbody></table></section>
+</main>
+<script>
+(function () {
+  'use strict';
+  // cases cochées gardées dans le navigateur (sans effet si le stockage est bloqué)
+  const CLE = 'corrections-papier-tspe';
+  let faits = {};
+  try { faits = JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) { /* stockage bloqué */ }
+  const lignes = [...document.querySelectorAll('tbody tr')];
+  const NB = '\u00a0';
+
+  // applique les filtres et met à jour les compteurs
+  function maj() {
+    const doc = document.querySelector('[name=doc]:checked').value, fac = document.getElementById('fac').checked;
+    lignes.forEach(l => {
+      l.hidden = (doc && !l.classList.contains(doc)) || (!fac && l.classList.contains('f'));
+      l.classList.toggle('fait', !!faits[l.dataset.cle]);
+    });
+    document.querySelectorAll('section[id]:not(.choix)').forEach(s => {
+      const v = [...s.querySelectorAll('tbody tr')].filter(l => !l.hidden), n = v.filter(l => l.classList.contains('fait')).length;
+      s.hidden = !v.length;
+      document.querySelector('[data-c=' + s.id + ']').textContent = '(' + n + NB + '/' + NB + v.length + ')';
+    });
+    const v = lignes.filter(l => !l.hidden);
+    document.getElementById('compte').textContent = v.filter(l => l.classList.contains('fait')).length + NB + '/' + NB + v.length + ' faites';
+  }
+  lignes.forEach(l => {
+    const c = l.querySelector('input');
+    c.checked = !!faits[l.dataset.cle];
+    c.addEventListener('change', () => {
+      if (c.checked) faits[l.dataset.cle] = 1; else delete faits[l.dataset.cle];
+      try { localStorage.setItem(CLE, JSON.stringify(faits)); } catch (e) { /* stockage bloqué */ }
+      maj();
+    });
+  });
+  document.querySelector('.filtres').addEventListener('change', maj);
+  maj();
+})();
+</script>
+</body>
+</html>
