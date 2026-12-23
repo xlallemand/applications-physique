@@ -48,7 +48,7 @@
     '83-211': 'alpha', '83-212': 'moins', '86-221': 'moins', '86-222': 'alpha', '88-225': 'moins', '90-231': 'moins', '90-232': 'alpha', '91-231': 'alpha', '92-237': 'moins',
   };
   // noyaux à ne pas représenter (hors du diagramme simplifié)
-  const ABSENTS = new Set(['1-4', '1-5', '2-5', '2-7', '3-4', '3-5', '4-6', '5-7', '5-9']);
+  const ABSENTS = new Set(['1-4', '1-5', '2-2', '2-5', '2-7', '3-4', '3-5', '4-6', '5-7', '5-9']);
 
   const NOYAUX_NZ = new Map();
   const ajouter = (Z, A, type) => {
