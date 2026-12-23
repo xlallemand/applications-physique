@@ -245,7 +245,8 @@
     for (let i = 0; i <= nX; i++) {
       const v = ax.min + i * ax.pas, x = R.sx(v);
       h += `<line x1="${x}" y1="${yAxe - 1.2}" x2="${x}" y2="${yAxe + 1.2}" stroke="#16181d" stroke-width=".4"/>`;
-      h += `<text x="${x}" y="${P.yBot + 5.5}" font-size="3.8" text-anchor="middle" fill="#55585f">${fmt(v, 4)}</text>`;
+      // graduations serrées : une sur deux porte la classe « lg-impair », pour pouvoir la masquer sur téléphone
+      h += `<text x="${x}" y="${P.yBot + 5.5}" font-size="3.8" text-anchor="middle" fill="#55585f"${nX > 12 && i % 2 ? ' class="lg-impair"' : ''}>${fmt(v, 4)}</text>`;
     }
     for (let i = 0; i <= nY; i++) {
       const v = ay.min + i * ay.pas, y = R.sy(v);
@@ -367,8 +368,8 @@
           <path d="M0,-1.8 l-1.6,-2.6 h3.2z" fill="#16181d"/>
           <circle class="lg-r-bouton" cx="0" cy="10.2" r="2.4" fill="#16181d" stroke="#fff" stroke-width=".5"/>
         </g>
-        <g class="lg-r-etiq" pointer-events="none"><rect x="-8" y="-3.2" width="16" height="4.8" rx="1" fill="#fff" stroke="${ROSE}" stroke-width=".35"/>
-          <text x="0" y=".4" font-size="3.3" font-weight="800" text-anchor="middle" fill="${ROSE}"></text></g>
+        <g class="lg-r-etiq" pointer-events="none"><g class="lg-mesure"><rect x="-8" y="-3.2" width="16" height="4.8" rx="1" fill="#fff" stroke="${ROSE}" stroke-width=".35"/>
+          <text x="0" y=".4" font-size="3.3" font-weight="800" text-anchor="middle" fill="${ROSE}"></text></g></g>
       </g>`;
     const gR = outil.querySelector('.lg-r'), bande = outil.querySelector('.lg-r-bande');
     const gCorps = outil.querySelector('.lg-r-corps'), gCur = outil.querySelector('.lg-r-cur');
@@ -695,8 +696,8 @@
         <rect x="0" y="-1.8" width="${r.cur}" height="1.8" fill="${ROSE}" opacity=".7"/>${corpsRegle()}
         <line x1="${r.cur}" y1="-5" x2="${r.cur}" y2="13" stroke="#16181d" stroke-width=".35"/>
         <path d="M${r.cur},-1.8 l-1.6,-2.6 h3.2z" fill="#16181d"/><circle cx="${r.cur}" cy="10.2" r="2.4" fill="#16181d" stroke="#fff" stroke-width=".5"/>
-        <g transform="translate(${Math.max(8, r.cur / 2)},-4.2) rotate(${-(r.rot || 0)})"><rect x="-8" y="-3.2" width="16" height="4.8" rx="1" fill="#fff" stroke="${ROSE}" stroke-width=".35"/>
-        <text x="0" y=".4" font-size="3.3" font-weight="800" text-anchor="middle" fill="${ROSE}">${fmt(r.cur / 10, 1)} cm</text></g></g>`).join('');
+        <g transform="translate(${Math.max(8, r.cur / 2)},-4.2) rotate(${-(r.rot || 0)})"><g class="lg-mesure"><rect x="-8" y="-3.2" width="16" height="4.8" rx="1" fill="#fff" stroke="${ROSE}" stroke-width=".35"/>
+        <text x="0" y=".4" font-size="3.3" font-weight="800" text-anchor="middle" fill="${ROSE}">${fmt(r.cur / 10, 1)} cm</text></g></g></g>`).join('');
     return `<div class="lg-graph-box lg-figure"><svg viewBox="0 0 ${W} ${H}" xmlns="${NS}"><rect width="${W}" height="${H}" fill="#fff"/>${graphe}${rg}</svg></div>`;
   }
 
