@@ -238,6 +238,23 @@
   let cache = true;                        // réponses masquées : la classe écrit l'équation et choisit les formules
   const eqm = { ions: [null, null], coefs: [1, 1], ok: false, msg: '' };   // équation en cours d'écriture
   const formules = {};                     // formules choisies dans les calculs (clé : mode et grandeur)
+  /* Solides dont l'équation a été trouvée sans « Afficher la réponse » : gardés avec la progression de l'application
+     (clé « dissolution-progression » de assets/sommaire.js, champ « solides ») */
+  const CLE = 'dissolution-progression';
+  const lire = () => { try { return JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) { return {}; } };
+  let reussis = lire().solides || {};
+  function noterReussi(F) {
+    reussis[F] = true;
+    const p = lire(); p.solides = Object.assign(p.solides || {}, reussis);
+    try { localStorage.setItem(CLE, JSON.stringify(p)); } catch (e) { /* stockage indisponible : compteur de la séance seulement */ }
+    majCompteur();
+  }
+  // compteur et ✓ devant chaque solide réussi dans la liste
+  function majCompteur() {
+    const n = SOLIDES.filter(S => reussis[S.F]).length;
+    $('compte').innerHTML = `Équations justes sans aide${NB}: <b>${n}${NB}/${NB}${SOLIDES.length}</b>`;
+    $('sel').querySelectorAll('option').forEach(o => { o.textContent = (reussis[o.value] ? '✓ ' : '') + o.dataset.t; });
+  }
   const donnee = { mode: 'c', c: 4, m: 3, V: 1, ion: 4 };   // indices dans les listes de valeurs
 
   zone.innerHTML = `<div class="ds-sim">
@@ -247,9 +264,10 @@
           <select data-a="sel">${(() => {
             const g = [];
             SOLIDES.forEach(S => { let G = g.find(x => x.nom === groupe(S)); if (!G) g.push(G = { nom: groupe(S), liste: [] }); G.liste.push(S); });
-            return g.map(G => `<optgroup label="${G.nom}">${G.liste.map(S => `<option value="${S.F}">${uni(S.F)} : ${S.nom}</option>`).join('')}</optgroup>`).join('');
+            return g.map(G => `<optgroup label="${G.nom}">${G.liste.map(S => `<option value="${S.F}" data-t="${uni(S.F)}${NB}: ${S.nom}">${uni(S.F)}${NB}: ${S.nom}</option>`).join('')}</optgroup>`).join('');
           })()}</select></label>
         <button type="button" class="btn-small ds-masquer" data-a="masq" aria-pressed="true">Afficher les réponses</button>
+        <p class="ds-compte" data-a="compte" aria-live="polite"></p>
       </div>
       <div class="ds-fig"><svg viewBox="0 0 1000 500" data-a="svg" role="img"></svg></div>
       <div class="ds-cmd">
@@ -545,6 +563,7 @@
     } else if (b.dataset.e === 'verif') {
       const r = verifierEq();
       eqm.ok = r.ok; eqm.trouvee = r.ok; eqm.msg = r.msg;
+      if (r.ok) noterReussi(s.F);
       rendreEq(); garderFocus($('eq'), '[data-e="verif"]');
     } else if (b.dataset.e === 'rep') {
       Object.assign(eqm, { ions: s.ions.map(i => i.x), coefs: s.ions.map(i => i.n), ok: true, trouvee: false, msg: '' });
@@ -785,6 +804,7 @@
     else m.addedNodes.forEach(insecables);
   })).observe(zone, { childList: true, subtree: true, characterData: true });
 
+  majCompteur();
   choisir('CuCl2');
   requestAnimationFrame(boucle);
   // passage téléphone ↔ grand écran (rotation) : le bécher est redessiné, l'équation en cours est gardée
