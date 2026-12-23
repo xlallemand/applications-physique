@@ -109,7 +109,7 @@ function etape3(c_) {
     return { titre: `Calculer f (${i + 1})`, enonce: `<p>Une onde électromagnétique a pour longueur d'onde λ = ${fmt(nb)} ${u}.</p>`, parties: [
       { type: 'sci', q: 'Quelle est sa fréquence f, en Hz ? (écriture scientifique)', label: 'f =', valeur: f, unite: 'Hz', rel: .02, cs: 2,
         diag: v => OEM.diagFreq(v, l, nb),
-        solution: calc(`${u === 'm' ? '' : `λ = ${fmt(nb)} ${u} = ${sci(l, 1)} m ; `}f = ${fr('c', 'λ')} = ${fr(C8, u === 'm' ? fmt(nb) : sci(l, 1))} = ${c(sci(f, 2) + ' Hz')}`) },
+        solution: calc(`${u === 'm' ? '' : `λ = ${fmt(nb)} ${u} = ${sci(l, 2)} m ; `}f = ${fr('c', 'λ')} = ${fr(C8, u === 'm' ? fmt(nb) : sci(l, 2))} = ${c(sci(f, 2) + ' Hz')}`) },
       { type: 'nombre', q: `Écris cette fréquence en ${uf}.`, label: 'f =', valeur: f / kf, unite: uf, rel: .02, signe: false,
         diag: v => (proche(v, f / kf * 1e3, .02) || proche(v, f / kf / 1e3, .02) ? `1 ${uf} = 10<sup>${Math.round(Math.log10(kf))}</sup> Hz : divise par 10<sup>${Math.round(Math.log10(kf))}</sup>.` : `Divise la valeur en Hz par 10<sup>${Math.round(Math.log10(kf))}</sup>.`),
         solution: calc(`f = ${sci(f, 2)} Hz = ${c(fmt(+(f / kf).toPrecision(2)) + ' ' + uf)}`) }] };
