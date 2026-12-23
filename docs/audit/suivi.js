@@ -387,8 +387,9 @@ window.SUIVI = {
    "dossier": "principe-dynamique",
    "titre": "Chapitre 6 : Principe fondamental de la dynamique",
    "groupe": "Terminale STI2D",
-   "etape": "audit-en-cours",
-   "prefixe": "PD"
+   "etape": "choix",
+   "prefixe": "PD",
+   "note": "8 propositions"
   },
   {
    "dossier": "energie-cinetique",

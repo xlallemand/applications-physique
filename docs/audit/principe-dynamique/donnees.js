@@ -1,0 +1,127 @@
+// Audit de principe-dynamique : constats et propositions (format : docs/audit/audit.js)
+window.AUDIT = {
+ "dossier": "principe-dynamique",
+ "titre": "Audit : principe fondamental de la dynamique",
+ "date": "23/12/2026, branche TSpe",
+ "resume": "<p>Très bonne progression : « quatre façons de calculer a », méthode type, diagramme objet-action, atelier de tracé. Une affirmation à corriger d'abord : vitesse constante n'entraîne pas toujours a = 0.</p><p><b>8 propositions</b> (PD-01 à PD-08). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "verifie": [
+  "Lecture du texte affiché par les 10 pages de cours, l'atelier, les 3 séries, les 11 exercices et les 3 fiches, réponses et corrections comprises.",
+  "Séries tirées 60 fois (600 questions par série) : la réponse affichée par la correction est toujours acceptée.",
+  "Pages ouvertes à 1280 px et 390 px : aucune erreur JavaScript, aucun débordement ; figures regardées à 390 px.",
+  "Non testé : tracer les vecteurs au doigt, les 10 situations de l'atelier une par une, Safari sur iPhone."
+ ],
+ "props": [
+  {
+   "id": "PD-01",
+   "t": "« Vitesse constante : a = 0 » n'est vrai qu'en ligne droite",
+   "type": "Erreur",
+   "prio": "haute",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "Le cours 3, sa fiche et la « 2<sup>e</sup> façon » de calculer a disent que l'accélération est nulle dès que la vitesse est constante. C'est faux dans un virage ou pour un satellite, alors que le module 1 vient d'étudier le mouvement circulaire uniforme et que le principe d'inertie exige « rectiligne uniforme ». Un élève en déduira ΣF = 0 pour un satellite.",
+   "prop": "Écrire partout « mouvement rectiligne uniforme : a = 0 », et ajouter une remarque : « dans un virage, la direction de la vitesse change : a n'est pas nulle, même à vitesse constante ». Une question piège dans la série 3.",
+   "ou": "module_3a_cours.html, module_3c_cours.html, fiche_3.html, module_3_questions.html",
+   "page": "modules/module_3c_cours.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "PD-02",
+   "t": "Accélération lue sur un graphique : absente",
+   "type": "Pédagogie",
+   "prio": "haute",
+   "cout": "moyen (50 000 à 100 000 tokens)",
+   "constat": "Aucune page ne montre la courbe v(t). Calculer a comme la pente d'une droite, ou dire où l'accélération est nulle, revient pourtant souvent en évaluation et relie « a = v′ » à « a = Δv / Δt ».",
+   "prop": "Une page de cours courte (lecture de deux points, pente, palier, freinage), deux ou trois questions dans la série 3, une figure dans la fiche 3.",
+   "ou": "nouvelle page après module_3d_cours.html, module_3_questions.html, fiche_3.html",
+   "page": "modules/module_3d_cours.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "PD-03",
+   "t": "Exercices 5 et 11 : « la Terre attire la balle »",
+   "type": "Erreur",
+   "prio": "moyenne",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "La correction du diagramme objet-action parle de la balle de l'exercice 2, alors que le système est une voiture (exercice 5) ou un bloc (exercice 11).",
+   "prop": "Reprendre le nom du système de l'exercice.",
+   "ou": "modules/exercices.js",
+   "page": "modules/module_5.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "PD-04",
+   "t": "Exercices : la bonne réponse est presque toujours en premier",
+   "type": "Pédagogie",
+   "prio": "moyenne",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "18 choix sur 20 dans les exercices, 5 sur 6 dans la série 4.",
+   "prop": "Mélanger les choix.",
+   "ou": "modules/exercices.js, module_4_questions.html",
+   "page": "modules/module_5.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "PD-05",
+   "t": "Exercice en cours perdu au rechargement",
+   "type": "Pédagogie",
+   "prio": "moyenne",
+   "cout": "moyen (50 000 à 100 000 tokens)",
+   "constat": "Seul le score final est gardé. Recharger ou quitter la page au milieu d'un exercice ramène à la liste et tout est à refaire. Les exercices 2 et 5 comptent 9 questions chacun, avec un schéma à construire.",
+   "prop": "Garder les questions déjà faites dans le navigateur et proposer « Reprendre à la question n », comme dans « Mouvement dans un champ uniforme ».",
+   "ou": "modules/module_5.html, moteur de questions",
+   "page": "modules/module_5.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "PD-06",
+   "t": "Écriture des résultats",
+   "type": "Présentation",
+   "prio": "basse",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "« Afficher la réponse » écrit « a = 0,000 m·s<sup>−2</sup> » et « ΣF = 0,000 N ». Le signe « ≈ » est utilisé pour des valeurs exactes (« (20 − 8) / 3 ≈ 4 »). Le cours 3 écrit « La vitesse de un camion ».",
+   "prop": "« a = 0 » ; « = » quand la division tombe juste ; « d'un camion ».",
+   "ou": "fichier JavaScript commun, module_3c_cours.html, module_3d_cours.html",
+   "page": "modules/module_3c_cours.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "PD-07",
+   "t": "Petits textes et tableau coupé sur téléphone",
+   "type": "Présentation",
+   "prio": "basse",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "À 390 px, le mot « départ » des chronophotographies fait 7 px, et le tableau « Si on connaît… alors… » mesure 528 px pour un cadre de 296 px.",
+   "prop": "« départ » à 11 px au moins ; sur téléphone, présenter le tableau en deux blocs l'un sous l'autre.",
+   "ou": "module_1_cours.html, module_4c_cours.html, fiche_4.html",
+   "page": "modules/module_4c_cours.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "PD-08",
+   "t": "Espaces insécables",
+   "type": "Présentation",
+   "prio": "basse",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "Le contrôle automatique relève 152 espaces ordinaires autour de « = » et « / » ou devant une ponctuation double, dans les pages affichées.",
+   "prop": "Correction automatique avec l'outil du dépôt, puis nouveau contrôle des pages affichées.",
+   "ou": "fichier JavaScript commun, pages des modules",
+   "page": "",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  }
+ ]
+};
