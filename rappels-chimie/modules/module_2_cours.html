@@ -112,11 +112,11 @@ function etape2(c) {
       indices: { fois: 'Vérifie avec les unités : mol/L × mol ne donne pas des litres.', inv: 'Vérifie avec les unités : (mol/L) / mol = 1/L, pas des litres. Il faut mol / (mol/L) = L.' },
       solution: demo([`${i('c', 'NaCl')} = ${fr(i('n', 'NaCl'), E(i('V', 'solution')))}`, `⟺ ${E(i('V', 'solution'))} × ${i('c', 'NaCl')} = ${i('n', 'NaCl')}`, `⟺ ${E(i('V', 'solution'))} = ${fr(i('n', 'NaCl'), i('c', 'NaCl'))}`, '> unités : mol divisées par des mol/L, des L']) }] },
     { parties: [{ type: 'nombre', q: 'Quelle quantité de matière de chlorure de sodium contiennent 5,85 g de NaCl (M = 58,5 g/mol) ?',
-      label: `${i('n', 'NaCl')} =`, valeur: 0.100, unite: `mol ${CALC}`, rel: .01,
+      label: `${i('n', 'NaCl')} =`, valeur: 0.100, dec: 3, unite: `mol ${CALC}`, rel: .01,
       diag: v => (Math.abs(v - 5.85 * 58.5) < 1 ? 'Tu as multiplié : n = m / M (g divisés par g/mol : des mol).' : Math.abs(v - 10) < .1 ? 'Tu as calculé M / m : c\'est m qu\'on divise par M.' : null),
       solution: demo([`${E(i('n', 'NaCl'))} = ${fr(i('m', 'NaCl'), i('M', 'NaCl'))}`, `= ${fr('5,85', '58,5')}`, '= <span class="c">0,100 mol</span>']) }] },
     { parties: [{ type: 'nombre', q: `Une solution de glucose C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> (M = 180 g/mol) a une concentration c = 0,050 mol/L. Calcule sa concentration massique.`,
-      label: `${cm('glucose')} =`, valeur: 9.0, unite: `g/L ${CALC}`, rel: .01,
+      label: `${cm('glucose')} =`, valeur: 9.0, dec: 1, unite: `g/L ${CALC}`, rel: .01,
       diag: v => (Math.abs(v - 0.05 / 180) < 1e-5 ? `Tu as divisé : ${cm()} = c × M (« c m » à gauche, « c M » à droite).` : Math.abs(v - 9000) < 1 ? 'Vérifie la place de la virgule : 0,050 × 180.' : null),
       solution: demo([`${cm('glucose')} = ${i('c', 'glucose')} × ${i('M', 'glucose')}`, '= 0,050 × 180', `= <span class="c">9,0 g/L</span>`]) }] },
   ]);

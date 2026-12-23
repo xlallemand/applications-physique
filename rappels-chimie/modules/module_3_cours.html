@@ -73,11 +73,11 @@ function etape1(c) {
         indices: { fois: `Seul V se simplifie : ${cm()} reste au numérateur et ${rS} au dénominateur.`, inv: `Seul V se simplifie : ${cm()} reste au numérateur et ${rS} au dénominateur.` },
         solution: `<p>t = ${fr(cm(), rS)}</p>` }] },
     { titre: 'Acide chlorhydrique commercial', enonce: '<p>L\'étiquette d\'une solution commerciale d\'acide chlorhydrique (chlorure d\'hydrogène HCl dissous) indique : 37 %, d = 1,19. M<sub>HCl</sub> = 36,5 g/mol.</p>', parties: [
-      { type: 'nombre', q: 'Calcule la concentration massique en HCl.', label: `${cm('HCl')} =`, valeur: 0.37 * 1190, unite: `g/L ${CALC}`, rel: .01,
+      { type: 'nombre', q: 'Calcule la concentration massique en HCl.', label: `${cm('HCl')} =`, valeur: 0.37 * 1190, dec: 0, unite: `g/L ${CALC}`, rel: .01,
         diag: v => (Math.abs(v - 0.37 * 1.19) < .01 ? `${rS} doit être en g/L, comme ${cm()} : d = 1,19 donne ${rS} = 1,19 g/mL = 1 190 g/L.`
           : Math.abs(v - 37 * 1190) < 50 ? '37 % s\'écrit t = 0,37 (pas 37).' : Math.abs(v - 1190 / 0.37) < 10 ? `${i('m', 'HCl')} = t × ${mS} : on multiplie.` : null),
         solution: demo(['> pour un volume V de solution :', `${i('m', 'HCl')} = t × ${mS}`, `⟺ ${cm('HCl')} × V = t × ${rS} × V`, '> V se simplifie :', `${cm('HCl')} = t × ${rS}`, '= 0,37 × 1 190', '≈ <span class="c">440 g/L</span>', '> 2 chiffres significatifs, comme 37 %']) },
-      { type: 'nombre', q: 'Calcule la concentration molaire en HCl.', label: `${i('c', 'HCl')} =`, valeur: 0.37 * 1190 / 36.5, unite: `mol/L ${CALC}`, rel: .015,
+      { type: 'nombre', q: 'Calcule la concentration molaire en HCl.', label: `${i('c', 'HCl')} =`, valeur: 0.37 * 1190 / 36.5, dec: 1, unite: `mol/L ${CALC}`, rel: .015,
         diag: v => (Math.abs(v - 0.37 * 1190 * 36.5) < 100 ? `Tu as multiplié : ${cm()} = c × M, donc c = ${cm()} / M.` : null),
         solution: demo([`${cm('HCl')} = ${i('c', 'HCl')} × ${i('M', 'HCl')}`, `⟺ ${i('c', 'HCl')} = ${fr(cm('HCl'), i('M', 'HCl'))}`, `= ${fr('440', '36,5')}`, '≈ <span class="c">12 mol/L</span>', '> 2 chiffres significatifs, comme 37 %']) }] },
   ]);
@@ -104,8 +104,8 @@ function etape2(c) {
         <div class="rc-maillon"><b>?</b><small>g de H<sub>2</sub>SO<sub>4</sub></small></div><div class="rc-par">÷ M →</div><div class="rc-maillon"><b>?</b><small>mol dans 1 L</small></div></div>`, parties: [
       { type: 'champs', q: 'Complète la chaîne.', champs: [
         { label: `${mS} =`, valeur: 1840, unite: 'g', rel: .005 },
-        { label: `${i('m', 'H₂SO₄')} =`, valeur: 0.96 * 1840, unite: `g ${CALC}`, rel: .02 },
-        { label: `${i('c', 'H₂SO₄')} =`, valeur: 0.96 * 1840 / 98.1, unite: `mol/L ${CALC}`, rel: .015 }],
+        { label: `${i('m', 'H₂SO₄')} =`, valeur: 0.96 * 1840, dec: 0, unite: `g ${CALC}`, rel: .02 },
+        { label: `${i('c', 'H₂SO₄')} =`, valeur: 0.96 * 1840 / 98.1, dec: 1, unite: `mol/L ${CALC}`, rel: .015 }],
         diag: vs => (Math.abs(vs[0] - 1.84) < .01 ? 'Pour 1 L = 1 000 mL de solution : m = 1,84 g/mL × 1 000 mL = 1 840 g.' : Math.abs(vs[1] - 96 * 1840) < 100 ? '96 % s\'écrit 0,96.' : null),
         solution: demo([`${mS} = ${rS} × V = 1 840 × 1 = 1 840 g`, `${i('m', 'H₂SO₄')} = 0,96 × 1 840 ≈ 1 766 g`, `${i('n', 'H₂SO₄')} = ${fr('1 766', '98,1')} ≈ 18,0 mol dans 1 L`, `donc ${i('c', 'H₂SO₄')} ≈ <span class="c">18,0 mol/L</span>`, RC.deuxCS(18.0, 'mol/L')]) }] },
   ]);

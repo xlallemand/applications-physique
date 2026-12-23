@@ -77,7 +77,7 @@ function etape1(c) {
         { type: 'nombre', q: 'Calcule le facteur de dilution.', label: 'f =', valeur: 5, rel: .001,
           diag: v => (Math.abs(v - 0.2) < .01 ? 'f = V<sub>1</sub> / V<sub>0</sub> (grand V / petit V) : f est plus grand que 1.' : null),
           solution: demo(['f = ' + fr('V<sub>1</sub>', 'V<sub>0</sub>') + ' = ' + fr('100,0', '20,0') + ' = <span class="c">5</span>']) },
-        { type: 'nombre', q: 'Calcule c<sub>1</sub>.', label: 'c<sub>1</sub> =', valeur: 0.10, unite: 'mol/L', rel: .01,
+        { type: 'nombre', q: 'Calcule c<sub>1</sub>.', label: 'c<sub>1</sub> =', valeur: 0.10, dec: 2, unite: 'mol/L', rel: .01,
           diag: v => (Math.abs(v - 2.5) < .01 ? 'Diluer, c\'est diminuer la concentration : c<sub>1</sub> = c<sub>0</sub> / f.' : null),
           solution: demo(['c<sub>1</sub> = ' + fr('c<sub>0</sub>', 'f') + ' = ' + fr('0,50', '5') + ' = <span class="c">0,10 mol/L</span>']) }] },
     { titre: 'Préparer une solution diluée (exercice 3)', enonce: '<p class="er-consigne">À partir de la solution de saccharose à c = 1,0 × 10<sup>−2</sup> mol/L, on veut une solution à c<sub>2</sub> = 5,0 × 10<sup>−4</sup> mol/L.</p>',

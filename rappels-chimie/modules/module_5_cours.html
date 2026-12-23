@@ -89,17 +89,17 @@ function etape2(c) {
         '[Na<sup>+</sup>] = 2 × c<sub>Na₂SO₄</sub> = <span class="c">0,42 mol/L</span>', '[SO<sub>4</sub><sup>2−</sup>] = c<sub>Na₂SO₄</sub> = <span class="c">0,21 mol/L</span>'])}`, 'Application corrigée')}`);
   c.aToi(carte, [
     { titre: 'Chlorure de cuivre (II)', enonce: '<p class="er-consigne">Solution de chlorure de cuivre (II) CuCl<sub>2</sub> à c = 0,050 mol/L.</p>', parties: [
-      { type: 'champs', q: 'Concentration de chaque ion :', champs: [{ label: '[Cu<sup>2+</sup>] =', valeur: 0.050, unite: 'mol/L', rel: .01 }, { label: '[Cl<sup>−</sup>] =', valeur: 0.10, unite: 'mol/L', rel: .01 }],
+      { type: 'champs', q: 'Concentration de chaque ion :', champs: [{ label: '[Cu<sup>2+</sup>] =', valeur: 0.050, dec: 3, unite: 'mol/L', rel: .01 }, { label: '[Cl<sup>−</sup>] =', valeur: 0.10, dec: 2, unite: 'mol/L', rel: .01 }],
         diag: vs => (Math.abs(vs[1] - .05) < 1e-4 ? 'CuCl<sub>2</sub> → Cu<sup>2+</sup> + <b>2</b> Cl<sup>−</sup> : [Cl<sup>−</sup>] = 2 × c.' : Math.abs(vs[0] - .1) < 1e-4 ? 'Un seul ion Cu<sup>2+</sup> par CuCl<sub>2</sub> : [Cu<sup>2+</sup>] = c.' : null),
         solution: demo(['CuCl<sub>2</sub>(s) → Cu<sup>2+</sup>(aq) + 2 Cl<sup>−</sup>(aq)', '[Cu<sup>2+</sup>] = c = 0,050 mol/L', '[Cl<sup>−</sup>] = 2 × c = 0,10 mol/L']) }] },
     { titre: 'Permanganate de potassium', enonce: '<p class="er-consigne">On dissout 1,58 g de permanganate de potassium KMnO<sub>4</sub> (M = 158 g/mol) dans une fiole jaugée de 500,0 mL.</p>', parties: [
-      { type: 'nombre', q: 'Concentration en soluté apporté :', label: 'c<sub>KMnO₄</sub> =', valeur: 0.020, unite: `mol/L ${CALC}`, rel: .01,
+      { type: 'nombre', q: 'Concentration en soluté apporté :', label: 'c<sub>KMnO₄</sub> =', valeur: 0.020, dec: 3, unite: `mol/L ${CALC}`, rel: .01,
         diag: v => (Math.abs(v - 2e-5) < 1e-6 ? 'Le volume doit être en L : 500,0 mL = 0,5000 L.' : Math.abs(v - 1.58 / 0.5) < .01 ? 'c = n / V avec n = m / M : il faut d\'abord diviser la masse par M (sinon c\'est la concentration massique).' : null),
         solution: demo(['n = ' + fr('1,58', '158') + ' = 0,0100 mol', 'c<sub>KMnO₄</sub> = ' + fr('0,0100', '0,5000') + ' = <span class="c">0,0200 mol/L</span>']) },
-      { type: 'champs', q: 'KMnO<sub>4</sub>(s) → K<sup>+</sup>(aq) + MnO<sub>4</sub><sup>−</sup>(aq). Concentrations des ions :', champs: [{ label: '[K<sup>+</sup>] =', valeur: 0.020, unite: 'mol/L', rel: .01 }, { label: '[MnO<sub>4</sub><sup>−</sup>] =', valeur: 0.020, unite: 'mol/L', rel: .01 }],
+      { type: 'champs', q: 'KMnO<sub>4</sub>(s) → K<sup>+</sup>(aq) + MnO<sub>4</sub><sup>−</sup>(aq). Concentrations des ions :', champs: [{ label: '[K<sup>+</sup>] =', valeur: 0.020, dec: 3, unite: 'mol/L', rel: .01 }, { label: '[MnO<sub>4</sub><sup>−</sup>] =', valeur: 0.020, dec: 3, unite: 'mol/L', rel: .01 }],
         solution: '<p>Coefficients 1 : [K<sup>+</sup>] = [MnO<sub>4</sub><sup>−</sup>] = c = 0,020 mol/L.</p>' }] },
     { titre: 'Dans l\'autre sens', enonce: '<p class="er-consigne">Une solution de chlorure de calcium CaCl<sub>2</sub> contient des ions chlorure à [Cl<sup>−</sup>] = 0,30 mol/L.</p>', parties: [
-      { type: 'nombre', q: 'Concentration en soluté apporté :', label: 'c<sub>CaCl₂</sub> =', valeur: 0.15, unite: 'mol/L', rel: .01,
+      { type: 'nombre', q: 'Concentration en soluté apporté :', label: 'c<sub>CaCl₂</sub> =', valeur: 0.15, dec: 2, unite: 'mol/L', rel: .01,
         diag: v => (Math.abs(v - .6) < .001 ? 'CaCl<sub>2</sub> → Ca<sup>2+</sup> + 2 Cl<sup>−</sup> : [Cl<sup>−</sup>] = 2 c, donc c = [Cl<sup>−</sup>] / 2.' : Math.abs(v - .3) < .001 ? 'Il y a deux fois plus d\'ions Cl<sup>−</sup> que de CaCl<sub>2</sub> dissous.' : null),
         solution: demo(['[Cl<sup>−</sup>] = 2 × c<sub>CaCl₂</sub>', '⟺ c<sub>CaCl₂</sub> = ' + fr('[Cl<sup>−</sup>]', '2') + ' = <span class="c">0,15 mol/L</span>']) }] },
     { parties: [{ type: 'choix', q: 'Comment note-t-on, sur une copie, la concentration des ions cuivre (II) ?', options: [o('ok', '[Cu<sup>2+</sup>]'), o('c', 'c<sub>Cu²⁺</sub>'), o('s', '[CuSO<sub>4</sub>]')], bonne: 'ok',
