@@ -26,7 +26,8 @@
     <div class="el-docs">
       <div class="el-doc-carte">
         <p class="el-doc-t"><span class="er-badge">DOC. 1</span>Un peu d'histoire</p>
-        <p>Le physicien français Alexandre Edmond <b>Becquerel</b> (1820-1891) découvre en 1839 l'effet photoélectrique : certains matériaux font des étincelles quand ils sont exposés à la lumière.</p>
+        <p>Le physicien français Alexandre Edmond <b>Becquerel</b> (1820-1891) découvre en 1839 l'effet <b>photovoltaïque</b> : une tension électrique apparaît entre deux électrodes éclairées, plongées dans un liquide conducteur.</p>
+        <p>En 1887, le physicien allemand Heinrich <b>Hertz</b> (1857-1894) découvre l'effet <b>photoélectrique</b> : des étincelles jaillissent plus facilement entre deux pièces de métal éclairées par des ultraviolets.</p>
         <p>Ce n'est qu'en 1905 qu'Albert <b>Einstein</b> (1879-1955), physicien helvético-américain, réussit à expliquer le phénomène. Il reçoit pour sa <b>théorie de l'effet photoélectrique</b> le prix Nobel de physique en 1921.</p>
       </div>
       <div class="el-docs deux">
@@ -98,7 +99,7 @@ const EJ = 13.6 * EV, F = EJ / H, L = C / F;
 const parties = [
   { type: 'choix', colonne: true, q: '1. Pour quelle théorie Albert Einstein a-t-il obtenu le prix Nobel ? (doc. 1)',
     options: [o('ok', 'La théorie de l\'effet photoélectrique'), o('rel', 'La théorie de la relativité'), o('decou', 'La découverte de l\'effet photoélectrique'), o('atome', 'La découverte de l\'atome d\'hydrogène')], bonne: 'ok',
-    indices: { rel: 'Einstein est célèbre pour la relativité, mais relis la fin du doc. 1 : ce n\'est pas elle qui lui a valu le prix Nobel.', decou: 'L\'effet photoélectrique a été découvert par Becquerel en 1839 ; Einstein l\'a <b>expliqué</b>.', atome: 'Relis le doc. 1 : il ne parle pas de l\'atome d\'hydrogène.' },
+    indices: { rel: 'Einstein est célèbre pour la relativité, mais relis la fin du doc. 1 : ce n\'est pas elle qui lui a valu le prix Nobel.', decou: 'L\'effet photoélectrique a été découvert par Hertz en 1887 ; Einstein l\'a <b>expliqué</b>.', atome: 'Relis le doc. 1 : il ne parle pas de l\'atome d\'hydrogène.' },
     solution: '<p>Einstein a reçu le prix Nobel de physique en 1921 pour sa <b>théorie de l\'effet photoélectrique</b>.</p>' },
   { type: 'choix', colonne: true, q: 'Pour quelle autre théorie connais-tu Einstein ?',
     options: [o('rel', 'La relativité (E = mc²)'), o('grav', 'La gravitation universelle'), o('evol', 'L\'évolution des espèces')], bonne: 'rel', melanger: false,
