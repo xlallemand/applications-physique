@@ -173,12 +173,12 @@
     // quadrillage
     const pasS = (g.smax - g.smin) > 2000 ? 500 : 250;
     for (let x = Math.ceil(g.smin / pasS) * pasS; x <= g.smax; x += pasS) s += `<line x1="${f1(g.x(x))}" y1="${g.hy}" x2="${f1(g.x(x))}" y2="${H - g.by}" stroke="${COUL.grille}" stroke-width="1"/>`;
-    for (let t = 0; t <= 100; t += 20) s += `<line x1="${g.gx}" y1="${f1(g.y(t))}" x2="${W - g.dx}" y2="${f1(g.y(t))}" stroke="${COUL.grille}" stroke-width="1"/>`;
+    for (let t = 0; t <= 100; t += 20) s += `<line x1="${g.gx}" y1="${f1(g.y(t))}" x2="${W - g.dx}" y2="${f1(g.y(t))}" stroke="${COUL.grille}" stroke-width="1"/>`;
     // axes (nombre d'onde décroissant vers la droite)
-    s += `<line x1="${g.gx}" y1="${H - g.by}" x2="${W - g.dx}" y2="${H - g.by}" stroke="${ENCRE}" stroke-width="1.4"/><line x1="${g.gx}" y1="${g.hy - 12}" x2="${g.gx}" y2="${H - g.by}" stroke="${ENCRE}" stroke-width="1.4"/>`;
-    s += AP.fl(g.gx, g.hy + 6, g.gx, g.hy - 18, ENCRE, { ep: 1.4, lt: 7 });
-    const etiqS = W < 420 ? 1000 : 500;
-    for (let x = Math.ceil(g.smin / etiqS) * etiqS; x <= g.smax; x += etiqS) s += `<text x="${f1(g.x(x))}" y="${H - g.by + 15}" font-size="11" fill="${ENCRE2}" text-anchor="middle" font-family="${POLICE}">${nb(x)}</text>`;
+    s += `<line x1="${g.gx}" y1="${H - g.by}" x2="${W - g.dx}" y2="${H - g.by}" stroke="${ENCRE}" stroke-width="1.4"/><line x1="${g.gx}" y1="${g.hy - 12}" x2="${g.gx}" y2="${H - g.by}" stroke="${ENCRE}" stroke-width="1.4"/>`;
+    s += AP.fl(g.gx, g.hy + 6, g.gx, g.hy - 18, ENCRE, { ep: 1.4, lt: 7 });
+    const etiqS = W < 420 ? 1000 : 500;
+    for (let x = Math.ceil(g.smin / etiqS) * etiqS; x <= g.smax; x += etiqS) s += `<text x="${f1(g.x(x))}" y="${H - g.by + 15}" font-size="11" fill="${ENCRE2}" text-anchor="middle" font-family="${POLICE}">${nb(x)}</text>`;
     for (let t = 0; t <= 100; t += (H < 230 ? 50 : 20)) s += `<text x="${g.gx - 5}" y="${f1(g.y(t) + 4)}" font-size="11" fill="${ENCRE2}" text-anchor="end" font-family="${POLICE}">${frac ? fmt(t / 100) : t}</text>`;
     s += `<text x="${W - g.dx}" y="${H - 6}" font-size="11.5" font-weight="700" fill="${ENCRE}" text-anchor="end" font-family="${POLICE}">nombre d'onde σ (cm<tspan dy="-4" font-size="8">−1</tspan><tspan dy="4">)</tspan></text>`;
     s += `<text x="${g.gx + 8}" y="${g.hy - 9}" font-size="11.5" font-weight="700" fill="${ENCRE}" font-family="${POLICE}">${frac ? 'transmittance' : 'transmittance T (%)'}</text>`;

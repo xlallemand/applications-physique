@@ -19,7 +19,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 2 · COURS 1 / 2</span>
+    <span class="er-badge">MODULE 2 · COURS 1 / 2</span>
     <h2 class="er-titre">Couleur d'une solution</h2>
     <p class="er-contexte">Une solution de permanganate de potassium est violette, une solution de diiode est jaune-brun… Pourquoi ? Elles <b>absorbent</b> une partie de la lumière blanche : on voit ce qui n'est pas absorbé.</p>
   </div>
@@ -67,13 +67,13 @@ function etape1(c_) {
       <p>La lumière blanche contient toutes les radiations <b>visibles</b>, de longueur d'onde comprise entre 400 nm (violet) et 800 nm (rouge). En dessous de 400 nm : l'<b>ultraviolet</b> (UV, de 200 à 400 nm pour la spectroscopie) ; au-dessus de 800 nm : l'infrarouge.</p>
       ${fig(W => svgVisible(W))}
       <p>Un <b>spectrophotomètre</b> éclaire la solution avec une radiation de longueur d'onde λ choisie et mesure son <b>absorbance</b> A : plus la solution absorbe cette radiation, plus A est grande.</p>
-      <div class="cle"><p><b class="cle-titre">Absorbance.</b> L'absorbance A d'une solution est une grandeur <b>sans unité</b>, positive. Le <b>spectre d'absorption UV-visible</b> est la courbe A = f(λ).</p></div>
+      <div class="cle"><p><b class="cle-titre">Absorbance.</b> L'absorbance A d'une solution est une grandeur <b>sans unité</b>, positive. Le <b>spectre d'absorption UV-visible</b> est la courbe A = f(λ).</p></div>
     </div>
     ${exemple(`<p>Spectre d'absorption d'une solution qui absorbe surtout vers 450 nm, dans le bleu :</p>
       ${figUV({ f: l => gauss(l, 450, 55, 1.4), amax: 1.6, pasA: .4, arc: true, titre: 'Spectre d\'absorption : maximum vers 450 nm' })}`)}`);
   c_.aToi(carte, [
     { titre: 'Domaines et absorbance', parties: [
-      { type: 'choix', q: 'Le domaine de l\'ultraviolet utilisé en spectroscopie UV-visible correspond à :', options: [{ id: 'ok', label: '200 nm ≤ λ ≤ 400 nm' }, { id: 'cm', label: '200 cm<sup>−1</sup> ≤ λ ≤ 400 cm<sup>−1</sup>' }, { id: 'v', label: '400 nm ≤ λ ≤ 800 nm' }], bonne: 'ok', colonne: true,
+      { type: 'choix', q: 'Le domaine de l\'ultraviolet utilisé en spectroscopie UV-visible correspond à :', options: [{ id: 'ok', label: '200 nm ≤ λ ≤ 400 nm' }, { id: 'cm', label: '200 cm<sup>−1</sup> ≤ λ ≤ 400 cm<sup>−1</sup>' }, { id: 'v', label: '400 nm ≤ λ ≤ 800 nm' }], bonne: 'ok', colonne: true,
         indices: { cm: 'Une longueur d\'onde est une longueur (nm) ; le cm<sup>−1</sup> est l\'unité du nombre d\'onde, en IR.', v: 'De 400 à 800 nm, c\'est le visible. L\'UV est en dessous de 400 nm.' },
         solution: '<p>UV : 200 – 400 nm ; visible : 400 – 800 nm.</p>' },
       { type: 'choix', q: 'L\'absorbance A s\'exprime :', options: [{ id: 'ok', label: 'sans unité' }, { id: 'nm', label: 'en nm' }, { id: 'pc', label: 'en %' }], bonne: 'ok',
@@ -130,7 +130,7 @@ function etape3(c_) {
 
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p>Visible : 400 – 800 nm ; UV : 200 – 400 nm. Le spectre d'absorption UV-visible est la courbe A = f(λ) ; l'absorbance A est <b>sans unité</b>.</p></div>
+  c_.ajouter(carte, `<div class="cle"><p>Visible : 400 – 800 nm ; UV : 200 – 400 nm. Le spectre d'absorption UV-visible est la courbe A = f(λ) ; l'absorbance A est <b>sans unité</b>.</p></div>
     <div class="cle"><p>Une solution qui absorbe une couleur prend la <b>couleur complémentaire</b>, diamétralement opposée sur le cercle chromatique. Une espèce qui n'absorbe pas dans le visible est <b>incolore</b>.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2b_cours.html">Cours suivant : spectre d'absorption →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#couleur">Fiche récapitulative</a></div>`);

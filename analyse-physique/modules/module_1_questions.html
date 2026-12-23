@@ -39,25 +39,25 @@ const mol = (smiles, nom) => O_.dessinHTML(O_.lire(smiles), { ecriture: 'semi', 
 // 1. nombre d'onde à partir de la longueur d'onde (λ en µm)
 function versSigma() {
   const l = hasard([2.90, 3.45, 5.75, 5.85, 6.10, 9.50]), s = 1e4 / l, lt = AP.cs(l, 3);
-  return { theme: 'Nombre d\'onde', enonce: `<p>Une bande d'absorption IR correspond à une radiation de longueur d'onde λ = ${lt} µm.</p>`,
-    parties: [nb('Calcule son nombre d\'onde σ en cm<sup>−1</sup> (3 chiffres significatifs).', 'σ =', s, CM1, { rel: .01,
-      diag: x => (proche(x, 1e6 / l, .02) ? `Ça, c'est σ en m<sup>−1</sup>. 1 cm<sup>−1</sup> = 100 m<sup>−1</sup> : divise par 100.` : proche(x, l, .02) || proche(x, 1 / l, .02) || proche(x, 1e2 / l, .02) ? 'λ doit être en cm : 1 µm = 10<sup>−4</sup> cm.' : 'σ = 1 / λ, avec λ en cm.'),
-      solution: demo([`λ = ${lt} µm = ${sci(l * 1e-4, 3)} cm`, `σ = ${fr('1', 'λ')}`, `= ${fr('1', sci(l * 1e-4, 3))}`, `≈ ${r3(s)} ${CM1}`]) })] };
+  return { theme: 'Nombre d\'onde', enonce: `<p>Une bande d'absorption IR correspond à une radiation de longueur d'onde λ = ${lt} µm.</p>`,
+    parties: [nb('Calcule son nombre d\'onde σ en cm<sup>−1</sup> (3 chiffres significatifs).', 'σ =', s, CM1, { rel: .01,
+      diag: x => (proche(x, 1e6 / l, .02) ? `Ça, c'est σ en m<sup>−1</sup>. 1 cm<sup>−1</sup> = 100 m<sup>−1</sup> : divise par 100.` : proche(x, l, .02) || proche(x, 1 / l, .02) || proche(x, 1e2 / l, .02) ? 'λ doit être en cm : 1 µm = 10<sup>−4</sup> cm.' : 'σ = 1 / λ, avec λ en cm.'),
+      solution: demo([`λ = ${lt} µm = ${sci(l * 1e-4, 3)} cm`, `σ = ${fr('1', 'λ')}`, `= ${fr('1', sci(l * 1e-4, 3))}`, `≈ ${r3(s)} ${CM1}`]) })] };
 }
 // 2. longueur d'onde à partir du nombre d'onde
 function versLambda() {
   const s = hasard([3350, 2950, 1715, 1650, 1250]), l = 1e4 / s;
-  return { theme: 'Longueur d\'onde', enonce: `<p>Une bande d'absorption IR est à σ = ${fmt(s)} ${CM1}.</p>`,
-    parties: [nb('Calcule la longueur d\'onde λ de la radiation absorbée, en µm (3 chiffres significatifs).', 'λ =', l, 'µm', { rel: .01,
-      diag: x => (proche(x, 1 / s, .02) ? 'Ça, c\'est λ en cm. 1 cm = 10<sup>4</sup> µm.' : proche(x, 1e6 / s, .02) || proche(x, 1e-2 / s, .02) ? 'λ = 1 / σ donne λ en cm, puis 1 cm = 10<sup>4</sup> µm.' : 'λ = 1 / σ, avec σ en cm<sup>−1</sup> : λ en cm.'),
-      solution: demo([`λ = ${fr('1', 'σ')}`, `= ${fr('1', fmt(s))}`, `= ${sci(1 / s, 3)} cm`, `≈ ${r3(l)} µm`]) })] };
+  return { theme: 'Longueur d\'onde', enonce: `<p>Une bande d'absorption IR est à σ = ${fmt(s)} ${CM1}.</p>`,
+    parties: [nb('Calcule la longueur d\'onde λ de la radiation absorbée, en µm (3 chiffres significatifs).', 'λ =', l, 'µm', { rel: .01,
+      diag: x => (proche(x, 1 / s, .02) ? 'Ça, c\'est λ en cm. 1 cm = 10<sup>4</sup> µm.' : proche(x, 1e6 / s, .02) || proche(x, 1e-2 / s, .02) ? 'λ = 1 / σ donne λ en cm, puis 1 cm = 10<sup>4</sup> µm.' : 'λ = 1 / σ, avec σ en cm<sup>−1</sup> : λ en cm.'),
+      solution: demo([`λ = ${fr('1', 'σ')}`, `= ${fr('1', fmt(s))}`, `= ${sci(1 / s, 3)} cm`, `≈ ${r3(l)} µm`]) })] };
 }
 // 3. lire la position d'une bande
 function lireSigma() {
   const [m, s, t] = hasard([['propanone-g', 1738, 'C=O'], ['butanol-g', 3640, 'O–H'], ['ester', 1743, 'C=O'], ['butanol-l', 3330, 'O–H'], ['propanal', 1730, 'C=O']]);
   return { theme: 'Lire un spectre', enonce: `<p>Spectre IR ${MOLS[m].nom === 'propanal' ? 'du propanal' : MOLS[m].nom === 'propanone' ? 'de la propanone' : MOLS[m].nom === 'butan-1-ol' ? 'du butan-1-ol' : 'de l\'éthanoate de méthyle'}${MOLS[m].phase === 'gaz' ? ' en phase gazeuse' : ' liquide'}. La bande ${t} est repérée.</p>`,
     figure: z => { z.innerHTML = figIR([{ bandes: MOLS[m].bandes }], { titre: 'Spectre IR à lire', etiq: [{ s, t: '?' }] }); },
-    parties: [{ type: 'nombre', q: 'Lis le nombre d\'onde de la bande repérée par « ? » (à 50 cm<sup>−1</sup> près).', label: 'σ ≈', valeur: s, tol: 50, unite: CM1, signe: false, affiche: fmt(Math.round(s / 10) * 10),
+    parties: [{ type: 'nombre', q: 'Lis le nombre d\'onde de la bande repérée par « ? » (à 50 cm<sup>−1</sup> près).', label: 'σ ≈', valeur: s, tol: 50, unite: CM1, signe: false, affiche: fmt(Math.round(s / 10) * 10),
       diag: x => diagLecture(x, s),
       solution: `<p>La bande est vers ${fmt(Math.round(s / 10) * 10)} ${CM1}. L'axe des nombres d'onde est gradué de droite à gauche : 4 000 à gauche, 400 à droite.</p>` }] };
 }

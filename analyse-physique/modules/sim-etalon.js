@@ -66,11 +66,11 @@
         { id: 'mes', html: '<p class="ap-petit">Touche une solution étalon pour la mesurer : son point s\'ajoute au graphique.</p><div class="ap-etalons" data-a="etalons"></div><button type="button" class="btn-small" data-a="effacer">Effacer les mesures</button>' },
         { id: 'inc', html: '<div class="ap-seg" role="group" aria-label="Solution inconnue"><button type="button" data-inc="1" aria-pressed="true">Inconnue S1</button><button type="button" data-inc="2" aria-pressed="false">Inconnue S2</button></div><div data-a="incZone"></div>' },
         { id: 'bilan', html: `<div class="ap-bilan">
-            <div class="cle"><p>La droite d'étalonnage passe par l'origine : son équation <b>est</b> la loi. Spectrophotométrie : A = ${ck('k')} × c (Beer-Lambert). Conductimétrie : σ = ${ck('k')} × c (Kohlrausch).</p></div>
+            <div class="cle"><p>La droite d'étalonnage passe par l'origine : son équation <b>est</b> la loi. Spectrophotométrie : A = ${ck('k')} × c (Beer-Lambert). Conductimétrie : σ = ${ck('k')} × c (Kohlrausch).</p></div>
             <div class="cle"><p>${ck('k')} est le coefficient directeur de la droite, avec une <b>unité</b> : celle de la grandeur mesurée divisée par celle de c (L·mol<sup>−1</sup> pour A).</p></div>
-            <div class="cle"><p>Inconnue : lecture graphique (report horizontal puis vertical) ou calcul c = A / k : même résultat.</p></div>
-            <div class="cle"><p>Hors du domaine des étalons (palier) : diluer d'un facteur f, mesurer, puis c = f × c<sub>diluée</sub>.</p></div>
-            <div class="cle"><p>Kohlrausch, solution de NaCl : k = λ<sub>Na⁺</sub> + λ<sub>Cl⁻</sub> (c en mmol·L<sup>−1</sup> = mol·m<sup>−3</sup>).</p></div></div>` },
+            <div class="cle"><p>Inconnue : lecture graphique (report horizontal puis vertical) ou calcul c = A / k : même résultat.</p></div>
+            <div class="cle"><p>Hors du domaine des étalons (palier) : diluer d'un facteur f, mesurer, puis c = f × c<sub>diluée</sub>.</p></div>
+            <div class="cle"><p>Kohlrausch, solution de NaCl : k = λ<sub>Na⁺</sub> + λ<sub>Cl⁻</sub> (c en mmol·L<sup>−1</sup> = mol·m<sup>−3</sup>).</p></div></div>` },
       ],
     });
     const fig = C.fig;
@@ -113,8 +113,8 @@
         const xr = yi / D_.k;
         if (xr <= v.xmax && yi <= v.ymax) {
           s += fl(gx, Y(yi), X(xr), Y(yi), COUL.inc, { ep: 1.6, lt: 8, tirets: true }) + fl(X(xr), Y(yi), X(xr), H - by, COUL.inc, { ep: 1.6, lt: 8, tirets: true });
-          s += `<circle cx="${f1(X(xr))}" cy="${f1(Y(yi))}" r="4.5" fill="${COUL.inc}"/>` + T(gx + 5, Y(yi) - 6, `${m.y} = ${valY(yi)}`, { a: 'start', g: 800, c: COUL.inc, t: 11.5 });
-        } else if (yi > v.ymax) s += T(gx + 8, hy + 18, `${m.y} = ${valY(yi)} : au-dessus du graphique`, { a: 'start', g: 800, c: COUL.inc, t: 11.5 });
+          s += `<circle cx="${f1(X(xr))}" cy="${f1(Y(yi))}" r="4.5" fill="${COUL.inc}"/>` + T(gx + 5, Y(yi) - 6, `${m.y} = ${valY(yi)}`, { a: 'start', g: 800, c: COUL.inc, t: 11.5 });
+        } else if (yi > v.ymax) s += T(gx + 8, hy + 18, `${m.y} = ${valY(yi)} : au-dessus du graphique`, { a: 'start', g: 800, c: COUL.inc, t: 11.5 });
       }
       // le même élément svg est gardé d'un dessin à l'autre : pendant un glisser, il garde la capture du pointeur
       if (!svgEl || !fig.contains(svgEl)) {
@@ -152,10 +152,10 @@
     zone.querySelector('[data-a="plus"]').onclick = () => { regler(d().k * 1.01); verifier(); };
 
     /* ---------- équation écrite comme la loi ---------- */
-    const kTexte = (k, m) => `${cs(k, 3)} ${m.kU}${m.k2 !== 1 ? ` (= ${sci(k * m.k2, 3)} ${m.kU2})` : ` (= ${cs(k, 3)} ${m.kU2})`}`;
+    const kTexte = (k, m) => `${cs(k, 3)} ${m.kU}${m.k2 !== 1 ? ` (= ${sci(k * m.k2, 3)} ${m.kU2})` : ` (= ${cs(k, 3)} ${m.kU2})`}`;
     function equation() {
       const m = M(), D_ = d();
-      zone.querySelector('[data-a="eq"]').innerHTML = `${cp(m.y)} = ${ck('k')} × ${cp('c')} avec ${ck('k = ' + kTexte(D_.k, m))}${D_.parModele ? ' <span class="ap-petit">(modélisée)</span>' : ''}`;
+      zone.querySelector('[data-a="eq"]').innerHTML = `${cp(m.y)} = ${ck('k')} × ${cp('c')} avec ${ck('k = ' + kTexte(D_.k, m))}${D_.parModele ? ' <span class="ap-petit">(modélisée)</span>' : ''}`;
     }
     // droite des moindres carrés par l'origine, sur les points du domaine de linéarité
     function ajuste(D_, m) {
@@ -168,7 +168,7 @@
       if (k == null) { C.message('Mesure au moins deux solutions étalons (onglet Mesures) avant de modéliser.'); C.onglet('mes'); return; }
       regler(k, true); D_.modelisee = true;
       const hors = D_.pts.some(q => q.c > m.lin * 1.05);
-      C.message(`Modélisation (comme un tableur) : droite passant par l'origine, au plus près des points${hors ? ' du domaine de linéarité (les points du palier sont écartés)' : ''}. ${ck('k = ' + cs(k, 3) + ' ' + m.kU)}.`, 'ok');
+      C.message(`Modélisation (comme un tableur) : droite passant par l'origine, au plus près des points${hors ? ' du domaine de linéarité (les points du palier sont écartés)' : ''}. ${ck('k = ' + cs(k, 3) + ' ' + m.kU)}.`, 'ok');
       verifier();
     };
 
@@ -177,7 +177,7 @@
       const m = M(), D_ = d();
       zone.querySelector('[data-a="etalons"]').innerHTML = m.etalons.map(c => {
         const p = D_.pts.find(q => q.c === c);
-        return `<button type="button" class="ap-etalon${p ? ' fait' : ''}${c > m.lin * 1.05 ? ' conc' : ''}" data-c="${c}"><span>c = ${fmt(c)} mmol·L<sup>−1</sup></span><b>${p ? `${m.y} = ${valY(p.y)}${m.yU ? ' ' + m.yU : ''}` : 'Mesurer'}</b></button>`;
+        return `<button type="button" class="ap-etalon${p ? ' fait' : ''}${c > m.lin * 1.05 ? ' conc' : ''}" data-c="${c}"><span>c = ${fmt(c)} mmol·L<sup>−1</sup></span><b>${p ? `${m.y} = ${valY(p.y)}${m.yU ? ' ' + m.yU : ''}` : 'Mesurer'}</b></button>`;
       }).join('');
       zone.querySelectorAll('[data-c]').forEach(b => {
         b.onclick = () => {
@@ -185,7 +185,7 @@
           if (D_.pts.some(q => q.c === c)) return;
           D_.pts.push({ c, y: m.mesure(c) * bruit(c, st.mode) });
           D_.pts.sort((a, b2) => a.c - b2.c);
-          if (c > m.lin * 1.05) { st.palier = true; C.message(`c = ${fmt(c)} mmol·L<sup>−1</sup> : le point quitte la droite. Aux fortes concentrations, ${m.yLe} n'est plus proportionnelle à c : on sort du <b>domaine de linéarité</b>.`); }
+          if (c > m.lin * 1.05) { st.palier = true; C.message(`c = ${fmt(c)} mmol·L<sup>−1</sup> : le point quitte la droite. Aux fortes concentrations, ${m.yLe} n'est plus proportionnelle à c : on sort du <b>domaine de linéarité</b>.`); }
           else C.message(D_.pts.length >= 3 && !D_.parModele ? 'Glisse la droite (ou ◀ ▶) pour qu\'elle passe au plus près des points, ou touche Modéliser.' : '');
           majEtalons(); dessiner(); verifier();
         };
@@ -205,27 +205,27 @@
       zone.querySelectorAll('[data-inc]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.inc === st.incSel)));
       if (st.incSel === 1) {
         Z.innerHTML = I[1] == null ? `<p class="ap-petit">Solution S1 de concentration inconnue (même espèce).</p><button type="button" class="btn-primary btn-small" data-a="mes1">Mesurer S1</button>`
-          : `<p>S1 : ${ci(m.y + ' = ' + valY(I[1]) + (m.yU ? ' ' + m.yU : ''))}. Le report horizontal puis vertical est tracé sur ta droite.</p>
-             ${champ('lu', 'Lecture graphique : c ≈')}${champ('calc', `Calcul : c = ${m.y} / ${ck('k')} =`)}`;
+          : `<p>S1 : ${ci(m.y + ' = ' + valY(I[1]) + (m.yU ? ' ' + m.yU : ''))}. Le report horizontal puis vertical est tracé sur ta droite.</p>
+             ${champ('lu', 'Lecture graphique : c ≈')}${champ('calc', `Calcul : c = ${m.y} / ${ck('k')} =`)}`;
       } else {
         Z.innerHTML = I[2] == null ? `<p class="ap-petit">Solution S2, beaucoup plus concentrée.</p><button type="button" class="btn-primary btn-small" data-a="mes2">Mesurer S2</button>`
-          : `<p>S2 : ${ci(m.y + ' = ' + valY(I[2]) + (m.yU ? ' ' + m.yU : ''))}${I.f ? ` ; diluée ${I.f} fois : ${ci(m.y + ' = ' + valY(I.dil) + (m.yU ? ' ' + m.yU : ''))}` : ''}.</p>
+          : `<p>S2 : ${ci(m.y + ' = ' + valY(I[2]) + (m.yU ? ' ' + m.yU : ''))}${I.f ? ` ; diluée ${I.f} fois : ${ci(m.y + ' = ' + valY(I.dil) + (m.yU ? ' ' + m.yU : ''))}` : ''}.</p>
              <p class="ap-petit">Diluer S2 d'un facteur f, puis mesurer la solution diluée :</p>
-             <div class="ap-seg" role="group" aria-label="Facteur de dilution">${FACTEURS.map(f => `<button type="button" data-f="${f}" aria-pressed="${I.f === f}">f = ${f}</button>`).join('')}</div>
-             ${I.f ? champ('s2', 'Concentration de S2 : c ≈') : ''}`;
+             <div class="ap-seg" role="group" aria-label="Facteur de dilution">${FACTEURS.map(f => `<button type="button" data-f="${f}" aria-pressed="${I.f === f}">f = ${f}</button>`).join('')}</div>
+             ${I.f ? champ('s2', 'Concentration de S2 : c ≈') : ''}`;
       }
       const b1 = Z.querySelector('[data-a="mes1"]'), b2 = Z.querySelector('[data-a="mes2"]');
       if (b1) b1.onclick = () => { I[1] = m.mesure(m.inc1) * bruit(m.inc1, st.mode); majInc(); dessiner(); };
       if (b2) b2.onclick = () => {
         I[2] = m.mesure(m.inc2) * bruit(m.inc2, st.mode);
-        C.message(`${m.y} = ${valY(I[2])} : bien au-dessus des étalons du domaine de linéarité. On ne peut pas utiliser la droite : il faut <b>diluer</b> S2.`);
+        C.message(`${m.y} = ${valY(I[2])} : bien au-dessus des étalons du domaine de linéarité. On ne peut pas utiliser la droite : il faut <b>diluer</b> S2.`);
         majInc(); dessiner();
       };
       Z.querySelectorAll('[data-f]').forEach(b => {
         b.onclick = () => {
           I.f = +b.dataset.f; const cd = m.inc2 / I.f;
           I.dil = m.mesure(cd) * bruit(cd, st.mode);
-          C.message(cd > m.lin * 1.05 ? `Diluée ${I.f} fois, S2 est encore hors du domaine des étalons (${m.y} = ${valY(I.dil)}) : dilue davantage.` : `Diluée ${I.f} fois : ${m.y} = ${valY(I.dil)}, dans le domaine des étalons. Trouve c<sub>diluée</sub>, puis multiplie par f.`);
+          C.message(cd > m.lin * 1.05 ? `Diluée ${I.f} fois, S2 est encore hors du domaine des étalons (${m.y} = ${valY(I.dil)}) : dilue davantage.` : `Diluée ${I.f} fois : ${m.y} = ${valY(I.dil)}, dans le domaine des étalons. Trouve c<sub>diluée</sub>, puis multiplie par f.`);
           majInc(); dessiner();
         };
       });
@@ -246,20 +246,20 @@
         if (id === 'calc' ? proche(v, cvrai, .02) : proche(v, cvrai, .06)) {
           if (!droiteOk) { C.message(`Ta valeur correspond bien à ta droite, mais ta droite ne passe pas au plus près des points : ajuste-la d'abord (ou Modéliser).`, 'refus'); return; }
           if (id === 'lu') st.lectureOk = true; else st.calculOk = true;
-          C.message(`<b>Juste :</b> c ≈ ${cs(cvrai, 2)} mmol·L<sup>−1</sup>${id === 'calc' ? ` = ${valY(I[1])} / ${cs(D_.k, 3)}` : ''}.${st.lectureOk && st.calculOk ? ' Lecture graphique et calcul donnent la même valeur : la droite et son équation, c\'est la même chose.' : ''}`, 'ok');
-        } else if (proche(v, I[1] * D_.k, .05)) C.message(`<b>Ce n'est pas ça.</b> ${m.y} = k × c ⟺ c = ${m.y} / k : on divise par k.`, 'refus');
+          C.message(`<b>Juste :</b> c ≈ ${cs(cvrai, 2)} mmol·L<sup>−1</sup>${id === 'calc' ? ` = ${valY(I[1])} / ${cs(D_.k, 3)}` : ''}.${st.lectureOk && st.calculOk ? ' Lecture graphique et calcul donnent la même valeur : la droite et son équation, c\'est la même chose.' : ''}`, 'ok');
+        } else if (proche(v, I[1] * D_.k, .05)) C.message(`<b>Ce n'est pas ça.</b> ${m.y} = k × c ⟺ c = ${m.y} / k : on divise par k.`, 'refus');
         else if (proche(v, I[1], .05)) C.message(`<b>Ce n'est pas ça.</b> Ça, c'est ${m.y === 'A' ? 'l\'absorbance' : 'la conductivité'}. La concentration se lit sur l'axe horizontal.`, 'refus');
-        else C.message(`<b>Ce n'est pas ça.</b> ${id === 'lu' ? 'Suis le report en pointillés : horizontalement jusqu\'à la droite, puis verticalement jusqu\'à l\'axe des c.' : `c = ${m.y} / k, avec le k affiché sous le graphique.`}`, 'refus');
+        else C.message(`<b>Ce n'est pas ça.</b> ${id === 'lu' ? 'Suis le report en pointillés : horizontalement jusqu\'à la droite, puis verticalement jusqu\'à l\'axe des c.' : `c = ${m.y} / k, avec le k affiché sous le graphique.`}`, 'refus');
       } else {
         const cd = I.dil / D_.k, c2 = I.f * cd;
         if (m.inc2 / I.f > m.lin * 1.05) { C.message('La solution diluée est encore hors du domaine des étalons : choisis un facteur de dilution plus grand.', 'refus'); return; }
         if (proche(v, c2, .05)) {
           if (!droiteOk) { C.message('Ta valeur correspond à ta droite, mais elle ne passe pas au plus près des points : ajuste-la d\'abord (ou Modéliser).', 'refus'); return; }
           st.dilOk = true;
-          C.message(`<b>Juste :</b> c<sub>diluée</sub> ≈ ${cs(cd, 2)} mmol·L<sup>−1</sup>, puis c(S2) = ${I.f} × ${cs(cd, 2)} ≈ ${cs(c2, 2)} mmol·L<sup>−1</sup>.`, 'ok');
+          C.message(`<b>Juste :</b> c<sub>diluée</sub> ≈ ${cs(cd, 2)} mmol·L<sup>−1</sup>, puis c(S2) = ${I.f} × ${cs(cd, 2)} ≈ ${cs(c2, 2)} mmol·L<sup>−1</sup>.`, 'ok');
         } else if (proche(v, cd, .05)) C.message('<b>Ce n\'est pas ça.</b> Ça, c\'est la concentration de la solution diluée : multiplie par le facteur de dilution f.', 'refus');
         else if (proche(v, cd / I.f, .05)) C.message('<b>Ce n\'est pas ça.</b> S2 est plus concentrée que la solution diluée : on multiplie par f.', 'refus');
-        else C.message(`<b>Ce n'est pas ça.</b> c<sub>diluée</sub> = ${m.y} / k (ou lecture graphique), puis c(S2) = f × c<sub>diluée</sub>.`, 'refus');
+        else C.message(`<b>Ce n'est pas ça.</b> c<sub>diluée</sub> = ${m.y} / k (ou lecture graphique), puis c(S2) = f × c<sub>diluée</sub>.`, 'refus');
       }
       verifier();
     }
@@ -277,13 +277,13 @@
     /* ---------- défis ---------- */
     const kOk = D_ => { const m = METHODES[Object.keys(D).find(x => D[x] === D_)], k = ajuste(D_, m); return k != null && D_.pts.filter(q => q.c <= m.lin * 1.05).length >= 4 && Math.abs(D_.k - k) / k < .03; };
     const Dfs = AP.defis(zone.querySelector('[data-a="defis"]'), [
-      { t: '<b>Tracer la droite à la main :</b> mesure au moins 4 étalons du domaine de linéarité, puis, sans toucher Modéliser, glisse la droite (◀ ▶ pour affiner) pour qu\'elle passe au plus près des points. Regarde k changer dans l\'équation. (Déjà modélisée ? Efface les points et recommence.)', ok: () => (kOk(D.spectro) && !D.spectro.modelisee) || (kOk(D.conducti) && !D.conducti.modelisee), preparer: () => C.onglet('mes') },
-      { t: '<b>Unité de k :</b> pour A = k × c, avec c en mol·L<sup>−1</sup>, quelle est l\'unité de k ?', ok: () => st.uniteOk },
+      { t: '<b>Tracer la droite à la main :</b> mesure au moins 4 étalons du domaine de linéarité, puis, sans toucher Modéliser, glisse la droite (◀ ▶ pour affiner) pour qu\'elle passe au plus près des points. Regarde k changer dans l\'équation. (Déjà modélisée ? Efface les points et recommence.)', ok: () => (kOk(D.spectro) && !D.spectro.modelisee) || (kOk(D.conducti) && !D.conducti.modelisee), preparer: () => C.onglet('mes') },
+      { t: '<b>Unité de k :</b> pour A = k × c, avec c en mol·L<sup>−1</sup>, quelle est l\'unité de k ?', ok: () => st.uniteOk },
       { t: '<b>Par le graphique :</b> mesure l\'inconnue S1 et lis sa concentration avec le report en pointillés (onglet Inconnues).', ok: () => st.lectureOk, preparer: () => { st.incSel = 1; C.onglet('inc'); majInc(); dessiner(); } },
-      { t: '<b>Par le calcul :</b> calcule la concentration de S1 avec c = A / k (ou σ / k). Compare à ta lecture graphique.', ok: () => st.calculOk, preparer: () => { st.incSel = 1; C.onglet('inc'); majInc(); dessiner(); } },
+      { t: '<b>Par le calcul :</b> calcule la concentration de S1 avec c = A / k (ou σ / k). Compare à ta lecture graphique.', ok: () => st.calculOk, preparer: () => { st.incSel = 1; C.onglet('inc'); majInc(); dessiner(); } },
       { t: '<b>Le palier :</b> mesure les étalons les plus concentrés. Que devient la droite ?', ok: () => st.palier, preparer: () => C.onglet('mes') },
       { t: '<b>Inconnue trop concentrée :</b> mesure S2, dilue-la (facteur au choix), mesure, puis trouve sa concentration.', ok: () => st.dilOk, preparer: () => { st.incSel = 2; C.onglet('inc'); majInc(); dessiner(); } },
-      { t: '<b>Kohlrausch :</b> en conductimétrie (NaCl), λ<sub>Na⁺</sub> = 5,01 et λ<sub>Cl⁻</sub> = 7,63 mS·m<sup>2</sup>·mol<sup>−1</sup>. Avec c en mmol·L<sup>−1</sup> = mol·m<sup>−3</sup>, que vaut la pente k de la droite σ = k × c ?', ok: () => st.kohlOk, preparer: () => choisirMode('conducti') },
+      { t: '<b>Kohlrausch :</b> en conductimétrie (NaCl), λ<sub>Na⁺</sub> = 5,01 et λ<sub>Cl⁻</sub> = 7,63 mS·m<sup>2</sup>·mol<sup>−1</sup>. Avec c en mmol·L<sup>−1</sup> = mol·m<sup>−3</sup>, que vaut la pente k de la droite σ = k × c ?', ok: () => st.kohlOk, preparer: () => choisirMode('conducti') },
     ], {
       bilan: '<b>Tous les défis sont réussis.</b> Relis le Bilan : il résume ce qu\'il faut retenir.',
       apres: (i, Z) => {
@@ -291,23 +291,23 @@
           Z.insertAdjacentHTML('beforeend', `<div class="ap-seg" role="group" aria-label="Unité de k">${[['ok', 'L·mol<sup>−1</sup>'], ['m', 'mol·L<sup>−1</sup>'], ['s', 'sans unité']].map(([id, t]) => `<button type="button" data-u="${id}">${t}</button>`).join('')}</div>`);
           Z.querySelectorAll('[data-u]').forEach(b => {
             b.onclick = () => {
-              if (b.dataset.u === 'ok') { st.uniteOk = true; C.message('<b>Juste :</b> k = A / c ; A est sans unité, c en mol·L<sup>−1</sup> : k en 1 / (mol·L<sup>−1</sup>) = L·mol<sup>−1</sup>.', 'ok'); verifier(); }
-              else { b.disabled = true; C.message(`<b>Ce n'est pas ça.</b> ${b.dataset.u === 's' ? 'A n\'a pas d\'unité, mais k = A / c : l\'unité de c intervient.' : 'k = A / c : l\'unité de c est au dénominateur.'}`, 'refus'); }
+              if (b.dataset.u === 'ok') { st.uniteOk = true; C.message('<b>Juste :</b> k = A / c ; A est sans unité, c en mol·L<sup>−1</sup> : k en 1 / (mol·L<sup>−1</sup>) = L·mol<sup>−1</sup>.', 'ok'); verifier(); }
+              else { b.disabled = true; C.message(`<b>Ce n'est pas ça.</b> ${b.dataset.u === 's' ? 'A n\'a pas d\'unité, mais k = A / c : l\'unité de c intervient.' : 'k = A / c : l\'unité de c est au dénominateur.'}`, 'refus'); }
             };
           });
         }
         if (i === 6 && !st.kohlOk) {
-          Z.insertAdjacentHTML('beforeend', `<div class="ap-inc-l"><span>k =</span><span class="ap-nw"><span class="ph-champ-box petit"><input type="text" class="ph-champ" inputmode="decimal" autocomplete="off" data-kohl aria-label="Pente k prévue"></span><span>mS·m<sup>2</sup>·mol<sup>−1</sup></span>${CALC}</span><button type="button" class="btn-small" data-kv>Vérifier</button></div>`);
+          Z.insertAdjacentHTML('beforeend', `<div class="ap-inc-l"><span>k =</span><span class="ap-nw"><span class="ph-champ-box petit"><input type="text" class="ph-champ" inputmode="decimal" autocomplete="off" data-kohl aria-label="Pente k prévue"></span><span>mS·m<sup>2</sup>·mol<sup>−1</sup></span>${CALC}</span><button type="button" class="btn-small" data-kv>Vérifier</button></div>`);
           const inp = Z.querySelector('[data-kohl]'), go = () => {
             const v = lire(inp.value);
             if (proche(v, 12.64, .01)) {
               st.kohlOk = true;
               const km = ajuste(D.conducti, METHODES.conducti);
-              C.message(`<b>Juste :</b> σ = λ<sub>Na⁺</sub>[Na<sup>+</sup>] + λ<sub>Cl⁻</sub>[Cl<sup>−</sup>] = (λ<sub>Na⁺</sub> + λ<sub>Cl⁻</sub>) × c : ${ck('k = 12,64')} mS·m<sup>2</sup>·mol<sup>−1</sup>.${km ? ` Ta droite modélisée donne k ≈ ${cs(km, 3)} : c'est bien la loi de Kohlrausch.` : ' Mesure des étalons et modélise : la pente est la même.'}`, 'ok');
+              C.message(`<b>Juste :</b> σ = λ<sub>Na⁺</sub>[Na<sup>+</sup>] + λ<sub>Cl⁻</sub>[Cl<sup>−</sup>] = (λ<sub>Na⁺</sub> + λ<sub>Cl⁻</sub>) × c : ${ck('k = 12,64')} mS·m<sup>2</sup>·mol<sup>−1</sup>.${km ? ` Ta droite modélisée donne k ≈ ${cs(km, 3)} : c'est bien la loi de Kohlrausch.` : ' Mesure des étalons et modélise : la pente est la même.'}`, 'ok');
               verifier();
             } else if (proche(v, 5.01, .02) || proche(v, 7.63, .02)) C.message('<b>Ce n\'est pas ça.</b> Les deux ions contribuent : additionne leurs λ.', 'refus');
             else if (proche(v, 12.64e-3, .02) || proche(v, 12.64e3, .02)) C.message('<b>Ce n\'est pas ça.</b> Garde les unités de l\'énoncé : λ en mS·m<sup>2</sup>·mol<sup>−1</sup>, c en mol·m<sup>−3</sup>, σ en mS·m<sup>−1</sup>.', 'refus');
-            else C.message('<b>Ce n\'est pas ça.</b> [Na<sup>+</sup>] = [Cl<sup>−</sup>] = c : σ = (λ<sub>Na⁺</sub> + λ<sub>Cl⁻</sub>) × c.', 'refus');
+            else C.message('<b>Ce n\'est pas ça.</b> [Na<sup>+</sup>] = [Cl<sup>−</sup>] = c : σ = (λ<sub>Na⁺</sub> + λ<sub>Cl⁻</sub>) × c.', 'refus');
           };
           Z.querySelector('[data-kv]').onclick = go;
           inp.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
