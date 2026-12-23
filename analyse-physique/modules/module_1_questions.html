@@ -65,9 +65,12 @@ function lireSigma() {
 function attribuer() {
   const [m, s, bon, desc] = hasard([
     ['propanone-l', 1715, 'co-carbonyle', 'fine et forte'], ['ester', 1743, 'co-ester', 'fine et forte'],
-    ['acide', 2980, 'oh-acide', 'très large, de 2 500 à 3 300 cm<sup>−1</sup>'], ['butanol-l', 3330, 'oh-cond', 'large et forte'], ['butanol-g', 3640, 'oh-gaz', 'fine, moyenne']]);
+    ['acide', 2980, 'oh-acide', 'très large, de 2 500 à 3 300 cm<sup>−1</sup>'], ['butanol-l', 3330, 'oh-cond', 'large et forte'], ['butanol-g', 3640, 'oh-gaz', 'fine, moyenne'],
+    ['amine', 3220, 'nh-cond', 'double (deux bandes larges et fortes)'], ['amide', 1670, 'co-amide', 'fine et forte'], ['alcene', 1645, 'cc', 'fine et moyenne']]);
   // vers 1 715 cm⁻¹, les intervalles « carbonyle » et « acide » conviennent tous les deux : l'acide n'est pas proposé
-  const choix = ['oh-gaz', 'oh-cond', 'oh-acide', 'ch', 'co-ester', 'co-carbonyle', 'co-acide'].filter(id => !(bon === 'co-carbonyle' && id === 'co-acide'));
+  // de même, on retire la ligne trop proche de la bonne : O–H lié pour N–H, C=C pour la C=O d'un amide
+  const choix = ['nh-cond', 'co-amide', 'cc'].includes(bon) ? ['oh-cond', 'nh-cond', 'ch', 'co-ester', 'co-carbonyle', 'co-amide', 'cc'].filter(id => !(bon === 'nh-cond' && id === 'oh-cond') && !(bon === 'co-amide' && id === 'cc'))
+    : ['oh-gaz', 'oh-cond', 'oh-acide', 'ch', 'co-ester', 'co-carbonyle', 'co-acide'].filter(id => !(bon === 'co-carbonyle' && id === 'co-acide'));
   const options = choix.map(id => o(id, `${ligneIR(id).liaison} (${intervalle(ligneIR(id))})`));
   const ind = {};
   choix.forEach(id => {
@@ -78,6 +81,9 @@ function attribuer() {
     else if (id === 'oh-acide') ind[id] = 'L\'O–H d\'un acide donne une bande très large qui descend jusqu\'à 2 500 cm<sup>−1</sup> et recouvre les C–H.';
     else if (id === 'oh-cond') ind[id] = 'L\'O–H lié d\'un alcool donne une bande large centrée vers 3 300 cm<sup>−1</sup>.';
     else if (id === 'oh-gaz') ind[id] = 'L\'O–H libre (gaz) donne une bande fine vers 3 600 – 3 650 cm<sup>−1</sup>.';
+    else if (id === 'nh-cond') ind[id] = 'Les N–H en phase condensée donnent des bandes larges et fortes de 3 100 à 3 300 cm<sup>−1</sup>.';
+    else if (id === 'cc') ind[id] = 'La bande C=C est vers 1 620 – 1 690 cm<sup>−1</sup>, et seulement moyenne.';
+    else if (id === 'co-amide' && bon === 'cc') ind[id] = 'Une bande C=O serait forte, et au-dessus de 1 650 cm<sup>−1</sup>.';
     else ind[id] = `La bande n'est pas dans l'intervalle ${intervalle(r)} ${CM1}.`;
   });
   return { theme: 'Attribuer une bande', enonce: `<p>La bande repérée par « ? » est ${desc}, vers ${fmt(Math.round(s / 5) * 5)} ${CM1}.</p>`,
@@ -139,17 +145,26 @@ function prevoir() {
     ['de l\'éthanol', 'CCO', 'gazeux', { ohl: 'a', ohg: 'p', oha: 'a', co: 'a' }],
     ['de l\'acide éthanoïque', 'CC(=O)O', 'liquide', { ohl: 'a', ohg: 'a', oha: 'p', co: 'p' }],
     ['de la butanone', 'CCC(=O)C', 'liquide', { ohl: 'a', ohg: 'a', oha: 'a', co: 'p' }],
-    ['du 3-hydroxybutanal', 'CC(O)CC=O', 'liquide', { ohl: 'p', ohg: 'a', oha: 'a', co: 'p' }]]);
+    ['du 3-hydroxybutanal', 'CC(O)CC=O', 'liquide', { ohl: 'p', ohg: 'a', oha: 'a', co: 'p' }],
+    ['de la propan-1-amine', 'CCCN', 'liquide', { nh: 'p', ohl: 'a', com: 'a', cc: 'a' }],
+    ['du propanamide', 'CCC(=O)N', 'solide', { nh: 'p', oha: 'a', com: 'p', ohg: 'a' }],
+    ['de l\'hex-1-ène', 'C=CCCCC', 'liquide', { nh: 'a', ohl: 'a', com: 'a', cc: 'p' }]]);
   const L = [
     ['ohg', 'Bande fine vers 3 600 – 3 650 cm<sup>−1</sup> (O–H libre)'],
     ['ohl', 'Bande large et forte vers 3 200 – 3 400 cm<sup>−1</sup> (O–H lié)'],
     ['oha', 'Bande très large de 2 500 à 3 200 cm<sup>−1</sup> (O–H d\'acide)'],
-    ['co', 'Bande fine et forte vers 1 700 – 1 750 cm<sup>−1</sup> (C=O)']];
+    ['co', 'Bande fine et forte vers 1 700 – 1 750 cm<sup>−1</sup> (C=O)'],
+    ['nh', 'Bandes larges et fortes vers 3 100 – 3 300 cm<sup>−1</sup> (N–H)'],
+    ['com', 'Bande fine et forte vers 1 650 – 1 750 cm<sup>−1</sup> (C=O)'],
+    ['cc', 'Bande fine et moyenne vers 1 620 – 1 690 cm<sup>−1</sup> (C=C)']].filter(l => bonnes[l[0]]);
   const ind = {
-    ohg: { p: ph === 'liquide' ? 'Dans un liquide, les O–H sont liés par des liaisons hydrogène : pas de bande fine d\'O–H libre.' : 'Cette molécule n\'a pas de groupe hydroxyle O–H.', a: 'En phase gazeuse, le groupe O–H est libre : bande fine vers 3 640 cm<sup>−1</sup>.' },
+    ohg: { p: !/O/.test(smi.replace('C(=O)N', '')) ? 'Cette molécule n\'a pas de groupe hydroxyle O–H.' : ph === 'liquide' ? 'Dans un liquide, les O–H sont liés par des liaisons hydrogène : pas de bande fine d\'O–H libre.' : 'Cette molécule n\'a pas de groupe hydroxyle O–H.', a: 'En phase gazeuse, le groupe O–H est libre : bande fine vers 3 640 cm<sup>−1</sup>.' },
     ohl: { p: ph === 'gazeux' ? 'En phase gazeuse, pas de liaison hydrogène : la bande O–H est fine.' : 'Pas de groupe hydroxyle d\'alcool dans cette molécule.', a: 'Le groupe O–H d\'un alcool liquide est lié par liaisons hydrogène : bande large vers 3 300 cm<sup>−1</sup>.' },
     oha: { p: 'Cette molécule n\'a pas de groupe carboxyle COOH.', a: 'Le groupe carboxyle COOH donne une bande O–H très large qui descend jusqu\'à 2 500 cm<sup>−1</sup>.' },
     co: { p: 'Cette molécule n\'a pas de liaison C=O.', a: 'Cherche la double liaison C=O dans la molécule.' },
+    com: { p: 'Cette molécule n\'a pas de liaison C=O.', a: 'Cherche la double liaison C=O dans la molécule.' },
+    nh: { p: 'Cette molécule n\'a pas d\'atome d\'azote.', a: 'Cherche le groupe NH<sub>2</sub> dans la molécule.' },
+    cc: { p: 'Cette molécule n\'a pas de double liaison entre deux atomes de carbone.', a: 'Cherche la double liaison C=C dans la molécule.' },
   };
   return { theme: 'Prévoir un spectre', enonce: `<p>On enregistre le spectre IR ${nom} ${ph}.</p>`, figure: z => { z.innerHTML = `<div class="ap-molc ap-molc-seul">${mol(smi, nom.replace(/^(du |de la |de l')/, ''))}</div>`; },
     parties: [{ type: 'grille', q: 'Pour chaque bande, indique si elle sera présente ou absente.', options: [{ id: 'p', label: 'Présente' }, { id: 'a', label: 'Absente' }],
