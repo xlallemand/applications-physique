@@ -15,6 +15,8 @@
       de 50 Hz passe mal sur la plupart des haut-parleurs et casques.
       À la fin, la courbe du seuil d'audibilité se trace en passant
       par les points, puis son nom apparaît.
+   4. Lire la courbe (après le test) : le seuil habituel est tracé en
+      gris, puis trois questions à choix, avec correction.
    Son ÉMIS (sans rapport avec le niveau affiché) : silence tant que
    le niveau affiché est à plus de 4 dB sous le seuil d'audibilité
    habituel S(f) (seuil) ; ensuite le son apparaît faiblement et
@@ -344,6 +346,8 @@ function tracer() {
   geo = geomLog(o);
   const enTest = etat.phase === 'test', f = FREQS[etat.k];
   let courbes = [];
+  // après le test : seuil habituel en gris, nommé dans les graves sous la courbe
+  if (etat.phase === 'fin') courbes.push({ pts: SEUIL.filter(p => p[0] <= 12000), cls: 'au-c-habituel', label: 'seuil habituel', lf: W < 480 ? 90 : 60, ly: 4, dy: 0, clsT: 'au-txt-gris' });
   if (etat.phase === 'fin' && etat.points.length >= 2) {
     const pts = etat.points.map(p => [p.f, p.L]);
     // nom écrit au-dessus de la courbe, autour de 1 400 Hz, sans toucher la courbe sur toute sa largeur
@@ -351,7 +355,7 @@ function tracer() {
     let haut = -Infinity;
     for (let i = 0; i <= 20; i++) haut = Math.max(haut, interpLog(pts, lf / demi * Math.pow(demi * demi, i / 20)));
     const parDB = (geo.y1 - geo.y0) / (AXES.ymax - AXES.ymin);
-    courbes = [{ pts, cls: 'au-c-seuil au-trace', label: 'seuil d\'audibilité', lf, ly: Math.min(AXES.ymax - 4, haut + 9 / parDB), dy: 0, clsT: 'au-nom' + (etat.trace ? ' visible' : '') }];
+    courbes.push({ pts, cls: 'au-c-seuil au-trace', label: 'seuil d\'audibilité', lf, ly: Math.min(AXES.ymax - 4, haut + 9 / parDB), dy: 0, clsT: 'au-nom' + (etat.trace ? ' visible' : '') });
   }
   zoneG.innerHTML = svgLog(Object.assign(o, {
     points: etat.points.map(p => ({ f: p.f, y: p.L })),
@@ -369,7 +373,7 @@ else addEventListener('resize', tracer);
 // affichage de l'avancement, de la fréquence et du niveau
 function afficherSon() {
   const f = FREQS[etat.k];
-  $('au-avance').textContent = `Son ${etat.k + 1} / ${FREQS.length}`;
+  $('au-avance').textContent = `Son ${etat.k + 1} / ${FREQS.length}`;
   $('au-barre').style.width = (100 * etat.k / FREQS.length) + '%';
   $('au-f').textContent = `${fmt(f)} Hz`;
 }
@@ -385,6 +389,7 @@ function ecran(phase) {
   bDemarrer.hidden = phase !== 'pret';
   bEntends.hidden = phase !== 'test';
   $('au-fin').hidden = phase !== 'fin';
+  $('lire').hidden = phase !== 'fin';
   // pas de son de réglage pendant le test
   bJouer.disabled = phase === 'test' || !AUDIO.disponible();
 }
@@ -474,11 +479,12 @@ function terminer() {
   if (etat.son) { etat.son.arreter(); etat.son = null; }
   ecran('fin');
   const n = etat.points.length;
-  $('au-avance').textContent = `Test terminé : ${n} / ${FREQS.length}`;
+  $('au-avance').textContent = `Test terminé : ${n} / ${FREQS.length}`;
   $('au-barre').style.width = '100%';
   message(n >= 2 ? `Ta courbe du seuil d'audibilité passe par tes ${n} points.`
     : 'Trop peu de réponses pour tracer la courbe : vérifie le réglage du son, puis refais le test.');
   tracer();
+  poserQuestions();
   if (n < 2) return;
   const chemin = zoneG.querySelector('.au-trace');
   const montrerNom = () => { etat.trace = true; const x = zoneG.querySelector('.au-nom'); if (x) x.classList.add('visible'); };
@@ -493,6 +499,50 @@ function terminer() {
     setTimeout(montrerNom, 1600);
   }
 }
+/* ============================================================
+   4. LIRE LA COURBE : trois questions à choix, avec correction
+   ============================================================ */
+const QUESTIONS = [
+  { q: 'À quelle fréquence l\'oreille est-elle la plus sensible ?', ordre: true,          // fréquences laissées dans l'ordre
+    choix: ['50 Hz', '500 Hz', 'environ 4 000 Hz', '8 000 Hz'], bonne: 2,
+    indices: ['À 50 Hz, le seuil est très haut : il faut un niveau élevé pour entendre. Cherche le point le plus <b>bas</b> de la courbe grise.',
+      'Le seuil est encore plus bas ailleurs : cherche le point le plus <b>bas</b> de la courbe grise.', '',
+      'À 8 000 Hz, la courbe est déjà remontée : cherche son point le plus <b>bas</b>.'],
+    sol: '<p>La courbe grise est la plus basse entre 3 000 et 4 000 Hz.</p><p>À ces fréquences, un niveau très faible suffit pour entendre : l\'oreille y est la plus sensible.</p>' },
+  { q: 'Un son de 50 Hz a un niveau de 20 dB. Est-il entendu, d\'après la courbe grise ?',
+    choix: ['Oui, car 20 dB est supérieur à 0 dB', 'Non, car il est sous la courbe', 'Oui, car il est au-dessus de la courbe'], bonne: 1,
+    indices: ['0 dB est le seuil à 1 000 Hz seulement. Lis le seuil à <b>50 Hz</b> sur la courbe.', '',
+      'Place le point (50 Hz ; 20 dB) et compare avec la courbe à 50 Hz.'],
+    sol: '<p>À 50 Hz, le seuil habituel est d\'environ 43 dB.</p><p>20 dB < 43 dB : le point est sous la courbe.</p><p>Le son n\'est pas entendu.</p>' },
+  { q: 'Sur l\'audiogramme d\'une personne, le seuil remonte nettement vers 4 000 Hz seulement. Que montre cette remontée ?',
+    choix: ['Une oreille plus sensible à 4 000 Hz', 'Une perte d\'audition, souvent due au bruit', 'Une audition habituelle'], bonne: 1,
+    indices: ['Seuil plus haut = il faut un niveau <b>plus élevé</b> pour entendre.', '', 'Compare avec la courbe grise : à 4 000 Hz, elle est au plus bas.'],
+    sol: '<p>Le seuil est plus haut : il faut un niveau plus élevé pour entendre, c\'est une perte d\'audition.</p><p>Vers 4 000 Hz, elle est souvent due à une exposition au bruit (concerts, écouteurs trop forts, machines).</p><p>Avec l\'âge, c\'est tout le côté des aigus qui remonte.</p>' },
+];
+function poserQuestions() {
+  const z = $('au-questions');
+  z.innerHTML = '';
+  QUESTIONS.forEach((q, n) => {
+    const bloc = document.createElement('div');
+    bloc.className = 'au-q';
+    // ordre au hasard, sauf pour une liste ordonnée
+    const rangs = q.choix.map((c, i) => i);
+    if (!q.ordre) for (let i = rangs.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [rangs[i], rangs[j]] = [rangs[j], rangs[i]]; }
+    bloc.innerHTML = `<p><b>Question ${n + 1}.</b> ${q.q}</p><div class="au-q-choix">${rangs.map(i => `<button type="button" data-i="${i}">${q.choix[i]}</button>`).join('')}</div><div class="au-q-retour" aria-live="polite"></div>`;
+    const retour = bloc.querySelector('.au-q-retour'), bs = bloc.querySelectorAll('[data-i]');
+    bs.forEach(b => b.addEventListener('click', () => {
+      const i = +b.dataset.i, juste = i === q.bonne;
+      b.classList.add(juste ? 'bon' : 'faux');
+      retour.innerHTML = juste ? `<div class="callout-success"><p><b>C'est juste.</b></p>${q.sol}</div>` : `<div class="callout-danger"><p><b>Ce n'est pas ça.</b> ${q.indices[i]}</p></div>`;
+      if (juste) bs.forEach(x => { x.disabled = true; });
+      // la correction, et la question suivante si la réponse est juste, viennent à l'écran
+      const cible = juste && bloc.nextElementSibling ? bloc.nextElementSibling : retour;
+      cible.scrollIntoView({ block: 'nearest', behavior: bougerMoins ? 'auto' : 'smooth' });
+    }));
+    z.appendChild(bloc);
+  });
+}
+
 // test interrompu (page cachée, son impossible) : retour à l'écran de départ
 function interrompre() {
   clearTimeout(etat.minuteur);
