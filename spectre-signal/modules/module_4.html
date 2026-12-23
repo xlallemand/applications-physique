@@ -36,7 +36,7 @@ SP.EXERCICES.filter(e => e.voir).forEach(e => {
       // échelles : amplitudes jusqu'à 2 (ex. 6 et 14) ou 5 V (ex. 13)
       const v = e.voir, amax = Math.max(...v.a) > 2 ? 5 : 2, ymax = { 6: 2, 13: 6, 14: 3 }[e.id] || 4;
       FOURIER.monter(z.querySelector('.sp-voir-zone'), Object.assign({ f1: v.f1, a0: v.a0, a: v.a, amax, ymax, predefinis: false, cases: ['harmoniques', 'moyenne', 'mesure'] },
-        e.id === '14' ? { unite: '', titreY: 'i(t) / I₀' } : {}));
+        e.id === '14' ? { unite: '', titreY: 'i(t) / I₀' } : {}));
     };
   };
 });
