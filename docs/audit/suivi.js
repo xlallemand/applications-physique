@@ -728,10 +728,10 @@ window.SUIVI = {
    "dossier": "spectres-etoiles",
    "titre": "Spectres et étoiles",
    "groupe": "Autres applications",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "SE",
-   "note": "Premier tour : 6 validées, 0 à modifier, 0 refusées",
-   "depart": "929a1ba"
+   "depart": "929a1ba",
+   "note": "6 modifications"
   },
   {
    "dossier": "incertitudes",

@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "spectres-etoiles",
  "titre": "Audit : spectres et étoiles",
  "date": "23/12/2026, branche TSpe",
- "resume": "<p>Très belles séries : spectres réalistes, vraies raies, progression bien réglée, système d'aides intéressant. Il manque un cours et une fiche ; quelques énoncés sont à corriger.</p><p><b>6 propositions</b> (SE-01 à SE-06). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>6 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>Les modules 1 à 3 ont maintenant un cours court et une fiche, la première série passe à 10 questions, et les textes sur les étoiles sont corrigés.</p>",
  "verifie": [
   "Code des quatre modules relu : types de spectres, raies des éléments et températures justes.",
   "300 séries générées par module sans anomalie ; une série de chaque module jouée jusqu'à la note finale, avec des erreurs.",
@@ -21,11 +21,12 @@ window.AUDIT = {
    "prop": "Un cours court pour les modules 1 à 3 (notion, exemple, « À toi ») en reprenant les textes et les spectres des aides, et une fiche par module.",
    "ou": "modules/ (nouveaux fichiers), sp.js (PLAN)",
    "page": "index.html",
-   "commit": "",
+   "commit": "e46ab0d",
    "avant": "",
-   "apres": "",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Un cours en trois étapes (notion, exemple, « À toi ») et une fiche pour les modules 1, 2 et 3, avec les spectres et les textes des aides. Les « À toi » reprennent les outils des séries, sans points. « Revoir le cours » est proposé à la fin des séries."
   },
   {
    "id": "SE-02",
@@ -37,11 +38,12 @@ window.AUDIT = {
    "prop": "Ajouter à chaque étoile sa forme avec l'article : « du Soleil », « d'Antarès », « de Véga ».",
    "ou": "modules/banque.js (ETOILES, module4)",
    "page": "modules/module_4.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "e46ab0d",
+   "avant": "captures/02.jpg",
+   "apres": "captures/02-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« du Soleil », « d'Antarès », « d'Aldébaran », « d'Arcturus », « de Véga ». Même correction pour les éléments : « de l'hydrogène », « vapeur d'hélium »."
   },
   {
    "id": "SE-03",
@@ -53,11 +55,12 @@ window.AUDIT = {
    "prop": "Prendre une enseigne lumineuse au néon (rouge).",
    "ou": "modules/banque.js (SITU_EA)",
    "page": "modules/module_1.html",
-   "commit": "",
+   "commit": "e46ab0d",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "L'énoncé parle maintenant de la lumière rouge d'une enseigne au néon."
   },
   {
    "id": "SE-04",
@@ -69,11 +72,12 @@ window.AUDIT = {
    "prop": "Une échelle réservée aux étoiles, à partir de 2 500 °C.",
    "ou": "modules/banque.js (ECHELLE, module2)",
    "page": "modules/module_2.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "e46ab0d",
+   "avant": "captures/04.jpg",
+   "apres": "captures/04-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Échelle réservée aux étoiles, de 2 500 °C à 22 000 °C."
   },
   {
    "id": "SE-05",
@@ -85,11 +89,12 @@ window.AUDIT = {
    "prop": "10 questions : 2 émission / absorption, 2 continu / raies, 2 types, 2 sources, 2 correspondances.",
    "ou": "modules/banque.js (module1)",
    "page": "modules/module_1.html",
-   "commit": "",
+   "commit": "e46ab0d",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "10 questions : 2 émission / absorption, 2 continu / raies, 2 types, 2 sources, 2 correspondances. Pour les deux premiers thèmes : un spectre, puis une situation."
   },
   {
    "id": "SE-06",
@@ -101,11 +106,13 @@ window.AUDIT = {
    "prop": "« L'étoile contient l'élément Y : toutes ses raies… ».",
    "ou": "modules/banque.js (qElements)",
    "page": "modules/module_3.html",
-   "commit": "",
+   "commit": "e46ab0d",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« L'étoile contient l'élément Y : toutes ses raies se retrouvent… », et le pluriel seulement quand il y a plusieurs éléments."
   }
- ]
+ ],
+ "phase": "resultat"
 };
