@@ -629,10 +629,10 @@ window.SUIVI = {
    "dossier": "equations-en-physique",
    "titre": "Équations en physique",
    "groupe": "Autres applications",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "EQ",
-   "note": "Premier tour : 3 validées, 1 à modifier, 1 refusées",
-   "depart": "929a1ba"
+   "depart": "929a1ba",
+   "note": "4 modifications"
   },
   {
    "dossier": "equations-physique-mobile",

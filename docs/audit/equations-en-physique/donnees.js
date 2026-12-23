@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "equations-en-physique",
  "titre": "Audit : équations en physique",
  "date": "23/12/2026, branche TSpe",
- "resume": "<p>Le cours et l'éditeur sont solides : règles justes, chaque étape vérifiée par le calcul. Les entraînements datent d'avant la charte : jusqu'à 21 questions toujours identiques, pas de corrigé quand on abandonne, équations coupées sur téléphone.</p><p><b>5 propositions</b> (EQ-01 à EQ-05). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>4 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>Un élève bloqué voit la résolution étape par étape, et toutes les équations tiennent dans l'écran d'un téléphone.</p>",
  "verifie": [
   "Textes des 4 méthodes, des 4 fiches et des énoncés des 4 entraînements relus : règles, unités et réciproques justes.",
   "Vérification des étapes relue dans le code : l'équation de l'élève est testée avec 5 jeux de valeurs, une écriture inattendue mais juste est donc acceptée.",
@@ -21,11 +21,12 @@ window.AUDIT = {
    "prop": "Remplacer par « Afficher la solution » : les étapes une par une, puis « Question suivante ». Toujours 0 point.",
    "ou": "modules/module_3, 5, 7, 9.html (abandonQuestion)",
    "page": "modules/module_3.html",
-   "commit": "",
+   "commit": "808adc4",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« Afficher la solution » dans les quatre entraînements : une étape à la fois, avec l'opération faite des deux côtés (flèches des fiches), puis « Question suivante ». Toujours 0 point. Les 55 résolutions ont été contrôlées par le calcul."
   },
   {
    "id": "EQ-02",
@@ -53,11 +54,12 @@ window.AUDIT = {
    "prop": "Réduire les tuiles quand l'équation est trop large, et placer ⇄ sous l'équation.",
    "ou": "modules/module_5, 7, 9.html",
    "page": "modules/module_7.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "6f982bb",
+   "avant": "captures/03.jpg",
+   "apres": "captures/03-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Éléments réduits quand l'équation est trop large, puis équation écrite sur deux lignes pour les plus longues ; ⇄ sous l'équation. Plus de défilement à l'horizontale à 390 px."
   },
   {
    "id": "EQ-04",
@@ -69,11 +71,12 @@ window.AUDIT = {
    "prop": "2 points même en une étape (avec une mention « de tête ! » si tu veux garder le défi) ; un membre vide donne juste le message.",
    "ou": "modules/module_3.html (verifyStep, finishModule3)",
    "page": "modules/module_3.html",
-   "commit": "",
+   "commit": "f26b195",
    "avant": "",
    "apres": "",
    "choix": "modifier",
-   "commentaire": "garder 3 points. Corriger seulement un membre vide donne juste le message."
+   "commentaire": "garder 3 points. Corriger seulement un membre vide donne juste le message.",
+   "fait": "Les 3 points restent. Un membre vide donne juste le message, dans les quatre entraînements."
   },
   {
    "id": "EQ-05",
@@ -85,11 +88,13 @@ window.AUDIT = {
    "prop": "Corriger la phrase et passer l'outil typographique.",
    "ou": "modules/*.html",
    "page": "modules/module_3.html",
-   "commit": "",
+   "commit": "d922393",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« tu remportes 3 points » et espaces insécables corrigées dans toute l'application."
   }
- ]
+ ],
+ "phase": "resultat"
 };
