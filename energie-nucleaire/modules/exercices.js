@@ -131,8 +131,8 @@
         calc(`E<sub>5 g</sub> = N × E = 9,99 × 10<sup>23</sup> × 8,64 × 10<sup>−13</sup> J = ${c('8,63 × 10<sup>11</sup> J')}`), { diag: v => diagEtot(v, N3, E3) }),
       nombre('5. La masse de pétrole qui libère la même énergie.', 'm =', N3 * E3 / PC, 'kg',
         `<div class="ph-defile"><table class="ph-tableau"><thead><tr><th>m (kg)</th><th>E (J)</th></tr></thead><tbody><tr><td>1</td><td>42 MJ = 42 × 10<sup>6</sup> J</td></tr><tr><td>m</td><td>8,63 × 10<sup>11</sup></td></tr></tbody></table></div>
-          ${calc(`m<sub>pétrole</sub> = 1 × 8,63 × 10<sup>11</sup> / 42 × 10<sup>6</sup> = ${c('2,05 × 10<sup>4</sup> kg')}`)}<p>Soit 20,5 tonnes de pétrole !</p>`,
-        { cs: 3, diag: v => diagPetrole(v, N3 * E3) }),
+          ${calc(`m<sub>pétrole</sub> = 1 × 8,63 × 10<sup>11</sup> / 42 × 10<sup>6</sup> ≈ ${c('2,1 × 10<sup>4</sup> kg')}`)}<p>2 chiffres significatifs, comme 42 MJ (2,05 × 10<sup>4</sup> kg avant d'arrondir). Soit environ 21 tonnes de pétrole !</p>`,
+        { affiche: '21 000', rel: .03, diag: v => diagPetrole(v, N3 * E3) }),
     ],
   };
 
@@ -171,8 +171,8 @@
         { diag: v => (egal(v, N4 * Q4 * 1e3) ? 'Vérifie le nombre de noyaux de la question d) : 1,28 × 10<sup>22</sup>, pas 1,28 × 10<sup>25</sup> (5,00 g = 5,00 × 10<sup>−3</sup> kg).' : diagEtot(v, N4, Q4)) }),
       nombre('f) La masse de pétrole qui libère la même énergie.', 'm =', N4 * Q4 / PC, 'kg',
         `<p>1 kg de pétrole libère 42 MJ = 42 × 10<sup>6</sup> J. Pour libérer 3,79 × 10<sup>11</sup> J, il faut une masse de pétrole :</p>
-          ${calc(`m = 3,79 × 10<sup>11</sup> / 42 × 10<sup>6</sup> = ${c('9,0 × 10<sup>3</sup> kg')}`)}<p>Soit environ 9 tonnes de pétrole, pour 5 g d'uranium !</p>`,
-        { cs: 3, diag: v => (egal(v, N4 * Q4 / PC * 1e3) ? 'C\'est 1 000 fois trop : reprends l\'énergie de la question e), 3,79 × 10<sup>11</sup> J.' : diagPetrole(v, N4 * Q4)) }),
+          ${calc(`m = 3,79 × 10<sup>11</sup> / 42 × 10<sup>6</sup> = ${c('9,0 × 10<sup>3</sup> kg')}`)}<p>Soit environ 9 tonnes de pétrole, pour 5 g d'uranium !</p>`,
+        { affiche: '9 000', rel: .02, diag: v => (egal(v, N4 * Q4 / PC * 1e3) ? 'C\'est 1 000 fois trop : reprends l\'énergie de la question e), 3,79 × 10<sup>11</sup> J.' : diagPetrole(v, N4 * Q4)) }),
     ],
   };
 

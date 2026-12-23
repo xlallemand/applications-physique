@@ -852,7 +852,7 @@
       ligne.innerHTML = `<span class="nuc-eq">${['g', 'd'].map(c => cotes[c].map(x => (x === 'γ' ? ecrire(x)
         : `<span class="nuc-esp">${coef(x.k)}${noyau(`<button type="button" class="nuc-a-b" data-a="${x.A}" aria-label="A = ${x.A}">${x.A}</button>`, x.Z, x.s)}</span>`)).join(PLUS)).join(FLECHE)}</span>`;
       ligne.classList.add('reperer');
-      consigneRep = el('p', 'nuc-choixs-t', 'Repère le plus grand nombre de nucléons A : touche-le dans l\'équation.');
+      consigneRep = el('p', 'nuc-choixs-t nuc-apres', 'Repère le plus grand nombre de nucléons A : touche-le dans l\'équation.');
       suite.appendChild(consigneRep);
       ligne.querySelectorAll('.nuc-a-b').forEach(b => {
         b.onclick = () => {
