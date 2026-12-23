@@ -22,7 +22,7 @@
 
   // question numérique : écriture décimale, ou a × 10ⁿ si la valeur est petite
   function valeur(q, label, v, unite, solution, diag, cs) {
-    const p = { q, label: `${label} =`, valeur: v, unite: unite + CALC, solution, rel: .015, diag, indice: 'Reprends la formule et les unités.' };
+    const p = { q, label: `${label} =`, valeur: v, unite: unite + CALC, solution, rel: cs === 3 ? .015 : .03, diag, indice: 'Reprends la formule et les unités.' };
     if (Math.abs(v) < 0.01) return Object.assign(p, { type: 'sci', cs: cs || 2 });
     return Object.assign(p, { type: 'nombre', affiche: ecrire(v, cs || 2), signe: false });
   }
@@ -53,7 +53,7 @@
       { type: 'choix', q: 'Quel est le réactif limitant ?', melanger: false, options: q.r.map((f, k) => ({ id: k, label: fH(f) })), bonne: K.L, indices,
         solution: calculs(q.r.map((_, k) => ligne(k))) + `<p>La plus petite valeur est celle de <b>${fH(q.r[K.L])}</b> : c'est le réactif limitant.</p>` },
       valeur(`Quelle est la valeur de ${XM} ?`, XM, K.xmax, 'mol',
-        calculs([`${XM} = ${ecrire(q.n0[K.L], cs)}${q.c[K.L] > 1 ? ' / ' + q.c[K.L] : ''}`, `${XM} = <span class="c">${ecrire(K.xmax, cs)} mol</span>`]),
+        calculs([q.c[K.L] > 1 ? `${XM} = ${ecrire(q.n0[K.L], cs)} / ${q.c[K.L]}` : `${XM} = n(${fH(q.r[K.L])}), car le nombre stœchiométrique est 1`, `${XM} = <span class="c">${ecrire(K.xmax, cs)} mol</span>`]),
         v => (q.c[K.L] > 1 && proche(v, q.n0[K.L]) ? `Tu as oublié de diviser par le nombre stœchiométrique de ${fH(q.r[K.L])} : ${q.c[K.L]}.`
           : q.c[K.L] > 1 && proche(v, q.n0[K.L] * q.c[K.L]) ? 'Tu as multiplié par le nombre stœchiométrique : on divise.'
             : K.xm.some((x, k) => k !== K.L && proche(v, x)) ? 'C\'est la valeur pour le réactif en excès. On garde la plus petite.'
