@@ -463,7 +463,8 @@ sub, sup { font-size: .7em; line-height: 0; }
 .cours-exemple .ely-demo, .crs-solution .ely-demo, .som-fiche .ely-demo { background: var(--paper); }
 .er-etape .ely-demo p, .ely-demo p { margin: 0; padding: 4px 0; }
 .ely-demo .ely-demo-suite { padding-left: 1.8em; }
-.ely-demo p:not(.ely-demo-com) { white-space: nowrap; }   /* une égalité ne se coupe pas : le bloc défile s'il le faut */
+.ely-demo p:not(.ely-demo-com):not(.ely-demo-ph) { white-space: normal; }
+.ely-moitie { display: inline-block; white-space: nowrap; }   /* morceau de calcul : passe entier à la ligne suivante si la place manque */
 .ely-demo .ely-demo-com { color: var(--ink-2); font-size: .95rem; padding-top: 8px; }
 .ely-demo .c { color: var(--accent-ink); font-weight: 800; }
 .ely-demo .fr { font-size: .95em; }
