@@ -118,11 +118,11 @@
           { indices: { a: 'Il y a deux groupes OH : deux ions HO<sup>−</sup>, et les charges se conservent (2+ et 2 × (−1)).', b: 'Selon Arrhenius, une base libère des ions hydroxyde HO<sup>−</sup> dans l\'eau.' } }),
         choix('3. Un inconvénient de la définition d\'Arrhenius :', [
           o('ok', 'Elle n\'est valable qu\'en solution aqueuse.'), o('a', 'Elle ne parle pas des ions H<sup>+</sup>.'), o('b', 'Elle repose sur la couleur du tournesol.')], 'ok',
-          '<p>Elle n\'est valable <b>qu\'en solution aqueuse</b>.</p>'),
+          '<p>Elle n\'est valable <b>qu\'en solution aqueuse</b>.</p>', { indices: { a: 'Si : pour Arrhenius, un acide libère justement H<sup>+</sup>. Cherche dans quel milieu sa définition s\'applique.', b: 'C\'est la définition de Boyle qui repose sur la couleur du tournesol.' } }),
         choix('4. Point commun et différence entre les définitions d\'Arrhenius et de Brönsted :', [
           o('ok', 'Dans les deux, un acide libère H<sup>+</sup> ; mais pour Brönsted une base capte H<sup>+</sup> (au lieu de libérer HO<sup>−</sup>), quel que soit le milieu.'),
           o('a', 'Elles sont identiques.'), o('b', 'Pour Brönsted, un acide capte H<sup>+</sup>.')], 'ok',
-          '<p>Point commun : l\'<b>acide libère H<sup>+</sup></b>. Différences : la base (libère HO<sup>−</sup> pour Arrhenius, capte H<sup>+</sup> pour Brönsted) et le milieu (aqueux seulement pour Arrhenius).</p>'),
+          '<p>Point commun : l\'<b>acide libère H<sup>+</sup></b>. Différences : la base (libère HO<sup>−</sup> pour Arrhenius, capte H<sup>+</sup> pour Brönsted) et le milieu (aqueux seulement pour Arrhenius).</p>', { indices: { a: 'L\'acide libère H<sup>+</sup> dans les deux cas, mais la base n\'est pas définie de la même façon : compare « libère HO<sup>−</sup> » et « capte H<sup>+</sup> ».', b: 'C\'est l\'inverse : pour Brönsted, un acide libère H<sup>+</sup> ; c\'est la base qui le capte.' } }),
         choix('5. Avec la notation AH pour un acide, les définitions de Brönsted s\'écrivent :', [
           o('ok', 'acide : AH → H<sup>+</sup> + A<sup>−</sup> ; base : A<sup>−</sup> + H<sup>+</sup> → AH'), o('a', 'acide : AH + H<sup>+</sup> → AH<sub>2</sub><sup>+</sup> ; base : AH → A<sup>−</sup> + H<sup>+</sup>'),
           o('b', 'acide : AH → A + H ; base : A + H → AH')], 'ok',
@@ -135,10 +135,10 @@
         choix('7. Pourquoi cette définition conduit-elle à la notion de couple acide-base ?', [
           o('ok', 'L\'acide AH, en libérant H<sup>+</sup>, donne A<sup>−</sup>, qui peut capter H<sup>+</sup> pour redonner AH : AH et A<sup>−</sup> sont liés par AH = A<sup>−</sup> + H<sup>+</sup>.'),
           o('a', 'Parce qu\'un acide réagit toujours avec deux bases.'), o('b', 'Parce que les acides vont toujours par deux molécules.')], 'ok',
-          '<p class="ph-calc">AH = H<sup>+</sup> + A<sup>−</sup> : AH est l\'acide, A<sup>−</sup> la base ; ils forment un couple.</p>'),
+          '<p class="ph-calc">AH = H<sup>+</sup> + A<sup>−</sup> : AH est l\'acide, A<sup>−</sup> la base ; ils forment un couple.</p>', { indices: { a: 'Aucune définition ne dit cela. Regarde ce que devient l\'acide AH quand il a libéré H<sup>+</sup>.', b: 'Une seule molécule AH suffit : le couple réunit AH et ce qu\'elle devient, A<sup>−</sup>.' } }),
         choix('8. Cette notion de couple est-elle encore valable avec la définition de Lewis ?', [o('non', 'Non'), o('oui', 'Oui')], 'non',
           '<p><b>Non</b> : Lewis parle de doublets d\'électrons acceptés ou donnés, pas d\'un proton échangé entre un acide et sa base conjuguée.</p>',
-          { colonne: false, melanger: false }),
+          { indices: { oui: 'Pour Lewis, un acide n\'échange pas forcément H<sup>+</sup> : il accepte un doublet. Il n\'y a donc pas toujours une espèce avec un H<sup>+</sup> de moins.' }, colonne: false, melanger: false }),
       ] },
 
     { id: 'E2', groupe: 'bronsted', titre: 'Exercice 2 : couples acide/base', desc: 'Compléter un tableau de couples (formule et charge).',
@@ -218,7 +218,7 @@
       parties: [
         Object.assign(window.TAB.partieFormule({ id: 'oxalique', n: 2, vers: 'base', q: '1. D\'après son schéma de Lewis, écris la formule brute de l\'ion hydrogénoxalate.' }), { solution: '<p>Ion hydrogénoxalate : C<sub>2</sub>HO<sub>4</sub><sup>−</sup> (formule brute obtenue à partir du schéma de Lewis).</p>' }),
         choix('1. Le couple acide oxalique / ion hydrogénoxalate est-il un couple acide-base ?', [o('ok', 'Oui : C<sub>2</sub>H<sub>2</sub>O<sub>4</sub> et C<sub>2</sub>HO<sub>4</sub><sup>−</sup> ne diffèrent que d\'un H<sup>+</sup>.'), o('a', 'Non : les deux espèces ont des charges différentes.')], 'ok',
-          `<p>C'est le couple acide-base ${couple('oxalique', 2)} (un H<sup>+</sup> de différence entre les deux).</p>`, { melanger: false }),
+          `<p>C'est le couple acide-base ${couple('oxalique', 2)} (un H<sup>+</sup> de différence entre les deux).</p>`, { indices: { a: 'C\'est normal : en perdant H<sup>+</sup>, l\'acide perd une charge +. Les deux espèces d\'un couple ont toujours des charges différentes.' }, melanger: false }),
         multi('2. Les cinq espèces dissoutes sont NH<sub>4</sub><sup>+</sup>, NH<sub>3</sub>, C<sub>2</sub>H<sub>2</sub>O<sub>4</sub>, C<sub>2</sub>HO<sub>4</sub><sup>−</sup> et C<sub>2</sub>O<sub>4</sub><sup>2−</sup>. Touche les six réactions acide-base possibles, puis valide.', [
           o('r1', equation(['ammonium', 4], ['oxalique', 0], 0)), o('r2', equation(['ammonium', 3], ['oxalique', 1], 1)), o('r3', equation(['ammonium', 4], ['oxalique', 1], 0)),
           o('r4', equation(['ammonium', 3], ['oxalique', 2], 1)), o('r5', equation(['oxalique', 1], ['oxalique', 1], 0)), o('r6', 'C<sub>2</sub>O<sub>4</sub><sup>2−</sup> + C<sub>2</sub>H<sub>2</sub>O<sub>4</sub> → 2 C<sub>2</sub>HO<sub>4</sub><sup>−</sup>'),
@@ -228,7 +228,7 @@
         `<p>Acides : NH<sub>4</sub><sup>+</sup>, C<sub>2</sub>HO<sub>4</sub><sup>−</sup>, C<sub>2</sub>H<sub>2</sub>O<sub>4</sub> ; bases : NH<sub>3</sub>, C<sub>2</sub>O<sub>4</sub><sup>2−</sup>, C<sub>2</sub>HO<sub>4</sub><sup>−</sup> (la même espèce dans les deux listes).</p>
           <p class="ph-calc">${equation(['ammonium', 4], ['oxalique', 0], 0)}<br>${equation(['ammonium', 3], ['oxalique', 1], 1)}<br>${equation(['ammonium', 4], ['oxalique', 1], 0)}<br>${equation(['ammonium', 3], ['oxalique', 2], 1)}<br>${equation(['oxalique', 1], ['oxalique', 1], 0)}<br>C<sub>2</sub>O<sub>4</sub><sup>2−</sup> + C<sub>2</sub>H<sub>2</sub>O<sub>4</sub> → 2 C<sub>2</sub>HO<sub>4</sub><sup>−</sup></p>`),
         choix('3. Propriété particulière de l\'ion hydrogénoxalate mise en évidence :', [o('ok', 'Il est amphotère : c\'est à la fois un acide et une base.'), o('a', 'C\'est un acide seulement.'), o('b', 'Il ne réagit avec aucune espèce.')], 'ok',
-          '<p>L\'ion hydrogénoxalate est une espèce <b>amphotère</b> (à la fois un acide et une base). La 5<sup>e</sup> réaction le montre : il peut réagir avec lui-même (le corrigé parle de dismutation) :</p><p class="ph-calc">2 C<sub>2</sub>HO<sub>4</sub><sup>−</sup> → C<sub>2</sub>O<sub>4</sub><sup>2−</sup> + C<sub>2</sub>H<sub>2</sub>O<sub>4</sub></p>'),
+          '<p>L\'ion hydrogénoxalate est une espèce <b>amphotère</b> (à la fois un acide et une base). La 5<sup>e</sup> réaction le montre : il peut réagir avec lui-même (le corrigé parle de dismutation) :</p><p class="ph-calc">2 C<sub>2</sub>HO<sub>4</sub><sup>−</sup> → C<sub>2</sub>O<sub>4</sub><sup>2−</sup> + C<sub>2</sub>H<sub>2</sub>O<sub>4</sub></p>', { indices: { a: 'Il libère H<sup>+</sup> dans certaines des réactions trouvées, mais il en capte un dans d\'autres : c\'est aussi une base.', b: 'Il apparaît dans plusieurs des réactions trouvées à la question précédente.' } }),
       ] },
 
     { id: 'E9', groupe: 'lewis', titre: 'Exercice 9 : la pyridine', desc: 'Schéma de Lewis, caractère acide ou basique, couple.',
@@ -239,9 +239,9 @@
           `<p>N forme 3 liaisons (une double, une simple) et porte un doublet non liant.</p>${lw(LEWIS.pyridine)}`,
           { indices: { a: 'Il manque le doublet non liant de l\'azote.', b: 'N formerait 4 liaisons sans charge : impossible. La pyridine C<sub>5</sub>H<sub>5</sub>N n\'a que 5 H.' } }),
         choix('2. La pyridine peut-elle avoir un caractère acide ?', [o('non', 'Non : tous ses H sont liés à des atomes de carbone, elle ne peut en libérer aucun.'), o('oui', 'Oui : elle contient des atomes H.')], 'non',
-          '<p>La pyridine ne peut pas avoir de caractère acide : tous ses hydrogènes sont liés à des atomes de carbone (liaisons C–H non polarisées), elle ne peut en libérer aucun.</p>', { melanger: false }),
+          '<p>La pyridine ne peut pas avoir de caractère acide : tous ses hydrogènes sont liés à des atomes de carbone (liaisons C–H non polarisées), elle ne peut en libérer aucun.</p>', { indices: { oui: 'Avoir des H ne suffit pas : une liaison C–H est peu polarisée, ces H ne partent pas en H<sup>+</sup>.' }, melanger: false }),
         choix('3. Peut-elle avoir un caractère basique ?', [o('oui', 'Oui : comme une amine, le doublet non liant de l\'azote peut capter un H<sup>+</sup>.'), o('non', 'Non : elle n\'a pas de groupe –NH<sub>2</sub>.')], 'oui',
-          '<p>La pyridine peut avoir un caractère basique, comme une amine : le doublet non liant de l\'azote peut capter un H<sup>+</sup>.</p>', { melanger: false }),
+          '<p>La pyridine peut avoir un caractère basique, comme une amine : le doublet non liant de l\'azote peut capter un H<sup>+</sup>.</p>', { indices: { non: 'Le groupe –NH<sub>2</sub> n\'est pas nécessaire : c\'est le doublet non liant de l\'azote qui capte H<sup>+</sup>, et la pyridine en a un.' }, melanger: false }),
         choix('4. Schéma de Lewis de l\'acide conjugué de la pyridine :', [o('ok', lw(LEWIS.pyridinium)), o('a', lw(sansCharge(LEWIS.pyridinium))),
           o('b', lw({ atomes: LEWIS.pyridinium.atomes.map((a, i) => (i === 0 ? Object.assign({}, a, { d: [-150] }) : a)), liaisons: LEWIS.pyridinium.liaisons }))], 'ok',
           `<p>Le doublet non liant de N a capté H<sup>+</sup> : N forme 4 liaisons et porte la charge ⊕.</p>${lw(LEWIS.pyridinium)}`,
@@ -255,7 +255,7 @@
       contexte: '<p class="er-contexte">L\'acide palmitique (ou acide hexadécanoïque) est contenu dans l\'huile de palme. Sa formule est CH<sub>3</sub>(CH<sub>2</sub>)<sub>14</sub>COOH.</p>',
       parties: [
         choix('1. Pourquoi l\'appelle-t-on « acide » ?', [o('ok', 'C\'est un acide carboxylique : il possède le groupe carboxyle –COOH.'), o('a', 'Il contient beaucoup d\'atomes H.'), o('b', 'Il contient un atome d\'azote.')], 'ok',
-          '<p>C\'est un acide carboxylique (il possède le groupe carboxyle –COOH).</p>'),
+          '<p>C\'est un acide carboxylique (il possède le groupe carboxyle –COOH).</p>', { indices: { a: 'Presque tous ses H sont liés à des C : ils ne peuvent pas partir en H<sup>+</sup>. Seul compte le H du groupe carboxyle.', b: 'Il ne contient que des atomes C, H et O.' } }),
         Object.assign(window.TAB.partieHAcide('palmitique', { bon: 4, q: '2. Touche l\'atome d\'hydrogène responsable du caractère acide.', label: 'Schéma de Lewis de l\'acide palmitique' }),
           { solution: '<p>Le H du groupe carboxyle : CH<sub>3</sub>–(CH<sub>2</sub>)<sub>14</sub>–COO<b class="tab-hcercle">H</b>, lié à O plus électronégatif que lui.</p>' }),
         choix('3. Schéma de Lewis de sa base conjuguée :', [o('ok', lw(LEWIS.palmitate)), o('a', lw(sansCharge(LEWIS.palmitate))), o('b', lw({ atomes: LEWIS.palmitate.atomes.map((a, i) => (i === 3 ? Object.assign({}, a, { d: [90, -90] }) : a)), liaisons: LEWIS.palmitate.liaisons }))], 'ok',
@@ -414,13 +414,13 @@
           { id: 'ok', label: 'Elle contient des acides (acide benzoïque, acide phosphorique, dioxyde de carbone dissous) : c\'est cohérent avec son pH acide.' },
           { id: 'a', label: 'Elle ne contient aucun acide : son pH devrait être supérieur à 7.' },
           { id: 'b', label: 'Le sucre est responsable de son pH.' }], 'ok',
-          '<p>L\'acide phosphorique (acidifiant), l\'acide benzoïque (conservateur) et le dioxyde de carbone dissous rendent la boisson acide : pH = 2,5.</p>'),
+          '<p>L\'acide phosphorique (acidifiant), l\'acide benzoïque (conservateur) et le dioxyde de carbone dissous rendent la boisson acide : pH = 2,5.</p>', { indices: { a: 'Relis la liste des ingrédients : acide benzoïque, acide phosphorique… Et le pH mesuré est inférieur à 7.', b: 'Le sucre n\'est pas un acide : il ne change pas le pH. Cherche les acides dans la liste.' } }),
         partieC('3. a. Déterminer la concentration en ions oxonium à partir de laquelle la surface dentaire risque une déminéralisation (pH = 5,7).', 5.7),
         choix('3. b. La boisson présente-t-elle un risque pour la surface dentaire ?', [
           { id: 'ok', label: `Oui : ${H3O} = 3,2 × 10<sup>${M}3</sup> ${UNITE} est bien supérieure à 2,0 × 10<sup>${M}6</sup> ${UNITE} (pH = 2,5 &lt; 5,7).` },
           { id: 'a', label: `Non : 3,2 × 10<sup>${M}3</sup> ${UNITE} est inférieure à 2,0 × 10<sup>${M}6</sup> ${UNITE}.` },
           { id: 'b', label: 'Non : le pH de la boisson est inférieur à 5,7.' }], 'ok',
-          '<p>Le pH de la boisson (2,5) est bien inférieur à 5,7 : boire ce soda peut faire diminuer le pH de la salive sous 5,7. Risque de déminéralisation.</p>'),
+          '<p>Le pH de la boisson (2,5) est bien inférieur à 5,7 : boire ce soda peut faire diminuer le pH de la salive sous 5,7. Risque de déminéralisation.</p>', { indices: { a: 'Compare d\'abord les puissances de 10 : 10<sup>−3</sup> est mille fois plus grand que 10<sup>−6</sup>.', b: 'Le pH est bien inférieur à 5,7, mais c\'est justement là que l\'émail est attaqué : plus le pH est bas, plus la solution est acide.' } }),
       ] },
 
     { id: 'E16', groupe: 'cours', titre: 'Exercice 16 : l\'acide sulfurique', desc: 'pH d\'une solution mère et d\'une solution diluée 5 fois.',
@@ -437,7 +437,7 @@
           { id: 'a', label: 'une éprouvette graduée de 40 mL et un bécher de 200 mL' },
           { id: 'b', label: 'une pipette jaugée de 5,0 mL et une fiole jaugée de 200,0 mL' },
           { id: 'c', label: 'une pipette jaugée de 40,0 mL et un bécher de 200 mL' }], 'ok',
-          '<p>Facteur de dilution F = 5 : volume à prélever = 200,0 / 5 = 40,0 mL, avec une pipette jaugée ; on complète dans une fiole jaugée de 200,0 mL.</p>'),
+          '<p>Facteur de dilution F = 5 : volume à prélever = 200,0 / 5 = 40,0 mL, avec une pipette jaugée ; on complète dans une fiole jaugée de 200,0 mL.</p>', { indices: { a: 'L\'éprouvette et le bécher ne sont pas assez précis pour une dilution : il faut une pipette jaugée et une fiole jaugée.', b: '200,0 / 5,0 = 40 : tu diluerais 40 fois. Pour diluer 5 fois, prélève 200,0 / 5 = 40,0 mL.', c: 'Le volume final se mesure avec précision : il faut une fiole jaugée, pas un bécher.' } }),
         { type: 'sci', q: `3. Déterminer la concentration en ions oxonium de la solution diluée.`, label: `${H3O}' =`, unite: UNITE, valeur: .032,
           indice: 'Diluer 5 fois divise la concentration par 5.',
           correction: calc(`${H3O}' = ${H3O} / 5 = 0,16 / 5 = <span class="c">3,2 × 10<sup>${M}2</sup> ${UNITE}</span>`) },
@@ -451,15 +451,15 @@
         choix('2. Justifier le caractère acide de HI.', [
           { id: 'ok', label: 'HI peut céder un ion H<sup>+</sup> : c\'est un acide de Brønsted.' },
           { id: 'a', label: 'HI peut capter un ion H<sup>+</sup>.' },
-          { id: 'b', label: 'HI contient de l\'iode.' }], 'ok', '<p>Un acide est une espèce capable de céder un ion H<sup>+</sup> : HI → I<sup>−</sup> + H<sup>+</sup>.</p>'),
+          { id: 'b', label: 'HI contient de l\'iode.' }], 'ok', '<p>Un acide est une espèce capable de céder un ion H<sup>+</sup> : HI → I<sup>−</sup> + H<sup>+</sup>.</p>', { indices: { a: 'Une espèce qui capte H<sup>+</sup> est une base.', b: 'La présence d\'iode ne rend pas une espèce acide : I<sub>2</sub> n\'est pas un acide. Un acide cède un ion H<sup>+</sup>.' } }),
         choix('3. Identifier sa base conjuguée.', [
           { id: 'ok', label: 'I<sup>−</sup>' }, { id: 'a', label: 'H<sub>2</sub>I<sup>+</sup>' }, { id: 'b', label: 'I<sub>2</sub>' }, { id: 'c', label: 'H<sub>3</sub>O<sup>+</sup>' }], 'ok',
-          '<p>Couple HI / I<sup>−</sup> : HI = I<sup>−</sup> + H<sup>+</sup>.</p>', { colonne: false }),
+          '<p>Couple HI / I<sup>−</sup> : HI = I<sup>−</sup> + H<sup>+</sup>.</p>', { indices: { a: 'H<sub>2</sub>I<sup>+</sup> a un H<sup>+</sup> de plus que HI : ce serait son acide conjugué.', b: 'I<sub>2</sub> n\'a pas un H<sup>+</sup> de moins que HI. Retire H<sup>+</sup> à HI : l\'atome H s\'en va, et une charge − reste.', c: 'H<sub>3</sub>O<sup>+</sup> appartient au couple de l\'eau. La base conjuguée de HI s\'obtient en lui retirant H<sup>+</sup>.' }, colonne: false }),
         choix('4. Écrire l\'équation de la réaction entre l\'acide iodhydrique et l\'eau.', [
           { id: 'ok', label: 'HI + H<sub>2</sub>O → I<sup>−</sup> + H<sub>3</sub>O<sup>+</sup>' },
           { id: 'a', label: 'HI + H<sub>3</sub>O<sup>+</sup> → H<sub>2</sub>I<sup>+</sup> + H<sub>2</sub>O' },
           { id: 'b', label: 'HI + H<sub>2</sub>O → HIO + H<sub>2</sub>' }], 'ok',
-          '<p>HI cède un ion H<sup>+</sup> à l\'eau (couple H<sub>3</sub>O<sup>+</sup> / H<sub>2</sub>O) : HI + H<sub>2</sub>O → I<sup>−</sup> + H<sub>3</sub>O<sup>+</sup>.</p>'),
+          '<p>HI cède un ion H<sup>+</sup> à l\'eau (couple H<sub>3</sub>O<sup>+</sup> / H<sub>2</sub>O) : HI + H<sub>2</sub>O → I<sup>−</sup> + H<sub>3</sub>O<sup>+</sup>.</p>', { indices: { a: 'Ici HI capte H<sup>+</sup> : ce serait une base. Et la question porte sur la réaction avec l\'eau, pas avec H<sub>3</sub>O<sup>+</sup>.', b: 'Une réaction acide-base est un échange de H<sup>+</sup> : HI le cède, H<sub>2</sub>O le capte.' } }),
         { type: 'sci', q: '5. Quantité de matière de HI dissous :', label: 'n(HI) =', unite: 'mol', valeur: .02 / 24,
           diag: v => (window.TAB.proche(v, 20 / 24, .03) ? 'Convertis le volume en litres : 20 mL = 20 × 10<sup>−3</sup> L.' : null),
           indice: 'n = V / V<sub>m</sub>, avec V en litres.',
@@ -499,7 +499,7 @@
       contexte: '<p class="er-contexte">La solution A a un pH de 3,0 ; la solution B a un pH de 5,0.</p>',
       parties: [
         choix('a. Quelle solution est la plus acide (la plus concentrée en ions oxonium) ?', [{ id: 'ok', label: 'A' }, { id: 'b', label: 'B' }], 'ok',
-          '<p>Plus le pH est petit, plus la concentration en ions oxonium est grande : A.</p>', { colonne: false, melanger: false }),
+          '<p>Plus le pH est petit, plus la concentration en ions oxonium est grande : A.</p>', { indices: { b: 'La plus acide est celle de pH le plus bas.' }, colonne: false, melanger: false }),
         nombre(`b. Combien de fois ${H3O} est-elle plus grande dans A que dans B ?`, '[H<sub>3</sub>O<sup>+</sup>]<sub>A</sub> / [H<sub>3</sub>O<sup>+</sup>]<sub>B</sub> =', 100,
           calc(`log([H<sub>3</sub>O<sup>+</sup>]<sub>A</sub> / [H<sub>3</sub>O<sup>+</sup>]<sub>B</sub>) = log([H<sub>3</sub>O<sup>+</sup>]<sub>A</sub> / c°) − log([H<sub>3</sub>O<sup>+</sup>]<sub>B</sub> / c°) = ${M}3 − (${M}5) = 2`) +
           calc('donc [H<sub>3</sub>O<sup>+</sup>]<sub>A</sub> / [H<sub>3</sub>O<sup>+</sup>]<sub>B</sub> = 10<sup>2</sup> = <span class="c">100</span>'),
