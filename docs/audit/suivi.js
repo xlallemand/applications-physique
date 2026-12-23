@@ -98,10 +98,10 @@ window.SUIVI = {
    "dossier": "force-acides-bases",
    "titre": "Force des acides et des bases",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "FA",
-   "note": "Premier tour : 9 validées, 0 à modifier, 0 refusées",
-   "depart": "3a014a6"
+   "depart": "3a014a6",
+   "note": "9 modifications"
   },
   {
    "dossier": "ondes-doppler",

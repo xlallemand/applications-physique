@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "force-acides-bases",
  "titre": "Audit : force des acides et des bases",
  "date": "22/12/2026, branche TSpe",
- "resume": "<p>Chimie juste et cours très complet : méthode du second degré étape par étape, diagrammes, tampons, acides α-aminés. Le défaut le plus gênant : dans environ une série 1 ou 2 sur quatre, la valeur que l'application affiche comme bonne réponse est refusée quand on la tape. Dans les exercices, la bonne réponse des questions à ordre fixe est toujours la première.</p><p><b>9 propositions</b> (FA-01 à FA-09). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>9 modifications réalisées</b>. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : 21 pages sans erreur, typographie, 18 exercices joués et repris à 390 px, 7 950 réponses testées. Non testé : vrai téléphone. Des tableaux d'avancement défilent encore à 390 px (cours 1b et 4b), sans être dans tes choix.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture du texte affiché par les 10 cours, les 4 séries, les 18 exercices et les 4 fiches, réponses et corrections comprises.",
   "21 pages ouvertes à 1280 px et 390 px : aucune erreur JavaScript, aucun débordement de la page.",
@@ -26,7 +26,8 @@ window.AUDIT = {
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Une réponse bien arrondie est toujours acceptée. La correction est dans le moteur partagé avec « Transformations acide-base » : elle a été faite et poussée avec cette application, il n'y a pas de commit propre ici."
   },
   {
    "id": "FA-02",
@@ -38,11 +39,12 @@ window.AUDIT = {
    "prop": "Mélanger ces choix à chaque ouverture ; garder un ordre fixe seulement pour les listes ordonnées (acide / base, pH croissant), sans que la bonne réponse soit toujours en tête.",
    "ou": "modules/exercices.js (melanger: false), cours",
    "page": "modules/module_5.html",
-   "commit": "",
+   "commit": "7ddca2c 923d5b0",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Les choix sont mélangés dans les exercices et les cours. L'ordre est gardé seulement pour les listes ordonnées (diagrammes, valeurs croissantes)."
   },
   {
    "id": "FA-03",
@@ -54,11 +56,12 @@ window.AUDIT = {
    "prop": "Ajouter une phrase d'explication à chacun, comme dans les cours et les séries. Exemple : « Un acide ferait encore baisser le pH ; il faut passer de 3,2 à 4,8. »",
    "ou": "modules/exercices.js",
    "page": "modules/module_5.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "e6f37ad 50938bd",
+   "avant": "captures/03.jpg",
+   "apres": "captures/03-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Chaque mauvais choix des exercices affiche une explication courte (33 ajoutées)."
   },
   {
    "id": "FA-04",
@@ -70,11 +73,12 @@ window.AUDIT = {
    "prop": "Garder les questions déjà faites dans le navigateur et proposer « Reprendre à la question n ».",
    "ou": "modules/module_5.html",
    "page": "modules/module_5.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "3d98fc3",
+   "avant": "captures/04.jpg",
+   "apres": "captures/04-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Un exercice commencé propose « Reprendre à la question … » ; les questions déjà faites sont repliées avec leur correction."
   },
   {
    "id": "FA-05",
@@ -86,11 +90,12 @@ window.AUDIT = {
    "prop": "Un calcul par ligne, avec les divisions en fractions ; indicateurs en bandes colorées « jaune | 6,0 – 7,6 | bleu » ; tableau du taux d'avancement en deux cartes.",
    "ou": "cours 1b, 3d, 4a, 4b",
    "page": "modules/module_3d_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "d93a4fa",
+   "avant": "captures/05.jpg",
+   "apres": "captures/05-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Cours 1b, 3d, 4a, 4b : un calcul par ligne, divisions en fractions ; indicateurs en bandes colorées ; taux d'avancement en deux cartes."
   },
   {
    "id": "FA-06",
@@ -102,11 +107,12 @@ window.AUDIT = {
    "prop": "Agrandir les textes à 12 px sur téléphone et resserrer les marges du graphique.",
    "ou": "modules/fab.js (distrib), cours 3c, série 3, exercices 14 et 15",
    "page": "modules/module_3c_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "ef00f4b",
+   "avant": "captures/06.jpg",
+   "apres": "captures/06-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Sur téléphone, le diagramme est dessiné à la largeur de l'écran : graduations de 14 px au lieu de 6, marges resserrées ; un nombre sur deux si l'axe est trop serré, quadrillage complet."
   },
   {
    "id": "FA-07",
@@ -118,11 +124,12 @@ window.AUDIT = {
    "prop": "Écarter un énoncé déjà tiré dans la série.",
    "ou": "modules/module_1_questions.html",
    "page": "modules/module_1_questions.html",
-   "commit": "",
+   "commit": "ffaeaea",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "La dernière question ne reprend jamais l'énoncé de la première : 0 doublon sur 200 séries."
   },
   {
    "id": "FA-08",
@@ -134,11 +141,12 @@ window.AUDIT = {
    "prop": "« pK<sub>a3</sub> ≈ 12,3 (lecture graphique) », « Déduis-en le pourcentage », et 7,4 partout.",
    "ou": "modules/exercices.js, module_3_questions.html",
    "page": "modules/module_5.html",
-   "commit": "",
+   "commit": "67b5f80",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Mentions de la correction manuscrite retirées, « Déduis-en le pourcentage », pK<sub>a</sub> de HClO à 7,4 partout."
   },
   {
    "id": "FA-09",
@@ -150,11 +158,13 @@ window.AUDIT = {
    "prop": "Lancer la correction automatique, puis revérifier les pages affichées.",
    "ou": "module_4a_cours.html, module_4b_cours.html, simulateur.js",
    "page": "modules/module_4b_cours.html",
-   "commit": "",
+   "commit": "c90a158",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Espaces insécables corrigées dans toute l'application, 0 manquante à l'affichage."
   }
- ]
+ ],
+ "phase": "resultat"
 };
