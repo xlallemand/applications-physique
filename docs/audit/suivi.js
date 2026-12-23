@@ -332,10 +332,10 @@ window.SUIVI = {
    "dossier": "gaz-parfait",
    "titre": "Gaz parfait : PV = nRT",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "GP",
-   "note": "Premier tour : 4 validées, 0 à modifier, 0 refusées",
-   "depart": "3a014a6"
+   "depart": "3a014a6",
+   "note": "4 propositions appliquées"
   },
   {
    "dossier": "oxydoreduction-spe",

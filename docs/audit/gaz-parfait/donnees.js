@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "gaz-parfait",
  "titre": "Audit : gaz parfait",
  "date": "22/12/2026, branche TSpe",
- "resume": "<p>Très bonne application : simulateur complet, diagnostics précis (kelvins, litres, bars), limites du modèle montrées. Une grandeur est mal nommée.</p><p><b>4 propositions</b> (GP-01 à GP-04). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>4 modifications réalisées</b>. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : page ouverte à 360, 390 et 1280 px, sans erreur ; figure regardée avec les quatre gaz, le piston en haut et en bas ; graphiques P = f(T) et P = f(1/V) ; typographie. Les défis et les questions n'ont pas été refaits (code inchangé). Non testé : téléphone réel.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture de tous les textes, questions et messages d'erreur du code.",
   "Calculs vérifiés : masse volumique de l'air à 20 °C et 100 °C, volume molaire, vitesse affichée.",
@@ -22,11 +22,12 @@ window.AUDIT = {
    "prop": "Garder le nom simple et changer la formule : vitesse moyenne ≈ 463 m·s<sup>−1</sup>. L'autre solution est de garder 502 et d'écrire « vitesse quadratique moyenne ».",
    "ou": "simulateur.js (ligne sous PV = nRT)",
    "page": "index.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "8a02df0",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Vitesse moyenne calculée par √(8RT / (πM)) : 463 m·s<sup>−1</sup> pour l'air à 20 °C. Elle ne s'affiche que sur ordinateur."
   },
   {
    "id": "GP-02",
@@ -38,11 +39,12 @@ window.AUDIT = {
    "prop": "Sur téléphone, dans l'onglet Graphique, réduire l'enceinte (masquer pompe et ligne ρ) et mettre le choix du graphique dans une liste déroulante.",
    "ou": "simulateur.js, gp.css",
    "page": "index.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "a73c519",
+   "avant": "captures/02.jpg",
+   "apres": "captures/02-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Dans l'onglet Graphique, sur téléphone : enceinte réduite, pompe et ligne ρ masquées, liste déroulante pour choisir le graphique. À 390 × 800, la courbe entière est visible pendant qu'on chauffe. Sur un écran de 640 px de haut, le bas de la courbe dépasse encore."
   },
   {
    "id": "GP-03",
@@ -54,11 +56,12 @@ window.AUDIT = {
    "prop": "Décaler le thermomètre à droite, écrire le nom du gaz hors de l'enceinte, placer les nombres du manomètre à l'extérieur des graduations.",
    "ou": "simulateur.js",
    "page": "index.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "6230814",
+   "avant": "captures/03.jpg",
+   "apres": "captures/03-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Nombres du manomètre à l'extérieur des graduations, aiguille plus courte ; graduations du thermomètre décalées à droite ; nom du gaz écrit en haut à gauche, hors de l'enceinte (« CO₂ » et « N₂ » en formule). Sur les petits écrans, la pression ne recouvre plus la température."
   },
   {
    "id": "GP-04",
@@ -70,11 +73,13 @@ window.AUDIT = {
    "prop": "Corriger avec l'outil du dépôt puis relancer le contrôle des pages affichées.",
    "ou": "simulateur.js",
    "page": "index.html",
-   "commit": "",
+   "commit": "6e9d9ad",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "336 espaces corrigées dans les fichiers ; contrôle de la page affichée : 0 manque."
   }
- ]
+ ],
+ "phase": "resultat"
 };
