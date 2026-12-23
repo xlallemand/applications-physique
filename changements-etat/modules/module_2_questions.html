@@ -47,12 +47,12 @@ function qFusEb() {
   const K = hasard([false, true]);
   return { theme: 'Températures de changement d\'état', enonce: `<p>On chauffe de la glace sous la pression atmosphérique (1 bar).</p>${figDiag({ fleche: { P: 1, T1: -20, T2: 130 } })}`,
     // en kelvins : 273 et 373 K (273,15 et 373,15 K acceptés)
-    parties: [fq.nombre(`a) À quelle température la glace fond-elle${K ? ', en kelvins' : ''} ?`, 'T<sub>fus</sub> =', K ? 273 : 0, K ? 'K' : '°C', { tol: K ? .2 : .5, dec: 0,
-        diag: v => (K && Math.abs(v) < .5 ? 'En kelvins : T (K) = θ (°C) + 273.' : K && Math.abs(v - 373) < .5 ? 'Ça, c\'est l\'ébullition. La flèche croise d\'abord la courbe de fusion.' : !K && Math.abs(v - 100) < .5 ? 'Ça, c\'est l\'ébullition : la flèche croise d\'abord la courbe de fusion.' : 'Premier croisement de la flèche : la courbe de fusion.'),
-        solution: `<p>La flèche croise la courbe de fusion à <b>0 °C${K ? ', soit 0 + 273 = 273 K' : ''}</b>.</p>` }),
-      fq.nombre(`b) À quelle température l'eau bout-elle${K ? ', en kelvins' : ''} ?`, 'T<sub>éb</sub> =', K ? 373 : 100, K ? 'K' : '°C', { tol: K ? .2 : .5, dec: 0, signe: false,
-        diag: v => (K && Math.abs(v - 100) < .5 ? 'En kelvins : T (K) = θ (°C) + 273.' : 'Deuxième croisement : la courbe de vaporisation, à la pression atmosphérique.'),
-        solution: `<p>La flèche croise la courbe de vaporisation à <b>100 °C${K ? ', soit 100 + 273 = 373 K' : ''}</b>.</p>` })] };
+    parties: [fq.nombre(`a) À quelle température la glace fond-elle${K ? ', en kelvins' : ''} ?`, 'T<sub>fus</sub> =', K ? 273 : 0, K ? 'K' : '°C', { tol: K ? .2 : .5, dec: 0,
+        diag: v => (K && Math.abs(v) < .5 ? 'En kelvins : T (K) = θ (°C) + 273.' : K && Math.abs(v - 373) < .5 ? 'Ça, c\'est l\'ébullition. La flèche croise d\'abord la courbe de fusion.' : !K && Math.abs(v - 100) < .5 ? 'Ça, c\'est l\'ébullition : la flèche croise d\'abord la courbe de fusion.' : 'Premier croisement de la flèche : la courbe de fusion.'),
+        solution: `<p>La flèche croise la courbe de fusion à <b>0 °C${K ? ', soit 0 + 273 = 273 K' : ''}</b>.</p>` }),
+      fq.nombre(`b) À quelle température l'eau bout-elle${K ? ', en kelvins' : ''} ?`, 'T<sub>éb</sub> =', K ? 373 : 100, K ? 'K' : '°C', { tol: K ? .2 : .5, dec: 0, signe: false,
+        diag: v => (K && Math.abs(v - 100) < .5 ? 'En kelvins : T (K) = θ (°C) + 273.' : 'Deuxième croisement : la courbe de vaporisation, à la pression atmosphérique.'),
+        solution: `<p>La flèche croise la courbe de vaporisation à <b>100 °C${K ? ', soit 100 + 273 = 373 K' : ''}</b>.</p>` })] };
 }
 
 /* ---------- Groupe 3 : point triple, point critique ---------- */
@@ -65,12 +65,12 @@ function qPoints() {
     () => ({ theme: 'Point critique', enonce: figDiag({}),
       parties: [fq.choix('Que se passe-t-il au-delà du point critique ?', [o('ok', 'on ne distingue plus le liquide du gaz'), o('tri', 'les trois états coexistent'), o('sol', 'l\'eau ne peut plus être liquide')], 'ok',
         { melanger: false, colonne: true, indices: { tri: 'Ça, c\'est le point triple.', sol: 'Le point critique est la fin de la courbe de vaporisation : au-delà, plus de frontière entre liquide et gaz.' },
-          solution: '<p>Le point critique est la fin de la courbe de vaporisation : au-delà, plus de distinction liquide / gaz.</p>' })] }),
+          solution: '<p>Le point critique est la fin de la courbe de vaporisation : au-delà, plus de distinction liquide / gaz.</p>' })] }),
     () => ({ theme: 'Point triple', enonce: '<p>Le point triple de l\'eau est à 611 Pa et 0,01 °C.</p>',
       // 0,01 + 273 ≈ 273 K (273,01 ; 273,15 et 273,16 K acceptés)
-      parties: [fq.nombre('Quelle est sa température en kelvins ?', 'T =', 273.01, 'K', { signe: false, tol: .2, affiche: '273',
-        diag: v => (Math.abs(v - .01) < .02 ? 'C\'est la valeur en °C : pour passer en kelvins, on ajoute 273.' : Math.abs(v + 272.99) < .2 ? 'Des °C aux kelvins, on <b>ajoute</b> 273.' : 'T (K) = θ (°C) + 273.'),
-        solution: '<p class="ph-calc">T = 0,01 + 273 ≈ <span class="c">273 K</span></p>' })] }),
+      parties: [fq.nombre('Quelle est sa température en kelvins ?', 'T =', 273.01, 'K', { signe: false, tol: .2, affiche: '273',
+        diag: v => (Math.abs(v - .01) < .02 ? 'C\'est la valeur en °C : pour passer en kelvins, on ajoute 273.' : Math.abs(v + 272.99) < .2 ? 'Des °C aux kelvins, on <b>ajoute</b> 273.' : 'T (K) = θ (°C) + 273.'),
+        solution: '<p class="ph-calc">T = 0,01 + 273 ≈ <span class="c">273 K</span></p>' })] }),
   ])();
 }
 
@@ -127,30 +127,30 @@ function qLectureEau() {
   if (hasard([true, false])) {
     const P = hasard([.33, .5, .7, 1.5, 3]), T = tVap(COURBES.eau, P);
     return { theme: 'Courbe de vaporisation de l\'eau', enonce: `${figPT('eau', {})}<p>Sous quelle température l'eau bout-elle à ${fmtP(P)} ?</p>`,
-      parties: [fq.nombre('Lis la température d\'ébullition (au degré près).', 'T<sub>éb</sub> =', T, '°C', { signe: false, tol: 3, affiche: fmt(Math.round(T)),
+      parties: [fq.nombre('Lis la température d\'ébullition (au degré près).', 'T<sub>éb</sub> =', T, '°C', { signe: false, tol: 3, affiche: fmt(Math.round(T)),
         diag: v => ((P < 1 && v >= 100) || (P > 1 && v <= 100) ? `À ${fmtP(P)}, la pression est ${P < 1 ? 'plus faible' : 'plus grande'} qu'à 1 bar : l'eau bout ${P < 1 ? 'en dessous' : 'au-dessus'} de 100 °C.` : 'Pars de la pression sur l\'axe vertical, rejoins la courbe, puis descends lire la température.'),
-        solution: `${figPT('eau', { lecture: { P }, valeur: true })}<p>T<sub>éb</sub> ≈ <b>${fmt(Math.round(T))} °C</b>.</p>` })] };
+        solution: `${figPT('eau', { lecture: { P }, valeur: true })}<p>T<sub>éb</sub> ≈ <b>${fmt(Math.round(T))} °C</b>.</p>` })] };
   }
   const T = hasard([80, 120, 130, 140]), P = COURBES.eau.f(T);
   return { theme: 'Courbe de vaporisation de l\'eau', enonce: `${figPT('eau', {})}<p>Quelle pression faut-il pour que l'eau bouille à ${deg(T)} ?</p>`,
-    parties: [fq.nombre('Lis la pression (deux décimales).', 'P =', P, 'bar', { signe: false, tol: .15, affiche: fmt(+P.toFixed(1)),
+    parties: [fq.nombre('Lis la pression (deux décimales).', 'P =', P, 'bar', { signe: false, tol: .15, affiche: fmt(+P.toFixed(1)),
       diag: v => (Math.abs(v - T) < 5 ? 'On lit la pression sur l\'axe vertical.' : 'Pars de la température sur l\'axe horizontal, monte jusqu\'à la courbe, puis lis la pression à gauche.'),
-      solution: `${figPT('eau', { lecture: { T }, valeur: true })}<p>P ≈ <b>${fmt(+P.toFixed(1))} bar</b>.</p>` })] };
+      solution: `${figPT('eau', { lecture: { T }, valeur: true })}<p>P ≈ <b>${fmt(+P.toFixed(1))} bar</b>.</p>` })] };
 }
 function qLectureR22() {
   const r22 = COURBES.r22;
   if (hasard([true, false])) {
     const T = hasard([-20, -10, 0, 10]), P = r22.f(T);
     return { theme: 'Courbe de vaporisation du R22', enonce: `${figPT('r22', {})}<p>La courbe donne la pression relative de vaporisation du fluide R22.</p>`,
-      parties: [fq.nombre(`Lis la pression relative de vaporisation à ${deg(T)} (une décimale).`, 'P =', P, 'bar', { signe: false, tol: .35, dec: 1,
+      parties: [fq.nombre(`Lis la pression relative de vaporisation à ${deg(T)} (une décimale).`, 'P =', P, 'bar', { signe: false, tol: .35, dec: 1,
         diag: () => 'Pars de la température sur l\'axe horizontal, monte jusqu\'à la courbe, puis lis la pression à gauche (un petit carreau : 1 bar).',
-        solution: `${figPT('r22', { lecture: { T }, valeur: true })}<p>À ${deg(T)} : P ≈ <b>${fmt(P, 1)} bar</b>.</p>` })] };
+        solution: `${figPT('r22', { lecture: { T }, valeur: true })}<p>À ${deg(T)} : P ≈ <b>${fmt(P, 1)} bar</b>.</p>` })] };
   }
   const P = hasard([1, 2, 4, 6]), T = tVap(r22, P);
   return { theme: 'Courbe de vaporisation du R22', enonce: `${figPT('r22', {})}<p>La courbe donne la pression relative de vaporisation du fluide R22.</p>`,
-    parties: [fq.nombre(`À quelle température le R22 se vaporise-t-il sous ${fmtP(P)} (pression relative) ?`, 'T =', T, '°C', { tol: 2.5, affiche: fmt(Math.round(T)),
+    parties: [fq.nombre(`À quelle température le R22 se vaporise-t-il sous ${fmtP(P)} (pression relative) ?`, 'T =', T, '°C', { tol: 2.5, affiche: fmt(Math.round(T)),
       diag: v => (T < 0 && v > 0 ? 'La température est négative : la courbe atteint cette pression à gauche de 0 °C.' : 'Pars de la pression sur l\'axe vertical, rejoins la courbe, puis descends lire la température.'),
-      solution: `${figPT('r22', { lecture: { P }, valeur: true })}<p>T ≈ <b>${fmt(Math.round(T))} °C</b>.</p>` })] };
+      solution: `${figPT('r22', { lecture: { P }, valeur: true })}<p>T ≈ <b>${fmt(Math.round(T))} °C</b>.</p>` })] };
 }
 function qPression() {
   return { theme: 'Influence de la pression', enonce: '<p>Sur une courbe de vaporisation P(T), la pression augmente quand la température augmente.</p>',

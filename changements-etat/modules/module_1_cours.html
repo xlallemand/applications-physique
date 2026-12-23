@@ -74,11 +74,11 @@ function etape2(c) {
       ${dessin('transitions')}
       <div class="cle"><p><b class="cle-titre">Chaleur latente.</b> L'énergie qu'il faut pour faire changer d'état 1 kg d'un corps pur est sa <b>chaleur latente L</b> (en J·kg${sup('−1')}).</p>
         <p>Dans un sens, le corps <b>reçoit</b> de l'énergie : L > 0 (fusion, vaporisation, sublimation). Dans l'autre sens, il <b>cède</b> la même énergie : L < 0.</p>
-        <p class="crs-formule">L<sub>solidification</sub> = −L<sub>fusion</sub> &nbsp; L<sub>liquéfaction</sub> = −L<sub>vaporisation</sub> &nbsp; L<sub>condensation</sub> = −L<sub>sublimation</sub></p></div>
-      <div class="crs-attention"><p><b>Condensation</b> est aussi un terme courant pour <b>gaz → liquide</b> (la buée, le condenseur d'une pompe à chaleur) : c'est la liquéfaction. Dans un énoncé, regarde toujours l'<b>état final</b>.</p></div>
+        <p class="crs-formule">L<sub>solidification</sub> = −L<sub>fusion</sub> &nbsp; L<sub>liquéfaction</sub> = −L<sub>vaporisation</sub> &nbsp; L<sub>condensation</sub> = −L<sub>sublimation</sub></p></div>
+      <div class="crs-attention"><p><b>Condensation</b> est aussi un terme courant pour <b>gaz → liquide</b> (la buée, le condenseur d'une pompe à chaleur) : c'est la liquéfaction. Dans un énoncé, regarde toujours l'<b>état final</b>.</p></div>
     </div>
-    ${exemple(`<p>Pour l'eau : L<sub>fusion</sub> = 334 kJ·kg${sup('−1')} (il faut 334 kJ pour faire fondre 1 kg de glace à 0 °C).</p>
-      <p class="crs-calc">L<sub>solidification</sub> = −L<sub>fusion</sub> = <span class="c">−334 kJ·kg${sup('−1')}</span></p>
+    ${exemple(`<p>Pour l'eau : L<sub>fusion</sub> = 334 kJ·kg${sup('−1')} (il faut 334 kJ pour faire fondre 1 kg de glace à 0 °C).</p>
+      <p class="crs-calc">L<sub>solidification</sub> = −L<sub>fusion</sub> = <span class="c">−334 kJ·kg${sup('−1')}</span></p>
       <p>Quand 1 kg d'eau gèle, il cède 334 kJ.</p>`)}`);
   const noms = [o('fus', 'fusion'), o('sol', 'solidification'), o('vap', 'vaporisation'), o('liq', 'liquéfaction'), o('sub', 'sublimation'), o('con', 'condensation')];
   const ligne = (id, label, bonne, ind) => ({ id, label, bonne, indice: ind });
@@ -88,10 +88,10 @@ function etape2(c) {
         ligne('c', 'gaz → liquide', 'liq', 'Gaz → liquide : la buée sur un miroir.'), ligne('d', 'liquide → solide', 'sol', 'Liquide → solide : l\'eau gèle.'),
         ligne('e', 'solide → gaz', 'sub', 'Solide → gaz directement : sublimation.'), ligne('f', 'gaz → solide', 'con', 'Gaz → solide directement : condensation (le givre).')],
       solution: '<p>Fusion (S → L), solidification (L → S), vaporisation (L → G), liquéfaction (G → L), sublimation (S → G), condensation (G → S).</p>' })] },
-    { titre: 'Le signe de L', enonce: `<p>Pour l'eau, L<sub>vaporisation</sub> = 2 257 kJ·kg${sup('−1')}.</p>`,
+    { titre: 'Le signe de L', enonce: `<p>Pour l'eau, L<sub>vaporisation</sub> = 2 257 kJ·kg${sup('−1')}.</p>`,
       parties: [{ type: 'choix', q: 'Que vaut L<sub>liquéfaction</sub> ?', options: [o('m', `−2 257 kJ·kg${sup('−1')}`), o('p', `2 257 kJ·kg${sup('−1')}`), o('z', '0')], bonne: 'm', melanger: false,
         indices: { p: 'La liquéfaction est la transformation inverse de la vaporisation : le corps cède l\'énergie qu\'il avait reçue.', z: 'La vapeur cède de l\'énergie en se liquéfiant : L n\'est pas nulle.' },
-        solution: `<p>L<sub>liquéfaction</sub> = −L<sub>vaporisation</sub> = −2 257 kJ·kg${sup('−1')} : la vapeur <b>cède</b> de l'énergie en se liquéfiant.</p>` },
+        solution: `<p>L<sub>liquéfaction</sub> = −L<sub>vaporisation</sub> = −2 257 kJ·kg${sup('−1')} : la vapeur <b>cède</b> de l'énergie en se liquéfiant.</p>` },
       { type: 'choix', q: 'Lors d\'une fusion, le corps…', options: [o('r', 'reçoit de l\'énergie (L > 0)'), o('c', 'cède de l\'énergie (L < 0)')], bonne: 'r', melanger: false,
         indices: { c: 'Pour faire fondre de la glace, il faut la chauffer : elle reçoit de l\'énergie.' },
         solution: '<p>Pour fondre, un solide <b>reçoit</b> de l\'énergie : L<sub>fusion</sub> > 0.</p>' }] },
@@ -130,7 +130,7 @@ function aRetenir(c) {
   const carte = c.carte('À retenir');
   c.ajouter(carte, `<div class="cle"><p>Solide : molécules serrées et rangées ; liquide : serrées, en désordre ; gaz : très éloignées.</p></div>
     <div class="cle"><p>Fusion (S → L), solidification (L → S), vaporisation (L → G), liquéfaction (G → L), sublimation (S → G), condensation (G → S).</p>
-      <p>Chaleur latente L en J·kg${sup('−1')} : L > 0 quand le corps reçoit de l'énergie ; L<sub>solidification</sub> = −L<sub>fusion</sub>, L<sub>liquéfaction</sub> = −L<sub>vaporisation</sub>, L<sub>condensation</sub> = −L<sub>sublimation</sub>.</p></div>
+      <p>Chaleur latente L en J·kg${sup('−1')} : L > 0 quand le corps reçoit de l'énergie ; L<sub>solidification</sub> = −L<sub>fusion</sub>, L<sub>liquéfaction</sub> = −L<sub>vaporisation</sub>, L<sub>condensation</sub> = −L<sub>sublimation</sub>.</p></div>
     <div class="cle"><p>Liaison hydrogène : entre un H (δ${sup('+')}) d'une molécule et le O (2δ${sup('−')}) d'une autre, en pointillés. La glace est moins dense que l'eau liquide.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1_questions.html">Questions sur les états de la matière →</a>
       <a class="btn-secondary" style="text-decoration:none" href="module_2a_cours.html">Module 2 : diagramme d'état</a>

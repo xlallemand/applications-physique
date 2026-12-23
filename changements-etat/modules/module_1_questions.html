@@ -116,7 +116,7 @@ function qProprietes() {
           solution: '<p>Les liaisons hydrogène rangent les molécules de la glace en laissant des espaces : la glace est <b>moins dense</b>, elle flotte.</p>' })] }),
     () => ({ theme: 'Liaison hydrogène', enonce: '<p>Dans la molécule d\'eau H<sub>2</sub>O, l\'atome O attire les électrons des liaisons O–H.</p>',
       parties: [fq.choix('Quelles sont les charges partielles ?', [o('ok', 'δ<sup>+</sup> sur chaque H, 2δ<sup>−</sup> sur O'), o('inv', 'δ<sup>−</sup> sur chaque H, 2δ<sup>+</sup> sur O'), o('rien', 'aucune : la molécule est neutre')], 'ok',
-        { melanger: false, colonne: true, indices: { inv: 'L\'atome O attire les électrons (charges négatives) : c\'est lui qui porte la charge négative.', rien: 'La molécule est neutre au total, mais les charges sont mal réparties : 2δ<sup>−</sup> + 2 × δ<sup>+</sup> = 0.' },
+        { melanger: false, colonne: true, indices: { inv: 'L\'atome O attire les électrons (charges négatives) : c\'est lui qui porte la charge négative.', rien: 'La molécule est neutre au total, mais les charges sont mal réparties : 2δ<sup>−</sup> + 2 × δ<sup>+</sup> = 0.' },
           solution: '<p>O attire les électrons : <b>2δ<sup>−</sup></b> sur O, <b>δ<sup>+</sup></b> sur chaque H (la molécule reste neutre).</p>' })] }),
     () => ({ theme: 'Liaison hydrogène', enonce: '<p>On approche une règle frottée (électrisée) d\'un mince filet d\'eau qui coule d\'un robinet.</p>',
       parties: [fq.choix('Que se passe-t-il ?', [o('ok', 'le filet d\'eau est dévié vers la règle'), o('rien', 'rien : l\'eau n\'est pas chargée'), o('repousse', 'le filet est toujours repoussé par la règle')], 'ok',
@@ -131,10 +131,10 @@ const CHALEURS = [['eau', 'fus', 334], ['eau', 'vap', 2257], ['éthanol', 'vap',
 function qLInverse() {
   const [corps, t, L] = hasard(CHALEURS), inv = INV[t];
   const ok = `−${fmt(L)} kJ·kg${sup('−1')}`;
-  return { theme: 'Signe de la chaleur latente', enonce: `<p>Pour ${ARTICLE[corps]}, L<sub>${NOMS[t]}</sub> = ${fmt(L)} kJ·kg${sup('−1')}.</p>`,
+  return { theme: 'Signe de la chaleur latente', enonce: `<p>Pour ${ARTICLE[corps]}, L<sub>${NOMS[t]}</sub> = ${fmt(L)} kJ·kg${sup('−1')}.</p>`,
     parties: [fq.choix(`Que vaut L<sub>${NOMS[inv]}</sub> ?`, [o('m', ok), o('p', `${fmt(L)} kJ·kg${sup('−1')}`), o('z', '0 kJ·kg' + sup('−1'))], 'm', { melanger: false,
       indices: { p: `La ${NOMS[inv]} est l'inverse de la ${NOMS[t]} : le corps cède l'énergie qu'il avait reçue, L est négative.`, z: 'Le corps cède de l\'énergie en changeant d\'état : L n\'est pas nulle.' },
-      solution: `<p>L<sub>${NOMS[inv]}</sub> = −L<sub>${NOMS[t]}</sub> = <b>${ok}</b>.</p>` })] };
+      solution: `<p>L<sub>${NOMS[inv]}</sub> = −L<sub>${NOMS[t]}</sub> = <b>${ok}</b>.</p>` })] };
 }
 function qLSigne() {
   const t = hasard(Object.keys(NOMS)), r = recoit(t);
