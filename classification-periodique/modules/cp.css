@@ -90,6 +90,13 @@ sub, sup { font-size: .7em; line-height: 0; }
 .cp-val sup { font-size: .72em; }
 .cp-val-seul { font-size: max(9.5px, calc(var(--cp-c) * .19)); color: var(--ink); font-weight: 700; }
 .cp-c-vide { border-radius: 10px; border: 1.5px dashed var(--line-strong); }
+/* petites cases (téléphone) : numéro en haut, symbole en dessous, configuration dans le panneau seulement */
+.cp-serre .cp-c { justify-content: flex-end; padding-bottom: 4px; }
+.cp-serre .cp-z { top: 2px; left: 4px; line-height: 1; }
+.cp-serre .cp-sym { font-size: 17px; line-height: 1; }
+.cp-serre .cp-val { display: none; }
+.cp-serre .cp-tab-gap { border-radius: 4px; }
+.cp-serre .cp-tab-gap span { font-size: 9px; padding: 4px 0; line-height: 1; border-radius: 4px; }
 /* calque : familles, flèches, gaz noble de la ligne précédente */
 .cp-tab-svg { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
 .cp-tab-calque { position: absolute; left: 0; top: 0; width: 0; height: 0; }
@@ -254,6 +261,7 @@ button.cp-fant:focus-visible { outline: 2px solid var(--accent); outline-offset:
   .cp-revois { font-size: .8rem; margin-top: 4px !important; }
   .cp-sit-num, .cp-sit-revois { display: none; }
 }
+@media (max-width: 480px) { .cp-sim-tab { height: 204px; } }          /* cases de 36 px environ : le panneau gagne la hauteur */
 /* plein écran sans l'API du navigateur (iPhone) : le bandeau du sommaire est caché, la page prend sa place */
 @media (max-width: 899px) {
   html.pe-actif .cp-sim { height: calc(100vh - 36px); height: calc(100dvh - 36px); }

@@ -30,7 +30,9 @@
      opts.contenu   'complet' (Z, symbole, couche externe ; défaut), 'symboles' (symbole seul), 'vide'
      opts.surToucher(Z, case)        une case d'élément est touchée
      opts.surFantome(ligne)          le gaz noble écrit à gauche d'une ligne est touché (fantômes en boutons)
-     opts.min, opts.max              taille d'une case (46 à 84 px par défaut) ; le tableau défile dans son
+     opts.min, opts.max              taille d'une case (46 à 84 px par défaut) ; sur téléphone, cases de 34 à 46 px :
+                                     les 8 colonnes tiennent dans 390 px (sous 44 px, la configuration ne s'écrit
+                                     plus dans les cases : elle est dans le panneau) ; le tableau défile dans son
                                      conteneur s'il ne tient pas en largeur
    api :
      cellule(Z)                      bouton de la case
@@ -193,14 +195,17 @@
     /* ----- Taille des cases : tout le tableau dans la place disponible ----- */
     function ajuster() {
       const tel = matchMedia('(max-width: 899px)').matches;
-      const L = tel ? 40 : 48, G = tel ? 22 : 26, gap = tel ? 3 : 4, bas = 26;
+      const petit = defile.clientWidth < 460;             // téléphone : tout est resserré
+      const L = petit ? 34 : tel ? 40 : 48, G = petit ? 11 : tel ? 22 : 26, gap = petit ? 2 : tel ? 3 : 4, bas = 26;
+      const min = petit ? 34 : opts.min;
       grille.style.setProperty('--cp-l', L + 'px');
       grille.style.setProperty('--cp-g', G + 'px');
       grille.style.setProperty('--cp-gap', gap + 'px');
       const W = defile.clientWidth - 8, H = defile.clientHeight - 8;
       let s = Math.floor((W - L - G - 9 * gap) / 8);
       if (H > 40) s = Math.min(s, Math.floor((H - 20 - bas - 4 * gap - 8) / 4));
-      s = Math.max(opts.min, Math.min(opts.max, s));
+      s = Math.max(min, Math.min(opts.max, s));
+      grille.classList.toggle('cp-serre', s < 44);
       grille.style.setProperty('--cp-c', s + 'px');
       redessiner();
     }
