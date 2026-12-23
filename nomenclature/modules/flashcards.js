@@ -102,9 +102,9 @@
               r: '<p><b>Un alcane.</b></p>' },
           ] },
           { id: 'nom-2a-brute', type: 'formule', competence: 'Connaître la formule brute des alcanes CₙH₂ₙ₊₂ (n : nombre de C)', faces: [
-            { q: '<p>La formule brute d\'un alcane ?</p><small>Que représente n ?</small>',
+            { q: '<p>La formule brute d\'un alcane à chaîne ouverte ?</p><small>Que représente n ?</small>',
               r: `${formule('C<sub>n</sub>H<sub>2n+2</sub>')}<p class="rev-unites">n : nombre d'atomes de carbone</p><p>Exemple : pentane, n = 5 : C<sub>5</sub>H<sub>12</sub>.</p>` },
-            { q: '<p>Données : un alcane à n atomes de carbone. Que peux-tu écrire ? Avec quelle formule ?</p>',
+            { q: '<p>Données : un alcane à chaîne ouverte, à n atomes de carbone. Que peux-tu écrire ? Avec quelle formule ?</p>',
               r: `<p><b>Sa formule brute</b>, avec 2n + 2 atomes H :</p>${formule('C<sub>n</sub>H<sub>2n+2</sub>')}` },
           ] },
           { id: 'nom-2a-dix', type: 'savoir', competence: 'Nommer les dix alcanes linéaires, de 1 à 10 C : méthane… décane', faces: [
