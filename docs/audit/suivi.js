@@ -515,7 +515,9 @@ window.SUIVI = {
    "dossier": "avancement-reaction",
    "titre": "Avancement d'une réaction",
    "groupe": "Autres applications",
-   "etape": "a-auditer"
+   "etape": "choix",
+   "prefixe": "AV",
+   "note": "10 propositions"
   },
   {
    "dossier": "calcul-numerique",
