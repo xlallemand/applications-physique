@@ -73,7 +73,7 @@ function ions() {
 /* ---------- soluté à partir d'un ion ---------- */
 function versSolute() {
   const s = avecCoef(), im = ionMult(s), c = hasard([0.010, 0.020, 0.050, 0.10, 0.15]), ci = im.n * c;
-  return { theme: 'Du ion au soluté', enonce: `<p>Une solution ${RC.de(s.nom)} ${f(s.F)} contient des ions ${f(im.x)} à [${f(im.x)}] = ${fmt(+ci.toPrecision(3))} mol/L.</p>`,
+  return { theme: 'De l\'ion au soluté', enonce: `<p>Une solution ${RC.de(s.nom)} ${f(s.F)} contient des ions ${f(im.x)} à [${f(im.x)}] = ${fmt(+ci.toPrecision(3))} mol/L.</p>`,
     parties: [{ type: 'nombre', q: 'Concentration en soluté apporté :', label: `c<sub>${f(s.F)}</sub> =`, valeur: c, unite: 'mol/L', rel: .01,
       diag: v => diag(v, [[ci * im.n, `[${f(im.x)}] = ${im.n} × c, donc c = [${f(im.x)}] / ${im.n}.`], [ci, `Il y a ${im.n} fois plus d'ions ${f(im.x)} que de ${f(s.F)} dissous.`]]),
       solution: demo([eq(s), `[${f(im.x)}] = ${im.n} × c`, `⟺ c = ${fr(`[${f(im.x)}]`, im.n)} = <span class="c">${fmt(c)} mol/L</span>`]) }] };

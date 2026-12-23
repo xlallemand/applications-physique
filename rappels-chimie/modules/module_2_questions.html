@@ -160,13 +160,14 @@ function concentration() {
 
 /* ---------- 8. Masse volumique et densité ---------- */
 function densite() {
-  const L = hasard([['cyclohexane', 0.78], ['éthanol', 0.79], ['acétone', 0.79], ['huile', 0.92], ['eau salée', 1.03], ['glycérol', 1.26], ['dichlorométhane', 1.33]]);
+  // nom et densité ; duL : « du cyclohexane », « de l'éthanol »
+  const L = hasard([['cyclohexane', 0.78], ['éthanol', 0.79], ['acétone', 0.79], ['huile', 0.92], ['eau salée', 1.03], ['glycérol', 1.26], ['dichlorométhane', 1.33]]), duL = RC.du(L[0]);
   const d = L[1], VmL = hasard([20, 25, 50, 100]), m = d * VmL, cas = hasard(['rho', 'm']);
-  if (cas === 'rho') return { theme: 'Densité et masse volumique', enonce: `<p>La densité du ${L[0]} est d = ${fmt(d)}. ρ<sub>eau</sub> = 1 g/mL = 1 000 g/L.</p>`,
-    parties: [{ type: 'nombre', q: `Quelle est la masse volumique du ${L[0]}, en g/L ?`, label: `ρ<sub>${L[0]}</sub> =`, valeur: d * 1000, unite: 'g/L', rel: .005,
+  if (cas === 'rho') return { theme: 'Densité et masse volumique', enonce: `<p>La densité ${duL} est d = ${fmt(d)}. ρ<sub>eau</sub> = 1 g/mL = 1 000 g/L.</p>`,
+    parties: [{ type: 'nombre', q: `Quelle est la masse volumique ${duL}, en g/L ?`, label: `ρ<sub>${L[0]}</sub> =`, valeur: d * 1000, unite: 'g/L', rel: .005,
       diag: v => diag(v, [[d, `${fmt(d)} est la masse volumique en g/mL (ou g/cm³) : en g/L, 1 mL = 10<sup>−3</sup> L, donc ρ = ${fmt(d * 1000)} g/L.`], [1000 / d, 'd = ρ / ρ<sub>eau</sub> ⟺ ρ = d × ρ<sub>eau</sub>.']]),
       solution: demo([`d<sub>${L[0]}</sub> = ${fr(E(`ρ<sub>${L[0]}</sub>`), 'ρ<sub>eau</sub>')}`, `⟺ ${E(`ρ<sub>${L[0]}</sub>`)} = d × ρ<sub>eau</sub>`, `= ${fmt(d)} × 1 000`, `= <span class="c">${fmt(d * 1000)} g/L</span> (= ${fmt(d)} g/mL)`]) }] };
-  return { theme: 'Masse volumique', enonce: `<p>La densité du ${L[0]} est d = ${fmt(d)}. On en prélève ${VmL} mL.</p>`,
+  return { theme: 'Masse volumique', enonce: `<p>La densité ${duL} est d = ${fmt(d)}. On en prélève ${VmL} mL.</p>`,
     parties: [{ type: 'nombre', q: 'Quelle masse a-t-on prélevée ?', label: `m<sub>${L[0]}</sub> =`, valeur: m, unite: `g ${CALC}`, rel: .015,
       diag: v => diag(v, [[VmL / d, 'ρ = m / V ⟺ m = ρ × V.'], [d * VmL / 1000, `ρ = ${fmt(d)} g/mL et V = ${VmL} mL : pas de conversion, m = ${fmt(d)} × ${VmL}.`], [d * VmL * 1000, `ρ = ${fmt(d)} g/mL et V en mL.`]]),
       solution: demo([`> d = ${fmt(d)}, donc ρ<sub>${L[0]}</sub> = ${fmt(d)} g/mL`, `ρ<sub>${L[0]}</sub> = ${fr(E(`m<sub>${L[0]}</sub>`), `V<sub>${L[0]}</sub>`)}`, `⟺ ${E(`m<sub>${L[0]}</sub>`)} = ρ<sub>${L[0]}</sub> × V<sub>${L[0]}</sub>`, `= ${fmt(d)} × ${VmL}`, `= <span class="c">${cs(m, 3)} g</span>`, d < 1 || VmL < 100 ? RC.deuxCS(m, 'g') : null]) }] };
@@ -174,7 +175,8 @@ function densite() {
 
 /* ---------- 9. Masse à peser pour préparer une solution ---------- */
 function peser() {
-  const e = espece(), VmL = hasard([100, 250, 500]), c = hasard([0.020, 0.050, 0.10, 0.20]), m = c * VmL / 1000 * e.M;
+  // un solide : l'éthanol est un liquide, on ne le pèse pas ici
+  const e = hasard(ESP.filter(x => x.F !== 'C2H6O')), VmL = hasard([100, 250, 500]), c = hasard([0.020, 0.050, 0.10, 0.20]), m = c * VmL / 1000 * e.M;
   return { theme: 'Masse à peser', enonce: `<p>On veut préparer ${VmL},0 mL d'une solution ${RC.de(e.nom)} ${e.h} à c = ${cs(c, 2)} mol/L. ${Mtxt(e)}.</p>`,
     parties: [{ type: 'nombre', q: 'Quelle masse de solide faut-il peser ?', label: `${i('m', e.h)} =`, valeur: m, unite: `g ${CALC}`, rel: .015,
       diag: v => diag(v, [[c * VmL * e.M, `Le volume doit être en L : ${VmL} mL = ${fmt(VmL / 1000)} L.`], [c * VmL / 1000 / e.M, 'n = c × V, puis m = n × M (on multiplie par M).'], [c * VmL / 1000, 'c × V donne la quantité de matière n (en mol) : il reste à calculer m = n × M.']]),
