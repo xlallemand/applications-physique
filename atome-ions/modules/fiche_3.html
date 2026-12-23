@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : fiche récapitulative — Atome et ions</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/atome.css">
+<link rel="stylesheet" href="at.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/atome.js"></script>
+<script src="at.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<!-- Fiche récapitulative : formation d'un ion, ions à connaître, composés ioniques -->
+<div class="er-page som-fiche">
+  <div class="er-card">
+    <span class="er-badge">MODULE 3 · FICHE RÉCAPITULATIVE</span>
+    <h2 class="er-titre">Les ions : à retenir</h2>
+  </div>
+
+  <section class="er-card">
+    <h3 class="cours-titre">Atome, cation, anion</h3>
+    <div class="cle"><p>Un <b>ion</b> est un atome qui a <b>perdu</b> ou <b>gagné</b> des électrons. Le noyau ne change pas : c'est toujours le même élément.</p>
+      <p>Électrons <b>perdus</b> → charge <b>+</b> : c'est un <b>cation</b>.</p>
+      <p>Électrons <b>gagnés</b> → charge <b>−</b> : c'est un <b>anion</b>.</p></div>
+    <p class="cours-exemple-t">Exemple</p>
+    <p>Mg<sup>2+</sup> (Z = 12) a perdu 2 électrons :</p>
+    <p>12 − 2 = 10 électrons</p>
+  </section>
+
+  <section class="er-card">
+    <h3 class="cours-titre">Quel ion se forme ?</h3>
+    <div class="cle"><p>L'atome perd ou gagne des électrons pour avoir la configuration du <b>gaz noble le plus proche</b> : l'ion est alors <b>stable</b>.</p>
+      <p>Règle du <b>duet</b> : 2 électrons sur la couche externe, comme He.</p>
+      <p>Règle de l'<b>octet</b> : 8 électrons sur la couche externe, comme Ne et Ar.</p></div>
+    <p class="cours-exemple-t">Exemples</p>
+    <p>Sodium, <span data-config="11"></span> : il perd 1 électron et forme Na<sup>+</sup>, <span data-config="10"></span>, comme Ne.</p>
+    <p>Chlore, <span data-config="17"></span> : il gagne 1 électron et forme Cl<sup>−</sup>, <span data-config="18"></span>, comme Ar.</p>
+  </section>
+
+  <section class="er-card">
+    <h3 class="cours-titre">Les ions à connaître</h3>
+    <div class="cours-tableau-defile"><table class="at-fiche-tab"><tbody>
+      <tr><td>H<sup>+</sup></td><td>ion hydrogène</td><td>Cl<sup>−</sup></td><td>ion chlorure</td></tr>
+      <tr><td>Na<sup>+</sup></td><td>ion sodium</td><td>F<sup>−</sup></td><td>ion fluorure</td></tr>
+      <tr><td>K<sup>+</sup></td><td>ion potassium</td><td>Ca<sup>2+</sup></td><td>ion calcium</td></tr>
+      <tr><td>Mg<sup>2+</sup></td><td>ion magnésium</td><td></td><td></td></tr>
+    </tbody></table></div>
+    <p>Le nom d'un anion formé à partir d'un seul atome se termine souvent en « ure ».</p>
+  </section>
+
+  <section class="er-card">
+    <h3 class="cours-titre">Formule d'un composé ionique</h3>
+    <div class="cle"><p>Un composé ionique est <b>neutre</b> : les charges + et − se compensent. On choisit les plus petits nombres d'ions qui conviennent.</p>
+      <p>Dans la formule, le cation est écrit en premier et les charges ne s'écrivent pas. Dans le nom, c'est l'inverse : l'anion, puis le cation.</p></div>
+    <p class="cours-exemple-t">Exemple</p>
+    <p>Chlorure de calcium, avec les ions Ca<sup>2+</sup> et Cl<sup>−</sup> :</p>
+    <p>il faut 2 ions Cl<sup>−</sup> pour 1 ion Ca<sup>2+</sup></p>
+    <p>formule : <b>CaCl<sub>2</sub></b></p>
+  </section>
+
+  <div class="er-actions som-fiche-liens">
+    <a class="btn-secondary" href="module_3_simulation.html">Revoir le simulateur</a>
+    <a class="btn-primary" href="module_4_questions.html">Série : ions et composés ioniques</a>
+  </div>
+</div>
+<script>
+// écritures ᴬ_Z X et configurations (outil ATOME) : <span data-nota="A,Z,X,q">, <span data-config="Z">
+document.querySelectorAll('[data-nota]').forEach(e => { const [A, Z, s, q] = e.dataset.nota.split(','); e.innerHTML = ATOME.notation(A, Z, s, +q || 0); });
+document.querySelectorAll('[data-config]').forEach(e => { e.innerHTML = ATOME.configHTML(+e.dataset.config, { entourer: true }); });
+SOM.menu('fiche_3');
+</script>
+</body>
+</html>

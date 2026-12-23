@@ -331,3 +331,12 @@ sub, sup { font-size: .7em; line-height: 0; }
   html.projection .atm-case-nb { font-size: 22px; }
   html.projection .atm-k-couche { font-size: 20px; }
 }
+
+/* fiches récapitulatives */
+.som-fiche .er-card p + p { margin-top: 4px; }
+.som-fiche .cle + .cle { margin-top: 10px; }
+.at-fiche-nota { font-size: 2.2rem; text-align: center; }
+.at-fiche-ordre { text-align: center; font-weight: 800; font-size: 1.15rem; color: var(--accent-ink); }
+.at-fiche-tab { border-collapse: collapse; margin: 4px 0 8px; }
+.at-fiche-tab td { padding: 6px 14px 6px 0; }
+.at-fiche-tab td:nth-child(odd) { font-weight: 800; color: var(--accent-ink); font-size: 1.1em; }
