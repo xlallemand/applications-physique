@@ -66,12 +66,12 @@ const G2 = [
   function etiquette() {
     const [U, Q] = hasard(PILES);
     return { theme: 'Lire une étiquette', enonce: batterie({ lignes: [`${fmt(U)} V · ${fmt(Q)} mAh`], aria: `Pile marquée ${fmt(U)} V et ${fmt(Q)} mAh` }),
-      parties: [fq.nombre('a. Quelle est sa tension à vide ?', 'U =', U, 'V', { signe: false, diag: v => proche(v, Q) ? 'C\'est la capacité (en mAh). La tension est en volts.' : 'Lis la valeur en volts.', solution: `<p>U = ${fmt(U)} V.</p>` }),
-        fq.nombre('b. Quelle est sa capacité, en Ah ?', 'Q =', Q / 1000, 'Ah', { signe: false, diag: v => proche(v, Q) ? 'C\'est en mAh : divise par 1 000 pour l\'avoir en Ah.' : '1 Ah = 1 000 mAh.', solution: calc(`Q = ${fmt(Q)} mAh = ${c(fmt(Q / 1000) + ' Ah')}`) })] };
+      parties: [fq.nombre('a. Quelle est sa tension à vide ?', 'U =', U, 'V', { signe: false, diag: v => proche(v, Q) ? 'C\'est la capacité (en mAh). La tension est en volts.' : 'Lis la valeur en volts.', solution: `<p>U = ${fmt(U)} V.</p>` }),
+        fq.nombre('b. Quelle est sa capacité, en Ah ?', 'Q =', Q / 1000, 'Ah', { signe: false, diag: v => proche(v, Q) ? 'C\'est en mAh : divise par 1 000 pour l\'avoir en Ah.' : '1 Ah = 1 000 mAh.', solution: calc(`Q = ${fmt(Q)} mAh = ${c(fmt(Q / 1000) + ' Ah')}`) })] };
   },
   function definitionVide() {
     return { theme: 'Tension à vide', parties: [fq.choix('La force électromotrice (f.é.m.) d\'une pile est :', [o('ok', 'sa tension à vide, quand rien n\'est branché'), o('a', 'la quantité d\'électricité qu\'elle peut fournir'), o('b', 'l\'intensité qu\'elle débite'), o('c', 'son énergie disponible')], 'ok',
-      { indices: { a: 'Ça, c\'est la capacité.', b: 'La f.é.m. est une tension (en V).', c: 'L\'énergie disponible est E = U × Q.' }, solution: '<p>f.é.m. = tension nominale = tension à vide.</p>' })] };
+      { indices: { a: 'Ça, c\'est la capacité.', b: 'La f.é.m. est une tension (en V).', c: 'L\'énergie disponible est E = U × Q.' }, solution: '<p>f.é.m. = tension nominale = tension à vide.</p>' })] };
   },
   function definitionCapacite() {
     return { theme: 'Capacité', parties: [fq.choix('La capacité d\'une pile s\'exprime en :', [o('ok', 'ampères-heures (Ah ou mAh)'), o('a', 'volts (V)'), o('b', 'wattheures (Wh)'), o('c', 'ampères (A)')], 'ok',
@@ -79,9 +79,9 @@ const G2 = [
   },
   function conversion() {
     const sens = hasard(['mAh', 'Ah']), Q = sens === 'mAh' ? hasard([800, 1500, 2600, 4500, 105]) : hasard([0.9, 2.4, 1.2, 0.35]);
-    return { theme: 'Convertir une capacité', enonce: `<p>Une capacité vaut Q = ${fmt(Q)} ${sens}.</p>`,
-      parties: [fq.nombre(`Convertis-la en ${sens === 'mAh' ? 'Ah' : 'mAh'}.`, 'Q =', sens === 'mAh' ? Q / 1000 : Q * 1000, sens === 'mAh' ? 'Ah' : 'mAh', { signe: false,
-        diag: v => proche(v, sens === 'mAh' ? Q * 1000 : Q / 1000) ? 'Dans l\'autre sens : 1 Ah = 1 000 mAh.' : '1 Ah = 1 000 mAh.', solution: calc(`Q = ${fmt(Q)} ${sens} = ${c(fmt(sens === 'mAh' ? Q / 1000 : Q * 1000) + (sens === 'mAh' ? ' Ah' : ' mAh'))}`) })] };
+    return { theme: 'Convertir une capacité', enonce: `<p>Une capacité vaut Q = ${fmt(Q)} ${sens}.</p>`,
+      parties: [fq.nombre(`Convertis-la en ${sens === 'mAh' ? 'Ah' : 'mAh'}.`, 'Q =', sens === 'mAh' ? Q / 1000 : Q * 1000, sens === 'mAh' ? 'Ah' : 'mAh', { signe: false,
+        diag: v => proche(v, sens === 'mAh' ? Q * 1000 : Q / 1000) ? 'Dans l\'autre sens : 1 Ah = 1 000 mAh.' : '1 Ah = 1 000 mAh.', solution: calc(`Q = ${fmt(Q)} ${sens} = ${c(fmt(sens === 'mAh' ? Q / 1000 : Q * 1000) + (sens === 'mAh' ? ' Ah' : ' mAh'))}`) })] };
   },
 ];
 
@@ -110,7 +110,7 @@ const G4 = [
     const [q, bonne, sol] = hasard([
       ['Quelle technologie équipe la batterie d\'une voiture thermique ?', 'Plomb-acide', 'L\'accumulateur au plomb équipe les voitures thermiques.'],
       ['Quelle technologie équipe les téléphones et les ordinateurs portables ?', 'Li-ion', 'Le Li-ion domine l\'électronique portable.'],
-      ['D\'après le tableau du cours, quelle technologie équipe les voitures hybrides ?', 'Ni-MH', 'Le Ni-MH est plus sûr que le lithium : il équipe des voitures hybrides. Mais le Li-ion se généralise : beaucoup d\'hybrides récentes, et toutes les hybrides rechargeables, l\'utilisent.'],
+      ['D\'après le tableau du cours, quelle technologie équipe les voitures hybrides ?', 'Ni-MH', 'Le Ni-MH est plus sûr que le lithium : il équipe des voitures hybrides. Mais le Li-ion se généralise : beaucoup d\'hybrides récentes, et toutes les hybrides rechargeables, l\'utilisent.'],
       ['Quel accumulateur n\'est plus vendu au grand public car il contient un métal polluant ?', 'Ni-Cd', 'Le cadmium est polluant et toxique.'],
     ]);
     return { theme: 'Technologies', parties: [fq.choix(q, T, bonne, { melanger: false, indice: 'Relis le tableau des technologies (doc. 2 de l\'activité 2).', solution: `<p>${sol}</p>` })] };
@@ -118,7 +118,7 @@ const G4 = [
   function fem() {
     const t = hasard(TECHNOS);
     return { theme: 'Technologies', enonce: `<p>Un accumulateur ${t.nom}.</p>`,
-      parties: [fq.nombre('Quelle est la f.é.m. d\'un élément ?', 'f.é.m. =', t.fem, 'V', { signe: false, diag: () => 'Plomb-acide : 2,1 V ; Ni-Cd et Ni-MH : 1,2 V ; Li-ion : 3,6 V.', solution: `<p>${t.nom} : ${fmt(t.fem)} V par élément.</p>` })] };
+      parties: [fq.nombre('Quelle est la f.é.m. d\'un élément ?', 'f.é.m. =', t.fem, 'V', { signe: false, diag: () => 'Plomb-acide : 2,1 V ; Ni-Cd et Ni-MH : 1,2 V ; Li-ion : 3,6 V.', solution: `<p>${t.nom} : ${fmt(t.fem)} V par élément.</p>` })] };
   },
   function massique() {
     return { theme: 'Technologies', parties: [fq.choix('À masse égale, quelle technologie stocke le plus d\'énergie ?', T, 'Li-ion', { melanger: false, indice: 'Compare les énergies massiques (en Wh/kg).', solution: '<p>Li-ion : 150 à 250 Wh/kg, la plus grande énergie massique.</p>' })] };
