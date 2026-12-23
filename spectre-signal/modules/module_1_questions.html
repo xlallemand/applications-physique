@@ -99,7 +99,7 @@ const G3 = [
     const fausses = melanger([f / 2, 1.5 * f, 2.5 * f, f + 30]).slice(0, 3);
     return { theme: 'Fréquences possibles', enonce: `<p>Un signal périodique a pour fréquence f = ${f} Hz.</p>`,
       parties: [fq.choix('Laquelle de ces fréquences peut être celle d\'une sinusoïde qui le compose ?', [o('ok', fmt(bonne) + ' Hz')].concat(fausses.map((x, i) => o('f' + i, fmt(x) + ' Hz'))), 'ok',
-        { indices: Object.fromEntries(fausses.map((x, i) => ['f' + i, `${fmt(x)} / ${f} = ${Number.isInteger(+(x / f).toFixed(3)) || Math.abs(x / f * 100 - Math.round(x / f * 100)) > 1e-9 ? '≈ ' + fmt(x / f, 2) : fmt(x / f)} : ce n'est pas un nombre entier. Cette fréquence n'est pas un multiple de f.`])),
+        { indices: Object.fromEntries(fausses.map((x, i) => ['f' + i, `${fmt(x)} / ${f} = ${fmt(x / f)} : ce n'est pas un nombre entier. Cette fréquence n'est pas un multiple de f.`])),
           indice: `Les sinusoïdes qui composent le signal ont des fréquences multiples de f : ${f}, ${2 * f}, ${3 * f}… Hz.`,
           solution: `<p>${fmt(bonne)} = ${bonne / f} × ${f} : c'est un multiple de f, donc un harmonique possible (rang ${bonne / f}).</p>` })] };
   },
