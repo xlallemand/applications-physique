@@ -878,7 +878,10 @@
         { nom: 'Module et trigonométrie', slug: 'module', cours: 'module_2b_cours', questions: 'module_2b_questions' },
       ] },
     { n: 3, titre: 'Dérivation en physique', desc: 'Notation d/dt, tableau des dérivées, dériver un vecteur', fiche: 'fiche_3',
-      parties: [{ nom: 'Dérivation en physique', cours: 'module_3_cours', questions: 'module_3_questions' }] },
+      parties: [
+        { nom: 'Notation et sens de d/dt', slug: 'notation', cours: 'module_3_cours' },               // pas de série : elle suit la 2e partie
+        { nom: 'Dériver en physique', slug: 'deriver', cours: 'module_3b_cours', questions: 'module_3_questions' },
+      ] },
     { n: 4, titre: 'Position, vitesse, accélération', desc: 'Les trois vecteurs du mouvement, détermination expérimentale', fiche: 'fiche_4',
       parties: [
         { nom: 'Position', slug: 'position', cours: 'module_4a_cours', questions: 'module_4a_questions' },
@@ -907,7 +910,7 @@
     p.pages[cle] = a;
     ecrireProg(p);
   }
-  const partieFaite = (pt, pages) => !!(pages[pt.cours] && pages[pt.cours].fait) && !!pages[pt.questions] && pages[pt.questions].note != null;
+  const partieFaite = (pt, pages) => !!(pages[pt.cours] && pages[pt.cours].fait) && (!pt.questions || !!pages[pt.questions] && pages[pt.questions].note != null);
 
   /* ---------- Où se trouve-t-on ? ---------- */
   function situer(cle) {
@@ -938,7 +941,7 @@
   }
 
   /* ---------- Avancement d'un module (sommaire et accueil) ---------- */
-  const totalModule = m => (m.exercices ? 16 : m.parties.length * 2);
+  const totalModule = m => (m.exercices ? 16 : m.parties.reduce((n, p) => n + (p.questions ? 2 : 1), 0));
   const faitModule = (m, pages, ex) => (m.exercices ? Math.min(16, Object.keys(ex).length)
     : m.parties.reduce((n, pt) => n + (pages[pt.cours] && pages[pt.cours].fait ? 1 : 0) + (pages[pt.questions] && pages[pt.questions].note != null ? 1 : 0), 0));
 
@@ -952,7 +955,7 @@
     const ici = o => s.m === m && s.p === p && s.onglet === o;
     const c = pages[p.cours] || {}, q = pages[p.questions] || {};
     return feuille(lien(m, p, 'cours'), 'C', 'Cours', c.fait ? '✓' : '', ici('cours')) +
-      feuille(lien(m, p, 'questions'), 'Q', 'Questions', q.note != null ? fmt(q.note) + '/20' : '', ici('questions')) +
+      (p.questions ? feuille(lien(m, p, 'questions'), 'Q', 'Questions', q.note != null ? fmt(q.note) + '/20' : '', ici('questions')) : '') +
       feuille(lien(m, p, 'fiche'), '≡', 'Fiche', '', ici('fiche'));
   }
   function sommaire(s, pages, ex) {
@@ -1052,7 +1055,7 @@
         const btFiche = bt(m.fiche, multi ? 'Fiche récapitulative' : 'Fiche', derniere === m.fiche ? 'ici' : '');
         // module à une seule partie : tout dans la même carte ; sinon une carte par partie, puis la fiche
         corps = `<div class="cin-grille${multi ? ' deux' : ''}">` + m.parties.map(pt =>
-          `<div class="cin-partie">${multi ? `<span class="cin-partie-nom${partieFaite(pt, pages) ? ' ok' : ''}">${pt.nom}</span>` : ''}<div class="cin-actions">${btCours(pt)}${btQuestions(pt)}${multi ? '' : btFiche}</div></div>`).join('') +
+          `<div class="cin-partie">${multi ? `<span class="cin-partie-nom${partieFaite(pt, pages) ? ' ok' : ''}">${pt.nom}</span>` : ''}<div class="cin-actions">${btCours(pt)}${pt.questions ? btQuestions(pt) : ''}${multi ? '' : btFiche}</div></div>`).join('') +
           `</div>${multi ? `<div class="cin-actions">${btFiche}</div>` : ''}`;
       }
       return `<div class="cin-module"><button class="cin-ligne" type="button" id="cin-b${m.n}" aria-expanded="${ouv}" aria-controls="cin-m${m.n}">` +

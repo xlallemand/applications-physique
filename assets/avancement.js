@@ -184,7 +184,7 @@
     'chromatographie': { pages: ['module_1_simulation', 'module_2_manip', 'module_2_rf', 'module_3_questions'] },
     'cinematique': { ex: 16, strict: true, pages: [
       'module_1_cours', 'module_1_questions', 'module_2_cours', 'module_2_questions', 'module_2b_cours',
-      'module_2b_questions', 'module_3_cours', 'module_3_questions', 'module_4a_cours',
+      'module_2b_questions', 'module_3_cours', 'module_3b_cours', 'module_3_questions', 'module_4a_cours',
       'module_4a_questions', 'module_4b_cours', 'module_4b_questions', 'module_4c_cours',
       'module_4c_questions', 'module_4d_cours', 'module_4d_questions', 'module_5_cours',
       'module_5_questions'] },

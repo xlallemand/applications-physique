@@ -47,7 +47,7 @@ document.getElementById('fiche').innerHTML = `
     <h2 class="er-titre">Dérivation en physique</h2>
   </div>
 
-  <section class="er-card">
+  <section class="er-card" id="notation">
     <h3 class="cours-titre">Notation</h3>
     <div class="cle"><p>f'(x) = ${d('f', 'x')} (« d f sur d x ») : en haut la <b>fonction</b> que l'on dérive, en bas la <b>variable</b>. En physique, la variable est en général le temps t.</p>
       <div class="cin-defile"><table class="cin-tab">
@@ -68,7 +68,7 @@ document.getElementById('fiche').innerHTML = `
     ${figureTangente()}
   </section>
 
-  <section class="er-card">
+  <section class="er-card" id="deriver">
     <h3 class="cours-titre">Tableau des dérivées</h3>
     <div class="cin-fiche-figs deux">
       <div><div class="cin-defile"><table class="cin-tab"><tr><th>f(x)</th><th>f'(x)</th></tr>
@@ -102,7 +102,8 @@ document.getElementById('fiche').innerHTML = `
   </section>
 
   <div class="er-actions cin-fiche-liens">
-    <a class="btn-secondary" style="text-decoration:none" href="module_3_cours.html">Revoir le cours</a>
+    <a class="btn-secondary" style="text-decoration:none" href="module_3_cours.html">Cours : notation d/dt</a>
+    <a class="btn-secondary" style="text-decoration:none" href="module_3b_cours.html">Cours : dériver en physique</a>
     <a class="btn-secondary" style="text-decoration:none" href="module_3_questions.html">Questions sur la dérivation</a>
   </div>`;
 CIN.menu('fiche_3');
