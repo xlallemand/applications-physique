@@ -105,8 +105,8 @@
   // Niveaux de difficulté (u : unité de base)
   const NIVEAUX = {
     entier: { mode: 'decimal', u: 1, a: [1, 4], d: [1, 3] },
-    dixieme: { mode: 'decimal', u: 0.1, a: [1, 9], d: [1, 5] },
-    centieme: { mode: 'decimal', u: 0.05, a: [2, 9], d: [1, 6] },
+    dixieme: { mode: 'decimal1', u: 0.1, a: [1, 9], d: [1, 5] },
+    centieme: { mode: 'decimal2', u: 0.05, a: [2, 9], d: [1, 6] },
     puissance: e => ({ mode: 'puissance', u: Math.pow(10, e - 1), a: [10, 60], d: [5, 40], chiffres: 2 }),
   };
 

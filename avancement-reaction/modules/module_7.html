@@ -96,8 +96,8 @@ function etape1(c) {
   const a = BANQUE.quantites(hasard(BANQUE.REACTIONS.quatre.filter(x => x.r[0] !== 'CH4')), BANQUE.NIVEAUX.dixieme);
   const b = BANQUE.quantites(hasard(BANQUE.REACTIONS.ions1.filter(x => x.c[1] === 2 && x.r[0] !== 'Pb2+')), BANQUE.NIVEAUX.puissance(hasard([-2, -3])));
   c.aToi(carte, [
-    { titre: a.nom, enonce: `${eq(a)}<p>${melange(a, 'decimal')}</p>`,
-      parties: [AV.partieRapports(a, 'decimal', rapport, 'Calcule n<sub>initial</sub> ÷ nombre stœchiométrique pour chaque réactif.'), AV.partieLimitant(a, 'decimal')] },
+    { titre: a.nom, enonce: `${eq(a)}<p>${melange(a, a.mode)}</p>`,
+      parties: [AV.partieRapports(a, a.mode, rapport, 'Calcule n<sub>initial</sub> ÷ nombre stœchiométrique pour chaque réactif.'), AV.partieLimitant(a, a.mode)] },
     { titre: b.nom, enonce: `${eq(b)}<p>${melange(b, 'puissance')}</p>`,
       parties: [partieXmax(b), AV.partieLimitant(b, 'puissance')] },
   ]);
@@ -122,8 +122,8 @@ function etape2(c) {
   const Ka = AV.calculer(a), Kb = AV.calculer(b);
   const donne = (q, K, mode) => `${melange(q, mode)} Le réactif limitant est ${fH(q.r[K.L])} et ${xm} = ${AV.fmt(K.xmax, mode)} mol.`;
   c.aToi(carte, [
-    { titre: a.nom, enonce: `${eq(a)}<p>${donne(a, Ka, 'decimal')}</p>`,
-      parties: [AV.partieFinal(a, 'decimal', 'Calcule les quantités à l\'état final.')] },
+    { titre: a.nom, enonce: `${eq(a)}<p>${donne(a, Ka, a.mode)}</p>`,
+      parties: [AV.partieFinal(a, a.mode, 'Calcule les quantités à l\'état final.')] },
     { titre: b.nom, enonce: `${eq(b)}<p>${donne(b, Kb, 'puissance')}</p>`,
       parties: [AV.partieFinal(b, 'puissance', 'Calcule les quantités à l\'état final.')] },
   ]);

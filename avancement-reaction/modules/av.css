@@ -204,6 +204,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 @media (max-width: 560px) {
   .av-signes, .av-expr .er-sel { flex-direction: row; }
   .av-expr .er-sel-moins { order: -1; }
+  .av-expr .er-sel-plus { order: 1; }
   .av-expr { gap: 5px; }
   .av-signes button { min-width: 40px; }
   .av-expr .er-sel button { width: 34px; height: 40px; }

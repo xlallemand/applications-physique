@@ -40,6 +40,9 @@
   function fmt(v, mode) {
     v = net(v);
     if (mode === 'puissance') return puissance(v);
+    // 'decimal1', 'decimal2' : nombre de décimales imposé, comme dans l'énoncé (1,0 ; 0,50) ; zéro s'écrit 0
+    const d = /^decimal(\d)$/.exec(mode || '');
+    if (d) return v === 0 ? '0' : moins(v.toFixed(+d[1]).replace('.', ','));
     return moins(String(+v.toFixed(6)).replace('.', ','));
   }
   // Lecture d'une saisie : virgule ou point, espaces ignorés ; NaN si ce n'est pas un nombre
@@ -81,7 +84,7 @@
         valeur: () => lire(inp.value) * (exp ? Math.pow(10, exp.valeur) : 1),
         fixer: v => {
           v = net(v);
-          if (!exp) { inp.value = fmt(v).replace('−', '-'); return; }
+          if (!exp) { inp.value = fmt(v, mode).replace('−', '-'); return; }
           if (v === 0) { inp.value = '0'; exp.fixer(0); return; }
           let e = Math.floor(Math.log10(Math.abs(v)));
           let m = +(v / Math.pow(10, e)).toFixed(1);
@@ -188,7 +191,7 @@
     return (r <= 2 ? .5 : r <= 5 ? 1 : 2) * p;
   }
   function texteSVG(v, mode) {
-    if (mode !== 'puissance' || net(v) === 0) return fmt(v);
+    if (mode !== 'puissance' || net(v) === 0) return fmt(v, mode);
     return puissance(v).replace(/<sup>(.*?)<\/sup>/, '<tspan font-size="9" dy="-6">$1</tspan>');
   }
   // Animation du curseur de 0 à xmax
@@ -360,7 +363,7 @@
      cfg = {
        r, p, c, n0,                 réaction et quantités initiales
        unite: 'mol',                « molécules » ou « mol »
-       mode: 'decimal',             entier | decimal | puissance
+       mode: 'decimal',             entier | decimal | decimal1 ou decimal2 (décimales imposées) | puissance
        guide: true,                 étape par étape avec aides ; false : tout d'un coup (évaluation)
        etapes: ['initial','pont','cours','hyp','concl','final'],
                                     'ratio' à la place du tableau pour « sans tableau »
