@@ -46,9 +46,9 @@
 
   // encadrés des cas particuliers (sans la formule : elle se découvre plus loin)
   const CAS = {
-    0: '<p><b class="cle-titre">α = 0°.</b> La force tire dans le <b>sens du déplacement</b> : toute la force sert à faire avancer le chariot. Le travail est <b>moteur et maximal</b> : W = F × AB.</p>',
-    90: '<p><b class="cle-titre">α = 90°.</b> La force est <b>perpendiculaire au déplacement</b> : elle ne fait ni avancer ni reculer le chariot. Le travail est <b>nul</b> : W = 0.</p>',
-    180: '<p><b class="cle-titre">α = 180°.</b> La force tire dans le <b>sens contraire du déplacement</b> : elle freine le chariot. Le travail est <b>résistant et maximal en valeur absolue</b> : W = −F × AB, la perte d\'énergie est la plus grande possible.</p>',
+    0: '<p><b class="cle-titre">α = 0°.</b> La force tire dans le <b>sens du déplacement</b> : toute la force sert à faire avancer le chariot. Le travail est <b>moteur et maximal</b> : W = F × AB.</p>',
+    90: '<p><b class="cle-titre">α = 90°.</b> La force est <b>perpendiculaire au déplacement</b> : elle ne fait ni avancer ni reculer le chariot. Le travail est <b>nul</b> : W = 0.</p>',
+    180: '<p><b class="cle-titre">α = 180°.</b> La force tire dans le <b>sens contraire du déplacement</b> : elle freine le chariot. Le travail est <b>résistant et maximal en valeur absolue</b> : W = −F × AB, la perte d\'énergie est la plus grande possible.</p>',
   };
   const casDe = a => (a === 0 ? 0 : Math.abs(a) === 90 ? 90 : Math.abs(a) === 180 ? 180 : null);
 
@@ -62,7 +62,7 @@
     racine.innerHTML = `
       <div class="ec-simu-scene"></div>
       <div class="ec-simu-lecture" aria-live="polite">
-        <p class="ec-simu-w">W = <b data-a="w"></b></p>
+        <p class="ec-simu-w">W = <b data-a="w"></b></p>
         <p class="ec-simu-nat" data-a="nat"></p>
         <p class="ec-simu-proj" data-a="proj"></p>
       </div>
@@ -71,12 +71,12 @@
         <div class="ec-jauge-leg"><span><b data-a="jmin"></b> énergie retirée</span><span class="ec-jauge-0">0</span><span><b data-a="jmax"></b> énergie fournie</span></div>
       </div>
       <div class="ec-reglages">
-        <label class="ec-reglage"><span class="ec-reglage-nom">F = <b data-a="vF"></b></span><input type="range" min="0" max="20" step="1" data-r="F" aria-label="Valeur de la force F, en newtons"></label>
-        <label class="ec-reglage"><span class="ec-reglage-nom">AB = <b data-a="vAB"></b></span><input type="range" min="0" max="2" step="0.1" data-r="AB" aria-label="Distance AB, en mètres"></label>
-        <label class="ec-reglage"><span class="ec-reglage-nom">α = <b data-a="va"></b></span><input type="range" min="-180" max="180" step="1" data-r="alpha" aria-label="Angle alpha entre la force et le déplacement, en degrés"></label>
+        <label class="ec-reglage"><span class="ec-reglage-nom">F = <b data-a="vF"></b></span><input type="range" min="0" max="20" step="1" data-r="F" aria-label="Valeur de la force F, en newtons"></label>
+        <label class="ec-reglage"><span class="ec-reglage-nom">AB = <b data-a="vAB"></b></span><input type="range" min="0" max="2" step="0.1" data-r="AB" aria-label="Distance AB, en mètres"></label>
+        <label class="ec-reglage"><span class="ec-reglage-nom">α = <b data-a="va"></b></span><input type="range" min="-180" max="180" step="1" data-r="alpha" aria-label="Angle alpha entre la force et le déplacement, en degrés"></label>
       </div>
       ${opts.boutons || opts.chariot ? `<div class="ec-simu-boutons">
-        ${opts.boutons ? [0, 90, 180].map(a => `<button type="button" class="btn-secondary" data-cas="${a}">α = ${a}°</button>`).join('') : ''}
+        ${opts.boutons ? [0, 90, 180].map(a => `<button type="button" class="btn-secondary" data-cas="${a}">α = ${a}°</button>`).join('') : ''}
         ${opts.chariot ? '<button type="button" class="btn-primary" data-a="lancer">▶ Lancer le chariot</button>' : ''}</div>` : ''}
       <p class="ec-simu-etat" data-a="etat" aria-live="polite"></p>
       ${opts.boutons ? '<div class="cle ec-simu-cas" data-a="cas" hidden></div>' : ''}`;
@@ -101,7 +101,7 @@
       if (AB > 0) g += `<line x1="${f1(xA)}" y1="${rail}" x2="${f1(Math.max(xA, xB - 9))}" y2="${rail}" class="ec-sc-dep"/><path d="M${f1(xB)},${rail} l-10,-5 v10 Z" class="ec-sc-dep-p"/>`;
       g += `<text x="${f1(xA)}" y="${rail + 24}" text-anchor="middle" class="ec-sc-pt">A</text>`;
       g += `<text x="${f1(xB)}" y="${rail + 24}" text-anchor="middle" class="ec-sc-pt">B</text>`;
-      if (xB - xA > 90) g += `<text x="${f1((xA + xB) / 2)}" y="${rail + 24}" text-anchor="middle" class="ec-sc-txt">AB = ${fmt(AB, 1)} m</text>`;
+      if (xB - xA > 90) g += `<text x="${f1((xA + xB) / 2)}" y="${rail + 24}" text-anchor="middle" class="ec-sc-txt">AB = ${fmt(AB, 1)} m</text>`;
       // le chariot
       g += `<rect x="${f1(x - 22)}" y="${yG - 13}" width="44" height="24" rx="4" class="ec-sc-sys"/>` +
         `<circle cx="${f1(x - 12)}" cy="${rail - 5}" r="5" class="ec-sc-roue"/><circle cx="${f1(x + 12)}" cy="${rail - 5}" r="5" class="ec-sc-roue"/>`;
@@ -132,7 +132,7 @@
       }
       // poignée du point B
       g += `<circle cx="${f1(xB)}" cy="${rail}" r="7" class="ec-pt-b"/><circle cx="${f1(xB)}" cy="${rail}" r="18" class="ec-poignee" data-p="B"><title>Fais glisser B</title></circle>`;
-      scene.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="ec-simu-svg" role="img" aria-label="Chariot tiré de A vers B par une force de ${F} N faisant un angle de ${alpha}° avec le déplacement ; AB = ${fmt(AB, 1)} m">${g}</svg>`;
+      scene.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="ec-simu-svg" role="img" aria-label="Chariot tiré de A vers B par une force de ${F} N faisant un angle de ${alpha}° avec le déplacement ; AB = ${fmt(AB, 1)} m">${g}</svg>`;
     }
     // lectures : W, nature, projection, jauge, réglages
     function lire() {
@@ -316,7 +316,7 @@
     const racine = el('div', 'ec-chemins');
     racine.innerHTML = `<div class="ec-chemins-boutons">${TRAJETS.map(t => `<button type="button" class="btn-secondary" data-t="${t.n}">Trajet ${t.n}</button>`).join('')}</div>
       <div class="ec-chemins-scene"></div>
-      <div class="ec-chemins-lecture" aria-live="polite"><p class="ec-simu-w">W = <b data-a="w">0 J</b></p><p class="ec-chemins-alpha" data-a="alpha">Choisis un trajet.</p></div>
+      <div class="ec-chemins-lecture" aria-live="polite"><p class="ec-simu-w">W = <b data-a="w">0 J</b></p><p class="ec-chemins-alpha" data-a="alpha">Choisis un trajet.</p></div>
       <div class="ph-defile"><table class="ph-tableau ec-chemins-tab"><thead><tr><th>Trajet</th>${TRAJETS.map(t => `<th>${t.n}</th>`).join('')}</tr></thead>
         <tbody><tr><th>W</th>${TRAJETS.map(t => `<td data-w="${t.n}">…</td>`).join('')}</tr></tbody></table></div>`;
     zone.appendChild(racine);
@@ -355,10 +355,10 @@
       $('[data-a="w"]').textContent = fmt(Math.round(w * 10) / 10, 1).replace(/,0$/, '') + ' J';
       if (!anim && !avance) { $('[data-a="alpha"]').textContent = `Trajet ${t.n} (${t.nom}) : appuie à nouveau pour le parcourir.`; return; }
       const ang = Math.round(Math.abs(Math.atan2(p.dy, p.dx) * 180 / Math.PI));
-      $('[data-a="alpha"]').innerHTML = ang === 90 ? 'α = 90° : <span class="vec-nom">F</span> est perpendiculaire au déplacement, <b>W ne change pas</b>.'
-        : ang === 0 ? 'α = 0° : <span class="vec-nom">F</span> est dans le sens du déplacement, <b>W augmente</b>.'
-        : ang === 180 ? 'α = 180° : <span class="vec-nom">F</span> est opposée au déplacement, <b>W diminue</b>.'
-        : `α ≈ ${ang}° : ${ang < 90 ? '<b>W augmente</b>, moins vite qu\'à 0°' : '<b>W diminue</b>'}.`;
+      $('[data-a="alpha"]').innerHTML = ang === 90 ? 'α = 90° : <span class="vec-nom">F</span> est perpendiculaire au déplacement, <b>W ne change pas</b>.'
+        : ang === 0 ? 'α = 0° : <span class="vec-nom">F</span> est dans le sens du déplacement, <b>W augmente</b>.'
+        : ang === 180 ? 'α = 180° : <span class="vec-nom">F</span> est opposée au déplacement, <b>W diminue</b>.'
+        : `α ≈ ${ang}° : ${ang < 90 ? '<b>W augmente</b>, moins vite qu\'à 0°' : '<b>W diminue</b>'}.`;
     }
     function finir() {
       const t = TRAJETS[actif - 1];
@@ -367,7 +367,7 @@
       faits.add(t.n);
       $(`[data-w="${t.n}"]`).textContent = fmt(FT * 1) + ' J';
       racine.querySelector(`[data-t="${t.n}"]`).classList.add('fait');
-      $('[data-a="alpha"]').innerHTML = `Trajet ${t.n} terminé : <b>W = ${fmt(FT)} J</b>.`;
+      $('[data-a="alpha"]').innerHTML = `Trajet ${t.n} terminé : <b>W = ${fmt(FT)} J</b>.`;
       if (opts.onTrajet) opts.onTrajet(t.n, FT);
       abonnes.forEach(f => f(faits));
     }
@@ -411,7 +411,7 @@
         zone.appendChild(d);
         const att = o.lignes.map(([F, a, AB]) => travailDe(F, AB, a));
         const champs = o.lignes.map(([F, a, AB], i) => {
-          const c = champ({ petit: true, aria: `Travail W pour F = ${F} N, α = ${a}°, AB = ${AB} m` });
+          const c = champ({ petit: true, aria: `Travail W pour F = ${F} N, α = ${a}°, AB = ${AB} m` });
           const td = d.querySelector(`[data-i="${i}"]`);
           td.appendChild(c.el);
           c.input.addEventListener('input', () => { td.classList.remove('ok', 'ko'); api.effacer(); });
@@ -426,10 +426,10 @@
         const bVal = boutonValider(zone);
         function diag(i, v) {
           const [F, a, AB] = o.lignes[i], w = att[i];
-          const ligne = `F = ${F} N, α = ${deg(a)}, AB = ${fmt(AB, 1)} m`;
+          const ligne = `F = ${F} N, α = ${deg(a)}, AB = ${fmt(AB, 1)} m`;
           if (w < 0 && Math.abs(v + w) <= .1) return `Ligne ${ligne} : la force tire vers l'arrière, le simulateur affiche un travail <b>négatif</b> (bouton ± pour le signe −).`;
-          if (Math.abs(w) > 1e-9 && Math.abs(v - F * AB) <= .1 && Math.abs(w - F * AB) > .1) return `Ligne ${ligne} : règle bien α = ${deg(a)} sur le simulateur ; W n'est plus égal à F × AB.`;
-          if (w === 0) return `Ligne ${ligne} : règle α = ${deg(a)} et regarde la jauge : la force ne fournit aucune énergie.`;
+          if (Math.abs(w) > 1e-9 && Math.abs(v - F * AB) <= .1 && Math.abs(w - F * AB) > .1) return `Ligne ${ligne} : règle bien α = ${deg(a)} sur le simulateur ; W n'est plus égal à F × AB.`;
+          if (w === 0) return `Ligne ${ligne} : règle α = ${deg(a)} et regarde la jauge : la force ne fournit aucune énergie.`;
           return `Ligne ${ligne} : règle le simulateur exactement sur ces valeurs, puis lis W sous le dessin.`;
         }
         function valider() {
