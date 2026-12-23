@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiche récapitulative — Classification périodique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/atome.css">
+<link rel="stylesheet" href="cp.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/atome.js"></script>
+<script src="cp.js"></script>
+<script src="tableau.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<!-- Fiche récapitulative : tableau légendé et quatre règles (position, ion, liaisons, familles) -->
+<div class="er-page som-fiche">
+  <div class="er-card">
+    <span class="er-badge">MODULE 1 · FICHE RÉCAPITULATIVE</span>
+    <h2 class="er-titre">Classification périodique : à retenir</h2>
+  </div>
+
+  <section class="er-card">
+    <h3 class="cours-titre">Le tableau (Z = 1 à 20)</h3>
+    <div id="tableau"></div>
+    <p>Les éléments sont rangés par <b>numéro atomique Z croissant</b>. Les colonnes 3 à 12 ne sont pas dessinées.</p>
+  </section>
+
+  <section class="er-card">
+    <h3 class="cours-titre">1. Ligne et colonne</h3>
+    <div class="cle"><p><b>Ligne</b> : numéro de la <b>couche externe</b> n.</p>
+      <p><b>Colonne</b> : nombre d'<b>électrons de valence</b>. Pour les colonnes 13 à 18, on retire 10 (sauf l'hélium : 2 électrons).</p></div>
+    <p class="cours-exemple-t">Exemple</p>
+    <p>Phosphore P : <span data-config="15"></span></p>
+    <p>Couche externe n = 3 → ligne 3</p>
+    <p>2 + 3 = 5 électrons de valence → colonne 15</p>
+  </section>
+
+  <section class="er-card">
+    <h3 class="cours-titre">2. Trouver l'ion</h3>
+    <div class="cle"><p>L'atome prend la configuration du <b>gaz noble le plus proche</b>. On compte les cases jusqu'à la dernière colonne :</p>
+      <p>vers la <b>droite</b> : électrons <b>gagnés</b>, charge <b>négative</b> ;</p>
+      <p>vers la <b>gauche</b> : électrons <b>perdus</b>, charge <b>positive</b>.</p></div>
+    <p class="cours-exemple-t">Exemples</p>
+    <p>O : 2 cases vers la droite → 2 électrons gagnés → O<sup>2−</sup></p>
+    <p>Na : 1 case vers la gauche → 1 électron perdu → Na<sup>+</sup></p>
+  </section>
+
+  <section class="er-card">
+    <h3 class="cours-titre">3. Trouver le nombre de liaisons</h3>
+    <div class="cle"><p>Un atome forme <b>autant de liaisons</b> que le nombre d'<b>électrons qu'il doit gagner</b> pour avoir 8 électrons sur sa couche externe (2 pour l'hydrogène).</p>
+      <p>Les électrons de valence qui restent forment des <b>doublets non liants</b>.</p></div>
+    <p class="cours-exemple-t">Exemple</p>
+    <p>Azote N : 5 électrons de valence</p>
+    <p>8 − 5 = 3 électrons à gagner → <b>3 liaisons</b></p>
+    <p>5 − 3 = 2 électrons restants → <b>1 doublet non liant</b></p>
+  </section>
+
+  <section class="er-card">
+    <h3 class="cours-titre">4. Les familles</h3>
+    <div class="cle"><p>Une <b>famille</b> : les éléments d'une même colonne. Même nombre d'électrons de valence, donc des <b>propriétés chimiques communes</b>.</p></div>
+    <p><b>Alcalins</b> (colonne 1, sauf l'hydrogène) : Li, Na, K ; ions Li<sup>+</sup>, Na<sup>+</sup>, K<sup>+</sup>.</p>
+    <p><b>Halogènes</b> (colonne 17) : F, Cl ; ions F<sup>−</sup>, Cl<sup>−</sup>.</p>
+    <p><b>Gaz nobles</b> (colonne 18) : He, Ne, Ar ; couche externe pleine, ni ion ni liaison.</p>
+  </section>
+
+  <div class="er-actions som-fiche-liens">
+    <a class="btn-secondary" href="module_1_simulation.html">Revoir le simulateur</a>
+    <a class="btn-primary" href="module_3_questions.html">Module 3 : défis</a>
+  </div>
+</div>
+<script>
+// tableau légendé : colonnes, couche externe de chaque ligne, familles, électrons de valence sous les colonnes
+(function () {
+  const F = {};
+  Object.keys(CP.FAMILLES).forEach(k => CP.FAMILLES[k].Z.forEach(z => { F[z] = k; }));
+  let h = '<div class="cp-classif cp-classif-fiche" role="img" aria-label="Classification périodique des éléments de Z = 1 à 20 : lignes (couche externe n), colonnes et électrons de valence">';
+  h += '<span></span>' + CP.COLS.map(c => `<span class="cp-classif-num">${c}</span>`).join('');
+  for (let l = 1; l <= 4; l++) {
+    h += `<span class="cp-classif-num">n = ${l}</span>`;
+    CP.COLS.forEach(c => { const z = CP.aLaPlace(l, c); h += z ? `<span class="cp-classif-c${F[z] ? ' cp-classif-f' : ''}"><small>${z}</small>${ATOME.element(z).sym}</span>` : '<span></span>'; });
+  }
+  h += '<span class="cp-classif-num cp-classif-v">e<sup>−</sup></span>' + [1, 2, 3, 4, 5, 6, 7, 8].map(v => `<b class="cp-classif-num cp-classif-v">${v}</b>`).join('') + '</div>';
+  h += '<p class="cp-classif-leg">Dernière ligne : électrons de valence (hélium : 2). Cases colorées : alcalins (colonne 1), halogènes (colonne 17), gaz nobles (colonne 18).</p>';
+  document.getElementById('tableau').innerHTML = h;
+  document.querySelectorAll('[data-config]').forEach(e => { e.innerHTML = ATOME.configHTML(+e.dataset.config, { entourer: true }); });
+})();
+SOM.menu('fiche_1');
+</script>
+</body>
+</html>

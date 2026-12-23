@@ -358,6 +358,15 @@ button.cp-fant:focus-visible { outline: 2px solid var(--accent); outline-offset:
 .cp-classif-num { display: flex; align-items: center; justify-content: center; font-size: .78rem; font-weight: 700; color: var(--ink-2); }
 .cp-classif-c { display: flex; align-items: center; justify-content: center; height: 34px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--sheet); font-weight: 800; font-size: 1rem; }
 
+/* fiche : tableau légendé (Z dans la case, familles colorées, électrons de valence en bas) */
+.cp-classif-fiche { grid-template-columns: 40px repeat(8, minmax(0, 46px)); margin: 0 0 6px; }
+.cp-classif-fiche .cp-classif-num { white-space: nowrap; }
+.cp-classif-fiche .cp-classif-c { height: 42px; flex-direction: column; line-height: 1.05; }
+.cp-classif-fiche .cp-classif-c small { font-size: .66rem; font-weight: 700; color: var(--ink-2); }
+.cp-classif-fiche .cp-classif-f { background: var(--cle-bg); border-color: var(--accent); color: var(--accent-ink); }
+.cp-classif-v { padding-top: 2px; color: var(--accent-ink); }
+.cp-classif-leg { font-size: .86rem; color: var(--ink-2); margin-bottom: 8px !important; }
+
 /* projection en classe (pages <html class="projection">, assets/projection.css) :
    numéro atomique et configuration plus gros dans les cases */
 @media (min-width: 900px) {
