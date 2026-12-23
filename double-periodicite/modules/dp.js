@@ -177,7 +177,7 @@ const DP = (function () {
       const x1 = D, xc = Math.min(Lm, x1 + etat.c * (t - d.t1));     // la crête part de R
       s += `<rect class="dp-bande" x="${n2(X(x1))}" y="${m.h}" width="${n2(X(xc) - X(x1))}" height="${n2(ph)}"/>`;
       const hF = m.h + ph - 12;
-      const txt = d.phase === 'fin' ? (etat.masque ? 'λ' : 'λ = ' + fmt(l) + NB + 'm') : 'distance parcourue';
+      const txt = d.phase === 'fin' ? (etat.masque ? 'λ' : 'λ = ' + fmt(l) + NB + 'm') : 'distance parcourue';
       demoDessus = fleche(X(x1), X(xc), hF) +
         (X(xc) - X(x1) > txt.length * 7.5 + 10 || d.phase === 'fin' ? `<text class="dp-fleche-t" x="${n2((X(x1) + X(xc)) / 2)}" y="${n2(hF - 7)}">${txt}</text>` : '') +
         // animation finie : « distance parcourue » reste affiché au-dessus de λ
@@ -251,7 +251,7 @@ const DP = (function () {
       const ta = Math.max(deb, d.t1), tb = Math.min(t, d.t1 + per);
       s += `<rect class="dp-bande" x="${n2(X(ta))}" y="${m.h}" width="${n2(Math.max(0, X(tb) - X(ta)))}" height="${n2(ph)}"/>`;
       const hF = m.h + ph - 12;
-      const txt = d.phase === 'fin' ? (etat.masque ? 'T' : 'T = ' + fmt(per) + NB + 's') : 'durée écoulée';
+      const txt = d.phase === 'fin' ? (etat.masque ? 'T' : 'T = ' + fmt(per) + NB + 's') : 'durée écoulée';
       demoDessus = fleche(X(ta), X(tb), hF) +
         (X(tb) - X(ta) > txt.length * 7.5 + 10 || d.phase === 'fin' ? `<text class="dp-fleche-t" x="${n2((X(ta) + X(tb)) / 2)}" y="${n2(hF - 7)}">${txt}</text>` : '') +
         // animation finie : « durée écoulée » reste affiché au-dessus de T
@@ -292,9 +292,9 @@ const DP = (function () {
   // ---------- Panneau : valeurs et message ----------
   let dernierMsg = '';
   function panneau() {
-    $('dp-t').textContent = 't = ' + fixe(etat.t, 2) + NB + 's';
-    $('dp-vf').textContent = 'f = ' + fixe(etat.f, 1) + NB + 'Hz';
-    $('dp-vc').innerHTML = 'c = ' + fixe(etat.c, 1) + NB + UC;
+    $('dp-t').textContent = 't = ' + fixe(etat.t, 2) + NB + 's';
+    $('dp-vf').textContent = 'f = ' + fixe(etat.f, 1) + NB + 'Hz';
+    $('dp-vc').innerHTML = 'c = ' + fixe(etat.c, 1) + NB + UC;
     $('dp-vT').innerHTML = etat.masque ? '<span class="dp-cache">?</span>' : fmt(T()) + NB + 's';
     $('dp-vl').innerHTML = etat.masque ? '<span class="dp-cache">?</span>' : fmt(lam()) + NB + 'm';
     const d = etat.demo;
@@ -315,10 +315,10 @@ const DP = (function () {
       classe = 'dp-fin';
       h = etat.masque
         ? `<p>Pendant une période <b>T</b>, la crête marquée a parcouru une longueur d'onde <b>λ</b>.</p>` +
-          `<p>Vitesse = distance / durée : <span class="dp-calc">c = λ / T</span>, donc <span class="dp-calc">λ = c × T = c / f</span>.</p>`
-        : `<p>Pendant une période T = ${fmt(T())}${NB}s, la crête marquée a parcouru ${fmt(lam())}${NB}m : c'est une longueur d'onde <b>λ</b>.</p>` +
-          `<p>Vitesse = distance / durée :<br><span class="dp-calc">c = λ / T = ${fmt(lam())} / ${fmt(T())} = ${fmt(lam() / T())}${NB}${UC}</span></p>` +
-          `<p>Comme T = 1 / f : <span class="dp-calc">λ = c × T = c / f</span>.</p>`;
+          `<p>Vitesse = distance / durée : <span class="dp-calc">c = λ / T</span>, donc <span class="dp-calc">λ = c × T = c / f</span>.</p>`
+        : `<p>Pendant une période T = ${fmt(T())}${NB}s, la crête marquée a parcouru ${fmt(lam())}${NB}m : c'est une longueur d'onde <b>λ</b>.</p>` +
+          `<p>Vitesse = distance / durée :<br><span class="dp-calc">c = λ / T = ${fmt(lam())} / ${fmt(T())} = ${fmt(lam() / T())}${NB}${UC}</span></p>` +
+          `<p>Comme T = 1 / f : <span class="dp-calc">λ = c × T = c / f</span>.</p>`;
     }
     if (h + classe !== dernierMsg) {
       msg.innerHTML = h; msg.className = 'dp-message ' + classe; dernierMsg = h + classe;
@@ -398,22 +398,22 @@ const DP = (function () {
   const ETAPES = [
     { nom: 'T', unite: 's', q: 'Mesure la <b>période T</b>.', vrai: () => T(),
       juste: v => proche(v, T(), 0.1),
-      diag: v => proche(v, lam(), 0.1) ? `${fmt(v)}, c'est la période spatiale λ : tu as lu le graphe du haut (x en m). T se lit sur celui du <b>bas</b>, gradué en secondes.`
-        : proche(v, T() / 2, 0.1) ? 'Tu as mesuré une demi-période : va d\'une crête à la crête <b>suivante</b>.'
-        : [2, 3, 4].some(n => proche(v, n * T(), 0.05)) ? 'Tu as compté plusieurs périodes : divise la durée lue par leur nombre.'
+      diag: v => proche(v, lam(), 0.1) ? `${fmt(v)}, c'est la période spatiale λ : tu as lu le graphe du haut (x en m). T se lit sur celui du <b>bas</b>, gradué en secondes.`
+        : proche(v, T() / 2, 0.1) ? 'Tu as mesuré une demi-période : va d\'une crête à la crête <b>suivante</b>.'
+        : [2, 3, 4].some(n => proche(v, n * T(), 0.05)) ? 'Tu as compté plusieurs périodes : divise la durée lue par leur nombre.'
         : 'Sur le graphe du <b>bas</b>, lis la durée entre deux crêtes voisines (ou sur plusieurs périodes, puis divise).' },
     { nom: 'λ', unite: 'm', q: 'Mesure la <b>longueur d\'onde λ</b>.', vrai: () => lam(),
       juste: v => proche(v, lam(), 0.1),
-      diag: v => proche(v, T(), 0.1) ? `${fmt(v)}, c'est la période T : tu as lu le graphe du bas (t en s). λ se lit sur celui du <b>haut</b>, gradué en mètres.`
-        : proche(v, lam() / 2, 0.1) ? 'Tu as mesuré une demi-longueur d\'onde : va d\'une crête à la crête <b>suivante</b>.'
-        : [2, 3, 4].some(n => proche(v, n * lam(), 0.05)) ? 'Tu as compté plusieurs longueurs d\'onde : divise la distance lue par leur nombre.'
+      diag: v => proche(v, T(), 0.1) ? `${fmt(v)}, c'est la période T : tu as lu le graphe du bas (t en s). λ se lit sur celui du <b>haut</b>, gradué en mètres.`
+        : proche(v, lam() / 2, 0.1) ? 'Tu as mesuré une demi-longueur d\'onde : va d\'une crête à la crête <b>suivante</b>.'
+        : [2, 3, 4].some(n => proche(v, n * lam(), 0.05)) ? 'Tu as compté plusieurs longueurs d\'onde : divise la distance lue par leur nombre.'
         : proche(v, D, 0.02) ? 'C\'est la distance entre E et R. λ est la distance entre deux crêtes voisines.'
         : 'Sur le graphe du <b>haut</b>, lis la distance entre deux crêtes voisines.' },
     { nom: 'c', unite: UC, q: 'Calcule la <b>célérité c</b> de l\'onde avec tes mesures.', calc: true, vrai: () => etat.defi.l / etat.defi.T,
       juste: v => proche(v, etat.defi.l / etat.defi.T, 0.03),
-      diag: v => proche(v, etat.defi.T / etat.defi.l, 0.03) ? 'Tu as calculé T / λ. Une vitesse est une distance divisée par une durée.'
+      diag: v => proche(v, etat.defi.T / etat.defi.l, 0.03) ? 'Tu as calculé T / λ. Une vitesse est une distance divisée par une durée.'
         : proche(v, etat.defi.T * etat.defi.l, 0.03) ? 'Tu as multiplié λ par T. Une vitesse est une distance <b>divisée</b> par une durée.'
-        : 'Pendant une période T, l\'onde avance de λ : c = distance / durée.' }
+        : 'Pendant une période T, l\'onde avance de λ : c = distance / durée.' }
   ];
   function tirerDefi() {
     const hasard = t => t[Math.floor(Math.random() * t.length)];
@@ -430,12 +430,12 @@ const DP = (function () {
   }
   function ecranDefi() {
     const d = etat.defi, e = ETAPES[d.etape];
-    const lus = [d.T && `<p class="dp-fait">✓ T = ${fmt(d.T)}${NB}s</p>`, d.l && `<p class="dp-fait">✓ λ = ${fmt(d.l)}${NB}m</p>`].filter(Boolean).join('');
+    const lus = [d.T && `<p class="dp-fait">✓ T = ${fmt(d.T)}${NB}s</p>`, d.l && `<p class="dp-fait">✓ λ = ${fmt(d.l)}${NB}m</p>`].filter(Boolean).join('');
     zDefi.innerHTML = `<p class="dp-lab">Défi${e ? `${NB}: ${d.etape + 1} sur 3` : ' terminé'}</p>` + lus + (e
       ? `<p class="dp-q">${e.q}</p>
-         <div class="dp-saisie"><label for="dp-rep">${e.nom} =</label><input id="dp-rep" type="text" inputmode="decimal" autocomplete="off"><span>${e.unite}</span>${e.calc ? CALC : ''}<button type="button" class="btn-primary" data-d="valider">Valider</button></div>`
-      : `<p class="dp-fait">✓ c = λ / T</p><p class="dp-fait">✓ c = ${fmt(d.l)} / ${fmt(d.T)}</p><p class="dp-fait">✓ c ≈ ${fmt(d.l / d.T, 2)}${NB}${UC}</p>
-         <p>Valeur réglée${NB}: c = ${fixe(etat.c, 1)}${NB}${UC}.${fmt(d.l / d.T, 2) === fixe(etat.c, 1) ? '' : ' L\'écart vient de la lecture des graphes.'}</p>`) +
+         <div class="dp-saisie"><label for="dp-rep">${e.nom} =</label><input id="dp-rep" type="text" inputmode="decimal" autocomplete="off"><span>${e.unite}</span>${e.calc ? CALC : ''}<button type="button" class="btn-primary" data-d="valider">Valider</button></div>`
+      : `<p class="dp-fait">✓ c = λ / T</p><p class="dp-fait">✓ c = ${fmt(d.l)} / ${fmt(d.T)}</p><p class="dp-fait">✓ c ≈ ${fmt(d.l / d.T, 2)}${NB}${UC}</p>
+         <p>Valeur réglée${NB}: c = ${fixe(etat.c, 1)}${NB}${UC}.${fmt(d.l / d.T, 2) === fixe(etat.c, 1) ? '' : ' L\'écart vient de la lecture des graphes.'}</p>`) +
       `<div class="dp-message" data-d="retour" aria-live="polite" hidden></div>
        <div class="dp-defi-bas">${e ? '<button type="button" class="btn-small" data-d="reponse" hidden>Afficher la réponse</button>' : '<button type="button" class="btn-primary" data-d="autre">Autre défi</button>'}<button type="button" class="btn-small" data-d="quitter">Quitter le défi</button></div>`;
     const champ = $('dp-rep');
