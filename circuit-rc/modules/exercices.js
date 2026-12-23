@@ -495,8 +495,7 @@
           demo(ETAPES_C), { indices: { b: 'C\'est l\'équation de la décharge. Ici, le générateur (E) est dans la maille.', c: 'En divisant E = RC du<sub>C</sub>/dt + u<sub>C</sub> par RC, c\'est u<sub>C</sub> qui se retrouve divisée par RC.' } }),
         choix(`4. La solution s'écrit ${uC}(t) = A + B ${EXP}. Déterminer A et B avec les valeurs de ${uC} à l'instant initial et lorsque le condensateur est totalement chargé.`,
           [['a', 'A = E et B = −E'], ['b', 'A = −E et B = E'], ['c', 'A = E et B = E'], ['d', 'A = 0 et B = E']], 'a',
-          demo([`> quand t → ∞, ${EXP} → 0 :`, `${uC} → A`, 'donc A = E', `> à t = 0, e<sup>0</sup> = 1 :`, `${uC}(0) = A + B = 0`, 'donc B = −A = −E', `${uC}(t) = E − E ${EXP}`]) +
-          '<p class="er-petit">L\'énoncé de la feuille écrit « totalement déchargé » à cette question : il s\'agit du condensateur totalement <b>chargé</b>.</p>', { indices: { b: 'Quand t est très grand, u<sub>C</sub> tend vers A : ce doit être E, pas −E.', c: 'À t = 0, u<sub>C</sub> = A + B : cela ferait 2E au lieu de 0.', d: 'Quand t est très grand, u<sub>C</sub> tendrait vers 0 : c\'est une décharge.' } }),
+          demo([`> quand t → ∞, ${EXP} → 0 :`, `${uC} → A`, 'donc A = E', `> à t = 0, e<sup>0</sup> = 1 :`, `${uC}(0) = A + B = 0`, 'donc B = −A = −E', `${uC}(t) = E − E ${EXP}`]), { indices: { b: 'Quand t est très grand, u<sub>C</sub> tend vers A : ce doit être E, pas −E.', c: 'À t = 0, u<sub>C</sub> = A + B : cela ferait 2E au lieu de 0.', d: 'Quand t est très grand, u<sub>C</sub> tendrait vers 0 : c\'est une décharge.' } }),
         choix(`5. Vérifier que l'expression de ${uC} ainsi obtenue est bien solution de l'équation différentielle de la question 3. Que vaut ${dd(uC)} ?`,
           [['a', `${fr('E', 'RC')} ${EXP}`], ['b', `−${fr('E', 'RC')} ${EXP}`], ['c', `−E ${EXP}`]], 'a',
           demo([`${dd(uC)} = 0 − E × (−${fr('1', 'RC')}) ${EXP}`, `= ${fr('E', 'RC')} ${EXP}`, `> on remplace dans le membre de gauche :`, `${fr('E', 'RC')} ${EXP} + ${fr('E − E ' + EXP, 'RC')}`, `= ${fr('E', 'RC')} ${EXP} + ${fr('E', 'RC')} − ${fr('E', 'RC')} ${EXP}`, `= ${fr('E', 'RC')}`]) + '<p>On retrouve le membre de droite : l\'expression est bien solution.</p>', { indices: { b: 'Il y a deux signes − : celui devant E et celui de l\'exposant.', c: 'La dérivée de e<sup>−t/(RC)</sup> fait sortir −1/(RC) : il manque ce facteur.' } }),
@@ -527,8 +526,7 @@
 
     /* ---------- Exercice 13 ---------- */
     { id: '13', groupe: 'feuille', titre: 'Capacité inconnue', desc: 'τ lu sur la courbe (37 %), puis C = τ / R',
-      contexte: `<p>Un condensateur de capacité C inconnue est associé à un conducteur ohmique de résistance R = 1,0 kΩ. La courbe ci-dessous représente la tension aux bornes du condensateur en fonction du temps lors de sa décharge.</p>${FIG13()}
-        <p class="er-petit">Courbe retracée (celle de la feuille n'était pas exactement une exponentielle).</p>`,
+      contexte: `<p>Un condensateur de capacité C inconnue est associé à un conducteur ohmique de résistance R = 1,0 kΩ. La courbe ci-dessous représente la tension aux bornes du condensateur en fonction du temps lors de sa décharge.</p>${FIG13()}`,
       parties: [
         nombre('1. Déterminer graphiquement le temps caractéristique de la décharge. Calcule d\'abord la tension à t = τ (37 % de u<sub>C</sub>(0)).', 'u<sub>C</sub>(τ) =', E13.u37, 'V',
           demo(['u<sub>C</sub>(τ) = 0,37 × u<sub>C</sub>(0)', '= 0,37 × 4,0', `≈ ${fmt(E13.u37, 1)} V`]), { rel: .04 }),

@@ -134,6 +134,7 @@ function ordre() {
 function oscillo() {
   const [voir, bonne] = hasard([['l\'intensité i', 'R'], [`la tension ${uC}`, 'C'], ['la tension E du générateur', 'G']]);
   const NOMS = { R: 'la résistance', C: 'le condensateur', G: 'le générateur', K: 'l\'interrupteur' };
+  const DE = { R: 'de la résistance', C: 'du condensateur', G: 'du générateur', K: 'de l\'interrupteur' };
   const circ = CRC.circuit('charge', { E: true, ferme: true });
   return { theme: 'Brancher l\'oscilloscope', parties: [{ type: 'perso', q: `Pour visualiser ${voir} à l'oscilloscope, aux bornes de quel dipôle branches-tu la voie CH1 ? Touche-le sur le schéma.`,
     monter(zone, api) {
@@ -149,7 +150,7 @@ function oscillo() {
       } });
       return { montrer() { sch.maj({ etats: circ.etats, libre: false, cerne: bonne }); } };
     },
-    solution: `<p>Aux bornes de ${NOMS[bonne]}${bonne === 'R' ? ` : ${uR} = R i est proportionnelle à i` : ''}.</p>` }] };
+    solution: `<p>Aux bornes ${DE[bonne]}${bonne === 'R' ? ` : ${uR} = R i est proportionnelle à i` : ''}.</p>` }] };
 }
 // brancher un appareil de mesure : trois schémas (a, b, c), un seul est juste
 function appareil(app) {
