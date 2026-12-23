@@ -233,10 +233,10 @@ window.SUIVI = {
    "dossier": "dissolution",
    "titre": "Dissolution d'un solide ionique",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "DS",
-   "note": "Premier tour : 4 validées, 0 à modifier, 0 refusées",
-   "depart": "3a014a6"
+   "depart": "3a014a6",
+   "note": "4 modifications"
   },
   {
    "dossier": "titrage-ph",

@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "dissolution",
  "titre": "Audit : dissolution d'un solide ionique",
  "date": "22/12/2026, branche TSpe",
- "resume": "<p>Application juste et claire, bien adaptée à la projection : ions dessinés, équation à construire, calculs justifiés. Le défaut à corriger est sur téléphone, où l'équation est coupée.</p><p><b>4 propositions</b> (DS-01 à DS-04). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>4 modifications réalisées</b>. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : aucune erreur à 360, 390, 768 et 1280 px ; équation entière pour les 16 solides (vide, avec les plus gros ions, réponse affichée) ; compteur retrouvé après rechargement. Non testé : téléphone réel, Safari sur iPhone.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Les 16 solides ouverts à 390 px : formules, ions, équations.",
   "Calcul « m et V » relu pour 5 solides : masses molaires, concentrations et chiffres significatifs justes.",
@@ -22,11 +22,12 @@ window.AUDIT = {
    "prop": "Sur petit écran, passer les titres « Équation », « Pour 1… », « Dissous » au-dessus de chaque ligne et réduire les cases ; aligner à gauche s'il faut encore défiler.",
    "ou": "ds.css",
    "page": "index.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "2a238f5",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Titres au-dessus de chaque ligne, cases plus serrées : l'équation tient entière dès 360 px pour les 16 solides."
   },
   {
    "id": "DS-02",
@@ -38,11 +39,12 @@ window.AUDIT = {
    "prop": "Un compteur « équations justes sans aide : 3 / 16 » gardé dans le navigateur, avec un ✓ devant chaque solide réussi dans la liste.",
    "ou": "ds.js",
    "page": "index.html",
-   "commit": "",
+   "commit": "1a98923",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« Équations justes sans aide : 3 / 16 » sous la liste, ✓ devant chaque solide réussi. « Afficher la réponse » ne compte pas. Le compte est gardé avec la progression."
   },
   {
    "id": "DS-03",
@@ -54,11 +56,12 @@ window.AUDIT = {
    "prop": "Titre court sur téléphone (« Dissolution ») ; bécher moins haut mais dessiné plus gros.",
    "ou": "ds.js, index.html",
    "page": "index.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "6f0dae6",
+   "avant": "captures/03.jpg",
+   "apres": "captures/03-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Sur téléphone, titre « Dissolution » ; bécher dessiné 1,6 fois plus gros, avec 3 ou 4 unités de solide au lieu de 4 à 6. Il est aussi plus haut qu'avant (environ 270 px au lieu de 170) : moins haut, les ions se seraient chevauchés."
   },
   {
    "id": "DS-04",
@@ -70,11 +73,13 @@ window.AUDIT = {
    "prop": "Correction automatique du fichier.",
    "ou": "ds.js",
    "page": "index.html",
-   "commit": "",
+   "commit": "dfe7e6f",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "63 espaces corrigées."
   }
- ]
+ ],
+ "phase": "resultat"
 };
