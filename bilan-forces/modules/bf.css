@@ -546,6 +546,12 @@ sub, sup { font-size: .7em; line-height: 0; }
 .bf-cm-figs figure { margin: 0; background: var(--paper); border-radius: 14px; padding: 6px; text-align: center; }
 .bf-cm-figs figcaption { font-size: .85rem; font-weight: 700; color: var(--ink-2); margin-top: 2px; }
 .bf-cm-figs .bf-sc { background: var(--sheet); }
+/* téléphone : une figure par ligne en pleine largeur, légendes plus grosses (fiches 3 et 4) */
+@media (max-width: 520px) {
+  .bf-cm-figs, .som-fiche .som-fiche-figs.deux { grid-template-columns: minmax(0, 1fr); }
+  .bf-cm-figs .bf-cm { max-width: 100%; }
+  .som-fiche .bf-sc-txt, .som-fiche .bf-cm-t { font-size: 13px; }
+}
 
 /* petite échelle de force (module 1) */
 .bf-ech { display: block; width: 100%; max-width: 380px; height: auto; margin: 4px auto; background: var(--sheet); border-radius: 12px; touch-action: pan-y; }
