@@ -595,7 +595,9 @@ window.SUIVI = {
    "dossier": "lecture-graphique",
    "titre": "Lecture graphique",
    "groupe": "Autres applications",
-   "etape": "a-auditer"
+   "etape": "choix",
+   "prefixe": "LG",
+   "note": "5 propositions"
   },
   {
    "dossier": "lentilles",
