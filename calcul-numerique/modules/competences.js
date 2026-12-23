@@ -173,7 +173,7 @@
           nbP(p10(n) + ' =', v, { forme: 'dec', diag: r => {
             if (r.v < 0) return 'Un exposant négatif ne donne pas un nombre négatif : ' + p10(n) + ' est positif, ' + (n < 0 ? 'plus petit que 1.' : '.');
             const R = Math.round(Math.log10(Math.abs(r.v)));
-            if (r.v === 10 * n) return p10(n) + ' n’est pas 10 × ' + n + ' : c’est 10 multiplié ' + n + ' fois par lui-même.';
+            if (r.v === 10 * n) return p10(n) + ' n’est pas 10 × ' + n + ' : ' + (n ? 'c’est le produit de ' + n + ' facteurs 10 : ' + Array(n).fill('10').join(' × ') + '.' : p10(0) + ' = 1.');
             if (R === -n && n) return 'Attention au signe de l’exposant : ' + (n > 0 ? 'positif, le nombre est grand.' : 'négatif, le nombre est plus petit que 1.');
             if (n < 0 && R !== n) return 'Pour 10<sup>−n</sup>, écris n zéros en comptant celui avant la virgule, puis le 1 : 10<sup>−3</sup> = 0,001 (trois zéros).';
             if (n >= 0 && R !== n) return 'Compte les zéros : 10<sup>n</sup> s’écrit 1 suivi de n zéros.';
