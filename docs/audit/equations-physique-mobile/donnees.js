@@ -54,12 +54,12 @@ window.AUDIT = {
    "prop": "Tant que l'élève n'a rien fait, ne pas répéter l'équation dans « Ta résolution » ; mettre les quatre boutons d'aide sur une seule ligne.",
    "ou": "modules/question.js, epm.css",
    "page": "modules/seance.html",
-   "commit": "3343600",
+   "commit": "3343600 acac638",
    "avant": "captures/03.jpg",
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Les quatre aides sont sur une ligne, l'équation n'apparaît dans « Ta résolution » qu'après la première étape juste, l'en-tête et la consigne sont plus courts. À 390 × 844 px, « Vérifier l'étape » est visible dès le début pour la plupart des compétences ; il reste sous l'écran pour les équations les plus hautes (sinus, racines, puissances) et pour les questions à plusieurs équations."
+   "fait": "Les quatre aides sont sur une ligne, l'équation n'apparaît dans « Ta résolution » qu'après la première étape juste, l'en-tête et la consigne sont plus courts. « Vérifier l'étape » reste collé en bas de l'écran tant que l'éditeur dépasse : le bouton est visible dès que l'éditeur l'est, pour les 23 compétences essayées (360 à 1 280 px de large), questions à plusieurs équations comprises."
   }
  ],
  "phase": "resultat"
