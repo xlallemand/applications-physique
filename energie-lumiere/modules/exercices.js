@@ -39,7 +39,7 @@
   const pr = (a, b) => proche(a, b, .02);
   const HV = '6,63 × 10<sup>−34</sup>', CV = '3,00 × 10<sup>8</sup>';
   // fabriques de parties
-  const choix = (q, options, bonne, correction, opts) => Object.assign({ type: 'choix', q, options, bonne, correction, melanger: false, colonne: options.some(x => x.label.replace(/<[^>]+>/g, '').length > 24) }, opts);
+  const choix = (q, options, bonne, correction, opts) => Object.assign({ type: 'choix', q, options, bonne, correction, colonne: options.some(x => x.label.replace(/<[^>]+>/g, '').length > 24) }, opts);
   const nombre = (q, label, valeur, unite, correction, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, correction, signe: false }, opts);
   const scient = (q, label, valeur, unite, correction, opts) => Object.assign({ type: 'sci', q, label, valeur, unite, correction, cs: 2, rel: .02 }, opts);
   const donneeH = `<p class="ph-donnees">Donnée : constante de Planck h = ${HV} J·s.</p>`;
