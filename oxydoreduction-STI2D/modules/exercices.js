@@ -140,9 +140,9 @@
     parties: () => {
       const esp = [[FE3, 2], ['Cu', 1], [FE2, 2], [CU2, 1]];
       const especes = [sp(FE3, 2, 'ions fer(III)'), sp('Cu', 1, 'cuivre', 64), sp(FE2, 2, 'ions fer(II)'), sp(CU2, 1, 'ions cuivre')];
-      const M1 = methode({ especes, produits: 2, depart: { k: 0, c: 0.25, V: 30 }, cible: { k: 3, quoi: 'c', V: 30 }, autres: [1, 2], cs: 2,
+      const M1 = methode({ especes, produits: 2, depart: { k: 0, c: 0.25, V: 30 }, cible: { k: 3, quoi: 'c', V: 30 }, autres: [1, 2], cs: 3,
         q: { nA: 'Calcule la quantité de matière d\'ions Fe<sup>3+</sup> (V en litres).', nB: 'Quelle est la quantité de matière de Cu<sup>2+</sup> formé ?', res: 'Le volume restant constant, quelle est la concentration en ions Cu<sup>2+</sup> ?' } });
-      const M2 = methode({ especes, produits: 2, depart: { k: 0, n: M1.nA }, cible: { k: 1, quoi: 'm', M: 64 }, cs: 2, sans: ['schema'],
+      const M2 = methode({ especes, produits: 2, depart: { k: 0, n: M1.nA }, cible: { k: 1, quoi: 'm', M: 64 }, cs: 3, sans: ['schema'],
         q: { relation: 'Masse de cuivre consommé : quelle relation relie n(Fe<sup>3+</sup>) et n(Cu) ?', nB: 'Calcule la quantité de matière de cuivre consommé.', res: 'Quelle est la masse de cuivre Cu consommé ?' } });
       return [
         orienter([{ html: `Fe<sup>3+</sup> + ${E} = Fe<sup>2+</sup>`, inv: false, oriente: `Fe<sup>3+</sup> + ${E} → Fe<sup>2+</sup>`, role: 'réduction' },
