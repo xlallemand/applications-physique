@@ -35,11 +35,12 @@ const n3 = v => fmt(+v.toPrecision(3));
 // produit exact U × I (« 1 035 VA »), intensité à 3 chiffres significatifs (« 4,00 A »)
 const ex = v => fmt(Math.round(v)), n3i = v => fmt(v, v < 10 ? 2 : 1);
 // options de QCM numériques : la bonne réponse et des erreurs fréquentes, toutes différentes
+// (fausses : [valeur, explication] ; les explications vont dans p.indices par optionsNum(...).indices)
 function optionsNum(bonne, fausses, unite) {
-  const vues = new Set([bonne]);
+  const vues = new Set([bonne]), indices = {};
   const L = [{ id: 'ok', label: `${bonne}${unite ? ' ' + unite : ''}` }];
-  fausses.forEach((f, k) => { if (!vues.has(f)) { vues.add(f); L.push({ id: 'f' + k, label: `${f}${unite ? ' ' + unite : ''}` }); } });
-  return L;
+  fausses.forEach(([f, pourquoi], k) => { if (!vues.has(f)) { vues.add(f); indices['f' + k] = `${f}${unite ? ' ' + unite : ''} ${pourquoi}`; L.push({ id: 'f' + k, label: `${f}${unite ? ' ' + unite : ''}` }); } });
+  return { options: L, indices };
 }
 const sub = (x, i) => `${x}<sub>${i}</sub>`;
 const UEFF = sub('U', 'eff'), IEFF = sub('I', 'eff'), PU = sub('P', 'u'), PP = sub('P', 'perdue');
@@ -198,37 +199,37 @@ const G3 = [
   function calcS() {
     const I = hasard([1.5, 2.5, 3.2, 4.5, 6.5, 8]), S = 230 * I;
     return { theme: 'Calcul', parties: [{ type: 'choix', q: `Un appareil est alimenté sous 230 V et absorbe ${fmt(I)} A. Sa puissance apparente vaut :`,
-      options: optionsNum(ex(S), [n3(230 + I), n3(S * Math.SQRT2), n3(S / Math.SQRT2)], 'VA'), bonne: 'ok',
+      ...optionsNum(ex(S), [[n3(230 + I), `= 230 + ${fmt(I)} : la tension et l'intensité se multiplient.`], [n3(S * Math.SQRT2), `= ${UEFF} × ${IEFF} × √2 : les valeurs données sont déjà efficaces, pas de √2.`], [n3(S / Math.SQRT2), `= ${UEFF} × ${IEFF} / √2 : les valeurs données sont déjà efficaces, pas de √2.`]], 'VA'), bonne: 'ok',
       indice: `S = ${UEFF} × ${IEFF}.`, solution: `S = 230 × ${fmt(I)} = ${ex(S)} VA` }] };
   },
   function calcP() {
     const m = moteur(), P = m.S * m.k;
     return { theme: 'Calcul', parties: [{ type: 'choix', q: `Un moteur alimenté sous 230 V absorbe ${fmt(m.I, 1)} A, avec un facteur de puissance cos φ = ${fmt(m.k, 2)}. Sa puissance active vaut :`,
-      options: optionsNum(n3(P), [n3(m.S), n3(m.S / m.k), n3(230 * m.k)], 'W'), bonne: 'ok',
+      ...optionsNum(n3(P), [[n3(m.S), `= ${UEFF} × ${IEFF} : c'est la puissance apparente S. Il manque le facteur cos φ.`], [n3(m.S / m.k), '= S / cos φ : on multiplie par cos φ (P est plus petite que S).'], [n3(230 * m.k), `= ${UEFF} × cos φ : il manque l'intensité ${IEFF}.`]], 'W'), bonne: 'ok',
       indice: `P = ${UEFF} × ${IEFF} × cos φ.`, solution: `P = 230 × ${fmt(m.I, 1)} × ${fmt(m.k, 2)} ≈ ${n3(P)} W` }] };
   },
   function calcK() {
     const m = moteur();
     return { theme: 'Calcul', parties: [{ type: 'choix', q: `Un appareil a une puissance apparente S = ${fmt(m.S)} VA et une puissance active P = ${fmt(m.P)} W. Son facteur de puissance vaut :`,
-      options: optionsNum(fmt(m.P / m.S, 2), [fmt(m.S / m.P, 2), fmt(1 - m.P / m.S, 2)], ''), bonne: 'ok',
+      ...optionsNum(fmt(m.P / m.S, 2), [[fmt(m.S / m.P, 2), '= S / P : le rapport est inversé (k est inférieur à 1).'], [fmt(1 - m.P / m.S, 2), '= 1 − P / S : k est le rapport P / S lui-même.']], ''), bonne: 'ok',
       indice: 'k = P / S (il est inférieur à 1).', solution: `k = P / S = ${fmt(m.P)} / ${fmt(m.S)} ≈ ${fmt(m.P / m.S, 2)}` }] };
   },
   function calcPu() {
     const m = moteur(), Pu = m.P * m.eta / 100;
     return { theme: 'Calcul', parties: [{ type: 'choix', q: `Un moteur reçoit une puissance active de ${fmt(m.P)} W. Son rendement est de ${m.eta} %. Sa puissance utile vaut :`,
-      options: optionsNum(n3(Pu), [n3(m.P / (m.eta / 100)), n3(m.P - Pu), n3(m.P - m.eta)], 'W'), bonne: 'ok',
+      ...optionsNum(n3(Pu), [[n3(m.P / (m.eta / 100)), '= P / η : la puissance utile est plus petite que P, on multiplie par η.'], [n3(m.P - Pu), '= P − η × P : c\'est la puissance perdue.'], [n3(m.P - m.eta), `= P − ${m.eta} : le rendement est un pourcentage de P, pas une puissance à soustraire.`]], 'W'), bonne: 'ok',
       indice: `${PU} = η × P, avec η = ${fmt(m.eta / 100, 2)}.`, solution: `${PU} = ${fmt(m.eta / 100, 2)} × ${fmt(m.P)} ≈ ${n3(Pu)} W` }] };
   },
   function calcPp() {
     const m = moteur(), Pu = m.P * m.eta / 100;
     return { theme: 'Calcul', parties: [{ type: 'choix', q: `Un moteur reçoit une puissance active de ${fmt(m.P)} W. Son rendement est de ${m.eta} %. La puissance perdue vaut :`,
-      options: optionsNum(n3(m.P - Pu), [n3(Pu), n3(m.P + Pu), n3(m.S - m.P)], 'W'), bonne: 'ok',
+      ...optionsNum(n3(m.P - Pu), [[n3(Pu), `= η × P : c'est la puissance utile ${PU}. Il reste à calculer P − ${PU}.`], [n3(m.P + Pu), `= P + ${PU} : les pertes sont une partie de P, il faut soustraire.`], [n3(m.S - m.P), '= S − P : cette différence n\'est pas une puissance perdue.']], 'W'), bonne: 'ok',
       indice: `Calcule d'abord ${PU} = η × P, puis ${PP} = P − ${PU}.`, solution: `${PU} = ${fmt(m.eta / 100, 2)} × ${fmt(m.P)} ≈ ${n3(Pu)} W, donc ${PP} = P − ${PU} ≈ ${n3(m.P - Pu)} W` }] };
   },
   function calcI() {
     const m = moteur(), I = m.P / (m.U * m.k);
     return { theme: 'Calcul', parties: [{ type: 'choix', q: `Un moteur qui absorbe une puissance de ${fmt(m.P)} W est alimenté sous 230 V, avec un facteur de puissance de ${fmt(m.k, 2)}. L'intensité efficace du courant vaut :`,
-      options: optionsNum(n3i(I), [n3i(m.P / m.U), n3i(m.P * m.k / m.U), n3i(I * Math.SQRT2)], 'A'), bonne: 'ok',
+      ...optionsNum(n3i(I), [[n3i(m.P / m.U), `= P / ${UEFF} : tu as oublié le facteur de puissance cos φ.`], [n3i(m.P * m.k / m.U), `= P × cos φ / ${UEFF} : cos φ se place au dénominateur.`], [n3i(I * Math.SQRT2), `= ${IEFF} × √2 : c'est l'intensité maximale, pas l'intensité efficace.`]], 'A'), bonne: 'ok',
       indice: `P = ${UEFF} × ${IEFF} × cos φ, donc ${IEFF} = P / (${UEFF} × cos φ).`, solution: `${IEFF} = P / (${UEFF} × cos φ) = ${fmt(m.P)} / (230 × ${fmt(m.k, 2)}) ≈ ${n3i(I)} A` }] };
   },
 ];
