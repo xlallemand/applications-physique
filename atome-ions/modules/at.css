@@ -181,7 +181,7 @@ sub, sup { font-size: .7em; line-height: 0; }
   /* tout l'écran s'il est assez haut (54 px : bandeau du sommaire) ; sinon la page défile et le dessin garde au moins 185 px */
   .at-sim { height: auto; min-height: calc(100vh - 54px - 36px); min-height: calc(100dvh - 54px - 36px); gap: 8px; }
   .at-sim-tete { display: none; }          /* le bandeau du sommaire dit déjà où l'on est */
-  .at-sim-corps { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(min-content, 1fr) 262px; flex: 1 0 auto; gap: 8px; }
+  .at-sim-corps { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(min-content, 1fr) minmax(262px, max-content); flex: 1 0 auto; gap: 8px; }
   .at-sim-onglets .pe-bouton { flex: 0 0 auto; min-height: 40px; padding: 0 10px; }
   .at-sim-scene { padding: 6px 8px; gap: 4px; }
   .at-sim-dessins { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(185px, 1fr) auto; flex: 1 0 auto; gap: 4px; min-height: 0; }
