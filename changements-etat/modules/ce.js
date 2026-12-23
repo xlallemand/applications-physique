@@ -180,10 +180,19 @@
   // valeur affichée par « Afficher la réponse »
   function affichage(p) {
     if (p.affiche) return p.affiche;
+    if (p.entier || p.dec != null) return fmt(p.valeur, p.entier ? 0 : p.dec);
     if (p.cs) return cs(p.valeur, p.cs);
-    if (p.dec != null) return fmt(p.valeur, p.dec);
-    if (p.tol != null && p.tol >= 1e-4) return fmt(p.valeur, Math.max(0, Math.ceil(-Math.log10(2 * p.tol) - 1e-9)));
-    return fmt(p.valeur);
+    const v = p.valeur, n = (/(\d|deux|trois) chiffres significatifs(?! au plus)/.exec(p.q || '') || [])[1];
+    if (n && v) {                                              // « 2 chiffres significatifs » : 3,0 et pas 3
+      const k = { deux: 2, trois: 3 }[n] || +n, r = +v.toPrecision(k), d = k - 1 - Math.floor(Math.log10(Math.abs(r)) + 1e-9);
+      return d > 0 ? fmt(r, d) : fmt(r);
+    }
+    if (p.tol != null && p.tol >= 1e-4) {                      // zéros inutiles retirés (14 et pas 14,00), sauf arrondi demandé
+      const d = Math.max(0, Math.ceil(-Math.log10(2 * p.tol) - 1e-9));
+      return !/dixième|centième|décimale/.test(p.q || '') && Math.abs(+v.toFixed(d) - v) < 1e-9 ? fmt(v) : fmt(v, d);
+    }
+    // sinon : la valeur exacte si elle est courte, 3 chiffres significatifs si elle ne l'est pas
+    return Number.isInteger(v) || p.tol != null || p.rel < .005 || Math.abs(v - +v.toPrecision(4)) < 1e-9 * Math.abs(v) ? fmt(v) : fmt(+v.toPrecision(3));
   }
 
   // Valeur numérique : p.label, p.valeur, p.tol (écart absolu) ou p.rel (écart relatif), p.unite, p.diag(v), p.indice
@@ -879,7 +888,8 @@
     /* courbe de chauffage de l'eau T(t) : paliers à 0 °C et 100 °C ; o.etapes : flèches Q₁ … Q₅ du schéma ;
        o.sans : sans les noms des états */
     palier(o) {
-      const W = 560, H = 270, x0 = 52, y0 = 232, Y = T => y0 - (T + 30) * 1.3, X = t => x0 + t * 50;
+      // o.etroit : version des téléphones (paliers plus courts, textes à leur taille)
+      const e = !!o.etroit, W = e ? 340 : 560, H = 270, x0 = e ? 44 : 52, y0 = 232, Y = T => y0 - (T + 30) * 1.3, X = t => x0 + t * (e ? 29 : 50);
       const pts = [[0, -20], [1.2, 0], [3.4, 0], [5, 100], [8.6, 100], [9.4, 120]];
       let s = ligne(x0, Y(0), X(3.4), Y(0), 'ce-repere') + ligne(x0, Y(100), X(8.6), Y(100), 'ce-repere');
       s += ligne(x0, y0, W - 14, y0, 'ph-axe') + ligne(x0, y0, x0, 12, 'ph-axe');
@@ -889,10 +899,10 @@
       s += `<path d="${pts.map((p, k) => (k ? 'L' : 'M') + f1(X(p[0])) + ',' + f1(Y(p[1]))).join('')}" class="ce-courbe"/>`;
       if (!o.sans) {
         // (« glace » sous la montée : ni sur la courbe, ni sur les pointillés de 0 °C)
-        s += txt(X(.85), Y(-22), 'glace', 'ce-t-l') + txt(X(2.3), Y(0) - 10, 'glace + eau', 'ce-t-l', 'middle');
-        s += txt(X(3.9) - 8, Y(55), 'eau', 'ce-t-l', 'end') + txt(X(6.8), Y(100) - 10, 'eau + vapeur', 'ce-t-l', 'middle');
-        s += txt(X(9.1), Y(120) - 8, 'vapeur', 'ce-t-l', 'middle');
-        if (!o.etapes) s += txt(X(2.3), Y(0) + 20, 'fusion', 'ce-t-p', 'middle') + txt(X(6.8), Y(100) + 20, 'ébullition', 'ce-t-p', 'middle');
+        s += txt(X(.85), Y(-22), 'glace', 'ce-t-l') + txt(X(e ? 1.85 : 2.3), Y(0) - 10, 'glace + eau', 'ce-t-l', 'middle');
+        s += txt(X(3.9) - 8, Y(55), 'eau', 'ce-t-l', 'end') + txt(X(e ? 6.2 : 6.8), Y(100) - 10, 'eau + vapeur', 'ce-t-l', 'middle');
+        s += e ? txt(W - 6, Y(120) - 8, 'vapeur', 'ce-t-l', 'end') : txt(X(9.1), Y(120) - 8, 'vapeur', 'ce-t-l', 'middle');
+        if (!o.etapes) s += txt(X(e ? 3.1 : 2.3), Y(0) + 20, 'fusion', 'ce-t-p', 'middle') + txt(X(6.8), Y(100) + 20, 'ébullition', 'ce-t-p', 'middle');
       }
       if (o.etapes) {
         // une étiquette Q par segment : à droite des montées, sous les paliers
@@ -944,6 +954,8 @@
   };
   function dessin(type, o) {
     const d = DESSINS[type](o || {});
+    // courbe de chauffage : une version large et une version pour téléphone (ce.css affiche la bonne)
+    if (type === 'palier') { const v = DESSINS.palier(Object.assign({}, o, { etroit: true })); return svg(d.W, d.H, d.svg, d.aria, 'ce-dessin ce-d-palier ce-large') + svg(v.W, v.H, v.svg, v.aria, 'ce-dessin ce-d-palier ce-etroit'); }
     return svg(d.W, d.H, d.svg, d.aria, 'ce-dessin ce-d-' + type);
   }
   // dessin avec des cases posées dessus ; sur un écran étroit, les cases passent sous le dessin, repérées par leur numéro
@@ -1038,7 +1050,7 @@
 
   function geoDiag(W) {
     const H = Math.round(Math.min(440, Math.max(300, W * .74)));
-    const g = 68, d = 14, h = 18, b = 36, L = W - g - d, Hh = H - h - b;
+    const g = 68, d = 14, h = 34, b = 36, L = W - g - d, Hh = H - h - b;
     return { W, H, g, d, h, b, L, Hh, xu: u => g + u * L, yv: v => h + Hh - v * Hh, X: T => g + XU(T) * L, Y: P => h + Hh - yP(P) * Hh };
   }
   // tracé d'une courbe v = f(u) ou u = f(v) en pixels
@@ -1094,7 +1106,7 @@
     // axes
     s += ligne(x0, y0, G.xu(1) + 6, y0, 'ph-axe') + ligne(x0, y0, x0, G.yv(1) - 6, 'ph-axe');
     s += `<path d="M${f1(G.xu(1) + 12)},${f1(y0)} l-9,-4.5 v9 Z M${f1(x0)},${f1(G.yv(1) - 12)} l-4.5,9 h9 Z" class="ph-fleche"/>`;
-    s += txt(G.W - 4, G.H - 4, o.livre ? 'température (K)' : 'température (°C)', 'ph-axe-nom', 'end') + txt(x0 + 8, G.yv(1) + 6, o.livre ? 'pression (kPa)' : 'pression (bar)', 'ph-axe-nom');
+    s += txt(G.W - 4, G.H - 4, o.livre ? 'température (K)' : 'température (°C)', 'ph-axe-nom', 'end') + txt(x0 + 8, G.yv(1) - 12, o.livre ? 'pression (kPa)' : 'pression (bar)', 'ph-axe-nom');
     // points triple et critique
     s += `<circle cx="${f1(G.xu(TP[0]))}" cy="${f1(G.yv(TP[1]))}" r="4.5" class="ce-pt-fixe"/><circle cx="${f1(G.xu(CP[0]))}" cy="${f1(G.yv(CP[1]))}" r="4.5" class="ce-pt-fixe"/>`;
     s += txt(G.xu(TP[0]) + 8, G.yv(TP[1]) + 16, 'point triple', 'ce-t-pt');
@@ -1102,7 +1114,7 @@
     // noms des courbes (fusion : à droite de la courbe ; vaporisation : en dessous ; sublimation : au-dessus)
     if (o.courbes) {
       const p = G.W < 440, cc = p ? 'ce-t-courbe petit' : 'ce-t-courbe';
-      s += nomCourbe(C.fus, .74, -14, 'fusion', cc) + nomCourbe(C.vap, .7, -14, 'vaporisation', cc) + nomCourbe(C.sub, p ? .56 : .5, 5, 'sublimation', cc);
+      s += nomCourbe(C.fus, .74, -14, 'fusion', cc) + nomCourbe(C.vap, .7, -14, 'vaporisation', cc) + (p ? txt(x0 + 34, y0 - 5, 'sublimation', cc) : nomCourbe(C.sub, .42, 6, 'sublimation', cc));
     }
     // noms des zones
     if (o.noms !== false) {
@@ -1171,12 +1183,12 @@
     let s = `<path d="${chemin(sub)}" class="ce-courbe"/><path d="${chemin(vap)}" class="ce-courbe"/><path d="${chemin(fus)}" class="ce-courbe"/>`;
     s += ligne(x0, y0, G.xu(1) + 6, y0, 'ph-axe') + ligne(x0, y0, x0, G.yv(1) - 6, 'ph-axe');
     s += `<path d="M${f1(G.xu(1) + 12)},${f1(y0)} l-9,-4.5 v9 Z M${f1(x0)},${f1(G.yv(1) - 12)} l-4.5,9 h9 Z" class="ph-fleche"/>`;
-    s += txt(G.W - 4, G.H - 4, 'température T', 'ph-axe-nom', 'end') + txt(x0 + 8, G.yv(1) + 6, 'pression P', 'ph-axe-nom');
+    s += txt(G.W - 4, G.H - 4, 'température T', 'ph-axe-nom', 'end') + txt(x0 + 8, G.yv(1) - 12, 'pression P', 'ph-axe-nom');
     s += `<circle cx="${f1(G.xu(TPE[0]))}" cy="${f1(G.yv(TPE[1]))}" r="4.5" class="ce-pt-fixe"/><circle cx="${f1(G.xu(CPE[0]))}" cy="${f1(G.yv(CPE[1]))}" r="4.5" class="ce-pt-fixe"/>`;
     s += txt(G.xu(TPE[0]) + 8, G.yv(TPE[1]) + 16, 'point triple', 'ce-t-pt') + txt(G.xu(CPE[0]) + 2, G.yv(CPE[1]) - 9, 'point critique', 'ce-t-pt', 'end');
     if (o.courbes) {
       const cc = G.W < 440 ? 'ce-t-courbe petit' : 'ce-t-courbe';
-      s += nomCourbe(fus, .62, 5, 'fusion', cc) + nomCourbe(vap, .66, -14, 'vaporisation', cc) + nomCourbe(sub, .6, 5, 'sublimation', cc);
+      s += nomCourbe(fus, .62, 5, 'fusion', cc) + nomCourbe(vap, .66, -14, 'vaporisation', cc) + nomCourbe(sub, .5, 6, 'sublimation', cc);
     }
     const cz = G.W < 440 ? 'ce-t-zone petit' : 'ce-t-zone';
     ['s', 'l', 'g'].forEach(e => {
