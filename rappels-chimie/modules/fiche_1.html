@@ -31,6 +31,9 @@ document.getElementById('fiche').innerHTML = `
     <div class=\"cle\"><p><b>Titre massique</b> : pas de formule à retenir entre t, c<sub>m</sub> et ρ<sub>solution</sub>. On refait la méthode à chaque fois : pour un volume V quelconque de solution, m<sub>espèce</sub> = c<sub>m</sub> × V et m<sub>solution</sub> = ρ<sub>solution</sub> × V, puis t = m<sub>espèce</sub> / m<sub>solution</sub> (V se simplifie).</p></div>
     <p><b>Concentration massique et molaire</b> : moyen mnémotechnique.</p>${RC.mnemo()}</section>
   <div class="er-actions som-fiche-liens"><a class="btn-secondary" href="module_1_carte.html">Revoir la carte</a><a class="btn-secondary" href="module_2_questions.html">Questions sur les formules</a></div>`;
+// téléphone : la carte s'ouvre centrée sur n
+const cadre = document.querySelector('.rc-fiche-carte');
+cadre.scrollLeft = (cadre.scrollWidth - cadre.clientWidth) / 2;
 RC.menu('fiche_1');
 </script>
 </body>

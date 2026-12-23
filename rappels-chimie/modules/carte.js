@@ -270,7 +270,7 @@
 
   // récapitulatif de toutes les formules (sert aussi de fiche)
   function carteRecap() {
-    return `<div class="crs-defile"><table class="som-tab rc-recap"><thead><tr><th>Formule de base</th><th>Grandeur isolée, méthode</th><th>Unités</th></tr></thead><tbody>
+    return `<div class="som-defile"><table class="som-tab rc-recap"><thead><tr><th>Formule de base</th><th>Grandeur isolée, méthode</th><th>Unités</th></tr></thead><tbody>
       ${LIENS.map(l => `<tr><td>${l.tag ? `<span class="rc-tag-h">${l.tag}</span><br>` : ''}<b>${l.html}</b></td><td>${l.formes.join('<br>')}</td><td>${[noeud(l.a), noeud(l.b)].map(n => `${svgHtml(n.s)} en ${n.u}`).join('<br>')}</td></tr>`).join('')}
       </tbody></table></div>`;
   }

@@ -202,7 +202,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .rc-formes > span { background: var(--paper); border-radius: 12px; padding: 4px 10px; font-weight: 700; }
 .rc-lienf { border: none; background: var(--cle-bg); color: var(--accent-ink); border-radius: 12px; padding: 4px 10px; font: 700 .9rem var(--font-sans); cursor: pointer; min-height: 40px; margin: 2px 0; }
 .rc-p-mod a { font-weight: 700; color: var(--accent-ink); }
-.rc-recap td { white-space: normal; text-align: left; vertical-align: top; line-height: 1.5; }
+.som-tab.rc-recap td { white-space: normal; text-align: left; vertical-align: top; line-height: 1.5; }
 /* dessin de la carte : couleur de chaque zone (--zc), grandeurs très visibles, formules discrètes */
 .rc-z1 { --zc: var(--orga-ram-1); }
 .rc-z2 { --zc: var(--orga-ram-2); }
@@ -272,6 +272,13 @@ sub, sup { font-size: .7em; line-height: 0; }
 .rc-complexe .er-actions { margin-top: 10px; gap: 8px; }
 .rc-complexe-etapes { margin-top: 12px; padding: 10px 12px; border-left: 4px solid var(--cle-line); border-radius: 4px 12px 12px 4px; background: var(--paper); }
 .rc-fiche-carte svg { display: block; width: 100%; max-width: 720px; margin: 0 auto; height: auto; }
+/* téléphone : la carte garde une taille lisible et défile dans son cadre */
+@media (max-width: 640px) {
+  .rc-fiche-carte { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .rc-fiche-carte svg { width: 760px; max-width: none; margin: 0; }
+  .som-fiche .rc-recap { min-width: 620px; }
+  .som-fiche .rc-recap td:first-child { width: 32%; }
+}
 
 /* projection en classe (pages <html class="projection">, assets/projection.css) :
    schéma de la dilution (assets/dilution.css) agrandi d'un bloc */
