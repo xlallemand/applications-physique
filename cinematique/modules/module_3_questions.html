@@ -31,9 +31,10 @@ const nz = () => { let k; do { k = entre(-9, 9); } while (!k); return k; };
 
 /* ---------- Notation ---------- */
 function notation() {
-  const f = hasard(FONCTIONS), v = Math.random() < .8 ? 't' : hasard(['x', 'u', 's']);
+  // la variable ne porte jamais le nom de la fonction (pas de « x(x) »)
+  const f = hasard(FONCTIONS), v = Math.random() < .8 ? 't' : hasard(['x', 'u', 's'].filter(k => k !== f)), autre = v !== 't' ? 't' : f === 'x' ? 'u' : 'x';
   if (Math.random() < .5) return choix('Notation', `La dérivée de ${f}(${v}) par rapport à ${v} se note :`,
-    [o('ok', dd(f, v)), o('a', fr('d' + v, 'd' + f)), o('b', fr(f, v)), o('c', fr('d' + f, 'd' + (v === 't' ? 'x' : 't')))], 'ok',
+    [o('ok', dd(f, v)), o('a', fr('d' + v, 'd' + f)), o('b', fr(f, v)), o('c', fr('d' + f, 'd' + autre))], 'ok',
     `${f}'(${v}) = ${dd(f, v)} : en haut la fonction, en bas la variable.`, 'En haut : d + la fonction. En bas : d + la variable.');
   return choix('Notation', `${dd(f, v)} est :`, [o('ok', `la dérivée de ${f} par rapport à ${v}`), o('a', `la dérivée de ${v} par rapport à ${f}`), o('b', `${f} divisé par ${v}`), o('c', `la valeur de ${f} pour ${v} = d`)], 'ok',
     `${dd(f, v)} = ${f}'(${v}).`, 'En haut la fonction, en bas la variable.', { colonne: true });
