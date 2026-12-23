@@ -499,8 +499,9 @@ window.SUIVI = {
    "dossier": "ondes-electromagnetiques",
    "titre": "Chapitre 19 : Ondes électromagnétiques",
    "groupe": "Terminale STI2D",
-   "etape": "audit-en-cours",
-   "prefixe": "EM"
+   "etape": "choix",
+   "prefixe": "EM",
+   "note": "11 propositions"
   },
   {
    "dossier": "atome-ions",
