@@ -159,6 +159,7 @@
 .er-score small { font-size: 1.4rem; color: var(--ink-3); }
 
 /* ---------- petits éléments communs ---------- */
+.eq-mode { margin-top: 14px; }
 .eq-petit { font-size: .86rem; color: var(--ink-2); line-height: 1.45; }
 .eq-h3 { margin: 0 0 8px; font-size: 1.08rem; font-weight: 800; letter-spacing: -.01em; }
 .eq-lab { display: block; margin: 14px 0 6px; font-size: .78rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); }

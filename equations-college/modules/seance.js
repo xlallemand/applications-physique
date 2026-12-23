@@ -269,7 +269,9 @@
       });
       c.appendChild(ul);
       c.appendChild(el('div', 'cle', '<b class="cle-titre">Barème.</b> 2 points pour une équation résolue sans erreur, 1 point après une erreur, 0 si tu affiches la solution. Le rappel, les indices et l’exemple sont gratuits. Note sur 20.'));
-      c.appendChild(el('p', 'eq-petit', 'Écris ta résolution ligne par ligne, comme sur ta feuille : une équation par ligne, jusqu’à x = un nombre. Avec le pavé, la touche ' + '<b class="eq-x">x</b>' + ' (en couleur) écrit l’inconnue, la touche × multiplie. ' + X.AIDE_CLAVIER));
+      c.appendChild(el('p', 'eq-petit eq-mode', 'Écris ta résolution ligne par ligne, comme sur ta feuille : une équation par ligne, jusqu’à x = un nombre. Avec le pavé, la touche ' + '<b class="eq-x">x</b>' + ' (en couleur) écrit l’inconnue, la touche × multiplie.'));
+      // raccourcis : seulement avec un vrai clavier (ordinateur)
+      if (matchMedia('(hover: hover) and (pointer: fine)').matches) c.appendChild(el('p', 'eq-petit', '<b>Au clavier :</b> x pour l’inconnue, « = », « * » pour ×, « : » pour ÷, « / » pour une fraction, flèches pour te déplacer, Entrée pour vérifier.'));
       const r = el('div', 'er-actions');
       r.appendChild(bouton('btn-primary', 'Commencer →', () => question()));
       r.appendChild(bouton('btn-small', '⚙ Changer les compétences', EQ.ouvrirReglages));
