@@ -427,7 +427,9 @@ window.SUIVI = {
    "dossier": "changements-etat",
    "titre": "Chapitre 11 : Changements d'état et transferts thermiques",
    "groupe": "Terminale STI2D",
-   "etape": "a-auditer"
+   "etape": "choix",
+   "prefixe": "CE",
+   "note": "9 propositions"
   },
   {
    "dossier": "radioactivite",
