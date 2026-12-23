@@ -603,7 +603,9 @@ window.SUIVI = {
    "dossier": "lentilles",
    "titre": "Image par une lentille convergente",
    "groupe": "Autres applications",
-   "etape": "a-auditer"
+   "etape": "choix",
+   "prefixe": "LC",
+   "note": "4 propositions"
   },
   {
    "dossier": "nomenclature-1re",
