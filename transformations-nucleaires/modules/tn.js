@@ -787,6 +787,9 @@
     ['Bk', 'berkélium'], ['Cf', 'californium'], ['Es', 'einsteinium'], ['Fm', 'fermium']];
   const symboleDe = Z => ELEMENTS[Z][0];
   const nomDe = Z => ELEMENTS[Z][1];
+  // article devant un nom d'élément (suivi ou non de A) : « l'azote 13 », « du cobalt », « de l'iode », « d'iode 131 »
+  const elide = nom => /^([aeéèiouy]|hy|hé)/i.test(nom);
+  const le = nom => (elide(nom) ? 'l\'' : 'le ') + nom, du = nom => (elide(nom) ? 'de l\'' : 'du ') + nom, de = nom => (elide(nom) ? 'd\'' : 'de ') + nom;
   const zDe = s => ELEMENTS.findIndex(e => e && e[0] === s);
 
   /* ---------- Écriture d'un noyau ᴬ_Z X et d'une équation ---------- */
@@ -1349,7 +1352,7 @@
     MOINS, fmt, cs, sci, lire, proche, fr, rac, V, demo, unite, o, fq, el, secouer, melanger, hasard, entre, champ, PARTIES, versCours, boutonValider, CALC,
     question, serie, confettis, fig, monter, outil, cap, fenetre, T12, dd, ex,
     ENCRE, ENCRE2, ENCRE3, COUL, POLICE, f1, fl, txt, svg,
-    ESP, signe, ELEMENTS, symboleDe, nomDe, zDe, nuc, n, nucDe, coef, equation, PARTICULES, typeDe, NOYAUX, desintegration, droiteDe, equationDe,
+    ESP, signe, ELEMENTS, symboleDe, nomDe, le, du, de, cap, zDe, nuc, n, nucDe, coef, equation, PARTICULES, typeDe, NOYAUX, desintegration, droiteDe, equationDe,
     outilEquation, partieEquation, outilTableau, partieTableau, geo, tPour, svgGraphe, figCourbe, outilLecture, partieLecture,
     PLAN, menu, accueil,
   });

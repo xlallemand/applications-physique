@@ -52,21 +52,21 @@ function qActivite() {
 function qN() {
   const x = hasard(ISO), l = Math.log(2) / x.th, N0 = hasard([1.0e20, 5.0e18, 2.4e16, 8.0e15]), t = +(x.th * hasard([.4, .7, 1.5, 2.6, 3.3])).toPrecision(2);
   const N = N0 * Math.exp(-l * t);
-  return { theme: 'Loi de décroissance', enonce: `<p>Un échantillon de ${x.nom} contient N<sub>0</sub> = ${sci(N0, 2)} noyaux ; λ = ${sci(l, 3)} ${x.uu}<sup>−1</sup>.</p>`,
+  return { theme: 'Loi de décroissance', enonce: `<p>Un échantillon ${TN.de(x.nom)} contient N<sub>0</sub> = ${sci(N0, 2)} noyaux ; λ = ${sci(l, 3)} ${x.uu}<sup>−1</sup>.</p>`,
     parties: [{ type: 'sci', q: `Combien en reste-t-il au bout de ${fmt(t)} ${x.u} ?`, label: 'N =', valeur: N, unite: 'noyaux', calc: true,
       diag: v => (proche(v, N0 * Math.exp(l * t), .05) ? 'L\'exposant est négatif : e<sup>−λt</sup>.' : 'N = N<sub>0</sub>e<sup>−λt</sup>.'),
       solution: demo([`N = N<sub>0</sub> ${ex('−λt')}`, `= ${sci(N0, 2)} × e<sup>−${sci(l, 3)} × ${fmt(t)}</sup>`, `≈ ${c_(sci(N, 2) + ' noyaux')}`]) }] };
 }
 function qDemiVie() {
   const x = hasard(ISO), l = +(Math.log(2) / x.th).toPrecision(3), th = Math.log(2) / l;
-  return { theme: 'Demi-vie', enonce: `<p>La constante radioactive du ${x.nom} vaut λ = ${sci(l, 3)} ${x.uu}<sup>−1</sup>.</p><p>On donne : ${T12} = ${fr('ln 2', 'λ')}</p>`,
+  return { theme: 'Demi-vie', enonce: `<p>La constante radioactive ${TN.du(x.nom)} vaut λ = ${sci(l, 3)} ${x.uu}<sup>−1</sup>.</p><p>On donne : ${T12} = ${fr('ln 2', 'λ')}</p>`,
     parties: [{ type: 'nombre', q: `Calcule sa demi-vie (en ${x.u}).`, label: `${T12} =`, valeur: th, rel: .02, unite: x.u, calc: true, signe: false,
       diag: v => (proche(v, l / Math.log(2), .03) ? `${T12} = ln 2 / λ, pas λ / ln 2.` : proche(v, Math.log10(2) / l, .03) ? 'Utilise ln, pas log.' : `${T12} = ln 2 / λ.`),
       solution: demo([`${T12} = ${fr('ln 2', 'λ')}`, `= ${fr('ln 2', sci(l, 3))}`, `≈ ${c_(cs(th, 3) + ' ' + x.u)}`]) }] };
 }
 function qLambda() {
   const x = hasard(ISO), l = Math.log(2) / x.th;
-  return { theme: 'Constante radioactive', enonce: `<p>La demi-vie du ${x.nom} vaut ${T12} = ${fmt(x.th)} ${x.u}.</p><p>On donne : ${T12} = ${fr('ln 2', 'λ')}</p>`,
+  return { theme: 'Constante radioactive', enonce: `<p>La demi-vie ${TN.du(x.nom)} vaut ${T12} = ${fmt(x.th)} ${x.u}.</p><p>On donne : ${T12} = ${fr('ln 2', 'λ')}</p>`,
     parties: [{ type: 'sci', q: `Calcule sa constante radioactive λ (en ${x.uu}<sup>−1</sup>).`, label: 'λ =', valeur: l, unite: `${x.uu}<sup>−1</sup>`, calc: true,
       diag: v => (proche(v, x.th / Math.log(2), .03) ? 'λ = ln 2 / t<sub>1/2</sub>.' : proche(v, 1 / x.th, .03) ? 'N\'oublie pas ln 2.' : 'λ = ln 2 / t<sub>1/2</sub>.'),
       solution: demo([`λ = ${fr('ln 2', T12)}`, `= ${fr('ln 2', fmt(x.th))}`, `≈ ${c_(sci(l, 3) + ' ' + x.uu + '<sup>−1</sup>')}`]) }] };
@@ -107,7 +107,7 @@ function qLecture() {
 // ce qui reste après n demi-vies
 function qReste() {
   const x = hasard(ISO), n = entre(2, 5), N0 = hasard([6.4e15, 3.2e20, 1.6e12, 8.0e18]);
-  return { theme: 'Nombre de demi-vies', enonce: `<p>Un échantillon de ${x.nom} (${T12} = ${fmt(x.th)} ${x.u}) contient N<sub>0</sub> = ${sci(N0, 2)} noyaux.</p>`,
+  return { theme: 'Nombre de demi-vies', enonce: `<p>Un échantillon ${TN.de(x.nom)} (${T12} = ${fmt(x.th)} ${x.u}) contient N<sub>0</sub> = ${sci(N0, 2)} noyaux.</p>`,
     parties: [{ type: 'sci', q: `Combien en reste-t-il au bout de ${fmt(+(n * x.th).toPrecision(4))} ${x.u} ?`, label: 'N =', valeur: N0 / Math.pow(2, n), unite: 'noyaux', calc: true,
       diag: v => (proche(v, N0 / (2 * n), .03) ? `${n} demi-vies : on divise ${n} fois par 2, donc par 2<sup>${n}</sup> = ${Math.pow(2, n)}.` : `Compte les demi-vies : ${fmt(+(n * x.th).toPrecision(4))} / ${fmt(x.th)} = ${n} ; N = N<sub>0</sub>/2<sup>${n}</sup>.`),
       solution: demo([`n = ${fmt(+(n * x.th).toPrecision(4))} / ${fmt(x.th)} = ${n} demi-vies`, `N = N<sub>0</sub> / 2<sup>${n}</sup>`, `= ${sci(N0, 2)} / ${Math.pow(2, n)}`, `= ${c_(sci(N0 / Math.pow(2, n), 2) + ' noyaux')}`]) }] };
@@ -136,7 +136,7 @@ function qSolution() {
 function qAt() {
   const x = hasard(ISO), A0 = hasard([840, 1200, 5.0e4, 3.7e6]), t = +(x.th * hasard([.5, 1.3, 2.2])).toPrecision(2), l = Math.log(2) / x.th, A = A0 * Math.exp(-l * t);
   const A0s = A0 < 1000 ? fmt(A0) : sci(A0, 2);
-  return { theme: 'Activité au cours du temps', enonce: `<p>Un échantillon de ${x.nom} (${T12} = ${fmt(x.th)} ${x.u}) a une activité A<sub>0</sub> = ${A0s} Bq.</p><p>On donne : ${T12} = ${fr('ln 2', 'λ')}</p>`,
+  return { theme: 'Activité au cours du temps', enonce: `<p>Un échantillon ${TN.de(x.nom)} (${T12} = ${fmt(x.th)} ${x.u}) a une activité A<sub>0</sub> = ${A0s} Bq.</p><p>On donne : ${T12} = ${fr('ln 2', 'λ')}</p>`,
     parties: [{ type: 'nombre', q: `Que vaut son activité au bout de ${fmt(t)} ${x.u} ?`, label: 'A =', valeur: A, rel: .02, unite: 'Bq', calc: true, signe: false,
       diag: v => (proche(v, A0 * Math.exp(-t / x.th), .03) ? 'λ = ln 2 / t<sub>1/2</sub>, pas 1 / t<sub>1/2</sub>.' : proche(v, A0 * (1 - t / x.th / 2), .03) ? 'Ce n\'est pas une proportionnalité : A = A<sub>0</sub>e<sup>−λt</sup>.' : 'λ = ln 2 / t<sub>1/2</sub>, puis A = A<sub>0</sub>e<sup>−λt</sup>.'),
       solution: demo([`λ = ln 2 / ${fmt(x.th)} ≈ ${sci(l, 3)} ${x.uu}<sup>−1</sup>`, `A = A<sub>0</sub> ${ex('−λt')}`, `= ${A0s} × e<sup>−${sci(l, 3)} × ${fmt(t)}</sup>`, `≈ ${c_(cs(A, A < 1000 ? 3 : 2) + ' Bq')}`]) }] };

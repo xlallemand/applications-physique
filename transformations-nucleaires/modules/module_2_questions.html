@@ -57,9 +57,9 @@ function qFils() {
   const fils = Object.assign(n(f.A, f.Z), { inc: 'AZs' });
   const dr = d.ordre ? [d.part, fils] : [fils, d.part];
   const opA = `${d.pere.A} − ${d.part.A}`, opZ = d.part.Z < 0 ? `${d.pere.Z} + 1` : `${d.pere.Z} − ${d.part.Z}`;
-  return { theme: 'Noyau fils', consigne: `Le ${nomNoyau(d.pere)} est radioactif ${P[t].type}. Complète l'équation de sa désintégration.`,
+  return { theme: 'Noyau fils', consigne: `${TN.cap(TN.le(nomNoyau(d.pere)))} est radioactif ${P[t].type}. Complète l'équation de sa désintégration.`,
     parties: [partieEquation({ g: [d.pere], d: dr }, { q: 'Trouve A et Z par conservation (Valider), puis l\'élément d\'après Z.',
-      solution: `<p>A = ${opA} = ${f.A} ; Z = ${opZ} = ${f.Z} : Z = ${f.Z}, c'est le ${nomDe(f.Z)}.</p><p class="ph-calc">${L(equation([d.pere], droiteDe(d)))}</p>` })] };
+      solution: `<p>A = ${opA} = ${f.A} ; Z = ${opZ} = ${f.Z} : Z = ${f.Z}, c'est ${TN.le(nomDe(f.Z))}.</p><p class="ph-calc">${L(equation([d.pere], droiteDe(d)))}</p>` })] };
 }
 // particule à compléter, puis type de radioactivité
 function qPartInc() {
@@ -105,9 +105,9 @@ const COURS_DES = [[n(217, 88), 'alpha'], [n(174, 72), 'alpha'], [n(103, 42), 'm
 function qCours() {
   const [pere, t] = hasard(COURS_DES), d = desintegration(pere, t), f = d.fils;
   const fils = Object.assign(n(f.A, f.Z), { inc: 'AZs' });
-  return { theme: 'Exemple du cours', consigne: `Le ${nomNoyau(pere)} est radioactif ${P[t].type}. Complète l'équation de sa désintégration.`,
+  return { theme: 'Exemple du cours', consigne: `${TN.cap(TN.le(nomNoyau(pere)))} est radioactif ${P[t].type}. Complète l'équation de sa désintégration.`,
     parties: [partieEquation({ g: [pere], d: d.ordre ? [d.part, fils] : [fils, d.part] }, { q: 'Trouve A et Z par conservation (Valider), puis l\'élément d\'après Z.',
-      solution: `<p>A = ${pere.A} − ${d.part.A} = ${f.A} ;</p><p>Z = ${pere.Z} − (${signe(d.part.Z)}) = ${f.Z} : c'est le ${nomDe(f.Z)}.</p>` })] };
+      solution: `<p>A = ${pere.A} − ${d.part.A} = ${f.A} ;</p><p>Z = ${pere.Z} − (${signe(d.part.Z)}) = ${f.Z} : c'est ${TN.le(nomDe(f.Z))}.</p>` })] };
 }
 // fissions et fusion du cours : un nombre ou un noyau à trouver
 const neutrons = k => Object.assign(n(1, 0, 'n'), { k });
@@ -121,7 +121,7 @@ function qFission() {
   return { theme: 'Fission', consigne: `Fission ${pere.Z === 94 ? 'du plutonium 239' : 'de l\'uranium 235'} par un neutron : complète l'équation.`,
     parties: [partieEquation({ g: [pere, n(1, 0, 'n')], d: [X, Y, N] }, { q: quoi === 'k' ? 'Combien de neutrons sont libérés ?' : 'Trouve A et Z par conservation (Valider), puis l\'élément.',
       solution: quoi === 'k' ? `<p>A : ${pere.A} + 1 = ${pere.A + 1} ;</p><p>${x.A} + ${y.A} = ${x.A + y.A} ;</p><p>${pere.A + 1} − ${x.A + y.A} = ${k} neutrons.</p>`
-        : `<p>A = ${pere.A} + 1 − ${quoi === 'x' ? y.A : x.A} − ${k} = ${cherche.A} ;</p><p>Z = ${pere.Z} − ${quoi === 'x' ? y.Z : x.Z} = ${cherche.Z} : c'est le ${nomDe(cherche.Z)}.</p>` })] };
+        : `<p>A = ${pere.A} + 1 − ${quoi === 'x' ? y.A : x.A} − ${k} = ${cherche.A} ;</p><p>Z = ${pere.Z} − ${quoi === 'x' ? y.Z : x.Z} = ${cherche.Z} : c'est ${TN.le(nomDe(cherche.Z))}.</p>` })] };
 }
 // déplacement dans le diagramme (N, Z)
 function qDeplacement() {
