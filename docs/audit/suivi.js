@@ -1,7 +1,7 @@
 // Suivi des audits : seule source de l'avancement (étapes : docs/audit/METHODE.md). Modifier avec docs/outils/audit/suivi.py
 window.SUIVI = {
  "branche": "TSpe",
- "maj": "22/12/2026",
+ "maj": "23/12/2026",
  "lot": 3,
  "apps": [
   {
@@ -347,19 +347,22 @@ window.SUIVI = {
    "dossier": "energie-puissance",
    "titre": "Chapitre 1 : Énergie et puissance",
    "groupe": "Terminale STI2D",
-   "etape": "a-auditer"
+   "etape": "audit-en-cours",
+   "prefixe": "PU"
   },
   {
    "dossier": "piles-accumulateurs",
    "titre": "Chapitre 2 : Piles et accumulateurs",
    "groupe": "Terminale STI2D",
-   "etape": "a-auditer"
+   "etape": "audit-en-cours",
+   "prefixe": "PA"
   },
   {
    "dossier": "puissance-active",
    "titre": "Chapitre 3 : Puissances active et apparente",
    "groupe": "Terminale STI2D",
-   "etape": "a-auditer"
+   "etape": "audit-en-cours",
+   "prefixe": "PT"
   },
   {
    "dossier": "transport-electricite",
