@@ -130,7 +130,7 @@
   <div class="er-card">
     <span class="er-badge">MODULE 2 · MÉTHODE</span>
     <h2 class="er-titre">Méthode pour gérer les fractions</h2>
-    <p class="er-contexte">Une équation peut contenir une <b>fraction multipliée</b> par d'autres termes, comme E<sub>c</sub> = ½ × m × v². Tu vas voir qu'un terme peut <b>entrer</b> dans la fraction ou en <b>sortir</b> sans rien changer, puis le faire dans l'éditeur, par glisser-déposer.</p>
+    <p class="er-contexte">Une équation peut contenir une <b>fraction multipliée</b> par d'autres termes, comme E<sub>c</sub> = ½ × m × v². Tu vas voir qu'un terme peut <b>entrer</b> dans la fraction ou en <b>sortir</b> sans rien changer, puis le faire dans l'éditeur, par glisser-déposer.</p>
   </div>
   <div id="etapes"></div>
 </div>
@@ -618,7 +618,7 @@ const m4TutStart = {
 // Entrer dans une fraction
 const M_ENTRER = [
     {   titre: 'Faire entrer m et v² dans la fraction',
-        instruction: "L'équation E<sub>c</sub> = 1/2 · m · v² est écrite avec m et v² à côté de la fraction. Déplace-les <b>dans</b> la fraction, au numérateur.",
+        instruction: "L'équation E<sub>c</sub> = 1/2 · m · v² est écrite avec m et v² à côté de la fraction. Déplace-les <b>dans</b> la fraction, au numérateur.",
         left:  m4TutStart.left,
         right: m4TutStart.right,
         check: (st) => {
@@ -637,7 +637,7 @@ const M_ENTRER = [
             return 'La fraction doit garder 2 au dénominateur, avec m et v² au numérateur ; rien d\'autre ne change. Clique sur ↺ Recommencer si besoin.';
         },
         solution: () => ({ left: seq([simple([EC])]), right: seq([frac([M, V2], [DEUX])]) }),
-        explication: '<p>1/2 × m × v² = (1 × m × v²)/2 = (m × v²)/2 : le 1, devenu inutile, se retire.</p>',
+        explication: '<p>1/2 × m × v² = (1 × m × v²)/2 = (m × v²)/2 : le 1, devenu inutile, se retire.</p>',
     },
     {   titre: 'Créer une nouvelle fraction',
         instruction: "Repartons de la même équation. Cette fois, garde m et v² à côté de la fraction, mais fais l'inverse : utilise l'outil fraction (les pointillés ···) pour créer une nouvelle fraction avec m et v² au numérateur, puis fais glisser le 2 pour qu'il devienne le dénominateur de cette nouvelle fraction. Termine en supprimant les restes de l'ancienne fraction 1/2.",
@@ -680,10 +680,10 @@ const M_SORTIR = [
                     && st.right.slots[1].kind === 'simple' && setEq(idsOf(st.right.slots[1].items), ['m','v2']),
         diag: st => diagSortie(st, 'droite'),
         solution: () => ({ left: seq([simple([EC])]), right: seq([frac([ONE], [DEUX]), simple([M, V2])]) }),
-        explication: '<p>(m × v²)/2 = 1/2 × m × v² : le numérateur vidé reçoit un 1.</p>',
+        explication: '<p>(m × v²)/2 = 1/2 × m × v² : le numérateur vidé reçoit un 1.</p>',
     },
     {   titre: 'Recopier l\'équation',
-        instruction: "Recopie simplement l'équation E<sub>c</sub> = 1/2 · m · v² (tu peux placer m et v² au numérateur ou à côté de la fraction, comme tu préfères).",
+        instruction: "Recopie simplement l'équation E<sub>c</sub> = 1/2 · m · v² (tu peux placer m et v² au numérateur ou à côté de la fraction, comme tu préfères).",
         left:  () => emptySeq(),
         right: () => emptySeq(),
         showPalette: true,
@@ -700,9 +700,9 @@ const M_SORTIR = [
         },
         diag: st => (isSlotEmpty(st.left) || isSlotEmpty(st.right))
             ? 'Une case est encore vide : complète les deux membres de l\'équation (glisse E<sub>c</sub> à gauche, puis la fraction à droite).'
-            : 'Cette équation n\'est pas E<sub>c</sub> = 1/2 × m × v² : vérifie que 2 est au dénominateur, et que m et v² sont au numérateur ou à côté de la fraction.',
+            : 'Cette équation n\'est pas E<sub>c</sub> = 1/2 × m × v² : vérifie que 2 est au dénominateur, et que m et v² sont au numérateur ou à côté de la fraction.',
         solution: () => ({ left: seq([simple([EC])]), right: seq([frac([M, V2], [DEUX])]) }),
-        explication: '<p>E<sub>c</sub> = 1/2 × m × v² = (m × v²)/2 : les deux écritures sont justes.</p>',
+        explication: '<p>E<sub>c</sub> = 1/2 × m × v² = (m × v²)/2 : les deux écritures sont justes.</p>',
     },
     {   titre: 'Sortir m et v² à gauche',
         instruction: "Ici encore, m et v² sont au numérateur de la fraction. Déplace-les <b>à gauche</b> de la fraction, cette fois. Là encore, le numérateur laissé vide ne se remplit pas tout seul : glisse toi-même un 1 depuis la palette.",
@@ -715,7 +715,7 @@ const M_SORTIR = [
                     && st.right.slots[1].kind === 'frac' && setEq(idsOf(st.right.slots[1].num.items), ['one']) && setEq(idsOf(st.right.slots[1].den.items), ['two']),
         diag: st => diagSortie(st, 'gauche'),
         solution: () => ({ left: seq([simple([EC])]), right: seq([simple([M, V2]), frac([ONE], [DEUX])]) }),
-        explication: '<p>(m × v²)/2 = m × v² × 1/2 : un terme peut sortir avant ou après la fraction.</p>',
+        explication: '<p>(m × v²)/2 = m × v² × 1/2 : un terme peut sortir avant ou après la fraction.</p>',
     },
 ];
 
@@ -740,7 +740,7 @@ function etape1(c) {
       </div>
       ${exemple(DUO(PA('dep', CA(
           LI('x', FFR(VERS('a', '1'), '2') + ' × ' + FDEP('a', 'a × t²')),
-          LI('x', FFR('<span class="fi-zero">1</span> × a × t²', '2'), { note: '1 × a × t² = a × t² : le 1 s\'efface' }),
+          LI('x', FFR('<span class="fi-zero">1</span> × a × t²', '2'), { note: '1 × a × t² = a × t² : le 1 s\'efface' }),
           LI('x', FFR('a × t²', '2'))), 'Entrer dans la fraction')))}
       ${MODE_EMPLOI}`);
     c.aToi(carte, M_ENTRER.map(manip));

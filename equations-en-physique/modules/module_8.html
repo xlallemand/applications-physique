@@ -357,46 +357,46 @@ function diagFonction(st, m) {
 const X = tile('x','x'), Y = tile('y','y'), TH = tile('theta','θ');
 const M_RACINE = [
     {   titre: 'Supprimer une racine carrée',
-        instruction: `x = ${EPF.rac('y')} : glisse l'outil <b>x²</b> (réciproque de la racine carrée) sur le côté gauche, PUIS sur le côté droit.`,
+        instruction: `x = ${EPF.rac('y')} : glisse l'outil <b>x²</b> (réciproque de la racine carrée) sur le côté gauche, PUIS sur le côté droit.`,
         left: () => simple([X]),
         right: () => func('sqrt', simple([Y])),
         toolFn: 'sq',
         opDiagram: { label: 'x²', noteLeft:'(applique le carré)', noteRight:'(applique le carré)' },
         check: (st) => nodeEq(st.left, func('sq', simple([X]))) && nodeEq(st.right, simple([Y])),
         solution: () => ({ left: func('sq', simple([X])), right: simple([Y]) }),
-        explication: `<p>(${EPF.rac('y')})² = y : x² = y.</p>`,
+        explication: `<p>(${EPF.rac('y')})² = y : x² = y.</p>`,
     },
     {   titre: 'Supprimer un carré',
-        instruction: "x² = y : glisse l'outil <b>√</b> (réciproque du carré) sur le côté gauche, PUIS sur le côté droit.",
+        instruction: "x² = y : glisse l'outil <b>√</b> (réciproque du carré) sur le côté gauche, PUIS sur le côté droit.",
         left: () => func('sq', simple([X])),
         right: () => simple([Y]),
         toolFn: 'sqrt',
         opDiagram: { label: '√', noteLeft:'(applique la racine)', noteRight:'(applique la racine)' },
         check: (st) => nodeEq(st.left, simple([X])) && nodeEq(st.right, func('sqrt', simple([Y]))),
         solution: () => ({ left: simple([X]), right: func('sqrt', simple([Y])) }),
-        explication: `<p>${EPF.rac('x²')} = x (x positif, comme une grandeur physique) : x = ${EPF.rac('y')}.</p>`,
+        explication: `<p>${EPF.rac('x²')} = x (x positif, comme une grandeur physique) : x = ${EPF.rac('y')}.</p>`,
     },
 ];
 const M_SINUS = [
     {   titre: 'Supprimer un sinus',
-        instruction: "sin(θ) = y : glisse l'outil <b>Arcsin</b> sur le côté gauche, PUIS sur le côté droit.",
+        instruction: "sin(θ) = y : glisse l'outil <b>Arcsin</b> sur le côté gauche, PUIS sur le côté droit.",
         left: () => func('sin', simple([TH])),
         right: () => simple([Y]),
         toolFn: 'asin',
         opDiagram: { label: 'Arcsin', noteLeft:'(applique Arcsin)', noteRight:'(applique Arcsin)' },
         check: (st) => nodeEq(st.left, simple([TH])) && nodeEq(st.right, func('asin', simple([Y]))),
         solution: () => ({ left: simple([TH]), right: func('asin', simple([Y])) }),
-        explication: '<p>Arcsin(sin(θ)) = θ : θ = Arcsin(y).</p>',
+        explication: '<p>Arcsin(sin(θ)) = θ : θ = Arcsin(y).</p>',
     },
     {   titre: 'Supprimer un Arcsin',
-        instruction: "Arcsin(x) = θ : quelle fonction enlève Arcsin ? Glisse l'outil <b>sin</b> sur le côté gauche, PUIS sur le côté droit.",
+        instruction: "Arcsin(x) = θ : quelle fonction enlève Arcsin ? Glisse l'outil <b>sin</b> sur le côté gauche, PUIS sur le côté droit.",
         left: () => func('asin', simple([X])),
         right: () => simple([TH]),
         toolFn: 'sin',
         opDiagram: { label: 'sin', noteLeft:'(applique sin)', noteRight:'(applique sin)' },
         check: (st) => nodeEq(st.left, simple([X])) && nodeEq(st.right, func('sin', simple([TH]))),
         solution: () => ({ left: simple([X]), right: func('sin', simple([TH])) }),
-        explication: '<p>sin(Arcsin(x)) = x : x = sin(θ).</p>',
+        explication: '<p>sin(Arcsin(x)) = x : x = sin(θ).</p>',
     },
 ];
 [...M_RACINE, ...M_SINUS].forEach(m => { m.diag = st => diagFonction(st, m); });
@@ -429,7 +429,7 @@ function etape1(c) {
           LI('v', RAC('2<i>g</i><i>h</i>'), { op: '( )²' }),
           LI('v²', '<span class="fi-zero">(' + RAC('2<i>g</i><i>h</i>') + ')²</span>', { note: '( )² annule √' }),
           LI('v²', '2<i>g</i><i>h</i>'))))}
-        <div class="fi-memo"><div><span class="fi-m">h = ${fr('v²', '2g')}</span><small>Puis les règles du module 1</small></div></div>`)}
+        <div class="fi-memo"><div><span class="fi-m">h = ${fr('v²', '2g')}</span><small>Puis les règles du module 1</small></div></div>`)}
       ${MODE_EMPLOI}`);
     c.aToi(carte, M_RACINE.map(manip));
     return carte;
@@ -439,7 +439,7 @@ function etape1(c) {
 function etape2(c) {
     const carte = c.carte('2. Sinus et Arcsin');
     ajouter(c, carte, `<div class="cours-bloc">
-        <div class="cle"><p><b class="cle-titre">Règle.</b> La réciproque de sin est <b>Arcsin</b>, et inversement : sin(θ) = y &nbsp;⇔&nbsp; θ = Arcsin(y).</p></div>
+        <div class="cle"><p><b class="cle-titre">Règle.</b> La réciproque de sin est <b>Arcsin</b>, et inversement : sin(θ) = y &nbsp;⇔&nbsp; θ = Arcsin(y).</p></div>
         <p><b>Calculatrice</b> (réglée en degrés) : Arcsin s'obtient avec <b>shift + sin</b>. Arcsin se note aussi sin<sup>−1</sup>.</p>
       </div>
       ${exemple(DUO(PA('op', CA(
@@ -458,23 +458,23 @@ function aRetenir(c) {
     c.ajouter(carte, `<div class="cle"><p>Pour supprimer une fonction (racine carrée, carré, sinus…), on isole d'abord la fonction seule d'un côté, puis on applique sa <b>fonction réciproque</b> aux <b>deux membres</b>.</p>
         <div class="crs-defile"><table class="crs-tab">
           <tr><th>Fonction</th><th>Fonction réciproque</th><th>Exemple</th></tr>
-          <tr><td>√ (racine carrée)</td><td>( )² (carré)</td><td><span class="fi-m">x = ${RAC('y')} &nbsp;⇔&nbsp; x² = y</span></td></tr>
-          <tr><td>( )² (carré)</td><td>√ (racine carrée)</td><td><span class="fi-m">x² = y &nbsp;⇔&nbsp; x = ${RAC('y')}</span></td></tr>
-          <tr><td>sin</td><td>Arcsin</td><td><span class="fi-m">sin(θ) = y &nbsp;⇔&nbsp; θ = Arcsin(y)</span></td></tr>
-          <tr><td>Arcsin</td><td>sin</td><td><span class="fi-m">θ = Arcsin(x) &nbsp;⇔&nbsp; sin(θ) = x</span></td></tr>
+          <tr><td>√ (racine carrée)</td><td>( )² (carré)</td><td><span class="fi-m">x = ${RAC('y')} &nbsp;⇔&nbsp; x² = y</span></td></tr>
+          <tr><td>( )² (carré)</td><td>√ (racine carrée)</td><td><span class="fi-m">x² = y &nbsp;⇔&nbsp; x = ${RAC('y')}</span></td></tr>
+          <tr><td>sin</td><td>Arcsin</td><td><span class="fi-m">sin(θ) = y &nbsp;⇔&nbsp; θ = Arcsin(y)</span></td></tr>
+          <tr><td>Arcsin</td><td>sin</td><td><span class="fi-m">θ = Arcsin(x) &nbsp;⇔&nbsp; sin(θ) = x</span></td></tr>
         </table></div></div>
       <div class="cle"><p><b class="cle-titre">Racine carrée.</b> On applique le carré aux deux membres, puis on isole h avec les règles du module 1.</p>
         <div class="fi-bloc"><div class="fi-calc">
           <div class="fi-l" data-op="( )²"><span>v</span><span>${RAC('2<i>g</i><i>h</i>')}</span></div>
           <div class="fi-l"><span>v²</span><span>2<i>g</i><i>h</i></span></div>
         </div></div>
-        <p class="crs-formule fi-m">h = ${FFR('v²', '2<i>g</i>')}</p></div>
+        <p class="crs-formule fi-m">h = ${FFR('v²', '2<i>g</i>')}</p></div>
       <div class="cle"><p><b class="cle-titre">Sinus.</b> On applique Arcsin aux deux membres.</p>
         <div class="fi-bloc"><div class="fi-calc">
           <div class="fi-l" data-op="Arcsin"><span>sin(i)</span><span>0,5</span></div>
-          <div class="fi-l"><span>i</span><span>Arcsin(0,5) = 30°</span></div>
+          <div class="fi-l"><span>i</span><span>Arcsin(0,5) = 30°</span></div>
         </div></div>
-        <p><b>Calculatrice</b> (en degrés) : Arcsin = <b>shift + sin</b>. Arcsin se note aussi sin<sup>−1</sup>.</p></div>
+        <p><b>Calculatrice</b> (en degrés) : Arcsin = <b>shift + sin</b>. Arcsin se note aussi sin<sup>−1</sup>.</p></div>
       <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_9.html">Entraînement →</a>
         <a class="btn-secondary" style="text-decoration:none" href="fiche_4.html">Fiche récapitulative</a></div>`);
     EPF.monter(carte);

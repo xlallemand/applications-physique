@@ -1399,7 +1399,7 @@ function samplePh() {
     const C = Math.pow(10, -(1 + Math.random() * 12));
     return { pH: -Math.log10(C / C0), C, C0, m1: -1 };
 }
-const phLegend = "pH : potentiel hydrogène (sans unité) · C : concentration en ions H<sub>3</sub>O<sup>+</sup> (mol/L) · C<sub>0</sub> : concentration de référence (C<sub>0</sub> = 1 mol/L)";
+const phLegend = "pH : potentiel hydrogène (sans unité) · C : concentration en ions H<sub>3</sub>O<sup>+</sup> (mol/L) · C<sub>0</sub> : concentration de référence (C<sub>0</sub> = 1 mol/L)";
 const phIntro = "Le pH d'une solution est défini à partir de la concentration en ions oxonium.";
 const phStaticEq = buildStaticEq(m9StartPh);
 const phTiles = [tile('pH','pH'), tile('C','C'), tile('C0','C<sub>0</sub>')];
@@ -1458,7 +1458,7 @@ function sampleKepler() {
     return { T: Math.sqrt(k * a * a * a), k, a };
 }
 const keplerLegend = "T : période de révolution (s) · k : constante regroupant 4π²/(GM) · a : demi-grand axe de l'orbite (m)";
-const keplerIntro = "La troisième loi de Kepler relie la période de révolution d'une planète au demi-grand axe de son orbite (k = 4π²/(GM) est ici regroupée en une seule grandeur).";
+const keplerIntro = "La troisième loi de Kepler relie la période de révolution d'une planète au demi-grand axe de son orbite (k = 4π²/(GM) est ici regroupée en une seule grandeur).";
 const keplerStaticEq = buildStaticEq(m9StartKepler);
 const keplerTiles = [tile('T','T'), tile('k','k'), tile('a','a')];
 
@@ -1576,8 +1576,8 @@ function finishModule9() {
       <div class="bg-white rounded-xl shadow-lg p-8 text-center">
         <h2 class="text-2xl font-bold text-indigo-900 mb-2">Entraînement terminé !</h2>
         ${isMax ? `<p class="text-lg font-bold text-amber-600 mb-2">🏆 Score maximal ! Bravo, c'est un sans-faute parfait !</p>` : ''}
-        <p style="font-size:2.6rem;font-weight:900;color:var(--accent);letter-spacing:-.03em;line-height:1.1;margin:6px 0 4px">${String(note).replace('.', ',')} / 20</p>
-        <p class="text-lg text-gray-700 mb-4">Score : ${m9Score} / ${m9MaxScore} points (${pct}%)</p>
+        <p style="font-size:2.6rem;font-weight:900;color:var(--accent);letter-spacing:-.03em;line-height:1.1;margin:6px 0 4px">${String(note).replace('.', ',')} / 20</p>
+        <p class="text-lg text-gray-700 mb-4">Score : ${m9Score} / ${m9MaxScore} points (${pct}%)</p>
         <button onclick="startModule9Graded()" type="button" class="btn-secondary">↺ Recommencer l'entraînement</button>
         <div class="text-sm font-bold text-gray-500 mt-6 mb-2 text-left">Détail des points</div>
         <div class="recap-grid">${recapHtml}</div>
