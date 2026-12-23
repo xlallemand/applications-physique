@@ -313,7 +313,7 @@
         demo([`pH' = ${M}log ${H3O} = ${M}log(n / V)`, `= ${M}log(1,0 × 10<sup>${M}4</sup> / 200 × 10<sup>${M}3</sup>)`, '= <span class="c">3,30</span>']),
         { diag: v => (Math.abs(v - 4) < .01 ? 'Calcule la concentration : n / V, avec V = 0,200 L.' : null) }),
       ch('Conclusion :', [['ok', 'dans l\'eau (pH 7 avant l\'ajout), le pH varie de 3,7 ; dans la solution tampon de 0,007 : son pH varie effectivement très peu'], ['n', 'les deux pH varient autant']], 'ok',
-        '<p>Avant l\'ajout, l\'eau était neutre (pH = 7) : la variation de pH est de 3,7. Pour la solution tampon, elle est de 0,007 : son pH varie effectivement très peu.</p>'),
+        '<p>Avant l\'ajout, l\'eau était neutre (pH = 7) : la variation de pH est de 3,7. Pour la solution tampon, elle est de 0,007 : son pH varie effectivement très peu.</p>', { indices: { n: 'Dans l\'eau, le pH passe de 7 à 3,30 ; dans la solution tampon, de 9,23 à 9,22.' } }),
     ] });
 
   const Ka17 = Math.pow(10, -2.87), C17 = 5.0e-2, h17 = (-Ka17 + Math.sqrt(Ka17 * Ka17 + 4 * Ka17 * C17)) / 2;
