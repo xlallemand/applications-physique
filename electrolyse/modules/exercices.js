@@ -149,8 +149,8 @@
           { affiche: '25', diag: v => (proche(v, 5, .03) ? '[Br<sup>−</sup>] est au carré (nombre stœchiométrique 2).' : proche(v, 1 / E1.Qf, .03) ? 'Produits au numérateur, réactifs au dénominateur.' : '') }),
         choix('3. b. Le critère d\'évolution spontanée est-il respecté ?', [['non', 'non : Q<sub>r</sub> passe de 0 à 25 et s\'éloigne de K = 8,2 × 10<sup>−26</sup>'], ['oui', 'oui : Q<sub>r</sub> augmente, comme dans le sens direct']], 'non',
           demo(['> Q<sub>r,i</sub> = 0 ; K = 8,2 × 10<sup>−26</sup> ; Q<sub>r,f</sub> = 25', '> Q<sub>r</sub> part de 0, dépasse K et s\'en éloigne jusqu\'à 25.', c('Le critère d\'évolution spontanée n\'est pas respecté.')]),
-          { melanger: false, indices: { oui: 'Spontanément, Q<sub>r</sub> évolue vers K et s\'arrête à K. Ici, il dépasse K et s\'en éloigne.' } }),
-        choix('4. Qualifie ce type de transformation.', [['f', 'transformation forcée'], ['s', 'transformation spontanée']], 'f', '<p>Q<sub>r</sub> s\'éloigne de K : il s\'agit d\'une <b>transformation forcée</b> (un générateur impose le sens).</p>', { melanger: false }),
+          { indices: { oui: 'Spontanément, Q<sub>r</sub> évolue vers K et s\'arrête à K. Ici, il dépasse K et s\'en éloigne.' } }),
+        choix('4. Qualifie ce type de transformation.', [['f', 'transformation forcée'], ['s', 'transformation spontanée']], 'f', '<p>Q<sub>r</sub> s\'éloigne de K : il s\'agit d\'une <b>transformation forcée</b> (un générateur impose le sens).</p>'),
       ] },
 
     /* ---------- Exercice 2 ---------- */
@@ -227,7 +227,7 @@
         choix('3. Quel type de transformation chimique a lieu dans ce dispositif lors du stockage ?', [['f', 'des réactions d\'oxydo-réduction forcées'], ['s', 'des réactions d\'oxydo-réduction spontanées'], ['a', 'des réactions acide-base']], 'f',
           '<p>Lors du stockage, ce sont des réactions d\'oxydo-réduction <b>forcées</b> : le générateur (le chargeur) impose leur sens.</p>', { indices: { s: 'Le stockage nécessite un apport d\'énergie électrique : le sens est imposé.', a: 'Des électrons sont échangés aux électrodes.' } }),
         choix('4. Lors de la restitution de l\'énergie électrique, le dispositif fonctionne :', [['s', 'dans le sens spontané : E chimique → E électrique'], ['f', 'dans le sens forcé : E électrique → E chimique']], 's',
-          `<p>Lors de la restitution, les réactions se déroulent dans le sens <b>spontané</b> :</p>${figChaine({ entree: 'E chimique', conv: 'accumulateur', sortie: 'E électrique', pertes: 'E perdue' })}`, { melanger: false, colonne: true }),
+          `<p>Lors de la restitution, les réactions se déroulent dans le sens <b>spontané</b> :</p>${figChaine({ entree: 'E chimique', conv: 'accumulateur', sortie: 'E électrique', pertes: 'E perdue' })}`, { colonne: true }),
       ] },
 
     /* ---------- Exercice 6 ---------- */
@@ -238,8 +238,8 @@
       parties: () => [
         partieSchema(SIT6, { q: '1, 2 et 3. Réalise le schéma annoté : demi-équations de chaque électrode, anode et cathode, sens des électrons, bornes du générateur. (L\'étain se dépose à droite, le dichlore se forme à gauche.)',
           correction: `${solutionSchema(SIT6)}${demo(['> Électrons produits : 2 Cl<sup>−</sup> = Cl<sub>2</sub> + 2 ' + E, '> oxydation : anode', `> Électrons qui arrivent : Sn<sup>2+</sup> + 2 ${E} = Sn`, '> réduction : cathode'])}` }),
-        choix('4. a. À quelle électrode un métal se forme-t-il ?', [['c', 'à la cathode'], ['a', 'à l\'anode']], 'c', '<p>L\'étain se forme par réduction des ions Sn<sup>2+</sup> : à la <b>cathode</b>.</p>', { melanger: false }),
-        choix('4. b. À quelle électrode un gaz se forme-t-il ?', [['c', 'à la cathode'], ['a', 'à l\'anode']], 'a', '<p>Le dichlore se forme par oxydation des ions Cl<sup>−</sup> : à l\'<b>anode</b>.</p>', { melanger: false }),
+        choix('4. a. À quelle électrode un métal se forme-t-il ?', [['c', 'à la cathode'], ['a', 'à l\'anode']], 'c', '<p>L\'étain se forme par réduction des ions Sn<sup>2+</sup> : à la <b>cathode</b>.</p>'),
+        choix('4. b. À quelle électrode un gaz se forme-t-il ?', [['c', 'à la cathode'], ['a', 'à l\'anode']], 'a', '<p>Le dichlore se forme par oxydation des ions Cl<sup>−</sup> : à l\'<b>anode</b>.</p>'),
         scient('5. a. Calcule la quantité de matière d\'électrons échangés.', `${NE} =`, E6.ne, 'mol',
           demo([`Q = I × Δt = ${NE} × F`, `⟺ ${NE} = ${fr('I × Δt', 'F')}`, `= ${fr('3,0 × 10 × 60', '96 500')}`, `≈ ${sci(E6.ne, 2)} mol`]),
           { diag: v => (proche(v, 3 * 10 / F, .05) ? 'Minutes non converties : Δt en secondes.' : proche(v, E6.I * E6.dt * F, .05) ? `F mal utilisée : ${NE} = Q / F.` : '') }),
@@ -282,7 +282,7 @@
         partieSchema(SIT8, { quoi: ['demi', 'roles'], q: '1. Écris les demi-équations se produisant sur chaque électrode (titane à gauche, carbone à droite), et nomme les électrodes.',
           correction: `${solutionSchema(SIT8)}${demo(['> Titane, relié à la borne + : les électrons en partent, oxydation (anode).', `2 ${H2O} = ${O2} + 4 ${HP} + 4 ${E}`, '> Carbone, relié à la borne − : les électrons y arrivent, réduction (cathode).', `Cu<sup>2+</sup> + 2 ${E} = Cu`])}` }),
         choix('2. Sur quelle électrode le cuivre métal sera-t-il récupéré ?', [['c', 'l\'électrode en carbone (cathode, borne −)'], ['t', 'l\'électrode en titane (anode, borne +)']], 'c',
-          '<p>Le cuivre se forme par réduction (Cu<sup>2+</sup> + 2 e<sup>−</sup> = Cu) : sur la cathode, l\'électrode en carbone reliée à la borne − du générateur.</p>', { melanger: false }),
+          '<p>Le cuivre se forme par réduction (Cu<sup>2+</sup> + 2 e<sup>−</sup> = Cu) : sur la cathode, l\'électrode en carbone reliée à la borne − du générateur.</p>'),
         nombre('3. a. Calcule la quantité de matière initiale en ions cuivre.', 'n<sub>i</sub>(Cu<sup>2+</sup>) =', E8.ni, 'mol',
           demo(['n<sub>i</sub>(Cu<sup>2+</sup>) = [Cu<sup>2+</sup>]<sub>i</sub> × V', `= ${fr('C<sub>m,i</sub>', 'M(Cu)')} × V`, `= ${fr('900 × 10<sup>−3</sup> × 300', '63,5')}`, `≈ ${cs(E8.ni, 3)} mol`]),
           { affiche: cs(E8.ni, 3), diag: v => (proche(v, E8.ni * 1000, .04) ? 'C<sub>m,i</sub> en g·L<sup>−1</sup> : 900 mg·L<sup>−1</sup> = 0,900 g·L<sup>−1</sup>.' : '') }),
@@ -294,7 +294,7 @@
             `[Cu<sup>2+</sup>]<sub>restant</sub> = ${fr('n(Cu<sup>2+</sup> restant)', 'V')}`, `≈ ${sci(E8.c, 2)} ${MOLL}`, 'C<sub>m</sub> = [Cu<sup>2+</sup>] × M(Cu)', `≈ ${sci(E8.c, 2)} × 63,5`, `≈ ${sci(E8.Cmr / 1000, 2)} g·L<sup>−1</sup>`, `≈ ${fmt(E8.Cmr, 1)} mg·L<sup>−1</sup>`]),
           { affiche: fmt(E8.Cmr, 1), rel: .05, diag: v => (proche(v, E8.Cmr / 1000, .06) ? 'C\'est en g·L<sup>−1</sup> : multiplie par 1 000.' : proche(v, (E8.ni - E8.ne) / E8.V * E8.M * 1000, .1) || v < 0 ? 'Coefficient des électrons oublié : n(Cu<sup>2+</sup> traité) = n(e<sup>−</sup>) / 2.' : 'n traité = n(e<sup>−</sup>) / 2, n restant = n<sub>i</sub> − n traité, puis [Cu<sup>2+</sup>] = n / V et C<sub>m</sub> = [Cu<sup>2+</sup>] × M.') }),
         choix('4. b. L\'effluent peut-il être rejeté dans le milieu naturel à la fin du traitement ?', [['non', 'non : 23 mg·L<sup>−1</sup> > 0,5 mg·L<sup>−1</sup>'], ['oui', 'oui : la concentration a beaucoup diminué']], 'non',
-          '<p>C<sub>m</sub> ≈ 23 mg·L<sup>−1</sup> > 0,5 mg·L<sup>−1</sup> : l\'effluent ne peut pas être rejeté.</p>', { melanger: false, indices: { oui: 'Compare à la valeur limite : 0,5 mg·L<sup>−1</sup>.' } }),
+          '<p>C<sub>m</sub> ≈ 23 mg·L<sup>−1</sup> > 0,5 mg·L<sup>−1</sup> : l\'effluent ne peut pas être rejeté.</p>', { indices: { oui: 'Compare à la valeur limite : 0,5 mg·L<sup>−1</sup>.' } }),
       ] },
 
     /* ---------- Exercice 9 ---------- */
@@ -311,7 +311,7 @@
         choix('2. b. Demi-équation à la cathode :', [['ok', `2 ${HP} + 2 ${E} = ${H2}`], ['ox', `${H2} = 2 ${HP} + 2 ${E}`], ['pb', `PbO<sub>2</sub> + 4 ${HP} + 4 ${E} = Pb + 2 ${H2O}`]], 'ok',
           demo(['> Cathode : réduction de H<sup>+</sup> :', `2 ${HP} + 2 ${E} = ${H2}(g)`]),
           { indices: { ox: 'C\'est une oxydation : elle a lieu à l\'anode.', pb: 'Il n\'y a pas de PbO<sub>2</sub> au départ : les réactifs sont H<sup>+</sup> et Pb.' } }),
-        choix('3. Lorsque l\'accumulateur est en charge, la transformation mise en jeu est :', [['f', 'forcée'], ['s', 'spontanée']], 'f', '<p>En charge, le chargeur impose le sens de la réaction : la transformation est <b>forcée</b>.</p>', { melanger: false }),
+        choix('3. Lorsque l\'accumulateur est en charge, la transformation mise en jeu est :', [['f', 'forcée'], ['s', 'spontanée']], 'f', '<p>En charge, le chargeur impose le sens de la réaction : la transformation est <b>forcée</b>.</p>'),
         nombre('4. En considérant la charge totale de l\'accumulateur, calcule la masse d\'oxyde de plomb PbO<sub>2</sub> formée.', 'm(PbO<sub>2</sub>) =', E9.m, 'g',
           demo([`Q = ${NE} × F`, `⟺ ${NE} = ${fr('Q', 'F')}`, `> ${NE} = 4 n(PbO<sub>2</sub>) (demi-équation de l'anode)`, `n(PbO<sub>2</sub>) = ${fr('Q', '4 F')}`, `= ${fr('40 × 3,6 × 10<sup>3</sup>', '4 × 96 500')}`, `≈ ${cs(E9.n, 2)} mol`,
             'm(PbO<sub>2</sub>) = n(PbO<sub>2</sub>) × M(PbO<sub>2</sub>)', `≈ ${cs(E9.n, 2)} × 239,2`, `≈ ${fmt(Math.round(E9.m))} g`]),
@@ -377,7 +377,7 @@
               { affiche: cs(E11.Cm, 2), rel: .04, diag: v => (proche(v, E11.Cm / 1000, .05) ? '1 g = 1 000 mg.' : '') }),
           ] }),
         choix('La réglementation concernant la présence de chlore dans l\'eau est-elle respectée à l\'issue de cette durée ?', [['oui', 'oui : 0,1 mg·L<sup>−1</sup> < 0,98 mg·L<sup>−1</sup> < 1,4 mg·L<sup>−1</sup>'], ['non', 'non : la concentration dépasse 1,4 mg·L<sup>−1</sup>'], ['peu', 'non : la concentration est inférieure à 0,1 mg·L<sup>−1</sup>']], 'oui',
-          `<p>C<sub>m</sub>(ClO<sup>−</sup>) ≈ ${cs(E11.Cm, 2)} mg·L<sup>−1</sup> est bien comprise entre 0,1 et 1,4 mg·L<sup>−1</sup> : la réglementation est <b>respectée</b>.</p>`, { melanger: false, colonne: true }),
+          `<p>C<sub>m</sub>(ClO<sup>−</sup>) ≈ ${cs(E11.Cm, 2)} mg·L<sup>−1</sup> est bien comprise entre 0,1 et 1,4 mg·L<sup>−1</sup> : la réglementation est <b>respectée</b>.</p>`, { colonne: true }),
       ] },
   ];
 
