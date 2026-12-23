@@ -208,7 +208,7 @@
         const gr = mk('g', { class: 'ti-dr-p', 'data-k': k, 'data-j': j, tabindex: 0, role: 'slider', 'aria-label': `Droite ${k + 1}, extrémité ${j + 1} (flèches pour déplacer)` }, C.poignees);
         mk('circle', { class: 'ti-dr-zone', cx: g.X(q[0]), cy: g.Y(q[1]), r: 20 }, gr);
         mk('circle', { class: 'ti-dr-pt', cx: g.X(q[0]), cy: g.Y(q[1]), r: 8 }, gr);
-        txtSvg(gr, g.X(q[0]) + (j ? 11 : -11), g.Y(q[1]) - 11, String(k + 1), j ? 'start' : 'end');
+        txtSvg(gr, j ? g.X(q[0]) + 11 : Math.max(g.X(q[0]) - 11, g.x0 + 12), g.Y(q[1]) - 11, String(k + 1), j ? 'start' : 'end');
       }));
     }
     function txtSvg(p, x, y, t, a) { const e = mk('text', { x, y, class: 'ti-dr-num', 'text-anchor': a }, p); e.textContent = t; }
@@ -308,12 +308,17 @@
     const yMax0 = Math.max.apply(null, P.map(p => p[1]));
     const pas = [1, 2, 5, 10, 20, 50, 100, 200, 500].find(k => yMax0 * 1.1 / k <= 10) || 1000;
     const Y = Object.assign({ nom: 'σ (mS·m<tspan font-size="8" dy="-4">−1</tspan><tspan dy="4">)</tspan>', min: 0, max: Math.ceil(yMax0 * 1.1 / pas) * pas, pas, dec: 0 }, o.y);
-    const W = 600, H = 360, g = { x0: 56, x1: W - 16, y0: H - 40, y1: 16 }, xMax = 20;
+    const xMax = 20, g = {};
+    let W = 600, H = 360;
+    // taille du dessin : celle de l'écran sur téléphone (textes à 12 px), 600 × 360 sinon
+    const taille = l => { if (l && l < 560) { W = Math.max(280, Math.round(l)); H = Math.round(W * .95); } Object.assign(g, { x0: W < 560 ? 40 : 56, x1: W - 16, y0: H - 40, y1: 16 }); };
     g.X = v => g.x0 + v / xMax * (g.x1 - g.x0); g.Y = y => g.y0 - (y - Y.min) / (Y.max - Y.min) * (g.y0 - g.y1);
     g.Xi = x => (x - g.x0) / (g.x1 - g.x0) * xMax; g.Yi = y => Y.min + (g.y0 - y) / (g.y0 - g.y1) * (Y.max - Y.min);
     return { type: 'perso', q: o.q || 'Place les deux droites (fais glisser leurs extrémités), puis lis V<sub>éq</sub> à leur intersection.',
       correction: `<p>Les deux droites se coupent à V<sub>éq</sub> ≈ ${fmt(veq, 1)} mL.</p>`,
       monter(z, api) {
+        z.innerHTML = '<div class="ti-inter"></div>';
+        taille(z.firstChild.clientWidth);
         z.innerHTML = `<div class="ti-inter"><svg viewBox="0 0 ${W} ${H}" class="ti-graphe ti-dr-svg" role="img" aria-label="σ en fonction de V : deux droites à placer"></svg><div data-a="p"></div></div>`;
         const svg = z.querySelector('svg');
         let s = '';
