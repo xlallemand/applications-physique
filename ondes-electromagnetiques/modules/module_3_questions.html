@@ -77,7 +77,7 @@ function qAMFMtexte() {
 }
 function qBande() {
   const h = hasard([3, 4, 4.5, 5, 7.5, 10, 15]);
-  return { theme: 'Bande occupée', enonce: `<p>Le signal modulant d'une émission contient des fréquences jusqu'à ${fh} = ${fmt(h)} kHz.</p>`,
+  return { theme: 'Bande occupée', enonce: `<p>Le signal modulant d'une émission en modulation d'amplitude (AM) contient des fréquences jusqu'à ${fh} = ${fmt(h)} kHz.</p>`,
     parties: [fq.nombre('Quelle est la largeur de la bande occupée par le signal modulé ?', 'bande =', 2 * h, 'kHz', { tol: .01, signe: false,
       diag: v => (proche(v, h) ? `Il y a une bande latérale de chaque côté de la porteuse : 2 ${fh}.` : `Bande occupée = 2 ${fh}.`),
       solution: calc(`2 ${fh} = 2 × ${fmt(h)} = ${c(fmt(2 * h) + ' kHz')}`) })] };
@@ -120,7 +120,7 @@ function tirage() {
 OEM.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 3 · QUESTIONS', titre: 'Modulation',
-  intro: '<p class="er-contexte">10 questions : transposition de fréquence, modulant, porteuse et signal modulé, AM ou FM, bande occupée 2 f<sub>h</sub>, bande passante d\'un canal, nombre de stations dans une bande.</p>',
+  intro: '<p class="er-contexte">10 questions : transposition de fréquence, modulant, porteuse et signal modulé, AM ou FM, bande occupée 2 f<sub>h</sub> en AM, bande passante d\'un canal, nombre de stations dans une bande.</p>',
   questions: tirage,
   revoir: { href: 'module_3a_cours.html', label: 'Revoir le cours' },
   suite: { href: 'module_4_cours.html', label: 'Module 4 : antennes →' },

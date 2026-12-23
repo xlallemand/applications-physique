@@ -20,7 +20,7 @@
   <div class="er-card">
     <span class="er-badge">MODULE 3 · COURS 2 / 2</span>
     <h2 class="er-titre">Spectre et bande passante</h2>
-    <p class="er-contexte">Le signal modulé occupe une <b>bande de fréquences</b> autour de la porteuse F, de largeur <b>2 f<sub>h</sub></b>. Un canal doit avoir une <b>bande passante</b> au moins égale pour transmettre le signal sans le déformer.</p>
+    <p class="er-contexte">En modulation d'amplitude, le signal modulé occupe une <b>bande de fréquences</b> autour de la porteuse F, de largeur <b>2 f<sub>h</sub></b>. Un canal doit avoir une <b>bande passante</b> au moins égale pour transmettre le signal sans le déformer.</p>
   </div>
   <div id="etapes"></div>
 </div>
@@ -75,9 +75,10 @@ function etape1(c_) {
   c_.ajouter(carte, `<div class="cours-bloc">
       <p>Le signal modulant contient des fréquences de ${fb} (la plus basse) à ${fh} (la plus haute). Après modulation, on trouve autour de la porteuse F deux <b>bandes latérales</b> symétriques : la bande latérale inférieure (BLI), de F − ${fh} à F − ${fb}, et la bande latérale supérieure (BLS), de F + ${fb} à F + ${fh}.</p>
       ${OEM.fig(W => svgSpectreCours(Math.min(W, 640)))}
-      <div class="cle"><p><b class="cle-titre">Bande occupée.</b> Le signal modulé occupe la bande de <b>F − ${fh}</b> à <b>F + ${fh}</b>, de largeur :</p>
+      <div class="cle"><p><b class="cle-titre">Bande occupée.</b> En <b>modulation d'amplitude</b>, le signal modulé occupe la bande de <b>F − ${fh}</b> à <b>F + ${fh}</b>, de largeur :</p>
         <p class="crs-formule">bande occupée = 2 ${fh}</p>
         <p>Le signal modulé occupe une bande plus large que le modulant : la transposition encombre le spectre électromagnétique.</p></div>
+      <p>En modulation de fréquence, la bande est bien plus large : environ 200 kHz pour une station de radio FM.</p>
     </div>
     ${exemple(`<p>Une radio grandes ondes émet avec une porteuse F = 162 kHz ; la voix transmise va jusqu'à ${fh} = 4,5 kHz.</p>
       ${calc(`F − ${fh} = 162 − 4,5 = 157,5 kHz ; F + ${fh} = 162 + 4,5 = 166,5 kHz`)}
@@ -125,7 +126,7 @@ function etape2(c_) {
 /* ---------- À retenir ---------- */
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p>Le signal modulé occupe la bande de <b>F − f<sub>h</sub></b> à <b>F + f<sub>h</sub></b> : bande occupée = <b>2 f<sub>h</sub></b> (f<sub>h</sub> : plus haute fréquence du modulant).</p></div>
+  c_.ajouter(carte, `<div class="cle"><p>En modulation d'amplitude, le signal modulé occupe la bande de <b>F − f<sub>h</sub></b> à <b>F + f<sub>h</sub></b> : bande occupée = <b>2 f<sub>h</sub></b> (f<sub>h</sub> : plus haute fréquence du modulant).</p></div>
     <div class="cle"><p>La <b>bande passante</b> d'un canal (écart entre les porteuses de deux canaux voisins) doit être au moins égale à <b>2 f<sub>max</sub></b>.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3_questions.html">Questions du module 3 →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#spectre">Fiche récapitulative</a></div>`);
