@@ -14,6 +14,7 @@
    Bascule « mol/L | g/L » : tout le simulateur passe en concentrations molaires
    (c, c′, c₀…) ou massiques (cₘ, c′ₘ, cₘ₀…) ; les situations commencées le restent.
    Choix gardé dans le navigateur : localStorage 'dilution-unite'.
+   Situations commencées et réussies : localStorage 'dilution-situations' (bouton « Tout remettre à zéro »).
 
    API de test : DL.unite('g/L' | 'mol/L'), DL.manip()
    ============================================================ */
@@ -95,15 +96,32 @@
 
   /* ---------- construction (et reconstruction au changement d'unité) ---------- */
   let manip = null, pe = null;
+  /* ---------- avancement gardé dans le navigateur (localStorage 'dilution-situations') ----------
+     { etats: [états des huit situations], unite, hasard: [situations tirées, avec leur état] } */
+  const CLE_SITS = 'dilution-situations';
+  let garde = null;
+  try { garde = JSON.parse(localStorage.getItem(CLE_SITS)); } catch (e) { /* stockage indisponible */ }
+  function garder(sits) {
+    const v = { unite, etats: sits.filter(s => !s.aleatoire).map(s => s.etat),
+      hasard: sits.filter(s => s.aleatoire).map(s => Object.assign({}, s, { liste: undefined, couples: undefined })) };
+    try { localStorage.setItem(CLE_SITS, JSON.stringify(v)); } catch (e) { /* stockage indisponible */ }
+  }
+  function effacer() {
+    try { localStorage.removeItem(CLE_SITS); } catch (e) { /* stockage indisponible */ }
+    manip = null; garde = null;
+    construire();
+  }
   function construire() {
     const avant = manip ? { etats: manip.situations.map(s => s.etat), courant: manip.courant() } : null;
     const sits = situations();
     // les situations écrites gardent leur avancement (mêmes valeurs dans les deux unités)
     if (avant) sits.forEach((s, k) => { s.etat = avant.etats[k]; });
+    else if (garde && Array.isArray(garde.etats)) sits.forEach((s, k) => { if (garde.etats[k]) s.etat = garde.etats[k]; });
+    const hasard = !avant && garde && garde.unite === unite ? garde.hasard : null;
     manip = DILUTION.manip(zone, {
       badge: 'SIMULATEUR', titre: "Dilution d'une solution",
       concentration: unite === 'g/L' ? 'massique' : 'molaire', gestes: 'facultatifs', aleatoires: 2,
-      situations: sits, bilan: bilan(),
+      situations: sits, hasard, garder, effacer, bilan: bilan(),
     });
     // bascule mol/L | g/L dans l'en-tête, avant le bouton plein écran
     const tete = zone.querySelector('.dil-sim-tete');
