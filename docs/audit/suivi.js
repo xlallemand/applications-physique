@@ -379,19 +379,23 @@ window.SUIVI = {
    "dossier": "transferts-thermiques",
    "titre": "Chapitre 5 : Flux et transferts thermiques",
    "groupe": "Terminale STI2D",
-   "etape": "a-auditer"
+   "etape": "choix",
+   "prefixe": "TR",
+   "note": "8 propositions"
   },
   {
    "dossier": "principe-dynamique",
    "titre": "Chapitre 6 : Principe fondamental de la dynamique",
    "groupe": "Terminale STI2D",
-   "etape": "a-auditer"
+   "etape": "audit-en-cours",
+   "prefixe": "PD"
   },
   {
    "dossier": "energie-cinetique",
    "titre": "Chapitre 7 : Théorème de l'énergie cinétique",
    "groupe": "Terminale STI2D",
-   "etape": "a-auditer"
+   "etape": "audit-en-cours",
+   "prefixe": "EC"
   },
   {
    "dossier": "mouvements-rotation",
