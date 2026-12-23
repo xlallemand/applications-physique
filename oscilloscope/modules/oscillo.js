@@ -231,10 +231,12 @@
       const y = yRep(V);
       // deux repères qui se superposeraient : le repère 2 à droite du repère 1, à la même hauteur
       const dx = k && Math.abs(y - yRep(o.voies[0])) < 5.6 ? 4.4 : 0;
-      h += `<path d="M${.9 + dx},${y - 2.6} h1.6 l2.2,2.6 l-2.2,2.6 h-1.6z" fill="${COUL[k]}"/>
-        <text x="${2 + dx}" y="${y + 1.3}" font-size="3.4" font-weight="800" text-anchor="middle" fill="${k ? 'var(--sheet)' : 'var(--ink)'}">${k + 1}</text>`;
+      h += `<g class="osc-rep${dx ? ' osc-rep-d' : ''}"><path d="M${.9 + dx},${y - 2.6} h1.6 l2.2,2.6 l-2.2,2.6 h-1.6z" fill="${COUL[k]}"/>
+        <text x="${2 + dx}" y="${y + 1.3}" font-size="3.4" font-weight="800" text-anchor="middle" fill="${k ? 'var(--sheet)' : 'var(--ink)'}">${k + 1}</text></g>`;
     });
-    // sous l'écran : sensibilités verticales (CH1, CH2) à gauche, base de temps (Time) à droite
+    // en bas de l'écran : sensibilités verticales (CH1, CH2) à gauche, base de temps (Time) à droite
+    // (cachées sur téléphone, où elles sont écrites sous l'écran : voir reglagesHTML)
+    h += '<g class="osc-bas">';
     let x = X0;
     o.voies.forEach((V, k) => {
       h += `<rect x="${x}" y="${H - 9.6}" width="7.6" height="5.6" rx=".8" fill="${COUL[k]}"/>
@@ -242,9 +244,12 @@
         <text x="${x + 9.6}" y="${H - 5.2}" font-size="4.2" font-weight="700" fill="var(--sheet)">${sensTexte(V.sens)}</text>`;
       x += 31;
     });
-    h += `<text x="${X0 + NX * CAR}" y="${H - 5.2}" font-size="4.2" font-weight="700" text-anchor="end" fill="var(--sheet)">Time ${baseTexte(b)}</text>`;
+    h += `<text x="${X0 + NX * CAR}" y="${H - 5.2}" font-size="4.2" font-weight="700" text-anchor="end" fill="var(--sheet)">Time ${baseTexte(b)}</text></g>`;
     return h;
   }
+  // téléphone : les mêmes réglages en HTML, à taille normale, sous l'écran
+  const reglagesHTML = o => o.voies.map((V, k) => `<span class="osc-regl-v"><span class="osc-src osc-src-${k + 1}">CH${k + 1}</span> <b>${sensTexte(V.sens)}</b></span>`).join('') +
+    `<span class="osc-regl-v osc-regl-t">Time <b>${baseTexte(o.baseTemps)}</b></span>`;
   function dessinLigne(e, sens) {
     if (e.ligne == null) return '';
     if (sens === 'h') return `<line x1="${X0}" y1="${yDe(e.ligne)}" x2="${X0 + NX * CAR}" y2="${yDe(e.ligne)}" stroke="var(--sheet)" stroke-width=".45" stroke-dasharray="1.5,1.1"/>`;
@@ -260,7 +265,7 @@
   function svg(o, e) {
     o = normal(Object.assign({}, o));
     e = Object.assign(etatVide(), e || {});
-    return `<svg class="osc-svg" viewBox="0 0 ${W} ${H}" xmlns="${NS}" role="img" aria-label="Écran d'oscilloscope${NB}: 10 carreaux en largeur, 8 en hauteur">${dessinFond(o)}${dessinMenu(e)}${dessinCurseurs(e)}${dessinLigne(e, e.sensLigne)}${e.motif || ''}</svg>`;
+    return `<svg class="osc-svg" viewBox="0 0 ${W} ${H}" xmlns="${NS}" role="img" aria-label="Écran d'oscilloscope${NB}: 10 carreaux en largeur, 8 en hauteur">${dessinFond(o)}${dessinMenu(e)}${dessinCurseurs(e)}${dessinLigne(e, e.sensLigne)}${e.motif || ''}</svg><div class="osc-regl">${reglagesHTML(o)}</div>`;
   }
   // morceau de trace (voie k) surligné entre deux positions (carreaux) et double flèche au-dessus
   function motif(o, a, b, texte, k) {
@@ -347,6 +352,7 @@
         <div class="osc-corps">
           <div class="osc-ecran"><svg class="osc-svg" viewBox="0 0 ${W} ${H}" xmlns="${NS}" role="img" aria-label="Écran d'oscilloscope${NB}: 10 carreaux en largeur, 8 en hauteur"></svg></div>
           <div class="osc-soft">${TOUCHES.map((t, i) => `<button type="button" class="osc-touche" data-t="${i}" aria-label="${t.aria}" style="top:${((Y0 + i * ME + .6) / H * 100).toFixed(2)}%;height:${((ME - 1.2) / H * 100).toFixed(2)}%"></button>`).join('')}</div>
+          <div class="osc-regl"></div>
           <div class="osc-panneau">
             <div class="osc-groupe osc-g-cur"><span class="osc-groupe-t">Réglage</span>
               <button type="button" class="osc-bouton" data-a="bouton" aria-label="Bouton de réglage${NB}: tourne-le (ou appuie sur sa moitié gauche ou droite) pour déplacer le curseur sélectionné"><span class="osc-bouton-ind"></span></button>
@@ -365,12 +371,13 @@
           <button type="button" class="btn-secondary osc-fl" data-a="bPlus" aria-label="Base de temps plus grande">+</button></div>` : ''}`;
     zone.appendChild(box);
     const svgE = box.querySelector('svg'), $ = a => box.querySelector(`[data-a="${a}"]`);
-    const mes = box.querySelector('.osc-mesures');
+    const mes = box.querySelector('.osc-mesures'), regl = box.querySelector('.osc-regl');
 
     function peindre() {
       const deux = o.voies.length > 1;
       svgE.innerHTML = dessinFond(o) + (o.curseurs ? dessinMenu(e, deux) + dessinCurseurs(e) : dessinMenu(Object.assign({}, e, { menu: false }), deux))
         + (o.trait ? dessinLigne(e, o.trait) : '') + gMotif;
+      regl.innerHTML = reglagesHTML(o);
       mes.innerHTML = o.curseurs ? (mesuresHTML(o, e) || `<span class="osc-mes-vide">Curseurs fermés${NB}: appuie sur Cursor, puis règle le Mode sur Manuel.</span>`) : '';
       mes.hidden = !o.curseurs;
       box.classList.toggle('osc-sans-curseurs', !o.curseurs);
