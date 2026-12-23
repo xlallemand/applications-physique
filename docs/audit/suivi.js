@@ -46,7 +46,8 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "a-appliquer",
    "prefixe": "RC",
-   "note": "Premier tour : 17 validées, 3 à modifier, 0 refusées"
+   "note": "Premier tour : 17 validées, 3 à modifier, 0 refusées",
+   "depart": "cd4c069"
   },
   {
    "dossier": "nomenclature",
