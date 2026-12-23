@@ -467,7 +467,7 @@
       const [sa, sb] = px(4, -VT.rA - 4), [sc, sd] = px(50, -VT.rA - 4);
       texteI('S', 'A', `${NB}=${NB}12 cm²`, sa, sb + 10, { t: 12 });
       texteI('S', 'B', `${NB}=${NB}${fmt(E.SB, 1)} cm²`, sc, sd + 10, { t: 12, a: 'center' });
-      cv.setAttribute('aria-label', `Tube de Venturi : v_A = ${n3(E.vA)} m/s, v_B = ${n3(G.vB)} m/s ; le niveau du tube vertical est plus bas en B qu'en A`);
+      cv.setAttribute('aria-label', `Tube de Venturi : v_A = ${n3(E.vA)} m/s, v_B = ${n3(G.vB)} m/s ; le niveau du tube vertical est plus bas en B qu'en A`);
     }
 
     /* ---------- Petits outils de dessin en unités du monde ---------- */
@@ -655,7 +655,7 @@
       point(20, 56, 'B', { dx: -14, dy: -6, a: 'right' });
       texteI('P', 'B', `${NB}=${NB}${kPa(G.PB)} kPa`, ...px(30, 62), { t: 12, c: COUL.pres, g: 800 });
       if (E.aspire) texte('air aspiré ←', ...px(30, 49), { t: 12, c: MF.ENCRE2 });
-      cv.setAttribute('aria-label', `Trompe à eau : robinet ouvert à ${Math.round(ouv * 100)} %, P_B = ${kPa(G.PB)} kPa, pression dans la fiole à vide ${kPa(E.Pf)} kPa${E.aspire ? ', l\'air de la fiole est aspiré' : ''}, liquide de l'entonnoir aspiré dans la fiole à ${Math.round((1 - E.filtre) * 100)} %`);
+      cv.setAttribute('aria-label', `Trompe à eau : robinet ouvert à ${Math.round(ouv * 100)} %, P_B = ${kPa(G.PB)} kPa, pression dans la fiole à vide ${kPa(E.Pf)} kPa${E.aspire ? ', l\'air de la fiole est aspiré' : ''}, liquide de l'entonnoir aspiré dans la fiole à ${Math.round((1 - E.filtre) * 100)} %`);
     }
 
     /* ---------- Carte de pression autour de l'aile ----------
@@ -849,7 +849,7 @@
         });
       },
       surReussite(nouveaux) {
-        const msgs = ['S<sub>B</sub> = S<sub>A</sub> / 2 : le débit étant constant, v<sub>B</sub> = 2 v<sub>A</sub>.', 'L\'air rapide en B a une pression plus faible que P<sub>atm</sub> : le liquide est poussé vers le haut.',
+        const msgs = ['S<sub>B</sub> = S<sub>A</sub> / 2 : le débit étant constant, v<sub>B</sub> = 2 v<sub>A</sub>.', 'L\'air rapide en B a une pression plus faible que P<sub>atm</sub> : le liquide est poussé vers le haut.',
           'L\'eau rapide en B a une pression plus faible que celle de la fiole : l\'air est aspiré.', 'Les points du dessus arrivent les premiers : l\'air va plus vite au-dessus de l\'aile (et pas « pour rejoindre » ceux du dessous).',
           'La portance augmente avec la vitesse (comme v²) et avec l\'incidence.'];
         C.message('<b>Réussi :</b> ' + msgs[nouveaux[nouveaux.length - 1]], 'ok');

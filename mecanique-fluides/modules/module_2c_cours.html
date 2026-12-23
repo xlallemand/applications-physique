@@ -22,7 +22,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 2 · COURS 3 / 4</span>
+    <span class="er-badge">MODULE 2 · COURS 3 / 4</span>
     <h2 class="er-titre">Vidange d'un réservoir</h2>
     <p class="er-contexte">Avec quelle vitesse l'eau sort-elle par un trou percé dans un réservoir ? La relation de Bernoulli entre la <b>surface libre</b> et le <b>trou</b> donne la <b>formule de Torricelli</b>.</p>
   </div>
@@ -50,42 +50,42 @@ const GV = { v: vB, rho: 'ρ', g: 'g', h: 'h', deux: '2' };
 function etape1(c_) {
   const carte = c_.carte('1. Vitesse de l\'eau qui sort par un trou');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <p>Un réservoir contient de l'eau, assimilée à un fluide parfait et incompressible de masse volumique ρ. Le trou est assez petit pour que la vidange soit lente : la surface de l'eau reste presque à la même altitude, sa vitesse est négligeable (v<sub>A</sub> ≈ 0).</p>
+      <p>Un réservoir contient de l'eau, assimilée à un fluide parfait et incompressible de masse volumique ρ. Le trou est assez petit pour que la vidange soit lente : la surface de l'eau reste presque à la même altitude, sa vitesse est négligeable (v<sub>A</sub> ≈ 0).</p>
       ${figVidange()}
-      <div class="cle"><p><b class="cle-titre">Astuce à retenir.</b> A (surface libre) et B (sortie du trou) sont tous les deux au contact de l'air : <b>P<sub>A</sub> = P<sub>B</sub> = P<sub>0</sub></b>, la pression atmosphérique. Dans la relation de Bernoulli, les pressions s'éliminent.</p></div>
+      <div class="cle"><p><b class="cle-titre">Astuce à retenir.</b> A (surface libre) et B (sortie du trou) sont tous les deux au contact de l'air : <b>P<sub>A</sub> = P<sub>B</sub> = P<sub>0</sub></b>, la pression atmosphérique. Dans la relation de Bernoulli, les pressions s'éliminent.</p></div>
     </div>
-    ${exemple(`<p>Le réservoir a une hauteur d'eau H = 10 m ; le trou est à mi-hauteur : z<sub>A</sub> − z<sub>B</sub> = 5,0 m. Exprimer puis calculer la vitesse de l'eau en B.</p>
-      ${demo(['> D\'après la relation de Bernoulli entre A et B :', '½ ρ v<sub>A</sub>² + ρ g z<sub>A</sub> + P<sub>A</sub> = ½ ρ v<sub>B</sub>² + ρ g z<sub>B</sub> + P<sub>B</sub>', '> avec v<sub>A</sub> ≈ 0 et P<sub>A</sub> = P<sub>B</sub> = P<sub>0</sub> :',
-        'ρ g z<sub>A</sub> = ½ ρ v<sub>B</sub>² + ρ g z<sub>B</sub>', '⟺ ½ ρ v<sub>B</sub>² = ρ g (z<sub>A</sub> − z<sub>B</sub>)', `⟺ ${vB} = ${rac('2 g (z<sub>A</sub> − z<sub>B</sub>)')}`, `= ${rac('2 × 9,81 × 5,0')}`, `≈ ${c('9,9 ' + MS)}`])}
-      <p>En notant h = z<sub>A</sub> − z<sub>B</sub> la hauteur d'eau au-dessus du trou : ${vB} = ${rac('2 g h')} (formule de Torricelli).</p>`)}`);
+    ${exemple(`<p>Le réservoir a une hauteur d'eau H = 10 m ; le trou est à mi-hauteur : z<sub>A</sub> − z<sub>B</sub> = 5,0 m. Exprimer puis calculer la vitesse de l'eau en B.</p>
+      ${demo(['> D\'après la relation de Bernoulli entre A et B :', '½ ρ v<sub>A</sub>² + ρ g z<sub>A</sub> + P<sub>A</sub> = ½ ρ v<sub>B</sub>² + ρ g z<sub>B</sub> + P<sub>B</sub>', '> avec v<sub>A</sub> ≈ 0 et P<sub>A</sub> = P<sub>B</sub> = P<sub>0</sub> :',
+        'ρ g z<sub>A</sub> = ½ ρ v<sub>B</sub>² + ρ g z<sub>B</sub>', '⟺ ½ ρ v<sub>B</sub>² = ρ g (z<sub>A</sub> − z<sub>B</sub>)', `⟺ ${vB} = ${rac('2 g (z<sub>A</sub> − z<sub>B</sub>)')}`, `= ${rac('2 × 9,81 × 5,0')}`, `≈ ${c('9,9 ' + MS)}`])}
+      <p>En notant h = z<sub>A</sub> − z<sub>B</sub> la hauteur d'eau au-dessus du trou : ${vB} = ${rac('2 g h')} (formule de Torricelli).</p>`)}`);
   const H = hasard([0.80, 1.5, 2.0]), vH = Math.sqrt(2 * g * H);
   const h = hasard([1.2, 2.5, 3.2, 4.5]), v = Math.sqrt(2 * g * h);
   c_.aToi(carte, [
-    { titre: 'Isoler la vitesse', enonce: '<p>Après simplification, la relation de Bernoulli entre A et B donne : ½ ρ v<sub>B</sub>² = ρ g h.</p>',
-      parties: [EQ.partie(EQ.exercice({ eq: '[1|deux] rho v^2 = rho g h', g: GV, cible: 'v', outils: ['sqrt'], simplifier: true, simplifierMembres: true,
+    { titre: 'Isoler la vitesse', enonce: '<p>Après simplification, la relation de Bernoulli entre A et B donne : ½ ρ v<sub>B</sub>² = ρ g h.</p>',
+      parties: [EQ.partie(EQ.exercice({ eq: '[1|deux] rho v^2 = rho g h', g: GV, cible: 'v', outils: ['sqrt'], simplifier: true, simplifierMembres: true,
           valeurs: () => { const r = 500 + Math.random() * 1000, gg = 5 + Math.random() * 10, hh = 1 + Math.random() * 9; return { rho: r, g: gg, h: hh, v: Math.sqrt(2 * gg * hh), deux: 2 }; },
           aides: ['ρ est dans les deux membres : simplifie-le (touche ρ d\'un côté, puis de l\'autre).', 'Glisse le 2 de l\'autre côté du signe =.', 'Applique √ aux deux membres pour passer de v<sub>B</sub>² à v<sub>B</sub>.'] }),
-        { q: `Dans l'éditeur, isole ${vB} : simplifie ρ, déplace le 2, puis applique l'outil √ aux deux membres.`, solution: `<p>${vB} = ${rac('2 g h')}</p>` })] },
-    { titre: 'Un tonneau percé', enonce: `<p>Un tonneau est percé à ${MF.donnee(h)} m sous la surface de l'eau (g = 9,81 N·kg<sup>−1</sup>).</p>`,
-      parties: [{ type: 'nombre', q: 'Calcule la vitesse de l\'eau à la sortie du trou (2 chiffres significatifs).', label: `${vB} =`, valeur: v, rel: .02, signe: false, unite: MS + CALC,
-          diag: x => (proche(x, Math.sqrt(g * h), .03) ? `N'oublie pas le 2 : ${vB} = ${rac('2 g h')}.` : proche(x, 2 * g * h, .03) ? 'Tu as calculé v<sub>B</sub>² : prends la racine carrée.' : `${vB} = ${rac('2 g h')}.`),
-          solution: demo([`${vB} = ${rac('2 g h')}`, `= ${rac(`2 × 9,81 × ${MF.donnee(h)}`)}`, `≈ ${c(r2(v) + ' ' + MS)}`]) },
+        { q: `Dans l'éditeur, isole ${vB} : simplifie ρ, déplace le 2, puis applique l'outil √ aux deux membres.`, solution: `<p>${vB} = ${rac('2 g h')}</p>` })] },
+    { titre: 'Un tonneau percé', enonce: `<p>Un tonneau est percé à ${MF.donnee(h)} m sous la surface de l'eau (g = 9,81 N·kg<sup>−1</sup>).</p>`,
+      parties: [{ type: 'nombre', q: 'Calcule la vitesse de l\'eau à la sortie du trou (2 chiffres significatifs).', label: `${vB} =`, valeur: v, rel: .02, signe: false, unite: MS + CALC,
+          diag: x => (proche(x, Math.sqrt(g * h), .03) ? `N'oublie pas le 2 : ${vB} = ${rac('2 g h')}.` : proche(x, 2 * g * h, .03) ? 'Tu as calculé v<sub>B</sub>² : prends la racine carrée.' : `${vB} = ${rac('2 g h')}.`),
+          solution: demo([`${vB} = ${rac('2 g h')}`, `= ${rac(`2 × 9,81 × ${MF.donnee(h)}`)}`, `≈ ${c(r2(v) + ' ' + MS)}`]) },
         { type: 'choix', q: 'Si la hauteur d\'eau au-dessus du trou était 4 fois plus grande, la vitesse de sortie serait :',
           options: [{ id: '2', label: '2 fois plus grande' }, { id: '4', label: '4 fois plus grande' }, { id: '16', label: '16 fois plus grande' }], bonne: '2',
-          indices: { 4: `La vitesse est proportionnelle à la <b>racine</b> de h : ${rac('4')} = 2.`, 16: 'C\'est v² qui est proportionnel à h, pas v au carré de h.' },
-          solution: `<p>${vB} = ${rac('2 g h')} : h × 4 donne v × ${rac('4')} = v × 2.</p>` }] },
-    { titre: 'Un trou au fond', enonce: `<p>Une cuve contient une hauteur d'eau H = ${fmt(H, H < 1 ? 2 : 1)} m. On perce un trou B au fond de la cuve (g = 9,81 N·kg<sup>−1</sup>).</p>${figVidange({ hTrou: 'bas', h: 'H' })}`,
-      parties: [{ type: 'nombre', q: 'Calcule la vitesse de l\'eau à la sortie du trou (2 chiffres significatifs).', label: `${vB} =`, valeur: vH, rel: .02, signe: false, unite: MS + CALC,
-          diag: x => (proche(x, Math.sqrt(g * H), .03) ? `N'oublie pas le 2 : ${vB} = ${rac('2 g H')}.` : proche(x, 2 * g * H, .03) ? 'Tu as calculé v<sub>B</sub>² : prends la racine carrée.' : 'Le trou est au fond : la hauteur d\'eau au-dessus du trou est toute la hauteur H.'),
-          solution: demo(['> le trou est au fond : la hauteur d\'eau au-dessus du trou est H', `${vB} = ${rac('2 g H')}`, `= ${rac(`2 × 9,81 × ${fmt(H, H < 1 ? 2 : 1)}`)}`, `≈ ${c(r2(vH) + ' ' + MS)}`]) }] },
+          indices: { 4: `La vitesse est proportionnelle à la <b>racine</b> de h : ${rac('4')} = 2.`, 16: 'C\'est v² qui est proportionnel à h, pas v au carré de h.' },
+          solution: `<p>${vB} = ${rac('2 g h')} : h × 4 donne v × ${rac('4')} = v × 2.</p>` }] },
+    { titre: 'Un trou au fond', enonce: `<p>Une cuve contient une hauteur d'eau H = ${fmt(H, H < 1 ? 2 : 1)} m. On perce un trou B au fond de la cuve (g = 9,81 N·kg<sup>−1</sup>).</p>${figVidange({ hTrou: 'bas', h: 'H' })}`,
+      parties: [{ type: 'nombre', q: 'Calcule la vitesse de l\'eau à la sortie du trou (2 chiffres significatifs).', label: `${vB} =`, valeur: vH, rel: .02, signe: false, unite: MS + CALC,
+          diag: x => (proche(x, Math.sqrt(g * H), .03) ? `N'oublie pas le 2 : ${vB} = ${rac('2 g H')}.` : proche(x, 2 * g * H, .03) ? 'Tu as calculé v<sub>B</sub>² : prends la racine carrée.' : 'Le trou est au fond : la hauteur d\'eau au-dessus du trou est toute la hauteur H.'),
+          solution: demo(['> le trou est au fond : la hauteur d\'eau au-dessus du trou est H', `${vB} = ${rac('2 g H')}`, `= ${rac(`2 × 9,81 × ${fmt(H, H < 1 ? 2 : 1)}`)}`, `≈ ${c(r2(vH) + ' ' + MS)}`]) }] },
   ]);
   return carte;
 }
 
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p>Relation de Bernoulli entre A (surface libre, v<sub>A</sub> ≈ 0) et B (trou).</p><p class="crs-formule">Astuce : P<sub>A</sub> = P<sub>B</sub> = P<sub>0</sub></p><p>A et B sont tous les deux au contact de l'air (pression atmosphérique P<sub>0</sub>) : les pressions s'éliminent de la relation de Bernoulli.</p></div>
-    <div class="callout"><p><b>Remarque.</b> On obtient ainsi ${vB} = ${rac('2 g h')}, où h = z<sub>A</sub> − z<sub>B</sub> est la hauteur d'eau au-dessus du trou (formule de Torricelli, pas à connaître).</p></div>
+  c_.ajouter(carte, `<div class="cle"><p>Relation de Bernoulli entre A (surface libre, v<sub>A</sub> ≈ 0) et B (trou).</p><p class="crs-formule">Astuce : P<sub>A</sub> = P<sub>B</sub> = P<sub>0</sub></p><p>A et B sont tous les deux au contact de l'air (pression atmosphérique P<sub>0</sub>) : les pressions s'éliminent de la relation de Bernoulli.</p></div>
+    <div class="callout"><p><b>Remarque.</b> On obtient ainsi ${vB} = ${rac('2 g h')}, où h = z<sub>A</sub> − z<sub>B</sub> est la hauteur d'eau au-dessus du trou (formule de Torricelli, pas à connaître).</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2d_cours.html">Cours suivant : fluides au repos →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#vidange">Fiche récapitulative</a></div>`);
   return carte;

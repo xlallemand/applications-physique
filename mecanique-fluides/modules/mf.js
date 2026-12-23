@@ -698,7 +698,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : relis le cours, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>${niv ? `<p class="er-meta">Niveau ${nomNiv()}</p>` : ''}
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${niv ? '<button type="button" class="btn-secondary" data-a="niv">Changer de niveau</button>' : ''}
@@ -870,7 +870,7 @@
      PLAN DE L'APPLICATION ET NAVIGATION (voir assets/sommaire.js)
      ============================================================ */
   const PLAN = [
-    { n: 1, titre: 'Pression et poussée d\'Archimède', desc: 'Force pressante F = P × S, origine et expression de la poussée d\'Archimède, flotter ou couler, volume immergé', fiche: 'fiche_1',
+    { n: 1, titre: 'Pression et poussée d\'Archimède', desc: 'Force pressante F = P × S, origine et expression de la poussée d\'Archimède, flotter ou couler, volume immergé', fiche: 'fiche_1',
       // trois sous-modules de cours, puis les questions et la fiche
       sousModules: true,
       parties: [
@@ -878,7 +878,7 @@
         { nom: 'Poussée d\'Archimède', slug: 'archimede', cours: 'module_1b_cours', noms: { cours: 'Cours : poussée d\'Archimède' } },
         { nom: 'Flotter ou couler', slug: 'flotter', cours: 'module_1c_cours', noms: { cours: 'Cours : flotter ou couler' } },
         { nom: 'Pression et poussée d\'Archimède', questions: 'module_1_questions' }] },
-    { n: 2, titre: 'Débit et relation de Bernoulli', desc: 'Débit volumique D<sub>V</sub> = S × v et sa conservation, relation de Bernoulli, vidange d\'un réservoir, fluides au repos', fiche: 'fiche_2',
+    { n: 2, titre: 'Débit et relation de Bernoulli', desc: 'Débit volumique D<sub>V</sub> = S × v et sa conservation, relation de Bernoulli, vidange d\'un réservoir, fluides au repos', fiche: 'fiche_2',
       sousModules: true,
       parties: [
         { nom: 'Débit volumique', slug: 'debit', cours: 'module_2a_cours', noms: { cours: 'Cours : débit volumique' } },

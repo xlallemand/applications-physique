@@ -20,7 +20,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 3 · COURS 1 / 2</span>
+    <span class="er-badge">MODULE 3 · COURS 1 / 2</span>
     <h2 class="er-titre">Effet Venturi</h2>
     <p class="er-contexte">Dans une conduite horizontale qui se resserre, le fluide va <b>plus vite</b> et sa <b>pression diminue</b>. On le démontre avec la <b>conservation du débit</b> puis la <b>relation de Bernoulli</b>.</p>
   </div>
@@ -50,8 +50,8 @@ function etape1(c_) {
       <div class="cle"><p><b class="cle-titre">Effet Venturi.</b> Dans une conduite horizontale, si la section diminue, la vitesse du fluide <b>augmente</b> et sa pression <b>diminue</b>.</p></div>
       ${figVenturi()}
       <p><b>Démonstration.</b></p>
-      ${demo(['> Conservation du débit (fluide incompressible, régime permanent) :', 'S<sub>A</sub> × v<sub>A</sub> = S<sub>B</sub> × v<sub>B</sub>', '> comme S<sub>B</sub> < S<sub>A</sub> : v<sub>B</sub> > v<sub>A</sub>.',
-        '> Relation de Bernoulli entre A et B, avec z<sub>A</sub> = z<sub>B</sub> (conduite horizontale) :', '½ ρ v<sub>A</sub>² + P<sub>A</sub> = ½ ρ v<sub>B</sub>² + P<sub>B</sub>', '⟺ P<sub>A</sub> − P<sub>B</sub> = ½ ρ (v<sub>B</sub>² − v<sub>A</sub>²)', '> comme v<sub>B</sub> > v<sub>A</sub> : P<sub>A</sub> − P<sub>B</sub> > 0, donc P<sub>B</sub> < P<sub>A</sub>.'])}
+      ${demo(['> Conservation du débit (fluide incompressible, régime permanent) :', 'S<sub>A</sub> × v<sub>A</sub> = S<sub>B</sub> × v<sub>B</sub>', '> comme S<sub>B</sub> < S<sub>A</sub> : v<sub>B</sub> > v<sub>A</sub>.',
+        '> Relation de Bernoulli entre A et B, avec z<sub>A</sub> = z<sub>B</sub> (conduite horizontale) :', '½ ρ v<sub>A</sub>² + P<sub>A</sub> = ½ ρ v<sub>B</sub>² + P<sub>B</sub>', '⟺ P<sub>A</sub> − P<sub>B</sub> = ½ ρ (v<sub>B</sub>² − v<sub>A</sub>²)', '> comme v<sub>B</sub> > v<sub>A</sub> : P<sub>A</sub> − P<sub>B</sub> > 0, donc P<sub>B</sub> < P<sub>A</sub>.'])}
       <div class="cle"><p><b>La chaîne à retenir</b> (elle explique toutes les applications) :</p>${CHAINE}</div>
       <div class="ph-lien-app"><p>Pour le voir : particules, vitesses et pressions dans un tube de Venturi.</p><a class="btn-small" href="module_3_simulation.html#venturi">Simulateur : effet Venturi</a></div>
     </div>`);
@@ -60,11 +60,11 @@ function etape1(c_) {
       { type: 'choix', q: 'De l\'eau s\'écoule dans une conduite horizontale qui se rétrécit. Dans le rétrécissement, la vitesse :', melanger: false,
         options: [{ id: 'a', label: 'augmente' }, { id: 'd', label: 'diminue' }, { id: 'r', label: 'ne change pas' }], bonne: 'a',
         indices: { d: 'Le débit S × v est constant : si S diminue, v augmente.', r: 'Le débit S × v est constant : si S change, v change aussi.' },
-        solution: '<p>S<sub>A</sub> v<sub>A</sub> = S<sub>B</sub> v<sub>B</sub> : la section diminue, la vitesse augmente.</p>' },
+        solution: '<p>S<sub>A</sub> v<sub>A</sub> = S<sub>B</sub> v<sub>B</sub> : la section diminue, la vitesse augmente.</p>' },
       { type: 'choix', q: 'Et la pression, dans le rétrécissement :', melanger: false,
         options: [{ id: 'd', label: 'diminue' }, { id: 'a', label: 'augmente' }, { id: 'r', label: 'ne change pas' }], bonne: 'd',
         indices: { a: 'Erreur fréquente : « c\'est plus serré, donc ça appuie plus ». La relation de Bernoulli dit le contraire : ½ ρ v² augmente, donc P diminue (leur somme est constante à altitude constante).', r: 'À altitude constante, ½ ρ v² + P est constant : si v augmente, P diminue.' },
-        solution: '<p>½ ρ v² + P = constante : v augmente, donc P diminue.</p>' }] },
+        solution: '<p>½ ρ v² + P = constante : v augmente, donc P diminue.</p>' }] },
   ]);
   return carte;
 }
@@ -73,21 +73,21 @@ function etape1(c_) {
 function etape2(c_) {
   const carte = c_.carte('2. Calculer la différence de pression');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <p>Des tubes verticaux ouverts, placés en A et B, mesurent la pression : la hauteur d'eau y est plus faible en B. D'après la statique des fluides, leur dénivellation Δh vérifie P<sub>A</sub> − P<sub>B</sub> = ρ g Δh.</p>
+      <p>Des tubes verticaux ouverts, placés en A et B, mesurent la pression : la hauteur d'eau y est plus faible en B. D'après la statique des fluides, leur dénivellation Δh vérifie P<sub>A</sub> − P<sub>B</sub> = ρ g Δh.</p>
     </div>
-    ${exemple(`<p>De l'eau (ρ = 1,00 × 10<sup>3</sup> kg·m<sup>−3</sup>) arrive à v<sub>A</sub> = 0,50 ${MS} dans une section S<sub>A</sub> = 12 cm² ; le rétrécissement a une section S<sub>B</sub> = 4,0 cm².</p>
-      ${demo([`v<sub>B</sub> = ${fr('S<sub>A</sub> × v<sub>A</sub>', 'S<sub>B</sub>')} = ${fr('12 × 0,50', '4,0')} = ${c('1,5 ' + MS)}`,
-        'P<sub>A</sub> − P<sub>B</sub> = ½ ρ (v<sub>B</sub>² − v<sub>A</sub>²)', '= 0,5 × 1,00 × 10<sup>3</sup> × (1,5² − 0,50²)', `= ${c('1,0 × 10<sup>3</sup> Pa')}`,
-        `Δh = ${fr('P<sub>A</sub> − P<sub>B</sub>', 'ρ g')} = ${fr('1,0 × 10<sup>3</sup>', '1,00 × 10<sup>3</sup> × 9,81')} ≈ ${c('0,10 m')}`])}`)}`);
+    ${exemple(`<p>De l'eau (ρ = 1,00 × 10<sup>3</sup> kg·m<sup>−3</sup>) arrive à v<sub>A</sub> = 0,50 ${MS} dans une section S<sub>A</sub> = 12 cm² ; le rétrécissement a une section S<sub>B</sub> = 4,0 cm².</p>
+      ${demo([`v<sub>B</sub> = ${fr('S<sub>A</sub> × v<sub>A</sub>', 'S<sub>B</sub>')} = ${fr('12 × 0,50', '4,0')} = ${c('1,5 ' + MS)}`,
+        'P<sub>A</sub> − P<sub>B</sub> = ½ ρ (v<sub>B</sub>² − v<sub>A</sub>²)', '= 0,5 × 1,00 × 10<sup>3</sup> × (1,5² − 0,50²)', `= ${c('1,0 × 10<sup>3</sup> Pa')}`,
+        `Δh = ${fr('P<sub>A</sub> − P<sub>B</sub>', 'ρ g')} = ${fr('1,0 × 10<sup>3</sup>', '1,00 × 10<sup>3</sup> × 9,81')} ≈ ${c('0,10 m')}`])}`)}`);
   const SA = hasard([12, 15]), k = hasard([2, 3]), SB = SA / k, vA = hasard([0.40, 0.60, 0.80]), vB = vA * k, dP = 500 * (vB * vB - vA * vA);
   c_.aToi(carte, [
-    { titre: 'Un tube de Venturi', enonce: `<p>De l'eau (ρ = 1,00 × 10<sup>3</sup> kg·m<sup>−3</sup>) circule à v<sub>A</sub> = ${fmt(vA, 2)} ${MS} dans une conduite horizontale de section S<sub>A</sub> = ${SA} cm², qui se rétrécit à S<sub>B</sub> = ${MF.donnee(SB)} cm².</p>`,
-      parties: [{ type: 'nombre', q: 'Calcule la vitesse v<sub>B</sub> dans le rétrécissement.', label: 'v<sub>B</sub> =', valeur: vB, rel: .01, signe: false, unite: MS,
-          diag: x => (proche(x, vA / k, .02) ? 'La section diminue : la vitesse augmente.' : 'v<sub>B</sub> = S<sub>A</sub> v<sub>A</sub> / S<sub>B</sub>.'),
-          solution: demo([`v<sub>B</sub> = ${fr('S<sub>A</sub> × v<sub>A</sub>', 'S<sub>B</sub>')}`, `= ${fr(`${SA} × ${fmt(vA, 2)}`, MF.donnee(SB))}`, `= ${c(fmt(vB, 2) + ' ' + MS)}`]) },
-        { type: 'nombre', q: 'Calcule la différence de pression P<sub>A</sub> − P<sub>B</sub> (en Pa, 2 chiffres significatifs).', label: 'P<sub>A</sub> − P<sub>B</sub> =', valeur: dP, rel: .02, signe: false, unite: 'Pa' + CALC,
-          diag: x => (proche(x, 500 * (vB - vA) * (vB - vA), .03) ? 'C\'est la différence des <b>carrés</b> : v<sub>B</sub>² − v<sub>A</sub>², pas (v<sub>B</sub> − v<sub>A</sub>)².' : proche(x, 1000 * (vB * vB - vA * vA), .03) ? 'N\'oublie pas le ½.' : 'P<sub>A</sub> − P<sub>B</sub> = ½ ρ (v<sub>B</sub>² − v<sub>A</sub>²).'),
-          solution: demo(['P<sub>A</sub> − P<sub>B</sub> = ½ ρ (v<sub>B</sub>² − v<sub>A</sub>²)', `= 0,5 × 1,00 × 10<sup>3</sup> × (${fmt(vB, 2)}² − ${fmt(vA, 2)}²)`, `= ${c(MF.arr(dP, 2) + ' Pa')}`]) }] },
+    { titre: 'Un tube de Venturi', enonce: `<p>De l'eau (ρ = 1,00 × 10<sup>3</sup> kg·m<sup>−3</sup>) circule à v<sub>A</sub> = ${fmt(vA, 2)} ${MS} dans une conduite horizontale de section S<sub>A</sub> = ${SA} cm², qui se rétrécit à S<sub>B</sub> = ${MF.donnee(SB)} cm².</p>`,
+      parties: [{ type: 'nombre', q: 'Calcule la vitesse v<sub>B</sub> dans le rétrécissement.', label: 'v<sub>B</sub> =', valeur: vB, rel: .01, signe: false, unite: MS,
+          diag: x => (proche(x, vA / k, .02) ? 'La section diminue : la vitesse augmente.' : 'v<sub>B</sub> = S<sub>A</sub> v<sub>A</sub> / S<sub>B</sub>.'),
+          solution: demo([`v<sub>B</sub> = ${fr('S<sub>A</sub> × v<sub>A</sub>', 'S<sub>B</sub>')}`, `= ${fr(`${SA} × ${fmt(vA, 2)}`, MF.donnee(SB))}`, `= ${c(fmt(vB, 2) + ' ' + MS)}`]) },
+        { type: 'nombre', q: 'Calcule la différence de pression P<sub>A</sub> − P<sub>B</sub> (en Pa, 2 chiffres significatifs).', label: 'P<sub>A</sub> − P<sub>B</sub> =', valeur: dP, rel: .02, signe: false, unite: 'Pa' + CALC,
+          diag: x => (proche(x, 500 * (vB - vA) * (vB - vA), .03) ? 'C\'est la différence des <b>carrés</b> : v<sub>B</sub>² − v<sub>A</sub>², pas (v<sub>B</sub> − v<sub>A</sub>)².' : proche(x, 1000 * (vB * vB - vA * vA), .03) ? 'N\'oublie pas le ½.' : 'P<sub>A</sub> − P<sub>B</sub> = ½ ρ (v<sub>B</sub>² − v<sub>A</sub>²).'),
+          solution: demo(['P<sub>A</sub> − P<sub>B</sub> = ½ ρ (v<sub>B</sub>² − v<sub>A</sub>²)', `= 0,5 × 1,00 × 10<sup>3</sup> × (${fmt(vB, 2)}² − ${fmt(vA, 2)}²)`, `= ${c(MF.arr(dP, 2) + ' Pa')}`]) }] },
   ]);
   return carte;
 }
@@ -95,7 +95,7 @@ function etape2(c_) {
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
   c_.ajouter(carte, `<div class="cle"><p><b>Effet Venturi</b> : dans une conduite horizontale, si la section diminue, la vitesse augmente et la pression diminue.</p>${CHAINE}</div>
-    <div class="cle"><p class="crs-formule">P<sub>A</sub> − P<sub>B</sub> = ½ ρ (v<sub>B</sub>² − v<sub>A</sub>²) &nbsp; avec &nbsp; S<sub>A</sub> v<sub>A</sub> = S<sub>B</sub> v<sub>B</sub></p></div>
+    <div class="cle"><p class="crs-formule">P<sub>A</sub> − P<sub>B</sub> = ½ ρ (v<sub>B</sub>² − v<sub>A</sub>²) &nbsp; avec &nbsp; S<sub>A</sub> v<sub>A</sub> = S<sub>B</sub> v<sub>B</sub></p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3b_cours.html">Cours suivant : les applications →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#venturi">Fiche récapitulative</a></div>`);
   return carte;
