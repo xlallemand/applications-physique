@@ -84,6 +84,9 @@ function pourcentVersC() {
         solution: demo([`${cm(s.h)} = <span class="rc-entoure">${i('c', s.h)}</span> × ${i('M', s.h)}`, `⟺ <span class="rc-entoure">${i('c', s.h)}</span> = ${fr(cm(s.h), i('M', s.h))}`, `= ${fr(cs(cmv, 3), fmt(s.M))}`, `≈ <span class="c">${cs(c, 3)} mol/L</span>`, d2(s, c, 'mol/L')]) }] };
 }
 
+// acide éthanoïque à 99,8 % : avec c (ou c_m) arrondie, le calcul donne 100 % ; la correction le dit
+const remarqueArrondi = (s, g) => (s.p > 99 ? `<p><b>Remarque.</b> Ce n'est pas exactement 100 %, mais ${fmt(s.p)} % : ${g} a été arrondie à 3 chiffres significatifs dans l'énoncé.</p>` : '');
+
 /* ---------- 4. De c vers % ---------- */
 function cVersPourcent() {
   const s = hasard(COMM), t = s.p / 100, rho = s.d * 1000, c = r(t * rho / s.M, 3), tt = c * s.M / rho;
@@ -92,7 +95,7 @@ function cVersPourcent() {
       diag: v => diag(v, [[tt, 'Donne le résultat en pourcentage : t × 100.'], [c * s.M / s.d * 100, `ρ<sub>solution</sub> doit être en g/L : ${fmt(rho)} g/L.`],
         [c / s.M / rho * 100, `${mE} = n × M = c × V × M (on multiplie par M).`], [rho / (c * s.M) * 100, `t = ${mE} / ${mS} : la masse de l'espèce est au numérateur.`], [c * s.M * rho, `t = ${mE} / ${mS} : on divise.`]]),
       solution: demo([`> d = ${fmt(s.d)}, donc ${rS} = ${fmt(rho)} g/L`, '> pour un volume V de solution :', `t = ${fr(mE, mS)}`, `= ${fr(`${i('c', s.h)} × V × ${i('M', s.h)}`, `${rS} × V`)}`, '> V se simplifie :',
-        `= ${fr(`${i('c', s.h)} × ${i('M', s.h)}`, rS)}`, `= ${fr(`${fmt(c)} × ${fmt(s.M)}`, fmt(rho))}`, `≈ ${cs(tt, 3)}`, `soit <span class="c">${cs(tt * 100, 3)} %</span>`]) }] };
+        `= ${fr(`${i('c', s.h)} × ${i('M', s.h)}`, rS)}`, `= ${fr(`${fmt(c)} × ${fmt(s.M)}`, fmt(rho))}`, `≈ ${cs(tt, 3)}`, `soit <span class="c">${cs(tt * 100, 3)} %</span>`]) + remarqueArrondi(s, `la concentration ${i('c', s.h)}`) }] };
 }
 
 /* ---------- 5. La méthode, étape par étape ---------- */
@@ -116,7 +119,7 @@ function cmVersPourcent() {
     parties: [{ type: 'nombre', q: 'Calcule son titre massique, en pourcentage.', label: 't =', valeur: tt * 100, unite: `% ${CALC}`, rel: .015,
       diag: v => diag(v, [[tt, 'Donne le résultat en pourcentage : t × 100.'], [cmv / s.d * 100, `ρ<sub>solution</sub> doit être en g/L, comme c<sub>m</sub> : ${fmt(rho)} g/L.`], [rho / cmv * 100, `t = ${mE} / ${mS} : la masse de l'espèce est au numérateur.`]]),
       solution: demo([`> d = ${fmt(s.d)}, donc ${rS} = ${fmt(rho)} g/L`, '> pour un volume V de solution :', `t = ${fr(mE, mS)}`, `= ${fr(`${cm(s.h)} × V`, `${rS} × V`)}`, '> V se simplifie :',
-        `= ${fr(cm(s.h), rS)}`, `= ${fr(fmt(cmv), fmt(rho))}`, `≈ ${cs(tt, 3)}`, `soit <span class="c">${cs(tt * 100, 3)} %</span>`]) }] };
+        `= ${fr(cm(s.h), rS)}`, `= ${fr(fmt(cmv), fmt(rho))}`, `≈ ${cs(tt, 3)}`, `soit <span class="c">${cs(tt * 100, 3)} %</span>`]) + remarqueArrondi(s, `la concentration massique ${cm(s.h)}`) }] };
 }
 
 /* ---------- 7. Masse d'espèce dans un volume de solution commerciale ---------- */
