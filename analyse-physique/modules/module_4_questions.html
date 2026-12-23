@@ -86,7 +86,7 @@ function bonbon() {
         solution: demo(['> la concentration d\'abord :', `c = ${fr('A', 'k')}`, `= ${fr(fmt(A), '0,130')}`, `≈ ${cs(c, 3)} µmol·L<sup>−1</sup>`, `= ${sci(c * 1e-6, 3)} ${MOLL}`, '> ensuite, la masse :', 'c<sub>m</sub> = c × M', `= ${sci(c * 1e-6, 3)} × 792,8`, `≈ ${sci(c * 1e-6 * M, 3)} g·L<sup>−1</sup>`, 'm = c<sub>m</sub> × V', `= ${sci(c * 1e-6 * M, 3)} × 0,1000`, `≈ ${sci(m * 1e-3, 2)} g`, `= ${cs(m, 2)} mg`]) })] };
 }
 function diiode() {
-  const Ad = hasard([.63, .72, .81]), k = 9.0e-4, f = 10, M = 253.8, cd = Ad / k, c = cd * f * 1e-6, cm = c * M;
+  const Ad = hasard([.60, .72, .81]), k = 9.0e-4, f = 10, M = 253.8, cd = Ad / k, c = cd * f * 1e-6, cm = c * M;
   return { theme: 'Antiseptique au diiode', enonce: `<p>Une solution antiseptique est annoncée à 2,0 g de diiode par litre. On la dilue 10 fois ; la solution diluée a une absorbance A = ${fmt(Ad)} à 470 nm. Droite d'étalonnage : A = 9,0 × 10<sup>−4</sup> × c (c en µmol·L<sup>−1</sup>). M(I<sub>2</sub>) = 253,8 g·mol<sup>−1</sup>.</p><p><b>L'antiseptique est-il conforme (à 10 % près) ?</b></p>`,
     parties: [
       nb('a) Calcule la concentration massique en diiode de l\'antiseptique (2 chiffres significatifs).', 'c<sub>m</sub> =', cm, 'g·L<sup>−1</sup>', { rel: .03, affiche: cs(cm, 2),
