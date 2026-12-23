@@ -36,7 +36,7 @@ const COUPLES = [
   { a: 'HCOOH', b: `HCOO<sup>${M}</sup>`, pKa: 3.8, nom: 'l\'acide méthanoïque' },
   { a: 'HNO<sub>2</sub>', b: `NO<sub>2</sub><sup>${M}</sup>`, pKa: 3.3, nom: 'l\'acide nitreux' },
   { a: 'CH<sub>3</sub>CH(OH)COOH', b: `CH<sub>3</sub>CH(OH)COO<sup>${M}</sup>`, pKa: 3.9, nom: 'l\'acide lactique' },
-  { a: 'HClO', b: `ClO<sup>${M}</sup>`, pKa: 7.5, nom: 'l\'acide hypochloreux' },
+  { a: 'HClO', b: `ClO<sup>${M}</sup>`, pKa: 7.4, nom: 'l\'acide hypochloreux' },
   { a: 'C<sub>6</sub>H<sub>5</sub>COOH', b: `C<sub>6</sub>H<sub>5</sub>COO<sup>${M}</sup>`, pKa: 4.2, nom: 'l\'acide benzoïque' },
 ];
 
@@ -82,7 +82,7 @@ function pourcentage() {
     { type: 'nombre', q: `Lis le pourcentage de ${esp} à pH = ${fmt(ph, 1)} (à 5 % près).`, label: '% =', valeur: v, tol: 5, affiche: fmt(Math.round(v)),
       diag: x => (Math.abs(x - (100 - v)) < 5 ? 'Tu as lu l\'autre courbe : repère bien celle de l\'espèce demandée (légende).' : null),
       solution: `On lit environ ${fmt(Math.round(v))} % de ${esp}.` },
-    { type: 'nombre', q: `En déduis le pourcentage de ${base ? k.a : k.b}.`, label: '% =', valeur: 100 - v, tol: 5, affiche: fmt(Math.round(100 - v)),
+    { type: 'nombre', q: `Déduis-en le pourcentage de ${base ? k.a : k.b}.`, label: '% =', valeur: 100 - v, tol: 5, affiche: fmt(Math.round(100 - v)),
       solution: `100 % ${M} ${fmt(Math.round(v))} % = ${fmt(Math.round(100 - v))} %` }] };
 }
 function concentration() {
