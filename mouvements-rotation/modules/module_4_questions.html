@@ -104,9 +104,9 @@ const VOCAB = [
   () => fq.choix('Un moteur tourne « à vide ». Cela signifie que :', [o('ok', 'son couple utile est nul'), o('arret', 'il est à l\'arrêt'), o('max', 'il fournit son couple maximal'), o('nom', 'il tourne à sa fréquence nominale')], 'ok',
     { colonne: true, indices: { arret: 'À vide, il tourne (et même à sa plus grande fréquence) : il n\'entraîne simplement aucune charge.', max: 'Sans charge, il n\'a aucun couple à fournir.', nom: 'La fréquence nominale est plus faible que la fréquence à vide.' },
       solution: '<p>À vide, sans charge, T<sub>u</sub> = 0 : c\'est là que la caractéristique coupe l\'axe horizontal.</p>' }),
-  () => fq.choix('Quelles grandeurs sont écrites sur la plaque signalétique d\'un moteur ?', [o('ok', 'le couple maximal et la fréquence nominale'), o('vide', 'la fréquence à vide et le couple au démarrage'), o('pt', 'le point de fonctionnement')], 'ok',
-    { colonne: true, indices: { vide: 'Ces valeurs se lisent sur la caractéristique, mais ne sont pas celles qu\'on écrit sur le moteur.', pt: 'Le point de fonctionnement dépend de la charge entraînée : il n\'est pas écrit sur le moteur.' },
-      solution: '<p>Le couple maximal et la fréquence nominale sont écrits sur le moteur.</p>' }),
+  () => fq.choix('Quelles grandeurs sont écrites sur la plaque signalétique d\'un moteur ?', [o('ok', 'la puissance utile nominale et la fréquence de rotation nominale'), o('max', 'le couple maximal et le couple au démarrage'), o('vide', 'la fréquence à vide et le couple au démarrage'), o('pt', 'le point de fonctionnement')], 'ok',
+    { colonne: true, indices: { max: 'Ces deux couples se lisent sur la caractéristique du moteur, pas sur sa plaque.', vide: 'Ces valeurs se lisent sur la caractéristique, mais ne sont pas celles qu\'on écrit sur le moteur.', pt: 'Le point de fonctionnement dépend de la charge entraînée : il n\'est pas écrit sur le moteur.' },
+      solution: '<p>La plaque donne le fonctionnement nominal : puissance utile et fréquence de rotation (avec la tension, l\'intensité et cos φ).</p>' }),
 ];
 function qVocab(k) { return { theme: 'Vocabulaire', parties: [VOCAB[k]()] }; }
 
