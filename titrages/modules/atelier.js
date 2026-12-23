@@ -392,11 +392,11 @@
     if (cB != null) {
       // concentration donnée avec sa conversion (« 20 mmol·L⁻¹ = 2,0 × 10⁻² mol·L⁻¹ ») : la conversion a sa ligne, le calcul garde la valeur en mol·L⁻¹
       const conv = /\s=\s/.test(S.bur.c.t);
-      if (conv) L.push(`> conversion${NB}: ${S.bur.c.s} = ${S.bur.c.t}`);
+      if (conv) L.push(`> conversion${NB}: ${S.bur.c.s} = ${S.bur.c.t}`);
       const nb = x => x.t.split(/\s=\s/).pop().replace(/\s*(mol·L<sup>−1<\/sup>|mL)$/, '');
-      L.push(`${conv ? S.bec.c.s + ' ' : ''}= ${fr(kn(b, `${nb(S.bur.c)}${NB}×${NB}${nb(S.bur.V)}`), kn(a, nb(S.bec.V)))}`);
+      L.push(`${conv ? S.bec.c.s + ' ' : ''}= ${fr(kn(b, `${nb(S.bur.c)}${NB}×${NB}${nb(S.bur.V)}`), kn(a, nb(S.bec.V)))}`);
       L.push('> les deux volumes sont dans la même unité (mL)${NB}: pas de conversion.'.replace('${NB}', NB));
-      L.push(`≈ <span class="c">${sci(cB, S.cs || 2)} ${MOLL}</span>`);
+      L.push(`≈ <span class="c">${sci(cB, S.cs || 2)} ${MOLL}</span>`);
     }
     return demo(L);
   }
@@ -452,7 +452,7 @@
       const cm = cB * S.masse.M, m = cm * S.masse.Vfiole;
       P.masse = { type: 'nombre', q: `Déduis-en la masse d'aspirine dans le sachet (solution S de ${S.masse.txtV}).`, label: 'm =', valeur: m, rel: .02, unite: 'g', calc: true, signe: false,
         diag: v => T.proche(v, cm * 0.010, .03) ? 'La masse cherchée est dans toute la fiole (500,0 mL), pas seulement dans les 10,0 mL prélevés.' : T.proche(v, cB * S.masse.Vfiole, .03) ? 'Ceci est une quantité de matière (mol)${NB}: multiplie par M.'.replace('${NB}', NB) : 'm = c × V<sub>fiole</sub> × M.',
-        correction: demo(['c<sub>m</sub> = c<sub>A</sub> × M', `= ${sci(cB, 3)} × ${S.masse.M}`, `≈ ${fmt(+cm.toFixed(3))} g·L<sup>−1</sup>`, '> c\'est la concentration dans la fiole jaugée${NB}:'.replace('${NB}', NB), 'm = c<sub>m</sub> × V<sub>fiole</sub>', `= ${fmt(+cm.toFixed(3))} × ${fmt(S.masse.Vfiole)}`, `≈ <span class="c">${cs(m, 3)} g</span>`]) };
+        correction: demo(['c<sub>m</sub> = c<sub>A</sub> × M', `= ${sci(cB, 3)} × ${S.masse.M}`, `≈ ${fmt(+cm.toFixed(3))} g·L<sup>−1</sup>`, '> c\'est la concentration dans la fiole jaugée${NB}:'.replace('${NB}', NB), 'm = c<sub>m</sub> × V<sub>fiole</sub>', `= ${fmt(+cm.toFixed(3))} × ${fmt(S.masse.Vfiole)}`, `≈ <span class="c">${cs(m, 3)} g</span>`]) };
     }
     return (etapes || ['schema', 'equation', 'phrase', 'relation', 'cv', 'isoler', 'valeur', 'masse']).map(e => P[e]).filter(Boolean);
   }
@@ -495,7 +495,7 @@
       const L = [];
       L.push(`<p><b>Réaction${NB}:</b> ${faits.equation ? equation(S.r, S.p) : '<span class="ti-gris">à écrire (onglet Équation)</span>'}</p>`);
       L.push(`<p><b>Équivalence${NB}:</b> ${faits.relation ? `${relationHTML(S)} ⟺ ${fr(cvT(S), a)} = ${fr(cvB(S), b)}` : '<span class="ti-gris">à écrire (onglet Relation)</span>'}</p>`);
-      L.push(`<p><b>Résultat${NB}:</b> ${faits.calcul ? `${S.bec.c.s} = ${fr(kx(b, cvT(S)), kx(a, S.bec.V.s))}${cB != null ? ` ≈ ${sci(cB, S.cs || 2)} ${MOLL}` : ''}${S.masse ? `${NB}; m ≈ ${cs(cB * S.masse.M * S.masse.Vfiole, 3)} g` : ''}` : '<span class="ti-gris">à calculer (onglet Calcul)</span>'}</p>`);
+      L.push(`<p><b>Résultat${NB}:</b> ${faits.calcul ? `${S.bec.c.s} = ${fr(kx(b, cvT(S)), kx(a, S.bec.V.s))}${cB != null ? ` ≈ ${sci(cB, S.cs || 2)} ${MOLL}` : ''}${S.masse ? `${NB}; m ≈ ${cs(cB * S.masse.M * S.masse.Vfiole, 3)} g` : ''}` : '<span class="ti-gris">à calculer (onglet Calcul)</span>'}</p>`);
       K.$('copie').innerHTML = L.join('');
     }
     function verifierFin() {

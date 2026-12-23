@@ -141,7 +141,7 @@
     o = o || {};
     const M = mesures(f, veq, o.vFin);
     return { type: 'perso', q: o.q || (methode === 'tangentes' ? 'Trouve V<sub>éq</sub> par la méthode des tangentes.' : 'Trouve V<sub>éq</sub> avec la courbe dérivée.'),
-      correction: o.correction || `<p>V<sub>éq</sub> ≈ ${fmt(veq, 1)} mL.</p>`,
+      correction: o.correction || `<p>V<sub>éq</sub> ≈ ${fmt(veq, 1)} mL.</p>`,
       monter(z, api) {
         z.innerHTML = '<div class="ti-ttr"><div class="ti-ttr-c"></div><div class="ti-ttr-p"></div></div>';
         const C = window.TITRAGE.courbe(z.querySelector('.ti-ttr-c'), { xMax: o.xMax || 20, y: o.y, derivee: methode === 'derivee' ? 'droite' : null });
@@ -189,7 +189,7 @@
     let ok = false, inter = null, prise = null, fini = false;
     panneau.innerHTML = `<p class="ti-petit" data-dr="c">Fais glisser les poignées <b>●</b> au bout de chaque droite (souris ou doigt)${NB}: la droite 1 au plus près des points <b>avant</b> la cassure, la droite 2 au plus près des points <b>après</b>. Chaque droite doit dépasser un peu leur point d'intersection.</p>
       <div class="er-actions"><button type="button" class="btn-primary" data-dr="ver">Vérifier les droites</button></div>
-      <div class="ti-inter-v" data-dr="v" hidden><span>V<sub>éq</sub> =</span> <input type="text" inputmode="decimal" class="ti-inter-in" aria-label="V éq en mL"> mL
+      <div class="ti-inter-v" data-dr="v" hidden><span>V<sub>éq</sub> =</span> <input type="text" inputmode="decimal" class="ti-inter-in" aria-label="V éq en mL"> mL
         <button type="button" class="btn-primary" data-dr="val">Valider</button></div>`;
     const $ = k => panneau.querySelector(`[data-dr="${k}"]`);
     const mk = (n, at, p) => { const x = document.createElementNS(NS, n); for (const k in at) x.setAttribute(k, at[k]); p.appendChild(x); return x; };
@@ -264,7 +264,7 @@
         });
         if (mauvais) {
           const loin = Math.abs(mauvais[0] - o.veq) >= 3;
-          return `La droite ${L.k + 1} ne passe pas au plus près des points ${cote === 'avant' ? '<b>avant</b>' : '<b>après</b>'} la cassure${loin ? ` (regarde le point à V = ${fmt(mauvais[0])} mL${NB}: loin de l'équivalence, les points doivent être bien alignés sur la droite)` : ' (près de la cassure, les points peuvent s\'écarter un peu, mais pas autant)'}.`;
+          return `La droite ${L.k + 1} ne passe pas au plus près des points ${cote === 'avant' ? '<b>avant</b>' : '<b>après</b>'} la cassure${loin ? ` (regarde le point à V = ${fmt(mauvais[0])} mL${NB}: loin de l'équivalence, les points doivent être bien alignés sur la droite)` : ' (près de la cassure, les points peuvent s\'écarter un peu, mais pas autant)'}.`;
         }
       }
       if (Math.abs(av.d.a - ap.d.a) < 1e-9) return 'Les deux droites sont parallèles${NB}: elles ne se coupent pas.'.replace('${NB}', NB);
@@ -288,7 +288,7 @@
       const v = T.lire(panneau.querySelector('.ti-inter-in').value);
       if (isNaN(v)) { api.erreur('Écris un nombre.'); return; }
       if (Math.abs(v - inter.x) <= 0.25 && Math.abs(v - o.veq) <= 0.5) { fini = true; panneau.querySelector('.ti-inter-in').disabled = true; $('val').disabled = true; rendre(); api.reussi(); return; }
-      api.erreur(`Lis l'abscisse du point d'intersection (sur l'axe des V)${NB}: tu dois trouver ≈ ${fmt(+inter.x.toFixed(1))} mL.`);
+      api.erreur(`Lis l'abscisse du point d'intersection (sur l'axe des V)${NB}: tu dois trouver ≈ ${fmt(+inter.x.toFixed(1))} mL.`);
     };
     panneau.querySelector('.ti-inter-in').addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); $('val').click(); } });
     return {
@@ -315,7 +315,7 @@
     g.X = v => g.x0 + v / xMax * (g.x1 - g.x0); g.Y = y => g.y0 - (y - Y.min) / (Y.max - Y.min) * (g.y0 - g.y1);
     g.Xi = x => (x - g.x0) / (g.x1 - g.x0) * xMax; g.Yi = y => Y.min + (g.y0 - y) / (g.y0 - g.y1) * (Y.max - Y.min);
     return { type: 'perso', q: o.q || 'Place les deux droites (fais glisser leurs extrémités), puis lis V<sub>éq</sub> à leur intersection.',
-      correction: `<p>Les deux droites se coupent à V<sub>éq</sub> ≈ ${fmt(veq, 1)} mL.</p>`,
+      correction: `<p>Les deux droites se coupent à V<sub>éq</sub> ≈ ${fmt(veq, 1)} mL.</p>`,
       monter(z, api) {
         z.innerHTML = '<div class="ti-inter"></div>';
         taille(z.firstChild.clientWidth);
@@ -350,7 +350,7 @@
       <div class="ti-ts-ps" role="group" aria-label="Titrage">${Object.keys(CAS).map(k => `<button type="button" class="ti-ts-p" data-cas="${k}">${CAS[k].nom}</button>`).join('')}</div>
       <p class="ti-petit" data-a="titre"></p>
       <div class="ti-ad-fig"></div>
-      <label class="ti-ad-curseur">V = <b data-a="v"></b> <input type="range" min="0" max="20" step="0.1" aria-label="Volume versé V (mL)"></label>
+      <label class="ti-ad-curseur">V = <b data-a="v"></b> <input type="range" min="0" max="20" step="0.1" aria-label="Volume versé V (mL)"></label>
       <p class="ti-ad-val" data-a="d"></p>
       <div class="er-actions"><button type="button" class="btn-primary" data-a="rep">Reporter la dérivée sur le graphique du bas</button><button type="button" class="btn-small" data-a="eff">Effacer les points</button></div>
       <p class="ti-petit" data-a="msg"></p></div>`;
@@ -399,15 +399,15 @@
         const P = pts.slice().sort((a, b) => a[0] - b[0]);
         s += `<polyline points="${P.map(p => `${f1(X(p[0]))},${f1(Yd(p[1]))}`).join(' ')}" fill="none" stroke="${COUL.bur}" stroke-width="1.4" stroke-dasharray="4 3"/>`;
       }
-      cadre.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" style="max-width:${W}px" class="ti-graphe ti-ad-svg" role="img" aria-label="Courbe pH = f(V) avec la tangente au point V, et courbe de la dérivée">${s}</svg>`;
+      cadre.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" style="max-width:${W}px" class="ti-graphe ti-ad-svg" role="img" aria-label="Courbe pH = f(V) avec la tangente au point V, et courbe de la dérivée">${s}</svg>`;
       Q('v').textContent = `${fmt(V, 1)} mL`;
-      Q('d').innerHTML = `Coefficient directeur de la tangente${NB}: <b>${fmt(+m.toFixed(m > -1 && m < 1 ? 2 : 1))} mL<sup>−1</sup></b> = valeur de la dérivée dpH/dV en V = ${fmt(V, 1)} mL.`;
+      Q('d').innerHTML = `Coefficient directeur de la tangente${NB}: <b>${fmt(+m.toFixed(m > -1 && m < 1 ? 2 : 1))} mL<sup>−1</sup></b> = valeur de la dérivée dpH/dV en V = ${fmt(V, 1)} mL.`;
     }
     function choisir(k) {
       cas = k; f = modele(CAS[k].id).pH; pts = [];
       dMax = Math.ceil(Math.max(...points(v => Math.abs(d(v)), 0, 20, 0.1).map(p => p[1])) / 5) * 5;
       zone.querySelectorAll('[data-cas]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cas === k)));
-      Q('titre').innerHTML = `${nomTitrage(CAS[k].id)} (V<sub>éq</sub> = 10 mL).`;
+      Q('titre').innerHTML = `${nomTitrage(CAS[k].id)} (V<sub>éq</sub> = 10 mL).`;
       Q('msg').innerHTML = '';
       dessiner();
     }
@@ -433,7 +433,7 @@
       pts = pts.filter(p => Math.abs(p[0] - V) > 1e-9).concat([[V, m]]);
       const P = pts.slice().sort((a, b) => b[1] * (cas === 'acide' ? 1 : -1) - a[1] * (cas === 'acide' ? 1 : -1));
       Q('msg').innerHTML = pts.length < 5 ? `Point reporté. Déplace la tangente et reporte d'autres points, loin du saut puis dans le saut (au moins 5).`
-        : `La dérivée est la plus ${cas === 'acide' ? 'grande (maximum)' : 'petite (minimum, valeur négative)'} là où la tangente est la plus raide${NB}: au milieu du saut de pH, en V ≈ ${fmt(P[0][0], 1)} mL. C'est pour cela que V<sub>éq</sub> est l'abscisse de l'extrémum de la dérivée.`;
+        : `La dérivée est la plus ${cas === 'acide' ? 'grande (maximum)' : 'petite (minimum, valeur négative)'} là où la tangente est la plus raide${NB}: au milieu du saut de pH, en V ≈ ${fmt(P[0][0], 1)} mL. C'est pour cela que V<sub>éq</sub> est l'abscisse de l'extrémum de la dérivée.`;
       dessiner();
     };
     Q('eff').onclick = () => { pts = []; Q('msg').innerHTML = ''; dessiner(); };

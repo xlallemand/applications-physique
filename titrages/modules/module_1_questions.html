@@ -119,7 +119,7 @@ function quantite() {
         : proche(v, S.bur.c.v * S.bec.V.v * 1e-3 * b / a, .03) ? 'C\'est V<sub>éq</sub> (volume versé par la burette) qu\'il faut utiliser.' : 'Vérifie ton calcul.'),
       solution: demo([`${fr(`n<sub>${F(S.bur.esp)}</sub>`, a)} = ${fr(`n<sub>${F(S.bec.esp)}</sub>`, b)}`,
         `⟺ n<sub>${F(S.bec.esp)}</sub> = ${fr(k(b, `${S.bur.c.s}${NB}×${NB}${S.bur.V.s}`), a)}`,
-        `= ${fr(kn(b, `${sci(S.bur.c.v, 2)} × ${sci(S.bur.V.v * 1e-3, 3)}`), a)}`, `≈ <span class="c">${sci(n, 2)} mol</span>`]) }] };
+        `= ${fr(kn(b, `${sci(S.bur.c.v, 2)} × ${sci(S.bur.V.v * 1e-3, 3)}`), a)}`, `≈ <span class="c">${sci(n, 2)} mol</span>`]) }] };
 }
 // 10. masse dans un comprimé, avec dilution dans une fiole jaugée
 function masse() {
@@ -135,9 +135,9 @@ function masse() {
       diag: v => (proche(v, m * 1000 * Vp / Vf, .03) ? `Ceci est la masse dans les ${fmt(Vp, 1)} mL prélevés${NB}: le comprimé est dans toute la fiole (${fmt(Vf, 1)} mL).`
         : proche(v, m, .03) ? 'Tu as la masse en g${NB}: 1 g = 1 000 mg.'.replace('${NB}', NB)
         : proche(v, ca * Vf * 1e-3 * 1000, .03) || proche(v, ca * Vf * 1e-3, .03) ? 'Ceci est une quantité de matière${NB}: multiplie par M.'.replace('${NB}', NB) : 'Commence par la concentration de S, puis la quantité de matière dans la fiole, puis la masse.'),
-      solution: demo(['> la concentration d\'abord${NB}:'.replace('${NB}', NB), `c<sub>a</sub> = ${fr(`c<sub>b</sub>${NB}×${NB}V<sub>éq</sub>`, 'V<sub>prélevé</sub>')}`, `= ${fr(`${sci(cb, 3)} × ${fmt(Veq, 1)}`, fmt(Vp, 1))}`, `≈ ${sci(ca, 3)} ${MOLL}`,
-        '> dans toute la fiole${NB}:'.replace('${NB}', NB), `n = c<sub>a</sub> × V<sub>fiole</sub>`, `= ${sci(ca, 3)} × ${fmt(Vf * 1e-3, 4)}`, `≈ ${sci(ca * Vf * 1e-3, 3)} mol`,
-        'm = n × M', `= ${sci(ca * Vf * 1e-3, 3)} × ${Mt}`, `≈ <span class="c">${cs(m * 1000, 3)} mg</span>`]) }] };
+      solution: demo(['> la concentration d\'abord${NB}:'.replace('${NB}', NB), `c<sub>a</sub> = ${fr(`c<sub>b</sub>${NB}×${NB}V<sub>éq</sub>`, 'V<sub>prélevé</sub>')}`, `= ${fr(`${sci(cb, 3)} × ${fmt(Veq, 1)}`, fmt(Vp, 1))}`, `≈ ${sci(ca, 3)} ${MOLL}`,
+        '> dans toute la fiole${NB}:'.replace('${NB}', NB), `n = c<sub>a</sub> × V<sub>fiole</sub>`, `= ${sci(ca, 3)} × ${fmt(Vf * 1e-3, 4)}`, `≈ ${sci(ca * Vf * 1e-3, 3)} mol`,
+        'm = n × M', `= ${sci(ca * Vf * 1e-3, 3)} × ${Mt}`, `≈ <span class="c">${cs(m * 1000, 3)} mg</span>`]) }] };
 }
 
 TI.serie({
