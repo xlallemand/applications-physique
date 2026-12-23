@@ -90,7 +90,7 @@ function etape2(c_) {
     { titre: 'Conductivité d\'une solution', enonce: `<p>Une solution contient [${n1}] = [${n2}] = ${sci(ca, 2)} ${MOLL}. λ<sub>${n1.replace(/<[^>]+>/g, '')}</sub> = ${lam(l1)} et λ<sub>${n2.replace(/<[^>]+>/g, '')}</sub> = ${lam(l2)} ${LAMBDA}.</p>`,
       parties: [{ type: 'sci', q: 'Calcule sa conductivité σ.', label: 'σ =', valeur: s, cs: 3, rel: .015, unite: SM + CALC,
         diag: v => (proche(v, s / 1e3, .03) ? 'Les concentrations doivent être en mol·m<sup>−3</sup> : multiplie par 10<sup>3</sup>.' : proche(v, l1 * ca * 1e3, .03) || proche(v, l2 * ca * 1e3, .03) ? 'Il y a deux ions : additionne leurs deux contributions.' : 'σ = λ<sub>1</sub>[X<sub>1</sub>] + λ<sub>2</sub>[X<sub>2</sub>], concentrations en mol·m<sup>−3</sup>.'),
-        solution: demo([`[${n1}] = [${n2}] = ${sci(ca, 2)} × 10<sup>3</sup> = ${fmt(ca * 1e3)} mol·m<sup>−3</sup>`, `σ = λ<sub>1</sub>[${n1}] + λ<sub>2</sub>[${n2}]`, `= ${lam(l1)} × ${fmt(ca * 1e3)} + ${lam(l2)} × ${fmt(ca * 1e3)}`, `≈ ${c(sci(s, 3) + ' ' + SM)}`]) }] },
+        solution: demo([`[${n1}] = [${n2}]`, `= ${sci(ca, 2)} × 10<sup>3</sup>`, `= ${fmt(ca * 1e3)} mol·m<sup>−3</sup>`, `σ = λ<sub>1</sub>[${n1}] + λ<sub>2</sub>[${n2}]`, `= ${lam(l1)} × ${fmt(ca * 1e3)} + ${lam(l2)} × ${fmt(ca * 1e3)}`, `≈ ${c(sci(s, 3) + ' ' + SM)}`]) }] },
   ]);
   return carte;
 }

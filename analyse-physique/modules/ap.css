@@ -393,7 +393,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ap-methode li::marker { font-weight: 800; color: var(--accent-ink); }
 .ap-video { margin: 8px 0; padding: 8px 12px; border-radius: 12px; background: var(--paper); font-size: .9rem; }
 .ap-video a { color: var(--accent-ink); font-weight: 700; }
-.som-tab td { white-space: normal; }
+.er-page .som-tab td, .er-page .som-tab th { white-space: normal; }
 .ap-tab-g td:first-child { text-align: left; }
 .ap-tab-g td { white-space: normal; text-align: left; }
 
@@ -441,6 +441,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .er-etape .ap-demo p, .ap-demo p { margin: 0; padding: 4px 0; }
 .ap-demo .ap-demo-suite { padding-left: 1.8em; }
 .ap-demo p:not(.ap-demo-com) { white-space: nowrap; }   /* une égalité ne se coupe pas : le bloc défile s'il le faut */
+.ap-demo p.ap-demo-txt { white-space: normal; }   /* conclusion en toutes lettres */
 .ap-demo .ap-demo-com { color: var(--ink-2); font-size: .95rem; padding-top: 8px; }
 .ap-demo .c { color: var(--accent-ink); font-weight: 800; }
 .ap-demo .fr { font-size: .95em; }

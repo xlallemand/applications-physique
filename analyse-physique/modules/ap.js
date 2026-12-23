@@ -97,6 +97,7 @@
   const demo = lignes => `<div class="ap-demo">${lignes.filter(Boolean).map(l => {
     const t = String(l).trim();
     if (t[0] === '>') return `<p class="ap-demo-com">${t.slice(1).trim()}</p>`;
+    if (t[0] === '→') return `<p class="ap-demo-suite ap-demo-txt">${t}</p>`;     // conclusion en toutes lettres : passe à la ligne
     return /^(=|⟺|⟹|≈|\+)/.test(t) ? `<p class="ap-demo-suite">${t}</p>` : `<p>${t}</p>`;
   }).join('')}</div>`;
 

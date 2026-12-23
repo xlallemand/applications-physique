@@ -58,7 +58,7 @@ function etape1(c_) {
       ${demo(['> on repère le sommet de la courbe, puis on descend sur l\'axe des abscisses :', `λ<sub>max</sub> = ${c('520 nm')}`])}`)}
     ${exemple(`<p>Le spectre d'un sirop de menthe glaciale a son maximum à λ<sub>max</sub> ≈ 640 nm. Quel colorant contient-il ?</p>
       ${AP.tableColorants()}
-      ${demo(['> la valeur du tableau la plus proche de 640 nm est 638 nm :', `le colorant est le ${c('bleu patenté V')}`])}`)}`);
+      ${demo(['> la valeur du tableau la plus proche de 640 nm est 638 nm :', `→ le colorant est le ${c('bleu patenté V')}`])}`)}`);
   const lm = hasard([440, 470, 590, 620, 650]), am = hasard([.8, 1.2, 1.5]), w = hasard([40, 55]);
   const col = hasard(AP.COLORANTS);
   c_.aToi(carte, [
@@ -78,7 +78,7 @@ function etape2(c_) {
       <div class="cle"><p>La solution absorbe surtout autour de λ<sub>max</sub> : on repère la couleur de λ<sub>max</sub> sur le cercle chromatique ; la couleur perçue est la couleur <b>diamétralement opposée</b>.</p></div>
       ${fig(W => svgCercle(Math.min(W, 320), { absorbe: 0, percue: 6 }))}
     </div>
-    ${exemple(`${demo(['> permanganate : λ<sub>max</sub> = 520 nm, dans le vert ;', '> la couleur opposée au vert est le magenta :', `la solution de permanganate est ${c('magenta')} (on dit souvent violette)`])}`)}`);
+    ${exemple(`${demo(['> permanganate : λ<sub>max</sub> = 520 nm, dans le vert ;', '> la couleur opposée au vert est le magenta :', `→ la solution de permanganate est ${c('magenta')} (on dit souvent violette)`])}`)}`);
   const lm = hasard([450, 480, 500, 570, 600, 680]), k = secteur(lm), p = complementaire(k);
   const opts = melanger([k, p, (k + 3) % 12, (k + 9) % 12]).map(i => ({ id: String(i), label: nomC(i) }));
   c_.aToi(carte, [
