@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "photons",
  "titre": "Audit : photons",
  "date": "22/12/2026, branche TSpe",
- "resume": "<p>Application courte, juste et bien construite : effet photoélectrique, niveaux d'énergie, cellules photovoltaïques, avec un bon simulateur. À corriger surtout : le travail d'extraction du zinc de l'exercice 2, et l'ordre des choix dans les exercices.</p><p><b>9 propositions</b> (PH-01 à PH-09). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>8 modifications réalisées</b>. Refusée, donc non appliquée : PH-05. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : 12 pages sans erreur à 390 et 1280 px, 7 exercices ouverts, repris et terminés à 390 px, réponses affichées acceptées, aucun choix en double, typographie. À 390 px, quelques longs calculs des cours 1c et 2a et des exercices défilent encore (10 à 40 px). Non testé : téléphone réel, Safari sur iPhone.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture du texte affiché par les 5 cours, les 2 séries, les 7 exercices et les 2 fiches, réponses et corrections comprises.",
   "12 pages ouvertes à 1280 px et 390 px : aucune erreur JavaScript, aucun débordement de la page.",
@@ -23,11 +23,12 @@ window.AUDIT = {
    "prop": "Prendre 4,31 eV et recalculer l'exercice : ν<sub>s</sub> = 1,04 × 10<sup>15</sup> Hz, E<sub>c</sub> ≈ 8,1 eV à 100 nm.",
    "ou": "modules/exercices.js, exercice 2",
    "page": "modules/module_3.html",
-   "commit": "",
+   "commit": "7079f87",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Exercice 2 avec 4,31 eV : ν<sub>s</sub> = 1,04 × 10<sup>15</sup> Hz, E<sub>c</sub> = 1,30 × 10<sup>−18</sup> J ≈ 8,12 eV, v = 1,69 × 10<sup>6</sup> m·s<sup>−1</sup>. L'énoncé diffère donc de la feuille papier (9,41 eV)."
   },
   {
    "id": "PH-02",
@@ -39,11 +40,12 @@ window.AUDIT = {
    "prop": "Mélanger les choix à chaque ouverture.",
    "ou": "modules/exercices.js",
    "page": "modules/module_3.html",
-   "commit": "",
+   "commit": "425423e",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Les 14 questions à choix des exercices sont mélangées."
   },
   {
    "id": "PH-03",
@@ -55,11 +57,12 @@ window.AUDIT = {
    "prop": "Une phrase par mauvais choix.",
    "ou": "modules/exercices.js",
    "page": "modules/module_3.html",
-   "commit": "",
+   "commit": "193abe1",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Une explication pour chacun des 15 mauvais choix qui n'en avaient pas."
   },
   {
    "id": "PH-04",
@@ -71,11 +74,12 @@ window.AUDIT = {
    "prop": "Garder les questions déjà faites dans le navigateur et proposer « Reprendre à la question n ».",
    "ou": "modules/module_3.html",
    "page": "modules/module_3.html",
-   "commit": "",
+   "commit": "18d6f7e",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Un exercice commencé reprend à la question où l'on s'est arrêté."
   },
   {
    "id": "PH-05",
@@ -103,11 +107,12 @@ window.AUDIT = {
    "prop": "Écrire 3,0 eV et 0,20.",
    "ou": "module_1b_cours.html, module_2b_cours.html",
    "page": "modules/module_1b_cours.html",
-   "commit": "",
+   "commit": "de45215",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« 3,0 eV » et « ≈ 0,20 », puis « = 20 % » sur la ligne suivante."
   },
   {
    "id": "PH-07",
@@ -119,11 +124,12 @@ window.AUDIT = {
    "prop": "Les supprimer.",
    "ou": "modules/exercices.js",
    "page": "modules/module_3.html",
-   "commit": "",
+   "commit": "eeec0a3",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Notes supprimées."
   },
   {
    "id": "PH-08",
@@ -135,11 +141,12 @@ window.AUDIT = {
    "prop": "L'ouvrir dans une nouvelle fenêtre.",
    "ou": "modules/module_2a_cours.html",
    "page": "modules/module_2a_cours.html",
-   "commit": "",
+   "commit": "bfdeb7a",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Le lien s'ouvre dans une nouvelle fenêtre (flèche ↗)."
   },
   {
    "id": "PH-09",
@@ -151,11 +158,13 @@ window.AUDIT = {
    "prop": "Empiler les trois cas sur petit écran ; correction automatique des espaces.",
    "ou": "figures.js, simulateur.js, pho.js",
    "page": "modules/fiche_1.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "24eaf88",
+   "avant": "captures/09.jpg",
+   "apres": "captures/09-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Sous 520 px, les trois cas sont l'un sous l'autre, textes de 13 px au moins. Corrigé aussi, sur tous les écrans : le premier titre affichait « ν s » au lieu de « ν &lt; ν<sub>s</sub> ». Espaces insécables ajoutées."
   }
- ]
+ ],
+ "phase": "resultat"
 };

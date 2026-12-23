@@ -197,10 +197,10 @@ window.SUIVI = {
    "dossier": "photons",
    "titre": "Photons et effet photoélectrique",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "PH",
-   "note": "Premier tour : 8 validées, 0 à modifier, 1 refusées",
-   "depart": "3a014a6"
+   "depart": "3a014a6",
+   "note": "8 modifications"
   },
   {
    "dossier": "electrolyse",
