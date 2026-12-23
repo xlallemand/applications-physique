@@ -28,7 +28,8 @@
    10 questions : équilibrer (outil de « Équilibrer une réaction », ER),
    tableau complet guidé, réactif limitant, état final (outils de
    « Avancement d'une réaction », AV, quantités tirées par sa banque),
-   masse ou volume de produit, proportions stœchiométriques.
+   masse ou volume de produit, proportions stœchiométriques,
+   transformation totale ou non (x_f et x_max).
    ============================================================ */
 const { f, fr, demo, CALC, NB, fmt, cs, hasard, melanger } = RC;
 const pres = (a, b, t) => Math.abs(a - b) <= (t || .02) * Math.abs(b);
@@ -95,6 +96,21 @@ function stoechio() {
       diag: v => diag(v, [[nA * a / b, `Rapport inversé : ${fr(`n(${B})`, b)} = ${fr(`n(${A})`, a)}.`], [nA, 'Les nombres stœchiométriques comptent.']]),
       solution: demo([`${fr(`n(${B})`, b)} = ${fr(`n(${A})`, a)}`, `⟺ n(${B}) = ${fr(`${b} × ${fmt(nA)}`, a)} = <span class="c">${fmt(+nB.toPrecision(3))} mol</span>`]) }] };
 }
+// vocabulaire : transformation totale ou non totale, avancement final et avancement maximal
+function vocabulaire() {
+  const xmax = hasard([0.050, 0.10, 0.20]), totale = hasard([true, false]), xf = totale ? xmax : xmax * hasard([.2, .5]);
+  return { theme: 'Transformation totale ou non totale', enonce: '',
+    parties: [
+      { type: 'choix', q: 'Que veut dire « la transformation est totale » ?', colonne: true, bonne: 'ok',
+        options: [{ id: 'ok', label: 'Le réactif limitant est entièrement consommé.' }, { id: 'tous', label: 'Tous les réactifs sont toujours entièrement consommés.' }, { id: 'coex', label: 'À l\'état final, il reste un peu de tous les réactifs.' }],
+        indices: { tous: 'Un réactif en excès n\'est pas entièrement consommé : seul le réactif limitant l\'est à coup sûr.', coex: 'C\'est le cas d\'une transformation <b>non totale</b> : x<sub>f</sub> < x<sub>max</sub>.' },
+        solution: '<p>Le réactif limitant est entièrement consommé : x<sub>f</sub> = x<sub>max</sub>.</p>' },
+      { type: 'choix', q: `Pour une transformation, le tableau d'avancement donne x<sub>max</sub> = ${cs(xmax, 2)} mol. À l'état final, on mesure x<sub>f</sub> = ${cs(xf, 2)} mol. Cette transformation est…`, colonne: false, melanger: false, bonne: totale ? 't' : 'n',
+        options: [{ id: 't', label: 'totale' }, { id: 'n', label: 'non totale' }],
+        indices: { t: 'x<sub>f</sub> est plus petit que x<sub>max</sub> : il reste du réactif limitant.', n: 'x<sub>f</sub> et x<sub>max</sub> sont égaux : il ne reste plus de réactif limitant.' },
+        solution: totale ? demo(['x<sub>f</sub> = x<sub>max</sub>']) + '<p>La transformation est totale : le réactif limitant est entièrement consommé.</p>'
+          : demo(['x<sub>f</sub> < x<sub>max</sub>']) + '<p>La transformation n\'est pas totale : il reste du réactif limitant.</p>' }] };
+}
 function xmaxSeul() {
   const q = reaction(), K = AV.calculer(q);
   return { theme: 'Avancement maximal', enonce: enonceR(q),
@@ -105,8 +121,8 @@ function xmaxSeul() {
 
 RC.serie({
   app: document.getElementById('app'), badge: 'MODULE 6 · QUESTIONS', titre: 'Tableau d\'avancement',
-  intro: '<p class="er-contexte">Dix questions : équilibrer, tableau d\'avancement, réactif limitant, état final, masse et volume de produit, proportions stœchiométriques.</p>',
-  questions: () => [equilibrer(), tableau(), limitant(), final(), produit(), stoechio(), equilibrer(), xmaxSeul(), produit(), hasard([stoechio, limitant, tableau])()],
+  intro: '<p class="er-contexte">Dix questions : équilibrer, tableau d\'avancement, réactif limitant, état final, masse et volume de produit, proportions stœchiométriques, transformation totale ou non.</p>',
+  questions: () => [equilibrer(), tableau(), limitant(), final(), produit(), stoechio(), equilibrer(), xmaxSeul(), produit(), vocabulaire()],
   revoir: { href: 'module_6_cours.html', label: 'Revoir le cours' },
   suite: { href: 'module_7.html', label: 'Module 7 : exercices →' },
 });
