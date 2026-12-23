@@ -1076,7 +1076,7 @@
         { pts: SEUIL, cls: 'os-c-seuil', label: noms ? 'seuil d\'audibilité' : '', lf: 1000, ly: 7, dy: 0 },
         { pts: DOULEUR, cls: 'os-c-douleur', label: noms ? 'seuil de la douleur' : '', lf: 1000, dy: -8 },
       ],
-      textes: noms && o.textes !== false ? [{ f: 27, y: 4, t: 'inaudible', cls: 'os-txt-zone os-txt-pale' }, { f: 45, y: 95, t: 'audible', cls: 'os-txt-zone os-txt-pale' }] : [],
+      textes: noms && o.textes !== false ? [{ f: 23, y: 5, t: 'inaudible', cls: 'os-txt-zone os-txt-pale', ancre: 'start' }, { f: 45, y: 95, t: 'audible', cls: 'os-txt-zone os-txt-pale' }] : [],
       aria: 'Audiogramme : seuil d\'audibilité et seuil de la douleur en fonction de la fréquence, zones de la conversation et de la musique',
     }, o));
   }
