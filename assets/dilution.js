@@ -369,9 +369,10 @@
       const sel = selection.map(id => sit.liste.find(m => m.id === id));
       pan.innerHTML = `${enonce()}<p class="dil-q">Choisis la verrerie : de quoi <b>prélever</b> la solution mère et de quoi <b>préparer</b> la solution fille (touche deux objets).</p>
         <p class="dil-choix">${sel.length ? sel.map(nomMat).join(' + ') : '<span class="dil-gris">Aucun objet choisi</span>'}</p>
-        ${sit.etat.materielOk ? `<div class="callout-success dil-ok"><p><b>Juste !</b> ${solMateriel()}</p></div><p class="dil-suite">${sit.etat.calculOk ? 'Ensuite : rédige le protocole (onglet <b>Protocole</b>).' : 'Ensuite : reviens au schéma pour finir le calcul (onglet <b>Schéma</b>).'}</p>` : '<div class="er-actions"><button type="button" class="btn-primary" data-a="valMat">Valider</button></div>'}`;
-      const v = $('valMat');
+        ${sit.etat.materielOk ? `<div class="${sit.etat.materielVu ? 'callout-accent' : 'callout-success'} dil-ok"><p><b>${sit.etat.materielVu ? 'Réponse :' : 'Juste !'}</b> ${solMateriel()}</p></div><p class="dil-suite">${sit.etat.calculOk ? 'Ensuite : rédige le protocole (onglet <b>Protocole</b>).' : 'Ensuite : reviens au schéma pour finir le calcul (onglet <b>Schéma</b>).'}</p>` : `<div class="er-actions"><button type="button" class="btn-primary" data-a="valMat">Valider</button>${sit.etat.fauxMat >= 2 ? '<button type="button" class="btn-small" data-a="repMat">Afficher la réponse</button>' : ''}</div>`}`;
+      const v = $('valMat'), rep = $('repMat');
       if (v) v.onclick = validerMateriel;
+      if (rep) rep.onclick = () => { sit.etat.materiel = sit.couples[0]; sit.etat.materielOk = true; sit.etat.materielVu = true; message(''); ongletMateriel(); reussite(); };
     }
     function solMateriel() {
       const c = sit.etat.materiel;
@@ -392,7 +393,11 @@
         else if (Math.abs(F / p - sit.f) > 1e-9) msg = `f = ${fr('V<sub>fiole</sub>', 'V<sub>pipette</sub>')} = ${fr(F, p)} = ${fmt(F / p)} : il faut f = ${fmt(sit.f)}${sit.mere.vrai.c && sit.fille.vrai.c ? ` (f = ${fr(sit.mere.noms.c, sit.fille.noms.c)})` : ''}.`;
         else { sit.etat.materiel = [p, F]; sit.etat.materielOk = true; }
       }
-      if (msg) { message(`<b>Ce n'est pas ça.</b> ${msg}`, 'refus'); secouer(fig.querySelector('.dil-etagere')); return; }
+      if (msg) {
+        if (sel.length === 2) sit.etat.fauxMat = (sit.etat.fauxMat || 0) + 1;      // « Afficher la réponse » après deux essais faux
+        ongletMateriel();
+        message(`<b>Ce n'est pas ça.</b> ${msg}`, 'refus'); secouer(fig.querySelector('.dil-etagere')); return;
+      }
       message('');
       ongletMateriel(); reussite();
     }
@@ -492,16 +497,23 @@
       const volsF = Array.from(new Set(fio.concat([50, 100, 200, 250]))).sort((a, b) => a - b).map(x => fmt(x, 1));
       pan.innerHTML = `${enonce()}<p class="dil-q">Complète le protocole ♡ (à savoir par cœur).</p>
         <p class="dil-protocole">Prélever à l'aide d'une ${sel('i1', ['pipette jaugée', 'éprouvette graduée', 'bécher'])} ${sel('v1', volsP)}${NB}mL de la solution mère, les introduire dans une ${sel('i2', ['fiole jaugée', 'bécher', 'erlenmeyer'])} de ${sel('v2', volsF)}${NB}mL et compléter avec de l'eau distillée jusqu'au trait de jauge.</p>
-        <div data-a="retP"></div>${sit.etat.protocoleOk ? '' : '<div class="er-actions"><button type="button" class="btn-primary" data-a="valP">Valider</button></div>'}`;
+        <div data-a="retP"></div>${sit.etat.protocoleOk ? '' : '<div class="er-actions"><button type="button" class="btn-primary" data-a="valP">Valider</button><button type="button" class="btn-small" data-a="repP" hidden>Afficher la réponse</button></div>'}`;
       const S = x => pan.querySelector(`[data-p="${x}"]`);
       if (sit.etat.protocoleOk) {
         const c = sit.etat.protocole;
         S('i1').value = 'pipette jaugée'; S('v1').value = fmt(c[0], 1); S('i2').value = 'fiole jaugée'; S('v2').value = fmt(c[1], 1);
         pan.querySelectorAll('select').forEach(s => { s.disabled = true; });
-        $('retP').innerHTML = '<div class="callout-success dil-ok"><p><b>Juste !</b> C\'est le protocole à savoir par cœur.</p></div>';
+        $('retP').innerHTML = `<div class="${sit.etat.protocoleVu ? 'callout-accent' : 'callout-success'} dil-ok"><p><b>${sit.etat.protocoleVu ? 'Réponse.' : 'Juste !'}</b> C'est le protocole à savoir par cœur.</p></div>`;
         return;
       }
       pan.querySelectorAll('select').forEach(s => s.addEventListener('change', () => { $('retP').innerHTML = ''; }));
+      const repP = $('repP');
+      repP.hidden = !(sit.etat.fauxProt >= 2);
+      repP.onclick = () => {
+        sit.etat.protocole = (sit.etat.materielOk && sit.etat.materiel) || sit.couples[0];
+        sit.etat.protocoleOk = true; sit.etat.protocoleVu = true;
+        ongletProtocole(); reussite();
+      };
       $('valP').onclick = () => {
         const i1 = S('i1').value, v1 = lire(S('v1').value), i2 = S('i2').value, v2 = lire(S('v2').value);
         let msg = null;
@@ -514,6 +526,7 @@
           else if (sit.mere.V != null && v1 !== sit.mere.V) msg = `On prélève ${texteV(sit.mere.V)}${NB}mL de solution mère.`;
           else msg = `Avec ces volumes, f = ${fr(fmt(v2, 1), fmt(v1, 1))} = ${fmt(v2 / v1)} : il faut f = ${fmt(sit.f)}.`;
         }
+        if (msg && msg !== 'Complète les quatre cases.') { sit.etat.fauxProt = (sit.etat.fauxProt || 0) + 1; repP.hidden = sit.etat.fauxProt < 2; }
         if (msg) { $('retP').innerHTML = `<div class="callout-danger dil-ok"><p><b>Ce n'est pas ça.</b> ${msg}</p></div>`; secouer(pan.querySelector('.dil-protocole')); return; }
         sit.etat.protocoleOk = true; sit.etat.protocole = [v1, v2];
         ongletProtocole(); reussite();
