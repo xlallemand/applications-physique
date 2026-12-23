@@ -254,11 +254,11 @@
     'lecture-graphique': { pages: ['module_1', 'module_2', 'module_3'] },
     'incertitudes': { ex: 7, pages: [
       'module_1_cours', 'module_1_questions', 'module_2_cours', 'module_2_calculatrice', 'module_2_questions',
-      'module_3a_cours', 'module_3b_cours', 'module_3c_cours', 'module_3_simulation', 'module_3_questions',
+      'module_3a_cours', 'module_3b_cours', 'module_3b2_cours', 'module_3c_cours', 'module_3_simulation', 'module_3_questions',
       'module_4a_cours', 'module_4b_cours', 'module_4_questions'] },
     'incertitudes-sti2d': { ex: 11, pages: [
       'module_1_cours', 'module_1_questions', 'module_2_cours', 'module_2_calculatrice', 'module_2_questions',
-      'module_3a_cours', 'module_3b_cours', 'module_3_questions',
+      'module_3a_cours', 'module_3b_cours', 'module_3b2_cours', 'module_3_questions',
       'module_4a_cours', 'module_4_outil', 'module_4b_cours', 'module_4_questions',
       'module_5a_cours', 'module_5b_cours', 'module_5_questions'] },
     'incertitudes-1re': { ex: 6, pages: [

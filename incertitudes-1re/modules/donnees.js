@@ -32,7 +32,7 @@
     R('javel', `On titre une solution : c = 0,088 ${MOLL}, avec u(c) = 0,003 ${MOLL}.`, `Valeur de l'étiquette : 0,100 ${MOLL}.`, { n: 'c', x: .088, u: .003, r: .1, U: MOLL, d: 3, oui: '', non: 'La solution a pu se dégrader, ou le titrage contient une erreur.' }),
     R('combustion', `On mesure l'énergie molaire libérée par la combustion de l'éthanol : E = 1\u00a0050 ${KJ}, avec u(E) = 80 ${KJ}.`, `Valeur de référence : 1\u00a0370 ${KJ}.`, { n: 'E', x: 1050, u: 80, r: 1370, U: KJ, d: 0, oui: '', non: 'Une partie de l\'énergie chauffe l\'air autour du montage : elle n\'est pas mesurée.' }),
     R('aspirine', 'On mesure la température de fusion d\'un solide synthétisé : θ = 130 °C, avec u(θ) = 1 °C.', 'Valeur de référence pour l\'aspirine : 135 °C.', { n: 'θ', x: 130, u: 1, r: 135, U: '°C', d: 0, oui: '', non: 'Le solide n\'est sans doute pas pur.' }),
-    R('masse', `On mesure la masse volumique d'une pièce : ρ = 8,62 g·mL<sup>−1</sup>, avec u(ρ) = 0,08 g·mL<sup>−1</sup>.`, `Valeur de référence pour le cuivre : 8,96 g·mL<sup>−1</sup>.`, { n: 'ρ', x: 8.62, u: .08, r: 8.96, U: 'g·mL<sup>−1</sup>', d: 2, oui: '', non: 'La pièce n\'est sans doute pas en cuivre pur.' }),
+    R('masse', `On mesure la masse volumique d'une pièce : ρ = 8,62 g·mL<sup>−1</sup>, avec u(ρ) = 0,08 g·mL<sup>−1</sup>.`, `Valeur de référence pour le cuivre : 8,96 g·mL<sup>−1</sup>.`, { n: 'ρ', x: 8.62, u: .08, r: 8.96, U: 'g·mL<sup>−1</sup>', d: 2, oui: '', non: 'La pièce n\'est sans doute pas en cuivre pur.' }),
   ];
   INC.GROUPES = [
     { txt: 'Trois groupes mesurent la distance focale de la même lentille.', txt1: 'Un groupe mesure neuf fois la distance focale d\'une lentille.', nom: 'f \'', unite: 'cm', ref: 12.5, lignes: [{ x: 12.4, u: .1 }, { x: 13.3, u: .2 }, { x: 12.1, u: .3 }] },
@@ -56,7 +56,7 @@
   const formuleB = B => `u(${B.gr}) = ${fr(B.h, rac('3'))}`;
   const partieB = (B, o) => fq.nombre('Calcule l\'incertitude-type.', `u(${B.gr}) =`, B.u, B.U, Object.assign({ signe: false, calc: true, tol: INC.tolU(B.u), affiche: ecrireU(B.u),
     diag: v => (proche(v, B.a / 3, .02) ? 'Divise par √3, pas par 3.' : proche(v, B.a, .01) ? `C'est la valeur de départ : divise-la par √3.` : proche(v, B.a * Math.sqrt(3), .02) ? 'Il faut diviser par √3, pas multiplier.' : proche(v, B.x / Math.sqrt(3), .02) ? `Dans la formule, ce n'est pas ${B.gr} : c'est ${B.quoi === 'graduation' ? 'la graduation' : `la ${B.quoi}`}.` : 'Vérifie la valeur mise au numérateur.'),
-    solution: demo([formuleB(B), `= ${fr(fmt(B.a), rac('3'))}`, `= ${ecrireU(B.u)} ${B.U}`]) }, o));
+    solution: demo([formuleB(B), `= ${fr(fmt(B.a), rac('3'))}`, `= ${ecrireU(B.u)} ${B.U}`]) }, o));
   const figEchelle = o => fig(Wt => {
     const W = Math.min(Wt, 460), H = 92, m = 24, y = 40, n = Math.round((o.max - o.min) / o.grad), X = v => m + (v - o.min) / (o.max - o.min) * (W - 2 * m), dec = Math.max(0, (String(+(o.grad * o.num).toFixed(6)).split('.')[1] || '').length, (String(o.min).split('.')[1] || '').length);
     let c = `<rect x="6" y="${y}" width="${W - 12}" height="46" rx="8" fill="#ffffff" stroke="#55585f" stroke-width="1.4"/>`;

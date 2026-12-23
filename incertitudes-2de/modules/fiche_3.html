@@ -27,9 +27,9 @@
 const { fr, rac, SIG, P95, figBarre, figHisto, figPoints } = INC;
 document.getElementById('fiche').innerHTML = `
   <div class="er-card"><span class="er-badge">MODULE 3 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Incertitude-type et écriture d'un résultat</h2></div>
-  <section class="er-card" id="sens"><h3 class="cours-titre">Incertitude-type u(x)</h3>${figBarre({ x: 48, u: .5, nom: 'V', unite: 'mL' })}<div class="cle"><p>u(x) : étendue des valeurs que l'on peut raisonnablement donner à x. Même unité que x.</p><p>Environ ${P95} des mesures se trouveraient entre x − 2 u(x) et x + 2 u(x).</p></div></section>
+  <section class="er-card" id="sens"><h3 class="cours-titre">Incertitude-type u(x)</h3>${figBarre({ x: 48, u: .5, nom: 'V', unite: 'mL' })}<div class="cle"><p>u(x) : étendue des valeurs que l'on peut raisonnablement donner à x. Même unité que x.</p><p>La barre, de x − 2 u(x) à x + 2 u(x), a environ ${P95} de chances de contenir la vraie valeur.</p></div></section>
   <section class="er-card" id="calcul"><h3 class="cours-titre">Avec n mesures</h3><div class="cle"><p class="ph-formule">u(x) = ${fr('écart-type', rac('n'))}</p><p>Formule donnée dans l'énoncé. Plus de mesures : u(x) plus petite.</p></div></section>
-  <section class="er-card" id="ecriture"><h3 class="cours-titre">Écrire un résultat</h3><div class="cle"><p>u(x) avec <b>2 chiffres significatifs</b>.</p><p>x avec la <b>même dernière décimale</b>.</p><p class="inc-res">m = 25,135 g avec l'incertitude-type u(m) = 0,032 g</p></div></section>
+  <section class="er-card" id="ecriture"><h3 class="cours-titre">Écrire un résultat</h3><div class="cle"><p>u(x) avec <b>2 chiffres significatifs</b>.</p><p>x avec la <b>même dernière décimale</b>.</p><p class="inc-res">m = 25,135 g avec l'incertitude-type u(m) = 0,032 g</p></div></section>
   <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_3_cours.html">Revoir le cours</a>
     <a class="btn-primary" style="text-decoration:none" href="module_3_questions.html">Questions du module 3</a></div>`;
 INC.menu('fiche_3');

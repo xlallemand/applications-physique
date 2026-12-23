@@ -32,7 +32,7 @@
    Cours du module 1.
    1. Vocabulaire : x, x_ref, x_exp, u(x), u(x)/x
    2. Loi normale : 68 % des mesures à moins d'une incertitude-type
-   3. Écrire un résultat : u avec 2 chiffres significatifs, même dernière décimale
+   3. Écrire un résultat : u avec 2 chiffres significatifs, même dernière décimale
    ============================================================ */
 const { exemple } = COURS;
 const { o, fr, demo, versCours, XREF, XEXP, figGauss, figIntervalle, figDispersion } = INC;
@@ -71,7 +71,7 @@ function etape2(c_) {
       <p>Si on répète une mesure un très grand nombre de fois, les valeurs se répartissent selon une <b>loi normale</b> (courbe de Gauss) : beaucoup près du centre, peu loin.</p>
       ${figGauss({ nb: 1 })}
       <div class="cle"><p>Une mesure a environ <b>68 % de chances</b> de tomber entre ${XREF} − u(x) et ${XREF} + u(x).</p>
-        <p>95 % à moins de 2 u(x) ; 99,7 % à moins de 3 u(x).</p></div>
+        <p>95 % à moins de 2 u(x) ; 99,7 % à moins de 3 u(x).</p></div>
       <p>La moyenne donne le centre de la courbe ; l'écart-type σ donne sa largeur. Pour une mesure, cette largeur s'appelle l'incertitude-type.</p>
     </div>
     ${exemple(`<p>On mesure m = 22,83 g avec u(m) = 0,02 g.</p>
@@ -79,7 +79,7 @@ function etape2(c_) {
       ${figIntervalle({ x: 22.83, u: .02, nom: 'm', unite: 'g', min: 22.77, max: 22.89, pas: .01, dec: 2 })}`)}`);
   c_.aToi(carte, [{ titre: 'Un volume', enonce: '<p>On mesure V = 24,6 mL avec u(V) = 0,3 mL.</p>', parties: [
     versCours({ type: 'gabarit', q: 'Entre quelles valeurs le volume a-t-il environ 68 % de chances de se trouver ?', morceaux: ['entre', { v: 24.3, tol: .001, aria: 'borne inférieure' }, 'mL et', { v: 24.9, tol: .001, aria: 'borne supérieure' }, 'mL'],
-      diag: v => (Math.abs(v[0] - 24) < .01 && Math.abs(v[1] - 25.2) < .01 ? 'Là, tu as pris 2 u(V) : c\'est l\'intervalle à 95 %.' : 'Enlève u(V), puis ajoute u(V).'),
+      diag: v => (Math.abs(v[0] - 24) < .01 && Math.abs(v[1] - 25.2) < .01 ? 'Là, tu as pris 2 u(V) : c\'est l\'intervalle à 95 %.' : 'Enlève u(V), puis ajoute u(V).'),
       solution: demo(['24,6 − 0,3 = 24,3 mL', '24,6 + 0,3 = 24,9 mL']) }),
     versCours({ type: 'choix', q: 'Un autre groupe annonce u(V) = 0,1 mL. Que peut-on dire de sa mesure ?', colonne: true, options: [o('p', 'elle est moins dispersée'), o('j', 'elle est forcément plus proche de la valeur de référence'), o('g', 'elle est plus dispersée')], bonne: 'p',
       indices: { j: 'Une petite incertitude-type indique des mesures resserrées. Elles peuvent être toutes décalées, avec un appareil mal étalonné.', g: 'C\'est le contraire : u(V) mesure l\'étalement.' }, solution: '<p>Plus u(V) est petite, plus les mesures sont resserrées.</p>' }) ] }]);
@@ -90,12 +90,12 @@ function etape2(c_) {
 function etape3(c_) {
   const carte = c_.carte('3. Écrire un résultat');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p><b class="cle-titre">1.</b> Arrondis l'incertitude-type à <b>2 chiffres significatifs</b>.</p>
+      <div class="cle"><p><b class="cle-titre">1.</b> Arrondis l'incertitude-type à <b>2 chiffres significatifs</b>.</p>
         <p><b class="cle-titre">2.</b> Arrondis la valeur à la <b>même dernière décimale</b>.</p>
         <p><b class="cle-titre">3.</b> Écris : « x = … avec l'incertitude-type u(x) = … », avec les unités.</p></div>
     </div>
     ${exemple(`<p>La calculatrice donne m = 0,54 g et u(m) = 0,002813657 g.</p>
-      ${demo(['> 2 chiffres significatifs :', 'u(m) = 0,0028 g', '> u(m) a 4 décimales, donc m aussi : on ajoute des zéros.', 'm = 0,5400 g'])}
+      ${demo(['> 2 chiffres significatifs :', 'u(m) = 0,0028 g', '> u(m) a 4 décimales, donc m aussi : on ajoute des zéros.', 'm = 0,5400 g'])}
       <p>On écrit :</p><p class="inc-res">m = 0,5400 g avec l'incertitude-type u(m) = 0,0028 g</p>`)}
     ${exemple(`<p>V = 24,6371 mL et u(V) = 0,1836 mL.</p>
       ${demo(['u(V) = 0,18 mL', '> 2 décimales, donc 2 décimales pour V :', 'V = 24,64 mL'])}
@@ -117,7 +117,7 @@ function aRetenir(c_) {
   c_.ajouter(carte, `<div class="cle"><p>${XEXP} : valeur mesurée. ${XREF} : valeur de référence. u(x) : incertitude-type, même unité que x.</p></div>
     <div class="cle"><p>${fr('u(x)', 'x')} : incertitude relative. Plus elle est faible, moins la mesure est dispersée.</p></div>
     <div class="cle"><p>Environ 68 % des mesures sont à moins d'une incertitude-type du centre.</p></div>
-    <div class="cle"><p>u(x) avec 2 chiffres significatifs, x avec la même dernière décimale :</p><p class="inc-res">m = 0,5400 g avec l'incertitude-type u(m) = 0,0028 g</p></div>
+    <div class="cle"><p>u(x) avec 2 chiffres significatifs, x avec la même dernière décimale :</p><p class="inc-res">m = 0,5400 g avec l'incertitude-type u(m) = 0,0028 g</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1_questions.html">Questions du module 1 →</a>
       <a class="btn-secondary" style="text-decoration:none" href="module_2_cours.html">Incertitude de type A</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html">Fiche récapitulative</a></div>`);

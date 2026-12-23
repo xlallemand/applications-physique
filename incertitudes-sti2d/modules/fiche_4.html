@@ -32,7 +32,7 @@ document.getElementById('fiche').innerHTML = `
   <section class="er-card" id="outil"><h3 class="cours-titre">Avec un outil numérique</h3>
     <div class="cle"><p>1. Je place les valeurs et les <b>incertitudes-types</b> dans l'outil.</p><p>2. Je lance la simulation.</p><p>3. Moyenne → valeur de la grandeur. Écart-type → son incertitude-type.</p></div>
     <p>Si je n'ai que la précision Δ, je calcule d'abord u = ${fr('Δ', rac('3'))}.</p>
-    <p>Exemple, P = U × I : moyenne 30,552 W, écart-type 0,7230 W.</p><p class="inc-res">P = 30,55 W avec l'incertitude-type u(P) = 0,72 W</p>
+    <p>Exemple, P = U × I : moyenne 30,552 W, écart-type 0,7230 W.</p><p class="inc-res">P = 30,55 W avec l'incertitude-type u(P) = 0,72 W</p>
     <div class="er-actions"><a class="btn-secondary" style="text-decoration:none" href="module_4_outil.html">Simulateur</a></div></section>
   <section class="er-card" id="sources"><h3 class="cours-titre">Sources d'erreur</h3>
     <div class="cle"><p>Je calcule ${fr('u(x)', 'x')} pour chaque grandeur mesurée. La plus grande désigne la source qui pèse le plus.</p></div>${figSources({ liste: [{ nom: 'U', r: 5.3 / 12.47 }, { nom: 'I', r: 5.7 / 2.45 }] })}</section>

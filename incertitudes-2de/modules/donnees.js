@@ -4,7 +4,7 @@
    INC.HISTOS      contextes d'histogrammes : première valeur v0, pas entre deux valeurs, dec (décimales)
    INC.SERIES_A    séries à traiter à la calculatrice ; INC.TAILLES : nombres de mesures
    INC.REFS        comparaisons à une valeur de référence (t : énoncé, m : même énoncé sans la référence) ;
-                   l'écart n'est jamais proche de 2 u(x), pour que le graphique tranche nettement
+                   l'écart n'est jamais proche de 2 u(x), pour que le graphique tranche nettement
    INC.GROUPES     trois groupes et une valeur de référence ; INC.RESULTATS : résultats à écrire
    ============================================================ */
 (function () {

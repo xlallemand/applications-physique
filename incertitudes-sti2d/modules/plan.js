@@ -21,7 +21,8 @@
       sousModules: true,
       parties: [
         { nom: 'Incertitude de type B', slug: 'type-b', cours: 'module_3a_cours', noms: { cours: 'Cours a : incertitude de type B' } },
-        { nom: 'Notice d\'un appareil', slug: 'notice', cours: 'module_3b_cours', noms: { cours: 'Cours b : notice d\'un appareil, pourcentage et digits' } },
+        { nom: 'Notice d\'un appareil', slug: 'notice', cours: 'module_3b_cours', noms: { cours: 'Cours b : le digit et la précision Δ' } },
+        { nom: 'Notice : la bonne ligne', slug: 'ligne', cours: 'module_3b2_cours', noms: { cours: 'Cours c : choisir la bonne ligne de la notice' } },
         { nom: 'Incertitude de type B', questions: 'module_3_questions' }] },
     { n: 4, titre: 'Incertitude d\'une grandeur calculée', desc: 'Outil numérique : glisser les valeurs, lancer la simulation, lire l\'incertitude-type composée ; sources d\'erreur ; améliorer un protocole', fiche: 'fiche_4',
       sousModules: true,

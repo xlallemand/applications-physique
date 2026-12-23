@@ -16,11 +16,11 @@
   const N = 100000, NVIF = 20000, NTXT = '100 000';
   // données fournies pour chaque situation (texte affiché au-dessus des champs)
   const DONNEES = {
-    cm: ['m = 2,25 g ; u(m) = 0,0029 g', 'V = 0,1000 L ; tolérance de la fiole : 0,0001 L'],
-    dilution: ['c<sub>0</sub> = 0,500 mol·L<sup>−1</sup> ; u(c<sub>0</sub>) = 0,004 mol·L<sup>−1</sup>', 'V<sub>0</sub> = 10 mL ; tolérance de la pipette : 0,04 mL', 'V<sub>1</sub> = 100 mL ; tolérance de la fiole : 0,2 mL'],
-    titrage: ['c<sub>B</sub> = 0,100 mol·L<sup>−1</sup> ; u(c<sub>B</sub>) = 0,0005 mol·L<sup>−1</sup>', 'V<sub>E</sub> = 12,4 mL ; u(V<sub>E</sub>) = 0,1 mL', 'V<sub>A</sub> = 10 mL ; tolérance de la pipette : 0,02 mL'],
-    vitesse: ['d = 1,20 m ; u(d) = 0,002 m', 'Δt = 0,00350 s ; u(Δt) = 0,00004 s'],
-    rho: ['m = 39,45 g ; u(m) = 0,003 g', 'V = 50 mL ; tolérance de l\'éprouvette : 1 mL'],
+    cm: ['m = 2,25 g ; u(m) = 0,0029 g', 'V = 0,1000 L ; tolérance de la fiole : 0,0001 L'],
+    dilution: ['c<sub>0</sub> = 0,500 mol·L<sup>−1</sup> ; u(c<sub>0</sub>) = 0,004 mol·L<sup>−1</sup>', 'V<sub>0</sub> = 10 mL ; tolérance de la pipette : 0,04 mL', 'V<sub>1</sub> = 100 mL ; tolérance de la fiole : 0,2 mL'],
+    titrage: ['c<sub>B</sub> = 0,100 mol·L<sup>−1</sup> ; u(c<sub>B</sub>) = 0,0005 mol·L<sup>−1</sup>', 'V<sub>E</sub> = 12,4 mL ; u(V<sub>E</sub>) = 0,1 mL', 'V<sub>A</sub> = 10 mL ; tolérance de la pipette : 0,02 mL'],
+    vitesse: ['d = 1,20 m ; u(d) = 0,002 m', 'Δt = 0,00350 s ; u(Δt) = 0,00004 s'],
+    rho: ['m = 39,45 g ; u(m) = 0,003 g', 'V = 50 mL ; tolérance de l\'éprouvette : 1 mL'],
   };
   const situation = id => COMPOSEES.find(s => s.id === id);
 
@@ -50,15 +50,15 @@
         if (z.length > 1) return 'Une seule à la fois : remets l\'autre incertitude à sa valeur.';
         return ecartDonnees(s, z[0].id) || (z[0].id === 'VE' ? '' : `Sans l'incertitude de ${z[0].nom}, l'écart-type vaut encore ${cs(s.s, 2)}. Remets sa valeur et essaie une autre grandeur.`);
       }, succes: 'L\'écart-type passe à 0,00064 : c\'est V<sub>E</sub> qui pèse le plus.' },
-    { S: 'dilution', titre: 'Pipette ou éprouvette', t: 'Remplace la pipette de V<sub>0</sub> par une éprouvette graduée tous les 0,2 mL. Change u(V<sub>0</sub>), puis lance la simulation.', rempli: true,
+    { S: 'dilution', titre: 'Pipette ou éprouvette', t: 'Remplace la pipette de V<sub>0</sub> par une éprouvette graduée tous les 0,2 mL. Change u(V<sub>0</sub>), puis lance la simulation.', rempli: true,
       juge(s) {
         const u = s.u.V0, juste = .2 / Math.sqrt(3), e = ecartDonnees(s, 'V0');
         if (e) return e;
         if (proche(u, juste, .06)) return '';
         if (proche(u, .04 / Math.sqrt(3), .06)) return 'C\'est encore la pipette : change l\'incertitude de V<sub>0</sub>.';
-        if (proche(u, .2, .02)) return `0,2 mL est la graduation : u(V<sub>0</sub>) = ${fr('graduation', rac('3'))}.`;
+        if (proche(u, .2, .02)) return `0,2 mL est la graduation : u(V<sub>0</sub>) = ${fr('graduation', rac('3'))}.`;
         if (proche(u, juste / Math.sqrt(3), .06)) return 'Tu as déjà divisé par √3 : choisis « incertitude-type ».';
-        return `u(V<sub>0</sub>) = ${fr('graduation', rac('3'))}, avec une graduation de 0,2 mL.`;
+        return `u(V<sub>0</sub>) = ${fr('graduation', rac('3'))}, avec une graduation de 0,2 mL.`;
       }, succes: 'L\'écart-type passe de 0,00042 à 0,00071 : l\'éprouvette dégrade nettement le résultat.' },
   ].concat(MONTAGES.map(M => ({ M, titre: M.titre, t: M.consigne, succes: M.succes })));
 
@@ -144,7 +144,7 @@
           b.querySelector('[data-lab]').innerHTML = q.mode === 't' ? 't =' : `u(${g.nom}) =`;
           b.querySelectorAll('[data-m]').forEach(m => m.setAttribute('aria-pressed', String(m.dataset.m === q.mode)));
           const u = uSaisi(q);
-          b.querySelector('[data-u]').innerHTML = q.mode === 't' && isFinite(u) ? `u(${g.nom}) = t ÷ √3 = <b>${u ? cs(u, 2) : '0'} ${g.unite}</b>` : '';
+          b.querySelector('[data-u]').innerHTML = q.mode === 't' && isFinite(u) ? `u(${g.nom}) = t ÷ √3 = <b>${u ? cs(u, 2) : '0'} ${g.unite}</b>` : '';
         };
         b.querySelectorAll('[data-c]').forEach(i => { i.addEventListener('input', () => { q[i.dataset.c] = i.value; i.classList.remove('ko'); maj(); }); i.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); lancer(); } }); });
         b.querySelectorAll('[data-m]').forEach(m => { m.onclick = () => { q.mode = m.dataset.m; maj(); }; });
@@ -225,8 +225,8 @@
         y.innerHTML = `<p class="inc-p"><b>Quelle grandeur est la moins précise ?</b></p><p class="inc-mc-u">Compare ${fr('u(x)', 'x')} pour chacune. <span class="calc-icone" role="img" aria-label="À calculer à la calculatrice"></span></p><div class="inc-seg" role="group" aria-label="Grandeur la moins précise">${M.gr.map(g => `<button type="button" data-g="${g.id}">${g.nom}</button>`).join('')}</div>`;
         y.querySelectorAll('[data-g]').forEach(b => { b.onclick = () => {
           const g = M.gr.find(x => x.id === b.dataset.g);
-          if (g.id !== M.faible) { b.disabled = true; dire(`<b>Non.</b> ${fr(`u(${g.nom})`, g.nom)} = ${pc(g)} %. Une autre grandeur a une incertitude relative plus grande.`, 'refus'); return; }
-          c.trouve = true; dire(`<b>Oui, ${g.nom}</b> : ${pc(g)} %. Modifie maintenant le montage${M.glisser ? ', avec les réglages ou sur le schéma' : ''}.`); panneauMontage(); dessin();
+          if (g.id !== M.faible) { b.disabled = true; dire(`<b>Non.</b> ${fr(`u(${g.nom})`, g.nom)} = ${pc(g)} %. Une autre grandeur a une incertitude relative plus grande.`, 'refus'); return; }
+          c.trouve = true; dire(`<b>Oui, ${g.nom}</b> : ${pc(g)} %. Modifie maintenant le montage${M.glisser ? ', avec les réglages ou sur le schéma' : ''}.`); panneauMontage(); dessin();
         }; });
         return;
       }
@@ -243,7 +243,7 @@
     function sources() {
       const c = ctx, M = c.M, z = $('panDefis').querySelector('[data-src]');
       const r0 = Object.fromEntries(M.reg.map(x => [x.id, x.val])), max = Math.max(...M.gr.map(g => g.u(r0) / g.v(r0)));
-      z.innerHTML = M.gr.map((g, i) => { const v = g.v(c.r), u = g.u(c.r), t = g.aff(v, u); return `<div><p><b>${g.nom} = ${t[0]}</b> ; <span class="inc-nobr">u(${g.nom}) = ${t[1]}</span></p>${c.trouve ? `<div class="inc-mc-barre"><i style="width:${(u / v / max * 100).toFixed(1)}%;background:${COUL.sources[i]}"></i><span>${pc(g)} %</span></div>` : ''}</div>`; }).join('');
+      z.innerHTML = M.gr.map((g, i) => { const v = g.v(c.r), u = g.u(c.r), t = g.aff(v, u); return `<div><p><b>${g.nom} = ${t[0]}</b> ; <span class="inc-nobr">u(${g.nom}) = ${t[1]}</span></p>${c.trouve ? `<div class="inc-mc-barre"><i style="width:${(u / v / max * 100).toFixed(1)}%;background:${COUL.sources[i]}"></i><span>${pc(g)} %</span></div>` : ''}</div>`; }).join('');
     }
     function majReglages() {
       ctx.M.reg.forEach(x => {
@@ -265,7 +265,7 @@
       const bloc = c.M.bloque && c.M.bloque(c.r);
       if (bloc) dire(bloc, 'refus');
       else if (c.sim.s < c.M.but) reussir(c.M.succes);
-      else dire(`u(${c.M.G}) = ${cs(c.sim.s, 2)} ${c.M.unite}. ${c.M.aide(c.r)}`);
+      else dire(`u(${c.M.G}) = ${cs(c.sim.s, 2)} ${c.M.unite}. ${c.M.aide(c.r)}`);
     }
 
     function resultats() {

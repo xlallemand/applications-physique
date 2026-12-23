@@ -17,7 +17,7 @@
    INC.fr(h, b), INC.rac(x), INC.carre(h, b)         fraction, racine, (fraction)²
    INC.demo(lignes)                                  démonstration, une étape par ligne
    INC.stats(liste)                                  { n, som, som2, moy, s, sigma, u, min, max, med, q1, q3 }
-   INC.decimales(u), INC.ecrireU(u), INC.ecrireX(x, u)   2 chiffres significatifs pour u, même décimale pour x
+   INC.decimales(u), INC.ecrireU(u), INC.ecrireX(x, u)   2 chiffres significatifs pour u, même décimale pour x
    INC.resultat(nom, x, u, unite, gr)                « x = … avec l'incertitude-type u(x) = … »
 
    NAVIGATION
@@ -364,7 +364,7 @@
   }
 
   /* Écrire le résultat d'une mesure : p.nom, p.x, p.u (valeurs non arrondies), p.unite, p.gr (nom dans u(…))
-     u attendue avec 2 chiffres significatifs, x avec la même dernière décimale : les zéros écrits comptent.
+     u attendue avec 2 chiffres significatifs, x avec la même dernière décimale : les zéros écrits comptent.
      p.pm : écriture « x = … ± … » sur une seule ligne
      p.uLibre : tolérance relative sur u (arrondis des étapes précédentes), 0,5 % par défaut sur la valeur arrondie */
   function pResultat(zone, p, api) {
@@ -403,8 +403,8 @@
       cx.el.classList.toggle('ko', !okX); cu.el.classList.toggle('ko', !okU);
       let h = '';
       if (!okU) {
-        if (proche(vu, p.u, .06) && nbCS(su) !== 2) h = `L'incertitude-type s'écrit avec <b>2 chiffres significatifs</b> : tu en as écrit ${nbCS(su)}.`;
-        else if (proche(vu, p.u, .06)) h = 'L\'incertitude-type est mal arrondie : garde 2 chiffres significatifs et regarde le chiffre suivant pour arrondir.';
+        if (proche(vu, p.u, .06) && nbCS(su) !== 2) h = `L'incertitude-type s'écrit avec <b>2 chiffres significatifs</b> : tu en as écrit ${nbCS(su)}.`;
+        else if (proche(vu, p.u, .06)) h = 'L\'incertitude-type est mal arrondie : garde 2 chiffres significatifs et regarde le chiffre suivant pour arrondir.';
         else h = (p.diag && p.diag(vx, vu)) || 'La valeur de l\'incertitude-type est fausse : vérifie le calcul et l\'unité.';
       } else if (Math.abs(vx - p.x) <= Math.pow(10, -nbDec(sx)) * .51 + p.u && nbDec(sx) !== nbDec(net(X))) {
         h = `L'incertitude-type a ${nbDec(su)} décimale${nbDec(su) > 1 ? 's' : ''} : la valeur s'arrête à la <b>même décimale</b>${nbDec(sx) < nbDec(net(X)) ? ' (écris les zéros s\'il en faut)' : ''}.`;
@@ -577,7 +577,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : relis le cours, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>${niv ? `<p class="er-meta">Niveau ${nomNiv()}</p>` : ''}
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${niv ? '<button type="button" class="btn-secondary" data-a="niv">Changer de niveau</button>' : ''}
@@ -813,8 +813,9 @@
       sousModules: true,
       parties: [
         { nom: 'Incertitude de type B', slug: 'type-b', cours: 'module_3a_cours', noms: { cours: 'Cours a : incertitude de type B' } },
-        { nom: 'Notice d\'un appareil', slug: 'notice', cours: 'module_3b_cours', noms: { cours: 'Cours b : notice d\'un appareil, pourcentage et digits' } },
-        { nom: 'Grandeur calculée', slug: 'composee', cours: 'module_3c_cours', noms: { cours: 'Cours c : incertitude d\'une grandeur calculée' } },
+        { nom: 'Notice d\'un appareil', slug: 'notice', cours: 'module_3b_cours', noms: { cours: 'Cours b : le digit et la précision Δ' } },
+        { nom: 'Notice : la bonne ligne', slug: 'ligne', cours: 'module_3b2_cours', noms: { cours: 'Cours c : choisir la bonne ligne de la notice' } },
+        { nom: 'Grandeur calculée', slug: 'composee', cours: 'module_3c_cours', noms: { cours: 'Cours d : incertitude d\'une grandeur calculée' } },
         { nom: 'Monte-Carlo', simulation: 'module_3_simulation', noms: { simulation: 'Simulateur : Monte-Carlo' } },
         { nom: 'Type B et grandeur calculée', questions: 'module_3_questions' }] },
     { n: 4, titre: 'Exploiter un résultat', desc: 'z-score : comparer à une valeur de référence ; comparer le poids des sources d\'erreur ; améliorer un protocole', fiche: 'fiche_4',

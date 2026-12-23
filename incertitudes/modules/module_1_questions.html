@@ -44,13 +44,13 @@ function relative() {
   const S = hasard([{ g: 'V', x: 12.4, u: .3, U: 'mL' }, { g: 'm', x: 5.2, u: .04, U: 'g' }, { g: 'T', x: 1.42, u: .05, U: 's' }, { g: 'd', x: 85, u: 2, U: 'cm' }]), r = S.u / S.x * 100;
   return { theme: 'Incertitude relative', enonce: `<p>${S.g} = ${fmt(S.x)} ${S.U} et u(${S.g}) = ${fmt(S.u)} ${S.U}.</p>`, parties: [fq.nombre('Calcule l\'incertitude relative, en %.', `${fr(`u(${S.g})`, S.g)} =`, r, '%', { signe: false, calc: true, rel: .06, affiche: cs(r, 2),
     diag: v => (proche(v, r / 100, .06) ? 'Multiplie par 100 pour l\'exprimer en %.' : proche(v, S.x / S.u, .05) || proche(v, S.x / S.u * 100, .05) ? 'Tu as inversé la fraction : u est au numérateur.' : ''),
-    solution: demo([`${fr(`u(${S.g})`, S.g)} = ${fr(fmt(S.u), fmt(S.x))}`, `= ${cs(r / 100, 2)}`, `= ${cs(r, 2)} %`]) })] };
+    solution: demo([`${fr(`u(${S.g})`, S.g)} = ${fr(fmt(S.u), fmt(S.x))}`, `= ${cs(r / 100, 2)}`, `= ${cs(r, 2)} %`]) })] };
 }
 function comparer() {
   const L = hasard([[['m = 2,50 g ; u(m) = 0,05 g', 2], ['V = 50,0 mL ; u(V) = 0,5 mL', 1], ['T = 20 °C ; u(T) = 1 °C', 5]], [['d = 4,0 m ; u(d) = 0,1 m', 2.5], ['Δt = 12,0 s ; u(Δt) = 0,6 s', 5], ['F = 2,00 N ; u(F) = 0,02 N', 1]]]);
   const bon = L.reduce((a, b) => (b[1] < a[1] ? b : a));
   return { theme: 'Mesure la moins dispersée', parties: [fq.choix('Laquelle de ces mesures est la moins dispersée, en valeur relative ?', L.map((l, i) => o('x' + i, l[0])), 'x' + L.indexOf(bon), { colonne: true, indice: 'Calcule u(x) ÷ x pour chaque mesure : on cherche la plus petite incertitude <b>relative</b>, pas la plus petite incertitude-type.',
-    solution: `${L.map(l => `<p>${l[0]} : ${fmt(l[1])} %</p>`).join('')}` })] };
+    solution: `${L.map(l => `<p>${l[0]} : ${fmt(l[1])} %</p>`).join('')}` })] };
 }
 function intervalle() {
   const S = hasard([{ g: 'V', x: 18.2, u: .3, U: 'mL', min: 17.2, max: 19.2, pas: .1, d: 1 }, { g: 'm', x: 5.18, u: .04, U: 'g', min: 5.06, max: 5.3, pas: .02, d: 2 }, { g: 'L', x: 143, u: 2, U: 'mm', min: 136, max: 150, pas: 1, d: 0 }]);
@@ -66,14 +66,14 @@ function normale() {
 function arrondirU() {
   const L = melanger([['0,002813', '0,0028'], ['0,01964', '0,020'], ['0,2887', '0,29'], ['1,4142', '1,4'], ['0,0577', '0,058'], ['0,408', '0,41'], ['3,96', '4,0'], ['0,1249', '0,12']]).slice(0, 1)[0], v = INC.lire(L[0]);
   const faux = [cs(v, 1), cs(v, 3), fmt(v, 2), fmt(v, 1)].filter((x, i, a) => x !== L[1] && a.indexOf(x) === i).slice(0, 3);
-  return { theme: 'Arrondir l\'incertitude-type', parties: [fq.choix(`La calculatrice affiche u = ${L[0]}. Quelle écriture garder ?`, [o('ok', L[1])].concat(faux.map((x, i) => o('f' + i, x))), 'ok', { colonne: false, indice: 'Il faut 2 chiffres significatifs. Les zéros de gauche ne comptent pas, un zéro final compte.', solution: `<p>2 chiffres significatifs : u = ${L[1]}.</p>` })] };
+  return { theme: 'Arrondir l\'incertitude-type', parties: [fq.choix(`La calculatrice affiche u = ${L[0]}. Quelle écriture garder ?`, [o('ok', L[1])].concat(faux.map((x, i) => o('f' + i, x))), 'ok', { colonne: false, indice: 'Il faut 2 chiffres significatifs. Les zéros de gauche ne comptent pas, un zéro final compte.', solution: `<p>2 chiffres significatifs : u = ${L[1]}.</p>` })] };
 }
 const RES = [['m', 'm', 5.18347, .01528, 'g'], ['V<sub>E</sub>', 'V<sub>E</sub>', 12.3857, .05773, 'mL'], ['c', 'c', .1, .00237, INC.MOLL], ['T', 'T', 1.4283, .0117, 's'], ['v', 'v', 341.62, 2.36, INC.MS], ['θ', 'θ', 21.5, .2887, '°C'], ['λ', 'λ', 651.8, 14.2, 'nm'], ['f \'', 'f \'', 12.4833, .0964, 'cm'], ['ρ', 'ρ', .7891, .00961, 'g·mL<sup>−1</sup>']];
 let tirage = [];
 function ecrire(k) {
   const R = tirage[k], X = ecrireX(R[2], R[3]), U = ecrireU(R[3]), d = decimales(R[3]);
   return { theme: 'Écrire un résultat', enonce: `<p>${R[0]} = ${fmt(R[2])} ${R[4]} et u(${R[1]}) = ${fmt(R[3])} ${R[4]}.</p>`, parties: [{ type: 'resultat', q: 'Écris le résultat comme dans un compte rendu.', nom: R[0], x: R[2], u: R[3], unite: R[4],
-    solution: demo(['> 2 chiffres significatifs :', `u(${R[1]}) = ${U} ${R[4]}`, `> ${d ? `${d} décimale${d > 1 ? 's' : ''}` : 'Aucune décimale'}, donc :`, `${R[0]} = ${X} ${R[4]}`]) }] };
+    solution: demo(['> 2 chiffres significatifs :', `u(${R[1]}) = ${U} ${R[4]}`, `> ${d ? `${d} décimale${d > 1 ? 's' : ''}` : 'Aucune décimale'}, donc :`, `${R[0]} = ${X} ${R[4]}`]) }] };
 }
 function erreur() {
   const S = hasard([
@@ -83,8 +83,8 @@ function erreur() {
     { q: 'f \' = 12,483 cm avec l\'incertitude-type u(f \') = 0,096', b: 'u', s: 'f \' = 12,483 cm avec l\'incertitude-type u(f \') = 0,096 cm' },
     { q: 'd = 1,2036 m avec l\'incertitude-type u(d) = 0,0031 m', b: 'ok', s: 'd = 1,2036 m avec l\'incertitude-type u(d) = 0,0031 m' },
     { q: 'v = 341,6 m·s<sup>−1</sup> avec l\'incertitude-type u(v) = 2,361 m·s<sup>−1</sup>', b: 'c', s: 'v = 341,6 m·s<sup>−1</sup> avec l\'incertitude-type u(v) = 2,4 m·s<sup>−1</sup>' }]);
-  return { theme: 'Trouver l\'erreur', enonce: `<p>Un élève écrit :</p><p class="inc-res">${S.q}</p>`, parties: [fq.choix('Que faut-il en penser ?', [o('ok', 'Tout est correct.'), o('d', 'La valeur n\'a pas la même dernière décimale que l\'incertitude-type.'), o('c', 'L\'incertitude-type n\'a pas 2 chiffres significatifs.'), o('u', 'Il manque une unité.')], S.b, { colonne: true, melanger: false,
-    indice: 'Vérifie dans l\'ordre : unités, 2 chiffres significatifs pour u, même dernière décimale.', solution: `<p>Écriture correcte :</p><p class="inc-res">${S.s}</p>` })] };
+  return { theme: 'Trouver l\'erreur', enonce: `<p>Un élève écrit :</p><p class="inc-res">${S.q}</p>`, parties: [fq.choix('Que faut-il en penser ?', [o('ok', 'Tout est correct.'), o('d', 'La valeur n\'a pas la même dernière décimale que l\'incertitude-type.'), o('c', 'L\'incertitude-type n\'a pas 2 chiffres significatifs.'), o('u', 'Il manque une unité.')], S.b, { colonne: true, melanger: false,
+    indice: 'Vérifie dans l\'ordre : unités, 2 chiffres significatifs pour u, même dernière décimale.', solution: `<p>Écriture correcte :</p><p class="inc-res">${S.s}</p>` })] };
 }
 INC.serie({ app: document.getElementById('app'), badge: 'MODULE 1 · QUESTIONS', titre: 'Vocabulaire et écriture d\'un résultat', intro: '<p class="er-contexte">Garde ta calculatrice à portée de main.</p>',
   questions: () => { tirage = melanger(RES); return [vocabulaire(), definition(), relative(), comparer(), intervalle(), normale(), arrondirU(), ecrire(0), ecrire(1), erreur()]; },

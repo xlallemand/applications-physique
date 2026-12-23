@@ -45,7 +45,7 @@ const diagB = S => v => {
     : S.b === 3 && proche(v, h / 3, .02) ? 'Divise par √3, pas par 3.' : S.b === 6 && proche(v, h / 6, .02) ? 'Divise par √6, pas par 6.' : S.b === 6 && proche(v, h / Math.sqrt(3), .02) ? 'La formule fournie est avec √6.' : '';
 };
 const calcB = S => [`u(${S.gr}) = ${fr(S.h, S.bh || rac(S.b))}`, `= ${ecrireU(S.u)} ${S.unite}`];
-const partieU = S => fq.nombre(`Calcule u(${S.gr}), avec 2 chiffres significatifs.`, `u(${S.gr}) =`, S.u, S.unite, { signe: false, calc: true, tol: Math.pow(10, -decimales(S.u)) * .6, affiche: ecrireU(S.u), diag: diagB(S), solution: demo(calcB(S)) });
+const partieU = S => fq.nombre(`Calcule u(${S.gr}), avec 2 chiffres significatifs.`, `u(${S.gr}) =`, S.u, S.unite, { signe: false, calc: true, tol: Math.pow(10, -decimales(S.u)) * .6, affiche: ecrireU(S.u), diag: diagB(S), solution: demo(calcB(S)) });
 let F, G;
 function fournie(k) {
   const S = F[k];
@@ -68,11 +68,11 @@ function composee() {
   return { theme: S.titre, enonce: `<p>${S.formule}</p>${S.gr.map(g => `<p>${g.nom} = ${fmt(v[g.id])} ${g.unite} et u(${g.nom}) = ${fmt(u[g.id])} ${g.unite}</p>`).join('')}<p>Formule fournie :</p><p class="ph-formule">${INC.formuleU(S)}</p>`,
     parties: [fq.nombre('Calcule l\'incertitude relative, en %.', `${fr(`u(${S.G})`, S.G)} =`, rel * 100, '%', { signe: false, calc: true, rel: .05, affiche: cs(rel * 100, 2),
       diag: x => (proche(x, rel, .05) ? 'Multiplie par 100 pour l\'avoir en %.' : proche(x, rel * rel * 100, .05) || proche(x, rel * rel, .05) ? 'Il manque la racine carrée.' : proche(x, t.reduce((a, b) => a + b, 0) * 100, .02) ? 'Mets chaque terme au carré avant de les ajouter, puis prends la racine carrée.' : proche(x, R.uG, .05) ? 'C\'est u, pas l\'incertitude relative.' : ''),
-      solution: demo(S.gr.map((g, i) => `${fr(`u(${g.nom})`, g.nom)} = ${cs(t[i], 2)}`).concat([`${rac(t.map(x => `${cs(x, 2)}<sup>2</sup>`).join(' + '))} = ${cs(rel, 2)}`, `= ${cs(rel * 100, 2)} %`])) })] };
+      solution: demo(S.gr.map((g, i) => `${fr(`u(${g.nom})`, g.nom)} = ${cs(t[i], 2)}`).concat([`${rac(t.map(x => `${cs(x, 2)}<sup>2</sup>`).join(' + '))} = ${cs(rel, 2)}`, `= ${cs(rel * 100, 2)} %`])) })] };
 }
 function versU() {
   const { S, rel, G: g, uG } = R;
-  return { theme: 'De relative à u', enonce: `<p>Suite de la question précédente : ${S.G} = ${cs(g, 4)} ${S.unite} et l'incertitude relative vaut ${cs(rel, 3)} (soit ${cs(rel * 100, 3)} %).</p>`, parties: [{ type: 'resultat', q: `Calcule u(${S.G}), puis écris le résultat.`, nom: S.G, x: g, u: uG, unite: S.unite,
+  return { theme: 'De relative à u', enonce: `<p>Suite de la question précédente : ${S.G} = ${cs(g, 4)} ${S.unite} et l'incertitude relative vaut ${cs(rel, 3)} (soit ${cs(rel * 100, 3)} %).</p>`, parties: [{ type: 'resultat', q: `Calcule u(${S.G}), puis écris le résultat.`, nom: S.G, x: g, u: uG, unite: S.unite,
     diag: (vx, vu) => (vu != null && proche(vu, rel, .05) ? `Tu as recopié l'incertitude relative : multiplie-la par ${S.G}.` : ''), solution: demo([`u(${S.G}) = ${cs(rel, 3)} × ${cs(g, 4)}`, `= ${ecrireU(uG)} ${S.unite}`, `${S.G} = ${ecrireX(g, uG)} ${S.unite}`]) }] };
 }
 let P;

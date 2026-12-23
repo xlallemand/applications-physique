@@ -25,7 +25,7 @@
 
 <script>
 /* Série du module 3 : 10 questions, valeurs tirées au hasard (incertitudes/modules/banque.js).
-   Sens de u(x), barre de 2 u(x) de chaque côté, calcul de u (formule fournie), écriture du résultat. */
+   Sens de u(x), barre de 2 u(x) de chaque côté, calcul de u (formule fournie), écriture du résultat. */
 const Q = INC.QB;
 INC.serie({ app: document.getElementById('app'), badge: 'MODULE 3 · QUESTIONS', titre: 'Incertitude-type et écriture d\'un résultat', intro: '<p class="er-contexte">Garde ta calculatrice à portée de main.</p>',
   questions: () => { Q.melange(); return [Q.sensU(), Q.barre(0), Q.precision(), Q.nombre(), Q.calculU(true), Q.barre(1), Q.arrondirU(), Q.ecrire(0), Q.ecrire(1), Q.erreur()]; },

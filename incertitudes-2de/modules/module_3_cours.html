@@ -43,9 +43,9 @@ new COURS.Cours(document.getElementById('etapes'), [
   E.ecrire('3. Écrire le résultat', { ex: [['m', 25.1347, .0318, 'g'], ['V', 48.2714, .5367, 'mL']], at: [['Une période', 'T', 1.41683, .01242, 's'], ['Une vitesse', 'v', 337.462, 2.174, INC.MS]] }),
   E.retenir([
     '<p>u(x) : étendue des valeurs que l\'on peut raisonnablement donner à x. Même unité que x.</p>',
-    `<p>Barre : 2 u(x) de chaque côté. Environ ${INC.P95} des mesures se trouveraient dans cet intervalle.</p>`,
+    `<p>Barre : 2 u(x) de chaque côté. Elle a environ ${INC.P95} de chances de contenir la vraie valeur.</p>`,
     `<p class="ph-formule">u(x) = ${INC.fr('écart-type', INC.rac('n'))}</p><p>Formule donnée dans l\'énoncé.</p>`,
-    '<p>u(x) avec 2 chiffres significatifs, x avec la même dernière décimale :</p><p class="inc-res">m = 25,135 g avec l\'incertitude-type u(m) = 0,032 g</p>',
+    '<p>u(x) avec 2 chiffres significatifs, x avec la même dernière décimale :</p><p class="inc-res">m = 25,135 g avec l\'incertitude-type u(m) = 0,032 g</p>',
   ], [['module_3_questions.html', 'Questions du module 3 →'], ['module_4_cours.html', 'Module 4 : comparer'], ['fiche_3.html', 'Fiche récapitulative']]),
 ]);
 INC.menu('module_3_cours');

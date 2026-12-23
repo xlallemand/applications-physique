@@ -28,18 +28,18 @@
   const XSON = W => { const a = 62, b = W - 26; return { X: d => a + d / 3 * (b - a), D: x => (x - a) / (b - a) * 3 }; };
   const son = {
     id: 'son', titre: 'Célérité du son', G: 'v', unite: MS, formule: `v = ${fr('d', 'Δt')}`, calc: v => v.d / v.dt,
-    but: 2, consigne: `Modifie le montage pour que u(v) passe sous 2 ${MS}.`, faible: 'dt',
+    but: 2, consigne: `Modifie le montage pour que u(v) passe sous 2 ${MS}.`, faible: 'dt',
     reg: [
-      { id: 'd', type: 'curseur', nom: 'Distance entre les micros', min: 1.2, max: 3, pas: .05, val: 1.2, aff: v => `${fmt(v, 2)} m` },
+      { id: 'd', type: 'curseur', nom: 'Distance entre les micros', min: 1.2, max: 3, pas: .05, val: 1.2, aff: v => `${fmt(v, 2)} m` },
       { id: 'ud', type: 'choix', nom: 'Mesure de d', val: .002, options: [{ v: .002, nom: 'mètre ruban' }, { v: .001, nom: 'télémètre laser' }] }],
     gr: [
-      { id: 'd', nom: 'd', e: 1, v: r => r.d, u: r => r.ud, aff: (v, u) => [`${fmt(v, 2)} m`, `${fmt(u)} m`] },
-      { id: 'dt', nom: 'Δt', e: -1, v: r => r.d / 343, u: () => 4e-5, aff: (v, u) => [`${fmt(v * 1000, 2)} ms`, `${fmt(u * 1000, 2)} ms`] }],
+      { id: 'd', nom: 'd', e: 1, v: r => r.d, u: r => r.ud, aff: (v, u) => [`${fmt(v, 2)} m`, `${fmt(u)} m`] },
+      { id: 'dt', nom: 'Δt', e: -1, v: r => r.d / 343, u: () => 4e-5, aff: (v, u) => [`${fmt(v * 1000, 2)} ms`, `${fmt(u * 1000, 2)} ms`] }],
     schema(W, H, r) {
       const { X } = XSON(W), y = H - 24, a = X(0), b = X(r.d);
       let c = boite(a - 6, y, X(3) - a + 12, 9, { f: GRIS, c: ENCRE2, e: 1, r: 2 });
       for (let i = 0; i <= 30; i++) c += trait(X(i / 10), y, X(i / 10), y + (i % 5 ? 3 : 6), ENCRE, i % 5 ? .7 : 1.2);
-      for (let i = 0; i <= 3; i++) c += txt(X(i), y + 21, `${i} m`, { t: 12, a: 'middle' });
+      for (let i = 0; i <= 3; i++) c += txt(X(i), y + 21, `${i} m`, { t: 12, a: 'middle' });
       // haut-parleur et onde sonore
       c += boite(6, y - 34, 13, 24, { f: GRIS }) + `<path d="M19,${y - 28} L31,${y - 38} V${y - 6} L19,${y - 16} Z" fill="${GRIS}" stroke="${ENCRE}" stroke-width="1.4"/>`;
       [8, 14].forEach(k => { c += `<path d="M${31 + k * .6},${y - 22 - k * .8} Q${31 + k * 1.3},${y - 22} ${31 + k * .6},${y - 22 + k * .8}" fill="none" stroke="${COUL.x}" stroke-width="1.8"/>`; });
@@ -58,13 +58,13 @@
   /* ---------- Pendule : chronométrer plus d'oscillations ---------- */
   const pendule = {
     id: 'pendule', titre: 'Mesurer g avec un pendule', G: 'g', unite: 'N·kg<sup>−1</sup>', formule: `g = ${fr('4π<sup>2</sup> × L', 'T<sup>2</sup>')} avec T = ${fr('Δt', 'n')}`, calc: v => 4 * Math.PI ** 2 * v.L * v.n * v.n / (v.dt * v.dt),
-    but: .2, consigne: 'On chronomètre n oscillations. Modifie le protocole pour que u(g) passe sous 0,20 N·kg<sup>−1</sup>.', faible: 'dt',
+    but: .2, consigne: 'On chronomètre n oscillations. Modifie le protocole pour que u(g) passe sous 0,20 N·kg<sup>−1</sup>.', faible: 'dt',
     reg: [
       { id: 'n', type: 'curseur', nom: 'Nombre d\'oscillations n', min: 5, max: 30, pas: 1, val: 5, aff: v => String(v) },
       { id: 'uL', type: 'choix', nom: 'Mesure de L', val: .0006, options: [{ v: .0006, nom: 'règle au mm' }, { v: .0003, nom: 'règle au demi-mm' }] }],
     gr: [
-      { id: 'L', nom: 'L', e: 1, v: () => .5, u: r => r.uL, aff: (v, u) => [`${fmt(v, 3)} m`, `${fmt(u)} m`] },
-      { id: 'dt', nom: 'Δt', e: -2, v: r => 1.42 * r.n, u: () => .2, aff: (v, u) => [`${fmt(v, 1)} s`, `${fmt(u)} s`] }],
+      { id: 'L', nom: 'L', e: 1, v: () => .5, u: r => r.uL, aff: (v, u) => [`${fmt(v, 3)} m`, `${fmt(u)} m`] },
+      { id: 'dt', nom: 'Δt', e: -2, v: r => 1.42 * r.n, u: () => .2, aff: (v, u) => [`${fmt(v, 1)} s`, `${fmt(u)} s`] }],
     constantes: r => ({ n: r.n }),
     schema(W, H, r) {
       const x = 46, l = H - 40, th = .36, px = x + l * Math.sin(th), py = 10 + l * Math.cos(th);
@@ -81,7 +81,7 @@
       c += txt(x0, yb + 19, `Δt\u00a0=\u00a0${fmt(1.42 * r.n, 1)}\u00a0s pour ${r.n} oscillations`, { t: 13, g: 800, c: COUL.xTexte }) + (H > 120 ? txt(x0, yb + 36, 'Toujours ±\u00a00,2\u00a0s au chronomètre', { t: 12, g: 700, c: COUL.ref }) : '');
       return c;
     },
-    aide: r => (r.uL < .0006 && r.n < 7 ? 'La longueur est déjà bien plus précise que la durée : agis sur Δt.' : r.n > 5 ? 'C\'est mieux. Continue.' : 'Le chronomètre donne toujours ± 0,2 s : il faut une durée Δt plus grande.'),
+    aide: r => (r.uL < .0006 && r.n < 7 ? 'La longueur est déjà bien plus précise que la durée : agis sur Δt.' : r.n > 5 ? 'C\'est mieux. Continue.' : 'Le chronomètre donne toujours ± 0,2 s : il faut une durée Δt plus grande.'),
     succes: 'Les 0,2 s portent sur plus d\'oscillations : u(T) = 0,2 ÷ n diminue.',
   };
 
@@ -89,15 +89,15 @@
   const XLAS = W => { const a = 62, b = W * .64 - 14; return { X: D => a + D / 4 * (b - a), D: x => (x - a) / (b - a) * 4 }; };
   const laser = {
     id: 'laser', titre: 'Longueur d\'onde d\'un laser', G: 'λ', unite: 'nm', formule: `λ = ${fr('a × L', '2 × D')}`, calc: v => v.a * v.L / (2 * v.D),
-    but: 10, consigne: 'Une fente de largeur a diffracte un laser. On mesure la largeur L de la tache centrale. Modifie le montage pour que u(λ) passe sous 10 nm.', faible: 'L',
+    but: 10, consigne: 'Une fente de largeur a diffracte un laser. On mesure la largeur L de la tache centrale. Modifie le montage pour que u(λ) passe sous 10 nm.', faible: 'L',
     reg: [
-      { id: 'D', type: 'curseur', nom: 'Distance fente-écran', min: 1, max: 4, pas: .1, val: 1, aff: v => `${fmt(v, 2)} m` },
+      { id: 'D', type: 'curseur', nom: 'Distance fente-écran', min: 1, max: 4, pas: .1, val: 1, aff: v => `${fmt(v, 2)} m` },
       { id: 'uD', type: 'choix', nom: 'Mesure de D', val: .005, options: [{ v: .005, nom: 'mètre ruban' }, { v: .001, nom: 'télémètre laser' }] }],
     // a en µm, L en mm, D en m : λ en nm
     gr: [
       { id: 'a', nom: 'a', e: 1, v: () => 100, u: () => .5, aff: (v, u) => [`${fmt(v)} µm`, `${fmt(u)} µm`] },
-      { id: 'D', nom: 'D', e: -1, v: r => r.D, u: r => r.uD, aff: (v, u) => [`${fmt(v, 2)} m`, `${fmt(u)} m`] },
-      { id: 'L', nom: 'L', e: 1, v: r => 13 * r.D, u: () => .5, aff: (v, u) => [`${fmt(v, 1)} mm`, `${fmt(u)} mm`] }],
+      { id: 'D', nom: 'D', e: -1, v: r => r.D, u: r => r.uD, aff: (v, u) => [`${fmt(v, 2)} m`, `${fmt(u)} m`] },
+      { id: 'L', nom: 'L', e: 1, v: r => 13 * r.D, u: () => .5, aff: (v, u) => [`${fmt(v, 1)} mm`, `${fmt(u)} mm`] }],
     schema(W, H, r) {
       const { X } = XLAS(W), y = H * .42, a = X(0), b = X(r.D), h = r.D / 4 * H * .3, ROSE = COUL.sources[1];
       let c = boite(4, y - 9, 38, 18, { f: GRIS }) + txt(23, y - 15, 'laser', { t: 12, a: 'middle' }) + trait(42, y, a, y, ROSE, 2);
@@ -114,8 +114,8 @@
       return c;
     },
     glisser: (x, W) => ({ id: 'D', val: arrondi(borne(XLAS(W).D(x), 1, 4), .1) }),
-    aide: r => (r.uD < .005 && r.D < 1.3 ? 'D est déjà bien connue. C\'est la tache, trop petite, qui est mal mesurée.' : r.D > 1 ? 'C\'est mieux. Continue.' : 'La règle donne toujours u(L) = 0,5 mm : il faut une tache plus large.'),
-    succes: 'La tache est plus large : les 0,5 mm pèsent moins lourd.',
+    aide: r => (r.uD < .005 && r.D < 1.3 ? 'D est déjà bien connue. C\'est la tache, trop petite, qui est mal mesurée.' : r.D > 1 ? 'C\'est mieux. Continue.' : 'La règle donne toujours u(L) = 0,5 mm : il faut une tache plus large.'),
+    succes: 'La tache est plus large : les 0,5 mm pèsent moins lourd.',
   };
 
   /* ---------- Titrage : diluer la solution titrante ---------- */
@@ -124,12 +124,12 @@
     but: .0005, consigne: `Modifie le protocole du titrage pour que u(c<sub>A</sub>) passe sous 0,00050 ${MOLL}.`, faible: 'VE',
     reg: [
       { id: 'k', type: 'choix', nom: 'Solution titrante c<sub>B</sub>', val: 1, options: [{ v: 1, nom: 'non diluée' }, { v: 2, nom: 'diluée 2 fois' }, { v: 4, nom: '4 fois' }, { v: 10, nom: '10 fois' }] },
-      { id: 't', type: 'choix', nom: 'Pipette pour V<sub>A</sub>, tolérance', val: .04, options: [{ v: .04, nom: '0,04 mL' }, { v: .02, nom: '0,02 mL' }] }],
+      { id: 't', type: 'choix', nom: 'Pipette pour V<sub>A</sub>, tolérance', val: .04, options: [{ v: .04, nom: '0,04 mL' }, { v: .02, nom: '0,02 mL' }] }],
     gr: [
       { id: 'cB', nom: 'c<sub>B</sub>', e: 1, v: r => .1 / r.k, u: r => .0005 / r.k, aff: (v, u) => [`${fmt(v)} ${MOLL}`, `${fmt(u)} ${MOLL}`] },
-      { id: 'VE', nom: 'V<sub>E</sub>', e: 1, v: r => 4.2 * r.k, u: () => .1, aff: (v, u) => [`${fmt(v, 1)} mL`, `${fmt(u)} mL`] },
-      { id: 'VA', nom: 'V<sub>A</sub>', e: -1, v: () => 10, u: r => r.t / Math.sqrt(3), aff: (v, u) => [`${fmt(v, 1)} mL`, `${INC.cs(u, 2)} mL`] }],
-    bloque: r => (r.k === 10 ? 'Il faudrait verser 42 mL : la burette de 25 mL est vide avant l\'équivalence. Dilue moins.' : ''),
+      { id: 'VE', nom: 'V<sub>E</sub>', e: 1, v: r => 4.2 * r.k, u: () => .1, aff: (v, u) => [`${fmt(v, 1)} mL`, `${fmt(u)} mL`] },
+      { id: 'VA', nom: 'V<sub>A</sub>', e: -1, v: () => 10, u: r => r.t / Math.sqrt(3), aff: (v, u) => [`${fmt(v, 1)} mL`, `${INC.cs(u, 2)} mL`] }],
+    bloque: r => (r.k === 10 ? 'Il faudrait verser 42 mL : la burette de 25 mL est vide avant l\'équivalence. Dilue moins.' : ''),
     schema(W, H, r) {
       const x = Math.max(70, W * .24), l = 20, y0 = 8, y1 = H - 46, Y = v => y0 + 6 + v / 25 * (y1 - y0 - 12), ve = 4.2 * r.k, vide = ve > 25, n = Math.min(25, ve);
       // burette graduée de 0 à 25 mL
@@ -148,7 +148,7 @@
       if (W >= 420) c += txt(xt, yt, 'Solution titrante', { t: 13, g: 700 }) + (r.k > 1 ? txt(xt, yt + 38, `diluée ${r.k} fois`, { t: 13, g: 700 }) : '') + txt(xt, yt + 19, svgTxt(`c<sub>B</sub>\u00a0=\u00a0${fmt(.1 / r.k)}\u00a0${MOLL}`, 13), { t: 13, g: 800, c: ENCRE });
       return c;
     },
-    aide: r => (r.t < .04 && r.k === 1 ? 'La pipette est déjà très précise : agis sur V<sub>E</sub>.' : r.k > 1 ? 'C\'est mieux. Continue.' : 'La burette donne toujours u(V<sub>E</sub>) = 0,1 mL : il faut verser un volume plus grand.'),
+    aide: r => (r.t < .04 && r.k === 1 ? 'La pipette est déjà très précise : agis sur V<sub>E</sub>.' : r.k > 1 ? 'C\'est mieux. Continue.' : 'La burette donne toujours u(V<sub>E</sub>) = 0,1 mL : il faut verser un volume plus grand.'),
     succes: 'On verse un plus grand volume V<sub>E</sub> avec la même burette. 10 fois serait trop : la burette ne suffirait pas.',
   };
 

@@ -13,6 +13,7 @@
 <script src="plan.js"></script>
 <script src="../../incertitudes/modules/inc.js"></script>
 <script src="../../incertitudes/modules/figures.js"></script>
+<script src="../../incertitudes/modules/variantes.js"></script>
 <script src="../../incertitudes/modules/situations.js"></script>
 <script src="../../incertitudes/modules/calculatrices.js"></script>
 <script src="../../incertitudes/modules/notice.js"></script>
@@ -42,7 +43,7 @@ function role() {
 const outil = k => ({ theme: S[k].titre, enonce: donneesCalcul(S[k]), parties: partiesOutil(S[k]) });
 function uOuDelta() {
   const A = INC.tirerAppareil(), d = INC.precision(A), u = INC.uNotice(A), val = [cs(d, 2), ecrireU(u), INC.ecrireLu(A)];
-  return { theme: 'Que placer dans l\'outil ?', enonce: `<p>On mesure ${A.gr} = ${INC.ecrireLu(A)} ${A.unite}. D'après la notice, la précision est Δ = ${cs(d, 2)} ${A.unite}.</p>`, parties: [fq.choix(`Que faut-il placer dans la colonne « Incertitude-type » ?`, [o('u', `${val[1]} ${A.unite}`), o('d', `${val[0]} ${A.unite}`), o('x', `${val[2]} ${A.unite}`)], 'u', { colonne: false, indices: { d: 'C\'est la précision Δ. Il faut u = Δ ÷ √3.', x: 'C\'est la valeur mesurée.' }, solution: demo([`u(${A.gr}) = ${fr(val[0], rac('3'))}`, `= ${val[1]} ${A.unite}`]) })] };
+  return { theme: 'Que placer dans l\'outil ?', enonce: `<p>On mesure ${A.gr} = ${INC.ecrireLu(A)} ${A.unite}. D'après la notice, la précision est Δ = ${cs(d, 2)} ${A.unite}.</p>`, parties: [fq.choix(`Que faut-il placer dans la colonne « Incertitude-type » ?`, [o('u', `${val[1]} ${A.unite}`), o('d', `${val[0]} ${A.unite}`), o('x', `${val[2]} ${A.unite}`)], 'u', { colonne: false, indices: { d: 'C\'est la précision Δ. Il faut u = Δ ÷ √3.', x: 'C\'est la valeur mesurée.' }, solution: demo([`u(${A.gr}) = ${fr(val[0], rac('3'))}`, `= ${val[1]} ${A.unite}`]) })] };
 }
 function lire() {
   const L = hasard([['η', .74289, .02597, ''], ['P', 1238.16, 14.27, 'W'], ['E', 311.28, 4.513, 'Wh'], ['v', 341.94, 3.914, INC.MS]]), U = L[3] ? ' ' + L[3] : '';
@@ -50,8 +51,8 @@ function lire() {
 }
 function source() {
   const C = S[2];
-  return { theme: 'Source principale', enonce: `<p>${C.formule}</p>${C.gr.map(g => `<p>${g.nom} = ${g.xt} ${g.unite} et u(${g.nom}) = ${g.ut} ${g.unite}</p>`).join('')}`, parties: [
-    fq.choix('Quelle grandeur pèse le plus dans l\'incertitude ?', C.gr.map(g => o(g.id, g.nom)), C.faible, { melanger: false, indice: 'Calcule u(x) ÷ x pour chaque grandeur, puis compare.', solution: demo(C.gr.map(g => `${fr(`u(${g.nom})`, g.nom)} = ${cs(g.u / g.x * 100, 2)} %`)) })] };
+  return { theme: 'Source principale', enonce: `<p>${C.formule}</p>${C.gr.map(g => `<p>${g.nom} = ${g.xt} ${g.unite} et u(${g.nom}) = ${g.ut} ${g.unite}</p>`).join('')}`, parties: [
+    fq.choix('Quelle grandeur pèse le plus dans l\'incertitude ?', C.gr.map(g => o(g.id, g.nom)), C.faible, { melanger: false, indice: 'Calcule u(x) ÷ x pour chaque grandeur, puis compare.', solution: demo(C.gr.map(g => `${fr(`u(${g.nom})`, g.nom)} = ${cs(g.u / g.x * 100, 2)} %`)) })] };
 }
 const poids = () => ({ theme: 'Source principale, avec l\'outil', enonce: `<p>${S[3].formule}</p>${donneesCalcul(S[3])}`, parties: [partiePoids(S[3])] });
 const PROT = [
@@ -61,19 +62,14 @@ const PROT = [
 let PR;
 function barres() {
   const P = PR[0], b = P.l.reduce((a, c) => (c[1] > a[1] ? c : a));
-  return { theme: 'Poids des sources', enonce: `<p>${P.t}. Incertitude relative de chaque source :</p>`, figure: z => { z.innerHTML = figSources({ liste: P.l.map(x => ({ nom: x[0], r: x[1] })) }); }, parties: [fq.choix('Sur quoi agir en priorité ?', P.l.map((x, i) => o('s' + i, x[0])), 's' + P.l.indexOf(b), { colonne: true, melanger: false, indice: 'La barre la plus longue pèse le plus.', solution: `<p>${b[0]} : ${fmt(b[1])} %, la plus grande incertitude relative.</p>` })] };
+  return { theme: 'Poids des sources', enonce: `<p>${P.t}. Incertitude relative de chaque source :</p>`, figure: z => { z.innerHTML = figSources({ liste: P.l.map(x => ({ nom: x[0], r: x[1] })) }); }, parties: [fq.choix('Sur quoi agir en priorité ?', P.l.map((x, i) => o('s' + i, x[0])), 's' + P.l.indexOf(b), { colonne: true, melanger: false, indice: 'La barre la plus longue pèse le plus.', solution: `<p>${b[0]} : ${fmt(b[1])} %, la plus grande incertitude relative.</p>` })] };
 }
 function ameliorer() {
   const P = PR[1];
-  return { theme: 'Améliorer le protocole', enonce: `<p>${P.t}.</p>${P.l.map(x => `<p>${x[0]} : ${fmt(x[1])} %</p>`).join('')}`, parties: [fq.choix('Quelle proposition améliore le plus la mesure ?', [o('b', P.bon), o('f1', P.faux[0]), o('f2', P.faux[1])], 'b', { colonne: true, indice: 'Agis sur la source qui a la plus grande incertitude relative.', solution: `<p>${P.bon}</p>` })] };
-}
-function trier() {
-  return { theme: 'Trier des propositions', enonce: '<p>On mesure la résistance d\'un capteur : R = U ÷ I. L\'intensité (1,5 %) pèse plus que la tension (0,64 %).</p>', parties: [{ type: 'grille', q: 'Cette modification réduit-elle nettement l\'incertitude ?', options: [o('o', 'oui'), o('n', 'non')], lignes: melanger([
-    { id: 1, label: 'Mesurer I sur un calibre plus petit', bonne: 'o', indice: 'Un digit vaut moins : la précision de l\'ampèremètre s\'améliore.' }, { id: 2, label: 'Prendre un voltmètre un peu plus précis', bonne: 'n', indice: 'La tension n\'est pas la source principale.' },
-    { id: 3, label: 'Répéter la mesure et faire la moyenne', bonne: 'o', indice: 'L\'incertitude-type est divisée par √n.' }, { id: 4, label: 'Arrondir le résultat au dernier moment', bonne: 'n', indice: 'C\'est une bonne habitude de calcul, mais la mesure n\'est pas plus précise.' }]), solution: '<p>Il faut agir sur l\'intensité, ou répéter la mesure.</p>' }] };
+  return { theme: 'Améliorer le protocole', enonce: `<p>${P.t}.</p>${P.l.map(x => `<p>${x[0]} : ${fmt(x[1])} %</p>`).join('')}`, parties: [fq.choix('Quelle proposition améliore le plus la mesure ?', [o('b', P.bon), o('f1', P.faux[0]), o('f2', P.faux[1])], 'b', { colonne: true, indice: 'Agis sur la source qui a la plus grande incertitude relative.', solution: `<p>${P.bon}</p>` })] };
 }
 INC.serie({ app: document.getElementById('app'), badge: 'MODULE 4 · QUESTIONS', titre: 'Incertitude d\'une grandeur calculée', intro: '<p class="er-contexte">Garde ta calculatrice à portée de main.</p>',
-  questions: () => { S = melanger(CALCULS); PR = melanger(PROT); return [role(), outil(0), outil(1), uOuDelta(), lire(), source(), poids(), barres(), ameliorer(), trier()]; },
+  questions: () => { S = melanger(CALCULS); PR = melanger(PROT); return [role(), outil(0), outil(1), uOuDelta(), lire(), source(), poids(), barres(), ameliorer(), INC.VAR.trier(INC.VAR.STI)]; },
   revoir: { href: 'module_4a_cours.html', label: 'Revoir le cours' }, suite: { href: 'module_5a_cours.html', label: 'Module 5 : comparer à une valeur de référence →' } });
 INC.menu('module_4_questions');
 </script>

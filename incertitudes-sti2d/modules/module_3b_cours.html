@@ -27,8 +27,8 @@
 <div class="er-page">
   <div class="er-card">
     <span class="er-badge">MODULE 3 · COURS</span>
-    <h2 class="er-titre">Notice d'un appareil : pourcentage et digits</h2>
-    <p class="er-contexte">Voltmètre, wattmètre, thermomètre numérique… Leur notice donne une <b>précision</b> du type ± (0,5 % + 3 <b>digits</b>). On en déduit l'incertitude-type.</p>
+    <h2 class="er-titre">Notice d'un appareil : le digit et la précision Δ</h2>
+    <p class="er-contexte">Voltmètre, wattmètre, thermomètre numérique… Leur notice donne une <b>précision</b> du type ± (0,5 % + 3 <b>digits</b>). On en déduit l'incertitude-type.</p>
   </div>
   <div id="etapes"></div>
 </div>
@@ -36,9 +36,9 @@
 <script>
 /* ============================================================
    Cours du module 3, deuxième partie : précision donnée par la notice (étapes communes : modules/notice.js).
-   1. Qu'est-ce qu'un digit ?   2. De la notice à u(x)   3. Choisir la bonne ligne de la notice
+   1. Qu'est-ce qu'un digit ?   2. De la notice à u(x)      La suite est dans module_3b2_cours.html.
    ============================================================ */
-new COURS.Cours(document.getElementById('etapes'), INC.coursNotice({ suite: ['module_3_questions.html', 'Questions du module 3 →'], fiche: 'fiche_3.html#notice' }));
+new COURS.Cours(document.getElementById('etapes'), INC.coursNotice({ partie: 'digit', suite: ['module_3b2_cours.html', 'Suite du cours : la bonne ligne de la notice →'], fiche: 'fiche_3.html#notice' }));
 INC.menu('module_3b_cours');
 </script>
 </body>

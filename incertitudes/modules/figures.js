@@ -105,7 +105,7 @@
       let c = `<rect x="${f1(X(0))}" y="14" width="${f1(o.L * cm)}" height="26" rx="3" fill="${COUL.refFond}" stroke="${COUL.ref}" stroke-width="1.5"/>` + txt(X(o.L / 2), 32, o.nom || 'objet', { t: 13, g: 700, a: 'middle', c: COUL.ref });
       c += `<rect x="4" y="44" width="${W - 8}" height="44" rx="4" fill="#f3f1ec" stroke="${ENCRE2}" stroke-width="1"/>`;
       for (let i = 0; i <= n * 10; i++) { const h = i % 10 === 0 ? 17 : i % 5 === 0 ? 12 : 8; c += `<line x1="${f1(X(i / 10))}" y1="44" x2="${f1(X(i / 10))}" y2="${44 + h}" stroke="${ENCRE}" stroke-width="${i % 10 === 0 ? 1.4 : .8}"/>`; if (i % 10 === 0) c += txt(X(i / 10), 80, String(i / 10), { t: 13, a: 'middle', g: 700, c: ENCRE }); }
-      return svg(W, 94, c, `Règle graduée au millimètre : l'objet mesure ${fmt(o.L)} cm`);
+      return svg(W, 94, c, `Règle graduée au millimètre : l'objet mesure ${fmt(o.L)} cm`);
     });
   }
 
@@ -113,8 +113,8 @@
     return fig(Wt => {
       const W = Math.min(Wt, 560), h = 50, max = Math.max(...o.liste.map(s => s.r)), H = o.liste.length * h + 8;
       let c = '';
-      o.liste.forEach((s, i) => { const y = 6 + i * h, w = Math.max(3, s.r / max * (W - 110)); c += txt(8, y + 12, svgTxt(s.nom, 13), { t: 13, g: 700, c: ENCRE }) + `<rect x="8" y="${y + 21}" width="${f1(w)}" height="16" rx="4" fill="${COUL.sources[i % 5]}"/>` + (o.valeurs === false ? '' : txt(w + 16, y + 34, `${fmt(+s.r.toPrecision(2))} %`, { t: 13, g: 800, c: ENCRE })); });
-      return svg(W, H, c, 'Incertitudes relatives : ' + o.liste.map(s => `${s.nom.replace(/<[^>]+>/g, '')} ${fmt(+s.r.toPrecision(2))} %`).join(', '));
+      o.liste.forEach((s, i) => { const y = 6 + i * h, w = Math.max(3, s.r / max * (W - 110)); c += txt(8, y + 12, svgTxt(s.nom, 13), { t: 13, g: 700, c: ENCRE }) + `<rect x="8" y="${y + 21}" width="${f1(w)}" height="16" rx="4" fill="${COUL.sources[i % 5]}"/>` + (o.valeurs === false ? '' : txt(w + 16, y + 34, `${fmt(+s.r.toPrecision(2))} %`, { t: 13, g: 800, c: ENCRE })); });
+      return svg(W, H, c, 'Incertitudes relatives : ' + o.liste.map(s => `${s.nom.replace(/<[^>]+>/g, '')} ${fmt(+s.r.toPrecision(2))} %`).join(', '));
     });
   }
 

@@ -8,7 +8,7 @@
      moyenne(t, D1, D2)           moyenne calculée à la main (peu de valeurs)
      ecartType(t, P)              deux histogrammes et leurs écarts-types
      alaCalculatrice(t, S)        S = situation de INC.SERIES_A
-     sens(t, C1, C2)              signification de l'incertitude-type : barre de 2 u(x) de chaque côté
+     sens(t, C1, C2)              signification de l'incertitude-type : barre de 2 u(x) de chaque côté
      evaluer(t, o)                u = écart-type / √n ; o = { typeA, C, n, s (exemple), at: { txt, n, s, gr, unite } }
      ecrire(t, o)                 écrire un résultat ; o = { ex: [[nom, x, u, unite], …], at: [[titre, nom, x, u, unite], …] }
      comparer(t, C1, C2, L)       C1 compatible, C2 non compatible ; L : situations d'« À toi »
@@ -27,10 +27,10 @@
     const k = c.carte(t), e1 = compter(D1.L, D1.vals), e2 = compter(D2.L, D2.vals), i1 = e1.indexOf(Math.max(...e1)), i2 = e2.indexOf(Math.max(...e2));
     c.ajouter(k, `<div class="cours-bloc"><p>Un <b>histogramme</b> montre d'un coup d'œil comment les mesures se répartissent.</p>
         <div class="cle"><p>En abscisse : la grandeur mesurée.</p><p>En ordonnée : le <b>nombre de mesures</b> qui ont donné cette valeur.</p></div></div>
-      ${exemple(`<p>${D1.txt}</p>${lst(D1.L, D1.dec, D1.unite)}${h(D1)}<p>La valeur ${fmt(D1.vals[i1], D1.dec)} ${D1.unite} a été trouvée ${e1[i1]} fois : sa colonne monte jusqu'à ${e1[i1]}.</p>`)}`);
+      ${exemple(`<p>${D1.txt}</p>${lst(D1.L, D1.dec, D1.unite)}${h(D1)}<p>La valeur ${fmt(D1.vals[i1], D1.dec)} ${D1.unite} a été trouvée ${e1[i1]} fois : sa colonne monte jusqu'à ${e1[i1]}.</p>`)}`);
     c.aToi(k, [{ titre: 'Construis un histogramme', enonce: `<p>${D2.txt}</p>${lst(D2.L, D2.dec, D2.unite)}`, parties: [
       versCours(partieHisto(D2)),
-      versCours(fq.choix('Quelle valeur a été trouvée le plus souvent ?', D2.vals.map((v, i) => o('v' + i, `${fmt(v, D2.dec)} ${D2.unite}`)), 'v' + i2, { melanger: false, colonne: false, indice: 'Cherche la colonne la plus haute.', solution: `<p>${fmt(D2.vals[i2], D2.dec)} ${D2.unite} : ${e2[i2]} mesures.</p>` })) ] }]);
+      versCours(fq.choix('Quelle valeur a été trouvée le plus souvent ?', D2.vals.map((v, i) => o('v' + i, `${fmt(v, D2.dec)} ${D2.unite}`)), 'v' + i2, { melanger: false, colonne: false, indice: 'Cherche la colonne la plus haute.', solution: `<p>${fmt(D2.vals[i2], D2.dec)} ${D2.unite} : ${e2[i2]} mesures.</p>` })) ] }]);
     return k;
   };
 
@@ -48,7 +48,7 @@
 
   /* ---------- Moyenne ---------- */
   const moyenne = (t, D1, D2) => c => {
-    const k = c.carte(t), s1 = stats(D1.L), s2 = stats(D2.L), calc = (D, s) => demo([`${D.moy} = ${fr(D.L.map(v => fmt(v, D.dec)).join(' + '), D.L.length)}`, `= ${fr(fmt(+s.som.toFixed(6), D.dec), D.L.length)}`, `= ${fmt(+s.moy.toFixed(6))} ${D.unite}`]);
+    const k = c.carte(t), s1 = stats(D1.L), s2 = stats(D2.L), calc = (D, s) => demo([`${D.moy} = ${fr(D.L.map(v => fmt(v, D.dec)).join(' + '), D.L.length)}`, `= ${fr(fmt(+s.som.toFixed(6), D.dec), D.L.length)}`, `= ${fmt(+s.moy.toFixed(6))} ${D.unite}`]);
     c.ajouter(k, `<div class="cours-bloc"><div class="cle"><p>La <b>moyenne</b> des mesures est la meilleure estimation de la grandeur. Elle se note x̄.</p><p class="ph-formule">x̄ = ${fr('somme des mesures', 'nombre de mesures')}</p></div></div>
       ${exemple(`<p>${D1.txt}</p>${lst(D1.L, D1.dec, D1.unite)}${calc(D1, s1)}`)}`);
     c.aToi(k, [{ titre: 'Calcule une moyenne', enonce: `<p>${D2.txt}</p>${lst(D2.L, D2.dec, D2.unite)}`, parties: [
@@ -61,9 +61,9 @@
     const k = c.carte(t), s = q => cs(stats(etaler(P.vals, q[1])).s, 2), s2 = q => cs(stats(etaler(P.p2.vals, q[1])).s, 2), Q = P.p2;
     c.ajouter(k, `<div class="cours-bloc"><p>L'<b>écart-type</b> mesure la dispersion par un nombre, dans la même unité que les mesures.</p>
         <div class="cle"><p>Petit écart-type : mesures <b>resserrées</b> autour de la moyenne.</p><p>Grand écart-type : mesures <b>étalées</b>.</p></div></div>
-      ${exemple(`${deux(P)}<p>À gauche : écart-type ${s(P.a)} ${P.unite}.</p><p>À droite : écart-type ${s(P.b)} ${P.unite}. Les mesures sont plus dispersées.</p>`)}`);
+      ${exemple(`${deux(P)}<p>À gauche : écart-type ${s(P.a)} ${P.unite}.</p><p>À droite : écart-type ${s(P.b)} ${P.unite}. Les mesures sont plus dispersées.</p>`)}`);
     c.aToi(k, [{ titre: 'Associe', enonce: `<p>${P.txt2}</p>${deux(Q)}`, parties: [
-      versCours({ type: 'grille', q: 'Quel est l\'écart-type de chaque série ?', options: [Q.a, Q.b].map((q, i) => o('ab'[i], `${s2(q)} ${Q.unite}`)).sort((x, y) => (x.label > y.label ? 1 : -1)), lignes: [Q.a, Q.b].map((q, i) => ({ id: 'ab'[i], label: q[0], bonne: 'ab'[i], indice: 'Le plus grand écart-type va avec l\'histogramme le plus large.' })), solution: '<p>Plus l\'histogramme est large, plus l\'écart-type est grand.</p>' }) ] }]);
+      versCours({ type: 'grille', q: 'Quel est l\'écart-type de chaque série ?', options: [Q.a, Q.b].map((q, i) => o('ab'[i], `${s2(q)} ${Q.unite}`)).sort((x, y) => (x.label > y.label ? 1 : -1)), lignes: [Q.a, Q.b].map((q, i) => ({ id: 'ab'[i], label: q[0], bonne: 'ab'[i], indice: 'Le plus grand écart-type va avec l\'histogramme le plus large.' })), solution: '<p>Plus l\'histogramme est large, plus l\'écart-type est grand.</p>' }) ] }]);
     return k;
   };
   const alaCalculatrice = (t, S, n) => c => {
@@ -72,7 +72,7 @@
         <div class="cle"><p><b class="cle-titre">Calculatrice</b> : mode statistiques. Prends <b>s</b>, <b>sx</b> ou <b>Sx</b> : c'est <b>le plus grand</b> des deux écarts-types affichés. On le note aussi ${SIG}.</p>
           <p><b class="cle-titre">Tableur</b> : <span class="bas-code">=MOYENNE(…)</span> et <span class="bas-code">=ECARTYPE.STANDARD(…)</span>.</p></div>
         <div class="er-actions"><button type="button" class="btn-primary" data-calculatrice="mode">Mode d'emploi de ma calculatrice</button></div></div>
-      ${exemple(`<p>On pèse cinq fois le même objet :</p>${lst(E.L, 2, 'g')}<p>La calculatrice affiche :</p>${demo([`m̄ = ${fmt(E.moy, 3)} g`, `s = ${cs(E.s, 3)} g`, `σ = ${cs(E.sigma, 3)} g`, '> On garde le plus grand :', `écart-type = ${cs(E.s, 3)} g`])}`)}`);
+      ${exemple(`<p>On pèse cinq fois le même objet :</p>${lst(E.L, 2, 'g')}<p>La calculatrice affiche :</p>${demo([`m̄ = ${fmt(E.moy, 3)} g`, `s = ${cs(E.s, 3)} g`, `σ = ${cs(E.sigma, 3)} g`, '> On garde le plus grand :', `écart-type = ${cs(E.s, 3)} g`])}`)}`);
     c.aToi(k, [{ titre: 'Une série à traiter', enonce: `<p>${S.txt(n)}</p>${lst(L, S.dec, S.unite)}`, parties: INC.partiesSerie(st, { unite: S.unite, nom: S.gr, moy: S.moy, dec: S.dec }).slice(0, 2).map(versCours) }]);
     return k;
   };
@@ -83,9 +83,9 @@
     c.ajouter(k, `<div class="cours-bloc"><p>Une mesure varie : une seule valeur ne suffit pas. On l'accompagne de son <b>incertitude-type</b>, notée <b>u(x)</b>.</p>
         <div class="cle"><p>u(x) estime l'<b>étendue des valeurs</b> que l'on peut raisonnablement donner à la grandeur mesurée. Elle a la même unité que x.</p>
           <p>Petite u(x) : mesure précise. Grande u(x) : mesure peu précise.</p></div>
-        <p>On la représente par une <b>barre</b> qui va de x − 2 u(x) à x + 2 u(x).</p>
-        <div class="cle"><p>Si on recommençait, environ <b>${P95} des mesures</b> se trouveraient dans cet intervalle.</p></div></div>
-      ${exemple(`<p>${C1.t}</p>${demo([`2 u(${C1.n}) = 2 × ${fmt(C1.u)}`, `= ${fmt(+(2 * C1.u).toFixed(6))} ${C1.U}`, `${fmt(C1.x, C1.d)} − ${fmt(+(2 * C1.u).toFixed(6))} = ${fmt(a, C1.d)} ${C1.U}`, `${fmt(C1.x, C1.d)} + ${fmt(+(2 * C1.u).toFixed(6))} = ${fmt(b, C1.d)} ${C1.U}`])}${figBarre({ x: C1.x, u: C1.u, nom: C1.n, unite: C1.U })}`)}`);
+        <p>On la représente par une <b>barre</b> qui va de x − 2 u(x) à x + 2 u(x).</p>
+        <div class="cle"><p>La barre a environ <b>${P95} de chances</b> de contenir la vraie valeur.</p></div></div>
+      ${exemple(`<p>${C1.t}</p>${demo([`2 u(${C1.n}) = 2 × ${fmt(C1.u)}`, `= ${fmt(+(2 * C1.u).toFixed(6))} ${C1.U}`, `${fmt(C1.x, C1.d)} − ${fmt(+(2 * C1.u).toFixed(6))} = ${fmt(a, C1.d)} ${C1.U}`, `${fmt(C1.x, C1.d)} + ${fmt(+(2 * C1.u).toFixed(6))} = ${fmt(b, C1.d)} ${C1.U}`])}${figBarre({ x: C1.x, u: C1.u, nom: C1.n, unite: C1.U })}`)}`);
     c.aToi(k, [
       { titre: 'Trace la barre', enonce: `<p>${C2.t}</p>`, parties: [versCours(partieBarre(C2))] },
       { titre: 'Deux groupes', enonce: `<p>Deux groupes ont mesuré la même grandeur.</p>${figBarre({ lignes: [{ x: C2.x, u: C2.u, nom: 'groupe A' }, { x: C2.x + C2.u, u: C2.u / 2, nom: 'groupe B' }], nom: C2.n, unite: C2.U })}`, parties: [
@@ -98,20 +98,20 @@
     const k = c.carte(t), E = P.ex, A = P.at, u = E.s / Math.sqrt(E.n), ua = A.s / Math.sqrt(A.n), et = P.typeA ? SIG : 'écart-type';
     c.ajouter(k, `<div class="cours-bloc"><p>On a fait <b>n mesures</b> de la même grandeur. Le résultat est leur moyenne x̄.</p>
         <div class="cle"><p>${P.typeA ? '<b class="cle-titre">Évaluation de type A</b> (approche statistique) : l\'' : 'L\''}incertitude-type de la moyenne est</p><p class="ph-formule grand">u(x) = ${fr(et, rac('n'))}</p></div>
-        <p>${P.typeA ? 'n est le nombre de mesures. ' : 'Cette formule est toujours donnée dans l\'énoncé. '}Plus on fait de mesures, plus u(x) est petite.</p><p>La barre de 2 u(x) de chaque côté concerne alors la moyenne : si on refaisait toute la série, environ ${P95} des <b>moyennes</b> s'y trouveraient.</p></div>
-      ${exemple(`<p>${E.txt}</p>${demo([`u(${E.gr}) = ${fr(et, rac('n'))}`, `= ${fr(fmt(E.s), rac(E.n))}`, Number.isInteger(Math.sqrt(E.n)) ? `= ${fr(fmt(E.s), Math.sqrt(E.n))}` : '', `= ${ecrireU(u)} ${E.unite}`])}`)}`);
+        <p>${P.typeA ? 'n est le nombre de mesures. ' : 'Cette formule est toujours donnée dans l\'énoncé. '}Plus on fait de mesures, plus u(x) est petite.</p><p>La barre de 2 u(x) de chaque côté se place alors autour de la <b>moyenne</b> : elle a environ ${P95} de chances de contenir la vraie valeur.</p></div>
+      ${exemple(`<p>${E.txt}</p>${demo([`u(${E.gr}) = ${fr(et, rac('n'))}`, `= ${fr(fmt(E.s), rac(E.n))}`, Number.isInteger(Math.sqrt(E.n)) ? `= ${fr(fmt(E.s), Math.sqrt(E.n))}` : '', `= ${ecrireU(u)} ${E.unite}`])}`)}`);
     c.aToi(k, [
       { titre: 'Calcule', enonce: `<p>${A.txt}</p>`, parties: [versCours({ type: 'nombre', q: `Calcule u(${A.gr}).`, label: `u(${A.gr}) =`, valeur: ua, unite: A.unite, signe: false, calc: true, tol: INC.tolU(ua), affiche: ecrireU(ua),
-        diag: v => (proche(v, A.s / A.n, .02) ? `Divise par √${A.n}, pas par ${A.n}.` : proche(v, A.s, .01) ? 'C\'est l\'écart-type : divise-le par √n.' : proche(v, A.s * Math.sqrt(A.n), .02) ? 'Il faut diviser par √n, pas multiplier.' : ''), solution: demo([`u(${A.gr}) = ${fr(fmt(A.s), rac(A.n))}`, `= ${ecrireU(ua)} ${A.unite}`]) })] },
+        diag: v => (proche(v, A.s / A.n, .02) ? `Divise par √${A.n}, pas par ${A.n}.` : proche(v, A.s, .01) ? 'C\'est l\'écart-type : divise-le par √n.' : proche(v, A.s * Math.sqrt(A.n), .02) ? 'Il faut diviser par √n, pas multiplier.' : ''), solution: demo([`u(${A.gr}) = ${fr(fmt(A.s), rac(A.n))}`, `= ${ecrireU(ua)} ${A.unite}`]) })] },
       { titre: 'Plus de mesures', parties: [versCours(fq.choix('Tu fais davantage de mesures, avec le même instrument. L\'incertitude-type de la moyenne :', [o('d', 'diminue'), o('a', 'augmente'), o('m', 'ne change pas')], 'd', { melanger: false, indices: { a: 'On divise par √n : quand n augmente, le résultat est plus petit.', m: 'L\'écart-type ne change presque pas, mais on le divise par √n.' }, solution: '<p>On divise par √n : plus n est grand, plus u(x) est petite.</p>' }))] }]);
     return k;
   };
 
   /* ---------- Écrire un résultat ---------- */
-  const solE = (nom, x, u, U) => { const d = decimales(u); return demo(['> 2 chiffres significatifs :', `u(${nom}) = ${ecrireU(u)} ${U}`, `> ${d ? `${d} décimale${d > 1 ? 's' : ''}` : 'Aucune décimale'} :`, `${nom} = ${ecrireX(x, u)} ${U}`]); };
+  const solE = (nom, x, u, U) => { const d = decimales(u); return demo(['> 2 chiffres significatifs :', `u(${nom}) = ${ecrireU(u)} ${U}`, `> ${d ? `${d} décimale${d > 1 ? 's' : ''}` : 'Aucune décimale'} :`, `${nom} = ${ecrireX(x, u)} ${U}`]); };
   const ecrire = (t, P) => c => {
     const k = c.carte(t);
-    c.ajouter(k, `<div class="cours-bloc"><div class="cle"><p><b class="cle-titre">1.</b> Arrondis l'incertitude-type à <b>2 chiffres significatifs</b>.</p><p><b class="cle-titre">2.</b> Arrondis la valeur à la <b>même dernière décimale</b>.</p><p><b class="cle-titre">3.</b> Écris « x = … avec l'incertitude-type u(x) = … », avec les unités.</p></div>
+    c.ajouter(k, `<div class="cours-bloc"><div class="cle"><p><b class="cle-titre">1.</b> Arrondis l'incertitude-type à <b>2 chiffres significatifs</b>.</p><p><b class="cle-titre">2.</b> Arrondis la valeur à la <b>même dernière décimale</b>.</p><p><b class="cle-titre">3.</b> Écris « x = … avec l'incertitude-type u(x) = … », avec les unités.</p></div>
         <p>Écrire plus de chiffres ferait croire que la mesure est plus précise qu'elle ne l'est.</p></div>
       ${P.ex.map(e => exemple(`<p>La calculatrice donne ${e[0]} = ${fmt(e[1])} ${e[3]} et u(${e[0]}) = ${fmt(e[2])} ${e[3]}.</p>${solE(...e)}<p class="inc-res">${resultat(e[0], e[1], e[2], e[3])}</p>`)).join('')}`);
     c.aToi(k, [
@@ -124,9 +124,9 @@
   const comparer = (t, C1, C2, L) => c => {
     const k = c.carte(t), ex = (C, ti) => exemple(`<p>${C.t}</p>${figC(C)}<p>${INC.compatible(C) ? 'La valeur de référence est <b>dans</b> la barre.' : 'La valeur de référence est <b>en dehors</b> de la barre.'}</p><p>${INC.compatible(C) ? C.oui : C.non}</p>`, ti);
     c.ajouter(k, `<div class="cours-bloc"><p>La <b>valeur de référence</b> x<sub>ref</sub> est la valeur attendue : elle vient d'une table de données, d'une étiquette ou d'un constructeur.</p>
-        <div class="cle"><p><b class="cle-titre">1.</b> Place la mesure, puis la barre : <b>2 u(x) de chaque côté</b>.</p><p><b class="cle-titre">2.</b> Place la valeur de référence.</p>
+        <div class="cle"><p><b class="cle-titre">1.</b> Place la mesure, puis la barre : <b>2 u(x) de chaque côté</b>.</p><p><b class="cle-titre">2.</b> Place la valeur de référence.</p>
           <p><b class="cle-titre">3.</b> Dans la barre : mesure <b>compatible</b> avec la référence.</p><p>En dehors de la barre : mesure <b>non compatible</b>.</p></div>
-        <p>Environ ${P95} des mesures se trouveraient dans la barre : une valeur de référence en dehors est très peu probable si tout s'est bien passé.</p></div>
+        <p>La barre a environ ${P95} de chances de contenir la vraie valeur : une valeur de référence en dehors est très peu probable si tout s'est bien passé.</p></div>
       ${ex(C1, 'Exemple : valeurs compatibles')}${ex(C2, 'Exemple : valeurs non compatibles')}`);
     c.aToi(k, L.map(C => ({ titre: C.titre, enonce: `<p>${C.t}</p>`, parties: [versCours(partieBarre(C)), versCours(partieConclure(C))] })));
     return k;
@@ -136,9 +136,9 @@
     c.ajouter(k, `<div class="cours-bloc"><p>Quand la valeur de référence est en dehors de la barre, cherche pourquoi :</p>
         <div class="cle"><ul class="inc-liste"><li>un appareil mal réglé, qui décale toutes les mesures ;</li><li>une erreur de manipulation ou de lecture ;</li><li>une incertitude-type estimée trop petite ;</li><li>une valeur de référence qui ne correspond pas à l'expérience (autre température, produit impur…).</li></ul></div>
         <p>Une barre <b>longue</b> contient plus facilement la valeur de référence. La mesure est compatible, mais elle n'est pas meilleure : elle est moins précise.</p></div>
-      ${exemple(`<p>${G.txt}</p>${figBarre({ lignes: G.lignes, ref: G.ref, nom: G.nom, unite: G.unite, pct: false })}<p class="inc-legende">Dans chaque barre : environ ${P95} des mesures du groupe.</p>${G.lignes.map((l, i) => `<p>${INC.cap(l.nom)} : ${ok[i] ? 'compatible' : 'non compatible'}${l.com ? `, ${l.com}` : ''}.</p>`).join('')}`)}`);
+      ${exemple(`<p>${G.txt}</p>${figBarre({ lignes: G.lignes, ref: G.ref, nom: G.nom, unite: G.unite, pct: false })}<p class="inc-legende">Chaque barre a environ ${P95} de chances de contenir la vraie valeur.</p>${G.lignes.map((l, i) => `<p>${INC.cap(l.nom)} : ${ok[i] ? 'compatible' : 'non compatible'}${l.com ? `, ${l.com}` : ''}.</p>`).join('')}`)}`);
     const Q = G.at;
-    c.aToi(k, [{ titre: 'Trois autres groupes', enonce: `<p>${Q.txt}</p>${figBarre({ lignes: Q.lignes, ref: Q.ref, nom: Q.nom, unite: Q.unite, pct: false })}<p class="inc-legende">Dans chaque barre : environ ${P95} des mesures du groupe.</p>`, parties: [
+    c.aToi(k, [{ titre: 'Trois autres groupes', enonce: `<p>${Q.txt}</p>${figBarre({ lignes: Q.lignes, ref: Q.ref, nom: Q.nom, unite: Q.unite, pct: false })}<p class="inc-legende">Chaque barre a environ ${P95} de chances de contenir la vraie valeur.</p>`, parties: [
       versCours({ type: 'grille', q: 'La mesure est-elle compatible avec la valeur de référence ?', options: [o('o', 'compatible'), o('n', 'non compatible')], lignes: Q.lignes.map((l, i) => ({ id: i, label: INC.cap(l.nom), bonne: Math.abs(l.x - Q.ref) <= 2 * l.u ? 'o' : 'n', indice: `${INC.cap(l.nom)} : le trait pointillé traverse-t-il la barre ?` })) }),
       versCours(fq.choix('Quel groupe a la mesure la plus précise ?', Q.lignes.map((l, i) => o('g' + i, l.nom)), 'g' + Q.lignes.reduce((b, l, i) => (l.u < Q.lignes[b].u ? i : b), 0), { melanger: false, indice: 'Cherche la barre la plus courte.', solution: `<p>${Q.fin}</p>` })) ] }]);
     return k;

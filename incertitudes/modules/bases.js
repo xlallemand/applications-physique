@@ -3,12 +3,13 @@
    (incertitudes-1re/) : pas de z-score, la comparaison à une valeur de référence se fait sur un graphique.
    Se charge après inc.js, figures.js, situations.js et calculatrices.js.
 
-   INC.tolU(u)              tolérance sur une incertitude-type calculée (accepte l'arrondi à 2 chiffres significatifs)
-   INC.P95                  proportion des mesures à moins de 2 u(x) du centre (loi normale : 95 %), écrite une seule fois
+   INC.tolU(u)              tolérance sur une incertitude-type calculée (accepte l'arrondi à 2 chiffres significatifs)
+   INC.P95, INC.CHANCES     « 95 % » et « environ 95 % de chances » : la barre de 2 u(x) de chaque côté d'une mesure a environ
+                            95 % de chances de contenir la vraie valeur (loi normale) ; écrit une seule fois
    FIGURES (à la largeur disponible)
-   INC.figBarre(o)          barre d'une mesure, 2 u(x) de chaque côté, avec la mention « environ 95 % des mesures » :
+   INC.figBarre(o)          barre d'une mesure, 2 u(x) de chaque côté, avec la mention « environ 95 % de chances » :
                             o.x, o.u ou o.lignes = [{ x, u, nom }] ; o.ref ou o.refs = [{ v, nom }] ; o.nom, o.unite ;
-                            o.quoi (« mesures » par défaut), o.pct (false : mention retirée) ; o.min, o.max, o.pas, o.dec facultatifs
+                            o.pct (false : mention retirée) ; o.min, o.max, o.pas, o.dec facultatifs
    INC.figHisto(o)          histogramme : o.vals, o.eff (nombre de mesures), o.dec, o.nom, o.unite, o.moy, o.titre
    INC.figPoints(o)         mesures placées sur un axe : o.lignes = [{ nom, L }], o.ref, o.nom, o.unite, o.min, o.max, o.pas, o.dec
    INC.compter(L, vals)     nombre de mesures de chaque valeur ; INC.etaler(vals, eff) : la liste des mesures
@@ -26,10 +27,9 @@
   'use strict';
   const INC = window.INC;
   const { fig, fmt, txt, svg, svgTxt, fl, COUL, ENCRE, ENCRE2, f1, el, o: opt, fq, demo, boutonValider, secouer } = INC;
-  const P95 = '95 %', sans = h => String(h).replace(/<[^>]+>/g, ''), net = v => +v.toFixed(9);
+  const P95 = '95 %', CHANCES = `environ ${P95} de chances`, sans = h => String(h).replace(/<[^>]+>/g, ''), net = v => +v.toFixed(9);
   // tolérance sur une incertitude-type à calculer : l'arrondi à 2 chiffres significatifs est toujours accepté
   const tolU = u => Math.pow(10, -INC.decimales(u)) * .51 + u * .01;
-  const MENTION = q => `environ ${P95} des ${q || 'mesures'}`;
   // texte SVG avec un contour blanc : il reste lisible au-dessus d'un trait
   const halo = (x, y, t, o) => txt(x, y, t, o).replace('<text ', '<text paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" ');
 
@@ -68,7 +68,7 @@
       if (dedans) c += halo((a + xc) / 2, yf + 16, nu, { t: 13, g: 800, c: COUL.xTexte, a: 'middle' }) + halo((b + xc) / 2, yf + 16, nu, { t: 13, g: 800, c: COUL.xTexte, a: 'middle' });
       else { if (a - lu > 0) c += halo(a - 6, yf + 4, nu, { t: 13, g: 800, c: COUL.xTexte, a: 'end' }); if (b + lu < W || a - lu <= 0) c += halo(Math.min(b + 6, W - lu + 6), yf + 4, nu, { t: 13, g: 800, c: COUL.xTexte }); }
       if (pct) {
-        const yp = y + (dedans ? 47 : 34), t = MENTION(o.quoi), lt = t.length * 6.9;
+        const yp = y + (dedans ? 47 : 34), t = CHANCES, lt = t.length * 6.9;
         c += fl(a, yp, b, yp, COUL.x, { double: true, ep: 2, lt: 9 }) + halo(Math.min(Math.max(xc, lt / 2 + 4), W - lt / 2 - 4), yp + 16, t, { t: 13, g: 800, c: COUL.x, a: 'middle' });
       }
     });
@@ -76,7 +76,7 @@
     R.forEach((r, i) => { const x = Math.min(Math.max(X(r.v), sans(r.nom).length * 4 + 4), W - sans(r.nom).length * 4 - 4); c += halo(x, 17, svgTxt(r.nom, 14), { t: 14, g: 800, c: COUL.ref, a: 'middle' }); });
     return { c, H, X, A, yLigne: haut };
   }
-  const ariaBarre = o => `${(o.lignes || [{ x: o.x, u: o.u, nom: '' }]).map(l => `${sans(l.nom || 'Mesure')} : ${fmt(l.x)}, barre de ${fmt(net(l.x - 2 * l.u))} à ${fmt(net(l.x + 2 * l.u))}`).join(' ; ')}${o.ref != null ? `. Valeur de référence : ${fmt(o.ref)}` : ''}${o.pct === false ? '' : `. ${MENTION(o.quoi)} dans l'intervalle`}`;
+  const ariaBarre = o => `${(o.lignes || [{ x: o.x, u: o.u, nom: '' }]).map(l => `${sans(l.nom || 'Mesure')} : ${fmt(l.x)}, barre de ${fmt(net(l.x - 2 * l.u))} à ${fmt(net(l.x + 2 * l.u))}`).join(' ; ')}${o.ref != null ? `. Valeur de référence : ${fmt(o.ref)}` : ''}${o.pct === false ? '' : `. La barre a ${CHANCES} de contenir la vraie valeur`}`;
   const figBarre = o => fig(Wt => { const W = Math.min(Wt, 600), d = dessinerBarre(o, W); return svg(W, d.H, d.c, ariaBarre(o)); });
 
   /* ---------- Histogramme ---------- */
@@ -145,21 +145,21 @@
   }
 
   /* ============================================================
-     PLACER LA BARRE : 2 u(x) de chaque côté de la mesure
+     PLACER LA BARRE : 2 u(x) de chaque côté de la mesure
      Glisser les bouts (moitié gauche de la figure : bout gauche ; moitié droite : bout droit), ou boutons ◀ ▶.
      Les bouts se déplacent par pas de u(x) / 2.
      ============================================================ */
   function partieBarre(C, o) {
     o = o || {};
     const pas = C.u / 2, g0 = net(C.x - 2 * C.u), d0 = net(C.x + 2 * C.u);
-    const lignes = [`2 × u(${C.n}) = 2 × ${fmt(C.u)}`, `= ${fmt(net(2 * C.u))} ${C.U}`, '> Bout gauche :', `${fmt(C.x, C.d)} − ${fmt(net(2 * C.u))} = ${fmt(g0, C.d)} ${C.U}`, '> Bout droit :', `${fmt(C.x, C.d)} + ${fmt(net(2 * C.u))} = ${fmt(d0, C.d)} ${C.U}`];
-    return Object.assign({ type: 'perso', barre: true, q: `Place les deux bouts de la barre : <b>2 u(${C.n})</b> de chaque côté de la mesure.`, solution: demo(lignes) + `<p>${C.quoi === 'moyennes' ? `Si on refaisait toute la série, environ ${P95} des moyennes` : `Environ ${P95} des mesures`} se trouveraient dans cet intervalle.</p>`, monter(zone, api) {
+    const lignes = [`2 × u(${C.n}) = 2 × ${fmt(C.u)}`, `= ${fmt(net(2 * C.u))} ${C.U}`, '> Bout gauche :', `${fmt(C.x, C.d)} − ${fmt(net(2 * C.u))} = ${fmt(g0, C.d)} ${C.U}`, '> Bout droit :', `${fmt(C.x, C.d)} + ${fmt(net(2 * C.u))} = ${fmt(d0, C.d)} ${C.U}`];
+    return Object.assign({ type: 'perso', barre: true, q: `Place les deux bouts de la barre : <b>2 u(${C.n})</b> de chaque côté de la mesure.`, solution: demo(lignes) + `<p>La barre a ${CHANCES} de contenir la vraie valeur.</p>`, monter(zone, api) {
       const A = axe([C], C.r != null ? [C.r] : [], 3.1), e = { g: -1, d: 1 }, val = k => net(C.x + e[k] * pas);
       const box = el('div', 'bas-barre', `<div class="bas-barre-f"></div><div class="bas-barre-c">${[['g', 'Bout gauche'], ['d', 'Bout droit']].map(([k, n]) => `<div class="bas-bout" role="group" aria-label="${n}"><span>${n}</span><div><button type="button" class="bas-b" data-k="${k}" data-s="-1" aria-label="${n} : vers la gauche">◀</button><b data-v="${k}" aria-live="polite"></b><button type="button" class="bas-b" data-k="${k}" data-s="1" aria-label="${n} : vers la droite">▶</button></div></div>`).join('')}</div>`);
       zone.appendChild(box);
       const F = box.querySelector('.bas-barre-f'), b = boutonValider(zone);
       let X = null, W = 0, H = 0, fini = false;
-      const base = { x: C.x, u: C.u, nom: C.n, unite: C.U, quoi: C.quoi, min: A.min, max: A.max, pas: A.pas, dec: A.dec };
+      const base = { x: C.x, u: C.u, nom: C.n, unite: C.U, min: A.min, max: A.max, pas: A.pas, dec: A.dec };
       function rendre() {
         W = Math.min(Math.round(F.clientWidth), 600);
         if (!W) return;
@@ -185,7 +185,7 @@
         if (api.fini()) return;
         if (e.g === -4 && e.d === 4) { fin(); api.reussi(); return; }
         api.erreur(e.g === -2 && e.d === 2 ? `Tu as placé une seule fois u(${C.n}) de chaque côté : il en faut <b>2</b>.` : e.g !== -e.d ? 'La barre doit être symétrique : la même longueur de chaque côté de la mesure.'
-          : `2 u(${C.n}) = 2 × ${fmt(C.u)} ${C.U}. Enlève cette valeur à gauche, ajoute-la à droite.`);
+          : `2 u(${C.n}) = 2 × ${fmt(C.u)} ${C.U}. Enlève cette valeur à gauche, ajoute-la à droite.`);
         secouer(box);
       };
       return { montrer: fin };
@@ -268,5 +268,5 @@
     })();
   }
 
-  Object.assign(INC, { P95, tolU, MENTION, figBarre, dessinerBarre, figHisto, figPoints, compter, etaler, partieHisto, partieBarre, compatible, figC, partieConclure, pageExercices, pageCalculatrice, halo, sansBalises: sans });
+  Object.assign(INC, { P95, CHANCES, tolU, figBarre, dessinerBarre, figHisto, figPoints, compter, etaler, partieHisto, partieBarre, compatible, figC, partieConclure, pageExercices, pageCalculatrice, halo, sansBalises: sans });
 })();

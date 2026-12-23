@@ -52,9 +52,9 @@ function etape1(c_) {
     </div>
     ${exemple(`<p>On pèse cinq fois le même objet :</p>${ecrireSerie(ST.L, 2).replace('</p>', ' (en g)</p>')}
       <p>La calculatrice affiche :</p>
-      ${demo([`m̄ = ${fmt(ST.moy, 3)} g`, `s = ${cs(ST.s, 4)} g`, `σ = ${cs(ST.sigma, 4)} g`, '> On garde le plus grand :', `${SIG} = ${cs(ST.s, 4)} g`])}`)}`);
+      ${demo([`m̄ = ${fmt(ST.moy, 3)} g`, `s = ${cs(ST.s, 4)} g`, `σ = ${cs(ST.sigma, 4)} g`, '> On garde le plus grand :', `${SIG} = ${cs(ST.s, 4)} g`])}`)}`);
   c_.aToi(carte, [{ titre: 'Refais l\'exemple sur ta calculatrice', enonce: ecrireSerie(ST.L, 2).replace('</p>', ' (en g)</p>'), parties: [
-    versCours({ type: 'choix', q: 'Trouves-tu les mêmes valeurs ?', colonne: true, melanger: false, options: [o('oui', `Oui : m̄ = ${fmt(ST.moy, 3)} g et ${SIG} = ${cs(ST.s, 3)} g.`), o('non', 'Non, ou je ne sais pas faire.')], bonne: 'oui',
+    versCours({ type: 'choix', q: 'Trouves-tu les mêmes valeurs ?', colonne: true, melanger: false, options: [o('oui', `Oui : m̄ = ${fmt(ST.moy, 3)} g et ${SIG} = ${cs(ST.s, 3)} g.`), o('non', 'Non, ou je ne sais pas faire.')], bonne: 'oui',
       indices: { non: 'Pas de panique : ouvre le mode d\'emploi de ta calculatrice, onglet « Un souci ? ». <br><button type="button" class="btn-small" data-calculatrice="souci" style="margin-top:8px">Trouver ce qui ne va pas</button>' } }),
     versCours({ type: 'choix', q: `Ta calculatrice affiche s = 0,084 et σ = 0,077. Quel est l'écart-type ${SIG} ?`, options: [o('s', '0,084'), o('g', '0,077'), o('m', '0,0805')], bonne: 's',
       indices: { g: 'σ divise par n. Il faut celui qui divise par n − 1, un peu plus grand.', m: 'On ne fait pas la moyenne des deux : on prend s.' }, solution: '<p>On prend s, le plus grand des deux.</p>' }) ] }]);
@@ -70,8 +70,8 @@ function etape2(c_) {
         <p class="ph-formule grand">u(x) = ${fr(SIG, rac('n'))}</p></div>
       <p>Plus on fait de mesures, plus u(x) est petite : avec 4 fois plus de mesures, u(x) est divisée par ${rac('4')}, donc par 2.</p>
     </div>
-    ${exemple(`<p>Les cinq pesées : m̄ = ${fmt(ST.moy, 3)} g, ${SIG} = ${cs(ST.s, 4)} g, n = 5.</p>
-      ${demo([`u(m) = ${fr(SIG, rac('n'))}`, `= ${fr(cs(ST.s, 4), rac('5'))}`, `= ${cs(ST.u, 4)} g`, '> 2 chiffres significatifs, puis même dernière décimale :'])}
+    ${exemple(`<p>Les cinq pesées : m̄ = ${fmt(ST.moy, 3)} g, ${SIG} = ${cs(ST.s, 4)} g, n = 5.</p>
+      ${demo([`u(m) = ${fr(SIG, rac('n'))}`, `= ${fr(cs(ST.s, 4), rac('5'))}`, `= ${cs(ST.u, 4)} g`, '> 2 chiffres significatifs, puis même dernière décimale :'])}
       <p class="inc-res">m = 22,832 g avec l'incertitude-type u(m) = 0,014 g</p>`)}`);
   c_.aToi(carte, [
     { titre: 'Une série à traiter', enonce: `<p>${c.txt(8)}</p>${ecrireSerie(L, c.dec).replace('</p>', ' (en mL)</p>')}`, parties: partiesSerie(st, { unite: 'mL', nom: c.gr, moy: c.moy, dec: c.dec }).map(versCours).concat([

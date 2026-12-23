@@ -14,9 +14,9 @@
   'use strict';
   const INC = window.INC;
   const { el, fmt, cs, lire, fr, demo, o, melanger, laCase, partieGlisser, ecrireU, ecrireX, monteCarlo, COUL } = INC;
-  const N = 100000, uni = (t, U) => (U ? `${t} ${U}` : t);
+  const N = 100000, uni = (t, U) => (U ? `${t} ${U}` : t);
 
-  const donneesCalcul = S => `<p>${S.desc}</p>${S.gr.map(g => `<p>${g.nom} = ${g.xt} ${g.unite} (${g.src})${g.dt ? ` ; précision Δ = ${g.dt} ${g.unite}` : ''} ; <span class="inc-nobr">u(${g.nom}) = ${g.ut} ${g.unite}</span></p>`).join('')}${S.note ? `<p class="er-petit">${S.note}</p>` : ''}`;
+  const donneesCalcul = S => `<p>${S.desc}</p>${S.gr.map(g => `<p>${g.nom} = ${g.xt} ${g.unite} (${g.src})${g.dt ? ` ; précision Δ = ${g.dt} ${g.unite}` : ''} ; <span class="inc-nobr">u(${g.nom}) = ${g.ut} ${g.unite}</span></p>`).join('')}${S.note ? `<p class="er-petit">${S.note}</p>` : ''}`;
 
   // simulation avec les incertitudes de la situation ; sans : id d'une grandeur dont on enlève l'incertitude
   function simuler(S, sans) {
@@ -33,7 +33,7 @@
     let r = null; const res = () => (r = r || simuler(S));
     const html = `<div class="sti-outil"><p class="sti-outil-t">Outil numérique <span>${S.formule}</span></p>
       <table class="sti-outil-tab"><thead><tr><th>Grandeur</th><th>Valeur</th><th>Incertitude-type</th></tr></thead><tbody>${S.gr.map(g => `<tr><th scope="row">${g.nom}</th><td>${laCase(g.id + '.x', 'valeur de ' + g.nom.replace(/<[^>]+>/g, ''))}</td><td>${laCase(g.id + '.u', 'incertitude-type de ' + g.nom.replace(/<[^>]+>/g, ''))}</td></tr>`).join('')}</tbody></table></div>`;
-    const chips = [].concat(...S.gr.map(g => [{ id: g.id + '.x', h: `${g.xt} ${g.unite}` }, { id: g.id + '.u', h: `${g.ut} ${g.unite}` }].concat(g.dt ? [{ id: g.id + '.d', h: `${g.dt} ${g.unite}` }] : [])));
+    const chips = [].concat(...S.gr.map(g => [{ id: g.id + '.x', h: `${g.xt} ${g.unite}` }, { id: g.id + '.u', h: `${g.ut} ${g.unite}` }].concat(g.dt ? [{ id: g.id + '.d', h: `${g.dt} ${g.unite}` }] : [])));
     const bonnes = {}; S.gr.forEach(g => { bonnes[g.id + '.x'] = g.id + '.x'; bonnes[g.id + '.u'] = g.id + '.u'; });
     const p1 = partieGlisser({ q: opt.q || 'Glisse les valeurs dans l\'outil, puis lance la simulation.', html, chips, bonnes, bouton: 'Lancer la simulation',
       solution: `<p>Sur chaque ligne : la valeur, puis l'incertitude-type u.${S.gr.some(g => g.d) ? ' La précision Δ ne va pas dans l\'outil.' : ''}</p>`,
@@ -62,7 +62,7 @@
   function partiePoids(S, opt) {
     const F = S.gr.find(g => g.id === S.faible);
     return Object.assign({ type: 'perso', poids: true, q: `Enlève une incertitude à la fois : laquelle fait le plus baisser u(${S.G}) ?`,
-      get solution() { return demo(S.gr.map(g => `${fr(`u(${g.nom})`, g.nom)} = ${fr(g.ut, g.xt)} = ${cs(g.u / g.x * 100, 2)} %`)) + `<p>La grandeur qui pèse le plus a la plus grande incertitude relative : ${F.nom}.</p>`; },
+      get solution() { return demo(S.gr.map(g => `${fr(`u(${g.nom})`, g.nom)} = ${fr(g.ut, g.xt)} = ${cs(g.u / g.x * 100, 2)} %`)) + `<p>La grandeur qui pèse le plus a la plus grande incertitude relative : ${F.nom}.</p>`; },
       monter(zone, api) {
         const r0 = simuler(S).u, box = el('div', 'sti-poids'), lignes = [{ t: 'Toutes les incertitudes', u: r0, vu: true }].concat(S.gr.map(g => ({ g, t: `Sans l'incertitude de ${g.nom}`, u: simuler(S, g.id).u })));
         box.innerHTML = lignes.map((l, i) => `<div class="sti-poids-l">${l.g ? `<button type="button" class="btn-secondary" data-i="${i}">${l.t}</button>` : `<p><b>${l.t}</b></p>`}<div data-b="${i}"></div></div>`).join('');
@@ -93,9 +93,9 @@
       function maj(fin) {
         dessin();
         M.reg.forEach(x => { const a = box.querySelector(`[data-v="${x.id}"]`), i = box.querySelector(`[data-r="${x.id}"]`); if (a) a.innerHTML = x.aff(r[x.id]); if (i) i.value = r[x.id]; box.querySelectorAll(`[data-k="${x.id}"]`).forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.val === r[x.id]))); });
-        box.querySelector('[data-src]').innerHTML = M.gr.map((g, i) => { const v = g.v(r), u = g.u(r), t = g.aff(v, u); return `<div><p><b>${g.nom} = ${t[0]}</b> ; <span class="inc-nobr">u(${g.nom}) = ${t[1]}</span></p><div class="inc-mc-barre"><i style="width:${(u / v / max * 100).toFixed(1)}%;background:${COUL.sources[i]}"></i><span>${cs(u / v * 100, 2)} %</span></div></div>`; }).join('');
+        box.querySelector('[data-src]').innerHTML = M.gr.map((g, i) => { const v = g.v(r), u = g.u(r), t = g.aff(v, u); return `<div><p><b>${g.nom} = ${t[0]}</b> ; <span class="inc-nobr">u(${g.nom}) = ${t[1]}</span></p><div class="inc-mc-barre"><i style="width:${(u / v / max * 100).toFixed(1)}%;background:${COUL.sources[i]}"></i><span>${cs(u / v * 100, 2)} %</span></div></div>`; }).join('');
         const s = calculer(), ok = s < M.but;
-        box.querySelector('[data-but]').innerHTML = `Simulation : u(${M.G}) = <b>${cs(s, 2)} ${M.unite}</b>. Objectif : moins de ${cs(M.but, 2)} ${M.unite}.`;
+        box.querySelector('[data-but]').innerHTML = `Simulation : u(${M.G}) = <b>${cs(s, 2)} ${M.unite}</b>. Objectif : moins de ${cs(M.but, 2)} ${M.unite}.`;
         if (!fin || api.fini()) return;
         if (ok) { bloquer(); api.reussi(); } else api.message(M.aide(r));
       }
@@ -123,7 +123,7 @@
   function pageOutil(zone) {
     const L = INC.CALCULS.map(S => ({ titre: S.titre, html: donneesCalcul(S), parties: () => partiesOutil(S).concat([partiePoids(S), partieAmeliorer(S)]) }))
       .concat(INC.MONTAGES.filter(M => M.id === 'son' || M.id === 'pendule').map(M => ({ titre: 'Modifier le montage : ' + M.titre.charAt(0).toLowerCase() + M.titre.slice(1), html: `<p>${M.formule}</p>`, parties: () => [
-        { type: 'choix', q: `${M.gr.map(g => { const r = Object.fromEntries(M.reg.map(x => [x.id, x.val])), t = g.aff(g.v(r), g.u(r)); return `${g.nom} = ${t[0]} et u(${g.nom}) = ${t[1]}`; }).join('.<br>')}.<br>Quelle grandeur est la moins précise ?`, melanger: false, options: M.gr.map(g => o(g.id, g.nom)), bonne: M.faible, indice: 'Calcule u(x) ÷ x pour chaque grandeur, puis compare.', solution: demo(M.gr.map(g => { const r = Object.fromEntries(M.reg.map(x => [x.id, x.val])); return `${fr(`u(${g.nom})`, g.nom)} = ${cs(g.u(r) / g.v(r) * 100, 2)} %`; })) },
+        { type: 'choix', q: `${M.gr.map(g => { const r = Object.fromEntries(M.reg.map(x => [x.id, x.val])), t = g.aff(g.v(r), g.u(r)); return `${g.nom} = ${t[0]} et u(${g.nom}) = ${t[1]}`; }).join('.<br>')}.<br>Quelle grandeur est la moins précise ?`, melanger: false, options: M.gr.map(g => o(g.id, g.nom)), bonne: M.faible, indice: 'Calcule u(x) ÷ x pour chaque grandeur, puis compare.', solution: demo(M.gr.map(g => { const r = Object.fromEntries(M.reg.map(x => [x.id, x.val])); return `${fr(`u(${g.nom})`, g.nom)} = ${cs(g.u(r) / g.v(r) * 100, 2)} %`; })) },
         partieMontage(M)] })));
     const faits = new Set(); let k = 0;
     zone.innerHTML = `<div class="er-card"><div class="sti-tete"><div><span class="er-badge">MODULE 4 · SIMULATEUR</span><h2 class="er-titre">Incertitude composée</h2></div><span data-plein></span></div>
