@@ -36,7 +36,7 @@
    Exemple : pile Zn / Cu, schéma OX.figPile.
    ============================================================ */
 const { hasard, melanger, exemple } = COURS;
-const { o, CP, nE, reaction, figPile, infoCharges, animPile, versCours } = OX;
+const { o, CP, nE, reaction, figPile, infoCharges, animPile, versCours, de } = OX;
 const E = 'e<sup>−</sup>';
 // piles des « À toi » : [métal oxydé à l'anode, métal de la cathode]
 const PILES = [['Fe', 'Cu'], ['Zn', 'Ag'], ['Cu', 'Ag'], ['Pb', 'Ag'], ['Ni', 'Cu'], ['Zn', 'Pb'], ['Al', 'Cu'], ['Fe', 'Ag'], ['Zn', 'Ni']];
@@ -62,14 +62,14 @@ function etape1(c) {
   const [kA2, kC2] = hasard(PILES.filter(p => p[0] !== kA || p[1] !== kC)), A2 = CP[kA2], C2 = CP[kC2];
   const R2 = reaction(kC2, kA2);
   c.aToi(carte, [
-    { titre: 'Anode ou cathode ?', enonce: `<p>Pile ${A.nom} – ${C.nom}. On observe que l'électrode de ${A.nom} est consommée et qu'un dépôt de ${C.nom} se forme sur l'électrode de ${C.nom}.</p>`,
+    { titre: 'Anode ou cathode ?', enonce: `<p>Pile ${A.nom} – ${C.nom}. On observe que l'électrode ${de(A.nom)} est consommée et qu'un dépôt ${de(C.nom)} se forme sur l'électrode ${de(C.nom)}.</p>`,
       parties: [versCours({ type: 'grille', q: 'Indique ce qui se passe à chaque électrode.',
         options: [o('anode', 'anode (oxydation)'), o('cathode', 'cathode (réduction)')],
         lignes: [
-          { id: 'a', label: `Électrode de ${A.nom} (${A.red})`, bonne: 'anode', indice: `${A.red} est consommé : ${demiA(A)}, il cède des électrons. C'est une oxydation (voyelle – voyelle : anode).`, apres: `<p class="crs-calc">${demiA(A)}</p>` },
-          { id: 'c', label: `Électrode de ${C.nom} (${C.red})`, bonne: 'cathode', indice: `${C.red} se forme : ${demiC(C)}, les ions captent des électrons. C'est une réduction (consonne – consonne : cathode).`, apres: `<p class="crs-calc">${demiC(C)}</p>` }],
+          { id: 'a', label: `Électrode ${de(A.nom)} (${A.red})`, bonne: 'anode', indice: `${A.red} est consommé : ${demiA(A)}, il cède des électrons. C'est une oxydation (voyelle – voyelle : anode).`, apres: `<p class="crs-calc">${demiA(A)}</p>` },
+          { id: 'c', label: `Électrode ${de(C.nom)} (${C.red})`, bonne: 'cathode', indice: `${C.red} se forme : ${demiC(C)}, les ions captent des électrons. C'est une réduction (consonne – consonne : cathode).`, apres: `<p class="crs-calc">${demiC(C)}</p>` }],
         solution: `<p>${A.nom} : oxydation, donc anode ; ${C.nom} : réduction, donc cathode.</p>` })] },
-    { titre: 'L\'équation de la pile', enonce: `<p>Pile ${A2.nom} – ${C2.nom} : l'électrode de ${A2.nom} est l'anode.</p><p class="crs-calc">${demiA(A2)}<br>${demiC(C2)}</p>`,
+    { titre: 'L\'équation de la pile', enonce: `<p>Pile ${A2.nom} – ${C2.nom} : l'électrode ${de(A2.nom)} est l'anode.</p><p class="crs-calc">${demiA(A2)}<br>${demiC(C2)}</p>`,
       parties: [{ type: 'choix', colonne: true, q: 'Quelle est l\'équation de fonctionnement de la pile ?',
         options: [o('ok', R2.equation), o('inv', reaction(kA2, kC2).equation), o('e', `${C2.ox} + ${A2.red} + ${nE(Math.max(A2.n, C2.n))} → ${C2.red} + ${A2.ox}`)].filter((x, i, t) => t.findIndex(y => y.label === x.label) === i),
         bonne: 'ok',
@@ -96,8 +96,8 @@ function etape2(c) {
     { titre: 'Dans les fils', parties: [{ type: 'choix', q: 'Que circule-t-il dans les fils du circuit extérieur ?', options: [o('e', 'des électrons'), o('ions', 'des ions'), o('p', 'des protons')], bonne: 'e',
       indices: { ions: 'Les ions circulent dans les solutions et dans le pont salin, pas dans les fils métalliques.', p: 'Les protons restent dans les noyaux : dans un métal, ce sont des électrons qui se déplacent.' },
       solution: '<p>Des <b>électrons</b>, de l\'anode (−) vers la cathode (+).</p>' }] },
-    { titre: 'Dans le pont salin', enonce: `<p>Pile ${A.nom} – ${C.nom} : l'électrode de ${A.nom} est l'anode (−), celle de ${C.nom} la cathode (+).</p>`,
-      parties: [{ type: 'choix', q: `Vers quelle électrode se déplacent les ${quoi} du pont salin ?`, options: [o('A', `vers l'électrode de ${A.nom}`), o('C', `vers l'électrode de ${C.nom}`)], bonne: quoi === 'anions' ? 'A' : 'C', melanger: false,
+    { titre: 'Dans le pont salin', enonce: `<p>Pile ${A.nom} – ${C.nom} : l'électrode ${de(A.nom)} est l'anode (−), celle ${de(C.nom)} la cathode (+).</p>`,
+      parties: [{ type: 'choix', q: `Vers quelle électrode se déplacent les ${quoi} du pont salin ?`, options: [o('A', `vers l'électrode ${de(A.nom)}`), o('C', `vers l'électrode ${de(C.nom)}`)], bonne: quoi === 'anions' ? 'A' : 'C', melanger: false,
         indices: quoi === 'anions' ? { C: `Le sens des ions est à l'inverse de l'intuition : les anions vont dans le même sens que les électrons, vers l'anode (${A.nom}).` }
                                    : { A: `Le sens des ions est à l'inverse de l'intuition : les cations vont dans le même sens que le courant, vers la cathode (${C.nom}).` },
         solution: `<p>Les ${quoi} vont ${quoi === 'anions' ? `dans le même sens que les électrons, vers l'anode (${A.nom})` : `dans le même sens que I, vers la cathode (${C.nom})`}.</p>` }] },
@@ -144,23 +144,23 @@ function etape3(c) {
   // méthode 1 : la borne COM (valeur positive) est sur l'anode
   const g = comG ? A : C, d = comG ? C : A;
   c.aToi(carte, [
-    { titre: 'Avec le multimètre', enonce: `<p>Pile ${g.nom} (à gauche) – ${d.nom} (à droite). Le voltmètre affiche une valeur positive ; sa borne COM est reliée à l'électrode de ${A.nom}.</p>`,
+    { titre: 'Avec le multimètre', enonce: `<p>Pile ${g.nom} (à gauche) – ${d.nom} (à droite). Le voltmètre affiche une valeur positive ; sa borne COM est reliée à l'électrode ${de(A.nom)}.</p>`,
       parties: [
         versCours({ type: 'grille', q: 'Quelle est la polarité de chaque électrode ?', options: [o('plus', '+'), o('moins', '−')],
-          lignes: [{ id: 'g', label: `Électrode de ${g.nom}`, bonne: comG ? 'moins' : 'plus' }, { id: 'd', label: `Électrode de ${d.nom}`, bonne: comG ? 'plus' : 'moins' }],
+          lignes: [{ id: 'g', label: `Électrode ${de(g.nom)}`, bonne: comG ? 'moins' : 'plus' }, { id: 'd', label: `Électrode ${de(d.nom)}`, bonne: comG ? 'plus' : 'moins' }],
           diag: () => 'La borne COM est branchée sur le − quand la valeur affichée est positive.',
-          solution: `<p>COM sur ${A.nom} : l'électrode de ${A.nom} est le −, celle de ${C.nom} le +.</p>` }),
-        { type: 'choix', q: 'Dans les fils, les électrons vont :', melanger: false, options: [o('AC', `de ${A.nom} vers ${C.nom}`), o('CA', `de ${C.nom} vers ${A.nom}`)], bonne: 'AC',
+          solution: `<p>COM sur ${A.nom} : l'électrode ${de(A.nom)} est le −, celle ${de(C.nom)} le +.</p>` }),
+        { type: 'choix', q: 'Dans les fils, les électrons vont :', melanger: false, options: [o('AC', `${de(A.nom)} vers ${C.nom}`), o('CA', `${de(C.nom)} vers ${A.nom}`)], bonne: 'AC',
           indices: { CA: 'C\'est le sens du courant I. Les électrons vont dans l\'autre sens : du − vers le +.' },
-          solution: `<p>Les électrons vont du − vers le + : de ${A.nom} vers ${C.nom}. Le courant va de ${C.nom} vers ${A.nom}.</p>` },
+          solution: `<p>Les électrons vont du − vers le + : ${de(A.nom)} vers ${C.nom}. Le courant va ${de(C.nom)} vers ${A.nom}.</p>` },
       ] },
     { titre: 'Électrons produits ou consommés ?', parties: [versCours({ type: 'grille', q: 'Pour chaque demi-équation, les électrons sont-ils produits ou consommés à l\'électrode ?',
       options: [o('prod', 'produits : ils partent'), o('cons', 'consommés : ils arrivent')], lignes: lignesLire,
       solution: '<p>Électrons à droite du = (produits) : ils partent de l\'électrode, c\'est la borne −. Électrons à gauche du = (réactifs) : ils arrivent sur l\'électrode, c\'est la borne +.</p>' })] },
-    { titre: 'Avec la chimie', enonce: `<p>Pile ${A2.nom} – ${C2.nom}. On observe qu'un dépôt de ${C2.nom} se forme et que l'électrode de ${A2.nom} est consommée.</p>`,
-      parties: [{ type: 'choix', q: 'Quelle électrode est la borne − ?', melanger: false, options: [o('A', `l'électrode de ${A2.nom}`), o('C', `l'électrode de ${C2.nom}`)], bonne: 'A',
-        indices: { C: `À l'électrode de ${C2.nom}, les ions ${C2.ox} captent des électrons (${demiC(C2)}) : les électrons y arrivent, c'est le +.` },
-        solution: `<p>${demiA(A2)} : les électrons partent de l'électrode de ${A2.nom}, c'est le −. Le courant va de ${C2.nom} vers ${A2.nom} dans les fils.</p>` }] },
+    { titre: 'Avec la chimie', enonce: `<p>Pile ${A2.nom} – ${C2.nom}. On observe qu'un dépôt ${de(C2.nom)} se forme et que l'électrode ${de(A2.nom)} est consommée.</p>`,
+      parties: [{ type: 'choix', q: 'Quelle électrode est la borne − ?', melanger: false, options: [o('A', `l'électrode ${de(A2.nom)}`), o('C', `l'électrode ${de(C2.nom)}`)], bonne: 'A',
+        indices: { C: `À l'électrode ${de(C2.nom)}, les ions ${C2.ox} captent des électrons (${demiC(C2)}) : les électrons y arrivent, c'est le +.` },
+        solution: `<p>${demiA(A2)} : les électrons partent de l'électrode ${de(A2.nom)}, c'est le −. Le courant va ${de(C2.nom)} vers ${A2.nom} dans les fils.</p>` }] },
   ]);
   return carte;
 }

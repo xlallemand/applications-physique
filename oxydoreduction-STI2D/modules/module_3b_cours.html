@@ -34,7 +34,7 @@
    2. Charge électrique : Q = n(e⁻) × F, n(e⁻) = Q / F · À retenir
    ============================================================ */
 const { hasard, melanger, exemple } = COURS;
-const { fmt } = OX;   // nombres : espace insécable entre les milliers
+const { fmt, de } = OX;   // nombres : espace insécable entre les milliers
 const { CP, methode, diagRel, egal, fr, cs, sci, nE, UNITE, FARADAY } = OX;
 const E = 'e<sup>−</sup>';
 const ecr = v => (v < 0.01 || v >= 1e5 ? sci(v, 3) : cs(v, 3));
@@ -98,7 +98,7 @@ function etape2(c) {
         diag: v => (egal(v, Q * FARADAY) ? 'n = Q / F : on divise la charge par F.' : egal(v, FARADAY / Q) ? 'Tu as inversé la division : n = Q / F, la charge en haut.' : `n = ${fmt(Q)} / 96 500.`),
         solution: `<p class="crs-calc">n(${E}) = ${fr('Q', 'F')} = ${fr(`${fmt(Q)} C`, `96 500 ${UNITE.F}`)} = <span class="c">${cs(Q / FARADAY, 3)} mol</span></p>` }] },
     { titre: 'De la masse à la charge',
-      enonce: `<p>Dans une pile, ${fmt(mX)} g de ${X.nom} sont oxydés : ${X.red} = ${X.ox} + ${nE(X.n)}. M(${X.red}) = ${fmt(X.M)} ${UNITE.M}.</p>`,
+      enonce: `<p>Dans une pile, ${fmt(mX)} g ${de(X.nom)} sont oxydés : ${X.red} = ${X.ox} + ${nE(X.n)}. M(${X.red}) = ${fmt(X.M)} ${UNITE.M}.</p>`,
       parties: M.parties.concat([]) },
   ]);
   return carte;

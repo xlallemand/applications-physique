@@ -75,6 +75,9 @@
   // écart relatif (pas d'écart absolu : les grandeurs du chapitre valent souvent 10⁻¹³ J ou 10⁻²⁷ kg)
   const proche = (a, b, rel) => Math.abs(a - b) <= (rel == null ? .01 : rel) * Math.abs(b) + (b === 0 ? 1e-12 : Math.abs(b) * 1e-12);
 
+  // « de cuivre », « d'argent »
+  const de = nom => (/^[aeéèêiouyh]/i.test(nom) ? 'd\'' : 'de ') + nom;
+
   // fabriques de parties de question (cours, séries, exercices)
   const o = (id, label) => ({ id, label });
   const fq = {
@@ -754,7 +757,7 @@
         s += `<circle cx="${x}" cy="${y}" r="11" fill="#e2f1ea" stroke="${ACC}" stroke-width="2"/>` + t(x, y + 5, String(k + 1), { s: 13, w: 800, c: ACCI });
       });
     }
-    const aria = o.aria || `Schéma de la pile ${texte(A.red)} / ${texte(C.red)} : l'électrode de ${A.nom} est l'anode (borne −), celle de ${C.nom} la cathode (borne +) ; les électrons vont de ${A.nom} vers ${C.nom} dans les fils, le courant en sens inverse ; dans le pont salin, les anions vont vers l'anode et les cations vers la cathode.`;
+    const aria = o.aria || `Schéma de la pile ${texte(A.red)} / ${texte(C.red)} : l'électrode ${de(A.nom)} est l'anode (borne −), celle ${de(C.nom)} la cathode (borne +) ; les électrons vont ${de(A.nom)} vers ${C.nom} dans les fils, le courant en sens inverse ; dans le pont salin, les anions vont vers l'anode et les cations vers la cathode.`;
     return `<svg viewBox="0 0 ${g.W} ${H}" class="ox-svg" role="img" aria-label="${aria.replace(/"/g, '&quot;')}">${s}</svg>`;
   }
 
@@ -900,11 +903,11 @@
       s += particule('at', A.red, A.ox, true);
       for (let i = 0; i < k; i++) s += particule('io io' + i, C.red, C.ox, false);
       for (let i = 0; i < L; i++) s += `<g class="el el${i}" opacity="0"><circle r="7" fill="${ACC}"/><text x="0" y="4.5" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">−</text></g>`;
-      zone.querySelector('.ox-anim-svg').innerHTML = `<svg viewBox="0 0 400 244" role="img" aria-label="Pile ${A.nom} – ${C.nom} : à l'électrode de ${A.nom}, un atome ${texte(A.red)} devient un ion ${texte(A.ox)} et laisse ${L} électrons, qui partent par le fil vers l'électrode de ${C.nom}, où des ions ${texte(C.ox)} les captent et se déposent.">${s}</svg>`;
+      zone.querySelector('.ox-anim-svg').innerHTML = `<svg viewBox="0 0 400 244" role="img" aria-label="Pile ${A.nom} – ${C.nom} : à l'électrode ${de(A.nom)}, un atome ${texte(A.red)} devient un ion ${texte(A.ox)} et laisse ${L} électrons, qui partent par le fil vers l'électrode ${de(C.nom)}, où des ions ${texte(C.ox)} les captent et se déposent.">${s}</svg>`;
       zone.querySelector('.ox-anim-eqs').innerHTML = `
-        <div><p class="ox-anim-nom">Électrode de ${A.nom}</p><p class="ox-anim-demi">${A.red} = ${A.ox} + <span class="ox-anim-e eA">${nE(A.n)}</span></p>
+        <div><p class="ox-anim-nom">Électrode ${de(A.nom)}</p><p class="ox-anim-demi">${A.red} = ${A.ox} + <span class="ox-anim-e eA">${nE(A.n)}</span></p>
           <p class="ox-anim-tag tA">électrons <b>produits</b> : ils <b>partent</b> de l'électrode</p></div>
-        <div><p class="ox-anim-nom">Électrode de ${C.nom}</p><p class="ox-anim-demi">${C.ox} + <span class="ox-anim-e eC">${nE(C.n)}</span> = ${C.red}</p>
+        <div><p class="ox-anim-nom">Électrode ${de(C.nom)}</p><p class="ox-anim-demi">${C.ox} + <span class="ox-anim-e eC">${nE(C.n)}</span> = ${C.red}</p>
           <p class="ox-anim-tag tC">électrons <b>consommés</b> : ils <b>arrivent</b> sur l'électrode</p></div>`;
       const q = c => zone.querySelector(c);
       // trajets : atome de la surface vers la solution ; ions de la solution vers l'électrode ;
@@ -968,9 +971,9 @@
         const demiA = `${A.red} = ${A.ox} + ${nE(A.n)}`, demiC = `${C.ox} + ${nE(C.n)} = ${C.red}`;
         leg.innerHTML = {
           avant: `Lance l'animation et regarde où sont écrits les électrons dans chaque demi-équation, puis où ils vont.`,
-          ox: `<b>Électrode de ${A.nom} :</b> ${demiA}. Les électrons sont écrits à droite du =, avec les produits : ils sont <b>produits</b>. L'atome ${A.red} devient un ion ${A.ox}, qui passe en solution, et laisse ${nE(L)} dans l'électrode.`,
-          fil: `Les électrons produits ne restent pas dans l'électrode de ${A.nom} : ils en <b>partent</b> par le fil et vont vers l'électrode de ${C.nom}.`,
-          red: `<b>Électrode de ${C.nom} :</b> ${demiC}. Les électrons sont écrits à gauche du =, avec les réactifs : ils sont <b>consommés</b>, ils doivent donc <b>arriver</b> sur l'électrode. ${k === 1 ? `Un ion ${C.ox} capte ${nE(C.n)} et devient ${C.red}, qui se dépose.` : `${k} ions ${C.ox} captent chacun ${C.n === 1 ? 'un électron' : nE(C.n)} et deviennent ${C.red}, qui se dépose.`}`,
+          ox: `<b>Électrode ${de(A.nom)} :</b> ${demiA}. Les électrons sont écrits à droite du =, avec les produits : ils sont <b>produits</b>. L'atome ${A.red} devient un ion ${A.ox}, qui passe en solution, et laisse ${nE(L)} dans l'électrode.`,
+          fil: `Les électrons produits ne restent pas dans l'électrode ${de(A.nom)} : ils en <b>partent</b> par le fil et vont vers l'électrode ${de(C.nom)}.`,
+          red: `<b>Électrode ${de(C.nom)} :</b> ${demiC}. Les électrons sont écrits à gauche du =, avec les réactifs : ils sont <b>consommés</b>, ils doivent donc <b>arriver</b> sur l'électrode. ${k === 1 ? `Un ion ${C.ox} capte ${nE(C.n)} et devient ${C.red}, qui se dépose.` : `${k} ions ${C.ox} captent chacun ${C.n === 1 ? 'un électron' : nE(C.n)} et deviennent ${C.red}, qui se dépose.`}`,
           bilan: `<b>Bilan :</b> les électrons partent de l'électrode où ils sont produits (${A.nom}) : c'est la <b>borne −</b> (anode, oxydation). Ils arrivent sur l'électrode où ils sont consommés (${C.nom}) : c'est la <b>borne +</b> (cathode, réduction).`,
         }[ph];
       }
@@ -1045,8 +1048,8 @@
     const donneesD = [];
     if (typeD === 'm') {
       donneesD.push([`m(${A.f})`, '#m'], [`M(${A.f})`, '#M']);
-      etiq('m', `${fmt(d.m)} g`, `La masse de ${nom(A)} se place en haut de la colonne de ${A.f}.`);
-      etiq('M', `${fmt(d.M)} ${UNITE.M}`, `${fmt(d.M)} ${UNITE.M} est la masse molaire de ${nom(A)} : colonne de ${A.f}, avec sa masse.`);
+      etiq('m', `${fmt(d.m)} g`, `La masse ${de(nom(A))} se place en haut de la colonne de ${A.f}.`);
+      etiq('M', `${fmt(d.M)} ${UNITE.M}`, `${fmt(d.M)} ${UNITE.M} est la masse molaire ${de(nom(A))} : colonne de ${A.f}, avec sa masse.`);
     } else if (typeD === 'c') {
       donneesD.push([`c(${A.f})`, '#c'], ['V', '#V']);
       etiq('c', `${fmt(d.c)} ${UNITE.c}`, `La concentration est celle de la solution de ${A.f} : colonne de ${A.f}.`);
@@ -1064,7 +1067,7 @@
     if (c.quoi === 'm') {
       sch.cible.grandeur = ['m = n × M', '?'];
       sch.cible.donnees = [[`M(${B.f})`, '#MB']];
-      etiq('MB', `${fmt(c.M)} ${UNITE.M}`, `${fmt(c.M)} ${UNITE.M} est la masse molaire de ${nom(B)} : elle sert à la fin, dans la colonne de ${B.f}.`);
+      etiq('MB', `${fmt(c.M)} ${UNITE.M}`, `${fmt(c.M)} ${UNITE.M} est la masse molaire ${de(nom(B))} : elle sert à la fin, dans la colonne de ${B.f}.`);
     } else if (c.quoi === 'c') {
       sch.cible.grandeur = [c.V === d.V ? 'c = n / V (même V)' : 'c = n / V', '?'];
       if (c.V !== d.V) {
@@ -1111,8 +1114,8 @@
     }
     if (c.quoi !== 'n' && !sans.includes('res')) {
       if (c.quoi === 'm') {
-        parties.push(num(res, `m(${B.f}) =`, 'g', qs.res || `Calcule la masse de ${nom(B)} ${verbe(c.k)}.`,
-          v => (d.M && d.M !== c.M && egal(v, nB * d.M) ? `Tu as pris la masse molaire de ${nom(A)} : prends celle de ${nom(B)}, M(${B.f}) = ${fmt(c.M)} ${UNITE.M}.` : diagMasse(v, nB, c.M)),
+        parties.push(num(res, `m(${B.f}) =`, 'g', qs.res || `Calcule la masse ${de(nom(B))} ${verbe(c.k)}.`,
+          v => (d.M && d.M !== c.M && egal(v, nB * d.M) ? `Tu as pris la masse molaire ${de(nom(A))} : prends celle ${de(nom(B))}, M(${B.f}) = ${fmt(c.M)} ${UNITE.M}.` : diagMasse(v, nB, c.M)),
           `<p class="ph-calc">m(${B.f}) = n(${B.f}) × M(${B.f}) = ${ecr(nB)} mol × ${fmt(c.M)} ${UNITE.M} = <span class="c">${ecr(res)} g</span></p>`));
       } else if (c.quoi === 'c') {
         parties.push(num(res, `c(${B.f}) =`, UNITE.c, qs.res || `Calcule la concentration de ${B.f} (V en litres).`,
@@ -1153,7 +1156,7 @@
   const marquer = info => window.SOM.marquer(info);
 
   window.OX = Object.assign(window.OX || {}, {
-    MOINS, fmt, cs, sci, lire, proche, fr, o, fq, el, secouer, melanger, hasard, entre, champ, boutonValider, PARTIES, versCours,
+    MOINS, fmt, cs, sci, lire, proche, fr, o, fq, de, el, secouer, melanger, hasard, entre, champ, boutonValider, PARTIES, versCours,
     question, serie, confettis, figure,
     ESP, ELEC, nE, kE, sPl, texte, charge, R, gcd, lcm, egal, CP, demi, reduc, oxyd, couple, equation, REACTIONS, reaction,
     diagNm, diagNcV, diagRel, diagMasse, diagC, svgTxt, figPile, infoCharges, infoPile, animPile, chaine, CHAINES, FARADAY, UNITE, methode,

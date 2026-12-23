@@ -38,7 +38,7 @@
    Schéma de la méthode : assets/schema-methode.js (SCHM).
    ============================================================ */
 const { hasard, melanger, exemple } = COURS;
-const { fmt } = OX;   // nombres : espace insécable entre les milliers
+const { fmt, de } = OX;   // nombres : espace insécable entre les milliers
 const { CP, reaction, methode, diagNm, diagNcV, diagRel, diagC, egal, fr, cs, sci, UNITE } = OX;
 const ecr = v => (v < 0.01 ? sci(v, 3) : cs(v, 3));
 // métaux des « À toi » : symbole, nom, M (g/mol)
@@ -69,7 +69,7 @@ function etape1(c) {
   const ion = hasard([CP.Cu, CP.Fe, CP.Zn, CP.Ag, CP.Fe3]), cc = hasard([0.10, 0.20, 0.25, 0.50]), VmL = hasard([20, 40, 50, 100, 200]);
   c.aToi(carte, [
     { titre: 'Avec une masse',
-      enonce: `<p>On dispose de ${fmt(m1)} g de ${X.nom} ${X.red}. M(${X.red}) = ${fmt(X.M)} ${UNITE.M}.</p>`,
+      enonce: `<p>On dispose de ${fmt(m1)} g ${de(X.nom)} ${X.red}. M(${X.red}) = ${fmt(X.M)} ${UNITE.M}.</p>`,
       parties: [{ type: 'nombre', q: `Quelle est la quantité de matière de ${X.red} ?`, label: `n(${X.red}) =`, unite: 'mol', valeur: m1 / X.M, rel: .01, signe: false, affiche: cs(m1 / X.M, 3),
         diag: v => diagNm(v, m1, X.M),
         solution: `<p class="crs-calc">n = ${fr('m', 'M')} = ${fr(`${fmt(m1)} g`, `${fmt(X.M)} ${UNITE.M}`)} = <span class="c">${ecr(m1 / X.M)} mol</span></p>` }] },
@@ -142,7 +142,7 @@ function etape3(c) {
   const nc = hasard([0.0100, 0.0200, 0.0250]), Vc = hasard([50, 100, 250]);
   c.aToi(carte, [
     { titre: 'Toute la méthode',
-      enonce: `<p class="crs-calc">${R.equation}</p><p>On plonge ${fmt(mA)} g de ${Es[1].nom} dans une solution d'ions ${Es[0].f} en excès. M(${Es[1].f}) = ${fmt(Es[1].M)} ${UNITE.M} ; M(${Es[2].f}) = ${fmt(Es[2].M)} ${UNITE.M}. Quelle masse de ${Es[2].nom} se forme-t-il ?</p>`,
+      enonce: `<p class="crs-calc">${R.equation}</p><p>On plonge ${fmt(mA)} g ${de(Es[1].nom)} dans une solution d'ions ${Es[0].f} en excès. M(${Es[1].f}) = ${fmt(Es[1].M)} ${UNITE.M} ; M(${Es[2].f}) = ${fmt(Es[2].M)} ${UNITE.M}. Quelle masse ${de(Es[2].nom)} se forme-t-il ?</p>`,
       parties: M.parties },
     { titre: 'Une concentration',
       enonce: `<p>Il s'est formé ${cs(nc, 3)} mol d'ions ${Es[3].f} dans V = ${Vc} mL de solution.</p>`,
