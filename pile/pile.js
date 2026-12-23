@@ -200,8 +200,8 @@
     <div id="${P}q-screen">
 
       <!-- CONSIGNES -->
-      <div class="cle pile-consignes">
-        <div class="pile-consignes-t">Consignes</div>
+      <details class="cle pile-consignes" id="${P}consignes" open>
+        <summary class="pile-consignes-t">Consignes</summary>
         <ul>
           <li><span class="pile-num">1</span>
             <span><strong>Schéma de la pile :</strong> place les entités chimiques (métaux, ions, polarités, sens des électrons et du courant, ions du pont salin…) aux bons emplacements sur le schéma.</span></li>
@@ -213,7 +213,7 @@
             <span><strong>Vérification :</strong> tu peux vérifier, corriger tes réponses et vérifier encore autant de fois que tu veux. ${enPartie ? 'Tout juste à la première vérification : 2 points ; sinon : 1 point ; correction affichée : 0 point.' : 'Si tout est juste dès la première vérification, tu gagnes 2 points. Sinon, tu gagnes 1 point. Si tu affiches la réponse, tu ne gagnes pas de point.'}</span></li>
         </ul>
         <p class="pile-astuce">Glisse chaque étiquette à sa place, ou touche-la puis touche sa place. Touche une case remplie pour la vider.</p>
-      </div>
+      </details>
 
       <!-- DATA -->
       <div class="pile-donnees">
@@ -419,6 +419,7 @@
       dropzoneRegistry.clear();
 
       progression();
+      $('consignes').open = qIdx === 0;          // consignes ouvertes à la première question, repliées ensuite
       $('hints-wrap').innerHTML = '';
       $('hints-schema').innerHTML = '';
       $('hints-demipiles').innerHTML = '';
@@ -1119,7 +1120,7 @@
       if (hint !== 'polarity')  chk(F[gA ? 'pol_l' : 'pol_r'] === 'd-minus' && F[gA ? 'pol_r' : 'pol_l'] === 'd-plus', ['pol_l', 'pol_r'], 'Polarités (bornes + et −)',
         'la borne − est l\'anode : l\'oxydation y libère des électrons. La borne + est la cathode : la réduction en consomme.');
       chk(F[gA ? 'pont_right' : 'pont_left'] === 'd-cat' && F[gA ? 'pont_left' : 'pont_right'] === 'd-an', ['pont_left', 'pont_right'], 'Migration des ions dans le pont salin',
-        'les anions vont vers l\'anode, dans le même sens que les électrons (charges −) ; les cations vont vers la cathode, dans le même sens que I.');
+        'les anions vont vers l\'anode, dans le même sens que les électrons (charges −) ; les cations vont vers la cathode, dans le même sens que I.');
 
       // métal et ion d'une demi-pile : ceux d'un même couple
       const espece = (cote, nom, cp, metalDonne, ionDonne) => {
