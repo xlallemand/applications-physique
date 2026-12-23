@@ -32,28 +32,28 @@ const c = h => `<span class="c">${h}</span>`;
 const G1 = [
   function versK() {
     const t = hasard([12, 18, 21, 37, 45, 80, 100, 150]);
-    return { theme: 'Des °C aux kelvins', enonce: `<p>Un liquide est à la température θ = ${t} °C.</p>`,
-      parties: [fq.nombre('Quelle est sa température absolue T ?', 'T =', t + 273, 'K', { tol: .5, signe: false,
-        diag: v => proche(v, t - 273) ? 'Des °C aux K, on <b>ajoute</b> 273.' : proche(v, t) ? 'Il faut ajouter 273 : 0 °C = 273 K.' : 'T = θ + 273.',
-        solution: calc(`T = θ + 273 = ${t} + 273 = ${c(fmt(t + 273) + ' K')}`) })] };
+    return { theme: 'Des °C aux kelvins', enonce: `<p>Un liquide est à la température θ = ${t} °C.</p>`,
+      parties: [fq.nombre('Quelle est sa température absolue T ?', 'T =', t + 273, 'K', { tol: .5, signe: false,
+        diag: v => proche(v, t - 273) ? 'Des °C aux K, on <b>ajoute</b> 273.' : proche(v, t) ? 'Il faut ajouter 273 : 0 °C = 273 K.' : 'T = θ + 273.',
+        solution: calc(`T = θ + 273 = ${t} + 273 = ${c(fmt(t + 273) + ' K')}`) })] };
   },
   function negVersK() {
     const t = hasard([-3, -5, -12, -18, -20, -40, -80]);
-    return { theme: 'Des °C aux kelvins', enonce: `<p>Un congélateur est à θ = ${fmt(t)} °C.</p>`,
-      parties: [fq.nombre('Quelle est sa température absolue T ?', 'T =', t + 273, 'K', { tol: .5, signe: false,
-        diag: v => proche(v, 273 - t) ? `Attention au signe : ${fmt(t)} + 273 = 273 − ${-t}.` : proche(v, t - 273) || proche(v, 273 + t - 2 * 273) ? 'On ajoute 273.' : 'T = θ + 273.',
-        solution: calc(`T = ${fmt(t)} + 273 = ${c(fmt(t + 273) + ' K')}`) })] };
+    return { theme: 'Des °C aux kelvins', enonce: `<p>Un congélateur est à θ = ${fmt(t)} °C.</p>`,
+      parties: [fq.nombre('Quelle est sa température absolue T ?', 'T =', t + 273, 'K', { tol: .5, signe: false,
+        diag: v => proche(v, 273 - t) ? `Attention au signe : ${fmt(t)} + 273 = 273 − ${-t}.` : proche(v, t - 273) || proche(v, 273 + t - 2 * 273) ? 'On ajoute 273.' : 'T = θ + 273.',
+        solution: calc(`T = ${fmt(t)} + 273 = ${c(fmt(t + 273) + ' K')}`) })] };
   },
   function versC() {
     const T = hasard([250, 263, 280, 298, 310, 353, 400, 77, 20]);
-    return { theme: 'Des kelvins aux °C', enonce: `<p>Un objet est à la température absolue T = ${T} K.</p>`,
-      parties: [fq.nombre('Quelle est sa température θ en degrés Celsius ?', 'θ =', T - 273, '°C', { tol: .5,
-        diag: v => proche(v, T + 273) ? 'Des K aux °C, on <b>retire</b> 273.' : proche(v, 273 - T) ? 'Attention au signe : θ = T − 273.' : 'θ = T − 273.',
-        solution: calc(`θ = T − 273 = ${T} − 273 = ${c(fmt(T - 273) + ' °C')}`) })] };
+    return { theme: 'Des kelvins aux °C', enonce: `<p>Un objet est à la température absolue T = ${T} K.</p>`,
+      parties: [fq.nombre('Quelle est sa température θ en degrés Celsius ?', 'θ =', T - 273, '°C', { tol: .5,
+        diag: v => proche(v, T + 273) ? 'Des K aux °C, on <b>retire</b> 273.' : proche(v, 273 - T) ? 'Attention au signe : θ = T − 273.' : 'θ = T − 273.',
+        solution: calc(`θ = T − 273 = ${T} − 273 = ${c(fmt(T - 273) + ' °C')}`) })] };
   },
   function zero() {
     return { theme: 'Zéro absolu', parties: [fq.choix('Le zéro absolu, la température la plus basse possible, vaut :', [o('ok', '0 K, soit −273 °C'), o('a', '0 °C, soit 273 K'), o('b', '−273 K')], 'ok',
-      { indices: { a: '0 °C est la température de la glace qui fond : on peut descendre bien plus bas.', b: 'Une température en kelvins n\'est jamais négative.' }, solution: '<p>0 K = −273 °C : c\'est le zéro absolu.</p>' })] };
+      { indices: { a: '0 °C est la température de la glace qui fond : on peut descendre bien plus bas.', b: 'Une température en kelvins n\'est jamais négative.' }, solution: '<p>0 K = −273 °C : c\'est le zéro absolu.</p>' })] };
   },
 ];
 
@@ -62,16 +62,16 @@ const G2 = [
   function ecartNeg() {
     const [a, b] = hasard([[-3, -20], [-5, -18], [2, -12], [-1, -15], [4, -9], [19, -6], [20, -2]]);
     return { theme: 'Écart de température', enonce: `<p>D'un côté d'une paroi, il fait ${fmt(a)} °C ; de l'autre, ${fmt(b)} °C.</p>`,
-      parties: [fq.nombre('Calcule ΔT = T<sub>chaud</sub> − T<sub>froid</sub>.', 'ΔT =', a - b, 'K', { tol: .01,
-        diag: v => proche(v, a + b) || proche(v, -(a + b)) || proche(v, Math.abs(Math.abs(a) - Math.abs(b))) ? `Soustraire un nombre négatif, c'est ajouter son opposé : ${fmt(a)} − (${fmt(b)}) = ${fmt(a)} + ${-b}.` : proche(v, b - a) ? 'Commence par la température la plus chaude.' : 'ΔT = T<sub>chaud</sub> − T<sub>froid</sub>.',
-        solution: calc(`ΔT = ${fmt(a)} − (${fmt(b)}) = ${c(fmt(a - b) + ' K')}`) })] };
+      parties: [fq.nombre('Calcule ΔT = T<sub>chaud</sub> − T<sub>froid</sub>.', 'ΔT =', a - b, 'K', { tol: .01,
+        diag: v => proche(v, a + b) || proche(v, -(a + b)) || proche(v, Math.abs(Math.abs(a) - Math.abs(b))) ? `Soustraire un nombre négatif, c'est ajouter son opposé : ${fmt(a)} − (${fmt(b)}) = ${fmt(a)} + ${-b}.` : proche(v, b - a) ? 'Commence par la température la plus chaude.' : 'ΔT = T<sub>chaud</sub> − T<sub>froid</sub>.',
+        solution: calc(`ΔT = ${fmt(a)} − (${fmt(b)}) = ${c(fmt(a - b) + ' K')}`) })] };
   },
   function ecartK() {
     const d = hasard([8, 14, 17, 22, 35]);
     return { theme: 'Écart de température', enonce: `<p>L'écart de température entre les deux faces d'un mur est de ${d} °C.</p>`,
-      parties: [fq.nombre('Combien vaut cet écart en kelvins ?', 'ΔT =', d, 'K', { tol: .01, signe: false,
+      parties: [fq.nombre('Combien vaut cet écart en kelvins ?', 'ΔT =', d, 'K', { tol: .01, signe: false,
         diag: v => proche(v, d + 273) ? 'On ajoute 273 à une température, pas à un écart : un écart a la même valeur en K et en °C.' : 'Un écart de température a la même valeur en K et en °C.',
-        solution: `<p>ΔT = ${c(d + ' K')} : les « + 273 » des deux températures s'annulent.</p>` })] };
+        solution: `<p>ΔT = ${c(d + ' K')} : les « + 273 » des deux températures s'annulent.</p>` })] };
   },
 ];
 
@@ -93,9 +93,9 @@ const SITUATIONS = [
 ];
 const MODES = [o('cond', 'conduction'), o('conv', 'convection'), o('ray', 'rayonnement')];
 const DEF = {
-  cond: 'La conduction : dans un solide (ou entre solides qui se touchent), de proche en proche, sans déplacement de matière',
-  conv: 'La convection : un fluide (air, eau) se déplace et transporte l\'énergie',
-  ray: 'Le rayonnement : l\'énergie arrive sans support matériel, même à travers le vide',
+  cond: 'La conduction : dans un solide (ou entre solides qui se touchent), de proche en proche, sans déplacement de matière',
+  conv: 'La convection : un fluide (air, eau) se déplace et transporte l\'énergie',
+  ray: 'Le rayonnement : l\'énergie arrive sans support matériel, même à travers le vide',
 };
 const G3 = SITUATIONS.map(s => function mode() {
   const ind = {};
