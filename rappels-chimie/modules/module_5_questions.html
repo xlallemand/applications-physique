@@ -101,7 +101,7 @@ function masse() {
         solution: demo([`c = ${fr(`[${f(im.x)}]`, im.n)} = <span class="c">${cs(c, 2)} mol/L</span>`]) },
       { type: 'nombre', q: 'Masse de solide à peser :', label: 'm =', valeur: m, cs: 3, unite: `g ${CALC}`, rel: .02,
         diag: v => diag(v, [[c * V * s.M, `Le volume doit être en L : ${V},0 mL = ${fmt(V / 1000, 4)} L.`], [ci * V / 1000 * s.M, `C'est la concentration en soluté, ${cs(c, 2)} mol/L, qui sert ici.`]]),
-        solution: demo([`n = c × V = ${cs(c, 2)} × ${fmt(V / 1000, 4)} = ${RC.sci(c * V / 1000, 2)} mol`, `m = n × M = ${RC.sci(c * V / 1000, 2)} × ${fmt(s.M, 1)} ≈ <span class="c">${cs(m, 3)} g</span>`]) }] };
+        solution: demo([`n = c × V = ${cs(c, 2)} × ${fmt(V / 1000, 4)} = ${RC.sci(c * V / 1000, 2)} mol`, `m = n × M = ${RC.sci(c * V / 1000, 2)} × ${fmt(s.M, 1)} ≈ <span class="c">${cs(m, 3)} g</span>`, RC.deuxCS(m, 'g')]) }] };
 }
 
 /* ---------- chlorure de magnésium ---------- */
@@ -114,7 +114,7 @@ function magnesium() {
         solution: demo(['MgCl<sub>2</sub>(s) → Mg<sup>2+</sup>(aq) + 2 Cl<sup>−</sup>(aq)', '[Cl<sup>−</sup>] = 2c', `⟺ c = ${fr(cs(ci, 2), 2)} = <span class="c">${cs(c, 2)} mol/L</span>`]) },
       { type: 'nombre', q: `Masse de chlorure de magnésium dissoute dans ${V} mL :`, label: 'm =', valeur: c * V / 1000 * M, cs: 3, unite: `g ${CALC}`, rel: .02,
         diag: v => diag(v, [[c * V * M, `${V} mL = ${fmt(V / 1000, 3)} L.`], [ci * V / 1000 * M, 'Utilise c<sub>MgCl₂</sub>, pas [Cl<sup>−</sup>].']]),
-        solution: demo([`m = c × V × M = ${cs(c, 2)} × ${fmt(V / 1000, 3)} × ${fmt(M, 1)} ≈ <span class="c">${cs(c * V / 1000 * M, 3)} g</span>`]) }] };
+        solution: demo([`m = c × V × M = ${cs(c, 2)} × ${fmt(V / 1000, 3)} × ${fmt(M, 1)} ≈ <span class="c">${cs(c * V / 1000 * M, 3)} g</span>`, RC.deuxCS(c * V / 1000 * M, 'g')]) }] };
 }
 
 RC.serie({

@@ -26,7 +26,7 @@ document.getElementById('fiche').innerHTML = `
     <div class="cle"><p class="som-formule">t = ${fr(mE, mS)}</p><p>Sans unité ; × 100 pour un pourcentage (28 % ⟺ t = 0,28). La masse de la solution comprend celle de l'eau.</p></div></section>
   <section class="er-card"><h3 class="cours-titre">La méthode, à refaire à chaque fois</h3>
     <p>On ne retient pas de formule entre t, ${cm} et ρ : on prend un <b>volume V quelconque</b> de solution et on exprime les deux masses.</p>
-    ${demo(['t = ' + fr(mE, mS), `> pour un volume V de solution : ${mE} = ${cm} × V (ou c × V × M) et ${mS} = ${rS} × V`, '= ' + fr(`${cm} × V`, `${rS} × V`), '> V se simplifie, puis on isole la grandeur cherchée'])}
+    ${demo(['t = ' + fr(mE, mS), '> pour un volume V de solution :', `${mE} = ${cm} × V (ou c × V × M)`, `${mS} = ${rS} × V`, '> donc :', 't = ' + fr(`${cm} × V`, `${rS} × V`), '> V se simplifie, puis on isole la grandeur cherchée'])}
     <div class="cle"><p>${cm} et ${rS} dans la même unité (g/L) : d = 0,95 donne ${rS} = 0,95 g/mL = 950 g/L.</p></div>
     <p>Exercice 8 (ammoniaque 28 %, d = 0,95, M = 17 g/mol) : pour un volume V, ${i('c', 'NH₃')} × V × M = 0,28 × 950 × V, donc ${i('c', 'NH₃')} = 0,28 × 950 / 17 ≈ 15,6 mol/L.</p>
     <p>Si tu as du mal : la méthode « 1 L de solution » (le titre ne dépend pas du volume) : 1 L pèse 950 g, dont 0,28 × 950 = 266 g de NH<sub>3</sub>, soit 266 / 17 ≈ 15,6 mol.</p></section>

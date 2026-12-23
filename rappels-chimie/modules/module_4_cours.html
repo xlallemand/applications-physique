@@ -63,7 +63,7 @@ function etape1(c) {
     ${exemple(`<p>Exercice 3 : on prélève V = 10,0 mL d'une solution de saccharose de concentration c = 1,0 × 10<sup>−2</sup> mol/L, on la verse dans une fiole jaugée de V<sub>fiole</sub> = 250 mL et on complète avec de l'eau. Concentration c′ de la solution obtenue ?</p>
       ${sch({ mere: { c: 1.0e-2, V: 10, noms: { c: 'c', V: 'V' } }, fille: { c: null, V: 250, noms: { c: 'c′', V: 'V<sub>fiole</sub>' } }, unite: 'mol/L' })}
       ${demo(['f = ' + fr('V<sub>fiole</sub>', 'V') + ' = ' + fr('250', '10,0') + ' = 25', 'c′ = ' + fr('c', 'f'), '= ' + fr('1,0 × 10<sup>−2</sup>', '25'), '= <span class="c">4,0 × 10<sup>−4</sup> mol/L</span>',
-        '> OU : c × V = c′ × V<sub>fiole</sub> ⟺ c′ = c × V / V<sub>fiole</sub> = 1,0 × 10<sup>−2</sup> × 10,0 / 250 = 4,0 × 10<sup>−4</sup> mol/L'])}`, 'Exemple')}`);
+        '> OU conservation de la quantité de matière :', 'c × V = c′ × V<sub>fiole</sub>', '⟺ c′ = ' + fr('c × V', 'V<sub>fiole</sub>'), '= ' + fr('1,0 × 10<sup>−2</sup> × 10,0', '250'), '= <span class="c">4,0 × 10<sup>−4</sup> mol/L</span>'])}`, 'Exemple')}`);
   c.aToi(carte, [
     { titre: 'Le schéma avec les noms de l\'énoncé', enonce: '<p class="er-consigne">On prélève V<sub>0</sub> = 20,0 mL d\'une solution S<sub>0</sub> de concentration c<sub>0</sub> = 0,50 mol/L, qu\'on dilue dans une fiole jaugée de V<sub>1</sub> = 100,0 mL. On cherche la concentration c<sub>1</sub> de S<sub>1</sub>.</p>',
       parties: [

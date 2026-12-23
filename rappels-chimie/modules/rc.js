@@ -167,11 +167,33 @@
   /* Démonstration ou résolution : une étape par ligne (repris de energie-travail, ET.demo).
      Une ligne qui commence par « = », « ⟺ », « ⟹ » ou « ≈ » est décalée, une ligne qui commence
      par « > » est un commentaire, une ligne qui commence par « - » est un point d'une liste (décalé, puce). */
-  const demo = lignes => `<div class="rc-demo">${lignes.filter(Boolean).map(l => {
+  // une étape par ligne : une suite d'égalités « A = B = C », une équivalence « … ⟺ … » ou deux calculs
+  // séparés par « ; » sont coupés ici (hors balises, indices, fractions et parenthèses)
+  function etapes(l) {
+    const t = String(l).trim(), S = '[ \u00a0]';
+    if (/^(>|- )/.test(t)) return [t];
+    const signe = new RegExp(`^${S}(=|≈|⟺)${S}`), pv = new RegExp(`^${S}?;${S}`), l_ = [];
+    let prof = 0, debut = 0, relations = /^(=|≈)/.test(t) ? 1 : 0;
+    for (let k = /^(=|≈|⟺)/.test(t) ? 1 : 0; k < t.length; k++) {
+      if (t[k] === '<') { const fin = t.indexOf('>', k); prof += t[k + 1] === '/' ? -1 : t.slice(k, k + 3) === '<br' ? 0 : 1; k = fin; continue; }
+      if (t[k] === '(' || t[k] === '[') prof++;
+      else if (t[k] === ')' || t[k] === ']') prof--;
+      if (prof) continue;
+      const m = signe.exec(t.slice(k, k + 3)), p = !m && pv.exec(t.slice(k, k + 3));
+      if (m && (relations || m[1] === '⟺')) { l_.push(t.slice(debut, k)); debut = k + 1; k++; relations = m[1] === '⟺' ? 0 : 1; }
+      else if (m) { relations = 1; k++; }
+      else if (p) { l_.push(t.slice(debut, k)); debut = k + p[0].length; k = debut - 1; relations = 0; }
+    }
+    return l_.concat(t.slice(debut));
+  }
+  // ligne écrite en toutes lettres (trois mots ou plus) : elle peut aller à la ligne, un calcul non
+  const phrase = t => (t.replace(/<su[bp]>.*?<\/su[bp]>/g, '').replace(/<[^>]+>/g, ' ').match(/[a-zà-ÿœ]{4,}/gi) || []).length > 2;
+  const demo = lignes => `<div class="rc-demo">${[].concat(...lignes.filter(Boolean).map(etapes)).map(l => {
     const t = String(l).trim();
     if (t[0] === '>') return `<p class="rc-demo-com">${t.slice(1).trim()}</p>`;
     if (t.slice(0, 2) === '- ') return `<p class="rc-demo-pt">• ${t.slice(2)}</p>`;
-    return /^(=|⟺|⟹|≈)/.test(t) ? `<p class="rc-demo-suite">${t}</p>` : `<p>${t}</p>`;
+    const c = [/^(=|⟺|⟹|≈)/.test(t) ? 'rc-demo-suite' : '', phrase(t) ? 'rc-demo-txt' : ''].filter(Boolean).join(' ');
+    return `<p${c ? ` class="${c}"` : ''}>${t}</p>`;
   }).join('')}</div>`;
   // résultat avec 2 chiffres significatifs, comme les données (ligne de commentaire de RC.demo)
   const deuxCS = (v, unite) => `> 2 chiffres significatifs, comme les données : ${cs(v, 2)} ${unite}`;

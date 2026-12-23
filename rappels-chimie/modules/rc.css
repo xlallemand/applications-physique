@@ -124,13 +124,13 @@ sub, sup { font-size: .7em; line-height: 0; }
   background: var(--sheet); font-size: 1.1rem; line-height: 1.55; font-variant-numeric: tabular-nums; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .cours-exemple .rc-demo, .crs-solution .rc-demo, .som-fiche .rc-demo { background: var(--paper); }
 .er-etape .rc-demo p, .rc-demo p { margin: 0; padding: 4px 0; }
-.rc-demo .rc-demo-suite { padding-left: 1.8em; }
+.rc-demo .rc-demo-suite, .er-etape .rc-demo p.rc-demo-suite { padding-left: 1.8em; }
 .rc-demo p.rc-demo-pt, .er-etape .rc-demo p.rc-demo-pt { padding-left: 1.2em; }   /* point d'une liste dans une rédaction */
-.rc-demo p:not(.rc-demo-com) { white-space: nowrap; }   /* une égalité ne se coupe pas : le bloc défile s'il le faut */
+.rc-demo p:not(.rc-demo-com):not(.rc-demo-txt) { white-space: nowrap; }   /* une égalité ne se coupe pas : le bloc défile s'il le faut */
 .rc-demo .rc-demo-com { color: var(--ink-2); font-size: .95rem; padding-top: 8px; }
 .rc-demo .c { color: var(--accent-ink); font-weight: 800; }
 .rc-demo .fr { font-size: .95em; }
-@media (max-width: 480px) { .rc-demo { font-size: 1rem; padding: 8px 10px; } .rc-demo .rc-demo-suite { padding-left: 1.1em; } }
+@media (max-width: 480px) { .rc-demo { font-size: 1rem; padding: 8px 10px; } .rc-demo .rc-demo-suite, .er-etape .rc-demo p.rc-demo-suite { padding-left: 1.1em; } }
 /* écriture scientifique : l'exposant, placé plus haut que le champ, ne recouvre pas le texte de la question */
 .ph-valeur-sci { padding-top: 20px; }
 

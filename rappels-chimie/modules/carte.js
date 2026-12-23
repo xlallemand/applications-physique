@@ -177,7 +177,7 @@
     { id: 'mrho', a: 'm', b: 'rho', p: 0.67, f: 'ρ = m / V', html: `${i('ρ', 'espèce')} = ${fr(i('m', 'espèce'), i('V', 'espèce'))}`,
       formes: [`${i('m', 'espèce')} = ${i('ρ', 'espèce')} × ${i('V', 'espèce')}`, `${i('V', 'espèce')} = ${fr(i('m', 'espèce'), i('ρ', 'espèce'))}`],
       methodes: '<p>À connaître : ρ<sub>eau</sub> = 1 g/mL = 1 g/cm³ = 1 kg/L = 1 000 kg/m³ (g/mL = g/cm³ ; 1 m³ = 1 000 L). En physique ρ est en kg/m³, en chimie souvent en g/mL, g/L ou g/cm³.</p>',
-      exemple: demo([`${i('m', 'éthanol')} = ${i('ρ', 'éthanol')} × ${i('V', 'éthanol')}`, '= 0,79 × 50', '= <span class="c">39,5 g</span> (50 mL d\'éthanol, ρ = 0,79 g/mL)']),
+      exemple: demo(['> 50 mL d\'éthanol, ρ = 0,79 g/mL :', `${i('m', 'éthanol')} = ${i('ρ', 'éthanol')} × ${i('V', 'éthanol')}`, '= 0,79 × 50', '= <span class="c">39,5 g</span>']),
       aToi: () => [{ parties: [
         { type: 'nombre', q: 'Masse de 200 mL d\'eau :', label: `${i('m', 'eau')} =`, valeur: 200, unite: 'g', rel: .005,
           diag: v => (Math.abs(v - .2) < .01 ? 'ρ<sub>eau</sub> = 1 g/mL et V = 200 mL : m = 200 g.' : null), solution: '<p>m = ρ × V = 1 × 200 = 200 g.</p>' },

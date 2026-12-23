@@ -97,7 +97,7 @@ function prelever() {
   return { theme: 'Volume à prélever', enonce: `<p>On dispose d'une solution de concentration ${cM} = ${C(s.cM)} mol/L. On veut préparer ${VF} = ${fmt(s.VF, 1)} mL de solution à ${cF} = ${C(s.cF)} mol/L.</p>`,
     parties: [{ type: 'nombre', q: `Quel volume ${VM} faut-il prélever ?`, label: `${VM} =`, valeur: s.VM, dec: 1, unite: `mL ${CALC}`, rel: .01,
       diag: v => diag(v, [[s.VF * s.f, `Le volume prélevé est plus petit que celui de la fiole : ${VM} = ${VF} / f.`], [s.VF, `${fmt(s.VF, 1)} mL est le volume de la fiole : on n'en prélève qu'une partie.`]]),
-      solution: demo([`${cM} × ${VM} = ${cF} × ${VF}`, `⟺ ${VM} = ${fr(`${cF} × ${VF}`, cM)}`, `= ${fr(`${C(s.cF)} × ${fmt(s.VF, 1)}`, C(s.cM))}`, `= <span class="c">${fmt(s.VM, 1)} mL</span>`, `> OU : f = ${fr(cM, cF)} = ${fmt(s.f)}, puis ${VM} = ${VF} / f.`]) }] };
+      solution: demo([`${cM} × ${VM} = ${cF} × ${VF}`, `⟺ ${VM} = ${fr(`${cF} × ${VF}`, cM)}`, `= ${fr(`${C(s.cF)} × ${fmt(s.VF, 1)}`, C(s.cM))}`, `= <span class="c">${fmt(s.VM, 1)} mL</span>`, '> OU avec le facteur de dilution :', `f = ${fr(cM, cF)} = ${fmt(s.f)}`, `${VM} = ${fr(VF, 'f')} = ${fr(fmt(s.VF, 1), fmt(s.f))} = ${fmt(s.VM, 1)} mL`]) }] };
 }
 
 /* ---------- matériel ---------- */
@@ -109,7 +109,7 @@ function materiel() {
         o('ech', `pipette jaugée de ${hasard([5, 10, 20, 25].filter(x => x !== V[0]))} mL et fiole jaugée de ${V[1]} mL`)], bonne: 'ok',
       indices: { ep: 'Une éprouvette graduée n\'est pas assez précise : pour prélever un volume précis, on utilise une pipette jaugée.', be: 'Un bécher n\'est pas précis : pour préparer un volume précis de solution, on utilise une fiole jaugée.',
         ech: `f = V<sub>fiole</sub> / V<sub>pipette</sub> doit valoir ${f} : V<sub>pipette</sub> = ${V[1]} / ${f} = ${V[0]} mL.` },
-      solution: `<p>V<sub>pipette</sub> = V<sub>fiole</sub> / f = ${V[1]} / ${f} = ${V[0]} mL : pipette jaugée de ${V[0]},0 mL et fiole jaugée de ${V[1]},0 mL.</p>` }] };
+      solution: demo([`V<sub>pipette</sub> = ${fr('V<sub>fiole</sub>', 'f')} = ${fr(V[1], f)} = ${V[0]} mL`]) + `<p>Pipette jaugée de ${V[0]},0 mL et fiole jaugée de ${V[1]},0 mL.</p>` }] };
 }
 
 /* ---------- protocole ---------- */

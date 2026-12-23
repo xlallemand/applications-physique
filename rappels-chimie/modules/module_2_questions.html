@@ -44,9 +44,9 @@ const Msans = F => Object.keys(RC.atomes(F)).reduce((s, e) => s + RC.MA[e], 0);
 const Mtxt = e => `M<sub>${e.h}</sub> = ${RC.Mdetail(e.F)} = ${fmt(e.M, 1)} g/mol`;
 // masses molaires atomiques des atomes de la formule, et première partie « Calcule M »
 const atomiques = e => Object.keys(RC.atomes(e.F)).map(a => `M<sub>${a}</sub> = ${fmt(RC.MA[a], 1)} g/mol`).join(' ; ');
-const partieM = e => ({ type: 'nombre', q: `Calcule la masse molaire ${RC.de(e.nom)}.`, label: `${i('M', e.h)} =`, valeur: e.M, dec: 1, unite: `g/mol ${CALC}`, rel: .004,
+const partieM = e => ({ type: 'nombre', q: `Calcule la masse molaire ${RC.du(e.nom)}.`, label: `${i('M', e.h)} =`, valeur: e.M, dec: 1, unite: `g/mol ${CALC}`, rel: .004,
   diag: v => (pres(v, Msans(e.F), .005) ? 'Chaque atome compte autant de fois que son indice dans la formule.' : null),
-  solution: demo([`> chaque atome compte autant de fois que son indice :`, `${i('M', e.h)} = ${RC.Mdetail(e.F)}`, `= <span class="c">${fmt(e.M, 1)} g/mol</span>`]) });
+  solution: demo([`> chaque atome compte autant de fois que son indice :`, ...(e.F.length > 6 ? [`${i('M', e.h)}`, `= ${RC.Mdetail(e.F)}`] : [`${i('M', e.h)} = ${RC.Mdetail(e.F)}`]), `= <span class="c">${fmt(e.M, 1)} g/mol</span>`]) });
 // diagnostic : la première variante proche de v donne son message
 const diag = (v, variantes) => { const x = variantes.find(x => x && isFinite(x[0]) && pres(v, x[0])); return x ? x[1] : null; };
 

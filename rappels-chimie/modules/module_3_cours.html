@@ -54,7 +54,7 @@ function etape1(c) {
       <div class="crs-attention callout-danger"><p><b class="cle-titre">Attention aux unités.</b> ${cm()} et ${rS} dans la <b>même unité</b> (g/L) ; t n'a pas d'unité. Avec une densité d = 0,95 : ${rS} = 0,95 g/mL = 950 g/L (pas 0,95 g/L).</p></div>
     </div>
     ${exemple(`<p>Exercice 8 : une solution commerciale d'ammoniac NH<sub>3</sub> a une densité d = 0,95 et un pourcentage massique de 28 %. M<sub>H</sub> = 1 g/mol, M<sub>N</sub> = 14 g/mol. Concentration molaire ?</p>
-      ${demo([`> densité : ${rS} = 0,95 g/mL = 950 g/L ; t = 0,28 ; M<sub>NH₃</sub> = 14 + 3 × 1 = 17 g/mol`,
+      ${demo(['> données (d = 0,95 ; 28 %) :', `${rS} = 0,95 g/mL = 950 g/L`, 't = 0,28', 'M<sub>NH₃</sub> = 14 + 3 × 1 = 17 g/mol',
         '> pour un volume V de solution :', `${i('m', 'NH₃')} = t × ${mS}`, `⟺ ${i('n', 'NH₃')} × ${i('M', 'NH₃')} = t × ${rS} × V`, `⟺ ${i('c', 'NH₃')} × V × ${i('M', 'NH₃')} = t × ${rS} × V`,
         '> V se simplifie :', `${i('c', 'NH₃')} = ${fr(`t × ${rS}`, i('M', 'NH₃'))}`, `= ${fr('0,28 × 950', '17')}`, '≈ <span class="c">15,6 mol/L</span>', RC.deuxCS(266 / 17, 'mol/L')])}`, 'Exemple : la bonne méthode')}`);
   c.aToi(carte, [
@@ -96,7 +96,7 @@ function etape2(c) {
         <div class="rc-maillon"><b>15,6 mol</b><small>de NH<sub>3</sub></small></div><div class="rc-par">dans 1 L →</div>
         <div class="rc-maillon"><b>c = 15,6 mol/L</b><small>c<sub>m</sub> = 266 g/L</small></div>
       </div>
-      ${demo([`${mS} = ${rS} × V`, '= 950 × 1', '= 950 g', `${i('m', 'NH₃')} = t × ${mS}`, '= 0,28 × 950', `= 266 g, donc ${cm('NH₃')} = 266 g/L`, `${i('n', 'NH₃')} = ${fr(i('m', 'NH₃'), i('M', 'NH₃'))}`, `= ${fr('266', '17')}`, '≈ 15,6 mol dans 1 L, donc c ≈ 15,6 mol/L'])}
+      ${demo([`${mS} = ${rS} × V`, '= 950 × 1', '= 950 g', `${i('m', 'NH₃')} = t × ${mS}`, '= 0,28 × 950', '= 266 g', `donc ${cm('NH₃')} = 266 g/L`, `${i('n', 'NH₃')} = ${fr(i('m', 'NH₃'), i('M', 'NH₃'))}`, `= ${fr('266', '17')}`, '≈ 15,6 mol dans 1 L', 'donc c ≈ 15,6 mol/L'])}
     </div>`);
   c.aToi(carte, [
     { titre: 'Avec la méthode « 1 L de solution »', enonce: `<p>Acide sulfurique commercial : 96 %, d = 1,84 ; M<sub>H₂SO₄</sub> = 98,1 g/mol. On prend 1 L de solution.</p>
