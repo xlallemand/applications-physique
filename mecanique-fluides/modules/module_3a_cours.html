@@ -81,13 +81,13 @@ function etape2(c_) {
         `Δh = ${fr('P<sub>A</sub> − P<sub>B</sub>', 'ρ g')} = ${fr('1,0 × 10<sup>3</sup>', '1,00 × 10<sup>3</sup> × 9,81')} ≈ ${c('0,10 m')}`])}`)}`);
   const SA = hasard([12, 15]), k = hasard([2, 3]), SB = SA / k, vA = hasard([0.40, 0.60, 0.80]), vB = vA * k, dP = 500 * (vB * vB - vA * vA);
   c_.aToi(carte, [
-    { titre: 'Un tube de Venturi', enonce: `<p>De l'eau (ρ = 1,00 × 10<sup>3</sup> kg·m<sup>−3</sup>) circule à v<sub>A</sub> = ${fmt(vA, 2)} ${MS} dans une conduite horizontale de section S<sub>A</sub> = ${SA} cm², qui se rétrécit à S<sub>B</sub> = ${fmt(SB)} cm².</p>`,
+    { titre: 'Un tube de Venturi', enonce: `<p>De l'eau (ρ = 1,00 × 10<sup>3</sup> kg·m<sup>−3</sup>) circule à v<sub>A</sub> = ${fmt(vA, 2)} ${MS} dans une conduite horizontale de section S<sub>A</sub> = ${SA} cm², qui se rétrécit à S<sub>B</sub> = ${MF.donnee(SB)} cm².</p>`,
       parties: [{ type: 'nombre', q: 'Calcule la vitesse v<sub>B</sub> dans le rétrécissement.', label: 'v<sub>B</sub> =', valeur: vB, rel: .01, signe: false, unite: MS,
           diag: x => (proche(x, vA / k, .02) ? 'La section diminue : la vitesse augmente.' : 'v<sub>B</sub> = S<sub>A</sub> v<sub>A</sub> / S<sub>B</sub>.'),
-          solution: demo([`v<sub>B</sub> = ${fr('S<sub>A</sub> × v<sub>A</sub>', 'S<sub>B</sub>')}`, `= ${fr(`${SA} × ${fmt(vA, 2)}`, fmt(SB))}`, `= ${c(fmt(vB, 2) + ' ' + MS)}`]) },
+          solution: demo([`v<sub>B</sub> = ${fr('S<sub>A</sub> × v<sub>A</sub>', 'S<sub>B</sub>')}`, `= ${fr(`${SA} × ${fmt(vA, 2)}`, MF.donnee(SB))}`, `= ${c(fmt(vB, 2) + ' ' + MS)}`]) },
         { type: 'nombre', q: 'Calcule la différence de pression P<sub>A</sub> − P<sub>B</sub> (en Pa, 2 chiffres significatifs).', label: 'P<sub>A</sub> − P<sub>B</sub> =', valeur: dP, rel: .02, signe: false, unite: 'Pa' + CALC,
           diag: x => (proche(x, 500 * (vB - vA) * (vB - vA), .03) ? 'C\'est la différence des <b>carrés</b> : v<sub>B</sub>² − v<sub>A</sub>², pas (v<sub>B</sub> − v<sub>A</sub>)².' : proche(x, 1000 * (vB * vB - vA * vA), .03) ? 'N\'oublie pas le ½.' : 'P<sub>A</sub> − P<sub>B</sub> = ½ ρ (v<sub>B</sub>² − v<sub>A</sub>²).'),
-          solution: demo(['P<sub>A</sub> − P<sub>B</sub> = ½ ρ (v<sub>B</sub>² − v<sub>A</sub>²)', `= 0,5 × 1,00 × 10<sup>3</sup> × (${fmt(vB, 2)}² − ${fmt(vA, 2)}²)`, `= ${c(fmt(+dP.toPrecision(2)) + ' Pa')}`]) }] },
+          solution: demo(['P<sub>A</sub> − P<sub>B</sub> = ½ ρ (v<sub>B</sub>² − v<sub>A</sub>²)', `= 0,5 × 1,00 × 10<sup>3</sup> × (${fmt(vB, 2)}² − ${fmt(vA, 2)}²)`, `= ${c(MF.arr(dP, 2) + ' Pa')}`]) }] },
   ]);
   return carte;
 }

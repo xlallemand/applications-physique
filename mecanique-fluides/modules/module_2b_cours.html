@@ -113,14 +113,14 @@ function etape3(c_) {
         '⟺ ρ g z<sub>A</sub> + P<sub>A</sub> = ρ g z<sub>B</sub> + P<sub>B</sub>', '⟺ P<sub>B</sub> = P<sub>A</sub> − ρ g (z<sub>B</sub> − z<sub>A</sub>)', '= 3,0 × 10<sup>5</sup> − 1,00 × 10<sup>3</sup> × 9,81 × 12', `≈ ${c('1,8 × 10<sup>5</sup> Pa')}`])}`)}`);
   const PA = hasard([2.5, 3.5, 4.0]), h = hasard([8.0, 15, 20]), PB = PA * 1e5 - 1000 * 9.81 * h;
   c_.aToi(carte, [
-    { titre: 'L\'eau monte au 5e étage', enonce: `<p>L'eau d'un immeuble circule dans un tuyau de section constante. Au rez-de-chaussée, P<sub>A</sub> = ${fmt(PA)} × 10<sup>5</sup> Pa ; le robinet B est ${fmt(h)} m plus haut (ρ<sub>eau</sub> = 1,00 × 10<sup>3</sup> kg·m<sup>−3</sup>, g = 9,81 N·kg<sup>−1</sup>).</p>`,
+    { titre: 'L\'eau monte au 5e étage', enonce: `<p>L'eau d'un immeuble circule dans un tuyau de section constante. Au rez-de-chaussée, P<sub>A</sub> = ${MF.donnee(PA)} × 10<sup>5</sup> Pa ; le robinet B est ${MF.donnee(h)} m plus haut (ρ<sub>eau</sub> = 1,00 × 10<sup>3</sup> kg·m<sup>−3</sup>, g = 9,81 N·kg<sup>−1</sup>).</p>`,
       parties: [{ type: 'choix', q: 'Comment se simplifie la relation de Bernoulli entre A et B ?', colonne: true,
           options: [{ id: 'v', label: 'Les termes ½ ρ v² s\'éliminent (v<sub>A</sub> = v<sub>B</sub>)' }, { id: 'z', label: 'Les termes ρ g z s\'éliminent' }, { id: 'P', label: 'Les pressions s\'éliminent' }], bonne: 'v',
           indices: { z: 'A et B ne sont pas à la même altitude.', P: 'C\'est justement la pression que l\'on cherche ; elle change avec l\'altitude.' },
           solution: '<p>Section constante, débit conservé : v<sub>A</sub> = v<sub>B</sub>, les termes ½ ρ v² s\'éliminent.</p>' },
         { type: 'sci', q: 'Calcule la pression P<sub>B</sub> au robinet.', label: 'P<sub>B</sub> =', valeur: PB, cs: 2, rel: .02, unite: 'Pa' + CALC,
           diag: x => (proche(x, PA * 1e5 + 1000 * 9.81 * h, .02) ? 'En montant, la pression diminue : P<sub>B</sub> = P<sub>A</sub> − ρ g (z<sub>B</sub> − z<sub>A</sub>).' : 'P<sub>B</sub> = P<sub>A</sub> − ρ g (z<sub>B</sub> − z<sub>A</sub>).'),
-          solution: demo(['P<sub>B</sub> = P<sub>A</sub> − ρ g (z<sub>B</sub> − z<sub>A</sub>)', `= ${fmt(PA)} × 10<sup>5</sup> − 1,00 × 10<sup>3</sup> × 9,81 × ${fmt(h)}`, `≈ ${c(sci(PB, 2) + ' Pa')}`]) }] },
+          solution: demo(['P<sub>B</sub> = P<sub>A</sub> − ρ g (z<sub>B</sub> − z<sub>A</sub>)', `= ${MF.donnee(PA)} × 10<sup>5</sup> − 1,00 × 10<sup>3</sup> × 9,81 × ${MF.donnee(h)}`, `≈ ${c(sci(PB, 2) + ' Pa')}`]) }] },
   ]);
   return carte;
 }

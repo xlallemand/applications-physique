@@ -44,7 +44,7 @@ const { exemple, hasard } = COURS;
 const { fmt, sci, proche, fr, demo, CALC, DV, figDebit, figSections, figLignes } = MF;
 const c = h => `<span class="c">${h}</span>`;
 const M3S = 'm<sup>3</sup>·s<sup>−1</sup>', MS = 'm·s<sup>−1</sup>';
-const r3 = x => fmt(+x.toPrecision(3));
+const r3 = x => MF.arr(x, 3);
 
 /* ---------- 1. Définition ---------- */
 function etape1(c_) {
@@ -58,11 +58,11 @@ function etape1(c_) {
       ${demo([`V = 10 L = 10 × 10<sup>−3</sup> m<sup>3</sup>`, `${DV} = ${fr('V', 'Δt')}`, `= ${fr('10 × 10<sup>−3</sup>', '20')}`, `= ${c('5,0 × 10<sup>−4</sup> ' + M3S)}`, '> soit 0,50 L par seconde.'])}`)}`);
   const L = hasard([150, 180, 120]), mn = hasard([6, 8, 10]), D = L * 1e-3 / (mn * 60);
   c_.aToi(carte, [
-    { titre: 'Une baignoire', enonce: `<p>Une baignoire de ${L} L se remplit en ${mn} min.</p>`,
+    { titre: 'Une baignoire', enonce: `<p>Une baignoire de ${L} L se remplit en ${MF.donnee(mn)} min.</p>`,
       parties: [{ type: 'sci', q: `Calcule le débit volumique du robinet en ${M3S}.`, label: `${DV} =`, valeur: D, cs: 2, unite: M3S + CALC,
         diag: x => (proche(x, L / mn, .05) || proche(x, L / (mn * 60), .05) ? 'Convertis : le volume en m<sup>3</sup> (1 L = 10<sup>−3</sup> m<sup>3</sup>) et la durée en s (1 min = 60 s).'
           : proche(x, L * 1e-3 / mn, .05) ? 'La durée en secondes : 1 min = 60 s.' : `${DV} = V / Δt.`),
-        solution: demo([`V = ${L} L = ${sci(L * 1e-3, 2)} m<sup>3</sup> ; Δt = ${mn} min = ${mn * 60} s`, `${DV} = ${fr('V', 'Δt')}`, `= ${fr(sci(L * 1e-3, 2), String(mn * 60))}`, `≈ ${c(sci(D, 2) + ' ' + M3S)}`]) }] },
+        solution: demo([`V = ${L} L = ${sci(L * 1e-3, 2)} m<sup>3</sup> ; Δt = ${MF.donnee(mn)} min = ${mn * 60} s`, `${DV} = ${fr('V', 'Δt')}`, `= ${fr(sci(L * 1e-3, 2), String(mn * 60))}`, `≈ ${c(sci(D, 2) + ' ' + M3S)}`]) }] },
   ]);
   return carte;
 }
@@ -81,10 +81,10 @@ function etape2(c_) {
       ${demo(['S = 2,0 cm² = 2,0 × 10<sup>−4</sup> m²', `${DV} = S × v`, '= 2,0 × 10<sup>−4</sup> × 1,5', `= ${c('3,0 × 10<sup>−4</sup> ' + M3S)}`])}`)}`);
   const D = hasard([2.4, 3.6, 6.0]), S = hasard([3.0, 4.0, 1.2]), v = D * 1e-4 / (S * 1e-4);
   c_.aToi(carte, [
-    { titre: 'Vitesse dans un tuyau', enonce: `<p>Le débit dans un tuyau de section S = ${fmt(S)} cm² vaut ${DV} = ${fmt(D)} × 10<sup>−4</sup> ${M3S}.</p>`,
+    { titre: 'Vitesse dans un tuyau', enonce: `<p>Le débit dans un tuyau de section S = ${MF.donnee(S)} cm² vaut ${DV} = ${MF.donnee(D)} × 10<sup>−4</sup> ${M3S}.</p>`,
       parties: [{ type: 'nombre', q: 'Calcule la vitesse de l\'eau (3 chiffres significatifs).', label: 'v =', valeur: v, rel: .01, signe: false, unite: MS + CALC,
         diag: x => (proche(x, v * 1e-4, .02) || proche(x, v * 1e4, .02) ? 'Convertis la section en m² : 1 cm² = 10<sup>−4</sup> m².' : proche(x, D * S * 1e-8, .05) ? 'v = D<sub>V</sub> / S : on divise.' : `${DV} = S × v ⟺ v = ${DV} / S.`),
-        solution: demo([`${DV} = S × v`, `⟺ v = ${fr(DV, 'S')}`, `= ${fr(`${fmt(D)} × 10<sup>−4</sup>`, `${fmt(S)} × 10<sup>−4</sup>`)}`, `= ${c(r3(v) + ' ' + MS)}`]) }] },
+        solution: demo([`${DV} = S × v`, `⟺ v = ${fr(DV, 'S')}`, `= ${fr(`${MF.donnee(D)} × 10<sup>−4</sup>`, `${MF.donnee(S)} × 10<sup>−4</sup>`)}`, `= ${c(r3(v) + ' ' + MS)}`]) }] },
   ]);
   return carte;
 }
@@ -104,14 +104,14 @@ function etape3(c_) {
   const SA = hasard([6.0, 8.0, 10]), SB = hasard([2.0, 2.5, 4.0]), vA = hasard([0.50, 0.80, 1.2]), vB = SA * vA / SB;
   const k = hasard([2, 3]), dA = hasard([2.0, 3.0]), vA2 = hasard([0.40, 0.60]), vB2 = vA2 * k * k;
   c_.aToi(carte, [
-    { titre: 'Avec les sections', enonce: `<p>Dans une conduite, v<sub>A</sub> = ${fmt(vA, 2)} ${MS} dans une section S<sub>A</sub> = ${fmt(SA)} cm² ; la conduite se rétrécit jusqu'à S<sub>B</sub> = ${fmt(SB)} cm².</p>`,
+    { titre: 'Avec les sections', enonce: `<p>Dans une conduite, v<sub>A</sub> = ${fmt(vA, 2)} ${MS} dans une section S<sub>A</sub> = ${MF.donnee(SA)} cm² ; la conduite se rétrécit jusqu'à S<sub>B</sub> = ${MF.donnee(SB)} cm².</p>`,
       parties: [{ type: 'nombre', q: 'Calcule la vitesse v<sub>B</sub> (2 chiffres significatifs).', label: 'v<sub>B</sub> =', valeur: vB, rel: .02, signe: false, unite: MS + CALC,
         diag: x => (proche(x, SB * vA / SA, .03) ? 'La section diminue : la vitesse doit augmenter. v<sub>B</sub> = S<sub>A</sub> v<sub>A</sub> / S<sub>B</sub>.' : 'S<sub>A</sub> v<sub>A</sub> = S<sub>B</sub> v<sub>B</sub>.'),
-        solution: demo([`v<sub>B</sub> = ${fr('S<sub>A</sub> × v<sub>A</sub>', 'S<sub>B</sub>')}`, `= ${fr(`${fmt(SA)} × ${fmt(vA, 2)}`, fmt(SB))}`, `= ${c(fmt(+vB.toPrecision(2)) + ' ' + MS)}`]) }] },
+        solution: demo([`v<sub>B</sub> = ${fr('S<sub>A</sub> × v<sub>A</sub>', 'S<sub>B</sub>')}`, `= ${fr(`${MF.donnee(SA)} × ${fmt(vA, 2)}`, MF.donnee(SB))}`, `= ${c(MF.arr(vB, 2) + ' ' + MS)}`]) }] },
     { titre: 'Avec les diamètres', enonce: `<p>Un tuyau de diamètre d<sub>A</sub> = ${fmt(dA, 1)} cm, où l'eau circule à ${fmt(vA2, 2)} ${MS}, se termine par un embout de diamètre d<sub>B</sub> = ${fmt(dA / k, 2)} cm (diamètre divisé par ${k}).</p>`,
       parties: [{ type: 'nombre', q: 'Calcule la vitesse de l\'eau dans l\'embout (2 chiffres significatifs).', label: 'v<sub>B</sub> =', valeur: vB2, rel: .02, signe: false, unite: MS + CALC,
         diag: x => (proche(x, vA2 * k, .03) ? `Tu as utilisé le rapport des diamètres, pas des sections : S = π d² / 4, donc si d est divisé par ${k}, S est divisée par ${k}² = ${k * k}.` : 'S<sub>A</sub> v<sub>A</sub> = S<sub>B</sub> v<sub>B</sub> avec S = π d² / 4.'),
-        solution: demo([`v<sub>B</sub> = ${fr('S<sub>A</sub>', 'S<sub>B</sub>')} × v<sub>A</sub>`, `= ${fr('d<sub>A</sub>²', 'd<sub>B</sub>²')} × v<sub>A</sub>`, `= ${k}² × ${fmt(vA2, 2)}`, `= ${c(fmt(+vB2.toPrecision(2)) + ' ' + MS)}`]) }] },
+        solution: demo([`v<sub>B</sub> = ${fr('S<sub>A</sub>', 'S<sub>B</sub>')} × v<sub>A</sub>`, `= ${fr('d<sub>A</sub>²', 'd<sub>B</sub>²')} × v<sub>A</sub>`, `= ${k}² × ${fmt(vA2, 2)}`, `= ${c(MF.arr(vB2, 2) + ' ' + MS)}`]) }] },
   ]);
   return carte;
 }

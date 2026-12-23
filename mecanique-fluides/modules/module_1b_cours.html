@@ -85,14 +85,14 @@ function etape2(c_) {
         `≈ ${c('3,14 × 10<sup>3</sup> N')}`, '> unités : kg·m<sup>−3</sup> × m² × m × N·kg<sup>−1</sup> = N'])}`)}`);
   const L = hasard([2.0, 1.5, 3.0]), cm3 = hasard([150, 250, 80]);
   c_.aToi(carte, [
-    { titre: 'Une boule dans l\'eau', enonce: `<p>Une boule de volume V = ${fmt(L)} L est totalement immergée dans l'eau (ρ<sub>eau</sub> = 1,00 × 10<sup>3</sup> kg·m<sup>−3</sup>, g = 9,81 N·kg<sup>−1</sup>).</p>`,
+    { titre: 'Une boule dans l\'eau', enonce: `<p>Une boule de volume V = ${MF.donnee(L)} L est totalement immergée dans l'eau (ρ<sub>eau</sub> = 1,00 × 10<sup>3</sup> kg·m<sup>−3</sup>, g = 9,81 N·kg<sup>−1</sup>).</p>`,
       parties: [{ type: 'nombre', q: 'Calcule la valeur de la poussée d\'Archimède (3 chiffres significatifs).', label: 'π =', valeur: 1000 * L * 1e-3 * 9.81, rel: .01, signe: false, unite: 'N' + CALC,
-        diag: x => (proche(x, 1000 * L * 9.81, .02) ? `Le volume doit être en m<sup>3</sup> : ${fmt(L)} L = ${sci(L * 1e-3, 2)} m<sup>3</sup>.` : proche(x, L, .05) ? 'Multiplie aussi par g = 9,81 N·kg<sup>−1</sup>.' : 'π = ρ<sub>eau</sub> × V × g.'),
-        solution: demo([`V = ${fmt(L)} L = ${sci(L * 1e-3, 2)} m<sup>3</sup>`, 'π = ρ<sub>eau</sub> × V × g', `= 1,00 × 10<sup>3</sup> × ${sci(L * 1e-3, 2)} × 9,81`, `= ${c(fmt(+(L * 9.81).toPrecision(3)) + ' N')}`]) }] },
+        diag: x => (proche(x, 1000 * L * 9.81, .02) ? `Le volume doit être en m<sup>3</sup> : ${MF.donnee(L)} L = ${sci(L * 1e-3, 2)} m<sup>3</sup>.` : proche(x, L, .05) ? 'Multiplie aussi par g = 9,81 N·kg<sup>−1</sup>.' : 'π = ρ<sub>eau</sub> × V × g.'),
+        solution: demo([`V = ${MF.donnee(L)} L = ${sci(L * 1e-3, 2)} m<sup>3</sup>`, 'π = ρ<sub>eau</sub> × V × g', `= 1,00 × 10<sup>3</sup> × ${sci(L * 1e-3, 2)} × 9,81`, `= ${c(MF.arr(L * 9.81, 3) + ' N')}`]) }] },
     { titre: 'Un caillou', enonce: `<p>Un caillou de volume ${cm3} cm<sup>3</sup> repose au fond d'une rivière (ρ<sub>eau</sub> = 1,00 × 10<sup>3</sup> kg·m<sup>−3</sup>).</p>`,
       parties: [{ type: 'nombre', q: 'Calcule la valeur de la poussée d\'Archimède qu\'il subit (3 chiffres significatifs).', label: 'π =', valeur: 1000 * cm3 * 1e-6 * 9.81, rel: .01, signe: false, unite: 'N' + CALC,
         diag: x => (proche(x, 1000 * cm3 * 1e-3 * 9.81, .02) ? '1 cm<sup>3</sup> = 10<sup>−6</sup> m<sup>3</sup> (et pas 10<sup>−3</sup>).' : proche(x, 1000 * cm3 * 9.81, .02) ? `Le volume doit être en m<sup>3</sup> : ${cm3} cm<sup>3</sup> = ${sci(cm3 * 1e-6, 2)} m<sup>3</sup>.` : 'π = ρ<sub>eau</sub> × V × g, V en m<sup>3</sup>.'),
-        solution: demo([`V = ${cm3} cm<sup>3</sup> = ${sci(cm3 * 1e-6, 2)} m<sup>3</sup>`, 'π = ρ<sub>eau</sub> × V × g', `= 1,00 × 10<sup>3</sup> × ${sci(cm3 * 1e-6, 2)} × 9,81`, `= ${c(fmt(+(cm3 * 1e-3 * 9.81).toPrecision(3)) + ' N')}`]) },
+        solution: demo([`V = ${cm3} cm<sup>3</sup> = ${sci(cm3 * 1e-6, 2)} m<sup>3</sup>`, 'π = ρ<sub>eau</sub> × V × g', `= 1,00 × 10<sup>3</sup> × ${sci(cm3 * 1e-6, 2)} × 9,81`, `= ${c(MF.arr(cm3 * 1e-3 * 9.81, 3) + ' N')}`]) },
         { type: 'choix', q: `D'après ${PI} = −ρ<sub>eau</sub> V ${G}, le vecteur ${PI} est :`, colonne: true,
           options: [{ id: 'h', label: 'vertical, vers le haut' }, { id: 'b', label: 'vertical, vers le bas' }, { id: 'n', label: 'de même sens que le vecteur g' }], bonne: 'h',
           indices: { b: `Le signe « − » : ${PI} est de sens opposé à ${G}, qui est vers le bas.`, n: `Le signe « − » indique le sens opposé à ${G}.` },

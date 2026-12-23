@@ -43,7 +43,7 @@ const { exemple, hasard } = COURS;
 const { fmt, sci, proche, fr, rac, demo, CALC, figVidange } = MF;
 const c = h => `<span class="c">${h}</span>`;
 const MS = 'm·s<sup>−1</sup>', vB = 'v<sub>B</sub>', g = 9.81;
-const r2 = x => fmt(+x.toPrecision(2)), r3 = x => fmt(+x.toPrecision(3));
+const r2 = x => MF.arr(x, 2), r3 = x => MF.arr(x, 3);
 const GV = { v: vB, rho: 'ρ', g: 'g', h: 'h', deux: '2' };
 
 /* ---------- 1. Formule de Torricelli ---------- */
@@ -66,10 +66,10 @@ function etape1(c_) {
           valeurs: () => { const r = 500 + Math.random() * 1000, gg = 5 + Math.random() * 10, hh = 1 + Math.random() * 9; return { rho: r, g: gg, h: hh, v: Math.sqrt(2 * gg * hh), deux: 2 }; },
           aides: ['ρ est dans les deux membres : simplifie-le (touche ρ d\'un côté, puis de l\'autre).', 'Glisse le 2 de l\'autre côté du signe =.', 'Applique √ aux deux membres pour passer de v<sub>B</sub>² à v<sub>B</sub>.'] }),
         { q: `Dans l'éditeur, isole ${vB} : simplifie ρ, déplace le 2, puis applique l'outil √ aux deux membres.`, solution: `<p>${vB} = ${rac('2 g h')}</p>` })] },
-    { titre: 'Un tonneau percé', enonce: `<p>Un tonneau est percé à ${fmt(h)} m sous la surface de l'eau (g = 9,81 N·kg<sup>−1</sup>).</p>`,
+    { titre: 'Un tonneau percé', enonce: `<p>Un tonneau est percé à ${MF.donnee(h)} m sous la surface de l'eau (g = 9,81 N·kg<sup>−1</sup>).</p>`,
       parties: [{ type: 'nombre', q: 'Calcule la vitesse de l\'eau à la sortie du trou (2 chiffres significatifs).', label: `${vB} =`, valeur: v, rel: .02, signe: false, unite: MS + CALC,
           diag: x => (proche(x, Math.sqrt(g * h), .03) ? `N'oublie pas le 2 : ${vB} = ${rac('2 g h')}.` : proche(x, 2 * g * h, .03) ? 'Tu as calculé v<sub>B</sub>² : prends la racine carrée.' : `${vB} = ${rac('2 g h')}.`),
-          solution: demo([`${vB} = ${rac('2 g h')}`, `= ${rac(`2 × 9,81 × ${fmt(h)}`)}`, `≈ ${c(r2(v) + ' ' + MS)}`]) },
+          solution: demo([`${vB} = ${rac('2 g h')}`, `= ${rac(`2 × 9,81 × ${MF.donnee(h)}`)}`, `≈ ${c(r2(v) + ' ' + MS)}`]) },
         { type: 'choix', q: 'Si la hauteur d\'eau au-dessus du trou était 4 fois plus grande, la vitesse de sortie serait :',
           options: [{ id: '2', label: '2 fois plus grande' }, { id: '4', label: '4 fois plus grande' }, { id: '16', label: '16 fois plus grande' }], bonne: '2',
           indices: { 4: `La vitesse est proportionnelle à la <b>racine</b> de h : ${rac('4')} = 2.`, 16: 'C\'est v² qui est proportionnel à h, pas v au carré de h.' },

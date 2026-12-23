@@ -35,7 +35,7 @@ const { o, fq, fmt, sci, proche, fr, demo, hasard, melanger, el, figVenturi } = 
 const g = 9.81, MS = 'm·s<sup>−1</sup>';
 const nb = (q, label, valeur, unite, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, rel: .02, calc: true, signe: false }, opts);
 const sc = (q, label, valeur, unite, opts) => Object.assign({ type: 'sci', q, label, valeur, unite, cs: 2, rel: .03, calc: true }, opts);
-const r2 = x => fmt(+x.toPrecision(2));
+const r2 = x => MF.arr(x, 2);
 
 /* ---------- Outil : phrases à remettre dans l'ordre ----------
    On touche les phrases dans l'ordre (elles se numérotent) ; « Effacer » recommence. */
@@ -96,9 +96,9 @@ function ordre(cle) {
 }
 function venturiV() {
   const SA = hasard([12, 24]), k = hasard([2, 3, 4]), vA = hasard([0.50, 1.0, 1.5]), vB = vA * k;
-  return { theme: 'Vitesse dans le rétrécissement', enonce: `<p>Dans un tube de Venturi horizontal, l'eau arrive à ${fmt(vA, 2)} ${MS} dans la section S<sub>A</sub> = ${fmt(SA)} cm² ; le rétrécissement a une section S<sub>B</sub> = ${fmt(SA / k, 1)} cm².</p>`,
+  return { theme: 'Vitesse dans le rétrécissement', enonce: `<p>Dans un tube de Venturi horizontal, l'eau arrive à ${fmt(vA, 2)} ${MS} dans la section S<sub>A</sub> = ${MF.donnee(SA)} cm² ; le rétrécissement a une section S<sub>B</sub> = ${fmt(SA / k, 1)} cm².</p>`,
     parties: [nb('Calcule v<sub>B</sub>.', 'v<sub>B</sub> =', vB, MS, { calc: false, diag: x => (proche(x, vA / k, .02) ? 'Section plus petite : vitesse plus grande.' : 'S<sub>A</sub> v<sub>A</sub> = S<sub>B</sub> v<sub>B</sub>.'),
-      solution: demo([`v<sub>B</sub> = ${fr('S<sub>A</sub> × v<sub>A</sub>', 'S<sub>B</sub>')}`, `= ${fr(`${fmt(SA)} × ${fmt(vA, 2)}`, fmt(SA / k, 1))}`, `= ${fmt(vB, 2)} ${MS}`]) })] };
+      solution: demo([`v<sub>B</sub> = ${fr('S<sub>A</sub> × v<sub>A</sub>', 'S<sub>B</sub>')}`, `= ${fr(`${MF.donnee(SA)} × ${fmt(vA, 2)}`, fmt(SA / k, 1))}`, `= ${fmt(vB, 2)} ${MS}`]) })] };
 }
 function venturiP() {
   const vA = hasard([0.50, 1.0, 2.0]), vB = vA * hasard([2, 3]), dP = 500 * (vB * vB - vA * vA);
@@ -109,10 +109,10 @@ function venturiP() {
 }
 function tubes() {
   const dP = hasard([490, 980, 1960, 2450]), dh = dP / (1000 * g);
-  return { theme: 'Tubes verticaux', enonce: `<figure>${figVenturi()}</figure><p>Dans le tube de Venturi ci-dessus, parcouru par de l'eau (ρ = 1,00 × 10<sup>3</sup> kg·m<sup>−3</sup>, g = 9,81 N·kg<sup>−1</sup>), P<sub>A</sub> − P<sub>B</sub> = ${fmt(dP)} Pa.</p>`,
+  return { theme: 'Tubes verticaux', enonce: `<figure>${figVenturi()}</figure><p>Dans le tube de Venturi ci-dessus, parcouru par de l'eau (ρ = 1,00 × 10<sup>3</sup> kg·m<sup>−3</sup>, g = 9,81 N·kg<sup>−1</sup>), P<sub>A</sub> − P<sub>B</sub> = ${MF.donnee(dP)} Pa.</p>`,
     parties: [nb('Quelle est la dénivellation Δh entre les niveaux d\'eau des deux tubes verticaux ? (2 chiffres significatifs)', 'Δh =', dh, 'm', {
       diag: x => (proche(x, dh * 100, .03) ? 'Le résultat est en mètres (pas en cm).' : proche(x, dP * 1000 * g, .05) ? 'Δh = (P<sub>A</sub> − P<sub>B</sub>) / (ρ g) : on divise.' : 'Statique des fluides dans les tubes : P<sub>A</sub> − P<sub>B</sub> = ρ g Δh.'),
-      solution: demo(['P<sub>A</sub> − P<sub>B</sub> = ρ g Δh', `⟺ Δh = ${fr('P<sub>A</sub> − P<sub>B</sub>', 'ρ g')}`, `= ${fr(fmt(dP), '1,00 × 10<sup>3</sup> × 9,81')}`, `≈ ${r2(dh)} m`]) })] };
+      solution: demo(['P<sub>A</sub> − P<sub>B</sub> = ρ g Δh', `⟺ Δh = ${fr('P<sub>A</sub> − P<sub>B</sub>', 'ρ g')}`, `= ${fr(MF.donnee(dP), '1,00 × 10<sup>3</sup> × 9,81')}`, `≈ ${r2(dh)} m`]) })] };
 }
 function aileQ() {
   const q = hasard([

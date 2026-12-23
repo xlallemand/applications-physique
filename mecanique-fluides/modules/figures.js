@@ -401,13 +401,13 @@
   function figEx1() {
     let s = `<path d="M150,10 L150,30" stroke="${ENCRE2}" stroke-width="3"/><path d="M140,10 L160,10 L150,22 Z" fill="#b0177f"/><line x1="40" y1="30" x2="260" y2="30" stroke="${ENCRE2}" stroke-width="3"/>`;
     s += `<line x1="60" y1="30" x2="60" y2="104" stroke="${ENCRE3}" stroke-width="1.2"/><line x1="240" y1="30" x2="240" y2="112" stroke="${ENCRE3}" stroke-width="1.2"/>`;
-    [[60, 'Couronne en alliage'], [240, '2 kg d\'or massif']].forEach(([x, t], i) => {
+    [[60, 'Couronne en alliage'], [240, '2,00 kg d\'or massif']].forEach(([x, t], i) => {
       s += `<rect x="${x - 46}" y="92" width="92" height="50" ${EAU}/><path d="M${x - 46},70 L${x - 46},142 L${x + 46},142 L${x + 46},70" ${PAROI}/>`;
       s += i ? `<circle cx="${x}" cy="118" r="11" fill="#e3b341" stroke="${ENCRE}" stroke-width="1.5"/>` : `<path d="M${x - 16},122 L${x - 16},104 L${x - 8},112 L${x},100 L${x + 8},112 L${x + 16},104 L${x + 16},122 Z" fill="#e3b341" stroke="${ENCRE}" stroke-width="1.5"/>`;
       s += txt(x, 160, t, { c: ENCRE, g: 700, t: 11, a: 'middle' });
     });
     s += txt(150, 48, 'balance', { c: ENCRE2, g: 700, t: 11, a: 'middle' });
-    return svg(300, 168, s, 'Balance : à gauche la couronne en alliage, à droite 2 kg d\'or massif, chacun immergé dans un récipient d\'eau');
+    return svg(300, 168, s, 'Balance : à gauche la couronne en alliage, à droite 2,00 kg d\'or massif, chacun immergé dans un récipient d\'eau');
   }
   // ex. 3 : jet d'eau vertical, points 1 (sortie) et 2 (sommet)
   function figEx3() {

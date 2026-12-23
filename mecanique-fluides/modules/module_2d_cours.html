@@ -42,7 +42,7 @@
 const { exemple, hasard } = COURS;
 const { fmt, sci, proche, fr, demo, CALC, figStatique, figSurfaceLibre, figBarometre, figManometre } = MF;
 const c = h => `<span class="c">${h}</span>`;
-const r3 = x => fmt(+x.toPrecision(3));
+const r3 = x => MF.arr(x, 3);
 
 /* ---------- 1. La loi fondamentale ---------- */
 function etape1(c_) {
@@ -62,10 +62,10 @@ function etape1(c_) {
       parties: [{ type: 'sci', q: 'Calcule la pression de l\'eau à cette profondeur (3 chiffres significatifs).', label: 'P =', valeur: P, cs: 3, rel: .01, unite: 'Pa' + CALC,
         diag: x => (proche(x, 1025 * 9.81 * h, .02) ? 'Ajoute la pression en surface : P = P<sub>atm</sub> + ρ g h.' : proche(x, 1.013e5 - 1025 * 9.81 * h, .05) ? 'En descendant, la pression augmente : on ajoute ρ g h.' : 'P = P<sub>atm</sub> + ρ g h.'),
         solution: demo(['P = P<sub>atm</sub> + ρ<sub>mer</sub> g h', `= 1,013 × 10<sup>5</sup> + 1 025 × 9,81 × ${h}`, `≈ ${c(sci(P, 3) + ' Pa')}`]) }] },
-    { titre: 'Quelle profondeur ?', enonce: `<p>Un plongeur lit P = ${fmt(P2)} × 10<sup>5</sup> Pa sur son manomètre (mêmes données).</p>`,
+    { titre: 'Quelle profondeur ?', enonce: `<p>Un plongeur lit P = ${MF.donnee(P2)} × 10<sup>5</sup> Pa sur son manomètre (mêmes données).</p>`,
       parties: [{ type: 'nombre', q: 'À quelle profondeur est-il ? (3 chiffres significatifs)', label: 'h =', valeur: h2, rel: .01, signe: false, unite: 'm' + CALC,
         diag: x => (proche(x, P2 * 1e5 / (1025 * 9.81), .02) ? 'Retire d\'abord la pression en surface : ρ g h = P − P<sub>atm</sub>.' : `h = ${fr('P − P<sub>atm</sub>', 'ρ g')}.`),
-        solution: demo(['P = P<sub>atm</sub> + ρ g h', `⟺ h = ${fr('P − P<sub>atm</sub>', 'ρ g')}`, `= ${fr(`${fmt(P2)} × 10<sup>5</sup> − 1,013 × 10<sup>5</sup>`, '1 025 × 9,81')}`, `≈ ${c(r3(h2) + ' m')}`]) }] },
+        solution: demo(['P = P<sub>atm</sub> + ρ g h', `⟺ h = ${fr('P − P<sub>atm</sub>', 'ρ g')}`, `= ${fr(`${MF.donnee(P2)} × 10<sup>5</sup> − 1,013 × 10<sup>5</sup>`, '1 025 × 9,81')}`, `≈ ${c(r3(h2) + ' m')}`]) }] },
   ]);
   return carte;
 }
@@ -79,7 +79,7 @@ function etape2(c_) {
         <div class="mf-appli"><p><b>Baromètre à mercure.</b> Au sommet A du tube, il y a le vide (P<sub>A</sub> ≈ 0) ; en B, à la surface du bain, P<sub>B</sub> = P<sub>atm</sub> :</p>
           ${demo(['P<sub>A</sub> + ρ g z<sub>A</sub> = P<sub>B</sub> + ρ g z<sub>B</sub>', '⟺ P<sub>atm</sub> = ρ g (z<sub>A</sub> − z<sub>B</sub>) = ρ g h'])}<p>Mesurer h, c'est mesurer P<sub>atm</sub>.</p>${figBarometre()}</div>
         <div class="mf-appli"><p><b>Mesure de pression.</b> Dans un tube en U, la dénivellation h du liquide donne P − P<sub>atm</sub> = ρ g h.</p>${figManometre()}</div>
-        <div class="mf-appli"><p><b>Crève-tonneau de Pascal.</b> Un tube très fin et très haut est fixé sur un tonneau plein d'eau. Il suffit de quelques litres d'eau dans le tube pour faire éclater le tonneau : la pression ne dépend que de la <b>hauteur</b> d'eau (10 m d'eau : + 1 bar), pas de la quantité d'eau. Sur un couvercle de 0,20 m², cela fait une force de 2 × 10<sup>4</sup> N !</p></div>
+        <div class="mf-appli"><p><b>Crève-tonneau de Pascal.</b> Un tube très fin et très haut est fixé sur un tonneau plein d'eau. Il suffit de quelques litres d'eau dans le tube pour faire éclater le tonneau : la pression ne dépend que de la <b>hauteur</b> d'eau (10 m d'eau : + 1 bar), pas de la quantité d'eau. Sur un couvercle de 0,20 m², cela fait une force de 2,0 × 10<sup>4</sup> N !</p></div>
       </div>
     </div>`);
   const Patm = hasard([1.013, 1.000, 1.020]) * 1e5, hHg = Patm / (13.6e3 * 9.81), hEau = Patm / (1000 * 9.81);

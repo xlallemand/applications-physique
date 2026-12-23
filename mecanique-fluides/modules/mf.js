@@ -66,6 +66,10 @@
     if (e >= n) return fmt(Math.round(v));
     return v.toPrecision(n).replace('-', MOINS).replace('.', ',');
   }
+  // donnée écrite avec 2 chiffres significatifs au moins : 0.04 → 0,040 ; 2 → 2,0 ; 25 → 25 ; 1025 → 1 025
+  const donnee = v => (v !== 0 && Math.abs(v) < 100 && +v.toPrecision(2) === v ? cs(v, 2) : fmt(v));
+  // résultat écrit avec n chiffres significatifs, sans puissance de 10 : 7 → 7,0 ; 0.05 → 0,050 ; 1137.6 → 1 100
+  const arr = (v, n) => (Math.abs(v) >= Math.pow(10, n) ? fmt(+v.toPrecision(n)) : cs(v, n));
   function sci(v, c) {
     if (v === 0) return '0';
     let e = Math.floor(Math.log10(Math.abs(v)) + 1e-12), m = +(v / Math.pow(10, e)).toFixed((c || 2) - 1);
@@ -897,7 +901,7 @@
   const accueil = zone => window.SOM.accueil(zone);
 
   window.MF = Object.assign(window.MF || {}, {
-    MOINS, fmt, cs, sci, lire, proche, fr, demo, unite, o, fq, el, secouer, melanger, hasard, entre, champ, PARTIES, versCours, boutonValider, CALC,
+    MOINS, fmt, donnee, arr, cs, sci, lire, proche, fr, demo, unite, o, fq, el, secouer, melanger, hasard, entre, champ, PARTIES, versCours, boutonValider, CALC,
     question, serie, confettis, fig, monter, outil, cap,
     V, NUL, col, sys, rac, MS, MS2, KGM3, M3S, NKG, M2, M3, rho, vi, Pi, zi, Si, DV,
     ENCRE, ENCRE2, ENCRE3, COUL, POLICE, f1, flaconRond, fl, nom, txt, svg, slot,

@@ -43,7 +43,7 @@ const { exemple, hasard } = COURS;
 const { fmt, sci, proche, fr, demo, V, CALC, figBecher } = MF;
 const c = h => `<span class="c">${h}</span>`;
 const PI = V('π'), P = V('P'), G = V('g');
-const r3 = x => fmt(+x.toPrecision(3));
+const r3 = x => MF.arr(x, 3);
 
 /* ---------- 1. Comparer π et P ---------- */
 function etape1(c_) {
@@ -63,12 +63,12 @@ function etape1(c_) {
       parties: [{ type: 'choix', q: 'Que se passe-t-il ?', melanger: false, options: [{ id: 'flotte', label: `${il} remonte et flotte` }, { id: 'coule', label: `${il} coule` }], bonne: o[2],
         indices: { flotte: `ρ = ${fmt(o[1])} kg·m<sup>−3</sup> est plus grande que ρ<sub>eau</sub> : le poids l'emporte sur la poussée.`, coule: `ρ = ${fmt(o[1])} kg·m<sup>−3</sup> est plus petite que ρ<sub>eau</sub> : la poussée l'emporte sur le poids.` },
         solution: `<p>ρ ${o[2] === 'coule' ? '>' : '<'} ρ<sub>eau</sub> : ${o[2] === 'coule' ? `P > π, ${il.toLowerCase()} coule` : `π > P, ${il.toLowerCase()} remonte et flotte`}.</p>` }] },
-    { titre: 'Un objet étanche', enonce: `<p>Un objet étanche de volume ${fmt(Vb)} L et de masse ${fmt(mb)} kg est maintenu au fond d'une piscine, puis lâché (g = 9,81 N·kg<sup>−1</sup>).</p>`,
+    { titre: 'Un objet étanche', enonce: `<p>Un objet étanche de volume ${MF.donnee(Vb)} L et de masse ${MF.donnee(mb)} kg est maintenu au fond d'une piscine, puis lâché (g = 9,81 N·kg<sup>−1</sup>).</p>`,
       parties: [{ type: 'nombre', q: 'Calcule la poussée d\'Archimède (3 chiffres significatifs).', label: 'π =', valeur: pib, rel: .01, signe: false, unite: 'N' + CALC,
           diag: x => (proche(x, pib * 1000, .02) ? 'Le volume en m<sup>3</sup> : 1 L = 10<sup>−3</sup> m<sup>3</sup>.' : 'π = ρ<sub>eau</sub> × V × g.'),
           solution: demo(['π = ρ<sub>eau</sub> × V × g', `= 1 000 × ${sci(Vb * 1e-3, 2)} × 9,81`, `= ${c(r3(pib) + ' N')}`]) },
         { type: 'nombre', q: 'Calcule son poids (3 chiffres significatifs).', label: 'P =', valeur: Pb, rel: .01, signe: false, unite: 'N' + CALC,
-          diag: x => (proche(x, mb, .02) ? 'P = m × g : multiplie par g.' : 'P = m × g.'), solution: demo(['P = m × g', `= ${fmt(mb)} × 9,81`, `= ${c(r3(Pb) + ' N')}`]) },
+          diag: x => (proche(x, mb, .02) ? 'P = m × g : multiplie par g.' : 'P = m × g.'), solution: demo(['P = m × g', `= ${MF.donnee(mb)} × 9,81`, `= ${c(r3(Pb) + ' N')}`]) },
         { type: 'choix', q: 'Lâché, l\'objet :', melanger: false, options: [{ id: 'm', label: 'remonte' }, { id: 'c', label: 'reste au fond' }], bonne: pib > Pb ? 'm' : 'c',
           indice: 'Compare π et P : la plus grande des deux forces l\'emporte.', solution: `<p>${pib > Pb ? 'π > P : il remonte.' : 'π < P : il reste au fond.'}</p>` }] },
   ]);
@@ -92,7 +92,7 @@ function etape2(c_) {
     { titre: 'Un bouchon', enonce: `<p>Un bouchon de liège de volume ${Vc} cm<sup>3</sup> (ρ<sub>liège</sub> = ${rc} kg·m<sup>−3</sup>) flotte sur l'eau (ρ<sub>eau</sub> = 1 000 kg·m<sup>−3</sup>).</p>`,
       parties: [{ type: 'nombre', q: 'Calcule son volume immergé (2 chiffres significatifs).', label: 'V<sub>immergé</sub> =', valeur: vi, rel: .02, signe: false, unite: 'cm<sup>3</sup>' + CALC,
         diag: x => (proche(x, Vc * 1000 / rc, .03) ? 'V<sub>immergé</sub> × ρ<sub>eau</sub> = ρ<sub>liège</sub> × V : ρ<sub>eau</sub> multiplie V<sub>immergé</sub>, ρ<sub>liège</sub> multiplie V.' : 'π = P : V<sub>immergé</sub> × ρ<sub>eau</sub> = ρ<sub>liège</sub> × V.'),
-        solution: demo(['V<sub>immergé</sub> × ρ<sub>eau</sub> = ρ<sub>liège</sub> × V', `⟺ V<sub>immergé</sub> = ${fr('ρ<sub>liège</sub> × V', 'ρ<sub>eau</sub>')}`, `= ${fr(`${rc} × ${Vc}`, '1 000')}`, `= ${c(fmt(+vi.toPrecision(2)) + ' cm<sup>3</sup>')}`, '> ici les volumes restent en cm<sup>3</sup> : le rapport des masses volumiques n\'a pas d\'unité.']) }] },
+        solution: demo(['V<sub>immergé</sub> × ρ<sub>eau</sub> = ρ<sub>liège</sub> × V', `⟺ V<sub>immergé</sub> = ${fr('ρ<sub>liège</sub> × V', 'ρ<sub>eau</sub>')}`, `= ${fr(`${rc} × ${Vc}`, '1 000')}`, `= ${c(MF.arr(vi, 2) + ' cm<sup>3</sup>')}`, '> ici les volumes restent en cm<sup>3</sup> : le rapport des masses volumiques n\'a pas d\'unité.']) }] },
     { titre: 'La partie cachée de l\'iceberg', enonce: `<p>Un iceberg (ρ<sub>glace</sub> = 917 kg·m<sup>−3</sup>) flotte dans l'${fl[0]} (ρ = ${fmt(fl[1])} kg·m<sup>−3</sup>).</p>`,
       parties: [{ type: 'nombre', q: 'Quel pourcentage de son volume est immergé ? (3 chiffres significatifs)', label: `${fr('V<sub>immergé</sub>', 'V')} =`, valeur: fr_, rel: .01, signe: false, unite: '%' + CALC,
         diag: x => (proche(x, 100 - fr_, .03) ? 'Ça, c\'est la partie qui dépasse : on cherche la partie immergée.' : proche(x, fl[1] / 917 * 100, .02) ? 'Le rapport est ρ<sub>glace</sub> / ρ<sub>fluide</sub>, inférieur à 1.' : 'V<sub>immergé</sub> × ρ<sub>fluide</sub> = ρ<sub>glace</sub> × V : divise par V et par ρ<sub>fluide</sub>.'),
