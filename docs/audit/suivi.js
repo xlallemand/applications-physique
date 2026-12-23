@@ -638,10 +638,10 @@ window.SUIVI = {
    "dossier": "equations-physique-mobile",
    "titre": "Équations en physique (smartphone)",
    "groupe": "Autres applications",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "EPM",
-   "note": "Premier tour : 1 validées, 0 à modifier, 2 refusées",
-   "depart": "929a1ba"
+   "depart": "929a1ba",
+   "note": "1 modifications"
   },
   {
    "dossier": "forces-vitesse",
