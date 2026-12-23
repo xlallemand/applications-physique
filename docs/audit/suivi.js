@@ -161,10 +161,10 @@ window.SUIVI = {
    "dossier": "equilibre-piles",
    "titre": "Équilibre chimique et piles",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "EP",
-   "note": "Premier tour : 9 validées, 0 à modifier, 0 refusées",
-   "depart": "3a014a6"
+   "depart": "3a014a6",
+   "note": "9 modifications"
   },
   {
    "dossier": "lunette-astronomique",

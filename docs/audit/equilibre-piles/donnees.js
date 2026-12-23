@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "equilibre-piles",
  "titre": "Audit : évolution spontanée et piles",
  "date": "22/12/2026, branche TSpe",
- "resume": "<p>Application solide : progression claire de l'équilibre jusqu'à la capacité d'une pile, erreurs expliquées, exercices bien découpés. Un exercice repose sur une solution impossible à préparer, trois calculs refusent la réponse affichée, et les schémas de piles sont illisibles sur téléphone.</p><p><b>9 propositions</b> (EP-01 à EP-09). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>9 modifications réalisées</b>. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : 18 pages sans erreur à 390 et 1280 px, 10 exercices ouverts, repris et terminés à 390 px, réponses affichées acceptées, aucun choix en double, typographie. Non testé : téléphone réel, Safari sur iPhone.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture du texte affiché par les 9 cours, les 3 séries, les 10 exercices et les 3 fiches, réponses et corrections comprises.",
   "18 pages ouvertes à 1280 px et 390 px : aucune erreur JavaScript, aucun débordement de la page.",
@@ -23,11 +23,12 @@ window.AUDIT = {
    "prop": "Remplacer par une solution de nitrate d'argent (Ag<sup>+</sup> + NO<sub>3</sub><sup>−</sup>). Aucun calcul ne change.",
    "ou": "modules/exercices.js, ligne 89",
    "page": "modules/module_4.html",
-   "commit": "",
+   "commit": "5987de7",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Nitrate d'argent (Ag<sup>+</sup> + NO<sub>3</sub><sup>−</sup>) dans l'énoncé."
   },
   {
    "id": "EP-02",
@@ -39,11 +40,12 @@ window.AUDIT = {
    "prop": "Redessiner la pile plus étroite avec des textes à 11 px au moins ; les étiquettes longues passent dans une légende.",
    "ou": "modules/figures.js, ep.js",
    "page": "modules/module_3b_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "e6b56f1",
+   "avant": "captures/02.jpg",
+   "apres": "captures/02-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Sous 520 px de large, la pile, l'expérience zinc-cuivre, l'équilibre dynamique et l'axe de Q<sub>r</sub> sont redessinés : textes à 11 px environ, indices et exposants à 8 px. Rôles et demi-équations passent dans une légende sous le schéma."
   },
   {
    "id": "EP-03",
@@ -55,11 +57,12 @@ window.AUDIT = {
    "prop": "Accepter tout arrondi correct à 2 chiffres significatifs, en plus de la tolérance actuelle.",
    "ou": "module_1b_cours.html, module_1_questions.html, module_3_questions.html",
    "page": "modules/module_3_questions.html",
-   "commit": "",
+   "commit": "7873ece",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Tout arrondi correct à 2 chiffres significatifs au moins est accepté."
   },
   {
    "id": "EP-04",
@@ -71,11 +74,12 @@ window.AUDIT = {
    "prop": "Trois lignes au cours 3d et une question en série 3 : « La pile ne débite plus. Que vaut Q<sub>r</sub> ? »",
    "ou": "modules/module_3d_cours.html",
    "page": "modules/module_3d_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "a930bb7",
+   "avant": "captures/04.jpg",
+   "apres": "captures/04-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Encadré « Pile usée » au cours 3d et une 11<sup>e</sup> question en série 3, avec une explication par mauvais choix."
   },
   {
    "id": "EP-05",
@@ -87,11 +91,12 @@ window.AUDIT = {
    "prop": "Garder les questions déjà faites dans le navigateur et proposer « Reprendre à la question n ».",
    "ou": "modules/module_4.html",
    "page": "modules/module_4.html",
-   "commit": "",
+   "commit": "6240848",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Un exercice commencé reprend à la question où l'on s'est arrêté."
   },
   {
    "id": "EP-06",
@@ -103,11 +108,12 @@ window.AUDIT = {
    "prop": "Mélanger les choix à chaque ouverture, sauf « sens direct / sens indirect ».",
    "ou": "cours, exercices.js, séries",
    "page": "modules/module_4.html",
-   "commit": "",
+   "commit": "03a0de0",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Choix mélangés. L'ordre reste fixe pour sens direct / sens indirect et pour les électrodes de gauche et de droite."
   },
   {
    "id": "EP-07",
@@ -119,11 +125,12 @@ window.AUDIT = {
    "prop": "Une phrase par mauvais choix. Exemple : « Al<sup>3+</sup> + 3 e<sup>−</sup> = Al est une réduction : elle aurait lieu à la borne +. »",
    "ou": "modules/exercices.js",
    "page": "modules/module_4.html",
-   "commit": "",
+   "commit": "34d4af9",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Une explication par mauvais choix."
   },
   {
    "id": "EP-08",
@@ -135,11 +142,12 @@ window.AUDIT = {
    "prop": "Réduire la colonne du solvant et laisser une colonne à la flèche.",
    "ou": "modules/simulateur.js",
    "page": "modules/module_1_simulation.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "e6a15b1",
+   "avant": "captures/08.jpg",
+   "apres": "captures/08-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Une place est réservée à la flèche, la colonne du solvant est réduite et une valeur peut passer sur deux lignes. Plus rien ne déborde à 390 ni à 360 px, à l'état initial comme à l'équilibre."
   },
   {
    "id": "EP-09",
@@ -151,11 +159,13 @@ window.AUDIT = {
    "prop": "Écrire 0,020 ; 0,30 ; 0,20. Correction automatique des espaces.",
    "ou": "séries 1 et 3, cours 1b, 3a, 3d",
    "page": "modules/module_3d_cours.html",
-   "commit": "",
+   "commit": "c27e5fe",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Données à 2 chiffres significatifs dans les séries 1 et 3 et les cours 1a, 1b, 1c, 3a et 3d ; espaces insécables ajoutées."
   }
- ]
+ ],
+ "phase": "resultat"
 };
