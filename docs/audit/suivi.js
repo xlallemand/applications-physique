@@ -278,10 +278,10 @@ window.SUIVI = {
    "dossier": "double-periodicite",
    "titre": "Double périodicité d'une onde",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "DP",
-   "note": "Premier tour : 3 validées, 0 à modifier, 0 refusées",
-   "depart": "3a014a6"
+   "depart": "3a014a6",
+   "note": "3 modifications"
   },
   {
    "dossier": "audiogramme",
