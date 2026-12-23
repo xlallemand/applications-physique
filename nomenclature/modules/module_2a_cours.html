@@ -20,7 +20,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 2 · COURS 1 / 4</span>
+    <span class="er-badge">MODULE 2 · COURS 1 / 4</span>
     <h2 class="er-titre">Les alcanes à chaîne linéaire</h2>
     <p class="er-contexte">Les <b>alcanes</b> ne contiennent que des atomes de carbone et d'hydrogène, liés par des liaisons simples. Les noms des <b>dix premiers</b> sont à connaître par cœur : ils servent à nommer toutes les molécules.</p>
   </div>
@@ -49,13 +49,13 @@ function etape1(c) {
       <div class="cle"><p><b class="cle-titre">Définition.</b> Un <b>alcane</b> est un hydrocarbure <b>saturé</b> : il ne contient que des atomes C et H, liés par des <b>liaisons simples</b>. À <b>chaîne ouverte</b> (pas de cycle), sa formule brute est <b>C<sub>n</sub>H<sub>2n+2</sub></b> (n : nombre de C).</p></div>
     </div>
     ${exemple(`<div class="nom-mols">${molHTML('CCC', { titre: 'Propane', ecriture: 'semi' })}</div>
-      <p>Le propane a 3 C : 2 × 3 + 2 = 8 H, formule brute C<sub>3</sub>H<sub>8</sub>. On le vérifie : 3 + 2 + 3 = 8 H.</p>`)}`);
+      <p>Le propane a 3 C : 2 × 3 + 2 = 8 H, formule brute C<sub>3</sub>H<sub>8</sub>. On le vérifie : 3 + 2 + 3 = 8 H.</p>`)}`);
   const [a, b] = melanger([4, 5, 6, 7, 8]).slice(0, 2);
   c.aToi(carte, [
     { titre: `Un alcane à ${a} C`, parties: [partieBrute(NOM.mol(lineaire(a)), { ecriture: 'semi', partie: { q: `Écris la formule brute de l'alcane à chaîne ouverte qui a ${a} atomes de carbone.`,
-      diag: v => (/H/.test(v) && !v.includes(String(2 * a + 2)) ? `H : 2 × ${a} + 2.` : `C<sub>n</sub>H<sub>2n+2</sub> avec n = ${a}.`) } })] },
-    { titre: 'Combien de C ?', parties: [{ type: 'nombre', q: `Un alcane a pour formule brute C<sub>n</sub>H<sub>${2 * b + 2}</sub>. Combien a-t-il d'atomes de carbone ?`, label: 'n =', valeur: b, entier: true, signe: false, tol: 0,
-      diag: v => (v === 2 * b + 2 ? 'Ça, c\'est le nombre de H.' : `2n + 2 = ${2 * b + 2}, donc 2n = ${2 * b}.`), solution: `<p>2n + 2 = ${2 * b + 2} : n = <b>${b}</b>.</p>` }] },
+      diag: v => (/H/.test(v) && !v.includes(String(2 * a + 2)) ? `H : 2 × ${a} + 2.` : `C<sub>n</sub>H<sub>2n+2</sub> avec n = ${a}.`) } })] },
+    { titre: 'Combien de C ?', parties: [{ type: 'nombre', q: `Un alcane a pour formule brute C<sub>n</sub>H<sub>${2 * b + 2}</sub>. Combien a-t-il d'atomes de carbone ?`, label: 'n =', valeur: b, entier: true, signe: false, tol: 0,
+      diag: v => (v === 2 * b + 2 ? 'Ça, c\'est le nombre de H.' : `2n + 2 = ${2 * b + 2}, donc 2n = ${2 * b}.`), solution: `<p>2n + 2 = ${2 * b + 2} : n = <b>${b}</b>.</p>` }] },
   ]);
   return carte;
 }

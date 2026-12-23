@@ -20,7 +20,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 2 · COURS 2 / 4</span>
+    <span class="er-badge">MODULE 2 · COURS 2 / 4</span>
     <h2 class="er-titre">Nommer un alcane ramifié</h2>
     <p class="er-contexte">Le nom d'un alcane ramifié se construit en trois étapes : trouver la <b>chaîne la plus longue</b> (elle donne la fin du nom), <b>numéroter</b>, puis écrire les <b>ramifications</b> dans l'ordre alphabétique.</p>
   </div>
@@ -85,7 +85,7 @@ function etape2(c) {
   const carte = c.carte('2. Numéroter, regrouper les ramifications identiques');
   c.ajouter(carte, `<div class="cours-bloc">
       <div class="cle"><p><b class="cle-titre">Étape 2.</b> On numérote la chaîne principale <b>par la droite ou par la gauche</b>, pour que les numéros des ramifications soient <b>les plus petits possibles</b>.</p>
-        <p>Les ramifications identiques sont regroupées : <b>di</b> (2), <b>tri</b> (3), <b>tétra</b> (4), <b>penta</b>, <b>hexa</b>, avec un numéro pour chacune. 2,3,5-triméthyl… = un –CH₃ sur les carbones 2, 3 et 5.</p></div>
+        <p>Les ramifications identiques sont regroupées : <b>di</b> (2), <b>tri</b> (3), <b>tétra</b> (4), <b>penta</b>, <b>hexa</b>, avec un numéro pour chacune. 2,3,5-triméthyl… = un –CH₃ sur les carbones 2, 3 et 5.</p></div>
     </div>
     ${exemple(`<div class="nom-mols">${molHTML('CC(C)C(C)CCC', { nom: true })}${molHTML('CCCCC(C)C(C)(C)CCC', { nom: true })}${molHTML('CC(C)C(C)(C)C(C)CC', { nom: true })}</div>
       <p>2,3-diméthylhexane : en numérotant par l'autre bout, on aurait 4,5 : plus grands. Deux méthyl sur le même C : deux numéros (4,4).</p>`)}`);

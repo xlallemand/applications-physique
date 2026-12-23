@@ -78,7 +78,7 @@
   // « En cours : question 5 / 9 »
   function texteEnCours(e, so) {
     const n = partiesDe(so || e).length, d = enCours(cleDe(e, so), n);
-    return d ? `En cours : ${mot()} ${d.length + 1} / ${n}` : '';
+    return d ? `En cours : ${mot()} ${d.length + 1} / ${n}` : '';
   }
   // évite qu'un double appui sur « Exercice suivant » réponde à la nouvelle question
   function pause() {
@@ -93,13 +93,13 @@
     const res = lire();
     O.app.innerHTML = `<div class="er-card"><span class="er-badge">${O.badge} · EXERCICES</span><h2 class="er-titre">${O.titre || 'Les exercices de la feuille'}</h2>
         <p class="er-contexte">${O.intro}</p>
-        <p class="er-petit" style="margin-top:8px">Barème de chaque ${mot()} : 2 points juste du premier coup, 1 point après une erreur, 0 point si tu regardes la correction. Si tu t'arrêtes en route, tu pourras reprendre à la même ${mot()}.</p></div>
+        <p class="er-petit" style="margin-top:8px">Barème de chaque ${mot()} : 2 points juste du premier coup, 1 point après une erreur, 0 point si tu regardes la correction. Si tu t'arrêtes en route, tu pourras reprendre à la même ${mot()}.</p></div>
       ${O.moteur.GROUPES_EX.map(g => `<div class="er-card ph-ex-groupe"><h3 class="cours-titre">${g.titre}</h3><div class="ph-ex-liste">
         ${EX.filter(e => e.groupe === g.id).map(e => {
           const r = res[e.id], b = e.sous ? bilanSous(e) : null;
           return `<button type="button" class="ph-ex-carte${r ? ' fait' : ''}" data-id="${e.id}">
             <span class="ph-ex-num">${r ? '✓' : num(e)}</span>
-            <span><span class="ph-ex-titre" style="display:block">${O.nu ? '' : `Exercice ${num(e)} : `}${e.titre}</span><span class="ph-ex-desc" style="display:block">${e.desc}</span>
+            <span><span class="ph-ex-titre" style="display:block">${O.nu ? '' : `Exercice ${num(e)} : `}${e.titre}</span><span class="ph-ex-desc" style="display:block">${e.desc}</span>
             ${score(r ? `Meilleur score : ${r.pts} / ${r.max}` : b && b.n ? `${b.n} partie${b.n > 1 ? 's' : ''} faite${b.n > 1 ? 's' : ''} sur ${e.sous.length}` : '')}${e.sous ? '' : score(texteEnCours(e))}</span></button>`;
         }).join('')}</div></div>`).join('')}`;
     O.app.querySelectorAll('.ph-ex-carte').forEach(b => { b.onclick = () => ouvrir(EX.findIndex(e => e.id === b.dataset.id)); });

@@ -390,7 +390,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : relis le cours, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${opts.revoir ? `<a class="btn-secondary" style="text-decoration:none" href="${opts.revoir.href}">${opts.revoir.label}</a>` : ''}
@@ -615,7 +615,7 @@
         const act = el('div', 'er-actions orga-actions-partie', `<button type="button" class="btn-primary">Ajouter cet isomère</button>${combien ? '' : '<button type="button" class="btn-secondary">Je les ai tous</button>'}`);
         zone.appendChild(act);
         const maj = () => {
-          compte.innerHTML = combien ? `Isomères trouvés : <b>${trouves.length} / ${n}</b>` : `Isomères trouvés : <b>${trouves.length}</b>`;
+          compte.innerHTML = combien ? `Isomères trouvés : <b>${trouves.length} / ${n}</b>` : `Isomères trouvés : <b>${trouves.length}</b>`;
           liste.innerHTML = trouves.map((i, k) => vignette(cibles[i], k + 1)).join('');
         };
         const finir = note => { act.remove(); z.remove(); api.reussi(note); };
@@ -721,7 +721,7 @@
     alcane: ['alcanes', '', 'aucun groupe', 'seulement des C et des H, liaisons simples', 'CCC(C)C'],
     alcene: ['alcènes', 'C=C', 'double liaison C=C', '', 'C=CCC(C)C'],
     alcool: ['alcools', '–OH', 'groupe hydroxyle', 'sur un C qui ne porte pas de =O', 'CC(C)(C)O'],
-    halogeno: ['halogénoalcanes', '–X', 'groupe halogéno', 'X = F, Cl, Br ou I', 'CCC(C)CC(C)Br'],
+    halogeno: ['halogénoalcanes', '–X', 'groupe halogéno', 'X = F, Cl, Br ou I', 'CCC(C)CC(C)Br'],
     amine: ['amines', '–N', 'groupe amine', 'N lié seulement à des C (et à des H), sans C=O', 'CCCCCN'],
     aldehyde: ['aldéhydes', 'C=O', 'groupe carbonyle', 'C=O en bout de chaîne (le C porte un H)', 'CC=O'],
     cetone: ['cétones', 'C=O', 'groupe carbonyle', 'C=O entre deux C', 'CCCC(C)=O'],
@@ -853,7 +853,7 @@
     const lignesH = Cs.map(i => {
       const nv = O.adjacence(m)[i].length, traits = O.somme(m, i), h = O.nbH(m, i), dbl = traits > nv;
       const quoi = nv === 1 ? 'bout de trait' : 'sommet';
-      return `<li><b>${nomC(i)}</b> (${quoi}) : ${traits} trait${traits > 1 ? 's' : ''}${dbl ? ' (une double liaison compte pour 2)' : ''} → 4 − ${traits} = <b>${h} H</b></li>`;
+      return `<li><b>${nomC(i)}</b> (${quoi}) : ${traits} trait${traits > 1 ? 's' : ''}${dbl ? ' (une double liaison compte pour 2)' : ''} → 4 − ${traits} = <b>${h} H</b></li>`;
     }).join('');
     const autres = m.atomes.map((a, i) => i).filter(i => m.atomes[i].el !== 'C');
     const txtAutres = autres.length ? autres.map(i => { const h = O.nbH(m, i); return `<b>${O.etiquetteH(m.atomes[i].el, h, true)}</b> : 1 ${m.atomes[i].el}${h ? ` et ${h} H` : ''}`; }).join(' ; ') : 'aucun';

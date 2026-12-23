@@ -69,7 +69,7 @@
           ] },
           { id: 'nom-1a-classif', type: 'savoir', competence: 'Retrouver le nombre de liaisons avec la classification : cases vers la droite jusqu\'à la colonne des gaz nobles', faces: [
             { q: `<p>Comment retrouver le nombre de liaisons d'un atome avec la classification périodique ?</p>${fig(F.classifSans)}`,
-              r: `<p><b>Nombre de liaisons = nombre de cases vers la droite jusqu'à la colonne des gaz nobles.</b></p>${fig(F.classif)}<p>C : 4 cases jusqu'au néon, 4 liaisons.</p>` },
+              r: `<p><b>Nombre de liaisons = nombre de cases vers la droite jusqu'à la colonne des gaz nobles.</b></p>${fig(F.classif)}<p>C : 4 cases jusqu'au néon, 4 liaisons.</p>` },
           ] },
         ] },
       { id: 'm1b', module: 1, titre: 'Les trois écritures', apres: ['module_1b_cours'], cartes: [
@@ -103,7 +103,7 @@
           ] },
           { id: 'nom-2a-brute', type: 'formule', competence: 'Connaître la formule brute des alcanes CₙH₂ₙ₊₂ (n : nombre de C)', faces: [
             { q: '<p>La formule brute d\'un alcane à chaîne ouverte ?</p><small>Que représente n ?</small>',
-              r: `${formule('C<sub>n</sub>H<sub>2n+2</sub>')}<p class="rev-unites">n : nombre d'atomes de carbone</p><p>Exemple : pentane, n = 5 : C<sub>5</sub>H<sub>12</sub>.</p>` },
+              r: `${formule('C<sub>n</sub>H<sub>2n+2</sub>')}<p class="rev-unites">n : nombre d'atomes de carbone</p><p>Exemple : pentane, n = 5 : C<sub>5</sub>H<sub>12</sub>.</p>` },
             { q: '<p>Données : un alcane à chaîne ouverte, à n atomes de carbone. Que peux-tu écrire ? Avec quelle formule ?</p>',
               r: `<p><b>Sa formule brute</b>, avec 2n + 2 atomes H :</p>${formule('C<sub>n</sub>H<sub>2n+2</sub>')}` },
           ] },
@@ -140,9 +140,9 @@
       { id: 'm3a', module: 3, titre: 'Alcènes, alcools, halogénoalcanes, amines', apres: ['module_3a_cours'], cartes: [
           { id: 'nom-3a-groupe', type: 'definition', competence: 'Donner les synonymes de famille (classe fonctionnelle) et de groupe fonctionnel (groupe caractéristique)', faces: [
             { q: '<p>Quel autre nom pour une <b>famille</b> de molécules ? Et pour un <b>groupe fonctionnel</b> ?</p>',
-              r: '<p>Famille = <b>classe fonctionnelle</b>.</p><p>Groupe fonctionnel = <b>groupe caractéristique</b> (le plus utilisé).</p>' },
+              r: '<p>Famille = <b>classe fonctionnelle</b>.</p><p>Groupe fonctionnel = <b>groupe caractéristique</b> (le plus utilisé).</p>' },
             { q: '<p>Quel autre nom pour une <b>classe fonctionnelle</b> ? Et pour un <b>groupe caractéristique</b> ?</p>',
-              r: '<p>Classe fonctionnelle = <b>famille</b>.</p><p>Groupe caractéristique = <b>groupe fonctionnel</b>.</p>' },
+              r: '<p>Classe fonctionnelle = <b>famille</b>.</p><p>Groupe caractéristique = <b>groupe fonctionnel</b>.</p>' },
           ] },
         ] },
       { id: 'm3d', module: 3, titre: 'Nommer alcènes, alcools, halogénoalcanes, aldéhydes, cétones, acides carboxyliques', apres: ['module_3d_cours'], cartes: [

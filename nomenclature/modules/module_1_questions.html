@@ -53,7 +53,7 @@ const G = {
     const parties = [{ type: 'choix', q: `Combien de liaisons fait ${nom} dans une molécule ?`, options: [o('1', '1'), o('2', '2'), o('3', '3'), o('4', '4')], bonne: String(l), melanger: false,
       indice: 'Règle de l\'octet (4 doublets en tout), duet pour H : H 1 liaison, C 4, N 3, O 2, halogènes 1.', solution: `<p>${x} : <b>${l} liaison${l > 1 ? 's' : ''}</b>.</p>` }];
     if (x !== 'H') parties.push({ type: 'choix', q: 'Combien de doublets non liants porte-t-il ?', options: [o('0', '0'), o('1', '1'), o('2', '2'), o('3', '3')], bonne: String(nl), melanger: false,
-      indice: `4 doublets en tout, dont ${l} liant${l > 1 ? 's' : ''}.`, solution: `<p>4 − ${l} = <b>${nl}</b> doublet${nl > 1 ? 's' : ''} non liant${nl > 1 ? 's' : ''}.</p>` });
+      indice: `4 doublets en tout, dont ${l} liant${l > 1 ? 's' : ''}.`, solution: `<p>4 − ${l} = <b>${nl}</b> doublet${nl > 1 ? 's' : ''} non liant${nl > 1 ? 's' : ''}.</p>` });
     return { theme: 'Liaisons et doublets', parties };
   },
   // position dans la classification
