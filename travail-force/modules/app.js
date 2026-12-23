@@ -605,7 +605,7 @@
       ],
       solution: 'Une force qui aide le déplacement a un travail <b>moteur</b> (W > 0) ; une force qui s\'y oppose, un travail <b>résistant</b> (W < 0) ; une force perpendiculaire au déplacement, un travail <b>nul</b>.' },
     { type: 'choix', enonce: '<p>Les quatre forces ont la même valeur. Quel personnage transmet le <b>plus d\'énergie</b> au wagon (le plus grand travail) ?</p>',
-      options: [1, 2, 3, 4].map(n => [n, `Personnage ${n}`]), bonne: 1,
+      ordre: true, options: [1, 2, 3, 4].map(n => [n, `Personnage ${n}`]), bonne: 1,
       indices: { 2: `${F_(2)} tire en biais : seule une partie de sa force sert à faire avancer le wagon.`, 3: `${F_(3)} freine le wagon : son travail est résistant.`, 4: `${F_(4)} ne sert à rien : son travail est nul.` },
       solution: `${F_(1)} tire exactement dans le sens du déplacement : toute sa force sert à faire avancer le wagon. Son travail est le plus grand.` },
     { type: 'texte', html: '<div class="callout-accent tf-msg-in">Le travail dépend de la <b>direction</b> de la force par rapport au déplacement (l\'angle α). Dépend-il aussi de la <b>valeur F</b> de la force et de la <b>longueur AB</b> du déplacement ? Une seule personne tire maintenant le wagon : à toi de mesurer.</div>' },

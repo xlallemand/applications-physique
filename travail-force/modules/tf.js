@@ -108,6 +108,13 @@
     return { el: d, input };
   }
 
+  // ordre au hasard des choix (q.ordre : liste ordonnée, laissée telle quelle)
+  function melange(t) {
+    const r = t.slice();
+    for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; }
+    return r;
+  }
+
   /* ---------- Une question (sans points) ---------- */
   function question(zone, q) {
     const boite = el('div', 'tf-q');
@@ -148,7 +155,7 @@
     let verrouiller = () => {};
 
     if (q.type === 'choix') {
-      rep.innerHTML = `<div class="tf-choix">${q.options.map(([v, t]) => `<button type="button" class="btn-secondary" data-v="${v}">${t}</button>`).join('')}</div>`;
+      rep.innerHTML = `<div class="tf-choix">${(q.ordre ? q.options : melange(q.options)).map(([v, t]) => `<button type="button" class="btn-secondary" data-v="${v}">${t}</button>`).join('')}</div>`;
       rep.querySelectorAll('[data-v]').forEach(b => {
         b.onclick = () => {
           if (fini) return;
