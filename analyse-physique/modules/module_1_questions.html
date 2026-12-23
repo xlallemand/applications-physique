@@ -89,7 +89,7 @@ function attribuer() {
 function empreinte() {
   return { theme: 'Zone d\'empreinte', parties: [fq.choix('Un spectre IR présente de nombreuses bandes entre 400 et 1 500 cm<sup>−1</sup>. Que faire de ces bandes ?', [
       o('ok', 'On ne les exploite pas : c\'est l\'empreinte de la molécule'), o('ch', 'Ce sont les C–H : on les compte pour connaître le nombre de carbones'), o('co', 'On les attribue aux liaisons C=O et O–H')], 'ok',
-    { melanger: false, colonne: true, indices: { ch: 'Les C–H sont vers 2 900 – 3 100 cm<sup>−1</sup>, pas sous 1 500.', co: 'C=O (1 650 – 1 750) et O–H (2 500 – 3 650) sont au-dessus de 1 500 cm<sup>−1</sup>.' },
+    { colonne: true, indices: { ch: 'Les C–H sont vers 2 900 – 3 100 cm<sup>−1</sup>, pas sous 1 500.', co: 'C=O (1 650 – 1 750) et O–H (2 500 – 3 650) sont au-dessus de 1 500 cm<sup>−1</sup>.' },
       solution: '<p>Sous 1 500 cm<sup>−1</sup>, les bandes sont nombreuses et difficiles à attribuer : c\'est l\'<b>empreinte</b>, propre à chaque molécule. On exploite les bandes au-dessus de 1 500 cm<sup>−1</sup>.</p>' })] };
 }
 // 6. gaz ou phase condensée
@@ -105,7 +105,7 @@ function phase() {
 function liaisonH() {
   return { theme: 'Liaison hydrogène', parties: [fq.choix('Pourquoi la bande O–H d\'un alcool liquide est-elle large et décalée vers 3 300 cm<sup>−1</sup> ?', [
       o('ok', 'Les groupes O–H sont liés entre eux par des liaisons hydrogène, qui affaiblissent les liaisons O–H'), o('m', 'Les molécules sont plus nombreuses dans un liquide'), o('d', 'La liaison O–H est plus forte dans un liquide')], 'ok',
-    { melanger: false, colonne: true, indices: { m: 'Plus de molécules rend la bande plus intense, pas plus large ni décalée.', d: 'C\'est l\'inverse : la liaison hydrogène affaiblit la liaison O–H, qui absorbe à un nombre d\'onde plus petit.' },
+    { colonne: true, indices: { m: 'Plus de molécules rend la bande plus intense, pas plus large ni décalée.', d: 'C\'est l\'inverse : la liaison hydrogène affaiblit la liaison O–H, qui absorbe à un nombre d\'onde plus petit.' },
       solution: '<p>Dans un liquide, chaque H d\'un groupe O–H est attiré par un O d\'une molécule voisine (liaison hydrogène) : la liaison O–H est affaiblie, de façon différente d\'une molécule à l\'autre. La bande descend vers 3 200 – 3 400 cm<sup>−1</sup> et s\'élargit.</p>' })] };
 }
 // 8. aldéhyde ou cétone
