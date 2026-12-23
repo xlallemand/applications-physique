@@ -70,26 +70,28 @@ function valeurAQCM() {
 }
 
 /* ---------- Calculs (une valeur est donnée à i) ---------- */
+// chiffres significatifs affichés : 2, ou 3 quand le calcul tombe juste avec trois chiffres (−12,5)
+const nc = v => (Math.abs(+v.toPrecision(3) - v) < 1e-9 * Math.abs(v) && Math.abs(+v.toPrecision(2) - v) > 1e-9 * Math.abs(v) ? 3 : 2);
 function calculV() {
   if (Math.random() < .5) {
     const d = hasard([12, 15, 18, 20, 24, 30, 36]), tau = hasard([20, 40, 50, 60, 100]), v = (d / 100) / (tau / 1000), i = entre(2, 6);
     return { theme: 'Calcul approché de la vitesse', consigne: `Sur une chronophotographie, M<sub>${i}</sub>M<sub>${i + 1}</sub> = ${d} cm et τ = ${tau} ms. Calcule v<sub>${i}</sub>.`,
-      parties: [{ type: 'nombre', label: `v<sub>${i}</sub> =`, valeur: v, rel: .02, cs: 2, unite: MS,
+      parties: [{ type: 'nombre', label: `v<sub>${i}</sub> =`, valeur: v, rel: .02, cs: nc(v), unite: MS,
         diag: w => (CIN.proche(w, d / (tau / 1000), .02) ? `Convertis la distance en mètres : ${d} cm = ${fmt(d / 100)} m.` : CIN.proche(w, (d / 100) / tau, .02) ? `Convertis la durée en secondes : ${tau} ms = ${fmt(tau / 1000)} s.` : CIN.proche(w, d / tau, .02) ? 'Convertis en mètres et en secondes.' : null),
-        indice: `v<sub>${i}</sub> = M<sub>${i}</sub>M<sub>${i + 1}</sub> / τ, avec la distance en m et τ en s.`, solution: `v<sub>${i}</sub> = ${fr(fmt(d / 100), fmt(tau / 1000))} = ${CIN.cs(v, 2)} ${MS}` }] };
+        indice: `v<sub>${i}</sub> = M<sub>${i}</sub>M<sub>${i + 1}</sub> / τ, avec la distance en m et τ en s.`, solution: `v<sub>${i}</sub> = ${fr(fmt(d / 100), fmt(tau / 1000))} = ${CIN.cs(v, nc(v))} ${MS}` }] };
   }
   const i = entre(2, 8), x1 = entre(10, 40) / 10, dx = entre(5, 30) / 100, dt = hasard([.04, .05, .1]), v = dx / dt;
   return { theme: 'Calcul approché de la vitesse', consigne: `Dans un tableur : x<sub>${i}</sub> = ${fmt(x1, 2)} m, x<sub>${i + 1}</sub> = ${fmt(x1 + dx, 2)} m et t<sub>${i + 1}</sub> − t<sub>${i}</sub> = ${fmt(dt)} s. Calcule v<sub>x,${i}</sub>.`,
-    parties: [{ type: 'nombre', label: `v<sub>x,${i}</sub> =`, valeur: v, rel: .02, cs: 2, unite: MS,
+    parties: [{ type: 'nombre', label: `v<sub>x,${i}</sub> =`, valeur: v, rel: .02, cs: nc(v), unite: MS,
       diag: w => (Math.abs(w - dx) < .005 ? `Tu as calculé x<sub>${i + 1}</sub> − x<sub>${i}</sub> : il faut encore diviser par la durée.` : null),
-      indice: `v<sub>x,${i}</sub> = (x<sub>${i + 1}</sub> − x<sub>${i}</sub>) / (t<sub>${i + 1}</sub> − t<sub>${i}</sub>).`, solution: `v<sub>x,${i}</sub> = ${fr(`${fmt(x1 + dx, 2)} − ${fmt(x1, 2)}`, fmt(dt))} = ${CIN.cs(v, 2)} ${MS}` }] };
+      indice: `v<sub>x,${i}</sub> = (x<sub>${i + 1}</sub> − x<sub>${i}</sub>) / (t<sub>${i + 1}</sub> − t<sub>${i}</sub>).`, solution: `v<sub>x,${i}</sub> = ${fr(`${fmt(x1 + dx, 2)} − ${fmt(x1, 2)}`, fmt(dt))} = ${CIN.cs(v, nc(v))} ${MS}` }] };
 }
 function calculA() {
   const i = entre(2, 8), v1 = entre(10, 40) / 10, dv = hasard([-1, 1]) * entre(2, 12) / 10, dt = hasard([.04, .05, .1, .2]), a = dv / dt;
   return { theme: 'Calcul approché de l\'accélération', consigne: `Dans un tableur : v<sub>x,${i}</sub> = ${fmt(v1, 1)} ${MS}, v<sub>x,${i + 1}</sub> = ${fmt(v1 + dv, 1)} ${MS} et t<sub>${i + 1}</sub> − t<sub>${i}</sub> = ${fmt(dt)} s. Calcule a<sub>x,${i}</sub>.`,
-    parties: [{ type: 'nombre', label: `a<sub>x,${i}</sub> =`, valeur: a, rel: .02, cs: 2, unite: MS2,
+    parties: [{ type: 'nombre', label: `a<sub>x,${i}</sub> =`, valeur: a, rel: .02, cs: nc(a), unite: MS2,
       diag: w => (Math.abs(w - dv) < .005 ? 'Tu as calculé la variation de vitesse : il faut encore diviser par la durée.' : Math.abs(w + a) < 1e-6 + Math.abs(a) * .02 ? `Attention au signe : on calcule v<sub>x,${i + 1}</sub> − v<sub>x,${i}</sub>.` : null),
-      indice: `a<sub>x,${i}</sub> = (v<sub>x,${i + 1}</sub> − v<sub>x,${i}</sub>) / (t<sub>${i + 1}</sub> − t<sub>${i}</sub>).`, solution: `a<sub>x,${i}</sub> = ${fr(`${fmt(v1 + dv, 1)} − ${fmt(v1, 1)}`, fmt(dt))} = ${CIN.cs(a, 2)} ${MS2}` }] };
+      indice: `a<sub>x,${i}</sub> = (v<sub>x,${i + 1}</sub> − v<sub>x,${i}</sub>) / (t<sub>${i + 1}</sub> − t<sub>${i}</sub>).`, solution: `a<sub>x,${i}</sub> = ${fr(`${fmt(v1 + dv, 1)} − ${fmt(v1, 1)}`, fmt(dt))} = ${CIN.cs(a, nc(a))} ${MS2}` }] };
 }
 
 /* ---------- Tracés ---------- */
