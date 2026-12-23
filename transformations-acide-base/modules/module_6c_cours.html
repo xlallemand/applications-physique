@@ -88,7 +88,8 @@ new COURS.Cours(document.getElementById('etapes'), [
         <div class="cle"><p><b class="cle-titre">Dans les exercices</b>, on considère toujours que la relation pH = ${M}log(${H3O} / c°) est valable.</p></div>
       </div>`);
     // pH mesuré et pH théorique en fonction de −log([H3O+]/c°)
-    const o = TAB.repere({ xmin: 0, xmax: 5.6, ymin: 0, ymax: 7, w: 560, h: 330, m: { g: 40, d: 24, h: 40, b: 46 } });
+    // sur téléphone, dessin à la largeur de l'écran : les textes gardent leur taille (12 px au moins)
+    const tel = innerWidth < 560, o = TAB.repere({ xmin: 0, xmax: 5.6, ymin: 0, ymax: 7, w: tel ? 282 : 560, h: tel ? 340 : 330, m: { g: tel ? 24 : 40, d: tel ? 12 : 24, h: tel ? 56 : 40, b: 46 } });
     const { px, py } = o;
     let s = `<rect x="${px(0)}" y="${py(7)}" width="${px(1) - px(0)}" height="${py(0) - py(7)}" class="ph-zone-rouge"/>`;
     for (let x = 1; x <= 5; x++) s += `<line x1="${px(x)}" y1="${py(0)}" x2="${px(x)}" y2="${py(7)}" class="ph-grille"/><text x="${px(x)}" y="${py(0) + 18}" text-anchor="middle" class="ph-graduation">${x}</text>`;
@@ -100,9 +101,9 @@ new COURS.Cours(document.getElementById('etapes'), [
     [[0, .32], [1, 1], [2, 2], [3, 3], [4, 4], [5, 5]].forEach(([x, y]) => {
       s += `<path d="M${px(x) - 6},${py(y) - 6} L${px(x) + 6},${py(y) + 6} M${px(x) - 6},${py(y) + 6} L${px(x) + 6},${py(y) - 6}" class="ph-croix"/>`;
     });
-    s += `<text x="${px(0)}" y="${py(7) - 22}" class="ph-txt-bleu">pH mesuré (×)</text><text x="${px(2.3)}" y="${py(7) - 22}" class="ph-txt-rouge">pH théorique (- - -)</text>`;
+    s += `<text x="${tel ? 4 : px(0)}" y="${py(7) - (tel ? 40 : 22)}" class="ph-txt-bleu">pH mesuré (×)</text><text x="${tel ? 4 : px(2.3)}" y="${py(7) - 22}" class="ph-txt-rouge">pH théorique (- - -)</text>`;
     s += `<text x="${px(5.6)}" y="${py(0) + 38}" text-anchor="end" class="ph-axe-nom">${M}log([H₃O⁺] / c°)</text>`;
-    s += `<text x="${(px(0) + px(1)) / 2}" y="${py(6.4)}" text-anchor="middle" class="ph-txt-rouge" style="font-size:11px">non</text><text x="${(px(0) + px(1)) / 2}" y="${py(6.4) + 13}" text-anchor="middle" class="ph-txt-rouge" style="font-size:11px">valable</text>`;
+    s += `<text x="${(px(0) + px(1)) / 2}" y="${py(6.4)}" text-anchor="middle" class="ph-txt-rouge" style="font-size:12px">non</text><text x="${(px(0) + px(1)) / 2}" y="${py(6.4) + 13}" text-anchor="middle" class="ph-txt-rouge" style="font-size:12px">valable</text>`;
     c.querySelector('[data-x="graphe"]').innerHTML = `<svg viewBox="0 0 ${o.w} ${o.h}" class="ph-graphe" role="img" aria-label="pH mesuré et pH théorique">${s}</svg>`;
     cours.aToi(c, [
       choix('Pour quelle solution la relation pH = −log([H<sub>3</sub>O<sup>+</sup>] / c°) risque-t-elle de ne pas être valable ?', [
