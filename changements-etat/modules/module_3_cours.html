@@ -129,19 +129,45 @@ function etape3(c) {
   return carte;
 }
 
+/* ---------- 4. Puissance et durée ---------- */
+function etape4(c) {
+  const carte = c.carte('4. Combien de temps ? Puissance et durée');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>Un appareil de puissance P fournit l'énergie Q pendant la durée Δt :</p>
+        <p class="crs-formule">Q = P × Δt &nbsp; donc &nbsp; Δt = ${CE.fr('Q', 'P')}</p>
+        <p>Q en <b>J</b>, P en <b>W</b>, Δt en <b>s</b> (si toute l'énergie est transmise au corps, sans pertes).</p></div>
+    </div>
+    ${exemple(`<p>Une bouilloire de <b>2 000 W</b> chauffe 1,5 kg d'eau de 20 °C à 100 °C. Combien de temps faut-il ?</p>
+      ${calc('Q = 1,5 × 4 180 × (100 − 20) ≈ 5,02 × 10<sup>5</sup> J')}
+      ${calc(`Δt = ${CE.fr('Q', 'P')} = ${CE.fr('5,02 × 10<sup>5</sup> J', '2 000 W')} ≈ ${c_('251 s')}`)}
+      <p>Soit un peu plus de 4 minutes (251 = 4 × 60 + 11).</p>`)}`);
+  const Q = .8 * 4180 * 60;
+  c.aToi(carte, [
+    { titre: 'Une plaque électrique', enonce: `<p>Une plaque de <b>1 200 W</b> chauffe 0,80 kg d'eau de 20 °C à 80 °C (c<sub>eau</sub> = 4 180 ${UC}). On néglige les pertes.</p>`,
+      parties: [{ type: 'sci', q: 'Calcule l\'énergie Q reçue par l\'eau (3 chiffres significatifs).', label: 'Q =', valeur: Q, unite: 'J', cs: 3, rel: .01,
+        diag: v => diagQ(v, .8, 4180, 20, 80),
+        solution: calc(`Q = 0,80 × 4 180 × (80 − 20) ≈ ${c_('2,01 × 10<sup>5</sup> J')}`) },
+      { type: 'nombre', q: 'Calcule la durée du chauffage, en secondes (3 chiffres significatifs).', label: 'Δt =', valeur: Q / 1200, unite: 's', signe: false, rel: .01, affiche: '167',
+        diag: v => (proche(v, Q * 1200, .02) ? 'On <b>divise</b> l\'énergie par la puissance : Δt = Q / P.' : proche(v, 1200 / Q, .02) ? 'C\'est l\'inverse : Δt = Q / P.' : proche(v, Q / 72000, .02) ? 'C\'est en minutes : la question demande des secondes.' : 'Δt = Q / P, avec Q en J et P en W.'),
+        solution: calc(`Δt = ${CE.fr('Q', 'P')} = ${CE.fr('2,01 × 10<sup>5</sup> J', '1 200 W')} ≈ ${c_('167 s')}`) + '<p>Un peu moins de 3 minutes.</p>' }] },
+  ]);
+  return carte;
+}
+
 /* ---------- À retenir ---------- */
 function aRetenir(c) {
   const carte = c.carte('À retenir');
   c.ajouter(carte, `<div class="cle"><p class="crs-formule">Q = m × c × (${Tf} − ${Ti})</p><p>Q en J, m en kg, c en ${UC} ; ${Tf} − ${Ti} en K ou en °C.</p></div>
     <div class="cle"><p>c dépend de l'état : glace 2 090, eau liquide 4 180, vapeur 2 010 ${UC}. Températures négatives : écris les parenthèses.</p></div>
-    <div class="cle"><p>Q > 0 : énergie reçue (le corps chauffe) ; Q < 0 : énergie cédée (il refroidit).</p></div>
+    <div class="cle"><p>Q > 0 : énergie reçue (le corps chauffe) ; Q < 0 : énergie cédée (il refroidit).</p></div>
+    <div class="cle"><p>Durée du chauffage : Δt = Q / P (Q en J, P en W, Δt en s).</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3_questions.html">Questions sur Q = m c ΔT →</a>
       <a class="btn-secondary" style="text-decoration:none" href="module_4_cours.html">Module 4 : énergie et changement d'état</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html">Fiche récapitulative</a></div>`);
   return carte;
 }
 
-new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, etape4, aRetenir]);
 CE.menu('module_3_cours');
 </script>
 </body>

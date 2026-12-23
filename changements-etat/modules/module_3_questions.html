@@ -83,6 +83,17 @@ function qEnKJ() {
       diag: v => (pr(v, Q) ? 'Ton résultat est en J : divise par 1 000 pour l\'avoir en kJ.' : pr(v, -Q / 1000) ? 'La température monte : Q > 0.' : `Q = ${m} × 4 180 × (${tf} − ${ti}) J, puis en kJ.`),
       solution: calc(`Q = ${m} × 4 180 × (${tf} − ${ti}) = ${fmt(Q)} J = ${c_(fmt(Q / 1000) + ' kJ')}`) })] };
 }
+// durée d'un chauffage : Q = m c ΔT, puis Δt = Q / P
+function qDuree() {
+  const [app, P] = hasard([['Une bouilloire', 2000], ['Une plaque électrique', 1500], ['Un chauffe-eau', 1200], ['Un petit réchaud électrique', 1000]]);
+  const m = hasard([.5, 1.5, 2, 3]), ti = hasard([15, 20]), tf = hasard([60, 80, 95]), Q = m * 4180 * (tf - ti), t = Q / P, tT = fmt(+t.toPrecision(3));
+  return { theme: 'Durée d\'un chauffage', enonce: `<p>${app} de puissance P = ${fmt(P)} W chauffe ${fmt(m)} kg d'eau de ${CE.deg(ti)} à ${CE.deg(tf)} (c<sub>eau</sub> = 4 180 ${UC}). On néglige les pertes.</p>`,
+    parties: [fq.sci('Calcule l\'énergie Q reçue par l\'eau (3 chiffres significatifs).', 'Q =', Q, 'J', { cs: 3, rel: .01, diag: v => diagQ(v, m, 'l', ti, tf),
+        solution: calc(`Q = ${fmt(m)} × 4 180 × (${tf} − ${ti}) ≈ ${c_(sci(Q, 3) + ' J')}`) }),
+      fq.nombre('Calcule la durée du chauffage, en secondes (3 chiffres significatifs).', 'Δt =', t, 's', { rel: .01, affiche: tT, signe: false,
+        diag: v => (pr(v, Q * P) ? 'On <b>divise</b> l\'énergie par la puissance : Δt = Q / P.' : pr(v, P / Q) ? 'C\'est l\'inverse : Δt = Q / P.' : pr(v, t / 60) ? 'C\'est en minutes : la question demande des secondes.' : 'Δt = Q / P, avec Q en J et P en W.'),
+        solution: calc(`Δt = ${CE.fr('Q', 'P')} = ${CE.fr(sci(Q, 3) + ' J', fmt(P) + ' W')} ≈ ${c_(tT + ' s')}`) })] };
+}
 function qSens() {
   const chauffe = hasard([true, false]), Q = (chauffe ? 1 : -1) * hasard([2.5e4, 8.4e4, 1.2e5, 3.3e5]);
   return { theme: 'Énergie reçue ou cédée', enonce: `<p>Pour un changement de température d'un morceau de métal, on trouve Q = ${sci(Q, 2)} J.</p>`,
@@ -93,7 +104,7 @@ function qSens() {
 
 // tirage : 10 questions
 function tirage() {
-  return [qChauffe(), qBonC(), qRefroid(), qGlace(), qKilo(), qChauffe(), qVapeur(), qSens(), hasard([qRefroid, qGlaceRefroid])(), qEnKJ()];
+  return [qChauffe(), qBonC(), qRefroid(), qGlace(), qKilo(), qDuree(), qVapeur(), qSens(), hasard([qRefroid, qGlaceRefroid])(), qEnKJ()];
 }
 
 CE.serie({
