@@ -680,7 +680,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : relis le cours, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${opts.revoir ? `<a class="btn-secondary" style="text-decoration:none" href="${opts.revoir.href}">${opts.revoir.label}</a>` : ''}
@@ -739,8 +739,8 @@
       ['IR', 'L\'infrarouge', 8e-7, 1e-3, '800 nm', '1 mm'], ['hertz', 'Les ondes hertziennes', 1e-3, Infinity, '1 mm', '']], r = {};
     L.forEach(([id, nom, min, max, tMin, tMax]) => {
       const s = /^Les/.test(nom) ? 'nt' : '';
-      if (lam < min) r[id] = `${nom} commence${s} à ${tMin} : ${lamTxt}, c'est plus petit.`;
-      else if (lam >= max) r[id] = `${nom} s'arrête${s} à ${tMax} : ${lamTxt}, c'est plus grand.`;
+      if (lam < min) r[id] = `${nom} commence${s} à ${tMin} : ${lamTxt}, c'est plus petit.`;
+      else if (lam >= max) r[id] = `${nom} s'arrête${s} à ${tMax} : ${lamTxt}, c'est plus grand.`;
     });
     return r;
   }
@@ -805,8 +805,8 @@
     // λ augmente vers le bas ; f et E augmentent vers le haut ; micro-ondes et radio : ondes hertziennes
     const yF = y0 + 7 * h;
     s += fl(10, y0 + 6, 10, yF - 6, 'el-f-fin', 9) + fl(316, yF - 6, 316, y0 + 6, 'el-f-fin', 9);
-    s += txt(4, yF + 22, 'λ augmente ↓', 'el-t-a') + txt(326, yF + 22, 'f et E augmentent ↑', 'el-t-a', 'end') + txt(165, yF + 46, 'micro-ondes et radio : ondes hertziennes', 'el-t-a', 'middle');
-    return `<svg viewBox="0 0 330 ${yF + 56}" class="el-spectre-v" role="img" aria-label="Spectre électromagnétique, de haut en bas, des longueurs d'onde les plus courtes aux plus longues : rayons gamma, rayons X, ultraviolet, visible (400 à 800 nm), infrarouge, micro-ondes, ondes radio">${s}</svg>`;
+    s += txt(4, yF + 22, 'λ augmente ↓', 'el-t-a') + txt(326, yF + 22, 'f et E augmentent ↑', 'el-t-a', 'end') + txt(165, yF + 46, 'micro-ondes et radio : ondes hertziennes', 'el-t-a', 'middle');
+    return `<svg viewBox="0 0 330 ${yF + 56}" class="el-spectre-v" role="img" aria-label="Spectre électromagnétique, de haut en bas, des longueurs d'onde les plus courtes aux plus longues : rayons gamma, rayons X, ultraviolet, visible (400 à 800 nm), infrarouge, micro-ondes, ondes radio">${s}</svg>`;
   }
   function spectre() {
     const id = 'el-arc-' + (++nSpectre);
@@ -906,7 +906,7 @@
     niv.forEach((n, k) => {
       const y = G.y(n.e);
       s += `<g class="el-niv${o.cliquable ? ' cliquable' : ''}" data-k="${k}">${ligne(70, y, 262, y, 'el-niv-l')}` +
-        txt(270, y + 5, `E${ind(n.s)} = ${n.e === 0 ? '0' : cs(n.e, 3)} eV`, 'el-t-niv') +
+        txt(270, y + 5, `E${ind(n.s)} = ${n.e === 0 ? '0' : cs(n.e, 3)} eV`, 'el-t-niv') +
         (o.cliquable ? `<rect x="62" y="${f1(y - 16)}" width="350" height="32" class="el-niv-zone"/>` : '') + '</g>';
     });
     const t = et.t;
@@ -931,8 +931,8 @@
     const a = niv[Math.max(t.i, t.j)], b = niv[Math.min(t.i, t.j)];
     const vis = t.dom.id === 'visible' ? `lumière visible, <b>${nomCouleur(t.nm)}</b>` : `<b>${t.dom.nom}</b>`;
     return `<p><b>${t.sens === 'absorption' ? 'Absorption' : 'Émission'}</b> : l'électron passe de E${ind_h(niv[t.i].s)} à E${ind_h(niv[t.j].s)} ; il ${t.sens === 'absorption' ? 'gagne' : 'perd'} ` +
-      `ΔE = E${ind_h(a.s)} − E${ind_h(b.s)} = ${fmt(t.dE, 2)} eV = ${sci(t.J, 3)} J.</p>` +
-      `<p>Photon ${t.sens === 'absorption' ? 'absorbé' : 'émis'} : f = ΔE / h = ${sci(t.f, 3)} Hz ; λ = c / f = ${t.nm < 2000 ? fmt(Math.round(t.nm)) + ' nm' : sci(t.lam, 3) + ' m'} : ${vis}.</p>`;
+      `ΔE = E${ind_h(a.s)} − E${ind_h(b.s)} = ${fmt(t.dE, 2)} eV = ${sci(t.J, 3)} J.</p>` +
+      `<p>Photon ${t.sens === 'absorption' ? 'absorbé' : 'émis'} : f = ΔE / h = ${sci(t.f, 3)} Hz ; λ = c / f = ${t.nm < 2000 ? fmt(Math.round(t.nm)) + ' nm' : sci(t.lam, 3) + ' m'} : ${vis}.</p>`;
   }
   const ind_h = s => `<sub>${s}</sub>`;
 
@@ -1180,7 +1180,7 @@
     const mobile = () => {
       const u = st.u, i = def.f(u), x = G.X(u), y = G.Y(i);
       return `<rect x="${G.g}" y="${f1(y)}" width="${f1(x - G.g)}" height="${f1(G.h + G.Hh - y)}" class="el-rect"/>` +
-        (afficheP && x - G.g > 70 && G.h + G.Hh - y > 34 ? txt((G.g + x) / 2, (y + G.h + G.Hh) / 2 + 5, 'P = U × I', 'el-t-rect', 'middle') : '') +
+        (afficheP && x - G.g > 70 && G.h + G.Hh - y > 34 ? txt((G.g + x) / 2, (y + G.h + G.Hh) / 2 + 5, 'P = U × I', 'el-t-rect', 'middle') : '') +
         `<path d="M${f1(x)},${G.h + G.Hh} V${f1(y)} H${G.g}" class="ph-lecture" fill="none"/>` +
         `<circle cx="${f1(x)}" cy="${f1(y)}" r="8" class="el-pt-mobile${fini ? ' fini' : ''}"/>` +
         (fini ? '' : `<circle cx="${f1(x)}" cy="${f1(y)}" r="24" class="el-poignee"/>`);
@@ -1191,8 +1191,8 @@
     };
     function lecture() {
       const u = st.u, i = def.f(u);
-      lect.innerHTML = afficheP ? `U = <b>${fmt(u, 1)} V</b> · I = <b>${fmt(i, i < 2 ? 3 : 2)} A</b> · P = U × I = <b>${fmt(u * i, u * i < 20 ? 2 : 0)} W</b>`
-        : '<span class="el-gris">Fais glisser le point : le rectangle grisé a pour aire P = U × I.</span>';
+      lect.innerHTML = afficheP ? `U = <b>${fmt(u, 1)} V</b> · I = <b>${fmt(i, i < 2 ? 3 : 2)} A</b> · P = U × I = <b>${fmt(u * i, u * i < 20 ? 2 : 0)} W</b>`
+        : '<span class="el-gris">Fais glisser le point : le rectangle grisé a pour aire P = U × I.</span>';
     }
     function tracer() {
       const W = Math.min(Math.round(box.clientWidth), 640);
@@ -1241,14 +1241,14 @@
       d.querySelectorAll('.el-pan-pad button').forEach(b => { b.disabled = true; });
       bVal.fermer();
       maj();
-      if (afficheP) lect.innerHTML = `Point de fonctionnement : U ≈ <b>${fmt(st.u, 1)} V</b>, I ≈ <b>${fmt(def.f(st.u), def.f(st.u) < 2 ? 2 : 1)} A</b> ; P<sub>max</sub> = U × I ≈ <b>${fmt(st.u * def.f(st.u), st.u * def.f(st.u) < 20 ? 1 : 0)} W</b>`;
+      if (afficheP) lect.innerHTML = `Point de fonctionnement : U ≈ <b>${fmt(st.u, 1)} V</b>, I ≈ <b>${fmt(def.f(st.u), def.f(st.u) < 2 ? 2 : 1)} A</b> ; P<sub>max</sub> = U × I ≈ <b>${fmt(st.u * def.f(st.u), st.u * def.f(st.u) < 20 ? 1 : 0)} W</b>`;
     }
     bVal.onclick = () => {
       if (fini || api.fini()) return;
       const ecart = st.u - def.mpp.u;
       if (Math.abs(ecart) <= tol) { verrouiller(); api.reussi(); return; }
       api.erreur(ecart < 0
-        ? (st.u < def.mpp.u * .6 ? 'Ton rectangle est haut mais <b>étroit</b> : U est trop petite. Vers la droite, I ne diminue presque pas et U augmente : l\'aire P = U × I grandit encore.'
+        ? (st.u < def.mpp.u * .6 ? 'Ton rectangle est haut mais <b>étroit</b> : U est trop petite. Vers la droite, I ne diminue presque pas et U augmente : l\'aire P = U × I grandit encore.'
           : 'Tu peux encore aller un peu vers la droite : I diminue à peine et U augmente, le rectangle grandit encore.')
         : (def.f(st.u) < def.mpp.i * .6 ? 'Tu as dépassé le coude : I s\'effondre, le rectangle est large mais <b>aplati</b>. Reviens vers la gauche.'
           : 'Un peu trop à droite : après le coude, I chute vite et le rectangle perd de la hauteur. Reviens légèrement vers la gauche.'));
@@ -1428,12 +1428,12 @@
   const PLAN = [
     { n: 1, titre: 'Récupérer l\'énergie lumineuse', desc: 'Conversions photothermique et photovoltaïque, schémas énergétiques, rendement', fiche: 'fiche_1',
       parties: [{ nom: 'Capteurs et rendement', simulation: 'module_1_simulation', cours: 'module_1_cours', questions: 'module_1_questions', noms: { simulation: 'Activité : capteurs hybrides' } }] },
-    { n: 2, titre: 'Conversion photothermique', desc: 'Q = m × c × (T<sub>f</sub> − T<sub>i</sub>), élévation de température, débits', fiche: 'fiche_2',
+    { n: 2, titre: 'Conversion photothermique', desc: 'Q = m × c × (T<sub>f</sub> − T<sub>i</sub>), élévation de température, débits', fiche: 'fiche_2',
       parties: [{ nom: 'Conversion photothermique', cours: 'module_2_cours', questions: 'module_2_questions' }] },
-    { n: 3, titre: 'Ondes et photons', desc: 'λ = c / f, spectre électromagnétique, photon E = h f, niveaux d\'énergie', fiche: 'fiche_3',
+    { n: 3, titre: 'Ondes et photons', desc: 'λ = c / f, spectre électromagnétique, photon E = h f, niveaux d\'énergie', fiche: 'fiche_3',
       parties: [{ nom: 'Fréquence et longueur d\'onde', slug: 'ondes', cours: 'module_3a_cours' },
         { nom: 'Photons et niveaux d\'énergie', slug: 'photons', simulation: 'module_3b_simulation', cours: 'module_3b_cours', questions: 'module_3_questions', noms: { simulation: 'Activité : effet photoélectrique' } }] },
-    { n: 4, titre: 'Panneau photovoltaïque et puissance solaire', desc: 'Caractéristique I(U), point de fonctionnement, P<sub>reçue</sub> = irradiance × S', fiche: 'fiche_4',
+    { n: 4, titre: 'Panneau photovoltaïque et puissance solaire', desc: 'Caractéristique I(U), point de fonctionnement, P<sub>reçue</sub> = irradiance × S', fiche: 'fiche_4',
       parties: [{ nom: 'Panneau et puissance solaire', cours: 'module_4_cours', questions: 'module_4_questions' }] },
     { n: 5, titre: 'Exercices', desc: 'Exercices 7, 8, 14, 10 et 15 de la feuille, guidés pas à pas', exercices: 'module_5', exNom: 'Exercices de la feuille', nbEx: 5 },
   ];
