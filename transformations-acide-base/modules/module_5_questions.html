@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="tab.css">
 <link rel="stylesheet" href="../../assets/sommaire.css">
 <script src="../../assets/sommaire.js"></script>
+<script src="../../assets/etapes.js"></script>
 <script src="tab.js"></script>
 </head>
 <body>
@@ -53,8 +54,8 @@ const G1 = [
     const n = hasard([-6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 7]);
     const ecrit = Math.abs(n) <= 4 ? dec10(n) : e10(n);
     return { theme: 'Définition', consigne: 'Calcule sans calculatrice.', parties: [entier(`log(${ecrit}) =`, n,
-      `${Math.abs(n) <= 4 ? `${ecrit} = ${e10(n)}, donc ` : ''}log(${ecrit}) = log(${e10(n)}) = ${fmt(n)}, car log(10<sup>a</sup>) = a.`,
-      `Écris ${ecrit} sous forme d'une puissance de 10.`)] };
+      Math.abs(n) <= 4 ? `<p>${ecrit} = ${e10(n)}</p><p>donc log(${ecrit}) = log(${e10(n)})</p><p>= ${fmt(n)}</p><p>car log(10<sup>a</sup>) = a.</p>` : `<p>log(${ecrit}) = ${fmt(n)}</p><p>car log(10<sup>a</sup>) = a.</p>`,
+      Math.abs(n) <= 4 ? `Écris ${ecrit} sous forme d'une puissance de 10.` : `${ecrit} est déjà une puissance de 10, et log(10<sup>a</sup>) = a.`)] };
   },
   function resoudre() {
     const n = hasard([-4, -3, -2, -1, 2, 3, 4, 5]);
@@ -98,7 +99,7 @@ const G1 = [
   function existe() {
     const x = hasard([-2, -0.5, 0, -10]);
     return { theme: 'Définition', parties: [{ type: 'choix', q: `Que vaut log(${fmt(x)}) ?`,
-      options: [{ id: 'x', label: 'il n\'existe pas' }, { id: 'a', label: '0' }, { id: 'b', label: `${M}1` }, { id: 'c', label: x === 0 ? '1' : fmt(Math.log10(-x), 2) }], bonne: 'x',
+      options: [{ id: 'x', label: 'il n\'existe pas' }, { id: 'a', label: '0' }, { id: 'b', label: `${M}1` }, { id: 'c', label: x === 0 || x === -10 ? '1' : fmt(Math.log10(-x), 2) }], bonne: 'x',
       indice: '10<sup>y</sup> est toujours strictement positif.',
       solution: 'La fonction log n\'est définie que pour x &gt; 0 (10<sup>y</sup> est toujours positif).' }] };
   },
