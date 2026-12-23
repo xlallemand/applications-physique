@@ -745,6 +745,12 @@
     // une cote posée sur l'axe des temps (durée Δt) se dessine sous les graduations
     const coteBas = c => Math.abs(c.y1 - c.y2) < 1e-9 && Math.abs(c.y1 - Math.max(o.ymin, Math.min(0, o.ymax))) < 1e-9;
     const m = { g: o.mg, d: 22, h: o.mh, b: (o.cotes || []).some(coteBas) ? 52 : 30 };
+    // place d'une cote verticale écrite à droite de sa flèche (≈ 8 px par caractère), pour qu'elle ne soit jamais coupée
+    (o.cotes || []).forEach(c => {
+      if (Math.abs(c.y1 - c.y2) < 1e-9 || c.pos === 'gauche') return;
+      const f = (c.x1 - o.xmin) / (o.xmax - o.xmin), t = String(c.t || '').length * 8 + 9;
+      m.d = Math.max(m.d, Math.ceil((t - (1 - f) * (W - m.g)) / f));
+    });
     const L = W - m.g - m.d, HH = H - m.h - m.b;
     const px = x => +(m.g + (x - o.xmin) / (o.xmax - o.xmin) * L).toFixed(1);
     const py = y => +(m.h + (o.ymax - y) / (o.ymax - o.ymin) * HH).toFixed(1);

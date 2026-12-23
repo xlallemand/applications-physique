@@ -112,7 +112,7 @@ function etape3(c_) {
   const g = { xmax: 200, ymax: 80000, pasX: 25, gradX: 50, pasY: 10000, gradY: 20000, nomX: 't (s)', nomY: 'P (W)', mg: 64, fmtY: v => fmt(v),
     courbes: [[[0, 72000], [25, 72000], [25, 38000], [180, 14000], [180, 0], [200, 0]]],
     aires: [{ pts: [[25, 14000], [25, 38000], [180, 14000]], motif: 2 }, { pts: [[25, 0], [25, 14000], [180, 14000], [180, 0]], motif: 3 }],
-    traits: [[25, 14000, 180, 14000]], cotes: [{ x1: 25, y1: 0, x2: 180, y2: 0, t: '155 s' }, { x1: 186, y1: 14000, x2: 186, y2: 38000, t: '24 000 W' }, { x1: 21, y1: 0, x2: 21, y2: 14000, t: '14 000 W', pos: 'gauche' }],
+    traits: [[25, 14000, 180, 14000]], cotes: [{ x1: 25, y1: 0, x2: 180, y2: 0, t: '155 s' }, { x1: 186, y1: 14000, x2: 186, y2: 38000, t: '24 000 W' }, { x1: 60, y1: 0, x2: 60, y2: 14000, t: '14 000 W' }],
     hMax: 290, aria: 'Puissance de 38 000 W à 25 s qui diminue jusqu\'à 14 000 W à 180 s ; aire découpée en un triangle et un rectangle' };
   c_.ajouter(carte, `<div class="cours-bloc">
       <p>Une aire compliquée se découpe en morceaux simples : on calcule chaque aire, puis on les <b>additionne</b>. Un trapèze se découpe en un <b>triangle</b> posé sur un <b>rectangle</b>.</p>
@@ -143,7 +143,7 @@ function etape4(c_) {
   const carte = c_.carte('4. Un graphique I(t) à tension constante');
   const g = { xmax: 200, ymax: 2.4, pasX: 20, gradX: 40, pasY: .2, gradY: .4, nomX: 't (s)', nomY: 'I (A)', mg: 48,
     courbes: [[[0, 0], [5, 0], [5, .65], [60, .65], [60, 1.9], [180, 1.9], [180, 0], [200, 0]]], traits: [[0, .65, 5, .65], [0, 1.9, 60, 1.9]],
-    textes: [{ x: 30, y: .65, t: '× 7,2 → 4,7 W', dy: -8 }, { x: 120, y: 1.9, t: '× 7,2 → 13,7 W', dy: -8 }],
+    textes: [{ x: 8, y: .65, t: '× 7,2 → 4,7 W', dy: 18, ancre: 'start' }, { x: 120, y: 1.9, t: '× 7,2 → 13,7 W', dy: -8 }],
     hMax: 260, aria: 'Intensité de 0 entre 0 et 5 s, 0,65 A de 5 à 60 s, 1,9 A de 60 à 180 s' };
   c_.ajouter(carte, `<div class="cours-bloc">
       <p>Si on connaît l'intensité I(t) et que la tension U est <b>constante</b>, on trace d'abord P = U × I : cela revient à <b>multiplier chaque graduation</b> de l'axe vertical par U. Puis on calcule l'aire sous la courbe P(t).</p>
