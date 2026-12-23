@@ -27,8 +27,10 @@
      ex. 11 : 2 NiO(OH) + 2 H₂O + Cd → 2 Ni(OH)₂ + Cd(OH)₂ ; Q = 5 760 C ; n(e⁻) = 5,97 × 10⁻² ≈ 6,0 × 10⁻² mol ;
        M(NiO(OH)) = 91,7 g/mol ; m = 5,47 ≈ 5,5 g ; E = 6 912 J ≈ 6,9 × 10³ J.
    Écarts avec la feuille :
-     ex. 2 : l'énoncé dit « entre Fe et Cu²⁺ », mais la question (cuivre consommé, fer produit)
-       et la correction traitent Cu + Fe²⁺ → Cu²⁺ + Fe : l'énoncé écrit « entre Cu et Fe²⁺ » ;
+     ex. 2 : la feuille fait consommer du cuivre et produire du fer (réaction qui ne se produit pas) :
+       espèces échangées, le fer réagit avec Cu²⁺ (3,5 g de fer, M = 56 g/mol) ;
+     ex. 3 : la feuille fait réagir Cu²⁺ et Fe²⁺ (réaction qui ne se produit pas) :
+       espèces échangées, Fe³⁺ (0,25 mol/L, 30 mL) réagit avec Cu ;
      ex. 7 : la correction manuscrite écrit « H₂O + 2 H⁺ + H₂O₂ » à gauche avant de simplifier :
        c'est H₂O₂ + 2 H⁺ + H₂O₂ (le résultat 2 H₂O₂ → 2 H₂O + O₂ est juste) ;
      ex. 8 : l'appareil du schéma est un ampèremètre (A), affiché comme tel sur le schéma de la pile.
@@ -108,42 +110,42 @@
     } };
 
   /* ---------- Exercice 2 ---------- */
-  const ex2 = { id: '2', groupe: 'calcul', titre: 'Exercice 2 : Cu et Fe<sup>2+</sup>', desc: 'Écrire la réaction, puis n(Fe) produit d\'après 3,5 g de cuivre',
-    contexte: `<p class="er-contexte">Écrire la réaction d'oxydoréduction entre Cu et Fe<sup>2+</sup>.</p>
-      ${donnees([`couples oxydant/réducteur : Cu<sup>2+</sup>/Cu : Cu<sup>2+</sup> + 2 ${E} = Cu`, `Fe<sup>2+</sup>/Fe : Fe<sup>2+</sup> + 2 ${E} = Fe`])}
-      <p class="er-contexte" style="margin-top:8px">On fait disparaître 3,5 g de cuivre Cu. Quelle est la quantité de matière de Fe produite ?</p>
-      ${donnees([`M(Cu) = 64 ${UNITE.M}`])}`,
+  const ex2 = { id: '2', groupe: 'calcul', titre: 'Exercice 2 : Fe et Cu<sup>2+</sup>', desc: 'Écrire la réaction, puis n(Cu) produit d\'après 3,5 g de fer',
+    contexte: `<p class="er-contexte">Écrire la réaction d'oxydoréduction entre Fe et Cu<sup>2+</sup>.</p>
+      ${donnees([`couples oxydant/réducteur : Fe<sup>2+</sup>/Fe : Fe<sup>2+</sup> + 2 ${E} = Fe`, `Cu<sup>2+</sup>/Cu : Cu<sup>2+</sup> + 2 ${E} = Cu`])}
+      <p class="er-contexte" style="margin-top:8px">On fait disparaître 3,5 g de fer Fe. Quelle est la quantité de matière de Cu produite ?</p>
+      ${donnees([`M(Fe) = 56 ${UNITE.M}`])}`,
     parties: () => {
-      const esp = [['Cu', 1], [FE2, 1], [CU2, 1], ['Fe', 1]];
-      const M = methode({ especes: [sp('Cu', 1, 'cuivre', 64), sp(FE2, 1, 'ions fer(II)'), sp(CU2, 1, 'ions cuivre'), sp('Fe', 1, 'fer')], produits: 2,
-        depart: { k: 0, m: 3.5, M: 64 }, cible: { k: 3, quoi: 'n' }, autres: [1, 2], cs: 2,
-        q: { nA: 'Calcule la quantité de matière de cuivre consommé.', nB: 'Quelle est la quantité de matière de Fe produite ?' } });
+      const esp = [['Fe', 1], [CU2, 1], [FE2, 1], ['Cu', 1]];
+      const M = methode({ especes: [sp('Fe', 1, 'fer', 56), sp(CU2, 1, 'ions cuivre'), sp(FE2, 1, 'ions fer(II)'), sp('Cu', 1, 'cuivre')], produits: 2,
+        depart: { k: 0, m: 3.5, M: 56 }, cible: { k: 3, quoi: 'n' }, autres: [1, 2], cs: 2,
+        q: { nA: 'Calcule la quantité de matière de fer consommé.', nB: 'Quelle est la quantité de matière de Cu produite ?' } });
       return [
-        orienter([{ html: `Cu<sup>2+</sup> + 2 ${E} = Cu`, inv: true, oriente: `Cu → Cu<sup>2+</sup> + 2 ${E}`, role: 'oxydation' },
-                  { html: `Fe<sup>2+</sup> + 2 ${E} = Fe`, inv: false, oriente: `Fe<sup>2+</sup> + 2 ${E} → Fe`, role: 'réduction' }]),
-        equationTrous(esp, 2, `${calc(`Cu → Cu<sup>2+</sup> + 2 ${E}<br>Fe<sup>2+</sup> + 2 ${E} → Fe`)}${calc(c(eqTexte(esp, 2)))}`),
+        orienter([{ html: `Fe<sup>2+</sup> + 2 ${E} = Fe`, inv: true, oriente: `Fe → Fe<sup>2+</sup> + 2 ${E}`, role: 'oxydation' },
+                  { html: `Cu<sup>2+</sup> + 2 ${E} = Cu`, inv: false, oriente: `Cu<sup>2+</sup> + 2 ${E} → Cu`, role: 'réduction' }]),
+        equationTrous(esp, 2, `${calc(`Fe → Fe<sup>2+</sup> + 2 ${E}<br>Cu<sup>2+</sup> + 2 ${E} → Cu`)}${calc(c(eqTexte(esp, 2)))}`),
       ].concat(M.parties);
     } };
 
   /* ---------- Exercice 3 ---------- */
-  const ex3 = { id: '3', groupe: 'calcul', titre: 'Exercice 3 : Cu<sup>2+</sup> et Fe<sup>2+</sup>', desc: 'Écrire la réaction ; n et c de Fe<sup>3+</sup> formé, masse de cuivre produit',
-    contexte: `<p class="er-contexte">Écrire la réaction d'oxydoréduction entre Cu<sup>2+</sup> et Fe<sup>2+</sup>.</p>
-      ${donnees([`couples oxydant/réducteur : Cu<sup>2+</sup>/Cu : Cu<sup>2+</sup> + 2 ${E} = Cu`, `Fe<sup>3+</sup>/Fe<sup>2+</sup> : Fe<sup>3+</sup> + ${E} = Fe<sup>2+</sup>`])}
-      <p class="er-contexte" style="margin-top:8px">On dispose d'une solution d'ions Cu<sup>2+</sup> à la concentration c = 0,25 ${UNITE.c}, de volume V = 30 mL.
-        Quelle est la quantité de matière de Fe<sup>3+</sup> formé ? Le volume restant constant (V = 30 mL), quelle est la concentration en ions Fe<sup>3+</sup> ? Quelle est la masse de cuivre Cu produit ?</p>
+  const ex3 = { id: '3', groupe: 'calcul', titre: 'Exercice 3 : Fe<sup>3+</sup> et Cu', desc: 'Écrire la réaction ; n et c de Cu<sup>2+</sup> formé, masse de cuivre consommé',
+    contexte: `<p class="er-contexte">Écrire la réaction d'oxydoréduction entre Fe<sup>3+</sup> et Cu.</p>
+      ${donnees([`couples oxydant/réducteur : Fe<sup>3+</sup>/Fe<sup>2+</sup> : Fe<sup>3+</sup> + ${E} = Fe<sup>2+</sup>`, `Cu<sup>2+</sup>/Cu : Cu<sup>2+</sup> + 2 ${E} = Cu`])}
+      <p class="er-contexte" style="margin-top:8px">On dispose d'une solution d'ions Fe<sup>3+</sup> à la concentration c = 0,25 ${UNITE.c}, de volume V = 30 mL. Tous ces ions réagissent.
+        Quelle est la quantité de matière de Cu<sup>2+</sup> formé ? Le volume restant constant (V = 30 mL), quelle est la concentration en ions Cu<sup>2+</sup> ? Quelle est la masse de cuivre Cu consommé ?</p>
       ${donnees([`M(Cu) = 64 ${UNITE.M}`])}`,
     parties: () => {
-      const esp = [[CU2, 1], [FE2, 2], ['Cu', 1], [FE3, 2]];
-      const especes = [sp(CU2, 1, 'ions cuivre'), sp(FE2, 2, 'ions fer(II)'), sp('Cu', 1, 'cuivre', 64), sp(FE3, 2, 'ions fer(III)')];
+      const esp = [[FE3, 2], ['Cu', 1], [FE2, 2], [CU2, 1]];
+      const especes = [sp(FE3, 2, 'ions fer(III)'), sp('Cu', 1, 'cuivre', 64), sp(FE2, 2, 'ions fer(II)'), sp(CU2, 1, 'ions cuivre')];
       const M1 = methode({ especes, produits: 2, depart: { k: 0, c: 0.25, V: 30 }, cible: { k: 3, quoi: 'c', V: 30 }, autres: [1, 2], cs: 2,
-        q: { nA: 'Calcule la quantité de matière d\'ions Cu<sup>2+</sup> (V en litres).', nB: 'Quelle est la quantité de matière de Fe<sup>3+</sup> formé ?', res: 'Le volume restant constant, quelle est la concentration en ions Fe<sup>3+</sup> ?' } });
-      const M2 = methode({ especes, produits: 2, depart: { k: 0, n: M1.nA }, cible: { k: 2, quoi: 'm', M: 64 }, cs: 2, sans: ['schema'],
-        q: { relation: 'Masse de cuivre produit : quelle relation relie n(Cu<sup>2+</sup>) et n(Cu) ?', nB: 'Calcule la quantité de matière de cuivre produit.', res: 'Quelle est la masse de cuivre Cu produit ?' } });
+        q: { nA: 'Calcule la quantité de matière d\'ions Fe<sup>3+</sup> (V en litres).', nB: 'Quelle est la quantité de matière de Cu<sup>2+</sup> formé ?', res: 'Le volume restant constant, quelle est la concentration en ions Cu<sup>2+</sup> ?' } });
+      const M2 = methode({ especes, produits: 2, depart: { k: 0, n: M1.nA }, cible: { k: 1, quoi: 'm', M: 64 }, cs: 2, sans: ['schema'],
+        q: { relation: 'Masse de cuivre consommé : quelle relation relie n(Fe<sup>3+</sup>) et n(Cu) ?', nB: 'Calcule la quantité de matière de cuivre consommé.', res: 'Quelle est la masse de cuivre Cu consommé ?' } });
       return [
-        orienter([{ html: `Cu<sup>2+</sup> + 2 ${E} = Cu`, inv: false, oriente: `Cu<sup>2+</sup> + 2 ${E} → Cu`, role: 'réduction' },
-                  { html: `Fe<sup>3+</sup> + ${E} = Fe<sup>2+</sup>`, inv: true, oriente: `Fe<sup>2+</sup> → Fe<sup>3+</sup> + ${E}`, role: 'oxydation' }]),
-        multiplier([1, 2], [2, 1], [{ oriente: `Cu<sup>2+</sup> + 2 ${E} → Cu` }, { oriente: `Fe<sup>2+</sup> → Fe<sup>3+</sup> + ${E}` }]),
-        equationTrous(esp, 2, calc(`Cu<sup>2+</sup> + 2 ${E} → Cu<br>2 Fe<sup>2+</sup> → 2 Fe<sup>3+</sup> + 2 ${E}`) + calc(c(eqTexte(esp, 2)))),
+        orienter([{ html: `Fe<sup>3+</sup> + ${E} = Fe<sup>2+</sup>`, inv: false, oriente: `Fe<sup>3+</sup> + ${E} → Fe<sup>2+</sup>`, role: 'réduction' },
+                  { html: `Cu<sup>2+</sup> + 2 ${E} = Cu`, inv: true, oriente: `Cu → Cu<sup>2+</sup> + 2 ${E}`, role: 'oxydation' }]),
+        multiplier([2, 1], [1, 2], [{ oriente: `Fe<sup>3+</sup> + ${E} → Fe<sup>2+</sup>` }, { oriente: `Cu → Cu<sup>2+</sup> + 2 ${E}` }]),
+        equationTrous(esp, 2, calc(`2 Fe<sup>3+</sup> + 2 ${E} → 2 Fe<sup>2+</sup><br>Cu → Cu<sup>2+</sup> + 2 ${E}`) + calc(c(eqTexte(esp, 2)))),
       ].concat(M1.parties, M2.parties);
     } };
 
