@@ -70,7 +70,7 @@
   }
 
   function manipLiens(zone) {
-    const st = { n: 0, faites: SITUATIONS.map(() => false), marque: false };
+    const st = { n: 0, faites: CP.lireFaits('situations', SITUATIONS.length), marque: false };      // situations déjà réussies (gardées dans le navigateur)
     let pas = null;          // pas en cours : { type, ... }
 
     const c = CP.cadre(zone, {
@@ -145,6 +145,7 @@
     }
     function finSituation(vue, explication) {
       st.faites[st.n] = true;
+      CP.garderFaits('situations', st.faites);
       const b = zone.querySelector(`[data-sit="${st.n}"]`);
       b.classList.add('cp-fait');
       b.setAttribute('aria-label', `Situation ${st.n + 1}, réussie`);
@@ -335,7 +336,7 @@
       });
     }
 
-    situation(0);
+    situation(Math.max(0, st.faites.indexOf(false)));
     CP.manipEnCours = { st, T, cadre: c, situation, pas: () => pas };          // utile pour vérifier l'application
     return CP.manipEnCours;
   }
