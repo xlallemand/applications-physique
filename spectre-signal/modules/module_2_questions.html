@@ -89,7 +89,8 @@ function qImpossible() {
   const bons = melanger([2, 3, 4, 5, 6].map(k => k * f1)).slice(0, 3);
   return { theme: 'Raie impossible', enonce: `<p>Le fondamental d'un signal a pour fréquence f<sub>1</sub> = ${f1} Hz.</p>`,
     parties: [fq.choix('Laquelle de ces raies est impossible dans son spectre ?', [o('ok', fmt(bad) + ' Hz')].concat(bons.map((x, i) => o('b' + i, fmt(x) + ' Hz'))), 'ok',
-      { indice: 'Une raie n\'est possible qu\'à un multiple de f<sub>1</sub> : calcule f / f<sub>1</sub> pour chaque raie.',
+      { indices: Object.fromEntries(bons.map((x, i) => ['b' + i, `${fmt(x)} / ${f1} = ${x / f1} : c'est un nombre entier, cette raie est possible (rang ${x / f1}).`])),
+        indice: 'Une raie n\'est possible qu\'à un multiple de f<sub>1</sub> : calcule f / f<sub>1</sub> pour chaque raie.',
         solution: `<p>${fmt(bad)} / ${f1} = ${fmt(bad / f1)} : ce n'est pas un entier, cette raie est impossible.</p>` })] };
 }
 function qOutil() {
