@@ -135,10 +135,11 @@ function qSolution() {
 // activité à une date
 function qAt() {
   const x = hasard(ISO), A0 = hasard([840, 1200, 5.0e4, 3.7e6]), t = +(x.th * hasard([.5, 1.3, 2.2])).toPrecision(2), l = Math.log(2) / x.th, A = A0 * Math.exp(-l * t);
-  return { theme: 'Activité au cours du temps', enonce: `<p>Un échantillon de ${x.nom} (${T12} = ${fmt(x.th)} ${x.u}) a une activité A<sub>0</sub> = ${fmt(A0)} Bq.</p><p>On donne : ${T12} = ${fr('ln 2', 'λ')}</p>`,
+  const A0s = A0 < 1000 ? fmt(A0) : sci(A0, 2);
+  return { theme: 'Activité au cours du temps', enonce: `<p>Un échantillon de ${x.nom} (${T12} = ${fmt(x.th)} ${x.u}) a une activité A<sub>0</sub> = ${A0s} Bq.</p><p>On donne : ${T12} = ${fr('ln 2', 'λ')}</p>`,
     parties: [{ type: 'nombre', q: `Que vaut son activité au bout de ${fmt(t)} ${x.u} ?`, label: 'A =', valeur: A, rel: .02, unite: 'Bq', calc: true, signe: false,
       diag: v => (proche(v, A0 * Math.exp(-t / x.th), .03) ? 'λ = ln 2 / t<sub>1/2</sub>, pas 1 / t<sub>1/2</sub>.' : proche(v, A0 * (1 - t / x.th / 2), .03) ? 'Ce n\'est pas une proportionnalité : A = A<sub>0</sub>e<sup>−λt</sup>.' : 'λ = ln 2 / t<sub>1/2</sub>, puis A = A<sub>0</sub>e<sup>−λt</sup>.'),
-      solution: demo([`λ = ln 2 / ${fmt(x.th)} ≈ ${sci(l, 3)} ${x.uu}<sup>−1</sup>`, `A = A<sub>0</sub> ${ex('−λt')}`, `= ${fmt(A0)} × e<sup>−${sci(l, 3)} × ${fmt(t)}</sup>`, `≈ ${c_(cs(A, 3) + ' Bq')}`]) }] };
+      solution: demo([`λ = ln 2 / ${fmt(x.th)} ≈ ${sci(l, 3)} ${x.uu}<sup>−1</sup>`, `A = A<sub>0</sub> ${ex('−λt')}`, `= ${A0s} × e<sup>−${sci(l, 3)} × ${fmt(t)}</sup>`, `≈ ${c_(cs(A, A < 1000 ? 3 : 2) + ' Bq')}`]) }] };
 }
 
 function tirage() {

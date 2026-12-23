@@ -171,7 +171,7 @@
       parties: [
         choix('1. Relation entre A<sub>0</sub> (bois actuel), A(t) (bois mort ancien), λ et t :', [['ok', `A(t) = A<sub>0</sub> ${ex('−λt')}`], ['p', `A(t) = A<sub>0</sub> ${ex('λt')}`], ['i', `A<sub>0</sub> = A(t) ${ex('−λt')}`]], 'ok',
           `<p>A(t) = A<sub>0</sub> ${ex('−λt')}, avec λ = ln 2 / ${T12}.</p>`, { indices: { p: 'L\'activité diminue : l\'exposant est négatif.', i: 'C\'est A(t), plus petite, qui vaut A<sub>0</sub> multipliée par e<sup>−λt</sup> < 1.' } }),
-        nombre('2. Calcule l\'âge du morceau de bois.', 't =', E9.t, 'ans', demo(['λ = ln 2 / 5 730 ≈ 1,21 × 10<sup>−4</sup> an<sup>−1</sup>', `t = ${fr('1', 'λ')} ln(${fr('A<sub>0</sub>', 'A(t)')})`, `= ${fr('1', '1,21 × 10<sup>−4</sup>')} × ln(${fr('840', '520')})`, '≈ 3 964 ans'])),
+        nombre('2. Calcule l\'âge du morceau de bois.', 't =', E9.t, 'ans', demo(['λ = ln 2 / 5 730 ≈ 1,21 × 10<sup>−4</sup> an<sup>−1</sup>', `t = ${fr('1', 'λ')} ln(${fr('A<sub>0</sub>', 'A(t)')})`, `= ${fr('1', '1,21 × 10<sup>−4</sup>')} × ln(${fr('840', '520')})`, '≈ 3,96 × 10<sup>3</sup> ans'])),
       ] },
     /* ---------- 10 ---------- */
     { id: '10', groupe: 'loi', titre: 'Le polonium 210', desc: 'λ, loi de décroissance, masse restante',

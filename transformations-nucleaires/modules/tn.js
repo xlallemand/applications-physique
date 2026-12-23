@@ -69,7 +69,7 @@
   // n chiffres significatifs, zéros finaux gardés : 4,70 ; −0,107
   function cs(v, n) {
     const e = Math.floor(Math.log10(Math.abs(v) || 1));
-    if (e >= n) return fmt(Math.round(v));
+    if (e >= n) return sci(v, n);      // 1 507 170 → 1,5 × 10⁶ : jamais plus de n chiffres significatifs
     return v.toPrecision(n).replace('-', MOINS).replace('.', ',');
   }
   function sci(v, c) {
@@ -214,6 +214,8 @@
     if (p.cs) return cs(p.valeur, p.cs);
     if (p.dec != null) return fmt(p.valeur, p.dec);
     if (p.tol != null && p.tol >= 1e-4) return fmt(p.valeur, Math.max(0, Math.ceil(-Math.log10(2 * p.tol) - 1e-9)));
+    // résultat d'un calcul arrondi : 3 chiffres significatifs suffisent dans la case
+    if (p.rel >= .01 && p.valeur !== +p.valeur.toPrecision(4)) return fmt(+p.valeur.toPrecision(3));
     return fmt(p.valeur);
   }
 
