@@ -25,7 +25,7 @@
     <div class="cle"><p><b>Système</b> : le solide (ou l'ensemble de solides) étudié, écrit entre accolades : {la boule}. Le reste : le <b>milieu extérieur</b>. Une <b>action mécanique</b> du milieu extérieur peut mettre en mouvement, modifier le mouvement, déformer ou maintenir immobile.</p></div>
     <div class="cle"><p>Une action mécanique est modélisée par une <b>force</b>, représentée par un vecteur : <b>point d'application</b>, <b>direction</b>, <b>sens</b>, <b>valeur</b> en newtons (N), mesurée avec un <b>dynamomètre</b>. Longueur de la flèche proportionnelle à la valeur (échelle).</p></div>
     <div class="som-fiche-figs deux" id="ech"></div>
-    <div class="cle"><p><span class="vec-nom">F</span><sub>A/B</sub> : force exercée <b>par A sur B</b> ; F<sub>A/B</sub> : sa valeur. Actions réciproques : <span class="vec-nom">F</span><sub>A/B</sub> = −<span class="vec-nom">F</span><sub>B/A</sub> (même direction, même valeur, sens opposés).</p></div>
+    <div class="cle"><p><span class="vec-nom">F</span><sub>A/B</sub> : force exercée <b>par A sur B</b> ; F<sub>A/B</sub> : sa valeur. Actions réciproques : <span class="vec-nom">F</span><sub>A/B</sub> = −<span class="vec-nom">F</span><sub>B/A</sub> (même direction, même valeur, sens opposés).</p></div>
   </section>
 
   <section class="er-card" id="distance">
@@ -43,7 +43,7 @@
 
 <script>
 // exemple de force à l'échelle, infographie des forces à distance et de contact
-document.getElementById('ech').innerHTML = `<figure>${BF.flecheEchelle({ L: 3, ang: 90, x: 5, y: 5, pt: 'A', aria: 'Force de 3 carreaux, verticale vers le haut, depuis A' })}<figcaption>1 carreau ↔ 2 N : F = 3 × 2 = 6 N, verticale, vers le haut, appliquée en A.</figcaption></figure>`;
+document.getElementById('ech').innerHTML = `<figure>${BF.flecheEchelle({ L: 3, ang: 90, x: 5, y: 5, pt: 'A', aria: 'Force de 3 carreaux, verticale vers le haut, depuis A' })}<figcaption>1 carreau ↔ 2 N : F = 3 × 2 = 6 N, verticale, vers le haut, appliquée en A.</figcaption></figure>`;
 document.getElementById('info').innerHTML = BF.infoForces();
 BF.menu('fiche_1');
 </script>

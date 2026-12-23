@@ -18,9 +18,9 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 3 · COURS 3 / 6</span>
+    <span class="er-badge">MODULE 3 · COURS 3 / 6</span>
     <h2 class="er-titre">Frottements solides</h2>
-    <p class="er-contexte">Avec frottements, la réaction du support n'est plus perpendiculaire au support : on la décompose en <b>réaction normale</b> et <b>frottements</b>, <span class="vec-nom">R</span> = <span class="vec-nom">R</span><sub>N</sub> + <span class="vec-nom">f</span>. Les frottements s'opposent au <b>glissement</b> qu'il y aurait sans eux.</p>
+    <p class="er-contexte">Avec frottements, la réaction du support n'est plus perpendiculaire au support : on la décompose en <b>réaction normale</b> et <b>frottements</b>, <span class="vec-nom">R</span> = <span class="vec-nom">R</span><sub>N</sub> + <span class="vec-nom">f</span>. Les frottements s'opposent au <b>glissement</b> qu'il y aurait sans eux.</p>
   </div>
   <div id="etapes"></div>
 </div>
@@ -43,16 +43,16 @@ const figs = (s, opts) => `<div class="bf-noms-figs"><div class="bf-do-cadre">${
 
 /* ---------- 1. R⃗ = R⃗ₙ + f⃗ ---------- */
 function etape1(c_) {
-  const carte = c_.carte('1. Avec frottements : <span class="vec-nom">R</span> = <span class="vec-nom">R</span><sub>N</sub> + <span class="vec-nom">f</span>');
+  const carte = c_.carte('1. Avec frottements : <span class="vec-nom">R</span> = <span class="vec-nom">R</span><sub>N</sub> + <span class="vec-nom">f</span>');
   c_.ajouter(carte, `<div class="cours-bloc">
       <div class="cle"><p>S'il y a des frottements, on <b>ajoute</b> à la réaction normale une force parallèle au support, les frottements ${nomV('f')} :</p>
-        <p class="crs-formule">${nomV('R')} = ${nomV('RN')} + ${nomV('f')}</p>
+        <p class="crs-formule">${nomV('R')} = ${nomV('RN')} + ${nomV('f')}</p>
         <ul class="er-liste"><li>${nomV('RN')} : perpendiculaire au support ;</li>
         <li>${nomV('f')} : parallèle au support, <b>opposée au mouvement qu'il y aurait si le solide glissait sans frottement</b> (opposée au glissement).</li></ul>
         <p>Dans le diagramme objet-action, le support garde <b>une seule bulle</b> : on écrit ${nomV('RN')} + ${nomV('f')} sur son trait.</p></div>
     </div>
     ${exemple(`<p>${SITUATIONS.livreIncline.enonce}</p>${figs(SITUATIONS.livreIncline, { reaction: true })}
-      <p>Sans frottement, le livre glisserait vers le bas de la pente : ${nomV('f')} est donc dirigée vers le haut de la pente. Le plan donne une seule force, ${nomV('R')} (en noir), décomposée en ${nomV('RN')} et ${nomV('f')}. Le livre est immobile : ${nomV('P')} + ${nomV('RN')} + ${nomV('f')} = <span class="vec-nom">0</span>.</p>`)}`);
+      <p>Sans frottement, le livre glisserait vers le bas de la pente : ${nomV('f')} est donc dirigée vers le haut de la pente. Le plan donne une seule force, ${nomV('R')} (en noir), décomposée en ${nomV('RN')} et ${nomV('f')}. Le livre est immobile : ${nomV('P')} + ${nomV('RN')} + ${nomV('f')} = <span class="vec-nom">0</span>.</p>`)}`);
   c_.aToi(carte, [Object.assign({ titre: 'La brique sur la planche inclinée' }, bilan(SITUATIONS.incline, { jusqua: 'noms' }))]);
   return carte;
 }
@@ -83,7 +83,7 @@ function etape2(c_) {
 /* ---------- À retenir ---------- */
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p class="crs-formule">${nomV('R')} = ${nomV('RN')} + ${nomV('f')}</p><p>Sans frottement, la réaction du support est perpendiculaire au support (${nomV('RN')}) ; les frottements ${nomV('f')} sont parallèles au support et s'opposent au glissement qu'il y aurait sans eux. Dans le diagramme, une seule bulle pour le support.</p></div>
+  c_.ajouter(carte, `<div class="cle"><p class="crs-formule">${nomV('R')} = ${nomV('RN')} + ${nomV('f')}</p><p>Sans frottement, la réaction du support est perpendiculaire au support (${nomV('RN')}) ; les frottements ${nomV('f')} sont parallèles au support et s'opposent au glissement qu'il y aurait sans eux. Dans le diagramme, une seule bulle pour le support.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3c_cours.html">Cours : tension d'un fil →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#frottements">Fiche récapitulative</a></div>`);
   return carte;

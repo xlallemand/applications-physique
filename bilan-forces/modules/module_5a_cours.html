@@ -19,7 +19,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 5 · COURS 1 / 2</span>
+    <span class="er-badge">MODULE 5 · COURS 1 / 2</span>
     <h2 class="er-titre">Forces qui se compensent</h2>
     <p class="er-contexte">Dernière question d'un bilan des forces : les forces se <b>compensent</b>-elles, c'est-à-dire leur <b>somme</b> est-elle nulle ?</p>
   </div>
@@ -51,13 +51,13 @@ function etape1(c_) {
   const carte = c_.carte('1. Des forces qui se compensent');
   const deux = [SITUATIONS.palet, SITUATIONS.skieurSans], dos = diagrammesDe(deux);
   c_.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p><b class="cle-titre">Définition.</b> Des forces se <b>compensent</b> quand leur somme vectorielle est nulle : Σ <span class="vec-nom">F</span> = <span class="vec-nom">0</span>. Deux forces qui se compensent ont la même direction, des sens opposés et la même valeur.</p></div>
+      <div class="cle"><p><b class="cle-titre">Définition.</b> Des forces se <b>compensent</b> quand leur somme vectorielle est nulle : Σ <span class="vec-nom">F</span> = <span class="vec-nom">0</span>. Deux forces qui se compensent ont la même direction, des sens opposés et la même valeur.</p></div>
       <div class="cle"><p><b class="cle-titre">Somme de forces.</b> On met les flèches <b>bout à bout</b> : ${SF} va du point de départ de la première flèche à l'extrémité de la dernière. Deux forces de même direction et de sens opposés : on soustrait leurs valeurs (somme nulle si elles ont la même valeur). Deux forces perpendiculaires : la somme est la diagonale du rectangle.</p></div>
     </div>
-    ${exemple(`<p>Quatre forces s'exercent au point G (1 carreau = 1 N).</p>${outil(z => quadrillage(z, { forces: [{ nom: 'F_1', coord: [0, 3] }, { nom: 'F_2', coord: [2, 0] }, { nom: 'F_3', coord: [0, -3] }, { nom: 'F_4', coord: [-2, 0] }], aria: 'Quatre forces : 3 N vers le haut, 2 N vers la droite, 3 N vers le bas, 2 N vers la gauche' }))}
-      <p>${Fi(1)} et ${Fi(3)} se compensent (même direction, sens opposés, 3 N chacune) ; ${Fi(2)} et ${Fi(4)} aussi (2 N chacune). Bout à bout, les quatre flèches reviennent au point G : ${SF} = <span class="vec-nom">0</span>, les quatre forces se compensent.</p>`)}
+    ${exemple(`<p>Quatre forces s'exercent au point G (1 carreau = 1 N).</p>${outil(z => quadrillage(z, { forces: [{ nom: 'F_1', coord: [0, 3] }, { nom: 'F_2', coord: [2, 0] }, { nom: 'F_3', coord: [0, -3] }, { nom: 'F_4', coord: [-2, 0] }], aria: 'Quatre forces : 3 N vers le haut, 2 N vers la droite, 3 N vers le bas, 2 N vers la gauche' }))}
+      <p>${Fi(1)} et ${Fi(3)} se compensent (même direction, sens opposés, 3 N chacune) ; ${Fi(2)} et ${Fi(4)} aussi (2 N chacune). Bout à bout, les quatre flèches reviennent au point G : ${SF} = <span class="vec-nom">0</span>, les quatre forces se compensent.</p>`)}
     ${exemple(`<div class="bf-ballon deux">${deux.map((s, k) => `<figure><p class="bf-ballon-t">${s.titre}</p>${dos[k]}${sceneRemplie(s)}</figure>`).join('')}</div>
-      <p>Mobile sur coussin d'air (palet) : ${nomV('RN')} et ${nomV('P')} se compensent toujours. Skieur sans frottement : elles ne se compensent pas ; leur somme Σ <span class="vec-nom">F</span> = ${nomV('RN')} + ${nomV('P')} fait accélérer le skieur vers le bas de la pente.</p>`)}`);
+      <p>Mobile sur coussin d'air (palet) : ${nomV('RN')} et ${nomV('P')} se compensent toujours. Skieur sans frottement : elles ne se compensent pas ; leur somme Σ <span class="vec-nom">F</span> = ${nomV('RN')} + ${nomV('P')} fait accélérer le skieur vers le bas de la pente.</p>`)}`);
   const [a, b] = melanger([['brique', 'La brique sur la planche'], ['pendule', 'Le pendule'], ['valisePortee', 'La valise portée'], ['poidsLance', 'La boule lancée']]);
   c_.aToi(carte, [qComp(a[1], SITUATIONS[a[0]]), qComp(b[1], SITUATIONS[b[0]]),
     Object.assign({ titre: 'Un skieur sans frottement : le bilan complet' }, bilan(SITUATIONS.skieurSans))]);
@@ -67,7 +67,7 @@ function etape1(c_) {
 /* ---------- À retenir ---------- */
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p>Des forces se compensent quand leur somme est nulle : Σ <span class="vec-nom">F</span> = <span class="vec-nom">0</span> (deux forces : même direction, sens opposés, même valeur).</p></div>
+  c_.ajouter(carte, `<div class="cle"><p>Des forces se compensent quand leur somme est nulle : Σ <span class="vec-nom">F</span> = <span class="vec-nom">0</span> (deux forces : même direction, sens opposés, même valeur).</p></div>
     <div class="cle"><p><b>Bilan des forces</b> : le diagramme objet-action, puis chaque force sur le schéma (point de départ, direction, sens, nom), enfin : les forces se compensent-elles ?</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_5b_cours.html">Cours : principe d'inertie →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_5.html#compensation">Fiche récapitulative</a></div>`);

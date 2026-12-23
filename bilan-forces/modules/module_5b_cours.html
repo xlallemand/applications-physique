@@ -19,7 +19,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 5 · COURS 2 / 2</span>
+    <span class="er-badge">MODULE 5 · COURS 2 / 2</span>
     <h2 class="er-titre">Principe d'inertie</h2>
     <p class="er-contexte">Quand les forces se <b>compensent</b>, le système est <b>immobile</b> ou en <b>mouvement rectiligne uniforme</b> : c'est le <b>principe d'inertie</b>.</p>
   </div>
@@ -60,18 +60,18 @@ function etape1(c_) {
 /* ---------- 2. En Terminale : référentiel galiléen, somme des forces et mouvement ---------- */
 const SF = 'Σ <span class="vec-nom">F</span>', ZERO = '<span class="vec-nom">0</span>';
 function etape2(c_) {
-  const carte = c_.carte('2. En Terminale : référentiel galiléen');
+  const carte = c_.carte('2. En Terminale : référentiel galiléen');
   c_.ajouter(carte, `<div class="cours-bloc">
       <div class="cle"><p><b class="cle-titre">Référentiel galiléen.</b> C'est un référentiel dans lequel le principe d'inertie est vérifié.</p>
         <p>Le référentiel terrestre est considéré comme galiléen pour une expérience courte (quelques minutes).</p></div>
-      <div class="cle"><p><b class="cle-titre">Deuxième loi de Newton.</b> Dans un référentiel galiléen, pour un système de masse constante m :</p>
-        <p style="text-align:center"><b>${SF} = m<span class="vec-nom">a</span></b></p>
+      <div class="cle"><p><b class="cle-titre">Deuxième loi de Newton.</b> Dans un référentiel galiléen, pour un système de masse constante m :</p>
+        <p style="text-align:center"><b>${SF} = m<span class="vec-nom">a</span></b></p>
         <p>${SF} a la direction et le sens de l'accélération, donc de la <b>variation de la vitesse</b>.</p></div>
     </div>
     ${exemple(`<ul class="er-liste">
-        <li>Une voiture freine en allant vers la droite : sa vitesse diminue.<br>${SF} est vers la <b>gauche</b>.</li>
-        <li>Une moto tourne à vitesse de valeur constante : la direction de sa vitesse change.<br>${SF} est vers l'<b>intérieur du virage</b>.</li>
-        <li>Un parachutiste descend en ligne droite à vitesse constante.<br>${SF} = ${ZERO}.</li></ul>`)}`);
+        <li>Une voiture freine en allant vers la droite : sa vitesse diminue.<br>${SF} est vers la <b>gauche</b>.</li>
+        <li>Une moto tourne à vitesse de valeur constante : la direction de sa vitesse change.<br>${SF} est vers l'<b>intérieur du virage</b>.</li>
+        <li>Un parachutiste descend en ligne droite à vitesse constante.<br>${SF} = ${ZERO}.</li></ul>`)}`);
   // deux mouvements différents
   const a = BF.TERMINALE.somme();
   let b, n = 0;
@@ -82,19 +82,19 @@ function etape2(c_) {
 
 /* ---------- 3. En Terminale : valeur d'une force à l'équilibre ---------- */
 function etape3(c_) {
-  const carte = c_.carte('3. En Terminale : valeur d\'une force à l\'équilibre');
+  const carte = c_.carte('3. En Terminale : valeur d\'une force à l\'équilibre');
   c_.ajouter(carte, `<div class="cours-bloc">
       <div class="cle"><p><b class="cle-titre">Méthode.</b></p><ol class="er-liste" style="margin:0">
-        <li>Écrire ${SF} = ${ZERO} avec toutes les forces ;</li>
-        <li>projeter sur un axe bien choisi (parallèle ou perpendiculaire au support) ;</li>
+        <li>Écrire ${SF} = ${ZERO} avec toutes les forces ;</li>
+        <li>projeter sur un axe bien choisi (parallèle ou perpendiculaire au support) ;</li>
         <li>isoler la valeur cherchée, puis calculer.</li></ol></div>
     </div>
-    ${exemple(`<p>Une brique de masse m = 3,0 kg est immobile sur une planche inclinée de α = 25° (g = 9,81 N/kg).</p><div class="bf-sc-cadre">${sceneRemplie(SITUATIONS.incline)}</div>
-      <p class="ph-calc">${nomV('P')} + ${nomV('RN')} + ${nomV('f')} = ${ZERO}</p>
-      <p>Axe parallèle à la planche :</p>
-      <p class="ph-calc">f − P sin α = 0</p><p class="ph-calc">f = m × g × sin α</p><p class="ph-calc">f = 3,0 × 9,81 × sin 25°</p><p class="ph-calc">f ≈ <span class="c">12 N</span></p>
-      <p>Axe perpendiculaire à la planche :</p>
-      <p class="ph-calc">R<sub>N</sub> − P cos α = 0</p><p class="ph-calc">R<sub>N</sub> = 3,0 × 9,81 × cos 25°</p><p class="ph-calc">R<sub>N</sub> ≈ <span class="c">27 N</span></p>`)}`);
+    ${exemple(`<p>Une brique de masse m = 3,0 kg est immobile sur une planche inclinée de α = 25° (g = 9,81 N/kg).</p><div class="bf-sc-cadre">${sceneRemplie(SITUATIONS.incline)}</div>
+      <p class="ph-calc">${nomV('P')} + ${nomV('RN')} + ${nomV('f')} = ${ZERO}</p>
+      <p>Axe parallèle à la planche :</p>
+      <p class="ph-calc">f − P sin α = 0</p><p class="ph-calc">f = m × g × sin α</p><p class="ph-calc">f = 3,0 × 9,81 × sin 25°</p><p class="ph-calc">f ≈ <span class="c">12 N</span></p>
+      <p>Axe perpendiculaire à la planche :</p>
+      <p class="ph-calc">R<sub>N</sub> − P cos α = 0</p><p class="ph-calc">R<sub>N</sub> = 3,0 × 9,81 × cos 25°</p><p class="ph-calc">R<sub>N</sub> ≈ <span class="c">27 N</span></p>`)}`);
   const q = BF.TERMINALE.valeur();
   // icône calculatrice après l'unité (le moteur des cours n'a pas l'option calc)
   const CALC = '<span class="calc-icone" role="img" aria-label="À calculer à la calculatrice" title="À calculer à la calculatrice"></span>';
@@ -106,7 +106,7 @@ function etape3(c_) {
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
   c_.ajouter(carte, `<div class="cle"><p><b>Principe d'inertie</b> : les forces se compensent ⇔ le système est immobile ou en mouvement rectiligne uniforme. Sinon, sa vitesse change (valeur ou direction).</p></div>
-    <div class="cle"><p><b>Terminale</b> : dans un référentiel galiléen, ${SF} = m<span class="vec-nom">a</span> ; ${SF} a la direction et le sens de la variation de la vitesse.</p></div>
+    <div class="cle"><p><b>Terminale</b> : dans un référentiel galiléen, ${SF} = m<span class="vec-nom">a</span> ; ${SF} a la direction et le sens de la variation de la vitesse.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_5_questions.html">Questions →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_5.html#inertie">Fiche récapitulative</a></div>`);
   return carte;

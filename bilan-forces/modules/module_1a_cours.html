@@ -17,7 +17,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 1 · COURS 1 / 2</span>
+    <span class="er-badge">MODULE 1 · COURS 1 / 2</span>
     <h2 class="er-titre">Système et vecteur force</h2>
     <p class="er-contexte">On choisit d'abord le <b>système</b> étudié ; le reste est le <b>milieu extérieur</b>. Chaque action du milieu extérieur sur le système est modélisée par une <b>force</b>, représentée par un <b>vecteur</b>.</p>
   </div>
@@ -74,7 +74,7 @@ function etape2(c_) {
         <p>La longueur de la flèche est proportionnelle à la valeur de la force : on choisit une <b>échelle</b> (par exemple 1 carreau ↔ 2 N).</p></div>
     </div>
     ${exemple(`${flecheEchelle({ L: 3, ang: 90, x: 5, y: 5, pt: 'A', k: 'F', aria: 'Force de 3 carreaux, verticale vers le haut, depuis le point A' })}
-      <p>Échelle : 1 carreau ↔ 2 N. Cette force a pour point d'application A, pour direction la verticale, pour sens vers le haut ; sa flèche mesure 3 carreaux, donc sa valeur est F = 3 × 2 = 6 N.</p>`)}`);
+      <p>Échelle : 1 carreau ↔ 2 N. Cette force a pour point d'application A, pour direction la verticale, pour sens vers le haut ; sa flèche mesure 3 carreaux, donc sa valeur est F = 3 × 2 = 6 N.</p>`)}`);
   const ang = hasard(DIRS4), L = hasard([2, 3, 4]), k = hasard([1, 2, 5, 10]);
   const pos = { 0: [2, 3], 90: [5, 5], 180: [8, 3], 270: [5, 1] }[ang];
   const F2 = hasard([[12, 3], [20, 5], [8, 2], [30, 10]]);
@@ -82,13 +82,13 @@ function etape2(c_) {
     { titre: 'Lire une force', enonce: `${flecheEchelle({ L, ang, x: pos[0], y: pos[1], pt: 'A', aria: 'Une force dessinée sur un quadrillage' })}<p>Échelle : 1 carreau ↔ ${k} N.</p>`,
       parties: [{ type: 'choix', q: 'Quelles sont sa direction et son sens ?', options: OPTS_DIR, bonne: String(ang), melanger: false, colonne: true,
           indice: 'Regarde dans quel sens pointe la flèche.', solution: `<p>${DIR_TXT[ang].charAt(0).toUpperCase() + DIR_TXT[ang].slice(1)}.</p>` },
-        { type: 'nombre', q: 'Quelle est sa valeur ?', label: 'F =', valeur: L * k, unite: 'N', signe: false, tol: 1e-9,
+        { type: 'nombre', q: 'Quelle est sa valeur ?', label: 'F =', valeur: L * k, unite: 'N', signe: false, tol: 1e-9,
           diag: v => (proche(v, L) && k !== 1 ? `La flèche mesure ${L} carreaux : multiplie par l'échelle (1 carreau ↔ ${k} N).` : proche(v, L / k) ? 'On multiplie le nombre de carreaux par la valeur d\'un carreau.' : 'Compte les carreaux, puis multiplie par la valeur d\'un carreau.'),
-          solution: `<p class="crs-calc">F = ${L} × ${k} = <span class="c">${L * k} N</span></p>` }] },
+          solution: `<p class="crs-calc">F = ${L} × ${k} = <span class="c">${L * k} N</span></p>` }] },
     { titre: 'Dessiner une force à l\'échelle', enonce: `<p>Une force a pour valeur ${F2[0]} N. Échelle : 1 carreau ↔ ${F2[1]} N.</p>`,
       parties: [{ type: 'nombre', q: 'Combien de carreaux doit mesurer sa flèche ?', label: 'Longueur :', valeur: F2[0] / F2[1], unite: 'carreaux', signe: false, rel: .02,
         diag: v => (proche(v, F2[0] * F2[1]) ? 'Chaque carreau représente plusieurs newtons : on divise la valeur par la valeur d\'un carreau.' : `Combien de fois ${F2[1]} N dans ${F2[0]} N ?`),
-        solution: `<p class="crs-calc">${F2[0]} ÷ ${F2[1]} = <span class="c">${fmt(F2[0] / F2[1])} carreaux</span></p>` }] },
+        solution: `<p class="crs-calc">${F2[0]} ÷ ${F2[1]} = <span class="c">${fmt(F2[0] / F2[1])} carreaux</span></p>` }] },
   ]);
   return carte;
 }
@@ -104,7 +104,7 @@ function etape3(c_) {
   const carte = c_.carte('3. Notation et actions réciproques');
   c_.ajouter(carte, `<div class="cours-bloc">
       <div class="cle"><p><b class="cle-titre">Notation.</b> ${FAB('A', 'B')} est la force exercée <b>par A sur B</b> (le système est B). F<sub>A/B</sub>, sans flèche, est sa <b>valeur</b> en newtons.</p></div>
-      <div class="cle"><p><b class="cle-titre">Actions réciproques.</b> Si A exerce une force sur B, alors B exerce sur A une force de même direction, de même valeur et de sens opposé : ${FAB('A', 'B')} = −${FAB('B', 'A')}, et F<sub>A/B</sub> = F<sub>B/A</sub>.</p></div>
+      <div class="cle"><p><b class="cle-titre">Actions réciproques.</b> Si A exerce une force sur B, alors B exerce sur A une force de même direction, de même valeur et de sens opposé : ${FAB('A', 'B')} = −${FAB('B', 'A')}, et F<sub>A/B</sub> = F<sub>B/A</sub>.</p></div>
     </div>
     ${exemple(`<p>Une boule B est accrochée à un fil A. Le fil exerce sur la boule ${FAB('A', 'B')}, verticale, vers le haut (système {la boule}). La boule exerce sur le fil ${FAB('B', 'A')}, verticale, vers le bas (système {le fil}). Les deux forces ont la même valeur.</p>`)}`);
   const n = hasard(NOTATIONS), r = hasard(RECIP);
@@ -124,7 +124,7 @@ function aRetenir(c_) {
   const carte = c_.carte('À retenir');
   c_.ajouter(carte, `<div class="cle"><p><b>Système</b> : ce que l'on étudie, écrit entre accolades ; le reste est le <b>milieu extérieur</b>.</p></div>
     <div class="cle"><p>Une action mécanique est modélisée par une <b>force</b> : point d'application, direction, sens, valeur en <b>newtons</b> (N). Longueur de la flèche proportionnelle à la valeur (échelle).</p></div>
-    <div class="cle"><p>${FAB('A', 'B')} : force exercée par A sur B ; ${FAB('A', 'B')} = −${FAB('B', 'A')} (actions réciproques).</p></div>
+    <div class="cle"><p>${FAB('A', 'B')} : force exercée par A sur B ; ${FAB('A', 'B')} = −${FAB('B', 'A')} (actions réciproques).</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1b_cours.html">Cours : forces à distance, forces de contact →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#force">Fiche récapitulative</a></div>`);
   return carte;
