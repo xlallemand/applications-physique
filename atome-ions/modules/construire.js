@@ -153,6 +153,7 @@
       { t: '<b>Sodium</b> : en mode « À trouver », entoure toi-même ses électrons de valence.', ok: () => etat.naEntoure, preparer: preparer(11, 'toucher') },
       { t: 'Défi : construis le soufre <span class="at-nota-txt">' + ATOME.notation(32, 16, 'S') + '</span> et trouve son nombre d\'électrons de valence.', ok: () => etat.sTrouve, preparer: preparer(16, 'toucher') },
     ], {
+      cle: 'atome', oublier: () => { etat.vus = {}; etat.naEntoure = etat.sTrouve = false; },
       bilan: '<b>Bravo !</b> Les électrons se placent dans l\'ordre 1s, 2s, 2p, 3s, 3p (s : 2 au plus, p : 6). Les <b>électrons de valence</b> sont ceux de la dernière couche qui a des électrons.',
     });
     maj(d.etat(), 'debut');

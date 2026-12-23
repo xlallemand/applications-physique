@@ -148,6 +148,7 @@
       { t: 'Forme les <b>ions à connaître</b> : H<sup>+</sup>, Na<sup>+</sup>, Mg<sup>2+</sup>, F<sup>−</sup> et Cl<sup>−</sup>. Lis leur nom.', ok: () => vu(1, 1) && vu(11, 1) && vu(12, 2) && vu(9, -1) && vu(17, -1), preparer: preparer(1),
         bravo: 'Ion hydrogène H<sup>+</sup>, ion sodium Na<sup>+</sup>, ion magnésium Mg<sup>2+</sup>, ion fluorure F<sup>−</sup>, ion chlorure Cl<sup>−</sup>.' },
     ], {
+      cle: 'ion', oublier: () => { etat.vus = {}; },
       bilan: '<b>Bravo !</b> Un atome perd ou gagne des électrons pour avoir la configuration du gaz noble le plus proche : il forme un ion stable. Perdre des électrons donne un <b>cation</b> (charge +), en gagner donne un <b>anion</b> (charge −).',
       surReussite: dd => cadre.message(`<b>✓ Défi réussi.</b> ${dd.bravo}`, 'ok'),
     });
