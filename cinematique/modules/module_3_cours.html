@@ -128,7 +128,9 @@ new CIN.Cours(document.getElementById('etapes'), [
       </div>`);
     // f(x) = 0,3 x² + 1, a = 2 : f'(2) = 1,2
     const f = x => .3 * x * x + 1, a = 2, fa = f(a), fp = .6 * a;
-    const G = CIN.graphe({ xmin: 0, xmax: 6.5, ymin: 0, ymax: 13, w: 600, h: 340, pasX: 1, pasY: 1, gradPasY: 2, nomX: 'x', nomY: 'f(x)', h: 352, m: { g: 34, d: 22, h: 22, b: 40 } });
+    // téléphone : graphique dessiné à la largeur de l'écran (textes de 12 px au moins)
+    const G = CIN.graphe(Object.assign({ xmin: 0, xmax: 6.5, ymin: 0, ymax: 13, pasX: 1, pasY: 1, gradPasY: 2, nomX: 'x', nomY: 'f(x)' },
+      innerWidth < 560 ? { w: 290, h: 320, taille: 12, m: { g: 24, d: 16, h: 22, b: 40 } } : { w: 600, h: 352, m: { g: 34, d: 22, h: 22, b: 40 } }));
     const A = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim(), Ai = getComputedStyle(document.documentElement).getPropertyValue('--accent-ink').trim();
     const zone = c.querySelector('[data-x="graphe"]'), lect = c.querySelector('[data-x="lect"]'), cur = c.querySelector('#h');
     const { px, py } = G, T = VEC.texte;

@@ -15,6 +15,8 @@
   const V = window.VEC, C = V.C;
   const acc = () => getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#5a3fc4';
   const svg = (w, h, contenu, aria, cls) => `<svg viewBox="0 0 ${w} ${h}" class="${cls || 'cin-fig'}" role="img" aria-label="${aria || ''}" style="max-width:${w}px">${contenu}</svg>`;
+  // téléphone : figures dessinées à la largeur de l'écran, pour garder des textes de 12 px au moins
+  const tel = () => window.innerWidth < 560;
   const point = (x, y, r, coul, creux) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${creux ? '#fff' : coul}" stroke="${coul}" stroke-width="${creux ? 2 : 0}"/>`;
 
   /* ---------- Chronophotographie ----------
@@ -59,11 +61,25 @@
   function referentiels() {
     const A = acc(), c = C.encre;
     let s = '';
+    if (tel()) {
+      // Soleil et référentiel héliocentrique
+      s += '<ellipse cx="112" cy="124" rx="104" ry="56" fill="none" stroke="#c9c4b9" stroke-width="1.5"/><circle cx="112" cy="124" r="19" fill="#fde9b5" stroke="#e0a526" stroke-width="2"/>';
+      s += V.fleche(112, 124, 196, 124, A, 2.5, 10) + V.fleche(112, 124, 112, 44, A, 2.5, 10) + V.fleche(112, 124, 68, 164, A, 2.5, 10, true);
+      s += V.texte(124, 158, 'Soleil', 12, c, 'start') + V.texte(204, 114, 'étoile fixe 1', 12, C.encre2, 'start', 600) + V.texte(112, 34, 'étoile fixe 2', 12, C.encre2) + V.texte(8, 196, 'étoile fixe 3', 12, C.encre2, 'start', 600);
+      // Terre : référentiels géocentrique (axes parallèles) et terrestre (lié au sol)
+      const X = 206, Y = 176;
+      s += `<circle cx="${X}" cy="${Y}" r="15" fill="#d6e6f7" stroke="#2952c8" stroke-width="2"/>`;
+      s += V.fleche(X, Y, X + 42, Y, C.bleu, 2.2, 8) + V.fleche(X, Y, X, Y - 42, C.bleu, 2.2, 8) + V.fleche(X, Y, X - 26, Y + 22, C.bleu, 2.2, 8, true);
+      s += V.fleche(X - 10, Y - 11, X - 36, Y - 31, C.orange, 2.2, 7) + V.fleche(X - 10, Y - 11, X + 8, Y - 37, C.orange, 2.2, 7) + V.texte(X + 24, Y + 28, 'Terre', 12, c);
+      [['héliocentrique', A], ['géocentrique', C.bleu], ['terrestre', C.orange]].forEach(([t, k], i) => { s += `<rect x="8" y="${226 + 18 * i}" width="14" height="4" fill="${k}"/>` + V.texte(30, 233 + 18 * i, 'référentiel ' + t, 13, k, 'start'); });
+      return svg(290, 276, s, 'Les référentiels héliocentrique, géocentrique et terrestre');
+    }
     s += '<ellipse cx="210" cy="132" rx="180" ry="62" fill="none" stroke="#c9c4b9" stroke-width="1.5"/>';
     // Soleil et référentiel héliocentrique
     s += '<circle cx="210" cy="132" r="22" fill="#fde9b5" stroke="#e0a526" stroke-width="2"/>';
     s += V.fleche(210, 132, 300, 132, A, 2.5, 10) + V.fleche(210, 132, 210, 48, A, 2.5, 10) + V.fleche(210, 132, 158, 176, A, 2.5, 10, true);
     s += V.texte(210, 168, 'Soleil', 12, c);
+    // au bout de l'axe héliocentrique, au-dessus : à l'écart de l'axe géocentrique vertical
     s += V.texte(312, 128, 'étoile', 11, C.encre2, 'start', 600) + V.texte(312, 141, 'fixe 1', 11, C.encre2, 'start', 600);
     s += V.texte(210, 30, 'étoile fixe 2', 11, C.encre2) + V.texte(130, 196, 'étoile fixe 3', 11, C.encre2);
     // Terre, référentiel géocentrique (axes parallèles) et terrestre (lié au sol)
@@ -252,7 +268,10 @@
     opts = opts || {};
     const X = t => 2 * t, Y = t => -t * t + 4 * t, VX = () => 2, VY = t => -2 * t + 4;
     const fmt = window.CIN.fmt, M = window.CIN.MOINS, I = V.nomHTML('i'), J = V.nomHTML('j'), MS = `m·s<sup>${M}1</sup>`;
-    const G = window.CIN.graphe({ xmin: 0, xmax: 9, ymin: 0, ymax: 5, w: 600, h: 360, nomX: 'x (m)', nomY: 'y (m)', m: { g: 34, d: 40, h: 26, b: 30 } });
+    const petit = tel();
+    const G = window.CIN.graphe(Object.assign({ xmin: 0, xmax: 9, ymin: 0, ymax: 5, nomX: 'x (m)', nomY: 'y (m)' },
+      petit ? { w: 290, h: 260, taille: 12, m: { g: 20, d: 20, h: 26, b: 32 } } : { w: 600, h: 360, m: { g: 34, d: 40, h: 26, b: 30 } }));
+    const ux = G.px(1) - G.px(0), uy = G.py(0) - G.py(1);          // pixels par mètre sur chaque axe
     const A = getComputedStyle(document.documentElement).getPropertyValue('--accent-ink').trim() || '#3f2a93';
     const id = 'bt' + Math.random().toString(36).slice(2, 7);
     zone.innerHTML = opts.fixe != null ? '<div data-f></div>' : `<div data-f></div><div class="cin-curseur"><label for="${id}">t</label><input type="range" id="${id}" min="0" max="40" value="10" aria-label="Date t"></div><p class="cin-lecture" data-l></p>`;
@@ -268,7 +287,7 @@
       if (x > .6) s += V.nomSVG('OM', (G.px(0) + px) / 2 - 14, (G.py(0) + py) / 2 - 4, 15, A);
       if (opts.vitesse) {
         // assez long pour que la pointe s'écarte nettement de la trajectoire
-        const k = 36, vx = VX(t) * k, vy = VY(t) * k;
+        const k = petit ? .5 : .6, vx = VX(t) * k * ux, vy = VY(t) * k * uy;
         s += V.fleche(px, py, px + vx, py - vy, '#dc2626', 3, 12);
         s += V.nomSVG('v', px + vx + 12, py - vy - 4, 15, '#dc2626');
       }
