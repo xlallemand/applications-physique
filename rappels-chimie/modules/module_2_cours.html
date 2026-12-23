@@ -93,7 +93,12 @@ function etape2(c) {
     ${exemple(`<p>Quelle masse de fer contiennent 0,25 mol de fer ? M<sub>Fe</sub> = 55,8 g/mol.</p>
       ${demo(['> on cherche la masse : on l\'entoure dans la formule de base', `${i('n', 'Fe')} = ${fr(E(i('m', 'Fe')), i('M', 'Fe'))}`, '> on l\'isole :', `⟺ ${E(i('m', 'Fe'))} = ${i('n', 'Fe')} × ${i('M', 'Fe')}`, '> application numérique (mol × g/mol = g) :', '= 0,25 × 55,8', '≈ <span class="c">14 g</span> (2 chiffres significatifs, comme 0,25)'])}`)}
     <div class="cours-bloc">
-      <p><b>Concentration molaire ↔ massique</b> : on passe par la masse molaire.</p>
+      <p><b>Concentration molaire ↔ massique</b> : on passe par la masse molaire.</p>
+      <p>Dans un énoncé, chacune a deux noms :</p>
+      <ul>
+        <li>c, en mol/L : concentration molaire = <b>concentration en quantité de matière</b> ;</li>
+        <li>${cm()}, en g/L : concentration massique = <b>concentration en masse</b>.</li>
+      </ul>
       <div class="rc-trois">
         <div><h4>Avec les maths</h4>${demo([`${cm()} = ${fr('m', 'V')}`, '> or m = n × M, donc :', `${cm()} = ${fr('n × M', 'V')}`, '= c × M'])}</div>
         <div><h4>Avec les unités</h4><p>mol/L → g/L : M est en g/mol, donc on multiplie par M (les mol s'en vont, les g arrivent) :</p><p class="rc-formule">c × M = ${cm()}</p></div>

@@ -162,7 +162,7 @@
         solution: demo([`f = ${fr('100,0', '20,0')} = 5`, `c<sub>fille</sub> = ${fr('0,50', '5')} = <span class="c">0,10 mol/L</span>`]) }] }] },
     { id: 'mcm', a: 'm', b: 'cm', p: 0.77, f: 'c_{m} = m / V_{solution}', html: `${cm('espèce')} = ${fr(i('m', 'espèce'), i('V', 'solution'))}`,
       formes: [`${i('m', 'espèce')} = ${cm('espèce')} × ${i('V', 'solution')}`, `${i('V', 'solution')} = ${fr(i('m', 'espèce'), cm('espèce'))}`],
-      methodes: '<p>Masse de l\'espèce <b>dissoute</b> par volume de <b>solution</b> (parfois notée t, titre massique). Ne pas confondre avec ρ, masse de la solution par volume de solution.</p>',
+      methodes: '<p>Masse de l\'espèce <b>dissoute</b> par volume de <b>solution</b>. On dit aussi <b>concentration en masse</b>. Ne pas confondre avec ρ, masse de la solution par volume de solution.</p>',
       exemple: demo([`${cm()} = ${fr('m', 'V')} = ${fr('2,0', '0,500')} = <span class="c">4,0 g/L</span> (2,0 g dans 500 mL)`]),
       aToi: () => [{ parties: [{ type: 'nombre', q: 'Masse de glucose dans 250 mL de solution à 20 g/L :', label: `${i('m', 'glucose')} =`, valeur: 5.0, unite: 'g', rel: .01,
         diag: v => (Math.abs(v - 5000) < 1 ? '250 mL = 0,250 L (c<sub>m</sub> est en g/L).' : Math.abs(v - 0.08) < .001 ? 'm = c<sub>m</sub> × V : on multiplie.' : null),
@@ -215,10 +215,10 @@
     m: { titre: 'm : masse', unites: 'g (1 kg = 1 000 g ; 1 g = 1 000 mg)', indices: `${i('m', 'espèce')}, ${i('m', 'solution')}`, module: [2, 'module_2_cours.html'] },
     nB: { titre: 'n<sub>B</sub> : quantité d\'un autre réactif', unites: 'mol', indices: 'n<sub>A</sub>, n<sub>B</sub> : une par espèce de l\'équation', module: [6, 'module_6_cours.html'] },
     Vg: { titre: 'V : volume d\'un gaz', unites: 'L (1 L = 1 000 mL ; 1 m³ = 1 000 L) ; V<sub>m</sub> = 24 L/mol à 20 °C, 22,4 L/mol à 0 °C', indices: `${i('V', 'O₂')}, ${i('V', 'H₂')}`, module: [2, 'module_2_cours.html'] },
-    c: { titre: 'c : concentration molaire', unites: 'mol/L (mol·L<sup>−1</sup>)', indices: `${i('c', 'espèce')} = ${i('n', 'espèce')} / ${i('V', 'solution')}`, module: [2, 'module_2_cours.html'] },
+    c: { titre: 'c : concentration molaire', autre: 'concentration en quantité de matière', unites: 'mol/L (mol·L<sup>−1</sup>)', indices: `${i('c', 'espèce')} = ${i('n', 'espèce')} / ${i('V', 'solution')}`, module: [2, 'module_2_cours.html'] },
     ion: { titre: '[ion] : concentration d\'un ion', unites: 'mol/L', indices: '[Cu<sup>2+</sup>], [Cl<sup>−</sup>] (crochets, pas c<sub>Cu²⁺</sub>)', module: [5, 'module_5_cours.html'] },
     dil: { titre: 'Dilution : solution fille', unites: 'mol/L ou g/L', indices: 'c<sub>mère</sub>, V<sub>mère</sub>, c<sub>fille</sub>, V<sub>fille</sub> (ou les noms de l\'énoncé : c et c′, c<sub>0</sub> et c<sub>1</sub>…)', module: [4, 'module_4_cours.html'] },
-    cm: { titre: 'c<sub>m</sub> : concentration massique', unites: 'g/L (ou g/mL)', indices: `${cm('espèce')} = ${i('m', 'espèce')} / ${i('V', 'solution')}`, attention: CONFUSION, module: [2, 'module_2_cours.html'] },
+    cm: { titre: 'c<sub>m</sub> : concentration massique', autre: 'concentration en masse', unites: 'g/L (ou g/mL)', indices: `${cm('espèce')} = ${i('m', 'espèce')} / ${i('V', 'solution')}`, attention: CONFUSION, module: [2, 'module_2_cours.html'] },
     rho: { titre: 'ρ : masse volumique', unites: 'kg/m³ (physique) ; g/L, g/mL, g/cm³ (chimie). ρ<sub>eau</sub> = 1 g/mL = 1 g/cm³ = 1 kg/L = 1 000 kg/m³', indices: `${i('ρ', 'espèce')} = ${i('m', 'espèce')} / ${i('V', 'espèce')}`, attention: CONFUSION, module: [2, 'module_2_cours.html'] },
     d: { titre: 'd : densité', unites: 'sans unité (d = 0,95 donne ρ = 0,95 g/mL = 950 g/L)', indices: `${i('d', 'espèce')} = ${i('ρ', 'espèce')} / ${i('ρ', 'eau')}`, module: [2, 'module_2_cours.html'] },
     t: { titre: 't : titre massique (pourcentage massique)', unites: 'sans unité ; en % (28 % ⟺ t = 0,28)', indices: `t = ${i('m', 'espèce')} / ${i('m', 'solution')}`, module: [3, 'module_3_cours.html'] },
@@ -334,7 +334,8 @@
       const F = FICHES[id];
       const liens = LIENS.filter(l => l.a === id || l.b === id);
       pan.innerHTML = `<p class="rc-p-kick">Grandeur</p><h3 class="cours-titre">${F.titre}</h3>
-        <p><b>Unités</b> : ${F.unites}</p>
+        ${F.autre ? `<p><b>Autre nom</b> (énoncés, programme) : ${F.autre}</p>` : ''}
+        <p><b>Unités</b> : ${F.unites}</p>
         <p><b>Indices à écrire</b> : ${F.indices}</p>
         ${F.attention ? `<div class="callout-danger rc-piege"><p><b>Attention.</b> ${F.attention}</p></div>` : ''}
         <p><b>Formules</b> : ${liens.map(l => `<button type="button" class="rc-lienf" data-go="${l.id}">${l.methode ? 'méthode (titre massique)' : (l.tag ? l.tag + ' : ' : '') + l.html}</button>`).join(' ')}</p>
