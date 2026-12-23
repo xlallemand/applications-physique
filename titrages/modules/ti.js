@@ -54,6 +54,8 @@
   /* ============================================================
      NOMBRES
      ============================================================ */
+  // petite marge avant d'arrondir : 4,05 est rangé 4,0499999… par le navigateur, on veut 4,1
+  const marge = v => v * (1 + 1e-12);
   // nombre écrit à la française : 2,3 ; −0,30 ; 1 000
   function fmt(v, dec) {
     if (dec == null) {
@@ -66,18 +68,18 @@
       e = e.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
       return (neg ? MOINS : '') + (d ? e + ',' + d : e);
     }
-    let s = (Math.abs(v) < Math.pow(10, -dec) / 2 ? 0 : v).toFixed(dec);
+    let s = (Math.abs(v) < Math.pow(10, -dec) / 2 ? 0 : marge(v)).toFixed(dec);
     return s.replace('-', MOINS).replace('.', ',');
   }
   // n chiffres significatifs, zéros finaux gardés : 4,70 ; −0,107
   function cs(v, n) {
     const e = Math.floor(Math.log10(Math.abs(v) || 1));
-    if (e >= n) return fmt(Math.round(v));
-    return v.toPrecision(n).replace('-', MOINS).replace('.', ',');
+    if (e >= n) return fmt(Math.round(marge(v)));
+    return marge(v).toPrecision(n).replace('-', MOINS).replace('.', ',');
   }
   function sci(v, c) {
     if (v === 0) return '0';
-    let e = Math.floor(Math.log10(Math.abs(v)) + 1e-12), m = +(v / Math.pow(10, e)).toFixed((c || 2) - 1);
+    let e = Math.floor(Math.log10(Math.abs(v)) + 1e-12), m = +marge(v / Math.pow(10, e)).toFixed((c || 2) - 1);
     if (Math.abs(m) >= 10) { m /= 10; e++; }
     return `${fmt(m, (c || 2) - 1)} × 10<sup>${String(e).replace('-', MOINS)}</sup>`;
   }
@@ -325,7 +327,7 @@
     bVal.onclick = valider;
     return {
       montrer() {
-        let e = Math.floor(Math.log10(Math.abs(p.valeur)) + 1e-12), m = +(p.valeur / Math.pow(10, e)).toFixed((p.cs || 2) - 1);
+        let e = Math.floor(Math.log10(Math.abs(p.valeur)) + 1e-12), m = +marge(p.valeur / Math.pow(10, e)).toFixed((p.cs || 2) - 1);
         if (Math.abs(m) >= 10) { m /= 10; e++; }
         a.input.value = fmt(m, (p.cs || 2) - 1); n.input.value = String(e).replace('-', MOINS);
         a.desactiver(true); n.desactiver(true); bVal.fermer();
@@ -930,6 +932,8 @@
   const accueil = zone => window.SOM.accueil(zone);
 
   // « de » ou « d' » devant un nom (élision devant une voyelle ou un h muet)
+  // nom avec son article, en début de phrase : « La soude », « L'acide nitrique », « L'aspirine »
+  const avecArticle = n => (/^[aeiouyéèêh]/i.test(n) ? 'L\'' : ['soude', 'potasse'].includes(n) ? 'La ' : 'Le ') + n;
   const de = n => (/^[aeiouyéèêh]/i.test(n.replace(/<[^>]*>/g, '')) ? 'd\'' : 'de ') + n;
 
   // unités du chapitre
@@ -940,7 +944,7 @@
     question, serie, confettis, fig, monter, outil, cap, debutDefil, finDefil,
     MOLL, MOLM3, SM, LAMBDA, LMOL, CM1, MSCM, MMOLL, GL, GMOL, MSM, MSL,
     ENCRE, ENCRE2, ENCRE3, COUL, POLICE, f1, fl, txt, svg,
-    de, F, atomes, equilibree, equation, membre, SOLUTIONS, ESPECES, esp, tableauConnaitre, schema,
+    de, avecArticle, F, atomes, equilibree, equation, membre, SOLUTIONS, ESPECES, esp, tableauConnaitre, schema,
     PLAN, menu, accueil,
   });
 })();
