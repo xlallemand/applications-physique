@@ -38,34 +38,34 @@
   const COUPLES = [
     { id:'Zn',  metal:'Zn',  ion:'Zn²⁺',  ionH:'Zn<sup>2+</sup>',  n:2, E0:-0.76, label:'Zn²⁺/Zn', nom:'zinc', de:'de zinc',
       eqOxH:'Zn → Zn<sup>2+</sup> + 2e<sup>−</sup>', eqRedH:'Zn<sup>2+</sup> + 2e<sup>−</sup> → Zn',
-      eqStdH:'Zn<sup>2+</sup> + 2e<sup>−</sup> = Zn' },
+      eqStdH:'Zn<sup>2+</sup> + 2e<sup>−</sup> = Zn' },
     { id:'Cu',  metal:'Cu',  ion:'Cu²⁺',  ionH:'Cu<sup>2+</sup>',  n:2, E0:+0.34, label:'Cu²⁺/Cu', nom:'cuivre', de:'de cuivre',
       eqOxH:'Cu → Cu<sup>2+</sup> + 2e<sup>−</sup>', eqRedH:'Cu<sup>2+</sup> + 2e<sup>−</sup> → Cu',
-      eqStdH:'Cu<sup>2+</sup> + 2e<sup>−</sup> = Cu' },
+      eqStdH:'Cu<sup>2+</sup> + 2e<sup>−</sup> = Cu' },
     { id:'Fe',  metal:'Fe',  ion:'Fe²⁺',  ionH:'Fe<sup>2+</sup>',  n:2, E0:-0.44, label:'Fe²⁺/Fe', nom:'fer', de:'de fer',
       eqOxH:'Fe → Fe<sup>2+</sup> + 2e<sup>−</sup>', eqRedH:'Fe<sup>2+</sup> + 2e<sup>−</sup> → Fe',
-      eqStdH:'Fe<sup>2+</sup> + 2e<sup>−</sup> = Fe' },
+      eqStdH:'Fe<sup>2+</sup> + 2e<sup>−</sup> = Fe' },
     { id:'Ag',  metal:'Ag',  ion:'Ag⁺',   ionH:'Ag<sup>+</sup>',   n:1, E0:+0.80, label:'Ag⁺/Ag', nom:'argent', de:'d\'argent',
       eqOxH:'Ag → Ag<sup>+</sup> + e<sup>−</sup>', eqRedH:'Ag<sup>+</sup> + e<sup>−</sup> → Ag',
-      eqStdH:'Ag<sup>+</sup> + e<sup>−</sup> = Ag' },
+      eqStdH:'Ag<sup>+</sup> + e<sup>−</sup> = Ag' },
     { id:'Pb',  metal:'Pb',  ion:'Pb²⁺',  ionH:'Pb<sup>2+</sup>',  n:2, E0:-0.13, label:'Pb²⁺/Pb', nom:'plomb', de:'de plomb',
       eqOxH:'Pb → Pb<sup>2+</sup> + 2e<sup>−</sup>', eqRedH:'Pb<sup>2+</sup> + 2e<sup>−</sup> → Pb',
-      eqStdH:'Pb<sup>2+</sup> + 2e<sup>−</sup> = Pb' },
+      eqStdH:'Pb<sup>2+</sup> + 2e<sup>−</sup> = Pb' },
     { id:'Ni',  metal:'Ni',  ion:'Ni²⁺',  ionH:'Ni<sup>2+</sup>',  n:2, E0:-0.23, label:'Ni²⁺/Ni', nom:'nickel', de:'de nickel',
       eqOxH:'Ni → Ni<sup>2+</sup> + 2e<sup>−</sup>', eqRedH:'Ni<sup>2+</sup> + 2e<sup>−</sup> → Ni',
-      eqStdH:'Ni<sup>2+</sup> + 2e<sup>−</sup> = Ni' },
+      eqStdH:'Ni<sup>2+</sup> + 2e<sup>−</sup> = Ni' },
     { id:'Sn',  metal:'Sn',  ion:'Sn²⁺',  ionH:'Sn<sup>2+</sup>',  n:2, E0:-0.14, label:'Sn²⁺/Sn', nom:'étain', de:'d\'étain',
       eqOxH:'Sn → Sn<sup>2+</sup> + 2e<sup>−</sup>', eqRedH:'Sn<sup>2+</sup> + 2e<sup>−</sup> → Sn',
-      eqStdH:'Sn<sup>2+</sup> + 2e<sup>−</sup> = Sn' },
+      eqStdH:'Sn<sup>2+</sup> + 2e<sup>−</sup> = Sn' },
     { id:'Al',  metal:'Al',  ion:'Al³⁺',  ionH:'Al<sup>3+</sup>',  n:3, E0:-1.66, label:'Al³⁺/Al', nom:'aluminium', de:'d\'aluminium',
       eqOxH:'Al → Al<sup>3+</sup> + 3e<sup>−</sup>', eqRedH:'Al<sup>3+</sup> + 3e<sup>−</sup> → Al',
-      eqStdH:'Al<sup>3+</sup> + 3e<sup>−</sup> = Al' },
+      eqStdH:'Al<sup>3+</sup> + 3e<sup>−</sup> = Al' },
     { id:'Mg',  metal:'Mg',  ion:'Mg²⁺',  ionH:'Mg<sup>2+</sup>',  n:2, E0:-2.37, label:'Mg²⁺/Mg', nom:'magnésium', de:'de magnésium',
       eqOxH:'Mg → Mg<sup>2+</sup> + 2e<sup>−</sup>', eqRedH:'Mg<sup>2+</sup> + 2e<sup>−</sup> → Mg',
-      eqStdH:'Mg<sup>2+</sup> + 2e<sup>−</sup> = Mg' },
+      eqStdH:'Mg<sup>2+</sup> + 2e<sup>−</sup> = Mg' },
     { id:'Cr',  metal:'Cr',  ion:'Cr³⁺',  ionH:'Cr<sup>3+</sup>',  n:3, E0:-0.74, label:'Cr³⁺/Cr', nom:'chrome', de:'de chrome',
       eqOxH:'Cr → Cr<sup>3+</sup> + 3e<sup>−</sup>', eqRedH:'Cr<sup>3+</sup> + 3e<sup>−</sup> → Cr',
-      eqStdH:'Cr<sup>3+</sup> + 3e<sup>−</sup> = Cr' },
+      eqStdH:'Cr<sup>3+</sup> + 3e<sup>−</sup> = Cr' },
   ];
   const coupleDe = id => COUPLES.find(c => c.id === id);
 
@@ -830,11 +830,11 @@
           </div>
           <div class="pile-champ">
             <div class="pile-zone-t">Type de réaction</div>
-            <div id="${P}dz-oxred-${cote}" class="dz pile-dz-bas"><span class="pile-ph">Oxydation / Réduction ?</span></div>
+            <div id="${P}dz-oxred-${cote}" class="dz pile-dz-bas"><span class="pile-ph">Oxydation / Réduction ?</span></div>
           </div>
           <div>
             <div class="pile-zone-t">Électrode</div>
-            <div id="${P}dz-elec-${cote}" class="dz pile-dz-bas"><span class="pile-ph">Anode / Cathode ?</span></div>
+            <div id="${P}dz-elec-${cote}" class="dz pile-dz-bas"><span class="pile-ph">Anode / Cathode ?</span></div>
           </div>
         </div>`;
       wrap.innerHTML = `<div class="pile-lower-grid">${colonne('l', 'gauche')}${colonne('r', 'droite')}</div>`;
@@ -946,8 +946,8 @@
         if (!locked && el.dataset.filled && !el.dataset.given) {
           if (el.dataset.dragId) unmarkUsed(el.dataset.dragId);
           el.innerHTML = el.id.includes('oxred')
-            ? `<span class="pile-ph">Oxydation / Réduction ?</span>`
-            : `<span class="pile-ph">Anode / Cathode ?</span>`;
+            ? `<span class="pile-ph">Oxydation / Réduction ?</span>`
+            : `<span class="pile-ph">Anode / Cathode ?</span>`;
           el.classList.remove('filled','correct','incorrect');
           delete el.dataset.filled; delete el.dataset.dragId;
           F[fkey] = null;
@@ -1094,9 +1094,9 @@
     const boiteErreurs = (e, ou) => {
       const faux = e.filter(x => !x.vide), vides = e.filter(x => x.vide);
       return `<div class="pile-hint pile-hint-err">
-          ${faux.length ? `<strong>⚠ À corriger ${ou} :</strong>
-          <ul>${faux.map(x => `<li><b>${x.nom}</b>${x.pourquoi ? ` : ${x.pourquoi}` : ''}</li>`).join('')}</ul>` : ''}
-          ${vides.length ? `<strong>… À compléter ${ou} :</strong>
+          ${faux.length ? `<strong>⚠ À corriger ${ou} :</strong>
+          <ul>${faux.map(x => `<li><b>${x.nom}</b>${x.pourquoi ? ` : ${x.pourquoi}` : ''}</li>`).join('')}</ul>` : ''}
+          ${vides.length ? `<strong>… À compléter ${ou} :</strong>
           <ul>${vides.map(x => `<li>${x.nom}</li>`).join('')}</ul>` : ''}
         </div>`;
     };
@@ -1121,18 +1121,18 @@
       if (hint !== 'current')   chk(F.current === 'd-i', ['current'], 'Sens du courant (I)', 'le courant I va de la borne + vers la borne − dans les fils, en sens inverse des électrons.');
       if (hint !== 'meter')     chk(F.com === anodeSide, ['com'], libelleCom(), 'la valeur affichée est positive quand la borne COM est reliée à la borne − de la pile.');
       if (hint !== 'polarity')  chk(F[gA ? 'pol_l' : 'pol_r'] === 'd-minus' && F[gA ? 'pol_r' : 'pol_l'] === 'd-plus', ['pol_l', 'pol_r'], 'Polarités (bornes + et −)',
-        'la borne − est l\'anode : l\'oxydation y libère des électrons. La borne + est la cathode : la réduction en consomme.');
+        'la borne − est l\'anode : l\'oxydation y libère des électrons. La borne + est la cathode : la réduction en consomme.');
       chk(F[gA ? 'pont_right' : 'pont_left'] === 'd-cat' && F[gA ? 'pont_left' : 'pont_right'] === 'd-an', ['pont_left', 'pont_right'], 'Migration des ions dans le pont salin',
-        'les anions vont vers l\'anode, dans le même sens que les électrons (charges −) ; les cations vont vers la cathode, dans le même sens que I.');
+        'les anions vont vers l\'anode, dans le même sens que les électrons (charges −) ; les cations vont vers la cathode, dans le même sens que I.');
 
       // métal et ion d'une demi-pile : ceux d'un même couple
       const espece = (cote, nom, cp, metalDonne, ionDonne) => {
         const m = 'metal_' + cote, i = 'ion_' + cote;
-        const couple = 'le métal et l\'ion d\'une demi-pile forment un même couple oxydant / réducteur';
-        if (!metalDonne) chk(F[m] === 'ml-' + cp.id, [m], `Métal de la demi-pile ${nom}`, ionDonne ? `${couple} ; ici, l'ion est ${cp.ionH}.`
-          : `${couple} ; relis les données pour savoir de quel côté est chaque électrode.`);
-        if (!ionDonne) chk(F[i] === 'il-' + cp.id, [i], `Ion de la demi-pile ${nom}`, metalDonne ? `${couple} ; ici, le métal est ${cp.metal}.`
-          : `${couple} ; relis les données pour savoir de quel côté est chaque électrode.`);
+        const couple = 'le métal et l\'ion d\'une demi-pile forment un même couple oxydant / réducteur';
+        if (!metalDonne) chk(F[m] === 'ml-' + cp.id, [m], `Métal de la demi-pile ${nom}`, ionDonne ? `${couple} ; ici, l'ion est ${cp.ionH}.`
+          : `${couple} ; relis les données pour savoir de quel côté est chaque électrode.`);
+        if (!ionDonne) chk(F[i] === 'il-' + cp.id, [i], `Ion de la demi-pile ${nom}`, metalDonne ? `${couple} ; ici, le métal est ${cp.metal}.`
+          : `${couple} ; relis les données pour savoir de quel côté est chaque électrode.`);
       };
       espece('l', 'gauche', leftCouple, Q.gML, Q.gIL);
       espece('r', 'droite', rightCouple, Q.gMR, Q.gIR);
@@ -1169,8 +1169,8 @@
       erreurIntermediaire();
       $(zoneId).innerHTML = boiteErreurs(erreurs, ou);
     }
-    const checkSchema = () => verifierPartie(erreursSchema(), 'hints-schema', 'Schéma correct !', 'dans le schéma');
-    const checkDemiPiles = () => verifierPartie(erreursDemiPiles(), 'hints-demipiles', 'Demi-piles correctes !', 'dans les demi-piles');
+    const checkSchema = () => verifierPartie(erreursSchema(), 'hints-schema', 'Schéma correct !', 'dans le schéma');
+    const checkDemiPiles = () => verifierPartie(erreursDemiPiles(), 'hints-demipiles', 'Demi-piles correctes !', 'dans les demi-piles');
 
     // =============================================
     // CHECK ANSWER
@@ -1450,7 +1450,7 @@
 
       fin.innerHTML = `${opts.entete ? `<span class="er-badge">${opts.entete.badge}</span>` : ''}<h2 class="er-titre">Résultats finaux</h2>
         ${s === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${String(note).replace('.', ',')} / 20</div><p class="er-score-pct">${pct} %</p>
+        <div class="er-score">${String(note).replace('.', ',')} / 20</div><p class="er-score-pct">${pct} %</p>
         <p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map((p, k) => `<div class="${p === 2 ? 'ok' : p === 1 ? 'moyen' : 'ko'}">Q${k + 1}<b>${p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-act="restart">↺ Recommencer avec d'autres questions</button>

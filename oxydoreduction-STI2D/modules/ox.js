@@ -483,7 +483,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : relis le cours, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${opts.revoir ? `<a class="btn-secondary" style="text-decoration:none" href="${opts.revoir.href}">${opts.revoir.label}</a>` : ''}
@@ -576,12 +576,12 @@
     Sn:  { ox: 'Sn<sup>4+</sup>', red: 'Sn<sup>2+</sup>', n: 2, qo: 4, qr: 2, el: 'Sn', M: 119,  nom: 'étain',     solide: false },
     Al:  { ox: 'Al<sup>3+</sup>', red: 'Al',              n: 3, qo: 3, qr: 0, el: 'Al', M: 27.0, nom: 'aluminium', solide: true },
     Cr:  { ox: 'Cr<sup>3+</sup>', red: 'Cr',              n: 3, qo: 3, qr: 0, el: 'Cr', M: 52.0, nom: 'chrome',    solide: true },
-    I:   { ox: 'I<sub>2</sub>',   red: 'I<sup>−</sup>',   n: 2, demi: 'I<sub>2</sub> + 2 e<sup>−</sup> = 2 I<sup>−</sup>', el: 'I', M: 127, nom: 'iode', solide: false },
+    I:   { ox: 'I<sub>2</sub>',   red: 'I<sup>−</sup>',   n: 2, demi: 'I<sub>2</sub> + 2 e<sup>−</sup> = 2 I<sup>−</sup>', el: 'I', M: 127, nom: 'iode', solide: false },
   };
-  const demi = c => c.demi || `${c.ox} + ${nE(c.n)} = ${c.red}`;   // demi-équation du couple
+  const demi = c => c.demi || `${c.ox} + ${nE(c.n)} = ${c.red}`;   // demi-équation du couple
   const reduc = c => `${c.ox} + ${nE(c.n)} → ${c.red}`;             // lue à l'endroit : réduction
   const oxyd = c => `${c.red} → ${c.ox} + ${nE(c.n)}`;              // lue à l'envers : oxydation
-  const couple = c => `${c.ox} / ${c.red}`;
+  const couple = c => `${c.ox} / ${c.red}`;
 
   // équation écrite : reactifs et produits = [[k, formule], …]
   const equation = (g, d) => `${g.map(([k, f]) => kE(k, f)).join(' + ')} → ${d.map(([k, f]) => kE(k, f)).join(' + ')}`;
@@ -603,33 +603,33 @@
   /* ---------- Diagnostics des erreurs classiques des calculs de quantités de matière ---------- */
   // n = m / M
   function diagNm(v, m, M) {
-    if (egal(v, m * M)) return 'Tu as multiplié : n = m / M (la masse divisée par la masse molaire). Les unités le rappellent : M en g/mol, c\'est des grammes <b>par</b> mole.';
-    if (egal(v, M / m)) return 'Tu as inversé la division : n = m / M, la masse en haut.';
-    return `n = m / M = ${fmt(m)} / ${fmt(M)}.`;
+    if (egal(v, m * M)) return 'Tu as multiplié : n = m / M (la masse divisée par la masse molaire). Les unités le rappellent : M en g/mol, c\'est des grammes <b>par</b> mole.';
+    if (egal(v, M / m)) return 'Tu as inversé la division : n = m / M, la masse en haut.';
+    return `n = m / M = ${fmt(m)} / ${fmt(M)}.`;
   }
   // n = c × V (V en L)
   function diagNcV(v, c, VmL) {
-    if (egal(v, c * VmL)) return `Le volume doit être en litres : V = ${fmt(VmL)} mL = ${fmt(VmL / 1000)} L.`;
-    if (egal(v, c / (VmL / 1000)) || egal(v, c / VmL)) return 'n = c × V : on multiplie la concentration par le volume (en litres).';
-    return `n = c × V, avec V en litres : V = ${fmt(VmL / 1000)} L.`;
+    if (egal(v, c * VmL)) return `Le volume doit être en litres : V = ${fmt(VmL)} mL = ${fmt(VmL / 1000)} L.`;
+    if (egal(v, c / (VmL / 1000)) || egal(v, c / VmL)) return 'n = c × V : on multiplie la concentration par le volume (en litres).';
+    return `n = c × V, avec V en litres : V = ${fmt(VmL / 1000)} L.`;
   }
   // relation stœchiométrique : nB = nA × b / a
   function diagRel(v, nA, a, b, fA, fB) {
-    if (a !== b && egal(v, nA * a / b)) return `Tu as inversé les nombres stœchiométriques : ${fr(`n(${fB})`, b)} = ${fr(`n(${fA})`, a)}, donc n(${fB}) = ${b === 1 ? '' : b + ' × '}n(${fA})${a === 1 ? '' : ' / ' + a}.`;
+    if (a !== b && egal(v, nA * a / b)) return `Tu as inversé les nombres stœchiométriques : ${fr(`n(${fB})`, b)} = ${fr(`n(${fA})`, a)}, donc n(${fB}) = ${b === 1 ? '' : b + ' × '}n(${fA})${a === 1 ? '' : ' / ' + a}.`;
     if (a !== b && egal(v, nA)) return `Tu as oublié les nombres stœchiométriques : il y a ${a} devant ${fA} et ${b} devant ${fB} dans l'équation.`;
-    return `Utilise la relation ${fr(`n(${fA})`, a)} = ${fr(`n(${fB})`, b)}.`;
+    return `Utilise la relation ${fr(`n(${fA})`, a)} = ${fr(`n(${fB})`, b)}.`;
   }
   // m = n × M
   function diagMasse(v, n, M) {
-    if (egal(v, n / M)) return 'm = n × M : on multiplie la quantité de matière par la masse molaire.';
+    if (egal(v, n / M)) return 'm = n × M : on multiplie la quantité de matière par la masse molaire.';
     if (egal(v, n)) return 'Ça, c\'est la quantité de matière (en mol). Multiplie-la par la masse molaire pour avoir la masse.';
-    return `m = n × M = ${fmt(n)} × ${fmt(M)}.`;
+    return `m = n × M = ${fmt(n)} × ${fmt(M)}.`;
   }
   // c = n / V (V en L)
   function diagC(v, n, VmL) {
-    if (egal(v, n / VmL)) return `Le volume doit être en litres : V = ${fmt(VmL)} mL = ${fmt(VmL / 1000)} L.`;
-    if (egal(v, n * VmL / 1000) || egal(v, n * VmL)) return 'c = n / V : on divise la quantité de matière par le volume (en litres).';
-    return `c = n / V, avec V en litres : V = ${fmt(VmL / 1000)} L.`;
+    if (egal(v, n / VmL)) return `Le volume doit être en litres : V = ${fmt(VmL)} mL = ${fmt(VmL / 1000)} L.`;
+    if (egal(v, n * VmL / 1000) || egal(v, n * VmL)) return 'c = n / V : on divise la quantité de matière par le volume (en litres).';
+    return `c = n / V, avec V en litres : V = ${fmt(VmL / 1000)} L.`;
   }
 
   /* ============================================================
@@ -724,12 +724,12 @@
     }
     if (v.demi && o.demiGen) {
       // écriture générale : les électrons sont produits à l'anode, consommés à la cathode
-      const prod = ['production d\'électrons :', `red = ox + n ${ELEC}`], cons = ['consommation d\'électrons :', `ox + n ${ELEC} = red`];
+      const prod = ['production d\'électrons :', `red = ox + n ${ELEC}`], cons = ['consommation d\'électrons :', `ox + n ${ELEC} = red`];
       const [g1, g2] = anG ? [prod, cons] : [cons, prod];
       s += t(xl1, g.yl[1], g1[0], { s: g.t.g, w: 700, c: ACCI }) + t(xl2, g.yl[1], g2[0], { s: g.t.g, w: 700, c: ACCI });
       s += t(xl1, g.yl[2], g1[1], { s: 13, w: 600 }) + t(xl2, g.yl[2], g2[1], { s: 13, w: 600 });
     } else if (v.demi) {
-      const eqA = `${A.red} = ${A.ox} + ${nE(A.n)}`, eqC = `${C.ox} + ${nE(C.n)} = ${C.red}`;
+      const eqA = `${A.red} = ${A.ox} + ${nE(A.n)}`, eqC = `${C.ox} + ${nE(C.n)} = ${C.red}`;
       s += t(xl1, g.yl[1], anG ? eqA : eqC, { s: 13, w: 600 }) + t(xl2, g.yl[1], anG ? eqC : eqA, { s: 13, w: 600 });
       s += t(xl1, g.yl[2], anG ? 'oxydation' : 'réduction', { s: 12, w: 500, c: INK2 }) + t(xl2, g.yl[2], anG ? 'réduction' : 'oxydation', { s: 12, w: 500, c: INK2 });
     }
@@ -739,7 +739,7 @@
         s += `<circle cx="${x}" cy="${y}" r="11" fill="#e2f1ea" stroke="${ACC}" stroke-width="2"/>` + t(x, y + 5, String(k + 1), { s: 13, w: 800, c: ACCI });
       });
     }
-    const aria = o.aria || `Schéma de la pile ${texte(A.red)} / ${texte(C.red)} : l'électrode de ${A.nom} est l'anode (borne −), celle de ${C.nom} la cathode (borne +) ; les électrons vont de ${A.nom} vers ${C.nom} dans les fils, le courant en sens inverse ; dans le pont salin, les anions vont vers l'anode et les cations vers la cathode.`;
+    const aria = o.aria || `Schéma de la pile ${texte(A.red)} / ${texte(C.red)} : l'électrode de ${A.nom} est l'anode (borne −), celle de ${C.nom} la cathode (borne +) ; les électrons vont de ${A.nom} vers ${C.nom} dans les fils, le courant en sens inverse ; dans le pont salin, les anions vont vers l'anode et les cations vers la cathode.`;
     return `<svg viewBox="0 0 ${g.W} ${H}" class="ox-svg" role="img" aria-label="${aria.replace(/"/g, '&quot;')}">${s}</svg>`;
   }
 
@@ -823,7 +823,7 @@
       ${bloc(2, 'Dans le pont salin : les ions', `<p>Les <b>anions (−)</b> vont dans le même sens que les <b>électrons (−)</b> et les <b>cations (+)</b> vont dans le même sens que <b>I</b>.</p>`)}
       <div class="ox-charges-fig ox-pinfo-fig">${figPile({ g: 'Zn', d: 'Cu', anode: 'g', appareil: 'A', demiGen: true, reperes: true })}</div>
       ${bloc(3, 'Rôle du pont salin', `<p>Le pont salin permet de <b>fermer le circuit</b>.</p>`)}
-      ${bloc(4, 'Aux électrodes', `<p><b>Borne −</b> : production d'${E}, donc red = ox + n ${E}.</p><p><b>Borne +</b> : consommation d'${E}, donc ox + n ${E} = red.</p>`)}
+      ${bloc(4, 'Aux électrodes', `<p><b>Borne −</b> : production d'${E}, donc red = ox + n ${E}.</p><p><b>Borne +</b> : consommation d'${E}, donc ox + n ${E} = red.</p>`)}
     </div>`;
   }
 
@@ -887,9 +887,9 @@
       for (let i = 0; i < L; i++) s += `<g class="el el${i}" opacity="0"><circle r="7" fill="${ACC}"/><text x="0" y="4.5" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">−</text></g>`;
       zone.querySelector('.ox-anim-svg').innerHTML = `<svg viewBox="0 0 400 244" role="img" aria-label="Pile ${A.nom} – ${C.nom} : à l'électrode de ${A.nom}, un atome ${texte(A.red)} devient un ion ${texte(A.ox)} et laisse ${L} électrons, qui partent par le fil vers l'électrode de ${C.nom}, où des ions ${texte(C.ox)} les captent et se déposent.">${s}</svg>`;
       zone.querySelector('.ox-anim-eqs').innerHTML = `
-        <div><p class="ox-anim-nom">Électrode de ${A.nom}</p><p class="ox-anim-demi">${A.red} = ${A.ox} + <span class="ox-anim-e eA">${nE(A.n)}</span></p>
+        <div><p class="ox-anim-nom">Électrode de ${A.nom}</p><p class="ox-anim-demi">${A.red} = ${A.ox} + <span class="ox-anim-e eA">${nE(A.n)}</span></p>
           <p class="ox-anim-tag tA">électrons <b>produits</b> : ils <b>partent</b> de l'électrode</p></div>
-        <div><p class="ox-anim-nom">Électrode de ${C.nom}</p><p class="ox-anim-demi">${C.ox} + <span class="ox-anim-e eC">${nE(C.n)}</span> = ${C.red}</p>
+        <div><p class="ox-anim-nom">Électrode de ${C.nom}</p><p class="ox-anim-demi">${C.ox} + <span class="ox-anim-e eC">${nE(C.n)}</span> = ${C.red}</p>
           <p class="ox-anim-tag tC">électrons <b>consommés</b> : ils <b>arrivent</b> sur l'électrode</p></div>`;
       const q = c => zone.querySelector(c);
       // trajets : atome de la surface vers la solution ; ions de la solution vers l'électrode ;
@@ -950,7 +950,7 @@
       const ph = t < 0 ? 'avant' : t < TA.fil ? 'ox' : t < TA.red ? 'fil' : t < TA.bilan ? 'red' : 'bilan';
       if (ph !== phase) {
         phase = ph;
-        const demiA = `${A.red} = ${A.ox} + ${nE(A.n)}`, demiC = `${C.ox} + ${nE(C.n)} = ${C.red}`;
+        const demiA = `${A.red} = ${A.ox} + ${nE(A.n)}`, demiC = `${C.ox} + ${nE(C.n)} = ${C.red}`;
         leg.innerHTML = {
           avant: `Lance l'animation et regarde où sont écrits les électrons dans chaque demi-équation, puis où ils vont.`,
           ox: `<b>Électrode de ${A.nom} :</b> ${demiA}. Les électrons sont écrits à droite du =, avec les produits : ils sont <b>produits</b>. L'atome ${A.red} devient un ion ${A.ox}, qui passe en solution, et laisse ${nE(L)} dans l'électrode.`,
@@ -1044,20 +1044,20 @@
       etiq('n', d.nTxt || `${ecr(d.n)} mol`, `La quantité de matière connue est celle de ${A.f} : place-la dans sa colonne.`);
     }
     const sch = { especes: E, produits: prod, signe: def.signe, autres: def.autres,
-      depart: { k: d.k, donnees: donneesD, n: typeD === 'n' ? [`n(${A.f})`, '#n'] : [typeD === 'm' ? 'n = m / M' : typeD === 'c' ? 'n = c × V' : 'n = Q / F', '?'] },
+      depart: { k: d.k, donnees: donneesD, n: typeD === 'n' ? [`n(${A.f})`, '#n'] : [typeD === 'm' ? 'n = m / M' : typeD === 'c' ? 'n = c × V' : 'n = Q / F', '?'] },
       cible: { k: c.k, n: '?' } };
     if (c.quoi === 'm') {
-      sch.cible.grandeur = ['m = n × M', '?'];
+      sch.cible.grandeur = ['m = n × M', '?'];
       sch.cible.donnees = [[`M(${B.f})`, '#MB']];
       etiq('MB', `${fmt(c.M)} ${UNITE.M}`, `${fmt(c.M)} ${UNITE.M} est la masse molaire de ${nom(B)} : elle sert à la fin, dans la colonne de ${B.f}.`);
     } else if (c.quoi === 'c') {
-      sch.cible.grandeur = [c.V === d.V ? 'c = n / V (même V)' : 'c = n / V', '?'];
+      sch.cible.grandeur = [c.V === d.V ? 'c = n / V (même V)' : 'c = n / V', '?'];
       if (c.V !== d.V) {
         sch.cible.donnees = [['V', '#VB']];
         etiq('VB', `${fmt(c.V)} mL`, `Ce volume est celui où se trouve ${B.f} : colonne de ${B.f}.`);
       }
     } else if (c.quoi === 'Q') {
-      sch.cible.grandeur = ['Q = n × F', '?'];
+      sch.cible.grandeur = ['Q = n × F', '?'];
     }
     // le même schéma, rempli (correction)
     const val = id => (et.find(e => e.id === id) || {}).label;
@@ -1080,33 +1080,33 @@
         solution: `<p>Chaque donnée se place dans la colonne de son espèce.</p>${schemaPlein}`, correction: `<p>Chaque donnée se place dans la colonne de son espèce.</p>${schemaPlein}` }));
     }
     if (typeD !== 'n' && !sans.includes('nA')) {
-      const calc = typeD === 'm' ? `n(${A.f}) = ${fr(`m(${A.f})`, `M(${A.f})`)} = ${fr(`${fmt(d.m)} g`, `${fmt(d.M)} ${UNITE.M}`)} = <span class="c">${ecr(nA)} mol</span>`
-        : typeD === 'c' ? `n(${A.f}) = c × V = ${fmt(d.c)} ${UNITE.c} × ${fmt(d.V / 1000)} L = <span class="c">${ecr(nA)} mol</span>`
-          : `n(${A.f}) = ${fr('Q', 'F')} = ${fr(`${fmt(d.Q)} C`, `${fmt(FARADAY)} ${UNITE.F}`)} = <span class="c">${ecr(nA)} mol</span>`;
-      parties.push(num(nA, `n(${A.f}) =`, 'mol', qs.nA || `Calcule la quantité de matière de ${A.f} ${verbe(d.k)}${typeD === 'c' ? ' (V en litres)' : ''}.`,
+      const calc = typeD === 'm' ? `n(${A.f}) = ${fr(`m(${A.f})`, `M(${A.f})`)} = ${fr(`${fmt(d.m)} g`, `${fmt(d.M)} ${UNITE.M}`)} = <span class="c">${ecr(nA)} mol</span>`
+        : typeD === 'c' ? `n(${A.f}) = c × V = ${fmt(d.c)} ${UNITE.c} × ${fmt(d.V / 1000)} L = <span class="c">${ecr(nA)} mol</span>`
+          : `n(${A.f}) = ${fr('Q', 'F')} = ${fr(`${fmt(d.Q)} C`, `${fmt(FARADAY)} ${UNITE.F}`)} = <span class="c">${ecr(nA)} mol</span>`;
+      parties.push(num(nA, `n(${A.f}) =`, 'mol', qs.nA || `Calcule la quantité de matière de ${A.f} ${verbe(d.k)}${typeD === 'c' ? ' (V en litres)' : ''}.`,
         v => (typeD === 'm' ? diagNm(v, d.m, d.M) : typeD === 'c' ? diagNcV(v, d.c, d.V)
-          : egal(v, d.Q * FARADAY) ? 'n = Q / F : on divise la charge par F.' : `n = Q / F = ${fmt(d.Q)} / ${fmt(FARADAY)}.`),
-        `${typeD === 'c' ? `<p>V = ${fmt(d.V)} mL = ${fmt(d.V / 1000)} L.</p>` : ''}<p class="ph-calc">${calc}</p>`));
+          : egal(v, d.Q * FARADAY) ? 'n = Q / F : on divise la charge par F.' : `n = Q / F = ${fmt(d.Q)} / ${fmt(FARADAY)}.`),
+        `${typeD === 'c' ? `<p>V = ${fmt(d.V)} mL = ${fmt(d.V / 1000)} L.</p>` : ''}<p class="ph-calc">${calc}</p>`));
     }
     if (!sans.includes('relation')) parties.push(window.SCHM.choixRelation({ especes: E, depart: d, cible: c }, qs.relation ? { q: qs.relation } : {}));
     if (!sans.includes('nB')) {
-      const calc = `${fr(`n(${B.f})`, b)} = ${fr(`n(${A.f})`, a)} donc n(${B.f}) = ${b === 1 ? '' : b + ' × '}${a === 1 ? `n(${A.f})` : fr(`n(${A.f})`, a)} = ${b === 1 ? '' : b + ' × '}${a === 1 ? ecr(nA) : fr(ecr(nA), a)} = <span class="c">${ecr(nB)} mol</span>`;
-      parties.push(num(nB, `n(${B.f}) =`, 'mol', qs.nB || `Calcule la quantité de matière de ${B.f} ${verbe(c.k)}.`,
+      const calc = `${fr(`n(${B.f})`, b)} = ${fr(`n(${A.f})`, a)} donc n(${B.f}) = ${b === 1 ? '' : b + ' × '}${a === 1 ? `n(${A.f})` : fr(`n(${A.f})`, a)} = ${b === 1 ? '' : b + ' × '}${a === 1 ? ecr(nA) : fr(ecr(nA), a)} = <span class="c">${ecr(nB)} mol</span>`;
+      parties.push(num(nB, `n(${B.f}) =`, 'mol', qs.nB || `Calcule la quantité de matière de ${B.f} ${verbe(c.k)}.`,
         v => diagRel(v, nA, a, b, A.f, B.f), `<p class="ph-calc">${calc}</p>`));
     }
     if (c.quoi !== 'n' && !sans.includes('res')) {
       if (c.quoi === 'm') {
-        parties.push(num(res, `m(${B.f}) =`, 'g', qs.res || `Calcule la masse de ${nom(B)} ${verbe(c.k)}.`,
-          v => (d.M && d.M !== c.M && egal(v, nB * d.M) ? `Tu as pris la masse molaire de ${nom(A)} : prends celle de ${nom(B)}, M(${B.f}) = ${fmt(c.M)} ${UNITE.M}.` : diagMasse(v, nB, c.M)),
-          `<p class="ph-calc">m(${B.f}) = n(${B.f}) × M(${B.f}) = ${ecr(nB)} mol × ${fmt(c.M)} ${UNITE.M} = <span class="c">${ecr(res)} g</span></p>`));
+        parties.push(num(res, `m(${B.f}) =`, 'g', qs.res || `Calcule la masse de ${nom(B)} ${verbe(c.k)}.`,
+          v => (d.M && d.M !== c.M && egal(v, nB * d.M) ? `Tu as pris la masse molaire de ${nom(A)} : prends celle de ${nom(B)}, M(${B.f}) = ${fmt(c.M)} ${UNITE.M}.` : diagMasse(v, nB, c.M)),
+          `<p class="ph-calc">m(${B.f}) = n(${B.f}) × M(${B.f}) = ${ecr(nB)} mol × ${fmt(c.M)} ${UNITE.M} = <span class="c">${ecr(res)} g</span></p>`));
       } else if (c.quoi === 'c') {
-        parties.push(num(res, `c(${B.f}) =`, UNITE.c, qs.res || `Calcule la concentration de ${B.f} (V en litres).`,
+        parties.push(num(res, `c(${B.f}) =`, UNITE.c, qs.res || `Calcule la concentration de ${B.f} (V en litres).`,
           v => diagC(v, nB, c.V),
-          `<p class="ph-calc">c(${B.f}) = ${fr(`n(${B.f})`, 'V')} = ${fr(`${ecr(nB)} mol`, `${fmt(c.V / 1000)} L`)} = <span class="c">${ecr(res)} ${UNITE.c}</span></p>`));
+          `<p class="ph-calc">c(${B.f}) = ${fr(`n(${B.f})`, 'V')} = ${fr(`${ecr(nB)} mol`, `${fmt(c.V / 1000)} L`)} = <span class="c">${ecr(res)} ${UNITE.c}</span></p>`));
       } else {
-        parties.push(num(res, 'Q =', 'C', qs.res || 'Calcule la charge électrique Q qui a circulé.',
-          v => (egal(v, nB / FARADAY) ? 'Q = n(e<sup>−</sup>) × F : on multiplie par F.' : egal(v, nB) ? 'Ça, c\'est n(e<sup>−</sup>). Multiplie-le par F = 96 500 C·mol<sup>−1</sup>.' : `Q = n(e<sup>−</sup>) × F = ${ecr(nB)} × ${fmt(FARADAY)}.`),
-          `<p class="ph-calc">Q = n(${B.f}) × F = ${ecr(nB)} mol × ${fmt(FARADAY)} ${UNITE.F} = <span class="c">${ecr(res)} C</span></p>`));
+        parties.push(num(res, 'Q =', 'C', qs.res || 'Calcule la charge électrique Q qui a circulé.',
+          v => (egal(v, nB / FARADAY) ? 'Q = n(e<sup>−</sup>) × F : on multiplie par F.' : egal(v, nB) ? 'Ça, c\'est n(e<sup>−</sup>). Multiplie-le par F = 96 500 C·mol<sup>−1</sup>.' : `Q = n(e<sup>−</sup>) × F = ${ecr(nB)} × ${fmt(FARADAY)}.`),
+          `<p class="ph-calc">Q = n(${B.f}) × F = ${ecr(nB)} mol × ${fmt(FARADAY)} ${UNITE.F} = <span class="c">${ecr(res)} C</span></p>`));
       }
     }
     return { nA, nB, res, ecr, schema: schemaPlein, parties, etiquettes: et };
@@ -1120,13 +1120,13 @@
       parties: [{ nom: 'Oxydants et réducteurs', cours: 'module_1_cours', questions: 'module_1_questions' }] },
     { n: 2, titre: 'Écrire une réaction d\'oxydoréduction', desc: 'Qui réagit avec qui, orienter, égaliser les électrons, additionner ; avec H<sup>+</sup> et H<sub>2</sub>O, dismutation', fiche: 'fiche_2',
       parties: [{ nom: 'Écrire une réaction', cours: 'module_2_cours', entrainement: 'module_2_reactions', noms: { entrainement: 'Entraînement : 20 réactions' } }] },
-    { n: 3, titre: 'Quantités de matière consommées ou produites', desc: 'n = m / M, n = c × V, relations stœchiométriques, schéma de la méthode, électrons et charge Q = n(e<sup>−</sup>) × F', fiche: 'fiche_3',
+    { n: 3, titre: 'Quantités de matière consommées ou produites', desc: 'n = m / M, n = c × V, relations stœchiométriques, schéma de la méthode, électrons et charge Q = n(e<sup>−</sup>) × F', fiche: 'fiche_3',
       sousModules: true,
       parties: [
         { nom: 'Quantités consommées ou produites', slug: 'quantites', cours: 'module_3a_cours', noms: { cours: 'Cours : quantités consommées ou produites' } },
         { nom: 'Électrons échangés et charge', slug: 'electrons', cours: 'module_3b_cours', noms: { cours: 'Cours : électrons échangés et charge' } },
         { nom: 'Quantités de matière', questions: 'module_3_questions' }] },
-    { n: 4, titre: 'Piles, accumulateurs, capacité et énergie', desc: 'Pile, batterie, pile à combustible, chaînes énergétiques, Q = I × Δt, E = Q × U', fiche: 'fiche_4',
+    { n: 4, titre: 'Piles, accumulateurs, capacité et énergie', desc: 'Pile, batterie, pile à combustible, chaînes énergétiques, Q = I × Δt, E = Q × U', fiche: 'fiche_4',
       parties: [{ nom: 'Piles et accumulateurs', cours: 'module_4_cours', questions: 'module_4_questions' }] },
     { n: 5, titre: 'Schéma de fonctionnement d\'une pile', desc: 'Anode et cathode, électrons dans les fils, ions dans le pont salin, sens de I et des e<sup>−</sup>, équation de la pile', fiche: 'fiche_5',
       parties: [{ nom: 'Schéma d\'une pile', cours: 'module_5_cours', entrainement: 'module_5_pile', noms: { entrainement: 'Entraînement : schéma d\'une pile' } }] },
