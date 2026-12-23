@@ -43,6 +43,12 @@ const PROCHES = [['acide', 'alcool', 'Le OH est sur un C qui porte aussi un =O 
   ['aldehyde', 'cetone', 'Le C=O est au bout de la chaîne, son C porte un H : aldéhyde.'],
   ['cetone', 'aldehyde', 'Le C=O est entre deux C : cétone.'],
   ['amine', 'amide', 'Le N n\'est pas lié à un C=O : amine.']];
+// pourquoi une famille ne convient pas : ce qu'il faudrait voir dans la molécule
+const IL_FAUT = { alcene: 'un alcène a une double liaison C=C.', alcool: 'un alcool a un OH sur un C qui ne porte pas de =O.', halogeno: 'un halogénoalcane a un halogène (F, Cl, Br ou I).',
+  aldehyde: 'un aldéhyde a un C=O en bout de chaîne, sans OH, ni O–C, ni N sur ce C.', cetone: 'une cétone a un C=O entre deux C.', acide: 'un acide carboxylique a un C=O et un OH sur le même C.',
+  ester: 'un ester a un C=O et un O lié à un autre C, sur le même C.', amine: 'une amine a un N, lié à aucun C=O.', amide: 'un amide a un C=O et un N sur le même C.' };
+// deux autres familles proposées : elles ressemblent (C=O, O ou N), sans être celles de la question
+const VOISINES = { acide: ['aldehyde', 'ester', 'cetone'], ester: ['cetone', 'aldehyde', 'alcool'], amide: ['cetone', 'aldehyde', 'acide'], aldehyde: ['acide', 'alcool', 'ester'], cetone: ['ester', 'alcool', 'acide'], amine: ['alcool', 'cetone', 'halogeno'] };
 const PAR_NOM = [['acide', 'acide …-oïque'], ['ester', '…oate de …yle'], ['aldehyde', '…al'], ['cetone', '…-n-one'], ['alcool', '…-n-ol'], ['amine', '…-n-amine'], ['amide', '…amide'], ['alcene', '…-n-ène'], ['halogeno', 'chloro…, bromo…']];
 
 const G = {
@@ -59,12 +65,13 @@ const G = {
     const x = NOM.PLUSIEURS[k || hasard(['glycine', 'serine', 'asparagine', 'lactique', 'malique', 'pheromone', 'cannelle', 'atropine'])];
     return { theme: 'Plusieurs groupes', enonce: `<p><b>${x.titre}</b></p>`, parties: NOM.partiesPlusieurs(x) };
   },
-  // distinguer deux familles proches
+  // distinguer des familles proches : quatre choix, dont la famille souvent confondue
   proches(p) {
-    const [f, autre, explication] = p || hasard(PROCHES);
+    const [f, autre, explication] = p || hasard(PROCHES), deux = melanger(VOISINES[f]).slice(0, 2);
     const x = ORGA.fabriqueFamille(f, { min: 3, max: 6, ramMax: 1 });
     return { theme: 'Familles proches', enonce: fig(x.mol, { ecriture: hasard(['semi', 'topo']) }),
-      parties: [{ type: 'choix', q: 'À quelle famille appartient cette molécule ?', options: melanger([o(f, F[f].famille), o(autre, F[autre].famille)]), bonne: f, melanger: false, indice: explication, solution: `<p>${explication} Famille : <b>${F[f].familles}</b>.</p>` }] };
+      parties: [{ type: 'choix', q: 'À quelle famille appartient cette molécule ?', options: melanger([f, autre, ...deux].map(k => o(k, F[k].famille))), bonne: f, melanger: false,
+        indices: Object.assign(Object.fromEntries(deux.map(k => [k, 'Non : ' + IL_FAUT[k]])), { [autre]: explication }), solution: `<p>${explication} Famille : <b>${F[f].familles}</b>.</p>` }] };
   },
   // famille d'après le nom
   parNom(f0) {
