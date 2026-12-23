@@ -60,7 +60,7 @@ window.AUDIT = {
    "type": "Erreur",
    "prio": "moyenne",
    "cout": "faible (20 000 à 40 000 tokens)",
-   "constat": "« Écris 2,5 × 10<sup>7</sup> en écriture décimale » : quand l'application écrit elle-même la réponse attendue (bouton « Exemple », ou erreur pendant le test de positionnement), elle affiche « 2,5 × 10<sup>7</sup> », c'est-à-dire la question. La même écriture tapée par l'élève est refusée. Cela concerne les résultats à partir de 10<sup>7</sup> ou plus petits que 10<sup>−6</sup> (PU1, PU2, ES3, niveau 3).",
+   "constat": "« Écris 2,5 × 10<sup>7</sup> en écriture décimale » : quand l'application écrit elle-même la réponse attendue (« Afficher la solution », « Exemple », ou erreur pendant le test de positionnement), elle affiche « 2,5 × 10<sup>7</sup> », c'est-à-dire la question. La même écriture tapée par l'élève est refusée. Cela concerne les résultats à partir de 10<sup>7</sup> ou plus petits que 10<sup>−6</sup> (PU1, PU2, ES3, niveau 3).",
    "prop": "Afficher 25 000 000 quand l'énoncé demande l'écriture décimale.",
    "ou": "question.js (attendue)",
    "page": "modules/seance.html",

@@ -531,7 +531,9 @@ window.SUIVI = {
    "dossier": "classification-periodique",
    "titre": "Classification périodique",
    "groupe": "Autres applications",
-   "etape": "a-auditer"
+   "etape": "choix",
+   "prefixe": "CL",
+   "note": "6 propositions"
   },
   {
    "dossier": "conversions",
