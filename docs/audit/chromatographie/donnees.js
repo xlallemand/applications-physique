@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "chromatographie",
  "titre": "Audit : chromatographie sur couche mince",
  "date": "22/12/2026, branche TSpe",
- "resume": "<p>Très bonne application : les gestes sont dans l'ordre du laboratoire, chaque erreur de justification a son message. Une explication est incomplète et le rapport frontal n'est pas évalué.</p><p><b>4 propositions</b> (CM-01 à CM-04). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>4 modifications réalisées</b>. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : série du module 3 faite en entier (390 px), 200 séries tirées au hasard (toujours 10 questions, un seul rapport frontal) ; page du rapport frontal faite en entier ; index de recherche refait ; typographie. Non testé : un téléphone réel.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture de tous les textes, questions et messages d'erreur du code.",
   "Les 4 pages ouvertes à 390 px et 1280 px : aucune erreur JavaScript, aucun débordement, aucun petit texte.",
@@ -21,11 +21,12 @@ window.AUDIT = {
    "prop": "Compléter les trois textes : « la cuve fermée reste saturée en vapeur d'éluant : l'élution est régulière, et on ne respire pas l'éluant, toxique ».",
    "ou": "animation.js, cc.js, series.js",
    "page": "modules/module_3_questions.html",
-   "commit": "",
+   "commit": "9d6bb8e",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Animation, légende du schéma et question notée disent maintenant : la cuve fermée reste saturée en vapeur d'éluant, l'élution est régulière, et on ne respire pas l'éluant, toxique."
   },
   {
    "id": "CM-02",
@@ -37,11 +38,12 @@ window.AUDIT = {
    "prop": "Ajouter à la série une question avec plaque et règle : mesurer h et H, calculer R<sub>f</sub>, identifier l'espèce dans une table. Série du module 3 inchangée si tu veux rester au niveau seconde : dans ce cas, une petite série à part sur la page du rapport frontal.",
    "ou": "series.js, rapport.js",
    "page": "modules/module_2_rf.html",
-   "commit": "",
+   "commit": "60116ac",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Question ajoutée à la série du module 3 : mesurer h et H à la règle, calculer le rapport frontal, trouver l'espèce dans la table (26 cas possibles). Pour rester à 10 questions, la série compte 5 chromatogrammes au lieu de 6. Tous les élèves la rencontrent, y compris en seconde : dis-moi si tu préfères une série à part."
   },
   {
    "id": "CM-03",
@@ -53,11 +55,12 @@ window.AUDIT = {
    "prop": "Ajouter l'icône et écrire un calcul par ligne.",
    "ou": "rapport.js",
    "page": "modules/module_2_rf.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "9215f1a",
+   "avant": "captures/03.jpg",
+   "apres": "captures/03-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Icône calculatrice à côté de chaque case du rapport frontal ; les deux calculs de la comparaison et la conclusion sont chacun sur leur ligne."
   },
   {
    "id": "CM-04",
@@ -69,11 +72,13 @@ window.AUDIT = {
    "prop": "Corriger avec l'outil du dépôt puis relancer le contrôle des pages affichées.",
    "ou": "rapport.js",
    "page": "modules/module_2_rf.html",
-   "commit": "",
+   "commit": "37b23ef",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "108 espaces corrigées ; contrôle des pages affichées : 0 manque."
   }
- ]
+ ],
+ "phase": "resultat"
 };
