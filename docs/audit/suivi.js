@@ -44,10 +44,10 @@ window.SUIVI = {
    "dossier": "rappels-chimie",
    "titre": "Rappels de chimie",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "RC",
-   "note": "Premier tour : 17 validées, 3 à modifier, 0 refusées",
-   "depart": "cd4c069"
+   "depart": "cd4c069",
+   "note": "20 modifications réalisées, dont 3 selon les consignes"
   },
   {
    "dossier": "nomenclature",

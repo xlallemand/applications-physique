@@ -2,16 +2,15 @@
 window.AUDIT = {
  "dossier": "rappels-chimie",
  "titre": "Audit : rappels de chimie",
- "date": "22/12/2026, branche TSpe",
- "resume": "<p>L'application est solide : chaque mauvais choix des séries a une explication et les calculs sont justes. Les défauts qui comptent : des réponses bien arrondies sont refusées, une question donne un titre massique de 100 %, et la dilution des acides concentrés est proposée sans consigne de sécurité.</p><p><b>20 propositions</b> (RC-01 à RC-20). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "date": "Modifications du 23/12/2026, branche TSpe (version d'origine : cd4c069)",
+ "resume": "<p><b>20 modifications réalisées</b>, dont 3 selon tes consignes (RC-02, RC-03, RC-11). Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
-  "Lecture complète des 5 cours, de la carte des grandeurs, des 5 séries, des 9 exercices et des 6 fiches.",
-  "19 pages ouvertes à 1280 px et 390 px, cours entièrement dépliés : aucune erreur JavaScript, un seul débordement (fiche 1 sur téléphone).",
-  "Les 5 séries jouées deux fois à 390 px : une fois juste, une fois avec tous les mauvais choix puis la bonne réponse. Les outils à manipuler (schéma de dilution, équilibrage, tableau d'avancement) ont été passés avec « Afficher la réponse ».",
-  "400 tirages de chaque série pour comparer la valeur de la correction à la tolérance, et 1 000 à 2 000 tirages pour les doublons.",
-  "Les 9 exercices parcourus avec les corrections ; mauvaises réponses contrôlées dans le code, pas jouées.",
-  "Les moteurs partagés (tableau d'avancement, équilibrage, schéma de dilution) n'ont pas été relus : ils le seront avec leur application.",
-  "Non testé : Safari sur iPhone, lecteur d'écran réel, glisser au doigt des étiquettes."
+  "19 pages ouvertes à 1280 px et 390 px, cours entièrement dépliés : aucune erreur JavaScript, aucun débordement.",
+  "Les 5 séries parcourues deux fois à 390 px en affichant les réponses, et les 9 exercices avec leurs corrections.",
+  "60 à 200 tirages de chaque question numérique : la valeur de la correction et son arrondi à 2 chiffres significatifs sont acceptés. Plus de 6 000 lignes de calcul des séries recalculées : aucune incohérence.",
+  "Applications qui partagent du code (« Avancement d'une réaction », « Équilibrer une réaction », « Dilution ») : toutes les pages ouvertes, aucun problème.",
+  "Contrôles du dépôt : typographie et index de recherche à jour.",
+  "Non testé : Safari sur iPhone, lecteur d'écran réel, glisser au doigt des étiquettes."
  ],
  "props": [
   {
@@ -24,11 +23,12 @@ window.AUDIT = {
    "prop": "Accepter toute réponse égale à la valeur arrondie à 2 chiffres significatifs, en plus de la tolérance actuelle, dans les séries, le cours 3 et l'exercice 8. Dire dans la correction que l'on garde 2 chiffres significatifs, comme les données.",
    "ou": "modules/rc.js (justeNombre), séries 2 à 4, exercice 8, cours 3",
    "page": "modules/module_2_questions.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "6201966",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. Une réponse égale à la valeur arrondie à 2 chiffres significatifs est acceptée dans les séries, le cours 3 et l'exercice 8."
   },
   {
    "id": "RC-02",
@@ -40,11 +40,12 @@ window.AUDIT = {
    "prop": "Ajouter au cours 4 et à la fiche 4 un encadré « Solution commerciale concentrée » : blouse, lunettes, gants, hotte ; on met d'abord de l'eau dans la fiole, puis l'acide, puis on complète. Ajouter à la question une partie : « Que mets-tu d'abord dans la fiole ? ».",
    "ou": "module_4_cours.html, fiche_4.html, module_4_questions.html (commerciale)",
    "page": "modules/module_4_questions.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "3da9dea",
+   "avant": "captures/02.jpg",
+   "apres": "captures/02-apres.jpg",
    "choix": "modifier",
-   "commentaire": "Ne pas faire diluer de solutions commerciales. Uniquement des solutions suffisamment diluées pour que le protocole du cours ne soit pas dangereux."
+   "commentaire": "Ne pas faire diluer de solutions commerciales. Uniquement des solutions suffisamment diluées pour que le protocole du cours ne soit pas dangereux.",
+   "fait": "Réalisée selon ta consigne : la question « Diluer une solution commerciale » devient « Diluer une solution du laboratoire », avec des solutions à 0,50 mol/L au plus (acide chlorhydrique, hydroxyde de sodium…). Plus aucune solution commerciale concentrée n'est à diluer, donc pas d'encadré de sécurité."
   },
   {
    "id": "RC-03",
@@ -56,11 +57,12 @@ window.AUDIT = {
    "prop": "Retirer l'acide éthanoïque des deux questions « concentration → titre massique », et garder les cinq autres solutions.",
    "ou": "module_3_questions.html (cVersPourcent, cmVersPourcent)",
    "page": "modules/module_3_questions.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "db37d9b",
+   "avant": "captures/03.jpg",
+   "apres": "captures/03-apres.jpg",
    "choix": "modifier",
-   "commentaire": "Mettre en remarque à la validation que c a été arrondie  et que ce n'est pas exactement 100% mais 99,8%"
+   "commentaire": "Mettre en remarque à la validation que c a été arrondie  et que ce n'est pas exactement 100% mais 99,8%",
+   "fait": "Réalisée selon ta consigne : l'acide éthanoïque reste, et la correction ajoute la remarque « Ce n'est pas exactement 100 %, mais 99,8 % : la concentration a été arrondie »."
   },
   {
    "id": "RC-04",
@@ -72,11 +74,12 @@ window.AUDIT = {
    "prop": "Tirer les solutions sans remise, et ajouter trois ou quatre solutions : soude à 30 % (d = 1,33), éthanol à 70 %, acide phosphorique à 85 % (d = 1,69).",
    "ou": "module_3_questions.html (COMM, questions)",
    "page": "modules/module_3_questions.html",
-   "commit": "",
+   "commit": "2b70364",
    "avant": "",
-   "apres": "",
+   "apres": "captures/04-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. Trois solutions ajoutées : hydroxyde de sodium à 30 %, éthanol à 70 %, acide phosphorique à 85 %."
   },
   {
    "id": "RC-05",
@@ -88,11 +91,12 @@ window.AUDIT = {
    "prop": "Faire défiler le tableau dans son cadre. Sur téléphone, laisser la carte à une taille lisible dans un cadre qui défile, comme sur la page du module 1.",
    "ou": "fiche_1.html, rc.css",
    "page": "modules/fiche_1.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "2e68103",
+   "avant": "captures/05.jpg",
+   "apres": "captures/05-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée."
   },
   {
    "id": "RC-06",
@@ -104,11 +108,12 @@ window.AUDIT = {
    "prop": "Déplacer la phrase du tableau 4 dans la correction. Mélanger les choix des questions sur le réactif limitant, et remettre « Oui / Non » dans l'ordre habituel.",
    "ou": "exercices.js (partiesEx1, exercice A), module_6_cours.html, carte.js",
    "page": "modules/module_7.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "3ed7b00",
+   "avant": "captures/06.jpg",
+   "apres": "captures/06-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. En plus : pour un mélange stœchiométrique, le tableau accepte les deux réactifs comme limitants et le dit. Cette partie du code est commune avec « Avancement d'une réaction »."
   },
   {
    "id": "RC-07",
@@ -120,11 +125,12 @@ window.AUDIT = {
    "prop": "Cours 5 et fiche 5 : 3,0 g dans 100 mL (c = 0,21 mol/L ; [Na<sup>+</sup>] = 0,42 mol/L), ainsi que la carte, qui reprend la valeur 2,1 mol/L. Séries : limiter les masses de sulfate de cuivre et la concentration du permanganate.",
    "ou": "module_5_cours.html, fiche_5.html, carte.js (cion), module_2 et 3_questions.html",
    "page": "modules/module_5_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "2781cee",
+   "avant": "captures/07.jpg",
+   "apres": "captures/07-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée."
   },
   {
    "id": "RC-08",
@@ -136,11 +142,12 @@ window.AUDIT = {
    "prop": "Utiliser la fonction d'accord qui existe déjà dans l'application (de l'éthanol, de l'huile…), écrire « De l'ion au soluté » et retirer l'éthanol de la question sur la pesée.",
    "ou": "module_2_questions.html (densite, peser), module_5_questions.html (versSolute)",
    "page": "modules/module_2_questions.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "70a35b1",
+   "avant": "captures/08.jpg",
+   "apres": "captures/08-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée."
   },
   {
    "id": "RC-09",
@@ -152,11 +159,12 @@ window.AUDIT = {
    "prop": "Passer la page d'exercices au moteur commun de la charte (<code>assets/exercices-feuille.js</code>), qui reprend à la question où l'élève s'est arrêté, et découper l'exercice 1 en cinq parties, une par réaction.",
    "ou": "module_7.html, exercices.js",
    "page": "modules/module_7.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "fb081ee 977b266",
+   "avant": "captures/09.jpg",
+   "apres": "captures/09-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. Les résultats déjà enregistrés par les élèves sont conservés."
   },
   {
    "id": "RC-10",
@@ -168,11 +176,12 @@ window.AUDIT = {
    "prop": "Dans deux questions de la série 2 (quantité de matière, masse à peser), donner seulement les masses molaires atomiques et ajouter une première partie : « Calcule M ». Le calcul s'affiche dans la correction.",
    "ou": "module_2_questions.html (nmM, peser)",
    "page": "modules/module_2_questions.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "80ed776",
+   "avant": "captures/10.jpg",
+   "apres": "captures/10-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée."
   },
   {
    "id": "RC-11",
@@ -184,11 +193,12 @@ window.AUDIT = {
    "prop": "Ajouter une phrase au cours 6 et à la fiche 6 : « Ici la transformation est totale : x<sub>f</sub> = x<sub>max</sub>. Si elle ne l'est pas, x<sub>f</sub> < x<sub>max</sub> : voir Transformations acide-base et Équilibre chimique. » Ajouter une question de vocabulaire à la série.",
    "ou": "module_6_cours.html, fiche_6.html, module_6_questions.html",
    "page": "modules/module_6_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "42e7006",
+   "avant": "captures/11.jpg",
+   "apres": "captures/11-apres.jpg",
    "choix": "modifier",
-   "commentaire": "ajouter un lien vers le cours sur transformation totale"
+   "commentaire": "ajouter un lien vers le cours sur transformation totale",
+   "fait": "Réalisée, avec le lien demandé vers le cours « Transformation totale ou non totale » (application « Équilibre chimique et piles »), dans le cours 6 et dans la fiche 6. Question de vocabulaire ajoutée à la série."
   },
   {
    "id": "RC-12",
@@ -200,11 +210,12 @@ window.AUDIT = {
    "prop": "Dans cette application, remplacer ces deux réactions par Fe + 2 H<sup>+</sup> → Fe<sup>2+</sup> + H<sub>2</sub> et Zn + 2 H<sup>+</sup> → Zn<sup>2+</sup> + H<sub>2</sub>. La banque partagée avec « Avancement d'une réaction » ne change pas.",
    "ou": "module_6_questions.html (reaction)",
    "page": "modules/module_6_questions.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "c0bb6b8",
+   "avant": "captures/12.jpg",
+   "apres": "captures/12-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée."
   },
   {
    "id": "RC-13",
@@ -216,11 +227,12 @@ window.AUDIT = {
    "prop": "Supprimer la parenthèse de la carte. Donner une fois l'équivalence dans la carte, le cours 2 et la fiche 2 : concentration molaire = concentration en quantité de matière, concentration massique = concentration en masse.",
    "ou": "carte.js (mcm, fiches c et cm), module_2_cours.html, fiche_2.html",
    "page": "modules/module_1_carte.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "8047e25",
+   "avant": "captures/13.jpg",
+   "apres": "captures/13-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée."
   },
   {
    "id": "RC-14",
@@ -232,11 +244,12 @@ window.AUDIT = {
    "prop": "Cours 6 : tableau resserré sur téléphone (« Av. », « interm. ») pour voir les réactifs, flèches recalculées au défilement et tracées sous l'énoncé. Cours 4 et 5 : une méthode par ligne sous 640 px.",
    "ou": "module_6_cours.html (fleches), module_4_cours.html, module_5_cours.html, rc.css",
    "page": "modules/module_6_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "f222d6f",
+   "avant": "captures/14.jpg",
+   "apres": "captures/14-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. Le tableau tient en entier à partir de 390 px de large ; à 360 px, il défile de 15 px dans son cadre."
   },
   {
    "id": "RC-15",
@@ -248,11 +261,12 @@ window.AUDIT = {
    "prop": "Porter les formules à 12 px au moins et leurs indices à 9 px au moins, en élargissant les pastilles. Placer les boutons de zoom au-dessus de la carte.",
    "ou": "carte.js (TP, pastille), rc.css",
    "page": "modules/module_1_carte.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "e569cb9",
+   "avant": "captures/15.jpg",
+   "apres": "captures/15-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. Formules à 12,6 px, indices à 9,5 px ; les étiquettes « dissolution » et « proportions stœchiométriques » restent à 10,6 px. Sous 1240 px de large, le panneau passe sous la carte."
   },
   {
    "id": "RC-16",
@@ -264,11 +278,12 @@ window.AUDIT = {
    "prop": "Écrire les données avec leurs zéros, et donner dans le champ la même valeur arrondie que dans la correction.",
    "ou": "séries 3, 5 et 6, rc.js (affichage)",
    "page": "modules/module_5_questions.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "4974926 b180ab7",
+   "avant": "captures/16.jpg",
+   "apres": "captures/16-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée dans les séries, les cours, la carte et les exercices. Écart : dans les tableaux d'avancement (code commun avec « Avancement d'une réaction »), les nombres restent écrits « 1 » et non « 1,0 »."
   },
   {
    "id": "RC-17",
@@ -280,11 +295,12 @@ window.AUDIT = {
    "prop": "Donner 0 point si une étape a été corrigée, avec le titre « Correction », et valider avec Entrée.",
    "ou": "exercices.js (complexe)",
    "page": "modules/module_7.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "f82d6af",
+   "avant": "captures/17.jpg",
+   "apres": "captures/17-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée."
   },
   {
    "id": "RC-18",
@@ -296,11 +312,12 @@ window.AUDIT = {
    "prop": "Tirer sans remise, et ajouter une réaction qui forme 2 ou 3 moles de gaz pour une mole d'avancement (combustion du propane : 3 CO<sub>2</sub>).",
    "ou": "module_5_questions.html, module_6_questions.html",
    "page": "modules/module_6_questions.html",
-   "commit": "",
+   "commit": "e0d7bf2",
    "avant": "",
-   "apres": "",
+   "apres": "captures/18-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée : sur 1 000 séries des modules 5 et 6, plus aucun doublon."
   },
   {
    "id": "RC-19",
@@ -312,11 +329,12 @@ window.AUDIT = {
    "prop": "Découper ces corrections avec la mise en forme déjà utilisée ailleurs : relation, application numérique, résultat.",
    "ou": "module_4_cours.html, module_5_cours.html, séries 2, 5 et 6, exercices.js",
    "page": "modules/module_4_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "0d1c565 13e04d2",
+   "avant": "captures/19.jpg",
+   "apres": "captures/19-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée partout, pas seulement dans les corrections citées : les suites d'égalités sont coupées automatiquement. Les corrections sont donc plus longues à faire défiler. Au passage, des valeurs intermédiaires trop arrondies ont été corrigées."
   },
   {
    "id": "RC-20",
@@ -328,11 +346,13 @@ window.AUDIT = {
    "prop": "Passer l'outil de correction du dépôt, puis contrôler les pages affichées.",
    "ou": "toute l'application",
    "page": "modules/fiche_1.html",
-   "commit": "",
+   "commit": "c635fd0",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. Pas de capture : la différence ne se voit qu'aux retours à la ligne. Les espaces ont aussi été corrigées dans trois fichiers communs (dilution, tableau d'avancement, équilibrage)."
   }
- ]
+ ],
+ "phase": "resultat"
 };
