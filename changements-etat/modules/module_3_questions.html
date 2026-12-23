@@ -69,7 +69,7 @@ function qBonC() {
       solution: `<p>L'eau est à l'état ${cas[1]} : ${NOM_C[e]} = ${fmt(C[e])} ${UC}.</p>` })] };
 }
 function qKilo() {
-  const [nom, c, cTxt] = hasard([['de l\'éthanol liquide', 2440, '2,44'], ['de l\'huile', 2000, '2,00'], ['du fluide R22 liquide', 1257, '1,257'], ['du cuivre', 385, '0,385']]);
+  const [nom, c, cTxt] = hasard([['d\'éthanol liquide', 2440, '2,44'], ['d\'huile', 2000, '2,00'], ['de fluide R22 liquide', 1257, '1,257'], ['de cuivre', 385, '0,385']]);
   const m = hasard([.5, 2, 1.5]), ti = hasard([15, 20]), tf = hasard([45, 60, 75]), Q = m * c * (tf - ti);
   return { theme: 'c en kJ', enonce: `<p>On chauffe ${fmt(m)} kg ${nom} de ${CE.deg(ti)} à ${CE.deg(tf)}. On donne c = ${cTxt} kJ·kg<sup>−1</sup>·K<sup>−1</sup>.</p>`,
     parties: [fq.sci('Calcule Q, en joules (3 chiffres significatifs).', 'Q =', Q, 'J', { cs: 3, rel: .01,
