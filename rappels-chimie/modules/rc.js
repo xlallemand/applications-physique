@@ -410,10 +410,12 @@
      q = { parties: [p] } ; p = { type, q (texte), solution (HTML affiché après), … }
      mode : 'serie'    bouton « Afficher la réponse » (0 point pour la question)
             'exercice' bouton « Voir la correction » toujours disponible
-     cb.fin(points, etat) : 2 sans erreur, 1 après au moins une erreur, 0 si une réponse est affichée
+     cb.fin(points, etat) : 2 sans erreur, 1 après au moins une erreur, 0 si une réponse est affichée ;
+     cb.apres(etat) après chaque partie, et q.reprise (détails des parties déjà faites) : exercices repris en route
      ============================================================ */
   function question(zone, q, cb, mode) {
     mode = mode || 'serie';
+    if (window.DragDrop) window.DragDrop.cleanupGhosts();
     const etat = { erreurs: 0, vue: false, fini: false, details: [] };
     const n = q.parties.length;
     let rendues = 0, finies = 0;
@@ -450,6 +452,7 @@
           ? `<div class="${vue ? 'callout' : 'callout-success'} er-retour ph-solution"><p><b class="${vue ? '' : 'er-ok'}">${titre}</b>${note ? ' ' + note : ''}</p>${sol ? `<div>${sol}</div>` : ''}</div>`
           : '<p class="ph-ok">✓ Juste</p>';
         finies++;
+        if (cb.apres) cb.apres(etat);      // exercices : garde les questions déjà faites
         if (finies < n) {
           partie();
           const s = zone.lastElementChild;
@@ -460,7 +463,19 @@
         }
       }
     }
+    // exercice repris en route (q.reprise : détails des questions déjà faites) : elles sont repliées, avec leur correction
+    const deja = (q.reprise || []).slice(0, n - 1);
+    if (deja.length) {
+      const d = el('details', 'ph-faites', `<summary>${deja.length > 1 ? `Questions 1 ${deja.length > 2 ? 'à' : 'et'} ${deja.length}` : 'Question 1'} : déjà fait (revoir)</summary>`);
+      zone.appendChild(d);
+      deja.forEach(x => {
+        const p = q.parties[rendues++];
+        d.appendChild(el('div', 'ph-partie', `${p.q ? `<p class="ph-partie-q">${p.q}</p>` : ''}<div class="callout er-retour ph-solution"><p><b>Correction</b></p><div>${p.solution || ''}</div></div>`));
+        finies++; etat.erreurs += x.erreurs; etat.vue = etat.vue || x.vue; etat.details.push(x);
+      });
+    }
     partie();
+    if (deja.length) setTimeout(() => zone.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
   }
 
   /* ============================================================

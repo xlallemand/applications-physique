@@ -286,3 +286,9 @@ sub, sup { font-size: .7em; line-height: 0; }
   html.projection .dil-schema { zoom: 1.2; }
   html.projection .dil-formule { zoom: 1.4; }
 }
+
+/* exercice repris en route : questions déjà faites, repliées */
+.ph-faites { background: var(--paper); border-radius: 14px; padding: 10px 14px; margin-bottom: 14px; }
+.ph-faites summary { cursor: pointer; font-weight: 700; color: var(--ink-2); min-height: 28px; }
+.ph-faites[open] summary { margin-bottom: 8px; }
+.ph-ex-rappel { margin-top: 12px; padding: 0; }

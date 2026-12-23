@@ -3,7 +3,8 @@
    exercices 1 à 8 de la feuille, même ordre, même numérotation, puis
    l'exercice à questions complexes (lettre A, « Magnésium et montgolfière »).
 
-   Chaque exercice : { id, groupe, titre, desc, contexte (HTML), parties: [p] } ;
+   Chaque exercice : { id, groupe, titre, desc, contexte (HTML), parties: [p] }, ou découpé en
+   parties séparées (sous: [{ k, titre, desc, parties }]) : format de assets/exercices-feuille.js ;
    chaque partie suit le format de RC.PARTIES (modules/rc.js) avec p.q (question)
    et p.solution (correction détaillée, toujours disponible : « Voir la correction »).
    Outils repris : ER.partieEquilibrer (« Équilibrer une réaction »), AV.partieExercice,
@@ -80,14 +81,15 @@
     { r: ['CO', 'O2'], p: ['CO2'], c: [2, 1, 2], n0: [2.0, 1.0, 1.0] },
     { r: ['C', 'CO2'], p: ['CO'], c: [1, 1, 2], n0: [2.0, 1.0, 1.0] },
   ];
-  const partiesEx1 = [];
+  // une partie de l'exercice par réaction : chacune a son score et se reprend où l'on s'est arrêté
+  const sousEx1 = [];
   TABLEAUX.forEach((t, k) => {
     const K = window.AV.calculer(t);
-    partiesEx1.push(Object.assign(window.ER.partieEquilibrer({ r: t.r, p: t.p, solution: t.c, direct: false, comptes: true, dessins: false }),
-      { q: `Tableau ${k + 1} : équilibre la réaction.` }));
+    const equilibrer = Object.assign(window.ER.partieEquilibrer({ r: t.r, p: t.p, solution: t.c, direct: false, comptes: true, dessins: false }),
+      { q: `Tableau ${k + 1} : équilibre la réaction.` });
     const p = AVT(t, ['cours', 'hyp', 'concl', 'final'], `Tableau ${k + 1} : complète la ligne intermédiaire, trouve le réactif limitant, puis la ligne finale.`);
     p.solution = window.AV.calculsRapports(t, 'decimal') + `<p>x<sub>max</sub> = ${fmt(K.xmax)} mol${k === 3 ? ' (les deux hypothèses donnent la même valeur : CO et O<sub>2</sub> sont tous les deux limitants, le mélange est dans les proportions stœchiométriques)' : ` ; réactif limitant : ${f(t.r[K.L])}`}.</p>` + window.AV.calculsFinal(t, 'decimal');
-    partiesEx1.push(p);
+    sousEx1.push({ k: String(k + 1), titre: `${t.r.map(f).join(' + ')} → ${t.p.map(f).join(' + ')}`, desc: 'Équation, réactif limitant, état final', parties: [equilibrer, p] });
   });
 
   /* ============================================================
@@ -100,16 +102,16 @@
   const tableauDonne = t => `<p class="av-equation">${window.AV.equationHTML(t)}</p>`;
 
   const EXERCICES = [
-    { id: 'E1', groupe: 'avancement', titre: 'Exercice 1 : cinq tableaux d\'avancement', desc: 'Équilibrer, compléter le tableau, réactif limitant, état final',
+    { id: '1', groupe: 'avancement', titre: 'Cinq tableaux d\'avancement', desc: 'Équilibrer, compléter le tableau, réactif limitant, état final',
       contexte: `<p>Pour chaque réaction :</p><ul class="er-liste"><li>équilibrer la réaction ;</li><li>compléter la deuxième ligne du tableau d'avancement ;</li><li>trouver le réactif limitant ;</li><li>compléter la troisième ligne du tableau d'avancement avec les quantités de matière de chaque espèce.</li></ul>
         <p>Les cinq réactions (quantités initiales en mol) :</p>
         <div class="ph-defile"><table class="ph-tableau"><thead><tr><th>Réaction</th><th>Quantités initiales (mol)</th></tr></thead><tbody>
         <tr><td>C(s) + O<sub>2</sub>(g) → CO(g)</td><td>1,5 ; 1,0 ; 0</td></tr><tr><td>C(s) + O<sub>2</sub>(g) → CO<sub>2</sub>(g)</td><td>1,5 ; 1,0 ; 0</td></tr>
         <tr><td>H<sub>2</sub>(g) + O<sub>2</sub>(g) → H<sub>2</sub>O(g)</td><td>1,0 ; 1,0 ; 1,0</td></tr><tr><td>CO(g) + O<sub>2</sub>(g) → CO<sub>2</sub>(g)</td><td>2,0 ; 1,0 ; 1,0</td></tr>
         <tr><td>C(s) + CO<sub>2</sub>(g) → CO(g)</td><td>2,0 ; 1,0 ; 1,0</td></tr></tbody></table></div>`,
-      parties: partiesEx1 },
+      sous: sousEx1 },
 
-    { id: 'E2', groupe: 'dilution', titre: 'Exercice 2 : choisir le matériel', desc: 'Solution dix fois moins concentrée, 50 mL',
+    { id: '2', groupe: 'dilution', titre: 'Choisir le matériel', desc: 'Solution dix fois moins concentrée, 50 mL',
       contexte: `<p>On dispose d'une solution de concentration c = 1,0 × 10<sup>−2</sup> mol/L. On veut obtenir 50 mL d'une solution dix fois moins concentrée. Quel matériel doit-on utiliser, à choisir dans la liste de matériel suivante :</p>
         <p>éprouvette graduée de 50 mL ; éprouvette graduée de 10 mL ; pipette jaugée de 5 mL ; pipette jaugée de 10 mL ; pipette jaugée de 20 mL ; erlenmeyer de 50 mL ; erlenmeyer de 100 mL ; fiole jaugée de 50 mL ; fiole jaugée de 100 mL.</p>`,
       parties: [
@@ -122,7 +124,7 @@
           { indices: { v: 'f = 100 / 10 = 10, mais on veut 50 mL de solution : fiole jaugée de 50 mL.', ep: 'Une éprouvette graduée n\'est pas assez précise : pour prélever un volume précis, on utilise une pipette jaugée.', er: 'Un erlenmeyer n\'est pas précis : pour un volume précis de solution, on utilise une fiole jaugée.' } }),
       ] },
 
-    { id: 'E3', groupe: 'dilution', titre: 'Exercice 3 : dilution d\'une solution de saccharose', desc: 'Concentration après dilution, mode opératoire, concentration massique',
+    { id: '3', groupe: 'dilution', titre: 'Dilution d\'une solution de saccharose', desc: 'Concentration après dilution, mode opératoire, concentration massique',
       contexte: `<p>On prélève à la pipette jaugée un volume V = 10,0 mL d'une solution de saccharose C<sub>12</sub>H<sub>22</sub>O<sub>11</sub> de concentration c = 1,0 × 10<sup>−2</sup> mol/L. On verse le contenu de cette pipette dans une fiole jaugée de volume V<sub>fiole</sub> = 250 mL et on complète avec de l'eau.</p>
         <ol class="er-liste"><li>Quelle est la concentration c′ de la solution obtenue ?</li><li>Indiquer le mode opératoire pour obtenir une solution de concentration molaire c<sub>2</sub> = 5,0 × 10<sup>−4</sup> mol·L<sup>−1</sup> à partir de la solution de concentration c.</li><li>Quelle est la concentration massique c<sub>m2</sub> de la solution du 2. ?</li></ol>`,
       parties: [
@@ -144,7 +146,7 @@
           { rel: .03, diag: v => (pres(v, 5e-4 / M_SAC) ? 'c<sub>m</sub> = c × M : on multiplie.' : pres(v, 5e-4 * (12 + 1 + 16), .1) ? 'Masse molaire : chaque atome compte autant de fois que son indice (12 × 12 + 22 × 1 + 11 × 16).' : null) }),
       ] },
 
-    { id: 'E4', groupe: 'reactions', titre: 'Exercice 4 : fer et acide chlorhydrique', desc: 'Équation, quantités initiales, réactif limitant, état final',
+    { id: '4', groupe: 'reactions', titre: 'Fer et acide chlorhydrique', desc: 'Équation, quantités initiales, réactif limitant, état final',
       contexte: `<p>Sur une masse m = 10,0 g de fer en poudre (de masse molaire M<sub>Fe</sub> = 55,8 g·mol<sup>−1</sup>) on verse un volume V = 250 mL d'une solution aqueuse d'acide chlorhydrique, contenant des ions H<sup>+</sup> à la concentration c = 2,00 mol·L<sup>−1</sup>. Il se forme du dihydrogène (gazeux) et des ions Fe<sup>2+</sup> en solution.</p>
         <ol class="er-liste"><li>Écrire l'équation de la réaction.</li><li>Déterminer les quantités de matière initiales des réactifs.</li><li>Déterminer le réactif limitant.</li><li>En déduire les quantités de matière de chaque espèce dans l'état final.</li></ol>`,
       parties: [
@@ -159,7 +161,7 @@
         window.AV.partieFinal(EX4, 'decimal', '4. Quantités de matière à l\'état final :'),
       ] },
 
-    { id: 'E5', groupe: 'reactions', titre: 'Exercice 5 : préparation du cuivre', desc: 'Oxyde de cuivre et carbone : x_max, bilan de matière, masse de cuivre',
+    { id: '5', groupe: 'reactions', titre: 'Préparation du cuivre', desc: 'Oxyde de cuivre et carbone : avancement maximal, bilan de matière, masse de cuivre',
       contexte: `<p>Le cuivre peut être préparé à partir du minerai constitué d'oxyde de cuivre (II) de formule CuO(s). On fait réagir ce minerai avec du carbone C(s) (historiquement on utilisait du charbon de bois). Cette réaction produit du cuivre métallique Cu(s) et du dioxyde de carbone CO<sub>2</sub>(g).</p>
         <p>Les conditions initiales sont : m(CuO) = 9,85 × 10<sup>2</sup> g et m(C) = 16,8 g. On donne : M(Cu) = 63,5 g·mol<sup>−1</sup> ; M(O) = 16,0 g·mol<sup>−1</sup> ; M(C) = 12,0 g·mol<sup>−1</sup>.</p>
         <ol class="er-liste"><li>Écrire l'équation de la réaction.</li><li>Déterminer les quantités de matière initiales des réactifs.</li><li>Déterminer le réactif limitant et la valeur de l'avancement maximal.</li><li>Réaliser un bilan de matière dans l'état final.</li><li>Déterminer la masse de cuivre préparé.</li></ol>`,
@@ -175,7 +177,7 @@
           { diag: v => (pres(v, 1.40 * 63.5) ? 'n<sub>Cu</sub> = 2 x<sub>max</sub> = 2,80 mol (nombre stœchiométrique 2).' : null) }),
       ] },
 
-    { id: 'E6', groupe: 'reactions', titre: 'Exercice 6 : décomposition de l\'eau oxygénée', desc: 'Quantité et volume de dioxygène formé',
+    { id: '6', groupe: 'reactions', titre: 'Décomposition de l\'eau oxygénée', desc: 'Quantité et volume de dioxygène formé',
       contexte: `<p>L'eau oxygénée, de formule H<sub>2</sub>O<sub>2</sub>, se décompose spontanément et lentement en donnant du dioxygène et de l'eau.</p>
         <ol class="er-liste"><li>Écrire l'équation de la réaction de décomposition de l'eau oxygénée.</li><li>Un flacon contient un volume V = 100 mL d'une solution d'eau oxygénée de concentration molaire c = 1,0 mol·L<sup>−1</sup>. Déterminer la quantité de matière de dioxygène formé lorsque la décomposition de l'eau oxygénée est terminée.</li><li>Déterminer le volume de dioxygène formé, en L et en m<sup>3</sup>.</li></ol>
         <p class="ph-donnees">Données : volume molaire des gaz dans les conditions usuelles de température et de pression : V<sub>m</sub> = 24 L·mol<sup>−1</sup>.</p>`,
@@ -192,7 +194,7 @@
           { sansCalculatrice: true, diag: v => (pres(v, 1.2e3) ? '1 m<sup>3</sup> = 1 000 L : 1 L = 10<sup>−3</sup> m<sup>3</sup>, on divise par 1 000.' : null) }),
       ] },
 
-    { id: 'E7', groupe: 'reactions', titre: 'Exercice 7 : combustion du fer', desc: 'État final, mélange stœchiométrique',
+    { id: '7', groupe: 'reactions', titre: 'Combustion du fer', desc: 'État final, mélange stœchiométrique',
       contexte: `<p>On considère la combustion du fer (Fe) dans le dioxygène. Cette réaction produit uniquement de l'oxyde de fer Fe<sub>3</sub>O<sub>4</sub>.</p>
         <ol class="er-liste"><li>Écrire l'équation chimique de la réaction.</li><li>On fait réagir 5,0 g de fer avec 5,0 g de dioxygène. Calculer les quantités de matière présentes lorsque la réaction est terminée.</li><li>Toujours à partir de 5 g de fer, quelle masse de dioxygène permet d'obtenir un mélange stœchiométrique ?</li></ol>
         <p class="ph-donnees">Données : M<sub>Fe</sub> = 55,8 g·mol<sup>−1</sup> ; M<sub>O</sub> = 16,0 g·mol<sup>−1</sup>.</p>`,
@@ -207,7 +209,7 @@
           { rel: .03, diag: v => (pres(v, 1.5 * (5 / 55.8) * 32) ? `Rapport inversé : ${fr(i('n', 'O₂'), '2')} = ${fr(i('n', 'Fe'), '3')}, donc n<sub>O₂</sub> = 2 n<sub>Fe</sub> / 3.` : pres(v, 2 * (5 / 55.8) * 16 / 3) ? 'M<sub>O₂</sub> = 32,0 g/mol (deux atomes O).' : null) }),
       ] },
 
-    { id: 'E8', groupe: 'pourcentage', titre: 'Exercice 8 : solution commerciale d\'ammoniac', desc: 'Pourcentage massique et densité : fondamental',
+    { id: '8', groupe: 'pourcentage', titre: 'Solution commerciale d\'ammoniac', desc: 'Pourcentage massique et densité : fondamental',
       contexte: `<p>L'étiquette d'un flacon contenant une solution commerciale d'ammoniac NH<sub>3</sub> porte les indications suivantes : densité d = 0,95 ; pourcentage massique en ammoniac : 28 %.</p><p>Déterminer la concentration massique et la concentration molaire de cette solution.</p>
         <p class="ph-donnees">Données : M(H) = 1 g·mol<sup>−1</sup> ; M(N) = 14 g·mol<sup>−1</sup>.</p>`,
       parties: [
@@ -224,7 +226,7 @@
           { rel: .01, deuxCS: true, diag: v => (pres(v, 266 / 15) ? 'M<sub>NH₃</sub> = 14 + 3 × 1 = 17 g/mol (trois atomes H).' : pres(v, 266 * 17) ? 'c = c<sub>m</sub> / M : on divise.' : pres(v, .266 / 17) ? 'c<sub>m</sub> = 266 g/L (en g/L, pas en g/mL) : c = 266 / 17.' : null) }),
       ] },
 
-    { id: 'EA', groupe: 'complexe', titre: 'Exercice A : magnésium et montgolfière', desc: 'Exercice à questions complexes',
+    { id: 'A', groupe: 'complexe', titre: 'Magnésium et montgolfière', desc: 'Exercice à questions complexes',
       contexte: `<p>On fait réagir m(Mg) = 1,2 g de poudre de magnésium Mg avec un volume V<sub>acide</sub> = 50 mL d'acide chlorhydrique (contenant des ions H<sup>+</sup>) à la concentration c<sub>acide</sub> = 1,0 mol·L<sup>−1</sup>. Il se forme des ions Mg<sup>2+</sup> et du dihydrogène gazeux.</p>
         <ol class="er-liste"><li>Calculer la masse et le volume de dihydrogène produit par la réaction.</li><li>Estimer quelle masse de poudre de magnésium il faudrait utiliser pour remplir, à l'aide de cette réaction, une montgolfière avec du dihydrogène (même si aujourd'hui personne ne voudrait faire cela après l'accident du zeppelin Hindenburg en 1937 !).</li></ol>
         <p class="ph-donnees">Données : M(Mg) = 24,3 g·mol<sup>−1</sup> ; M(H) = 1,0 g·mol<sup>−1</sup> ; volume molaire des gaz dans les conditions des expériences : V<sub>m</sub> = 24 L·mol<sup>−1</sup>.</p>`,
