@@ -188,10 +188,10 @@ window.SUIVI = {
    "dossier": "synthese-organique",
    "titre": "Synthèse organique",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "SO",
-   "note": "Premier tour : 10 validées, 0 à modifier, 0 refusées",
-   "depart": "3a014a6"
+   "depart": "3a014a6",
+   "note": "10 modifications"
   },
   {
    "dossier": "photons",

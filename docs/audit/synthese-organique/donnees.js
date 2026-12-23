@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "synthese-organique",
  "titre": "Audit : synthèse organique",
  "date": "22/12/2026, branche TSpe",
- "resume": "<p>Contenu très complet (rendement, montages, catégories de réactions, protection, polymères, chimie verte). Au téléphone, plusieurs exemples de cours sont coupés à droite, et un rendement de 124 % peut sortir en « À toi ».</p><p><b>10 propositions</b> (SO-01 à SO-10). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>10 modifications réalisées</b>. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : 21 pages sans erreur à 390 et 1280 px, 12 exercices ouverts, repris et terminés à 390 px, réponses affichées acceptées, aucun choix en double, typographie. À 390 px défilent encore : le tableau d'avancement du cours 1c (de 10 px), le calcul de masse molaire du cours 1b et le tableau des solubilités du cours 2c. Non testé : téléphone réel, Safari sur iPhone.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture du texte affiché par les 10 cours, les 3 séries, les 12 exercices et les 3 fiches, réponses et corrections comprises.",
   "21 pages ouvertes à 1280 px et 390 px : aucune erreur JavaScript, aucun débordement de la page.",
@@ -22,11 +22,12 @@ window.AUDIT = {
    "prop": "Laisser ces phrases passer à la ligne ; garder le défilement pour les seules formules.",
    "ou": "cours 1a, 2a, 2b, 2d, 3a, 3b",
    "page": "modules/module_2a_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "4393647",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Les phrases des exemples et des corrections passent à la ligne ; un calcul trop long passe à la ligne avant le signe = ou la flèche."
   },
   {
    "id": "SO-02",
@@ -38,11 +39,12 @@ window.AUDIT = {
    "prop": "Choisir le volume recueilli selon l'ester pour rester entre 50 et 90 %.",
    "ou": "modules/module_1c_cours.html",
    "page": "modules/module_1c_cours.html",
-   "commit": "",
+   "commit": "56381c0",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Le volume recueilli est choisi selon l'ester : le rendement va de 54 à 87 %."
   },
   {
    "id": "SO-03",
@@ -54,11 +56,12 @@ window.AUDIT = {
    "prop": "Mélanger partout, sauf les listes de catégories de réactions.",
    "ou": "cours, exercices.js",
    "page": "modules/module_1a_cours.html",
-   "commit": "",
+   "commit": "02ed21a",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Choix mélangés partout. L'ordre reste fixe pour les catégories de réactions, oui / non, haut / bas et les sens d'évolution."
   },
   {
    "id": "SO-04",
@@ -70,11 +73,12 @@ window.AUDIT = {
    "prop": "Une phrase par mauvais choix, en commençant par les exercices 2, 3 et 11.",
    "ou": "modules/exercices.js",
    "page": "modules/module_4.html",
-   "commit": "",
+   "commit": "a6c75b9",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Une explication propre à chacun des mauvais choix des 12 exercices."
   },
   {
    "id": "SO-05",
@@ -86,11 +90,12 @@ window.AUDIT = {
    "prop": "Garder les questions déjà faites dans le navigateur et proposer « Reprendre à la question n ».",
    "ou": "modules/module_4.html",
    "page": "modules/module_4.html",
-   "commit": "",
+   "commit": "783c0d8",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Un exercice commencé reprend à la question où l'on s'est arrêté."
   },
   {
    "id": "SO-06",
@@ -102,11 +107,12 @@ window.AUDIT = {
    "prop": "Une notion et un exemple courts au cours 3b (R–Cl + CN<sup>−</sup> → R–CN), plus une question en série 3.",
    "ou": "module_3b_cours.html, module_3_questions.html",
    "page": "modules/module_3b_cours.html",
-   "commit": "",
+   "commit": "ec6c9a8",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Cours 3b : nouvelle partie « Modifier la chaîne carbonée » (R–Cl + CN<sup>−</sup> → R–CN + Cl<sup>−</sup>), avec un exemple et un « À toi ». Série 3 : une question « groupe, chaîne ou polymérisation » ; la série passe à 11 questions."
   },
   {
    "id": "SO-07",
@@ -118,11 +124,12 @@ window.AUDIT = {
    "prop": "Préciser « pour l'estérification, athermique » au cours 1a et dans la série 1.",
    "ou": "module_1a_cours.html, module_1_questions.html",
    "page": "modules/module_1a_cours.html",
-   "commit": "",
+   "commit": "01390a9",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Cours 1a, fiche 1 et série 1 : l'estérification est athermique, sa constante K ne varie pas quand on chauffe."
   },
   {
    "id": "SO-08",
@@ -134,11 +141,12 @@ window.AUDIT = {
    "prop": "Gérer l'élision et la contraction (d', du) au moment d'écrire l'énoncé.",
    "ou": "cours 1b, 3c, séries 1, 2 et 3",
    "page": "modules/module_1_questions.html",
-   "commit": "",
+   "commit": "930ed2a",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« d'éthanoate de butyle », « d'un savon », « du support élévateur » : l'élision et la contraction sont automatiques."
   },
   {
    "id": "SO-09",
@@ -150,11 +158,12 @@ window.AUDIT = {
    "prop": "Écrire plus gros les légendes sur petit écran, ou une figure par ligne en pleine largeur.",
    "ou": "cours 2a à 2d, fiche 2",
    "page": "modules/module_2a_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "1bc17c1",
+   "avant": "captures/09.jpg",
+   "apres": "captures/09-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Sous 520 px de large, les 11 figures portent des numéros et les légendes sont écrites dessous en taille normale. Écran large inchangé."
   },
   {
    "id": "SO-10",
@@ -166,11 +175,13 @@ window.AUDIT = {
    "prop": "Correction automatique des fichiers.",
    "ou": "rendement.js, sor.js, module_4.html",
    "page": "modules/module_1_simulation.html",
-   "commit": "",
+   "commit": "5487fab",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Espaces insécables ajoutées."
   }
- ]
+ ],
+ "phase": "resultat"
 };
