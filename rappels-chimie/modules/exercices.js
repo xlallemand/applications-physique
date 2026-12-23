@@ -31,7 +31,8 @@
 
   /* ---------- question complexe ----------
      p = { q, label, valeur, unite, juste(v) (facultatif), affiche, diag, reflexe, etapes: [parties] } :
-     la question telle quelle, puis, sur demande, les étapes ; demander les étapes compte comme une erreur. */
+     la question telle quelle, puis, sur demande, les étapes ; demander les étapes compte comme une erreur,
+     et afficher la correction d'une étape comme la correction de la question (0 point). */
   function complexe(p) {
     return Object.assign({ type: 'perso', monter(zone, api) {
       const d = RC.el('div', 'rc-complexe');
@@ -43,19 +44,21 @@
       d.querySelector('[data-ch]').appendChild(ch.el);
       const bV = d.querySelector('[data-v]'), bE = d.querySelector('[data-e]'), et = d.querySelector('.rc-complexe-etapes');
       const finir = () => { ch.desactiver(true); bV.disabled = true; bE.disabled = true; };
-      bV.onclick = () => {
+      const valider = () => {
         if (api.fini()) return;
         const v = RC.lire(ch.input.value);
         if (isNaN(v)) { api.message('Écris un nombre (avec une virgule si besoin).'); return; }
         if (p.juste ? p.juste(v) : pres(v, p.valeur, p.rel || .03)) { finir(); et.hidden = true; api.reussi(); return; }
         api.erreur((p.diag && p.diag(v)) || 'Vérifie ton raisonnement, ou demande les étapes.');
       };
+      bV.onclick = valider;
+      ch.input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); valider(); } });
       bE.onclick = () => {
         if (api.fini() || !et.hidden) return;
         api.compterErreur();
         et.hidden = false; bE.disabled = true;
         et.innerHTML = `<p class="ph-msg">${p.reflexe}</p><div></div>`;
-        RC.question(et.lastElementChild, { parties: p.etapes.map(x => Object.assign({}, x)) }, { fin() { finir(); api.reussi(); } }, 'exercice');
+        RC.question(et.lastElementChild, { parties: p.etapes.map(x => Object.assign({}, x)) }, { fin(_, etat) { finir(); if (etat.vue) { ch.input.value = p.affiche || fmt(p.valeur); api.corrige(); } else api.reussi(); } }, 'exercice');
         setTimeout(() => et.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
       };
       return { montrer() { ch.input.value = p.affiche || fmt(p.valeur); finir(); et.hidden = true; } };
