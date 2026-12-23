@@ -40,7 +40,7 @@ const IONS = [CP.Cu, CP.Fe, CP.Zn, CP.Ag, CP.Fe3, CP.Al];
 // réactions entre deux métaux (l'un consommé, l'autre formé) et réactions avec Fe³⁺/Fe²⁺
 const METAL_METAL = [['Cu', 'Fe'], ['Cu', 'Zn'], ['Ag', 'Cu'], ['Ag', 'Zn'], ['Ag', 'Fe'], ['Cu', 'Al'], ['Ag', 'Al'], ['Fe', 'Zn'], ['Fe', 'Al']];
 const TOUTES = METAL_METAL.concat([['Fe3', 'Cu'], ['Fe3', 'Zn']]);
-const nombre = (q, label, valeur, unite, diag, solution, n) => ({ type: 'nombre', q, label, valeur, unite, rel: .02, signe: false, cs: n || 3, affiche: cs(valeur, n || 3), diag, solution });
+const nombre = (q, label, valeur, unite, diag, solution, n) => ({ type: 'nombre', q, label, valeur, unite, rel: .02, signe: false, cs: n || 3, affiche: cs(valeur, n || 3), cs2: true, diag, solution });
 const eqHTML = R => `<p class="ph-calc">${R.equation}</p>`;
 
 // n d'après une masse

@@ -170,7 +170,14 @@
     b.fermer = () => { b.disabled = true; a.remove(); };
     return b;
   }
+  // v est-il x arrondi à 2 chiffres significatifs (0,0125 → 0,013, ou 0,012) ?
+  function arrondi2(v, x) {
+    const u = Math.pow(10, Math.floor(Math.log10(Math.abs(x)) + 1e-12) - 1);     // rang du 2e chiffre
+    return Math.abs(v / u - Math.round(v / u)) < 1e-6 && Math.abs(v - x) <= u * .5001;
+  }
   function juste(v, p) {
+    // p.cs2 : résultat arrondi à 2 chiffres accepté, aussi quand il part d'un résultat précédent arrondi (p.aussi : ces valeurs)
+    if (p.cs2 && [p.valeur].concat(p.aussi || []).some(x => arrondi2(v, x) || proche(v, x, .006))) return true;
     // la valeur affichée par « Afficher la réponse » (arrondie) est toujours acceptée
     if (p.affiche != null && proche(v, lire(p.affiche), 1e-6)) return true;
     if (p.tol != null) return Math.abs(v - p.valeur) <= p.tol + 1e-12;
@@ -1098,7 +1105,11 @@
     const schemaPlein = window.SCHM.schema(plein);
 
     const parties = [];
-    const num = (v, label, unite, q, diag, solution) => ({ type: 'nombre', q, label, valeur: v, unite, rel: .02, signe: false, cs: n0, affiche: cs(v, n0), diag, solution, correction: solution });
+    const num = (v, label, unite, q, diag, solution, aussi) => ({ type: 'nombre', q, label, valeur: v, unite, rel: .02, signe: false, cs: n0, affiche: cs(v, n0), cs2: true, aussi, diag, solution, correction: solution });
+    // valeurs obtenues à partir de résultats arrondis à 2 chiffres (0,0125 → 0,012 ou 0,013)
+    const deux = x => { const u = Math.pow(10, Math.floor(Math.log10(Math.abs(x)) + 1e-12) - 1); return [Math.floor(x / u + 1e-9) * u, Math.ceil(x / u - 1e-9) * u].filter(y => Math.abs(y - x) <= u * .5001); };
+    const nB2 = typeD === 'n' ? [] : deux(nA).map(x => x * b / a), versRes = x => (c.quoi === 'm' ? x * c.M : c.quoi === 'c' ? x / (c.V / 1000) : x * FARADAY);
+    const res2 = [nB].concat(nB2).flatMap(x => [x].concat(deux(x))).map(versRes);
     if (!sans.includes('schema')) {
       parties.push(window.SCHM.partieDonnees({ schema: sch, etiquettes: et }, {
         q: qs.schema || 'Place les données de l\'énoncé sur le schéma de la méthode. Les « ? » sont les grandeurs à calculer.',
@@ -1116,21 +1127,21 @@
     if (!sans.includes('relation')) parties.push(window.SCHM.choixRelation({ especes: E, depart: d, cible: c }, qs.relation ? { q: qs.relation } : {}));
     if (!sans.includes('nB')) {
       parties.push(num(nB, `n(${B.f}) =`, 'mol', qs.nB || `Calcule la quantité de matière de ${B.f} ${verbe(c.k)}.`,
-        v => diagRel(v, nA, a, b, A.f, B.f), relationCalcul(A.f, B.f, a, b, ecr(nA), ecr(nB))));
+        v => diagRel(v, nA, a, b, A.f, B.f), relationCalcul(A.f, B.f, a, b, ecr(nA), ecr(nB)), nB2));
     }
     if (c.quoi !== 'n' && !sans.includes('res')) {
       if (c.quoi === 'm') {
         parties.push(num(res, `m(${B.f}) =`, 'g', qs.res || `Calcule la masse ${de(nom(B))} ${verbe(c.k)}.`,
           v => (d.M && d.M !== c.M && egal(v, nB * d.M) ? `Tu as pris la masse molaire ${de(nom(A))} : prends celle ${de(nom(B))}, M(${B.f}) = ${fmt(c.M)} ${UNITE.M}.` : diagMasse(v, nB, c.M)),
-          `<p class="ph-calc">m(${B.f}) = n(${B.f}) × M(${B.f}) = ${ecr(nB)} mol × ${fmt(c.M)} ${UNITE.M} = <span class="c">${ecr(res)} g</span></p>`));
+          `<p class="ph-calc">m(${B.f}) = n(${B.f}) × M(${B.f}) = ${ecr(nB)} mol × ${fmt(c.M)} ${UNITE.M} = <span class="c">${ecr(res)} g</span></p>`, res2));
       } else if (c.quoi === 'c') {
         parties.push(num(res, `c(${B.f}) =`, UNITE.c, qs.res || `Calcule la concentration de ${B.f} (V en litres).`,
           v => diagC(v, nB, c.V),
-          `<p class="ph-calc">c(${B.f}) = ${fr(`n(${B.f})`, 'V')} = ${fr(`${ecr(nB)} mol`, `${fmt(c.V / 1000)} L`)} = <span class="c">${ecr(res)} ${UNITE.c}</span></p>`));
+          `<p class="ph-calc">c(${B.f}) = ${fr(`n(${B.f})`, 'V')} = ${fr(`${ecr(nB)} mol`, `${fmt(c.V / 1000)} L`)} = <span class="c">${ecr(res)} ${UNITE.c}</span></p>`, res2));
       } else {
         parties.push(num(res, 'Q =', 'C', qs.res || 'Calcule la charge électrique Q qui a circulé.',
           v => (egal(v, nB / FARADAY) ? 'Q = n(e<sup>−</sup>) × F : on multiplie par F.' : egal(v, nB) ? 'Ça, c\'est n(e<sup>−</sup>). Multiplie-le par F = 96 500 C·mol<sup>−1</sup>.' : `Q = n(e<sup>−</sup>) × F = ${ecr(nB)} × ${fmt(FARADAY)}.`),
-          `<p class="ph-calc">Q = n(${B.f}) × F = ${ecr(nB)} mol × ${fmt(FARADAY)} ${UNITE.F} = <span class="c">${ecr(res)} C</span></p>`));
+          `<p class="ph-calc">Q = n(${B.f}) × F = ${ecr(nB)} mol × ${fmt(FARADAY)} ${UNITE.F} = <span class="c">${ecr(res)} C</span></p>`, res2));
       }
     }
     return { nA, nB, res, ecr, schema: schemaPlein, parties, etiquettes: et };
