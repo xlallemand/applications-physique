@@ -104,7 +104,7 @@
           demo(['> Zn en excès : Ag<sup>+</sup> est le réactif limitant.', '2,0 × 10<sup>−2</sup> − 2 x<sub>max</sub> = 0', `⟹ x<sub>max</sub> = ${fr('2,0 × 10<sup>−2</sup>', '2')}`, `= ${sci(E1.xmax, 2)} mol`]),
           { diag: v => (proche(v, E1.n, .03) ? 'Ag<sup>+</sup> disparaît à raison de 2 x : divise par 2.' : '') }),
         nombre('3. b. Calcule le taux d\'avancement final τ.', 'τ =', E1.tau, '', demo(['τ = x<sub>f</sub> / x<sub>max</sub>', `= ${fr(sci(E1.xf, 2), sci(E1.xmax, 2))}`, `= ${fmt(E1.tau)}`]), { rel: .02, affiche: '1' }),
-        choix('3. c. La transformation est-elle totale ?', [['t', 'oui : τ = 1'], ['n', 'non : τ < 1']], 't', '<p>τ = 1 : la transformation est totale.</p>'),
+        choix('3. c. La transformation est-elle totale ?', [['t', 'oui : τ = 1'], ['n', 'non : τ < 1']], 't', '<p>τ = 1 : la transformation est totale.</p>', { indices: { n: 'τ = 1 : tout le réactif limitant a été consommé. La transformation est totale.' } }),
       ] },
 
     /* ---------- Exercice 2 ---------- */
@@ -171,7 +171,7 @@
           demo([`Q<sub>r,i</sub> = ${fr('[Cu<sup>2+</sup>]<sub>i</sub>', '[Ag<sup>+</sup>]<sub>i</sub><sup>2</sup>')}`, `= ${fr(sci(E5.Cu, 2), `(${sci(E5.Ag, 2)})<sup>2</sup>`)}`, `≈ ${cs(E5.Q, 3)}`]),
           { cs: 3, affiche: cs(E5.Q, 3), diag: v => (proche(v, E5.Cu / E5.Ag, .03) ? '[Ag<sup>+</sup>] est au carré (nombre stœchiométrique 2).' : '') }),
         choix('2. b. Dans quel sens la transformation évolue-t-elle spontanément ?', [['d', 'sens direct : Q<sub>r,i</sub> < K'], ['i', 'sens indirect : Q<sub>r,i</sub> > K']], 'd',
-          `<p>Q<sub>r,i</sub> ≈ ${cs(E5.Q, 3)} < K = 2,2 × 10<sup>15</sup> : évolution dans le sens direct (le cuivre est oxydé, de l'argent se dépose).</p>`, { melanger: false }),
+          `<p>Q<sub>r,i</sub> ≈ ${cs(E5.Q, 3)} < K = 2,2 × 10<sup>15</sup> : évolution dans le sens direct (le cuivre est oxydé, de l'argent se dépose).</p>`, { indices: { i: 'Compare Q<sub>r,i</sub> à K = 2,2 × 10<sup>15</sup> : Q<sub>r,i</sub> est bien plus petit.' }, melanger: false }),
       ] },
 
     /* ---------- Exercice 6 ---------- */
@@ -186,7 +186,7 @@
           demo([`Q<sub>r,i</sub> = ${fr('[Ag<sup>+</sup>]<sub>i</sub><sup>2</sup>', '[Pb<sup>2+</sup>]<sub>i</sub>')}`, `= ${fr(`(${sci(E6.Ag, 2)})<sup>2</sup>`, sci(E6.Pb, 2))}`, `≈ ${sci(E6.Q, 2)}`, '> Les solides Ag et Pb n\'apparaissent pas.']),
           { diag: v => (proche(v, 1 / E6.Q, .03) ? 'Ag<sup>+</sup> est un produit : il est au numérateur.' : proche(v, E6.Ag / E6.Pb, .03) ? '[Ag<sup>+</sup>] est au carré.' : '') }),
         choix('2. b. Sens d\'évolution spontanée :', [['d', 'sens direct : Q<sub>r,i</sub> < K'], ['i', 'sens indirect : Q<sub>r,i</sub> > K']], 'i',
-          `<p>Q<sub>r,i</sub> ≈ ${sci(E6.Q, 2)} > K = 3,3 × 10<sup>−32</sup> : évolution dans le sens indirect (les ions argent sont réduits, le plomb est oxydé).</p>`, { melanger: false }),
+          `<p>Q<sub>r,i</sub> ≈ ${sci(E6.Q, 2)} > K = 3,3 × 10<sup>−32</sup> : évolution dans le sens indirect (les ions argent sont réduits, le plomb est oxydé).</p>`, { indices: { d: 'Compare Q<sub>r,i</sub> à K = 3,3 × 10<sup>−32</sup> : Q<sub>r,i</sub> est bien plus grand.' }, melanger: false }),
       ] },
 
     /* ---------- Exercice 7 ---------- */
@@ -217,8 +217,8 @@
           demo([`I<sub>2</sub> + 2 ${E} = 2 I<sup>−</sup>`, `C<sub>6</sub>H<sub>8</sub>O<sub>6</sub> = C<sub>6</sub>H<sub>6</sub>O<sub>6</sub> + 2 H<sup>+</sup> + 2 ${E}`, c('I<sub>2</sub> + C<sub>6</sub>H<sub>8</sub>O<sub>6</sub> ⇄ 2 I<sup>−</sup> + C<sub>6</sub>H<sub>6</sub>O<sub>6</sub> + 2 H<sup>+</sup>')]),
           { indices: { inv: 'On mélange le diiode et l\'acide ascorbique : ce sont les réactifs.', h: 'L\'élément H n\'est pas conservé : il manque 2 H<sup>+</sup>.' } }),
         choix('2. a. Que vaut Q<sub>r,i</sub> ?', [['0', '0'], ['1', '1'], ['inf', 'il est infini']], '0',
-          '<p>Les produits (I<sup>−</sup>, C<sub>6</sub>H<sub>6</sub>O<sub>6</sub>, H<sup>+</sup>) sont absents au départ : Q<sub>r,i</sub> = 0.</p>', { melanger: false }),
-        choix('2. b. Sens d\'évolution :', [['d', 'sens direct'], ['i', 'sens indirect']], 'd', '<p>Q<sub>r,i</sub> = 0 < K : sens direct.</p>', { melanger: false }),
+          '<p>Les produits (I<sup>−</sup>, C<sub>6</sub>H<sub>6</sub>O<sub>6</sub>, H<sup>+</sup>) sont absents au départ : Q<sub>r,i</sub> = 0.</p>', { indices: { '1': 'Les produits sont au numérateur, et il n\'y en a pas au départ.', inf: 'Il serait infini s\'il manquait un réactif. Ici, ce sont les produits qui manquent.' }, melanger: false }),
+        choix('2. b. Sens d\'évolution :', [['d', 'sens direct'], ['i', 'sens indirect']], 'd', '<p>Q<sub>r,i</sub> = 0 < K : sens direct.</p>', { indices: { i: 'Il n\'y a pas encore de produits à consommer : Q<sub>r,i</sub> = 0 est plus petit que K.' }, melanger: false }),
         scient('3. a. Calcule la quantité initiale de diiode n(I<sub>2</sub>)<sub>i</sub>.', 'n(I<sub>2</sub>)<sub>i</sub> =', E8.nI2, 'mol',
           demo(['n(I<sub>2</sub>)<sub>i</sub> = c<sub>2</sub> × V<sub>2</sub>', '= 2,50 × 10<sup>−3</sup> × 5,00 × 10<sup>−3</sup>', `= ${sci(E8.nI2, 3)} mol`]),
           { cs: 3, diag: v => (proche(v, E8.c2 * 5, .03) || proche(v, 2.5 * 5e-3, .03) ? 'Convertis : 2,50 mmol·L<sup>−1</sup> = 2,50 × 10<sup>−3</sup> mol·L<sup>−1</sup> et 5,00 mL = 5,00 × 10<sup>−3</sup> L.' : '') }),
@@ -243,13 +243,13 @@
         ${donnees(['couples : I<sub>2</sub>(aq)/I<sup>−</sup>(aq) ; Zn<sup>2+</sup>(aq)/Zn(s)', 'N<sub>A</sub> = 6,02 × 10<sup>23</sup> mol<sup>−1</sup> ; e = 1,6 × 10<sup>−19</sup> C', 'l\'électrode de platine ne subit aucune transformation'])}`,
       parties: () => [
         choix('1. a. Dans le circuit extérieur, le courant va :', [['pz', 'du platine vers le zinc'], ['zp', 'du zinc vers le platine']], 'pz',
-          '<p>L\'ampèremètre affiche une valeur positive : le courant entre par la borne mA (côté platine) et sort par COM (côté zinc). Il va du platine vers le zinc à l\'extérieur de la pile.</p>'),
+          '<p>L\'ampèremètre affiche une valeur positive : le courant entre par la borne mA (côté platine) et sort par COM (côté zinc). Il va du platine vers le zinc à l\'extérieur de la pile.</p>', { indices: { zp: 'La valeur affichée est positive : le courant entre par la borne mA et sort par COM. Regarde où est branchée la borne COM.' } }),
         choix('1. b. Polarités de la pile :', [['ok', 'platine : borne + ; zinc : borne −'], ['ko', 'platine : borne − ; zinc : borne +']], 'ok',
-          '<p>Le courant sort de la pile par sa borne + : le platine est la borne +, le zinc la borne −.</p>'),
+          '<p>Le courant sort de la pile par sa borne + : le platine est la borne +, le zinc la borne −.</p>', { indices: { ko: 'Le courant sort de la pile par sa borne +. Il va ici du platine vers le zinc.' } }),
         choix('2. a. Réaction à l\'électrode de platine (les électrons y arrivent) :', [['ok', `I<sub>2</sub> + 2 ${E} → 2 I<sup>−</sup>`], ['inv', `2 I<sup>−</sup> → I<sub>2</sub> + 2 ${E}`], ['pt', `Pt → Pt<sup>2+</sup> + 2 ${E}`]], 'ok',
           `<p>Les électrons arrivent à la borne + : réduction du diiode, I<sub>2</sub> + 2 ${E} → 2 I<sup>−</sup> (le platine ne réagit pas).</p>`, { indices: { pt: 'Le platine ne subit aucune transformation.', inv: 'Les électrons arrivent au platine : ils sont consommés.' } }),
         choix('2. b. Réaction à l\'électrode de zinc :', [['ok', `Zn → Zn<sup>2+</sup> + 2 ${E}`], ['inv', `Zn<sup>2+</sup> + 2 ${E} → Zn`]], 'ok',
-          `<p>Les électrons partent de la borne − : oxydation du zinc, Zn → Zn<sup>2+</sup> + 2 ${E}.</p>`),
+          `<p>Les électrons partent de la borne − : oxydation du zinc, Zn → Zn<sup>2+</sup> + 2 ${E}.</p>`, { indices: { inv: 'C\'est une réduction : elle aurait lieu à la borne +. Le zinc est la borne − : il cède des électrons.' } }),
         scient('3. a. Calcule la quantité initiale de diiode dans le compartiment 2.', 'n(I<sub>2</sub>)<sub>i</sub> =', E9.ni, 'mol',
           demo(['n(I<sub>2</sub>)<sub>i</sub> = [I<sub>2</sub>]<sub>i</sub> × V', '= 1,0 × 10<sup>−1</sup> × 0,100', `= ${sci(E9.ni, 2)} mol`])),
         scient('3. b. Calcule la quantité de diiode restant (titrage).', 'n(I<sub>2</sub>)<sub>restant</sub> =', E9.nr, 'mol',
@@ -279,14 +279,14 @@
           `<p>Le courant va du cuivre vers l'aluminium à l'extérieur : il sort par la borne + (cuivre) et entre par la borne − (aluminium). Les électrons vont de l'aluminium vers le cuivre dans les fils ; dans le pont salin, les anions vont vers l'aluminium, les cations vers le cuivre.</p>
             ${figPile({ g: { electrode: 'Al', sol: 'Al<sup>3+</sup>', couleur: COUL.solution, metal: COUL.metal }, d: { electrode: 'Cu', sol: 'Cu<sup>2+</sup>', couleur: COUL.bleu, metal: COUL.cuivre }, appareil: 'A', com: 'g', R: true, anode: 'g', voir: { pol: true, e: true, I: true, ions: true, roles: true } })}`),
         choix('2. a. Demi-équation à l\'électrode d\'aluminium :', [['ok', `Al = Al<sup>3+</sup> + 3 ${E}`], ['inv', `Al<sup>3+</sup> + 3 ${E} = Al`], ['n', `Al = Al<sup>3+</sup> + 2 ${E}`]], 'ok',
-          `<p>Borne − : oxydation, Al = Al<sup>3+</sup> + 3 ${E}.</p>`),
+          `<p>Borne − : oxydation, Al = Al<sup>3+</sup> + 3 ${E}.</p>`, { indices: { inv: 'Al<sup>3+</sup> + 3 e<sup>−</sup> = Al est une réduction : elle aurait lieu à la borne +.', n: 'Les charges ne sont pas équilibrées : l\'ion Al<sup>3+</sup> porte 3 charges +, il faut 3 électrons.' } }),
         choix('2. b. Demi-équation à l\'électrode de cuivre :', [['ok', `Cu<sup>2+</sup> + 2 ${E} = Cu`], ['inv', `Cu = Cu<sup>2+</sup> + 2 ${E}`]], 'ok',
-          `<p>Borne + : réduction, Cu<sup>2+</sup> + 2 ${E} = Cu.</p>`),
+          `<p>Borne + : réduction, Cu<sup>2+</sup> + 2 ${E} = Cu.</p>`, { indices: { inv: 'Cu = Cu<sup>2+</sup> + 2 e<sup>−</sup> est une oxydation : elle aurait lieu à la borne −.' } }),
         nombre('3. Calcule le quotient de réaction initial Q<sub>r,i</sub>.', 'Q<sub>r,i</sub> =', E10.Q, '',
           demo([`Q<sub>r,i</sub> = ${fr('[Al<sup>3+</sup>]<sub>i</sub><sup>2</sup>', '[Cu<sup>2+</sup>]<sub>i</sub><sup>3</sup>')}`, `= ${fr('(5,0 × 10<sup>−1</sup>)<sup>2</sup>', '(5,0 × 10<sup>−1</sup>)<sup>3</sup>')}`, `= ${fmt(E10.Q, 1)}`]),
           { affiche: fmt(E10.Q, 1), diag: v => (proche(v, 1, .03) ? 'Les concentrations sont élevées à la puissance de leur nombre stœchiométrique (2 et 3).' : proche(v, 1 / E10.Q, .03) ? 'C\'est l\'inverse.' : '') }),
         choix('4. K = 10<sup>200</sup>. Le sens d\'évolution observé est-il cohérent ?', [['o', 'oui : Q<sub>r,i</sub> < K, sens direct : l\'aluminium est oxydé'], ['n', 'non : Q<sub>r,i</sub> < K, sens indirect']], 'o',
-          '<p>Q<sub>r,i</sub> = 2,0 < K = 10<sup>200</sup> : sens direct, Al est oxydé (borne −) et Cu<sup>2+</sup> réduit (borne +), comme l\'indique le sens du courant.</p>'),
+          '<p>Q<sub>r,i</sub> = 2,0 < K = 10<sup>200</sup> : sens direct, Al est oxydé (borne −) et Cu<sup>2+</sup> réduit (borne +), comme l\'indique le sens du courant.</p>', { indices: { n: 'Q<sub>r,i</sub> < K donne le sens direct, pas le sens indirect.' } }),
         nombre('5. a. Calcule n(Al)<sub>i</sub>.', 'n(Al) =', E10.nAl, 'mol', demo(['n(Al) = m<sub>1</sub> / M(Al)', `= ${fr('1,0', '27,0')}`, `≈ ${cs(E10.nAl, 2)} mol`]), { affiche: cs(E10.nAl, 2) }),
         nombre('5. b. Calcule n(Al<sup>3+</sup>)<sub>i</sub>.', 'n(Al<sup>3+</sup>) =', E10.nAl3, 'mol', demo(['n(Al<sup>3+</sup>) = [Al<sup>3+</sup>] × V', '= 5,0 × 10<sup>−1</sup> × 50 × 10<sup>−3</sup>', `= ${cs(E10.nAl3, 2)} mol`]),
           { affiche: cs(E10.nAl3, 2), diag: v => (proche(v, 25, .03) ? 'Le volume doit être en litres.' : '') }),
