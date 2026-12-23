@@ -291,7 +291,7 @@
         nombre(null, 'log(0,5) ≈', -0.3, calc(`0,5 = 1 / 2, donc log(0,5) = log 1 − log 2 ≈ 0 − 0,30 = <span class="c">${M}0,30</span>`), { tol: .006, indice: 'Écris 0,5 = 1 / 2.' }),
       ] },
 
-    { id: 'L3', groupe: 'log', titre: 'Exercice 18 : le « point maths »', desc: 'Résoudre deux équations, puis calculer des valeurs approchées.',
+    { id: 'L3', numero: '18', groupe: 'log', titre: 'Exercice 18 : le « point maths »', desc: 'Résoudre deux équations, puis calculer des valeurs approchées.',
       contexte: `<p class="er-contexte"><b>1.</b> Résoudre les équations suivantes. L'inconnue est le réel h ou le réel strictement positif G.<br>
         &nbsp; a. 10<sup>h</sup> = 100 &nbsp; &nbsp; b. log(G / 10) = ${M}3</p>
         <p class="er-contexte" style="margin-top:6px"><b>2.</b> En utilisant la calculatrice, donner les valeurs approchées avec trois chiffres significatifs de :

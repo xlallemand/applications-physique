@@ -28,13 +28,13 @@
 /* ============================================================
    Exercices : liste, énoncés, reprise à la question où l'on s'est
    arrêté et scores (assets/exercices-feuille.js) ; contenu dans
-   exercices.js. Un exercice de la feuille porte son numéro (id E…).
+   exercices.js. Un exercice de la feuille porte son numéro (id E…, ou numero).
    Résultats gardés dans le navigateur (clé transformations-acide-base-exercices).
    ============================================================ */
 FEUILLE.init({
   app: document.getElementById('app'), moteur: TAB, cle: 'transformations-acide-base-exercices', badge: 'MODULE 7', titre: 'Exercices', nu: true,
-  num: e => e.id.replace(/^E(\d+).*$/, '$1'),
-  badgeEx: e => (/^E\d/.test(e.id) ? 'EXERCICE ' + e.id.replace(/^E(\d+).*$/, '$1') : 'EXERCICE SUPPLÉMENTAIRE'),
+  num: e => e.numero || e.id.replace(/^E(\d+).*$/, '$1'),
+  badgeEx: e => (e.numero || /^E\d/.test(e.id) ? 'EXERCICE ' + (e.numero || e.id.replace(/^E(\d+).*$/, '$1')) : 'EXERCICE SUPPLÉMENTAIRE'),
   avant: () => { if (window.DragDrop) DragDrop.cleanupGhosts(); },
   intro: '<b>Les exercices 1 à 18 de la feuille</b>, avec la même numérotation, puis des exercices supplémentaires sur le logarithme. Les exercices 11 à 18 sont à faire : leur correction est fournie dans les documents partagés de l\'ENT ; tu peux aussi les faire ici.<br>Certaines questions demandent un résultat numérique (garde ta calculatrice à portée de main), d\'autres une formule (clavier de formules), un geste sur un schéma ou une équation à manipuler avec l\'éditeur d\'équations. La <b>correction détaillée</b> de chaque question est toujours disponible.',
 });
