@@ -75,7 +75,7 @@
       if (R.a[i]) s += V.fleche(X(k), y + 22, X(k) + R.a[i], y + 22, C.vert, 3, 10) + V.pointille(X(k), y + 4, X(k), y + 22, '#c9c4b9', 1.2) + V.nomSVG('a', X(k) + R.a[i] / 2, y + 43, 13, C.vert);
     });
     if (!R.a[0]) s += V.nomSVG('a', 128, y + 34, 13, C.vert) + V.texte(138, y + 34, '=', 13, C.vert, 'start') + V.nomSVG('0', 156, y + 34, 13, C.vert);
-    return svg(290, 84, s, { unif: 'Mouvement rectiligne uniforme : accélération nulle', acc: 'Mouvement rectiligne accéléré : a dans le sens de v', mrua: 'Mouvement rectiligne uniformément accéléré : a constant, dans le sens de v', ral: 'Mouvement rectiligne ralenti : a dans le sens contraire de v' }[cas]);
+    return svg(290, 84, s, { unif: 'Mouvement rectiligne uniforme : accélération nulle', acc: 'Mouvement rectiligne accéléré : a dans le sens de v', mrua: 'Mouvement rectiligne uniformément accéléré : a constant, dans le sens de v', ral: 'Mouvement rectiligne ralenti : a dans le sens contraire de v' }[cas]);
   }
 
   /* ---------- Les trois référentiels ---------- */
@@ -245,7 +245,7 @@
       }
     }
     const unite = (o.unite || '').replace(/<sup>[−-]1<\/sup>/g, '⁻¹').replace(/<sup>[−-]2<\/sup>/g, '⁻²').replace(/<[^>]+>/g, '');
-    if (o.legende !== false) s += V.texte(10, H - 8, `${o.nomV || o.nom.replace('_', '')} = ${o.Vtxt || window.CIN.fmt(o.V)}${unite ? ' ' + unite : ''} ; α = ${o.ang}°`, 13, C.encre, 'start');
+    if (o.legende !== false) s += V.texte(10, H - 8, `${o.nomV || o.nom.replace('_', '')} = ${o.Vtxt || window.CIN.fmt(o.V)}${unite ? ' ' + unite : ''} ; α = ${o.ang}°`, 13, C.encre, 'start');
     return svg(W, H, s, 'Vecteur partant de O, angle α avec un axe');
   }
 
@@ -314,8 +314,8 @@
       }
       s += `<circle cx="${px}" cy="${py}" r="5.5" fill="${C.encre}"/>` + V.texte(px + 10, py + 18, 'M', 14, C.encre, 'start');
       f.innerHTML = G.svg(s, 'Trajectoire du point M, vecteur position' + (opts.vitesse ? ' et vecteur vitesse' : ''));
-      if (l) l.innerHTML = `t = ${fmt(t, 1)} s : x = ${fmt(x, 1)} m ; y = ${fmt(y, 1)} m ; ${V.nomHTML('OM')} = ${fmt(x, 1)} ${I} + ${fmt(y, 1)} ${J}` +
-        (opts.vitesse ? `<br><span style="color:#dc2626">v<sub>x</sub> = ${fmt(VX(t), 1)} ${MS} ; v<sub>y</sub> = ${fmt(VY(t), 1)} ${MS}</span>` : '');
+      if (l) l.innerHTML = `t = ${fmt(t, 1)} s : x = ${fmt(x, 1)} m ; y = ${fmt(y, 1)} m ; ${V.nomHTML('OM')} = ${fmt(x, 1)} ${I} + ${fmt(y, 1)} ${J}` +
+        (opts.vitesse ? `<br><span style="color:#dc2626">v<sub>x</sub> = ${fmt(VX(t), 1)} ${MS} ; v<sub>y</sub> = ${fmt(VY(t), 1)} ${MS}</span>` : '');
     }
     if (cur) cur.addEventListener('input', maj);
     maj();

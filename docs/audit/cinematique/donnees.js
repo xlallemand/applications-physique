@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "cinematique",
  "titre": "Audit : cinématique",
  "date": "22/12/2026, branche TSpe",
- "resume": "<p>Le cours est juste et complet sur la dérivation, les vecteurs et le repère de Frenet. Trois défauts comptent : le mouvement rectiligne uniformément accéléré n'est défini nulle part alors que les exercices le demandent ; dans la série 4 « Détermination expérimentale », une accélération affichée par l'application est refusée quand on la tape ; le graphique du saut en parachute donne une accélération plus grande que <i>g</i>.</p><p><b>12 propositions</b> (CI-01 à CI-12). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>12 modifications réalisées</b>. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : 26 pages sans erreur à 390 et 1280 px, 16 exercices ouverts, repris et terminés, réponses affichées toujours acceptées, typographie. Non testé : Safari sur iPhone. À toi de comparer la courbe de l’exercice 15 avec la figure de ton livre : même corrigée, elle donne environ 2 300 m de chute avant l’ouverture, pas 3 000 m.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture du texte affiché par les 9 cours, les 9 séries, les 16 exercices et les 5 fiches, réponses et corrections comprises.",
   "25 pages ouvertes à 1280 px et 390 px : aucune erreur JavaScript, aucun débordement de la page.",
@@ -26,7 +26,8 @@ window.AUDIT = {
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Cours 4c, partie 5 « Reconnaître un mouvement » : quatre cas rectilignes avec schéma, deux « À toi » ; une question dans la série (à la place d’une question de cours) et la règle dans la fiche 4."
   },
   {
    "id": "CI-02",
@@ -42,7 +43,8 @@ window.AUDIT = {
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Tout arrondi correct est accepté ; −12,5 est affiché avec trois chiffres."
   },
   {
    "id": "CI-03",
@@ -58,7 +60,8 @@ window.AUDIT = {
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Exercice 15 : la vitesse monte en une quinzaine de secondes, avec une pente g au départ ; phrase ajoutée sur le sens de « chute libre » ; dates des phases 1 et 2 adaptées."
   },
   {
    "id": "CI-04",
@@ -74,7 +77,8 @@ window.AUDIT = {
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Un exercice commencé se reprend à la question où l’élève s’est arrêté."
   },
   {
    "id": "CI-05",
@@ -90,7 +94,8 @@ window.AUDIT = {
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Séries 4a, 4b, 4c et 5 : « (−6t + 2)i − 4j », « i », jamais « + −4j » ni « 1i »."
   },
   {
    "id": "CI-06",
@@ -106,7 +111,8 @@ window.AUDIT = {
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Corrections et exemples du cours : une étape par ligne, avec le même outil que dans Transformations acide-base."
   },
   {
    "id": "CI-07",
@@ -122,7 +128,8 @@ window.AUDIT = {
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Exercices 13 et 14 : 20,94² / 8,0 = 54,8 ; 10,47² / 4,0 = 27,4 ; 4,02 × 10⁷ / (24 × 3600) = 465, avec les unités."
   },
   {
    "id": "CI-08",
@@ -138,7 +145,8 @@ window.AUDIT = {
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Ballon, tangente et référentiels redessinés pour le téléphone, textes de 12 px."
   },
   {
    "id": "CI-09",
@@ -154,7 +162,8 @@ window.AUDIT = {
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« étoile fixe 1 » est écrit au bout de l’axe du référentiel héliocentrique."
   },
   {
    "id": "CI-10",
@@ -170,7 +179,8 @@ window.AUDIT = {
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Série 3 : la variable ne porte plus jamais le nom de la fonction."
   },
   {
    "id": "CI-11",
@@ -186,7 +196,8 @@ window.AUDIT = {
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Module 3 en deux cours : « Notation et sens de d/dt » et « Dériver en physique ». Une seule série, après le deuxième."
   },
   {
    "id": "CI-12",
@@ -202,7 +213,8 @@ window.AUDIT = {
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Espaces insécables corrigées dans toute l’application."
   }
  ]
 };

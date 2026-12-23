@@ -35,8 +35,8 @@ document.getElementById('fiche').innerHTML = `
     <h3 class="cours-titre">Coordonnées d'un vecteur</h3>
     <div class="cle"><p>De l'origine à la pointe du vecteur :</p>
       <ul class="er-liste">
-        <li><b>1<sup>re</sup> coordonnée</b> = déplacement <b>horizontal</b> (selon ${N('i')}) : positive vers la droite, négative vers la gauche ;</li>
-        <li><b>2<sup>de</sup> coordonnée</b> = déplacement <b>vertical</b> (selon ${N('j')}) : positive vers le haut, négative vers le bas.</li>
+        <li><b>1<sup>re</sup> coordonnée</b> = déplacement <b>horizontal</b> (selon ${N('i')}) : positive vers la droite, négative vers la gauche ;</li>
+        <li><b>2<sup>de</sup> coordonnée</b> = déplacement <b>vertical</b> (selon ${N('j')}) : positive vers le haut, négative vers le bas.</li>
       </ul></div>
     <div data-f="lire"></div>
     <p class="cin-fiche-leg">${N('A')} ${col(2, 1)} ; ${N('B')} ${col(2, -3)} ; ${N('C')} ${col(-3, 0)}</p>
@@ -44,11 +44,11 @@ document.getElementById('fiche').innerHTML = `
 
   <section class="er-card">
     <h3 class="cours-titre">Deux écritures équivalentes</h3>
-    <div class="cle"><p class="ph-formule">${N('A')} ${col('x', 'y')} &nbsp;⇔&nbsp; ${N('A')} = x${N('i')} + y${N('j')}</p>
+    <div class="cle"><p class="ph-formule">${N('A')} ${col('x', 'y')} &nbsp;⇔&nbsp; ${N('A')} = x${N('i')} + y${N('j')}</p>
       <ul class="er-liste">
         <li>le coefficient 1 ne s'écrit pas : 1${N('j')} s'écrit ${N('j')} ;</li>
         <li>un terme nul ne s'écrit pas : 3${N('i')} + 0${N('j')} s'écrit 3${N('i')} ;</li>
-        <li>un coefficient négatif donne un signe ${M} : ${N('B')} = ${ij(2, -3)}.</li>
+        <li>un coefficient négatif donne un signe ${M} : ${N('B')} = ${ij(2, -3)}.</li>
       </ul>
       <p>Les vecteurs unitaires peuvent avoir d'autres noms : ${N('u_x')} et ${N('u_y')}, ${N('u_t')} et ${N('u_n')}…</p></div>
   </section>
@@ -58,32 +58,32 @@ document.getElementById('fiche').innerHTML = `
     <div class="cle"><p><b class="cle-titre">Tracer.</b> Depuis le point de départ : horizontalement de la 1<sup>re</sup> coordonnée, puis verticalement de la 2<sup>de</sup>.</p>
       <p><b class="cle-titre">Somme, différence.</b> Coordonnée par coordonnée :</p>
       <p class="ph-formule">${N('u')} ${col('a', 'b')} et ${N('v')} ${col('c', 'd')} &nbsp;⇒&nbsp; ${N('u')} + ${N('v')} ${col('a + c', 'b + d')} &nbsp; ; &nbsp; ${N('u')} ${M} ${N('v')} ${col('a − c', 'b − d')}</p>
-      <p>Au dessin : flèches <b>bout à bout</b> ; ${N('u')} ${M} ${N('v')} = ${N('u')} + (${M}${N('v')}).</p></div>
+      <p>Au dessin : flèches <b>bout à bout</b> ; ${N('u')} ${M} ${N('v')} = ${N('u')} + (${M}${N('v')}).</p></div>
     <div data-f="somme"></div>
-    <p class="cin-fiche-leg">${N('AD')} = ${N('u')} + ${N('v')} : ${col(3, 1)} + ${col(2, -3)} = ${col(5, -2)}</p>
+    <p class="cin-fiche-leg">${N('AD')} = ${N('u')} + ${N('v')} : ${col(3, 1)} + ${col(2, -3)} = ${col(5, -2)}</p>
   </section>
 
   <section class="er-card" id="module">
     <h3 class="cours-titre">Module d'un vecteur</h3>
     <div class="cle"><p>Longueur de la flèche (théorème de Pythagore). Pour ${N('u')} ${col('a', 'b')} :</p>
-      <p class="ph-formule">‖${N('u')}‖ = ${R('a² + b²')}</p>
-      <p>Le module est la <b>valeur de la grandeur</b> représentée, avec son unité : v = ‖${N('v')}‖, F = ‖${N('F')}‖.</p>
-      <p class="er-petit">Exemple : ${N('v')} = ${ij(3, 4)} (en m·s<sup>${M}1</sup>) ⇒ v = ${R('3² + 4²')} = 5 m·s<sup>${M}1</sup>.</p></div>
+      <p class="ph-formule">‖${N('u')}‖ = ${R('a² + b²')}</p>
+      <p>Le module est la <b>valeur de la grandeur</b> représentée, avec son unité : v = ‖${N('v')}‖, F = ‖${N('F')}‖.</p>
+      <p class="er-petit">Exemple : ${N('v')} = ${ij(3, 4)} (en m·s<sup>${M}1</sup>) ⇒ v = ${R('3² + 4²')} = 5 m·s<sup>${M}1</sup>.</p></div>
   </section>
 
   <section class="er-card">
     <h3 class="cours-titre">Coordonnées par la trigonométrie</h3>
     <div class="cle"><p>Vecteur de module V faisant un angle α avec un axe :</p>
-      <p class="ph-formule">côté adjacent à α = V × cos α &nbsp; ; &nbsp; côté opposé à α = V × sin α</p>
+      <p class="ph-formule">côté adjacent à α = V × cos α &nbsp; ; &nbsp; côté opposé à α = V × sin α</p>
       <ol class="er-liste">
         <li>repérer l'angle α : le côté adjacent est sur l'axe à partir duquel α est mesuré ;</li>
         <li>calculer les deux longueurs ;</li>
         <li>mettre les signes selon le sens du vecteur (vers la gauche : x &lt; 0 ; vers le bas : y &lt; 0).</li>
       </ol>
-      <p><b>Calculatrice en mode degrés.</b> Ne retiens pas « x = V cos α » : le côté adjacent n'est pas toujours horizontal.</p></div>
+      <p><b>Calculatrice en mode degrés.</b> Ne retiens pas « x = V cos α » : le côté adjacent n'est pas toujours horizontal.</p></div>
     <div class="cin-fiche-figs deux">
-      <div>${FIG.trigo({ V: 10, ang: 40, axe: 'x', quad: 2, nom: 'v', unite: `m·s<sup>${M}1</sup>`, Vtxt: '10', cotes: 'formules' })}<p>α mesuré depuis l'axe des x : v<sub>x</sub> = ${M}10 cos 40°, v<sub>y</sub> = 10 sin 40°</p></div>
-      <div>${FIG.trigo({ V: 6, ang: 25, axe: 'y', quad: 4, nom: 'F', unite: 'N', Vtxt: '6,0', cotes: 'formules' })}<p>α mesuré depuis l'axe des y : F<sub>x</sub> = 6,0 sin 25°, F<sub>y</sub> = ${M}6,0 cos 25°</p></div>
+      <div>${FIG.trigo({ V: 10, ang: 40, axe: 'x', quad: 2, nom: 'v', unite: `m·s<sup>${M}1</sup>`, Vtxt: '10', cotes: 'formules' })}<p>α mesuré depuis l'axe des x : v<sub>x</sub> = ${M}10 cos 40°, v<sub>y</sub> = 10 sin 40°</p></div>
+      <div>${FIG.trigo({ V: 6, ang: 25, axe: 'y', quad: 4, nom: 'F', unite: 'N', Vtxt: '6,0', cotes: 'formules' })}<p>α mesuré depuis l'axe des y : F<sub>x</sub> = 6,0 sin 25°, F<sub>y</sub> = ${M}6,0 cos 25°</p></div>
     </div>
   </section>
 
