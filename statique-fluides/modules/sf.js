@@ -173,10 +173,19 @@
   // valeur affichée par « Afficher la réponse »
   function affichage(p) {
     if (p.affiche) return p.affiche;
+    if (p.entier || p.dec != null) return fmt(p.valeur, p.entier ? 0 : p.dec);
     if (p.cs) return cs(p.valeur, p.cs);
-    if (p.dec != null) return fmt(p.valeur, p.dec);
-    if (p.tol != null && p.tol >= 1e-4) return fmt(p.valeur, Math.max(0, Math.ceil(-Math.log10(2 * p.tol) - 1e-9)));
-    return fmt(p.valeur);
+    const v = p.valeur, n = (/(\d|deux|trois) chiffres significatifs(?! au plus)/.exec(p.q || '') || [])[1];
+    if (n && v) {                                              // « 2 chiffres significatifs » : 3,0 et pas 3
+      const k = { deux: 2, trois: 3 }[n] || +n, r = +v.toPrecision(k), d = k - 1 - Math.floor(Math.log10(Math.abs(r)) + 1e-9);
+      return d > 0 ? fmt(r, d) : fmt(r);
+    }
+    if (p.tol != null && p.tol >= 1e-4) {                      // zéros inutiles retirés (14 et pas 14,00), sauf arrondi demandé
+      const d = Math.max(0, Math.ceil(-Math.log10(2 * p.tol) - 1e-9));
+      return !/dixième|centième|décimale/.test(p.q || '') && Math.abs(+v.toFixed(d) - v) < 1e-9 ? fmt(v) : fmt(v, d);
+    }
+    // sinon : la valeur exacte si elle est courte, 3 chiffres significatifs si elle ne l'est pas
+    return Number.isInteger(v) || p.tol != null || p.rel < .005 || Math.abs(v - +v.toPrecision(4)) < 1e-9 * Math.abs(v) ? fmt(v) : fmt(+v.toPrecision(3));
   }
 
   // Valeur numérique : p.label, p.valeur, p.tol (écart absolu) ou p.rel (écart relatif), p.unite, p.diag(v), p.indice
@@ -666,7 +675,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : relis le cours, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${opts.revoir ? `<a class="btn-secondary" style="text-decoration:none" href="${opts.revoir.href}">${opts.revoir.label}</a>` : ''}
@@ -799,8 +808,8 @@
       if (o.etape === 1) s += `<rect class="sf-actif" x="${x0 + 3}" y="${yS + 3}" width="${x1 - x0 - 6}" height="${yI - yS - 6}"/>`;
       if (o.etape === 2) s += `<rect class="sf-actif" x="${x0 + 3}" y="${yI + 3}" width="${x1 - x0 - 6}" height="${yF - yI - 6}"/>`;
       s += `<path class="sf-paroi" d="M${x0},28 V${yF + 2} H${x1} V28"/>`;
-      s += txt(260, 124, o.liq1 || 'huile : ρ<tspan dy="4" font-size="10">1</tspan><tspan dy="-4"> = 800 kg·m</tspan><tspan dy="-6" font-size="10">−3</tspan>', 'sf-t-liq', 'middle');
-      s += txt(260, 262, o.liq2 || 'eau : ρ<tspan dy="4" font-size="10">2</tspan><tspan dy="-4"> = 1 000 kg·m</tspan><tspan dy="-6" font-size="10">−3</tspan>', 'sf-t-liq', 'middle');
+      s += txt(260, 124, o.liq1 || 'huile : ρ<tspan dy="4" font-size="10">1</tspan><tspan dy="-4"> = 800 kg·m</tspan><tspan dy="-6" font-size="10">−3</tspan>', 'sf-t-liq', 'middle');
+      s += txt(260, 262, o.liq2 || 'eau : ρ<tspan dy="4" font-size="10">2</tspan><tspan dy="-4"> = 1 000 kg·m</tspan><tspan dy="-6" font-size="10">−3</tspan>', 'sf-t-liq', 'middle');
       s += croix(260, yS, 'S', 10, -8) + croix(260, yI, 'I', 10, -8) + croix(260, yF - 2, 'F', 10, -8);
       if (o.etape !== 2) s += rv(o, 272, yS, 388, 46);
       s += rv(o, 272, yI, 388, o.etape === 2 ? 150 : 165);
@@ -888,7 +897,7 @@
       let s = `<path class="sf-eau" d="M60,${yS} H220 V100 H420 V${yS} H500 V230 H60 Z"/>${ligne(60, yS, 220, yS, 'sf-surface')}${ligne(420, yS, 500, yS, 'sf-surface')}`;
       s += `<path class="sf-paroi" d="M60,24 V232 H500 V24 M420,24 V98 H222 V24"/>`;
       s += croix(140, yAB, 'A', 10, -8) + croix(460, yAB, 'B', 10, -8) + croix(300, yC, 'C', 10, -8) + ligne(150, yAB, 450, yAB, 'sf-niveau');
-      s += txt(300, yAB - 6, 'même altitude : P<tspan dy="4" font-size="10">A</tspan><tspan dy="-4"> = P</tspan><tspan dy="4" font-size="10">B</tspan>', 'sf-t-a', 'middle');
+      s += txt(300, yAB - 6, 'même altitude : P<tspan dy="4" font-size="10">A</tspan><tspan dy="-4"> = P</tspan><tspan dy="4" font-size="10">B</tspan>', 'sf-t-a', 'middle');
       s += txt(300, yC + 30, 'plus bas : P<tspan dy="4" font-size="10">C</tspan><tspan dy="-4"> &gt; P</tspan><tspan dy="4" font-size="10">A</tspan>', 'sf-t-a', 'middle');
       return { W, H: H + 8, svg: s, carts: {}, aria: 'Récipient de forme quelconque rempli d\'eau : A et B à la même altitude ont la même pression ; C, plus bas, a une pression plus grande' };
     },
@@ -909,12 +918,12 @@
     const pos = `left:${(x / d.W * 100).toFixed(2)}%;top:${(y / d.H * 100).toFixed(2)}%`;
     const val = (v, id) => v == null ? slot(id) : v === '?' ? '<span class="sc-val inconnue">?</span>' : `<span class="sc-val">${v}</span>`;
     if (c.h) {
-      return `<div class="sf-cart sf-cart-h" style="${pos}"><div class="sf-cart-l"><span class="sc-nom">${c.nom || 'h'} =</span>${val(c.v, c.cle || 'h')}</div></div>`;
+      return `<div class="sf-cart sf-cart-h" style="${pos}"><div class="sf-cart-l"><span class="sc-nom">${c.nom || 'h'} =</span>${val(c.v, c.cle || 'h')}</div></div>`;
     }
     return `<div class="sf-cart" style="${pos}">
         <div class="sf-cart-l"><span class="sf-lettre">${c.pt}</span>${c.desc ? `<span class="sf-cart-desc">${c.desc}</span>` : ''}</div>
         <div class="sf-cart-l">${val(c.role == null ? null : ROLES[c.role] || c.role, c.pt + '-role')}</div>
-        <div class="sf-cart-l"><span class="sc-nom">${P(c.pt)} =</span>${val(c.p, c.pt + '-p')}</div>
+        <div class="sf-cart-l"><span class="sc-nom">${P(c.pt)} =</span>${val(c.p, c.pt + '-p')}</div>
       </div>`;
   }
   function schemaHTML(type, o, carts) {
@@ -966,7 +975,7 @@
   /* Choix de la formule : o = { haut: 'C', bas: 'M', cherche: 'bas' | 'haut' | 'h', rho (HTML, ρ par défaut), q, solution } */
   function choixFormule(o) {
     const Ph = P(o.haut), Pb = P(o.bas), r = o.rho || 'ρ';
-    const F = { bas: `${Pb} = ${Ph} + ${r} × g × h`, haut: `${Ph} = ${Pb} − ${r} × g × h`, h: `h = ${fr(`${Pb} − ${Ph}`, `${r} × g`)}` };
+    const F = { bas: `${Pb} = ${Ph} + ${r} × g × h`, haut: `${Ph} = ${Pb} − ${r} × g × h`, h: `h = ${fr(`${Pb} − ${Ph}`, `${r} × g`)}` };
     const nom = { bas: Pb, haut: Ph, h: 'h' };
     const indices = {};
     Object.keys(F).forEach(k => {
@@ -990,25 +999,25 @@
         if (pr(v, o.Ph - rgh)) return 'Le point bas est le plus profond : sa pression est la plus grande. On <b>ajoute</b> ρ × g × h.';
         if (pr(v, o.Ph + o.rho * o.h)) return 'Tu as oublié g dans ρ × g × h.';
         if (o.hcm && pr(v, o.Ph + rgh * 100)) return 'h doit être en <b>mètres</b> : convertis les cm en m.';
-        if (o.bar && pr(v, o.Ph / 1e5 + rgh)) return 'Convertis d\'abord la pression en pascals : 1 bar = 10<sup>5</sup> Pa.';
+        if (o.bar && pr(v, o.Ph / 1e5 + rgh)) return 'Convertis d\'abord la pression en pascals : 1 bar = 10<sup>5</sup> Pa.';
         if (pr(v, o.Ph)) return 'C\'est la pression du point haut : ajoute ρ × g × h.';
-        return `P<sub>bas</sub> = P<sub>haut</sub> + ρ × g × h, avec les pressions en Pa et h en m.`;
+        return `P<sub>bas</sub> = P<sub>haut</sub> + ρ × g × h, avec les pressions en Pa et h en m.`;
       }
       if (o.cherche === 'haut') {
         if (pr(v, o.Pb + rgh)) return 'Le point haut est le moins profond : sa pression est plus petite. On <b>retire</b> ρ × g × h.';
-        if (pr(v, rgh)) return 'Tu as calculé ρ × g × h seulement : P<sub>haut</sub> = P<sub>bas</sub> − ρ × g × h.';
+        if (pr(v, rgh)) return 'Tu as calculé ρ × g × h seulement : P<sub>haut</sub> = P<sub>bas</sub> − ρ × g × h.';
         if (pr(v, o.Pb - o.rho * o.h)) return 'Tu as oublié g dans ρ × g × h.';
-        if (o.bar && (pr(v, o.Pb / 1e5 - rgh) || v < 0)) return 'Convertis d\'abord la pression en pascals : 1 bar = 10<sup>5</sup> Pa.';
+        if (o.bar && (pr(v, o.Pb / 1e5 - rgh) || v < 0)) return 'Convertis d\'abord la pression en pascals : 1 bar = 10<sup>5</sup> Pa.';
         if (pr(v, o.Pb)) return 'C\'est la pression du point bas : retire ρ × g × h.';
-        return `P<sub>haut</sub> = P<sub>bas</sub> − ρ × g × h, avec les pressions en Pa et h en m.`;
+        return `P<sub>haut</sub> = P<sub>bas</sub> − ρ × g × h, avec les pressions en Pa et h en m.`;
       }
       const dP = o.Pb - o.Ph;
-      if (pr(v, o.Pb / (o.rho * o.g))) return 'Tu as oublié de retirer la pression du point haut : h = (P<sub>bas</sub> − P<sub>haut</sub>) / (ρ × g).';
+      if (pr(v, o.Pb / (o.rho * o.g))) return 'Tu as oublié de retirer la pression du point haut : h = (P<sub>bas</sub> − P<sub>haut</sub>) / (ρ × g).';
       if (pr(v, dP / o.rho)) return 'Tu as oublié g au dénominateur.';
       if (pr(v, dP / (o.rho * o.g) * 100)) return 'h est demandée en mètres (pas en cm).';
       if (pr(v, (o.Pb + o.Ph) / (o.rho * o.g))) return 'On fait la <b>différence</b> des pressions : P<sub>bas</sub> − P<sub>haut</sub>.';
-      if (o.bar && pr(v, (o.Pb / 1e5 - o.Ph / 1e5) / (o.rho * o.g))) return 'Convertis d\'abord les pressions en pascals : 1 bar = 10<sup>5</sup> Pa.';
-      return 'h = (P<sub>bas</sub> − P<sub>haut</sub>) / (ρ × g), avec les pressions en Pa.';
+      if (o.bar && pr(v, (o.Pb / 1e5 - o.Ph / 1e5) / (o.rho * o.g))) return 'Convertis d\'abord les pressions en pascals : 1 bar = 10<sup>5</sup> Pa.';
+      return 'h = (P<sub>bas</sub> − P<sub>haut</sub>) / (ρ × g), avec les pressions en Pa.';
     };
   }
 
@@ -1082,7 +1091,7 @@
       rendre(true);
       bs.forEach(b => { b.disabled = true; });
       const ecart = finVers - finDe;
-      lect.innerHTML = `<b>${o.valeur} ${nomS(o.de)} = ${lireCellules(cells, finVers)} ${nomS(o.vers)}</b> : la virgule s'est déplacée de ${Math.abs(ecart)} colonne${Math.abs(ecart) > 1 ? 's' : ''} ${ecart < 0 ? 'vers la gauche' : 'vers la droite'}, soit × 10<sup>${String(ecart).replace('-', MOINS)}</sup>.`;
+      lect.innerHTML = `<b>${o.valeur} ${nomS(o.de)} = ${lireCellules(cells, finVers)} ${nomS(o.vers)}</b> : la virgule s'est déplacée de ${Math.abs(ecart)} colonne${Math.abs(ecart) > 1 ? 's' : ''} ${ecart < 0 ? 'vers la gauche' : 'vers la droite'}, soit × 10<sup>${String(ecart).replace('-', MOINS)}</sup>.`;
       bVal.fermer();
     }
     bVal.onclick = () => {
@@ -1105,14 +1114,14 @@
      PLAN DE L'APPLICATION ET NAVIGATION (voir assets/sommaire.js)
      ============================================================ */
   const PLAN = [
-    { n: 1, titre: 'Pression et force pressante', desc: 'Origine de la pression, P = F / S, Pa, bar et hPa, surfaces en m²', fiche: 'fiche_1',
+    { n: 1, titre: 'Pression et force pressante', desc: 'Origine de la pression, P = F / S, Pa, bar et hPa, surfaces en m²', fiche: 'fiche_1',
       parties: [{ nom: 'Pression et force pressante', cours: 'module_1_cours', questions: 'module_1_questions' }] },
-    { n: 2, titre: 'Pression absolue et pression relative', desc: 'Par rapport au vide ou à l\'air ambiant : P<sub>rel</sub> = P<sub>abs</sub> − P<sub>atm</sub>', fiche: 'fiche_2',
+    { n: 2, titre: 'Pression absolue et pression relative', desc: 'Par rapport au vide ou à l\'air ambiant : P<sub>rel</sub> = P<sub>abs</sub> − P<sub>atm</sub>', fiche: 'fiche_2',
       parties: [{ nom: 'Pression absolue et pression relative', cours: 'module_2_cours', questions: 'module_2_questions' }] },
-    { n: 3, titre: 'Principe fondamental de l\'hydrostatique', desc: 'P<sub>bas</sub> = P<sub>haut</sub> + ρ g h ; point haut et point bas repérés sur un schéma', fiche: 'fiche_3',
+    { n: 3, titre: 'Principe fondamental de l\'hydrostatique', desc: 'P<sub>bas</sub> = P<sub>haut</sub> + ρ g h ; point haut et point bas repérés sur un schéma', fiche: 'fiche_3',
       parties: [{ nom: 'Le principe', slug: 'principe', cours: 'module_3a_cours' },
         { nom: 'La méthode du schéma', slug: 'methode', cours: 'module_3b_cours', questions: 'module_3_questions' }] },
-    { n: 4, titre: 'Presse, cric hydraulique et baromètre', desc: 'Transmission de la pression, F₂ = P × S₂, baromètre de Torricelli', fiche: 'fiche_4',
+    { n: 4, titre: 'Presse, cric hydraulique et baromètre', desc: 'Transmission de la pression, F₂ = P × S₂, baromètre de Torricelli', fiche: 'fiche_4',
       parties: [{ nom: 'Presse, cric et baromètre', cours: 'module_4_cours', questions: 'module_4_questions' }] },
     { n: 5, titre: 'Exercices', desc: 'Exercices 7, 8, 11, 14, 21, 18, 15, 22 et 20 de la feuille, guidés pas à pas', exercices: 'module_5', exNom: 'Exercices de la feuille', nbEx: 9 },
   ];
