@@ -25,13 +25,13 @@
   <div class="er-card">
     <span class="er-badge">MODULE 3 · SIMULATION</span>
     <h2 class="er-titre">Oscilloscope : utiliser les curseurs</h2>
-    <p class="er-contexte">L'oscilloscope peut mesurer lui-même la durée entre deux <b>curseurs</b> que l'on place sur l'écran : c'est <b>ΔX</b><span id="bulleB"></span>, affiché sous l'écran. Les réglages se font comme sur l'appareil du lycée : touche <b>Cursor</b>, boutons du menu à droite de l'écran, bouton de réglage.</p>
+    <p class="er-contexte">L'oscilloscope peut mesurer lui-même la durée entre deux <b>curseurs</b> que l'on place sur l'écran : c'est <span class="pf-colle"><b>ΔX</b><span id="bulleB"></span>,</span> affiché sous l'écran. Les réglages se font comme sur l'appareil du lycée : touche <b>Cursor</b>, boutons du menu à droite de l'écran, bouton de réglage.</p>
   </div>
   <div id="zone"></div>
 </div>
 <script>
 SOM.menu('module_3b_curseurs');
-document.getElementById('bulleB').innerHTML = BULLE.info('Curseurs de <b>type X</b> (curseurs horizontaux) : deux traits verticaux qu\'on déplace le long de l\'axe des temps ; ΔX est la durée entre eux. Curseurs de <b>type Y</b> (curseurs verticaux) : deux traits horizontaux qu\'on déplace verticalement ; ΔY est la tension entre eux.', 'Curseurs X et Y');
+document.getElementById('bulleB').innerHTML = BULLE.info('Curseurs de <b>type X</b> : deux traits verticaux qu\'on déplace le long de l\'axe des temps ; ΔX est la durée entre eux. Curseurs de <b>type Y</b> : deux traits horizontaux qu\'on déplace verticalement ; ΔY est la tension entre eux.', 'Curseurs X et Y');
 PF.simulation(document.getElementById('zone'), 'curseurs');
 </script>
 </body>

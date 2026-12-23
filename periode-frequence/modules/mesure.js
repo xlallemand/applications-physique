@@ -20,8 +20,8 @@
   const phaseSommet = PF.phaseSommet;
 
   const ETAPES = {
-    1: { titre: 'Étape 1 · une période', texte: 'La période tombe sur des valeurs écrites de l\'axe : touche le début et la fin d\'<b>une</b> période, lis les deux dates sur l\'axe, puis écris T = t<sub>2</sub> − t<sub>1</sub>.' },
-    2: { titre: 'Étape 2 · plusieurs périodes', texte: 'Une seule période ne tombe pas sur des valeurs écrites, mais <b>plusieurs périodes</b> oui : mesure la durée Δt de n périodes, puis T = Δt / n. La mesure est aussi plus précise.' },
+    1: { titre: 'Étape 1 · une période', texte: 'La période tombe sur des valeurs écrites de l\'axe : touche le début et la fin d\'<b>une</b> période, lis les deux dates sur l\'axe, puis écris T = t<sub>2</sub> − t<sub>1</sub>.' },
+    2: { titre: 'Étape 2 · plusieurs périodes', texte: 'Une seule période ne tombe pas sur des valeurs écrites, mais <b>plusieurs périodes</b> oui : mesure la durée Δt de n périodes, puis T = Δt / n. La mesure est aussi plus précise.' },
     3: { titre: 'Étape 3 · la règle et le tableau', texte: 'Aucune période ne tombe sur des valeurs écrites : mesure à la <b>règle</b> l\'échelle et la durée repérée en orange sur le graphique, puis utilise le <b>tableau de proportionnalité</b>.' },
   };
 
@@ -32,7 +32,7 @@
       def: { axeX: axe(20, 1), axeY: AY, signal: { forme: 'triangle', periode: 5, ampl: 1, phase: 0.75 }, nImpose: 1 }, methodes: ['directe'] },
     { etape: 2, titre: 'Son d\'un instrument', texte: 'Tension délivrée par un microphone placé devant un instrument de musique.', methode: 'directe',
       def: { axeX: axe(14, 2), axeY: AY, signal: { forme: 'clarinette', periode: 2.5, ampl: 1.2, phase: phaseSommet('clarinette', 2.5, 2) }, nImpose: 'plusieurs' }, methodes: ['directe'],
-      comparer: 'Une période : entre deux graduations, difficile à lire ; 4 périodes : 4T = 10 ms, donc T = 2,5 ms. L\'erreur de lecture est partagée entre les 4 périodes : la mesure est plus précise.' },
+      comparer: 'Une période : entre deux graduations, difficile à lire ; 4 périodes : 4T = 10 ms, donc T = 2,5 ms. L\'erreur de lecture est partagée entre les 4 périodes : la mesure est plus précise.' },
     { etape: 2, titre: 'Électrocardiogramme', texte: 'Activité électrique du cœur au repos.', methode: 'directe',
       def: { axeX: axe(5, 0.5, 's'), axeY: { min: -0.5, max: 1.5, pas: 0.5, nom: 'u', unite: 'mV' },
         signal: { forme: 'ecg', periode: 0.8, ampl: 1.2, phase: phaseSommet('ecg', 0.8, 0.5) }, nImpose: 'plusieurs' },
@@ -60,9 +60,9 @@
       const premiere = num === 1 || SITUATIONS[num - 2].etape !== sit.etape;
       const etapes = [`Mesure T (${sit.etape === 3 ? 'règle et tableau' : 'lecture directe'}).`];
       if (u !== 's') etapes.push('Convertis T en secondes.');
-      etapes.push('Calcule f = 1 / T.<span class="pf-li-aide pf-li-rappel">f = 1 / T, avec T en secondes (s) et f en hertz (Hz).</span>');
+      etapes.push('Calcule f = 1 / T.<span class="pf-li-aide pf-li-rappel">f = 1 / T, avec T en secondes (s) et f en hertz (Hz).</span>');
       const carte = el('div', 'er-card');
-      carte.innerHTML = `<div class="pf-sit-tete"><h3 class="pf-sit-titre">${sit.titre}</h3><span class="pf-sit-num">Situation ${num} / ${SITUATIONS.length}</span></div>
+      carte.innerHTML = `<div class="pf-sit-tete"><h3 class="pf-sit-titre">${sit.titre}</h3><span class="pf-sit-num">Situation ${num} / ${SITUATIONS.length}</span></div>
         <div class="pf-etape-cle${premiere ? '' : ' pf-etape-rappel'}"><p><b>${ETAPES[sit.etape].titre}.</b> ${ETAPES[sit.etape].texte}</p></div>
         <div class="pf-manip pf-manip-mesure">
           <div class="pf-manip-fig"><p class="pf-fig-t">${sit.texte}</p><div data-a="lg"></div></div>
@@ -100,7 +100,7 @@
         lg.detruire();
         const A = LG.analyser(def, LG.repere(def)), n = A.nMax;
         $('lg').innerHTML = `${LG.figure(def, [], false)}
-          <div class="callout er-retour pf-corr"><p><b>Réponse.</b> ${n > 1 ? `On mesure ${n} périodes : ${n}T = ${PF.court(n * T)} ${u}, donc ` : ''}T = ${PF.court(T)} ${u}.</p></div>`;
+          <div class="callout er-retour pf-corr"><p><b>Réponse.</b> ${n > 1 ? `On mesure ${n} périodes : ${n}T = ${PF.court(n * T)} ${u}, donc ` : ''}T = ${PF.court(T)} ${u}.</p></div>`;
         deroule(1);
         frequence(T, { methode: 'affichee' });
       };
@@ -121,7 +121,7 @@
         const f = 1 / (T * (u === 's' ? 1 : 1e-3));
         let h = '';
         if (sit.comparer) h += `<p>${sit.comparer}</p>`;
-        if (sit.battements) h += `<p>f = ${fmt(f)} Hz : le cœur bat ${fmt(f)} fois par seconde, soit ${fmt(f)} × 60 = <b>${fmt(f * 60)} battements par minute</b>.</p>`;
+        if (sit.battements) h += `<p>f = ${fmt(f)} Hz : le cœur bat ${fmt(f)} fois par seconde, soit ${fmt(f)} × 60 = <b>${fmt(f * 60)} battements par minute</b>.</p>`;
         if (sit.etape === 3 && info.methode === 'regle') h += `<p>La règle et le tableau donnent une valeur qu'on ne pouvait pas lire directement sur l'axe.</p>`;
         if (h) $('bilan').innerHTML = `<div class="callout-accent er-retour pf-bilan">${h}</div>`;
         if (num < SITUATIONS.length) {
