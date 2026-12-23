@@ -94,7 +94,7 @@ function etape2(c_) {
       options: [{ id: 'pp', label: 'l\'énergie potentielle de pesanteur volumique' }, { id: 'c', label: 'l\'énergie cinétique volumique' }, { id: 'p', label: 'la pression du fluide' }], bonne: 'pp',
       indices: { c: 'L\'énergie cinétique fait intervenir la vitesse : ½ ρ v².', p: 'La pression est le terme P ; ρ g z fait intervenir l\'altitude z.' },
       solution: '<p>ρ g z = m g z / V : énergie potentielle de pesanteur volumique.</p>' }] },
-    { titre: 'Et l\'air ?', enonce: `<p>De l'air s'écoule à ${v} ${MS} (vitesse du son : 340 ${MS}).</p>`, parties: [{ type: 'choix', q: 'Peut-on lui appliquer la relation de Bernoulli ?',
+    { titre: 'Et l\'air ?', enonce: `<p>De l'air s'écoule à ${v} ${MS} (vitesse du son : 340 ${MS}).</p>`, parties: [{ type: 'choix', q: 'Peut-on lui appliquer la relation de Bernoulli ?', melanger: false,
       options: [{ id: 'o', label: 'Oui' }, { id: 'n', label: 'Non' }], bonne: v < 340 ? 'o' : 'n',
       indices: { o: `${v} ${MS} n'est pas petit devant 340 ${MS} : l'air ne se comporte plus comme un fluide incompressible.`, n: `${v} ${MS} est petit devant 340 ${MS} : l'air peut être traité comme incompressible.` },
       solution: `<p>${v < 340 ? `Oui : ${v} ${MS} ≪ 340 ${MS}.` : `Non : ${v} ${MS} est plus grand que la vitesse du son.`}</p>` }] },
