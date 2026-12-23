@@ -449,10 +449,10 @@ window.SUIVI = {
    "dossier": "mouvements-rotation",
    "titre": "Chapitre 8 : Mouvements de rotation",
    "groupe": "Terminale STI2D",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "MR",
-   "note": "Premier tour : 7 validées, 0 à modifier, 1 refusées",
-   "depart": "929a1ba"
+   "depart": "929a1ba",
+   "note": "7 modifications"
   },
   {
    "dossier": "statique-fluides",
