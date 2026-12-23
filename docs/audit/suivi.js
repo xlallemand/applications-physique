@@ -581,7 +581,9 @@ window.SUIVI = {
    "dossier": "fractions-college",
    "titre": "Fractions",
    "groupe": "Autres applications",
-   "etape": "a-auditer"
+   "etape": "choix",
+   "prefixe": "FR",
+   "note": "4 propositions"
   },
   {
    "dossier": "lecture-graphique",
