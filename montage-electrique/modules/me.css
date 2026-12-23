@@ -5,6 +5,16 @@
 .me-sit-tete { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; margin-bottom: 12px; }
 .me-sit-titre { margin: 0; font-size: 1.15rem; font-weight: 800; letter-spacing: -.02em; display: flex; align-items: center; flex-wrap: wrap; }
 .me-sit-num { font-size: .85rem; font-weight: 700; color: var(--ink-2); white-space: nowrap; }
+/* modules 2 et 3 : une pastille par situation, ✓ si elle est réussie */
+.me-pas { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.me-pastille {
+  width: 40px; height: 40px; border-radius: 999px; border: 1.5px solid transparent; background: var(--paper-2); color: var(--ink-2);
+  font: inherit; font-weight: 800; font-size: .9rem; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.me-pastille.ok { background: var(--success-bg); color: var(--success-text); }
+.me-pastille[aria-current] { border-color: var(--accent); }
+.me-pastille:disabled { cursor: default; opacity: .55; }
+.me-pastille:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .me-bilan:empty { display: none; }
 .me-bilan { margin-top: 14px; }
 /* module 2 : schéma et consigne côte à côte, consigne sous le schéma sur téléphone */

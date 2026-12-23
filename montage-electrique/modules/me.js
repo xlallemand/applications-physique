@@ -349,6 +349,31 @@
     ouvrir();
   }
 
+  /* ---------- Situations réussies des modules 2 et 3 (clé « montage-electrique-PAGE », une liste de titres) ----------
+     faits : numéros réussis ; premiere() : première situation à faire (la première si tout est fait) ;
+     noter(k) : enregistre et coche la page quand tout est réussi ; pastilles() : accès aux situations réussies */
+  function suiviPage(page, liste) {
+    const cle = 'montage-electrique-' + page;
+    let l = [];
+    try { const o = JSON.parse(localStorage.getItem(cle) || '{}'); if (Array.isArray(o.faits)) l = o.faits; } catch (e) { /* stockage indisponible */ }
+    const faits = new Set(liste.map((x, i) => i).filter(i => l.includes(liste[i].titre)));
+    const premiere = () => Math.max(0, liste.findIndex((x, i) => !faits.has(i)));
+    return {
+      faits, premiere,
+      noter(k) {
+        faits.add(k);
+        try { localStorage.setItem(cle, JSON.stringify({ faits: liste.map(x => x.titre).filter((t, i) => faits.has(i)) })); } catch (e) { /* stockage indisponible */ }
+        if (faits.size === liste.length) SOM.marquer({ fait: true });
+      },
+      pastilles(zone, k, aller) {
+        const nav = zone.querySelector('.me-pas'), p = premiere();
+        nav.innerHTML = liste.map((x, i) => `<button type="button" class="me-pastille${faits.has(i) ? ' ok' : ''}"${i === k ? ' aria-current="step"' : ''}${faits.has(i) || i === k || i === p ? '' : ' disabled'}
+          title="${x.titre}" aria-label="${i + 1} : ${x.titre}${faits.has(i) ? ' (réussi)' : ''}">${faits.has(i) ? '✓' : i + 1}</button>`).join('');
+        nav.querySelectorAll('button').forEach((b, i) => { b.onclick = () => { if (i !== k) aller(i); }; });
+      },
+    };
+  }
+
   /* ============================================================
      MODULE 2 : REPÉRER LA BOUCLE PRINCIPALE ET LES DÉRIVATIONS (sur un schéma)
      ============================================================ */
@@ -379,12 +404,13 @@
   }
 
   function lire(zone) {
-    let k = 0;
-    const faits = new Set();
+    const suivi = suiviPage('lire', LECTURES), faits = suivi.faits;
+    let k = suivi.premiere();
     function afficher() {
       const L = LECTURES[k], c = L.circuit();
       const st = { etape: 'boucle', choisis: [], boucle: [], touches: [], derivs: [], diag: null, ok: null, cerne: null };
       zone.innerHTML = `<div class="me-sit-tete"><h3 class="me-sit-titre">${L.titre}</h3><span class="me-sit-num">Schéma ${k + 1} / ${LECTURES.length}</span></div>
+        <nav class="me-pas" aria-label="Schémas"></nav>
         <div class="me-lire"><div class="me-lire-schema"></div><div class="mt-consigne me-lire-cons" aria-live="polite"></div></div>
         <ol class="mt-deroule"></ol><div class="me-bilan"></div>
         <div class="er-actions"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer</button>
@@ -421,13 +447,12 @@
         if (st.etape === 'fin') fin();
       }
       function fin() {
-        faits.add(k);
+        suivi.noter(k); pastilles();
         const nd = new Set(horsBoucle().map(id => branche(c, id, st.boucle).sort().join())).size;
         zone.querySelector('.me-bilan').innerHTML = `<div class="callout-success er-retour"><p><b class="er-ok">Bravo !</b> ${c.noeuds.length
           ? `La boucle principale part du générateur et y revient ; le schéma a ${c.noeuds.length} nœuds et ${nd} dérivation${nd > 1 ? 's' : ''}. Au montage, on fera d'abord la boucle, puis les dérivations une par une.`
           : 'Pas de nœud : tout le circuit est la boucle principale, c\'est un circuit en série.'}</p></div>`;
         zone.querySelector('[data-a="suite"]').disabled = false;
-        if (faits.size === LECTURES.length) SOM.marquer({ fait: true });
       }
       function maj() {
         vs.maj({ libre: libre(), choisis: st.etape === 'boucle' ? st.choisis : [], boucle: st.boucle, touches: st.touches, derivs: st.derivs, cerne: st.cerne });
@@ -459,6 +484,9 @@
           .map((t, j) => `<li class="${j < i ? 'fait' : j === i ? 'ici' : 'avenir'}">${t}</li>`).join('');
       }
       zone.querySelector('[data-a="re"]').onclick = afficher;
+      const pastilles = () => suivi.pastilles(zone, k, i => { k = i; afficher(); });
+      pastilles();
+      zone.querySelector('[data-a="suite"]').disabled = !faits.has(k);
       zone.querySelector('[data-a="suite"]').onclick = () => {
         if (k < LECTURES.length - 1) { k++; afficher(); window.scrollTo(0, 0); } else location.href = 'module_3_manip.html';
       };
@@ -486,11 +514,12 @@
   ];
 
   function multimetre(zone) {
-    let k = 0;
-    const faits = new Set();
+    const suivi = suiviPage('multimetre', MESURES), faits = suivi.faits;
+    let k = suivi.premiere();
     function afficher() {
       const s = MESURES[k];
       zone.innerHTML = `${tete(s.titre, `Situation ${k + 1} / ${MESURES.length}`, s.rappel + '<br><br>' + RAPPEL_CAL)}
+        <nav class="me-pas" aria-label="Situations"></nav>
         <div class="me-poste"></div><div class="me-bilan" aria-live="polite"></div>
         <div class="er-actions"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer</button>
           <button type="button" class="btn-primary" data-a="suite" disabled>${k < MESURES.length - 1 ? 'Situation suivante →' : 'Brancher un oscilloscope →'}</button></div>`;
@@ -501,11 +530,13 @@
           const l = Object.keys(b.mesures).map(id => `${ind(c.dipoles.find(d => d.id === id).mesure)} = ${b.mesures[id]}`).join(' ; ');
           zone.querySelector('.me-bilan').innerHTML = bravo(`${l}. ${s.bilan}`);
           zone.querySelector('[data-a="suite"]').disabled = false;
-          faits.add(k);
-          if (faits.size === MESURES.length) SOM.marquer({ fait: true });
+          suivi.noter(k); pastilles();
           defiler(zone.querySelector('.me-bilan'));
         },
       });
+      const pastilles = () => suivi.pastilles(zone, k, i => { k = i; afficher(); });
+      pastilles();
+      zone.querySelector('[data-a="suite"]').disabled = !faits.has(k);
       zone.querySelector('[data-a="re"]').onclick = afficher;
       zone.querySelector('[data-a="suite"]').onclick = () => {
         if (k < MESURES.length - 1) { k++; afficher(); window.scrollTo(0, 0); } else location.href = 'module_3b_oscilloscope.html';
@@ -531,11 +562,12 @@
   ];
 
   function oscilloscope(zone) {
-    let k = 0;
-    const faits = new Set();
+    const suivi = suiviPage('oscilloscope', OSCILLOS), faits = suivi.faits;
+    let k = suivi.premiere();
     function afficher() {
       const s = OSCILLOS[k];
       zone.innerHTML = `${tete(s.titre, `Situation ${k + 1} / ${OSCILLOS.length}`, RAPPEL_OSC)}
+        <nav class="me-pas" aria-label="Situations"></nav>
         <div class="me-poste"></div><div class="me-bilan" aria-live="polite"></div>
         <div class="er-actions"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer</button>
           <button type="button" class="btn-primary" data-a="suite" disabled>${k < OSCILLOS.length - 1 ? 'Situation suivante →' : 'Accueil de l\'application'}</button></div>`;
@@ -544,11 +576,13 @@
         onFin() {
           zone.querySelector('.me-bilan').innerHTML = bravo(s.bilan);
           zone.querySelector('[data-a="suite"]').disabled = false;
-          faits.add(k);
-          if (faits.size === OSCILLOS.length) SOM.marquer({ fait: true });
+          suivi.noter(k); pastilles();
           defiler(zone.querySelector('.me-bilan'));
         },
       });
+      const pastilles = () => suivi.pastilles(zone, k, i => { k = i; afficher(); });
+      pastilles();
+      zone.querySelector('[data-a="suite"]').disabled = !faits.has(k);
       zone.querySelector('[data-a="re"]').onclick = afficher;
       zone.querySelector('[data-a="suite"]').onclick = () => {
         if (k < OSCILLOS.length - 1) { k++; afficher(); window.scrollTo(0, 0); } else location.href = '../index.html';
