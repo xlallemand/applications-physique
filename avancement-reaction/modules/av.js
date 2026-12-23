@@ -822,18 +822,18 @@
     }
     /* ----- Proportions stœchiométriques : quantité du deuxième réactif ----- */
     function enonceProportions(q) {
-      return `On dispose de ${fmt(q.n0[q.g], q.mode)} mol de ${fH(q.r[q.g])}. Quelle quantité de ${fH(q.r[1 - q.g])} faut-il pour que les deux réactifs soient <b>épuisés en même temps</b> ?`;
+      return `On dispose de ${fmt(q.n0[q.g], q.mode)} mol de ${fH(q.r[q.g])}. Quelle quantité de ${fH(q.r[1 - q.g])} faut-il pour que les deux réactifs soient <b>épuisés en même temps</b> ?`;
     }
     function questionProportions(zone, q) {
       const g = q.g, o = 1 - g, F = v => fmt(v, q.mode), v0 = q.n0[g], v = q.n0[o], cg = q.c[g], co = q.c[o];
       const w = champ(q.mode, { label: 'quantité de ' + q.r[o], onChange: () => { ret.innerHTML = ''; } });
-      zone.innerHTML = `<div class="av-saisies"><div class="av-saisie"><span class="av-lab">n(${fH(q.r[o])}) =</span><span data-x="w"></span><span>mol</span></div></div><div data-x="retour"></div>
+      zone.innerHTML = `<div class="av-saisies"><div class="av-saisie"><span class="av-lab">n(${fH(q.r[o])}) =</span><span data-x="w"></span><span>mol</span></div></div><div data-x="retour"></div>
         <div class="er-actions" data-x="actions"><button type="button" class="btn-primary" data-x="valider">Valider</button><button type="button" class="btn-secondary" data-x="voir">Afficher la réponse</button></div>`;
       zone.querySelector('[data-x="w"]').replaceWith(w.el);
       const ret = zone.querySelector('[data-x="retour"]');
       let erreurs = 0;
-      const solution = `<p class="crs-calc">${fH(q.r[g])} : ${F(v0)}${cg > 1 ? ` ÷ ${cg} = ${F(v0 / cg)}` : ''} mol<br>${fH(q.r[o])} : ${co > 1 ? `${co} × ${F(v0 / cg)} = ` : ''}<b>${F(v)} mol</b></p><p>Les deux réactifs sont dans les proportions stœchiométriques.</p>`;
-      const diag = x => (egal(x, v0) ? `Les nombres stœchiométriques sont différents (${cg} et ${co}) : il ne faut pas la même quantité des deux réactifs.`
+      const solution = `<p class="crs-calc">${fH(q.r[g])} : ${F(v0)}${cg > 1 ? ` ÷ ${cg} = ${F(v0 / cg)}` : ''} mol<br>${fH(q.r[o])} : ${co > 1 ? `${co} × ${F(v0 / cg)} = ` : ''}<b>${F(v)} mol</b></p><p>Les deux réactifs sont dans les proportions stœchiométriques.</p>`;
+      const diag = x => (egal(x, v0) ? `Les nombres stœchiométriques sont différents (${cg} et ${co}) : il ne faut pas la même quantité des deux réactifs.`
         : egal(x, v0 * cg / co) ? 'Tu as inversé les nombres stœchiométriques.'
           : `Divise ${F(v0)} par le nombre stœchiométrique de ${fH(q.r[g])} (${cg}), puis multiplie par celui de ${fH(q.r[o])} (${co}).`);
       function finir(vue) {
@@ -841,7 +841,7 @@
         w.marquer(true); w.activer(false);
         zone.querySelector('[data-x="actions"]').remove();
         const p = compter(erreurs, vue);
-        ret.innerHTML = `<div class="${vue ? 'callout' : 'callout-success'} er-retour"><p><b class="${vue ? '' : 'er-ok'}">${vue ? 'Réponse affichée : 0 point.' : erreurs ? 'C\'est juste ! +1 point' : 'Bravo, juste du premier coup ! +2 points'}</b></p>${solution}</div>`;
+        ret.innerHTML = `<div class="${vue ? 'callout' : 'callout-success'} er-retour"><p><b class="${vue ? '' : 'er-ok'}">${vue ? 'Réponse affichée : 0 point.' : erreurs ? 'C\'est juste ! +1 point' : 'Bravo, juste du premier coup ! +2 points'}</b></p>${solution}</div>`;
         suite();
         return p;
       }
@@ -1077,16 +1077,16 @@
       parties: [{ nom: 'Le tableau d\'avancement', cours: 'module_2' }] },
     { n: 3, titre: 'Des molécules aux moles', desc: 'Seconde · le même tableau en mol, nombres entiers puis décimaux', fiche: 'fiche_3',
       parties: [{ nom: 'Des molécules aux moles', cours: 'module_3' }] },
-    { n: 4, titre: 'Entraînement : tableaux en mol', desc: 'Seconde · 10 tableaux d\'avancement notés sur 20',
-      parties: [{ nom: 'Entraînement : tableaux en mol', entrainement: 'module_4' }] },
+    { n: 4, titre: 'Entraînement : tableaux en mol', desc: 'Seconde · 10 questions notées sur 20 : tableaux d\'avancement, proportions stœchiométriques',
+      parties: [{ nom: 'Entraînement : tableaux en mol', entrainement: 'module_4' }] },
     { n: 5, titre: 'Avec des puissances de 10', desc: 'Première · quantités comme 6,0 × 10<sup>−3</sup> mol, réactions entre ions', fiche: 'fiche_5',
       parties: [{ nom: 'Avec des puissances de 10', cours: 'module_5' }] },
-    { n: 6, titre: 'Entraînement : puissances de 10', desc: 'Première · 10 tableaux avec des puissances de 10, notés sur 20',
-      parties: [{ nom: 'Entraînement : puissances de 10', entrainement: 'module_6' }] },
+    { n: 6, titre: 'Entraînement : puissances de 10', desc: 'Première · 10 questions notées sur 20 : tableaux avec des puissances de 10',
+      parties: [{ nom: 'Entraînement : puissances de 10', entrainement: 'module_6' }] },
     { n: 7, titre: 'Aller plus loin : sans tableau', desc: 'Première · n<sub>initial</sub> ÷ nombre stœchiométrique, puis l\'état final', fiche: 'fiche_7',
       parties: [{ nom: 'Sans tableau', cours: 'module_7', entrainement: 'module_7_entrainement' }] },
-    { n: 8, titre: 'Exercices : masses et solutions', desc: 'Première · quantités initiales à calculer (n = m / M, n = C × V), puis masse ou concentration finale',
-      exercices: 'module_8', exNom: 'Exercices : masses et solutions', nbEx: 5 },
+    { n: 8, titre: 'Exercices : masses et solutions', desc: 'Première · quantités initiales à calculer (n = m / M, n = C × V), puis masse ou concentration finale',
+      exercices: 'module_8', exNom: 'Exercices : masses et solutions', nbEx: 5 },
   ];
   window.SOM.init({ nom: 'Avancement d\'une réaction', id: 'avancement-reaction', cleEx: 'avancement-reaction-exercices', plan: PLAN });
   const menu = cle => window.SOM.menu(cle);
