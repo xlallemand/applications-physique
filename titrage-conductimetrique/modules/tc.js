@@ -425,7 +425,9 @@
       M = TITRAGE.montage(R('montage'), { style: 'realiste', appareil: 'conductimetre',
         textes: { burette: T.burette.texte, becher: T.becher.texte } });
       // unité de l'afficheur du conductimètre : la même que celle du graphique
-      M.el.querySelectorAll('text').forEach(tx => { if (tx.textContent === 'σ (mS/m)') tx.textContent = 'σ (' + T.unite.replace('·m⁻¹', '/m') + ')'; });
+      M.el.querySelectorAll('text').forEach(tx => { if (tx.textContent === 'σ (mS/m)') { tx.textContent = 'σ (' + T.unite.replace('·m⁻¹', '/m') + ')'; tx.classList.add('tc-sig-long'); } });
+      // téléphone : « σ » en gros devant la valeur (tc.css montre l'un ou l'autre)
+      M.el.querySelector('[data-r="aff"]').insertAdjacentHTML('beforebegin', '<text class="tc-sig-court" x="209" y="327">σ</text>');
       // cercle de la loupe sur la solution du bécher
       const svg = M.el.querySelector('svg');
       const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
