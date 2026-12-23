@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "travail-force",
  "titre": "Audit : travail d'une force",
  "date": "22/12/2026, branche TSpe",
- "resume": "<p>Une des applications les plus abouties : l'expression du travail se découvre par la mesure, puis chemins, poids, défis et exercices. Aucune erreur de physique relevée ; peu de choses à changer.</p><p><b>3 propositions</b> (TF-01 à TF-03). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>3 modifications réalisées</b>. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : page ouverte sans erreur à 390 et 1280 px, l'exercice ajouté fait aux deux largeurs (deux mauvaises réponses, puis la bonne), typographie. Non testé : téléphone réel, Safari sur iPhone.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture de toutes les questions, solutions et messages d'erreur du code (5 sections, 11 défis, exercices).",
   "Calculs numériques vérifiés : poids du skieur, randonneuse, luge, remorqueur.",
@@ -21,11 +21,12 @@ window.AUDIT = {
    "prop": "Mélanger les choix à l'affichage, sauf pour les listes ordonnées (signes, intervalles d'angles).",
    "ou": "tf.js (TF.question)",
    "page": "index.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "7284eeb",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Les choix sont tirés dans un ordre au hasard à chaque ouverture ; seule la liste « Personnage 1, 2, 3, 4 » reste dans l'ordre. Les questions à lignes (angles, signes) et les menus dans les phrases ne changent pas."
   },
   {
    "id": "TF-02",
@@ -37,11 +38,12 @@ window.AUDIT = {
    "prop": "Un exercice de plus dans la section Défis : frottements de valeur constante f sur une piste, calcul de W avec α = 180°.",
    "ou": "app.js",
    "page": "index.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "d75e4e7",
+   "avant": "captures/02.jpg",
+   "apres": "captures/02-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Nouvel exercice 9 : un skieur, f = 35,0 N sur AB = 120 m, W = −4,20 × 10<sup>3</sup> J, avec un message pour le signe oublié et un pour α = 90°."
   },
   {
    "id": "TF-03",
@@ -53,11 +55,13 @@ window.AUDIT = {
    "prop": "Sur petit écran, écrire seulement z<sub>A</sub> et z<sub>B</sub> près des points (les valeurs sont déjà sous les curseurs).",
    "ou": "scenes.js",
    "page": "index.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "37a5b5b",
+   "avant": "captures/03.jpg",
+   "apres": "captures/03-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Sur téléphone, z<sub>A</sub> et z<sub>B</sub> sans valeur, écrits à côté des points ; l'axe des altitudes est écarté de A pour que rien ne se chevauche."
   }
- ]
+ ],
+ "phase": "resultat"
 };
