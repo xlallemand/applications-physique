@@ -335,7 +335,7 @@
       // x_max en tirets
       ctx.setLineDash([5, 4]); ctx.strokeStyle = ENCRE2; ctx.lineWidth = 1.2;
       ctx.beginPath(); ctx.moveTo(X(0), Y(xmax)); ctx.lineTo(X(tmax), Y(xmax)); ctx.stroke();
-      ctx.fillStyle = ENCRE2; ctx.font = POL; ctx.textAlign = 'right'; ctx.fillText('x max = ' + xmax, X(tmax) - 2, Y(xmax) - 4);
+      ctx.fillStyle = ENCRE2; ctx.font = POL; ctx.textAlign = 'right'; ctx.fillText('x max = ' + xmax, X(tmax) - 2, Y(xmax) - 4);
       // courbes : précédente en tirets, puis l'actuelle
       const trace = (pts, coul, tirets, rup, nA0, nB0) => {
         const f = ajustee(pts, rup, nA0, nB0), tb = pts[pts.length - 1][0];
@@ -415,7 +415,7 @@
       const nK = ents.filter(e => e.type === 'K').length, nAK = ents.filter(e => e.type === 'AK').length;
       $('valeurs').innerHTML = `<span>T${NB}=${NB}<b>${st.T}${NB}K</b></span><span>Chocs entre réactifs${NB}: <b>${Math.round(freq)}</b> par seconde</span>
         <span>Chocs A–B efficaces${NB}: <b>${fmt(+prop.toFixed(1))}${NB}%</b>${palier.chocs < 40 ? ' (trop peu de chocs : attends)' : ''}</span>
-        <span>x${NB}=${NB}<b>${nP()}</b> / ${Math.min(st.nA0, st.nB0)}</span><span>t${NB}=${NB}<b>${fmt(Math.floor(t))}${NB}s</b></span>
+        <span>x${NB}=${NB}<b>${nP()}</b> / ${Math.min(st.nA0, st.nB0)}</span><span>t${NB}=${NB}<b>${fmt(Math.floor(t))}${NB}s</b></span>
         ${st.cat0 ? `<span>Catalyseur${NB}: <b>${nK}</b> K libres${nAK ? `, ${nAK} liés (AK)` : ''}</span>` : ''}`;
     }
 

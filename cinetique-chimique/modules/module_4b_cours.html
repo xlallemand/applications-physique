@@ -20,7 +20,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 4 · COURS 2 / 3</span>
+    <span class="er-badge">MODULE 4 · COURS 2 / 3</span>
     <h2 class="er-titre">Flèches courbes</h2>
     <p class="er-contexte">Dans un acte élémentaire, des liaisons se forment et se rompent. On le modélise par le <b>mouvement de doublets d'électrons</b>, représenté par des <b>flèches courbes</b>.</p>
   </div>
@@ -58,9 +58,9 @@ const DETAIL_NH4 = `${tableClassif(['N', 'H'])}
   <p><b>2. Électrons « à lui » dans une molécule ou un ion :</b></p>
   ${demo(['> un doublet non liant : 2 électrons « à lui » ;', '> une liaison : 1 électron « à lui » (le doublet est partagé entre les deux atomes).'])}
   <p><b>3. Dans NH<sub>3</sub></b>, l'atome N a 1 doublet non liant et 3 liaisons :</p>
-  ${demo(['2 + 3 = 5 électrons « à lui »', '> autant que d\'électrons de valence : N n\'est pas chargé.'])}
+  ${demo(['2 + 3 = 5 électrons « à lui »', '> autant que d\'électrons de valence : N n\'est pas chargé.'])}
   <p><b>4. Dans NH<sub>4</sub><sup>+</sup></b>, son doublet non liant a formé la 4<sup>e</sup> liaison : N a 0 doublet non liant et 4 liaisons :</p>
-  ${demo(['0 + 4 = 4 électrons « à lui »', '5 − 4 = 1 électron « à lui » en moins', `${c('N porte la charge +')}`])}
+  ${demo(['0 + 4 = 4 électrons « à lui »', '5 − 4 = 1 électron « à lui » en moins', `${c('N porte la charge +')}`])}
   <p><b>5. Et H ?</b> H<sup>+</sup> n'a aucun électron « à lui » (1 de valence) : charge +. Dans NH<sub>4</sub><sup>+</sup>, il a 1 liaison, donc 1 électron « à lui » : il n'est plus chargé.</p>
   <div class="cle"><p>Un atome qui a <b>un électron « à lui » de moins</b> que ses électrons de valence porte une charge <b>+</b> ; un de plus : une charge <b>−</b>.</p></div>`;
 
@@ -74,7 +74,7 @@ function etape1(c_) {
     </div>
     ${exemple(`<p>Ex. 1 : NH<sub>3</sub> + H<sup>+</sup> → NH<sub>4</sub><sup>+</sup>. Le doublet non liant de l'azote forme la liaison N–H.</p>
       ${CCH.dessinActe('ex1', { fleches: true })}
-      ${demo(['> pourquoi N porte-t-il une charge + dans NH<sub>4</sub><sup>+</sup> ?', 'N a 5 électrons de valence « à lui ».', 'Dans NH<sub>4</sub><sup>+</sup> : 4 liaisons, dont 1 électron chacune est « à lui » : 4 électrons.', `5 − 4 = 1 électron en moins : ${c('charge +')}.`,
+      ${demo(['> pourquoi N porte-t-il une charge + dans NH<sub>4</sub><sup>+</sup> ?', 'N a 5 électrons de valence « à lui ».', 'Dans NH<sub>4</sub><sup>+</sup> : 4 liaisons, dont 1 électron chacune est « à lui » : 4 électrons.', `5 − 4 = 1 électron en moins : ${c('charge +')}.`,
         '> H<sup>+</sup> n\'avait plus d\'électron : il récupère celui qui lui manquait, sa charge disparaît.'])}
       <div class="er-actions" style="margin-top:6px">${CCH.fenetre('⊞ Le détail, avec la classification périodique', 'Pourquoi N porte-t-il une charge + dans NH<sub>4</sub><sup>+</sup> ?', DETAIL_NH4)}</div>`)}`);
   c_.aToi(carte, [

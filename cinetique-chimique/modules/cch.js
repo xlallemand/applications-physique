@@ -466,7 +466,7 @@
     // exercice repris en route (q.reprise : détails des questions déjà faites) : elles sont repliées, avec leur correction
     const deja = (q.reprise || []).slice(0, n - 1);
     if (deja.length) {
-      const d = el('details', 'ph-faites', `<summary>${deja.length > 1 ? `Questions 1 ${deja.length > 2 ? 'à' : 'et'} ${deja.length}` : 'Question 1'} : déjà fait (revoir)</summary>`);
+      const d = el('details', 'ph-faites', `<summary>${deja.length > 1 ? `Questions 1 ${deja.length > 2 ? 'à' : 'et'} ${deja.length}` : 'Question 1'} : déjà fait (revoir)</summary>`);
       zone.appendChild(d);
       deja.forEach(x => {
         const p = q.parties[rendues++], bon = p.options && p.options.find(y => y.id === p.bonne);
@@ -550,7 +550,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : relis le cours, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>${niv ? `<p class="er-meta">Niveau ${nomNiv()}</p>` : ''}
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${niv ? '<button type="button" class="btn-secondary" data-a="niv">Changer de niveau</button>' : ''}
@@ -767,7 +767,7 @@
         { nom: 'Vitesses volumiques', slug: 'vitesses', cours: 'module_2b_cours', noms: { cours: 'Cours : vitesses volumiques' } },
         { nom: 'Atelier', simulation: 'module_2_simulation', noms: { simulation: 'Atelier : lire une courbe cinétique' } },
         { nom: 'Demi-réaction et vitesses', questions: 'module_2_questions' }] },
-    { n: 3, titre: 'Loi de vitesse d\'ordre 1', desc: 'Vitesse proportionnelle à la concentration du réactif, trois façons de reconnaître l\'ordre 1, équation différentielle d[R]/dt = −k[R], solution [R]<sub>0</sub>e<sup>−kt</sup>, ln, t<sub>1/2</sub> = ln 2 / k', fiche: 'fiche_3',
+    { n: 3, titre: 'Loi de vitesse d\'ordre 1', desc: 'Vitesse proportionnelle à la concentration du réactif, trois façons de reconnaître l\'ordre 1, équation différentielle d[R]/dt = −k[R], solution [R]<sub>0</sub>e<sup>−kt</sup>, ln, t<sub>1/2</sub> = ln 2 / k', fiche: 'fiche_3',
       sousModules: true,
       parties: [
         { nom: 'Reconnaître l\'ordre 1', slug: 'ordre1', cours: 'module_3a_cours', noms: { cours: 'Cours : loi de vitesse d\'ordre 1' } },

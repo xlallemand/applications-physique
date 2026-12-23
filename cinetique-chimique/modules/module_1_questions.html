@@ -60,8 +60,8 @@ function reponse() {
 }
 function facteur() {
   const cas = hasard([
-    { t: 'Expérience 1 : 20 °C, [I<sup>−</sup>]<sub>0</sub> = 0,10 mol·L<sup>−1</sup>. Expérience 2 : 20 °C, [I<sup>−</sup>]<sub>0</sub> = 0,20 mol·L<sup>−1</sup>.', b: 'c', s: 'Seule la concentration initiale change entre les deux expériences.' },
-    { t: 'Expérience 1 : 20 °C, [I<sup>−</sup>]<sub>0</sub> = 0,10 mol·L<sup>−1</sup>. Expérience 2 : 50 °C, [I<sup>−</sup>]<sub>0</sub> = 0,10 mol·L<sup>−1</sup>.', b: 'T', s: 'Seule la température change entre les deux expériences.' },
+    { t: 'Expérience 1 : 20 °C, [I<sup>−</sup>]<sub>0</sub> = 0,10 mol·L<sup>−1</sup>. Expérience 2 : 20 °C, [I<sup>−</sup>]<sub>0</sub> = 0,20 mol·L<sup>−1</sup>.', b: 'c', s: 'Seule la concentration initiale change entre les deux expériences.' },
+    { t: 'Expérience 1 : 20 °C, [I<sup>−</sup>]<sub>0</sub> = 0,10 mol·L<sup>−1</sup>. Expérience 2 : 50 °C, [I<sup>−</sup>]<sub>0</sub> = 0,10 mol·L<sup>−1</sup>.', b: 'T', s: 'Seule la température change entre les deux expériences.' },
     { t: 'Expérience 1 : 25 °C, solvant : eau. Expérience 2 : 25 °C, solvant : mélange eau-acétone, mêmes concentrations.', b: 'solv', s: 'Seul le solvant change entre les deux expériences.' },
   ]);
   return { theme: 'Facteur cinétique', enonce: `<p>${cas.t} L'expérience 2 est plus rapide.</p>`,
@@ -94,9 +94,9 @@ function ralentit() {
         solution: '<p>Les réactifs sont consommés : leurs concentrations diminuent, donc la transformation ralentit.</p>' })] };
 }
 function trempe() {
-  return { theme: 'Trempe', enonce: '<p>Pour suivre une transformation par des dosages, on prélève 10 mL du mélange réactionnel à t = 6 min et on le verse dans 50 mL d\'eau glacée, avant de doser un produit.</p>',
+  return { theme: 'Trempe', enonce: '<p>Pour suivre une transformation par des dosages, on prélève 10 mL du mélange réactionnel à t = 6 min et on le verse dans 50 mL d\'eau glacée, avant de doser un produit.</p>',
     parties: [choix('Que fait-on en versant le prélèvement dans l\'eau glacée ?', [o('tr', 'une trempe : la baisse de température et la dilution bloquent presque la transformation'), o('cat', 'on ajoute un catalyseur'), o('acc', 'on accélère la transformation pour la terminer')], 'tr',
-      { colonne: true, melanger: true, indice: 'Une température plus basse et des concentrations plus faibles ralentissent la transformation.', solution: '<p>C\'est une trempe : on dose la quantité présente à t = 6 min.</p>' })] };
+      { colonne: true, melanger: true, indice: 'Une température plus basse et des concentrations plus faibles ralentissent la transformation.', solution: '<p>C\'est une trempe : on dose la quantité présente à t = 6 min.</p>' })] };
 }
 function microC() {
   return { theme: 'Interprétation microscopique', parties: [choix('On augmente la concentration d\'un réactif, à température constante. À l\'échelle microscopique :',

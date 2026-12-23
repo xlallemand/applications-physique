@@ -43,7 +43,7 @@
       ],
       sections: [
         { id: 'courbe', html: `<div class="cch-lc-liste" data-a="liste" role="group" aria-label="Courbe">${CCH.COURBES.map(c => `<button type="button" data-c="${c.id}" aria-pressed="false"><b>Ex.${NB}${c.ex}</b> ${nomHTML(c.grandeur.replace(/ \(.*\)/, ''))}${NB}(t) <small>${c.nom}</small></button>`).join('')}</div>
-          <p class="cch-p cch-petit">Absorbance, conductivité${NB}: <a href="../../analyse-physique/index.html">Méthodes physiques d'analyse ↗</a></p>` },
+          <p class="cch-p cch-petit">Absorbance, conductivité${NB}: <a href="../../analyse-physique/index.html" target="_blank" rel="noopener">Méthodes physiques d'analyse ↗</a></p>` },
         { id: 'outils', html: `<label class="cch-cocher"><input type="checkbox" data-o="asy"> Asymptote (poignée à droite)</label>
           <label class="cch-cocher"><input type="checkbox" data-o="moi"> Moitié et report sur l'axe (poignée à gauche)</label>
           <label class="cch-cocher"><input type="checkbox" data-o="tan"> Tangente (glisse son point le long de la courbe)</label>
@@ -212,11 +212,11 @@
         const a = vrai(c);
         if (Math.abs(v - a) <= .05 * Math.abs(a)) {
           st.vFaites++;
-          C_.message(`Juste${NB}: ${c.type === 'P' ? 'v<sub>app</sub> = coefficient directeur de la tangente' : 'v<sub>disp</sub> = − coefficient directeur de la tangente (positive)'}${NB}≈${NB}${nombre(a)}${NB}${uv(c)}. Nouvelle date proposée.`, 'ok');
+          C_.message(`Juste${NB}: ${c.type === 'P' ? 'v<sub>app</sub> = coefficient directeur de la tangente' : 'v<sub>disp</sub> = − coefficient directeur de la tangente (positive)'}${NB}≈${NB}${nombre(a)}${NB}${uv(c)}. Nouvelle date proposée.`, 'ok');
           st.date = nouvelleDate(c, st.date); mesures();
-        } else if (Math.abs(v + a) <= .05 * Math.abs(a)) C_.message('Attention au signe : une vitesse volumique de disparition est positive, v<sub>disp</sub> = −d[R]/dt.', 'refus');
+        } else if (Math.abs(v + a) <= .05 * Math.abs(a)) C_.message('Attention au signe : une vitesse volumique de disparition est positive, v<sub>disp</sub> = −d[R]/dt.', 'refus');
         else if (st.outils.tan && Math.abs(st.tan.t - st.date) > (c.x[1] - c.x[0]) * .015) C_.message(`Ta tangente n'est pas à la bonne date${NB}: glisse son point jusqu'à t${NB}=${NB}${fmt(st.date)}${NB}${c.ut}.`, 'refus');
-        else C_.message('Calcule le coefficient directeur de la tangente avec ses deux points M et N (affichés sous le graphique) : (y<sub>N</sub> − y<sub>M</sub>) / (t<sub>N</sub> − t<sub>M</sub>).', 'refus');
+        else C_.message('Calcule le coefficient directeur de la tangente avec ses deux points M et N (affichés sous le graphique) : (y<sub>N</sub> − y<sub>M</sub>) / (t<sub>N</sub> − t<sub>M</sub>).', 'refus');
       }, true);
       zv.insertAdjacentHTML('beforeend', '<div class="er-actions" style="margin-top:6px"><button type="button" class="btn-small" data-m="autre">Autre date</button></div>');
       zv.querySelector('[data-m="autre"]').onclick = () => { st.date = nouvelleDate(c, st.date); mesures(); };

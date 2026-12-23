@@ -19,7 +19,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 1 · COURS 1 / 4</span>
+    <span class="er-badge">MODULE 1 · COURS 1 / 4</span>
     <h2 class="er-titre">Réactions lentes et rapides, suivi temporel</h2>
     <p class="er-contexte">Certaines transformations sont terminées en un instant, d'autres durent des minutes, des heures ou des années. La <b>cinétique chimique</b> étudie l'évolution d'une transformation au cours du temps : pour la suivre, on mesure une grandeur avec un <b>capteur</b>.</p>
   </div>
@@ -49,7 +49,7 @@ function etape1(c_) {
       <p>Exemples de transformations rapides : une explosion, une précipitation, la plupart des réactions acide-base. Exemples de transformations lentes : la formation de la rouille, la fermentation du jus de raisin.</p>
     </div>
     ${exemple(`<p><b>Rapide.</b> On verse une solution violette de permanganate de potassium dans une solution de thiosulfate de sodium : la décoloration est immédiate. Couples MnO<sub>4</sub><sup>−</sup>/Mn<sup>2+</sup> et S<sub>4</sub>O<sub>6</sub><sup>2−</sup>/S<sub>2</sub>O<sub>3</sub><sup>2−</sup> :</p>
-      ${demo(['> première demi-équation, × 2 :', 'MnO<sub>4</sub><sup>−</sup> + 8 H<sup>+</sup> + 5 e<sup>−</sup> = Mn<sup>2+</sup> + 4 H<sub>2</sub>O', '> seconde demi-équation, × 5 :', '2 S<sub>2</sub>O<sub>3</sub><sup>2−</sup> = S<sub>4</sub>O<sub>6</sub><sup>2−</sup> + 2 e<sup>−</sup>', '> on ajoute :',
+      ${demo(['> première demi-équation, × 2 :', 'MnO<sub>4</sub><sup>−</sup> + 8 H<sup>+</sup> + 5 e<sup>−</sup> = Mn<sup>2+</sup> + 4 H<sub>2</sub>O', '> seconde demi-équation, × 5 :', '2 S<sub>2</sub>O<sub>3</sub><sup>2−</sup> = S<sub>4</sub>O<sub>6</sub><sup>2−</sup> + 2 e<sup>−</sup>', '> on ajoute :',
         `${c('2 MnO<sub>4</sub><sup>−</sup> + 16 H<sup>+</sup> + 10 S<sub>2</sub>O<sub>3</sub><sup>2−</sup> → 2 Mn<sup>2+</sup> + 8 H<sub>2</sub>O + 5 S<sub>4</sub>O<sub>6</sub><sup>2−</sup>')}`])}
       ${CCH.animPermanganate()}
       <p><b>Lente.</b> Réaction du « coucher de Soleil » entre les ions thiosulfate et les ions oxonium :</p>
@@ -88,8 +88,8 @@ function etape2(c_) {
           <li>son <b>temps de réponse</b> est très inférieur à la durée de la transformation.</li></ul></div>
       <div class="cle"><p><b class="cle-titre">Trois grandeurs souvent mesurées</b></p>
         <ul class="er-liste"><li><b>Pression</b> (capteur de pression) : un gaz est formé ou consommé.</li>
-          <li><b>Absorbance</b> A (spectrophotomètre) : une espèce colorée est formée ou consommée ; loi de Beer-Lambert A = k c.</li>
-          <li><b>Conductivité</b> σ (conductimètre) : des ions sont formés ou consommés ; loi de Kohlrausch σ = Σ λ<sub>i</sub> [X<sub>i</sub>].</li></ul></div>
+          <li><b>Absorbance</b> A (spectrophotomètre) : une espèce colorée est formée ou consommée ; loi de Beer-Lambert A = k c.</li>
+          <li><b>Conductivité</b> σ (conductimètre) : des ions sont formés ou consommés ; loi de Kohlrausch σ = Σ λ<sub>i</sub> [X<sub>i</sub>].</li></ul></div>
       <div class="ph-lien-app"><p>Absorbance, conductivité, droite d'étalonnage : revois-les si besoin.</p>
         <span class="er-actions" style="margin:0"><a class="btn-small" href="../../analyse-physique/index.html">Méthodes physiques d'analyse ↗</a></span></div>
     </div>
@@ -122,7 +122,7 @@ function aRetenir(c_) {
   c_.ajouter(carte, `<div class="cle"><p><b>Rapide</b> : aucun état intermédiaire visible. <b>Lente</b> : dure assez longtemps pour être suivie à l'œil ou avec un appareil.</p></div>
     <div class="cle"><p><b>Suivi temporel</b> : courbe x(t), qui tend vers x<sub>f</sub>. On dose à des dates connues, ou on mesure avec un capteur.</p>
       <p>Le capteur convient si la grandeur dépend de la quantité d'un réactif ou d'un produit, et si son temps de réponse est très inférieur à la durée de la transformation.</p>
-      <p>Gaz : <b>pression</b> ; espèce colorée : <b>absorbance</b> (A = k c) ; ions : <b>conductivité</b> (σ = Σ λ<sub>i</sub> [X<sub>i</sub>]).</p></div>
+      <p>Gaz : <b>pression</b> ; espèce colorée : <b>absorbance</b> (A = k c) ; ions : <b>conductivité</b> (σ = Σ λ<sub>i</sub> [X<sub>i</sub>]).</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1b_cours.html">Cours : facteurs cinétiques →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html">Fiche récapitulative</a></div>`);
   return carte;
