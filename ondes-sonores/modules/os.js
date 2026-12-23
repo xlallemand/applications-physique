@@ -1240,9 +1240,11 @@
      INTENSITÉ ET DISTANCE : la même puissance se répartit sur A, 4A, 9A
      à r, 2r, 3r de la source (SVG à la largeur de son conteneur)
      ============================================================ */
-  function svgDistance() {
-    const S = [40, 130], s = [];
-    const cote = k => 40 * k, X = k => 40 + 140 * k;
+  const svgDistance = () => fig(W => dessinDistance(W < 480));
+  // petit : dessin plus étroit pour le téléphone, textes à la même taille
+  function dessinDistance(petit) {
+    const S = [petit ? 16 : 40, 130], s = [];
+    const cote = k => 40 * k, X = k => S[0] + (petit ? 88 : 140) * k;
     // rayons issus de la source vers les coins du plus grand carré
     [-1, 1].forEach(sg => s.push(`<line class="os-rayon" x1="${S[0]}" y1="${S[1]}" x2="${X(3) + 30}" y2="${S[1] + sg * (cote(3) / 2) * (X(3) + 30 - S[0]) / (X(3) - S[0])}"/>`));
     [1, 2, 3].forEach(k => {
@@ -1256,7 +1258,7 @@
       s.push(`<text class="os-txt-fig" x="${(S[0] + x) / 2 + 30}" y="${252 - 22 * (3 - k) - 8}" text-anchor="middle">${k === 1 ? 'r' : k + 'r'}</text>`);
     });
     s.push(`<circle class="os-source" cx="${S[0]}" cy="${S[1]}" r="9"/><text class="os-txt-fig" x="${S[0]}" y="${S[1] - 16}" text-anchor="middle">S</text>`);
-    return `<svg class="os-svg" viewBox="0 0 560 262" role="img" aria-label="La puissance de la source S traverse une surface A à la distance r, 4A à 2r et 9A à 3r">${s.join('')}</svg>`;
+    return `<svg class="os-svg" viewBox="0 0 ${petit ? 330 : 560} 262" role="img" aria-label="La puissance de la source S traverse une surface A à la distance r, 4A à 2r et 9A à 3r">${s.join('')}</svg>`;
   }
 
   /* ============================================================
