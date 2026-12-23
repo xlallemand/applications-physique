@@ -20,7 +20,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 3 · COURS 3 / 3</span>
+    <span class="er-badge">MODULE 3 · COURS 3 / 3</span>
     <h2 class="er-titre">Polymères et chimie verte</h2>
     <p class="er-contexte">Une même réaction répétée un grand nombre de fois donne un <b>polymère</b>. Et une synthèse se juge aussi sur ses déchets : c'est la <b>chimie verte</b>.</p>
   </div>
@@ -64,18 +64,18 @@ function etape2(c_) {
   const carte = c_.carte('2. Chimie verte et utilisation atomique');
   c_.ajouter(carte, `<div class="cours-bloc">
       <p>Les <b>12 principes de la chimie verte</b> visent une chimie plus sûre et plus économe : limiter les déchets, économiser les atomes, éviter les solvants et réactifs toxiques, économiser l'énergie, utiliser des catalyseurs, des matières premières renouvelables…</p>
-      <div class="cle"><p><b class="cle-titre">Utilisation atomique.</b></p><p class="crs-formule">UA = ${fr('M(produit désiré)', 'M(tous les produits obtenus)')}</p>
-        <p>Avec les coefficients de l'équation. UA proche de 1 : peu de sous-produits, peu de déchets. Une addition a UA = 1.</p></div>
+      <div class="cle"><p><b class="cle-titre">Utilisation atomique.</b></p><p class="crs-formule">UA = ${fr('M(produit désiré)', 'M(tous les produits obtenus)')}</p>
+        <p>Avec les coefficients de l'équation. UA proche de 1 : peu de sous-produits, peu de déchets. Une addition a UA = 1.</p></div>
     </div>
-    ${exemple(`<p>Lazabémide (médicament). Ancien procédé : UA = 0,17, rendement 8 %. Nouveau procédé : une seule étape, qui forme le Lazabémide C<sub>8</sub>H<sub>10</sub>ClN<sub>3</sub>O (M = 199,5 ${GMOL}) et HCl (M = 36,5 ${GMOL}).</p>
-      ${demo([`UA = ${fr('199,5', '199,5 + 36,5')}`, `= ${c('0,85')}`, '> Bien meilleure utilisation atomique, et rendement de 65 % au lieu de 8 % : procédé plus « vert ».'])}`)}`);
+    ${exemple(`<p>Lazabémide (médicament). Ancien procédé : UA = 0,17, rendement 8 %. Nouveau procédé : une seule étape, qui forme le Lazabémide C<sub>8</sub>H<sub>10</sub>ClN<sub>3</sub>O (M = 199,5 ${GMOL}) et HCl (M = 36,5 ${GMOL}).</p>
+      ${demo([`UA = ${fr('199,5', '199,5 + 36,5')}`, `= ${c('0,85')}`, '> Bien meilleure utilisation atomique, et rendement de 65 % au lieu de 8 % : procédé plus « vert ».'])}`)}`);
   const [nom, Mp, Ms, sous] = hasard([['l\'aspirine avec l\'anhydride éthanoïque', 180, 60, 'acide éthanoïque (60,0)'], ['l\'aspirine avec l\'acide éthanoïque', 180, 18, 'eau (18,0)'], ['l\'acétate d\'isoamyle', 130, 18, 'eau (18,0)']]);
   const ua = Mp / (Mp + Ms);
   c_.aToi(carte, [
-    { titre: 'Calcule une utilisation atomique', enonce: `<p>Synthèse ${SOR.de(nom)} : produit désiré M = ${fmt(Mp)} ${GMOL} ; autre produit : ${sous} ${GMOL} (coefficients 1).</p>`, parties: [
-      { type: 'nombre', q: 'Calcule l\'utilisation atomique (2 chiffres significatifs).', label: 'UA =', valeur: ua, rel: .02, signe: false, affiche: cs(ua, 2), unite: CALC,
-        diag: v => (proche(v, Mp / Ms, .03) || proche(v, Ms / Mp, .03) ? 'Au dénominateur : la somme des masses molaires de tous les produits.' : proche(v, ua * 100, .03) ? 'UA est un nombre entre 0 et 1.' : 'UA = M(produit désiré) / M(tous les produits).'),
-        solution: demo([`UA = ${fr(fmt(Mp), `${fmt(Mp)} + ${fmt(Ms)}`)}`, `= ${cs(ua, 2)}`]) },
+    { titre: 'Calcule une utilisation atomique', enonce: `<p>Synthèse ${SOR.de(nom)} : produit désiré M = ${fmt(Mp)} ${GMOL} ; autre produit : ${sous} ${GMOL} (coefficients 1).</p>`, parties: [
+      { type: 'nombre', q: 'Calcule l\'utilisation atomique (2 chiffres significatifs).', label: 'UA =', valeur: ua, rel: .02, signe: false, affiche: cs(ua, 2), unite: CALC,
+        diag: v => (proche(v, Mp / Ms, .03) || proche(v, Ms / Mp, .03) ? 'Au dénominateur : la somme des masses molaires de tous les produits.' : proche(v, ua * 100, .03) ? 'UA est un nombre entre 0 et 1.' : 'UA = M(produit désiré) / M(tous les produits).'),
+        solution: demo([`UA = ${fr(fmt(Mp), `${fmt(Mp)} + ${fmt(Ms)}`)}`, `= ${cs(ua, 2)}`]) },
       { type: 'choix', q: 'Un procédé est plus « vert » quand :', options: [o('u', 'son UA est proche de 1 et il produit peu de déchets'), o('r', 'il utilise beaucoup de solvant'), o('t', 'il se fait à très haute température')], bonne: 'u', colonne: true,
         indices: { r: 'Limiter les solvants est un principe de la chimie verte.', t: 'Économiser l\'énergie est un principe de la chimie verte.' }, solution: '<p>Peu de déchets, économie d\'atomes, d\'énergie et de solvants.</p>' }] },
   ], 'Ce qu\'il faut retenir →');
@@ -85,7 +85,7 @@ function etape2(c_) {
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
   c_.ajouter(carte, `<div class="cle"><p>Polymère : monomère, motif répété n fois. Polyéthylène : <span class="sor-nw">n CH<sub>2</sub>=CH<sub>2</sub> → –(CH<sub>2</sub>–CH<sub>2</sub>)<sub>n</sub>–</span> (polyaddition).</p></div>
-    <div class="cle"><p class="crs-formule">UA = ${fr('M(produit désiré)', 'M(tous les produits)')}</p><p>Chimie verte : peu de déchets, UA proche de 1, catalyseurs, moins de solvants et d'énergie.</p></div>
+    <div class="cle"><p class="crs-formule">UA = ${fr('M(produit désiré)', 'M(tous les produits)')}</p><p>Chimie verte : peu de déchets, UA proche de 1, catalyseurs, moins de solvants et d'énergie.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3_simulation.html">Atelier : séquence réactionnelle →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#verte">Fiche récapitulative</a></div>`);
   return carte;

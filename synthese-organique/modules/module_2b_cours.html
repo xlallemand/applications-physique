@@ -19,7 +19,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 2 · COURS 2 / 4</span>
+    <span class="er-badge">MODULE 2 · COURS 2 / 4</span>
     <h2 class="er-titre">Séparer : l'ampoule à décanter</h2>
     <p class="er-contexte">Après la transformation, le produit est mélangé aux réactifs restants, au catalyseur et à l'eau. Le traitement commence souvent par une <b>extraction</b> dans une ampoule à décanter, puis un <b>séchage</b> de la phase organique.</p>
   </div>
@@ -43,17 +43,17 @@ const { o, demo, fmt } = SOR;
 function etape1(c_) {
   const carte = c_.carte('1. L\'ampoule à décanter');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <div class="sor-figs2">${SYNTHESE.figure('ampoule', { haut: { nom: 'phase organique (d = 0,87)' }, bas: { nom: 'phase aqueuse (d = 1,2)' } })}
+      <div class="sor-figs2">${SYNTHESE.figure('ampoule', { haut: { nom: 'phase organique (d = 0,87)' }, bas: { nom: 'phase aqueuse (d = 1,2)' } })}
         <div><p>On verse le mélange et une phase aqueuse dans l'ampoule, on la <b>bouche</b>, on <b>agite</b> en <b>dégazant</b> (robinet ouvert, ampoule retournée), puis on laisse <b>décanter</b>. On ôte le bouchon avant d'ouvrir le robinet.</p>
           <div class="cle"><p><b class="cle-titre">Deux phases.</b> Deux liquides <b>non miscibles</b> forment deux phases ; la <b>moins dense est en haut</b>.</p>
             <p>Chaque espèce se trouve dans la phase où elle est <b>le plus soluble</b> : les espèces ioniques et polaires (acides, sels) dans la phase aqueuse, l'ester dans la phase organique.</p></div></div></div>
     </div>
-    ${exemple(`<p>Synthèse de l'acétate d'isoamyle : on ajoute de l'eau salée (d = 1,2) au mélange.</p>
-      ${demo(['Acétate d\'isoamyle (d = 0,87), peu soluble dans l\'eau : phase organique.', '> 0,87 < 1,2 : la phase organique est en haut.', 'Acide éthanoïque, acide sulfurique : très solubles dans l\'eau.', '> Ils passent dans la phase aqueuse, en bas, qu\'on élimine par le robinet.'])}`)}`);
+    ${exemple(`<p>Synthèse de l'acétate d'isoamyle : on ajoute de l'eau salée (d = 1,2) au mélange.</p>
+      ${demo(['Acétate d\'isoamyle (d = 0,87), peu soluble dans l\'eau : phase organique.', '> 0,87 < 1,2 : la phase organique est en haut.', 'Acide éthanoïque, acide sulfurique : très solubles dans l\'eau.', '> Ils passent dans la phase aqueuse, en bas, qu\'on élimine par le robinet.'])}`)}`);
   const [solv, d] = hasard([['cyclohexane', 0.78], ['dichlorométhane', 1.33], ['éthoxyéthane (éther)', 0.71]]);
   const haut = d < 1 ? 'org' : 'aq';
   c_.aToi(carte, [
-    { titre: 'Où sont les phases ?', enonce: `<p>On extrait un produit avec du ${solv} (d = ${fmt(d)}), non miscible à l'eau (d = 1,00).</p>`, parties: [
+    { titre: 'Où sont les phases ?', enonce: `<p>On extrait un produit avec du ${solv} (d = ${fmt(d)}), non miscible à l'eau (d = 1,00).</p>`, parties: [
       { type: 'choix', q: 'La phase organique est :', options: [o('org', 'en haut'), o('aq', 'en bas')], bonne: haut, melanger: false,
         indice: 'La phase la moins dense est en haut : compare les densités.', solution: `<p>${d < 1 ? `${fmt(d)} < 1,00 : la phase organique est en haut.` : `${fmt(d)} > 1,00 : la phase organique est en bas.`}</p>` },
       { type: 'choix', q: 'Les ions sodium et chlorure (sel) sont :', options: [o('aq', 'dans la phase aqueuse'), o('org', 'dans la phase organique')], bonne: 'aq',

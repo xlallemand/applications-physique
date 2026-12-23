@@ -57,7 +57,7 @@ function principe() {
 function phases() {
   const [s, d] = hasard([['cyclohexane', .78], ['dichlorométhane', 1.33], ['éther diéthylique', .71], ['acétate d\'éthyle', .90], ['chloroforme', 1.48]]);
   const aq = hasard([['eau', 1.00], ['eau salée', 1.20]]);
-  return { theme: 'Ampoule à décanter', enonce: `<p>Phase organique : ${s} (d = ${fmt(d)}) ; phase aqueuse : ${aq[0]} (d = ${fmt(aq[1])}).</p>`,
+  return { theme: 'Ampoule à décanter', enonce: `<p>Phase organique : ${s} (d = ${fmt(d)}) ; phase aqueuse : ${aq[0]} (d = ${fmt(aq[1])}).</p>`,
     parties: [fq.choix('La phase organique est :', [o('h', 'en haut'), o('b', 'en bas')], d < aq[1] ? 'h' : 'b', { melanger: false,
       indice: 'La phase la moins dense est en haut.', solution: `<p>${d < aq[1] ? `${fmt(d)} < ${fmt(aq[1])} : en haut.` : `${fmt(d)} > ${fmt(aq[1])} : en bas.`}</p>` })] };
 }
@@ -96,7 +96,7 @@ function lecture() {
 }
 function fusion() {
   const [nom, tab] = hasard([['aspirine', 135], ['paracétamol', 169], ['acide benzoïque', 122]]), ecart = hasard([0, 0, -6, -9]), t = tab + ecart;
-  return { theme: 'Banc Kofler', enonce: `<p>${nom.charAt(0).toUpperCase() + nom.slice(1)} : θ<sub>fus</sub> = ${tab} °C (tables). Le solide synthétisé fond à ${t} °C.</p>`,
+  return { theme: 'Banc Kofler', enonce: `<p>${nom.charAt(0).toUpperCase() + nom.slice(1)} : θ<sub>fus</sub> = ${tab} °C (tables). Le solide synthétisé fond à ${t} °C.</p>`,
     parties: [fq.choix('Le solide est-il pur ?', [o('p', 'oui'), o('i', 'non : il faut le purifier (recristallisation)')], ecart ? 'i' : 'p', { colonne: true, melanger: false,
       indice: 'Un solide impur fond à une température plus basse que celle des tables.', solution: ecart ? '<p>Il fond plus bas que la valeur des tables : il est impur.</p>' : '<p>Même température que les tables : il est pur.</p>' })] };
 }

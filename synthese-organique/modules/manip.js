@@ -34,7 +34,7 @@
     const bilan = `<div class="sor-bilan">
       <div class="cle"><p>Montage à reflux : support élévateur, chauffe-ballon, ballon sec avec les réactifs et les grains de pierre ponce, fixé à la potence, réfrigérant à boules ; eau entrant <b>en bas</b>, sortant en haut ; on ouvre l'eau <b>avant</b> de chauffer ; le haut reste ouvert.</p></div>
       <div class="cle"><p>Reflux : les vapeurs se condensent et retombent : on chauffe sans perte de matière, la réaction est plus rapide. Sans eau, les vapeurs s'échappent.</p></div>
-      <div class="cle"><p>Ampoule : l'ester (d = 0,87) est dans la phase organique, en haut ; l'eau salée (d = 1,2) et les acides, en bas. On sèche la phase organique au sulfate de magnésium anhydre puis on filtre.</p></div>
+      <div class="cle"><p>Ampoule : l'ester (d = 0,87) est dans la phase organique, en haut ; l'eau salée (d = 1,2) et les acides, en bas. On sèche la phase organique au sulfate de magnésium anhydre puis on filtre.</p></div>
       <div class="cle"><p>CCM : la tache de M30 à la hauteur de P<sub>ref</sub> montre que l'ester s'est formé ; la tache de l'alcool encore présente : la transformation n'est pas totale.</p></div></div>`;
     const C_ = SOR.cadre(zone, {
       badge: 'MODULE 2 · MANIPULATION', titre: 'Montage à reflux et ampoule à décanter', cls: 'sor-manip',
@@ -84,7 +84,7 @@
       $('consigne').innerHTML = '<p>Le montage est prêt. Lance le chauffage à reflux et observe : les vapeurs montent, se condensent dans le réfrigérant et retombent dans le ballon.</p><p>Essaie aussi de <b>couper l\'eau</b> pendant le chauffage.</p>';
       // l'outil donne x / x_éq (de 0 à 1) ; estérification équimolaire : x_éq = 0,67 x_max
       outil = nouveauReflux({ onTemps: (t, x) => {
-        $('etat').innerHTML = `t = <b>${fmt(Math.floor(t))}${NB}min</b> · x / x<sub>max</sub> = <b>${fmt(Math.round(x * 67))}${NB}%</b>${!outil || outil.etat.eau ? '' : ' · <b>eau coupée : les vapeurs s\'échappent !</b>'}`;
+        $('etat').innerHTML = `t = <b>${fmt(Math.floor(t))}${NB}min</b> · x / x<sub>max</sub> = <b>${fmt(Math.round(x * 67))}${NB}%</b>${!outil || outil.etat.eau ? '' : ' · <b>eau coupée : les vapeurs s\'échappent !</b>'}`;
         if (outil && outil.etat.chauffage) { if (outil.etat.eau) st.t = Math.max(st.t, t); else st.sansEau += 1; }
         D.verifier(st);
       } });
@@ -92,7 +92,7 @@
       $('palette').innerHTML = '';
       const r = SOR.reduit();
       ctrlBtn(`${r ? '' : '<button type="button" class="btn-primary" data-a="lire">▶ Lecture</button>'}<button type="button" class="btn-secondary" data-a="pas">+2${NB}min</button>
-        <button type="button" class="btn-secondary" data-a="eau" aria-pressed="true">Couper l'eau</button><button type="button" class="btn-secondary" data-a="zero">↺ t = 0</button>`);
+        <button type="button" class="btn-secondary" data-a="eau" aria-pressed="true">Couper l'eau</button><button type="button" class="btn-secondary" data-a="zero">↺ t = 0</button>`);
       if (!r) $('lire').onclick = () => { if (outil.anim.enCours()) { outil.anim.pause(); $('lire').textContent = '▶ Lecture'; } else { outil.anim.lecture(); $('lire').textContent = '⏸ Pause'; } };
       $('pas').onclick = () => outil.anim.pas();
       $('eau').onclick = () => {
@@ -101,7 +101,7 @@
         C_.message(ouvrir ? 'L\'eau circule à nouveau : les vapeurs se condensent.' : 'Sans eau, le réfrigérant ne refroidit plus : les vapeurs s\'échappent par le haut, on perd de la matière (et des vapeurs inflammables se répandent).', ouvrir ? '' : 'refus');
       };
       $('zero').onclick = () => outil.anim.zero();
-      outil.anim.temps && C_.message('▶ Lecture : 1 s ≈ 1,2 min de chauffage. L\'avancement plafonne vers 67 % : l\'estérification est non totale.');
+      outil.anim.temps && C_.message('▶ Lecture : 1 s ≈ 1,2 min de chauffage. L\'avancement plafonne vers 67 % : l\'estérification est non totale.');
       outil.anim.pas(); outil.anim.zero();
     }
     function legendes() {

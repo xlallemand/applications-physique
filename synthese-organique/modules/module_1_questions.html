@@ -34,73 +34,73 @@ const num = (q, label, valeur, unite, opts) => fq.nombre(q, label, valeur, unite
 function masseMolaire() {
   const e = hasard([E.isoamylique, E.acetateIsoamyle, E.aspirine, E.paracetamol, E.acetateButyle, E.salicylique]);
   return { theme: 'Masse molaire', enonce: `<p>Masses molaires atomiques : C 12,0 ; H 1,0 ; O 16,0 ; N 14,0 ${GMOL}.</p>`,
-    parties: [num(`Calcule la masse molaire ${SOR.de(e.nom)} ${e.formule}.`, 'M =', e.M, GMOL, { rel: 0, tol: .05, affiche: fM(e.M),
-      diag: () => 'Additionne les masses de tous les atomes de la formule brute.', solution: demo([`M = ${detailM(e)}`, `= ${fM(e.M)}${NB}${GMOL}`]) })] };
+    parties: [num(`Calcule la masse molaire ${SOR.de(e.nom)} ${e.formule}.`, 'M =', e.M, GMOL, { rel: 0, tol: .05, affiche: fM(e.M),
+      diag: () => 'Additionne les masses de tous les atomes de la formule brute.', solution: demo([`M = ${detailM(e)}`, `= ${fM(e.M)}${NB}${GMOL}`]) })] };
 }
 function solide() {
   const e = hasard([E.salicylique, E.aminophenol, E.oleine]), m = hasard([2.5, 4.0, 5.0, 10.0]), n = m / e.M;
-  return { theme: 'Masse pesée', enonce: `<p>On pèse ${fmt(m, 1)}${NB}g ${SOR.de(e.nom)} (M = ${fM(e.M)}${NB}${GMOL}).</p>`,
-    parties: [num('Calcule la quantité de matière (3 chiffres significatifs).', 'n =', n, 'mol', {
-      diag: v => (proche(v, e.M / m, .03) ? 'C\'est l\'inverse : n = m / M.' : proche(v, m * e.M, .03) ? 'On divise : n = m / M.' : 'n = m / M.'),
-      solution: demo([`n = ${fr(fmt(m, 1), fM(e.M))}`, `= ${cs(n, 3)}${NB}mol`]) })] };
+  return { theme: 'Masse pesée', enonce: `<p>On pèse ${fmt(m, 1)}${NB}g ${SOR.de(e.nom)} (M = ${fM(e.M)}${NB}${GMOL}).</p>`,
+    parties: [num('Calcule la quantité de matière (3 chiffres significatifs).', 'n =', n, 'mol', {
+      diag: v => (proche(v, e.M / m, .03) ? 'C\'est l\'inverse : n = m / M.' : proche(v, m * e.M, .03) ? 'On divise : n = m / M.' : 'n = m / M.'),
+      solution: demo([`n = ${fr(fmt(m, 1), fM(e.M))}`, `= ${cs(n, 3)}${NB}mol`]) })] };
 }
 function masseLiquide() {
   const e = hasard([E.isoamylique, E.ethanoique, E.butanol, E.ethanol, E.anhydride]), V = hasard([5.0, 10.0, 12.0, 25.0]), m = e.d * V;
-  return { theme: 'Masse d\'un liquide', enonce: `<p>On prélève ${fmt(V, 1)}${NB}mL ${SOR.de(e.nom)}, de densité d = ${fmt(e.d)}.</p>`,
-    parties: [num('Calcule la masse prélevée.', 'm =', m, 'g', {
-      diag: v => (proche(v, m / 1000, .03) ? `ρ = d en ${GML} : garde V en mL.` : proche(v, V / e.d, .03) ? 'On multiplie : m = ρ × V.' : `m = ρ × V, avec ρ = ${fmt(e.d)}${NB}${GML}.`),
-      solution: demo([`ρ = ${fmt(e.d)}${NB}${GML}`, `m = ${fmt(e.d)} × ${fmt(V, 1)}`, `= ${cs(m, 3)}${NB}g`]) })] };
+  return { theme: 'Masse d\'un liquide', enonce: `<p>On prélève ${fmt(V, 1)}${NB}mL ${SOR.de(e.nom)}, de densité d = ${fmt(e.d)}.</p>`,
+    parties: [num('Calcule la masse prélevée.', 'm =', m, 'g', {
+      diag: v => (proche(v, m / 1000, .03) ? `ρ = d en ${GML} : garde V en mL.` : proche(v, V / e.d, .03) ? 'On multiplie : m = ρ × V.' : `m = ρ × V, avec ρ = ${fmt(e.d)}${NB}${GML}.`),
+      solution: demo([`ρ = ${fmt(e.d)}${NB}${GML}`, `m = ${fmt(e.d)} × ${fmt(V, 1)}`, `= ${cs(m, 3)}${NB}g`]) })] };
 }
 function nLiquide() {
   const e = hasard([E.isoamylique, E.ethanoique, E.butanol, E.ethanol]), V = hasard([10.0, 15.0, 20.0]), gl = Math.random() < .5, m = e.d * V, n = m / e.M;
-  const rho = gl ? `ρ = ${fmt(e.d * 1000)}${NB}${GL}` : `ρ = ${fmt(e.d)}${NB}${GML}`;
-  return { theme: 'Liquide pur', enonce: `<p>${fmt(V, 1)}${NB}mL ${SOR.de(e.nom)} : ${rho}, M = ${fM(e.M)}${NB}${GMOL}.</p>`,
-    parties: [num('Calcule la quantité de matière (3 chiffres significatifs).', 'n =', n, 'mol', {
-      diag: v => (proche(v, V / e.M, .03) ? 'V × ρ oublié : calcule d\'abord la masse m = ρ × V.' : proche(v, n * 1000, .03) ? `ρ en ${GL} : V en litres.` : proche(v, n / 1000, .03) ? `ρ en ${GML} : V en mL.` : 'm = ρ × V, puis n = m / M.'),
-      solution: demo([gl ? `m = ${fmt(e.d * 1000)} × ${fmt(V / 1000)}` : `m = ${fmt(e.d)} × ${fmt(V, 1)}`, `= ${cs(m, 3)}${NB}g`, `n = ${fr(cs(m, 3), fM(e.M))}`, `= ${cs(n, 3)}${NB}mol`]) })] };
+  const rho = gl ? `ρ = ${fmt(e.d * 1000)}${NB}${GL}` : `ρ = ${fmt(e.d)}${NB}${GML}`;
+  return { theme: 'Liquide pur', enonce: `<p>${fmt(V, 1)}${NB}mL ${SOR.de(e.nom)} : ${rho}, M = ${fM(e.M)}${NB}${GMOL}.</p>`,
+    parties: [num('Calcule la quantité de matière (3 chiffres significatifs).', 'n =', n, 'mol', {
+      diag: v => (proche(v, V / e.M, .03) ? 'V × ρ oublié : calcule d\'abord la masse m = ρ × V.' : proche(v, n * 1000, .03) ? `ρ en ${GL} : V en litres.` : proche(v, n / 1000, .03) ? `ρ en ${GML} : V en mL.` : 'm = ρ × V, puis n = m / M.'),
+      solution: demo([gl ? `m = ${fmt(e.d * 1000)} × ${fmt(V / 1000)}` : `m = ${fmt(e.d)} × ${fmt(V, 1)}`, `= ${cs(m, 3)}${NB}g`, `n = ${fr(cs(m, 3), fM(e.M))}`, `= ${cs(n, 3)}${NB}mol`]) })] };
 }
 function solution() {
   if (Math.random() < .5) {
     const c = hasard([1.0, 2.0, 5.0]), V = hasard([10.0, 15.0, 20.0]), n = c * V / 1000;
-    return { theme: 'Réactif dissous', enonce: `<p>${fmt(V, 1)}${NB}mL de soude à c = ${fmt(c, 1)}${NB}${MOLL}.</p>`,
-      parties: [num('Calcule la quantité d\'ions hydroxyde apportée.', 'n =', n, 'mol', { affiche: cs(n, 2),
-        diag: v => (proche(v, c * V, .03) ? 'Le volume doit être en litres.' : 'n = c × V, V en litres.'), solution: demo([`n = ${fmt(c, 1)} × ${fmt(V / 1000)}`, `= ${cs(n, 2)}${NB}mol`]) })] };
+    return { theme: 'Réactif dissous', enonce: `<p>${fmt(V, 1)}${NB}mL de soude à c = ${fmt(c, 1)}${NB}${MOLL}.</p>`,
+      parties: [num('Calcule la quantité d\'ions hydroxyde apportée.', 'n =', n, 'mol', { affiche: cs(n, 2),
+        diag: v => (proche(v, c * V, .03) ? 'Le volume doit être en litres.' : 'n = c × V, V en litres.'), solution: demo([`n = ${fmt(c, 1)} × ${fmt(V / 1000)}`, `= ${cs(n, 2)}${NB}mol`]) })] };
   }
   const V = hasard([5.0, 8.0, 10.0]), P = hasard([.85, .90]), ms = 1.19 * V, m = P * ms, n = m / E.methanoique.M;
-  return { theme: 'Solution commerciale', enonce: `<p>${fmt(V, 1)}${NB}mL d'acide méthanoïque commercial à ${fmt(P * 100)}${NB}% en masse, densité 1,19 ; M = 46,0${NB}${GMOL}.</p>`,
-    parties: [num('Calcule la quantité d\'acide méthanoïque (3 chiffres significatifs).', 'n =', n, 'mol', {
-      diag: v => (proche(v, ms / 46, .03) ? `C'est la quantité pour la solution entière : seuls ${fmt(P * 100)}${NB}% de la masse sont de l'acide.` : proche(v, P * V / 46, .03) ? 'Calcule d\'abord la masse de solution m = ρ × V.' : 'm<sub>solution</sub> = ρ × V ; m<sub>acide</sub> = P × m<sub>solution</sub> ; n = m / M.'),
-      solution: demo([`m<sub>solution</sub> = 1,19 × ${fmt(V, 1)} = ${cs(ms, 3)}${NB}g`, `m<sub>acide</sub> = ${fmt(P)} × ${cs(ms, 3)} = ${cs(m, 3)}${NB}g`, `n = ${fr(cs(m, 3), '46,0')}`, `= ${cs(n, 3)}${NB}mol`]) })] };
+  return { theme: 'Solution commerciale', enonce: `<p>${fmt(V, 1)}${NB}mL d'acide méthanoïque commercial à ${fmt(P * 100)}${NB}% en masse, densité 1,19 ; M = 46,0${NB}${GMOL}.</p>`,
+    parties: [num('Calcule la quantité d\'acide méthanoïque (3 chiffres significatifs).', 'n =', n, 'mol', {
+      diag: v => (proche(v, ms / 46, .03) ? `C'est la quantité pour la solution entière : seuls ${fmt(P * 100)}${NB}% de la masse sont de l'acide.` : proche(v, P * V / 46, .03) ? 'Calcule d\'abord la masse de solution m = ρ × V.' : 'm<sub>solution</sub> = ρ × V ; m<sub>acide</sub> = P × m<sub>solution</sub> ; n = m / M.'),
+      solution: demo([`m<sub>solution</sub> = 1,19 × ${fmt(V, 1)} = ${cs(ms, 3)}${NB}g`, `m<sub>acide</sub> = ${fmt(P)} × ${cs(ms, 3)} = ${cs(m, 3)}${NB}g`, `n = ${fr(cs(m, 3), '46,0')}`, `= ${cs(n, 3)}${NB}mol`]) })] };
 }
 function limitant() {
   // oléine + 3 HO⁻ → glycérol + 3 ions oléate ; cas où le plus petit n n'est pas le limitant
   const [nO, nH] = hasard([[0.010, 0.025], [0.020, 0.050], [0.015, 0.060], [0.012, 0.030]]), lim = nO < nH / 3 ? 'ol' : 'ho';
-  return { theme: 'Réactif limitant', enonce: `<p>oléine + 3 HO<sup>−</sup> → glycérol + 3 ions oléate</p><p>n(oléine) = ${cs(nO, 2)}${NB}mol ; n(HO<sup>−</sup>) = ${cs(nH, 2)}${NB}mol.</p>`,
+  return { theme: 'Réactif limitant', enonce: `<p>oléine + 3 HO<sup>−</sup> → glycérol + 3 ions oléate</p><p>n(oléine) = ${cs(nO, 2)}${NB}mol ; n(HO<sup>−</sup>) = ${cs(nH, 2)}${NB}mol.</p>`,
     parties: [fq.choix('Le réactif limitant est :', [o('ol', 'l\'oléine'), o('ho', 'les ions hydroxyde')], lim, { 
-      indice: 'Compare n / coefficient : n(HO<sup>−</sup>) est à diviser par 3.',
-      solution: demo([`${fr("n(oléine)", "1")} = ${cs(nO, 2)}${NB}mol`, `${fr('n(HO<sup>−</sup>)', '3')} = ${cs(nH / 3, 3)}${NB}mol`, `> Le plus petit désigne le réactif limitant : ${lim === 'ol' ? 'l\'oléine' : 'les ions hydroxyde'}.`]) }),
-      num('Quantité d\'ions oléate attendue (3 chiffres significatifs) :', 'n<sub>attendue</sub> =', 3 * Math.min(nO, nH / 3), 'mol', {
-        diag: v => (proche(v, Math.min(nO, nH / 3), .03) ? 'Coefficient 3 de l\'ion oléate : n<sub>attendue</sub> = 3 x<sub>max</sub>.' : 'n<sub>attendue</sub> = 3 x<sub>max</sub>, avec x<sub>max</sub> donné par le réactif limitant.'),
-        solution: demo([`x<sub>max</sub> = ${cs(Math.min(nO, nH / 3), 3)}${NB}mol`, `n<sub>attendue</sub> = 3 × ${cs(Math.min(nO, nH / 3), 3)}`, `= ${cs(3 * Math.min(nO, nH / 3), 3)}${NB}mol`]) })] };
+      indice: 'Compare n / coefficient : n(HO<sup>−</sup>) est à diviser par 3.',
+      solution: demo([`${fr("n(oléine)", "1")} = ${cs(nO, 2)}${NB}mol`, `${fr('n(HO<sup>−</sup>)', '3')} = ${cs(nH / 3, 3)}${NB}mol`, `> Le plus petit désigne le réactif limitant : ${lim === 'ol' ? 'l\'oléine' : 'les ions hydroxyde'}.`]) }),
+      num('Quantité d\'ions oléate attendue (3 chiffres significatifs) :', 'n<sub>attendue</sub> =', 3 * Math.min(nO, nH / 3), 'mol', {
+        diag: v => (proche(v, Math.min(nO, nH / 3), .03) ? 'Coefficient 3 de l\'ion oléate : n<sub>attendue</sub> = 3 x<sub>max</sub>.' : 'n<sub>attendue</sub> = 3 x<sub>max</sub>, avec x<sub>max</sub> donné par le réactif limitant.'),
+        solution: demo([`x<sub>max</sub> = ${cs(Math.min(nO, nH / 3), 3)}${NB}mol`, `n<sub>attendue</sub> = 3 × ${cs(Math.min(nO, nH / 3), 3)}`, `= ${cs(3 * Math.min(nO, nH / 3), 3)}${NB}mol`]) })] };
 }
 function masseAttendue() {
   const e = hasard([E.aspirine, E.acetateIsoamyle, E.paracetamol, E.acetateButyle]), n = hasard([0.0362, 0.0275, 0.184, 0.158]), m = n * e.M;
-  return { theme: 'Masse attendue', enonce: `<p>Le réactif limitant donne x<sub>max</sub> = ${fmt(n)}${NB}mol ; coefficients tous égaux à 1. Produit : ${e.nom}, M = ${fM(e.M)}${NB}${GMOL}.</p>`,
-    parties: [num('Calcule la masse de produit attendue.', 'm<sub>attendue</sub> =', m, 'g', {
-      diag: v => (proche(v, n / e.M, .03) ? 'On multiplie : m = n × M.' : 'n<sub>attendue</sub> = x<sub>max</sub>, puis m = n × M.'),
-      solution: demo([`m<sub>attendue</sub> = ${fmt(n)} × ${fM(e.M)}`, `= ${cs(m, 3)}${NB}g`]) })] };
+  return { theme: 'Masse attendue', enonce: `<p>Le réactif limitant donne x<sub>max</sub> = ${fmt(n)}${NB}mol ; coefficients tous égaux à 1. Produit : ${e.nom}, M = ${fM(e.M)}${NB}${GMOL}.</p>`,
+    parties: [num('Calcule la masse de produit attendue.', 'm<sub>attendue</sub> =', m, 'g', {
+      diag: v => (proche(v, n / e.M, .03) ? 'On multiplie : m = n × M.' : 'n<sub>attendue</sub> = x<sub>max</sub>, puis m = n × M.'),
+      solution: demo([`m<sub>attendue</sub> = ${fmt(n)} × ${fM(e.M)}`, `= ${cs(m, 3)}${NB}g`]) })] };
 }
 function rendement() {
   const e = hasard([E.acetateIsoamyle, E.acetateButyle, E.methanoateEthyle]), ma = hasard([12.4, 18.3, 23.9]), V = Math.round(ma * hasard([.5, .6, .7, .8]) / e.d * 10) / 10;
   const m = e.d * V, r = m / ma;
-  return { theme: 'Rendement', enonce: `<p>On attend ${fmt(ma, 1)}${NB}g ${SOR.de(e.nom)} (d = ${fmt(e.d)}). On en recueille ${fmt(V, 1)}${NB}mL.</p>`,
-    parties: [num('Calcule le rendement (en %, au % près).', 'r =', r * 100, '%', { rel: 0, tol: 1.5, affiche: fmt(Math.round(r * 100)),
-      diag: v => (proche(v, V / ma * 100, .03) ? 'Le volume n\'est pas une masse : m<sub>obtenue</sub> = ρ × V.' : v > 100 ? 'Impossible : r ≤ 100 %.' : proche(v, r, .05) ? 'En pourcentage : multiplie par 100.' : 'r = m<sub>obtenue</sub> / m<sub>attendue</sub>, avec m<sub>obtenue</sub> = ρ × V.'),
-      solution: demo([`m<sub>obtenue</sub> = ${fmt(e.d)} × ${fmt(V, 1)}`, `= ${cs(m, 3)}${NB}g`, `r = ${fr(cs(m, 3), fmt(ma, 1))}`, `= ${cs(r, 2)}`, `soit ${fmt(Math.round(r * 100))}${NB}%`]) })] };
+  return { theme: 'Rendement', enonce: `<p>On attend ${fmt(ma, 1)}${NB}g ${SOR.de(e.nom)} (d = ${fmt(e.d)}). On en recueille ${fmt(V, 1)}${NB}mL.</p>`,
+    parties: [num('Calcule le rendement (en %, au % près).', 'r =', r * 100, '%', { rel: 0, tol: 1.5, affiche: fmt(Math.round(r * 100)),
+      diag: v => (proche(v, V / ma * 100, .03) ? 'Le volume n\'est pas une masse : m<sub>obtenue</sub> = ρ × V.' : v > 100 ? 'Impossible : r ≤ 100 %.' : proche(v, r, .05) ? 'En pourcentage : multiplie par 100.' : 'r = m<sub>obtenue</sub> / m<sub>attendue</sub>, avec m<sub>obtenue</sub> = ρ × V.'),
+      solution: demo([`m<sub>obtenue</sub> = ${fmt(e.d)} × ${fmt(V, 1)}`, `= ${cs(m, 3)}${NB}g`, `r = ${fr(cs(m, 3), fmt(ma, 1))}`, `= ${cs(r, 2)}`, `soit ${fmt(Math.round(r * 100))}${NB}%`]) })] };
 }
 function optimiser() {
   return hasard([
-    { theme: 'Augmenter le rendement', enonce: '<p>Estérification, réaction athermique : acide + alcool ⇄ ester + eau.</p>', parties: [fq.choix('Quel choix augmente le rendement ?', [o('ex', 'utiliser l\'alcool en excès'), o('cat', 'ajouter davantage d\'acide sulfurique'), o('t', 'chauffer plus fort')], 'ex', { colonne: true,
+    { theme: 'Augmenter le rendement', enonce: '<p>Estérification, réaction athermique : acide + alcool ⇄ ester + eau.</p>', parties: [fq.choix('Quel choix augmente le rendement ?', [o('ex', 'utiliser l\'alcool en excès'), o('cat', 'ajouter davantage d\'acide sulfurique'), o('t', 'chauffer plus fort')], 'ex', { colonne: true,
       indices: { cat: 'Le catalyseur accélère la réaction, il ne change pas l\'état final.', t: 'La température est un facteur cinétique : elle accélère la réaction, et l\'état final ne change pas, car l\'estérification est athermique.' },
       solution: '<p>Un réactif en excès déplace l\'équilibre dans le sens direct.</p>' })] },
     { theme: 'Augmenter le rendement', enonce: '<p>Dans une estérification (réaction athermique), l\'ester a la température d\'ébullition la plus basse du mélange.</p>', parties: [fq.choix('Pour augmenter le rendement, on peut :', [o('d', 'distiller l\'ester au fur et à mesure qu\'il se forme'), o('e', 'ajouter de l\'eau au mélange'), o('r', 'refroidir le mélange')], 'd', { colonne: true,
@@ -113,8 +113,8 @@ function optimiser() {
 }
 function justifier() {
   const ajout = hasard([['alcool', 'd'], ['eau', 'a'], ['acide', 'd']]);
-  return { theme: 'Quotient de réaction', enonce: `<p>Q<sub>r</sub> = ${fr('[ester] × [eau]', '[acide] × [alcool]')} ; le système est à l'équilibre (Q<sub>r</sub> = K). On ajoute ${ajout[0] === 'eau' ? 'de l\'eau' : ajout[0] === 'acide' ? 'de l\'acide' : 'de l\'alcool'}.</p>`,
-    parties: [fq.choix('Juste après l\'ajout :', [o('d', 'Q<sub>r</sub> < K : évolution dans le sens direct'), o('a', 'Q<sub>r</sub> > K : évolution dans le sens indirect'), o('k', 'Q<sub>r</sub> = K : rien ne change')], ajout[1], { colonne: true, melanger: false,
+  return { theme: 'Quotient de réaction', enonce: `<p>Q<sub>r</sub> = ${fr('[ester] × [eau]', '[acide] × [alcool]')} ; le système est à l'équilibre (Q<sub>r</sub> = K). On ajoute ${ajout[0] === 'eau' ? 'de l\'eau' : ajout[0] === 'acide' ? 'de l\'acide' : 'de l\'alcool'}.</p>`,
+    parties: [fq.choix('Juste après l\'ajout :', [o('d', 'Q<sub>r</sub> < K : évolution dans le sens direct'), o('a', 'Q<sub>r</sub> > K : évolution dans le sens indirect'), o('k', 'Q<sub>r</sub> = K : rien ne change')], ajout[1], { colonne: true, melanger: false,
       indice: `${ajout[0] === 'eau' ? 'L\'eau est au numérateur' : 'Ce réactif est au dénominateur'} de Q<sub>r</sub>.`,
       solution: ajout[1] === 'd' ? '<p>Le réactif ajouté est au dénominateur : Q<sub>r</sub> diminue, Q<sub>r</sub> < K, sens direct : plus d\'ester.</p>' : '<p>L\'eau est au numérateur : Q<sub>r</sub> augmente, Q<sub>r</sub> > K, sens indirect : l\'ester est hydrolysé.</p>' })] };
 }

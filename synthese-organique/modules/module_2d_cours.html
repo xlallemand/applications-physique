@@ -21,7 +21,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 2 · COURS 4 / 4</span>
+    <span class="er-badge">MODULE 2 · COURS 4 / 4</span>
     <h2 class="er-titre">Identifier</h2>
     <p class="er-contexte">Dernière étape : vérifier qu'on a obtenu <b>le bon produit</b> et qu'il est <b>pur</b>. La CCM permet aussi de <b>suivre</b> la transformation au cours du temps.</p>
     <div class="ph-lien-app"><p>Revois : Chromatographie sur couche mince.</p><a class="btn-small" href="../../chromatographie/index.html" target="_blank" rel="noopener">Chromatographie →</a></div>
@@ -78,11 +78,11 @@ function etape2(c_) {
       ${video('banc Kofler', 'https://www.youtube.com/watch?v=5UKnz8klOJ4')}
       <div class="cle"><p><b class="cle-titre">Spectroscopies.</b> Le spectre <b>IR</b> montre les groupes caractéristiques (C=O, O–H…) ; le spectre de <b>RMN</b> renseigne sur l'environnement des atomes d'hydrogène. On les compare à ceux du produit attendu.</p></div>
     </div>
-    ${exemple(`<p>Aspirine : θ<sub>fus</sub> = 135 °C dans les tables. Le solide obtenu fond à 128 °C.</p>
+    ${exemple(`<p>Aspirine : θ<sub>fus</sub> = 135 °C dans les tables. Le solide obtenu fond à 128 °C.</p>
       ${demo(['128 °C < 135 °C.', '> Le produit est impur : on le recristallise, puis on mesure à nouveau.'])}`)}`);
   const [t, pur] = hasard([[135, true], [126, false], [129, false]]);
   c_.aToi(carte, [
-    { titre: 'Pureté', enonce: `<p>Aspirine (θ<sub>fus</sub> = 135 °C) ; le solide obtenu fond à ${t} °C au banc Kofler.</p>`, parties: [
+    { titre: 'Pureté', enonce: `<p>Aspirine (θ<sub>fus</sub> = 135 °C) ; le solide obtenu fond à ${t} °C au banc Kofler.</p>`, parties: [
       { type: 'choix', q: 'Le solide est-il pur ?', options: [o('p', 'oui'), o('i', 'non')], bonne: pur ? 'p' : 'i', melanger: false,
         indice: 'Un solide impur fond plus bas que la valeur des tables.', solution: pur ? '<p>Il fond à la température des tables : il est pur (aux erreurs de mesure près).</p>' : '<p>Il fond plus bas que 135 °C : il est impur.</p>' },
       { type: 'choix', q: 'Dans le spectre IR d\'un ester obtenu à partir d\'un acide, l\'absence de bande large vers 2 500 à 3 200 cm<sup>−1</sup> montre :', options: [o('a', 'qu\'il ne reste pas d\'acide carboxylique'), o('e', 'qu\'il n\'y a pas d\'ester')], bonne: 'a', colonne: true,

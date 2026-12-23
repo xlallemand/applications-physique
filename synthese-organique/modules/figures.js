@@ -131,7 +131,7 @@
       <rect x="30" y="60" width="356" height="36" rx="4" fill="url(#sor-kof)"/><rect x="30" y="60" width="356" height="36" rx="4" class="synth-trait"/>${g}${T(408, 118, '°C', 'synth-txt-p', 'middle')}
       <rect x="100" y="70" width="128" height="10" rx="5" class="synth-rodage"/><path d="M228,70 l14,0 l0,10 l-14,0" class="synth-liquide"/>
       <path d="M233,40 L233,104" class="synth-trait"/><path d="M226,34 l14,0 l-7,8 z" class="synth-cle"/>
-      ${T(233, 26, 'curseur : limite poudre / liquide', 'synth-leg', 'middle')}${L(130, 80, 120, 150, 'solide (poudre)')}${L(238, 80, 260, 150, 'liquide : la substance a fondu')}
+      ${T(233, 26, 'curseur : limite poudre / liquide', 'synth-leg', 'middle')}${L(130, 80, 120, 150, 'solide (poudre)')}${L(238, 80, 260, 150, 'liquide : la substance a fondu')}
       ${T(220, 186, 'T<tspan baseline-shift="sub" font-size="8">fus</tspan> lue au curseur ; comparée à la valeur des tables', 'synth-txt-p', 'middle')}`);
   }
 

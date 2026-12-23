@@ -17,7 +17,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 1 · COURS 1 / 3</span>
+    <span class="er-badge">MODULE 1 · COURS 1 / 3</span>
     <h2 class="er-titre">Optimiser une synthèse</h2>
     <p class="er-contexte">Une synthèse doit être <b>rapide</b> (on accélère la formation du produit) et donner <b>le plus de produit possible</b> (on améliore le rendement). Exemple suivi : l'acétate d'isoamyle, à l'odeur de banane.</p>
   </div>
@@ -59,8 +59,8 @@ function etape1(c_) {
         indices: { rea: 'Il n\'apparaît pas dans l\'équation de la réaction.', pro: 'Il est introduit au départ et n\'apparaît pas dans l\'équation.' },
         solution: '<p>Introduit en petite quantité, absent de l\'équation : c\'est un catalyseur.</p>' },
       { type: 'choix', q: 'L\'estérification est athermique (elle n\'échange pas d\'énergie thermique avec l\'extérieur). Chauffer le mélange :', options: [o('v', 'accélère la réaction, sans changer le rendement'), o('r', 'augmente le rendement'), o('rien', 'ne change rien')], bonne: 'v', colonne: true,
-        indices: { r: 'L\'estérification est athermique : la température agit sur la vitesse, pas sur l\'état final.', rien: 'La température est un facteur cinétique.' },
-        solution: '<p>La température est un facteur cinétique : l\'état final est atteint plus vite. Comme l\'estérification est athermique, K ne change pas : l\'état final est le même.</p>' },
+        indices: { r: 'L\'estérification est athermique : la température agit sur la vitesse, pas sur l\'état final.', rien: 'La température est un facteur cinétique.' },
+        solution: '<p>La température est un facteur cinétique : l\'état final est atteint plus vite. Comme l\'estérification est athermique, K ne change pas : l\'état final est le même.</p>' },
       { type: 'choix', q: 'Pour accélérer la réaction, on peut aussi :', options: [o('c', 'utiliser des réactifs plus concentrés'), o('d', 'diluer le mélange avec de l\'eau'), o('f', 'refroidir le mélange')], bonne: 'c', colonne: true,
         indices: { d: 'Diluer diminue la concentration des réactifs : la réaction ralentit.', f: 'Refroidir ralentit la réaction.' },
         solution: '<p>Plus les réactifs sont concentrés, plus la réaction est rapide.</p>' }] },
@@ -74,21 +74,21 @@ function etape2(c_) {
   c_.ajouter(carte, `<div class="cours-bloc">
       <p>La quantité de produit <b>attendue</b> est celle qu'on obtiendrait si la transformation était totale (réactif limitant entièrement consommé). On en obtient moins : transformation non totale, pertes lors du traitement…</p>
       <div class="cle"><p><b class="cle-titre">Rendement.</b></p>
-        <p class="crs-formule">r = ${fr(ix('n', 'obtenue'), ix('n', 'attendue'))} = ${fr(ix('m', 'obtenue'), ix('m', 'attendue'))}</p>
-        <p>Sans unité, entre 0 et 1, souvent écrit en pourcentage : r = 0,65 = 65 %.</p></div>
+        <p class="crs-formule">r = ${fr(ix('n', 'obtenue'), ix('n', 'attendue'))} = ${fr(ix('m', 'obtenue'), ix('m', 'attendue'))}</p>
+        <p>Sans unité, entre 0 et 1, souvent écrit en pourcentage : r = 0,65 = 65 %.</p></div>
     </div>
-    ${exemple(`<p>On attend m<sub>attendue</sub> = 23,9 g d'acétate d'isoamyle ; on en recueille m<sub>obtenue</sub> = 15,5 g.</p>
-      ${demo([`r = ${fr(ix('m', 'obtenue'), ix('m', 'attendue'))}`, `= ${fr('15,5', '23,9')}`, `= ${c('0,649')}`, '> Soit 65 %.'])}`)}`);
+    ${exemple(`<p>On attend m<sub>attendue</sub> = 23,9 g d'acétate d'isoamyle ; on en recueille m<sub>obtenue</sub> = 15,5 g.</p>
+      ${demo([`r = ${fr(ix('m', 'obtenue'), ix('m', 'attendue'))}`, `= ${fr('15,5', '23,9')}`, `= ${c('0,649')}`, '> Soit 65 %.'])}`)}`);
   const [ma, mo] = hasard([[23.9, 18.2], [7.0, 5.2], [10.4, 8.6], [12.8, 9.0], [4.4, 2.9]]);
   const r = mo / ma;
   c_.aToi(carte, [
     { titre: 'Calcule un rendement', enonce: `<p>Masse attendue : ${fmt(ma, 1)} g ; masse obtenue : ${fmt(mo, 1)} g.</p>`, parties: [
-      { type: 'nombre', q: 'Calcule le rendement r (en pourcentage, au % près).', label: 'r =', valeur: r * 100, tol: 1, signe: false, unite: '%' + CALC,
-        diag: v => (proche(v, ma / mo * 100, .03) ? 'C\'est l\'inverse : r = m<sub>obtenue</sub> / m<sub>attendue</sub> (toujours inférieur à 100 %).' : proche(v, r, .03) ? 'Exprime-le en pourcentage : multiplie par 100.' : 'r = m<sub>obtenue</sub> / m<sub>attendue</sub>.'),
-        solution: demo([`r = ${fr(fmt(mo, 1), fmt(ma, 1))}`, `= ${cs(r, 2)}`, `soit ${fmt(Math.round(r * 100))} %`]) },
-      { type: 'choix', q: 'Un élève trouve r = 115 %. Que penser ?', options: [o('err', 'c\'est impossible : il faut revoir le calcul de la quantité attendue'), o('ok', 'la synthèse est très réussie')], bonne: 'err', colonne: true,
+      { type: 'nombre', q: 'Calcule le rendement r (en pourcentage, au % près).', label: 'r =', valeur: r * 100, tol: 1, signe: false, unite: '%' + CALC,
+        diag: v => (proche(v, ma / mo * 100, .03) ? 'C\'est l\'inverse : r = m<sub>obtenue</sub> / m<sub>attendue</sub> (toujours inférieur à 100 %).' : proche(v, r, .03) ? 'Exprime-le en pourcentage : multiplie par 100.' : 'r = m<sub>obtenue</sub> / m<sub>attendue</sub>.'),
+        solution: demo([`r = ${fr(fmt(mo, 1), fmt(ma, 1))}`, `= ${cs(r, 2)}`, `soit ${fmt(Math.round(r * 100))} %`]) },
+      { type: 'choix', q: 'Un élève trouve r = 115 %. Que penser ?', options: [o('err', 'c\'est impossible : il faut revoir le calcul de la quantité attendue'), o('ok', 'la synthèse est très réussie')], bonne: 'err', colonne: true,
         indice: 'On ne peut pas obtenir plus que ce que donne une transformation totale.',
-        solution: '<p>r ≤ 1 : un rendement supérieur à 100 % vient d\'une erreur (réactif limitant, masse molaire) ou d\'un produit impur (mouillé).</p>' }] },
+        solution: '<p>r ≤ 1 : un rendement supérieur à 100 % vient d\'une erreur (réactif limitant, masse molaire) ou d\'un produit impur (mouillé).</p>' }] },
   ]);
   return carte;
 }
@@ -97,22 +97,22 @@ function etape2(c_) {
 function etape3(c_) {
   const carte = c_.carte('3. Augmenter le rendement');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <p>L'estérification est <b>non totale</b> : à l'état final, Q<sub>r</sub> = K. Deux moyens de former plus d'ester :</p>
+      <p>L'estérification est <b>non totale</b> : à l'état final, Q<sub>r</sub> = K. Deux moyens de former plus d'ester :</p>
       <ul class="er-liste"><li>mettre un <b>réactif en excès</b> (le moins cher, souvent l'alcool ou l'acide) ;</li>
         <li><b>éliminer un produit</b> au fur et à mesure qu'il se forme : distiller l'ester (s'il a la température d'ébullition la plus basse) ou piéger l'eau (Dean-Stark, module 2).</li></ul>
       <div class="cle"><p><b class="cle-titre">Justification.</b></p>
-        <p class="crs-formule">Q<sub>r</sub> = ${fr('[ester] × [eau]', '[acide] × [alcool]')}</p>
+        <p class="crs-formule">Q<sub>r</sub> = ${fr('[ester] × [eau]', '[acide] × [alcool]')}</p>
         <p>Ajouter un réactif ou retirer un produit <b>diminue Q<sub>r</sub></b> : Q<sub>r</sub> < K, le système évolue dans le <b>sens direct</b> pour que Q<sub>r</sub> remonte vers K. On <b>déplace l'équilibre</b> : il se forme plus d'ester.</p></div>
     </div>
-    ${exemple(`<p>Estérification de l'acide éthanoïque par l'éthanol, K = 4 (pour 1 mol d'acide) :</p>
-      ${demo(['Mélange équimolaire (1 mol d\'alcool) :', '> x<sub>f</sub> = 0,67 mol, r = 67 %.', 'Alcool en excès (3 mol d\'alcool) :', '> x<sub>f</sub> = 0,90 mol, r = 90 %.', 'L\'excès d\'alcool diminue Q<sub>r</sub> :', '> la réaction avance plus loin dans le sens direct.'])}`)}`);
+    ${exemple(`<p>Estérification de l'acide éthanoïque par l'éthanol, K = 4 (pour 1 mol d'acide) :</p>
+      ${demo(['Mélange équimolaire (1 mol d\'alcool) :', '> x<sub>f</sub> = 0,67 mol, r = 67 %.', 'Alcool en excès (3 mol d\'alcool) :', '> x<sub>f</sub> = 0,90 mol, r = 90 %.', 'L\'excès d\'alcool diminue Q<sub>r</sub> :', '> la réaction avance plus loin dans le sens direct.'])}`)}`);
   c_.aToi(carte, [
     { titre: 'Déplacer l\'équilibre', parties: [
       { type: 'choix', q: 'On ajoute un excès d\'acide éthanoïque. À l\'instant de l\'ajout :', options: [o('d', 'Q<sub>r</sub> diminue : Q<sub>r</sub> < K'), o('a', 'Q<sub>r</sub> augmente : Q<sub>r</sub> > K'), o('k', 'K augmente')], bonne: 'd', melanger: false,
         indices: { a: 'L\'acide est au dénominateur de Q<sub>r</sub>.', k: 'K ne dépend que de la température.' },
         solution: '<p>L\'acide est au dénominateur : Q<sub>r</sub> diminue et devient inférieur à K.</p>' },
       { type: 'choix', q: 'Le système évolue alors :', options: [o('dir', 'dans le sens direct : il se forme plus d\'ester'), o('ind', 'dans le sens indirect'), o('non', 'il n\'évolue plus')], bonne: 'dir', colonne: true, melanger: false,
-        indices: { ind: 'Q<sub>r</sub> < K : Q<sub>r</sub> doit augmenter, donc les produits se forment.', non: 'Q<sub>r</sub> ≠ K : le système n\'est plus à l\'équilibre.' },
+        indices: { ind: 'Q<sub>r</sub> < K : Q<sub>r</sub> doit augmenter, donc les produits se forment.', non: 'Q<sub>r</sub> ≠ K : le système n\'est plus à l\'équilibre.' },
         solution: '<p>Q<sub>r</sub> < K : évolution dans le sens direct, le rendement augmente.</p>' },
       { type: 'choix', q: 'Lequel de ces gestes augmente aussi le rendement ?', options: [o('el', 'éliminer l\'eau au fur et à mesure (Dean-Stark)'), o('cat', 'ajouter plus d\'acide sulfurique'), o('ch', 'chauffer plus longtemps à l\'équilibre')], bonne: 'el', colonne: true,
         indices: { cat: 'Un catalyseur accélère la réaction mais ne change pas l\'état final.', ch: 'À l\'équilibre, chauffer plus longtemps ne change rien.' },
@@ -124,7 +124,7 @@ function etape3(c_) {
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
   c_.ajouter(carte, `<div class="cle"><p>Accélérer : température (chauffage à reflux), concentration des réactifs, catalyseur (absent de l'équation, quelques gouttes). Pour l'estérification, athermique, cela ne change pas le rendement.</p></div>
-    <div class="cle"><p class="crs-formule">r = ${fr(ix('n', 'obtenue'), ix('n', 'attendue'))} = ${fr(ix('m', 'obtenue'), ix('m', 'attendue'))}</p><p>0 ≤ r ≤ 1.</p></div>
+    <div class="cle"><p class="crs-formule">r = ${fr(ix('n', 'obtenue'), ix('n', 'attendue'))} = ${fr(ix('m', 'obtenue'), ix('m', 'attendue'))}</p><p>0 ≤ r ≤ 1.</p></div>
     <div class="cle"><p>Augmenter le rendement : <b>excès d'un réactif</b> ou <b>élimination d'un produit</b>. Q<sub>r</sub> diminue, Q<sub>r</sub> < K : évolution dans le sens direct (on déplace l'équilibre).</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1b_cours.html">Cours : quantités de matière →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#optimiser">Fiche récapitulative</a></div>`);

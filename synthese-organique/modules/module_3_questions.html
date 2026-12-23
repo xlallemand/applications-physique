@@ -115,9 +115,9 @@ function ua() {
 
   const u = Mp / Mt;
   return { theme: 'Utilisation atomique', enonce: `<p>Synthèse ${SOR.de(nom)} : ${eq}.</p>`,
-    parties: [fq.nombre('Calcule l\'utilisation atomique (2 chiffres significatifs).', 'UA =', u, '', { rel: .02, signe: false, calc: true, affiche: cs(u, 2),
-      diag: v => (proche(v, Mt / Mp, .03) ? 'C\'est l\'inverse : le produit désiré est au numérateur.' : proche(v, u * 100, .03) ? 'UA est un nombre entre 0 et 1.' : Mp > 900 && proche(v, 304 / 396, .03) ? 'Tiens compte du coefficient 3 du savon.' : 'UA = M(produit désiré) / M(tous les produits).'),
-      solution: demo([`UA = ${fr(detail[0], detail[1])}`, `= ${cs(u, 2)}`]) })] };
+    parties: [fq.nombre('Calcule l\'utilisation atomique (2 chiffres significatifs).', 'UA =', u, '', { rel: .02, signe: false, calc: true, affiche: cs(u, 2),
+      diag: v => (proche(v, Mt / Mp, .03) ? 'C\'est l\'inverse : le produit désiré est au numérateur.' : proche(v, u * 100, .03) ? 'UA est un nombre entre 0 et 1.' : Mp > 900 && proche(v, 304 / 396, .03) ? 'Tiens compte du coefficient 3 du savon.' : 'UA = M(produit désiré) / M(tous les produits).'),
+      solution: demo([`UA = ${fr(detail[0], detail[1])}`, `= ${cs(u, 2)}`]) })] };
 }
 function motif() {
   const [mono, mot, nom] = hasard([['CH<sub>2</sub>=CHCl', '–CH<sub>2</sub>–CHCl–', 'PVC'], ['CH<sub>2</sub>=CH–CH<sub>3</sub>', '–CH<sub>2</sub>–CH(CH<sub>3</sub>)–', 'polypropylène'], ['CF<sub>2</sub>=CF<sub>2</sub>', '–CF<sub>2</sub>–CF<sub>2</sub>–', 'PTFE (téflon)'], ['CH<sub>2</sub>=CH<sub>2</sub>', '–CH<sub>2</sub>–CH<sub>2</sub>–', 'polyéthylène']]);
@@ -130,11 +130,11 @@ function motif() {
 }
 function vert() {
   return hasard([
-    () => ({ theme: 'Chimie verte', enonce: '<p>Deux procédés donnent le même produit. Procédé A : UA = 0,45, rendement 70 %, solvant chloré. Procédé B : UA = 0,92, rendement 72 %, dans l\'eau.</p>',
+    () => ({ theme: 'Chimie verte', enonce: '<p>Deux procédés donnent le même produit. Procédé A : UA = 0,45, rendement 70 %, solvant chloré. Procédé B : UA = 0,92, rendement 72 %, dans l\'eau.</p>',
       parties: [fq.choix('Quel procédé respecte le mieux la chimie verte ?', [o('b', 'le procédé B'), o('a', 'le procédé A')], 'b', { 
         indice: 'Compare les déchets (UA) et les solvants.', solution: '<p>B : UA proche de 1 (peu de sous-produits) et l\'eau comme solvant.</p>' })] }),
     () => ({ theme: 'Chimie verte', parties: [fq.choix('Quelle réaction a toujours une utilisation atomique égale à 1 ?', [o('a', 'une addition'), o('s', 'une substitution'), o('e', 'une élimination')], 'a', { 
-      indices: { s: 'Le groupe remplacé part dans un autre produit.', e: 'Une petite molécule est éliminée.' }, solution: '<p>Addition : tous les atomes des réactifs sont dans un seul produit, UA = 1.</p>' })] }),
+      indices: { s: 'Le groupe remplacé part dans un autre produit.', e: 'Une petite molécule est éliminée.' }, solution: '<p>Addition : tous les atomes des réactifs sont dans un seul produit, UA = 1.</p>' })] }),
     () => ({ theme: 'Chimie verte', parties: [fq.choix('Remplacer un réactif en excès par un catalyseur rend un procédé plus « vert » car :', [o('c', 'le catalyseur n\'est pas consommé : moins de déchets'), o('r', 'le catalyseur augmente le rendement'), o('t', 'le catalyseur augmente la température')], 'c', { colonne: true,
       indices: { r: 'Un catalyseur accélère la réaction sans changer l\'état final.', t: 'Il ne change pas la température.' }, solution: '<p>Un catalyseur est utilisé en petite quantité et régénéré : moins de déchets (et souvent moins d\'énergie).</p>' })] }),
   ])();
