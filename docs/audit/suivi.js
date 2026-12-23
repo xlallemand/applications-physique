@@ -563,7 +563,9 @@ window.SUIVI = {
    "dossier": "equations-en-physique",
    "titre": "Équations en physique",
    "groupe": "Autres applications",
-   "etape": "a-auditer"
+   "etape": "choix",
+   "prefixe": "EQ",
+   "note": "5 propositions"
   },
   {
    "dossier": "equations-physique-mobile",
