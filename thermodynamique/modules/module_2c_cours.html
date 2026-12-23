@@ -88,7 +88,7 @@ function etape3(c_) {
   const [W, Qf] = hasard([[150, 450], [200, 500], [80, 320]]);
   c_.aToi(carte, [
     { titre: 'Bilan sur un cycle', enonce: `<p>Sur un cycle, le fluide d'un réfrigérateur reçoit W = ${fmt(W)} J du moteur et Q<sub>f</sub> = ${fmt(Qf)} J de l'intérieur.</p>`, parties: [
-      { type: 'choix', q: 'Sur un cycle, la variation d\'énergie interne du fluide vaut :', options: [o('0', 'ΔU = 0'), o('p', 'ΔU > 0'), o('n', 'ΔU < 0')], bonne: '0', melanger: false,
+      { type: 'choix', q: 'Sur un cycle, la variation d\'énergie interne du fluide vaut :', options: [o('0', 'ΔU = 0'), o('p', 'ΔU > 0'), o('n', 'ΔU < 0')], bonne: '0',
         indice: 'Le fluide revient dans son état initial.', solution: '<p>Le fluide fait un cycle : ΔU = 0.</p>' },
       { type: 'nombre', q: 'Calcule Q<sub>c</sub>, avec son signe.', label: 'Q<sub>c</sub> =', valeur: -(W + Qf), tol: .5, unite: 'J',
         diag: v => (proche(v, W + Qf, .01) ? 'Le fluide cède cette énergie à la pièce : Q<sub>c</sub> est négatif.' : proche(v, -(Qf - W), .01) || proche(v, Qf - W, .01) ? 'W et Q<sub>f</sub> sont tous les deux reçus : ils s\'ajoutent.' : 'W + Q<sub>f</sub> + Q<sub>c</sub> = 0.'),

@@ -50,7 +50,7 @@ function etape1(c_) {
     ['Un four à 200 °C contient un gâteau à 20 °C. Le transfert thermique se fait :', 'f', [o('f', 'du four vers le gâteau'), o('g', 'du gâteau vers le four')], 'Le four est plus chaud que le gâteau.']]);
   c_.aToi(carte, [
     { titre: 'Sens du transfert', parties: [
-      { type: 'choix', q: txt, options: opts, bonne, melanger: false, colonne: true, indice: ind, solution: `<p>${ind}</p>` },
+      { type: 'choix', q: txt, options: opts, bonne, colonne: true, indice: ind, solution: `<p>${ind}</p>` },
       { type: 'choix', q: 'Le transfert s\'arrête quand :', options: [o('t', 'les deux corps ont la même température'), o('e', 'les deux corps ont la même énergie interne'), o('f', 'le corps chaud est devenu froid')], bonne: 't', colonne: true,
         indice: 'C\'est la température qui fixe le sens du transfert.', solution: '<p>À l\'équilibre thermique, les températures sont égales.</p>' }] },
   ]);
@@ -76,8 +76,8 @@ function etape2(c_) {
   const ind = { r: 'Seul le rayonnement traverse le vide.', cd: 'Le métal transmet l\'énergie de proche en proche, sans que la matière se déplace.', cv: 'C\'est le fluide lui-même qui se déplace.' };
   c_.aToi(carte, [
     { titre: 'Reconnais le mode', parties: [
-      { type: 'choix', q: cas[0] + ' Mode de transfert principal :', options: [o('cd', 'conduction'), o('cv', 'convection'), o('r', 'rayonnement')], bonne: cas[1], melanger: false, indice: ind[cas[1]], solution: `<p>${ind[cas[1]]}</p>` },
-      { type: 'choix', q: 'Quel mode de transfert peut se faire dans le vide ?', options: [o('cd', 'conduction'), o('cv', 'convection'), o('r', 'rayonnement')], bonne: 'r', melanger: false,
+      { type: 'choix', q: cas[0] + ' Mode de transfert principal :', options: [o('cd', 'conduction'), o('cv', 'convection'), o('r', 'rayonnement')], bonne: cas[1], indice: ind[cas[1]], solution: `<p>${ind[cas[1]]}</p>` },
+      { type: 'choix', q: 'Quel mode de transfert peut se faire dans le vide ?', options: [o('cd', 'conduction'), o('cv', 'convection'), o('r', 'rayonnement')], bonne: 'r',
         indice: 'Conduction et convection ont besoin de matière.', solution: '<p>Le rayonnement : une onde électromagnétique se propage dans le vide.</p>' }] },
   ], 'Ce qu\'il faut retenir →');
   return carte;

@@ -53,8 +53,8 @@ function tau() {
 }
 function verifier() {
   return { theme: 'Vérifier une solution', enonce: `<p>On propose T = A ${E_T} + B comme solution de ${dd('T')} + ${fr('T', 'τ')} = ${fr(Tth, 'τ')}. En remplaçant, les termes en ${E_T} s'annulent et il reste ${fr('B', 'τ')} = ${fr(Tth, 'τ')}.</p>`,
-    parties: [fq.choix('On en déduit :', [o('a', `B = ${Tth}`), o('b', 'B = 0'), o('c', `B = ${T0}`)], 'a', { melanger: false, indice: 'Multiplie les deux membres par τ.', solution: `<p>B = ${Tth} : la température tend vers celle du thermostat.</p>` }),
-      fq.choix(`Avec T(0) = ${T0}, la constante A vaut :`, [o('a', `A = ${T0} − ${Tth}`), o('b', `A = ${T0}`), o('c', `A = ${Tth} − ${T0}`)], 'a', { melanger: false, indice: `T(0) = A e<sup>0</sup> + ${Tth} = A + ${Tth}.`, solution: `<p>${T0} = A + ${Tth}, donc A = ${T0} − ${Tth}.</p>` })] };
+    parties: [fq.choix('On en déduit :', [o('a', `B = ${Tth}`), o('b', 'B = 0'), o('c', `B = ${T0}`)], 'a', { indice: 'Multiplie les deux membres par τ.', solution: `<p>B = ${Tth} : la température tend vers celle du thermostat.</p>` }),
+      fq.choix(`Avec T(0) = ${T0}, la constante A vaut :`, [o('a', `A = ${T0} − ${Tth}`), o('b', `A = ${T0}`), o('c', `A = ${Tth} − ${T0}`)], 'a', { indice: `T(0) = A e<sup>0</sup> + ${Tth} = A + ${Tth}.`, solution: `<p>${T0} = A + ${Tth}, donc A = ${T0} − ${Tth}.</p>` })] };
 }
 function limites() {
   const [a, b] = hasard([[85, 20], [5, 22], [60, -18]]);
@@ -101,7 +101,7 @@ function plusVite() {
     ['On souffle sur la soupe (h plus grand). τ :', 'd', 'τ = mc/(hS) : h augmente, τ diminue : la soupe refroidit plus vite.'],
     ['On verse le café dans une assiette (S plus grande). τ :', 'd', 'S augmente, τ diminue.'],
     ['On prend deux fois plus de café dans la même tasse… et la même surface d\'échange. τ :', 'm', 'm double, τ double : il refroidit plus lentement.']]);
-  return { theme: 'Refroidir plus vite', parties: [fq.choix(q, [o('d', 'diminue'), o('m', 'augmente'), o('i', 'ne change pas')], b, { melanger: false, indice: ind, solution: `<p>${ind}</p>` })] };
+  return { theme: 'Refroidir plus vite', parties: [fq.choix(q, [o('d', 'diminue'), o('m', 'augmente'), o('i', 'ne change pas')], b, { indice: ind, solution: `<p>${ind}</p>` })] };
 }
 
 TH.serie({

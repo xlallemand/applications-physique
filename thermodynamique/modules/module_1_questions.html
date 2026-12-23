@@ -74,7 +74,7 @@ function changement() {
   const [t1, t2] = hasard([[17, 34], [20, 40], [15, 30]]);
   const k = (t2 + K0) / (t1 + K0);
   return { theme: 'Effet d\'un changement', enonce: `<p>Un gaz enfermé dans un récipient rigide passe de ${fmt(t1)} °C à ${fmt(t2)} °C.</p>`,
-    parties: [fq.choix('Sa pression :', [o('d', 'double'), o('p', 'augmente un peu, sans doubler'), o('i', 'ne change pas')], 'p', { melanger: false,
+    parties: [fq.choix('Sa pression :', [o('d', 'double'), o('p', 'augmente un peu, sans doubler'), o('i', 'ne change pas')], 'p', { 
         indices: { d: 'La température double en °C, pas en kelvins : c\'est T en K qui compte dans PV = nRT.', i: 'À volume constant, P est proportionnelle à T (en K).' }, solution: `<p>T passe de ${fmt(t1 + 273)} K à ${fmt(t2 + 273)} K : P est multipliée par ${cs(k, 3)} seulement.</p>` }),
       nb('Par combien la pression est-elle multipliée ?', 'facteur :', k, '', { rel: .005, cs: 3,
         diag: v => (proche(v, 2, .01) ? 'Les températures doivent être en kelvins.' : `Facteur = ${fr('T<sub>2</sub>', 'T<sub>1</sub>')} en kelvins.`), solution: demo([`${fr('P<sub>2</sub>', 'P<sub>1</sub>')} = ${fr('T<sub>2</sub>', 'T<sub>1</sub>')}`, `= ${fr(fmt(t2 + K0), fmt(t1 + K0))}`, `≈ ${cs(k, 3)}`]) })] };
@@ -85,7 +85,7 @@ function volumeMolaire() {
   return { theme: 'Volume molaire', parties: [nb(`Calcule le volume molaire d'un gaz à ${fmt(th)} °C sous ${fmt(Pb)} bar, en L·mol<sup>−1</sup>.`, 'V<sub>m</sub> =', Vm, 'L·mol<sup>−1</sup>', { rel: .01, cs: 3,
       diag: v => (proche(v, Vm / 1e3, .02) ? 'Convertis les m<sup>3</sup>·mol<sup>−1</sup> en L·mol<sup>−1</sup>.' : `V<sub>m</sub> = ${fr('RT', 'P')}, T en K, P en Pa.`),
       solution: demo([`V<sub>m</sub> = ${fr('RT', 'P')}`, `= ${fr(`8,31 × ${fmt(th + K0)}`, `${fmt(Pb)} × 10<sup>5</sup>`)}`, `≈ ${cs(Vm, 3)} L·mol<sup>−1</sup>`]) }),
-    fq.choix('Ce volume molaire dépend-il de la nature du gaz ?', [o('n', 'non'), o('o', 'oui')], 'n', { melanger: false, indice: 'Loi d\'Avogadro-Ampère : V<sub>m</sub> = RT/P.', solution: '<p>Non : même V<sub>m</sub> pour tous les gaz dans les mêmes conditions.</p>' })] };
+    fq.choix('Ce volume molaire dépend-il de la nature du gaz ?', [o('o', 'oui'), o('n', 'non')], 'n', { melanger: false, indice: 'Loi d\'Avogadro-Ampère : V<sub>m</sub> = RT/P.', solution: '<p>Non : même V<sub>m</sub> pour tous les gaz dans les mêmes conditions.</p>' })] };
 }
 function masseVolumique() {
   const [lieu, Pb, th] = hasard([['au niveau de la mer (1,0 bar, 20 °C)', 1.0, 20], ['au sommet de l\'Everest (0,30 bar, −40 °C)', 0.30, -40], ['dans un pneu (2,5 bar, 25 °C)', 2.5, 25]]);
@@ -106,7 +106,7 @@ function montgolfiere() {
   const th = hasard([80, 90, 100, 120]);
   const k = (20 + K0) / (th + K0);
   return { theme: 'Montgolfière', enonce: `<p>L'air d'une montgolfière ouverte en bas est chauffé de 20 °C à ${fmt(th)} °C ; la pression reste la même.</p>`,
-    parties: [fq.choix('La masse volumique de l\'air intérieur :', [o('d', 'diminue'), o('a', 'augmente'), o('i', 'ne change pas')], 'd', { melanger: false, indice: 'ρ = PM/(RT) : à P constante, ρ diminue quand T augmente.', solution: '<p>ρ diminue : l\'air chaud est moins dense.</p>' }),
+    parties: [fq.choix('La masse volumique de l\'air intérieur :', [o('d', 'diminue'), o('a', 'augmente'), o('i', 'ne change pas')], 'd', { indice: 'ρ = PM/(RT) : à P constante, ρ diminue quand T augmente.', solution: '<p>ρ diminue : l\'air chaud est moins dense.</p>' }),
       nb('Quelle fraction de la masse d\'air initiale reste dans l\'enveloppe ? (nombre entre 0 et 1)', 'fraction :', k, '', { rel: .01,
         diag: v => (proche(v, 20 / th, .03) ? 'Températures en kelvins.' : proche(v, 1 / k, .02) ? 'C\'est l\'inverse.' : `m est proportionnelle à ρ, donc à 1/T : ${fr('T<sub>froid</sub>', 'T<sub>chaud</sub>')}.`),
         solution: demo([`${fr('m<sub>chaud</sub>', 'm<sub>froid</sub>')} = ${fr('T<sub>froid</sub>', 'T<sub>chaud</sub>')}`, `= ${fr('293', fmt(th + 273))}`, `≈ ${cs(k, 2)}`]) })] };

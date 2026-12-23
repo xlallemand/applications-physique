@@ -49,12 +49,12 @@ function sens() {
     ['On plonge une cuillère froide dans un thé chaud. Le transfert thermique se fait :', 't', [o('t', 'du thé vers la cuillère'), o('c', 'de la cuillère vers le thé')], 'Du corps chaud vers le corps froid.'],
     ['Un glaçon fond dans un verre d\'eau. Le système {glaçon} :', 'r', [o('r', 'reçoit un transfert thermique Q > 0'), o('c', 'cède un transfert thermique Q < 0')], 'L\'eau est plus chaude que le glaçon : il reçoit de l\'énergie.'],
     ['Un transfert thermique entre deux corps s\'arrête quand :', 'e', [o('e', 'leurs températures sont égales'), o('u', 'leurs énergies internes sont égales'), o('m', 'leurs masses sont égales')], 'Équilibre thermique : même température.']]);
-  return { theme: 'Sens du transfert', parties: [fq.choix(q, opts, b, { melanger: false, colonne: true, indice: ind, solution: `<p>${ind}</p>` })] };
+  return { theme: 'Sens du transfert', parties: [fq.choix(q, opts, b, { colonne: true, indice: ind, solution: `<p>${ind}</p>` })] };
 }
 function mode() {
   const [q, b] = hasard([['Les mains tendues vers un feu de camp se réchauffent.', 'r'], ['L\'air chaud monte au-dessus d\'un radiateur.', 'cv'], ['Le manche métallique d\'une poêle chauffe.', 'cd'], ['L\'énergie du Soleil arrive sur Terre.', 'r'], ['Le vent froid refroidit la peau.', 'cv']]);
   const ind = { r: 'Onde électromagnétique : pas besoin de contact ni de matière.', cv: 'Le fluide se déplace.', cd: 'De proche en proche, sans transport de matière.' };
-  return { theme: 'Mode de transfert', parties: [fq.choix(q + ' Mode de transfert principal :', [o('cd', 'conduction'), o('cv', 'convection'), o('r', 'rayonnement')], b, { melanger: false, indice: ind[b], solution: `<p>${ind[b]}</p>` })] };
+  return { theme: 'Mode de transfert', parties: [fq.choix(q + ' Mode de transfert principal :', [o('cd', 'conduction'), o('cv', 'convection'), o('r', 'rayonnement')], b, { indice: ind[b], solution: `<p>${ind[b]}</p>` })] };
 }
 function signes() {
   const [txt, W, Q, ind] = hasard([
@@ -64,7 +64,7 @@ function signes() {
     ['Le fluide d\'un réfrigérateur reçoit le travail du compresseur et prend de l\'énergie aux aliments. Échanges avec le compresseur (W) et avec les aliments (Q).', 'p', 'p', 'W > 0 (reçu du compresseur) ; Q > 0 (pris aux aliments, plus chauds que le fluide).']]);
   const opt = () => [o('p', '> 0'), o('n', '< 0'), o('z', '= 0')];
   return { theme: 'Signes de W et Q', enonce: `<p>${txt}</p>`,
-    parties: [fq.choix('W', opt(), W, { melanger: false, indice: ind, solution: `<p>${ind}</p>` }), fq.choix('Q', opt(), Q, { melanger: false, indice: ind })] };
+    parties: [fq.choix('W', opt(), W, { indice: ind, solution: `<p>${ind}</p>` }), fq.choix('Q', opt(), Q, { melanger: false, indice: ind })] };
 }
 function premier() {
   const [txt, W, Q] = hasard([['Un gaz reçoit un travail de 400 J et cède 150 J au milieu extérieur.', 400, -150], ['Un moteur électrique reçoit 1 200 J de travail électrique et cède 300 J à l\'air.', 1200, -300], ['Un gaz reçoit 250 J par transfert thermique et fournit un travail de 100 J.', -100, 250]]);

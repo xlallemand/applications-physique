@@ -32,8 +32,8 @@ function sens() {
   const [ti, te, nom] = hasard([[20, 5, 'la maison'], [4, 25, 'le réfrigérateur'], [19, -2, 'la pièce']]);
   const sort = ti > te;
   return { theme: 'Sens du flux', enonce: `<p>Une paroi sépare l'intérieur de ${nom} (${fmt(ti)} °C) de l'extérieur (${fmt(te)} °C).</p>`,
-    parties: [fq.choix('Le flux thermique traverse la paroi :', [o('s', 'de l\'intérieur vers l\'extérieur'), o('e', 'de l\'extérieur vers l\'intérieur')], sort ? 's' : 'e', { melanger: false, indice: 'Toujours du côté chaud vers le côté froid.', solution: `<p>Du côté chaud (${fmt(Math.max(ti, te))} °C) vers le côté froid.</p>` }),
-      fq.choix('Par quel mode principal ?', [o('cd', 'conduction'), o('cv', 'convection'), o('r', 'rayonnement')], 'cd', { melanger: false, indice: 'Dans un solide, de proche en proche.', solution: '<p>Par conduction dans la paroi.</p>' })] };
+    parties: [fq.choix('Le flux thermique traverse la paroi :', [o('s', 'de l\'intérieur vers l\'extérieur'), o('e', 'de l\'extérieur vers l\'intérieur')], sort ? 's' : 'e', { indice: 'Toujours du côté chaud vers le côté froid.', solution: `<p>Du côté chaud (${fmt(Math.max(ti, te))} °C) vers le côté froid.</p>` }),
+      fq.choix('Par quel mode principal ?', [o('cd', 'conduction'), o('cv', 'convection'), o('r', 'rayonnement')], 'cd', { indice: 'Dans un solide, de proche en proche.', solution: '<p>Par conduction dans la paroi.</p>' })] };
 }
 function flux() {
   const [R, ti, te] = hasard([[0.177, 20, 5], [0.050, 19, -1], [0.30, 21, 6], [9.4e-2, 20, 0]]);
@@ -67,7 +67,7 @@ function effet() {
     ['On double l\'épaisseur d\'un isolant (même ΔT). Le flux est :', 'd', `${Rth} = e/(λS) double, donc Φ est divisé par 2.`],
     ['On double la surface d\'une baie vitrée (même vitrage, même ΔT). Le flux est :', 'm', `${Rth} = e/(λS) est divisée par 2, donc Φ double.`],
     ['L\'écart de température entre l\'intérieur et l\'extérieur double. Le flux est :', 'm', `Φ = ΔT / ${Rth} : il double.`]]);
-  return { theme: 'Effet d\'un changement', parties: [fq.choix(q, [o('m', 'multiplié par 2'), o('d', 'divisé par 2'), o('i', 'inchangé')], b, { melanger: false, indice: ind, solution: `<p>${ind}</p>` })] };
+  return { theme: 'Effet d\'un changement', parties: [fq.choix(q, [o('m', 'multiplié par 2'), o('d', 'divisé par 2'), o('i', 'inchangé')], b, { indice: ind, solution: `<p>${ind}</p>` })] };
 }
 function couches() {
   const [r, ti, te] = hasard([[[0.039, 0.125, 0.013], 20, 5], [[0.020, 0.30, 0.010], 19, -5], [[0.050, 0.20], 21, 1]]);

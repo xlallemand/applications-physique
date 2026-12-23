@@ -53,7 +53,7 @@ function etape1(c_) {
       { type: 'nombre', q: 'Calcule le flux Φ reçu par l\'objet (avec son signe).', label: 'Φ =', valeur: phi, tol: .05, unite: 'W',
         diag: v => (proche(v, -phi, .01) ? `Attention au signe : Φ = h S (${Tth} − T).` : `Φ = h S (${Tth} − T).`),
         solution: demo([`Φ = h S (${Tth} − T)`, `= ${fmt(hS)} × (${fmt(Tt)} − (${fmt(T)}))`, `= ${fmt(phi)} W`]) },
-      { type: 'choix', q: 'La température de l\'objet va :', options: [o('m', 'augmenter'), o('d', 'diminuer')], bonne: phi > 0 ? 'm' : 'd', melanger: false,
+      { type: 'choix', q: 'La température de l\'objet va :', options: [o('m', 'augmenter'), o('d', 'diminuer')], bonne: phi > 0 ? 'm' : 'd',
         indice: 'Φ > 0 : l\'objet reçoit de l\'énergie ; Φ < 0 : il en cède.', solution: `<p>Φ ${phi > 0 ? '> 0 : l\'objet reçoit de l\'énergie, il se réchauffe' : '< 0 : l\'objet cède de l\'énergie, il refroidit'}.</p>` }] },
   ]);
   return carte;
@@ -73,7 +73,7 @@ function etape2(c_) {
   const tau = mg * 1e-3 * cm / (h * S);
   c_.aToi(carte, [
     { titre: 'Équation et temps caractéristique', parties: [
-      { type: 'choix', q: 'Quelle équation différentielle vérifie la température T du système ?', options: [o('a', `${dd('T')} + ${fr(`T − ${Tth}`, 'τ')} = 0`), o('b', `${dd('T')} − ${fr(`T − ${Tth}`, 'τ')} = 0`), o('c', `${dd('T')} + τ (T − ${Tth}) = 0`)], bonne: 'a', melanger: false,
+      { type: 'choix', q: 'Quelle équation différentielle vérifie la température T du système ?', options: [o('a', `${dd('T')} + ${fr(`T − ${Tth}`, 'τ')} = 0`), o('b', `${dd('T')} − ${fr(`T − ${Tth}`, 'τ')} = 0`), o('c', `${dd('T')} + τ (T − ${Tth}) = 0`)], bonne: 'a',
         indice: `${dd('T')} = ${fr('h S', 'm c')} (${Tth} − T) = −${fr('1', 'τ')} (T − ${Tth}).`, solution: `<p>${dd('T')} + ${fr(`T − ${Tth}`, 'τ')} = 0, avec τ = mc/(hS).</p>` },
       { type: 'nombre', q: `Calcule τ pour m = ${fmt(mg)} g, c = ${fmt(cm)} ${UNITES.c}, h = ${fmt(h)} ${UNITES.h}, S = ${fmt(S)} m<sup>2</sup>.`, label: 'τ =', valeur: tau, rel: .01, unite: 's' + CALC, signe: false,
         diag: v => (proche(v, tau * 1e3, .02) ? 'La masse doit être en kg.' : proche(v, h * S / (mg * 1e-3 * cm), .02) ? 'C\'est l\'inverse : τ = mc / (hS).' : 'τ = mc / (hS).'),

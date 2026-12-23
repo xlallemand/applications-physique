@@ -47,7 +47,7 @@ function etape1(c_) {
     ${exemple(demo([`P<sub>T</sub> = p<sub>s</sub> × π${RT2}`, `p<sub>T</sub> = ${fr('P<sub>T</sub>', `4π${RT2}`)}`, `= ${fr(`p<sub>s</sub> π${RT2}`, `4π${RT2}`)}`, `= ${c(fr('p<sub>s</sub>', '4'))}`]))}`);
   c_.aToi(carte, [
     { titre: 'Questions 1 et 2', parties: [
-      { type: 'choix', q: '1. La puissance P<sub>T</sub> reçue par la Terre est :', options: [o('d', `P<sub>T</sub> = p<sub>s</sub> × π${RT2}`), o('s', `P<sub>T</sub> = p<sub>s</sub> × 4π${RT2}`), o('r', 'P<sub>T</sub> = p<sub>s</sub> × R<sub>T</sub>')], bonne: 'd', melanger: false,
+      { type: 'choix', q: '1. La puissance P<sub>T</sub> reçue par la Terre est :', options: [o('d', `P<sub>T</sub> = p<sub>s</sub> × π${RT2}`), o('s', `P<sub>T</sub> = p<sub>s</sub> × 4π${RT2}`), o('r', 'P<sub>T</sub> = p<sub>s</sub> × R<sub>T</sub>')], bonne: 'd',
         indice: 'Les rayons interceptés par la Terre sont ceux qui traversent un disque de rayon R<sub>T</sub>.', solution: `<p>P<sub>T</sub> = p<sub>s</sub> × π${RT2} (surface du disque).</p>` },
       { type: 'nombre', q: '2. Calcule p<sub>T</sub>, puissance surfacique moyenne reçue par la surface de la Terre.', label: 'p<sub>T</sub> =', valeur: 340, tol: 1, unite: UNITES.p, signe: false,
         diag: v => (proche(v, 1360, .01) ? 'Cette puissance se répartit sur toute la sphère : 4 fois la surface du disque.' : proche(v, 680, .01) ? 'La sphère a une surface 4 fois plus grande que le disque (pas 2).' : 'p<sub>T</sub> = p<sub>s</sub> / 4.'),
@@ -90,7 +90,7 @@ function etape3(c_) {
   const T = Math.pow(340 / SIGMA, .25);
   c_.aToi(carte, [
     { titre: 'Questions 5 et 6', parties: [
-      { type: 'choix', q: '5. Qu\'est-ce qui explique l\'écart entre −18 °C et 15 °C ?', options: [o('s', 'l\'effet de serre'), o('a', 'l\'albédo'), o('n', 'l\'énergie du noyau terrestre')], bonne: 's', melanger: false,
+      { type: 'choix', q: '5. Qu\'est-ce qui explique l\'écart entre −18 °C et 15 °C ?', options: [o('s', 'l\'effet de serre'), o('a', 'l\'albédo'), o('n', 'l\'énergie du noyau terrestre')], bonne: 's',
         indice: 'Le calcul n\'a pas tenu compte de l\'atmosphère, qui renvoie de l\'infrarouge vers le sol.', solution: '<p>L\'effet de serre : l\'atmosphère renvoie vers le sol une partie de l\'infrarouge qu\'il émet.</p>' },
       { type: 'nombre', q: '6. Sans albédo (toute la puissance reçue est absorbée), quelle serait la température de la Terre, en kelvins ?', label: 'T =', valeur: T, rel: .006, unite: 'K' + CALC, signe: false,
         diag: v => (proche(v, Math.pow(238 / SIGMA, .25), .01) ? 'Sans albédo, la Terre absorbe 100 % : p<sub>abs</sub> = 340 W·m<sup>−2</sup>.' : `T = ${rac4(fr('340', 'σ'))}.`),

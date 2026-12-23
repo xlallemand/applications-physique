@@ -119,7 +119,7 @@ function etape3(c_) {
     ['On double la quantité de gaz, à volume et température constants. La pression est :', 'm', 'P = nRT/V : n double, donc P double.']]);
   c_.aToi(carte, [
     { titre: 'Prévois', parties: [
-      { type: 'choix', q: cas[0], options: [o('m', 'multipliée par 2'), o('d', 'divisée par 2'), o('i', 'inchangée')], bonne: cas[1], melanger: false, indice: cas[2], solution: `<p>${cas[2]}</p>` },
+      { type: 'choix', q: cas[0], options: [o('m', 'multipliée par 2'), o('d', 'divisée par 2'), o('i', 'inchangée')], bonne: cas[1], indice: cas[2], solution: `<p>${cas[2]}</p>` },
       { type: 'choix', q: 'Dans quel cas le modèle du gaz parfait risque-t-il de ne plus convenir ?', options: [o('a', 'gaz très comprimé (200 bar)'), o('b', 'air dans une pièce (1 bar)'), o('c', 'gaz chaud à 1 bar')], bonne: 'a',
         indice: 'Le modèle ne convient plus quand les particules sont serrées : pression ou masse volumique élevée.', solution: '<p>À 200 bar, les particules sont très proches : leur taille et leurs interactions ne sont plus négligeables.</p>' }] },
   ], 'Ce qu\'il faut retenir →');

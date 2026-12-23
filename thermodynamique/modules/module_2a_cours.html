@@ -47,9 +47,9 @@ function etape1(c_) {
     ${exemple(demo(['Une casserole d\'eau passe de 20 °C à 80 °C', '> donc :', 'ses molécules s\'agitent davantage', '> donc :', `${c('ΔU > 0')} : son énergie interne augmente`]))}`);
   c_.aToi(carte, [
     { titre: 'Signe de ΔU', parties: [
-      { type: 'choix', q: 'Une canette sortie du réfrigérateur se réchauffe dans la pièce. Sa variation d\'énergie interne est :', options: [o('p', 'positive'), o('n', 'négative'), o('z', 'nulle')], bonne: 'p', melanger: false,
+      { type: 'choix', q: 'Une canette sortie du réfrigérateur se réchauffe dans la pièce. Sa variation d\'énergie interne est :', options: [o('p', 'positive'), o('n', 'négative'), o('z', 'nulle')], bonne: 'p',
         indice: 'Sa température augmente : l\'agitation de ses particules augmente.', solution: '<p>T augmente, donc U augmente : ΔU > 0.</p>' },
-      { type: 'choix', q: 'Un café refroidit sur la table. Son énergie interne :', options: [o('a', 'augmente'), o('d', 'diminue'), o('i', 'ne change pas')], bonne: 'd', melanger: false,
+      { type: 'choix', q: 'Un café refroidit sur la table. Son énergie interne :', options: [o('a', 'augmente'), o('d', 'diminue'), o('i', 'ne change pas')], bonne: 'd',
         indice: 'Sa température baisse.', solution: '<p>T diminue, donc U diminue : ΔU < 0.</p>' }] },
   ]);
   return carte;

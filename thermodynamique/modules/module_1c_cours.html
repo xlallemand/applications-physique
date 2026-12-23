@@ -90,7 +90,7 @@ function etape3(c_) {
   const k = (20 + K0) / (th + K0);
   c_.aToi(carte, [
     { titre: 'Compare', parties: [
-      { type: 'choix', q: 'On chauffe l\'air d\'une montgolfière, ouverte en bas. La masse d\'air contenue dans l\'enveloppe :', options: [o('d', 'diminue'), o('a', 'augmente'), o('i', 'ne change pas')], bonne: 'd', melanger: false,
+      { type: 'choix', q: 'On chauffe l\'air d\'une montgolfière, ouverte en bas. La masse d\'air contenue dans l\'enveloppe :', options: [o('d', 'diminue'), o('a', 'augmente'), o('i', 'ne change pas')], bonne: 'd',
         indice: 'À P constante, ρ = PM/(RT) diminue quand T augmente ; le volume de l\'enveloppe ne change pas.', solution: '<p>ρ diminue, le volume est le même : la masse d\'air diminue (de l\'air sort par l\'ouverture).</p>' },
       { type: 'nombre', q: `Par combien est multipliée la masse volumique de l'air quand on le chauffe de 20 °C à ${fmt(th)} °C (à pression constante) ?`, label: 'facteur :', valeur: k, rel: .01, unite: CALC, signe: false,
         diag: v => (proche(v, 20 / th, .03) ? 'Les températures doivent être en kelvins.' : proche(v, 1 / k, .02) ? 'C\'est l\'inverse : ρ est inversement proportionnelle à T.' : `ρ est proportionnelle à 1/T : facteur = ${fr('T<sub>froid</sub>', 'T<sub>chaud</sub>')}.`),

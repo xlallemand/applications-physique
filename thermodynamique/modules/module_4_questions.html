@@ -81,7 +81,7 @@ function influence() {
     ['La banquise fond et laisse place à l\'océan. L\'albédo diminue et la température d\'équilibre :', 'm', 'Moins de rayonnement réfléchi, plus d\'absorbé : T augmente.'],
     ['Une éruption volcanique envoie des aérosols clairs qui augmentent l\'albédo de la Terre. La température d\'équilibre :', 'd', 'Plus de rayonnement réfléchi : T diminue.'],
     ['La déforestation remplace des forêts (α ≈ 0,15) par des sols clairs (α ≈ 0,35). Localement, la température d\'équilibre :', 'd', 'L\'albédo augmente : moins d\'énergie absorbée.']]);
-  return { theme: 'Influence de l\'albédo', parties: [fq.choix(q, [o('m', 'augmente'), o('d', 'diminue'), o('i', 'ne change pas')], b, { melanger: false, indice: ind, solution: `<p>${ind}</p>` })] };
+  return { theme: 'Influence de l\'albédo', parties: [fq.choix(q, [o('m', 'augmente'), o('d', 'diminue'), o('i', 'ne change pas')], b, { indice: ind, solution: `<p>${ind}</p>` })] };
 }
 function serre() {
   const [q, b, opts, ind] = hasard([
