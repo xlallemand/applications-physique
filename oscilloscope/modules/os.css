@@ -231,6 +231,10 @@ sub, sup { font-size: .7em; line-height: 0; }
   .os-manip-osc .os-manip-fig { position: sticky; top: 16px; }
 }
 
+/* mot, bouton « i » et point : jamais séparés, sans espace avant le point */
+.os-lie { white-space: nowrap; }
+.os-lie .bul-info { margin: 0 -6px 0 -4px; }   /* zone tactile de 36 px, sans blanc visible autour du rond */
+
 /* ---------- Réglages de l'écran (CH1, CH2, Time) ----------
    écrits dans le dessin ; sur téléphone, sous l'écran à taille normale */
 .osc-regl { display: none; }
