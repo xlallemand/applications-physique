@@ -126,6 +126,8 @@
     zone.querySelectorAll('[data-o]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.o === id)));
     zone.querySelectorAll('[data-s]').forEach(s => { s.hidden = s.dataset.s !== id; });
     corps.scrollTop = 0;
+    // téléphone : enceinte réduite quand le graphique est affiché (gp.css), la figure se redessine (ResizeObserver)
+    zone.querySelector('.gp-sim').classList.toggle('gp-avec-graphe', id === 'graphe');
     if (id === 'graphe') dessinerGraphe();
   }
   zone.querySelectorAll('[data-o]').forEach(b => { b.onclick = () => onglet(b.dataset.o); });
@@ -481,13 +483,15 @@
   function disposer() {
     const etroit = W < 560;
     const bas = Hc - (etroit ? 34 : 44);              // fond de l'enceinte
-    const x0 = W * (etroit ? 0.19 : 0.17), x1 = W * (etroit ? 0.54 : 0.5);
+    // figure basse (petit téléphone, ou graphique affiché) : valeur de P à côté du manomètre ; graphique affiché : pas de pompe
+    const serre = etroit && Hc < 240, sansPompe = etroit && zone.querySelector('.gp-avec-graphe');
+    const x0 = W * (sansPompe ? 0.1 : etroit ? 0.19 : 0.17), x1 = W * (sansPompe ? 0.46 : etroit ? 0.54 : 0.5);
     const haut = Math.max(28, Hc * 0.1);              // position du piston pour V = 5 L
-    const r = Math.max(30, Math.min(W * 0.13, Hc * 0.19, 88));
+    const r = serre ? Math.min(34, Hc * 0.19) : Math.max(30, Math.min(W * 0.13, Hc * 0.19, 88));
     L = {
-      etroit, bas, x0, x1, haut, mur: 5,
+      etroit, serre, sansPompe, bas, x0, x1, haut, mur: 5,
       hMax: bas - haut,
-      man: { x: Math.min(W - r - 8, x1 + (W - x1) * 0.55), y: r + 16, r },
+      man: { x: serre ? x1 + r + 26 : Math.min(W - r - 8, x1 + (W - x1) * 0.55), y: r + (serre ? 4 : 16), r },
       th: { y: bas - 13, x0: x1 - 22, x1: W - 10 },
       pompe: { x: W * 0.02, w: Math.max(22, W * 0.07), h: Math.min(130, Hc * 0.42) },
       txt: etroit ? 11 : 13,
@@ -572,7 +576,7 @@
     if (!L || !W) return;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, Hc);
-    dessinerPompe();
+    if (!L.sansPompe) dessinerPompe();
     dessinerRechaud();
     dessinerEnceinte();
     dessinerManometre();
@@ -687,7 +691,7 @@
     // tuyau du manomètre jusqu'à l'enceinte
     const yT = bas - 46;
     ctx.strokeStyle = C['ink-2']; ctx.lineWidth = 4;
-    const xt = x1 + Math.max(16, (m.x - m.r - x1) * 0.45);
+    const xt = x1 + Math.max(L.serre ? 13 : 16, (m.x - m.r - x1) * 0.45);
     ctx.beginPath(); ctx.moveTo(m.x - m.r, m.y); ctx.lineTo(xt, m.y); ctx.lineTo(xt, yT); ctx.lineTo(x1, yT); ctx.stroke();
     // cadran
     ctx.fillStyle = C.sheet; ctx.strokeStyle = C.ink; ctx.lineWidth = 2.5;
@@ -708,6 +712,16 @@
     const l1 = `P = ${texte(bar(S.P))}`, l2 = `= ${texte(cs(S.P, 3))}${NB}Pa`;
     ctx.font = `800 ${L.txt + 1}px ${POLICE}`;
     const lg = Math.max(ctx.measureText(l1).width, ctx.measureText(l2).width);
+    if (L.serre) {
+      const x = m.x + m.r + 6;
+      if (x + lg > W - 2) {                                             // pas la place à droite : P en bar seulement, sous le cadran
+        txt(l1, m.x, m.y + m.r + L.txt + 3, { align: 'center', gras: true, coul: C['accent-ink'], taille: L.txt + 1 });
+        return;
+      }
+      txt(l1, x, m.y + 2, { gras: true, coul: C['accent-ink'], taille: L.txt + 1 });
+      txt(l2, x, m.y + L.txt + 5, { taille: L.txt - 1, coul: C.ink });
+      return;
+    }
     const xc = Math.min(m.x, W - 4 - lg / 2), y1 = m.y + m.r + L.txt + 6;
     txt(l1, xc, y1, { align: 'center', gras: true, coul: C['accent-ink'], taille: L.txt + 1 });
     txt(l2, xc, y1 + L.txt + 3, { align: 'center', taille: L.txt - 1, coul: C.ink });
@@ -738,7 +752,7 @@
     txt('°C', xg1 + 2, y - 11, { taille: f, gras: true });
     txt('K', xg1 + 2, y + 9 + f, { taille: f, gras: true });
     txt(`θ = ${thetaTxt(S.theta)}   T = ${kelvins(T())}`, xg1, y - 13 - f - 4, { align: 'right', gras: true, coul: C['accent-ink'], taille: L.txt + 1 });
-    txt('Thermomètre', xg1, y - 13 - 2 * f - 12, { align: 'right', taille: L.txt - 2 });
+    if (!L.serre) txt('Thermomètre', xg1, y - 13 - 2 * f - 12, { align: 'right', taille: L.txt - 2 });
   }
 
   /* ---------- Glisser le piston (souris, doigt) ---------- */
@@ -818,12 +832,14 @@
   function construireGraphe() {
     const s = sec('graphe');
     s.innerHTML = `<div class="gp-seg gp-gtype" role="group" aria-label="Graphique">${Object.keys(GRAPHES).map(k => `<button type="button" data-g="${k}" aria-pressed="false">${GRAPHES[k].nom}</button>`).join('')}</div>
-      <div class="gp-g-opt"><div class="gp-seg gp-axe" role="group" aria-label="Axe des températures" data-a="axeT"><button type="button" data-axe="C" aria-pressed="false">θ en °C</button><button type="button" data-axe="K" aria-pressed="false">T en K</button></div>
+      <div class="gp-g-opt"><select class="gp-gselect" data-a="gSel" aria-label="Graphique">${Object.keys(GRAPHES).map(k => `<option value="${k}">${GRAPHES[k].nom}</option>`).join('')}</select><div class="gp-seg gp-axe" role="group" aria-label="Axe des températures" data-a="axeT"><button type="button" data-axe="C" aria-pressed="false">θ en °C</button><button type="button" data-axe="K" aria-pressed="false">T en K</button></div>
         <button type="button" class="btn-small" data-a="prol" aria-pressed="false">Prolonger la droite</button></div>
       <svg class="gp-graphe" data-a="svg" viewBox="0 0 300 200" role="img" aria-label="Graphique"></svg>
       <p class="gp-petit" data-a="gTxt"></p>
       <div class="gp-g-bas"><button type="button" class="btn-small" data-a="gMode">Régler le simulateur</button><button type="button" class="btn-small" data-a="gEff">Effacer les points</button></div>`;
-    s.querySelectorAll('[data-g]').forEach(b => { b.onclick = () => { S.graphe = b.dataset.g; S.prolonger = false; majGrapheUI(); dessinerGraphe(); }; });
+    const choisir = k => { S.graphe = k; S.prolonger = false; majGrapheUI(); dessinerGraphe(); };
+    s.querySelectorAll('[data-g]').forEach(b => { b.onclick = () => choisir(b.dataset.g); });
+    $('gSel').onchange = () => choisir($('gSel').value);              // téléphone : liste à la place des quatre boutons
     s.querySelectorAll('[data-axe]').forEach(b => { b.onclick = () => { S.axeT = b.dataset.axe; majGrapheUI(); dessinerGraphe(); }; });
     $('prol').onclick = () => { S.prolonger = !S.prolonger; majGrapheUI(); dessinerGraphe(); verifierDefis(); };
     $('gEff').onclick = () => { S.efface = H.length; enregistrer(); };
@@ -834,10 +850,11 @@
     const s = sec('graphe'), temp = S.graphe === 'PT' || S.graphe === 'VT';
     s.querySelectorAll('[data-g]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.g === S.graphe)));
     s.querySelectorAll('[data-axe]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.axe === S.axeT)));
+    $('gSel').value = S.graphe;
     $('axeT').hidden = !temp;
     $('prol').hidden = S.graphe === 'PV';
     $('prol').setAttribute('aria-pressed', String(S.prolonger));
-    $('prol').textContent = S.prolonger ? 'Ne plus prolonger' : 'Prolonger la droite';
+    $('prol').innerHTML = S.prolonger ? '<span class="gp-long">Ne plus prolonger</span><span class="gp-court">Ne plus prolonger</span>' : '<span class="gp-long">Prolonger la droite</span><span class="gp-court">Prolonger</span>';
     const g = GRAPHES[S.graphe];
     $('gMode').textContent = `Grandeur constante${NB}: ${MODES[g.mode].nom}`;
     $('gMode').hidden = S.mode === g.mode;

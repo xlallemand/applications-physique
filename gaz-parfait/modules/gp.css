@@ -103,7 +103,8 @@ body { margin: 0; }
 .gp-vit button { min-height: 40px; font-size: .82rem; }
 .gp-fleches { align-self: flex-start; min-height: 40px; }
 
-/* graphique */
+/* graphique (téléphone : liste déroulante à la place des quatre boutons) */
+.gp-gselect { display: none; }
 .gp-gtype button { font-size: .8rem; padding: 4px 4px; }
 .gp-g-opt { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .gp-g-opt .gp-seg { flex: 1 1 auto; }
@@ -235,5 +236,16 @@ body { margin: 0; }
   .gp-onglets button { flex: none; min-height: 40px; padding: 4px 10px; font-size: .78rem; }
   .gp-q, .gp-defi, .gp-bilan { font-size: .84rem; }
   .gp-petit { font-size: .8rem; }
+  /* graphique affiché : enceinte réduite, la courbe entière reste visible pendant qu'on chauffe */
+  .gp-sim.gp-avec-graphe { grid-template-rows: minmax(0, 330px) minmax(0, 1fr); }
+  .gp-avec-graphe .gp-eq-micro { display: none; }
+  .gp-avec-graphe .gp-fig { min-height: 140px; }
+  .gp-gtype { display: none; }
+  .gp-gselect { display: block; flex: 0 1 104px; min-width: 0; min-height: 40px; padding: 4px 6px; border: 1.5px solid var(--paper-3); border-radius: 12px; background: var(--sheet); color: var(--ink); font: 800 1rem var(--font-sans); }
+  .gp-g-opt { gap: 4px; flex-wrap: nowrap; }
+  .gp-g-opt .gp-seg { flex-wrap: nowrap; flex: 1 1 0; min-width: 0; }
+  .gp-g-opt .gp-seg button { padding: 4px; font-size: .78rem; }
+  .gp-g-opt .btn-small { padding: 4px 8px; font-size: .78rem; }
+  .gp-sec[data-s="graphe"] { gap: 4px; }
 }
 @media (pointer: coarse) { .gp-pas { min-height: 44px; } }
