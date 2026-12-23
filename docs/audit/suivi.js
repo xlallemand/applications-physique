@@ -665,10 +665,10 @@ window.SUIVI = {
    "dossier": "lecture-graphique",
    "titre": "Lecture graphique",
    "groupe": "Autres applications",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "LG",
-   "note": "Premier tour : 4 validées, 0 à modifier, 1 refusées",
-   "depart": "929a1ba"
+   "depart": "929a1ba",
+   "note": "4 modifications"
   },
   {
    "dossier": "lentilles",

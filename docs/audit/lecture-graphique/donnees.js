@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "lecture-graphique",
  "titre": "Audit : lecture graphique",
  "date": "23/12/2026, branche TSpe",
- "resume": "<p>Bonne application : la méthode est claire, la règle fonctionne bien et les 20 graphiques sont justes. Il manque de la variété (toujours les mêmes graphiques, toujours des axes qui partent de zéro) et un corrigé quand l'élève passe une question.</p><p><b>5 propositions</b> (LG-01 à LG-05). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>4 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>Les deux entraînements passent de 10 à 11 questions. La solution affichée peut être demandée à chaque étape. L'outil est partagé avec « Période et fréquence » et « Puissance active » : leurs pages s'ouvrent sans erreur et restent inchangées.</p>",
  "verifie": [
   "19 des 20 questions résolues de bout en bout avec des distances calculées au millimètre : tableau accepté, calcul accepté, résultat à moins de 2 % de la valeur tracée, 3 points sur 3. La 20e (voix, valeur maximale) est seulement relue.",
   "Cours, fiche et exemples relus : mesures et calculs justes.",
@@ -22,10 +22,11 @@ window.AUDIT = {
    "ou": "modules/lgtools.js (poserQuestion, lancerQuiz)",
    "page": "modules/module_2.html",
    "commit": "",
-   "avant": "",
-   "apres": "",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« Afficher la solution » remplace « Passer » et reste proposé aux étapes 2 et 3 : règle placée pour l'échelle, puis pour la grandeur, tableau rempli, un calcul par ligne, « Question suivante ». La question rapporte 0 point."
   },
   {
    "id": "LG-02",
@@ -38,10 +39,11 @@ window.AUDIT = {
    "ou": "modules/lgtools.js, module_1, 2, 3.html",
    "page": "modules/module_3.html",
    "commit": "",
-   "avant": "",
-   "apres": "",
+   "avant": "captures/02.jpg",
+   "apres": "captures/02-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Entraînement 1 : pic d'émission d'une DEL sur un axe de 400 à 700 nm. Entraînement 2 : eau chauffée, axe de 20 à 100 °C. Le tableau donne un écart, puis une étape 3 demande la valeur ; répondre l'écart seul a son propre message. Cours : une règle et un « À toi » (salle chauffée, axe de 12 à 22 °C) ; la règle est aussi dans « À retenir » et sur la fiche."
   },
   {
    "id": "LG-03",
@@ -73,7 +75,8 @@ window.AUDIT = {
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Période, amplitude, décalage et point à lire sont tirés dans une plage propre à chaque situation, et l'ordre est mélangé à chaque partie. Il n'y a donc plus de difficulté progressive à l'intérieur d'un entraînement."
   },
   {
    "id": "LG-05",
@@ -86,10 +89,12 @@ window.AUDIT = {
    "ou": "modules/fiche_1.html",
    "page": "modules/fiche_1.html",
    "commit": "",
-   "avant": "",
-   "apres": "",
+   "avant": "captures/05.jpg",
+   "apres": "captures/05-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Deux lignes de calcul avec de vraies fractions, et insécables corrigées."
   }
- ]
+ ],
+ "phase": "resultat"
 };
