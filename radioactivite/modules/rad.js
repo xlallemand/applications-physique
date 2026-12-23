@@ -588,9 +588,9 @@
   const nuc = (A, Z, s) => `<span class="rad-nuc"><span class="rad-az"><span>${A}</span><span>${typeof Z === 'number' ? signe(Z) : Z}</span></span><span class="rad-s">${s}</span></span>`;
   // particules émises
   const PARTICULES = {
-    alpha: { A: 4, Z: 2, s: 'He', nom: 'noyau d\'hélium', type: 'α' },
-    moins: { A: 0, Z: -1, s: 'e', nom: 'électron', type: 'β<sup>−</sup>' },
-    plus: { A: 0, Z: 1, s: 'e', nom: 'positron (positon)', type: 'β<sup>+</sup>' },
+    alpha: { A: 4, Z: 2, s: 'He', nom: 'noyau d\'hélium', type: 'α (alpha)' },
+    moins: { A: 0, Z: -1, s: 'e', nom: 'électron', type: 'β<sup>−</sup> (bêta moins)' },
+    plus: { A: 0, Z: 1, s: 'e', nom: 'positron (positon)', type: 'β<sup>+</sup> (bêta plus)' },
   };
   const n = (A, Z, s) => ({ A, Z, s: s || symboleDe(Z) });
   const nucDe = x => (typeof x === 'string' ? `<span class="rad-s">${x}</span>` : nuc(x.A, x.Z, x.s));        // 'γ' : rayonnement
@@ -632,7 +632,7 @@
     ['g', 'd'].forEach(c => {
       cotes[c].forEach((x, i) => {
         if (i) morceaux.push('<span class="rad-plus">+</span>');
-        if (x === 'γ') { morceaux.push('<span class="rad-s">γ</span>'); return; }
+        if (x === 'γ') { morceaux.push('<span class="rad-s">γ (gamma)</span>'); return; }
         const inc = x.inc || '';
         const A = inc.includes('A') ? `<span data-c="${c}${i}A"></span>` : x.A;
         const Z = inc.includes('Z') ? `<span data-c="${c}${i}Z"></span>` : signe(x.Z);
@@ -1095,7 +1095,7 @@
   const PLAN = [
     { n: 1, titre: 'Noyau et radioactivité', desc: 'Radioactivité naturelle et artificielle, symbole <sup>A</sup><sub>Z</sub>X d\'un noyau, isotopes', fiche: 'fiche_1',
       parties: [{ nom: 'Noyau et radioactivité', simulation: 'module_1_simulation', cours: 'module_1_cours', questions: 'module_1_questions', noms: { simulation: 'Activité : qu\'est-ce que la radioactivité ?' } }] },
-    { n: 2, titre: 'Types de radioactivité et équations', desc: 'α, β<sup>−</sup>, β<sup>+</sup>, particule émise, conservation de A et de Z, rayonnement γ', fiche: 'fiche_2',
+    { n: 2, titre: 'Types de radioactivité et équations', desc: 'α (alpha), β<sup>−</sup> (bêta moins), β<sup>+</sup> (bêta plus), particule émise, conservation de A et de Z, rayonnement γ (gamma)', fiche: 'fiche_2',
       sousModules: true,
       parties: [
         { nom: 'Les trois types de radioactivité', slug: 'types', cours: 'module_2a_cours', noms: { cours: 'Cours : les trois types de radioactivité' } },

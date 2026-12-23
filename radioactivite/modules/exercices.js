@@ -45,8 +45,8 @@
   const nombre = (q, label, valeur, unite, correction, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, correction, signe: false }, opts);
   const scient = (q, label, valeur, unite, correction, opts) => Object.assign({ type: 'sci', q, label, valeur, unite, correction, cs: 2, rel: .02 }, opts);
   const donnees = l => `<p class="ph-donnees">Données : ${l.join(' ; ')}.</p>`;
-  const TYPES = [o('alpha', 'α'), o('moins', 'β<sup>−</sup>'), o('plus', 'β<sup>+</sup>')];
-  const IND_TYPES = { alpha: 'α : on trouve He (noyau d\'hélium) dans l\'équation.', moins: 'β<sup>−</sup> : on trouve e avec −1 en bas (électron).', plus: 'β<sup>+</sup> : on trouve e avec +1 en bas (positron).' };
+  const TYPES = [o('alpha', 'α (alpha)'), o('moins', 'β<sup>−</sup> (bêta moins)'), o('plus', 'β<sup>+</sup> (bêta plus)')];
+  const IND_TYPES = { alpha: 'α (alpha) : on trouve He (noyau d\'hélium) dans l\'équation.', moins: 'β<sup>−</sup> (bêta moins) : on trouve e avec −1 en bas (électron).', plus: 'β<sup>+</sup> (bêta plus) : on trouve e avec +1 en bas (positron).' };
   const DEF_DEMIVIE = choix('Donne la définition de la demi-vie t<sub>1/2</sub> (ou période radioactive).',
     [o('ok', 'la durée au bout de laquelle le nombre de noyaux radioactifs est divisé par 2'), o('tout', 'la durée au bout de laquelle tous les noyaux se sont désintégrés'), o('moitie', 'la moitié de la durée de vie d\'un noyau')], 'ok',
     '<p>La demi-vie t<sub>1/2</sub> est la durée au bout de laquelle le nombre de noyaux radioactifs (ou l\'activité) est <b>divisé par 2</b>.</p>',
@@ -99,13 +99,13 @@
     ['f', equation([n(12, 7)], [n(0, 1, 'e'), n(12, 6)]), 'plus'],
     ['g', equation([n(14, 6)], [n(0, -1, 'e'), n(14, 7)]), 'moins'],
   ];
-  const NOM_PART = { alpha: `radioactivité α, particule noyau d'hélium ${nuc(4, 2, 'He')}`, moins: `radioactivité β<sup>−</sup>, particule électron ${nuc(0, -1, 'e')}`, plus: `radioactivité β<sup>+</sup>, particule positron ${nuc(0, 1, 'e')}` };
-  const OPTS1 = [o('alpha', 'α : noyau d\'hélium'), o('moins', 'β<sup>−</sup> : électron'), o('plus', 'β<sup>+</sup> : positron')];
+  const NOM_PART = { alpha: `radioactivité α (alpha), particule noyau d'hélium ${nuc(4, 2, 'He')}`, moins: `radioactivité β<sup>−</sup> (bêta moins), particule électron ${nuc(0, -1, 'e')}`, plus: `radioactivité β<sup>+</sup> (bêta plus), particule positron ${nuc(0, 1, 'e')}` };
+  const OPTS1 = [o('alpha', 'α (alpha) : noyau d\'hélium'), o('moins', 'β<sup>−</sup> (bêta moins) : électron'), o('plus', 'β<sup>+</sup> (bêta plus) : positron')];
   const grille1 = (lignes, q) => ({ type: 'grille', q, options: OPTS1,
     lignes: lignes.map(([id, eq, t]) => ({ id, label: `${id}) ${L(eq)}`, bonne: t, indices: IND_TYPES })),
     correction: lignes.map(([id, eq, t]) => `<p>${id}) ${L(eq)} : ${NOM_PART[t]}.</p>`).join('') });
   const ex1 = {
-    id: '1', groupe: 'noyau', titre: 'Exercice 1 : type de radioactivité', desc: 'Sept équations : α, β<sup>−</sup> ou β<sup>+</sup>, et la particule émise',
+    id: '1', groupe: 'noyau', titre: 'Exercice 1 : type de radioactivité', desc: 'Sept équations : α (alpha), β<sup>−</sup> (bêta moins) ou β<sup>+</sup> (bêta plus), et la particule émise',
     contexte: `<p class="er-contexte">Indiquer pour chaque réaction suivante le type de radioactivité et la nature des particules émises.</p>
       ${EQ1.map(([id, eq]) => `<p class="ph-calc">${id}) ${L(eq)}</p>`).join('')}`,
     parties: () => [grille1(EQ1.slice(0, 4), 'Réactions a) à d) : type de radioactivité et particule émise.'), grille1(EQ1.slice(4), 'Réactions e) à g).')],
@@ -113,12 +113,12 @@
 
   /* ---------- Exercice 2 : nature et symbole de la particule ---------- */
   const OPTS2 = [o('alpha', `${L(nuc(4, 2, 'He'))} noyau d'hélium`), o('moins', `${L(nuc(0, -1, 'e'))} électron`), o('plus', `${L(nuc(0, 1, 'e'))} positron`)];
-  const part2 = (lettre, t, nom) => choix(`${lettre}) ${nom}`, OPTS2, t, `<p>${{ alpha: `α : noyau d'hélium ${L(nuc(4, 2, 'He'))}`, moins: `β<sup>−</sup> : électron ${L(nuc(0, -1, 'e'))}`, plus: `β<sup>+</sup> : positron ${L(nuc(0, 1, 'e'))}` }[t]}.</p>`,
-    { melanger: false, colonne: true, indices: { alpha: 'Le noyau d\'hélium est la particule α.', moins: 'L\'électron (Z = −1) est la particule β<sup>−</sup>.', plus: 'Le positron (Z = +1) est la particule β<sup>+</sup>.' } });
+  const part2 = (lettre, t, nom) => choix(`${lettre}) ${nom}`, OPTS2, t, `<p>${{ alpha: `α (alpha) : noyau d'hélium ${L(nuc(4, 2, 'He'))}`, moins: `β<sup>−</sup> (bêta moins) : électron ${L(nuc(0, -1, 'e'))}`, plus: `β<sup>+</sup> (bêta plus) : positron ${L(nuc(0, 1, 'e'))}` }[t]}.</p>`,
+    { melanger: false, colonne: true, indices: { alpha: 'Le noyau d\'hélium est la particule α (alpha).', moins: 'L\'électron (Z = −1) est la particule β<sup>−</sup> (bêta moins).', plus: 'Le positron (Z = +1) est la particule β<sup>+</sup> (bêta plus).' } });
   const ex2 = {
-    id: '2', groupe: 'noyau', titre: 'Exercice 2 : particule émise', desc: 'Nature et symbole de la particule pour β<sup>+</sup>, α et β<sup>−</sup>',
-    contexte: '<p class="er-contexte">Donner la nature et le symbole de la particule émise lors d\'une désintégration : a) β<sup>+</sup> ; b) α ; c) β<sup>−</sup>.</p>',
-    parties: () => [part2('a', 'plus', 'β<sup>+</sup>'), part2('b', 'alpha', 'α'), part2('c', 'moins', 'β<sup>−</sup>')],
+    id: '2', groupe: 'noyau', titre: 'Exercice 2 : particule émise', desc: 'Nature et symbole de la particule pour β<sup>+</sup> (bêta plus), α (alpha) et β<sup>−</sup> (bêta moins)',
+    contexte: '<p class="er-contexte">Donner la nature et le symbole de la particule émise lors d\'une désintégration : a) β<sup>+</sup> (bêta plus) ; b) α (alpha) ; c) β<sup>−</sup> (bêta moins).</p>',
+    parties: () => [part2('a', 'plus', 'β<sup>+</sup> (bêta plus)'), part2('b', 'alpha', 'α (alpha)'), part2('c', 'moins', 'β<sup>−</sup> (bêta moins)')],
   };
 
   /* ---------- Exercice 10 p. 155 : activités en becquerels ---------- */
@@ -160,7 +160,7 @@
   const C14 = { f: decroit(8, 6), y0: 8, sym: 'A', grilleFine: true, x: { max: 30, pas: 6, fin: 1, titre: 't (en 10³ ans)' }, y: { max: 9, pas: 2, fin: .5, grille: 1, titre: 'A (en 10³ Bq)' } };
   const ex6 = {
     id: '6', groupe: 'demivie', titre: 'Exercice 6 p. 154 : le carbone 14', desc: 'Composition, équation de désintégration, demi-vie et datation sur la courbe',
-    contexte: `<p class="er-contexte">Le carbone 14 noté ${L(nuc(14, 6, 'C'))} est un émetteur β<sup>−</sup>.</p>
+    contexte: `<p class="er-contexte">Le carbone 14 noté ${L(nuc(14, 6, 'C'))} est un émetteur β<sup>−</sup> (bêta moins).</p>
       <ul class="er-liste"><li>1. Donner la composition du noyau de l'atome de carbone 14.</li><li>2. Sachant que le carbone 14 se désintègre en azote ${L(nuc(14, 7, 'N'))}, écrire l'équation bilan de la désintégration du carbone 14.</li>
         <li>3. Dans les êtres vivants, la radioactivité due au carbone 14 est stable du fait des échanges avec l'extérieur. Par contre, à leur mort, les échanges étant interrompus, la radioactivité due au carbone 14 décroît progressivement. Le graphique donne l'évolution, en fonction du temps t (exprimé en milliers d'années), de l'activité A (exprimée en milliers de becquerels) d'un échantillon ne contenant que du carbone 14 comme nucléide radioactif. À l'aide du graphique, montrer que la période radioactive du carbone 14, notée T<sub>c</sub>, est T<sub>c</sub> ≈ 6 000 ans.</li>
         <li>4. Le carbone 14 est utilisé pour dater les fossiles. Quel est l'âge de l'échantillon dont l'activité du carbone 14 est de 1 000 Bq ?</li></ul>
@@ -170,7 +170,7 @@
         diag: v => (v[1] === 14 ? 'A compte tous les nucléons : neutrons = A − Z.' : v[0] === 14 ? 'Le nombre de protons est Z = 6, le nombre du bas.' : 'Protons : Z ; neutrons : A − Z.'),
         correction: `<p>${L(nuc(14, 6, 'C'))} contient ${c('6 protons')} et 14 − 6 = ${c('8 neutrons')}.</p>` },
       partieEquation({ g: [n(14, 6)], d: [n(14, 7), Object.assign(n(0, -1, 'e'), { inc: 'AZs' })] }, { q: '2. Complète l\'équation de désintégration : A et Z de la particule émise, puis la particule.',
-        correction: `${CONSERVATION}${calc(L(equation([n(14, 6)], [n(14, 7), n(0, -1, 'e')])))}<p>A : 14 = 14 + 0 ; Z : 6 = 7 + (${M}1) : un électron est émis (β<sup>−</sup>).</p>` }),
+        correction: `${CONSERVATION}${calc(L(equation([n(14, 6)], [n(14, 7), n(0, -1, 'e')])))}<p>A : 14 = 14 + 0 ; Z : 6 = 7 + (${M}1) : un électron est émis (β<sup>−</sup>, bêta moins).</p>` }),
       partieLecture(Object.assign({}, C14, { rep: { label: 'T<sub>c</sub> =', unite: 'ans', facteur: 1000, tol: .5 } }), { q: '3. Mesure la période radioactive T<sub>c</sub> sur la courbe.',
         correction: '<p>On cherche la date à laquelle l\'activité est divisée par deux : A<sub>1</sub> = A<sub>0</sub>/2 = 8 / 2 = 4 × 10<sup>3</sup> Bq. Par lecture graphique, on trouve ' + c('T<sub>c</sub> = 6 × 10<sup>3</sup> ans = 6 000 ans') + '.</p>' }),
       partieLecture(Object.assign({}, C14, { mode: 'valeur', cible: 1, cibleTxt: 'A = 1 000 Bq = 1 × 10³ Bq', rep: { label: 'âge =', unite: 'ans', facteur: 1000, tol: .5 } }), { q: '4. Âge de l\'échantillon dont l\'activité est de 1 000 Bq.',
@@ -181,17 +181,17 @@
   /* ---------- Exercice 16 p. 156 : âge de la Terre ---------- */
   const U238 = { f: decroit(5, 4.5), y0: 5, sym: 'N', grilleFine: true, x: { max: 35, pas: 5, fin: .5, grille: 1, titre: 't (10⁹ années)' }, y: { max: 6, pas: 1, fin: .5, grille: .25, titre: 'N<tspan dy="3" font-size="9">U</tspan><tspan dy="-3"> (10¹² noyaux d\'uranium)</tspan>' } };
   const ex16 = {
-    id: '16', groupe: 'demivie', titre: 'Exercice 16 p. 156 : l\'âge de la Terre', desc: 'Équation de la désintégration α de l\'uranium 238, demi-vie sur la courbe',
+    id: '16', groupe: 'demivie', titre: 'Exercice 16 p. 156 : l\'âge de la Terre', desc: 'Équation de la désintégration α (alpha) de l\'uranium 238, demi-vie sur la courbe',
     contexte: `<p class="er-contexte">La détermination de l'âge de la Terre a commencé vers le XVI<sup>e</sup> siècle, on l'estimait alors autour de 5 000 ans. Au XIX<sup>e</sup> siècle, des scientifiques admettaient un âge d'environ 100 millions d'années.</p>
-      <p class="er-contexte">La découverte de la radioactivité par Henri Becquerel en 1896 bouleversa toutes les données connues. La datation à l'uranium/plomb permit de déterminer assez précisément l'âge de la Terre. Le noyau d'uranium 238, naturellement radioactif, se transforme en un noyau de plomb 206, stable, par une série de désintégrations successives. Dans la première étape, un noyau d'uranium ${L(nuc(238, 92, 'U'))} subit une radioactivité α. Le noyau fils est du thorium (${L(nuc(234, 90, 'Th'))}).</p>
+      <p class="er-contexte">La découverte de la radioactivité par Henri Becquerel en 1896 bouleversa toutes les données connues. La datation à l'uranium/plomb permit de déterminer assez précisément l'âge de la Terre. Le noyau d'uranium 238, naturellement radioactif, se transforme en un noyau de plomb 206, stable, par une série de désintégrations successives. Dans la première étape, un noyau d'uranium ${L(nuc(238, 92, 'U'))} subit une radioactivité α (alpha). Le noyau fils est du thorium (${L(nuc(234, 90, 'Th'))}).</p>
       ${figCourbe(U238, 'Nombre de noyaux d\'uranium 238 en fonction du temps : 5 × 10¹² au départ')}
       <ul class="er-liste"><li>a) Écrire l'équation de la réaction nucléaire de cette première étape.</li><li>b) À l'aide du graphique, déterminer la demi-vie de l'uranium 238 et justifier qu'il puisse servir à la datation de la Terre.</li></ul>`,
     parties: () => [
       partieEquation({ g: [n(238, 92)], d: [n(234, 90), Object.assign(n(4, 2, 'He'), { inc: 'AZs' })] }, { q: 'a) Complète l\'équation : A et Z de la particule émise, puis la particule.',
-        correction: `${calc(L(equation([n(238, 92)], [n(234, 90), n(4, 2, 'He')])))}<p>Au cours d'une réaction nucléaire, il y a conservation de la charge électrique et conservation du nombre de nucléons : A = 238 − 234 = 4, Z = 92 − 90 = 2, c'est un noyau d'hélium (radioactivité α).</p>` }),
+        correction: `${calc(L(equation([n(238, 92)], [n(234, 90), n(4, 2, 'He')])))}<p>Au cours d'une réaction nucléaire, il y a conservation de la charge électrique et conservation du nombre de nucléons : A = 238 − 234 = 4, Z = 92 − 90 = 2, c'est un noyau d'hélium (radioactivité α, alpha).</p>` }),
       partieLecture(Object.assign({}, U238, { rep: { label: 't<sub>1/2</sub> =', unite: '× 10<sup>9</sup> années', tol: .5 } }), { q: 'b) Mesure la demi-vie de l\'uranium 238 sur la courbe.',
         correction: `<p>N<sub>0</sub> = 5 × 10<sup>12</sup> noyaux ; N<sub>0</sub>/2 = 2,5 × 10<sup>12</sup> noyaux ; on lit ${c('t<sub>1/2</sub> ≈ 4,5 × 10<sup>9</sup> années')}.</p>` }),
-      choix('Pourquoi l\'uranium 238 peut-il servir à la datation de la Terre ?', [o('ok', 'Sa demi-vie (4,5 milliards d\'années) est de l\'ordre de grandeur de l\'âge de la Terre'), o('court', 'Sa demi-vie est très courte'), o('alpha', 'Parce qu\'il est radioactif α')], 'ok',
+      choix('Pourquoi l\'uranium 238 peut-il servir à la datation de la Terre ?', [o('ok', 'Sa demi-vie (4,5 milliards d\'années) est de l\'ordre de grandeur de l\'âge de la Terre'), o('court', 'Sa demi-vie est très courte'), o('alpha', 'Parce qu\'il est radioactif α (alpha)')], 'ok',
         '<p>La demi-vie de l\'uranium 238 est de l\'ordre de grandeur de l\'âge de la Terre : il en reste encore une part mesurable, qui a nettement diminué depuis la formation de la Terre. Il peut donc servir à la dater.</p>',
         { indices: { court: '4,5 × 10<sup>9</sup> années, c\'est 4,5 milliards d\'années : c\'est très long.', alpha: 'Le type de radioactivité n\'y est pour rien : c\'est la durée de la demi-vie qui compte.' } }),
     ],
@@ -202,9 +202,9 @@
   const CO60 = { f: decroit(41000, 5.3), y0: 41000, sym: 'A', grilleFine: true, margeG: 58, points: PTS_CO,
     x: { max: 30, pas: 5, fin: .5, grille: 1, titre: 't (en années)' }, y: { max: 45000, pas: 5000, fin: 500, grille: 2500, titre: 'Activité de la source (kBq)' } };
   const exBac = {
-    id: 'Bac', groupe: 'demivie', titre: 'Sujet de bac : le cobalt 60', desc: 'Types de radioactivité, photon γ (f et λ), activité initiale, demi-vie, 10 demi-vies',
+    id: 'Bac', groupe: 'demivie', titre: 'Sujet de bac : le cobalt 60', desc: 'Types de radioactivité, photon γ (gamma) : f et λ, activité initiale, demi-vie, 10 demi-vies',
     contexte: `${donnees(['constante de Planck : h = 6,63 × 10<sup>−34</sup> J·s', 'célérité de la lumière dans le vide : c = 3,00 × 10<sup>8</sup> m·s<sup>−1</sup>', '1 kBq correspond à 1 000 désintégrations par seconde'])}
-      <p class="er-contexte" style="margin-top:8px">Le cobalt 60, de symbole ${L(nuc(60, 27, 'Co'))}, se désintègre pour donner un noyau fils de nickel de symbole ${L(nuc(60, 28, 'Ni'))} selon une désintégration de type β<sup>−</sup>.</p>
+      <p class="er-contexte" style="margin-top:8px">Le cobalt 60, de symbole ${L(nuc(60, 27, 'Co'))}, se désintègre pour donner un noyau fils de nickel de symbole ${L(nuc(60, 28, 'Ni'))} selon une désintégration de type β<sup>−</sup> (bêta moins).</p>
       <p class="er-contexte"><b>Q1.</b> Rappeler les différents types de rayonnement radioactif. Préciser la nature de la particule émise lors de la désintégration du ${L(nuc(60, 27, 'Co'))} en ${L(nuc(60, 28, 'Ni'))}.</p>
       <p class="er-contexte">Le noyau fils ${L(nuc(60, 28, 'Ni'))} issu de cette désintégration est dans un état excité. Il se désexcite en émettant un photon d'énergie 2,13 × 10<sup>−13</sup> J.</p>
       <p class="er-contexte"><b>Q2.</b> Calculer la fréquence, puis la longueur d'onde du rayonnement émis au cours de la désexcitation du ${L(nuc(60, 28, 'Ni'))}.</p>
@@ -215,16 +215,16 @@
       <p class="er-contexte"><b>Q4.</b> À l'aide du document 1, déterminer la durée de demi-vie du cobalt 60 en expliquant la méthode.</p>
       <p class="er-contexte"><b>Q5.</b> Calculer la durée au bout de laquelle on peut considérer que l'activité de l'échantillon est négligeable. Préciser alors si les noyaux de ${L(nuc(60, 27, 'Co'))} sont présents dans la nature.</p>`,
     parties: () => [
-      choix('Q1. Quels sont les différents types de rayonnement radioactif ?', [o('ok', 'α (noyau d\'hélium), β<sup>−</sup> (électron), β<sup>+</sup> (positron), accompagnés du rayonnement γ'), o('deux', 'α et β seulement'), o('gamma', 'γ seulement')], 'ok',
-        '<p>Radioactivité α : émission d\'un noyau d\'hélium ; radioactivité β<sup>−</sup> : émission d\'un électron ; radioactivité β<sup>+</sup> : émission d\'un positron. Ces désintégrations s\'accompagnent d\'un rayonnement γ (celui dont on parle à la question 2).</p>',
-        { indices: { deux: 'La radioactivité β se décline en deux types, β<sup>−</sup> et β<sup>+</sup>, et le rayonnement γ les accompagne.', gamma: 'γ accompagne les désintégrations α, β<sup>−</sup> et β<sup>+</sup>.' } }),
+      choix('Q1. Quels sont les différents types de rayonnement radioactif ?', [o('ok', 'α (alpha, noyau d\'hélium), β<sup>−</sup> (bêta moins, électron), β<sup>+</sup> (bêta plus, positron), souvent accompagnés du rayonnement γ (gamma)'), o('deux', 'α (alpha) et β (bêta) seulement'), o('gamma', 'γ (gamma) seulement')], 'ok',
+        '<p>Radioactivité α (alpha) : émission d\'un noyau d\'hélium ; radioactivité β<sup>−</sup> (bêta moins) : émission d\'un électron ; radioactivité β<sup>+</sup> (bêta plus) : émission d\'un positron. Le noyau fils est souvent obtenu dans un état excité : il émet alors un rayonnement γ (gamma, celui dont on parle à la question 2).</p>',
+        { indices: { deux: 'La radioactivité β (bêta) se décline en deux types, β<sup>−</sup> (bêta moins) et β<sup>+</sup> (bêta plus), et le rayonnement γ (gamma) les accompagne souvent.', gamma: 'γ (gamma) accompagne souvent les désintégrations α (alpha), β<sup>−</sup> (bêta moins) et β<sup>+</sup> (bêta plus).' } }),
       partieEquation({ g: [n(60, 27)], d: [n(60, 28), Object.assign(n(0, -1, 'e'), { inc: 'AZs' })] }, { q: 'Q1. Complète l\'équation de désintégration du cobalt 60 pour trouver la particule émise.',
-        correction: `${calc(L(equation([n(60, 27)], [n(60, 28), n(0, -1, 'e')])))}<p>Cobalt : β<sup>−</sup>, donc émission d'un ${c('électron')} (A = 0, Z = 27 − 28 = −1).</p>` }),
+        correction: `${calc(L(equation([n(60, 27)], [n(60, 28), n(0, -1, 'e')])))}<p>Cobalt : β<sup>−</sup> (bêta moins), donc émission d'un ${c('électron')} (A = 0, Z = 27 − 28 = −1).</p>` }),
       scient('Q2. Calcule la fréquence f du photon émis (3 chiffres significatifs).', 'f =', 2.13e-13 / 6.63e-34, 'Hz',
         calc('E = h × f, donc f = E / h') + calc(`f = ${window.RAD.fr('2,13 × 10<sup>−13</sup> J', '6,63 × 10<sup>−34</sup> J·s')} ≈ ${c('3,21 × 10<sup>20</sup> Hz')}`),
         { cs: 3, rel: .01, diag: v => (pr(v, 6.63e-34 / 2.13e-13) ? 'f = E / h : l\'énergie au numérateur.' : pr(v, 2.13e-13 * 6.63e-34) ? 'E = h × f, donc f = E / h : on divise.' : 'E = h × f, donc f = E / h.') }),
       scient('Q2. Calcule la longueur d\'onde λ du rayonnement (2 chiffres significatifs).', 'λ =', 3e8 / (2.13e-13 / 6.63e-34), 'm',
-        calc('c = λ × f, donc λ = c / f') + calc(`λ = ${window.RAD.fr('3,00 × 10<sup>8</sup> m·s<sup>−1</sup>', '3,21 × 10<sup>20</sup> Hz')} ≈ ${c('9,3 × 10<sup>−13</sup> m')}`) + '<p>Une longueur d\'onde bien plus petite que celle du visible (400 à 800 nm) : c\'est un rayonnement γ.</p>',
+        calc('c = λ × f, donc λ = c / f') + calc(`λ = ${window.RAD.fr('3,00 × 10<sup>8</sup> m·s<sup>−1</sup>', '3,21 × 10<sup>20</sup> Hz')} ≈ ${c('9,3 × 10<sup>−13</sup> m')}`) + '<p>Une longueur d\'onde bien plus petite que celle du visible (400 à 800 nm) : c\'est un rayonnement γ (gamma).</p>',
         { diag: v => (pr(v, 3.2127e20 / 3e8) ? 'λ = c / f : la célérité au numérateur.' : pr(v, 3e8 * 3.2127e20) ? 'c = λ × f, donc λ = c / f : on divise.' : 'λ = c / f, avec f calculée juste avant.') }),
       choix('Q3. Qu\'est-ce que l\'activité d\'une source radioactive ?', [o('ok', 'le nombre moyen de désintégrations par seconde, en becquerels'), o('n', 'le nombre de noyaux radioactifs de la source'), o('e', 'l\'énergie émise par seconde')], 'ok',
         '<p>L\'activité est le nombre de désintégrations par seconde (en Bq) : A = −dN/dt.</p>',
@@ -248,7 +248,7 @@
       <p class="er-contexte">L'activité de l'aiguille implantée est 7 × 10<sup>7</sup> becquerels. On laisse cette aiguille le temps nécessaire pour que la dose absorbée par la tumeur et les tissus environnants soit voisine de 0,07 gray.</p>
       <ul class="er-liste"><li>1. Sachant que le nucléide iridium 192 se note ${L(nuc(192, 77, 'Ir'))}, que représentent les nombres 192 et 77 ?</li>
         <li>2. L'équation de désintégration nucléaire de l'iridium 192 s'écrit : ${L(equation([n(192, 77)], [n('a', 'b', 'X'), n(192, 76), 'γ']))}.<br>
-          a) En appliquant deux règles de conservation nucléaire que vous énoncerez, identifier la particule X émise lors de la désintégration. En déduire si l'iridium 192 est radioémetteur α, β<sup>−</sup> ou β<sup>+</sup>.<br>
+          a) En appliquant deux règles de conservation nucléaire que vous énoncerez, identifier la particule X émise lors de la désintégration. En déduire si l'iridium 192 est radioémetteur α (alpha), β<sup>−</sup> (bêta moins) ou β<sup>+</sup> (bêta plus).<br>
           b) Le nucléide ${L(nuc(192, 76, 'Os'))} possède de nombreux isotopes naturels. Qu'appelle-t-on isotopes ?</li>
         <li>3. Donner la définition de la période, ou demi-vie, radioactive.</li></ul>`,
     parties: () => [
@@ -257,7 +257,7 @@
         correction: `<p>192 = A, le ${c('nombre de nucléons')} (protons + neutrons) ; 77 = Z, le ${c('nombre de protons')}. Le noyau a 192 − 77 = 115 neutrons.</p>` },
       partieEquation({ g: [n(192, 77)], d: [Object.assign(n(0, 1, 'e'), { inc: 'AZs' }), n(192, 76), 'γ'] }, { q: '2. a) Trouve a et b par conservation, puis la particule X.',
         correction: `${CONSERVATION}${calc('A : 192 = a + 192, donc a = 0 ; Z : 77 = b + 76, donc b = 1')}<p>X = ${L(nuc(0, 1, 'e'))} : c'est un ${c('positron (positon)')}.</p>` }),
-      choix('2. a) L\'iridium 192 est donc radioémetteur :', TYPES, 'plus', '<p>Un positron est émis : l\'iridium 192 est radioémetteur ' + c('β<sup>+</sup>') + ' (d\'après cette équation).</p>',
+      choix('2. a) L\'iridium 192 est donc radioémetteur :', TYPES, 'plus', '<p>Un positron est émis : l\'iridium 192 est radioémetteur ' + c('β<sup>+</sup> (bêta plus)') + ' (d\'après cette équation).</p>',
         { melanger: false, indices: IND_TYPES }),
       Object.assign({}, ISOTOPES, { q: '2. b) Qu\'appelle-t-on isotopes ?' }),
       Object.assign({}, DEF_DEMIVIE, { q: '3. Définition de la période, ou demi-vie, radioactive.' }),
@@ -272,7 +272,7 @@
   const ex18 = {
     id: '18', groupe: 'applications', titre: 'Exercice 18 : radio-immuno-scintigraphie', desc: 'Molybdène 99 → technétium 99m → technétium 99 : équations, types, compositions',
     contexte: `<p class="er-contexte">La scintigraphie est un outil puissant d'imagerie médicale car elle permet de fournir des informations anatomiques mais également fonctionnelles. La radio-immuno-scintigraphie consiste à marquer par un isotope radioactif un anticorps ayant une spécificité pour un tissu particulier.</p>
-      <p class="er-contexte">Le technétium 99 métastable <sup>99m</sup><sub>43</sub>Tc (encore noté ${L(nuc(99, 43, 'Tc*'))}) est le radionucléide le plus utilisé (80 % des examens de diagnostic) du fait de son émission γ bien adaptée au matériel de détection par gamma caméra, sa période radioactive courte (T = 6 h), sa faible radiotoxicité et son faible coût d'exploitation.</p>
+      <p class="er-contexte">Le technétium 99 métastable <sup>99m</sup><sub>43</sub>Tc (encore noté ${L(nuc(99, 43, 'Tc*'))}) est le radionucléide le plus utilisé (80 % des examens de diagnostic) du fait de son émission γ (gamma) bien adaptée au matériel de détection par gamma caméra, sa période radioactive courte (T = 6 h), sa faible radiotoxicité et son faible coût d'exploitation.</p>
       <p class="er-contexte">Le technétium 99 métastable est fabriqué par un générateur au molybdène 99 : ${L(nuc(99, 42, 'Mo'))}.</p>
       <ul class="er-liste"><li>a) Écrire la réaction de désintégration du molybdène 99 en technétium 99 métastable, puis celle du technétium 99 métastable en technétium 99.</li>
         <li>b) Quelles sont les natures de ces radioactivités ?</li>
@@ -281,10 +281,10 @@
       partieEquation({ g: [n(99, 42)], d: [TcEx, Object.assign(n(0, -1, 'e'), { inc: 'AZs' })] }, { q: 'a) Molybdène 99 → technétium 99 métastable : trouve la particule émise.',
         correction: `${calc(L(equation([n(99, 42)], [TcEx, n(0, -1, 'e')])))}<p>A : 99 = 99 + 0 ; Z : 42 = 43 + (${M}1) : un électron est émis.</p>` }),
       partieEquation({ g: [TcEx], d: [Object.assign(n(99, 43), { inc: 'AZ' }), 'γ'] }, { q: 'a) Technétium 99 métastable → technétium 99 : complète A et Z du technétium 99.',
-        correction: `${calc(L(equation([TcEx], [n(99, 43), 'γ'])))}<p>Le noyau excité se désexcite en émettant un rayonnement γ : A et Z ne changent pas.</p>` }),
-      { type: 'grille', q: 'b) Nature de ces radioactivités.', options: [o('alpha', 'α'), o('moins', 'β<sup>−</sup>'), o('plus', 'β<sup>+</sup>'), o('g', 'émission γ')],
+        correction: `${calc(L(equation([TcEx], [n(99, 43), 'γ'])))}<p>Le noyau excité se désexcite en émettant un rayonnement γ (gamma) : A et Z ne changent pas.</p>` }),
+      { type: 'grille', q: 'b) Nature de ces radioactivités.', options: [o('alpha', 'α (alpha)'), o('moins', 'β<sup>−</sup> (bêta moins)'), o('plus', 'β<sup>+</sup> (bêta plus)'), o('g', 'émission γ (gamma)')],
         lignes: [{ id: 'mo', label: 'Mo 99 → Tc 99m', bonne: 'moins', indice: 'Un électron est émis.' }, { id: 'tc', label: 'Tc 99m → Tc 99', bonne: 'g', indice: 'Aucune particule n\'est émise : seulement un rayonnement.' }],
-        correction: `<p>Molybdène 99 : radioactivité ${c('β<sup>−</sup>')} (électron émis). Technétium 99 métastable : ${c('émission γ')} (désexcitation du noyau, Y* → Y + γ).</p>` },
+        correction: `<p>Molybdène 99 : radioactivité ${c('β<sup>−</sup> (bêta moins)')} (électron émis). Technétium 99 métastable : ${c('émission γ (gamma)')} (désexcitation du noyau, Y* → Y + γ).</p>` },
       compo('c) Composition du molybdène 99, ' + L(nuc(99, 42, 'Mo')) + '.', 99, 42, 'Molybdène 99'),
       compo('c) Composition du technétium 99 métastable, ' + L(nuc(99, 43, 'Tc*')) + '.', 99, 43, 'Technétium 99 métastable'),
       compo('c) Composition du technétium 99, ' + L(nuc(99, 43, 'Tc')) + '.', 99, 43, 'Technétium 99 : la même composition, le noyau n\'est simplement plus excité'),
@@ -298,9 +298,9 @@
   const ex19 = {
     id: '19', groupe: 'applications', titre: 'Exercice 19 : les déchets radioactifs', desc: 'Césium 135 et plutonium 241 : compositions, isotopes, équation, demi-vie sur la courbe',
     contexte: `<p class="er-contexte">Les déchets radioactifs provenant du combustible des centrales nucléaires contiennent de nombreuses substances radioactives. Le tableau suivant indique les caractéristiques de deux nucléides pouvant être présents parmi ces déchets : le césium 135 et le plutonium 241.</p>
-      <div class="rad-defile"><table class="rad-tab rad-lisible"><tr><th>Nucléide</th><td>${nuc(135, 55, 'Cs')}</td><td>${nuc(241, 94, 'Pu')}</td></tr><tr><th>Type de radioactivité</th><td>β<sup>−</sup></td><td>β<sup>−</sup></td></tr></table></div>
+      <div class="rad-defile"><table class="rad-tab rad-lisible"><tr><th>Nucléide</th><td>${nuc(135, 55, 'Cs')}</td><td>${nuc(241, 94, 'Pu')}</td></tr><tr><th>Type de radioactivité</th><td>β<sup>−</sup> (bêta moins)</td><td>β<sup>−</sup> (bêta moins)</td></tr></table></div>
       <ul class="er-liste"><li>a) Déterminer le nombre de protons et de neutrons de chaque nucléide.</li><li>b) Les nucléides césium 135 et plutonium 241 sont-ils isotopes ? Justifier.</li>
-        <li>c) Quelle est la particule émise au cours d'une désintégration de type β<sup>−</sup> ?</li><li>d) Rappeler les lois de conservation utilisées pour écrire les équations de désintégration.</li>
+        <li>c) Quelle est la particule émise au cours d'une désintégration de type β<sup>−</sup> (bêta moins) ?</li><li>d) Rappeler les lois de conservation utilisées pour écrire les équations de désintégration.</li>
         <li>e) Compléter l'équation de la désintégration nucléaire suivante : ${L(equation([n(241, 94)], [n('…', '…', 'X'), n(0, -1, 'e')]))}.</li>
         <li>f) Identifier X parmi les symboles des nucléides suivants : <sub>92</sub>U, <sub>93</sub>Np et <sub>95</sub>Am.</li>
         <li>g) Donner la définition de la période t<sub>1/2</sub> ou demi-vie d'un nucléide radioactif.</li>
@@ -312,11 +312,11 @@
       { type: 'gabarit', q: 'a) Nombres de protons et de neutrons.', morceaux: ['Cs 135 : protons', { v: 55 }, ' neutrons', { v: 80 }, ' ; Pu 241 : protons', { v: 94 }, ' neutrons', { v: 147 }],
         diag: v => (v[1] === 135 || v[3] === 241 ? 'Neutrons = A − Z.' : v[0] === 135 || v[2] === 241 ? 'Le nombre de protons est Z.' : 'Protons : Z ; neutrons : A − Z.'),
         correction: `<p>Césium 135 : ${c('55 protons')} et 135 − 55 = ${c('80 neutrons')}. Plutonium 241 : ${c('94 protons')} et 241 − 94 = ${c('147 neutrons')}.</p>` },
-      choix('b) Le césium 135 et le plutonium 241 sont-ils isotopes ?', [o('non', 'Non : ils n\'ont pas le même nombre de protons Z'), o('oui', 'Oui : ils sont tous les deux radioactifs β<sup>−</sup>'), o('nonA', 'Non : ils n\'ont pas le même A')], 'non',
+      choix('b) Le césium 135 et le plutonium 241 sont-ils isotopes ?', [o('non', 'Non : ils n\'ont pas le même nombre de protons Z'), o('oui', 'Oui : ils sont tous les deux radioactifs β<sup>−</sup> (bêta moins)'), o('nonA', 'Non : ils n\'ont pas le même A')], 'non',
         '<p>Non : Z = 55 pour le césium, Z = 94 pour le plutonium. Des isotopes ont le même Z (le même élément).</p>',
         { indices: { oui: 'Le type de radioactivité ne dit rien : des isotopes ont le même Z.', nonA: 'Des isotopes ont justement des A différents : c\'est Z qu\'il faut comparer.' } }),
-      choix('c) Quelle est la particule émise au cours d\'une désintégration β<sup>−</sup> ?', [o('e', `un électron ${L(nuc(0, -1, 'e'))}`), o('p', `un positron ${L(nuc(0, 1, 'e'))}`), o('he', `un noyau d'hélium ${L(nuc(4, 2, 'He'))}`)], 'e',
-        `<p>Un ${c('électron')} ${L(nuc(0, -1, 'e'))}.</p>`, { indices: { p: 'Le positron est la particule β<sup>+</sup>.', he: 'Le noyau d\'hélium est la particule α.' } }),
+      choix('c) Quelle est la particule émise au cours d\'une désintégration β<sup>−</sup> (bêta moins) ?', [o('e', `un électron ${L(nuc(0, -1, 'e'))}`), o('p', `un positron ${L(nuc(0, 1, 'e'))}`), o('he', `un noyau d'hélium ${L(nuc(4, 2, 'He'))}`)], 'e',
+        `<p>Un ${c('électron')} ${L(nuc(0, -1, 'e'))}.</p>`, { indices: { p: 'Le positron est la particule β<sup>+</sup> (bêta plus).', he: 'Le noyau d\'hélium est la particule α (alpha).' } }),
       choix('d) Quelles lois de conservation utilise-t-on ?', [o('ok', 'conservation du nombre de nucléons A et du nombre de charge Z'), o('m', 'conservation de la masse'), o('n', 'conservation du nombre de neutrons')], 'ok',
         CONSERVATION, { indices: { m: 'On compte les nucléons et les charges, pas les masses.', n: 'Le nombre de neutrons change souvent (un neutron peut devenir un proton) : ce sont A et Z qui se conservent.' } }),
       partieEquation({ g: [n(241, 94)], d: [Object.assign(n(241, 95, 'X'), { inc: 'AZ' }), n(0, -1, 'e')] }, { q: 'e) Complète l\'équation : A et Z du noyau X.',

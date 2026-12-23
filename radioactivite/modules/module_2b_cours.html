@@ -19,7 +19,7 @@
   <div class="er-card">
     <span class="er-badge">MODULE 2 · COURS 2 / 2</span>
     <h2 class="er-titre">Équations de désintégration</h2>
-    <p class="er-contexte">Dans une équation de désintégration, le nombre de nucléons <b>A</b> et le nombre de charge <b>Z</b> se <b>conservent</b>. Tu vas t'en servir pour compléter une équation, puis trouver l'élément d'après Z. Chaque désintégration s'accompagne d'un <b>rayonnement γ</b>.</p>
+    <p class="er-contexte">Dans une équation de désintégration, le nombre de nucléons <b>A</b> et le nombre de charge <b>Z</b> se <b>conservent</b>. Tu vas t'en servir pour compléter une équation, puis trouver l'élément d'après Z. Une désintégration s'accompagne souvent d'un <b>rayonnement γ</b> (gamma).</p>
   </div>
   <div id="etapes"></div>
 </div>
@@ -84,7 +84,7 @@ function etape2(c) {
   c.aToi(carte, [
     trou([n(226, 88)], [Object.assign(n(222, 86), { inc: 'AZs' }), n(4, 2, 'He')], `226 − 4 = 222 ; 88 − 2 = 86 : Z = 86, c'est le radon : ${L(nuc(222, 86, 'Rn'))}.`, 'Équation à compléter'),
     trou([n(131, 53)], [Object.assign(n(131, 54), { inc: 'AZs' }), n(0, -1, 'e')], `A : 131 − 0 = 131 ; Z : 53 = Z − 1, donc Z = 54 : c'est le xénon, ${L(nuc(131, 54, 'Xe'))}.`),
-    trou([n(18, 9)], [n(18, 8), Object.assign(n(0, 1, 'e'), { inc: 'AZs' })], `A : 18 − 18 = 0 ; Z : 9 − 8 = 1 : A = 0 et Z = +1, c'est un positron ${L(nuc(0, 1, 'e'))} : radioactivité β<sup>+</sup>.`),
+    trou([n(18, 9)], [n(18, 8), Object.assign(n(0, 1, 'e'), { inc: 'AZs' })], `A : 18 − 18 = 0 ; Z : 9 − 8 = 1 : A = 0 et Z = +1, c'est un positron ${L(nuc(0, 1, 'e'))} : radioactivité β<sup>+</sup> (bêta plus).`),
   ]);
   return carte;
 }
@@ -93,26 +93,26 @@ function etape2(c) {
 function etape3(c) {
   const carte = c.carte('3. Le rayonnement γ (gamma)');
   c.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><ul class="er-liste"><li>Chaque type de radioactivité s'accompagne d'un rayonnement (<b>onde électromagnétique</b>) appelé <b>rayonnement γ</b>.</li>
-        <li>Le noyau fils est obtenu dans un <b>état excité</b> (noté Y*) qui se désexcite en émettant un rayonnement γ : <b>Y* → Y + γ</b>.</li>
-        <li>Le rayonnement γ est <b>très pénétrant</b> et <b>très énergétique</b> : il faut une vingtaine de centimètres de plomb pour s'en protéger.</li></ul></div>
+      <div class="cle"><ul class="er-liste"><li>Une désintégration s'accompagne souvent d'un rayonnement (<b>onde électromagnétique</b>) appelé <b>rayonnement γ</b> (gamma).</li>
+        <li>Le noyau fils est souvent obtenu dans un <b>état excité</b> (noté Y*) : il se désexcite alors en émettant un rayonnement γ (gamma) : <b>Y* → Y + γ</b>.</li>
+        <li>Le rayonnement γ (gamma) est <b>très pénétrant</b> et <b>très énergétique</b> : il faut une vingtaine de centimètres de plomb pour s'en protéger.</li></ul></div>
       <p>Son énergie est celle d'un photon : <b>E = h × f</b> (chapitre 10), avec une fréquence f supérieure à 10<sup>18</sup> Hz.</p>
       <div class="ph-lien-app"><p>Revoir l'énergie d'un photon</p><a class="btn-small" href="../../energie-lumiere/modules/module_3b_cours.html" target="_blank" rel="noopener">Chapitre 10 : photons ↗</a></div>
     </div>
     ${exemple(`<p class="crs-calc rad-lisible">${equation([n(60, 27)], [n(60, 28, 'Ni*'), n(0, -1, 'e')])} &nbsp; puis &nbsp; ${equation([n(60, 28, 'Ni*')], [n(60, 28), 'γ'])}</p>
-      <p>Le cobalt 60 se désintègre (β<sup>−</sup>) en nickel 60 excité, qui se désexcite en émettant un rayonnement γ.</p>`)}`);
+      <p>Le cobalt 60 se désintègre (β<sup>−</sup>, bêta moins) en nickel 60 excité, qui se désexcite en émettant un rayonnement γ (gamma).</p>`)}`);
   c.aToi(carte, [
-    { titre: 'Le rayonnement γ', parties: [{ type: 'choix', q: 'Le rayonnement γ est :', colonne: true,
+    { titre: 'Le rayonnement γ (gamma)', parties: [{ type: 'choix', q: 'Le rayonnement γ (gamma) est :', colonne: true,
       options: [o('onde', 'une onde électromagnétique'), o('he', 'un noyau d\'hélium'), o('e', 'un électron')], bonne: 'onde',
-      indices: { he: 'Le noyau d\'hélium est la particule α.', e: 'L\'électron est la particule β<sup>−</sup>.' },
-      solution: 'Une onde électromagnétique, de très grande énergie, qui accompagne chaque désintégration.' }] },
+      indices: { he: 'Le noyau d\'hélium est la particule α (alpha).', e: 'L\'électron est la particule β<sup>−</sup> (bêta moins).' },
+      solution: 'Une onde électromagnétique, de très grande énergie, qui accompagne souvent une désintégration.' }] },
     { enonce: `<p class="crs-calc rad-lisible">${equation([n(234, 90, 'Th*')], [n(234, 90), '…'])}</p>`, parties: [{ type: 'choix', q: 'Qu\'est-ce qui est émis ?', melanger: false,
-      options: [o('g', 'γ'), o('he', L(nuc(4, 2, 'He'))), o('e', L(nuc(0, -1, 'e')))], bonne: 'g',
+      options: [o('g', 'γ (gamma)'), o('he', L(nuc(4, 2, 'He'))), o('e', L(nuc(0, -1, 'e')))], bonne: 'g',
       indices: { he: 'A et Z ne changent pas (234 et 90 des deux côtés) : aucune particule n\'est émise.', e: 'Z ne change pas : aucun électron n\'est émis.' },
-      solution: 'Th* est le noyau excité : il se désexcite en émettant un rayonnement γ, sans changer A ni Z.' }] },
-    { parties: [{ type: 'choix', q: 'Pour se protéger du rayonnement γ, il faut :', colonne: true,
+      solution: 'Th* est le noyau excité : il se désexcite en émettant un rayonnement γ (gamma), sans changer A ni Z.' }] },
+    { parties: [{ type: 'choix', q: 'Pour se protéger du rayonnement γ (gamma), il faut :', colonne: true,
       options: [o('pb', 'une vingtaine de centimètres de plomb'), o('papier', 'une feuille de papier'), o('rien', 'rien : il n\'est pas dangereux')], bonne: 'pb',
-      indices: { papier: 'Le rayonnement γ est très pénétrant : une feuille de papier ne l\'arrête pas.', rien: 'Il est très énergétique : il peut détruire des cellules.' },
+      indices: { papier: 'Le rayonnement γ (gamma) est très pénétrant : une feuille de papier ne l\'arrête pas.', rien: 'Il est très énergétique : il peut détruire des cellules.' },
       solution: 'Il est très pénétrant : il faut une vingtaine de centimètres de plomb.' }] },
   ]);
   return carte;
@@ -123,7 +123,7 @@ function aRetenir(c) {
   const carte = c.carte('À retenir');
   c.ajouter(carte, `<div class="cle"><p><b class="cle-titre">Conservation.</b> Même somme des A et même somme des Z à gauche et à droite de la flèche.</p></div>
     <div class="cle"><p><b class="cle-titre">Compléter une équation.</b> A, puis Z par conservation ; l'élément se trouve d'après Z dans la classification.</p></div>
-    <div class="cle"><p><b class="cle-titre">Rayonnement γ.</b> Onde électromagnétique émise par le noyau fils excité : Y* → Y + γ. Très pénétrant, très énergétique (E = h × f).</p></div>
+    <div class="cle"><p><b class="cle-titre">Rayonnement γ (gamma).</b> Onde électromagnétique émise par le noyau fils excité : Y* → Y + γ. Très pénétrant, très énergétique (E = h × f).</p></div>
     <div class="er-actions">
       <a class="btn-primary" style="text-decoration:none" href="module_2_questions.html">Questions sur les types et les équations →</a>
       <a class="btn-secondary" style="text-decoration:none" href="module_3_cours.html">Module 3 : activité</a>
