@@ -681,7 +681,9 @@ window.SUIVI = {
    "dossier": "incertitudes-2de",
    "titre": "Incertitudes de mesure (2de)",
    "groupe": "Autres applications",
-   "etape": "a-auditer"
+   "etape": "choix",
+   "prefixe": "IS",
+   "note": "2 propositions"
   }
  ],
  "jauge": [
