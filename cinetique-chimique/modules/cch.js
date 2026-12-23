@@ -191,6 +191,7 @@
     return b;
   }
   function juste(v, p) {
+    if (p.min != null) return v >= p.min - 1e-12 && v <= p.max + 1e-12;      // lecture : toute valeur de l'intervalle
     if (p.tol != null) return Math.abs(v - p.valeur) <= p.tol + 1e-12;
     return proche(v, p.valeur, p.rel == null ? .005 : p.rel);
   }
