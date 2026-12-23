@@ -42,16 +42,16 @@ const SIMPLES = [
   { ox: h('Sn^4+'), red: h('Sn^2+'), n: 2, qo: 4, qr: 2 }, { ox: h('Fe^2+'), red: 'Fe', n: 2, qo: 2, qr: 0 },
 ];
 const OXYGENES = [
-  { ox: h('MnO4^-'), red: h('Mn^2+'), demi: `${h('MnO4^-')} + 8&nbsp;H<sup>+</sup> + 5&nbsp;e<sup>−</sup> = ${h('Mn^2+')} + 4&nbsp;H<sub>2</sub>O` },
-  { ox: h('Cr2O7^2-'), red: h('Cr^3+'), demi: `${h('Cr2O7^2-')} + 14&nbsp;H<sup>+</sup> + 6&nbsp;e<sup>−</sup> = 2&nbsp;${h('Cr^3+')} + 7&nbsp;H<sub>2</sub>O` },
-  { ox: 'H<sub>2</sub>O<sub>2</sub>', red: 'H<sub>2</sub>O', demi: 'H<sub>2</sub>O<sub>2</sub> + 2&nbsp;H<sup>+</sup> + 2&nbsp;e<sup>−</sup> = 2&nbsp;H<sub>2</sub>O' },
-  { ox: 'O<sub>2</sub>', red: 'H<sub>2</sub>O<sub>2</sub>', demi: 'O<sub>2</sub> + 2&nbsp;H<sup>+</sup> + 2&nbsp;e<sup>−</sup> = H<sub>2</sub>O<sub>2</sub>' },
-  { ox: h('SO4^2-'), red: 'SO<sub>2</sub>', demi: `${h('SO4^2-')} + 4&nbsp;H<sup>+</sup> + 2&nbsp;e<sup>−</sup> = SO<sub>2</sub> + 2&nbsp;H<sub>2</sub>O` },
-  { ox: h('NO3^-'), red: 'NO', demi: `${h('NO3^-')} + 4&nbsp;H<sup>+</sup> + 3&nbsp;e<sup>−</sup> = NO + 2&nbsp;H<sub>2</sub>O` },
-  { ox: 'I<sub>2</sub>', red: h('I^-'), demi: `I<sub>2</sub> + 2&nbsp;e<sup>−</sup> = 2&nbsp;${h('I^-')}` },
-  { ox: h('S4O6^2-'), red: h('S2O3^2-'), demi: `${h('S4O6^2-')} + 2&nbsp;e<sup>−</sup> = 2&nbsp;${h('S2O3^2-')}` },
+  { ox: h('MnO4^-'), red: h('Mn^2+'), demi: `${h('MnO4^-')} + 8&nbsp;H<sup>+</sup> + 5&nbsp;e<sup>−</sup> = ${h('Mn^2+')} + 4&nbsp;H<sub>2</sub>O` },
+  { ox: h('Cr2O7^2-'), red: h('Cr^3+'), demi: `${h('Cr2O7^2-')} + 14&nbsp;H<sup>+</sup> + 6&nbsp;e<sup>−</sup> = 2&nbsp;${h('Cr^3+')} + 7&nbsp;H<sub>2</sub>O` },
+  { ox: 'H<sub>2</sub>O<sub>2</sub>', red: 'H<sub>2</sub>O', demi: 'H<sub>2</sub>O<sub>2</sub> + 2&nbsp;H<sup>+</sup> + 2&nbsp;e<sup>−</sup> = 2&nbsp;H<sub>2</sub>O' },
+  { ox: 'O<sub>2</sub>', red: 'H<sub>2</sub>O<sub>2</sub>', demi: 'O<sub>2</sub> + 2&nbsp;H<sup>+</sup> + 2&nbsp;e<sup>−</sup> = H<sub>2</sub>O<sub>2</sub>' },
+  { ox: h('SO4^2-'), red: 'SO<sub>2</sub>', demi: `${h('SO4^2-')} + 4&nbsp;H<sup>+</sup> + 2&nbsp;e<sup>−</sup> = SO<sub>2</sub> + 2&nbsp;H<sub>2</sub>O` },
+  { ox: h('NO3^-'), red: 'NO', demi: `${h('NO3^-')} + 4&nbsp;H<sup>+</sup> + 3&nbsp;e<sup>−</sup> = NO + 2&nbsp;H<sub>2</sub>O` },
+  { ox: 'I<sub>2</sub>', red: h('I^-'), demi: `I<sub>2</sub> + 2&nbsp;e<sup>−</sup> = 2&nbsp;${h('I^-')}` },
+  { ox: h('S4O6^2-'), red: h('S2O3^2-'), demi: `${h('S4O6^2-')} + 2&nbsp;e<sup>−</sup> = 2&nbsp;${h('S2O3^2-')}` },
 ];
-const couple = c => `${c.ox} / ${c.red}`;
+const couple = c => `${c.ox} / ${c.red}`;
 // réactions : couple dont l'oxydant réagit, couple dont le réducteur réagit (indices dans SIMPLES)
 const REACTIONS = [[1, 3], [0, 1], [5, 3], [1, 7], [0, 3], [1, 4], [2, 1], [0, 7], [2, 3]];
 
@@ -67,7 +67,7 @@ function qRole(capte) {
 function qLire() {
   const c = hasard(OXYGENES.concat(SIMPLES)), quoi = hasard(['ox', 'red']);
   return { theme: 'Lire un couple', parties: [fq.choix(`Dans le couple ${couple(c)}, quel est ${quoi === 'ox' ? 'l\'oxydant' : 'le réducteur'} ?`, [o('ox', c.ox), o('red', c.red)], quoi, { melanger: false,
-    indices: { red: `Un couple s'écrit Oxydant / Réducteur : ${c.red}, écrit en second, est le réducteur.`, ox: `Un couple s'écrit Oxydant / Réducteur : ${c.ox}, écrit en premier, est l'oxydant.` },
+    indices: { red: `Un couple s'écrit Oxydant / Réducteur : ${c.red}, écrit en second, est le réducteur.`, ox: `Un couple s'écrit Oxydant / Réducteur : ${c.ox}, écrit en premier, est l'oxydant.` },
     solution: `<p>L'oxydant est ${c.ox}, le réducteur est ${c.red}.</p>` })] };
 }
 /* ---------- écrire un couple (jamais proposé à l'envers) ---------- */
@@ -76,7 +76,7 @@ function qEcrire() {
   const sens = hasard(['reduit', 'oxyde']);
   const txt = sens === 'reduit' ? `${c.ox} peut être réduit en ${c.red}.` : `${c.red} peut être oxydé en ${c.ox}.`;
   return { theme: 'Écrire un couple', enonce: `<p>${txt}</p>`,
-    parties: [fq.choix('Quelle espèce s\'écrit en premier dans le couple oxydant / réducteur ?', [o('ox', c.ox), o('red', c.red)], 'ox', {
+    parties: [fq.choix('Quelle espèce s\'écrit en premier dans le couple oxydant / réducteur ?', [o('ox', c.ox), o('red', c.red)], 'ox', {
       indices: { red: `On écrit l'oxydant en premier. ${sens === 'reduit' ? `${c.ox} est réduit : il capte des électrons, c'est l'oxydant.` : `${c.red} est oxydé : il cède des électrons, c'est le réducteur, écrit en second.`}` },
       solution: `<p>L'oxydant ${c.ox} s'écrit en premier : <b>${couple(c)}</b>.</p>` })] };
 }
@@ -84,10 +84,10 @@ function qEcrire() {
 function qDemi() {
   const c = hasard(SIMPLES.filter(x => x.n > 1));
   return { theme: 'Demi-équation', parties: [fq.choix(`Quelle est la demi-équation du couple ${couple(c)} ?`, [
-      o('ok', `${c.ox} + ${nE(c.n)} = ${c.red}`), o('cote', `${c.red} + ${nE(c.n)} = ${c.ox}`), o('droite', `${c.ox} = ${c.red} + ${nE(c.n)}`), o('nb', `${c.ox} + ${nE(c.n + 1)} = ${c.red}`)], 'ok', { colonne: true,
-    indices: { cote: `Les électrons s'écrivent avec l'oxydant ${c.ox} : c'est lui qui les capte.`, droite: 'Les électrons s\'écrivent du côté de l\'oxydant : Oxydant + n e<sup>−</sup> = Réducteur.',
+      o('ok', `${c.ox} + ${nE(c.n)} = ${c.red}`), o('cote', `${c.red} + ${nE(c.n)} = ${c.ox}`), o('droite', `${c.ox} = ${c.red} + ${nE(c.n)}`), o('nb', `${c.ox} + ${nE(c.n + 1)} = ${c.red}`)], 'ok', { colonne: true,
+    indices: { cote: `Les électrons s'écrivent avec l'oxydant ${c.ox} : c'est lui qui les capte.`, droite: 'Les électrons s\'écrivent du côté de l\'oxydant : Oxydant + n e<sup>−</sup> = Réducteur.',
       nb: `La charge passe de ${c.qo}+ à ${c.qr ? c.qr + '+' : '0'} : compte la différence.` },
-    solution: `<p><b>${c.ox} + ${nE(c.n)} = ${c.red}</b></p>` })] };
+    solution: `<p><b>${c.ox} + ${nE(c.n)} = ${c.red}</b></p>` })] };
 }
 /* ---------- l'oxydant d'une demi-équation avec H+ et H2O ---------- */
 function qCoupleDe() {
@@ -100,10 +100,10 @@ function qCoupleDe() {
 /* ---------- oxydation ou réduction ---------- */
 function qTransfo() {
   const c = hasard(SIMPLES), sens = hasard(['oxyd', 'reduc']);
-  const eq = sens === 'oxyd' ? `${c.red} = ${c.ox} + ${nE(c.n)}` : `${c.ox} + ${nE(c.n)} = ${c.red}`;
+  const eq = sens === 'oxyd' ? `${c.red} = ${c.ox} + ${nE(c.n)}` : `${c.ox} + ${nE(c.n)} = ${c.red}`;
   return { theme: 'Oxydation ou réduction', enonce: `<p>Demi-équation écrite dans le sens de la transformation :</p><p class="ox-eqn">${eq}</p>`,
     parties: [fq.choix('Cette transformation est :', [o('oxyd', 'une oxydation'), o('reduc', 'une réduction')], sens, { melanger: false,
-      indices: { reduc: `Les électrons sont à droite du signe = : ${c.red}, à gauche, les perd. Une perte d'électrons est une oxydation.`, oxyd: `Les électrons sont à gauche du signe =, avec ${c.ox} : il les gagne. Un gain d'électrons est une réduction.` },
+      indices: { reduc: `Les électrons sont à droite du signe = : ${c.red}, à gauche, les perd. Une perte d'électrons est une oxydation.`, oxyd: `Les électrons sont à gauche du signe =, avec ${c.ox} : il les gagne. Un gain d'électrons est une réduction.` },
       solution: sens === 'oxyd' ? `<p>${c.red} perd des électrons : <b>oxydation</b>.</p>` : `<p>${c.ox} gagne des électrons : <b>réduction</b>.</p>` })] };
 }
 /* ---------- vocabulaire (grille) ---------- */
@@ -112,8 +112,8 @@ const PHRASES = [
   ['Une réduction est une perte d\'électrons.', 'f', 'Une réduction est un gain d\'électrons : l\'oxydant capte des électrons.'],
   ['Un oxydant est réduit au cours d\'une réaction.', 'v', 'L\'oxydant capte des électrons : il subit une réduction, il est réduit.'],
   ['Un réducteur est réduit au cours d\'une réaction.', 'f', 'Le réducteur cède des électrons : il est oxydé.'],
-  ['Dans une demi-équation, les électrons sont du côté de l\'oxydant.', 'v', 'Oxydant + n e<sup>−</sup> = Réducteur.'],
-  ['Dans un couple, on écrit le réducteur en premier.', 'f', 'On écrit Oxydant / Réducteur : l\'oxydant en premier.'],
+  ['Dans une demi-équation, les électrons sont du côté de l\'oxydant.', 'v', 'Oxydant + n e<sup>−</sup> = Réducteur.'],
+  ['Dans un couple, on écrit le réducteur en premier.', 'f', 'On écrit Oxydant / Réducteur : l\'oxydant en premier.'],
   ['Une réaction d\'oxydoréduction est un transfert d\'électrons.', 'v', 'Le réducteur d\'un couple cède des électrons à l\'oxydant d\'un autre couple.'],
   ['Des électrons peuvent rester libres dans une solution.', 'f', 'Les électrons cédés par le réducteur sont tous captés par l\'oxydant.'],
 ];
@@ -137,7 +137,7 @@ function qCouples() {
   const [i, j] = hasard(REACTIONS), a = SIMPLES[i], b = SIMPLES[j];
   return { theme: 'Les couples d\'une réaction', enonce: `<p>Réaction : ${a.ox} + ${b.red} → ${a.red} + ${b.ox} (nombres stœchiométriques non écrits).</p>`,
     parties: [fq.choix('Quels sont les deux couples mis en jeu ?', [
-      o('ok', `${couple(a)} et ${couple(b)}`), o('reactifs', `${a.ox} / ${b.red} et ${b.ox} / ${a.red}`), o('memes', `${a.ox} / ${b.ox} et ${a.red} / ${b.red}`)], 'ok', { colonne: true,
+      o('ok', `${couple(a)} et ${couple(b)}`), o('reactifs', `${a.ox} / ${b.red} et ${b.ox} / ${a.red}`), o('memes', `${a.ox} / ${b.ox} et ${a.red} / ${b.red}`)], 'ok', { colonne: true,
       indices: {
         reactifs: `${a.ox} et ${b.red} sont les deux réactifs : ils réagissent ensemble, mais ne forment pas un couple. Dans un couple, les deux espèces se transforment l'une en l'autre : ${a.ox} devient ${a.red}.`,
         memes: `${a.ox} ne se transforme pas en ${b.ox}. Dans un couple, les deux espèces se transforment l'une en l'autre en échangeant des électrons : ${a.ox} devient ${a.red}.` },

@@ -367,7 +367,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : relis le cours, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${opts.revoir ? `<a class="btn-secondary" style="text-decoration:none" href="${opts.revoir.href}">${opts.revoir.label}</a>` : ''}
@@ -427,7 +427,7 @@
     Ald: { ox: 'CH3CHO', red: 'CH3CH2OH' },
   };
   const h = f => window.MOL.formuleHTML(f);
-  const couple = c => `${h(c.ox)} / ${h(c.red)}`;
+  const couple = c => `${h(c.ox)} / ${h(c.red)}`;
   const charge = n => (n > 0 ? '+' + n : n < 0 ? MOINS + -n : '0');
 
   /* ---------- Cours du module 1 : couples sans H+ ni H2O (formules HTML) ---------- */
@@ -451,10 +451,10 @@
     sPl: n => (n > 1 ? 's' : ''),
     charge: v => (v === 0 ? '0' : v + '+'),                                  // charge d'un ion positif : 2+, 0
     calc: x => `<p class="crs-calc">${x}</p>`,
-    demi: c => `${c.ox} + ${nE(c.n)} = ${c.red}`,                            // demi-équation du couple
-    reduc: c => `${c.ox} + ${nE(c.n)}&nbsp;= ${c.red}`,                      // lue à l'endroit : réduction (jamais de flèche dans une demi-équation)
-    oxyd: c => `${c.red}&nbsp;= ${c.ox} + ${nE(c.n)}`,                            // lue à l'envers : oxydation (idem)
-    couple: c => `${c.ox} / ${c.red}`,
+    demi: c => `${c.ox} + ${nE(c.n)} = ${c.red}`,                            // demi-équation du couple
+    reduc: c => `${c.ox} + ${nE(c.n)}&nbsp;= ${c.red}`,                      // lue à l'endroit : réduction (jamais de flèche dans une demi-équation)
+    oxyd: c => `${c.red}&nbsp;= ${c.ox} + ${nE(c.n)}`,                            // lue à l'envers : oxydation (idem)
+    couple: c => `${c.ox} / ${c.red}`,
     // question « oxydant ou réducteur ? » ; capte : l'espèce X capte des électrons
     choixRole: (X, capte) => ({ type: 'choix', q: `${X} est :`, melanger: false,
       options: [{ id: 'ox', label: 'un oxydant' }, { id: 'red', label: 'un réducteur' }], bonne: capte ? 'ox' : 'red',
@@ -483,14 +483,14 @@
     <div class="ox-info-mots">
       <div class="ox-info-tuile"><b>Oxydant</b>capte des électrons : ${Mn}, ${h('Cu^2+')}, ${Fe3}…</div>
       <div class="ox-info-tuile"><b>Réducteur</b>cède des électrons : ${Fe2}, Zn, ${h('I^-')}…</div>
-      <div class="ox-info-tuile"><b>Couple Ox / Red</b>Ox + n ${EL} = Red<br><small>les électrons du côté de l'oxydant</small></div>
+      <div class="ox-info-tuile"><b>Couple Ox / Red</b>Ox + n ${EL} = Red<br><small>les électrons du côté de l'oxydant</small></div>
       <div class="ox-info-tuile ox-info-sens"><b>Réduction et oxydation</b>
         <div class="ox-info-sch">
           <p class="ox-info-def"><b>Oxydation</b>formation de l'oxydant</p>
           <div class="ox-info-dem">
             <span class="ox-info-lab">réduction</span>
             <span class="ox-info-ar ox-info-ar-d" aria-hidden="true"></span>
-            <span class="ox-info-eq">Ox + n ${EL} = Red</span>
+            <span class="ox-info-eq">Ox + n ${EL} = Red</span>
             <span class="ox-info-ar ox-info-ar-g" aria-hidden="true"></span>
             <span class="ox-info-lab">oxydation</span>
           </div>
@@ -501,21 +501,21 @@
   </section>
   ${fleche}
   <section class="ox-info-bloc">
-    ${tete('B', 'Écrire la demi-équation d\'un couple', `4 étapes, sur le couple ${Mn} / ${Mn2}`)}
+    ${tete('B', 'Écrire la demi-équation d\'un couple', `4 étapes, sur le couple ${Mn} / ${Mn2}`)}
     <ol class="ox-info-etapes">
-      ${etape(1, 'Oxydant à gauche, réducteur à droite. Équilibrer les éléments autres que O et H <small>(un nombre devant l\'espèce, jamais un indice)</small>', `${Mn} = ${Mn2} &nbsp;<small>(1 Mn de chaque côté)</small>`)}
-      ${etape(2, `Équilibrer O : ajouter ${H2O} du côté où il en manque`, `${Mn} = ${Mn2} + ${c(`4&nbsp;${H2O}`)}`)}
-      ${etape(3, `Équilibrer H : ajouter ${HP} du côté où il en manque <small>(une molécule ${H2O} contient 2 H)</small>`, `${Mn} + ${c(`8&nbsp;${HP}`)} = ${Mn2} + 4&nbsp;${H2O}`)}
-      ${etape(4, `Équilibrer les charges : ajouter ${EL} du côté où la charge est la plus grande <small>(+7 contre +2 : 5 ${EL})</small>`, `${Mn} + 8&nbsp;${HP} + ${c(`5&nbsp;${EL}`)} = ${Mn2} + 4&nbsp;${H2O}`)}
+      ${etape(1, 'Oxydant à gauche, réducteur à droite. Équilibrer les éléments autres que O et H <small>(un nombre devant l\'espèce, jamais un indice)</small>', `${Mn} = ${Mn2} &nbsp;<small>(1 Mn de chaque côté)</small>`)}
+      ${etape(2, `Équilibrer O : ajouter ${H2O} du côté où il en manque`, `${Mn} = ${Mn2} + ${c(`4&nbsp;${H2O}`)}`)}
+      ${etape(3, `Équilibrer H : ajouter ${HP} du côté où il en manque <small>(une molécule ${H2O} contient 2 H)</small>`, `${Mn} + ${c(`8&nbsp;${HP}`)} = ${Mn2} + 4&nbsp;${H2O}`)}
+      ${etape(4, `Équilibrer les charges : ajouter ${EL} du côté où la charge est la plus grande <small>(+7 contre +2 : 5 ${EL})</small>`, `${Mn} + 8&nbsp;${HP} + ${c(`5&nbsp;${EL}`)} = ${Mn2} + 4&nbsp;${H2O}`)}
     </ol>
   </section>
   ${fleche}
   <section class="ox-info-bloc">
     ${tete('C', 'Écrire l\'équation de la réaction', `3 étapes, réaction entre ${Mn} et ${Fe2}`)}
     <ol class="ox-info-etapes">
-      ${etape(1, 'Entourer les réactifs dans les couples, puis écrire les deux demi-équations dans le bon sens : le réactif à gauche du signe =',
-        `${ent(Mn)} / ${Mn2} &nbsp; et &nbsp; ${Fe3} / ${ent(Fe2)}<br>${Mn} + 8&nbsp;${HP} + 5&nbsp;${EL} = ${Mn2} + 4&nbsp;${H2O} &nbsp;<small>(réduction)</small><br>${Fe2} = ${Fe3} + ${EL} &nbsp;<small>(oxydation)</small>`)}
-      ${etape(2, 'Multiplier pour que les deux demi-équations échangent le même nombre d\'électrons', `1 × ( … 5&nbsp;${EL} … ) &nbsp; et &nbsp; ${c('5 ×')} ( ${Fe2} = ${Fe3} + ${EL} )`)}
+      ${etape(1, 'Entourer les réactifs dans les couples, puis écrire les deux demi-équations dans le bon sens : le réactif à gauche du signe =',
+        `${ent(Mn)} / ${Mn2} &nbsp; et &nbsp; ${Fe3} / ${ent(Fe2)}<br>${Mn} + 8&nbsp;${HP} + 5&nbsp;${EL} = ${Mn2} + 4&nbsp;${H2O} &nbsp;<small>(réduction)</small><br>${Fe2} = ${Fe3} + ${EL} &nbsp;<small>(oxydation)</small>`)}
+      ${etape(2, 'Multiplier pour que les deux demi-équations échangent le même nombre d\'électrons', `1 × ( … 5&nbsp;${EL} … ) &nbsp; et &nbsp; ${c('5 ×')} ( ${Fe2} = ${Fe3} + ${EL} )`)}
       ${etape(3, `Additionner, puis simplifier les électrons (et les ${HP}, ${H2O} présents des deux côtés)`,
         `${Mn} + 5&nbsp;${Fe2} + 8&nbsp;${HP} + ${barre(`5&nbsp;${EL}`)} → ${Mn2} + 5&nbsp;${Fe3} + 4&nbsp;${H2O} + ${barre(`5&nbsp;${EL}`)}`)}
     </ol>
@@ -560,7 +560,7 @@
   // deux progressions : toute l'application (modules 1 à 4), ou la progression rapide
   // (module 4 : méthode express en une infographie, puis l'entraînement)
   const PLAN = [
-    { n: 1, titre: 'Oxydants, réducteurs et couples', desc: 'Oxydant, réducteur, couple Ox / Red, oxydation et réduction, réaction entre un oxydant et un réducteur', fiche: 'fiche_1',
+    { n: 1, titre: 'Oxydants, réducteurs et couples', desc: 'Oxydant, réducteur, couple Ox / Red, oxydation et réduction, réaction entre un oxydant et un réducteur', fiche: 'fiche_1',
       // quatre sous-modules de cours, puis les questions et la fiche
       sousModules: true,
       parties: [

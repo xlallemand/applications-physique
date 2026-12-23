@@ -26,13 +26,13 @@
       : pastille(182, y, num) + `<text x="206" y="${y + 7}" font-size="21" font-weight="700" fill="${ACC}">${mot}</text>`);
     const haut = `<line x1="140" y1="62" x2="368" y2="62" stroke="${ACC}" stroke-width="3.5"/><polygon points="384,62 366,53 366,71" fill="${ACC}"/>` + etiq(28, '1', 'réduction');
     const bas = `<line x1="380" y1="140" x2="152" y2="140" stroke="${ACC}" stroke-width="3.5"/><polygon points="136,140 154,131 154,149" fill="${ACC}"/>` + etiq(174, '2', 'oxydation');
-    const aria = { num: 'Demi-équation Ox + n e⁻ = Red ; flèche 1 de gauche à droite, flèche 2 de droite à gauche',
-      leg: 'Demi-équation Ox + n e⁻ = Red ; flèche 1 de gauche à droite : réduction ; flèche 2 de droite à gauche : oxydation',
-      eq: 'Demi-équation Ox + n e⁻ = Red' }[mode];
+    const aria = { num: 'Demi-équation Ox + n e⁻ = Red ; flèche 1 de gauche à droite, flèche 2 de droite à gauche',
+      leg: 'Demi-équation Ox + n e⁻ = Red ; flèche 1 de gauche à droite : réduction ; flèche 2 de droite à gauche : oxydation',
+      eq: 'Demi-équation Ox + n e⁻ = Red' }[mode];
     return `<svg viewBox="0 0 520 200" width="520" height="200" role="img" aria-label="${aria}">` +
       `<rect x="1" y="1" width="518" height="198" rx="14" fill="#f3f1ec"/>` +
       (mode === 'eq' ? '' : haut + bas) +
-      `<text x="260" y="111" text-anchor="middle" font-size="30" font-weight="700" fill="${ENC}">Ox + n e⁻ = Red</text></svg>`;
+      `<text x="260" y="111" text-anchor="middle" font-size="30" font-weight="700" fill="${ENC}">Ox + n e⁻ = Red</text></svg>`;
   }
   const fig = s => `<div class="rev-fig">${s}</div>`;
 
@@ -49,7 +49,7 @@
             r: '<p>Une espèce chimique capable de <b>céder</b> un ou plusieurs électrons.</p>' },
           { q: '<p>Comment s\'appelle une espèce chimique capable de céder un ou plusieurs électrons ?</p>',
             r: '<p>Un <b>réducteur</b>.</p>' }] },
-        { id: 'ox-1a-charge', type: 'savoir', competence: 'Relier capter / céder des électrons à la baisse / la hausse de la charge', faces: [
+        { id: 'ox-1a-charge', type: 'savoir', competence: 'Relier capter / céder des électrons à la baisse / la hausse de la charge', faces: [
           { q: '<p>Une espèce capte n électrons : que devient sa charge ? Et si elle en cède ?</p>',
             r: '<p><b>Capter</b> n électrons : la charge <b>diminue</b> de n.</p><p><b>Céder</b> n électrons : la charge <b>augmente</b> de n.</p><p>Un électron porte la charge −1.</p>' }] },
         { id: 'ox-1a-compter', type: 'methode', competence: 'Trouver le nombre d\'électrons échangés à partir des deux charges (exercice-type : Sn²⁺ devient Sn⁴⁺)', faces: [
@@ -59,17 +59,17 @@
 
     /* ---------- Module 1 · Couple et demi-équation ---------- */
     { id: 'm1b', module: 1, titre: 'Couple et demi-équation', apres: ['module_1b_cours'], cartes: [
-        { id: 'ox-1b-demi', type: 'formule', competence: 'Écrire la demi-équation d\'un couple : Oxydant + n e⁻ = Réducteur', faces: [
+        { id: 'ox-1b-demi', type: 'formule', competence: 'Écrire la demi-équation d\'un couple : Oxydant + n e⁻ = Réducteur', faces: [
           { q: '<p>Demi-équation d\'un couple Ox&nbsp;/&nbsp;Red ?</p><small>Écriture générale</small>',
-            r: `${formule(`Oxydant + n ${E} = Réducteur`)}<p>Les électrons du côté de l'<b>oxydant</b> : c'est lui qui les capte.</p>` }] },
+            r: `${formule(`Oxydant + n ${E} = Réducteur`)}<p>Les électrons du côté de l'<b>oxydant</b> : c'est lui qui les capte.</p>` }] },
         { id: 'ox-1b-hplus', type: 'reflexe', competence: 'Trouver l\'oxydant dans une demi-équation avec H⁺ et H₂O (H⁺ n\'est pas l\'oxydant)', faces: [
-          { q: `${formule(`${Cr2O7} + ${n(14, HP)} + ${n(6, E)} = ${n(2, Cr3)} + ${n(7, EAU)}`)}<p>Dans cette demi-équation, quel est l'oxydant du couple ?</p>`,
+          { q: `${formule(`${Cr2O7} + ${n(14, HP)} + ${n(6, E)} = ${n(2, Cr3)} + ${n(7, EAU)}`)}<p>Dans cette demi-équation, quel est l'oxydant du couple ?</p>`,
             r: `<p><b>${Cr2O7}</b> : l'espèce du couple écrite <b>du côté des électrons</b>. Couple ${Cr2O7}&nbsp;/&nbsp;${Cr3}.</p><p>${HP} n'est pas l'oxydant : il sert seulement à équilibrer l'élément H.</p>` }] },
       ] },
 
     /* ---------- Module 1 · Oxydation et réduction ---------- */
     { id: 'm1c', module: 1, titre: 'Oxydation et réduction', apres: ['module_1c_cours'], cartes: [
-        { id: 'ox-1c-sens', type: 'schema', competence: 'Placer « réduction » et « oxydation » sur les deux sens de Ox + n e⁻ = Red', faces: [
+        { id: 'ox-1c-sens', type: 'schema', competence: 'Placer « réduction » et « oxydation » sur les deux sens de Ox + n e⁻ = Red', faces: [
           { q: '<p>Nomme les transformations ① et ②.</p>' + fig(sens('num')),
             r: fig(sens('leg')) + '<p>① <b>réduction</b> : formation du réducteur. ② <b>oxydation</b> : formation de l\'oxydant.</p>' },
           { q: '<p>Pour cette demi-équation, qu\'est-ce qu\'une oxydation ? Et une réduction ?</p>' + fig(sens('eq')),
@@ -78,7 +78,7 @@
           { q: '<p>Au cours d\'une réaction, l\'oxydant est-il oxydé ou réduit ? Et le réducteur ?</p>',
             r: '<p>L\'oxydant <b>est réduit</b> : il capte des électrons.</p><p>Le réducteur <b>est oxydé</b> : il cède des électrons.</p>' }] },
         { id: 'ox-1c-reconnaitre', type: 'methode', competence: 'Reconnaître une oxydation ou une réduction sur une demi-équation orientée (place des électrons)', faces: [
-          { q: `${formule(`Zn = ${Zn2} + ${n(2, E)}`)}<p>Oxydation ou réduction ? Comment le reconnais-tu ?</p>`,
+          { q: `${formule(`Zn = ${Zn2} + ${n(2, E)}`)}<p>Oxydation ou réduction ? Comment le reconnais-tu ?</p>`,
             r: `<p><b>Oxydation</b> : les électrons sont à <b>droite</b> du signe =, Zn les cède. Zn est oxydé en ${Zn2}.</p><p>Électrons à gauche, avec l'espèce qui les capte : réduction.</p>` }] },
       ] },
 
@@ -97,12 +97,12 @@
         { id: 'ox-2a-etapes', type: 'methode', competence: 'Citer dans l\'ordre les 4 étapes pour équilibrer une demi-équation', faces: [
           { q: '<p>Équilibrer la demi-équation d\'un couple Ox&nbsp;/&nbsp;Red : quelles sont les 4 étapes, dans l\'ordre ?</p>',
             r: `<ol><li>Oxydant à gauche, réducteur à droite ; équilibrer les éléments <b>autres que O et H</b>.</li><li>Équilibrer <b>O</b> en ajoutant ${EAU}.</li><li>Équilibrer <b>H</b> en ajoutant ${HP}.</li><li>Équilibrer les <b>charges</b> en ajoutant ${E}.</li></ol>` }] },
-        { id: 'ox-2a-sifaut', type: 'savoir', competence: 'N\'ajouter H₂O et H⁺ que s\'il en faut (I₂ / I⁻, O₂ / H₂O₂)', faces: [
+        { id: 'ox-2a-sifaut', type: 'savoir', competence: 'N\'ajouter H₂O et H⁺ que s\'il en faut (I₂ / I⁻, O₂ / H₂O₂)', faces: [
           { q: `<p>Faut-il toujours ajouter ${EAU} et ${HP} dans une demi-équation ?</p><small>Règle et un exemple</small>`,
-            r: `<p><b>Non</b> : ${EAU} seulement s'il <b>manque des atomes O</b>, ${HP} seulement s'il <b>manque des atomes H</b>.</p><p>${I2} + ${n(2, E)} = ${n(2, Im)} : ni O ni H, on n'ajoute rien.</p>` }] },
-        { id: 'ox-2a-mno4', type: 'methode', competence: 'Écrire la demi-équation du couple MnO₄⁻ / Mn²⁺ (exercice-type, démarche étape par étape)', outils: ['crayon'], faces: [
+            r: `<p><b>Non</b> : ${EAU} seulement s'il <b>manque des atomes O</b>, ${HP} seulement s'il <b>manque des atomes H</b>.</p><p>${I2} + ${n(2, E)} = ${n(2, Im)} : ni O ni H, on n'ajoute rien.</p>` }] },
+        { id: 'ox-2a-mno4', type: 'methode', competence: 'Écrire la demi-équation du couple MnO₄⁻ / Mn²⁺ (exercice-type, démarche étape par étape)', outils: ['crayon'], faces: [
           { q: `<p>Écris la demi-équation du couple ${MnO4}&nbsp;/&nbsp;${Mn2}.</p><small>Démarche, étape par étape</small>`,
-            r: `<ol><li>Mn : 1 de chaque côté.</li><li>4 O à gauche : ${n(4, EAU)} à droite.</li><li>8 H à droite : ${n(8, HP)} à gauche.</li><li>Charges +7 et +2 : ${n(5, E)} à gauche.</li></ol>${formule(`${MnO4} + ${n(8, HP)} + ${n(5, E)} = ${Mn2} + ${n(4, EAU)}`)}` }] },
+            r: `<ol><li>Mn : 1 de chaque côté.</li><li>4 O à gauche : ${n(4, EAU)} à droite.</li><li>8 H à droite : ${n(8, HP)} à gauche.</li><li>Charges +7 et +2 : ${n(5, E)} à gauche.</li></ol>${formule(`${MnO4} + ${n(8, HP)} + ${n(5, E)} = ${Mn2} + ${n(4, EAU)}`)}` }] },
       ] },
 
     /* ---------- Module 2 · Équilibrer les charges ---------- */
@@ -125,7 +125,7 @@
             r: `<p><b>${O2}&nbsp;/&nbsp;${H2O2}</b> : ${MnO4} est un oxydant, il réagit avec un <b>réducteur</b>. ${H2O2} est le réducteur de ce couple (écrit en second).</p><p>Dans ${H2O2}&nbsp;/&nbsp;${EAU}, ${H2O2} est l'oxydant : ce couple ne sert pas.</p>` }] },
         { id: 'ox-3-mno4h2o2', type: 'methode', competence: 'Écrire l\'équation de la réaction entre MnO₄⁻ et H₂O₂, avec des H⁺ à simplifier (exercice-type, avec un crayon)', outils: ['crayon'], faces: [
           { q: `<p>Écris l'équation de la réaction entre ${MnO4} et ${H2O2}. Couples : ${MnO4}&nbsp;/&nbsp;${Mn2} et ${O2}&nbsp;/&nbsp;${H2O2}.</p>`,
-            r: `<ol><li>${MnO4} + ${n(8, HP)} + ${n(5, E)} = ${Mn2} + ${n(4, EAU)}<br>${H2O2} = ${O2} + ${n(2, HP)} + ${n(2, E)}</li><li>2 × la première, 5 × la seconde : ${n(10, E)} chacune.</li><li>Additionner : ${n(16, HP)} à gauche, 10 à droite : il en reste 6 à gauche.</li></ol>${formule(`${n(2, MnO4)} + ${n(5, H2O2)} + ${n(6, HP)} → ${n(2, Mn2)} + ${n(5, O2)} + ${n(8, EAU)}`)}` }] },
+            r: `<ol><li>${MnO4} + ${n(8, HP)} + ${n(5, E)} = ${Mn2} + ${n(4, EAU)}<br>${H2O2} = ${O2} + ${n(2, HP)} + ${n(2, E)}</li><li>2 × la première, 5 × la seconde : ${n(10, E)} chacune.</li><li>Additionner : ${n(16, HP)} à gauche, 10 à droite : il en reste 6 à gauche.</li></ol>${formule(`${n(2, MnO4)} + ${n(5, H2O2)} + ${n(6, HP)} → ${n(2, Mn2)} + ${n(5, O2)} + ${n(8, EAU)}`)}` }] },
       ] },
   ]);
 })();
