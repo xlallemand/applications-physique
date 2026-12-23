@@ -287,7 +287,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .tt-md-flamme { fill: var(--cle-bg); stroke: var(--accent); stroke-width: 2; }
 .tt-md-flamme2 { fill: var(--accent); opacity: .55; }
 .tt-md-soleil { fill: var(--cle-bg); stroke: var(--accent); stroke-width: 2.5; }
-.tt-md-main rect { fill: var(--sheet); stroke: var(--ink-2); stroke-width: 1.8; }
+.tt-md-main rect, .tt-md-main ellipse { fill: var(--sheet); stroke: var(--ink-2); stroke-width: 1.8; }
 .tt-md-main path { fill: none; stroke: var(--ink-3); stroke-width: 1.2; }
 .tt-md-fl { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; }
 .tt-md-fl.tirets { stroke-dasharray: 5 4; }
