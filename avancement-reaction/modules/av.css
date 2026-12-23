@@ -280,6 +280,8 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ph-retour-liste { border: none; background: none; font: 700 .9rem var(--font-sans); color: var(--ink-2); cursor: pointer; padding: 6px 0; }
 .ph-retour-liste:hover { color: var(--ink); }
 .ph-bilan { margin-top: 16px; }
+/* fiches : hypothèses, un calcul par ligne */
+.av-fiche-hyp { margin: 6px 0 !important; line-height: 1.6; }
 .av-num-q { color: var(--accent-ink); }
 .av-faites { margin-bottom: 14px; }
 .av-faites > summary { cursor: pointer; font-weight: 700; color: var(--accent-ink); padding: 8px 0; }
