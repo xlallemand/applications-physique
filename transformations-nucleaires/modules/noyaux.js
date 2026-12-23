@@ -42,13 +42,13 @@
 
   /* ---------- noyaux fixés à la main (cours, exercices, famille de l'uranium 238) : 'Z-A' → type ---------- */
   const FIXES = {
-    '1-3': 'moins', '2-6': 'moins', '2-8': 'moins', '3-8': 'moins', '3-9': 'moins', '4-7': 'plus', '4-8': 'alpha', '4-10': 'moins', '4-11': 'moins',
+    '1-3': 'moins', '2-6': 'moins', '2-8': 'moins', '3-8': 'moins', '3-9': 'moins', '4-8': 'alpha', '4-10': 'moins', '4-11': 'moins',
     '5-8': 'plus', '5-12': 'moins', '5-13': 'moins',
     '37-87': 'moins', '19-40': 'moins', '25-54': 'plus', '60-144': 'alpha', '62-147': 'alpha', '62-148': 'alpha', '64-152': 'alpha', '72-174': 'alpha', '73-174': 'plus',
     '83-211': 'alpha', '83-212': 'moins', '86-221': 'moins', '86-222': 'alpha', '88-225': 'moins', '90-231': 'moins', '90-232': 'alpha', '91-231': 'alpha', '92-237': 'moins',
   };
-  // noyaux à ne pas représenter (hors du diagramme simplifié)
-  const ABSENTS = new Set(['1-4', '1-5', '2-2', '2-5', '2-7', '3-4', '3-5', '4-6', '5-7', '5-9']);
+  // noyaux à ne pas représenter (hors du diagramme simplifié) ; béryllium 7 : capture électronique seulement, pas β⁺
+  const ABSENTS = new Set(['1-4', '1-5', '2-2', '2-5', '2-7', '3-4', '3-5', '4-6', '4-7', '5-7', '5-9']);
 
   const NOYAUX_NZ = new Map();
   const ajouter = (Z, A, type) => {

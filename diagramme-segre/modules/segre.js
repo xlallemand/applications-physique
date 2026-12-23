@@ -35,7 +35,7 @@
         <select class="tn-select" data-a="aller" aria-label="Aller à l'élément"><option value="">…</option>${Array.from({ length: 92 }, (_, i) => i + 1).map(Z => `<option value="${Z}">${Z} · ${symboleDe(Z)} · ${nomDe(Z)}</option>`).join('')}</select></label>
       <div class="tn-ligne"><span class="tn-lab">Zoom</span><span class="tn-pm"><button type="button" class="btn-secondary" data-a="zm" aria-label="Zoom arrière">−</button><b data-a="zv"></b><button type="button" class="btn-secondary" data-a="zp" aria-label="Zoom avant">+</button></span></div>
       ${TN.legendeNZ({ inconnu: true })}
-      <p class="tn-p tn-note">Données simplifiées : quelques noyaux radioactifs de part et d'autre de la vallée, avec leur type principal.</p>`;
+      <p class="tn-p tn-note">Données simplifiées : quelques noyaux radioactifs de part et d'autre de la vallée, avec leur type principal. Quelques noyaux en orange (fer 55, vanadium 49, iode 125…) n'émettent pas de positon : ils se transforment par capture électronique, hors programme.</p>`;
     const bilan = `<div class="tn-bilan">
       <div class="cle"><p>Les noyaux stables (en noir) forment la <b>vallée de la stabilité</b> : près de N = Z pour les noyaux légers, au-dessous pour les lourds (plus de neutrons que de protons).</p></div>
       <div class="cle"><p>Trop de neutrons (à droite de la vallée) : <b>β<sup>−</sup></b>, le noyau va en Z + 1, N − 1.</p><p>Trop de protons (à gauche) : <b>β<sup>+</sup></b>, en Z − 1, N + 1.</p><p>Noyaux lourds : <b>α</b>, en Z − 2, N − 2.</p></div>
