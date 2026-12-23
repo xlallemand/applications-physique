@@ -1081,11 +1081,21 @@
     }
 
     // Encadrés de résultat (couleurs du juste / faux : variables du thème)
+    // une erreur : { nom, vide (rien n'est placé), pourquoi (règle du cours) }
     const boiteOk = t => `<div class="pile-hint pile-hint-ok"><strong>✓ ${t}</strong></div>`;
-    const boiteErreurs = (n, ou, lignes) => `<div class="pile-hint pile-hint-err">
-          <strong>⚠ ${n} réponse${n>1?'s':''} incorrecte${n>1?'s':''} ou manquante${n>1?'s':''} ${ou} :</strong>
-          <ul>${lignes}</ul>
+    const compte = e => {
+      const v = e.filter(x => x.vide).length, f = e.length - v;
+      return [f ? `${f} réponse${f > 1 ? 's' : ''} à corriger` : '', v ? `${v} à compléter` : ''].filter(Boolean).join(', ');
+    };
+    const boiteErreurs = (e, ou) => {
+      const faux = e.filter(x => !x.vide), vides = e.filter(x => x.vide);
+      return `<div class="pile-hint pile-hint-err">
+          ${faux.length ? `<strong>⚠ À corriger ${ou} :</strong>
+          <ul>${faux.map(x => `<li><b>${x.nom}</b>${x.pourquoi ? ` : ${x.pourquoi}` : ''}</li>`).join('')}</ul>` : ''}
+          ${vides.length ? `<strong>… À compléter ${ou} :</strong>
+          <ul>${vides.map(x => `<li>${x.nom}</li>`).join('')}</ul>` : ''}
         </div>`;
+    };
     // libellé de la borne COM de l'appareil de mesure
     const libelleCom = () => (Q.appareil === 'A' ? 'Borne COM de l\'ampèremètre' : 'Borne COM du voltmètre');
     function erreurIntermediaire() {
@@ -1094,177 +1104,76 @@
     }
 
     // =============================================
-    // VÉRIFICATION INTERMÉDIAIRE — SCHÉMA SEUL
+    // ERREURS DU SCHÉMA, avec une phrase du cours pour chacune
+    // (vérification du schéma seul et vérification finale)
     // =============================================
-    function checkSchema() {
-      if (locked) return;
-      const { hint, anodeSide, leftCouple, rightCouple } = Q;
+    function erreursSchema() {
+      const { hint, anodeSide, leftCouple, rightCouple } = Q, gA = anodeSide === 'L';
+      const E = [];
+      // cles : cases concernées ; ok : vrai si elles sont justes
+      const chk = (ok, cles, nom, pourquoi) => { if (!ok) E.push({ nom, vide: cles.some(k => !F[k]), pourquoi }); };
 
-      const schemaErrors = [];
+      if (hint !== 'electrons') chk(F.electrons === 'd-e', ['electrons'], 'Sens des électrons (e⁻)', 'les électrons partent de l\'anode, borne −, et arrivent à la cathode, borne +.');
+      if (hint !== 'current')   chk(F.current === 'd-i', ['current'], 'Sens du courant (I)', 'le courant I va de la borne + vers la borne − dans les fils, en sens inverse des électrons.');
+      if (hint !== 'meter')     chk(F.com === anodeSide, ['com'], libelleCom(), 'la valeur affichée est positive quand la borne COM est reliée à la borne − de la pile.');
+      if (hint !== 'polarity')  chk(F[gA ? 'pol_l' : 'pol_r'] === 'd-minus' && F[gA ? 'pol_r' : 'pol_l'] === 'd-plus', ['pol_l', 'pol_r'], 'Polarités (bornes + et −)',
+        'la borne − est l\'anode : l\'oxydation y libère des électrons. La borne + est la cathode : la réduction en consomme.');
+      chk(F[gA ? 'pont_right' : 'pont_left'] === 'd-cat' && F[gA ? 'pont_left' : 'pont_right'] === 'd-an', ['pont_left', 'pont_right'], 'Migration des ions dans le pont salin',
+        'les anions vont vers l\'anode, dans le même sens que les électrons (charges −) ; les cations vont vers la cathode, dans le même sens que I.');
 
-      function chk(cond, label) {
-        if (!cond) schemaErrors.push(label);
-      }
-
-      if (hint !== 'electrons') chk(F['electrons'] === 'd-e', 'Sens des électrons (e⁻)');
-      if (hint !== 'current')   chk(F['current']   === 'd-i', 'Sens du courant (I)');
-      if (hint !== 'meter') {
-        const correctCom = anodeSide === 'L' ? 'L' : 'R';
-        chk(F['com'] === correctCom, libelleCom());
-      }
-      if (hint !== 'polarity') {
-        const minusSide = anodeSide === 'L' ? 'pol_l' : 'pol_r';
-        const plusSide  = anodeSide === 'L' ? 'pol_r' : 'pol_l';
-        chk(F[minusSide] === 'd-minus', 'Polarité (borne −)');
-        chk(F[plusSide]  === 'd-plus',  'Polarité (borne +)');
-      }
-
-      const catFkey = anodeSide === 'L' ? 'pont_right' : 'pont_left';
-      const anFkey  = anodeSide === 'L' ? 'pont_left'  : 'pont_right';
-      chk(F[catFkey] === 'd-cat' && F[anFkey] === 'd-an', 'Migration des ions dans le pont salin');
-
-      if (!Q.gML) chk(F['metal_l'] === 'ml-'+leftCouple.id,  'Métal de la demi-pile gauche');
-      if (!Q.gIL) chk(F['ion_l']   === 'il-'+leftCouple.id,  'Ion de la demi-pile gauche');
-      if (!Q.gMR) chk(F['metal_r'] === 'ml-'+rightCouple.id, 'Métal de la demi-pile droite');
-      if (!Q.gIR) chk(F['ion_r']   === 'il-'+rightCouple.id, 'Ion de la demi-pile droite');
-
-      const hw = $('hints-schema');
-
-      if (schemaErrors.length === 0) {
-        hw.innerHTML = boiteOk('Schéma correct !');
-      } else {
-        // Marquer hasError seulement si le schéma est faux
-        hasError = true;
-        erreurIntermediaire();
-        hw.innerHTML = boiteErreurs(schemaErrors.length, 'dans le schéma', schemaErrors.map(e => `<li>${e}</li>`).join(''));
-      }
+      // métal et ion d'une demi-pile : ceux d'un même couple
+      const espece = (cote, nom, cp, metalDonne, ionDonne) => {
+        const m = 'metal_' + cote, i = 'ion_' + cote;
+        const couple = 'le métal et l\'ion d\'une demi-pile forment un même couple oxydant / réducteur';
+        if (!metalDonne) chk(F[m] === 'ml-' + cp.id, [m], `Métal de la demi-pile ${nom}`, ionDonne ? `${couple} ; ici, l'ion est ${cp.ionH}.`
+          : `${couple} ; relis les données pour savoir de quel côté est chaque électrode.`);
+        if (!ionDonne) chk(F[i] === 'il-' + cp.id, [i], `Ion de la demi-pile ${nom}`, metalDonne ? `${couple} ; ici, le métal est ${cp.metal}.`
+          : `${couple} ; relis les données pour savoir de quel côté est chaque électrode.`);
+      };
+      espece('l', 'gauche', leftCouple, Q.gML, Q.gIL);
+      espece('r', 'droite', rightCouple, Q.gMR, Q.gIR);
+      return E;
     }
 
     // =============================================
-    // VÉRIFICATION INTERMÉDIAIRE — DEMI-PILES SEULES
+    // ERREURS DES DEMI-PILES (demi-équations, type de réaction, électrode)
     // =============================================
-    function checkDemiPiles() {
-      if (locked) return;
-      const { hint, anodeSide, leftCouple, rightCouple } = Q;
-
-      const otherErrors = [];
-
-      function chk(cond, label) {
-        if (!cond) otherErrors.push(label);
-      }
-
+    function erreursDemiPiles() {
+      const { hint, anodeSide, leftCouple, rightCouple } = Q, gA = anodeSide === 'L';
+      const E = [];
+      const chk = (ok, cle, nom) => { if (!ok) E.push({ nom, vide: !F[cle] }); };
       if (hint !== 'half_eqs_placed') {
-        const leftExpectedDir  = anodeSide === 'L' ? 'ox' : 'red';
-        const rightExpectedDir = anodeSide === 'L' ? 'red' : 'ox';
-
-        function dirOk(dir, expectedDir) {
-          if (expectedDir === 'red') return dir === 'red' || dir === 'std';
-          return dir === expectedDir;
-        }
-
-        const heL = F['heq_l'];
-        chk(heL && heL.coupleId === leftCouple.id  && dirOk(heL.dir, leftExpectedDir),  'Demi-équation gauche');
-        const heR = F['heq_r'];
-        chk(heR && heR.coupleId === rightCouple.id && dirOk(heR.dir, rightExpectedDir), 'Demi-équation droite');
+        // réduction : l'écriture de départ (oxydant à gauche, signe =) est acceptée
+        const juste = (he, cp, sens) => !!he && he.coupleId === cp.id && (he.dir === sens || (sens === 'red' && he.dir === 'std'));
+        chk(juste(F.heq_l, leftCouple, gA ? 'ox' : 'red'), 'heq_l', 'Demi-équation gauche');
+        chk(juste(F.heq_r, rightCouple, gA ? 'red' : 'ox'), 'heq_r', 'Demi-équation droite');
       }
-
-      const oxredLCorrect = anodeSide === 'L' ? 'd-ox' : 'd-red';
-      const oxredRCorrect = anodeSide === 'L' ? 'd-red' : 'd-ox';
-      chk(F['oxred_l'] === oxredLCorrect, 'Type de réaction (demi-pile gauche)');
-      chk(F['oxred_r'] === oxredRCorrect, 'Type de réaction (demi-pile droite)');
-
-      const elecLCorrect = anodeSide === 'L' ? 'd-anode'   : 'd-cathode';
-      const elecRCorrect = anodeSide === 'L' ? 'd-cathode'  : 'd-anode';
-      chk(F['elec_l'] === elecLCorrect, 'Électrode gauche (anode ou cathode)');
-      chk(F['elec_r'] === elecRCorrect, 'Électrode droite (anode ou cathode)');
-
-      const hw = $('hints-demipiles');
-
-      if (otherErrors.length === 0) {
-        hw.innerHTML = boiteOk('Demi-piles correctes !');
-      } else {
-        // Marquer hasError seulement si les demi-piles sont fausses
-        hasError = true;
-        erreurIntermediaire();
-        hw.innerHTML = boiteErreurs(otherErrors.length, 'dans les demi-piles', otherErrors.map(e => `<li>${e}</li>`).join(''));
-      }
+      chk(F.oxred_l === (gA ? 'd-ox' : 'd-red'), 'oxred_l', 'Type de réaction (demi-pile gauche)');
+      chk(F.oxred_r === (gA ? 'd-red' : 'd-ox'), 'oxred_r', 'Type de réaction (demi-pile droite)');
+      chk(F.elec_l === (gA ? 'd-anode' : 'd-cathode'), 'elec_l', 'Électrode gauche (anode ou cathode)');
+      chk(F.elec_r === (gA ? 'd-cathode' : 'd-anode'), 'elec_r', 'Électrode droite (anode ou cathode)');
+      return E;
     }
+
+    // =============================================
+    // VÉRIFICATIONS INTERMÉDIAIRES : schéma seul, demi-piles seules
+    // =============================================
+    function verifierPartie(erreurs, zoneId, bravo, ou) {
+      if (locked) return;
+      if (!erreurs.length) { $(zoneId).innerHTML = boiteOk(bravo); return; }
+      hasError = true;                                        // le point est perdu seulement si la partie est fausse
+      erreurIntermediaire();
+      $(zoneId).innerHTML = boiteErreurs(erreurs, ou);
+    }
+    const checkSchema = () => verifierPartie(erreursSchema(), 'hints-schema', 'Schéma correct !', 'dans le schéma');
+    const checkDemiPiles = () => verifierPartie(erreursDemiPiles(), 'hints-demipiles', 'Demi-piles correctes !', 'dans les demi-piles');
 
     // =============================================
     // CHECK ANSWER
     // =============================================
     function checkAnswer() {
       if (locked) return;
-      const { hint, anodeSide, leftCouple, rightCouple } = Q;
-
-      const schemaErrors = [];
-      const otherErrors  = [];
-
-      function chkSchema(cond, label) {
-        if (!cond) schemaErrors.push(label);
-      }
-      function chkOther(cond, label) {
-        if (!cond) otherErrors.push(label);
-      }
-
-      // ---- SCHEMA ----
-      if (hint !== 'electrons') {
-        chkSchema(F['electrons'] === 'd-e', 'Sens des électrons (e⁻)');
-      }
-      if (hint !== 'current') {
-        chkSchema(F['current'] === 'd-i', 'Sens du courant (I)');
-      }
-      if (hint !== 'meter') {
-        const correctCom = anodeSide === 'L' ? 'L' : 'R';
-        chkSchema(F['com'] === correctCom, libelleCom());
-      }
-      if (hint !== 'polarity') {
-        const minusSide = anodeSide === 'L' ? 'pol_l' : 'pol_r';
-        const plusSide  = anodeSide === 'L' ? 'pol_r' : 'pol_l';
-        chkSchema(F[minusSide] === 'd-minus', 'Polarité (borne −)');
-        chkSchema(F[plusSide]  === 'd-plus',  'Polarité (borne +)');
-      }
-
-      const catFkey = anodeSide === 'L' ? 'pont_right' : 'pont_left';
-      const anFkey  = anodeSide === 'L' ? 'pont_left'  : 'pont_right';
-      chkSchema(F[catFkey] === 'd-cat' && F[anFkey] === 'd-an', 'Migration des ions dans le pont salin');
-
-      if (!Q.gML) chkSchema(F['metal_l'] === 'ml-'+leftCouple.id,  'Métal de la demi-pile gauche');
-      if (!Q.gIL) chkSchema(F['ion_l']   === 'il-'+leftCouple.id,  'Ion de la demi-pile gauche');
-      if (!Q.gMR) chkSchema(F['metal_r'] === 'ml-'+rightCouple.id, 'Métal de la demi-pile droite');
-      if (!Q.gIR) chkSchema(F['ion_r']   === 'il-'+rightCouple.id, 'Ion de la demi-pile droite');
-
-      // ---- AUTRE ----
-      if (hint !== 'half_eqs_placed') {
-        const leftExpectedCoupleId  = leftCouple.id;
-        const leftExpectedDir       = anodeSide === 'L' ? 'ox' : 'red';
-        const rightExpectedCoupleId = rightCouple.id;
-        const rightExpectedDir      = anodeSide === 'L' ? 'red' : 'ox';
-
-        function dirOk(dir, expectedDir) {
-          if (expectedDir === 'red') return dir === 'red' || dir === 'std';
-          return dir === expectedDir;
-        }
-
-        const heL = F['heq_l'];
-        const heqLok = heL && heL.coupleId === leftExpectedCoupleId && dirOk(heL.dir, leftExpectedDir);
-        chkOther(heqLok, 'Demi-équation gauche');
-
-        const heR = F['heq_r'];
-        const heqRok = heR && heR.coupleId === rightExpectedCoupleId && dirOk(heR.dir, rightExpectedDir);
-        chkOther(heqRok, 'Demi-équation droite');
-      }
-
-      const oxredLCorrect = anodeSide === 'L' ? 'd-ox' : 'd-red';
-      const oxredRCorrect = anodeSide === 'L' ? 'd-red' : 'd-ox';
-      chkOther(F['oxred_l'] === oxredLCorrect, 'Type de réaction (demi-pile gauche)');
-      chkOther(F['oxred_r'] === oxredRCorrect, 'Type de réaction (demi-pile droite)');
-
-      const elecLCorrect = anodeSide === 'L' ? 'd-anode'   : 'd-cathode';
-      const elecRCorrect = anodeSide === 'L' ? 'd-cathode'  : 'd-anode';
-      chkOther(F['elec_l'] === elecLCorrect, 'Électrode gauche (anode ou cathode)');
-      chkOther(F['elec_r'] === elecRCorrect, 'Électrode droite (anode ou cathode)');
-
+      const schemaErrors = erreursSchema(), otherErrors = erreursDemiPiles();
       const eqCheck = checkEqDetailed();
 
       const totalErrors = schemaErrors.length + otherErrors.length + (eqCheck.correct ? 0 : 1);
@@ -1298,14 +1207,14 @@
       // Encadré d'une partie (schéma, demi-piles, équation) : juste ou à corriger
       const boite = (ok, titre, html) => `<div class="pile-part ${ok ? 'pile-part-ok' : 'pile-part-ko'}">
           <div class="pile-part-t">${titre}</div>${html}</div>`;
-      const nbFaux = n => `<div class="pile-part-l">✗ ${n} réponse${n>1?'s':''} incorrecte${n>1?'s':''} ou manquante${n>1?'s':''}.</div>`;
+      const nbFaux = e => `<div class="pile-part-l">✗ ${compte(e)}.</div>`;
       const toutJuste = '<div class="pile-part-l">✓ Toutes les réponses sont correctes.</div>';
 
       // Encadré 1 — Schéma
-      const boxSchema = boite(schemaCount === 0, 'Schéma', schemaCount === 0 ? toutJuste : nbFaux(schemaCount));
+      const boxSchema = boite(schemaCount === 0, 'Schéma', schemaCount === 0 ? toutJuste : nbFaux(schemaErrors));
 
       // Encadré 2 — Demi-piles
-      const boxDemi = boite(otherCount === 0, 'Demi-piles', otherCount === 0 ? toutJuste : nbFaux(otherCount));
+      const boxDemi = boite(otherCount === 0, 'Demi-piles', otherCount === 0 ? toutJuste : nbFaux(otherErrors));
 
       // Encadré 3 — Équation
       let boxEq;
