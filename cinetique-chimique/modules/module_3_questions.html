@@ -30,7 +30,7 @@
    Les formules avec l'exponentielle et ln ne sont pas à connaître : elles sont données (DONNEE).
    ============================================================ */
 const { o, fmt, cs, fr, demo, hasard, proche, COUL, T12, CALC } = CCH;
-const nb = (q, label, valeur, unite, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, rel: .02, signe: false }, opts);
+const nb = (q, label, valeur, unite, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, rel: .03, signe: false }, opts);
 const choix = (q, options, bonne, opts) => Object.assign({ type: 'choix', q, options, bonne, melanger: false }, opts);
 const OUINON = [o('oui', 'oui, ordre 1'), o('non', 'non')];
 const R = '[R]', R0 = '[R]<sub>0</sub>';
