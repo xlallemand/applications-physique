@@ -2,8 +2,8 @@
    Figures de l'application « Électrolyse » (SVG, couleurs en attributs de
    présentation : ELY.COUL, comme VEC.C). À charger après ely.js.
 
-   ELY.figPile(o)        schéma d'une pile (repris de equilibre-piles/modules/figures.js), deux demi-piles,
-                         pont salin, fils ; dans le circuit : une résistance (o.R) et un appareil (o.appareil),
+   ELY.figPile(o)        schéma d'une pile (même dessin que l'animation du module 1), deux demi-piles,
+                         pont salin, fils ; dans le circuit : une résistance (o.R),
                          ou un générateur (o.gen : la pile se recharge, transformation forcée)
      o.g, o.d            demi-piles : { electrode, sol (HTML), couleur, metal }
      o.anode             'g' ou 'd' : électrode où a lieu l'oxydation ; null : inconnue
@@ -38,64 +38,59 @@
 
   /* ---------- Schéma d'une pile (ou d'une pile que l'on recharge) ---------- */
   function figPile(o) {
+    // dessin resserré (380 de large, comme l'animation du module 1) : textes lisibles sur téléphone
     const v = Object.assign({ pol: false, e: false, I: false, ions: false, roles: false }, o.voir || {});
     const G = o.g, D = o.d, anG = o.anode === 'g', connu = o.anode === 'g' || o.anode === 'd';
     const demi = o.demiG || o.demiD;
-    const H = demi ? 360 : (v.roles ? 318 : 296);
-    const xg = 150, xd = 490, yFil = 46;
+    const H = demi ? 312 : (v.roles ? 284 : 262);
+    const xg = 62, xd = 318, cg = 92, cd = 288, yFil = 40, yEl = 98;   // électrodes, milieux des béchers, fil, haut des électrodes
     let s = '';
-    [[70, G], [410, D]].forEach(([x, c]) => {
-      s += `<rect x="${x}" y="186" width="160" height="96" fill="${c.couleur || COUL.solution}"/>`;
-      s += `<path d="M${x} 150 V282 H${x + 160} V150" fill="none" stroke="${ENCRE}" stroke-width="2"/>`;
+    [[20, G], [216, D]].forEach(([x, c]) => {
+      s += `<rect x="${x}" y="172" width="144" height="78" fill="${c.couleur || COUL.solution}"/>`;
+      s += `<path d="M${x} 150 V250 H${x + 144} V150" fill="none" stroke="${ENCRE}" stroke-width="2"/>`;
     });
-    s += `<path d="M212 236 V128 H428 V236" fill="none" stroke="${COUL.pont}" stroke-width="14"/>
-      <path d="M205 236 V121 H435 V236 M219 236 V135 H421 V236" fill="none" stroke="${ENCRE3}" stroke-width="1.5"/>`;
-    s += T(320, 158, 'pont salin', { t: 12, g: 600, c: ENCRE2 });
-    [[xg, G], [xd, D]].forEach(([x, c]) => { s += `<rect x="${x - 9}" y="96" width="18" height="150" rx="2" fill="${c.metal || COUL.metal}" stroke="${ENCRE}" stroke-width="1.5"/>`; });
-    s += `<path d="M${xg} 96 V${yFil} H296 M344 ${yFil} H${xd} V96" fill="none" stroke="${ENCRE}" stroke-width="2"/>`;
-    if (o.gen) s += generateur(320, yFil, 24);
-    else {
-      if (o.R) s += `<rect x="398" y="${yFil - 10}" width="44" height="20" fill="#fff" stroke="${ENCRE}" stroke-width="2"/>` + T(420, yFil + 5, 'R', { t: 13 });
-      if (o.appareil) {
-        s += `<circle cx="320" cy="${yFil}" r="24" fill="#fff" stroke="${ENCRE}" stroke-width="2"/>` + T(320, yFil + 6, o.appareil, { t: o.appareil.length > 1 ? 15 : 18, g: 800 });
-        if (o.com) s += T(o.com === 'g' ? 290 : 350, yFil + 18, 'COM', { t: 11, c: ENCRE2, a: o.com === 'g' ? 'end' : 'start' });
-      } else s += `<path d="M296 ${yFil} H344" stroke="${ENCRE}" stroke-width="2"/>`;
-    }
-    s += T(xg - 18, 128, G.electrode, { a: 'end' }) + T(xd + 18, 128, D.electrode, { a: 'start' });
-    s += T(xg, 270, G.sol, { t: 13 }) + T(xd, 270, D.sol, { t: 13 });
+    s += `<path d="M126 214 V136 H254 V214" fill="none" stroke="${COUL.pont}" stroke-width="13"/>
+      <path d="M119.5 214 V129.5 H260.5 V214 M132.5 214 V142.5 H247.5 V214" fill="none" stroke="${ENCRE3}" stroke-width="1.5"/>`;
+    s += T(190, 164, 'pont', { t: 14, g: 600, c: ENCRE2 }) + T(190, 180, 'salin', { t: 14, g: 600, c: ENCRE2 });
+    [[xg, G], [xd, D]].forEach(([x, c]) => { s += `<rect x="${x - 8}" y="${yEl}" width="16" height="122" rx="2" fill="${c.metal || COUL.metal}" stroke="${ENCRE}" stroke-width="1.5"/>`; });
+    s += `<path d="M${xg} ${yEl} V${yFil} H168 M212 ${yFil} H${xd} V${yEl}" fill="none" stroke="${ENCRE}" stroke-width="2"/>`;
+    if (o.gen) s += generateur(190, yFil, 22);
+    else if (o.R) s += `<rect x="168" y="${yFil - 12}" width="44" height="24" fill="#fff" stroke="${ENCRE}" stroke-width="2"/>` + T(190, yFil + 6, 'R', { t: 16 });
+    else s += `<path d="M168 ${yFil} H212" stroke="${ENCRE}" stroke-width="2"/>`;
+    s += T(xg - 14, 128, G.electrode, { a: 'end', t: 16 }) + T(xd + 14, 128, D.electrode, { a: 'start', t: 16 });
+    s += T(cg, 238, G.sol, { t: 15 }) + T(cd, 238, D.sol, { t: 15 });
     if (connu) {
       if (v.pol) {
         // pile : polarité des électrodes ; recharge : polarité du générateur (+ du côté de l'anode)
-        if (o.gen) s += signe(anG ? 284 : 356, yFil - 22, '+') + signe(anG ? 356 : 284, yFil - 22, '−');
-        else s += signe(xg - 30, 86, anG ? '−' : '+') + signe(xd + 30, 86, anG ? '+' : '−');
+        if (o.gen) s += signe(anG ? 156 : 224, yFil - 22, '+') + signe(anG ? 224 : 156, yFil - 22, '−');
+        else s += signe(xg - 26, 98, anG ? '−' : '+') + signe(xd + 26, 98, anG ? '+' : '−');
       }
       if (v.e) {
         const xa = anG ? xg : xd, xc = anG ? xd : xg;
-        s += fl(xa, 90, xa, 56, COUL.e, { ep: 2.5, lt: 10 }) + fl(xc, 56, xc, 90, COUL.e, { ep: 2.5, lt: 10 });
-        s += T(xa + (anG ? 16 : -16), 80, E, { a: anG ? 'start' : 'end', c: COUL.eTexte }) + T(xc + (anG ? -16 : 16), 80, E, { a: anG ? 'end' : 'start', c: COUL.eTexte });
+        s += fl(xa, yEl - 4, xa, yFil + 12, COUL.e, { ep: 2.8, lt: 11 }) + fl(xc, yFil + 12, xc, yEl - 4, COUL.e, { ep: 2.8, lt: 11 });
+        s += T(xa + (anG ? 12 : -12), 78, E, { t: 16, a: anG ? 'start' : 'end', c: COUL.eTexte }) + T(xc + (anG ? -12 : 12), 78, E, { t: 16, a: anG ? 'end' : 'start', c: COUL.eTexte });
       }
       if (v.I) {
-        const seg = anG ? [[262, 232], [476, 446]] : [[232, 262], [446, 476]];
-        seg.forEach(([a, b]) => { s += fl(a, yFil, b, yFil, COUL.I, { ep: 2.5, lt: 10 }); });
-        s += T(247, yFil - 10, 'I', { t: 14, g: 800 }) + T(461, yFil - 10, 'I', { t: 14, g: 800 });
+        (anG ? [[136, 100], [280, 244]] : [[100, 136], [244, 280]]).forEach(([a, b]) => { s += fl(a, yFil, b, yFil, COUL.I, { ep: 2.8, lt: 11 }); });
+        s += T(118, yFil - 12, 'I', { t: 16, g: 800 }) + T(262, yFil - 12, 'I', { t: 16, g: 800 });
       }
       if (v.ions) {
-        s += fl(300, 106, 240, 106, COUL.ions, { ep: 2.2, lt: 9 }) + fl(340, 106, 400, 106, COUL.ions, { ep: 2.2, lt: 9 });
-        s += T(270, 98, anG ? 'anions' : 'cations', { t: 12, c: ENCRE2 }) + T(370, 98, anG ? 'cations' : 'anions', { t: 12, c: ENCRE2 });
+        s += fl(182, 120, 126, 120, COUL.ions, { ep: 2.4, lt: 10 }) + fl(198, 120, 254, 120, COUL.ions, { ep: 2.4, lt: 10 });
+        s += T(154, 111, anG ? 'anions' : 'cations', { t: 14, c: ENCRE2 }) + T(226, 111, anG ? 'cations' : 'anions', { t: 14, c: ENCRE2 });
       }
       if (v.roles) {
         const pa = o.gen ? '' : ' (−)', pc = o.gen ? '' : ' (+)';
-        s += T(xg, 304, anG ? `anode${pa} : oxydation` : `cathode${pc} : réduction`, { t: 13, c: COUL.eTexte });
-        s += T(xd, 304, anG ? `cathode${pc} : réduction` : `anode${pa} : oxydation`, { t: 13, c: COUL.eTexte });
+        s += T(cg, 273, anG ? `anode${pa} : oxydation` : `cathode${pc} : réduction`, { t: 14.5, c: COUL.eTexte });
+        s += T(cd, 273, anG ? `cathode${pc} : réduction` : `anode${pa} : oxydation`, { t: 14.5, c: COUL.eTexte });
       }
     }
-    if (o.demiG) s += T(xg, 340, o.demiG, { t: 13, g: 600 });
-    if (o.demiD) s += T(xd, 340, o.demiD, { t: 13, g: 600 });
+    if (o.demiG) s += T(cg, 300, o.demiG, { t: 15, g: 600 });
+    if (o.demiD) s += T(cd, 300, o.demiD, { t: 15, g: 600 });
     const aria = o.aria || `Schéma d'une pile${o.gen ? ' reliée à un générateur' : ''} : à gauche, électrode ${sansBalises(G.electrode)} dans une solution de ${sansBalises(G.sol)} ; à droite, électrode ${sansBalises(D.electrode)} dans une solution de ${sansBalises(D.sol)} ; pont salin entre les deux béchers` +
       (connu && v.pol ? (o.gen ? ` ; borne + du générateur reliée à l'électrode de ${anG ? 'gauche' : 'droite'}` : ` ; borne − à ${anG ? 'gauche' : 'droite'}, borne + à ${anG ? 'droite' : 'gauche'}`) : '') +
       (connu && v.e ? ` ; électrons de l'électrode ${anG ? 'de gauche vers celle de droite' : 'de droite vers celle de gauche'} dans les fils` : '') +
       (connu && v.roles ? ` ; anode à ${anG ? 'gauche' : 'droite'}, cathode à ${anG ? 'droite' : 'gauche'}` : '') + '.';
-    return cadre(640, H, s, aria, 620);
+    return cadre(380, H, s, aria, 480);
   }
 
   /* ---------- Électrolyseur ----------
