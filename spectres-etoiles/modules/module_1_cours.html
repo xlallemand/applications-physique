@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : cours, les types de spectres — Spectres et étoiles</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="sp.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="sp.js"></script>
+<script src="exo.js"></script>
+<script src="banque.js"></script>
+<script src="lecon.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page sp-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 1 · COURS</span>
+    <h2 class="er-titre">Les types de spectres</h2>
+    <p class="er-contexte">Un <b>spectre</b> montre les couleurs contenues dans une lumière. On le regarde avec un prisme, un réseau ou un spectroscope. Il y a quatre types de spectres : on les reconnaît en se posant deux questions.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours par étapes (assets/cours.js) : notion → exemple → « À toi ».
+   1. Émission ou absorption ; 2. continu ou de raies, et la source ;
+   3. un élément absorbe les radiations qu'il est capable d'émettre.
+   Les « À toi » reprennent les questions de la série (BANQUE.Q, EX.partie).
+   ============================================================ */
+const { exemple } = COURS;
+const Q = BANQUE.Q;
+const FOND = 'Regarde le fond : des couleurs sur un fond noir (émission), ou du noir sur un fond coloré (absorption) ?';
+
+/* ---------- 1. Émission ou absorption ---------- */
+function etape1(c) {
+  const carte = c.carte('1. Spectre d\'émission ou spectre d\'absorption ?');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Spectre d'émission.</b> C'est le spectre de la lumière émise <b>directement</b> par une source. On voit seulement les couleurs émises.</p></div>
+      <div data-lec="emission"></div>
+      <div class="cle"><p><b class="cle-titre">Spectre d'absorption.</b> C'est le spectre de la lumière blanche qui a <b>traversé</b> une substance (gaz, solution colorée). Les couleurs absorbées sont remplacées par du <b>noir</b> sur le fond coloré.</p></div>
+      <div data-lec="absorption"></div>
+    </div>
+    ${exemple(`<p>On observe directement une lampe à vapeur de sodium : la lumière vient de la source, c'est un spectre d'<b>émission</b>.</p>
+      <p>On observe la lumière blanche d'une lampe à travers une vapeur de sodium froide : la vapeur absorbe une partie de la lumière, c'est un spectre d'<b>absorption</b>.</p>`)}`);
+  LEC.figures(carte);
+  c.aToi(carte, [
+    { titre: 'Premier spectre', parties: [EX.partie(Q.qEA('abr'), FOND)] },
+    { titre: 'Deuxième spectre', parties: [EX.partie(Q.qEA('emr'), FOND)] },
+    { titre: 'Une expérience', parties: [EX.partie(Q.qSituEA(BANQUE.SITU_EA[3]), 'La lumière a-t-elle traversé une substance avant d\'arriver au spectroscope ?')] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Continu ou de raies ---------- */
+function etape2(c) {
+  const carte = c.carte('2. Spectre continu ou spectre de raies ?');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Spectre continu.</b> Les couleurs se suivent <b>sans interruption</b>, comme dans un arc-en-ciel (une solution colorée peut en enlever une large bande).</p>
+        <p><b class="cle-titre">Spectre de raies.</b> On voit quelques <b>raies fines</b> : colorées sur fond noir (émission) ou noires sur fond coloré (absorption).</p></div>
+      <p>Avec les deux questions, on obtient quatre types de spectres :</p>
+      <div data-lec="types"></div>
+      <p>La source permet de prévoir le type :</p>
+      <ul class="er-liste"><li>un <b>corps chauffé</b> (filament, intérieur d'une étoile) : émission, continu ;</li>
+        <li>un <b>gaz excité</b> (lampe spectrale) : émission, de raies ;</li>
+        <li>de la lumière blanche à travers un <b>gaz froid</b> : absorption, de raies ;</li>
+        <li>de la lumière blanche à travers une <b>solution colorée</b> : absorption, continu (large bande noire).</li></ul>
+    </div>
+    ${exemple(`<p>Voici le spectre d'une lampe à vapeur de sodium.</p><div data-lec="sodium"></div>
+      <p>Le fond est noir : spectre d'émission.</p><p>On voit quelques raies fines : spectre de raies.</p><p>C'est un spectre d'<b>émission de raies</b>.</p>`)}`);
+  LEC.figures(carte);
+  const indices = { emc: 'Dans un spectre d\'émission continu, il n\'y a aucune partie noire entre les couleurs.', emr: 'Dans un spectre d\'émission de raies, le fond est noir et les raies sont colorées.',
+    abr: 'Dans un spectre d\'absorption de raies, le fond est coloré et les raies noires sont fines.', abb: 'Dans un spectre d\'absorption continu, il manque une large bande de couleurs.' };
+  const sources = { emc: 'Ce spectre est celui d\'un corps chauffé.', emr: 'Ce spectre est celui d\'un gaz excité, observé directement.', abr: 'Ce spectre est celui de la lumière blanche qui a traversé un gaz froid.', abb: 'Ce spectre est celui de la lumière blanche qui a traversé une solution colorée.' };
+  c.aToi(carte, [
+    { titre: 'Un spectre', parties: [EX.partie(Q.q4Types('abr'), indices)] },
+    { titre: 'Un autre spectre', parties: [EX.partie(Q.q4Types('abb'), indices)] },
+    { titre: 'De la source au spectre', parties: [EX.partie(Q.qSource('emc', 'He'), sources)] },
+  ]);
+  return carte;
+}
+
+/* ---------- 3. Un élément, une signature ---------- */
+function etape3(c) {
+  const carte = c.carte('3. Reconnaître un élément chimique');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <p>Chaque élément chimique émet toujours les <b>mêmes raies</b>. Leurs longueurs d'onde, en nanomètres (nm), se lisent sur la graduation : elles permettent de le reconnaître.</p>
+      <div class="cle"><p><b class="cle-titre">Règle.</b> Un élément chimique <b>absorbe exactement les radiations qu'il est capable d'émettre</b>. Ses raies noires (absorption) sont aux <b>mêmes longueurs d'onde</b> que ses raies colorées (émission).</p></div>
+    </div>
+    ${exemple(`<div data-lec="signature"></div><p>L'hélium émet une raie jaune à 588 nm : il absorbe aussi à 588 nm. Les sept raies se correspondent une à une.</p>`)}`);
+  LEC.figures(carte);
+  const lire = 'Lis la longueur d\'onde de chaque raie colorée, puis cherche des raies noires exactement aux mêmes valeurs : il doit y en avoir autant.';
+  c.aToi(carte, [
+    { titre: 'Un premier élément', parties: [EX.partie(Q.qCorr('Na'), lire)] },
+    { titre: 'Un deuxième élément', parties: [EX.partie(Q.qCorr('H'), lire)] },
+  ]);
+  return carte;
+}
+
+/* ---------- À retenir ---------- */
+function aRetenir(c) {
+  const carte = c.carte('À retenir');
+  c.ajouter(carte, `<div class="cle"><p><b>Émission</b> : lumière venue directement de la source. <b>Absorption</b> : lumière blanche qui a traversé une substance ; les couleurs absorbées sont remplacées par du noir.</p></div>
+    <div class="cle"><p><b>Continu</b> : les couleurs se suivent sans interruption (corps chauffé). <b>De raies</b> : quelques raies fines (gaz).</p></div>
+    <div class="cle"><p>Un élément chimique absorbe les radiations qu'il est capable d'émettre : raies noires et raies colorées ont les mêmes longueurs d'onde.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1.html">Questions →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="module_2_cours.html">Cours suivant : température</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+EX.menu('module_1_cours');
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+</script>
+</body>
+</html>

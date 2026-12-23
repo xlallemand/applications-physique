@@ -170,7 +170,7 @@
       'module_1a_cours', 'module_1b_cours', 'module_1_questions', 'module_2a_cours', 'module_2b_cours',
       'module_2_questions', 'module_3_simulation', 'module_3a_cours', 'module_3b_cours',
       'module_3_questions', 'module_4_cours', 'module_4_questions'] },
-    'spectres-etoiles': { pages: ['module_1', 'module_2', 'module_3', 'module_4'] },
+    'spectres-etoiles': { pages: ['module_1_cours', 'module_1', 'module_2_cours', 'module_2', 'module_3_cours', 'module_3', 'module_4'] },
     'periode-frequence': { pages: ['module_1_manip', 'module_2_manip', 'module_3a_carreaux', 'module_3b_curseurs', 'module_4_questions'] },
     'refraction': { pages: ['module_1_manip', 'module_2_simulation', 'module_3a_cours', 'module_3b_manip', 'module_3c_manip', 'module_4_questions', 'module_5_simulation', 'module_5_manip'] },
     'lentilles': { pages: ['module_1_cours', 'module_1_questions', 'module_2_simulation', '↗modele-oeil/module_1_manip', '↗modele-oeil/module_2_simulation'] },
