@@ -62,7 +62,8 @@
   const E3 = { t12: 8 }; E3.f = t => .25 * Math.exp(-LN2 * t / 8); E3.ho = t => .20 + E3.f(t);
   const E7 = { c0: 1.5e-5, A0: 1.0, t12: [1.1, .8, .6] }; E7.el = E7.A0 / E7.c0;
   const E8 = { k: 1.60 / 5.0e-3, V: 20.0e-3 }; E8.n10 = .45 * E8.V / E8.k;
-  const E9 = { n0: 1.8e-3, V: .100, s10: 6.1, sInf: 8.4, tau: 5.3 / LN2 }; E9.s = t => E9.sInf * (1 - Math.exp(-t / E9.tau)); // modèle d'ordre 1 (σ(10) = 6,1) E9.c10 = E9.n0 / E9.V * (1 - E9.s10 / E9.sInf);
+  const E9 = { n0: 1.8e-3, V: .100, s10: 6.1, sInf: 8.4, tau: 5.3 / LN2 }; E9.s = t => E9.sInf * (1 - Math.exp(-t / E9.tau));   // modèle d'ordre 1 (σ(10) = 6,1)
+  E9.c10 = E9.n0 / E9.V * (1 - E9.s10 / E9.sInf);                                  // [RCl] à t = 10 min (mol/L)
   // ex. 10 : modèle ajusté sur les points du graphique (deux exponentielles)
   const E10 = { c: 5.95, a: .833, b: 5.117, t1: 1.2, t2: 8.95 };
   E10.f = t => E10.c - E10.a * Math.exp(-t / E10.t1) - E10.b * Math.exp(-t / E10.t2);
