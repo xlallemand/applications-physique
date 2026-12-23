@@ -73,7 +73,7 @@ function qFondRel() {
 /* ---------- Groupe 2 : pression en un point haut ---------- */
 function qHautSchema() {
   const pb = hasard([3.0, 3.5, 4.0]), h = hasard([3.0, 5.0, 7.0, 9.0]), P = pb * 1e5 - 1000 * G * h;
-  return { theme: 'Pression en un point haut', consigne, enonce: `<p>À l'arrivée d'eau d'une maison, le réducteur règle la pression à <b>${fmt(pb)} bar</b>. Les combles sont <b>${fmt(h)} m</b> plus haut.</p>`,
+  return { theme: 'Pression en un point haut', consigne, enonce: `<p>À l'arrivée d'eau d'une maison, le réducteur règle la pression absolue à <b>${fmt(pb)} bar</b>. Les combles sont <b>${fmt(h)} m</b> plus haut.</p>`,
     parties: [
       partieSchema({ type: 'combles', points: [
         { pt: 'C', desc: 'combles', role: 'haut', p: null },
@@ -88,7 +88,7 @@ function qHautSchema() {
 function qHaut() {
   const [pb, h, txt] = hasard([[4.0, 12, 'au 4ᵉ étage, 12 m plus haut'], [5.0, 18, 'au 6ᵉ étage, 18 m plus haut'], [2.5, 6, 'à l\'étage, 6 m plus haut'], [6.0, 30, 'au 10ᵉ étage, 30 m plus haut']]);
   const P = pb * 1e5 - 1000 * G * h;
-  return { theme: 'Pression à un étage', enonce: `<p>Au pied d'un immeuble, la pression de l'eau vaut ${fmt(pb)} bar. Un robinet est ${txt}.</p>`,
+  return { theme: 'Pression à un étage', enonce: `<p>Au pied d'un immeuble, la pression absolue de l'eau vaut ${fmt(pb)} bar. Un robinet est ${txt}.</p>`,
     parties: [fq.sci('Calcule la pression de l\'eau à ce robinet (2 chiffres significatifs).', 'P =', P, 'Pa', { cs: 2, rel: .02,
       diag: diagHydro({ cherche: 'haut', Pb: pb * 1e5, rho: 1000, g: G, h, bar: true }),
       solution: calc(`Le robinet est le point haut : P = P<sub>bas</sub> − ρ × g × h = ${fmt(pb)} × 10<sup>5</sup> − 1 000 × 9,81 × ${h} ≈ ${c(s(P) + ' Pa')}`) })] };
@@ -97,7 +97,7 @@ function qHaut() {
 /* ---------- Groupe 3 : hauteur nécessaire ---------- */
 function qHauteurSchema() {
   const pb = hasard([2.5, 3.5, 4.5, 5.0]), h = (pb * 1e5 - 1e5) / (1000 * G);
-  return { theme: 'Hauteur nécessaire', consigne, enonce: `<p>Une maison est alimentée par un château d'eau. On veut une pression d'au moins <b>${fmt(pb)} bar</b> à son arrivée d'eau.</p>`,
+  return { theme: 'Hauteur nécessaire', consigne, enonce: `<p>Une maison est alimentée par un château d'eau. On veut une pression absolue d'au moins <b>${fmt(pb)} bar</b> à son arrivée d'eau.</p>`,
     parties: [
       partieSchema({ type: 'chateau', points: [
         { pt: 'C', desc: 'surface', role: 'haut', p: ATM, indice: 'P<sub>atm</sub> est la pression de la surface libre (C).', indiceVide: iSurface },

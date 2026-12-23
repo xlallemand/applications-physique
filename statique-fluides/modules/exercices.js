@@ -281,7 +281,7 @@
           `<p>OU : p<sub>3</sub> = p<sub>2</sub> − ρ × g × 4 ≈ 6,9 × 10<sup>5</sup> − 1 000 × 9,81 × 4 ≈ 6,5 × 10<sup>5</sup> Pa.</p>`,
         { diag: v => (pr(v, p2_20 + 1000 * G * 4) ? 'L\'étage est plus <b>haut</b> : sa pression est plus petite. On retire ρ × g × 4.' : pr(v, 1000 * G * 56) ? 'Ajoute la pression au fond de la cuve.' : 'p<sub>3</sub> = p<sub>2</sub> − ρ × g × 4, ou p<sub>F</sub> + ρ × g × 56.') }),
       choix('e) Faut-il mettre en place un réducteur de pression sur le circuit d\'arrivée d\'eau ?', [o('oui', 'Oui : 6,5 bar est supérieur à 2 bars'), o('non', 'Non : 6,5 bar est inférieur à 2 bars'), o('rdc', 'Non : seul le rez-de-chaussée compte')], 'oui',
-        '<p>p<sub>3</sub> ≈ 6,5 × 10<sup>5</sup> Pa, soit 6,5 bar. Un réducteur s\'impose car la pression est supérieure à 2 bars.</p>',
+        '<p>p<sub>3</sub> ≈ 6,5 × 10<sup>5</sup> Pa, soit 6,5 bar. Un réducteur s\'impose car la pression est supérieure à 2 bars.</p><p>Remarque : p<sub>3</sub> est une pression absolue. Un manomètre lirait la pression relative, 6,5 − 0,92 ≈ 5,6 bar : le réducteur est nécessaire dans les deux cas.</p>',
         { indices: { non: '6,5 × 10<sup>5</sup> Pa = 6,5 bar, plus de trois fois 2 bars.', rdc: 'La condition porte sur les robinets de l\'étage : moins de 2 bars.' } }),
       nombre('f) Quel volume d\'eau une famille de 4 personnes consomme-t-elle en moyenne chaque jour ?', 'V =', 648, 'L',
         calc('Par personne : 11 + 8 + 60 + 18 + 10 + 50 + 5 = 162 L') + calc(`Consommation moyenne d'une famille : 162 × 4 = ${c('648 L')}`),
