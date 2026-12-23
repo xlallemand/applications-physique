@@ -59,6 +59,12 @@ const DR = (function () {
       return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     };
   }
+  // copie mélangée d'une liste (choix des questions)
+  function melanger(l) {
+    const a = l.slice();
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  }
   const nouvelleGraine = () => (Math.random() * 4294967296) >>> 0;
 
   /* ============================================================
@@ -680,6 +686,7 @@ const DR = (function () {
     };
     const QA = { q: 'Quand N est divisé par 2, le nombre de désintégrations par seconde :', o: [['a', 'est divisé par 2 environ'], ['b', 'reste le même'], ['c', 'double']], bonne: 'a',
       diag: 'Compare la hauteur des barres au début et quand il ne reste que la moitié des noyaux.' };
+    QA.o = melanger(QA.o);
     const LISTE = [
       { t: `Affiche l'<b>activité A(t)</b> avec λN et fais au moins 10 itérations (N<sub>0</sub>${NB}≥${NB}400). ${QA.q}`, q: QA, ok: e => e.vuA && e.N0 >= 400 && e.reps.qa,
         preparer: () => { st.vue = 'A'; st.lnN = true; regler({ N0: 1000 }); C.onglet('graphe'); C.message('Lance la lecture et regarde les barres suivre λN.'); } },
@@ -761,6 +768,7 @@ const DR = (function () {
         exp: `À chaque demi-vie, le nombre de noyaux est divisé par 2 : N${NB}=${NB}N<sub>0</sub>${NB}/${NB}2<sup>n</sup>.` },
       { id: 'q6', nombre: true },
     ];
+    QUESTIONS.forEach(x => { if (x.o) x.o = melanger(x.o); });      // un ordre par ouverture de la page
     QUESTIONS[3].q = QUESTIONS[3].q.replace(/\$\{NB\}/g, NB);
     const questions = (function () {
       const z = $('questions');
