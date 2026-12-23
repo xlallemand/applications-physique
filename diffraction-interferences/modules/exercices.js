@@ -122,14 +122,14 @@
       ] },
     { id: '2', groupe: 'diff', titre: 'Conditions de diffraction', desc: 'Ondes radio dans une vallée, houle à l\'entrée d\'un port, DVD et BD',
       contexte: `<p><b>1.</b> Dans une vallée de montagne, les ondes de radio et de télévision peuvent être diffractées par les parois rocheuses. On considère une étroite vallée de 800 m de large.</p>
-        <p><b>3.</b> Des bateaux au mouillage dans un port peuvent être mis en mouvement et abîmés par la houle venant du large. L'entrée du port a une largeur ℓ = 25 m.</p>${figPort()}
-        <p><b>4.</b> Un lecteur DVD fonctionne avec une lumière de longueur d'onde λ<sub>1</sub> = 650 nm produite par un laser dont l'ouverture a un diamètre d<sub>1</sub> = 1,3 µm. Les lecteurs BD utilisent des faisceaux laser de diamètre d<sub>2</sub> = 0,58 µm.</p>`,
+        <p><b>2.</b> Des bateaux au mouillage dans un port peuvent être mis en mouvement et abîmés par la houle venant du large. L'entrée du port a une largeur ℓ = 25 m.</p>${figPort()}
+        <p><b>3.</b> Un lecteur DVD fonctionne avec une lumière de longueur d'onde λ<sub>1</sub> = 650 nm produite par un laser dont l'ouverture a un diamètre d<sub>1</sub> = 1,3 µm. Les lecteurs BD utilisent des faisceaux laser de diamètre d<sub>2</sub> = 0,58 µm.</p>`,
       parties: [
         choix('1. La diffraction est-elle plus importante pour les ondes radio de longueur d\'onde λ<sub>1</sub> = 1 850 m ou λ<sub>2</sub> = 12 m ?', [['l1', 'λ<sub>1</sub> = 1 850 m'], ['l2', 'λ<sub>2</sub> = 12 m']], 'l1',
           '<p>La diffraction est d\'autant plus marquée que λ est grande devant (ou proche de) la largeur de l\'ouverture : λ<sub>1</sub> = 1 850 m est du même ordre de grandeur que 800 m, alors que λ<sub>2</sub> = 12 m est très petite devant 800 m. La diffraction est plus importante pour λ<sub>1</sub>.</p>', { indices: { l2: '12 m est très petit devant 800 m : la diffraction est négligeable.' } }),
-        choix('3. Quel phénomène explique que la houle agite les bateaux à l\'intérieur du port ?', [['diff', 'la diffraction de la houle par l\'entrée du port'], ['refl', 'la réflexion sur la digue'], ['vent', 'le vent dans le port']], 'diff',
+        choix('2. Quel phénomène explique que la houle agite les bateaux à l\'intérieur du port ?', [['diff', 'la diffraction de la houle par l\'entrée du port'], ['refl', 'la réflexion sur la digue'], ['vent', 'le vent dans le port']], 'diff',
           '<p>La longueur d\'onde de la houle est du même ordre de grandeur que la largeur de l\'entrée du port (25 m) : la houle est diffractée et se propage dans tout le port.</p>', { indices: { refl: 'La houle vient du large et passe par l\'entrée : elle s\'étale ensuite dans tout le port.', vent: 'La houle agite le port même sans vent : elle vient du large.' } }),
-        choix('4. Pour limiter la diffraction, la lumière utilisée dans un BD a-t-elle une longueur d\'onde plus grande ou plus petite que λ<sub>1</sub> ?', [['petite', 'plus petite'], ['grande', 'plus grande']], 'petite',
+        choix('3. Pour limiter la diffraction, la lumière utilisée dans un BD a-t-elle une longueur d\'onde plus grande ou plus petite que λ<sub>1</sub> ?', [['petite', 'plus petite'], ['grande', 'plus grande']], 'petite',
           '<p>L\'ouverture est plus petite (0,58 µm au lieu de 1,3 µm) ; θ = λ / d : pour garder une diffraction limitée, il faut une longueur d\'onde <b>plus petite</b> (laser bleu, 405 nm).</p>', { indices: { grande: 'θ = λ / d : une longueur d\'onde plus grande augmenterait la diffraction.' } }),
       ] },
     { id: '3', groupe: 'diff', titre: 'Calculer un demi-angle de diffraction', desc: 'Cheveu de 50 µm, laser 632,8 nm',
@@ -190,7 +190,7 @@
         choix('3.b. Le schéma donne tan θ = (ℓ / 2) / D et, pour un petit angle en radian, θ = tan θ. Donc :', [['ok', 'λ / a = ℓ / (2D)'], ['b', 'λ / a = ℓ / D'], ['c', 'λ / a = 2ℓ / D']], 'ok',
           demo([...lignesTan('ℓ'), '> et θ = λ / a :', fr('λ', 'a') + ' = ' + fr('ℓ', '2D')]), { indices: { b: '(ℓ / 2) / D = ℓ / (2D) : il manque le facteur 2.', c: '(ℓ / 2) / D = ℓ / (2D) : le 2 est au dénominateur.' } }),
         nombre(`3.c. La modélisation de la droite donne ℓ = k × ${fr('1', 'a')} avec k = ${sci(E6.k, 3)} m². Déduis-en λ, en nm.`, 'λ =', E6.lam * 1e9, 'nm',
-          demo([fr('λ', 'a') + ' = ' + fr('ℓ', '2D') + ' ⟺ ℓ = 2λD × ' + fr('1', 'a'), '> donc k = 2λD :', 'λ = ' + fr('k', '2D'), '= ' + fr(sci(E6.k, 3), '2 × 1,50'), `≈ ${c_('6,4 × 10<sup>−7</sup> m ≈ 640 nm')}`, '> la correction lit k ≈ 2,0 × 10<sup>−6</sup> m² sur le graphique, soit λ ≈ 667 nm : même ordre de grandeur.']),
+          demo([fr('λ', 'a') + ' = ' + fr('ℓ', '2D') + ' ⟺ ℓ = 2λD × ' + fr('1', 'a'), '> donc k = 2λD :', 'λ = ' + fr('k', '2D'), '= ' + fr(sci(E6.k, 3), '2 × 1,50'), `≈ ${c_('6,4 × 10<sup>−7</sup> m ≈ 640 nm')}`]),
           { rel: .05, diag: x => (proche(x, E6.lam * 2e9, .05) ? 'k = 2λD : divise par 2D.' : proche(x, E6.lam, .05) ? 'Donne λ en nm.' : 'k = 2λD, donc λ = k / (2D).') }),
       ] },
     { id: '7', groupe: 'inter', titre: 'Connaître le phénomène d\'interférence', desc: 'Deux déformations qui se croisent sur une corde',
