@@ -692,10 +692,10 @@ window.SUIVI = {
    "dossier": "periode-frequence",
    "titre": "Période et fréquence d'un signal",
    "groupe": "Autres applications",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "PF",
-   "note": "Premier tour : 5 validées, 0 à modifier, 0 refusées",
-   "depart": "929a1ba"
+   "depart": "929a1ba",
+   "note": "5 modifications"
   },
   {
    "dossier": "proportionnalite",
