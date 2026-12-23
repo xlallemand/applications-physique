@@ -67,7 +67,7 @@ function etape1(c_) {
       { type: 'nombre', q: 'Calcule le taux d\'avancement final τ (2 chiffres significatifs).', label: 'τ =', valeur: tau, rel: .03, signe: false, affiche: cs(tau, 2), unite: CALC,
         diag: v => (proche(v, 1 / tau, .03) ? 'C\'est l\'inverse : τ = x<sub>f</sub> / x<sub>max</sub>.' : proche(v, tau * 100, .03) ? 'τ est un nombre entre 0 et 1 (pas un pourcentage).' : 'τ = x<sub>f</sub> / x<sub>max</sub>.'),
         solution: demo([`τ = ${fr('x<sub>f</sub>', 'x<sub>max</sub>')}`, `= ${fr(sci(xf, 2), sci(xm, 2))}`, `≈ ${cs(tau, 2)}`]) },
-      { type: 'choix', q: 'La transformation est-elle totale ?', options: [o('n', 'non : τ < 1'), o('t', 'oui : τ < 1'), o('o', 'oui : l\'acide est le réactif limitant')], bonne: 'n', melanger: false,
+      { type: 'choix', q: 'La transformation est-elle totale ?', options: [o('n', 'non : τ < 1'), o('t', 'oui : τ < 1'), o('o', 'oui : l\'acide est le réactif limitant')], bonne: 'n',
         indices: { t: 'Totale veut dire τ = 1.', o: 'Le réactif limitant n\'est pas entièrement consommé : x<sub>f</sub> < x<sub>max</sub>.' },
         solution: '<p>τ < 1 : la transformation est non totale ; on écrit ⇄.</p>' }] },
   ]);
@@ -93,9 +93,9 @@ function etape2(c_) {
       { type: 'choix', q: 'À l\'état d\'équilibre :', options: [o('v', 'les réactions dans les deux sens continuent, à la même vitesse'), o('s', 'les réactions sont arrêtées'), o('d', 'seule la réaction dans le sens direct continue')], bonne: 'v', colonne: true,
         indices: { s: 'À l\'échelle microscopique, les réactions continuent : l\'équilibre est dynamique.', d: 'Si seul le sens direct continuait, les réactifs continueraient à disparaître.' },
         solution: '<p>Les deux réactions continuent à la même vitesse : les concentrations ne varient plus.</p>' },
-      { type: 'choix', q: 'La réaction dans le sens indirect (←) :', options: [o('p', 'consomme les produits pour reformer les réactifs'), o('r', 'consomme les réactifs pour former les produits')], bonne: 'p', colonne: true, melanger: false,
+      { type: 'choix', q: 'La réaction dans le sens indirect (←) :', options: [o('p', 'consomme les produits pour reformer les réactifs'), o('r', 'consomme les réactifs pour former les produits')], bonne: 'p', colonne: true,
         indice: 'Le sens indirect se lit de droite à gauche dans l\'équation.', solution: '<p>Elle consomme C et D et reforme A et B.</p>' },
-      { type: 'choix', q: `À l'équilibre, ${fr('d[A]', 'dt')} vaut :`, options: [o('0', '0'), o('k', 'K'), o('m', 'une valeur négative')], bonne: '0', melanger: false,
+      { type: 'choix', q: `À l'équilibre, ${fr('d[A]', 'dt')} vaut :`, options: [o('0', '0'), o('k', 'K'), o('m', 'une valeur négative')], bonne: '0',
         indices: { k: 'La dérivée mesure comment [A] varie au cours du temps.', m: '[A] ne diminue plus : elle est constante.' },
         solution: '<p>[A] est constante : sa dérivée est nulle.</p>' }] },
   ], 'Ce qu\'il faut retenir →');

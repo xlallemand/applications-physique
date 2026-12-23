@@ -45,20 +45,20 @@ function anode() {
     ['La cathode d\'une pile est :', 'p', [o('p', 'la borne +'), o('m', 'la borne −')], 'La cathode reçoit les électrons : c\'est la borne +.'],
     ['L\'anode d\'une pile est :', 'm', [o('p', 'la borne +'), o('m', 'la borne −')], 'L\'anode cède des électrons au circuit : c\'est la borne −.'],
   ]);
-  return { theme: 'Anode et cathode', parties: [fq.choix(q, opts, b, { melanger: false, indice: ind, solution: `<p>${ind}</p>` })] };
+  return { theme: 'Anode et cathode', parties: [fq.choix(q, opts, b, { indice: ind, solution: `<p>${ind}</p>` })] };
 }
 function borne() {
   const P = hasard(PILES);
   return { theme: 'Polarité', enonce: `<p>Dans une pile ${P.a}-${P.b}, le métal ${P.a} est oxydé : ${P.ox}.</p>`,
-    parties: [fq.choix('La borne − de la pile est l\'électrode de :', [o('a', P.a), o('b', P.b)], 'a', { melanger: false,
+    parties: [fq.choix('La borne − de la pile est l\'électrode de :', [o('a', P.a), o('b', P.b)], 'a', { 
       indice: 'Le métal oxydé est l\'anode, borne −.', solution: `<p>${P.a} est oxydé : c'est l'anode, borne −.</p>` })] };
 }
 function electrons() {
   const P = hasard(PILES);
   return { theme: 'Sens des électrons', enonce: `<p>Pile ${P.a}-${P.b} : ${P.a} est la borne −.</p>`,
-    parties: [fq.choix('Dans le circuit extérieur, les électrons vont :', [o('ab', `de ${P.a} vers ${P.b}`), o('ba', `de ${P.b} vers ${P.a}`)], 'ab', { melanger: false,
+    parties: [fq.choix('Dans le circuit extérieur, les électrons vont :', [o('ab', `de ${P.a} vers ${P.b}`), o('ba', `de ${P.b} vers ${P.a}`)], 'ab', { 
         indice: 'Ils partent de la borne −.', solution: `<p>De la borne − (${P.a}) vers la borne + (${P.b}).</p>` }),
-      fq.choix('Le courant électrique va :', [o('ab', `de ${P.a} vers ${P.b}`), o('ba', `de ${P.b} vers ${P.a}`)], 'ba', { melanger: false,
+      fq.choix('Le courant électrique va :', [o('ab', `de ${P.a} vers ${P.b}`), o('ba', `de ${P.b} vers ${P.a}`)], 'ba', { 
         indice: 'Le courant circule en sens inverse des électrons.', solution: `<p>De la borne + (${P.b}) vers la borne − (${P.a}).</p>` })] };
 }
 function pont() {

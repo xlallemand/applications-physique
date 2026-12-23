@@ -33,7 +33,7 @@ const METAUX = ELEMENTS_S.filter(e => e.ion);
 function oxydant() {
   const [ox, red] = hasard(COUPLES);
   return { theme: 'Couple oxydant / réducteur', enonce: `<p>Couple ${ox} / ${red}.</p>`,
-    parties: [fq.choix('Quel est l\'oxydant de ce couple ?', [o('o', ox), o('r', red)], 'o', { melanger: false,
+    parties: [fq.choix('Quel est l\'oxydant de ce couple ?', [o('o', ox), o('r', red)], 'o', { 
       indice: 'Un couple s\'écrit Ox / Red : l\'oxydant à gauche.', solution: `<p>${ox} capte des électrons : c'est l'oxydant ; ${red} est le réducteur.</p>` })] };
 }
 function classer() {
@@ -63,11 +63,11 @@ function simple() {
 }
 function ascorbique() {
   return { theme: 'Acide ascorbique', enonce: '<p>L\'acide ascorbique C<sub>6</sub>H<sub>8</sub>O<sub>6</sub> (vitamine C) est ajouté aux aliments comme antioxydant. Couple C<sub>6</sub>H<sub>6</sub>O<sub>6</sub> / C<sub>6</sub>H<sub>8</sub>O<sub>6</sub>.</p>',
-    parties: [fq.choix('Dans ce couple, l\'acide ascorbique C<sub>6</sub>H<sub>8</sub>O<sub>6</sub> est :', [o('r', 'le réducteur'), o('o', 'l\'oxydant')], 'r', { melanger: false,
+    parties: [fq.choix('Dans ce couple, l\'acide ascorbique C<sub>6</sub>H<sub>8</sub>O<sub>6</sub> est :', [o('r', 'le réducteur'), o('o', 'l\'oxydant')], 'r', { 
       indice: 'Il est écrit à droite du couple Ox / Red.', solution: '<p>C\'est le réducteur : il réagit avec les oxydants (le dioxygène) à la place de l\'aliment.</p>' })] };
 }
 function combustible() {
-  return { theme: 'Pile à combustible', parties: [fq.choix('Une pile à combustible à dihydrogène rejette :', [o('e', 'uniquement de l\'eau'), o('c', 'du dioxyde de carbone et de l\'eau'), o('h', 'du dihydrogène')], 'e', { melanger: false,
+  return { theme: 'Pile à combustible', parties: [fq.choix('Une pile à combustible à dihydrogène rejette :', [o('e', 'uniquement de l\'eau'), o('c', 'du dioxyde de carbone et de l\'eau'), o('h', 'du dihydrogène')], 'e', { 
       indice: 'Elle consomme H<sub>2</sub> et O<sub>2</sub> : 2 H<sub>2</sub> + O<sub>2</sub> → 2 H<sub>2</sub>O.', solution: '<p>2 H<sub>2</sub> + O<sub>2</sub> → 2 H<sub>2</sub>O : uniquement de l\'eau.</p>' }),
     fq.choix('Elle utilise les couples :', [o('ok', 'O<sub>2</sub>/H<sub>2</sub>O et H<sup>+</sup>/H<sub>2</sub>'), o('cl', 'Cl<sub>2</sub>/Cl<sup>−</sup> et H<sup>+</sup>/H<sub>2</sub>'), o('m', 'Li<sup>+</sup>/Li et O<sub>2</sub>/H<sub>2</sub>O')], 'ok', { colonne: true,
       indice: 'Elle consomme H<sub>2</sub> et O<sub>2</sub>.', solution: '<p>O<sub>2</sub>/H<sub>2</sub>O et H<sup>+</sup>/H<sub>2</sub>.</p>' })] };
@@ -87,7 +87,7 @@ function reducteur() {
   const e = hasard(METAUX), s = e.s, n = e.n === 1 ? '' : '2 ';
   return { theme: 'Caractère réducteur', parties: [fq.choix(`Demi-équation correcte pour ${s} :`, [o('ok', `${s} = ${e.ion} + ${n}${E}`), o('inv', `${s} + ${n}${E} = ${e.ion}`), o('ch', `${s} = ${s}<sup>${e.n === 1 ? '2+' : '+'}</sup> + ${e.n === 1 ? '2 ' : ''}${E}`)], 'ok', { colonne: true,
       indice: `${s} perd ${e.n === 1 ? '1 électron' : '2 électrons'} : les électrons sont du côté de l'ion.`, solution: `<p>${s} = ${e.ion} + ${n}${E}</p>` }),
-    fq.choix(`${s} est donc :`, [o('r', 'un réducteur'), o('o', 'un oxydant')], 'r', { melanger: false, indice: 'Il cède des électrons.', solution: '<p>Il cède des électrons : c\'est un réducteur.</p>' })] };
+    fq.choix(`${s} est donc :`, [o('r', 'un réducteur'), o('o', 'un oxydant')], 'r', { indice: 'Il cède des électrons.', solution: '<p>Il cède des électrons : c\'est un réducteur.</p>' })] };
 }
 
 EP.serie({

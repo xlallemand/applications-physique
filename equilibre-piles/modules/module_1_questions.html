@@ -120,7 +120,7 @@ function taux() {
     parties: [nb('Calcule le taux d\'avancement final τ.', 'τ =', t, '', { affiche: cs(t, 2),
         diag: v => (proche(v, 1 / t, .03) ? 'τ = x<sub>f</sub> / x<sub>max</sub> est inférieur à 1.' : proche(v, t * 100, .03) ? 'Donne τ sous forme décimale.' : 'x<sub>f</sub> = [H<sub>3</sub>O<sup>+</sup>]<sub>f</sub> × V ; x<sub>max</sub> = c × V.'),
         solution: demo([`x<sub>f</sub> = [H<sub>3</sub>O<sup>+</sup>]<sub>f</sub> × V`, `= ${sci(xf, 2)} mol`, 'x<sub>max</sub> = c × V', `= ${sci(xm, 2)} mol`, `τ = ${fr('x<sub>f</sub>', 'x<sub>max</sub>')}`, `≈ ${cs(t, 2)}`]) }),
-      fq.choix('La transformation est :', [o('n', 'non totale'), o('t', 'totale')], t < .99 ? 'n' : 't', { melanger: false, indice: 'Totale : τ = 1.', solution: '<p>τ < 1 : non totale.</p>' })] };
+      fq.choix('La transformation est :', [o('n', 'non totale'), o('t', 'totale')], t < .99 ? 'n' : 't', { indice: 'Totale : τ = 1.', solution: '<p>τ < 1 : non totale.</p>' })] };
 }
 function constante() {
   // Ag⁺ + Fe²⁺ ⇄ Ag + Fe³⁺ dans V (mL) : quantités à l'équilibre (mol)

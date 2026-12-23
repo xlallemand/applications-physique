@@ -77,9 +77,9 @@ function etape1(c_) {
         solution: demo([`${QRI} = ${qr(r, { indice: 'i' })}`, `≈ ${sci(Q, 2)}`]) },
       { type: 'choix', q: 'Le système évolue dans le :', options: [o('d', 'sens direct'), o('i', 'sens indirect')], bonne: direct ? 'd' : 'i', melanger: false,
         indice: `Compare ${QRI} à K.`, solution: `<p>${QRI} ${direct ? '<' : '>'} K : sens ${direct ? 'direct' : 'indirect'} ; ${anode} est oxydé.</p>` },
-      { type: 'choix', q: 'La borne − de la pile est l\'électrode :', options: [o(C.m1, C.m1), o(C.m2, C.m2)], bonne: anode, melanger: false,
+      { type: 'choix', q: 'La borne − de la pile est l\'électrode :', options: [o(C.m1, C.m1), o(C.m2, C.m2)], bonne: anode,
         indice: 'La borne − est l\'anode : l\'électrode du métal oxydé.', solution: `<p>${OXY[anode]} : l'électrode de ${anode} est l'anode, borne − ; ${cath} est la borne +.</p>` },
-      { type: 'choix', q: 'Dans les fils, les électrons vont :', options: [o('ok', `de ${anode} vers ${cath}`), o('ko', `de ${cath} vers ${anode}`)], bonne: 'ok', melanger: false,
+      { type: 'choix', q: 'Dans les fils, les électrons vont :', options: [o('ok', `de ${anode} vers ${cath}`), o('ko', `de ${cath} vers ${anode}`)], bonne: 'ok',
         indice: 'De la borne − vers la borne +.', solution: `<p>De l'anode (${anode}) vers la cathode (${cath}).</p>` }] },
   ]);
   return carte;
@@ -113,9 +113,9 @@ function etape2(c_) {
       { type: 'choix', q: 'La borne − de la pile est l\'électrode :', options: [o(C.g, C.g), o(C.d, C.d)], bonne: C.moins, melanger: false,
         indice: C.app === 'V' ? 'Valeur positive : COM est relié à la borne − ; valeur négative : COM est relié à la borne +.' : 'Valeur positive : le courant sort par COM ; il entre dans la pile par sa borne −.',
         solution: `<p>${C.moins} : borne − ; ${plus} : borne +.</p>` },
-      { type: 'choix', q: 'Quelle demi-équation a lieu à l\'anode ?', options: [o('ok', OXY[C.moins]), o('ko', OXY[plus])], bonne: 'ok', melanger: false,
+      { type: 'choix', q: 'Quelle demi-équation a lieu à l\'anode ?', options: [o('ok', OXY[C.moins]), o('ko', OXY[plus])], bonne: 'ok',
         indice: 'L\'anode est la borne − : le métal y est oxydé.', solution: `<p>${OXY[C.moins]}</p>` },
-      { type: 'choix', q: 'Dans le pont salin, les cations vont vers :', options: [o('p', `la demi-pile de ${plus}`), o('m', `la demi-pile de ${C.moins}`)], bonne: 'p', melanger: false,
+      { type: 'choix', q: 'Dans le pont salin, les cations vont vers :', options: [o('p', `la demi-pile de ${plus}`), o('m', `la demi-pile de ${C.moins}`)], bonne: 'p',
         indice: 'Les cations vont vers la cathode (borne +).', solution: `<p>Vers la cathode : la demi-pile de ${plus}.</p>` }] },
   ], 'Ce qu\'il faut retenir →');
   return carte;

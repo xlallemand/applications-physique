@@ -49,11 +49,11 @@ function etape1(c_) {
       ${demo([`Zn = Zn<sup>2+</sup> + 2 ${E}`, '> Le zinc est oxydé.', `Cu<sup>2+</sup> + 2 ${E} = Cu`, '> Les ions cuivre(II) sont réduits : le dépôt rouge est du cuivre.'])}`)}`);
   c_.aToi(carte, [
     { titre: 'Interprète l\'expérience', parties: [
-      { type: 'choix', q: 'Le dépôt rouge sur la lame de zinc est :', options: [o('cu', 'du cuivre'), o('zn', 'du zinc'), o('ion', 'des ions Cu<sup>2+</sup>')], bonne: 'cu', melanger: false,
+      { type: 'choix', q: 'Le dépôt rouge sur la lame de zinc est :', options: [o('cu', 'du cuivre'), o('zn', 'du zinc'), o('ion', 'des ions Cu<sup>2+</sup>')], bonne: 'cu',
         indice: 'Le cuivre métallique est rouge orangé.', solution: '<p>Du cuivre Cu(s), formé par réduction des ions Cu<sup>2+</sup>.</p>' },
-      { type: 'choix', q: 'Quelle espèce est oxydée ?', options: [o('zn', 'Zn'), o('cu2', 'Cu<sup>2+</sup>'), o('cu', 'Cu')], bonne: 'zn', melanger: false,
+      { type: 'choix', q: 'Quelle espèce est oxydée ?', options: [o('zn', 'Zn'), o('cu2', 'Cu<sup>2+</sup>'), o('cu', 'Cu')], bonne: 'zn',
         indice: 'L\'espèce oxydée cède des électrons.', solution: `<p>Zn = Zn<sup>2+</sup> + 2 ${E} : le zinc est oxydé.</p>` },
-      { type: 'choix', q: 'Peut-on utiliser les électrons échangés pour alimenter un circuit ?', options: [o('n', 'non : ils passent directement du zinc aux ions Cu<sup>2+</sup>'), o('o', 'oui : il suffit de brancher une lampe sur la lame de zinc')], bonne: 'n', colonne: true, melanger: false,
+      { type: 'choix', q: 'Peut-on utiliser les électrons échangés pour alimenter un circuit ?', options: [o('n', 'non : ils passent directement du zinc aux ions Cu<sup>2+</sup>'), o('o', 'oui : il suffit de brancher une lampe sur la lame de zinc')], bonne: 'n', colonne: true,
         indice: 'Où se fait le transfert d\'électrons ?', solution: '<p>Le transfert se fait au contact : il faudra séparer les réactifs (cours suivant).</p>' }] },
   ]);
   return carte;
@@ -78,7 +78,7 @@ function etape2(c_) {
         diag: v => (proche(v, 1 / Q, .03) ? 'Zn<sup>2+</sup> est un produit : il est au numérateur.' : proche(v, c2 / c1, .03) && !proche(Q, c2 / c1, .01) ? 'Calcule d\'abord les concentrations dans le mélange (volume total).' : `${QRI} = ${qr(r, { indice: 'i' })}`),
         solution: demo([`[Cu<sup>2+</sup>]<sub>i</sub> = ${fr(`${fmt(c1)} × ${V1}`, `${Vt}`)}`, `= ${cs(cu, 2)} ${MOLL}`, `[Zn<sup>2+</sup>]<sub>i</sub> = ${fr(`${fmt(c2)} × ${V2}`, `${Vt}`)}`, `= ${cs(zn, 2)} ${MOLL}`,
           `${QRI} = ${fr(cs(zn, 2), cs(cu, 2))}`, `≈ ${cs(Q, 2)}`]) },
-      { type: 'choix', q: 'Observe-t-on encore un dépôt de cuivre sur le zinc ?', options: [o('o', `oui : ${QRI} < K, sens direct`), o('n', `non : ${QRI} > K, sens indirect`)], bonne: 'o', melanger: false, colonne: true,
+      { type: 'choix', q: 'Observe-t-on encore un dépôt de cuivre sur le zinc ?', options: [o('o', `oui : ${QRI} < K, sens direct`), o('n', `non : ${QRI} > K, sens indirect`)], bonne: 'o', colonne: true,
         indice: 'Compare Q<sub>r,i</sub> à K = 2 × 10<sup>37</sup>.', solution: `<p>${QRI} ≈ ${cs(Q, 2)} < K : sens direct, du cuivre se dépose sur le zinc.</p>` }] },
   ], 'Ce qu\'il faut retenir →');
   return carte;

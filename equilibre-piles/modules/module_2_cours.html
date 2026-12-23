@@ -51,9 +51,9 @@ function etape1(c_) {
         `Cu<sup>2+</sup> + Zn → Cu + Zn<sup>2+</sup>`])}`)}`);
   c_.aToi(carte, [
     { titre: 'Oxydant ou réducteur', enonce: `<p>Couple Fe<sup>3+</sup>/Fe<sup>2+</sup> : Fe<sup>3+</sup> + ${E} = Fe<sup>2+</sup></p>`, parties: [
-      { type: 'choix', q: 'Dans ce couple, l\'oxydant est :', options: [o('3', 'Fe<sup>3+</sup>'), o('2', 'Fe<sup>2+</sup>')], bonne: '3', melanger: false,
+      { type: 'choix', q: 'Dans ce couple, l\'oxydant est :', options: [o('3', 'Fe<sup>3+</sup>'), o('2', 'Fe<sup>2+</sup>')], bonne: '3',
         indice: 'L\'oxydant capte des électrons : il est du côté des électrons.', solution: '<p>Fe<sup>3+</sup> capte un électron : c\'est l\'oxydant.</p>' },
-      { type: 'choix', q: 'Un réducteur :', options: [o('c', 'cède des électrons'), o('a', 'capte des électrons')], bonne: 'c', melanger: false,
+      { type: 'choix', q: 'Un réducteur :', options: [o('c', 'cède des électrons'), o('a', 'capte des électrons')], bonne: 'c',
         indice: 'Le réducteur réduit l\'autre espèce en lui donnant des électrons.', solution: '<p>Un réducteur cède des électrons.</p>' }] },
   ]);
   return carte;
@@ -114,7 +114,7 @@ function etape3(c_) {
         lignes: els.map(e => ({ id: e.s, label: `${e.s} (colonne ${e.c})`, bonne: String(e.n), apres: `<p class="er-petit">${e.ion}, structure de ${e.gn}</p>`,
           indices: { m: `${e.s} perd des électrons : il forme un cation.`, 1: `${e.s} a 2 électrons sur sa couche externe.`, 2: `${e.s} a 1 électron sur sa couche externe.` } })),
         solution: '<p>Colonne 1 : M<sup>+</sup> ; colonne 2 : M<sup>2+</sup>.</p>' }),
-      { type: 'choix', q: 'L\'ion Mg<sup>2+</sup> a la structure électronique :', options: [o('ne', 'du néon Ne'), o('he', 'de l\'hélium He'), o('ar', 'de l\'argon Ar')], bonne: 'ne', melanger: false,
+      { type: 'choix', q: 'L\'ion Mg<sup>2+</sup> a la structure électronique :', options: [o('ne', 'du néon Ne'), o('he', 'de l\'hélium He'), o('ar', 'de l\'argon Ar')], bonne: 'ne',
         indice: 'Mg est dans la 3<sup>e</sup> ligne : le gaz noble qui le précède est à la fin de la 2<sup>e</sup> ligne.', solution: '<p>Mg<sup>2+</sup> : 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup>, comme Ne.</p>' }] },
   ], 'Ce qu\'il faut retenir →');
   return carte;

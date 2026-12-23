@@ -63,7 +63,7 @@ function etape1(c_) {
       { type: 'nombre', q: 'Calcule K (2 chiffres significatifs).', label: 'K =', valeur: K, rel: .02, signe: false, affiche: cs(K, 2), unite: CALC,
         diag: v => (proche(v, 1 / K, .03) ? 'C\'est l\'inverse : produits au numérateur.' : 'K = Q<sub>r,éq</sub> : remplace par les concentrations à l\'équilibre.'),
         solution: demo([`K = ${QREQ}`, `= ${fr(fmt(f), `${fmt(a)} × ${fmt(b)}`)}`, `≈ ${cs(K, 2)}`]) },
-      { type: 'choix', q: 'On refait l\'expérience à 25 °C avec d\'autres concentrations initiales. K :', options: [o('m', 'garde la même valeur'), o('c', 'change de valeur')], bonne: 'm', melanger: false,
+      { type: 'choix', q: 'On refait l\'expérience à 25 °C avec d\'autres concentrations initiales. K :', options: [o('m', 'garde la même valeur'), o('c', 'change de valeur')], bonne: 'm',
         indice: 'K ne dépend que de la température.', solution: '<p>Seule la température modifie K.</p>' }] },
   ]);
   return carte;

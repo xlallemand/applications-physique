@@ -99,7 +99,7 @@ function etape2(c_) {
         diag: v => (proche(v, P.M / P.m, .03) ? 'n = m / M.' : 'n = m / M, m en g et M en g·mol<sup>−1</sup>.'), solution: demo([`n(${P.met}) = ${fr(fmt(P.m), fmt(P.M))}`, `≈ ${cs(P.nMet, 2)} mol`]) },
       { type: 'nombre', q: `Calcule n(${P.ion}).`, label: `n(${P.ion}) =`, valeur: P.nIon, rel: .01, signe: false, unite: 'mol' + CALC,
         diag: v => (proche(v, P.c * P.VmL, .01) ? 'Le volume doit être en litres.' : 'n = c × V.'), solution: demo([`n(${P.ion}) = c × V`, `= ${fmt(P.c)} × ${fmt(P.VmL / 1000)}`, `= ${fmt(P.nIon)} mol`]) },
-      { type: 'choix', q: 'Le réactif limitant est :', options: [o('met', P.met), o('ion', P.ion)], bonne: P.lim, melanger: false,
+      { type: 'choix', q: 'Le réactif limitant est :', options: [o('met', P.met), o('ion', P.ion)], bonne: P.lim,
         indice: P.kIon > 1 ? `Compare n(${P.met}) / 1 et n(${P.ion}) / ${P.kIon}.` : 'Les deux réactifs ont le nombre stœchiométrique 1 : le plus petit nombre de moles.',
         solution: `<p>${lim} : x<sub>max</sub> = ${fmt(P.xmax)} mol.</p>` },
       { type: 'nombre', q: `Déduis-en n(${E}) d'après la demi-équation ${P.demi}.`, label: `n(${E}) =`, valeur: P.nE, rel: .01, signe: false, unite: 'mol',
