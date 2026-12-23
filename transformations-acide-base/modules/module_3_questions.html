@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="tab.css">
 <link rel="stylesheet" href="../../assets/sommaire.css">
 <script src="../../assets/sommaire.js"></script>
+<script src="../../assets/etapes.js"></script>
 <script src="tab.js"></script>
 <script src="lewis.js"></script>
 </head>
@@ -30,10 +31,11 @@ const CHI = { H: 2.20, C: 2.55, N: 3.04, O: 3.44, F: 3.98, Cl: 3.16, Br: 2.96, M
 const chi = x => TAB.fmt(CHI[x], 2);
 
 function plusElectro() {
-  const [a, b] = melanger(Object.keys(CHI)).slice(0, 2);
+  // paires que l'élève doit savoir comparer sans les valeurs de χ : O, N ou halogène avec C, H ou un métal ; C ou H avec un métal
+  const [a, b] = melanger(hasard([[hasard(['O', 'N', 'F', 'Cl', 'Br']), hasard(['C', 'H', 'Mg', 'Na'])], [hasard(['O', 'N', 'F', 'Cl']), hasard(['C', 'H'])], [hasard(['C', 'H']), hasard(['Mg', 'Na'])]]));
   const bon = CHI[a] > CHI[b] ? a : b;
-  return { theme: 'Électronégativité', parties: [{ type: 'choix', q: `Quel atome est le plus électronégatif : ${a} ou ${b} ? (χ(${a}) = ${chi(a)} ; χ(${b}) = ${chi(b)})`, melanger: false, options: [o(a, a), o(b, b)], bonne: bon,
-    indice: 'L\'électronégativité la plus grande désigne l\'atome qui attire le plus le doublet d\'une liaison.', solution: `<p>${bon} : χ(${bon}) = ${chi(bon)}.</p>` }] };
+  return { theme: 'Électronégativité', parties: [{ type: 'choix', q: `Quel atome est le plus électronégatif : ${a} ou ${b} ?`, melanger: false, options: [o(a, a), o(b, b)], bonne: bon,
+    indice: 'À savoir : O, N et les halogènes (F, Cl…) sont plus électronégatifs que C et H ; les métaux le sont moins.', solution: `<p>${bon} est le plus électronégatif :</p><p>χ(${a}) = ${chi(a)}</p><p>χ(${b}) = ${chi(b)}</p>` }] };
 }
 function polarite() {
   const L = [['O', 'H'], ['C', 'O'], ['N', 'H'], ['C', 'Cl'], ['C', 'H'], ['Mg', 'C'], ['H', 'Cl'], ['C', 'N'], ['H', 'F'], ['Mg', 'Br'], ['C', 'Br'], ['Na', 'O']];
