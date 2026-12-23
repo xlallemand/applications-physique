@@ -241,12 +241,13 @@
     /* ---------- bande des valeurs et tableau d'avancement ---------- */
     const valQ = c => { const l = lnQ(R(), c); return isNaN(l) ? 'non défini' : l === -Infinity ? '0' : l === Infinity ? 'infini' : sci(Math.exp(l), 2); };
     // quantité de matière affichée
-    const nTxt = v => (v === 0 ? '0' : sci(v, 2));
+    // sur téléphone, « 3,9 » et « × 10⁻⁵ » peuvent passer sur deux lignes dans leur case
+    const nTxt = v => (v === 0 ? '0' : `<span class="ep-nobr">${sci(v, 2).replace(/\s(?=×)/, '</span> <span class="ep-nobr">')}</span>`);
     function tab() {
       const r = R();
       const cel = (x, c) => (x.etat === 's' ? 'excès' : x.etat === 'l' ? '<span class="av-long">solvant</span><span class="av-court">solv.</span>' : nTxt(c[x.id] * V));
       const lignes = [{ etat: 'initial', x: '0', cases: r.r.concat(r.p).map(x => cel(x, st.c0)) }];
-      if (st.phase !== 'initial') lignes.push({ etat: st.phase === 'equilibre' ? 'équilibre' : 'en cours', x: nTxt(st.x * V), cases: r.r.concat(r.p).map(x => cel(x, st.c)) });
+      if (st.phase !== 'initial') lignes.push({ etat: st.phase === 'equilibre' ? '<span class="av-long">équilibre</span><span class="av-court">équil.</span>' : 'en cours', x: nTxt(st.x * V), cases: r.r.concat(r.p).map(x => cel(x, st.c)) });
       $('tab').innerHTML = tableau({ r: r.r.map(x => kf(x.k, x.f)), p: r.p.map(x => kf(x.k, x.f)), fleche: '⇄', lignes });
     }
     function maj() {
