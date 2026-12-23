@@ -51,6 +51,7 @@
     if (p.aff) return p.aff + (p.apres ? '&nbsp;' + p.apres : '');
     if (p.entier && p.sup) return '10<sup>' + N.ent(p.v) + '</sup>';
     if (p.entier) return N.ent(p.v);
+    if (p.forme === 'dec') return (p.cs ? N.txtCS(p.v, p.cs) : N.nb(p.v)) + (p.apres ? '&nbsp;' + p.apres : '');   // écriture décimale demandée
     const d = N.decompose(p.v);
     const t = p.cs ? (p.forme === 'sci' || Math.abs(d.n) > 4 ? N.sci(p.v, p.cs) : N.txtCS(p.v, p.cs))
       : p.forme === 'sci' || Math.abs(d.n) > 6 ? N.sci(p.v) : N.nb(p.v);
