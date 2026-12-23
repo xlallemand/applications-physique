@@ -27,18 +27,18 @@ document.getElementById('fiche').innerHTML = `
     <h3 class="cours-titre">Niveaux d'énergie, spectroscopies et laser</h3>
     <div class="cle"><p>L'énergie d'un atome est quantifiée : niveau fondamental (le plus bas), niveaux excités ; énergies en eV.</p>
       <p>Absorption (l'atome monte) ou émission (il descend) d'un photon :</p>
-      <p class="som-formule">hν = ${fr('hc', 'λ')} = E<sub>haut</sub> − E<sub>bas</sub></p></div>
+      <p class="som-formule">hν = ${fr('hc', 'λ')} = E<sub>haut</sub> − E<sub>bas</sub></p></div>
     ${PHO.figNiveaux({ niveaux: NA, de: 1, vers: 0, sorte: 'emission', lambda: 589, titre: 'Niveaux d\'énergie du sodium : émission d\'un photon de 589 nm' })}
     <div class="cle"><p>Spectroscopie UV-visible : changements de niveaux des électrons (identification, dosage). Spectroscopie IR : vibrations des liaisons.</p>
-      <p>DEL : chaque électron qui perd ΔE émet un photon hν = ΔE. Laser : émission stimulée (pompage optique), lumière monochromatique, directive, intense.</p></div>
+      <p>DEL : chaque électron qui perd ΔE émet un photon hν = ΔE. Laser : émission stimulée (pompage optique), lumière monochromatique, directive, intense.</p></div>
   </section>
 
   <section class="er-card" id="cellules">
     <h3 class="cours-titre">Capteurs, cellule photovoltaïque et dualité</h3>
     <div class="cle"><p>Capteurs : cellule photoélectrique (courant d'électrons arrachés), photorésistance (R diminue quand l'éclairement augmente), photodiode (courant proportionnel à la lumière reçue).</p></div>
     <div class="cle"><p>Cellule photovoltaïque : énergie lumineuse → énergie électrique.</p>
-      <p>P<sub>lum</sub> = φ × S (φ en W·m<sup>−2</sup>, S en m²) ; P<sub>élec</sub> = U × I</p>
-      <p class="som-formule">η = ${fr('P<sub>élec</sub>', 'P<sub>lum</sub>')} = ${fr('E<sub>élec</sub>', 'E<sub>lum</sub>')}</p></div>
+      <p>P<sub>lum</sub> = φ × S (φ en W·m<sup>−2</sup>, S en m²) ; P<sub>élec</sub> = U × I</p>
+      <p class="som-formule">η = ${fr('P<sub>élec</sub>', 'P<sub>lum</sub>')} = ${fr('E<sub>élec</sub>', 'E<sub>lum</sub>')}</p></div>
     <div class="cle"><p>Dualité onde-particule : la lumière se comporte comme une onde (diffraction, interférences) et comme un ensemble de photons (échanges d'énergie hν).</p></div>
   </section>
 

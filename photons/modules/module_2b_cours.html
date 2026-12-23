@@ -23,7 +23,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 2 · COURS 2 / 2</span>
+    <span class="er-badge">MODULE 2 · COURS 2 / 2</span>
     <h2 class="er-titre">Capteurs, cellule photovoltaïque et dualité onde-particule</h2>
     <p class="er-contexte">L'interaction des photons avec la matière sert à <b>détecter</b> la lumière (capteurs) et à la <b>convertir</b> en énergie électrique (cellule photovoltaïque, caractérisée par son <b>rendement</b>). Elle montre aussi que la lumière a un double comportement : onde et particule.</p>
   </div>
@@ -77,45 +77,45 @@ function etape2(c_) {
   c_.ajouter(carte, `<div class="cours-bloc">
       <p>Dans une cellule photovoltaïque (silicium), chaque photon assez énergétique libère un électron, qui circule dans le circuit : l'énergie lumineuse est convertie en énergie électrique. Une partie seulement est convertie, le reste est perdu (photons pas assez énergétiques, échauffement…).</p>
       <div class="cle"><p><b class="cle-titre">Puissance lumineuse reçue.</b> Pour un éclairement φ (puissance reçue par mètre carré, en ${WM2}) sur une surface S (en m²) :</p>
-        <p class="crs-formule">P<sub>lum</sub> = φ × S</p>
-        <p><b class="cle-titre">Puissance électrique produite.</b> P<sub>élec</sub> = U × I (en W, U en V, I en A).</p>
+        <p class="crs-formule">P<sub>lum</sub> = φ × S</p>
+        <p><b class="cle-titre">Puissance électrique produite.</b> P<sub>élec</sub> = U × I (en W, U en V, I en A).</p>
         <p><b class="cle-titre">Rendement.</b> Avec les puissances ou avec les énergies sur la même durée :</p>
-        <p class="crs-formule">η = ${fr('P<sub>élec</sub>', 'P<sub>lum</sub>')} = ${fr('E<sub>élec</sub>', 'E<sub>lum</sub>')}</p>
+        <p class="crs-formule">η = ${fr('P<sub>élec</sub>', 'P<sub>lum</sub>')} = ${fr('E<sub>élec</sub>', 'E<sub>lum</sub>')}</p>
         <p>η est sans unité, compris entre 0 et 1 (souvent donné en %).</p></div>
       ${lien}
     </div>
-    ${exemple(`<p>Un panneau de 1,6 m² reçoit un éclairement φ = 1 000 ${WM2}. Il fournit une tension U = 30 V et un courant I = 8,0 A.</p>
-      ${demo(['P<sub>lum</sub> = φ × S', '= 1 000 × 1,6', `= ${c('1,6 × 10<sup>3</sup> W')}`, 'P<sub>élec</sub> = U × I', '= 30 × 8,0', `= ${c('2,4 × 10<sup>2</sup> W')}`,
-        `η = ${fr('P<sub>élec</sub>', 'P<sub>lum</sub>')}`, `= ${fr('240', '1 600')}`, `= ${c('0,15 = 15 %')}`])}`)}`);
+    ${exemple(`<p>Un panneau de 1,6 m² reçoit un éclairement φ = 1 000 ${WM2}. Il fournit une tension U = 30 V et un courant I = 8,0 A.</p>
+      ${demo(['P<sub>lum</sub> = φ × S', '= 1 000 × 1,6', `= ${c('1,6 × 10<sup>3</sup> W')}`, 'P<sub>élec</sub> = U × I', '= 30 × 8,0', `= ${c('2,4 × 10<sup>2</sup> W')}`,
+        `η = ${fr('P<sub>élec</sub>', 'P<sub>lum</sub>')}`, `= ${fr('240', '1 600')}`, `= ${c('0,15 = 15 %')}`])}`)}`);
   const k = tirerCas(), Ea = hasard([1200, 1400, 1600]), Sa = hasard([10, 15, 20]), ea = hasard([.15, .18, .20]), El = Ea * Sa, Ee = ea * El;
   c_.aToi(carte, [
-    { titre: 'Rendement d\'un panneau', enonce: `<p>Un panneau de ${cs(k.S, 2)} m² reçoit un éclairement φ = ${fmt(k.phi)} ${WM2}. Il fournit une tension U = ${k.U} V et un courant I = ${cs(k.I, 2)} A.</p>`, parties: [
-      versCours({ type: 'nombre', q: 'Calcule la puissance lumineuse reçue P<sub>lum</sub>.', label: 'P<sub>lum</sub> =', valeur: k.Pl, unite: 'W', calc: true, rel: .01, signe: false, affiche: fmt(k.Pl),
-        diag: v => (proche(v, k.phi / k.S, .02) ? 'On multiplie l\'éclairement par la surface.' : 'P<sub>lum</sub> = φ × S.'),
-        solution: demo(['P<sub>lum</sub> = φ × S', `= ${fmt(k.phi)} × ${cs(k.S, 2)}`, `= ${fmt(k.Pl)} W`]) }),
-      versCours({ type: 'nombre', q: 'Calcule la puissance électrique produite P<sub>élec</sub>.', label: 'P<sub>élec</sub> =', valeur: k.Pe, unite: 'W', calc: true, rel: .01, signe: false, affiche: fmt(k.Pe),
-        diag: () => 'P<sub>élec</sub> = U × I.', solution: demo(['P<sub>élec</sub> = U × I', `= ${k.U} × ${cs(k.I, 2)}`, `= ${fmt(k.Pe)} W`]) }),
-      versCours({ type: 'nombre', q: 'Calcule le rendement η du panneau, en pourcentage.', label: 'η =', valeur: k.eta * 100, unite: '%', calc: true, tol: .6, signe: false, affiche: fmt(Math.round(k.eta * 100)),
-        diag: v => (proche(v, k.eta, .03) ? 'Tu as η sous forme décimale : multiplie par 100 pour l\'avoir en %.' : proche(v, 100 / k.eta, .03) ? `η = ${fr('P<sub>élec</sub>', 'P<sub>lum</sub>')}, pas l'inverse.` : `η = ${fr('P<sub>élec</sub>', 'P<sub>lum</sub>')}.`),
-        solution: demo([`η = ${fr('P<sub>élec</sub>', 'P<sub>lum</sub>')}`, `= ${fr(fmt(k.Pe), fmt(k.Pl))}`, `≈ ${PHO.cs(k.eta, 2)}`, `= ${fmt(Math.round(k.eta * 100))} %`]) }),
+    { titre: 'Rendement d\'un panneau', enonce: `<p>Un panneau de ${cs(k.S, 2)} m² reçoit un éclairement φ = ${fmt(k.phi)} ${WM2}. Il fournit une tension U = ${k.U} V et un courant I = ${cs(k.I, 2)} A.</p>`, parties: [
+      versCours({ type: 'nombre', q: 'Calcule la puissance lumineuse reçue P<sub>lum</sub>.', label: 'P<sub>lum</sub> =', valeur: k.Pl, unite: 'W', calc: true, rel: .01, signe: false, affiche: fmt(k.Pl),
+        diag: v => (proche(v, k.phi / k.S, .02) ? 'On multiplie l\'éclairement par la surface.' : 'P<sub>lum</sub> = φ × S.'),
+        solution: demo(['P<sub>lum</sub> = φ × S', `= ${fmt(k.phi)} × ${cs(k.S, 2)}`, `= ${fmt(k.Pl)} W`]) }),
+      versCours({ type: 'nombre', q: 'Calcule la puissance électrique produite P<sub>élec</sub>.', label: 'P<sub>élec</sub> =', valeur: k.Pe, unite: 'W', calc: true, rel: .01, signe: false, affiche: fmt(k.Pe),
+        diag: () => 'P<sub>élec</sub> = U × I.', solution: demo(['P<sub>élec</sub> = U × I', `= ${k.U} × ${cs(k.I, 2)}`, `= ${fmt(k.Pe)} W`]) }),
+      versCours({ type: 'nombre', q: 'Calcule le rendement η du panneau, en pourcentage.', label: 'η =', valeur: k.eta * 100, unite: '%', calc: true, tol: .6, signe: false, affiche: fmt(Math.round(k.eta * 100)),
+        diag: v => (proche(v, k.eta, .03) ? 'Tu as η sous forme décimale : multiplie par 100 pour l\'avoir en %.' : proche(v, 100 / k.eta, .03) ? `η = ${fr('P<sub>élec</sub>', 'P<sub>lum</sub>')}, pas l'inverse.` : `η = ${fr('P<sub>élec</sub>', 'P<sub>lum</sub>')}.`),
+        solution: demo([`η = ${fr('P<sub>élec</sub>', 'P<sub>lum</sub>')}`, `= ${fr(fmt(k.Pe), fmt(k.Pl))}`, `≈ ${PHO.cs(k.eta, 2)}`, `= ${fmt(Math.round(k.eta * 100))} %`]) }),
     ] },
-    { titre: 'Avec les énergies', enonce: `<p>Une installation de ${Sa} m² de panneaux, de rendement η = ${Math.round(ea * 100)} %, reçoit en un an une énergie lumineuse de ${fmt(Ea)} kWh par mètre carré.</p>`, parties: [
-      versCours({ type: 'nombre', q: 'Calcule l\'énergie électrique E<sub>élec</sub> produite en un an, en kWh.', label: 'E<sub>élec</sub> =', valeur: Ee, unite: 'kWh', calc: true, rel: .01, signe: false, affiche: fmt(Math.round(Ee)),
-        diag: v => (proche(v, El, .02) ? 'C\'est l\'énergie lumineuse reçue : multiplie par le rendement.' : proche(v, ea * Ea, .02) ? 'Tu as l\'énergie pour 1 m² : multiplie par la surface.' : 'E<sub>lum</sub> = énergie par m² × S, puis E<sub>élec</sub> = η × E<sub>lum</sub>.'),
-        solution: demo([`E<sub>lum</sub> = ${fmt(Ea)} × ${Sa} = ${fmt(El)} kWh`, `η = ${fr('E<sub>élec</sub>', 'E<sub>lum</sub>')}`, '⟺ E<sub>élec</sub> = η × E<sub>lum</sub>', `= ${fmt(ea)} × ${fmt(El)}`, `= ${fmt(Math.round(Ee))} kWh`]) }),
+    { titre: 'Avec les énergies', enonce: `<p>Une installation de ${Sa} m² de panneaux, de rendement η = ${Math.round(ea * 100)} %, reçoit en un an une énergie lumineuse de ${fmt(Ea)} kWh par mètre carré.</p>`, parties: [
+      versCours({ type: 'nombre', q: 'Calcule l\'énergie électrique E<sub>élec</sub> produite en un an, en kWh.', label: 'E<sub>élec</sub> =', valeur: Ee, unite: 'kWh', calc: true, rel: .01, signe: false, affiche: fmt(Math.round(Ee)),
+        diag: v => (proche(v, El, .02) ? 'C\'est l\'énergie lumineuse reçue : multiplie par le rendement.' : proche(v, ea * Ea, .02) ? 'Tu as l\'énergie pour 1 m² : multiplie par la surface.' : 'E<sub>lum</sub> = énergie par m² × S, puis E<sub>élec</sub> = η × E<sub>lum</sub>.'),
+        solution: demo([`E<sub>lum</sub> = ${fmt(Ea)} × ${Sa} = ${fmt(El)} kWh`, `η = ${fr('E<sub>élec</sub>', 'E<sub>lum</sub>')}`, '⟺ E<sub>élec</sub> = η × E<sub>lum</sub>', `= ${fmt(ea)} × ${fmt(El)}`, `= ${fmt(Math.round(Ee))} kWh`]) }),
     ] },
   ]);
   return carte;
 }
 
 /* ---------- 3. Dualité onde-particule ---------- */
-const broglie = BULLE.info('<b>Hors programme.</b> En 1924, Louis de Broglie propose que la matière ait aussi un comportement ondulatoire : une particule de quantité de mouvement p est associée à une onde de longueur d\'onde λ = h / p. La diffraction des électrons par un cristal (1927) l\'a confirmé ; c\'est le principe du microscope électronique.', 'Et la matière ?');
+const broglie = BULLE.info('<b>Hors programme.</b> En 1924, Louis de Broglie propose que la matière ait aussi un comportement ondulatoire : une particule de quantité de mouvement p est associée à une onde de longueur d\'onde λ = h / p. La diffraction des électrons par un cristal (1927) l\'a confirmé ; c\'est le principe du microscope électronique.', 'Et la matière ?');
 function etape3(c_) {
   const carte = c_.carte('3. La dualité onde-particule');
   c_.ajouter(carte, `<div class="cours-bloc">
       <div class="cle"><p>La lumière a un <b>comportement ondulatoire</b> : elle se diffracte et produit des interférences (λ, ν).</p>
         <p>Elle a aussi un <b>comportement corpusculaire</b> : elle échange de l'énergie avec la matière par paquets, les photons d'énergie hν (effet photoélectrique, absorption et émission par les atomes).</p>
-        <p>Les deux descriptions sont reliées par E = hν = hc / λ : c'est la <b>dualité onde-particule</b>. ${broglie}</p></div>
+        <p>Les deux descriptions sont reliées par E = hν = hc / λ : c'est la <b>dualité onde-particule</b>. ${broglie}</p></div>
     </div>`);
   c_.aToi(carte, [
     { titre: 'Onde ou particule ?', parties: [
@@ -131,7 +131,7 @@ function etape3(c_) {
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
   c_.ajouter(carte, `<div class="cle"><p>Capteurs de lumière : cellule photoélectrique (courant d'électrons arrachés), photorésistance (R diminue quand l'éclairement augmente), photodiode.</p></div>
-    <div class="cle"><p>Cellule photovoltaïque : énergie lumineuse → énergie électrique. P<sub>lum</sub> = φ × S ; P<sub>élec</sub> = U × I ; η = ${fr('P<sub>élec</sub>', 'P<sub>lum</sub>')} = ${fr('E<sub>élec</sub>', 'E<sub>lum</sub>')}.</p></div>
+    <div class="cle"><p>Cellule photovoltaïque : énergie lumineuse → énergie électrique. P<sub>lum</sub> = φ × S ; P<sub>élec</sub> = U × I ; η = ${fr('P<sub>élec</sub>', 'P<sub>lum</sub>')} = ${fr('E<sub>élec</sub>', 'E<sub>lum</sub>')}.</p></div>
     <div class="cle"><p>Dualité onde-particule : la lumière se comporte comme une onde (diffraction, interférences) et comme un ensemble de photons (échanges d'énergie hν).</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2_questions.html">Questions du module 2 →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#cellules">Fiche récapitulative</a></div>`);

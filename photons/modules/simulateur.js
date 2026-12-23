@@ -71,8 +71,8 @@
         <p><b>2.</b> ν > ν<sub>s</sub> : des électrons sont arrachés, tous avec la même vitesse.</p>
         <p><b>3.</b> ν augmente : leur vitesse (E<sub>c</sub>) augmente, leur nombre ne change pas.</p>
         <p><b>4.</b> L'intensité augmente : ils sont plus nombreux, avec la même vitesse.</p></div>
-      <div class="cle"><p><b>Einstein (1905)</b> : la lumière est faite de photons d'énergie E = hν = hc / λ. Un photon arrache un électron s'il a assez d'énergie.</p></div>
-      <div class="cle"><p><b>Bilan</b> : hν = ${WEXT} + ${EC}, avec ${WEXT} = hν<sub>s</sub> ; ${EC} = ½ m v<sup>2</sup>.</p></div>`;
+      <div class="cle"><p><b>Einstein (1905)</b> : la lumière est faite de photons d'énergie E = hν = hc / λ. Un photon arrache un électron s'il a assez d'énergie.</p></div>
+      <div class="cle"><p><b>Bilan</b> : hν = ${WEXT} + ${EC}, avec ${WEXT} = hν<sub>s</sub> ; ${EC} = ½ m v<sup>2</sup>.</p></div>`;
     const C_ = PHO.cadre(zone, {
       badge: 'MODULE 1 · SIMULATEUR', titre: 'Effet photoélectrique', cls: 'pho-simpe',
       bande: `<div class="pho-bande">
@@ -95,7 +95,7 @@
             ${PHO.reglage({ id: 'Ih', nom: 'Intensité de la lampe', min: 1, max: 10, pas: 1, val: etat.Ih })}
             <div><span class="pho-lab">Charger la lame de zinc</span><div class="pho-seg" data-a="charger">
               <button type="button" data-ch="-1">Négativement (−)</button><button type="button" data-ch="1">Positivement (+)</button></div></div>
-            <p class="pho-p">W<sub>ext</sub>(zinc) = ${fmt(W_ZN)} eV : seuls les photons de λ < ${Math.round(H * C / (W_ZN * EV) * 1e9)} nm (UV) arrachent des électrons au zinc. ${window.BULLE ? BULLE.info('Wilhelm <b>Hallwachs</b> (1888) : une lame de zinc chargée négativement se décharge quand on l\'éclaire avec une lampe riche en ultraviolets ; une plaque de verre, qui absorbe les UV, arrête l\'effet. Chargée positivement, elle ne se décharge pas.', 'L\'expérience de Hallwachs') : ''}</p>
+            <p class="pho-p">W<sub>ext</sub>(zinc) = ${fmt(W_ZN)} eV : seuls les photons de λ < ${Math.round(H * C / (W_ZN * EV) * 1e9)} nm (UV) arrachent des électrons au zinc. ${window.BULLE ? BULLE.info('Wilhelm <b>Hallwachs</b> (1888) : une lame de zinc chargée négativement se décharge quand on l\'éclaire avec une lampe riche en ultraviolets ; une plaque de verre, qui absorbe les UV, arrête l\'effet. Chargée positivement, elle ne se décharge pas.', 'L\'expérience de Hallwachs') : ''}</p>
           </div>
           <div data-r="plaque">
             <div><span class="pho-lab">Métal</span><div class="pho-seg pho-metaux" data-a="metal">${METAUX.map(m => `<button type="button" data-m="${m.id}" aria-pressed="false"></button>`).join('')}</div></div>
@@ -238,11 +238,11 @@
       const [sx, sy] = g.source;
       let h = `<path d="M${f1(g.x0)},${f1(g.y0)} L${f1(g.x1)},${f1(g.y0)} L${f1(g.x1 - d)},${f1(g.y0 + d)} L${f1(g.x0 - d)},${f1(g.y0 + d)} Z" fill="${COUL.metalC}" stroke="${COUL.metalF}" stroke-width="1.2"/>` +
         `<rect x="${f1(g.x0 - d)}" y="${f1(g.y0 + d)}" width="${f1(g.x1 - g.x0)}" height="${f1(g.ep)}" fill="${COUL.metal}" stroke="${COUL.metalF}" stroke-width="1.2"/>` +
-        tg((g.x0 + g.x1) / 2 - d, g.y0 + d + g.ep + 16, `Plaque de ${m.nom} (${m.sym})${etat.wTrouver ? '' : ` : W<sub>ext</sub> = ${fmt(m.w)} eV`}`, { t: 13, c: ENCRE });
+        tg((g.x0 + g.x1) / 2 - d, g.y0 + d + g.ep + 16, `Plaque de ${m.nom} (${m.sym})${etat.wTrouver ? '' : ` : W<sub>ext</sub> = ${fmt(m.w)} eV`}`, { t: 13, c: ENCRE });
       // source du rayonnement
       h += `<rect x="${f1(sx - 22)}" y="${f1(sy - 14)}" width="44" height="28" rx="8" fill="${ENCRE}"/>` +
         `<rect x="${f1(sx + 14)}" y="${f1(sy - 9)}" width="10" height="18" rx="3" fill="${teinte(l)}" stroke="${ENCRE}" stroke-width="1.5"/>` +
-        tg(sx - 22, sy + 30, `λ = ${Math.round(l)} nm · ${nomDomaine(l)}`, { a: 'start', t: 12, c: ENCRE });
+        tg(sx - 22, sy + 30, `λ = ${Math.round(l)} nm · ${nomDomaine(l)}`, { a: 'start', t: 12, c: ENCRE });
       // légende du vecteur vitesse
       h += fl(W - 8, 24, W - 8, 4, COUL.electronF, { ep: 2, lt: 7 }) + tg(W - 16, 18, 'vecteur vitesse d\'un électron', { a: 'end', t: 11 });
       return h;
@@ -352,8 +352,8 @@
       h += principale;
       const nus = m.w * EV / H / 1e15;
       if (!etat.wTrouver) {
-        h += `<circle cx="${f1(X(nus))}" cy="${f1(Y(0))}" r="4" fill="${COUL.electronF}"/>` + tg(X(nus) + 4, Y(0) + 30, `ν<sub>s</sub> = ${fmt(+nus.toFixed(2))} × 10<sup>15</sup> Hz`, { a: 'start', t: 12, c: COUL.electronF }) +
-          tg(X(0) + 6, Y(-m.w) + 4, `−W<sub>ext</sub> = −${fmt(m.w)} eV`, { a: 'start', t: 12, c: COUL.electronF });
+        h += `<circle cx="${f1(X(nus))}" cy="${f1(Y(0))}" r="4" fill="${COUL.electronF}"/>` + tg(X(nus) + 4, Y(0) + 30, `ν<sub>s</sub> = ${fmt(+nus.toFixed(2))} × 10<sup>15</sup> Hz`, { a: 'start', t: 12, c: COUL.electronF }) +
+          tg(X(0) + 6, Y(-m.w) + 4, `−W<sub>ext</sub> = −${fmt(m.w)} eV`, { a: 'start', t: 12, c: COUL.electronF });
       }
       // le rayonnement réglé : son point sur la droite (ou sur l'axe s'il n'arrache aucun électron)
       const n = etat.nu / 1e15, ec = eV(etat.nu) - m.w;
@@ -371,14 +371,14 @@
       const v = $('valeurs');
       if (etat.scene === 'hallwachs') {
         const effet = etat.lampe !== 'vis' && !(etat.verre && etat.lampe === 'hg');
-        v.innerHTML = `<p>Photons qui atteignent le zinc : <b>${etat.lampe === 'vis' ? 'visibles seulement' : etat.lampe === 'uvc' ? (etat.verre ? 'aucun (le verre arrête les UV)' : 'UV, λ = 254 nm : hν = 4,89 eV') : etat.verre ? 'visibles et UV proches (λ ≥ 365 nm)' : 'UV (dont λ = 254 nm : hν = 4,89 eV) et visibles'}</b></p>
-          <p>W<sub>ext</sub>(zinc) = ${fmt(W_ZN)} eV : ${effet ? '<b>des photons ont une énergie supérieure : ils arrachent des électrons</b>' : 'aucun photon n\'a une énergie suffisante'} · charge de l'électroscope : <b>${Math.round(etat.charge * 100)} %</b></p>`;
+        v.innerHTML = `<p>Photons qui atteignent le zinc : <b>${etat.lampe === 'vis' ? 'visibles seulement' : etat.lampe === 'uvc' ? (etat.verre ? 'aucun (le verre arrête les UV)' : 'UV, λ = 254 nm : hν = 4,89 eV') : etat.verre ? 'visibles et UV proches (λ ≥ 365 nm)' : 'UV (dont λ = 254 nm : hν = 4,89 eV) et visibles'}</b></p>
+          <p>W<sub>ext</sub>(zinc) = ${fmt(W_ZN)} eV : ${effet ? '<b>des photons ont une énergie supérieure : ils arrachent des électrons</b>' : 'aucun photon n\'a une énergie suffisante'} · charge de l'électroscope : <b>${Math.round(etat.charge * 100)} %</b></p>`;
         return;
       }
       const m = metal(etat.metal), e = eV(etat.nu), ec = e - m.w, J = e * EV;
       const w = etat.wTrouver ? '<b>?</b> (à trouver)' : `<b>${fmt(m.w)} eV</b>`;
-      v.innerHTML = `<p>Photon : E = hν = <b>${sci2(J)} J</b> = <b>${eVtxt(e)}</b> · ${WEXT}(${m.nom}) = ${w}</p>
-        <p>${ec > 0 ? `${EC} = hν − ${WEXT} = <b>${eVtxt(ec)}</b> = ${sci2(ec * EV)} J · v = <b>${sci2(vitesse(ec), 2)} ${MS}</b> (la même pour tous)`
+      v.innerHTML = `<p>Photon : E = hν = <b>${sci2(J)} J</b> = <b>${eVtxt(e)}</b> · ${WEXT}(${m.nom}) = ${w}</p>
+        <p>${ec > 0 ? `${EC} = hν − ${WEXT} = <b>${eVtxt(ec)}</b> = ${sci2(ec * EV)} J · v = <b>${sci2(vitesse(ec), 2)} ${MS}</b> (la même pour tous)`
           : `hν < ${WEXT} : <b>aucun électron arraché</b>`}</p>
         <p>Électrons arrachés par seconde : <b>${ec > 0 ? `${etat.I} × 10<sup>15</sup>` : '0'}</b> ${ec > 0 ? '(un par photon)' : ''} ${window.BULLE ? BULLE.info('Dans le simulateur, chaque photon assez énergétique arrache un électron. En réalité, seule une partie des photons en arrache un, mais le nombre d\'électrons arrachés reste proportionnel au nombre de photons reçus.', 'Un électron par photon ?') : ''}</p>`;
     }
@@ -392,7 +392,7 @@
         return C_.message('Les photons UV arrachent des électrons à la lame de zinc : elle se décharge, les feuilles retombent.');
       }
       const ec = ecPlaque(), m = metal(etat.metal);
-      if (etat.scene === 'graphe') return C_.message(`Droite de pente h : ${EC} = hν − ${WEXT}. Elle coupe l'axe des fréquences en ν<sub>s</sub> ; prolongée, l'axe des ${EC} en −${WEXT}.`);
+      if (etat.scene === 'graphe') return C_.message(`Droite de pente h : ${EC} = hν − ${WEXT}. Elle coupe l'axe des fréquences en ν<sub>s</sub> ; prolongée, l'axe des ${EC} en −${WEXT}.`);
       if (ec <= 0) return C_.message(`hν < ${WEXT} : un photon n'a pas assez d'énergie pour arracher un électron au ${m.nom}, quel que soit le nombre de photons.`);
       return C_.message('Chaque photon arrache un électron : tous les électrons ont la même énergie cinétique, donc la même vitesse.');
     }
@@ -450,7 +450,7 @@
       $('pas').hidden = !pause;
       const l = lambdaNm(etat.nu);
       $('nomCurseur').innerHTML = etat.regler === 'nu' ? 'Fréquence' : 'Longueur d\'onde';
-      const nuT = `ν = ${fmt(+(etat.nu / 1e15).toFixed(3))} × 10<sup>15</sup> Hz`, lT = `λ = ${Math.round(l)} nm`;
+      const nuT = `ν = ${fmt(+(etat.nu / 1e15).toFixed(3))} × 10<sup>15</sup> Hz`, lT = `λ = ${Math.round(l)} nm`;
       $('valCurseur').innerHTML = etat.regler === 'nu' ? nuT : lT;
       $('autreCurseur').innerHTML = `soit ${etat.regler === 'nu' ? lT : nuT} · ${nomDomaine(l)}`;
       const vI = zone.querySelector('[data-v="I"]'); if (vI) vI.innerHTML = `${etat.I} × 10<sup>15</sup> par seconde`;
@@ -543,7 +543,7 @@
       { t: `Trouve la fréquence seuil du zinc : règle le rayonnement pour que les électrons sortent presque sans vitesse (${EC} < 0,10 eV).`,
         ok: () => etat.scene !== 'hallwachs' && etat.metal === 'zn' && ecPlaque() > 0 && ecPlaque() < .1,
         preparer: () => mettre({ scene: 'plaque', metal: 'zn', nu: 0.75e15, I: 5, wTrouver: true }) },
-      { t: `Retrouve ${WEXT} = hν<sub>s</sub> : sur le graphique du zinc (${WEXT} à trouver), lis ν<sub>s</sub>, puis calcule ${WEXT} en eV (h = 6,63 × 10<sup>−34</sup> J·s ; 1 eV = 1,60 × 10<sup>−19</sup> J).`,
+      { t: `Retrouve ${WEXT} = hν<sub>s</sub> : sur le graphique du zinc (${WEXT} à trouver), lis ν<sub>s</sub>, puis calcule ${WEXT} en eV (h = 6,63 × 10<sup>−34</sup> J·s ; 1 eV = 1,60 × 10<sup>−19</sup> J).`,
         ok: () => etat.wTrouve,
         preparer: () => mettre({ scene: 'graphe', metal: 'zn', nu: 1.6e15, wTrouver: true }) },
     ];
@@ -567,15 +567,15 @@
         if (i === 7 && !etat.wTrouve) {
           const q = PHO.el('div', 'pho-defi-q');
           z.appendChild(q);
-          PHO.question(q, { parties: [{ type: 'nombre', q: '', label: `${WEXT}(zinc) =`, valeur: W_ZN, unite: 'eV', rel: .03, calc: true, signe: false,
+          PHO.question(q, { parties: [{ type: 'nombre', q: '', label: `${WEXT}(zinc) =`, valeur: W_ZN, unite: 'eV', rel: .03, calc: true, signe: false,
             diag: v => (proche(v, W_ZN * EV, .05) ? 'Tu as la valeur en joules : divise par 1,60 × 10<sup>−19</sup> pour l\'avoir en eV.'
               : v > 5e14 ? 'C\'est une fréquence : multiplie ν<sub>s</sub> par h pour avoir W<sub>ext</sub> en J, puis convertis en eV.'
-                : `Lis ν<sub>s</sub> à l'intersection de la droite et de l'axe des fréquences (≈ 1,04 × 10<sup>15</sup> Hz), puis ${WEXT} = h × ν<sub>s</sub>.`),
-            solution: PHO.demo([`${WEXT} = h × ν<sub>s</sub>`, '= 6,63 × 10<sup>−34</sup> × 1,04 × 10<sup>15</sup>', '≈ 6,9 × 10<sup>−19</sup> J', `= ${fr('6,9 × 10<sup>−19</sup>', '1,60 × 10<sup>−19</sup>')} eV ≈ 4,3 eV`]) }] },
+                : `Lis ν<sub>s</sub> à l'intersection de la droite et de l'axe des fréquences (≈ 1,04 × 10<sup>15</sup> Hz), puis ${WEXT} = h × ν<sub>s</sub>.`),
+            solution: PHO.demo([`${WEXT} = h × ν<sub>s</sub>`, '= 6,63 × 10<sup>−34</sup> × 1,04 × 10<sup>15</sup>', '≈ 6,9 × 10<sup>−19</sup> J', `= ${fr('6,9 × 10<sup>−19</sup>', '1,60 × 10<sup>−19</sup>')} eV ≈ 4,3 eV`]) }] },
           { fin() { etat.wTrouve = true; verifier(); } }, 'cours');
         }
         // défi 7 réussi : la valeur trouvée
-        if (i === 6 && D && D.faits[6]) z.insertAdjacentHTML('beforeend', `<p class="pho-p">ν<sub>s</sub>(zinc) = ${WEXT} / h ≈ 1,04 × 10<sup>15</sup> Hz (λ<sub>s</sub> ≈ 288 nm, dans les UV).</p>`);
+        if (i === 6 && D && D.faits[6]) z.insertAdjacentHTML('beforeend', `<p class="pho-p">ν<sub>s</sub>(zinc) = ${WEXT} / h ≈ 1,04 × 10<sup>15</sup> Hz (λ<sub>s</sub> ≈ 288 nm, dans les UV).</p>`);
       },
     });
     function verifier() {
@@ -593,7 +593,7 @@
           indice: 'Dans le modèle ondulatoire, il suffit d\'apporter assez d\'énergie, quelle que soit la couleur de la lumière.', solution: '<p>Le modèle ondulatoire prévoit des électrons arrachés si la lumière est assez intense.</p>' },
         { type: 'choix', q: 'Essaie dans le simulateur (plaque de zinc, lumière rouge, intensité maximale). Qu\'observe-t-on ?', melanger: false, colonne: true,
           options: [PHO.o('rien', 'Aucun électron, quelle que soit l\'intensité.'), PHO.o('peu', 'Quelques électrons, lents.'), PHO.o('bcp', 'Beaucoup d\'électrons.')], bonne: 'rien',
-          indice: 'Règle λ ≈ 650 nm et l\'intensité à 10 : regarde la plaque.', solution: '<p>Sous la fréquence seuil, aucun électron : le modèle ondulatoire est en échec.</p>' }] },
+          indice: 'Règle λ ≈ 650 nm et l\'intensité à 10 : regarde la plaque.', solution: '<p>Sous la fréquence seuil, aucun électron : le modèle ondulatoire est en échec.</p>' }] },
       { parties: [
         { type: 'choix', q: 'Pour le modèle ondulatoire, une lumière plus intense devrait arracher des électrons <b>plus rapides</b>. Qu\'observe-t-on quand on augmente l\'intensité (au-dessus du seuil) ?', melanger: false, colonne: true,
           options: [PHO.o('nb', 'Les électrons sont plus nombreux, leur vitesse ne change pas.'), PHO.o('v', 'Les électrons sont plus rapides.'), PHO.o('les2', 'Ils sont plus nombreux et plus rapides.')], bonne: 'nb',
@@ -610,17 +610,17 @@
         { type: 'choix', q: 'Pourquoi le nombre d\'électrons arrachés ne dépend-il pas de la fréquence (au-dessus du seuil) ?', melanger: false, colonne: true,
           options: [PHO.o('un', 'Un photon arrache au plus un électron : ce nombre est fixé par le nombre de photons, donc par l\'intensité.'),
             PHO.o('lent', 'Les électrons rapides sont moins nombreux.'), PHO.o('nu', 'La fréquence ne change pas l\'énergie des photons.')], bonne: 'un',
-          indices: { nu: 'E = hν : l\'énergie d\'un photon augmente avec la fréquence (c\'est la vitesse des électrons qui change).', lent: 'Le simulateur montre le même nombre d\'électrons, quelle que soit leur vitesse.' },
+          indices: { nu: 'E = hν : l\'énergie d\'un photon augmente avec la fréquence (c\'est la vitesse des électrons qui change).', lent: 'Le simulateur montre le même nombre d\'électrons, quelle que soit leur vitesse.' },
           solution: '<p>Le surplus d\'énergie hν − W<sub>ext</sub> devient de l\'énergie cinétique : la fréquence change la vitesse, pas le nombre.</p>' }] },
       { parties: [
-        { type: 'nombre', q: 'Du potassium (W<sub>ext</sub> = 2,29 eV) est éclairé à λ = 400 nm, soit hν = 3,11 eV. Calcule E<sub>c</sub>, puis vérifie avec le simulateur.', label: 'E<sub>c</sub> =', valeur: 3.11 - 2.29, unite: 'eV', tol: .02, signe: false,
-          diag: v => (proche(v, 3.11 + 2.29, .02) ? 'E<sub>c</sub> = hν − W<sub>ext</sub> : on soustrait.' : 'E<sub>c</sub> = hν − W<sub>ext</sub>.'),
-          solution: PHO.demo(['E<sub>c</sub> = hν − W<sub>ext</sub>', '= 3,11 − 2,29', '= 0,82 eV']) }] },
+        { type: 'nombre', q: 'Du potassium (W<sub>ext</sub> = 2,29 eV) est éclairé à λ = 400 nm, soit hν = 3,11 eV. Calcule E<sub>c</sub>, puis vérifie avec le simulateur.', label: 'E<sub>c</sub> =', valeur: 3.11 - 2.29, unite: 'eV', tol: .02, signe: false,
+          diag: v => (proche(v, 3.11 + 2.29, .02) ? 'E<sub>c</sub> = hν − W<sub>ext</sub> : on soustrait.' : 'E<sub>c</sub> = hν − W<sub>ext</sub>.'),
+          solution: PHO.demo(['E<sub>c</sub> = hν − W<sub>ext</sub>', '= 3,11 − 2,29', '= 0,82 eV']) }] },
     ];
     let iq = 0;
     function poserQuestion() {
       const z = $('questions');
-      z.innerHTML = `<p class="pho-lab">Question ${iq + 1} / ${QUESTIONS.length}</p><div data-a="qz"></div><div class="er-actions" data-a="qs"></div>`;
+      z.innerHTML = `<p class="pho-lab">Question ${iq + 1} / ${QUESTIONS.length}</p><div data-a="qz"></div><div class="er-actions" data-a="qs"></div>`;
       PHO.question(z.querySelector('[data-a="qz"]'), QUESTIONS[iq], { fin() {
         const s = z.querySelector('[data-a="qs"]');
         s.innerHTML = iq < QUESTIONS.length - 1 ? '<button type="button" class="btn-primary">Question suivante →</button>' : '<p class="pho-p"><b>Toutes les questions sont faites.</b></p><button type="button" class="btn-secondary">↺ Recommencer</button>';

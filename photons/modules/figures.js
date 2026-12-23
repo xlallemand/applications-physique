@@ -57,6 +57,21 @@
   function figTroisCas() {
     const cas = [['ν < ν<sub>s</sub> (λ > λ<sub>s</sub>)', 650, 0, 0], ['ν > ν<sub>s</sub> (λ < λ<sub>s</sub>)', 430, 3, 22], ['ν ≫ ν<sub>s</sub> (λ ≪ λ<sub>s</sub>)', 300, 3, 44]];
     let h = '';
+    const aria = 'Trois cas : sous le seuil aucun électron ; au-dessus, des électrons tous à la même vitesse ; bien au-dessus, même nombre d\'électrons mais plus rapides';
+    if (window.innerWidth < 520) {   // téléphone : les trois cas l'un sous l'autre, textes de 13 px au moins
+      cas.forEach(([t, l, n, lv], k) => {
+        const oy = k * 158;
+        if (k) h += `<line x1="10" y1="${oy}" x2="300" y2="${oy}" stroke="${ENCRE3}" stroke-width=".8" stroke-dasharray="3 4"/>`;
+        h += plaque(56, 280, oy + 124, 14, 12) + tg(155, oy + 22, t, { t: 15, c: ENCRE }) + ondule(36, oy + 36, 88, oy + 116, { coul: teinte(l), lo: Math.max(6, l / 42), amp: 4, lt: 8 });
+        if (!n) h += tg(186, oy + 96, 'aucun électron', { t: 14 });
+        for (let i = 0; i < n; i++) {
+          const x = 140 + i * 42, y = oy + 108;
+          h += fl(x, y, x, y - 12 - lv, COUL.electronF, { ep: 2, lt: 7 }) + electron(x, y);
+        }
+      });
+      h += tg(155, 494, 'Plaque de métal de fréquence seuil ν<sub>s</sub>', { t: 13 }) + tg(155, 514, 'Flèche : vecteur vitesse des électrons', { t: 13 });
+      return svg(310, 524, h, aria);
+    }
     cas.forEach(([t, l, n, lv], k) => {
       const ox = k * 200;
       h += plaque(ox + 34, ox + 190, 120, 14, 12);
@@ -69,7 +84,7 @@
       }
     });
     h += tg(300, 164, 'Plaque de métal de fréquence seuil ν<sub>s</sub> ; flèche : vecteur vitesse des électrons libérés', { t: 12 });
-    return svg(600, 172, h, 'Trois cas : sous le seuil aucun électron ; au-dessus, des électrons tous à la même vitesse ; bien au-dessus, même nombre d\'électrons mais plus rapides');
+    return svg(600, 172, h, aria);
   }
 
   /* ---------- diagramme de niveaux d'énergie ---------- */

@@ -23,7 +23,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 1 · COURS 1 / 3</span>
+    <span class="er-badge">MODULE 1 · COURS 1 / 3</span>
     <h2 class="er-titre">L'effet photoélectrique et ses observations</h2>
     <p class="er-contexte">La lumière peut <b>arracher des électrons</b> à un métal. Mais pas n'importe quelle lumière : on décrit les <b>observations</b> que la physique du XIX<sup>e</sup> siècle n'arrivait pas à expliquer.</p>
   </div>
@@ -83,7 +83,7 @@ const SITUATIONS = [
 function etape2(c_) {
   const carte = c_.carte('2. Les observations expérimentales');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <p>On éclaire une plaque de métal par une lumière de fréquence ν (« nu », la lettre utilisée pour la fréquence de la lumière, au lieu de f) et de longueur d'onde λ = c / ν.</p>
+      <p>On éclaire une plaque de métal par une lumière de fréquence ν (« nu », la lettre utilisée pour la fréquence de la lumière, au lieu de f) et de longueur d'onde λ = c / ν.</p>
       ${PHO.figTroisCas()}
       <div class="cle"><p><b class="cle-titre">Observations.</b></p>
         <p><b>1.</b> Si la fréquence de la lumière est <b>inférieure</b> à une certaine fréquence, la <b>fréquence seuil ${NUS}</b> (qui dépend du métal), <b>aucun électron</b> n'est arraché (λ > λ<sub>s</sub>).</p>
@@ -91,7 +91,7 @@ function etape2(c_) {
         <p><b>3.</b> Si la <b>fréquence augmente</b>, le nombre d'électrons arrachés n'augmente pas, mais leur <b>vitesse</b> (leur énergie cinétique) augmente.</p>
         <p><b>4.</b> Si l'<b>intensité</b> de la lumière augmente, les électrons arrachés sont <b>plus nombreux</b> mais ont toujours la même vitesse.</p></div>
     </div>
-    ${exemple(`<p>Le zinc a une fréquence seuil ${NUS} ≈ 1,04 × 10<sup>15</sup> Hz (λ<sub>s</sub> ≈ 288 nm, dans les UV).</p>
+    ${exemple(`<p>Le zinc a une fréquence seuil ${NUS} ≈ 1,04 × 10<sup>15</sup> Hz (λ<sub>s</sub> ≈ 288 nm, dans les UV).</p>
       <p>La lumière visible (ν < 7,5 × 10<sup>14</sup> Hz) n'arrache aucun électron au zinc, même très intense : c'est ce qu'observe Hallwachs.</p>`)}`);
   const [a, b] = PHO.melanger(SITUATIONS).slice(0, 2);
   c_.aToi(carte, [a, b].map((x, k) => ({ titre: `Situation ${k + 1}`, parties: [versCours({ type: 'choix', q: x.q, options: x.options, bonne: x.bonne, indices: x.indices, colonne: true, solution: `<p>${x.sol}</p>` })] })),
