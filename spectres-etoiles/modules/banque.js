@@ -337,8 +337,8 @@
 
   function module2() {
     const qs = [];
-    // 1 : filament le plus chaud
-    const [f1, f2] = choisir([[900, 1800], [1300, 2500], [1300, 3500]]);
+    // 1 : filament le plus chaud (le tungstène fond à 3 422 °C)
+    const [f1, f2] = choisir([[900, 1800], [1300, 2500], [1300, 3000]]);
     qs.push(qPlusChaud(f1, f2, 'Le plus chaud',
       'On augmente l\'intensité du courant qui traverse le filament d\'une lampe : il chauffe de plus en plus. Quel spectre correspond au filament le plus chaud ?', 'Spectre'));
     // 2 : étoile la plus chaude
