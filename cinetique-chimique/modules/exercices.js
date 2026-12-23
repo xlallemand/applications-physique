@@ -36,7 +36,7 @@
   const sx = h => h.replace(/([A-Za-z)\]])(\d+)/g, '$1<sub>$2</sub>');
   // fabriques de parties
   const choix = (q, options, bonne, correction, opts) => Object.assign({ type: 'choix', q, options: options.map(x => o(x[0], x[1])), bonne, correction, colonne: options.some(x => sans(x[1]).length > 22) }, opts);
-  const nombre = (q, label, valeur, unite, correction, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, correction, signe: false, rel: .03, calc: true }, opts);
+  const nombre = (q, label, valeur, unite, correction, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, correction, signe: false, rel: .03, calc: true }, valeur !== +valeur.toPrecision(4) && { affiche: fmt(+valeur.toPrecision(3)) }, opts);   // réponse affichée : 3 chiffres significatifs au plus si le résultat ne tombe pas juste
   const lecture = (q, label, valeur, unite, tol, correction, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, correction, signe: false, rel: null, tol }, opts);
   const scient = (q, label, valeur, unite, correction, opts) => Object.assign({ type: 'sci', q, label, valeur, unite, correction, cs: 2, rel: .03, calc: true }, opts);
   const grille = (q, lignes, options, correction, opts) => Object.assign({ type: 'grille', q, lignes, options: options.map(x => o(x[0], x[1])), correction }, opts);
