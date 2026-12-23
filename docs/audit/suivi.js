@@ -467,19 +467,23 @@ window.SUIVI = {
    "dossier": "oxydoreduction-STI2D",
    "titre": "Chapitre 15 : Oxydoréduction (piles et accumulateurs)",
    "groupe": "Terminale STI2D",
-   "etape": "a-auditer"
+   "etape": "choix",
+   "prefixe": "OR",
+   "note": "9 propositions"
   },
   {
    "dossier": "acides-bases",
    "titre": "Chapitre 16 : Acides et bases",
    "groupe": "Terminale STI2D",
-   "etape": "a-auditer"
+   "etape": "audit-en-cours",
+   "prefixe": "AC"
   },
   {
    "dossier": "spectre-signal",
    "titre": "Chapitre 17 : Spectre d'un signal périodique",
    "groupe": "Terminale STI2D",
-   "etape": "a-auditer"
+   "etape": "audit-en-cours",
+   "prefixe": "SS"
   },
   {
    "dossier": "ondes-sonores",
