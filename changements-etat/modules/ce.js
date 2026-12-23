@@ -68,7 +68,7 @@
   // écriture scientifique avec c chiffres significatifs : 5,9 × 10⁵
   function sci(v, c) {
     if (v === 0) return '0';
-    let e = Math.floor(Math.log10(Math.abs(v)) + 1e-12), m = +(v / Math.pow(10, e)).toFixed((c || 2) - 1);
+    let e = Math.floor(Math.log10(Math.abs(v)) + 1e-12), m = +(v / Math.pow(10, e) * (1 + 1e-12)).toFixed((c || 2) - 1);   // (1 + 1e-12) : 9,405 s'arrondit bien à 9,41
     if (Math.abs(m) >= 10) { m /= 10; e++; }
     return `${fmt(m, (c || 2) - 1)} × 10<sup>${String(e).replace('-', MOINS)}</sup>`;
   }
@@ -283,7 +283,7 @@
     bVal.onclick = valider;
     return {
       montrer() {
-        let e = Math.floor(Math.log10(Math.abs(p.valeur)) + 1e-12), m = +(p.valeur / Math.pow(10, e)).toFixed((p.cs || 2) - 1);
+        let e = Math.floor(Math.log10(Math.abs(p.valeur)) + 1e-12), m = +(p.valeur / Math.pow(10, e) * (1 + 1e-12)).toFixed((p.cs || 2) - 1);
         if (Math.abs(m) >= 10) { m /= 10; e++; }
         a.input.value = fmt(m, (p.cs || 2) - 1); n.input.value = String(e).replace('-', MOINS);
         a.desactiver(true); n.desactiver(true); bVal.fermer();
@@ -1676,7 +1676,7 @@
     bVal.onclick = valider;
     return {
       montrer() {
-        let e = Math.floor(Math.log10(Math.abs(et.Q)) + 1e-12), m = +(et.Q / Math.pow(10, e)).toFixed(2);
+        let e = Math.floor(Math.log10(Math.abs(et.Q)) + 1e-12), m = +(et.Q / Math.pow(10, e) * (1 + 1e-12)).toFixed(2);
         if (Math.abs(m) >= 10) { m /= 10; e++; }
         a.input.value = fmt(m, 2); n.input.value = String(e).replace('-', MOINS);
         terminer();
