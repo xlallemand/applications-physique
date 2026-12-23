@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "fractions-college",
  "titre": "Audit : les fractions (collège)",
  "date": "23/12/2026, branche TSpe",
- "resume": "<p>Très bonne application, même moteur que les équations : le correcteur a accepté toutes les solutions justes et refusé toutes les fausses. Il reste des captures d'écran oubliées dans le dossier, et une aide qui cache le calcul sur téléphone.</p><p><b>4 propositions</b> (FR-01 à FR-04). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>4 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>L'aide ne cache plus le calcul sur téléphone, et une compétence travaille le sens des fractions.</p>",
  "verifie": [
   "15 compétences × 3 niveaux × 200 tirages : chaque ligne des solutions détaillées redonnée au correcteur, toutes acceptées, et la dernière toujours reconnue comme réponse finale.",
   "Environ 26 000 réponses fausses essayées (opposé, numérateur décalé de 1, fraction retournée) : toutes refusées, avec une explication.",
@@ -22,11 +22,12 @@ window.AUDIT = {
    "prop": "Les supprimer.",
    "ou": "modules/*.png",
    "page": "modules/seance.html",
-   "commit": "",
+   "commit": "ebae541",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Huit images supprimées (1,5 Mo)."
   },
   {
    "id": "FR-02",
@@ -42,7 +43,8 @@ window.AUDIT = {
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Comme dans « Équations du 1er degré » : les aides s'ouvrent sous le calcul ; le pavé se replie et laisse la dernière ligne visible, avec un bouton « Continuer »."
   },
   {
    "id": "FR-03",
@@ -58,7 +60,8 @@ window.AUDIT = {
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Nouvelle compétence de niveau 1 : « Prendre une fraction d'une quantité » (volumes, masses, distances, énergies). Dès le niveau de nombres 2, elle demande aussi la part que représente une quantité (5 sur 20). Messages propres : une seule part trouvée, division oubliée, fraction inversée, reste au lieu de la part."
   },
   {
    "id": "FR-04",
@@ -74,7 +77,9 @@ window.AUDIT = {
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Consigne réduite à « Calcule en simplifiant avant de multiplier. » ; le mode d'emploi est dans le premier indice et dans le rappel."
   }
- ]
+ ],
+ "phase": "resultat"
 };
