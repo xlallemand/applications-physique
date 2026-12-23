@@ -1445,6 +1445,39 @@
   }
 
   /* ============================================================
+     COURBE v(t) : segments de droite sur un quadrillage (cours 3 F,
+     questions et fiche du module 3).
+     g : { pts: [[t, v]…], tmax, dt, vmax, dv, marques: [{ t, v, nom }] (points à lire, avec leurs
+     pointillés), phases: true (A, B, C… au-dessus de chaque segment), pente: { txt } (triangle Δt, Δv
+     entre les deux marques) }
+     ============================================================ */
+  function courbeV(g) {
+    const L = 360, H = 250, x0 = 46, y0 = 212, x1 = 330, y1 = 34;
+    const X = t => x0 + t / g.tmax * (x1 - x0), Y = v => y0 - v / g.vmax * (y0 - y1);
+    let s = '';
+    for (let t = 0; t <= g.tmax + 1e-9; t += g.dt) s += `<line x1="${X(t)}" y1="${y0}" x2="${X(t)}" y2="${y1}" class="pfd-cv-gr"/><text x="${X(t)}" y="${y0 + 17}" text-anchor="middle" class="pfd-cv-n">${fmt(t)}</text>`;
+    for (let v = g.dv; v <= g.vmax + 1e-9; v += g.dv) s += `<line x1="${x0}" y1="${Y(v)}" x2="${x1}" y2="${Y(v)}" class="pfd-cv-gr"/><text x="${x0 - 7}" y="${Y(v) + 4.5}" text-anchor="end" class="pfd-cv-n">${fmt(v)}</text>`;
+    // axes fléchés (pointes dans l'axe des traits)
+    s += `<line x1="${x0}" y1="${y0}" x2="${x1 + 14}" y2="${y0}" class="pfd-cv-ax"/><path d="M${x1 + 22},${y0} l-10,-4.5 v9 Z" class="pfd-cv-pt"/>` +
+      `<line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1 - 12}" class="pfd-cv-ax"/><path d="M${x0},${y1 - 20} l-4.5,10 h9 Z" class="pfd-cv-pt"/>` +
+      `<text x="${x0 + 10}" y="${y1 - 12}" class="pfd-cv-l">v (m/s)</text><text x="${x1 + 22}" y="${y0 + 34}" text-anchor="end" class="pfd-cv-l">t (s)</text>`;
+    const m = g.marques || [];
+    if (g.pente && m.length === 2) {
+      const [a, b] = m, bas = b.v > a.v;   // côté horizontal au niveau du premier point, puis côté vertical
+      s += `<path d="M${X(a.t)},${Y(a.v)} H${X(b.t)} V${Y(b.v)}" class="pfd-cv-tri"/>` +
+        `<text x="${(X(a.t) + X(b.t)) / 2}" y="${Y(a.v) + (bas ? 17 : -8)}" text-anchor="middle" class="pfd-cv-tx">Δt</text><text x="${X(b.t) + 7}" y="${(Y(a.v) + Y(b.v)) / 2 + 5}" class="pfd-cv-tx">Δv</text>`;
+    } else m.forEach(p => { s += `<path d="M${X(p.t)},${y0} V${Y(p.v)} H${x0}" class="pfd-cv-pn"/>`; });
+    s += `<polyline points="${g.pts.map(p => X(p[0]) + ',' + Y(p[1])).join(' ')}" class="pfd-cv-c"/>`;
+    m.forEach(p => { s += `<circle cx="${X(p.t)}" cy="${Y(p.v)}" r="4.5" class="pfd-cv-m"/>${p.nom ? `<text x="${X(p.t) + (p.dx == null ? -8 : p.dx)}" y="${Y(p.v) - 9}" text-anchor="middle" class="pfd-cv-tx">${p.nom}</text>` : ''}`; });
+    if (g.phases) g.pts.slice(1).forEach((p, k) => {
+      const q = g.pts[k];
+      if (k) s += `<line x1="${X(q[0])}" y1="${y0}" x2="${X(q[0])}" y2="${Y(q[1])}" class="pfd-cv-pn"/>`;
+      s += `<text x="${(X(q[0]) + X(p[0])) / 2}" y="${y0 - 10}" text-anchor="middle" class="pfd-cv-ph">${'ABCD'[k]}</text>`;
+    });
+    return `<div class="pfd-cv"><svg viewBox="0 0 ${L} ${H}" role="img" aria-label="${g.aria || 'Courbe de la vitesse v en fonction du temps t'}">${s}</svg></div>`;
+  }
+
+  /* ============================================================
      DÉCRIRE UN MOUVEMENT EN DEUX MOTS : la trajectoire (rectiligne,
      circulaire ou curviligne), puis la vitesse (uniforme, accéléré,
      décéléré ou ralenti : ces deux derniers mots veulent dire la même chose).
@@ -1589,13 +1622,14 @@
       // page externe ↗ : l'atelier de l'application « Bilan des forces » (qui reprend et complète l'ancien module 2)
       parties: [{ nom: 'Bilan des forces', externe: { app: 'bilan-forces', page: 'module_6_simulation', nom: 'Atelier : bilan des forces', appNom: 'Bilan des forces' } }] },
     { n: 3, titre: 'Accélération', desc: 'a = dv/dt ; a = Δv / Δt en m·s<sup>−2</sup>', fiche: 'fiche_3',
-      // cinq sous-modules de cours, puis les questions et la fiche
+      // six sous-modules de cours, puis les questions et la fiche
       sousModules: true,
       parties: [
         { nom: 'Définition de l\'accélération', slug: 'definition', cours: 'module_3a_cours', noms: { cours: 'Cours : définition de l\'accélération' } },
         { nom: 'Dériver la vitesse', slug: 'derivee', cours: 'module_3b_cours', noms: { cours: 'Cours : dériver la vitesse' } },
         { nom: 'Mouvement rectiligne uniforme', slug: 'constante', cours: 'module_3c_cours', noms: { cours: 'Cours : mouvement rectiligne uniforme' } },
         { nom: 'Accélération constante', slug: 'delta', cours: 'module_3d_cours', noms: { cours: 'Cours : accélération constante' } },
+        { nom: 'Lire l\'accélération sur un graphique', slug: 'graphique', cours: 'module_3f_cours', noms: { cours: 'Cours : lire a sur un graphique' } },
         { nom: 'Accélération et forces', slug: 'forces', cours: 'module_3e_cours', noms: { cours: 'Cours : accélération et forces' } },
         { nom: 'Accélération', questions: 'module_3_questions' }] },
     { n: 4, titre: 'Principe fondamental de la dynamique', desc: 'Σ <span class="vec-nom">F</span> = m <span class="vec-nom">a</span>, principe d\'inertie, résultante des forces', fiche: 'fiche_4',
@@ -1618,6 +1652,6 @@
     MOINS, fmt, cs, sci, lire, proche, fr, unite, o, fq, el, secouer, melanger, hasard, entre, champ, PARTIES,
     question, serie, confettis, fig, monter, outil, cap, V, NOMS, nomV, nomSVG, DIR_TXT, texteDir, ecartAngle, scene, sceneRemplie, bilan,
     COUL, COUL_LIBRES, couleurs, couleursForces, court, diagramme, diagrammeDe, diagrammesDe, typeDe, DIST, sorteDist, REGLE_AIR, OPTS_AIR, bonneAir, infoForces,
-    positions, chrono, partieMouvement, MOTS_VIT, motVit, somme, partieResultante, partieAcc, PLAN, menu, accueil, marquer,
+    positions, chrono, partieMouvement, MOTS_VIT, motVit, somme, partieResultante, partieAcc, courbeV, PLAN, menu, accueil, marquer,
   });
 })();

@@ -452,6 +452,22 @@ sub, sup { font-size: .7em; line-height: 0; }
 .pfd-chrono-axe.trajet { fill: none; stroke-dasharray: 3 5; stroke-linecap: round; }
 .pfd-chrono-dep { font: 700 11px var(--font-sans); fill: var(--ink-2); }
 .pfd-chrono-pt { fill: var(--accent); }
+
+/* courbe v(t) */
+.pfd-cv { max-width: 460px; margin: 10px auto; background: var(--sheet); border-radius: 12px; padding: 4px; }
+.pfd-cv svg { display: block; width: 100%; height: auto; }
+.pfd-cv-gr { stroke: var(--paper-3); stroke-width: 1; }
+.pfd-cv-ax { stroke: var(--ink); stroke-width: 1.8; }
+.pfd-cv-pt { fill: var(--ink); }
+.pfd-cv-n { font: 600 13px var(--font-sans); fill: var(--ink-2); }
+.pfd-cv-l { font: 800 14px var(--font-sans); fill: var(--ink); }
+.pfd-cv-c { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; }
+.pfd-cv-pn { fill: none; stroke: var(--ink-2); stroke-width: 1.4; stroke-dasharray: 4 4; }
+.pfd-cv-tri { fill: none; stroke: var(--ink); stroke-width: 2; }
+.pfd-cv-m { fill: var(--ink); }
+.pfd-cv-tx { font: 800 15px var(--font-sans); fill: var(--ink); paint-order: stroke; stroke: var(--sheet); stroke-width: 4px; }
+@media (max-width: 480px) { .pfd-cv-n { font-size: 15px; } .pfd-cv-l { font-size: 15.5px; } }
+.pfd-cv-ph { font: 800 16px var(--font-sans); fill: var(--accent-ink); }
 .pfd-rejouer { min-width: 44px; min-height: 40px; }
 
 /* repère des forces (cinematique/modules/vecteurs.js) dans un « À toi » */

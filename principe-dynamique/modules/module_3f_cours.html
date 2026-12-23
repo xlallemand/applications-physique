@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : lire l'accélération sur un graphique — Chapitre 6 : Principe fondamental de la dynamique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="pfd.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="pfd.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 3 · COURS 5 / 6</span>
+    <h2 class="er-titre">Lire l'accélération sur un graphique</h2>
+    <p class="er-contexte">On ne donne pas toujours les vitesses dans une phrase : souvent, on donne la <b>courbe v(t)</b>. L'accélération est la <b>pente</b> de cette courbe.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours par étapes (assets/cours.js) : notion → exemple → « À toi ».
+   Sous-module 5 du module 3 : lire a sur la courbe v(t) (PFD.courbeV) :
+   1. pente d'une droite, avec deux points faciles à lire ;
+   2. trois phases : droite qui monte (a > 0), palier (a = 0), droite qui descend (a < 0).
+   Erreurs diagnostiquées : v / t au lieu de Δv / Δt, rapport inversé, signe oublié,
+   palier pris pour un arrêt.
+   ============================================================ */
+const { fmt, hasard, exemple } = COURS;
+const { o, fr, proche, courbeV } = PFD;
+const c = h => `<span class="c">${h}</span>`;
+const MS2 = 'm·s<sup>−2</sup>';
+
+/* ---------- 1. La pente de la droite ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. L\'accélération est la pente de la droite');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Quand v(t) est une <b>droite</b>, l'accélération est constante : c'est la pente de la droite.</p>
+      <div class="cle"><p><b class="cle-titre">Méthode.</b></p><ol class="er-liste"><li>Choisis <b>deux points</b> de la droite, éloignés, sur des croisements du quadrillage.</li>
+        <li>Lis leurs coordonnées (t ; v).</li><li>Calcule la pente :</li></ol>
+        <p class="crs-formule">a = ${fr('Δv', 'Δt')} = ${fr('v<sub>2</sub> − v<sub>1</sub>', 't<sub>2</sub> − t<sub>1</sub>')}</p></div>
+    </div>
+    ${exemple(`${courbeV({ pts: [[0, 4], [10, 14]], tmax: 10, dt: 2, vmax: 16, dv: 4, pente: true, marques: [{ t: 0, v: 4, nom: '1', dx: 14 }, { t: 8, v: 12, nom: '2' }], aria: 'Droite v(t) qui passe par les points (0 ; 4) et (8 ; 12), avec Δt et Δv' })}
+      <p>Point 1 : (0 s ; 4 m/s). Point 2 : (8 s ; 12 m/s).</p>
+      <p class="crs-calc">a = ${fr('12 − 4', '8 − 0')}<br>a = ${fr('8', '8')}<br>a = ${c('1 ' + MS2)}</p>`)}`);
+  const [v0, v1, T, vm] = hasard([[0, 12, 6, 12], [4, 16, 8, 16], [4, 12, 4, 16], [0, 16, 10, 16]]), a1 = (v1 - v0) / T;
+  const [w0, w1, U] = hasard([[16, 4, 6], [12, 0, 8], [16, 0, 10]]), a2 = (w1 - w0) / U;
+  c_.aToi(carte, [
+    { titre: 'Un démarrage', enonce: `<p>La vitesse d'un cycliste est donnée par cette courbe :</p>${courbeV({ pts: [[0, v0], [T, v1]], tmax: 10, dt: 2, vmax: vm, dv: 4, marques: [{ t: 0, v: v0 }, { t: T, v: v1 }] })}`,
+      parties: [{ type: 'nombre', q: `Quelle est sa vitesse à t = ${T} s ?`, label: 'v =', valeur: v1, unite: 'm/s', signe: false,
+          diag: v => proche(v, T) ? 'C\'est la date : lis la vitesse sur l\'axe vertical.' : 'Pars de la date sur l\'axe horizontal, monte jusqu\'à la droite, puis lis la vitesse à gauche.', solution: `<p>On lit v = ${c(v1 + ' m/s')}.</p>` },
+        { type: 'nombre', q: 'Calcule son accélération.', label: 'a =', valeur: a1, unite: MS2, signe: false, rel: .01,
+          diag: v => proche(v, 1 / a1, .01) ? 'Rapport inversé : a = Δv / Δt.' : v0 && proche(v, v1 / T, .01) ? `La droite ne part pas de 0 : Δv = ${v1} − ${v0}.` : 'a = Δv / Δt, avec deux points de la droite.',
+          solution: `<p class="crs-calc">a = ${fr(v1 + ' − ' + v0, T + ' − 0')}<br>a = ${c(fmt(a1) + ' ' + MS2)}</p>` }] },
+    { titre: 'Un freinage', enonce: `<p>Une voiture freine :</p>${courbeV({ pts: [[0, w0], [U, w1]], tmax: 10, dt: 2, vmax: 16, dv: 4, marques: [{ t: 0, v: w0 }, { t: U, v: w1 }] })}`,
+      parties: [{ type: 'nombre', q: 'Calcule la pente de la droite, avec son signe.', label: 'a =', valeur: a2, unite: MS2, rel: .01,
+        diag: v => proche(v, -a2, .01) ? `La droite descend : Δv = ${w1} − ${w0} est négatif.` : proche(Math.abs(v), -1 / a2, .01) ? 'Rapport inversé : a = Δv / Δt.' : `a = (${w1} − ${w0}) / (${U} − 0).`,
+        solution: `<p class="crs-calc">a = ${fr(w1 + ' − ' + w0, U + ' − 0')}<br>a = ${c(fmt(a2) + ' ' + MS2)}</p><p>Pente négative : la voiture ralentit.</p>` }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Montée, palier, descente ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Montée, palier, descente');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><ul class="er-liste"><li>La droite <b>monte</b> : la vitesse augmente, a &gt; 0.</li>
+        <li><b>Palier</b> (droite horizontale) : la vitesse est constante. En ligne droite, <b>a = 0</b>.</li>
+        <li>La droite <b>descend</b> : la vitesse diminue, a &lt; 0.</li>
+        <li>Plus la droite est inclinée, plus l'accélération est grande.</li></ul></div>
+    </div>
+    ${exemple(`<p>Un tramway en ligne droite, entre deux stations :</p>${courbeV({ pts: [[0, 0], [10, 12], [30, 12], [35, 0]], tmax: 40, dt: 10, vmax: 16, dv: 4, phases: true, aria: 'Courbe v(t) en trois phases : montée de 0 à 12 m/s en 10 s, palier à 12 m/s jusqu\'à 30 s, descente jusqu\'à 0 à 35 s' })}
+      <p class="crs-calc">Phase A : a = ${fr('12 − 0', '10 − 0')} = ${c('1,2 ' + MS2)}<br>Phase B : palier, a = ${c('0')}<br>Phase C : a = ${fr('0 − 12', '35 − 30')} = ${c('−2,4 ' + MS2)}</p>`)}`);
+  const [V, ta, tb, tc] = hasard([[12, 8, 16, 20], [16, 8, 12, 20], [8, 4, 16, 20], [12, 4, 12, 18]]);
+  const ABC = [o('A', 'phase A'), o('B', 'phase B'), o('C', 'phase C')];
+  c_.aToi(carte, [
+    { titre: 'Une rame de métro', enonce: `<p>Une rame de métro roule en ligne droite entre deux stations :</p>${courbeV({ pts: [[0, 0], [ta, V], [tb, V], [tc, 0]], tmax: 20, dt: 4, vmax: 16, dv: 4, phases: true })}`,
+      parties: [
+        { type: 'choix', q: 'Pendant quelle phase l\'accélération est-elle nulle ?', options: ABC, bonne: 'B', melanger: false,
+          indices: { A: 'La vitesse augmente : a est positive.', C: 'La vitesse diminue : a est négative.' }, solution: `<p>Phase B : la vitesse reste à ${V} m/s, donc a = 0. La rame roule, elle n'est pas arrêtée.</p>` },
+        { type: 'choix', q: 'Pendant quelle phase la rame freine-t-elle ?', options: ABC, bonne: 'C', melanger: false,
+          indices: { A: 'La droite monte : la vitesse augmente.', B: 'Palier : la vitesse ne change pas.' }, solution: '<p>Phase C : la droite descend, la vitesse diminue.</p>' },
+        { type: 'nombre', q: 'Calcule l\'accélération pendant la phase A.', label: 'a =', valeur: V / ta, unite: MS2, signe: false, rel: .01,
+          diag: v => proche(v, ta / V, .01) ? 'Rapport inversé : a = Δv / Δt.' : proche(v, V / tb, .01) || proche(v, V / tc, .01) ? `La phase A se termine à t = ${ta} s.` : 'a = Δv / Δt entre le début et la fin de la phase A.',
+          solution: `<p class="crs-calc">a = ${fr(V + ' − 0', ta + ' − 0')}<br>a = ${c(fmt(V / ta) + ' ' + MS2)}</p>` }] },
+  ]);
+  return carte;
+}
+
+/* ---------- À retenir ---------- */
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>L'accélération est la <b>pente</b> de la courbe v(t) :</p><p class="crs-formule">a = ${fr('v<sub>2</sub> − v<sub>1</sub>', 't<sub>2</sub> − t<sub>1</sub>')}</p></div>
+    <div class="cle"><p>La droite monte : a &gt; 0. Palier : a = 0 (en ligne droite). La droite descend : a &lt; 0.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3e_cours.html">Cours : accélération et forces →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#graphique">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+PFD.menu('module_3f_cours');
+</script>
+</body>
+</html>

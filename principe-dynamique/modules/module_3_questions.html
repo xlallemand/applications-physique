@@ -18,12 +18,13 @@
 <script>
 /* ============================================================
    10 questions tirées au hasard : a = Δv / Δt avec conversions
-   km/h → m/s (4), dérivées simples de v(t) (3), signe de a (2),
-   unité (1).
+   km/h → m/s (3), dérivées simples de v(t) (2), vitesse constante en ligne
+   droite ou dans un virage (1), graphique v(t) (2), signe de a (1), unité (1).
    Erreurs diagnostiquées : km/h non convertis (ou multipliés par 3,6),
-   Δv à l'envers, constante non dérivée, rapport inversé.
+   Δv à l'envers, constante non dérivée, rapport inversé,
+   a = 0 dans un virage, palier pris pour un arrêt.
    ============================================================ */
-const { o, fq, fmt, fr, hasard, melanger, proche } = PFD;
+const { o, fq, fmt, fr, hasard, melanger, proche, courbeV } = PFD;
 const calc = h => `<p class="ph-calc">${h}</p>`;
 const c = h => `<span class="c">${h}</span>`;
 const r3 = v => +v.toPrecision(3);
@@ -101,6 +102,24 @@ function virage() {
         solution: qui ? `<p>La direction de la vitesse change : l'accélération de ${qui} n'est <b>pas nulle</b>, même à vitesse constante.</p>` : '<p>Mouvement rectiligne uniforme : a = 0.</p>' })] };
 }
 
+/* ---------- Graphique v(t) ---------- */
+const GR = [
+  function pente() {
+    const [v0, v1, T] = hasard([[0, 12, 6], [4, 16, 8], [4, 12, 4], [16, 4, 6], [12, 0, 8], [16, 0, 10]]), a = (v1 - v0) / T;
+    return { theme: 'Lire a sur un graphique', enonce: `<p>Un véhicule roule en ligne droite :</p>${courbeV({ pts: [[0, v0], [T, v1]], tmax: 10, dt: 2, vmax: 16, dv: 4, marques: [{ t: 0, v: v0 }, { t: T, v: v1 }] })}`,
+      parties: [fq.nombre('Calcule son accélération, avec son signe.', 'a =', a, MS2, { rel: .01,
+        diag: x => proche(x, -a, .01) ? (a < 0 ? 'La droite descend : Δv est négatif.' : 'La droite monte : Δv est positif.') : proche(Math.abs(x), Math.abs(1 / a), .01) ? 'Rapport inversé : a = Δv / Δt.' : v0 && v1 && proche(Math.abs(x), v1 / T, .01) ? `La droite ne part pas de 0 : Δv = ${v1} − ${v0}.` : 'a = Δv / Δt, avec les deux points marqués.',
+        solution: calc(`a = ${fr(v1 + ' − ' + v0, T + ' − 0')} = ${c(fmt(a) + ' ' + MS2)}`) })] };
+  },
+  function phases() {
+    const [V, ta, tb, tc] = hasard([[12, 8, 16, 20], [16, 8, 12, 20], [8, 4, 16, 20], [12, 4, 12, 18]]);
+    const [q, bonne, sol] = hasard([['l\'accélération est-elle nulle ?', 'B', 'Palier : la vitesse est constante, en ligne droite : a = 0.'], ['l\'accélération est-elle négative ?', 'C', 'La droite descend : la vitesse diminue, a < 0.'.replace('<', '&lt;')], ['la vitesse augmente-t-elle ?', 'A', 'La droite monte : la vitesse augmente.']]);
+    const ind = { A: 'Phase A : la droite monte, la vitesse augmente.', B: 'Phase B : la vitesse ne change pas, la rame roule sans accélérer.', C: 'Phase C : la droite descend, la vitesse diminue.' };
+    return { theme: 'Lire a sur un graphique', enonce: `<p>Une rame de métro roule en ligne droite entre deux stations :</p>${courbeV({ pts: [[0, 0], [ta, V], [tb, V], [tc, 0]], tmax: 20, dt: 4, vmax: 16, dv: 4, phases: true })}`,
+      parties: [fq.choix('Pendant quelle phase ' + q, [o('A', 'phase A'), o('B', 'phase B'), o('C', 'phase C')], bonne, { melanger: false, indices: ind, solution: `<p>Phase ${bonne}. ${sol}</p>` })] };
+  },
+];
+
 /* ---------- Groupe 4 : unité ---------- */
 const G4 = [
   function unite() {
@@ -109,15 +128,15 @@ const G4 = [
   },
 ];
 
-// tirage : 4 + 2 + 2 + 1 + 1 questions
+// tirage : 3 + 2 + 1 + 2 + 1 + 1 questions
 function tirage() {
-  return G1.map(f => f()).concat(melanger(G2).slice(0, 2).map(f => f()), [virage()], G3.map(f => f()), G4.map(f => f()));
+  return melanger(G1).slice(0, 3).map(f => f()).concat(melanger(G2).slice(0, 2).map(f => f()), [virage()], GR.map(f => f()), [hasard(G3)(), G4[0]()]);
 }
 
 PFD.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 3 · QUESTIONS', titre: 'Accélération',
-  intro: '<p class="er-contexte">10 questions tirées au hasard : a = Δv / Δt avec conversions de km/h en m/s, dérivées de la vitesse, vitesse constante, signe et valeur de l\'accélération.</p>',
+  intro: '<p class="er-contexte">10 questions tirées au hasard : a = Δv / Δt avec conversions de km/h en m/s, dérivées de la vitesse, lecture d\'un graphique v(t), vitesse constante, signe et valeur de l\'accélération.</p>',
   questions: tirage,
   revoir: { href: 'module_3a_cours.html', label: 'Revoir les cours' },
   suite: { href: 'module_4a_cours.html', label: 'Module 4 : principe fondamental de la dynamique →' },
