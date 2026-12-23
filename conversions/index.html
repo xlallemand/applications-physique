@@ -715,7 +715,8 @@ function renderM3Drag(data) {
     <div class="text-sm text-gray-500 mb-3 font-bold">Dépose ici du plus petit au plus grand :</div>
     <div id="drop-zones" class="flex flex-wrap gap-3">${zones}</div>
   </div>
-  <button class="btn-primary mt-4" onclick="checkDrag3()">Vérifier l'ordre</button>`;
+  <p id="drag-aide" class="text-sm text-gray-500">Place les cinq préfixes pour vérifier.</p>
+  <button class="btn-primary mt-4" id="drag-ok" onclick="checkDrag3()" disabled>Vérifier l'ordre</button>`;
 }
 
 function initDrag3() {
@@ -746,10 +747,15 @@ function dropM3(item, zone) {
   zone.appendChild(item);
   zone.classList.add('filled');
   dragOrder[pos] = item.dataset.sym;
+  // bouton actif seulement quand les cinq cases sont remplies
+  const plein = dragOrder.every(s => s !== null);
+  document.getElementById('drag-ok').disabled = !plein;
+  document.getElementById('drag-aide').hidden = plein;
 }
 
 function checkDrag3() {
   const data = m3.questions[m3.q];
+  if (dragOrder.some(s => s === null)) return;
   const ok = dragOrder.every((sym,i)=>sym===data.sorted[i].sym);
   if(ok) m3.score++;
   const correctStr = data.sorted.map(p=>`${p.sym||'—'} (${p10(p.exp)})`).join(' < ');
