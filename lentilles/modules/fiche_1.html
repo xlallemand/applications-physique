@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : fiche récapitulative — Image par une lentille convergente</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/optique.css">
+<link rel="stylesheet" href="lt.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/optique.js"></script>
+<script src="lt.js"></script>
+<script src="figure.js"></script>
+<script src="construction.js"></script>
+<script src="figures-cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche">
+  <div class="er-card">
+    <span class="er-badge">MODULE 1 · FICHE RÉCAPITULATIVE</span>
+    <h2 class="er-titre">Construire l'image A′B′</h2>
+  </div>
+
+  <section class="er-card">
+    <h3 class="cours-titre">Les foyers</h3>
+    <div class="cle"><p>F et F′ sont sur l'axe optique, symétriques par rapport au centre optique O : <b>OF = OF′ = f′</b> (distance focale). F est avant la lentille, F′ après.</p></div>
+  </section>
+
+  <section class="er-card">
+    <h3 class="cours-titre">Les trois rayons particuliers</h3>
+    <div class="cle"><ul class="er-liste">
+      <li>Il passe par <b>O</b> : il n'est <b>pas dévié</b>.</li>
+      <li>Il arrive <b>parallèle à l'axe</b> : il ressort en passant par <b>F′</b>.</li>
+      <li>Il passe par <b>F</b> : il ressort <b>parallèle à l'axe</b>.</li></ul></div>
+  </section>
+
+  <section class="er-card">
+    <h3 class="cours-titre">Construire l'image</h3>
+    <div class="som-fiche-figs deux">
+      <div><div id="fig"></div></div>
+      <div class="cle"><ol class="er-liste">
+        <li>Trace deux rayons particuliers issus de B.</li>
+        <li>B′ est à l'intersection des rayons qui sortent de la lentille.</li>
+        <li>A′ est sur l'axe optique, à la verticale de B′.</li></ol>
+        <p style="margin-top:8px">Ici, OA′ = 3 cm, A′B′ = 1 cm, et l'image est renversée.</p></div>
+    </div>
+  </section>
+
+  <section class="er-card">
+    <h3 class="cours-titre">Le grandissement</h3>
+    <div class="cle"><p class="som-formule">γ = <span class="som-fr"><span>A′B′</span><span>AB</span></span> = <span class="som-fr"><span>OA′</span><span>OA</span></span></p>
+      <p>γ &gt; 1 : image plus grande que l'objet. γ &lt; 1 : image plus petite. γ n'a pas d'unité.</p></div>
+    <p class="cours-exemple-t">Exemple</p>
+    <p class="crs-calc">γ = <span class="som-fr"><span>1</span><span>2</span></span> = <b>0,5</b></p>
+    <p class="crs-calc">γ = <span class="som-fr"><span>3</span><span>6</span></span> = <b>0,5</b></p>
+  </section>
+
+  <div class="er-actions som-fiche-liens">
+    <a class="btn-secondary" href="module_1_cours.html">Revoir le cours</a>
+    <a class="btn-secondary" href="module_1_questions.html">S'entraîner</a>
+  </div>
+</div>
+
+<script>
+// Fiche récapitulative du module 1 : construction terminée (figures-cours.js, même exemple que le cours)
+SOM.menu('fiche_1');
+LT.figEtape(document.getElementById('fig'), 4);
+</script>
+</body>
+</html>

@@ -10,12 +10,10 @@
      (d) lire OA′ et A′B′ (avec l'échelle), donner le sens de l'image ;
      (e) calculer γ = A′B′ / AB ou γ = OA′ / OA.
    Composition de la série :
-     2 constructions à partir de AB (la première question en est une),
-     1 construction où l'élève place d'abord F et F′,
-     2 constructions à rebours (l'image A′B′ est donnée, retrouver AB),
-     3 calculs de grandissement sans figure,
-     1 construction suivie d'un calcul : γ, puis A′B′ = γ × AB ou OA′ = γ × OA,
-     1 question finale : AB dessiné et γ donné ; rayon par O, A′B′ = γ × AB, placer B′ sur le rayon.
+     3 constructions complètes : l'image de AB (première question), à rebours (A′B′ donnée, retrouver AB),
+       avec γ donné (dernière question : rayon par O, A′B′ = γ × AB, placer B′ sur le rayon) ;
+     7 questions courtes, en une ou deux étapes : placer les foyers, tracer un rayon, choisir le bon
+       rayon émergent, lire une image déjà construite, 3 calculs de grandissement sans figure.
    Les valeurs sont choisies pour que B′ tombe sur un nœud ou un demi-nœud du quadrillage.
    ============================================================ */
 (function () {
@@ -72,7 +70,7 @@
       nommer(F, d.A, 'A', decalPied(d.h), -0.4);
       nommer(F, d.B, 'B', decalPointe(d.h), -0.4);
     }
-    const ech = zone.appendChild(LT.el('p', 'lt-echelle', d.ech === 1 ? 'Quadrillage : 1 carreau = 1 cm.' : `Échelle : 1 carreau ↔ ${d.ech} cm.`));
+    const ech = zone.appendChild(LT.el('p', 'lt-echelle', d.ech === 1 ? 'Quadrillage : 1 carreau = 1 cm.' : `Échelle : 1 carreau ↔ ${d.ech} cm.`));
     ech.setAttribute('aria-hidden', 'false');
     return F;
   }
@@ -94,7 +92,7 @@
       monter(zone, api) {
         const F = ctx.F, d = ctx.d, x = s * d.f, fcm = d.f * d.ech;
         let actif = true;
-        zone.innerHTML = `<p class="lt-aide-t">OF = OF′ = f′ = ${cm(fcm)}${d.ech !== 1 ? `, soit ${fmt(d.f)} carreaux (1 carreau ↔ ${d.ech} cm)` : ' (1 carreau = 1 cm)'}.</p>`;
+        zone.innerHTML = `<p class="lt-aide-t">OF = OF′ = f′ = ${cm(fcm)}${d.ech !== 1 ? `, soit ${fmt(d.f)} carreaux (1 carreau ↔ ${d.ech} cm)` : ' (1 carreau = 1 cm)'}.</p>`;
         const poser = () => { actif = false; dessinerFoyer(F, s); if (s < 0) ctx.foyersVus = true; };
         OPT.surAppui(F.S.svg, evt => {
           if (!actif) return;
@@ -106,7 +104,7 @@
               : 'F, le foyer objet, est avant la lentille, du côté d\'où vient la lumière (à gauche de O).');
             return;
           }
-          api.erreur(`${nom} est à la distance f′ = ${cm(fcm)} du centre optique O : compte ${fmt(d.f)} carreaux depuis O, ${s > 0 ? 'vers la droite' : 'vers la gauche'}.`);
+          api.erreur(`${nom} est à la distance f′ = ${cm(fcm)} du centre optique O : compte ${fmt(d.f)} carreaux depuis O, ${s > 0 ? 'vers la droite' : 'vers la gauche'}.`);
         });
         return { montrer() { if (actif) poser(); } };
       },
@@ -278,13 +276,13 @@
     const bon = L.val * ech;
     return {
       type: 'nombre', q: `Lis sur le quadrillage ${L.txt} : <b>${L.nom}</b> en centimètres.`,
-      label: `${L.nom} =`, unite: 'cm', aria: `${L.nom} en centimètres`,
+      label: `${L.nom} =`, unite: 'cm', aria: `${L.nom} en centimètres`,
       verifier: v => egal(v, bon, 0.2 * ech + 1e-9) ? { ok: true }
-        : ech !== 1 && egal(v, L.val, 1e-9) ? { diag: `Tu as compté ${fmt(L.val)} carreaux : avec l'échelle 1 carreau ↔ ${ech} cm, ${L.nom} = ${fmt(L.val)} × ${ech} cm.` }
+        : ech !== 1 && egal(v, L.val, 1e-9) ? { diag: `Tu as compté ${fmt(L.val)} carreaux : avec l'échelle 1 carreau ↔ ${ech} cm, ${L.nom} = ${fmt(L.val)} × ${ech} cm.` }
         : egal(v, L.autre * ech, 1e-9) && !egal(L.autre, L.val, 1e-9) ? { diag: `Ce nombre est ${L.autreNom}. ${L.nom} est ${L.txt}.` }
-        : { diag: `Compte les carreaux de ${quoi[0] === 'O' ? `O à ${L.nom.slice(1)}` : `${L.nom.slice(0, L.nom.length / 2)} à ${L.nom.slice(L.nom.length / 2)}`}${ech !== 1 ? `, puis utilise l'échelle (1 carreau ↔ ${ech} cm)` : ' (1 carreau = 1 cm)'}.` },
+        : { diag: `Compte les carreaux de ${quoi[0] === 'O' ? `O à ${L.nom.slice(1)}` : `${L.nom.slice(0, L.nom.length / 2)} à ${L.nom.slice(L.nom.length / 2)}`}${ech !== 1 ? `, puis utilise l'échelle (1 carreau ↔ ${ech} cm)` : ' (1 carreau = 1 cm)'}.` },
       remplir: i => { i.value = fmt(bon); },
-      solution: `${L.nom} = ${fmt(L.val)} carreau${L.val > 1 ? 'x' : ''}${ech !== 1 ? ` × ${ech} cm` : ''} = ${cm(bon)}.`,
+      solution: `${L.nom} = ${fmt(L.val)} carreau${L.val > 1 ? 'x' : ''}${ech !== 1 ? ` × ${ech} cm` : ''} = ${cm(bon)}.`,
     };
   }
 
@@ -305,60 +303,46 @@
     const d = ctx.d, ech = d.ech;
     const AB = Math.abs(d.h) * ech, AiBi = Math.abs(d.hi) * ech, OA = d.OA * ech, OAi = d.xi * ech, g = d.g;
     const exact = Math.abs(g * 100 - Math.round(g * 100)) < 1e-9;
-    const txt = par === 'tailles' ? `γ = A′B′ / AB` : `γ = OA′ / OA`;
-    const calcul = par === 'tailles' ? `γ = A′B′ / AB = ${fmt(AiBi)} / ${fmt(AB)}` : `γ = OA′ / OA = ${fmt(OAi)} / ${fmt(OA)}`;
-    const autre = par === 'tailles' ? `γ = OA′ / OA = ${fmt(OAi)} / ${fmt(OA)}` : `γ = A′B′ / AB = ${fmt(AiBi)} / ${fmt(AB)}`;
+    const txt = par === 'tailles' ? `γ = A′B′ / AB` : `γ = OA′ / OA`;
+    const calcul = par === 'tailles' ? `γ = A′B′ / AB = ${fmt(AiBi)} / ${fmt(AB)}` : `γ = OA′ / OA = ${fmt(OAi)} / ${fmt(OA)}`;
+    const autre = par === 'tailles' ? `γ = OA′ / OA = ${fmt(OAi)} / ${fmt(OA)}` : `γ = A′B′ / AB = ${fmt(AiBi)} / ${fmt(AB)}`;
     const gTxt = exact ? fmt(g) : LT.sig(g, 2);
     return {
       type: 'nombre', q: `Calcule le grandissement <b>${txt}</b>${exact ? '' : ' (deux chiffres significatifs)'}.`,
-      label: 'γ =', calc: true, aria: 'Grandissement',
+      label: 'γ =', calc: true, aria: 'Grandissement',
       verifier: v => egal(v, g, 0.006) ? { ok: true }
-        : egal(v, 1 / g, 0.02 / g) ? { diag: par === 'tailles' ? 'γ = A′B′ / AB : la taille de l\'image divisée par la taille de l\'objet.' : 'γ = OA′ / OA : la distance de l\'image divisée par la distance de l\'objet.' }
+        : egal(v, 1 / g, 0.02 / g) ? { diag: par === 'tailles' ? 'γ = A′B′ / AB : la taille de l\'image divisée par la taille de l\'objet.' : 'γ = OA′ / OA : la distance de l\'image divisée par la distance de l\'objet.' }
         : { diag: `Calcule ${txt} avec les valeurs en centimètres.` },
       remplir: i => { i.value = gTxt; },
-      solution: `${calcul} ${exact ? '=' : '≈'} ${gTxt}. On trouve la même valeur avec ${autre}. ${g < 1 - 1e-9 ? 'γ < 1 : l\'image est plus petite que l\'objet.' : g > 1 + 1e-9 ? 'γ > 1 : l\'image est plus grande que l\'objet.' : 'γ = 1 : l\'image a la même taille que l\'objet.'}`,
+      solution: `${calcul} ${exact ? '=' : '≈'} ${gTxt}. On trouve la même valeur avec ${autre}. ${g < 1 - 1e-9 ? 'γ < 1 : l\'image est plus petite que l\'objet.' : g > 1 + 1e-9 ? 'γ > 1 : l\'image est plus grande que l\'objet.' : 'γ = 1 : l\'image a la même taille que l\'objet.'}`,
     };
   }
 
-  // (f) déduire du grandissement une taille ou une distance de l'image
-  function partieDeduire(ctx, quoi) {
-    const d = ctx.d, ech = d.ech, g = d.g;
-    const exact = Math.abs(g * 100 - Math.round(g * 100)) < 1e-9;
-    const gT = exact ? fmt(g) : LT.sig(g, 2);
-    const AB = Math.abs(d.h) * ech, OA = d.OA * ech;
-    const L = quoi === 'AiBi'
-      ? { nom: 'A′B′', base: 'AB', baseV: AB, val: Math.abs(d.hi) * ech, txt: 'la taille de l\'image', def: 'γ = A′B′ / AB' }
-      : { nom: 'OA′', base: 'OA', baseV: OA, val: d.xi * ech, txt: 'la distance de la lentille à l\'image', def: 'γ = OA′ / OA' };
-    return {
-      type: 'nombre', q: `Utilise le grandissement pour calculer ${L.txt} : <b>${L.nom} = γ × ${L.base}</b>.`,
-      label: `${L.nom} =`, unite: 'cm', calc: true, aria: `${L.nom} en centimètres`,
-      verifier: v => egal(v, L.val, 0.06 * ech) ? { ok: true }
-        : egal(v, L.baseV / g, 0.06 * ech) ? { diag: `${L.def}, donc ${L.nom} = γ × ${L.base} : multiplie ${L.base} par γ.` }
-        : { diag: `${L.def}, donc ${L.nom} = γ × ${L.base} = ${gT} × ${fmt(L.baseV)} cm.` },
-      remplir: i => { i.value = fmt(L.val); },
-      solution: `${L.def}, donc ${L.nom} = γ × ${L.base} = ${gT} × ${cm(L.baseV)} ${exact ? '=' : '≈'} ${cm(L.val)}. C'est bien la valeur qu'on lit sur la figure.`,
-    };
+  // rayon complet issu de B (incident et émergent) dessiné sur la figure
+  function dessinerRayon(ctx, t) {
+    const F = ctx.F, d = ctx.d, r = LT.particulier(d.f, d.B, t);
+    F.rayon('rayons', d.B, r.I); F.rayon('rayons', r.I, F.bord(r.I, r.e));
+    ctx.rayons = (ctx.rayons || []).concat(t);
   }
-
-  // question finale, (a) : seul le rayon qui passe par O est tracé
-  function partieRayonO(ctx) {
+  // un seul rayon à tracer : la partie incidente est dessinée, l'élève trace le rayon émergent (type t)
+  const partieRayonO = ctx => partieUnRayon(ctx, 'centre');
+  function partieUnRayon(ctx, t) {
     return {
-      type: 'perso', q: 'Trace le rayon issu de B qui passe par le <b>centre optique O</b>.',
+      type: 'perso', q: t === 'centre' ? 'Trace le rayon issu de B qui passe par le <b>centre optique O</b>.' : `Trace la suite du rayon issu de B ${t === 'foyer' ? 'qui passe par le <b>foyer objet F</b>' : '<b>parallèle à l\'axe optique</b>'}.`,
       monter(zone, api) {
-        const F = ctx.F, d = ctx.d, r = LT.particulier(d.f, d.B, 'centre');
+        const F = ctx.F, d = ctx.d, r = LT.particulier(d.f, d.B, t);
         const g = OPT.svgEl('g', null, F.S.calque('rayons'));
         F.rayon(g, d.B, r.I);
-        zone.innerHTML = '<p class="lt-consigne">Le rayon issu de B est dessiné jusqu\'au centre optique O. Trace le rayon <b>qui sort de la lentille</b>.</p><div data-a="tr"></div>';
+        zone.innerHTML = `<p class="lt-consigne">Le rayon issu de B est dessiné jusqu'${t === 'centre' ? 'au centre optique O' : 'à la lentille'}. Trace le rayon <b>qui sort de la lentille</b>.</p><div data-a="tr"></div>`;
         let fait = false;
         const fini = () => {
           if (fait) return;
           fait = true; g.remove();
-          F.rayon('rayons', d.B, r.I); F.rayon('rayons', r.I, F.bord(r.I, r.e));
-          ctx.rayons = ['centre'];
+          dessinerRayon(ctx, t);
         };
         const tr = LT.tracer(F, zone.querySelector('[data-a="tr"]'), {
-          I: r.I, sens: 'aval', juste: r.e, diag: () => T.centre.diag,
-          surJuste() { fini(); api.reussi(false, T.centre.regle); },
+          I: r.I, sens: 'aval', juste: r.e, diag: () => T[t].diag, diagCote: LT.diagFoyer(d.f, 'aval', t, T),
+          surJuste() { fini(); api.reussi(false, T[t].regle); },
           surErreur(diag) { api.erreur(diag); },
         });
         return { montrer() { tr.quitter(); fini(); } };
@@ -389,7 +373,7 @@
           if (V.len(V.sub(p, d.Bi)) <= 0.5) { poser(); api.reussi(false, 'A′ est sur l\'axe optique, à la verticale de B′ : la flèche A′B′ est dessinée.'); return; }
           if (p[0] <= 0.2) { api.erreur('L\'image est donnée par la lentille : B′ est après la lentille, sur le rayon qui en sort.'); return; }
           if (p[1] * d.h > 0) { api.erreur('L\'image donnée par la lentille est renversée : B′ est de l\'autre côté de l\'axe optique que B.'); return; }
-          if (auRayon(p) <= 0.5) { api.erreur(`B′ est bien sur ce rayon, mais à la distance A′B′ = ${hT} de l'axe optique${ech !== 1 ? ` (1 carreau ↔ ${ech} cm)` : ''} : compte les carreaux.`); return; }
+          if (auRayon(p) <= 0.5) { api.erreur(`B′ est bien sur ce rayon, mais à la distance A′B′ = ${hT} de l'axe optique${ech !== 1 ? ` (1 carreau ↔ ${ech} cm)` : ''} : compte les carreaux.`); return; }
           api.erreur('B′ est sur le rayon issu de B qui passe par O : tout rayon issu de B passe par B′.');
         });
         return { montrer() { if (actif) poser(); } };
@@ -397,37 +381,104 @@
     };
   }
 
+  // choisir le rayon émergent parmi trois rayons numérotés, déjà dessinés (type t : 'parallele' ou 'foyer')
+  function partieChoixRayon(ctx, t) {
+    const f = ctx.d.f, r = LT.particulier(f, ctx.d.B, t), I = r.I;
+    const vers = p => V.norm(V.sub(p, I));
+    const R = t === 'parallele'
+      ? [{ id: 'ok', d: r.e }, { id: 'droit', d: r.d }, { id: 'autre', d: vers([2 * f, 0]) }]
+      : [{ id: 'ok', d: r.e }, { id: 'droit', d: r.d }, { id: 'autre', d: vers([f, 0]) }];
+    ctx.d.cadre.ymax = Math.max(ctx.d.cadre.ymax, Math.abs(I[1]) + 2.5);     // de la place pour le rayon non dévié
+    const L = LT.melanger(R);                       // numéros 1, 2, 3 au hasard
+    ctx.dessinerChoix = F => {
+      F.rayon('rayons', ctx.d.B, I);
+      L.forEach((x, i) => {
+        F.rayon('rayons', I, F.bord(I, x.d));
+        // numéro posé sur le rayon, à deux abscisses différentes selon la pente, pour qu'ils ne se touchent pas
+        const u = Math.min(F.xmax - 0.9, Math.abs(x.d[1]) > 1e-6 ? I[0] + (F.ymax - 0.9 + (x.d[1] < 0 ? I[1] : -I[1])) * x.d[0] / Math.abs(x.d[1]) : Infinity);
+        const p = [u, I[1] + (u - I[0]) * x.d[1] / x.d[0]];
+        F.S.cercle('textes', F.c(p), 10, 'lt-num-rond');
+        F.S.texte('textes', F.c(p), String(i + 1), { cls: 'opt-nom-pt' });
+      });
+    };
+    return {
+      type: 'choix', q: `Le rayon issu de B ${T[t].label} arrive sur la lentille. Quel rayon en sort ?`, melanger: false,
+      options: L.map((x, i) => ({ id: x.id, label: `Le rayon ${i + 1}` })), bonne: 'ok',
+      indices: {
+        droit: 'Seul un rayon qui passe par le centre optique O n\'est pas dévié. ' + T[t].diag,
+        autre: t === 'parallele' ? 'Ce rayon coupe l\'axe optique après F′. ' + T[t].diag : 'C\'est un rayon qui arrive <b>parallèle à l\'axe</b> qui ressort en passant par F′. ' + T[t].diag,
+      },
+      solution: T[t].regle,
+    };
+  }
+
   /* ============================================================
      Fabriques de questions
      ============================================================ */
-  // construction de l'image (o = { configs, ech, sous, gamma, foyers: true (l'élève place F et F′),
-  //   deduire: 'AiBi' | 'OAi' (une seule lecture, puis γ et calcul de l'autre grandeur) })
+  // construction de l'image (o = { configs, ech, sous, gamma, theme })
   function construire(o) {
     const c = hasard(o.configs), ab = hasard(c.AB), h = o.sous ? -ab : ab, ech = o.ech || 1;
     const ctx = { d: donnees(c, h, ech) };
     const d = ctx.d;
-    ctx.foyersVus = !o.foyers;
-    const parties = [];
-    if (o.foyers) parties.push(partieFoyer(ctx, 1), partieFoyer(ctx, -1));
-    parties.push(partieRayons(ctx, false), partiePoint(ctx, false), partiePied(ctx, false));
-    let consigne = 'Construis l\'image A′B′ de l\'objet AB, puis détermine sa position, sa taille, son sens et le grandissement.';
-    if (o.deduire) {
-      // on lit une grandeur, on calcule γ avec elle, puis on calcule l'autre grandeur avec γ
-      const lue = o.deduire === 'AiBi' ? 'OAi' : 'AiBi';
-      parties.push(partieLecture(ctx, lue), partieGamma(ctx, lue === 'OAi' ? 'distances' : 'tailles'), partieDeduire(ctx, o.deduire));
-      consigne = `Construis l'image A′B′ de l'objet AB, lis ${lue === 'OAi' ? 'sa position OA′' : 'sa taille A′B′'}, puis utilise le grandissement pour calculer ${o.deduire === 'AiBi' ? 'sa taille A′B′' : 'sa position OA′'}.`;
-    } else {
-      parties.push(partieLecture(ctx, 'OAi'), partieLecture(ctx, 'AiBi'), partieSens(ctx, false), partieGamma(ctx, o.gamma || 'tailles'));
-    }
-    if (o.foyers) consigne = 'Place les foyers F et F′, puis ' + consigne.charAt(0).toLowerCase() + consigne.slice(1);
+    ctx.foyersVus = true;
+    const consigne = 'Construis l\'image A′B′ de l\'objet AB, puis détermine sa position, sa taille, son sens et le grandissement.';
+    const parties = [partieRayons(ctx, false), partiePoint(ctx, false), partiePied(ctx, false),
+      partieLecture(ctx, 'OAi'), partieLecture(ctx, 'AiBi'), partieSens(ctx, false), partieGamma(ctx, o.gamma || 'tailles')];
     return {
       ctx, theme: o.theme, consigne,
-      enonce: `<div class="lt-donnee"><span>Lentille convergente de distance focale <b>f′ = ${cm(c.f * ech)}</b>.</span><span>Objet AB perpendiculaire à l'axe optique : AB = <b>${cm(ab * ech)}</b>, OA = <b>${cm(c.OA * ech)}</b>.</span></div>`,
-      figure: z => figure(ctx, z, { sansFoyers: !!o.foyers, aria: o.foyers ? 'Lentille convergente sur un quadrillage et objet AB : placer les foyers, puis construire l\'image A′B′' : 'Lentille convergente sur un quadrillage et objet AB : construire son image A′B′' }),
+      enonce: `<div class="lt-donnee"><span>Lentille convergente de distance focale <b>f′ = ${cm(c.f * ech)}</b>.</span><span>Objet AB perpendiculaire à l'axe optique : AB = <b>${cm(ab * ech)}</b>, OA = <b>${cm(c.OA * ech)}</b>.</span></div>`,
+      figure: z => figure(ctx, z, { aria: 'Lentille convergente sur un quadrillage et objet AB : construire son image A′B′' }),
       parties,
-      bilan: `A′B′ est ${d.g < 1 - 1e-9 ? 'plus petite que' : d.g > 1 + 1e-9 ? 'plus grande que' : 'de même taille que'} l'objet et renversée ; OA′ = ${cm(d.xi * ech)}, A′B′ = ${cm(Math.abs(d.hi) * ech)}.`,
+      bilan: `A′B′ est ${d.g < 1 - 1e-9 ? 'plus petite que' : d.g > 1 + 1e-9 ? 'plus grande que' : 'de même taille que'} l'objet et renversée ; OA′ = ${cm(d.xi * ech)}, A′B′ = ${cm(Math.abs(d.hi) * ech)}.`,
     };
   }
+  /* ----- Questions courtes (une ou deux étapes) ----- */
+  // figure et données communes : o = { configs, ech }
+  function courte(o) {
+    const c = hasard(o.configs || CONFIGS.filter(x => x.OA <= 9)), ab = hasard(c.AB), ech = o.ech || 1;
+    const ctx = { d: donnees(c, Math.random() < 0.5 ? ab : -ab, ech), foyersVus: true };
+    const donnee = `<div class="lt-donnee"><span>Lentille convergente de distance focale <b>f′ = ${cm(c.f * ech)}</b>.</span>${o.objet === false ? '' : `<span>Objet AB : AB = <b>${cm(ab * ech)}</b>, OA = <b>${cm(c.OA * ech)}</b>.</span>`}</div>`;
+    return { ctx, donnee };
+  }
+  // placer F′ puis F
+  function placerFoyers() {
+    const { ctx, donnee } = courte(Math.random() < 0.5 ? {} : { configs: CONFIGS_E, ech: 2 });
+    ctx.foyersVus = false;
+    return { ctx, theme: 'Placer les foyers', consigne: 'Place les deux foyers de la lentille.', enonce: donnee,
+      figure: z => figure(ctx, z, { sansFoyers: true, aria: 'Lentille convergente sur un quadrillage : placer les foyers F et F′' }),
+      parties: [partieFoyer(ctx, 1), partieFoyer(ctx, -1)],
+      bilan: `F et F′ sont symétriques par rapport à O : OF = OF′ = f′ = ${cm(ctx.d.f * ctx.d.ech)}.` };
+  }
+  // tracer un seul rayon
+  function unRayon(t) {
+    const { ctx, donnee } = courte({});
+    return { ctx, theme: 'Tracer un rayon', consigne: 'Un seul rayon à compléter.', enonce: donnee,
+      figure: z => figure(ctx, z, { aria: 'Lentille convergente et objet AB : tracer un rayon émergent' }),
+      parties: [partieUnRayon(ctx, t)], bilan: '' };
+  }
+  // choisir le bon rayon émergent
+  function choisirRayon(t) {
+    const { ctx, donnee } = courte({ configs: CONFIGS.filter(x => x.OA >= 6 && x.OA <= 9) });
+    const p = partieChoixRayon(ctx, t);
+    return { ctx, theme: 'Reconnaître un rayon émergent', consigne: 'Observe les trois rayons numérotés.', enonce: donnee,
+      figure: z => ctx.dessinerChoix(figure(ctx, z, { aria: 'Lentille convergente, objet AB et trois rayons émergents numérotés de 1 à 3' })),
+      parties: [p], bilan: '' };
+  }
+  // lire une image déjà construite : une longueur, puis son sens ou le grandissement
+  function lireImage() {
+    const { ctx, donnee } = courte(Math.random() < 0.5 ? {} : { configs: CONFIGS_E, ech: 2 });
+    const d = ctx.d, dist = Math.random() < 0.5, sens = Math.random() < 0.5;
+    return { ctx, theme: 'Lire une image déjà construite', consigne: 'L\'image A′B′ de l\'objet AB est déjà construite.', enonce: donnee,
+      figure: z => {
+        const F = figure(ctx, z, { aria: 'Lentille convergente, objet AB, deux rayons et image A′B′' });
+        dessinerRayon(ctx, 'parallele'); dessinerRayon(ctx, 'centre');
+        F.fleche('textes', d.Ai, d.Bi, 'opt-image');
+        nommer(F, d.Ai, 'A′', decalPied(d.hi), 0.45); nommer(F, d.Bi, 'B′', decalPointe(d.hi), 0.45);
+      },
+      parties: [partieLecture(ctx, dist ? 'OAi' : 'AiBi'), sens ? partieSens(ctx, false) : partieGamma(ctx, dist ? 'distances' : 'tailles')],
+      bilan: `OA′ = ${cm(d.xi * d.ech)}, A′B′ = ${cm(Math.abs(d.hi) * d.ech)} : image renversée.` };
+  }
+
   // question finale : AB dessiné et γ donné (foyers inconnus)
   function avecGamma() {
     const c = hasard(CONFIGS_G), ab = hasard(c.AB), h = Math.random() < 0.5 ? ab : -ab;
@@ -437,17 +488,17 @@
     return {
       ctx, theme: 'Construire l\'image avec le grandissement',
       consigne: 'Les foyers de la lentille ne sont pas connus, mais on connaît le grandissement γ. Trace le rayon qui passe par O, calcule la taille de l\'image, puis place l\'image A′B′.',
-      enonce: `<div class="lt-donnee"><span>Lentille convergente, foyers inconnus.</span><span>Objet AB : AB = <b>${cm(ab)}</b>, OA = <b>${cm(c.OA)}</b>. Grandissement : <b>γ = ${fmt(d.g)}</b>.</span></div>`,
+      enonce: `<div class="lt-donnee"><span>Lentille convergente, foyers inconnus.</span><span>Objet AB : AB = <b>${cm(ab)}</b>, OA = <b>${cm(c.OA)}</b>. Grandissement : <b>γ = ${fmt(d.g)}</b>.</span></div>`,
       figure: z => figure(ctx, z, { sansFoyers: true, aria: 'Lentille convergente sans ses foyers et objet AB : placer l\'image A′B′ à l\'aide du grandissement' }),
       parties: [
         partieRayonO(ctx),
-        { type: 'nombre', q: 'Calcule la taille de l\'image : <b>A′B′ = γ × AB</b>.', label: 'A′B′ =', unite: 'cm', calc: true, aria: 'Taille de l\'image en centimètres',
-          verifier: v => egal(v, ABi, 0.011) ? { ok: true } : egal(v, ab / d.g, 0.011) ? { diag: 'γ = A′B′ / AB, donc A′B′ = γ × AB : multiplie AB par γ.' } : { diag: `γ = A′B′ / AB, donc A′B′ = γ × AB = ${fmt(d.g)} × ${fmt(ab)} cm.` },
-          remplir: i => { i.value = fmt(ABi); }, solution: `A′B′ = γ × AB = ${fmt(d.g)} × ${cm(ab)} = ${cm(ABi)}.` },
+        { type: 'nombre', q: 'Calcule la taille de l\'image : <b>A′B′ = γ × AB</b>.', label: 'A′B′ =', unite: 'cm', calc: true, aria: 'Taille de l\'image en centimètres',
+          verifier: v => egal(v, ABi, 0.011) ? { ok: true } : egal(v, ab / d.g, 0.011) ? { diag: 'γ = A′B′ / AB, donc A′B′ = γ × AB : multiplie AB par γ.' } : { diag: `γ = A′B′ / AB, donc A′B′ = γ × AB = ${fmt(d.g)} × ${fmt(ab)} cm.` },
+          remplir: i => { i.value = fmt(ABi); }, solution: `A′B′ = γ × AB = ${fmt(d.g)} × ${cm(ab)} = ${cm(ABi)}.` },
         partiePlacerImage(ctx),
         partieLecture(ctx, 'OAi'),
       ],
-      bilan: `B′ est sur le rayon qui passe par O, à ${cm(ABi)} de l'axe optique, de l'autre côté que B (image renversée) ; OA′ = ${cm(d.xi)}.`,
+      bilan: `B′ est sur le rayon qui passe par O, à ${cm(ABi)} de l'axe optique, de l'autre côté que B (image renversée) ; OA′ = ${cm(d.xi)}.`,
     };
   }
   // à rebours : l'image est donnée, retrouver l'objet
@@ -458,10 +509,10 @@
     const d = ctx.d;
     return {
       ctx, theme: 'Retrouver l\'objet', consigne: 'On connaît l\'image A′B′ donnée par la lentille. Retrouve l\'objet AB en traçant les rayons à rebours.',
-      enonce: `<div class="lt-donnee"><span>Lentille convergente de distance focale <b>f′ = ${cm(c.f)}</b>.</span><span>Image A′B′ : OA′ = <b>${cm(d.xi)}</b>, A′B′ = <b>${cm(Math.abs(d.hi))}</b>.</span></div>`,
+      enonce: `<div class="lt-donnee"><span>Lentille convergente de distance focale <b>f′ = ${cm(c.f)}</b>.</span><span>Image A′B′ : OA′ = <b>${cm(d.xi)}</b>, A′B′ = <b>${cm(Math.abs(d.hi))}</b>.</span></div>`,
       figure: z => figure(ctx, z, { rebours: true, aria: 'Lentille convergente sur un quadrillage et image A′B′ : retrouver l\'objet AB' }),
       parties: [partieRayons(ctx, true), partiePoint(ctx, true), partiePied(ctx, true), partieLecture(ctx, 'OA'), partieLecture(ctx, 'AB'), partieSens(ctx, true)],
-      bilan: `L'objet est à OA = ${cm(d.OA)} de la lentille et mesure AB = ${cm(Math.abs(d.h))}.`,
+      bilan: `L'objet est à OA = ${cm(d.OA)} de la lentille et mesure AB = ${cm(Math.abs(d.h))}.`,
     };
   }
   // grandissement sans figure
@@ -470,60 +521,56 @@
     () => {
       const [AB, ABi] = hasard([[2, 1.5], [3, 1.5], [4, 3], [2.5, 1], [2, 3], [1.5, 3]]);
       const g = ABi / AB;
-      return { theme: 'Calculer un grandissement', enonce: `<div class="lt-donnee"><span>Un objet AB de taille <b>AB = ${fmt(AB, 1)} cm</b> donne, par une lentille convergente, une image A′B′ de taille <b>A′B′ = ${fmt(ABi, 1)} cm</b>.</span></div>`,
-        parties: [{ type: 'nombre', q: 'Calcule le grandissement γ (deux chiffres significatifs).', label: 'γ =', calc: true, aria: 'Grandissement',
-          verifier: v => egal(v, g, 0.006) ? { ok: true } : egal(v, 1 / g, 0.02 / g) ? { diag: 'γ = A′B′ / AB : la taille de l\'image divisée par la taille de l\'objet.' } : { diag: 'γ = A′B′ / AB.' },
+      return { theme: 'Calculer un grandissement', enonce: `<div class="lt-donnee"><span>Un objet AB de taille <b>AB = ${fmt(AB, 1)} cm</b> donne, par une lentille convergente, une image A′B′ de taille <b>A′B′ = ${fmt(ABi, 1)} cm</b>.</span></div>`,
+        parties: [{ type: 'nombre', q: 'Calcule le grandissement γ (deux chiffres significatifs).', label: 'γ =', calc: true, aria: 'Grandissement',
+          verifier: v => egal(v, g, 0.006) ? { ok: true } : egal(v, 1 / g, 0.02 / g) ? { diag: 'γ = A′B′ / AB : la taille de l\'image divisée par la taille de l\'objet.' } : { diag: 'γ = A′B′ / AB.' },
           remplir: i => { i.value = LT.sig(g, 2); },
-          solution: `γ = A′B′ / AB = ${fmt(ABi, 1)} / ${fmt(AB, 1)} = ${LT.sig(g, 2)}. ${g < 1 ? 'γ < 1 : l\'image est plus petite que l\'objet.' : 'γ > 1 : l\'image est plus grande que l\'objet.'}` }],
-        bilan: `γ = ${LT.sig(g, 2)}.` };
+          solution: `γ = A′B′ / AB = ${fmt(ABi, 1)} / ${fmt(AB, 1)} = ${LT.sig(g, 2)}. ${g < 1 ? 'γ < 1 : l\'image est plus petite que l\'objet.' : 'γ > 1 : l\'image est plus grande que l\'objet.'}` }],
+        bilan: `γ = ${LT.sig(g, 2)}.` };
     },
     // γ connu → taille de l'image
     () => {
       const AB = hasard([2, 3, 4]), g = hasard([0.7, 0.6, 0.8, 1.5, 0.4]);
       const ABi = AB * g;
-      return { theme: 'Utiliser le grandissement', enonce: `<div class="lt-donnee"><span>Un objet AB de taille <b>AB = ${fmt(AB, 1)} cm</b> donne une image A′B′ avec un grandissement <b>γ = ${fmt(g, 2)}</b>.</span></div>`,
-        parties: [{ type: 'nombre', q: 'Calcule la taille de l\'image A′B′.', label: 'A′B′ =', unite: 'cm', calc: true, aria: 'Taille de l\'image en centimètres',
-          verifier: v => egal(v, ABi, 0.011) ? { ok: true } : egal(v, AB / g, 0.02) ? { diag: 'A′B′ = γ × AB : multiplie la taille de l\'objet par γ.' } : { diag: 'γ = A′B′ / AB, donc A′B′ = γ × AB.' },
+      return { theme: 'Utiliser le grandissement', enonce: `<div class="lt-donnee"><span>Un objet AB de taille <b>AB = ${fmt(AB, 1)} cm</b> donne une image A′B′ avec un grandissement <b>γ = ${fmt(g, 2)}</b>.</span></div>`,
+        parties: [{ type: 'nombre', q: 'Calcule la taille de l\'image A′B′.', label: 'A′B′ =', unite: 'cm', calc: true, aria: 'Taille de l\'image en centimètres',
+          verifier: v => egal(v, ABi, 0.011) ? { ok: true } : egal(v, AB / g, 0.02) ? { diag: 'A′B′ = γ × AB : multiplie la taille de l\'objet par γ.' } : { diag: 'γ = A′B′ / AB, donc A′B′ = γ × AB.' },
           remplir: i => { i.value = fmt(ABi, 1); },
-          solution: `γ = A′B′ / AB, donc A′B′ = γ × AB = ${fmt(g, 2)} × ${fmt(AB, 1)} = ${fmt(ABi, 1)} cm.` }],
-        bilan: `A′B′ = ${fmt(ABi, 1)} cm.` };
+          solution: `γ = A′B′ / AB, donc A′B′ = γ × AB = ${fmt(g, 2)} × ${fmt(AB, 1)} = ${fmt(ABi, 1)} cm.` }],
+        bilan: `A′B′ = ${fmt(ABi, 1)} cm.` };
     },
     // distances connues → γ, puis taille de l'image
     () => {
       const [f, OA, OAi, AB] = hasard([[3, 8, 4.8, 2], [2, 10, 2.5, 4], [4, 20, 5, 2], [5, 30, 6, 3], [10, 30, 15, 3], [4, 12, 6, 3]]);
       const g = OAi / OA, ABi = g * AB;
       const gT = LT.sig(g, 2);
-      return { theme: 'Grandissement et distances', enonce: `<div class="lt-donnee"><span>Lentille convergente de distance focale f′ = ${fmt(f, 1)} cm.</span><span>Objet AB : <b>AB = ${fmt(AB, 1)} cm</b>, <b>OA = ${fmt(OA, 1)} cm</b>. Son image A′B′ est à <b>OA′ = ${fmt(OAi, 1)} cm</b> de la lentille.</span></div>`,
+      return { theme: 'Grandissement et distances', enonce: `<div class="lt-donnee"><span>Lentille convergente de distance focale f′ = ${fmt(f, 1)} cm.</span><span>Objet AB : <b>AB = ${fmt(AB, 1)} cm</b>, <b>OA = ${fmt(OA, 1)} cm</b>. Son image A′B′ est à <b>OA′ = ${fmt(OAi, 1)} cm</b> de la lentille.</span></div>`,
         parties: [
-          { type: 'nombre', q: 'Calcule le grandissement γ avec les distances (deux chiffres significatifs).', label: 'γ =', calc: true, aria: 'Grandissement',
-            verifier: v => egal(v, g, 0.006) ? { ok: true } : egal(v, 1 / g, 0.02 / g) ? { diag: 'γ = OA′ / OA : la distance de l\'image divisée par la distance de l\'objet.' } : egal(v, f / OA, 0.006) || egal(v, OAi / f, 0.006) ? { diag: 'f′ ne sert pas ici : γ = OA′ / OA.' } : { diag: 'γ = OA′ / OA.' },
-            remplir: i => { i.value = gT; }, solution: `γ = OA′ / OA = ${fmt(OAi, 1)} / ${fmt(OA, 1)} = ${gT}.` },
-          { type: 'nombre', q: 'Déduis-en la taille de l\'image A′B′.', label: 'A′B′ =', unite: 'cm', calc: true, aria: 'Taille de l\'image en centimètres',
-            verifier: v => egal(v, ABi, 0.011) ? { ok: true } : egal(v, AB / g, 0.02) ? { diag: 'A′B′ = γ × AB : multiplie la taille de l\'objet par γ.' } : { diag: 'γ = A′B′ / AB, donc A′B′ = γ × AB.' },
-            remplir: i => { i.value = fmt(ABi, 1); }, solution: `A′B′ = γ × AB = ${gT} × ${fmt(AB, 1)} = ${fmt(ABi, 1)} cm.` }],
-        bilan: `γ = OA′ / OA = A′B′ / AB = ${gT}.` };
+          { type: 'nombre', q: 'Calcule le grandissement γ avec les distances (deux chiffres significatifs).', label: 'γ =', calc: true, aria: 'Grandissement',
+            verifier: v => egal(v, g, 0.006) ? { ok: true } : egal(v, 1 / g, 0.02 / g) ? { diag: 'γ = OA′ / OA : la distance de l\'image divisée par la distance de l\'objet.' } : egal(v, f / OA, 0.006) || egal(v, OAi / f, 0.006) ? { diag: 'f′ ne sert pas ici : γ = OA′ / OA.' } : { diag: 'γ = OA′ / OA.' },
+            remplir: i => { i.value = gT; }, solution: `γ = OA′ / OA = ${fmt(OAi, 1)} / ${fmt(OA, 1)} = ${gT}.` },
+          { type: 'nombre', q: 'Déduis-en la taille de l\'image A′B′.', label: 'A′B′ =', unite: 'cm', calc: true, aria: 'Taille de l\'image en centimètres',
+            verifier: v => egal(v, ABi, 0.011) ? { ok: true } : egal(v, AB / g, 0.02) ? { diag: 'A′B′ = γ × AB : multiplie la taille de l\'objet par γ.' } : { diag: 'γ = A′B′ / AB, donc A′B′ = γ × AB.' },
+            remplir: i => { i.value = fmt(ABi, 1); }, solution: `A′B′ = γ × AB = ${gT} × ${fmt(AB, 1)} = ${fmt(ABi, 1)} cm.` }],
+        bilan: `γ = OA′ / OA = A′B′ / AB = ${gT}.` };
     },
   ];
 
   /* ---------- Les 10 questions ---------- */
-  // la première est une construction à partir de AB, la dernière celle où γ est donné ; les autres sont mélangées
+  // trois constructions complètes (la première : l'image de AB ; à rebours ; la dernière : γ donné),
+  // les sept autres en une ou deux étapes, mélangées avec la construction à rebours
   function questionsSerie() {
-    const ab = LT.melanger([
-      construire({ configs: CONFIGS, theme: 'Construire l\'image', gamma: hasard(['tailles', 'distances']) }),
-      Math.random() < 0.5
-        ? construire({ configs: CONFIGS, theme: 'Objet sous l\'axe optique', sous: true, gamma: hasard(['tailles', 'distances']) })
-        : construire({ configs: CONFIGS_E, theme: 'Figure à l\'échelle', ech: 2, sous: Math.random() < 0.5, gamma: hasard(['tailles', 'distances']) }),
-    ]);
+    const sous = Math.random() < 0.5, gamma = hasard(['tailles', 'distances']);
+    const rayon = hasard(['parallele', 'foyer']);
+    const premiere = Math.random() < 0.7
+      ? construire({ configs: CONFIGS, theme: 'Construire l\'image', sous, gamma })
+      : construire({ configs: CONFIGS_E, theme: 'Construire l\'image, figure à l\'échelle', ech: 2, sous, gamma });
     const autres = LT.melanger([
-      ab[1],
-      construire({ configs: CONFIGS, theme: 'Placer les foyers', foyers: true, sous: Math.random() < 0.5, gamma: hasard(['tailles', 'distances']) }),
-      rebours(),
-      rebours(),
-      ...CALCULS.map(q => q()),
-      construire({ configs: CONFIGS, theme: 'Construire et calculer', deduire: hasard(['AiBi', 'OAi']), sous: Math.random() < 0.5 }),
+      placerFoyers(), unRayon(rayon), choisirRayon(rayon === 'foyer' ? 'parallele' : 'foyer'), lireImage(),
+      rebours(), ...CALCULS.map(q => q()),
     ]);
-    return [ab[0], ...autres, avecGamma()];
+    return [premiere, ...autres, avecGamma()];
   }
 
-  Object.assign(LT, { questionsSerie, CONFIGS, CONFIGS_E, CONFIGS_G, donnees });
+  Object.assign(LT, { figureAB: figure, dessinerRayon, partieFoyer, partieUnRayon, partiePoint, questionsSerie, CONFIGS, CONFIGS_E, CONFIGS_G, donnees });
 })();

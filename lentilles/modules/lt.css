@@ -320,13 +320,12 @@ sub, sup { font-size: .7em; line-height: 0; }
   .lt-vue .opt-svg { max-width: 260px; }
 }
 .lt-entete > .callout { flex-basis: 100%; margin-top: 4px; }
-/* téléphone : le banc et son schéma gardent une taille lisible et défilent de côté dans leur cadre */
-@media (max-width: 640px) {
-  .lt-banc-cadre, .lt-fig-constr { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .lt-banc-int { min-width: 640px; }
-  .lt-fig-banc .opt-svg, .lt-fig-constr .opt-svg { touch-action: pan-x pan-y; }
-  .lt-fig-constr .opt-svg { min-width: 640px; }
-}
+/* ---------- Cours et fiche : figures ---------- */
+.lt-num-rond { fill: var(--sheet); stroke: var(--ink-2); stroke-width: 1.4; }
+.lt-cours-fig { max-width: 520px; margin: 10px auto; }
+.lt-cours-figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 10px 0; }
+.lt-cours-figs p { margin-top: 6px !important; font-size: .95rem; line-height: 1.45; }
+@media (max-width: 640px) { .lt-cours-figs { grid-template-columns: minmax(0, 1fr); } }
 /* téléphone : dans la série, la figure reste visible en haut pendant qu'on répond dessous */
 @media (max-width: 899px) {
   .lt-q-fig { position: sticky; top: 58px; z-index: 5; background: var(--sheet); padding-bottom: 4px; }
