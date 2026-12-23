@@ -82,15 +82,15 @@
      ============================================================ */
   // pH attendu ph, valeur proposée v, concentration c (mol/L) qui a servi au calcul
   function diagPH(v, ph, c) {
-    if (Math.abs(v + ph) < .06 && Math.abs(ph) > .06) return `Attention au signe : pH = ${MOINS}log(${H3O}/c°). Le log d'un nombre plus petit que 1 est négatif, le signe ${MOINS} rend le pH positif.`;
+    if (Math.abs(v + ph) < .06 && Math.abs(ph) > .06) return `Attention au signe : pH = ${MOINS}log(${H3O}/c°). Le log d'un nombre plus petit que 1 est négatif, le signe ${MOINS} rend le pH positif.`;
     if (c && Math.abs(v - (-Math.log(c))) < .06) return 'Tu as utilisé la touche <b>ln</b> : le pH se calcule avec <b>log</b>, le logarithme décimal.';
     if (Math.abs(v - Math.round(ph)) < 1e-9 && Math.abs(ph - Math.round(ph)) > .05) return 'Donne le pH avec <b>une décimale</b> (au dixième près).';
     return null;
   }
   // concentration attendue c (mol/L), valeur proposée v, pH qui a servi au calcul
   function diagC(v, c, ph) {
-    if (ph != null && proche(v, Math.pow(10, ph), .03)) return `L'exposant doit être <b>négatif</b> : ${H3O} = c° × 10<sup>${MOINS}pH</sup>.`;
-    if (ph != null && (Math.abs(v - ph) < .01 || Math.abs(v + ph) < .01)) return `Tu as écrit le pH : la concentration se calcule avec la fonction 10<sup>x</sup> : ${H3O} = c° × 10<sup>${MOINS}pH</sup>.`;
+    if (ph != null && proche(v, Math.pow(10, ph), .03)) return `L'exposant doit être <b>négatif</b> : ${H3O} = c° × 10<sup>${MOINS}pH</sup>.`;
+    if (ph != null && (Math.abs(v - ph) < .01 || Math.abs(v + ph) < .01)) return `Tu as écrit le pH : la concentration se calcule avec la fonction 10<sup>x</sup> : ${H3O} = c° × 10<sup>${MOINS}pH</sup>.`;
     if (ph != null && proche(v, Math.exp(-ph), .03)) return 'Tu as utilisé la touche <b>e<sup>x</sup></b> : il faut la touche <b>10<sup>x</sup></b>.';
     const r = v / c, k = Math.round(Math.log10(r));
     if (k !== 0 && proche(r, Math.pow(10, k), .03)) return 'Le nombre devant la puissance de 10 est juste, mais pas l\'exposant : vérifie la puissance de 10.';
@@ -477,7 +477,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : relis le cours, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${score} / ${max}</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${score} / ${max}</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${opts.revoir ? `<a class="btn-secondary" style="text-decoration:none" href="${opts.revoir.href}">${opts.revoir.label}</a>` : ''}
@@ -622,7 +622,7 @@
   const PLAN = [
     { n: 1, titre: 'La fonction logarithme décimal', desc: 'Courbe, fonction réciproque 10<sup>x</sup>, propriétés de log', fiche: 'fiche_1',
       parties: [{ nom: 'La fonction log', cours: 'module_1_cours', questions: 'module_1_questions' }] },
-    { n: 2, titre: 'Définition du pH', desc: 'pH = −log([H₃O⁺]/c°), passer du pH à la concentration et inversement', fiche: 'fiche_2',
+    { n: 2, titre: 'Définition du pH', desc: 'pH = −log([H₃O⁺]/c°), passer du pH à la concentration et inversement', fiche: 'fiche_2',
       parties: [{ nom: 'Définition du pH', cours: 'module_2_cours', questions: 'module_2_questions' }] },
     { n: 3, titre: 'Exercices d\'entraînement', desc: 'Exercices du cours et exercices supplémentaires, correction détaillée', exercices: 'module_3', exNom: 'Exercices', nbEx: 17 },
   ];

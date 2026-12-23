@@ -47,9 +47,9 @@ const AVANCE = [
 ];
 // erreurs fréquentes dans le calcul de φ = 2π × Δt / T
 const diagPhi = (T, dt) => v => {
-  if (Math.abs(v - 360 * dt / T) < .6) return 'Tu as calculé en <b>degrés</b>. En radians, une période correspond à 2π rad : φ = 2π × Δt / T.';
-  if (Math.abs(v - dt / T) < .006) return 'Tu as oublié de multiplier par 2π : φ = 2π × Δt / T.';
-  if (Math.abs(v - 2 * Math.PI * T / dt) < .1) return 'Tu as inversé T et Δt : φ = 2π × Δt / T.';
+  if (Math.abs(v - 360 * dt / T) < .6) return 'Tu as calculé en <b>degrés</b>. En radians, une période correspond à 2π rad : φ = 2π × Δt / T.';
+  if (Math.abs(v - dt / T) < .006) return 'Tu as oublié de multiplier par 2π : φ = 2π × Δt / T.';
+  if (Math.abs(v - 2 * Math.PI * T / dt) < .1) return 'Tu as inversé T et Δt : φ = 2π × Δt / T.';
   return null;
 };
 
@@ -111,7 +111,7 @@ new PH.Cours(document.getElementById('etapes'), [
       <div class="cours-exemple">
         <p class="cours-exemple-t">Exemple du cours</p>
         ${PA.figPhi(ex)}
-        <p style="margin-top:8px">${I} atteint son sommet à t = 5 ms, ${U} à t = 10 ms. Ici, <b>${I} est en avance sur ${U}</b> car il arrive au sommet en premier.</p>
+        <p style="margin-top:8px">${I} atteint son sommet à t = 5 ms, ${U} à t = 10 ms. Ici, <b>${I} est en avance sur ${U}</b> car il arrive au sommet en premier.</p>
       </div>
       <div class="callout"><p><b>Attention :</b> compare des sommets <b>voisins</b>, les plus proches l'un de l'autre. Le premier sommet visible sur le graphique n'est pas forcément le bon (voir la 3<sup>e</sup> question).</p></div>`);
     aToi(c, [
@@ -146,10 +146,10 @@ new PH.Cours(document.getElementById('etapes'), [
         { indice: 'Une période complète correspond à 2π rad ; une demi-période, à la moitié.', solution: 'T/2 correspond à la moitié de 2π, soit π rad (un demi-tour).' }),
       choix('Une durée égale à T/4 correspond à un angle de :', [
         { id: 'pi2', label: 'π/2 rad' }, { id: 'pi4', label: 'π/4 rad' }, { id: '2pi', label: '2π rad' }, { id: '4pi', label: '4π rad' }], 'pi2',
-        { indice: 'Un quart de période correspond à un quart de tour : 2π / 4.', solution: 'T/4 correspond à 2π / 4 = π/2 rad (un quart de tour).' }),
+        { indice: 'Un quart de période correspond à un quart de tour : 2π / 4.', solution: 'T/4 correspond à 2π / 4 = π/2 rad (un quart de tour).' }),
       choix('Une durée égale à 2T (deux périodes) correspond à un angle de :', [
         { id: '4pi', label: '4π rad' }, { id: '2pi', label: '2π rad' }, { id: 'pi', label: 'π rad' }], '4pi',
-        { indice: 'Chaque période correspond à un tour complet (2π rad).', solution: '2T correspond à deux tours : 2 × 2π = 4π rad.' }),
+        { indice: 'Chaque période correspond à un tour complet (2π rad).', solution: '2T correspond à deux tours : 2 × 2π = 4π rad.' }),
     ], () => cours.continuer(c));
     return c;
   },
@@ -164,10 +164,10 @@ new PH.Cours(document.getElementById('etapes'), [
       annoter: R => {
         const yTu = R.sy(3.7), yTi = R.sy(3.2), yDt = R.sy(2.8);
         return PA.tirets(R.sx(10), R.sy(2.5), yTu, '#2952c8') + PA.tirets(R.sx(30), R.sy(2.5), yTu, '#2952c8') +
-          PA.flecheH(R.sx(10), R.sx(30), yTu, '#2952c8', 'T = 20 ms') +
+          PA.flecheH(R.sx(10), R.sx(30), yTu, '#2952c8', 'T = 20 ms') +
           PA.tirets(R.sx(5), R.sy(1.6), yTi, '#d9730d') + PA.tirets(R.sx(25), R.sy(1.6), yTi, '#d9730d') +
-          PA.flecheH(R.sx(5), R.sx(25), yTi, '#d9730d', 'T = 20 ms') +
-          PA.flecheH(R.sx(25), R.sx(30), yDt, '#16181d') + PA.texte(R.sx(25) - 1.2, yDt + 1.3, 'Δt = 5 ms', '#16181d', 'end', 3.8) +
+          PA.flecheH(R.sx(5), R.sx(25), yTi, '#d9730d', 'T = 20 ms') +
+          PA.flecheH(R.sx(25), R.sx(30), yDt, '#16181d') + PA.texte(R.sx(25) - 1.2, yDt + 1.3, 'Δt = 5 ms', '#16181d', 'end', 3.8) +
           // Δt aussi entre deux passages par zéro (en descendant) : i à 10 ms, u à 15 ms
           `<circle cx="${R.sx(10)}" cy="${R.sy(0)}" r=".9" fill="#d9730d"/><circle cx="${R.sx(15)}" cy="${R.sy(0)}" r=".9" fill="#2952c8"/>` +
           PA.flecheH(R.sx(10), R.sx(15), R.sy(0), '#3f2a93', 'Δt', true);
@@ -178,26 +178,26 @@ new PH.Cours(document.getElementById('etapes'), [
         ${PA.tabProp({ unite: 's', T: 'T', dt: 'Δt' })}
         <div class="cle">
           <p>Par produit en croix :</p>
-          <p class="ph-formule grand">φ = 2π × Δt / T</p>
+          <p class="ph-formule grand">φ = 2π × Δt / T</p>
           <p>φ en radians (rad) ; T et Δt dans la <b>même unité</b> (s, ms…).</p>
         </div>
         <div style="margin-top:12px">${PA.figPhi(ex)}</div>
       </div>
       <div class="cours-exemple">
         <p class="cours-exemple-t">Exemple du cours</p>
-        <p>Sur le graphique ci-dessus, T = 20 ms et Δt = 5 ms. Par proportionnalité :</p>
-        ${PA.tabProp({ unite: 'ms', T: 'T = 20', dt: 'Δt = 5' })}
-        <p class="ph-calc pa-centre">φ = 2π × Δt / T = 2π × 5 / 20 = <span class="c">1,57 rad</span></p>
+        <p>Sur le graphique ci-dessus, T = 20 ms et Δt = 5 ms. Par proportionnalité :</p>
+        ${PA.tabProp({ unite: 'ms', T: 'T = 20', dt: 'Δt = 5' })}
+        <p class="ph-calc pa-centre">φ = 2π × Δt / T = 2π × 5 / 20 = <span class="c">1,57 rad</span></p>
         <p>C'est π/2 rad : Δt est un quart de période. Ici, ${I} est en avance sur ${U} (il arrive au sommet en premier) : <b>i est en avance de 1,57 rad sur u</b>.</p>
       </div>`);
     aToi(c, [
-      { parties: [{ type: 'nombre', q: 'T = 20 ms et Δt = 2,5 ms. Calcule le déphasage φ (au centième).', label: 'φ ≈', valeur: 2 * Math.PI * 2.5 / 20, tol: .006, unite: 'rad',
-        diag: diagPhi(20, 2.5), indice: 'φ = 2π × Δt / T = 2π × 2,5 / 20.', solution: 'φ = 2π × Δt / T = 2π × 2,5 / 20 ≈ 0,79 rad' }] },
-      { parties: [{ type: 'nombre', q: 'T = 10 ms et Δt = 3 ms. Calcule φ (au centième).', label: 'φ ≈', valeur: 2 * Math.PI * 3 / 10, tol: .006, unite: 'rad',
-        diag: diagPhi(10, 3), indice: 'φ = 2π × Δt / T = 2π × 3 / 10.', solution: 'φ = 2π × Δt / T = 2π × 3 / 10 ≈ 1,88 rad' }] },
-      choix('T = 20 ms et Δt = 0,004 s. Le déphasage vaut :', [
-        { id: 'ok', label: 'φ ≈ 1,26 rad' }, { id: 'a', label: 'φ ≈ 0,0013 rad' }, { id: 'b', label: 'φ ≈ 1 257 rad' }], 'ok',
-        { indice: 'T et Δt doivent être dans la même unité : convertis 0,004 s en ms.', solution: 'Δt = 0,004 s = 4 ms, donc φ = 2π × 4 / 20 ≈ 1,26 rad.' }),
+      { parties: [{ type: 'nombre', q: 'T = 20 ms et Δt = 2,5 ms. Calcule le déphasage φ (au centième).', label: 'φ ≈', valeur: 2 * Math.PI * 2.5 / 20, tol: .006, unite: 'rad',
+        diag: diagPhi(20, 2.5), indice: 'φ = 2π × Δt / T = 2π × 2,5 / 20.', solution: 'φ = 2π × Δt / T = 2π × 2,5 / 20 ≈ 0,79 rad' }] },
+      { parties: [{ type: 'nombre', q: 'T = 10 ms et Δt = 3 ms. Calcule φ (au centième).', label: 'φ ≈', valeur: 2 * Math.PI * 3 / 10, tol: .006, unite: 'rad',
+        diag: diagPhi(10, 3), indice: 'φ = 2π × Δt / T = 2π × 3 / 10.', solution: 'φ = 2π × Δt / T = 2π × 3 / 10 ≈ 1,88 rad' }] },
+      choix('T = 20 ms et Δt = 0,004 s. Le déphasage vaut :', [
+        { id: 'ok', label: 'φ ≈ 1,26 rad' }, { id: 'a', label: 'φ ≈ 0,0013 rad' }, { id: 'b', label: 'φ ≈ 1 257 rad' }], 'ok',
+        { indice: 'T et Δt doivent être dans la même unité : convertis 0,004 s en ms.', solution: 'Δt = 0,004 s = 4 ms, donc φ = 2π × 4 / 20 ≈ 1,26 rad.' }),
     ], () => cours.continuer(c));
     return c;
   },
@@ -223,7 +223,7 @@ new PH.Cours(document.getElementById('etapes'), [
       <div class="cours-exemple">
         <p class="cours-exemple-t">Exemple du cours</p>
         ${PA.figPhi(ex)}
-        <p style="margin-top:8px">T = 20 − 0 = <b>20 ms</b> (deux creux de u) et Δt = 30 − 25 = <b>5 ms</b> (sommet de i, puis sommet de u).</p>
+        <p style="margin-top:8px">T = 20 − 0 = <b>20 ms</b> (deux creux de u) et Δt = 30 − 25 = <b>5 ms</b> (sommet de i, puis sommet de u).</p>
       </div>`);
     // graphique aux sommets placés sur les graduations (une tous les 2 ms)
     const o = { T: 20, dt: -4, tu: 6, Um: 2.6, Im: 1.5, tmax: 40, pasT: 2, ymax: 3 };
@@ -231,13 +231,13 @@ new PH.Cours(document.getElementById('etapes'), [
       { titre: 'Lis T et Δt sur ce graphique, puis calcule φ.', parties: [
         { type: 'choixFig', figure: PA.figPhi(o), q: 'Que vaut la période T ?', options: [
           { id: '20', label: '20 ms' }, { id: '10', label: '10 ms' }, { id: '40', label: '40 ms' }, { id: '6', label: '6 ms' }], bonne: '20', melanger: false,
-          indice: 'Lis les dates de deux sommets voisins de u (ou de i) et fais la différence.', solution: 'Deux sommets voisins de u : 6 ms et 26 ms, donc T = 26 − 6 = 20 ms.' },
+          indice: 'Lis les dates de deux sommets voisins de u (ou de i) et fais la différence.', solution: 'Deux sommets voisins de u : 6 ms et 26 ms, donc T = 26 − 6 = 20 ms.' },
         { type: 'choix', q: 'Que vaut le décalage Δt ?', options: [
           { id: '4', label: '4 ms' }, { id: '16', label: '16 ms' }, { id: '10', label: '10 ms' }, { id: '6', label: '6 ms' }], bonne: '4', melanger: false,
           indice: 'Lis la date d\'un sommet de u, puis celle du sommet de i le plus proche.', indices: { 16: 'Ces deux sommets ne sont pas voisins : prends le sommet de i le plus proche du sommet de u.' },
-          solution: 'Sommet de u à 6 ms, sommet de i le plus proche à 10 ms : Δt = 10 − 6 = 4 ms.' },
-        { type: 'nombre', q: 'Calcule φ (au centième).', label: 'φ ≈', valeur: 2 * Math.PI * 4 / 20, tol: .006, unite: 'rad', diag: diagPhi(20, 4),
-          indice: 'φ = 2π × Δt / T = 2π × 4 / 20.', solution: 'φ = 2π × 4 / 20 ≈ 1,26 rad' },
+          solution: 'Sommet de u à 6 ms, sommet de i le plus proche à 10 ms : Δt = 10 − 6 = 4 ms.' },
+        { type: 'nombre', q: 'Calcule φ (au centième).', label: 'φ ≈', valeur: 2 * Math.PI * 4 / 20, tol: .006, unite: 'rad', diag: diagPhi(20, 4),
+          indice: 'φ = 2π × Δt / T = 2π × 4 / 20.', solution: 'φ = 2π × 4 / 20 ≈ 1,26 rad' },
         { type: 'choix', q: 'Qui est en avance ?', options: AVANCE.slice(0, 2), bonne: 'u', melanger: false,
           indice: 'Quelle courbe arrive à son sommet en premier ?', solution: 'u atteint son sommet (6 ms) avant i (10 ms) : u est en avance de 1,26 rad sur i.' },
       ] },
@@ -252,7 +252,7 @@ new PH.Cours(document.getElementById('etapes'), [
     cours.ajouter(c, `<div class="cours-bloc">
         <p>Souvent, les sommets ne tombent pas sur des graduations. On mesure alors T et Δt <b>à la règle</b>, directement en <b>cm</b>.</p>
         <div class="cle">
-          <p>Sur l'axe des temps, la distance est proportionnelle à la durée : le rapport Δt / T est le même en cm et en ms. On peut donc remplir le tableau avec les <b>distances mesurées</b> (en cm), sans les convertir en durées.</p>
+          <p>Sur l'axe des temps, la distance est proportionnelle à la durée : le rapport Δt / T est le même en cm et en ms. On peut donc remplir le tableau avec les <b>distances mesurées</b> (en cm), sans les convertir en durées.</p>
         </div>
       </div>
       <div class="cours-exemple">
@@ -262,7 +262,7 @@ new PH.Cours(document.getElementById('etapes'), [
           <div>${PA.figPhi(ex, { regles: ['dt'] })}<p>Δt : sommet de i, puis sommet de u le plus proche → 1,1 cm</p></div>
         </div>
         ${PA.tabProp({ unite: 'cm', T: '6,6', dt: '1,1' })}
-        <p class="ph-calc pa-centre">φ = 2π × Δt / T = 2π × 1,1 / 6,6 ≈ <span class="c">1,05 rad</span></p>
+        <p class="ph-calc pa-centre">φ = 2π × Δt / T = 2π × 1,1 / 6,6 ≈ <span class="c">1,05 rad</span></p>
         <p>${I} atteint son sommet avant ${U} : i est en avance de 1,05 rad sur u.</p>
       </div>
       <div class="callout"><p><b>Pour être précis :</b> une loupe apparaît quand tu fais glisser la règle ou son curseur, et les boutons ◀ ▶ déplacent le dernier élément touché.</p></div>`);
@@ -284,7 +284,7 @@ new PH.Cours(document.getElementById('etapes'), [
       <div class="cle"><p><b class="cle-titre">Avance.</b> En comparant deux sommets voisins, la grandeur qui arrive à son sommet en premier est en avance sur l'autre.</p></div>
       <div class="cle"><p><b class="cle-titre">Calcul.</b> Une période T correspond à un tour complet, 2π rad. Par proportionnalité :</p>
         ${PA.tabProp({ unite: 's', T: 'T', dt: 'Δt' })}
-        <p class="ph-formule">φ = 2π × Δt / T</p>
+        <p class="ph-formule">φ = 2π × Δt / T</p>
         <p>φ en rad ; T et Δt dans la même unité (ou en cm, mesurés à la règle sur le graphique).</p></div>
       <div class="er-actions">
         <a class="btn-primary" style="text-decoration:none" href="module_3_questions.html">Questions sur le déphasage →</a>

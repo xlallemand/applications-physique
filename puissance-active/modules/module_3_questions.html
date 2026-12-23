@@ -108,12 +108,12 @@ const G1 = [
     const dt = Math.random() < .5;
     return { theme: 'Lire sur le graphique', parties: dt ? [{ type: 'choix', q: 'Pour mesurer le décalage Δt entre u et i, on mesure l\'écart entre :', colonne: true,
       options: [{ id: 'ok', label: 'un sommet de i et le sommet de u le plus proche' }, { id: 'a', label: 'deux sommets voisins de u' },
-        { id: 'b', label: 'un sommet de i et un creux de u' }, { id: 'c', label: 'l\'origine (t = 0) et le premier sommet de i' }], bonne: 'ok',
+        { id: 'b', label: 'un sommet de i et un creux de u' }, { id: 'c', label: 'l\'origine (t = 0) et le premier sommet de i' }], bonne: 'ok',
       indice: 'Δt est le décalage entre les deux courbes : on compare des points équivalents des deux courbes, voisins.',
       solution: 'Δt : entre un sommet de i et le sommet de u le plus proche (ou deux passages par zéro dans le même sens). Deux sommets voisins de u donnent T.' }]
       : [{ type: 'choix', q: 'Pour mesurer la période T, on mesure l\'écart entre :', colonne: true,
       options: [{ id: 'ok', label: 'deux sommets voisins de la même courbe' }, { id: 'a', label: 'un sommet de i et le sommet de u le plus proche' },
-        { id: 'b', label: 'un sommet et le creux suivant de la même courbe' }, { id: 'c', label: 'l\'origine (t = 0) et la fin de l\'axe des temps' }], bonne: 'ok',
+        { id: 'b', label: 'un sommet et le creux suivant de la même courbe' }, { id: 'c', label: 'l\'origine (t = 0) et la fin de l\'axe des temps' }], bonne: 'ok',
       indice: 'Au bout d\'une période, on revient au même point de la même courbe.',
       solution: 'T : entre deux sommets (ou deux creux) voisins de la même courbe. Un sommet et le creux suivant donnent T/2.' }] };
   },
@@ -123,43 +123,43 @@ const G1 = [
 const G2 = [
   function formule() {
     return { theme: 'Calcul du déphasage', parties: [{ type: 'choix', q: 'Quelle relation donne le déphasage φ, en radians ?', colonne: true,
-      options: [{ id: 'ok', label: 'φ = 2π × Δt / T' }, { id: 'a', label: 'φ = 2π × T / Δt' }, { id: 'b', label: 'φ = Δt / (2π × T)' }, { id: 'c', label: 'φ = T × Δt / 2π' }], bonne: 'ok',
+      options: [{ id: 'ok', label: 'φ = 2π × Δt / T' }, { id: 'a', label: 'φ = 2π × T / Δt' }, { id: 'b', label: 'φ = Δt / (2π × T)' }, { id: 'c', label: 'φ = T × Δt / 2π' }], bonne: 'ok',
       indice: 'Tableau de proportionnalité : T correspond à 2π, Δt correspond à φ. Fais le produit en croix.',
-      solution: 'T ↔ 2π et Δt ↔ φ, donc par produit en croix : φ = 2π × Δt / T.' }] };
+      solution: 'T ↔ 2π et Δt ↔ φ, donc par produit en croix : φ = 2π × Δt / T.' }] };
   },
   function fraction() {
     const L = [[2, 'π'], [3, '2π/3'], [4, 'π/2'], [6, 'π/3'], [8, 'π/4'], [12, 'π/6']];
     const [n, ang] = hasard(L);
     const autres = melanger(L.filter(x => x[0] !== n).map(x => x[1])).slice(0, 3);
-    return { theme: 'Calcul du déphasage', parties: [{ type: 'choix', q: `Le décalage entre u et i vaut <b>Δt = T/${n}</b>. Le déphasage vaut :`,
-      options: [{ id: 'ok', label: `φ = ${ang} rad` }].concat(autres.map((a, k) => ({ id: 'f' + k, label: `φ = ${a} rad` }))), bonne: 'ok',
-      indice: `φ = 2π × Δt / T = 2π × (T/${n}) / T = 2π / ${n}.`,
-      solution: `φ = 2π × Δt / T = 2π / ${n} = ${ang} rad.` }] };
+    return { theme: 'Calcul du déphasage', parties: [{ type: 'choix', q: `Le décalage entre u et i vaut <b>Δt = T/${n}</b>. Le déphasage vaut :`,
+      options: [{ id: 'ok', label: `φ = ${ang} rad` }].concat(autres.map((a, k) => ({ id: 'f' + k, label: `φ = ${a} rad` }))), bonne: 'ok',
+      indice: `φ = 2π × Δt / T = 2π × (T/${n}) / T = 2π / ${n}.`,
+      solution: `φ = 2π × Δt / T = 2π / ${n} = ${ang} rad.` }] };
   },
   function calculQcm() {
     const T = hasard([20, 20, 10, 16]), dt = hasard(T === 10 ? [1, 1.5, 2, 3] : [1, 1.5, 2, 3, 3.5, 6, 7]);
     const phi = 2 * Math.PI * dt / T;
-    return { theme: 'Calcul du déphasage', parties: [{ type: 'choix', q: `T = ${fmt(T)} ms et Δt = ${fmt(dt)} ms. Le déphasage vaut :`,
+    return { theme: 'Calcul du déphasage', parties: [{ type: 'choix', q: `T = ${fmt(T)} ms et Δt = ${fmt(dt)} ms. Le déphasage vaut :`,
       options: optionsNum(fmt(phi, 2), [fmt(dt / T, 2), fmt(360 * dt / T, 0), fmt(2 * Math.PI * T / dt, 1)], 'rad'), bonne: 'ok',
-      indice: 'φ = 2π × Δt / T, en radians.',
-      solution: `φ = 2π × Δt / T = 2π × ${fmt(dt)} / ${fmt(T)} ≈ ${fmt(phi, 2)} rad.` }] };
+      indice: 'φ = 2π × Δt / T, en radians.',
+      solution: `φ = 2π × Δt / T = 2π × ${fmt(dt)} / ${fmt(T)} ≈ ${fmt(phi, 2)} rad.` }] };
   },
   function calculNombre() {
     const T = hasard([20, 16, 12.5, 10]), dt = arr(T * hasard([.075, .1, .125, .15, .175, .2, .225]), 2);
     const phi = 2 * Math.PI * dt / T;
-    return { theme: 'Calcul du déphasage', parties: [{ type: 'nombre', q: `T = ${fmt(T)} ms et Δt = ${fmt(dt)} ms. Calcule le déphasage φ (au centième).`,
-      label: 'φ ≈', valeur: phi, tol: .006, unite: 'rad', dec: 2,
+    return { theme: 'Calcul du déphasage', parties: [{ type: 'nombre', q: `T = ${fmt(T)} ms et Δt = ${fmt(dt)} ms. Calcule le déphasage φ (au centième).`,
+      label: 'φ ≈', valeur: phi, tol: .006, unite: 'rad', dec: 2,
       diag: v => Math.abs(v - 360 * dt / T) < .6 ? 'Tu as calculé en <b>degrés</b> : en radians, une période correspond à 2π rad.'
         : Math.abs(v - dt / T) < .006 ? 'Tu as oublié de multiplier par 2π.' : Math.abs(v - 2 * Math.PI * T / dt) < .1 ? 'Tu as inversé T et Δt.' : null,
-      indice: 'φ = 2π × Δt / T.', solution: `φ = 2π × ${fmt(dt)} / ${fmt(T)} ≈ ${fmt(phi, 2)} rad.` }] };
+      indice: 'φ = 2π × Δt / T.', solution: `φ = 2π × ${fmt(dt)} / ${fmt(T)} ≈ ${fmt(phi, 2)} rad.` }] };
   },
   function unites() {
     const T = hasard([20, 10]), dtMs = hasard([2, 3, 4]), dtS = dtMs / 1000;
     const phi = 2 * Math.PI * dtMs / T;
-    return { theme: 'Calcul du déphasage', parties: [{ type: 'choix', q: `T = ${fmt(T)} ms et Δt = ${fmt(dtS)} s. Le déphasage vaut :`,
+    return { theme: 'Calcul du déphasage', parties: [{ type: 'choix', q: `T = ${fmt(T)} ms et Δt = ${fmt(dtS)} s. Le déphasage vaut :`,
       options: optionsNum(fmt(phi, 2), [PH.cs(2 * Math.PI * dtS / T, 2), fmt(2 * Math.PI * dtMs / T * 1000, 0)], 'rad'), bonne: 'ok',
       indice: 'T et Δt doivent être exprimés dans la même unité.',
-      solution: `Δt = ${fmt(dtS)} s = ${fmt(dtMs)} ms, donc φ = 2π × ${fmt(dtMs)} / ${fmt(T)} ≈ ${fmt(phi, 2)} rad.` }] };
+      solution: `Δt = ${fmt(dtS)} s = ${fmt(dtMs)} ms, donc φ = 2π × ${fmt(dtMs)} / ${fmt(T)} ≈ ${fmt(phi, 2)} rad.` }] };
   },
 ];
 
@@ -171,7 +171,7 @@ const G3 = [
     return { theme: 'Lire sur le graphique', consigne: 'Lis la période sur le graphique (une graduation toutes les 2 ms).', parties: [
       { type: 'choixFig', figure: PA.figPhi(o), q: 'La période T vaut :', options: optionsNum(fmt(o.T), fausses.map(x => fmt(x)), 'ms'), bonne: 'ok',
         indice: 'Lis les dates de deux sommets voisins de la même courbe, puis fais la différence.',
-        solution: `Deux sommets voisins de u : ${fmt(o.tu)} ms et ${fmt(o.tu + o.T)} ms, donc T = ${fmt(o.T)} ms.` }] };
+        solution: `Deux sommets voisins de u : ${fmt(o.tu)} ms et ${fmt(o.tu + o.T)} ms, donc T = ${fmt(o.T)} ms.` }] };
   },
   function lectureDt() {
     const o = grapheAlea(true), d = Math.abs(o.dt), phi = 2 * Math.PI * d / o.T;
@@ -180,9 +180,9 @@ const G3 = [
     return { theme: 'Lire sur le graphique', consigne: 'Lis le décalage sur le graphique (une graduation toutes les 2 ms), puis calcule le déphasage.', parties: [
       { type: 'choixFig', figure: PA.figPhi(o), q: 'Le décalage Δt entre u et i vaut :', options: optionsNum(fmt(d), [fmt(o.T - d), fmt(o.T), fmt(d / 2)].filter(x => x !== fmt(d)), 'ms'), bonne: 'ok',
         indice: 'Lis la date d\'un sommet de i et celle du sommet de u le plus proche.',
-        solution: `Sommets voisins : ${fmt(t1)} ms et ${fmt(t2)} ms, donc Δt = ${fmt(d)} ms (T = ${fmt(o.T)} ms).` },
-      { type: 'nombre', q: `Calcule φ (au centième), avec T = ${fmt(o.T)} ms.`, label: 'φ ≈', valeur: phi, tol: .006, unite: 'rad', dec: 2,
-        indice: 'φ = 2π × Δt / T.', solution: `φ = 2π × ${fmt(d)} / ${fmt(o.T)} ≈ ${fmt(phi, 2)} rad.` }] };
+        solution: `Sommets voisins : ${fmt(t1)} ms et ${fmt(t2)} ms, donc Δt = ${fmt(d)} ms (T = ${fmt(o.T)} ms).` },
+      { type: 'nombre', q: `Calcule φ (au centième), avec T = ${fmt(o.T)} ms.`, label: 'φ ≈', valeur: phi, tol: .006, unite: 'rad', dec: 2,
+        indice: 'φ = 2π × Δt / T.', solution: `φ = 2π × ${fmt(d)} / ${fmt(o.T)} ≈ ${fmt(phi, 2)} rad.` }] };
   },
   function lectureAvance() {
     const o = grapheAlea(true), d = Math.abs(o.dt);
@@ -190,7 +190,7 @@ const G3 = [
       { type: 'choixFig', figure: PA.figPhi(o), q: 'Quelle grandeur est en avance ?', options: AVANCE, bonne: o.dt > 0 ? 'i' : 'u', melanger: false,
         indice: 'Compare deux sommets voisins : lequel arrive en premier ?', solution: avanceTxt(o) },
       { type: 'choix', q: 'De quelle durée ?', options: optionsNum(fmt(d), [fmt(o.T - d), fmt(o.T), fmt(o.T / 2)].filter(x => x !== fmt(d)), 'ms'), bonne: 'ok',
-        indice: 'Δt est l\'écart entre deux sommets voisins, un de chaque courbe.', solution: `Δt = ${fmt(d)} ms.` }] };
+        indice: 'Δt est l\'écart entre deux sommets voisins, un de chaque courbe.', solution: `Δt = ${fmt(d)} ms.` }] };
   },
 ];
 
