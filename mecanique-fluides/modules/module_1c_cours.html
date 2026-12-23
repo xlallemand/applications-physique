@@ -56,12 +56,13 @@ function etape1(c_) {
     ${exemple(`<p>Le cylindre de peuplier (ρ<sub>bois</sub> = 390 kg·m<sup>−3</sup>, V = S × H = 0,3125 m<sup>3</sup>) est totalement immergé dans l'eau de mer : π ≈ 3,14 × 10<sup>3</sup> N. Flotte-t-il ?</p>
       ${demo(['P = m<sub>cylindre</sub> × g = ρ<sub>bois</sub> × V<sub>cylindre</sub> × g', '= 390 × 0,250 × 1,25 × 9,81', `≈ ${c('1,20 × 10<sup>3</sup> N')}`, '> donc P < π : le cylindre remonte et flotte.'])}`)}`);
   const o = hasard([['une brique', 1800, 'coule'], ['un glaçon', 917, 'flotte'], ['une bille d\'acier', 7800, 'coule'], ['une bûche de chêne', 750, 'flotte']]);
+  const il = /^une/.test(o[0]) ? 'Elle' : 'Il';
   const Vb = hasard([2.0, 4.0, 5.0]), mb = hasard([1.5, 3.0, 6.5, 8.0]), pib = 1000 * Vb * 1e-3 * 9.81, Pb = mb * 9.81;
   c_.aToi(carte, [
-    { titre: 'Dans l\'eau', enonce: `<p>On lâche ${o[0]} (ρ = ${fmt(o[1])} kg·m<sup>−3</sup>) totalement immergé dans l'eau (ρ<sub>eau</sub> = 1 000 kg·m<sup>−3</sup>).</p>`,
-      parties: [{ type: 'choix', q: 'Que se passe-t-il ?', melanger: false, options: [{ id: 'flotte', label: 'Il remonte et flotte' }, { id: 'coule', label: 'Il coule' }], bonne: o[2],
+    { titre: 'Dans l\'eau', enonce: `<p>On lâche ${o[0]} (ρ = ${fmt(o[1])} kg·m<sup>−3</sup>) totalement immergé${/^une/.test(o[0]) ? 'e' : ''} dans l'eau (ρ<sub>eau</sub> = 1 000 kg·m<sup>−3</sup>).</p>`,
+      parties: [{ type: 'choix', q: 'Que se passe-t-il ?', melanger: false, options: [{ id: 'flotte', label: `${il} remonte et flotte` }, { id: 'coule', label: `${il} coule` }], bonne: o[2],
         indices: { flotte: `ρ = ${fmt(o[1])} kg·m<sup>−3</sup> est plus grande que ρ<sub>eau</sub> : le poids l'emporte sur la poussée.`, coule: `ρ = ${fmt(o[1])} kg·m<sup>−3</sup> est plus petite que ρ<sub>eau</sub> : la poussée l'emporte sur le poids.` },
-        solution: `<p>ρ ${o[2] === 'coule' ? '>' : '<'} ρ<sub>eau</sub> : ${o[2] === 'coule' ? 'P > π, il coule' : 'π > P, il remonte et flotte'}.</p>` }] },
+        solution: `<p>ρ ${o[2] === 'coule' ? '>' : '<'} ρ<sub>eau</sub> : ${o[2] === 'coule' ? `P > π, ${il.toLowerCase()} coule` : `π > P, ${il.toLowerCase()} remonte et flotte`}.</p>` }] },
     { titre: 'Un objet étanche', enonce: `<p>Un objet étanche de volume ${fmt(Vb)} L et de masse ${fmt(mb)} kg est maintenu au fond d'une piscine, puis lâché (g = 9,81 N·kg<sup>−1</sup>).</p>`,
       parties: [{ type: 'nombre', q: 'Calcule la poussée d\'Archimède (3 chiffres significatifs).', label: 'π =', valeur: pib, rel: .01, signe: false, unite: 'N' + CALC,
           diag: x => (proche(x, pib * 1000, .02) ? 'Le volume en m<sup>3</sup> : 1 L = 10<sup>−3</sup> m<sup>3</sup>.' : 'π = ρ<sub>eau</sub> × V × g.'),

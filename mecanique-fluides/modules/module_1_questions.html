@@ -68,10 +68,10 @@ function poussee() {
       solution: demo([`V = ${fmt(v)} ${uu} = ${sci(V3, 2)} m<sup>3</sup>`, 'π = ρ × V × g', `= ${fmt(rf)} × ${sci(V3, 2)} × 9,81`, `≈ ${r3(pi)} N`]) })] };
 }
 function flotte() {
-  const [obj, ro] = hasard([['du polystyrène', 30], ['de la paraffine', 900], ['de l\'aluminium', 2700], ['du PVC', 1380], ['du chêne sec', 750]]);
-  const [fl, rf] = hasard([['l\'eau', 1000], ['l\'eau de mer', 1025], ['l\'huile', 920]]);
+  const [obj, ro] = hasard([['de polystyrène', 30], ['de paraffine', 900], ['d\'aluminium', 2700], ['de PVC', 1380], ['de chêne sec', 750]]);
+  const [fl, rf] = hasard([['d\'eau', 1000], ['d\'eau de mer', 1025], ['d\'huile', 920]]);
   const bon = ro < rf ? 'f' : 'c';
-  return { theme: 'Flotter ou couler', enonce: `<p>Un bloc ${obj} (ρ = ${fmt(ro)} kg·m<sup>−3</sup>) est maintenu au fond d'un récipient de ${fl} (ρ = ${fmt(rf)} kg·m<sup>−3</sup>), puis lâché.</p>`,
+  return { theme: 'Flotter ou couler', enonce: `<p>Un bloc ${obj} (ρ = ${fmt(ro)} kg·m<sup>−3</sup>) est maintenu au fond d'un récipient ${fl} (ρ = ${fmt(rf)} kg·m<sup>−3</sup>), puis lâché.</p>`,
     parties: [fq.choix('Que fait-il ?', [o('f', 'Il remonte et flotte'), o('c', 'Il reste au fond')], bon, { melanger: false,
       indices: { f: `ρ<sub>corps</sub> > ρ<sub>fluide</sub> : son poids est plus grand que la poussée d'Archimède.`, c: `ρ<sub>corps</sub> < ρ<sub>fluide</sub> : la poussée d'Archimède est plus grande que son poids.` },
       solution: `<p>π = ρ<sub>fluide</sub> V g et P = ρ<sub>corps</sub> V g : ${bon === 'f' ? 'ρ<sub>corps</sub> < ρ<sub>fluide</sub>, π > P, il remonte' : 'ρ<sub>corps</sub> > ρ<sub>fluide</sub>, P > π, il reste au fond'}.</p>` })] };

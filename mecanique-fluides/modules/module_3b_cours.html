@@ -92,7 +92,7 @@ function etape2(c_) {
       parties: [{ type: 'nombre', q: 'Calcule la différence de pression P<sub>dessous</sub> − P<sub>dessus</sub> (2 chiffres significatifs).', label: 'ΔP =', valeur: dP, rel: .02, signe: false, unite: 'Pa' + CALC,
           diag: x => (proche(x, .6 * (vh - vb) * (vh - vb), .03) ? 'Différence des carrés : v<sub>dessus</sub>² − v<sub>dessous</sub>².' : proche(x, 1.2 * (vh * vh - vb * vb), .03) ? 'N\'oublie pas le ½.' : 'ΔP = ½ ρ (v<sub>dessus</sub>² − v<sub>dessous</sub>²).'),
           solution: demo(['ΔP = ½ ρ<sub>air</sub> (v<sub>dessus</sub>² − v<sub>dessous</sub>²)', `= 0,5 × 1,2 × (${vh}² − ${vb}²)`, `= ${c(fmt(+dP.toPrecision(2)) + ' Pa')}`]) },
-        { type: 'sci', q: 'En déduis la force qui pousse les ailes vers le haut.', label: 'F =', valeur: F, cs: 2, rel: .03, unite: 'N' + CALC,
+        { type: 'sci', q: 'Déduis-en la force qui pousse les ailes vers le haut.', label: 'F =', valeur: F, cs: 2, rel: .03, unite: 'N' + CALC,
           diag: x => (proche(x, dP / S, .05) ? 'F = ΔP × S : on multiplie.' : 'F = ΔP × S.'),
           solution: demo(['F = ΔP × S', `= ${fmt(Math.round(dP))} × ${S}`, `≈ ${c(sci(F, 2) + ' N')}`]) }] },
   ]);
