@@ -759,7 +759,8 @@
     const m = 8, b = sc.cadre;
     const x = Math.floor(b.x1 - m), y = Math.floor(b.y1 - m), w = Math.ceil(b.x2 - b.x1 + 2 * m), h = Math.ceil(b.y2 - b.y1 + 2 * m);
     const label = (o.label || (mol.atomes.some(a => a.etiq) ? NOM_EC[ec] : O.formuleBrute(mol))).replace(/"/g, '&quot;');
-    const mini = Math.round(w * .6);
+    // numéros de la chaîne : 11 px au moins à l'écran (au-delà, le dessin défile dans son cadre)
+    const mini = Math.round(w * (sc.numeros.length ? Math.min(1, 11 / (.74 * sc.f)) : .6));
     return `<div class="orga-defile"><svg class="orga-mol orga-${ec}" viewBox="${x} ${y} ${w} ${h}" width="${w}" height="${h}" style="width:${w}px;max-width:100%;min-width:${mini}px;height:auto" role="img" aria-label="${label}">${svgCorps(sc, o)}</svg></div>${o.sansAide ? '' : aidesCondensees(mol)}`;
   }
 
