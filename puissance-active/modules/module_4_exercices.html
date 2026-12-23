@@ -57,11 +57,11 @@ function moteur() {
 /* ---------- Groupe 1 : les notions (QCM) ---------- */
 const G1 = [
   function plaque() {
-    const [app, P] = hasard([['un aspirateur', 1200], ['un sèche-cheveux', 2000], ['une bouilloire', 2200], ['un four à micro-ondes', 800], ['une perceuse', 750], ['un radiateur', 1500]]);
-    return { theme: 'Les valeurs écrites sur un appareil', parties: [{ type: 'choix', q: `La plaque signalétique d'${app} indique « 230 V – ${fmt(P)} W ». Les ${fmt(P)} W sont :`,
+    const [app, P] = hasard([['un aspirateur', 1200], ['un sèche-cheveux', 2000], ['une bouilloire', 2200], ['une perceuse', 750], ['un radiateur', 1500]]);
+    return { theme: 'Les valeurs écrites sur un appareil', parties: [{ type: 'choix', q: `L'étiquette d'${app} indique « 230 V – ${fmt(P)} W ». Les ${fmt(P)} W sont :`,
       options: NOMS_P.slice(0, 3).concat([{ id: 'max', label: `la puissance maximale ${sub('U', 'max')} × ${sub('I', 'max')}` }]), bonne: 'P', colonne: true,
-      indice: 'La puissance écrite sur un appareil est toujours la même puissance : celle que facture le fournisseur d\'électricité.',
-      solution: `La puissance marquée sur un appareil est sa puissance active : P = ${fmt(P)} W.` }] };
+      indice: 'La puissance écrite sur un appareil domestique est celle que facture le fournisseur d\'électricité.',
+      solution: `La puissance marquée sur un appareil domestique est sa puissance active : P = ${fmt(P)} W.` }] };
   },
   function efficace() {
     const tension = Math.random() < .5;
@@ -122,7 +122,7 @@ function positions() {
 /* Énoncés : texte, étiquettes (données → cases du schéma) et calculs possibles */
 const E_U = m => ({ id: 'u', label: `${m.U} V`, cible: 'U', indice: 'Une tension écrite dans un énoncé ou sur un appareil est une valeur efficace.' });
 const E_I = m => ({ id: 'i', label: `${fmt(m.I, 1)} A`, cible: 'I', indice: 'Une intensité écrite dans un énoncé ou sur un appareil est une valeur efficace.' });
-const E_P = (m, ind) => ({ id: 'p', label: `${fmt(m.P)} W`, cible: 'P', indice: ind || 'La puissance indiquée par le fabricant (sur la plaque) : laquelle des puissances est-ce ?' });
+const E_P = (m, ind) => ({ id: 'p', label: `${fmt(m.P)} W`, cible: 'P', indice: ind || 'La puissance absorbée (reçue) par le moteur : laquelle des puissances est-ce ?' });
 const E_eta = m => ({ id: 'e', label: `${m.eta} %`, cible: 'eta', indice: 'Un pourcentage qui compare ce que fournit l\'appareil à ce qu\'il reçoit.' });
 const E_k = m => ({ id: 'k', label: fmt(m.k, 2), cible: 'k', indice: 'Un nombre sans unité, inférieur à 1, lié au déphasage entre u et i.' });
 const E_Pu = m => ({ id: 'pu', label: `${fmt(m.Pu)} W`, cible: 'Pu', indice: '« Puissance fournie » ou « mécanique » : c\'est ce que l\'appareil produit d\'utile.' });
@@ -149,13 +149,13 @@ const C = {
     solution: `${IEFF} = S / ${UEFF} = ${n3(m.P / m.k)} / ${m.U} ≈ ${n3(m.P / m.k / m.U)} A` }),
 };
 const ENONCES = [
-  m => ({ texte: `${m.nom} porte les indications : <b>${m.U} V ; ${fmt(m.I, 1)} A ; ${fmt(m.P)} W</b>. Son rendement est de <b>${m.eta} %</b>.`,
+  m => ({ texte: `${m.nom} porte les indications : <b>${m.U} V ; ${fmt(m.I, 1)} A ; ${fmt(m.P)} W absorbés</b>. Son rendement est de <b>${m.eta} %</b>.`,
     etiquettes: [E_U(m), E_I(m), E_P(m), E_eta(m)], calculs: hasard([['S', 'k'], ['Pu', 'Pp']]) }),
-  m => ({ texte: `${m.nom}, de puissance <b>${fmt(m.P)} W</b>, est branché sur le secteur (<b>${m.U} V</b>). Son facteur de puissance vaut <b>${fmt(m.k, 2)}</b> et son rendement <b>${m.eta} %</b>.`,
+  m => ({ texte: `${m.nom} est branché sur le secteur (<b>${m.U} V</b>) et absorbe une puissance de <b>${fmt(m.P)} W</b>. Son facteur de puissance vaut <b>${fmt(m.k, 2)}</b> et son rendement <b>${m.eta} %</b>.`,
     etiquettes: [E_P(m), E_U(m), E_k(m), E_eta(m)], calculs: hasard([['Pu', 'Pp'], ['SdeP', 'I']]) }),
   m => ({ texte: `${m.nom} est alimenté sous <b>${m.U} V</b> et absorbe un courant d'intensité <b>${fmt(m.I, 1)} A</b>. Sa puissance active vaut <b>${fmt(m.P)} W</b> et il fournit une puissance mécanique de <b>${fmt(m.Pu)} W</b>.`,
     etiquettes: [E_U(m), E_I(m), E_P(m, 'Relis l\'énoncé : de quelle puissance s\'agit-il ?'), E_Pu(m)], calculs: hasard([['eta', 'PpDirect'], ['S', 'k']]) }),
-  m => ({ texte: `Sur la plaque signalétique d'un moteur, on lit : <b>${m.U} V ; ${fmt(m.P)} W ; cos φ = ${fmt(m.k, 2)}</b>. Ce moteur fournit une puissance utile de <b>${fmt(m.Pu)} W</b>.`,
+  m => ({ texte: `Sur la plaque signalétique d'un moteur, on lit : <b>${m.U} V ; ${fmt(m.Pu)} W utiles ; cos φ = ${fmt(m.k, 2)}</b>. Ce moteur absorbe une puissance active de <b>${fmt(m.P)} W</b>.`,
     etiquettes: [E_U(m), E_P(m), E_k(m), E_Pu(m)], calculs: hasard([['eta', 'PpDirect'], ['SdeP', 'I']]) }),
   m => ({ texte: `${m.nom} reçoit une puissance active de <b>${fmt(m.P)} W</b>. Ses pertes valent <b>${fmt(m.Pp)} W</b> et son facteur de puissance vaut <b>${fmt(m.k, 2)}</b>.`,
     etiquettes: [E_P(m, 'Relis l\'énoncé : de quelle puissance s\'agit-il ?'), E_Pp(m), E_k(m)], calculs: hasard([['PuDePp', 'eta'], ['SdeP', 'I']]) }),
@@ -217,7 +217,7 @@ const G3 = [
   },
   function calcI() {
     const m = moteur(), I = m.P / (m.U * m.k);
-    return { theme: 'Calcul', parties: [{ type: 'choix', q: `Un moteur de puissance ${fmt(m.P)} W est alimenté sous 230 V, avec un facteur de puissance de ${fmt(m.k, 2)}. L'intensité efficace du courant vaut :`,
+    return { theme: 'Calcul', parties: [{ type: 'choix', q: `Un moteur qui absorbe une puissance de ${fmt(m.P)} W est alimenté sous 230 V, avec un facteur de puissance de ${fmt(m.k, 2)}. L'intensité efficace du courant vaut :`,
       options: optionsNum(n3(I), [n3(m.P / m.U), n3(m.P * m.k / m.U), n3(I * Math.SQRT2)], 'A'), bonne: 'ok',
       indice: `P = ${UEFF} × ${IEFF} × cos φ, donc ${IEFF} = P / (${UEFF} × cos φ).`, solution: `${IEFF} = P / (${UEFF} × cos φ) = ${fmt(m.P)} / (230 × ${fmt(m.k, 2)}) ≈ ${n3(I)} A` }] };
   },
