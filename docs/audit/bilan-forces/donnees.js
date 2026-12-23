@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "bilan-forces",
  "titre": "Audit : bilan des forces",
  "date": "22/12/2026, branche TSpe",
- "resume": "<p>Application très solide : une méthode unique (diagramme objet-action), 30 situations, tous les mauvais choix expliqués, aucune erreur de physique relevée. Il manque un vrai niveau Terminale.</p><p><b>5 propositions</b> (BF-01 à BF-05). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>5 modifications réalisées</b>. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : 25 pages sans erreur à 390 et 1280 px, les séries 3 et 6 faites en entier au niveau Terminale aux deux largeurs, typographie. « Forces et vitesse », qui partage le moteur, s'ouvre sans erreur. Non testé : téléphone réel, Safari sur iPhone.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture du texte affiché par les 12 cours, les séries 1, 2, 4 et 5 et les 5 fiches ; séries 3 et 6 (choix du niveau) lues dans le code.",
   "25 pages ouvertes à 1280 px et 390 px : aucune erreur JavaScript, aucun débordement de la page.",
@@ -21,11 +21,12 @@ window.AUDIT = {
    "prop": "Au niveau Terminale : référentiel galiléen dans le cours 5b, puis deux sortes de questions en plus, direction de Σ F à partir du mouvement (deuxième loi) et valeur d'une force à l'équilibre par projection.",
    "ou": "module_5b_cours.html, module_3_questions.html, module_6_questions.html",
    "page": "modules/module_6_questions.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "674ef8e 858aeaf",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Cours 5b : deux étapes « En Terminale » ajoutées, référentiel galiléen et deuxième loi (Σ F = ma, direction de Σ F), puis valeur d'une force à l'équilibre par projection, avec un exemple complet (brique sur une planche à 25°). Séries 3 et 6, niveau Terminale : deux nouvelles sortes de questions, une de chaque à chaque série ; elles remplacent « masse » et « poids sur la Lune » (série 3), « à distance ou de contact » et une question en double (série 6). Fiche 5 complétée."
   },
   {
    "id": "BF-02",
@@ -37,11 +38,12 @@ window.AUDIT = {
    "prop": "Écrire F<sub>archi</sub> partout ; garder F<sub>eau</sub> comme réponse acceptée.",
    "ou": "situations.js",
    "page": "modules/module_3d_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "e039390",
+   "avant": "captures/02.jpg",
+   "apres": "captures/02-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "F<sub>archi</sub> sur le diagramme, le dessin et l'explication ; F<sub>eau</sub> est toujours accepté."
   },
   {
    "id": "BF-03",
@@ -53,11 +55,12 @@ window.AUDIT = {
    "prop": "Une figure par ligne en pleine largeur, ou lettres plus grosses sur petit écran.",
    "ou": "fiche_3.html, fiche_4.html",
    "page": "modules/fiche_4.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "48d8ebe",
+   "avant": "captures/03.jpg",
+   "apres": "captures/03-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Sur téléphone, une figure par ligne et légendes à 13 px dans le dessin."
   },
   {
    "id": "BF-04",
@@ -69,11 +72,12 @@ window.AUDIT = {
    "prop": "Écrire 20,0 kg et « Quels sont la direction et le sens de la… ».",
    "ou": "module_3a_cours.html, module_6_questions.html",
    "page": "modules/module_6_questions.html",
-   "commit": "",
+   "commit": "6ca7ffc",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "20,0 kg (cours 3a et série 3) ; « Quels sont la direction et le sens… » dans la série 6."
   },
   {
    "id": "BF-05",
@@ -85,11 +89,13 @@ window.AUDIT = {
    "prop": "Correction automatique des fichiers.",
    "ou": "situations.js, module_6_questions.html",
    "page": "modules/module_6_simulation.html",
-   "commit": "",
+   "commit": "28c863e",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Plus de 400 espaces corrigées, code compris."
   }
- ]
+ ],
+ "phase": "resultat"
 };
