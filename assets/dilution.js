@@ -468,14 +468,20 @@
       if (der) setTimeout(() => der.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
     }
 
+    // schéma où ne sont écrites que les valeurs données ou déjà trouvées (calcul, matériel) : « ? » pour les autres
+    function schemaConnu() {
+      const v = volumes(), e = sit.etat;
+      const VMconnu = sit.mere.V != null || e.materielOk || (sit.cherche === 'VM' && e.calculOk), VFconnu = sit.fille.V != null || e.materielOk;
+      const cMconnu = sit.mere.c != null || e.calculOk, cFconnu = sit.fille.c != null || e.calculOk;
+      fig.innerHTML = '<div class="dil-fig-schema"></div>';
+      schema(fig.firstChild, { mere: Object.assign({}, sit.mere, { V: VMconnu ? v.VM : null, c: cMconnu ? sit.mere.vrai.c : null }),
+        fille: Object.assign({}, sit.fille, { V: VFconnu ? v.VF : null, c: cFconnu ? sit.fille.vrai.c : null }), unite: sit.unite, noms: textes });
+      return VMconnu && VFconnu && cMconnu && cFconnu;                 // tout est trouvé
+    }
+
     /* ---------- onglet Protocole : phrase à compléter ---------- */
     function ongletProtocole() {
-      const v = volumes(), e = sit.etat;
-      // seules les valeurs données ou déjà trouvées (calcul, matériel) : l'onglet ne dévoile pas de réponse
-      const VMconnu = sit.mere.V != null || e.materielOk || (sit.cherche === 'VM' && e.calculOk), VFconnu = sit.fille.V != null || e.materielOk;
-      fig.innerHTML = '<div class="dil-fig-schema"></div>';
-      schema(fig.firstChild, { mere: Object.assign({}, sit.mere, { V: VMconnu ? v.VM : null, c: sit.mere.c != null || e.calculOk ? sit.mere.vrai.c : null }),
-        fille: Object.assign({}, sit.fille, { V: VFconnu ? v.VF : null, c: sit.fille.c != null || e.calculOk ? sit.fille.vrai.c : null }), unite: sit.unite, noms: textes });
+      schemaConnu();
       const pip = sit.liste.filter(m => m.type === 'pipette').map(m => m.volume), fio = sit.liste.filter(m => m.type === 'fiole').map(m => m.volume);
       const sel = (x, options) => `<select class="dil-select" data-p="${x}" aria-label="Case à compléter"><option value="">…</option>${options.map(o => `<option value="${o}">${o}</option>`).join('')}</select>`;
       const volsP = Array.from(new Set(pip.concat([5, 10, 20, 25]))).sort((a, b) => a - b).map(x => fmt(x, 1));
@@ -627,15 +633,14 @@
 
     /* ---------- onglet Bilan ---------- */
     function ongletBilan() {
-      const v = volumes();
-      fig.innerHTML = '<div class="dil-fig-schema"></div>';
-      schema(fig.firstChild, { mere: Object.assign({}, sit.mere, { V: v.VM, c: sit.mere.vrai.c }), fille: Object.assign({}, sit.fille, { V: v.VF, c: sit.fille.vrai.c }), unite: sit.unite, noms: textes });
-      pan.innerHTML = opts.bilan || `<div class="dil-bilan">
+      const tout = schemaConnu();
+      const note = tout ? '' : '<p class="dil-petit">Sur le schéma, « ? » : valeur que tu n\'as pas encore trouvée.</p>';
+      pan.innerHTML = note + (opts.bilan || `<div class="dil-bilan">
         <div class="cle"><p><b>Schéma d'abord</b> : écris sur la pipette et sur la fiole les noms et les valeurs de l'énoncé ; la formule s'écrit alors avec ces noms.</p></div>
         <div class="cle"><p><b>Facteur de dilution</b> : f = ${fr('c<sub>mère</sub>', 'c<sub>fille</sub>')} = ${fr('V<sub>fille</sub>', 'V<sub>mère</sub>')} (plus grand que 1).</p></div>
         <div class="cle"><p><b>OU conservation de la quantité de matière</b> : c<sub>mère</sub> × V<sub>mère</sub> = c<sub>fille</sub> × V<sub>fille</sub>.</p></div>
         <div class="cle"><p><b>Matériel</b> : pipette jaugée pour prélever, fiole jaugée pour la solution fille ; ni bécher, ni éprouvette, ni erlenmeyer (pas assez précis).</p></div>
-        <div class="cle"><p><b>Protocole ♡</b> : prélever à l'aide d'une pipette jaugée 10,0 mL de la solution mère, les introduire dans une fiole jaugée de 50,0 mL et compléter avec de l'eau distillée jusqu'au trait de jauge.</p></div></div>`;
+        <div class="cle"><p><b>Protocole ♡</b> : prélever à l'aide d'une pipette jaugée 10,0 mL de la solution mère, les introduire dans une fiole jaugée de 50,0 mL et compléter avec de l'eau distillée jusqu'au trait de jauge.</p></div></div>`);
     }
 
     afficher();
