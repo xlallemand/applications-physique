@@ -417,7 +417,7 @@
     return `<path d="M40 2 c-7 0 -9 5 -9 9 c0 5 4 8 6 9 v5 h6 v-5 c2 -1 6 -4 6 -9 c0 -4 -2 -9 -9 -9 z" fill="var(--paper-3)" stroke="var(--ink-2)" stroke-width="1.3"/>
       <path d="${contour(prof, 25)}" ${V_TRAIT}/>
       <line x1="36.6" x2="43.4" y1="33" y2="33" stroke="var(--ink)" stroke-width="1.3"/>
-      <text x="${45 + r}" y="${y0 + h / 2 + 3}" style="font:800 8.5px var(--font-sans)" fill="var(--ink)">${V}</text>`;
+      <text x="${45 + r}" y="${y0 + h / 2 + 3}" class="ttr-verrerie-txt" style="font:800 8.5px var(--font-sans)" fill="var(--ink)">${V}</text>`;
   }
   function fiole(V, grand) {
     // bouchon, long col avec le trait de jauge, panse en cône tronqué (épaule presque vive), fond plat large
@@ -431,7 +431,7 @@
       <path d="${contour(prof, yh)}" fill="var(--sheet)"/>${liquide(prof, yL)}
       <path d="${contour(prof, yh)}" ${V_TRAIT.replace('fill="var(--sheet)"', 'fill="none"')}/>
       <line x1="34.6" x2="45.4" y1="${grand ? 30 : 40}" y2="${grand ? 30 : 40}" stroke="var(--ink)" stroke-width="1.3"/>
-      <text x="40" y="${grand ? 99 : 102}" text-anchor="middle" style="font:800 ${grand ? 9.5 : 8.5}px var(--font-sans)" fill="var(--ink)">${V}</text>`;
+      <text x="40" y="${grand ? 99 : 102}" text-anchor="middle" class="ttr-verrerie-txt" style="font:800 ${grand ? 9.5 : 8.5}px var(--font-sans)" fill="var(--ink)">${V}</text>`;
   }
   const VERRERIE = {
     becher: `<path d="M18.5 78 V106 c0 3 1.5 4.5 4.5 4.5 h34 c3 0 4.5 -1.5 4.5 -4.5 V78 Z" ${V_SOL}/>
@@ -528,7 +528,7 @@
     for (let v = 0; v <= 25; v += 0.5) {
       const y = yBur(v), ent = Number.isInteger(v), cinq = v % 5 === 0;
       grad += `<line class="ttr-grad" x1="119" y1="${y}" x2="${cinq ? 129 : ent ? 126 : 123}" y2="${y}"/>`;
-      if (cinq) grad += `<text class="ttr-grad-txt" x="114" y="${y + 3}" text-anchor="end">${v}</text>`;
+      if (cinq) grad += `<text class="ttr-grad-txt${v % 10 ? ' ttr-grad-5' : ''}" x="114" y="${y + 3}" text-anchor="end">${v}</text>`;
     }
     const burette = `
       <path d="M115 10 L118 14 M137 10 L134 14" ${A.trait}/>
