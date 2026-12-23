@@ -103,7 +103,7 @@ function qDomaine() {
   ]);
   const d = idDomaine(lam);
   return { theme: 'Domaine d\'une onde', enonce: `<p>On considère ${txt}.</p><p class="ph-donnees">Visible : de 400 nm à 800 nm ; c = ${CV} m·s<sup>−1</sup>.</p>`,
-    parties: [fq.choix('À quel domaine appartient-elle ?', optionsDomaine(), d, { melanger: false, colonne: false, indices: indicesDomaine(lam, /Hz/.test(txt) ? 'ici, λ = c / f = ' + sol.replace(/^λ = c \/ f = /, '').split(',')[0].split(' = ')[0] : sol.split(',')[0]),
+    parties: [fq.choix('À quel domaine appartient-elle ?', optionsDomaine(), d, { melanger: false, colonne: false, indices: indicesDomaine(lam, /Hz/.test(txt) ? 'ici, λ = c / f = ' + sol.replace(/^λ\s=\sc\s\/\sf\s=\s/, '').split(',')[0].split(' = ')[0] : sol.split(',')[0]),
       indice: 'Convertis la longueur d\'onde en mètres (ou calcule-la avec λ = c / f), puis situe-la : γ < 10<sup>−11</sup> m < X < 10<sup>−8</sup> m < UV < 400 nm < visible < 800 nm < IR < 1 mm < ondes hertziennes.',
       solution: `<p>${sol} : ${NOMS_DOM[d]}.</p>` })] };
 }

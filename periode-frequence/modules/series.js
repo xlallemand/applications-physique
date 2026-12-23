@@ -162,7 +162,7 @@
             const r = oq.montrer(), k = r.k, d = +(k * q1 * OSC.enU(base, u)).toPrecision(4);
             remplir(Tu);
             ch.innerHTML = '';
-            partie.solution = `<p class="pf-corr">${k > 1 ? `${k} périodes occupent ${fmt(r.carreaux)} carreaux : ${k}T = ${fmt(r.carreaux)} × ${OSC.baseTexte(base).replace(/,0+ /, ' ')} = ${fmt(d)} ${u}, donc ` : `Une période occupe ${fmt(r.carreaux)} carreaux : `}<b>T = ${PF.court(Tu)} ${u}</b>.</p>`;   // dans l'encadré « Réponse »
+            partie.solution = `<p class="pf-corr">${k > 1 ? `${k} périodes occupent ${fmt(r.carreaux)} carreaux : ${k}T = ${fmt(r.carreaux)} × ${OSC.baseTexte(base).replace(/,0+\s/, ' ')} = ${fmt(d)} ${u}, donc ` : `Une période occupe ${fmt(r.carreaux)} carreaux : `}<b>T = ${PF.court(Tu)} ${u}</b>.</p>`;   // dans l'encadré « Réponse »
           },
         };
       },

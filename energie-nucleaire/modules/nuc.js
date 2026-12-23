@@ -1248,7 +1248,7 @@
   // N = m / m(1 noyau), m de l'échantillon en g (écrite mt dans l'énoncé), m1 en kg
   function diagN(v, mg, m1, mt) {
     const N = mg * 1e-3 / m1;
-    const enKg = mt && / g$/.test(mt) ? mt.replace(/ g$/, ' × 10<sup>−3</sup> kg') : `${sci(mg * 1e-3, 3)} kg`;
+    const enKg = mt && /\sg$/.test(mt) ? mt.replace(/\sg$/, ' × 10<sup>−3</sup> kg') : `${sci(mg * 1e-3, 3)} kg`;
     if (egal(v, N * 1e3)) return `Convertis d'abord la masse de l'échantillon en kg : ${mt || fmt(mg) + ' g'} = ${enKg}. Les deux masses doivent être dans la même unité.`;
     if (egal(v, 1 / N) || egal(v, 1e-3 / N)) return 'N = m / m(1 noyau) : la masse de l\'échantillon divisée par la masse d\'un noyau, pas l\'inverse.';
     if (decale(v, N)) return 'Vérifie la puissance de 10 (les deux masses en kg).';

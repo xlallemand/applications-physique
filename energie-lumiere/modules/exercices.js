@@ -101,7 +101,7 @@
       <p class="ph-donnees">Données : h = ${HV} J·s ; c = ${CV} m·s<sup>−1</sup>.</p>`,
     parties: [
       ...lignesE.map(([n, txt, lam, txtL, conv, res, cs], k) => scient(`${k ? '' : '1. '}${n}) ${txt}.`, 'E =', H * C / lam, 'J',
-        (conv != null ? calc(`λ = ${txt.replace(/^λ = /, '').replace(/ \(.*\)$/, '')} = ${txtL} m`) : '') + calc(`E = ${fr('h × c', 'λ')} = ${fr(HV + ' × ' + CV, txtL)} = ${c(res)}`),
+        (conv != null ? calc(`λ = ${txt.replace(/^λ\s=\s/, '').replace(/ \(.*\)$/, '')} = ${txtL} m`) : '') + calc(`E = ${fr('h × c', 'λ')} = ${fr(HV + ' × ' + CV, txtL)} = ${c(res)}`),
         { cs, rel: cs === 3 ? .01 : .03, diag: diagEl(lam, txtL, conv == null ? null : conv) })),
       choix('2. « Plus la longueur d\'onde est petite, plus l\'énergie du photon associé est … »', [o('grande', 'grande'), o('petite', 'petite')], 'grande',
         '<p>E = h × c / λ : λ est au dénominateur. Plus λ est petite, plus l\'énergie est <b>grande</b>.</p>',

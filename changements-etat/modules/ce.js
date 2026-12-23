@@ -1423,7 +1423,7 @@
     pb.c = {}; pb.L = {};
     pb.donnees.forEach(x => { if (x.type === 'c') pb.c[x.etat] = x.v; else pb.L[x.trans] = x.v; });
     // masse en kg : 250 g → 0,250 kg (mêmes chiffres significatifs que l'énoncé)
-    pb.mKg = pb.mKg || (pb.mTxt && / g$/.test(pb.mTxt) ? fmt(pb.m, 3) + ESP + 'kg' : pb.mTxt || fmt(pb.m) + ESP + 'kg');
+    pb.mKg = pb.mKg || (pb.mTxt && /\sg$/.test(pb.mTxt) ? fmt(pb.m, 3) + ESP + 'kg' : pb.mTxt || fmt(pb.m) + ESP + 'kg');
     pb.mTxt = pb.mTxt || pb.mKg;
     pb.sens = RANG[pb.ef] > RANG[pb.ei] || (pb.ef === pb.ei && pb.tf > pb.ti) ? 1 : -1;
     pb.bulles = chaineCanon(pb);
