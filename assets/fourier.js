@@ -446,7 +446,7 @@
         lm.hidden = !etat.mesure;
         if (etat.mesure) {
           const d = decMes(ax.tmax);
-          lm.innerHTML = `Curseurs : t<sub>1</sub> = ${fmt(Math.min(etat.t1, etat.t2), d)} ms ; t<sub>2</sub> = ${fmt(Math.max(etat.t1, etat.t2), d)} ms ; durée entre les curseurs <b>Δt = ${fmt(Math.abs(etat.t2 - etat.t1), d)} ms</b>`;
+          lm.innerHTML = `Curseurs : t<sub>1</sub> = ${fmt(Math.min(etat.t1, etat.t2), d)} ms ; t<sub>2</sub> = ${fmt(Math.max(etat.t1, etat.t2), d)} ms ; durée entre les curseurs <b>Δt = ${fmt(Math.abs(etat.t2 - etat.t1), d)} ms</b>`;
         }
       }
       // légende : une pastille par composante non nulle (la toucher met la composante en valeur)
