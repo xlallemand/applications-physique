@@ -52,8 +52,7 @@
   const W9 = DEUX_PI / 4;
   const ex9 = {
     id: '9', groupe: 'vitesse', titre: 'Exercice 9 p. 107 : un manège', desc: 'Période, vitesse angulaire, vitesse d\'un enfant, angle balayé',
-    contexte: `<p class="er-contexte">Un manège de <b>10 m de diamètre</b> met exactement <b>3 min</b> pour réaliser <b>45 tours</b>.</p>${ROT.figManege()}
-      <p class="rot-note">La question a) est barrée sur la feuille, mais la correction la fait : elle sert pour la suite.</p>`,
+    contexte: `<p class="er-contexte">Un manège de <b>10 m de diamètre</b> met exactement <b>3 min</b> pour réaliser <b>45 tours</b>.</p>${ROT.figManege()}`,
     parties: [
       nombre('a) Détermine la période de rotation T (durée d\'un tour), en secondes.', 'T =', 4, 's',
         calc(`Durée pour 1 tour : ${fr('3', '45')} min = ${fr('3', '45')} × 60 s`) + calc(`T = ${fr('3 × 60', '45')} = ${c('4 s')}`) + '<p>Remarque : fréquence de rotation f = 1 / T = 1 / 4 = 0,25 Hz.</p>',
@@ -248,9 +247,9 @@
       choix('b) Que vaut le moment T\'<sub>r</sub> du couple résistant imposé au moteur ?', [o('ok', 'T\'<sub>r</sub> = 8 N·m'), o('124', 'T\'<sub>r</sub> = 12,4 N·m'), o('zero', 'T\'<sub>r</sub> = 0')], 'ok',
         '<p>T\'<sub>r</sub> = 8 N·m (c\'est forcément le même : au point de fonctionnement, T<sub>u</sub> = T<sub>r</sub>).</p>',
         { indices: { 124: 'Au point de fonctionnement, le couple résistant est égal au couple du moteur.', zero: 'Le scooter freine le moteur : son couple résistant n\'est pas nul.' } }),
-      nombre('c) Quelle est la fréquence de rotation en tr/min ?', 'n =', N16, 'tr/min',
-        '<p>Vitesse de rotation en tr/min (appelée fréquence de rotation dans l\'énoncé) : n ≈ 520 tr/min. La correction de la feuille lit 525 tr/min : à la lecture graphique, toute valeur entre 500 et 540 tr/min convient.</p>',
-        { tol: 22, affiche: '520', diag: v => (pr(v, 550) ? '550 tr/min, c\'est la vitesse à vide : lis l\'abscisse du <b>point de fonctionnement</b>.' : v < 30 ? 'C\'est un couple : la fréquence se lit sur l\'axe horizontal.' : 'Descends en pointillés du point de fonctionnement jusqu\'à l\'axe horizontal.') }),
+      nombre('c) Quelle est la fréquence de rotation en tr/min ?', 'n =', 520, 'tr/min',
+        '<p>Vitesse de rotation en tr/min (appelée fréquence de rotation dans l\'énoncé) : n ≈ 520 tr/min. À la lecture graphique, toute valeur entre 500 et 540 tr/min convient.</p>',
+        { tol: 20, diag: v => (pr(v, 550) ? '550 tr/min, c\'est la vitesse à vide : lis l\'abscisse du <b>point de fonctionnement</b>.' : v < 30 ? 'C\'est un couple : la fréquence se lit sur l\'axe horizontal.' : 'Descends en pointillés du point de fonctionnement jusqu\'à l\'axe horizontal.') }),
     ],
   };
 
@@ -269,7 +268,7 @@
     parties: () => [
       nombre('Étude du MAS. a) Quelle est la valeur du plus grand couple délivré par le MAS ?', 'T<sub>u,max</sub> =', 25.5, 'N·m',
         '<p>Couple max : T<sub>u,max</sub> = 25,5 N·m (sommet de la courbe).</p>',
-        { tol: .8, diag: v => (pr(v, 12) ? 'C\'est le couple au démarrage : le plus grand couple est le <b>sommet</b> de la courbe.' : v > 100 ? 'C\'est une fréquence : le couple se lit sur l\'axe vertical.' : 'Lis l\'ordonnée du sommet (1 carreau = 1 N·m).') }),
+        { tol: .8, affiche: '25,5', diag: v => (pr(v, 12) ? 'C\'est le couple au démarrage : le plus grand couple est le <b>sommet</b> de la courbe.' : v > 100 ? 'C\'est une fréquence : le couple se lit sur l\'axe vertical.' : 'Lis l\'ordonnée du sommet (1 carreau = 1 N·m).') }),
       nombre('À quelle fréquence de rotation le MAS délivre-t-il ce couple ?', 'n =', 750, 'tr/min',
         '<p>Fréquence de rotation (vitesse) : 750 tr/min.</p>',
         { tol: 40, diag: v => (pr(v, 1000) ? 'C\'est la fréquence à vide : descends du <b>sommet</b> jusqu\'à l\'axe horizontal.' : v < 40 ? 'C\'est un couple : la fréquence se lit sur l\'axe horizontal.' : 'Descends du sommet en pointillés jusqu\'à l\'axe horizontal.') }),
