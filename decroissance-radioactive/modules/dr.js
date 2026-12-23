@@ -685,7 +685,7 @@ const DR = (function () {
       return k.length ? k.map(n => `N<sub>0</sub>${NB}=${NB}${ent(n)} : ${fmt(m[n], 2)}${NB}s`).join(' ; ') : 'aucune';
     };
     const QA = { q: 'Quand N est divisé par 2, le nombre de désintégrations par seconde :', o: [['a', 'est divisé par 2 environ'], ['b', 'reste le même'], ['c', 'double']], bonne: 'a',
-      diag: 'Compare la hauteur des barres au début et quand il ne reste que la moitié des noyaux.' };
+      d: { b: 'Compare la hauteur des barres au début et quand il ne reste que la moitié des noyaux : elle a changé.', c: 'S\'il reste moins de noyaux, il ne peut pas y avoir plus de désintégrations par seconde : compare la hauteur des barres.' } };
     QA.o = melanger(QA.o);
     const LISTE = [
       { t: `Affiche l'<b>activité A(t)</b> avec λN et fais au moins 10 itérations (N<sub>0</sub>${NB}≥${NB}400). ${QA.q}`, q: QA, ok: e => e.vuA && e.N0 >= 400 && e.reps.qa,
@@ -724,7 +724,7 @@ const DR = (function () {
           box.querySelectorAll('button').forEach(b => {
             b.onclick = () => {
               if (b.dataset.v === d.q.bonne) { st.reps.qa = true; C.message(st.vuA ? 'Juste.' : 'Juste. Affiche maintenant l\'activité pendant au moins 10 itérations.', 'ok'); D.verifier(st); }
-              else { b.disabled = true; C.message(`Ce n'est pas ça. ${d.q.diag}`, 'refus'); }
+              else { b.disabled = true; C.message(`Ce n'est pas ça. ${d.q.d[b.dataset.v]}`, 'refus'); }
             };
           });
         }
@@ -755,16 +755,27 @@ const DR = (function () {
     });
 
     /* ---------- Questions du panneau ---------- */
+    // d : explication propre à chaque mauvais choix
     const QUESTIONS = [
       { id: 'q1', q: 'Un noyau radioactif se désintègre :', o: [['a', 'à un instant qu\'on ne peut pas prévoir : c\'est aléatoire'], ['b', 'au bout d\'une durée fixe, la même pour tous les noyaux'], ['c', 'quand il a vieilli']], bonne: 'a',
+        d: { b: 'Dans le simulateur, à chaque seconde, certains noyaux se désintègrent et d\'autres non : ils n\'ont pas tous la même durée de vie.',
+          c: 'Un noyau ne vieillit pas : au début comme après 100 s, il a la même probabilité de se désintégrer pendant la seconde suivante.' },
         exp: 'La désintégration est spontanée et aléatoire : on connaît seulement la probabilité qu\'elle ait lieu.' },
       { id: 'q2', q: 'Un noyau qui ne s\'est pas désintégré pendant 20 s a, pour la seconde suivante, une probabilité de se désintégrer :', o: [['a', 'la même qu\'au début'], ['b', 'plus grande : il a vieilli'], ['c', 'plus petite']], bonne: 'a',
+        d: { b: 'C\'est comme un dé : ne pas avoir fait de 6 pendant 20 lancers ne rend pas le 6 plus probable au lancer suivant.',
+          c: 'Le noyau n\'est pas devenu plus solide : c\'est par hasard qu\'il ne s\'est pas encore désintégré.' },
         exp: 'Un noyau ne vieillit pas : sa probabilité de désintégration par unité de temps reste λ.' },
       { id: 'q3', q: 'La constante radioactive λ (en s<sup>−1</sup>) est :', o: [['a', 'la probabilité de désintégration d\'un noyau par unité de temps'], ['b', 'le nombre de noyaux désintégrés par seconde'], ['c', 'la durée au bout de laquelle un noyau se désintègre']], bonne: 'a',
+        d: { b: 'Le nombre de noyaux désintégrés par seconde est l\'activité A : elle dépend du nombre de noyaux présents, pas λ.',
+          c: 'λ s\'exprime en s<sup>−1</sup> : ce n\'est pas une durée. Et un noyau donné n\'a pas de durée de vie fixée à l\'avance.' },
         exp: 'λ est une probabilité par unité de temps ; elle ne dépend que du type de noyau.' },
       { id: 'q4', q: 'L\'activité A${NB}=${NB}−dN/dt d\'un échantillon :', o: [['a', 'est proportionnelle au nombre de noyaux restants : A' + NB + '=' + NB + 'λN'], ['b', 'reste constante'], ['c', 'augmente au cours du temps']], bonne: 'a',
+        d: { b: `Regarde les barres de A(t) dans l'onglet Graphe : elles raccourcissent, car il reste de moins en moins de noyaux.`,
+          c: `Le nombre de noyaux restants diminue : il y a donc de moins en moins de désintégrations par seconde.` },
         exp: `A${NB}=${NB}λN : quand N est divisé par 2, A aussi. Elle s'exprime en becquerels (1${NB}Bq${NB}=${NB}1 désintégration par seconde).` },
       { id: 'q5', q: 'Après n demi-vies, il reste :', o: [['a', `N<sub>0</sub>${NB}/${NB}2<sup>n</sup> noyaux`], ['b', `N<sub>0</sub>${NB}/${NB}(2n) noyaux`], ['c', 'plus aucun noyau dès n' + NB + '=' + NB + '2']], bonne: 'a',
+        d: { b: `Après 3 demi-vies, on a divisé trois fois par 2, donc par 2${NB}×${NB}2${NB}×${NB}2${NB}=${NB}8, et pas par 2${NB}×${NB}3${NB}=${NB}6.`,
+          c: `La deuxième demi-vie enlève la moitié des noyaux qui restent, pas la moitié de N<sub>0</sub> : après 2 demi-vies, il reste N<sub>0</sub>${NB}/${NB}4.` },
         exp: `À chaque demi-vie, le nombre de noyaux est divisé par 2 : N${NB}=${NB}N<sub>0</sub>${NB}/${NB}2<sup>n</sup>.` },
       { id: 'q6', nombre: true },
     ];
@@ -806,7 +817,7 @@ const DR = (function () {
             b.onclick = () => {
               if (st.reps[x.id]) return;
               if (b.dataset.v === x.bonne) { st.reps[x.id] = true; b.classList.add('dr-juste'); rep.innerHTML = `<b class="dr-ok">✓</b> ${x.exp}`; }
-              else { b.disabled = true; rep.innerHTML = 'Ce n\'est pas ça : essaie une autre réponse.'; }
+              else { b.disabled = true; rep.innerHTML = `<b>Ce n'est pas ça.</b> ${x.d[b.dataset.v]}`; }
             };
           });
         });
