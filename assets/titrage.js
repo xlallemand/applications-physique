@@ -601,13 +601,13 @@
         ${ligne(134, 62, 152, 62)}
         <text class="ttr-txt" x="156" y="48">${svgTexte(tb[0] || '')}</text>
         <text class="ttr-txt-2" x="156" y="68">${svgTexte(tb[1] || '')}</text>
-        <text class="ttr-acc" data-r="V" x="156" y="96">V = 0,0 mL</text>
+        <text class="ttr-acc" data-r="V" x="156" y="96">V = 0,0 mL</text>
         ${ligne(162, 268, 170, 214)}
         <text class="ttr-txt" x="170" y="186">${svgTexte(tc[0] || '')}</text>
         <text class="ttr-txt-2" x="170" y="206">${svgTexte(tc[1] || '')}</text>
         <text class="ttr-txt-2" x="10" y="392">agitation</text>${ligne(56, 383, 78, 364)}`;
     } else if (!o.aCompleter) {
-      R('textes').innerHTML = `<text class="ttr-acc" data-r="V" x="156" y="60">V = 0,0 mL</text>`;
+      R('textes').innerHTML = `<text class="ttr-acc" data-r="V" x="156" y="60">V = 0,0 mL</text>`;
     }
 
     // ---------- zones à compléter : deux cadres reliés à la burette et au bécher ----------
