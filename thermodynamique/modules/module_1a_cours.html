@@ -101,7 +101,7 @@ function etape3(c_) {
     { titre: 'Convertis en pascals', parties: [
       { type: 'sci', q: `P = ${fmt(b)} bar. Écris P en pascals.`, label: 'P =', valeur: b * 1e5, unite: 'Pa', rel: .005,
         diag: v => (proche(v, b * 1e3, .01) ? '1 bar = 10<sup>5</sup> Pa (et non 10<sup>3</sup>).' : '1 bar = 10<sup>5</sup> Pa.'), solution: `<p>P = ${sci(b * 1e5, 2)} Pa.</p>` },
-      { type: 'sci', q: `P = ${fmt(h)} hPa. Écris P en pascals.`, label: 'P =', valeur: h * 100, unite: 'Pa', rel: .005,
+      { type: 'sci', q: `P = ${fmt(h)} hPa. Écris P en pascals.`, label: 'P =', valeur: h * 100, unite: 'Pa', rel: .005, cs: 3,
         diag: () => '1 hPa = 100 Pa.', solution: `<p>P = ${sci(h * 100, 3)} Pa.</p>` }] },
   ], 'Ce qu\'il faut retenir →');
   return carte;
