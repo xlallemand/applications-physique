@@ -18,7 +18,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 4 · COURS 1 / 2</span>
+    <span class="er-badge">MODULE 4 · COURS 1 / 2</span>
     <h2 class="er-titre">L'audiogramme</h2>
     <p class="er-contexte">La <b>courbe de sensibilité de l'oreille</b> (audiogramme) indique, pour chaque fréquence, à partir de quel niveau sonore un son est <b>audible</b>. Son axe des fréquences est en <b>échelle logarithmique</b>.</p>
   </div>
@@ -66,7 +66,7 @@ function etape1(c_) {
         <ul class="er-liste"><li>le <b>seuil d'audibilité</b> : le niveau sonore minimal pour entendre ; <b>sous</b> cette courbe, le son est <b>inaudible</b> ;</li>
           <li>le <b>seuil de la douleur</b> : au-dessus, le son fait mal (vers 120 dB) ;</li>
           <li>entre les deux, le son est <b>audible</b> ; on y place les zones de la <b>conversation</b> et de la <b>musique</b>.</li></ul></div>
-      <div class="cle"><p><b class="cle-titre">Domaine audible.</b> L'oreille humaine entend de <b>20 Hz à 20 kHz</b> ; en dessous, ce sont des <b>infrasons</b> ; au-dessus, des <b>ultrasons</b>.</p></div>
+      <div class="cle"><p><b class="cle-titre">Domaine audible.</b> L'oreille humaine entend de <b>20 Hz à 20 kHz</b> ; en dessous, ce sont des <b>infrasons</b> ; au-dessus, des <b>ultrasons</b>.</p></div>
       <p>L'oreille est la plus sensible vers 3 000-4 000 Hz (le seuil y est le plus bas) ; elle entend mal les sons graves et très aigus.</p>
     </div>
     ${exemple(`<p>Deux sons de même niveau, 20 dB :</p>
@@ -151,7 +151,7 @@ function etape4(c_) {
       <p>À 4 000 Hz, le point est à <b>40 dB</b> : pour l'entendre, un son de 4 000 Hz doit être 40 dB plus fort que pour une oreille normale. Les pertes sont plus grandes à droite : cette personne entend moins bien les <b>sons aigus</b>.</p>`)}`);
   c_.aToi(carte, [
     { titre: 'Lire une perte', enonce: `<p>Voici l'audiogramme médical d'une personne.</p>${figPerte(P4)}`, parties: [
-      { type: 'nombre', q: `Quelle est sa perte d'auditivité à ${fmtHz(OS.OCTAVES[K4])} ?`, label: 'perte =', valeur: P4[K4], unite: 'dB', tol: 2.5, signe: false,
+      { type: 'nombre', q: `Quelle est sa perte d'auditivité à ${fmtHz(OS.OCTAVES[K4])} ?`, label: 'perte =', valeur: P4[K4], unite: 'dB', tol: 2.5, signe: false,
         diag: v => (P4.some((x, j) => j !== K4 && Math.abs(x - v) < 1 && Math.abs(P4[K4] - v) > 2.5) ? `C'est la perte à une autre fréquence : repère le trait de ${fmtHz(OS.OCTAVES[K4])}.` : 'L\'axe vertical est orienté vers le bas : 0 dB en haut, un trait tous les 10 dB.'),
         solution: `<p>À ${fmtHz(OS.OCTAVES[K4])}, le point est à <b>${P4[K4]} dB</b> : un son de cette fréquence doit être ${P4[K4]} dB plus fort que pour une oreille normale.</p>` },
       { type: 'choix', q: 'Quels sons cette personne entend-elle le moins bien ?', options: [o('aigus', 'Les sons aigus'), o('graves', 'Les sons graves'), o('tous', 'Tous les sons de la même façon')], bonne: 'aigus', melanger: false,
@@ -167,7 +167,7 @@ function aRetenir(c_) {
   const carte = c_.carte('À retenir');
   c_.ajouter(carte, `<div class="cle"><p>L'<b>audiogramme</b> donne le <b>seuil d'audibilité</b> et le <b>seuil de la douleur</b> en fonction de la fréquence. Sous le seuil d'audibilité, le son est <b>inaudible</b> ; au-dessus, il est <b>audible</b>.</p></div>
     <div class="cle"><p>L'axe des fréquences est en <b>échelle logarithmique</b> : même longueur de 100 à 1 000 Hz que de 1 000 à 10 000 Hz ; les traits 200, 300… se resserrent.</p></div>
-    <div class="cle"><p>L'<b>audiogramme médical</b> donne la <b>perte d'auditivité</b> (en dB) à chaque fréquence : 0 dB = audition normale ; axe vers le bas, plus le point est bas, plus la perte est grande.</p></div>
+    <div class="cle"><p>L'<b>audiogramme médical</b> donne la <b>perte d'auditivité</b> (en dB) à chaque fréquence : 0 dB = audition normale ; axe vers le bas, plus le point est bas, plus la perte est grande.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_4b_cours.html">Cours : atténuation par une paroi →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_4.html#audiogramme">Fiche récapitulative</a></div>`);
   return carte;

@@ -714,7 +714,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : relis le cours, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${opts.revoir ? `<a class="btn-secondary" style="text-decoration:none" href="${opts.revoir.href}">${opts.revoir.label}</a>` : ''}
@@ -887,7 +887,7 @@
           f1: spec.f1, a0: spec.a0 || 0, a: spec.a, tmax: o.tmax, pasT: o.pasT, ymin: o.ymin, ymax: o.ymax, pasY: o.pasY, nom: o.nom || 'u', unite: o.unite || 'V', titreY: o.titreY });
         sim.surChange(() => api.effacer());
         const v = el('div', 'os-mesure-n');
-        v.innerHTML = '<span class="ph-lab">Nombre de périodes entre les curseurs : n =</span>';
+        v.innerHTML = '<span class="ph-lab">Nombre de périodes entre les curseurs : n =</span>';
         const cn = champ({ signe: false, aria: 'Nombre de périodes encadrées' });
         v.appendChild(cn.el);
         d.appendChild(v);
@@ -1100,11 +1100,11 @@
     const mode = o.mode || 'placer', f = o.f, L = o.L, aud = estAudible(f, L);
     const solution = o.solution || (mode === 'placer'
       ? `<p>Le point (${fmtHz(f)} ; ${fmt(L)} dB) est ${aud ? '<b>au-dessus</b>' : '<b>en dessous</b>'} du seuil d'audibilité : le son est <b>${aud ? 'audible' : 'inaudible'}</b>.</p>`
-      : `<p>Le point est sur le trait de ${fmtHz(f)} et à L = ${fmt(L)} dB.</p>`);
+      : `<p>Le point est sur le trait de ${fmtHz(f)} et à L = ${fmt(L)} dB.</p>`);
     return {
       type: 'perso', solution,
       q: o.q || (mode === 'placer'
-        ? `Place le son de fréquence <b>f = ${fmtHz(f)}</b> et de niveau <b>L = ${fmt(L)} dB</b> : fais glisser le point (ou utilise les flèches). Valide, puis dis s'il est audible.`
+        ? `Place le son de fréquence <b>f = ${fmtHz(f)}</b> et de niveau <b>L = ${fmt(L)} dB</b> : fais glisser le point (ou utilise les flèches). Valide, puis dis s'il est audible.`
         : 'Lis la fréquence et le niveau sonore du point placé sur l\'audiogramme.'),
       monter(zone, api) {
         const d = el('div', 'os-ag');
@@ -1132,7 +1132,7 @@
             svg = svg.replace('</svg>', `<g class="fo-tire os-ag-tire" data-pt="1"><circle cx="${x}" cy="${y}" r="24" fill="transparent"/><circle class="os-pt-mobile" cx="${x}" cy="${y}" r="9"/></g></svg>`);
           }
           zf.innerHTML = svg;
-          if (mode === 'placer') lect.innerHTML = `Ton point : <b>f = ${fmtHz(fp())}</b> ; <b>L = ${fmt(pt.L)} dB</b>`;
+          if (mode === 'placer') lect.innerHTML = `Ton point : <b>f = ${fmtHz(fp())}</b> ; <b>L = ${fmt(pt.L)} dB</b>`;
         }
         const point = e => {
           const svg = zf.querySelector('svg'), r = svg.getBoundingClientRect(), k = (+svg.getAttribute('width')) / r.width;
@@ -1172,9 +1172,9 @@
         // mode « lire » : fréquence et niveau du point
         if (mode === 'lire') {
           const v = el('div', 'ph-valeur');
-          v.innerHTML = '<span class="ph-lab">f =</span>';
+          v.innerHTML = '<span class="ph-lab">f =</span>';
           const cf = champ({ signe: false, aria: 'Fréquence du point, en hertz' }), cl = champ({ aria: 'Niveau sonore du point, en décibels' });
-          v.appendChild(cf.el); v.appendChild(el('span', 'ph-unite', 'Hz ;')); v.appendChild(el('span', 'ph-lab', 'L =')); v.appendChild(cl.el); v.appendChild(el('span', 'ph-unite', 'dB'));
+          v.appendChild(cf.el); v.appendChild(el('span', 'ph-unite', 'Hz ;')); v.appendChild(el('span', 'ph-lab', 'L =')); v.appendChild(cl.el); v.appendChild(el('span', 'ph-unite', 'dB'));
           d.appendChild(v);
           const bVal = boutonValider(d);
           [cf, cl].forEach(c => { c.input.addEventListener('input', () => api.effacer()); c.input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); valider(); } }); });
@@ -1382,7 +1382,7 @@
       parties: [{ nom: 'L\'onde sonore', cours: 'module_1_cours', questions: 'module_1_questions' }] },
     { n: 2, titre: 'Son pur, son complexe', desc: 'Spectre d\'un son, hauteur (note) et timbre, mesure de la fréquence', fiche: 'fiche_2',
       parties: [{ nom: 'Son pur, son complexe', simulation: 'module_2_simulation', cours: 'module_2_cours', questions: 'module_2_questions', noms: { simulation: 'Simulateur : notes et instruments' } }] },
-    { n: 3, titre: 'Intensité et niveau sonores', desc: 'Intensité I en W·m<sup>−2</sup>, niveau L = 10 log(I / I<sub>0</sub>) en dB, les intensités s\'additionnent', fiche: 'fiche_3',
+    { n: 3, titre: 'Intensité et niveau sonores', desc: 'Intensité I en W·m<sup>−2</sup>, niveau L = 10 log(I / I<sub>0</sub>) en dB, les intensités s\'additionnent', fiche: 'fiche_3',
       // deux sous-modules de cours, puis une seule série de questions et la fiche
       sousModules: true,
       parties: [

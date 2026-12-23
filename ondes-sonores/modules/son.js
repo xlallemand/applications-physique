@@ -527,9 +527,9 @@
             <button type="button" class="son-pill" data-mode="libre" aria-pressed="false">Fréquence libre</button></span></div>
         <div class="son-clavier-defile" data-a="clav"><div class="son-clavier" role="group" aria-label="Clavier de do 3 à ré 5 : touche une note pour la jouer">
           ${NOTES.filter(n => !n.diese).map(n => `<button type="button" class="son-blanche" data-note="${n.id}" aria-pressed="false" aria-label="${n.texte}, ${n.f} hertz"><span class="son-n">${n.nom}</span><span class="son-f">${n.f}</span></button>`).join('')}
-          ${NOTES.map((n, k) => (n.diese ? `<button type="button" class="son-noire" data-note="${n.id}" aria-pressed="false" aria-label="${n.texte}, ${n.f} hertz" style="left:calc(${NOTES.slice(0, k).filter(x => !x.diese).length} * var(--son-touche) - var(--son-noire) / 2)"></button>` : '')).join('')}
+          ${NOTES.map((n, k) => (n.diese ? `<button type="button" class="son-noire" data-note="${n.id}" aria-pressed="false" aria-label="${n.texte}, ${n.f} hertz" style="left:calc(${NOTES.slice(0, k).filter(x => !x.diese).length} * var(--son-touche) - var(--son-noire) / 2)"></button>` : '')).join('')}
         </div></div>
-        <label class="fo-reglage son-libre" data-a="libre" hidden><span class="fo-reglage-nom">Fréquence du fondamental f<sub>1</sub> = <b data-a="vf1"></b></span>
+        <label class="fo-reglage son-libre" data-a="libre" hidden><span class="fo-reglage-nom">Fréquence du fondamental f<sub>1</sub> = <b data-a="vf1"></b></span>
           <input type="range" min="100" max="1500" step="5" data-a="f1" aria-label="Fréquence du fondamental f1, en hertz"></label>
       </div>` : ''}
       ${o.instruments ? `<div class="son-bloc">
@@ -561,10 +561,10 @@
       const e = fo.etat(), n = etat.note ? note(etat.note) : null, nat = nature(e.a), k = instr();
       if (k) etat.jeu = k;
       const lib = { pur: 'son pur', complexe: 'son complexe', muet: 'aucun son' }[nat];
-      bande.innerHTML = `<span class="son-b-h"><span class="son-b-t">Hauteur (note)</span> <b>${n ? n.nom : 'fréquence libre'}</b> · f<sub>1</sub> = <b>${fmt(e.f1)} Hz</b></span>
+      bande.innerHTML = `<span class="son-b-h"><span class="son-b-t">Hauteur (note)</span> <b>${n ? n.nom : 'fréquence libre'}</b> · f<sub>1</sub> = <b>${fmt(e.f1)} Hz</b></span>
         <span class="son-b-nat${nat === 'pur' ? ' pur' : ''}">${lib}</span>
         <span class="son-b-h"><span class="son-b-t">Timbre</span> <b>${k ? INSTRUMENTS[k].label.toLowerCase() : 'réglage personnel'}</b></span>
-        ${e.a[0] === 0 && nat !== 'muet' ? '<span class="son-b-att">a<sub>1</sub> = 0 : la raie la plus basse n\'est plus à f<sub>1</sub>, la note entendue change.</span>' : ''}`;
+        ${e.a[0] === 0 && nat !== 'muet' ? '<span class="son-b-att">a<sub>1</sub> = 0 : la raie la plus basse n\'est plus à f<sub>1</sub>, la note entendue change.</span>' : ''}`;
       racine.querySelectorAll('[data-note]').forEach(b => b.setAttribute('aria-pressed', String(!etat.libre && b.dataset.note === etat.note)));
       racine.querySelectorAll('[data-instr]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.instr === k)));
       racine.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.mode === 'libre') === etat.libre)));
