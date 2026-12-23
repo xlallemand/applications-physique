@@ -38,7 +38,7 @@ function prochain() {
   ecrireFaits(faits);
   return BANQUE.EXERCICES[numero];
 }
-const donnees = e => `Données : M(C) = 12 g/mol ; M(H) = 1 g/mol ; M(O) = 16 g/mol ; pouvoir calorifique PC(${CO.COMB[e.f].nom}) = ${CO.fmt(CO.COMB[e.f].PC)} MJ/kg.`;
+const donnees = e => `Données : M(C) = 12 g/mol ; M(H) = 1 g/mol ; M(O) = 16 g/mol ; pouvoir calorifique PC(${CO.COMB[e.f].nom}) = ${CO.fmt(CO.COMB[e.f].PC)} MJ/kg.`;
 
 CO.serie({
   app: document.getElementById('app'),
