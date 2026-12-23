@@ -34,7 +34,8 @@
         <div class="at-sim-bloc-config"><p class="at-config" data-a="config"></p></div>
         <div class="at-charges" data-a="charges" data-tel="charges"></div>
         <div class="at-stab" data-a="stabBloc" data-tel="charges"><p data-a="stab" aria-live="polite"></p>
-          <div class="at-gaz" data-a="gaz" aria-label="Configurations des gaz nobles"></div></div>`,
+          <div class="at-gaz" data-a="gaz" aria-label="Configurations des gaz nobles"></div>
+          <p class="at-aussi">À connaître aussi : K<sup>+</sup> (potassium) et Ca<sup>2+</sup> (calcium), éléments après l'argon.</p></div>`,
       onglets: [
         { id: 'element', nom: 'Élément', html: '<div data-a="choix" data-bande></div>', tel: true },
         { id: 'electrons', nom: 'Électrons', html: `

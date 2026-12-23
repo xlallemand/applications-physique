@@ -388,8 +388,8 @@
     };
   }
 
-  // Noms et formules des ions à connaître (Z ⩽ 18)
-  const IONS_NOMS = [['H', 1, 'ion hydrogène', 'hydrogène'], ['Na', 1, 'ion sodium', 'sodium'], ['Mg', 2, 'ion magnésium', 'magnésium'], ['F', -1, 'ion fluorure', 'fluor'], ['Cl', -1, 'ion chlorure', 'chlore']];
+  // Noms et formules des sept ions à connaître (K⁺ et Ca²⁺ : noms seulement, leur configuration dépasse Z = 18)
+  const IONS_NOMS = [['H', 1, 'ion hydrogène', 'hydrogène'], ['Na', 1, 'ion sodium', 'sodium'], ['Mg', 2, 'ion magnésium', 'magnésium'], ['F', -1, 'ion fluorure', 'fluor'], ['Cl', -1, 'ion chlorure', 'chlore'], ['K', 1, 'ion potassium', 'potassium'], ['Ca', 2, 'ion calcium', 'calcium']];
   function qNoms(x, sens) {
     const [sym, q, nom, elt] = x, ion = f(sym, q);
     if (sens === 'formule') {
