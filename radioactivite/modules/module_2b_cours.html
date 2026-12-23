@@ -118,12 +118,53 @@ function etape3(c) {
   return carte;
 }
 
+/* ---------- 4. Se protéger des rayonnements ---------- */
+// schéma : α, β et γ devant une feuille de papier, une plaque d'aluminium et du plomb
+function figPenetration() {
+  const X = { papier: 104, alu: 178, plomb: 252 }, Y = { a: 46, b: 88, g: 130 };
+  const fleche = (y, fin, onde) => `<path d="${onde ? `M48,${y} ` + Array.from({ length: Math.round((fin - 62) / 10) }, (_, k) => `q2.5,${k % 2 ? 6 : -6} 5,0 q2.5,${k % 2 ? -6 : 6} 5,0`).join(' ') + ` L${fin - 8},${y}` : `M48,${y} H${fin - 8}`}" fill="none" stroke="var(--accent)" stroke-width="2.5"/><path d="M${fin},${y} l-10,-5 v10 Z" fill="var(--accent)"/>`;
+  const t = (x, y, s, ancre, taille) => `<text x="${x}" y="${y}" text-anchor="${ancre || 'middle'}" style="font:700 ${taille || 13}px var(--font-sans);fill:var(--ink)">${s}</text>`;
+  return `<svg viewBox="0 0 320 190" role="img" aria-label="Le rayonnement alpha est arrêté par une feuille de papier, bêta par quelques millimètres d'aluminium ; gamma traverse les deux et n'est fortement affaibli que par une grande épaisseur de plomb" style="display:block;width:100%;max-width:460px;margin:8px auto">
+    <rect x="${X.papier}" y="24" width="3" height="124" fill="var(--ink-3)"/><rect x="${X.alu}" y="24" width="9" height="124" fill="var(--paper-2)" stroke="var(--ink-3)"/><rect x="${X.plomb}" y="24" width="44" height="124" fill="var(--ink-2)"/>
+    ${t(X.papier + 1, 164, 'papier', '', 12)}${t(X.alu + 4, 164, 'aluminium', '', 12)}${t(X.alu + 4, 179, '(quelques mm)', '', 11)}${t(X.plomb + 22, 164, 'plomb', '', 12)}${t(X.plomb + 22, 179, '(20 cm)', '', 11)}
+    ${t(6, Y.a + 5, 'α', 'start', 17)}${t(6, Y.b + 5, 'β', 'start', 17)}${t(6, Y.g + 5, 'γ', 'start', 17)}
+    ${fleche(Y.a, X.papier - 1)}${fleche(Y.b, X.alu - 1)}${fleche(Y.g, X.plomb - 1, true)}</svg>`;
+}
+function etape4(c) {
+  const carte = c.carte('4. Dangers et protection');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <p>Les rayonnements α (alpha), β (bêta) et γ (gamma) peuvent abîmer ou détruire les <b>cellules</b> vivantes. Ils ne traversent pas tous la même épaisseur de matière :</p>
+      ${figPenetration()}
+      <div class="cle"><ul class="er-liste"><li><b>α</b> (alpha) : arrêté par une <b>feuille de papier</b> (dangereux surtout si on respire ou si on avale la source) ;</li>
+        <li><b>β</b> (bêta) : arrêté par quelques millimètres d'<b>aluminium</b> ;</li>
+        <li><b>γ</b> (gamma) : très affaibli par une vingtaine de centimètres de <b>plomb</b>.</li></ul></div>
+      <div class="cle"><p><b class="cle-titre">Se protéger :</b></p><ul class="er-liste"><li>augmenter la <b>distance</b> à la source ;</li><li>placer un <b>écran</b> entre la source et soi ;</li><li>réduire la <b>durée</b> d'exposition.</li></ul></div>
+      <div class="cle"><p><b class="cle-titre">Mesurer la dose reçue :</b></p><ul class="er-liste"><li>le <b>gray</b> (Gy) : énergie reçue par kilogramme de matière, 1 Gy = 1 J·kg<sup>−1</sup> ;</li>
+        <li>le <b>sievert</b> (Sv) : effet biologique de cette dose sur le corps ; il tient compte du type de rayonnement et de l'organe touché.</li></ul></div>
+    </div>
+    ${exemple(`<p>En France, la radioactivité naturelle donne à chacun une dose de l'ordre de <b>3 mSv par an</b>.</p>
+      <p>Un manipulateur en radiologie se place <b>loin</b>, derrière une <b>vitre au plomb</b>, et l'image est prise en une <b>fraction de seconde</b> : distance, écran, durée.</p>`)}`);
+  c.aToi(carte, [
+    { titre: 'Quel écran ?', parties: [{ type: 'grille', q: 'Quel est l\'écran le plus mince qui suffit ?', options: [o('p', 'feuille de papier'), o('a', 'aluminium (quelques mm)'), o('pb', 'plomb (20 cm)')],
+      lignes: [{ id: 'g', label: 'γ (gamma)', bonne: 'pb', indice: 'γ (gamma) est le plus pénétrant : il traverse le papier et l\'aluminium.' },
+        { id: 'a', label: 'α (alpha)', bonne: 'p', indice: 'α (alpha) est le moins pénétrant : inutile de mettre du métal.' },
+        { id: 'b', label: 'β (bêta)', bonne: 'a', indice: 'β (bêta) traverse le papier, mais pas quelques millimètres d\'aluminium.' }],
+      solution: 'α (alpha) : papier ; β (bêta) : aluminium ; γ (gamma) : plomb.' }] },
+    { titre: 'La bonne unité', parties: [{ type: 'choix', q: 'Quelle unité indique l\'effet biologique de la dose reçue par une personne ?', melanger: false,
+      options: [o('bq', 'le becquerel (Bq)'), o('gy', 'le gray (Gy)'), o('sv', 'le sievert (Sv)')], bonne: 'sv',
+      indices: { bq: 'Le becquerel compte les désintégrations par seconde de la source, pas ce que reçoit le corps.', gy: 'Le gray mesure l\'énergie reçue par kilogramme, sans tenir compte de l\'effet sur les organes.' },
+      solution: 'Le sievert (Sv) : il tient compte du type de rayonnement et de l\'organe touché.' }] },
+  ]);
+  return carte;
+}
+
 /* ---------- À retenir ---------- */
 function aRetenir(c) {
   const carte = c.carte('À retenir');
   c.ajouter(carte, `<div class="cle"><p><b class="cle-titre">Conservation.</b> Même somme des A et même somme des Z à gauche et à droite de la flèche.</p></div>
     <div class="cle"><p><b class="cle-titre">Compléter une équation.</b> A, puis Z par conservation ; l'élément se trouve d'après Z dans la classification.</p></div>
     <div class="cle"><p><b class="cle-titre">Rayonnement γ (gamma).</b> Onde électromagnétique émise par le noyau fils excité : Y* → Y + γ. Très pénétrant, très énergétique (E = h × f).</p></div>
+    <div class="cle"><p><b class="cle-titre">Se protéger.</b> Distance, écran, durée. α (alpha) : papier ; β (bêta) : aluminium ; γ (gamma) : plomb. Dose : gray (énergie par kg), sievert (effet biologique).</p></div>
     <div class="er-actions">
       <a class="btn-primary" style="text-decoration:none" href="module_2_questions.html">Questions sur les types et les équations →</a>
       <a class="btn-secondary" style="text-decoration:none" href="module_3_cours.html">Module 3 : activité</a>
@@ -132,7 +173,7 @@ function aRetenir(c) {
   return carte;
 }
 
-new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, etape4, aRetenir]);
 RAD.menu('module_2b_cours');
 </script>
 </body>

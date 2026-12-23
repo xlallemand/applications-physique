@@ -246,6 +246,7 @@
     id: '17', groupe: 'applications', titre: 'Exercice 17 : médecine nucléaire', desc: 'Iridium 192 : composition, particule émise par conservation, isotopes, demi-vie',
     contexte: `<p class="er-contexte">Les cellules malades sont plus sensibles aux rayonnements radioactifs que les cellules saines. Il est donc possible de les détruire sélectivement par irradiation. En ORL (Oto-Rhino-Laryngologie), on peut traiter les tumeurs du sinus, des lèvres, des joues, de la langue, en implantant au voisinage des cellules cancéreuses des aiguilles ou des fils contenant de l'iridium 192 dont la période radioactive est 74 jours.</p>
       <p class="er-contexte">L'activité de l'aiguille implantée est 7 × 10<sup>7</sup> becquerels. On laisse cette aiguille le temps nécessaire pour que la dose absorbée par la tumeur et les tissus environnants soit voisine de 0,07 gray.</p>
+      <p class="ph-donnees">Le gray (Gy) mesure l'énergie reçue par kilogramme de tissu : 1 Gy = 1 J·kg<sup>−1</sup>.</p>
       <ul class="er-liste"><li>1. Sachant que le nucléide iridium 192 se note ${L(nuc(192, 77, 'Ir'))}, que représentent les nombres 192 et 77 ?</li>
         <li>2. L'équation de désintégration nucléaire de l'iridium 192 s'écrit : ${L(equation([n(192, 77)], [n('a', 'b', 'X'), n(192, 76), 'γ']))}.<br>
           a) En appliquant deux règles de conservation nucléaire que vous énoncerez, identifier la particule X émise lors de la désintégration. En déduire si l'iridium 192 est radioémetteur α (alpha), β<sup>−</sup> (bêta moins) ou β<sup>+</sup> (bêta plus).<br>
