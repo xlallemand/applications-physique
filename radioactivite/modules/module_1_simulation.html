@@ -38,13 +38,13 @@
           <tr><td>Lait</td><td>70 Bq/L</td><td>Poisson</td><td>100 Bq/L</td></tr>
           <tr><td>Pommes de terre</td><td>150 Bq/kg</td><td>Corps humain</td><td>120 Bq/L</td></tr>
           <tr><td>Terre sédimentaire</td><td>400 Bq/kg</td><td>Engrais phosphatés</td><td>3 000 Bq/kg</td></tr>
-          <tr><td>Terre granitique</td><td>8 000 Bq/kg</td><td>Uranium 238 (t<sub>1/2</sub> ≈ 4,5 milliards d'années)</td><td>12 MBq/kg</td></tr>
-          <tr><td colspan="3">Radium 226 (t<sub>1/2</sub> ≈ 1 600 ans), issu de l'uranium 238 et isolé par Marie et Pierre Curie</td><td>37 TBq/kg</td></tr>
+          <tr><td>Terre granitique</td><td>8 000 Bq/kg</td><td>Uranium 238 (t<sub>1/2</sub> ≈ 4,5 milliards d'années)</td><td>12 MBq/kg</td></tr>
+          <tr><td colspan="3">Radium 226 (t<sub>1/2</sub> ≈ 1 600 ans), issu de l'uranium 238 et isolé par Marie et Pierre Curie</td><td>37 TBq/kg</td></tr>
         </table></div>
         <div class="rad-defile"><table class="rad-tab">
           <tr><th colspan="2">Sources radioactives artificielles</th></tr>
-          <tr><td>Césium 137 (t<sub>1/2</sub> ≈ 30 ans)</td><td>3 200 TBq/kg</td></tr>
-          <tr><td>Plutonium 239 (t<sub>1/2</sub> ≈ 24 000 ans)</td><td>2,3 TBq/kg</td></tr>
+          <tr><td>Césium 137 (t<sub>1/2</sub> ≈ 30 ans)</td><td>3 200 TBq/kg</td></tr>
+          <tr><td>Plutonium 239 (t<sub>1/2</sub> ≈ 24 000 ans)</td><td>2,3 TBq/kg</td></tr>
         </table></div>
       </div>
       <div class="rad-doc-carte">
@@ -68,8 +68,8 @@
     <span class="er-badge">BILAN</span>
     <h3 class="er-titre">Bilan</h3>
     <div class="cle"><p><b class="cle-titre">Radioactivité.</b> Un noyau <b>instable</b> se transforme spontanément en un autre noyau, plus stable, en émettant une particule et un rayonnement : c'est une <b>désintégration</b>. La radioactivité est un phénomène <b>naturel</b>.</p></div>
-    <div class="cle"><p><b class="cle-titre">Activité.</b> Nombre moyen de désintégrations par seconde dans un échantillon, en <b>becquerels</b> : 1 Bq = 1 désintégration par seconde. Exemples : 70 Bq pour un litre de lait, 8 000 Bq pour un kilogramme de terre granitique.</p></div>
-    <div class="cle"><p><b class="cle-titre">Trois types de radioactivité</b>, selon la particule émise : <b>α</b> (alpha, noyau d'hélium), <b>β<sup>−</sup></b> (bêta moins, électron), <b>β<sup>+</sup></b> (bêta plus, positon), souvent accompagnés d'un <b>rayonnement γ</b> (gamma, onde électromagnétique de très grande énergie, E = h × f).</p></div>
+    <div class="cle"><p><b class="cle-titre">Activité.</b> Nombre moyen de désintégrations par seconde dans un échantillon, en <b>becquerels</b> : 1 Bq = 1 désintégration par seconde. Exemples : 70 Bq pour un litre de lait, 8 000 Bq pour un kilogramme de terre granitique.</p></div>
+    <div class="cle"><p><b class="cle-titre">Trois types de radioactivité</b>, selon la particule émise : <b>α</b> (alpha, noyau d'hélium), <b>β<sup>−</sup></b> (bêta moins, électron), <b>β<sup>+</sup></b> (bêta plus, positon), souvent accompagnés d'un <b>rayonnement γ</b> (gamma, onde électromagnétique de très grande énergie, E = h × f).</p></div>
     <div class="er-actions">
       <a class="btn-primary" style="text-decoration:none" href="module_1_cours.html">Le cours du module 1 →</a>
     </div>
@@ -112,8 +112,8 @@ const parties = [
   { type: 'choix', q: 'Quelle est l\'unité de l\'activité ?',
     options: [o('bq', 'le becquerel (Bq)'), o('hz', 'le hertz (Hz)'), o('j', 'le joule (J)'), o('gy', 'le gray (Gy)')], bonne: 'bq',
     indices: { hz: 'Le hertz sert pour un phénomène périodique ; la radioactivité a son unité, nommée d\'après son découvreur.', j: 'Le joule est l\'unité d\'énergie ; l\'activité compte des désintégrations par seconde.', gy: 'Le gray mesure une dose absorbée, pas un nombre de désintégrations.' },
-    solution: '<p>Le <b>becquerel</b> : 1 Bq = 1 désintégration par seconde.</p>' },
-  { type: 'nombre', q: '3. D\'après le doc. 2, quelle est l\'activité d\'un litre de lait ?', label: 'A =', valeur: 70, unite: 'Bq', signe: false, tol: .01,
+    solution: '<p>Le <b>becquerel</b> : 1 Bq = 1 désintégration par seconde.</p>' },
+  { type: 'nombre', q: '3. D\'après le doc. 2, quelle est l\'activité d\'un litre de lait ?', label: 'A =', valeur: 70, unite: 'Bq', signe: false, tol: .01,
     diag: v => (v === 120 ? '120 Bq/L, c\'est le corps humain. Cherche la ligne « Lait ».' : v === 14 ? '14 Bq/L, c\'est l\'eau de mer.' : 'Cherche la ligne « Lait » dans le tableau des sources naturelles.'),
     solution: '<p>Un litre de lait a une activité d\'environ <b>70 Bq</b> : 70 désintégrations par seconde.</p>' },
   { type: 'choix', colonne: true, q: 'Parmi ces sources naturelles, laquelle est la plus active ?',
@@ -142,13 +142,13 @@ const parties = [
     indices: { oui: 'Toutes les ondes électromagnétiques ne sont pas visibles : la lumière visible a une fréquence de l\'ordre de 10<sup>14</sup> à 10<sup>15</sup> Hz.', bleu: 'Le violet du visible a une fréquence voisine de 7 × 10<sup>14</sup> Hz : γ (gamma) est bien au-delà.' },
     solution: '<p>Non : le rayonnement γ (gamma) a une fréquence supérieure à 10<sup>18</sup> Hz, il n\'est pas visible.</p>' },
   { type: 'choix', q: 'Quelle relation relie l\'énergie E d\'un photon à la fréquence f de l\'onde ?',
-    options: [o('ok', 'E = h × f'), o('div', 'E = h / f'), o('inv', 'E = f / h'), o('lam', 'E = h × λ')], bonne: 'ok',
-    indices: { div: 'Plus la fréquence est grande, plus l\'énergie est grande : on multiplie.', inv: 'C\'est h, la constante de Planck, qui multiplie f.', lam: 'Avec la longueur d\'onde : E = h × c / λ.' },
-    solution: '<p><b>E = h × f</b>, avec h = 6,63 × 10<sup>−34</sup> J·s la constante de Planck (chapitre 10).</p>' },
+    options: [o('ok', 'E = h × f'), o('div', 'E = h / f'), o('inv', 'E = f / h'), o('lam', 'E = h × λ')], bonne: 'ok',
+    indices: { div: 'Plus la fréquence est grande, plus l\'énergie est grande : on multiplie.', inv: 'C\'est h, la constante de Planck, qui multiplie f.', lam: 'Avec la longueur d\'onde : E = h × c / λ.' },
+    solution: '<p><b>E = h × f</b>, avec h = 6,63 × 10<sup>−34</sup> J·s la constante de Planck (chapitre 10).</p>' },
   { type: 'choix', colonne: true, q: '7. Pourquoi peut-on écrire « rayonnement de très haute fréquence, <b>donc</b> de grande énergie » ?',
-    options: [o('ok', 'Car E = h × f : l\'énergie d\'un photon est proportionnelle à la fréquence'), o('vite', 'Car une onde de haute fréquence va plus vite'), o('pen', 'Car le rayonnement γ (gamma) est pénétrant')], bonne: 'ok',
-    indices: { vite: 'Toutes les ondes électromagnétiques vont à la même vitesse dans le vide, c = 3,00 × 10<sup>8</sup> m·s<sup>−1</sup>.', pen: 'C\'est une conséquence de sa grande énergie, pas une explication.' },
-    solution: '<p>E = h × f : si f est très grande (plus de 10<sup>18</sup> Hz), l\'énergie de chaque photon est très grande.</p>' },
+    options: [o('ok', 'Car E = h × f : l\'énergie d\'un photon est proportionnelle à la fréquence'), o('vite', 'Car une onde de haute fréquence va plus vite'), o('pen', 'Car le rayonnement γ (gamma) est pénétrant')], bonne: 'ok',
+    indices: { vite: 'Toutes les ondes électromagnétiques vont à la même vitesse dans le vide, c = 3,00 × 10<sup>8</sup> m·s<sup>−1</sup>.', pen: 'C\'est une conséquence de sa grande énergie, pas une explication.' },
+    solution: '<p>E = h × f : si f est très grande (plus de 10<sup>18</sup> Hz), l\'énergie de chaque photon est très grande.</p>' },
 ];
 
 RAD.question(document.getElementById('questions'), { parties }, {

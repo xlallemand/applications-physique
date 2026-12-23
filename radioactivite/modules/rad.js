@@ -496,7 +496,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : relis le cours, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${opts.revoir ? `<a class="btn-secondary" style="text-decoration:none" href="${opts.revoir.href}">${opts.revoir.label}</a>` : ''}
@@ -695,8 +695,8 @@
           if (!faux) continue;
           const ici = faux.c, autre = ici === 'g' ? 'd' : 'g', nomCote = ici === 'g' ? 'à gauche' : 'à droite', nomAutre = ici === 'g' ? 'à droite' : 'à gauche';
           const voulu = somme(autre, k, vals), obtenu = somme(ici, k, vals);
-          h = `Conservation de ${k === 'A' ? 'A (nombre de nucléons)' : 'Z (nombre de charge)'} : la somme des ${k} ${nomCote} doit valoir <b>${signe(voulu)}</b>, comme ${nomAutre}. Avec tes nombres, elle vaut ${sommeTxt(ici, k, vals)} = ${signe(obtenu)}.`;
-          if (k === 'Z' && cotes[ici].some(x => x !== 'γ' && x.s === 'e')) h += ' Attention au signe : l\'électron compte pour Z = −1, le positron pour Z = +1.';
+          h = `Conservation de ${k === 'A' ? 'A (nombre de nucléons)' : 'Z (nombre de charge)'} : la somme des ${k} ${nomCote} doit valoir <b>${signe(voulu)}</b>, comme ${nomAutre}. Avec tes nombres, elle vaut ${sommeTxt(ici, k, vals)} = ${signe(obtenu)}.`;
+          if (k === 'Z' && cotes[ici].some(x => x !== 'γ' && x.s === 'e')) h += ' Attention au signe : l\'électron compte pour Z = −1, le positron pour Z = +1.';
           break;
         }
       }
@@ -711,14 +711,14 @@
       const x = symbole, part = typeDe(x);
       grille = el('div', 'rad-choixs');
       if (part) {
-        grille.innerHTML = `<p class="rad-choixs-t">Quelle particule a A = ${x.A} et Z = ${signe(x.Z)} ?</p><div class="ph-choix">${
+        grille.innerHTML = `<p class="rad-choixs-t">Quelle particule a A = ${x.A} et Z = ${signe(x.Z)} ?</p><div class="ph-choix">${
           Object.keys(PARTICULES).map(k => `<button type="button" class="btn-secondary" data-k="${k}">${nucDe(PARTICULES[k])}&nbsp; ${PARTICULES[k].nom}</button>`).join('')}</div>`;
       } else {
         // extrait de 12 éléments consécutifs contenant Z (à une place au hasard)
         const nb = 12, debut = Math.max(1, Math.min(ELEMENTS.length - nb, x.Z - entre(2, nb - 3)));
         let cases12 = '';
-        for (let z = debut; z < debut + nb; z++) cases12 += `<button type="button" class="rad-elt" data-z="${z}" aria-label="${nomDe(z)}, Z = ${z}"><span class="rad-elt-z">${z}</span><span class="rad-elt-s">${symboleDe(z)}</span><span class="rad-elt-n">${nomDe(z)}</span></button>`;
-        grille.innerHTML = `<p class="rad-choixs-t">Extrait de la classification : trouve l'élément de numéro atomique Z = ${x.Z}.</p><div class="rad-elts">${cases12}</div>`;
+        for (let z = debut; z < debut + nb; z++) cases12 += `<button type="button" class="rad-elt" data-z="${z}" aria-label="${nomDe(z)}, Z = ${z}"><span class="rad-elt-z">${z}</span><span class="rad-elt-s">${symboleDe(z)}</span><span class="rad-elt-n">${nomDe(z)}</span></button>`;
+        grille.innerHTML = `<p class="rad-choixs-t">Extrait de la classification : trouve l'élément de numéro atomique Z = ${x.Z}.</p><div class="rad-elts">${cases12}</div>`;
       }
       suite.appendChild(grille);
       grille.querySelectorAll('button').forEach(b => {
@@ -729,8 +729,8 @@
           b.classList.add('faux'); b.disabled = true;
           if (part) {
             const p = PARTICULES[b.dataset.k];
-            api.erreur(`${nucDe(p)} a A = ${p.A} et Z = ${signe(p.Z)}. Compare avec les nombres trouvés : A = ${x.A} et Z = ${signe(x.Z)}.`);
-          } else api.erreur(`${cap(nomDe(+b.dataset.z))} a pour numéro atomique Z = ${b.dataset.z}. C'est Z (le nombre de protons) qui fixe l'élément : cherche Z = ${x.Z}.`);
+            api.erreur(`${nucDe(p)} a A = ${p.A} et Z = ${signe(p.Z)}. Compare avec les nombres trouvés : A = ${x.A} et Z = ${signe(x.Z)}.`);
+          } else api.erreur(`${cap(nomDe(+b.dataset.z))} a pour numéro atomique Z = ${b.dataset.z}. C'est Z (le nombre de protons) qui fixe l'élément : cherche Z = ${x.Z}.`);
         };
       });
       setTimeout(() => grille.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
@@ -826,10 +826,10 @@
       }
       // diagnostics ciblés
       const d = [];
-      if (faux.includes('N')) d.push(v.N === l.A + l.Z ? 'Neutrons = A − Z (nucléons moins protons), pas A + Z.' : v.N === l.A ? 'A compte tous les nucléons : pour les seuls neutrons, retire les Z protons.' : 'Nombre de neutrons = A − Z.');
-      if (faux.includes('A')) d.push(inc.includes('N') ? 'A est écrit dans le nom de l\'isotope (oxygène 16 : A = 16) et en haut du symbole.' : 'A = nombre de protons + nombre de neutrons.');
+      if (faux.includes('N')) d.push(v.N === l.A + l.Z ? 'Neutrons = A − Z (nucléons moins protons), pas A + Z.' : v.N === l.A ? 'A compte tous les nucléons : pour les seuls neutrons, retire les Z protons.' : 'Nombre de neutrons = A − Z.');
+      if (faux.includes('A')) d.push(inc.includes('N') ? 'A est écrit dans le nom de l\'isotope (oxygène 16 : A = 16) et en haut du symbole.' : 'A = nombre de protons + nombre de neutrons.');
       if (faux.includes('Z')) d.push('Z est fixé par l\'élément : tous les isotopes d\'un même élément ont le même Z.');
-      if (faux.includes('n') || faux.includes('s')) d.push(`C'est Z qui fixe l'élément${inc.includes('Z') ? '' : ` : cherche celui de numéro atomique Z = ${l.Z}`}${opts.donnees ? ' (voir les données)' : ''}.`);
+      if (faux.includes('n') || faux.includes('s')) d.push(`C'est Z qui fixe l'élément${inc.includes('Z') ? '' : ` : cherche celui de numéro atomique Z = ${l.Z}`}${opts.donnees ? ' (voir les données)' : ''}.`);
       api.erreur(`${faux.length > 1 ? 'Les cases en rouge sont fausses.' : 'La case en rouge est fausse.'} ${d.join(' ')}`);
       secouer(tr);
     }
@@ -945,7 +945,7 @@
     const mode = def.mode || 'demi', sym = def.sym || 'N';
     const cible = mode === 'demi' ? def.y0 / 2 : def.cible;
     const tc = tPour(def, cible);
-    const rep = Object.assign({ label: mode === 'demi' ? 't<sub>1/2</sub> =' : 't =', unite: '', facteur: 1 }, def.rep);
+    const rep = Object.assign({ label: mode === 'demi' ? 't<sub>1/2</sub> =' : 't =', unite: '', facteur: 1 }, def.rep);
     const yNom = mode === 'demi' ? `${sym}<tspan dy="4" font-size="10">0</tspan><tspan dy="-4">/2</tspan>` : `${sym}`;
     const st = { phase: 1, y: def.y.max * .85, t: def.x.min || 0, drag: null };
     st.y = Math.round(st.y / def.y.fin) * def.y.fin;
@@ -955,7 +955,7 @@
     zone.appendChild(box);
     const figz = box.querySelector('.rad-lect-fig'), consigne = box.querySelector('.rad-lect-consigne'), val = box.querySelector('.rad-lect-val'), fls = box.querySelector('.rad-lect-fl'), repz = box.querySelector('.rad-lect-rep');
     let G = null, svg = null, dyn = null, largeur = 0;
-    const yTxt = v => `${sym} = ${fmt(nb1(v))}`;
+    const yTxt = v => `${sym} = ${fmt(nb1(v))}`;
     function dessiner() {
       const W = Math.max(280, Math.min(640, Math.round(figz.clientWidth || 600)));
       if (W === largeur && svg) return majDyn();
@@ -973,12 +973,12 @@
       const Y = py(st.y);
       let s = `<line x1="${f1(px(x0))}" y1="${f1(Y)}" x2="${f1(st.phase === 1 ? px(def.x.max) : px(st.t))}" y2="${f1(Y)}" class="rad-lecture${st.phase === 1 ? ' guide' : ''}"/>`;
       if (st.phase >= 3) s += `<line x1="${f1(px(st.t))}" y1="${f1(Y)}" x2="${f1(px(st.t))}" y2="${f1(py(y0))}" class="rad-lecture"/><circle cx="${f1(px(st.t))}" cy="${f1(py(y0))}" r="4" class="rad-point"/>`;
-      if (st.phase >= 2) s += `<text x="${f1(px(x0) + 6)}" y="${f1(Y + (mode === 'demi' ? 16 : -7))}" class="rad-txt">${mode === 'demi' ? yNom : `${sym} = ${fmt(nb1(cible))}`}</text>`;
+      if (st.phase >= 2) s += `<text x="${f1(px(x0) + 6)}" y="${f1(Y + (mode === 'demi' ? 16 : -7))}" class="rad-txt">${mode === 'demi' ? yNom : `${sym} = ${fmt(nb1(cible))}`}</text>`;
       if (st.phase === 1) s += `<circle cx="${f1(px(x0) + 10)}" cy="${f1(Y)}" r="9" class="rad-poignee-v"/><circle cx="${f1(px(x0) + 10)}" cy="${f1(Y)}" r="24" class="rad-prise" data-p="y"/>`;   // à droite de l'axe : ne cache pas les graduations
       else if (st.phase === 2) s += `<circle cx="${f1(px(st.t))}" cy="${f1(Y)}" r="9" class="rad-poignee-v"/><circle cx="${f1(px(st.t))}" cy="${f1(Y)}" r="24" class="rad-prise" data-p="t"/>`;
       else s += `<circle cx="${f1(px(st.t))}" cy="${f1(Y)}" r="5" class="rad-point"/>`;
       dyn.innerHTML = s;
-      val.innerHTML = st.phase === 1 ? yTxt(st.y) : st.phase === 2 ? `t = ${fmt(nb1(st.t))}` : '';
+      val.innerHTML = st.phase === 1 ? yTxt(st.y) : st.phase === 2 ? `t = ${fmt(nb1(st.t))}` : '';
     }
     function brancher() {
       // iOS : pas de défilement de la page quand le geste commence sur une poignée
@@ -1024,7 +1024,7 @@
       if (bVal) bVal.fermer();
       boutons();
       if (st.phase === 1) consigne.innerHTML = mode === 'demi'
-        ? `<b>1.</b> Lis la valeur initiale ${sym}<sub>0</sub> (à t = 0), puis place <b>${sym}<sub>0</sub>/2</b> sur l'axe vertical : glisse la poignée ou utilise ▲ ▼.`
+        ? `<b>1.</b> Lis la valeur initiale ${sym}<sub>0</sub> (à t = 0), puis place <b>${sym}<sub>0</sub>/2</b> sur l'axe vertical : glisse la poignée ou utilise ▲ ▼.`
         : `<b>1.</b> Place la valeur <b>${def.cibleTxt || fmt(cible)}</b> sur l'axe vertical : glisse la poignée ou utilise ▲ ▼.`;
       else if (st.phase === 2) consigne.innerHTML = '<b>2.</b> Reporte sur la courbe : glisse le point vers la droite jusqu\'à la courbe (ou ◀ ▶).';
       else consigne.innerHTML = '<b>3.</b> Reporte sur l\'axe des temps et lis la date.';
@@ -1067,8 +1067,8 @@
         let h;
         if (mode === 'valeur') h = `Place la valeur de l'énoncé, ${def.cibleTxt || fmt(cible)}, en t'aidant des graduations de l'axe vertical (${def.y.titre}).`;
         else if (Math.abs(st.y - def.y0) <= def.y.fin / 2) h = `C'est la valeur initiale ${sym}<sub>0</sub> : divise-la par 2.`;
-        else if (Math.abs(st.y - def.y0 / 4) <= def.y.fin / 2) h = `Tu as divisé ${sym}<sub>0</sub> par 4 : pour une demi-vie, on divise par 2.`;
-        else h = `Lis d'abord ${sym}<sub>0</sub>, la valeur de la courbe à t = 0, puis divise-la par 2.`;
+        else if (Math.abs(st.y - def.y0 / 4) <= def.y.fin / 2) h = `Tu as divisé ${sym}<sub>0</sub> par 4 : pour une demi-vie, on divise par 2.`;
+        else h = `Lis d'abord ${sym}<sub>0</sub>, la valeur de la courbe à t = 0, puis divise-la par 2.`;
         api.erreur(h);
         secouer(figz);
         return;
@@ -1105,7 +1105,7 @@
         { nom: 'Les trois types de radioactivité', slug: 'types', cours: 'module_2a_cours', noms: { cours: 'Cours : les trois types de radioactivité' } },
         { nom: 'Équations de désintégration', slug: 'equations', cours: 'module_2b_cours', noms: { cours: 'Cours : équations de désintégration' } },
         { nom: 'Types et équations', questions: 'module_2_questions' }] },
-    { n: 3, titre: 'Activité d\'un échantillon', desc: 'Désintégrations par seconde, becquerel, A = −dN/dt, conversions', fiche: 'fiche_3',
+    { n: 3, titre: 'Activité d\'un échantillon', desc: 'Désintégrations par seconde, becquerel, A = −dN/dt, conversions', fiche: 'fiche_3',
       parties: [{ nom: 'Activité', cours: 'module_3_cours', questions: 'module_3_questions' }] },
     { n: 4, titre: 'Demi-vie', desc: 'Définition, N<sub>0</sub>/2<sup>n</sup>, lecture graphique de t<sub>1/2</sub>, âge d\'un échantillon', fiche: 'fiche_4',
       sousModules: true,
@@ -1113,11 +1113,11 @@
         { nom: 'La demi-vie', slug: 'definition', cours: 'module_4a_cours', noms: { cours: 'Cours : la demi-vie' } },
         { nom: 'Lecture graphique', slug: 'graphique', cours: 'module_4b_cours', noms: { cours: 'Cours : lire une demi-vie sur un graphique' } },
         { nom: 'Demi-vie', questions: 'module_4_questions' }] },
-    { n: 5, titre: 'Décroissance exponentielle et calcul de t', desc: 'N(t) = N<sub>0</sub> e<sup>−λt</sup>, A(t) = A<sub>0</sub> e<sup>−λt</sup>, isoler t avec ln', fiche: 'fiche_5',
+    { n: 5, titre: 'Décroissance exponentielle et calcul de t', desc: 'N(t) = N<sub>0</sub> e<sup>−λt</sup>, A(t) = A<sub>0</sub> e<sup>−λt</sup>, isoler t avec ln', fiche: 'fiche_5',
       sousModules: true,
       parties: [
         { nom: 'La loi de décroissance', slug: 'loi', cours: 'module_5a_cours', noms: { cours: 'Cours : la loi de décroissance' } },
-        { nom: 'Simulateur', externe: { app: 'decroissance-radioactive', page: 'index', nom: 'Simulateur : désintégration radioactive', appNom: 'Désintégration radioactive' } },
+        { nom: 'Simulateur', externe: { app: 'decroissance-radioactive', page: 'index', nom: 'Simulateur : désintégration radioactive', appNom: 'Désintégration radioactive' } },
         { nom: 'Isoler t', slug: 'isoler', cours: 'module_5b_cours', noms: { cours: 'Cours : isoler t avec ln' } },
         { nom: 'Calculer t', slug: 'calcul', cours: 'module_5c_cours', noms: { cours: 'Cours : calculer t' } },
         { nom: 'Décroissance exponentielle', questions: 'module_5_questions' }] },

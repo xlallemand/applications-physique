@@ -17,7 +17,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 2 · COURS 1 / 2</span>
+    <span class="er-badge">MODULE 2 · COURS 1 / 2</span>
     <h2 class="er-titre">Les trois types de radioactivité</h2>
     <p class="er-contexte">Un noyau radioactif se désintègre en émettant une particule : un <b>noyau d'hélium</b> (α, alpha), un <b>électron</b> (β<sup>−</sup>, bêta moins) ou un <b>positron</b> (β<sup>+</sup>, bêta plus). Tu vas apprendre ce tableau par cœur et reconnaître la particule dans une équation.</p>
   </div>
@@ -67,8 +67,8 @@ function etape1(c) {
     particule('plus'),
     { titre: 'Quel symbole ?', parties: [{ type: 'choix', q: 'Quel est le symbole du positron ?',
       options: [o('ok', L(nuc(0, 1, 'e'))), o('em', L(nuc(0, -1, 'e'))), o('he', L(nuc(4, 2, 'He')))], bonne: 'ok',
-      indices: { em: 'Z = −1 : c\'est l\'électron, de charge négative. Le positron a une charge positive.', he: 'C\'est le noyau d\'hélium, la particule α (alpha).' },
-      solution: `Le positron : ${L(nuc(0, 1, 'e'))} (A = 0, Z = +1).` }] },
+      indices: { em: 'Z = −1 : c\'est l\'électron, de charge négative. Le positron a une charge positive.', he: 'C\'est le noyau d\'hélium, la particule α (alpha).' },
+      solution: `Le positron : ${L(nuc(0, 1, 'e'))} (A = 0, Z = +1).` }] },
   ]);
   return carte;
 }
