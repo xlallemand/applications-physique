@@ -651,7 +651,9 @@ window.SUIVI = {
    "dossier": "spectres-etoiles",
    "titre": "Spectres et étoiles",
    "groupe": "Autres applications",
-   "etape": "a-auditer"
+   "etape": "choix",
+   "prefixe": "SE",
+   "note": "6 propositions"
   }
  ],
  "jauge": [
