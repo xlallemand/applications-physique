@@ -215,10 +215,10 @@ window.SUIVI = {
    "dossier": "lewis",
    "titre": "Schémas de Lewis",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "LE",
-   "note": "Premier tour : 3 validées, 0 à modifier, 0 refusées",
-   "depart": "3a014a6"
+   "depart": "3a014a6",
+   "note": "3 modifications"
   },
   {
    "dossier": "equilibrer-reactions",

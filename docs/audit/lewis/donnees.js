@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "lewis",
  "titre": "Audit : schémas de Lewis",
  "date": "22/12/2026, branche TSpe",
- "resume": "<p>Très bonne application : atomes, construction, vérification et complétion, avec un diagnostic précis pour chaque erreur, aucune erreur de chimie relevée. Pour la Tle spé, il manque les ions et la lacune électronique.</p><p><b>3 propositions</b> (LE-01 à LE-03). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>3 modifications réalisées</b>. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : 7 pages sans erreur à 390 et 1280 px, les 6 édifices de la nouvelle manipulation faits en entier aux deux largeurs. Il reste 19 espaces insécables manquantes dans le tableau périodique, qui vient de l'application « Classification périodique » (non touchée). Non testé : téléphone réel, Safari sur iPhone.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture de tous les textes et diagnostics du code, et de plusieurs tirages de l'entraînement.",
   "Module 1 joué à 390 px pour les six atomes (H, C, N, O, S, Cl) : enchaînement, tableau récapitulatif conservé au rechargement.",
@@ -21,11 +21,12 @@ window.AUDIT = {
    "prop": "Une manipulation « Ions et lacune (1re et Tle) » : compter les électrons de l'atome dans l'édifice, en déduire sa charge, repérer une lacune ; 6 situations avec les outils existants.",
    "ou": "nouvelle page, lw-schema.js",
    "page": "modules/module_2_manip.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "fa92241",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Module 5, « Ions et lacune (1re et Tle) » : H<sub>3</sub>O<sup>+</sup>, HO<sup>−</sup>, NH<sub>4</sub><sup>+</sup>, HCO<sub>2</sub><sup>−</sup> (ion carboxylate), BF<sub>3</sub>, AlCl<sub>3</sub>. Pour chaque atome : électrons de valence de l'atome seul, électrons dans l'édifice (1 par liaison, 2 par doublet non liant), charge ; puis toucher l'atome qui a une lacune, ou « Aucune lacune ». La charge s'écrit sur le schéma, la lacune est un petit rectangle vide."
   },
   {
    "id": "LE-02",
@@ -37,11 +38,12 @@ window.AUDIT = {
    "prop": "Écrire « d'eau », « d'ammoniac », et garder « de » pour les autres noms.",
    "ou": "series.js",
    "page": "modules/module_4_questions.html",
-   "commit": "",
+   "commit": "ff08267",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« Construis la molécule d'eau », « d'ammoniac », « de méthane »."
   },
   {
    "id": "LE-03",
@@ -53,11 +55,13 @@ window.AUDIT = {
    "prop": "Correction automatique des fichiers.",
    "ou": "lw.js, lw-schema.js, verifier.js",
    "page": "modules/module_1_manip.html",
-   "commit": "",
+   "commit": "4fd7fdd",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Espaces ajoutées dans les fichiers de l'application."
   }
- ]
+ ],
+ "phase": "resultat"
 };
