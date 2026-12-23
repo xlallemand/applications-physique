@@ -180,10 +180,19 @@
   // valeur affichée par « Afficher la réponse »
   function affichage(p) {
     if (p.affiche) return p.affiche;
+    if (p.entier || p.dec != null) return fmt(p.valeur, p.entier ? 0 : p.dec);
     if (p.cs) return cs(p.valeur, p.cs);
-    if (p.dec != null) return fmt(p.valeur, p.dec);
-    if (p.tol != null && p.tol >= 1e-4) return fmt(p.valeur, Math.max(0, Math.ceil(-Math.log10(2 * p.tol) - 1e-9)));
-    return fmt(p.valeur);
+    const v = p.valeur, n = (/(\d|deux|trois) chiffres significatifs(?! au plus)/.exec(p.q || '') || [])[1];
+    if (n && v) {                                              // « 2 chiffres significatifs » : 3,0 et pas 3
+      const k = { deux: 2, trois: 3 }[n] || +n, r = +v.toPrecision(k), d = k - 1 - Math.floor(Math.log10(Math.abs(r)) + 1e-9);
+      return d > 0 ? fmt(r, d) : fmt(r);
+    }
+    if (p.tol != null && p.tol >= 1e-4) {                      // zéros inutiles retirés (14 et pas 14,00), sauf arrondi demandé
+      const d = Math.max(0, Math.ceil(-Math.log10(2 * p.tol) - 1e-9));
+      return !/dixième|centième|décimale/.test(p.q || '') && Math.abs(+v.toFixed(d) - v) < 1e-9 ? fmt(v) : fmt(v, d);
+    }
+    // sinon : la valeur exacte si elle est courte, 3 chiffres significatifs si elle ne l'est pas
+    return Number.isInteger(v) || p.tol != null || p.rel < .005 || Math.abs(v - +v.toPrecision(4)) < 1e-9 * Math.abs(v) ? fmt(v) : fmt(+v.toPrecision(3));
   }
 
   // Valeur numérique : p.label, p.valeur, p.tol (écart absolu) ou p.rel (écart relatif), p.unite, p.diag(v), p.indice
@@ -675,7 +684,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : relis le cours, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${opts.revoir ? `<a class="btn-secondary" style="text-decoration:none" href="${opts.revoir.href}">${opts.revoir.label}</a>` : ''}
@@ -891,10 +900,10 @@
     if (o.couple) {
       g += `<line x1="10" y1="${cy + R}" x2="290" y2="${cy + R}" class="rot-action"/>`;
       g += fl(cx, cy + R, cx + 72, cy + R, 'rot-f') + nomSVG('F', cx + 56, cy + R + 26, '2');
-      g += cote(262, cy - R, 262, cy + R) + `<text x="270" y="${cy + 5}" class="rot-t-pt">D = 30 cm</text>`;
+      g += cote(248, cy - R, 248, cy + R) + `<text x="255" y="${cy + 5}" class="rot-t-pt">D = 30 cm</text>`;
     } else {
       g += `<line x1="${cx}" y1="${cy}" x2="${cx + R + 30}" y2="${cy}" class="rot-ref"/>`;
-      g += cote(cx + R + 22, cy - R, cx + R + 22, cy) + `<text x="${cx + R + 30}" y="${cy - R / 2 + 5}" class="rot-t-pt">d = 15 cm</text>`;
+      g += cote(cx + R + 22, cy - R, cx + R + 22, cy) + `<text x="${cx + R + 30}" y="${cy - R / 2 + 5}" class="rot-t-pt">d = 15 cm</text>`;
       g += `<text x="${cx + R + 30}" y="${cy - R / 2 + 22}" class="rot-t">(rayon)</text>`;
     }
     g += `<text x="${cx}" y="${cy + 34}" text-anchor="middle" class="rot-t-pt">O</text>`;
@@ -930,7 +939,7 @@
     g += `<line x1="${f1(ax)}" y1="${f1(ay)}" x2="${ox}" y2="${oy}" class="rot-cle-trait"/>`;
     g += `<polygon points="${[0, 60, 120, 180, 240, 300].map(a => `${f1(ox + 13 * Math.cos(rad(a)))},${f1(oy - 13 * Math.sin(rad(a)))}`).join(' ')}" class="rot-ecrou"/><circle cx="${ox}" cy="${oy}" r="3.5" class="rot-pt"/>`;
     g += `<path d="${arc(ox, oy, 46, 180 - al, 180)}" class="rot-angle"/>`;
-    g += `<text x="${f1(ox - 62)}" y="${f1(oy - 8)}" text-anchor="end" class="rot-t-grec">α = ${fmt(al)}°</text>`;
+    g += `<text x="${f1(ox - 62)}" y="${f1(oy - 8)}" text-anchor="end" class="rot-t-grec">α = ${fmt(al)}°</text>`;
     g += fl(ax, ay, ax, ay + 62, 'rot-f') + nomSVG(o.F || 'F', ax - 18, ay + 52);
     g += `<circle cx="${f1(ax)}" cy="${f1(ay)}" r="4" class="rot-pt"/><text x="${f1(ax + 8)}" y="${f1(ay - 8)}" class="rot-t-pt">A</text>`;
     g += `<text x="${f1((ax + ox) / 2 + 12)}" y="${f1((ay + oy) / 2 - 12)}" text-anchor="middle" class="rot-t-pt">${o.OA || 'OA'}</text>`;
@@ -986,7 +995,7 @@
      ▶ fait avancer Δt en temps réel (pas d'animation si prefers-reduced-motion).
      ============================================================ */
   function reglageHTML(cle, nom, min, max, pas, val) {
-    return `<label class="rot-reglage" data-r="${cle}"><span class="rot-reglage-nom">${nom} = <b data-v="${cle}"></b></span>
+    return `<label class="rot-reglage" data-r="${cle}"><span class="rot-reglage-nom">${nom} = <b data-v="${cle}"></b></span>
       <input type="range" min="${min}" max="${max}" step="${pas}" value="${val}" aria-label="${nom.replace(/<[^>]+>/g, '')}"></label>`;
   }
   function disque(zone, o, api) {
@@ -1003,7 +1012,7 @@
         ${fixe.dt ? '' : reglageHTML('dt', 'Δt (s)', 0, 10, .1, st.dt)}
       </div>
       <div class="rot-boutons">${reduit() ? '' : '<button type="button" class="btn-small" data-a="jouer">▶ Faire tourner</button>'}
-        <button type="button" class="btn-small" data-a="zero">↺ Δt = 0</button></div>`;
+        <button type="button" class="btn-small" data-a="zero">↺ Δt = 0</button></div>`;
     zone.appendChild(d);
     const scene = d.querySelector('[data-a="scene"]'), lect = d.querySelector('.rot-disque-lect');
     const bJouer = d.querySelector('[data-a="jouer"]'), bZero = d.querySelector('[data-a="zero"]');
@@ -1029,7 +1038,7 @@
         g += `<line x1="${cx}" y1="${cy}" x2="${f1(cx + Rd * Math.cos(a))}" y2="${f1(cy - Rd * Math.sin(a))}" class="rot-rayon-fin"/>`;
       }
       // repère de départ
-      g += `<line x1="${cx}" y1="${cy}" x2="${cx + Rd + 10}" y2="${cy}" class="rot-depart"/><text x="${cx + Rd - 2}" y="${cy + 16}" text-anchor="end" class="rot-t">départ</text>`;
+      g += `<line x1="${cx}" y1="${cy}" x2="${cx + Rd + 10}" y2="${cy}" class="rot-depart"/><text x="${cx + Rd - 10}" y="${cy + 34}" text-anchor="end" class="rot-t">départ</text>`;
       // le point P, à la distance R, et sa vitesse (tangente, dans le sens de rotation)
       const r = st.R * k, px = cx + r * Math.cos(th), py = cy - r * Math.sin(th);
       g += `<line x1="${cx}" y1="${cy}" x2="${f1(px)}" y2="${f1(py)}" class="rot-bras"/>`;
@@ -1043,9 +1052,9 @@
       // lectures
       const T = DEUX_PI / st.omega;
       Object.keys(entrees).forEach(k2 => { d.querySelector(`[data-v="${k2}"]`).textContent = k2 === 'dt' ? fmt(st.dt, 1) : fmt(st[k2], 2); });
-      lect.innerHTML = `<p>θ = ω × Δt = ${fmt(st.omega, 2)} × ${fmt(st.dt, 1)} = <b>${fmt(th, 2)} rad</b> <span class="rot-gris">(${fmt(tours, 2)} tour${tours >= 2 ? 's' : ''})</span></p>
-        <p>T = 2π / ω = <b>${fmt(T, 2)} s</b> · f = 1 / T = <b>${fmt(1 / T, 3)} Hz</b></p>
-        <p>v = R × ω = ${fmt(st.R, 2)} × ${fmt(st.omega, 2)} = <b>${fmt(v, 3)} m/s</b></p>`;
+      lect.innerHTML = `<p>θ = ω × Δt = ${fmt(st.omega, 2)} × ${fmt(st.dt, 1)} = <b>${fmt(th, 2)} rad</b> <span class="rot-gris">(${fmt(tours, 2)} tour${tours >= 2 ? 's' : ''})</span></p>
+        <p>T = 2π / ω = <b>${fmt(T, 2)} s</b> · f = 1 / T = <b>${fmt(1 / T, 3)} Hz</b></p>
+        <p>v = R × ω = ${fmt(st.R, 2)} × ${fmt(st.omega, 2)} = <b>${fmt(v, 3)} m/s</b></p>`;
     }
     // ▶ : Δt avance en temps réel (jusqu'à 10 s)
     function boucle(t) {
@@ -1112,17 +1121,17 @@
   const FACTEURS = ['2π', 'π', '360'];
   function lignesFraction(o) {
     const N = o.valeur, S = fmt(N), pr = (x, y) => proche(x, y, .015);
-    const facteur = (k, verbe) => (k === 'π' ? `1 tour = <b>2π</b> rad (π rad, c'est un demi-tour) : on ${verbe} par 2π.`
-      : k === '360' ? `360 est le nombre de <b>degrés</b> dans un tour ; en radians, 1 tour = 2π rad : on ${verbe} par 2π.` : '');
+    const facteur = (k, verbe) => (k === 'π' ? `1 tour = <b>2π</b> rad (π rad, c'est un demi-tour) : on ${verbe} par 2π.`
+      : k === '360' ? `360 est le nombre de <b>degrés</b> dans un tour ; en radians, 1 tour = 2π rad : on ${verbe} par 2π.` : '');
     if (o.sens === 'trmin') {
       const w = N * DEUX_PI / 60;
       return [
-        { debut: `${S} tr/min =`, jetons: [{ fr: [[{ n: 'a' }, ' tours'], [{ n: 'b' }, ' min']] }], v: { a: N, b: 1 },
+        { debut: `${S} tr/min =`, jetons: [{ fr: [[{ n: 'a' }, ' tours'], [{ n: 'b' }, ' min']] }], v: { a: N, b: 1 },
           diag: x => (x.a === 1 && x.b === N ? 'Le nombre de tours va en haut (numérateur), la durée de 1 min en bas (dénominateur).'
             : x.a !== N ? `En haut : le nombre de tours, ${S}.` : 'En bas : la durée, 1 min.') },
         { debut: '=', jetons: [{ fr: [[{ n: 'c' }, ' × ', { c: 'k' }, ' rad'], [{ n: 'd' }, ' s']] }], v: { c: N, k: '2π', d: 60 },
-          diag: x => facteur(x.k, 'multiplie') || (pr(x.d, 1 / 60) ? '1 min = 60 s (et non 1/60 s) : en bas, on écrit 60 s.'
-            : x.d !== 60 ? '1 min = <b>60 s</b> : en bas, on écrit 60 s.' : `En haut : ${S} tours = ${S} × 2π rad.`) },
+          diag: x => facteur(x.k, 'multiplie') || (pr(x.d, 1 / 60) ? '1 min = 60 s (et non 1/60 s) : en bas, on écrit 60 s.'
+            : x.d !== 60 ? '1 min = <b>60 s</b> : en bas, on écrit 60 s.' : `En haut : ${S} tours = ${S} × 2π rad.`) },
         { debut: '≈', jetons: [{ n: 'e', rel: .01, aff: cs(w, 3) }, ' rad/s'], v: { e: w },
           diag: x => (pr(x.e, N * DEUX_PI * 60) ? 'Les 60 s sont en bas : on <b>divise</b> par 60.'
             : pr(x.e, N * Math.PI / 60) ? 'Un tour vaut 2π rad, pas π.'
@@ -1135,15 +1144,15 @@
     }
     const n = N * 60 / DEUX_PI;
     return [
-      { debut: `${S} rad/s =`, jetons: [{ fr: [[{ n: 'a' }, ' rad'], [{ n: 'b' }, ' s']] }], v: { a: N, b: 1 },
+      { debut: `${S} rad/s =`, jetons: [{ fr: [[{ n: 'a' }, ' rad'], [{ n: 'b' }, ' s']] }], v: { a: N, b: 1 },
         diag: x => (x.a === 1 && x.b === N ? 'Les radians vont en haut (numérateur), la durée de 1 s en bas (dénominateur).'
           : x.a !== N ? `En haut : ${S} rad.` : 'En bas : la durée, 1 s.') },
-      { debut: '=', jetons: [{ fr: [[{ n: 'c' }, ' / ', { c: 'k' }, ' tours'], ['1 / ', { n: 'd' }, ' min']] }], v: { c: N, k: '2π', d: 60 },
-        diag: x => facteur(x.k, 'divise') || (x.d === 1 ? '1 s = 1 / 60 min : en bas, on écrit 1 / 60 min.'
-          : x.d !== 60 ? '1 min = 60 s, donc 1 s = 1 / <b>60</b> min.' : `En haut : ${S} rad = ${S} / 2π tours.`) },
-      { debut: `= ${S} × 60 / (2π) tr/min ≈`, jetons: [{ n: 'e', rel: .01, aff: fmt(Math.round(n)) }, ' tr/min'], v: { e: n },
+      { debut: '=', jetons: [{ fr: [[{ n: 'c' }, ' / ', { c: 'k' }, ' tours'], ['1 / ', { n: 'd' }, ' min']] }], v: { c: N, k: '2π', d: 60 },
+        diag: x => facteur(x.k, 'divise') || (x.d === 1 ? '1 s = 1 / 60 min : en bas, on écrit 1 / 60 min.'
+          : x.d !== 60 ? '1 min = 60 s, donc 1 s = 1 / <b>60</b> min.' : `En haut : ${S} rad = ${S} / 2π tours.`) },
+      { debut: `= ${S} × 60 / (2π) tr/min ≈`, jetons: [{ n: 'e', rel: .01, aff: fmt(Math.round(n)) }, ' tr/min'], v: { e: n },
         diag: x => (pr(x.e, N / DEUX_PI / 60) ? 'Diviser par 1/60, c\'est <b>multiplier</b> par 60.'
-          : pr(x.e, N * DEUX_PI * 60) || pr(x.e, N * DEUX_PI / 60) ? 'Un tour = 2π rad : on <b>divise</b> par 2π.'
+          : pr(x.e, N * DEUX_PI * 60) || pr(x.e, N * DEUX_PI / 60) ? 'Un tour = 2π rad : on <b>divise</b> par 2π.'
           : pr(x.e, N * 60 / Math.PI) ? 'Un tour vaut 2π rad, pas π.'
           : pr(x.e, N * 60) ? 'N\'oublie pas de diviser par 2π.'
           : `Calcule ${S} × 60 ÷ (2π) à la calculatrice.`) },
@@ -1323,9 +1332,9 @@
     function dessiner() {
       scene.innerHTML = sceneCle(st, Object.assign({}, o, { interactif: !fini }));
       const dd = brasLevier(st.a, st.beta), M = o.F * dd, s = Math.sin(rad(st.beta));
-      lect.innerHTML = `<p>OA = <b>${fmt(st.a * 100, 0)} cm</b> · bras de levier d = <b>${fmt(dd * 100, 1)} cm</b> = ${fmt(dd, 3)} m</p>
-        <p class="rot-cle-m">M = F × d = ${fmt(o.F)} N × ${fmt(dd, 3)} m = <b>${fmt(M, 2)} N·m</b></p>
-        <p class="rot-gris">${dd <= .003 ? 'La droite d\'action passe par l\'axe O : d = 0, donc M = 0. La force ne fait pas tourner la clé.'
+      lect.innerHTML = `<p>OA = <b>${fmt(st.a * 100, 0)} cm</b> · bras de levier d = <b>${fmt(dd * 100, 1)} cm</b> = ${fmt(dd, 3)} m</p>
+        <p class="rot-cle-m">M = F × d = ${fmt(o.F)} N × ${fmt(dd, 3)} m = <b>${fmt(M, 2)} N·m</b></p>
+        <p class="rot-gris">${dd <= .003 ? 'La droite d\'action passe par l\'axe O : d = 0, donc M = 0. La force ne fait pas tourner la clé.'
           : `La clé tourne dans le sens ${s > 0 ? '↺ (inverse des aiguilles d\'une montre)' : '↻ (des aiguilles d\'une montre)'}.`}</p>`;
       if (api) api.effacer();
     }
@@ -1479,7 +1488,7 @@
     (def.lectures || []).forEach(l => {
       s += `<path d="M${f1(X(l.x))},${h + Hh} V${f1(Y(l.y))} H${g}" class="ph-lecture" fill="none"/><circle cx="${f1(X(l.x))}" cy="${f1(Y(l.y))}" r="5" class="ph-point"/>`;
       if (l.tx) s += `<text x="${f1(X(l.x))}" y="${h + Hh - 6}" text-anchor="middle" class="rot-t-lect">${l.tx}</text>`;
-      if (l.ty) s += `<text x="${g + 6}" y="${f1(Y(l.y) - 6)}" class="rot-t-lect">${l.ty}</text>`;
+      if (l.ty) s += `<text x="${l.xty ? f1(X(l.xty)) : g + 6}" y="${f1(Y(l.y) - 6)}" class="rot-t-lect">${l.ty}</text>`;
     });
     (def.points || []).forEach(([x, y]) => { s += `<circle cx="${f1(X(x))}" cy="${f1(Y(y))}" r="5" class="ph-point"/>`; });
     (def.reperes || []).forEach(r => {
@@ -1613,11 +1622,11 @@
      PLAN DE L'APPLICATION ET NAVIGATION (voir assets/sommaire.js)
      ============================================================ */
   const PLAN = [
-    { n: 1, titre: 'Vitesse angulaire', desc: 'ω = θ / Δt, v = R × ω, période et fréquence, angle balayé', fiche: 'fiche_1',
+    { n: 1, titre: 'Vitesse angulaire', desc: 'ω = θ / Δt, v = R × ω, période et fréquence, angle balayé', fiche: 'fiche_1',
       parties: [{ nom: 'Vitesse angulaire', cours: 'module_1_cours', questions: 'module_1_questions' }] },
-    { n: 2, titre: 'Convertir tr/min et rad/s', desc: '1 tour = 2π rad et 1 min = 60 s : la méthode de la fraction', fiche: 'fiche_2',
+    { n: 2, titre: 'Convertir tr/min et rad/s', desc: '1 tour = 2π rad et 1 min = 60 s : la méthode de la fraction', fiche: 'fiche_2',
       parties: [{ nom: 'Convertir tr/min et rad/s', cours: 'module_2_cours', questions: 'module_2_questions' }] },
-    { n: 3, titre: 'Moment d\'une force et couple', desc: 'M = F × d, bras de levier, force oblique, couple de forces M = F × D', fiche: 'fiche_3',
+    { n: 3, titre: 'Moment d\'une force et couple', desc: 'M = F × d, bras de levier, force oblique, couple de forces M = F × D', fiche: 'fiche_3',
       parties: [{ nom: 'Moment d\'une force', slug: 'moment', cours: 'module_3a_cours' },
         { nom: 'Couple de forces', slug: 'couple', cours: 'module_3b_cours', questions: 'module_3_questions' }] },
     { n: 4, titre: 'Caractéristique d\'un moteur', desc: 'Couple maximal, fréquence à vide, zone utile, point de fonctionnement', fiche: 'fiche_4',
