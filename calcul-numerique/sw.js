@@ -20,7 +20,7 @@
    changer VERSION pour que l'ancien cache soit remplacé.
    ============================================================ */
 'use strict';
-const VERSION = 'calcnum-v1.3';     // préfixe propre à l'application : le service worker n'efface que ses anciens caches
+const VERSION = 'calcnum-v1.4';     // préfixe propre à l'application : le service worker n'efface que ses anciens caches
 const FICHIERS = [
   './', './index.html', './manifest.webmanifest',
   './modules/decouverte.html', './modules/seance.html', './modules/defi.html', './modules/suivi.html', './modules/fiches.html',

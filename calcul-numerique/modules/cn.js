@@ -28,6 +28,7 @@
                                    t : date en ms (unique), ok : 1 juste du premier coup, 0,5 juste après erreur, 0 solution affichée
      calcul-numerique-decouverte   { faits: [<numéro de l'étape>, …] }
      calcul-numerique-test         { themes: { <thème>: date }, acquis: { <id>: date } }
+     calcul-numerique-encours      séance ou test interrompu, à reprendre (modules/seance.js) ; propre à l'appareil
      calcul-numerique-defi         { n, meilleur: { j, t } } (modules/defi.js)
 
    API :
