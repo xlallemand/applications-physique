@@ -20,7 +20,7 @@
   <div class="er-card">
     <span class="er-badge">MODULE 2 · COURS</span>
     <h2 class="er-titre">Oxydants et réducteurs usuels</h2>
-    <p class="er-contexte">Quelques couples oxydant / réducteur reviennent souvent : eau de Javel, dioxygène, dichlore, acide ascorbique, dihydrogène, métaux. Les métaux des deux premières colonnes de la classification sont de bons réducteurs.</p>
+    <p class="er-contexte">Quelques couples oxydant / réducteur reviennent souvent : eau de Javel, dioxygène, dichlore, acide ascorbique, dihydrogène, métaux. Les métaux des deux premières colonnes de la classification sont de bons réducteurs.</p>
   </div>
   <div id="etapes"></div>
 </div>
@@ -42,15 +42,15 @@ function etape1(c_) {
   const carte = c_.carte('1. Rappel : l\'oxydoréduction');
   c_.ajouter(carte, `<div class="cours-bloc">
       <div class="cle"><p>Un <b>oxydant</b> capte des électrons ; un <b>réducteur</b> cède des électrons.</p>
-        <p>Couple oxydant / réducteur : Ox / Red, avec la demi-équation Ox + n ${E} = Red.</p>
+        <p>Couple oxydant / réducteur : Ox / Red, avec la demi-équation Ox + n ${E} = Red.</p>
         <p>Une réaction d'oxydoréduction est un transfert d'électrons du réducteur d'un couple vers l'oxydant d'un autre couple : on additionne les deux demi-équations, en faisant disparaître les électrons.</p></div>
       <div class="ph-lien-app"><p>Revois l'oxydoréduction en détail.</p><a class="btn-small" href="../../oxydoreduction-spe/index.html" target="_blank" rel="noopener">Oxydoréduction →</a></div>
     </div>
     ${exemple(`<p>Couples Cu<sup>2+</sup>/Cu et Zn<sup>2+</sup>/Zn :</p>
-      ${demo([`Cu<sup>2+</sup> + 2 ${E} = Cu`, '> Cu<sup>2+</sup> capte des électrons : c\'est l\'oxydant.', `Zn = Zn<sup>2+</sup> + 2 ${E}`, '> Zn cède des électrons : c\'est le réducteur.',
+      ${demo([`Cu<sup>2+</sup> + 2 ${E} = Cu`, '> Cu<sup>2+</sup> capte des électrons : c\'est l\'oxydant.', `Zn = Zn<sup>2+</sup> + 2 ${E}`, '> Zn cède des électrons : c\'est le réducteur.',
         `Cu<sup>2+</sup> + Zn → Cu + Zn<sup>2+</sup>`])}`)}`);
   c_.aToi(carte, [
-    { titre: 'Oxydant ou réducteur', enonce: `<p>Couple Fe<sup>3+</sup>/Fe<sup>2+</sup> : Fe<sup>3+</sup> + ${E} = Fe<sup>2+</sup></p>`, parties: [
+    { titre: 'Oxydant ou réducteur', enonce: `<p>Couple Fe<sup>3+</sup>/Fe<sup>2+</sup> : Fe<sup>3+</sup> + ${E} = Fe<sup>2+</sup></p>`, parties: [
       { type: 'choix', q: 'Dans ce couple, l\'oxydant est :', options: [o('3', 'Fe<sup>3+</sup>'), o('2', 'Fe<sup>2+</sup>')], bonne: '3',
         indice: 'L\'oxydant capte des électrons : il est du côté des électrons.', solution: '<p>Fe<sup>3+</sup> capte un électron : c\'est l\'oxydant.</p>' },
       { type: 'choix', q: 'Un réducteur :', options: [o('c', 'cède des électrons'), o('a', 'capte des électrons')], bonne: 'c',
@@ -61,12 +61,12 @@ function etape1(c_) {
 
 /* ---------- 2. Couples à connaître ---------- */
 const COUPLES = [
-  ['Eau de Javel (désinfectant)', 'ClO<sup>−</sup> / Cl<sup>−</sup>', `ClO<sup>−</sup> + H<sub>2</sub>O + 2 ${E} = Cl<sup>−</sup> + 2 HO<sup>−</sup> (milieu basique)`],
-  ['Dioxygène', 'O<sub>2</sub> / H<sub>2</sub>O', `O<sub>2</sub> + 4 H<sup>+</sup> + 4 ${E} = 2 H<sub>2</sub>O`],
-  ['Dichlore', 'Cl<sub>2</sub> / Cl<sup>−</sup>', `Cl<sub>2</sub> + 2 ${E} = 2 Cl<sup>−</sup>`],
-  ['Acide ascorbique (vitamine C, antioxydant)', 'C<sub>6</sub>H<sub>6</sub>O<sub>6</sub> / C<sub>6</sub>H<sub>8</sub>O<sub>6</sub>', `C<sub>6</sub>H<sub>6</sub>O<sub>6</sub> + 2 H<sup>+</sup> + 2 ${E} = C<sub>6</sub>H<sub>8</sub>O<sub>6</sub>`],
-  ['Dihydrogène', 'H<sup>+</sup> / H<sub>2</sub>', `2 H<sup>+</sup> + 2 ${E} = H<sub>2</sub>`],
-  ['Métaux (lithium des accumulateurs…)', 'M<sup>n+</sup> / M', `M<sup>n+</sup> + n ${E} = M ; Li<sup>+</sup> + ${E} = Li`],
+  ['Eau de Javel (désinfectant)', 'ClO<sup>−</sup> / Cl<sup>−</sup>', `ClO<sup>−</sup> + H<sub>2</sub>O + 2 ${E} = Cl<sup>−</sup> + 2 HO<sup>−</sup> (milieu basique)`],
+  ['Dioxygène', 'O<sub>2</sub> / H<sub>2</sub>O', `O<sub>2</sub> + 4 H<sup>+</sup> + 4 ${E} = 2 H<sub>2</sub>O`],
+  ['Dichlore', 'Cl<sub>2</sub> / Cl<sup>−</sup>', `Cl<sub>2</sub> + 2 ${E} = 2 Cl<sup>−</sup>`],
+  ['Acide ascorbique (vitamine C, antioxydant)', 'C<sub>6</sub>H<sub>6</sub>O<sub>6</sub> / C<sub>6</sub>H<sub>8</sub>O<sub>6</sub>', `C<sub>6</sub>H<sub>6</sub>O<sub>6</sub> + 2 H<sup>+</sup> + 2 ${E} = C<sub>6</sub>H<sub>8</sub>O<sub>6</sub>`],
+  ['Dihydrogène', 'H<sup>+</sup> / H<sub>2</sub>', `2 H<sup>+</sup> + 2 ${E} = H<sub>2</sub>`],
+  ['Métaux (lithium des accumulateurs…)', 'M<sup>n+</sup> / M', `M<sup>n+</sup> + n ${E} = M ; Li<sup>+</sup> + ${E} = Li`],
 ];
 // espèces à classer (oxydant ou réducteur)
 const ESPECES = [['ClO-', 'ClO<sup>−</sup>', 'ox'], ['Cl-', 'Cl<sup>−</sup> (couple Cl<sub>2</sub>/Cl<sup>−</sup>)', 'red'], ['O2', 'O<sub>2</sub>', 'ox'], ['asc', 'C<sub>6</sub>H<sub>8</sub>O<sub>6</sub> (acide ascorbique)', 'red'],
@@ -80,18 +80,18 @@ function etape2(c_) {
         <p class="crs-formule">2 H<sub>2</sub> + O<sub>2</sub> → 2 H<sub>2</sub>O</p></div>
     </div>
     ${exemple(`<p>Équilibrer la demi-équation du couple O<sub>2</sub>/H<sub>2</sub>O (milieu acide) :</p>
-      ${demo(['O<sub>2</sub> = H<sub>2</sub>O', '> On équilibre O avec H<sub>2</sub>O :', 'O<sub>2</sub> = 2 H<sub>2</sub>O', '> puis H avec H<sup>+</sup> :', 'O<sub>2</sub> + 4 H<sup>+</sup> = 2 H<sub>2</sub>O',
-        '> puis les charges avec des électrons (4 charges + à gauche, 0 à droite) :', `${c(`O<sub>2</sub> + 4 H<sup>+</sup> + 4 ${E} = 2 H<sub>2</sub>O`)}`])}`)}`);
+      ${demo(['O<sub>2</sub> = H<sub>2</sub>O', '> On équilibre O avec H<sub>2</sub>O :', 'O<sub>2</sub> = 2 H<sub>2</sub>O', '> puis H avec H<sup>+</sup> :', 'O<sub>2</sub> + 4 H<sup>+</sup> = 2 H<sub>2</sub>O',
+        '> puis les charges avec des électrons (4 charges + à gauche, 0 à droite) :', `${c(`O<sub>2</sub> + 4 H<sup>+</sup> + 4 ${E} = 2 H<sub>2</sub>O`)}`])}`)}`);
   const esp = melanger(ESPECES).slice(0, 4);
   c_.aToi(carte, [
     { titre: 'Équilibre et classe', parties: [
       versCours({ type: 'gabarit', q: 'Équilibre la demi-équation du couple O<sub>2</sub>/H<sub>2</sub>O.',
-        morceaux: ['O<sub>2</sub> + ', { v: 4, aria: 'Nombre de H+' }, ' H<sup>+</sup> + ', { v: 4, aria: 'Nombre d\'électrons' }, ` ${E} = `, { v: 2, aria: 'Nombre de H2O' }, ' H<sub>2</sub>O'],
+        morceaux: ['O<sub>2</sub> + ', { v: 4, aria: 'Nombre de H+' }, ' H<sup>+</sup> + ', { v: 4, aria: 'Nombre d\'électrons' }, ` ${E} = `, { v: 2, aria: 'Nombre de H2O' }, ' H<sub>2</sub>O'],
         diag: v => (v[2] !== 2 ? 'Commence par les O : 2 O dans O<sub>2</sub>, donc 2 H<sub>2</sub>O.' : v[0] !== 4 ? 'Puis les H : 2 H<sub>2</sub>O contiennent 4 H.' : 'Enfin les charges : 4 charges + à gauche, il faut 4 électrons.'),
-        solution: `<p>O<sub>2</sub> + 4 H<sup>+</sup> + 4 ${E} = 2 H<sub>2</sub>O</p>` }),
+        solution: `<p>O<sub>2</sub> + 4 H<sup>+</sup> + 4 ${E} = 2 H<sub>2</sub>O</p>` }),
       versCours({ type: 'grille', q: 'Oxydant ou réducteur ?', options: [o('ox', 'oxydant'), o('red', 'réducteur')],
         lignes: esp.map(([id, f, b]) => ({ id, label: f, bonne: b, indices: { ox: `${f} cède des électrons : c'est un réducteur.`, red: `${f} capte des électrons : c'est un oxydant.` } })),
-        solution: '<p>L\'oxydant est écrit à gauche du couple (Ox / Red), du côté des électrons dans la demi-équation.</p>' })] },
+        solution: '<p>L\'oxydant est écrit à gauche du couple (Ox / Red), du côté des électrons dans la demi-équation.</p>' })] },
   ]);
   return carte;
 }
@@ -105,8 +105,8 @@ function etape3(c_) {
       <p>Touche un élément pour voir l'ion qu'il forme :</p>
       ${outilBlocS()}
     </div>
-    ${exemple(`<p>Le béryllium Be (Z = 4) : 1s<sup>2</sup> 2s<sup>2</sup>.</p>
-      ${demo([`Be = Be<sup>2+</sup> + 2 ${E}`, '> Be<sup>2+</sup> : 1s<sup>2</sup>, comme l\'hélium He (et non comme le néon Ne).'])}`)}`);
+    ${exemple(`<p>Le béryllium Be (Z = 4) : 1s<sup>2</sup> 2s<sup>2</sup>.</p>
+      ${demo([`Be = Be<sup>2+</sup> + 2 ${E}`, '> Be<sup>2+</sup> : 1s<sup>2</sup>, comme l\'hélium He (et non comme le néon Ne).'])}`)}`);
   const els = melanger(ELEMENTS_S.filter(e => e.ion)).slice(0, 4);
   c_.aToi(carte, [
     { titre: 'Ions du bloc s', parties: [
@@ -123,7 +123,7 @@ function etape3(c_) {
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
   c_.ajouter(carte, `<div class="cle"><p>Couples usuels : ClO<sup>−</sup>/Cl<sup>−</sup> (eau de Javel), O<sub>2</sub>/H<sub>2</sub>O, Cl<sub>2</sub>/Cl<sup>−</sup>, C<sub>6</sub>H<sub>6</sub>O<sub>6</sub>/C<sub>6</sub>H<sub>8</sub>O<sub>6</sub> (acide ascorbique, réducteur), H<sup>+</sup>/H<sub>2</sub>, M<sup>n+</sup>/M.</p>
-      <p>O<sub>2</sub> + 4 H<sup>+</sup> + 4 ${E} = 2 H<sub>2</sub>O : équilibrer O, puis H, puis les charges.</p></div>
+      <p>O<sub>2</sub> + 4 H<sup>+</sup> + 4 ${E} = 2 H<sub>2</sub>O : équilibrer O, puis H, puis les charges.</p></div>
     <div class="cle"><p>Métaux du bloc s (alcalins, alcalino-terreux) : ils perdent 1 ou 2 électrons et prennent la structure du gaz noble précédent (Li<sup>+</sup>, Be<sup>2+</sup> : He ; Na<sup>+</sup>, Mg<sup>2+</sup> : Ne) ; ce sont des réducteurs.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2_questions.html">Questions du module 2 →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html">Fiche récapitulative</a></div>`);

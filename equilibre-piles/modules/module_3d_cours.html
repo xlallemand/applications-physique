@@ -18,7 +18,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 3 · COURS 4 / 4</span>
+    <span class="er-badge">MODULE 3 · COURS 4 / 4</span>
     <h2 class="er-titre">Capacité d'une pile</h2>
     <p class="er-contexte">La capacité d'une pile est la charge électrique totale qu'elle peut faire circuler avant d'être usée. On la calcule en trois étapes : avancement maximal, quantité d'électrons, charge.</p>
   </div>
@@ -40,9 +40,9 @@ const F = 96500;
 
 // pile de l'« À toi » des étapes 2 et 3 (tirée une fois) : métal (masse, M), ion (c, V), coefficients, I
 const PILES = [
-  { nom: 'zinc-cuivre', eq: 'Zn(s) + Cu<sup>2+</sup>(aq) → Zn<sup>2+</sup>(aq) + Cu(s)', demi: `Zn = Zn<sup>2+</sup> + 2 ${E}`, met: 'Zn', ion: 'Cu<sup>2+</sup>', m: 6.5, M: 65.4, c: 0.50, VmL: 100, kIon: 1, ne: 2, I: 0.25 },
-  { nom: 'fer-cuivre', eq: 'Fe(s) + Cu<sup>2+</sup>(aq) → Fe<sup>2+</sup>(aq) + Cu(s)', demi: `Fe = Fe<sup>2+</sup> + 2 ${E}`, met: 'Fe', ion: 'Cu<sup>2+</sup>', m: 2.8, M: 55.8, c: 0.50, VmL: 200, kIon: 1, ne: 2, I: 0.10 },
-  { nom: 'nickel-argent', eq: 'Ni(s) + 2 Ag<sup>+</sup>(aq) → Ni<sup>2+</sup>(aq) + 2 Ag(s)', demi: `Ni = Ni<sup>2+</sup> + 2 ${E}`, met: 'Ni', ion: 'Ag<sup>+</sup>', m: 5.9, M: 58.7, c: 0.20, VmL: 250, kIon: 2, ne: 2, I: 0.050 },
+  { nom: 'zinc-cuivre', eq: 'Zn(s) + Cu<sup>2+</sup>(aq) → Zn<sup>2+</sup>(aq) + Cu(s)', demi: `Zn = Zn<sup>2+</sup> + 2 ${E}`, met: 'Zn', ion: 'Cu<sup>2+</sup>', m: 6.5, M: 65.4, c: 0.50, VmL: 100, kIon: 1, ne: 2, I: 0.25 },
+  { nom: 'fer-cuivre', eq: 'Fe(s) + Cu<sup>2+</sup>(aq) → Fe<sup>2+</sup>(aq) + Cu(s)', demi: `Fe = Fe<sup>2+</sup> + 2 ${E}`, met: 'Fe', ion: 'Cu<sup>2+</sup>', m: 2.8, M: 55.8, c: 0.50, VmL: 200, kIon: 1, ne: 2, I: 0.10 },
+  { nom: 'nickel-argent', eq: 'Ni(s) + 2 Ag<sup>+</sup>(aq) → Ni<sup>2+</sup>(aq) + 2 Ag(s)', demi: `Ni = Ni<sup>2+</sup> + 2 ${E}`, met: 'Ni', ion: 'Ag<sup>+</sup>', m: 5.9, M: 58.7, c: 0.20, VmL: 250, kIon: 2, ne: 2, I: 0.050 },
 ];
 const P = hasard(PILES);
 // valeurs arrondies comme dans une copie (2 chiffres significatifs)
@@ -57,23 +57,23 @@ function etape1(c_) {
   const carte = c_.carte('1. Charge électrique et quantité d\'électrons');
   c_.ajouter(carte, `<div class="cours-bloc">
       <div class="cle"><p><b class="cle-titre">Capacité.</b> Charge Q qui traverse le circuit quand la pile débite un courant d'intensité I pendant Δt :</p>
-        <p class="crs-formule">Q = I × Δt</p><p>Q en coulombs (C), I en ampères (A), Δt en secondes (s).</p>
-        <p class="crs-formule">Q = n(${E}) × N<sub>A</sub> × e = n(${E}) × F</p>
-        <p>n(${E}) : quantité d'électrons échangés (mol) ; constante de Faraday F = N<sub>A</sub> × e = 9,65 × 10<sup>4</sup> C·mol<sup>−1</sup> (charge d'une mole d'électrons).</p>
+        <p class="crs-formule">Q = I × Δt</p><p>Q en coulombs (C), I en ampères (A), Δt en secondes (s).</p>
+        <p class="crs-formule">Q = n(${E}) × N<sub>A</sub> × e = n(${E}) × F</p>
+        <p>n(${E}) : quantité d'électrons échangés (mol) ; constante de Faraday F = N<sub>A</sub> × e = 9,65 × 10<sup>4</sup> C·mol<sup>−1</sup> (charge d'une mole d'électrons).</p>
         <p>Attention : cette charge Q n'a rien à voir avec le quotient de réaction Q<sub>r</sub>.</p></div>
     </div>
-    ${exemple(`<p>Une pile fait circuler n(${E}) = 0,010 mol d'électrons, avec un courant I = 0,10 A.</p>
-      ${demo([`Q = n(${E}) × F`, '= 0,010 × 9,65 × 10<sup>4</sup>', `= ${c('965 C')}`, 'Δt = Q / I', `= ${fr('965', '0,10')}`, `= ${c('9,65 × 10<sup>3</sup> s')}`, '> soit environ 2,7 h (1 h = 3 600 s).'])}`)}`);
+    ${exemple(`<p>Une pile fait circuler n(${E}) = 0,010 mol d'électrons, avec un courant I = 0,10 A.</p>
+      ${demo([`Q = n(${E}) × F`, '= 0,010 × 9,65 × 10<sup>4</sup>', `= ${c('965 C')}`, 'Δt = Q / I', `= ${fr('965', '0,10')}`, `= ${c('9,65 × 10<sup>3</sup> s')}`, '> soit environ 2,7 h (1 h = 3 600 s).'])}`)}`);
   const [n, I] = hasard([[2.0e-2, 0.50], [5.0e-3, 0.020], [0.10, 0.20], [4.0e-2, 0.15]]);
   const Q = n * F, dt = Q / I;
   c_.aToi(carte, [
-    { titre: 'Calcule une charge et une durée', enonce: `<p>Une pile fait circuler n(${E}) = ${sci(n, 2)} mol d'électrons avec un courant d'intensité I = ${fmt(I)} A.</p>`, parties: [
-      { type: 'sci', q: 'Calcule la charge Q.', label: 'Q =', valeur: Q, unite: 'C' + CALC, cs: 2,
-        diag: v => (proche(v, n * 6.02e23, .03) ? 'C\'est le nombre d\'électrons : multiplie par F (ou multiplie aussi par e).' : `Q = n(${E}) × F.`),
-        solution: demo([`Q = n(${E}) × F`, `= ${sci(n, 2)} × 9,65 × 10<sup>4</sup>`, `≈ ${sci(Q, 2)} C`]) },
-      { type: 'sci', q: 'Calcule la durée de fonctionnement Δt, en secondes.', label: 'Δt =', valeur: dt, unite: 's' + CALC, cs: 2,
-        diag: v => (proche(v, Q * I, .03) ? 'Δt = Q / I : on divise.' : proche(v, dt / 3600, .03) ? 'La durée est demandée en secondes.' : 'Δt = Q / I.'),
-        solution: demo(['Δt = Q / I', `= ${fr(sci(Q, 2), fmt(I))}`, `≈ ${sci(dt, 2)} s`]) }] },
+    { titre: 'Calcule une charge et une durée', enonce: `<p>Une pile fait circuler n(${E}) = ${sci(n, 2)} mol d'électrons avec un courant d'intensité I = ${EP.donnee(I)} A.</p>`, parties: [
+      { type: 'sci', q: 'Calcule la charge Q.', label: 'Q =', valeur: Q, unite: 'C' + CALC, cs: 2,
+        diag: v => (proche(v, n * 6.02e23, .03) ? 'C\'est le nombre d\'électrons : multiplie par F (ou multiplie aussi par e).' : `Q = n(${E}) × F.`),
+        solution: demo([`Q = n(${E}) × F`, `= ${sci(n, 2)} × 9,65 × 10<sup>4</sup>`, `≈ ${sci(Q, 2)} C`]) },
+      { type: 'sci', q: 'Calcule la durée de fonctionnement Δt, en secondes.', label: 'Δt =', valeur: dt, unite: 's' + CALC, cs: 2,
+        diag: v => (proche(v, Q * I, .03) ? 'Δt = Q / I : on divise.' : proche(v, dt / 3600, .03) ? 'La durée est demandée en secondes.' : 'Δt = Q / I.'),
+        solution: demo(['Δt = Q / I', `= ${fr(sci(Q, 2), EP.donnee(I))}`, `≈ ${sci(dt, 2)} s`]) }] },
   ]);
   return carte;
 }
@@ -83,28 +83,28 @@ function etape2(c_) {
   const carte = c_.carte('2. Avancement maximal et quantité d\'électrons');
   c_.ajouter(carte, `<div class="cours-bloc">
       <div class="cle"><p><b>Étape 1</b> : tableau d'avancement de l'équation de fonctionnement → réactif limitant et x<sub>max</sub>.</p>
-        <p><b>Étape 2</b> : d'après les demi-équations, n(${E}) = (nombre d'électrons échangés dans l'équation) × x<sub>max</sub>. C'est la subtilité à retenir.</p></div>
+        <p><b>Étape 2</b> : d'après les demi-équations, n(${E}) = (nombre d'électrons échangés dans l'équation) × x<sub>max</sub>. C'est la subtilité à retenir.</p></div>
     </div>
-    ${exemple(`<p>Pile cuivre-argent : lame de cuivre de 12 g (M(Cu) = 63,5 g·mol<sup>−1</sup>) ; 250 mL de solution d'Ag<sup>+</sup> à 0,20 ${MOLL}.</p>
-      ${demo(['> Étape 1 :', 'n(Cu) = m / M', `= ${fr('12', '63,5')}`, '≈ 0,19 mol', 'n(Ag<sup>+</sup>) = c × V', '= 0,20 × 0,250', '= 0,050 mol'])}
+    ${exemple(`<p>Pile cuivre-argent : lame de cuivre de 12 g (M(Cu) = 63,5 g·mol<sup>−1</sup>) ; 250 mL de solution d'Ag<sup>+</sup> à 0,20 ${MOLL}.</p>
+      ${demo(['> Étape 1 :', 'n(Cu) = m / M', `= ${fr('12', '63,5')}`, '≈ 0,19 mol', 'n(Ag<sup>+</sup>) = c × V', '= 0,20 × 0,250', '= 0,050 mol'])}
       ${tableau({ r: ['Cu', '2 Ag<sup>+</sup>'], p: ['Cu<sup>2+</sup>', '2 Ag'], fleche: '→', lignes: [
         { etat: 'initial', x: '0', cases: ['0,19', '0,050', '0', 'n<sub>0</sub>'] },
         { etat: 'final', x: 'x<sub>max</sub>', cases: ['0,19 − x<sub>max</sub>', '0,050 − 2 x<sub>max</sub>', 'x<sub>max</sub>', 'n<sub>0</sub> + 2 x<sub>max</sub>'] }] })}
-      ${demo(['0,19 − x<sub>max</sub> = 0', '⟹ x<sub>max</sub> = 0,19 mol', '0,050 − 2 x<sub>max</sub> = 0', '⟹ x<sub>max</sub> = 0,025 mol', `> Ag<sup>+</sup> est le réactif limitant : x<sub>max</sub> = ${c('0,025 mol')}.`,
-        '> Étape 2 :', `Cu = Cu<sup>2+</sup> + 2 ${E}`, '> Pour un avancement x, 2x électrons sont échangés :', `n(${E}) = 2 x<sub>max</sub>`, '= 2 × 0,025', `= ${c('0,050 mol')}`])}`)}`);
+      ${demo(['0,19 − x<sub>max</sub> = 0', '⟹ x<sub>max</sub> = 0,19 mol', '0,050 − 2 x<sub>max</sub> = 0', '⟹ x<sub>max</sub> = 0,025 mol', `> Ag<sup>+</sup> est le réactif limitant : x<sub>max</sub> = ${c('0,025 mol')}.`,
+        '> Étape 2 :', `Cu = Cu<sup>2+</sup> + 2 ${E}`, '> Pour un avancement x, 2x électrons sont échangés :', `n(${E}) = 2 x<sub>max</sub>`, '= 2 × 0,025', `= ${c('0,050 mol')}`])}`)}`);
   const lim = P.lim === 'met' ? P.met : P.ion;
   c_.aToi(carte, [
-    { titre: `Pile ${P.nom}`, enonce: `<p>${P.eq}</p><p>Électrode de ${P.met} de masse ${fmt(P.m)} g (M = ${fmt(P.M)} g·mol<sup>−1</sup>) ; ${P.VmL} mL de solution de ${P.ion} à ${fmt(P.c)} ${MOLL}.</p>`, parties: [
-      { type: 'nombre', q: `Calcule n(${P.met}) (2 chiffres significatifs).`, label: `n(${P.met}) =`, valeur: P.nMet, rel: .03, signe: false, affiche: cs(P.nMet, 2), unite: 'mol' + CALC,
-        diag: v => (proche(v, P.M / P.m, .03) ? 'n = m / M.' : 'n = m / M, m en g et M en g·mol<sup>−1</sup>.'), solution: demo([`n(${P.met}) = ${fr(fmt(P.m), fmt(P.M))}`, `≈ ${cs(P.nMet, 2)} mol`]) },
-      { type: 'nombre', q: `Calcule n(${P.ion}).`, label: `n(${P.ion}) =`, valeur: P.nIon, rel: .01, signe: false, unite: 'mol' + CALC,
-        diag: v => (proche(v, P.c * P.VmL, .01) ? 'Le volume doit être en litres.' : 'n = c × V.'), solution: demo([`n(${P.ion}) = c × V`, `= ${fmt(P.c)} × ${fmt(P.VmL / 1000)}`, `= ${fmt(P.nIon)} mol`]) },
+    { titre: `Pile ${P.nom}`, enonce: `<p>${P.eq}</p><p>Électrode de ${P.met} de masse ${EP.donnee(P.m)} g (M = ${fmt(P.M)} g·mol<sup>−1</sup>) ; ${P.VmL} mL de solution de ${P.ion} à ${EP.donnee(P.c)} ${MOLL}.</p>`, parties: [
+      { type: 'nombre', q: `Calcule n(${P.met}) (2 chiffres significatifs).`, label: `n(${P.met}) =`, valeur: P.nMet, rel: .03, signe: false, affiche: cs(P.nMet, 2), unite: 'mol' + CALC,
+        diag: v => (proche(v, P.M / P.m, .03) ? 'n = m / M.' : 'n = m / M, m en g et M en g·mol<sup>−1</sup>.'), solution: demo([`n(${P.met}) = ${fr(EP.donnee(P.m), fmt(P.M))}`, `≈ ${cs(P.nMet, 2)} mol`]) },
+      { type: 'nombre', q: `Calcule n(${P.ion}).`, label: `n(${P.ion}) =`, valeur: P.nIon, rel: .01, signe: false, unite: 'mol' + CALC,
+        diag: v => (proche(v, P.c * P.VmL, .01) ? 'Le volume doit être en litres.' : 'n = c × V.'), solution: demo([`n(${P.ion}) = c × V`, `= ${EP.donnee(P.c)} × ${EP.donnee(P.VmL / 1000)}`, `= ${EP.donnee(P.nIon)} mol`]) },
       { type: 'choix', q: 'Le réactif limitant est :', options: [o('met', P.met), o('ion', P.ion)], bonne: P.lim,
-        indice: P.kIon > 1 ? `Compare n(${P.met}) / 1 et n(${P.ion}) / ${P.kIon}.` : 'Les deux réactifs ont le nombre stœchiométrique 1 : le plus petit nombre de moles.',
-        solution: `<p>${lim} : x<sub>max</sub> = ${fmt(P.xmax)} mol.</p>` },
-      { type: 'nombre', q: `Déduis-en n(${E}) d'après la demi-équation ${P.demi}.`, label: `n(${E}) =`, valeur: P.nE, rel: .01, signe: false, unite: 'mol',
-        diag: v => (proche(v, P.xmax, .01) ? `${P.ne} électrons sont échangés pour un avancement x : n(${E}) = ${P.ne} x<sub>max</sub>.` : `n(${E}) = ${P.ne} x<sub>max</sub>.`),
-        solution: demo([`n(${E}) = ${P.ne} x<sub>max</sub>`, `= ${P.ne} × ${fmt(P.xmax)}`, `= ${fmt(P.nE)} mol`]) }] },
+        indice: P.kIon > 1 ? `Compare n(${P.met}) / 1 et n(${P.ion}) / ${P.kIon}.` : 'Les deux réactifs ont le nombre stœchiométrique 1 : le plus petit nombre de moles.',
+        solution: `<p>${lim} : x<sub>max</sub> = ${EP.donnee(P.xmax)} mol.</p>` },
+      { type: 'nombre', q: `Déduis-en n(${E}) d'après la demi-équation ${P.demi}.`, label: `n(${E}) =`, valeur: P.nE, rel: .01, signe: false, unite: 'mol',
+        diag: v => (proche(v, P.xmax, .01) ? `${P.ne} électrons sont échangés pour un avancement x : n(${E}) = ${P.ne} x<sub>max</sub>.` : `n(${E}) = ${P.ne} x<sub>max</sub>.`),
+        solution: demo([`n(${E}) = ${P.ne} x<sub>max</sub>`, `= ${P.ne} × ${EP.donnee(P.xmax)}`, `= ${EP.donnee(P.nE)} mol`]) }] },
   ]);
   return carte;
 }
@@ -113,30 +113,30 @@ function etape2(c_) {
 function etape3(c_) {
   const carte = c_.carte('3. Charge et durée de fonctionnement');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p><b>Étape 3</b> : Q<sub>max</sub> = n(${E}) × F, puis Δt = Q<sub>max</sub> / I.</p></div>
-      <div class="cle"><p><b class="cle-titre">Pile usée.</b> Quand la pile débite, le système évolue dans le sens direct : Q<sub>r</sub> se rapproche de K.</p>
-        <p>La pile est usée quand Q<sub>r</sub> = K : le système est à l'équilibre, le courant est nul.</p>
-        <p>Si K est très grand, l'équilibre est atteint quand le réactif limitant est épuisé : x<sub>f</sub> = x<sub>max</sub>.</p></div>
+      <div class="cle"><p><b>Étape 3</b> : Q<sub>max</sub> = n(${E}) × F, puis Δt = Q<sub>max</sub> / I.</p></div>
+      <div class="cle"><p><b class="cle-titre">Pile usée.</b> Quand la pile débite, le système évolue dans le sens direct : Q<sub>r</sub> se rapproche de K.</p>
+        <p>La pile est usée quand Q<sub>r</sub> = K : le système est à l'équilibre, le courant est nul.</p>
+        <p>Si K est très grand, l'équilibre est atteint quand le réactif limitant est épuisé : x<sub>f</sub> = x<sub>max</sub>.</p></div>
     </div>
-    ${exemple(`<p>Suite de l'exemple : la pile cuivre-argent débite I = 200 mA.</p>
-      ${demo([`Q<sub>max</sub> = n(${E}) × F`, '= 0,050 × 9,65 × 10<sup>4</sup>', '= 4 825 C', `≈ ${c('4,8 × 10<sup>3</sup> C')}`,
-        'Δt = Q<sub>max</sub> / I', `= ${fr('4 825', '0,200')}`, '= 24 125 s', '≈ 2,4 × 10<sup>4</sup> s', `≈ ${c('6,7 h')}`])}`)}`);
+    ${exemple(`<p>Suite de l'exemple : la pile cuivre-argent débite I = 200 mA.</p>
+      ${demo([`Q<sub>max</sub> = n(${E}) × F`, '= 0,050 × 9,65 × 10<sup>4</sup>', '= 4 825 C', `≈ ${c('4,8 × 10<sup>3</sup> C')}`,
+        'Δt = Q<sub>max</sub> / I', `= ${fr('4 825', '0,200')}`, '= 24 125 s', '≈ 2,4 × 10<sup>4</sup> s', `≈ ${c('6,7 h')}`])}`)}`);
   c_.aToi(carte, [
-    { titre: `Pile ${P.nom} (suite)`, enonce: `<p>n(${E}) = ${fmt(P.nE)} mol ; la pile débite I = ${fmt(P.I * 1000)} mA.</p>`, parties: [
-      { type: 'sci', q: 'Calcule la capacité Q<sub>max</sub>.', label: 'Q<sub>max</sub> =', valeur: P.Q, unite: 'C' + CALC, cs: 2,
-        diag: () => `Q<sub>max</sub> = n(${E}) × F, avec F = 9,65 × 10<sup>4</sup> C·mol<sup>−1</sup>.`,
-        solution: demo([`Q<sub>max</sub> = n(${E}) × F`, `= ${fmt(P.nE)} × 9,65 × 10<sup>4</sup>`, `≈ ${sci(P.Q, 2)} C`]) },
-      { type: 'nombre', q: 'Calcule la durée de fonctionnement, en heures (2 chiffres significatifs).', label: 'Δt =', valeur: P.dt / 3600, rel: .02, signe: false, affiche: cs(P.dt / 3600, 2), unite: 'h' + CALC,
-        diag: v => (proche(v, P.dt, .03) ? 'Tu as la durée en secondes : divise par 3 600.' : proche(v, P.Q / (P.I * 1000) / 3600, .03) ? 'L\'intensité doit être en ampères.' : 'Δt = Q<sub>max</sub> / I, en secondes, puis divise par 3 600.'),
-        solution: demo(['Δt = Q<sub>max</sub> / I', `= ${fr(sci(P.Q, 2), fmt(P.I))}`, `≈ ${sci(P.dt, 2)} s`, `≈ ${cs(P.dt / 3600, 2)} h`]) }] },
+    { titre: `Pile ${P.nom} (suite)`, enonce: `<p>n(${E}) = ${EP.donnee(P.nE)} mol ; la pile débite I = ${fmt(P.I * 1000)} mA.</p>`, parties: [
+      { type: 'sci', q: 'Calcule la capacité Q<sub>max</sub>.', label: 'Q<sub>max</sub> =', valeur: P.Q, unite: 'C' + CALC, cs: 2,
+        diag: () => `Q<sub>max</sub> = n(${E}) × F, avec F = 9,65 × 10<sup>4</sup> C·mol<sup>−1</sup>.`,
+        solution: demo([`Q<sub>max</sub> = n(${E}) × F`, `= ${EP.donnee(P.nE)} × 9,65 × 10<sup>4</sup>`, `≈ ${sci(P.Q, 2)} C`]) },
+      { type: 'nombre', q: 'Calcule la durée de fonctionnement, en heures (2 chiffres significatifs).', label: 'Δt =', valeur: P.dt / 3600, rel: .02, signe: false, affiche: cs(P.dt / 3600, 2), unite: 'h' + CALC,
+        diag: v => (proche(v, P.dt, .03) ? 'Tu as la durée en secondes : divise par 3 600.' : proche(v, P.Q / (P.I * 1000) / 3600, .03) ? 'L\'intensité doit être en ampères.' : 'Δt = Q<sub>max</sub> / I, en secondes, puis divise par 3 600.'),
+        solution: demo(['Δt = Q<sub>max</sub> / I', `= ${fr(sci(P.Q, 2), EP.donnee(P.I))}`, `≈ ${sci(P.dt, 2)} s`, `≈ ${cs(P.dt / 3600, 2)} h`]) }] },
   ], 'Ce qu\'il faut retenir →');
   return carte;
 }
 
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p class="crs-formule">Q = I × Δt ; Q = n(${E}) × F</p><p>F = 9,65 × 10<sup>4</sup> C·mol<sup>−1</sup> ; Q en C, I en A, Δt en s.</p></div>
-    <div class="cle"><p>Capacité en trois étapes : (1) tableau d'avancement → x<sub>max</sub> ; (2) demi-équations → n(${E}) ; (3) Q<sub>max</sub> = n(${E}) × F, puis Δt = Q<sub>max</sub> / I.</p></div>
+  c_.ajouter(carte, `<div class="cle"><p class="crs-formule">Q = I × Δt ; Q = n(${E}) × F</p><p>F = 9,65 × 10<sup>4</sup> C·mol<sup>−1</sup> ; Q en C, I en A, Δt en s.</p></div>
+    <div class="cle"><p>Capacité en trois étapes : (1) tableau d'avancement → x<sub>max</sub> ; (2) demi-équations → n(${E}) ; (3) Q<sub>max</sub> = n(${E}) × F, puis Δt = Q<sub>max</sub> / I.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3_questions.html">Questions du module 3 →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#capacite">Fiche récapitulative</a></div>`);
   return carte;

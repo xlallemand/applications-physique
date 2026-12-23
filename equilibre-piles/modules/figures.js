@@ -132,7 +132,7 @@
     s += T(175, y - 48, 'Q<sub>r,i</sub> < K', { t: 13, c: COUL.Q }) + T(175, y + 54, 'évolution dans le sens direct (→)', { t: 12, c: ENCRE2 });
     s += T(465, y - 48, 'Q<sub>r,i</sub> > K', { t: 13, c: COUL.Q }) + T(465, y + 54, 'évolution dans le sens indirect (←)', { t: 12, c: ENCRE2 });
     (o.Q || []).forEach(q => { const x = x0 + q.v * (x1 - x0); s += `<circle cx="${f1(x)}" cy="${y}" r="5" fill="${COUL.Q}"/>` + T(x, y - 10, q.t, { t: 11, c: COUL.Q }); });
-    return cadre(640, 140, s, 'Axe des valeurs du quotient de réaction : à gauche de K (Q_r,i < K), le système évolue dans le sens direct et Q_r augmente jusqu\'à K ; à droite de K (Q_r,i > K), il évolue dans le sens indirect et Q_r diminue jusqu\'à K ; si Q_r,i = K, il est à l\'équilibre.', 620);
+    return cadre(640, 140, s, 'Axe des valeurs du quotient de réaction : à gauche de K (Q_r,i < K), le système évolue dans le sens direct et Q_r augmente jusqu\'à K ; à droite de K (Q_r,i > K), il évolue dans le sens indirect et Q_r diminue jusqu\'à K ; si Q_r,i = K, il est à l\'équilibre.', 620);
   }
 
   /* ---------- Classification interactive : métaux du bloc s ----------
@@ -167,11 +167,11 @@
         b.onclick = () => {
           const e = ELEMENTS.find(x => x.s === b.dataset.s);
           div.querySelectorAll('.ep-elt').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-          if (e.non) { info.innerHTML = `<p><b>${e.s}</b> (Z = ${e.z}) : ${e.conf}.</p><p>${e.non}</p>`; return; }
+          if (e.non) { info.innerHTML = `<p><b>${e.s}</b> (Z = ${e.z}) : ${e.conf}.</p><p>${e.non}</p>`; return; }
           const fam = e.c === 1 ? 'alcalin' : 'alcalino-terreux';
-          info.innerHTML = `<p><b>${e.s}</b> (Z = ${e.z}, ${fam}) : ${e.conf}.</p>
+          info.innerHTML = `<p><b>${e.s}</b> (Z = ${e.z}, ${fam}) : ${e.conf}.</p>
             <p>${e.n === 1 ? '1 électron' : '2 électrons'} sur la couche externe. Il ${e.n === 1 ? 'le' : 'les'} perd et devient l'ion <b>${e.ion}</b>, avec la structure électronique de <b>${e.gn}</b>.</p>
-            <p class="ep-bloc-demi">${e.s} = ${e.ion} + ${e.n === 1 ? '' : '2 '}${E}</p><p>Il cède des électrons : c'est un <b>réducteur</b>.</p>`;
+            <p class="ep-bloc-demi">${e.s} = ${e.ion} + ${e.n === 1 ? '' : '2 '}${E}</p><p>Il cède des électrons : c'est un <b>réducteur</b>.</p>`;
         };
       });
     });

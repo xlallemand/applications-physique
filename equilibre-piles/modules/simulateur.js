@@ -21,7 +21,7 @@
   const { fmt, sci, fr, COUL, f1, ENCRE, ENCRE2, ENCRE3, POLICE, svgTxt, fl, MOLL, QR, QRI, REACTIONS, equation, qr, dansQr, kf, tableau } = EP;
   const V = 0.100;                                   // volume de la solution (L)
   const LISTE = ['acide', 'agfe', 'nipb', 'cuzn'];
-  const NOMS = { acide: 'CH<sub>3</sub>COOH / eau', agfe: 'Ag<sup>+</sup> / Fe<sup>2+</sup>', nipb: 'Ni / Pb<sup>2+</sup>', cuzn: 'Cu<sup>2+</sup> / Zn' };
+  const NOMS = { acide: 'CH<sub>3</sub>COOH / eau', agfe: 'Ag<sup>+</sup> / Fe<sup>2+</sup>', nipb: 'Ni / Pb<sup>2+</sup>', cuzn: 'Cu<sup>2+</sup> / Zn' };
   // concentrations proposées : 0 puis 1, 2, 5 × 10ⁿ de 10⁻⁷ à 1 mol·L⁻¹
   const VALS = [0];
   for (let e = -7; e < 0; e++) [1, 2, 5].forEach(m => VALS.push(+(m * Math.pow(10, e)).toPrecision(2)));
@@ -98,9 +98,9 @@
 
   function simQr(zone) {
     const bilan = `<div class="ep-bilan">
-      <div class="cle"><p>${QR} = produits / réactifs (espèces dissoutes, concentrations élevées à la puissance du nombre stœchiométrique). Il varie au cours de l'évolution.</p></div>
-      <div class="cle"><p>${QRI} < K : sens direct, ${QR} augmente jusqu'à K. ${QRI} > K : sens indirect, ${QR} diminue jusqu'à K. ${QRI} = K : rien ne change.</p></div>
-      <div class="cle"><p>À l'équilibre, ${QR} = K quel que soit l'état initial. K très grand : transformation quasi totale (τ ≈ 1) ; une solution d'acide plus diluée a un τ plus grand.</p></div></div>`;
+      <div class="cle"><p>${QR} = produits / réactifs (espèces dissoutes, concentrations élevées à la puissance du nombre stœchiométrique). Il varie au cours de l'évolution.</p></div>
+      <div class="cle"><p>${QRI} < K : sens direct, ${QR} augmente jusqu'à K. ${QRI} > K : sens indirect, ${QR} diminue jusqu'à K. ${QRI} = K : rien ne change.</p></div>
+      <div class="cle"><p>À l'équilibre, ${QR} = K quel que soit l'état initial. K très grand : transformation quasi totale (τ ≈ 1) ; une solution d'acide plus diluée a un τ plus grand.</p></div></div>`;
     const C_ = EP.cadre(zone, {
       badge: 'MODULE 1 · SIMULATEUR', titre: 'Quotient de réaction et constante d\'équilibre',
       bande: '<div class="ep-bande" data-a="valeurs" aria-live="polite"></div>',
@@ -114,7 +114,7 @@
       sections: [
         { id: 'reg', html: `<span class="ep-lab">Réaction</span><div class="ep-seg" data-a="reac" role="group" aria-label="Réaction">${LISTE.map(k => `<button type="button" data-k="${k}" aria-pressed="${k === 'acide'}">${NOMS[k]}</button>`).join('')}</div>
           <p class="ep-p" data-a="eq"></p><div class="ep-reglages" data-a="curseurs"></div>
-          <p class="ep-p ep-petit">V = 100 mL ; les solides sont en excès ; l'eau est le solvant.</p>` },
+          <p class="ep-p ep-petit">V = 100 mL ; les solides sont en excès ; l'eau est le solvant.</p>` },
         { id: 'defis', html: '<div data-a="zoneDefis"></div>' },
         { id: 'bilan', html: bilan },
       ],
@@ -128,7 +128,7 @@
     /* ---------- curseurs des concentrations initiales ---------- */
     function curseurs() {
       const S = solutes(R());
-      $('eq').innerHTML = `${equation(R())}<br>${QR} = ${qr(R())} ; K = ${R().Ktxt}`;
+      $('eq').innerHTML = `${equation(R())}<br>${QR} = ${qr(R())} ; K = ${R().Ktxt}`;
       $('curseurs').innerHTML = S.R.concat(S.P).map(x => EP.reglage({ id: x.id, nom: `[${x.f}]<sub>i</sub>`, min: 0, max: VALS.length - 1, pas: 1, val: indice(st.c0[x.id]), aria: `Concentration initiale de ${x.f.replace(/<[^>]+>/g, '')}` })).join('');
       S.R.concat(S.P).forEach(x => {
         const inp = $('curseurs').querySelector(`[data-r="${x.id}"]`), aff = $('curseurs').querySelector(`[data-v="${x.id}"]`);
@@ -168,7 +168,7 @@
       if (isNaN(lq)) { C_.message(`Ni réactif ni produit dissous ne peut réagir : ${QR} n'est pas défini. Ajoute des espèces.`, 'refus'); return; }
       const s = Math.abs(lq - lnK()) < 0.02 ? 'equilibre' : lq < lnK() ? 'direct' : 'indirect';
       st.sensEvol = s;
-      if (s === 'equilibre') { st.phase = 'equilibre'; st.depart.repos = true; C_.message(`${QRI} = K : le système est déjà à l'équilibre, il n'évolue pas.`, 'ok'); maj(); return; }
+      if (s === 'equilibre') { st.phase = 'equilibre'; st.depart.repos = true; C_.message(`${QRI} = K : le système est déjà à l'équilibre, il n'évolue pas.`, 'ok'); maj(); return; }
       C_.message(s === 'direct' ? `${QRI} < K : évolution dans le sens direct, ${QR} augmente jusqu'à K.` : `${QRI} > K : évolution dans le sens indirect, ${QR} diminue jusqu'à K.`);
       if (EP.reduit()) { finir(); return; }
       // Q_r passe de Q_r,i à K en 2,5 s (en échelle logarithmique) ; un Q_r,i nul ou infini part du bord de la jauge
@@ -220,7 +220,7 @@
       s += tg(W - 6, y - 10, QR, { a: 'end', t: 13, c: ENCRE });
       // K
       const xK = X(Math.log10(R().K));
-      s += `<line x1="${f1(xK)}" y1="${y - 30}" x2="${f1(xK)}" y2="${y + 8}" stroke="${COUL.K}" stroke-width="3"/>` + tg(xK, y - 36, `K = ${R().Ktxt}`, { a: 'middle', t: 13, c: COUL.K, g: 800 });
+      s += `<line x1="${f1(xK)}" y1="${y - 30}" x2="${f1(xK)}" y2="${y + 8}" stroke="${COUL.K}" stroke-width="3"/>` + tg(xK, y - 36, `K = ${R().Ktxt}`, { a: 'middle', t: 13, c: COUL.K, g: 800 });
       // Q_r (bornée au bord de la jauge)
       const lq = lnQ(R(), st.c) / Math.LN10;
       if (!isNaN(lq)) {
@@ -235,7 +235,7 @@
         s += `<circle cx="${f1(xQ)}" cy="${y}" r="8" fill="${COUL.Q}" stroke="#fff" stroke-width="2"/>`;
         s += tg(Math.min(W - 40, Math.max(40, xQ)), y + 42, `${lab} ${hors}`, { a: 'middle', t: 13, c: COUL.Q, g: 800 });
       }
-      fig.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="ep-sim-svg" role="img" aria-label="Jauge logarithmique des valeurs de ${QR.replace(/<[^>]+>/g, '')} : K = ${R().Ktxt.replace(/<sup>/g, '^').replace(/<[^>]+>/g, '')} ; ${isNaN(lq) ? 'Q_r non défini' : 'Q_r = 10^' + fmt(lq, 1)}">${s}</svg>`;
+      fig.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="ep-sim-svg" role="img" aria-label="Jauge logarithmique des valeurs de ${QR.replace(/<[^>]+>/g, '')} : K = ${R().Ktxt.replace(/<sup>/g, '^').replace(/<[^>]+>/g, '')} ; ${isNaN(lq) ? 'Q_r non défini' : 'Q_r = 10^' + fmt(lq, 1)}">${s}</svg>`;
     }
 
     /* ---------- bande des valeurs et tableau d'avancement ---------- */
@@ -253,8 +253,8 @@
     function maj() {
       const etats = { initial: 'état initial', evolution: 'évolution…', equilibre: 'équilibre' };
       const lab = st.phase === 'initial' ? QRI : st.phase === 'equilibre' ? 'Q<sub>r,éq</sub>' : QR;
-      $('valeurs').innerHTML = `<span class="ep-etat">${etats[st.phase]}</span><span>${lab} = <b style="color:${COUL.Q}">${valQ(st.c)}</b></span><span>K = <b style="color:${COUL.K}">${R().Ktxt}</b></span>` +
-        (st.phase === 'equilibre' && st.sensEvol && st.sensEvol !== 'equilibre' ? `<span>τ = <b>${st.tau > .9995 ? '1,000' : st.tau < .01 ? sci(st.tau, 2) : fmt(st.tau, 3)}</b></span>` : '');
+      $('valeurs').innerHTML = `<span class="ep-etat">${etats[st.phase]}</span><span>${lab} = <b style="color:${COUL.Q}">${valQ(st.c)}</b></span><span>K = <b style="color:${COUL.K}">${R().Ktxt}</b></span>` +
+        (st.phase === 'equilibre' && st.sensEvol && st.sensEvol !== 'equilibre' ? `<span>τ = <b>${st.tau > .9995 ? '1,000' : st.tau < .01 ? sci(st.tau, 2) : fmt(st.tau, 3)}</b></span>` : '');
       tab();
       dessin();
       D.verifier(etatDefis());
@@ -265,7 +265,7 @@
     const choisir = k => { const b = $('reac').querySelector(`[data-k="${k}"]`); if (st.r !== k) b.click(); C_.onglet('reg'); };
     const DEFIS = [
       { t: `Prépare un état initial qui évolue dans le <b>sens direct</b> (${QRI} < K), puis laisse-le évoluer jusqu'à l'équilibre.`, ok: e => e.phase === 'equilibre' && e.sens === 'direct',
-        preparer: () => { choisir('agfe'); C_.message('Avec Fe<sup>3+</sup> absent, Q<sub>r,i</sub> = 0 : ▶ Laisser évoluer.'); } },
+        preparer: () => { choisir('agfe'); C_.message('Avec Fe<sup>3+</sup> absent, Q<sub>r,i</sub> = 0 : ▶ Laisser évoluer.'); } },
       { t: `Prépare un état initial qui évolue dans le <b>sens indirect</b> (${QRI} > K) et laisse-le évoluer.`, ok: e => e.phase === 'equilibre' && e.sens === 'indirect',
         preparer: () => { choisir('nipb'); C_.message('Mets beaucoup de Ni<sup>2+</sup> et très peu de Pb<sup>2+</sup>, pour que Q<sub>r,i</sub> dépasse K.'); } },
       { t: 'Après une évolution, <b>repars de l\'état d\'équilibre</b> (« Repartir de cet état ») et laisse évoluer : que se passe-t-il ?', ok: e => e.repos,
@@ -274,7 +274,7 @@
         preparer: () => { C_.onglet('reg'); C_.message('Laisse évoluer, reviens à l\'état initial (↺), change une concentration, puis laisse évoluer à nouveau.'); } },
       { t: 'Acide éthanoïque seul dans l\'eau : obtiens un <b>taux d\'avancement final τ > 0,5</b>.', ok: e => e.r === 'acide' && e.phase === 'equilibre' && e.sens === 'direct' && e.tau > .5,
         preparer: () => { choisir('acide'); C_.message('Dilue l\'acide : [CH<sub>3</sub>COOH]<sub>i</sub> très petite, sans ions éthanoate au départ.'); } },
-      { t: 'Ions cuivre et zinc (K = 2 × 10<sup>37</sup>) : vérifie que la transformation dans le sens direct est <b>quasi totale</b> (τ ≈ 1).', ok: e => e.r === 'cuzn' && e.phase === 'equilibre' && e.sens === 'direct' && e.tau > .999,
+      { t: 'Ions cuivre et zinc (K = 2 × 10<sup>37</sup>) : vérifie que la transformation dans le sens direct est <b>quasi totale</b> (τ ≈ 1).', ok: e => e.r === 'cuzn' && e.phase === 'equilibre' && e.sens === 'direct' && e.tau > .999,
         preparer: () => { choisir('cuzn'); C_.message('▶ Laisser évoluer, puis regarde τ et la quantité de Cu<sup>2+</sup> restante dans le tableau.'); } },
     ];
     const D = EP.defis($('zoneDefis'), DEFIS, {

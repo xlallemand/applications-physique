@@ -20,7 +20,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 1 · COURS 2 / 4</span>
+    <span class="er-badge">MODULE 1 · COURS 2 / 4</span>
     <h2 class="er-titre">Quotient de réaction Q<sub>r</sub></h2>
     <p class="er-contexte">Le quotient de réaction Q<sub>r</sub> décrit l'état d'un système chimique à un instant donné : on le calcule à partir des concentrations des espèces dissoutes.</p>
   </div>
@@ -50,7 +50,7 @@ const DIAG = {
 function choixQr(r, q) {
   const faux = fauxQr(r);
   return { type: 'choix', q: q || `Choisis l'expression de ${QR} :`, options: [o('ok', qr(r))].concat(faux.map(f => o(f, qr(r, { faux: f })))), bonne: 'ok',
-    indices: DIAG, solution: `<p>${QR} = ${qr(r)}</p>` };
+    indices: DIAG, solution: `<p>${QR} = ${qr(r)}</p>` };
 }
 
 // réactions entre espèces toutes dissoutes (étape 1)
@@ -62,8 +62,8 @@ const SOLUTES = [
 const THIO = { r: [X('I2', 'I<sub>2</sub>', 1), X('S2O3', 'S<sub>2</sub>O<sub>3</sub><sup>2−</sup>', 2)], p: [X('I-', 'I<sup>−</sup>', 2), X('S4O6', 'S<sub>4</sub>O<sub>6</sub><sup>2−</sup>', 1)] };
 
 const HP = BULLE.info(`<b>Hors programme.</b> Définition générale : ${QR} est le produit des <b>activités</b> a des produits, chacune élevée à la puissance de son nombre stœchiométrique, divisé par le même produit pour les réactifs.<br>
-  Activité d'un soluté X : a = [X] / c°, avec c° = 1 ${MOLL} (concentration standard).<br>
-  Activité du solvant et d'un solide : a = 1. Activité d'un gaz : a = p / p°, avec p° = 1 bar.<br>
+  Activité d'un soluté X : a = [X] / c°, avec c° = 1 ${MOLL} (concentration standard).<br>
+  Activité du solvant et d'un solide : a = 1. Activité d'un gaz : a = p / p°, avec p° = 1 bar.<br>
   C'est pour cela que ${QR} n'a pas d'unité, et que l'eau et les solides n'y figurent pas.`, 'Définition de Q<sub>r</sub> avec les activités (hors programme)');
 
 /* ---------- 1. Expression de Q_r ---------- */
@@ -73,12 +73,12 @@ function etape1(c_) {
       <p>Pour une réaction entre espèces dissoutes :</p>
       <p class="crs-formule">a A + b B ⇄ c C + d D</p>
       <div class="cle"><p><b class="cle-titre">Quotient de réaction.</b> ${HP}</p>
-        <p class="crs-formule">${QR} = ${fr('[C]<sup>c</sup> × [D]<sup>d</sup>', '[A]<sup>a</sup> × [B]<sup>b</sup>')}</p>
+        <p class="crs-formule">${QR} = ${fr('[C]<sup>c</sup> × [D]<sup>d</sup>', '[A]<sup>a</sup> × [B]<sup>b</sup>')}</p>
         <p>Produits au numérateur, réactifs au dénominateur ; chaque concentration (en ${MOLL}) est élevée à la puissance de son <b>nombre stœchiométrique</b>.</p>
         <p>On écrit la valeur de ${QR} <b>sans unité</b>.</p></div>
     </div>
     ${exemple(`<p>${equation(THIO)}</p>
-      ${demo([`${QR} = ${qr(THIO)}`, '> I<sup>−</sup> a pour nombre stœchiométrique 2 : [I<sup>−</sup>] est au carré ; de même pour S<sub>2</sub>O<sub>3</sub><sup>2−</sup>.'])}`)}`);
+      ${demo([`${QR} = ${qr(THIO)}`, '> I<sup>−</sup> a pour nombre stœchiométrique 2 : [I<sup>−</sup>] est au carré ; de même pour S<sub>2</sub>O<sub>3</sub><sup>2−</sup>.'])}`)}`);
   const r = hasard(SOLUTES);
   c_.aToi(carte, [
     { titre: 'Écris Q<sub>r</sub>', enonce: `<p>${equation(r)}</p>`, parties: [
@@ -100,9 +100,9 @@ function etape2(c_) {
         <p>Le <b>solvant</b> (l'eau, H<sub>2</sub>O(ℓ)) et les <b>solides</b> (s) n'y apparaissent pas.</p></div>
     </div>
     ${exemple(`<p>${equation(cuag)}</p>
-      ${demo([`${QR} = ${qr(cuag)}`, '> Cu(s) et Ag(s) sont des solides : ils n\'apparaissent pas.'])}
+      ${demo([`${QR} = ${qr(cuag)}`, '> Cu(s) et Ag(s) sont des solides : ils n\'apparaissent pas.'])}
       <p>${equation(acide)}</p>
-      ${demo([`${QR} = ${qr(acide)}`, '> L\'eau est le solvant : elle n\'apparaît pas.'])}`)}`);
+      ${demo([`${QR} = ${qr(acide)}`, '> L\'eau est le solvant : elle n\'apparaît pas.'])}`)}`);
   const r = REACTIONS[hasard(['nipb', 'sncu', 'ammoniac', 'i2al', 'agpb'])];
   const quoi = x => (x.etat === 's' ? 'solide' : x.etat === 'l' ? 'solvant' : 'soluté');
   c_.aToi(carte, [
@@ -129,23 +129,23 @@ function etape3(c_) {
   c_.ajouter(carte, `<div class="cours-bloc">
       <p>On remplace chaque concentration (en ${MOLL}) par sa valeur dans l'expression de ${QR}. À l'état initial, on le note Q<sub>r,i</sub>.</p>
     </div>
-    ${exemple(`<p>${equation(cuag)}, avec [Cu<sup>2+</sup>] = 0,10 ${MOLL} et [Ag<sup>+</sup>] = 0,020 ${MOLL}.</p>
-      ${demo([`${QR} = ${qr(cuag)}`, `= ${fr('0,10', '0,020<sup>2</sup>')}`, `= ${c('250')}`])}`)}`);
+    ${exemple(`<p>${equation(cuag)}, avec [Cu<sup>2+</sup>] = 0,10 ${MOLL} et [Ag<sup>+</sup>] = 0,020 ${MOLL}.</p>
+      ${demo([`${QR} = ${qr(cuag)}`, `= ${fr('0,10', '0,020<sup>2</sup>')}`, `= ${c('250')}`])}`)}`);
   const C = hasard(CALCULS), r = REACTIONS[C.r], cc = hasard(C.c);
   const Q = valeurQr(r, cc), esp = r.r.concat(r.p).filter(dansQr);
   // valeurs fausses classiques : exposants oubliés, fraction renversée
   const sansExp = valeurQr({ r: r.r.map(x => Object.assign({}, x, { k: 1 })), p: r.p.map(x => Object.assign({}, x, { k: 1 })) }, cc);
   const subst = qr(r).replace(/\[([^\]]+)\](<sup>(\d)<\/sup>)?/g, (m, f, s, k) => {
     const x = esp.find(e => e.f === f);
-    return x ? (s ? `${fmt(cc[x.id])}<sup>${k}</sup>` : fmt(cc[x.id])) : m;
+    return x ? (s ? `${EP.donnee(cc[x.id])}<sup>${k}</sup>` : EP.donnee(cc[x.id])) : m;
   });
   c_.aToi(carte, [
-    { titre: 'Calcule Q<sub>r</sub>', enonce: `<p>${equation(r)}</p><p>${esp.map(x => `[${x.f}] = ${fmt(cc[x.id])} ${MOLL}`).join(' ; ')}</p>`, parties: [
+    { titre: 'Calcule Q<sub>r</sub>', enonce: `<p>${equation(r)}</p><p>${esp.map(x => `[${x.f}] = ${EP.donnee(cc[x.id])} ${MOLL}`).join(' ; ')}</p>`, parties: [
       choixQr(r, `Choisis d'abord l'expression de ${QR} :`),
-      { type: 'sci', q: `Calcule ${QR}.`, label: `${QR} =`, valeur: Q, unite: CALC, cs: 2,
+      { type: 'sci', q: `Calcule ${QR}.`, label: `${QR} =`, valeur: Q, unite: CALC, cs: 2,
         diag: v => (proche(v, sansExp, .03) && !proche(sansExp, Q, .03) ? 'Les concentrations sont élevées à la puissance de leur nombre stœchiométrique.'
           : proche(v, 1 / Q, .03) ? 'C\'est l\'inverse : produits au numérateur.' : 'Remplace chaque concentration par sa valeur, puis calcule.'),
-        solution: demo([`${QR} = ${qr(r)}`, `= ${subst}`, `≈ ${sci(Q, 2)}`]) }] },
+        solution: demo([`${QR} = ${qr(r)}`, `= ${subst}`, `≈ ${sci(Q, 2)}`]) }] },
   ], 'Ce qu\'il faut retenir →');
   return carte;
 }
@@ -153,7 +153,7 @@ function etape3(c_) {
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
   c_.ajouter(carte, `<div class="cle"><p>Pour a A + b B ⇄ c C + d D :</p>
-      <p class="crs-formule">${QR} = ${fr('[C]<sup>c</sup> × [D]<sup>d</sup>', '[A]<sup>a</sup> × [B]<sup>b</sup>')}</p>
+      <p class="crs-formule">${QR} = ${fr('[C]<sup>c</sup> × [D]<sup>d</sup>', '[A]<sup>a</sup> × [B]<sup>b</sup>')}</p>
       <p>Concentrations en ${MOLL} ; ${QR} sans unité.</p></div>
     <div class="cle"><p>Le solvant (eau) et les solides n'apparaissent pas dans ${QR}.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1c_cours.html">Cours : constante d'équilibre →</a>

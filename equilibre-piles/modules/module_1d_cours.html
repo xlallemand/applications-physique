@@ -18,7 +18,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 1 · COURS 4 / 4</span>
+    <span class="er-badge">MODULE 1 · COURS 4 / 4</span>
     <h2 class="er-titre">Critère d'évolution spontanée</h2>
     <p class="er-contexte">En comparant le quotient de réaction initial Q<sub>r,i</sub> à la constante d'équilibre K, on prévoit le sens dans lequel un système évolue spontanément.</p>
   </div>
@@ -42,7 +42,7 @@ function choixSens(Q, K, Qtxt, Ktxt) {
   const cmp = bonne === 'd' ? '<' : bonne === 'i' ? '>' : '=';
   return { type: 'choix', q: 'Dans quel sens le système évolue-t-il spontanément ?', options: SENS, bonne, melanger: false, colonne: true,
     indice: `Compare ${QRI} à K : ${QRI} < K → sens direct ; ${QRI} > K → sens indirect.`,
-    solution: `<p>${QRI} = ${Qtxt} ${cmp} K = ${Ktxt} : ${bonne === 'd' ? 'évolution dans le sens direct' : bonne === 'i' ? 'évolution dans le sens indirect' : 'le système est à l\'équilibre'}.</p>` };
+    solution: `<p>${QRI} = ${Qtxt} ${cmp} K = ${Ktxt} : ${bonne === 'd' ? 'évolution dans le sens direct' : bonne === 'i' ? 'évolution dans le sens indirect' : 'le système est à l\'équilibre'}.</p>` };
 }
 
 /* ---------- 1. Le critère ---------- */
@@ -57,28 +57,28 @@ function etape1(c_) {
   const carte = c_.carte('1. Comparer Q<sub>r,i</sub> et K');
   const ac = REACTIONS.acide, np = REACTIONS.nipb;
   c_.ajouter(carte, `<div class="cours-bloc">
-      <p>Un système évolue spontanément de façon que ${QR} se rapproche de K, jusqu'à l'équilibre (${QR} = K).</p>
+      <p>Un système évolue spontanément de façon que ${QR} se rapproche de K, jusqu'à l'équilibre (${QR} = K).</p>
       ${figAxe()}
       <div class="cle"><p><b class="cle-titre">Critère d'évolution spontanée.</b></p>
         <p>${QRI} < K : évolution dans le <b>sens direct</b> (${QR} augmente).</p>
         <p>${QRI} > K : évolution dans le <b>sens indirect</b> (${QR} diminue).</p>
-        <p>${QRI} = K : le système est à l'équilibre, il n'évolue pas.</p></div>
+        <p>${QRI} = K : le système est à l'équilibre, il n'évolue pas.</p></div>
     </div>
-    ${exemple(`<p>Exemple 1. ${equation(ac)}, K = 1,6 × 10<sup>−5</sup>.</p>
-      <p>[CH<sub>3</sub>COO<sup>−</sup>]<sub>i</sub> = 3,1 × 10<sup>−4</sup> ${MOLL} ; [H<sub>3</sub>O<sup>+</sup>]<sub>i</sub> = 1,0 × 10<sup>−7</sup> ${MOLL} ; [CH<sub>3</sub>COOH]<sub>i</sub> = 6,5 × 10<sup>−6</sup> ${MOLL}.</p>
-      ${demo([`${QRI} = ${qr(ac, { indice: 'i' })}`, `= ${fr('3,1 × 10<sup>−4</sup> × 1,0 × 10<sup>−7</sup>', '6,5 × 10<sup>−6</sup>')}`, `≈ ${c('4,8 × 10<sup>−6</sup>')}`,
+    ${exemple(`<p>Exemple 1. ${equation(ac)}, K = 1,6 × 10<sup>−5</sup>.</p>
+      <p>[CH<sub>3</sub>COO<sup>−</sup>]<sub>i</sub> = 3,1 × 10<sup>−4</sup> ${MOLL} ; [H<sub>3</sub>O<sup>+</sup>]<sub>i</sub> = 1,0 × 10<sup>−7</sup> ${MOLL} ; [CH<sub>3</sub>COOH]<sub>i</sub> = 6,5 × 10<sup>−6</sup> ${MOLL}.</p>
+      ${demo([`${QRI} = ${qr(ac, { indice: 'i' })}`, `= ${fr('3,1 × 10<sup>−4</sup> × 1,0 × 10<sup>−7</sup>', '6,5 × 10<sup>−6</sup>')}`, `≈ ${c('4,8 × 10<sup>−6</sup>')}`,
         `> ${QRI} < K : le système évolue dans le sens direct.`])}
-      <p>Exemple 2. ${equation(np)}, K = 2,7 × 10<sup>3</sup>.</p>
-      <p>[Ni<sup>2+</sup>]<sub>i</sub> = 1,0 ${MOLL} ; [Pb<sup>2+</sup>]<sub>i</sub> = 2,0 × 10<sup>−4</sup> ${MOLL}.</p>
-      ${demo([`${QRI} = ${qr(np, { indice: 'i' })}`, `= ${fr('1,0', '2,0 × 10<sup>−4</sup>')}`, `= ${c('5,0 × 10<sup>3</sup>')}`,
+      <p>Exemple 2. ${equation(np)}, K = 2,7 × 10<sup>3</sup>.</p>
+      <p>[Ni<sup>2+</sup>]<sub>i</sub> = 1,0 ${MOLL} ; [Pb<sup>2+</sup>]<sub>i</sub> = 2,0 × 10<sup>−4</sup> ${MOLL}.</p>
+      ${demo([`${QRI} = ${qr(np, { indice: 'i' })}`, `= ${fr('1,0', '2,0 × 10<sup>−4</sup>')}`, `= ${c('5,0 × 10<sup>3</sup>')}`,
         `> ${QRI} > K : le système évolue dans le sens indirect (du nickel métallique se dépose).`])}`)}`);
   const C = hasard(CAS), r = REACTIONS[C.r], Q = valeurQr(r, C.c);
   const esp = r.r.concat(r.p).filter(x => x.etat === 'aq');
   c_.aToi(carte, [
-    { titre: 'Prévois le sens d\'évolution', enonce: `<p>${equation(r)}, K = ${r.Ktxt}.</p><p>${esp.map(x => `[${x.f}]<sub>i</sub> = ${sci(C.c[x.id], 2)} ${MOLL}`).join(' ; ')}</p>`, parties: [
-      { type: 'sci', q: `Calcule ${QRI}.`, label: `${QRI} =`, valeur: Q, unite: CALC, cs: 2,
-        diag: v => (proche(v, 1 / Q, .03) ? 'C\'est l\'inverse : produits au numérateur.' : `${QRI} = ${qr(r, { indice: 'i' })}`),
-        solution: demo([`${QRI} = ${qr(r, { indice: 'i' })}`, `≈ ${sci(Q, 2)}`]) },
+    { titre: 'Prévois le sens d\'évolution', enonce: `<p>${equation(r)}, K = ${r.Ktxt}.</p><p>${esp.map(x => `[${x.f}]<sub>i</sub> = ${sci(C.c[x.id], 2)} ${MOLL}`).join(' ; ')}</p>`, parties: [
+      { type: 'sci', q: `Calcule ${QRI}.`, label: `${QRI} =`, valeur: Q, unite: CALC, cs: 2,
+        diag: v => (proche(v, 1 / Q, .03) ? 'C\'est l\'inverse : produits au numérateur.' : `${QRI} = ${qr(r, { indice: 'i' })}`),
+        solution: demo([`${QRI} = ${qr(r, { indice: 'i' })}`, `≈ ${sci(Q, 2)}`]) },
       choixSens(Q, r.K, sci(Q, 2), r.Ktxt)] },
   ]);
   return carte;
@@ -92,25 +92,25 @@ function etape2(c_) {
   const r = REACTIONS.agfe;
   c_.ajouter(carte, `<div class="cours-bloc">
       <p>Quand on mélange des solutions, chaque espèce est diluée dans le volume total :</p>
-      <p class="crs-formule">[X]<sub>i</sub> = ${fr('c × V', 'V<sub>total</sub>')}</p>
-      <p>Si un produit dissous est absent au départ, ${QRI} = 0 < K : le système évolue dans le sens direct.</p>
+      <p class="crs-formule">[X]<sub>i</sub> = ${fr('c × V', 'V<sub>total</sub>')}</p>
+      <p>Si un produit dissous est absent au départ, ${QRI} = 0 < K : le système évolue dans le sens direct.</p>
     </div>
-    ${exemple(`<p>${equation(r)}, K = 3,2. On mélange 20 mL de Ag<sup>+</sup> à 0,10 ${MOLL}, 20 mL de Fe<sup>2+</sup> à 0,20 ${MOLL} et 10 mL de Fe<sup>3+</sup> à 0,10 ${MOLL}.</p>
-      ${demo(['V<sub>total</sub> = 20 + 20 + 10', '= 50 mL',
-        `[Ag<sup>+</sup>]<sub>i</sub> = ${fr('0,10 × 20', '50')}`, `= 0,040 ${MOLL}`,
-        `[Fe<sup>2+</sup>]<sub>i</sub> = ${fr('0,20 × 20', '50')}`, `= 0,080 ${MOLL}`,
-        `[Fe<sup>3+</sup>]<sub>i</sub> = ${fr('0,10 × 10', '50')}`, `= 0,020 ${MOLL}`,
-        `${QRI} = ${qr(r, { indice: 'i' })}`, `= ${fr('0,020', '0,040 × 0,080')}`, `≈ ${c('6,3')}`,
+    ${exemple(`<p>${equation(r)}, K = 3,2. On mélange 20 mL de Ag<sup>+</sup> à 0,10 ${MOLL}, 20 mL de Fe<sup>2+</sup> à 0,20 ${MOLL} et 10 mL de Fe<sup>3+</sup> à 0,10 ${MOLL}.</p>
+      ${demo(['V<sub>total</sub> = 20 + 20 + 10', '= 50 mL',
+        `[Ag<sup>+</sup>]<sub>i</sub> = ${fr('0,10 × 20', '50')}`, `= 0,040 ${MOLL}`,
+        `[Fe<sup>2+</sup>]<sub>i</sub> = ${fr('0,20 × 20', '50')}`, `= 0,080 ${MOLL}`,
+        `[Fe<sup>3+</sup>]<sub>i</sub> = ${fr('0,10 × 10', '50')}`, `= 0,020 ${MOLL}`,
+        `${QRI} = ${qr(r, { indice: 'i' })}`, `= ${fr('0,020', '0,040 × 0,080')}`, `≈ ${c('6,3')}`,
         `> ${QRI} > K : évolution dans le sens indirect.`])}`)}`);
   const [V1, c1, V2, c2] = hasard(MELANGES), Vt = V1 + V2, ni = c1 * V1 / Vt, pb = c2 * V2 / Vt, np = REACTIONS.nipb, Q = ni / pb;
   c_.aToi(carte, [
-    { titre: 'Mélange puis critère', enonce: `<p>${equation(np)}, K = ${np.Ktxt}.</p><p>On mélange V<sub>1</sub> = ${V1} mL de Ni<sup>2+</sup> à ${sci(c1, 2)} ${MOLL} et V<sub>2</sub> = ${V2} mL de Pb<sup>2+</sup> à ${sci(c2, 2)} ${MOLL}, avec une lame de nickel et une lame de plomb.</p>`, parties: [
-      { type: 'sci', q: 'Calcule [Pb<sup>2+</sup>]<sub>i</sub> dans le mélange.', label: '[Pb<sup>2+</sup>]<sub>i</sub> =', valeur: pb, unite: MOLL + CALC, cs: 2,
-        diag: v => (proche(v, c2, .03) ? 'La solution est diluée dans le volume total V<sub>1</sub> + V<sub>2</sub>.' : `[Pb<sup>2+</sup>]<sub>i</sub> = c<sub>2</sub> × V<sub>2</sub> / (V<sub>1</sub> + V<sub>2</sub>).`),
-        solution: demo([`[Pb<sup>2+</sup>]<sub>i</sub> = ${fr('c<sub>2</sub> × V<sub>2</sub>', 'V<sub>1</sub> + V<sub>2</sub>')}`, `= ${fr(`${sci(c2, 2)} × ${V2}`, `${Vt}`)}`, `= ${sci(pb, 2)} ${MOLL}`]) },
-      { type: 'sci', q: `Calcule ${QRI} (avec [Ni<sup>2+</sup>]<sub>i</sub> = ${sci(ni, 2)} ${MOLL}).`, label: `${QRI} =`, valeur: Q, unite: CALC, cs: 2,
-        diag: v => (proche(v, 1 / Q, .03) ? 'C\'est l\'inverse : Ni<sup>2+</sup> est un produit.' : `${QRI} = ${qr(np, { indice: 'i' })}`),
-        solution: demo([`${QRI} = ${qr(np, { indice: 'i' })}`, `= ${fr(sci(ni, 2), sci(pb, 2))}`, `≈ ${sci(Q, 2)}`]) },
+    { titre: 'Mélange puis critère', enonce: `<p>${equation(np)}, K = ${np.Ktxt}.</p><p>On mélange V<sub>1</sub> = ${V1} mL de Ni<sup>2+</sup> à ${sci(c1, 2)} ${MOLL} et V<sub>2</sub> = ${V2} mL de Pb<sup>2+</sup> à ${sci(c2, 2)} ${MOLL}, avec une lame de nickel et une lame de plomb.</p>`, parties: [
+      { type: 'sci', q: 'Calcule [Pb<sup>2+</sup>]<sub>i</sub> dans le mélange.', label: '[Pb<sup>2+</sup>]<sub>i</sub> =', valeur: pb, unite: MOLL + CALC, cs: 2,
+        diag: v => (proche(v, c2, .03) ? 'La solution est diluée dans le volume total V<sub>1</sub> + V<sub>2</sub>.' : `[Pb<sup>2+</sup>]<sub>i</sub> = c<sub>2</sub> × V<sub>2</sub> / (V<sub>1</sub> + V<sub>2</sub>).`),
+        solution: demo([`[Pb<sup>2+</sup>]<sub>i</sub> = ${fr('c<sub>2</sub> × V<sub>2</sub>', 'V<sub>1</sub> + V<sub>2</sub>')}`, `= ${fr(`${sci(c2, 2)} × ${V2}`, `${Vt}`)}`, `= ${sci(pb, 2)} ${MOLL}`]) },
+      { type: 'sci', q: `Calcule ${QRI} (avec [Ni<sup>2+</sup>]<sub>i</sub> = ${sci(ni, 2)} ${MOLL}).`, label: `${QRI} =`, valeur: Q, unite: CALC, cs: 2,
+        diag: v => (proche(v, 1 / Q, .03) ? 'C\'est l\'inverse : Ni<sup>2+</sup> est un produit.' : `${QRI} = ${qr(np, { indice: 'i' })}`),
+        solution: demo([`${QRI} = ${qr(np, { indice: 'i' })}`, `= ${fr(sci(ni, 2), sci(pb, 2))}`, `≈ ${sci(Q, 2)}`]) },
       choixSens(Q, np.K, sci(Q, 2), np.Ktxt)] },
   ], 'Ce qu\'il faut retenir →');
   return carte;
@@ -118,8 +118,8 @@ function etape2(c_) {
 
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p>${QRI} < K : évolution spontanée dans le sens direct.</p><p>${QRI} > K : évolution spontanée dans le sens indirect.</p><p>${QRI} = K : équilibre, pas d'évolution.</p></div>
-    <div class="cle"><p>Après un mélange : [X]<sub>i</sub> = c × V / V<sub>total</sub>. Un produit absent au départ : ${QRI} = 0, sens direct.</p></div>
+  c_.ajouter(carte, `<div class="cle"><p>${QRI} < K : évolution spontanée dans le sens direct.</p><p>${QRI} > K : évolution spontanée dans le sens indirect.</p><p>${QRI} = K : équilibre, pas d'évolution.</p></div>
+    <div class="cle"><p>Après un mélange : [X]<sub>i</sub> = c × V / V<sub>total</sub>. Un produit absent au départ : ${QRI} = 0, sens direct.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1_simulation.html">Simulateur : Q<sub>r</sub> et K →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#critere">Fiche récapitulative</a></div>`);
   return carte;

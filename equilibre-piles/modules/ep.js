@@ -81,6 +81,8 @@
     if (Math.abs(m) >= 10) { m /= 10; e++; }
     return `${fmt(m, (c || 2) - 1)} × 10<sup>${String(e).replace('-', MOINS)}</sup>`;
   }
+  // donnée écrite avec 2 chiffres significatifs au moins : 0.02 → 0,020 ; 0.3 → 0,30 ; 200 → 200
+  const donnee = v => (v !== 0 && Math.abs(v) < 100 && +v.toPrecision(2) === v ? cs(v, 2) : fmt(v));
   // lecture d'une saisie : « 2,3 », « −0,5 »
   function lire(s) {
     const t = String(s == null ? '' : s).trim().replace(/[\s  ]/g, '').replace(',', '.').replace(/[−–]/g, '-');
@@ -482,7 +484,7 @@
     // exercice repris en route (q.reprise : détails des questions déjà faites) : elles sont repliées, avec leur correction
     const deja = (q.reprise || []).slice(0, n - 1);
     if (deja.length) {
-      const d = el('details', 'ph-faites', `<summary>${deja.length > 1 ? `Questions 1 ${deja.length > 2 ? 'à' : 'et'} ${deja.length}` : 'Question 1'} : déjà fait (revoir)</summary>`);
+      const d = el('details', 'ph-faites', `<summary>${deja.length > 1 ? `Questions 1 ${deja.length > 2 ? 'à' : 'et'} ${deja.length}` : 'Question 1'} : déjà fait (revoir)</summary>`);
       zone.appendChild(d);
       deja.forEach(x => {
         const p = q.parties[rendues++], bon = p.options && p.options.find(y => y.id === p.bonne);
@@ -566,7 +568,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : relis le cours, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>${niv ? `<p class="er-meta">Niveau ${nomNiv()}</p>` : ''}
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${niv ? '<button type="button" class="btn-secondary" data-a="niv">Changer de niveau</button>' : ''}
@@ -939,7 +941,7 @@
         { nom: 'Quotient de réaction et évolution spontanée', questions: 'module_1_questions' }] },
     { n: 2, titre: 'Oxydants et réducteurs usuels', desc: 'Rappel d\'oxydoréduction, eau de Javel, dioxygène, dichlore, acide ascorbique, dihydrogène, métaux du bloc s (réducteurs)', fiche: 'fiche_2',
       parties: [{ nom: 'Oxydants et réducteurs usuels', cours: 'module_2_cours', questions: 'module_2_questions' }] },
-    { n: 3, titre: 'Piles', desc: 'À savoir faire : sur le schéma d\'une pile, placer anode et cathode, polarités, sens des électrons, du courant et des ions du pont salin, puis écrire l\'équation de fonctionnement. Puis : expérience initiale, constitution, fonctionnement, capacité Q = I Δt = n(e<sup>−</sup>) F', fiche: 'fiche_3',
+    { n: 3, titre: 'Piles', desc: 'À savoir faire : sur le schéma d\'une pile, placer anode et cathode, polarités, sens des électrons, du courant et des ions du pont salin, puis écrire l\'équation de fonctionnement. Puis : expérience initiale, constitution, fonctionnement, capacité Q = I Δt = n(e<sup>−</sup>) F', fiche: 'fiche_3',
       sousModules: true,
       parties: [
         { nom: 'Expérience initiale', slug: 'experience', cours: 'module_3a_cours', noms: { cours: 'Cours : expérience initiale' } },
@@ -955,7 +957,7 @@
   const accueil = zone => window.SOM.accueil(zone);
 
   window.EP = Object.assign(window.EP || {}, {
-    MOINS, fmt, cs, sci, lire, proche, fr, demo, o, fq, el, secouer, melanger, hasard, entre, champ, PARTIES, versCours, boutonValider, CALC,
+    MOINS, fmt, cs, sci, donnee, lire, proche, fr, demo, o, fq, el, secouer, melanger, hasard, entre, champ, PARTIES, versCours, boutonValider, CALC,
     question, serie, confettis, fig, monter, outil, cap, fenetre,
     E, MOLL, QR, QRI, QREQ, cc, ci, ceq, puiss, kf, X, REACTIONS, ETATS, equation, dansQr, especesQr, qr, fauxQr, valeurQr, sens,
     tableau, partieTableau,

@@ -32,9 +32,9 @@ const METAUX = ELEMENTS_S.filter(e => e.ion);
 
 function oxydant() {
   const [ox, red] = hasard(COUPLES);
-  return { theme: 'Couple oxydant / réducteur', enonce: `<p>Couple ${ox} / ${red}.</p>`,
+  return { theme: 'Couple oxydant / réducteur', enonce: `<p>Couple ${ox} / ${red}.</p>`,
     parties: [fq.choix('Quel est l\'oxydant de ce couple ?', [o('o', ox), o('r', red)], 'o', { 
-      indice: 'Un couple s\'écrit Ox / Red : l\'oxydant à gauche.', solution: `<p>${ox} capte des électrons : c'est l'oxydant ; ${red} est le réducteur.</p>` })] };
+      indice: 'Un couple s\'écrit Ox / Red : l\'oxydant à gauche.', solution: `<p>${ox} capte des électrons : c'est l'oxydant ; ${red} est le réducteur.</p>` })] };
 }
 function classer() {
   const l = melanger([['O2', 'O<sub>2</sub>', 'ox'], ['H2', 'H<sub>2</sub>', 'red'], ['ClO-', 'ClO<sup>−</sup>', 'ox'], ['asc', 'C<sub>6</sub>H<sub>8</sub>O<sub>6</sub>', 'red'], ['Cl2', 'Cl<sub>2</sub>', 'ox'], ['Na', 'Na', 'red'], ['Cu2+', 'Cu<sup>2+</sup>', 'ox']]).slice(0, 4);
@@ -43,28 +43,28 @@ function classer() {
     solution: '<p>L\'oxydant capte des électrons, le réducteur en cède.</p>' }] };
 }
 function dioxygene() {
-  return { theme: 'Couple O<sub>2</sub> / H<sub>2</sub>O', parties: [gab('Équilibre la demi-équation (milieu acide).',
-    ['O<sub>2</sub> + ', { v: 4, aria: 'Nombre de H+' }, ' H<sup>+</sup> + ', { v: 4, aria: 'Nombre d\'électrons' }, ` ${E} = `, { v: 2, aria: 'Nombre de H2O' }, ' H<sub>2</sub>O'],
-    { diag: v => (v[2] !== 2 ? 'Équilibre d\'abord O : 2 H<sub>2</sub>O.' : v[0] !== 4 ? 'Puis H : 4 H<sup>+</sup>.' : 'Puis les charges : 4 électrons.'), solution: `<p>O<sub>2</sub> + 4 H<sup>+</sup> + 4 ${E} = 2 H<sub>2</sub>O</p>` })] };
+  return { theme: 'Couple O<sub>2</sub> / H<sub>2</sub>O', parties: [gab('Équilibre la demi-équation (milieu acide).',
+    ['O<sub>2</sub> + ', { v: 4, aria: 'Nombre de H+' }, ' H<sup>+</sup> + ', { v: 4, aria: 'Nombre d\'électrons' }, ` ${E} = `, { v: 2, aria: 'Nombre de H2O' }, ' H<sub>2</sub>O'],
+    { diag: v => (v[2] !== 2 ? 'Équilibre d\'abord O : 2 H<sub>2</sub>O.' : v[0] !== 4 ? 'Puis H : 4 H<sup>+</sup>.' : 'Puis les charges : 4 électrons.'), solution: `<p>O<sub>2</sub> + 4 H<sup>+</sup> + 4 ${E} = 2 H<sub>2</sub>O</p>` })] };
 }
 function javel() {
-  return { theme: 'Eau de Javel', enonce: '<p>Couple ClO<sup>−</sup> / Cl<sup>−</sup>, en milieu basique (on utilise H<sub>2</sub>O et HO<sup>−</sup>).</p>',
-    parties: [gab('Complète la demi-équation.', ['ClO<sup>−</sup> + ', { v: 1, aria: 'Nombre de H2O' }, ' H<sub>2</sub>O + ', { v: 2, aria: 'Nombre d\'électrons' }, ` ${E} = Cl<sup>−</sup> + `, { v: 2, aria: 'Nombre de HO−' }, ' HO<sup>−</sup>'],
+  return { theme: 'Eau de Javel', enonce: '<p>Couple ClO<sup>−</sup> / Cl<sup>−</sup>, en milieu basique (on utilise H<sub>2</sub>O et HO<sup>−</sup>).</p>',
+    parties: [gab('Complète la demi-équation.', ['ClO<sup>−</sup> + ', { v: 1, aria: 'Nombre de H2O' }, ' H<sub>2</sub>O + ', { v: 2, aria: 'Nombre d\'électrons' }, ` ${E} = Cl<sup>−</sup> + `, { v: 2, aria: 'Nombre de HO−' }, ' HO<sup>−</sup>'],
       { diag: v => (v[0] !== 1 ? 'Un seul O à faire passer de ClO<sup>−</sup> à HO<sup>−</sup> : 1 H<sub>2</sub>O à gauche.' : v[2] !== 2 ? 'H : 2 H dans H<sub>2</sub>O, donc 2 HO<sup>−</sup>.' : 'Charges : à droite 3 charges −, à gauche 1 − plus les électrons.'),
-        solution: `<p>ClO<sup>−</sup> + H<sub>2</sub>O + 2 ${E} = Cl<sup>−</sup> + 2 HO<sup>−</sup></p>` })] };
+        solution: `<p>ClO<sup>−</sup> + H<sub>2</sub>O + 2 ${E} = Cl<sup>−</sup> + 2 HO<sup>−</sup></p>` })] };
 }
 function simple() {
   return hasard([
-    { theme: 'Dichlore', parties: [gab('Équilibre la demi-équation du couple Cl<sub>2</sub> / Cl<sup>−</sup>.', ['Cl<sub>2</sub> + ', { v: 2, aria: 'Nombre d\'électrons' }, ` ${E} = `, { v: 2, aria: 'Nombre de Cl−' }, ' Cl<sup>−</sup>'],
-      { indice: 'Deux atomes de chlore, donc 2 Cl<sup>−</sup> ; deux charges −, donc 2 électrons.', solution: `<p>Cl<sub>2</sub> + 2 ${E} = 2 Cl<sup>−</sup></p>` })] },
-    { theme: 'Dihydrogène', parties: [gab('Équilibre la demi-équation du couple H<sup>+</sup> / H<sub>2</sub>.', [{ v: 2, aria: 'Nombre de H+' }, ' H<sup>+</sup> + ', { v: 2, aria: 'Nombre d\'électrons' }, ` ${E} = H<sub>2</sub>`],
-      { indice: 'Deux H dans H<sub>2</sub>, donc 2 H<sup>+</sup> ; deux charges +, donc 2 électrons.', solution: `<p>2 H<sup>+</sup> + 2 ${E} = H<sub>2</sub></p>` })] },
+    { theme: 'Dichlore', parties: [gab('Équilibre la demi-équation du couple Cl<sub>2</sub> / Cl<sup>−</sup>.', ['Cl<sub>2</sub> + ', { v: 2, aria: 'Nombre d\'électrons' }, ` ${E} = `, { v: 2, aria: 'Nombre de Cl−' }, ' Cl<sup>−</sup>'],
+      { indice: 'Deux atomes de chlore, donc 2 Cl<sup>−</sup> ; deux charges −, donc 2 électrons.', solution: `<p>Cl<sub>2</sub> + 2 ${E} = 2 Cl<sup>−</sup></p>` })] },
+    { theme: 'Dihydrogène', parties: [gab('Équilibre la demi-équation du couple H<sup>+</sup> / H<sub>2</sub>.', [{ v: 2, aria: 'Nombre de H+' }, ' H<sup>+</sup> + ', { v: 2, aria: 'Nombre d\'électrons' }, ` ${E} = H<sub>2</sub>`],
+      { indice: 'Deux H dans H<sub>2</sub>, donc 2 H<sup>+</sup> ; deux charges +, donc 2 électrons.', solution: `<p>2 H<sup>+</sup> + 2 ${E} = H<sub>2</sub></p>` })] },
   ]);
 }
 function ascorbique() {
-  return { theme: 'Acide ascorbique', enonce: '<p>L\'acide ascorbique C<sub>6</sub>H<sub>8</sub>O<sub>6</sub> (vitamine C) est ajouté aux aliments comme antioxydant. Couple C<sub>6</sub>H<sub>6</sub>O<sub>6</sub> / C<sub>6</sub>H<sub>8</sub>O<sub>6</sub>.</p>',
+  return { theme: 'Acide ascorbique', enonce: '<p>L\'acide ascorbique C<sub>6</sub>H<sub>8</sub>O<sub>6</sub> (vitamine C) est ajouté aux aliments comme antioxydant. Couple C<sub>6</sub>H<sub>6</sub>O<sub>6</sub> / C<sub>6</sub>H<sub>8</sub>O<sub>6</sub>.</p>',
     parties: [fq.choix('Dans ce couple, l\'acide ascorbique C<sub>6</sub>H<sub>8</sub>O<sub>6</sub> est :', [o('r', 'le réducteur'), o('o', 'l\'oxydant')], 'r', { 
-      indice: 'Il est écrit à droite du couple Ox / Red.', solution: '<p>C\'est le réducteur : il réagit avec les oxydants (le dioxygène) à la place de l\'aliment.</p>' })] };
+      indice: 'Il est écrit à droite du couple Ox / Red.', solution: '<p>C\'est le réducteur : il réagit avec les oxydants (le dioxygène) à la place de l\'aliment.</p>' })] };
 }
 function combustible() {
   return { theme: 'Pile à combustible', parties: [fq.choix('Une pile à combustible à dihydrogène rejette :', [o('e', 'uniquement de l\'eau'), o('c', 'du dioxyde de carbone et de l\'eau'), o('h', 'du dihydrogène')], 'e', { 
@@ -74,7 +74,7 @@ function combustible() {
 }
 function ion() {
   const e = hasard(METAUX), s = e.s;
-  return { theme: 'Métaux du bloc s', enonce: `<p>${s} (Z = ${e.z}) : ${e.conf}.</p>`,
+  return { theme: 'Métaux du bloc s', enonce: `<p>${s} (Z = ${e.z}) : ${e.conf}.</p>`,
     parties: [fq.choix(`Quel ion ${s} forme-t-il ?`, [o('1', `${s}<sup>+</sup>`), o('2', `${s}<sup>2+</sup>`), o('m', `${s}<sup>−</sup>`)], String(e.n), { melanger: false,
       indice: 'Il perd les électrons de sa couche externe (ns).', solution: `<p>${e.n === 1 ? '1 électron' : '2 électrons'} sur la couche externe : ${e.ion}.</p>` })] };
 }
@@ -85,8 +85,8 @@ function gazNoble() {
 }
 function reducteur() {
   const e = hasard(METAUX), s = e.s, n = e.n === 1 ? '' : '2 ';
-  return { theme: 'Caractère réducteur', parties: [fq.choix(`Demi-équation correcte pour ${s} :`, [o('ok', `${s} = ${e.ion} + ${n}${E}`), o('inv', `${s} + ${n}${E} = ${e.ion}`), o('ch', `${s} = ${s}<sup>${e.n === 1 ? '2+' : '+'}</sup> + ${e.n === 1 ? '2 ' : ''}${E}`)], 'ok', { colonne: true,
-      indice: `${s} perd ${e.n === 1 ? '1 électron' : '2 électrons'} : les électrons sont du côté de l'ion.`, solution: `<p>${s} = ${e.ion} + ${n}${E}</p>` }),
+  return { theme: 'Caractère réducteur', parties: [fq.choix(`Demi-équation correcte pour ${s} :`, [o('ok', `${s} = ${e.ion} + ${n}${E}`), o('inv', `${s} + ${n}${E} = ${e.ion}`), o('ch', `${s} = ${s}<sup>${e.n === 1 ? '2+' : '+'}</sup> + ${e.n === 1 ? '2 ' : ''}${E}`)], 'ok', { colonne: true,
+      indice: `${s} perd ${e.n === 1 ? '1 électron' : '2 électrons'} : les électrons sont du côté de l'ion.`, solution: `<p>${s} = ${e.ion} + ${n}${E}</p>` }),
     fq.choix(`${s} est donc :`, [o('r', 'un réducteur'), o('o', 'un oxydant')], 'r', { indice: 'Il cède des électrons.', solution: '<p>Il cède des électrons : c\'est un réducteur.</p>' })] };
 }
 

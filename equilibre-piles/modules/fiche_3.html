@@ -26,12 +26,12 @@ document.getElementById('fiche').innerHTML = `
 
   <section class="er-card" id="experience">
     <h3 class="cours-titre">Transformation spontanée</h3>
-    <div class="cle"><p>Zinc dans un mélange Cu<sup>2+</sup> + Zn<sup>2+</sup> : dépôt de cuivre sur le zinc, Cu<sup>2+</sup> + Zn → Cu + Zn<sup>2+</sup> (${QRI} = 1 < K = 2 × 10<sup>37</sup>). Les électrons passent directement : inutilisables.</p></div>
+    <div class="cle"><p>Zinc dans un mélange Cu<sup>2+</sup> + Zn<sup>2+</sup> : dépôt de cuivre sur le zinc, Cu<sup>2+</sup> + Zn → Cu + Zn<sup>2+</sup> (${QRI} = 1 < K = 2 × 10<sup>37</sup>). Les électrons passent directement : inutilisables.</p></div>
   </section>
 
   <section class="er-card" id="constitution">
     <h3 class="cours-titre">Constitution d'une pile</h3>
-    ${figPile({ g: CU, d: ZN, appareil: 'V', com: 'd', anode: 'd', voir: { pol: true, e: true, I: true, ions: true, roles: true }, demiG: `Cu<sup>2+</sup> + 2 ${E} = Cu`, demiD: `Zn = Zn<sup>2+</sup> + 2 ${E}` })}
+    ${figPile({ g: CU, d: ZN, appareil: 'V', com: 'd', anode: 'd', voir: { pol: true, e: true, I: true, ions: true, roles: true }, demiG: `Cu<sup>2+</sup> + 2 ${E} = Cu`, demiD: `Zn = Zn<sup>2+</sup> + 2 ${E}` })}
     <div class="cle"><p>Deux demi-piles séparées, reliées par un pont salin (ions) et un circuit extérieur (électrons).</p>
       <p>Anode : oxydation, borne − ; cathode : réduction, borne +. Voltmètre : tension à vide U<sub>0</sub>.</p>
       <p>Électrons de − vers + dans les fils, courant en sens inverse ; anions vers l'anode, cations vers la cathode dans le pont salin.</p>
@@ -40,14 +40,14 @@ document.getElementById('fiche').innerHTML = `
 
   <section class="er-card" id="fonctionnement">
     <h3 class="cours-titre">Fonctionnement : deux méthodes</h3>
-    <div class="cle"><p>Méthode 1 : sens des réactions (critère ${QRI} / K, ou observation) → métal oxydé = anode = borne −.</p>
-      <p>Méthode 2 : polarité mesurée → oxydation à la borne −. Voltmètre : U = V<sub>borne V</sub> − V<sub>COM</sub>. Ampèremètre : valeur positive, le courant entre par A et sort par COM.</p></div>
+    <div class="cle"><p>Méthode 1 : sens des réactions (critère ${QRI} / K, ou observation) → métal oxydé = anode = borne −.</p>
+      <p>Méthode 2 : polarité mesurée → oxydation à la borne −. Voltmètre : U = V<sub>borne V</sub> − V<sub>COM</sub>. Ampèremètre : valeur positive, le courant entre par A et sort par COM.</p></div>
   </section>
 
   <section class="er-card" id="capacite">
     <h3 class="cours-titre">Capacité</h3>
-    <div class="cle"><p class="som-formule">Q = I × Δt ; Q = n(${E}) × F</p><p>F = N<sub>A</sub> × e = 9,65 × 10<sup>4</sup> C·mol<sup>−1</sup> (Q n'a rien à voir avec Q<sub>r</sub>).</p>
-      <p>(1) tableau d'avancement → x<sub>max</sub> ; (2) demi-équations → n(${E}) ; (3) Q<sub>max</sub> = n(${E}) × F, puis Δt = Q<sub>max</sub> / I.</p></div>
+    <div class="cle"><p class="som-formule">Q = I × Δt ; Q = n(${E}) × F</p><p>F = N<sub>A</sub> × e = 9,65 × 10<sup>4</sup> C·mol<sup>−1</sup> (Q n'a rien à voir avec Q<sub>r</sub>).</p>
+      <p>(1) tableau d'avancement → x<sub>max</sub> ; (2) demi-équations → n(${E}) ; (3) Q<sub>max</sub> = n(${E}) × F, puis Δt = Q<sub>max</sub> / I.</p></div>
   </section>
 
   <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_3a_cours.html">Revoir le cours</a>

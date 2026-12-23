@@ -18,7 +18,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 3 · COURS 3 / 4</span>
+    <span class="er-badge">MODULE 3 · COURS 3 / 4</span>
     <h2 class="er-titre">Fonctionnement d'une pile</h2>
     <p class="er-contexte">Pour décrire le fonctionnement d'une pile, il faut trouver le sens de déplacement des électrons. Deux méthodes : partir du sens des réactions, ou partir de la polarité mesurée.</p>
   </div>
@@ -44,7 +44,7 @@ const DEMI = {
   Pb: { electrode: 'Pb', sol: 'Pb<sup>2+</sup> + NO<sub>3</sub><sup>−</sup>', couleur: COUL.solution, metal: COUL.zinc },
 };
 // demi-équation d'oxydation de chaque métal
-const OXY = { Cu: `Cu = Cu<sup>2+</sup> + 2 ${E}`, Zn: `Zn = Zn<sup>2+</sup> + 2 ${E}`, Ag: `Ag = Ag<sup>+</sup> + ${E}`, Ni: `Ni = Ni<sup>2+</sup> + 2 ${E}`, Pb: `Pb = Pb<sup>2+</sup> + 2 ${E}` };
+const OXY = { Cu: `Cu = Cu<sup>2+</sup> + 2 ${E}`, Zn: `Zn = Zn<sup>2+</sup> + 2 ${E}`, Ag: `Ag = Ag<sup>+</sup> + ${E}`, Ni: `Ni = Ni<sup>2+</sup> + 2 ${E}`, Pb: `Pb = Pb<sup>2+</sup> + 2 ${E}` };
 
 /* ---------- 1. Méthode 1 : du sens des réactions à la polarité ---------- */
 // piles : réaction, métal 1 (réactif solide), métal 2 (produit solide), concentrations
@@ -60,21 +60,21 @@ function etape1(c_) {
         <p>Le métal oxydé est l'<b>anode</b> (borne −) ; les électrons partent de l'anode vers la cathode (borne +) dans les fils.</p></div>
     </div>
     ${exemple(`<p>Exemple 1. Une lame de cuivre de 12 g plonge dans 250 mL de Cu<sup>2+</sup> à 0,20 ${MOLL} (à gauche) ; une lame de zinc de 12 g dans 250 mL de Zn<sup>2+</sup> à 0,20 ${MOLL} (à droite) ; pont salin NH<sub>4</sub><sup>+</sup> + NO<sub>3</sub><sup>−</sup>.</p>
-      <p>(1) Cu(s) + Zn<sup>2+</sup>(aq) ⇄ Cu<sup>2+</sup>(aq) + Zn(s), K<sub>1</sub> = 5 × 10<sup>−38</sup> ; (2) la réaction inverse, K<sub>2</sub> = 2 × 10<sup>37</sup>.</p>
-      ${demo([`Q<sub>r1,i</sub> = ${fr('[Cu<sup>2+</sup>]<sub>i</sub>', '[Zn<sup>2+</sup>]<sub>i</sub>')}`, `= ${fr('0,20', '0,20')}`, '= 1',
+      <p>(1) Cu(s) + Zn<sup>2+</sup>(aq) ⇄ Cu<sup>2+</sup>(aq) + Zn(s), K<sub>1</sub> = 5 × 10<sup>−38</sup> ; (2) la réaction inverse, K<sub>2</sub> = 2 × 10<sup>37</sup>.</p>
+      ${demo([`Q<sub>r1,i</sub> = ${fr('[Cu<sup>2+</sup>]<sub>i</sub>', '[Zn<sup>2+</sup>]<sub>i</sub>')}`, `= ${fr('0,20', '0,20')}`, '= 1',
         '> Q<sub>r1,i</sub> > K<sub>1</sub> : la réaction (1) évolue dans le sens indirect, c\'est-à-dire la réaction (2) dans le sens direct :',
         c('Cu<sup>2+</sup>(aq) + Zn(s) → Cu(s) + Zn<sup>2+</sup>(aq)'),
-        `> Zn est oxydé (Zn = Zn<sup>2+</sup> + 2 ${E}) : l'électrode de zinc est l'anode, borne −.`,
+        `> Zn est oxydé (Zn = Zn<sup>2+</sup> + 2 ${E}) : l'électrode de zinc est l'anode, borne −.`,
         '> Les électrons vont du zinc au cuivre dans les fils ; dans le pont salin, NH<sub>4</sub><sup>+</sup> va vers le cuivre (cathode), NO<sub>3</sub><sup>−</sup> vers le zinc (anode).'])}
       ${figPile({ g: DEMI.Cu, d: DEMI.Zn, appareil: 'A', com: 'd', R: true, anode: 'd', voir: { pol: true, e: true, I: true, ions: true, roles: true } })}`)}`);
   const C = hasard(CAS1), r = REACTIONS[C.r], Q = (C.r === 'cuag' ? C.c['Cu2+'] / C.c['Ag+'] ** 2 : C.c['Ni2+'] / C.c['Pb2+']);
   const direct = Q < r.K, anode = direct ? C.m1 : C.m2, cath = direct ? C.m2 : C.m1;
-  const ions = Object.keys(C.c).map(k => `[${k.replace(/(\d?)\+$/, (m, n) => `<sup>${n}+</sup>`)}]<sub>i</sub> = ${sci(C.c[k], 2)} ${MOLL}`).join(' ; ');
+  const ions = Object.keys(C.c).map(k => `[${k.replace(/(\d?)\+$/, (m, n) => `<sup>${n}+</sup>`)}]<sub>i</sub> = ${sci(C.c[k], 2)} ${MOLL}`).join(' ; ');
   c_.aToi(carte, [
-    { titre: 'Prévois la polarité', enonce: `<p>Pile ${C.m1}-${C.m2} : ${equation(r)}, K = ${r.Ktxt}.</p><p>${ions}.</p>`, parties: [
-      { type: 'sci', q: `Calcule ${QRI}.`, label: `${QRI} =`, valeur: Q, unite: CALC, cs: 2,
-        diag: v => (proche(v, 1 / Q, .03) ? 'C\'est l\'inverse : produits au numérateur.' : `${QRI} = ${qr(r, { indice: 'i' })}`),
-        solution: demo([`${QRI} = ${qr(r, { indice: 'i' })}`, `≈ ${sci(Q, 2)}`]) },
+    { titre: 'Prévois la polarité', enonce: `<p>Pile ${C.m1}-${C.m2} : ${equation(r)}, K = ${r.Ktxt}.</p><p>${ions}.</p>`, parties: [
+      { type: 'sci', q: `Calcule ${QRI}.`, label: `${QRI} =`, valeur: Q, unite: CALC, cs: 2,
+        diag: v => (proche(v, 1 / Q, .03) ? 'C\'est l\'inverse : produits au numérateur.' : `${QRI} = ${qr(r, { indice: 'i' })}`),
+        solution: demo([`${QRI} = ${qr(r, { indice: 'i' })}`, `≈ ${sci(Q, 2)}`]) },
       { type: 'choix', q: 'Le système évolue dans le :', options: [o('d', 'sens direct'), o('i', 'sens indirect')], bonne: direct ? 'd' : 'i', melanger: false,
         indice: `Compare ${QRI} à K.`, solution: `<p>${QRI} ${direct ? '<' : '>'} K : sens ${direct ? 'direct' : 'indirect'} ; ${anode} est oxydé.</p>` },
       { type: 'choix', q: 'La borne − de la pile est l\'électrode :', options: [o(C.m1, C.m1), o(C.m2, C.m2)], bonne: anode,
@@ -96,16 +96,16 @@ const CAS2 = [
 function etape2(c_) {
   const carte = c_.carte('2. Méthode 2 : partir de la polarité mesurée');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p><b>Voltmètre</b> : il affiche U = V<sub>borne V</sub> − V<sub>COM</sub>. Valeur positive : la borne reliée à COM est la borne − de la pile ; valeur négative : c'est la borne +.</p>
+      <div class="cle"><p><b>Voltmètre</b> : il affiche U = V<sub>borne V</sub> − V<sub>COM</sub>. Valeur positive : la borne reliée à COM est la borne − de la pile ; valeur négative : c'est la borne +.</p>
         <p><b>Ampèremètre</b> : valeur positive, le courant entre par la borne A (ou mA) et sort par la borne COM ; il va de la borne + vers la borne − de la pile dans le circuit extérieur.</p>
         <p>Puis : électrons de la borne − vers la borne + ; oxydation à la borne − (anode), réduction à la borne + (cathode).</p></div>
     </div>
     ${exemple(`<p>Exemple 2. Pile cuivre-argent : la borne COM de l'ampèremètre est reliée au cuivre ; il affiche une valeur positive.</p>
       ${demo(['> Le courant entre dans l\'ampèremètre par A (côté argent) et sort par COM (côté cuivre) : il va de l\'argent au cuivre dans le circuit extérieur.',
         '> Le courant sort de la pile par sa borne + : Ag est la borne + (cathode), Cu la borne − (anode).',
-        `Cu = Cu<sup>2+</sup> + 2 ${E}`, `Ag<sup>+</sup> + ${E} = Ag (× 2)`, c('Cu(s) + 2 Ag<sup>+</sup>(aq) → Cu<sup>2+</sup>(aq) + 2 Ag(s)'),
+        `Cu = Cu<sup>2+</sup> + 2 ${E}`, `Ag<sup>+</sup> + ${E} = Ag (× 2)`, c('Cu(s) + 2 Ag<sup>+</sup>(aq) → Cu<sup>2+</sup>(aq) + 2 Ag(s)'),
         '> Dans le pont salin, les anions vont vers le cuivre (anode).'])}
-      ${figPile({ g: DEMI.Cu, d: DEMI.Ag, appareil: 'A', com: 'g', R: true, anode: 'g', voir: { pol: true, e: true, I: true, ions: true, roles: true }, demiG: `Cu = Cu<sup>2+</sup> + 2 ${E}`, demiD: `Ag<sup>+</sup> + ${E} = Ag` })}`)}`);
+      ${figPile({ g: DEMI.Cu, d: DEMI.Ag, appareil: 'A', com: 'g', R: true, anode: 'g', voir: { pol: true, e: true, I: true, ions: true, roles: true }, demiG: `Cu = Cu<sup>2+</sup> + 2 ${E}`, demiD: `Ag<sup>+</sup> + ${E} = Ag` })}`)}`);
   const C = hasard(CAS2), plus = C.moins === C.g ? C.d : C.g, nomApp = C.app === 'V' ? 'voltmètre' : 'ampèremètre';
   c_.aToi(carte, [
     { titre: 'Lis la polarité', enonce: `<p>Pile ${C.g}-${C.d} : la borne COM du ${nomApp} est reliée à l'électrode de ${C.com === 'g' ? C.g : C.d} ; il affiche ${C.val}.</p>
@@ -123,7 +123,7 @@ function etape2(c_) {
 
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p>Méthode 1 : sens des réactions (critère ${QRI} / K ou observation) → métal oxydé = anode = borne −.</p>
+  c_.ajouter(carte, `<div class="cle"><p>Méthode 1 : sens des réactions (critère ${QRI} / K ou observation) → métal oxydé = anode = borne −.</p>
       <p>Méthode 2 : polarité mesurée (voltmètre : valeur positive, COM sur la borne − ; ampèremètre : valeur positive, le courant sort par COM) → oxydation à la borne −.</p>
       <p>Électrons de − vers + dans les fils ; anions vers l'anode, cations vers la cathode.</p></div>
     <p>Entraîne-toi maintenant à compléter des schémas de piles (nouvelle fenêtre), puis passe à la capacité d'une pile.</p>

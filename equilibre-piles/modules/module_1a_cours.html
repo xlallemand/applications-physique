@@ -18,7 +18,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 1 · COURS 1 / 4</span>
+    <span class="er-badge">MODULE 1 · COURS 1 / 4</span>
     <h2 class="er-titre">Équilibre dynamique</h2>
     <p class="er-contexte">Beaucoup de transformations ne sont <b>pas totales</b> : à l'état final, réactifs et produits coexistent. Le système est alors dans un <b>état d'équilibre dynamique</b>, que l'on caractérise par le <b>taux d'avancement final</b>.</p>
   </div>
@@ -44,31 +44,31 @@ function etape1(c_) {
   c_.ajouter(carte, `<div class="cours-bloc">
       <p>Une transformation est <b>totale</b> quand le réactif limitant est entièrement consommé : l'avancement final x<sub>f</sub> vaut l'avancement maximal x<sub>max</sub>. On écrit l'équation avec <b>→</b>.</p>
       <p>Elle est <b>non totale</b> quand, à l'état final, <b>réactifs et produits coexistent</b> : x<sub>f</sub> < x<sub>max</sub>. On écrit l'équation avec <b>⇄</b>.</p>
-      <div class="cle"><p><b class="cle-titre">Taux d'avancement final.</b></p><p class="crs-formule">τ = ${fr('x<sub>f</sub>', 'x<sub>max</sub>')}</p>
-        <p>Sans unité, entre 0 et 1. τ = 1 : transformation totale ; τ < 1 : transformation non totale.</p></div>
+      <div class="cle"><p><b class="cle-titre">Taux d'avancement final.</b></p><p class="crs-formule">τ = ${fr('x<sub>f</sub>', 'x<sub>max</sub>')}</p>
+        <p>Sans unité, entre 0 et 1. τ = 1 : transformation totale ; τ < 1 : transformation non totale.</p></div>
     </div>
-    ${exemple(`<p>V = 100 mL d'une solution d'acide éthanoïque CH<sub>3</sub>COOH à c = 1,0 × 10<sup>−2</sup> ${MOLL}. Le pH-mètre donne, à l'état final, [${H3O}]<sub>f</sub> = 3,9 × 10<sup>−4</sup> ${MOLL}.</p>
+    ${exemple(`<p>V = 100 mL d'une solution d'acide éthanoïque CH<sub>3</sub>COOH à c = 1,0 × 10<sup>−2</sup> ${MOLL}. Le pH-mètre donne, à l'état final, [${H3O}]<sub>f</sub> = 3,9 × 10<sup>−4</sup> ${MOLL}.</p>
       <p>CH<sub>3</sub>COOH(aq) + H<sub>2</sub>O(ℓ) ⇄ CH<sub>3</sub>COO<sup>−</sup>(aq) + ${H3O}(aq)</p>
-      ${demo(['x<sub>f</sub> = n<sub>f</sub>(H<sub>3</sub>O<sup>+</sup>)', '= [H<sub>3</sub>O<sup>+</sup>]<sub>f</sub> × V', '= 3,9 × 10<sup>−4</sup> × 0,100', '= 3,9 × 10<sup>−5</sup> mol',
-        '> L\'eau est le solvant, en excès : l\'acide est le réactif limitant.', 'x<sub>max</sub> = c × V', '= 1,0 × 10<sup>−2</sup> × 0,100', '= 1,0 × 10<sup>−3</sup> mol',
-        `τ = ${fr('x<sub>f</sub>', 'x<sub>max</sub>')}`, `= ${fr('3,9 × 10<sup>−5</sup>', '1,0 × 10<sup>−3</sup>')}`, `= ${c('0,039')}`,
+      ${demo(['x<sub>f</sub> = n<sub>f</sub>(H<sub>3</sub>O<sup>+</sup>)', '= [H<sub>3</sub>O<sup>+</sup>]<sub>f</sub> × V', '= 3,9 × 10<sup>−4</sup> × 0,100', '= 3,9 × 10<sup>−5</sup> mol',
+        '> L\'eau est le solvant, en excès : l\'acide est le réactif limitant.', 'x<sub>max</sub> = c × V', '= 1,0 × 10<sup>−2</sup> × 0,100', '= 1,0 × 10<sup>−3</sup> mol',
+        `τ = ${fr('x<sub>f</sub>', 'x<sub>max</sub>')}`, `= ${fr('3,9 × 10<sup>−5</sup>', '1,0 × 10<sup>−3</sup>')}`, `= ${c('0,039')}`,
         '> τ < 1 : la transformation n\'est pas totale (moins de 4 % de l\'acide a réagi).'])}`)}`);
   // valeurs : volume (mL), concentration apportée, [H3O+] final
   const [VmL, ca, h] = hasard([[200, 1.0e-2, 3.9e-4], [50, 5.0e-2, 8.9e-4], [100, 1.0e-1, 1.3e-3], [250, 2.0e-2, 5.6e-4]]);
   const V = VmL / 1000, xf = h * V, xm = ca * V, tau = xf / xm;
   c_.aToi(carte, [
-    { titre: 'Calcule le taux d\'avancement final', enonce: `<p>V = ${fmt(VmL)} mL d'acide éthanoïque à c = ${sci(ca, 2)} ${MOLL} ; à l'état final, [${H3O}]<sub>f</sub> = ${sci(h, 2)} ${MOLL}.</p>`, parties: [
-      { type: 'sci', q: 'Calcule l\'avancement final x<sub>f</sub>.', label: 'x<sub>f</sub> =', valeur: xf, unite: 'mol' + CALC, cs: 2,
-        diag: v => (proche(v, h * VmL, .03) ? 'Le volume doit être en litres.' : proche(v, h / V, .03) ? `x<sub>f</sub> = [${H3O}]<sub>f</sub> × V (on multiplie).` : `x<sub>f</sub> = n<sub>f</sub>(${H3O}) = [${H3O}]<sub>f</sub> × V.`),
-        solution: demo([`x<sub>f</sub> = [${H3O}]<sub>f</sub> × V`, `= ${sci(h, 2)} × ${fmt(V)}`, `= ${sci(xf, 2)} mol`]) },
-      { type: 'sci', q: 'Calcule l\'avancement maximal x<sub>max</sub>.', label: 'x<sub>max</sub> =', valeur: xm, unite: 'mol' + CALC, cs: 2,
-        diag: v => (proche(v, ca * VmL, .03) ? 'Le volume doit être en litres.' : 'L\'acide est le réactif limitant : x<sub>max</sub> = c × V.'),
-        solution: demo(['x<sub>max</sub> = c × V', `= ${sci(ca, 2)} × ${fmt(V)}`, `= ${sci(xm, 2)} mol`]) },
-      { type: 'nombre', q: 'Calcule le taux d\'avancement final τ (2 chiffres significatifs).', label: 'τ =', valeur: tau, rel: .03, signe: false, affiche: cs(tau, 2), unite: CALC,
-        diag: v => (proche(v, 1 / tau, .03) ? 'C\'est l\'inverse : τ = x<sub>f</sub> / x<sub>max</sub>.' : proche(v, tau * 100, .03) ? 'τ est un nombre entre 0 et 1 (pas un pourcentage).' : 'τ = x<sub>f</sub> / x<sub>max</sub>.'),
-        solution: demo([`τ = ${fr('x<sub>f</sub>', 'x<sub>max</sub>')}`, `= ${fr(sci(xf, 2), sci(xm, 2))}`, `≈ ${cs(tau, 2)}`]) },
+    { titre: 'Calcule le taux d\'avancement final', enonce: `<p>V = ${fmt(VmL)} mL d'acide éthanoïque à c = ${sci(ca, 2)} ${MOLL} ; à l'état final, [${H3O}]<sub>f</sub> = ${sci(h, 2)} ${MOLL}.</p>`, parties: [
+      { type: 'sci', q: 'Calcule l\'avancement final x<sub>f</sub>.', label: 'x<sub>f</sub> =', valeur: xf, unite: 'mol' + CALC, cs: 2,
+        diag: v => (proche(v, h * VmL, .03) ? 'Le volume doit être en litres.' : proche(v, h / V, .03) ? `x<sub>f</sub> = [${H3O}]<sub>f</sub> × V (on multiplie).` : `x<sub>f</sub> = n<sub>f</sub>(${H3O}) = [${H3O}]<sub>f</sub> × V.`),
+        solution: demo([`x<sub>f</sub> = [${H3O}]<sub>f</sub> × V`, `= ${sci(h, 2)} × ${EP.donnee(V)}`, `= ${sci(xf, 2)} mol`]) },
+      { type: 'sci', q: 'Calcule l\'avancement maximal x<sub>max</sub>.', label: 'x<sub>max</sub> =', valeur: xm, unite: 'mol' + CALC, cs: 2,
+        diag: v => (proche(v, ca * VmL, .03) ? 'Le volume doit être en litres.' : 'L\'acide est le réactif limitant : x<sub>max</sub> = c × V.'),
+        solution: demo(['x<sub>max</sub> = c × V', `= ${sci(ca, 2)} × ${EP.donnee(V)}`, `= ${sci(xm, 2)} mol`]) },
+      { type: 'nombre', q: 'Calcule le taux d\'avancement final τ (2 chiffres significatifs).', label: 'τ =', valeur: tau, rel: .03, signe: false, affiche: cs(tau, 2), unite: CALC,
+        diag: v => (proche(v, 1 / tau, .03) ? 'C\'est l\'inverse : τ = x<sub>f</sub> / x<sub>max</sub>.' : proche(v, tau * 100, .03) ? 'τ est un nombre entre 0 et 1 (pas un pourcentage).' : 'τ = x<sub>f</sub> / x<sub>max</sub>.'),
+        solution: demo([`τ = ${fr('x<sub>f</sub>', 'x<sub>max</sub>')}`, `= ${fr(sci(xf, 2), sci(xm, 2))}`, `≈ ${cs(tau, 2)}`]) },
       { type: 'choix', q: 'La transformation est-elle totale ?', options: [o('n', 'non : τ < 1'), o('t', 'oui : τ < 1'), o('o', 'oui : l\'acide est le réactif limitant')], bonne: 'n',
-        indices: { t: 'Totale veut dire τ = 1.', o: 'Le réactif limitant n\'est pas entièrement consommé : x<sub>f</sub> < x<sub>max</sub>.' },
+        indices: { t: 'Totale veut dire τ = 1.', o: 'Le réactif limitant n\'est pas entièrement consommé : x<sub>f</sub> < x<sub>max</sub>.' },
         solution: '<p>τ < 1 : la transformation est non totale ; on écrit ⇄.</p>' }] },
   ]);
   return carte;
@@ -81,13 +81,13 @@ function etape2(c_) {
       <p>Une transformation non totale est modélisée par <b>deux réactions opposées</b> qui ont lieu en même temps :</p>
       ${figEquilibre()}
       <div class="cle"><p><b class="cle-titre">État d'équilibre.</b> À l'état final, les deux réactions continuent, à la <b>même vitesse</b> : A disparaît (sens direct) aussi vite qu'il réapparaît (sens indirect). Les quantités ne varient plus :</p>
-        <p class="crs-formule">${fr('d[A]', 'dt')} = 0</p>
+        <p class="crs-formule">${fr('d[A]', 'dt')} = 0</p>
         <p>À l'échelle macroscopique, rien ne bouge ; à l'échelle microscopique, les réactions se poursuivent : c'est un <b>équilibre dynamique</b>.</p></div>
     </div>
     ${exemple(`<p>Dans la solution d'acide éthanoïque à l'équilibre, à chaque instant :</p>
       <ul class="er-liste"><li>des molécules CH<sub>3</sub>COOH réagissent avec l'eau et forment CH<sub>3</sub>COO<sup>−</sup> et ${H3O} (sens direct) ;</li>
         <li>autant d'ions CH<sub>3</sub>COO<sup>−</sup> réagissent avec des ions ${H3O} et reforment CH<sub>3</sub>COOH et H<sub>2</sub>O (sens indirect).</li></ul>
-      <p>Les concentrations restent constantes : [${H3O}] = 3,9 × 10<sup>−4</sup> ${MOLL}.</p>`)}`);
+      <p>Les concentrations restent constantes : [${H3O}] = 3,9 × 10<sup>−4</sup> ${MOLL}.</p>`)}`);
   c_.aToi(carte, [
     { titre: 'Équilibre dynamique', parties: [
       { type: 'choix', q: 'À l\'état d\'équilibre :', options: [o('v', 'les réactions dans les deux sens continuent, à la même vitesse'), o('s', 'les réactions sont arrêtées'), o('d', 'seule la réaction dans le sens direct continue')], bonne: 'v', colonne: true,
@@ -105,7 +105,7 @@ function etape2(c_) {
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
   c_.ajouter(carte, `<div class="cle"><p>Transformation non totale : réactifs et produits coexistent à l'état final ; on écrit <b>⇄</b>.</p>
-      <p class="crs-formule">τ = ${fr('x<sub>f</sub>', 'x<sub>max</sub>')}</p><p>τ = 1 : totale ; τ < 1 : non totale.</p></div>
+      <p class="crs-formule">τ = ${fr('x<sub>f</sub>', 'x<sub>max</sub>')}</p><p>τ = 1 : totale ; τ < 1 : non totale.</p></div>
     <div class="cle"><p>À l'équilibre, les réactions dans le sens direct et dans le sens indirect ont lieu à la même vitesse : les concentrations ne varient plus (équilibre dynamique).</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1b_cours.html">Cours : quotient de réaction →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#equilibre">Fiche récapitulative</a></div>`);
