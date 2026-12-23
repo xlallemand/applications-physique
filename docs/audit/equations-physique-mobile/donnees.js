@@ -55,8 +55,8 @@ window.AUDIT = {
    "ou": "modules/question.js, epm.css",
    "page": "modules/seance.html",
    "commit": "3343600",
-   "avant": "",
-   "apres": "",
+   "avant": "captures/03.jpg",
+   "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
    "fait": "Les quatre aides sont sur une ligne, l'équation n'apparaît dans « Ta résolution » qu'après la première étape juste, l'en-tête et la consigne sont plus courts. À 390 × 844 px, « Vérifier l'étape » est visible dès le début pour la plupart des compétences ; il reste sous l'écran pour les équations les plus hautes (sinus, racines, puissances) et pour les questions à plusieurs équations."

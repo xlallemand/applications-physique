@@ -22,8 +22,8 @@ window.AUDIT = {
    "ou": "modules/module_3, 5, 7, 9.html (abandonQuestion)",
    "page": "modules/module_3.html",
    "commit": "808adc4",
-   "avant": "",
-   "apres": "",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
    "fait": "« Afficher la solution » dans les quatre entraînements : une étape à la fois, avec l'opération faite des deux côtés (flèches des fiches), puis « Question suivante ». Toujours 0 point. Les 55 résolutions ont été contrôlées par le calcul."

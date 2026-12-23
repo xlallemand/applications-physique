@@ -40,8 +40,8 @@ window.AUDIT = {
    "ou": "modules/seance.js, fra.css",
    "page": "modules/seance.html",
    "commit": "",
-   "avant": "",
-   "apres": "",
+   "avant": "captures/02.jpg",
+   "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
    "fait": "Comme dans « Équations du 1er degré » : les aides s'ouvrent sous le calcul ; le pavé se replie et laisse la dernière ligne visible, avec un bouton « Continuer »."
@@ -58,7 +58,7 @@ window.AUDIT = {
    "page": "modules/fiches.html",
    "commit": "",
    "avant": "",
-   "apres": "",
+   "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
    "fait": "Nouvelle compétence de niveau 1 : « Prendre une fraction d'une quantité » (volumes, masses, distances, énergies). Dès le niveau de nombres 2, elle demande aussi la part que représente une quantité (5 sur 20). Messages propres : une seule part trouvée, division oubliée, fraction inversée, reste au lieu de la part."
@@ -74,8 +74,8 @@ window.AUDIT = {
    "ou": "modules/competences.js (MD2)",
    "page": "modules/seance.html#comp=MD2",
    "commit": "",
-   "avant": "",
-   "apres": "",
+   "avant": "captures/04.jpg",
+   "apres": "captures/04-apres.jpg",
    "choix": "valider",
    "commentaire": "",
    "fait": "Consigne réduite à « Calcule en simplifiant avant de multiplier. » ; le mode d'emploi est dans le premier indice et dans le rappel."
