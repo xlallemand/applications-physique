@@ -77,7 +77,7 @@ const G = {
   parNom(f0) {
     const f = f0 || hasard(FAMS), x = ORGA.fabriqueFamille(f, { min: 3, max: 6, ramMax: 1 });
     const autres = melanger(FAMS.filter(k => k !== f)).slice(0, 3);
-    return { theme: 'Famille d\'après le nom', parties: [{ type: 'choix', q: `À quelle famille appartient le <b>${x.nom}</b> ?`, options: melanger([f, ...autres].map(k => o(k, F[k].famille))), bonne: f, melanger: false,
+    return { theme: 'Famille d\'après le nom', parties: [{ type: 'choix', q: `À quelle famille appartient cette molécule : <b>${x.nom}</b> ?`, options: melanger([f, ...autres].map(k => o(k, F[k].famille))), bonne: f, melanger: false,
       indice: 'La terminaison donne la famille : ' + PAR_NOM.map(([k, t]) => `${t} ${F[k].familles}`).join(' ; ') + '.', solution: `<p>${PAR_NOM.find(p => p[0] === f)[1]} : <b>${F[f].familles}</b>.</p>` }] };
   },
   nommer(ec, f) {
