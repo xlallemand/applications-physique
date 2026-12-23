@@ -92,12 +92,12 @@ function etape2(c) {
       parties: [fq.choix('Dans l\'acide éthanoïque, le OH est-il un groupe hydroxyle ?', [o('non', 'non : il fait partie du groupe carboxyle'), o('oui', 'oui : tout OH est un groupe hydroxyle')], 'non', {
         colonne: true, melanger: false,
         indices: { oui: 'Ce OH est lié à un carbone qui porte aussi un =O : avec eux, il forme le groupe carboxyle.' },
-        solution: '<p>Non : C, =O et OH forment ensemble le groupe carboxyle.</p>' })] },
+        solution: '<p>Non : C, =O et OH forment ensemble le groupe carboxyle.</p>' })] },
     { titre: 'L\'acétone', enonce: formule(MOL.acetone),
-      parties: [fq.choix('Cette molécule possède-t-elle un groupe carboxyle ?', [o('oui', 'oui : un carbone porte un =O'), o('non', 'non : ce carbone ne porte pas de OH')], 'non', {
+      parties: [fq.choix('Cette molécule possède-t-elle un groupe carboxyle ?', [o('oui', 'oui : un carbone porte un =O'), o('non', 'non : ce carbone ne porte pas de OH')], 'non', {
         colonne: true, melanger: false,
-        indices: { oui: 'Le =O ne suffit pas : pour un groupe carboxyle, le même carbone doit aussi porter un OH.' },
-        solution: '<p>Le carbone porte un =O mais pas de OH : ce n\'est pas un groupe carboxyle.</p>' })] },
+        indices: { oui: 'Le =O ne suffit pas : pour un groupe carboxyle, le même carbone doit aussi porter un OH.' },
+        solution: '<p>Le carbone porte un =O mais pas de OH : ce n\'est pas un groupe carboxyle.</p>' })] },
   ]);
   return carte;
 }

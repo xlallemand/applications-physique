@@ -63,11 +63,11 @@ function qAvecSans() {
 function qPiege() {
   const m = hasard([MOL.acetone, MOL.acetone, MOL.propanoique]), oui = m !== MOL.acetone;
   return { theme: leNom(m, true), enonce: formule(m),
-    parties: [fq.choix('Cette molécule possède-t-elle un groupe carboxyle ?', [o('oui', 'oui : le même carbone porte =O et OH'), o('non', 'non : le carbone qui porte =O ne porte pas de OH')], oui ? 'oui' : 'non', {
+    parties: [fq.choix('Cette molécule possède-t-elle un groupe carboxyle ?', [o('oui', 'oui : le même carbone porte =O et OH'), o('non', 'non : le carbone qui porte =O ne porte pas de OH')], oui ? 'oui' : 'non', {
       colonne: true, melanger: false,
-      indices: oui ? { non: 'Regarde l\'atome lié au carbone qui porte le =O, juste à côté.' } : { oui: 'Il y a bien un =O, mais cherche le OH : ce carbone n\'en porte pas.' },
-      solution: oui ? `<p>Le même carbone porte =O et OH : groupe carboxyle.</p>${corrigee(m)}` : '<p>Le carbone porte un =O mais pas de OH : ce n\'est pas un groupe carboxyle.</p>' })],
-    bilan: 'Groupe carboxyle : =O <b>et</b> OH sur le même carbone.' };
+      indices: oui ? { non: 'Regarde l\'atome lié au carbone qui porte le =O, juste à côté.' } : { oui: 'Il y a bien un =O, mais cherche le OH : ce carbone n\'en porte pas.' },
+      solution: oui ? `<p>Le même carbone porte =O et OH : groupe carboxyle.</p>${corrigee(m)}` : '<p>Le carbone porte un =O mais pas de OH : ce n\'est pas un groupe carboxyle.</p>' })],
+    bilan: 'Groupe carboxyle : =O <b>et</b> OH sur le même carbone.' };
 }
 // formule d'un groupe
 function qFormule() {
@@ -99,9 +99,9 @@ function qEntourer(m) {
 // message quand le nombre de groupes est faux : groupes déjà comptés entourés, et où chercher le suivant
 function manque(m, x) {
   const gs = groupes(m);
-  if (x > gs.length) return `C'est trop : il n'y a pas ${x} groupes ici. Chaque OH seul compte pour un groupe, et C, =O et OH ensemble pour <b>un seul</b> groupe.`;
+  if (x > gs.length) return `C'est trop : il n'y a pas ${x} groupes ici. Chaque OH seul compte pour un groupe, et C, =O et OH ensemble pour <b>un seul</b> groupe.`;
   const g = gs[x], p = g.pieces[g.pieces.length - 1], ou = /:h/.test(p) ? 'au-dessus de la chaîne' : /:b/.test(p) ? 'en dessous de la chaîne' : p === '0' ? 'à gauche' : 'à droite';
-  return `Il en manque. ${x === 1 ? 'Un groupe est entouré' : x + ' groupes sont entourés'} : compte aussi le OH <b>${ou}</b>.${formule(m, { entoure: true, nb: x })}`;
+  return `Il en manque. ${x === 1 ? 'Un groupe est entouré' : x + ' groupes sont entourés'} : compte aussi le OH <b>${ou}</b>.${formule(m, { entoure: true, nb: x })}`;
 }
 // nombre de groupes caractéristiques
 function qNombre() {
