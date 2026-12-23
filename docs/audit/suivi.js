@@ -566,10 +566,10 @@ window.SUIVI = {
    "dossier": "atome-ions",
    "titre": "Atome et ions",
    "groupe": "Autres applications",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "AI",
-   "note": "Premier tour : 6 validées, 1 à modifier, 0 refusées",
-   "depart": "929a1ba"
+   "depart": "929a1ba",
+   "note": "7 modifications"
   },
   {
    "dossier": "avancement-reaction",
