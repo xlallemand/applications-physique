@@ -545,7 +545,9 @@ window.SUIVI = {
    "dossier": "dilution",
    "titre": "Dilution d'une solution",
    "groupe": "Autres applications",
-   "etape": "a-auditer"
+   "etape": "choix",
+   "prefixe": "DL",
+   "note": "5 propositions"
   },
   {
    "dossier": "equations-college",
