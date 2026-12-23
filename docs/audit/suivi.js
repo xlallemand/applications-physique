@@ -55,7 +55,8 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "a-appliquer",
    "prefixe": "NO",
-   "note": "Premier tour : 15 validées, 0 à modifier, 1 refusées"
+   "note": "Premier tour : 15 validées, 0 à modifier, 1 refusées",
+   "depart": "3a014a6"
   },
   {
    "dossier": "analyse-physique",
@@ -63,7 +64,8 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "a-appliquer",
    "prefixe": "AP",
-   "note": "Premier tour : 16 validées, 0 à modifier, 2 refusées"
+   "note": "Premier tour : 16 validées, 0 à modifier, 2 refusées",
+   "depart": "3a014a6"
   },
   {
    "dossier": "transformations-acide-base",
@@ -71,7 +73,8 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "a-appliquer",
    "prefixe": "AB",
-   "note": "Premier tour : 14 validées, 1 à modifier, 0 refusées"
+   "note": "Premier tour : 14 validées, 1 à modifier, 0 refusées",
+   "depart": "3a014a6"
   },
   {
    "dossier": "cinematique",
@@ -79,7 +82,8 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "a-appliquer",
    "prefixe": "CI",
-   "note": "Premier tour : 12 validées, 0 à modifier, 0 refusées"
+   "note": "Premier tour : 12 validées, 0 à modifier, 0 refusées",
+   "depart": "3a014a6"
   },
   {
    "dossier": "titrages",
@@ -87,7 +91,8 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "a-appliquer",
    "prefixe": "TI",
-   "note": "Premier tour : 10 validées, 0 à modifier, 0 refusées"
+   "note": "Premier tour : 10 validées, 0 à modifier, 0 refusées",
+   "depart": "3a014a6"
   },
   {
    "dossier": "force-acides-bases",
@@ -95,7 +100,8 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "a-appliquer",
    "prefixe": "FA",
-   "note": "Premier tour : 9 validées, 0 à modifier, 0 refusées"
+   "note": "Premier tour : 9 validées, 0 à modifier, 0 refusées",
+   "depart": "3a014a6"
   },
   {
    "dossier": "ondes-doppler",
@@ -103,7 +109,8 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "a-appliquer",
    "note": "Premier tour : 7 validées, 0 à modifier, 0 refusées",
-   "prefixe": "OD"
+   "prefixe": "OD",
+   "depart": "3a014a6"
   },
   {
    "dossier": "diffraction-interferences",
@@ -111,7 +118,8 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "a-appliquer",
    "prefixe": "DI",
-   "note": "Premier tour : 8 validées, 0 à modifier, 0 refusées"
+   "note": "Premier tour : 8 validées, 0 à modifier, 0 refusées",
+   "depart": "3a014a6"
   },
   {
    "dossier": "circuit-rc",
@@ -119,7 +127,8 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "a-appliquer",
    "prefixe": "RCC",
-   "note": "Premier tour : 10 validées, 0 à modifier, 0 refusées"
+   "note": "Premier tour : 10 validées, 0 à modifier, 0 refusées",
+   "depart": "3a014a6"
   },
   {
    "dossier": "cinetique-chimique",
@@ -127,7 +136,8 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "a-appliquer",
    "prefixe": "CC",
-   "note": "Premier tour : 7 validées, 2 à modifier, 0 refusées"
+   "note": "Premier tour : 7 validées, 2 à modifier, 0 refusées",
+   "depart": "3a014a6"
   },
   {
    "dossier": "transformations-nucleaires",
@@ -135,7 +145,8 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "a-appliquer",
    "prefixe": "TN",
-   "note": "Premier tour : 9 validées, 0 à modifier, 0 refusées"
+   "note": "Premier tour : 9 validées, 0 à modifier, 0 refusées",
+   "depart": "3a014a6"
   },
   {
    "dossier": "thermodynamique",
@@ -143,7 +154,8 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "a-appliquer",
    "prefixe": "TH",
-   "note": "Premier tour : 9 validées, 0 à modifier, 0 refusées"
+   "note": "Premier tour : 9 validées, 0 à modifier, 0 refusées",
+   "depart": "3a014a6"
   },
   {
    "dossier": "equilibre-piles",
@@ -151,7 +163,8 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "a-appliquer",
    "prefixe": "EP",
-   "note": "Premier tour : 9 validées, 0 à modifier, 0 refusées"
+   "note": "Premier tour : 9 validées, 0 à modifier, 0 refusées",
+   "depart": "3a014a6"
   },
   {
    "dossier": "lunette-astronomique",
@@ -159,7 +172,8 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "a-appliquer",
    "prefixe": "LA",
-   "note": "Premier tour : 6 validées, 0 à modifier, 0 refusées"
+   "note": "Premier tour : 6 validées, 0 à modifier, 0 refusées",
+   "depart": "3a014a6"
   },
   {
    "dossier": "mecanique-fluides",
@@ -167,7 +181,8 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "a-appliquer",
    "prefixe": "MF",
-   "note": "Premier tour : 7 validées, 0 à modifier, 0 refusées"
+   "note": "Premier tour : 7 validées, 0 à modifier, 0 refusées",
+   "depart": "3a014a6"
   },
   {
    "dossier": "synthese-organique",
@@ -175,7 +190,8 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "a-appliquer",
    "prefixe": "SO",
-   "note": "Premier tour : 10 validées, 0 à modifier, 0 refusées"
+   "note": "Premier tour : 10 validées, 0 à modifier, 0 refusées",
+   "depart": "3a014a6"
   },
   {
    "dossier": "photons",
@@ -183,7 +199,8 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "a-appliquer",
    "prefixe": "PH",
-   "note": "Premier tour : 8 validées, 0 à modifier, 1 refusées"
+   "note": "Premier tour : 8 validées, 0 à modifier, 1 refusées",
+   "depart": "3a014a6"
   },
   {
    "dossier": "electrolyse",
@@ -191,7 +208,8 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "a-appliquer",
    "prefixe": "EL",
-   "note": "Premier tour : 10 validées, 0 à modifier, 0 refusées"
+   "note": "Premier tour : 10 validées, 0 à modifier, 0 refusées",
+   "depart": "3a014a6"
   },
   {
    "dossier": "lewis",
@@ -199,7 +217,8 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "a-appliquer",
    "prefixe": "LE",
-   "note": "Premier tour : 3 validées, 0 à modifier, 0 refusées"
+   "note": "Premier tour : 3 validées, 0 à modifier, 0 refusées",
+   "depart": "3a014a6"
   },
   {
    "dossier": "equilibrer-reactions",
@@ -207,7 +226,8 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "a-appliquer",
    "prefixe": "ER",
-   "note": "Premier tour : 1 validées, 1 à modifier, 0 refusées"
+   "note": "Premier tour : 1 validées, 1 à modifier, 0 refusées",
+   "depart": "3a014a6"
   },
   {
    "dossier": "dissolution",
@@ -215,7 +235,8 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "a-appliquer",
    "prefixe": "DS",
-   "note": "Premier tour : 4 validées, 0 à modifier, 0 refusées"
+   "note": "Premier tour : 4 validées, 0 à modifier, 0 refusées",
+   "depart": "3a014a6"
   },
   {
    "dossier": "titrage-ph",
@@ -223,7 +244,8 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "a-appliquer",
    "prefixe": "TP",
-   "note": "Premier tour : 5 validées, 0 à modifier, 0 refusées"
+   "note": "Premier tour : 5 validées, 0 à modifier, 0 refusées",
+   "depart": "3a014a6"
   },
   {
    "dossier": "titrage-conductimetrique",
@@ -231,7 +253,8 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "a-appliquer",
    "prefixe": "TC",
-   "note": "Premier tour : 2 validées, 0 à modifier, 1 refusées"
+   "note": "Premier tour : 2 validées, 0 à modifier, 1 refusées",
+   "depart": "3a014a6"
   },
   {
    "dossier": "bilan-forces",
@@ -239,7 +262,8 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "a-appliquer",
    "prefixe": "BF",
-   "note": "Premier tour : 5 validées, 0 à modifier, 0 refusées"
+   "note": "Premier tour : 5 validées, 0 à modifier, 0 refusées",
+   "depart": "3a014a6"
   },
   {
    "dossier": "travail-force",
@@ -247,7 +271,8 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "a-appliquer",
    "prefixe": "TF",
-   "note": "Premier tour : 3 validées, 0 à modifier, 0 refusées"
+   "note": "Premier tour : 3 validées, 0 à modifier, 0 refusées",
+   "depart": "3a014a6"
   },
   {
    "dossier": "double-periodicite",
@@ -255,7 +280,8 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "a-appliquer",
    "prefixe": "DP",
-   "note": "Premier tour : 3 validées, 0 à modifier, 0 refusées"
+   "note": "Premier tour : 3 validées, 0 à modifier, 0 refusées",
+   "depart": "3a014a6"
   },
   {
    "dossier": "audiogramme",
@@ -263,7 +289,8 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "a-appliquer",
    "prefixe": "AU",
-   "note": "Premier tour : 2 validées, 0 à modifier, 1 refusées"
+   "note": "Premier tour : 2 validées, 0 à modifier, 1 refusées",
+   "depart": "3a014a6"
   },
   {
    "dossier": "oscilloscope",
@@ -271,7 +298,8 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "a-appliquer",
    "prefixe": "OS",
-   "note": "Premier tour : 2 validées, 1 à modifier, 1 refusées"
+   "note": "Premier tour : 2 validées, 1 à modifier, 1 refusées",
+   "depart": "3a014a6"
   },
   {
    "dossier": "montage-electrique",
@@ -279,7 +307,8 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "a-appliquer",
    "prefixe": "ME",
-   "note": "Premier tour : 3 validées, 0 à modifier, 0 refusées"
+   "note": "Premier tour : 3 validées, 0 à modifier, 0 refusées",
+   "depart": "3a014a6"
   },
   {
    "dossier": "diagramme-segre",
@@ -287,7 +316,8 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "a-appliquer",
    "prefixe": "SG",
-   "note": "Premier tour : 5 validées, 0 à modifier, 0 refusées"
+   "note": "Premier tour : 5 validées, 0 à modifier, 0 refusées",
+   "depart": "3a014a6"
   },
   {
    "dossier": "decroissance-radioactive",
@@ -295,7 +325,8 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "a-appliquer",
    "prefixe": "DR",
-   "note": "Premier tour : 4 validées, 0 à modifier, 0 refusées"
+   "note": "Premier tour : 4 validées, 0 à modifier, 0 refusées",
+   "depart": "3a014a6"
   },
   {
    "dossier": "gaz-parfait",
@@ -303,7 +334,8 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "a-appliquer",
    "prefixe": "GP",
-   "note": "Premier tour : 4 validées, 0 à modifier, 0 refusées"
+   "note": "Premier tour : 4 validées, 0 à modifier, 0 refusées",
+   "depart": "3a014a6"
   },
   {
    "dossier": "oxydoreduction-spe",
@@ -311,7 +343,8 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "a-appliquer",
    "prefixe": "OX",
-   "note": "Premier tour : 4 validées, 0 à modifier, 0 refusées"
+   "note": "Premier tour : 4 validées, 0 à modifier, 0 refusées",
+   "depart": "3a014a6"
   },
   {
    "dossier": "pile",
@@ -319,7 +352,8 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "a-appliquer",
    "prefixe": "PI",
-   "note": "Premier tour : 5 validées, 0 à modifier, 0 refusées"
+   "note": "Premier tour : 5 validées, 0 à modifier, 0 refusées",
+   "depart": "3a014a6"
   },
   {
    "dossier": "banc-optique",
@@ -327,7 +361,8 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "a-appliquer",
    "prefixe": "BO",
-   "note": "Premier tour : 4 validées, 0 à modifier, 0 refusées"
+   "note": "Premier tour : 4 validées, 0 à modifier, 0 refusées",
+   "depart": "3a014a6"
   },
   {
    "dossier": "modele-oeil",
@@ -335,7 +370,8 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "a-appliquer",
    "prefixe": "MO",
-   "note": "Premier tour : 3 validées, 0 à modifier, 0 refusées"
+   "note": "Premier tour : 3 validées, 0 à modifier, 0 refusées",
+   "depart": "3a014a6"
   },
   {
    "dossier": "chromatographie",
@@ -343,7 +379,8 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "a-appliquer",
    "prefixe": "CM",
-   "note": "Premier tour : 4 validées, 0 à modifier, 0 refusées"
+   "note": "Premier tour : 4 validées, 0 à modifier, 0 refusées",
+   "depart": "3a014a6"
   },
   {
    "dossier": "energie-puissance",
