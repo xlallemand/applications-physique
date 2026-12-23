@@ -26,7 +26,7 @@
    A et Z inversés, somme des A ou des Z fausse, élément pris sur A
    ou sur le mauvais Z.
    ============================================================ */
-const { o, nuc, n, equation, hasard, PARTICULES, NOYAUX, desintegration, droiteDe, equationDe, partieEquation, symboleDe, nomDe, signe } = RAD;
+const { o, nuc, n, equation, hasard, PARTICULES, NOYAUX, desintegration, droiteDe, equationDe, partieEquation, symboleDe, nomDe, leNom, signe } = RAD;
 const L = h => `<span class="rad-lisible">${h}</span>`;
 const P = PARTICULES;
 const TYPES = [o('alpha', 'α (alpha)'), o('moins', 'β<sup>−</sup> (bêta moins)'), o('plus', 'β<sup>+</sup> (bêta plus)')];
@@ -59,7 +59,7 @@ function qFils() {
   const opA = `${d.pere.A} − ${d.part.A}`, opZ = d.part.Z < 0 ? `${d.pere.Z} + 1` : `${d.pere.Z} − ${d.part.Z}`;
   return { theme: 'Noyau fils', consigne: `Le ${nomNoyau(d.pere)} est radioactif ${P[t].type}. Complète l'équation de sa désintégration.`,
     parties: [partieEquation({ g: [d.pere], d: dr }, { q: 'Trouve A et Z par conservation (Valider), puis l\'élément d\'après Z.',
-      solution: `<p>A = ${opA} = ${f.A} ; Z = ${opZ} = ${f.Z} : Z = ${f.Z}, c'est le ${nomDe(f.Z)}.</p><p class="ph-calc">${L(equation([d.pere], droiteDe(d)))}</p>` })] };
+      solution: `<p>A = ${opA} = ${f.A} ; Z = ${opZ} = ${f.Z} : Z = ${f.Z}, c'est ${leNom(f.Z)}.</p><p class="ph-calc">${L(equation([d.pere], droiteDe(d)))}</p>` })] };
 }
 // particule à compléter, puis type de radioactivité
 function qPartInc() {

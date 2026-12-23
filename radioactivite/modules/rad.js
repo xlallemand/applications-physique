@@ -581,6 +581,9 @@
     ['Bk', 'berkélium'], ['Cf', 'californium'], ['Es', 'einsteinium'], ['Fm', 'fermium']];
   const symboleDe = Z => ELEMENTS[Z][0];
   const nomDe = Z => ELEMENTS[Z][1];
+  // article et élision : « d'oxygène », « de carbone » ; « de l'oxygène », « du carbone » ; « l'oxygène », « le carbone »
+  const elide = Z => /^[aeéèiouyh]/i.test(nomDe(Z));
+  const deNom = Z => (elide(Z) ? 'd\'' : 'de ') + nomDe(Z), duNom = Z => (elide(Z) ? 'de l\'' : 'du ') + nomDe(Z), leNom = Z => (elide(Z) ? 'l\'' : 'le ') + nomDe(Z);
   const zDe = s => ELEMENTS.findIndex(e => e && e[0] === s);
 
   /* ---------- Écriture d'un noyau ᴬ_Z X et d'une équation ---------- */
@@ -917,7 +920,8 @@
       const t = r.t != null ? r.t : tPour(def, r.y), X = px(t), Y = py(r.y);
       s += `<line x1="${f1(px(x0))}" y1="${f1(Y)}" x2="${f1(X)}" y2="${f1(Y)}" class="rad-lecture"/><line x1="${f1(X)}" y1="${f1(Y)}" x2="${f1(X)}" y2="${f1(py(y0))}" class="rad-lecture"/>`;
       s += `<circle cx="${f1(X)}" cy="${f1(Y)}" r="4" class="rad-point"/>`;
-      if (r.txt) s += `<text x="${f1(px(x0) + 6)}" y="${f1(Y - 6)}" class="rad-txt">${r.txt}</text>`;
+      // (à droite du point, au-dessus de la courbe : jamais sur le tracé)
+      if (r.txt) s += `<text x="${f1(X + 9)}" y="${f1(Y - 6)}" class="rad-txt">${r.txt}</text>`;
       if (r.txtT) s += `<text x="${f1(X + 5)}" y="${f1(py(y0) - 7)}" class="rad-txt">${r.txtT}</text>`;
     });
     return s;
@@ -969,8 +973,8 @@
       const Y = py(st.y);
       let s = `<line x1="${f1(px(x0))}" y1="${f1(Y)}" x2="${f1(st.phase === 1 ? px(def.x.max) : px(st.t))}" y2="${f1(Y)}" class="rad-lecture${st.phase === 1 ? ' guide' : ''}"/>`;
       if (st.phase >= 3) s += `<line x1="${f1(px(st.t))}" y1="${f1(Y)}" x2="${f1(px(st.t))}" y2="${f1(py(y0))}" class="rad-lecture"/><circle cx="${f1(px(st.t))}" cy="${f1(py(y0))}" r="4" class="rad-point"/>`;
-      if (st.phase >= 2) s += `<text x="${f1(px(x0) + 6)}" y="${f1(Y - 7)}" class="rad-txt">${mode === 'demi' ? yNom : `${sym} = ${fmt(nb1(cible))}`}</text>`;
-      if (st.phase === 1) s += `<circle cx="${f1(px(x0))}" cy="${f1(Y)}" r="9" class="rad-poignee-v"/><circle cx="${f1(px(x0))}" cy="${f1(Y)}" r="24" class="rad-prise" data-p="y"/>`;
+      if (st.phase >= 2) s += `<text x="${f1(px(x0) + 6)}" y="${f1(Y + (mode === 'demi' ? 16 : -7))}" class="rad-txt">${mode === 'demi' ? yNom : `${sym} = ${fmt(nb1(cible))}`}</text>`;
+      if (st.phase === 1) s += `<circle cx="${f1(px(x0) + 10)}" cy="${f1(Y)}" r="9" class="rad-poignee-v"/><circle cx="${f1(px(x0) + 10)}" cy="${f1(Y)}" r="24" class="rad-prise" data-p="y"/>`;   // à droite de l'axe : ne cache pas les graduations
       else if (st.phase === 2) s += `<circle cx="${f1(px(st.t))}" cy="${f1(Y)}" r="9" class="rad-poignee-v"/><circle cx="${f1(px(st.t))}" cy="${f1(Y)}" r="24" class="rad-prise" data-p="t"/>`;
       else s += `<circle cx="${f1(px(st.t))}" cy="${f1(Y)}" r="5" class="rad-point"/>`;
       dyn.innerHTML = s;
@@ -1127,7 +1131,7 @@
   window.RAD = Object.assign(window.RAD || {}, {
     MOINS, fmt, cs, sci, lire, proche, fr, o, fq, el, secouer, melanger, hasard, entre, champ, boutonValider, PARTIES, versCours,
     question, serie, confettis, figure,
-    ESP, signe, cap, ELEMENTS, symboleDe, nomDe, zDe, nuc, n, nucDe, equation, PARTICULES, typeDe, NOYAUX, desintegration, droiteDe, equationDe,
+    ESP, signe, cap, ELEMENTS, symboleDe, nomDe, deNom, duNom, leNom, zDe, nuc, n, nucDe, equation, PARTICULES, typeDe, NOYAUX, desintegration, droiteDe, equationDe,
     outilEquation, partieEquation, outilTableau, partieTableau, geo, tPour, svgGraphe, figCourbe, outilLecture, partieLecture,
     PLAN, menu, accueil, marquer,
   });

@@ -25,7 +25,7 @@
    A − Z (ou A + Z), A pris pour le nombre de neutrons, isotopes
    confondus avec « même A ».
    ============================================================ */
-const { o, nuc, n, hasard, melanger, entre, cap, nomDe, symboleDe, partieTableau } = RAD;
+const { o, nuc, n, hasard, melanger, entre, cap, nomDe, deNom, duNom, symboleDe, partieTableau } = RAD;
 const L = h => `<span class="rad-lisible">${h}</span>`;
 const POOL = [n(16, 8), n(23, 11), n(35, 17), n(59, 27), n(131, 53), n(137, 55), n(226, 88), n(239, 94), n(40, 19), n(90, 38), n(206, 82), n(197, 79), n(63, 29), n(127, 53), n(32, 15), n(60, 27)];
 
@@ -40,7 +40,7 @@ function qCompo() {
 // nombre de nucléons
 function qNucleons() {
   const x = hasard(POOL), N = x.A - x.Z;
-  return { theme: 'Nombre de nucléons', enonce: `<p>Un noyau de ${nomDe(x.Z)} contient ${x.Z} protons et ${N} neutrons.</p>`,
+  return { theme: 'Nombre de nucléons', enonce: `<p>Un noyau ${deNom(x.Z)} contient ${x.Z} protons et ${N} neutrons.</p>`,
     parties: [{ type: 'nombre', q: 'Combien a-t-il de nucléons ?', label: 'A =', valeur: x.A, tol: 0, signe: false,
       diag: v => (v === N - x.Z || v === x.Z - N ? 'A = protons + neutrons : on additionne.' : v === N ? 'Les neutrons ne sont qu\'une partie des nucléons : ajoute les protons.' : 'Les nucléons sont les protons et les neutrons.'),
       solution: `<p>A = ${x.Z} + ${N} = <b>${x.A}</b> nucléons : c'est le noyau ${L(nuc(x.A, x.Z, x.s))}.</p>` }] };
@@ -48,7 +48,7 @@ function qNucleons() {
 // symbole à partir de la composition
 function qSymbole() {
   const x = hasard(POOL), N = x.A - x.Z;
-  return { theme: 'Symbole d\'un noyau', enonce: `<p>Un noyau de ${nomDe(x.Z)} (${x.s}) contient ${x.Z} protons et ${N} neutrons.</p>`,
+  return { theme: 'Symbole d\'un noyau', enonce: `<p>Un noyau ${deNom(x.Z)} (${x.s}) contient ${x.Z} protons et ${N} neutrons.</p>`,
     parties: [{ type: 'choix', q: 'Quel est son symbole ?',
       options: [o('ok', L(nuc(x.A, x.Z, x.s))), o('inv', L(nuc(x.Z, x.A, x.s))), o('n', L(nuc(N, x.Z, x.s))), o('nz', L(nuc(x.A, N, x.s)))], bonne: 'ok',
       indices: { inv: 'A (les nucléons) s\'écrit en haut, Z (les protons) en bas.', n: `En haut, on écrit A, le nombre de nucléons : ${x.Z} + ${N}.`, nz: 'En bas, on écrit Z, le nombre de protons.' },
@@ -62,7 +62,7 @@ function qIsotopes() {
   return { theme: 'Isotopes', enonce: `<p class="ph-calc">${L(nuc(a.A, a.Z, a.s))} et ${L(nuc(b.A, b.Z, b.s))}</p>`,
     parties: [{ type: 'choix', q: 'Ces deux noyaux sont-ils isotopes ?', melanger: false, options: [o('oui', 'Oui'), o('non', 'Non')], bonne: oui ? 'oui' : 'non',
       indices: { oui: 'Des isotopes ont le même Z (le nombre du bas) : ici, les Z sont différents, ce n\'est pas le même élément.', non: 'Même Z, donc même élément, et A différents : ce sont des isotopes.' },
-      solution: oui ? `<p>Même Z = ${a.Z}, A différents (${a.A} et ${b.A}) : ce sont des isotopes du ${nomDe(a.Z)}.</p>` : `<p>Même A, mais Z différents (${a.Z} et ${b.Z}) : ${nomDe(a.Z)} et ${nomDe(b.Z)} sont deux éléments différents, pas des isotopes.</p>` }] };
+      solution: oui ? `<p>Même Z = ${a.Z}, A différents (${a.A} et ${b.A}) : ce sont des isotopes ${duNom(a.Z)}.</p>` : `<p>Même A, mais Z différents (${a.Z} et ${b.Z}) : ${nomDe(a.Z)} et ${nomDe(b.Z)} sont deux éléments différents, pas des isotopes.</p>` }] };
 }
 // isotope d'un noyau donné, parmi d'autres noyaux
 function qIsotopeDe() {
