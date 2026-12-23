@@ -56,11 +56,11 @@ function etape1(c_) {
       <div class="cle"><p>La zone en pointillés (le <b>fluide déplacé</b>) est en équilibre : ${PI} compense son poids. La poussée d'Archimède est l'<b>opposé du poids du fluide déplacé</b>.</p></div>
     </div>`);
   c_.aToi(carte, [
-    { titre: 'Le sens de la poussée', parties: [{ type: 'choix', q: 'Pourquoi la résultante des forces de pression sur la boule est-elle dirigée vers le haut ?', colonne: true, melanger: false,
+    { titre: 'Le sens de la poussée', parties: [{ type: 'choix', q: 'Pourquoi la résultante des forces de pression sur la boule est-elle dirigée vers le haut ?', colonne: true,
       options: [{ id: 'p', label: 'La pression de l\'eau est plus grande en bas de la boule qu\'en haut.' }, { id: 'l', label: 'La boule est plus légère que l\'eau.' }, { id: 'c', label: 'L\'eau appuie seulement sous la boule.' }], bonne: 'p',
       indices: { l: 'La poussée existe même pour un corps qui coule (une pierre) : elle vient des forces de pression.', c: 'L\'eau appuie sur toute la surface de la boule, perpendiculairement à la surface, mais plus fort en bas.' },
       solution: '<p>La pression augmente avec la profondeur : les forces du bas l\'emportent, la résultante est vers le haut.</p>' }] },
-    { titre: 'Le fluide déplacé', parties: [{ type: 'choix', q: `L'eau de la zone en pointillés est en équilibre. La poussée ${PI} compense donc :`, colonne: true, melanger: false,
+    { titre: 'Le fluide déplacé', parties: [{ type: 'choix', q: `L'eau de la zone en pointillés est en équilibre. La poussée ${PI} compense donc :`, colonne: true,
       options: [{ id: 'e', label: 'le poids de l\'eau qui occupe la place de la boule' }, { id: 'b', label: 'le poids de la boule' }, { id: 'a', label: 'la force pressante de l\'air sur la surface de l\'eau' }], bonne: 'e',
       indices: { b: 'La boule n\'est plus là : c\'est l\'eau de la zone en pointillés qui est en équilibre, soumise à son poids et à la poussée.', a: 'Regarde les deux forces dessinées sur la zone en pointillés : la poussée et le poids de cette eau.' },
       solution: `<p>${PI} = −${V('P', 'eau')} : la poussée est l'opposé du poids du fluide déplacé.</p>` }] },
@@ -93,7 +93,7 @@ function etape2(c_) {
       parties: [{ type: 'nombre', q: 'Calcule la valeur de la poussée d\'Archimède qu\'il subit (3 chiffres significatifs).', label: 'π =', valeur: 1000 * cm3 * 1e-6 * 9.81, rel: .01, signe: false, unite: 'N' + CALC,
         diag: x => (proche(x, 1000 * cm3 * 1e-3 * 9.81, .02) ? '1 cm<sup>3</sup> = 10<sup>−6</sup> m<sup>3</sup> (et pas 10<sup>−3</sup>).' : proche(x, 1000 * cm3 * 9.81, .02) ? `Le volume doit être en m<sup>3</sup> : ${cm3} cm<sup>3</sup> = ${sci(cm3 * 1e-6, 2)} m<sup>3</sup>.` : 'π = ρ<sub>eau</sub> × V × g, V en m<sup>3</sup>.'),
         solution: demo([`V = ${cm3} cm<sup>3</sup> = ${sci(cm3 * 1e-6, 2)} m<sup>3</sup>`, 'π = ρ<sub>eau</sub> × V × g', `= 1,00 × 10<sup>3</sup> × ${sci(cm3 * 1e-6, 2)} × 9,81`, `= ${c(fmt(+(cm3 * 1e-3 * 9.81).toPrecision(3)) + ' N')}`]) },
-        { type: 'choix', q: `D'après ${PI} = −ρ<sub>eau</sub> V ${G}, le vecteur ${PI} est :`, colonne: true, melanger: false,
+        { type: 'choix', q: `D'après ${PI} = −ρ<sub>eau</sub> V ${G}, le vecteur ${PI} est :`, colonne: true,
           options: [{ id: 'h', label: 'vertical, vers le haut' }, { id: 'b', label: 'vertical, vers le bas' }, { id: 'n', label: 'de même sens que le vecteur g' }], bonne: 'h',
           indices: { b: `Le signe « − » : ${PI} est de sens opposé à ${G}, qui est vers le bas.`, n: `Le signe « − » indique le sens opposé à ${G}.` },
           solution: `<p>Le signe « − » : ${PI} est de sens opposé à ${G} : verticale, vers le haut.</p>` }] },

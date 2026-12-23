@@ -70,7 +70,7 @@ function etape1(c_) {
       parties: [{ type: 'nombre', q: 'Calcule la vitesse de l\'eau à la sortie du trou (2 chiffres significatifs).', label: `${vB} =`, valeur: v, rel: .02, signe: false, unite: MS + CALC,
           diag: x => (proche(x, Math.sqrt(g * h), .03) ? `N'oublie pas le 2 : ${vB} = ${rac('2 g h')}.` : proche(x, 2 * g * h, .03) ? 'Tu as calculé v<sub>B</sub>² : prends la racine carrée.' : `${vB} = ${rac('2 g h')}.`),
           solution: demo([`${vB} = ${rac('2 g h')}`, `= ${rac(`2 × 9,81 × ${fmt(h)}`)}`, `≈ ${c(r2(v) + ' ' + MS)}`]) },
-        { type: 'choix', q: 'Si la hauteur d\'eau au-dessus du trou était 4 fois plus grande, la vitesse de sortie serait :', melanger: false,
+        { type: 'choix', q: 'Si la hauteur d\'eau au-dessus du trou était 4 fois plus grande, la vitesse de sortie serait :',
           options: [{ id: '2', label: '2 fois plus grande' }, { id: '4', label: '4 fois plus grande' }, { id: '16', label: '16 fois plus grande' }], bonne: '2',
           indices: { 4: `La vitesse est proportionnelle à la <b>racine</b> de h : ${rac('4')} = 2.`, 16: 'C\'est v² qui est proportionnel à h, pas v au carré de h.' },
           solution: `<p>${vB} = ${rac('2 g h')} : h × 4 donne v × ${rac('4')} = v × 2.</p>` }] },

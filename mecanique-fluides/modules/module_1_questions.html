@@ -49,7 +49,7 @@ function pression() {
 function origine() {
   return { theme: 'Origine de la poussée d\'Archimède', parties: [fq.choix('La poussée d\'Archimède sur un corps immergé existe parce que :', [
       o('p', 'la pression du fluide augmente avec la profondeur'), o('l', 'le corps est moins dense que le fluide'), o('a', 'l\'air appuie sur la surface du fluide')], 'p',
-    { melanger: false, colonne: true, indices: { l: 'Une pierre qui coule subit aussi une poussée d\'Archimède (plus petite que son poids).', a: 'La pression de l\'air s\'ajoute partout ; c\'est la différence de pression entre le bas et le haut du corps qui compte.' },
+    { colonne: true, indices: { l: 'Une pierre qui coule subit aussi une poussée d\'Archimède (plus petite que son poids).', a: 'La pression de l\'air s\'ajoute partout ; c\'est la différence de pression entre le bas et le haut du corps qui compte.' },
       solution: '<p>Les forces de pression sont plus grandes en bas qu\'en haut : leur résultante est vers le haut.</p>' })] };
 }
 function caracteristiques() {
@@ -57,7 +57,7 @@ function caracteristiques() {
     ['La poussée d\'Archimède est l\'opposé :', [o('ok', 'du poids du fluide déplacé'), o('c', 'du poids du corps'), o('v', 'du volume du corps')], { c: 'C\'est le poids du fluide qui occupait la place du corps (fluide déplacé), pas celui du corps.', v: 'Une force est l\'opposé d\'une force : le poids du fluide déplacé.' }],
     [`D'après ${PI} = −ρ<sub>fluide</sub> V<sub>immergé</sub> ${G}, le vecteur ${PI} est :`, [o('ok', 'vertical, vers le haut'), o('b', 'vertical, vers le bas'), o('h', 'horizontal')], { b: `Le signe − : ${PI} est de sens opposé à ${G}, qui est vers le bas.`, h: `${PI} est colinéaire à ${G} : verticale.` }],
     ['Dans π = ρ<sub>fluide</sub> × V<sub>immergé</sub> × g, le volume s\'exprime en :', [o('ok', 'm<sup>3</sup>'), o('L', 'L'), o('cm', 'cm<sup>3</sup>')], { L: 'Avec ρ en kg·m<sup>−3</sup>, le volume doit être en m<sup>3</sup> (1 L = 10<sup>−3</sup> m<sup>3</sup>).', cm: 'Avec ρ en kg·m<sup>−3</sup>, le volume doit être en m<sup>3</sup> (1 cm<sup>3</sup> = 10<sup>−6</sup> m<sup>3</sup>).' }]]);
-  return { theme: 'La poussée d\'Archimède', parties: [fq.choix(q[0], q[1], 'ok', { melanger: false, colonne: true, indices: q[2], solution: `<p>${PI} = −ρ<sub>fluide</sub> V<sub>immergé</sub> ${G} : opposé du poids du fluide déplacé, verticale vers le haut, V en m<sup>3</sup>.</p>` })] };
+  return { theme: 'La poussée d\'Archimède', parties: [fq.choix(q[0], q[1], 'ok', { colonne: true, indices: q[2], solution: `<p>${PI} = −ρ<sub>fluide</sub> V<sub>immergé</sub> ${G} : opposé du poids du fluide déplacé, verticale vers le haut, V en m<sup>3</sup>.</p>` })] };
 }
 function poussee() {
   const [f, rf] = hasard([['eau', 1000], ['eau de mer', 1025], ['huile', 920]]), u = hasard(['L', 'cm3']), v = u === 'L' ? hasard([0.50, 1.2, 2.5]) : hasard([120, 300, 450]);
@@ -102,7 +102,7 @@ function montgolfiere() {
     parties: [sc('a) Calcule la poussée d\'Archimède exercée par l\'air sur la montgolfière.', 'π =', pi, 'N', { diag: x => (proche(x, 1.23 * V_, .03) ? 'Multiplie aussi par g.' : 'π = ρ<sub>air</sub> × V × g.'), solution: demo(['π = ρ<sub>air</sub> × V × g', `= 1,23 × ${fmt(V_)} × 9,81`, `≈ ${sci(pi, 3)} N`]) }),
       nb('b) Pour qu\'elle reste en équilibre en l\'air, quelle masse totale (enveloppe, nacelle, passagers et air chaud) doit-elle avoir ? (3 chiffres significatifs)', 'm =', mt, 'kg', { diag: x => (proche(x, pi * g, .03) ? 'P = m g ⟺ m = P / g : on divise par g.' : 'À l\'équilibre, P = π, donc m = π / g.'), solution: demo(['P = π', '⟺ m g = ρ<sub>air</sub> V g', '⟺ m = ρ<sub>air</sub> × V', `= 1,23 × ${fmt(V_)}`, `≈ ${fmt(+mt.toPrecision(3))} kg`]) }),
       fq.choix('c) Pourquoi chauffe-t-on l\'air de l\'enveloppe ?', [o('ok', 'L\'air chaud est moins dense : la masse de la montgolfière diminue, son poids devient plus petit que la poussée'), o('pi', 'L\'air chaud augmente la poussée d\'Archimède exercée par l\'air extérieur'), o('p', 'L\'air chaud pousse l\'enveloppe vers le haut par sa pression')], 'ok',
-        { melanger: false, colonne: true, indices: { pi: 'La poussée dépend de l\'air extérieur (ρ<sub>air</sub>) et du volume : elle ne change pas quand on chauffe.', p: 'La pression de l\'air chaud s\'exerce dans toutes les directions sur l\'enveloppe ; ce qui compte ici, c\'est la masse de l\'air chaud.' },
+        { colonne: true, indices: { pi: 'La poussée dépend de l\'air extérieur (ρ<sub>air</sub>) et du volume : elle ne change pas quand on chauffe.', p: 'La pression de l\'air chaud s\'exerce dans toutes les directions sur l\'enveloppe ; ce qui compte ici, c\'est la masse de l\'air chaud.' },
           solution: '<p>À la même pression, l\'air chaud a une masse volumique plus faible (voir le gaz parfait en thermodynamique) : la masse totale diminue, P < π, la montgolfière monte.</p>' })] };
 }
 

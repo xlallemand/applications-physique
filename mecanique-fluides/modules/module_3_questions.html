@@ -118,7 +118,7 @@ function aileQ() {
   const q = hasard([
     ['Sur une aile en vol, la pression de l\'air est la plus grande :', [o('ok', 'sous l\'aile'), o('d', 'au-dessus de l\'aile'), o('e', 'la même partout')], { d: 'Au-dessus, l\'air va plus vite : sa pression est plus faible.', e: 'Sans différence de pression, pas de portance.' }],
     ['Si l\'avion va plus vite, la portance :', [o('ok', 'augmente'), o('d', 'diminue'), o('r', 'ne change pas')], { d: 'Plus vite, l\'écart de vitesse entre le dessus et le dessous grandit, et l\'écart de pression aussi (il varie comme v²).', r: 'La différence de pression ½ ρ (v<sub>dessus</sub>² − v<sub>dessous</sub>²) augmente avec la vitesse.' }]]);
-  return { theme: 'Aile d\'avion', parties: [fq.choix(q[0], q[1], 'ok', { melanger: false, indices: q[2], solution: '<p>L\'air va plus vite au-dessus : la pression y est plus faible, plus grande dessous ; l\'écart grandit avec la vitesse.</p>' })] };
+  return { theme: 'Aile d\'avion', parties: [fq.choix(q[0], q[1], 'ok', { indices: q[2], solution: '<p>L\'air va plus vite au-dessus : la pression y est plus faible, plus grande dessous ; l\'écart grandit avec la vitesse.</p>' })] };
 }
 function aileF() {
   const vh = hasard([65, 75, 85]), vb = vh - hasard([10, 12]), S = hasard([15, 25]), dP = .6 * (vh * vh - vb * vb), F = dP * S;
@@ -130,7 +130,7 @@ function aileF() {
 function toit() {
   return { theme: 'Toit soulevé par la tempête', enonce: '<p>Pendant une tempête, le vent souffle très vite au-dessus d\'un toit ; à l\'intérieur de la maison, l\'air est immobile.</p>',
     parties: [fq.choix('Pourquoi le toit peut-il être arraché vers le haut ?', [o('ok', 'Au-dessus, l\'air rapide a une pression plus faible qu\'à l\'intérieur : la différence de pression pousse le toit vers le haut.'),
-      o('v', 'Le vent pousse le toit vers le haut en le frappant.'), o('i', 'L\'air de la maison est comprimé par le vent et sa pression augmente.')], 'ok', { melanger: false, colonne: true,
+      o('v', 'Le vent pousse le toit vers le haut en le frappant.'), o('i', 'L\'air de la maison est comprimé par le vent et sa pression augmente.')], 'ok', { colonne: true,
       indices: { v: 'Le vent est horizontal : c\'est la différence de pression entre l\'intérieur et le dessus du toit qui donne une force vers le haut.', i: 'L\'air intérieur est immobile et garde sa pression ; c\'est la pression au-dessus du toit qui baisse.' },
       solution: '<p>Air rapide → pression plus faible au-dessus (Bernoulli) ; pression intérieure plus grande : force vers le haut, comme la portance d\'une aile.</p>' })] };
 }

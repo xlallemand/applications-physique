@@ -28,7 +28,7 @@
   const c_ = h => `<span class="c">${h}</span>`;
   const MS = 'm·s<sup>−1</sup>', KMH = 'km·h<sup>−1</sup>', KGM3 = 'kg·m<sup>−3</sup>', M3 = 'm<sup>3</sup>';
   // fabriques de parties
-  const choix = (q, options, bonne, correction, opts) => Object.assign({ type: 'choix', q, options: options.map(x => o(x[0], x[1])), bonne, correction, melanger: false, colonne: options.some(x => x[1].replace(/<[^>]+>/g, '').length > 22) }, opts);
+  const choix = (q, options, bonne, correction, opts) => Object.assign({ type: 'choix', q, options: options.map(x => o(x[0], x[1])), bonne, correction, colonne: options.some(x => x[1].replace(/<[^>]+>/g, '').length > 22) }, opts);
   const nombre = (q, label, valeur, unite, correction, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, correction, signe: false, rel: .02, calc: true }, opts);
   const scient = (q, label, valeur, unite, correction, opts) => Object.assign({ type: 'sci', q, label, valeur, unite, correction, cs: 2, rel: .03, calc: true }, opts);
   const proche = (a, b, r) => Math.abs(a - b) <= r * Math.abs(b);

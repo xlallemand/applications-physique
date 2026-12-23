@@ -87,7 +87,7 @@ function etape2(c_) {
   const F = hasard([600, 900, 1500]), S = hasard([0.030, 0.050, 0.060]);
   c_.aToi(carte, [
     { titre: 'La paroi d\'un bécher', enonce: '<p>Un bécher est rempli d\'eau. On s\'intéresse à la force pressante exercée par l\'eau sur une paroi verticale du bécher.</p>',
-      parties: [{ type: 'choix', q: 'Cette force pressante est :', colonne: true, melanger: false,
+      parties: [{ type: 'choix', q: 'Cette force pressante est :', colonne: true,
         options: [{ id: 'h', label: 'horizontale, de l\'eau vers la paroi' }, { id: 'b', label: 'verticale, vers le bas (comme le poids de l\'eau)' }, { id: 'i', label: 'horizontale, de la paroi vers l\'eau' }], bonne: 'h',
         indices: { b: 'La force pressante est perpendiculaire à la surface : la paroi est verticale, la force est donc horizontale.', i: 'C\'est le fluide qui appuie sur la surface : la force va du fluide vers la surface.' },
         solution: '<p>Perpendiculaire à la paroi (horizontale), dirigée de l\'eau vers la paroi.</p>' }] },

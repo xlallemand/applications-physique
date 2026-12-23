@@ -50,7 +50,7 @@ function vitesse() {
 function conservation() {
   return { theme: 'Conservation du débit', parties: [fq.choix('Le débit volumique est le même en tout point d\'une canalisation si le fluide :', [
       o('ok', 'est incompressible et s\'écoule en régime permanent'), o('p', 'est parfait (sans frottements), même s\'il est compressible'), o('h', 'circule dans une canalisation horizontale')], 'ok',
-    { melanger: false, colonne: true, indices: { p: 'Un gaz que l\'on comprime change de volume : il faut un fluide incompressible (et un régime permanent).', h: 'L\'altitude n\'intervient pas dans la conservation du débit.' },
+    { colonne: true, indices: { p: 'Un gaz que l\'on comprime change de volume : il faut un fluide incompressible (et un régime permanent).', h: 'L\'altitude n\'intervient pas dans la conservation du débit.' },
       solution: '<p>Fluide incompressible, régime permanent : D<sub>V</sub> = S × v est constant.</p>' })] };
 }
 function sections() {
@@ -71,7 +71,7 @@ function conditions() {
     ['Le terme ½ ρ v² de la relation de Bernoulli est :', [o('ok', 'l\'énergie cinétique volumique'), o('pp', 'l\'énergie potentielle de pesanteur volumique'), o('P', 'la pression du fluide')], { pp: 'Celle-ci fait intervenir l\'altitude : ρ g z.', P: 'La pression est le terme P ; ½ ρ v² fait intervenir la vitesse.' }],
     ['La relation de Bernoulli traduit :', [o('ok', 'la conservation de l\'énergie du fluide'), o('d', 'la conservation du débit'), o('m', 'la conservation de la masse volumique')], { d: 'La conservation du débit, c\'est S × v = constante. Bernoulli additionne des énergies volumiques.', m: 'ρ est constant (fluide incompressible), mais la relation additionne des énergies volumiques.' }],
     ['On peut appliquer la relation de Bernoulli à l\'air :', [o('ok', 'si sa vitesse est petite devant celle du son'), o('j', 'jamais, car l\'air est compressible'), o('t', 'toujours')], { j: 'Tant que v ≪ v<sub>son</sub>, l\'air se comporte comme un fluide incompressible.', t: 'Pas pour un avion supersonique : il faut v ≪ v<sub>son</sub>.' }]]);
-  return { theme: 'Relation de Bernoulli', parties: [fq.choix(q[0], q[1], 'ok', { melanger: false, colonne: true, indices: q[2], solution: '<p>½ ρ v² + ρ g z + P = constante : conservation de l\'énergie (énergies cinétique, potentielle de pesanteur et de pression, par unité de volume), valable pour l\'air si v ≪ v<sub>son</sub>.</p>' })] };
+  return { theme: 'Relation de Bernoulli', parties: [fq.choix(q[0], q[1], 'ok', { colonne: true, indices: q[2], solution: '<p>½ ρ v² + ρ g z + P = constante : conservation de l\'énergie (énergies cinétique, potentielle de pesanteur et de pression, par unité de volume), valable pour l\'air si v ≪ v<sub>son</sub>.</p>' })] };
 }
 function pressionB() {
   const PA = hasard([2.0, 3.0, 4.5]), dz = hasard([6.0, 9.0, 14]), PB = PA * 1e5 - 1000 * g * dz;

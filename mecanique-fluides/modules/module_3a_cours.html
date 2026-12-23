@@ -57,11 +57,11 @@ function etape1(c_) {
     </div>`);
   c_.aToi(carte, [
     { titre: 'Dans le rétrécissement', parties: [
-      { type: 'choix', q: 'De l\'eau s\'écoule dans une conduite horizontale qui se rétrécit. Dans le rétrécissement, la vitesse :', melanger: false,
+      { type: 'choix', q: 'De l\'eau s\'écoule dans une conduite horizontale qui se rétrécit. Dans le rétrécissement, la vitesse :',
         options: [{ id: 'a', label: 'augmente' }, { id: 'd', label: 'diminue' }, { id: 'r', label: 'ne change pas' }], bonne: 'a',
         indices: { d: 'Le débit S × v est constant : si S diminue, v augmente.', r: 'Le débit S × v est constant : si S change, v change aussi.' },
         solution: '<p>S<sub>A</sub> v<sub>A</sub> = S<sub>B</sub> v<sub>B</sub> : la section diminue, la vitesse augmente.</p>' },
-      { type: 'choix', q: 'Et la pression, dans le rétrécissement :', melanger: false,
+      { type: 'choix', q: 'Et la pression, dans le rétrécissement :',
         options: [{ id: 'd', label: 'diminue' }, { id: 'a', label: 'augmente' }, { id: 'r', label: 'ne change pas' }], bonne: 'd',
         indices: { a: 'Erreur fréquente : « c\'est plus serré, donc ça appuie plus ». La relation de Bernoulli dit le contraire : ½ ρ v² augmente, donc P diminue (leur somme est constante à altitude constante).', r: 'À altitude constante, ½ ρ v² + P est constant : si v augmente, P diminue.' },
         solution: '<p>½ ρ v² + P = constante : v augmente, donc P diminue.</p>' }] },

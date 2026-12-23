@@ -61,11 +61,11 @@ function etape1(c_) {
       <p class="crs-formule">${B('A', 'B')}</p>
     </div>`);
   c_.aToi(carte, [
-    { titre: 'Les conditions', parties: [{ type: 'choix', q: 'La relation de Bernoulli s\'applique à un fluide :', colonne: true, melanger: false,
+    { titre: 'Les conditions', parties: [{ type: 'choix', q: 'La relation de Bernoulli s\'applique à un fluide :', colonne: true,
       options: [{ id: 'ok', label: 'parfait, incompressible, en régime permanent, le long d\'une ligne de courant' }, { id: 'rep', label: 'au repos seulement' }, { id: 'vis', label: 'visqueux, dont l\'écoulement change au cours du temps' }], bonne: 'ok',
       indices: { rep: 'Elle concerne un fluide en mouvement (v apparaît dans la relation) ; au repos, c\'est un cas particulier (v = 0).', vis: 'Un fluide parfait est sans frottements (non visqueux), et le régime doit être permanent (indépendant du temps).' },
       solution: '<p>Fluide parfait (sans frottements), incompressible, régime permanent, le long d\'une ligne de courant.</p>' }] },
-    { titre: 'Entre deux points', enonce: '<p>Un fluide s\'écoule de C vers D le long d\'une ligne de courant.</p>', parties: [{ type: 'choix', q: 'La relation de Bernoulli entre C et D s\'écrit :', colonne: true, melanger: false,
+    { titre: 'Entre deux points', enonce: '<p>Un fluide s\'écoule de C vers D le long d\'une ligne de courant.</p>', parties: [{ type: 'choix', q: 'La relation de Bernoulli entre C et D s\'écrit :', colonne: true,
       options: [{ id: 'ok', label: B('C', 'D') }, { id: 'v', label: '½ ρ v<sub>C</sub> + ρ g z<sub>C</sub> + P<sub>C</sub> = ½ ρ v<sub>D</sub> + ρ g z<sub>D</sub> + P<sub>D</sub>' }, { id: 'P', label: '½ ρ v<sub>C</sub>² + ρ g z<sub>C</sub> = ½ ρ v<sub>D</sub>² + ρ g z<sub>D</sub>' }], bonne: 'ok',
       indices: { v: 'La vitesse est au carré : ½ ρ v².', P: 'N\'oublie pas la pression P dans chaque membre.' },
       solution: `<p>${B('C', 'D')}</p>` }] },
@@ -90,11 +90,11 @@ function etape2(c_) {
       ${demo(['½ ρ v² = 0,5 × 1,00 × 10<sup>3</sup> × 2,0²', `= ${c('2,0 × 10<sup>3</sup> J·m<sup>−3</sup>')}`, '> soit 2,0 × 10<sup>3</sup> Pa : une petite valeur devant la pression atmosphérique (10<sup>5</sup> Pa).'])}`)}`);
   const v = hasard([50, 400]);
   c_.aToi(carte, [
-    { titre: 'Les termes', parties: [{ type: 'choix', q: 'Dans la relation de Bernoulli, le terme ρ g z représente :', colonne: true, melanger: false,
+    { titre: 'Les termes', parties: [{ type: 'choix', q: 'Dans la relation de Bernoulli, le terme ρ g z représente :', colonne: true,
       options: [{ id: 'pp', label: 'l\'énergie potentielle de pesanteur volumique' }, { id: 'c', label: 'l\'énergie cinétique volumique' }, { id: 'p', label: 'la pression du fluide' }], bonne: 'pp',
       indices: { c: 'L\'énergie cinétique fait intervenir la vitesse : ½ ρ v².', p: 'La pression est le terme P ; ρ g z fait intervenir l\'altitude z.' },
       solution: '<p>ρ g z = m g z / V : énergie potentielle de pesanteur volumique.</p>' }] },
-    { titre: 'Et l\'air ?', enonce: `<p>De l'air s'écoule à ${v} ${MS} (vitesse du son : 340 ${MS}).</p>`, parties: [{ type: 'choix', q: 'Peut-on lui appliquer la relation de Bernoulli ?', melanger: false,
+    { titre: 'Et l\'air ?', enonce: `<p>De l'air s'écoule à ${v} ${MS} (vitesse du son : 340 ${MS}).</p>`, parties: [{ type: 'choix', q: 'Peut-on lui appliquer la relation de Bernoulli ?',
       options: [{ id: 'o', label: 'Oui' }, { id: 'n', label: 'Non' }], bonne: v < 340 ? 'o' : 'n',
       indices: { o: `${v} ${MS} n'est pas petit devant 340 ${MS} : l'air ne se comporte plus comme un fluide incompressible.`, n: `${v} ${MS} est petit devant 340 ${MS} : l'air peut être traité comme incompressible.` },
       solution: `<p>${v < 340 ? `Oui : ${v} ${MS} ≪ 340 ${MS}.` : `Non : ${v} ${MS} est plus grand que la vitesse du son.`}</p>` }] },
@@ -114,7 +114,7 @@ function etape3(c_) {
   const PA = hasard([2.5, 3.5, 4.0]), h = hasard([8.0, 15, 20]), PB = PA * 1e5 - 1000 * 9.81 * h;
   c_.aToi(carte, [
     { titre: 'L\'eau monte au 5e étage', enonce: `<p>L'eau d'un immeuble circule dans un tuyau de section constante. Au rez-de-chaussée, P<sub>A</sub> = ${fmt(PA)} × 10<sup>5</sup> Pa ; le robinet B est ${fmt(h)} m plus haut (ρ<sub>eau</sub> = 1,00 × 10<sup>3</sup> kg·m<sup>−3</sup>, g = 9,81 N·kg<sup>−1</sup>).</p>`,
-      parties: [{ type: 'choix', q: 'Comment se simplifie la relation de Bernoulli entre A et B ?', colonne: true, melanger: false,
+      parties: [{ type: 'choix', q: 'Comment se simplifie la relation de Bernoulli entre A et B ?', colonne: true,
           options: [{ id: 'v', label: 'Les termes ½ ρ v² s\'éliminent (v<sub>A</sub> = v<sub>B</sub>)' }, { id: 'z', label: 'Les termes ρ g z s\'éliminent' }, { id: 'P', label: 'Les pressions s\'éliminent' }], bonne: 'v',
           indices: { z: 'A et B ne sont pas à la même altitude.', P: 'C\'est justement la pression que l\'on cherche ; elle change avec l\'altitude.' },
           solution: '<p>Section constante, débit conservé : v<sub>A</sub> = v<sub>B</sub>, les termes ½ ρ v² s\'éliminent.</p>' },
