@@ -555,7 +555,9 @@ window.SUIVI = {
    "dossier": "equations-college",
    "titre": "Équations du 1er degré",
    "groupe": "Autres applications",
-   "etape": "a-auditer"
+   "etape": "choix",
+   "prefixe": "EG",
+   "note": "4 propositions"
   },
   {
    "dossier": "equations-en-physique",
