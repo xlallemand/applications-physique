@@ -240,7 +240,7 @@ function majPhi(v) {
   phi = Math.max(-limite(), Math.min(limite(), Math.round(v)));
   rangePhi.value = phi;
   if (explore) { explore.min = Math.min(explore.min, Math.abs(phi)); explore.max = Math.max(explore.max, Math.abs(phi)); }
-  document.getElementById('valPhi').textContent = `${fmt(phi)}° ${phi === 0 ? '= 0 rad' : PA.radians(phi).startsWith('≈') ? PA.radians(phi) : '= ' + PA.radians(phi)}`;
+  document.getElementById('valPhi').textContent = `${fmt(phi)}° ${phi === 0 ? '= 0 rad' : PA.radians(phi).startsWith('≈') ? PA.radians(phi) : '= ' + PA.radians(phi)}`;
   const dt = fmt(Math.abs(phi) / 360 * 20, 1);
   document.getElementById('txtPhi').textContent =
     phi === 0 ? 'u et i en phase' : phi > 0 ? `i en retard de ${dt} ms` : `i en avance de ${dt} ms`;
