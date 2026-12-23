@@ -43,9 +43,9 @@ const MS2 = 'm·s<sup>−2</sup>', SF = 'Σ <span class="vec-nom">F</span>';
 function etape1(c_) {
   const carte = c_.carte('1. <span class="vec-nom">a</span> et Σ <span class="vec-nom">F</span> ont la même direction et le même sens');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <div class="crs-defile"><table class="crs-tab"><tr><th>Si on connaît…</th><th>alors…</th><th>et la valeur</th></tr>
-        <tr><td>${SF}</td><td><span class="vec-nom">a</span> a la même direction et le même sens que ${SF}</td><td>a = Σ F / m</td></tr>
-        <tr><td><span class="vec-nom">a</span></td><td>${SF} a la même direction et le même sens que <span class="vec-nom">a</span></td><td>Σ F = m × a</td></tr></table></div>
+      <div class="crs-defile"><table class="crs-tab pfd-si"><tr><th>Si on connaît…</th><th>alors…</th><th>et la valeur</th></tr>
+        <tr><td data-l="Si on connaît">${SF}</td><td data-l="alors"><span class="vec-nom">a</span> a la même direction et le même sens que ${SF}</td><td data-l="et la valeur :">a = Σ F / m</td></tr>
+        <tr><td data-l="Si on connaît"><span class="vec-nom">a</span></td><td data-l="alors">${SF} a la même direction et le même sens que <span class="vec-nom">a</span></td><td data-l="et la valeur :">Σ F = m × a</td></tr></table></div>
       <div class="cle"><p><b class="cle-titre">Résultante, sans souci d'échelle.</b> Deux forces <b>opposées</b> : on soustrait. Deux forces <b>perpendiculaires</b> : la résultante est la diagonale du rectangle. Dans le quadrillage, on met les flèches bout à bout.</p></div>
     </div>
     ${exemple('<p><span class="vec-nom">F</span><sub>1</sub> = 4 N vers la gauche et <span class="vec-nom">F</span><sub>2</sub> = 1 N vers la droite : Σ <span class="vec-nom">F</span> = 3 N vers la gauche. <span class="vec-nom">a</span> est donc dirigée vers la gauche.</p><p><span class="vec-nom">F</span><sub>1</sub> = 2 N vers le haut et <span class="vec-nom">F</span><sub>3</sub> = 4 N vers le bas : elles se réduisent à 2 N vers le bas ; avec <span class="vec-nom">F</span><sub>2</sub> = 3 N vers la droite, Σ <span class="vec-nom">F</span> est la diagonale « 3 carreaux à droite, 2 carreaux vers le bas ».</p>')}`);
