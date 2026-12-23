@@ -316,7 +316,7 @@
         const oui = !zRap.firstChild;
         if (oui) aide = true;
         zRap.innerHTML = '';
-        if (oui) { zRap.appendChild(EQ.blocRappel(q.comp)); EQ.versVue(zRap); }
+        if (oui) { zRap.appendChild(EQ.blocRappel(q.comp)); lire(zRap); } else if (!aideOuverte()) replier(false);
         bRap.setAttribute('aria-expanded', oui);
       });
       bRap.setAttribute('aria-expanded', 'false');
@@ -327,7 +327,7 @@
         zInd.appendChild(d);
         nInd++;
         majInd();
-        EQ.versVue(d);
+        lire(d);
       });
       const majInd = () => {
         bInd.innerHTML = nInd >= q.indices.length ? '💡 Tous les indices sont affichés' : nInd ? '💡 Indice suivant (' + (nInd + 1) + '/' + q.indices.length + ')' : '💡 Indice';
@@ -337,12 +337,13 @@
       // à droite de la flèche de droite ; elle se fait des deux côtés et le terme visé disparaît
       const bMo = bouton('btn-small eq-mo-bt', '↙↘ Opération des deux côtés', () => {
         mo = !mo;
+        replier(false);
         if (mo) aide = true;
         bMo.setAttribute('aria-pressed', mo);
         edOp.vider();
         dessinerFeuille();
         if (mo && zLignes.querySelector('.eq-mo-saisie')) cibler(edOp, true); else cibler(ed, true);
-        if (mo) EQ.versVue(zMo.firstChild);
+        if (mo) montrer(cour);
       });
       bMo.setAttribute('aria-pressed', 'false');
       const bEx = bouton('btn-small', '✎ Exemple', () => montrerExemple());
@@ -354,10 +355,10 @@
         b.innerHTML = '<p class="eq-rappel-t">Exemple avec d’autres nombres</p>' + (e.consigne !== q.consigne ? '<p>' + e.consigne + '</p>' : '') + solutionHTML(e);
         const r2 = el('div', 'eq-rangee');
         r2.appendChild(bouton('btn-small', '↻ Un autre exemple', montrerExemple));
-        r2.appendChild(bouton('btn-small', 'Fermer', () => { zEx.innerHTML = ''; }));
+        r2.appendChild(bouton('btn-small', 'Fermer', () => { zEx.innerHTML = ''; if (!aideOuverte()) replier(false); montrer(cour); }));
         b.appendChild(r2);
         zEx.appendChild(b);
-        EQ.versVue(b);
+        lire(b);
       }
       const bSol = bouton('btn-small', 'Afficher la solution', () => {
         if (fini) return;
@@ -367,7 +368,7 @@
       });
       [bMo, bRap, bInd, bEx, bSol].forEach(b => barre.appendChild(b));
       c.appendChild(barre);
-      c.appendChild(zMo); c.appendChild(zRap); c.appendChild(zInd); c.appendChild(zEx);
+      c.appendChild(zMo);
       // la feuille : équation de départ, lignes écrites, ligne en cours
       const feuille = el('div', 'eq-feuille');
       // lignes écrites : alignées sur le signe =, flèches « même opération » quand l'aide est active
@@ -403,6 +404,8 @@
       const retour = el('div', 'eq-retour');
       retour.setAttribute('aria-live', 'polite');
       c.appendChild(retour);
+      // rappel, indices et exemple : sous la feuille, l'équation reste au-dessus
+      c.appendChild(zRap); c.appendChild(zInd); c.appendChild(zEx);
       c.appendChild(zSol);
       const ed = new X.Editeur(zEd, { surValider: valider, surChange: () => { cour.classList.remove('eq-ko'); garderVisible(); } });
       // le pavé écrit dans la ligne ou dans la case de l'opération : celle qui a été touchée en dernier
@@ -417,15 +420,31 @@
         if ((a === zEd || a === zOp) && a !== e.zone) a.blur();
         if (matchMedia('(hover: hover)').matches && e.actif && e.zone.isConnected) e.zone.focus({ preventScroll: true });
       }
-      [ed, edOp].forEach(e => ['focus', 'pointerdown'].forEach(ev => e.zone.addEventListener(ev, () => cibler(e, false))));
+      [ed, edOp].forEach(e => ['focus', 'pointerdown'].forEach(ev => e.zone.addEventListener(ev, () => { cibler(e, false); if (ev === 'pointerdown') replier(false); })));
       cibler(ed, false);
       dessinerFeuille();
       const zPave = el('div', 'eq-pave-z');
-      zPave.appendChild(X.pave(cible));
+      const zTouches = el('div');
+      zTouches.appendChild(X.pave(cible));
+      // pavé replié (téléphone, aide ouverte) : la dernière ligne écrite reste visible en bas, avec un bouton pour continuer
+      const zPli = el('div', 'eq-pli');
+      const zPliL = el('div', 'eq-pli-l');
+      zPli.appendChild(zPliL);
+      zPli.appendChild(bouton('btn-primary', 'Continuer', () => { replier(false); montrer(cour); }));
+      zPli.hidden = true;
+      zPave.appendChild(zTouches); zPave.appendChild(zPli);
       zPave.hidden = !pave();
       c.appendChild(zPave);
       const act = el('div', 'er-actions eq-suite');
       c.appendChild(act);
+      function replier(oui) {
+        oui = oui && !fini && matchMedia('(max-width: 700px)').matches;
+        zTouches.hidden = oui; zPli.hidden = !oui;
+        if (oui) zPliL.innerHTML = X.html(precedent);
+      }
+      // une aide à lire est ouverte : pavé replié, puis l'aide amenée à l'écran
+      function lire(n) { replier(true); if (n.offsetHeight > innerHeight * .6) EQ.versVue(n, 'start'); else montrer(n); }
+      const aideOuverte = () => zRap.firstChild || zEx.firstChild;
       // un clic sur une aide (ou un bouton dans une aide) ne retire pas le focus de la ligne : on continue à taper au clavier
       c.addEventListener('mousedown', e => { if (e.target.closest('button') && e.target.closest('.eq-aides, .eq-aide')) e.preventDefault(); });
       zone.appendChild(c);

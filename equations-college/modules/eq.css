@@ -148,6 +148,10 @@
 .eq-aides { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 2px; }
 .eq-aides .btn-small[disabled] { opacity: .55; cursor: default; }
 .eq-aide:empty { display: none; }
+/* pavé replié pendant la lecture d'une aide (téléphone) : dernière ligne et bouton « Continuer » */
+.eq-pli { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.eq-pli[hidden] { display: none; }
+.eq-pli-l { font-weight: 700; font-size: 1.15rem; overflow-x: auto; }
 .eq-indice { background: var(--cle-bg); border-radius: 12px; padding: 9px 12px; margin-top: 8px; line-height: 1.6; }
 .eq-retour:empty { display: none; }
 .eq-retour .eq-msg { margin-top: 8px; }
