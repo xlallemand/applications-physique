@@ -88,7 +88,7 @@ function angleP() {
 function intermediaire() {
   const F1 = hasard([500, 700, 900, 1000]), a = hasard([4.0e-3, 9.0e-3, 5.0e-3]), h = F1 * a;
   return { theme: 'Image intermédiaire', enonce: `<p>Un astre est vu sous α = ${sci(a, 2)} rad. L'objectif de la lunette a une distance focale f′<sub>1</sub> = ${F1} mm.</p>`,
-    parties: [fq.choix('L\'image intermédiaire A<sub>1</sub>B<sub>1</sub> de l\'astre est :', [o('ok', 'dans le plan focal image de l\'objectif'), o('inf', 'à l\'infini'), o('o', 'sur l\'oculaire')], 'ok', { melanger: false, colonne: true,
+    parties: [fq.choix('L\'image intermédiaire A<sub>1</sub>B<sub>1</sub> de l\'astre est :', [o('ok', 'dans le plan focal image de l\'objectif'), o('inf', 'à l\'infini'), o('o', 'sur l\'oculaire')], 'ok', { colonne: true,
         indice: 'L\'astre est à l\'infini.', solution: '<p>Astre à l\'infini : image dans le plan focal image de l\'objectif.</p>' }),
       nb('Calcule sa taille A<sub>1</sub>B<sub>1</sub> (angle petit : tan α ≈ α).', 'A<sub>1</sub>B<sub>1</sub> =', h, 'mm', { rel: .02, affiche: cs(h, 2),
         diag: v => (proche(v, F1 / a, .02) ? 'tan α = A<sub>1</sub>B<sub>1</sub> / f′<sub>1</sub>.' : 'A<sub>1</sub>B<sub>1</sub> = f′<sub>1</sub> × tan α ≈ f′<sub>1</sub> × α.'),
@@ -97,7 +97,7 @@ function intermediaire() {
 function cercle() {
   const l = lunette(), G = l.F1 / l.F2, Dp = l.D / G;
   return { theme: 'Cercle oculaire', enonce: `<p>${nomL(l)[0].toUpperCase() + nomL(l).slice(1)}, réglée afocale avec un oculaire de ${l.F2} mm : G = ${gTxt(G)}.</p>`,
-    parties: [fq.choix('Le cercle oculaire est :', [o('ok', 'l\'image de l\'objectif par l\'oculaire'), o('b', 'l\'image de l\'oculaire par l\'objectif'), o('c', 'l\'image intermédiaire de l\'astre')], 'ok', { melanger: false, colonne: true,
+    parties: [fq.choix('Le cercle oculaire est :', [o('ok', 'l\'image de l\'objectif par l\'oculaire'), o('b', 'l\'image de l\'oculaire par l\'objectif'), o('c', 'l\'image intermédiaire de l\'astre')], 'ok', { colonne: true,
         indice: 'On place l\'œil derrière l\'oculaire, là où passe toute la lumière entrée par l\'objectif.', solution: '<p>Image de l\'objectif par l\'oculaire.</p>' }),
       nb('Calcule son diamètre D′ (D′ = D / G).', 'D′ =', Dp, 'mm', { rel: .02, affiche: cs(Dp, 2),
         diag: v => (proche(v, l.D * G, .02) ? 'D′ est plus petit que D : D′ = D / G.' : 'D′ = D / G.'),
@@ -105,7 +105,7 @@ function cercle() {
 }
 function renversee() {
   return { theme: 'Sens de l\'image', enonce: LA.figLunette({ largeurMax: 520 }),
-    parties: [fq.choix('Le faisceau issu de B arrive « d\'en haut » sur l\'objectif. À travers la lunette, l\'image de l\'astre est :', [o('r', 'renversée'), o('d', 'droite'), o('n', 'on ne peut pas savoir')], 'r', { melanger: false,
+    parties: [fq.choix('Le faisceau issu de B arrive « d\'en haut » sur l\'objectif. À travers la lunette, l\'image de l\'astre est :', [o('r', 'renversée'), o('d', 'droite'), o('n', 'on ne peut pas savoir')], 'r', { 
       indice: 'Regarde de quel côté de l\'axe est B<sub>1</sub>, et le sens du faisceau qui sort.', solution: '<p>B<sub>1</sub> est sous l\'axe ; le faisceau sort en montant : l\'image est renversée.</p>' })] };
 }
 function construire() {

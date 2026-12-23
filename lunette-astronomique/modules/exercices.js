@@ -149,7 +149,7 @@
       parties: () => [
         choix('Où est placé le point B₁ ?', [['pfo', 'dans le plan focal objet de L₂'], ['f', 'au foyer objet F₂'], ['pfi', 'dans le plan focal image de L₂']], 'pfo',
           '<p>B<sub>1</sub> est à la verticale de F<sub>2</sub>, hors de l\'axe : il est dans le plan focal objet de L<sub>2</sub>. Son image est à l\'infini : les rayons ressortent parallèles entre eux.</p>',
-          { melanger: false, indices: { f: 'B₁ n\'est pas sur l\'axe optique : il est à la verticale de F₂.', pfi: 'Le plan focal image est après la lentille, à la verticale de F′₂.' } }),
+          { indices: { f: 'B₁ n\'est pas sur l\'axe optique : il est à la verticale de F₂.', pfi: 'Le plan focal image est après la lentille, à la verticale de F′₂.' } }),
       ].concat(construire(sit2(), { q: { 0: 'Représente le faisceau émergent de la lentille.' } })) },
 
     /* ---------- 3 ---------- */
@@ -191,10 +191,10 @@
           { calc: false, signe: true, tol: 1e-9, cs: 1, diag: v => (v === -E5.A2B2 ? 'L\'image est renversée : sa mesure algébrique est négative.' : 'Compte les carreaux entre l\'axe et B₂.') }),
         choix('3. Avec la relation de conjugaison pour L₁ (<span class="la-bar">O₁A</span> = −5 cm), où est l\'image intermédiaire A₁ ?', [['inf', 'à l\'infini'], ['fp', 'au foyer image F′₁'], ['o', 'en O₁']], 'inf',
           demo(['> Relation de conjugaison pour L₁ :', fr('1', '<span class="la-bar">O₁A₁</span>') + ' = ' + fr('1', '<span class="la-bar">O₁A</span>') + ' + ' + fr('1', 'f′₁'), '= ' + fr('1', '−5') + ' + ' + fr('1', '5'), '= 0', '⟹ A₁ est à l\'infini (A est au foyer objet F₁).']),
-          { melanger: false, indices: { fp: 'Calcule 1 / <span class="la-bar">O₁A₁</span> : il vaut 0.', o: 'Calcule 1 / <span class="la-bar">O₁A₁</span> : il vaut 0.' } }),
+          { indices: { fp: 'Calcule 1 / <span class="la-bar">O₁A₁</span> : il vaut 0.', o: 'Calcule 1 / <span class="la-bar">O₁A₁</span> : il vaut 0.' } }),
         choix('Pour L₂, l\'objet A₁ est à l\'infini (1 / <span class="la-bar">O₂A₁</span> = 0). Que vaut <span class="la-bar">O₂A₂</span> ?', [['f', '<span class="la-bar">O₂A₂</span> = f′₂ = 5 cm'], ['0', '<span class="la-bar">O₂A₂</span> = 0'], ['inf', '<span class="la-bar">O₂A₂</span> est infini']], 'f',
           demo(['> Relation de conjugaison pour L₂ :', fr('1', '<span class="la-bar">O₂A₂</span>') + ' = ' + fr('1', '<span class="la-bar">O₂A₁</span>') + ' + ' + fr('1', 'f′₂'), '= 0 + ' + fr('1', 'f′₂'), '⟹ <span class="la-bar">O₂A₂</span> = f′₂ = 5 cm']),
-          { melanger: false, indices: { 0: 'Remplace 1 / <span class="la-bar">O₂A₁</span> par 0 dans la relation de conjugaison.', inf: 'Remplace 1 / <span class="la-bar">O₂A₁</span> par 0 dans la relation de conjugaison.' } }),
+          { indices: { 0: 'Remplace 1 / <span class="la-bar">O₂A₁</span> par 0 dans la relation de conjugaison.', inf: 'Remplace 1 / <span class="la-bar">O₂A₁</span> par 0 dans la relation de conjugaison.' } }),
         nombre('Avec γ₁ × γ₂ = −1 (le terme <span class="la-bar">O₁A₁</span> / <span class="la-bar">O₂A₁</span> tend vers 1 car A₁ est à l\'infini), calcule <span class="la-bar">A₂B₂</span>.', '<span class="la-bar">A₂B₂</span> =', E5.A2B2, 'cm',
           demo(['γ₁ × γ₂ = ' + fr('<span class="la-bar">O₁A₁</span>', '<span class="la-bar">O₁A</span>') + ' × ' + fr('<span class="la-bar">O₂A₂</span>', '<span class="la-bar">O₂A₁</span>'), '= ' + fr('<span class="la-bar">O₂A₂</span>', '<span class="la-bar">O₁A</span>') + ' × ' + fr('<span class="la-bar">O₁A₁</span>', '<span class="la-bar">O₂A₁</span>'), '= ' + fr('5', '−5') + ' × 1', '= −1', '> Or γ₁ × γ₂ = ' + fr('<span class="la-bar">A₁B₁</span>', '<span class="la-bar">AB</span>') + ' × ' + fr('<span class="la-bar">A₂B₂</span>', '<span class="la-bar">A₁B₁</span>') + ' = ' + fr('<span class="la-bar">A₂B₂</span>', '<span class="la-bar">AB</span>') + ' :', '<span class="la-bar">A₂B₂</span> = γ₁ × γ₂ × <span class="la-bar">AB</span>', '= −1 × 2', '= −2 cm', '> On retrouve les résultats de la construction.']),
           { calc: false, signe: true, tol: 1e-9, cs: 1, diag: v => (v === -E5.A2B2 ? 'γ₁ × γ₂ = −1 : l\'image est renversée.' : '<span class="la-bar">A₂B₂</span> = γ₁ × γ₂ × <span class="la-bar">AB</span>.') }),
@@ -234,7 +234,7 @@
       parties: () => [
         choix('1. Quelle lentille modélise l\'objectif ?', [['50', 'la lentille de distance focale 50,0 cm'], ['5', 'la lentille de distance focale 5,0 cm']], '50',
           '<p>L\'objectif a la plus grande distance focale (G = f′<sub>1</sub> / f′<sub>2</sub> &gt; 1) : f′<sub>1</sub> = 50,0 cm. L\'oculaire : f′<sub>2</sub> = 5,0 cm.</p>',
-          { melanger: false, indice: 'Pour que la lunette grossisse, G = f′₁ / f′₂ doit être plus grand que 1.' }),
+          { indice: 'Pour que la lunette grossisse, G = f′₁ / f′₂ doit être plus grand que 1.' }),
         { type: 'gabarit', q: '2. Échelle : 1,0 cm sur le schéma pour 5,0 cm dans la réalité. Quelles longueurs représentent les distances focales sur le schéma ?',
           morceaux: ['f′₁ :', { v: E7.f1s, aria: 'f′₁ sur le schéma (cm)' }, 'cm ; f′₂ :', { v: E7.f2s, aria: 'f′₂ sur le schéma (cm)' }, 'cm'],
           correction: demo(['f′₁ sur le schéma = ' + fr('50,0', '5,0'), `= ${cs(E7.f1s, 2)} cm`, 'f′₂ sur le schéma = ' + fr('5,0', '5,0'), `= ${cs(E7.f2s, 2)} cm`]),
@@ -247,7 +247,7 @@
       })).concat([
         choix('Où est l\'image A′B′ ?', [['inf', 'à l\'infini : les rayons sortent parallèles'], ['fp', 'en F′₂'], ['a1', 'confondue avec A₁B₁']], 'inf',
           '<p>A<sub>1</sub>B<sub>1</sub> est dans le plan focal objet de l\'oculaire : son image A′B′ est à l\'infini, dans la direction du rayon B<sub>1</sub>O<sub>2</sub>.</p>',
-          { melanger: false, indices: { fp: 'Les rayons qui sortent de l\'oculaire sont parallèles : ils ne se coupent pas.', a1: 'A₁B₁ est l\'image intermédiaire ; l\'oculaire en donne une image.' } }),
+          { indices: { fp: 'Les rayons qui sortent de l\'oculaire sont parallèles : ils ne se coupent pas.', a1: 'A₁B₁ est l\'image intermédiaire ; l\'oculaire en donne une image.' } }),
       ]) },
 
     /* ---------- 8 ---------- */
@@ -263,7 +263,7 @@
           { diag: v => (proche(v, E8.deg, .03) ? 'C\'est la valeur en degrés : convertis en radian (π rad = 180°).' : proche(v, 34 / 60 * Math.PI / 180, .03) ? '1° = 3 600″ (et pas 60).' : 'Convertis d\'abord en degrés (1° = 3 600″), puis en radian (π rad = 180°).') }),
         choix('À l\'œil nu, peut-on distinguer les deux étoiles ?', [['non', 'non, car θ < ε'], ['oui', 'oui, car θ > ε']], 'non',
           `<p>θ ≈ ${sci(E8.th, 3)} rad &lt; ε = 3 × 10<sup>−4</sup> rad : à l'œil nu, on ne voit qu'un seul point lumineux.</p>`,
-          { melanger: false, indice: 'Compare θ à ε = 3 × 10⁻⁴ rad.' }),
+          { indice: 'Compare θ à ε = 3 × 10⁻⁴ rad.' }),
         choix('2. a. Le grossissement d\'une lunette afocale s\'écrit (θ′ : angle sous lequel on voit l\'image) :', [['ok', 'G = θ′ / θ = f′₁ / f′₂'], ['inv', 'G = θ / θ′ = f′₂ / f′₁'], ['p', 'G = f′₁ × f′₂']], 'ok',
           demo(['G = ' + fr('θ′', 'θ'), '> Angles petits : θ ≈ tan θ = ' + fr('A₁B₁', 'f′₁') + ' et θ′ ≈ tan θ′ = ' + fr('A₁B₁', 'f′₂'), 'G = ' + fr('A₁B₁', 'f′₂') + ' × ' + fr('f′₁', 'A₁B₁'), '= ' + fr('f′₁', 'f′₂')]),
           { indices: { inv: 'Le grossissement est plus grand que 1.', p: 'G est un quotient (sans unité).' } }),
@@ -275,7 +275,7 @@
           { diag: v => (proche(v, E8.Gmin * E8.th, .03) ? 'Prends le grossissement maximal (70).' : 'θ′ = G × θ.') }),
         choix('4. Peut-on distinguer les deux étoiles d\'Albireo avec cette lunette ?', [['oui', 'oui, car θ′ > ε'], ['non', 'non, car θ′ < ε']], 'oui',
           `<p>θ′ ≈ ${sci(E8.thp, 3)} rad &gt; ε = 3 × 10<sup>−4</sup> rad : avec la lunette, on distingue les deux étoiles.</p>`,
-          { melanger: false, indice: 'Compare θ′ à ε = 3 × 10⁻⁴ rad.' }),
+          { indice: 'Compare θ′ à ε = 3 × 10⁻⁴ rad.' }),
       ] },
 
     /* ---------- 9 ---------- */
@@ -330,7 +330,7 @@
           { rel: .005, cs: 3, diag: v => (proche(v, 1.2, .01) ? 'La surface est proportionnelle au carré du rayon.' : 'S = π × R², avec R = D / 2.') }),
         choix('L\'indication « 44 % de luminosité supplémentaire » est-elle justifiée ?', [['oui', 'oui : 1,44 = 1 + 0,44, la surface est 44 % plus grande'], ['non', 'non : la surface n\'est que 20 % plus grande']], 'oui',
           `<p>S<sub>120</sub> = ${cs(E10.r, 3)} × S<sub>100</sub> : la surface, donc la lumière captée, augmente de ${fmt(Math.round(E10.pct))} %.</p>`,
-          { melanger: false, indice: 'Ce sont les surfaces qui comptent, pas les diamètres.' }),
+          { indice: 'Ce sont les surfaces qui comptent, pas les diamètres.' }),
         grille('2. Que permettent un grossissement et un diamètre d\'objectif plus grands ?',
           [{ id: 'g', label: 'Un grossissement plus grand', bonne: 'det' }, { id: 'd', label: 'Un diamètre d\'objectif plus grand', bonne: 'lum' }],
           [['det', 'voir plus de détails (image vue sous un angle plus grand)'], ['lum', 'capter plus de lumière (image plus lumineuse)']],
@@ -356,7 +356,7 @@
             { indices: { pfo1: 'L\'image d\'un point à l\'infini est dans le plan focal image.', o2: 'L\'image d\'un point à l\'infini est dans le plan focal image de l\'objectif.' } }),
           choix('3. a. Où se situe le point B′, image de B₁ donnée par l\'oculaire ?', [['inf', 'à l\'infini'], ['fp2', 'au foyer image F′₂'], ['o2', 'en O₂']], 'inf',
             '<p>B<sub>1</sub> est dans le plan focal objet de l\'oculaire : son image B′ est à l\'infini. Les rayons sortent parallèles au rayon B<sub>1</sub>O<sub>2</sub>.</p>',
-            { melanger: false, indices: { fp2: 'Seul un faisceau parallèle à l\'axe converge en F′₂. Ici B₁ est dans le plan focal objet de l\'oculaire.', o2: 'B₁ est dans le plan focal objet de l\'oculaire.' } }),
+            { indices: { fp2: 'Seul un faisceau parallèle à l\'axe converge en F′₂. Ici B₁ est dans le plan focal objet de l\'oculaire.', o2: 'B₁ est dans le plan focal objet de l\'oculaire.' } }),
           Object.assign({}, cons[2], { q: 'b. Trace le faisceau émergent de la lunette afocale.<br>' + cons[2].q }), cons[3],
           choix('<b>Partie II.</b> Le cercle oculaire est :', [['ok', 'l\'image du contour de l\'objectif donnée par l\'oculaire'], ['obj', 'l\'image du contour de l\'oculaire donnée par l\'objectif'], ['f', 'le plan focal image de l\'oculaire']], 'ok',
             `<p>C'est l'image du contour de l'objectif (C<sub>1</sub>C<sub>2</sub>) donnée par l'oculaire : la lumière qui entre par l'objectif ressort tout entière par ce cercle.</p>${LA.figCercle()}`,
@@ -375,7 +375,7 @@
             { rel: .03, cs: 3, diag: v => (proche(v, E11.D, .01) ? 'C\'est le diamètre de l\'objectif : multiplie par |γ|.' : 'C′₁C′₂ = |γ| × C₁C₂, avec C₁C₂ = 70 mm.') }),
           choix('La lunette vérifie-t-elle la condition sur la pupille ?', [['oui', 'oui : le cercle oculaire est plus petit que la pupille (7 mm)'], ['non', 'non : le cercle oculaire est plus grand que la pupille']], 'oui',
             `<p>C′<sub>1</sub>C′<sub>2</sub> ≈ ${cs(E11.Dp, 2)} mm &lt; 7 mm : toute la lumière qui sort de la lunette entre dans l'œil placé au cercle oculaire.</p>`,
-            { melanger: false, indice: 'Compare le diamètre du cercle oculaire à 7 mm.' }),
+            { indice: 'Compare le diamètre du cercle oculaire à 7 mm.' }),
         ];
       } },
   ];

@@ -104,7 +104,7 @@ function regle() {
 function convergence() {
   const C = hasard([2.0, 4.0, 5.0, 8.0, 10, 20]), f = 100 / C;
   return { theme: 'Faisceau parallèle à l\'axe', enonce: `<p>Un faisceau de lumière parallèle à l'axe optique arrive sur une lentille convergente de vergence C = ${cs(C, 2)} δ.</p>`,
-    parties: [fq.choix('Le faisceau converge :', [o('fp', 'au foyer image F′'), o('f', 'au foyer objet F'), o('inf', 'à l\'infini')], 'fp', { melanger: false, indice: 'Un objet à l\'infini sur l\'axe a son image en F′.', solution: '<p>Il converge au foyer image F′.</p>' }),
+    parties: [fq.choix('Le faisceau converge :', [o('fp', 'au foyer image F′'), o('f', 'au foyer objet F'), o('inf', 'à l\'infini')], 'fp', { indice: 'Un objet à l\'infini sur l\'axe a son image en F′.', solution: '<p>Il converge au foyer image F′.</p>' }),
       nb('À quelle distance de la lentille, en centimètres ?', 'OF′ =', f, 'cm', { affiche: cs(f, 3),
         diag: v => (proche(v, f / 100, .02) ? 'Convertis en centimètres.' : 'OF′ = f′ = 1 / C (en m).'),
         solution: demo(['f′ = ' + fr('1', 'C'), `= ${fr('1', cs(C, 2))}`, `= ${fmt(+(f / 100).toFixed(4))} m`, `= ${cs(f, 3)} cm`]) })] };
@@ -114,7 +114,7 @@ function convergence() {
 function etoile() {
   const f = hasard([50, 80, 100, 120]), a = hasard([2.0e-3, 4.0e-3, 5.0e-3, 8.0e-3]), h = f * 10 * a;
   return { theme: 'Image d\'une étoile', enonce: `<p>Deux étoiles sont vues sous un angle α = ${sci(a, 2)} rad. On forme leur image avec une lentille convergente de distance focale f′ = ${f} cm.</p>`,
-    parties: [fq.choix('Les images des deux étoiles sont :', [o('pf', 'dans le plan focal image'), o('fp', 'toutes les deux en F′'), o('inf', 'à l\'infini')], 'pf', { melanger: false,
+    parties: [fq.choix('Les images des deux étoiles sont :', [o('pf', 'dans le plan focal image'), o('fp', 'toutes les deux en F′'), o('inf', 'à l\'infini')], 'pf', { 
         indice: 'Les étoiles sont à l\'infini : leurs images sont dans le plan focal image.', solution: '<p>Objets à l\'infini : images dans le plan focal image.</p>' }),
       nb('Calcule la distance entre les deux images, en millimètres (angle petit : tan α ≈ α).', 'd =', h, 'mm', { rel: .02, affiche: cs(h, 2),
         diag: v => (proche(v, h / 10, .03) ? 'Convertis f′ en millimètres.' : proche(v, f * a, .03) ? 'Le résultat est en cm : convertis en mm.' : 'd = f′ × tan α ≈ f′ × α : chaque image est sur le rayon qui passe par O.'),

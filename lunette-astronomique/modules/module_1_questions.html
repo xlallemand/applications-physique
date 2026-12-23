@@ -144,16 +144,16 @@ function nature() {
   const k = cas(), plus = Math.abs(k.g) > 1;
   return { theme: 'Nature de l\'image', enonce: `<p>${donnees(k)}</p><p>On calcule γ ≈ ${cs(k.g, 2)}.</p>`,
     parties: [fq.choix('L\'image A′B′ est :', [o('rp', 'renversée, plus petite que AB'), o('rg', 'renversée, plus grande que AB'), o('dp', 'droite, plus petite que AB'), o('dg', 'droite, plus grande que AB')], plus ? 'rg' : 'rp',
-      { melanger: false, indice: 'γ < 0 : renversée ; |γ| > 1 : plus grande ; |γ| < 1 : plus petite.', solution: `<p>γ < 0 : renversée ; |γ| ${plus ? '> 1 : plus grande' : '< 1 : plus petite'}.</p>` })] };
+      { indice: 'γ < 0 : renversée ; |γ| > 1 : plus grande ; |γ| < 1 : plus petite.', solution: `<p>γ < 0 : renversée ; |γ| ${plus ? '> 1 : plus grande' : '< 1 : plus petite'}.</p>` })] };
 }
 
 /* ---------- 10 : objet au foyer objet ---------- */
 function auFoyer() {
   const f = hasard([2.0, 4.0, 5.0, 10]);
   return { theme: 'Objet au foyer objet', enonce: `<p>Lentille de distance focale f′ = ${cs(f, 2)} cm ; l'objet AB est placé à ${cs(f, 2)} cm devant la lentille : ${OA} = −${cs(f, 2)} cm.</p>`,
-    parties: [fq.choix(`Que donne la relation de conjugaison pour ${fr('1', OAp)} ?`, [o('0', '0'), o('2', fr('2', 'f′')), o('1', fr('1', 'f′'))], '0', { melanger: false,
+    parties: [fq.choix(`Que donne la relation de conjugaison pour ${fr('1', OAp)} ?`, [o('0', '0'), o('2', fr('2', 'f′')), o('1', fr('1', 'f′'))], '0', { 
         indice: `${fr('1', OAp)} = ${fr('1', 'f′')} + ${fr('1', OA)}, avec ${OA} = −f′.`, solution: demo([`${fr('1', OAp)} = ${fr('1', 'f′')} − ${fr('1', 'f′')}`, '= 0']) }),
-      fq.choix('L\'image A′B′ est donc :', [o('i', 'à l\'infini'), o('f', 'au foyer image F′'), o('o', 'sur la lentille')], 'i', { melanger: false,
+      fq.choix('L\'image A′B′ est donc :', [o('i', 'à l\'infini'), o('f', 'au foyer image F′'), o('o', 'sur la lentille')], 'i', { 
         indice: `${fr('1', OAp)} = 0 : ${OAp} est infiniment grand.`, solution: '<p>L\'objet est au foyer objet F : son image est à l\'infini (rayons émergents parallèles).</p>' })] };
 }
 
