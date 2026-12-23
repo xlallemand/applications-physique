@@ -423,3 +423,11 @@ sub, sup { font-size: .7em; line-height: 0; }
   .ox-ts { font-size: .95rem; padding: 6px 9px; }
   .ox-rx-somme, .ox-rx-coefs { padding: 8px 4px; gap: 6px; }
 }
+
+/* fiche 2, petit écran : chaque étape au-dessus de sa demi-équation (le tableau ne dépasse plus) */
+@media (max-width: 560px) {
+  .som-tab.ox-empile, .ox-empile tbody, .ox-empile tr, .ox-empile td { display: block; }
+  .som-tab.ox-empile tr:first-child { display: none; }                 /* en-têtes inutiles une fois les lignes empilées */
+  .ox-empile td:first-child { border-bottom: none; padding-bottom: 0; font-size: .9rem; font-weight: 700; color: var(--accent-ink); }
+  .ox-empile td:last-child { border-top: none; padding-top: 2px; }
+}
