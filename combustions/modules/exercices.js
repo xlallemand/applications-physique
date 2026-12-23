@@ -113,8 +113,8 @@
     </div>`;
 
   // exemple traité, avec un autre combustible : c'est le dioxygène qui est limitant
-  const exempleLimitant = `<div class="cours-exemple"><p class="cours-exemple-t">Exemple</p>
-      <p>On enflamme 2 mol de propane avec 8 mol de dioxygène.</p>
+  const exempleLimitant = `<div class="co-encadre">
+      <p><b>Exemple.</b> On enflamme 2 mol de propane avec 8 mol de dioxygène.</p>
       <p class="co-eq">${equation('C3H8')}</p>
       ${calc(`${frac(n('C3H8'), 1)} = ${frac('2', '1')} = 2 mol`)}${calc(`${frac(n('O2'), 5)} = ${frac('8', '5')} = 1,6 mol`)}
       <p>1,6 &lt; 2 : le <b>dioxygène</b> est le réactif limitant, même s'il y a plus de moles de dioxygène.</p>
