@@ -63,10 +63,10 @@ function etape1(c_) {
         `Q = ${NE} × F`, `⟺ ${NE} = ${fr('Q', 'F')}`, `= ${fr('4,5 × 10<sup>2</sup>', '96 500')}`, `≈ ${c('4,7 × 10<sup>−3</sup> mol')}`])}`)}`);
   const I = hasard([0.20, 0.40, 0.50, 0.80, 1.2, 1.5]), t = hasard([10, 20, 30, 45]), Q = I * t * 60, n = Q / F;
   c_.aToi(carte, [
-    { titre: 'Charge et quantité d\'électrons', enonce: `<p>Une électrolyse dure ${t} min avec un courant d'intensité constante I = ${fmt(I)} A.</p>`, parties: [
+    { titre: 'Charge et quantité d\'électrons', enonce: `<p>Une électrolyse dure ${t} min avec un courant d'intensité constante I = ${cs(I, 2)} A.</p>`, parties: [
       nb('Calcule la charge Q qui a traversé l\'électrolyseur.', 'Q =', Q, 'C', { affiche: fmt(Q),
         diag: v => (proche(v, I * t, .02) ? 'Δt doit être en secondes : 1 min = 60 s.' : proche(v, t * 60 / I, .02) ? 'Q = I × Δt (produit, pas quotient).' : 'Q = I × Δt, avec Δt en secondes.'),
-        solution: demo([`Δt = ${t} × 60 = ${fmt(t * 60)} s`, `Q = ${fmt(I)} × ${fmt(t * 60)}`, `= ${fmt(Q)} C`]) }),
+        solution: demo([`Δt = ${t} × 60 = ${fmt(t * 60)} s`, `Q = ${cs(I, 2)} × ${fmt(t * 60)}`, `= ${fmt(Q)} C`]) }),
       sc(`Calcule ${NE}.`, `${NE} =`, n, 'mol', {
         diag: v => (proche(v, Q * F, .05) ? `${NE} = Q / F : on divise par F.` : proche(v, I * t / F, .05) ? 'Pars de Q en coulombs (Δt en secondes).' : `${NE} = Q / F, avec F = 96 500 C·mol<sup>−1</sup>.`),
         solution: demo([`${NE} = ${fr('Q', 'F')}`, `= ${fr(fmt(Q), '96 500')}`, `≈ ${sci(n, 2)} mol`]) }) ] },
@@ -103,14 +103,14 @@ function etape2(c_) {
         valeurs: () => { const a = 1 + Math.random() * 4, b = 1 + Math.random() * 4, i = 1 + Math.random() * 4; return { ne: a, F: b, I: i, Dt: a * b / i }; },
         aides: ['I multiplie Δt : glisse-le de l\'autre côté du signe =, il divisera.'] }),
         { solution: `<p>Δt = ${fr(NE + ' × F', 'I')}</p>` }) ] },
-    { titre: `Dépôt de ${X.m}`, enonce: `<p>On dépose ${fmt(m)} g de ${X.m} par électrolyse d'une solution contenant des ions ${X.ion}, avec I = ${fmt(I)} A : ${demiMetal(X)}. M(${X.m}) = ${fmt(X.M)} g·mol<sup>−1</sup>.</p>`, parties: [
+    { titre: `Dépôt de ${X.m}`, enonce: `<p>On dépose ${cs(m, 2)} g de ${X.m} par électrolyse d'une solution contenant des ions ${X.ion}, avec I = ${cs(I, 2)} A : ${demiMetal(X)}. M(${X.m}) = ${fmt(X.M)} g·mol<sup>−1</sup>.</p>`, parties: [
       sc(`Calcule n(${X.m}).`, `n(${X.m}) =`, nX, 'mol', { diag: v => (proche(v, m * X.M, .05) ? 'n = m / M (on divise par M).' : 'n = m / M.'),
-        solution: demo([`n(${X.m}) = ${fr(fmt(m), fmt(X.M))}`, `≈ ${sci(nX, 2)} mol`]) }),
+        solution: demo([`n(${X.m}) = ${fr(cs(m, 2), fmt(X.M))}`, `≈ ${sci(nX, 2)} mol`]) }),
       sc(`Calcule ${NE}.`, `${NE} =`, neX, 'mol', { diag: v => (proche(v, nX, .05) && X.z > 1 ? `Coefficient des électrons oublié : la demi-équation donne ${X.z} électrons par atome.` : `${NE} = ${X.z > 1 ? X.z + ' × ' : ''}n(${X.m}) d'après la demi-équation.`),
         solution: demo([demiMetal(X), `${NE} = ${X.z > 1 ? X.z + ' × ' : ''}n(${X.m})`, `≈ ${sci(neX, 2)} mol`]) }),
       nb('Calcule la durée de l\'électrolyse, en minutes.', 'Δt =', dtX / 60, 'min', { affiche: cs(dtX / 60, 2),
         diag: v => (proche(v, dtX, .03) ? 'Tu as la durée en secondes : divise par 60.' : proche(v, neX / F / I / 60, .05) || proche(v, neX / (F * I), .05) ? `Q = ${NE} × F (on multiplie par F), puis Δt = Q / I.` : proche(v, nX * F / I / 60, .03) ? 'Coefficient des électrons oublié.' : `Δt = ${fr(NE + ' × F', 'I')}, en secondes, puis en minutes.`),
-        solution: demo([`Δt = ${fr(NE + ' × F', 'I')}`, `= ${fr(sci(neX, 2) + ' × 96 500', fmt(I))}`, `≈ ${sci(dtX, 2)} s`, `≈ ${cs(dtX / 60, 2)} min`]) }) ] },
+        solution: demo([`Δt = ${fr(NE + ' × F', 'I')}`, `= ${fr(sci(neX, 2) + ' × 96 500', cs(I, 2))}`, `≈ ${sci(dtX, 2)} s`, `≈ ${cs(dtX / 60, 2)} min`]) }) ] },
   ]);
   return carte;
 }
@@ -122,11 +122,11 @@ function etape3(c_) {
       <div class="cle"><p>Pour un gaz : n = ${fr('V', 'V<sub>m</sub>')} (V<sub>m</sub> : volume molaire des gaz, en L·mol<sup>−1</sup>).</p></div>
       <p>Électrolyse de l'eau : 2 H<sup>+</sup> + 2 ${E} → H<sub>2</sub> à la cathode ; 2 H<sub>2</sub>O → O<sub>2</sub> + 4 H<sup>+</sup> + 4 ${E} à l'anode.</p>
     </div>
-    ${exemple(`<p>Exemple 2 : intensité nécessaire pour produire 5 m³ de dihydrogène en Δt = 1 h ? V<sub>m</sub> = 25 L·mol<sup>−1</sup>.</p>
-      ${demo(['> ① V(H<sub>2</sub>) = 5 m³ = 5 000 L', 'n(H<sub>2</sub>) = ' + fr('V(H<sub>2</sub>)', 'V<sub>m</sub>'), `= ${fr('5 000', '25')}`, '= 200 mol',
+    ${exemple(`<p>Exemple 2 : intensité nécessaire pour produire 5,0 m³ de dihydrogène en Δt = 1,0 h ? V<sub>m</sub> = 25 L·mol<sup>−1</sup>.</p>
+      ${demo(['> ① V(H<sub>2</sub>) = 5,0 m³ = 5 000 L', 'n(H<sub>2</sub>) = ' + fr('V(H<sub>2</sub>)', 'V<sub>m</sub>'), `= ${fr('5 000', '25')}`, '= 200 mol',
         `> ② 2 H<sup>+</sup> + 2 ${E} → H<sub>2</sub>`, `${NE} = 2 × n(H<sub>2</sub>)`, '= 400 mol',
         `> ③ Q = ${NE} × F`, '= 400 × 96 500', `≈ 3,86 × 10<sup>7</sup> C`,
-        '> ④ Δt = 1 h = 3 600 s', `I = ${fr('Q', 'Δt')}`, `= ${fr('3,86 × 10<sup>7</sup>', '3 600')}`, `≈ ${c('1,1 × 10<sup>4</sup> A')}`, '> Une intensité énorme !'])}`)}`);
+        '> ④ Δt = 1,0 h = 3 600 s', `I = ${fr('Q', 'Δt')}`, `= ${fr('3,86 × 10<sup>7</sup>', '3 600')}`, `≈ ${c('1,1 × 10<sup>4</sup> A')}`, '> Une intensité énorme !'])}`)}`);
   const I = hasard([2.0, 5.0, 10]), h = hasard([0.5, 1, 2]), dt = h * 3600, ne = I * dt / F, nO = ne / 4, V = nO * 24.0;
   c_.aToi(carte, [
     { titre: 'Isoler I', enonce: `<p class="er-consigne">Dans l'éditeur, isole I dans ${NE} × F = I × Δt.</p>`, parties: [
@@ -134,9 +134,9 @@ function etape3(c_) {
         valeurs: () => { const a = 1 + Math.random() * 4, b = 1 + Math.random() * 4, d = 1 + Math.random() * 4; return { ne: a, F: b, Dt: d, I: a * b / d }; },
         aides: ['Δt multiplie I : glisse-le de l\'autre côté du signe =, il divisera.'] }),
         { solution: `<p>I = ${fr(NE + ' × F', 'Δt')}</p>` }) ] },
-    { titre: 'Volume de dioxygène', enonce: `<p>Électrolyse de l'eau avec I = ${fmt(I)} A pendant ${h === 0.5 ? '30 min' : h + ' h'}. À l'anode : 2 H<sub>2</sub>O → O<sub>2</sub> + 4 H<sup>+</sup> + 4 ${E}. V<sub>m</sub> = 24,0 L·mol<sup>−1</sup>.</p>`, parties: [
+    { titre: 'Volume de dioxygène', enonce: `<p>Électrolyse de l'eau avec I = ${cs(I, 2)} A pendant ${h === 0.5 ? '30 min' : h + ',0 h'}. À l'anode : 2 H<sub>2</sub>O → O<sub>2</sub> + 4 H<sup>+</sup> + 4 ${E}. V<sub>m</sub> = 24,0 L·mol<sup>−1</sup>.</p>`, parties: [
       sc(`Calcule ${NE}.`, `${NE} =`, ne, 'mol', { diag: v => (proche(v, I * h / F, .05) || proche(v, I * h * 60 / F, .05) ? 'Δt en secondes : 1 h = 3 600 s.' : `${NE} = ${fr('I × Δt', 'F')}`),
-        solution: demo([`${NE} = ${fr('I × Δt', 'F')}`, `= ${fr(`${fmt(I)} × ${fmt(dt)}`, '96 500')}`, `≈ ${sci(ne, 2)} mol`]) }),
+        solution: demo([`${NE} = ${fr('I × Δt', 'F')}`, `= ${fr(`${cs(I, 2)} × ${fmt(dt)}`, '96 500')}`, `≈ ${sci(ne, 2)} mol`]) }),
       sc('Calcule n(O<sub>2</sub>).', 'n(O<sub>2</sub>) =', nO, 'mol', { diag: v => (proche(v, ne / 2, .05) ? 'La demi-équation de O<sub>2</sub> échange 4 électrons, pas 2.' : proche(v, ne * 4, .05) ? `n(O<sub>2</sub>) = ${NE} / 4 (4 électrons pour une molécule de O<sub>2</sub>).` : `n(O<sub>2</sub>) = ${fr(NE, '4')}`),
         solution: demo([`n(O<sub>2</sub>) = ${fr(NE, '4')}`, `≈ ${sci(nO, 2)} mol`]) }),
       nb('Calcule le volume de dioxygène formé, en litres.', 'V(O<sub>2</sub>) =', V, 'L', { affiche: cs(V, 2),
