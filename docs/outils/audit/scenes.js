@@ -52,4 +52,20 @@ async function exo(p, id, { sous = null, n = 0 } = {}) {
   await pause(p, 200);
   return p.locator('.ph-question');
 }
-module.exports = { pause, reponses, tout, bloc, serie, exo };
+// exercice commencé (n réponses affichées) puis page rechargée : la reprise proposée
+async function reprise(p, id, n = 2) {
+  await exo(p, id, { n });
+  await p.reload(); await pause(p, 300);
+  await p.locator(`.ph-ex-carte[data-id="${id}"]`).click(); await pause(p, 500);
+  return p.locator('.er-page');
+}
+// question en cours (série, exercice ou « À toi » du cours) dont le texte correspond à motif : réponse tapée puis validée
+async function repondre(p, motif, ...valeurs) {
+  const l = p.locator('.ph-partie:visible, .crs-partie:visible').filter({ hasText: motif }), q = l.last();
+  for (let k = 0; k < 30 && !await l.count(); k++) { await reponses(p, 1); await pause(p, 420); }   // questions précédentes : réponse affichée
+  for (let k = 0; k < valeurs.length; k++) await q.locator('input').nth(k).fill(valeurs[k]);
+  await q.locator('button:has-text("Valider")').click();
+  await pause(p, 400);
+  return q;
+}
+module.exports = { pause, reponses, tout, bloc, serie, exo, reprise, repondre };

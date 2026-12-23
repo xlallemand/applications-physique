@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "energie-puissance",
  "titre": "Audit : énergie et puissance",
  "date": "23/12/2026, branche TSpe",
- "resume": "<p>Physique et calculs justes, cours progressif, tous les choix faux des exercices sont expliqués. À corriger d'abord : des arrondis corrects refusés, et des figures coupées sur téléphone.</p><p><b>7 propositions</b> (PU-01 à PU-07). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>7 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>Contrôles : 12 pages sans erreur à 390 et 1280 px, 10 exercices ouverts, repris et terminés, typographie. Non testé : glisser au doigt, Safari sur iPhone.</p>",
  "verifie": [
   "Lecture du texte affiché par les 3 cours, les 3 séries, l'activité, les 10 exercices et les 3 fiches, réponses et corrections comprises.",
   "Séries tirées 60 fois (600 questions par série) : la réponse affichée par la correction est toujours acceptée ; arrondis à 2 et 3 chiffres essayés.",
@@ -21,11 +21,12 @@ window.AUDIT = {
    "prop": "Accepter tout arrondi correct à 2 chiffres significatifs quand les données en ont 2, en plus de la tolérance actuelle.",
    "ou": "ep.js (comparaison), séries 1 et 3, exercices 13 et 16",
    "page": "modules/module_1_questions.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "d027e58",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Séries 1 et 3, exercices 13 et 16 : l'arrondi à 2 chiffres est accepté quand les données en ont 2 (« 130 mW », « 3 800 W », « 1 600 J »)."
   },
   {
    "id": "PU-02",
@@ -37,11 +38,12 @@ window.AUDIT = {
    "prop": "Réserver la place des cotes à droite et décaler celles qui touchent l'axe.",
    "ou": "ep.js (EP.tracer)",
    "page": "modules/module_3_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "47247de",
+   "avant": "captures/02.jpg",
+   "apres": "captures/02-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "La place des cotes est calculée d'après leur texte : « 24 000 W » et « ΔE = 10 000 J » sont entiers. « 14 000 W » est dans le rectangle, « × 7,2 → 4,7 W » sous le palier."
   },
   {
    "id": "PU-03",
@@ -53,11 +55,12 @@ window.AUDIT = {
    "prop": "Mélanger les choix à chaque ouverture.",
    "ou": "modules/exercices.js",
    "page": "modules/module_4.html",
-   "commit": "",
+   "commit": "27f180b",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Choix mélangés à chaque ouverture d'un exercice."
   },
   {
    "id": "PU-04",
@@ -69,11 +72,12 @@ window.AUDIT = {
    "prop": "Garder les questions déjà faites dans le navigateur et proposer « Reprendre à la question n », comme dans « Mouvement dans un champ uniforme ».",
    "ou": "modules/module_4.html, moteur de questions",
    "page": "modules/module_4.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "c6c84e9",
+   "avant": "captures/04.jpg",
+   "apres": "captures/04-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Un exercice commencé se reprend à la question où l'élève s'est arrêté."
   },
   {
    "id": "PU-05",
@@ -85,11 +89,12 @@ window.AUDIT = {
    "prop": "Écrire 0,60 et 0,80 ; 93,3 % ; −60,1 W.",
    "ou": "module_1_cours.html, module_1_questions.html, module_2_cours.html",
    "page": "modules/module_1_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "46e4ab7",
+   "avant": "captures/05.jpg",
+   "apres": "captures/05-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« 0,60 », « 0,80 », « 93,3 % », « −60,1 W ». La règle est dans le moteur commun des cours : les autres applications en profitent."
   },
   {
    "id": "PU-06",
@@ -101,11 +106,12 @@ window.AUDIT = {
    "prop": "« d'une lampe ».",
    "ou": "module_1_cours.html",
    "page": "modules/module_1_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "e5a53ea",
+   "avant": "captures/06.jpg",
+   "apres": "captures/06-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« d'une lampe », « d'un moteur » dans le cours et la série 1."
   },
   {
    "id": "PU-07",
@@ -117,11 +123,13 @@ window.AUDIT = {
    "prop": "Correction automatique avec l'outil du dépôt, puis nouveau contrôle des pages affichées.",
    "ou": "ep.js, pages des modules, sommaire",
    "page": "modules/module_1_questions.html",
-   "commit": "",
+   "commit": "dd08066",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Espaces insécables corrigées, contrôle des pages affichées : plus aucune à corriger."
   }
- ]
+ ],
+ "phase": "resultat"
 };

@@ -19,6 +19,12 @@ const sortie = path.join(racine, 'docs/audit', dossier, 'captures');
   const prendre = async ([s, version, base]) => {
     const c = await nav.newContext({ viewport: { width: s.l || 760, height: s.h || 900 }, deviceScaleFactor: 2 }), p = await c.newPage();
     p.setDefaultTimeout(8000);
+    // même tirage au sort avant et après (un autre à chaque rechargement de la page) ; s.graine : tirage choisi
+    await p.addInitScript(g => {
+      let n = +(sessionStorage.graine || g) + 1; sessionStorage.graine = n;
+      let a = n * 7919;
+      Math.random = () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    }, s.graine || 1);
     try {
       await p.goto('file://' + path.join(base, dossier, s.page));
       await p.waitForTimeout(300);
