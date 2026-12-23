@@ -206,10 +206,10 @@ window.SUIVI = {
    "dossier": "electrolyse",
    "titre": "Électrolyse",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "EL",
-   "note": "Premier tour : 10 validées, 0 à modifier, 0 refusées",
-   "depart": "3a014a6"
+   "depart": "3a014a6",
+   "note": "10 modifications"
   },
   {
    "dossier": "lewis",

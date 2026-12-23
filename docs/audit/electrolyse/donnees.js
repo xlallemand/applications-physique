@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "electrolyse",
  "titre": "Audit : électrolyse",
  "date": "22/12/2026, branche TSpe",
- "resume": "<p>Application complète et bien construite : recharge d'une pile, schéma d'électrolyseur à compléter, charge et durée, stockage de l'énergie. À corriger en premier : la masse volumique de l'or de l'exercice 8 et les réponses justes refusées dans les séries.</p><p><b>10 propositions</b> (EL-01 à EL-10). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>10 modifications réalisées</b>. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : 16 pages sans erreur à 390 et 1280 px, 11 exercices ouverts, repris et terminés à 390 px, réponses affichées acceptées, aucun choix en double, typographie. À 390 px, une seule ligne défile encore : la grande formule du volume d'or dans la correction de l'exercice 10. Non testé : téléphone réel, Safari sur iPhone.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture du texte affiché par les 4 cours, les 4 séries, les 11 exercices et les 4 fiches, réponses et corrections comprises.",
   "16 pages ouvertes à 1280 px et 390 px : aucune erreur JavaScript, aucun débordement de la page.",
@@ -23,11 +23,12 @@ window.AUDIT = {
    "prop": "Mettre 19,3 g·cm<sup>−3</sup> et recalculer : la durée passe de 1,7 × 10<sup>2</sup> s à 1,6 × 10<sup>2</sup> s.",
    "ou": "modules/exercices.js, exercice 8",
    "page": "modules/module_5.html",
-   "commit": "",
+   "commit": "bdfc139",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Exercice de la bague en vermeil (n° 10) : ρ(Au) = 19,3 g·cm<sup>−3</sup> ; m = 3,18 × 10<sup>−2</sup> g, Δt = 1,6 × 10<sup>2</sup> s. L'énoncé diffère donc de la feuille papier."
   },
   {
    "id": "EL-02",
@@ -39,11 +40,12 @@ window.AUDIT = {
    "prop": "Accepter tout arrondi correct à 2 chiffres significatifs, en plus de la tolérance actuelle.",
    "ou": "séries 1 et 3, exercices.js",
    "page": "modules/module_3_questions.html",
-   "commit": "",
+   "commit": "2fcf578",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Tout arrondi correct à 2 chiffres significatifs est accepté dans les séries et les exercices."
   },
   {
    "id": "EL-03",
@@ -55,11 +57,12 @@ window.AUDIT = {
    "prop": "Écrire : « la chaîne complète électricité → H<sub>2</sub> → électricité a un rendement faible (environ 30 %) ».",
    "ou": "module_4_cours.html, fiche_4.html, module_4_questions.html",
    "page": "modules/module_4_cours.html",
-   "commit": "",
+   "commit": "271e727",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« La chaîne complète électricité → H<sub>2</sub> → électricité a un rendement faible (environ 30 %) » dans le cours 4, la fiche 4 et la série 4. Les choix de réponse qui parlaient du rendement de l'électrolyse ont été réécrits."
   },
   {
    "id": "EL-04",
@@ -71,11 +74,12 @@ window.AUDIT = {
    "prop": "Garder les questions déjà faites dans le navigateur et proposer « Reprendre à la question n ».",
    "ou": "modules/module_5.html",
    "page": "modules/module_5.html",
-   "commit": "",
+   "commit": "b448972",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Un exercice commencé reprend à la question où l'on s'est arrêté."
   },
   {
    "id": "EL-05",
@@ -87,11 +91,12 @@ window.AUDIT = {
    "prop": "Laisser les phrases passer à la ligne.",
    "ou": "modules/module_1_cours.html",
    "page": "modules/module_1_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "b19fb7e",
+   "avant": "captures/05.jpg",
+   "apres": "captures/05-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Les phrases passent à la ligne ; les longs calculs aussi, avant un signe = ou une flèche."
   },
   {
    "id": "EL-06",
@@ -103,11 +108,12 @@ window.AUDIT = {
    "prop": "Reprendre dans le cours le dessin de l'animation.",
    "ou": "figures.js",
    "page": "modules/module_1_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "cc96a1d",
+   "avant": "captures/06.jpg",
+   "apres": "captures/06-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Le schéma de pile du cours 1 et de la fiche 1 est redessiné au format de l'animation, sur tous les écrans : textes d'environ 11 px à 390 px."
   },
   {
    "id": "EL-07",
@@ -119,11 +125,12 @@ window.AUDIT = {
    "prop": "Mélanger les choix.",
    "ou": "modules/exercices.js",
    "page": "modules/module_5.html",
-   "commit": "",
+   "commit": "b401133",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Les questions à choix des exercices sont toutes mélangées."
   },
   {
    "id": "EL-08",
@@ -135,11 +142,12 @@ window.AUDIT = {
    "prop": "Écrire 0,20 A ; 1,0 g ; 2,0 h ; 5,0 m³ et 2,2 mol.",
    "ou": "module_3_cours.html, module_3_questions.html",
    "page": "modules/module_3_questions.html",
-   "commit": "",
+   "commit": "5784133",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "0,20 A ; 1,0 g ; 2,0 h ; 5,0 m³ ; 2,2 mol au lieu de 2,2 × 10<sup>0</sup> mol."
   },
   {
    "id": "EL-09",
@@ -151,11 +159,12 @@ window.AUDIT = {
    "prop": "« Dépôt d'argent », « la masse d'argent » ; supprimer la note.",
    "ou": "module_3_questions.html, exercices.js",
    "page": "modules/module_3_questions.html",
-   "commit": "",
+   "commit": "06f36dc",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« Dépôt d'argent », « la masse d'argent » ; note supprimée."
   },
   {
    "id": "EL-10",
@@ -167,11 +176,13 @@ window.AUDIT = {
    "prop": "Correction automatique des fichiers.",
    "ou": "module_3_cours.html, recharge.js, schema.js",
    "page": "modules/module_3_cours.html",
-   "commit": "",
+   "commit": "5a06406",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Espaces ajoutées dans toute l'application."
   }
- ]
+ ],
+ "phase": "resultat"
 };

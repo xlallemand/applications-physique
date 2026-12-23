@@ -91,8 +91,8 @@ function etape2(c_) {
     </div>
     ${exemple(`<p>On relie la pile cuivre-argent usée à un générateur : la pile se recharge.</p>
       ${figPile({ g: AG, d: CU, gen: true, anode: 'g', voir: { pol: true, e: true, roles: true }, demiG: `Ag → Ag<sup>+</sup> + ${E}`, demiD: `Cu<sup>2+</sup> + 2 ${E} → Cu` })}
-      ${demo(['> Le générateur force les électrons à aller de l\'argent vers le cuivre :', `Ag → Ag<sup>+</sup> + ${E} (× 2) : oxydation, l'argent est l'anode (reliée à la borne +)`,
-        `Cu<sup>2+</sup> + 2 ${E} → Cu : réduction, le cuivre est la cathode (reliée à la borne −)`, c('Cu<sup>2+</sup> + 2 Ag → Cu + 2 Ag<sup>+</sup>'),
+      ${demo(['> Le générateur force les électrons à aller de l\'argent vers le cuivre :', `Ag → Ag<sup>+</sup> + ${E} (× 2) : oxydation, l'argent est l'anode (reliée à la borne +)`,
+        `Cu<sup>2+</sup> + 2 ${E} → Cu : réduction, le cuivre est la cathode (reliée à la borne −)`, c('Cu<sup>2+</sup> + 2 Ag → Cu + 2 Ag<sup>+</sup>'),
         `> Au départ, la pile est usée : ${QR} = K<sub>1</sub>.`, `${QR} = ${fr('[Cu<sup>2+</sup>]', '[Ag<sup>+</sup>]<sup>2</sup>')}`,
         '> Cu<sup>2+</sup> est consommé et Ag<sup>+</sup> est formé : Q<sub>r</sub> diminue, il s\'éloigne de K<sub>1</sub>.'])}`)}`);
   const P = hasard(PILES);
