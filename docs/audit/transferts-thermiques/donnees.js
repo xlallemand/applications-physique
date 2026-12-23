@@ -118,7 +118,7 @@ window.AUDIT = {
    "constat": "Le contrôle automatique relève 193 espaces ordinaires autour de « = » et « / » ou devant une ponctuation double, dans les pages affichées.",
    "prop": "Correction automatique avec l'outil du dépôt, puis nouveau contrôle des pages affichées.",
    "ou": "tt.js, pages des modules, exercices.js",
-   "page": "",
+   "page": "index.html",
    "commit": "",
    "avant": "",
    "apres": ""

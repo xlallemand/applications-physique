@@ -146,7 +146,7 @@ window.AUDIT = {
    "constat": "Le contrôle automatique relève 114 espaces ordinaires autour de « = » et « / » ou devant une ponctuation double, dans les pages affichées.",
    "prop": "Correction automatique avec l'outil du dépôt, puis nouveau contrôle des pages affichées.",
    "ou": "fichier JavaScript commun, pages des modules",
-   "page": "",
+   "page": "index.html",
    "commit": "",
    "avant": "",
    "apres": ""
