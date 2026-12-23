@@ -90,7 +90,7 @@ window.AUDIT = {
    "prop": "Passer l'outil typographique et coller la bulle au mot qui précède.",
    "ou": "modules/*.html, *.js",
    "page": "modules/module_2_manip.html",
-   "commit": "d90077a",
+   "commit": "d90077a 25ee609",
    "avant": "",
    "apres": "",
    "choix": "valider",

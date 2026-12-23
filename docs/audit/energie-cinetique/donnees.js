@@ -123,7 +123,7 @@ window.AUDIT = {
    "prop": "Même unité partout (N·kg<sup>−1</sup>), et une phrase au début du module 4 : « on prend g = 10 pour simplifier les calculs ».",
    "ou": "pages du module 4, module_4_questions.html",
    "page": "modules/module_4b_cours.html",
-   "commit": "1a6ccd7",
+   "commit": "1a6ccd7 5abe68c",
    "avant": "captures/07.jpg",
    "apres": "captures/07-apres.jpg",
    "choix": "modifier",

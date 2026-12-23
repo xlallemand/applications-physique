@@ -174,7 +174,7 @@ window.AUDIT = {
    "prop": "Correction automatique avec l'outil du dépôt, puis nouveau contrôle des pages affichées.",
    "ou": "fichier JavaScript commun, pages des modules",
    "page": "index.html",
-   "commit": "e8e191d",
+   "commit": "e8e191d 25ee609",
    "avant": "",
    "apres": "",
    "choix": "valider",

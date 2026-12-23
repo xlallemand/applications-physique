@@ -22,7 +22,7 @@ window.AUDIT = {
    "prop": "« Le noyau fils est souvent obtenu dans un état excité : il émet alors un rayonnement γ. »",
    "ou": "module_2b_cours.html, fiche_2.html, exercices.js (sujet de bac)",
    "page": "modules/module_2b_cours.html",
-   "commit": "287640f",
+   "commit": "287640f 25ee609",
    "avant": "captures/01.jpg",
    "apres": "captures/01-apres.jpg",
    "choix": "modifier",

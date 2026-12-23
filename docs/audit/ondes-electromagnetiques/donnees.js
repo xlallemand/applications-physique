@@ -107,7 +107,7 @@ window.AUDIT = {
    "prop": "Version verticale sur téléphone (une bande par ligne, avec ses deux bornes et son nom), comme dans l'activité « Placer des usages » qui le fait déjà.",
    "ou": "oem.js (figBandes)",
    "page": "modules/module_2a_cours.html",
-   "commit": "6edc1e1 0b3b896",
+   "commit": "6edc1e1 0b3b896 09a9fd0",
    "avant": "captures/06.jpg",
    "apres": "captures/06-apres.jpg",
    "choix": "valider",

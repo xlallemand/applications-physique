@@ -124,7 +124,7 @@ window.AUDIT = {
    "prop": "Correction automatique avec l'outil du dépôt, puis nouveau contrôle des pages affichées.",
    "ou": "nuc.js, exercices.js, pages des modules",
    "page": "index.html",
-   "commit": "3b7f7cb",
+   "commit": "3b7f7cb 25ee609",
    "avant": "",
    "apres": "",
    "choix": "valider",
