@@ -314,10 +314,10 @@ window.SUIVI = {
    "dossier": "diagramme-segre",
    "titre": "Diagramme de Segré",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "SG",
-   "note": "Premier tour : 5 validées, 0 à modifier, 0 refusées",
-   "depart": "3a014a6"
+   "depart": "3a014a6",
+   "note": "5 propositions appliquées ; défi 6 non refait"
   },
   {
    "dossier": "decroissance-radioactive",

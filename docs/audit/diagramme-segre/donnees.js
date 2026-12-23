@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "diagramme-segre",
  "titre": "Audit : diagramme de Segré",
  "date": "22/12/2026, branche TSpe",
- "resume": "<p>Bon atelier, facile à manipuler. Un noyau qui n'existe pas est affiché et deux défis se valident sans que la question posée reçoive de réponse.</p><p><b>5 propositions</b> (SG-01 à SG-05). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>5 modifications réalisées</b>. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : page ouverte à 360, 390 et 1280 px, défis 1, 3, 7 et 8 faits avec des erreurs, 21 pages de « Transformations nucléaires » rouvertes (données partagées), typographie. Défi 6 (famille de l'uranium) non refait. Non testé : téléphone réel.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture de tous les textes, questions et messages d'erreur du code.",
   "Types de radioactivité contrôlés pour une cinquantaine de noyaux connus (tritium, carbone 14, fluor 18, cobalt 60, iode 131, césium 137, famille de l'uranium 238…).",
@@ -22,11 +22,12 @@ window.AUDIT = {
    "prop": "Ajouter <sup>2</sup>He à la liste des noyaux absents. Les données sont partagées : « Transformations nucléaires » est corrigée en même temps.",
    "ou": "transformations-nucleaires/modules/noyaux.js (ABSENTS)",
    "page": "index.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "17ba407",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "L'hélium 2 n'apparaît plus, ni ici ni dans « Transformations nucléaires »."
   },
   {
    "id": "SG-02",
@@ -38,11 +39,12 @@ window.AUDIT = {
    "prop": "Retirer <sup>7</sup>Be du diagramme simplifié, et préciser dans la note des Réglages que quelques noyaux orange se désintègrent en fait par capture électronique (hors programme).",
    "ou": "noyaux.js (FIXES), segre.js",
    "page": "index.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "d69afc1",
+   "avant": "captures/02.jpg",
+   "apres": "captures/02-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Le béryllium 7 n'apparaît plus. Les réglages précisent que quelques noyaux orange (fer 55, vanadium 49, iode 125…) se transforment par capture électronique, hors programme."
   },
   {
    "id": "SG-03",
@@ -54,11 +56,12 @@ window.AUDIT = {
    "prop": "Ajouter une vraie réponse après le geste : oui ou non pour le défi 1 ; un choix pour le défi 3 (une ligne plus haut et une colonne à gauche, ou l'inverse).",
    "ou": "segre.js (LISTE)",
    "page": "index.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "8df0fae",
+   "avant": "captures/03.jpg",
+   "apres": "captures/03-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Défi 1 : après avoir touché le carbone 14, l'élève répond « stable » ou « radioactif ». Défi 3 : après la désintégration, il choisit où va le noyau fils parmi trois réponses. Le défi est coché seulement si la réponse est juste ; une réponse fausse est barrée et expliquée."
   },
   {
    "id": "SG-04",
@@ -70,11 +73,12 @@ window.AUDIT = {
    "prop": "Mettre la légende sous le diagramme, sur une ligne, visible avec tous les onglets.",
    "ou": "segre.js",
    "page": "index.html",
-   "commit": "",
+   "commit": "4902b10",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "La légende est sous le diagramme avec tous les onglets. La case grise « type à trouver » s'y ajoute seulement dans ce mode. Sur les petits téléphones, la page est un peu plus haute (elle défile) pour que le bouton « Désintégrer » reste entier."
   },
   {
    "id": "SG-05",
@@ -86,11 +90,13 @@ window.AUDIT = {
    "prop": "Mélanger les choix à l'affichage.",
    "ou": "segre.js, sim.js",
    "page": "index.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "372e6ab",
+   "avant": "captures/05.jpg",
+   "apres": "captures/05-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réponses des défis 3, 7 et 8 mélangées à chaque ouverture. Les espaces insécables autour de « = » et « / », absentes à cause d'un défaut du code, sont rétablies."
   }
- ]
+ ],
+ "phase": "resultat"
 };
