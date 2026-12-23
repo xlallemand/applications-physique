@@ -23,12 +23,12 @@
     alcl3: { f: 'AlCl<sub>3</sub>', nom: 'chlorure d\'aluminium', a: [['Cl', 0, 0], ['Al', 1, 0, 0], ['Cl', 2, 0], ['Cl', 1, 1]], l: [[0, 1], [1, 2], [1, 3]] },
   });
   const SITUATIONS = [
-    { id: 'h3o', bilan: 'O a partagé un de ses doublets non liants avec un ion H<sup>+</sup> : il lui revient un électron de moins, il porte la charge +.' },
-    { id: 'ho', bilan: 'O a gagné un électron : il porte la charge −. Avec ses 3 doublets non liants, c\'est un <b>site donneur</b> de doublet d\'électrons.' },
-    { id: 'nh4', bilan: 'N a partagé son doublet non liant avec un ion H<sup>+</sup> : il lui revient un électron de moins, il porte la charge +.' },
-    { id: 'hcoo', bilan: 'La charge − est portée par l\'atome O qui n\'a qu\'une liaison : tous les <b>ions carboxylate</b> R–CO<sub>2</sub><sup>−</sup> sont ainsi.' },
-    { id: 'bf3', bilan: 'B n\'est entouré que de 6 électrons : sa lacune en fait un <b>site accepteur</b> de doublet d\'électrons (acide de Lewis).' },
-    { id: 'alcl3', bilan: 'Al, dans la même colonne que B, n\'est entouré que de 6 électrons : sa lacune en fait un <b>site accepteur</b> de doublet d\'électrons (acide de Lewis).' },
+    { id: 'h3o', bilan: 'O a partagé un de ses doublets non liants avec un ion H<sup>+</sup> : il lui revient un électron de moins, il porte la charge +.' },
+    { id: 'ho', bilan: 'O a gagné un électron : il porte la charge −. Avec ses 3 doublets non liants, c\'est un <b>site donneur</b> de doublet d\'électrons.' },
+    { id: 'nh4', bilan: 'N a partagé son doublet non liant avec un ion H<sup>+</sup> : il lui revient un électron de moins, il porte la charge +.' },
+    { id: 'hcoo', bilan: 'La charge − est portée par l\'atome O qui n\'a qu\'une liaison : tous les <b>ions carboxylate</b> R–CO<sub>2</sub><sup>−</sup> sont ainsi.' },
+    { id: 'bf3', bilan: 'B n\'est entouré que de 6 électrons : sa lacune en fait un <b>site accepteur</b> de doublet d\'électrons (acide de Lewis).' },
+    { id: 'alcl3', bilan: 'Al, dans la même colonne que B, n\'est entouré que de 6 électrons : sa lacune en fait un <b>site accepteur</b> de doublet d\'électrons (acide de Lewis).' },
   ];
   const COMPTEURS = [{ id: 'v', t: 'Atome seul', aria: 'électrons de valence de l\'atome seul' }, { id: 'n', t: 'Dans l\'édifice', aria: 'électrons de l\'atome dans l\'édifice' }, { id: 'q', t: 'Charge', aria: 'charge de l\'atome' }];
   const signe = q => (q > 0 ? '+' : q < 0 ? '−' : '') + Math.abs(q);
@@ -42,14 +42,14 @@
     });
   }
   function diag(a, x) {
-    if (x.v !== a.v) return `Configuration électronique de ${a.el} (Z = ${a.Z}) : ${ATOME.configHTML(a.Z)}. Compte les électrons de la dernière couche.`;
+    if (x.v !== a.v) return `Configuration électronique de ${a.el} (Z = ${a.Z}) : ${ATOME.configHTML(a.Z)}. Compte les électrons de la dernière couche.`;
     if (x.n !== a.n) {
-      if (x.n === a.e && a.l) return `Une liaison est partagée : un seul de ses 2 électrons revient à ${a.el}.`;
+      if (x.n === a.e && a.l) return `Une liaison est partagée : un seul de ses 2 électrons revient à ${a.el}.`;
       if (x.n === a.l + a.d && a.d) return `Les 2 électrons d'un doublet non liant appartiennent tous les deux à ${a.el}.`;
       return `Dans l'édifice, ${a.el} a 1 électron par liaison et 2 électrons par doublet non liant.`;
     }
-    if (x.q === -a.q) return 'Un électron est négatif : un atome qui a perdu un électron est chargé +, un atome qui en a gagné un est chargé −.';
-    return `Charge = électrons de l'atome seul − électrons dans l'édifice, soit ${a.v} − ${a.n}.`;
+    if (x.q === -a.q) return 'Un électron est négatif : un atome qui a perdu un électron est chargé +, un atome qui en a gagné un est chargé −.';
+    return `Charge = électrons de l'atome seul − électrons dans l'édifice, soit ${a.v} − ${a.n}.`;
   }
 
   function pageIons(zone) {
@@ -83,8 +83,8 @@
       compte = an.map(a => hVu && a.el === 'H');
       choisi = null; finie = false; err = { c: 0, k: 0 };
       if (vue) vue.detruire();
-      $('titre').innerHTML = `${i + 1}. ${mol.f}<sup>?</sup> : quelle charge ?`;
-      msg(`Touche un atome du schéma pour trouver sa charge.${hVu && an.some(a => a.el === 'H') ? ' Les H, avec une liaison, ont une charge nulle : ils sont déjà comptés.' : ''}`, 'info');
+      $('titre').innerHTML = `${i + 1}. ${mol.f}<sup>?</sup> : quelle charge ?`;
+      msg(`Touche un atome du schéma pour trouver sa charge.${hVu && an.some(a => a.el === 'H') ? ' Les H, avec une liaison, ont une charge nulle : ils sont déjà comptés.' : ''}`, 'info');
       vue = LW.vue(c.travail, mol, { surAtome: toucher });
       majCompteur(); majLacune();
       c.onglet('charge');
@@ -105,16 +105,16 @@
     /* ----- Charges ----- */
     function majCompteur() {
       const z = $('cpt'), n = restants().length;
-      const reste = `<p class="lw-compte">${n ? `Atomes à compter : ${n}` : `Toutes les charges sont trouvées : ${mol.f}${chargeHTML(total())}.`}</p>`;
+      const reste = `<p class="lw-compte">${n ? `Atomes à compter : ${n}` : `Toutes les charges sont trouvées : ${mol.f}${chargeHTML(total())}.`}</p>`;
       if (choisi == null || compte[choisi]) {
         const a = choisi == null ? null : an[choisi];
-        z.innerHTML = `<p class="lw-cpt-t">${a ? `<b>${a.el}</b> : ${a.v} − ${a.n} = <b>${signe(a.q)}</b>.` : 'Touche un atome du schéma : compte ses électrons de valence quand il est <b>seul</b>, puis ceux qu\'il a <b>dans l\'édifice</b> (1 par liaison, 2 par doublet non liant).'}</p>${reste}`;
+        z.innerHTML = `<p class="lw-cpt-t">${a ? `<b>${a.el}</b> : ${a.v} − ${a.n} = <b>${signe(a.q)}</b>.` : 'Touche un atome du schéma : compte ses électrons de valence quand il est <b>seul</b>, puis ceux qu\'il a <b>dans l\'édifice</b> (1 par liaison, 2 par doublet non liant).'}</p>${reste}`;
         return;
       }
       const a = an[choisi];
-      z.innerHTML = `<p class="lw-cpt-t">Électrons de <b>${a.el}</b> (Z = ${a.Z}) et charge :</p>
+      z.innerHTML = `<p class="lw-cpt-t">Électrons de <b>${a.el}</b> (Z = ${a.Z}) et charge :</p>
         <div class="lw-cpts">${COMPTEURS.map(k => `<div class="lw-cpt${x.ko && x.ko.indexOf(k.id) >= 0 ? ' ko' : ''}"><span class="lw-cpt-l">${k.t}</span>
-          <span class="lw-cpt-c"><button type="button" class="btn-secondary" data-m="${k.id}" aria-label="Moins : ${k.aria}">−</button><output class="lw-cpt-v" aria-label="${k.aria}">${k.id === 'q' ? signe(x.q) : x[k.id]}</output><button type="button" class="btn-secondary" data-p="${k.id}" aria-label="Plus : ${k.aria}">+</button></span></div>`).join('')}</div>
+          <span class="lw-cpt-c"><button type="button" class="btn-secondary" data-m="${k.id}" aria-label="Moins : ${k.aria}">−</button><output class="lw-cpt-v" aria-label="${k.aria}">${k.id === 'q' ? signe(x.q) : x[k.id]}</output><button type="button" class="btn-secondary" data-p="${k.id}" aria-label="Plus : ${k.aria}">+</button></span></div>`).join('')}</div>
         <div class="er-actions lw-cpt-a"><button type="button" class="btn-primary" data-a="valCpt">Valider pour ${a.el}</button><button type="button" class="btn-small" data-a="repCpt"${err.c >= 2 ? '' : ' hidden'}>Afficher la réponse</button></div>`;
       const pas = (k, s) => { x[k] = Math.max(k === 'q' ? -4 : 0, Math.min(k === 'q' ? 4 : 12, x[k] + s)); majCompteur(); };
       z.querySelectorAll('[data-m]').forEach(b => { b.onclick = () => pas(b.dataset.m, -1); });
@@ -138,11 +138,11 @@
       an.forEach((b, i) => { if (cle(i) === k) compte[i] = true; });
       if (a.el === 'H') hVu = true;
       const n = restants().length;
-      msg(`<b class="${vu ? '' : 'er-ok'}">${vu ? 'Réponse.' : 'Juste !'}</b> ${a.el} seul : ${pl(a.v, 'électron')} de valence.<br>Dans l'édifice : ${a.l} × 1${a.d ? ` + ${a.d} × 2` : ''} = ${pl(a.n, 'électron')}.<br>Charge : ${a.v} − ${a.n} = <b>${signe(a.q)}</b>.${pareils ? ` Les autres ${a.el} de même entourage sont pareils.` : ''}${n ? '' : '<br>Cherche maintenant une lacune.'}`, vu ? 'info' : 'ok');
+      msg(`<b class="${vu ? '' : 'er-ok'}">${vu ? 'Réponse.' : 'Juste !'}</b> ${a.el} seul : ${pl(a.v, 'électron')} de valence.<br>Dans l'édifice : ${a.l} × 1${a.d ? ` + ${a.d} × 2` : ''} = ${pl(a.n, 'électron')}.<br>Charge : ${a.v} − ${a.n} = <b>${signe(a.q)}</b>.${pareils ? ` Les autres ${a.el} de même entourage sont pareils.` : ''}${n ? '' : '<br>Cherche maintenant une lacune.'}`, vu ? 'info' : 'ok');
       choisi = null;
       rendre(); majCompteur(); majLacune();
       if (!n) {
-        $('titre').innerHTML = `${S.n() + 1}. ${mol.f}${chargeHTML(total())} : ${mol.nom}`;
+        $('titre').innerHTML = `${S.n() + 1}. ${mol.f}${chargeHTML(total())} : ${mol.nom}`;
         c.onglet('lacune');
       }
     }
@@ -150,9 +150,9 @@
     /* ----- Lacune ----- */
     function majLacune() {
       const z = $('lac'), n = restants().length;
-      if (n) { z.innerHTML = `<p class="lw-cpt-t">Trouve d'abord la charge de chaque atome (onglet Charges) : encore ${pl(n, 'atome')} à compter.</p>`; return; }
-      z.innerHTML = `<p class="lw-cpt-t">Somme des charges : l'édifice est <b>${mol.f}${chargeHTML(total())}</b>${total() ? '' : ', neutre'}.</p>
-        <p class="lw-cpt-t">Compte les électrons <b>autour</b> de chaque atome (2 par doublet, liant ou non). Un atome a-t-il une <b>lacune électronique</b> ? Touche-le sur le schéma.</p>
+      if (n) { z.innerHTML = `<p class="lw-cpt-t">Trouve d'abord la charge de chaque atome (onglet Charges) : encore ${pl(n, 'atome')} à compter.</p>`; return; }
+      z.innerHTML = `<p class="lw-cpt-t">Somme des charges : l'édifice est <b>${mol.f}${chargeHTML(total())}</b>${total() ? '' : ', neutre'}.</p>
+        <p class="lw-cpt-t">Compte les électrons <b>autour</b> de chaque atome (2 par doublet, liant ou non). Un atome a-t-il une <b>lacune électronique</b> ? Touche-le sur le schéma.</p>
         <div class="er-actions lw-cpt-a" data-a="lacA"><button type="button" class="btn-secondary" data-a="aucune">Aucune lacune</button><button type="button" class="btn-small" data-a="repLac" hidden>Afficher la réponse</button></div>`;
       $('aucune').onclick = () => repondre(-1);
       $('repLac').onclick = () => terminer(true);
@@ -162,7 +162,7 @@
       if (i < 0 ? bon < 0 : lacunaire(i)) return terminer(false);
       err.k++;
       const a = i < 0 ? null : an[i];
-      msg(`<b class="er-ko">Ce n'est pas ça.</b> ${a ? `${a.el} a ${pl(a.l + a.d, 'doublet')} autour de lui, soit ${a.e} électrons : ${a.regle === 2 ? 'règle du duet' : 'règle de l\'octet'} respectée, pas de lacune.` : 'Un des atomes est entouré de moins de 8 électrons : compte 2 électrons par doublet autour de chacun.'}`, 'ko');
+      msg(`<b class="er-ko">Ce n'est pas ça.</b> ${a ? `${a.el} a ${pl(a.l + a.d, 'doublet')} autour de lui, soit ${a.e} électrons : ${a.regle === 2 ? 'règle du duet' : 'règle de l\'octet'} respectée, pas de lacune.` : 'Un des atomes est entouré de moins de 8 électrons : compte 2 électrons par doublet autour de chacun.'}`, 'ko');
       if (err.k >= 2) $('repLac').hidden = false;
       c.onglet('lacune');
     }
@@ -170,7 +170,7 @@
       finie = true; choisi = null;
       rendre();
       const i = an.findIndex((a, k) => lacunaire(k));
-      msg(`<b class="${vu ? '' : 'er-ok'}">${vu ? 'Réponse.' : 'Juste !'}</b> ${i < 0 ? 'Aucune lacune : tous les atomes respectent la règle de l\'octet (H : règle du duet).' : `${an[i].el} a une lacune : ${pl(an[i].l, 'liaison')}, soit ${an[i].e} électrons autour de lui au lieu de 8.`}<br>${SITUATIONS[S.n()].bilan}`, vu ? 'info' : 'ok');
+      msg(`<b class="${vu ? '' : 'er-ok'}">${vu ? 'Réponse.' : 'Juste !'}</b> ${i < 0 ? 'Aucune lacune : tous les atomes respectent la règle de l\'octet (H : règle du duet).' : `${an[i].el} a une lacune : ${pl(an[i].l, 'liaison')}, soit ${an[i].e} électrons autour de lui au lieu de 8.`}<br>${SITUATIONS[S.n()].bilan}`, vu ? 'info' : 'ok');
       S.faite(S.n());
       $('lacA').innerHTML = ''; $('lacA').appendChild(S.suivante(true));
     }

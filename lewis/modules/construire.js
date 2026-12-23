@@ -59,8 +59,8 @@
     const D = donnees(el), b = D.b;
     if (k === 0) {
       return `<p><b>Électrons de valence</b> : ceux de la <b>couche externe</b> (la dernière couche occupée).</p>
-        <ul><li><b>Avec la configuration</b> : ${ATOME.configHTML(D.Z, { entourer: true })} : couche externe n = ${D.n} ; compte ses électrons.</li>
-        <li><b>Avec la classification</b> : ${el} est dans la ligne ${D.n} (couche n = ${D.n}) et la colonne ${D.col}. ${D.col <= 2 ? 'Colonnes 1 et 2 : 1 et 2 électrons de valence.' : 'Colonnes 13 à 18 : on enlève 10 au numéro de la colonne.'}</li></ul>`;
+        <ul><li><b>Avec la configuration</b> : ${ATOME.configHTML(D.Z, { entourer: true })} : couche externe n = ${D.n} ; compte ses électrons.</li>
+        <li><b>Avec la classification</b> : ${el} est dans la ligne ${D.n} (couche n = ${D.n}) et la colonne ${D.col}. ${D.col <= 2 ? 'Colonnes 1 et 2 : 1 et 2 électrons de valence.' : 'Colonnes 13 à 18 : on enlève 10 au numéro de la colonne.'}</li></ul>`;
     }
     if (k === 1) {
       return `<p>Pour être plus stable, l'atome cherche à avoir la configuration électronique du <b>gaz noble</b> le plus proche, ${D.gaz} : <b>${D.regle} électrons</b> sur sa couche externe (${D.duet}).</p>
@@ -81,26 +81,26 @@
   function explication(el, k) {
     const D = donnees(el), b = D.b, somme = D.ext.map(t => t[1]).join(' + ');
     if (k === 0) {
-      return `Couche externe ${D.extHTML} : ${D.ext.length > 1 ? `${somme} = ` : ''}${pl(b.v, 'électron')} de valence ; dans la classification, colonne ${D.col}${D.col > 2 ? ` : ${D.col} − 10 = ${b.v}` : ''}. Les voici autour du symbole : ${b.v > 4 ? 'd\'abord un par côté, puis par deux' : b.v > 1 ? 'un par côté' : 'un seul'}.`;
+      return `Couche externe ${D.extHTML} : ${D.ext.length > 1 ? `${somme} = ` : ''}${pl(b.v, 'électron')} de valence ; dans la classification, colonne ${D.col}${D.col > 2 ? ` : ${D.col} − 10 = ${b.v}` : ''}. Les voici autour du symbole : ${b.v > 4 ? 'd\'abord un par côté, puis par deux' : b.v > 1 ? 'un par côté' : 'un seul'}.`;
     }
     if (k === 1) {
-      return `${D.regle} − ${b.v} = ${b.g} : ${el} doit gagner ${pl(b.g, 'électron')} pour avoir la configuration de ${D.gaz} (${b.g} case${b.g > 1 ? 's' : ''} jusqu'à ${D.gaz}). Les places à remplir sont dessinées en pointillés à côté des électrons seuls.`;
+      return `${D.regle} − ${b.v} = ${b.g} : ${el} doit gagner ${pl(b.g, 'électron')} pour avoir la configuration de ${D.gaz} (${b.g} case${b.g > 1 ? 's' : ''} jusqu'à ${D.gaz}). Les places à remplir sont dessinées en pointillés à côté des électrons seuls.`;
     }
     if (k === 2) {
       return `${el} gagne ${pl(b.g, 'électron')} : il forme ${b.l > 1 ? `<b>${b.l} liaisons</b>` : '<b>1 liaison</b>'}. Chaque électron seul et la place à côté deviennent une liaison (un trait plein).`;
     }
     const reste = b.v - b.l;
-    return `Il reste ${b.v} − ${b.l} = ${pl(reste, 'électron')} → <b>${LW.doublets(b.d)}</b>. Dans une molécule, ${el} sera entouré de ${b.l} × 2 + ${b.d} × 2 = ${D.regle} électrons (${D.duet}).`;
+    return `Il reste ${b.v} − ${b.l} = ${pl(reste, 'électron')} → <b>${LW.doublets(b.d)}</b>. Dans une molécule, ${el} sera entouré de ${b.l} × 2 + ${b.d} × 2 = ${D.regle} électrons (${D.duet}).`;
   }
   // diagnostic d'une réponse fausse
   function diag(el, k, n) {
     const D = donnees(el), b = D.b;
     if (k === 0) {
-      if (n === D.Z && D.Z !== b.v) return `${D.Z}, c'est le nombre total d'électrons. Les électrons de valence sont ceux de la couche externe (n = ${D.n}).`;
-      if (n === D.n && D.n !== b.v) return `La ligne ${D.n} donne la couche externe (n = ${D.n}), pas le nombre d'électrons de valence : lis la colonne, ou compte les électrons de cette couche.`;
+      if (n === D.Z && D.Z !== b.v) return `${D.Z}, c'est le nombre total d'électrons. Les électrons de valence sont ceux de la couche externe (n = ${D.n}).`;
+      if (n === D.n && D.n !== b.v) return `La ligne ${D.n} donne la couche externe (n = ${D.n}), pas le nombre d'électrons de valence : lis la colonne, ou compte les électrons de cette couche.`;
       if (n === D.col - 10 || n === D.col) return `Colonne ${D.col} : on enlève 10 au numéro de la colonne.`;
-      if (D.ext.length > 1 && n === D.ext[D.ext.length - 1][1]) return `Compte toute la couche n = ${D.n} : ${D.ext.map(t => `${t[0]}<sup>${t[1]}</sup>`).join(' et ')}.`;
-      return `Les électrons de valence sont ceux de la couche externe (n = ${D.n}) : compte-les dans la configuration, ou lis la colonne.`;
+      if (D.ext.length > 1 && n === D.ext[D.ext.length - 1][1]) return `Compte toute la couche n = ${D.n} : ${D.ext.map(t => `${t[0]}<sup>${t[1]}</sup>`).join(' et ')}.`;
+      return `Les électrons de valence sont ceux de la couche externe (n = ${D.n}) : compte-les dans la configuration, ou lis la colonne.`;
     }
     if (k === 1) {
       if (n === D.regle) return `Il lui faut ${D.regle} électrons en tout, et il en a déjà ${b.v} : combien lui en manque-t-il ?`;
@@ -115,7 +115,7 @@
   // une ligne du raisonnement (à côté du dessin)
   function etapeCourte(el, k) {
     const D = donnees(el), b = D.b;
-    return [`${pl(b.v, 'électron')} de valence`, `${D.regle} − ${b.v} = ${b.g} à gagner`, pl(b.l, 'liaison'), `${b.v} − ${b.l} = ${b.v - b.l} → ${LW.doublets(b.d)}`][k];
+    return [`${pl(b.v, 'électron')} de valence`, `${D.regle} − ${b.v} = ${b.g} à gagner`, pl(b.l, 'liaison'), `${b.v} − ${b.l} = ${b.v - b.l} → ${LW.doublets(b.d)}`][k];
   }
 
   /* ============================================================
@@ -280,11 +280,11 @@
       classif.choisir(D.Z);
       if (k === 1) classif.cible(D.gazZ);
       if (k >= 2 && k < 4) arcs(D, false);
-      $('etT').innerHTML = k < 4 ? `<b>${ed.el}</b> (Z = ${D.Z}) · étape ${k + 1} / 4 : ${ETAPES[k].t.toLowerCase()}` : `<b>${ed.el}</b> (Z = ${D.Z}) : schéma de l'atome terminé`;
+      $('etT').innerHTML = k < 4 ? `<b>${ed.el}</b> (Z = ${D.Z}) · étape ${k + 1} / 4 : ${ETAPES[k].t.toLowerCase()}` : `<b>${ed.el}</b> (Z = ${D.Z}) : schéma de l'atome terminé`;
       $('methode').innerHTML = k < 4 ? methode(ed.el, k) : `<p><b>Schéma de ${ed.el}</b> : ${pl(D.b.l, 'liaison')} (traits pleins) et ${LW.doublets(D.b.d)}. Il est repris dans le tableau récapitulatif.</p>`;
       $('dessin').innerHTML = dessinEtape(ed.el, k);
       $('chem').innerHTML = ETAPES.slice(0, k).map((e, i) => `<li>${etapeCourte(ed.el, i)}</li>`).join('');
-      $('etQ').innerHTML = k < 4 ? `<span class="lw-et-n">${k + 1} / 4</span> ${question(ed.el, k)}` : '';
+      $('etQ').innerHTML = k < 4 ? `<span class="lw-et-n">${k + 1} / 4</span> ${question(ed.el, k)}` : '';
       $('pave').hidden = k >= 4;
       $('pave').querySelectorAll('[data-n]').forEach(b => {
         b.classList.toggle('faux', ed.faux.indexOf(+b.dataset.n) >= 0);
@@ -418,7 +418,7 @@
       mMol.h = '';
       if (mode === 'mol') c.message('');
       majTitre();
-      $('num').innerHTML = `Situation ${i + 1} / ${SITUATIONS.length}`;
+      $('num').innerHTML = `Situation ${i + 1} / ${SITUATIONS.length}`;
       $('consigne').innerHTML = defi ? `Avec ces atomes, on peut construire <b>trois</b> molécules différentes : trouve-les.` : 'Relie les traits libres deux à deux (glisse, ou touche les deux).';
       cacherFin(); $('semi').innerHTML = '';
       // défi déjà réussi : les trois molécules restent affichées (sinon, celles déjà trouvées)
@@ -506,7 +506,7 @@
     function majTrouvees() {
       const t = $('trouvees');
       if (SITUATIONS[S.n()] !== 'c3h8o') { t.innerHTML = ''; return; }
-      t.innerHTML = `<p class="lw-sim-lab">Molécules trouvées : ${trouvees.length} / 3</p>` +
+      t.innerHTML = `<p class="lw-sim-lab">Molécules trouvées : ${trouvees.length} / 3</p>` +
         (trouvees.length ? `<ol class="lw-trouvees-l">${trouvees.map(d => `<li>${LW.MOL[d].semi}</li>`).join('')}</ol>` : '');
     }
 

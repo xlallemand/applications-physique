@@ -509,13 +509,13 @@
     if (x.v !== b.v) {
       if (mode === 'position') {
         const col = b.v <= 2 ? b.v : b.v + 10;
-        if (x.v === n && n !== b.v) return `La ligne ${n} donne la couche externe (n = ${n}), pas le nombre d'électrons de valence : lis la colonne.`;
+        if (x.v === n && n !== b.v) return `La ligne ${n} donne la couche externe (n = ${n}), pas le nombre d'électrons de valence : lis la colonne.`;
         if (x.v === col) return `Colonne ${col} : on retire les 10 colonnes cachées du tableau.`;
         return 'Lis la colonne : colonnes 1 et 2 → 1 et 2 électrons de valence ; colonnes 13 à 18 → 3 à 8.';
       }
-      if (x.v === Z) return `${Z}, c'est le nombre total d'électrons. Les électrons de valence sont ceux de la dernière couche (n = ${n}).`;
-      if (ext.length > 1 && x.v === ext[ext.length - 1][1]) return `Compte toute la couche n = ${n} : ${ext.map(t => `${t[0]}<sup>${t[1]}</sup>`).join(' et ')}.`;
-      return `Les électrons de valence sont ceux de la dernière couche (n = ${n}) : compte-les dans la configuration.`;
+      if (x.v === Z) return `${Z}, c'est le nombre total d'électrons. Les électrons de valence sont ceux de la dernière couche (n = ${n}).`;
+      if (ext.length > 1 && x.v === ext[ext.length - 1][1]) return `Compte toute la couche n = ${n} : ${ext.map(t => `${t[0]}<sup>${t[1]}</sup>`).join(' et ')}.`;
+      return `Les électrons de valence sont ceux de la dernière couche (n = ${n}) : compte-les dans la configuration.`;
     }
     if (x.g !== b.g) {
       if (x.g === b.v) return `C'est son nombre d'électrons de valence. Combien lui en manque-t-il pour en avoir ${s.regle} (${s.regle === 2 ? 'règle du duet, comme He' : 'règle de l\'octet'}) ?`;
@@ -524,9 +524,9 @@
     if (x.l !== b.l) return 'Chaque liaison covalente lui fait gagner un électron : il forme autant de liaisons que d\'électrons à gagner.';
     if (x.d !== b.d) {
       const reste = b.v - b.l;
-      if (reste && x.d === reste) return `Il reste ${b.v} − ${b.l} = ${pl(reste, 'électron')} de valence : ils se regroupent <b>par deux</b>.`;
-      if (x.d * 2 === b.v && b.l) return `Les électrons engagés dans les liaisons ne comptent pas : il reste ${b.v} − ${b.l} = ${pl(reste, 'électron')}, regroupés par deux.`;
-      return reste ? `Il reste ${b.v} − ${b.l} = ${pl(reste, 'électron')} de valence, regroupés par deux.` : 'Tous ses électrons de valence sont engagés dans les liaisons : il ne lui en reste pas.';
+      if (reste && x.d === reste) return `Il reste ${b.v} − ${b.l} = ${pl(reste, 'électron')} de valence : ils se regroupent <b>par deux</b>.`;
+      if (x.d * 2 === b.v && b.l) return `Les électrons engagés dans les liaisons ne comptent pas : il reste ${b.v} − ${b.l} = ${pl(reste, 'électron')}, regroupés par deux.`;
+      return reste ? `Il reste ${b.v} − ${b.l} = ${pl(reste, 'électron')} de valence, regroupés par deux.` : 'Tous ses électrons de valence sont engagés dans les liaisons : il ne lui en reste pas.';
     }
     return '';
   }
