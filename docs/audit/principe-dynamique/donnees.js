@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "principe-dynamique",
  "titre": "Audit : principe fondamental de la dynamique",
  "date": "23/12/2026, branche TSpe",
- "resume": "<p>Très bonne progression : « quatre façons de calculer a », méthode type, diagramme objet-action, atelier de tracé. Une affirmation à corriger d'abord : vitesse constante n'entraîne pas toujours a = 0.</p><p><b>8 propositions</b> (PD-01 à PD-08). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>8 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>Contrôles : 22 pages sans erreur à 390 et 1280 px, 320 questions tirées dans les séries 3 et 4 sans anomalie, typographie. Non testé : Safari sur iPhone.</p>",
  "verifie": [
   "Lecture du texte affiché par les 10 pages de cours, l'atelier, les 3 séries, les 11 exercices et les 3 fiches, réponses et corrections comprises.",
   "Séries tirées 60 fois (600 questions par série) : la réponse affichée par la correction est toujours acceptée.",
@@ -21,11 +21,12 @@ window.AUDIT = {
    "prop": "Écrire partout « mouvement rectiligne uniforme : a = 0 », et ajouter une remarque : « dans un virage, la direction de la vitesse change : a n'est pas nulle, même à vitesse constante ». Une question piège dans la série 3.",
    "ou": "module_3a_cours.html, module_3c_cours.html, fiche_3.html, module_3_questions.html",
    "page": "modules/module_3c_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "d6bce10 8d65d43",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« Mouvement rectiligne uniforme : a = 0 » dans les cours 3, la fiche, les cartes et le sommaire ; encadré « Attention aux virages », un « À toi » dans le cours et une question dans la série (virage, satellite, nacelle ou ligne droite)."
   },
   {
    "id": "PD-02",
@@ -37,11 +38,12 @@ window.AUDIT = {
    "prop": "Une page de cours courte (lecture de deux points, pente, palier, freinage), deux ou trois questions dans la série 3, une figure dans la fiche 3.",
    "ou": "nouvelle page après module_3d_cours.html, module_3_questions.html, fiche_3.html",
    "page": "modules/module_3d_cours.html",
-   "commit": "",
+   "commit": "2353995",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Nouvelle page « Lire l'accélération sur un graphique » après « Accélération constante » : pente avec deux points, puis montée, palier, descente. Deux questions dans la série 3 et une figure dans la fiche 3. La série garde 10 questions."
   },
   {
    "id": "PD-03",
@@ -53,11 +55,12 @@ window.AUDIT = {
    "prop": "Reprendre le nom du système de l'exercice.",
    "ou": "modules/exercices.js",
    "page": "modules/module_5.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "3424f5f",
+   "avant": "captures/03.jpg",
+   "apres": "captures/03-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« La Terre attire la voiture » (exercice 5), « attire le bloc » (exercice 11)."
   },
   {
    "id": "PD-04",
@@ -69,11 +72,12 @@ window.AUDIT = {
    "prop": "Mélanger les choix.",
    "ou": "modules/exercices.js, module_4_questions.html",
    "page": "modules/module_5.html",
-   "commit": "",
+   "commit": "7fa65cd",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Choix mélangés dans les exercices et la série 4."
   },
   {
    "id": "PD-05",
@@ -85,11 +89,12 @@ window.AUDIT = {
    "prop": "Garder les questions déjà faites dans le navigateur et proposer « Reprendre à la question n », comme dans « Mouvement dans un champ uniforme ».",
    "ou": "modules/module_5.html, moteur de questions",
    "page": "modules/module_5.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "821f3e5",
+   "avant": "captures/05.jpg",
+   "apres": "captures/05-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Un exercice commencé se reprend à la question où l'élève s'est arrêté."
   },
   {
    "id": "PD-06",
@@ -101,11 +106,12 @@ window.AUDIT = {
    "prop": "« a = 0 » ; « = » quand la division tombe juste ; « d'un camion ».",
    "ou": "fichier JavaScript commun, module_3c_cours.html, module_3d_cours.html",
    "page": "modules/module_3c_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "37f5247",
+   "avant": "captures/06.jpg",
+   "apres": "captures/06-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« a = 0 », « = » quand le résultat tombe juste, « d'un camion »."
   },
   {
    "id": "PD-07",
@@ -117,11 +123,12 @@ window.AUDIT = {
    "prop": "« départ » à 11 px au moins ; sur téléphone, présenter le tableau en deux blocs l'un sous l'autre.",
    "ou": "module_1_cours.html, module_4c_cours.html, fiche_4.html",
    "page": "modules/module_4c_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "ad8b12e",
+   "avant": "captures/07.jpg",
+   "apres": "captures/07-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« départ » à 11 px au moins à 390 px ; le tableau devient deux blocs sur téléphone (cours 4 et fiche 4)."
   },
   {
    "id": "PD-08",
@@ -133,11 +140,13 @@ window.AUDIT = {
    "prop": "Correction automatique avec l'outil du dépôt, puis nouveau contrôle des pages affichées.",
    "ou": "fichier JavaScript commun, pages des modules",
    "page": "index.html",
-   "commit": "",
+   "commit": "52124ab",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Espaces insécables corrigées, contrôle des pages affichées."
   }
- ]
+ ],
+ "phase": "resultat"
 };
