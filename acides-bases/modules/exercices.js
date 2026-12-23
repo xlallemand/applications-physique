@@ -224,7 +224,7 @@
             calc(`n = n<sub>f</sub> − n<sub>i</sub> = 6,4 × 10<sup>−5</sup> − 6,4 × 10<sup>−7</sup> ≈ ${c('6,3 × 10<sup>−5</sup> mol')}`),
             { diag: v => (Math.abs(v - (nf + ni)) / (nf + ni) < .005 ? 'On cherche ce qu\'il faut ajouter : on soustrait ce qu\'il y a déjà, n = n<sub>f</sub> − n<sub>i</sub>.' : 'n = n<sub>f</sub> − n<sub>i</sub>.') }),
           nombre('f) Quel volume de solution d\'acide chlorhydrique faut-il ajouter, en mL ?', 'V =', VmL, 'mL',
-            `${calc(`V = ${fr('n', 'c')} = ${fr('6,3 × 10<sup>−5</sup> mol', `1,0 × 10<sup>−2</sup> ${UNITE.c}`)} = 6,3 × 10<sup>−3</sup> L soit ${c('6,3 mL')}`)}`,
+            `${calc(`V = ${fr('n', 'c')} = ${fr('6,3 × 10<sup>−5</sup> mol', `1,0 × 10<sup>−2</sup> ${UNITE.c}`)} = 6,3 × 10<sup>−3</sup> L`)}${calc(`V = ${c('6,3 mL')}`)}<p><b>Remarque :</b> ce calcul néglige les ions HO<sup>−</sup> de l'eau, qui consomment une partie de l'acide. En réalité, il en faut davantage : on ajoute l'acide petit à petit en surveillant le pH-mètre.</p>`,
             { rel: .03, affiche: '6,3', diag: v => (Math.abs(v - VmL / 1000) < 1e-4 ? 'Ce volume est en litres : convertis-le en mL (1 L = 1 000 mL).' : diagV(v / 1000, n, cs)) }),
         ];
       } },
