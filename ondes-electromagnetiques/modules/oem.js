@@ -962,7 +962,7 @@
     o = o || {};
     const dans = (l, b) => (l || []).filter(u => bande(u.f) === b);
     return `<div class="oem-bl" role="img" aria-label="${o.aria || 'Bandes de fréquences radio, de 300 GHz en haut à 30 kHz en bas : EHF, SHF, UHF, VHF, HF (ondes courtes), MF (petites ondes), BF (grandes ondes)'}">` +
-      BANDES.map(b => `<div class="oem-bl-l"><b>${b.id}</b><div><p>${b.bornes}</p><p class="oem-bl-n">${b.nom} ${b.nom2}</p>${dans(o.usages, b).map(u => `<p class="oem-bl-u">${u.lignes.join(u.lignes[0] === 'grandes' ? ' ' : ', ')}</p>`).join('')}${dans(o.marques, b).map(m => `<p class="oem-bl-u">▸ ${m.txt}</p>`).join('')}</div></div>`).join('') + '</div>';
+      BANDES.map(b => `<div class="oem-bl-l"><b>${b.id}</b><div><p>${b.bornes}</p><p class="oem-bl-n">${b.nom.replace('fréq.', 'fréquences,')} ${b.nom2}</p>${dans(o.usages, b).map(u => `<p class="oem-bl-u">${u.lignes.join(u.lignes[0] === 'grandes' ? ' ' : ', ')}</p>`).join('')}${dans(o.marques, b).map(m => `<p class="oem-bl-u">▸ ${m.txt}</p>`).join('')}</div></div>`).join('') + '</div>';
   }
   const figBandes = o => fig(W => (W < 540 ? listeBandes(o) : `<div class="oem-bandes">${svgBandes(o)}</div>`));
 
