@@ -164,6 +164,8 @@
   }
   function juste(v, p) {
     if (p.tol != null) return Math.abs(v - p.valeur) <= p.tol + 1e-12;
+    // données à 2 chiffres significatifs : l'arrondi à 2 chiffres est juste aussi (11 A pour 11,3)
+    if (p.cs2 && proche(v, +p.valeur.toPrecision(2), 1e-9)) return true;
     return proche(v, p.valeur, p.rel == null ? .005 : p.rel);
   }
   // valeur affichée par « Afficher la réponse »
