@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "oxydoreduction-spe",
  "titre": "Audit : oxydoréduction (spé)",
  "date": "22/12/2026, branche TSpe",
- "resume": "<p>Très bonne application : progression pas à pas, outils de demi-équation et d'équation, toutes les erreurs expliquées, aucune erreur de chimie relevée. Il ne reste que des retouches.</p><p><b>4 propositions</b> (OX-01 à OX-04). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>4 modifications réalisées</b>. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : les 17 pages ouvertes à 390 et 1280 px, sans erreur ; cours 1c, fiche 2 et blocs de flashcards regardés ; typographie. Non testé : téléphone réel.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture du texte affiché par les 8 cours, les 3 séries, l'entraînement du module 4 et les 3 fiches, réponses et corrections comprises.",
   "17 pages ouvertes à 1280 px et 390 px : aucune erreur JavaScript, aucun débordement de la page.",
@@ -22,11 +22,12 @@ window.AUDIT = {
    "prop": "Écrire le signe = dès le cours 1c, le sens étant donné par l'espèce placée à gauche ; garder une phrase qui explique pourquoi.",
    "ou": "modules/module_1c_cours.html",
    "page": "modules/module_1c_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "dd3256f",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Signe = partout dans le cours 1c : formules, exemples, questions, choix et corrections. Un encadré explique pourquoi il n'y a pas de flèche, et que l'espèce qui réagit s'écrit à gauche."
   },
   {
    "id": "OX-02",
@@ -38,11 +39,12 @@ window.AUDIT = {
    "prop": "Sur petit écran, mettre l'étape au-dessus de sa demi-équation.",
    "ou": "modules/fiche_2.html",
    "page": "modules/fiche_2.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "7ba35bb",
+   "avant": "captures/02.jpg",
+   "apres": "captures/02-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "À moins de 560 px de large, chaque étape est écrite au-dessus de sa demi-équation. Plus rien ne dépasse à 360 et 390 px."
   },
   {
    "id": "OX-03",
@@ -54,11 +56,12 @@ window.AUDIT = {
    "prop": "« Range la carte de ce cours », « Ajouter la carte ». Le texte vient d'un fichier commun : la correction vaut pour toutes les applications.",
    "ou": "assets/revisions.js",
    "page": "modules/module_2b_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "212cd0a",
+   "avant": "captures/03.jpg",
+   "apres": "captures/03-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« Range la carte de ce cours », « Ajouter la carte à mes révisions », « Cette carte est dans tes révisions ». Corrigé dans le fichier commun <code>assets/revisions.js</code>, donc pour toutes les applications avec des flashcards."
   },
   {
    "id": "OX-04",
@@ -70,11 +73,13 @@ window.AUDIT = {
    "prop": "Correction automatique des fichiers.",
    "ou": "module_3_cours.html, ox.js, reaction.js",
    "page": "modules/module_4_cours.html",
-   "commit": "",
+   "commit": "5acf40c",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Environ 430 espaces corrigées dans 16 fichiers ; contrôle des pages affichées : 0 manque."
   }
- ]
+ ],
+ "phase": "resultat"
 };

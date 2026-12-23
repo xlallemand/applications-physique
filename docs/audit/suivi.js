@@ -341,10 +341,10 @@ window.SUIVI = {
    "dossier": "oxydoreduction-spe",
    "titre": "Oxydoréduction",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "OX",
-   "note": "Premier tour : 4 validées, 0 à modifier, 0 refusées",
-   "depart": "3a014a6"
+   "depart": "3a014a6",
+   "note": "4 propositions appliquées"
   },
   {
    "dossier": "pile",
