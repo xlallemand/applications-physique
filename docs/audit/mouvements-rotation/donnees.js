@@ -1,0 +1,127 @@
+// Audit de mouvements-rotation : constats et propositions (format : docs/audit/audit.js)
+window.AUDIT = {
+ "dossier": "mouvements-rotation",
+ "titre": "Audit : mouvements de rotation",
+ "date": "23/12/2026, branche TSpe",
+ "resume": "<p>Cours clair et bien outillé (disque réglable, clé orientable, conversions ligne par ligne), calculs justes. Il manque la relation P = C × ω, au cœur des moteurs en STI2D, et la plaque signalétique est mal décrite.</p><p><b>8 propositions</b> (MR-01 à MR-08). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "verifie": [
+  "Lecture du texte affiché par les 5 pages de cours, les 4 séries, les 9 exercices et les 4 fiches, réponses et corrections comprises.",
+  "Séries tirées 60 fois (600 questions par série) : la réponse affichée par la correction est toujours acceptée.",
+  "Pages ouvertes à 1280 px et 390 px : aucune erreur JavaScript, aucun débordement de page ; figures regardées à 390 px.",
+  "Non testé : la clé, le disque et le point de fonctionnement au doigt, Safari sur iPhone."
+ ],
+ "props": [
+  {
+   "id": "MR-01",
+   "t": "Plaque signalétique : « le couple maximal est écrit sur le moteur »",
+   "type": "Erreur",
+   "prio": "haute",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "Le cours 4 et la fiche 4 l'affirment, et la série 4 en fait une question notée. Une plaque de moteur donne la puissance utile nominale, la fréquence de rotation nominale, la tension, l'intensité et cos φ ; pas le couple maximal, qui se lit dans la documentation ou sur la caractéristique. Le cours 3 parle d'ailleurs, lui, du « couple nominal » de la plaque.",
+   "prop": "« Sur la plaque, on lit la puissance utile nominale et la fréquence de rotation nominale », et changer la bonne réponse de la série.",
+   "ou": "module_4_cours.html, module_4_questions.html, fiche_4.html",
+   "page": "modules/module_4_cours.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "MR-02",
+   "t": "Puissance d'un moteur P = C × ω : absente",
+   "type": "Pédagogie",
+   "prio": "haute",
+   "cout": "moyen (50 000 à 100 000 tokens)",
+   "constat": "L'application apprend à convertir des tr/min en rad/s et à lire un couple, mais jamais à quoi cela sert : calculer la puissance mécanique P<sub>u</sub> = T<sub>u</sub> × ω. Aucune autre application du portail ne traite cette relation, pourtant très utilisée en STI2D (rendement d'un moteur, point de fonctionnement).",
+   "prop": "Une étape « Puissance du moteur au point de fonctionnement » dans le module 4 (exemple : 10 N·m à 900 tr/min, P<sub>u</sub> ≈ 942 W), des questions dans la série 4, une ligne dans la fiche 4 et une question de plus aux exercices 16 et 17.",
+   "ou": "module_4_cours.html, module_4_questions.html, fiche_4.html, exercices.js",
+   "page": "modules/module_4_cours.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "MR-03",
+   "t": "Exercice 16 : 540 tr/min annoncé juste, mais refusé",
+   "type": "Erreur",
+   "prio": "moyenne",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "La correction dit que « toute valeur entre 500 et 540 tr/min convient » ; la réponse 540 est comptée fausse. À l'exercice 17, la valeur affichée est 26 N·m et la correction lit 25,5 N·m.",
+   "prop": "Élargir la tolérance à 500 – 540, et afficher la même valeur dans la case et la correction.",
+   "ou": "modules/exercices.js",
+   "page": "modules/module_5.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "MR-04",
+   "t": "Exercice 9 : une note pour le professeur visible par l'élève",
+   "type": "Présentation",
+   "prio": "moyenne",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "« La question a) est barrée sur la feuille, mais la correction la fait : elle sert pour la suite. » L'exercice 16 mentionne aussi « la correction de la feuille lit 525 tr/min ».",
+   "prop": "Supprimer ces deux phrases.",
+   "ou": "modules/exercices.js",
+   "page": "modules/module_5.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "MR-05",
+   "t": "Choix à ordre fixe : la bonne réponse est toujours en premier",
+   "type": "Pédagogie",
+   "prio": "moyenne",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "11 choix sur 11 dans les exercices et 4 sur 4 dans la série 4.",
+   "prop": "Mélanger les choix.",
+   "ou": "modules/exercices.js, module_4_questions.html",
+   "page": "modules/module_4_questions.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "MR-06",
+   "t": "Exercice en cours perdu au rechargement",
+   "type": "Pédagogie",
+   "prio": "moyenne",
+   "cout": "moyen (50 000 à 100 000 tokens)",
+   "constat": "Seul le score final est gardé. Recharger ou quitter la page au milieu d'un exercice ramène à la liste et tout est à refaire. L'exercice 17 compte 8 questions, dont une à placer sur le graphique.",
+   "prop": "Garder les questions déjà faites dans le navigateur et proposer « Reprendre à la question n », comme dans « Mouvement dans un champ uniforme ».",
+   "ou": "modules/module_5.html, moteur de questions",
+   "page": "modules/module_5.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "MR-07",
+   "t": "Étiquettes de figures sur téléphone",
+   "type": "Présentation",
+   "prio": "basse",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "À 390 px : « D = 30 cm » touche le bord et perd la fin du « m » (cours 3 B, fiche 3) ; la lettre P recouvre le mot « départ » sur le disque ; la valeur « 10 » du point de fonctionnement est posée sur la courbe du moteur. Certaines réponses sont écrites « 1100 tr/min » sans espace, à côté de « 1 100 tr/min ».",
+   "prop": "Décaler ces étiquettes, écrire 1 100.",
+   "ou": "rot.js, module_1_cours.html, module_3b_cours.html, fiche_3.html, fiche_4.html",
+   "page": "modules/module_3b_cours.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "MR-08",
+   "t": "Espaces insécables",
+   "type": "Présentation",
+   "prio": "basse",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "Le contrôle automatique relève 119 espaces ordinaires autour de « = » et « / » ou devant une ponctuation double, dans les pages affichées.",
+   "prop": "Correction automatique avec l'outil du dépôt, puis nouveau contrôle des pages affichées.",
+   "ou": "rot.js, pages des modules",
+   "page": "",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  }
+ ]
+};
