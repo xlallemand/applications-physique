@@ -27,8 +27,8 @@
    10 questions tirées au hasard : schéma avec les noms de l'énoncé
    (DILUTION.schema), facteur de dilution, concentration de la solution
    fille, volume à prélever, matériel, protocole, concentration massique
-   après dilution (exercice 3 : saccharose), dilution d'une solution
-   commerciale (lien avec le module 3).
+   après dilution (exercice 3 : saccharose), dilution d'une solution du
+   laboratoire (jamais une solution commerciale concentrée).
    Diagnostics : f inversé, c multipliée par f, éprouvette ou bécher
    choisis, V_pipette et V_fiole échangés.
    ============================================================ */
@@ -136,24 +136,26 @@ function massique() {
       solution: demo([`c<sub>m2</sub> = c<sub>2</sub> × M<sub>${RC.f(E[0])}</sub>`, `= ${sci(c2, 2)} × ${fmt(M)}`, `≈ <span class="c">${cs(cm, 3)} g/L</span>`, RC.deuxCS(cm, 'g/L')]) }] };
 }
 
-/* ---------- solution commerciale diluée (lien avec le module 3) ---------- */
-function commerciale() {
-  const S = hasard([['HCl', 'acide chlorhydrique', 12.1], ['NH3', 'ammoniaque', 15.6], ['H2SO4', 'acide sulfurique', 18.0]]);
-  const f = hasard([100, 50, 20]), V = hasard([500, 1000]), Vp = V / f, c1 = S[2] / f;
-  return { theme: 'Diluer une solution commerciale', enonce: `<p>La solution commerciale d'${S[1]} a une concentration c<sub>0</sub> = ${fmt(S[2])} mol/L (calculée avec son pourcentage massique et sa densité). On la dilue ${f} fois pour préparer ${V} mL de solution.</p>`,
+/* ---------- solution du laboratoire diluée : concentration puis volume à prélever ----------
+   seulement des solutions déjà diluées (0,50 mol/L au plus) : le protocole du cours, eau ajoutée
+   en dernier, serait dangereux avec une solution commerciale concentrée */
+function laboratoire() {
+  const S = hasard([['acide chlorhydrique', 0.10], ['acide chlorhydrique', 0.20], ['hydroxyde de sodium', 0.10], ['hydroxyde de sodium', 0.20], ['sulfate de cuivre', 0.10], ['chlorure de sodium', 0.50], ['permanganate de potassium', 0.020], ['glucose', 0.50]]);
+  const f = hasard([100, 50, 20]), V = hasard([500, 1000]), Vp = V / f, c1 = S[1] / f;
+  return { theme: 'Diluer une solution du laboratoire', enonce: `<p>Le laboratoire dispose d'une solution ${RC.de(S[0])} de concentration c<sub>0</sub> = ${C(S[1])} mol/L. On la dilue ${f} fois pour préparer V<sub>1</sub> = ${fmt(V)} mL de solution.</p>`,
     parties: [
-      { type: 'nombre', q: 'Concentration de la solution diluée :', label: 'c<sub>1</sub> =', valeur: c1, unite: `mol/L ${CALC}`, rel: .02,
-        diag: v => diag(v, [[S[2] * f, 'Diluer, c\'est diminuer la concentration : c<sub>1</sub> = c<sub>0</sub> / f.']]),
-        solution: demo([`c<sub>1</sub> = ${fr('c<sub>0</sub>', 'f')} = ${fr(fmt(S[2]), f)} = <span class="c">${cs(c1, 3)} mol/L</span>`]) },
-      { type: 'nombre', q: 'Volume de solution commerciale à prélever :', label: 'V<sub>0</sub> =', valeur: Vp, unite: 'mL', rel: .01,
-        diag: v => diag(v, [[V * f, 'V<sub>0</sub> = V<sub>1</sub> / f : on prélève un petit volume.']]),
-        solution: demo([`V<sub>0</sub> = ${fr('V<sub>1</sub>', 'f')} = ${fr(V, f)} = <span class="c">${fmt(Vp, 1)} mL</span>`]) }] };
+      { type: 'sci', q: 'Concentration de la solution diluée :', label: 'c<sub>1</sub> =', valeur: c1, unite: 'mol/L', cs: 2,
+        diag: v => diag(v, [[S[1] * f, 'Diluer, c\'est diminuer la concentration : c<sub>1</sub> = c<sub>0</sub> / f.'], [S[1], 'La concentration change : divise par f.']]),
+        solution: demo([`c<sub>1</sub> = ${fr('c<sub>0</sub>', 'f')}`, `= ${fr(C(S[1]), f)}`, `= <span class="c">${sci(c1, 2)} mol/L</span>`]) },
+      { type: 'nombre', q: 'Volume de solution à prélever :', label: 'V<sub>0</sub> =', valeur: Vp, unite: 'mL', rel: .01,
+        diag: v => diag(v, [[V * f, 'V<sub>0</sub> = V<sub>1</sub> / f : on prélève un petit volume.'], [V, `${fmt(V)} mL est le volume à préparer : on n'en prélève qu'une partie.`]]),
+        solution: demo([`V<sub>0</sub> = ${fr('V<sub>1</sub>', 'f')}`, `= ${fr(fmt(V), f)}`, `= <span class="c">${fmt(Vp, 1)} mL</span>`]) }] };
 }
 
 RC.serie({
   app: document.getElementById('app'), badge: 'MODULE 4 · QUESTIONS', titre: 'Dilution',
-  intro: '<p class="er-contexte">Dix questions : schéma avec les noms de l\'énoncé, facteur de dilution, concentration et volume, matériel, protocole, concentration massique, solution commerciale. Les notations changent comme dans les énoncés.</p>',
-  questions: () => [schema(), facteur(), fille(), prelever(), materiel(), protocole(), massique(), commerciale(), hasard([fille, prelever, schema])(), hasard([facteur, materiel])()],
+  intro: '<p class="er-contexte">Dix questions : schéma avec les noms de l\'énoncé, facteur de dilution, concentration et volume, matériel, protocole, concentration massique, solution du laboratoire. Les notations changent comme dans les énoncés.</p>',
+  questions: () => [schema(), facteur(), fille(), prelever(), materiel(), protocole(), massique(), laboratoire(), hasard([fille, prelever, schema])(), hasard([facteur, materiel])()],
   revoir: { href: 'module_4_cours.html', label: 'Revoir le cours' },
   suite: { href: 'module_5_cours.html', label: 'Module 5 : dissolution →' },
 });
