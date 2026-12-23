@@ -42,6 +42,11 @@ const espece = () => hasard(ESP);
 // masse molaire calculée sans les indices (erreur classique : coefficient de l'atome oublié)
 const Msans = F => Object.keys(RC.atomes(F)).reduce((s, e) => s + RC.MA[e], 0);
 const Mtxt = e => `M<sub>${e.h}</sub> = ${RC.Mdetail(e.F)} = ${fmt(e.M)} g/mol`;
+// masses molaires atomiques des atomes de la formule, et première partie « Calcule M »
+const atomiques = e => Object.keys(RC.atomes(e.F)).map(a => `M<sub>${a}</sub> = ${fmt(RC.MA[a], 1)} g/mol`).join(' ; ');
+const partieM = e => ({ type: 'nombre', q: `Calcule la masse molaire ${RC.de(e.nom)}.`, label: `${i('M', e.h)} =`, valeur: e.M, unite: `g/mol ${CALC}`, rel: .004,
+  diag: v => (pres(v, Msans(e.F), .005) ? 'Chaque atome compte autant de fois que son indice dans la formule.' : null),
+  solution: demo([`> chaque atome compte autant de fois que son indice :`, `${i('M', e.h)} = ${RC.Mdetail(e.F)}`, `= <span class="c">${fmt(e.M, 1)} g/mol</span>`]) });
 // diagnostic : la première variante proche de v donne son message
 const diag = (v, variantes) => { const x = variantes.find(x => x && isFinite(x[0]) && pres(v, x[0])); return x ? x[1] : null; };
 
@@ -100,8 +105,8 @@ function unites() {
 /* ---------- 4. n, m, M ---------- */
 function nmM() {
   const e = espece(), n = hasard([0.020, 0.050, 0.10, 0.15, 0.25, 0.40]), m = n * e.M, cas = hasard(['n', 'm', 'M']);
-  if (cas === 'n') return { theme: 'Quantité de matière', enonce: `<p>On pèse m = ${cs(m, 3)} g ${RC.de(e.nom)} ${e.h}. ${Mtxt(e)}.</p>`,
-    parties: [{ type: 'nombre', q: `Quelle est la quantité de matière ${RC.de(e.nom)} ?`, label: `${i('n', e.h)} =`, valeur: n, unite: `mol ${CALC}`, rel: .015,
+  if (cas === 'n') return { theme: 'Quantité de matière', enonce: `<p>On pèse m = ${cs(m, 3)} g ${RC.de(e.nom)} ${e.h}.</p><p>${atomiques(e)}.</p>`,
+    parties: [partieM(e), { type: 'nombre', q: `Quelle est la quantité de matière ${RC.de(e.nom)} ?`, label: `${i('n', e.h)} =`, valeur: n, unite: `mol ${CALC}`, rel: .015,
       diag: v => diag(v, [[m * e.M, 'Tu as multiplié : n = m / M (g divisés par g/mol : des mol).'], [e.M / m, 'Tu as calculé M / m : c\'est m qu\'on divise par M.'], [m / Msans(e.F), 'La masse molaire est fausse : chaque atome compte autant de fois que son indice.']]),
       solution: demo([`${E(i('n', e.h))} = ${fr(i('m', e.h), i('M', e.h))}`, `= ${fr(cs(m, 3), fmt(e.M))}`, `≈ <span class="c">${cs(n, 2)} mol</span>`]) }] };
   if (cas === 'm') return { theme: 'Masse', enonce: `<p>On veut ${cs(n, 2)} mol ${RC.de(e.nom)} ${e.h}. ${Mtxt(e)}.</p>`,
@@ -177,8 +182,8 @@ function densite() {
 function peser() {
   // un solide : l'éthanol est un liquide, on ne le pèse pas ici
   const e = hasard(ESP.filter(x => x.F !== 'C2H6O')), VmL = hasard([100, 250, 500]), c = hasard([0.020, 0.050, 0.10, 0.20]), m = c * VmL / 1000 * e.M;
-  return { theme: 'Masse à peser', enonce: `<p>On veut préparer ${VmL},0 mL d'une solution ${RC.de(e.nom)} ${e.h} à c = ${cs(c, 2)} mol/L. ${Mtxt(e)}.</p>`,
-    parties: [{ type: 'nombre', q: 'Quelle masse de solide faut-il peser ?', label: `${i('m', e.h)} =`, valeur: m, unite: `g ${CALC}`, rel: .015,
+  return { theme: 'Masse à peser', enonce: `<p>On veut préparer ${VmL},0 mL d'une solution ${RC.de(e.nom)} ${e.h} à c = ${cs(c, 2)} mol/L.</p><p>${atomiques(e)}.</p>`,
+    parties: [partieM(e), { type: 'nombre', q: 'Quelle masse de solide faut-il peser ?', label: `${i('m', e.h)} =`, valeur: m, unite: `g ${CALC}`, rel: .015,
       diag: v => diag(v, [[c * VmL * e.M, `Le volume doit être en L : ${VmL} mL = ${fmt(VmL / 1000)} L.`], [c * VmL / 1000 / e.M, 'n = c × V, puis m = n × M (on multiplie par M).'], [c * VmL / 1000, 'c × V donne la quantité de matière n (en mol) : il reste à calculer m = n × M.']]),
       solution: demo([`${i('n', e.h)} = ${i('c', e.h)} × ${i('V', 'solution')} = ${cs(c, 2)} × ${fmt(VmL / 1000)} = ${RC.sci(c * VmL / 1000, 2)} mol`,
         `${i('m', e.h)} = ${i('n', e.h)} × ${i('M', e.h)}`, `= ${RC.sci(c * VmL / 1000, 2)} × ${fmt(e.M)}`, `≈ <span class="c">${cs(m, 3)} g</span>`, RC.deuxCS(m, 'g')]) }] };
