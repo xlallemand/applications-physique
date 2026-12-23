@@ -25,6 +25,14 @@
   // Formules, dessins des molécules et sélecteur à flèches : fichier commun assets/molecules.js
   const { ELEMENTS, analyser, nb, formuleHTML, molecule, boules, bouleHTML, selecteur } = window.MOL;
 
+  // Ions : charge d'une espèce (SO4^2- → −2, H2O → 0) et écriture d'une charge (+2, −1, 0)
+  const chargeDe = f => {
+    const c = window.MOL.charge(f).charge;
+    return c ? (parseInt(c, 10) || 1) * (/\+/.test(c) ? 1 : -1) : 0;
+  };
+  const signee = q => (q > 0 ? '+' : q < 0 ? '−' : '') + Math.abs(q);
+  const avecIons = especes => especes.some(f => chargeDe(f) !== 0);
+
   /* ============================================================
      RÉACTION INTERACTIVE
      cfg = {
@@ -93,6 +101,11 @@
       cpt.innerHTML = analyser(f).map(a => `<div class="er-compte" data-el="${a.el}">` +
         (c.detail ? `<span class="er-calc">${coef} × ${a.n} = </span>` : '') +
         `<b>${coef * a.n}</b>&nbsp;${a.el}</div>`).join('');
+      // équation avec des ions : la charge portée par l'espèce
+      if (avecIons(this.especes)) {
+        const q = chargeDe(f);
+        cpt.innerHTML += `<div class="er-compte er-compte-q">charge ${c.detail && q ? `<span class="er-calc">${coef} × (${signee(q)}) = </span>` : ''}<b>${signee(coef * q)}</b></div>`;
+      }
     }
     des.classList.toggle('hidden', !c.dessins);
     if (c.dessins) {
@@ -125,7 +138,14 @@
         cote[a.el] = (cote[a.el] || 0) + coefs[k] * a.n;
       });
     });
-    return ordre.map(el => ({ el, r: R[el] || 0, p: P[el] || 0 }));
+    const b = ordre.map(el => ({ el, r: R[el] || 0, p: P[el] || 0 }));
+    // équation avec des ions : une ligne de plus, la charge totale de chaque côté
+    if (avecIons(reactifs.concat(produits))) {
+      const q = { el: 'charge', charge: true, r: 0, p: 0 };
+      reactifs.concat(produits).forEach((f, k) => { q[k < reactifs.length ? 'r' : 'p'] += coefs[k] * chargeDe(f); });
+      b.push(q);
+    }
+    return b;
   }
 
   // Réaction équilibrée ? avec les plus petits entiers ? éléments non conservés
@@ -142,6 +162,7 @@
     return `<table class="er-bilan"><thead><tr><th>Atomes</th><th>Réactifs</th><th>Produits</th><th></th></tr></thead><tbody>` +
       b.map(e => {
         const ok = e.r === e.p;
+        if (e.charge) return `<tr class="er-bilan-q ${ok ? 'ok' : 'ko'}"><td><span class="er-bilan-el">Charge</span></td><td><b>${signee(e.r)}</b></td><td><b>${signee(e.p)}</b></td><td class="er-bilan-signe">${ok ? '✓' : '✗'}</td></tr>`;
         return `<tr class="${ok ? 'ok' : 'ko'}"><td><span class="er-bilan-el">${opts.boule === false ? '' : bouleHTML(e.el)}${e.el}</span></td>` +
           `<td><b>${e.r}</b> ${e.el}</td><td><b>${e.p}</b> ${e.el}</td><td class="er-bilan-signe">${ok ? '✓' : '✗'}</td></tr>`;
       }).join('') + '</tbody></table>';
@@ -167,7 +188,7 @@
      Cu(OH)2 → O : [{ n: 1, m: 2, grp: '(OH)2' }]
      ============================================================ */
   function detailler(formule) {
-    const f = formule.replace(/[=≡·\-\s]/g, '');
+    const f = window.MOL.charge(formule).base.replace(/[=≡·\-\s]/g, '');
     const res = [];
     const ajouter = (el, t) => {
       let e = res.find(a => a.el === el);
@@ -214,6 +235,8 @@
        app, badge, titre, intro,
        groupes: BANQUE.faciles,    sous-groupes de difficulté croissante
        aide: 5,                    nombre de questions avec l'interrupteur « dessins »
+       tableau: true,              après une erreur, tableau des atomes (et de la charge) de chaque côté
+       revoir: 'le module 5',      cours conseillé à la fin (module 2 par défaut)
        suite: { href, label },     lien proposé à la fin
      }
      2 points si juste du premier coup, 1 point après au moins une erreur,
@@ -303,7 +326,7 @@
         if (v.equilibree && v.minimale) {
           const p = erreur ? 1 : 2;
           terminer(p, `<div class="callout-success er-retour"><p><b class="er-ok">${erreur ? 'C\'est juste !' : 'Bravo, juste du premier coup !'}</b> +${p} point${p > 1 ? 's' : ''}</p>
-            <p class="er-eq">${eq}</p></div>`);
+            <p class="er-eq">${eq}</p>${opts.tableau ? bilanHTML(v.bilan) : ''}</div>`);
           return;
         }
         const premiere = !erreur;
@@ -314,9 +337,11 @@
           msg = `<p><b class="er-ko">La réaction est équilibrée, mais ce ne sont pas les plus petits nombres entiers possibles.</b></p>
             <p>Tous tes nombres stœchiométriques peuvent être divisés par ${g}.</p>`;
         } else {
-          const liste = v.faux.map(e => `<b>${e}</b>`).join(', ').replace(/, ([^,]*)$/, ' et $1');
-          msg = `<p><b class="er-ko">Pas encore équilibrée.</b> Les atomes ${v.faux.length > 1 ? 'des éléments' : 'de l\'élément'} ${liste} ne sont pas aussi nombreux dans les réactifs que dans les produits.</p>
+          const atomes = v.faux.filter(e => e !== 'charge');
+          const liste = atomes.map(e => `<b>${e}</b>`).join(', ').replace(/, ([^,]*)$/, ' et $1');
+          msg = !atomes.length ? '<p><b class="er-ko">Pas encore équilibrée.</b> Les atomes sont conservés, mais pas la charge électrique.</p>' : `<p><b class="er-ko">Pas encore équilibrée.</b> Les atomes ${atomes.length > 1 ? 'des éléments' : 'de l\'élément'} ${liste} ne sont pas aussi nombreux dans les réactifs que dans les produits.</p>
             <p>Compte-les de chaque côté de la flèche : nombre stœchiométrique × indice.</p>`;
+          if (opts.tableau) msg += bilanHTML(v.bilan);
         }
         if (premiere) msg += `<p class="er-petit">Corrige ta réponse : cette question peut encore rapporter 1 point.</p>`;
         $('retour').innerHTML = `<div class="callout-danger er-retour">${msg}</div>`;
@@ -337,7 +362,7 @@
       if (score === max) msg = 'Tu sais équilibrer ces réactions.';
       else if (pct >= 70) msg = 'Très bien ! Encore un peu d\'entraînement pour le sans-faute.';
       else if (pct >= 50) msg = 'Pas mal ! Recommence pour progresser : les réactions changent à chaque fois.';
-      else msg = 'Continue à t\'entraîner. Tu peux revoir le module 2 pour la méthode.';
+      else msg = 'Continue à t\'entraîner. Tu peux revoir ' + (opts.revoir || 'le module 2') + ' pour la méthode.';
       app.innerHTML = `<div class="er-card er-fin">
           <span class="er-badge">${opts.badge}</span>
           <h2 class="er-titre">Entraînement terminé !</h2>
@@ -450,6 +475,7 @@
     }
     const el = (ordre || v.faux).find(e => v.faux.includes(e)) || v.faux[0];
     const b = v.bilan.find(x => x.el === el);
+    if (el === 'charge') return { ok: false, html: `Les atomes sont conservés, mais pas la charge : ${signee(b.r)} dans les réactifs, ${signee(b.p)} dans les produits.` };
     const cote = b.r > b.p ? produits : reactifs;
     const especes = cote.filter(f => nb(f, el) > 0).map(f => `<b>${formuleHTML(f)}</b>`).join(' ou ');
     return {
@@ -723,6 +749,8 @@
       parties: [{ nom: 'Réactions faciles', entrainement: 'module_3' }] },
     { n: 4, titre: 'Entraînement : réactions moins faciles', desc: 'Combustions, grands nombres stœchiométriques, parenthèses, notées sur 20',
       parties: [{ nom: 'Réactions moins faciles', entrainement: 'module_4' }] },
+    { n: 5, titre: 'Équations avec des ions', desc: 'Conservation des atomes et de la charge électrique : précipitations, dissolutions, réactions avec un acide, 10 réactions notées sur 20', fiche: 'fiche_5',
+      parties: [{ nom: 'Équations avec des ions', cours: 'module_5', entrainement: 'module_5_questions' }] },
   ];
   // (er.js est aussi chargé par « Combustions », dont le moteur remplace ensuite cette configuration)
   window.SOM.init({ nom: 'Équilibrer une réaction', id: 'equilibrer-reactions', plan: PLAN });
@@ -747,6 +775,6 @@
   window.ER = {
     ELEMENTS, analyser, nb, formuleHTML, molecule, boules, bouleHTML, selecteur, Reaction, bilan, verifier, bilanHTML,
     equationHTML, melanger, detailler, calculHTML, entrainement, menu, accueil, PLAN, confettis, interrupteur, Comptage, indice,
-    diagComptage, partieCompter, partieRegler, partieEquilibrer,
+    diagComptage, chargeDe, signee, partieCompter, partieRegler, partieEquilibrer,
   };
 })();

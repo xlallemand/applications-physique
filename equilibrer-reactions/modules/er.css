@@ -65,6 +65,7 @@ sub { font-size: .7em; line-height: 0; }
 }
 .er-compte b { font-weight: 800; }
 .er-calc { color: var(--ink-3); font-weight: 600; }
+.er-compte-q { background: var(--cle-bg); color: var(--accent-ink); }   /* charge de l'espèce (équations avec des ions) */
 
 /* Molécules et atomes dessinés */
 .er-dessin { margin-top: 6px; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; }

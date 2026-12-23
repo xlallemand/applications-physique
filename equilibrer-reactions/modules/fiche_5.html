@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : fiche récapitulative — Équilibrer une réaction</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../assets/molecules.css">
+<link rel="stylesheet" href="er.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/molecules.js"></script>
+<script src="er.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche">
+  <div class="er-card">
+    <span class="er-badge">MODULE 5 · FICHE RÉCAPITULATIVE</span>
+    <h2 class="er-titre">Équations avec des ions</h2>
+  </div>
+<!-- Fiche récapitulative du module 5 : charge de plusieurs ions, conservation des atomes et de la charge, méthode. -->
+
+  <section class="er-card">
+    <h3 class="cours-titre">La charge</h3>
+    <div class="cle"><p class="er-formule-cle">charge = nombre stœchiométrique × charge de l'ion</p>
+      <p style="text-align:center">3 SO<sub>4</sub><sup>2−</sup> : 3 × (−2) = <b>−6</b></p></div>
+    <p>Un solide ou une molécule a une charge nulle.</p>
+  </section>
+
+  <section class="er-card">
+    <h3 class="cours-titre">Équation équilibrée</h3>
+    <div class="cle"><ul class="er-liste" style="margin:0"><li>Autant d'<b>atomes</b> de chaque élément dans les réactifs et dans les produits ;</li>
+      <li>la même <b>charge totale</b> dans les réactifs et dans les produits.</li></ul></div>
+  </section>
+
+  <section class="er-card">
+    <h3 class="cours-titre">La méthode</h3>
+    <div class="cle"><ol class="er-liste" style="margin:0">
+      <li>Équilibrer les <b>atomes</b>, en commençant par la formule la plus longue (un groupe comme SO<sub>4</sub><sup>2−</sup> se compte en bloc) ;</li>
+      <li>compter la <b>charge</b> de chaque côté pour vérifier ;</li>
+      <li>choisir les <b>plus petits nombres entiers</b>.</li></ol></div>
+    <p class="cours-exemple-t">Exemple</p>
+    <p class="er-eq" style="text-align:center">Cu<sup>2+</sup> + <span class="er-eq-c">2</span>&nbsp;HO<sup>−</sup> → Cu(OH)<sub>2</sub></p>
+    <div id="bilan"></div>
+  </section>
+
+  <div class="er-actions som-fiche-liens">
+    <a class="btn-secondary" href="module_5.html">Revoir le cours</a>
+    <a class="btn-secondary" href="module_5_questions.html">S'entraîner</a>
+  </div>
+</div>
+<script>
+document.getElementById('bilan').innerHTML = ER.bilanHTML(ER.verifier(['Cu^2+', 'HO-'], ['Cu(OH)2'], [1, 2, 1]).bilan);
+ER.menu('fiche_5');
+</script>
+</body>
+</html>
