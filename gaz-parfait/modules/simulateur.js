@@ -445,7 +445,7 @@
         ${col('P', 'P', `${cs(S.P, 3)}${NB}Pa`)}${op('×')}${col('V', 'V', `${cs(S.V, 3)} × 10<sup>−3</sup>${NB}m<sup>3</sup>`)}${op('=')}${col('n', 'n', `${cs(S.n, 3)}${NB}mol`)}${op('×')}${col('R', 'R', `8,31${NB}${UR}`)}${op('×')}${col('T', 'T', kelvins(T()))}
       </div>
       <p class="gp-eq-verif">PV = ${cs(PV, 3)}${NB}J${NB}; nRT = ${cs(nRT, 3)}${NB}J${NB}; <b>PV / (nT) = ${cs(PV / (S.n * T()), 3)}${NB}${UR} = R</b><span class="gp-ordi">, quel que soit l'état</span>.</p>
-      <p class="gp-eq-micro">ρ = ${cs(rho(S), 3)}${NB}kg·m<sup>−3</sup> <span class="gp-ordi">· N ≈ ${cs(S.n * NA, 2)} particules · vitesse moyenne ≈ ${cs(Math.sqrt(3 * R * T() / (GAZ[S.gaz].M * 1e-3)), 2)}${NB}m·s<sup>−1</sup></span> ${indic}</p>`;
+      <p class="gp-eq-micro">ρ = ${cs(rho(S), 3)}${NB}kg·m<sup>−3</sup> <span class="gp-ordi">· N ≈ ${cs(S.n * NA, 2)} particules · vitesse moyenne ≈ ${cs(Math.sqrt(8 * R * T() / (Math.PI * GAZ[S.gaz].M * 1e-3)), 2)}${NB}m·s<sup>−1</sup></span> ${indic}</p>`;
   }
 
   function majTout() {
