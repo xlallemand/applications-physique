@@ -74,11 +74,10 @@ function qNm() {
 // relation stœchiométrique
 function qRelation() {
   const D = hasard([EQS.detartrage(), EQS.calcaire(), EQS.neutralisation()]);
-  const prod = D.length === 3 ? 1 : 2;
   const ks = D.map((_, k) => k);
   let i, j;
   do { [i, j] = melanger(ks).slice(0, 2); } while (D.length > 3 && D[i].coef === D[j].coef && Math.random() < .7);
-  return { theme: 'Relation stœchiométrique', enonce: `<p class="ph-calc">${eqTexte(D, prod)}</p>`,
+  return { theme: 'Relation stœchiométrique', enonce: `<p class="ph-calc">${eqTexte(D, 2)}</p>`,
     parties: [SCHM.choixRelation({ especes: D, depart: { k: i }, cible: { k: j } })] };
 }
 // n(H3O+) formé par un acide dans l'eau (schéma de la méthode)
