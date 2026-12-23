@@ -41,7 +41,7 @@
 (function () {
   'use strict';
 
-  const { fH, fmt, egal, equation } = window.CO;
+  const { fH, fmt, egal, equation, affichee, lire } = window.CO;
   const o = (id, label) => ({ id, label });
   const frac = (a, b) => `<span class="co-frac"><span>${a}</span><span>${b}</span></span>`;
   const calc = h => `<p class="co-calc">${h}</p>`;
@@ -54,8 +54,18 @@
 
   // fabriques de parties
   const choix = (q, options, bonne, correction, opts) => Object.assign({ type: 'choix', q, options, bonne, correction, colonne: options.some(x => x.label.replace(/<[^>]+>/g, '').length > 24) }, opts);
-  const valeur = (q, label, v, unite, unites, correction, opts) => Object.assign({ type: 'valeur', q, label, valeur: v, unite, unites, correction }, opts);
-  const sci = (q, label, v, unite, correction, opts) => Object.assign({ type: 'sci', q, label, valeur: v, unite, correction }, opts);
+  // résultat arrondi : la question précise le nombre de chiffres significatifs attendu (celui de la correction)
+  const avecChiffres = (q, v, arrondi, cs) => (Math.abs(arrondi - v) <= 1e-4 * Math.abs(v) || /entier|chiffres/.test(q) ? q : q.replace(/([.?]?)\s*$/, ` (${cs} chiffres significatifs)$1`).replace(/[\s\u00a0]*(\?)? \((\d+ chiffres significatifs)\)\?$/, ' ? ($2)'));
+  const valeur = (q, label, v, unite, unites, correction, opts) => {
+    const p = Object.assign({ type: 'valeur', q, label, valeur: v, unite, unites, correction }, opts), t = affichee(p);
+    p.q = avecChiffres(q, v, lire(t), t.replace(/\D/g, '').replace(/^0+/, '').length);
+    return p;
+  };
+  const sci = (q, label, v, unite, correction, opts) => {
+    const p = Object.assign({ type: 'sci', q, label, valeur: v, unite, correction }, opts), cs = p.cs || 2;
+    p.q = avecChiffres(q, v, +v.toPrecision(cs), cs);
+    return p;
+  };
   const schema = (f, v, etiquettes, correction, opts) => Object.assign({
     type: 'schema', q: 'Place les données de l\'énoncé sur le schéma de la méthode. Les « ? » sont les grandeurs à calculer.',
     schema: window.CO.schemaDonnees(f, v, opts), etiquettes, correction }, opts);

@@ -141,6 +141,11 @@
 
   // Valeur numérique et unité : p.label, p.valeur, p.unite, p.unites (choix proposés), p.uniteFixe, p.tol, p.indice,
   // p.diag(v) : diagnostic ciblé (v convertie dans l'unité attendue)
+  // réponse affichée dans la case : le résultat arrondi que donne la correction (dernier nombre en couleur, .c), sinon la valeur
+  function affichee(p) {
+    const l = String(p.solution || p.correction || '').match(/<span class="c">[^<]*/g), t = l && /[\d\s\u00a0\u202f]*\d(,\d+)?/.exec(l[l.length - 1].slice(16));
+    return t && egal(lire(t[0]), p.valeur, p.tol) ? t[0].trim() : fmt(p.valeur);
+  }
   function pValeur(zone, p, api) {
     const U = UNITES[p.unite], liste = p.unites || ['mol', 'g', 'gmol'];
     const d = el('div', 'co-valeur', `<span class="co-lab">${p.label}</span>
@@ -185,7 +190,7 @@
     function fermer() { champ.disabled = true; bVal.disabled = true; bUnites.forEach(b => { b.disabled = true; }); }
     return {
       montrer() {
-        champ.value = fmt(p.valeur);
+        champ.value = affichee(p);
         choisie = p.unite;
         bUnites.forEach((b, k) => b.classList.toggle('actif', liste[k] === p.unite));
         fermer();
@@ -735,6 +740,6 @@
 
   window.CO = {
     COMB, MASSES, coefs, M, calculM, equation, fmt, lire, egal, UNITES, PARTIES, question, serie, indiceCombustion, menu, accueil, PLAN,
-    hasard, melanger: ER.melanger, fH, schema, schemaDonnees, confettis: ER.confettis,
+    hasard, melanger: ER.melanger, fH, schema, schemaDonnees, affichee, confettis: ER.confettis,
   };
 })();
