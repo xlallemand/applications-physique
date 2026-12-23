@@ -71,7 +71,7 @@ const G1b = [
           { melanger: false, indices: { a: CHAUD_FROID + ' Ici, l\'extérieur est le plus chaud.' }, solution: '<p>Du chaud (l\'extérieur) vers le froid (l\'intérieur) : la maison reçoit de l\'énergie.</p>' }),
         fq.nombre('Calcule l\'écart de température ΔT.', 'ΔT =', b - a, 'K', { tol: .01, aussi: [{ valeur: a - b, note: noteDTNeg(INT_EXT, EXT_INT) }],
           diag: () => 'ΔT = T<sub>chaud</sub> − T<sub>froid</sub>.',
-          solution: calc(`ΔT = T<sub>ext</sub> − T<sub>int</sub> = ${b} − ${a} = ${c((b - a) + ' K')}`) + `<p class="tt-note">(Juste aussi : ΔT = T<sub>int</sub> − T<sub>ext</sub> = ${a - b} K, si on compte le flux de l'intérieur vers l'extérieur.)</p>` }),
+          solution: calc(`ΔT = T<sub>ext</sub> − T<sub>int</sub> = ${b} − ${a} = ${c((b - a) + ' K')}`) + `<p class="tt-note">(Juste aussi : ΔT = T<sub>int</sub> − T<sub>ext</sub> = ${fmt(a - b)} K, si on compte le flux de l'intérieur vers l'extérieur.)</p>` }),
         fq.nombre('Calcule le flux thermique (2 chiffres significatifs).', 'Φ =', (b - a) / R, 'W', { rel: .03, affiche: P, aussi: [{ valeur: (a - b) / R, note: noteFluxNeg(INT_EXT, EXT_INT) }],
           diag: v => proche(Math.abs(v), (b - a) * R, .03) ? 'Φ = ΔT / R : on divise.' : 'Φ = ΔT / R.',
           solution: calc(`Φ = ${fr('ΔT', 'R<sub>th</sub>')} = ${fr(b - a, fmt(R))} ≈ ${c(P + ' W')}, de l'extérieur vers l'intérieur`) + `<p class="tt-note">(Juste aussi : Φ = −${P} W, compté de l'intérieur vers l'extérieur.)</p>` })] };
@@ -125,7 +125,7 @@ const G2 = [
   function Rcm2() {
     const [l, nom] = hasard([[390, 'cuivre'], [50, 'acier'], [200, 'aluminium']]);
     const R = 0.005 / (l * 0.01);
-    return { theme: 'Résistance thermique', enonce: `<p>Une plaque de ${nom} (λ = ${l} ${LAM}) a une surface de 100 cm<sup>2</sup> et une épaisseur de 5 mm.</p>`,
+    return { theme: 'Résistance thermique', enonce: `<p>Une plaque ${/^[aeiouy]/.test(nom) ? 'd\'' : 'de '}${nom} (λ = ${l} ${LAM}) a une surface de 100 cm<sup>2</sup> et une épaisseur de 5 mm.</p>`,
       parties: [fq.nombre('Convertis la surface en m<sup>2</sup>.', 'S =', 0.01, 'm<sup>2</sup>', { signe: false,
           diag: v => proche(v, 1) ? '1 m<sup>2</sup> = 10 000 cm<sup>2</sup> (et non 100).' : proche(v, 0.0001) ? '100 cm<sup>2</sup> = 100 × 10<sup>−4</sup> m<sup>2</sup>.' : '1 cm<sup>2</sup> = 10<sup>−4</sup> m<sup>2</sup>.', solution: calc(`S = 100 × 10<sup>−4</sup> = ${c('0,01 m<sup>2</sup>')}`) }),
         { type: 'sci', q: 'Calcule sa résistance thermique (2 chiffres significatifs).', label: 'R<sub>th</sub> =', valeur: R, unite: KW, cs: 2, rel: .05,

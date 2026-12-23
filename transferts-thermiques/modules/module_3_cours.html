@@ -96,7 +96,7 @@ function etape1(c_) {
           indices: { int: 'Le transfert va toujours du chaud vers le froid : ici, c\'est dehors qu\'il fait le plus chaud.' }, solution: '<p>Du chaud (l\'extérieur) vers le froid (l\'intérieur) : le bureau reçoit de l\'énergie.</p>' },
         { type: 'nombre', q: 'Calcule l\'écart de température ΔT.', label: 'ΔT =', valeur: te - ti, unite: 'K', tol: .01,
           aussi: [{ valeur: ti - te, note: noteDTNeg(INT_EXT, EXT_INT) }], diag: () => 'ΔT = T<sub>chaud</sub> − T<sub>froid</sub>.',
-          solution: `<p class="crs-calc">ΔT = T<sub>ext</sub> − T<sub>int</sub> = ${te} − ${ti} = ${c((te - ti) + ' K')}</p><p class="tt-note">(Juste aussi : ΔT = T<sub>int</sub> − T<sub>ext</sub> = ${ti - te} K, si on compte le flux de l'intérieur vers l'extérieur.)</p>` },
+          solution: `<p class="crs-calc">ΔT = T<sub>ext</sub> − T<sub>int</sub> = ${te} − ${ti} = ${c((te - ti) + ' K')}</p><p class="tt-note">(Juste aussi : ΔT = T<sub>int</sub> − T<sub>ext</sub> = ${fmt(ti - te)} K, si on compte le flux de l'intérieur vers l'extérieur.)</p>` },
         { type: 'nombre', q: 'Calcule le flux thermique (3 chiffres significatifs).', label: 'Φ =', valeur: (te - ti) / R4, unite: 'W', rel: .01, affiche: fmt(r3((te - ti) / R4)),
           aussi: [{ valeur: (ti - te) / R4, note: noteFluxNeg(INT_EXT, EXT_INT) }],
           diag: v => proche(v, (te - ti) * R4, .02) || proche(-v, (te - ti) * R4, .02) ? 'On divise : Φ = ΔT / R<sub>th</sub>.' : 'Φ = ΔT / R<sub>th</sub>.',

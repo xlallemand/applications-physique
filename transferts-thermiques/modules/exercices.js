@@ -235,7 +235,7 @@
 
     /* ============================ EXERCICE 17 ============================ */
     { id: '17', groupe: 'parois', titre: 'Exercice 17 p. 77 : verre ou Altuglas ?', desc: 'Deux plaques pour une fenêtre de 1,8 m².',
-      contexte: `<p class="er-contexte">Pour réaliser la partie transparente d'une fenêtre de 1,8 m<sup>2</sup>, on envisage deux matériaux : le verre et le PPMA. Le PPMA (polyméthacrylate de méthyle) est connu sous le nom de la marque déposée Altuglas®.</p>
+      contexte: `<p class="er-contexte">Pour réaliser la partie transparente d'une fenêtre de 1,8 m<sup>2</sup>, on envisage deux matériaux : le verre et le PMMA. Le PMMA (polyméthacrylate de méthyle) est connu sous le nom de la marque déposée Altuglas®.</p>
         <ul class="tt-donnees"><li>a) Entre une plaque de verre et une plaque d'Altuglas® de même épaisseur, laquelle a la plus grande résistance thermique ? Justifier la réponse.</li>
         <li>b) Calculer la résistance thermique R<sub>verre</sub> d'une plaque de verre d'épaisseur 12 mm.</li><li>c) Calculer la résistance thermique R<sub>Altuglas</sub> d'une plaque d'Altuglas® d'épaisseur 4 mm.</li>
         <li>d) Quel est, de ces deux plaques, le meilleur isolant thermique ?</li></ul>

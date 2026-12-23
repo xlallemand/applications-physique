@@ -88,7 +88,7 @@ function etape2(c_) {
         diag: v => proche(v, x - y) ? 'Le côté chaud est l\'extérieur : ΔT = T<sub>chaud</sub> − T<sub>froid</sub> est positif.' : 'ΔT = T<sub>chaud</sub> − T<sub>froid</sub>.',
         solution: `<p class="crs-calc">ΔT = ${y} − ${x} = ${c(fmt(y - x) + ' K')}</p>` }] },
     QCM('En kelvins ?', '', `Un écart de température vaut ΔT = ${d} °C. Combien vaut-il en kelvins ?`,
-      [o('ok', `${d} K`), o('a', `${d + 273} K`), o('b', `${d - 273} K`)], 'ok',
+      [o('ok', `${d} K`), o('a', `${d + 273} K`), o('b', `${fmt(d - 273)} K`)], 'ok',
       { a: 'On ajoute 273 à une température, pas à un écart : les « + 273 » des deux températures s\'annulent.', b: 'Un écart garde la même valeur : on n\'ajoute ni ne retire 273.' },
       `<p>ΔT = ${d} K : une différence de température a la même valeur en K et en °C.</p>`),
   ]);

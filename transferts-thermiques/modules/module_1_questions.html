@@ -93,14 +93,14 @@ const SITUATIONS = [
 ];
 const MODES = [o('cond', 'conduction'), o('conv', 'convection'), o('ray', 'rayonnement')];
 const DEF = {
-  cond: 'conduction : dans un solide (ou entre solides qui se touchent), de proche en proche, sans déplacement de matière',
-  conv: 'convection : un fluide (air, eau) se déplace et transporte l\'énergie',
-  ray: 'rayonnement : l\'énergie arrive sans support matériel, même à travers le vide',
+  cond: 'La conduction : dans un solide (ou entre solides qui se touchent), de proche en proche, sans déplacement de matière',
+  conv: 'La convection : un fluide (air, eau) se déplace et transporte l\'énergie',
+  ray: 'Le rayonnement : l\'énergie arrive sans support matériel, même à travers le vide',
 };
 const G3 = SITUATIONS.map(s => function mode() {
   const ind = {};
-  MODES.forEach(m => { if (m.id !== s[0]) ind[m.id] = `La ${DEF[m.id]}. Est-ce le cas ici ?`; });
-  return { theme: 'Mode de transfert', enonce: `<p>${s[1]}</p>`, parties: [fq.choix('Par quel mode se fait le transfert thermique ?', MODES, s[0], { melanger: false, indices: ind, solution: `<p>C'est la ${DEF[s[0]]}.</p>` })] };
+  MODES.forEach(m => { if (m.id !== s[0]) ind[m.id] = `${DEF[m.id]}. Est-ce le cas ici ?`; });
+  return { theme: 'Mode de transfert', enonce: `<p>${s[1]}</p>`, parties: [fq.choix('Par quel mode se fait le transfert thermique ?', MODES, s[0], { melanger: false, indices: ind, solution: `<p>C'est ${DEF[s[0]].charAt(0).toLowerCase() + DEF[s[0]].slice(1)}.</p>` })] };
 });
 
 /* ---------- Groupe 4 : sens du transfert ---------- */
@@ -114,9 +114,9 @@ const G4 = [
           solution: `<p>${ti > te ? `${fmt(ti)} °C > ${fmt(te)} °C` : `${fmt(te)} °C > ${fmt(ti)} °C`} : du chaud vers le froid, donc ${bon === 'ie' ? 'de l\'intérieur vers l\'extérieur' : 'de l\'extérieur vers l\'intérieur'}.</p>` })] };
   },
   function boisson() {
-    const [obj, t, amb] = hasard([['une canette', 5, 22], ['un bol de soupe', 70, 20], ['un glaçon', -18, 20], ['une tasse de café', 80, 19]]);
+    const [un, obj, t, amb] = hasard([['une canette', 'la canette', 5, 22], ['un bol de soupe', 'le bol de soupe', 70, 20], ['un glaçon', 'le glaçon', -18, 20], ['une tasse de café', 'la tasse de café', 80, 19]]);
     const froid = t < amb;
-    return { theme: 'Sens du transfert', enonce: `<p>Tu poses ${obj} à ${fmt(t)} °C sur une table, dans une pièce à ${amb} °C.</p>`,
+    return { theme: 'Sens du transfert', enonce: `<p>Tu poses ${un} à ${fmt(t)} °C sur une table, dans une pièce à ${amb} °C.</p>`,
       parties: [fq.choix('Que se passe-t-il ?', [o('ok', froid ? `la pièce cède de l'énergie à ${obj}, qui se réchauffe` : `${obj} cède de l'énergie à la pièce et se refroidit`),
         o('a', froid ? `${obj} cède du « froid » à la pièce` : `la pièce cède de l'énergie à ${obj}`), o('b', 'rien : les températures ne changent pas')], 'ok',
         { colonne: true, indices: { a: froid ? 'Le « froid » ne se transfère pas : c\'est l\'énergie qui va du chaud vers le froid.' : 'L\'énergie va du plus chaud vers le plus froid.', b: 'Deux corps à des températures différentes échangent de l\'énergie.' },
