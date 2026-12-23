@@ -86,6 +86,7 @@
   // =============================================
   // GENERATE QUESTIONS (10 questions tirées au hasard)
   // =============================================
+  const ECART_MIN = 0.2;                                   // écart minimal entre les potentiels des deux couples (V)
   function genQuestions() {
     const HINT_TYPES = shuffle([
       'meter','electrons','current','polarity','half_eqs_placed',
@@ -99,9 +100,11 @@
 
     for (let i = 0; i < 10; i++) {
       const a = pool[i % n];
-      let bIdx = (i + 2 + Math.floor(Math.random()*(n-3))) % n;
-      if (pool[bIdx].id === a.id) bIdx = (bIdx+1) % n;
-      const b = pool[bIdx];
+      // autre couple : potentiels distants d'au moins 0,2 V (sinon le sens de la pile dépendrait des
+      // concentrations, qui ne sont pas données : étain-plomb, zinc-chrome…), et pile pas encore tirée
+      const loin = pool.filter(c => c.id !== a.id && Math.abs(c.E0 - a.E0) >= ECART_MIN - 1e-9);
+      const neuves = loin.filter(c => !questions.some(q => [q.anode.id, q.cathode.id].includes(a.id) && [q.anode.id, q.cathode.id].includes(c.id)));
+      const b = shuffle(neuves.length ? neuves : loin)[0];
 
       let anodeCouple, cathodeCouple;
       if (a.E0 < b.E0) { anodeCouple = a; cathodeCouple = b; }
