@@ -604,6 +604,7 @@
           ret.innerHTML = '<p class="ph-ok">✓ Juste</p>';
         } else ret.innerHTML = '';
         finies++;
+        if (cb.apres) cb.apres(etat);      // exercices : garde les questions déjà faites
         if (finies < n) {
           // partie suivante (déjà affichée si tout le cours est déplié)
           if (!deplie && rendues < n) {
@@ -619,7 +620,21 @@
       }
     }
     if (mode === 'cours') vivants.add(inst);
+    // exercice repris en route (q.reprise : détails des questions déjà faites) : elles sont repliées, avec leur correction
+    const deja = (q.reprise || []).slice(0, n - 1);
+    if (deja.length) {
+      const d = el('details', 'ph-faites', `<summary>${deja.length > 1 ? `Questions 1 ${deja.length > 2 ? 'à' : 'et'} ${deja.length}` : 'Question 1'} : déjà fait (revoir)</summary>`);
+      zone.appendChild(d);
+      deja.forEach(x => {
+        const p = q.parties[rendues++], bon = p.options && p.options.find(y => y.id === p.bonne);
+        const c = el('div', 'ph-partie', `${p.q ? `<div class="ph-partie-q">${p.q}</div>` : ''}<div class="ph-partie-fig"></div><div class="callout er-retour ph-solution"><p><b>Correction</b></p><div>${p.solution || p.correction || (bon ? `<p>${bon.label}</p>` : '<p>Question déjà faite.</p>')}</div></div>`);
+        d.appendChild(c);
+        if (p.figure) p.figure(c.querySelector('.ph-partie-fig'));
+        finies++; etat.erreurs += x.erreurs; etat.vue = etat.vue || x.vue; etat.details.push(x);
+      });
+    }
     partie();
+    if (deja.length) setTimeout(() => zone.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
     if (mode === 'cours' && window.AP.tout) inst.deplier();
   }
 
@@ -630,23 +645,53 @@
      opts.niveaux = [{ id, nom }] (facultatif) : un bouton par niveau à la place
      de « Commencer » ; questions(niv) reçoit l'id du niveau choisi.
      ============================================================ */
+  /* Série commencée, gardée dans le navigateur (clé analyse-physique-series) : { g : graine du tirage, r : points obtenus, niv }.
+     Avec la même graine, opts.questions() refait exactement le même tirage. */
+  const CLE_SERIES = 'analyse-physique-series', PAGE_SERIE = location.pathname.split('/').pop().replace('.html', '');
+  function lireSerie() {
+    try { const x = (JSON.parse(localStorage.getItem(CLE_SERIES)) || {})[PAGE_SERIE]; return x && Array.isArray(x.r) && x.r.length ? x : null; } catch (e) { return null; }
+  }
+  function garderSerie(x) {
+    try {
+      const r = JSON.parse(localStorage.getItem(CLE_SERIES)) || {};
+      if (x) r[PAGE_SERIE] = x; else delete r[PAGE_SERIE];
+      localStorage.setItem(CLE_SERIES, JSON.stringify(r));
+    } catch (e) { /* stockage indisponible : rien à faire */ }
+  }
+  // f() avec un hasard reproductible (graine g)
+  function avecGraine(g, f) {
+    const alea = Math.random;
+    let s = g >>> 0;
+    Math.random = () => { s = (s + 0x6D2B79F5) >>> 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    try { return f(); } finally { Math.random = alea; }
+  }
   function serie(opts) {
     const app = opts.app;
-    let qs = [], idx = 0, score = 0, recap = [], niv = null;
+    let qs = [], idx = 0, score = 0, recap = [], niv = null, graine = 0;
     const nomNiv = () => (opts.niveaux.find(n => n.id === niv) || {}).nom;
     const pts = v => `${v} pt${v > 1 ? 's' : ''}`;
 
     function intro() {
+      // série commencée et pas finie : on refait le même tirage
+      let deja = lireSerie(), qd = [];
+      if (deja) { qd = avecGraine(deja.g, () => opts.questions(deja.niv)); if (deja.r.length >= qd.length) deja = null; }
       app.innerHTML = `<div class="er-card"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">${opts.titre}</h2>${opts.intro || ''}
         <div class="cle" style="margin:14px 0"><p><b class="cle-titre">Barème</b> · ${opts.nombre || 10} questions, notées sur 20 :</p>
           <ul class="er-liste"><li><b>2 points</b> si tout est juste du premier coup ;</li><li><b>1 point</b> si tu y arrives après au moins une erreur ;</li><li><b>0 point</b> si tu affiches la réponse.</li></ul></div>
+        ${deja ? `<p class="ph-partie-q">Tu en étais à la question ${deja.r.length + 1} sur ${qd.length}.</p>
+          <div class="er-actions" style="margin-bottom:14px"><button type="button" class="btn-primary" data-a="reprendre">Reprendre à la question ${deja.r.length + 1} →</button></div>` : ''}
         ${opts.niveaux ? `<p><b>Choisis ton niveau :</b></p><div class="er-actions bf-niveaux">${opts.niveaux.map(n => `<button type="button" class="btn-primary" data-niv="${n.id}">${n.nom} →</button>`).join('')}</div>`
-          : '<button type="button" class="btn-primary" data-a="go">Commencer →</button>'}</div>`;
+          : `<button type="button" class="${deja ? 'btn-secondary' : 'btn-primary'}" data-a="go">${deja ? '↺ Commencer une nouvelle série' : 'Commencer →'}</button>`}</div>`;
       if (opts.niveaux) app.querySelectorAll('[data-niv]').forEach(b => { b.onclick = () => { niv = b.dataset.niv; demarrer(); }; });
       else app.querySelector('[data-a="go"]').onclick = demarrer;
+      if (deja) app.querySelector('[data-a="reprendre"]').onclick = () => {
+        qs = qd; niv = deja.niv || null; graine = deja.g; idx = deja.r.length;
+        recap = deja.r.map((p, k) => ({ n: k + 1, p })); score = deja.r.reduce((s, p) => s + p, 0);
+        afficher();
+      };
       window.scrollTo(0, 0);
     }
-    function demarrer() { qs = opts.questions(niv); idx = 0; score = 0; recap = []; afficher(); }
+    function demarrer() { garderSerie(null); graine = Math.floor(Math.random() * 4294967296); qs = avecGraine(graine, () => opts.questions(niv)); idx = 0; score = 0; recap = []; afficher(); }
 
     function afficher() {
       if (idx >= qs.length) return fin();
@@ -672,6 +717,7 @@
       question(app.querySelector('[data-a="parties"]'), q, {
         fin(p) {
           score += p; recap.push({ n: idx + 1, p });
+          garderSerie(recap.length < qs.length ? { g: graine, r: recap.map(x => x.p), niv } : null);
           app.querySelector('[data-a="score"]').textContent = pts(score);
           const titre = p === 2 ? 'Bravo, juste du premier coup !' : p === 1 ? 'C\'est juste, après au moins une erreur.' : 'La réponse a été affichée.';
           app.querySelector('[data-a="retour"]').innerHTML = `<div class="${p ? 'callout-success' : 'callout'} er-retour ph-bilan"><p><b class="${p ? 'er-ok' : ''}">${titre}</b> +${pts(p)}</p>${q.bilan ? `<p>${q.bilan}</p>` : ''}</div>`;
