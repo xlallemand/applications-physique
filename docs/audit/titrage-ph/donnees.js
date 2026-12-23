@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "titrage-ph",
  "titre": "Audit : TP : titrage pH-métrique du Destop",
  "date": "22/12/2026, branche TSpe",
- "resume": "<p>TP complet et rigoureux, de la dilution à la compatibilité, avec des diagnostics précis et aucune erreur de chimie relevée. Trois ajustements utiles, tous rapides.</p><p><b>5 propositions</b> (TP-01 à TP-05). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>5 modifications réalisées</b>. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : aucune erreur sur les 8 pages à 390 et 1280 px, module 4 fait en entier aux deux largeurs (mauvaise réponse d'abord). L'application « Titrages », qui partage le montage, a été rouverte : aucune erreur. Non testé : téléphone réel, Safari sur iPhone.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture des 7 pages, des choix proposés et des messages d'erreur dans le code.",
   "Calculs vérifiés : dilution, c<sub>0</sub>, c<sub>D</sub>, titre massique, écart-type avec n − 1, u(t) = σ/√n, compatibilité.",
@@ -21,11 +21,12 @@ window.AUDIT = {
    "prop": "Après u(t), une étape « Écris le résultat » : choisir le bon nombre de décimales parmi trois écritures, puis l'ajouter au compte rendu.",
    "ou": "module_4_incertitudes.html",
    "page": "modules/module_4_incertitudes.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "fc0e32a",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Après u(t) : « Écris le résultat : combien de décimales garder pour t ? », trois écritures mélangées. Règle suivie : u(t) à 2 chiffres significatifs (comme dans l'application « Incertitudes »), t au même nombre de décimales, par exemple t = 5,92 % avec u(t) = 0,14 %. Le résultat est ajouté au compte rendu."
   },
   {
    "id": "TP-02",
@@ -37,11 +38,12 @@ window.AUDIT = {
    "prop": "Une phrase sous le tableau : « on garde un chiffre de plus pour les calculs statistiques, on arrondit à la fin ».",
    "ou": "module_4_incertitudes.html",
    "page": "modules/module_4_incertitudes.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "7bd0be3",
+   "avant": "captures/02.jpg",
+   "apres": "captures/02-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Phrase sous le tableau, avec le titre que l'élève a écrit au module 3."
   },
   {
    "id": "TP-03",
@@ -53,11 +55,12 @@ window.AUDIT = {
    "prop": "Mélanger aussi les choix du module 1.",
    "ou": "tph.js (TPH.qcm)",
    "page": "modules/module_1a_dilution.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "8f3b7ca",
+   "avant": "captures/03.jpg",
+   "apres": "captures/03-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Tous les choix du module 1 sont mélangés. « Compatible / non compatible » (module 4) garde son ordre."
   },
   {
    "id": "TP-04",
@@ -69,11 +72,12 @@ window.AUDIT = {
    "prop": "Agrandir ces textes sur petit écran (une graduation chiffrée sur deux).",
    "ou": "tph.js, assets/titrage.js",
    "page": "modules/module_2_titrage.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "8b3adbf",
+   "avant": "captures/04.jpg",
+   "apres": "captures/04-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Sur téléphone, seules les graduations 0, 10 et 20 mL sont chiffrées, en gros. Verrerie agrandie."
   },
   {
    "id": "TP-05",
@@ -85,11 +89,13 @@ window.AUDIT = {
    "prop": "Correction automatique des fichiers.",
    "ou": "module_3c_titre.html, module_4_incertitudes.html, tph.js",
    "page": "modules/module_3c_titre.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "83d3086 23926f5",
+   "avant": "captures/05.jpg",
+   "apres": "captures/05-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "199 espaces corrigées, plus les « V = … mL » du montage partagé."
   }
- ]
+ ],
+ "phase": "resultat"
 };

@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "titrage-conductimetrique",
  "titre": "Audit : titrage conductimétrique",
  "date": "22/12/2026, branche TSpe",
- "resume": "<p>Excellente animation : les ions de la loupe, le tableau et la loi de Kohlrausch mènent pas à pas à l'allure de la courbe. Tout est juste ; les gains sont sur téléphone et dans l'exploitation de la courbe.</p><p><b>3 propositions</b> (TC-01 à TC-03). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>2 modifications réalisées</b>. Refusée, donc non appliquée : TC-01. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : aucune erreur, trois titrages versés en entier jusqu'à 20 mL (mode Démonstration) à 360 et 390 px, un à 1280 px. Mode « À toi » : ouvert sans erreur, non refait en entier. Non testé : téléphone réel, Safari sur iPhone.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture de tous les textes, des choix et des messages d'erreur des 4 titrages dans le code (bonnes réponses mélangées, mauvais choix tous expliqués).",
   "Conductivités molaires ioniques et sommes des coefficients directeurs vérifiées.",
@@ -41,7 +41,8 @@ window.AUDIT = {
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Dès les premiers 2 mL versés, une petite courbe σ = f(V) prend la place du montage, avec la valeur de σ et V<sub>E</sub>. Le montage reste visible avant de verser. La grande courbe est toujours en dessous."
   },
   {
    "id": "TC-03",
@@ -57,7 +58,8 @@ window.AUDIT = {
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Sur téléphone, le montage ne porte plus que V et σ, en gros. Le tableau tient en entier dès 360 px."
   }
  ]
 };
