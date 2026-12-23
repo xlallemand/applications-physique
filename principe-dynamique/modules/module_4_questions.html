@@ -26,7 +26,7 @@
    Σ F / m confondus, frottements ajoutés au lieu d'être retirés,
    <span class="vec-nom">a</span> dans le sens de la plus petite force.
    ============================================================ */
-const { o, fq, fmt, fr, sci, hasard, melanger, proche, nomV, partieResultante } = PFD;
+const { o, fq, fmt, fr, sci, hasard, melanger, proche, nomV, partieResultante, eg } = PFD;
 const calc = h => `<p class="ph-calc">${h}</p>`;
 const c = h => `<span class="c">${h}</span>`;
 const r3 = v => +v.toPrecision(3);
@@ -55,7 +55,7 @@ const G2 = [
     const [F, m] = hasard([[3000, 1200], [6660, 600], [150, 75], [9000, 1500], [0.115, 0.046]]);
     return { theme: 'a = Σ F / m', enonce: `<p>La résultante des forces sur un système de ${fmt(m)} kg vaut ${fmt(F)} N.</p>`,
       parties: [fq.nombre('Calcule son accélération (3 chiffres significatifs).', 'a =', F / m, MS2, { signe: false, rel: .01, affiche: fmt(r3(F / m)),
-        diag: v => proche(v, F * m, .02) ? 'a = Σ F / m : on divise.' : proche(v, m / F, .02) ? 'Rapport inversé : a = Σ F / m.' : 'a = Σ F / m.', solution: calc(`a = ${fr('Σ F', 'm')} = ${fr(fmt(F), fmt(m))} ≈ ${c(fmt(r3(F / m)) + ' ' + MS2)}`) })] };
+        diag: v => proche(v, F * m, .02) ? 'a = Σ F / m : on divise.' : proche(v, m / F, .02) ? 'Rapport inversé : a = Σ F / m.' : 'a = Σ F / m.', solution: calc(`a = ${fr('Σ F', 'm')} = ${fr(fmt(F), fmt(m))} ${eg(F / m)} ${c(fmt(r3(F / m)) + ' ' + MS2)}`) })] };
   },
   function masse() {
     const [F, a] = hasard([[2400, 2], [8510, 11.5], [60000, 6]]);
@@ -78,7 +78,7 @@ const G3 = [
     return { theme: 'Frottements', enonce: `<p>Une balle de ${fmt(m * 1000)} g roule sur l'herbe : sa vitesse passe de ${v0} m/s à 0 en ${t} s. Le poids et la réaction du sol se compensent ; seuls les frottements <span class="vec-nom">f</span> ralentissent la balle.</p>`,
       parties: [fq.nombre('Calcule la valeur de l\'accélération.', 'a =', a, MS2, { signe: false, rel: .01, diag: x => proche(x, -a, .02) ? 'Pour la valeur, garde le nombre positif.' : 'a = |Δv| / Δt.', solution: calc(`a = ${fr(v0, t)} = ${c(fmt(r3(a)) + ' ' + MS2)}`) }),
         fq.nombre('Calcule la valeur des frottements (3 chiffres significatifs).', 'f =', f, 'N', { signe: false, rel: .01, affiche: fmt(r3(f)),
-          diag: x => proche(x, m * 1000 * a, .02) ? 'Convertis la masse en kg.' : 'Σ F = f = m × a.', solution: calc(`<span class="vec-nom">P</span> + <span class="vec-nom">R</span><sub>N</sub> = <span class="vec-nom">0</span> donc Σ F = f = m a = ${fmt(m)} × ${fmt(r3(a))} ≈ ${c(fmt(r3(f)) + ' N')}`) })] };
+          diag: x => proche(x, m * 1000 * a, .02) ? 'Convertis la masse en kg.' : 'Σ F = f = m × a.', solution: calc(`<span class="vec-nom">P</span> + <span class="vec-nom">R</span><sub>N</sub> = <span class="vec-nom">0</span> donc Σ F = f = m a = ${fmt(m)} × ${fmt(r3(a))} ${eg(f)} ${c(fmt(r3(f)) + ' N')}`) })] };
   },
 ];
 

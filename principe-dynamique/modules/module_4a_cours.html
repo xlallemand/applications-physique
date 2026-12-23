@@ -33,7 +33,7 @@
    m × a et ΣF / m confondus.
    ============================================================ */
 const { fmt, sci, hasard, melanger, exemple } = COURS;
-const { o, fr, proche, nomV, sceneRemplie, diagrammeDe, partieResultante, partieAcc, SITUATIONS } = PFD;
+const { o, fr, proche, nomV, sceneRemplie, diagrammeDe, partieResultante, partieAcc, SITUATIONS, eg } = PFD;
 const c = h => `<span class="c">${h}</span>`;
 const r3 = v => +v.toPrecision(3);
 const MS2 = 'm·s<sup>−2</sup>', SF = 'Σ <span class="vec-nom">F</span>';
@@ -51,10 +51,10 @@ function etape1(c_) {
   c_.aToi(carte, [
     { titre: 'Une résultante', enonce: `<p>Un système de masse ${fmt(m1)} kg a une accélération de ${fmt(a1)} ${MS2}.</p>`,
       parties: [{ type: 'nombre', q: 'Calcule la valeur de la résultante des forces (3 chiffres significatifs).', label: 'Σ F =', valeur: m1 * a1, unite: 'N', signe: false, rel: .01, affiche: fmt(r3(m1 * a1)),
-        diag: v => proche(v, m1 / a1, .02) || proche(v, a1 / m1, .02) ? 'Σ F = m × a : on multiplie.' : 'Σ F = m × a.', solution: `<p class="crs-calc">Σ F = m × a = ${fmt(m1)} × ${fmt(a1)} ≈ ${c(fmt(r3(m1 * a1)) + ' N')}</p>` }] },
+        diag: v => proche(v, m1 / a1, .02) || proche(v, a1 / m1, .02) ? 'Σ F = m × a : on multiplie.' : 'Σ F = m × a.', solution: `<p class="crs-calc">Σ F = m × a = ${fmt(m1)} × ${fmt(a1)} ${eg(m1 * a1)} ${c(fmt(r3(m1 * a1)) + ' N')}</p>` }] },
     { titre: 'Une accélération', enonce: `<p>La résultante des forces sur un système de ${fmt(m2)} kg vaut ${fmt(F2)} N.</p>`,
       parties: [{ type: 'nombre', q: 'Calcule son accélération (3 chiffres significatifs).', label: 'a =', valeur: F2 / m2, unite: MS2, signe: false, rel: .01, affiche: fmt(r3(F2 / m2)),
-        diag: v => proche(v, F2 * m2, .02) ? 'Σ F = m a donc a = Σ F / m : on divise.' : proche(v, m2 / F2, .02) ? 'Rapport inversé : a = Σ F / m.' : 'a = Σ F / m.', solution: `<p class="crs-calc">a = ${fr('Σ F', 'm')} = ${fr(fmt(F2), fmt(m2))} ≈ ${c(fmt(r3(F2 / m2)) + ' ' + MS2)}</p>` }] },
+        diag: v => proche(v, F2 * m2, .02) ? 'Σ F = m a donc a = Σ F / m : on divise.' : proche(v, m2 / F2, .02) ? 'Rapport inversé : a = Σ F / m.' : 'a = Σ F / m.', solution: `<p class="crs-calc">a = ${fr('Σ F', 'm')} = ${fr(fmt(F2), fmt(m2))} ${eg(F2 / m2)} ${c(fmt(r3(F2 / m2)) + ' ' + MS2)}</p>` }] },
     { titre: 'Une masse en tonnes', enonce: `<p>Un avion de ${mt} tonnes démarre avec une accélération de ${fmt(a3)} ${MS2}.</p>`,
       parties: [{ type: 'sci', q: 'Calcule la résultante des forces (3 chiffres significatifs).', label: 'Σ F =', valeur: mt * 1000 * a3, unite: 'N', cs: 3, rel: .01,
         diag: v => proche(v, mt * a3, .02) ? `Convertis la masse en kg : ${mt} t = ${fmt(mt * 1000)} kg.` : 'Σ F = m × a, m en kg.', solution: `<p class="crs-calc">Σ F = ${fmt(mt)} × 10<sup>3</sup> kg × ${fmt(a3)} ${MS2} = ${c(sci(mt * 1000 * a3, 3) + ' N')}</p>` }] },

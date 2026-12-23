@@ -35,7 +35,7 @@
    Δt et Δv inversés.
    ============================================================ */
 const { fmt, hasard, melanger, exemple } = COURS;
-const { o, fr, proche } = PFD;
+const { o, fr, proche, eg } = PFD;
 const c = h => `<span class="c">${h}</span>`;
 const r3 = v => +v.toPrecision(3);
 const MS2 = 'm·s<sup>−2</sup>';
@@ -57,7 +57,7 @@ function etape1(c_) {
         diag: v => proche(v, t1 / v1, .02) ? 'Rapport inversé : a = Δv / Δt.' : proche(v, v1 * t1) ? 'On divise : a = Δv / Δt.' : 'a = Δv / Δt.', solution: `<p class="crs-calc">a = ${fr(v1 + ' − 0', t1)} = ${c(fmt(r3(v1 / t1)) + ' ' + MS2)}</p>` }] },
     { titre: 'Une vitesse de départ', enonce: `<p>Un cycliste passe de ${va} m/s à ${vb} m/s en ${t2} s.</p>`,
       parties: [{ type: 'nombre', q: 'Calcule son accélération (3 chiffres significatifs).', label: 'a =', valeur: (vb - va) / t2, unite: MS2, signe: false, rel: .01, affiche: fmt(r3((vb - va) / t2)),
-        diag: v => proche(v, vb / t2, .02) ? `Δv = v<sub>fin</sub> − v<sub>début</sub> = ${vb} − ${va}.` : proche(v, (vb + va) / t2, .02) ? 'Δv est une différence.' : 'a = (v<sub>fin</sub> − v<sub>début</sub>) / Δt.', solution: `<p class="crs-calc">a = ${fr(vb + ' − ' + va, t2)} ≈ ${c(fmt(r3((vb - va) / t2)) + ' ' + MS2)}</p>` }] },
+        diag: v => proche(v, vb / t2, .02) ? `Δv = v<sub>fin</sub> − v<sub>début</sub> = ${vb} − ${va}.` : proche(v, (vb + va) / t2, .02) ? 'Δv est une différence.' : 'a = (v<sub>fin</sub> − v<sub>début</sub>) / Δt.', solution: `<p class="crs-calc">a = ${fr(vb + ' − ' + va, t2)} ${eg((vb - va) / t2)} ${c(fmt(r3((vb - va) / t2)) + ' ' + MS2)}</p>` }] },
     { titre: 'Un freinage', enonce: `<p>Un véhicule passe de ${vd} m/s à l'arrêt en ${td} s.</p>`,
       parties: [{ type: 'nombre', q: 'Calcule Δv / Δt, avec son signe.', label: 'a =', valeur: -vd / td, unite: MS2,
         diag: v => proche(v, vd / td) ? 'Δv = v<sub>fin</sub> − v<sub>début</sub> = 0 − ' + vd + ' : le résultat est négatif.' : 'a = (0 − ' + vd + ') / ' + td + '.', solution: `<p class="crs-calc">a = ${fr('0 − ' + vd, td)} = ${c(fmt(-vd / td) + ' ' + MS2)}</p><p>Négatif : le véhicule ralentit ; la valeur de l'accélération est ${fmt(vd / td)} ${MS2}.</p>` }] },
@@ -81,7 +81,7 @@ function etape2(c_) {
     { titre: 'Une accélération', enonce: `<p>Une voiture passe de 0 à ${kmh2} km/h en ${t2} s.</p>`,
       parties: [{ type: 'nombre', q: 'Calcule son accélération (3 chiffres significatifs).', label: 'a =', valeur: kmh2 / 3.6 / t2, unite: MS2, signe: false, rel: .01, affiche: fmt(r3(kmh2 / 3.6 / t2)),
         diag: v => proche(v, kmh2 / t2, .02) ? `Convertis d'abord la vitesse en m/s : ${kmh2} km/h = ${fmt(r3(kmh2 / 3.6))} m/s.` : proche(v, kmh2 * 3.6 / t2, .02) ? 'Des km/h aux m/s, on divise par 3,6.' : 'a = Δv / Δt, v en m/s.',
-        solution: `<p class="crs-calc">v = ${fr(kmh2, '3,6')} ≈ ${fmt(r3(kmh2 / 3.6))} m/s ; a = ${fr(fmt(r3(kmh2 / 3.6)), t2)} ≈ ${c(fmt(r3(kmh2 / 3.6 / t2)) + ' ' + MS2)}</p>` }] },
+        solution: `<p class="crs-calc">v = ${fr(kmh2, '3,6')} ${eg(kmh2 / 3.6)} ${fmt(r3(kmh2 / 3.6))} m/s ; a = ${fr(fmt(r3(kmh2 / 3.6)), t2)} ${eg(kmh2 / 3.6 / t2)} ${c(fmt(r3(kmh2 / 3.6 / t2)) + ' ' + MS2)}</p>` }] },
   ]);
   return carte;
 }

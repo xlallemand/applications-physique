@@ -32,7 +32,7 @@
    Erreurs diagnostiquées : Σ F et m inversés, masse en g non convertie.
    ============================================================ */
 const { fmt, hasard, melanger, exemple } = COURS;
-const { o, fr, proche } = PFD;
+const { o, fr, proche, eg } = PFD;
 const c = h => `<span class="c">${h}</span>`;
 const r3 = v => +v.toPrecision(3);
 const MS2 = 'm·s<sup>−2</sup>';
@@ -53,7 +53,7 @@ function etape1(c_) {
         diag: v => proche(v, F1 * m1, .02) ? 'On divise : a = Σ F / m.' : proche(v, m1 / F1, .02) ? 'Rapport inversé : a = Σ F / m.' : 'a = Σ F / m.', solution: `<p class="crs-calc">a = ${fr(fmt(F1), fmt(m1))} = ${c(fmt(r3(F1 / m1)) + ' ' + MS2)}</p>` }] },
     { titre: 'Une masse en grammes', enonce: `<p>La résultante des forces sur une balle de ${mg} g vaut ${fmt(F2)} N.</p>`,
       parties: [{ type: 'nombre', q: 'Calcule son accélération (3 chiffres significatifs).', label: 'a =', valeur: F2 / (mg / 1000), unite: MS2, signe: false, rel: .01, affiche: fmt(r3(F2 / (mg / 1000))),
-        diag: v => proche(v, F2 / mg, .02) ? `Convertis la masse en kg : ${mg} g = ${fmt(mg / 1000)} kg.` : 'a = Σ F / m, avec m en kg.', solution: `<p class="crs-calc">m = ${mg} g = ${fmt(mg / 1000)} kg ; a = ${fr(fmt(F2), fmt(mg / 1000))} ≈ ${c(fmt(r3(F2 / (mg / 1000))) + ' ' + MS2)}</p>` }] },
+        diag: v => proche(v, F2 / mg, .02) ? `Convertis la masse en kg : ${mg} g = ${fmt(mg / 1000)} kg.` : 'a = Σ F / m, avec m en kg.', solution: `<p class="crs-calc">m = ${mg} g = ${fmt(mg / 1000)} kg ; a = ${fr(fmt(F2), fmt(mg / 1000))} ${eg(F2 / (mg / 1000))} ${c(fmt(r3(F2 / (mg / 1000))) + ' ' + MS2)}</p>` }] },
   ]);
   return carte;
 }
