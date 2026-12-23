@@ -5,7 +5,7 @@
      d'électrons donné : composer la configuration, puis les électrons de valence) ; de la configuration à Z
      et à l'élément ; électrons de valence d'une configuration donnée.
    AT.questionsIons()     module 4 : ions et composés ioniques
-     prévoir l'ion stable ; cet ion existe-t-il ? ; protons, électrons, neutrons d'un ion (et l'inverse) ;
+     prévoir l'ion stable ; cet ion est-il stable ? ; protons, électrons, neutrons d'un ion (et l'inverse) ;
      charge en e puis en coulombs ; atome, molécule, cation ou anion ; noms et formules des ions à connaître ;
      composés ioniques (formule, nom, ion manquant).
    Chaque question est une fabrique : nouvelles valeurs et nouveaux distracteurs à chaque appel.
@@ -260,14 +260,14 @@
     return { theme: 'Prévoir l\'ion stable', enonce: titre, parties };
   }
 
-  // Cet ion existe-t-il ? configuration de l'ion, puis oui / non avec la raison
+  // Cet ion est-il stable ? configuration de l'ion, puis oui / non avec la raison
   const IONS_TESTES = [[11, -1], [11, 1], [9, -2], [9, -1], [9, 1], [13, 2], [13, 3], [13, -3], [8, -1], [8, -2], [12, 1], [12, 2], [3, -1], [3, 2], [3, 1], [17, -1], [17, 1], [16, -2], [16, -1], [4, 2], [4, 1]];
   function qExiste(z, q) {
     const el = E(z), n = z - q, gn = ATOME.gazNoble(n), oui = !!gn;
     const ion = f(el.sym, q);
     return {
-      theme: 'Cet ion existe-t-il ?',
-      enonce: `<p>On se demande si l'ion <span class="at-donnee">${ion}</span> existe.</p><p>${art(el)[0].toUpperCase() + art(el).slice(1)} a pour numéro atomique Z = ${z}.</p>`,
+      theme: 'Cet ion est-il stable ?',
+      enonce: `<p>On se demande si l'ion <span class="at-donnee">${ion}</span> est stable.</p><p>${art(el)[0].toUpperCase() + art(el).slice(1)} a pour numéro atomique Z = ${z}.</p>`,
       parties: [
         partieConfig(n, {
           q: `Écris la configuration électronique de ${ion}.`,
@@ -288,7 +288,7 @@
             neutre: 'Les atomes gagnent ou perdent des électrons pour avoir la configuration d\'un gaz noble : ils forment des ions.',
           },
           solution: oui ? `${ion} : ${cfg(n)}, la configuration de ${gn.sym} (${regleTxt(n)}) : il est stable.`
-            : `${ion} : ${cfg(n)} n'est pas la configuration d'un gaz noble : cet ion n'existe pas${el.ion ? ` (${art(el)} forme ${f(el.sym, el.ion)})` : ''}.` },
+            : `${ion} : ${cfg(n)} n'est pas la configuration d'un gaz noble : cet ion n'est pas stable${el.ion ? ` (${art(el)} forme ${f(el.sym, el.ion)})` : ''}.` },
       ],
     };
   }
