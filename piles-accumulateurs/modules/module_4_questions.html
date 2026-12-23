@@ -64,7 +64,7 @@ const G2 = [
   },
   function regle() {
     return { theme: 'En dérivation', parties: [fq.choix('En dérivation (en parallèle), qu\'est-ce qui s\'additionne ?', [o('ok', 'les intensités et les capacités'), o('a', 'les tensions'), o('b', 'rien : tout reste identique')], 'ok',
-      { melanger: false, indices: { a: 'Les tensions s\'additionnent en série.', b: 'Avec deux batteries en dérivation, on peut débiter deux fois plus longtemps.' }, solution: '<p>En dérivation : les intensités et les capacités s\'additionnent ; la tension ne change pas.</p>' })] };
+      { indices: { a: 'Les tensions s\'additionnent en série.', b: 'Avec deux batteries en dérivation, on peut débiter deux fois plus longtemps.' }, solution: '<p>En dérivation : les intensités et les capacités s\'additionnent ; la tension ne change pas.</p>' })] };
   },
 ];
 
@@ -73,12 +73,12 @@ const G3 = [
   function plusDeTension() {
     return { theme: 'Choisir un branchement', enonce: '<p>On dispose de plusieurs accumulateurs de 1,2 V et on veut alimenter un appareil sous 6 V.</p>',
       parties: [fq.choix('Comment les brancher ?', [o('ok', 'en série : les tensions s\'additionnent'), o('a', 'en dérivation : les tensions s\'additionnent'), o('b', 'en dérivation : les capacités s\'additionnent')], 'ok',
-        { melanger: false, indices: { a: 'En dérivation, la tension ne change pas.', b: 'C\'est vrai, mais on a besoin d\'une tension plus grande, pas d\'une capacité plus grande.' }, solution: '<p>En série : 5 × 1,2 V = 6 V.</p>' })] };
+        { indices: { a: 'En dérivation, la tension ne change pas.', b: 'C\'est vrai, mais on a besoin d\'une tension plus grande, pas d\'une capacité plus grande.' }, solution: '<p>En série : 5 × 1,2 V = 6 V.</p>' })] };
   },
   function plusLongtemps() {
     return { theme: 'Choisir un branchement', enonce: '<p>Une batterie de camping-car (12 V) ne tient pas une journée. On veut tenir plus longtemps, toujours sous 12 V.</p>',
       parties: [fq.choix('Que faire ?', [o('ok', 'ajouter une deuxième batterie de 12 V en dérivation'), o('a', 'ajouter une deuxième batterie de 12 V en série'), o('b', 'remplacer la batterie par une pile')], 'ok',
-        { melanger: false, indices: { a: 'En série, on obtiendrait 24 V : trop pour les appareils.', b: 'Une pile ne se recharge pas et contient beaucoup moins d\'énergie.' }, solution: '<p>En dérivation, la tension reste 12 V et les capacités s\'additionnent : la durée de fonctionnement augmente.</p>' })] };
+        { indices: { a: 'En série, on obtiendrait 24 V : trop pour les appareils.', b: 'Une pile ne se recharge pas et contient beaucoup moins d\'énergie.' }, solution: '<p>En dérivation, la tension reste 12 V et les capacités s\'additionnent : la durée de fonctionnement augmente.</p>' })] };
   },
 ];
 

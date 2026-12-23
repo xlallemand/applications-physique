@@ -46,7 +46,7 @@
         <ul class="pa2-donnees"><li>a) pile bouton oxyde d'argent : capacité 105 mAh et tension nominale 1,55 V ;</li><li>b) pile alcaline : capacité 2 400 mAh et tension nominale 1,5 V ;</li><li>c) accumulateur lithium-polymère : capacité 0,9 Ah et tension nominale 7,4 V.</li></ul>`,
       parties: [
         choix('Quelle relation donne l\'énergie disponible ?', [o('ok', 'E = Q × U (Q en Ah, U en V : E en Wh)'), o('a', 'E = Q / U'), o('b', 'E = Q × I')], 'ok', '<p>E = Q × U ; avec Q en Ah et U en V, E est en Wh.</p>',
-          { melanger: false, indices: { a: 'Vérifie les unités : Ah / V ne donne pas des Wh.', b: 'L\'énergie fait intervenir la tension.' } }),
+          { indices: { a: 'Vérifie les unités : Ah / V ne donne pas des Wh.', b: 'L\'énergie fait intervenir la tension.' } }),
         nombre('a) Convertis la capacité de la pile bouton en Ah.', 'Q =', .105, 'Ah', calc(`Q = 105 mAh = ${c('0,105 Ah')}`), { diag: v => proche(v, 105000) ? 'On divise par 1 000.' : '1 Ah = 1 000 mAh.' }),
         nombre('a) Calcule l\'énergie disponible (3 chiffres significatifs).', 'E =', .105 * 1.55, 'Wh', calc(`E = Q × U = 0,105 Ah × 1,55 V ≈ ${c('0,163 Wh')}`), { rel: .01, affiche: '0,163', diag: v => dE(v, 1.55, .105, 105) }),
         nombre('b) Calcule l\'énergie disponible dans la pile alcaline.', 'E =', 2.4 * 1.5, 'Wh', calc(`Q = 2 400 mAh = 2,400 Ah<br>E = Q × U = 2,400 Ah × 1,5 V = ${c('3,6 Wh')}`), { rel: .01, diag: v => dE(v, 1.5, 2.4, 2400) }),
@@ -94,7 +94,7 @@
         scient('d) Énergie volumique de la batterie 2.', 'E<sub>V2</sub> =', 1440 / .0216, 'Wh/m<sup>3</sup>', calc(`E<sub>V2</sub> = ${fr('1 440 Wh', '0,0216 m<sup>3</sup>')} ≈ ${c('6,67 × 10<sup>4</sup> Wh/m<sup>3</sup>')}`),
           { diag: v => proche(v, .0216 / 1440, .03) ? 'Rapport inversé : E<sub>V</sub> = E / V.' : 'E<sub>V</sub> = E / V.' }),
         choix('d) Compare ces valeurs.', [o('ok', 'la batterie 1 a la plus grande énergie volumique : à énergie égale, elle est moins encombrante'), o('a', 'la batterie 2 a la plus grande énergie volumique'), o('b', 'les deux sont égales')], 'ok',
-          '<p>E<sub>V1</sub> ≈ 72 200 Wh/m<sup>3</sup> &gt; E<sub>V2</sub> ≈ 66 700 Wh/m<sup>3</sup> : la batterie 1 stocke plus d\'énergie par m<sup>3</sup>.</p>', { melanger: false, indices: { a: 'Compare les puissances de 10 et les nombres : 7,22 × 10<sup>4</sup> et 6,67 × 10<sup>4</sup>.', b: 'Les deux valeurs calculées sont différentes.' } }),
+          '<p>E<sub>V1</sub> ≈ 72 200 Wh/m<sup>3</sup> &gt; E<sub>V2</sub> ≈ 66 700 Wh/m<sup>3</sup> : la batterie 1 stocke plus d\'énergie par m<sup>3</sup>.</p>', { indices: { a: 'Compare les puissances de 10 et les nombres : 7,22 × 10<sup>4</sup> et 6,67 × 10<sup>4</sup>.', b: 'Les deux valeurs calculées sont différentes.' } }),
         { type: 'gabarit', q: 'e) Calcule l\'énergie massique de chacune (3 chiffres significatifs).', label: 'E<sub>m1</sub> =', morceaux: [{ v: 960 / 32.6, rel: .01, aria: 'Énergie massique de la batterie 1' }, 'Wh/kg ; E<sub>m2</sub> =', { v: 1440 / 41.7, rel: .01, aria: 'Énergie massique de la batterie 2' }, 'Wh/kg'],
           diag: ([a]) => proche(a, 32.6 / 960, .03) ? 'Rapport inversé : E<sub>m</sub> = E / m.' : 'E<sub>m</sub> = E / m, avec m en kg.',
           correction: calc(`E<sub>m1</sub> = ${fr('E<sub>1</sub>', 'm<sub>1</sub>')} = ${fr('960 Wh', '32,6 kg')} ≈ 29,4 Wh/kg<br>E<sub>m2</sub> = ${fr('1 440 Wh', '41,7 kg')} ≈ 34,5 Wh/kg`) + '<p>La batterie 2 a la plus grande énergie massique : à énergie égale, elle est plus légère.</p>' },
@@ -103,7 +103,7 @@
         nombre('f) Et la batterie 2 ?', 'Δt<sub>2</sub> =', 120 / I14, 'h', calc(`Δt<sub>2</sub> = ${fr('120 Ah', '11,2 A')} ≈ ${c('10,7 h')}`), { rel: .015, affiche: '10,7', diag: v => proche(v, I14 / 120, .03) ? 'Rapport inversé : Δt = Q / I.' : 'Δt = Q / I.' }),
         choix('g) L\'utilisation d\'une batterie est-elle suffisante si le camping-car est à l\'arrêt toute une journée ?', [o('ok', 'Non : aucune ne tient une journée ; il faut installer plusieurs batteries en dérivation, dont les capacités s\'additionnent'), o('a', 'Oui : la batterie 2 tient une journée'), o('b', 'Non : il faut brancher deux batteries en série')], 'ok',
           '<p>Aucune de ces durées (7,1 h et 10,7 h) ne permet de tenir une journée entière. Il faut installer au moins deux batteries, en dérivation : la tension reste 12 V et les capacités s\'additionnent.</p>',
-          { melanger: false, indices: { a: '10,7 h, c\'est moins qu\'une journée.', b: 'En série, on obtiendrait 24 V, trop pour les appareils ; c\'est la capacité qu\'il faut augmenter.' } }),
+          { indices: { a: '10,7 h, c\'est moins qu\'une journée.', b: 'En série, on obtiendrait 24 V, trop pour les appareils ; c\'est la capacité qu\'il faut augmenter.' } }),
       ] },
 
     /* ============================ ACTIVITÉ 2 ============================ */
@@ -116,7 +116,7 @@
       parties: [
         nombre('1. Quelle est la tension à vide de la batterie d\'automobile ?', 'U =', 12, 'V', '<p>U = 12 V (lue sur la batterie).</p>', { diag: v => proche(v, 2.1) ? 'C\'est la f.é.m. d\'un seul accumulateur au plomb ; lis la tension de la batterie.' : 'Lis le nombre suivi de « V ».' }),
         choix('1. La f.é.m. d\'un accumulateur plomb-acide (2,1 V) est inférieure à 12 V. Comment atteint-on cette tension ?', [o('ok', 'on associe plusieurs accumulateurs en série'), o('a', 'on associe plusieurs accumulateurs en dérivation'), o('b', 'on utilise un seul accumulateur plus gros')], 'ok',
-          '<p>Pour atteindre 12 V, on associe plusieurs accumulateurs <b>en série</b> : les tensions s\'additionnent (6 × 2,1 ≈ 12 V).</p>', { melanger: false, indices: { a: 'En dérivation, la tension ne change pas.', b: 'La f.é.m. dépend de la technologie, pas de la taille.' } }),
+          '<p>Pour atteindre 12 V, on associe plusieurs accumulateurs <b>en série</b> : les tensions s\'additionnent (6 × 2,1 ≈ 12 V).</p>', { indices: { a: 'En dérivation, la tension ne change pas.', b: 'La f.é.m. dépend de la technologie, pas de la taille.' } }),
         nombre('2. Quelle est la capacité de cette batterie ?', 'Q =', 75, 'Ah', '<p>Q = 75 Ah.</p>', { diag: v => proche(v, 620) ? '620 A est le courant de démarrage ; la capacité est en Ah.' : 'Lis le nombre suivi de « Ah ».' }),
         partieTableau({ q: '3. On veut stocker 5 000 Wh avec des accumulateurs plomb-acide (limite haute : 50 Wh·kg<sup>−1</sup>). Complète le tableau de proportionnalité.',
           entetes: ['E (Wh)', 'm (kg)'], lignes: [[{ v: 50 }, 1], [{ v: 5000 }, '?']], solution: '<p>50 Wh pour 1 kg ; 5 000 Wh pour m kg.</p>', diag: vs => proche(vs[0], 30) ? 'On prend la limite haute de l\'énergie massique : 50 Wh·kg<sup>−1</sup>.' : proche(vs[0], 5000) ? '50 Wh correspondent à 1 kg : même ligne que le 1.' : '' }),
@@ -126,7 +126,7 @@
         nombre('3. Masse d\'accumulateurs Li-ion (limite haute 250 Wh·kg<sup>−1</sup>) :', 'm =', 20, 'kg', calc(`m = ${fr('5 000', '250')} = ${c('20 kg')}`) + `<p class="pa2-note">${NOTE_LIION} Avec la valeur du manuel (2 500), on trouverait 2 kg.</p>`,
           { diag: v => proche(v, 2) ? 'C\'est le résultat avec la valeur du manuel, qui est une coquille : prends 250 Wh·kg<sup>−1</sup>.' : 'm = E / E<sub>m</sub> = 5 000 / 250.' }),
         choix('4. Quels sont les avantages des accumulateurs Ni-Cd ?', [o('ok', 'ils sont très fiables et ont une longue durée de vie'), o('a', 'ils ne polluent pas'), o('b', 'ils ont la plus grande énergie massique')], 'ok',
-          '<p>Les accumulateurs Ni-Cd sont très fiables et ont une durée de vie longue (12 à 15 ans, 2 000 cycles).</p>', { melanger: false, indices: { a: 'Le cadmium est polluant et toxique.', b: 'C\'est le Li-ion qui a la plus grande énergie massique.' } }),
+          '<p>Les accumulateurs Ni-Cd sont très fiables et ont une durée de vie longue (12 à 15 ans, 2 000 cycles).</p>', { indices: { a: 'Le cadmium est polluant et toxique.', b: 'C\'est le Li-ion qui a la plus grande énergie massique.' } }),
       ] },
   ];
 
