@@ -52,4 +52,5 @@
 .me-carte-titre { font-weight: 700; font-size: .95rem; line-height: 1.35; }
 .me-retour-liste { margin: 0 0 12px; }
 .me-retour-liste .btn-small { text-decoration: none; display: inline-flex; align-items: center; min-height: 40px; }
-@media (max-width: 480px) { .me-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .me-carte { padding: 8px; } .me-carte-fig { padding-left: 8px; padding-top: 30px; } }
+/* sur téléphone : une carte par ligne, schéma en grand (valeurs et lettres lisibles) */
+@media (max-width: 480px) { .me-liste { grid-template-columns: minmax(0, 1fr); } .me-carte-fig { padding: 8px; } .me-carte-fig .ms-svg { max-height: 230px; } }
