@@ -501,7 +501,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : relis le cours, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${opts.revoir ? `<a class="btn-secondary" style="text-decoration:none" href="${opts.revoir.href}">${opts.revoir.label}</a>` : ''}
@@ -660,10 +660,10 @@
   }
   // justification rédigée
   function explication(a) {
-    if (a.type === 'fission') return `${a.reactifs === 2 ? 'Deux' : a.reactifs} noyaux ou particules à gauche : ce n'est pas une radioactivité. Le plus grand nombre de nucléons, ${a.max}, est à gauche : un gros noyau donne des noyaux plus petits. C'est une <b>fission</b>.`;
-    if (a.type === 'fusion') return `${a.reactifs === 2 ? 'Deux' : a.reactifs} noyaux à gauche : ce n'est pas une radioactivité. Le plus grand nombre de nucléons, ${a.max}, est à droite : des petits noyaux en donnent un plus gros. C'est une <b>fusion</b>.`;
+    if (a.type === 'fission') return `${a.reactifs === 2 ? 'Deux' : a.reactifs} noyaux ou particules à gauche : ce n'est pas une radioactivité. Le plus grand nombre de nucléons, ${a.max}, est à gauche : un gros noyau donne des noyaux plus petits. C'est une <b>fission</b>.`;
+    if (a.type === 'fusion') return `${a.reactifs === 2 ? 'Deux' : a.reactifs} noyaux à gauche : ce n'est pas une radioactivité. Le plus grand nombre de nucléons, ${a.max}, est à droite : des petits noyaux en donnent un plus gros. C'est une <b>fusion</b>.`;
     const p = PARTICULES[a.type];
-    return `Un seul noyau à gauche : c'est une radioactivité. Il se désintègre en émettant un ${p.nom} ${lisible(noyau(p.A, p.Z, p.s))} : c'est une <b>${NOM_TYPE[a.type]}</b>.`;
+    return `Un seul noyau à gauche : c'est une radioactivité. Il se désintègre en émettant un ${p.nom} ${lisible(noyau(p.A, p.Z, p.s))} : c'est une <b>${NOM_TYPE[a.type]}</b>.`;
   }
   // partie « Quelle est la nature de cette transformation ? »
   const partieClasse = (g, d, opts) => {
@@ -746,7 +746,7 @@
     // « 1 + 235 = 236 », ou « 60 » s'il n'y a qu'un terme
     const ecrSomme = (c, q, vals, gras) => {
       const t = sommeTxt(c, q, vals), v = signe(somme(c, q, vals)), vb = gras ? `<b>${v}</b>` : v;
-      return /[+×]/.test(t) ? `${t} = ${vb}` : vb;
+      return /[+×]/.test(t) ? `${t} = ${vb}` : vb;
     };
     function valider() {
       if (api.fini() || phase !== 'nombres') return;
@@ -780,14 +780,14 @@
         const voulu = somme(autre, 'A', vals), obtenu = somme(ici, 'A', vals);
         let h = `Conservation de A (nombre de nucléons) : la somme des A ${nomCote(autre)} vaut ${ecrSomme(autre, 'A', vals, true)} ; ${nomCote(ici)}, avec tes nombres, elle vaut ${ecrSomme(ici, 'A', vals)}.`;
         if (neutrons(autre) && obtenu === voulu - neutrons(autre)) h += ` N'oublie pas ${neutrons(autre) > 1 ? 'les neutrons' : 'le neutron'} ${nomCote(autre)} : chaque neutron compte pour 1 nucléon.`;
-        else if (fA.q === 'k') h += fA.x.s === 'n' ? ' Chaque neutron compte pour A = 1 : x neutrons comptent pour x × 1.' : ` Chaque noyau ${lisible(noyau(fA.x.A, fA.x.Z, fA.x.s))} compte pour A = ${fA.x.A} : x noyaux comptent pour x × ${fA.x.A}.`;
+        else if (fA.q === 'k') h += fA.x.s === 'n' ? ' Chaque neutron compte pour A = 1 : x neutrons comptent pour x × 1.' : ` Chaque noyau ${lisible(noyau(fA.x.A, fA.x.Z, fA.x.s))} compte pour A = ${fA.x.A} : x noyaux comptent pour x × ${fA.x.A}.`;
         return h;
       }
       if (fZ) {
         const ici = fZ.c, autre = ici === 'g' ? 'd' : 'g';
         let h = `Conservation de Z (nombre de charge) : la somme des Z ${nomCote(autre)} vaut ${ecrSomme(autre, 'Z', vals, true)} ; ${nomCote(ici)}, avec tes nombres, elle vaut ${ecrSomme(ici, 'Z', vals)}.`;
-        if (lesNoyaux(def.g.concat(def.d)).some(x => x.s === 'n')) h += ' Le neutron compte pour Z = 0 (aucun proton).';
-        if (lesNoyaux(def.g.concat(def.d)).some(x => x.s === 'e')) h += ' Attention au signe : l\'électron compte pour Z = −1, le positron pour Z = +1.';
+        if (lesNoyaux(def.g.concat(def.d)).some(x => x.s === 'n')) h += ' Le neutron compte pour Z = 0 (aucun proton).';
+        if (lesNoyaux(def.g.concat(def.d)).some(x => x.s === 'e')) h += ' Attention au signe : l\'électron compte pour Z = −1, le positron pour Z = +1.';
         return h;
       }
       return 'Vérifie tes nombres.';
@@ -798,14 +798,14 @@
       const x = symbole, part = particuleDe(x);
       grille = el('div', 'nuc-choixs');
       if (part) {
-        grille.innerHTML = `<p class="nuc-choixs-t">Quelle particule a A = ${x.A} et Z = ${signe(x.Z)} ?</p><div class="ph-choix">${
+        grille.innerHTML = `<p class="nuc-choixs-t">Quelle particule a A = ${x.A} et Z = ${signe(x.Z)} ?</p><div class="ph-choix">${
           Object.keys(PARTICULES).map(k => `<button type="button" class="btn-secondary" data-k="${k}">${lisible(noyau(PARTICULES[k].A, PARTICULES[k].Z, PARTICULES[k].s))}&nbsp; ${PARTICULES[k].nom}</button>`).join('')}</div>`;
       } else {
         // extrait de 12 éléments consécutifs contenant Z (à une place au hasard)
         const nb = 12, debut = Math.max(1, Math.min(ELEMENTS.length - nb, x.Z - entre(2, nb - 3)));
         let cs12 = '';
-        for (let z = debut; z < debut + nb; z++) cs12 += `<button type="button" class="nuc-elt" data-z="${z}" aria-label="${nomDe(z)}, Z = ${z}"><span class="nuc-elt-z">${z}</span><span class="nuc-elt-s">${symboleDe(z)}</span><span class="nuc-elt-n">${nomDe(z)}</span></button>`;
-        grille.innerHTML = `<p class="nuc-choixs-t">Extrait de la classification : trouve l'élément de numéro atomique Z = ${x.Z}.</p><div class="nuc-elts">${cs12}</div>`;
+        for (let z = debut; z < debut + nb; z++) cs12 += `<button type="button" class="nuc-elt" data-z="${z}" aria-label="${nomDe(z)}, Z = ${z}"><span class="nuc-elt-z">${z}</span><span class="nuc-elt-s">${symboleDe(z)}</span><span class="nuc-elt-n">${nomDe(z)}</span></button>`;
+        grille.innerHTML = `<p class="nuc-choixs-t">Extrait de la classification : trouve l'élément de numéro atomique Z = ${x.Z}.</p><div class="nuc-elts">${cs12}</div>`;
       }
       suite.appendChild(grille);
       grille.querySelectorAll('button').forEach(b => {
@@ -816,8 +816,8 @@
           b.classList.add('faux'); b.disabled = true;
           if (part) {
             const p = PARTICULES[b.dataset.k];
-            api.erreur(`${lisible(noyau(p.A, p.Z, p.s))} a A = ${p.A} et Z = ${signe(p.Z)}. Compare avec les nombres trouvés : A = ${x.A} et Z = ${signe(x.Z)}.`);
-          } else api.erreur(`${cap(nomDe(+b.dataset.z))} a pour numéro atomique Z = ${b.dataset.z}. C'est Z (le nombre de protons) qui fixe l'élément : cherche Z = ${x.Z}.`);
+            api.erreur(`${lisible(noyau(p.A, p.Z, p.s))} a A = ${p.A} et Z = ${signe(p.Z)}. Compare avec les nombres trouvés : A = ${x.A} et Z = ${signe(x.Z)}.`);
+          } else api.erreur(`${cap(nomDe(+b.dataset.z))} a pour numéro atomique Z = ${b.dataset.z}. C'est Z (le nombre de protons) qui fixe l'élément : cherche Z = ${x.Z}.`);
         };
       });
     }
@@ -830,15 +830,15 @@
     /* 2 bis. combien de noyaux à gauche ? un seul : radioactivité */
     function compter() {
       const z = el('div', 'nuc-classe'), seul = a.reactifs === 1;
-      z.innerHTML = '<p class="nuc-choixs-t">Combien de noyaux (ou particules) à gauche de la flèche ?</p><div></div><p class="nuc-explic" hidden></p>';
+      z.innerHTML = '<p class="nuc-choixs-t">Combien de noyaux (ou particules) à gauche de la flèche ?</p><div></div><p class="nuc-explic" hidden></p>';
       suite.appendChild(z);
       const expl = z.querySelector('.nuc-explic');
       const conclure = () => {
-        expl.innerHTML = seul ? '<b>Un seul noyau</b> à gauche : c\'est une radioactivité. La particule émise dit laquelle.' : `<b>${a.reactifs === 2 ? 'Deux' : a.reactifs}</b> à gauche : ce n'est pas une radioactivité. Il reste à comparer les nombres de nucléons.`;
+        expl.innerHTML = seul ? '<b>Un seul noyau</b> à gauche : c\'est une radioactivité. La particule émise dit laquelle.' : `<b>${a.reactifs === 2 ? 'Deux' : a.reactifs}</b> à gauche : ce n'est pas une radioactivité. Il reste à comparer les nombres de nucléons.`;
         expl.hidden = false;
       };
       ctxCompte = PARTIES.choix(z.querySelector('div'), { options: [o('un', 'Un seul'), o('plus', 'Deux ou plus')], bonne: seul ? 'un' : 'plus', melanger: false,
-        indices: { un: 'Compte aussi le neutron et les nombres écrits devant les symboles : à gauche de la flèche, il y en a plusieurs.', plus: 'Regarde à gauche de la flèche : un seul noyau se transforme, sans être percuté.' } }, {
+        indices: { un: 'Compte aussi le neutron et les nombres écrits devant les symboles : à gauche de la flèche, il y en a plusieurs.', plus: 'Regarde à gauche de la flèche : un seul noyau se transforme, sans être percuté.' } }, {
         fini: () => api.fini() || phase !== 'compter',
         erreur: h => api.erreur(h),
         effacer: () => api.effacer(),
@@ -850,7 +850,7 @@
     /* 3. entourer le plus grand nombre de nucléons : chaque A devient un bouton */
     function reperer() {
       ligne.innerHTML = `<span class="nuc-eq">${['g', 'd'].map(c => cotes[c].map(x => (x === 'γ' ? ecrire(x)
-        : `<span class="nuc-esp">${coef(x.k)}${noyau(`<button type="button" class="nuc-a-b" data-a="${x.A}" aria-label="A = ${x.A}">${x.A}</button>`, x.Z, x.s)}</span>`)).join(PLUS)).join(FLECHE)}</span>`;
+        : `<span class="nuc-esp">${coef(x.k)}${noyau(`<button type="button" class="nuc-a-b" data-a="${x.A}" aria-label="A = ${x.A}">${x.A}</button>`, x.Z, x.s)}</span>`)).join(PLUS)).join(FLECHE)}</span>`;
       ligne.classList.add('reperer');
       consigneRep = el('p', 'nuc-choixs-t nuc-apres', 'Repère le plus grand nombre de nucléons A : touche-le dans l\'équation.');
       suite.appendChild(consigneRep);
@@ -919,16 +919,16 @@
     const inconnueA = tous.find(x => inc(x).includes('k') || inc(x).includes('A'));
     if (inconnueA) {
       const nomI = inc(inconnueA).includes('k') ? 'x' : 'A', v = nomI === 'x' ? inconnueA.k : inconnueA.A;
-      h.push(`A : ${cote(g, 'A')} = ${cote(d, 'A')}, donc ${nomI} = <span class="c">${v}</span>`);
+      h.push(`A : ${cote(g, 'A')} = ${cote(d, 'A')}, donc ${nomI} = <span class="c">${v}</span>`);
     }
     const inconnueZ = tous.find(x => inc(x).includes('Z'));
-    if (inconnueZ) h.push(`Z : ${cote(g, 'Z')} = ${cote(d, 'Z')}, donc Z = <span class="c">${signe(inconnueZ.Z)}</span>`);
+    if (inconnueZ) h.push(`Z : ${cote(g, 'Z')} = ${cote(d, 'Z')}, donc Z = <span class="c">${signe(inconnueZ.Z)}</span>`);
     const sym = tous.find(x => inc(x).includes('s'));
     let fin = '';
     if (sym) {
       const p = particuleDe(sym);
-      fin = p ? `<p>A = ${sym.A} et Z = ${signe(sym.Z)} : c'est un ${PARTICULES[p].nom} ${lisible(noyau(sym.A, sym.Z, sym.s))}.</p>`
-        : `<p>Z = ${sym.Z} : c'est l'élément ${nomDe(sym.Z)}, ${lisible(noyau(sym.A, sym.Z, sym.s))}.</p>`;
+      fin = p ? `<p>A = ${sym.A} et Z = ${signe(sym.Z)} : c'est un ${PARTICULES[p].nom} ${lisible(noyau(sym.A, sym.Z, sym.s))}.</p>`
+        : `<p>Z = ${sym.Z} : c'est l'élément ${nomDe(sym.Z)}, ${lisible(noyau(sym.A, sym.Z, sym.s))}.</p>`;
     }
     const sans = l => l.map(x => (x === 'γ' ? x : Object.assign({}, x, { inc: '' })));
     return h.map(t => `<p class="ph-calc">${t}</p>`).join('') + fin + `<p class="ph-calc">${lisible(equation(sans(g), sans(d)))}</p>`;
@@ -986,10 +986,10 @@
     const colonne = (c, titre) => `<div class="nuc-tdm-col"><p class="nuc-tdm-t">${titre}</p>${cols[c].map((l, i) => `
         <div class="nuc-tdm-l">
           <div class="nuc-tdm-esp">${etapes.includes('coefs') ? `<span data-k="${c}|${i}"></span>` : `<span class="nuc-tdm-k">${l.x.k}</span>`}<span class="nuc-tdm-x">×</span><span>${mDe(l.x)}</span></div>
-          <div class="nuc-tdm-m">${mDe(l.x)} = ${l.m.t}${ESP}${U}</div>
+          <div class="nuc-tdm-m">${mDe(l.x)} = ${l.m.t}${ESP}${U}</div>
           <div class="nuc-tdm-p" hidden></div>
         </div>`).join('')}
-        <div class="nuc-tdm-somme"><span class="nuc-tdm-sl">m<sub>${c === 'g' ? 'réactifs' : 'produits'}</sub> =</span> <span class="nuc-tdm-sv" data-s="${c}">…</span></div></div>`;
+        <div class="nuc-tdm-somme"><span class="nuc-tdm-sl">m<sub>${c === 'g' ? 'réactifs' : 'produits'}</sub> =</span> <span class="nuc-tdm-sv" data-s="${c}">…</span></div></div>`;
     box.innerHTML = `<div class="nuc-tdm-eq nuc-lisible">${equation(def.g.map(l => l.x), def.d.map(l => l.x))}</div>
       <div class="nuc-tdm">${colonne('g', 'Réactifs')}${colonne('d', 'Produits')}</div>
       <div class="nuc-tdm-suite"></div>`;
@@ -1014,7 +1014,7 @@
       ['g', 'd'].forEach(c => cols[c].forEach(l => {
         const p = lignes[j++].querySelector('.nuc-tdm-p');
         // coefficient 1 : la masse de la ligne au-dessus suffit
-        if (l.x.k > 1) { p.innerHTML = `${l.x.k} × ${l.m.t} = <b>${ecrireS(l.x.k * l.m.v, l.m.p)}</b>${ESP}${U}`; p.hidden = false; }
+        if (l.x.k > 1) { p.innerHTML = `${l.x.k} × ${l.m.t} = <b>${ecrireS(l.x.k * l.m.v, l.m.p)}</b>${ESP}${U}`; p.hidden = false; }
       }));
     }
     function sommes() {
@@ -1026,7 +1026,7 @@
       const plus = def.d.filter(l => l !== double).map(l => (l.x.k > 1 ? `${l.x.k} × ` : '') + mDe(l.x));
       if (double && kd > 0) plus.push((kd > 1 ? `${kd} × ` : '') + mDe(double.x));
       const moins = def.g.filter(l => l !== doubleG).map(l => (l.x.k > 1 ? `${l.x.k} × ` : '') + mDe(l.x));
-      return `Δm = ${plus.join(' + ')} − ${moins.join(' − ')}`;
+      return `Δm = ${plus.join(' + ')} − ${moins.join(' − ')}`;
     }
     function suivante() {
       const debut = !phase;                 // première étape : pas de défilement
@@ -1060,7 +1060,7 @@
     function etapeSimplifier() {
       const kd = double.x.k, kg = doubleG.x.k, att = kd - kg;
       simpl = el('div', 'nuc-tdm-etape');
-      simpl.innerHTML = `<p>${cap(PARTICULES[particuleDe(double.x)] ? PARTICULES[particuleDe(double.x)].nom + 's' : 'noyaux')} des deux côtés : ${kd} × ${mDe(double.x)} dans les produits, ${kg} × ${mDe(double.x)} dans les réactifs. Dans Δm = m<sub>produits</sub> − m<sub>réactifs</sub>, combien de ${mDe(double.x)} reste-t-il ?</p>
+      simpl.innerHTML = `<p>${cap(PARTICULES[particuleDe(double.x)] ? PARTICULES[particuleDe(double.x)].nom + 's' : 'noyaux')} des deux côtés : ${kd} × ${mDe(double.x)} dans les produits, ${kg} × ${mDe(double.x)} dans les réactifs. Dans Δm = m<sub>produits</sub> − m<sub>réactifs</sub>, combien de ${mDe(double.x)} reste-t-il ?</p>
         <div class="ph-valeur"><span class="ph-lab">Δm contient</span><span data-ch></span><span class="ph-unite">× ${mDe(double.x)}</span></div><p class="nuc-tdm-expr" hidden></p>`;
       suite.appendChild(simpl);
       const ch = champ({ petit: true, aria: 'Nombre de masses du neutron dans Δm' });
@@ -1074,9 +1074,9 @@
         const v = lire(ch.input.value);
         if (isNaN(v) || !Number.isInteger(v)) { secouer(simpl); api.message('Écris un nombre entier.'); return; }
         if (v === att) { ch.desactiver(true); montrerExpr(); suivante(); return; }
-        api.erreur(v === kd + kg ? `Δm = m<sub>produits</sub> − m<sub>réactifs</sub> : on soustrait ${mDe(double.x)} des réactifs, ${kd} − ${kg}.`
+        api.erreur(v === kd + kg ? `Δm = m<sub>produits</sub> − m<sub>réactifs</sub> : on soustrait ${mDe(double.x)} des réactifs, ${kd} − ${kg}.`
           : v === kd ? `Retire aussi ${kg > 1 ? `les ${kg}` : 'celui'} des réactifs : ${kd} − ${kg}.`
-          : v === -att ? `Δm = produits − réactifs : ${kd} − ${kg}, pas l'inverse.` : `Produits moins réactifs : ${kd} − ${kg}.`);
+          : v === -att ? `Δm = produits − réactifs : ${kd} − ${kg}, pas l'inverse.` : `Produits moins réactifs : ${kd} − ${kg}.`);
         secouer(simpl);
       };
     }
@@ -1114,7 +1114,7 @@
     let chDm = null;
     function etapeDm() {
       const d = el('div', 'nuc-tdm-etape');
-      d.innerHTML = `<p class="nuc-tdm-f">Δm = m<sub>produits</sub> − m<sub>réactifs</sub></p><div class="ph-valeur"><span class="ph-lab">Δm =</span><span data-ch></span><span class="ph-unite">${U}</span></div>`;
+      d.innerHTML = `<p class="nuc-tdm-f">Δm = m<sub>produits</sub> − m<sub>réactifs</sub></p><div class="ph-valeur"><span class="ph-lab">Δm =</span><span data-ch></span><span class="ph-unite">${U}</span></div>`;
       suite.appendChild(d);
       const zc = d.querySelector('[data-ch]');
       if (enKg) {
@@ -1147,7 +1147,7 @@
     function diagDm(v) {
       const sansCoef = def.d.reduce((s, l) => s + l.m.v, 0) - def.g.reduce((s, l) => s + l.m.v, 0);
       const sansNg = doubleG ? dm + doubleG.x.k * doubleG.m.v : null;
-      if (proche(v, -dm, .01)) return 'Tu as calculé m<sub>réactifs</sub> − m<sub>produits</sub>. C\'est l\'inverse : Δm = m<sub>produits</sub> − m<sub>réactifs</sub>, qui est négatif ici (de la masse disparaît).';
+      if (proche(v, -dm, .01)) return 'Tu as calculé m<sub>réactifs</sub> − m<sub>produits</sub>. C\'est l\'inverse : Δm = m<sub>produits</sub> − m<sub>réactifs</sub>, qui est négatif ici (de la masse disparaît).';
       if (Math.abs(sansCoef - dm) > Math.abs(dm) * .01 && proche(v, sansCoef, .01)) return 'Tu as oublié un coefficient : multiplie chaque masse par le nombre écrit devant l\'espèce (par exemple 2 × m(n)).';
       if (sansNg != null && proche(v, sansNg, .01)) return `Tu as oublié ${mDe(doubleG.x)} des réactifs : il faut le retirer (le neutron qui percute le noyau).`;
       if (enKg && proche(v, dm / 1.660539e-27, .01)) return 'Les masses sont en kg : Δm aussi.';
@@ -1160,7 +1160,7 @@
       sommes();
       if (!suite.querySelector('.nuc-tdm-res')) {
         const r = el('p', 'nuc-tdm-res');
-        r.innerHTML = `Δm = ${ecrireS(S.d, P.d)} − ${ecrireS(S.g, P.g)} = <b>${enKg ? sciCourt(dm, 5) : fmt(dm, Math.round(-Math.log10(Math.min(P.g, P.d))))}${ESP}${U}</b>. Δm est négatif : la masse des produits est plus petite que celle des réactifs.`;
+        r.innerHTML = `Δm = ${ecrireS(S.d, P.d)} − ${ecrireS(S.g, P.g)} = <b>${enKg ? sciCourt(dm, 5) : fmt(dm, Math.round(-Math.log10(Math.min(P.g, P.d))))}${ESP}${U}</b>. Δm est négatif : la masse des produits est plus petite que celle des réactifs.`;
         suite.appendChild(r);
       }
     }
@@ -1218,63 +1218,63 @@
   // E = |Δm| × c²
   function diagE(v, dm, c) {
     const E = Math.abs(dm) * c * c;
-    if (v < 0 && egal(-v, E)) return 'E = |Δm| × c² : on prend la valeur absolue de Δm. L\'énergie libérée est positive.';
-    if (egal(Math.abs(v), Math.abs(dm) * c)) return 'Tu n\'as pas élevé c au carré : E = |Δm| × c².';
+    if (v < 0 && egal(-v, E)) return 'E = |Δm| × c² : on prend la valeur absolue de Δm. L\'énergie libérée est positive.';
+    if (egal(Math.abs(v), Math.abs(dm) * c)) return 'Tu n\'as pas élevé c au carré : E = |Δm| × c².';
     if (egal(Math.abs(v), Math.abs(dm) * c * c / 1.660539e-27) || egal(Math.abs(v), Math.abs(dm) / 1.660539e-27 * c * c)) return 'Δm doit être en kg.';
-    if (decale(Math.abs(v), E)) return 'Vérifie la puissance de 10 : Δm en kg, c en m·s<sup>−1</sup>, (10<sup>8</sup>)<sup>2</sup> = 10<sup>16</sup>.';
-    return 'E = |Δm| × c², avec Δm en kg et c en m·s<sup>−1</sup>.';
+    if (decale(Math.abs(v), E)) return 'Vérifie la puissance de 10 : Δm en kg, c en m·s<sup>−1</sup>, (10<sup>8</sup>)<sup>2</sup> = 10<sup>16</sup>.';
+    return 'E = |Δm| × c², avec Δm en kg et c en m·s<sup>−1</sup>.';
   }
   // J → MeV
   function diagMeV(v, EJ) {
-    if (egal(v, EJ / EV) || egal(v, EJ / MEV * 1e6)) return 'Ça, c\'est l\'énergie en eV. 1 MeV = 10<sup>6</sup> eV : divise encore par 10<sup>6</sup>.';
-    if (egal(v, EJ * MEV) || egal(v, EJ * EV)) return 'Pour passer des joules aux MeV, on divise par 1,60 × 10<sup>−13</sup> J (1 MeV = 1,60 × 10<sup>−13</sup> J) : on ne multiplie pas.';
-    if (decale(v, EJ / MEV)) return 'Vérifie la puissance de 10 : 1 MeV = 1,60 × 10<sup>−13</sup> J.';
-    return 'E (en MeV) = E (en J) / 1,60 × 10<sup>−13</sup>.';
+    if (egal(v, EJ / EV) || egal(v, EJ / MEV * 1e6)) return 'Ça, c\'est l\'énergie en eV. 1 MeV = 10<sup>6</sup> eV : divise encore par 10<sup>6</sup>.';
+    if (egal(v, EJ * MEV) || egal(v, EJ * EV)) return 'Pour passer des joules aux MeV, on divise par 1,60 × 10<sup>−13</sup> J (1 MeV = 1,60 × 10<sup>−13</sup> J) : on ne multiplie pas.';
+    if (decale(v, EJ / MEV)) return 'Vérifie la puissance de 10 : 1 MeV = 1,60 × 10<sup>−13</sup> J.';
+    return 'E (en MeV) = E (en J) / 1,60 × 10<sup>−13</sup>.';
   }
   // MeV → J
   function diagJ(v, EM) {
     if (egal(v, EM / MEV)) return 'Des MeV aux joules, on multiplie par 1,60 × 10<sup>−13</sup> : on ne divise pas.';
-    if (egal(v, EM * EV)) return 'Ça, c\'est la conversion des eV : 1 MeV = 10<sup>6</sup> eV = 1,60 × 10<sup>−13</sup> J.';
-    if (decale(v, EM * MEV)) return 'Vérifie la puissance de 10 : 1 MeV = 1,60 × 10<sup>−13</sup> J.';
-    return 'E (en J) = E (en MeV) × 1,60 × 10<sup>−13</sup>.';
+    if (egal(v, EM * EV)) return 'Ça, c\'est la conversion des eV : 1 MeV = 10<sup>6</sup> eV = 1,60 × 10<sup>−13</sup> J.';
+    if (decale(v, EM * MEV)) return 'Vérifie la puissance de 10 : 1 MeV = 1,60 × 10<sup>−13</sup> J.';
+    return 'E (en J) = E (en MeV) × 1,60 × 10<sup>−13</sup>.';
   }
   // u → kg
   function diagKg(v, mu) {
     if (egal(Math.abs(v), Math.abs(mu) / U_KG)) return 'On multiplie par 1,660539 × 10<sup>−27</sup> kg (la masse de 1 u), on ne divise pas.';
     if (v * mu < 0) return 'Garde le signe de Δm : il est négatif.';
-    if (decale(v, mu * U_KG)) return 'Vérifie la puissance de 10 : 1 u = 1,660539 × 10<sup>−27</sup> kg.';
-    return 'm (en kg) = m (en u) × 1,660539 × 10<sup>−27</sup>.';
+    if (decale(v, mu * U_KG)) return 'Vérifie la puissance de 10 : 1 u = 1,660539 × 10<sup>−27</sup> kg.';
+    return 'm (en kg) = m (en u) × 1,660539 × 10<sup>−27</sup>.';
   }
   // N = m / m(1 noyau), m de l'échantillon en g (écrite mt dans l'énoncé), m1 en kg
   function diagN(v, mg, m1, mt) {
     const N = mg * 1e-3 / m1;
     const enKg = mt && / g$/.test(mt) ? mt.replace(/ g$/, ' × 10<sup>−3</sup> kg') : `${sci(mg * 1e-3, 3)} kg`;
-    if (egal(v, N * 1e3)) return `Convertis d'abord la masse de l'échantillon en kg : ${mt || fmt(mg) + ' g'} = ${enKg}. Les deux masses doivent être dans la même unité.`;
-    if (egal(v, 1 / N) || egal(v, 1e-3 / N)) return 'N = m / m(1 noyau) : la masse de l\'échantillon divisée par la masse d\'un noyau, pas l\'inverse.';
+    if (egal(v, N * 1e3)) return `Convertis d'abord la masse de l'échantillon en kg : ${mt || fmt(mg) + ' g'} = ${enKg}. Les deux masses doivent être dans la même unité.`;
+    if (egal(v, 1 / N) || egal(v, 1e-3 / N)) return 'N = m / m(1 noyau) : la masse de l\'échantillon divisée par la masse d\'un noyau, pas l\'inverse.';
     if (decale(v, N)) return 'Vérifie la puissance de 10 (les deux masses en kg).';
-    return 'N = m / m(1 noyau), avec les deux masses en kg.';
+    return 'N = m / m(1 noyau), avec les deux masses en kg.';
   }
   // E = N × E(1 noyau)
   function diagEtot(v, N, E1) {
-    if (egal(v, N / E1) || egal(v, E1 / N)) return 'On multiplie : E = N × E(1 réaction). Chaque noyau libère la même énergie.';
-    if (decale(v, N * E1)) return 'Vérifie la puissance de 10 : 10<sup>a</sup> × 10<sup>b</sup> = 10<sup>a + b</sup>.';
-    return 'E = N × E(1 réaction).';
+    if (egal(v, N / E1) || egal(v, E1 / N)) return 'On multiplie : E = N × E(1 réaction). Chaque noyau libère la même énergie.';
+    if (decale(v, N * E1)) return 'Vérifie la puissance de 10 : 10<sup>a</sup> × 10<sup>b</sup> = 10<sup>a + b</sup>.';
+    return 'E = N × E(1 réaction).';
   }
   // m(pétrole) = E / PC, PC = 42 MJ·kg⁻¹
   function diagPetrole(v, E) {
     const m = E / PC;
-    if (egal(v, E / 42)) return 'PC = 42 MJ·kg<sup>−1</sup> = 42 × 10<sup>6</sup> J·kg<sup>−1</sup> : convertis les MJ en J.';
-    if (egal(v, E * PC) || egal(v, PC / E)) return 'm = E / PC : on divise l\'énergie par le pouvoir calorifique.';
-    if (egal(v, m / 1000)) return 'Ça, c\'est en tonnes : la réponse est demandée en kg (1 t = 1 000 kg).';
-    if (decale(v, m)) return 'Vérifie la puissance de 10 : 42 MJ = 42 × 10<sup>6</sup> J.';
-    return 'm = E / PC : 1 kg de pétrole libère 42 × 10<sup>6</sup> J.';
+    if (egal(v, E / 42)) return 'PC = 42 MJ·kg<sup>−1</sup> = 42 × 10<sup>6</sup> J·kg<sup>−1</sup> : convertis les MJ en J.';
+    if (egal(v, E * PC) || egal(v, PC / E)) return 'm = E / PC : on divise l\'énergie par le pouvoir calorifique.';
+    if (egal(v, m / 1000)) return 'Ça, c\'est en tonnes : la réponse est demandée en kg (1 t = 1 000 kg).';
+    if (decale(v, m)) return 'Vérifie la puissance de 10 : 42 MJ = 42 × 10<sup>6</sup> J.';
+    return 'm = E / PC : 1 kg de pétrole libère 42 × 10<sup>6</sup> J.';
   }
   // activité = P / E(1 désintégration)
   function diagActivite(v, P, E1) {
-    if (egal(v, E1 / P)) return 'A = P / E(1 désintégration) : la puissance divisée par l\'énergie d\'une désintégration, pas l\'inverse.';
+    if (egal(v, E1 / P)) return 'A = P / E(1 désintégration) : la puissance divisée par l\'énergie d\'une désintégration, pas l\'inverse.';
     if (egal(v, P * E1)) return 'On divise : chaque seconde, la source libère P joules, et chaque désintégration en libère E.';
     if (decale(v, P / E1)) return 'Vérifie la puissance de 10.';
-    return 'Nombre de désintégrations par seconde = P / E(1 désintégration).';
+    return 'Nombre de désintégrations par seconde = P / E(1 désintégration).';
   }
 
   /* ============================================================
@@ -1342,7 +1342,7 @@
       [y - 32, y + 32].forEach(z => { s += vers(196, y, 262, (y + z) / 2, 20, 8) + N(262, (y + z) / 2) + vers(262, (y + z) / 2, 330, z, 9, 21) + U(330, z); });
     });
     s += txt(196, 214, '2 fissions', 'nuc-fig-t2') + txt(330, 236, '4 fissions', 'nuc-fig-t2');
-    return svgFig(362, 244, s, 'Réaction en chaîne : un neutron provoque une première fission ; les deux neutrons libérés provoquent deux fissions, puis les quatre neutrons libérés en provoquent quatre');
+    return svgFig(362, 244, s, 'Réaction en chaîne : un neutron provoque une première fission ; les deux neutrons libérés provoquent deux fissions, puis les quatre neutrons libérés en provoquent quatre');
   }
   // centrale nucléaire : chaîne énergétique, de haut en bas
   function dessinCentrale() {
@@ -1351,7 +1351,7 @@
     let s = '';
     F.forEach((t, i) => { const y = 6 + i * 84; s += fleche(92, y, 92, y + 32, 'accent') + txt(106, y + 20, t, 'nuc-fig-t2', 'start'); });
     B.forEach(([a, b], i) => { const y = 40 + i * 84; s += `<rect x="6" y="${y}" width="172" height="48" rx="10" class="nuc-a-bombe"/>` + txt(92, y + 20, a, 'nuc-fig-t2') + txt(92, y + 37, b); });
-    return svgFig(300, 382, s, 'Chaîne énergétique d\'une centrale nucléaire : réacteur (énergie nucléaire en chaleur), circuits d\'eau (vapeur), turbine (énergie mécanique), alternateur (énergie électrique)').replace('class="nuc-svg"', 'class="nuc-svg" style="max-width:340px"');
+    return svgFig(300, 382, s, 'Chaîne énergétique d\'une centrale nucléaire : réacteur (énergie nucléaire en chaleur), circuits d\'eau (vapeur), turbine (énergie mécanique), alternateur (énergie électrique)').replace('class="nuc-svg"', 'class="nuc-svg" style="max-width:340px"');
   }
   // légende commune
   const legende = '<p class="nuc-legende"><span class="nuc-leg nuc-leg-p"></span> proton <span class="nuc-leg nuc-leg-n"></span> neutron</p>';
@@ -1369,7 +1369,7 @@
         { nom: 'Fission et fusion', slug: 'reconnaitre', cours: 'module_1a_cours', noms: { cours: 'Cours : fission et fusion' } },
         { nom: 'Compléter une équation', slug: 'completer', cours: 'module_1b_cours', noms: { cours: 'Cours : compléter une équation' } },
         { nom: 'Fission, fusion ou radioactivité', questions: 'module_1_questions' }] },
-    { n: 2, titre: 'Défaut de masse et énergie libérée', desc: 'Δm = m<sub>produits</sub> − m<sub>réactifs</sub>, tableau du défaut de masse, masses en u, E = |Δm| × c², joules et MeV', fiche: 'fiche_2',
+    { n: 2, titre: 'Défaut de masse et énergie libérée', desc: 'Δm = m<sub>produits</sub> − m<sub>réactifs</sub>, tableau du défaut de masse, masses en u, E = |Δm| × c², joules et MeV', fiche: 'fiche_2',
       sousModules: true,
       parties: [
         { nom: 'Le défaut de masse', slug: 'defaut', cours: 'module_2a_cours', noms: { cours: 'Cours : le défaut de masse' } },
