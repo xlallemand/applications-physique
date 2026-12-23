@@ -69,9 +69,9 @@
   function texteAngle(x, y, ref, a, d) {
     d = d || 52;
     // petit angle : de l'autre côté de la direction du déplacement (loin de la personne qui tire)
-    if (Math.abs(a) < 45) return `<text x="${f1(x + 44)}" y="${f1(y + (a >= 0 ? 24 : -12))}" text-anchor="middle" class="tf-sc-alpha">α = ${deg(a)}</text>`;
+    if (Math.abs(a) < 45) return `<text x="${f1(x + 44)}" y="${f1(y + (a >= 0 ? 24 : -12))}" text-anchor="middle" class="tf-sc-alpha">α = ${deg(a)}</text>`;
     const r = (ref + a / 2) * Math.PI / 180;
-    return `<text x="${f1(x + d * Math.cos(r))}" y="${f1(y - d * Math.sin(r) + 5)}" text-anchor="middle" class="tf-sc-alpha">α = ${deg(a)}</text>`;
+    return `<text x="${f1(x + d * Math.cos(r))}" y="${f1(y - d * Math.sin(r) + 5)}" text-anchor="middle" class="tf-sc-alpha">α = ${deg(a)}</text>`;
   }
   const svgDe = (W, H, g, label) => `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="tf-svg" role="img" aria-label="${label}">${g}</svg>`;
 
@@ -99,7 +99,7 @@
     const yl = yG + 20 * sc + 22;
     g += `<line x1="${f1(xA)}" y1="${f1(yG - 20 * sc)}" x2="${f1(xA)}" y2="${f1(yG + 20 * sc)}" class="tf-w-repere"/><line x1="${f1(xB)}" y1="${f1(yG - 20 * sc)}" x2="${f1(xB)}" y2="${f1(yG + 20 * sc)}" class="tf-w-repere"/>`;
     g += `<text x="${f1(xA - 6)}" y="${f1(yl)}" text-anchor="end" class="tf-sc-pt">A</text><text x="${f1(xB + 6)}" y="${f1(yl)}" class="tf-sc-pt">B</text>`;
-    if (xB - xA > 150 && !quatre) g += `<text x="${f1((xA + xB) / 2)}" y="${f1(yl + 16)}" text-anchor="middle" class="tf-sc-txt">AB = ${fmt(AB, 1)} m</text>`;
+    if (xB - xA > 150 && !quatre) g += `<text x="${f1((xA + xB) / 2)}" y="${f1(yl + 16)}" text-anchor="middle" class="tf-sc-txt">AB = ${fmt(AB, 1)} m</text>`;
     // le wagon
     const hw = 24 * sc, hh = 14 * sc;
     g += `<rect x="${f1(x - hw)}" y="${f1(yG - hh)}" width="${f1(2 * hw)}" height="${f1(2 * hh)}" rx="6" class="tf-w-wagon"/><rect x="${f1(x - hw + 8 * sc)}" y="${f1(yG - hh + 7 * sc)}" width="${f1(2 * hw - 16 * sc)}" height="${f1(2 * hh - 14 * sc)}" rx="3" class="tf-w-toit"/>`;
@@ -138,7 +138,7 @@
     }
     geo.ox = x; geo.oy = yG; geo.xB = xB;
     const label = quatre ? 'Wagon vu de dessus, tiré de A vers B par quatre personnages : le 1 dans le sens du déplacement, le 2 en biais vers l\'avant, le 3 vers l\'arrière, le 4 perpendiculairement aux rails'
-      : `Wagon vu de dessus tiré de A vers B par une force de ${S.F} N faisant un angle de ${S.alpha} degrés avec le déplacement ; AB = ${fmt(AB, 1)} m`;
+      : `Wagon vu de dessus tiré de A vers B par une force de ${S.F} N faisant un angle de ${S.alpha} degrés avec le déplacement ; AB = ${fmt(AB, 1)} m`;
     return { svg: svgDe(W, H, g, label), geo };
   }
 
@@ -165,10 +165,10 @@
   // ce que fait le travail sur une portion (angle entre la force et le déplacement)
   function texteAngleW(ang) {
     const a = Math.round(Math.abs(ang));
-    if (a === 90) return 'α = 90° : la force est perpendiculaire au déplacement, W ne change pas';
-    if (a === 0) return 'α = 0° : la force est dans le sens du déplacement, W augmente';
-    if (a === 180) return 'α = 180° : la force est opposée au déplacement, W diminue';
-    return `α ≈ ${a}° : ${a < 90 ? 'W augmente, moins vite qu\'à 0°' : 'W diminue'}`;
+    if (a === 90) return 'α = 90° : la force est perpendiculaire au déplacement, W ne change pas';
+    if (a === 0) return 'α = 0° : la force est dans le sens du déplacement, W augmente';
+    if (a === 180) return 'α = 180° : la force est opposée au déplacement, W diminue';
+    return `α ≈ ${a}° : ${a < 90 ? 'W augmente, moins vite qu\'à 0°' : 'W diminue'}`;
   }
 
   /* ============================================================
@@ -262,21 +262,22 @@
     return p;
   }
   function geoPoids(W, H) {
-    const mg = 46, md = 22, mh = 30, mb = 24;
+    // petit écran : axe des altitudes écarté de A, pour écrire z_A et A entre les deux
+    const petit = W < 520, mg = petit ? 60 : 46, md = 22, mh = 30, mb = 24;
     const kx = (W - mg - md) / 200, kz = (H - mh - mb) / ZMAX;
-    return { W, H, kx, kz, X: x => mg + x * kx, Z: z => H - mb - z * kz, Xi: px => (px - mg) / kx, Zi: py => (H - mb - py) / kz };
+    return { W, H, kx, kz, petit, xAxe: petit ? mg - 26 : mg, X: x => mg + x * kx, Z: z => H - mb - z * kz, Xi: px => (px - mg) / kx, Zi: py => (H - mb - py) / kz };
   }
   function dessinPoids(S, W, H) {
-    const geo = geoPoids(W, H), { X, Z } = geo, po = S.po;
+    const geo = geoPoids(W, H), { X, Z, petit, xAxe } = geo, po = S.po;
     let g = '';
     // axe des altitudes et quadrillage (20 m)
     for (let z = 0; z <= ZMAX; z += 20) {
-      g += `<line x1="${f1(X(0))}" y1="${f1(Z(z))}" x2="${f1(X(200))}" y2="${f1(Z(z))}" class="tf-grille"/>`;
-      g += `<text x="${f1(X(0) - 6)}" y="${f1(Z(z) + 4)}" text-anchor="end" class="tf-grad">${z}</text>`;
+      g += `<line x1="${f1(xAxe)}" y1="${f1(Z(z))}" x2="${f1(X(200))}" y2="${f1(Z(z))}" class="tf-grille"/>`;
+      g += `<text x="${f1(xAxe - 6)}" y="${f1(Z(z) + 4)}" text-anchor="end" class="tf-grad">${z}</text>`;
     }
-    g += `<line x1="${f1(X(0))}" y1="${f1(Z(0))}" x2="${f1(X(0))}" y2="${f1(Z(ZMAX) - 10)}" class="tf-axe"/><path d="M${f1(X(0))},${f1(Z(ZMAX) - 16)} l-4,8 h8 Z" class="tf-axe-p"/>`;
-    g += `<text x="${f1(X(0) + 8)}" y="${f1(Z(ZMAX) - 6)}" class="tf-nom-axe">z (m)</text>`;
-    g += `<line x1="${f1(X(0))}" y1="${f1(Z(0))}" x2="${f1(X(200))}" y2="${f1(Z(0))}" class="tf-sc-sol"/>`;
+    g += `<line x1="${f1(xAxe)}" y1="${f1(Z(0))}" x2="${f1(xAxe)}" y2="${f1(Z(ZMAX) - 10)}" class="tf-axe"/><path d="M${f1(xAxe)},${f1(Z(ZMAX) - 16)} l-4,8 h8 Z" class="tf-axe-p"/>`;
+    g += `<text x="${f1(xAxe + 8)}" y="${f1(Z(ZMAX) - 6)}" class="tf-nom-axe">z (m)</text>`;
+    g += `<line x1="${f1(xAxe)}" y1="${f1(Z(0))}" x2="${f1(X(200))}" y2="${f1(Z(0))}" class="tf-sc-sol"/>`;
     // la piste (neige) et les deux chemins imaginaires
     const ski = pistePts(S, 'ski');
     g += `<path d="M${f1(X(ski[0][0]))},${f1(Z(0))} ${ski.map(q => 'L' + f1(X(q[0])) + ',' + f1(Z(q[1]))).join(' ')} L${f1(X(ski[ski.length - 1][0]))},${f1(Z(0))} Z" class="tf-po-relief"/>`;
@@ -295,10 +296,12 @@
       }
     }
     // A et B (poignées : glisser verticalement pour changer l'altitude)
+    // petit écran : seulement z_A et z_B près des points (les valeurs sont sous les curseurs)
     [['A', XA, po.zA], ['B', XB, po.zB]].forEach(([n, x, z]) => {
-      g += `<line x1="${f1(X(x))}" y1="${f1(Z(z))}" x2="${f1(X(0))}" y2="${f1(Z(z))}" class="tf-sc-repere"/>`;
-      g += `<circle cx="${f1(X(x))}" cy="${f1(Z(z))}" r="7" class="tf-pt-b"/><text x="${f1(X(x) + (n === 'A' ? -12 : 12))}" y="${f1(Z(z) - 9)}" text-anchor="middle" class="tf-sc-pt">${n}</text>`;
-      g += `<text x="${f1(X(x) + (n === 'A' ? 14 : -14))}" y="${f1(Z(z) + (z > 140 ? 18 : -10))}" text-anchor="${n === 'A' ? 'start' : 'end'}" class="tf-sc-txt">z<tspan dy="3" font-size="9">${n}</tspan><tspan dy="-3"> = ${z} m</tspan></text>`;
+      g += `<line x1="${f1(X(x))}" y1="${f1(Z(z))}" x2="${f1(xAxe)}" y2="${f1(Z(z))}" class="tf-sc-repere"/>`;
+      g += `<circle cx="${f1(X(x))}" cy="${f1(Z(z))}" r="7" class="tf-pt-b"/><text x="${f1(X(x) + (n === 'A' ? (petit ? -17 : -12) : 12))}" y="${f1(Z(z) - 9)}" text-anchor="middle" class="tf-sc-pt">${n}</text>`;
+      if (petit) g += `<text x="${f1(X(x) + (n === 'A' ? -25 : 10))}" y="${f1(Z(z) + (n === 'A' ? -10 : 6))}" text-anchor="${n === 'A' ? 'end' : 'start'}" class="tf-sc-txt">z<tspan dy="3" font-size="9">${n}</tspan></text>`;
+      else g += `<text x="${f1(X(x) + (n === 'A' ? 14 : -14))}" y="${f1(Z(z) + (z > 140 ? 18 : -10))}" text-anchor="${n === 'A' ? 'start' : 'end'}" class="tf-sc-txt">z<tspan dy="3" font-size="9">${n}</tspan><tspan dy="-3"> = ${z} m</tspan></text>`;
     });
     // le skieur et son poids
     const mx = X(pos.x), my = Z(pos.y);
