@@ -37,7 +37,7 @@
   const pr = (a, b) => proche(a, b, .02);
   const UC = 'J·kg<sup>−1</sup>·K<sup>−1</sup>', ULk = 'kJ·kg<sup>−1</sup>';
   // fabriques de parties
-  const choix = (q, options, bonne, correction, opts) => Object.assign({ type: 'choix', q, options, bonne, correction, melanger: false, colonne: options.some(x => x.label.replace(/<[^>]+>/g, '').length > 24) }, opts);
+  const choix = (q, options, bonne, correction, opts) => Object.assign({ type: 'choix', q, options, bonne, correction, colonne: options.some(x => x.label.replace(/<[^>]+>/g, '').length > 24) }, opts);
   const nombre = (q, label, valeur, unite, correction, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, correction, signe: false }, opts);
   const scient = (q, label, valeur, unite, correction, opts) => Object.assign({ type: 'sci', q, label, valeur, unite, correction, cs: 3, rel: .01 }, opts);
   const donnees = l => `<p class="ph-donnees">Données : ${l.join(' ; ')}.</p>`;
