@@ -65,24 +65,24 @@
       {
         titre: 'Montage',
         rendre(api) {
-          api.bloc(api.g, `<p>La lanterne éclaire l'objet AB, une lettre F : A sur l'axe optique, B en haut de la lettre. La lentille L₁ (centre optique O, f′ = 10 cm) en donne une image A′B′ que l'on cherche sur l'écran.</p>
+          api.bloc(api.g, `<p>La lanterne éclaire l'objet AB, une lettre F : A sur l'axe optique, B en haut de la lettre. La lentille L₁ (centre optique O, f′ = 10 cm) en donne une image A′B′ que l'on cherche sur l'écran.</p>
             <div class="cle"><p><b>Mesures algébriques.</b> L'axe optique est orienté dans le sens de la lumière, de la lanterne vers l'écran. A est avant O : ${A('OA')} &lt; 0 ; une image réelle A′ est après O : ${A('OA′')} &gt; 0.</p></div>
-            <div class="cle"><p><b>Relation de conjugaison.</b> 1/${A('OA′')} − 1/${A('OA')} = 1/f′</p></div>`);
+            <div class="cle"><p><b>Relation de conjugaison.</b> 1/${A('OA′')} − 1/${A('OA')} = 1/f′</p></div>`);
           api.question(api.d, { parties: [
             { type: 'choix', q: `Sur le banc, la lentille est à 25,0 cm de l'objet. Que vaut ${A('OA')} ?`,
               options: [{ id: 'a', label: '−25,0 cm' }, { id: 'b', label: '25,0 cm' }, { id: 'c', label: '−0,25 cm' }], bonne: 'a',
               indices: { b: `A est avant O dans le sens de la lumière : ${A('OA')} est négative.`, c: `La distance est 25,0 cm : ${A('OA')} s'exprime ici en centimètres.` } },
-            { type: 'choix', q: `Avec cette lentille (f′ = 10 cm), l'image est nette quand l'écran est à 41,7 cm de l'objet. Que vaut ${A('OA′')} ?`,
+            { type: 'choix', q: `Avec cette lentille (f′ = 10 cm), l'image est nette quand l'écran est à 41,7 cm de l'objet. Que vaut ${A('OA′')} ?`,
               options: [{ id: 'a', label: '16,7 cm' }, { id: 'b', label: '41,7 cm' }, { id: 'c', label: '−16,7 cm' }], bonne: 'a',
               indices: { b: `41,7 cm est la distance de l'objet à l'écran. ${A('OA′')} va de O (la lentille) à A′ (l'écran) : 41,7 − 25,0.`, c: `A′ est après O dans le sens de la lumière : ${A('OA′')} est positive.` },
-              solution: `<p>${A('OA′')} = 41,7 − 25,0 = 16,7 cm. Tu peux le vérifier : déplace l'écran à 41,7 cm, l'image devient nette.</p>` },
+              solution: `<p>${A('OA′')} = 41,7 − 25,0 = 16,7 cm. Tu peux le vérifier : déplace l'écran à 41,7 cm, l'image devient nette.</p>` },
           ] }, () => api.continuer(api.d));
         },
       },
       {
         titre: 'Première image',
         rendre(api) {
-          api.bloc(api.g, `<p>Place la lentille à <b>30,0 cm</b> de l'objet (${A('OA')} = −30,0 cm), puis déplace l'<b>écran</b> jusqu'à ce que l'image soit <b>nette</b>.</p>
+          api.bloc(api.g, `<p>Place la lentille à <b>30,0 cm</b> de l'objet (${A('OA')} = −30,0 cm), puis déplace l'<b>écran</b> jusqu'à ce que l'image soit <b>nette</b>.</p>
             <p>Glisse les composants le long du banc, ou choisis-les et utilise les boutons ± 1 cm et ± 1 mm. Clique sur une vue pour l'agrandir.</p>`);
           const m = () => CJ.premiere || { OA: -30, OAi: 15 };
           api.question(api.d, { parties: [
@@ -92,16 +92,16 @@
               ok() { const l = lampe(api), L = api.trouver(c => c.type === 'cv'), e = ecranNet(api) || unEcran(api); CJ.premiere = { OA: l.x - L.x, OAi: e.x - L.x, xE: e.x, xL: L.x }; },
               montrer() { const l = lampe(api), L = api.trouver(c => c.type === 'cv'); api.placer(L, l.x + 30); api.placer(unEcran(api), L.x + conj(l.x - L.x, L.f)); },
             }),
-            { type: 'nombre', q: `Lis les positions sur le banc et calcule ${A('OA′')}.`, label: `${A('OA′')} =`, unite: 'cm', tol: 0.15,
+            { type: 'nombre', q: `Lis les positions sur le banc et calcule ${A('OA′')}.`, label: `${A('OA′')} =`, unite: 'cm', tol: 0.15,
               get valeur() { return m().OAi; },
               diag: v => Math.abs(v - m().xE) < 0.15 && Math.abs(m().xE - m().OAi) > 0.2 ? `${fmt(m().xE)} cm est la position de l'écran sur le banc. ${A('OA′')} va de la lentille à l'écran : fais la différence des positions.`
                 : Math.abs(v + m().OAi) < 0.15 ? `A′ est après O : ${A('OA′')} est positive.`
-                : `${A('OA′')} = position de l'écran − position de la lentille.` },
-            { type: 'nombre', q: `Calcule 1/${A('OA′')} − 1/${A('OA')}.`, label: `1/${A('OA′')} − 1/${A('OA')} =`, unite: 'cm⁻¹' + CALC, rel: 0.02,
+                : `${A('OA′')} = position de l'écran − position de la lentille.` },
+            { type: 'nombre', q: `Calcule 1/${A('OA′')} − 1/${A('OA')}.`, label: `1/${A('OA′')} − 1/${A('OA')} =`, unite: 'cm⁻¹' + CALC, rel: 0.02,
               get valeur() { return 1 / m().OAi - 1 / m().OA; },
-              diag: v => Math.abs(v - (1 / m().OAi + 1 / m().OA)) < 0.003 ? `Attention au signe : ${A('OA')} = ${fmt(m().OA)} cm est négative, donc − 1/${A('OA')} = + 1/${fmt(-m().OA)}.`
+              diag: v => Math.abs(v - (1 / m().OAi + 1 / m().OA)) < 0.003 ? `Attention au signe : ${A('OA')} = ${fmt(m().OA)} cm est négative, donc − 1/${A('OA')} = + 1/${fmt(-m().OA)}.`
                 : `Calcule 1/${fmt(m().OAi)} − 1/(${fmt(m().OA)}), avec ${A('OA')} négative.` },
-            { type: 'choix', q: 'Compare avec 1/f′ = 1/10 = 0,100 cm⁻¹.',
+            { type: 'choix', q: 'Compare avec 1/f′ = 1/10 = 0,100 cm⁻¹.',
               options: [{ id: 'a', label: 'C\'est égal, aux erreurs de mesure près' }, { id: 'b', label: 'C\'est très différent' }], bonne: 'a',
               indices: { b: 'Relis ton calcul : tu dois trouver environ 0,100 cm⁻¹.' },
               solution: '<p>La relation de conjugaison est vérifiée pour cette position de la lentille. On la vérifie maintenant pour plusieurs positions.</p>' },
@@ -121,16 +121,16 @@
             if (k >= SERIE.length) { api.bloc(api.g, `<p class="bo-mes">✓ Les ${SERIE.length} mesures sont dans le tableau.</p>`); api.continuer(api.g); return; }
             const OA = SERIE[k];
             let mes = null;
-            api.question(api.g, { enonce: `<p><b>Mesure ${k + 1} / ${SERIE.length} :</b> ${A('OA')} = ${fmt(OA)} cm.</p>`, parties: [
+            api.question(api.g, { enonce: `<p><b>Mesure ${k + 1} / ${SERIE.length} :</b> ${A('OA')} = ${fmt(OA)} cm.</p>`, parties: [
               api.manip({
                 q: `Lentille à ${fmt(-OA)} cm de l'objet, image nette sur l'écran.`,
                 test() { const l = lampe(api), L = api.trouver(c => c.type === 'cv'), e = ecranNet(api); return l && L && e && Math.abs(L.x - l.x + OA) < 0.05 && e.x > L.x; },
                 ok() { const L = api.trouver(c => c.type === 'cv'), e = ecranNet(api) || unEcran(api); mes = { OA, OAi: e.x - L.x, xE: e.x }; },
                 montrer() { const l = lampe(api), L = api.trouver(c => c.type === 'cv'); api.placer(L, l.x - OA); api.placer(unEcran(api), L.x + conj(OA, L.f)); },
               }),
-              { type: 'nombre', q: `Écris ${A('OA′')}.`, label: `${A('OA′')} =`, unite: 'cm', tol: 0.15,
+              { type: 'nombre', q: `Écris ${A('OA′')}.`, label: `${A('OA′')} =`, unite: 'cm', tol: 0.15,
                 get valeur() { return mes ? mes.OAi : conj(OA, 10); },
-                diag: v => mes && Math.abs(v - mes.xE) < 0.15 ? `C'est la position de l'écran sur le banc : ${A('OA′')} = position de l'écran − position de la lentille.` : v < 0 ? `${A('OA′')} est positive : A′ est après O.` : `${A('OA′')} = position de l'écran − position de la lentille.` },
+                diag: v => mes && Math.abs(v - mes.xE) < 0.15 ? `C'est la position de l'écran sur le banc : ${A('OA′')} = position de l'écran − position de la lentille.` : v < 0 ? `${A('OA′')} est positive : A′ est après O.` : `${A('OA′')} = position de l'écran − position de la lentille.` },
             ] }, () => { CJ.mesures.push(mes || { OA, OAi: conj(OA, 10) }); majTab(); suivante(); });
           };
           // mesures déjà faites (retour sur cette étape)
@@ -156,7 +156,7 @@
             const a = (n * sxy - sx * sy) / (n * sxx - sx * sx), b = (sy - a * sx) / n;
             CJ.modele = { a, b };
             dessiner();
-            bt.querySelector('[data-eq]').innerHTML = `Modèle : 1/${A('OA′')} = ${fmt(a, 2)} × 1/${A('OA')} + ${fmt(b, 4)} (en cm⁻¹)`;
+            bt.querySelector('[data-eq]').innerHTML = `Modèle : 1/${A('OA′')} = ${fmt(a, 2)} × 1/${A('OA')} + ${fmt(b, 4)} (en cm⁻¹)`;
             bt.querySelector('button').disabled = true;
           };
           if (CJ.modele) modeliser();
@@ -167,29 +167,29 @@
             { type: 'choix', q: 'Le coefficient directeur a de la droite vaut environ :',
               options: [{ id: 'a', label: '1' }, { id: 'b', label: '−1' }, { id: 'c', label: '10' }], bonne: 'a',
               indices: { b: 'La droite monte : son coefficient directeur est positif.', c: 'Lis a dans l\'équation du modèle, sous le graphique.' } },
-            { type: 'choix', q: `La relation de conjugaison s'écrit 1/${A('OA′')} = 1/${A('OA')} + 1/f′. Que représente l'ordonnée à l'origine b ?`,
+            { type: 'choix', q: `La relation de conjugaison s'écrit 1/${A('OA′')} = 1/${A('OA')} + 1/f′. Que représente l'ordonnée à l'origine b ?`,
               options: [{ id: 'a', label: '1/f′' }, { id: 'b', label: 'f′' }, { id: 'c', label: `${A('OA′')}` }], bonne: 'a',
               indices: { b: 'b est en cm⁻¹ : c\'est l\'inverse d\'une longueur.', c: `${A('OA′')} change d'une mesure à l'autre ; b est une constante.` } },
-            { type: 'nombre', q: 'Déduis-en la distance focale de la lentille.', label: 'f′ = 1/b =', unite: 'cm' + CALC, rel: 0.02,
+            { type: 'nombre', q: 'Déduis-en la distance focale de la lentille.', label: 'f′ = 1/b =', unite: 'cm' + CALC, rel: 0.02,
               get valeur() { return 1 / b(); },
-              diag: v => Math.abs(v - b()) < 0.01 ? 'Tu as recopié b : f′ est l\'inverse de b.' : 'Calcule 1 / b avec la valeur de b du modèle.' },
-            { type: 'choix', q: 'Cette valeur est-elle compatible avec f′ = 10 cm, indiquée sur la lentille ?', melanger: false,
+              diag: v => Math.abs(v - b()) < 0.01 ? 'Tu as recopié b : f′ est l\'inverse de b.' : 'Calcule 1 / b avec la valeur de b du modèle.' },
+            { type: 'choix', q: 'Cette valeur est-elle compatible avec f′ = 10 cm, indiquée sur la lentille ?', melanger: false,
               options: [{ id: 'a', label: 'Oui' }, { id: 'b', label: 'Non' }], bonne: 'a',
               indices: { b: 'Compare : tu trouves une valeur très proche de 10 cm.' },
-              solution: `<p>a ≈ 1 et b ≈ 1/f′ : les mesures vérifient la relation de conjugaison 1/${A('OA′')} − 1/${A('OA')} = 1/f′.</p>` },
+              solution: `<p>a ≈ 1 et b ≈ 1/f′ : les mesures vérifient la relation de conjugaison 1/${A('OA′')} − 1/${A('OA')} = 1/f′.</p>` },
           ] }, () => api.continuer(api.d));
         },
       },
       {
         titre: 'Bilan',
         rendre(api) {
-          api.bloc(api.g, `<div class="cle"><p><b>Relation de conjugaison d'une lentille mince.</b> 1/${A('OA′')} − 1/${A('OA')} = 1/f′, avec des mesures algébriques sur l'axe orienté dans le sens de la lumière.</p></div>
+          api.bloc(api.g, `<div class="cle"><p><b>Relation de conjugaison d'une lentille mince.</b> 1/${A('OA′')} − 1/${A('OA')} = 1/f′, avec des mesures algébriques sur l'axe orienté dans le sens de la lumière.</p></div>
             <p>Pour un objet réel placé avant le foyer objet F, l'image est réelle : on la recueille sur un écran.</p>`);
           const L = api.trouver(c => c.type === 'cv'), f = L ? L.f : 10;
           api.question(api.d, { parties: [
-            { type: 'nombre', q: `Avec cette lentille (f′ = ${fmtF(f)} cm), calcule ${A('OA′')} pour un objet placé à 50,0 cm avant la lentille.`, label: `${A('OA′')} =`, unite: 'cm' + CALC, rel: 0.01,
+            { type: 'nombre', q: `Avec cette lentille (f′ = ${fmtF(f)} cm), calcule ${A('OA′')} pour un objet placé à 50,0 cm avant la lentille.`, label: `${A('OA′')} =`, unite: 'cm' + CALC, rel: 0.01,
               valeur: conj(-50, f),
-              diag: v => Math.abs(v - conj(50, f)) < 0.2 ? `${A('OA')} = −50,0 cm (négative) : 1/${A('OA′')} = 1/f′ + 1/${A('OA')} = 1/${fmtF(f)} − 1/50.` : `1/${A('OA′')} = 1/f′ + 1/${A('OA')}, avec ${A('OA')} = −50,0 cm.` },
+              diag: v => Math.abs(v - conj(50, f)) < 0.2 ? `${A('OA')} = −50,0 cm (négative) : 1/${A('OA′')} = 1/f′ + 1/${A('OA')} = 1/${fmtF(f)} − 1/50.` : `1/${A('OA′')} = 1/f′ + 1/${A('OA')}, avec ${A('OA')} = −50,0 cm.` },
             api.manip({
               q: 'Vérifie sur le banc : lentille à 50,0 cm de l\'objet, écran à la position calculée. L\'image doit être nette.',
               test() { const l = lampe(api), L2 = api.trouver(c => c.type === 'cv'), e = ecranNet(api); return l && L2 && e && Math.abs(L2.x - l.x - 50) < 0.05; },
@@ -260,7 +260,7 @@
             { type: 'choix', q: 'Par rapport à l\'objet, l\'image renvoyée est :', melanger: false, colonne: true,
               options: [{ id: 'a', label: 'de même taille et renversée' }, { id: 'b', label: 'de même taille et droite' }, { id: 'c', label: 'plus grande et renversée' }], bonne: 'a',
               indices: { b: 'Compare dans la vue : la lettre de l\'image a tourné d\'un demi-tour autour de l\'axe.', c: 'Mesure-la avec la règle de la vue : elle a la même hauteur que l\'objet.' },
-              solution: '<p>De même taille et renversée : grandissement γ = −1.</p>' },
+              solution: '<p>De même taille et renversée : grandissement γ = −1.</p>' },
           ] }, () => api.continuer(api.d));
         },
       },
@@ -271,7 +271,7 @@
           const dist = () => (AC.xL != null ? AC.xL : L().f);
           api.bloc(api.g, '<div class="cle"><p><b>Autocollimation.</b> Quand l\'image renvoyée est nette sur l\'objet, l\'objet est dans le plan focal objet : la distance objet-lentille est égale à la distance focale f′.</p></div>');
           api.question(api.d, { parties: [
-            { type: 'nombre', q: 'Lis les positions sur le banc : quelle est la distance focale de la lentille ?', label: 'f′ =', unite: 'cm', tol: 0.15,
+            { type: 'nombre', q: 'Lis les positions sur le banc : quelle est la distance focale de la lentille ?', label: 'f′ =', unite: 'cm', tol: 0.15,
               get valeur() { return dist(); },
               diag: () => 'f′ est la distance entre l\'objet (la plaque, à la position de la lanterne) et la lentille, quand l\'image renvoyée est nette.' },
             api.manip({
@@ -288,7 +288,7 @@
               attente: 'En attente de « Révéler »…',
               test: () => !!L().revele,
               montrer() { L().revele = true; api.choisir(L()); },
-              get solution() { return `<p>f′ = ${fmtF(L().f)} cm : ta mesure donne ${fmt(dist())} cm.</p>`; },
+              get solution() { return `<p>f′ = ${fmtF(L().f)} cm : ta mesure donne ${fmt(dist())} cm.</p>`; },
             }),
           ] }, () => api.continuer(api.d));
         },
@@ -296,7 +296,7 @@
       {
         titre: 'Bilan',
         rendre(api) {
-          api.bloc(api.g, `<div class="cle"><p><b>Autocollimation.</b> Une lentille convergente et un miroir plan : l'image renvoyée se forme, nette, sur l'objet lui-même quand l'objet est dans le plan focal objet. On lit alors f′ = distance objet-lentille.</p></div>
+          api.bloc(api.g, `<div class="cle"><p><b>Autocollimation.</b> Une lentille convergente et un miroir plan : l'image renvoyée se forme, nette, sur l'objet lui-même quand l'objet est dans le plan focal objet. On lit alors f′ = distance objet-lentille.</p></div>
             <p>Méthode rapide ; sa précision dépend du jugement de la netteté (environ ± 2 mm ici).</p>`);
           api.question(api.d, { parties: [
             { type: 'choix', q: 'Peut-on mesurer ainsi la distance focale d\'une lentille divergente seule ?', melanger: false,
@@ -326,8 +326,8 @@
       {
         titre: 'Principe',
         rendre(api) {
-          api.bloc(api.g, `<div class="cle"><p><b>Méthode de Bessel.</b> On fixe la distance D entre l'objet et l'écran. Si D ≥ 4f′, il existe <b>deux</b> positions O₁ et O₂ de la lentille qui donnent une image nette. En notant d = O₁O₂ la distance entre ces deux positions :</p>
-            <p style="text-align:center;font-weight:800;margin-top:6px">f′ = (D² − d²) / (4D)</p></div>
+          api.bloc(api.g, `<div class="cle"><p><b>Méthode de Bessel.</b> On fixe la distance D entre l'objet et l'écran. Si D ≥ 4f′, il existe <b>deux</b> positions O₁ et O₂ de la lentille qui donnent une image nette. En notant d = O₁O₂ la distance entre ces deux positions :</p>
+            <p style="text-align:center;font-weight:800;margin-top:6px">f′ = (D² − d²) / (4D)</p></div>
             <p>La lentille L₁ est une lentille mystère : on va mesurer sa distance focale.</p>`);
           api.question(api.d, { parties: [
             { type: 'choix', q: 'Pour une distance D assez grande, combien de positions de la lentille donnent une image nette sur l\'écran ?', melanger: false,
@@ -352,7 +352,7 @@
             const k = BS.lignes.length;
             if (k >= DISTANCES.length) {
               const moy = BS.lignes.reduce((a, l) => a + l.f, 0) / BS.lignes.length;
-              api.bloc(api.d, `<p class="bo-mes">Moyenne des trois mesures : f′ ≈ ${fmt(moy, 1)} cm.</p>`);
+              api.bloc(api.d, `<p class="bo-mes">Moyenne des trois mesures : f′ ≈ ${fmt(moy, 1)} cm.</p>`);
               api.continuer(api.d);
               return;
             }
@@ -362,7 +362,7 @@
             const position = (s) => { const l = lampe(api); const r = Math.sqrt(D * D / 4 - D * L().f); return l.x + D / 2 + s * r; };
             const parties = [
               api.manip({
-                q: `Place l'écran à D = ${fmt(D)} cm de l'objet.`,
+                q: `Place l'écran à D = ${fmt(D)} cm de l'objet.`,
                 test: () => !!ecranEnD(),
                 montrer() { const l = lampe(api); api.placer(unEcran(api), l.x + D); },
               }),
@@ -384,21 +384,21 @@
             const dMes = () => Math.abs(lig.x2 - lig.x1);
             if (k === 0) {
               parties.push(
-                { type: 'nombre', q: 'Calcule d = O₁O₂.', label: 'd =', unite: 'cm', tol: 0.15, signe: false,
+                { type: 'nombre', q: 'Calcule d = O₁O₂.', label: 'd =', unite: 'cm', tol: 0.15, signe: false,
                   get valeur() { return dMes(); },
                   diag: () => 'd est la distance entre les deux positions de la lentille : différence des deux positions lues sur le banc.' },
-                { type: 'nombre', q: 'Calcule la distance focale.', label: 'f′ = (D² − d²) / (4D) =', unite: 'cm' + CALC, tol: 0.05, signe: false,
+                { type: 'nombre', q: 'Calcule la distance focale.', label: 'f′ = (D² − d²) / (4D) =', unite: 'cm' + CALC, tol: 0.05, signe: false,
                   get valeur() { return (D * D - dMes() * dMes()) / (4 * D); },
                   diag: v => Math.abs(v - (D - dMes()) * (D - dMes()) / (4 * D)) < 0.1 ? 'Calcule D² et d² séparément : (D − d)² n\'est pas égal à D² − d².' : 'Calcule D² − d², puis divise par 4 × D.' });
             }
-            api.question(api.g, { enonce: `<p><b>Mesure ${k + 1} / ${DISTANCES.length} :</b> D = ${fmt(D)} cm.</p>`, parties },
+            api.question(api.g, { enonce: `<p><b>Mesure ${k + 1} / ${DISTANCES.length} :</b> D = ${fmt(D)} cm.</p>`, parties },
               () => { lig.d = dMes(); lig.f = (D * D - lig.d * lig.d) / (4 * D); BS.lignes.push(lig); majTab(); suivante(); });
           };
           suivante();
         },
       },
       {
-        titre: 'Condition D ≥ 4f′',
+        titre: 'Condition D ≥ 4f′',
         rendre(api) {
           const L = () => api.trouver(c => c.type === 'cv');
           const moy = BS.lignes.length ? BS.lignes.reduce((a, l) => a + l.f, 0) / BS.lignes.length : L().f;
@@ -406,17 +406,17 @@
           api.bloc(api.g, `<p>Quand D diminue, les deux positions O₁ et O₂ se rapprochent. Que se passe-t-il quand l'écran est très proche de l'objet ?</p>`);
           api.question(api.d, { parties: [
             api.manip({
-              q: `Place l'écran à D = ${fmt(Dc)} cm de l'objet, puis déplace la lentille entre l'objet et l'écran.`,
+              q: `Place l'écran à D = ${fmt(Dc)} cm de l'objet, puis déplace la lentille entre l'objet et l'écran.`,
               test() { const l = lampe(api); return ecrans(api).some(e => Math.abs(e.x - l.x - Dc) < 0.05); },
               montrer() { const l = lampe(api); api.placer(unEcran(api), l.x + Dc); api.placer(L(), l.x + Dc / 2); },
             }),
             { type: 'choix', q: 'Peux-tu obtenir une image nette sur l\'écran ?', melanger: false,
               options: [{ id: 'a', label: 'Non, jamais' }, { id: 'b', label: 'Oui' }], bonne: 'a',
               indices: { b: 'Déplace la lentille sur toute la longueur entre l\'objet et l\'écran : l\'image reste floue.' },
-              solution: '<p>Il faut D ≥ 4f′ : avec D &lt; 4f′, aucune position de la lentille ne donne d\'image nette. Pour D = 4f′, les deux positions se confondent au milieu.</p>' },
-            { type: 'nombre', q: `Avec ta valeur moyenne f′ ≈ ${fmt(moy, 1)} cm, calcule la distance minimale objet-écran.`, label: 'D<sub>min</sub> = 4f′ =', unite: 'cm', rel: 0.02, signe: false,
+              solution: '<p>Il faut D ≥ 4f′ : avec D &lt; 4f′, aucune position de la lentille ne donne d\'image nette. Pour D = 4f′, les deux positions se confondent au milieu.</p>' },
+            { type: 'nombre', q: `Avec ta valeur moyenne f′ ≈ ${fmt(moy, 1)} cm, calcule la distance minimale objet-écran.`, label: 'D<sub>min</sub> = 4f′ =', unite: 'cm', rel: 0.02, signe: false,
               valeur: 4 * +moy.toFixed(1),
-              diag: v => Math.abs(v - 2 * moy) < 0.5 ? 'Relis l\'encadré : la condition est D ≥ 4f′.' : 'Multiplie ta valeur de f′ par 4.' },
+              diag: v => Math.abs(v - 2 * moy) < 0.5 ? 'Relis l\'encadré : la condition est D ≥ 4f′.' : 'Multiplie ta valeur de f′ par 4.' },
           ] }, () => api.continuer(api.d));
         },
       },
@@ -425,7 +425,7 @@
         rendre(api) {
           const L = () => api.trouver(c => c.type === 'cv');
           const moy = BS.lignes.length ? BS.lignes.reduce((a, l) => a + l.f, 0) / BS.lignes.length : null;
-          api.bloc(api.g, `<div class="cle"><p><b>Méthode de Bessel.</b> Objet et écran fixes à la distance D ≥ 4f′ ; deux positions de la lentille donnent une image nette, distantes de d. Alors f′ = (D² − d²) / (4D).</p></div>
+          api.bloc(api.g, `<div class="cle"><p><b>Méthode de Bessel.</b> Objet et écran fixes à la distance D ≥ 4f′ ; deux positions de la lentille donnent une image nette, distantes de d. Alors f′ = (D² − d²) / (4D).</p></div>
             <p>Plus précise que l'autocollimation : on mesure d, l'écart entre deux positions, et on refait la mesure pour plusieurs D.</p>`);
           api.question(api.d, { parties: [
             api.manip({
@@ -433,7 +433,7 @@
               attente: 'En attente de « Révéler »…',
               test: () => !!L().revele,
               montrer() { L().revele = true; api.choisir(L()); },
-              get solution() { return `<p>f′ = ${fmtF(L().f)} cm${moy != null ? ` : tes mesures donnent ${fmt(moy, 1)} cm en moyenne` : ''}.</p>`; },
+              get solution() { return `<p>f′ = ${fmtF(L().f)} cm${moy != null ? ` : tes mesures donnent ${fmt(moy, 1)} cm en moyenne` : ''}.</p>`; },
             }),
           ] }, () => api.continuer(api.d));
         },
@@ -471,7 +471,7 @@
       {
         titre: 'Objet à l\'infini',
         rendre(api) {
-          api.bloc(api.g, `<p>Une lunette astronomique sert à observer des objets très éloignés, « à l'infini ». On fabrique un tel objet avec la lentille <b>L₀</b> (f′₀ = ${F0} cm, imposée) : l'image de la lettre F par L₀ doit être à l'infini.</p>
+          api.bloc(api.g, `<p>Une lunette astronomique sert à observer des objets très éloignés, « à l'infini ». On fabrique un tel objet avec la lentille <b>L₀</b> (f′₀ = ${F0} cm, imposée) : l'image de la lettre F par L₀ doit être à l'infini.</p>
             <p>Coche « Rayons » : les rayons issus d'un même point de l'objet doivent sortir de L₀ parallèles entre eux.</p>`);
           const L0 = () => api.trouver(c => c.nom === 'L₀');
           api.question(api.d, { parties: [
@@ -484,22 +484,22 @@
               montrer() { const l = lampe(api); api.placer(L0(), l.x + F0); },
               solution: '<p>Les rayons issus de A sortent de L₀ parallèles à l\'axe, ceux issus de B parallèles entre eux : l\'objet est vu « à l\'infini ».</p>',
             }),
-            { type: 'nombre', q: 'L\'objet mesure AB = 0,6 cm. Calcule l\'angle α = AB / f′₀ sous lequel on le voit.', label: 'α =', unite: 'rad' + CALC, rel: 0.02, signe: false,
+            { type: 'nombre', q: 'L\'objet mesure AB = 0,6 cm. Calcule l\'angle α = AB / f′₀ sous lequel on le voit.', label: 'α =', unite: 'rad' + CALC, rel: 0.02, signe: false,
               valeur: 0.6 / F0,
-              diag: v => Math.abs(v - F0 / 0.6) < 1 ? 'Tu as calculé f′₀ / AB : c\'est AB / f′₀.' : 'α = 0,6 / 20, en radians (les deux longueurs en cm).' },
+              diag: v => Math.abs(v - F0 / 0.6) < 1 ? 'Tu as calculé f′₀ / AB : c\'est AB / f′₀.' : 'α = 0,6 / 20, en radians (les deux longueurs en cm).' },
           ] }, () => api.continuer(api.d));
         },
       },
       {
         titre: 'Objectif et oculaire',
         rendre(api) {
-          api.bloc(api.g, `<p>La lunette est formée de deux lentilles convergentes de la boîte : <b>f′ = ${F1} cm</b> et <b>f′ = ${F2} cm</b>. L'<b>objectif</b> est tourné vers l'objet, l'<b>oculaire</b> vers l'œil.</p>`);
+          api.bloc(api.g, `<p>La lunette est formée de deux lentilles convergentes de la boîte : <b>f′ = ${F1} cm</b> et <b>f′ = ${F2} cm</b>. L'<b>objectif</b> est tourné vers l'objet, l'<b>oculaire</b> vers l'œil.</p>`);
           const L0 = () => api.trouver(c => c.nom === 'L₀');
           const obj = () => api.trouver(c => c.type === 'cv' && c.f === F1 && c.nom === 'L₁');
           const ocu = () => api.trouver(c => c.type === 'cv' && c.f === F2 && c.nom === 'L₂');
           api.question(api.d, { parties: [
             { type: 'choix', q: 'Laquelle sert d\'objectif ?', melanger: false, colonne: true,
-              options: [{ id: 'a', label: `La lentille de f′ = ${F1} cm (grande distance focale)` }, { id: 'b', label: `La lentille de f′ = ${F2} cm (petite distance focale)` }], bonne: 'a',
+              options: [{ id: 'a', label: `La lentille de f′ = ${F1} cm (grande distance focale)` }, { id: 'b', label: `La lentille de f′ = ${F2} cm (petite distance focale)` }], bonne: 'a',
               indices: { b: 'L\'objectif forme une grande image intermédiaire : il a une grande distance focale. L\'oculaire, de petite distance focale, sert de loupe pour regarder cette image.' } },
             {
               type: 'perso', aide: true,
@@ -507,7 +507,7 @@
               monter(zone, p) {
                 const box = document.createElement('div');
                 box.className = 'bo-btns';
-                box.innerHTML = `<button type="button" class="btn-small" data-f="${F1}">+ Lentille L₁, f′ = ${F1} cm</button><button type="button" class="btn-small" data-f="${F2}">+ Lentille L₂, f′ = ${F2} cm</button>`;
+                box.innerHTML = `<button type="button" class="btn-small" data-f="${F1}">+ Lentille L₁, f′ = ${F1} cm</button><button type="button" class="btn-small" data-f="${F2}">+ Lentille L₂, f′ = ${F2} cm</button>`;
                 zone.appendChild(box);
                 const att = document.createElement('p');
                 att.className = 'bo-attente';
@@ -538,7 +538,7 @@
                   },
                 };
               },
-              solution: `<p>Objectif L₁ (f′₁ = ${F1} cm) près de L₀, oculaire L₂ (f′₂ = ${F2} cm) plus loin.</p>`,
+              solution: `<p>Objectif L₁ (f′₁ = ${F1} cm) près de L₀, oculaire L₂ (f′₂ = ${F2} cm) plus loin.</p>`,
             },
           ] }, () => api.continuer(api.d));
         },
@@ -563,7 +563,7 @@
             { type: 'choix', q: 'Où se forme l\'image intermédiaire A₁B₁ ?', melanger: false, colonne: true,
               options: [{ id: 'a', label: 'Dans le plan focal image de l\'objectif' }, { id: 'b', label: 'Dans le plan focal objet de l\'objectif' }, { id: 'c', label: 'Contre l\'oculaire' }], bonne: 'a',
               indices: { b: 'L\'objet est à l\'infini : son image se forme dans le plan focal IMAGE de l\'objectif, après lui.', c: 'Lis les positions : l\'écran est à 50 cm de l\'objectif, soit f′₁.' } },
-            { type: 'nombre', q: 'Mesure la taille de l\'image intermédiaire (vue de l\'écran, clique dessus pour l\'agrandir).', label: 'A₁B₁ =', unite: 'cm', tol: 0.1, signe: false,
+            { type: 'nombre', q: 'Mesure la taille de l\'image intermédiaire (vue de l\'écran, clique dessus pour l\'agrandir).', label: 'A₁B₁ =', unite: 'cm', tol: 0.1, signe: false,
               valeur: F1 * 0.6 / F0,
               diag: () => 'Sur la règle de la vue, lis de l\'axe (0) jusqu\'au bout de la lettre.' },
             api.manip({
@@ -580,9 +580,9 @@
         rendre(api) {
           const ocu = () => api.trouver(c => c.nom === 'L₂');
           if (!ocu()) { api.bloc(api.g, '<p>Place d\'abord l\'objectif et l\'oculaire (étape 2).</p>'); return; }
-          api.bloc(api.g, `<p>On modélise l'œil comme sur un vrai montage : une <b>lentille convergente f′ = ${FO} cm</b> (le cristallin) et un <b>écran</b> (la rétine) placé dans son plan focal image, ${FO} cm derrière. Cet « œil » voit net les objets à l'infini.</p>
+          api.bloc(api.g, `<p>On modélise l'œil comme sur un vrai montage : une <b>lentille convergente f′ = ${FO} cm</b> (le cristallin) et un <b>écran</b> (la rétine) placé dans son plan focal image, ${FO} cm derrière. Cet « œil » voit net les objets à l'infini.</p>
             <p>Ajoute la lentille avec le bouton ci-dessous, et l'écran avec la barre d'outils.</p>`);
-          const bt = api.bloc(api.g, `<button type="button" class="btn-small">+ Lentille L₃, f′ = ${FO} cm (cristallin)</button>`, 'bo-btns');
+          const bt = api.bloc(api.g, `<button type="button" class="btn-small">+ Lentille L₃, f′ = ${FO} cm (cristallin)</button>`, 'bo-btns');
           const b = bt.querySelector('button');
           const maj = () => { b.disabled = !!cristallin(api); };
           b.addEventListener('click', () => { const c = api.ajouter({ type: 'cv', f: FO, D: 3, nom: 'L₃', verrou: { f: true } }, ocu().x + 12); if (c) api.choisir(c); });
@@ -595,7 +595,7 @@
               montrer() { placerOeil(api, ocu().x + 12); },
               solution: '<p>L\'image sur la rétine est nette : l\'image définitive donnée par la lunette est bien à l\'infini.</p>',
             }),
-            { type: 'nombre', q: 'Mesure la taille h′ de l\'image sur la rétine (vue de l\'écran, boutons − et + pour l\'échelle).', label: 'h′ =', unite: 'cm', tol: 0.05, signe: false,
+            { type: 'nombre', q: 'Mesure la taille h′ de l\'image sur la rétine (vue de l\'écran, boutons − et + pour l\'échelle).', label: 'h′ =', unite: 'cm', tol: 0.05, signe: false,
               get valeur() { return LU.hp || 0.75; },
               diag: () => 'Sur la règle de la vue de la rétine, lis la hauteur de la lettre : de l\'axe (0) jusqu\'au bout de la lettre.' },
           ] }, () => api.continuer(api.d));
@@ -606,11 +606,11 @@
         rendre(api) {
           const L0 = () => api.trouver(c => c.nom === 'L₀'), obj = () => api.trouver(c => c.nom === 'L₁');
           if (!obj() || !cristallin(api)) { api.bloc(api.g, '<p>Fais d\'abord les étapes 2 et 4 (objectif, oculaire, puis lentille L₃ et écran pour l\'œil).</p>'); return; }
-          api.bloc(api.g, `<div class="cle"><p><b>Grossissement.</b> G = α′ / α : α est l'angle sous lequel on voit l'objet à l'œil nu, α′ celui sous lequel on voit son image à travers la lunette.</p></div>
-            <p>Sur la rétine, la taille de l'image est proportionnelle à l'angle (h = f′<sub>œil</sub> × α) : G = h′ / h.</p>
+          api.bloc(api.g, `<div class="cle"><p><b>Grossissement.</b> G = α′ / α : α est l'angle sous lequel on voit l'objet à l'œil nu, α′ celui sous lequel on voit son image à travers la lunette.</p></div>
+            <p>Sur la rétine, la taille de l'image est proportionnelle à l'angle (h = f′<sub>œil</sub> × α) : G = h′ / h.</p>
             <p class="bo-mes" data-mes></p>`);
           const mesures = api.g.querySelector('[data-mes]');
-          const majMes = () => { mesures.innerHTML = `Avec la lunette : h′ = ${fmt(LU.hp || 0.75, 2)} cm${LU.h ? ` · sans la lunette : h = ${fmt(LU.h, 2)} cm` : ''}`; };
+          const majMes = () => { mesures.innerHTML = `Avec la lunette : h′ = ${fmt(LU.hp || 0.75, 2)} cm${LU.h ? ` · sans la lunette : h = ${fmt(LU.h, 2)} cm` : ''}`; };
           majMes();
           api.question(api.d, { parties: [
             api.manip({
@@ -619,18 +619,18 @@
               ok() { LU.h = Math.abs(api.cible(retine(api)).m) * lampe(api).AB; majMes(); },
               montrer() { placerOeil(api, L0().x + 1.5); },
             }),
-            { type: 'nombre', q: 'Mesure la taille h de l\'image sur la rétine, sans la lunette.', label: 'h =', unite: 'cm', tol: 0.03, signe: false,
+            { type: 'nombre', q: 'Mesure la taille h de l\'image sur la rétine, sans la lunette.', label: 'h =', unite: 'cm', tol: 0.03, signe: false,
               get valeur() { return LU.h || 0.15; },
               diag: () => 'Lis la hauteur de la lettre sur la règle de la vue de la rétine (bouton + pour agrandir l\'échelle : la règle est graduée en millimètres).' },
             { type: 'nombre',
-              get q() { return `Calcule le grossissement G = h′ / h, avec h′ = ${fmt(LU.hp || 0.75, 2)} cm (avec la lunette) et h = ${fmt(LU.h || 0.15, 2)} cm (à l'œil nu).`; },
-              label: 'G = h′ / h =', unite: CALC, tol: 0.3, signe: false,
+              get q() { return `Calcule le grossissement G = h′ / h, avec h′ = ${fmt(LU.hp || 0.75, 2)} cm (avec la lunette) et h = ${fmt(LU.h || 0.15, 2)} cm (à l'œil nu).`; },
+              label: 'G = h′ / h =', unite: CALC, tol: 0.3, signe: false,
               get valeur() { return (LU.hp || 0.75) / (LU.h || 0.15); },
-              diag: v => Math.abs(v - 1 / ((LU.hp || 0.75) / (LU.h || 0.15))) < 0.05 ? 'Tu as calculé h / h′ : G = h′ / h (avec la lunette / à l\'œil nu).' : `G = h′ / h = ${fmt(LU.hp || 0.75, 2)} / ${fmt(LU.h || 0.15, 2)}.` },
-            { type: 'nombre', q: 'Calcule f′₁ / f′₂ (objectif / oculaire).', label: 'f′₁ / f′₂ =', unite: '', tol: 0.01, signe: false,
+              diag: v => Math.abs(v - 1 / ((LU.hp || 0.75) / (LU.h || 0.15))) < 0.05 ? 'Tu as calculé h / h′ : G = h′ / h (avec la lunette / à l\'œil nu).' : `G = h′ / h = ${fmt(LU.hp || 0.75, 2)} / ${fmt(LU.h || 0.15, 2)}.` },
+            { type: 'nombre', q: 'Calcule f′₁ / f′₂ (objectif / oculaire).', label: 'f′₁ / f′₂ =', unite: '', tol: 0.01, signe: false,
               valeur: F1 / F2,
-              diag: () => `f′₁ = ${F1} cm (objectif), f′₂ = ${F2} cm (oculaire).`,
-              solution: `<p>G = f′₁ / f′₂ = ${F1} / ${F2} = ${F1 / F2} : on retrouve le grossissement mesuré.</p>` },
+              diag: () => `f′₁ = ${F1} cm (objectif), f′₂ = ${F2} cm (oculaire).`,
+              solution: `<p>G = f′₁ / f′₂ = ${F1} / ${F2} = ${F1 / F2} : on retrouve le grossissement mesuré.</p>` },
           ] }, () => api.continuer(api.d));
         },
       },
@@ -679,10 +679,10 @@
               },
               solution: '<p>Construction tracée sur le banc : les rayons issus des bords de l\'objectif se croisent, après l\'oculaire, au cercle oculaire.</p>',
             }),
-            { type: 'nombre', q: 'À quelle distance de l\'oculaire se trouve le cercle oculaire ?', label: 'distance =', unite: 'cm', tol: 0.3, signe: false,
+            { type: 'nombre', q: 'À quelle distance de l\'oculaire se trouve le cercle oculaire ?', label: 'distance =', unite: 'cm', tol: 0.3, signe: false,
               get valeur() { return (mes ? mes.x : co()) - ocu().x; },
               diag: () => 'Différence entre la position de l\'écran et celle de l\'oculaire.' },
-            { type: 'nombre', q: 'Mesure le diamètre du cercle oculaire (vue de l\'écran).', label: 'diamètre =', unite: 'cm', tol: 0.1, signe: false,
+            { type: 'nombre', q: 'Mesure le diamètre du cercle oculaire (vue de l\'écran).', label: 'diamètre =', unite: 'cm', tol: 0.1, signe: false,
               get valeur() { return obj().D * F2 / F1; },
               diag: v => Math.abs(v - obj().D * F2 / F1 / 2) < 0.06 ? 'C\'est le rayon : lis d\'un bord à l\'autre du disque.' : 'Bouton + de la vue pour agrandir l\'échelle, puis lis la règle d\'un bord à l\'autre du disque lumineux.',
               solution: `<p>Le cercle oculaire est beaucoup plus petit que l'objectif (Ø ${fmtF(obj().D)} cm) : toute la lumière entrée dans l'objectif y est concentrée.</p>` },

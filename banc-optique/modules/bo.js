@@ -106,9 +106,9 @@
   // nom et réglage écrits au-dessus du composant
   function etiquette(c) {
     const n = nom(c);
-    if (c.type === 'cv' || c.type === 'dv') return `${n} · f′ =${c.mystere && !c.revele ? ' ?' : ' ' + fmtF(c.f) + ' cm'}`;
-    if (c.type === 'concave') return `${n} · concave, f = ${fmtF(c.f)} cm`;
-    if (c.type === 'convexe') return `${n} · convexe, f = ${fmtF(c.f)} cm`;
+    if (c.type === 'cv' || c.type === 'dv') return `${n} · f′ =${c.mystere && !c.revele ? ' ?' : ' ' + fmtF(c.f) + ' cm'}`;
+    if (c.type === 'concave') return `${n} · concave, f = ${fmtF(c.f)} cm`;
+    if (c.type === 'convexe') return `${n} · convexe, f = ${fmtF(c.f)} cm`;
     if (c.type === 'plan') return `${n} · plan`;
     if (c.type === 'ecran') {
       const e = ana && ana.els.find(x => x.c === c);
@@ -605,8 +605,8 @@
       <span class="bo-pas" role="group" aria-label="Déplacer"><button type="button" class="bo-mini" data-d="-1">−1 cm</button><button type="button" class="bo-mini" data-d="-0.1">−1 mm</button><button type="button" class="bo-mini" data-d="0.1">+1 mm</button><button type="button" class="bo-mini" data-d="1">+1 cm</button></span>`;
     if (c.type === 'cv' || c.type === 'dv') {
       const sg = c.type === 'dv' ? -1 : 1;
-      if (v.f) h += `<span class="bo-lab">f′ = ${fmtF(c.f)} cm <span class="bo-discret">(imposée)</span></span>`;
-      else if (c.mystere && !c.revele) h += `<span class="bo-lab">f′ = ?</span><button type="button" class="bo-mini" data-a2="reveler">Révéler</button>`;
+      if (v.f) h += `<span class="bo-lab">f′ = ${fmtF(c.f)} cm <span class="bo-discret">(imposée)</span></span>`;
+      else if (c.mystere && !c.revele) h += `<span class="bo-lab">f′ = ?</span><button type="button" class="bo-mini" data-a2="reveler">Révéler</button>`;
       else h += `<label class="bo-lab">f′ <span class="bo-sel"><select class="bo-select" data-a2="f" aria-label="Distance focale">${opt(BOITE.cv.map(x => sg * x), c.f, x => fmtF(x) + ' cm')}<option value="mystere">? (mystère)</option></select></span></label>${c.mystere ? '<span class="bo-discret">révélée</span>' : ''}`;
     } else if (COURBES.includes(c.type)) {
       h += `<label class="bo-lab">f <span class="bo-sel"><select class="bo-select" data-a2="f" aria-label="Distance focale du miroir">${opt(BOITE.miroir, c.f, x => fmtF(x) + ' cm')}</select></span></label>`;
@@ -662,7 +662,7 @@
       sources.push({ m: 1, c0: 0, w: 0, I: 1, AB });
       if (t.lumiere) sources.push(image);
       titre = (t.lumiere ? 'Plaque de la lanterne' : 'Objet') + ` · ${fmt(c.x)} cm`;
-      etatT = t.lumiere ? (t.nette ? '✓ image renvoyée nette' : 'image renvoyée floue') : `lettre F, AB = ${fmt(AB)} cm`;
+      etatT = t.lumiere ? (t.nette ? '✓ image renvoyée nette' : 'image renvoyée floue') : `lettre F, AB = ${fmt(AB)} cm`;
       ok = t.lumiere && t.nette;
     } else {
       if (t.lumiere) sources.push(image);
@@ -951,7 +951,7 @@
     if (!t) return;
     const n = def.etapes.length;
     t.innerHTML = `<span class="bo-tp-titre">${def.titre}</span>
-      <span class="bo-tp-court">Étape ${tpEtape + 1} / ${n} · ${def.etapes[tpEtape].titre}</span>
+      <span class="bo-tp-court">Étape ${tpEtape + 1} / ${n} · ${def.etapes[tpEtape].titre}</span>
       <span class="bo-etapes" role="list">${def.etapes.map((e, i) => `<button type="button" role="listitem" class="bo-etape${i === tpEtape ? ' cours' : tpFaites.has(i) ? ' fait' : ''}" data-i="${i}"${i === tpEtape ? ' aria-current="step"' : ''}><span>${tpFaites.has(i) && i !== tpEtape ? '✓' : i + 1}</span>${e.titre}</button>`).join('')}</span>
       <span class="bo-tp-bt"><button type="button" class="bo-mini" data-a3="refaire" aria-label="Recommencer le TP" title="Remettre le montage de départ et revenir à l'étape 1">↺<span class="bo-bt-t"> Recommencer</span></button>
       <button type="button" class="bo-mini" data-a3="plier" aria-label="${tpReplie ? 'Ouvrir le TP' : 'Replier le TP'}" aria-expanded="${!tpReplie}">${tpReplie ? '▴ Ouvrir le TP' : '▾<span class="bo-bt-r"> Replier</span>'}</button></span>`;
