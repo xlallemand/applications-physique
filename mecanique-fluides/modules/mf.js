@@ -102,10 +102,27 @@
   /* Démonstration ou résolution d'équation : une étape par ligne.
      lignes : tableau de chaînes HTML ; une ligne qui commence par « = », « ⟺ » ou « ⟹ » est décalée
      (suite du calcul) ; une ligne qui commence par « > » est un commentaire (« donc », « avec … ») */
+  // coupe une ligne de calcul avant chaque « = », « ≈ », « ⟹ » et après chaque « ; » (jamais à l'intérieur d'une balise ou d'une fraction)
+  const morceaux = t => {
+    const m = ['']; let p = 0;
+    for (let i = 0; i < t.length; i++) {
+      if (t[i] === '<') {   // balise recopiée telle quelle ; un « < » de comparaison n'en est pas une
+        const b = /^<(\/?)[a-z][^>]*>/i.exec(t.slice(i));
+        if (b) { p += b[1] ? -1 : 1; m[m.length - 1] += b[0]; i += b[0].length - 1; continue; }
+      }
+      if (!p && m[m.length - 1].trim() && (/^[=≈⟹]$/.test(t[i]) || t[i - 1] === ';')) m.push('');
+      m[m.length - 1] += t[i];
+    }
+    return m;
+  };
+  // une phrase (au moins 4 mots) passe à la ligne ; un calcul trop long pour l'écran ne se coupe qu'avant un signe = ou après un « ; »
+  const phrase = t => ((t.replace(/<[^>]+>/g, '').match(/[a-zàâéèêîôûç]{2,}/gi) || []).length >= 4);
   const demo = lignes => `<div class="mf-demo">${lignes.filter(Boolean).map(l => {
     const t = String(l).trim();
     if (t[0] === '>') return `<p class="mf-demo-com">${t.slice(1).trim()}</p>`;
-    return /^(=|⟺|⟹|≈)/.test(t) ? `<p class="mf-demo-suite">${t}</p>` : `<p>${t}</p>`;
+    if (phrase(t)) return `<p class="mf-demo-ph">${t}</p>`;
+    const m = morceaux(t), h = m.length > 1 ? m.map(x => `<span class="mf-moitie">${x.trim()}</span>`).join(' ') : t;
+    return /^(=|⟺|⟹|≈)/.test(t) ? `<p class="mf-demo-suite">${h}</p>` : `<p>${h}</p>`;
   }).join('')}</div>`;
 
   /* ============================================================
@@ -629,7 +646,7 @@
     // exercice repris en route (q.reprise : détails des questions déjà faites) : elles sont repliées, avec leur correction
     const deja = (q.reprise || []).slice(0, n - 1);
     if (deja.length) {
-      const d = el('details', 'ph-faites', `<summary>${deja.length > 1 ? `Questions 1 ${deja.length > 2 ? 'à' : 'et'} ${deja.length}` : 'Question 1'} : déjà fait (revoir)</summary>`);
+      const d = el('details', 'ph-faites', `<summary>${deja.length > 1 ? `Questions 1 ${deja.length > 2 ? 'à' : 'et'} ${deja.length}` : 'Question 1'} : déjà fait (revoir)</summary>`);
       zone.appendChild(d);
       deja.forEach(x => {
         const p = q.parties[rendues++], bon = p.options && p.options.find(y => y.id === p.bonne);

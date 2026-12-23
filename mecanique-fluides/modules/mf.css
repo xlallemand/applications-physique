@@ -459,7 +459,8 @@ sub, sup { font-size: .7em; line-height: 0; }
 .cours-exemple .mf-demo, .crs-solution .mf-demo, .som-fiche .mf-demo { background: var(--paper); }
 .er-etape .mf-demo p, .mf-demo p { margin: 0; padding: 4px 0; }
 .mf-demo .mf-demo-suite { padding-left: 1.8em; }
-.mf-demo p:not(.mf-demo-com) { white-space: nowrap; }   /* une égalité ne se coupe pas : le bloc défile s'il le faut */
+.mf-demo p:not(.mf-demo-com):not(.mf-demo-ph) { white-space: normal; }
+.mf-moitie { display: inline-block; white-space: nowrap; }   /* morceau de calcul : passe entier à la ligne suivante si la place manque */
 .mf-demo .mf-demo-com { color: var(--ink-2); font-size: .95rem; padding-top: 8px; }
 .mf-demo .c { color: var(--accent-ink); font-weight: 800; }
 .mf-demo .fr { font-size: .95em; }

@@ -49,7 +49,7 @@
   const MF = window.MF;
   const { fmt, COUL } = MF;
   const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const NB = ' ';                         // espace insécable (autour de = et /, avant : ; ? !)
+  const NB = '\u00a0';                         // espace insécable (autour de = et /, avant : ; ? !)
   const g = 9.81, RHO_EAU = 1000, RHO_AIR = 1.2, PATM = 101300;
   const n3 = v => fmt(+v.toPrecision(3));
   const kPa = P => fmt(P / 1000, 1);
