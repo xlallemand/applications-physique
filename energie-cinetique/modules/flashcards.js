@@ -96,8 +96,8 @@
       { id: 'm2c', module: 2, titre: 'Travail du poids', apres: ['module_2c_cours'], cartes: [
           C('ec-2c-poids', 'formule', 'Donner la formule du travail du poids : WAB(P) = m × g × h à la descente, −m × g × h à la montée (pas de calcul)', [
             { q: `<p>La formule qui donne le travail du poids ${W('P')} quand le solide descend de h ? Quand il monte de h ?</p>${UNITES}`,
-              r: `${formule(`${W('P')} = m × g × h`)}<p style="text-align:center">à la descente (moteur)</p>${formule(`${W('P')} = −m × g × h`)}<p style="text-align:center">à la montée (résistant)</p>${unites('W en J ; m en kg ; g = 9,81 N/kg ;<br>h en m : la différence d\'altitude')}` },
-            { q: quoi('un solide de masse m, en kg, qui descend d\'une hauteur h, en m ; g, en N/kg'),
+              r: `${formule(`${W('P')} = m × g × h`)}<p style="text-align:center">à la descente (moteur)</p>${formule(`${W('P')} = −m × g × h`)}<p style="text-align:center">à la montée (résistant)</p>${unites('W en J ; m en kg ; g = 9,81 N·kg<sup>−1</sup> ;<br>h en m : la différence d\'altitude')}` },
+            { q: quoi('un solide de masse m, en kg, qui descend d\'une hauteur h, en m ; g, en N·kg<sup>−1</sup>'),
               r: `<p><b>Le travail du poids</b>, en J (moteur) :</p>${formule(`${W('P')} = m × g × h`)}<p>À la montée : −m × g × h.</p>` }]),
         ] },
       { id: 'm2d', module: 2, titre: 'Force perpendiculaire au déplacement', apres: ['module_2d_cours'], cartes: [

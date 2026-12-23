@@ -18,7 +18,7 @@
        = 1,03 × 10⁷ J ; W(f⃗) = −1,03 × 10⁷ J ; f = 1,03 × 10⁷ / 60,0
        = 1,72 × 10⁵ N ;
      ex. 19 : E_c,i = ½ × 18,52 × 2,8² ≈ 72,6 J ≈ 73 J ;
-       μ = 72,6 / (18,52 × 9,8 × 27,5) ≈ 0,0145 ≈ 0,015.
+       μ = 72,6 / (18,52 × 9,81 × 27,5) ≈ 0,0145 ≈ 0,015.
    La dernière question de chaque exercice se termine par la correction
    complète, présentée avec la méthode du cours (EC.resolution : schéma,
    énergies cinétiques, travaux, théorème).
@@ -87,13 +87,13 @@
 
   /* ---------- Exercice 19 p. 98 : la pierre de curling ---------- */
   const PIERRE = { sens: 'droite', objet: 'pierre', forces: ['P', 'N', 'f'], d: 'ℓ' };
-  const M19 = 18.52, V19 = 2.8, L19 = 27.5, G19 = 9.8, EC19 = .5 * M19 * V19 * V19, MU = EC19 / (M19 * G19 * L19);
+  const M19 = 18.52, V19 = 2.8, L19 = 27.5, G19 = 9.81, EC19 = .5 * M19 * V19 * V19, MU = EC19 / (M19 * G19 * L19);
   const mgl = 'μ × m × g × ℓ';
   const Wp = k => `W(${nomV(k)})`;           // notation de la correction : W(f⃗)
   const ex19 = {
     id: '19', groupe: 'p98', titre: 'Exercice 19 p. 98 : une pierre de curling', desc: 'Bilan des forces, travail des frottements, coefficient de glissement',
     contexte: `<p class="er-contexte">Au curling, les joueurs sont sensibles au frottement entre la pierre en granite et la surface de jeu glacée. La pierre quitte la main du joueur avec une vitesse <b>v<sub>i</sub> = 2,8 m·s<sup>−1</sup></b> et s'immobilise dans la « maison », <b>ℓ = 27,5 m</b> plus loin. Le but est de déterminer le coefficient de glissement μ entre la pierre et la glace. Masse de la pierre : <b>m = 18,52 kg</b>.</p>
-      <p class="ph-donnees">Données : intensité de la pesanteur g = 9,8 N·kg<sup>−1</sup> ; la force de frottement f et la réaction du support N sont liées par f = μ × N.</p>`,
+      <p class="ph-donnees">Données : intensité de la pesanteur g = 9,81 N·kg<sup>−1</sup> ; la force de frottement f et la réaction du support N sont liées par f = μ × N.</p>`,
     parties: () => [
       choix('a) Fais le bilan des forces qui s\'exercent sur la pierre de granite, pendant qu\'elle glisse.', [o('ok', `${nomV('P')}, ${nomV('N')} et ${nomV('f')} : le poids, la réaction de la glace et les frottements`), o('PN', `${nomV('P')} et ${nomV('N')} seulement`), o('main', `${nomV('P')}, ${nomV('N')}, ${nomV('f')} et la force de la main du joueur`), o('Pf', `${nomV('P')} et ${nomV('f')}`)], 'ok',
         `<p>Les forces qui s'exercent sur la pierre sont son poids ${nomV('P')}, la réaction de la glace ${nomV('N')} et les forces de frottement ${nomV('f')}.</p>`,
@@ -116,14 +116,14 @@
         calc(`ΔE<sub>c</sub> = Σ W(${nomV('F')}<sub>i</sub>) d'où ${EC_},<sub>f</sub> − ${EC_},<sub>i</sub> = ${Wp('P')} + ${Wp('N')} + ${Wp('f')}`) + calc(`0 − ${EC_},<sub>i</sub> = 0 + 0 − ${mgl}`),
         { indices: { inv: 'ΔE<sub>c</sub> = E<sub>c,f</sub> − E<sub>c,i</sub> : l\'état final moins l\'état initial.', signe: 'Le travail des frottements est négatif.', P: 'Le poids est perpendiculaire au déplacement : son travail est nul.' } }),
       nombre('g) En déduire le coefficient de glissement μ (2 chiffres significatifs).', 'μ =', .0148, '',
-        calc(`μ = ${fr(EC_ + ',<sub>i</sub>', 'm × g × ℓ')} = ${fr('72,6', '18,52 × 9,8 × 27,5')} ≈ 0,0145 ≈ ${c('0,015')}`) + '<p>μ est sans unité. Garde tous les chiffres jusqu\'au bout, puis arrondis : 0,0145… donne 0,015.</p>'
+        calc(`μ = ${fr(EC_ + ',<sub>i</sub>', 'm × g × ℓ')} = ${fr('72,6', '18,52 × 9,81 × 27,5')} ≈ 0,0145 ≈ ${c('0,015')}`) + '<p>μ est sans unité. Garde tous les chiffres jusqu\'au bout, puis arrondis : 0,0145… donne 0,015.</p>'
           + complete({
             schema: schemaMvt(Object.assign({ angles: true }, PIERRE), { m: '18,52 kg', vA: '2,8 m/s', vB: '0 m/s', d: '27,5 m' }),
             ecA: ['> Départ (A), la pierre quitte la main :', `${EC_},<sub>i</sub> = ½ m v<sub>i</sub><sup>2</sup>`, '= ½ × 18,52 × 2,8<sup>2</sup>', '≈ 72,6 J'],
             ecB: ['> Arrivée (B), la pierre s\'immobilise :', `${EC_},<sub>f</sub> = 0 J`],
             travaux: [[`${Wp('P')} = 0 ; ${Wp('N')} = 0`, '> car ces forces sont ⊥ au déplacement'], [`${Wp('f')} = f × ℓ × cos 180°`, '= −μ × N × ℓ', `= −${mgl}`]],
             theoreme: [`${EC_},<sub>f</sub> − ${EC_},<sub>i</sub> = ${Wp('P')} + ${Wp('N')} + ${Wp('f')}`, `0 − 72,6 = 0 + 0 − ${mgl}`, `⟺ μ = ${fr('72,6', 'm × g × ℓ')}`,
-              `= ${fr('72,6', '18,52 × 9,8 × 27,5')}`, `≈ ${c('0,015')}`],
+              `= ${fr('72,6', '18,52 × 9,81 × 27,5')}`, `≈ ${c('0,015')}`],
           }),
         { tol: .0003, affiche: '0,015',
           diag: v => (proche(v, .014, .01) ? '0,0145… s\'arrondit à <b>0,015</b> avec 2 chiffres significatifs (et non 0,014).' : proche(v, 1 / MU, .03) ? 'Rapport inversé : μ = E<sub>c,i</sub> / (m × g × ℓ).' : proche(v, EC19 / (M19 * L19), .03) ? 'N\'oublie pas g au dénominateur.' : 'μ = E<sub>c,i</sub> / (m × g × ℓ).') }),
@@ -142,8 +142,8 @@
      Valeurs (vérifiées par un script) :
        ex. 1 : E_c(B) = 4,5 m ; W(T) = 2,43 × 10⁴ J ; W(P) = −44,1 m ;
                48,6 m = 2,43 × 10⁴ → m = 500 kg ;
-       ex. 2 : E_c(A) = 2,16 × 10⁴ J ; W(P) = 1 764 J ;
-               0,15 F = 23 364 → F = 1,56 × 10⁵ N ;
+       ex. 2 : E_c(A) = 2,16 × 10⁴ J ; W(P) = 1 765,8 J ;
+               0,15 F = 23 366 → F = 1,56 × 10⁵ N ;
        ex. 3 : v_B = 75 m/s ; E_c(B) = 1,6875 × 10⁸ J ; (F − f) AB = E_c(B)
                → AB = 803,6 ≈ 804 m ;
        ex. 4 : E_c(A) = 27,5 v_A² ; W(f) = −880 J ; v_A² = 32 →
@@ -152,7 +152,7 @@
   const { schemaMvt, partieEquation, resolution, demo, rac } = window.EC;
   const ECA = 'E<sub>c</sub>(A)', ECB = 'E<sub>c</sub>(B)', vB = 'v<sub>B</sub>';
   const v2 = x => `${x}<sup>2</sup>`;
-  const gN = 'g = 9,8 N·kg<sup>−1</sup>';
+  const gN = 'g = 9,81 N·kg<sup>−1</sup>';
   const complete = r => '<p class="ec-reso-intro"><b>Correction complète, avec la méthode :</b></p>' + resolution(r);
 
   /* ---------- Exercice 1 : le monte-charge (vertical, montée) : la masse ---------- */
@@ -179,8 +179,8 @@
       scient(`f) Calcule le travail ${W('T')} de la force du câble.`, `${W('T')} =`, 2.43e4, 'J',
         demo([`${W('T')} = T × h × cos 0°`, '= 5,4 × 10<sup>3</sup> × 4,5 × 1', `= ${c('2,43 × 10<sup>4</sup> J')}`]),
         { diag: v => (proche(v, -2.43e4, .02) ? 'La force du câble est dans le sens du déplacement : cos 0° = 1, travail <b>positif</b>.' : proche(v, 5.4e3 / 4.5, .02) ? 'On <b>multiplie</b> la force par la distance.' : 'W = T × h × cos α.') }),
-      choix(`g) La masse est inconnue : exprime le travail du poids ${W('P')} en fonction de m.`, [o('ok', `${W('P')} = −44,1 × m`), o('signe', `${W('P')} = 44,1 × m`), o('sansh', `${W('P')} = −9,8 × m`), o('sansg', `${W('P')} = −4,5 × m`)], 'ok',
-        demo([`${W('P')} = P × h × cos 180°`, '= −m × g × h', '= −m × 9,8 × 4,5', `= ${c('−44,1 × m')}`]),
+      choix(`g) La masse est inconnue : exprime le travail du poids ${W('P')} en fonction de m.`, [o('ok', `${W('P')} = −44,1 × m`), o('signe', `${W('P')} = 44,1 × m`), o('sansh', `${W('P')} = −9,81 × m`), o('sansg', `${W('P')} = −4,5 × m`)], 'ok',
+        demo([`${W('P')} = P × h × cos 180°`, '= −m × g × h', '= −m × 9,81 × 4,5', `≈ ${c('−44,1 × m')}`]),
         { indices: { signe: 'La cabine monte et le poids est dirigé vers le bas : α = 180°, le travail est <b>négatif</b>.', sansh: 'Le travail est une force multipliée par une <b>distance</b> : il manque h.', sansg: 'P = m × g : il manque g.' } }),
       partieEquation(CHARGE, { q: 'h) Écris le théorème de l\'énergie cinétique pour cette situation : quelle égalité est juste ?',
         correction: `<p>½ m ${v2(vB)} − ½ m v<sub>A</sub><sup>2</sup> = ${W('P')} + ${W('T')} = −m × g × h + T × h.</p>` }),
@@ -189,7 +189,7 @@
           schema: schemaMvt(Object.assign({ angles: true }, CHARGE), { m: '?', vA: '0 m/s', vB: '3,0 m/s', d: '4,5 m', T: '5,4 × 10<sup>3</sup> N' }),
           ecA: ['> En A, au repos :', `${ECA} = 0 J`],
           ecB: ['> En B :', `${ECB} = ½ m ${v2(vB)}`, '= ½ × m × 3,0<sup>2</sup>', '= 4,5 × m'],
-          travaux: [[`${W('T')} = T × h × cos 0°`, '= 5,4 × 10<sup>3</sup> × 4,5', '= 2,43 × 10<sup>4</sup> J'], [`${W('P')} = P × h × cos 180°`, '= −m × g × h', '= −m × 9,8 × 4,5', '= −44,1 × m']],
+          travaux: [[`${W('T')} = T × h × cos 0°`, '= 5,4 × 10<sup>3</sup> × 4,5', '= 2,43 × 10<sup>4</sup> J'], [`${W('P')} = P × h × cos 180°`, '= −m × g × h', '= −m × 9,81 × 4,5', '≈ −44,1 × m']],
           theoreme: [`${ECB} − ${ECA} = ${W('P')} + ${W('T')}`, '4,5 × m − 0 = −44,1 × m + 2,43 × 10<sup>4</sup>', '⟺ 4,5 × m + 44,1 × m = 2,43 × 10<sup>4</sup>', '⟺ 48,6 × m = 2,43 × 10<sup>4</sup>',
             `⟺ m = ${fr('2,43 × 10<sup>4</sup>', '48,6')}`, `= ${c('500 kg')}`],
         }),
@@ -216,25 +216,25 @@
       nombre(`Que vaut ${ECB}, quand le mouton s'arrête ?`, `${ECB} =`, 0, 'J', `<p>Le mouton s'arrête : ${vB} = 0, donc ${ECB} = 0 J.</p>`, { tol: 1e-9, diag: () => 'Le mouton s\'arrête : v = 0.' }),
       partieAngles(MOUTON, { q: 'd) Travaux : pour chaque force, choisis l\'angle α entre la force et le déplacement A → B.',
         correction: `<p>Le mouton descend : ${nomV('P')}, vers le bas, est dans le sens du déplacement (α = 0°) ; ${nomV('F')}, vers le haut, est opposée au déplacement (α = 180°).</p>` }),
-      scient(`e) Calcule le travail du poids ${W('P')} pendant l'enfoncement.`, `${W('P')} =`, 1764, 'J',
-        demo([`${W('P')} = m × g × h`, '= 1 200 × 9,8 × 0,15', `= ${c('1,76 × 10<sup>3</sup> J')}`, '> (1 764 J : garde cette valeur pour la suite)']),
-        { diag: v => (proche(v, -1764, .02) ? 'Le mouton descend et le poids est dirigé vers le bas : même sens, travail <b>positif</b>.' : proche(v, 176400, .02) ? 'La hauteur doit être en mètres : 0,15 m.' : proche(v, 1.764, .02) ? 'La masse doit être en kg : 1 200 kg.' : 'W = m × g × h.') }),
+      scient(`e) Calcule le travail du poids ${W('P')} pendant l'enfoncement.`, `${W('P')} =`, 1765.8, 'J',
+        demo([`${W('P')} = m × g × h`, '= 1 200 × 9,81 × 0,15', `≈ ${c('1,77 × 10<sup>3</sup> J')}`, '> (1 766 J : garde cette valeur pour la suite)']),
+        { diag: v => (proche(v, -1765.8, .02) ? 'Le mouton descend et le poids est dirigé vers le bas : même sens, travail <b>positif</b>.' : proche(v, 176580, .02) ? 'La hauteur doit être en mètres : 0,15 m.' : proche(v, 1.7658, .02) ? 'La masse doit être en kg : 1 200 kg.' : 'W = m × g × h.') }),
       choix(`f) F est inconnue : exprime le travail ${W('F')} de la force du pieu.`, [o('ok', `${W('F')} = −F × 0,15`), o('signe', `${W('F')} = F × 0,15`), o('cm', `${W('F')} = −F × 15`), o('nul', `${W('F')} = 0`)], 'ok',
         demo([`${W('F')} = F × h × cos 180°`, '= −F × h', `= ${c('−F × 0,15')}`]),
         { indices: { signe: `${nomV('F')} est vers le haut et le mouton descend : α = 180°, cos 180° = −1.`, cm: 'La hauteur doit être en mètres : 0,15 m.', nul: `${nomV('F')} est verticale, comme le déplacement : elle n'est pas perpendiculaire.` } }),
       partieEquation(MOUTON, { q: 'g) Écris le théorème de l\'énergie cinétique pour cette situation : quelle égalité est juste ?',
         correction: `<p>½ m ${v2(vB)} − ½ m v<sub>A</sub><sup>2</sup> = ${W('P')} + ${W('F')} = m × g × h − F × h.</p>` }),
-      scient('h) Remplace par les valeurs trouvées, puis isole F et calcule-la.', 'F =', 23364 / .15, 'N',
+      scient('h) Remplace par les valeurs trouvées, puis isole F et calcule-la.', 'F =', 23365.8 / .15, 'N',
         complete({
           schema: schemaMvt(Object.assign({ angles: true }, MOUTON), { m: '1,2 t = 1 200 kg', vA: '6,0 m/s', vB: '0 m/s', d: '15 cm = 0,15 m', F: '?' }),
           ecA: ['> En A, au choc :', `${ECA} = ½ m v<sub>A</sub><sup>2</sup>`, '= ½ × 1 200 × 6,0<sup>2</sup>', '= 2,16 × 10<sup>4</sup> J'],
           ecB: ['> En B, à l\'arrêt :', `${ECB} = 0 J`],
-          travaux: [[`${W('P')} = P × h × cos 0°`, '= m × g × h', '= 1 200 × 9,8 × 0,15', '= 1 764 J'], [`${W('F')} = F × h × cos 180°`, '= −F × 0,15']],
-          theoreme: [`${ECB} − ${ECA} = ${W('P')} + ${W('F')}`, '0 − 2,16 × 10<sup>4</sup> = 1 764 − F × 0,15', '⟺ 0,15 × F = 1 764 + 2,16 × 10<sup>4</sup>', '= 2,34 × 10<sup>4</sup>',
+          travaux: [[`${W('P')} = P × h × cos 0°`, '= m × g × h', '= 1 200 × 9,81 × 0,15', '≈ 1 766 J'], [`${W('F')} = F × h × cos 180°`, '= −F × 0,15']],
+          theoreme: [`${ECB} − ${ECA} = ${W('P')} + ${W('F')}`, '0 − 2,16 × 10<sup>4</sup> = 1 766 − F × 0,15', '⟺ 0,15 × F = 1 766 + 2,16 × 10<sup>4</sup>', '= 2,34 × 10<sup>4</sup>',
             `⟺ F = ${fr('2,34 × 10<sup>4</sup>', '0,15')}`, `≈ ${c('1,56 × 10<sup>5</sup> N')}`],
-          apres: '<p>Avec 23 364 dans la calculatrice : 23 364 / 0,15 = 155 760 N. C\'est environ 13 fois le poids du mouton (1,2 × 10<sup>4</sup> N).</p>',
+          apres: '<p>Avec 23 366 dans la calculatrice : 23 366 / 0,15 ≈ 155 770 N. C\'est environ 13 fois le poids du mouton (1,2 × 10<sup>4</sup> N).</p>',
         }),
-        { diag: v => (proche(v, 2.16e4 / .15, .02) ? 'Le poids travaille aussi pendant l\'enfoncement : W(P⃗) = 1 764 J.' : proche(v, (2.16e4 - 1764) / .15, .02) ? 'Le travail du poids est <b>positif</b> : 0,15 F = 1 764 + 2,16 × 10<sup>4</sup>.' : proche(v, 23364 / 15, .02) ? 'La hauteur doit être en mètres : 0,15 m.' : '0 − 2,16 × 10<sup>4</sup> = 1 764 − F × 0,15.') }),
+        { diag: v => (proche(v, 2.16e4 / .15, .02) ? 'Le poids travaille aussi pendant l\'enfoncement : W(P⃗) = 1 766 J.' : proche(v, (2.16e4 - 1765.8) / .15, .02) ? 'Le travail du poids est <b>positif</b> : 0,15 F = 1 766 + 2,16 × 10<sup>4</sup>.' : proche(v, 23365.8 / 15, .02) ? 'La hauteur doit être en mètres : 0,15 m.' : '0 − 2,16 × 10<sup>4</sup> = 1 766 − F × 0,15.') }),
     ],
   };
 

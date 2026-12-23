@@ -76,7 +76,7 @@ const G2 = [qNature, qAngle];
 function qPoids(monte) {
   const [qui, m] = hasard(monte ? [['Un randonneur', 70], ['Une cycliste', 65], ['Un alpiniste', 80]] : [['Un skieur', 75], ['Une luge chargée', 40], ['Un snowboardeur', 68]]);
   const h = hasard([150, 200, 300, 450, 600]), AB = h * hasard([4, 5, 6]), w = (monte ? -1 : 1) * m * G * h;
-  return { theme: 'Travail du poids', enonce: `<p>${qui} de ${m} kg ${monte ? 'monte' : 'descend'} un chemin de ${fmt(AB)} m de long ; le dénivelé est de ${h} m (g = 9,81 N/kg).</p>`,
+  return { theme: 'Travail du poids', enonce: `<p>${qui} de ${m} kg ${monte ? 'monte' : 'descend'} un chemin de ${fmt(AB)} m de long ; le dénivelé est de ${h} m (g = 9,81 N·kg<sup>−1</sup>).</p>`,
     parties: [fq.choix(`Le travail du poids ${W('P')} est :`, NAT, monte ? 'r' : 'm', { melanger: false, indices: { [monte ? 'm' : 'r']: monte ? 'Il monte : le poids (vers le bas) s\'oppose au mouvement.' : 'Il descend : le poids (vers le bas) aide le mouvement.', n: 'L\'altitude change : le poids travaille.' } }),
       { type: 'sci', q: `Calcule ${W('P')} (3 chiffres significatifs, avec son signe).`, label: `${W('P')} =`, valeur: w, unite: 'J', cs: 3, rel: .01,
         diag: v => (proche(Math.abs(v), m * G * AB, .02) ? 'h est le <b>dénivelé</b>, pas la longueur du chemin.' : proche(v, -w, .02) ? (monte ? 'À la montée, le travail du poids est <b>négatif</b>.' : 'À la descente, le travail du poids est <b>positif</b>.') : `${monte ? '−' : ''}m × g × h.`),

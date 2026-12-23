@@ -28,7 +28,7 @@
    de m g h, v_B ≠ 0 au sommet, signe du travail, km/h non convertis,
    division par AB oubliée, travail de la force motrice oublié.
    ============================================================ */
-const { o, fq, fmt, hasard, melanger, proche, fr, rac, sci, W, schemaMvt, partieAngles, partieEquation, resolution } = EC;
+const { o, fq, fmt, hasard, melanger, proche, fr, rac, sci, cs, W, schemaMvt, partieAngles, partieEquation, resolution } = EC;
 const calc = h => `<p class="ph-calc">${h}</p>`;
 const c = h => `<span class="c">${h}</span>`;
 const vA = 'v<sub>A</sub>', vB = 'v<sub>B</sub>', EC_ = 'E<sub>c</sub>', ECA = 'E<sub>c</sub>(A)', ECB = 'E<sub>c</sub>(B)';
@@ -36,7 +36,7 @@ const v2 = x => `${x}<sup>2</sup>`;
 const r3 = v => +v.toPrecision(3);
 const CHUTE = { sens: 'bas', objet: 'pomme', forces: ['P'], d: 'h' }, LANCER = { sens: 'haut', objet: 'balle', forces: ['P'], d: 'h' };
 const FREIN = { sens: 'droite', objet: 'voiture', forces: ['P', 'RN', 'f'] }, DEMAR = { sens: 'droite', objet: 'voiture', forces: ['P', 'RN', 'Fm', 'f'] };
-const gTxt = g => (g === 10 ? '10 m·s<sup>−2</sup>' : '9,81 m·s<sup>−2</sup>');
+const g = 9.81, gTxt = 'g = 9,81 N·kg<sup>−1</sup>';
 
 /* ---------- Énoncé du théorème ---------- */
 const ENONCE = [
@@ -56,9 +56,9 @@ const ENONCE = [
 
 /* ---------- Chute : vitesse à l'arrivée ---------- */
 // corrections : la méthode du cours (EC.resolution), sans le schéma déjà dessiné au-dessus de la question
-function qChute(g, avecEq) {
+function qChute(avecEq) {
   const [qui, m, mkg] = hasard([['Une pomme', '100 g', .1], ['Une bille', '20 g', .02], ['Un pot de fleurs', '1,5 kg', 1.5], ['Une balle', '60 g', .06]]);
-  const h = g === 10 ? hasard([1.25, 1.8, 3.2, 5, 7.2, 20]) : hasard([2, 4, 6, 10, 15]), v = Math.sqrt(2 * g * h), Wp = mkg * g * h;
+  const h = hasard([1.5, 2, 3, 4, 6, 10, 15, 20]), v = Math.sqrt(2 * g * h), Wp = mkg * g * h;
   const egal = Math.abs(r3(Wp) - Wp) < 1e-9 ? '=' : '≈';
   const ps = [];
   if (avecEq) ps.push(partieEquation(CHUTE, { solution: `<p>Le poids, seule force qui travaille, est dans le sens du déplacement : ${W('P')} = m g h.</p>` }));
@@ -72,40 +72,40 @@ function qChute(g, avecEq) {
         `= ${rac(fr('2 × ' + fmt(r3(Wp)), fmt(mkg)))}`, `≈ ${c(fmt(r3(v)) + ' m/s')}`],
       apres: `<p>La masse se simplifie : ${vB} = ${rac('2 g h')}.</p>`,
     }) }));
-  return { theme: 'Vitesse après une chute', enonce: `<p>${qui} de ${m} tombe sans vitesse initiale d'une hauteur de ${fmt(h)} m (g = ${gTxt(g)} ; on néglige l'air).</p>`,
+  return { theme: 'Vitesse après une chute', enonce: `<p>${qui} de ${m} tombe sans vitesse initiale d'une hauteur de ${fmt(h)} m (${gTxt} ; on néglige l'air).</p>`,
     figure: z => { z.innerHTML = schemaMvt(CHUTE, { m, vA: '0', vB: '?', d: fmt(h) + ' m' }); }, parties: ps };
 }
 function qChuteLancee() {
-  const [va, h] = hasard([[5, 3.75], [6, 6.4], [10, 15], [4, 2.4]]);
-  const v = Math.sqrt(va * va + 20 * h);
-  return { theme: 'Vitesse après une chute', enonce: `<p>On lance une balle vers le bas avec une vitesse ${vA} = ${va} m/s, d'une hauteur de ${fmt(h)} m (g = 10 m·s<sup>−2</sup> ; on néglige l'air).</p>`,
+  const [va, h] = hasard([[5, 4], [6, 6.5], [10, 15], [4, 2.5]]);
+  const v = Math.sqrt(va * va + 2 * g * h);
+  return { theme: 'Vitesse après une chute', enonce: `<p>On lance une balle vers le bas avec une vitesse ${vA} = ${va} m/s, d'une hauteur de ${fmt(h)} m (${gTxt} ; on néglige l'air).</p>`,
     parties: [fq.nombre(`Calcule ${vB}, la vitesse en arrivant au sol (3 chiffres significatifs).`, `${vB} =`, v, 'm/s', { signe: false, rel: .01, affiche: fmt(r3(v)),
-      diag: x => (proche(x, Math.sqrt(20 * h), .02) ? `${vA} n'est pas nulle ici : ½ m ${v2(vB)} − ½ m ${v2(vA)} = m g h.` : proche(x, va + Math.sqrt(20 * h), .02) ? 'On n\'ajoute pas les vitesses : ce sont les <b>carrés</b> qui s\'ajoutent.' : `${v2(vB)} = ${v2(vA)} + 2 g h.`),
+      diag: x => (proche(x, Math.sqrt(2 * g * h), .02) ? `${vA} n'est pas nulle ici : ½ m ${v2(vB)} − ½ m ${v2(vA)} = m g h.` : proche(x, va + Math.sqrt(2 * g * h), .02) ? 'On n\'ajoute pas les vitesses : ce sont les <b>carrés</b> qui s\'ajoutent.' : `${v2(vB)} = ${v2(vA)} + 2 g h.`),
       solution: resolution({
         schema: schemaMvt(Object.assign({ angles: true }, CHUTE, { objet: 'balle' }), { vA: va + ' m/s', vB: '?', d: fmt(h) + ' m' }),
         ecA: ['> En A, m n\'est pas donnée :', `${ECA} = ½ m ${v2(vA)}`, `= ½ × m × ${va}<sup>2</sup>`],
         ecB: ['> En B :', `${ECB} = ½ m ${v2(vB)}`],
-        travaux: [[`${W('P')} = m × g × h`, `= m × 10 × ${fmt(h)}`]],
+        travaux: [[`${W('P')} = m × g × h`, `= m × 9,81 × ${fmt(h)}`]],
         theoreme: [`${ECB} − ${ECA} = ${W('P')}`, `½ m ${v2(vB)} − ½ m ${v2(vA)} = m g h`, '> on divise par m (la masse se simplifie), puis on multiplie par 2 :',
-          `${v2(vB)} = ${v2(vA)} + 2 g h`, `= ${va}<sup>2</sup> + 2 × 10 × ${fmt(h)}`, `= ${fmt(r3(v * v))}`, `⟺ ${vB} = ${rac(fmt(r3(v * v)))}`, `≈ ${c(fmt(r3(v)) + ' m/s')}`],
+          `${v2(vB)} = ${v2(vA)} + 2 g h`, `= ${va}<sup>2</sup> + 2 × 9,81 × ${fmt(h)}`, `≈ ${fmt(r3(v * v))}`, `⟺ ${vB} = ${rac(fmt(r3(v * v)))}`, `≈ ${c(fmt(r3(v)) + ' m/s')}`],
       }) })] };
 }
 /* ---------- Lancé vers le haut : hauteur atteinte ---------- */
 function qHauteur(avecSommet) {
-  const v = hasard([4, 6, 8, 10, 12, 14]), h = v * v / 20;
+  const v = hasard([4, 6, 8, 10, 12, 14]), h = v * v / (2 * g);
   const ps = [];
   if (avecSommet) ps.push(fq.choix(`Que vaut la vitesse ${vB} au sommet B ?`, [o('0', '0 m/s'), o('vA', `${v} m/s (la même qu'au départ)`), o('div', `${v / 2} m/s (la moitié)`)], '0',
     { melanger: false, indices: { vA: 'L\'objet ralentit en montant…', div: 'Au sommet, l\'objet s\'arrête un instant avant de redescendre.' }, solution: `<p>Au sommet, l'objet s'arrête un instant : ${vB} = 0 (à savoir).</p>` }));
-  ps.push(fq.nombre('Calcule la hauteur h atteinte (2 chiffres significatifs).', 'h =', h, 'm', { signe: false, rel: .01, affiche: fmt(h),
-    diag: x => (proche(x, -h) ? 'Une hauteur est positive : 0 − ½ m v<sub>A</sub>² = −m g h.' : proche(x, 2 * h) ? 'N\'oublie pas le ½ de l\'énergie cinétique.' : proche(x, v / 20) ? 'La vitesse est au carré.' : `h = ${fr(v2(vA), '2 g')}.`),
+  ps.push(fq.nombre('Calcule la hauteur h atteinte (3 chiffres significatifs).', 'h =', h, 'm', { signe: false, rel: .01, affiche: cs(h, 3),
+    diag: x => (proche(x, -h, .02) ? 'Une hauteur est positive : 0 − ½ m v<sub>A</sub>² = −m g h.' : proche(x, 2 * h, .02) ? 'N\'oublie pas le ½ de l\'énergie cinétique.' : proche(x, v / (2 * g), .02) ? 'La vitesse est au carré.' : `h = ${fr(v2(vA), '2 g')}.`),
     solution: resolution({
       ecA: ['> En A, m n\'est pas donnée :', `${ECA} = ½ m ${v2(vA)}`],
       ecB: ['> En B, au sommet :', `${ECB} = 0 J`],
       travaux: [[`${W('P')} = −m × g × h`]],
       theoreme: [`${ECB} − ${ECA} = ${W('P')}`, `0 − ½ m ${v2(vA)} = −m g h`, '> on divise par −m (la masse se simplifie) :', `h = ${fr(v2(vA), '2 g')}`,
-        `= ${fr(v + '<sup>2</sup>', '2 × 10')}`, `= ${c(fmt(h) + ' m')}`],
+        `= ${fr(v + '<sup>2</sup>', '2 × 9,81')}`, `≈ ${c(cs(h, 3) + ' m')}`],
     }) }));
-  return { theme: 'Hauteur atteinte', enonce: `<p>On lance verticalement vers le haut une balle avec une vitesse ${vA} = ${v} m/s (g = 10 m·s<sup>−2</sup>, air négligé).</p>`,
+  return { theme: 'Hauteur atteinte', enonce: `<p>On lance verticalement vers le haut une balle avec une vitesse ${vA} = ${v} m/s (${gTxt}, air négligé).</p>`,
     figure: z => { z.innerHTML = schemaMvt(LANCER, { vA: v + ' m/s', vB: '0', d: '?' }); }, parties: ps };
 }
 /* ---------- Freinage : force de frottement ---------- */
@@ -180,7 +180,7 @@ const ANGLES = [
 
 // tirage : énoncé 1, chute 2, lancé 2, freinage 2, distance de freinage 1, démarrage 1, angles ou théorème 1
 function tirage() {
-  return [hasard(ENONCE)(), qChute(10, true), hasard([() => qChute(9.81, false), qChuteLancee])(), qHauteur(true), qHauteur(false),
+  return [hasard(ENONCE)(), qChute(true), hasard([() => qChute(false), qChuteLancee])(), qHauteur(true), qHauteur(false),
     qForce(true), qForce(false), qDistance(), qDemarrage(), hasard(ANGLES)()];
 }
 
