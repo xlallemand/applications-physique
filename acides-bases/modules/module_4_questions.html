@@ -61,7 +61,7 @@ function qNH3O() {
         solution: `<p class="ph-calc">${CH} = 10<sup>−${fmt(ph)}</sup> ≈ ${sci(H, 2)} ${UNITE.c}</p>` },
       num(n, { q: `Calcule la quantité de matière d'ions ${H3O}${u === 'L' ? '' : ' (V en litres)'}.`, label: `n(${H3O}) =`, unite: 'mol',
         diag: v => diagNcV(v, H, V, { v: V0, u: Ut }),
-        solution: `${u === 'L' ? '' : `<p>V = ${fmt(V0)} ${Ut} = ${fmt(V)} L.</p>`}<p class="ph-calc">n = ${CH} × V = ${sci(H, 2)} × ${fmt(V)} ≈ <span class="c">${ecrire(n)} mol</span></p>` }),
+        solution: `${u === 'L' ? '' : `<p>V = ${fmt(V0)} ${Ut} = ${fmt(V)} L.</p>`}<p class="ph-calc">n = ${CH} × V = ${sci(H, 2)} × ${fmt(V)} ≈ <span class="c">${n < .01 ? sci(n, 2) : cs(n, 2)} mol</span></p>` }),
     ] };
 }
 // n = m / M
@@ -69,7 +69,7 @@ function qNm() {
   const x = hasard([{ c: CP.SULF, M: 97 }, { c: CP.ACE, M: 60 }, { c: CP.MET, M: 46 }, { c: CP.HNO3, M: 63 }]), m = hasard([0.50, 1.0, 2.5, 4.0]);
   return { theme: 'Quantité de matière', enonce: `<p>On pèse m = ${fmt(m)} g de ${x.c.nomA} ${f(x.c.a)}, de masse molaire M = ${x.M} ${UNITE.M}.</p>`,
     parties: [num(m / x.M, { q: `Calcule la quantité de matière de ${f(x.c.a)}.`, label: 'n =', unite: 'mol', diag: v => diagNm(v, m, x.M),
-      solution: `<p class="ph-calc">n = ${fr('m', 'M')} = ${fr(`${fmt(m)} g`, `${x.M} ${UNITE.M}`)} ≈ <span class="c">${ecrire(m / x.M)} mol</span></p>` })] };
+      solution: `<p class="ph-calc">n = ${fr('m', 'M')} = ${fr(`${fmt(m)} g`, `${x.M} ${UNITE.M}`)} ≈ <span class="c">${m / x.M < .01 ? sci(m / x.M, 2) : cs(m / x.M, 2)} mol</span></p>` })] };
 }
 // relation stœchiométrique
 function qRelation() {
