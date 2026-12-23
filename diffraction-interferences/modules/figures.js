@@ -120,7 +120,7 @@
     s += nomI(xS - 9, yc - a / 2 + 5, 'S', '1', { a: 'end', t: 16 }) + nomI(xS - 9, yc + a / 2 + 5, 'S', '2', { a: 'end', t: 16, c: COUL.s2 });
     s += fl(xS - 42, yc - a / 2, xS - 42, yc + a / 2, ENCRE, { double: true, ep: 1.4, lt: 7 }) + txt(xS - 49, yc + 5, nA, { a: 'end', t: 15, g: 800, c: ENCRE });
     s += fl(xS, 222, xE, 222, ENCRE2, { double: true, ep: 1.4, lt: 8 }) + `<rect x="${(xS + xE) / 2 - 12}" y="210" width="24" height="22" fill="#fff"/>` + txt((xS + xE) / 2, 228, 'D', { a: 'middle', t: 16, g: 800, c: ENCRE });
-    s += txt(4, H - 6, 'schéma : ' + nA + ' et x très agrandis', { t: 13, c: ENCRE3 });
+    s += txt(4, H - 6, 'schéma : ' + nA + ' et x très agrandis', { t: 13, c: ENCRE3 });
     return svg(LE, H, s, aria, 'di-fig-moyenne');
   }
   // figure « très importante » : axe x tracé de haut en bas, franges brillantes à gauche, sombres à droite
@@ -134,12 +134,12 @@
       [0, 1].forEach(k => { s += ligne(xa + 9, X(k), xc + 6, X(k), ENCRE3, 1.1, '3 3'); });
       s += ligne(246, X(1.5), xc + 6, X(1.5), ENCRE3, 1.1, '3 3');
       s += fl(xc, X(0), xc, X(1), ENCRE, { double: true, ep: 1.4, lt: 7 }) + txt(xc - 7, X(0.5) + 5, 'i', { a: 'end', t: 16, g: 800, c: ENCRE });
-      s += fl(xc, X(1), xc, X(1.5), ENCRE, { double: true, ep: 1.4, lt: 6 }) + txt(xc - 7, X(1.25) + 5, 'i / 2', { a: 'end', t: 14, g: 800, c: ENCRE });
+      s += fl(xc, X(1), xc, X(1.5), ENCRE, { double: true, ep: 1.4, lt: 6 }) + txt(xc - 7, X(1.25) + 5, 'i / 2', { a: 'end', t: 14, g: 800, c: ENCRE });
     }
-    [[-1, 'δ = −λ', 'k = −1'], [0, 'δ = 0', 'k = 0'], [1, 'δ = λ', 'k = 1'], [2, 'δ = 2λ', 'k = 2']].forEach(([k, d, kk]) => {
+    [[-1, 'δ = −λ', 'k = −1'], [0, 'δ = 0', 'k = 0'], [1, 'δ = λ', 'k = 1'], [2, 'δ = 2λ', 'k = 2']].forEach(([k, d, kk]) => {
       s += txt(8, X(k) - 1, d, { t: 15, g: 800, c: COUL.s2 }) + txt(8, X(k) + 16, kk, { t: 13, c: ENCRE2 }) + fl(74, X(k), xa - 9, X(k), COUL.s2, { ep: 1.4, lt: 7 }); });
-    [[-0.5, 'δ = −0,5λ'], [0.5, 'δ = 0,5λ'], [1.5, 'δ = 1,5λ']].forEach(([k, d]) => { s += fl(172, X(k), xa + 6, X(k), ENCRE2, { ep: 1.4, lt: 7 }) + txt(178, X(k) + 5, d, { t: 14, g: 700, c: ENCRE }); });
-    s += txt(4, H - 24, 'à gauche, franges brillantes : δ = kλ', { t: 13, c: ENCRE2 }) + txt(4, H - 6, 'à droite, franges sombres : δ = (k + ½)λ', { t: 13, c: ENCRE2 });
+    [[-0.5, 'δ = −0,5λ'], [0.5, 'δ = 0,5λ'], [1.5, 'δ = 1,5λ']].forEach(([k, d]) => { s += fl(172, X(k), xa + 6, X(k), ENCRE2, { ep: 1.4, lt: 7 }) + txt(178, X(k) + 5, d, { t: 14, g: 700, c: ENCRE }); });
+    s += txt(4, H - 24, 'à gauche, franges brillantes : δ = kλ', { t: 13, c: ENCRE2 }) + txt(4, H - 6, 'à droite, franges sombres : δ = (k + ½)λ', { t: 13, c: ENCRE2 });
     return svg(LE, H, s, aria, 'di-fig-large');
   }
 
@@ -206,8 +206,8 @@
     const a = Math.atan2(h, x1 - x0);
     s += `<path d="M${x0 + 60},${y0} A60,60 0 0 0 ${f1(x0 + 60 * Math.cos(a))},${f1(y0 - 60 * Math.sin(a))}" fill="none" stroke="${COUL.angle}" stroke-width="2.2"/>` + txt(x0 + 70, y0 - 8, 'θ', { t: 17, g: 800, c: COUL.angle });
     s += txt((x0 + x1) / 2, y0 + 22, 'D (côté adjacent)', { a: 'middle', t: 14, c: ENCRE });
-    s += txt(x1 + 8, y0 - h / 2 + 5, o.ell ? 'ℓ / 2' : 'd', { t: 16, g: 800, c: ENCRE }) + txt(x1 + 8, y0 - h / 2 + 22, '(opposé)', { t: p ? 13 : 11, c: ENCRE2 });
-    return svg(W, H, s, `Triangle rectangle${NB}: angle θ, côté adjacent D, côté opposé ${o.ell ? 'ℓ / 2' : 'd'}.`, 'di-fig-moyenne');
+    s += txt(x1 + 8, y0 - h / 2 + 5, o.ell ? 'ℓ / 2' : 'd', { t: 16, g: 800, c: ENCRE }) + txt(x1 + 8, y0 - h / 2 + 22, '(opposé)', { t: p ? 13 : 11, c: ENCRE2 });
+    return svg(W, H, s, `Triangle rectangle${NB}: angle θ, côté adjacent D, côté opposé ${o.ell ? 'ℓ / 2' : 'd'}.`, 'di-fig-moyenne');
   }
 
   /* ---------- Figure sur l'écran, vue de face ---------- */
@@ -258,7 +258,7 @@
     s += fl(xd - 10, y1, xd - 10, y2, ENCRE, { double: true, ep: 1.4, lt: 7 }) + txt(xd - 16, (y1 + y2) / 2 + 5, 'ℓ', { a: 'end', t: 16, g: 800, c: ENCRE });
     s += txt(60, H - 4, 'houle (large)', { a: 'middle', t: 12, c: ENCRE }) + txt(320, H - 4, 'port', { a: 'middle', t: 12, c: ENCRE });
     [[260, 60], [300, 160], [340, 110]].forEach(([x, y]) => { s += `<ellipse cx="${x}" cy="${y}" rx="14" ry="6" fill="${ENCRE}"/>`; });
-    return svg(W, H, s, 'La houle arrive par la gauche sur l’entrée du port, large de ℓ = 25 m ; après l’entrée, les vagues deviennent circulaires et atteignent les bateaux.', 'di-fig-moyenne');
+    return svg(W, H, s, 'La houle arrive par la gauche sur l’entrée du port, large de ℓ = 25 m ; après l’entrée, les vagues deviennent circulaires et atteignent les bateaux.', 'di-fig-moyenne');
   }
 
   /* ---------- Ondes planes qui passent par une ouverture ---------- */
@@ -471,20 +471,20 @@
   /* ---------- La figure « TRÈS IMPORTANT » ---------- */
   function figImportant(o) {
     o = o || {};
-    const aria = 'Sur l’axe x de l’écran : les franges brillantes où δ = −λ, 0, λ, 2λ (k = −1, 0, 1, 2), les franges sombres où δ = −0,5λ, 0,5λ, 1,5λ ; i entre deux franges brillantes, i / 2 entre une frange brillante et la frange sombre voisine.';
+    const aria = 'Sur l’axe x de l’écran : les franges brillantes où δ = −λ, 0, λ, 2λ (k = −1, 0, 1, 2), les franges sombres où δ = −0,5λ, 0,5λ, 1,5λ ; i entre deux franges brillantes, i / 2 entre une frange brillante et la frange sombre voisine.';
     if (petit()) return figImportantEtroite(o, aria);   // version téléphone
     const W = 560, H = 210, xc = 250, i = 96, y = 110;
     const X = k => xc + k * i;
     let s = fl(14, y, W - 10, y, ENCRE, { ep: 1.6, lt: 10 }) + txt(W - 12, y + 22, 'x', { a: 'end', t: 16, g: 800, c: ENCRE });
     for (let k = -2; k <= 3; k++) { if (X(k) < 20 || X(k) > W - 30) continue; s += `<rect x="${X(k) - 9}" y="${y - 5}" width="18" height="10" rx="3" fill="${ROUGE}"/>`; }
-    const etb = [[-1, 'δ = −λ', 'k = −1'], [0, 'δ = 0', 'k = 0'], [1, 'δ = λ', 'k = 1'], [2, 'δ = 2λ', 'k = 2']];
+    const etb = [[-1, 'δ = −λ', 'k = −1'], [0, 'δ = 0', 'k = 0'], [1, 'δ = λ', 'k = 1'], [2, 'δ = 2λ', 'k = 2']];
     etb.forEach(([k, d, kk]) => { s += txt(X(k), 30, d, { a: 'middle', t: 15, g: 800, c: COUL.s2 }) + txt(X(k), 50, kk, { a: 'middle', t: 13, c: ENCRE2 }) + fl(X(k), 56, X(k), y - 9, COUL.s2, { ep: 1.4, lt: 7 }); });
-    [[-0.5, 'δ = −0,5λ'], [0.5, 'δ = 0,5λ'], [1.5, 'δ = 1,5λ']].forEach(([k, d]) => { s += fl(X(k), 170, X(k), y + 6, ENCRE2, { ep: 1.4, lt: 7 }) + txt(X(k), 188, d, { a: 'middle', t: 14, g: 700, c: ENCRE }); });
+    [[-0.5, 'δ = −0,5λ'], [0.5, 'δ = 0,5λ'], [1.5, 'δ = 1,5λ']].forEach(([k, d]) => { s += fl(X(k), 170, X(k), y + 6, ENCRE2, { ep: 1.4, lt: 7 }) + txt(X(k), 188, d, { a: 'middle', t: 14, g: 700, c: ENCRE }); });
     if (!o.sansCotes) {
       s += fl(X(0), y + 26, X(1), y + 26, ENCRE, { double: true, ep: 1.4, lt: 7 }) + txt(X(0.75), y + 42, 'i', { a: 'middle', t: 16, g: 800, c: ENCRE });
-      s += fl(X(1), y - 22, X(1.5), y - 22, ENCRE, { double: true, ep: 1.4, lt: 6 }) + txt(X(1.25), y - 28, 'i / 2', { a: 'middle', t: 13, g: 800, c: ENCRE });
+      s += fl(X(1), y - 22, X(1.5), y - 22, ENCRE, { double: true, ep: 1.4, lt: 6 }) + txt(X(1.25), y - 28, 'i / 2', { a: 'middle', t: 13, g: 800, c: ENCRE });
     }
-    s += txt(14, H - 4, 'franges brillantes : δ = kλ (en haut) ; franges sombres : δ = (k + ½)λ (en bas)', { t: 12, c: ENCRE2 });
+    s += txt(14, H - 4, 'franges brillantes : δ = kλ (en haut) ; franges sombres : δ = (k + ½)λ (en bas)', { t: 12, c: ENCRE2 });
     return svg(W, H, s, aria, 'di-fig-large');
   }
 

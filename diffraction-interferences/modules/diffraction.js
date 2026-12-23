@@ -293,7 +293,7 @@
         const r = p.aC / p.lamC;
         bande.innerHTML = `<span>${fr('a', 'λ')}${NB}=${NB}<b>${fmt(r, 1)}</b></span>
           <span>${r > 1 ? `θ${NB}≈${NB}${fr('λ', 'a')}${NB}=${NB}<b>${fmt(Math.asin(1 / r), 2)}${NB}rad</b>` : ''}</span>
-          <span class="di-etat">${r <= 1 ? 'a ≤ λ : l\'onde est diffractée dans presque toutes les directions' : r < 4 ? 'a proche de λ : diffraction très marquée' : r < 10 ? 'diffraction marquée' : 'a grand devant λ : diffraction faible'}</span>`.replace(' : ', NB + ': ');
+          <span class="di-etat">${r <= 1 ? 'a ≤ λ : l\'onde est diffractée dans presque toutes les directions' : r < 4 ? 'a proche de λ : diffraction très marquée' : r < 10 ? 'diffraction marquée' : 'a grand devant λ : diffraction faible'}</span>`.replace(' : ', NB + ': ');
         return;
       }
       const th = (obst === 'trou' ? 1.22 : 1) * p.lam / p.a;
@@ -334,7 +334,7 @@
         if (Math.abs(rap - 0.5) < 0.04) diag = `Tu as pris ℓ pour d${NB}: d${NB}=${NB}${fr('ℓ', '2')}, donc a${NB}=${NB}${fr('2λD', 'ℓ')}.`;
         else if (Math.abs(rap - 2) < 0.1) diag = `d est la moitié de ℓ${NB}: a${NB}=${NB}${fr('λD', 'd')}${NB}=${NB}${fr('2λD', 'ℓ')}.`;
         else if (puiss !== 0 && Math.abs(Math.log10(rap) - puiss) < 0.03) diag = `L'ordre de grandeur est faux (facteur 10<sup>${String(puiss).replace('-', '−')}</sup>)${NB}: convertis λ et ℓ en mètres, puis donne a en µm (1${NB}µm${NB}=${NB}10<sup>−6</sup>${NB}m).`;
-        else diag = `Mesure ℓ entre les deux premières extinctions (A et B s'y arrêtent), puis tan${NB}θ${NB}=${NB}${fr('ℓ / 2', 'D')}, θ${NB}=${NB}tan${NB}θ (petit angle) et a${NB}=${NB}${fr('λ', 'θ')}.`;
+        else diag = `Mesure ℓ entre les deux premières extinctions (A et B s'y arrêtent), puis tan${NB}θ${NB}=${NB}${fr('ℓ / 2', 'D')}, θ${NB}=${NB}tan${NB}θ (petit angle) et a${NB}=${NB}${fr('λ', 'θ')}.`;
         dire(`<b>Ce n'est pas ça.</b> ${diag}`);
       };
       z.querySelector('[data-a="fin"]').onclick = () => { const v = cache; finTrouver(); R.mettre('aL', v); lire(R.lire()); motif = null; dessiner(); };
@@ -354,8 +354,8 @@
     const allerLaser = () => { if (mode !== 'laser') choisirMode('laser'); C.onglet('regl'); };
     const defis = DI.defis($('zoneDefis'), [
       { t: 'Cuve à ondes : ouvre largement la fente (a au moins 8 fois λ). L\'onde est-elle beaucoup déviée ?', ok: () => mode === 'cuve' && obst === 'fente' && p.aC >= 8 * p.lamC, preparer: allerCuve },
-      { t: 'Cuve à ondes : referme la fente jusqu\'à a ≈ λ (rapport a / λ entre 0,8 et 1,2).', ok: () => mode === 'cuve' && obst === 'fente' && p.aC / p.lamC >= 0.8 && p.aC / p.lamC <= 1.2, preparer: allerCuve },
-      { t: 'Laser, fente : règle a = 100 µm, puis trouve a pour que θ soit deux fois plus grand.', ok: () => mode === 'laser' && obst === 'fente' && !cache && vus.a100 && p.aum === 50, preparer: () => { allerLaser(); choisirObst('fente'); } },
+      { t: 'Cuve à ondes : referme la fente jusqu\'à a ≈ λ (rapport a / λ entre 0,8 et 1,2).', ok: () => mode === 'cuve' && obst === 'fente' && p.aC / p.lamC >= 0.8 && p.aC / p.lamC <= 1.2, preparer: allerCuve },
+      { t: 'Laser, fente : règle a = 100 µm, puis trouve a pour que θ soit deux fois plus grand.', ok: () => mode === 'laser' && obst === 'fente' && !cache && vus.a100 && p.aum === 50, preparer: () => { allerLaser(); choisirObst('fente'); } },
       { t: 'Laser : compare une fente et un fil de même largeur a.', ok: () => mode === 'laser' && vus.fente !== null && vus.fente === vus.fil, preparer: allerLaser },
       { t: 'Laser : passe en lumière blanche. Pourquoi les bords de la tache sont-ils colorés ?', ok: () => mode === 'laser' && $('optBlanche').checked, preparer: allerLaser },
       { t: 'Laser : remplace la fente par un trou circulaire.', ok: () => mode === 'laser' && obst === 'trou', preparer: allerLaser },

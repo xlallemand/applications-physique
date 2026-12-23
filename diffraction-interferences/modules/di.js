@@ -106,8 +106,8 @@
   /* Démonstration θ = tan θ = d / D = ℓ / (2D) (lignes à passer à demo) : à écrire à chaque fois,
      jamais la formule θ = ℓ / (2D) utilisée directement. cote : 'ℓ' (largeur) ou 'd' (demi-largeur) */
   const lignesTan = cote => cote === 'd'
-    ? ['tan θ = ' + fr('côté opposé', 'côté adjacent'), '= ' + fr('d', 'D'), '> petit angle en radian : θ = tan θ, donc :', 'θ = ' + fr('d', 'D')]
-    : ['tan θ = ' + fr('côté opposé', 'côté adjacent'), '= ' + fr('ℓ / 2', 'D'), '> petit angle en radian : θ = tan θ, donc :', 'θ = ' + fr('ℓ', '2D')];
+    ? ['tan θ = ' + fr('côté opposé', 'côté adjacent'), '= ' + fr('d', 'D'), '> petit angle en radian : θ = tan θ, donc :', 'θ = ' + fr('d', 'D')]
+    : ['tan θ = ' + fr('côté opposé', 'côté adjacent'), '= ' + fr('ℓ / 2', 'D'), '> petit angle en radian : θ = tan θ, donc :', 'θ = ' + fr('ℓ', '2D')];
 
   /* ============================================================
      OUTILS
@@ -465,7 +465,7 @@
     // exercice repris en route (q.reprise : détails des questions déjà faites) : elles sont repliées, avec leur correction
     const deja = (q.reprise || []).slice(0, n - 1);
     if (deja.length) {
-      const d = el('details', 'ph-faites', `<summary>${deja.length > 1 ? `Questions 1 ${deja.length > 2 ? 'à' : 'et'} ${deja.length}` : 'Question 1'} : déjà fait (revoir)</summary>`);
+      const d = el('details', 'ph-faites', `<summary>${deja.length > 1 ? `Questions 1 ${deja.length > 2 ? 'à' : 'et'} ${deja.length}` : 'Question 1'} : déjà fait (revoir)</summary>`);
       zone.appendChild(d);
       deja.forEach(x => {
         const p = q.parties[rendues++], bon = p.options && p.options.find(y => y.id === p.bonne);
@@ -549,7 +549,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : relis le cours, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>${niv ? `<p class="er-meta">Niveau ${nomNiv()}</p>` : ''}
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${niv ? '<button type="button" class="btn-secondary" data-a="niv">Changer de niveau</button>' : ''}
@@ -776,29 +776,29 @@
      PLAN DE L'APPLICATION ET NAVIGATION (voir assets/sommaire.js)
      ============================================================ */
   const PLAN = [
-    { n: 1, titre: 'Diffraction', desc: 'Diffraction par une fente, un fil, un trou ; condition sur la taille de l\'obstacle ; angle de diffraction θ = λ / a et θ = tan θ = d / D ; droite θ = f(1/a) ; lumière blanche', fiche: 'fiche_1',
+    { n: 1, titre: 'Diffraction', desc: 'Diffraction par une fente, un fil, un trou ; condition sur la taille de l\'obstacle ; angle de diffraction θ = λ / a et θ = tan θ = d / D ; droite θ = f(1/a) ; lumière blanche', fiche: 'fiche_1',
       // l'animation en tête (découverte), quatre sous-modules de cours, puis les questions et la fiche
       sousModules: true,
       parties: [
         { nom: 'Animation', simulation: 'module_1_simulation', noms: { simulation: 'Animation : diffraction par un obstacle' } },
         { nom: 'Le phénomène', slug: 'phenomene', cours: 'module_1a_cours', noms: { cours: 'Cours : le phénomène de diffraction' } },
         { nom: 'Angle de diffraction', slug: 'angle', cours: 'module_1b_cours', noms: { cours: 'Cours : angle de diffraction' } },
-        { nom: 'Droite θ = f(1/a)', slug: 'droite', cours: 'module_1c_cours', noms: { cours: 'Cours : exploiter une droite θ = f(1/a)' } },
+        { nom: 'Droite θ = f(1/a)', slug: 'droite', cours: 'module_1c_cours', noms: { cours: 'Cours : exploiter une droite θ = f(1/a)' } },
         { nom: 'Lumière blanche', slug: 'blanche', cours: 'module_1d_cours', noms: { cours: 'Cours : lumière blanche et applications' } },
         { nom: 'Diffraction', questions: 'module_1_questions' }] },
-    { n: 2, titre: 'Interférences et différence de marche', desc: 'Sources synchrones, différence de marche δ = S<sub>2</sub>M − S<sub>1</sub>M, interférences constructives (δ = kλ) et destructives (δ = (k + ½)λ), cuve à ondes, fentes d\'Young', fiche: 'fiche_2',
+    { n: 2, titre: 'Interférences et différence de marche', desc: 'Sources synchrones, différence de marche δ = S<sub>2</sub>M − S<sub>1</sub>M, interférences constructives (δ = kλ) et destructives (δ = (k + ½)λ), cuve à ondes, fentes d\'Young', fiche: 'fiche_2',
       sousModules: true,
       parties: [
         { nom: 'Animation', simulation: 'module_2_simulation', noms: { simulation: 'Animation : différence de marche' } },
         { nom: 'Différence de marche et interférences', slug: 'marche', cours: 'module_2a_cours', noms: { cours: 'Cours : différence de marche et interférences' } },
         { nom: 'Cuve à ondes et fentes d\'Young', slug: 'young', cours: 'module_2c_cours', noms: { cours: 'Cours : cuve à ondes et fentes d\'Young' } },
         { nom: 'Interférences', questions: 'module_2_questions' }] },
-    { n: 3, titre: 'Interfrange', desc: 'Mesurer l\'interfrange sur plusieurs franges, utiliser i = λD / a, établir i à partir de δ = a x / D, couleurs interférentielles, antireflet, interférences et diffraction sur la même figure (largeur d\'une fente, distance entre les fentes)', fiche: 'fiche_3',
+    { n: 3, titre: 'Interfrange', desc: 'Mesurer l\'interfrange sur plusieurs franges, utiliser i = λD / a, établir i à partir de δ = a x / D, couleurs interférentielles, antireflet, interférences et diffraction sur la même figure (largeur d\'une fente, distance entre les fentes)', fiche: 'fiche_3',
       sousModules: true,
       parties: [
-        { nom: 'Simulateur', simulation: 'module_3_simulation', noms: { simulation: 'Simulateur : établir i = λD / a' } },
+        { nom: 'Simulateur', simulation: 'module_3_simulation', noms: { simulation: 'Simulateur : établir i = λD / a' } },
         { nom: 'L\'interfrange', slug: 'interfrange', cours: 'module_3a_cours', noms: { cours: 'Cours : l\'interfrange' } },
-        { nom: 'Établir i = λD / a', slug: 'etablir', cours: 'module_3b_cours', noms: { cours: 'Cours : établir i = λD / a' } },
+        { nom: 'Établir i = λD / a', slug: 'etablir', cours: 'module_3b_cours', noms: { cours: 'Cours : établir i = λD / a' } },
         { nom: 'Couleurs interférentielles', slug: 'couleurs', cours: 'module_3c_cours', noms: { cours: 'Cours : couleurs interférentielles et applications' } },
         { nom: 'Interférences et diffraction', slug: 'diffinter', cours: 'module_3d_cours', noms: { cours: 'Cours : interférences et diffraction' } },
         { nom: 'Interfrange', questions: 'module_3_questions' }] },

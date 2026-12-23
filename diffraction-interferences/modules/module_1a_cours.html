@@ -18,7 +18,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 1 · COURS 1 / 4</span>
+    <span class="er-badge">MODULE 1 · COURS 1 / 4</span>
     <h2 class="er-titre">Le phénomène de diffraction</h2>
     <p class="er-contexte">Une onde qui passe par une petite ouverture ne continue pas tout droit : elle s'étale. C'est la <b>diffraction</b>, d'autant plus marquée que l'ouverture est petite.</p>
   </div>
@@ -49,19 +49,19 @@ function etape1(c_) {
         <p>La diffraction est d'autant plus marquée que l'ouverture est <b>petite</b>.</p></div>
     </div>
     ${exemple(`<p>La diffraction concerne toutes les ondes${' '}:</p>
-      <ul class="er-liste"><li>la houle (λ ≈ 1 m à quelques dizaines de mètres) à l'entrée d'un port${' '};</li>
-        <li>les ondes d'une cuve à ondes (λ ≈ 1 cm) qui passent par une fente de quelques centimètres${' '};</li>
-        <li>la lumière visible (λ ≈ 500 nm) qui passe par une fente ou un trou de quelques dixièmes de millimètre.</li></ul>`)}`);
+      <ul class="er-liste"><li>la houle (λ ≈ 1 m à quelques dizaines de mètres) à l'entrée d'un port${' '};</li>
+        <li>les ondes d'une cuve à ondes (λ ≈ 1 cm) qui passent par une fente de quelques centimètres${' '};</li>
+        <li>la lumière visible (λ ≈ 500 nm) qui passe par une fente ou un trou de quelques dixièmes de millimètre.</li></ul>`)}`);
   const lignes = DI.melanger([
-    { id: 'l1', label: 'Lumière (λ = 600 nm) et fente de 50 µm', bonne: 'oui' },
-    { id: 'l2', label: 'Lumière (λ = 600 nm) et fenêtre de 1 m', bonne: 'non' },
-    { id: 'l3', label: 'Son (λ = 0,34 m) et porte de 0,80 m', bonne: 'oui' },
-    { id: 'l4', label: 'Houle (λ = 10 m) et entrée de port de 15 m', bonne: 'oui' },
-    { id: 'l5', label: 'Onde de cuve (λ = 1 cm) et ouverture de 50 cm', bonne: 'non' }]).slice(0, 4);
+    { id: 'l1', label: 'Lumière (λ = 600 nm) et fente de 50 µm', bonne: 'oui' },
+    { id: 'l2', label: 'Lumière (λ = 600 nm) et fenêtre de 1 m', bonne: 'non' },
+    { id: 'l3', label: 'Son (λ = 0,34 m) et porte de 0,80 m', bonne: 'oui' },
+    { id: 'l4', label: 'Houle (λ = 10 m) et entrée de port de 15 m', bonne: 'oui' },
+    { id: 'l5', label: 'Onde de cuve (λ = 1 cm) et ouverture de 50 cm', bonne: 'non' }]).slice(0, 4);
   c_.aToi(carte, [
     { titre: 'Diffraction marquée ?', parties: [versCours({ type: 'grille', q: 'Pour chaque situation, la diffraction est-elle marquée ?', lignes,
         options: [o('oui', 'marquée'), o('non', 'négligeable')],
-        solution: '<p>On compare a et λ : la diffraction est marquée quand a n\'est pas très grand devant λ (rapport a / λ de l\'ordre de 1 à 100), négligeable quand a / λ est immense.</p>' })] },
+        solution: '<p>On compare a et λ : la diffraction est marquée quand a n\'est pas très grand devant λ (rapport a / λ de l\'ordre de 1 à 100), négligeable quand a / λ est immense.</p>' })] },
     { titre: 'Plus petite ouverture', parties: [{ type: 'choix', q: 'On réduit la largeur d\'une fente éclairée par un laser. La diffraction :',
         options: [o('plus', 'augmente'), o('moins', 'diminue'), o('pareil', 'ne change pas')], bonne: 'plus',
         indices: { moins: 'Plus l\'ouverture est petite, plus la diffraction est marquée.', pareil: 'La diffraction dépend de la taille de l\'ouverture comparée à λ.' },
