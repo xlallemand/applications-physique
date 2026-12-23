@@ -37,7 +37,7 @@
        textes: { mere, fille },     noms des deux solutions (par défaut « solution mère », « solution fille »)
        hasard: [situations],        situations au hasard d'une visite précédente (sinon elles sont tirées)
        garder(situations),          appelé à chaque changement : la page peut garder l'avancement
-       effacer(),                   bouton « Tout remettre à zéro » (affiché dès qu'une situation est commencée)
+       effacer(),                   bouton « Tout remettre à zéro » (onglet Bilan, dès qu'une situation est commencée)
        surReussite(situation),      une situation réussie
        fait(),                      page à marquer comme faite (toutes les situations réussies, ou Bilan affiché)
      }
@@ -320,12 +320,10 @@
     }
     function pastilles() {
       const b = zone.querySelector('.dil-sits');
-      b.innerHTML = sits.map((s, k) => `<button type="button" role="tab" data-sit="${k}" aria-selected="${s === sit}" class="${reussie(s) ? 'fait' : ''}">${reussie(s) ? '✓ ' : ''}${s.nom}</button>${s === sit && s.aleatoire && reussie(s) ? '<button type="button" class="dil-autre" data-autre>↻ Autre situation</button>' : ''}`).join('')
-        + (opts.effacer && sits.some(commencee) ? '<button type="button" class="dil-autre" data-zero>↺ Tout remettre à zéro</button>' : '');
-      const autre = b.querySelector('[data-autre]'), zero = b.querySelector('[data-zero]');
+      b.innerHTML = sits.map((s, k) => `<button type="button" role="tab" data-sit="${k}" aria-selected="${s === sit}" class="${reussie(s) ? 'fait' : ''}">${reussie(s) ? '✓ ' : ''}${s.nom}</button>`).join('')
+        + (sit.aleatoire && reussie(sit) ? '<button type="button" class="dil-autre" data-autre>↻ Autre situation</button>' : '');
+      const autre = b.querySelector('[data-autre]');
       if (autre) autre.onclick = autreSituation;
-      // deux appuis : le premier demande confirmation
-      if (zero) zero.onclick = () => { if (zero.dataset.sur) { opts.effacer(); return; } zero.dataset.sur = '1'; zero.textContent = 'Tout effacer ? Touche encore'; setTimeout(() => { delete zero.dataset.sur; zero.textContent = '↺ Tout remettre à zéro'; }, 4000); };
       if (opts.garder) opts.garder(sits);
       b.querySelectorAll('[data-sit]').forEach(x => { x.onclick = () => { sit = sits[+x.dataset.sit]; selection = []; message(''); afficher(); }; });
       zone.querySelectorAll('[data-c]').forEach(c => {
@@ -678,6 +676,16 @@
         <div class="cle"><p><b>OU conservation de la quantité de matière</b> : c<sub>mère</sub> × V<sub>mère</sub> = c<sub>fille</sub> × V<sub>fille</sub>.</p></div>
         <div class="cle"><p><b>Matériel</b> : pipette jaugée pour prélever, fiole jaugée pour la solution fille ; ni bécher, ni éprouvette, ni erlenmeyer (pas assez précis).</p></div>
         <div class="cle"><p><b>Protocole ♡</b> : prélever à l'aide d'une pipette jaugée 10,0 mL de la solution mère, les introduire dans une fiole jaugée de 50,0 mL et compléter avec de l'eau distillée jusqu'au trait de jauge.</p></div></div>`);
+      // remise à zéro des situations, en deux appuis (le premier demande confirmation)
+      if (opts.effacer && sits.some(commencee)) {
+        pan.insertAdjacentHTML('beforeend', '<div class="er-actions"><button type="button" class="btn-small" data-zero>↺ Tout remettre à zéro</button></div>');
+        const zero = pan.querySelector('[data-zero]');
+        zero.onclick = () => {
+          if (zero.dataset.sur) { opts.effacer(); return; }
+          zero.dataset.sur = '1'; zero.textContent = 'Effacer toutes les réussites ? Touche encore';
+          setTimeout(() => { delete zero.dataset.sur; zero.textContent = '↺ Tout remettre à zéro'; }, 4000);
+        };
+      }
     }
 
     afficher();
