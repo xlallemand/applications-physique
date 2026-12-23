@@ -620,10 +620,10 @@ window.SUIVI = {
    "dossier": "equations-college",
    "titre": "Équations du 1er degré",
    "groupe": "Autres applications",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "EG",
-   "note": "Premier tour : 4 validées, 0 à modifier, 0 refusées",
-   "depart": "929a1ba"
+   "depart": "929a1ba",
+   "note": "4 modifications"
   },
   {
    "dossier": "equations-en-physique",

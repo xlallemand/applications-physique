@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "equations-college",
  "titre": "Audit : équations du premier degré (collège)",
  "date": "23/12/2026, branche TSpe",
- "resume": "<p>Très bonne application : l'élève écrit sa résolution ligne par ligne et le correcteur ne s'est trompé dans aucun test. Peu de choses à revoir : sur téléphone, une aide ouverte cache l'équation.</p><p><b>4 propositions</b> (EG-01 à EG-04). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>4 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>L'aide se lit sans perdre l'équation de vue, et chaque résolution détaillée se termine par la vérification.</p>",
  "verifie": [
   "12 compétences × 3 niveaux × 300 tirages : chaque ligne des solutions détaillées redonnée au correcteur, toutes acceptées jusqu'à la solution finale.",
   "Environ 37 000 lignes fausses essayées (signe oublié au changement de membre, solution opposée, doublée…) : aucune acceptée ; les erreurs de signe à la première étape sont toujours expliquées précisément.",
@@ -22,11 +22,12 @@ window.AUDIT = {
    "prop": "Placer l'aide sous l'équation, ou replier le pavé tant qu'une aide est ouverte et garder l'équation visible en haut.",
    "ou": "modules/seance.js, eq.css",
    "page": "modules/seance.html",
-   "commit": "",
+   "commit": "30f9a66",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Rappel, indices et exemple s'ouvrent sous l'équation. Sur téléphone, le pavé se replie : il reste en bas la dernière ligne écrite et un bouton « Continuer »."
   },
   {
    "id": "EG-02",
@@ -38,11 +39,12 @@ window.AUDIT = {
    "prop": "Dans la résolution détaillée, ajouter la vérification (« à gauche : 3 × 5 + 5 = 20 ; à droite : 20 »), et une compétence « Tester si un nombre est solution ».",
    "ou": "modules/competences.js, modules/seance.js (solutionHTML)",
    "page": "modules/fiches.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "2933ab1",
+   "avant": "captures/02.jpg",
+   "apres": "captures/02-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Vérification écrite sous chaque résolution détaillée et chaque exemple. Nouvelle compétence « Tester si un nombre est solution » (famille Vérifier, niveau 2) : calculer chaque membre, puis conclure."
   },
   {
    "id": "EG-03",
@@ -54,11 +56,12 @@ window.AUDIT = {
    "prop": "Une marge, et les raccourcis du clavier affichés seulement sur ordinateur.",
    "ou": "modules/seance.js (intro), eq.css",
    "page": "modules/seance.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "5607d09",
+   "avant": "captures/03.jpg",
+   "apres": "captures/03-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Marge ajoutée ; raccourcis du clavier affichés seulement sur ordinateur."
   },
   {
    "id": "EG-04",
@@ -70,11 +73,13 @@ window.AUDIT = {
    "prop": "Correction dans competences.js, puis nouveau contrôle.",
    "ou": "modules/competences.js",
    "page": "modules/suivi.html",
-   "commit": "",
+   "commit": "ab8e0ea",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Espaces insécables autour des signes = dans toute l'application."
   }
- ]
+ ],
+ "phase": "resultat"
 };
