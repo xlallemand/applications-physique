@@ -23,7 +23,9 @@ window.AUDIT = {
    "page": "modules/module_1b_simulateur.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "ME-02",
@@ -37,7 +39,9 @@ window.AUDIT = {
    "page": "modules/module_2_manip.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "ME-03",
@@ -51,7 +55,9 @@ window.AUDIT = {
    "page": "modules/module_1b_simulateur.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   }
  ]
 };

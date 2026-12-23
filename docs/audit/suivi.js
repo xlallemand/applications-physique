@@ -53,296 +53,297 @@ window.SUIVI = {
    "dossier": "nomenclature",
    "titre": "Nomenclature",
    "groupe": "Terminale spécialité",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "NO",
-   "note": "16 propositions"
+   "note": "Premier tour : 15 validées, 0 à modifier, 1 refusées"
   },
   {
    "dossier": "analyse-physique",
    "titre": "Méthodes physiques d'analyse",
    "groupe": "Terminale spécialité",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "AP",
-   "note": "18 propositions"
+   "note": "Premier tour : 16 validées, 0 à modifier, 2 refusées"
   },
   {
    "dossier": "transformations-acide-base",
    "titre": "Transformations acide-base",
    "groupe": "Terminale spécialité",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "AB",
-   "note": "15 propositions"
+   "note": "Premier tour : 14 validées, 1 à modifier, 0 refusées"
   },
   {
    "dossier": "cinematique",
    "titre": "Cinématique",
    "groupe": "Terminale spécialité",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "CI",
-   "note": "12 propositions"
+   "note": "Premier tour : 12 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "titrages",
    "titre": "Titrages",
    "groupe": "Terminale spécialité",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "TI",
-   "note": "10 propositions"
+   "note": "Premier tour : 10 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "force-acides-bases",
    "titre": "Force des acides et des bases",
    "groupe": "Terminale spécialité",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "FA",
-   "note": "9 propositions"
+   "note": "Premier tour : 9 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "ondes-doppler",
    "titre": "Ondes sonores et effet Doppler",
    "groupe": "Terminale spécialité",
-   "etape": "choix",
-   "note": "7 propositions"
+   "etape": "a-appliquer",
+   "note": "Premier tour : 7 validées, 0 à modifier, 0 refusées",
+   "prefixe": "OD"
   },
   {
    "dossier": "diffraction-interferences",
    "titre": "Diffraction et interférences",
    "groupe": "Terminale spécialité",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "DI",
-   "note": "8 propositions"
+   "note": "Premier tour : 8 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "circuit-rc",
    "titre": "Circuit RC",
    "groupe": "Terminale spécialité",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "RCC",
-   "note": "10 propositions"
+   "note": "Premier tour : 10 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "cinetique-chimique",
    "titre": "Cinétique chimique",
    "groupe": "Terminale spécialité",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "CC",
-   "note": "9 propositions"
+   "note": "Premier tour : 7 validées, 2 à modifier, 0 refusées"
   },
   {
    "dossier": "transformations-nucleaires",
    "titre": "Transformations nucléaires",
    "groupe": "Terminale spécialité",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "TN",
-   "note": "9 propositions"
+   "note": "Premier tour : 9 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "thermodynamique",
    "titre": "Thermodynamique",
    "groupe": "Terminale spécialité",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "TH",
-   "note": "9 propositions"
+   "note": "Premier tour : 9 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "equilibre-piles",
    "titre": "Équilibre chimique et piles",
    "groupe": "Terminale spécialité",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "EP",
-   "note": "9 propositions"
+   "note": "Premier tour : 9 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "lunette-astronomique",
    "titre": "Lunette astronomique",
    "groupe": "Terminale spécialité",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "LA",
-   "note": "6 propositions"
+   "note": "Premier tour : 6 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "mecanique-fluides",
    "titre": "Mouvements d'un fluide",
    "groupe": "Terminale spécialité",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "MF",
-   "note": "7 propositions"
+   "note": "Premier tour : 7 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "synthese-organique",
    "titre": "Synthèse organique",
    "groupe": "Terminale spécialité",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "SO",
-   "note": "10 propositions"
+   "note": "Premier tour : 10 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "photons",
    "titre": "Photons et effet photoélectrique",
    "groupe": "Terminale spécialité",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "PH",
-   "note": "9 propositions"
+   "note": "Premier tour : 8 validées, 0 à modifier, 1 refusées"
   },
   {
    "dossier": "electrolyse",
    "titre": "Électrolyse",
    "groupe": "Terminale spécialité",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "EL",
-   "note": "10 propositions"
+   "note": "Premier tour : 10 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "lewis",
    "titre": "Schémas de Lewis",
    "groupe": "Terminale spécialité",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "LE",
-   "note": "3 propositions"
+   "note": "Premier tour : 3 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "equilibrer-reactions",
    "titre": "Équilibrer une réaction",
    "groupe": "Terminale spécialité",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "ER",
-   "note": "2 propositions"
+   "note": "Premier tour : 1 validées, 1 à modifier, 0 refusées"
   },
   {
    "dossier": "dissolution",
    "titre": "Dissolution d'un solide ionique",
    "groupe": "Terminale spécialité",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "DS",
-   "note": "4 propositions"
+   "note": "Premier tour : 4 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "titrage-ph",
    "titre": "TP : titrage pH-métrique du Destop",
    "groupe": "Terminale spécialité",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "TP",
-   "note": "5 propositions"
+   "note": "Premier tour : 5 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "titrage-conductimetrique",
    "titre": "Titrage conductimétrique",
    "groupe": "Terminale spécialité",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "TC",
-   "note": "3 propositions"
+   "note": "Premier tour : 2 validées, 0 à modifier, 1 refusées"
   },
   {
    "dossier": "bilan-forces",
    "titre": "Bilan des forces",
    "groupe": "Terminale spécialité",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "BF",
-   "note": "5 propositions"
+   "note": "Premier tour : 5 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "travail-force",
    "titre": "Travail d'une force",
    "groupe": "Terminale spécialité",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "TF",
-   "note": "3 propositions"
+   "note": "Premier tour : 3 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "double-periodicite",
    "titre": "Double périodicité d'une onde",
    "groupe": "Terminale spécialité",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "DP",
-   "note": "3 propositions"
+   "note": "Premier tour : 3 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "audiogramme",
    "titre": "Passer un audiogramme",
    "groupe": "Terminale spécialité",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "AU",
-   "note": "3 propositions"
+   "note": "Premier tour : 2 validées, 0 à modifier, 1 refusées"
   },
   {
    "dossier": "oscilloscope",
    "titre": "Oscilloscope",
    "groupe": "Terminale spécialité",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "OS",
-   "note": "4 propositions"
+   "note": "Premier tour : 2 validées, 1 à modifier, 1 refusées"
   },
   {
    "dossier": "montage-electrique",
    "titre": "Réaliser un montage électrique",
    "groupe": "Terminale spécialité",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "ME",
-   "note": "3 propositions"
+   "note": "Premier tour : 3 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "diagramme-segre",
    "titre": "Diagramme de Segré",
    "groupe": "Terminale spécialité",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "SG",
-   "note": "5 propositions"
+   "note": "Premier tour : 5 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "decroissance-radioactive",
    "titre": "Désintégration radioactive",
    "groupe": "Terminale spécialité",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "DR",
-   "note": "4 propositions"
+   "note": "Premier tour : 4 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "gaz-parfait",
    "titre": "Gaz parfait : PV = nRT",
    "groupe": "Terminale spécialité",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "GP",
-   "note": "4 propositions"
+   "note": "Premier tour : 4 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "oxydoreduction-spe",
    "titre": "Oxydoréduction",
    "groupe": "Terminale spécialité",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "OX",
-   "note": "4 propositions"
+   "note": "Premier tour : 4 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "pile",
    "titre": "Schéma d'une pile",
    "groupe": "Terminale spécialité",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "PI",
-   "note": "5 propositions"
+   "note": "Premier tour : 5 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "banc-optique",
    "titre": "Banc d'optique",
    "groupe": "Terminale spécialité",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "BO",
-   "note": "4 propositions"
+   "note": "Premier tour : 4 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "modele-oeil",
    "titre": "Modèle de l'œil",
    "groupe": "Terminale spécialité",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "MO",
-   "note": "3 propositions"
+   "note": "Premier tour : 3 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "chromatographie",
    "titre": "Chromatographie sur couche mince",
    "groupe": "Terminale spécialité",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "CM",
-   "note": "4 propositions"
+   "note": "Premier tour : 4 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "energie-puissance",

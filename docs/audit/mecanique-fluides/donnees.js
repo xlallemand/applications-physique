@@ -25,7 +25,9 @@ window.AUDIT = {
    "page": "modules/module_4.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "MF-02",
@@ -39,7 +41,9 @@ window.AUDIT = {
    "page": "modules/module_2_questions.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "MF-03",
@@ -53,7 +57,9 @@ window.AUDIT = {
    "page": "modules/module_4.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "MF-04",
@@ -67,7 +73,9 @@ window.AUDIT = {
    "page": "modules/module_2c_cours.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "MF-05",
@@ -81,7 +89,9 @@ window.AUDIT = {
    "page": "modules/module_1_questions.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "MF-06",
@@ -95,7 +105,9 @@ window.AUDIT = {
    "page": "modules/fiche_1.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "MF-07",
@@ -109,7 +121,9 @@ window.AUDIT = {
    "page": "modules/module_3a_cours.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   }
  ]
 };

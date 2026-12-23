@@ -23,7 +23,9 @@ window.AUDIT = {
    "page": "index.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "DR-02",
@@ -37,7 +39,9 @@ window.AUDIT = {
    "page": "index.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "DR-03",
@@ -51,7 +55,9 @@ window.AUDIT = {
    "page": "index.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "DR-04",
@@ -65,7 +71,9 @@ window.AUDIT = {
    "page": "index.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   }
  ]
 };

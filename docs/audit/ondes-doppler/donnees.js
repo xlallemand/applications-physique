@@ -25,7 +25,9 @@ window.AUDIT = {
    "page": "modules/module_4.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "OD-02",
@@ -39,7 +41,9 @@ window.AUDIT = {
    "page": "modules/module_4.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "OD-03",
@@ -53,7 +57,9 @@ window.AUDIT = {
    "page": "modules/module_4.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "OD-04",
@@ -67,7 +73,9 @@ window.AUDIT = {
    "page": "modules/module_1b_cours.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "OD-05",
@@ -81,7 +89,9 @@ window.AUDIT = {
    "page": "modules/module_4.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "OD-06",
@@ -95,7 +105,9 @@ window.AUDIT = {
    "page": "modules/module_3b_cours.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "OD-07",
@@ -109,7 +121,9 @@ window.AUDIT = {
    "page": "modules/module_3c_cours.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   }
  ]
 };

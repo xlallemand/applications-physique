@@ -24,7 +24,9 @@ window.AUDIT = {
    "page": "index.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "GP-02",
@@ -38,7 +40,9 @@ window.AUDIT = {
    "page": "index.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "GP-03",
@@ -52,7 +56,9 @@ window.AUDIT = {
    "page": "index.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "GP-04",
@@ -66,7 +72,9 @@ window.AUDIT = {
    "page": "index.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   }
  ]
 };

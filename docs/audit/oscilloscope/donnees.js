@@ -23,7 +23,9 @@ window.AUDIT = {
    "page": "modules/module_1a_carreaux.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "modifier",
+   "commentaire": "les écrire sous l'écran"
   },
   {
    "id": "OS-02",
@@ -37,7 +39,9 @@ window.AUDIT = {
    "page": "modules/module_1a_carreaux.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "refuser",
+   "commentaire": ""
   },
   {
    "id": "OS-03",
@@ -51,7 +55,9 @@ window.AUDIT = {
    "page": "modules/module_1b_curseurs.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "OS-04",
@@ -65,7 +71,9 @@ window.AUDIT = {
    "page": "modules/module_2a_carreaux.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   }
  ]
 };

@@ -23,7 +23,9 @@ window.AUDIT = {
    "page": "modules/module_1_animation.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "refuser",
+   "commentaire": ""
   },
   {
    "id": "TC-02",
@@ -37,7 +39,9 @@ window.AUDIT = {
    "page": "modules/module_1_animation.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "TC-03",
@@ -51,7 +55,9 @@ window.AUDIT = {
    "page": "modules/module_1_animation.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   }
  ]
 };

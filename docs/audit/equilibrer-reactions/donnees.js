@@ -23,7 +23,9 @@ window.AUDIT = {
    "page": "modules/module_4.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "modifier",
+   "commentaire": "Que des réactions pas difficiles à équilibrer (pas d'oxydoréduction qui demande d'écrire les demi-équations pour équilibrer les électrons). Par exemple : réactions de précipitation. Dans la deuxième validation, donner la liste des réactions. Comme ce sont des réactions simples, module adapté à tous les niveaux du lycée (ne pas indiquer 1re et Tle)."
   },
   {
    "id": "ER-02",
@@ -37,7 +39,9 @@ window.AUDIT = {
    "page": "modules/module_2.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   }
  ]
 };

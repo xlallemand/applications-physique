@@ -23,7 +23,9 @@ window.AUDIT = {
    "page": "modules/module_4_incertitudes.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "TP-02",
@@ -37,7 +39,9 @@ window.AUDIT = {
    "page": "modules/module_4_incertitudes.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "TP-03",
@@ -51,7 +55,9 @@ window.AUDIT = {
    "page": "modules/module_1a_dilution.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "TP-04",
@@ -65,7 +71,9 @@ window.AUDIT = {
    "page": "modules/module_2_titrage.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "TP-05",
@@ -79,7 +87,9 @@ window.AUDIT = {
    "page": "modules/module_3c_titre.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   }
  ]
 };

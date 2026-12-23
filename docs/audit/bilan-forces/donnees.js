@@ -23,7 +23,9 @@ window.AUDIT = {
    "page": "modules/module_6_questions.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "BF-02",
@@ -37,7 +39,9 @@ window.AUDIT = {
    "page": "modules/module_3d_cours.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "BF-03",
@@ -51,7 +55,9 @@ window.AUDIT = {
    "page": "modules/fiche_4.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "BF-04",
@@ -65,7 +71,9 @@ window.AUDIT = {
    "page": "modules/module_6_questions.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "BF-05",
@@ -79,7 +87,9 @@ window.AUDIT = {
    "page": "modules/module_6_simulation.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   }
  ]
 };
