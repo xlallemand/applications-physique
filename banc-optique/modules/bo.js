@@ -106,7 +106,7 @@
   // nom et réglage écrits au-dessus du composant
   function etiquette(c) {
     const n = nom(c);
-    if (c.type === 'cv' || c.type === 'dv') return `${n} · f′ =${c.mystere && !c.revele ? ' ?' : ' ' + fmtF(c.f) + ' cm'}`;
+    if (c.type === 'cv' || c.type === 'dv') return `${n} · f′ =${c.mystere && !c.revele ? ' ?' : ' ' + fmtF(c.f) + ' cm'}`;
     if (c.type === 'concave') return `${n} · concave, f = ${fmtF(c.f)} cm`;
     if (c.type === 'convexe') return `${n} · convexe, f = ${fmtF(c.f)} cm`;
     if (c.type === 'plan') return `${n} · plan`;
