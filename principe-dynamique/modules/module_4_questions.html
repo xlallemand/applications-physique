@@ -69,7 +69,7 @@ const G3 = [
   function motrice() {
     const [m, a, f] = hasard([[850, 2.5, 250], [1200, 1.5, 400], [900, 3, 350], [1500, 2, 600]]);
     return { theme: 'Force motrice', enonce: `<p>Une voiture de ${fmt(m)} kg démarre en ligne droite avec une accélération de ${fmt(a)} ${MS2}. Les frottements valent f = ${f} N ; le poids et la réaction de la route se compensent.</p>`,
-      parties: [fq.choix('Quelle relation écrire ?', [o('ok', 'm a = F<sub>m</sub> − f'), o('a', 'm a = F<sub>m</sub> + f'), o('b', 'm a = f − F<sub>m</sub>')], 'ok', { melanger: false, indices: { a: 'Les frottements s\'opposent au mouvement : ils comptent négativement.', b: 'La force motrice est dans le sens du mouvement : elle compte positivement.' }, solution: '<p>Projection sur le sens du mouvement : m a = F<sub>m</sub> − f.</p>' }),
+      parties: [fq.choix('Quelle relation écrire ?', [o('ok', 'm a = F<sub>m</sub> − f'), o('a', 'm a = F<sub>m</sub> + f'), o('b', 'm a = f − F<sub>m</sub>')], 'ok', { indices: { a: 'Les frottements s\'opposent au mouvement : ils comptent négativement.', b: 'La force motrice est dans le sens du mouvement : elle compte positivement.' }, solution: '<p>Projection sur le sens du mouvement : m a = F<sub>m</sub> − f.</p>' }),
         fq.nombre('Calcule la force motrice.', 'F<sub>m</sub> =', m * a + f, 'N', { signe: false, rel: .005, diag: v => proche(v, m * a - f) ? 'F<sub>m</sub> = m a <b>+</b> f.' : proche(v, m * a) ? 'N\'oublie pas les frottements.' : 'F<sub>m</sub> = m a + f.', solution: calc(`F<sub>m</sub> = m a + f = ${fmt(m)} × ${fmt(a)} + ${f} = ${c(fmt(m * a + f) + ' N')}`) })] };
   },
   function frottements() {
@@ -93,7 +93,7 @@ const G4 = [
   },
   function freine() {
     return { theme: 'Direction de <span class="vec-nom">a</span>', parties: [fq.choix('Une voiture roule vers la droite et freine. Dans quel sens est dirigée la résultante des forces ?', [o('ok', 'vers la gauche, comme <span class="vec-nom">a</span>'), o('a', 'vers la droite, dans le sens du mouvement'), o('b', 'elle est nulle')], 'ok',
-      { melanger: false, indices: { a: 'La voiture ralentit : <span class="vec-nom">a</span> est opposé à la vitesse, et Σ <span class="vec-nom">F</span> a le sens de <span class="vec-nom">a</span>.', b: 'La vitesse change : <span class="vec-nom">a</span> ≠ <span class="vec-nom">0</span>.' }, solution: '<p>Elle ralentit : <span class="vec-nom">a</span> est dirigé vers l\'arrière (la gauche), et Σ <span class="vec-nom">F</span> = m <span class="vec-nom">a</span> aussi.</p>' })] };
+      { indices: { a: 'La voiture ralentit : <span class="vec-nom">a</span> est opposé à la vitesse, et Σ <span class="vec-nom">F</span> a le sens de <span class="vec-nom">a</span>.', b: 'La vitesse change : <span class="vec-nom">a</span> ≠ <span class="vec-nom">0</span>.' }, solution: '<p>Elle ralentit : <span class="vec-nom">a</span> est dirigé vers l\'arrière (la gauche), et Σ <span class="vec-nom">F</span> = m <span class="vec-nom">a</span> aussi.</p>' })] };
   },
 ];
 
