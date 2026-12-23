@@ -542,7 +542,7 @@
 
   /* ---------- Ex. 15 : couche antireflet ---------- */
   function figAntireflet() {
-    const g = petit() ? 1.3 : 1;   // textes agrandis sur téléphone
+    const g = petit() ? 1.36 : 1;   // textes agrandis sur téléphone
     const W = 420, H = 210, x1 = 220, x2 = 260;
     let s = `<rect x="${x1}" y="10" width="${x2 - x1}" height="190" fill="#d8eef0"/><rect x="${x2}" y="10" width="140" height="190" fill="#e6ecf9"/>`;
     s += txt((x1 + x2) / 2, 30, 'n', { a: 'middle', t: 15 * g, g: 800, c: ENCRE }) + txt(330, 30, 'verre N', { a: 'middle', t: 14 * g, g: 700, c: ENCRE });
@@ -556,7 +556,7 @@
   /* ---------- Ex. 16 : film de savon ---------- */
   function figBulle() {
     // portion du film (plane), épaisseur très agrandie ; réfraction calculée (incidence 48°, n = 1,33)
-    const g = petit() ? 1.3 : 1;   // textes agrandis sur téléphone
+    const g = petit() ? 1.36 : 1;   // textes agrandis sur téléphone
     const W = 400, H = 200, y1 = 104, y2 = 154, e = y2 - y1, n = 1.33;
     const ai = 48 * Math.PI / 180, ar = Math.asin(Math.sin(ai) / n), L = 120;
     const A = [150, y1], B = [A[0] + e * Math.tan(ar), y2], C = [B[0] + e * Math.tan(ar), y1];
