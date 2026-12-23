@@ -69,10 +69,10 @@
             <div class="cle"><p><b>Mesures algébriques.</b> L'axe optique est orienté dans le sens de la lumière, de la lanterne vers l'écran. A est avant O : ${A('OA')} &lt; 0 ; une image réelle A′ est après O : ${A('OA′')} &gt; 0.</p></div>
             <div class="cle"><p><b>Relation de conjugaison.</b> 1/${A('OA′')} − 1/${A('OA')} = 1/f′</p></div>`);
           api.question(api.d, { parties: [
-            { type: 'choix', q: `Sur le banc, la lentille est à 25,0 cm de l'objet. Que vaut ${A('OA')} ?`, melanger: false,
+            { type: 'choix', q: `Sur le banc, la lentille est à 25,0 cm de l'objet. Que vaut ${A('OA')} ?`,
               options: [{ id: 'a', label: '−25,0 cm' }, { id: 'b', label: '25,0 cm' }, { id: 'c', label: '−0,25 cm' }], bonne: 'a',
               indices: { b: `A est avant O dans le sens de la lumière : ${A('OA')} est négative.`, c: `La distance est 25,0 cm : ${A('OA')} s'exprime ici en centimètres.` } },
-            { type: 'choix', q: `Avec cette lentille (f′ = 10 cm), l'image est nette quand l'écran est à 41,7 cm de l'objet. Que vaut ${A('OA′')} ?`, melanger: false,
+            { type: 'choix', q: `Avec cette lentille (f′ = 10 cm), l'image est nette quand l'écran est à 41,7 cm de l'objet. Que vaut ${A('OA′')} ?`,
               options: [{ id: 'a', label: '16,7 cm' }, { id: 'b', label: '41,7 cm' }, { id: 'c', label: '−16,7 cm' }], bonne: 'a',
               indices: { b: `41,7 cm est la distance de l'objet à l'écran. ${A('OA′')} va de O (la lentille) à A′ (l'écran) : 41,7 − 25,0.`, c: `A′ est après O dans le sens de la lumière : ${A('OA′')} est positive.` },
               solution: `<p>${A('OA′')} = 41,7 − 25,0 = 16,7 cm. Tu peux le vérifier : déplace l'écran à 41,7 cm, l'image devient nette.</p>` },
@@ -101,7 +101,7 @@
               get valeur() { return 1 / m().OAi - 1 / m().OA; },
               diag: v => Math.abs(v - (1 / m().OAi + 1 / m().OA)) < 0.003 ? `Attention au signe : ${A('OA')} = ${fmt(m().OA)} cm est négative, donc − 1/${A('OA')} = + 1/${fmt(-m().OA)}.`
                 : `Calcule 1/${fmt(m().OAi)} − 1/(${fmt(m().OA)}), avec ${A('OA')} négative.` },
-            { type: 'choix', q: 'Compare avec 1/f′ = 1/10 = 0,100 cm⁻¹.', melanger: false,
+            { type: 'choix', q: 'Compare avec 1/f′ = 1/10 = 0,100 cm⁻¹.',
               options: [{ id: 'a', label: 'C\'est égal, aux erreurs de mesure près' }, { id: 'b', label: 'C\'est très différent' }], bonne: 'a',
               indices: { b: 'Relis ton calcul : tu dois trouver environ 0,100 cm⁻¹.' },
               solution: '<p>La relation de conjugaison est vérifiée pour cette position de la lentille. On la vérifie maintenant pour plusieurs positions.</p>' },
@@ -164,10 +164,10 @@
           const b = () => (CJ.modele ? CJ.modele.b : 0.1);
           api.question(api.d, { parties: [
             api.manip({ q: 'Modélise les points par une droite (bouton sous le graphique).', attente: 'En attente du modèle…', test: () => !!CJ.modele, montrer: modeliser }),
-            { type: 'choix', q: 'Le coefficient directeur a de la droite vaut environ :', melanger: false,
+            { type: 'choix', q: 'Le coefficient directeur a de la droite vaut environ :',
               options: [{ id: 'a', label: '1' }, { id: 'b', label: '−1' }, { id: 'c', label: '10' }], bonne: 'a',
               indices: { b: 'La droite monte : son coefficient directeur est positif.', c: 'Lis a dans l\'équation du modèle, sous le graphique.' } },
-            { type: 'choix', q: `La relation de conjugaison s'écrit 1/${A('OA′')} = 1/${A('OA')} + 1/f′. Que représente l'ordonnée à l'origine b ?`, melanger: false,
+            { type: 'choix', q: `La relation de conjugaison s'écrit 1/${A('OA′')} = 1/${A('OA')} + 1/f′. Que représente l'ordonnée à l'origine b ?`,
               options: [{ id: 'a', label: '1/f′' }, { id: 'b', label: 'f′' }, { id: 'c', label: `${A('OA′')}` }], bonne: 'a',
               indices: { b: 'b est en cm⁻¹ : c\'est l\'inverse d\'une longueur.', c: `${A('OA′')} change d'une mesure à l'autre ; b est une constante.` } },
             { type: 'nombre', q: 'Déduis-en la distance focale de la lentille.', label: 'f′ = 1/b =', unite: 'cm' + CALC, rel: 0.02,
