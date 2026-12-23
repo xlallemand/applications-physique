@@ -7,7 +7,7 @@
      ordinateur : figure à gauche, panneau à onglets à droite ; téléphone : figure en haut, panneau dessous.
    TAB.manip(zone)  la page : trois situations (onglets au-dessus de la figure, dans n'importe quel ordre),
      réponse par le geste (glisser ou toucher), compteur de réussites ; page faite après
-     3 réussites dans chaque situation, ou à l'affichage du bilan.
+     au moins une réussite dans chacune des trois situations.
      1. Demi-équation d'un couple : un acide → sa base conjuguée (ou l'inverse), puis la demi-équation ;
      2. Réaction entre deux couples : le H⁺ passe de l'acide à la base ; équation (méthode 1 : H entouré
         et flèche) et méthode 2 (les deux couples l'un sous l'autre, acide et base entourés) ;
@@ -110,8 +110,6 @@
           <div class="cle"><p><b>Réaction acide-base :</b> la base d'un couple capte le proton libéré par l'acide d'un autre couple.</p></div>
           <div class="cle"><p><b>Espèce amphotère :</b> acide d'un couple et base d'un autre (H<sub>2</sub>O, HCO<sub>3</sub><sup>−</sup>, HS<sup>−</sup>). Autoprotolyse : 2 H<sub>2</sub>O → H<sub>3</sub>O<sup>+</sup> + HO<sup>−</sup>.</p></div></div>` },
       ],
-      // afficher le bilan marque la page comme faite (règle des pages de manipulation)
-      surOnglet(id) { if (id === 'bilan') marquer(); },
     });
     function marquer() { if (!marque) { marque = true; window.SOM.marquer({ fait: true }); } }
     const consigne = C.$('consigne'), etapes = C.$('etapes'), suite = C.$('suite'), bilanSit = C.$('bilanSit');
@@ -127,7 +125,7 @@
         b.classList.toggle('fait', reussites[s.id] >= 3);
         zone.querySelector(`[data-n="${s.id}"]`).textContent = `${reussites[s.id] >= 3 ? '✓ ' : ''}${Math.min(reussites[s.id], 3)}/3`;
       });
-      if (SITS.every(s => reussites[s.id] >= 3)) marquer();
+      if (SITS.every(s => reussites[s.id] >= 1)) marquer();
     }
 
     // une situation tirée au hasard (pas deux fois la même de suite)
@@ -156,7 +154,8 @@
       return {
         type: 'perso', q, aide: false,
         monter(z, api) {
-          z.insertAdjacentHTML('beforeend', '<p class="er-petit">Glisse le H sur l\'atome qui le capte (mis en évidence pendant le geste), ou touche le H, puis cet atome.</p>');
+          // seulement si une espèce capte le proton (sinon la consigne du haut suffit)
+          if (!regles.detacher) z.insertAdjacentHTML('beforeend', '<p class="er-petit">Glisse le H sur l\'atome qui le capte (mis en évidence pendant le geste), ou touche le H, puis cet atome.</p>');
           actif = {
             refus(h) { api.erreur(h); },
             autoriser(g) { return regles.autoriser ? regles.autoriser(g) : null; },
@@ -183,6 +182,7 @@
       const p1 = partieGeste(versBase ? 'Obtiens la base conjuguée.' : 'Obtiens l\'acide conjugué.', {
           autoriser: g => (versBase ? (g.type === 'deposer' ? 'Ici, on cherche la base conjuguée : le proton quitte l\'acide.' : null)
             : (g.type === 'detacher' ? `Ici, ${fx(base)} joue le rôle de la base : elle <b>capte</b> le proton H<sup>+</sup> disponible, elle ne le libère pas.` : null)),
+          detacher: versBase,
           fini: g => (versBase ? g.type === 'detacher' : g.type === 'deposer'),
           auto,
         });
