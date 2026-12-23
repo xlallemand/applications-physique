@@ -468,7 +468,13 @@ const PREFIXES = [
   { name:'nano',  sym:'n',  exp:-9 },
 ];
 const PNOB = PREFIXES.filter(p => p.sym !== '');
-const UNITS = ['m','g','s','A','L','W','Hz','Pa','J','V'];
+// unités courantes des séries, pour chaque préfixe (aucun cJ, hs, TL…)
+const COURANTES = { T: ['o', 'W'], G: ['o', 'W', 'Hz'], M: ['W', 'Hz', 'J', 'o'], k: ['m', 'g', 'W', 'J', 'V', 'Hz'], h: ['Pa', 'L'], da: ['N', 'm'],
+  d: ['L', 'm'], c: ['m', 'L'], m: ['m', 'g', 's', 'A', 'V', 'L'], 'µ': ['m', 'g', 's', 'A'], n: ['m', 's'] };
+// conversions entre deux préfixes du niveau 4 : [préfixe, préfixe, unités], dans un sens ou dans l'autre
+const COUPLES = [['T', 'G', ['o', 'W']], ['G', 'M', ['o', 'W', 'Hz']], ['M', 'k', ['W', 'Hz', 'J']], ['h', 'k', ['Pa']], ['h', 'da', ['m']], ['da', 'k', ['N']], ['h', 'c', ['L']],
+  ['d', 'c', ['m', 'L']], ['d', 'm', ['L', 'm']], ['c', 'm', ['m', 'L']], ['k', 'm', ['g']], ['m', 'µ', ['m', 'g', 's', 'A']], ['µ', 'n', ['m', 's']], ['m', 'n', ['m', 's']], ['k', 'c', ['m']],
+  ['', 'm', ['A', 'V', 's']], ['', 'µ', ['A', 'm']]];
 
 // ===== UTILITAIRES =====
 function rnd(arr) { return arr[Math.floor(Math.random()*arr.length)]; }
@@ -805,47 +811,33 @@ function startExModule(n) {
   document.getElementById('ex-title').textContent = cfg.title;
   document.getElementById('ex-title').style.color = cfg.titleColor;
   exM = {n, q:0, total:10, score:0, qs:[]};
-  for(let i=0;i<10;i++) exM.qs.push(genQ(n));
+  exM.qs = n===8 ? genCouples() : genSimples(n);
   renderEx();
 }
 
-function genQ(n) {
-  if(n===5) return genQ5();
-  if(n===6) return genQ6();
-  if(n===7) return genQ6();
-  if(n===8) return genQ8();
+// Niveaux 1 à 3 : une question par préfixe, dans le désordre. Il y a 11 préfixes pour 10 questions :
+// celui qui manque est gardé pour la série suivante (tous sont donc vus en deux séries au plus).
+let prefixeManquant = null;
+function genSimples(n) {
+  const autres = shuffle(PNOB.filter(p => p !== prefixeManquant));
+  const choisis = prefixeManquant ? [prefixeManquant, ...autres.slice(0, 9)] : autres.slice(0, 10);
+  prefixeManquant = PNOB.find(p => !choisis.includes(p));
+  return shuffle(choisis).map(p => {
+    const unit = rnd(COURANTES[p.sym]), versBase = Math.random() < 0.5;
+    return { coeff: rndInt(10,99)/10, powIn: n===5 ? 0 : puissance(unit), from: versBase ? p : pfx(''), to: versBase ? pfx('') : p, unit };
+  });
 }
-
-function randomBasePair() {
-  const p = rnd(PNOB);
-  const goFrom = Math.random()<0.5;
-  if(goFrom) return {from:{sym:'',name:'(aucun)',exp:0}, to:p};
-  return {from:p, to:{sym:'',name:'(aucun)',exp:0}};
+// Niveau 4 : dix couples différents, tirés jusqu'à ce que les 11 préfixes y soient tous
+function genCouples() {
+  let t;
+  do { t = shuffle(COUPLES).slice(0, 10); } while (!PNOB.every(p => t.some(c => c[0] === p.sym || c[1] === p.sym)));
+  return t.map(c => {
+    const unit = rnd(c[2]), [a, b] = shuffle([c[0], c[1]]);
+    return { coeff: rndInt(10,99)/10, powIn: puissance(unit), from: pfx(a), to: pfx(b), unit };
+  });
 }
-
-function genQ5() {
-  const {from,to} = randomBasePair();
-  const coeff = rndInt(10,99)/10;
-  const unit = rnd(UNITS);
-  return {coeff, powIn:0, from, to, unit};
-}
-
-function genQ6() {
-  const {from,to} = randomBasePair();
-  const coeff = rndInt(10,99)/10;
-  const powIn = rndInt(-9,9);
-  const unit = rnd(UNITS);
-  return {coeff, powIn, from, to, unit};
-}
-
-function genQ8() {
-  let from, to;
-  do { from=rnd(PREFIXES); to=rnd(PREFIXES); } while(from.sym===to.sym);
-  const coeff = rndInt(10,99)/10;
-  const powIn = rndInt(-9,9);
-  const unit = rnd(UNITS);
-  return {coeff, powIn, from, to, unit};
-}
+// puissance de 10 du nombre (positive pour les octets : il n'y a pas de fraction d'octet)
+function puissance(unit) { return unit === 'o' ? rndInt(1,9) : rndInt(-9,9); }
 
 function unitLabel(pre, unit) { return (pre.sym||'')+unit; }
 
