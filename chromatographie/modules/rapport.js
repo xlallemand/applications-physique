@@ -79,11 +79,13 @@
     return pl;
   }
 
+  // icône calculatrice (assets/theme.css) : valeur à calculer à la calculatrice
+  const CALC = '<span class="calc-icone" role="img" aria-label="À calculer à la calculatrice" title="À calculer à la calculatrice"></span>';
   // cases h, H et R_f
   const champs = n => `<div class="cc-rf-champs">
       <label class="cc-rf-c"><span>h =</span><input type="text" class="ph-champ" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="h en cm, ${n}" data-c="h"><span>cm</span></label>
       <label class="cc-rf-c"><span>H =</span><input type="text" class="ph-champ" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="H en cm, ${n}" data-c="H"><span>cm</span></label>
-      <label class="cc-rf-c"><span>${RF} =</span><input type="text" class="ph-champ" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="Rapport frontal, ${n}" data-c="rf"></label>
+      <label class="cc-rf-c"><span>${RF} =</span><input type="text" class="ph-champ" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="Rapport frontal, ${n}" data-c="rf">${CALC}</label>
     </div>`;
   // vérifie les mesures et le calcul ; hv, Hv : valeurs justes (cm)
   function verifierMesure(bloc, hv, Hv) {
@@ -219,7 +221,7 @@
         return Object.assign(v, { rf: v.h / v.H });
       });
       const meme = pres(m[0].rf, m[1].rf, .005), hMeme = pres(m[0].h, m[1].h, .01);
-      const calc = `${RF}(X) = ${cm(m[0].h)} / ${cm(m[0].H)} = ${CC.fmt(m[0].rf, 2)} et ${RF}(Y) = ${cm(m[1].h)} / ${cm(m[1].H)} = ${CC.fmt(m[1].rf, 2)}`;
+      const calc = `${RF}(X) = ${cm(m[0].h)} / ${cm(m[0].H)} = ${CC.fmt(m[0].rf, 2)}</p><p>${RF}(Y) = ${cm(m[1].h)} / ${cm(m[1].H)} = ${CC.fmt(m[1].rf, 2)}`;
       const options = [
         { id: 'egal', label: `Oui : elles ont le même ${RF}.` },
         { id: 'diff', label: `Non : leurs ${RF} sont différents.` },
@@ -241,7 +243,7 @@
           b.classList.add('juste');
           box.querySelectorAll('button').forEach(x => { x.disabled = true; });
           const der = i === CAS.length - 1;
-          ret.innerHTML = ok('Juste !', `${calc} : ${meme ? `même ${RF} avec le même éluant, c'est la même espèce` : `${RF} différents, ce sont deux espèces différentes`}${!meme && hMeme ? ', bien qu\'elles soient à la même hauteur' : ''}.`)
+          ret.innerHTML = ok('Juste !', `</p><p>${calc}</p><p>${meme ? `Même ${RF} avec le même éluant, c'est la même espèce` : `Les ${RF} sont différents, ce sont deux espèces différentes`}${!meme && hMeme ? ', bien qu\'elles soient à la même hauteur' : ''}.`)
             + (der ? ok('Bien vu.', `Avec le même éluant, deux taches de plaques différentes sont dues à la même espèce quand elles ont le même ${RF}, même si elles ne sont pas à la même hauteur.`)
               : '<div class="er-actions"><button type="button" class="btn-primary" data-a="suite">Cas suivant →</button></div>');
           if (der) { onFini(); return; }
