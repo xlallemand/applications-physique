@@ -143,6 +143,13 @@ body.dnd-active .slot-simple { border-color:var(--accent); }
     .eq-tile, .slot-simple, .drag-ghost, .ept-croix { transition:none !important; animation:none !important; }
 }
 
+/* ── « Afficher la solution » (solutions.js) ── */
+.eps { text-align:center; padding:4px 0 8px; font-size:1rem; font-weight:400; color:var(--ink); }
+.eps-t { font-weight:800; color:var(--accent-ink); margin:0 0 8px; }
+.eps-p { margin:10px 0 14px; line-height:1.6; }
+.eps-p .fi-fr { font-size:.95em; }
+.eps-cub { font-size:.65em; margin-right:-.35em; position:relative; top:-.5em; }
+
 /* cadre de résolution : grandeur à isoler en haut à gauche */
 .ep-cadre { position:relative; }
 .ep-cadre #currentStepZone { padding-top:40px; }

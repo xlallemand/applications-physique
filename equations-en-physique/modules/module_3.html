@@ -12,6 +12,8 @@
 <script src="../../assets/dragdrop.js"></script>
 <script src="../tuiles.js"></script>
 <script src="../aide-rules.js"></script>
+<script src="../solutions.js"></script>
+<script src="../fiches.js"></script>
 <style>
     :root {
         --app-accent-50:  var(--paper);
@@ -122,6 +124,7 @@
         to { top:110vh; transform:translateY(0) rotate(720deg); }
     }
 </style>
+<link rel="stylesheet" href="../fiches.css">
 <link rel="stylesheet" href="../tuiles.css">
 </head>
 <body class="bg-white min-h-screen">
@@ -813,7 +816,7 @@ function renderModule3Intro() {
         <span class="content-module-badge">MODULE 1 · ENTRAÎNEMENT</span>
         <h2 class="text-2xl font-bold text-indigo-900 mb-3">Entraînement</h2>
         <p class="text-gray-700 mb-2">Tu vas résoudre une série d'équations issues de situations physiques et chimiques variées.</p>
-        <p class="text-gray-700 mb-2"><b>Notation :</b> 2 points si l'équation est résolue en plusieurs étapes sans aucune erreur, 1 point s'il y a eu au moins une erreur avant d'y arriver, 0 point en cas d'abandon. La note finale est donnée en pourcentage.</p>
+        <p class="text-gray-700 mb-2"><b>Notation :</b> 2 points si l'équation est résolue en plusieurs étapes sans aucune erreur, 1 point s'il y a eu au moins une erreur avant d'y arriver, 0 point si tu affiches la solution. La note finale est donnée en pourcentage.</p>
         <p class="text-gray-700 mb-2"><b>Bonus ultime :</b> si l'équation est résolue en une seule étape, de tête (interdiction d'utiliser un crayon et du papier), tu remportes 3 points. La note finale peut alors dépasser 100% !</p>
         <button onclick="startModule3()" type="button" class="btn-primary mt-2">Commencer →</button>
       </div>`;
@@ -849,7 +852,7 @@ function renderModule3() {
         <p class="unit-legend mb-2">${q.legend}</p>
         <div class="eq-line-static text-lg md:text-2xl my-4">${q.staticEqHtml}</div>
         <p class="font-bold text-indigo-900">Exprimer ${q.tiles.find(t=>t.id===q.target).label}.</p>
-        <div class="text-right mt-2"><button onclick="abandonQuestion()" type="button" class="btn-small">Abandonner cette question →</button></div>
+        <div class="text-right mt-2"><button id="epSolution" onclick="afficherSolution()" type="button" class="btn-small">Afficher la solution</button></div>
       </div>
       <div class="bg-white rounded-xl shadow-lg p-6">${solveEditorHTML()}</div>`;
     startSolveExercise({
@@ -878,10 +881,14 @@ function answerMcq(choice) {
         `<div class="text-center mt-4"><button onclick="nextModule3Question()" type="button" class="btn-primary">Suivant →</button></div>`);
 }
 function nextModule3Question(){ m3Idx++; renderModule3(); }
-function abandonQuestion(){
-    const q = module3Bank[m3Idx];
-    m3Answers.push({ num: m3Idx+1, pts: 0, max: (q.type==='mcq' ? 1 : 2) });
-    m3Idx++; renderModule3();
+// « Afficher la solution » : 0 point, résolution étape par étape (../solutions.js), puis question suivante
+function afficherSolution() {
+    if (resolved) return;
+    resolved = true;
+    if (window.DragDrop) DragDrop.cleanupGhosts();
+    document.getElementById('epSolution').disabled = true;
+    m3Answers.push({ num: m3Idx+1, pts: 0, max: 2 });
+    EPS.montrer(EPS.monome(module3Bank[m3Idx]), '<button onclick="nextModule3Question()" type="button" class="btn-primary">Question suivante →</button>');
 }
 function finishModule3() {
     const pct = Math.round(m3Score / m3MaxScore * 100);
