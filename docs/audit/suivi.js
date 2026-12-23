@@ -251,10 +251,10 @@ window.SUIVI = {
    "dossier": "titrage-conductimetrique",
    "titre": "Titrage conductimétrique",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "TC",
-   "note": "Premier tour : 2 validées, 0 à modifier, 1 refusées",
-   "depart": "3a014a6"
+   "depart": "3a014a6",
+   "note": "2 modifications"
   },
   {
    "dossier": "bilan-forces",

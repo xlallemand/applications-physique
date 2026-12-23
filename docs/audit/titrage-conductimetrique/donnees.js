@@ -37,9 +37,9 @@ window.AUDIT = {
    "prop": "Sur petit écran, un petit graphique σ = f(V) à la place du montage, à côté de la loupe ; le grand reste en dessous.",
    "ou": "tc.css, tc.js",
    "page": "modules/module_1_animation.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "cf67eb0",
+   "avant": "captures/02.jpg",
+   "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
    "fait": "Dès les premiers 2 mL versés, une petite courbe σ = f(V) prend la place du montage, avec la valeur de σ et V<sub>E</sub>. Le montage reste visible avant de verser. La grande courbe est toujours en dessous."
@@ -54,12 +54,13 @@ window.AUDIT = {
    "prop": "Retirer les graduations sur petit écran et n'y laisser que V et σ ; colonne λ plus étroite.",
    "ou": "tc.css",
    "page": "modules/module_1_animation.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "03a050b 8d3f4bd",
+   "avant": "captures/03.jpg",
+   "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
    "fait": "Sur téléphone, le montage ne porte plus que V et σ, en gros. Le tableau tient en entier dès 360 px."
   }
- ]
+ ],
+ "phase": "resultat"
 };
