@@ -506,6 +506,7 @@
         finie = true;
         bRep.parentNode.remove();
         etat.details.push({ vue, erreurs: erreursIci });
+        if (cb.apres) cb.apres(etat);      // exercices : garde les questions déjà faites
         const sol = p.solution || p.correction;
         if (ex) {
           // exercice : la correction détaillée (formule, grandeur isolée, application numérique)
@@ -522,7 +523,19 @@
         else { etat.fini = true; cb.fin(etat.vue ? 0 : etat.erreurs ? 1 : 2, etat); }
       }
     }
+    // exercice repris en route (q.reprise : détails des questions déjà faites) : elles sont repliées, avec leur correction
+    const deja = (q.reprise || []).slice(0, q.parties.length - 1);
+    if (deja.length) {
+      const d = el('details', 'co-faites', `<summary>${deja.length > 1 ? `Questions 1 ${deja.length > 2 ? 'à' : 'et'} ${deja.length}` : 'Question 1'} : déjà fait (revoir)</summary>`);
+      zone.appendChild(d);
+      deja.forEach(x => {
+        const p = q.parties[k++], sol = p.solution || p.correction, bon = p.options && p.options.find(y => y.id === p.bonne);
+        d.appendChild(el('div', 'co-partie', `${p.q ? `<p class="co-partie-q">${p.q}</p>` : ''}<div class="callout er-retour co-correction"><p><b>Correction</b></p><div>${sol || (bon ? `<p>${bon.label}</p>` : '')}</div></div>`));
+        etat.erreurs += x.erreurs; etat.vue = etat.vue || x.vue; etat.details.push(x);
+      });
+    }
     partie();
+    if (deja.length) setTimeout(() => zone.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
   }
 
   /* ============================================================
@@ -549,7 +562,7 @@
     function afficher() {
       if (idx >= qs.length) return fin();
       const q = qs[idx];
-      window.CO.question = q;               // question en cours (utile pour vérifier l'application)
+      window.CO.questionEnCours = q;        // question en cours (utile pour vérifier l'application)
       app.innerHTML = `<div class="er-card"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">${opts.titre}</h2>
           <p class="er-meta">${opts.etiquette || 'Question'} ${idx + 1}/${qs.length} · Score : <b data-a="score">${pts(score)}</b></p>
           <div class="progress-bar"><div class="progress-fill" style="width:${Math.round(idx / qs.length * 100)}%"></div></div></div>
@@ -722,6 +735,6 @@
 
   window.CO = {
     COMB, MASSES, coefs, M, calculM, equation, fmt, lire, egal, UNITES, PARTIES, question, serie, indiceCombustion, menu, accueil, PLAN,
-    hasard, melanger: ER.melanger, fH, schema, schemaDonnees,
+    hasard, melanger: ER.melanger, fH, schema, schemaDonnees, confettis: ER.confettis,
   };
 })();
