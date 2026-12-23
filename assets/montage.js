@@ -138,13 +138,13 @@
     // inverseur (interrupteur à deux positions) et condensateur
     invBorne: t => (t === 'a' ? 'D\'après le schéma, ce fil arrive sur le plot <b>1</b> de l\'inverseur.'
       : 'D\'après le schéma, ce fil arrive sur la borne commune de l\'inverseur, celle qui est seule de son côté.'),
-    plot2: 'Le plot <b>2</b> de l\'inverseur n\'est pas dans la boucle du générateur : on le relie une fois la boucle fermée.',
-    cPlot2: 'Relie le plot <b>2</b> de l\'inverseur au point du circuit où il arrive sur le schéma : c\'est par là que le condensateur se déchargera.',
-    cCharger: 'Bascule l\'inverseur en position <b>1</b> (touche son levier) et regarde l\'écran de l\'oscilloscope : le condensateur se charge.',
-    cCharge: 'Le condensateur se charge à travers la résistance : attends que la tension ne varie plus à l\'écran.',
-    cDecharger: 'Le condensateur est chargé : la tension à ses bornes est égale à celle du générateur. Bascule l\'inverseur en position <b>2</b>.',
-    cDecharge: 'Le condensateur se décharge dans la résistance : la tension à ses bornes diminue jusqu\'à zéro.',
-    finRC: 'Le montage est conforme au schéma et il fonctionne : en position 1, le condensateur se charge ; en position 2, il se décharge. Tu peux encore basculer l\'inverseur.',
+    plot2: 'Le plot <b>2</b> de l\'inverseur n\'est pas dans la boucle du générateur : on le relie une fois la boucle fermée.',
+    cPlot2: 'Relie le plot <b>2</b> de l\'inverseur au point du circuit où il arrive sur le schéma : c\'est par là que le condensateur se déchargera.',
+    cCharger: 'Bascule l\'inverseur en position <b>1</b> (touche son levier) et regarde l\'écran de l\'oscilloscope : le condensateur se charge.',
+    cCharge: 'Le condensateur se charge à travers la résistance : attends que la tension ne varie plus à l\'écran.',
+    cDecharger: 'Le condensateur est chargé : la tension à ses bornes est égale à celle du générateur. Bascule l\'inverseur en position <b>2</b>.',
+    cDecharge: 'Le condensateur se décharge dans la résistance : la tension à ses bornes diminue jusqu\'à zéro.',
+    finRC: 'Le montage est conforme au schéma et il fonctionne : en position 1, le condensateur se charge ; en position 2, il se décharge. Tu peux encore basculer l\'inverseur.',
     // vérification, générateur allumé
     delEnvers: 'La DEL ne s\'éclaire pas : elle est branchée à l\'envers. Elle ne laisse passer le courant que dans un sens : sa borne + doit être du côté de la borne + du générateur. Retire ses deux fils et rebranche-la dans l\'autre sens.',
     ampEnvers: x => `${cap(x)} est branché à l'envers : le courant doit entrer par la borne 10A et sortir par la borne COM, reliée du côté de la borne − du générateur. Il indiquerait une valeur négative. Retire ses deux fils et inverse-les.`,
@@ -1987,7 +1987,7 @@
       else if (E.e === 'lire') {
         const n = d.mesure || (d.type === 'amperemetre' ? 'I' : 'U');
         h = `<p>${T.cLire((d.type === 'amperemetre' ? 'l\'intensité ' : 'la tension ') + indice(n))}</p>
-          <div class="mt-lecture"><span class="mt-lab">${indice(n)} =</span><input type="text" class="mt-champ" inputmode="text" autocomplete="off" spellcheck="false"
+          <div class="mt-lecture"><span class="mt-lab">${indice(n)} =</span><input type="text" class="mt-champ" inputmode="text" autocomplete="off" spellcheck="false"
             aria-label="Valeur lue avec son unité" placeholder="${d.type === 'amperemetre' ? '16,3 mA' : '6,37 V'}"><button type="button" class="btn-primary mt-lire-ok" data-a="lire">Valider</button></div>`;
         if (st.retourLu) h += `<div class="${st.retourLu.faux ? 'callout-danger' : 'callout'} mt-diag">${st.retourLu.faux ? '<b>Ce n\'est pas ça.</b> ' : ''}${st.retourLu.msg}</div>`;
       }
@@ -2010,7 +2010,7 @@
         else h = `<p>${T.cVerifier(interrupteursOuverts())}</p>`;
       } else h = `<p>${consigneFils(A)}</p>`;
       if (mesure && st.sensKO) h += st.sensKO.map(p => `<div class="callout-danger mt-diag"><b>Ce n'est pas ça.</b> ${p.msg}</div>`).join('');
-      const lus = Object.keys(st.lu).map(id => `<span>${indice(sch(id).mesure || id)} = ${st.lu[id]}</span>`);
+      const lus = Object.keys(st.lu).map(id => `<span>${indice(sch(id).mesure || id)} = ${st.lu[id]}</span>`);
       if (lus.length) h += `<p class="mt-mesures">${lus.join('')}</p>`;
       if (st.info) h = `<p class="mt-info">${st.info}</p>` + h;
       zCons.innerHTML = h;
