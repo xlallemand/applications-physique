@@ -250,11 +250,11 @@
           if (!st.posee) return refuser('Pose d\'abord la plaque dans la cuve, puis ferme le couvercle.');
           if (st.couvercle) return;
           st.couvercle = true;
-          dire('La cuve est fermée : l\'éluant ne s\'évapore pas. Lance l\'élution.'); break;
+          dire('La cuve fermée reste saturée en vapeur d\'éluant : l\'élution est régulière, et on ne respire pas l\'éluant, toxique. Lance l\'élution.'); break;
         case 'lancer':
           if (!(st.niveau > 0)) return refuser('Verse d\'abord l\'éluant dans la cuve.');
           if (!st.posee) return refuser('Pose d\'abord la plaque dans la cuve.');
-          if (!st.couvercle) return refuser('L\'éluant est toxique et s\'évapore : on ferme la cuve.');
+          if (!st.couvercle) return refuser('Ferme d\'abord la cuve : elle doit rester saturée en vapeur d\'éluant, et l\'éluant est toxique.');
           st.etape = 3; dire(null);
           elution(); break;
         case 'pause':

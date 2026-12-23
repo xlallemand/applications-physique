@@ -617,7 +617,7 @@
      Étiquettes à glisser sur les numéros, ou à toucher puis toucher le numéro.
      ============================================================ */
   const LEGENDES = [
-    { id: 'couvercle', t: 'couvercle', diag: 'Le couvercle ferme la cuve, en haut : l\'éluant est toxique et s\'évapore.' },
+    { id: 'couvercle', t: 'couvercle', diag: 'Le couvercle ferme la cuve, en haut : elle reste saturée en vapeur d\'éluant, et on ne respire pas l\'éluant, toxique.' },
     { id: 'cuve', t: 'cuve à élution', diag: 'La cuve à élution est le récipient en verre qui contient l\'éluant et la plaque.' },
     { id: 'phase', t: 'phase stationnaire', diag: 'La phase stationnaire est la plaque de silice : elle ne bouge pas, l\'éluant monte dedans.' },
     { id: 'front', t: 'front de l\'éluant', diag: 'Le front de l\'éluant est la limite atteinte par l\'éluant, en haut de la partie mouillée de la plaque.' },
