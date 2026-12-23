@@ -364,7 +364,7 @@
     svg.setAttribute('viewBox', `0 0 ${L} ${FOND + 14}`);
     svg.innerHTML = `<path class="ds-becher" d="M28 6 L28 ${B - 14} Q28 ${B} 42 ${B} L${D - 14} ${B} Q${D} ${B} ${D} ${B - 14} L${D} 6"/>
       <rect class="ds-eau" x="30" y="62" width="${L - 60}" height="${B - 64}" rx="10"/><line class="ds-surface" x1="30" y1="62" x2="${L - 30}" y2="62"/>
-      <text class="ds-leg" x="46" y="46">${L < 1000 ? "Dans l'eau (aq)" : "Solution : ions dispersés dans l'eau (aq)"}</text>
+      <text class="ds-leg" x="46" y="46">${L < 1000 ? "Dans l'eau (aq)" : "Solution : ions dispersés dans l'eau (aq)"}</text>
       <text class="ds-leg ds-leg-reste" x="${L - 46}" y="46" text-anchor="end" data-a="reste"></text>
       <rect class="ds-tas" data-a="tas" rx="18"/>
       <text class="ds-leg-sol" data-a="legSol" x="${L / 2}" text-anchor="middle">Solide ${uni(s.F)}(s)</text>
@@ -545,7 +545,7 @@
     if (!diff.length) return { ok: true, msg: '' };
     const q = s.ions.reduce((t, i, k) => t + eqm.coefs[k] * charge(i.x), 0);
     return { ok: false, msg: `Les atomes ne se conservent pas${NB}: ` + diff.map(e => `${e}, ${gauche[e]} à gauche et ${droite[e]} à droite`).join(NB + '; ') +
-      `.<br>Charges à droite${NB}: ${s.ions.map((i, k) => `${eqm.coefs[k]} × (${signe(charge(i.x))})`).join(' + ')} = ${q === 0 ? '0' : signe(q)}${q ? ', au lieu de 0 pour le solide' : ''}.` };
+      `.<br>Charges à droite${NB}: ${s.ions.map((i, k) => `${eqm.coefs[k]} × (${signe(charge(i.x))})`).join(' + ')} = ${q === 0 ? '0' : signe(q)}${q ? ', au lieu de 0 pour le solide' : ''}.` };
   }
   $('eq').addEventListener('click', e => {
     const b = e.target.closest('button');
@@ -591,7 +591,7 @@
       return {
         eq: `${coef(i.n)}<span class="ds-esp">${f(i.x)}(aq)</span>`,
         picto: pictoSVG(Array(i.n).fill(i.x), .62, false),
-        nb: `<span><b>${faites * i.n}</b>${NB}${f(i.x)}${i.n > 1 && faites ? `<small> = ${i.n} × ${faites}</small>` : ''}</span>`,
+        nb: `<span><b>${faites * i.n}</b>${NB}${f(i.x)}${i.n > 1 && faites ? `<small> = ${i.n} × ${faites}</small>` : ''}</span>`,
       };
     };
     const a = ion(0), b = ion(1);
@@ -646,29 +646,29 @@
     const combien = i => `Regarde l'équation${NB}: un seul ${f(s.F)} libère combien d'ions ${f(i.x)}${NB}?`;
     if (donnee.mode === 'c') {
       c = C_VALS[donnee.c];
-      html = pas('c', `${cF} =`, cs(c, 2), 'mol/L');
+      html = pas('c', `${cF} =`, cs(c, 2), 'mol/L');
     } else if (donnee.mode === 'mV') {
       const m = M_VALS[donnee.m], V = V_VALS[donnee.V], Vl = V / 1000;
       chiffres = 3;
       c = +(m / (s.M * Vl)).toPrecision(3);
-      html = pas('m', 'm =', fmt(m, m >= 10 ? 1 : 2), 'g') + pas('V', 'V =', fmt(V, 1), 'mL') +
-        `<p class="ds-petit">M<sub>${f(s.F)}</sub> = ${detailM(s.F)} = ${fmt(s.M, 1)}${NB}g/mol</p>`;
+      html = pas('m', 'm =', fmt(m, m >= 10 ? 1 : 2), 'g') + pas('V', 'V =', fmt(V, 1), 'mL') +
+        `<p class="ds-petit">M<sub>${f(s.F)}</sub> = ${detailM(s.F)} = ${fmt(s.M, 1)}${NB}g/mol</p>`;
       const ch = cache && choix('mV', `Formule de ${cF}`, [
         { v: 'mMV', h: fr('m', 'M × V') }, { v: 'mV', h: fr('m', 'V') }, { v: 'mxM', h: fr('m × M', 'V') }, { v: 'Mm', h: fr('M', 'm × V') },
       ], 'mMV', v => (v === 'mV'
         ? `${fr('m', 'V')} s'exprime en g/L${NB}: ce n'est pas une concentration en mol/L. Exprime d'abord la quantité de matière n<sub>${f(s.F)}</sub> à partir de m et de M.`
-        : v === 'mxM' ? `Unités${NB}: g × g/mol / L ne donne pas des mol/L. Exprime d'abord la quantité de matière n<sub>${f(s.F)}</sub> à partir de m et de M.`
+        : v === 'mxM' ? `Unités${NB}: g × g/mol / L ne donne pas des mol/L. Exprime d'abord la quantité de matière n<sub>${f(s.F)}</sub> à partir de m et de M.`
           : `Formule renversée${NB}: exprime d'abord la quantité de matière n<sub>${f(s.F)}</sub> à partir de m et de M, puis divise par le volume.`));
       if (ch && !ch.ok) {
         cTrouve = tout = false;
-        L.push(`${cF} = ${ch.html}`, ch.msg && diag(ch.msg));
-      } else L.push(`${cF} = ${fr(`n<sub>${f(s.F)}</sub>`, 'V<sub>solution</sub>')} = ${fr('m', 'M × V')}`,
-        `= ${fr(fmt(m, m >= 10 ? 1 : 2), `${fmt(s.M, 1)} × ${fmt(Vl, 4)}`)}`, `≈ ${res(cs(c, 3))}`,
-        `> V = ${fmt(V, 1)}${NB}mL = ${fmt(Vl, 4)}${NB}L (le volume en litres).`);
+        L.push(`${cF} = ${ch.html}`, ch.msg && diag(ch.msg));
+      } else L.push(`${cF} = ${fr(`n<sub>${f(s.F)}</sub>`, 'V<sub>solution</sub>')} = ${fr('m', 'M × V')}`,
+        `= ${fr(fmt(m, m >= 10 ? 1 : 2), `${fmt(s.M, 1)} × ${fmt(Vl, 4)}`)}`, `≈ ${res(cs(c, 3))}`,
+        `> V = ${fmt(V, 1)}${NB}mL = ${fmt(Vl, 4)}${NB}L (le volume en litres).`);
     } else {
       const k = +donnee.mode[1], i = s.ions[k], v = C_VALS[donnee.ion];
       c = +(v / i.n).toPrecision(2);
-      html = pas('ion', `${crochet(i)} =`, cs(v, 2), 'mol/L');
+      html = pas('ion', `${crochet(i)} =`, cs(v, 2), 'mol/L');
       const ch = cache && choix('i' + k, `Formule de ${cF}`, [
         { v: '1', h: crochet(i) }, { v: '2', h: `2 × ${crochet(i)}` }, { v: '3', h: `3 × ${crochet(i)}` },
         { v: '/2', h: fr(crochet(i), 2) }, { v: '/3', h: fr(crochet(i), 3) },
@@ -677,11 +677,11 @@
         : combien(i)));
       if (ch && !ch.ok) {
         cTrouve = tout = false;
-        L.push(`${cF} = ${ch.html}`, ch.msg && diag(ch.msg));
+        L.push(`${cF} = ${ch.html}`, ch.msg && diag(ch.msg));
       } else {
-        L.push(`${crochet(i)} = ${nb(i)} × ${cF}`);
-        if (i.n > 1) L.push(`⟺ ${cF} = ${fr(crochet(i), i.n)}`, `= ${fr(cs(v, 2), i.n)}`, `= ${res(cs(c, 2))}`);
-        else L.push(`⟺ ${cF} = ${crochet(i)}`, `= ${res(cs(c, 2))}`);
+        L.push(`${crochet(i)} = ${nb(i)} × ${cF}`);
+        if (i.n > 1) L.push(`⟺ ${cF} = ${fr(crochet(i), i.n)}`, `= ${fr(cs(v, 2), i.n)}`, `= ${res(cs(c, 2))}`);
+        else L.push(`⟺ ${cF} = ${crochet(i)}`, `= ${res(cs(c, 2))}`);
       }
     }
     $('donnees').innerHTML = html;
@@ -695,11 +695,11 @@
         : combien(i)));
       if (ch && !ch.ok) {
         tout = false;
-        L.push(`${crochet(i)} = ${ch.html}`, ch.msg && diag(ch.msg));
+        L.push(`${crochet(i)} = ${ch.html}`, ch.msg && diag(ch.msg));
       } else {
-        L.push(`${crochet(i)} = ${nb(i)} × ${cF}`);
+        L.push(`${crochet(i)} = ${nb(i)} × ${cF}`);
         // le calcul numérique se fait dès que la formule et la valeur de c sont connues
-        if (cTrouve) L.push(`= ${i.n} × ${cs(c, chiffres)} = ${res(cs(i.n * c, chiffres))}`);
+        if (cTrouve) L.push(`= ${i.n} × ${cs(c, chiffres)} = ${res(cs(i.n * c, chiffres))}`);
       }
     });
     // le lien avec l'animation : dans 1 L, des moles d'entités
@@ -711,7 +711,7 @@
     const libere = s.ions.map(i => `${i.n} ${pluriel(i.n, 'ion')} ${f(i.x)}`).join(' et ');
     $('piege').hidden = cache;
     $('piege').innerHTML = plus
-      ? `<p><b class="cle-titre">Attention.</b> <b>Un seul</b> ${f(s.F)} libère ${libere}${NB}: les nombres de l'équation comptent des <b>entités</b> (ou des moles). Il y a ${plus.n} fois plus d'ions ${f(plus.x)} que de ${f(s.F)} dissous, donc ${crochet(plus)} = ${plus.n} × ${cF}.</p>`
+      ? `<p><b class="cle-titre">Attention.</b> <b>Un seul</b> ${f(s.F)} libère ${libere}${NB}: les nombres de l'équation comptent des <b>entités</b> (ou des moles). Il y a ${plus.n} fois plus d'ions ${f(plus.x)} que de ${f(s.F)} dissous, donc ${crochet(plus)} = ${plus.n} × ${cF}.</p>`
       : `<p><b class="cle-titre">À remarquer.</b> Un seul ${f(s.F)} libère ${libere}${NB}: les deux ions ont la même concentration que le soluté apporté.</p>`;
   }
   $('modes').addEventListener('click', e => {
@@ -756,15 +756,15 @@
       <div class="cle"><p><b class="cle-titre">2. La dissolution.</b> Dans l'eau, le solide se défait : ses ions se séparent les uns des autres et se dispersent dans toute la solution. Ce sont des ions en solution aqueuse, notés (aq). La solution ne contient plus de ${f(s.F)}, seulement des ions ${f(A.x)} et ${f(B.x)}.</p></div>
       <div class="cle"><p><b class="cle-titre">3. L'équation de dissolution.</b> À gauche le solide (s), à droite les ions (aq). L'eau n'est pas un réactif : on l'écrit au-dessus de la flèche. Les atomes et les charges électriques se conservent.</p>
         <p class="ds-formule">${equation(s)}</p>
-        <p>Charges${NB}: ${charges} = 0.</p>
+        <p>Charges${NB}: ${charges} = 0.</p>
         ${s.ions.filter(i => i.n > 1).map(i => `<p>Les ${i.n} ions ${f(i.x)} s'écrivent avec le nombre ${i.n} <b>devant</b> l'ion : ${i.n} ${f(i.x)}, jamais ${f(malForme(i))}.</p>`).join('')}</div>
       <div class="cle"><p><b class="cle-titre">4. Les nombres de l'équation comptent des entités.</b> Un seul ${f(s.F)} qui se dissout libère ${ionsDe(A)} et ${ionsDe(B)}. À l'échelle des moles : n mol de ${f(s.F)} dissous libèrent ${nmol(A)} mol d'ions ${f(A.x)} et ${nmol(B)} mol d'ions ${f(B.x)}.</p></div>
       <div class="cle"><p><b class="cle-titre">5. Concentration en soluté apporté.</b> C'est la quantité de ${f(s.F)} dissoute par litre de solution (V en L) :</p>
-        ${demo([`${cF} = ${fr(`n<sub>${f(s.F)}</sub>`, 'V<sub>solution</sub>')} = ${fr('m', 'M × V<sub>solution</sub>')}`])}
+        ${demo([`${cF} = ${fr(`n<sub>${f(s.F)}</sub>`, 'V<sub>solution</sub>')} = ${fr('m', 'M × V<sub>solution</sub>')}`])}
         <p>Le solide n'existe plus dans la solution : on écrit ${cF}, jamais [${f(s.F)}].</p></div>
       <div class="cle"><p><b class="cle-titre">6. Concentration d'un ion.</b> Tous les ions sont dans le même volume V de solution, donc :</p>
-        ${demo([`[${f(plus.x)}] = ${fr(`n<sub>${f(plus.x)}</sub>`, 'V')}`, `= ${fr(`${plus.n > 1 ? plus.n + ' × ' : ''}n<sub>${f(s.F)}</sub>`, 'V')}`, `= ${plus.n > 1 ? plus.n + ' × ' : ''}${cF}`])}
-        <p>[ion] = nombre stœchiométrique de l'ion × c ; dans l'autre sens, c = [ion] / nombre stœchiométrique. La concentration d'un ion s'écrit entre crochets : [${f(A.x)}], pas c<sub>${f(A.x)}</sub>.</p></div>`;
+        ${demo([`[${f(plus.x)}] = ${fr(`n<sub>${f(plus.x)}</sub>`, 'V')}`, `= ${fr(`${plus.n > 1 ? plus.n + ' × ' : ''}n<sub>${f(s.F)}</sub>`, 'V')}`, `= ${plus.n > 1 ? plus.n + ' × ' : ''}${cF}`])}
+        <p>[ion] = nombre stœchiométrique de l'ion × c ; dans l'autre sens, c = [ion] / nombre stœchiométrique. La concentration d'un ion s'écrit entre crochets : [${f(A.x)}], pas c<sub>${f(A.x)}</sub>.</p></div>`;
   }
 
   /* ---------- Onglets du panneau ---------- */
