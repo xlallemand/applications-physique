@@ -435,3 +435,8 @@ sub, sup { font-size: .7em; line-height: 0; }
 /* rappel d'un chapitre précédent, discret (module 1 : longueur d'onde) */
 .os-rappel { margin: 10px 0 0; padding: 8px 12px; border-left: 3px solid var(--line-strong); background: var(--paper-2); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: .95rem; }
 .os-rappel p { margin: 0; }
+
+/* ---------- exercice repris en route : questions déjà faites, repliées ---------- */
+.ph-faites { background: var(--paper); border-radius: 14px; padding: 10px 14px; margin-bottom: 14px; }
+.ph-faites summary { cursor: pointer; font-weight: 700; color: var(--ink-2); min-height: 28px; }
+.ph-faites[open] summary { margin-bottom: 8px; }
