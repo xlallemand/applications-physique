@@ -39,7 +39,8 @@
   const phrase = (q, a, b, bonne, correction, indice) => choix(q, [['a', a], ['b', b]], bonne, correction, { indices: { [bonne === 'a' ? 'b' : 'a']: indice } });
 
   /* Question complexe : un champ, « Valider », et « Je ne sais pas par où commencer »
-     qui affiche le réflexe puis les étapes (p.reflexe, p.etapes) ; 1 point au mieux après les étapes */
+     qui affiche le réflexe puis les étapes (p.reflexe, p.etapes) ; 1 point au mieux après les étapes,
+     0 point si une étape a été corrigée */
   function complexe(p) {
     return Object.assign({ type: 'perso', monter(zone, api) {
       const d = document.createElement('div');
@@ -64,7 +65,7 @@
         api.compterErreur();
         et.hidden = false; bE.disabled = true;
         et.innerHTML = `<p class="ph-msg"><b>Le réflexe :</b> ${p.reflexe}</p><div></div>`;
-        AP.question(et.lastElementChild, { parties: p.etapes.map(x => Object.assign({}, x)) }, { fin() { finir(); api.reussi(); } }, 'exercice');
+        AP.question(et.lastElementChild, { parties: p.etapes.map(x => Object.assign({}, x)) }, { fin(_, e) { finir(); if (e.vue) api.corrige(); else api.reussi(); } }, 'exercice');
         setTimeout(() => et.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
       };
       return { montrer() { ch.input.value = p.affiche || fmt(p.valeur); finir(); et.hidden = true; } };

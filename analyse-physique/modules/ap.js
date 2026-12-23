@@ -586,6 +586,7 @@
           ret.innerHTML = `<div class="callout-danger er-retour"><p><b class="er-ko">Ce n'est pas ça.</b> ${h || ''}</p>${erreursIci >= 2 && mode !== 'cours' ? `<p class="er-petit">Corrige ta réponse, ou ${mode === 'exercice' ? 'regarde la correction' : 'affiche la réponse'} (0 point pour cette ${mode === 'exercice' ? 'partie' : 'question'}).</p>` : ''}</div>`;
         },
         reussi(silencieux, note) { terminer(false, silencieux, note); },
+        corrige() { etat.vue = true; terminer(true); },      // étapes finies avec une correction affichée : 0 point
       };
       const ctx = PARTIES[p.type](d.querySelector('.ph-partie-zone'), p, api);
       p.ctx = ctx;
