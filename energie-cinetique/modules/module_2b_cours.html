@@ -53,9 +53,10 @@ function etape1(c_) {
   const carte = c_.carte('1. Travail moteur, résistant ou nul');
   c_.ajouter(carte, `<div class="cours-bloc">
       <div class="cle"><ul class="er-liste">
-        <li>α &lt; 90° : cos α &gt; 0, <b>W &gt; 0</b> : travail <b>moteur</b>, il fait <b>augmenter</b> la vitesse ;</li>
-        <li>α &gt; 90° : cos α &lt; 0, <b>W &lt; 0</b> : travail <b>résistant</b>, il fait <b>diminuer</b> la vitesse ;</li>
-        <li>α = 90° : cos α = 0, <b>W = 0</b> : travail <b>nul</b>.</li></ul></div>
+        <li>α &lt; 90° : cos α &gt; 0, <b>W &gt; 0</b> : travail <b>moteur</b> : la force <b>fournit</b> de l'énergie au solide, elle tend à augmenter sa vitesse ;</li>
+        <li>α &gt; 90° : cos α &lt; 0, <b>W &lt; 0</b> : travail <b>résistant</b> : la force lui <b>retire</b> de l'énergie, elle tend à diminuer sa vitesse ;</li>
+        <li>α = 90° : cos α = 0, <b>W = 0</b> : travail <b>nul</b>.</li></ul>
+        <p>Une force seule ne décide pas de la vitesse : c'est la <b>somme</b> des travaux de toutes les forces qui compte (<a href="module_4a_cours.html">module 4</a>). À vitesse constante, la force motrice d'une voiture fournit autant d'énergie que les frottements en retirent.</p></div>
     </div>
     ${exemple('<p>Un enfant tire sa luge avec une corde inclinée de 30° : travail <b>moteur</b>. Les frottements de la neige sur la luge, opposés au mouvement (α = 180°) : travail <b>résistant</b>. Le poids de la luge, perpendiculaire au sol horizontal : travail <b>nul</b>.</p>')}`);
   c_.aToi(carte, [
@@ -68,7 +69,7 @@ function etape1(c_) {
     { titre: 'Quel travail ?', enonce: '<p>Une voiture freine : les frottements de la route sur les roues s\'opposent au mouvement.</p>',
       parties: [{ type: 'choix', q: 'Le travail des frottements est :', options: [o('m', 'moteur'), o('r', 'résistant'), o('n', 'nul')], bonne: 'r', melanger: false,
         indices: { m: 'Les frottements ralentissent la voiture : ils lui retirent de l\'énergie.', n: 'Les frottements sont opposés au déplacement (α = 180°), pas perpendiculaires.' },
-        solution: '<p>α = 180°, cos α = −1 : W &lt; 0, travail résistant (la vitesse diminue).</p>' }] },
+        solution: '<p>α = 180°, cos α = −1 : W &lt; 0, travail résistant : les frottements retirent de l\'énergie à la voiture.</p>' }] },
   ]);
   return carte;
 }
@@ -76,7 +77,8 @@ function etape1(c_) {
 /* ---------- À retenir ---------- */
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p>W &gt; 0 : travail <b>moteur</b> (la vitesse augmente) ; W &lt; 0 : travail <b>résistant</b> (la vitesse diminue) ; W = 0 : travail <b>nul</b>.</p></div>
+  c_.ajouter(carte, `<div class="cle"><p>W &gt; 0 : travail <b>moteur</b>, la force fournit de l'énergie au solide ; W &lt; 0 : travail <b>résistant</b>, elle lui en retire ; W = 0 : travail <b>nul</b>.</p>
+    <p>La vitesse dépend de la <b>somme</b> des travaux (module 4).</p></div>
     <div class="cle"><p>α &lt; 90° : moteur ; α &gt; 90° : résistant ; α = 90° : nul.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2c_cours.html">Cours : travail du poids →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#signe">Fiche récapitulative</a></div>`);
