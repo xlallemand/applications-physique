@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "cinetique-chimique",
  "titre": "Audit : cinétique chimique",
  "date": "22/12/2026, branche TSpe",
- "resume": "<p>Application complète et juste : facteurs cinétiques, vitesses volumiques, ordre 1 par trois méthodes, mécanismes avec dessin des flèches courbes. À corriger tout de suite : une question d'exercice impossible à réussir (correction « NaN »). Ensuite, les choix des exercices, où la bonne réponse est toujours en premier.</p><p><b>9 propositions</b> (CC-01 à CC-09). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>9 modifications réalisées</b>, dont 2 selon tes consignes (CC-07, CC-08). Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : 24 pages sans erreur à 390 et 1280 px, 29 exercices ouverts, repris et terminés à 390 px, réponses affichées acceptées, aucun choix en double, typographie. Aussi corrigés : cours 3a, « À toi » sur la constante de vitesse bloqué environ une fois sur quatre ; série 3, deux résultats affichés à 2 chiffres étaient refusés. Non testé : programme Python lancé dans un vrai éditeur, téléphone réel, Safari sur iPhone.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture du texte affiché par les 11 cours, les 4 séries, les 28 exercices et les 4 fiches, réponses et corrections comprises.",
   "24 pages ouvertes à 1280 px et 390 px : aucune erreur JavaScript, aucun débordement de la page.",
@@ -23,11 +23,12 @@ window.AUDIT = {
    "prop": "Remettre le calcul hors du commentaire. Résultat attendu : [RCl] ≈ 4,9 mmol·L<sup>−1</sup>.",
    "ou": "modules/exercices.js, ligne 65",
    "page": "modules/module_5.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "ff79507",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Le calcul est remis en place : [RCl] ≈ 4,9 mmol·L<sup>−1</sup>, accepté et affiché."
   },
   {
    "id": "CC-02",
@@ -39,11 +40,12 @@ window.AUDIT = {
    "prop": "Mélanger les choix à chaque ouverture.",
    "ou": "modules/exercices.js",
    "page": "modules/module_5.html",
-   "commit": "",
+   "commit": "eb4120b",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Les choix des exercices sont mélangés à chaque ouverture."
   },
   {
    "id": "CC-03",
@@ -55,11 +57,12 @@ window.AUDIT = {
    "prop": "Une phrase par mauvais choix. Exemple : « H<sup>+</sup> est consommé puis régénéré : c'est un catalyseur. Un intermédiaire est formé puis consommé. »",
    "ou": "modules/exercices.js",
    "page": "modules/module_5.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "f731c03",
+   "avant": "captures/03.jpg",
+   "apres": "captures/03-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Une phrase pour chaque mauvais choix des 55 questions à choix."
   },
   {
    "id": "CC-04",
@@ -71,11 +74,12 @@ window.AUDIT = {
    "prop": "Garder les questions déjà faites dans le navigateur et proposer « Reprendre à la question n ».",
    "ou": "modules/module_5.html",
    "page": "modules/module_5.html",
-   "commit": "",
+   "commit": "8e2e117",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Un exercice commencé reprend à la question où l'on s'est arrêté ; les questions déjà faites restent consultables."
   },
   {
    "id": "CC-05",
@@ -87,11 +91,12 @@ window.AUDIT = {
    "prop": "Un exercice « programme Python à trous » sur les mesures de N<sub>2</sub>O<sub>5</sub> déjà présentes : compléter la ligne qui calcule la vitesse, choisir ce qu'il faut tracer, lire le graphique obtenu (sans exécuter de code).",
    "ou": "module 3 ou exercices",
    "page": "modules/module_3a_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "b102a8e",
+   "avant": "captures/05.jpg",
+   "apres": "captures/05-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Nouvel exercice P (8 questions) sur les mesures de N<sub>2</sub>O<sub>5</sub> : lire les listes, compléter la ligne de la vitesse, choisir ce qu'on trace, lire le graphique, calculer k."
   },
   {
    "id": "CC-06",
@@ -103,11 +108,12 @@ window.AUDIT = {
    "prop": "Laisser les phrases passer à la ligne ; pour les équations longues, réactifs sur une ligne et flèche + produits sur la suivante.",
    "ou": "cch.css, cours 1a, 1b, 1c, 3a, 4a, 4b",
    "page": "modules/module_1c_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "87c5828 d2ce82e",
+   "avant": "captures/06.jpg",
+   "apres": "captures/06-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Phrases à la ligne ; équations coupées avant la flèche quand la place manque. Plus aucun encadré ne défile à 390 px, cours et corrections des exercices."
   },
   {
    "id": "CC-07",
@@ -119,11 +125,12 @@ window.AUDIT = {
    "prop": "Écrire « t = 15 h », A(10 h ; 62 mmol·L<sup>−1</sup>), et des quantités au même nombre de décimales (0,45 et 0,20 mol).",
    "ou": "modules/module_2_questions.html",
    "page": "modules/module_2_questions.html",
-   "commit": "",
+   "commit": "8c144df",
    "avant": "",
    "apres": "",
    "choix": "modifier",
-   "commentaire": "ne pas mettre les unités dans les coordonnées des points (laisser A(10 ; 62)"
+   "commentaire": "ne pas mettre les unités dans les coordonnées des points (laisser A(10 ; 62)",
+   "fait": "« à la date t = 15 h » ; coordonnées laissées sans unité, A(10 ; 62), comme demandé. Quantités à 2 décimales (0,45 et 0,20 mol, résultat 0,33 mol) ; mêmes réglages dans les questions sur l'absorbance et la conductivité."
   },
   {
    "id": "CC-08",
@@ -135,11 +142,12 @@ window.AUDIT = {
    "prop": "Remplacer par « Selon la tangente tracée, on trouve entre … et … », ou supprimer.",
    "ou": "modules/exercices.js",
    "page": "modules/module_5.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "6638e40",
+   "avant": "captures/08.jpg",
+   "apres": "captures/08-apres.jpg",
    "choix": "modifier",
-   "commentaire": "remplacer"
+   "commentaire": "remplacer",
+   "fait": "« Selon la tangente tracée, on trouve entre 1,2 et 1,7 mmol·L<sup>−1</sup>·min<sup>−1</sup> » (exercice 10) et « entre 2,2 × 10<sup>−4</sup> et 2,5 × 10<sup>−4</sup> mol·L<sup>−1</sup>·s<sup>−1</sup> » (exercice 16). Ces valeurs sont acceptées."
   },
   {
    "id": "CC-09",
@@ -151,11 +159,13 @@ window.AUDIT = {
    "prop": "Correction automatique des espaces ; ouvrir le lien dans une nouvelle fenêtre.",
    "ou": "module_4b_cours.html, module_4c_cours.html, module_5.html, module_2_simulation.html",
    "page": "modules/module_2_simulation.html",
-   "commit": "",
+   "commit": "6067f73",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Espaces insécables ajoutées ; le lien de l'atelier s'ouvre dans une nouvelle fenêtre."
   }
- ]
+ ],
+ "phase": "resultat"
 };

@@ -134,10 +134,10 @@ window.SUIVI = {
    "dossier": "cinetique-chimique",
    "titre": "Cinétique chimique",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "CC",
-   "note": "Premier tour : 7 validées, 2 à modifier, 0 refusées",
-   "depart": "3a014a6"
+   "depart": "3a014a6",
+   "note": "9 modifications"
   },
   {
    "dossier": "transformations-nucleaires",
