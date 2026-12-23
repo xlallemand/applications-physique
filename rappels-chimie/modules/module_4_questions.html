@@ -133,7 +133,7 @@ function massique() {
   return { theme: 'Concentration massique après dilution', enonce: `<p>Après dilution, une solution de ${E[1]} ${RC.f(E[0])} a une concentration c<sub>2</sub> = ${sci(c2, 2)} mol/L. M<sub>${RC.f(E[0])}</sub> = ${RC.Mdetail(E[0])} = ${fmt(M)} g/mol.</p>`,
     parties: [{ type: 'nombre', q: 'Quelle est sa concentration massique ?', label: 'c<sub>m2</sub> =', valeur: cm, unite: `g/L ${CALC}`, rel: .02,
       diag: v => diag(v, [[c2 / M, 'c<sub>m</sub> = c × M (mol/L × g/mol = g/L).']]),
-      solution: demo([`c<sub>m2</sub> = c<sub>2</sub> × M<sub>${RC.f(E[0])}</sub>`, `= ${sci(c2, 2)} × ${fmt(M)}`, `≈ <span class="c">${cs(cm, 2)} g/L</span>`]) }] };
+      solution: demo([`c<sub>m2</sub> = c<sub>2</sub> × M<sub>${RC.f(E[0])}</sub>`, `= ${sci(c2, 2)} × ${fmt(M)}`, `≈ <span class="c">${cs(cm, 3)} g/L</span>`, RC.deuxCS(cm, 'g/L')]) }] };
 }
 
 /* ---------- solution commerciale diluée (lien avec le module 3) ---------- */

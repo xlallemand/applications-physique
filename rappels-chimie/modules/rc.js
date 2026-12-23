@@ -14,6 +14,8 @@
    RC.demo(lignes)        démonstration, une étape par ligne (« = », « ⟺ » décalés, « > » commentaire)
    RC.mnemo()             moyen mnémotechnique de c_m = c × M (« c m » à gauche, « c M » à droite)
    RC.CALC                icône calculatrice (charte §7)
+   RC.deuxCS(v, unite)    ligne de RC.demo : résultat avec 2 chiffres significatifs, comme les données
+   RC.egal(v, n)          « = » ou « ≈ » devant un résultat écrit avec n chiffres significatifs
    RC.PARTIES             parties de question : 'choix', 'nombre' (p.calc : icône calculatrice),
                           'champs' (plusieurs nombres validés ensemble), 'sci' (a × 10ⁿ, icône
                           calculatrice sauf p.sansCalculatrice), 'perso' (p.monter(zone, api))
@@ -169,6 +171,10 @@
     if (t.slice(0, 2) === '- ') return `<p class="rc-demo-pt">• ${t.slice(2)}</p>`;
     return /^(=|⟺|⟹|≈)/.test(t) ? `<p class="rc-demo-suite">${t}</p>` : `<p>${t}</p>`;
   }).join('')}</div>`;
+  // résultat avec 2 chiffres significatifs, comme les données (ligne de commentaire de RC.demo)
+  const deuxCS = (v, unite) => `> 2 chiffres significatifs, comme les données : ${cs(v, 2)} ${unite}`;
+  // signe devant un résultat écrit avec n chiffres significatifs : « = » s'il est exact, « ≈ » s'il est arrondi
+  const egal = (v, n) => (Math.abs(+v.toPrecision(n) - v) <= 1e-9 * Math.abs(v) ? '=' : '≈');
   // unités usuelles
   const U = { molL: `mol${NB}/${NB}L`, gL: `g${NB}/${NB}L`, gmol: `g${NB}/${NB}mol`, Lmol: `L${NB}/${NB}mol`, gmL: `g${NB}/${NB}mL` };
 
@@ -259,7 +265,18 @@
     b.fermer = () => { b.disabled = true; a.remove(); };
     return b;
   }
-  const justeNombre = (p, v) => (p.tol != null ? Math.abs(v - p.valeur) <= p.tol + 1e-12 : proche(v, p.valeur, p.rel == null ? .01 : p.rel));
+  // réponse arrondie à 2 chiffres significatifs (p.deuxCS) : 1,1 pour 1,12, ou 1,2 et 1,3 pour 1,25
+  function arrondiDeux(v, valeur) {
+    if (!v || !valeur || +v.toPrecision(2) !== v) return false;
+    return Math.abs(v - valeur) <= .5 * Math.pow(10, Math.floor(Math.log10(Math.abs(valeur)) + 1e-12) - 1) * (1 + 1e-6);
+  }
+  const justeNombre = (p, v) => (p.tol != null ? Math.abs(v - p.valeur) <= p.tol + 1e-12 : proche(v, p.valeur, p.rel == null ? .01 : p.rel)) || (!!p.deuxCS && arrondiDeux(v, p.valeur));
+  // séries : 2 chiffres significatifs acceptés pour tout résultat calculé (pas pour une valeur exacte, rel ≤ 0,5 %)
+  function accepterDeuxCS(q) {
+    const marquer = x => { if (x.deuxCS == null && x.tol == null && !(x.rel <= .005)) x.deuxCS = true; };
+    q.parties.forEach(p => { if (p.type === 'nombre' || p.type === 'sci') marquer(p); else if (p.type === 'champs') p.champs.forEach(marquer); });
+    return q;
+  }
 
   // Valeur numérique : p.label (« c = »), p.valeur, p.tol (écart absolu) ou p.rel (écart relatif, 1 % par défaut),
   // p.unite, p.calc (icône calculatrice), p.entier, p.diag(v) → indice, p.indice, p.aussi [{ valeur, note }]
@@ -372,7 +389,7 @@
           ' La calculatrice donne le résultat en écriture scientifique : 3,2E−3 signifie 3,2 × 10<sup>−3</sup>.');
         return;
       }
-      if (proche(r.v, p.valeur, p.rel == null ? .02 : p.rel)) { s.desactiver(true); bVal.fermer(); api.reussi(); return; }
+      if (justeNombre({ valeur: p.valeur, rel: p.rel == null ? .02 : p.rel, deuxCS: p.deuxCS }, r.v)) { s.desactiver(true); bVal.fermer(); api.reussi(); return; }
       api.erreur((p.diag && p.diag(r.v)) || p.indice || 'Vérifie ton calcul.');
       secouer(d);
     }
@@ -464,7 +481,7 @@
       app.querySelector('[data-a="go"]').onclick = demarrer;
       window.scrollTo(0, 0);
     }
-    function demarrer() { qs = opts.questions(); idx = 0; score = 0; recap = []; afficher(); }
+    function demarrer() { qs = opts.questions().map(accepterDeuxCS); idx = 0; score = 0; recap = []; afficher(); }
 
     function afficher() {
       if (window.DragDrop) window.DragDrop.cleanupGhosts();
@@ -632,7 +649,7 @@
     <p class="rc-mnemo-t">À gauche, « <b>c m</b> » ; à droite, « <b>c M</b> » : les mêmes lettres de chaque côté, m minuscule (masse) à gauche, M majuscule (masse molaire) à droite.</p></div>`;
 
   window.RC = Object.assign(window.RC || {}, {
-    NB, MOINS, fmt, cs, sci, decomposer, lire, proche, MA, f, atomes, M, Mdetail, charge, SOLIDES, fr, CALC, demo, U,
+    NB, MOINS, fmt, cs, sci, decomposer, lire, proche, MA, f, atomes, M, Mdetail, charge, SOLIDES, fr, CALC, demo, deuxCS, egal, U,
     el, secouer, melanger, hasard, entre, tirer, de, du, champ, champsSci, PARTIES, question, serie, confettis,
     menu, accueil, PLAN, flecheCourbe, mnemo,
   });
