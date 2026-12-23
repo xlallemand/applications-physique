@@ -208,3 +208,16 @@ body { margin: 0; }
   .ds-p-corps { flex: none; overflow: visible; }
   .ds-pas { grid-template-columns: auto auto minmax(0, 1fr) auto; }
 }
+
+/* ---------- Téléphone : le titre de chaque ligne passe au-dessus, les cases se resserrent (DS-01) ---------- */
+@media (max-width: 599px) {
+  .ds-eq { padding: 8px 6px; }
+  .ds-eq-g { grid-template-columns: repeat(5, auto); column-gap: .22em; row-gap: 4px; font-size: clamp(.8rem, 4.35cqw, 1.3rem); }
+  .ds-eq-lab { grid-column: 1 / -1; justify-self: start; padding: 0; }
+  .ds-eq-lab + .ds-eq-c { margin-left: 0; }
+  .ds-eq-c { gap: .08em; }
+  .ds-eq .ds-q { min-width: 1.7em; padding: 0 .25em; }
+  .ds-eq .ds-cf { margin-right: 0; }
+  .ds-eq .ds-cf button { min-width: 30px; min-height: 28px; padding: 0 4px; }
+}
+@supports (justify-content: safe center) { .ds-eq-g { justify-content: safe center; } }   /* jamais de partie gauche cachée */
