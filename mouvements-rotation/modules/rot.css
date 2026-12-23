@@ -441,3 +441,8 @@ sub, sup { font-size: .7em; line-height: 0; }
 /* téléphone : le graphique prend aussi la marge intérieure de la carte */
 @media (max-width: 480px) { .rot-pt-graphe { margin: 0 -8px; width: calc(100% + 16px); } }
 .rot-legende { margin: 8px 0 0; line-height: 1.6; }
+
+/* ---------- exercice repris en route : questions déjà faites, repliées ---------- */
+.ph-faites { background: var(--paper); border-radius: 14px; padding: 10px 14px; margin-bottom: 14px; }
+.ph-faites summary { cursor: pointer; font-weight: 700; color: var(--ink-2); min-height: 28px; }
+.ph-faites[open] summary { margin-bottom: 8px; }
