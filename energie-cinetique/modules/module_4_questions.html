@@ -87,7 +87,7 @@ function qChuteLancee() {
         ecB: ['> En B :', `${ECB} = ½ m ${v2(vB)}`],
         travaux: [[`${W('P')} = m × g × h`, `= m × 9,81 × ${fmt(h)}`]],
         theoreme: [`${ECB} − ${ECA} = ${W('P')}`, `½ m ${v2(vB)} − ½ m ${v2(vA)} = m g h`, '> on divise par m (la masse se simplifie), puis on multiplie par 2 :',
-          `${v2(vB)} = ${v2(vA)} + 2 g h`, `= ${va}<sup>2</sup> + 2 × 9,81 × ${fmt(h)}`, `≈ ${fmt(r3(v * v))}`, `⟺ ${vB} = ${rac(fmt(r3(v * v)))}`, `≈ ${c(fmt(r3(v)) + ' m/s')}`],
+          `${v2(vB)} = ${v2(vA)} + 2 g h`, `= ${va}<sup>2</sup> + 2 × 9,81 × ${fmt(h)}`, `≈ ${fmt(r3(v * v))}`, `⟺ ${vB} = ${rac(cs(v * v, 4))}`, `≈ ${c(fmt(r3(v)) + ' m/s')}`],
       }) })] };
 }
 /* ---------- Lancé vers le haut : hauteur atteinte ---------- */
