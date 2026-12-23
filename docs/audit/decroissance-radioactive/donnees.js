@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "decroissance-radioactive",
  "titre": "Audit : désintégration radioactive",
  "date": "22/12/2026, branche TSpe",
- "resume": "<p>Très bonne simulation : le tirage suit exactement la loi de décroissance et l'explication pour l'enseignant est juste. Le point faible est la partie questions.</p><p><b>4 propositions</b> (DR-01 à DR-04). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>4 modifications réalisées</b>. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : page ouverte à 390 et 1280 px, les 5 questions faites avec toutes les erreurs, défi 1 avec une erreur, défi 6, rechargement de la page, typographie. En plus : le défi 6 ne se validait pas quand tous les noyaux avaient disparu avant 10 demi-vies (26 fois sur 40 avec 400 noyaux) ; il se valide maintenant dans tous les cas. Non testé : téléphone réel.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture de tous les textes, questions et messages d'erreur du code.",
   "Calcul de la probabilité p = 1 − e<sup>−λΔt</sup> et tableau « Pour l'enseignant » vérifiés.",
@@ -21,11 +21,12 @@ window.AUDIT = {
    "prop": "Mélanger les choix à l'affichage.",
    "ou": "dr.js (QUESTIONS, défis)",
    "page": "index.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "608819d",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Choix des 5 questions et du défi 1 mélangés à chaque ouverture de la page."
   },
   {
    "id": "DR-02",
@@ -37,11 +38,12 @@ window.AUDIT = {
    "prop": "Écrire un message pour chaque mauvais choix (exemple, pour N<sub>0</sub> / (2n) : « après 3 demi-vies, on a divisé trois fois par 2, donc par 8 et pas par 6 »).",
    "ou": "dr.js (QUESTIONS)",
    "page": "index.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "c8954a3",
+   "avant": "captures/02.jpg",
+   "apres": "captures/02-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Une explication pour chacun des 10 mauvais choix des questions, et pour les deux mauvais choix du défi 1."
   },
   {
    "id": "DR-03",
@@ -53,11 +55,12 @@ window.AUDIT = {
    "prop": "Garder les défis et les questions réussis dans le navigateur, comme le fait déjà « Gaz parfait ».",
    "ou": "dr.js",
    "page": "index.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "77556b8",
+   "avant": "captures/03.jpg",
+   "apres": "captures/03-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Défis et questions réussis gardés dans le navigateur ; à la réouverture, le premier défi à faire est affiché. Il n'y a pas de bouton pour tout effacer."
   },
   {
    "id": "DR-04",
@@ -69,11 +72,13 @@ window.AUDIT = {
    "prop": "Corriger avec l'outil du dépôt puis relancer le contrôle des pages affichées.",
    "ou": "dr.js",
    "page": "index.html",
-   "commit": "",
+   "commit": "df20f44",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "80 espaces corrigées dans le code ; contrôle de la page affichée : 0 manque."
   }
- ]
+ ],
+ "phase": "resultat"
 };

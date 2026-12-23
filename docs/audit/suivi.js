@@ -323,10 +323,10 @@ window.SUIVI = {
    "dossier": "decroissance-radioactive",
    "titre": "Désintégration radioactive",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "DR",
-   "note": "Premier tour : 4 validées, 0 à modifier, 0 refusées",
-   "depart": "3a014a6"
+   "depart": "3a014a6",
+   "note": "4 propositions appliquées, défi 6 réparé"
   },
   {
    "dossier": "gaz-parfait",
