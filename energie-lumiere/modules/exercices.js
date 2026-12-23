@@ -33,7 +33,7 @@
 (function () {
   'use strict';
 
-  const { o, fr, fmt, sci, proche, H, C, optionsDomaine, partieChaine, partiePanneau, carac, dessin } = window.EL;
+  const { o, fr, fmt, sci, proche, H, C, optionsDomaine, indicesDomaine, partieChaine, partiePanneau, carac, dessin } = window.EL;
   const calc = h => `<p class="ph-calc">${h}</p>`;
   const c = h => `<span class="c">${h}</span>`;
   const pr = (a, b) => proche(a, b, .02);
@@ -117,9 +117,9 @@
         { rel: .02, affiche: '0,080', diag: v => (pr(v, 0.25e-23 / (H * C)) ? 'λ = h × c / E.' : `λ = ${HV} × ${CV} / 0,25 × 10<sup>−23</sup>.`) }),
       { type: 'grille', q: 'Précise le domaine de chacune de ces trois ondes.', options: optionsDomaine(),
         lignes: [
-          { id: 'a', label: 'a) λ = 4,0 × 10<sup>−11</sup> m', bonne: 'X', indice: 'a) Entre 10<sup>−11</sup> m et 10<sup>−8</sup> m : rayons X.' },
-          { id: 'b', label: 'b) λ = 4,4 × 10<sup>−10</sup> m', bonne: 'X', indice: 'b) Entre 10<sup>−11</sup> m et 10<sup>−8</sup> m : rayons X.' },
-          { id: 'c', label: 'c) λ = 0,080 m', bonne: 'hertz', indice: 'c) 8 cm, plus de 1 mm : ondes hertziennes.' },
+          { id: 'a', label: 'a) λ = 4,0 × 10<sup>−11</sup> m', bonne: 'X', indices: indicesDomaine(4e-11, 'a) 4,0 × 10<sup>−11</sup> m'), indice: 'a) Entre 10<sup>−11</sup> m et 10<sup>−8</sup> m : rayons X.' },
+          { id: 'b', label: 'b) λ = 4,4 × 10<sup>−10</sup> m', bonne: 'X', indices: indicesDomaine(4.4e-10, 'b) 4,4 × 10<sup>−10</sup> m'), indice: 'b) Entre 10<sup>−11</sup> m et 10<sup>−8</sup> m : rayons X.' },
+          { id: 'c', label: 'c) λ = 0,080 m', bonne: 'hertz', indices: indicesDomaine(.08, 'c) 0,080 m = 8 cm'), indice: 'c) 8 cm, plus de 1 mm : ondes hertziennes.' },
         ],
         correction: '<p>a) 4,0 × 10<sup>−11</sup> m : <b>rayons X</b> ; b) 4,4 × 10<sup>−10</sup> m : <b>rayons X</b> ; c) 0,080 m : <b>ondes hertziennes</b>.</p>' },
       choix('4. « Plus l\'énergie de l\'onde électromagnétique est petite, plus la longueur d\'onde est … »', [o('grande', 'grande'), o('petite', 'petite')], 'grande',

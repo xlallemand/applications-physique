@@ -26,7 +26,7 @@
    λ = f / c, h oublié, E = h / f, multiplication au lieu de division
    (eV ↔ J), ΔE négatif ou en somme.
    ============================================================ */
-const { o, fq, fmt, cs, sci, hasard, melanger, proche, fr, H, C, EV, HYDROGENE, figNiveaux, idDomaine, optionsDomaine, NOMS_DOM, nomCouleur } = EL;
+const { o, fq, fmt, cs, sci, hasard, melanger, proche, fr, H, C, EV, HYDROGENE, figNiveaux, idDomaine, optionsDomaine, indicesDomaine, NOMS_DOM, nomCouleur } = EL;
 const calc = h => `<p class="ph-calc">${h}</p>`;
 const c = h => `<span class="c">${h}</span>`;
 const pr = (a, b) => proche(a, b, .02);
@@ -103,7 +103,7 @@ function qDomaine() {
   ]);
   const d = idDomaine(lam);
   return { theme: 'Domaine d\'une onde', enonce: `<p>On considère ${txt}.</p><p class="ph-donnees">Visible : de 400 nm à 800 nm ; c = ${CV} m·s<sup>−1</sup>.</p>`,
-    parties: [fq.choix('À quel domaine appartient-elle ?', optionsDomaine(), d, { melanger: false, colonne: false,
+    parties: [fq.choix('À quel domaine appartient-elle ?', optionsDomaine(), d, { melanger: false, colonne: false, indices: indicesDomaine(lam, /Hz/.test(txt) ? 'ici, λ = c / f = ' + sol.replace(/^λ = c \/ f = /, '').split(',')[0].split(' = ')[0] : sol.split(',')[0]),
       indice: 'Convertis la longueur d\'onde en mètres (ou calcule-la avec λ = c / f), puis situe-la : γ < 10<sup>−11</sup> m < X < 10<sup>−8</sup> m < UV < 400 nm < visible < 800 nm < IR < 1 mm < ondes hertziennes.',
       solution: `<p>${sol} : ${NOMS_DOM[d]}.</p>` })] };
 }
@@ -148,7 +148,7 @@ function qTransition() {
       fq.nombre('b) Calcule la longueur d\'onde du photon émis, en nm (3 chiffres significatifs).', 'λ =', nm, 'nm', { signe: false, rel: .012, cs: 3,
         diag: v => (pr(v, lam) ? 'Ton résultat est en mètres : 1 m = 10<sup>9</sup> nm.' : pr(v, H * C / dE) || pr(v, H * C / dE * 1e9) ? 'Convertis d\'abord ΔE en joules (× 1,602 × 10<sup>−19</sup>).' : pr(v, dE * EV / H) ? 'Ça, c\'est la fréquence ; λ = c / f = h × c / ΔE.' : 'ΔE en J, puis λ = h × c / ΔE, puis en nm.'),
         solution: calc(`ΔE = ${f2(dE)} × 1,602 × 10<sup>−19</sup> ≈ ${sci(dE * EV, 3)} J`) + calc(`λ = ${fr('h × c', 'ΔE')} = ${fr(HV + ' × ' + CV, sci(dE * EV, 3))} ≈ ${sci(lam, 3)} m = ${c(cs(nm, 3) + ' nm')}`) }),
-      fq.choix('c) À quel domaine appartient ce photon ?', optionsDomaine(), d, { melanger: false,
+      fq.choix('c) À quel domaine appartient ce photon ?', optionsDomaine(), d, { melanger: false, indices: indicesDomaine(lam, cs(nm, 3) + ' nm'),
         indice: 'Visible : de 400 nm à 800 nm ; en dessous, ultraviolet ; au-dessus, infrarouge.',
         solution: `<p>${cs(nm, 3)} nm : ${d === 'visible' ? `lumière visible (${nomCouleur(nm)})` : NOMS_DOM[d]}.</p>` })] };
 }

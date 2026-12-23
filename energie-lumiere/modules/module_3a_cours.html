@@ -41,7 +41,7 @@
    de 340 m/s pour le son, mauvais exposant du préfixe.
    ============================================================ */
 const { exemple } = COURS;
-const { o, proche, fr, spectre, optionsDomaine } = EL;
+const { o, proche, fr, spectre, optionsDomaine, indicesDomaine } = EL;
 const calc = h => `<p class="crs-calc">${h}</p>`;
 const c = h => `<span class="c">${h}</span>`;
 const pr = (a, b) => proche(a, b, .02);
@@ -123,14 +123,14 @@ function etape3(c_) {
   c_.aToi(carte, [
     { titre: 'Une lampe à bronzer', enonce: '<p>Une lampe à bronzer émet un rayonnement de longueur d\'onde 250 nm.</p>',
       parties: [{ type: 'choix', q: 'À quel domaine appartient-il ?', options: optionsDomaine(), bonne: 'UV', melanger: false,
-        indices: { visible: 'Le visible commence à 400 nm : 250 nm est plus petit.', X: 'Les rayons X sont en dessous de 10 nm (10<sup>−8</sup> m).', IR: 'L\'infrarouge est au-delà de 800 nm.' },
+        indices: indicesDomaine(250e-9, '250 nm'),
         solution: '<p>250 nm est entre 10 nm et 400 nm : c\'est de l\'<b>ultraviolet</b>.</p>' }] },
     { titre: 'Une télécommande', enonce: '<p>Une télécommande émet à 3,0 × 10<sup>14</sup> Hz.</p>',
       parties: [{ type: 'nombre', q: 'Calcule la longueur d\'onde, en nm.', label: 'λ =', valeur: 1000, unite: 'nm', signe: false, rel: .01,
         diag: v => (pr(v, 1e-6) ? 'C\'est en mètres : 1 × 10<sup>−6</sup> m = 1 000 nm.' : 'λ = 3,00 × 10<sup>8</sup> / 3,0 × 10<sup>14</sup> = 10<sup>−6</sup> m.'),
         solution: calc(`λ = ${fr(CV, '3,0 × 10<sup>14</sup>')} = 1,0 × 10<sup>−6</sup> m = ${c('1 000 nm')}`) },
       { type: 'choix', q: 'À quel domaine appartient ce rayonnement ?', options: optionsDomaine(), bonne: 'IR', melanger: false,
-        indices: { visible: '1 000 nm dépasse 800 nm : ce n\'est plus visible.', UV: 'L\'ultraviolet est en dessous de 400 nm.', hertz: 'Les ondes hertziennes commencent à 1 mm.' },
+        indices: indicesDomaine(1e-6, '1 000 nm'),
         solution: '<p>1 000 nm est entre 800 nm et 1 mm : c\'est de l\'<b>infrarouge</b>.</p>' }] },
   ]);
   return carte;

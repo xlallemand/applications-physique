@@ -18,6 +18,7 @@
      EL.H, EL.C, EL.EV                  h = 6,63 × 10⁻³⁴ J·s ; c = 3,00 × 10⁸ m·s⁻¹ ; 1 eV = 1,602 × 10⁻¹⁹ J
      EL.domaine(λ), EL.idDomaine(λ)     domaine d'une onde électromagnétique (λ en m)
      EL.optionsDomaine()                options d'un QCM « domaine »
+     EL.indicesDomaine(λ, texte)        message de chaque mauvais domaine (ses limites)
      EL.couleurLambda(nm), EL.nomCouleur(nm)  couleur d'un photon visible (attribut SVG) et son nom
      EL.spectre()                       spectre électromagnétique (SVG)
      EL.chaine(o), EL.partieChaine(o)   schéma énergétique (rempli, ou étiquettes à glisser)
@@ -731,6 +732,18 @@
   const idDomaine = lam => { const d = domaine(lam).id; return d === 'micro' || d === 'radio' ? 'hertz' : d; };
   const optionsDomaine = () => [o('gamma', 'rayons γ'), o('X', 'rayons X'), o('UV', 'ultraviolet (UV)'), o('visible', 'visible'),
     o('IR', 'infrarouge (IR)'), o('hertz', 'ondes hertziennes (micro-ondes, radio)')];
+  // messages d'erreur d'un QCM « domaine » : les limites du domaine choisi, comparées à λ (texte lamTxt, « 250 nm »)
+  function indicesDomaine(lam, lamTxt) {
+    const L = [['gamma', 'Les rayons γ', 0, 1e-11, '', '10<sup>−11</sup> m'], ['X', 'Les rayons X', 1e-11, 1e-8, '10<sup>−11</sup> m', '10<sup>−8</sup> m (10 nm)'],
+      ['UV', 'L\'ultraviolet', 1e-8, 4e-7, '10 nm', '400 nm'], ['visible', 'Le visible', 4e-7, 8e-7, '400 nm', '800 nm'],
+      ['IR', 'L\'infrarouge', 8e-7, 1e-3, '800 nm', '1 mm'], ['hertz', 'Les ondes hertziennes', 1e-3, Infinity, '1 mm', '']], r = {};
+    L.forEach(([id, nom, min, max, tMin, tMax]) => {
+      const s = /^Les/.test(nom) ? 'nt' : 'e';
+      if (lam < min) r[id] = `${nom} commence${s === 'nt' ? 'nt' : ''} à ${tMin} : ${lamTxt}, c'est plus petit.`;
+      else if (lam >= max) r[id] = `${nom} s'arrête${s === 'nt' ? 'nt' : ''} à ${tMax} : ${lamTxt}, c'est plus grand.`;
+    });
+    return r;
+  }
   const NOMS_DOM = { gamma: 'rayons γ', X: 'rayons X', UV: 'ultraviolet', visible: 'visible', IR: 'infrarouge', hertz: 'ondes hertziennes' };
 
   // couleur d'un photon visible (λ en nm), en attribut SVG (comme VEC.C) ; gris hors du visible
@@ -1387,7 +1400,7 @@
   window.EL = Object.assign(window.EL || {}, {
     MOINS, fmt, cs, sci, lire, proche, fr, o, fq, el, secouer, melanger, hasard, entre, champ, boutonValider, PARTIES, versCours,
     question, serie, confettis, slot, fl,
-    H, C, EV, ESP, DOMAINES, domaine, idDomaine, optionsDomaine, NOMS_DOM, couleurLambda, nomCouleur, spectre,
+    H, C, EV, ESP, DOMAINES, domaine, idDomaine, optionsDomaine, indicesDomaine, NOMS_DOM, couleurLambda, nomCouleur, spectre,
     ENERGIES, chaine, partieChaine,
     HYDROGENE, transition, figNiveaux, partieNiveaux, texteTransition,
     pchip, preparer, carac, caracEchelle, figCarac, figPU, partiePanneau, figure,

@@ -44,7 +44,7 @@
    division au lieu de multiplication (eV ↔ J), signe de ΔE.
    ============================================================ */
 const { exemple } = COURS;
-const { o, proche, fr, sci, H, C, EV, HYDROGENE, figNiveaux, partieNiveaux, versCours, optionsDomaine } = EL;
+const { o, proche, fr, sci, H, C, EV, HYDROGENE, figNiveaux, partieNiveaux, versCours, optionsDomaine, indicesDomaine } = EL;
 const calc = h => `<p class="crs-calc">${h}</p>`;
 const c = h => `<span class="c">${h}</span>`;
 const pr = (a, b) => proche(a, b, .02);
@@ -155,7 +155,7 @@ function etape4(c_) {
           diag: v => (pr(v, J / (H * C)) ? 'λ = h × c / ΔE : ΔE est au dénominateur.' : pr(v, H * C / dE) ? 'Utilise ΔE en <b>joules</b>.' : pr(v, J / H) ? 'Ça, c\'est la fréquence f = ΔE / h ; λ = c / f.' : `λ = ${HV} × ${CV} / 1,63 × 10<sup>−18</sup>.`),
           solution: calc(`λ = ${fr('h × c', 'ΔE')} = ${fr(HV + ' × ' + CV, '1,63 × 10<sup>−18</sup>')} ≈ ${c('1,22 × 10<sup>−7</sup> m')}`) },
         { type: 'choix', q: 'À quel domaine appartient ce photon ?', options: optionsDomaine(), bonne: 'UV', melanger: false,
-          indices: { visible: '1,22 × 10<sup>−7</sup> m = 122 nm, moins de 400 nm : ce n\'est pas visible.', X: 'Les rayons X sont en dessous de 10 nm.' },
+          indices: indicesDomaine(1.22e-7, '1,22 × 10<sup>−7</sup> m = 122 nm'),
           solution: '<p>122 nm est entre 10 nm et 400 nm : <b>ultraviolet</b>.</p>' }] },
   ]);
   return carte;
