@@ -16,6 +16,7 @@
      nu:      true : la liste écrit le titre de l'exercice seul, sans « Exercice n : »,
      num:     e => numéro affiché (défaut : e.id),
      badgeEx: e => texte du badge d'un exercice (défaut : « EXERCICE n »),
+     nom:     e => nom de l'exercice sur le bouton de la fin (défaut : « Exercice n »),
      avant:   fonction appelée avant chaque changement d'écran,
      mot:     nom d'une étape (défaut : « question » ; « partie » dans Nomenclature),
    })
@@ -167,7 +168,7 @@
         } else noter(e.id, pts, max);
         // la suite : partie suivante, puis exercice suivant
         const autre = so && e.sous[j + 1], exSuiv = EX[i + 1];
-        const suivant = autre ? { nom: `Partie ${autre.k} : ${autre.titre} →`, aller: () => ouvrir(i, j + 1) } : exSuiv ? { nom: `Exercice ${num(exSuiv)} →`, aller: () => ouvrir(i + 1) } : null;
+        const suivant = autre ? { nom: `Partie ${autre.k} : ${autre.titre} →`, aller: () => ouvrir(i, j + 1) } : exSuiv ? { nom: `${O.nom ? O.nom(exSuiv) : `Exercice ${num(exSuiv)}`} →`, aller: () => ouvrir(i + 1) } : null;
         const b = O.app.querySelector('[data-a="bilan"]');
         b.innerHTML = `<div class="${pts ? 'callout-success' : 'callout'} er-retour ph-bilan"><p><b class="${pts ? 'er-ok' : ''}">${so ? `Partie ${so.k} terminée` : 'Exercice terminé'} : ${pts} / ${max} points.</b></p>
             ${pts === max ? '<p>Tout juste du premier coup, bravo !</p>' : `<p>Relis les corrections, puis refais ${so ? 'cette partie' : 'l\'exercice'} plus tard pour vérifier.</p>`}</div>
