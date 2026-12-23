@@ -1,0 +1,32 @@
+window.AUDIT = {
+ "dossier": "satellites-planetes",
+ "serie": "audit2",
+ "titre": "Second audit : Mouvement des satellites et des planètes",
+ "date": "23 décembre 2026, branche TSpe",
+ "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>1 proposition</b>, aucune de priorité haute.</p>",
+ "verifie": [
+  "Toutes les pages ouvertes à 1280 px et 390 px : pas d'erreur JavaScript, de fichier absent ni de débordement.",
+  "Fiches relues en entier ; textes des pages passés au correcteur orthographique.",
+  "157 questions rejouées automatiquement : bonne réponse, mauvaise réponse, réponse affichée puis ressaisie.",
+  "Séries : 150 tirages par question à calcul, réponse arrondie au nombre de chiffres demandé ; note de 0 / 20 quand on affiche toutes les réponses.",
+  "Calculs écrits dans les corrections refaits par programme, puis vérifiés à la main quand le résultat différait.",
+  "Mise en page à 390 px : textes de figures coupés, superposés ou trop petits.",
+  "<b>Pas contrôlé :</b> cours et exercices non relus ligne à ligne ; téléphone réel, Safari sur iPhone, son et micro, gestes de glisser-déposer un par un."
+ ],
+ "props": [
+  {
+   "id": "SP2-01",
+   "t": "« autour de Uranus », « Masse de un satellite »",
+   "type": "Présentation",
+   "prio": "moyenne",
+   "cout": "faible (5 000 à 15 000 tokens)",
+   "constat": "Élisions oubliées quand le nom est tiré au hasard : « Titania décrit autour de Uranus… », « Masse de un satellite Sentinel », « Pour des satellites de Uranus… ».",
+   "prop": "« d'Uranus », « d'un satellite Sentinel ».",
+   "ou": "module_1_questions.html (lignes 57 à 64), module_2_questions.html (lignes 89 et 93), module_2b_cours.html (lignes 101 et 102)",
+   "page": "modules/module_1_questions.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  }
+ ]
+};

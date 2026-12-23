@@ -1,0 +1,102 @@
+window.AUDIT = {
+ "dossier": "electrolyse",
+ "serie": "audit2",
+ "titre": "Second audit : Électrolyse",
+ "date": "23 décembre 2026, branche TSpe",
+ "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>6 propositions</b>, dont 1 de priorité haute.</p>",
+ "verifie": [
+  "Toutes les pages ouvertes à 1280 px et 390 px : pas d'erreur JavaScript, de fichier absent ni de débordement.",
+  "Fiches relues en entier ; textes des pages passés au correcteur orthographique.",
+  "211 questions rejouées automatiquement : bonne réponse, mauvaise réponse, réponse affichée puis ressaisie.",
+  "Séries : 150 tirages par question à calcul, réponse arrondie au nombre de chiffres demandé ; note de 0 / 20 quand on affiche toutes les réponses.",
+  "Calculs écrits dans les corrections refaits par programme, puis vérifiés à la main quand le résultat différait.",
+  "Mise en page à 390 px : textes de figures coupés, superposés ou trop petits.",
+  "<b>Pas contrôlé :</b> cours et exercices non relus ligne à ligne ; téléphone réel, Safari sur iPhone, son et micro, gestes de glisser-déposer un par un."
+ ],
+ "props": [
+  {
+   "id": "EL2-01",
+   "t": "Les demi-équations du schéma sont cachées par les cases",
+   "type": "Erreur",
+   "prio": "haute",
+   "cout": "faible (5 000 à 15 000 tokens)",
+   "constat": "Exercices 2 et 7 : les demi-équations écrites sous la cuve sont recouvertes par les cases « ? », puis par « anode » et « cathode ». On ne lit que leurs extrémités (« 2 … e<sup>−</sup> »).",
+   "prop": "Écrire les demi-équations sous les cases, sur une ligne à part.",
+   "ou": "module_5.html, exercices 2 et 7 (« Schéma de l'électrolyseur à compléter »)",
+   "page": "modules/module_5.html",
+   "commit": "",
+   "avant": "captures/01.jpg",
+   "apres": ""
+  },
+  {
+   "id": "EL2-02",
+   "t": "Exercice 10 : la réponse affichée contient du code",
+   "type": "Erreur",
+   "prio": "moyenne",
+   "cout": "faible (5 000 à 15 000 tokens)",
+   "constat": "Bague en vermeil : « Voir la correction » écrit dans la case « 1,6 × 10&lt;sup&gt;2&lt;/sup&gt; » au lieu d'un nombre.",
+   "prop": "Afficher « 160 » dans la case, 1,6 × 10<sup>2</sup> dans la correction.",
+   "ou": "module_5.html, exercice 10",
+   "page": "modules/module_5.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "EL2-03",
+   "t": "Des calculs écrits qui ne donnent pas le résultat affiché",
+   "type": "Erreur",
+   "prio": "moyenne",
+   "cout": "faible (5 000 à 15 000 tokens)",
+   "constat": "Le résultat vient de la valeur non arrondie, mais la ligne écrit la valeur arrondie. Un élève qui refait le calcul écrit à la calculatrice trouve autre chose :<ul><li>exercices 3 et 4 : le même calcul 1,2 × 10<sup>−3</sup> × 24,0 donne 2,8 × 10<sup>−2</sup> L dans l'un et 3,0 × 10<sup>−2</sup> L dans l'autre (on trouve 2,9 × 10<sup>−2</sup> L)</li><li>exercice 3 : 4,7 × 10<sup>−3</sup> × 107,9 ≈ 0,50 g (on trouve 0,51 g)</li><li>exercice 6 : (1,9 × 10<sup>−2</sup>) / 2 × 24,0 ≈ 0,22 L (on trouve 0,23 L)</li><li>exercice 7 : 11 × 32,0 ≈ 3,6 × 10<sup>2</sup> g (on trouve 3,5 × 10<sup>2</sup> g) ; 9 × 0,91 / 0,36 ≈ 22,9 (on trouve 22,8)</li><li>série 3 : 3,1 × 10<sup>−2</sup> × 96 500 / 0,50 ≈ 6,1 × 10<sup>3</sup> s (6,0 × 10<sup>3</sup>) ; 1,9 × 10<sup>−2</sup> × 52 ≈ 0,97 g (0,99) ; 3,0 × 10<sup>−2</sup> × 96 500 / 7 200 ≈ 0,41 A (0,40) ; 4,7 × 10<sup>−3</sup> × 65,4 ≈ 0,30 g (0,31)</li></ul>",
+   "prop": "Écrire la valeur intermédiaire avec un chiffre de plus, ou calculer le résultat à partir de la valeur écrite. Les réponses acceptées ne changent pas.",
+   "ou": "module_5.html, module_3_questions.html",
+   "page": "modules/module_5.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "EL2-04",
+   "t": "Mauvaise réponse : « Ce n'est pas ça. », sans explication",
+   "type": "Pédagogie",
+   "prio": "moyenne",
+   "cout": "faible (15 000 à 40 000 tokens)",
+   "constat": "Sept questions à choix des exercices ne disent pas pourquoi la réponse est fausse : exercice 1 question 4 ; exercice 6 questions 4.a et 4.b ; exercice 8 question 2 ; exercice 11 (réglementation) ; exercice 5 question 4 ; exercice 9 question 3.",
+   "prop": "Ajouter un indice par mauvais choix, comme dans les autres questions.",
+   "ou": "module_5.html",
+   "page": "modules/module_5.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "EL2-05",
+   "t": "La bonne réponse est toujours en premier",
+   "type": "Pédagogie",
+   "prio": "moyenne",
+   "cout": "faible (5 000 à 15 000 tokens)",
+   "constat": "3 questions à trois choix ou plus gardent un ordre fixe avec la bonne réponse en tête (<code>melanger: false</code>). Un élève qui touche le premier bouton a juste à chaque fois.<ul><li>module_1_questions.html : « La pile : » (l. 58) ; « Pendant la recharge, … : » (l. 71)</li><li>module_4_questions.html : « Pendant l'électrolyse, l'énergie électrique est convertie en énergie : » (l. 109)</li></ul>S'y ajoute « Une pile est usée quand : » (série 1). En rejouant 6 fois chaque série, le premier bouton est le bon 42 fois sur 67 pour les questions à trois choix.",
+   "prop": "Laisser le mélange par défaut. Quand un ordre logique est utile (augmente, diminue, ne change pas), garder cet ordre mais ne pas toujours commencer par la bonne réponse.",
+   "ou": "module_1_questions.html, module_4_questions.html",
+   "page": "modules/module_1_questions.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "EL2-06",
+   "t": "« Dépôt de argent », « 1 électrons »",
+   "type": "Présentation",
+   "prio": "basse",
+   "cout": "faible (5 000 à 15 000 tokens)",
+   "constat": "Série 2 : « Dépôt de argent », et dans la correction « 1 électrons d'un côté, 4 de l'autre ».",
+   "prop": "« Dépôt d'argent », « 1 électron d'un côté ».",
+   "ou": "module_2_questions.html, ligne 105 pour le second",
+   "page": "modules/module_2_questions.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  }
+ ]
+};

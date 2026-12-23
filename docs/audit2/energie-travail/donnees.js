@@ -1,0 +1,46 @@
+window.AUDIT = {
+ "dossier": "energie-travail",
+ "serie": "audit2",
+ "titre": "Second audit : Énergie et travail",
+ "date": "23 décembre 2026, branche TSpe",
+ "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>2 propositions</b>, dont 1 de priorité haute.</p>",
+ "verifie": [
+  "Toutes les pages ouvertes à 1280 px et 390 px : pas d'erreur JavaScript, de fichier absent ni de débordement.",
+  "Fiches relues en entier ; textes des pages passés au correcteur orthographique.",
+  "229 questions rejouées automatiquement : bonne réponse, mauvaise réponse, réponse affichée puis ressaisie.",
+  "Séries : 150 tirages par question à calcul, réponse arrondie au nombre de chiffres demandé ; note de 0 / 20 quand on affiche toutes les réponses.",
+  "Calculs écrits dans les corrections refaits par programme, puis vérifiés à la main quand le résultat différait.",
+  "Mise en page à 390 px : textes de figures coupés, superposés ou trop petits.",
+  "<b>Pas contrôlé :</b> cours et exercices non relus ligne à ligne ; téléphone réel, Safari sur iPhone, son et micro, gestes de glisser-déposer un par un."
+ ],
+ "props": [
+  {
+   "id": "ET2-01",
+   "t": "Une réponse bien arrondie est refusée",
+   "type": "Erreur",
+   "prio": "haute",
+   "cout": "faible (5 000 à 15 000 tokens)",
+   "constat": "Série 2, « Calcule son énergie cinétique » : l'application affiche 1,2 × 10<sup>5</sup> J et refuse 1,2 × 10<sup>5</sup> J (valeur 1,157 × 10<sup>5</sup>) ; même chose pour 1,4 × 10<sup>5</sup> J (1,447 × 10<sup>5</sup>). 22 tirages sur 150.",
+   "prop": "Reprendre dans le moteur de l'application la règle déjà en place dans le moteur commun des cours (<code>bienArrondi</code> dans <code>assets/cours.js</code>) : la valeur affichée par « Afficher la réponse » et tout arrondi correct au nombre de chiffres demandé sont acceptés.",
+   "ou": "module_2_questions.html, ligne 35",
+   "page": "modules/module_2_questions.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "ET2-02",
+   "t": "Étiquettes coupées au bord des schémas",
+   "type": "Présentation",
+   "prio": "moyenne",
+   "cout": "faible (5 000 à 15 000 tokens)",
+   "constat": "« α = 180° » est coupé dans le schéma du lancer vers le haut et dans celui de la distance d'arrêt (cours 2c, fiche 2, exercices). Au cours 1e, il manque le bas de la lettre du poids P.",
+   "prop": "Agrandir la zone de dessin (viewBox) du côté coupé.",
+   "ou": "module_2c_cours.html, fiche_2.html, module_4.html, module_1e_cours.html",
+   "page": "modules/module_2c_cours.html",
+   "commit": "",
+   "avant": "captures/02.jpg",
+   "apres": ""
+  }
+ ]
+};

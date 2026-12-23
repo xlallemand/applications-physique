@@ -7,17 +7,17 @@
   'use strict';
   const S = window.SUIVI, zone = document.getElementById('app');
   const NOMS = { 'a-auditer': 'À auditer', 'audit-en-cours': 'Audit commencé', 'choix': 'À toi : choix à faire', 'a-appliquer': 'Modifications à faire', 'a-verifier': 'À toi : avant/après à valider', 'termine': 'Terminé' };
-  const DEBUT = `Dépôt xlallemand/applications-physique, branche ${S.branche} (travaille et pousse dessus). Lis docs/audit/METHODE.md, `;
+  const DEBUT = `Dépôt xlallemand/applications-physique, branche ${S.branche} (travaille et pousse dessus). Lis docs/${S.serie || 'audit'}/METHODE.md, `;
   const par = e => S.apps.filter(a => a.etape === e), noms = l => l.map(a => a.dossier).join(', ');
   const lot = par('a-auditer').slice(0, S.lot), appliquer = par('a-appliquer'), cours = par('audit-en-cours'), toi = par('choix').concat(par('a-verifier'));
   // même ordre que docs/outils/audit/suivi.py
   const suite = appliquer.length ? `Appliquer tes choix : ${noms(appliquer)}` : cours.length ? `Terminer l'audit commencé : ${noms(cours)}` : lot.length ? `Auditer le lot suivant : ${noms(lot)}` : 'Rien à faire pour Claude';
-  const lien = a => a.etape === 'a-auditer' || a.etape === 'audit-en-cours' || window.AUTONOME ? '' : ` · <a href="${a.dossier}/index.html">ouvrir le rapport</a>`;
+  const lien = a => a.etape === 'a-auditer' || a.etape === 'audit-en-cours' || window.AUTONOME || a.rapport === false ? '' : ` · <a href="${a.dossier}/index.html">ouvrir le rapport</a>`;
   const ligne = a => `<tr><td><b>${a.titre}</b><br><span class="au-ou">${a.dossier}${lien(a)}${a.note ? `<br>${a.note}` : ''}</span></td>
     <td><span class="au-eti ${/^À toi/.test(NOMS[a.etape]) ? 'haute' : a.etape === 'a-auditer' ? '' : 'type'}">${NOMS[a.etape]}</span></td>
     <td>${a.etape === 'a-auditer' ? `<button type="button" data-app="${a.dossier}" aria-label="Copier la consigne pour auditer ${a.titre}">Copier</button>` : ''}</td></tr>`;
-  zone.innerHTML = `<h1>Suivi des audits</h1><p class="au-ou">Mis à jour le ${S.maj}, branche ${S.branche}</p>
-    <div class="au-carte"><p><b>${par('termine').length} / ${S.apps.length}</b> applications terminées, ${toi.length} en attente de tes choix.</p>
+  zone.innerHTML = `<h1>${S.titre || 'Suivi des audits'}</h1><p class="au-ou">Mis à jour le ${S.maj}, branche ${S.branche}</p>
+    <div class="au-carte"><p><b>${par('termine').length}\u00a0/\u00a0${S.apps.length}</b> applications terminées, ${toi.length} en attente de tes choix.</p>
       <p><span class="au-lab">Prochaine étape pour Claude.</span> ${suite}</p>
       <div class="au-choix"><button type="button" class="principal" data-app="">Copier la consigne</button></div>
       <p class="au-ou">Colle-la dans n'importe quelle session. Pour tes choix, le texte de « Copier mes choix » d'un rapport suffit, sans rien ajouter.</p></div>

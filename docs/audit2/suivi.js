@@ -1,0 +1,745 @@
+// Suivi du second audit : seule source de l'avancement. Modifier avec AUDIT=audit2 python3 docs/outils/audit/suivi.py (voir METHODE.md)
+window.SUIVI = {
+ "serie": "audit2",
+ "titre": "Suivi du second audit",
+ "branche": "TSpe",
+ "maj": "23/12/2026",
+ "lot": 3,
+ "apps": [
+  {
+   "dossier": "commun",
+   "titre": "Points communs à plusieurs applications",
+   "groupe": "Points communs",
+   "etape": "choix",
+   "prefixe": "GE2",
+   "note": "4 propositions"
+  },
+  {
+   "dossier": "lois-newton",
+   "titre": "Forces et mouvement : lois de Newton",
+   "groupe": "Terminale spécialité",
+   "etape": "termine",
+   "prefixe": "LN2",
+   "note": "Aucun défaut relevé",
+   "rapport": false
+  },
+  {
+   "dossier": "champ-uniforme",
+   "titre": "Mouvement dans un champ uniforme",
+   "groupe": "Terminale spécialité",
+   "etape": "choix",
+   "prefixe": "CU2",
+   "note": "3 propositions, dont 1 de priorité haute"
+  },
+  {
+   "dossier": "energie-travail",
+   "titre": "Énergie et travail",
+   "groupe": "Terminale spécialité",
+   "etape": "choix",
+   "prefixe": "ET2",
+   "note": "2 propositions, dont 1 de priorité haute"
+  },
+  {
+   "dossier": "satellites-planetes",
+   "titre": "Mouvement des satellites et des planètes",
+   "groupe": "Terminale spécialité",
+   "etape": "choix",
+   "prefixe": "SP2",
+   "note": "1 proposition"
+  },
+  {
+   "dossier": "rappels-chimie",
+   "titre": "Rappels de chimie",
+   "groupe": "Terminale spécialité",
+   "etape": "choix",
+   "prefixe": "RC2",
+   "note": "1 proposition"
+  },
+  {
+   "dossier": "nomenclature",
+   "titre": "Nomenclature",
+   "groupe": "Terminale spécialité",
+   "etape": "termine",
+   "prefixe": "NO2",
+   "note": "Rien de propre à cette application ; citée dans « Points communs »",
+   "rapport": false
+  },
+  {
+   "dossier": "analyse-physique",
+   "titre": "Méthodes physiques d'analyse",
+   "groupe": "Terminale spécialité",
+   "etape": "termine",
+   "prefixe": "AP2",
+   "note": "Aucun défaut relevé",
+   "rapport": false
+  },
+  {
+   "dossier": "transformations-acide-base",
+   "titre": "Transformations acide-base",
+   "groupe": "Terminale spécialité",
+   "etape": "choix",
+   "prefixe": "AB2",
+   "note": "2 propositions, dont 1 de priorité haute"
+  },
+  {
+   "dossier": "cinematique",
+   "titre": "Cinématique",
+   "groupe": "Terminale spécialité",
+   "etape": "choix",
+   "prefixe": "CI2",
+   "note": "1 proposition"
+  },
+  {
+   "dossier": "titrages",
+   "titre": "Titrages",
+   "groupe": "Terminale spécialité",
+   "etape": "choix",
+   "prefixe": "TI2",
+   "note": "2 propositions"
+  },
+  {
+   "dossier": "force-acides-bases",
+   "titre": "Force des acides et des bases",
+   "groupe": "Terminale spécialité",
+   "etape": "choix",
+   "prefixe": "FA2",
+   "note": "2 propositions"
+  },
+  {
+   "dossier": "ondes-doppler",
+   "titre": "Ondes sonores et effet Doppler",
+   "groupe": "Terminale spécialité",
+   "etape": "choix",
+   "prefixe": "OD2",
+   "note": "2 propositions"
+  },
+  {
+   "dossier": "diffraction-interferences",
+   "titre": "Diffraction et interférences",
+   "groupe": "Terminale spécialité",
+   "etape": "choix",
+   "prefixe": "DI2",
+   "note": "2 propositions"
+  },
+  {
+   "dossier": "circuit-rc",
+   "titre": "Circuit RC",
+   "groupe": "Terminale spécialité",
+   "etape": "choix",
+   "prefixe": "RCC2",
+   "note": "3 propositions"
+  },
+  {
+   "dossier": "cinetique-chimique",
+   "titre": "Cinétique chimique",
+   "groupe": "Terminale spécialité",
+   "etape": "choix",
+   "prefixe": "CC2",
+   "note": "2 propositions"
+  },
+  {
+   "dossier": "transformations-nucleaires",
+   "titre": "Transformations nucléaires",
+   "groupe": "Terminale spécialité",
+   "etape": "choix",
+   "prefixe": "TN2",
+   "note": "3 propositions"
+  },
+  {
+   "dossier": "thermodynamique",
+   "titre": "Thermodynamique",
+   "groupe": "Terminale spécialité",
+   "etape": "choix",
+   "prefixe": "TH2",
+   "note": "5 propositions"
+  },
+  {
+   "dossier": "equilibre-piles",
+   "titre": "Équilibre chimique et piles",
+   "groupe": "Terminale spécialité",
+   "etape": "choix",
+   "prefixe": "EP2",
+   "note": "3 propositions"
+  },
+  {
+   "dossier": "lunette-astronomique",
+   "titre": "Lunette astronomique",
+   "groupe": "Terminale spécialité",
+   "etape": "choix",
+   "prefixe": "LA2",
+   "note": "2 propositions"
+  },
+  {
+   "dossier": "mecanique-fluides",
+   "titre": "Mouvements d'un fluide",
+   "groupe": "Terminale spécialité",
+   "etape": "choix",
+   "prefixe": "MF2",
+   "note": "2 propositions, dont 1 de priorité haute"
+  },
+  {
+   "dossier": "synthese-organique",
+   "titre": "Synthèse organique",
+   "groupe": "Terminale spécialité",
+   "etape": "termine",
+   "prefixe": "SO2",
+   "note": "Rien de propre à cette application ; citée dans « Points communs »",
+   "rapport": false
+  },
+  {
+   "dossier": "photons",
+   "titre": "Photons et effet photoélectrique",
+   "groupe": "Terminale spécialité",
+   "etape": "choix",
+   "prefixe": "PH2",
+   "note": "4 propositions"
+  },
+  {
+   "dossier": "electrolyse",
+   "titre": "Électrolyse",
+   "groupe": "Terminale spécialité",
+   "etape": "choix",
+   "prefixe": "EL2",
+   "note": "6 propositions, dont 1 de priorité haute"
+  },
+  {
+   "dossier": "lewis",
+   "titre": "Schémas de Lewis",
+   "groupe": "Terminale spécialité",
+   "etape": "termine",
+   "prefixe": "LE2",
+   "note": "Aucun défaut relevé",
+   "rapport": false
+  },
+  {
+   "dossier": "equilibrer-reactions",
+   "titre": "Équilibrer une réaction",
+   "groupe": "Terminale spécialité",
+   "etape": "termine",
+   "prefixe": "ER2",
+   "note": "Aucun défaut relevé",
+   "rapport": false
+  },
+  {
+   "dossier": "dissolution",
+   "titre": "Dissolution d'un solide ionique",
+   "groupe": "Terminale spécialité",
+   "etape": "termine",
+   "prefixe": "DS2",
+   "note": "Aucun défaut relevé (questions non rejouées automatiquement)",
+   "rapport": false
+  },
+  {
+   "dossier": "titrage-ph",
+   "titre": "TP : titrage pH-métrique du Destop",
+   "groupe": "Terminale spécialité",
+   "etape": "termine",
+   "prefixe": "TP2",
+   "note": "Rien de propre à cette application ; citée dans « Points communs »",
+   "rapport": false
+  },
+  {
+   "dossier": "titrage-conductimetrique",
+   "titre": "Titrage conductimétrique",
+   "groupe": "Terminale spécialité",
+   "etape": "termine",
+   "prefixe": "TC2",
+   "note": "Aucun défaut relevé (questions non rejouées automatiquement)",
+   "rapport": false
+  },
+  {
+   "dossier": "bilan-forces",
+   "titre": "Bilan des forces",
+   "groupe": "Terminale spécialité",
+   "etape": "choix",
+   "prefixe": "BF2",
+   "note": "1 proposition"
+  },
+  {
+   "dossier": "travail-force",
+   "titre": "Travail d'une force",
+   "groupe": "Terminale spécialité",
+   "etape": "termine",
+   "prefixe": "TF2",
+   "note": "Aucun défaut relevé (questions non rejouées automatiquement)",
+   "rapport": false
+  },
+  {
+   "dossier": "double-periodicite",
+   "titre": "Double périodicité d'une onde",
+   "groupe": "Terminale spécialité",
+   "etape": "termine",
+   "prefixe": "DP2",
+   "note": "Aucun défaut relevé (questions non rejouées automatiquement)",
+   "rapport": false
+  },
+  {
+   "dossier": "audiogramme",
+   "titre": "Passer un audiogramme",
+   "groupe": "Terminale spécialité",
+   "etape": "termine",
+   "prefixe": "AU2",
+   "note": "Aucun défaut relevé (questions non rejouées automatiquement)",
+   "rapport": false
+  },
+  {
+   "dossier": "oscilloscope",
+   "titre": "Oscilloscope",
+   "groupe": "Terminale spécialité",
+   "etape": "termine",
+   "prefixe": "OS2",
+   "note": "Rien de propre à cette application ; citée dans « Points communs »",
+   "rapport": false
+  },
+  {
+   "dossier": "montage-electrique",
+   "titre": "Réaliser un montage électrique",
+   "groupe": "Terminale spécialité",
+   "etape": "termine",
+   "prefixe": "ME2",
+   "note": "Rien de propre à cette application ; citée dans « Points communs »",
+   "rapport": false
+  },
+  {
+   "dossier": "diagramme-segre",
+   "titre": "Diagramme de Segré",
+   "groupe": "Terminale spécialité",
+   "etape": "termine",
+   "prefixe": "SG2",
+   "note": "Aucun défaut relevé (questions non rejouées automatiquement)",
+   "rapport": false
+  },
+  {
+   "dossier": "decroissance-radioactive",
+   "titre": "Désintégration radioactive",
+   "groupe": "Terminale spécialité",
+   "etape": "termine",
+   "prefixe": "DR2",
+   "note": "Aucun défaut relevé (questions non rejouées automatiquement)",
+   "rapport": false
+  },
+  {
+   "dossier": "gaz-parfait",
+   "titre": "Gaz parfait : PV = nRT",
+   "groupe": "Terminale spécialité",
+   "etape": "termine",
+   "prefixe": "GP2",
+   "note": "Aucun défaut relevé (questions non rejouées automatiquement)",
+   "rapport": false
+  },
+  {
+   "dossier": "oxydoreduction-spe",
+   "titre": "Oxydoréduction",
+   "groupe": "Terminale spécialité",
+   "etape": "termine",
+   "prefixe": "OX2",
+   "note": "Rien de propre à cette application ; citée dans « Points communs »",
+   "rapport": false
+  },
+  {
+   "dossier": "pile",
+   "titre": "Schéma d'une pile",
+   "groupe": "Terminale spécialité",
+   "etape": "termine",
+   "prefixe": "PI2",
+   "note": "Aucun défaut relevé",
+   "rapport": false
+  },
+  {
+   "dossier": "banc-optique",
+   "titre": "Banc d'optique",
+   "groupe": "Terminale spécialité",
+   "etape": "termine",
+   "prefixe": "BO2",
+   "note": "Aucun défaut relevé (questions non rejouées automatiquement)",
+   "rapport": false
+  },
+  {
+   "dossier": "modele-oeil",
+   "titre": "Modèle de l'œil",
+   "groupe": "Terminale spécialité",
+   "etape": "termine",
+   "prefixe": "MO2",
+   "note": "Aucun défaut relevé",
+   "rapport": false
+  },
+  {
+   "dossier": "chromatographie",
+   "titre": "Chromatographie sur couche mince",
+   "groupe": "Terminale spécialité",
+   "etape": "termine",
+   "prefixe": "CM2",
+   "note": "Aucun défaut relevé",
+   "rapport": false
+  },
+  {
+   "dossier": "energie-puissance",
+   "titre": "Chapitre 1 : Énergie et puissance",
+   "groupe": "Terminale STI2D",
+   "etape": "choix",
+   "prefixe": "PU2",
+   "note": "2 propositions"
+  },
+  {
+   "dossier": "piles-accumulateurs",
+   "titre": "Chapitre 2 : Piles et accumulateurs",
+   "groupe": "Terminale STI2D",
+   "etape": "termine",
+   "prefixe": "PA2",
+   "note": "Aucun défaut relevé",
+   "rapport": false
+  },
+  {
+   "dossier": "puissance-active",
+   "titre": "Chapitre 3 : Puissances active et apparente",
+   "groupe": "Terminale STI2D",
+   "etape": "choix",
+   "prefixe": "PT2",
+   "note": "1 proposition"
+  },
+  {
+   "dossier": "transport-electricite",
+   "titre": "Chapitre 4 : Transport et distribution de l'électricité",
+   "groupe": "Terminale STI2D",
+   "etape": "termine",
+   "prefixe": "TE2",
+   "note": "Rien de propre à cette application ; citée dans « Points communs »",
+   "rapport": false
+  },
+  {
+   "dossier": "transferts-thermiques",
+   "titre": "Chapitre 5 : Flux et transferts thermiques",
+   "groupe": "Terminale STI2D",
+   "etape": "choix",
+   "prefixe": "TR2",
+   "note": "2 propositions"
+  },
+  {
+   "dossier": "principe-dynamique",
+   "titre": "Chapitre 6 : Principe fondamental de la dynamique",
+   "groupe": "Terminale STI2D",
+   "etape": "choix",
+   "prefixe": "PD2",
+   "note": "2 propositions"
+  },
+  {
+   "dossier": "energie-cinetique",
+   "titre": "Chapitre 7 : Théorème de l'énergie cinétique",
+   "groupe": "Terminale STI2D",
+   "etape": "choix",
+   "prefixe": "EC2",
+   "note": "1 proposition"
+  },
+  {
+   "dossier": "mouvements-rotation",
+   "titre": "Chapitre 8 : Mouvements de rotation",
+   "groupe": "Terminale STI2D",
+   "etape": "termine",
+   "prefixe": "MR2",
+   "note": "Rien de propre à cette application ; citée dans « Points communs »",
+   "rapport": false
+  },
+  {
+   "dossier": "statique-fluides",
+   "titre": "Chapitre 9 : Statique des fluides",
+   "groupe": "Terminale STI2D",
+   "etape": "choix",
+   "prefixe": "FL2",
+   "note": "2 propositions"
+  },
+  {
+   "dossier": "energie-lumiere",
+   "titre": "Chapitre 10 : Énergie transportée par la lumière",
+   "groupe": "Terminale STI2D",
+   "etape": "choix",
+   "prefixe": "LU2",
+   "note": "2 propositions"
+  },
+  {
+   "dossier": "changements-etat",
+   "titre": "Chapitre 11 : Changements d'état et transferts thermiques",
+   "groupe": "Terminale STI2D",
+   "etape": "choix",
+   "prefixe": "CE2",
+   "note": "2 propositions"
+  },
+  {
+   "dossier": "radioactivite",
+   "titre": "Chapitre 12 : Radioactivité",
+   "groupe": "Terminale STI2D",
+   "etape": "choix",
+   "prefixe": "RA2",
+   "note": "2 propositions"
+  },
+  {
+   "dossier": "energie-nucleaire",
+   "titre": "Chapitre 13 : Énergie nucléaire",
+   "groupe": "Terminale STI2D",
+   "etape": "choix",
+   "prefixe": "NU2",
+   "note": "3 propositions"
+  },
+  {
+   "dossier": "rappels-1ere-sti2d",
+   "titre": "Rappels de 1ère STI2D",
+   "groupe": "Terminale STI2D",
+   "etape": "termine",
+   "prefixe": "RP2",
+   "note": "Aucun défaut relevé",
+   "rapport": false
+  },
+  {
+   "dossier": "combustions",
+   "titre": "Chapitre 14 : Combustions",
+   "groupe": "Terminale STI2D",
+   "etape": "termine",
+   "prefixe": "CO2",
+   "note": "Aucun défaut relevé",
+   "rapport": false
+  },
+  {
+   "dossier": "oxydoreduction-STI2D",
+   "titre": "Chapitre 15 : Oxydoréduction (piles et accumulateurs)",
+   "groupe": "Terminale STI2D",
+   "etape": "choix",
+   "prefixe": "OR2",
+   "note": "1 proposition"
+  },
+  {
+   "dossier": "acides-bases",
+   "titre": "Chapitre 16 : Acides et bases",
+   "groupe": "Terminale STI2D",
+   "etape": "choix",
+   "prefixe": "AC2",
+   "note": "1 proposition"
+  },
+  {
+   "dossier": "spectre-signal",
+   "titre": "Chapitre 17 : Spectre d'un signal périodique",
+   "groupe": "Terminale STI2D",
+   "etape": "choix",
+   "prefixe": "SS2",
+   "note": "2 propositions"
+  },
+  {
+   "dossier": "ondes-sonores",
+   "titre": "Chapitre 18 : Ondes sonores",
+   "groupe": "Terminale STI2D",
+   "etape": "choix",
+   "prefixe": "SN2",
+   "note": "2 propositions, dont 1 de priorité haute"
+  },
+  {
+   "dossier": "ondes-electromagnetiques",
+   "titre": "Chapitre 19 : Ondes électromagnétiques",
+   "groupe": "Terminale STI2D",
+   "etape": "choix",
+   "prefixe": "EM2",
+   "note": "2 propositions"
+  },
+  {
+   "dossier": "atome-ions",
+   "titre": "Atome et ions",
+   "groupe": "Autres applications",
+   "etape": "termine",
+   "prefixe": "AI2",
+   "note": "Aucun défaut relevé",
+   "rapport": false
+  },
+  {
+   "dossier": "avancement-reaction",
+   "titre": "Avancement d'une réaction",
+   "groupe": "Autres applications",
+   "etape": "termine",
+   "prefixe": "AV2",
+   "note": "Aucun défaut relevé",
+   "rapport": false
+  },
+  {
+   "dossier": "calcul-numerique",
+   "titre": "Calcul numérique",
+   "groupe": "Autres applications",
+   "etape": "termine",
+   "prefixe": "CN2",
+   "note": "Aucun défaut relevé",
+   "rapport": false
+  },
+  {
+   "dossier": "classification-periodique",
+   "titre": "Classification périodique",
+   "groupe": "Autres applications",
+   "etape": "termine",
+   "prefixe": "CL2",
+   "note": "Aucun défaut relevé",
+   "rapport": false
+  },
+  {
+   "dossier": "conversions",
+   "titre": "Conversions",
+   "groupe": "Autres applications",
+   "etape": "termine",
+   "prefixe": "CV2",
+   "note": "Aucun défaut relevé (questions non rejouées automatiquement)",
+   "rapport": false
+  },
+  {
+   "dossier": "dilution",
+   "titre": "Dilution d'une solution",
+   "groupe": "Autres applications",
+   "etape": "termine",
+   "prefixe": "DL2",
+   "note": "Aucun défaut relevé (questions non rejouées automatiquement)",
+   "rapport": false
+  },
+  {
+   "dossier": "equations-college",
+   "titre": "Équations du 1er degré",
+   "groupe": "Autres applications",
+   "etape": "termine",
+   "prefixe": "EG2",
+   "note": "Aucun défaut relevé",
+   "rapport": false
+  },
+  {
+   "dossier": "equations-en-physique",
+   "titre": "Équations en physique",
+   "groupe": "Autres applications",
+   "etape": "termine",
+   "prefixe": "EQ2",
+   "note": "Aucun défaut relevé",
+   "rapport": false
+  },
+  {
+   "dossier": "equations-physique-mobile",
+   "titre": "Équations en physique (smartphone)",
+   "groupe": "Autres applications",
+   "etape": "termine",
+   "prefixe": "EPM2",
+   "note": "Rien de propre à cette application ; citée dans « Points communs »",
+   "rapport": false
+  },
+  {
+   "dossier": "forces-vitesse",
+   "titre": "Somme des forces et variation de la vitesse",
+   "groupe": "Autres applications",
+   "etape": "termine",
+   "prefixe": "FV2",
+   "note": "Aucun défaut relevé",
+   "rapport": false
+  },
+  {
+   "dossier": "fractions-college",
+   "titre": "Fractions",
+   "groupe": "Autres applications",
+   "etape": "termine",
+   "prefixe": "FR2",
+   "note": "Aucun défaut relevé",
+   "rapport": false
+  },
+  {
+   "dossier": "lecture-graphique",
+   "titre": "Lecture graphique",
+   "groupe": "Autres applications",
+   "etape": "termine",
+   "prefixe": "LG2",
+   "note": "Rien de propre à cette application ; citée dans « Points communs »",
+   "rapport": false
+  },
+  {
+   "dossier": "lentilles",
+   "titre": "Image par une lentille convergente",
+   "groupe": "Autres applications",
+   "etape": "termine",
+   "prefixe": "LC2",
+   "note": "Rien de propre à cette application ; citée dans « Points communs »",
+   "rapport": false
+  },
+  {
+   "dossier": "nomenclature-1re",
+   "titre": "Nomenclature (Structure des entités organiques)",
+   "groupe": "Autres applications",
+   "etape": "choix",
+   "prefixe": "NP2",
+   "note": "1 proposition"
+  },
+  {
+   "dossier": "periode-frequence",
+   "titre": "Période et fréquence d'un signal",
+   "groupe": "Autres applications",
+   "etape": "termine",
+   "prefixe": "PF2",
+   "note": "Rien de propre à cette application ; citée dans « Points communs »",
+   "rapport": false
+  },
+  {
+   "dossier": "proportionnalite",
+   "titre": "Proportionnalité",
+   "groupe": "Autres applications",
+   "etape": "choix",
+   "prefixe": "PN2",
+   "note": "1 proposition"
+  },
+  {
+   "dossier": "puissances-10",
+   "titre": "Puissances de 10",
+   "groupe": "Autres applications",
+   "etape": "termine",
+   "prefixe": "PX2",
+   "note": "Aucun défaut relevé (questions non rejouées automatiquement)",
+   "rapport": false
+  },
+  {
+   "dossier": "refraction",
+   "titre": "Réfraction et loi de Snell-Descartes",
+   "groupe": "Autres applications",
+   "etape": "termine",
+   "prefixe": "RF2",
+   "note": "Rien de propre à cette application ; citée dans « Points communs »",
+   "rapport": false
+  },
+  {
+   "dossier": "spectres-etoiles",
+   "titre": "Spectres et étoiles",
+   "groupe": "Autres applications",
+   "etape": "termine",
+   "prefixe": "SE2",
+   "note": "Aucun défaut relevé",
+   "rapport": false
+  },
+  {
+   "dossier": "incertitudes",
+   "titre": "Incertitudes de mesure",
+   "groupe": "Autres applications",
+   "etape": "choix",
+   "prefixe": "IN2",
+   "note": "1 proposition"
+  },
+  {
+   "dossier": "incertitudes-sti2d",
+   "titre": "Incertitudes de mesure (STI2D)",
+   "groupe": "Autres applications",
+   "etape": "termine",
+   "prefixe": "IT2",
+   "note": "Aucun défaut relevé",
+   "rapport": false
+  },
+  {
+   "dossier": "incertitudes-1re",
+   "titre": "Incertitudes de mesure (1re spé)",
+   "groupe": "Autres applications",
+   "etape": "choix",
+   "prefixe": "IP2",
+   "note": "2 propositions, dont 1 de priorité haute"
+  },
+  {
+   "dossier": "incertitudes-2de",
+   "titre": "Incertitudes de mesure (2de)",
+   "groupe": "Autres applications",
+   "etape": "termine",
+   "prefixe": "IS2",
+   "note": "Une phrase à corriger, commune avec la version 1re (IP2-02)",
+   "rapport": false
+  }
+ ],
+ "jauge": []
+};

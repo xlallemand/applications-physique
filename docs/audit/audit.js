@@ -3,6 +3,7 @@
    window.AUDIT = { dossier, titre, date, resume (HTML), verifie: [HTML],
      props: [{ id, t (titre), type, prio ('haute' | 'moyenne' | 'basse'), cout,
        constat, prop, ou, page (page à ouvrir), avant, apres (captures), commit, fait (ce qui a été réalisé) }],
+     serie (facultatif : 'audit2' pour le second audit, sinon 'audit'),
      phase (facultatif : 'resultat' pour un second tour de choix, sur les modifications faites) }
    « apres » et « commit » se remplissent une fois la modification faite :
    les deux captures s'affichent alors côte à côte.
@@ -12,7 +13,7 @@
    ============================================================ */
 (function () {
   'use strict';
-  const A = window.AUDIT, CLE = 'audit-' + A.dossier + (A.phase ? '-' + A.phase : ''), zone = document.getElementById('app');
+  const A = window.AUDIT, SERIE = A.serie || 'audit', CLE = SERIE + '-' + A.dossier + (A.phase ? '-' + A.phase : ''), zone = document.getElementById('app');
   let etat = {};
   try { etat = JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) { /* stockage indisponible */ }
   const garder = () => { try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (e) { /* idem */ } };
@@ -43,7 +44,7 @@
       art.className = 'au-carte ' + (c || '');
       art.querySelectorAll('[data-c]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.c === c)));
     });
-    $('compte').textContent = `${n} / ${props.length} propositions traitées`;
+    $('compte').textContent = `${n}\u00a0/\u00a0${props.length} propositions traitées`;
   }
   props.forEach(p => {
     const art = document.getElementById(p.id), t = art.querySelector('textarea');
@@ -65,7 +66,7 @@
   function texte() {
     // la deuxième ligne permet de coller le texte dans n'importe quelle session, sans rien ajouter
     const l = [`Audit ${A.dossier} : ${A.phase ? 'mes choix après modification' : 'mes choix'}`,
-      `(Dépôt xlallemand/applications-physique, branche ${A.branche || 'TSpe'}, travaille et pousse dessus : lis docs/audit/METHODE.md, enregistre ces choix puis applique-les.)`];
+      `(Dépôt xlallemand/applications-physique, branche ${A.branche || 'TSpe'}, travaille et pousse dessus : lis docs/${SERIE}/METHODE.md, enregistre ces choix puis applique-les.)`];
     props.forEach(p => { const e = etat[p.id] || {}; if (e.c || e.m) l.push(`${p.id} : ${e.c ? e.c.toUpperCase() : 'SANS CHOIX'}${e.m ? ' ; ' + e.m.replace(/\s*\n\s*/g, ' / ') : ''}`); });
     return l.join('\n');
   }

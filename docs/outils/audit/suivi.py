@@ -7,11 +7,13 @@ Suivi des audits (docs/audit/suivi.js). Méthode complète : docs/audit/METHODE.
     python3 docs/outils/audit/suivi.py etape DOSSIER ETAPE [--prefixe XX] [--depart HASH] [--note "…"]
     python3 docs/outils/audit/suivi.py choix < choix.txt        # enregistre les choix copiés depuis un ou plusieurs rapports
     python3 docs/outils/audit/suivi.py jauge AVANT APRES "quoi" # consommation hebdomadaire (en %)
+
+Second audit (docs/audit2) : mêmes commandes, précédées de AUDIT=audit2 (rapport.py compris).
 """
 import argparse, datetime, json, os, re, sys
 
 RACINE = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
-AUDIT = os.path.join(RACINE, 'docs', 'audit')
+AUDIT = os.path.join(RACINE, 'docs', os.environ.get('AUDIT', 'audit'))
 SUIVI = os.path.join(AUDIT, 'suivi.js')
 # étape : (libellé, qui doit agir)
 ETAPES = {
