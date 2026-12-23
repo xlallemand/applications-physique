@@ -144,7 +144,7 @@
     ];
   }
   // lignes « m = N₂ / N₁ », « m = U₂ / U₁ », « m = I₁ / I₂ » placées sous le transformateur
-  const formules = (a, b, o) => relations(a, b, o).map(r => l(`${(o && o.m) || 'm'} =`, `<span class="sc-val sc-formule">${r.html}</span>`));
+  const formules = (a, b, o) => relations(a, b, o).map(r => l(`${(o && o.m) || 'm'} =`, `<span class="sc-val sc-formule">${r.html}</span>`));
 
   /* Partie de question (TE.PARTIES 'choix') : laquelle des trois formules utiliser ?
      o = { q, a, b, m, prime, connues: ['U1', 'U2'…], cherche: 'm' | 'I2'…, nomTr: 'T₂', solution }
@@ -168,8 +168,8 @@
     const r = bonnes[0], quoi = ['m'].concat(r.syms).filter(x => connue(x) && x !== o.cherche).map(x => x === 'm' ? mN : SYM(x));
     return {
       type: 'choix', q: o.q || `Laquelle des trois formules ${o.nomTr ? `de ${o.nomTr} ` : ''}utilises-tu pour calculer ${o.cherche === 'm' ? mN : SYM(o.cherche)} ?`,
-      options: R.map(x => ({ id: x.id, label: `${mN} = ${x.html}` })), bonne: r.id, melanger: false, indices,
-      solution: o.solution || `<p>${mN} = ${r.html} : on connaît ${quoi.join(' et ')}, il ne reste qu'une inconnue, ${o.cherche === 'm' ? mN : SYM(o.cherche)}.</p>`,
+      options: R.map(x => ({ id: x.id, label: `${mN} = ${x.html}` })), bonne: r.id, melanger: false, indices,
+      solution: o.solution || `<p>${mN} = ${r.html} : on connaît ${quoi.join(' et ')}, il ne reste qu'une inconnue, ${o.cherche === 'm' ? mN : SYM(o.cherche)}.</p>`,
     };
   }
 
@@ -181,10 +181,10 @@
     const ps = o.puissance || 'S';
     const t = o.titres || ['primaire (entrée)', 'secondaire (sortie)'];
     const et = k => ({ titre: t[k - 1], u: sub('u', k), i: o.i ? sub('i', k) : '',
-      lignes: lignes([[sub('U', k) + ' =', 'U' + k], [sub('I', k) + ' =', 'I' + k], [ps + ' =', ps + k]].concat(k === 2 && o.charge && ps === 'S' ? [['P =', 'P']] : []), val),
-      bas: val['N' + k] !== undefined ? [l(sub('N', k) + ' =', contenu(val['N' + k]))] : undefined });
-    return chaine({ etages: [et(1), et(2)], transfos: [{ nom: o.nom || 'T', lignes: lignes([['m =', 'm']], val), formules: o.formules === false ? undefined : formules(1, 2) }],
-      charge: o.charge ? { nom: o.charge, lignes: lignes([['k =', 'k']], val) } : undefined, aria: o.aria || 'Schéma du transformateur avec les valeurs de l\'énoncé' });
+      lignes: lignes([[sub('U', k) + ' =', 'U' + k], [sub('I', k) + ' =', 'I' + k], [ps + ' =', ps + k]].concat(k === 2 && o.charge && ps === 'S' ? [['P =', 'P']] : []), val),
+      bas: val['N' + k] !== undefined ? [l(sub('N', k) + ' =', contenu(val['N' + k]))] : undefined });
+    return chaine({ etages: [et(1), et(2)], transfos: [{ nom: o.nom || 'T', lignes: lignes([['m =', 'm']], val), formules: o.formules === false ? undefined : formules(1, 2) }],
+      charge: o.charge ? { nom: o.charge, lignes: lignes([['k =', 'k']], val) } : undefined, aria: o.aria || 'Schéma du transformateur avec les valeurs de l\'énoncé' });
   }
 
   // chaîne complète : production — T1 — transport — T2 — distribution — charge (k, η) — puissance utile
@@ -194,12 +194,12 @@
     o = o || {};
     const n = o.n || 3, titres = o.titres || (n === 3 ? ['production', 'transport', 'distribution'] : ['réseau', 'utilisation']);
     const et = k => ({ titre: titres[k - 1], u: sub('u', k),
-      lignes: lignes([[sub('U', k) + ' =', 'U' + k], [sub('I', k) + ' =', 'I' + k], ['S =', 'S' + k]].concat(k === n ? [['P =', 'P']] : []), val) });
+      lignes: lignes([[sub('U', k) + ' =', 'U' + k], [sub('I', k) + ' =', 'I' + k], ['S =', 'S' + k]].concat(k === n ? [['P =', 'P']] : []), val) });
     const tr = k => n === 2
-      ? { nom: 'T', lignes: lignes([['m =', 'm']], val), formules: formules(1, 2) }
-      : { nom: sub('T', k), lignes: lignes([[sub('m', k) + ' =', 'm' + k]], val), formules: formules(k, k + 1, { m: sub('m', k), prime: k > 1 }) };
-    const ch = lignes([['k =', 'k'], ['η =', 'eta']], val);
-    const so = lignes([[sub('P', 'u') + ' =', 'Pu']], val), pe = lignes([[sub('P', 'perdue') + ' =', 'Pp']], val);
+      ? { nom: 'T', lignes: lignes([['m =', 'm']], val), formules: formules(1, 2) }
+      : { nom: sub('T', k), lignes: lignes([[sub('m', k) + ' =', 'm' + k]], val), formules: formules(k, k + 1, { m: sub('m', k), prime: k > 1 }) };
+    const ch = lignes([['k =', 'k'], ['η =', 'eta']], val);
+    const so = lignes([[sub('P', 'u') + ' =', 'Pu']], val), pe = lignes([[sub('P', 'perdue') + ' =', 'Pp']], val);
     return chaine({
       etages: Array.from({ length: n }, (x, k) => et(k + 1)),
       transfos: Array.from({ length: n - 1 }, (x, k) => tr(k + 1)),
