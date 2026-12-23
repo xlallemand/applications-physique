@@ -130,9 +130,9 @@ function qCellules() {
   const [q, bonne, sol] = hasard([
     ['Quelle cellule a le meilleur rendement ?', 'mono', 'Le monocristallin : 14 à 16 %.'],
     ['Quelle cellule coûte le moins cher à fabriquer ?', 'amo', 'L\'amorphe (+), mais son rendement est faible (5 à 7 %).'],
-    ['Quelle cellule est le meilleur compromis entre prix et rendement ?', 'multi', 'Le multicristallin : rendement moyen (12 à 14 %), coût moyen ; c\'est d\'ailleurs le plus répandu (45 %).'],
+    ['Quelle cellule est le meilleur compromis entre prix et rendement ?', 'multi', 'Le multicristallin : rendement moyen (12 à 14 %), coût moyen.'],
   ]);
-  return { theme: 'Technologies de cellules', enonce: `<p>Voici les trois principales technologies de cellules photovoltaïques.</p>${tab}`,
+  return { theme: 'Technologies de cellules', enonce: `<p>Voici trois technologies de cellules photovoltaïques (données anciennes, années 2010).</p>${tab}`,
     parties: [fq.choix(q, opts, bonne, { melanger: false, indice: 'Lis la bonne ligne du tableau : rendement, coût, ou les deux à la fois.', solution: `<p>${sol}</p>` })] };
 }
 
