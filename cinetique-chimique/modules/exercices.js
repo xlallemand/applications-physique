@@ -1,6 +1,6 @@
 /* ============================================================
    Exercices du module 5 (application « Cinétique chimique ») : les exercices 1 à 28
-   de la feuille, même ordre, même numérotation, guidés question par question avec la
+   de la feuille, même ordre, même numérotation, et un exercice P (programme Python), guidés question par question avec la
    correction du professeur (toujours disponible).
 
    Chaque exercice : { id, groupe, titre, desc, contexte (HTML), parties: [p] ou () => [p] } ;
@@ -79,6 +79,7 @@
   const E15 = { t: [0, 5, 10, 20, 30, 40, 50, 60], c: [250, 210, 176, 125, 89, 62, 43, 31] };
   E15.v = E15.c.slice(0, -1).map((x, i) => (x - E15.c[i + 1]) / (E15.t[i + 1] - E15.t[i]));
   E15.k = E15.c.slice(0, -1).reduce((s, x, i) => s + E15.v[i] * x, 0) / E15.c.slice(0, -1).reduce((s, x) => s + x * x, 0);
+  const EP = { k: 6.2 / 200 };      // ex. P : coefficient directeur lu avec le point M(200 ; 6,2)
   const E16 = { nS: 1.0e-1 * 60.0e-3, nI: 1.0e-1 * 40.0e-3, V: .100 }; E16.xf = E16.nI / 2; E16.cf = E16.xf / E16.V; E16.A = [80, 18]; E16.v0 = E16.A[1] * 1e-3 / E16.A[0]; // pente des mesures entre 0 et 40 s (la correction : 20 / 80)
   const E17 = { A: [0, 105], B: [20, 0], A2: [10, 62], B2: [20, 37], LA: [13, -3.0], LB: [29, -4.0] };
   E17.v0 = (E17.A[1] - E17.B[1]) / 20; E17.v15 = (E17.A2[1] - E17.B2[1]) / 10; E17.k = (E17.LA[1] - E17.LB[1]) / (E17.LB[0] - E17.LA[0]);
@@ -127,6 +128,9 @@
     textes: [{ x: 6, y: .2 * Math.pow(2, -.3), t: 'A', coul: COUL.R, dx: 4, dy: -6 }, { x: 6, y: .1 * Math.pow(2, -.3), t: 'B', coul: COUL.B, dx: 4, dy: 16 }],
     aria: 'Concentration en arsenic(III) : A part de 0,20 et B de 0,10 mol/L' });
   const fig15 = () => G({ x: [0, 300, 50, '[N_2O_5] (mmol/L)'], y: [0, 10, 2, 'v (mmol/L/min)'], sous: [5, 4], courbes: [{ pts: E15.c.slice(0, -1).map((c, i) => [c, E15.v[i]]), coul: ENCRE }], aria: 'Vitesse de disparition en fonction de la concentration : points alignés' });
+  // ex. P : graphique obtenu avec le programme, droite d'équation v = k c et point M de cette droite
+  const figP = () => G({ x: [0, 300, 50, '[N_2O_5] (mmol/L)'], y: [0, 10, 2, 'v (mmol/L/min)'], sous: [5, 4], courbes: [{ pts: E15.c.slice(0, -1).map((c, i) => [c, E15.v[i]]), coul: ENCRE }, { f: c => EP.k * c, coul: COUL.R, ep: 1.8 }],
+    points: [{ x: 200, y: EP.k * 200, coul: COUL.repere }], textes: [{ x: 200, y: EP.k * 200, t: 'M', coul: COUL.repere, dx: -8, dy: -10 }], aria: 'Vitesse en fonction de la concentration : points proches d\'une droite passant par l\'origine et par M (200 ; 6,2)' });
   const fig16 = () => G(tangente({ x: [0, 160, 20, 't (s)'], y: [0, 24, 4, '[I_2] (mmol/L)'], sous: [4, 4], courbes: [{ pts: courbeEx('ex16').pts, coul: COUL.P }, { f: CCH.fonctionCourbe(courbeEx('ex16')), coul: COUL.P }], aria: 'Concentration en diiode et tangente à l\'origine' }, [0, 0], E16.A, ['O', 'A']));
   const fig17 = () => G(tangente(tangente({ x: [0, 40, 5, 't (h)'], y: [0, 120, 20, '[RBr] (mmol/L)'], sous: [5, 4], courbes: [{ pts: courbeEx('ex17').pts, coul: COUL.R }, { f: CCH.fonctionCourbe(courbeEx('ex17')), coul: COUL.R }], aria: 'Concentration en RBr et tangentes à 0 et 15 h' }, E17.A, E17.B, ['A', 'B']), E17.A2, E17.B2, ['A\'', 'B\'']));
   const fig17b = () => G({ x: [0, 35, 5, 't (h)'], y: [-4.5, 0, .5, 'ln([RBr])'], sous: [5, 5], fmtY: v => fmt(+v.toFixed(1)),
@@ -145,7 +149,16 @@
     { id: 'facteurs', titre: 'Catalyse et facteurs cinétiques' },
     { id: 'vitesse', titre: 'Vitesses volumiques et ordre 1' },
     { id: 'meca', titre: 'Mécanismes réactionnels' },
+    { id: 'python', titre: 'Programme Python (en plus de la feuille)' },
   ];
+
+  /* programme Python de l'exercice P : lignes numérotées, « … » = à compléter.
+     prog(debut, fin) : lignes affichées (toutes par défaut) ; py(code) : une ligne de code dans un choix */
+  const LIGNES = ['import matplotlib.pyplot as plt', '# t en min, c en mmol/L', 't = [0, 5, 10, 20, 30, 40, 50, 60]', 'c = [250, 210, 176, 125,', '     89, 62, 43, 31]', 'v = []    # vitesses', 'cv = []   # concentrations',
+    'for i in range(len(t) - 1):', '    v.append(……………)', '    cv.append(c[i])', 'plt.plot(……, ……, "o")', 'plt.show()'];
+  const espaces = s => s.replace(/\u00a0/g, ' ');       // un programme ne contient que des espaces ordinaires
+  const prog = (debut = 1, fin = LIGNES.length) => `<div class="cch-prog"><pre tabindex="0" aria-label="Programme Python"><code>${LIGNES.slice(debut - 1, fin).map((l, i) => `<span class="cch-prog-n">${debut + i}</span>${espaces(l).replace(/#.*/, x => `<span class="cch-prog-com">${x}</span>`)}`).join('\n')}</code></pre></div>`;
+  const py = s => `<code class="cch-code">${espaces(s)}</code>`;
 
   const EXERCICES = [
     /* ---------- 1 ---------- */
@@ -443,6 +456,31 @@
         choix('e. « S » signifie substitution. Pourquoi ?', [['a', 'Cl est remplacé par OH'], ['b', 'une liaison double se forme'], ['c', 'la molécule se coupe en deux']], 'a', '<p>Le groupe OH prend la place de Cl sur le carbone.</p>', { indices: { b: 'Ce serait une élimination.', c: 'Un groupe part, mais un autre prend sa place.' } }),
         choix('f. « 1 » signifie monomoléculaire : quel acte ne fait intervenir qu\'un seul réactif ?', [['a', 'l\'étape 1 (rupture de C–Cl)'], ['b', 'l\'étape 2']], 'a', '<p>L\'étape 1, la plus difficile, ne fait intervenir que (CH<sub>3</sub>)<sub>3</sub>C–Cl.</p>', { indices: { b: 'L\'étape 2 fait intervenir deux réactifs : le carbocation et HO<sup>−</sup>.' } }),
         choix('g. « N » signifie nucléophile. Quelle espèce l\'est ?', [['a', 'HO<sup>−</sup>, attiré par le carbone chargé +'], ['b', '(CH<sub>3</sub>)<sub>3</sub>C<sup>+</sup>'], ['c', 'Cl<sup>−</sup>']], 'a', '<p>Un nucléophile est riche en électrons et attiré par les espèces chargées positivement : HO<sup>−</sup>.</p>', { indices: { b: 'Il porte une charge + : c\'est l\'accepteur de doublet, l\'électrophile.', c: 'Cl<sup>−</sup> est le groupe qui part, pas celui qui vient se lier.' } }),
+      ] },
+    /* ---------- P : capacité numérique du programme (vitesse volumique, puis relation entre v et la concentration) ---------- */
+    { id: 'P', groupe: 'python', titre: 'Vitesse et concentration avec Python', desc: 'Compléter le programme, choisir quoi tracer, lire le graphique',
+      contexte: `<p>On étudie la décomposition du pentaoxyde de diazote N<sub>2</sub>O<sub>5</sub>. Ce programme calcule la vitesse volumique de disparition à partir des mesures, puis trace un graphique. Il reste à compléter les lignes 9 et 11.</p>${prog()}
+        <p>${py('t[i]')} désigne une date et ${py('c[i]')} la concentration en N<sub>2</sub>O<sub>5</sub> à cette date.</p>`,
+      parties: [
+        choix(`1. Quelle est la valeur de ${py('c[0]')} ?${prog(3, 5)}`, [['a', '250'], ['b', '0'], ['c', '210']], 'a', '<p>En Python, la première valeur d\'une liste porte le numéro 0 : c\'est la concentration à t = 0.</p>',
+          { indices: { b: `0 est le numéro de la valeur, pas la valeur. C'est aussi ${py('t[0]')}.`, c: `C'est ${py('c[1]')} : la numérotation commence à 0.` } }),
+        choix(`2. Combien de vitesses cette boucle calcule-t-elle ?${prog(8, 9)}`, [['a', '7'], ['b', '8'], ['c', '1']], 'a', `<p>${py('len(t)')} vaut 8 (8 dates). La boucle est donc répétée 8 − 1 = 7 fois : une vitesse entre deux dates voisines.</p>`,
+          { indices: { b: 'Il y a 8 dates, mais une vitesse se calcule entre deux dates voisines.', c: `${py('- 1')} s'applique au nombre de dates : 8 − 1.` } }),
+        choix(`3. Ligne 9 : quelle expression calcule la vitesse volumique de disparition entre deux dates voisines ?${prog(8, 9)}`,
+          [['a', py('-(c[i+1] - c[i]) / (t[i+1] - t[i])')], ['b', py('(c[i+1] - c[i]) / (t[i+1] - t[i])')], ['c', py('-(t[i+1] - t[i]) / (c[i+1] - c[i])')], ['d', py('c[i] / t[i]')]], 'a',
+          '<p>Vitesse volumique de disparition : l\'opposé de la variation de concentration, divisé par la durée.</p>',
+          { indices: { b: 'La concentration diminue : tu obtiendrais des vitesses négatives.', c: 'La variation de concentration se place au numérateur, la durée au dénominateur.', d: 'Il faut des variations entre deux dates. Et pour t = 0, le programme diviserait par 0.' } }),
+        nombre(`4. Quelle valeur contient ${py('v[3]')} ?${prog(3, 5)}`, 'v[3] =', E15.v[3], MLM, demo(['> i = 3 : entre t = 20 min et t = 30 min', 'v = − (89 − 125) / (30 − 20)', `= 3,6 ${MLM}`]),
+          { indice: `Pour i = 3, on utilise ${py('c[3]')}, ${py('c[4]')}, ${py('t[3]')} et ${py('t[4]')}. Compte à partir de 0.` }),
+        choix('5. Ligne 11 : on veut d\'abord tracer la concentration en fonction du temps. Que faut-il écrire ?', [['a', py('plt.plot(t, c, "o")')], ['b', py('plt.plot(c, t, "o")')], ['c', py('plt.plot(t, v, "o")')]], 'a', `<p>${py('plt.plot(x, y, "o")')} place d'abord les abscisses, puis les ordonnées. ${py('"o"')} dessine des points.</p>`,
+          { indices: { b: 'Les abscisses s\'écrivent en premier : ce serait le temps en fonction de la concentration.', c: `${py('v')} contient les vitesses. De plus, ${py('t')} a 8 valeurs et ${py('v')} en a 7 : le programme s'arrête sur une erreur.` } }),
+        choix(`6. On veut maintenant savoir si la vitesse est proportionnelle à la concentration. Que faut-il écrire à la ligne 11 ?${prog(6, 11)}`, [['a', py('plt.plot(cv, v, "o")')], ['b', py('plt.plot(t, c, "o")')], ['c', py('plt.plot(v, t, "o")')]], 'a',
+          `<p>On trace la vitesse en fonction de la concentration. ${py('cv')} contient la concentration au début de chaque intervalle : autant de valeurs que ${py('v')}.</p>`,
+          { indices: { b: 'Ce graphique ne montre pas la vitesse.', c: 'Il faut la vitesse en ordonnée et la concentration en abscisse : le temps n\'intervient pas.' } }),
+        choix(`7. Le graphique obtenu est ci-dessous. On y a ajouté une droite qui passe au plus près des points. Que peut-on conclure ?${figP()}`, [['a', 'la vitesse est proportionnelle à la concentration'], ['b', 'la vitesse ne dépend pas de la concentration'], ['c', 'la vitesse diminue quand la concentration augmente']], 'a',
+          '<p>Les points sont proches d\'une droite qui passe par l\'origine : v = k [N<sub>2</sub>O<sub>5</sub>]. La réaction est d\'ordre 1 par rapport à N<sub>2</sub>O<sub>5</sub>.</p>',
+          { indices: { b: 'La droite serait horizontale.', c: 'La droite monte : la vitesse augmente avec la concentration.' } }),
+        nombre('8. La droite passe par l\'origine et par le point M(200 ; 6,2). Calculer la constante de vitesse k.', 'k =', EP.k, 'min<sup>−1</sup>', demo(['v = k [N<sub>2</sub>O<sub>5</sub>]', 'donc k = v / [N<sub>2</sub>O<sub>5</sub>]', '= 6,2 / 200', '= 0,031 min<sup>−1</sup>'])),
       ] },
   ];
 

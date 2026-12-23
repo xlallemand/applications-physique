@@ -770,7 +770,7 @@
         { nom: 'Sites donneurs et accepteurs', slug: 'sites', cours: 'module_4c_cours', noms: { cours: 'Cours : sites donneurs et accepteurs' } },
         { nom: 'Atelier', simulation: 'module_4_simulation', noms: { simulation: 'Atelier : dessiner les flèches courbes' } },
         { nom: 'Mécanismes', questions: 'module_4_questions' }] },
-    { n: 5, titre: 'Exercices', desc: 'Les exercices 1 à 28 de la feuille, guidés pas à pas', exercices: 'module_5', exNom: 'Exercices 1 à 28', nbEx: 28 },
+    { n: 5, titre: 'Exercices', desc: 'Les exercices 1 à 28 de la feuille, guidés pas à pas, et un programme Python à compléter', exercices: 'module_5', exNom: 'Exercices 1 à 28 et P', nbEx: 29 },
   ];
   window.SOM.init({ nom: 'Cinétique chimique', id: 'cinetique-chimique', cleEx: 'cinetique-chimique-exercices', plan: PLAN });
   const menu = cle => window.SOM.menu(cle);

@@ -728,3 +728,12 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ph-faites { background: var(--paper); border-radius: 14px; padding: 10px 14px; margin-bottom: 14px; }
 .ph-faites summary { cursor: pointer; font-weight: 700; color: var(--ink-2); min-height: 28px; }
 .ph-faites[open] summary { margin-bottom: 8px; }
+
+/* ---------- programme Python (exercice P) ---------- */
+.cch-prog { background: var(--sheet); border: 1.5px solid var(--paper-3); border-radius: 14px; margin: 10px 0; overflow: hidden; }
+.cch-prog pre { margin: 0; padding: 10px 12px; overflow-x: auto; -webkit-overflow-scrolling: touch; font: 500 .84rem/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--ink); }
+.cch-prog code, .cch-code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.cch-prog-n { display: inline-block; width: 1.4em; margin-right: .7em; text-align: right; color: var(--ink-2); user-select: none; }
+.cch-prog-com { color: var(--accent-ink); }
+.cch-code { font-size: .9em; overflow-wrap: anywhere; }
+@media (max-width: 519px) { .cch-prog pre { font-size: .75rem; padding: 10px 8px; } }
