@@ -32,7 +32,8 @@
    Cours 3b : protection et synthèse multi-étapes.
    1. Protection / déprotection : 3-hydroxybutanal → acide 3-hydroxybutanoïque ; KMnO4 oxyderait aussi
       le groupe hydroxyle (cétone) ; protection par estérification, oxydation, déprotection (hydrolyse)
-   2. Synthèse multi-étapes : éthanol → acide éthanoïque (oxydoréduction) → chlorure d'éthanoyle
+   2. Modification de la chaîne carbonée : R–Cl + CN⁻ → R–CN + Cl⁻ (un atome de carbone de plus)
+   3. Synthèse multi-étapes : éthanol → acide éthanoïque (oxydoréduction) → chlorure d'éthanoyle
       (SOCl2, substitution) → N-méthyléthanamide (méthanamine, substitution)
       (le résumé du cours écrit « N-méthylméthanamide » ; la figure montre CH3–CO–NH–CH3, le N-méthyléthanamide)
    ============================================================ */
@@ -60,9 +61,35 @@ function etape1(c_) {
   return carte;
 }
 
-/* ---------- 2. Synthèse multi-étapes ---------- */
+/* ---------- 2. Modifier la chaîne carbonée ---------- */
+function etapeChaine(c_) {
+  const carte = c_.carte('2. Modifier la chaîne carbonée');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Une étape de synthèse peut modifier trois choses :</p>
+      <ul class="er-liste"><li>un <b>groupe caractéristique</b> : le nombre d'atomes de carbone de la chaîne ne change pas ;</li>
+        <li>la <b>chaîne carbonée</b> : elle gagne ou perd des atomes de carbone ;</li>
+        <li>une <b>polymérisation</b> : un très grand nombre de molécules se lient (cours suivant).</li></ul>
+      <div class="cle"><p><b class="cle-titre">Reconnaître.</b> On compte les atomes de carbone de la chaîne avant et après. L'ion cyanure CN<sup>−</sup> allonge la chaîne d'<b>un</b> atome de carbone : R–Cl + CN<sup>−</sup> → R–CN + Cl<sup>−</sup>.</p></div>
+    </div>
+    ${exemple(`${R([{ s: 'CCCCl', nom: '1-chloropropane' }, '+', { t: 'CN<sup>−</sup>' }, '→', { s: 'CCCC#N', nom: 'butanenitrile' }, '+', { t: 'Cl<sup>−</sup>' }])}
+      ${demo(['Avant : 3 atomes de carbone.', 'Après : 4 atomes de carbone.', '> La chaîne carbonée est modifiée : elle s\'allonge d\'un atome de carbone.'])}`)}`);
+  // tirage : chaîne modifiée ou seulement le groupe caractéristique
+  const [termes, bonne, av, ap, q] = COURS.hasard([
+    [[{ s: 'CCBr', nom: 'bromoéthane' }, '+', { t: 'CN<sup>−</sup>' }, '→', { s: 'CCC#N', nom: 'propanenitrile' }, '+', { t: 'Br<sup>−</sup>' }], 'c', 2, 3, 'l\'ion cyanure a apporté un atome de carbone'],
+    [[{ s: 'CCCCCl', nom: '1-chlorobutane' }, '+', { t: 'CN<sup>−</sup>' }, '→', { s: 'CCCCC#N', nom: 'pentanenitrile' }, '+', { t: 'Cl<sup>−</sup>' }], 'c', 4, 5, 'l\'ion cyanure a apporté un atome de carbone'],
+    [[{ s: 'CCCO', nom: 'propan-1-ol' }, { fleche: 'MnO<sub>4</sub><sup>−</sup>, H<sup>+</sup>' }, { s: 'CCC(=O)O', nom: 'acide propanoïque' }], 'g', 3, 3, 'seul le groupe hydroxyle est devenu un groupe carboxyle'],
+  ]);
+  c_.aToi(carte, [
+    { titre: 'Groupe ou chaîne ?', parties: [
+      { type: 'choix', q: `${R(termes)}<p>Cette étape modifie :</p>`, options: [o('c', 'la chaîne carbonée'), o('g', 'seulement un groupe caractéristique')], bonne, colonne: true, melanger: false,
+        indice: 'Compte les atomes de carbone de la chaîne avant et après.', solution: `<p>${av} atomes de carbone avant, ${ap} après : ${q}.</p>` }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 3. Synthèse multi-étapes ---------- */
 function etape2(c_) {
-  const carte = c_.carte('2. Une synthèse en plusieurs étapes');
+  const carte = c_.carte('3. Une synthèse en plusieurs étapes');
   c_.ajouter(carte, `<div class="cours-bloc">
       <p>Pour aller d'une molécule de départ à la molécule cible, on cherche dans une <b>banque de réactions</b> celles qui transforment, une à une, les groupes caractéristiques.</p>
       <div class="cle"><p>Méthode : comparer le départ et la cible (chaîne carbonée, groupes caractéristiques), puis remonter ou descendre étape par étape ; vérifier qu'aucune réaction ne touche un autre groupe (sinon : protection).</p></div>
@@ -84,13 +111,14 @@ function etape2(c_) {
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
   c_.ajouter(carte, `<div class="cle"><p><b>Protection</b> : quand une réaction toucherait aussi un groupe à garder, on le transforme d'abord (ex. hydroxyle → ester), on fait la réaction, puis on <b>déprotège</b>.</p></div>
+    <div class="cle"><p><b>Chaîne carbonée</b> : elle est modifiée si le nombre d'atomes de carbone change (R–Cl + CN<sup>−</sup> → R–CN + Cl<sup>−</sup> : un de plus).</p></div>
     <div class="cle"><p><b>Synthèse multi-étapes</b> : une suite de réactions choisies dans une banque ; chaque étape a sa catégorie (éthanol → acide éthanoïque → chlorure d'éthanoyle → N-méthyléthanamide : oxydoréduction, substitution, substitution).</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3c_cours.html">Cours : polymères et chimie verte →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#protection">Fiche récapitulative</a></div>`);
   return carte;
 }
 
-new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+new COURS.Cours(document.getElementById('etapes'), [etape1, etapeChaine, etape2, aRetenir]);
 SOR.menu('module_3b_cours');
 </script>
 </body>

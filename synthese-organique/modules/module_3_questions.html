@@ -26,7 +26,7 @@
    5. pourquoi protéger un groupe                   6. groupe à protéger dans une synthèse
    7. ordre des étapes (protection, réaction, déprotection)
    8. utilisation atomique (calcul)                 9. monomère et motif
-   10. procédé le plus « vert »
+   10. procédé le plus « vert »        11. groupe, chaîne carbonée ou polymérisation
    ============================================================ */
 const { o, fq, fmt, cs, fr, demo, proche, hasard, GMOL, reaction: R, optionsCat } = SOR;
 const NB = '\u00a0';
@@ -67,6 +67,21 @@ function etape() {
     [['CC(Cl)C(C)C(C)O', 'A'], ['CC=C(C)C(C)O', 'D'], 'HO<sup>−</sup>, Δ', 'elimination', 'HCl est éliminé, une double liaison apparaît : élimination.'],
   ]);
   return cat('Étape d\'une synthèse', [{ s: de[0], nom: de[1] }, { fleche: cond }, { s: vers[0], nom: vers[1] }], bonne, sol);
+}
+// que modifie l'étape : un groupe caractéristique, la chaîne carbonée, ou est-ce une polymérisation ?
+function modification() {
+  const [termes, bonne, sol] = hasard([
+    [[{ s: 'CCCl', nom: 'chloroéthane' }, '+', { t: 'CN<sup>−</sup>' }, '→', { s: 'CCC#N', nom: 'propanenitrile' }, '+', { t: 'Cl<sup>−</sup>' }], 'c', '2 atomes de carbone avant, 3 après : la chaîne s\'est allongée.'],
+    [[{ s: 'CCCCBr', nom: '1-bromobutane' }, '+', { t: 'CN<sup>−</sup>' }, '→', { s: 'CCCCC#N', nom: 'pentanenitrile' }, '+', { t: 'Br<sup>−</sup>' }], 'c', '4 atomes de carbone avant, 5 après : la chaîne s\'est allongée.'],
+    [[{ s: 'CCCO', nom: 'propan-1-ol' }, '+', { t: 'HBr' }, '→', { s: 'CCCBr', nom: '1-bromopropane' }, '+', H2O], 'g', '3 atomes de carbone avant et après : seul le groupe hydroxyle a été remplacé.'],
+    [[{ s: 'CC(C)=O', nom: 'propanone' }, { fleche: 'NaBH<sub>4</sub>' }, { s: 'CC(C)O', nom: 'propan-2-ol' }], 'g', '3 atomes de carbone avant et après : seul le groupe carbonyle a changé.'],
+    [[{ t: 'n CH<sub>2</sub>=CH<sub>2</sub>', nom: 'éthylène' }, '→', { t: '–(CH<sub>2</sub>–CH<sub>2</sub>)<sub>n</sub>–', nom: 'polyéthylène' }], 'p', 'Un grand nombre n de molécules identiques se lient : polymérisation.'],
+  ]);
+  return { theme: 'Groupe ou chaîne carbonée', parties: [fq.choix(`${R(termes)}<p>Cette étape est une modification :</p>`,
+    [o('g', 'de groupe caractéristique seulement'), o('c', 'de la chaîne carbonée'), o('p', 'par polymérisation')], bonne, { melanger: false, colonne: true,
+      indices: { g: bonne === 'c' ? 'Compte les atomes de carbone avant et après : le nombre change.' : 'Regarde le coefficient n : combien de molécules se lient ?',
+        c: bonne === 'g' ? 'Compte les atomes de carbone avant et après : le nombre ne change pas.' : 'La chaîne n\'est pas allongée d\'un ou deux atomes : un très grand nombre de molécules se lient.',
+        p: 'Dans une polymérisation, un très grand nombre n de molécules se lient entre elles.' }, solution: `<p>${sol}</p>` })] };
 }
 function pourquoi() {
   return { theme: 'Protection', parties: [fq.choix('Dans une synthèse, on protège un groupe caractéristique quand :', [o('b', 'la réaction prévue transformerait aussi ce groupe, qui doit rester'), o('r', 'on veut augmenter la vitesse de la réaction'), o('c', 'ce groupe est le seul à réagir')], 'b', { colonne: true,
@@ -129,7 +144,7 @@ SOR.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 3 · QUESTIONS', titre: 'Stratégies de synthèse',
   intro: '<p class="er-contexte">Catégories de réactions, protection d\'un groupe, synthèse multi-étapes, polymères et chimie verte. Les questions changent à chaque série.</p>',
-  questions: () => [cat1(), cat2(), cat3(), etape(), pourquoi(), quelGroupe(), ordre(), ua(), motif(), vert()],
+  questions: () => [cat1(), cat2(), cat3(), etape(), modification(), pourquoi(), quelGroupe(), ordre(), ua(), motif(), vert()],
   revoir: { href: 'module_3a_cours.html', label: 'Revoir le cours' },
   suite: { href: 'fiche_3.html', label: 'Fiche récapitulative →' },
 });
