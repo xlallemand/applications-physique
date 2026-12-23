@@ -505,7 +505,7 @@
         <button type="button" class="btn-secondary at-z-pm" data-d="-1" aria-label="Z moins 1">${MOINS}</button>
         <span class="at-z-val"><span>Z = <b data-a="zv"></b></span><span class="at-z-nom" data-a="zn"></span></span>
         <button type="button" class="btn-secondary at-z-pm" data-d="1" aria-label="Z plus 1">+</button></div>
-      <div class="at-grille" role="group" aria-label="Éléments de Z = 1 à 18">${ATOME.ELEMENTS.slice(1, 19).map(e => `<button type="button" class="at-g-b" data-z="${e.Z}" aria-pressed="false" aria-label="${e.nom}, Z = ${e.Z}"><small>${e.Z}</small>${e.sym}</button>`).join('')}</div>`;
+      <div class="at-grille" role="group" aria-label="Éléments de Z = 1 à 18">${ATOME.ELEMENTS.slice(1, 19).map(e => `<button type="button" class="at-g-b" data-z="${e.Z}" aria-pressed="false" aria-label="${e.nom}, Z = ${e.Z}"><small>${e.Z}</small>${e.sym}</button>`).join('')}</div>`;
     let Z = 1;
     function montrer(z) {
       Z = z;
