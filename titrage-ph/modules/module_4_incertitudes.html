@@ -176,8 +176,8 @@ function compat(id, cref, t) {
       const d = document.createElement('div');
       d.innerHTML = `<p class="tph-etape-t" style="margin-top:8px !important">Le résultat est-il compatible avec ${t}${NB}%${NB}?</p>`;
       zr.appendChild(d);
-      TPH.qcm(d, [{ html: 'compatible', juste: x <= 2, diag: x <= 2 ? `${cs(x, 2)} ≤ 2.` : `${cs(x, 2)} > 2${NB}: l’écart est trop grand devant u(t).` },
-                  { html: 'non compatible', juste: x > 2, diag: x > 2 ? `${cs(x, 2)} > 2.` : `${cs(x, 2)} ≤ 2${NB}: l’écart est petit devant u(t).` }], () => {
+      TPH.qcm(d, Object.assign([{ html: 'compatible', juste: x <= 2, diag: x <= 2 ? `${cs(x, 2)} ≤ 2.` : `${cs(x, 2)} > 2${NB}: l’écart est trop grand devant u(t).` },
+                  { html: 'non compatible', juste: x > 2, diag: x > 2 ? `${cs(x, 2)} > 2.` : `${cs(x, 2)} ≤ 2${NB}: l’écart est petit devant u(t).` }], { ordre: true }), () => {
         const b = document.createElement('button'); b.type = 'button'; b.className = 'btn-primary tph-btn'; b.textContent = 'Continuer →'; b.style.marginTop = '8px';
         b.addEventListener('click', suite); d.appendChild(b); TITRAGE.ui.defiler(b);
       });

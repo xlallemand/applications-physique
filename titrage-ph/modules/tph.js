@@ -9,7 +9,7 @@
    TPH.config(prise)                 configuration de TITRAGE.creer pour le TP
    TPH.modele(veq) / TPH.mesuresAuto(prise) / TPH.mesures()
    TPH.veqEleve()                    Veq retenu au module 3 (sinon extrémum de la dérivée des mesures)
-   TPH.qcm(zone, choix, rappel)      boutons de choix ; choix = [{ html, juste, diag, avert }]
+   TPH.qcm(zone, choix, rappel)      boutons de choix, mélangés (sauf choix.ordre) ; choix = [{ html, juste, diag, avert }]
    TPH.menu(bouton, options, rappel) petit menu de choix sous un bouton
    TPH.placeur(o)                    étiquettes à placer : toucher l'étiquette puis la case, ou glisser
    TPH.materiel(zone, o)             cartes du matériel de dilution
@@ -187,7 +187,9 @@
 
   /* ---------- QCM ----------
      choix = [{ html, juste, diag, avert }] : avert = juste, mais avec un avertissement */
+  // réponses mélangées, sauf si la liste porte ordre = true (« compatible », « non compatible »)
   function qcm(zone, liste, rappel) {
+    if (!liste.ordre) liste = liste.map(c => ({ c, k: Math.random() })).sort((a, b) => a.k - b.k).map(x => x.c);
     const d = document.createElement('div');
     d.className = 'tph-qcm';
     d.innerHTML = liste.map((c, i) => `<button type="button" data-i="${i}"><span>${c.html}</span></button>`).join('');
