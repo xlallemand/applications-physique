@@ -924,8 +924,9 @@
   const NOTE_LIION = 'Le manuel indique 1 500 - 2 500 Wh·kg<sup>−1</sup> pour le Li-ion : c\'est une coquille (un facteur 10). Les accumulateurs Li-ion stockent en réalité 150 à 250 Wh·kg<sup>−1</sup>.';
   // tableau comparatif (usages : true pour ajouter la colonne des usages)
   function tableauTechnos(usages) {
-    return `<div class="ph-defile"><table class="ph-tableau pa2-technos"><tr><th>Type d'accumulateur</th><th>Énergie massique (Wh·kg<sup>−1</sup>)</th><th>f.é.m. (V)</th><th>Nombre de cycles de charge</th>${usages ? '<th>Utilisation</th>' : ''}</tr>
+    return `<div class="ph-defile"><table class="ph-tableau pa2-technos${usages ? ' pa2-large' : ''}"><tr><th>Type d'accumulateur</th><th>Énergie massique (Wh·kg<sup>−1</sup>)</th><th>f.é.m. (V)</th><th>Nombre de cycles de charge</th>${usages ? '<th class="pa2-usage">Utilisation</th>' : ''}</tr>
       ${TECHNOS.map(t => `<tr><td><b>${t.nom}</b></td><td>${t.em[0]} - ${t.em[1]}${t.nom === 'Li-ion' ? ' *' : ''}</td><td>${fmt(t.fem)}</td><td>${t.cycles}</td>${usages ? `<td class="pa2-usage">${t.usage}</td>` : ''}</tr>`).join('')}</table></div>
+      ${usages ? `<ul class="er-liste pa2-usages">${TECHNOS.map(t => `<li><b>${t.nom}</b> : ${t.usage}.</li>`).join('')}</ul>` : ''}
       <p class="pa2-note">* ${NOTE_LIION}</p>`;
   }
 
