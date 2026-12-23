@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "transformations-acide-base",
  "titre": "Audit : transformations acide-base",
  "date": "22/12/2026, branche TSpe",
- "resume": "<p>Le cours, les valeurs et les corrections des 27 exercices sont justes. Trois défauts comptent : une question sort avec deux fois la même réponse, dont une comptée fausse ; les séries 5 et 6 se terminent sur un bouton qui ouvre une page inexistante ; une concentration affichée par l'application est refusée quand on la tape.</p><p><b>15 propositions</b> (AB-01 à AB-15). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>15 modifications réalisées</b>, dont 1 selon ta consigne (AB-13). Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>AB-01 et AB-02 sont dans le même commit : refuser l’une demande une retouche de l’autre. Contrôles : 5 séries sans doublon ni refus d’une réponse affichée, 27 exercices ouverts, repris et terminés à 390 px, typographie. Non testé : Safari sur iPhone, geste au doigt sur un vrai téléphone.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture du texte affiché par les 10 cours, les 5 séries, les 27 exercices et les 5 fiches, réponses et corrections comprises.",
   "23 pages ouvertes à 1280 px et 390 px : aucune erreur JavaScript, aucun débordement de la page.",
@@ -23,11 +23,12 @@ window.AUDIT = {
    "prop": "Inverser les couples à partir des deux espèces et non en découpant le texte, dans les deux séries.",
    "ou": "module_1_questions.html (couplesReaction), module_4_questions.html (couplesDe)",
    "page": "modules/module_1_questions.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "d31c032",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Séries 1 et 4 : les couples sont inversés à partir des deux espèces ; plus aucun choix en double."
   },
   {
    "id": "AB-02",
@@ -43,7 +44,8 @@ window.AUDIT = {
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Fins des séries 5 et 6 : les boutons ouvrent les bonnes pages (même commit que AB-01)."
   },
   {
    "id": "AB-03",
@@ -55,11 +57,12 @@ window.AUDIT = {
    "prop": "Accepter toujours la valeur arrondie au nombre de chiffres significatifs affiché, en plus de l'écart relatif. À corriger dans tab.js (pSci), donc aussi pour Force des acides et des bases, qui utilise ce fichier.",
    "ou": "modules/tab.js (pSci)",
    "page": "modules/module_6_questions.html",
-   "commit": "",
+   "commit": "8679c57",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Tout arrondi correct est accepté (2 chiffres significatifs au moins), tableaux compris. Le moteur est commun avec Force des acides et des bases, qui en profite."
   },
   {
    "id": "AB-04",
@@ -71,11 +74,12 @@ window.AUDIT = {
    "prop": "Mélanger les choix, sauf « oui / non » et les suites ordonnées (0, 1, 2, 3 ; positif, négatif, nul).",
    "ou": "cours 1a, 1b, 3a, 3b, 4, 5a, 6a, 6c",
    "page": "modules/module_1b_cours.html",
-   "commit": "",
+   "commit": "32dd23a",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Cours 1a, 1b, 3a, 3b, 6a, 6c : la bonne réponse n’est plus toujours la première."
   },
   {
    "id": "AB-05",
@@ -87,11 +91,12 @@ window.AUDIT = {
    "prop": "Écrire une phrase d'explication pour chacun de ces choix.",
    "ou": "modules/exercices.js",
    "page": "modules/module_7.html",
-   "commit": "",
+   "commit": "dcd8b5a",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "16 questions : chaque mauvais choix a son explication."
   },
   {
    "id": "AB-06",
@@ -103,11 +108,12 @@ window.AUDIT = {
    "prop": "Ajouter à la fin du cours 3b un « À toi » où l'élève place lui-même les doublets non liants et la charge sur l'ion carboxylate puis sur l'ion ammonium (toucher un atome), et une question de la série 3 sur la formule semi-développée. Version plus légère : un lien ↗ vers l'application Schémas de Lewis.",
    "ou": "cours 3b, série 3, exercice 17",
    "page": "modules/module_3b_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "96fbb9f",
+   "avant": "captures/06.jpg",
+   "apres": "captures/06-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Cours 3b : l’élève complète lui-même les schémas de Lewis de l’ion éthanoate et de l’ion méthylammonium (doublets et charge). Série 3 : une question sur la formule semi-développée, à la place d’une des deux questions « H acide ». Exercice 17 : question 1 ajoutée (schéma de Lewis de HI)."
   },
   {
    "id": "AB-07",
@@ -119,11 +125,12 @@ window.AUDIT = {
    "prop": "Garder les questions déjà faites dans le navigateur et proposer « Reprendre à la question n », comme dans Mouvement dans un champ uniforme.",
    "ou": "modules/module_7.html",
    "page": "modules/module_7.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "c9a2c89",
+   "avant": "captures/07.jpg",
+   "apres": "captures/07-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Un exercice commencé se reprend à la question où l’élève s’est arrêté ; les questions déjà faites restent consultables."
   },
   {
    "id": "AB-08",
@@ -135,11 +142,12 @@ window.AUDIT = {
    "prop": "Afficher la phrase du bas seulement quand une espèce capte le proton. Cocher la page après au moins une réussite dans chacune des trois situations.",
    "ou": "modules/manip.js",
    "page": "modules/module_2_manip.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "8e9312a",
+   "avant": "captures/08.jpg",
+   "apres": "captures/08-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Manipulation : la consigne « Glisse le H sur l’atome qui le capte » n’apparaît que si une espèce capte. La page est cochée après une réussite dans chacune des trois situations, plus à l’ouverture du bilan."
   },
   {
    "id": "AB-09",
@@ -151,11 +159,12 @@ window.AUDIT = {
    "prop": "Utiliser la présentation du cours (une étape par ligne) pour ces corrections et pour la fiche 6.",
    "ou": "modules/exercices.js, séries 5 et 6, fiche 6",
    "page": "modules/fiche_6.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "17e8d93",
+   "avant": "captures/09.jpg",
+   "apres": "captures/09-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Dans toutes les corrections, une suite d’égalités est écrite une étape par ligne (assets/etapes.js) ; fiches 5 et 6 réécrites."
   },
   {
    "id": "AB-10",
@@ -167,11 +176,12 @@ window.AUDIT = {
    "prop": "Redessiner ces deux figures à la largeur du téléphone, avec des textes de 12 px.",
    "ou": "cours 5a et 6c",
    "page": "modules/module_6c_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "a9aff91",
+   "avant": "captures/10.jpg",
+   "apres": "captures/10-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Échelle logarithmique et graphique du pH redessinés à la largeur du téléphone, textes de 12 px au moins."
   },
   {
    "id": "AB-11",
@@ -183,11 +193,12 @@ window.AUDIT = {
    "prop": "Retirer les valeurs de χ de cette question de la série 3 (l'élève doit savoir que O, N et les halogènes sont plus électronégatifs que C et H) et les donner dans l'explication. Remplacer l'indice de l'exercice 18.",
    "ou": "série 3, exercice 18",
    "page": "modules/module_3_questions.html",
-   "commit": "",
+   "commit": "0e87b2a 904d73f",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Série 3 : les électronégativités sont données dans l’explication ; les atomes proposés sont ceux que l’élève doit savoir comparer. Exercice 18 : l’indice ne donne plus 0,301."
   },
   {
    "id": "AB-12",
@@ -199,11 +210,12 @@ window.AUDIT = {
    "prop": "Adapter l'aide et la correction quand le nombre est déjà une puissance de 10, et écrire « 1 ».",
    "ou": "module_5_questions.html (logPuissance, existe)",
    "page": "modules/module_5_questions.html",
-   "commit": "",
+   "commit": "2d90d21",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Série 5 : l’aide et la correction changent quand le nombre est déjà une puissance de 10 ; « 1 » au lieu de « 1,00 »."
   },
   {
    "id": "AB-13",
@@ -215,11 +227,12 @@ window.AUDIT = {
    "prop": "Remplacer par « une pipette jaugée de 20,0 mL, utilisée deux fois, et une fiole jaugée de 200,0 mL », si cela convient à ton corrigé papier.",
    "ou": "exercice 16, question 2",
    "page": "modules/module_7.html",
-   "commit": "",
+   "commit": "4d1ee06",
    "avant": "",
    "apres": "",
    "choix": "modifier",
-   "commentaire": "Conserver pipette jaugée de 40mL et mettre \"une pipette jaugée de 20,0 mL, utilisée deux fois\" dans une remarque en expliquant que 40mL n'existe pas dans le matériel courant"
+   "commentaire": "Conserver pipette jaugée de 40mL et mettre \"une pipette jaugée de 20,0 mL, utilisée deux fois\" dans une remarque en expliquant que 40mL n'existe pas dans le matériel courant",
+   "fait": "Remarque ajoutée sur la pipette de 40 mL."
   },
   {
    "id": "AB-14",
@@ -231,11 +244,12 @@ window.AUDIT = {
    "prop": "Lui donner l'étiquette « EXERCICE 18 ».",
    "ou": "modules/exercices.js",
    "page": "modules/module_7.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "dcc01e5",
+   "avant": "captures/14.jpg",
+   "apres": "captures/14-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "L’exercice 18 porte l’étiquette « EXERCICE 18 »."
   },
   {
    "id": "AB-15",
@@ -247,11 +261,13 @@ window.AUDIT = {
    "prop": "Lancer la correction automatique, puis revérifier les pages affichées. Contrôler ensuite que AB-01 fonctionne : c'est une correction de ce type qui l'a cassé.",
    "ou": "toute l'application",
    "page": "modules/module_6c_cours.html",
-   "commit": "",
+   "commit": "ebaddec",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Espaces insécables corrigées dans toute l’application ; AB-01 revérifiée ensuite."
   }
- ]
+ ],
+ "phase": "resultat"
 };

@@ -71,10 +71,10 @@ window.SUIVI = {
    "dossier": "transformations-acide-base",
    "titre": "Transformations acide-base",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "AB",
-   "note": "Premier tour : 14 validées, 1 à modifier, 0 refusées",
-   "depart": "3a014a6"
+   "depart": "3a014a6",
+   "note": "15 modifications"
   },
   {
    "dossier": "cinematique",
