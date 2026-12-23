@@ -83,7 +83,8 @@
       S.ligne('deco', c([v.x, -0.2]), c([v.x, 0.2]), 'opt-foyer');
       // deux foyers confondus (F′₁ et F₂) : nom écrit au-dessus de l'axe, à gauche du foyer
       if (v.noms.length > 1) S.texte('deco', c([v.x - 0.15, o.nomsBas ? -0.55 : 0.45]), v.noms.sort((a, b) => (a.includes('′') ? -1 : 1)).join(' et '), { cls: 'opt-nom-pt', ancre: 'end' });
-      else S.texte('deco', c([v.x, -0.62]), v.noms[0], { cls: 'opt-nom-pt' });
+      // o.places : place choisie pour un nom (figures étroites), sinon sous le foyer
+      else S.texte('deco', c((o.places && o.places[v.noms[0]]) || [v.x, -0.62]), v.noms[0], { cls: 'opt-nom-pt' });
     });
     if (o.sens) {
       const y = o.sens === 'bas' ? ymin + 0.5 : ymax - 0.55, x = xmin + 0.35;
@@ -376,7 +377,7 @@
         if (!suiv) Fg.rayon('rayons', Bp, Fg.bord(I, d), { fleche: 0 });
       });
       Fg.S.cercle('textes', Fg.c(Bp), 4.5, 'opt-pose');
-      Fg.texte('textes', V.add(Bp, [-0.5, Bp[1] > -0.01 ? 0.5 : -0.55]), nomImg(k), { cls: 'opt-nom-pt la-opt-image' });
+      Fg.texte('textes', V.add(Bp, sit.placeImage || [-0.5, Bp[1] > -0.01 ? 0.5 : -0.55]), nomImg(k), { cls: 'opt-nom-pt la-opt-image' });
       if (suiv) dessinerIncident(k + 1);
     }
     function dessinerFaisceau(k) {
@@ -389,7 +390,7 @@
       if (o.infini !== false) {
         // B′ ∞ : près de la fin du rayon du haut, du côté extérieur du faisceau
         const n = [-d[1], d[0]], q = V.add(V.sub(fins[0], V.mul(d, 1.3)), V.mul(n, 0.55));
-        Fg.texte('textes', [Math.max(Fg.xmin + 0.6, Math.min(Fg.xmax - 0.7, q[0])), Math.max(Fg.ymin + 0.4, Math.min(Fg.ymax - 0.4, q[1]))], (sit.nomInfini || 'B′') + ' ∞', { cls: 'la-opt-inf' });
+        Fg.texte('textes', sit.placeInfini || [Math.max(Fg.xmin + 0.6, Math.min(Fg.xmax - 0.7, q[0])), Math.max(Fg.ymin + 0.4, Math.min(Fg.ymax - 0.4, q[1]))], (sit.nomInfini || 'B′') + ' ∞', { cls: 'la-opt-inf' });
       }
     }
     // tout le résultat d'une lentille (lentilles déjà construites dans l'énoncé)

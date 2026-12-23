@@ -136,10 +136,15 @@
 
   /* ---------- la lunette afocale ---------- */
   const LUN = { f: 8, f2: 2, yB1: -1, ys: [2.5, -1.5], cadre: { xmin: -3, xmax: 15, ymax: 4 } };
+  // téléphone : lunette plus courte (f′₁ = 6 carreaux) et carreaux plus grands, pour une figure plus haute aux textes lisibles
+  const petit = () => window.innerWidth < 520;
+  const LUN_PETIT = { f: 6, f2: 2, yB1: -1.5, ys: [2, -2], cadre: { xmin: -2.2, xmax: 11.6, ymax: 4.6, places: { 'F′<sub>2</sub>': [10.1, -0.62] } } };
   function figLunette(o) {
     o = o || {};
-    const sit = LA.situation('lunette', Object.assign({}, LUN, o.angles ? { cadre: { xmin: -3, xmax: 17, ymax: 4 } } : {}, o.sit || {}));
-    return LA.dessinSituation(sit, { pas: o.pas || 24, largeurMax: o.largeurMax || 640, deja: o.sansConstruction ? [] : undefined,
+    const court = petit() && !o.sit;
+    const sit = LA.situation('lunette', Object.assign({}, court ? LUN_PETIT : LUN, o.angles && !court ? { cadre: { xmin: -3, xmax: 17, ymax: 4 } } : {}, o.sit || {}));
+    if (court) sit.placeInfini = [10.6, -2.3];
+    return LA.dessinSituation(sit, { pas: o.pas || (court ? 22 : 24), largeurMax: o.largeurMax || 640, deja: o.sansConstruction ? [] : undefined,
       aria: o.sansConstruction ? 'Lunette afocale : objectif et oculaire, le foyer image F′₁ de l\'objectif confondu avec le foyer objet F₂ de l\'oculaire'
         : 'Lunette afocale : l\'objectif donne l\'image intermédiaire B₁ dans son plan focal image, l\'oculaire en donne une image à l\'infini',
       extra(F, ctx) {
@@ -149,27 +154,33 @@
         F.fleche('textes', [B1[0], 0], B1, 'opt-image');
         F.texte('textes', [B1[0] + 0.45, 0.42], 'A<sub>1</sub>', { cls: 'opt-nom-pt la-opt-image' });
         // α : entre l'axe et le rayon qui passe par O₁ ; α′ : entre l'axe et le rayon B₁O₂ qui sort de l'oculaire
-        angle(F, [L1.x, 0], 0, Math.atan(t) * 180 / Math.PI, 3.2, 'α', 'la-alpha');
+        if (court) {
+          // figure étroite : α écrit sous le rayon qui passe par O₁, hors de l'angle trop étroit
+          F.S.arc('arcs', F.c([L1.x, 0]), 0, Math.atan(t) * 180 / Math.PI, 2.9 * F.pas, 'la-arc la-alpha');
+          F.texte('textes', [2.5, -1.22], 'α', { cls: 'la-opt-angle la-alpha' });
+        } else angle(F, [L1.x, 0], 0, Math.atan(t) * 180 / Math.PI, 3.2, 'α', 'la-alpha');
         const a2 = Math.atan2(-B1[1], L2.f) * 180 / Math.PI;
-        angle(F, [L2.x, 0], 0, a2, 1.4, 'α′', 'la-alphap', 0.55);
+        angle(F, [L2.x, 0], 0, a2, court ? 1.1 : 1.4, 'α′', 'la-alphap', court ? 0.5 : 0.55);
       } });
   }
 
   /* ---------- faisceau parallèle à l'axe dans une lunette afocale ---------- */
   function figAfocal() {
-    const sit = LA.situation('lunette', Object.assign({}, LUN, { yB1: 0, ys: [2.5, 1], cadre: Object.assign({ nomsBas: true }, LUN.cadre) }));
+    const base = petit() ? LUN_PETIT : LUN;
+    const sit = LA.situation('lunette', Object.assign({}, base, { yB1: 0, ys: petit() ? [-1, -2.5] : [2.5, 1], cadre: Object.assign({ nomsBas: !petit() }, base.cadre, { places: null }) }));
     sit.nomSource = 'A';
     sit.nomImage = ['A<sub>1</sub>'];
     sit.nomInfini = 'A′';
-    return LA.dessinSituation(sit, { pas: 24, largeurMax: 640, aria: 'Faisceau parallèle à l\'axe : il converge en F′₁ et F₂ confondus, puis ressort de l\'oculaire parallèle à l\'axe' });
+    if (petit()) { sit.placeInfini = [10.6, 1.4]; sit.placeImage = [0.45, -0.6]; sit.L[1].h = 2.4; }
+    return LA.dessinSituation(sit, { pas: petit() ? 22 : 24, largeurMax: 640, aria: 'Faisceau parallèle à l\'axe : il converge en F′₁ et F₂ confondus, puis ressort de l\'oculaire parallèle à l\'axe' });
   }
 
   /* ---------- cercle oculaire ---------- */
   function figCercle() {
-    const fo = 8, fe = 2, x2 = fo + fe, hC = 2.5, k = fe / (x2 - fe);      // k = |γ| de l'oculaire pour l'objectif
+    const fo = petit() ? 6 : 8, fe = 2, x2 = fo + fe, hC = 2.5, k = fe / (x2 - fe);      // k = |γ| de l'oculaire pour l'objectif
     const xc = x2 + x2 * k;                                                 // position du cercle oculaire
     return LA.dessin({ lentilles: [{ x: 0, f: fo, h: hC, nom: '1', etiquette: 'Objectif' }, { x: x2, f: fe, h: 2.5, nom: '2', etiquette: 'Oculaire' }],
-      xmin: -1.5, xmax: 15.5, ymax: 3.6, pas: 26, largeurMax: 660,
+      xmin: petit() ? -1.3 : -1.5, xmax: petit() ? 12.6 : 15.5, ymax: petit() ? 4 : 3.6, places: petit() ? { 'F′<sub>2</sub>': [10, -1.35] } : null, pas: petit() ? 22 : 26, largeurMax: 660,
       aria: 'Construction du cercle oculaire : images C′₁ et C′₂ des bords C₁ et C₂ de l\'objectif données par l\'oculaire' }, F => {
       [[hC, '1'], [-hC, '2']].forEach(([y, n]) => {
         const C = [0, y], Cp = [xc, -y * k], O2 = [x2, 0];
@@ -182,11 +193,11 @@
         F.rayon('rayons', O2, fin(O2, V.norm(V.sub(O2, C))), { cls: 'opt-fin la-rayon-o' });
         F.point('textes', C, `C<sub>${n}</sub>`, { dx: -0.6, dy: y > 0 ? 0.35 : -0.35 });
         F.S.cercle('textes', F.c(Cp), 3.5, 'opt-point');
-        F.texte('textes', [Cp[0] + 0.6, Cp[1] + (y > 0 ? -0.4 : 0.4)], `C′<sub>${n}</sub>`, { cls: 'opt-nom-pt la-opt-image' });
+        F.texte('textes', petit() ? [Cp[0] + 0.85, y > 0 ? -0.42 : 0.42] : [Cp[0] + 0.6, Cp[1] + (y > 0 ? -0.4 : 0.4)], `C′<sub>${n}</sub>`, { cls: 'opt-nom-pt la-opt-image' });
       });
       // le cercle oculaire, vu de profil : segment C′₁C′₂
       F.S.ligne('arcs', F.c([xc, hC * k]), F.c([xc, -hC * k]), 'la-cercle-oc');
-      F.texte('textes', [xc, -3.1], 'cercle oculaire', { cls: 'la-opt-inf' });
+      F.texte('textes', petit() ? [10, -3.3] : [xc, -3.1], 'cercle oculaire', { cls: 'la-opt-inf' });
     });
   }
 
