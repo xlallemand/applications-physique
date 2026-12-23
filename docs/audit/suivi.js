@@ -737,10 +737,10 @@ window.SUIVI = {
    "dossier": "incertitudes",
    "titre": "Incertitudes de mesure",
    "groupe": "Autres applications",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "IN",
-   "note": "Premier tour : 3 validées, 0 à modifier, 0 refusées",
-   "depart": "929a1ba"
+   "depart": "929a1ba",
+   "note": "3 modifications"
   },
   {
    "dossier": "incertitudes-sti2d",
