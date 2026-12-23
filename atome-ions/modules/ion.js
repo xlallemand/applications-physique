@@ -35,7 +35,7 @@
         <div class="at-charges" data-a="charges" data-tel="charges"></div>
         <div class="at-stab" data-a="stabBloc" data-tel="charges"><p data-a="stab" aria-live="polite"></p>
           <div class="at-gaz" data-a="gaz" aria-label="Configurations des gaz nobles"></div>
-          <p class="at-aussi">À connaître aussi : K<sup>+</sup> (potassium) et Ca<sup>2+</sup> (calcium), éléments après l'argon.</p></div>`,
+          <p class="at-aussi">À connaître aussi : K<sup>+</sup> (potassium) et Ca<sup>2+</sup> (calcium), éléments après l'argon.</p></div>`,
       onglets: [
         { id: 'element', nom: 'Élément', html: '<div data-a="choix" data-bande></div>', tel: true },
         { id: 'electrons', nom: 'Électrons', html: `
@@ -154,7 +154,7 @@
     });
     maj(d.etat(), 'debut');
     // sur téléphone, cette consigne est déjà dans l'onglet « Électrons »
-    if (matchMedia('(min-width: 900px)').matches) cadre.message('Retire un électron de la couche externe (touche-le, ou glisse-le hors de l\'atome) ou ajoute-en un : la charge et la formule s\'écrivent.', 'info');
+    if (matchMedia('(min-width: 900px)').matches) cadre.message('Retire un électron de la couche externe (touche-le, ou glisse-le hors de l\'atome) ou ajoute-en un : la charge et la formule s\'écrivent.', 'info');
     AT.ionEnCours = { d, etat, defis, cadre };          // utile pour vérifier l'application
     return AT.ionEnCours;
   }
