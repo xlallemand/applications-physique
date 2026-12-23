@@ -46,7 +46,8 @@ function etape1(c_) {
         <li>la <b>concentration des réactifs</b> : plus elle est grande, plus la réaction est rapide ;</li>
         <li>un <b>catalyseur</b> : il accélère la réaction sans être consommé.</li></ul>
       <div class="cle"><p><b class="cle-titre">Catalyseur.</b> Il n'apparaît <b>pas dans l'équation</b> de la réaction. On l'introduit en petite quantité, sans mesure précise : « quelques gouttes d'acide sulfurique ».</p>
-        <p>Ces facteurs changent la <b>vitesse</b>, pas l'état final : ils ne changent pas le rendement.</p></div>
+        <p>Un catalyseur change la <b>vitesse</b>, jamais l'état final.</p></div>
+      <div class="cle"><p><b class="cle-titre">Température.</b> K ne dépend que de la température. L'estérification est <b>athermique</b> (pas d'échange d'énergie thermique avec l'extérieur) : sa constante K ne varie pas quand on chauffe. On va plus vite, mais l'état final et le rendement sont les mêmes.</p></div>
     </div>
     ${exemple(`<p>Synthèse de l'acétate d'isoamyle :</p>
       <p>${EQ}</p>
@@ -57,9 +58,9 @@ function etape1(c_) {
       { type: 'choix', q: 'Dans le protocole, l\'acide sulfurique est :', options: [o('cat', 'un catalyseur'), o('rea', 'un réactif'), o('pro', 'un produit')], bonne: 'cat',
         indices: { rea: 'Il n\'apparaît pas dans l\'équation de la réaction.', pro: 'Il est introduit au départ et n\'apparaît pas dans l\'équation.' },
         solution: '<p>Introduit en petite quantité, absent de l\'équation : c\'est un catalyseur.</p>' },
-      { type: 'choix', q: 'Chauffer le mélange :', options: [o('v', 'accélère la réaction, sans changer le rendement'), o('r', 'augmente le rendement'), o('rien', 'ne change rien')], bonne: 'v', colonne: true,
-        indices: { r: 'La température est un facteur cinétique : elle agit sur la vitesse, pas sur l\'état final.', rien: 'La température est un facteur cinétique.' },
-        solution: '<p>La température est un facteur cinétique : l\'état final est atteint plus vite, mais il est le même.</p>' },
+      { type: 'choix', q: 'L\'estérification est athermique (elle n\'échange pas d\'énergie thermique avec l\'extérieur). Chauffer le mélange :', options: [o('v', 'accélère la réaction, sans changer le rendement'), o('r', 'augmente le rendement'), o('rien', 'ne change rien')], bonne: 'v', colonne: true,
+        indices: { r: 'L\'estérification est athermique : la température agit sur la vitesse, pas sur l\'état final.', rien: 'La température est un facteur cinétique.' },
+        solution: '<p>La température est un facteur cinétique : l\'état final est atteint plus vite. Comme l\'estérification est athermique, K ne change pas : l\'état final est le même.</p>' },
       { type: 'choix', q: 'Pour accélérer la réaction, on peut aussi :', options: [o('c', 'utiliser des réactifs plus concentrés'), o('d', 'diluer le mélange avec de l\'eau'), o('f', 'refroidir le mélange')], bonne: 'c', colonne: true,
         indices: { d: 'Diluer diminue la concentration des réactifs : la réaction ralentit.', f: 'Refroidir ralentit la réaction.' },
         solution: '<p>Plus les réactifs sont concentrés, plus la réaction est rapide.</p>' }] },
@@ -122,7 +123,7 @@ function etape3(c_) {
 
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p>Accélérer : température (chauffage à reflux), concentration des réactifs, catalyseur (absent de l'équation, quelques gouttes). Cela ne change pas le rendement.</p></div>
+  c_.ajouter(carte, `<div class="cle"><p>Accélérer : température (chauffage à reflux), concentration des réactifs, catalyseur (absent de l'équation, quelques gouttes). Pour l'estérification, athermique, cela ne change pas le rendement.</p></div>
     <div class="cle"><p class="crs-formule">r = ${fr(ix('n', 'obtenue'), ix('n', 'attendue'))} = ${fr(ix('m', 'obtenue'), ix('m', 'attendue'))}</p><p>0 ≤ r ≤ 1.</p></div>
     <div class="cle"><p>Augmenter le rendement : <b>excès d'un réactif</b> ou <b>élimination d'un produit</b>. Q<sub>r</sub> diminue, Q<sub>r</sub> < K : évolution dans le sens direct (on déplace l'équilibre).</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1b_cours.html">Cours : quantités de matière →</a>

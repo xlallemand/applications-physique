@@ -100,10 +100,10 @@ function rendement() {
 }
 function optimiser() {
   return hasard([
-    { theme: 'Augmenter le rendement', enonce: '<p>Estérification : acide + alcool ⇄ ester + eau.</p>', parties: [fq.choix('Quel choix augmente le rendement ?', [o('ex', 'utiliser l\'alcool en excès'), o('cat', 'ajouter davantage d\'acide sulfurique'), o('t', 'chauffer plus fort')], 'ex', { colonne: true,
-      indices: { cat: 'Le catalyseur accélère la réaction, il ne change pas l\'état final.', t: 'La température est un facteur cinétique : elle accélère la réaction.' },
+    { theme: 'Augmenter le rendement', enonce: '<p>Estérification, réaction athermique : acide + alcool ⇄ ester + eau.</p>', parties: [fq.choix('Quel choix augmente le rendement ?', [o('ex', 'utiliser l\'alcool en excès'), o('cat', 'ajouter davantage d\'acide sulfurique'), o('t', 'chauffer plus fort')], 'ex', { colonne: true,
+      indices: { cat: 'Le catalyseur accélère la réaction, il ne change pas l\'état final.', t: 'La température est un facteur cinétique : elle accélère la réaction, et l\'état final ne change pas, car l\'estérification est athermique.' },
       solution: '<p>Un réactif en excès déplace l\'équilibre dans le sens direct.</p>' })] },
-    { theme: 'Augmenter le rendement', enonce: '<p>Dans une estérification, l\'ester a la température d\'ébullition la plus basse du mélange.</p>', parties: [fq.choix('Pour augmenter le rendement, on peut :', [o('d', 'distiller l\'ester au fur et à mesure qu\'il se forme'), o('e', 'ajouter de l\'eau au mélange'), o('r', 'refroidir le mélange')], 'd', { colonne: true,
+    { theme: 'Augmenter le rendement', enonce: '<p>Dans une estérification (réaction athermique), l\'ester a la température d\'ébullition la plus basse du mélange.</p>', parties: [fq.choix('Pour augmenter le rendement, on peut :', [o('d', 'distiller l\'ester au fur et à mesure qu\'il se forme'), o('e', 'ajouter de l\'eau au mélange'), o('r', 'refroidir le mélange')], 'd', { colonne: true,
       indices: { e: 'L\'eau est un produit : en ajouter déplace l\'équilibre dans le sens indirect.', r: 'Refroidir ralentit la réaction sans former plus d\'ester.' },
       solution: '<p>Éliminer un produit déplace l\'équilibre dans le sens direct.</p>' })] },
     { theme: 'Dean-Stark', parties: [fq.choix('Le montage Dean-Stark augmente le rendement d\'une estérification car il :', [o('e', 'retire l\'eau formée du milieu réactionnel'), o('a', 'accélère la réaction'), o('c', 'apporte un catalyseur')], 'e', { colonne: true,
