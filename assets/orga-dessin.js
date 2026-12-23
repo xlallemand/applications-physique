@@ -1246,6 +1246,8 @@
       if (!premier || o.surChangeDebut) { if (o.surChange) o.surChange(ed); }
     }
     ed.changement = changement;
+    // affiche le nom en direct à partir de maintenant (après une première erreur)
+    ed.montrerNom = function () { if (!o.nomDirect) { o.nomDirect = true; ed.nom = O.nommer(ed.mol); changement(true); } };
 
     ed.changerEcriture = function (ec) {
       if (ec === ed.ec) return;
@@ -2298,7 +2300,7 @@
       q: o.q != null ? o.q : `Dessine la molécule en ${NOM_EC[o.ecriture].toLowerCase()}, puis valide.`,
       solution: o.nom && !res.horsProgramme ? `<p class="orga-sol-nom">${nomHTML(res.parties)}</p>` : (o.solution || ''),
       monter(zone, api) {
-        const ed = editeur(zone, { ecriture: o.ecriture, ecritures: o.ecritures || [o.ecriture], hydrogenes: o.hydrogenes, choixH: false, elements: o.elements, nomDirect: !!o.nom && !o.sansAide && o.nomDirect !== false, brute: o.brute !== false && !o.sansAide, surChange: () => api.effacer() });
+        const ed = editeur(zone, { ecriture: o.ecriture, ecritures: o.ecritures || [o.ecriture], hydrogenes: o.hydrogenes, choixH: false, elements: o.elements, nomDirect: !!o.nom && !o.sansAide && o.nomDirect !== false && o.nomDirect !== 'erreur', brute: o.brute !== false && !o.sansAide, surChange: () => api.effacer() });
         if (eleve) ed.message(o.ecriture === 'developpee' ? 'Dessine les atomes ; puis choisis « H » et touche chaque atome pour lui ajouter ses H un par un (touche un H pour l\'enlever).'
           : o.ecriture === 'topo' ? 'Dessine les atomes ; puis choisis « H », touche chaque atome autre que C (O, N…) et choisis ses H.' : 'Dessine les atomes ; puis choisis « H », touche chaque atome et choisis ses H.', 'info');
         const act = el('div', 'er-actions orga-actions-partie', '<button type="button" class="btn-primary">Valider</button>');
@@ -2307,7 +2309,7 @@
         act.querySelector('.btn-primary').onclick = () => {
           if (fige || api.fini()) return;
           const m = ed.mol;
-          if (!O.meme(m, cible)) { secouer(ed.zoneSvg); api.erreur(diagDessin(m, cible, o)); return; }
+          if (!O.meme(m, cible)) { secouer(ed.zoneSvg); api.erreur(diagDessin(m, cible, o)); if (o.nom && o.nomDirect === 'erreur') ed.montrerNom(); return; }
           if (eleve && !ed.hJustes()) {
             const i = m.atomes.findIndex((a, j) => ed.hAEcrire(j) && O.diagH(m, j, ed.h[j]));
             ed.sel = i; ed.rendre();

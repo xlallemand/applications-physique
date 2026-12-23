@@ -74,7 +74,7 @@
   const EX7 = [['a', 'CCC=CC(C)C', '2-méthylhex-3-ène'], ['b', 'CC(O)CC(C)C', '4-méthylpentan-2-ol'], ['c', 'CC(C)C(=O)C(CC)CC', '4-éthyl-2-méthylhexan-3-one'], ['d', 'CCCC(CC)C(=O)O', 'acide 2-éthylpentanoïque'],
     ['e', 'CCC(=O)OC(C)C', 'propanoate de 1-méthyléthyle'], ['f', 'CCC(C)CC(=O)OCC(C)C', '3-méthylpentanoate de 2-méthylpropyle'], ['g', 'CC(C)N(C)CC', 'N-éthyl-N-méthylpropan-2-amine'], ['h', 'CCC(C)CC(=O)NCC', 'N-éthyl-3-méthylpentanamide']];
   const duNom = (liste, ec) => () => liste.map(([l, s, nom]) => Object.assign(
-    O.partieDessin(mol(s), { ecriture: ec, nom, q: `<b>${l}.</b> ${nom}` }), { correction: corrige(s, ec, { groupes: false }) }));
+    O.partieDessin(mol(s), { ecriture: ec, nom, nomDirect: 'erreur', q: `<b>${l}.</b> ${nom}` }), { correction: corrige(s, ec, { groupes: false }) }));
 
   /* ---------- Ex. 9 : compléter le tableau (pour chaque ligne, les deux cases vides) ---------- */
   // [n°, SMILES, case donnée ('semi', 'topo' ou 'nom'), nom écrit sur la feuille]
@@ -110,7 +110,7 @@
       contexte: CTX('Exercice 5 : reconnaître un groupe caractéristique.', 'Pour chacune des molécules suivantes, entourer et nommer les groupes caractéristiques. Associer à chaque groupe caractéristique la classe fonctionnelle correspondante.'),
       parties: ex5 },
     { id: '6', num: '6', groupe: 'noms', titre: 'Exercice 6 : écrire une formule semi-développée à partir d\'un nom', desc: '10 noms : dessiner la formule semi-développée',
-      contexte: CTX('Exercice 6 : écrire une formule semi-développée à partir d\'un nom.', 'Écrire les formules semi-développées des molécules suivantes. Le nom de ce que tu dessines s\'affiche en direct.'),
+      contexte: CTX('Exercice 6 : écrire une formule semi-développée à partir d\'un nom.', 'Écrire les formules semi-développées des molécules suivantes. Après une première erreur, le nom de ce que tu dessines s\'affiche en direct.'),
       parties: duNom(EX6, 'semi') },
     { id: '7', num: '7', groupe: 'noms', titre: 'Exercice 7 : écrire une formule topologique à partir d\'un nom', desc: '8 noms : dessiner la formule topologique',
       contexte: CTX('Exercice 7 : écrire une formule topologique à partir d\'un nom.', 'Écrire les formules topologiques des molécules suivantes.'),

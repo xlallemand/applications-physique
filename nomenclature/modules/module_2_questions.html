@@ -71,7 +71,7 @@ const G = {
   },
   dessiner(ec) {
     const x = ORGA.fabriqueAlcane({ min: 4, max: 7, ramMin: 1, ramMax: 2 });
-    return { theme: 'Du nom à la formule', consigne: `Dessine en ${NOM.EC[ec].toLowerCase()} le <b>${x.nom}</b>.`, parties: [ORGA.partieDessin(x.mol, { ecriture: ec, nom: x.nom, q: '' })] };
+    return { theme: 'Du nom à la formule', consigne: `Dessine en ${NOM.EC[ec].toLowerCase()} le <b>${x.nom}</b>.`, parties: [ORGA.partieDessin(x.mol, { ecriture: ec, nom: x.nom, nomDirect: false, q: '' })] };
   },
   erreur() {
     const x = ORGA.fabriqueAlcane({ min: 5, max: 7, ramMin: 2, ramMax: 3 });
