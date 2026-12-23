@@ -80,10 +80,10 @@ window.SUIVI = {
    "dossier": "cinematique",
    "titre": "Cinématique",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "CI",
-   "note": "Premier tour : 12 validées, 0 à modifier, 0 refusées",
-   "depart": "3a014a6"
+   "depart": "3a014a6",
+   "note": "12 modifications"
   },
   {
    "dossier": "titrages",
