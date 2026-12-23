@@ -75,7 +75,7 @@
       { id: 'm1b', module: 1, titre: 'Les trois écritures', apres: ['module_1b_cours'], cartes: [
           { id: 'nom-1b-ecritures', type: 'schema', competence: 'Reconnaître les trois écritures d\'une même molécule : topologique, semi-développée, développée', faces: [
             { q: `<p>Une même molécule, dessinée trois fois : comment s'appelle chaque écriture ①, ② et ③ ?</p>${fig(F.trois)}`,
-              r: `${fig(F.troisNoms)}<p>① formule <b>topologique</b> ; ② formule <b>semi-développée</b> ; ③ formule <b>développée</b> (de Lewis).</p>` },
+              r: `${fig(F.troisNoms)}<p>① formule <b>topologique</b> ; ② formule <b>semi-développée</b> ; ③ formule <b>développée</b> (avec les doublets non liants : schéma de Lewis).</p>` },
           ] },
         ] },
       { id: 'm1c', module: 1, titre: 'Passer d\'une écriture à l\'autre', apres: ['module_1c_cours'], cartes: [

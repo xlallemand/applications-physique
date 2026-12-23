@@ -571,7 +571,7 @@
     return `<div class="nom-mol">${op.titre ? `<div class="nom-mol-t">${op.titre}</div>` : ''}${d}${nom ? `<div class="nom-mol-n">${nom}</div>` : ''}${op.legende || ''}</div>`;
   }
   // la même molécule dans les trois écritures, côte à côte
-  const trois = (s, op) => `<div class="nom-mols nom-mols-3">${['developpee', 'semi', 'topo'].map(ec => molHTML(s, Object.assign({ titre: EC[ec], ecriture: ec }, op))).join('')}</div>`;
+  const trois = (s, op) => `<div class="nom-mols nom-mols-3">${['developpee', 'semi', 'topo'].map(ec => molHTML(s, Object.assign({ titre: EC[ec] + (ec === 'developpee' ? ' (schéma de Lewis)' : ''), ecriture: ec }, op))).join('')}</div>`;
   /* ---------- Familles et groupes caractéristiques côte à côte (présentation du cours 3a) ----------
      familles(cles, op) → HTML : une ligne par famille : la famille ; le groupe écrit et entouré, son nom, une précision.
      op.exemples : true : une colonne de plus, un exemple en topologique, groupe entouré, avec son nom (fiche).

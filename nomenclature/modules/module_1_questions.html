@@ -72,7 +72,7 @@ const G = {
     const ec = hasard(['developpee', 'semi', 'topo']), s = hasard(DIVERSES);
     const OPTS = [o('developpee', 'développée'), o('semi', 'semi-développée'), o('topo', 'topologique')];
     const IND = { developpee: 'Tous les atomes et toutes les liaisons sont dessinés, H compris : développée.', semi: 'Les H sont regroupés sur leur atome (CH₃, CH₂…) : semi-développée.', topo: 'Les C ne sont pas écrits (sommets et bouts de traits) : topologique.' };
-    return { mol: s, theme: 'Reconnaître une écriture', enonce: fig(mol(s), { ecriture: ec, label: 'Formule à reconnaître' }),
+    return { mol: s, theme: 'Reconnaître une écriture', enonce: fig(mol(s), { ecriture: ec, doublets: false, label: 'Formule à reconnaître' }),
       parties: [{ type: 'choix', q: 'Quelle est cette écriture ?', options: OPTS, bonne: ec, melanger: false, indice: IND[ec], solution: `<p>Formule <b>${EC[ec].toLowerCase()}</b>.</p>` }] };
   },
   // formule brute d'une topologique (C des bouts de traits, H implicites)
