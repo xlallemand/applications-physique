@@ -152,10 +152,10 @@ window.SUIVI = {
    "dossier": "thermodynamique",
    "titre": "Thermodynamique",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "TH",
-   "note": "Premier tour : 9 validées, 0 à modifier, 0 refusées",
-   "depart": "3a014a6"
+   "depart": "3a014a6",
+   "note": "9 modifications"
   },
   {
    "dossier": "equilibre-piles",

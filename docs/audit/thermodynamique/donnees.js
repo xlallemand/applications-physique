@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "thermodynamique",
  "titre": "Audit : thermodynamique",
  "date": "22/12/2026, branche TSpe",
- "resume": "<p>Programme entièrement couvert, physique juste, cours courts et clairs, bilans d'énergie bien amenés. Plusieurs calculs de séries refusent la réponse que la correction affiche : à corriger d'abord. Dans les exercices, la bonne réponse est toujours la première proposée.</p><p><b>9 propositions</b> (TH-01 à TH-09). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>9 modifications réalisées</b>. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : 28 pages sans erreur à 390 et 1280 px, 14 exercices ouverts, repris et terminés à 390 px, réponses affichées acceptées, aucun choix en double, typographie. Non testé : téléphone réel, Safari sur iPhone.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture du texte affiché par les 13 cours, les 5 séries, les 14 exercices (bac 2021 compris) et les 5 fiches, réponses et corrections comprises.",
   "28 pages ouvertes à 1280 px et 390 px : aucune erreur JavaScript, aucun débordement de la page.",
@@ -23,11 +23,12 @@ window.AUDIT = {
    "prop": "Accepter tout arrondi correct à 2 chiffres significatifs, en plus de la tolérance actuelle, et corriger l'arrondi des valeurs finissant par 5.",
    "ou": "th.js, séries 1, 2, 3 et 5",
    "page": "modules/module_1_questions.html",
-   "commit": "",
+   "commit": "954983b",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Tout arrondi correct à 2 chiffres significatifs au moins est accepté ; les valeurs qui finissent par 5 sont arrondies comme à la calculatrice."
   },
   {
    "id": "TH-02",
@@ -39,11 +40,12 @@ window.AUDIT = {
    "prop": "Mélanger les choix à chaque ouverture.",
    "ou": "modules/exercices.js, cours",
    "page": "modules/module_6.html",
-   "commit": "",
+   "commit": "05c5f92",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Choix mélangés dans les cours, les séries et les exercices. L'ordre reste fixe pour oui / non, augmente / diminue, multipliée / divisée, conduction / convection / rayonnement."
   },
   {
    "id": "TH-03",
@@ -55,11 +57,12 @@ window.AUDIT = {
    "prop": "Une phrase par mauvais choix. Exemple : « Q<sub>c</sub> est déjà négatif : on additionne toutes les énergies avec leur signe. »",
    "ou": "modules/exercices.js",
    "page": "modules/module_6.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "32085cb",
+   "avant": "captures/03.jpg",
+   "apres": "captures/03-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Une explication par mauvais choix dans les 35 questions concernées."
   },
   {
    "id": "TH-04",
@@ -71,11 +74,12 @@ window.AUDIT = {
    "prop": "Garder les questions déjà faites dans le navigateur et proposer « Reprendre à la question n ».",
    "ou": "modules/module_6.html",
    "page": "modules/module_6.html",
-   "commit": "",
+   "commit": "9fc7001",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Un exercice commencé reprend à la question où l'on s'est arrêté."
   },
   {
    "id": "TH-05",
@@ -87,11 +91,12 @@ window.AUDIT = {
    "prop": "Écarter les flèches et sortir les valeurs du dessin : une petite légende numérotée sous la figure.",
    "ou": "modules/terre.js",
    "page": "modules/module_4_simulation.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "fb653a2",
+   "avant": "captures/05.jpg",
+   "apres": "captures/05-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Sur téléphone, les flèches portent des numéros ; les six valeurs sont dans une légende sous le dessin. Écran large inchangé."
   },
   {
    "id": "TH-06",
@@ -103,11 +108,12 @@ window.AUDIT = {
    "prop": "Écrire 0,050 mol ; 0,80 L ; 2,0 bar, et donner les résultats à 2 chiffres.",
    "ou": "module_1_questions.html, module_3_questions.html, cours 1b",
    "page": "modules/module_1_questions.html",
-   "commit": "",
+   "commit": "fd46718",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "n, V, P, R, e, S écrits avec 2 chiffres significatifs (0,050 mol ; 0,80 L ; 2,0 bar) et résultats à 2 chiffres. Une température calculée s'écrit donc 3,9 × 10<sup>2</sup> K."
   },
   {
    "id": "TH-07",
@@ -119,11 +125,12 @@ window.AUDIT = {
    "prop": "« Une surface d'océan », « Du sable reçoit… » ; « 78 e<sup>−t/τ</sup> − 18 » ; parenthèses seulement autour des nombres négatifs.",
    "ou": "module_4_questions.html, module_4a_cours.html, module_5_questions.html, module_3_questions.html",
    "page": "modules/module_5_questions.html",
-   "commit": "",
+   "commit": "0b9d09f",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« Du sable reçoit… », « Une surface d'océan », « 78 e<sup>−t/τ</sup> − 18 » ; parenthèses seulement autour des nombres négatifs."
   },
   {
    "id": "TH-08",
@@ -135,11 +142,12 @@ window.AUDIT = {
    "prop": "Laisser les phrases passer à la ligne dans ces encadrés.",
    "ou": "th.css, cours 1a, 1b, 2b",
    "page": "modules/module_2b_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "c6ca7c0",
+   "avant": "captures/08.jpg",
+   "apres": "captures/08-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Phrases qui passent à la ligne, une étape par ligne, divisions écrites en fractions. Plus aucun encadré ne défile à 390 px, exercices compris."
   },
   {
    "id": "TH-09",
@@ -151,11 +159,13 @@ window.AUDIT = {
    "prop": "Correction automatique des fichiers, puis correction des titres du sommaire.",
    "ou": "tasse.js, terre.js, th.js, sommaire",
    "page": "modules/module_6.html",
-   "commit": "",
+   "commit": "7ff442b",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Espaces insécables ajoutées, titres du sommaire compris."
   }
- ]
+ ],
+ "phase": "resultat"
 };
