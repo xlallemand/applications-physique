@@ -245,7 +245,7 @@
               montrer() { const l = lampe(api); api.placer(L(), l.x + L().f); if (M()) api.placer(M(), L().x + 6); },
               solution: '<p>L\'image renvoyée par le miroir est nette sur la plaque de la lanterne, à côté de la lettre F.</p>',
             }),
-            { type: 'choix', q: 'L\'image se forme sur l\'objet lui-même. Comment sont les rayons issus d\'un même point de l\'objet, entre la lentille et le miroir ?', melanger: false, colonne: true,
+            { type: 'choix', q: 'L\'image se forme sur l\'objet lui-même. Comment sont les rayons issus d\'un même point de l\'objet, entre la lentille et le miroir ?', colonne: true,
               options: [{ id: 'a', label: 'Parallèles entre eux' }, { id: 'b', label: 'Ils convergent en un point' }, { id: 'c', label: 'Ils divergent' }], bonne: 'a',
               indices: { b: 'Coche « Faisceau » si besoin : entre la lentille et le miroir, le faisceau garde la même largeur.', c: 'Regarde le faisceau entre la lentille et le miroir : il garde la même largeur.' },
               solution: '<p>Parallèles entre eux : le faisceau parallèle revient parallèle après le miroir plan, et la lentille le fait converger dans son plan focal objet, c\'est-à-dire sur l\'objet lui-même.</p>' },
@@ -257,7 +257,7 @@
         rendre(api) {
           api.bloc(api.g, '<p>Compare, dans la vue de la plaque, la lettre F (l\'objet) et son image renvoyée par le miroir. Utilise la règle de la vue (boutons − et + pour changer d\'échelle).</p>');
           api.question(api.d, { parties: [
-            { type: 'choix', q: 'Par rapport à l\'objet, l\'image renvoyée est :', melanger: false, colonne: true,
+            { type: 'choix', q: 'Par rapport à l\'objet, l\'image renvoyée est :', colonne: true,
               options: [{ id: 'a', label: 'de même taille et renversée' }, { id: 'b', label: 'de même taille et droite' }, { id: 'c', label: 'plus grande et renversée' }], bonne: 'a',
               indices: { b: 'Compare dans la vue : la lettre de l\'image a tourné d\'un demi-tour autour de l\'axe.', c: 'Mesure-la avec la règle de la vue : elle a la même hauteur que l\'objet.' },
               solution: '<p>De même taille et renversée : grandissement γ = −1.</p>' },
@@ -330,7 +330,7 @@
             <p style="text-align:center;font-weight:800;margin-top:6px">f′ = (D² − d²) / (4D)</p></div>
             <p>La lentille L₁ est une lentille mystère : on va mesurer sa distance focale.</p>`);
           api.question(api.d, { parties: [
-            { type: 'choix', q: 'Pour une distance D assez grande, combien de positions de la lentille donnent une image nette sur l\'écran ?', melanger: false,
+            { type: 'choix', q: 'Pour une distance D assez grande, combien de positions de la lentille donnent une image nette sur l\'écran ?',
               options: [{ id: 'a', label: 'Deux' }, { id: 'b', label: 'Une seule' }, { id: 'c', label: 'Une infinité' }], bonne: 'a',
               indices: { b: 'Relis l\'encadré : il y a deux positions O₁ et O₂ (une proche de l\'objet, une proche de l\'écran).', c: 'L\'image n\'est nette que pour des positions bien précises de la lentille.' },
               solution: '<p>Les deux positions sont symétriques : si la lentille en O₁ donne une image nette, la lentille en O₂ échange les rôles de l\'objet et de l\'image.</p>' },
@@ -475,7 +475,7 @@
             <p>Coche « Rayons » : les rayons issus d'un même point de l'objet doivent sortir de L₀ parallèles entre eux.</p>`);
           const L0 = () => api.trouver(c => c.nom === 'L₀');
           api.question(api.d, { parties: [
-            { type: 'choix', q: 'Où faut-il placer l\'objet AB pour que son image par L₀ soit à l\'infini ?', melanger: false, colonne: true,
+            { type: 'choix', q: 'Où faut-il placer l\'objet AB pour que son image par L₀ soit à l\'infini ?', colonne: true,
               options: [{ id: 'a', label: `Dans le plan focal objet de L₀, à ${F0} cm avant L₀` }, { id: 'b', label: 'Dans le plan focal image de L₀' }, { id: 'c', label: 'Très loin de L₀' }], bonne: 'a',
               indices: { b: 'Le foyer image F′₀ est après la lentille ; l\'objet, lui, est avant.', c: 'Un objet très loin donne une image dans le plan focal image, à distance finie.' } },
             api.manip({
@@ -498,7 +498,7 @@
           const obj = () => api.trouver(c => c.type === 'cv' && c.f === F1 && c.nom === 'L₁');
           const ocu = () => api.trouver(c => c.type === 'cv' && c.f === F2 && c.nom === 'L₂');
           api.question(api.d, { parties: [
-            { type: 'choix', q: 'Laquelle sert d\'objectif ?', melanger: false, colonne: true,
+            { type: 'choix', q: 'Laquelle sert d\'objectif ?', colonne: true,
               options: [{ id: 'a', label: `La lentille de f′ = ${F1} cm (grande distance focale)` }, { id: 'b', label: `La lentille de f′ = ${F2} cm (petite distance focale)` }], bonne: 'a',
               indices: { b: 'L\'objectif forme une grande image intermédiaire : il a une grande distance focale. L\'oculaire, de petite distance focale, sert de loupe pour regarder cette image.' } },
             {
@@ -560,7 +560,7 @@
                 e.retire = false; api.placer(e, obj().x + F1);
               },
             }),
-            { type: 'choix', q: 'Où se forme l\'image intermédiaire A₁B₁ ?', melanger: false, colonne: true,
+            { type: 'choix', q: 'Où se forme l\'image intermédiaire A₁B₁ ?', colonne: true,
               options: [{ id: 'a', label: 'Dans le plan focal image de l\'objectif' }, { id: 'b', label: 'Dans le plan focal objet de l\'objectif' }, { id: 'c', label: 'Contre l\'oculaire' }], bonne: 'a',
               indices: { b: 'L\'objet est à l\'infini : son image se forme dans le plan focal IMAGE de l\'objectif, après lui.', c: 'Lis les positions : l\'écran est à 50 cm de l\'objectif, soit f′₁.' } },
             { type: 'nombre', q: 'Mesure la taille de l\'image intermédiaire (vue de l\'écran, clique dessus pour l\'agrandir).', label: 'A₁B₁ =', unite: 'cm', tol: 0.1, signe: false,
@@ -686,7 +686,7 @@
               get valeur() { return obj().D * F2 / F1; },
               diag: v => Math.abs(v - obj().D * F2 / F1 / 2) < 0.06 ? 'C\'est le rayon : lis d\'un bord à l\'autre du disque.' : 'Bouton + de la vue pour agrandir l\'échelle, puis lis la règle d\'un bord à l\'autre du disque lumineux.',
               solution: `<p>Le cercle oculaire est beaucoup plus petit que l'objectif (Ø ${fmtF(obj().D)} cm) : toute la lumière entrée dans l'objectif y est concentrée.</p>` },
-            { type: 'choix', q: 'Pourquoi place-t-on l\'œil au cercle oculaire ?', melanger: false, colonne: true,
+            { type: 'choix', q: 'Pourquoi place-t-on l\'œil au cercle oculaire ?', colonne: true,
               options: [{ id: 'a', label: 'Toute la lumière qui sort de la lunette y passe : l\'œil en reçoit le plus' }, { id: 'b', label: 'C\'est le seul endroit où l\'image est nette' }, { id: 'c', label: 'C\'est le foyer image de l\'oculaire' }], bonne: 'a',
               indices: { b: 'L\'image définitive est à l\'infini : l\'œil la voit nette à toute distance derrière l\'oculaire. Le cercle oculaire concerne la lumière reçue.', c: `Le cercle oculaire est un peu plus loin que F′₂ (${fmtF(F2)} cm) : c'est l'image de la monture de l'objectif.` } },
           ] }, () => api.continuer(api.d));
