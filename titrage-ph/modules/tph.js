@@ -85,7 +85,7 @@
   function config(pr) {
     return Object.assign({
       suivi: 'ph', veq: VEQ, prise: pr, pas: [1, 0.2, 0.1], vMax: 25, xMax: 20,
-      textes: { burette: ['H₃O⁺ + Cl⁻', 'c_A = 0,100 mol·L⁻¹'], becher: ['S₀' + NB + ': Na⁺ + HO⁻', 'V_B = 10,0 mL'] },
+      textes: { burette: ['H₃O⁺ + Cl⁻', 'c_A = 0,100 mol·L⁻¹'], becher: ['S₀' + NB + ': Na⁺ + HO⁻', 'V_B = 10,0 mL'] },
     }, CHIMIE);
   }
   // Veq retenu : celui de l'élève (module 3), sinon l'extrémum de la dérivée de ses mesures, arrondi à 0,1 mL
@@ -150,30 +150,30 @@
       <h5>Titre massique</h5>
       <p>L'étiquette indique le titre massique, c'est-à-dire le pourcentage massique d'hydroxyde de sodium${NB}: ${fr('m<sub>NaOH</sub>', 'm<sub>solution</sub>')}</p>
       <h5>Masse volumique du Destop</h5>
-      <p>ρ<sub>destop</sub> = 1,2 kg·L<sup>−1</sup></p>
+      <p>ρ<sub>destop</sub> = 1,2 kg·L<sup>−1</sup></p>
       <h5>Masse molaire</h5>
-      <p>La masse molaire de l'hydroxyde de sodium est M<sub>NaOH</sub> = 40 g·mol<sup>−1</sup></p>
+      <p>La masse molaire de l'hydroxyde de sodium est M<sub>NaOH</sub> = 40 g·mol<sup>−1</sup></p>
       <h5>Validité d'un résultat</h5>
       <p>Lorsqu'on effectue n fois une mesure, l'incertitude est de type A et peut se calculer grâce à l'écart-type.
         Ici, soit t le titre massique mesuré par titrage par les n différents groupes, on a${NB}:</p>
       <ul class="tph-donnees-inc">
         <li>t̄ est la moyenne des valeurs t<sub>i</sub> de tous les groupes${NB}:
-          <p class="tph-formule-c">t̄ = ${fr('1', 'n')} ${somme('n', 'i = 1')} t<sub>i</sub></p></li>
+          <p class="tph-formule-c">t̄ = ${fr('1', 'n')} ${somme('n', 'i = 1')} t<sub>i</sub></p></li>
         <li>L'écart-type représente l'écart entre ces valeurs et la moyenne${NB}:
-          <p class="tph-formule-c">σ = ${rac(`${fr('1', 'n − 1')} ${somme('n', 'i = 1')} (t<sub>i</sub> − t̄)<sup>2</sup>`)}</p></li>
+          <p class="tph-formule-c">σ = ${rac(`${fr('1', 'n − 1')} ${somme('n', 'i = 1')} (t<sub>i</sub> − t̄)<sup>2</sup>`)}</p></li>
         <li>L'incertitude sur la mesure de t est alors
-          <p class="tph-formule-c">u(t) = ${fr('σ', '√n')}</p></li>
+          <p class="tph-formule-c">u(t) = ${fr('σ', '√n')}</p></li>
         <li>La mesure est compatible avec une valeur de référence t<sub>ref</sub> si on a
-          <p class="tph-formule-c">${fr(abs('t̄ − t<sub>ref</sub>'), 'u(t)')} ≤ 2</p></li></ul>
+          <p class="tph-formule-c">${fr(abs('t̄ − t<sub>ref</sub>'), 'u(t)')} ≤ 2</p></li></ul>
       <h5>Dilution</h5>
       <p>La concentration en ions hydroxyde (HO<sup>−</sup>) du Destop est trop grande pour que cette solution soit analysée directement.
         C'est pourquoi le dosage s'effectuera sur une solution diluée 20 fois de Destop. On notera S<sub>0</sub> cette solution diluée.</p>
       <h5>Matériel disponible</h5>
       <ul><li>béchers autant que nécessaire</li><li>fioles jaugées de 50,0 mL et 100,0 mL</li><li>burette graduée</li>
         <li>pipettes jaugées de 5,0 mL et 10,0 mL avec poire à pipeter</li><li>agitateur magnétique</li><li>pH-mètre</li>
-        <li>Solutions${NB}: acide chlorhydrique (H<sub>3</sub>O<sup>+</sup> + Cl<sup>−</sup>) à la concentration c<sub>A</sub> = 0,100 mol·L<sup>−1</sup>${NB}; solution S${NB}: Destop liquide pur</li></ul>
+        <li>Solutions${NB}: acide chlorhydrique (H<sub>3</sub>O<sup>+</sup> + Cl<sup>−</sup>) à la concentration c<sub>A</sub> = 0,100 mol·L<sup>−1</sup>${NB}; solution S${NB}: Destop liquide pur</li></ul>
       <h5>Titrage</h5>
-      <p>On titre V<sub>B</sub> = 10,0 mL de S<sub>0</sub> par l'acide chlorhydrique, en suivant le pH au pH-mètre.</p>
+      <p>On titre V<sub>B</sub> = 10,0 mL de S<sub>0</sub> par l'acide chlorhydrique, en suivant le pH au pH-mètre.</p>
       </div>`;
     document.body.appendChild(voile);
     const avant = document.activeElement;
@@ -350,7 +350,7 @@
     function facteur() {
       const f = pris().filter(m => m.fiole), p = pris().filter(m => m.pipette);
       R('facteur').innerHTML = f.length === 1 && p.length === 1
-        ? `F = ${fr(fmt(f[0].fiole, 1), fmt(p[0].pipette, 1))} = <span>${fmt(f[0].fiole / p[0].pipette)}</span>` : '';
+        ? `F = ${fr(fmt(f[0].fiole, 1), fmt(p[0].pipette, 1))} = <span>${fmt(f[0].fiole / p[0].pipette)}</span>` : '';
     }
     let erreurs = 0;
     R('valider').addEventListener('click', () => {
@@ -362,11 +362,11 @@
       else if (f.length > 1 || p.length > 1) diag = 'Choisis une seule pipette jaugée et une seule fiole jaugée.';
       else {
         const F = f[0].fiole / p[0].pipette;
-        if (F !== 20) diag = `F = ${fmt(F)}${NB}: la solution ne serait diluée que ${fmt(F)} fois.`;
+        if (F !== 20) diag = `F = ${fmt(F)}${NB}: la solution ne serait diluée que ${fmt(F)} fois.`;
       }
       facteur();
       if (diag) { erreurs++; UI.retour(R('retour'), false, ' ' + diag); return; }
-      UI.retour(R('retour'), erreurs ? 'apres' : true, ' La pipette jaugée de 5,0 mL et la fiole jaugée de 100,0 mL donnent F = 20.' +
+      UI.retour(R('retour'), erreurs ? 'apres' : true, ' La pipette jaugée de 5,0 mL et la fiole jaugée de 100,0 mL donnent F = 20.' +
         (ids.includes('becher') ? ' Le bécher sert à verser un peu de Destop pour le prélever à la pipette.' : ''));
       R('valider').disabled = true;
       mat.classList.add('fini');
@@ -386,10 +386,10 @@
   const ETIQ = {
     hcl:  { html: 'H₃O⁺ + Cl⁻ (acide chlorhydrique)', zone: 'bur_esp', cat: 'esp' },
     soude:{ html: 'S₀' + NB + ': Na⁺ + HO⁻', zone: 'bec_esp', cat: 'esp' },
-    ca:   { html: 'c<sub>A</sub> = 0,100 mol·L⁻¹', zone: 'bur_c', cat: 'c' },
+    ca:   { html: 'c<sub>A</sub> = 0,100 mol·L⁻¹', zone: 'bur_c', cat: 'c' },
     cb:   { html: 'c<sub>0</sub> inconnue', zone: 'bec_c', cat: 'c' },
     veq:  { html: 'V<sub>eq</sub> (volume versé à la burette graduée)', zone: 'bur_v', cat: 'v' },
-    vb:   { html: 'V<sub>B</sub> = 10,0 mL à la pipette jaugée', zone: 'bec_v', cat: 'v' },
+    vb:   { html: 'V<sub>B</sub> = 10,0 mL à la pipette jaugée', zone: 'bec_v', cat: 'v' },
     agit: { html: 'agitation', zone: 'agit', cat: 'agit' },
   };
   const CAT_ZONE = { bur_esp: 'esp', bec_esp: 'esp', bur_c: 'c', bec_c: 'c', bur_v: 'v', bec_v: 'v', agit: 'agit' };
@@ -614,17 +614,17 @@
       retirer: c => { c.classList.remove('pleine', 'ko'); c.innerHTML = '<span>?</span>'; },
     });
     const juste = g => g.formules.find(f => f.juste);
-    const tete = g => g.tete != null ? g.tete : `${g.nom} =`;          // début de ligne : « c0 = » (ou texte propre)
+    const tete = g => g.tete != null ? g.tete : `${g.nom} =`;          // début de ligne : « c0 = » (ou texte propre)
     // ligne d'une grandeur faite (repliée) : nom = formule littérale = résultat
     function ligneFaite(g) {
-      return `<span class="tph-calc-n">${tete(g)}</span> ${juste(g).html} = <span class="tph-res">${g.resultat(res[g.id])}</span>`;
+      return `<span class="tph-calc-n">${tete(g)}</span> ${juste(g).html} = <span class="tph-res">${g.resultat(res[g.id])}</span>`;
     }
     function chaine() {
       const ch = R('chaine');
       if (o.mode === 'ligne') {
         ch.innerHTML = o.grandeurs.map((g, i) => `<div class="tph-chaine-l ${i < k ? 'fait' : i === k ? 'ici' : 'avenir'}">
           <div class="tph-calc-l" data-r="l${i}">${i < k ? ligneFaite(g) : i === k ? '' : `<span class="tph-calc-n">${tete(g)}</span> <span class="tph-petit">à calculer ensuite</span>`}</div></div>`).join('');
-      } else ch.innerHTML = o.grandeurs.slice(0, k).map(g => `<p class="tph-resume">✓ ${tete(g)} ${juste(g).html} = <span class="tph-res">${g.resultat(res[g.id])}</span></p>`).join('');
+      } else ch.innerHTML = o.grandeurs.slice(0, k).map(g => `<p class="tph-resume">✓ ${tete(g)} ${juste(g).html} = <span class="tph-res">${g.resultat(res[g.id])}</span></p>`).join('');
     }
     let courante = null, formule = null, erreurs = 0;
     const zoneEtape = () => o.mode === 'ligne' ? R('l' + k) : R('etape');
@@ -674,7 +674,7 @@
       formule = f;
       R('retour').innerHTML = '';
       const z = zoneEtape(), cz = z.querySelector('[data-r="choix"]');
-      cz.innerHTML = `<div class="tph-calc-l"><span class="tph-calc-n">${tete(courante)}</span> ${f.html} = ${f.gabarit(f.cases.map((c, i) => `<button type="button" class="tph-case" data-c="${i}"><span>?</span></button>`))}<span data-r="res"></span></div>`;
+      cz.innerHTML = `<div class="tph-calc-l"><span class="tph-calc-n">${tete(courante)}</span> ${f.html} = ${f.gabarit(f.cases.map((c, i) => `<button type="button" class="tph-case" data-c="${i}"><span>?</span></button>`))}<span data-r="res"></span></div>`;
       UI.defiler(cz);
     }
     function verifierCases() {
@@ -702,7 +702,7 @@
       faits[g.id] = { ids, vals: ids.map(id => valeurs[id].v) };
       const zr = zoneEtape().querySelector('[data-r="res"]');
       // calcul détaillé (tout seul), puis le résultat
-      zr.innerHTML = `${g.detail ? ` <span class="tph-detail">= ${g.detail(faits[g.id].vals, ids)}</span>` : ''} = <span class="tph-res">${g.resultat(x)}</span> ${CALC}`;
+      zr.innerHTML = `${g.detail ? ` <span class="tph-detail">= ${g.detail(faits[g.id].vals, ids)}</span>` : ''} = <span class="tph-res">${g.resultat(x)}</span> ${CALC}`;
       UI.retour(R('retour'), ok, g.solution ? ' ' + g.solution(vals, x) : '');
       if (g.etiquette) {
         const e = { id: g.id, html: g.etiquette(x), sym: g.nom, val: g.resultat(x), v: x };
