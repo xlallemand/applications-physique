@@ -98,6 +98,14 @@ const G1 = [
       indice: 'Pense au schéma de conversion : S, puis P = S × k, puis P<sub>u</sub> = η × P et P<sub>perdue</sub> = P − P<sub>u</sub>.',
       solution: `${v[1]} est juste. Les relations du cours : S = ${UEFF} × ${IEFF} ; P = ${UEFF} × ${IEFF} × cos φ ; k = cos φ = P / S ; ${PU} = η × P ; ${PP} = P − ${PU}.` }] };
   },
+  function condensateurs() {
+    return { theme: 'Le facteur de puissance', parties: [{ type: 'choix', q: 'Un atelier rempli de moteurs a un facteur de puissance trop faible. On ajoute des condensateurs à l\'installation. Pour la même puissance active P :', colonne: true,
+      options: [{ id: 'ok', label: `le déphasage diminue, k se rapproche de 1 et l'intensité ${IEFF} diminue` }, { id: 'a', label: `k diminue et l'intensité ${IEFF} diminue` },
+        { id: 'b', label: `k se rapproche de 1 et l'intensité ${IEFF} augmente` }, { id: 'c', label: 'rien ne change : les condensateurs ne consomment pas de puissance active' }], bonne: 'ok',
+      indices: { a: 'On ajoute les condensateurs pour <b>relever</b> le facteur de puissance : k se rapproche de 1.', b: `${IEFF} = P / (${UEFF} × k) : quand k augmente, ${IEFF} diminue.`,
+        c: 'Ils ne consomment presque pas de puissance active, mais ils compensent le retard de i dû aux bobines des moteurs : le déphasage change.' },
+      solution: `Les condensateurs compensent le déphasage dû aux bobines des moteurs : φ diminue, k = cos φ se rapproche de 1. Alors ${IEFF} = P / (${UEFF} × k) diminue, et les pertes par effet Joule dans les câbles aussi.` }] };
+  },
   function unite() {
     const L = [
       ['le facteur de puissance k', 'sans unité', ['W', 'rad', 'V']],
