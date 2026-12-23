@@ -245,5 +245,16 @@
     return s.replace('</svg>', extra + '</svg>');
   }
 
-  Object.assign(AP, { supSvg, CERCLE, secteur, complementaire, rvbLambda, svgUV, figUV, gauss, svgCercle, svgCercleRVB, indicesCouleur, svgVisible, svgDroite, figDroite, svgPrincipe });
+  /* ---------- Identifier un colorant alimentaire d'après λmax (cours 2b et série 2) ---------- */
+  const COLORANTS = [
+    { id: 't', nom: 'tartrazine', code: 'E102', l: 427, w: 38 }, { id: 's', nom: 'jaune orangé S', code: 'E110', l: 482, w: 36 },
+    { id: 'z', nom: 'azorubine', code: 'E122', l: 516, w: 38 }, { id: 'p', nom: 'bleu patenté V', code: 'E131', l: 638, w: 26 }];
+  const tableColorants = () => `<table class="som-tab"><thead><tr><th>Colorant</th><th>λ<sub>max</sub> (nm)</th></tr></thead><tbody>${COLORANTS.map(k => `<tr><td>${k.nom} (${k.code})</td><td>${k.l}</td></tr>`).join('')}</tbody></table>`;
+  // énoncé (spectre du colorant k et tableau) et question à choix
+  const enonceColorant = k => `<p>Spectre d'absorption d'un sirop qui contient un seul colorant alimentaire.</p>${figUV({ f: l => gauss(l, k.l, k.w, 1.2), amax: 1.6, pasA: .4, pasL: 100, arc: true, titre: 'Spectre d\'absorption d\'un sirop' })}${tableColorants()}`;
+  const partieColorant = k => ({ type: 'choix', q: 'Quel colorant ce sirop contient-il ?', options: COLORANTS.map(x => ({ id: x.id, label: x.nom })), bonne: k.id, melanger: false,
+    indices: Object.fromEntries(COLORANTS.filter(x => x !== k).map(x => [x.id, `Avec ce colorant, le sommet serait à ${x.l} nm. Lis λ<sub>max</sub> en abscisse, sous le sommet de la courbe.`])),
+    solution: `<p>Le sommet de la courbe est vers λ<sub>max</sub> ≈ ${Math.round(k.l / 10) * 10} nm.</p><p>La valeur du tableau la plus proche est ${k.l} nm : c'est ${k.id === 'p' || k.id === 's' ? 'le' : k.id === 't' ? 'la' : 'l\''}${k.id === 'z' ? '' : ' '}<b>${k.nom}</b>.</p>` });
+
+  Object.assign(AP, { COLORANTS, tableColorants, enonceColorant, partieColorant, supSvg, CERCLE, secteur, complementaire, rvbLambda, svgUV, figUV, gauss, svgCercle, svgCercleRVB, indicesCouleur, svgVisible, svgDroite, figDroite, svgPrincipe });
 })();

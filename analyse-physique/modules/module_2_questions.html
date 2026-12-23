@@ -24,7 +24,7 @@
    3. couleur perçue d'après la couleur absorbée   4. couleur absorbée d'après la couleur perçue
    5. colorée ou incolore (spectre)                6. lire λmax (spectre)
    7. couleur perçue d'après λmax                  8. longueur d'onde de travail (spectre)
-   9. pourquoi λmax                                10. diiode : couleur puis λ de travail
+   9. identifier un colorant (λmax et tableau)     10. diiode : couleur puis λ de travail
    ============================================================ */
 const { o, fq, fmt, proche, hasard, melanger, CERCLE, secteur, complementaire, figUV, gauss } = AP;
 const nomC = k => CERCLE[k].nom;
@@ -91,11 +91,10 @@ function travail() {
     figure: z => { z.innerHTML = figUV({ f: l => gauss(l, lm, 50, am), amax: 1.6, pasA: .4, arc: true, titre: 'Spectre d\'absorption' }); },
     parties: [fq.choix('À quelle longueur d\'onde règles-tu le spectrophotomètre ?', opts, String(lm), { indices: ind, solution: `<p>On travaille à λ<sub>max</sub> = ${lm} nm, où l'absorbance est la plus grande.</p>` })] };
 }
-function pourquoi() {
-  return { theme: 'Pourquoi λ<sub>max</sub> ?', parties: [fq.choix('Pour un dosage par spectrophotométrie, on travaille à λ<sub>max</sub> parce que :', [
-      o('ok', 'l\'absorbance y est la plus grande : les mesures sont plus précises'), o('c', 'c\'est la couleur de la solution'), o('z', 'l\'absorbance y est nulle')], 'ok',
-    { colonne: true, indices: { c: 'λ<sub>max</sub> correspond à la couleur absorbée, la complémentaire de celle de la solution.', z: 'C\'est l\'inverse : à λ<sub>max</sub>, l\'absorbance est maximale.' },
-      solution: '<p>À λ<sub>max</sub>, A est la plus grande et varie le plus avec la concentration : meilleure précision.</p>' })] };
+// identifier une espèce : λmax lue sur le spectre, comparée à un tableau
+function identifier() {
+  const col = hasard(AP.COLORANTS);
+  return { theme: 'Identifier une espèce', enonce: AP.enonceColorant(col), parties: [AP.partieColorant(col)] };
 }
 function diiode() {
   return { theme: 'Le diiode', enonce: '<p>Une solution aqueuse de diiode absorbe surtout le bleu : son spectre d\'absorption a un maximum vers 470 nm.</p>',
@@ -108,7 +107,7 @@ AP.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 2 · QUESTIONS', titre: 'Spectroscopie UV-visible et couleur',
   intro: '<p class="er-contexte">Domaines UV et visible, absorbance, couleur complémentaire, λ<sub>max</sub> et longueur d\'onde de travail. Les valeurs et les spectres changent à chaque série.</p>',
-  questions: () => [domaines(), absorbance(), percue(), absorbee(), incolore(), lireMax(), couleurMax(), travail(), pourquoi(), diiode()],
+  questions: () => [domaines(), absorbance(), percue(), absorbee(), incolore(), lireMax(), couleurMax(), travail(), identifier(), diiode()],
   revoir: { href: 'module_2a_cours.html', label: 'Revoir les cours' },
   suite: { href: 'module_3a_cours.html', label: 'Module 3 : dosage par étalonnage →' },
 });
