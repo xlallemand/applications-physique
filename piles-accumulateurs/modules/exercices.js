@@ -50,7 +50,7 @@
         nombre('a) Convertis la capacité de la pile bouton en Ah.', 'Q =', .105, 'Ah', calc(`Q = 105 mAh = ${c('0,105 Ah')}`), { diag: v => proche(v, 105000) ? 'On divise par 1 000.' : '1 Ah = 1 000 mAh.' }),
         nombre('a) Calcule l\'énergie disponible (3 chiffres significatifs).', 'E =', .105 * 1.55, 'Wh', calc(`E = Q × U = 0,105 Ah × 1,55 V ≈ ${c('0,163 Wh')}`), { rel: .01, affiche: '0,163', diag: v => dE(v, 1.55, .105, 105) }),
         nombre('b) Calcule l\'énergie disponible dans la pile alcaline.', 'E =', 2.4 * 1.5, 'Wh', calc(`Q = 2 400 mAh = 2,400 Ah<br>E = Q × U = 2,400 Ah × 1,5 V = ${c('3,6 Wh')}`), { rel: .01, diag: v => dE(v, 1.5, 2.4, 2400) }),
-        nombre('c) Calcule l\'énergie disponible dans l\'accumulateur (2 chiffres significatifs).', 'E =', .9 * 7.4, 'Wh', calc(`E = Q × U = 0,9 Ah × 7,4 V = 6,66 ≈ ${c('6,7 Wh')} (7 Wh si on ne garde qu'un chiffre significatif)`), { rel: .015, affiche: '6,7', diag: v => dE(v, 7.4, .9) }),
+        nombre('c) Calcule l\'énergie disponible dans l\'accumulateur (2 chiffres significatifs).', 'E =', .9 * 7.4, 'Wh', calc(`E = Q × U = 0,9 Ah × 7,4 V = 6,66 ≈ ${c('6,7 Wh')} `) + '<p>La capacité 0,9 Ah n\'a qu\'un chiffre significatif : <b>7 Wh</b> est donc juste aussi.</p>', { rel: .015, aussi: [7], affiche: '6,7', diag: v => dE(v, 7.4, .9) }),
       ] },
 
     /* ============================ EXERCICE 10 ============================ */

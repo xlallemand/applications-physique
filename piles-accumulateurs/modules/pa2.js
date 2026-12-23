@@ -169,6 +169,7 @@
     return b;
   }
   function juste(v, p) {
+    if (p.aussi && p.aussi.includes(v)) return true;                 // autre arrondi accepté
     if (p.tol != null) return Math.abs(v - p.valeur) <= p.tol + 1e-12;
     return proche(v, p.valeur, p.rel == null ? .005 : p.rel);
   }
