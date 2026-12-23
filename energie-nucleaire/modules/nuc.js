@@ -1331,10 +1331,33 @@
     s += fleche(246, 102, 334, 102) + `<circle cx="352" cy="102" r="7" class="nuc-neutron"/>` + txt(352, 132, 'neutron libre');
     return svgFig(400, 200, s, 'Fusion : un noyau de deutérium et un noyau de tritium s\'associent en un noyau d\'hélium 4, en libérant un neutron et de l\'énergie');
   }
+  // réaction en chaîne : chaque fission libère des neutrons, qui provoquent d'autres fissions
+  function dessinChaine() {
+    const r = 3.1, U = (x, y) => amas(x, y, 9, 12, r), N = (x, y) => `<circle cx="${x}" cy="${y}" r="5" class="nuc-neutron"/>`;
+    // flèche du neutron vers le noyau suivant (arrêtée avant le noyau)
+    const vers = (x1, y1, x2, y2, m1, m2) => { const L = Math.hypot(x2 - x1, y2 - y1), c = (x2 - x1) / L, s = (y2 - y1) / L; return fleche(x1 + m1 * c, y1 + m1 * s, x2 - m2 * c, y2 - m2 * s, 'accent'); };
+    let s = N(16, 120) + vers(16, 120, 74, 120, 9, 21) + U(74, 120) + txt(74, 160, '1 fission', 'nuc-fig-t2');
+    [66, 174].forEach(y => {
+      s += vers(74, 120, 136, (120 + y) / 2, 20, 8) + N(136, (120 + y) / 2) + vers(136, (120 + y) / 2, 196, y, 9, 21) + U(196, y);
+      [y - 32, y + 32].forEach(z => { s += vers(196, y, 262, (y + z) / 2, 20, 8) + N(262, (y + z) / 2) + vers(262, (y + z) / 2, 330, z, 9, 21) + U(330, z); });
+    });
+    s += txt(196, 214, '2 fissions', 'nuc-fig-t2') + txt(330, 236, '4 fissions', 'nuc-fig-t2');
+    return svgFig(362, 244, s, 'Réaction en chaîne : un neutron provoque une première fission ; les deux neutrons libérés provoquent deux fissions, puis les quatre neutrons libérés en provoquent quatre');
+  }
+  // centrale nucléaire : chaîne énergétique, de haut en bas
+  function dessinCentrale() {
+    const B = [['Réacteur', 'fissions de l\'uranium'], ['Circuits d\'eau', 'la vapeur est produite'], ['Turbine', 'la vapeur la fait tourner'], ['Alternateur', 'entraîné par la turbine']];
+    const F = ['énergie nucléaire', 'énergie thermique (chaleur)', 'énergie thermique (vapeur)', 'énergie mécanique', 'énergie électrique'];
+    let s = '';
+    F.forEach((t, i) => { const y = 6 + i * 84; s += fleche(92, y, 92, y + 32, 'accent') + txt(106, y + 20, t, 'nuc-fig-t2', 'start'); });
+    B.forEach(([a, b], i) => { const y = 40 + i * 84; s += `<rect x="6" y="${y}" width="172" height="48" rx="10" class="nuc-a-bombe"/>` + txt(92, y + 20, a, 'nuc-fig-t2') + txt(92, y + 37, b); });
+    return svgFig(300, 382, s, 'Chaîne énergétique d\'une centrale nucléaire : réacteur (énergie nucléaire en chaleur), circuits d\'eau (vapeur), turbine (énergie mécanique), alternateur (énergie électrique)').replace('class="nuc-svg"', 'class="nuc-svg" style="max-width:340px"');
+  }
   // légende commune
   const legende = '<p class="nuc-legende"><span class="nuc-leg nuc-leg-p"></span> proton <span class="nuc-leg nuc-leg-n"></span> neutron</p>';
   const figFission = () => `<div class="nuc-figure">${dessinFission()}${legende}</div>`;
   const figFusion = () => `<div class="nuc-figure">${dessinFusion()}${legende}</div>`;
+  const figChaine = () => `<div class="nuc-figure">${dessinChaine()}</div>`, figCentrale = () => `<div class="nuc-figure">${dessinCentrale()}</div>`;
 
   /* ============================================================
      PLAN DE L'APPLICATION ET NAVIGATION (voir assets/sommaire.js)
@@ -1372,7 +1395,7 @@
     analyse, TYPES, indicesClasse, explication, partieClasse, outilReaction, partieReaction, redaction,
     masse, ecrireP, sciCourt, outilDefaut, partieDefaut, tableauDefaut,
     C, C_EXACT, MEV, EV, U_KG, PC, egal, decale, diagE, diagMeV, diagJ, diagKg, diagN, diagEtot, diagPetrole, diagActivite,
-    figFission, figFusion, fleche, eclat, amas, txt, svgFig,
+    figFission, figFusion, figChaine, figCentrale, fleche, eclat, amas, txt, svgFig,
     PLAN, menu, accueil, marquer,
   });
 })();

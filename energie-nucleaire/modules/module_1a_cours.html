@@ -35,7 +35,7 @@
       puis classer) sur les exemples du cours
    ============================================================ */
 const { exemple } = COURS;
-const { o, noyau, esp, neutron, electron, positron, helium, equation, lisible, partieReaction, figFission, figFusion } = NUC;
+const { o, noyau, esp, neutron, electron, positron, helium, equation, lisible, partieReaction, figFission, figFusion, figChaine, figCentrale } = NUC;
 const L = lisible;
 const U235 = esp(235, 92), n = neutron();
 
@@ -117,12 +117,40 @@ function etape3(c) {
   return carte;
 }
 
+/* ---------- 4. Réaction en chaîne et centrale ---------- */
+function etape4(c) {
+  const carte = c.carte('4. De la fission à l\'électricité');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Réaction en chaîne.</b> Les <b>neutrons libérés</b> par une fission percutent d'autres noyaux et provoquent d'<b>autres fissions</b>.</p></div>
+      ${figChaine()}
+      <div class="cle"><ul class="er-liste"><li>Dans une <b>bombe</b>, le nombre de fissions augmente sans contrôle : la réaction est <b>amplifiée</b>.</li>
+        <li>Dans une <b>centrale</b>, des <b>barres de contrôle</b> absorbent une partie des neutrons : la réaction est <b>stabilisée</b> (chaque fission en provoque une seule autre).</li></ul></div>
+      <p style="margin-top:12px"><b>Produire de l'électricité :</b> les fissions chauffent de l'eau, la vapeur fait tourner une turbine, qui entraîne un alternateur.</p>
+      ${figCentrale()}
+    </div>
+    ${exemple(`<p>Sans contrôle, si chaque fission en provoque deux autres :</p>
+      <p class="crs-calc">1 → 2 → 4 → 8 → 16 → …</p>
+      <p>Après 10 étapes, il y a déjà 2<sup>10</sup> = 1 024 fissions en même temps.</p>`)}`);
+  c.aToi(carte, [
+    { titre: 'Les barres de contrôle', parties: [{ type: 'choix', q: 'À quoi servent les barres de contrôle d\'un réacteur ?', colonne: true,
+      options: [o('ok', 'à absorber une partie des neutrons'), o('neu', 'à fournir des neutrons en plus'), o('fr', 'à refroidir l\'eau')], bonne: 'ok',
+      indices: { neu: 'Plus de neutrons, c\'est plus de fissions : la réaction s\'emballerait.', fr: 'Elles agissent sur les neutrons, pas sur l\'eau.' },
+      solution: 'Elles absorbent des neutrons : moins de fissions sont provoquées, la réaction reste stable.' }] },
+    { titre: 'La turbine', parties: [{ type: 'choix', q: 'Qu\'est-ce qui fait tourner la turbine ?', colonne: true,
+      options: [o('ok', 'la vapeur d\'eau produite grâce à la chaleur des fissions'), o('neu', 'les neutrons libérés'), o('el', 'l\'électricité de l\'alternateur')], bonne: 'ok',
+      indices: { neu: 'Les neutrons restent dans le réacteur : ils provoquent d\'autres fissions.', el: 'C\'est l\'inverse : la turbine entraîne l\'alternateur, qui produit l\'électricité.' },
+      solution: 'La vapeur : énergie thermique → énergie mécanique (turbine) → énergie électrique (alternateur).' }] },
+  ]);
+  return carte;
+}
+
 /* ---------- À retenir ---------- */
 function aRetenir(c) {
   const carte = c.carte('À retenir');
   c.ajouter(carte, `<div class="cle"><p><b class="cle-titre">Fission.</b> Un noyau lourd, percuté par un neutron, se scinde en deux noyaux plus légers.</p></div>
     <div class="cle"><p><b class="cle-titre">Fusion.</b> Deux noyaux légers s'associent pour former un noyau plus lourd.</p></div>
     <div class="cle"><p><b class="cle-titre">Reconnaître la réaction.</b> 1. Un seul noyau à gauche : radioactivité (α, β<sup>−</sup> ou β<sup>+</sup> selon la particule émise). 2. Sinon, plus grand nombre de nucléons à gauche : fission ; à droite : fusion.</p></div>
+    <div class="cle"><p><b class="cle-titre">Réaction en chaîne.</b> Les neutrons libérés provoquent d'autres fissions ; dans une centrale, les barres de contrôle en absorbent. Chaleur → vapeur → turbine → alternateur.</p></div>
     <div class="er-actions">
       <a class="btn-primary" style="text-decoration:none" href="module_1b_cours.html">Cours : compléter une équation →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#reconnaitre">Fiche récapitulative</a>
@@ -130,7 +158,7 @@ function aRetenir(c) {
   return carte;
 }
 
-new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, etape4, aRetenir]);
 NUC.menu('module_1a_cours');
 </script>
 </body>

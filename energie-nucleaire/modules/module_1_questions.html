@@ -138,15 +138,38 @@ function qDef() {
   ]);
 }
 
+// réaction en chaîne et centrale : deux questions différentes
+function qCentrale() {
+  return melanger([
+    { theme: 'Réaction en chaîne', parties: [{ type: 'choix', q: 'Pourquoi la fission de l\'uranium 235 peut-elle donner une réaction en chaîne ?', colonne: true,
+      options: [o('ok', 'Elle libère des neutrons, qui provoquent d\'autres fissions'), o('ch', 'Elle dégage de la chaleur, qui casse les autres noyaux'), o('de', 'Les noyaux formés fusionnent entre eux')], bonne: 'ok',
+      indices: { ch: 'Il faut qu\'un neutron percute le noyau : la chaleur ne suffit pas.', de: 'Regarde ce qui est libéré à droite de la flèche, en plus des deux noyaux.' },
+      solution: '<p>Les neutrons libérés percutent d\'autres noyaux d\'uranium 235, qui fissionnent à leur tour.</p>' }] },
+    { theme: 'Réaction en chaîne', parties: [{ type: 'choix', q: 'Dans une centrale, comment garde-t-on la réaction en chaîne stable ?', colonne: true,
+      options: [o('ok', 'Des barres de contrôle absorbent une partie des neutrons'), o('u', 'On ajoute de l\'uranium 235'), o('n', 'On envoie des neutrons en plus')], bonne: 'ok',
+      indices: { u: 'Plus d\'uranium, c\'est plus de fissions possibles.', n: 'Plus de neutrons, c\'est plus de fissions : la réaction s\'emballerait.' },
+      solution: '<p>Les barres de contrôle absorbent des neutrons : chaque fission n\'en provoque qu\'une seule autre.</p>' }] },
+    { theme: 'Centrale nucléaire', parties: [{ type: 'choix', q: 'Dans une centrale nucléaire, quel appareil transforme l\'énergie mécanique en énergie électrique ?', melanger: false,
+      options: [o('r', 'le réacteur'), o('t', 'la turbine'), o('ok', 'l\'alternateur')], bonne: 'ok',
+      indices: { r: 'Le réacteur transforme l\'énergie nucléaire en chaleur.', t: 'La turbine reçoit l\'énergie de la vapeur et fournit de l\'énergie mécanique.' },
+      solution: '<p>L\'alternateur, entraîné par la turbine.</p>' }] },
+    { theme: 'Centrale nucléaire', parties: [{ type: 'choix', q: 'Dans une centrale nucléaire, dans quel ordre l\'énergie est-elle transformée ?', colonne: true,
+      options: [o('ok', 'nucléaire → thermique → mécanique → électrique'), o('m', 'nucléaire → mécanique → thermique → électrique'), o('d', 'nucléaire → électrique, directement')], bonne: 'ok',
+      indices: { m: 'Les fissions chauffent d\'abord l\'eau ; la vapeur fait ensuite tourner la turbine.', d: 'Les fissions ne donnent pas directement du courant : elles chauffent de l\'eau.' },
+      solution: '<p>Réacteur (chaleur), vapeur et turbine (énergie mécanique), alternateur (énergie électrique).</p>' }] },
+  ]);
+}
+
 function tirage() {
+  const centrale = qCentrale();
   const classer = melanger(['fission', 'fusion', 'radio']);
-  return [qClasser(classer[0]), qX(), qNoyau(), qClasser(classer[1]), qParticule(), qNotion(), qClasser(classer[2]), qX(), qNoyau(), qDef()];
+  return [qClasser(classer[0]), qX(), qNoyau(), qClasser(classer[1]), qParticule(), centrale[0], qClasser(classer[2]), hasard([qNotion, qNoyau])(), centrale[1], qDef()];
 }
 
 NUC.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 1 · QUESTIONS', titre: 'Fission, fusion ou radioactivité ?',
-  intro: '<p class="er-contexte">10 questions tirées au hasard : reconnaître une fission, une fusion ou une radioactivité d\'après l\'équation, trouver le nombre x de neutrons, A, Z ou l\'élément par conservation.</p>',
+  intro: '<p class="er-contexte">10 questions tirées au hasard : reconnaître une fission, une fusion ou une radioactivité d\'après l\'équation, trouver le nombre x de neutrons, A, Z ou l\'élément par conservation, réaction en chaîne et centrale.</p>',
   questions: tirage,
   revoir: { href: 'module_1a_cours.html', label: 'Revoir le cours' },
   suite: { href: 'module_2a_cours.html', label: 'Module 2 : défaut de masse →' },
