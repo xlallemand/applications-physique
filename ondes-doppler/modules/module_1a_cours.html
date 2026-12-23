@@ -58,7 +58,7 @@ function etape1(c_) {
     { titre: 'Mécanique ou électromagnétique ?', parties: [versCours({ type: 'grille', q: 'Pour chaque onde, choisis sa nature.', lignes,
         options: [o('meca', 'mécanique'), o('em', 'électromagnétique')],
         solution: '<p>Le son, les ondes sismiques et les ondes le long d\'une corde ont besoin de matière : ondes mécaniques. La lumière, les ondes radio et les rayons X sont des ondes électromagnétiques.</p>' })] },
-    { titre: 'Transport', parties: [{ type: 'choix', q: 'Un bouchon flotte sur l\'eau d\'un bassin. Une vague passe. Le bouchon :', colonne: true, melanger: false,
+    { titre: 'Transport', parties: [{ type: 'choix', q: 'Un bouchon flotte sur l\'eau d\'un bassin. Une vague passe. Le bouchon :', colonne: true,
         options: [o('ok', 'monte et descend sur place'), o('av', 'avance avec la vague jusqu\'au bord'), o('rien', 'ne bouge pas')], bonne: 'ok',
         indices: { av: 'Une onde ne transporte pas de matière : l\'eau (et le bouchon) ne part pas avec la vague.', rien: 'L\'onde transporte de l\'énergie : elle met le bouchon en mouvement, sur place.' },
         solution: '<p>L\'onde transporte de l\'énergie (le bouchon bouge) mais pas de matière (il reste sur place).</p>' }] },

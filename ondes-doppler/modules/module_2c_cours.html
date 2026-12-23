@@ -90,7 +90,7 @@ function etape2(c_) {
       { type: 'nombre', q: `Et ${nP} aspirateurs identiques ?`, label: 'L =', valeur: L0 + 3 * kP, tol: .1, signe: false, unite: 'dB',
         diag: x => (x === L0 + 3 * nP ? `On n'ajoute pas 3 dB par aspirateur : ${nP} = ${Array(kP).fill(2).join(' × ')}, on ajoute 3 dB ${kP} fois.` : x === nP * L0 ? 'Les niveaux ne s\'additionnent pas.' : `${nP} = ${Array(kP).fill(2).join(' × ')} : l'intensité est doublée ${kP} fois.`),
         solution: demo([`> ${nP} aspirateurs : intensité × ${Array(kP).fill(2).join(' × ')}`, `L = ${L0} + ${Array(kP).fill(3).join(' + ')}`, `= ${c((L0 + 3 * kP) + ' dB')}`]) },
-      { type: 'choix', q: 'Combien d\'aspirateurs identiques faut-il pour gagner 10 dB ?', melanger: false, options: [o('10', '10'), o('2', '2'), o('4', '4')], bonne: '10',
+      { type: 'choix', q: 'Combien d\'aspirateurs identiques faut-il pour gagner 10 dB ?', options: [o('10', '10'), o('2', '2'), o('4', '4')], bonne: '10',
         indices: { 2: 'Deux aspirateurs : + 3 dB seulement.', 4: 'Quatre aspirateurs : + 6 dB (deux fois l\'intensité doublée).' }, solution: '<p>+ 10 dB : intensité × 10, donc 10 aspirateurs.</p>' }] },
     { titre: 'Ni 2, ni 4, ni 8', enonce: `<p>Un haut-parleur seul produit ${L0} dB. On en fait fonctionner ${n} identiques, au même endroit.</p>`,
       parties: [{ type: 'nombre', q: 'Calcule le niveau sonore obtenu (au dixième de dB).', label: 'L =', valeur: Ln, tol: .15, signe: false, unite: 'dB' + CALC, dec: 1,

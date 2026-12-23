@@ -51,11 +51,11 @@ function etape1(c_) {
   const cas = hasard([['ap', 'Un train klaxonne en arrivant en gare, vers un voyageur immobile sur le quai.'], ['el', 'Une moto s\'éloigne d\'un spectateur immobile, moteur à fond.'], ['im', 'Une alarme sonne sur un mur ; un passant est immobile devant.']]);
   c_.aToi(carte, [
     { titre: 'Plus aigu ou plus grave ?', enonce: `<p>${cas[1]}</p>`,
-      parties: [{ type: 'choix', q: `Compare la fréquence reçue ${fR} et la fréquence émise ${fE}.`, melanger: false,
+      parties: [{ type: 'choix', q: `Compare la fréquence reçue ${fR} et la fréquence émise ${fE}.`,
         options: [o('ap', `${fR} > ${fE}`), o('el', `${fR} < ${fE}`), o('im', `${fR} = ${fE}`)], bonne: cas[0],
         indice: 'Rapprochement : fronts resserrés, fréquence reçue plus grande ; éloignement : plus petite ; sans mouvement : pas de décalage.',
         solution: `<p>${cas[0] === 'ap' ? 'E se rapproche de R : ' + fR + ' > ' + fE + ', son plus aigu.' : cas[0] === 'el' ? 'E s\'éloigne de R : ' + fR + ' < ' + fE + ', son plus grave.' : 'Pas de mouvement relatif : ' + fR + ' = ' + fE + '.'}</p>` }] },
-    { titre: 'Le signe de Δf', parties: [{ type: 'choix', q: 'Une voiture s\'éloigne d\'un piéton. Le décalage Doppler Δf = f<sub>R</sub> − f<sub>E</sub> est :', melanger: false,
+    { titre: 'Le signe de Δf', parties: [{ type: 'choix', q: 'Une voiture s\'éloigne d\'un piéton. Le décalage Doppler Δf = f<sub>R</sub> − f<sub>E</sub> est :',
         options: [o('n', 'négatif'), o('p', 'positif'), o('z', 'nul')], bonne: 'n',
         indices: { p: 'La voiture s\'éloigne : f<sub>R</sub> < f<sub>E</sub>.', z: 'Il y a un mouvement relatif : Δf n\'est pas nul.' },
         solution: `<p>${fR} < ${fE}, donc Δf = ${fR} − ${fE} < 0.</p>` }] },
@@ -74,11 +74,11 @@ function etape2(c_) {
       ${demo(['λ<sub>devant</sub> = (v − v<sub>E</sub>) × T<sub>E</sub>', '= ' + fr('v − v<sub>E</sub>', fE), '= ' + fr('340 − 80', '350'), '≈ 0,743 m'])}
       <p>Sans mouvement, λ = v / ${fE} ≈ 0,971 m : devant le TGV, les fronts sont bien plus serrés.</p>`)}`);
   c_.aToi(carte, [
-    { titre: 'Derrière la source', parties: [{ type: 'choix', q: 'Derrière une source qui avance, la longueur d\'onde est :', melanger: false,
+    { titre: 'Derrière la source', parties: [{ type: 'choix', q: 'Derrière une source qui avance, la longueur d\'onde est :',
         options: [o('g', 'plus grande qu\'avec une source immobile'), o('p', 'plus petite qu\'avec une source immobile'), o('e', 'la même')], bonne: 'g',
         indices: { p: 'Derrière, la source s\'éloigne des fronts déjà émis : ils s\'écartent.', e: 'Regarde la figure : derrière la source, les fronts s\'écartent.' },
         solution: '<p>Derrière : λ = (v + v<sub>E</sub>) / f<sub>E</sub>, plus grande ; la fréquence reçue est plus petite (son plus grave).</p>' },
-      { type: 'choix', q: 'Pourquoi une longueur d\'onde plus petite donne-t-elle une fréquence reçue plus grande ?', colonne: true, melanger: false,
+      { type: 'choix', q: 'Pourquoi une longueur d\'onde plus petite donne-t-elle une fréquence reçue plus grande ?', colonne: true,
         options: [o('ok', 'f = v / λ et la célérité v est la même'), o('vit', 'la célérité de l\'onde augmente devant la source'), o('amp', 'l\'amplitude augmente devant la source')], bonne: 'ok',
         indices: { vit: 'La célérité dépend du milieu (l\'air), pas du mouvement de la source.', amp: 'L\'amplitude ne change pas la fréquence.' },
         solution: '<p>v est fixée par le milieu ; f = v / λ : quand λ diminue, f augmente.</p>' }] },

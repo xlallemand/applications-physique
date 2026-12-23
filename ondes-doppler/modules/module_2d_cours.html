@@ -74,7 +74,7 @@ function etape2(c_) {
   c_.aToi(carte, [
     { titre: 'Refais le raisonnement', enonce: `<p>On s'éloigne d'une source : la distance est multipliée par ${k}.</p>`,
       parties: [
-        { type: 'choix', q: 'L\'intensité sonore est :', melanger: false, options: [o('k2', `divisée par ${k * k}`), o('k', `divisée par ${k}`), o('2k', `divisée par ${2 * k}`)], bonne: 'k2',
+        { type: 'choix', q: 'L\'intensité sonore est :', options: [o('k2', `divisée par ${k * k}`), o('k', `divisée par ${k}`), o('2k', `divisée par ${2 * k}`)], bonne: 'k2',
           indices: { k: 'I = P / (4π d²) : la distance est au carré.', '2k': `I = P / (4π d²) : (${k} d)² = ${k * k} d².` }, solution: `<p>I est inversement proportionnelle à d² : divisée par ${k}² = ${k * k}.</p>` },
         { type: 'nombre', q: 'Calcule l\'atténuation géométrique (au dixième de dB).', label: 'A =', valeur: A, tol: .11, signe: false, unite: 'dB' + CALC, dec: 1,
           diag: x => (proche(x, 10 * Math.log10(k), .03) ? `L'intensité est divisée par ${k * k}, pas par ${k} : A = 10 log ${k * k}.` : proche(x, k * k, .02) ? 'N\'oublie pas 10 log.' : `A = 10 log(I<sub>proche</sub> / I<sub>éloigné</sub>) = 10 log ${k * k}.`),

@@ -104,11 +104,11 @@ function etape2(c_) {
         <p>Quand E passe juste à côté de R, sa vitesse est perpendiculaire à la droite ER : la vitesse radiale est nulle, Δf = 0.</p></div>
     </div>`);
   c_.aToi(carte, [
-    { titre: 'Sur le côté', parties: [{ type: 'choix', q: 'Une voiture passe devant un piéton. Au moment précis où elle est juste en face de lui, le décalage Doppler est :', melanger: false,
+    { titre: 'Sur le côté', parties: [{ type: 'choix', q: 'Une voiture passe devant un piéton. Au moment précis où elle est juste en face de lui, le décalage Doppler est :',
         options: [o('z', 'nul'), o('max', 'maximal'), o('neg', 'négatif et maximal en valeur absolue')], bonne: 'z',
         indices: { max: 'À cet instant, la voiture ne se rapproche ni ne s\'éloigne du piéton.', neg: 'Le son ne devient grave qu\'après le passage.' },
         solution: '<p>En face : vitesse perpendiculaire à la droite voiture-piéton, vitesse radiale nulle, Δf = 0. Avant, Δf > 0 ; après, Δf < 0 : le son « tombe ».</p>' }] },
-    { titre: 'Un satellite', parties: [{ type: 'choix', q: 'Un satellite passe au-dessus d\'une antenne. Quand est-il le plus facile de mesurer sa vitesse par effet Doppler ?', colonne: true, melanger: false,
+    { titre: 'Un satellite', parties: [{ type: 'choix', q: 'Un satellite passe au-dessus d\'une antenne. Quand est-il le plus facile de mesurer sa vitesse par effet Doppler ?', colonne: true,
         options: [o('ok', 'quand il arrive à l\'horizon, presque droit vers l\'antenne'), o('z', 'quand il est juste au-dessus de l\'antenne')], bonne: 'ok',
         indices: { z: 'Juste au-dessus, sa vitesse est perpendiculaire à la droite satellite-antenne : vitesse radiale nulle.' },
         solution: '<p>Près de l\'horizon, la vitesse est presque dirigée vers l\'antenne : la vitesse radiale est grande, le décalage aussi.</p>' }] },

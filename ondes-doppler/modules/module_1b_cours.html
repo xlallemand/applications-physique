@@ -97,7 +97,7 @@ function etape2(c_) {
       parties: [{ type: 'nombre', q: 'Calcule sa fréquence.', label: 'f =', valeur: 20, rel: .01, signe: false, unite: 'Hz',
         diag: x => (proche(x, 72, .02) ? 'La célérité en m·s<sup>−1</sup> : 7,2 km·h<sup>−1</sup> = 7,2 / 3,6 = 2,0 m·s<sup>−1</sup>.' : proche(x, 0.72, .02) || proche(x, 0.2, .02) ? 'La longueur d\'onde en mètres : 10 cm = 0,10 m.' : 'f = c / λ, en m·s<sup>−1</sup> et en m.'),
         solution: demo(['c = 7,2 km·h<sup>−1</sup> = ' + fr('7,2', '3,6') + ' = 2,0 m·s<sup>−1</sup>', 'f = ' + fr('c', 'λ'), '= ' + fr('2,0', '0,10'), `= ${c('20 Hz')}`]) }] },
-    { titre: 'D\'un milieu à l\'autre', parties: [{ type: 'choix', q: 'Un son de 440 Hz passe de l\'air dans l\'eau. Qu\'est-ce qui reste identique ?', melanger: false,
+    { titre: 'D\'un milieu à l\'autre', parties: [{ type: 'choix', q: 'Un son de 440 Hz passe de l\'air dans l\'eau. Qu\'est-ce qui reste identique ?',
         options: [o('f', 'sa fréquence'), o('c', 'sa célérité'), o('l', 'sa longueur d\'onde')], bonne: 'f',
         indices: { c: 'La célérité dépend du milieu : 340 m·s<sup>−1</sup> dans l\'air, 1 500 m·s<sup>−1</sup> dans l\'eau.', l: 'λ = c / f : la célérité change, donc λ aussi.' },
         solution: '<p>La fréquence est celle de la source : elle ne change pas. Dans l\'eau, c est plus grande, donc λ = c / f aussi.</p>' }] },

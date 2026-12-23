@@ -36,7 +36,8 @@
   const MS = 'm·s<sup>−1</sup>', WM2 = 'W·m<sup>−2</sup>', I0 = 'I<sub>0</sub>';
   const t = i => `t<sub>${i}</sub>`;
   // fabriques de parties
-  const choix = (q, options, bonne, correction, opts) => Object.assign({ type: 'choix', q, options: options.map(x => o(x[0], x[1])), bonne, correction, melanger: false, colonne: options.some(x => x[1].replace(/<[^>]+>/g, '').length > 22) }, opts);
+  // choix mélangés à chaque ouverture, sauf oui / non
+  const choix = (q, options, bonne, correction, opts) => Object.assign({ type: 'choix', q, options: options.map(x => o(x[0], x[1])), bonne, correction, melanger: options.every(x => /^(Oui|Non)(,|$)/.test(x[1])) ? false : undefined, colonne: options.some(x => x[1].replace(/<[^>]+>/g, '').length > 22) }, opts);
   const nombre = (q, label, valeur, unite, correction, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, correction, signe: false, rel: .02, calc: true }, opts);
   const scient = (q, label, valeur, unite, correction, opts) => Object.assign({ type: 'sci', q, label, valeur, unite, correction, cs: 2, rel: .03, calc: true }, opts);
   const proche = (a, b, r) => Math.abs(a - b) <= r * Math.abs(b);

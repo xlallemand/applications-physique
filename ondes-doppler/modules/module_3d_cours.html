@@ -52,11 +52,11 @@ function etape1(c_) {
         <p class="od-petit">Pourquoi plus vite dans un rétrécissement ? <a href="../../mecanique-fluides/modules/module_3a_cours.html" target="_blank" rel="noopener">L'effet Venturi, dans l'application « Mécanique des fluides » ↗</a></p></div>
     </div>`);
   c_.aToi(carte, [
-    { titre: 'Doppler médical', parties: [{ type: 'choix', q: 'Une sonde Doppler émet à 5,0 MHz vers une artère ; le sang s\'approche de la sonde. L\'onde réfléchie reçue par la sonde a une fréquence :', melanger: false,
+    { titre: 'Doppler médical', parties: [{ type: 'choix', q: 'Une sonde Doppler émet à 5,0 MHz vers une artère ; le sang s\'approche de la sonde. L\'onde réfléchie reçue par la sonde a une fréquence :',
         options: [o('p', 'un peu plus grande que 5,0 MHz'), o('m', 'un peu plus petite que 5,0 MHz'), o('e', 'égale à 5,0 MHz')], bonne: 'p',
         indices: { m: 'Le sang (qui réfléchit l\'onde) se rapproche de la sonde.', e: 'Le sang est en mouvement : il y a un décalage.' },
         solution: '<p>Le sang se rapproche : la fréquence reçue est plus grande. Le décalage, de l\'ordre du kHz, donne la vitesse du sang.</p>' },
-      { type: 'choix', q: 'Les ondes de 5,0 MHz utilisées sont :', melanger: false, options: [o('u', 'des ultrasons'), o('a', 'des sons audibles'), o('l', 'de la lumière')], bonne: 'u',
+      { type: 'choix', q: 'Les ondes de 5,0 MHz utilisées sont :', options: [o('u', 'des ultrasons'), o('a', 'des sons audibles'), o('l', 'de la lumière')], bonne: 'u',
         indice: '5,0 MHz = 5,0 × 10<sup>6</sup> Hz, bien plus que 20 kHz, et une sonde émet une onde mécanique.', solution: '<p>Des ultrasons (f > 20 kHz).</p>' }] },
   ]);
   return carte;
@@ -77,7 +77,7 @@ function etape2(c_) {
   const [l0, d] = hasard([[486.1, 4.2], [656.3, -5.1], [434.0, 3.6], [656.3, 8.4]]), vr = 3e8 * d / l0;
   c_.aToi(carte, [
     { titre: 'Une galaxie', enonce: `<p>Dans le spectre d'une galaxie, une raie de l'hydrogène (${lE} = ${fmt(l0, 1)} nm au laboratoire) est mesurée à ${lR} = ${fmt(l0 + d, 1)} nm.</p><p>Donnée : v<sub>r</sub> = c × ${fr('Δλ', lE)}, avec Δλ = ${lR} − ${lE} et c = 3,00 × 10<sup>8</sup> m/s.</p>`,
-      parties: [{ type: 'choix', q: 'Cette galaxie :', melanger: false, options: [o('el', 's\'éloigne de nous (redshift)'), o('ap', 's\'approche de nous (blueshift)')], bonne: d > 0 ? 'el' : 'ap',
+      parties: [{ type: 'choix', q: 'Cette galaxie :', options: [o('el', 's\'éloigne de nous (redshift)'), o('ap', 's\'approche de nous (blueshift)')], bonne: d > 0 ? 'el' : 'ap',
           indice: `Compare ${lR} et ${lE} : plus grande, décalage vers le rouge.`, solution: `<p>${lR} ${d > 0 ? '>' : '<'} ${lE} : décalage vers le ${d > 0 ? 'rouge, elle s\'éloigne' : 'bleu, elle s\'approche'}.</p>` },
         { type: 'sci', q: 'Calcule la valeur de sa vitesse radiale.', label: '|v<sub>r</sub>| =', valeur: Math.abs(vr), cs: 2, rel: .04, unite: 'm/s' + CALC,
           diag: x => (proche(x, Math.abs(vr) / 1e9, .05) || proche(x, Math.abs(d) / l0, .05) ? 'Multiplie par c = 3,00 × 10<sup>8</sup> m/s.' : proche(x, 3e8 * Math.abs(d) / (l0 + d), .005) ? 'On divise par λ<sub>E</sub>, la longueur d\'onde de référence.' : 'v<sub>r</sub> = c × Δλ / λ<sub>E</sub>.'),
