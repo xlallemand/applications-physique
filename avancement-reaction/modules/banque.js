@@ -4,8 +4,9 @@
    Les quantités initiales sont tirées au hasard, mais choisies pour
    que les calculs « tombent juste » : x_max et les quantités finales
    s'écrivent simplement (entiers, 1 ou 2 décimales, ou 2 chiffres
-   significatifs en écriture scientifique). Il n'y a jamais d'égalité
-   entre les deux hypothèses (un seul réactif limitant).
+   significatifs en écriture scientifique). Dans un tableau, il n'y a
+   jamais d'égalité entre les deux hypothèses (un seul réactif limitant) ;
+   une question par entraînement porte sur les proportions stœchiométriques.
    ============================================================ */
 (function () {
   'use strict';
@@ -110,13 +111,25 @@
     puissance: e => ({ mode: 'puissance', u: Math.pow(10, e - 1), a: [10, 60], d: [5, 40], chiffres: 2 }),
   };
 
-  // Série de questions : [{ liste, niveau (ou fonction), nombre }]
+  // Proportions stœchiométriques : quantité d'un réactif donnée (rang g), quantité de l'autre à trouver
+  // pour que les deux soient épuisés en même temps (n0 : les deux quantités du mélange stœchiométrique)
+  function proportions(reac, niv) {
+    for (let essai = 0; essai < 500; essai++) {
+      const a = hasard(niv.a[0], niv.a[1]), e = reac.r.map((_, k) => reac.c[k] * a);
+      if (niv.chiffres && e.some(v => chiffres(v) > niv.chiffres)) continue;
+      const n0 = e.map(v => Math.round(v * niv.u * 1e12) / 1e12).concat(reac.p.map(() => 0));
+      return Object.assign({}, reac, { n0, mode: niv.mode, type: 'proportions', g: hasard(0, 1) });
+    }
+    throw new Error('quantités impossibles pour ' + reac.nom);
+  }
+
+  // Série de questions : [{ liste, niveau (ou fonction), nombre, proportions (true : question sur les proportions stœchiométriques) }]
   function serie(parts) {
     let qs = [];
     parts.forEach(p => {
-      window.AV.melanger(REACTIONS[p.liste]).slice(0, p.nombre).forEach(reac => {
+      window.AV.melanger(REACTIONS[p.liste]).filter(x => !p.proportions || (x.r.length === 2 && x.c[0] !== x.c[1] && !qs.some(y => y.nom === x.nom))).slice(0, p.nombre).forEach(reac => {
         const niv = typeof p.niveau === 'function' ? p.niveau() : p.niveau;
-        qs.push(quantites(reac, niv));
+        qs.push((p.proportions ? proportions : quantites)(reac, niv));
       });
     });
     return qs;
@@ -124,17 +137,19 @@
   const exposant = l => () => NIVEAUX.puissance(l[Math.floor(Math.random() * l.length)]);
 
   window.BANQUE = {
-    REACTIONS, quantites, NIVEAUX,
+    REACTIONS, quantites, proportions, NIVEAUX,
     // Entraînement niveau seconde
     seconde: () => serie([
       { liste: 'simples', niveau: NIVEAUX.entier, nombre: 3 },
-      { liste: 'quatre', niveau: NIVEAUX.dixieme, nombre: 4 },
+      { liste: 'quatre', niveau: NIVEAUX.dixieme, nombre: 3 },
+      { liste: 'quatre', niveau: NIVEAUX.dixieme, nombre: 1, proportions: true },
       { liste: 'grands', niveau: NIVEAUX.centieme, nombre: 3 },
     ]),
     // Entraînement niveau première (puissances de 10)
     premiere: () => serie([
       { liste: 'ions1', niveau: exposant([-2, -3]), nombre: 3 },
-      { liste: 'ions2', niveau: exposant([-2, -3, -4]), nombre: 4 },
+      { liste: 'ions2', niveau: exposant([-2, -3, -4]), nombre: 3 },
+      { liste: 'ions2', niveau: exposant([-2, -3, -4]), nombre: 1, proportions: true },
       { liste: 'ions3', niveau: exposant([-2, -3, -4]), nombre: 3 },
     ]),
   };

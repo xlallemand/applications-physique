@@ -744,24 +744,41 @@
      opts = { app, badge, titre, intro, questions: () => [q…], suite: { href, label },
               exercice: {…options AV.Exercice} ou fonction (n° de question) → options,
               note: n° → texte affiché au-dessus de la question (facultatif) }
-     chaque q = { nom, r, p, c, n0, mode }
+     chaque q = { nom, r, p, c, n0, mode } ; q.type 'proportions' (et q.g : rang du réactif donné) :
+     quantité du deuxième réactif pour que les deux soient épuisés en même temps
+     Série en cours gardée dans le navigateur : « Reprendre à la question n »
      ============================================================ */
   function entrainement(opts) {
     const app = opts.app;
     let qs = [], idx = 0, score = 0, recap = [];
+    // entraînement en cours gardé dans le navigateur (une clé par page) : « Reprendre à la question n »
+    const cle = 'avancement-reaction-encours-' + ((/([^/]+)\.html/.exec(location.pathname) || [])[1] || 'page');
+    const garder = () => { try { localStorage.setItem(cle, JSON.stringify({ qs, idx: idx + 1, score, recap })); } catch (e) { /* stockage indisponible : rien à faire */ } };
+    const oublier = () => { try { localStorage.removeItem(cle); } catch (e) { /* idem */ } };
+    function enCours() {
+      try {
+        const s = JSON.parse(localStorage.getItem(cle));
+        return s && Array.isArray(s.qs) && s.idx > 0 && s.idx < s.qs.length && s.recap.length === s.idx ? s : null;
+      } catch (e) { return null; }
+    }
     function entete() {
       return `<div class="er-card"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">${opts.titre}</h2>
         <p class="er-meta">Question ${idx + 1}/${qs.length} · Score : <b data-a="score">${score} pt${score > 1 ? 's' : ''}</b></p>
         <div class="progress-bar"><div class="progress-fill" style="width:${Math.round(idx / qs.length * 100)}%"></div></div></div>`;
     }
     function intro() {
+      const s = enCours();
       app.innerHTML = `<div class="er-card"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">${opts.titre}</h2>${opts.intro}
         <div class="cle" style="margin:14px 0"><p><b class="cle-titre">Barème</b> · 10 questions de difficulté croissante, notées sur 20 :</p>
           <ul class="er-liste"><li><b>2 points</b> si tout est juste du premier coup ;</li><li><b>1 point</b> si tu y arrives après au moins une erreur ;</li><li><b>0 point</b> si tu affiches la réponse.</li></ul></div>
-        <button type="button" class="btn-primary" data-a="go">Commencer →</button></div>`;
+        ${s ? `<p class="er-consigne">Tu en étais à la question ${s.idx + 1} sur ${s.qs.length}, avec ${s.score} point${s.score > 1 ? 's' : ''}.</p>
+          <div class="er-actions"><button type="button" class="btn-primary" data-a="reprendre">Reprendre à la question ${s.idx + 1} →</button>
+          <button type="button" class="btn-secondary" data-a="go">↺ Recommencer</button></div>`
+        : '<button type="button" class="btn-primary" data-a="go">Commencer →</button>'}</div>`;
       app.querySelector('[data-a="go"]').onclick = demarrer;
+      if (s) app.querySelector('[data-a="reprendre"]').onclick = () => { ({ qs, idx, score, recap } = s); afficher(); };
     }
-    function demarrer() { qs = opts.questions(); idx = 0; score = 0; recap = []; afficher(); }
+    function demarrer() { oublier(); qs = opts.questions(); idx = 0; score = 0; recap = []; afficher(); }
     function afficher() {
       if (idx >= qs.length) return fin();
       const q = qs[idx];
@@ -770,27 +787,72 @@
         <p class="er-q-nom">${q.nom}</p>
         <p class="av-equation">${equationHTML(q)}</p>
         ${opts.note && opts.note(idx) ? `<p class="av-guide">${opts.note(idx)}</p>` : ''}
-        <p class="er-consigne">${opts.enonce ? opts.enonce(q) : enonce(q)}</p>
+        <p class="er-consigne">${q.type === 'proportions' ? enonceProportions(q) : opts.enonce ? opts.enonce(q) : enonce(q)}</p>
         <div data-a="ex"></div><div class="er-actions" data-a="suite"></div></div>`;
       window.scrollTo(0, 0);
+      if (q.type === 'proportions') { questionProportions(app.querySelector('[data-a="ex"]'), q); return; }
       const options = typeof opts.exercice === 'function' ? opts.exercice(idx) : opts.exercice;
       new Exercice(app.querySelector('[data-a="ex"]'), Object.assign({}, options, {
         r: q.r, p: q.p, c: q.c, n0: q.n0, mode: q.mode, unite: 'mol', guide: false,
         onFini: (erreurs, vue, ret) => {
-          const p = vue ? 0 : erreurs ? 1 : 2;
-          score += p; recap.push({ n: idx + 1, p });
-          app.querySelector('[data-a="score"]').textContent = score + ' pt' + (score > 1 ? 's' : '');
+          const p = compter(erreurs, vue);
           const K = calculer(q);
           ret.innerHTML = vue
             ? `<div class="callout er-retour"><p><b>Réponse affichée :</b> 0 point. Réactif limitant : ${fH(q.r[K.L])}, x<sub>max</sub> = ${fmt(K.xmax, q.mode)} mol.</p></div>`
             : `<div class="callout-success er-retour"><p><b class="er-ok">${erreurs ? 'C\'est juste !' : 'Bravo, tout est juste du premier coup !'}</b> +${p} point${p > 1 ? 's' : ''}</p><p>Réactif limitant : ${fH(q.r[K.L])}, x<sub>max</sub> = ${fmt(K.xmax, q.mode)} mol.</p></div>`;
-          const s = app.querySelector('[data-a="suite"]'), der = idx === qs.length - 1;
-          s.innerHTML = `<button type="button" class="btn-primary" disabled>${der ? 'Voir mon score →' : 'Question suivante →'}</button>`;
-          const b = s.querySelector('button');
-          setTimeout(() => { b.disabled = false; }, 450);
-          b.onclick = () => { idx++; afficher(); };
+          suite();
         },
       }));
+    }
+    // points de la question, gardés avec la série en cours
+    function compter(erreurs, vue) {
+      const p = vue ? 0 : erreurs ? 1 : 2;
+      score += p; recap.push({ n: idx + 1, p });
+      app.querySelector('[data-a="score"]').textContent = score + ' pt' + (score > 1 ? 's' : '');
+      if (idx < qs.length - 1) garder(); else oublier();
+      return p;
+    }
+    function suite() {
+      const s = app.querySelector('[data-a="suite"]'), der = idx === qs.length - 1;
+      s.innerHTML = `<button type="button" class="btn-primary" disabled>${der ? 'Voir mon score →' : 'Question suivante →'}</button>`;
+      const b = s.querySelector('button');
+      setTimeout(() => { b.disabled = false; }, 450);
+      b.onclick = () => { idx++; afficher(); };
+      setTimeout(() => s.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
+    }
+    /* ----- Proportions stœchiométriques : quantité du deuxième réactif ----- */
+    function enonceProportions(q) {
+      return `On dispose de ${fmt(q.n0[q.g], q.mode)} mol de ${fH(q.r[q.g])}. Quelle quantité de ${fH(q.r[1 - q.g])} faut-il pour que les deux réactifs soient <b>épuisés en même temps</b> ?`;
+    }
+    function questionProportions(zone, q) {
+      const g = q.g, o = 1 - g, F = v => fmt(v, q.mode), v0 = q.n0[g], v = q.n0[o], cg = q.c[g], co = q.c[o];
+      const w = champ(q.mode, { label: 'quantité de ' + q.r[o], onChange: () => { ret.innerHTML = ''; } });
+      zone.innerHTML = `<div class="av-saisies"><div class="av-saisie"><span class="av-lab">n(${fH(q.r[o])}) =</span><span data-x="w"></span><span>mol</span></div></div><div data-x="retour"></div>
+        <div class="er-actions" data-x="actions"><button type="button" class="btn-primary" data-x="valider">Valider</button><button type="button" class="btn-secondary" data-x="voir">Afficher la réponse</button></div>`;
+      zone.querySelector('[data-x="w"]').replaceWith(w.el);
+      const ret = zone.querySelector('[data-x="retour"]');
+      let erreurs = 0;
+      const solution = `<p class="crs-calc">${fH(q.r[g])} : ${F(v0)}${cg > 1 ? ` ÷ ${cg} = ${F(v0 / cg)}` : ''} mol<br>${fH(q.r[o])} : ${co > 1 ? `${co} × ${F(v0 / cg)} = ` : ''}<b>${F(v)} mol</b></p><p>Les deux réactifs sont dans les proportions stœchiométriques.</p>`;
+      const diag = x => (egal(x, v0) ? `Les nombres stœchiométriques sont différents (${cg} et ${co}) : il ne faut pas la même quantité des deux réactifs.`
+        : egal(x, v0 * cg / co) ? 'Tu as inversé les nombres stœchiométriques.'
+          : `Divise ${F(v0)} par le nombre stœchiométrique de ${fH(q.r[g])} (${cg}), puis multiplie par celui de ${fH(q.r[o])} (${co}).`);
+      function finir(vue) {
+        if (vue) w.fixer(v);
+        w.marquer(true); w.activer(false);
+        zone.querySelector('[data-x="actions"]').remove();
+        const p = compter(erreurs, vue);
+        ret.innerHTML = `<div class="${vue ? 'callout' : 'callout-success'} er-retour"><p><b class="${vue ? '' : 'er-ok'}">${vue ? 'Réponse affichée : 0 point.' : erreurs ? 'C\'est juste ! +1 point' : 'Bravo, juste du premier coup ! +2 points'}</b></p>${solution}</div>`;
+        suite();
+        return p;
+      }
+      zone.querySelector('[data-x="voir"]').onclick = () => finir(true);
+      zone.querySelector('[data-x="valider"]').onclick = () => {
+        const x = w.valeur();
+        if (w.vide() || !isFinite(x)) { ret.innerHTML = '<p class="av-guide">Écris un nombre (avec une virgule si besoin).</p>'; return; }
+        if (egal(x, v)) { finir(false); return; }
+        erreurs++; w.marquer(false);
+        ret.innerHTML = `<div class="callout-danger er-retour"><p><b class="er-ko">Ce n'est pas ça.</b> ${diag(x)}</p></div>`;
+      };
     }
     function enonce(q) {
       return `On mélange ${liste(q.r.map((f, k) => `${fmt(q.n0[k], q.mode)} mol de ${fH(f)}`))}. Complète le tableau d'avancement.`;
