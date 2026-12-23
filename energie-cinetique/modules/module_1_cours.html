@@ -95,9 +95,9 @@ function etape2(c_) {
     parties: [
       { type: 'nombre', q: 'Convertis la vitesse en m/s.', label: 'v =', valeur: 25, unite: 'm/s', signe: false,
         diag: v => (proche(v, 324) ? 'Des km/h aux m/s, on <b>divise</b> par 3,6.' : 'v (m/s) = v (km/h) / 3,6.'), solution: calc(`v = 90 / 3,6 = ${c('25 m/s')}`) },
-      { type: 'nombre', q: `Calcule la traînée ${FX}.`, label: `${FX} =`, valeur: 187.5, unite: 'N', rel: .01, signe: false,
+      { type: 'nombre', q: `Calcule la traînée ${FX}.`, label: `${FX} =`, valeur: 187.5, unite: 'N', rel: .0135, signe: false,
         diag: v => (proche(v, 375) ? 'N\'oublie pas le facteur ½.' : proche(v, 7.5) ? 'La vitesse est <b>au carré</b> : v² = 25² = 625.' : proche(v, traine(1, 90, 2, .3), .02) ? 'Utilise la vitesse en m/s (25 m/s).' : `${FX} = 0,5 × ρ × v² × S × ${CX}.`),
-        solution: calc(`${FX} = 0,5 × 1,0 × 25² × 2,0 × 0,30 = ${c('187,5 N')} ≈ 190 N`) },
+        solution: calc(`${FX} = 0,5 × 1,0 × 25² × 2,0 × 0,30 = ${c('187,5 N')} ≈ 190 N`) + '<p>190 N (2 chiffres significatifs, comme les données) convient aussi.</p>' },
     ] };
   const itemB = { titre: 'Une balle de tennis', enonce: `<p>Une balle de tennis vole à 20 m/s dans l'air (ρ = 1,0 kg/m³) ; son maître-couple vaut <b>S = 35 cm²</b> et ${CX} = 0,50.</p>`,
     parties: [
