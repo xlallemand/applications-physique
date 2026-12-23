@@ -469,7 +469,7 @@ Limite connue : Safari iOS n'est pas testable dans cet environnement ; le dire e
 | Questions, graphiques, exercices | `cinematique/modules/cin.css` |
 | Moteur de questions, séries | `cinematique/modules/cin.js` |
 | Page des exercices d'une feuille : liste, exercice découpé en parties, reprise à la question où l'élève s'est arrêté (moteur commun `FEUILLE`) | `assets/exercices-feuille.js` ; exemple : `champ-uniforme/modules/module_6.html` |
-| Corrections : une étape de calcul par ligne, découpage automatique des suites d'égalités (`ETAPES`) | `assets/etapes.js`, à charger après `sommaire.js` ; exemple : `transformations-acide-base/modules/` |
+| Corrections : une étape de calcul par ligne, découpage automatique des suites d'égalités (`CALCUL_LIGNES`) | `assets/calcul-lignes.js`, à charger après `sommaire.js` ; exemple : `transformations-acide-base/modules/` |
 | Repère et tracé de vecteurs, écritures vectorielles | `cinematique/modules/vecteurs.js` |
 | Figures SVG | `cinematique/modules/figures.js` |
 | Exercices (format des données) | `cinematique/modules/exercices.js`, `module_6.html` |

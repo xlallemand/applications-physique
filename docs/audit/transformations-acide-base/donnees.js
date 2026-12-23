@@ -164,7 +164,7 @@ window.AUDIT = {
    "apres": "captures/09-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Dans toutes les corrections, une suite d’égalités est écrite une étape par ligne (assets/etapes.js) ; fiches 5 et 6 réécrites."
+   "fait": "Dans toutes les corrections, une suite d’égalités est écrite une étape par ligne (assets/calcul-lignes.js) ; fiches 5 et 6 réécrites."
   },
   {
    "id": "AB-10",
