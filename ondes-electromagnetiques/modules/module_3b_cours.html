@@ -18,7 +18,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 3 · COURS 2 / 2</span>
+    <span class="er-badge">MODULE 3 · COURS 2 / 2</span>
     <h2 class="er-titre">Spectre et bande passante</h2>
     <p class="er-contexte">En modulation d'amplitude, le signal modulé occupe une <b>bande de fréquences</b> autour de la porteuse F, de largeur <b>2 f<sub>h</sub></b>. Un canal doit avoir une <b>bande passante</b> au moins égale pour transmettre le signal sans le déformer.</p>
   </div>
@@ -76,22 +76,22 @@ function etape1(c_) {
       <p>Le signal modulant contient des fréquences de ${fb} (la plus basse) à ${fh} (la plus haute). Après modulation, on trouve autour de la porteuse F deux <b>bandes latérales</b> symétriques : la bande latérale inférieure (BLI), de F − ${fh} à F − ${fb}, et la bande latérale supérieure (BLS), de F + ${fb} à F + ${fh}.</p>
       ${OEM.fig(W => svgSpectreCours(Math.min(W, 640)))}
       <div class="cle"><p><b class="cle-titre">Bande occupée.</b> En <b>modulation d'amplitude</b>, le signal modulé occupe la bande de <b>F − ${fh}</b> à <b>F + ${fh}</b>, de largeur :</p>
-        <p class="crs-formule">bande occupée = 2 ${fh}</p>
+        <p class="crs-formule">bande occupée = 2 ${fh}</p>
         <p>Le signal modulé occupe une bande plus large que le modulant : la transposition encombre le spectre électromagnétique.</p></div>
-      <p>En modulation de fréquence, la bande est bien plus large : environ 200 kHz pour une station de radio FM.</p>
+      <p>En modulation de fréquence, la bande est bien plus large : environ 200 kHz pour une station de radio FM.</p>
     </div>
-    ${exemple(`<p>France Inter émettait en grandes ondes, jusqu'à fin 2016, avec une porteuse F = 162 kHz ; la voix transmise allait jusqu'à ${fh} = 4,5 kHz.</p>
-      ${calc(`F − ${fh} = 162 − 4,5 = 157,5 kHz ; F + ${fh} = 162 + 4,5 = 166,5 kHz`)}
-      ${calc(`bande occupée = 2 ${fh} = 2 × 4,5 = ${c('9 kHz')}`)}`)}`);
+    ${exemple(`<p>France Inter émettait en grandes ondes, jusqu'à fin 2016, avec une porteuse F = 162 kHz ; la voix transmise allait jusqu'à ${fh} = 4,5 kHz.</p>
+      ${calc(`F − ${fh} = 162 − 4,5 = 157,5 kHz ; F + ${fh} = 162 + 4,5 = 166,5 kHz`)}
+      ${calc(`bande occupée = 2 ${fh} = 2 × 4,5 = ${c('9 kHz')}`)}`)}`);
   const [F, h] = BANDE;
-  c_.aToi(carte, [{ titre: 'Bande occupée', enonce: `<p>Une station AM a pour porteuse F = ${fmt(F)} kHz ; le signal modulant va jusqu'à ${fh} = ${fmt(h)} kHz.</p>`, parties: [
+  c_.aToi(carte, [{ titre: 'Bande occupée', enonce: `<p>Une station AM a pour porteuse F = ${fmt(F)} kHz ; le signal modulant va jusqu'à ${fh} = ${fmt(h)} kHz.</p>`, parties: [
     { type: 'champs', ligne: true, q: 'Entre quelles fréquences s\'étend le signal modulé ?',
-      champs: [{ label: `F − ${fh} =`, valeur: F - h, tol: .01, unite: 'kHz', signe: false }, { label: `F + ${fh} =`, valeur: F + h, tol: .01, unite: 'kHz', signe: false }],
+      champs: [{ label: `F − ${fh} =`, valeur: F - h, tol: .01, unite: 'kHz', signe: false }, { label: `F + ${fh} =`, valeur: F + h, tol: .01, unite: 'kHz', signe: false }],
       diag: v => (proche(v[0], F - 2 * h) || proche(v[1], F + 2 * h) ? `De chaque côté de F, on ajoute ou on retranche ${fh} (pas 2 ${fh}).` : `Calcule F − ${fh} et F + ${fh}.`),
-      solution: calc(`F − ${fh} = ${fmt(F)} − ${fmt(h)} = ${c(fmt(F - h) + ' kHz')} ; F + ${fh} = ${fmt(F)} + ${fmt(h)} = ${c(fmt(F + h) + ' kHz')}`) },
-    { type: 'nombre', q: 'Quelle est la largeur de la bande occupée ?', label: '2 f<sub>h</sub> =', valeur: 2 * h, unite: 'kHz', tol: .01, signe: false,
-      diag: v => (proche(v, h) ? `Il y a une bande latérale de chaque côté de F : la largeur vaut 2 ${fh}.` : 'Largeur = (F + f<sub>h</sub>) − (F − f<sub>h</sub>).'),
-      solution: calc(`2 ${fh} = 2 × ${fmt(h)} = ${c(fmt(2 * h) + ' kHz')}`) }] }]);
+      solution: calc(`F − ${fh} = ${fmt(F)} − ${fmt(h)} = ${c(fmt(F - h) + ' kHz')} ; F + ${fh} = ${fmt(F)} + ${fmt(h)} = ${c(fmt(F + h) + ' kHz')}`) },
+    { type: 'nombre', q: 'Quelle est la largeur de la bande occupée ?', label: '2 f<sub>h</sub> =', valeur: 2 * h, unite: 'kHz', tol: .01, signe: false,
+      diag: v => (proche(v, h) ? `Il y a une bande latérale de chaque côté de F : la largeur vaut 2 ${fh}.` : 'Largeur = (F + f<sub>h</sub>) − (F − f<sub>h</sub>).'),
+      solution: calc(`2 ${fh} = 2 × ${fmt(h)} = ${c(fmt(2 * h) + ' kHz')}`) }] }]);
   return carte;
 }
 
@@ -102,23 +102,23 @@ function etape2(c_) {
   const carte = c_.carte('2. Bande passante d\'un canal');
   c_.ajouter(carte, `<div class="cours-bloc">
       <div class="cle"><p><b class="cle-titre">Bande passante d'un canal.</b> C'est l'écart entre les porteuses de deux canaux voisins. Pour transmettre un signal sans le déformer, elle doit être au moins égale à <b>2 f<sub>max</sub></b> (f<sub>max</sub> : plus haute fréquence du signal à transmettre) :</p>
-        <p class="crs-formule">bande passante ≥ 2 f<sub>max</sub></p></div>
+        <p class="crs-formule">bande passante ≥ 2 f<sub>max</sub></p></div>
       <p>Le nombre de canaux d'une bande est la largeur de la bande divisée par la largeur d'un canal.</p>
     </div>
-    ${exemple(`<p>Des canaux sont espacés de 12,5 kHz ; on veut transmettre un son jusqu'à f<sub>max</sub> = 4,2 kHz :</p>
-      ${calc(`2 f<sub>max</sub> = 2 × 4,2 = 8,4 kHz &nbsp; et &nbsp; 8,4 kHz ≤ 12,5 kHz`)}<p>La bande passante est ${c('suffisante')}.</p>
+    ${exemple(`<p>Des canaux sont espacés de 12,5 kHz ; on veut transmettre un son jusqu'à f<sub>max</sub> = 4,2 kHz :</p>
+      ${calc(`2 f<sub>max</sub> = 2 × 4,2 = 8,4 kHz &nbsp; et &nbsp; 8,4 kHz ≤ 12,5 kHz`)}<p>La bande passante est ${c('suffisante')}.</p>
       <p>Bande des grandes ondes, de 148,5 kHz à 238,5 kHz, avec des canaux de 9 kHz :</p>
-      ${calc(`${fr('238,5 − 148,5', '9')} = ${fr('90', '9')} = ${c('10 canaux')}`)}`)}`);
+      ${calc(`${fr('238,5 − 148,5', '9')} = ${fr('90', '9')} = ${c('10 canaux')}`)}`)}`);
   const [bp, fmax, ok] = CAS[0], [a, b, l, u, nom] = CANAUX, nb = Math.round((b - a) / l);
   c_.aToi(carte, [
-    { titre: 'Bande passante suffisante ?', enonce: `<p>Des canaux sont espacés de ${fmt(bp)} kHz. On veut transmettre un signal dont la plus haute fréquence est f<sub>max</sub> = ${fmt(fmax)} kHz.</p>`, parties: [
+    { titre: 'Bande passante suffisante ?', enonce: `<p>Des canaux sont espacés de ${fmt(bp)} kHz. On veut transmettre un signal dont la plus haute fréquence est f<sub>max</sub> = ${fmt(fmax)} kHz.</p>`, parties: [
       { type: 'choix', q: 'La bande passante d\'un canal est-elle suffisante ?', options: [o('oui', 'Oui'), o('non', 'Non')], bonne: ok ? 'oui' : 'non', melanger: false,
-        indices: { oui: `Compare la bande passante à 2 f<sub>max</sub> = ${fmt(2 * fmax)} kHz, pas à f<sub>max</sub>.`, non: `2 f<sub>max</sub> = ${fmt(2 * fmax)} kHz : compare à ${fmt(bp)} kHz.` },
-        solution: calc(`2 f<sub>max</sub> = 2 × ${fmt(fmax)} = ${fmt(2 * fmax)} kHz ${ok ? '≤' : '&gt;'} ${fmt(bp)} kHz`) + `<p>La bande passante est ${c(ok ? 'suffisante' : 'insuffisante')}.</p>` }] },
+        indices: { oui: `Compare la bande passante à 2 f<sub>max</sub> = ${fmt(2 * fmax)} kHz, pas à f<sub>max</sub>.`, non: `2 f<sub>max</sub> = ${fmt(2 * fmax)} kHz : compare à ${fmt(bp)} kHz.` },
+        solution: calc(`2 f<sub>max</sub> = 2 × ${fmt(fmax)} = ${fmt(2 * fmax)} kHz ${ok ? '≤' : '&gt;'} ${fmt(bp)} kHz`) + `<p>La bande passante est ${c(ok ? 'suffisante' : 'insuffisante')}.</p>` }] },
     { titre: 'Nombre de canaux', enonce: `<p>${nom} : de ${fmt(a)} ${u} à ${fmt(b)} ${u}, avec des canaux de ${fmt(l)} ${u}.</p>`, parties: [
-      { type: 'nombre', q: 'Combien de canaux peut-on y placer ?', label: 'N =', valeur: nb, unite: 'canaux', tol: .01, signe: false,
-        diag: v => (proche(v, nb + 1) ? 'On compte les canaux (des intervalles), pas les bornes : N = largeur de la bande / largeur d\'un canal.' : 'N = largeur de la bande / largeur d\'un canal, les deux dans la même unité.'),
-        solution: calc(`N = ${fr(fmt(b) + ' − ' + fmt(a), fmt(l))} = ${fr(fmt(+(b - a).toFixed(4)), fmt(l))} = ${c(nb)}`) }] },
+      { type: 'nombre', q: 'Combien de canaux peut-on y placer ?', label: 'N =', valeur: nb, unite: 'canaux', tol: .01, signe: false,
+        diag: v => (proche(v, nb + 1) ? 'On compte les canaux (des intervalles), pas les bornes : N = largeur de la bande / largeur d\'un canal.' : 'N = largeur de la bande / largeur d\'un canal, les deux dans la même unité.'),
+        solution: calc(`N = ${fr(fmt(b) + ' − ' + fmt(a), fmt(l))} = ${fr(fmt(+(b - a).toFixed(4)), fmt(l))} = ${c(nb)}`) }] },
   ]);
   return carte;
 }
@@ -126,7 +126,7 @@ function etape2(c_) {
 /* ---------- À retenir ---------- */
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p>En modulation d'amplitude, le signal modulé occupe la bande de <b>F − f<sub>h</sub></b> à <b>F + f<sub>h</sub></b> : bande occupée = <b>2 f<sub>h</sub></b> (f<sub>h</sub> : plus haute fréquence du modulant).</p></div>
+  c_.ajouter(carte, `<div class="cle"><p>En modulation d'amplitude, le signal modulé occupe la bande de <b>F − f<sub>h</sub></b> à <b>F + f<sub>h</sub></b> : bande occupée = <b>2 f<sub>h</sub></b> (f<sub>h</sub> : plus haute fréquence du modulant).</p></div>
     <div class="cle"><p>La <b>bande passante</b> d'un canal (écart entre les porteuses de deux canaux voisins) doit être au moins égale à <b>2 f<sub>max</sub></b>.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3_questions.html">Questions du module 3 →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#spectre">Fiche récapitulative</a></div>`);

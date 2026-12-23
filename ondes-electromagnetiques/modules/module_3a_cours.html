@@ -18,7 +18,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 3 · COURS 1 / 2</span>
+    <span class="er-badge">MODULE 3 · COURS 1 / 2</span>
     <h2 class="er-titre">Transposition et modulation</h2>
     <p class="er-contexte">Pour transmettre la voix ou la musique par onde radio, on décale leurs fréquences vers de hautes fréquences : c'est la <b>transposition de fréquence</b>, réalisée par <b>modulation</b> d'amplitude (AM) ou de fréquence (FM).</p>
   </div>
@@ -51,24 +51,24 @@ function etape1(c_) {
   c_.ajouter(carte, `<div class="cours-bloc">
       <p>La voix et la musique ont des fréquences de 20 Hz à 20 kHz : elles sont beaucoup plus basses que celles des ondes radio (30 kHz et plus).</p>
       <div class="cle"><p><b class="cle-titre">Transposition de fréquence.</b> On décale les fréquences du signal à transmettre vers de plus hautes fréquences, car :</p>
-        <ul class="er-liste"><li>les fréquences de la voix (20 Hz à 20 kHz) sont trop basses pour être émises : il faudrait des antennes de plusieurs kilomètres ;</li>
+        <ul class="er-liste"><li>les fréquences de la voix (20 Hz à 20 kHz) sont trop basses pour être émises : il faudrait des antennes de plusieurs kilomètres ;</li>
           <li>pour que les signaux ne se brouillent pas, il faut les émettre sur des fréquences différentes, qui ne se superposent pas.</li></ul>
         <p>Cela se fait par <b>modulation</b> (d'amplitude ou de fréquence).</p></div>
-      <p>À ne pas confondre avec le module 2 : <b>parmi les ondes radio</b>, ce sont les plus basses qui portent le plus loin.</p>
-      <div class="ph-lien-app"><p>Découvre la modulation avec le simulateur</p><a class="btn-small" href="module_3_simulation.html">Simulateur AM / FM</a></div>
+      <p>À ne pas confondre avec le module 2 : <b>parmi les ondes radio</b>, ce sont les plus basses qui portent le plus loin.</p>
+      <div class="ph-lien-app"><p>Découvre la modulation avec le simulateur</p><a class="btn-small" href="module_3_simulation.html">Simulateur AM / FM</a></div>
     </div>
     ${exemple(`<p>Un son de 1 kHz, émis directement par une antenne, donnerait une onde de longueur d'onde :</p>
-      ${calc(`λ = ${fr('c', 'f')} = ${fr('3,00 × 10<sup>8</sup>', '1 × 10<sup>3</sup>')} = 3,00 × 10<sup>5</sup> m = ${c('300 km')}`)}
-      <p>Une antenne demi-onde mesurerait 150 km ! Avec une porteuse de 100 MHz, λ = 3,00 m et l'antenne mesure 1,50 m.</p>`)}`);
+      ${calc(`λ = ${fr('c', 'f')} = ${fr('3,00 × 10<sup>8</sup>', '1 × 10<sup>3</sup>')} = 3,00 × 10<sup>5</sup> m = ${c('300 km')}`)}
+      <p>Une antenne demi-onde mesurerait 150 km ! Avec une porteuse de 100 MHz, λ = 3,00 m et l'antenne mesure 1,50 m.</p>`)}`);
   c_.aToi(carte, [
     { titre: 'Le son le plus aigu', enonce: '<p>Le son le plus aigu que l\'on entend a pour fréquence 20 kHz.</p>', parties: [
-      { type: 'nombre', q: 'Quelle serait la longueur d\'onde d\'une onde électromagnétique de cette fréquence ?', label: 'λ =', valeur: 15, unite: 'km', rel: .01, signe: false,
+      { type: 'nombre', q: 'Quelle serait la longueur d\'onde d\'une onde électromagnétique de cette fréquence ?', label: 'λ =', valeur: 15, unite: 'km', rel: .01, signe: false,
         diag: v => (proche(v, 15000, .01) ? 'C\'est en mètres : écris le résultat en km.' : OEM.diagLambda(v, 2e4, 20, 'km')),
-        solution: calc(`λ = ${fr('3,00 × 10<sup>8</sup>', '20 × 10<sup>3</sup>')} = 1,5 × 10<sup>4</sup> m = ${c('15 km')}`) }] },
+        solution: calc(`λ = ${fr('3,00 × 10<sup>8</sup>', '20 × 10<sup>3</sup>')} = 1,5 × 10<sup>4</sup> m = ${c('15 km')}`) }] },
     { titre: 'Transposer', parties: [
       { type: 'choix', colonne: true, q: 'Transposer les fréquences d\'un signal, c\'est :',
         options: [o('ok', 'décaler ses fréquences vers de plus hautes fréquences'), o('bas', 'décaler ses fréquences vers de plus basses fréquences'), o('amp', 'augmenter son amplitude')], bonne: 'ok',
-        indices: { bas: 'Les fréquences de la voix sont déjà trop basses : il faudrait des antennes de plusieurs kilomètres.', amp: 'La transposition agit sur les fréquences, pas sur l\'amplitude.' },
+        indices: { bas: 'Les fréquences de la voix sont déjà trop basses : il faudrait des antennes de plusieurs kilomètres.', amp: 'La transposition agit sur les fréquences, pas sur l\'amplitude.' },
         solution: '<p>On décale les fréquences du signal vers les hautes fréquences, grâce à une porteuse.</p>' }] },
   ]);
   return carte;
@@ -109,9 +109,9 @@ function etape3(c_) {
       <div class="cle"><p><b>Modulation d'amplitude (AM)</b>, typique des radios grandes ondes : l'<b>amplitude</b> de la porteuse varie au rythme du signal modulant.</p>
         <p><b>Modulation de fréquence (FM)</b>, typique des radios FM : la <b>fréquence</b> de la porteuse varie au rythme du signal modulant (son amplitude reste constante).</p></div>
       <p>En bande FM, les porteuses de deux stations voisines sont séparées de 0,1 MHz pour ne pas se gêner.</p>
-      <p>En France, les radios grandes ondes ont arrêté d'émettre : France Inter fin 2016, RTL début 2023. L'AM sert encore, par exemple pour les communications des avions.</p>
+      <p>En France, les radios grandes ondes ont arrêté d'émettre : France Inter fin 2016, RTL début 2023. L'AM sert encore, par exemple pour les communications des avions.</p>
     </div>
-    ${exemple(`<p>Le même signal modulant, en AM et en FM :</p>
+    ${exemple(`<p>Le même signal modulant, en AM et en FM :</p>
       <div class="oem-figs deux"><div>${figure('am', E2, { titre: 'Modulation d\'amplitude (AM)', enveloppe: true, H: 170 })}</div><div>${figure('fm', E2, { titre: 'Modulation de fréquence (FM)', reperes: true, H: 170 })}</div></div>
       <p>En AM, les sommets montent et descendent ; en FM, les oscillations se resserrent quand le modulant est haut et s'écartent quand il est bas.</p>`)}`);
   const modes = melanger(['am', 'fm']);

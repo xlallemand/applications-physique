@@ -17,9 +17,9 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 2 · COURS 1 / 2</span>
+    <span class="er-badge">MODULE 2 · COURS 1 / 2</span>
     <h2 class="er-titre">Bandes de fréquences</h2>
-    <p class="er-contexte">Les ondes radio des télécommunications sont rangées en <b>bandes de fréquences</b>, de EHF (300 GHz) à BF (30 kHz). On place une onde dans sa bande à partir de sa <b>fréquence</b> ; si on donne sa longueur d'onde, on calcule d'abord f = c / λ.</p>
+    <p class="er-contexte">Les ondes radio des télécommunications sont rangées en <b>bandes de fréquences</b>, de EHF (300 GHz) à BF (30 kHz). On place une onde dans sa bande à partir de sa <b>fréquence</b> ; si on donne sa longueur d'onde, on calcule d'abord f = c / λ.</p>
   </div>
   <div id="etapes"></div>
 </div>
@@ -65,7 +65,7 @@ function etape1(c_) {
         <tr><td>radio grandes ondes</td><td>148,5 kHz à 238,5 kHz</td><td>${c('BF')} (30 à 300 kHz)</td></tr>
         <tr><td>radio AM (ondes courtes)</td><td>3,2 MHz à 3,4 MHz</td><td>${c('HF')} (3 à 30 MHz)</td></tr>
       </tbody></table></div>`)}`);
-  c_.aToi(carte, FREQS.map(([f, t], i) => ({ titre: `Bande d'une fréquence (${i + 1})`, parties: [qBande(f, `Dans quelle bande est une onde de fréquence f = ${t} ?`)] })));
+  c_.aToi(carte, FREQS.map(([f, t], i) => ({ titre: `Bande d'une fréquence (${i + 1})`, parties: [qBande(f, `Dans quelle bande est une onde de fréquence f = ${t} ?`)] })));
   return carte;
 }
 
@@ -75,16 +75,16 @@ function etape2(c_) {
   const carte = c_.carte('2. Si on donne la longueur d\'onde');
   c_.ajouter(carte, `<div class="cours-bloc">
       <div class="cle"><p><b class="cle-titre">Méthode.</b> Les bandes sont repérées par leur <b>fréquence</b>. Si on donne λ :</p>
-        <ol class="er-liste"><li>on calcule d'abord <b>f = c / λ</b> (λ en m, f en Hz) ;</li><li>puis on place f entre les bornes des bandes.</li></ol></div>
+        <ol class="er-liste"><li>on calcule d'abord <b>f = c / λ</b> (λ en m, f en Hz) ;</li><li>puis on place f entre les bornes des bandes.</li></ol></div>
     </div>
-    ${exemple(`<p>4G : λ = 0,43 m.</p>${calc(`f = ${fr('c', 'λ')} = ${fr('3,00 × 10<sup>8</sup>', '0,43')} = 7,0 × 10<sup>8</sup> Hz = 700 MHz = 0,70 GHz`)}
+    ${exemple(`<p>4G : λ = 0,43 m.</p>${calc(`f = ${fr('c', 'λ')} = ${fr('3,00 × 10<sup>8</sup>', '0,43')} = 7,0 × 10<sup>8</sup> Hz = 700 MHz = 0,70 GHz`)}
       <p>700 MHz est entre 300 MHz et 3 GHz : bande ${c('UHF')}.</p>
-      <p>Télévision (TNT) : λ entre 0,38 m et 0,64 m.</p>${calc(`${fr('3,00 × 10<sup>8</sup>', '0,38')} = 7,9 × 10<sup>8</sup> Hz &nbsp; ; &nbsp; ${fr('3,00 × 10<sup>8</sup>', '0,64')} = 4,7 × 10<sup>8</sup> Hz`)}
+      <p>Télévision (TNT) : λ entre 0,38 m et 0,64 m.</p>${calc(`${fr('3,00 × 10<sup>8</sup>', '0,38')} = 7,9 × 10<sup>8</sup> Hz &nbsp; ; &nbsp; ${fr('3,00 × 10<sup>8</sup>', '0,64')} = 4,7 × 10<sup>8</sup> Hz`)}
       <p>De 470 MHz à 790 MHz : bande ${c('UHF')}.</p>`)}`);
   const [l, t] = LAMBDA, f = C / l, nb = parseFloat(t.replace(',', '.'));
-  c_.aToi(carte, [{ titre: 'Bande d\'une longueur d\'onde', enonce: `<p>Une onde radio a pour longueur d'onde λ = ${t}.</p>`, parties: [
-    { type: 'sci', q: 'Calcule sa fréquence f.', label: 'f =', valeur: f, unite: 'Hz', rel: .02, cs: 2, diag: v => OEM.diagFreq(v, l, nb),
-      solution: calc(`f = ${fr('c', 'λ')} = ${fr('3,00 × 10<sup>8</sup>', sci(l, 2))} = ${c(sci(f, 2) + ' Hz')} = ${OEM.txtF(f, 2)}`) },
+  c_.aToi(carte, [{ titre: 'Bande d\'une longueur d\'onde', enonce: `<p>Une onde radio a pour longueur d'onde λ = ${t}.</p>`, parties: [
+    { type: 'sci', q: 'Calcule sa fréquence f.', label: 'f =', valeur: f, unite: 'Hz', rel: .02, cs: 2, diag: v => OEM.diagFreq(v, l, nb),
+      solution: calc(`f = ${fr('c', 'λ')} = ${fr('3,00 × 10<sup>8</sup>', sci(l, 2))} = ${c(sci(f, 2) + ' Hz')} = ${OEM.txtF(f, 2)}`) },
     qBande(f, 'Dans quelle bande est cette onde ?', false)] }]);
   return carte;
 }
@@ -93,7 +93,7 @@ function etape2(c_) {
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
   c_.ajouter(carte, `<div class="cle"><p>Bandes radio : <b>EHF</b> (30 à 300 GHz), <b>SHF</b> (3 à 30 GHz), <b>UHF</b> (300 MHz à 3 GHz), <b>VHF</b> (30 à 300 MHz), <b>HF</b> (3 à 30 MHz, ondes courtes), <b>MF</b> (300 kHz à 3 MHz, petites ondes), <b>BF</b> (30 à 300 kHz, grandes ondes).</p></div>
-    <div class="cle"><p>Si on donne λ, on calcule d'abord <b>f = c / λ</b>, puis on compare f aux bornes.</p></div>
+    <div class="cle"><p>Si on donne λ, on calcule d'abord <b>f = c / λ</b>, puis on compare f aux bornes.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2b_cours.html">Cours : usages, portée et débit →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#bandes">Fiche récapitulative</a></div>`);
   return carte;
