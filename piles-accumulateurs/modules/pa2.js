@@ -175,11 +175,14 @@
   // valeur affichée par « Afficher la réponse »
   function affichage(p) {
     if (p.affiche) return p.affiche;
+    if (p.entier) return fmt(p.valeur, 0);
     if (p.cs) return cs(p.valeur, p.cs);
     if (p.dec != null) return fmt(p.valeur, p.dec);
     if (p.tol != null && p.tol >= 1e-4) return fmt(p.valeur, Math.max(0, Math.ceil(-Math.log10(2 * p.tol) - 1e-9)));
-    return fmt(p.valeur);
+    return courte(p.valeur, p);
   }
+  // valeur exacte si elle est courte, 3 chiffres significatifs sinon (45,8 et pas 45,7666)
+  const courte = (v, p) => Number.isInteger(v) || p.tol != null || p.rel < .005 || Math.abs(v - +v.toPrecision(4)) < 1e-9 * Math.abs(v) ? fmt(v) : fmt(+v.toPrecision(3));
 
   // Valeur numérique : p.label, p.valeur, p.tol (écart absolu) ou p.rel (écart relatif), p.unite, p.diag(v), p.indice
   function pNombre(zone, p, api) {
@@ -783,7 +786,7 @@
       secouer(d);
     }
     bVal.onclick = valider;
-    return { montrer() { champs.forEach(c => { c.input.value = fmt(c.m.v); c.el.classList.remove('ko'); c.desactiver(true); }); bVal.fermer(); } };
+    return { montrer() { champs.forEach(c => { c.input.value = affichage(Object.assign({ valeur: c.m.v }, c.m)); c.el.classList.remove('ko'); c.desactiver(true); }); bVal.fermer(); } };
   }
 
   /* ============================================================

@@ -172,7 +172,7 @@
   // Réponse affichée dans le champ (« Afficher la réponse ») : arrondie comme la réponse attendue
   function affichage(p) {
     if (p.affiche) return p.affiche;
-    if (p.dec != null) return fmt(p.valeur, p.dec);
+    if (p.entier || p.dec != null) return fmt(p.valeur, p.entier ? 0 : p.dec);
     if (p.tol != null && p.tol >= 1e-4) return fmt(p.valeur, Math.max(0, Math.ceil(-Math.log10(2 * p.tol) - 1e-9)));
     const v = p.valeur, n = (/(\d|deux|trois) chiffres significatifs(?! au plus)/.exec(p.q || '') || [])[1];
     if (n && v) {                                              // « 2 chiffres significatifs » : 0,60 et pas 0,6

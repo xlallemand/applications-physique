@@ -70,7 +70,7 @@
         ${batterie({ lignes: ['Li-ion', '40 V · 40 Ah'], cellules: 11, aria: 'Batterie Li-ion marquée 40 V et 40 Ah, avec 11 cellules visibles reliées en série' })}`,
       parties: [
         nombre('a) Quelle est la tension nominale de cette batterie ?', 'U =', 40, 'V', '<p>Tension nominale : U = 40 V (lue sur l\'étiquette).</p>', { diag: () => 'Lis le nombre suivi de « V » sur l\'étiquette.' }),
-        nombre('b) De combien de cellules est-elle composée ? Compte-les sur le dessin.', 'n =', 11, 'cellules', '<p>On compte 11 cellules.</p>', { tol: .01, diag: v => v < 11 ? 'Compte de nouveau, de gauche à droite : il y en a plus.' : 'Compte de nouveau : il y en a moins.' }),
+        nombre('b) De combien de cellules est-elle composée ? Compte-les sur le dessin.', 'n =', 11, 'cellules', '<p>On compte 11 cellules.</p>', { entier: true, tol: .01, diag: v => v < 11 ? 'Compte de nouveau, de gauche à droite : il y en a plus.' : 'Compte de nouveau : il y en a moins.' }),
         nombre('c) Que vaut la tension nominale de chacune des cellules (2 chiffres significatifs) ?', 'U<sub>cellule</sub> =', 40 / 11, 'V', calc(`Les cellules sont en série : U<sub>cellule</sub> = ${fr('40 V', '11')} ≈ ${c('3,6 V')}`), { rel: .02, affiche: '3,6', diag: v => proche(v, 440) ? 'En série, les tensions s\'additionnent : on divise 40 V par le nombre de cellules.' : 'U<sub>cellule</sub> = U / n.' }),
         nombre('d) Calcule l\'énergie disponible.', 'E =', 1600, 'Wh', calc(`E = Q × U = 40 Ah × 40 V = ${c('1 600 Wh')}`), { diag: v => dE(v, 40, 40) }),
       ] },
