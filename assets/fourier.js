@@ -394,7 +394,7 @@
         ${o.commandes ? `<div class="fo-fin">
           <span class="fo-fin-t">Réglage précis</span>
           <span class="fo-fin-l"><button type="button" class="fo-mini" data-a="prec" aria-label="Raie précédente">◀</button>
-          <label class="fo-fin-champ"><span data-a="finNom"></span> =
+          <label class="fo-fin-champ"><span data-a="finNom"></span> = 
             <input type="text" class="fo-champ" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" data-a="finVal" aria-label="Amplitude de la raie choisie">
             <span>${o.unite}</span></label>
           <button type="button" class="fo-mini" data-a="suiv" aria-label="Raie suivante">▶</button></span>
