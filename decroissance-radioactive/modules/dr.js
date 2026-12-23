@@ -296,22 +296,22 @@ const DR = (function () {
       <div><p class="dr-lab">Vitesse de la lecture</p>${SEG('vit', [['0.5', '×' + NB + '0,5'], ['1', '×' + NB + '1'], ['2', '×' + NB + '2'], ['5', '×' + NB + '5']], 'Vitesse de la lecture')}</div>
       <details class="dr-prof"><summary>Pour l'enseignant : calcul des probabilités</summary>
         <p>L'élève voit seulement λ, « probabilité de désintégration par unité de temps ». Le simulateur, lui, ne tire pas au sort avec la probabilité λ à chaque seconde.</p>
-        <p><b>Le problème.</b> La probabilité λ${NB}Δt n'est valable que si Δt est très petite devant 1/λ. Or le simulateur avance par pas de Δt = 1${NB}s. Avec p = λ, il resterait :</p>
+        <p><b>Le problème.</b> La probabilité λ${NB}Δt n'est valable que si Δt est très petite devant 1/λ. Or le simulateur avance par pas de Δt = 1${NB}s. Avec p = λ, il resterait :</p>
         <p class="dr-prof-l">après 1${NB}s : N<sub>0</sub>${NB}(1 − λ)</p>
         <p class="dr-prof-l">après n secondes : N<sub>0</sub>${NB}(1 − λ)<sup>n</sup></p>
-        <p>et non N<sub>0</sub>${NB}${EXP('−λn')} : la décroissance serait trop rapide. Pour λ = 0,5${NB}s<sup>−1</sup>, la demi-vie serait de 1${NB}s, au lieu de ln${NB}2 / λ ≈ 1,39${NB}s.</p>
-        <p><b>Le calcul exact.</b> On coupe la seconde en k durées très courtes Δt / k. Pendant chacune, le noyau « survit » avec la probabilité 1 − λ${NB}Δt / k. Un noyau ne vieillit pas : ces probabilités se multiplient.</p>
-        <p class="dr-prof-l">P(survivre pendant Δt) = (1 − λ${NB}Δt / k)<sup>k</sup></p>
+        <p>et non N<sub>0</sub>${NB}${EXP('−λn')} : la décroissance serait trop rapide. Pour λ = 0,5${NB}s<sup>−1</sup>, la demi-vie serait de 1${NB}s, au lieu de ln${NB}2 / λ ≈ 1,39${NB}s.</p>
+        <p><b>Le calcul exact.</b> On coupe la seconde en k durées très courtes Δt / k. Pendant chacune, le noyau « survit » avec la probabilité 1 − λ${NB}Δt / k. Un noyau ne vieillit pas : ces probabilités se multiplient.</p>
+        <p class="dr-prof-l">P(survivre pendant Δt) = (1 − λ${NB}Δt / k)<sup>k</sup></p>
         <p class="dr-prof-l">→ ${EXP('−λΔt')} quand k tend vers l'infini</p>
-        <p class="dr-prof-l"><b>p = 1 − ${EXP('−λΔt')}</b></p>
+        <p class="dr-prof-l"><b>p = 1 − ${EXP('−λΔt')}</b></p>
         <p>C'est cette probabilité p que le simulateur utilise à chaque seconde. En moyenne, N(t) suit alors exactement N<sub>0</sub>${NB}${EXP('−λt')}, quel que soit λ.</p>
         <table class="dr-prof-t"><thead><tr><th>λ (s<sup>−1</sup>)</th><th>p pendant 1${NB}s</th></tr></thead>
           <tbody><tr><td>0,02</td><td>0,0198</td></tr><tr><td>0,1</td><td>0,0952</td></tr><tr><td>0,2</td><td>0,181</td></tr><tr><td>0,5</td><td>0,393</td></tr></tbody></table>
         <p>p est proche de λ quand λ est petit ; l'écart grandit avec λ.</p>
-        <p><b>Mode « Dés ».</b> λ = 1/6${NB}s<sup>−1</sup>, donc le 6 sort avec la probabilité p = 1 − ${EXP('−1/6')} ≈ 0,154, un peu moins souvent qu'avec un vrai dé (1/6 ≈ 0,167).</p>
-        <p>Avec de vrais dés en classe, p = 1/6 par lancer :</p>
-        <p class="dr-prof-l">λ = −ln(1 − 1/6) ≈ 0,182 par lancer</p>
-        <p class="dr-prof-l">t<sub>1/2</sub> = ln${NB}2 / λ ≈ 3,8 lancers</p>
+        <p><b>Mode « Dés ».</b> λ = 1/6${NB}s<sup>−1</sup>, donc le 6 sort avec la probabilité p = 1 − ${EXP('−1/6')} ≈ 0,154, un peu moins souvent qu'avec un vrai dé (1/6 ≈ 0,167).</p>
+        <p>Avec de vrais dés en classe, p = 1/6 par lancer :</p>
+        <p class="dr-prof-l">λ = −ln(1 − 1/6) ≈ 0,182 par lancer</p>
+        <p class="dr-prof-l">t<sub>1/2</sub> = ln${NB}2 / λ ≈ 3,8 lancers</p>
         <p>contre 4,2${NB}s dans le simulateur.</p>
       </details>`;
 
@@ -485,7 +485,7 @@ const DR = (function () {
           if (st.t12exp != null) {
             const xt = X(st.t12exp);
             s += `<path class="dr-lect" d="M${m.g} ${y2}H${xt}V${H - m.b}"/><circle class="dr-sel-p" cx="${xt}" cy="${y2}" r="4"/>`;
-            s += etiq(xt + 6, H - m.b - 9, 'dr-lect-t', `t<tspan font-size="75%" dy="4">1/2</tspan><tspan dy="-4"> ≈ ${fmt(st.t12exp, 2)} s</tspan>`);
+            s += etiq(xt + 6, H - m.b - 9, 'dr-lect-t', `t<tspan font-size="75%" dy="4">1/2</tspan><tspan dy="-4"> ≈ ${fmt(st.t12exp, 2)} s</tspan>`);
           } else s += `<path class="dr-lect" d="M${m.g} ${y2}H${W - m.d}"/>`;
           s += etiq(st.t12exp != null ? X(st.t12exp) + 9 : m.g + 6, y2 - 7, 'dr-lect-t', `${N0T}/2</tspan>`);
         }
@@ -530,8 +530,8 @@ const DR = (function () {
       // équation de la courbe théorique, en lettres puis avec les valeurs de N₀ et de λ
       const lam = lamEff(), l = fmt(lam, lam < 0.1 ? 2 : st.des ? 3 : 2), expo = EXP(`−${l}${NB}t`);
       $('equation').innerHTML = !st.theo ? '' : st.vue === 'N'
-        ? `<span>N(t) = N<sub>0</sub>${NB}${EXP('−λt')}</span><span>N(t) = ${ent(st.N0)} × ${expo}</span>`
-        : `<span>A(t) = λN<sub>0</sub>${NB}${EXP('−λt')}</span><span>A(t) = ${fmt(lam * st.N0, 3)} × ${expo}</span>`;
+        ? `<span>N(t) = N<sub>0</sub>${NB}${EXP('−λt')}</span><span>N(t) = ${ent(st.N0)} × ${expo}</span>`
+        : `<span>A(t) = λN<sub>0</sub>${NB}${EXP('−λt')}</span><span>A(t) = ${fmt(lam * st.N0, 3)} × ${expo}</span>`;
     }
     function compteurs() {
       const n = st.N[st.t];
@@ -546,8 +546,8 @@ const DR = (function () {
       const lam = lamEff(), th = t12();
       $('valeurs').innerHTML = st.des
         ? '<p>Chaque noyau est un dé, lancé toutes les secondes : il se désintègre quand il tombe sur le 6.</p>' : '';
-      $('valeurs').innerHTML += `<p class="dr-grand">λ = <b>${st.des ? '1/6 ≈ ' : ''}${fmt(lam, 3)}${NB}s<sup>−1</sup></b></p>
-        <p class="dr-grand">t<sub>1/2</sub> = ln${NB}2 / λ = <b>${fmt(th, 3)}${NB}s</b></p>`;
+      $('valeurs').innerHTML += `<p class="dr-grand">λ = <b>${st.des ? '1/6 ≈ ' : ''}${fmt(lam, 3)}${NB}s<sup>−1</sup></b></p>
+        <p class="dr-grand">t<sub>1/2</sub> = ln${NB}2 / λ = <b>${fmt(th, 3)}${NB}s</b></p>`;
       const cur = $('curseur');
       if (st.regle === 'lam') {
         cur.min = 0.02; cur.max = 0.7; cur.step = 0.01; cur.value = st.lam;
@@ -696,7 +696,7 @@ const DR = (function () {
       return k.length ? k.map(n => `N<sub>0</sub>${NB}=${NB}${ent(n)} : ${fmt(m[n], 2)}${NB}s`).join(' ; ') : 'aucune';
     };
     const QA = { q: 'Quand N est divisé par 2, le nombre de désintégrations par seconde :', o: [['a', 'est divisé par 2 environ'], ['b', 'reste le même'], ['c', 'double']], bonne: 'a',
-      d: { b: 'Compare la hauteur des barres au début et quand il ne reste que la moitié des noyaux : elle a changé.', c: 'S\'il reste moins de noyaux, il ne peut pas y avoir plus de désintégrations par seconde : compare la hauteur des barres.' } };
+      d: { b: 'Compare la hauteur des barres au début et quand il ne reste que la moitié des noyaux : elle a changé.', c: 'S\'il reste moins de noyaux, il ne peut pas y avoir plus de désintégrations par seconde : compare la hauteur des barres.' } };
     QA.o = melanger(QA.o);
     const LISTE = [
       { t: `Affiche l'<b>activité A(t)</b> avec λN et fais au moins 10 itérations (N<sub>0</sub>${NB}≥${NB}400). ${QA.q}`, q: QA, ok: e => e.vuA && e.N0 >= 400 && e.reps.qa,
@@ -742,7 +742,7 @@ const DR = (function () {
         if (d.lire) {
           const box = document.createElement('div');
           box.className = 'dr-champ';
-          box.innerHTML = `<label>t<sub>1/2</sub> lu${NB}≈ <input type="text" inputmode="decimal" autocomplete="off" aria-label="Demi-vie lue, en secondes"></label> s <button type="button" class="btn-small">Valider</button>`;
+          box.innerHTML = `<label>t<sub>1/2</sub> lu${NB}≈ <input type="text" inputmode="decimal" autocomplete="off" aria-label="Demi-vie lue, en secondes"></label> s <button type="button" class="btn-small">Valider</button>`;
           zt.appendChild(box);
           const inp = box.querySelector('input');
           const valider = () => {
@@ -769,24 +769,24 @@ const DR = (function () {
     // d : explication propre à chaque mauvais choix
     const QUESTIONS = [
       { id: 'q1', q: 'Un noyau radioactif se désintègre :', o: [['a', 'à un instant qu\'on ne peut pas prévoir : c\'est aléatoire'], ['b', 'au bout d\'une durée fixe, la même pour tous les noyaux'], ['c', 'quand il a vieilli']], bonne: 'a',
-        d: { b: 'Dans le simulateur, à chaque seconde, certains noyaux se désintègrent et d\'autres non : ils n\'ont pas tous la même durée de vie.',
-          c: 'Un noyau ne vieillit pas : au début comme après 100 s, il a la même probabilité de se désintégrer pendant la seconde suivante.' },
+        d: { b: 'Dans le simulateur, à chaque seconde, certains noyaux se désintègrent et d\'autres non : ils n\'ont pas tous la même durée de vie.',
+          c: 'Un noyau ne vieillit pas : au début comme après 100 s, il a la même probabilité de se désintégrer pendant la seconde suivante.' },
         exp: 'La désintégration est spontanée et aléatoire : on connaît seulement la probabilité qu\'elle ait lieu.' },
       { id: 'q2', q: 'Un noyau qui ne s\'est pas désintégré pendant 20 s a, pour la seconde suivante, une probabilité de se désintégrer :', o: [['a', 'la même qu\'au début'], ['b', 'plus grande : il a vieilli'], ['c', 'plus petite']], bonne: 'a',
-        d: { b: 'C\'est comme un dé : ne pas avoir fait de 6 pendant 20 lancers ne rend pas le 6 plus probable au lancer suivant.',
-          c: 'Le noyau n\'est pas devenu plus solide : c\'est par hasard qu\'il ne s\'est pas encore désintégré.' },
+        d: { b: 'C\'est comme un dé : ne pas avoir fait de 6 pendant 20 lancers ne rend pas le 6 plus probable au lancer suivant.',
+          c: 'Le noyau n\'est pas devenu plus solide : c\'est par hasard qu\'il ne s\'est pas encore désintégré.' },
         exp: 'Un noyau ne vieillit pas : sa probabilité de désintégration par unité de temps reste λ.' },
       { id: 'q3', q: 'La constante radioactive λ (en s<sup>−1</sup>) est :', o: [['a', 'la probabilité de désintégration d\'un noyau par unité de temps'], ['b', 'le nombre de noyaux désintégrés par seconde'], ['c', 'la durée au bout de laquelle un noyau se désintègre']], bonne: 'a',
-        d: { b: 'Le nombre de noyaux désintégrés par seconde est l\'activité A : elle dépend du nombre de noyaux présents, pas λ.',
-          c: 'λ s\'exprime en s<sup>−1</sup> : ce n\'est pas une durée. Et un noyau donné n\'a pas de durée de vie fixée à l\'avance.' },
+        d: { b: 'Le nombre de noyaux désintégrés par seconde est l\'activité A : elle dépend du nombre de noyaux présents, pas λ.',
+          c: 'λ s\'exprime en s<sup>−1</sup> : ce n\'est pas une durée. Et un noyau donné n\'a pas de durée de vie fixée à l\'avance.' },
         exp: 'λ est une probabilité par unité de temps ; elle ne dépend que du type de noyau.' },
       { id: 'q4', q: 'L\'activité A${NB}=${NB}−dN/dt d\'un échantillon :', o: [['a', 'est proportionnelle au nombre de noyaux restants : A' + NB + '=' + NB + 'λN'], ['b', 'reste constante'], ['c', 'augmente au cours du temps']], bonne: 'a',
-        d: { b: `Regarde les barres de A(t) dans l'onglet Graphe : elles raccourcissent, car il reste de moins en moins de noyaux.`,
-          c: `Le nombre de noyaux restants diminue : il y a donc de moins en moins de désintégrations par seconde.` },
+        d: { b: `Regarde les barres de A(t) dans l'onglet Graphe : elles raccourcissent, car il reste de moins en moins de noyaux.`,
+          c: `Le nombre de noyaux restants diminue : il y a donc de moins en moins de désintégrations par seconde.` },
         exp: `A${NB}=${NB}λN : quand N est divisé par 2, A aussi. Elle s'exprime en becquerels (1${NB}Bq${NB}=${NB}1 désintégration par seconde).` },
       { id: 'q5', q: 'Après n demi-vies, il reste :', o: [['a', `N<sub>0</sub>${NB}/${NB}2<sup>n</sup> noyaux`], ['b', `N<sub>0</sub>${NB}/${NB}(2n) noyaux`], ['c', 'plus aucun noyau dès n' + NB + '=' + NB + '2']], bonne: 'a',
         d: { b: `Après 3 demi-vies, on a divisé trois fois par 2, donc par 2${NB}×${NB}2${NB}×${NB}2${NB}=${NB}8, et pas par 2${NB}×${NB}3${NB}=${NB}6.`,
-          c: `La deuxième demi-vie enlève la moitié des noyaux qui restent, pas la moitié de N<sub>0</sub> : après 2 demi-vies, il reste N<sub>0</sub>${NB}/${NB}4.` },
+          c: `La deuxième demi-vie enlève la moitié des noyaux qui restent, pas la moitié de N<sub>0</sub> : après 2 demi-vies, il reste N<sub>0</sub>${NB}/${NB}4.` },
         exp: `À chaque demi-vie, le nombre de noyaux est divisé par 2 : N${NB}=${NB}N<sub>0</sub>${NB}/${NB}2<sup>n</sup>.` },
       { id: 'q6', nombre: true },
     ];
@@ -799,8 +799,8 @@ const DR = (function () {
         z.innerHTML = `<p class="dr-p">Réponds en t'aidant du simulateur.</p>` + QUESTIONS.map((x, i) => {
           if (x.nombre) {
             return `<div class="dr-question" data-q="${x.id}"><p><span class="dr-q-titre">${i + 1}.</span> Avec le réglage actuel, λ${NB}=${NB}${fmt(lam, 3)}${NB}s<sup>−1</sup>. Calcule la demi-vie t<sub>1/2</sub>${NB}=${NB}ln${NB}2${NB}/${NB}λ.</p>
-              <div class="dr-champ"><label>t<sub>1/2</sub>${NB}= <input type="text" inputmode="decimal" autocomplete="off" aria-label="Demi-vie calculée, en secondes"></label> s <span class="calc-icone" role="img" aria-label="À calculer à la calculatrice" title="À calculer à la calculatrice"></span>
-              <button type="button" class="btn-small">Valider</button></div><div class="dr-reponse" data-r>${st.reps.q6 ? '<b class="dr-ok">✓</b> Question réussie : refais-la avec ce réglage si tu veux.' : ''}</div></div>`;
+              <div class="dr-champ"><label>t<sub>1/2</sub>${NB}= <input type="text" inputmode="decimal" autocomplete="off" aria-label="Demi-vie calculée, en secondes"></label> s <span class="calc-icone" role="img" aria-label="À calculer à la calculatrice" title="À calculer à la calculatrice"></span>
+              <button type="button" class="btn-small">Valider</button></div><div class="dr-reponse" data-r>${st.reps.q6 ? '<b class="dr-ok">✓</b> Question réussie : refais-la avec ce réglage si tu veux.' : ''}</div></div>`;
           }
           const fait = st.reps[x.id];
           return `<div class="dr-question" data-q="${x.id}"><p><span class="dr-q-titre">${i + 1}.</span> ${x.q}</p>
@@ -816,8 +816,8 @@ const DR = (function () {
               if (!inp.value.trim() || !isFinite(v)) { rep.innerHTML = 'Écris un nombre.'; return; }
               const th = t12();
               if (Math.abs(v - th) <= 0.02 * th) { st.reps.q6 = true; garder('reps', 'q6'); rep.innerHTML = `<b class="dr-ok">✓ Juste :</b> t<sub>1/2</sub>${NB}=${NB}0,693${NB}/${NB}${fmt(lamEff(), 3)}${NB}=${NB}${fmt(th, 3)}${NB}s.`; }
-              else if (Math.abs(v - lamEff() / LN2) <= 0.02 * lamEff() / LN2) rep.innerHTML = 'Tu as calculé λ / ln 2 : c\'est ln 2 qu\'on divise par λ.';
-              else if (Math.abs(v - LN2 * lamEff()) <= 0.02) rep.innerHTML = 'Tu as multiplié : t½ = ln 2 / λ est un quotient.';
+              else if (Math.abs(v - lamEff() / LN2) <= 0.02 * lamEff() / LN2) rep.innerHTML = 'Tu as calculé λ / ln 2 : c\'est ln 2 qu\'on divise par λ.';
+              else if (Math.abs(v - LN2 * lamEff()) <= 0.02) rep.innerHTML = 'Tu as multiplié : t½ = ln 2 / λ est un quotient.';
               else rep.innerHTML = `Ce n'est pas ça : calcule ln${NB}2${NB}/${NB}λ avec ln${NB}2${NB}≈${NB}0,693.`;
             };
             bloc.querySelector('button').onclick = valider;
