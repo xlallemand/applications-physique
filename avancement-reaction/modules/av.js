@@ -1094,6 +1094,36 @@
   const menu = cle => window.SOM.menu(cle);
   const accueil = zone => window.SOM.accueil(zone);
 
+  /* ============================================================
+     LARGEUR DES TABLEAUX : un tableau plus large que l'écran (puissances
+     de 10 sur téléphone) est resserré, puis son texte est réduit juste
+     ce qu'il faut (jamais en dessous de 10 px), pour qu'il tienne sans défiler
+     ============================================================ */
+  function ajusterTableau(zone) {
+    const t = zone.querySelector('.av-tab');
+    if (!t || !zone.clientWidth) return;                  // tableau caché : ajusté quand il s'affichera
+    const trop = () => zone.scrollWidth > zone.clientWidth;
+    t.classList.remove('av-tab-serre'); t.style.fontSize = '';
+    if (!trop()) return;
+    t.classList.add('av-tab-serre');
+    let px = parseFloat(getComputedStyle(t).fontSize);
+    while (trop() && px > 10) { px = Math.max(10, px - .25); t.style.fontSize = px + 'px'; }
+    if (trop()) t.style.fontSize = '';                    // il défilera de toute façon : autant garder un texte lisible
+  }
+  if (window.ResizeObserver && window.MutationObserver) {
+    const tailles = new ResizeObserver(l => l.forEach(e => ajusterTableau(e.target)));   // affichage, rotation de l'écran
+    const suivre = () => document.querySelectorAll('.av-tab-wrap').forEach(z => { tailles.observe(z); ajusterTableau(z); });
+    let prevu = false;
+    const prevoir = l => {
+      // seulement si un tableau a pu apparaître ou changer
+      if (prevu || !l.some(m => m.target.closest && (m.target.closest('.av-tab-wrap') || [...m.addedNodes].some(n => n.querySelector && (n.matches('.av-tab-wrap') || n.querySelector('.av-tab-wrap')))))) return;
+      prevu = true; requestAnimationFrame(() => { prevu = false; suivre(); });
+    };
+    const lancer = () => { suivre(); new MutationObserver(prevoir).observe(document.body, { childList: true, subtree: true }); };
+    if (document.body) lancer(); else document.addEventListener('DOMContentLoaded', lancer);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (document.body) suivre(); });   // police chargée après coup
+  }
+
   // Tirage aléatoire sans remise
   function melanger(t) {
     const a = t.slice();

@@ -155,9 +155,15 @@ sub, sup { font-size: .7em; line-height: 0; }
   .av-egal { display: block; white-space: nowrap; }   /* résultat du calcul sur sa propre ligne */
 }
 
+/* tableau trop large pour l'écran : cases resserrées (classe posée par av.js, qui réduit ensuite le texte si besoin) */
+.av-tab.av-tab-serre th, .av-tab.av-tab-serre td { padding-left: 3px; padding-right: 3px; }
+.av-tab.av-tab-serre thead th.av-esp { padding-left: 6px; padding-right: 6px; }
+.av-tab.av-tab-serre thead th.av-op-fleche { padding-left: 10px; }
+
 /* très petit téléphone : le tableau tient encore sans défiler */
 @media (max-width: 345px) {
   .av-tab { font-size: .74rem; }
+  .av-ex > .av-tab-wrap { margin-left: -7px; margin-right: -7px; }
   .av-tab tr.pont td { font-size: .72rem; }
   .av-tab th, .av-tab td { padding: 6px 3px; }
   .av-tab thead th.av-esp { padding-left: 6px; padding-right: 6px; }
@@ -225,6 +231,8 @@ sub, sup { font-size: .7em; line-height: 0; }
   .av-expr .er-sel-val { min-width: 26px; font-size: 1.2rem; }
   .av-saisie .av-lab { min-width: 2.2em; }
 }
+/* petit téléphone : le signe, le nombre et x passent sous la quantité initiale plutôt que de sortir de l'écran */
+@media (max-width: 385px) { .av-expr { flex-wrap: wrap; max-width: 100%; gap: 3px; } .av-expr .er-sel button { width: 31px; } }
 .av-choix { display: inline-flex; flex-wrap: wrap; gap: 6px; border-radius: 14px; padding: 2px; border: 2px solid transparent; }
 .av-choix button { font-size: 1.05rem; padding: 0 14px; }
 
