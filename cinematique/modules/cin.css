@@ -469,3 +469,10 @@ html.cin-nav { scroll-padding-top: 66px; }
 .ph-faites { background: var(--paper); border-radius: 14px; padding: 10px 14px; margin-bottom: 14px; }
 .ph-faites summary { cursor: pointer; font-weight: 700; color: var(--ink-2); min-height: 28px; }
 .ph-faites[open] summary { margin-bottom: 8px; }
+
+/* ---------- mouvements rectilignes : positions, vitesse, accélération ---------- */
+.cin-tab-rect { width: 100%; }
+.cin-tab-rect th { width: 32%; white-space: normal; }
+.cin-tab-rect td { white-space: normal; text-align: left; }
+.cin-rect .cin-fig { background: none; margin: 6px 0 0; }
+@media (max-width: 560px) { .cin-tab-rect th, .cin-tab-rect td { display: block; width: auto; } }

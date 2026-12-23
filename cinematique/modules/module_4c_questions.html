@@ -10,6 +10,7 @@
 <script src="../../assets/etapes.js"></script>
 <script src="vecteurs.js"></script>
 <script src="cin.js"></script>
+<script src="figures.js"></script>
 <style>.ph-choix .fr { font-size: 1em; }</style>
 </head>
 <body>
@@ -107,16 +108,26 @@ function valeur() {
       solution: `a<sub>x</sub> = ${fmt(2 * x[0])} ${MS2} ; a<sub>y</sub> = ${fmt(2 * y[0])} ${MS2} ; a = ${R(`${sq(2 * x[0])} + ${sq(2 * y[0])}`)} ${egal(a)} ${MS2}` }] };
 }
 
-// 6 QCM et 4 questions à saisie
+// reconnaître un mouvement rectiligne avec v et a (schéma, ou coordonnées sur un axe)
+function rectiligneQCM() {
+  const cas = hasard(['unif', 'mrua', 'ral']), noms = { unif: 'rectiligne uniforme', mrua: 'rectiligne uniformément accéléré', ral: 'rectiligne ralenti', circ: 'circulaire uniforme' };
+  const pourquoi = { unif: `${N('a')} = ${N('0')} : la vitesse est constante.`, mrua: `${N('a')} est constant et de même sens que ${N('v')} : la vitesse augmente régulièrement.`, ral: `${N('a')} est de sens contraire à ${N('v')} : la vitesse diminue.` };
+  const faux = { unif: `Rectiligne uniforme : la vitesse serait constante et ${N('a')} serait nul.`, mrua: `Rectiligne uniformément accéléré : ${N('a')} serait constant, non nul et de même sens que ${N('v')}.`, ral: `Rectiligne ralenti : ${N('a')} serait de sens contraire à ${N('v')}.`, circ: 'La trajectoire est une droite, pas un cercle.' };
+  delete faux[cas];
+  return { theme: 'Reconnaître un mouvement', enonce: `<div class="cin-rect">${FIG.rectiligne(cas)}</div>`, parties: [{ type: 'choix', colonne: true, q: `Positions successives d'un point qui va vers la droite, vecteurs vitesse (rouge) et accélération (vert). Le mouvement est :`,
+    options: Object.keys(noms).map(k => o(k, noms[k])), bonne: cas, indices: faux, solution: pourquoi[cas], indice: `Compare le sens de ${N('a')} à celui de ${N('v')}.` }] };
+}
+
+// 10 questions : QCM et questions à saisie
 function tirage() {
-  const c3 = [cours(), cours(), cours()];
-  return [vitesseQCM(), c3[0], depuisVitesse(), positionQCM(), depuisPosition(), c3[1], valeurQCM(), ecriture(), c3[2], valeur()];
+  const c3 = [cours(), cours()];
+  return [vitesseQCM(), c3[0], depuisVitesse(), positionQCM(), depuisPosition(), rectiligneQCM(), valeurQCM(), ecriture(), c3[1], valeur()];
 }
 
 CIN.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 4 · QUESTIONS 3/4', titre: 'Le vecteur accélération',
-  intro: '<p class="er-contexte">10 questions tirées au hasard, surtout des QCM : vecteur accélération à partir de la vitesse ou de la position, valeur de l\'accélération, questions de cours.</p>',
+  intro: '<p class="er-contexte">10 questions tirées au hasard, surtout des QCM : vecteur accélération à partir de la vitesse ou de la position, valeur de l\'accélération, mouvements rectilignes, questions de cours.</p>',
   questions: tirage,
   revoir: { href: 'module_4c_cours.html', label: 'Revoir le cours' },
   suite: { href: 'module_4d_cours.html', label: 'Cours : détermination expérimentale →' },

@@ -5,6 +5,7 @@
    FIG.referentiels()      Soleil, Terre et les trois référentiels
    FIG.train(n)            balle lâchée dans un train, vue dans les deux référentiels
    FIG.velo()              valve d'une roue de vélo dans les deux référentiels
+   FIG.rectiligne(cas)     mouvement rectiligne ('unif', 'acc', 'mrua', 'ral') : positions, vecteurs vitesse et accélération
    FIG.trigo(opts)         vecteur, angle et triangle rectangle (trigonométrie)
    FIG.frenet(opts)        mouvement circulaire et repère de Frenet
    FIG.ballon(zone, opts)  ballon lancé : vecteur position (et vitesse), animé
@@ -55,6 +56,26 @@
     const lx = pts[0][0] - vx * 26, ly = pts[0][1] - vy * 18;
     s += V.texte(lx, ly + 4, 'départ', 11, C.encre3, Math.abs(vx) > .5 ? (vx > 0 ? 'end' : 'start') : 'middle', 600);
     return svg(310, HAUTEUR[o.forme], s, 'Chronophotographie : positions successives à intervalles de temps égaux', o.cls);
+  }
+
+  /* ---------- Mouvement rectiligne : positions, v (rouge, sur la trajectoire) et a (vert, au-dessous) ----------
+     nom : false pour ne pas écrire les noms des vecteurs (toujours lisibles par leur couleur) */
+  const RECT = {
+    unif: { x: [0, 1, 2, 3, 4], v: [34, 34], a: [0, 0] },
+    acc: { x: [0, .35, .95, 2.1, 4], v: [16, 52], a: [14, 34] },            // la valeur de a change
+    mrua: { x: [0, .4, 1.2, 2.4, 4], v: [18, 46], a: [24, 24] },             // écarts 1, 2, 3, 4 : a constante
+    ral: { x: [0, 1.6, 2.8, 3.6, 4], v: [46, 18], a: [-24, -24] },
+  };
+  function rectiligne(cas) {
+    const R = RECT[cas], X = k => 40 + R.x[k] * 46, y = 34, rouge = '#dc2626';
+    let s = V.trait(10, y, 280, y, '#8d8f94', 1.3);
+    R.x.forEach((_, k) => { s += point(X(k), y, 4, C.encre); });
+    [0, 3].forEach((k, i) => {
+      s += V.fleche(X(k), y, X(k) + R.v[i], y, rouge, 3, 10) + V.nomSVG('v', X(k) + R.v[i] / 2 + 3, y - 8, 13, rouge);
+      if (R.a[i]) s += V.fleche(X(k), y + 22, X(k) + R.a[i], y + 22, C.vert, 3, 10) + V.pointille(X(k), y + 4, X(k), y + 22, '#c9c4b9', 1.2) + V.nomSVG('a', X(k) + R.a[i] / 2, y + 43, 13, C.vert);
+    });
+    if (!R.a[0]) s += V.nomSVG('a', 128, y + 34, 13, C.vert) + V.texte(138, y + 34, '=', 13, C.vert, 'start') + V.nomSVG('0', 156, y + 34, 13, C.vert);
+    return svg(290, 84, s, { unif: 'Mouvement rectiligne uniforme : accélération nulle', acc: 'Mouvement rectiligne accéléré : a dans le sens de v', mrua: 'Mouvement rectiligne uniformément accéléré : a constant, dans le sens de v', ral: 'Mouvement rectiligne ralenti : a dans le sens contraire de v' }[cas]);
   }
 
   /* ---------- Les trois référentiels ---------- */
@@ -382,5 +403,5 @@
     return svg(W, H, s, 'Positions successives d\'une nacelle de grande roue');
   }
 
-  window.FIG = { svg, point, chrono, referentiels, train, velo, decomp, directions, trigoCoord, diagTrigo, trigo, frenet, ballon, miniGraphe, skieur, ex12, parachute, grandeRoue };
+  window.FIG = { svg, point, chrono, rectiligne, referentiels, train, velo, decomp, directions, trigoCoord, diagTrigo, trigo, frenet, ballon, miniGraphe, skieur, ex12, parachute, grandeRoue };
 })();

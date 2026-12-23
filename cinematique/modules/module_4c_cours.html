@@ -124,7 +124,42 @@ new CIN.Cours(document.getElementById('etapes'), [
     CIN.aToi(c, [
       { parties: [{ type: 'choix', q: 'Une voiture prend un virage à vitesse constante (l\'aiguille du compteur ne bouge pas). Son accélération est :', colonne: true,
         options: [o('ok', 'non nulle, car la direction du vecteur vitesse change'), o('a', 'nulle, car la valeur de la vitesse est constante'), o('b', 'nulle, car la voiture ne freine pas'), o('c', 'impossible à connaître')], bonne: 'ok',
-        indice: 'L\'accélération est la variation du vecteur vitesse, pas seulement de sa valeur.', solution: 'Le vecteur vitesse change de direction : il varie, donc l\'accélération n\'est pas nulle.' }] },
+        indice: 'L\'accélération est la variation du vecteur vitesse, pas seulement de sa valeur.', solution: 'Le vecteur vitesse change de direction : il varie, donc l\'accélération n\'est pas nulle.' }] },
+    ], () => cours.continuer(c));
+    return c;
+  },
+
+  // ---------- 5. Reconnaître un mouvement ----------
+  (cours) => {
+    const c = cours.carte(`5. Reconnaître un mouvement avec ${N('v')} et ${N('a')}`);
+    const ligne = (cas, nom, txt) => `<tr><th>${nom}</th><td>${txt}<div class="cin-rect">${FIG.rectiligne(cas)}</div></td></tr>`;
+    cours.ajouter(c, `<div class="cours-bloc">
+        <p>Quand la trajectoire est une <b>droite</b>, on compare le sens de ${N('a')} (en vert) à celui de ${N('v')} (en rouge).</p>
+        <table class="cin-tab cin-tab-rect">
+          ${ligne('unif', 'Rectiligne uniforme', `${N('a')} = ${N('0')} : ${N('v')} ne change pas.`)}
+          ${ligne('acc', 'Rectiligne accéléré', `${N('a')} a le <b>même sens</b> que ${N('v')} : la vitesse augmente.`)}
+          ${ligne('mrua', 'Rectiligne uniformément accéléré', `${N('a')} est <b>constant</b> et de même sens que ${N('v')} : la vitesse augmente régulièrement.`)}
+          ${ligne('ral', 'Rectiligne ralenti', `${N('a')} est de <b>sens contraire</b> à ${N('v')} : la vitesse diminue.`)}
+        </table>
+        <div class="cle"><p><b class="cle-titre">Uniforme ou uniformément accéléré ?</b></p>
+          <p>Uniforme : la <b>vitesse</b> est constante.</p>
+          <p>Uniformément accéléré : l'<b>accélération</b> est constante.</p></div>
+        <p>Si la trajectoire est un <b>cercle</b>, ${N('a')} n'est jamais nul : la direction de ${N('v')} change. C'est l'objet du module 5.</p>
+      </div>
+      <div class="cours-exemple">
+        <p class="cours-exemple-t">Exemple : une voiture démarre en ligne droite</p>
+        <p>v<sub>x</sub>(t) = 3t (en ${MS}) donc a<sub>x</sub> = 3 ${MS2}.</p>
+        <p>a<sub>x</sub> est constante et positive, comme v<sub>x</sub> : le mouvement est <b>rectiligne uniformément accéléré</b>.</p>
+      </div>`);
+    const mvt = [o('u', 'rectiligne uniforme'), o('mrua', 'rectiligne uniformément accéléré'), o('r', 'rectiligne ralenti'), o('c', 'circulaire uniforme')];
+    CIN.aToi(c, [
+      { parties: [{ type: 'choix', q: `Un point se déplace sur un axe (Ox) avec v<sub>x</sub>(t) = 4t + 2 (en ${MS}), pour t ≥ 0. Son mouvement est :`, options: mvt, bonne: 'mrua', colonne: true,
+        indices: { u: 'La vitesse dépend de t : elle n\'est pas constante.', r: 'a<sub>x</sub> = 4 et v<sub>x</sub> sont tous les deux positifs : la vitesse augmente.', c: 'Le point reste sur l\'axe (Ox) : la trajectoire est une droite.' },
+        solution: `<p>a<sub>x</sub> = ${dd('v<sub>x</sub>')} = 4 ${MS2}</p><p>${N('a')} est constant et de même sens que ${N('v')} : mouvement rectiligne uniformément accéléré.</p>` }] },
+      { titre: 'Une voiture freine en ligne droite devant un feu rouge.', parties: [{ type: 'choix', q: `Son vecteur accélération ${N('a')} est :`, colonne: true,
+        options: [o('ok', `de sens contraire à ${N('v')}`), o('m', `de même sens que ${N('v')}`), o('n', 'nul'), o('p', `perpendiculaire à ${N('v')}`)], bonne: 'ok',
+        indices: { m: 'La vitesse augmenterait.', n: 'La vitesse serait constante.', p: 'La trajectoire serait courbée : la direction de la vitesse changerait.' },
+        solution: `La vitesse diminue : ${N('a')} est de sens contraire à ${N('v')}.` }] },
     ], () => cours.continuer(c, 'Ce qu\'il faut retenir →'));
     return c;
   },
@@ -135,6 +170,8 @@ new CIN.Cours(document.getElementById('etapes'), [
     cours.ajouter(c, `<div class="cle"><p><b class="cle-titre">Vecteur accélération.</b> ${N('a')} = ${dd(N('v'))} : variation du vecteur vitesse (de sa valeur ou de sa direction).</p></div>
       <div class="cle"><p><b class="cle-titre">Coordonnées.</b> a<sub>x</sub> = ${dd('v<sub>x</sub>')}, a<sub>y</sub> = ${dd('v<sub>y</sub>')}, en ${MS2} ; a = √(a<sub>x</sub>² + a<sub>y</sub>²).</p></div>
       <div class="cle"><p><b class="cle-titre">On dérive deux fois.</b> ${N('OM')} → ${N('v')} → ${N('a')}.</p></div>
+      <div class="cle"><p><b class="cle-titre">Mouvement rectiligne.</b></p>
+        <ul class="er-liste"><li>uniforme : ${N('a')} = ${N('0')} ;</li><li>uniformément accéléré : ${N('a')} constant, de même sens que ${N('v')} ;</li><li>ralenti : ${N('a')} de sens contraire à ${N('v')}.</li></ul></div>
       <div class="er-actions">
         <a class="btn-primary" style="text-decoration:none" href="module_4c_questions.html">Questions sur le vecteur accélération →</a>
         <a class="btn-secondary" style="text-decoration:none" href="module_4d_cours.html">Cours : détermination expérimentale</a>
