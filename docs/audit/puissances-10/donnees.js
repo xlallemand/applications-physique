@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "puissances-10",
  "titre": "Audit : puissances de 10",
  "date": "23/12/2026, branche TSpe",
- "resume": "<p>Cours et fiches justes et bien découpés. Les entraînements, plus anciens, n'ont pas suivi : bonne réponse toujours en premier, un faux calcul accepté, un appui sur « Valider » sans réponse compté faux.</p><p><b>7 propositions</b> (PX-01 à PX-07). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>7 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>Les quatre entraînements sont récrits avec les mêmes questions et les mêmes champs que le cours : 10 questions tirées au hasard, deux essais, un indice selon l'erreur, corrections un calcul par ligne. L'application n'utilise plus de style extérieur. Le pavé numérique à l'écran a disparu des entraînements : on saisit comme dans le cours, avec le clavier et le bouton ± pour le signe.</p>",
  "verifie": [
   "Trois cours et trois fiches lus : justes.",
   "Code des quatre générateurs relu ; 30 séries tirées par module pour compter la place de la bonne réponse.",
@@ -22,11 +22,12 @@ window.AUDIT = {
    "prop": "Mélanger les choix de tous les QCM.",
    "ou": "index.html (generateTraining1 à 4)",
    "page": "index.html#training-4",
-   "commit": "",
+   "commit": "1ccad93",
    "avant": "",
-   "apres": "",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Les choix de tous les QCM sont mélangés à chaque question."
   },
   {
    "id": "PX-02",
@@ -38,11 +39,12 @@ window.AUDIT = {
    "prop": "Exiger la valeur exacte : ici, on ne fait que déplacer la virgule.",
    "ou": "index.html (submitAnswer)",
    "page": "index.html#training-2",
-   "commit": "",
+   "commit": "1ccad93",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "En écriture scientifique, a et n doivent être exacts : 5,84 au lieu de 5,83 est compté faux."
   },
   {
    "id": "PX-03",
@@ -54,11 +56,12 @@ window.AUDIT = {
    "prop": "Sans réponse, un message « Écris ta réponse » et rien de compté ; Entrée valide.",
    "ou": "index.html (submitAnswer)",
    "page": "index.html#training-1",
-   "commit": "",
+   "commit": "1ccad93",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Case vide : un message demande d'écrire un nombre et rien n'est compté. Entrée valide, puis passe à la question suivante."
   },
   {
    "id": "PX-04",
@@ -70,11 +73,12 @@ window.AUDIT = {
    "prop": "10 questions par série, une ou deux par type, et des nombres à classer tirés au hasard.",
    "ou": "index.html (generateTraining1 à 4)",
    "page": "index.html#training-3",
-   "commit": "",
+   "commit": "1ccad93",
    "avant": "",
-   "apres": "",
+   "apres": "captures/04-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "10 questions par série, une ou deux par type, valeurs tirées au hasard. Les classements changent à chaque essai et diffèrent d'un module à l'autre : puissances (1), écritures scientifiques (2), expressions à calculer (3 et 4). Les étiquettes se glissent ou se touchent."
   },
   {
    "id": "PX-05",
@@ -86,11 +90,12 @@ window.AUDIT = {
    "prop": "Deux essais, avec un indice selon l'erreur : exposants multipliés, signe oublié, virgule déplacée dans le mauvais sens.",
    "ou": "index.html (submitAnswer)",
    "page": "index.html#training-3",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "1ccad93",
+   "avant": "captures/05.jpg",
+   "apres": "captures/05-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Deux essais : 2 points au premier, 1 point au deuxième, puis la réponse s'affiche. L'indice reconnaît les exposants multipliés ou soustraits à tort, le signe oublié, la virgule déplacée dans le mauvais sens, un rang de trop ou de moins."
   },
   {
    "id": "PX-06",
@@ -102,11 +107,12 @@ window.AUDIT = {
    "prop": "Un calcul par ligne, espaces autour de × et =, groupes de trois chiffres.",
    "ou": "index.html (generateTraining1 et 4)",
    "page": "index.html#training-4",
-   "commit": "",
+   "commit": "1ccad93",
    "avant": "",
-   "apres": "",
+   "apres": "captures/06-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Corrections : un calcul par ligne, espaces autour de × et =, grands nombres par groupes de trois chiffres."
   },
   {
    "id": "PX-07",
@@ -118,11 +124,13 @@ window.AUDIT = {
    "prop": "Remplacer ces styles par ceux du portail.",
    "ou": "index.html",
    "page": "index.html#training-1",
-   "commit": "",
+   "commit": "1ccad93",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Le style extérieur est remplacé par ceux du portail : la page est la même avec ou sans connexion."
   }
- ]
+ ],
+ "phase": "resultat"
 };

@@ -710,10 +710,10 @@ window.SUIVI = {
    "dossier": "puissances-10",
    "titre": "Puissances de 10",
    "groupe": "Autres applications",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "PX",
-   "note": "Premier tour : 7 validées, 0 à modifier, 0 refusées",
-   "depart": "929a1ba"
+   "depart": "929a1ba",
+   "note": "7 modifications"
   },
   {
    "dossier": "refraction",
