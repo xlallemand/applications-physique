@@ -79,7 +79,7 @@ new COURS.Cours(document.getElementById('etapes'), [
             parties: [EQ.partie(EQ.exercice({ eq: 'Ke = h ho', g: G, cible: 'h', valeurs: valeursKe, outils: [],
               aides: ['Inverse le sens de l\'équation avec ⇄.', `${HO} multiplie ${H3O} : glisse-le de l'autre côté du signe =.`] }),
               { solution: `<p>${H3O} = ${KE} / ${HO}</p>` })] },
-          { parties: [{ type: 'choix', q: `Dans une solution aqueuse, si ${H3O} augmente, alors ${HO} :`, melanger: false, options: [o('d', 'diminue'), o('a', 'augmente'), o('r', 'ne change pas')], bonne: 'd',
+          { parties: [{ type: 'choix', q: `Dans une solution aqueuse, si ${H3O} augmente, alors ${HO} :`, options: [o('d', 'diminue'), o('a', 'augmente'), o('r', 'ne change pas')], bonne: 'd',
             indices: { a: `Le produit ${H3O} × ${HO} reste égal à 10<sup>${M}14</sup>.`, r: `Le produit ${H3O} × ${HO} est constant : si l'un augmente, l'autre diminue.` },
             solution: `${H3O} × ${HO} = 10<sup>${M}14</sup> : si ${H3O} augmente, ${HO} diminue.` }] },
         ]);

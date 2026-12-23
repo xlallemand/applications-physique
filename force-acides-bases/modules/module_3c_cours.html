@@ -63,7 +63,7 @@ new COURS.Cours(document.getElementById('etapes'), [
           solution: `On lit environ ${fmt(Math.round(pct(3, 3.9)))} % d'acide lactique (l'acide prédomine : pH < ${PKA}).` },
         { type: 'nombre', q: 'Alors, quel est le pourcentage d\'ion lactate ?', label: '% =', valeur: 100 - pct(3, 3.9), tol: 5, affiche: fmt(Math.round(100 - pct(3, 3.9))),
           solution: `%lactate = 100 % ${M} ${fmt(Math.round(pct(3, 3.9)))} % = ${fmt(Math.round(100 - pct(3, 3.9)))} %` }] },
-      { parties: [{ type: 'choix', q: 'À quel pH a-t-on 50 % de forme acide et 50 % de forme basique ?', melanger: false, options: [o('pk', `pH = ${PKA}`), o('7', 'pH = 7'), o('0', 'pH = 0')], bonne: 'pk',
+      { parties: [{ type: 'choix', q: 'À quel pH a-t-on 50 % de forme acide et 50 % de forme basique ?', options: [o('pk', `pH = ${PKA}`), o('7', 'pH = 7'), o('0', 'pH = 0')], bonne: 'pk',
         indices: { 7: 'pH = 7 n\'a rien de particulier pour un couple : seul le pK<sub>a</sub> compte.', 0: 'À l\'intersection : [AH] = [A<sup>−</sup>], donc pH = pK<sub>a</sub>.' }, solution: `[AH] = [${A}] ⇔ pH = ${PKA}.` }] },
     ]);
     return c;

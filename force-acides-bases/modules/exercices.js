@@ -132,7 +132,7 @@
         { diag: v => FAB.diagPKa(v, 3.29, 5.06e-4) }),
       FAB.partiePredo({ pKa: [3.3], esp: ['HNO<sub>2</sub>', `NO<sub>2</sub><sup>${M}</sup>`], q: '4. Complète le diagramme de prédominance.', solution: `HNO<sub>2</sub> pour pH < 3,3 ; NO<sub>2</sub><sup>${M}</sup> pour pH > 3,3.` }),
       ch('5. Le pH d\'une solution d\'acide nitreux est de 5,5. Sous quelle forme est présent majoritairement cet acide ?', [['b', `sous sa forme basique NO<sub>2</sub><sup>${M}</sup>`], ['a', 'sous sa forme acide HNO<sub>2</sub>']], 'b',
-        `<p>À pH = 5,5 (> ${PKA} = 3,3), cet acide est présent majoritairement sous sa forme basique NO<sub>2</sub><sup>${M}</sup>.</p>`, { melanger: false, indices: { a: '5,5 > 3,3 : à droite du pK<sub>a</sub>.' } }),
+        `<p>À pH = 5,5 (> ${PKA} = 3,3), cet acide est présent majoritairement sous sa forme basique NO<sub>2</sub><sup>${M}</sup>.</p>`, { indices: { a: '5,5 > 3,3 : à droite du pK<sub>a</sub>.' } }),
     ] });
 
   EX.push({ id: 'E9', groupe: 'faibles', titre: 'Exercice 9 : estimer la force d\'un acide', desc: 'Acide paratoluènesulfonique : x<sub>f</sub> et x<sub>max</sub>',
@@ -142,18 +142,18 @@
       sc('Calcule l\'avancement final x<sub>f</sub>.', `${xf} =`, 1e-2, 'mol', 2,
         demo([`${H3O}<sub>éq</sub> = 10<sup>${M}pH</sup> = 10<sup>${M}2</sup> ${UNITE}`, `${xf} = n<sub>H₃O⁺</sub> = ${H3O} × V<sub>0</sub> = 1,0 × 10<sup>${M}2</sup> × 1,0`, `= <span class="c">1,0 × 10<sup>${M}2</sup> mol = 10 mmol</span>`]), { sansCalculatrice: true }),
       ch('Conclusion :', [['f', 'x<sub>f</sub> = n<sub>0</sub> = x<sub>max</sub> : l\'acide paratoluènesulfonique est un acide fort'], ['fa', 'x<sub>f</sub> < x<sub>max</sub> : c\'est un acide faible']], 'f',
-        '<p>x<sub>f</sub> = 10 mmol = n<sub>0</sub> = x<sub>max</sub> : la réaction est totale, l\'acide paratoluènesulfonique est un acide fort.</p>', { melanger: false, indices: { fa: 'Compare x<sub>f</sub> = 10 mmol et n<sub>0</sub> = 10 mmol.' } }),
+        '<p>x<sub>f</sub> = 10 mmol = n<sub>0</sub> = x<sub>max</sub> : la réaction est totale, l\'acide paratoluènesulfonique est un acide fort.</p>', { indices: { fa: 'Compare x<sub>f</sub> = 10 mmol et n<sub>0</sub> = 10 mmol.' } }),
     ] });
 
   EX.push({ id: 'E10', groupe: 'faibles', titre: 'Exercice 10 : comparer la force de deux acides', desc: 'K<sub>a</sub> et pK<sub>a</sub> : HCOOH et HClO',
     contexte: `<p>La constante d'acidité du couple HCOOH(aq) / HCOO<sup>${M}</sup>(aq) vaut ${KA} = 1,7 × 10<sup>${M}4</sup>. Le ${PKA} associé à l'acide hypochloreux HClO vaut 7,4.</p>`,
     parties: [
       ch('1. Nomme l\'acide carboxylique de formule HCOOH.', [['m', 'acide méthanoïque'], ['e', 'acide éthanoïque'], ['f', 'méthanal']], 'm', '<p>HCOOH : acide méthanoïque (un seul carbone).</p>',
-        { melanger: false, colonne: false, indices: { e: 'L\'acide éthanoïque a deux carbones : CH<sub>3</sub>COOH.', f: 'Le méthanal est un aldéhyde, HCHO.' } }),
+        { colonne: false, indices: { e: 'L\'acide éthanoïque a deux carbones : CH<sub>3</sub>COOH.', f: 'Le méthanal est un aldéhyde, HCHO.' } }),
       sc(`2. Calcule ${KA} du couple HClO / ClO<sup>${M}</sup>.`, `${KA} =`, Math.pow(10, -7.4), '', 2, demo([`${KA}<sub>2</sub> = 10<sup>${M}${PKA}</sup> = 10<sup>${M}7,4</sup>`, `= <span class="c">4,0 × 10<sup>${M}8</sup></span>`]),
         { diag: v => FAB.diagKa(v, Math.pow(10, -7.4), 7.4) }),
       ch('Quel est l\'acide le plus fort ?', [['m', 'HCOOH'], ['h', 'HClO']], 'm', `<p>${KA}<sub>1</sub> = 1,7 × 10<sup>${M}4</sup> > ${KA}<sub>2</sub> = 4,0 × 10<sup>${M}8</sup>, donc HCOOH est un acide plus fort que HClO.</p>`,
-        { melanger: false, colonne: false, indices: { h: 'L\'acide le plus fort a la plus grande K<sub>a</sub>.' } }),
+        { colonne: false, indices: { h: 'L\'acide le plus fort a la plus grande K<sub>a</sub>.' } }),
     ] });
 
   EX.push({ id: 'E11', groupe: 'faibles', titre: 'Exercice 11 : comparer la force de deux bases', desc: 'Bases conjuguées de HIO et HCN',
@@ -163,7 +163,7 @@
         `<p>Base conjuguée de HIO : IO<sup>${M}</sup> (${KA}<sub>1</sub>) ; de HCN : CN<sup>${M}</sup> (${KA}<sub>2</sub>).</p>`, { indices: { p: 'La base conjuguée a perdu un H<sup>+</sup>.', h: 'Chaque acide a sa propre base conjuguée.' } }),
       ch('2. Quelle est la base la plus forte ?', [['io', `IO<sup>${M}</sup>`], ['cn', `CN<sup>${M}</sup>`]], 'io',
         `<p>${KA}<sub>2</sub> > ${KA}<sub>1</sub> donc HCN est un acide plus fort que HIO, donc IO<sup>${M}</sup> est une base plus forte que CN<sup>${M}</sup>.</p>`,
-        { melanger: false, colonne: false, indices: { cn: 'HCN est l\'acide le plus fort : sa base conjuguée est la plus faible.' } }),
+        { colonne: false, indices: { cn: 'HCN est l\'acide le plus fort : sa base conjuguée est la plus faible.' } }),
     ] });
 
   const h12 = Math.pow(10, -2.83), c12 = 1.6e-2;
@@ -173,7 +173,7 @@
       nb('a. Si l\'acide AH était fort, quel serait le pH de la solution (une décimale) ?', 'pH =', pHde(c12), .051, demo([`pH = ${M}log ${H3O} = ${M}log c = ${M}log(1,6 × 10<sup>${M}2</sup>)`, '= <span class="c">1,8</span>', '> pH réel = 2,83 > 1,8 : ce n\'est pas un acide fort']),
         { diag: v => diagPH(v, pHde(c12), c12) }),
       ch('b. Quelle est l\'équation de la réaction entre l\'acide glycolique et l\'eau ?', [['ok', `AH + H<sub>2</sub>O ⇄ A<sup>${M}</sup> + ${H3Op}`], ['t', `AH + H<sub>2</sub>O → A<sup>${M}</sup> + ${H3Op}`]], 'ok',
-        `<p class="ph-calc">AH + H<sub>2</sub>O ⇄ A<sup>${M}</sup> + ${H3Op}</p>`, { melanger: false, indices: { t: 'Le pH montre que la réaction n\'est pas totale.' } }),
+        `<p class="ph-calc">AH + H<sub>2</sub>O ⇄ A<sup>${M}</sup> + ${H3Op}</p>`, { indices: { t: 'Le pH montre que la réaction n\'est pas totale.' } }),
       tableauAcide('AH', `A<sup>${M}</sup>`, 'c × V', { q: 'c. Complète le tableau d\'avancement (volume V).' }),
       sc(`d. Calcule ${H3O}<sub>éq</sub> (3 chiffres significatifs).`, `${H3O} =`, h12, UNITE, 3, demo([`pH = ${M}log(${H3O} / c°)`, `⟺ ${H3O}<sub>éq</sub> = c° × 10<sup>${M}pH</sup> = 1 × 10<sup>${M}2,83</sup>`, `= <span class="c">1,48 × 10<sup>${M}3</sup> ${UNITE}</span>`, `> d'après le tableau, [A<sup>${M}</sup>]<sub>éq</sub> = ${H3O}<sub>éq</sub> = 1,48 × 10<sup>${M}3</sup> ${UNITE}`]), { rel: .01 }),
       sc('Calcule [AH]<sub>éq</sub> (3 chiffres significatifs).', '[AH] =', c12 - h12, UNITE, 3,
@@ -197,18 +197,18 @@
     contexte: `<p>Le ${PKA} du couple NH<sub>4</sub><sup>+</sup> / NH<sub>3</sub> est 9,2.</p>`,
     parties: [
       FAB.partiePredo({ pKa: [9.2], esp: ['NH<sub>4</sub><sup>+</sup>', 'NH<sub>3</sub>'], q: '1. Complète son diagramme de prédominance.', solution: FAB.predo({ pKa: [9.2], esp: ['NH<sub>4</sub><sup>+</sup>', 'NH<sub>3</sub>'], marques: [11] }) }),
-      ch('2. Quelle est la forme prédominante du couple quand pH = 11 ?', [['b', 'NH<sub>3</sub>'], ['a', 'NH<sub>4</sub><sup>+</sup>']], 'b', '<p>Quand pH = 11 (> 9,2), NH<sub>3</sub> prédomine.</p>', { melanger: false, colonne: false }),
+      ch('2. Quelle est la forme prédominante du couple quand pH = 11 ?', [['b', 'NH<sub>3</sub>'], ['a', 'NH<sub>4</sub><sup>+</sup>']], 'b', '<p>Quand pH = 11 (> 9,2), NH<sub>3</sub> prédomine.</p>', { colonne: false }),
       ch('3. On ajoute de l\'acide chlorhydrique jusqu\'à pH = 10. La concentration en ions NH<sub>4</sub><sup>+</sup> :', [['a', 'augmente'], ['d', 'diminue']], 'a',
         '<p>Le pH diminue (on se rapproche de la zone de NH<sub>4</sub><sup>+</sup>), donc [NH<sub>4</sub><sup>+</sup>] augmente : les ions H<sub>3</sub>O<sup>+</sup> ajoutés transforment NH<sub>3</sub> en NH<sub>4</sub><sup>+</sup>.</p>',
-        { melanger: false, colonne: false, indices: { d: 'Le pH diminue : on se déplace vers la gauche du diagramme, vers NH<sub>4</sub><sup>+</sup>.' } }),
+        { colonne: false, indices: { d: 'Le pH diminue : on se déplace vers la gauche du diagramme, vers NH<sub>4</sub><sup>+</sup>.' } }),
     ] });
 
   EX.push({ id: 'E6', groupe: 'diagrammes', titre: 'Exercice 6 : acide éthanoïque', desc: 'Forme prédominante, atteindre pH = pK<sub>a</sub>',
     contexte: `<p>Une solution aqueuse d'acide éthanoïque CH<sub>3</sub>COOH / CH<sub>3</sub>COO<sup>${M}</sup> possède un pH égal à 3,2. Le ${PKA} du couple vaut 4,8.</p>`,
     parties: [
       FAB.partiePredo({ pKa: [4.8], esp: ['CH<sub>3</sub>COOH', `CH<sub>3</sub>COO<sup>${M}</sup>`], q: '1. Complète le diagramme de prédominance du couple.', solution: FAB.predo({ pKa: [4.8], esp: ['CH<sub>3</sub>COOH', `CH<sub>3</sub>COO<sup>${M}</sup>`], marques: [3.2] }) }),
-      ch('2. Quelle est la forme prédominante dans la solution ?', [['a', 'CH<sub>3</sub>COOH'], ['b', `CH<sub>3</sub>COO<sup>${M}</sup>`]], 'a', `<p>À pH = 3,2, CH<sub>3</sub>COOH prédomine (pH < ${PKA}).</p>`, { melanger: false, colonne: false }),
-      ch(`3. Faut-il ajouter un acide ou une base pour que le pH prenne la valeur du ${PKA} ?`, [['b', 'une base'], ['a', 'un acide']], 'b', '<p>Il faut ajouter une base pour faire remonter le pH de 3,2 à 4,8.</p>', { melanger: false, colonne: false }),
+      ch('2. Quelle est la forme prédominante dans la solution ?', [['a', 'CH<sub>3</sub>COOH'], ['b', `CH<sub>3</sub>COO<sup>${M}</sup>`]], 'a', `<p>À pH = 3,2, CH<sub>3</sub>COOH prédomine (pH < ${PKA}).</p>`, { colonne: false }),
+      ch(`3. Faut-il ajouter un acide ou une base pour que le pH prenne la valeur du ${PKA} ?`, [['b', 'une base'], ['a', 'un acide']], 'b', '<p>Il faut ajouter une base pour faire remonter le pH de 3,2 à 4,8.</p>', { colonne: false }),
       ch('4. Quelle est alors la forme majoritaire ?', [['e', `aucune : [CH<sub>3</sub>COOH] = [CH<sub>3</sub>COO<sup>${M}</sup>]`], ['a', 'CH<sub>3</sub>COOH'], ['b', `CH<sub>3</sub>COO<sup>${M}</sup>`]], 'e',
         `<p>Si pH = ${PKA}, il n'y a pas de forme majoritaire : [CH<sub>3</sub>COOH] = [CH<sub>3</sub>COO<sup>${M}</sup>].</p>`, { melanger: false }),
     ] });
@@ -234,9 +234,9 @@
         `<p>Couples : ${CAT} / ${ZW} et ${ZW} / ${AN}. Le zwitterion est une espèce amphotère.</p>`, { colonne: false }),
       ch('c. Les pK<sub>a</sub> valent 2,3 et 9,7. Sachant que les acides carboxyliques R–COOH sont plus forts que les ions carboxylammonium R–NH<sub>3</sub><sup>+</sup>, quelle attribution est juste ?', [
         ['ok', 'pK<sub>a</sub>(R–COOH / R–COO<sup>−</sup>) = 2,3 ; pK<sub>a</sub>(R–NH<sub>3</sub><sup>+</sup> / R–NH<sub>2</sub>) = 9,7'], ['inv', 'pK<sub>a</sub>(R–COOH / R–COO<sup>−</sup>) = 9,7 ; pK<sub>a</sub>(R–NH<sub>3</sub><sup>+</sup> / R–NH<sub>2</sub>) = 2,3']], 'ok',
-        '<p>L\'acide le plus fort a le pK<sub>a</sub> le plus petit : pK<sub>a</sub>(R–COOH) = 2,3 et pK<sub>a</sub>(R–NH<sub>3</sub><sup>+</sup>) = 9,7.</p>', { melanger: false, indices: { inv: 'L\'acide le plus fort a le plus petit pK<sub>a</sub>.' } }),
+        '<p>L\'acide le plus fort a le pK<sub>a</sub> le plus petit : pK<sub>a</sub>(R–COOH) = 2,3 et pK<sub>a</sub>(R–NH<sub>3</sub><sup>+</sup>) = 9,7.</p>', { indices: { inv: 'L\'acide le plus fort a le plus petit pK<sub>a</sub>.' } }),
       FAB.partiePredo(Object.assign({ q: 'd. Complète le diagramme de prédominance de ces couples.', solution: FAB.predo(Object.assign({ marques: [7] }, AL)) }, AL)),
-      ch('Le zwitterion est-il bien l\'espèce prédominante à pH = 7 ?', [['oui', 'oui : 2,3 < 7 < 9,7'], ['non', 'non']], 'oui', '<p>2,3 < 7 < 9,7 : le zwitterion est bien l\'espèce prédominante à pH = 7.</p>', { melanger: false, colonne: false }),
+      ch('Le zwitterion est-il bien l\'espèce prédominante à pH = 7 ?', [['oui', 'oui : 2,3 < 7 < 9,7'], ['non', 'non']], 'oui', '<p>2,3 < 7 < 9,7 : le zwitterion est bien l\'espèce prédominante à pH = 7.</p>', { colonne: false }),
     ] });
 
   // exercice 14 : diagramme de distribution du BBT en concentrations (× 10⁻⁵ mol·L⁻¹), courbes de l'énoncé
@@ -267,8 +267,8 @@
     parties: [
       ch('a. Quelle espèce correspond à chaque courbe ?', [['ok', `① ${H3A} ; ② ${H2A} ; ③ ${HA} ; ④ ${A3}`], ['inv', `① ${A3} ; ② ${HA} ; ③ ${H2A} ; ④ ${H3A}`]], 'ok',
         `<p>① ${H3A} (espèce présente dans le milieu le plus acide) ; ② ${H2A} ; ③ ${HA} ; ④ ${A3} (espèce présente pour le pH le plus élevé).</p><p>Couples : ${H3A} / ${H2A} ; ${H2A} / ${HA} ; ${HA} / ${A3}.</p>`,
-        { melanger: false, indices: { inv: 'La forme la plus riche en H (la plus acide) prédomine aux petits pH, à gauche.' } }),
-      ch('b. Quelles espèces ont un caractère amphotère ?', [['ok', `${H2A} et ${HA}`], ['h', `${H3A} et ${A3}`], ['t', 'les quatre']], 'ok', `<p>${H2A} et ${HA} : chacune est la base d'un couple et l'acide d'un autre.</p>`, { melanger: false, colonne: false }),
+        { indices: { inv: 'La forme la plus riche en H (la plus acide) prédomine aux petits pH, à gauche.' } }),
+      ch('b. Quelles espèces ont un caractère amphotère ?', [['ok', `${H2A} et ${HA}`], ['h', `${H3A} et ${A3}`], ['t', 'les quatre']], 'ok', `<p>${H2A} et ${HA} : chacune est la base d'un couple et l'acide d'un autre.</p>`, { colonne: false }),
       nb(`c. Lis ${PKA}<sub>1</sub> (couple ${H3A} / ${H2A}).`, `${PKA}<sub>1</sub> =`, 2.1, .2, `<p>Les ${PKA} correspondent aux pH pour lesquels les courbes se croisent (pH = ${PKA} quand [acide] = [base]) : ${PKA}<sub>1</sub> = 2,1.</p>`, { calc: false }),
       nb(`Lis ${PKA}<sub>2</sub> (couple ${H2A} / ${HA}).`, `${PKA}<sub>2</sub> =`, 7.2, .2, `<p>${PKA}<sub>2</sub> = 7,2.</p>`, { calc: false }),
       nb(`Lis ${PKA}<sub>3</sub> (couple ${HA} / ${A3}).`, `${PKA}<sub>3</sub> =`, 12.3, .25, `<p>${PKA}<sub>3</sub> ≈ 12,3 (la correction manuscrite lit 12,2).</p>`, { calc: false }),
@@ -278,9 +278,9 @@
       sc(`La concentration en acide phosphorique apporté vaut c = 0,10 ${UNITE}. Calcule [${H3A}] à pH = 3,0.`, `[${H3A}] =`, .011, UNITE, 2, demo([`[${H3A}] = <span class="som-fr"><span>11</span><span>100</span></span> × c`, `= <span class="c">1,1 × 10<sup>${M}2</sup> ${UNITE}</span>`]), { rel: .05 }),
       sc(`Calcule [${H2A}] à pH = 3,0.`, `[${H2A}] =`, .089, UNITE, 2,
         demo([`[${H2A}] = <span class="som-fr"><span>89</span><span>100</span></span> × c`, `= <span class="c">8,9 × 10<sup>${M}2</sup> ${UNITE}</span>`, `[${HA}] = [${A3}] = 0 ${UNITE}`, `> remarque importante, à retenir : c = 0,10 ${UNITE} = [${H3A}] + [${H2A}] + [${HA}] + [${A3}], car l'ensemble de ces formes représente tout ce qui a été apporté`]), { rel: .03 }),
-      ch('f. Sérum (pH = 7,4) : quelles espèces prédominent ?', [['ok', `${H2A} et ${HA}`], ['h', `${H3A} et ${H2A}`], ['a', HA]], 'ok', `<p>Sérum (pH = 7,4) : ${H2A} et ${HA} (courbes ② et ③).</p>`, { melanger: false, colonne: false }),
-      ch('Urine (pH ≈ 6,0) : quelle espèce prédomine ?', [['ok', H2A], ['h', HA], ['a', H3A]], 'ok', `<p>Urine (pH = 6,0) : ${H2A} prédomine.</p>`, { melanger: false, colonne: false }),
-      ch('Cola (pH ≈ 2,5) : quelles espèces prédominent ?', [['ok', `${H3A} et ${H2A}`], ['h', H3A], ['a', `${H2A} et ${HA}`]], 'ok', `<p>Cola (pH = 2,5) : ${H3A} et ${H2A} prédominent.</p>`, { melanger: false, colonne: false }),
+      ch('f. Sérum (pH = 7,4) : quelles espèces prédominent ?', [['ok', `${H2A} et ${HA}`], ['h', `${H3A} et ${H2A}`], ['a', HA]], 'ok', `<p>Sérum (pH = 7,4) : ${H2A} et ${HA} (courbes ② et ③).</p>`, { colonne: false }),
+      ch('Urine (pH ≈ 6,0) : quelle espèce prédomine ?', [['ok', H2A], ['h', HA], ['a', H3A]], 'ok', `<p>Urine (pH = 6,0) : ${H2A} prédomine.</p>`, { colonne: false }),
+      ch('Cola (pH ≈ 2,5) : quelles espèces prédominent ?', [['ok', `${H3A} et ${H2A}`], ['h', H3A], ['a', `${H2A} et ${HA}`]], 'ok', `<p>Cola (pH = 2,5) : ${H3A} et ${H2A} prédominent.</p>`, { colonne: false }),
     ] });
 
   /* ============================================================
@@ -299,7 +299,7 @@
         '<p>S est une solution dont le pH varie très peu quand on y ajoute une quantité modérée d\'acide ou de base, ou quand on la dilue modérément.</p>'),
       ch('c. Quel est l\'effet d\'une dilution d\'un facteur 10 sur le pH de S ?', [['ok', 'le pH ne varie pas'], ['1', 'le pH augmente de 1'], ['m1', 'le pH diminue de 1']], 'ok',
         demo(['[NH<sub>4</sub><sup>+</sup>]\' = [NH<sub>4</sub><sup>+</sup>] / 10 ; [NH<sub>3</sub>]\' = [NH<sub>3</sub>] / 10', `${KA} = <span class="som-fr"><span>[NH<sub>3</sub>] × ${H3O}</span><span>[NH<sub>4</sub><sup>+</sup>]</span></span> ⟺ ${H3O} = ${KA} × <span class="som-fr"><span>[NH<sub>4</sub><sup>+</sup>]</span><span>[NH<sub>3</sub>]</span></span>`,
-          `${H3O}' = ${KA} × <span class="som-fr"><span>[NH<sub>4</sub><sup>+</sup>] / 10</span><span>[NH<sub>3</sub>] / 10</span></span> = ${H3O}`, '> le pH ne varie pas']), { melanger: false, indices: { 1: 'C\'est vrai pour un acide fort. Ici, les deux concentrations sont divisées par 10 : leur rapport ne change pas.' } }),
+          `${H3O}' = ${KA} × <span class="som-fr"><span>[NH<sub>4</sub><sup>+</sup>] / 10</span><span>[NH<sub>3</sub>] / 10</span></span> = ${H3O}`, '> le pH ne varie pas']), { indices: { 1: 'C\'est vrai pour un acide fort. Ici, les deux concentrations sont divisées par 10 : leur rapport ne change pas.' } }),
       ch('2. a. On ajoute n = 1,0 × 10<sup>−4</sup> mol d\'ions H<sub>3</sub>O<sup>+</sup>. Quelle réaction (supposée totale) se produit ?', [['ok', 'NH<sub>3</sub> + H<sub>3</sub>O<sup>+</sup> → NH<sub>4</sub><sup>+</sup> + H<sub>2</sub>O'], ['n', 'NH<sub>4</sub><sup>+</sup> + H<sub>3</sub>O<sup>+</sup> → NH<sub>5</sub><sup>2+</sup> + H<sub>2</sub>O'], ['c', 'Cl<sup>−</sup> + H<sub>3</sub>O<sup>+</sup> → HCl + H<sub>2</sub>O']], 'ok',
         '<p>Les ions H<sub>3</sub>O<sup>+</sup> ajoutés réagissent avec la base NH<sub>3</sub> : NH<sub>3</sub> + H<sub>3</sub>O<sup>+</sup> → NH<sub>4</sub><sup>+</sup> + H<sub>2</sub>O. n < n<sub>0</sub> = 1,2 × 10<sup>−2</sup> mol : H<sub>3</sub>O<sup>+</sup> est le réactif limitant.</p>'),
       sc('Calcule la nouvelle concentration [NH<sub>3</sub>]\' (3 chiffres significatifs).', '[NH<sub>3</sub>]\' =', nh3, UNITE, 3,
@@ -322,7 +322,7 @@
     contexte: `<p>L'acide chloroéthanoïque ClCH<sub>2</sub>COOH est un acide faible dont le ${PKA} est 2,87. Au laboratoire, on prépare un volume V d'une solution de cet acide à la concentration C = 5,0 × 10<sup>${M}2</sup> ${UNITE}.</p><p>Donnée : couple acide / base de l'acide chloroéthanoïque : ClCH<sub>2</sub>COOH(aq) / ClCH<sub>2</sub>COO<sup>${M}</sup>(aq).</p>`,
     parties: [
       ch('1. Quelle équation modélise la transformation de l\'acide chloroéthanoïque avec l\'eau ?', [['ok', `ClCH<sub>2</sub>COOH + H<sub>2</sub>O ⇄ ClCH<sub>2</sub>COO<sup>${M}</sup> + ${H3Op}`], ['t', `ClCH<sub>2</sub>COOH + H<sub>2</sub>O → ClCH<sub>2</sub>COO<sup>${M}</sup> + ${H3Op}`]], 'ok',
-        `<p class="ph-calc">ClCH<sub>2</sub>COOH + H<sub>2</sub>O ⇄ ClCH<sub>2</sub>COO<sup>${M}</sup> + ${H3Op}</p>`, { melanger: false, indices: { t: 'Acide faible : réaction équilibrée.' } }),
+        `<p class="ph-calc">ClCH<sub>2</sub>COOH + H<sub>2</sub>O ⇄ ClCH<sub>2</sub>COO<sup>${M}</sup> + ${H3Op}</p>`, { indices: { t: 'Acide faible : réaction équilibrée.' } }),
       ch(`2. Quelle est l'expression de ${KA} ?`, [['ok', `${KA} = [ClCH<sub>2</sub>COO<sup>${M}</sup>] × ${H3O} / [ClCH<sub>2</sub>COOH]`], ['inv', `${KA} = [ClCH<sub>2</sub>COOH] / ([ClCH<sub>2</sub>COO<sup>${M}</sup>] × ${H3O})`], ['e', `${KA} = [ClCH<sub>2</sub>COO<sup>${M}</sup>] × ${H3O} / ([ClCH<sub>2</sub>COOH] × [H<sub>2</sub>O])`]], 'ok',
         `<p>${KA} = <span class="som-fr"><span>[ClCH<sub>2</sub>COO<sup>${M}</sup>] × ${H3O}</span><span>[ClCH<sub>2</sub>COOH]</span></span></p>`, { indices: { inv: 'Produits au numérateur.', e: 'L\'eau n\'apparaît pas.' } }),
       tableauAcide('ClCH<sub>2</sub>COOH', `ClCH<sub>2</sub>COO<sup>${M}</sup>`, 'C × V', { q: '3. Complète le tableau d\'avancement de la transformation.' }),

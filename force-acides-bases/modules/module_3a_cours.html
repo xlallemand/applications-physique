@@ -109,7 +109,7 @@ new COURS.Cours(document.getElementById('etapes'), [
       choix(`Dans une solution, ${AH} = 5 × ${A}. Que peut-on dire du pH ?`, [o('inf', `pH < ${PKA}`), o('eg', `pH = ${PKA}`), o('sup', `pH > ${PKA}`)], 'inf',
         { melanger: false, indices: { sup: `${A} / ${AH} = 1/5 < 1 : son log est négatif.`, eg: `pH = ${PKA} seulement si ${AH} = ${A}.` }, solution: `${A} / ${AH} = 0,2 < 1, log 0,2 < 0 : pH < ${PKA}.` }),
       choix(`Le pH d'une solution est égal au ${PKA} du couple AH / A<sup>${M}</sup>. Alors :`, [o('eg', `${AH} = ${A}`), o('ah', `${AH} > ${A}`), o('a', `${AH} < ${A}`)], 'eg',
-        { melanger: false, indices: { ah: 'log(…) = 0 : le rapport vaut 1.', a: 'log(…) = 0 : le rapport vaut 1.' }, solution: `pH = ${PKA} : log(${A} / ${AH}) = 0, donc ${A} = ${AH}.` }),
+        { indices: { ah: 'log(…) = 0 : le rapport vaut 1.', a: 'log(…) = 0 : le rapport vaut 1.' }, solution: `pH = ${PKA} : log(${A} / ${AH}) = 0, donc ${A} = ${AH}.` }),
       { parties: [{ type: 'nombre', q: `Couple NH<sub>4</sub><sup>+</sup> / NH<sub>3</sub> (${PKA} = 9,2) : [NH<sub>3</sub>] / [NH<sub>4</sub><sup>+</sup>] = 0,10. Calcule le pH.`, label: 'pH =', valeur: 8.2, tol: .051, unite: CALC,
         diag: v => (Math.abs(v - 10.2) < .06 ? 'log 0,10 = −1 : le pH est plus petit que le pK<sub>a</sub>.' : Math.abs(v - 9.1) < .06 ? 'Calcule log(0,10), pas 0,10.' : null),
         solution: demo(['pH = 9,2 + log 0,10', '= 9,2 − 1', '= 8,2']) }] },

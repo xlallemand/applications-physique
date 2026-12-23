@@ -60,11 +60,11 @@ new COURS.Cours(document.getElementById('etapes'), [
         <p>pH = 4 < 6,0 : jaune (forme acide) ; pH = 9 > 7,6 : bleu (forme basique) ; entre les deux : vert, teinte sensible.</p>`)}`);
     cours.aToi(c, [
       choix('Quelle est la couleur d\'une solution de pH = 9,5 contenant du BBT ?', [o('b', 'bleu'), o('j', 'jaune'), o('v', 'vert')], 'b',
-        { melanger: false, indices: { j: '9,5 > 7,6 : c\'est la forme basique Ind<sup>−</sup> qui l\'emporte.', v: '9,5 est en dehors de la zone de virage 6,0 – 7,6.' }, solution: '9,5 > 7,6 : forme basique, bleu.' }),
+        { indices: { j: '9,5 > 7,6 : c\'est la forme basique Ind<sup>−</sup> qui l\'emporte.', v: '9,5 est en dehors de la zone de virage 6,0 – 7,6.' }, solution: '9,5 > 7,6 : forme basique, bleu.' }),
       choix('Quelle est la couleur d\'une solution de pH = 2,0 contenant de l\'hélianthine ?', [o('r', 'rouge'), o('j', 'jaune'), o('o', 'orange')], 'r',
-        { melanger: false, indices: { j: '2,0 < 3,0 : c\'est la forme acide.', o: '2,0 est en dehors de la zone de virage 3,0 – 4,0.' }, solution: '2,0 < 3,0 : forme acide, rouge.' }),
+        { indices: { j: '2,0 < 3,0 : c\'est la forme acide.', o: '2,0 est en dehors de la zone de virage 3,0 – 4,0.' }, solution: '2,0 < 3,0 : forme acide, rouge.' }),
       choix('On veut repérer le passage d\'une solution de pH 5 à pH 9. Quel indicateur choisir ?', [o('bbt', 'le BBT'), o('hel', 'l\'hélianthine')], 'bbt',
-        { melanger: false, indices: { hel: 'L\'hélianthine est déjà jaune à pH 5 et le reste à pH 9 : on ne verrait rien.' }, solution: 'La zone de virage du BBT (6,0 – 7,6) est comprise entre 5 et 9 : il passe du jaune au bleu.' }),
+        { indices: { hel: 'L\'hélianthine est déjà jaune à pH 5 et le reste à pH 9 : on ne verrait rien.' }, solution: 'La zone de virage du BBT (6,0 – 7,6) est comprise entre 5 et 9 : il passe du jaune au bleu.' }),
     ]);
     return c;
   },
@@ -88,7 +88,7 @@ new COURS.Cours(document.getElementById('etapes'), [
       { parties: [{ type: 'nombre', q: `Quel est le pH d'un mélange équimolaire d'acide éthanoïque et d'ion éthanoate (${PKA} = 4,8) ?`, label: 'pH =', valeur: 4.8, tol: .051,
         diag: v => (Math.abs(v - 7) < .06 ? 'Une solution tampon n\'est pas forcément neutre : son pH est proche du pK<sub>a</sub>.' : null), solution: 'Concentrations égales : pH = pK<sub>a</sub> + log 1 = 4,8.' }] },
       choix('On dilue une solution tampon 10 fois. Son pH :', [o('ok', 'ne change pratiquement pas'), o('1', 'augmente de 1'), o('7', 'devient 7')], 'ok',
-        { melanger: false, indices: { 1: 'C\'est le cas d\'un acide fort. Ici, [A<sup>−</sup>] et [AH] sont divisés tous les deux par 10 : leur rapport ne change pas.', 7: 'Le rapport [A<sup>−</sup>] / [AH] ne change pas par dilution.' },
+        { indices: { 1: 'C\'est le cas d\'un acide fort. Ici, [A<sup>−</sup>] et [AH] sont divisés tous les deux par 10 : leur rapport ne change pas.', 7: 'Le rapport [A<sup>−</sup>] / [AH] ne change pas par dilution.' },
           solution: 'Le rapport [A<sup>−</sup>] / [AH] ne change pas : le pH = pK<sub>a</sub> + log([A<sup>−</sup>] / [AH]) ne change pas.' }),
     ]);
     return c;
@@ -115,7 +115,7 @@ new COURS.Cours(document.getElementById('etapes'), [
         o('inv', 'les acides carboxyliques sont des acides plus faibles que les ions ammonium')], 'ok',
         { indices: { inv: 'C\'est l\'inverse : R–COOH est l\'acide le plus fort.' }, solution: 'L\'acide le plus fort a le plus petit pK<sub>a</sub> : pK<sub>a</sub>(R–COOH) = 2,3, pK<sub>a</sub>(R–NH<sub>3</sub><sup>+</sup>) = 9,7 pour l\'alanine.' }),
       choix('Sous quelle forme se trouve l\'alanine dans une solution de pH = 11 ?', [o('a', 'anion'), o('z', 'zwitterion'), o('c', 'cation')], 'a',
-        { melanger: false, indices: { z: '11 > 9,7 : on a dépassé la deuxième frontière.', c: 'Le cation prédomine aux pH inférieurs à 2,3.' }, solution: `11 > 9,7 : l'anion ${AN} prédomine.` }),
+        { indices: { z: '11 > 9,7 : on a dépassé la deuxième frontière.', c: 'Le cation prédomine aux pH inférieurs à 2,3.' }, solution: `11 > 9,7 : l'anion ${AN} prédomine.` }),
     ]);
     return c;
   },

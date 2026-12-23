@@ -86,7 +86,7 @@ new COURS.Cours(document.getElementById('etapes'), [
         o('ok', `NH<sub>3</sub> + H<sub>2</sub>O ⇄ NH<sub>4</sub><sup>+</sup> + ${HOm}`), o('tot', `NH<sub>3</sub> + H<sub>2</sub>O → NH<sub>4</sub><sup>+</sup> + ${HOm}`), o('h3o', `NH<sub>3</sub> + H<sub>2</sub>O ⇄ NH<sub>2</sub><sup>${M}</sup> + ${H3Op}`)], 'ok',
         { indices: { tot: 'Base faible : réaction équilibrée, flèche ⇄.', h3o: 'Une base capte un proton : NH<sub>3</sub> devient NH<sub>4</sub><sup>+</sup>.' }, solution: `NH<sub>3</sub> + H<sub>2</sub>O ⇄ NH<sub>4</sub><sup>+</sup> + ${HOm}` }),
       choix('La base conjuguée d\'un acide faible est :', [o('f', 'une base faible'), o('F', 'une base forte'), o('r', 'rien : un acide faible n\'a pas de base conjuguée')], 'f',
-        { melanger: false, indices: { F: 'Une base forte n\'a pas d\'acide conjugué dans l\'eau.', r: 'C\'est l\'acide fort qui n\'a pas de base conjuguée dans l\'eau.' }, solution: 'Une base faible : elle réagit avec l\'eau de façon équilibrée.' }),
+        { indices: { F: 'Une base forte n\'a pas d\'acide conjugué dans l\'eau.', r: 'C\'est l\'acide fort qui n\'a pas de base conjuguée dans l\'eau.' }, solution: 'Une base faible : elle réagit avec l\'eau de façon équilibrée.' }),
     ]);
     return c;
   },
@@ -149,14 +149,14 @@ new COURS.Cours(document.getElementById('etapes'), [
         ${demo(['3,8 < 4,8', '> le pK<sub>a</sub> le plus petit est celui de l\'acide le plus fort :', 'HCOOH est un acide plus fort que CH<sub>3</sub>COOH', '> donc sa base conjuguée est plus faible :', `CH<sub>3</sub>COO<sup>${M}</sup> est une base plus forte que HCOO<sup>${M}</sup>`])}`)}`);
     cours.aToi(c, [
       choix(`Acide hypochloreux HClO : ${PKA} = 7,4 ; acide méthanoïque HCOOH : ${KA} = 1,7 × 10<sup>${M}4</sup>. Quel est l'acide le plus fort ?`, [o('m', 'HCOOH'), o('h', 'HClO')], 'm',
-        { melanger: false, indices: { h: `Compare des grandeurs de même nature : ${KA}(HClO) = 10<sup>${M}7,4</sup> = 4,0 × 10<sup>${M}8</sup>, bien plus petite que 1,7 × 10<sup>${M}4</sup>.` },
+        { indices: { h: `Compare des grandeurs de même nature : ${KA}(HClO) = 10<sup>${M}7,4</sup> = 4,0 × 10<sup>${M}8</sup>, bien plus petite que 1,7 × 10<sup>${M}4</sup>.` },
           solution: `${KA}(HClO) = 10<sup>${M}7,4</sup> = 4,0 × 10<sup>${M}8</sup> < 1,7 × 10<sup>${M}4</sup> : HCOOH est l'acide le plus fort.` }),
       choix(`HIO : ${KA} = 2,5 × 10<sup>${M}11</sup> ; HCN : ${KA} = 4,9 × 10<sup>${M}10</sup>. Quelle est la base la plus forte ?`, [o('io', `IO<sup>${M}</sup>`), o('cn', `CN<sup>${M}</sup>`)], 'io',
-        { melanger: false, indices: { cn: 'HCN a la plus grande K<sub>a</sub> : c\'est l\'acide le plus fort, donc sa base conjuguée est la plus faible.' },
+        { indices: { cn: 'HCN a la plus grande K<sub>a</sub> : c\'est l\'acide le plus fort, donc sa base conjuguée est la plus faible.' },
           solution: `${KA}(HCN) > ${KA}(HIO) : HCN est l'acide le plus fort, donc IO<sup>${M}</sup> est la base la plus forte.` }),
       choix('Classe les acides du plus fort au plus faible : NH<sub>4</sub><sup>+</sup> (pK<sub>a</sub> = 9,2), CH<sub>3</sub>COOH (4,8), HCOOH (3,8).', [
         o('ok', 'HCOOH, CH<sub>3</sub>COOH, NH<sub>4</sub><sup>+</sup>'), o('inv', 'NH<sub>4</sub><sup>+</sup>, CH<sub>3</sub>COOH, HCOOH')], 'ok',
-        { melanger: false, indices: { inv: 'Plus le pK<sub>a</sub> est petit, plus l\'acide est fort.' }, solution: 'Du pK<sub>a</sub> le plus petit au plus grand : HCOOH, CH<sub>3</sub>COOH, NH<sub>4</sub><sup>+</sup>.' }),
+        { indices: { inv: 'Plus le pK<sub>a</sub> est petit, plus l\'acide est fort.' }, solution: 'Du pK<sub>a</sub> le plus petit au plus grand : HCOOH, CH<sub>3</sub>COOH, NH<sub>4</sub><sup>+</sup>.' }),
     ]);
     return c;
   },

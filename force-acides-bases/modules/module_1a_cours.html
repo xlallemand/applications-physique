@@ -69,7 +69,7 @@ new COURS.Cours(document.getElementById('etapes'), [
         { indices: { eq: 'Un acide fort réagit <b>totalement</b> avec l\'eau : flèche simple →, pas ⇄.', ho: 'L\'acide <b>cède</b> son proton à l\'eau : l\'eau devient H<sub>3</sub>O<sup>+</sup>.' },
           solution: `HNO<sub>3</sub> + H<sub>2</sub>O → NO<sub>3</sub><sup>${M}</sup> + ${H3Op}, réaction totale.` }),
       choix('Un acide fort a-t-il une base conjuguée dans l\'eau ?', [o('non', `non : A<sup>${M}</sup> ne peut pas capter de proton dans l'eau, il est spectateur`), o('oui', `oui : A<sup>${M}</sup> reprend un proton à ${H3Op}`)], 'non',
-        { melanger: false, indices: { oui: 'Si A<sup>−</sup> reprenait un proton, la réaction ne serait pas totale.' }, solution: 'Non : un acide fort n\'a pas de base conjuguée dans l\'eau.' }),
+        { indices: { oui: 'Si A<sup>−</sup> reprenait un proton, la réaction ne serait pas totale.' }, solution: 'Non : un acide fort n\'a pas de base conjuguée dans l\'eau.' }),
     ]);
     return c;
   },
@@ -98,7 +98,7 @@ new COURS.Cours(document.getElementById('etapes'), [
         indice: 'C\'est l\'ion hydroxyde. Écris le signe − avec la touche « - ».',
         solution: `Base forte dans l'eau = ${HOm}, l'ion hydroxyde.` }] },
       choix('Dans l\'équation B<sup>−</sup> + H<sub>2</sub>O → BH + HO<sup>−</sup>, quel est le rôle de l\'eau ?', [o('a', 'un acide : elle cède un proton à la base'), o('b', 'une base : elle capte un proton')], 'a',
-        { melanger: false, indices: { b: 'L\'eau devient HO<sup>−</sup> : elle a perdu un H<sup>+</sup>.' }, solution: 'L\'eau cède un proton : elle joue le rôle d\'un acide (couple H<sub>2</sub>O / HO<sup>−</sup>).' }),
+        { indices: { b: 'L\'eau devient HO<sup>−</sup> : elle a perdu un H<sup>+</sup>.' }, solution: 'L\'eau cède un proton : elle joue le rôle d\'un acide (couple H<sub>2</sub>O / HO<sup>−</sup>).' }),
     ]);
     return c;
   },

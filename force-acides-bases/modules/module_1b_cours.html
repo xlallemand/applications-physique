@@ -44,7 +44,7 @@ const choix = (q, options, bonne, opts) => Object.assign({ type: 'choix', q, opt
 const H3Op = 'H<sub>3</sub>O<sup>+</sup>';
 const xf = 'x<sub>f</sub>', xm = 'x<sub>max</sub>';
 const fleche = (tau, opts) => choix(`τ = ${tau}. Quelle flèche écris-tu dans l'équation ?`, [o('eq', '⇄ : réaction équilibrée'), o('tot', '→ : réaction totale')], tau === '1' ? 'tot' : 'eq',
-  Object.assign({ melanger: false, indices: { eq: 'τ = 1 : l\'avancement final est l\'avancement maximal, la réaction est totale.', tot: 'τ < 1 : la réaction s\'arrête avant que le réactif limitant ait disparu, elle est équilibrée.' },
+  Object.assign({ indices: { eq: 'τ = 1 : l\'avancement final est l\'avancement maximal, la réaction est totale.', tot: 'τ < 1 : la réaction s\'arrête avant que le réactif limitant ait disparu, elle est équilibrée.' },
     solution: tau === '1' ? 'τ = 1 : réaction totale, flèche →.' : 'τ < 1 : réaction équilibrée, flèche ⇄.' }, opts));
 
 // tableau d'avancement de la réaction d'un acide avec l'eau, quantité n0 (texte)
