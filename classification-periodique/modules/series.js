@@ -141,7 +141,7 @@
     const e = ATOME.element(Z), l = CP.liaisons(Z), v = l.valence, g = l.gagner, reste = v - g, gaz = ATOME.element(l.gaz);
     return {
       theme: 'Prévoir le nombre de liaisons',
-      consigne: 'Chaque atome forme autant de liaisons que le nombre d\'électrons qu\'il doit gagner pour avoir la configuration d\'un gaz noble.',
+      consigne: 'Utilise la configuration électronique de l\'atome.',
       enonce: `<p>Atome ${CP.de(Z)} (${e.sym}) : ${conf(Z, { entourer: true })}</p>`,
       parties: [
         { type: 'nombre', entier: true, q: 'Combien d\'électrons doit-il gagner pour avoir la configuration d\'un gaz noble ?', label: 'Électrons à gagner :',
