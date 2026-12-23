@@ -18,7 +18,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 4 · COURS 1 / 2</span>
+    <span class="er-badge">MODULE 4 · COURS 1 / 2</span>
     <h2 class="er-titre">Corps noir, loi de Stefan-Boltzmann, albédo</h2>
     <p class="er-contexte">Tout corps rayonne de l'énergie, d'autant plus qu'il est chaud. Et un corps éclairé ne garde pas tout ce qu'il reçoit : il en réfléchit une partie.</p>
   </div>
@@ -41,7 +41,7 @@ function etape1(c_) {
   const carte = c_.carte('1. Le corps noir');
   c_.ajouter(carte, `<div class="cours-bloc">
       <div class="cle"><p>Un <b>corps noir</b> est un corps idéal qui <b>absorbe toute</b> l'énergie qu'il reçoit par rayonnement. Il émet un rayonnement qui ne dépend que de sa température.</p></div>
-      <p>Rappel de 2<sup>de</sup> : plus un corps est chaud, plus il rayonne de puissance, et plus la longueur d'onde λ<sub>max</sub> du maximum de son spectre est courte. La Terre (≈ 288 K) émet dans l'infrarouge ; le Soleil (≈ 5 800 K) surtout dans le visible.</p>
+      <p>Rappel de 2<sup>de</sup> : plus un corps est chaud, plus il rayonne de puissance, et plus la longueur d'onde λ<sub>max</sub> du maximum de son spectre est courte. La Terre (≈ 288 K) émet dans l'infrarouge ; le Soleil (≈ 5 800 K) surtout dans le visible.</p>
     </div>
     ${TH.spectre()}`);
   c_.aToi(carte, [
@@ -56,22 +56,22 @@ function etape1(c_) {
 function etape2(c_) {
   const carte = c_.carte('2. Loi de Stefan-Boltzmann');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p class="crs-formule">P = σ T<sup>4</sup></p>
-        <p>P : <b>puissance surfacique</b> rayonnée par un corps noir, en ${UNITES.p} ; T : température de sa surface en K ; σ = 5,67 × 10<sup>−8</sup> ${UNITES.sigma}.</p>
-        <p>Loi pas à connaître, mais à savoir utiliser, dans les deux sens :</p><p class="crs-formule">T<sup>4</sup> = ${fr('P', 'σ')} &nbsp; ⟺ &nbsp; T = ${rac4(fr('P', 'σ'))}</p>
+      <div class="cle"><p class="crs-formule">P = σ T<sup>4</sup></p>
+        <p>P : <b>puissance surfacique</b> rayonnée par un corps noir, en ${UNITES.p} ; T : température de sa surface en K ; σ = 5,67 × 10<sup>−8</sup> ${UNITES.sigma}.</p>
+        <p>Loi pas à connaître, mais à savoir utiliser, dans les deux sens :</p><p class="crs-formule">T<sup>4</sup> = ${fr('P', 'σ')} &nbsp; ⟺ &nbsp; T = ${rac4(fr('P', 'σ'))}</p>
         <p>À la calculatrice : (P/σ)^(1/4), ou deux fois la touche √.</p></div>
     </div>
-    ${exemple(demo(['T = 300 K', 'P = σ T<sup>4</sup>', '= 5,67 × 10<sup>−8</sup> × 300<sup>4</sup>', `≈ ${c('459 W·m<sup>−2</sup>')}`]))}`);
+    ${exemple(demo(['T = 300 K', 'P = σ T<sup>4</sup>', '= 5,67 × 10<sup>−8</sup> × 300<sup>4</sup>', `≈ ${c('459 W·m<sup>−2</sup>')}`]))}`);
   const T = hasard([250, 288, 320, 1000]), P = hasard([150, 400, 600, 1000]);
   const Tp = Math.pow(P / SIGMA, .25);
   c_.aToi(carte, [
     { titre: 'Dans les deux sens', parties: [
-      { type: 'nombre', q: `Calcule la puissance surfacique rayonnée par un corps noir à T = ${fmt(T)} K.`, label: 'P =', valeur: SIGMA * T ** 4, rel: .01, unite: UNITES.p + CALC, signe: false,
-        diag: v => (proche(v, SIGMA * (T - K0) ** 4, .03) ? 'T est déjà en kelvins.' : proche(v, SIGMA * T * 4, .03) ? 'T est à la puissance 4 : T<sup>4</sup>, pas 4T.' : 'P = σ T<sup>4</sup>.'),
-        solution: demo(['P = σ T<sup>4</sup>', `= 5,67 × 10<sup>−8</sup> × ${fmt(T)}<sup>4</sup>`, `≈ ${cs(SIGMA * T ** 4, 3)} ${UNITES.p}`]) },
-      { type: 'nombre', q: `Un corps noir rayonne P = ${fmt(P)} ${UNITES.p}. Calcule la température de sa surface.`, label: 'T =', valeur: Tp, rel: .01, unite: 'K' + CALC, signe: false,
-        diag: v => (proche(v, Math.sqrt(P / SIGMA), .03) ? 'C\'est la racine quatrième, pas la racine carrée.' : proche(v, P / SIGMA / 4, .03) ? 'T<sup>4</sup> = P/σ : on prend la racine quatrième, on ne divise pas par 4.' : `T = ${rac4(fr('P', 'σ'))}.`),
-        solution: demo([`T = ${rac4(fr('P', 'σ'))}`, `= ${rac4(fr(fmt(P), '5,67 × 10<sup>−8</sup>'))}`, `≈ ${cs(Tp, 3)} K`]) }] },
+      { type: 'nombre', q: `Calcule la puissance surfacique rayonnée par un corps noir à T = ${fmt(T)} K.`, label: 'P =', valeur: SIGMA * T ** 4, rel: .01, unite: UNITES.p + CALC, signe: false,
+        diag: v => (proche(v, SIGMA * (T - K0) ** 4, .03) ? 'T est déjà en kelvins.' : proche(v, SIGMA * T * 4, .03) ? 'T est à la puissance 4 : T<sup>4</sup>, pas 4T.' : 'P = σ T<sup>4</sup>.'),
+        solution: demo(['P = σ T<sup>4</sup>', `= 5,67 × 10<sup>−8</sup> × ${fmt(T)}<sup>4</sup>`, `≈ ${cs(SIGMA * T ** 4, 3)} ${UNITES.p}`]) },
+      { type: 'nombre', q: `Un corps noir rayonne P = ${fmt(P)} ${UNITES.p}. Calcule la température de sa surface.`, label: 'T =', valeur: Tp, rel: .01, unite: 'K' + CALC, signe: false,
+        diag: v => (proche(v, Math.sqrt(P / SIGMA), .03) ? 'C\'est la racine quatrième, pas la racine carrée.' : proche(v, P / SIGMA / 4, .03) ? 'T<sup>4</sup> = P/σ : on prend la racine quatrième, on ne divise pas par 4.' : `T = ${rac4(fr('P', 'σ'))}.`),
+        solution: demo([`T = ${rac4(fr('P', 'σ'))}`, `= ${rac4(fr(fmt(P), '5,67 × 10<sup>−8</sup>'))}`, `≈ ${cs(Tp, 3)} K`]) }] },
   ]);
   return carte;
 }
@@ -80,20 +80,20 @@ function etape2(c_) {
 function etape3(c_) {
   const carte = c_.carte('3. L\'albédo');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p class="crs-formule">α = ${fr('P<sub>r</sub>', 'P<sub>i</sub>')}</p>
+      <div class="cle"><p class="crs-formule">α = ${fr('P<sub>r</sub>', 'P<sub>i</sub>')}</p>
         <p>L'<b>albédo</b> α (sans unité, entre 0 et 1) est la proportion de la puissance reçue P<sub>i</sub> qui est <b>réfléchie</b> (P<sub>r</sub>), donc non absorbée. La puissance absorbée est (1 − α) P<sub>i</sub>.</p></div>
       <div class="th-tab-cadre"><table class="th-tab"><tr><th>Surface</th><th>Albédo</th></tr>
         <tr><td>mer, océans</td><td>0,05 à 0,15</td></tr><tr><td>forêt</td><td>0,05 à 0,20</td></tr><tr><td>sable</td><td>0,25 à 0,45</td></tr><tr><td>neige fraîche, glace</td><td>0,8</td></tr><tr><td>Terre (moyenne)</td><td>0,30</td></tr></table></div>
     </div>
-    ${exemple(`<p>La Terre (α = 0,30) reçoit en moyenne 340 W·m<sup>−2</sup>.</p>${demo(['p<sub>abs</sub> = (1 − α) × 340', '= 0,70 × 340', `= ${c('238 W·m<sup>−2</sup>')}`, '> 30 % sont réfléchis, 70 % absorbés'])}`)}`);
+    ${exemple(`<p>La Terre (α = 0,30) reçoit en moyenne 340 W·m<sup>−2</sup>.</p>${demo(['p<sub>abs</sub> = (1 − α) × 340', '= 0,70 × 340', `= ${c('238 W·m<sup>−2</sup>')}`, '> 30 % sont réfléchis, 70 % absorbés'])}`)}`);
   const [nom, a] = hasard([['De la neige fraîche', 0.80], ['L\'océan', 0.10], ['Du sable', 0.35], ['Une forêt', 0.15]]);
   c_.aToi(carte, [
     { titre: 'Puissance absorbée', parties: [
-      { type: 'nombre', q: `${nom} (α = ${fmt(a, 2)}) reçoit 500 W·m<sup>−2</sup>. Quelle puissance surfacique absorbe-t-elle ?`, label: 'p<sub>abs</sub> =', valeur: (1 - a) * 500, tol: .5, unite: UNITES.p, signe: false,
-        diag: v => (proche(v, a * 500, .01) ? 'α × 500 est la puissance réfléchie : la puissance absorbée est (1 − α) × 500.' : 'p<sub>abs</sub> = (1 − α) × 500.'),
-        solution: demo(['p<sub>abs</sub> = (1 − α) × 500', `= ${fmt(1 - a)} × 500`, `= ${fmt((1 - a) * 500)} ${UNITES.p}`]) },
+      { type: 'nombre', q: `${nom} (α = ${fmt(a, 2)}) reçoit 500 W·m<sup>−2</sup>. Quelle puissance surfacique absorbe-t-elle ?`, label: 'p<sub>abs</sub> =', valeur: (1 - a) * 500, tol: .5, unite: UNITES.p, signe: false,
+        diag: v => (proche(v, a * 500, .01) ? 'α × 500 est la puissance réfléchie : la puissance absorbée est (1 − α) × 500.' : 'p<sub>abs</sub> = (1 − α) × 500.'),
+        solution: demo(['p<sub>abs</sub> = (1 − α) × 500', `= ${fmt(1 - a)} × 500`, `= ${fmt((1 - a) * 500)} ${UNITES.p}`]) },
       { type: 'choix', q: 'Les glaces fondent et laissent place à l\'océan. L\'albédo de la région :', options: [o('d', 'diminue : la région absorbe plus'), o('a', 'augmente : la région absorbe plus'), o('i', 'ne change pas')], bonne: 'd', colonne: true,
-        indice: 'Glace : α ≈ 0,8 ; océan : α ≈ 0,1.', solution: '<p>L\'albédo diminue : la région absorbe plus de rayonnement et se réchauffe.</p>' }] },
+        indice: 'Glace : α ≈ 0,8 ; océan : α ≈ 0,1.', solution: '<p>L\'albédo diminue : la région absorbe plus de rayonnement et se réchauffe.</p>' }] },
   ], 'Ce qu\'il faut retenir →');
   return carte;
 }
@@ -101,8 +101,8 @@ function etape3(c_) {
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
   c_.ajouter(carte, `<div class="cle"><p>Corps noir : absorbe tout le rayonnement reçu ; plus il est chaud, plus il rayonne.</p></div>
-    <div class="cle"><p class="crs-formule">P = σ T<sup>4</sup> &nbsp; ⟺ &nbsp; T = ${rac4(fr('P', 'σ'))}</p><p>P puissance surfacique en ${UNITES.p}, T en K (à savoir utiliser).</p></div>
-    <div class="cle"><p>Albédo <span class="th-nobr">α = P<sub>r</sub> / P<sub>i</sub></span> : part réfléchie ; puissance absorbée <span class="th-nobr">(1 − α) P<sub>i</sub></span> ; Terre : α = 0,30.</p></div>
+    <div class="cle"><p class="crs-formule">P = σ T<sup>4</sup> &nbsp; ⟺ &nbsp; T = ${rac4(fr('P', 'σ'))}</p><p>P puissance surfacique en ${UNITES.p}, T en K (à savoir utiliser).</p></div>
+    <div class="cle"><p>Albédo <span class="th-nobr">α = P<sub>r</sub> / P<sub>i</sub></span> : part réfléchie ; puissance absorbée <span class="th-nobr">(1 − α) P<sub>i</sub></span> ; Terre : α = 0,30.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_4b_cours.html">Cours suivant : température de la Terre →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_4.html#corps-noir">Fiche récapitulative</a></div>`);
   return carte;

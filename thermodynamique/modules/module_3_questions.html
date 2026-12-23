@@ -38,65 +38,65 @@ function sens() {
 function flux() {
   const [R, ti, te] = hasard([[0.177, 20, 5], [0.050, 19, -1], [0.30, 21, 6], [9.4e-2, 20, 0]]);
   const phi = (ti - te) / R;
-  return { theme: 'Φ = (T<sub>c</sub> − T<sub>f</sub>) / R<sub>th</sub>', enonce: `<p>Paroi de résistance thermique ${Rth} = ${TH.donnee(R)} ${UNITES.Rth} ; ${fmt(ti)} °C d'un côté, ${fmt(te)} °C de l'autre.</p>`,
-    parties: [nb('Calcule le flux thermique Φ.', 'Φ =', phi, 'W', { cs: 2,
-      diag: v => (proche(v, (ti - te) * R, .02) ? `On divise par ${Rth}.` : proche(v, (ti + te) / R, .02) ? 'Utilise l\'écart de température.' : `Φ = (${DT}) / ${Rth}.`),
-      solution: demo([`Φ = ${fr(DT, Rth)}`, `= ${fr(`${fmt(ti)} − ${TH.par(te)}`, TH.donnee(R))}`, `≈ ${cs(phi, 2)} W`]) })] };
+  return { theme: 'Φ = (T<sub>c</sub> − T<sub>f</sub>) / R<sub>th</sub>', enonce: `<p>Paroi de résistance thermique ${Rth} = ${TH.donnee(R)} ${UNITES.Rth} ; ${fmt(ti)} °C d'un côté, ${fmt(te)} °C de l'autre.</p>`,
+    parties: [nb('Calcule le flux thermique Φ.', 'Φ =', phi, 'W', { cs: 2,
+      diag: v => (proche(v, (ti - te) * R, .02) ? `On divise par ${Rth}.` : proche(v, (ti + te) / R, .02) ? 'Utilise l\'écart de température.' : `Φ = (${DT}) / ${Rth}.`),
+      solution: demo([`Φ = ${fr(DT, Rth)}`, `= ${fr(`${fmt(ti)} − ${TH.par(te)}`, TH.donnee(R))}`, `≈ ${cs(phi, 2)} W`]) })] };
 }
 function resistance() {
   const [phi, ti, te] = hasard([[30, 19, 10], [200, 20, 5], [85, 21, 4]]);
   const R = (ti - te) / phi;
-  return { theme: 'Résistance thermique', enonce: `<p>Un mur laisse passer Φ = ${TH.donnee(phi)} W quand l'intérieur est à ${fmt(ti)} °C et l'extérieur à ${fmt(te)} °C.</p>`,
-    parties: [nb(`Calcule sa résistance thermique ${Rth}.`, `${Rth} =`, R, UNITES.Rth, {
-      diag: v => (proche(v, phi / (ti - te), .02) ? 'C\'est l\'inverse.' : `${Rth} = (${DT}) / Φ.`), solution: demo([`${Rth} = ${fr(DT, 'Φ')}`, `= ${fr(fmt(ti - te), TH.donnee(phi))}`, `≈ ${cs(R, 2)} ${UNITES.Rth}`]) })] };
+  return { theme: 'Résistance thermique', enonce: `<p>Un mur laisse passer Φ = ${TH.donnee(phi)} W quand l'intérieur est à ${fmt(ti)} °C et l'extérieur à ${fmt(te)} °C.</p>`,
+    parties: [nb(`Calcule sa résistance thermique ${Rth}.`, `${Rth} =`, R, UNITES.Rth, {
+      diag: v => (proche(v, phi / (ti - te), .02) ? 'C\'est l\'inverse.' : `${Rth} = (${DT}) / Φ.`), solution: demo([`${Rth} = ${fr(DT, 'Φ')}`, `= ${fr(fmt(ti - te), TH.donnee(phi))}`, `≈ ${cs(R, 2)} ${UNITES.Rth}`]) })] };
 }
 function eLS() {
   const [m, e, S] = hasard([['brique', 0.20, 15], ['bois', 0.040, 2.0], ['laine', 0.12, 30], ['beton', 0.18, 20]]);
   const lam = MATERIAUX[m].lam, R = e / (lam * S);
-  return { theme: 'R<sub>th</sub> = e / (λS)', enonce: `<p>Paroi de ${MATERIAUX[m].nom} (λ = ${fmt(lam)} ${UNITES.lam}) : épaisseur ${TH.donnee(+(e * 100).toFixed(1))} cm, surface ${TH.donnee(S)} m<sup>2</sup>.</p>`,
-    parties: [nb(`Calcule ${Rth}.`, `${Rth} =`, R, UNITES.Rth, {
-      diag: v => (proche(v, e * 100 / (lam * S), .03) ? 'L\'épaisseur doit être en mètres.' : proche(v, lam * S / e, .03) ? 'C\'est l\'inverse.' : `${Rth} = ${fr('e', 'λS')}.`),
-      solution: demo([`${Rth} = ${fr('e', 'λ S')}`, `= ${fr(TH.donnee(e), `${fmt(lam)} × ${TH.donnee(S)}`)}`, `≈ ${sci(R, 2)} ${UNITES.Rth}`]) })] };
+  return { theme: 'R<sub>th</sub> = e / (λS)', enonce: `<p>Paroi de ${MATERIAUX[m].nom} (λ = ${fmt(lam)} ${UNITES.lam}) : épaisseur ${TH.donnee(+(e * 100).toFixed(1))} cm, surface ${TH.donnee(S)} m<sup>2</sup>.</p>`,
+    parties: [nb(`Calcule ${Rth}.`, `${Rth} =`, R, UNITES.Rth, {
+      diag: v => (proche(v, e * 100 / (lam * S), .03) ? 'L\'épaisseur doit être en mètres.' : proche(v, lam * S / e, .03) ? 'C\'est l\'inverse.' : `${Rth} = ${fr('e', 'λS')}.`),
+      solution: demo([`${Rth} = ${fr('e', 'λ S')}`, `= ${fr(TH.donnee(e), `${fmt(lam)} × ${TH.donnee(S)}`)}`, `≈ ${sci(R, 2)} ${UNITES.Rth}`]) })] };
 }
 function isolant() {
-  return { theme: 'Choisir un isolant', parties: [fq.choix('Parmi ces matériaux, lequel isole le mieux, à épaisseur égale ?', [o('l', 'liège expansé (λ = 0,042)'), o('c', 'cellulose (λ = 0,039)'), o('p', 'polystyrène extrudé (λ = 0,033)'), o('r', 'laine de roche (λ = 0,035)')], 'p', { colonne: true,
-    indice: `${Rth} = e / (λS) : la plus faible conductivité donne la plus grande résistance.`, solution: '<p>Le polystyrène extrudé : λ le plus faible.</p>' })] };
+  return { theme: 'Choisir un isolant', parties: [fq.choix('Parmi ces matériaux, lequel isole le mieux, à épaisseur égale ?', [o('l', 'liège expansé (λ = 0,042)'), o('c', 'cellulose (λ = 0,039)'), o('p', 'polystyrène extrudé (λ = 0,033)'), o('r', 'laine de roche (λ = 0,035)')], 'p', { colonne: true,
+    indice: `${Rth} = e / (λS) : la plus faible conductivité donne la plus grande résistance.`, solution: '<p>Le polystyrène extrudé : λ le plus faible.</p>' })] };
 }
 function effet() {
   const [q, b, ind] = hasard([
-    ['On double l\'épaisseur d\'un isolant (même ΔT). Le flux est :', 'd', `${Rth} = e/(λS) double, donc Φ est divisé par 2.`],
-    ['On double la surface d\'une baie vitrée (même vitrage, même ΔT). Le flux est :', 'm', `${Rth} = e/(λS) est divisée par 2, donc Φ double.`],
-    ['L\'écart de température entre l\'intérieur et l\'extérieur double. Le flux est :', 'm', `Φ = ΔT / ${Rth} : il double.`]]);
+    ['On double l\'épaisseur d\'un isolant (même ΔT). Le flux est :', 'd', `${Rth} = e/(λS) double, donc Φ est divisé par 2.`],
+    ['On double la surface d\'une baie vitrée (même vitrage, même ΔT). Le flux est :', 'm', `${Rth} = e/(λS) est divisée par 2, donc Φ double.`],
+    ['L\'écart de température entre l\'intérieur et l\'extérieur double. Le flux est :', 'm', `Φ = ΔT / ${Rth} : il double.`]]);
   return { theme: 'Effet d\'un changement', parties: [fq.choix(q, [o('m', 'multiplié par 2'), o('d', 'divisé par 2'), o('i', 'inchangé')], b, { indice: ind, solution: `<p>${ind}</p>` })] };
 }
 function couches() {
   const [r, ti, te] = hasard([[[0.039, 0.125, 0.013], 20, 5], [[0.020, 0.30, 0.010], 19, -5], [[0.050, 0.20], 21, 1]]);
   const Rt = r.reduce((a, b) => a + b, 0), phi = (ti - te) / Rt;
   return { theme: 'Paroi en couches', enonce: `<p>Une paroi est formée de ${r.length} couches accolées de résistances ${r.map(x => TH.donnee(x)).join(' ; ')} ${UNITES.Rth}. Intérieur : ${fmt(ti)} °C ; extérieur : ${fmt(te)} °C.</p>`,
-    parties: [nb(`Calcule la résistance totale ${Rth}.`, `${Rth} =`, Rt, UNITES.Rth, { calc: false, rel: .005, cs: 3, diag: () => 'Couches accolées : les résistances s\'ajoutent.', solution: `<p>${Rth} = ${r.map(x => TH.donnee(x)).join(' + ')} = ${TH.donnee(+Rt.toFixed(4))} ${UNITES.Rth}.</p>` }),
-      nb('Calcule le flux Φ.', 'Φ =', phi, 'W', { cs: 2, diag: () => `Φ = (${DT}) / ${Rth}, avec la résistance totale.`, solution: demo([`Φ = ${fr(DT, Rth)}`, `= ${fr(fmt(ti - te), TH.donnee(+Rt.toFixed(4)))}`, `≈ ${cs(phi, 2)} W`]) })] };
+    parties: [nb(`Calcule la résistance totale ${Rth}.`, `${Rth} =`, Rt, UNITES.Rth, { calc: false, rel: .005, cs: 3, diag: () => 'Couches accolées : les résistances s\'ajoutent.', solution: `<p>${Rth} = ${r.map(x => TH.donnee(x)).join(' + ')} = ${TH.donnee(+Rt.toFixed(4))} ${UNITES.Rth}.</p>` }),
+      nb('Calcule le flux Φ.', 'Φ =', phi, 'W', { cs: 2, diag: () => `Φ = (${DT}) / ${Rth}, avec la résistance totale.`, solution: demo([`Φ = ${fr(DT, Rth)}`, `= ${fr(fmt(ti - te), TH.donnee(+Rt.toFixed(4)))}`, `≈ ${cs(phi, 2)} W`]) })] };
 }
 function epaisseur() {
   const [lam, S, R, nom] = hasard([[0.033, 80, 6.75e-2, 'polystyrène extrudé'], [0.035, 20, 0.20, 'laine de roche'], [0.042, 50, 0.12, 'liège expansé']]);
   const e = R * lam * S;
-  return { theme: 'Épaisseur d\'isolant', enonce: `<p>On veut une couche de ${nom} (λ = ${fmt(lam)} ${UNITES.lam}) de surface ${TH.donnee(S)} m<sup>2</sup> et de résistance ${Rth} = ${sci(R, 3)} ${UNITES.Rth}.</p>`,
-    parties: [nb('Calcule l\'épaisseur nécessaire, en cm.', 'e =', e * 100, 'cm', {
-      diag: v => (proche(v, e, .03) ? 'Tu as la réponse en m : convertis en cm.' : `e = ${Rth} × λ × S.`), solution: demo([`e = ${Rth} λ S`, `= ${sci(R, 3)} × ${fmt(lam)} × ${TH.donnee(S)}`, `≈ ${cs(e, 2)} m = ${cs(e * 100, 2)} cm`]) })] };
+  return { theme: 'Épaisseur d\'isolant', enonce: `<p>On veut une couche de ${nom} (λ = ${fmt(lam)} ${UNITES.lam}) de surface ${TH.donnee(S)} m<sup>2</sup> et de résistance ${Rth} = ${sci(R, 3)} ${UNITES.Rth}.</p>`,
+    parties: [nb('Calcule l\'épaisseur nécessaire, en cm.', 'e =', e * 100, 'cm', {
+      diag: v => (proche(v, e, .03) ? 'Tu as la réponse en m : convertis en cm.' : `e = ${Rth} × λ × S.`), solution: demo([`e = ${Rth} λ S`, `= ${sci(R, 3)} × ${fmt(lam)} × ${TH.donnee(S)}`, `≈ ${cs(e, 2)} m = ${cs(e * 100, 2)} cm`]) })] };
 }
 function diviser() {
   const [R, k] = hasard([[7.5e-3, 10], [0.050, 4], [0.020, 5]]);
   const Ri = R * (k - 1);
-  return { theme: 'Diviser le flux', enonce: `<p>Un plancher non isolé a une résistance ${Rth} = ${sci(R, 2)} ${UNITES.Rth}. On ajoute une couche isolante pour diviser le flux par ${k}, à écart de température inchangé.</p>`,
-    parties: [nb('Quelle doit être la résistance de la couche isolante ?', 'R<sub>i</sub> =', Ri, UNITES.Rth, { rel: .01,
-      diag: v => (proche(v, R * k, .02) ? `La résistance totale doit valoir ${k} ${Rth} ; l'isolant n'en apporte qu'une partie : R<sub>i</sub> = ${k} ${Rth} − ${Rth}.` : `Il faut R<sub>totale</sub> = ${k} × ${Rth}, et R<sub>totale</sub> = ${Rth} + R<sub>i</sub>.`),
-      solution: demo([`R<sub>totale</sub> = ${k} ${Rth}`, `= ${Rth} + R<sub>i</sub>`, `⟹ R<sub>i</sub> = ${k - 1} × ${sci(R, 2)}`, `≈ ${sci(Ri, 2)} ${UNITES.Rth}`]) })] };
+  return { theme: 'Diviser le flux', enonce: `<p>Un plancher non isolé a une résistance ${Rth} = ${sci(R, 2)} ${UNITES.Rth}. On ajoute une couche isolante pour diviser le flux par ${k}, à écart de température inchangé.</p>`,
+    parties: [nb('Quelle doit être la résistance de la couche isolante ?', 'R<sub>i</sub> =', Ri, UNITES.Rth, { rel: .01,
+      diag: v => (proche(v, R * k, .02) ? `La résistance totale doit valoir ${k} ${Rth} ; l'isolant n'en apporte qu'une partie : R<sub>i</sub> = ${k} ${Rth} − ${Rth}.` : `Il faut R<sub>totale</sub> = ${k} × ${Rth}, et R<sub>totale</sub> = ${Rth} + R<sub>i</sub>.`),
+      solution: demo([`R<sub>totale</sub> = ${k} ${Rth}`, `= ${Rth} + R<sub>i</sub>`, `⟹ R<sub>i</sub> = ${k - 1} × ${sci(R, 2)}`, `≈ ${sci(Ri, 2)} ${UNITES.Rth}`]) })] };
 }
 function reglage() {
   const cible = hasard([100, 50, 40]);
   return { theme: 'Isoler un mur', enonce: `<p>Un mur de 10 m<sup>2</sup> sépare une pièce à 19 °C de l'extérieur à 5 °C. Choisis le matériau et l'épaisseur pour que le flux soit <b>inférieur à ${cible} W</b>, avec l'épaisseur la plus faible possible (au centimètre près) pour le matériau choisi.</p>`,
     parties: [TH.partieParoi({ e: 0.20, mat: 'beton', S: 10, Tc: 19, Tf: 5, fixe: ['S', 'T'], mats: ['beton', 'brique', 'bois', 'laine', 'poly'],
       cible: et => et.phi < cible && (et.Tc - et.Tf) / ((et.e - 0.01) / (et.lam * et.S)) >= cible,
-      diag: et => (et.phi >= cible ? `Φ = ${cs(et.phi, 3)} W : c'est encore trop. Choisis un matériau plus isolant ou augmente l'épaisseur.` : 'Le flux est assez faible, mais tu peux diminuer l\'épaisseur.'),
+      diag: et => (et.phi >= cible ? `Φ = ${cs(et.phi, 3)} W : c'est encore trop. Choisis un matériau plus isolant ou augmente l'épaisseur.` : 'Le flux est assez faible, mais tu peux diminuer l\'épaisseur.'),
       montre: { mat: 'poly', e: Math.ceil(14 * 0.033 * 10 / cible * 100 + 1e-9) / 100 },
       solution: `<p>Par exemple en polystyrène : il faut ${Rth} > 14/${cible} K·W<sup>−1</sup>, soit e > ${fmt(+(14 * 0.033 * 10 / cible * 100).toFixed(1))} cm.</p>` })] };
 }
@@ -104,7 +104,7 @@ function reglage() {
 TH.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 3 · QUESTIONS', titre: 'Résistance thermique',
-  intro: '<p class="er-contexte">Sens du flux, Φ = (T<sub>c</sub> − T<sub>f</sub>) / R<sub>th</sub>, R<sub>th</sub> = e / (λS), choix d\'un isolant, couches accolées, épaisseur d\'isolant. Les valeurs changent à chaque série.</p>',
+  intro: '<p class="er-contexte">Sens du flux, Φ = (T<sub>c</sub> − T<sub>f</sub>) / R<sub>th</sub>, R<sub>th</sub> = e / (λS), choix d\'un isolant, couches accolées, épaisseur d\'isolant. Les valeurs changent à chaque série.</p>',
   questions: () => [sens(), flux(), resistance(), eLS(), isolant(), effet(), couches(), epaisseur(), diviser(), reglage()],
   revoir: { href: 'module_3_cours.html', label: 'Revoir le cours' },
   suite: { href: 'module_4a_cours.html', label: 'Module 4 : température de la Terre →' },

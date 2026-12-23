@@ -25,19 +25,19 @@ document.getElementById('fiche').innerHTML = `
 
   <section class="er-card" id="equation">
     <h3 class="cours-titre">Loi de Newton et équation différentielle</h3>
-    <div class="cle"><p class="som-formule">Φ = h S (${Tth} − T)</p><p>Système incompressible, thermostat à ${Tth} constante, convection ; h en W·m<sup>−2</sup>·K<sup>−1</sup>, S en m<sup>2</sup>. Loi phénoménologique.</p></div>
-    <div class="cle"><p>Sur Δt très petit : m c ΔT = h S (${Tth} − T) Δt, d'où :</p><p class="som-formule">${dd('T')} + ${fr('T', 'τ')} = ${fr(Tth, 'τ')} &nbsp; ; &nbsp; τ = ${fr('m c', 'h S')}</p></div>
+    <div class="cle"><p class="som-formule">Φ = h S (${Tth} − T)</p><p>Système incompressible, thermostat à ${Tth} constante, convection ; h en W·m<sup>−2</sup>·K<sup>−1</sup>, S en m<sup>2</sup>. Loi phénoménologique.</p></div>
+    <div class="cle"><p>Sur Δt très petit : m c ΔT = h S (${Tth} − T) Δt, d'où :</p><p class="som-formule">${dd('T')} + ${fr('T', 'τ')} = ${fr(Tth, 'τ')} &nbsp; ; &nbsp; τ = ${fr('m c', 'h S')}</p></div>
   </section>
 
   <section class="er-card" id="solution">
     <h3 class="cours-titre">Solution et temps caractéristique</h3>
-    <div class="cle"><p class="som-formule">T = (${T0} − ${Tth}) ${E_T} + ${Tth}</p><p>Asymptote T = ${Tth}. τ : la tangente à l'origine coupe l'asymptote à t = τ ; à t = τ, 63 % de l'écart est parcouru ; terminé au bout de 5τ.</p></div>
+    <div class="cle"><p class="som-formule">T = (${T0} − ${Tth}) ${E_T} + ${Tth}</p><p>Asymptote T = ${Tth}. τ : la tangente à l'origine coupe l'asymptote à t = τ ; à t = τ, 63 % de l'écart est parcouru ; terminé au bout de 5τ.</p></div>
     ${TH.courbeNewton({ tangente: true, pourcent: true })}
   </section>
 
   <section class="er-card" id="duree">
     <h3 class="cours-titre">Durée pour atteindre une température</h3>
-    <div class="cle"><p class="som-formule">t = τ ln(${fr(`${T0} − ${Tth}`, `T − ${Tth}`)})</p><p>À savoir retrouver : isoler l'exponentielle, appliquer ln aux deux membres, isoler t. Exemple : 55 °C → 30 °C dans une pièce à 20 °C, τ = 3,0 min : t = 3,0 ln 3,5 ≈ 3,8 min.</p></div>
+    <div class="cle"><p class="som-formule">t = τ ln(${fr(`${T0} − ${Tth}`, `T − ${Tth}`)})</p><p>À savoir retrouver : isoler l'exponentielle, appliquer ln aux deux membres, isoler t. Exemple : 55 °C → 30 °C dans une pièce à 20 °C, τ = 3,0 min : t = 3,0 ln 3,5 ≈ 3,8 min.</p></div>
   </section>
 
   <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_5a_cours.html">Revoir le cours</a>

@@ -489,7 +489,7 @@
     // exercice repris en route (q.reprise : détails des questions déjà faites) : elles sont repliées, avec leur correction
     const deja = (q.reprise || []).slice(0, n - 1);
     if (deja.length) {
-      const d = el('details', 'ph-faites', `<summary>${deja.length > 1 ? `Questions 1 ${deja.length > 2 ? 'à' : 'et'} ${deja.length}` : 'Question 1'} : déjà fait (revoir)</summary>`);
+      const d = el('details', 'ph-faites', `<summary>${deja.length > 1 ? `Questions 1 ${deja.length > 2 ? 'à' : 'et'} ${deja.length}` : 'Question 1'} : déjà fait (revoir)</summary>`);
       zone.appendChild(d);
       deja.forEach(x => {
         const p = q.parties[rendues++], bon = p.options && p.options.find(y => y.id === p.bonne);
@@ -573,7 +573,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : relis le cours, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>${niv ? `<p class="er-meta">Niveau ${nomNiv()}</p>` : ''}
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${niv ? '<button type="button" class="btn-secondary" data-a="niv">Changer de niveau</button>' : ''}
@@ -845,33 +845,33 @@
      PLAN DE L'APPLICATION ET NAVIGATION (voir assets/sommaire.js)
      ============================================================ */
   const PLAN = [
-    { n: 1, titre: 'Le gaz parfait', desc: 'À savoir faire : dire comment évoluent P, V, n et T quand on en change une, et relier pression et température aux chocs et à l\'agitation des particules. Puis : échelles macroscopique et microscopique, T = θ + 273,15, PV = nRT, limites du modèle, volume molaire, masse volumique ρ = PM/(RT)', fiche: 'fiche_1',
+    { n: 1, titre: 'Le gaz parfait', desc: 'À savoir faire : dire comment évoluent P, V, n et T quand on en change une, et relier pression et température aux chocs et à l\'agitation des particules. Puis : échelles macroscopique et microscopique, T = θ + 273,15, PV = nRT, limites du modèle, volume molaire, masse volumique ρ = PM/(RT)', fiche: 'fiche_1',
       sousModules: true,
       parties: [
-        { nom: 'Simulateur', externe: { app: 'gaz-parfait', page: 'index', nom: 'Simulateur : gaz parfait', appNom: 'Gaz parfait : PV = nRT' } },
+        { nom: 'Simulateur', externe: { app: 'gaz-parfait', page: 'index', nom: 'Simulateur : gaz parfait', appNom: 'Gaz parfait : PV = nRT' } },
         { nom: 'Deux échelles', slug: 'echelles', cours: 'module_1a_cours', noms: { cours: 'Cours : échelles macroscopique et microscopique' } },
-        { nom: 'Équation d\'état', slug: 'pvnrt', cours: 'module_1b_cours', noms: { cours: 'Cours : équation d\'état PV = nRT' } },
+        { nom: 'Équation d\'état', slug: 'pvnrt', cours: 'module_1b_cours', noms: { cours: 'Cours : équation d\'état PV = nRT' } },
         { nom: 'Volume molaire, masse volumique', slug: 'vm', cours: 'module_1c_cours', noms: { cours: 'Cours : volume molaire et masse volumique d\'un gaz' } },
         { nom: 'Le gaz parfait', questions: 'module_1_questions' }] },
-    { n: 2, titre: 'Énergie interne et premier principe', desc: 'Énergie interne, ΔU = m c ΔT, sens et modes des transferts thermiques, premier principe ΔU = W + Q (signes), flux thermique Φ = Q / Δt', fiche: 'fiche_2',
+    { n: 2, titre: 'Énergie interne et premier principe', desc: 'Énergie interne, ΔU = m c ΔT, sens et modes des transferts thermiques, premier principe ΔU = W + Q (signes), flux thermique Φ = Q / Δt', fiche: 'fiche_2',
       sousModules: true,
       parties: [
-        { nom: 'Énergie interne', slug: 'energie-interne', cours: 'module_2a_cours', noms: { cours: 'Cours : énergie interne, ΔU = m c ΔT' } },
+        { nom: 'Énergie interne', slug: 'energie-interne', cours: 'module_2a_cours', noms: { cours: 'Cours : énergie interne, ΔU = m c ΔT' } },
         { nom: 'Transferts thermiques', slug: 'transferts', cours: 'module_2b_cours', noms: { cours: 'Cours : sens et modes des transferts thermiques' } },
-        { nom: 'Premier principe', slug: 'premier-principe', cours: 'module_2c_cours', noms: { cours: 'Cours : premier principe, ΔU = W + Q' } },
+        { nom: 'Premier principe', slug: 'premier-principe', cours: 'module_2c_cours', noms: { cours: 'Cours : premier principe, ΔU = W + Q' } },
         { nom: 'Flux thermique', slug: 'flux', cours: 'module_2d_cours', noms: { cours: 'Cours : flux thermique' } },
         { nom: 'Atelier', simulation: 'module_2_simulation', noms: { simulation: 'Atelier : bilan d\'énergie' } },
         { nom: 'Énergie interne et premier principe', questions: 'module_2_questions' }] },
-    { n: 3, titre: 'Résistance thermique', desc: 'Φ = (T<sub>c</sub> − T<sub>f</sub>) / R<sub>th</sub>, R<sub>th</sub> = e / (λS), parois en couches, choisir un isolant', fiche: 'fiche_3',
+    { n: 3, titre: 'Résistance thermique', desc: 'Φ = (T<sub>c</sub> − T<sub>f</sub>) / R<sub>th</sub>, R<sub>th</sub> = e / (λS), parois en couches, choisir un isolant', fiche: 'fiche_3',
       parties: [{ nom: 'Résistance thermique', cours: 'module_3_cours', questions: 'module_3_questions' }] },
-    { n: 4, titre: 'Température de la Terre', desc: 'Corps noir, loi de Stefan-Boltzmann P = σT⁴, albédo, bilan radiatif de la Terre (−18 °C), effet de serre', fiche: 'fiche_4',
+    { n: 4, titre: 'Température de la Terre', desc: 'Corps noir, loi de Stefan-Boltzmann P = σT⁴, albédo, bilan radiatif de la Terre (−18 °C), effet de serre', fiche: 'fiche_4',
       sousModules: true,
       parties: [
         { nom: 'Corps noir et albédo', slug: 'corps-noir', cours: 'module_4a_cours', noms: { cours: 'Cours : corps noir, Stefan-Boltzmann, albédo' } },
         { nom: 'Température de la Terre', slug: 'bilan', cours: 'module_4b_cours', noms: { cours: 'Cours : bilan radiatif et effet de serre' } },
         { nom: 'Simulateur', simulation: 'module_4_simulation', noms: { simulation: 'Simulateur : bilan radiatif de la Terre' } },
         { nom: 'Température de la Terre', questions: 'module_4_questions' }] },
-    { n: 5, titre: 'Loi de Newton (refroidissement)', desc: 'Thermostat, Φ = hS(T<sub>th</sub> − T), équation différentielle, T(t) = (T<sub>0</sub> − T<sub>th</sub>)e<sup>−t/τ</sup> + T<sub>th</sub>, τ = mc / (hS), durée pour atteindre une température (ln)', fiche: 'fiche_5',
+    { n: 5, titre: 'Loi de Newton (refroidissement)', desc: 'Thermostat, Φ = hS(T<sub>th</sub> − T), équation différentielle, T(t) = (T<sub>0</sub> − T<sub>th</sub>)e<sup>−t/τ</sup> + T<sub>th</sub>, τ = mc / (hS), durée pour atteindre une température (ln)', fiche: 'fiche_5',
       sousModules: true,
       parties: [
         { nom: 'Équation différentielle', slug: 'equation', cours: 'module_5a_cours', noms: { cours: 'Cours : loi de Newton et équation différentielle' } },

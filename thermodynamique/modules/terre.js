@@ -73,7 +73,7 @@
       s += `<rect x="0" y="${f1(yAtm - 18)}" width="${f1(Wf)}" height="36" fill="${COUL.ir}" opacity="${f1(.05 + st.g * .5)}"/>` + tg(8, yAtm - 22, 'atmosphère', { t: 11, fond: '#eef1f7' });
       // sol : de l'océan sombre (α faible) à la glace blanche (α fort)
       s += `<rect x="0" y="${f1(ySol)}" width="${f1(Wf)}" height="${f1(H - ySol)}" fill="${mel('#2a5d7a', '#f4f7fb', Math.min(1, st.a / .8))}" stroke="${ENCRE3}"/>`;
-      s += tg(Wf / 2, H - 8, `sol (α = ${fmt(st.a, 2)})`, { a: 'middle', t: 12, c: ENCRE, fond: '#eef1f7' });
+      s += tg(Wf / 2, H - 8, `sol (α = ${fmt(st.a, 2)})`, { a: 'middle', t: 12, c: ENCRE, fond: '#eef1f7' });
       // pastille numérotée (téléphone) ; texte (écran large)
       const num = (x, y, n) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="9.5" fill="#fff" stroke="${ENCRE}" stroke-width="1.4"/>` + tg(x, y + 4.5, n, { a: 'middle', t: 13, g: 800, c: ENCRE });
       // Soleil et rayonnement solaire (jaune) : reçu, réfléchi, absorbé
@@ -94,17 +94,17 @@
       s += `<rect x="${f1(xt - 7)}" y="${yh - 6}" width="14" height="${f1(yb - yh + 6)}" rx="7" fill="#fff" stroke="${ENCRE}" stroke-width="1.6"/><circle cx="${f1(xt)}" cy="${f1(yb + 10)}" r="12" fill="${COUL.T}" stroke="${ENCRE}" stroke-width="1.6"/>`;
       if (!cache) s += `<rect x="${f1(xt - 4)}" y="${f1(Y(Math.min(320, T)))}" width="8" height="${f1(yb + 4 - Y(Math.min(320, T)))}" fill="${COUL.T}"/>`;
       [[255.15, '−18'], [288.15, '15'], [273.15, '0']].forEach(([v, n]) => { s += `<line x1="${f1(xt - 16)}" y1="${f1(Y(v))}" x2="${f1(xt - 8)}" y2="${f1(Y(v))}" stroke="${ENCRE}"/>` + tg(xt - 19, Y(v) + 4, `${n} °C`, { a: 'end', t: 10.5, fond: '#eef1f7' }); });
-      s += tg(xt, 16, cache ? 'T = ?' : `${fmt(Math.round(T))} K`, { a: 'middle', t: 14, c: COUL.T, g: 800, fond: '#eef1f7' });
+      s += tg(xt, 16, cache ? 'T = ?' : `${fmt(Math.round(T))} K`, { a: 'middle', t: 14, c: COUL.T, g: 800, fond: '#eef1f7' });
       // légende numérotée sous le dessin (téléphone) ; en mode « T à trouver », les valeurs restent données
       const v = x => `<b>${fmt(Math.round(x))}</b>`;
       legende.hidden = !etroit;
-      legende.innerHTML = !etroit ? '' : [`reçu : ${v(pT)}`, `réfléchi : ${v(st.a * pT)}`, `absorbé : ${v((1 - st.a) * pT)}`, `émis (σT<sup>4</sup>) : ${v(pem)}`, `vers l'espace : ${v((1 - st.g) * pem)}`, `renvoyé vers le sol : ${v(st.g * pem)}`]
+      legende.innerHTML = !etroit ? '' : [`reçu : ${v(pT)}`, `réfléchi : ${v(st.a * pT)}`, `absorbé : ${v((1 - st.a) * pT)}`, `émis (σT<sup>4</sup>) : ${v(pem)}`, `vers l'espace : ${v((1 - st.g) * pem)}`, `renvoyé vers le sol : ${v(st.g * pem)}`]
         .map((x, i) => `<span><i>${i + 1}</i><em>${x}</em></span>`).join('') + `<small>Puissances en ${UNITES.p}</small>`;
       fig.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="th-sim-svg" role="img" aria-label="Bilan radiatif : puissances solaires reçue, réfléchie et absorbée ; infrarouge émis par le sol, renvoyé par l'atmosphère et perdu vers l'espace ; thermomètre">${s}</svg>`;
     }
     function maj() {
       const T = Ts(st.ps, st.a, st.g), cache = st.mode === 'trouver';
-      $('valeurs').innerHTML = `<span>p<sub>abs</sub> = (1 − α)${NB}p<sub>s</sub>${NB}/${NB}4 = <b>${fmt(Math.round((1 - st.a) * st.ps / 4))}${NB}${UNITES.p}</b></span><span>T = <b>${cache ? '?' : `${fmt(Math.round(T))}${NB}K ≈ ${fmt(Math.round(T) - 273)}${NB}°C`}</b></span>`;
+      $('valeurs').innerHTML = `<span>p<sub>abs</sub> = (1 − α)${NB}p<sub>s</sub>${NB}/${NB}4 = <b>${fmt(Math.round((1 - st.a) * st.ps / 4))}${NB}${UNITES.p}</b></span><span>T = <b>${cache ? '?' : `${fmt(Math.round(T))}${NB}K ≈ ${fmt(Math.round(T) - 273)}${NB}°C`}</b></span>`;
       // fonte des glaces : un réglage « glaces » puis un albédo d'océan, sans toucher à g ni à p_s
       if (st.a >= .75) st.glace = { g: st.g, ps: st.ps };
       if (st.glace && st.a <= .15 && st.glace.g === st.g && st.glace.ps === st.ps) st.fonte = true;
@@ -113,25 +113,25 @@
     }
     const base = e => e.ps === 1360;
     const DEFIS = [
-      { t: 'Retrouve la température de la Terre <b>sans effet de serre</b> (α = 0,30) : −18 °C.', ok: e => base(e) && Math.abs(e.a - .3) < .005 && e.g === 0 && Math.abs(e.T - 255) < 1.5 },
-      { t: 'Avec α = 0,30, règle l\'effet de serre pour obtenir la température moyenne réelle : <b>15 °C</b> (à 1 °C près).', ok: e => base(e) && Math.abs(e.a - .3) < .005 && Math.abs(e.T - 288.15) <= 1,
+      { t: 'Retrouve la température de la Terre <b>sans effet de serre</b> (α = 0,30) : −18 °C.', ok: e => base(e) && Math.abs(e.a - .3) < .005 && e.g === 0 && Math.abs(e.T - 255) < 1.5 },
+      { t: 'Avec α = 0,30, règle l\'effet de serre pour obtenir la température moyenne réelle : <b>15 °C</b> (à 1 °C près).', ok: e => base(e) && Math.abs(e.a - .3) < .005 && Math.abs(e.T - 288.15) <= 1,
         preparer: () => { C_.onglet('reg'); C_.message('Augmente g doucement.'); } },
       { t: '<b>Fonte des glaces</b> : pars de la surface « glaces », puis remplace-la par des « océans » sans changer g ni p<sub>s</sub>. Observe la température.', ok: () => st.fonte },
-      { t: '<b>Sans albédo</b> ni effet de serre : quelle température ? (278 K ≈ 5 °C)', ok: e => base(e) && e.a === 0 && e.g === 0 },
-      { t: '<b>Plus d\'effet de serre</b> : avec α = 0,30, dépasse 20 °C.', ok: e => base(e) && Math.abs(e.a - .3) < .005 && e.T - K0 > 20 },
-      { t: 'Passe en mode « T à trouver », règle α = 0,10 (océans) sans effet de serre, et <b>calcule</b> T en kelvins :', ok: () => st.calc },
+      { t: '<b>Sans albédo</b> ni effet de serre : quelle température ? (278 K ≈ 5 °C)', ok: e => base(e) && e.a === 0 && e.g === 0 },
+      { t: '<b>Plus d\'effet de serre</b> : avec α = 0,30, dépasse 20 °C.', ok: e => base(e) && Math.abs(e.a - .3) < .005 && e.T - K0 > 20 },
+      { t: 'Passe en mode « T à trouver », règle α = 0,10 (océans) sans effet de serre, et <b>calcule</b> T en kelvins :', ok: () => st.calc },
     ];
     const D = TH.defis($('zoneDefis'), DEFIS, {
       bilan: 'Tous les défis sont réussis : la température d\'équilibre dépend de l\'albédo et de l\'effet de serre.',
       apres(i, z) {
         if (i !== 5 || st.calc) return;
-        z.insertAdjacentHTML('beforeend', `<div class="ph-valeur"><span class="ph-lab">T =</span><input type="text" class="ph-champ" inputmode="decimal" aria-label="Température en kelvins"><span class="ph-unite">K</span>${TH.CALC}<button type="button" class="btn-small" data-ok>Valider</button></div>`);
+        z.insertAdjacentHTML('beforeend', `<div class="ph-valeur"><span class="ph-lab">T =</span><input type="text" class="ph-champ" inputmode="decimal" aria-label="Température en kelvins"><span class="ph-unite">K</span>${TH.CALC}<button type="button" class="btn-small" data-ok>Valider</button></div>`);
         const inp = z.querySelector('input');
         const valider = () => {
-          if (st.mode !== 'trouver' || Math.abs(st.a - .1) > .005 || st.g !== 0 || st.ps !== 1360) { C_.message('Règle d\'abord : mode « T à trouver », α = 0,10, g = 0, p<sub>s</sub> = 1 360 W·m<sup>−2</sup>.'); return; }
+          if (st.mode !== 'trouver' || Math.abs(st.a - .1) > .005 || st.g !== 0 || st.ps !== 1360) { C_.message('Règle d\'abord : mode « T à trouver », α = 0,10, g = 0, p<sub>s</sub> = 1 360 W·m<sup>−2</sup>.'); return; }
           const v = lire(inp.value), T = Ts(1360, .1, 0);
-          if (Math.abs(v - T) <= 1.5) { st.calc = true; C_.message(`Juste : T = ${rac4(fr('0,90 × 340', 'σ'))} ≈ ${fmt(Math.round(T))} K.`, 'ok'); maj(); }
-          else C_.message(`σT<sup>4</sup> = (1 − α) × 340 : T = ${rac4(fr('(1 − α) × 340', 'σ'))}.`, 'refus');
+          if (Math.abs(v - T) <= 1.5) { st.calc = true; C_.message(`Juste : T = ${rac4(fr('0,90 × 340', 'σ'))} ≈ ${fmt(Math.round(T))} K.`, 'ok'); maj(); }
+          else C_.message(`σT<sup>4</sup> = (1 − α) × 340 : T = ${rac4(fr('(1 − α) × 340', 'σ'))}.`, 'refus');
         };
         z.querySelector('[data-ok]').onclick = valider;
         inp.addEventListener('keydown', e => { if (e.key === 'Enter') valider(); });

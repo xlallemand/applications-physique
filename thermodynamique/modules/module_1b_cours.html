@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 1 : équation d'état PV = nRT — Thermodynamique</title>
+<title>Module 1 : équation d'état PV = nRT — Thermodynamique</title>
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
 <link rel="stylesheet" href="th.css">
@@ -21,8 +21,8 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 1 · COURS 2 / 3</span>
-    <h2 class="er-titre">Équation d'état du gaz parfait : PV = nRT</h2>
+    <span class="er-badge">MODULE 1 · COURS 2 / 3</span>
+    <h2 class="er-titre">Équation d'état du gaz parfait : PV = nRT</h2>
     <p class="er-contexte">Pression, volume, quantité de matière et température d'un gaz sont liés par une seule relation, valable tant que le gaz se comporte comme un gaz parfait.</p>
   </div>
   <div id="etapes"></div>
@@ -39,18 +39,18 @@ const { exemple, hasard } = COURS;
 const { o, demo, fmt, cs, sci, fr, proche, CALC, R, K0 } = TH;
 const c = h => `<span class="c">${h}</span>`;
 const G = { P: 'P', V: 'V', n: 'n', R: 'R', T: 'T' };
-const MODE_EMPLOI = `<p class="eq-consigne"><b>Comment faire :</b> glisse une grandeur de l'autre côté du signe = : un facteur passe de l'autre côté en divisant, un dénominateur en multipliant. ⇄ inverse les deux membres, ↶ annule. Après chaque étape : « Vérifier l'étape ».</p>`;
+const MODE_EMPLOI = `<p class="eq-consigne"><b>Comment faire :</b> glisse une grandeur de l'autre côté du signe = : un facteur passe de l'autre côté en divisant, un dénominateur en multipliant. ⇄ inverse les deux membres, ↶ annule. Après chaque étape : « Vérifier l'étape ».</p>`;
 const DEMO_T = [
-  { eq: 'P V = n R T' },
-  { op: '÷ nR', eq: '[P V|n R] = T', texte: 'n et R multiplient T : on divise les deux membres par n et par R.' },
-  { centre: '⇄', eq: 'T = [P V|n R]', final: true },
+  { eq: 'P V = n R T' },
+  { op: '÷ nR', eq: '[P V|n R] = T', texte: 'n et R multiplient T : on divise les deux membres par n et par R.' },
+  { centre: '⇄', eq: 'T = [P V|n R]', final: true },
 ];
 const r = (a, b) => a + Math.random() * (b - a);
 function editeur(cible) {
   const aides = { V: ['V est multiplié par P : glisse P de l\'autre côté du signe =, il divisera.'], n: ['n est multiplié par R et T : glisse-les de l\'autre côté, ils diviseront.'], P: ['P est multiplié par V : glisse V de l\'autre côté, il divisera.'] };
-  const sol = { V: `V = ${fr('nRT', 'P')}`, n: `n = ${fr('PV', 'RT')}`, P: `P = ${fr('nRT', 'V')}` };
+  const sol = { V: `V = ${fr('nRT', 'P')}`, n: `n = ${fr('PV', 'RT')}`, P: `P = ${fr('nRT', 'V')}` };
   return EQ.partie(EQ.exercice({
-    eq: 'P V = n R T', g: G, cible,
+    eq: 'P V = n R T', g: G, cible,
     valeurs: () => { const n = r(.01, 2), T = r(200, 600), V = r(1e-4, 1e-2); return { n, T, V, R: 8.31, P: n * 8.31 * T / V }; },
     aides: aides[cible],
   }), { solution: `<p>${sol[cible]}</p>` });
@@ -61,18 +61,18 @@ function etape1(c_) {
   const carte = c_.carte('1. Le gaz parfait et son équation d\'état');
   c_.ajouter(carte, `<div class="cours-bloc">
       <p>Le modèle du <b>gaz parfait</b> : les particules sont <b>ponctuelles</b> (leur taille est négligeable) et n'ont <b>aucune interaction</b> entre elles, sauf des chocs (interactions électromagnétiques et poids négligés).</p>
-      <div class="cle"><p class="crs-formule">P V = n R T</p>
-        <p>P : pression en <b>Pa</b> ; V : volume en <b>m<sup>3</sup></b> ; n : quantité de matière en mol ; T : température en <b>K</b> ;<br>R = 8,31 J·K<sup>−1</sup>·mol<sup>−1</sup> : constante des gaz parfaits.</p></div>
-      <p>Toujours en unités SI : 1 L = 10<sup>−3</sup> m<sup>3</sup> ; T = θ + 273,15 ; 1 bar = 10<sup>5</sup> Pa.</p>
+      <div class="cle"><p class="crs-formule">P V = n R T</p>
+        <p>P : pression en <b>Pa</b> ; V : volume en <b>m<sup>3</sup></b> ; n : quantité de matière en mol ; T : température en <b>K</b> ;<br>R = 8,31 J·K<sup>−1</sup>·mol<sup>−1</sup> : constante des gaz parfaits.</p></div>
+      <p>Toujours en unités SI : 1 L = 10<sup>−3</sup> m<sup>3</sup> ; T = θ + 273,15 ; 1 bar = 10<sup>5</sup> Pa.</p>
     </div>
-    ${exemple(`<p>Un ballon de 4,8 L contient 0,26 mol d'air à 17 °C. Quelle est la pression de l'air ?</p>${demo(['V = 4,8 L = 4,8 × 10<sup>−3</sup> m<sup>3</sup>', 'T = 17 + 273 = 290 K', '> donc :', `P = ${fr('nRT', 'V')}`, `= ${fr('0,26 × 8,31 × 290', '4,8 × 10<sup>−3</sup>')}`, `≈ ${c('1,3 × 10<sup>5</sup> Pa')}`])}`)}`);
+    ${exemple(`<p>Un ballon de 4,8 L contient 0,26 mol d'air à 17 °C. Quelle est la pression de l'air ?</p>${demo(['V = 4,8 L = 4,8 × 10<sup>−3</sup> m<sup>3</sup>', 'T = 17 + 273 = 290 K', '> donc :', `P = ${fr('nRT', 'V')}`, `= ${fr('0,26 × 8,31 × 290', '4,8 × 10<sup>−3</sup>')}`, `≈ ${c('1,3 × 10<sup>5</sup> Pa')}`])}`)}`);
   const [n, VL, th] = hasard([[0.10, 2.0, 20], [0.50, 10, 25], [0.040, 1.5, 37], [0.20, 5.0, 0]]);
   const P = n * R * (th + K0) / (VL * 1e-3);
   c_.aToi(carte, [
     { titre: 'Calcule la pression', enonce: `<p>Un récipient de ${TH.donnee(VL)} L contient ${TH.donnee(n)} mol de gaz à ${fmt(th)} °C.</p>`,
-      parties: [{ type: 'sci', q: 'Calcule la pression P du gaz.', label: 'P =', valeur: P, unite: 'Pa' + CALC, rel: .02,
-        diag: v => (proche(v, P / 1e3, .03) ? 'Le volume doit être en m<sup>3</sup> : 1 L = 10<sup>−3</sup> m<sup>3</sup>.' : proche(v, n * R * th / (VL * 1e-3), .03) ? 'La température doit être en kelvins : T = θ + 273,15.' : th === 0 && Math.abs(v) < 1 ? 'La température doit être en kelvins : 0 °C = 273 K.' : `P = ${fr('nRT', 'V')}, en unités SI.`),
-        solution: demo([`V = ${TH.donnee(VL)} × 10<sup>−3</sup> m<sup>3</sup> ; T = ${fmt(th + K0)} K`, `P = ${fr('nRT', 'V')}`, `= ${fr(`${TH.donnee(n)} × 8,31 × ${fmt(th + K0)}`, `${TH.donnee(VL)} × 10<sup>−3</sup>`)}`, `≈ ${sci(P, 2)} Pa`]) }] },
+      parties: [{ type: 'sci', q: 'Calcule la pression P du gaz.', label: 'P =', valeur: P, unite: 'Pa' + CALC, rel: .02,
+        diag: v => (proche(v, P / 1e3, .03) ? 'Le volume doit être en m<sup>3</sup> : 1 L = 10<sup>−3</sup> m<sup>3</sup>.' : proche(v, n * R * th / (VL * 1e-3), .03) ? 'La température doit être en kelvins : T = θ + 273,15.' : th === 0 && Math.abs(v) < 1 ? 'La température doit être en kelvins : 0 °C = 273 K.' : `P = ${fr('nRT', 'V')}, en unités SI.`),
+        solution: demo([`V = ${TH.donnee(VL)} × 10<sup>−3</sup> m<sup>3</sup> ; T = ${fmt(th + K0)} K`, `P = ${fr('nRT', 'V')}`, `= ${fr(`${TH.donnee(n)} × 8,31 × ${fmt(th + K0)}`, `${TH.donnee(VL)} × 10<sup>−3</sup>`)}`, `≈ ${sci(P, 2)} Pa`]) }] },
   ]);
   return carte;
 }
@@ -80,23 +80,23 @@ function etape1(c_) {
 /* ---------- 2. Isoler une grandeur ---------- */
 function etape2(c_) {
   const carte = c_.carte('2. Isoler P, V, n ou T');
-  c_.ajouter(carte, `<div class="cours-bloc"><p>Pour calculer une grandeur, on l'isole d'abord dans P V = n R T, en faisant <b>la même opération sur les deux membres</b>.</p></div>
+  c_.ajouter(carte, `<div class="cours-bloc"><p>Pour calculer une grandeur, on l'isole d'abord dans P V = n R T, en faisant <b>la même opération sur les deux membres</b>.</p></div>
     <p class="er-consigne">Suis la démonstration, étape par étape.</p>`);
   const zone = c_.ajouter(carte, '');
   EQ.demo(zone, {
     etapes: DEMO_T, g: G,
     onFini: () => {
-      c_.ajouter(carte, `<div class="cle"><p class="crs-formule">T = ${fr('PV', 'nR')} &nbsp; ; &nbsp; V = ${fr('nRT', 'P')} &nbsp; ; &nbsp; n = ${fr('PV', 'RT')}</p></div>
-        ${exemple(`<p>0,089 mol d'hélium sous 1,1 × 10<sup>5</sup> Pa occupent 3,0 L. Quelle est leur température ?</p>${demo([`T = ${fr('PV', 'nR')}`, `= ${fr('1,1 × 10<sup>5</sup> × 3,0 × 10<sup>−3</sup>', '0,089 × 8,31')}`, `≈ ${c('446 K')}`])}`)}`);
+      c_.ajouter(carte, `<div class="cle"><p class="crs-formule">T = ${fr('PV', 'nR')} &nbsp; ; &nbsp; V = ${fr('nRT', 'P')} &nbsp; ; &nbsp; n = ${fr('PV', 'RT')}</p></div>
+        ${exemple(`<p>0,089 mol d'hélium sous 1,1 × 10<sup>5</sup> Pa occupent 3,0 L. Quelle est leur température ?</p>${demo([`T = ${fr('PV', 'nR')}`, `= ${fr('1,1 × 10<sup>5</sup> × 3,0 × 10<sup>−3</sup>', '0,089 × 8,31')}`, `≈ ${c('446 K')}`])}`)}`);
       const cible = hasard(['V', 'n']);
       const [n, P, VL] = hasard([[0.050, 1.0e5, 1.2], [0.20, 2.0e5, 2.5], [0.10, 1.5e5, 1.8]]);
       const T = P * VL * 1e-3 / (n * R);
       c_.aToi(carte, [
-        { titre: `Isole ${cible}`, enonce: `<p class="er-consigne">Isole ${cible} dans P V = n R T.</p>${MODE_EMPLOI}`, parties: [editeur(cible)] },
+        { titre: `Isole ${cible}`, enonce: `<p class="er-consigne">Isole ${cible} dans P V = n R T.</p>${MODE_EMPLOI}`, parties: [editeur(cible)] },
         { titre: 'Calcule la température', enonce: `<p>${TH.donnee(n)} mol de gaz occupent ${TH.donnee(VL)} L sous une pression de ${sci(P, 2)} Pa.</p>`,
-          parties: [{ type: 'nombre', q: 'Calcule la température T du gaz, en kelvins.', label: 'T =', valeur: T, rel: .02, unite: 'K' + CALC, signe: false,
-            diag: v => (proche(v, T * 1e3, .03) ? 'Le volume doit être en m<sup>3</sup>.' : proche(v, T - K0, .03) ? 'Tu as donné θ en °C : la question demande T en K.' : `T = ${fr('PV', 'nR')}, en unités SI.`),
-            solution: demo([`T = ${fr('PV', 'nR')}`, `= ${fr(`${sci(P, 2)} × ${TH.donnee(VL)} × 10<sup>−3</sup>`, `${TH.donnee(n)} × 8,31`)}`, `≈ ${cs(T, 2)} K`]) }] },
+          parties: [{ type: 'nombre', q: 'Calcule la température T du gaz, en kelvins.', label: 'T =', valeur: T, rel: .02, unite: 'K' + CALC, signe: false,
+            diag: v => (proche(v, T * 1e3, .03) ? 'Le volume doit être en m<sup>3</sup>.' : proche(v, T - K0, .03) ? 'Tu as donné θ en °C : la question demande T en K.' : `T = ${fr('PV', 'nR')}, en unités SI.`),
+            solution: demo([`T = ${fr('PV', 'nR')}`, `= ${fr(`${sci(P, 2)} × ${TH.donnee(VL)} × 10<sup>−3</sup>`, `${TH.donnee(n)} × 8,31`)}`, `≈ ${cs(T, 2)} K`]) }] },
       ]);
     },
   });
@@ -108,15 +108,15 @@ function etape3(c_) {
   const carte = c_.carte('3. Limites du modèle, effet d\'un changement');
   c_.ajouter(carte, `<div class="cours-bloc">
       <div class="cle"><p><b>Limites :</b> le modèle du gaz parfait est valable si la <b>pression</b> et la <b>masse volumique</b> ne sont pas trop élevées (les particules restent loin les unes des autres). À 1 bar, c'est le cas.</p></div>
-      <p>Avec PV = nRT, à n constante : si on double T <b>en kelvins</b> à volume constant, P double ; si on double V à température constante, P est divisée par 2.</p>
+      <p>Avec PV = nRT, à n constante : si on double T <b>en kelvins</b> à volume constant, P double ; si on double V à température constante, P est divisée par 2.</p>
     </div>
-    ${exemple(`<p>Un gaz passe de 20 °C à 40 °C à volume constant. Sa pression double-t-elle ?</p>${demo(['T passe de 293 K à 313 K', `> rapport ${fr('313', '293')} ≈ 1,07 :`, `${c('P n\'augmente que de 7 %')} : elle ne double pas`, '> la température doublée doit l\'être en kelvins'])}`)}
+    ${exemple(`<p>Un gaz passe de 20 °C à 40 °C à volume constant. Sa pression double-t-elle ?</p>${demo(['T passe de 293 K à 313 K', `> rapport ${fr('313', '293')} ≈ 1,07 :`, `${c('P n\'augmente que de 7 %')} : elle ne double pas`, '> la température doublée doit l\'être en kelvins'])}`)}
     <div class="ph-lien-app"><p>Pour faire varier P, V, n et T et voir les particules :</p>
       <span class="er-actions" style="margin:0"><a class="btn-small" href="../../gaz-parfait/index.html">Simulateur : gaz parfait ↗</a></span></div>`);
   const cas = hasard([
-    ['On double le volume, à température et quantité de matière constantes. La pression est :', 'd', 'P = nRT/V : V double, donc P est divisée par 2.'],
-    ['On double la température en kelvins, à volume et quantité de matière constants. La pression est :', 'm', 'P = nRT/V : T double, donc P double.'],
-    ['On double la quantité de gaz, à volume et température constants. La pression est :', 'm', 'P = nRT/V : n double, donc P double.']]);
+    ['On double le volume, à température et quantité de matière constantes. La pression est :', 'd', 'P = nRT/V : V double, donc P est divisée par 2.'],
+    ['On double la température en kelvins, à volume et quantité de matière constants. La pression est :', 'm', 'P = nRT/V : T double, donc P double.'],
+    ['On double la quantité de gaz, à volume et température constants. La pression est :', 'm', 'P = nRT/V : n double, donc P double.']]);
   c_.aToi(carte, [
     { titre: 'Prévois', parties: [
       { type: 'choix', q: cas[0], options: [o('m', 'multipliée par 2'), o('d', 'divisée par 2'), o('i', 'inchangée')], bonne: cas[1], indice: cas[2], solution: `<p>${cas[2]}</p>` },
@@ -129,7 +129,7 @@ function etape3(c_) {
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
   c_.ajouter(carte, `<div class="cle"><p>Gaz parfait : particules ponctuelles, sans interaction entre elles (seulement des chocs).</p></div>
-    <div class="cle"><p class="crs-formule">P V = n R T</p><p>P en Pa, V en m<sup>3</sup>, n en mol, T en K, R = 8,31 J·K<sup>−1</sup>·mol<sup>−1</sup>.</p></div>
+    <div class="cle"><p class="crs-formule">P V = n R T</p><p>P en Pa, V en m<sup>3</sup>, n en mol, T en K, R = 8,31 J·K<sup>−1</sup>·mol<sup>−1</sup>.</p></div>
     <div class="cle"><p>Valable pour une pression et une masse volumique pas trop élevées.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1c_cours.html">Cours suivant : volume molaire et masse volumique →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#pvnrt">Fiche récapitulative</a></div>`);

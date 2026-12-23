@@ -20,23 +20,23 @@
   const SITUATIONS = [
     { id: 'glacon', nom: 'Glaçon', systeme: 'glaçon', texte: 'Un glaçon à −10 °C est posé dans un verre d\'eau à 20 °C (il ne fond pas encore). Système : le glaçon.',
       e: [{ avec: 'eau', nom: 'Q', type: 'Q', recu: true, pourquoi: 'L\'eau est plus chaude que le glaçon : elle lui cède de l\'énergie par transfert thermique.' }],
-      bilans: [['a', 'ΔU = Q > 0'], ['b', 'ΔU = W + Q, W > 0'], ['c', 'ΔU = Q < 0']], bonne: 'a', diagB: 'Pas de travail ; le glaçon reçoit Q > 0 : sa température monte.' },
+      bilans: [['a', 'ΔU = Q > 0'], ['b', 'ΔU = W + Q, W > 0'], ['c', 'ΔU = Q < 0']], bonne: 'a', diagB: 'Pas de travail ; le glaçon reçoit Q > 0 : sa température monte.' },
     { id: 'frigo', nom: 'Réfrigérateur', systeme: 'fluide', texte: 'Le fluide d\'un réfrigérateur décrit un cycle : le compresseur le fait circuler, il prend de l\'énergie aux aliments froids et en donne à l\'air de la cuisine. Système : le fluide, sur un cycle.',
       e: [{ avec: 'aliments', nom: 'Qf', type: 'Q', recu: true, pourquoi: 'Le fluide, très froid, prend de l\'énergie aux aliments : transfert thermique reçu.' },
         { avec: 'cuisine', nom: 'Qc', type: 'Q', recu: false, pourquoi: 'Le fluide, chaud après la compression, cède de l\'énergie à la cuisine (grille à l\'arrière).' },
         { avec: 'compresseur', nom: 'W', type: 'W', recu: true, pourquoi: 'Le compresseur fournit un travail au fluide.' }],
-      bilans: [['a', `ΔU = W + ${ind('Qf')} + ${ind('Qc')} = 0`], ['b', `ΔU = W + ${ind('Qf')} + ${ind('Qc')} > 0`], ['c', `ΔU = ${ind('Qf')} + ${ind('Qc')} = 0`]], bonne: 'a', diagB: 'Sur un cycle, le fluide revient dans le même état : ΔU = 0, et les trois échanges comptent.' },
+      bilans: [['a', `ΔU = W + ${ind('Qf')} + ${ind('Qc')} = 0`], ['b', `ΔU = W + ${ind('Qf')} + ${ind('Qc')} > 0`], ['c', `ΔU = ${ind('Qf')} + ${ind('Qc')} = 0`]], bonne: 'a', diagB: 'Sur un cycle, le fluide revient dans le même état : ΔU = 0, et les trois échanges comptent.' },
     { id: 'bouilloire', nom: 'Bouilloire', systeme: 'eau', texte: 'Dans une bouilloire, la résistance chauffante chauffe l\'eau, qui perd un peu d\'énergie vers l\'air de la pièce à travers la paroi. Système : l\'eau.',
       e: [{ avec: 'résistance', nom: 'Q1', type: 'Q', recu: true, pourquoi: 'La résistance est plus chaude que l\'eau : transfert thermique vers l\'eau. (Le travail électrique est reçu par la résistance, pas par l\'eau.)' },
         { avec: 'air', nom: 'Q2', type: 'Q', recu: false, pourquoi: 'L\'eau chaude cède un peu d\'énergie à l\'air plus froid.' }],
-      bilans: [['a', `ΔU = ${ind('Q1')} + ${ind('Q2')} > 0`], ['b', `ΔU = W + ${ind('Q1')}`], ['c', `ΔU = ${ind('Q1')} − ${ind('Q2')}`]], bonne: 'a', diagB: `On additionne les échanges avec leur signe (${ind('Q2')} est déjà négatif) ; l'eau chauffe : ΔU > 0.` },
+      bilans: [['a', `ΔU = ${ind('Q1')} + ${ind('Q2')} > 0`], ['b', `ΔU = W + ${ind('Q1')}`], ['c', `ΔU = ${ind('Q1')} − ${ind('Q2')}`]], bonne: 'a', diagB: `On additionne les échanges avec leur signe (${ind('Q2')} est déjà négatif) ; l'eau chauffe : ΔU > 0.` },
     { id: 'piece', nom: 'Pièce métallique', systeme: 'pièce', texte: 'Une pièce métallique sortie d\'un four refroidit à l\'air libre. Système : la pièce.',
       e: [{ avec: 'air', nom: 'Q', type: 'Q', recu: false, pourquoi: 'La pièce, plus chaude que l\'air, lui cède de l\'énergie par transfert thermique.' }],
-      bilans: [['a', 'ΔU = Q < 0'], ['b', 'ΔU = Q > 0'], ['c', 'ΔU = 0']], bonne: 'a', diagB: 'La pièce perd de l\'énergie : ΔU = Q < 0, sa température baisse.' },
+      bilans: [['a', 'ΔU = Q < 0'], ['b', 'ΔU = Q > 0'], ['c', 'ΔU = 0']], bonne: 'a', diagB: 'La pièce perd de l\'énergie : ΔU = Q < 0, sa température baisse.' },
     { id: 'piston', nom: 'Gaz comprimé', systeme: 'gaz', texte: 'On enfonce le piston d\'une pompe à vélo bouchée : le gaz s\'échauffe et cède un peu d\'énergie à l\'air ambiant à travers le corps de pompe. Système : le gaz.',
       e: [{ avec: 'piston', nom: 'W', type: 'W', recu: true, pourquoi: 'Le piston pousse le gaz : il lui fournit un travail.' },
         { avec: 'air', nom: 'Q', type: 'Q', recu: false, pourquoi: 'Le gaz, échauffé, cède de l\'énergie à l\'air plus froid.' }],
-      bilans: [['a', 'ΔU = W + Q'], ['b', 'ΔU = W − Q'], ['c', 'ΔU = Q']], bonne: 'a', diagB: 'Premier principe : ΔU = W + Q, chaque échange avec son signe (ici Q < 0).' },
+      bilans: [['a', 'ΔU = W + Q'], ['b', 'ΔU = W − Q'], ['c', 'ΔU = Q']], bonne: 'a', diagB: 'Premier principe : ΔU = W + Q, chaque échange avec son signe (ici Q < 0).' },
   ];
 
   function simAtelier(zone) {
@@ -151,7 +151,7 @@
     };
 
     const D = TH.defis($('zoneDefis'), SITUATIONS.map((s, i) => ({ t: `<b>${s.nom}</b> : place les flèches, donne les signes et écris le bilan.`, ok: r => r[i], preparer: () => choisir(i) })), {
-      bilan: 'Les cinq bilans sont justes : une flèche par échange, reçu > 0, cédé < 0, et ΔU = W + Q.',
+      bilan: 'Les cinq bilans sont justes : une flèche par échange, reçu > 0, cédé < 0, et ΔU = W + Q.',
     });
     if (window.ResizeObserver) new ResizeObserver(dessin).observe(C_.fig); else addEventListener('resize', dessin);
     choisir(0);

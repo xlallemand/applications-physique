@@ -22,13 +22,13 @@
 
   function simTasse(zone) {
     const bilan = `<div class="th-bilan">
-      <div class="cle"><p>Loi de Newton : <span class="th-nobr">Φ${NB}=${NB}hS(${Tth}${NB}−${NB}T)</span>. Équation : <span class="th-nobr">${TH.dd('T')} + ${fr('T', 'τ')} = ${fr(Tth, 'τ')}</span>.</p></div>
+      <div class="cle"><p>Loi de Newton : <span class="th-nobr">Φ${NB}=${NB}hS(${Tth}${NB}−${NB}T)</span>. Équation : <span class="th-nobr">${TH.dd('T')} + ${fr('T', 'τ')} = ${fr(Tth, 'τ')}</span>.</p></div>
       <div class="cle"><p><span class="th-nobr">T${NB}=${NB}(${T0}${NB}−${NB}${Tth})${ex('−t/τ')}${NB}+${NB}${Tth}</span> avec <span class="th-nobr">τ${NB}=${NB}${fr('m c', 'h S')}</span> : la température tend vers ${Tth}.</p></div>
       <div class="cle"><p>τ se lit où la tangente à l'origine coupe l'asymptote, ou quand 63 % de l'écart est parcouru. Plus h ou S est grand, plus τ est petit : on refroidit plus vite en soufflant (h) ou en versant dans une assiette (S).</p></div></div>`;
     const C_ = TH.cadre(zone, {
       badge: 'MODULE 5 · SIMULATEUR', titre: 'Refroidissement d\'une tasse',
       bande: '<div class="th-bande" data-a="valeurs" aria-live="polite"></div>',
-      bas: `<div class="th-anim-ctrl"><button type="button" class="btn-primary" data-a="lecture">▶ Lecture</button><button type="button" class="btn-secondary" data-a="zero">↺ t = 0</button>
+      bas: `<div class="th-anim-ctrl"><button type="button" class="btn-primary" data-a="lecture">▶ Lecture</button><button type="button" class="btn-secondary" data-a="zero">↺ t = 0</button>
         <span class="th-seg" data-a="vitesse" role="group" aria-label="Vitesse">${[1, 4].map(v => `<button type="button" data-k="${v}" aria-pressed="${v === 1}">×${v}</button>`).join('')}</span></div>`,
       onglets: [
         { id: 'reg', nom: 'Réglages', sections: ['reg'] },
@@ -44,7 +44,7 @@
             ${TH.reglage({ id: 'h', nom: 'h (convection)', min: 5, max: 100, pas: 1, val: 15 })}
             ${TH.reglage({ id: 'S', nom: 'surface S', min: 100, max: 1000, pas: 10, val: 300 })}</div>
           <span class="th-lab">Matière</span><div class="th-seg" data-a="mat" role="group" aria-label="Matière">${Object.keys(MAT).map(k => `<button type="button" data-k="${k}" aria-pressed="${k === 'eau'}">${MAT[k][0]}</button>`).join('')}</div>
-          <p class="th-p th-petit">h : air calme ≈ 10, on souffle ≈ 30 à 50, eau froide ≈ 100 (W·m<sup>−2</sup>·K<sup>−1</sup>). S : surface d'échange avec l'air.</p>` },
+          <p class="th-p th-petit">h : air calme ≈ 10, on souffle ≈ 30 à 50, eau froide ≈ 100 (W·m<sup>−2</sup>·K<sup>−1</sup>). S : surface d'échange avec l'air.</p>` },
         { id: 'aff', html: `<label class="th-cocher"><input type="checkbox" data-a="tan" checked> Tangente à l'origine</label>
           <label class="th-cocher"><input type="checkbox" data-a="p63"> 63 % de l'écart</label>
           <label class="th-cocher"><input type="checkbox" data-a="ancien" checked> Ancienne courbe (tirets)</label>
@@ -109,7 +109,7 @@
       s += tg(gx + gw, gy + gh + 30, 't (min)', { a: 'end', t: 12, c: ENCRE }) + tg(gx + 6, gy + 12, 'θ (°C)', { t: 12, c: ENCRE });
       const courbe = (a, b, ta, jusqu, attrs) => { let d = ''; const n = 160; for (let j = 0; j <= n; j++) { const t = jusqu * j / n; d += (j ? 'L' : 'M') + f1(X(Math.min(t, ts))) + ' ' + f1(Y(TH.newton(a, b, ta, t))); } return `<path d="${d}" fill="none" ${attrs}/>`; };
       if (st.ancien && st.vieux) s += courbe(st.vieux.T0, st.vieux.Tth, st.vieux.tau, Math.min(ts, 5 * st.vieux.tau), `stroke="${ENCRE3}" stroke-width="1.6" stroke-dasharray="5 4"`);
-      s += `<line x1="${gx}" y1="${f1(Y(st.Tth))}" x2="${gx + gw}" y2="${f1(Y(st.Tth))}" stroke="${COUL.Tth}" stroke-width="1.4" stroke-dasharray="6 4"/>` + tg(gx + gw - 4, Y(st.Tth) + (st.T0 > st.Tth ? 15 : -6), `T${'<tspan font-size="9" dy="3">th</tspan><tspan dy="-3"></tspan>'} = ${fmt(st.Tth)} °C`, { a: 'end', t: 11.5, c: COUL.Tth });
+      s += `<line x1="${gx}" y1="${f1(Y(st.Tth))}" x2="${gx + gw}" y2="${f1(Y(st.Tth))}" stroke="${COUL.Tth}" stroke-width="1.4" stroke-dasharray="6 4"/>` + tg(gx + gw - 4, Y(st.Tth) + (st.T0 > st.Tth ? 15 : -6), `T${'<tspan font-size="9" dy="3">th</tspan><tspan dy="-3"></tspan>'} = ${fmt(st.Tth)} °C`, { a: 'end', t: 11.5, c: COUL.Tth });
       const ta = tau(), cache = st.mode === 'trouver';
       if (st.tan && st.T0 !== st.Tth) {
         const tf = Math.min(ts, ta * 1.25, ta * (st.T0 > st.Tth ? st.T0 - y0 : y1 - st.T0) / Math.abs(st.T0 - st.Tth));   // la tangente reste dans le cadre
@@ -125,12 +125,12 @@
       const Tn = T(fin);
       s += `<circle cx="${f1(X(fin))}" cy="${f1(Y(Tn))}" r="5" fill="${COUL.T}"/>`;
       // tasse et thermomètre
-      if (large) s += `<g transform="translate(${f1(wT / 2 - 62)},${f1(H / 2 - 80)})">${TH.tasse(Tn)}</g>` + tg(wT / 2, H / 2 + 70, `${fmt(Tn, 1)} °C`, { a: 'middle', t: 18, c: COUL.T, g: 800 }) + tg(wT / 2, H / 2 + 90, `t = ${min(fin)}`, { a: 'middle', t: 13 });
+      if (large) s += `<g transform="translate(${f1(wT / 2 - 62)},${f1(H / 2 - 80)})">${TH.tasse(Tn)}</g>` + tg(wT / 2, H / 2 + 70, `${fmt(Tn, 1)} °C`, { a: 'middle', t: 18, c: COUL.T, g: 800 }) + tg(wT / 2, H / 2 + 90, `t = ${min(fin)}`, { a: 'middle', t: 13 });
       fig.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="th-sim-svg" role="img" aria-label="Courbe de la température de la tasse en fonction du temps, de ${fmt(st.T0)} °C vers ${fmt(st.Tth)} °C">${s}</svg>`;
     }
     function maj() {
       const ta = tau(), fin = st.joue || st.pause != null || st.t > 0 ? st.t : tMax();
-      $('valeurs').innerHTML = `<span>τ = ${fr('mc', 'hS')} = <b>${st.mode === 'trouver' ? '?' : min(ta)}</b></span><span>t = <b>${min(fin)}</b></span><span>θ = <b>${fmt(T(fin), 1)}${NB}°C</b></span><span>Φ = <b>${fmt(st.h * st.S * 1e-4 * (st.Tth - T(fin)), 1)}${NB}W</b></span>`;
+      $('valeurs').innerHTML = `<span>τ = ${fr('mc', 'hS')} = <b>${st.mode === 'trouver' ? '?' : min(ta)}</b></span><span>t = <b>${min(fin)}</b></span><span>θ = <b>${fmt(T(fin), 1)}${NB}°C</b></span><span>Φ = <b>${fmt(st.h * st.S * 1e-4 * (st.Tth - T(fin)), 1)}${NB}W</b></span>`;
       dessin();
       D.verifier(etat());
     }
@@ -145,26 +145,26 @@
       { t: 'Passe en mode « τ à trouver » (onglet Affichage) et <b>lis τ</b> avec la tangente à l\'origine. Écris τ en minutes :', ok: e => e.lu === true },
       { t: 'Lance l\'évolution et <b>mets en pause</b> quand la température a parcouru 63 % de l\'écart : t vaut alors τ (à 5 % près).', ok: e => e.pause != null && Math.abs(e.pause - e.tau) <= .05 * e.tau,
         preparer: () => { C_.onglet('aff'); C_.message('Coche « 63 % de l\'écart », puis ▶ Lecture et ❚❚ Pause quand le point atteint la ligne.'); } },
-      { t: `Au <b>congélateur</b> (${Tth} = −18 °C), une tasse d'eau à 23 °C : calcule au bout de combien de temps elle atteint 0 °C (avant de geler), puis vérifie sur la courbe. Écris t en minutes :`, ok: e => e.lu2 === true },
+      { t: `Au <b>congélateur</b> (${Tth} = −18 °C), une tasse d'eau à 23 °C : calcule au bout de combien de temps elle atteint 0 °C (avant de geler), puis vérifie sur la courbe. Écris t en minutes :`, ok: e => e.lu2 === true },
     ];
     const D = TH.defis($('zoneDefis'), DEFIS, {
-      bilan: 'Tous les défis sont réussis : τ = mc/(hS) fixe la rapidité de l\'évolution, T tend toujours vers T<sub>th</sub>.',
+      bilan: 'Tous les défis sont réussis : τ = mc/(hS) fixe la rapidité de l\'évolution, T tend toujours vers T<sub>th</sub>.',
       apres(i, z) {
         if (i !== 2 && i !== 4) return;
         if (D && D.faits[i]) return;
-        z.insertAdjacentHTML('beforeend', `<div class="ph-valeur"><span class="ph-lab">${i === 2 ? 'τ' : 't'} =</span><input type="text" class="ph-champ" inputmode="decimal" aria-label="Réponse en minutes"><span class="ph-unite">min</span>${i === 4 ? TH.CALC : ''}<button type="button" class="btn-small" data-ok>Valider</button></div>`);
+        z.insertAdjacentHTML('beforeend', `<div class="ph-valeur"><span class="ph-lab">${i === 2 ? 'τ' : 't'} =</span><input type="text" class="ph-champ" inputmode="decimal" aria-label="Réponse en minutes"><span class="ph-unite">min</span>${i === 4 ? TH.CALC : ''}<button type="button" class="btn-small" data-ok>Valider</button></div>`);
         const inp = z.querySelector('input');
         const valider = () => {
           const v = lire(inp.value);
           if (i === 2) {
             if (st.mode !== 'trouver') { C_.message('Passe d\'abord en mode « τ à trouver » (onglet Affichage).'); return; }
-            if (Math.abs(v * 60 - tau()) <= .08 * tau()) { st.lu = true; C_.message(`Juste : τ = ${min(tau())}.`, 'ok'); maj(); }
-            else C_.message('Lis la date où la tangente à l\'origine coupe l\'asymptote T = T<sub>th</sub> (tirets).', 'refus');
+            if (Math.abs(v * 60 - tau()) <= .08 * tau()) { st.lu = true; C_.message(`Juste : τ = ${min(tau())}.`, 'ok'); maj(); }
+            else C_.message('Lis la date où la tangente à l\'origine coupe l\'asymptote T = T<sub>th</sub> (tirets).', 'refus');
           } else {
-            if (st.Tth !== -18 || st.T0 !== 23) { C_.message(`Règle d'abord ${T0} = 23 °C et ${Tth} = −18 °C.`); return; }
+            if (st.Tth !== -18 || st.T0 !== 23) { C_.message(`Règle d'abord ${T0} = 23 °C et ${Tth} = −18 °C.`); return; }
             const t = tau() * Math.log(41 / 18);
-            if (Math.abs(v * 60 - t) <= .03 * t) { st.lu2 = true; C_.message(`Juste : t = τ ln(41/18) ≈ ${min(t)}.`, 'ok'); maj(); }
-            else C_.message('t = τ ln((T<sub>0</sub> − T<sub>th</sub>)/(T − T<sub>th</sub>)) avec T = 0 °C ; τ est affiché en minutes.', 'refus');
+            if (Math.abs(v * 60 - t) <= .03 * t) { st.lu2 = true; C_.message(`Juste : t = τ ln(41/18) ≈ ${min(t)}.`, 'ok'); maj(); }
+            else C_.message('t = τ ln((T<sub>0</sub> − T<sub>th</sub>)/(T − T<sub>th</sub>)) avec T = 0 °C ; τ est affiché en minutes.', 'refus');
           }
         };
         z.querySelector('[data-ok]').onclick = valider;

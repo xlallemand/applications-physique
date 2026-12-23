@@ -53,7 +53,7 @@
         s += `<text x="${xC + 10}" y="${yy + 5}" class="th-ech-val${fort ? ' fort' : ''}">${fmt(v)} °C</text>`;
         if (nom) s += `<text x="${(xK + xC) / 2}" y="${yy - 6}" text-anchor="middle" class="th-ech-nom">${nom}</text>`;
       });
-      return `<svg viewBox="0 0 ${W} ${h}" width="${W}" height="${h}" role="img" aria-label="Échelles Kelvin et Celsius côte à côte : 0 K = −273,15 °C ; 273,15 K = 0 °C ; 373,15 K = 100 °C">${s}</svg>`;
+      return `<svg viewBox="0 0 ${W} ${h}" width="${W}" height="${h}" role="img" aria-label="Échelles Kelvin et Celsius côte à côte : 0 K = −273,15 °C ; 273,15 K = 0 °C ; 373,15 K = 100 °C">${s}</svg>`;
     });
   }
 
@@ -198,7 +198,7 @@
       <button type="button" class="th-ex-pas" data-k="${cle}" data-p="1" aria-label="${nom} : augmenter">+</button></div>`;
     d.innerHTML = `<div class="th-ex-fig"></div><div class="th-ex-res" aria-live="polite"></div>
       <div class="th-ex-cmd">${reglage('e', 'Épaisseur e')}${reglage('S', 'Surface S')}${reglage('Tc', 'Côté chaud')}${reglage('Tf', 'Côté froid')}</div>
-      ${fixe.indexOf('mat') !== -1 ? '' : `<div class="th-ex-mats" role="group" aria-label="Matériau de la paroi">${mats.map(m => `<button type="button" class="th-ex-mat" data-m="${m}">${MATERIAUX[m].nom}<small>λ = ${fmt(MATERIAUX[m].lam)}</small></button>`).join('')}</div>`}`;
+      ${fixe.indexOf('mat') !== -1 ? '' : `<div class="th-ex-mats" role="group" aria-label="Matériau de la paroi">${mats.map(m => `<button type="button" class="th-ex-mat" data-m="${m}">${MATERIAUX[m].nom}<small>λ = ${fmt(MATERIAUX[m].lam)}</small></button>`).join('')}</div>`}`;
     zone.appendChild(d);
     const figZ = d.querySelector('.th-ex-fig'), res = d.querySelector('.th-ex-res');
     const bVal = api && o.cible ? boutonValider(zone) : null;
@@ -216,7 +216,7 @@
       const ep = 10 + et.e * 100 / 50 * Math.max(60, W - 210);       // largeur du mur à l'écran (proportionnelle à e)
       const xm = (W - ep) / 2;
       const mur = `<rect x="${f1(xm)}" y="18" width="${f1(ep)}" height="${H - 46}" class="th-ex-mur m-${MATERIAUX[et.mat].motif}"/>`;
-      let s = `<text x="${f1(xm + ep / 2)}" y="${H - 12}" text-anchor="middle" class="th-ex-t">${MATERIAUX[et.mat].nom} · e = ${fmt(Math.round(et.e * 100))} cm</text>`;
+      let s = `<text x="${f1(xm + ep / 2)}" y="${H - 12}" text-anchor="middle" class="th-ex-t">${MATERIAUX[et.mat].nom} · e = ${fmt(Math.round(et.e * 100))} cm</text>`;
       s += `<text x="10" y="30" class="th-ex-t">côté chaud</text><text x="10" y="50" class="th-ex-tv">${fmt(et.Tc)} °C</text>`;
       s += `<text x="${W - 10}" y="30" text-anchor="end" class="th-ex-t">côté froid</text><text x="${W - 10}" y="50" text-anchor="end" class="th-ex-tv">${fmt(et.Tf)} °C</text>`;
       const w = c.phi * k0, trop = w > 44, ww = Math.max(1.5, Math.min(44, w));
@@ -230,8 +230,8 @@
       const v = (cle, x) => { const y = d.querySelector(`[data-v="${cle}"]`); if (y) y.innerHTML = x; };
       v('e', `${fmt(Math.round(et.e * 100))} cm`); v('S', `${fmt(et.S)} m<sup>2</sup>`); v('Tc', `${fmt(et.Tc)} °C`); v('Tf', `${fmt(et.Tf)} °C`);
       d.querySelectorAll('.th-ex-mat').forEach(b => { const on = b.dataset.m === et.mat; b.classList.toggle('actif', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-      res.innerHTML = `<span>λ = <b>${fmt(c.lam)}</b> W·m<sup>−1</sup>·K<sup>−1</sup></span><span>R<sub>th</sub> = ${fr('e', 'λ S')} = <b>${cs(c.R, 3)}</b> K·W<sup>−1</sup></span>` +
-        `<span>T<sub>c</sub> − T<sub>f</sub> = <b>${fmt(c.dT)}</b> K</span><span>Φ = ${fr('T<sub>c</sub> − T<sub>f</sub>', 'R<sub>th</sub>')} = <b>${cs(c.phi, 3)}</b> W</span>`;
+      res.innerHTML = `<span>λ = <b>${fmt(c.lam)}</b> W·m<sup>−1</sup>·K<sup>−1</sup></span><span>R<sub>th</sub> = ${fr('e', 'λ S')} = <b>${cs(c.R, 3)}</b> K·W<sup>−1</sup></span>` +
+        `<span>T<sub>c</sub> − T<sub>f</sub> = <b>${fmt(c.dT)}</b> K</span><span>Φ = ${fr('T<sub>c</sub> − T<sub>f</sub>', 'R<sub>th</sub>')} = <b>${cs(c.phi, 3)}</b> W</span>`;
     }
     d.querySelectorAll('.th-ex-pas').forEach(b => {
       b.onclick = () => {
@@ -308,8 +308,8 @@
       s += `<ellipse cx="${f1(xd)}" cy="${cy}" rx="14" ry="${r}" fill="#f3f1ec" stroke="${ENCRE2}" stroke-width="1.4"/>`;
       s += fl(xd, cy, xd, cy - r + 2, ENCRE, { ep: 1.4, lt: 7 }) + t(xd + 18, cy - r / 2, 'R<tspan font-size="9" dy="3">T</tspan>', { t: 13, c: ENCRE, g: 800 });
       s += rayons(L - 6, xd + 18, [cy - 50, cy - 25, cy, cy + 25, cy + 50], COUL.soleil);
-      s += t(L - 6, 20, 'rayonnement solaire', { a: 'end', t: 11.5, c: ENCRE2 }) + t(L - 6, 36, 'p<tspan font-size="9" dy="3">s</tspan><tspan dy="-3"> = 1,36 × 10³ W·m⁻²</tspan>', { a: 'end', t: 12, c: ENCRE, g: 700 });
-      s += t(xd, H - 6, 'disque S = πR<tspan font-size="9" dy="3">T</tspan><tspan dy="-3">²</tspan>', { a: 'middle', t: 12, c: ENCRE, g: 700 }) + t(cx, H - 6, 'Terre', { a: 'middle', t: 12, c: ENCRE, g: 700 });
+      s += t(L - 6, 20, 'rayonnement solaire', { a: 'end', t: 11.5, c: ENCRE2 }) + t(L - 6, 36, 'p<tspan font-size="9" dy="3">s</tspan><tspan dy="-3"> = 1,36 × 10³ W·m⁻²</tspan>', { a: 'end', t: 12, c: ENCRE, g: 700 });
+      s += t(xd, H - 6, 'disque S = πR<tspan font-size="9" dy="3">T</tspan><tspan dy="-3">²</tspan>', { a: 'middle', t: 12, c: ENCRE, g: 700 }) + t(cx, H - 6, 'Terre', { a: 'middle', t: 12, c: ENCRE, g: 700 });
       return `<svg viewBox="0 0 ${L} ${H}" width="${L}" height="${H}" class="th-figure th-fig-nat" class="th-figure th-fig-nat" role="img" aria-label="Le rayonnement solaire arrive sur la Terre comme sur un disque de rayon R_T perpendiculaire aux rayons">${s}</svg>`;
     });
   }
@@ -320,7 +320,7 @@
       s += `<path d="M${f1(cx - r)},${cy} a${r},18 0 0,0 ${2 * r},0" fill="none" stroke="${ENCRE2}" stroke-width="1" stroke-dasharray="4 3"/>`;
       // la Terre tourne : la puissance reçue se répartit sur toute la sphère
       s += `<path d="M${f1(cx - 22)},${cy - r - 10} q22,-14 44,0" fill="none" stroke="${ENCRE}" stroke-width="1.6"/>` + fl(cx + 18, cy - r - 12, cx + 24, cy - r - 8, ENCRE, { ep: 1.6, lt: 7 });
-      s += t(cx, H - 4, 'surface S = 4πR<tspan font-size="9" dy="3">T</tspan><tspan dy="-3">²</tspan>', { a: 'middle', t: 12, c: ENCRE, g: 700 });
+      s += t(cx, H - 4, 'surface S = 4πR<tspan font-size="9" dy="3">T</tspan><tspan dy="-3">²</tspan>', { a: 'middle', t: 12, c: ENCRE, g: 700 });
       s += rayons(L - 6, cx + r + 14, [cy - 40, cy, cy + 40], COUL.soleil) + t(L - 6, 22, 'P<tspan font-size="9" dy="3">T</tspan>', { a: 'end', t: 13, c: ENCRE, g: 800 });
       return `<svg viewBox="0 0 ${L} ${H}" width="${L}" height="${H}" class="th-figure th-fig-nat" class="th-figure th-fig-nat" role="img" aria-label="La Terre tourne sur elle-même : la puissance reçue se répartit sur toute la surface de la sphère, 4πR_T²">${s}</svg>`;
     });

@@ -18,7 +18,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 5 · COURS 1 / 3</span>
+    <span class="er-badge">MODULE 5 · COURS 1 / 3</span>
     <h2 class="er-titre">Loi de Newton et équation différentielle</h2>
     <p class="er-contexte">Une tasse de café refroidit vite au début, puis de plus en plus lentement. La loi de Newton décrit ce transfert par convection et conduit à une équation différentielle, comme pour le circuit RC.</p>
   </div>
@@ -41,18 +41,18 @@ function etape1(c_) {
   const carte = c_.carte('1. La loi de Newton');
   c_.ajouter(carte, `<div class="cours-bloc">
       <p><b>Hypothèses</b> : un système <b>incompressible</b>, de température T uniforme, échange de l'énergie avec un <b>thermostat</b> : un fluide (l'air de la pièce, l'eau d'un bain) dont la température ${Tth} reste constante. Le transfert se fait par <b>convection</b>.</p>
-      <div class="cle"><p class="crs-formule">Φ = h S (${Tth} − T)</p>
+      <div class="cle"><p class="crs-formule">Φ = h S (${Tth} − T)</p>
         <p>Φ : flux thermique <b>reçu</b> par le système, en W ; h : coefficient d'échange convectif en ${UNITES.h} ; S : surface d'échange en m<sup>2</sup>.</p>
         <p>Loi <b>phénoménologique</b> : établie par l'expérience. Si T > ${Tth}, Φ < 0 : le système cède de l'énergie et refroidit.</p></div>
     </div>
-    ${exemple(`<p>Une tasse à 70 °C dans une pièce à 20 °C ; h S = 0,50 W·K<sup>−1</sup>.</p>${demo([`Φ = h S (${Tth} − T)`, '= 0,50 × (20 − 70)', `= ${c('−25 W')}`, '> la tasse cède 25 J par seconde à l\'air'])}`)}`);
+    ${exemple(`<p>Une tasse à 70 °C dans une pièce à 20 °C ; h S = 0,50 W·K<sup>−1</sup>.</p>${demo([`Φ = h S (${Tth} − T)`, '= 0,50 × (20 − 70)', `= ${c('−25 W')}`, '> la tasse cède 25 J par seconde à l\'air'])}`)}`);
   const [hS, T, Tt] = hasard([[0.80, 60, 20], [1.5, 5, 22], [0.30, 90, 18], [2.0, -18, 20]]);
   const phi = hS * (Tt - T);
   c_.aToi(carte, [
-    { titre: 'Calcule le flux', enonce: `<p>Un objet à ${fmt(T)} °C est dans un fluide à ${fmt(Tt)} °C ; h S = ${fmt(hS)} W·K<sup>−1</sup>.</p>`, parties: [
-      { type: 'nombre', q: 'Calcule le flux Φ reçu par l\'objet (avec son signe).', label: 'Φ =', valeur: phi, tol: .05, unite: 'W',
-        diag: v => (proche(v, -phi, .01) ? `Attention au signe : Φ = h S (${Tth} − T).` : `Φ = h S (${Tth} − T).`),
-        solution: demo([`Φ = h S (${Tth} − T)`, `= ${fmt(hS)} × (${fmt(Tt)} − ${TH.par(T)})`, `= ${fmt(phi)} W`]) },
+    { titre: 'Calcule le flux', enonce: `<p>Un objet à ${fmt(T)} °C est dans un fluide à ${fmt(Tt)} °C ; h S = ${fmt(hS)} W·K<sup>−1</sup>.</p>`, parties: [
+      { type: 'nombre', q: 'Calcule le flux Φ reçu par l\'objet (avec son signe).', label: 'Φ =', valeur: phi, tol: .05, unite: 'W',
+        diag: v => (proche(v, -phi, .01) ? `Attention au signe : Φ = h S (${Tth} − T).` : `Φ = h S (${Tth} − T).`),
+        solution: demo([`Φ = h S (${Tth} − T)`, `= ${fmt(hS)} × (${fmt(Tt)} − ${TH.par(T)})`, `= ${fmt(phi)} W`]) },
       { type: 'choix', q: 'La température de l\'objet va :', options: [o('m', 'augmenter'), o('d', 'diminuer')], bonne: phi > 0 ? 'm' : 'd',
         indice: 'Φ > 0 : l\'objet reçoit de l\'énergie ; Φ < 0 : il en cède.', solution: `<p>Φ ${phi > 0 ? '> 0 : l\'objet reçoit de l\'énergie, il se réchauffe' : '< 0 : l\'objet cède de l\'énergie, il refroidit'}.</p>` }] },
   ]);
@@ -63,29 +63,29 @@ function etape1(c_) {
 function etape2(c_) {
   const carte = c_.carte('2. L\'équation différentielle, pas à pas');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <p>On applique le premier principe au système pendant une durée Δt très petite, pendant laquelle Φ ne change presque pas. Pas de travail : ΔU = Q = Φ Δt.</p>
-      ${demo(['ΔU = Q', `⟺ m c ΔT = h S (${Tth} − T) Δt`, `⟺ ${fr('ΔT', 'Δt')} = ${fr('h S', 'm c')} (${Tth} − T)`, '> quand Δt tend vers 0, ΔT/Δt devient la dérivée :', `${dd('T')} = ${fr('h S', 'm c')} (${Tth} − T)`, `⟺ ${dd('T')} + ${fr(`T − ${Tth}`, 'τ')} = 0 &nbsp; avec τ = ${fr('m c', 'h S')}`])}
-      <div class="cle"><p class="crs-formule">${dd('T')} + ${fr(`T − ${Tth}`, 'τ')} = 0 &nbsp; ⟺ &nbsp; ${dd('T')} + ${fr('T', 'τ')} = ${fr(Tth, 'τ')}</p>
-        <p>τ = ${fr('m c', 'h S')} : <b>temps caractéristique</b>, en secondes. Plus τ est grand, plus l'évolution est lente.</p></div>
+      <p>On applique le premier principe au système pendant une durée Δt très petite, pendant laquelle Φ ne change presque pas. Pas de travail : ΔU = Q = Φ Δt.</p>
+      ${demo(['ΔU = Q', `⟺ m c ΔT = h S (${Tth} − T) Δt`, `⟺ ${fr('ΔT', 'Δt')} = ${fr('h S', 'm c')} (${Tth} − T)`, '> quand Δt tend vers 0, ΔT/Δt devient la dérivée :', `${dd('T')} = ${fr('h S', 'm c')} (${Tth} − T)`, `⟺ ${dd('T')} + ${fr(`T − ${Tth}`, 'τ')} = 0 &nbsp; avec τ = ${fr('m c', 'h S')}`])}
+      <div class="cle"><p class="crs-formule">${dd('T')} + ${fr(`T − ${Tth}`, 'τ')} = 0 &nbsp; ⟺ &nbsp; ${dd('T')} + ${fr('T', 'τ')} = ${fr(Tth, 'τ')}</p>
+        <p>τ = ${fr('m c', 'h S')} : <b>temps caractéristique</b>, en secondes. Plus τ est grand, plus l'évolution est lente.</p></div>
     </div>
-    ${exemple(`<p>150 g d'eau (c = 4 185 ${UNITES.c}) avec h S = 0,92 W·K<sup>−1</sup> :</p>${demo([`τ = ${fr('m c', 'h S')}`, `= ${fr('0,150 × 4 185', '0,92')}`, `≈ ${c('682 s')}`, '> environ 11 min'])}`)}`);
+    ${exemple(`<p>150 g d'eau (c = 4 185 ${UNITES.c}) avec h S = 0,92 W·K<sup>−1</sup> :</p>${demo([`τ = ${fr('m c', 'h S')}`, `= ${fr('0,150 × 4 185', '0,92')}`, `≈ ${c('682 s')}`, '> environ 11 min'])}`)}`);
   const [mg, cm, h, S] = hasard([[250, 4180, 10, 0.020], [500, 900, 15, 0.050], [80, 4180, 8, 0.010]]);
   const tau = mg * 1e-3 * cm / (h * S);
   c_.aToi(carte, [
     { titre: 'Équation et temps caractéristique', parties: [
-      { type: 'choix', q: 'Quelle équation différentielle vérifie la température T du système ?', options: [o('a', `${dd('T')} + ${fr(`T − ${Tth}`, 'τ')} = 0`), o('b', `${dd('T')} − ${fr(`T − ${Tth}`, 'τ')} = 0`), o('c', `${dd('T')} + τ (T − ${Tth}) = 0`)], bonne: 'a',
-        indice: `${dd('T')} = ${fr('h S', 'm c')} (${Tth} − T) = −${fr('1', 'τ')} (T − ${Tth}).`, solution: `<p>${dd('T')} + ${fr(`T − ${Tth}`, 'τ')} = 0, avec τ = mc/(hS).</p>` },
-      { type: 'nombre', q: `Calcule τ pour m = ${fmt(mg)} g, c = ${fmt(cm)} ${UNITES.c}, h = ${fmt(h)} ${UNITES.h}, S = ${fmt(S)} m<sup>2</sup>.`, label: 'τ =', valeur: tau, rel: .01, unite: 's' + CALC, signe: false,
-        diag: v => (proche(v, tau * 1e3, .02) ? 'La masse doit être en kg.' : proche(v, h * S / (mg * 1e-3 * cm), .02) ? 'C\'est l\'inverse : τ = mc / (hS).' : 'τ = mc / (hS).'),
-        solution: demo([`τ = ${fr('m c', 'h S')}`, `= ${fr(`${fmt(mg * 1e-3)} × ${fmt(cm)}`, `${fmt(h)} × ${fmt(S)}`)}`, `≈ ${sci(tau, 2)} s`]) }] },
+      { type: 'choix', q: 'Quelle équation différentielle vérifie la température T du système ?', options: [o('a', `${dd('T')} + ${fr(`T − ${Tth}`, 'τ')} = 0`), o('b', `${dd('T')} − ${fr(`T − ${Tth}`, 'τ')} = 0`), o('c', `${dd('T')} + τ (T − ${Tth}) = 0`)], bonne: 'a',
+        indice: `${dd('T')} = ${fr('h S', 'm c')} (${Tth} − T) = −${fr('1', 'τ')} (T − ${Tth}).`, solution: `<p>${dd('T')} + ${fr(`T − ${Tth}`, 'τ')} = 0, avec τ = mc/(hS).</p>` },
+      { type: 'nombre', q: `Calcule τ pour m = ${fmt(mg)} g, c = ${fmt(cm)} ${UNITES.c}, h = ${fmt(h)} ${UNITES.h}, S = ${fmt(S)} m<sup>2</sup>.`, label: 'τ =', valeur: tau, rel: .01, unite: 's' + CALC, signe: false,
+        diag: v => (proche(v, tau * 1e3, .02) ? 'La masse doit être en kg.' : proche(v, h * S / (mg * 1e-3 * cm), .02) ? 'C\'est l\'inverse : τ = mc / (hS).' : 'τ = mc / (hS).'),
+        solution: demo([`τ = ${fr('m c', 'h S')}`, `= ${fr(`${fmt(mg * 1e-3)} × ${fmt(cm)}`, `${fmt(h)} × ${fmt(S)}`)}`, `≈ ${sci(tau, 2)} s`]) }] },
   ], 'Ce qu\'il faut retenir →');
   return carte;
 }
 
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p class="crs-formule">Φ = h S (${Tth} − T)</p><p>Loi de Newton (phénoménologique) : flux reçu par convection d'un thermostat à ${Tth}.</p></div>
-    <div class="cle"><p class="crs-formule">${dd('T')} + ${fr(`T − ${Tth}`, 'τ')} = 0 &nbsp; ; &nbsp; τ = ${fr('m c', 'h S')}</p><p>À savoir établir : ΔU = Φ Δt sur une durée très petite.</p></div>
+  c_.ajouter(carte, `<div class="cle"><p class="crs-formule">Φ = h S (${Tth} − T)</p><p>Loi de Newton (phénoménologique) : flux reçu par convection d'un thermostat à ${Tth}.</p></div>
+    <div class="cle"><p class="crs-formule">${dd('T')} + ${fr(`T − ${Tth}`, 'τ')} = 0 &nbsp; ; &nbsp; τ = ${fr('m c', 'h S')}</p><p>À savoir établir : ΔU = Φ Δt sur une durée très petite.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_5b_cours.html">Cours suivant : solution et τ →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_5.html#equation">Fiche récapitulative</a></div>`);
   return carte;

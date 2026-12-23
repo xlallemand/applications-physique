@@ -25,21 +25,21 @@ document.getElementById('fiche').innerHTML = `
   <section class="er-card" id="echelles">
     <h3 class="cours-titre">Deux échelles pour décrire un gaz</h3>
     <div class="cle"><p>Pression P ↔ chocs des particules sur la paroi ; température T ↔ agitation des particules ; masse volumique ρ ↔ masse et nombre de particules par unité de volume.</p></div>
-    <div class="cle"><p class="som-formule">T = θ + 273,15</p><p>T en K, θ en °C ; zéro absolu 0 K = −273,15 °C (plus aucune agitation). Un écart de température a la même valeur en K et en °C.</p></div>
-    <div class="cle"><p class="som-formule">1 bar = 10<sup>5</sup> Pa &nbsp; ; &nbsp; 1 hPa = 10<sup>2</sup> Pa</p></div>
+    <div class="cle"><p class="som-formule">T = θ + 273,15</p><p>T en K, θ en °C ; zéro absolu 0 K = −273,15 °C (plus aucune agitation). Un écart de température a la même valeur en K et en °C.</p></div>
+    <div class="cle"><p class="som-formule">1 bar = 10<sup>5</sup> Pa &nbsp; ; &nbsp; 1 hPa = 10<sup>2</sup> Pa</p></div>
   </section>
 
   <section class="er-card" id="pvnrt">
     <h3 class="cours-titre">Équation d'état du gaz parfait</h3>
     <div class="cle"><p>Gaz parfait : particules ponctuelles, sans interaction entre elles (seulement des chocs). Valable si P et ρ ne sont pas trop élevées.</p></div>
-    <div class="cle"><p class="som-formule">P V = n R T</p><p>P en Pa, V en m<sup>3</sup> (1 L = 10<sup>−3</sup> m<sup>3</sup>), n en mol, T en K ; R = 8,31 J·K<sup>−1</sup>·mol<sup>−1</sup>.</p>
-      <p>T = ${fr('PV', 'nR')} ; V = ${fr('nRT', 'P')} ; n = ${fr('PV', 'RT')}. Doubler T (en kelvins !) à V constant double P.</p></div>
+    <div class="cle"><p class="som-formule">P V = n R T</p><p>P en Pa, V en m<sup>3</sup> (1 L = 10<sup>−3</sup> m<sup>3</sup>), n en mol, T en K ; R = 8,31 J·K<sup>−1</sup>·mol<sup>−1</sup>.</p>
+      <p>T = ${fr('PV', 'nR')} ; V = ${fr('nRT', 'P')} ; n = ${fr('PV', 'RT')}. Doubler T (en kelvins !) à V constant double P.</p></div>
   </section>
 
   <section class="er-card" id="vm">
     <h3 class="cours-titre">Volume molaire et masse volumique</h3>
-    <div class="cle"><p class="som-formule">V<sub>m</sub> = ${fr('V', 'n')} = ${fr('RT', 'P')}</p><p>Même valeur pour tous les gaz dans les mêmes conditions (Avogadro-Ampère) : 24,4 L·mol<sup>−1</sup> à 20 °C et 1 bar.</p></div>
-    <div class="cle"><p class="som-formule">ρ = ${fr('m', 'V')} = ${fr('n M', 'V')} = ${fr('P M', 'R T')}</p><p>À savoir refaire ; M en kg·mol<sup>−1</sup>. Air à 20 °C et 1 bar : ρ ≈ 1,2 kg·m<sup>−3</sup>. L'air chaud est moins dense : la montgolfière s'élève.</p></div>
+    <div class="cle"><p class="som-formule">V<sub>m</sub> = ${fr('V', 'n')} = ${fr('RT', 'P')}</p><p>Même valeur pour tous les gaz dans les mêmes conditions (Avogadro-Ampère) : 24,4 L·mol<sup>−1</sup> à 20 °C et 1 bar.</p></div>
+    <div class="cle"><p class="som-formule">ρ = ${fr('m', 'V')} = ${fr('n M', 'V')} = ${fr('P M', 'R T')}</p><p>À savoir refaire ; M en kg·mol<sup>−1</sup>. Air à 20 °C et 1 bar : ρ ≈ 1,2 kg·m<sup>−3</sup>. L'air chaud est moins dense : la montgolfière s'élève.</p></div>
   </section>
 
   <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_1a_cours.html">Revoir le cours</a>
