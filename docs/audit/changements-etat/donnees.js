@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "changements-etat",
  "titre": "Audit : changements d'état",
  "date": "23/12/2026, branche TSpe",
- "resume": "<p>Très bonne application : le schéma des étapes (bulles et flèches) est une vraie méthode, reprise du cours aux exercices. Physique juste. Restent une phrase absurde dans une correction, des arrondis qui se contredisent et des listes de flèches sans explication.</p><p><b>9 propositions</b> (CE-01 à CE-09). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p>Très bonne application : le schéma des étapes (bulles et flèches) est une vraie méthode, reprise du cours aux exercices. Physique juste. Restent une phrase absurde dans une correction, des arrondis qui se contredisent et des listes de flèches sans explication.</p><p><b>10 propositions</b> (CE-01 à CE-10). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
  "verifie": [
   "Lecture du texte affiché par les 9 pages de cours, l'entraînement, les 5 séries, les 8 exercices et les 5 fiches, réponses et corrections comprises.",
   "Séries tirées 60 fois (600 questions par série) : la réponse affichée par la correction est toujours acceptée.",
@@ -125,6 +125,20 @@ window.AUDIT = {
   },
   {
    "id": "CE-09",
+   "t": "« On chauffe 1,5 kg de l'éthanol liquide »",
+   "type": "Présentation",
+   "prio": "basse",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "Faute d'accord produite par la série 3 (question « c en kJ »).",
+   "prop": "« 1,5 kg d'éthanol liquide », et relire les autres corps de la question.",
+   "ou": "module_3_questions.html",
+   "page": "modules/module_3_questions.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "CE-10",
    "t": "Espaces insécables",
    "type": "Présentation",
    "prio": "basse",

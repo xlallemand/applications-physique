@@ -429,13 +429,14 @@ window.SUIVI = {
    "groupe": "Terminale STI2D",
    "etape": "choix",
    "prefixe": "CE",
-   "note": "9 propositions"
+   "note": "10 propositions"
   },
   {
    "dossier": "radioactivite",
    "titre": "Chapitre 12 : Radioactivité",
    "groupe": "Terminale STI2D",
-   "etape": "a-auditer"
+   "etape": "audit-en-cours",
+   "prefixe": "RA"
   },
   {
    "dossier": "energie-nucleaire",
