@@ -15,6 +15,8 @@
        C_m = 23 mg·L⁻¹ ; sans arrondi intermédiaire : 3,7 × 10⁻⁴ mol·L⁻¹ et 23,5 mg·L⁻¹ (les deux acceptés) ;
      ex. 9 : la correction écrit n(PbO₂) = 40 × 3,6.10⁻³ / (4 × 96 500) : c'est 40 × 3,6 × 10³ C
        (1 A·h = 3,6 kC) ; le résultat 0,37 mol, puis 89 g, est juste ;
+     ex. 10 : la feuille donne ρ(Au) = 21,4 g·cm⁻³ (c'est celle du platine) : on prend 19,3 g·cm⁻³,
+       d'où Δt ≈ 1,6 × 10² s (la correction trouve 1,7 × 10² s) ;
      ex. 11 : la masse molaire de l'oxygène, utilisée par la correction (M(ClO⁻) = 35,5 + 16,0),
        manque dans les données : elle est ajoutée (M(O) = 16,0 g·mol⁻¹).
    ============================================================ */
@@ -100,7 +102,7 @@
   const E9 = { Qah: 40, h: 10, M: 239.2 };
   E9.Q = E9.Qah * 3600; E9.I = E9.Q / (E9.h * 3600); E9.n = E9.Q / (4 * F); E9.m = E9.n * E9.M;
   // ex. 10 : vermeil (tore D = 17,5 mm, a = 2,50 mm, b = 1,30 mm ; 5 µm d'or ; I = 0,30 A)
-  const E10 = { D: 17.5, a: 2.50, b: 1.30, ep: 5e-3, rho: 21.4, M: 197.0, I: 0.30 };
+  const E10 = { D: 17.5, a: 2.50, b: 1.30, ep: 5e-3, rho: 19.3, M: 197.0, I: 0.30 };
   E10.k = Math.PI * Math.PI * E10.D / 4; E10.V = E10.k * ((E10.a + 2 * E10.ep) * (E10.b + 2 * E10.ep) - E10.a * E10.b);   // mm³
   E10.m = E10.rho * E10.V * 1e-3; E10.n = E10.m / E10.M; E10.ne = 3 * E10.n; E10.dt = E10.ne * F / E10.I;
   // ex. 11 : piscine (15 m × 25 m × 2,5 m ; 10 cellules de 4,0 A pendant 24 h)
@@ -323,21 +325,21 @@
         <p><b>2. Électrolyse dans un bain d'or.</b> Le bijoutier dispose d'un bain de dorure, contenant les ions Au<sup>3+</sup>(aq) à la concentration de 3 g·L<sup>−1</sup>. Son appareil est réglé de manière à conserver l'intensité du courant d'électrolyse constante, égale à I = 0,30 A.</p>
         <p><b>3. Les dimensions d'une bague en argent.</b> La bague en argent dont dispose le bijoutier est assimilable à un tore dont les dimensions sont : D = 17,5 mm ; a = 2,50 mm ; b = 1,30 mm.</p>
         <p><b>4. Le vermeil.</b> Selon <i>la réglementation de la garantie du titre des matières et ouvrages en platine, en or et en argent</i>, un objet est constitué de « vermeil », s'il est composé d'argent recouvert d'une couche d'or d'épaisseur minimale égale à 5 µm.</p>
-        ${donnees(['Masse volumique de l\'or : ρ(Au) = 21,4 g·cm<sup>−3</sup>', 'Masse molaire de l\'or : M(Au) = 197,0 g·mol<sup>−1</sup>', 'Couple redox de l\'or : Au<sup>3+</sup>(aq)/Au(s)', FTXT])}`,
+        ${donnees(['Masse volumique de l\'or : ρ(Au) = 19,3 g·cm<sup>−3</sup>', 'Masse molaire de l\'or : M(Au) = 197,0 g·mol<sup>−1</sup>', 'Couple redox de l\'or : Au<sup>3+</sup>(aq)/Au(s)', FTXT])}`,
       parties: () => [
         complexe({ q: '<b>Problème.</b> En supposant que l\'or se dépose sur l\'anneau de manière uniforme, détermine le temps nécessaire pour que le bijoutier obtienne une bague qui respecte la réglementation permettant de la qualifier en « vermeil ».',
           label: 'Δt =', unite: 's', valeur: E10.dt, rel: .05, affiche: sci(E10.dt, 2),
           diag: v => (proche(v, E10.dt / 3, .05) ? 'Coefficient des électrons oublié : Au<sup>3+</sup> + 3 e<sup>−</sup> = Au.' : proche(v, E10.dt / 2, .06) ? 'L\'épaisseur de 5 µm s\'ajoute de chaque côté : a et b augmentent de 2 × 5 µm.' : proche(v, E10.dt * 1000, .06) || proche(v, E10.dt / 1000, .06) ? 'Attention aux unités de volume : 1 mm³ = 10<sup>−3</sup> cm³.' : ''),
           reflexe: 'calculer le volume d\'or à déposer (volume final, avec a et b augmentés de 2 × 5 µm, moins le volume initial), puis la masse d\'or (ρ × V), la quantité d\'or (m / M), la quantité d\'électrons (demi-équation) et enfin Δt = n(e<sup>−</sup>) × F / I.',
           correction: demo([`V<sub>Au</sub> = ${fr('π<sup>2</sup> D (a + 10 × 10<sup>−3</sup>)(b + 10 × 10<sup>−3</sup>)', '4')} − ${fr('π<sup>2</sup> D a b', '4')}`, `= ${fr('π<sup>2</sup> × 17,5', '4')} × [2,51 × 1,31 − 2,50 × 1,30]`, `≈ ${fmt(E10.V, 2)} mm<sup>3</sup>`, `≈ ${sci(E10.V * 1e-3, 3)} cm<sup>3</sup>`,
-            'm<sub>Au</sub> = ρ(Au) × V<sub>Au</sub>', `≈ 21,4 × ${sci(E10.V * 1e-3, 3)}`, `≈ ${sci(E10.m, 3)} g`, `n<sub>Au</sub> = ${fr('m<sub>Au</sub>', 'M(Au)')}`, `≈ ${sci(E10.n, 3)} mol`,
+            'm<sub>Au</sub> = ρ(Au) × V<sub>Au</sub>', `≈ 19,3 × ${sci(E10.V * 1e-3, 3)}`, `≈ ${sci(E10.m, 3)} g`, `n<sub>Au</sub> = ${fr('m<sub>Au</sub>', 'M(Au)')}`, `≈ ${sci(E10.n, 3)} mol`,
             `Au<sup>3+</sup> + 3 ${E} = Au`, `${NE} = 3 n<sub>Au</sub>`, `≈ ${sci(E10.ne, 3)} mol`, `Δt = ${fr(NE + ' × F', 'I')}`, `≈ ${fr(sci(E10.ne, 3) + ' × 96 500', '0,30')}`, `≈ ${c(sci(E10.dt, 2) + ' s')}`, '> soit environ 3 minutes.']),
           etapes: [
             nombre('1. Calcule le volume d\'or à déposer, en mm³ (l\'épaisseur de 5 µm = 5 × 10<sup>−3</sup> mm s\'ajoute de chaque côté : a et b augmentent de 10 × 10<sup>−3</sup> mm).', 'V<sub>Au</sub> =', E10.V, 'mm<sup>3</sup>',
               demo(['V<sub>Au</sub> = V<sub>final</sub> − V<sub>initial</sub>', `= ${fr('π<sup>2</sup> × 17,5', '4')} × [(2,50 + 0,010) × (1,30 + 0,010) − 2,50 × 1,30]`, `≈ ${fmt(E10.V, 2)} mm<sup>3</sup>`]),
               { affiche: fmt(E10.V, 2), rel: .04, diag: v => (proche(v, E10.V / 2, .06) ? 'L\'épaisseur s\'ajoute des deux côtés : 2 × 5 µm.' : proche(v, E10.k * 2.51 * 1.31, .03) ? 'C\'est le volume final : retire le volume initial de la bague.' : '') }),
             scient('2. Masse d\'or à déposer (1 mm³ = 10<sup>−3</sup> cm³) :', 'm<sub>Au</sub> =', E10.m, 'g',
-              demo([`V<sub>Au</sub> ≈ ${sci(E10.V * 1e-3, 3)} cm<sup>3</sup>`, 'm<sub>Au</sub> = ρ(Au) × V<sub>Au</sub>', `≈ 21,4 × ${sci(E10.V * 1e-3, 3)}`, `≈ ${sci(E10.m, 3)} g`]), { cs: 3, rel: .04 }),
+              demo([`V<sub>Au</sub> ≈ ${sci(E10.V * 1e-3, 3)} cm<sup>3</sup>`, 'm<sub>Au</sub> = ρ(Au) × V<sub>Au</sub>', `≈ 19,3 × ${sci(E10.V * 1e-3, 3)}`, `≈ ${sci(E10.m, 3)} g`]), { cs: 3, rel: .04 }),
             scient('3. Quantité de matière d\'or :', 'n<sub>Au</sub> =', E10.n, 'mol', demo([`n<sub>Au</sub> = ${fr('m<sub>Au</sub>', 'M(Au)')}`, `≈ ${fr(sci(E10.m, 3), '197,0')}`, `≈ ${sci(E10.n, 3)} mol`]), { cs: 3, rel: .04 }),
             scient('4. Quantité de matière d\'électrons :', `${NE} =`, E10.ne, 'mol', demo([`Au<sup>3+</sup> + 3 ${E} = Au`, `${NE} = 3 n<sub>Au</sub>`, `≈ ${sci(E10.ne, 3)} mol`]),
               { cs: 3, rel: .04, diag: v => (proche(v, E10.n, .04) ? 'Coefficient des électrons oublié : 3 électrons par atome d\'or.' : '') }),
