@@ -241,9 +241,9 @@
     parties: () => [
       { type: 'grille', q: '1. Fission ou fusion ? (plus grand nombre de nucléons à gauche ou à droite)', options: FF,
         lignes: [
-          { id: 'pu', label: `1<sup>er</sup> étage : ${L(equation(...E6a))}`, bonne: 'fission', indices: { fusion: 'Le plus grand nombre de nucléons (239) est à gauche : un gros noyau se scinde.' } },
-          { id: 'u', label: `2<sup>e</sup> étage : ${L(equation(...E6b))}`, bonne: 'fission', indices: { fusion: 'Le plus grand nombre de nucléons (235) est à gauche : un gros noyau se scinde.' } },
-          { id: 'h', label: 'Phase finale : « les noyaux d\'hydrogène s\'assemblent »', bonne: 'fusion', indices: { fission: 'Des noyaux légers qui s\'assemblent en un noyau plus gros : c\'est une fusion.' } }],
+          { id: 'pu', label: `1<sup>er</sup> étage : ${L(equation(...E6a))}`, bonne: 'fission', indices: { fusion: '<b>1<sup>er</sup> étage</b> : le plus grand nombre de nucléons (239) est à gauche : un gros noyau se scinde.' } },
+          { id: 'u', label: `2<sup>e</sup> étage : ${L(equation(...E6b))}`, bonne: 'fission', indices: { fusion: '<b>2<sup>e</sup> étage</b> : le plus grand nombre de nucléons (235) est à gauche : un gros noyau se scinde.' } },
+          { id: 'h', label: 'Phase finale : « les noyaux d\'hydrogène s\'assemblent »', bonne: 'fusion', indices: { fission: '<b>Phase finale</b> : des noyaux légers qui s\'assemblent en un noyau plus gros : c\'est une fusion.' } }],
         correction: `<p>1<sup>er</sup> étage : ${c('fission')} du plutonium 239 (239, le plus grand nombre de nucléons, est à gauche) ; 2<sup>e</sup> étage : ${c('fission')} de l'uranium 235 (235 à gauche) ; phase finale : « les noyaux d'hydrogène s'assemblent » : ${c('fusion')}.</p>` },
       choix('2. Comment la réaction du deuxième étage, qui implique l\'uranium 235, est-elle amorcée ?',
         [o('ok', 'par les neutrons libérés par la fission du plutonium, qui font fissionner l\'uranium'), o('h', 'par la fusion de l\'hydrogène'), o('chim', 'par une réaction chimique explosive')], 'ok',
@@ -251,10 +251,10 @@
         { indices: { h: 'La fusion de l\'hydrogène vient après, dans la phase finale.', chim: 'Regarde l\'équation du 1<sup>er</sup> étage : quelles particules libère-t-elle, qui sont nécessaires à la fission de l\'uranium ?' } }),
       { type: 'grille', q: '3. Ces réactions peuvent-elles se produire dans la phase finale ?', options: ON,
         lignes: [
-          { id: 'a', label: 'a) 2 H<sub>2</sub> + O<sub>2</sub> → 2 H<sub>2</sub>O', bonne: 'non', indices: { oui: 'C\'est une réaction chimique (les éléments sont conservés) : pas une réaction nucléaire.' } },
-          { id: 'b', label: `b) ${L(equation([esp(2, 1), esp(2, 1)], [esp(3, 2), n()]))}`, bonne: 'oui', indices: { non: 'Deux noyaux d\'hydrogène s\'assemblent : c\'est une fusion d\'hydrogène.' } },
-          { id: 'c', label: `c) ${L(equation([esp(2, 1), esp(3, 1)], [helium(), n()]))}`, bonne: 'oui', indices: { non: 'Deux noyaux d\'hydrogène s\'assemblent : c\'est une fusion d\'hydrogène.' } },
-          { id: 'd', label: `d) ${L(equation([esp(2, 1), esp(239, 94)], [esp(241, 95)]))}`, bonne: 'non', indices: { oui: 'Le plutonium est au 1<sup>er</sup> étage : dans la phase finale, seuls des noyaux d\'hydrogène s\'assemblent.' } }],
+          { id: 'a', label: 'a) 2 H<sub>2</sub> + O<sub>2</sub> → 2 H<sub>2</sub>O', bonne: 'non', indices: { oui: '<b>a)</b> H<sub>2</sub>, O<sub>2</sub> et H<sub>2</sub>O sont des molécules : c\'est une réaction chimique (les éléments sont conservés), pas une réaction nucléaire.' } },
+          { id: 'b', label: `b) ${L(equation([esp(2, 1), esp(2, 1)], [esp(3, 2), n()]))}`, bonne: 'oui', indices: { non: '<b>b)</b> Deux noyaux d\'hydrogène s\'assemblent : c\'est une fusion d\'hydrogène.' } },
+          { id: 'c', label: `c) ${L(equation([esp(2, 1), esp(3, 1)], [helium(), n()]))}`, bonne: 'oui', indices: { non: '<b>c)</b> Deux noyaux d\'hydrogène s\'assemblent : c\'est une fusion d\'hydrogène.' } },
+          { id: 'd', label: `d) ${L(equation([esp(2, 1), esp(239, 94)], [esp(241, 95)]))}`, bonne: 'non', indices: { oui: '<b>d)</b> Le plutonium est au 1<sup>er</sup> étage : dans la phase finale, seuls des noyaux d\'hydrogène s\'assemblent.' } }],
         correction: `<p>a) ${c('non')} : c'est une réaction chimique. b) ${c('oui')} : fusion d'hydrogène. c) ${c('oui')} : fusion d'hydrogène. d) ${c('non')} : fusion du plutonium et de l'hydrogène, alors que la phase finale est la fusion des noyaux d'hydrogène.</p>` },
     ],
   };
