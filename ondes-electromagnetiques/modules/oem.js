@@ -907,7 +907,7 @@
     return `La bande ${id} va de ${BANDES[i].bornes}. Les bornes sont des « 3 × 10<sup>n</sup> » : compare ${txtF(f)} à ces bornes.`;
   }
 
-  // échelle des bandes (SVG, largeur fixe, défile sur un petit écran)
+  // échelle des bandes (SVG) ; sur un petit écran : listeBandes
   // o = { usages: [{ f, lignes: ['Wi-Fi', …] }], marques: [{ f, txt }], aria }
   function svgBandes(o) {
     o = o || {};
@@ -938,7 +938,14 @@
     });
     return s + '</svg>';
   }
-  const figBandes = o => `<div class="oem-defile"><div class="oem-bandes">${svgBandes(o)}</div></div>`;
+  // version étroite (téléphone) : une bande par ligne, de la plus haute fréquence à la plus basse
+  function listeBandes(o) {
+    o = o || {};
+    const dans = (l, b) => (l || []).filter(u => bande(u.f) === b);
+    return `<div class="oem-bl" role="img" aria-label="${o.aria || 'Bandes de fréquences radio, de 300 GHz en haut à 30 kHz en bas : EHF, SHF, UHF, VHF, HF (ondes courtes), MF (petites ondes), BF (grandes ondes)'}">` +
+      BANDES.map(b => `<div class="oem-bl-l"><b>${b.id}</b><div><p>${b.bornes}</p><p class="oem-bl-n">${b.nom} ${b.nom2}</p>${dans(o.usages, b).map(u => `<p class="oem-bl-u">${u.lignes.join(u.lignes[0] === 'grandes' ? ' ' : ', ')}</p>`).join('')}${dans(o.marques, b).map(m => `<p class="oem-bl-u">▸ ${m.txt}</p>`).join('')}</div></div>`).join('') + '</div>';
+  }
+  const figBandes = o => fig(W => (W < 540 ? listeBandes(o) : `<div class="oem-bandes">${svgBandes(o)}</div>`));
 
   /* ---------- usages à placer dans les bandes (outil « étiquettes ») ---------- */
   const USAGES = [

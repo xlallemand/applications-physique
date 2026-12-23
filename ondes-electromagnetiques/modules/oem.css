@@ -271,7 +271,6 @@ sub, sup { font-size: .7em; line-height: 0; }
 .oem-pill:focus-visible, .mod-pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* ---------- bandes radio (OEM.svgBandes) ---------- */
-.oem-bandes { min-width: 560px; }
 .oem-bandes .oem-svg { width: 100%; }
 .oem-bd-c { fill: var(--cle-bg); }
 .oem-bd-c.c2 { fill: var(--paper); }
@@ -280,6 +279,15 @@ sub, sup { font-size: .7em; line-height: 0; }
 .oem-bd-usage { fill: var(--ink); font-size: 11.5px; font-weight: 700; }
 .oem-bd-marque { fill: var(--accent); }
 .oem-bd-mtxt { fill: var(--accent-ink); font-size: 12px; font-weight: 800; }
+/* téléphone : une bande par ligne (listeBandes) */
+.oem-bl { border: 1px solid var(--line-strong); border-radius: 12px; overflow: hidden; margin: 8px 0; }
+.oem-bl-l { display: grid; grid-template-columns: 54px 1fr; gap: 10px; align-items: center; padding: 6px 12px; background: var(--cle-bg); }
+.oem-bl-l:nth-child(even) { background: var(--paper); }
+.oem-bl-l + .oem-bl-l { border-top: 1px solid var(--line-strong); }
+.oem-bl-l b { color: var(--accent-ink); font-size: 1.05rem; }
+.oem-bl-l p { margin: 0; line-height: 1.3; font-weight: 700; color: var(--ink); font-size: .92rem; }
+.oem-bl-l .oem-bl-n { font-weight: 400; color: var(--ink-2); font-size: .82rem; }
+.oem-bl-l .oem-bl-u { color: var(--accent-ink); font-size: .85rem; }
 
 /* ---------- étiquettes à placer dans les bandes (OEM.partieEtiquettes) ---------- */
 .oem-et-palette { background: var(--paper); border: 1.5px dashed var(--line-strong); border-radius: 14px; padding: 8px 10px 10px; margin: 6px 0 8px; touch-action: manipulation; }
