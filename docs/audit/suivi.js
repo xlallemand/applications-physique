@@ -548,10 +548,10 @@ window.SUIVI = {
    "dossier": "ondes-sonores",
    "titre": "Chapitre 18 : Ondes sonores",
    "groupe": "Terminale STI2D",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "SN",
-   "note": "Premier tour : 8 validées, 0 à modifier, 0 refusées",
-   "depart": "929a1ba"
+   "depart": "929a1ba",
+   "note": "8 modifications"
   },
   {
    "dossier": "ondes-electromagnetiques",
