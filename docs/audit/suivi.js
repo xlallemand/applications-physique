@@ -491,13 +491,16 @@ window.SUIVI = {
    "dossier": "ondes-sonores",
    "titre": "Chapitre 18 : Ondes sonores",
    "groupe": "Terminale STI2D",
-   "etape": "a-auditer"
+   "etape": "choix",
+   "prefixe": "SN",
+   "note": "8 propositions"
   },
   {
    "dossier": "ondes-electromagnetiques",
    "titre": "Chapitre 19 : Ondes électromagnétiques",
    "groupe": "Terminale STI2D",
-   "etape": "a-auditer"
+   "etape": "audit-en-cours",
+   "prefixe": "EM"
   },
   {
    "dossier": "atome-ions",

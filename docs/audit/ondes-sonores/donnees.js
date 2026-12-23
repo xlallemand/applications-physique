@@ -1,0 +1,128 @@
+// Audit de ondes-sonores : constats et propositions (format : docs/audit/audit.js)
+window.AUDIT = {
+ "dossier": "ondes-sonores",
+ "titre": "Audit : ondes sonores",
+ "date": "23/12/2026, branche TSpe",
+ "resume": "<p>Très bonne application : tous les mauvais choix des exercices sont expliqués, l'audiogramme se manipule et le simulateur fait entendre le timbre. Aucune erreur de physique trouvée. Le schéma animé du cours 1 est trop petit sur téléphone.</p><p><b>8 propositions</b> (SN-01 à SN-08). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "verifie": [
+  "Lecture du texte affiché par les 6 pages de cours, la simulation, les 4 séries, les 8 exercices et les 4 fiches, réponses et corrections comprises.",
+  "Séries tirées 60 fois (600 questions par série) : aucune réponse juste refusée.",
+  "Niveaux, intensités, fréquences, rangs et atténuations recalculés : justes.",
+  "Pages ouvertes à 1280 px et 390 px : aucune erreur JavaScript, aucun débordement de page ; figures regardées à 390 px.",
+  "Non testé : son réellement entendu, placement du point de l'audiogramme au doigt, Safari sur iPhone."
+ ],
+ "props": [
+  {
+   "id": "SN-01",
+   "t": "Animation du son trop petite sur téléphone",
+   "type": "Présentation",
+   "prio": "haute",
+   "cout": "moyen (50 000 à 100 000 tokens)",
+   "constat": "À 390 px, les textes de l'animation font 5,7 px (« haut-parleur », « oreille », « sens de propagation ») et 6,4 px (C et D) dans le cours 1, 6,5 à 7,2 px dans la fiche 1. L'élève doit pourtant y repérer les compressions.",
+   "prop": "Dessin plus court en version étroite (deux longueurs d'onde au lieu de trois), textes à 11 px au minimum.",
+   "ou": "son.js, module_1_cours.html, fiche_1.html",
+   "page": "modules/module_1_cours.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "SN-02",
+   "t": "Exercice en cours perdu au rechargement",
+   "type": "Pédagogie",
+   "prio": "moyenne",
+   "cout": "moyen (50 000 à 100 000 tokens)",
+   "constat": "Seul le score final est gardé. Recharger ou quitter la page au milieu d'un exercice ramène à la liste et tout est à refaire. L'exercice 6 et le sujet de bac comptent 9 questions chacun, l'exercice 16 en compte 8.",
+   "prop": "Garder les questions déjà faites dans le navigateur et proposer « Reprendre à la question n », comme dans « Mouvement dans un champ uniforme ».",
+   "ou": "modules/module_5.html, moteur de questions",
+   "page": "modules/module_5.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "SN-03",
+   "t": "Protéger son audition : rien dans le cours",
+   "type": "Pédagogie",
+   "prio": "moyenne",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "L'exercice A porte sur une étudiante qui a perdu de l'audition à force de concerts, mais le cours ne parle que du seuil de la douleur (vers 120 dB). L'élève peut croire qu'en dessous, il n'y a pas de danger.",
+   "prop": "Deux lignes et une petite échelle de niveaux dans le module 3 : 60 dB conversation, 80 dB risque si l'exposition dure la journée, 100 dB concert, 120 dB douleur. Rappeler que + 3 dB double l'intensité, donc divise par deux la durée d'écoute sans risque.",
+   "ou": "module_3a_cours.html, fiche_3.html",
+   "page": "modules/module_3a_cours.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "SN-04",
+   "t": "Domaine des sons audibles",
+   "type": "Pédagogie",
+   "prio": "moyenne",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "L'audiogramme va de 20 Hz à 20 000 Hz, mais aucune phrase ne dit que ce sont les limites de l'oreille humaine. Infrasons et ultrasons ne sont pas cités.",
+   "prop": "Une phrase dans le cours sur l'audiogramme et dans la fiche 4 : « l'oreille entend de 20 Hz à 20 kHz ; en dessous, infrasons ; au-dessus, ultrasons ».",
+   "ou": "module_4a_cours.html, fiche_4.html",
+   "page": "modules/module_4a_cours.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "SN-05",
+   "t": "« inaudible » écrit sur le 20 de l'axe",
+   "type": "Présentation",
+   "prio": "moyenne",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "À 390 px, sur tous les audiogrammes, le mot « inaudible » recouvre la graduation 20 dB : on lit « 2naudible ». C'est justement la valeur à lire dans l'exemple (sons de 20 dB).",
+   "prop": "Décaler le mot vers le bas et vers la droite, sous la courbe.",
+   "ou": "son.js",
+   "page": "modules/module_4a_cours.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "SN-06",
+   "t": "Figure de la distance : A, 4A, 9A en petit",
+   "type": "Présentation",
+   "prio": "basse",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "Textes à 7,9 px sur téléphone, alors qu'une question se fait « d'après la figure ».",
+   "prop": "Textes à 11 px au minimum.",
+   "ou": "son.js, module_3a_cours.html, fiche_3.html",
+   "page": "modules/module_3a_cours.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "SN-07",
+   "t": "Zéros inutiles dans les réponses affichées",
+   "type": "Présentation",
+   "prio": "basse",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "« Afficher la réponse » écrit 25,00 dB, 42,00 dB ou n = 5,00 dans la case, alors que la correction dit 25 dB, 42 dB et n = 5.",
+   "prop": "Afficher la valeur telle que dans la correction.",
+   "ou": "os.js",
+   "page": "modules/module_4b_cours.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "SN-08",
+   "t": "Espaces insécables",
+   "type": "Présentation",
+   "prio": "basse",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "Le contrôle automatique relève 72 espaces ordinaires autour de « = » et « / » ou devant une ponctuation double, dans les pages affichées.",
+   "prop": "Correction automatique avec l'outil du dépôt, puis nouveau contrôle des pages affichées.",
+   "ou": "son.js, exercices.js, pages des modules",
+   "page": "index.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  }
+ ]
+};
