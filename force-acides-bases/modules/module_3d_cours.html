@@ -52,9 +52,7 @@ new COURS.Cours(document.getElementById('etapes'), [
     cours.ajouter(c, `<div class="cours-bloc">
         <p>Un indicateur coloré est un couple IndH / Ind<sup>${M}</sup> dont les deux formes n'ont <b>pas la même couleur</b>.</p>
         <div class="cle"><p>La solution prend la couleur de IndH si [IndH] > 10 [Ind<sup>${M}</sup>], celle de Ind<sup>${M}</sup> si [Ind<sup>${M}</sup>] > 10 [IndH]. Entre les deux, la <b>zone de virage</b> (teinte sensible, mélange des deux couleurs) s'étend <b>environ de ${PKA} ${M} 1 à ${PKA} + 1</b>.</p></div>
-        <div class="crs-defile"><table class="fab-echelle"><thead><tr><th>Indicateur</th><th>${PKA}</th><th>Zone de virage</th><th>Forme acide</th><th>Forme basique</th></tr></thead>
-          <tbody><tr><td>bleu de bromothymol (BBT)</td><td>7,1</td><td>6,0 – 7,6</td><td>jaune</td><td>bleu</td></tr>
-            <tr><td>hélianthine</td><td>3,4</td><td>3,0 – 4,0</td><td>rouge</td><td>jaune</td></tr></tbody></table></div>
+        ${FAB.bandes(['bbt', 'helianthine'])}
       </div>
       ${COURS.exemple(`<p>Quelques gouttes de BBT dans des solutions de pH différents :</p>${tubes('bbt', [4, 6, 6.8, 7.6, 9])}
         <p>pH = 4 < 6,0 : jaune (forme acide) ; pH = 9 > 7,6 : bleu (forme basique) ; entre les deux : vert, teinte sensible.</p>`)}`);

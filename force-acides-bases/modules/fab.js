@@ -367,6 +367,15 @@
       <path d="M5,3 L7,6 L7,${h - 14} A10,10 0 0 0 27,${h - 14} L27,6 L29,3" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
   }
 
+  // indicateurs en bandes colorées : « jaune | 6,0 – 7,6 | bleu »
+  const rgb = c => `rgb(${c.join(',')})`;
+  const bandes = ids => `<div class="fab-bandes"><div class="fab-bandes-l"><span>Forme acide<br>(pH bas)</span><span>Zone de<br>virage</span><span>Forme basique<br>(pH haut)</span></div>${ids.map(id => {
+    const I = INDICATEURS[id];
+    return `<div><div class="fab-bande-n">${I.nom[0].toUpperCase() + I.nom.slice(1)} : ${PKA} = ${fmt(I.pKa)}</div><div class="fab-bande"><div><i style="background:${rgb(I.acide)}"></i><span>${I.cA}</span></div><div><i style="background:linear-gradient(90deg,${rgb(I.acide)},${rgb(I.base)})"></i><span><b>${I.zone.map(z => fmt(z, 1)).join(' – ')}</b></span></div><div><i style="background:${rgb(I.base)}"></i><span>${I.cB}</span></div></div></div>`;
+  }).join('')}</div>`;
+  // fraction écrite à deux étages
+  const fr = (n, d) => `<span class="som-fr"><span>${n}</span><span>${d}</span></span>`;
+
   /* ============================================================
      PAGE SUR UN ÉCRAN : cadre, défis, curseurs
      (repris de energie-travail/modules/sim.js ; classes fab-sim… de fab.css)
@@ -492,7 +501,7 @@
   window.FAB = {
     H3O, HO, KA, PKA, KE, UNITE, c, ceq, CALC, G, droit, diagKa, diagPKa,
     tableau, partieTableau, ETIQ, diagTableau,
-    predo, partiePredo, distrib, fractions, STYLES, alanine, INDICATEURS, couleurInd, teinte, tube,
+    predo, partiePredo, distrib, fractions, STYLES, alanine, INDICATEURS, couleurInd, teinte, tube, bandes, fr,
     cadre, defis, reglage, rac,
     PLAN, menu, accueil,
   };
