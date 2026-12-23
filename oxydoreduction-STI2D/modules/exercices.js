@@ -50,11 +50,14 @@
   /* ---------- Écrire l'équation : orienter, multiplier, additionner ----------
      demis [{ html (demi-équation donnée), inv (true : à inverser), oriente (écrite dans le bon sens), role }]
      mult [m1, m2] ; esp [[formule, nombre], …] dans l'ordre de l'équation ; g : nombre de réactifs */
+  // première espèce écrite d'un côté de la demi-équation, sans son nombre
+  const premiere = h => h.split(' + ')[0].replace(/^\d+[\s\u00a0]/, '').trim();
   function orienter(demis, correction) {
+    const espece = d => premiere(d.html.split(/[\s\u00a0]=[\s\u00a0]/)[d.inv ? 1 : 0]);
     return { type: 'grille', q: 'Oriente chaque demi-équation : le réactif doit être à gauche de la flèche.',
       options: [o('garder', 'garder le sens'), o('inv', 'inverser')],
       lignes: demis.map((d, i) => ({ id: 'd' + i, label: d.html, bonne: d.inv ? 'inv' : 'garder',
-        indice: d.inv ? `Le réactif de ce couple est à droite du signe = : il faut inverser la demi-équation (${d.role}).` : `Le réactif de ce couple est déjà à gauche : on garde le sens (${d.role}).`,
+        indice: d.inv ? `<b>${espece(d)}</b> est un réactif, mais dans ${d.html} il est à <b>droite</b> : inverse cette demi-équation.` : `<b>${espece(d)}</b> est un réactif, et dans ${d.html} il est déjà à <b>gauche</b> : garde le sens.`,
         apres: calc(`${d.oriente} &nbsp;(${d.role})`) })),
       correction: correction || `<p>On écrit chaque demi-équation avec son réactif à gauche :</p>${calc(demis.map(d => d.oriente).join('<br>'))}` };
   }
