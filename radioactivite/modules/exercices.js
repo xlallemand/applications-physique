@@ -258,7 +258,7 @@
         correction: `<p>192 = A, le ${c('nombre de nucléons')} (protons + neutrons) ; 77 = Z, le ${c('nombre de protons')}. Le noyau a 192 − 77 = 115 neutrons.</p>` },
       partieEquation({ g: [n(192, 77)], d: [Object.assign(n(0, 1, 'e'), { inc: 'AZs' }), n(192, 76), 'γ'] }, { q: '2. a) Trouve a et b par conservation, puis la particule X.',
         correction: `${CONSERVATION}${calc('A : 192 = a + 192, donc a = 0 ; Z : 77 = b + 76, donc b = 1')}<p>X = ${L(nuc(0, 1, 'e'))} : c'est un ${c('positron (positon)')}.</p>` }),
-      choix('2. a) L\'iridium 192 est donc radioémetteur :', TYPES, 'plus', '<p>Un positron est émis : l\'iridium 192 est radioémetteur ' + c('β<sup>+</sup> (bêta plus)') + ' (d\'après cette équation).</p>',
+      choix('2. a) L\'iridium 192 est donc radioémetteur :', TYPES, 'plus', '<p>Un positron est émis : l\'iridium 192 est radioémetteur ' + c('β<sup>+</sup> (bêta plus)') + ' (d\'après cette équation).</p><p><b>Remarque :</b> l\'énoncé simplifie. En réalité, l\'iridium 192 se transforme à 95 % en platine 192 par radioactivité β<sup>−</sup> (bêta moins) ; c\'est celle qui sert en curiethérapie.</p>',
         { melanger: false, indices: IND_TYPES }),
       Object.assign({}, ISOTOPES, { q: '2. b) Qu\'appelle-t-on isotopes ?' }),
       Object.assign({}, DEF_DEMIVIE, { q: '3. Définition de la période, ou demi-vie, radioactive.' }),
