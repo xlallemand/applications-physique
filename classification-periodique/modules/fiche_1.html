@@ -77,7 +77,7 @@
 (function () {
   const F = {};
   Object.keys(CP.FAMILLES).forEach(k => CP.FAMILLES[k].Z.forEach(z => { F[z] = k; }));
-  let h = '<div class="cp-classif cp-classif-fiche" role="img" aria-label="Classification périodique des éléments de Z = 1 à 20 : lignes (couche externe n), colonnes et électrons de valence">';
+  let h = '<div class="cp-classif cp-classif-fiche" role="img" aria-label="Classification périodique des éléments de Z = 1 à 20 : lignes (couche externe n), colonnes et électrons de valence">';
   h += '<span></span>' + CP.COLS.map(c => `<span class="cp-classif-num">${c}</span>`).join('');
   for (let l = 1; l <= 4; l++) {
     h += `<span class="cp-classif-num">n = ${l}</span>`;

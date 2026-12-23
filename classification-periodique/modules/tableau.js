@@ -1,5 +1,5 @@
 /* ============================================================
-   Tableau périodique simplifié (Z = 1 à 20) de l'application
+   Tableau périodique simplifié (Z = 1 à 20) de l'application
    « Classification périodique » : données de position, ion et liaisons
    lus sur le tableau, dessin du tableau et des flèches de case en case.
    Données des éléments : outil ATOME (assets/atome.js).
@@ -169,7 +169,7 @@
         else if (l === 4) h += `<span class="cp-c-vide" style="${pos}" aria-hidden="true"></span>`;
       });
     }
-    zone.innerHTML = `<div class="cp-tab-defile"><div class="cp-tab" role="group" aria-label="Tableau périodique simplifié, Z = 1 à 20">${h}
+    zone.innerHTML = `<div class="cp-tab-defile"><div class="cp-tab" role="group" aria-label="Tableau périodique simplifié, Z = 1 à 20">${h}
       <svg class="cp-tab-svg" aria-hidden="true"><g data-g="fam"></g><g data-g="arcs"></g></svg><div class="cp-tab-calque"></div></div></div>`;
     const defile = zone.querySelector('.cp-tab-defile'), grille = zone.querySelector('.cp-tab');
     const svg = grille.querySelector('svg'), gFam = svg.querySelector('[data-g="fam"]'), gArcs = svg.querySelector('[data-g="arcs"]');
@@ -259,6 +259,11 @@
         n.style.left = ((x0 + x1) / 2) + 'px';
         n.style.top = y1 + 'px';
         calque.appendChild(n);
+        // petites cases : noms des colonnes 17 et 18 alignés à droite de leur cadre, l'un en haut, l'autre en bas
+        if (grille.classList.contains('cp-serre') && f.col > 13) {
+          n.style.left = (x1 - n.offsetWidth / 2) + 'px';
+          if (f.col === 17) n.style.top = y0 + 'px';
+        }
       });
     }
     function familles(liste) { st.familles = (liste || []).slice(); dessinerFamilles(); }

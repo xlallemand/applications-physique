@@ -20,9 +20,9 @@
   /* ============================================================
      1. PLACER UN ÉLÉMENT D'APRÈS SA CONFIGURATION
      ============================================================ */
-  // classification fournie (Z = 1 à 20, symboles seuls), avec les numéros de lignes et de colonnes
+  // classification fournie (Z = 1 à 20, symboles seuls), avec les numéros de lignes et de colonnes
   function classifHTML() {
-    let h = '<div class="cp-classif" role="img" aria-label="Classification périodique des éléments de Z = 1 à 20">';
+    let h = '<div class="cp-classif" role="img" aria-label="Classification périodique des éléments de Z = 1 à 20">';
     h += '<span></span>' + CP.COLS.map(c => `<span class="cp-classif-num">${c}</span>`).join('');
     for (let l = 1; l <= 4; l++) {
       h += `<span class="cp-classif-num">${l}</span>`;
