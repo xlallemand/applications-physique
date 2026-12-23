@@ -810,6 +810,26 @@
     <p>i = ${fr('λD', 'a')}, avec a la distance entre les deux fentes ;</p>
     <p>θ = tan θ = ${fr('ℓ', '2D')}, avec ℓ la largeur de la tache centrale${theta ? ' ;' : '.'}</p>
     ${theta ? `<p>θ = ${fr('λ', 'a')}, avec a la largeur de la fente.</p>` : ''}</div>`;
+  /* ---------- figure avec une règle : affichée entière, en paysage plein écran ----------
+     L'écran d'un téléphone tenu droit est trop étroit : la figure y est tournée d'un quart de tour. */
+  function agrandir(figure, bouton) {
+    const voile = el('div', 'di-plein', `<div class="di-plein-in"><div class="di-plein-fig"></div>
+      <button type="button" class="btn btn-primary di-plein-fermer">Fermer</button></div>`);
+    voile.setAttribute('role', 'dialog'); voile.setAttribute('aria-modal', 'true'); voile.setAttribute('aria-label', 'Figure agrandie');
+    const copie = figure.cloneNode(true); copie.removeAttribute('style');
+    voile.querySelector('.di-plein-fig').appendChild(copie);
+    const fermer = () => { voile.remove(); document.removeEventListener('keydown', touche); bouton.focus({ preventScroll: true }); };
+    const touche = e => { if (e.key === 'Escape') fermer(); if (e.key === 'Tab') e.preventDefault(); };   // un seul bouton : le focus y reste
+    voile.addEventListener('click', e => { if (e.target === voile || e.target.closest('.di-plein-fermer')) fermer(); });
+    document.addEventListener('keydown', touche);
+    document.body.appendChild(voile);
+    voile.querySelector('.di-plein-fermer').focus({ preventScroll: true });
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('.di-agrandir');
+    if (b) agrandir(b.parentNode.querySelector('.di-fig-regle'), b);
+  });
+
   window.SOM.init({ nom: 'Diffraction et interférences', id: 'diffraction-interferences', cleEx: 'diffraction-interferences-exercices', plan: PLAN });
   const menu = cle => window.SOM.menu(cle);
   const accueil = zone => window.SOM.accueil(zone);

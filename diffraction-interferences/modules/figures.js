@@ -437,7 +437,8 @@
       s += ligne(x0, yH + hB - 6, x0, yI + 6, COUL.s2, 1.2, '3 3') + ligne(x1, yH + hB - 6, x1, yI + 6, COUL.s2, 1.2, '3 3');
       s += fl(x0, yI, x1, yI, COUL.s2, { double: true, ep: 1.8, lt: 8 }) + `<rect x="${(x0 + x1) / 2 - 18}" y="${yI - 11}" width="36" height="22" fill="#fff"/>` + txt((x0 + x1) / 2, yI + 6, o.n + NB + 'i', { a: 'middle', t: 16, g: 800, c: COUL.s2 });
     }
-    return svg(W, H, s, `Écran vu de face${NB}: des franges d’interférences régulièrement espacées à l’intérieur de la tache centrale de diffraction, bordée de deux zones sombres${NB}; une règle graduée en millimètres est posée dessous${o.marques ? `${NB}; ℓ est coté entre les deux zones sombres qui bordent la tache centrale, et ${o.n} interfranges au centre` : ''}.`, 'di-fig-large di-fig-regle');   // règle lisible sur téléphone : défilement horizontal
+    // sur téléphone, la figure défile ; le bouton l'affiche entière, en paysage plein écran (DI.agrandir)
+    return '<div class="di-regle">' + svg(W, H, s, `Écran vu de face${NB}: des franges d’interférences régulièrement espacées à l’intérieur de la tache centrale de diffraction, bordée de deux zones sombres${NB}; une règle graduée en millimètres est posée dessous${o.marques ? `${NB}; ℓ est coté entre les deux zones sombres qui bordent la tache centrale, et ${o.n} interfranges au centre` : ''}.`, 'di-fig-large di-fig-regle') + '<button type="button" class="btn btn-secondary di-agrandir">Agrandir la figure</button></div>';
   }
 
   /* ---------- Trous d'Young ---------- */
