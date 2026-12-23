@@ -39,27 +39,27 @@
   // largeur approchée d'un texte SVG (indices plus petits), pour les pastilles
   function largeurTxt(s, taille) {
     let w = 0;
-    String(s).replace(/_\{([^}]*)\}|\^\{([^}]*)\}|([^_^]+|[_^])/g, (m, a, b, c) => { w += ((a || b || '').length * .68 + (c || '').length) * taille * .53; return m; });
+    String(s).replace(/_\{([^}]*)\}|\^\{([^}]*)\}|([^_^]+|[_^])/g, (m, a, b, c) => { w += ((a || b || '').length * .75 + (c || '').length) * taille * .53; return m; });
     return w;
   }
 
   /* ---------- formule d'une pastille : « A = B / C » dessiné en vraie fraction (barre droite) ----------
      renvoie { w, h, svg(x, y) } ; f2 : deuxième ligne (formule longue sur deux lignes) */
-  const TP = 14;                                       // taille du texte des pastilles
+  const TP = 18;                                       // taille du texte des pastilles (12 px au moins à l'écran : la carte est réduite à 0,7)
   // tag : étiquette en petit au-dessus de la formule (ex. « dissolution »)
   function formuleSVG(f, f2, tag) {
     if (tag) {
-      const F = formuleSVG(f, f2), d = 9;
-      return { w: Math.max(F.w, largeurTxt(tag, 11.5)), h: F.h + 2 * d,
-        svg: (x, y) => `<text x="${x}" y="${y - F.h / 2 - d + 13}" class="rc-tag" text-anchor="middle">${tag}</text>${F.svg(x, y + d)}` };
+      const F = formuleSVG(f, f2), d = 10;
+      return { w: Math.max(F.w, largeurTxt(tag, 15)), h: F.h + 2 * d,
+        svg: (x, y) => `<text x="${x}" y="${y - F.h / 2 - d + 17}" class="rc-tag" text-anchor="middle">${tag}</text>${F.svg(x, y + d)}` };
     }
     if (f2) {
       const w = Math.max(largeurTxt(f, TP), largeurTxt(f2, TP));
-      return { w, h: 46, svg: (x, y) => `<text x="${x}" y="${y - 4}" text-anchor="middle">${svgTxt(f)}</text><text x="${x}" y="${y + 15}" text-anchor="middle">${svgTxt(f2)}</text>` };
+      return { w, h: 54, svg: (x, y) => `<text x="${x}" y="${y - 5}" text-anchor="middle">${svgTxt(f)}</text><text x="${x}" y="${y + 18}" text-anchor="middle">${svgTxt(f2)}</text>` };
     }
     // morceaux : texte ou fraction {num, den}
     // sans fraction : un seul texte
-    if (f.indexOf(' / ') === -1) return { w: largeurTxt(f, TP), h: 28, svg: (x, y) => `<text x="${x}" y="${y + 5}" text-anchor="middle">${svgTxt(f)}</text>` };
+    if (f.indexOf(' / ') === -1) return { w: largeurTxt(f, TP), h: 34, svg: (x, y) => `<text x="${x}" y="${y + 6}" text-anchor="middle">${svgTxt(f)}</text>` };
     const morceaux = [];
     f.split(' = ').forEach((cote, k) => {
       if (k) morceaux.push({ t: ' = ' });
@@ -68,11 +68,11 @@
     });
     morceaux.forEach(m => { m.w = m.t !== undefined ? largeurTxt(m.t, TP) : Math.max(largeurTxt(m.num, TP), largeurTxt(m.den, TP)) + 6; });
     const w = morceaux.reduce((s, m) => s + m.w, 0);
-    return { w, h: 46, svg: (x, y) => {
+    return { w, h: 56, svg: (x, y) => {
       let cx = x - w / 2, g = '';
       morceaux.forEach(m => {
-        if (m.t !== undefined) g += `<text x="${cx + m.w / 2}" y="${y + 5}" text-anchor="middle">${svgTxt(m.t.trim())}</text>`;
-        else g += `<text x="${cx + m.w / 2}" y="${y - 5}" text-anchor="middle">${svgTxt(m.num)}</text><line x1="${cx + 1}" y1="${y}" x2="${cx + m.w - 1}" y2="${y}" class="rc-barre"/><text x="${cx + m.w / 2}" y="${y + 16}" text-anchor="middle">${svgTxt(m.den)}</text>`;
+        if (m.t !== undefined) g += `<text x="${cx + m.w / 2}" y="${y + 6}" text-anchor="middle">${svgTxt(m.t.trim())}</text>`;
+        else g += `<text x="${cx + m.w / 2}" y="${y - 7}" text-anchor="middle">${svgTxt(m.num)}</text><line x1="${cx + 1}" y1="${y}" x2="${cx + m.w - 1}" y2="${y}" class="rc-barre"/><text x="${cx + m.w / 2}" y="${y + 19}" text-anchor="middle">${svgTxt(m.den)}</text>`;
         cx += m.w;
       });
       return g;
@@ -95,7 +95,7 @@
   const NOEUDS = [
     { id: 'n', x: 420, y: 335, s: 'n', u: 'mol', nom: 'quantité de matière', centre: true },
     { id: 'm', x: 189, y: 116, s: 'm', u: 'g', nom: 'masse', z: 'gmol' },
-    { id: 'nB', x: 760, y: 140, s: 'n_{B}', u: 'mol', nom: 'quantité d\'un autre réactif', z: 'reac' },
+    { id: 'nB', x: 760, y: 126, s: 'n_{B}', u: 'mol', nom: 'quantité d\'un autre réactif', z: 'reac' },
     { id: 'Vg', x: 744, y: 438, s: 'V_{gaz}', u: 'L', nom: 'volume d\'un gaz', z: 'molL' },
     { id: 'c', x: 674, y: 532, s: 'c', u: 'mol/L', nom: 'concentration molaire', z: 'molL' },
     { id: 'ion', x: 747, y: 759, s: '[ion]', u: 'mol/L', nom: 'concentration d\'un ion', z: 'molL' },
@@ -120,7 +120,7 @@
           diag: v => (Math.abs(v - 0.2 / 18) < .001 ? 'm = n × M : on multiplie.' : null), solution: demo([`${i('n', 'H₂O')} = ${fr(`<span class="rc-entoure">${i('m', 'H₂O')}</span>`, i('M', 'H₂O'))}`, `⟺ <span class="rc-entoure">${i('m', 'H₂O')}</span> = ${i('n', 'H₂O')} × ${i('M', 'H₂O')}`, '= 0,20 × 18', '= <span class="c">3,6 g</span>']) },
         { type: 'choix', q: 'Avec les unités : M = ?', options: [o('ok', fr('m', 'n')), o('a', fr('n', 'm')), o('b', 'm × n')], bonne: 'ok',
           indices: { a: 'g/mol : des grammes divisés par des moles, donc m / n.', b: 'g/mol : des grammes <b>divisés</b> par des moles.' }, solution: '<p>M = m / n (g/mol).</p>' }] }] },
-    { id: 'nreac', a: 'n', b: 'nB', p: 0.6, tag: 'proportions stœchiométriques', f: 'n_{A} / a = n_{B} / b', html: `${fr('n<sub>A</sub>', 'a')} = ${fr('n<sub>B</sub>', 'b')}`,
+    { id: 'nreac', a: 'n', b: 'nB', p: 0.62, tag: 'proportions stœchiométriques', f: 'n_{A} / a = n_{B} / b', html: `${fr('n<sub>A</sub>', 'a')} = ${fr('n<sub>B</sub>', 'b')}`,
       formes: [`sinon : le plus petit ${fr('n<sub>i</sub>', 'a<sub>i</sub>')} donne x<sub>max</sub>`],
       methodes: `<p>Pour a A + b B → …, les réactifs sont dans les <b>proportions stœchiométriques</b> si ${fr('n<sub>A</sub>', 'a')} = ${fr('n<sub>B</sub>', 'b')} : ils sont tous épuisés à la fin.</p>
         <div class="cle"><p><b class="cle-titre">Avancement maximal x<sub>max</sub>.</b> Sinon, un réactif est limitant. Une hypothèse par réactif (nombre stœchiométrique a<sub>i</sub>) : s'il est limitant, sa quantité finale est nulle, n<sub>i</sub> − a<sub>i</sub> x<sub>max</sub> = 0, donc x<sub>max</sub> = ${fr('n<sub>i</sub>', 'a<sub>i</sub>')}. Le réactif limitant donne la <b>plus petite</b> valeur : c'est x<sub>max</sub>. Puis l'état final.</p></div>`,
@@ -146,21 +146,21 @@
       aToi: () => [{ parties: [{ type: 'nombre', q: 'On dissout 0,020 mol de soluté dans une fiole de 250 mL. Concentration ?', label: 'c =', valeur: 0.080, unite: 'mol/L', rel: .01,
         diag: v => (Math.abs(v - 0.02 / 250) < 1e-6 ? 'Le volume doit être en L : 250 mL = 0,250 L.' : Math.abs(v - 5) < .01 ? 'Tu as calculé V / n : c = n / V.' : null),
         solution: demo([`c = ${fr('n', 'V')} = ${fr('0,020', '0,250')} = <span class="c">0,080 mol/L</span>`]) }] }] },
-    { id: 'cion', a: 'c', b: 'ion', p: 0.57, tag: 'dissolution', f: '[ion] = a × c', html: '[ion] = a × c<sub>soluté</sub>',
+    { id: 'cion', a: 'c', b: 'ion', p: 0.5, tag: 'dissolution', f: '[ion] = a × c', html: '[ion] = a × c<sub>soluté</sub>',
       formes: ['CuCl<sub>2</sub>(s) → Cu<sup>2+</sup>(aq) + <b>2</b> Cl<sup>−</sup>(aq)', '[Cu<sup>2+</sup>] = c ; [Cl<sup>−</sup>] = <b>2</b> × c'],
       methodes: '<p>On écrit l\'équation de dissolution (l\'eau n\'y figure pas). Un ion a pour concentration son nombre stœchiométrique × la concentration en soluté apporté. Pour un ion, on écrit [Cu<sup>2+</sup>], pas c<sub>Cu²⁺</sub>.</p>',
       exemple: demo(['Na<sub>2</sub>SO<sub>4</sub>(s) → 2 Na<sup>+</sup>(aq) + SO<sub>4</sub><sup>2−</sup>(aq)', '> avec c = 0,21 mol/L :', '[Na<sup>+</sup>] = 2 × 0,21 = <span class="c">0,42 mol/L</span>', '[SO<sub>4</sub><sup>2−</sup>] = <span class="c">0,21 mol/L</span>']),
       aToi: () => [{ parties: [{ type: 'nombre', q: 'Solution de chlorure de magnésium MgCl<sub>2</sub> à c = 0,15 mol/L. [Cl<sup>−</sup>] ?', label: '[Cl<sup>−</sup>] =', valeur: 0.30, unite: 'mol/L', rel: .01,
         diag: v => (Math.abs(v - .15) < .001 ? 'MgCl<sub>2</sub> → Mg<sup>2+</sup> + <b>2</b> Cl<sup>−</sup> : une mole de MgCl<sub>2</sub> donne deux moles de Cl<sup>−</sup>.' : null),
         solution: demo(['MgCl<sub>2</sub>(s) → Mg<sup>2+</sup>(aq) + 2 Cl<sup>−</sup>(aq)', '[Cl<sup>−</sup>] = 2 × 0,15 = <span class="c">0,30 mol/L</span>']) }] }] },
-    { id: 'cdil', a: 'c', b: 'dil', p: 0.67, f: 'c_{mère} V_{mère}', f2: '= c_{fille} V_{fille}', html: 'c<sub>mère</sub> × V<sub>mère</sub> = c<sub>fille</sub> × V<sub>fille</sub>',
+    { id: 'cdil', a: 'c', b: 'dil', p: 0.68, f: 'c_{mère} V_{mère}', f2: '= c_{fille} V_{fille}', html: 'c<sub>mère</sub> × V<sub>mère</sub> = c<sub>fille</sub> × V<sub>fille</sub>',
       formes: [`f = ${fr('c<sub>mère</sub>', 'c<sub>fille</sub>')} = ${fr('V<sub>fille</sub>', 'V<sub>mère</sub>')}`, `c<sub>fille</sub> = ${fr('c<sub>mère</sub>', 'f')}`],
       methodes: '<p>Deux méthodes : le facteur de dilution f (plus grand que 1), <b>ou</b> la conservation de la quantité de matière (n<sub>mère</sub> = n<sub>fille</sub>). Schéma d\'abord, avec les noms de l\'énoncé.</p>',
       exemple: demo(['10,0 mL dans une fiole de 50,0 mL :', `f = ${fr('50,0', '10,0')} = 5`, '> la concentration est divisée par 5']),
       aToi: () => [{ parties: [{ type: 'nombre', q: 'On dilue 20,0 mL d\'une solution à 0,50 mol/L dans une fiole jaugée de 100,0 mL. c<sub>fille</sub> ?', label: 'c<sub>fille</sub> =', valeur: 0.10, unite: 'mol/L', rel: .01,
         diag: v => (Math.abs(v - 2.5) < .01 ? 'Diluer, c\'est diminuer la concentration : c<sub>fille</sub> = c<sub>mère</sub> / f.' : null),
         solution: demo([`f = ${fr('100,0', '20,0')} = 5`, `c<sub>fille</sub> = ${fr('0,50', '5')} = <span class="c">0,10 mol/L</span>`]) }] }] },
-    { id: 'mcm', a: 'm', b: 'cm', p: 0.77, f: 'c_{m} = m / V_{solution}', html: `${cm('espèce')} = ${fr(i('m', 'espèce'), i('V', 'solution'))}`,
+    { id: 'mcm', a: 'm', b: 'cm', p: 0.79, f: 'c_{m} = m / V_{solution}', html: `${cm('espèce')} = ${fr(i('m', 'espèce'), i('V', 'solution'))}`,
       formes: [`${i('m', 'espèce')} = ${cm('espèce')} × ${i('V', 'solution')}`, `${i('V', 'solution')} = ${fr(i('m', 'espèce'), cm('espèce'))}`],
       methodes: '<p>Masse de l\'espèce <b>dissoute</b> par volume de <b>solution</b>. On dit aussi <b>concentration en masse</b>. Ne pas confondre avec ρ, masse de la solution par volume de solution.</p>',
       exemple: demo([`${cm()} = ${fr('m', 'V')} = ${fr('2,0', '0,500')} = <span class="c">4,0 g/L</span> (2,0 g dans 500 mL)`]),
@@ -286,7 +286,7 @@
 
   function carte(zoneP) {
     const et = lire();
-    let choisi = null, zoom = matchMedia('(max-width: 899px)').matches ? .85 : 1;
+    let choisi = null, zoom = matchMedia('(max-width: 1239px)').matches ? .85 : 1;
     zoneP.innerHTML = `<div class="rc-carte">
       <div class="er-card rc-carte-tete"><div class="rc-carte-titre"><span class="er-badge">MODULE 1 · COURS</span><h2 class="er-titre">Carte des grandeurs</h2></div>
         <p class="rc-carte-compte" data-a="compte"></p></div>
@@ -299,7 +299,7 @@
       </div></div>`;
     const $ = a => zoneP.querySelector(`[data-a="${a}"]`);
     const cadre = $('cadre'), pan = $('panneau');
-    const mq = matchMedia('(max-width: 899px)');
+    const mq = matchMedia('(max-width: 1239px)');      // en dessous, le panneau passe sous la carte (même largeur dans rc.css)
 
     function dessiner() {
       cadre.innerHTML = carteSVG({ vus: et.vus, reussis: et.reussis, choisi });
