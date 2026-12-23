@@ -26,7 +26,9 @@ window.AUDIT = {
    "page": "modules/module_2_questions.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "RC-02",
@@ -40,7 +42,9 @@ window.AUDIT = {
    "page": "modules/module_4_questions.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "modifier",
+   "commentaire": "Ne pas faire diluer de solutions commerciales. Uniquement des solutions suffisamment diluées pour que le protocole du cours ne soit pas dangereux."
   },
   {
    "id": "RC-03",
@@ -54,7 +58,9 @@ window.AUDIT = {
    "page": "modules/module_3_questions.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "modifier",
+   "commentaire": "Mettre en remarque à la validation que c a été arrondie  et que ce n'est pas exactement 100% mais 99,8%"
   },
   {
    "id": "RC-04",
@@ -68,7 +74,9 @@ window.AUDIT = {
    "page": "modules/module_3_questions.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "RC-05",
@@ -82,7 +90,9 @@ window.AUDIT = {
    "page": "modules/fiche_1.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "RC-06",
@@ -96,7 +106,9 @@ window.AUDIT = {
    "page": "modules/module_7.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "RC-07",
@@ -110,7 +122,9 @@ window.AUDIT = {
    "page": "modules/module_5_cours.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "RC-08",
@@ -124,7 +138,9 @@ window.AUDIT = {
    "page": "modules/module_2_questions.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "RC-09",
@@ -138,7 +154,9 @@ window.AUDIT = {
    "page": "modules/module_7.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "RC-10",
@@ -152,7 +170,9 @@ window.AUDIT = {
    "page": "modules/module_2_questions.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "RC-11",
@@ -166,7 +186,9 @@ window.AUDIT = {
    "page": "modules/module_6_cours.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "modifier",
+   "commentaire": "ajouter un lien vers le cours sur transformation totale"
   },
   {
    "id": "RC-12",
@@ -180,7 +202,9 @@ window.AUDIT = {
    "page": "modules/module_6_questions.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "RC-13",
@@ -194,7 +218,9 @@ window.AUDIT = {
    "page": "modules/module_1_carte.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "RC-14",
@@ -208,7 +234,9 @@ window.AUDIT = {
    "page": "modules/module_6_cours.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "RC-15",
@@ -222,7 +250,9 @@ window.AUDIT = {
    "page": "modules/module_1_carte.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "RC-16",
@@ -236,7 +266,9 @@ window.AUDIT = {
    "page": "modules/module_5_questions.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "RC-17",
@@ -250,7 +282,9 @@ window.AUDIT = {
    "page": "modules/module_7.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "RC-18",
@@ -264,7 +298,9 @@ window.AUDIT = {
    "page": "modules/module_6_questions.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "RC-19",
@@ -278,7 +314,9 @@ window.AUDIT = {
    "page": "modules/module_4_cours.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "RC-20",
@@ -292,7 +330,9 @@ window.AUDIT = {
    "page": "modules/fiche_1.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   }
  ]
 };
