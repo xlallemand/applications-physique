@@ -23,17 +23,23 @@ async function bloc(p, sel, motif) {
   const l = p.locator(sel).filter({ hasText: motif });
   return await l.count() ? l.last() : null;
 }
-// série : avance jusqu'à une question dont le texte correspond à motif (réponses affichées) ; fin = true : jusqu'à l'écran de fin
-async function serie(p, motif, { fin = false, essais = 6 } = {}) {
+// série : avance jusqu'à une question dont le texte correspond à motif (réponses affichées) ; fin = true : jusqu'à l'écran de fin ;
+// faux = /texte/ : le choix correspondant est cliqué au lieu d'afficher la réponse ; brut = true : question laissée sans réponse
+async function serie(p, motif, { fin = false, essais = 6, faux = null, brut = false } = {}) {
   for (let r = 0; r < essais; r++) {
     if (r) await p.reload();
     await p.locator('[data-a="go"], [data-niv]').first().click();
     for (let q = 0; q < 12; q++) {
       await pause(p);
-      await reponses(p);
       const c = p.locator('.ph-question');
+      if ((faux || brut) && await c.count() && motif.test(await c.innerText())) {
+        if (brut) return c;
+        const b = c.locator('.ph-choix button').filter({ hasText: faux }).first();
+        if (await b.count()) { await b.click(); await pause(p, 300); return c; }
+      }
+      await reponses(p);
       if (!await c.count()) break;                              // écran de fin : série suivante
-      if (!fin && motif.test(await c.innerText())) return c;
+      if (!fin && !faux && !brut && motif.test(await c.innerText())) return c;
       const s = p.locator('[data-a="suite"] button');
       if (!await s.count()) break;
       await pause(p, 420);
@@ -68,4 +74,12 @@ async function repondre(p, motif, ...valeurs) {
   await pause(p, 400);
   return q;
 }
-module.exports = { pause, reponses, tout, bloc, serie, exo, reprise, repondre };
+// exercice ou cours : mauvais choix (texte correspondant à faux) à la question dont le texte correspond à motif
+async function choisir(p, motif, faux) {
+  const l = p.locator('.ph-partie:visible, .crs-partie:visible').filter({ hasText: motif }), q = l.last();
+  for (let k = 0; k < 30 && !await l.count(); k++) { await reponses(p, 1); await pause(p, 420); }
+  await q.locator('button').filter({ hasText: faux }).first().click();
+  await pause(p, 400);
+  return q;
+}
+module.exports = { pause, reponses, tout, bloc, serie, exo, reprise, repondre, choisir };
