@@ -569,7 +569,9 @@ window.SUIVI = {
    "dossier": "equations-physique-mobile",
    "titre": "Équations en physique (smartphone)",
    "groupe": "Autres applications",
-   "etape": "a-auditer"
+   "etape": "choix",
+   "prefixe": "EPM",
+   "note": "3 propositions"
   },
   {
    "dossier": "forces-vitesse",
