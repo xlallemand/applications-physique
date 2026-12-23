@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 3 : vitesse constante — Chapitre 6 : Principe fondamental de la dynamique</title>
+<title>Module 3 : mouvement rectiligne uniforme — Chapitre 6 : Principe fondamental de la dynamique</title>
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
 <link rel="stylesheet" href="pfd.css">
@@ -17,8 +17,8 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 3 · COURS 3 / 5</span>
-    <h2 class="er-titre">Vitesse constante</h2>
+    <span class="er-badge">MODULE 3 · COURS 3 / 6</span>
+    <h2 class="er-titre">Mouvement rectiligne uniforme</h2>
     <p class="er-contexte">2<sup>e</sup> façon : la vitesse est <b>constante</b>, et le mouvement se fait en <b>ligne droite</b> : l'accélération est <b>nulle</b>.</p>
   </div>
   <div id="etapes"></div>
@@ -44,7 +44,7 @@ function etape1(c_) {
       <div class="cle"><p>Si le mouvement est <b>rectiligne uniforme</b> (ligne droite <b>et</b> vitesse constante), la vitesse ne varie pas : l'accélération est <b>nulle</b>.</p>
         <p class="crs-formule">a = 0</p>
         <p>(La dérivée d'une constante est nulle.)</p></div>
-      <p class="er-astuce"><b>Attention aux virages.</b> Dans un virage, la <b>direction</b> de la vitesse change : l'accélération n'est pas nulle, même à vitesse constante. C'est aussi le cas d'un satellite ou d'une nacelle de grande roue.</p>
+      <div class="cle"><p><b class="cle-titre">Attention aux virages.</b> Dans un virage, la <b>direction</b> de la vitesse change : l'accélération n'est pas nulle, même à vitesse constante. C'est aussi le cas d'un satellite ou d'une nacelle de grande roue.</p></div>
     </div>
     ${exemple(`<p>Un TGV roule en ligne droite à 300 km/h constants : sa vitesse ne change pas.</p><p class="crs-calc">a = <span class="c">0 ${MS2}</span></p>`)}`);
   const vt = hasard([0.5, 0.6, 1.2]), [vb, nb] = hasard([[8, 'un bateau'], [12, 'un camion'], [25, 'un train']]);
