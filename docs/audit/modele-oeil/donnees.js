@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "modele-oeil",
  "titre": "Audit : modèle de l'œil",
  "date": "22/12/2026, branche TSpe",
- "resume": "<p>Deux pages simples et justes, bien présentées. L'application montre bien l'accommodation et la correction, mais elle n'évalue presque rien.</p><p><b>3 propositions</b> (MO-01 à MO-03). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>3 modifications réalisées</b>. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : série de questions faite quatre fois en entier (390 et 1280 px), avec réponses justes, fausses et affichées ; quatre essais du simulateur réussis, page rechargée entre deux ; pages de « Lentille convergente », qui renvoient ici, ouvertes sans erreur ; typographie. Non testé : un téléphone réel.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture de tous les textes, questions et messages d'erreur du code.",
   "Distances focales contrôlées pour l'œil normal et l'œil hypermétrope au repos (17,0 mm, rétine à 16,1 mm).",
@@ -21,11 +21,12 @@ window.AUDIT = {
    "prop": "Ajouter une courte série de 6 questions, avec un message par erreur : place de l'image, type de verre, distance focale qui diminue quand l'œil accommode, presbytie.",
    "ou": "vision.js, nouvelle page",
    "page": "modules/module_2_simulation.html",
-   "commit": "",
+   "commit": "5018c15",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Nouvelle page « Questions » après le simulateur : 6 questions, note ramenée sur 20, un message par erreur. Place de l'image, défaut à reconnaître sur un schéma, type de verre, objet qui se rapproche, distance focale, presbytie. Myope et hypermétrope changent d'un tirage à l'autre. La page compte dans l'avancement du portail : un élève qui avait tout fait passe de 2/2 à 2/3."
   },
   {
    "id": "MO-02",
@@ -37,11 +38,12 @@ window.AUDIT = {
    "prop": "Garder chaque essai réussi dans le navigateur.",
    "ou": "vision.js",
    "page": "modules/module_2_simulation.html",
-   "commit": "",
+   "commit": "b4bde89",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Chaque essai réussi reste coché à la visite suivante ; la page est faite quand les quatre le sont, même en plusieurs fois."
   },
   {
    "id": "MO-03",
@@ -53,11 +55,13 @@ window.AUDIT = {
    "prop": "Raccourcir le titre de la page : « Simulateur : accommoder, corriger ».",
    "ou": "mo.js (PLAN)",
    "page": "modules/module_2_simulation.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "0f40fb4 262b09a",
+   "avant": "captures/03.jpg",
+   "apres": "captures/03-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« Simulateur : accommoder, corriger » tient dans le bandeau à 390 px. L'ancien titre reste dans le menu de « Lentille convergente », qui renvoie vers cette page."
   }
- ]
+ ],
+ "phase": "resultat"
 };
