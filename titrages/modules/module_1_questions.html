@@ -68,14 +68,17 @@ function reagit() {
     'CH3COO^-': ['Na^+', 'CH3COOH', 'H3O^+'], 'C3H6O3': ['C3H5O3^-', 'H3O^+', 'HO^-'], 'HCO2H': ['HCO2^-', 'H3O^+', 'HO^-'], 'C6H8O6': ['C6H7O6^-', 'H3O^+', 'HO^-'], 'HA': ['A^-', 'H3O^+', 'HO^-'] };
   const n = hasard(Object.keys(SOLUTIONS).filter(k => PIEGES[SOLUTIONS[k].reagit]));
   const s = SOLUTIONS[n], f = s.reagit;
+  // acide nitrique : HNO₃ et NO₃⁻ à la place de HCl et Cl⁻
+  const pieges = PIEGES[f].map(x => (n === 'acide nitrique' ? { HCl: 'HNO3', 'Cl^-': 'NO3^-' }[x] || x : x));
   const ind = {};
-  PIEGES[f].forEach(x => {
+  pieges.forEach(x => {
     ind[x] = x === 'NaOH' ? `La soude est une solution d'ions Na<sup>+</sup> et HO<sup>−</sup>${NB}: NaOH n'existe pas en solution.`
       : x === 'HCl' ? `L'acide chlorhydrique est une solution d'ions H<sub>3</sub>O<sup>+</sup> et Cl<sup>−</sup>${NB}: HCl n'existe pas en solution.`
+      : x === 'HNO3' ? `L'acide nitrique est une solution d'ions H<sub>3</sub>O<sup>+</sup> et NO<sub>3</sub><sup>−</sup>${NB}: HNO<sub>3</sub> n'existe pas en solution.`
       : s.ions.includes(x) ? `${F(x)} est un ion spectateur${NB}: il ne réagit pas.`
       : `La solution ${TI.de(n)} apporte ${s.ions.map(F).join(' + ')}${NB}: ${F(x)} n'y est pas (ou c'est l'espèce formée par la réaction).`;
   });
-  return { theme: 'Solutions usuelles', parties: [fq.choix(`Dans la solution ${TI.de(`<b>${esp(n)}</b>`)}, quelle espèce réagit${NB}?`, melanger([o(f, F(f))].concat(PIEGES[f].map(x => o(x, F(x))))), f, { indices: ind,
+  return { theme: 'Solutions usuelles', parties: [fq.choix(`Dans la solution ${TI.de(`<b>${esp(n)}</b>`)}, quelle espèce réagit${NB}?`, melanger([o(f, F(f))].concat(pieges.map(x => o(x, F(x))))), f, { indices: ind,
     solution: `<p>${n}${NB}: ${s.ions.map(F).join(' + ')}${NB}; espèce qui réagit${NB}: <b>${F(f)}</b> (${s.type}).</p>` })] };
 }
 // 4 et 5. écrire l'équation
@@ -127,7 +130,7 @@ function masse() {
   const cb = [1.00e-2, 2.00e-2, 5.00e-2, 5.00e-3].find(c => { const v = mvis / M / (Vf * 1e-3) * Vp / c; return v >= 8 && v <= 20; }) || 1.00e-2;
   const Veq = Math.round(mvis / M / (Vf * 1e-3) * Vp / cb * 10) / 10;   // mL, arrondi au dixième
   const ca = cb * Veq / Vp, m = ca * Vf * 1e-3 * M;
-  return { theme: 'Masse dans un comprimé', enonce: `<p>On dissout un comprimé de ${nom} dans une fiole jaugée de ${fmt(Vf, 1)} mL (solution S). On prélève ${fmt(Vp, 1)} mL de S, qu'on titre par une solution d'${esp('hydroxyde de sodium')} de concentration c<sub>b</sub> = ${sci(cb, 3)} ${MOLL}. Le volume versé à l'équivalence est ${fmt(Veq, 1)} mL.</p><p>Réaction de titrage${NB}: ${TI.equation([[1, f], [1, 'HO^-']], [[1, f === 'HA' ? 'A^-' : 'C6H7O6^-'], [1, 'H2O']])}${NB}; M = ${Mt} g·mol<sup>−1</sup>.</p>`,
+  return { theme: 'Masse dans un comprimé', enonce: `<p>On dissout un comprimé ${TI.de(nom)} dans une fiole jaugée de ${fmt(Vf, 1)} mL (solution S). On prélève ${fmt(Vp, 1)} mL de S, qu'on titre par une solution d'${esp('hydroxyde de sodium')} de concentration c<sub>b</sub> = ${sci(cb, 3)} ${MOLL}. Le volume versé à l'équivalence est ${fmt(Veq, 1)} mL.</p><p>Réaction de titrage${NB}: ${TI.equation([[1, f], [1, 'HO^-']], [[1, f === 'HA' ? 'A^-' : 'C6H7O6^-'], [1, 'H2O']])}${NB}; M = ${Mt} g·mol<sup>−1</sup>.</p>`,
     parties: [{ type: 'nombre', q: 'Calcule la masse de principe actif dans le comprimé, en mg.', label: 'm =', valeur: m * 1000, rel: .02, unite: 'mg', calc: true, signe: false,
       diag: v => (proche(v, m * 1000 * Vp / Vf, .03) ? `Ceci est la masse dans les ${fmt(Vp, 1)} mL prélevés${NB}: le comprimé est dans toute la fiole (${fmt(Vf, 1)} mL).`
         : proche(v, m, .03) ? 'Tu as la masse en g${NB}: 1 g = 1 000 mg.'.replace('${NB}', NB)
