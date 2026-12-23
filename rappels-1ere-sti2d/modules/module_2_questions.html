@@ -35,8 +35,8 @@ const qPrecaution = id => ({ theme: 'Précautions', enonce: seul(id),
 // inflammable ou comburant ?
 function qFeu() {
   return hasard([
-    { theme: 'Inflammable ou comburant ?', consigne: 'Le dioxygène pur ne brûle pas lui-même, mais il fait brûler les autres produits beaucoup plus vite.',
-      parties: [partieImage('comburant', 'Quel pictogramme porte une bouteille de dioxygène ?')], bilan: 'Comburant : une flamme au-dessus d\'un cercle.' },
+    { theme: 'Inflammable ou comburant ?', consigne: 'Le dioxygène ne brûle pas lui-même : il fait brûler les autres produits beaucoup plus vite.',
+      parties: [partieImage('comburant', 'Quel pictogramme signale <b>ce danger</b> ?')], bilan: 'Comburant : une flamme au-dessus d\'un cercle. Une bouteille de dioxygène porte aussi le pictogramme « gaz sous pression ».' },
     { theme: 'Inflammable ou comburant ?', consigne: 'L\'éthanol (alcool à brûler) prend feu au contact d\'une flamme.',
       parties: [partieImage('inflammable', 'Quel pictogramme porte un flacon d\'éthanol ?')], bilan: 'Inflammable : une flamme seule.' },
   ]);
