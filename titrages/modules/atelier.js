@@ -131,6 +131,7 @@
     return b / a * S.bur.c.v * S.bur.V.v / S.bec.V.v;
   }
   const kx = (k, h) => (k === 1 ? '' : k + NB) + h;              // « 2 c V » ; « c V » si k = 1
+  const kn = (k, h) => (k === 1 ? '' : `${k}${NB}×${NB}`) + h;     // avec des nombres : « 2 × 1,0 × 10⁻² » (jamais « 2 1,0 »)
   const nT = S => `n<sub>${F(S.bur.esp)}</sub>`, nB = S => `n<sub>${F(S.bec.esp)}</sub>`;
   const cvT = S => `${S.bur.c.s}${NB}×${NB}${S.bur.V.s}`, cvB = S => `${S.bec.c.s}${NB}×${NB}${S.bec.V.s}`;
 
@@ -390,7 +391,7 @@
       `⟺ ${S.bec.c.s} = ${fr(kx(b, cvT(S).replace(`${NB}×${NB}`, NB)), kx(a, S.bec.V.s))}`];
     if (cB != null) {
       const nb = x => x.t.replace(/\s*(mol·L<sup>−1<\/sup>|mL)$/, '');
-      L.push(`= ${fr(kx(b, `${nb(S.bur.c)}${NB}×${NB}${nb(S.bur.V)}`), kx(a, nb(S.bec.V)))}`);
+      L.push(`= ${fr(kn(b, `${nb(S.bur.c)}${NB}×${NB}${nb(S.bur.V)}`), kn(a, nb(S.bec.V)))}`);
       L.push('> les deux volumes sont dans la même unité (mL)${NB}: pas de conversion.'.replace('${NB}', NB));
       L.push(`≈ <span class="c">${sci(cB, S.cs || 2)} ${MOLL}</span>`);
     }

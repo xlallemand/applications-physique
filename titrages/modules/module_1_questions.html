@@ -107,7 +107,7 @@ function quantite() {
   const S = tirer();
   const { a, b } = TI.coefs(S);
   const nA = S.bur.c.v * S.bur.V.v * 1e-3, n = b / a * nA;
-  const k = (x, h) => (x === 1 ? '' : x + NB) + h;
+  const k = (x, h) => (x === 1 ? '' : x + NB) + h, kn = (x, h) => (x === 1 ? '' : `${x}${NB}×${NB}`) + h;   // kn : devant un nombre
   return { theme: 'Quantité de matière', enonce: texte(S) + `<p>Réaction de titrage${NB}: ${TI.equation(S.r, S.p)}</p>`,
     parties: [{ type: 'sci', q: `Calcule la quantité de matière de ${F(S.bec.esp)} dans le bécher.`, label: `n<sub>${F(S.bec.esp)}</sub> =`, valeur: n, cs: 2, rel: .02, unite: 'mol', calc: true,
       diag: v => (proche(v, n * 1000, .03) ? 'V<sub>éq</sub> doit être en L${NB}: 1 mL = 10<sup>−3</sup> L.'.replace('${NB}', NB)
@@ -116,7 +116,7 @@ function quantite() {
         : proche(v, S.bur.c.v * S.bec.V.v * 1e-3 * b / a, .03) ? 'C\'est V<sub>éq</sub> (volume versé par la burette) qu\'il faut utiliser.' : 'Vérifie ton calcul.'),
       solution: demo([`${fr(`n<sub>${F(S.bur.esp)}</sub>`, a)} = ${fr(`n<sub>${F(S.bec.esp)}</sub>`, b)}`,
         `⟺ n<sub>${F(S.bec.esp)}</sub> = ${fr(k(b, `${S.bur.c.s}${NB}×${NB}${S.bur.V.s}`), a)}`,
-        `= ${fr(k(b, `${sci(S.bur.c.v, 2)} × ${sci(S.bur.V.v * 1e-3, 3)}`), a)}`, `≈ <span class="c">${sci(n, 2)} mol</span>`]) }] };
+        `= ${fr(kn(b, `${sci(S.bur.c.v, 2)} × ${sci(S.bur.V.v * 1e-3, 3)}`), a)}`, `≈ <span class="c">${sci(n, 2)} mol</span>`]) }] };
 }
 // 10. masse dans un comprimé, avec dilution dans une fiole jaugée
 function masse() {
