@@ -20,7 +20,7 @@
    10 questions tirées au hasard sur le vecteur vitesse :
    6 QCM et 4 questions à saisie.
    ============================================================ */
-const { hasard, melanger, entre, fmt, fr, dd, poly } = CIN;
+const { hasard, melanger, entre, fmt, fr, dd, poly, comb } = CIN;
 const { nomHTML: N, colHTML: col, ijHTML: ij } = VEC;
 const M = CIN.MOINS;
 const o = (id, label) => ({ id, label });
@@ -46,7 +46,7 @@ function coordQCM() {
 function vecteurQCM() {
   const x = [nz(4), nz(), nz()], y = [0, nz(), nz()];
   return choix('Vecteur vitesse', `x(t) = ${poly(x)} et y(t) = ${poly(y)} (en m). Le vecteur vitesse est :`,
-    opts(`${N('v')}(t) = ${par(derivee(x))}${I} + ${fmt(y[1])}${J}`, [`${N('v')}(t) = ${fmt(y[1])}${I} + ${par(derivee(x))}${J}`, `${N('v')}(t) = ${par([0, x[0], x[1]])}${I} + ${fmt(y[1])}${J}`, `${N('v')}(t) = ${par(derivee(x))}${I} + ${par(y)}${J}`]), 'ok',
+    opts(`${N('v')}(t) = ${comb(derivee(x), y[1])}`, [`${N('v')}(t) = ${comb(y[1], derivee(x))}`, `${N('v')}(t) = ${comb([0, x[0], x[1]], y[1])}`, `${N('v')}(t) = ${comb(derivee(x), y)}`]), 'ok',
     `v<sub>x</sub> = ${dd('x')} = ${poly(derivee(x))} et v<sub>y</sub> = ${dd('y')} = ${fmt(y[1])}.`, 'Dérive x(t), puis y(t).');
 }
 function valeurQCM() {
@@ -80,7 +80,7 @@ function vitesse() {
   return { theme: 'Vecteur vitesse', consigne: `Un point M a pour coordonnées x(t) = ${poly(x)} et y(t) = ${poly(y)} (en m, t en s). Écris le vecteur vitesse ${N('v')}(t).`,
     parties: [{ type: 'gabarit', label: `${N('v')}(t) =`, morceaux: ['('].concat(g(vx), [`) ${I} + (`], g(vy), [`) ${J}`]),
       diag: v => (x[0] && v[0] === x[0] && vx[0] !== x[0] ? 'La dérivée de at² est 2at.' : null),
-      indice: `v<sub>x</sub> = ${dd('x')} et v<sub>y</sub> = ${dd('y')} : dérive chaque coordonnée.`, solution: `v<sub>x</sub> = ${poly(vx)} et v<sub>y</sub> = ${poly(vy)} : ${N('v')}(t) = ${par(vx)}${I} + ${par(vy)}${J}` }] };
+      indice: `v<sub>x</sub> = ${dd('x')} et v<sub>y</sub> = ${dd('y')} : dérive chaque coordonnée.`, solution: `v<sub>x</sub> = ${poly(vx)} et v<sub>y</sub> = ${poly(vy)} : ${N('v')}(t) = ${comb(vx, vy)}` }] };
 }
 function vitesseDate() {
   const x = [nz(4), entre(-6, 6), entre(-6, 6)], y = fonction(), t = entre(1, 3);

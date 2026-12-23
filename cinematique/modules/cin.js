@@ -77,6 +77,20 @@
     return t.map(([k, p], i) => (k < 0 ? (i ? ` ${MOINS} ` : MOINS) : (i ? ' + ' : '')) + (Math.abs(k) === 1 && p ? '' : fmt(Math.abs(k))) + p).join('');
   }
 
+  // a i + b j écrit proprement : a et b sont des nombres ou des polynômes [.., b, c] ; « − 4j » et non « + −4j »,
+  // « i » et non « 1i », terme nul omis, somme entre parenthèses ; u : noms des vecteurs unitaires (défaut i et j)
+  function comb(a, b, u) {
+    u = u || ['i', 'j'];
+    let s = '';
+    [a, b].forEach((c, k) => {
+      const l = Array.isArray(c) ? c : [c], n = l.filter(Boolean).length;
+      if (!n) return;
+      const t = poly(l), neg = n === 1 && t[0] === MOINS, abs = neg ? t.slice(1) : t;
+      s += (s ? (neg ? ` ${MOINS} ` : ' + ') : neg ? MOINS : '') + (n > 1 ? `(${t})` : abs === '1' ? '' : abs + (typeof c === 'number' ? '\u202f' : '')) + window.VEC.nomHTML(u[k]);
+    });
+    return s || window.VEC.nomHTML('0');
+  }
+
   // système de coordonnées avec une accolade à sa hauteur : sys('x(t) = 3t + 2', 'y(t) = 0', …)
   const ACC = '<span class="cin-acc" aria-hidden="true"><svg viewBox="0 0 10 8"><path d="M10,1 Q5,1 5,8"/></svg><i></i>' +
     '<svg viewBox="0 0 10 14"><path d="M5,0 Q5,7 0,7 Q5,7 5,14"/></svg><i></i><svg viewBox="0 0 10 8"><path d="M5,0 Q5,7 10,7"/></svg></span>';
@@ -1051,7 +1065,7 @@
   }
 
   window.CIN = Object.assign(window.CIN || {}, {
-    MOINS, fmt, cs, sci, lire, proche, sgn, fr, dd, poly, sys, el, secouer, melanger, hasard, entre, champ, PARTIES, analyserIJ,
+    MOINS, fmt, cs, sci, lire, proche, sgn, fr, dd, poly, comb, sys, el, secouer, melanger, hasard, entre, champ, PARTIES, analyserIJ,
     question, serie, aToi, Cours, graphe, menu, accueil, PLAN, marquer, confettis,
   });
 })();

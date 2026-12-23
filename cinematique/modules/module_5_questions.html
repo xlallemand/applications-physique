@@ -22,7 +22,7 @@
    vecteur accélération (1), mouvement circulaire uniforme (2),
    question de cours (1).
    ============================================================ */
-const { hasard, melanger, entre, fmt, fr, dd, cs } = CIN;
+const { hasard, melanger, entre, fmt, fr, dd, cs, comb } = CIN;
 const { nomHTML: N, colHTML: col } = VEC;
 const M = CIN.MOINS;
 const o = (id, label) => ({ id, label });
@@ -98,7 +98,7 @@ function acceleration() {
     parties: [
       { type: 'ij', q: `Écris ${N('a')} dans le repère de Frenet.`, label: `${N('a')} =`, valeurs: [at, an], unites: F, lecture: false,
         diag: c => (c[0] === an && c[1] === at ? `a<sub>t</sub> va devant ${UT}, a<sub>n</sub> devant ${UN}.` : c[0] === at && CIN.proche(c[1], v / r, .02) ? 'a<sub>n</sub> = v² / r : il faut élever la vitesse au carré.' : null),
-        indice: `${N('a')} = a<sub>t</sub>${UT} + a<sub>n</sub>${UN}, avec a<sub>t</sub> = ${dd('v')} et a<sub>n</sub> = v² / r.`, solution: `a<sub>t</sub> = ${at} ${MS2} ; a<sub>n</sub> = ${fr(`${v}²`, r)} = ${fmt(an)} ${MS2} : ${N('a')} = ${at}${UT} + ${fmt(an)}${UN}` },
+        indice: `${N('a')} = a<sub>t</sub>${UT} + a<sub>n</sub>${UN}, avec a<sub>t</sub> = ${dd('v')} et a<sub>n</sub> = v² / r.`, solution: `a<sub>t</sub> = ${at} ${MS2} ; a<sub>n</sub> = ${fr(`${v}²`, r)} = ${fmt(an)} ${MS2} : ${N('a')} = ${comb(at, an, F)}` },
       { type: 'nombre', q: 'Calcule la valeur a de l\'accélération, arrondie au dixième.', label: 'a ≈', valeur: a, tol: .051, dec: 1, unite: MS2,
         diag: w => (Math.abs(w - (at + an)) < .06 ? 'On n\'additionne pas : a = √(at² + an²).' : null), indice: 'a = √(at² + an²).', solution: `a = ${R(`${at}² + ${fmt(an)}²`)} ≈ ${fmt(a, 1)} ${MS2}` }] };
 }
@@ -137,7 +137,7 @@ function accelerationQCM() {
   let v, r, at, an;
   do { v = hasard([4, 6, 8, 10, 12]); r = hasard([4, 8, 16]); at = hasard([1, 2, 3, 4, 5]); an = v * v / r; } while (an === at);
   const f = x => fmt(x);
-  const opts = [o('ok', `${N('a')} = ${at}${UT} + ${f(an)}${UN}`), o('inv', `${N('a')} = ${f(an)}${UT} + ${at}${UN}`), o('sq', `${N('a')} = ${at}${UT} + ${f(v / r)}${UN}`), o('nul', `${N('a')} = ${f(an)}${UN}`)];
+  const opts = [o('ok', `${N('a')} = ${comb(at, an, F)}`), o('inv', `${N('a')} = ${comb(an, at, F)}`), o('sq', `${N('a')} = ${comb(at, v / r, F)}`), o('nul', `${N('a')} = ${comb(0, an, F)}`)];
   return choix('Vecteur accélération', `Un point décrit un cercle de rayon r = ${r} m. À un instant, v = ${v} ${MS} et ${dd('v')} = ${at} ${MS2}. Le vecteur accélération est :`, opts, 'ok',
     `a<sub>t</sub> = ${dd('v')} = ${at} ${MS2} et a<sub>n</sub> = ${fr(`${v}²`, r)} = ${f(an)} ${MS2}.`, `${N('a')} = a<sub>t</sub>${UT} + a<sub>n</sub>${UN}, avec a<sub>n</sub> = v² / r.`,
     { colonne: false, indices: { inv: `a<sub>t</sub> = dv/dt va devant ${UT}, a<sub>n</sub> = v²/r devant ${UN}.`, sq: 'a<sub>n</sub> = v² / r : il faut élever la vitesse au carré.', nul: 'Ici la vitesse varie (dv/dt ≠ 0) : a<sub>t</sub> n\'est pas nul.' } });

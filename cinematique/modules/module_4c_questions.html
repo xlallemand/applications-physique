@@ -20,7 +20,7 @@
    10 questions tirées au hasard sur le vecteur accélération :
    6 QCM et 4 questions à saisie.
    ============================================================ */
-const { hasard, melanger, entre, fmt, fr, dd, poly } = CIN;
+const { hasard, melanger, entre, fmt, fr, dd, poly, comb } = CIN;
 const { nomHTML: N, colHTML: col } = VEC;
 const M = CIN.MOINS;
 const o = (id, label) => ({ id, label });
@@ -39,13 +39,13 @@ const egal = v => (Number.isInteger(v) ? '= ' + fmt(v) : '≈ ' + fmt(v, 1));
 function positionQCM() {
   const x = [nz(5), nz(), nz()], y = [0, nz(), nz()];
   return choix('Vecteur accélération', `x(t) = ${poly(x)} et y(t) = ${poly(y)} (en m). Le vecteur accélération est :`,
-    opts(`${N('a')} = ${fmt(2 * x[0])}${I}`, [`${N('a')} = ${par([2 * x[0], x[1]])}${I} + ${fmt(y[1])}${J}`, `${N('a')} = ${fmt(2 * x[0])}${I} + ${fmt(y[1])}${J}`, `${N('a')} = ${fmt(x[0])}${I}`]), 'ok',
-    `${N('v')} = ${par([2 * x[0], x[1]])}${I} + ${fmt(y[1])}${J}, puis ${N('a')} = ${dd(N('v'))} = ${fmt(2 * x[0])}${I}.`, 'Dérive deux fois : la position donne la vitesse, la vitesse donne l\'accélération.');
+    opts(`${N('a')} = ${comb(2 * x[0], 0)}`, [`${N('a')} = ${comb([2 * x[0], x[1]], y[1])}`, `${N('a')} = ${comb(2 * x[0], y[1])}`, `${N('a')} = ${comb(x[0], 0)}`]), 'ok',
+    `${N('v')} = ${comb([2 * x[0], x[1]], y[1])}, puis ${N('a')} = ${dd(N('v'))} = ${comb(2 * x[0], 0)}.`, 'Dérive deux fois : la position donne la vitesse, la vitesse donne l\'accélération.');
 }
 function vitesseQCM() {
   const vx = [nz(), nz()], vy = [nz(), nz()];
   return choix('Vecteur accélération', `v<sub>x</sub>(t) = ${poly(vx)} et v<sub>y</sub>(t) = ${poly(vy)} (en ${MS}). Le vecteur accélération est :`,
-    opts(`${N('a')} = ${VEC.ijHTML(vx[0], vy[0])}`, [`${N('a')} = ${VEC.ijHTML(vx[1], vy[1])}`, `${N('a')} = ${VEC.ijHTML(vy[0], vx[0])}`, `${N('a')} = ${par(vx)}${I} + ${par(vy)}${J}`, `${N('a')} = ${VEC.ijHTML(vx[0] + vx[1], vy[0] + vy[1])}`]), 'ok',
+    opts(`${N('a')} = ${VEC.ijHTML(vx[0], vy[0])}`, [`${N('a')} = ${VEC.ijHTML(vx[1], vy[1])}`, `${N('a')} = ${VEC.ijHTML(vy[0], vx[0])}`, `${N('a')} = ${comb(vx, vy)}`, `${N('a')} = ${VEC.ijHTML(vx[0] + vx[1], vy[0] + vy[1])}`]), 'ok',
     `a<sub>x</sub> = ${dd('v<sub>x</sub>')} = ${fmt(vx[0])} et a<sub>y</sub> = ${dd('v<sub>y</sub>')} = ${fmt(vy[0])} (en ${MS2}).`, 'Dérive chaque coordonnée de la vitesse : la constante disparaît.');
 }
 function valeurQCM() {
@@ -94,7 +94,7 @@ function ecriture() {
   return { theme: 'Vecteur accélération', consigne: `Un point M a pour coordonnées x(t) = ${poly(x)} et y(t) = ${poly(y)} (en m). Écris son vecteur accélération avec ${I} et ${J}.`,
     parties: [{ type: 'gabarit', label: `${N('a')} =`, morceaux: [{ v: 2 * x[0] }, ` ${I} + `, { v: 2 * y[0] }, ` ${J}`], indice: 'Dérive deux fois chaque coordonnée.',
       diag: v => (v[0] === x[0] || v[1] === y[0] ? 'La dérivée de at² est 2at, puis celle de 2at est 2a.' : null),
-      solution: `${N('v')} = ${par([2 * x[0], x[1]])}${I} + ${par([2 * y[0], y[1]])}${J} ⇒ ${N('a')} = ${VEC.ijHTML(2 * x[0], 2 * y[0])}` }] };
+      solution: `${N('v')} = ${comb([2 * x[0], x[1]], [2 * y[0], y[1]])} ⇒ ${N('a')} = ${VEC.ijHTML(2 * x[0], 2 * y[0])}` }] };
 }
 function valeur() {
   const x = [nz(4), entre(-9, 9), entre(-9, 9)], y = [nz(4), entre(-9, 9), entre(-9, 9)];

@@ -19,13 +19,15 @@
    10 questions tirées au hasard sur le vecteur position :
    6 QCM et 4 questions à saisie (coordonnées, écriture, lecture).
    ============================================================ */
-const { hasard, melanger, entre, fmt, poly } = CIN;
+const { hasard, melanger, entre, fmt, poly, comb } = CIN;
 const { nomHTML: N, colHTML: col, ijHTML: ij } = VEC;
 const M = CIN.MOINS;
 const o = (id, label) => ({ id, label });
 const I = N('i'), J = N('j'), K = N('k');
 const nz = (a) => { let k; do { k = entre(-(a || 9), a || 9); } while (!k); return k; };
 const val = (c, t) => c[0] * t * t + c[1] * t + c[2];
+// somme de deux polynômes (erreur fréquente : additionner x(t) et y(t))
+const plus = (a, b) => { const t = poly(b); return `${poly(a)}${t[0] === CIN.MOINS ? ` ${CIN.MOINS} ${t.slice(1)}` : ` + ${t}`}`; };
 const par = (c) => (c.filter(Boolean).length > 1 ? `(${poly(c)})` : poly(c));
 // fonction du temps de degré 2 ou 1, coefficients entiers
 const fonction = () => (Math.random() < .6 ? [nz(5), entre(-9, 9), entre(-9, 9)] : [0, nz(), entre(-9, 9)]);
@@ -37,7 +39,7 @@ const opts = (bonne, autres) => { const vus = new Set([bonne]); return [o('ok', 
 function ecritureQCM() {
   const x = fonction(), y = fonction();
   return choix('Vecteur position', `x(t) = ${poly(x)} et y(t) = ${poly(y)}. Le vecteur position s'écrit :`,
-    opts(`${N('OM')}(t) = ${par(x)}${I} + ${par(y)}${J}`, [`${N('OM')}(t) = ${par(y)}${I} + ${par(x)}${J}`, `${N('OM')}(t) = ${poly(x)} + ${poly(y)}`, `${N('OM')}(t) = (${poly(x)} + ${poly(y)})${I}`]), 'ok',
+    opts(`${N('OM')}(t) = ${comb(x, y)}`, [`${N('OM')}(t) = ${comb(y, x)}`, `${N('OM')}(t) = ${plus(x, y)}`, `${N('OM')}(t) = (${plus(x, y)})${I}`]), 'ok',
     `${N('OM')}(t) = x(t)${I} + y(t)${J}.`, 'x(t) va devant i⃗, y(t) devant j⃗.');
 }
 function initialQCM() {
@@ -55,8 +57,8 @@ function dateQCM() {
 }
 function lireQCM() {
   const x = [nz(5), entre(-6, 6), 0], y = [0, nz(6), entre(-6, 6)];
-  return choix('Coordonnées', `${N('OM')}(t) = ${par(x)}${I} + ${par(y)}${J} (en m). Les coordonnées du point M sont :`,
-    opts(`x(t) = ${poly(x)} et y(t) = ${poly(y)}`, [`x(t) = ${poly(y)} et y(t) = ${poly(x)}`, `x(t) = ${fmt(x[0])} et y(t) = ${fmt(y[1])}`, `x(t) = ${poly(x)} + ${poly(y)}`]), 'ok',
+  return choix('Coordonnées', `${N('OM')}(t) = ${comb(x, y)} (en m). Les coordonnées du point M sont :`,
+    opts(`x(t) = ${poly(x)} et y(t) = ${poly(y)}`, [`x(t) = ${poly(y)} et y(t) = ${poly(x)}`, `x(t) = ${fmt(x[0])} et y(t) = ${fmt(y[1])}`, `x(t) = ${plus(x, y)}`]), 'ok',
     `Le nombre devant ${I} est x(t), le nombre devant ${J} est y(t).`, 'Devant i⃗ : x(t) ; devant j⃗ : y(t).');
 }
 let deja = [];
@@ -91,7 +93,7 @@ function ecriture() {
   const champs = c => (c[0] ? [{ v: c[0] }, ' t² + ', { v: c[1] }, ' t + ', { v: c[2] }] : [{ v: c[1] }, ' t + ', { v: c[2] }]);
   return { theme: 'Vecteur position', consigne: `Un point M a pour coordonnées x(t) = ${poly(x)} et y(t) = ${poly(y)} (x et y en m, t en s). Écris ${N('OM')}(t) avec ${I} et ${J}.`, enonce: '<p class="er-petit">Écris 0 si un terme n\'existe pas.</p>',
     parties: [{ type: 'gabarit', label: `${N('OM')}(t) =`, morceaux: ['('].concat(champs(x), [`) ${I} + (`], champs(y), [`) ${J}`]),
-      indice: `${N('OM')}(t) = x(t)${I} + y(t)${J}.`, solution: `${N('OM')}(t) = ${par(x)}${I} + ${par(y)}${J}` }] };
+      indice: `${N('OM')}(t) = x(t)${I} + y(t)${J}.`, solution: `${N('OM')}(t) = ${comb(x, y)}` }] };
 }
 // lecture du vecteur position sur un repère gradué en mètres
 function lecture() {
