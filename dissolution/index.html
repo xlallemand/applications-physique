@@ -18,7 +18,8 @@
 <!-- Écran unique : l'animation en haut et l'équation en bas à gauche, les calculs et le bilan à droite -->
 <div class="er-page ds-page" id="ds-zone"></div>
 <script>
-SOM.init({ nom: "Dissolution d'un solide ionique", id: 'dissolution', plan: [] });
+// titre court sur téléphone (classes som-court et som-long de assets/sommaire.css)
+SOM.init({ nom: '<span class="som-court">Dissolution</span><span class="som-long">Dissolution d\'un solide ionique</span>', id: 'dissolution', plan: [] });
 SOM.menu('accueil');
 PLEIN.bouton();   // bouton plein écran commun (assets/plein-ecran.js), dans le bandeau du haut
 </script>

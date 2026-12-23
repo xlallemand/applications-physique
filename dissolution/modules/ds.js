@@ -229,7 +229,8 @@
   // durées (ms) : sortie d'une unité hors du solide, séparation des ions, décalage entre ions, pause entre unités
   const DA = 1100, DB = 2300, ECART = 180, PAUSE = 900;
   const AGIT = 7;                          // amplitude de l'agitation des ions en solution (unités du dessin)
-  const FOND = 486;                        // bas intérieur du bécher (dessin de 1000 × 500)
+  const tel = matchMedia('(max-width: 599px)');   // téléphone : dessin plus étroit, donc plus gros à l'écran
+  let L = 1000, FOND = 486;                // largeur du dessin et bas intérieur du bécher (1000 × 500, téléphone : 600 × 470)
 
   let s = null;                            // solide choisi
   let ions = [], unites = [], faites = 0, enCours = null, lecture = false, prochain = 0;
@@ -283,16 +284,18 @@
     const T = {};
     const grand = seq.length >= 5;                                // 5 ions par unité : ions un peu plus petits
     s.ions.forEach(i => { T[i.x] = taille(i.x, grand ? .88 : 1); });
-    const nbU = grand ? 4 : seq.length === 4 ? 5 : 6;              // nombre d'unités du solide
+    const petit = tel.matches;
+    L = petit ? 600 : 1000; FOND = petit ? 456 : 486;
+    const nbU = petit ? (seq.length === 2 ? 4 : 3) : grand ? 4 : seq.length === 4 ? 5 : 6;   // nombre d'unités du solide
     const lU = seq.reduce((t, x) => t + 2 * T[x].r, 0), hU = 2 * Math.max(...seq.map(x => T[x].r)), GAP = 8;
-    const maxRang = Math.max(1, Math.floor((700 + GAP) / (lU + GAP)));
+    const maxRang = Math.max(1, Math.floor((L - (petit ? 220 : 300) + GAP) / (lU + GAP)));
     const nbRangs = Math.ceil(nbU / maxRang), parRang = Math.ceil(nbU / nbRangs);
     unites = []; ions = []; faites = 0; enCours = null;
     // rangées du bas (pleines) vers le haut ; une rangée sur deux, l'unité est retournée (ions alternés)
     for (let r = 0, u = 0; u < nbU; r++) {
       const n = Math.min(parRang, nbU - u), lR = n * lU + (n - 1) * GAP, cy = FOND - hU / 2 - r * (hU + GAP);
       for (let k = 0; k < n; k++, u++) {
-        let x = 500 - lR / 2 + k * (lU + GAP);
+        let x = L / 2 - lR / 2 + k * (lU + GAP);
         const U = { n: u, rang: r, k, nb: n, x, y: cy - hU / 2, l: lU, h: hU, ions: [], etat: 'solide' };
         (r % 2 ? seq.slice().reverse() : seq).forEach(fx => {
           const t = T[fx], ion = { x: fx, t, r: t.r, u: U, cx: x + t.r, cy, etat: 'solide' };
@@ -308,7 +311,7 @@
     haut = Math.min(...unites.map(U => U.y));
     const gauche = Math.min(...unites.map(U => U.x)), droite = Math.max(...unites.map(U => U.x + U.l));
     // places dans l'eau : loin du solide (bien séparé), sans chevauchement, tirées au hasard
-    const ex = { x1: gauche - 60, x2: droite + 60, y1: haut - 70 };
+    const ex = petit ? { x1: gauche - 12, x2: droite + 12, y1: haut - 44 } : { x1: gauche - 60, x2: droite + 60, y1: haut - 70 };
     const placees = [];
     let marge = 30;
     const melange = ions.slice().sort(() => Math.random() - .5);
@@ -316,7 +319,7 @@
       placees.length = 0;
       const ok = melange.every(i => {
         for (let n = 0; n < 3000; n++) {
-          const x = 44 + i.r + Math.random() * (912 - 2 * i.r), y = 82 + i.r + Math.random() * (FOND - 8 - 82 - 2 * i.r);
+          const x = 44 + i.r + Math.random() * (L - 88 - 2 * i.r), y = 82 + i.r + Math.random() * (FOND - 8 - 82 - 2 * i.r);
           if (x + i.r > ex.x1 && x - i.r < ex.x2 && y + i.r > ex.y1) continue;
           if (placees.some(p => Math.hypot(p.x - x, p.y - y) < p.r + i.r + marge)) continue;
           placees.push({ x, y, r: i.r, ion: i });
@@ -329,7 +332,7 @@
     }
     placees.forEach(p => { p.ion.fx = p.x; p.ion.fy = p.y; });
     ions.forEach(i => {
-      if (i.fx == null) { i.fx = 100 + Math.random() * 800; i.fy = 120; }
+      if (i.fx == null) { i.fx = 100 + Math.random() * (L - 200); i.fy = 120; }
       // agitation : deux sinusoïdes par direction, fréquences et phases au hasard
       i.ag = [0, 1, 2, 3].map(() => ({ w: .9 + Math.random() * 1.6, p: Math.random() * 6.3 }));
     });
@@ -339,12 +342,14 @@
   /* ---------- Dessin du bécher, du solide et des ions ---------- */
   function dessiner() {
     svg.setAttribute('aria-label', `Bécher d'eau : au fond, le solide ${uni(s.F)} ; ses ions se détachent et se dispersent dans l'eau`);
-    svg.innerHTML = `<path class="ds-becher" d="M28 6 L28 480 Q28 494 42 494 L958 494 Q972 494 972 480 L972 6"/>
-      <rect class="ds-eau" x="30" y="62" width="940" height="430" rx="10"/><line class="ds-surface" x1="30" y1="62" x2="970" y2="62"/>
-      <text class="ds-leg" x="46" y="46">Solution : ions dispersés dans l'eau (aq)</text>
-      <text class="ds-leg ds-leg-reste" x="954" y="46" text-anchor="end" data-a="reste"></text>
+    const D = L - 28, B = FOND + 8;                               // bords droit et bas du bécher
+    svg.setAttribute('viewBox', `0 0 ${L} ${FOND + 14}`);
+    svg.innerHTML = `<path class="ds-becher" d="M28 6 L28 ${B - 14} Q28 ${B} 42 ${B} L${D - 14} ${B} Q${D} ${B} ${D} ${B - 14} L${D} 6"/>
+      <rect class="ds-eau" x="30" y="62" width="${L - 60}" height="${B - 64}" rx="10"/><line class="ds-surface" x1="30" y1="62" x2="${L - 30}" y2="62"/>
+      <text class="ds-leg" x="46" y="46">${L < 1000 ? "Dans l'eau (aq)" : "Solution : ions dispersés dans l'eau (aq)"}</text>
+      <text class="ds-leg ds-leg-reste" x="${L - 46}" y="46" text-anchor="end" data-a="reste"></text>
       <rect class="ds-tas" data-a="tas" rx="18"/>
-      <text class="ds-leg-sol" data-a="legSol" x="500" text-anchor="middle">Solide ${uni(s.F)}(s)</text>
+      <text class="ds-leg-sol" data-a="legSol" x="${L / 2}" text-anchor="middle">Solide ${uni(s.F)}(s)</text>
       ${unites.map(U => `<g class="ds-unite" data-u="${U.n}"><rect class="ds-u-cadre" x="${(U.x - 5).toFixed(1)}" y="${(U.y - 5).toFixed(1)}" width="${(U.l + 10).toFixed(1)}" height="${(U.h + 10).toFixed(1)}" rx="${(U.h / 2 + 5).toFixed(1)}"/>
         <text class="ds-u-lab" x="${(U.x + U.l / 2).toFixed(1)}" y="${(U.y - 14).toFixed(1)}" text-anchor="middle">1 ${uni(s.F)}</text></g>`).join('')}
       ${ions.map((i, n) => `<g class="ds-ion ${cl(i.x)}" data-i="${n}" transform="translate(${i.px.toFixed(1)} ${i.py.toFixed(1)})">${bouleSVG(i.x, i.t)}</g>`).join('')}`;
@@ -782,6 +787,8 @@
 
   choisir('CuCl2');
   requestAnimationFrame(boucle);
+  // passage téléphone ↔ grand écran (rotation) : le bécher est redessiné, l'équation en cours est gardée
+  tel.addEventListener('change', () => { lecture = false; preparer(); rendreEq(); boutons(); });
 
   // API de test
   window.DS = {

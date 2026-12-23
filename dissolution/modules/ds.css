@@ -201,6 +201,7 @@ body { margin: 0; }
   .ds-choix { flex: 1 1 100%; flex-wrap: wrap; gap: 4px 8px; }
   .ds-choix select { flex: 1 1 auto; font-size: 16px; }
   .ds-fig { flex: none; aspect-ratio: 2 / 1; min-height: 0; }
+  @media (max-width: 599px) { .ds-fig { aspect-ratio: 600 / 470; } }
   .ds-cmd button { min-height: 44px; padding: 6px 12px; font-size: .85rem; }
   .ds-eq-g { font-size: clamp(.95rem, 4.6cqw, 1.6rem); }
   .ds-eq-lab { font-size: .62rem; }
