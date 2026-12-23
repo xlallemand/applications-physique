@@ -66,7 +66,7 @@ function etape1(c_) {
         ], solution: `<p>${sx('N2O2 et H2O2 sont formés puis consommés : intermédiaires réactionnels. NO et H2 sont les réactifs, N2 et H2O les produits.')}</p>` }),
         { type: 'choix', q: 'Quelle est l\'équation de la réaction ?', options: [o('a', sx('2 NO + 2 H2 → N2 + 2 H2O')), o('b', sx('2 NO + H2 → N2 + H2O2')), o('c', sx('2 NO + 2 H2 + N2O2 + H2O2 → N2O2 + N2 + H2O2 + 2 H2O'))], bonne: 'a',
           indice: 'On additionne les étapes, puis on simplifie les espèces présentes des deux côtés (les intermédiaires).',
-          solution: demo([`somme : ${sx('2 NO + N2O2 + H2 + H2O2 + H2 → N2O2 + N2 + H2O2 + 2 H2O')}`, `> on simplifie ${sx('N2O2 et H2O2')} :`, c(sx('2 NO + 2 H2 → N2 + 2 H2O'))]) }] },
+          solution: demo(['> somme des étapes :', `${sx('2 NO + N2O2 + H2 + H2O2 + H2 → N2O2 + N2 + H2O2 + 2 H2O')}`, `> on simplifie ${sx('N2O2 et H2O2')} :`, c(sx('2 NO + 2 H2 → N2 + 2 H2O'))]) }] },
   ]);
   return carte;
 }
