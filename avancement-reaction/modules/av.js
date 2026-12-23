@@ -442,7 +442,8 @@
         return [{ lab: 'Réactif limitant', w: choix(ex.cfg.r.map(fH), () => ex.apercu('concl')), limitant: true },
           { lab: 'x<sub>max</sub>', w: champ(ex.cfg.mode, { label: 'xmax', onChange: () => ex.apercu('concl') }) }];
       },
-      juste: (ex, k, w) => (k === 0 ? w.valeur() === ex.k.L : egal(w.valeur(), ex.k.xmax)),
+      // mélange stœchiométrique : chaque réactif est limitant, tous les choix sont justes
+      juste: (ex, k, w) => (k === 0 ? w.valeur() >= 0 && egal(ex.k.xm[w.valeur()], ex.k.xmax) : egal(w.valeur(), ex.k.xmax)),
       solution: (ex, k, w) => w.fixer(k === 0 ? ex.k.L : ex.k.xmax),
       aide: () => "La réaction s'arrête dès qu'un réactif est épuisé : on garde la <b>plus petite</b> valeur de x<sub>max</sub>. Le réactif correspondant est le réactif limitant.",
     },
@@ -599,6 +600,11 @@
   // Phrase d'explication après une étape réussie
   Exercice.prototype.messageReussite = function (id) {
     const c = this.cfg, k = this.k, u = c.unite === 'mol' ? ' mol' : '';
+    // mélange stœchiométrique : les hypothèses donnent la même valeur
+    if (c.r.length > 1 && k.xm.every(x => egal(x, k.xmax))) {
+      if (id === 'concl') return ` Les hypothèses donnent la même valeur, x<sub>max</sub> = ${fmt(k.xmax, c.mode)}${u} : <b>${c.r.map(fH).join(' et ')}</b> sont tous les deux limitants, le mélange est stœchiométrique.`;
+      if (id === 'final') return ' Les deux réactifs sont entièrement consommés.';
+    }
     if (id === 'concl') {
       return ` La plus petite valeur est x<sub>max</sub> = ${fmt(k.xmax, c.mode)}${u} : le réactif limitant est <b>${fH(c.r[k.L])}</b>.`;
     }

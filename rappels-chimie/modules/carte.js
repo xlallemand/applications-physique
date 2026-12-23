@@ -130,7 +130,7 @@
         { type: 'nombre', q: 'Quelle quantité de dihydrogène faut-il pour 0,50 mol de diazote, dans les proportions stœchiométriques ?', label: 'n<sub>H₂</sub> =', valeur: 1.5, unite: 'mol', rel: .01,
           diag: v => (Math.abs(v - .5 / 3) < .01 ? `${fr('n<sub>H₂</sub>', '3')} = ${fr('n<sub>N₂</sub>', '1')}, donc n<sub>H₂</sub> = 3 × n<sub>N₂</sub>.` : Math.abs(v - .5) < .01 ? 'Il faut 3 H<sub>2</sub> pour 1 N<sub>2</sub>.' : null),
           solution: demo([`${fr('n<sub>H₂</sub>', '3')} = ${fr('n<sub>N₂</sub>', '1')}`, '⟺ n<sub>H₂</sub> = 3 × 0,50', '= <span class="c">1,5 mol</span>']) },
-        { type: 'choix', q: 'Avec 2,0 mol de N<sub>2</sub> et 3,0 mol de H<sub>2</sub>, quel est le réactif limitant ?', options: [o('h', 'H<sub>2</sub>'), o('n', 'N<sub>2</sub>')], bonne: 'h', melanger: false,
+        { type: 'choix', q: 'Avec 2,0 mol de N<sub>2</sub> et 3,0 mol de H<sub>2</sub>, quel est le réactif limitant ?', options: [o('h', 'H<sub>2</sub>'), o('n', 'N<sub>2</sub>')], bonne: 'h',
           indices: { n: 'N<sub>2</sub> : 2,0 / 1 = 2,0 mol ; H<sub>2</sub> : 3,0 / 3 = 1,0 mol. La plus petite valeur l\'emporte.' }, solution: demo(['> N₂ : 2,0 / 1 = 2,0 mol', '> H₂ : 3,0 / 3 = 1,0 mol', 'H<sub>2</sub> est limitant, x<sub>max</sub> = 1,0 mol']) }] }] },
     { id: 'nV', a: 'n', b: 'Vg', p: 0.57, f: 'n = V / V_{m}', html: `n = ${fr('V', 'V<sub>m</sub>')}`,
       formes: ['V = n × V<sub>m</sub>', `V<sub>m</sub> = ${fr('V', 'n')} (L/mol)`],
@@ -181,7 +181,7 @@
       aToi: () => [{ parties: [
         { type: 'nombre', q: 'Masse de 200 mL d\'eau :', label: `${i('m', 'eau')} =`, valeur: 200, unite: 'g', rel: .005,
           diag: v => (Math.abs(v - .2) < .01 ? 'ρ<sub>eau</sub> = 1 g/mL et V = 200 mL : m = 200 g.' : null), solution: '<p>m = ρ × V = 1 × 200 = 200 g.</p>' },
-        { type: 'choix', q: 'Une solution a une masse volumique de 1,05 g/mL. Est-ce la concentration massique du soluté ?', options: [o('non', 'Non'), o('oui', 'Oui')], bonne: 'non', melanger: false,
+        { type: 'choix', q: 'Une solution a une masse volumique de 1,05 g/mL. Est-ce la concentration massique du soluté ?', options: [o('oui', 'Oui'), o('non', 'Non')], bonne: 'non', melanger: false,
           indices: { oui: 'ρ est la masse de la <b>solution</b> par volume de solution ; c<sub>m</sub> est la masse de l\'espèce <b>dissoute</b> par volume de solution.' },
           solution: '<p>Non : 1,05 g/mL est la masse volumique de la solution (eau comprise), pas la concentration du soluté.</p>' }] }] },
     { id: 'rhod', a: 'rho', b: 'd', p: 0.48, f: 'd = ρ / ρ_{eau}', html: `${i('d', 'espèce')} = ${fr(i('ρ', 'espèce'), i('ρ', 'eau'))}`,

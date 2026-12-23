@@ -85,9 +85,8 @@
     const K = window.AV.calculer(t);
     partiesEx1.push(Object.assign(window.ER.partieEquilibrer({ r: t.r, p: t.p, solution: t.c, direct: false, comptes: true, dessins: false }),
       { q: `Tableau ${k + 1} : équilibre la réaction.` }));
-    const egal = k === 3 ? ' Les deux hypothèses donnent la même valeur : les deux réactifs sont limitants, le mélange est dans les proportions stœchiométriques.' : '';
-    const p = AVT(t, ['cours', 'hyp', 'concl', 'final'], `Tableau ${k + 1} : complète la ligne intermédiaire, trouve le réactif limitant, puis la ligne finale.${egal}`);
-    p.solution = window.AV.calculsRapports(t, 'decimal') + `<p>x<sub>max</sub> = ${fmt(K.xmax)} mol${k === 3 ? ' (CO et O<sub>2</sub> sont tous les deux limitants : proportions stœchiométriques)' : ` ; réactif limitant : ${f(t.r[K.L])}`}.</p>` + window.AV.calculsFinal(t, 'decimal');
+    const p = AVT(t, ['cours', 'hyp', 'concl', 'final'], `Tableau ${k + 1} : complète la ligne intermédiaire, trouve le réactif limitant, puis la ligne finale.`);
+    p.solution = window.AV.calculsRapports(t, 'decimal') + `<p>x<sub>max</sub> = ${fmt(K.xmax)} mol${k === 3 ? ' (les deux hypothèses donnent la même valeur : CO et O<sub>2</sub> sont tous les deux limitants, le mélange est dans les proportions stœchiométriques)' : ` ; réactif limitant : ${f(t.r[K.L])}`}.</p>` + window.AV.calculsFinal(t, 'decimal');
     partiesEx1.push(p);
   });
 
@@ -241,7 +240,7 @@
               solution: demo([`${i('n', 'Mg')} = ${fr('m(Mg)', 'M(Mg)')} = ${fr('1,2', '24,3')} = 4,9 × 10<sup>−2</sup> mol`, `${i('n', 'H⁺')} = c<sub>acide</sub> × V<sub>acide</sub> = 1,0 × 50 × 10<sup>−3</sup> = 5,0 × 10<sup>−2</sup> mol`]) },
             choix('Réactif limitant :', [['h', 'H<sup>+</sup>'], ['m', 'Mg']], 'h',
               demo(['> si c\'est Mg : 4,9 × 10<sup>−2</sup> − x<sub>max</sub> = 0, donc x<sub>max</sub> = 4,9 × 10<sup>−2</sup> mol', '> si c\'est H⁺ : 5,0 × 10<sup>−2</sup> − 2x<sub>max</sub> = 0, donc x<sub>max</sub> = 2,5 × 10<sup>−2</sup> mol', 'Le réactif limitant est H<sup>+</sup> et x<sub>max</sub> = 2,5 × 10<sup>−2</sup> mol']),
-              { colonne: false, melanger: false, indices: { m: 'n<sub>Mg</sub> / 1 = 4,9 × 10<sup>−2</sup> mol et n<sub>H⁺</sub> / 2 = 2,5 × 10<sup>−2</sup> mol : la plus petite valeur l\'emporte.' } }),
+              { colonne: false, indices: { m: 'n<sub>Mg</sub> / 1 = 4,9 × 10<sup>−2</sup> mol et n<sub>H⁺</sub> / 2 = 2,5 × 10<sup>−2</sup> mol : la plus petite valeur l\'emporte.' } }),
             scient('Quantité de dihydrogène produit :', `${i('n', 'H₂')} =`, 0.025, 'mol', '<p>n<sub>H₂</sub> = x<sub>max</sub> = 2,5 × 10<sup>−2</sup> mol.</p>', { sansCalculatrice: true }),
             nombre('Masse de dihydrogène :', `${i('m', 'H₂')} =`, 0.050, 'g', demo([`${i('m', 'H₂')} = ${i('n', 'H₂')} × ${i('M', 'H₂')} = 2,5 × 10<sup>−2</sup> × 2,0 = <span class="c">5,0 × 10<sup>−2</sup> g</span>`]), { rel: .03 }),
           ],
