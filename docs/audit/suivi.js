@@ -347,8 +347,9 @@ window.SUIVI = {
    "dossier": "energie-puissance",
    "titre": "Chapitre 1 : Énergie et puissance",
    "groupe": "Terminale STI2D",
-   "etape": "audit-en-cours",
-   "prefixe": "PU"
+   "etape": "choix",
+   "prefixe": "PU",
+   "note": "7 propositions"
   },
   {
    "dossier": "piles-accumulateurs",
