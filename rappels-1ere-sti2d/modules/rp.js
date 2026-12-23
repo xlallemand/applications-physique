@@ -373,7 +373,7 @@
     });
     // (outil « entourer » : sans le nom de la molécule, qui donnerait sa famille)
     const desc = `Formule semi-développée${m.nom && !o.boutons ? ' : ' + m.nom : ''}`;
-    return `<div class="rp-defile"><div class="rp-mol${o.boutons ? ' rp-mol-outil' : ''}"${o.entoure ? ` data-entoure="${m.cle || ''}"` : ''} role="${o.boutons ? 'group' : 'img'}" aria-label="${desc}">${h}</div></div>`;
+    return `<div class="rp-defile"><div class="rp-mol${o.boutons ? ' rp-mol-outil' : ''}"${o.entoure ? ` data-entoure="${m.cle || ''}"${o.nb != null ? ` data-nb="${o.nb}"` : ''}` : ''} role="${o.boutons ? 'group' : 'img'}" aria-label="${desc}">${h}</div></div>`;
   }
 
   /* Place la liaison verticale et l'atome lié au-dessus (au-dessous) juste sur le C de l'atome qui les porte
@@ -419,7 +419,7 @@
     l.forEach(x => {
       if (x.dataset.vu) return;
       x.dataset.vu = '1';
-      if (x.dataset.entoure && MOL[x.dataset.entoure]) { cercles(x, groupes(MOL[x.dataset.entoure])); return; }   // (cercles() aligne aussi)
+      if (x.dataset.entoure && MOL[x.dataset.entoure]) { cercles(x, groupes(MOL[x.dataset.entoure]).slice(0, x.dataset.nb ? +x.dataset.nb : undefined)); return; }   // (data-nb : les premiers groupes seulement)   // (cercles() aligne aussi)
       aligner(x);
       if (window.ResizeObserver) new ResizeObserver(() => aligner(x)).observe(x);
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => aligner(x));

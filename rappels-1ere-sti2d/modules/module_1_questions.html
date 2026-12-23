@@ -96,6 +96,13 @@ function qEntourer(m) {
   return { theme: leNom(m, true), consigne: 'Entoure les groupes caractéristiques de cette molécule, puis nomme-les.',
     parties: [partieEntourer(m)].concat(partiesNommer(m)), bilan: corrigee(m) };
 }
+// message quand le nombre de groupes est faux : groupes déjà comptés entourés, et où chercher le suivant
+function manque(m, x) {
+  const gs = groupes(m);
+  if (x > gs.length) return `C'est trop : il n'y a pas ${x} groupes ici. Chaque OH seul compte pour un groupe, et C, =O et OH ensemble pour <b>un seul</b> groupe.`;
+  const g = gs[x], p = g.pieces[g.pieces.length - 1], ou = /:h/.test(p) ? 'au-dessus de la chaîne' : /:b/.test(p) ? 'en dessous de la chaîne' : p === '0' ? 'à gauche' : 'à droite';
+  return `Il en manque. ${x === 1 ? 'Un groupe est entouré' : x + ' groupes sont entourés'} : compte aussi le OH <b>${ou}</b>.${formule(m, { entoure: true, nb: x })}`;
+}
 // nombre de groupes caractéristiques
 function qNombre() {
   const m = hasard([MOL.ethanoique, MOL.methanoique, MOL.glycerol, MOL.lactique, MOL.ethanediol]), nb = groupes(m).length;
@@ -103,7 +110,7 @@ function qNombre() {
   return { theme: leNom(m, true), enonce: formule(m),
     parties: [fq.choix('Combien de groupes caractéristiques cette molécule possède-t-elle ?', ['1', '2', '3', '4'].map(x => o(x, x)), String(nb), {
       melanger: false,
-      indices: Object.assign({}, nO !== nb ? { [String(nO)]: 'Tu as compté les atomes d\'oxygène. Le C, le =O et le OH d\'un carboxyle forment <b>un seul</b> groupe.' } : {}),
+      indices: Object.assign(Object.fromEntries([1, 2, 3, 4].filter(x => x !== nb).map(x => [String(x), manque(m, x)])), nO !== nb ? { [String(nO)]: 'Tu as compté les atomes d\'oxygène. Le C, le =O et le OH d\'un carboxyle forment <b>un seul</b> groupe.' } : {}),
       indice: 'Repère chaque OH : est-il seul (hydroxyle), ou lié à un carbone qui porte aussi un =O (carboxyle, un seul groupe) ?',
       solution: `${corrigee(m)}<p>${nb} groupe${nb > 1 ? 's' : ''} caractéristique${nb > 1 ? 's' : ''}.</p>` })] };
 }
