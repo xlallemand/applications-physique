@@ -58,7 +58,8 @@ const methodeC = (h, M) => ['> pour un volume V de solution :', `${i('m', h)} =
 /* ---------- 1. Définition : masse de la solution = soluté + eau ---------- */
 function definition() {
   const S = hasard([['sucre', 'C12H22O11'], ['sel', 'NaCl'], ['glucose', 'C6H12O6'], ['sulfate de cuivre', 'CuSO4']]);
-  const ms = hasard([5, 10, 12, 15, 20, 25]), meau = hasard([80, 90, 100, 150, 200]), t = ms / (ms + meau);
+  // sulfate de cuivre : 15 g au plus pour 100 g d'eau (il ne s'en dissout qu'environ 20 g)
+  const ms = hasard([5, 10, 12, 15, 20, 25]), meau = hasard([80, 90, 100, 150, 200].filter(x => S[1] !== 'CuSO4' || ms <= .15 * x)), t = ms / (ms + meau);
   return { theme: 'Titre massique : définition', enonce: `<p>On dissout ${ms} g de ${S[0]} dans ${meau} g d'eau.</p>`,
     parties: [{ type: 'nombre', q: 'Quel est le titre massique de la solution obtenue, en pourcentage ?', label: 't =', valeur: t * 100, unite: `% ${CALC}`, rel: .015,
       diag: v => diag(v, [[ms / meau * 100, `La masse de la <b>solution</b> est celle du ${S[0]} et de l'eau : ${ms} + ${meau} = ${ms + meau} g.`], [t, 'Donne le résultat en pourcentage : t × 100.'], [(ms + meau) / ms * 100, 'La masse de l\'espèce est au numérateur : t est plus petit que 1.']]),

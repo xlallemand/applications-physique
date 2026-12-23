@@ -149,7 +149,7 @@
     { id: 'cion', a: 'c', b: 'ion', p: 0.57, tag: 'dissolution', f: '[ion] = a × c', html: '[ion] = a × c<sub>soluté</sub>',
       formes: ['CuCl<sub>2</sub>(s) → Cu<sup>2+</sup>(aq) + <b>2</b> Cl<sup>−</sup>(aq)', '[Cu<sup>2+</sup>] = c ; [Cl<sup>−</sup>] = <b>2</b> × c'],
       methodes: '<p>On écrit l\'équation de dissolution (l\'eau n\'y figure pas). Un ion a pour concentration son nombre stœchiométrique × la concentration en soluté apporté. Pour un ion, on écrit [Cu<sup>2+</sup>], pas c<sub>Cu²⁺</sub>.</p>',
-      exemple: demo(['Na<sub>2</sub>SO<sub>4</sub>(s) → 2 Na<sup>+</sup>(aq) + SO<sub>4</sub><sup>2−</sup>(aq)', '> avec c = 2,1 mol/L :', '[Na<sup>+</sup>] = 2 × 2,1 = <span class="c">4,2 mol/L</span>', '[SO<sub>4</sub><sup>2−</sup>] = <span class="c">2,1 mol/L</span>']),
+      exemple: demo(['Na<sub>2</sub>SO<sub>4</sub>(s) → 2 Na<sup>+</sup>(aq) + SO<sub>4</sub><sup>2−</sup>(aq)', '> avec c = 0,21 mol/L :', '[Na<sup>+</sup>] = 2 × 0,21 = <span class="c">0,42 mol/L</span>', '[SO<sub>4</sub><sup>2−</sup>] = <span class="c">0,21 mol/L</span>']),
       aToi: () => [{ parties: [{ type: 'nombre', q: 'Solution de chlorure de magnésium MgCl<sub>2</sub> à c = 0,15 mol/L. [Cl<sup>−</sup>] ?', label: '[Cl<sup>−</sup>] =', valeur: 0.30, unite: 'mol/L', rel: .01,
         diag: v => (Math.abs(v - .15) < .001 ? 'MgCl<sub>2</sub> → Mg<sup>2+</sup> + <b>2</b> Cl<sup>−</sup> : une mole de MgCl<sub>2</sub> donne deux moles de Cl<sup>−</sup>.' : null),
         solution: demo(['MgCl<sub>2</sub>(s) → Mg<sup>2+</sup>(aq) + 2 Cl<sup>−</sup>(aq)', '[Cl<sup>−</sup>] = 2 × 0,15 = <span class="c">0,30 mol/L</span>']) }] }] },

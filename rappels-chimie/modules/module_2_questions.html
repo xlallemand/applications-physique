@@ -132,7 +132,8 @@ function gaz() {
 
 /* ---------- 6. c ↔ cm ---------- */
 function cCm() {
-  const e = espece(), c = hasard([0.010, 0.020, 0.050, 0.10, 0.20, 0.50]), m_ = c * e.M, sens = hasard(['vers', 'depuis']);
+  // permanganate de potassium : 0,20 mol/L au plus (l'eau n'en dissout qu'environ 64 g/L)
+  const e = espece(), c = hasard([0.010, 0.020, 0.050, 0.10, 0.20, 0.50].filter(x => e.F !== 'KMnO4' || x <= .2)), m_ = c * e.M, sens = hasard(['vers', 'depuis']);
   if (sens === 'vers') return { theme: 'Concentration molaire → massique', enonce: `<p>Une solution ${RC.de(e.nom)} a une concentration ${i('c', e.h)} = ${cs(c, 2)} mol/L. ${Mtxt(e)}.</p>`,
     parties: [{ type: 'nombre', q: 'Quelle est sa concentration massique ?', label: `${cm(e.h)} =`, valeur: m_, unite: `g/L ${CALC}`, rel: .015,
       diag: v => diag(v, [[c / e.M, `c<sub>m</sub> = c × M (mol/L × g/mol = g/L) : on multiplie.`], [c * Msans(e.F), 'La masse molaire est fausse : chaque atome compte autant de fois que son indice.']]),

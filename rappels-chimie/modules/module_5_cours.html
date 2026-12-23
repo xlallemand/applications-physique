@@ -83,10 +83,10 @@ function etape2(c) {
       <div class="ph-lien-app"><p>Pas facile à imaginer ? Regarde le solide se séparer en ions, lentement, et compte-les.</p>
         <span><a class="btn-small" href="../../dissolution/index.html" target="_blank" rel="noopener">Simulateur : le solide se sépare en ions ↗</a></span></div>
     </div>
-    ${exemple(`<p>On dissout 3,0 g de sulfate de sodium Na<sub>2</sub>SO<sub>4</sub> dans 10 mL de solution. M<sub>Na₂SO₄</sub> = 142 g/mol.</p>
+    ${exemple(`<p>On dissout 3,0 g de sulfate de sodium Na<sub>2</sub>SO<sub>4</sub> dans 100 mL de solution. M<sub>Na₂SO₄</sub> = 142 g/mol.</p>
       <p class="rc-formule">${eqD('Na2SO4', [[2, 'Na^+'], [1, 'SO4^2-']])}</p>
-      ${demo(['c<sub>Na₂SO₄</sub> = ' + fr('n<sub>Na₂SO₄</sub>', 'V') + ' = ' + fr('m', 'M × V'), '= ' + fr('3,0', '142 × 10 × 10<sup>−3</sup>'), '≈ <span class="c">2,1 mol/L</span> (2 chiffres significatifs)',
-        '[Na<sup>+</sup>] = 2 × c<sub>Na₂SO₄</sub> = <span class="c">4,2 mol/L</span>', '[SO<sub>4</sub><sup>2−</sup>] = c<sub>Na₂SO₄</sub> = <span class="c">2,1 mol/L</span>'])}`, 'Application corrigée')}`);
+      ${demo(['c<sub>Na₂SO₄</sub> = ' + fr('n<sub>Na₂SO₄</sub>', 'V') + ' = ' + fr('m', 'M × V'), '= ' + fr('3,0', '142 × 100 × 10<sup>−3</sup>'), '≈ <span class="c">0,21 mol/L</span> (2 chiffres significatifs)',
+        '[Na<sup>+</sup>] = 2 × c<sub>Na₂SO₄</sub> = <span class="c">0,42 mol/L</span>', '[SO<sub>4</sub><sup>2−</sup>] = c<sub>Na₂SO₄</sub> = <span class="c">0,21 mol/L</span>'])}`, 'Application corrigée')}`);
   c.aToi(carte, [
     { titre: 'Chlorure de cuivre (II)', enonce: '<p class="er-consigne">Solution de chlorure de cuivre (II) CuCl<sub>2</sub> à c = 0,050 mol/L.</p>', parties: [
       { type: 'champs', q: 'Concentration de chaque ion :', champs: [{ label: '[Cu<sup>2+</sup>] =', valeur: 0.050, unite: 'mol/L', rel: .01 }, { label: '[Cl<sup>−</sup>] =', valeur: 0.10, unite: 'mol/L', rel: .01 }],
