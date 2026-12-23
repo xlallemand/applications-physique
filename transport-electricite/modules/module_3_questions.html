@@ -24,7 +24,8 @@
 const { o, fq, fmt, hasard, melanger, proche } = TE;
 const calc = h => `<p class="ph-calc">${h}</p>`;
 const c = h => `<span class="c">${h}</span>`;
-const QCM = (theme, q, bonne, faux, solution, indice, opts) => ({ theme, parties: [fq.choix(q, [o('ok', bonne)].concat(faux.map((f, i) => o('f' + i, f))), 'ok', Object.assign({ solution, indice }, opts))] });
+// QCM : faux = [mauvais choix ou [mauvais choix, explication de l'erreur]…] ; indice : message des autres erreurs
+const QCM = (theme, q, bonne, faux, solution, indice, opts) => ({ theme, parties: [fq.choix(q, [o('ok', bonne)].concat(faux.map((f, i) => o('f' + i, [].concat(f)[0]))), 'ok', Object.assign({ solution, indice, indices: Object.fromEntries(faux.map((f, i) => ['f' + i, [].concat(f)[1]]).filter(x => x[1])) }, opts))] });
 const EFFETS = [[0.5, 'sensation très faible'], [10, 'seuil de non-lâcher (contraction des muscles)'], [30, 'paralysie respiratoire (après 3 min)'], [50, 'fibrillation cardiaque irréversible'], [1000, 'arrêt du cœur']];
 
 /* ---------- Groupe 1 : le courant et le corps humain ---------- */
@@ -41,9 +42,9 @@ const G1 = [
     return QCM('Le courant et le corps humain', `Un courant d'intensité ${I >= 1000 ? '1 A' : I + ' mA'} traverse le corps humain. L'effet correspondant est :`, txt,
       EFFETS.filter(e => e[1] !== txt).map(e => e[1]).slice(0, 3), `${I >= 1000 ? '1 A' : I + ' mA'} : ${txt}.`, 'Pense au tableau des effets du courant : 10 mA, 30 mA, 50 mA, 1 A.');
   },
-  () => QCM('Le courant et le corps humain', 'Ce qui détermine la gravité d\'une électrocution, c\'est :', 'l\'intensité du courant qui traverse le corps et la durée du contact', ['la puissance de l\'appareil touché', 'la longueur des fils', 'la fréquence du courant seulement'],
+  () => QCM('Le courant et le corps humain', 'Ce qui détermine la gravité d\'une électrocution, c\'est :', 'l\'intensité du courant qui traverse le corps et la durée du contact', [['la puissance de l\'appareil touché', 'Même un appareil peu puissant est dangereux : le courant qui traverse le corps dépend de la tension et de la résistance du corps.'], ['la longueur des fils', 'La longueur des fils n\'y change presque rien : c\'est la résistance du corps qui limite le courant.'], ['la fréquence du courant seulement', 'La fréquence joue un peu, mais les effets se lisent dans le tableau : intensité et durée.']],
     'Les effets dépendent de l\'intensité du courant qui traverse le corps et de la durée de son passage.', 'Le tableau des effets est donné en milliampères.'),
-  () => QCM('Le courant et le corps humain', 'À partir de quelle intensité ne peut-on plus lâcher un conducteur que l\'on tient ?', '10 mA', ['0,5 mA', '1 A', '100 A'], 'Dès 10 mA, les muscles se contractent : c\'est le seuil de non-lâcher.', 'C\'est une valeur en milliampères, assez faible.'),
+  () => QCM('Le courant et le corps humain', 'À partir de quelle intensité ne peut-on plus lâcher un conducteur que l\'on tient ?', '10 mA', [['0,5 mA', '0,5 mA donne seulement une sensation très faible.'], ['1 A', '1 A provoque l\'arrêt du cœur : le seuil de non-lâcher est bien plus bas.'], ['100 A', '100 A est un courant énorme (1 A suffit pour arrêter le cœur) : le seuil est en milliampères.']], 'Dès 10 mA, les muscles se contractent : c\'est le seuil de non-lâcher.', 'C\'est une valeur en milliampères, assez faible.'),
 ];
 
 /* ---------- Groupe 2 : protéger les biens ---------- */
@@ -65,15 +66,15 @@ const G2 = [
         fq.choix(`La prise est protégée par un fusible de ${F} A. Peut-on les faire fonctionner en même temps ?`, [o('oui', 'oui'), o('non', 'non')], I < F ? 'oui' : 'non', { melanger: false, indice: `Compare ${fmt(I)} A au calibre ${F} A.`, solution: I < F ? `${fmt(I)} A &lt; ${F} A : oui.` : `${fmt(I)} A &gt; ${F} A : le fusible fondrait, non.` }),
       ] };
   },
-  () => QCM('Protéger les biens', 'Un disjoncteur divisionnaire (10 A, 16 A, 20 A…) protège :', 'les biens : il coupe en cas de surintensité, pour éviter l\'échauffement des fils et l\'incendie', ['les personnes : il coupe en cas de fuite de courant', 'les appareils : il coupe en cas de surtension', 'rien : il sert à allumer la lumière'],
+  () => QCM('Protéger les biens', 'Un disjoncteur divisionnaire (10 A, 16 A, 20 A…) protège :', 'les biens : il coupe en cas de surintensité, pour éviter l\'échauffement des fils et l\'incendie', [['les personnes : il coupe en cas de fuite de courant', 'C\'est le rôle du disjoncteur <b>différentiel</b> 30 mA. Celui-ci ne réagit qu\'aux ampères : bien trop pour protéger une personne.'], ['les appareils : il coupe en cas de surtension', 'Il réagit à l\'<b>intensité</b> (surintensité), pas à la tension.'], ['rien : il sert à allumer la lumière', 'C\'est le rôle de l\'interrupteur ; le disjoncteur coupe tout seul quand l\'intensité dépasse son calibre.']],
     'Le disjoncteur coupe si l\'intensité dépasse son calibre : il protège l\'installation contre l\'incendie.', 'Que se passe-t-il dans les fils quand l\'intensité est trop grande ?'),
-  () => QCM('Protéger les biens', 'Pourquoi les fils des plaques de cuisson (6 mm<sup>2</sup>) sont-ils plus gros que ceux de l\'éclairage (1,5 mm<sup>2</sup>) ?', 'ils doivent laisser passer un courant plus intense sans trop chauffer', ['la tension des plaques est plus grande', 'ils protègent les personnes', 'ils sont plus faciles à brancher'],
+  () => QCM('Protéger les biens', 'Pourquoi les fils des plaques de cuisson (6 mm<sup>2</sup>) sont-ils plus gros que ceux de l\'éclairage (1,5 mm<sup>2</sup>) ?', 'ils doivent laisser passer un courant plus intense sans trop chauffer', [['la tension des plaques est plus grande', 'La tension est la même (230 V) : c\'est l\'intensité qui est plus grande.'], ['ils protègent les personnes', 'Les personnes sont protégées par la terre et le différentiel, pas par la grosseur des fils.'], ['ils sont plus faciles à brancher', 'Un gros fil est plus raide : on le choisit pour qu\'il chauffe moins.']],
     'Un fil plus gros a une plus petite résistance : il chauffe moins (effet Joule) quand il est parcouru par un courant intense (jusqu\'à 32 A).', 'Pense à l\'effet Joule.'),
 ];
 
 /* ---------- Groupe 3 : protéger les personnes ---------- */
 const G3 = [
-  () => QCM('Protéger les personnes', 'Un disjoncteur différentiel 30 mA coupe le circuit quand :', 'le courant qui entre et celui qui sort diffèrent d\'au moins 30 mA (fuite de courant)', ['l\'intensité dépasse 30 A', 'la tension dépasse 30 V', 'on branche trop d\'appareils'],
+  () => QCM('Protéger les personnes', 'Un disjoncteur différentiel 30 mA coupe le circuit quand :', 'le courant qui entre et celui qui sort diffèrent d\'au moins 30 mA (fuite de courant)', [['l\'intensité dépasse 30 A', 'Attention à l\'unité : 30 <b>mA</b>, et il compare deux courants. La surintensité, c\'est le disjoncteur ordinaire.'], ['la tension dépasse 30 V', '30 mA est une intensité, pas une tension.'], ['on branche trop d\'appareils', 'Trop d\'appareils, c\'est une surintensité : le disjoncteur ordinaire coupe. Le différentiel détecte une <b>fuite</b>.']],
     'Il compare le courant entrant (phase) et le courant sortant (neutre) : une différence de 30 mA signale une fuite, peut-être à travers une personne.', 'Le mot « différentiel » vient de « différence ».'),
   function fuite() {
     const Ie = hasard([5, 8, 10, 12]), f = hasard([10, 20, 25, 35, 40, 50]), Is = Ie - f / 1000;
@@ -83,9 +84,9 @@ const G3 = [
         fq.choix('Le disjoncteur différentiel coupe-t-il ?', [o('oui', 'oui'), o('non', 'non')], f >= 30 ? 'oui' : 'non', { melanger: false, indice: 'Il coupe à partir de 30 mA.', solution: f >= 30 ? `${f} mA ≥ 30 mA : il coupe.` : `${f} mA &lt; 30 mA : il ne coupe pas (mais l'appareil doit être réparé).` }),
       ] };
   },
-  () => QCM('Protéger les personnes', 'Pourquoi relie-t-on à la terre la carcasse métallique d\'un lave-linge ?', 'pour qu\'un courant de fuite passe par le fil de terre plutôt que par une personne', ['pour diminuer sa consommation', 'pour éviter les surintensités', 'pour augmenter la tension'],
+  () => QCM('Protéger les personnes', 'Pourquoi relie-t-on à la terre la carcasse métallique d\'un lave-linge ?', 'pour qu\'un courant de fuite passe par le fil de terre plutôt que par une personne', [['pour diminuer sa consommation', 'La terre ne sert à rien en fonctionnement normal : aucun courant n\'y passe.'], ['pour éviter les surintensités', 'C\'est le rôle du disjoncteur (ou du fusible).'], ['pour augmenter la tension', 'La terre est à 0 V : elle maintient la carcasse à une tension sans danger.']],
     'Le fil de terre (vert-jaune) offre un chemin au courant de fuite ; le différentiel détecte alors la fuite et coupe.', 'Où va le courant de fuite si la carcasse n\'est pas reliée à la terre ?'),
-  () => QCM('Protéger les personnes', 'Quelles sont les deux protections des personnes contre le risque électrique ?', 'la mise à la terre des appareils et le disjoncteur différentiel', ['le disjoncteur et le fusible', 'le transformateur et le disjoncteur', 'la multiprise et le fusible'],
+  () => QCM('Protéger les personnes', 'Quelles sont les deux protections des personnes contre le risque électrique ?', 'la mise à la terre des appareils et le disjoncteur différentiel', [['le disjoncteur et le fusible', 'Ils protègent les <b>biens</b> (surintensité), pas les personnes.'], ['le transformateur et le disjoncteur', 'Le transformateur change la tension et le disjoncteur protège les biens.'], ['la multiprise et le fusible', 'La multiprise ne protège pas, et le fusible protège les biens.']],
     'Protection des personnes : relier les appareils à la terre et utiliser des disjoncteurs différentiels. Les disjoncteurs et les fusibles protègent les biens.', 'Les disjoncteurs ordinaires protègent les biens.'),
 ];
 

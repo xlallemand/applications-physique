@@ -31,7 +31,8 @@ const sub = (x, i) => `${x}<sub>${i}</sub>`;
 const U1 = sub('U', 1), U2 = sub('U', 2), I1 = sub('I', 1), I2 = sub('I', 2), N1 = sub('N', 1), N2 = sub('N', 2);
 const rap = (h, b) => `<span class="te-rap"><span>${h}</span><span>${b}</span></span>`;
 const TROIS = `m = ${rap(N2, N1)} = ${rap(U2, U1)} = ${rap(I1, I2)}`;
-const QCM = (theme, q, bonne, faux, solution, indice, opts) => ({ theme, parties: [fq.choix(q, [o('ok', bonne)].concat(faux.map((f, i) => o('f' + i, f))), 'ok', Object.assign({ solution, indice }, opts))] });
+// QCM : faux = [mauvais choix ou [mauvais choix, explication de l'erreur]…] ; indice : message des autres erreurs
+const QCM = (theme, q, bonne, faux, solution, indice, opts) => ({ theme, parties: [fq.choix(q, [o('ok', bonne)].concat(faux.map((f, i) => o('f' + i, [].concat(f)[0]))), 'ok', Object.assign({ solution, indice, indices: Object.fromEntries(faux.map((f, i) => ['f' + i, [].concat(f)[1]]).filter(x => x[1])) }, opts))] });
 const ELEV = [o('elev', 'élévateur de tension'), o('abai', 'abaisseur de tension')];
 
 /* ---------- Groupe 1 : élévateur ou abaisseur ---------- */
@@ -47,11 +48,11 @@ function typeT() {
 
 /* ---------- Groupe 2 : les trois relations ---------- */
 const G2 = [
-  () => QCM('Les trois relations', 'Quelle écriture du rapport de transformation est juste ?', TROIS, [`m = ${rap(N2, N1)} = ${rap(U2, U1)} = ${rap(I2, I1)}`, `m = ${rap(N1, N2)} = ${rap(U1, U2)} = ${rap(I1, I2)}`, `m = ${rap(N1, N2)} = ${rap(U2, U1)} = ${rap(I2, I1)}`],
+  () => QCM('Les trois relations', 'Quelle écriture du rapport de transformation est juste ?', TROIS, [[`m = ${rap(N2, N1)} = ${rap(U2, U1)} = ${rap(I2, I1)}`, `Le rapport des intensités est « à l'envers » : quand la tension augmente, l'intensité diminue, donc m = I<sub>1</sub> / I<sub>2</sub>.`], [`m = ${rap(N1, N2)} = ${rap(U1, U2)} = ${rap(I1, I2)}`, `Le rapport des intensités est juste, mais pour les spires et les tensions, on divise la sortie (indice 2) par l'entrée (indice 1).`], [`m = ${rap(N1, N2)} = ${rap(U2, U1)} = ${rap(I2, I1)}`, `Seul le rapport des tensions est juste : N<sub>2</sub> est au numérateur, et les intensités sont « à l'envers ».`]],
     `${TROIS} : la relation des intensités est « à l'envers ».`, 'Pour les spires et les tensions, l\'indice 2 est en haut ; pour les intensités, c\'est l\'indice 1.', { colonne: true }),
-  () => QCM('Les trois relations', `Un transformateur élève la tension (m &gt; 1). Du primaire au secondaire, l'intensité :`, 'diminue (elle est divisée par m)', ['augmente (elle est multipliée par m)', 'ne change pas', 'est multipliée par m<sup>2</sup>'],
+  () => QCM('Les trois relations', `Un transformateur élève la tension (m &gt; 1). Du primaire au secondaire, l'intensité :`, 'diminue (elle est divisée par m)', [['augmente (elle est multipliée par m)', 'C\'est la <b>tension</b> qui est multipliée par m. Comme U × I se conserve, l\'intensité est divisée par m.'], ['ne change pas', 'U × I se conserve : si la tension augmente, l\'intensité doit diminuer.'], ['est multipliée par m<sup>2</sup>', 'Le carré concerne les pertes R × I<sup>2</sup>, pas l\'intensité ; et l\'intensité diminue.']],
     'Ce que le transformateur gagne en tension, il le perd en intensité : ' + I2 + ' = ' + I1 + ' / m.', `${U1} × ${I1} = ${U2} × ${I2} : la puissance se conserve.`),
-  () => QCM('Les trois relations', `Pour un transformateur parfait, la relation ${U1} × ${I1} = ${U2} × ${I2} signifie que :`, 'la puissance est la même au primaire et au secondaire', ['la tension est la même des deux côtés', 'l\'intensité est la même des deux côtés', 'le transformateur crée de l\'énergie'],
+  () => QCM('Les trois relations', `Pour un transformateur parfait, la relation ${U1} × ${I1} = ${U2} × ${I2} signifie que :`, 'la puissance est la même au primaire et au secondaire', [['la tension est la même des deux côtés', 'Un transformateur sert justement à changer la tension : c\'est le <b>produit</b> U × I qui est conservé.'], ['l\'intensité est la même des deux côtés', 'L\'intensité change, en sens inverse de la tension : c\'est le <b>produit</b> U × I qui est conservé.'], ['le transformateur crée de l\'énergie', 'Il n\'en crée pas : la puissance de sortie est égale à celle d\'entrée.']],
     'U × I est la puissance : un transformateur parfait transmet toute la puissance, sans en créer. C\'est pour cela que l\'intensité varie en sens inverse de la tension.', 'Que représente le produit U × I ?'),
 ];
 
@@ -151,13 +152,13 @@ const G4 = [
 
 /* ---------- Groupe 5 : intérêt pour le transport ---------- */
 const G5 = [
-  () => QCM('Transport et distribution de l\'électricité', 'À la sortie d\'une centrale électrique, on place un transformateur :', 'élévateur, pour diminuer l\'intensité et les pertes dans les lignes', ['abaisseur, pour diminuer l\'intensité', 'élévateur, pour augmenter l\'intensité', 'abaisseur, pour diminuer les pertes'],
+  () => QCM('Transport et distribution de l\'électricité', 'À la sortie d\'une centrale électrique, on place un transformateur :', 'élévateur, pour diminuer l\'intensité et les pertes dans les lignes', [['abaisseur, pour diminuer l\'intensité', 'Le but est juste, mais un abaisseur <b>augmente</b> l\'intensité (U × I se conserve).'], ['élévateur, pour augmenter l\'intensité', 'Élévateur, oui, mais il <b>diminue</b> l\'intensité (U × I se conserve).'], ['abaisseur, pour diminuer les pertes', 'Un abaisseur augmente l\'intensité, donc les pertes R × I<sup>2</sup> augmentent.']],
     'Le transformateur élévateur augmente la tension et divise l\'intensité par m : les pertes R × I<sup>2</sup> sont divisées par m<sup>2</sup>.', 'Que devient l\'intensité quand la tension augmente ?'),
-  () => QCM('Transport et distribution de l\'électricité', 'Près des habitations, un transformateur abaisse la tension de 20 kV à 230 V. Pourquoi ?', 'pour que la tension soit adaptée aux appareils domestiques', ['pour diminuer les pertes dans les lignes', 'pour augmenter la puissance disponible', 'pour transformer le courant alternatif en continu'],
+  () => QCM('Transport et distribution de l\'électricité', 'Près des habitations, un transformateur abaisse la tension de 20 kV à 230 V. Pourquoi ?', 'pour que la tension soit adaptée aux appareils domestiques', [['pour diminuer les pertes dans les lignes', 'C\'est l\'inverse : abaisser la tension augmente l\'intensité, donc les pertes. On ne le fait qu\'au plus près des utilisateurs.'], ['pour augmenter la puissance disponible', 'Un transformateur n\'augmente pas la puissance : U × I se conserve.'], ['pour transformer le courant alternatif en continu', 'Un transformateur ne fonctionne qu\'en alternatif, et sa sortie est alternative aussi.']],
     'Les appareils domestiques fonctionnent sous 230 V : on abaisse la tension juste avant de distribuer l\'électricité. Attention : un contact sous 230 V reste <b>mortel</b> (module 3).', 'Les appareils de la maison fonctionnent sous 230 V.'),
   function pertesM() {
     const m = hasard([10, 20, 40]);
-    return QCM('Transport et distribution de l\'électricité', `Un transformateur élévateur de rapport m = ${m} est placé à la sortie d'une centrale. Par rapport à un transport sans transformateur, les pertes par effet Joule dans la ligne sont :`, `divisées par ${m * m}`, [`divisées par ${m}`, `multipliées par ${m}`, `divisées par ${2 * m}`],
+    return QCM('Transport et distribution de l\'électricité', `Un transformateur élévateur de rapport m = ${m} est placé à la sortie d'une centrale. Par rapport à un transport sans transformateur, les pertes par effet Joule dans la ligne sont :`, `divisées par ${m * m}`, [[`divisées par ${m}`, `C'est l'<b>intensité</b> qui est divisée par ${m}. Les pertes dépendent de I<sup>2</sup> : applique le carré.`], [`multipliées par ${m}`, `Sens inversé : l'élévateur diminue l'intensité, donc les pertes diminuent.`], [`divisées par ${2 * m}`, `Élever au carré, ce n'est pas multiplier par 2 : ${m}<sup>2</sup> = ${m} × ${m}.`]],
       `L'intensité est divisée par m = ${m}, les pertes (R × I<sup>2</sup>) par ${m}<sup>2</sup> = ${m * m}.`, 'Intensité ÷ m, et les pertes dépendent de I<sup>2</sup>.');
   },
 ];

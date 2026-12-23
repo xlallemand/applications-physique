@@ -23,7 +23,8 @@
 const { o, fq, fmt, hasard, melanger, entre, proche } = TE;
 const calc = h => `<p class="ph-calc">${h}</p>`;
 const c = h => `<span class="c">${h}</span>`;
-const QCM = (theme, q, bonne, faux, solution, indice) => ({ theme, parties: [fq.choix(q, [o('ok', bonne)].concat(faux.map((f, i) => o('f' + i, f))), 'ok', { solution, indice })] });
+// QCM : faux = [mauvais choix ou [mauvais choix, explication de l'erreur]…] ; indice : message des autres erreurs
+const QCM = (theme, q, bonne, faux, solution, indice) => ({ theme, parties: [fq.choix(q, [o('ok', bonne)].concat(faux.map((f, i) => o('f' + i, [].concat(f)[0]))), 'ok', { solution, indice, indices: Object.fromEntries(faux.map((f, i) => ['f' + i, [].concat(f)[1]]).filter(x => x[1])) })] });
 
 /* ---------- Groupe 1 : calcul des pertes ---------- */
 const G1 = [
@@ -43,7 +44,7 @@ const G1 = [
   },
   function unite() {
     return QCM('Calculer des pertes par effet Joule', 'Dans P<sub>J</sub> = R × I<sup>2</sup>, les unités sont :', 'R en ohms (Ω), I en ampères (A), P<sub>J</sub> en watts (W)',
-      ['R en watts (W), I en ampères (A), P<sub>J</sub> en ohms (Ω)', 'R en ohms (Ω), I en volts (V), P<sub>J</sub> en watts (W)', 'R en ohms (Ω), I en ampères (A), P<sub>J</sub> en joules (J)'],
+      [['R en watts (W), I en ampères (A), P<sub>J</sub> en ohms (Ω)', 'R est une résistance : elle s\'exprime en ohms ; P<sub>J</sub> est une puissance, en watts.'], ['R en ohms (Ω), I en volts (V), P<sub>J</sub> en watts (W)', 'I est une intensité : elle s\'exprime en ampères. Le volt est l\'unité de la tension.'], ['R en ohms (Ω), I en ampères (A), P<sub>J</sub> en joules (J)', 'Le joule est l\'unité d\'une énergie ; P<sub>J</sub> est une puissance, en watts.']],
       'R en ohms, I en ampères, P<sub>J</sub> (une puissance) en watts.', 'Une puissance s\'exprime en watts.');
   },
 ];
@@ -58,7 +59,7 @@ const G2 = [
   function divise() {
     const n = hasard([2, 3, 5, 10, 20]);
     return QCM('Intensité et pertes', `L'intensité dans une ligne est divisée par ${n}. Les pertes par effet Joule sont :`, `divisées par ${n * n}`,
-      [`divisées par ${n}`, `divisées par ${2 * n}`, `multipliées par ${n}`], `Intensité ÷ ${n} → pertes ÷ ${n}<sup>2</sup> = ÷ ${n * n}.`, 'Si I est divisée par n, les pertes sont divisées par n<sup>2</sup>.');
+      [[`divisées par ${n}`, `Tu as oublié le carré : P<sub>J</sub> = R × I<sup>2</sup>. Si I est divisée par ${n}, I<sup>2</sup> est divisé par ${n}<sup>2</sup>.`], [`divisées par ${2 * n}`, `Élever au carré, ce n'est pas multiplier par 2 : ${n}<sup>2</sup> = ${n} × ${n}.`], [`multipliées par ${n}`, `Sens inversé : l'intensité diminue, donc les pertes R × I<sup>2</sup> diminuent aussi.`]], `Intensité ÷ ${n} → pertes ÷ ${n}<sup>2</sup> = ÷ ${n * n}.`, 'Si I est divisée par n, les pertes sont divisées par n<sup>2</sup>.');
   },
   function passe() {
     const a = hasard([2, 3, 4, 5]), n = hasard([2, 3, 4]), b = a * n;
@@ -82,11 +83,11 @@ const G3 = [
   function tension() {
     const n = hasard([2, 4, 5, 10, 20]);
     return QCM('Transporter sous haute tension', `Pour une même puissance transportée, on multiplie la tension par ${n}. Les pertes par effet Joule dans la ligne sont :`, `divisées par ${n * n}`,
-      [`divisées par ${n}`, `multipliées par ${n}`, `multipliées par ${n * n}`], `Tension × ${n} → intensité ÷ ${n} (I = P / U) → pertes ÷ ${n}<sup>2</sup> = ÷ ${n * n}.`, 'Que devient I = P / U ? Et les pertes R × I<sup>2</sup> ?');
+      [[`divisées par ${n}`, `C'est l'<b>intensité</b> qui est divisée par ${n}. Les pertes dépendent de I<sup>2</sup> : applique le carré.`], [`multipliées par ${n}`, `Sens inversé : à puissance égale, si U augmente, I = P / U diminue, et les pertes aussi.`], [`multipliées par ${n * n}`, `Le carré y est, mais le sens est inversé : si U augmente, I = P / U diminue, et les pertes aussi.`]], `Tension × ${n} → intensité ÷ ${n} (I = P / U) → pertes ÷ ${n}<sup>2</sup> = ÷ ${n * n}.`, 'Que devient I = P / U ? Et les pertes R × I<sup>2</sup> ?');
   },
   function pourquoi() {
     return QCM('Transporter sous haute tension', 'Pourquoi transporte-t-on l\'électricité sous très haute tension (400 kV) ?', 'pour diminuer l\'intensité, donc les pertes par effet Joule',
-      ['pour augmenter l\'intensité du courant', 'pour que l\'électricité aille plus vite', 'pour augmenter la puissance consommée par les utilisateurs'],
+      [['pour augmenter l\'intensité du courant', 'C\'est l\'inverse : I = P / U, donc une tension élevée donne une intensité faible.'], ['pour que l\'électricité aille plus vite', 'La tension ne change pas la rapidité du transport : elle change l\'intensité, donc les pertes.'], ['pour augmenter la puissance consommée par les utilisateurs', 'La puissance dépend des appareils branchés. Pour une même puissance, la haute tension diminue l\'intensité.']],
       'Pour une même puissance, une tension élevée donne une intensité faible (I = P / U), donc des pertes R × I<sup>2</sup> faibles.', 'Pense à I = P / U et à P<sub>J</sub> = R × I<sup>2</sup>.');
   },
 ];
@@ -111,25 +112,27 @@ const G4 = [
   function compare() {
     const k = hasard([[0.5, '4'], [0.8, '1,56']]);
     return QCM('Facteur de puissance', `Un appareil consomme la même puissance active P, sous la même tension. Son facteur de puissance passe de 1 à ${fmt(k[0])}. Les pertes par effet Joule dans la ligne qui l'alimente sont multipliées par :`, k[1],
-      k[0] === .5 ? ['2', '0,5', '0,25'] : ['1,25', '0,8', '0,64'],
+      [[k[0] === .5 ? '2' : '1,25', 'C\'est le facteur qui multiplie l\'<b>intensité</b>. Les pertes dépendent de I<sup>2</sup> : applique le carré.'],
+        [k[0] === .5 ? '0,5' : '0,8', 'Sens inversé : I = P / (U × k), donc si k diminue, I augmente et les pertes aussi (facteur supérieur à 1).'],
+        [k[0] === .5 ? '0,25' : '0,64', 'Le carré y est, mais le sens est inversé : si k diminue, I augmente et les pertes aussi (facteur supérieur à 1).']],
       `I = P / (U × k) : l'intensité est multipliée par 1 / ${fmt(k[0])} = ${fmt(1 / k[0])}, donc les pertes par ${fmt(1 / k[0])}<sup>2</sup> ≈ ${k[1]}.`, 'Par combien l\'intensité est-elle multipliée ? Les pertes dépendent de I<sup>2</sup>.');
   },
   function sens() {
     return QCM('Facteur de puissance', 'Quand le facteur de puissance cos φ d\'une installation diminue (à puissance active égale) :', 'l\'intensité dans les lignes augmente et les pertes aussi',
-      ['l\'intensité diminue et les pertes aussi', 'l\'intensité augmente mais les pertes diminuent', 'rien ne change'],
+      [['l\'intensité diminue et les pertes aussi', 'Sens inversé : dans I = P / (U × cos φ), cos φ est au dénominateur. S\'il diminue, I augmente.'], ['l\'intensité augmente mais les pertes diminuent', 'L\'intensité augmente bien, mais les pertes R × I<sup>2</sup> augmentent avec elle.'], ['rien ne change', 'À puissance active égale, l\'intensité I = P / (U × cos φ) dépend de cos φ.']],
       'I = P / (U × cos φ) : quand cos φ diminue, I augmente, et les pertes R × I<sup>2</sup> augmentent.', 'I = P / (U × cos φ).');
   },
   function reseau() {
-    return QCM('Facteur de puissance', 'Le gestionnaire du réseau impose aux installations industrielles un facteur de puissance :', 'cos φ ≥ 0,93', ['cos φ ≤ 0,93', 'cos φ ≥ 1,5', 'cos φ = 0'],
+    return QCM('Facteur de puissance', 'Le gestionnaire du réseau impose aux installations industrielles un facteur de puissance :', 'cos φ ≥ 0,93', [['cos φ ≤ 0,93', 'Sens inversé : un petit cos φ donne une grande intensité, donc plus de pertes. Il doit être assez grand.'], ['cos φ ≥ 1,5', 'Un cosinus n\'est jamais supérieur à 1.'], ['cos φ = 0', 'Avec cos φ = 0, l\'appareil ne recevrait aucune puissance active.']],
       'cos φ ≥ 0,93 : proche de 1, pour limiter l\'intensité et donc les pertes dans les lignes.', 'Le facteur de puissance doit être proche de 1.');
   },
 ];
 
 /* ---------- Groupe 5 : notions ---------- */
 const G5 = [
-  () => QCM('Notions', 'Dans k = cos φ = P / S, la puissance P est :', 'la puissance active, réellement consommée par l\'appareil', ['la puissance apparente, fournie par le réseau', 'la puissance perdue dans les câbles', 'la puissance maximale'],
+  () => QCM('Notions', 'Dans k = cos φ = P / S, la puissance P est :', 'la puissance active, réellement consommée par l\'appareil', [['la puissance apparente, fournie par le réseau', 'La puissance apparente se note S : S = U × I.'], ['la puissance perdue dans les câbles', 'La puissance perdue dans les câbles se note P<sub>J</sub> = R × I<sup>2</sup>.'], ['la puissance maximale', 'P est la puissance moyenne réellement consommée, pas une valeur maximale.']],
     'P est la puissance active (consommée) ; S = U × I est la puissance apparente (fournie par le réseau).', 'Laquelle est facturée à l\'utilisateur ?'),
-  () => QCM('Notions', 'Dans k = cos φ = P / S, la puissance S est :', 'la puissance apparente S = U × I, fournie par le réseau', ['la puissance active, consommée', 'la puissance perdue par effet Joule', 'la puissance utile'],
+  () => QCM('Notions', 'Dans k = cos φ = P / S, la puissance S est :', 'la puissance apparente S = U × I, fournie par le réseau', [['la puissance active, consommée', 'La puissance active se note P ; S est toujours plus grande que P (ou égale).'], ['la puissance perdue par effet Joule', 'La puissance perdue par effet Joule se note P<sub>J</sub> = R × I<sup>2</sup>.'], ['la puissance utile', 'La puissance utile se note P<sub>u</sub> : c\'est ce que fournit l\'appareil.']],
     'S = U × I est la puissance apparente, fournie par le réseau ; elle détermine l\'intensité dans les lignes.', 'S = U × I.'),
   () => QCM('Notions', 'Les pertes par effet Joule dans une ligne électrique transforment de l\'énergie électrique en :', 'énergie thermique', ['énergie lumineuse', 'énergie mécanique', 'énergie chimique'],
     'Les câbles chauffent : énergie thermique, perdue.', 'Que fait un câble parcouru par un courant ?'),
