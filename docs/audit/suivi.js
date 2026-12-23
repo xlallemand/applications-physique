@@ -683,10 +683,10 @@ window.SUIVI = {
    "dossier": "nomenclature-1re",
    "titre": "Nomenclature (Structure des entités organiques)",
    "groupe": "Autres applications",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "NP",
-   "note": "Premier tour : 5 validées, 0 à modifier, 0 refusées",
-   "depart": "929a1ba"
+   "depart": "929a1ba",
+   "note": "5 modifications"
   },
   {
    "dossier": "periode-frequence",

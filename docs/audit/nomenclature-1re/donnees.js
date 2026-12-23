@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "nomenclature-1re",
  "titre": "Audit : nomenclature (1re)",
  "date": "23/12/2026, branche TSpe",
- "resume": "<p>Application très solide, bâtie sur le même moteur que celle de Terminale : aucun nom faux trouvé. Elle partage aussi ses défauts de séries : le nom s'affiche pendant qu'on dessine, les groupes s'entourent tout seuls, 20 questions d'affilée. À décider en même temps que pour la Terminale.</p><p><b>5 propositions</b> (NP-01 à NP-05). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>5 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>Les mêmes choix que pour l'application de Terminale. Les quatre séries ont 10 questions, et une série interrompue reprend où l'élève s'est arrêté.</p>",
  "verifie": [
   "900 molécules fabriquées au hasard (alcanes, alcools, aldéhydes, cétones, acides) : le nom relu par le moteur redonne toujours la même molécule. Ce moteur avait été comparé à un logiciel indépendant pour l'audit de « Nomenclature » (Terminale).",
   "Les 9 cours, les 4 fiches et les données des 5 exercices relus. Flashcards : non relues, tu les avais déjà validées.",
@@ -22,11 +22,12 @@ window.AUDIT = {
    "prop": "Même choix que pour NO-01 et NO-02 : dans les séries et les exercices, pas de nom en direct et pas de cadre avant « Valider ». Les garder dans les cours et les ateliers.",
    "ou": "modules/module_2_questions.html, module_3_questions.html, exercices.js",
    "page": "modules/module_2_questions.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "849785a",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Dans les séries, le nom de la molécule dessinée ne s'affiche plus et les groupes ne sont entourés qu'après « Valider ». À l'exercice 3, le nom apparaît après une première erreur. Cours et ateliers inchangés."
   },
   {
    "id": "NP-02",
@@ -38,11 +39,12 @@ window.AUDIT = {
    "prop": "10 questions par série, sans perdre de type de question (même solution que NO-03).",
    "ou": "modules/module_1, 2, 3, 5_questions.html",
    "page": "modules/module_2_questions.html",
-   "commit": "",
+   "commit": "849785a",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "10 questions par série, une par type. En fin de série : un nom sans aide pour les alcanes, deux pour les familles. Une série interrompue reprend à la question où l'élève s'est arrêté."
   },
   {
    "id": "NP-03",
@@ -54,11 +56,12 @@ window.AUDIT = {
    "prop": "Distinguer les deux en une phrase : « avec les doublets non liants, c'est le schéma de Lewis ». Les dessins peuvent rester.",
    "ou": "modules/module_1b_cours.html, fiche_1.html",
    "page": "modules/module_1b_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "849785a",
+   "avant": "captures/03.jpg",
+   "apres": "captures/03-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Cours 1b, fiche 1 et flashcard : la formule développée montre les atomes et les liaisons ; avec les doublets non liants en plus, c'est le schéma de Lewis. Les dessins restent."
   },
   {
    "id": "NP-04",
@@ -70,11 +73,12 @@ window.AUDIT = {
    "prop": "« de l'éthane », « l'acide… », « Range la carte de ce cours ».",
    "ou": "modules/module_2a_cours.html, module_2_questions.html, module_3_questions.html, assets/revisions.js",
    "page": "modules/module_2a_cours.html",
-   "commit": "",
+   "commit": "849785a",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« de l'éthane », « l'acide… », « l'hexane » : l'article suit maintenant le nom tiré. La phrase des flashcards était déjà corrigée pour toutes les applications."
   },
   {
    "id": "NP-05",
@@ -86,11 +90,13 @@ window.AUDIT = {
    "prop": "Deux phrases, et le reste dans un bloc « Comment s'entraîner ? » replié.",
    "ou": "modules/module_2_dessiner.html, module_2_nommer.html, module_3_nommer.html",
    "page": "modules/module_2_dessiner.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "849785a",
+   "avant": "captures/05.jpg",
+   "apres": "captures/05-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Une ou deux phrases, puis « Comment s'entraîner ? » replié, dans les sept ateliers à tirage. Les espaces insécables sont ajoutées."
   }
- ]
+ ],
+ "phase": "resultat"
 };
