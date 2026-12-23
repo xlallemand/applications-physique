@@ -96,7 +96,9 @@ function etape3(c_) {
       <p>Axe perpendiculaire à la planche :</p>
       <p class="ph-calc">R<sub>N</sub> − P cos α = 0</p><p class="ph-calc">R<sub>N</sub> = 3,0 × 9,81 × cos 25°</p><p class="ph-calc">R<sub>N</sub> ≈ <span class="c">27 N</span></p>`)}`);
   const q = BF.TERMINALE.valeur();
-  c_.aToi(carte, [{ titre: q.theme, enonce: q.enonce, parties: q.parties }]);
+  // icône calculatrice après l'unité (le moteur des cours n'a pas l'option calc)
+  const CALC = '<span class="calc-icone" role="img" aria-label="À calculer à la calculatrice" title="À calculer à la calculatrice"></span>';
+  c_.aToi(carte, [{ titre: q.theme, enonce: q.enonce, parties: q.parties.map(p => Object.assign({}, p, { unite: p.unite + ' ' + CALC })) }]);
   return carte;
 }
 
