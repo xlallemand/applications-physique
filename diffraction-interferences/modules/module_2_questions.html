@@ -32,15 +32,15 @@ const optsCD = [o('c', 'constructives'), o('d', 'destructives')];
 
 function delta() {
   const d1 = hasard([8.0, 10.5, 12.0, 15.2]), e = hasard([2.4, 3.6, 1.8, 4.5]), d2 = +(d1 + e).toFixed(1);
-  return { theme: 'Différence de marche', enonce: `<p>Un point M est à S<sub>1</sub>M = ${fmt(d1)} cm et S<sub>2</sub>M = ${fmt(d2)} cm de deux sources.</p>`,
+  return { theme: 'Différence de marche', enonce: `<p>Un point M est à S<sub>1</sub>M = ${fmt(d1, 1)} cm et S<sub>2</sub>M = ${fmt(d2, 1)} cm de deux sources.</p>`,
     parties: [nb('Calcule la différence de marche δ = S<sub>2</sub>M − S<sub>1</sub>M.', 'δ =', e, 'cm', { tol: .01, calc: false, signe: true,
       diag: x => (proche(x, -e, .01) ? 'Dans cet ordre : S<sub>2</sub>M − S<sub>1</sub>M.' : 'δ = S<sub>2</sub>M − S<sub>1</sub>M.'),
-      solution: demo(['δ = S<sub>2</sub>M − S<sub>1</sub>M', `= ${fmt(d2)} − ${fmt(d1)}`, `= ${fmt(e)} cm`]) })] };
+      solution: demo(['δ = S<sub>2</sub>M − S<sub>1</sub>M', `= ${fmt(d2, 1)} − ${fmt(d1, 1)}`, `= ${fmt(e, 1)} cm`]) })] };
 }
 function natureDelta() {
   const lam = hasard([0.8, 1.2, 1.6, 2.0]), r = hasard([1, 1.5, 2, 2.5, 3, 3.5]), d = +(r * lam).toFixed(2);
-  return { theme: 'Constructives ou destructives', enonce: `<p>Sources synchrones en phase${' '}; λ = ${fmt(lam)} cm. En M, δ = ${fmt(d)} cm.</p>`,
-    parties: [nb('Calcule δ / λ.', 'δ / λ =', r, '', { tol: .01, calc: false, diag: () => 'Divise δ par λ.', solution: demo([fr('δ', 'λ') + ' = ' + fr(fmt(d), fmt(lam)), `= ${fmt(r)}`]) }),
+  return { theme: 'Constructives ou destructives', enonce: `<p>Sources synchrones en phase${' '}; λ = ${fmt(lam, 1)} cm. En M, δ = ${fmt(d, 1)} cm.</p>`,
+    parties: [nb('Calcule δ / λ.', 'δ / λ =', r, '', { tol: .01, calc: false, diag: () => 'Divise δ par λ.', solution: demo([fr('δ', 'λ') + ' = ' + fr(fmt(d, 1), fmt(lam, 1)), `= ${fmt(r)}`]) }),
       fq.choix('En M, les interférences sont :', optsCD, nature(r), { melanger: false, indice: 'Entier → constructives ; entier + 0,5 → destructives.',
         solution: `<p>δ = ${rLambda(r)} : interférences ${Number.isInteger(r) ? 'constructives' : 'destructives'}.</p>` })] };
 }

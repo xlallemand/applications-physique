@@ -102,14 +102,14 @@ function etape2(c_) {
     { id: 'a', label: 'δ = 2λ', bonne: 'c' }, { id: 'b', label: 'δ = 1,5λ', bonne: 'd' }, { id: 'c', label: 'δ = 0', bonne: 'c' },
     { id: 'd', label: 'δ = −0,5λ', bonne: 'd' }, { id: 'e', label: 'δ = 0,3λ', bonne: 'n' }, { id: 'f', label: 'δ = −3λ', bonne: 'c' }]).slice(0, 5);
   c_.aToi(carte, [
-    { titre: 'Calculer δ, puis conclure', enonce: `<p>À la surface de l'eau, λ = ${fmt(lam)} cm. Un point M est à S<sub>1</sub>M = ${fmt(d1)} cm et S<sub>2</sub>M = ${fmt(d2)} cm.</p>`,
+    { titre: 'Calculer δ, puis conclure', enonce: `<p>À la surface de l'eau, λ = ${fmt(lam, 1)} cm. Un point M est à S<sub>1</sub>M = ${fmt(d1, 1)} cm et S<sub>2</sub>M = ${fmt(d2, 1)} cm.</p>`,
       parties: [
         { type: 'nombre', q: 'Calcule la différence de marche δ.', label: 'δ =', valeur: del, tol: .01, signe: true, unite: 'cm',
           diag: x => (proche(x, -del, .01) ? 'δ = S<sub>2</sub>M − S<sub>1</sub>M, dans cet ordre.' : proche(x, d1 + d2, .01) ? 'C\'est une différence, pas une somme.' : 'δ = S<sub>2</sub>M − S<sub>1</sub>M.'),
-          solution: demo(['δ = S<sub>2</sub>M − S<sub>1</sub>M', `= ${fmt(d2)} − ${fmt(d1)}`, `= ${c(fmt(del) + ' cm')}`]) },
+          solution: demo(['δ = S<sub>2</sub>M − S<sub>1</sub>M', `= ${fmt(d2, 1)} − ${fmt(d1, 1)}`, `= ${c(fmt(del, 1) + ' cm')}`]) },
         { type: 'nombre', q: 'Combien de longueurs d\'onde δ contient-il ?', label: 'δ / λ =', valeur: r, tol: .01, signe: false, unite: '',
           diag: x => (proche(x, lam / del, .02) ? 'On divise δ par λ, pas l\'inverse.' : 'Calcule δ / λ.'),
-          solution: demo([fr('δ', 'λ') + ' = ' + fr(fmt(del), fmt(lam)), `= ${fmt(r)}`, `donc ${c('δ = ' + rLambda(r))}`]) },
+          solution: demo([fr('δ', 'λ') + ' = ' + fr(fmt(del, 1), fmt(lam, 1)), `= ${fmt(r)}`, `donc ${c('δ = ' + rLambda(r))}`]) },
         { type: 'choix', q: 'En M, les interférences sont :', melanger: false, options: [o('c', 'constructives'), o('d', 'destructives')], bonne: Number.isInteger(r) ? 'c' : 'd',
           indice: 'δ multiple entier de λ : constructives ; δ = (k + ½)λ : destructives.',
           solution: `<p>δ = ${rLambda(r)} : ${Number.isInteger(r) ? 'multiple entier de λ, ondes en phase, interférences constructives' : 'k + ½ longueurs d\'onde, ondes en opposition de phase, interférences destructives'}.</p>` }] },
