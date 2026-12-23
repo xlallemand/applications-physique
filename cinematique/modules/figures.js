@@ -80,7 +80,7 @@
     s += V.fleche(210, 132, 300, 132, A, 2.5, 10) + V.fleche(210, 132, 210, 48, A, 2.5, 10) + V.fleche(210, 132, 158, 176, A, 2.5, 10, true);
     s += V.texte(210, 168, 'Soleil', 12, c);
     // au bout de l'axe héliocentrique, au-dessus : à l'écart de l'axe géocentrique vertical
-    s += V.texte(312, 128, 'étoile', 11, C.encre2, 'start', 600) + V.texte(312, 141, 'fixe 1', 11, C.encre2, 'start', 600);
+    s += V.texte(282, 118, 'étoile fixe 1', 12, C.encre2, 'middle', 600);
     s += V.texte(210, 30, 'étoile fixe 2', 11, C.encre2) + V.texte(130, 196, 'étoile fixe 3', 11, C.encre2);
     // Terre, référentiel géocentrique (axes parallèles) et terrestre (lié au sol)
     const tx = 330, ty = 178;
