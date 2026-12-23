@@ -719,10 +719,10 @@ window.SUIVI = {
    "dossier": "refraction",
    "titre": "Réfraction et loi de Snell-Descartes",
    "groupe": "Autres applications",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "RF",
-   "note": "Premier tour : 5 validées, 0 à modifier, 0 refusées",
-   "depart": "929a1ba"
+   "depart": "929a1ba",
+   "note": "5 modifications"
   },
   {
    "dossier": "spectres-etoiles",
