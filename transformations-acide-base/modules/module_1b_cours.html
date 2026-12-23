@@ -56,12 +56,12 @@ function etape1(c) {
       <p>base du couple ${couple('carbonique', 2)},</p>
       <p>acide du couple ${couple('carbonique', 1)}.</p>`)}`);
   c.aToi(carte, [
-    { parties: [{ type: 'choix', q: 'Quel est l\'acide conjugué de l\'ion hydroxyde HO<sup>−</sup> ?', melanger: false,
+    { parties: [{ type: 'choix', q: 'Quel est l\'acide conjugué de l\'ion hydroxyde HO<sup>−</sup> ?',
       options: [o('ok', 'H<sub>2</sub>O'), o('h3o', 'H<sub>3</sub>O<sup>+</sup>'), o('o2', 'O<sup>2−</sup>')], bonne: 'ok',
       indices: { h3o: 'H<sub>3</sub>O<sup>+</sup> est l\'acide conjugué de H<sub>2</sub>O. Celui de HO<sup>−</sup> n\'a qu\'un H<sup>+</sup> de plus : HO<sup>−</sup> + H<sup>+</sup> → H<sub>2</sub>O.', o2: 'O<sup>2−</sup> a un H de moins : ce serait une base, pas l\'acide conjugué.' },
       solution: `<p>${couple('eau', 2)} : HO<sup>−</sup> + H<sup>+</sup> → H<sub>2</sub>O.</p>` }] },
     { parties: [TAB.partieFormule({ id: 'eau', n: 2, vers: 'acide', q: 'Écris l\'acide conjugué de l\'eau H<sub>2</sub>O (formule et charge).' })] },
-    { parties: [{ type: 'choix', q: 'L\'ion hydrogénosulfure HS<sup>−</sup> appartient aux couples H<sub>2</sub>S/HS<sup>−</sup> et HS<sup>−</sup>/S<sup>2−</sup>. Il est :', melanger: false,
+    { parties: [{ type: 'choix', q: 'L\'ion hydrogénosulfure HS<sup>−</sup> appartient aux couples H<sub>2</sub>S/HS<sup>−</sup> et HS<sup>−</sup>/S<sup>2−</sup>. Il est :',
       options: [o('ok', 'amphotère'), o('a', 'seulement un acide'), o('b', 'seulement une base')], bonne: 'ok',
       indices: { a: 'Dans H<sub>2</sub>S/HS<sup>−</sup>, HS<sup>−</sup> est la base.', b: 'Dans HS<sup>−</sup>/S<sup>2−</sup>, HS<sup>−</sup> est l\'acide.' },
       solution: '<p>Base d\'un couple, acide de l\'autre : HS<sup>−</sup> est amphotère.</p>' }] },
@@ -105,7 +105,7 @@ function etape3(c) {
       <p>Ion méthylammonium et méthylamine :</p>
       ${TAB.demo([demi('methylamine', 3)])}`)}`);
   c.aToi(carte, [
-    { parties: [{ type: 'choix', q: 'Quelle est la base conjuguée de l\'acide éthanoïque ?', colonne: true, melanger: false,
+    { parties: [{ type: 'choix', q: 'Quelle est la base conjuguée de l\'acide éthanoïque ?', colonne: true,
       options: [o('ok', 'l\'ion éthanoate CH<sub>3</sub>COO<sup>−</sup>'), o('a', 'CH<sub>3</sub>COO (sans charge)'), o('b', 'l\'ion CH<sub>3</sub>COOH<sub>2</sub><sup>+</sup>')], bonne: 'ok',
       indices: { a: 'Tu as enlevé H mais pas la charge + : un proton H<sup>+</sup> emporte une charge +. CH<sub>3</sub>COOH (charge 0) devient CH<sub>3</sub>COO<sup>−</sup> (charge 0 − 1 = −1).', b: 'Tu as ajouté H<sup>+</sup> : c\'est la base qui capte H<sup>+</sup>, l\'acide le libère.' },
       solution: `<p>${demi('ethanoique', 1)}</p>` }] },

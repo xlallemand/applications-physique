@@ -55,7 +55,7 @@ function etape1(c) {
       parties: [TAB.partieHAcide('lactique', { bon: 7, label: 'Schéma de Lewis de l\'acide lactique',
         diag: { 3: 'Ce H est lié à un O, mais c\'est celui du groupe hydroxyle d\'un alcool : il ne part pas. Le H acide est celui du groupe carboxyle –COOH.' },
         solution: '<p>Le H du groupe carboxyle –COOH : la liaison O–H est polarisée et le groupe carboxyle libère H<sup>+</sup> facilement.</p>' })] },
-    { parties: [{ type: 'choix', q: 'Lors de la rupture de la liaison O<sup>δ−</sup>–H<sup>δ+</sup> :', colonne: true, melanger: false,
+    { parties: [{ type: 'choix', q: 'Lors de la rupture de la liaison O<sup>δ−</sup>–H<sup>δ+</sup> :', colonne: true,
       options: [o('ok', 'O garde les deux électrons de la liaison et devient ⊖ ; H part sous forme de H<sup>+</sup>'), o('a', 'H garde les deux électrons et devient H<sup>−</sup>'), o('b', 'chaque atome garde un électron')], bonne: 'ok',
       indices: { a: 'C\'est l\'atome le plus électronégatif qui récupère le doublet : ici O.', b: 'La liaison polarisée se rompt en laissant le doublet à l\'atome le plus électronégatif.' },
       solution: '<p>O, plus électronégatif, récupère le doublet (⊖) ; H perd son électron : H<sup>+</sup>.</p>' }] },
@@ -74,11 +74,11 @@ function etape2(c) {
       <p class="er-petit">Question de bac (non posée en devoir en début d'année) : « Expliquer pourquoi une amine est une base ».</p>
       <p>Réponse : le doublet non liant de N peut capter un proton H<sup>+</sup>.</p>`)}`);
   c.aToi(carte, [
-    { parties: [{ type: 'choix', q: 'Ce qui permet à l\'ammoniac NH<sub>3</sub> de capter un proton H<sup>+</sup>, c\'est :', colonne: true, melanger: false,
+    { parties: [{ type: 'choix', q: 'Ce qui permet à l\'ammoniac NH<sub>3</sub> de capter un proton H<sup>+</sup>, c\'est :', colonne: true,
       options: [o('ok', 'le doublet non liant de l\'atome d\'azote'), o('a', 'ses trois atomes H'), o('b', 'la charge + de l\'azote')], bonne: 'ok',
       indices: { a: 'Les H ne captent rien : ce sont eux qui partent d\'un acide.', b: 'NH<sub>3</sub> n\'est pas chargé.' },
       solution: '<p>Le doublet non liant de N forme une liaison avec H<sup>+</sup> : NH<sub>3</sub> + H<sup>+</sup> → NH<sub>4</sub><sup>+</sup>.</p>' }] },
-    { parties: [{ type: 'choix', q: 'La pyridine (exercice 9) ne possède que des H liés à des atomes de carbone, et un atome N avec un doublet non liant. Elle peut avoir un caractère :', colonne: true, melanger: false,
+    { parties: [{ type: 'choix', q: 'La pyridine (exercice 9) ne possède que des H liés à des atomes de carbone, et un atome N avec un doublet non liant. Elle peut avoir un caractère :', colonne: true,
       options: [o('b', 'basique seulement'), o('a', 'acide seulement'), o('ab', 'acide et basique')], bonne: 'b',
       indices: { a: 'Ses H sont tous liés à C : les liaisons C–H ne sont pas polarisées, aucun H<sup>+</sup> ne peut partir.', ab: 'Ses H sont tous liés à C : aucun ne peut partir.' },
       solution: '<p>Aucun H acide (tous liés à C) ; le doublet non liant de N peut capter H<sup>+</sup> : caractère basique.</p>' }] },

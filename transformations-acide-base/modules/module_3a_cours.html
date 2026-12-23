@@ -51,11 +51,11 @@ function etape1(c) {
     </div>
     ${exemple(`<div class="tab-lw-figs">${fig('eau', 'H<sub>2</sub>O')}${fig('co2', 'CO<sub>2</sub>')}${fig('ammoniac', 'NH<sub>3</sub>')}${fig('propanoique', 'CH<sub>3</sub>–CH<sub>2</sub>–COOH')}</div>`, 'Exemples du cours')}`);
   c.aToi(carte, [
-    { parties: [{ type: 'choix', q: 'Dans une molécule, un atome d\'oxygène O forme :', colonne: true, melanger: false,
+    { parties: [{ type: 'choix', q: 'Dans une molécule, un atome d\'oxygène O forme :', colonne: true,
       options: [o('ok', '2 liaisons et porte 2 doublets non liants'), o('a', '2 liaisons et porte 1 doublet non liant'), o('b', '3 liaisons et porte 1 doublet non liant')], bonne: 'ok',
       indices: { a: 'O a 6 électrons de valence : 2 servent aux liaisons, les 4 autres forment 2 doublets.', b: 'C\'est l\'atome d\'azote N qui forme 3 liaisons.' },
       solution: '<p>O : 2 liaisons, 2 doublets non liants (8 électrons autour de O : règle de l\'octet).</p>' }] },
-    { parties: [{ type: 'choix', q: 'Quel est le schéma de Lewis de l\'ammoniac NH<sub>3</sub> ?', melanger: false,
+    { parties: [{ type: 'choix', q: 'Quel est le schéma de Lewis de l\'ammoniac NH<sub>3</sub> ?',
       options: [o('ok', lewis(LEWIS.ammoniac)), o('a', lewis({ atomes: LEWIS.ammoniac.atomes.map(a => Object.assign({}, a, { d: [] })), liaisons: LEWIS.ammoniac.liaisons })),
         o('b', lewis({ atomes: [{ t: 'N', x: 0, y: 0, d: [90, 180] }, { t: 'H', x: 1, y: 0 }, { t: 'H', x: 0, y: -1 }], liaisons: [[0, 1, 1], [0, 2, 1]] }))], bonne: 'ok',
       indices: { a: 'Il manque le doublet non liant de N : N a 5 électrons de valence, 3 pour les liaisons, 2 forment un doublet.', b: 'Il faut trois H : N forme 3 liaisons.' },

@@ -65,7 +65,7 @@ new COURS.Cours(document.getElementById('etapes'), [
     EQ.finir(c);
     cours.aToi(c, [
       choix('Quelle est l\'unité du pH ?', [{ id: 's', label: 'le pH n\'a pas d\'unité' }, { id: 'm', label: UNITE }, { id: 'mol', label: 'mol' }, { id: 'l', label: 'L' }], 's',
-        { melanger: false, indice: 'On calcule le log d\'un nombre sans unité.', solution: 'Le pH est une grandeur sans dimension : il n\'a pas d\'unité.' }),
+        { indice: 'On calcule le log d\'un nombre sans unité.', solution: 'Le pH est une grandeur sans dimension : il n\'a pas d\'unité.' }),
       choix('Que vaut la concentration standard c° ?', [{ id: '1', label: `1 ${UNITE}` }, { id: 'mol', label: '1 mol' }, { id: '7', label: `10<sup>${M}7</sup> ${UNITE}` }, { id: 'd', label: 'cela dépend de la solution' }], '1',
         { indice: 'C\'est une valeur fixe, la même pour toutes les solutions.', solution: `c° = 1 ${UNITE}, pour toutes les solutions.` }),
       choix(`Pourquoi divise-t-on ${H3O} par c° dans la définition du pH ?`, [

@@ -67,7 +67,7 @@ new COURS.Cours(document.getElementById('etapes'), [
         indice: '100 fois = 10<sup>2</sup> : log(100) = 2.', solution: '<p>pH\' = pH + log(100) = 1,8 + 2 = 3,8</p>' }] },
       choix('On dilue une solution acide de plus en plus. Son pH :', [
         { id: 'ok', label: 'augmente et se rapproche de 7' }, { id: 'a', label: 'augmente sans limite' }, { id: 'b', label: 'diminue' }, { id: 'c', label: 'ne change pas' }], 'ok',
-        { colonne: true, melanger: false, indices: { a: 'Une solution acide très diluée ressemble de plus en plus à de l\'eau pure, de pH 7.', b: 'Diluer divise ' + H3O + ' : le pH augmente.', c: H3O + ' change, donc le pH aussi.' },
+        { colonne: true, indices: { a: 'Une solution acide très diluée ressemble de plus en plus à de l\'eau pure, de pH 7.', b: 'Diluer divise ' + H3O + ' : le pH augmente.', c: H3O + ' change, donc le pH aussi.' },
           solution: '<p>Le pH tend vers 7 : une solution acide diluée reste acide.</p>' }),
     ]);
     return c;
