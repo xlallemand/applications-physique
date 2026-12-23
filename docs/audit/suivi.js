@@ -451,8 +451,9 @@ window.SUIVI = {
    "dossier": "rappels-1ere-sti2d",
    "titre": "Rappels de 1ère STI2D",
    "groupe": "Terminale STI2D",
-   "etape": "audit-en-cours",
-   "prefixe": "RP"
+   "etape": "choix",
+   "prefixe": "RP",
+   "note": "5 propositions"
   },
   {
    "dossier": "combustions",
