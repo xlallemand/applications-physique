@@ -83,9 +83,9 @@
   const CALC = '<span class="calc-icone" role="img" aria-label="À calculer à la calculatrice" title="À calculer à la calculatrice"></span>';
   // cases h, H et R_f
   const champs = n => `<div class="cc-rf-champs">
-      <label class="cc-rf-c"><span>h =</span><input type="text" class="ph-champ" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="h en cm, ${n}" data-c="h"><span>cm</span></label>
-      <label class="cc-rf-c"><span>H =</span><input type="text" class="ph-champ" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="H en cm, ${n}" data-c="H"><span>cm</span></label>
-      <label class="cc-rf-c"><span>${RF} =</span><input type="text" class="ph-champ" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="Rapport frontal, ${n}" data-c="rf">${CALC}</label>
+      <label class="cc-rf-c"><span>h =</span><input type="text" class="ph-champ" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="h en cm, ${n}" data-c="h"><span>cm</span></label>
+      <label class="cc-rf-c"><span>H =</span><input type="text" class="ph-champ" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="H en cm, ${n}" data-c="H"><span>cm</span></label>
+      <label class="cc-rf-c"><span>${RF} =</span><input type="text" class="ph-champ" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="Rapport frontal, ${n}" data-c="rf">${CALC}</label>
     </div>`;
   // vérifie les mesures et le calcul ; hv, Hv : valeurs justes (cm)
   function verifierMesure(bloc, hv, Hv) {
@@ -95,8 +95,8 @@
     if (pres(h, hv + 1, .1) || pres(H, Hv + 1, .1)) return { diag: 'Les hauteurs se mesurent à partir du trait de dépôt, d\'où partent les espèces.' };
     if (!pres(h, hv, .1)) return { diag: 'Mesure h de nouveau : mets le 0 de la règle sur le trait de dépôt, puis lis la hauteur du centre de la tache.' };
     if (!pres(H, Hv, .1)) return { diag: 'Mesure H de nouveau : mets le 0 de la règle sur le trait de dépôt, puis lis la hauteur du trait du front.' };
-    if (pres(rf, H / h, .02)) return { diag: `${RF} = h / H : la hauteur de la tache divisée par celle du front (${RF} est plus petit que 1).` };
-    if (!pres(rf, h / H, .015)) return { diag: `Calcule ${RF} = h / H avec tes mesures, arrondi au centième.` };
+    if (pres(rf, H / h, .02)) return { diag: `${RF} = h / H : la hauteur de la tache divisée par celle du front (${RF} est plus petit que 1).` };
+    if (!pres(rf, h / H, .015)) return { diag: `Calcule ${RF} = h / H avec tes mesures, arrondi au centième.` };
     return { ok: true, rf: h / H };
   }
   /* ============================================================
@@ -111,14 +111,14 @@
     return {
       theme: 'Rapport frontal', cas: { h: hv, H: Hv, rf: hv / Hv, esp: C.esp },
       consigne: 'Mesure, calcule le rapport frontal, puis identifie l\'espèce.',
-      enonce: `<p>L'espèce S a été éluée avec le même éluant que celui de la table des ${RF}. Glisse la règle : son 0 va sur le trait de dépôt.</p>`,
+      enonce: `<p>L'espèce S a été éluée avec le même éluant que celui de la table des ${RF}. Glisse la règle : son 0 va sur le trait de dépôt.</p>`,
       figure(z) {
         z.innerHTML = blocRegle();
-        plaqueRegle(z, { H: Hv, depots: [{ nom: 'S', especes: [C.esp] }], aria: 'Plaque de l\'espèce S : une tache et le front de l\'éluant ; une règle graduée en mm à droite' });
+        plaqueRegle(z, { H: Hv, depots: [{ nom: 'S', especes: [C.esp] }], aria: 'Plaque de l\'espèce S : une tache et le front de l\'éluant ; une règle graduée en mm à droite' });
       },
       parties: [{
-        type: 'perso', q: `Mesure h (tache) et H (front), puis calcule ${RF} = h / H, arrondi au centième.`,
-        solution: `<p>h = ${cm(hv)} cm</p><p>H = ${cm(Hv)} cm</p><p>${RF} = ${cm(hv)} / ${cm(Hv)} = ${rf}</p>`,
+        type: 'perso', q: `Mesure h (tache) et H (front), puis calcule ${RF} = h / H, arrondi au centième.`,
+        solution: `<p>h = ${cm(hv)} cm</p><p>H = ${cm(Hv)} cm</p><p>${RF} = ${cm(hv)} / ${cm(Hv)} = ${rf}</p>`,
         monter(zone, api) {
           zone.innerHTML = `${champs('espèce S')}<div class="er-actions"><button type="button" class="btn-primary" data-a="ver">Valider</button></div>`;
           const cases = zone.querySelectorAll('input');
@@ -133,10 +133,10 @@
           return { montrer() { [cm(hv), cm(Hv), rf].forEach((v, i) => { cases[i].value = v; }); bloquer(zone); } };
         },
       }, {
-        type: 'choix', q: `Avec cet éluant, quelle est l'espèce S ? (${RF} de la table entre parenthèses)`, colonne: true, bonne: C.esp,
+        type: 'choix', q: `Avec cet éluant, quelle est l'espèce S ? (${RF} de la table entre parenthèses)`, colonne: true, bonne: C.esp,
         options: TABLE.map(id => ({ id, label: `${CCM.ESPECES[id].nom} (${CC.fmt(rfTable(id), 2)})` })),
-        indices: Object.fromEntries(TABLE.map(id => [id, `Le ${RF} ${CCM.ESPECES[id].du} est ${CC.fmt(rfTable(id), 2)} : cherche dans la table la valeur que tu as calculée, ${rf}.`])),
-        solution: `Même éluant et même ${RF} (${rf}) que ${E.le} : l'espèce S est ${E.le}.`,
+        indices: Object.fromEntries(TABLE.map(id => [id, `Le ${RF} ${CCM.ESPECES[id].du} est ${CC.fmt(rfTable(id), 2)} : cherche dans la table la valeur que tu as calculée, ${rf}.`])),
+        solution: `Même éluant et même ${RF} (${rf}) que ${E.le} : l'espèce S est ${E.le}.`,
       }],
     };
   }
@@ -162,11 +162,11 @@
         const r = verifierMesure(bloc, hv, Hv);
         if (r.msg) { ret.innerHTML = `<p class="ph-msg">${r.msg}</p>`; return; }
         if (r.diag) { ret.innerHTML = ko(r.diag); return; }
-        ret.innerHTML = ok('Juste !', `${RF} = ${cm(hv)} / ${cm(Hv)} = ${CC.fmt(hv / Hv, 2)}.`);
+        ret.innerHTML = ok('Juste !', `${RF} = ${cm(hv)} / ${cm(Hv)} = ${CC.fmt(hv / Hv, 2)}.`);
         bloquer(bloc);
         reussies.add(i);
         if (reussies.size === PLAQUES.length) {
-          zone.querySelector('.cc-rf-bilan').innerHTML = ok(`Même ${RF} sur les deux plaques.`, `Le front n'est pas monté aussi haut, mais pour la même espèce, avec le même éluant, ${RF} = h / H ne change pas : on peut comparer des taches de plaques différentes.`);
+          zone.querySelector('.cc-rf-bilan').innerHTML = ok(`Même ${RF} sur les deux plaques.`, `Le front n'est pas monté aussi haut, mais pour la même espèce, avec le même éluant, ${RF} = h / H ne change pas : on peut comparer des taches de plaques différentes.`);
           onFini();
         }
       };
@@ -194,7 +194,7 @@
     const La = 1.6, H = P.H, h = hDe(P.esp, H);
     CCM.plaque(fig, {
       depots: [{ nom, especes: [P.esp] }], largeur: La, hauteur: HP, front: 1 + H, frontTrait: 1 + H, echelle: 26, marges: { d: 2 },
-      aria: `Plaque de la tache ${nom} : h = ${cm(h)} cm, H = ${cm(H)} cm`,
+      aria: `Plaque de la tache ${nom} : h = ${cm(h)} cm, H = ${cm(H)} cm`,
       calque(g) {
         const k = g.k, xp = g.px(La), y0 = g.py(1), yh = g.py(1 + h), yH = g.py(1 + H), x1 = xp + .5 * k, x2 = xp + 1.25 * k;
         return `<line class="cc-cote-rappel" x1="${g.px(La / 2) + .3 * k}" y1="${yh}" x2="${x1 + .2 * k}" y2="${yh}"/>
@@ -211,17 +211,17 @@
     let i = 0;
     function afficher() {
       const C = CAS[i];
-      zone.innerHTML = `<p class="cc-sit-num">Cas ${i + 1} / ${CAS.length}</p>
+      zone.innerHTML = `<p class="cc-sit-num">Cas ${i + 1} / ${CAS.length}</p>
         <div class="cc-cmp">${C.p.map(() => `<div class="cc-cmp-p"><div class="cc-fig cc-cmp-fig"></div><p class="cc-cmp-v"></p></div>`).join('')}</div>
-        <p class="cc-q-t">Les deux plaques ont été éluées avec le même éluant, mais pas aussi longtemps. Calcule ${RF} = h / H pour chaque tache : les taches X et Y sont-elles dues à la même espèce ?</p>
+        <p class="cc-q-t">Les deux plaques ont été éluées avec le même éluant, mais pas aussi longtemps. Calcule ${RF} = h / H pour chaque tache : les taches X et Y sont-elles dues à la même espèce ?</p>
         <div class="ph-choix ph-choix-col"></div><div class="cc-rf-retour" aria-live="polite"></div>`;
       const m = C.p.map((P, j) => {
         const b = zone.querySelectorAll('.cc-cmp-p')[j], v = plaqueCotee(b.querySelector('.cc-cmp-fig'), NOMS[j], P);
-        b.querySelector('.cc-cmp-v').innerHTML = `Tache <b>${NOMS[j]}</b> : h = ${cm(v.h)} cm ; H = ${cm(v.H)} cm`;
+        b.querySelector('.cc-cmp-v').innerHTML = `Tache <b>${NOMS[j]}</b> : h = ${cm(v.h)} cm ; H = ${cm(v.H)} cm`;
         return Object.assign(v, { rf: v.h / v.H });
       });
       const meme = pres(m[0].rf, m[1].rf, .005), hMeme = pres(m[0].h, m[1].h, .01);
-      const calc = `${RF}(X) = ${cm(m[0].h)} / ${cm(m[0].H)} = ${CC.fmt(m[0].rf, 2)}</p><p>${RF}(Y) = ${cm(m[1].h)} / ${cm(m[1].H)} = ${CC.fmt(m[1].rf, 2)}`;
+      const calc = `${RF}(X) = ${cm(m[0].h)} / ${cm(m[0].H)} = ${CC.fmt(m[0].rf, 2)}</p><p>${RF}(Y) = ${cm(m[1].h)} / ${cm(m[1].H)} = ${CC.fmt(m[1].rf, 2)}`;
       const options = [
         { id: 'egal', label: `Oui : elles ont le même ${RF}.` },
         { id: 'diff', label: `Non : leurs ${RF} sont différents.` },
@@ -229,9 +229,9 @@
       ];
       const bonne = meme ? 'egal' : 'diff';
       const indice = {
-        h: `Les fronts ne sont pas montés aussi haut : on ne compare pas les hauteurs des taches de deux plaques différentes, mais leurs ${RF} = h / H.`,
-        egal: `Calcule ${RF} = h / H pour chaque tache : les deux ${RF} ne sont pas égaux.`,
-        diff: `Calcule ${RF} = h / H pour chaque tache : les deux ${RF} sont égaux.`,
+        h: `Les fronts ne sont pas montés aussi haut : on ne compare pas les hauteurs des taches de deux plaques différentes, mais leurs ${RF} = h / H.`,
+        egal: `Calcule ${RF} = h / H pour chaque tache : les deux ${RF} ne sont pas égaux.`,
+        diff: `Calcule ${RF} = h / H pour chaque tache : les deux ${RF} sont égaux.`,
       };
       const box = zone.querySelector('.ph-choix'), ret = zone.querySelector('.cc-rf-retour');
       CC.melanger(options).forEach(o => {
@@ -243,7 +243,7 @@
           b.classList.add('juste');
           box.querySelectorAll('button').forEach(x => { x.disabled = true; });
           const der = i === CAS.length - 1;
-          ret.innerHTML = ok('Juste !', `</p><p>${calc}</p><p>${meme ? `Même ${RF} avec le même éluant, c'est la même espèce` : `Les ${RF} sont différents, ce sont deux espèces différentes`}${!meme && hMeme ? ', bien qu\'elles soient à la même hauteur' : ''}.`)
+          ret.innerHTML = ok('Juste !', `</p><p>${calc}</p><p>${meme ? `Même ${RF} avec le même éluant, c'est la même espèce` : `Les ${RF} sont différents, ce sont deux espèces différentes`}${!meme && hMeme ? ', bien qu\'elles soient à la même hauteur' : ''}.`)
             + (der ? ok('Bien vu.', `Avec le même éluant, deux taches de plaques différentes sont dues à la même espèce quand elles ont le même ${RF}, même si elles ne sont pas à la même hauteur.`)
               : '<div class="er-actions"><button type="button" class="btn-primary" data-a="suite">Cas suivant →</button></div>');
           if (der) { onFini(); return; }
@@ -266,7 +266,7 @@
     let i = 0;
     function afficher() {
       const C = CAS_ID[i], Hv = C.H, hv = hDe(C.esp, C.H);
-      zone.innerHTML = `<p class="cc-sit-num">Espèce ${i + 1} / ${CAS_ID.length}</p>
+      zone.innerHTML = `<p class="cc-sit-num">Espèce ${i + 1} / ${CAS_ID.length}</p>
         <div class="cc-rf">
           <div class="cc-rf-p">${blocRegle()}</div>
           <div class="cc-rf-p">
@@ -288,7 +288,7 @@
         const r = verifierMesure(bloc, hv, Hv);
         if (r.msg) { ret.innerHTML = `<p class="ph-msg">${r.msg}</p>`; return; }
         if (r.diag) { ret.innerHTML = ko(r.diag); return; }
-        ret.innerHTML = ok('Juste !', `${RF} = ${cm(hv)} / ${cm(Hv)} = ${CC.fmt(hv / Hv, 2)}. Cherche cette valeur dans la table.`);
+        ret.innerHTML = ok('Juste !', `${RF} = ${cm(hv)} / ${cm(Hv)} = ${CC.fmt(hv / Hv, 2)}. Cherche cette valeur dans la table.`);
         bloquer(blocG); bloquer(bloc.querySelector('.cc-rf-champs')); bloc.querySelector('[data-a="ver"]').disabled = true;
         table.hidden = false;
         CC.defiler(table);
@@ -304,7 +304,7 @@
           b.classList.add('juste');
           table.querySelectorAll('.cc-table-b').forEach(x => { x.disabled = true; });
           const der = i === CAS_ID.length - 1, E = CCM.ESPECES[C.esp];
-          retT.innerHTML = ok('Juste !', `${RF} = ${CC.fmt(hv / Hv, 2)}, comme ${E.le} dans la table : l'espèce ${C.nom} est ${E.le}.`)
+          retT.innerHTML = ok('Juste !', `${RF} = ${CC.fmt(hv / Hv, 2)}, comme ${E.le} dans la table : l'espèce ${C.nom} est ${E.le}.`)
             + (der ? '' : '<div class="er-actions"><button type="button" class="btn-primary" data-a="suite">Espèce suivante →</button></div>');
           if (der) { onFini(); return; }
           const s = retT.querySelector('[data-a="suite"]');

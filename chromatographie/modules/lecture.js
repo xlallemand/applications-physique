@@ -37,7 +37,7 @@
     function afficher() {
       const S = SITUATIONS[k];
       let iq = 0;
-      zone.innerHTML = `<div class="cc-sit-tete"><h3 class="cc-sit-titre">${S.titre}</h3><span class="cc-sit-num">Situation ${k + 1} / ${SITUATIONS.length}</span></div>
+      zone.innerHTML = `<div class="cc-sit-tete"><h3 class="cc-sit-titre">${S.titre}</h3><span class="cc-sit-num">Situation ${k + 1} / ${SITUATIONS.length}</span></div>
         <div class="cc-lire">
           <div class="cc-lire-g"><div class="cc-chromato"></div><p class="cc-aide">Touche une tache pour la choisir (encore une fois pour l'enlever) : des pointillés relient les taches choisies de même hauteur.</p></div>
           <div class="cc-lire-d"><div class="cc-q"></div></div>
@@ -54,7 +54,7 @@
         const q = S.questions[iq], zq = zone.querySelector('.cc-q');
         ch.effacer();
         ch.marquer(q.type === 'tache' ? q.depot + '|' + q.espece : null);
-        zq.innerHTML = `<div class="cc-q-encours"><p class="cc-q-num">Question ${iq + 1} / ${S.questions.length}</p><p class="cc-q-texte">${CC.enonce(q, S)}</p></div><div class="cc-q-outil"></div><div class="cc-q-retour" aria-live="polite"></div><div class="cc-q-aide" hidden><button type="button" class="btn-small">Afficher la réponse</button></div>`;
+        zq.innerHTML = `<div class="cc-q-encours"><p class="cc-q-num">Question ${iq + 1} / ${S.questions.length}</p><p class="cc-q-texte">${CC.enonce(q, S)}</p></div><div class="cc-q-outil"></div><div class="cc-q-retour" aria-live="polite"></div><div class="cc-q-aide" hidden><button type="button" class="btn-small">Afficher la réponse</button></div>`;
         const ret = zq.querySelector('.cc-q-retour'), aide = zq.querySelector('.cc-q-aide');
         let erreurs = 0;
         const outil = CC.phrase(zq.querySelector('.cc-q-outil'), {
