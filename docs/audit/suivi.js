@@ -575,10 +575,10 @@ window.SUIVI = {
    "dossier": "avancement-reaction",
    "titre": "Avancement d'une réaction",
    "groupe": "Autres applications",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "AV",
-   "note": "Premier tour : 8 validées, 0 à modifier, 2 refusées",
-   "depart": "929a1ba"
+   "depart": "929a1ba",
+   "note": "8 modifications"
   },
   {
    "dossier": "calcul-numerique",

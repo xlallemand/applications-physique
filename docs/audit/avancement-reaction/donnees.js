@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "avancement-reaction",
  "titre": "Audit : avancement d'une réaction",
  "date": "23/12/2026, branche TSpe",
- "resume": "<p>Progression très claire, des molécules aux moles puis aux puissances de 10, avec des calculs tous justes. Les manques sont surtout de programme : les quantités de matière sont toujours données, jamais calculées à partir d'une masse ou d'une solution.</p><p><b>10 propositions</b> (AV-01 à AV-10). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>8 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>Un module 8 part de masses et de solutions, les proportions stœchiométriques sont évaluées, et sur téléphone le tableau reste visible pendant qu'on le complète.</p>",
  "verifie": [
   "Lecture du texte affiché par les 4 cours et les 5 fiches, réponses comprises.",
   "Entraînements des modules 4, 6 et 7 déroulés en entier (30 tableaux) : x<sub>max</sub> et états finaux affichés recalculés, justes ; une validation vide donne bien un message par étape.",
@@ -22,11 +22,12 @@ window.AUDIT = {
    "prop": "Un module d'exercices court (4 à 6 énoncés) : quantités initiales à calculer, réactif limitant, x<sub>max</sub>, puis masse ou concentration finale. Correction étape par étape, une ligne par calcul.",
    "ou": "nouveau module 8, av.js (PLAN)",
    "page": "index.html",
-   "commit": "",
+   "commit": "ab80776 8bd6c57",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Module 8 : cinq énoncés (magnésium, propane, zinc dans l'acide, précipité d'hydroxyde de cuivre, arbre d'argent), six questions chacun, correction une ligne par calcul, reprise à la question où l'on s'est arrêté."
   },
   {
    "id": "AV-02",
@@ -55,10 +56,11 @@ window.AUDIT = {
    "ou": "fiche_1.html, banque.js",
    "page": "modules/fiche_1.html",
    "commit": "",
-   "avant": "",
-   "apres": "",
+   "avant": "captures/03.jpg",
+   "apres": "captures/03-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Section ajoutée à la fiche 1 ; une question par entraînement (modules 4, 6 et 7) remplace un tableau."
   },
   {
    "id": "AV-04",
@@ -74,7 +76,8 @@ window.AUDIT = {
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« Reprendre à la question n » ou « Recommencer » sur la page de départ ; vaut aussi pour le module 7."
   },
   {
    "id": "AV-05",
@@ -86,11 +89,12 @@ window.AUDIT = {
    "prop": "Garder le tableau collé en haut de l'écran pendant la question, et mettre −, + et le nombre sur une seule ligne.",
    "ou": "av.css, av.js (expression)",
    "page": "modules/module_4.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "2028270",
+   "avant": "captures/05.jpg",
+   "apres": "captures/05-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Tableau collé sous le bandeau, signe et nombre sur une seule ligne : une question du module 4 mesure environ 1 660 px au lieu de 2 350."
   },
   {
    "id": "AV-06",
@@ -118,11 +122,12 @@ window.AUDIT = {
    "prop": "« Entraînement : tableaux en mol » et « Entraînement : puissances de 10 ».",
    "ou": "av.js (PLAN)",
    "page": "modules/module_4.html",
-   "commit": "",
+   "commit": "0f46d47",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« Entraînement : tableaux en mol » et « Entraînement : puissances de 10 »."
   },
   {
    "id": "AV-08",
@@ -134,11 +139,12 @@ window.AUDIT = {
    "prop": "Écrire x<sub>max</sub> dans les fiches, un calcul par ligne.",
    "ou": "fiche_2.html, fiche_3.html, fiche_5.html",
    "page": "modules/fiche_2.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "5ec6b05",
+   "avant": "captures/08.jpg",
+   "apres": "captures/08-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "x_max dans les hypothèses des fiches 2, 3 et 5, un calcul par ligne."
   },
   {
    "id": "AV-09",
@@ -150,11 +156,12 @@ window.AUDIT = {
    "prop": "Garder dans le tableau l'écriture de l'énoncé (1,0), écrire 0,50 mol, et accorder « 1 molécule ».",
    "ou": "av.js (fmt), module_1.html, module_3.html",
    "page": "modules/module_3.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "f8bdbd5 63b3e30",
+   "avant": "captures/09.jpg",
+   "apres": "captures/09-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "1,0 et 0,50 mol gardés dans les tableaux, les calculs et les réponses ; « 1 molécule ». Dans l'exercice du propane, 1,00 mol au lieu de 1,0."
   },
   {
    "id": "AV-10",
@@ -166,11 +173,13 @@ window.AUDIT = {
    "prop": "Correction automatique avec l'outil du dépôt, puis nouveau contrôle des pages affichées.",
    "ou": "av.js, pages des modules",
    "page": "modules/module_2.html",
-   "commit": "",
+   "commit": "7e3a465",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Espaces insécables corrigées, pages affichées recontrôlées."
   }
- ]
+ ],
+ "phase": "resultat"
 };
