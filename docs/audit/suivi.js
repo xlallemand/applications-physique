@@ -485,10 +485,10 @@ window.SUIVI = {
    "dossier": "radioactivite",
    "titre": "Chapitre 12 : Radioactivité",
    "groupe": "Terminale STI2D",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "RA",
-   "note": "Premier tour : 6 validées, 2 à modifier, 1 refusées",
-   "depart": "929a1ba"
+   "depart": "929a1ba",
+   "note": "8 modifications"
   },
   {
    "dossier": "energie-nucleaire",

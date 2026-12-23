@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "radioactivite",
  "titre": "Audit : radioactivité",
  "date": "23/12/2026, branche TSpe",
- "resume": "<p>Application solide et progressive, avec une vraie manipulation pour isoler t et de bonnes lectures de demi-vie. Deux affirmations fausses à corriger (rayonnement γ, radium 226), et la relation entre λ et la demi-vie n'est jamais donnée.</p><p><b>9 propositions</b> (RA-01 à RA-09). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>8 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>8 propositions appliquées, 1 refusée. 22 pages, les séries 1, 2 et 5 et les 11 exercices rejoués sans erreur.</p>",
  "verifie": [
   "Lecture du texte affiché par les 9 pages de cours, l'activité, les 5 séries, les 11 exercices et les 5 fiches, réponses et corrections comprises.",
   "Séries tirées 60 fois (600 questions par série) : la réponse affichée par la correction est toujours acceptée.",
@@ -22,11 +22,12 @@ window.AUDIT = {
    "prop": "« Le noyau fils est souvent obtenu dans un état excité : il émet alors un rayonnement γ. »",
    "ou": "module_2b_cours.html, fiche_2.html, exercices.js (sujet de bac)",
    "page": "modules/module_2b_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "287640f",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
    "choix": "modifier",
-   "commentaire": "Ajouter également partout les noms en toutes lettres des lettres grecques (alpha, béta, gamma)"
+   "commentaire": "Ajouter également partout les noms en toutes lettres des lettres grecques (alpha, béta, gamma)",
+   "fait": "γ accompagne « souvent » une désintégration (cours, activité, fiche, sujet de bac). Les noms alpha, bêta, bêta moins, bêta plus et gamma sont écrits partout à côté des lettres."
   },
   {
    "id": "RA-02",
@@ -38,11 +39,12 @@ window.AUDIT = {
    "prop": "Passer le radium dans les sources naturelles avec 37 TBq/kg, mettre 12 MBq/kg pour l'uranium 238. Corriger aussi « ≈ environ 24 000 ans ».",
    "ou": "module_1_cours.html, module_1_simulation.html, rad.js",
    "page": "modules/module_1_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "3cdddef",
+   "avant": "captures/02.jpg",
+   "apres": "captures/02-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Radium 226 parmi les sources naturelles (37 TBq/kg), uranium 238 à 12 MBq/kg, « ≈ 24 000 ans »."
   },
   {
    "id": "RA-03",
@@ -70,11 +72,12 @@ window.AUDIT = {
    "prop": "Une courte étape dans le module 2 : pénétration de α (feuille de papier), β (quelques millimètres d'aluminium) et γ (plomb), puis distance, écran, durée ; une phrase sur le gray.",
    "ou": "module_2b_cours.html, module_2_questions.html, fiche_2.html",
    "page": "modules/module_2b_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "dd03bc6",
+   "avant": "captures/04.jpg",
+   "apres": "captures/04-apres.jpg",
    "choix": "modifier",
-   "commentaire": "ajouter une définition rapide du sievert"
+   "commentaire": "ajouter une définition rapide du sievert",
+   "fait": "Étape 4 du cours 2 : schéma papier, aluminium, plomb ; distance, écran, durée ; gray et sievert définis. Une question dans la série 2, la fiche, et le gray expliqué dans l'exercice 17."
   },
   {
    "id": "RA-05",
@@ -86,11 +89,12 @@ window.AUDIT = {
    "prop": "Afficher la valeur arrondie de la correction : 26,6 ; 400 ; 8,00 ; −1,39 ; 3 080.",
    "ou": "module_5a_cours.html, module_5b_cours.html, module_5c_cours.html, module_5_questions.html",
    "page": "modules/module_5_questions.html",
-   "commit": "",
+   "commit": "497b1eb",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "La case affiche la valeur à 3 chiffres de la correction."
   },
   {
    "id": "RA-06",
@@ -102,11 +106,12 @@ window.AUDIT = {
    "prop": "Garder les questions déjà faites dans le navigateur et proposer « Reprendre à la question n », comme dans « Mouvement dans un champ uniforme ».",
    "ou": "modules/module_6.html, moteur de questions",
    "page": "modules/module_6.html",
-   "commit": "",
+   "commit": "4efbe87",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "L'exercice commencé est gardé : « Reprendre à la question n »."
   },
   {
    "id": "RA-07",
@@ -118,11 +123,12 @@ window.AUDIT = {
    "prop": "Garder l'énoncé et ajouter une remarque dans la correction.",
    "ou": "modules/exercices.js",
    "page": "modules/module_6.html",
-   "commit": "",
+   "commit": "927381f",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Remarque dans la correction : l'iridium 192 est surtout β⁻ (vers le platine 192)."
   },
   {
    "id": "RA-08",
@@ -134,11 +140,12 @@ window.AUDIT = {
    "prop": "« d'oxygène », « de l'oxygène » ; décaler les étiquettes ; réduire l'équation sur téléphone.",
    "ou": "module_1_questions.html, module_4b_cours.html, module_5b_cours.html",
    "page": "modules/module_4b_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "44c93dd",
+   "avant": "captures/08.jpg",
+   "apres": "captures/08-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« d'oxygène », « de l'oxygène » ; étiquettes à côté de la courbe ; poignée à côté de l'axe ; l'équation à manipuler tient sur le téléphone."
   },
   {
    "id": "RA-09",
@@ -150,11 +157,13 @@ window.AUDIT = {
    "prop": "Correction automatique avec l'outil du dépôt, puis nouveau contrôle des pages affichées.",
    "ou": "fichier JavaScript commun, pages des modules",
    "page": "index.html",
-   "commit": "",
+   "commit": "b66beb9 7409042",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Espaces insécables corrigées, contrôle sans reste."
   }
- ]
+ ],
+ "phase": "resultat"
 };
