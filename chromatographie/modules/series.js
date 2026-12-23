@@ -3,10 +3,11 @@
    (application « Chromatographie sur couche mince »)
 
    CC.questionsSerie() → 10 questions tirées au hasard :
-     6 chromatogrammes avec les vrais noms (menthe poivrée, pastille,
+     5 chromatogrammes avec les vrais noms (menthe poivrée, pastille,
        orange, médicaments ; 2 à 4 références, 1 à 3 dépôts à analyser),
        conclusions construites avec des expressions à piocher (dont
        « identifier toutes les espèces » du dépôt) ;
+     1 rapport frontal à mesurer, calculer et chercher dans une table (rapport.js) ;
      1 schéma à légender ; 2 questions sur le principe et la révélation
      des espèces incolores ; 1 « Que signifie CCM ? ».
    CC.FAMILLES                  fabriques des chromatogrammes (réutilisables)
@@ -187,7 +188,7 @@
   // une question dont un énoncé est déjà sorti est tirée à nouveau
   function questionsSerie() {
     const noms = Object.keys(FAMILLES), vus = new Set();
-    const chromos = noms.concat(melanger(noms).slice(0, 2)).map(n => {
+    const chromos = noms.concat(melanger(noms).slice(0, 1)).map(n => {
       let q;
       for (let essai = 0; essai < 50; essai++) {
         q = FAMILLES[n]();
@@ -199,7 +200,7 @@
     });
     const princ = [hasard([UV, PRINCIPE])];
     princ.push(hasard([UV, PRINCIPE].filter(f => f !== princ[0]).concat(AUTRES)));
-    return melanger(chromos.concat([questionLegende()], princ.map(f => f()), [SIGLE()]));
+    return melanger(chromos.concat([questionLegende(), CC.questionRf()], princ.map(f => f()), [SIGLE()]));
   }
 
   window.CC = Object.assign(window.CC || {}, { FAMILLES, questionsSerie });

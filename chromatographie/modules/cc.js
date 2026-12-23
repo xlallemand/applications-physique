@@ -36,7 +36,7 @@
       parties: [
         { nom: 'Lire un chromatogramme', entrainement: 'module_2_manip', noms: { entrainement: 'Manipulation : lire un chromatogramme' } },
         { nom: 'Le rapport frontal', entrainement: 'module_2_rf', noms: { entrainement: 'Pour aller plus loin : le rapport frontal' } }] },
-    { n: 3, titre: 'Entraînement', desc: 'Série notée sur 20 : chromatogrammes, schéma légendé, principe',
+    { n: 3, titre: 'Entraînement', desc: 'Série notée sur 20 : chromatogrammes, rapport frontal, schéma légendé, principe',
       parties: [{ nom: 'Entraînement', questions: 'module_3_questions', noms: { questions: 'Entraînement' } }] },
   ];
   SOM.init({ nom: 'Chromatographie sur couche mince', id: 'chromatographie', plan: PLAN });

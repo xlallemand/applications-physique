@@ -11,6 +11,7 @@
    CC.comparerRf(zone, onFini)     même espèce ? comparer les R_f de deux taches
                                    de plaques différentes (même éluant)
    CC.identifierRf(zone, onFini)   mesurer R_f et trouver l'espèce dans une table
+   CC.questionRf()                 question de la série du module 3 (series.js) : mesure, calcul, table
    Toutes les plaques mesurent HP = 10 cm ; chaque cas donne H, la hauteur
    où le front est monté, mesurée comme h depuis le trait de dépôt (à 1 cm
    du bas de la plaque).
@@ -96,6 +97,48 @@
     if (!pres(rf, h / H, .015)) return { diag: `Calcule ${RF} = h / H avec tes mesures, arrondi au centième.` };
     return { ok: true, rf: h / H };
   }
+  /* ============================================================
+     QUESTION DE LA SÉRIE DU MODULE 3 : plaque et règle, mesurer h et H, calculer R_f, identifier
+     Espèce et montée du front tirées au hasard, parmi les cas où h / H, mesuré au mm,
+     redonne exactement le R_f de la table.
+     ============================================================ */
+  function questionRf() {
+    const cas = [];
+    TABLE.forEach(esp => { for (let H = 5; H <= 8; H += .5) if (pres(Math.round(hDe(esp, H) / H * 100) / 100, rfTable(esp), .001)) cas.push({ esp, H }); });
+    const C = CC.hasard(cas), hv = hDe(C.esp, C.H), Hv = C.H, E = CCM.ESPECES[C.esp], rf = CC.fmt(hv / Hv, 2);
+    return {
+      theme: 'Rapport frontal', cas: { h: hv, H: Hv, rf: hv / Hv, esp: C.esp },
+      consigne: 'Mesure, calcule le rapport frontal, puis identifie l\'espèce.',
+      enonce: `<p>L'espèce S a été éluée avec le même éluant que celui de la table des ${RF}. Glisse la règle : son 0 va sur le trait de dépôt.</p>`,
+      figure(z) {
+        z.innerHTML = blocRegle();
+        plaqueRegle(z, { H: Hv, depots: [{ nom: 'S', especes: [C.esp] }], aria: 'Plaque de l\'espèce S : une tache et le front de l\'éluant ; une règle graduée en mm à droite' });
+      },
+      parties: [{
+        type: 'perso', q: `Mesure h (tache) et H (front), puis calcule ${RF} = h / H, arrondi au centième.`,
+        solution: `<p>h = ${cm(hv)} cm</p><p>H = ${cm(Hv)} cm</p><p>${RF} = ${cm(hv)} / ${cm(Hv)} = ${rf}</p>`,
+        monter(zone, api) {
+          zone.innerHTML = `${champs('espèce S')}<div class="er-actions"><button type="button" class="btn-primary" data-a="ver">Valider</button></div>`;
+          const cases = zone.querySelectorAll('input');
+          zone.querySelector('[data-a="ver"]').onclick = () => {
+            if (api.fini()) return;
+            const r = verifierMesure(zone, hv, Hv);
+            if (r.msg) { api.message(r.msg); return; }
+            if (r.diag) { api.erreur(r.diag); return; }
+            bloquer(zone); api.reussi();
+          };
+          cases.forEach(c => c.addEventListener('input', () => api.effacer()));
+          return { montrer() { [cm(hv), cm(Hv), rf].forEach((v, i) => { cases[i].value = v; }); bloquer(zone); } };
+        },
+      }, {
+        type: 'choix', q: `Avec cet éluant, quelle est l'espèce S ? (${RF} de la table entre parenthèses)`, colonne: true, bonne: C.esp,
+        options: TABLE.map(id => ({ id, label: `${CCM.ESPECES[id].nom} (${CC.fmt(rfTable(id), 2)})` })),
+        indices: Object.fromEntries(TABLE.map(id => [id, `Le ${RF} ${CCM.ESPECES[id].du} est ${CC.fmt(rfTable(id), 2)} : cherche dans la table la valeur que tu as calculée, ${rf}.`])),
+        solution: `Même éluant et même ${RF} (${rf}) que ${E.le} : l'espèce S est ${E.le}.`,
+      }],
+    };
+  }
+
   const bloquer = bloc => bloc.querySelectorAll('input, button').forEach(x => { x.disabled = true; });
 
   /* ============================================================
@@ -282,5 +325,5 @@
     }); });
   }
 
-  window.CC = Object.assign(window.CC || {}, { pageRf, mesurerRf, comparerRf, identifierRf });
+  window.CC = Object.assign(window.CC || {}, { pageRf, mesurerRf, comparerRf, identifierRf, questionRf });
 })();
