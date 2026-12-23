@@ -483,8 +483,9 @@ window.SUIVI = {
    "dossier": "spectre-signal",
    "titre": "Chapitre 17 : Spectre d'un signal périodique",
    "groupe": "Terminale STI2D",
-   "etape": "audit-en-cours",
-   "prefixe": "SS"
+   "etape": "choix",
+   "prefixe": "SS",
+   "note": "7 propositions"
   },
   {
    "dossier": "ondes-sonores",
