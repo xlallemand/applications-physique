@@ -84,8 +84,8 @@ function etape2(c_) {
         <p class="crs-formule">λ = ${fr('c', 'f')} <span class="od-et">et</span> f = ${fr('c', 'λ')}</p><p>λ en m ; c en m·s<sup>−1</sup> ; f en Hz (T en s).</p></div>
       <div class="cle"><p><b class="cle-titre">D'un milieu à l'autre.</b> La <b>fréquence ne change pas</b> (c'est celle de la source) ; la célérité c et la longueur d'onde λ dépendent du milieu.</p></div>
     </div>
-    ${exemple(`<p>Une onde ultrasonore se propage dans l'eau à 1 500 m·s<sup>−1</sup> ; sa période est T = 2,0 ms. Sa longueur d'onde :</p>
-      ${demo(['c = ' + fr('λ', 'T'), '⟺ λ = c × T', '= 1 500 × 2,0 × 10<sup>−3</sup>', `= ${c('3,0 m')}`])}
+    ${exemple(`<p>Une onde ultrasonore se propage dans l'eau à 1 500 m·s<sup>−1</sup> ; sa période est T = 2,0 µs. Sa longueur d'onde :</p>
+      ${demo(['c = ' + fr('λ', 'T'), '⟺ λ = c × T', '= 1 500 × 2,0 × 10<sup>−6</sup>', `= ${c('3,0 × 10<sup>−3</sup> m')}`, '> soit 3,0 mm'])}
       <p>Un ultrason de fréquence 20 kHz a une longueur d'onde de 26,5 cm dans un solide. Sa célérité :</p>
       ${demo(['λ = ' + fr('c', 'f'), '⟺ c = λ × f', '= 26,5 × 10<sup>−2</sup> × 20 × 10<sup>3</sup>', `= ${c('5,3 × 10<sup>3</sup> ' + MS)}`])}`)}`);
   c_.aToi(carte, [
