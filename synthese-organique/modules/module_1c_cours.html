@@ -81,7 +81,9 @@ function etape2(c_) {
     ${exemple(`<p>Suite : on recueille 18,2 g d'acétate d'isoamyle (M = 130 ${GMOL}) ; on attendait 0,184 mol.</p>
       ${demo([`${ix('n', 'obtenue')} = ${fr('18,2', '130')}`, '= 0,140 mol', `r = ${fr('0,140', '0,184')}`, `= ${c('0,76')}`, '> Soit 76 %. Avec les masses : 18,2 / 23,9 = 0,76.'])}`)}`);
   const e = hasard([E.acetateButyle, E.methanoateEthyle, E.acetateIsoamyle]);
-  const [na, V] = hasard([[0.158, 10.0], [0.200, 12.0], [0.150, 15.0]]);
+  const na = hasard([0.158, 0.200, 0.150]);
+  // volume recueilli choisi selon l'ester, au demi-millilitre près : le rendement reste entre 50 et 90 %
+  const V = Math.round(hasard([.55, .65, .75, .85]) * na * e.M / e.d * 2) / 2;
   const m = e.d * V, n = m / e.M, r = n / na;
   c_.aToi(carte, [
     { titre: 'Rendement à partir d\'un volume', enonce: `<p>On attend ${fmt(na)} mol de ${e.nom} (M = ${fmt(e.M)} ${GMOL}, d = ${fmt(e.d)}). On en recueille V = ${fmt(V, 1)} mL.</p>`, parties: [
