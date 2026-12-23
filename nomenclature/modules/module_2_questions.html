@@ -30,6 +30,7 @@
    ============================================================ */
 const { o, hasard, melanger, entre, partieBrute, partieNom, nomsFaux, sansDoublon } = NOM;
 const NOMS = ['méthane', 'éthane', 'propane', 'butane', 'pentane', 'hexane', 'heptane', 'octane', 'nonane', 'décane'];
+const duNom = nom => (/^[éoh]/.test(nom) ? 'de l\'' : 'du ') + nom;   // du méthane, de l'éthane, de l'octane
 const brute = n => `C${n > 1 ? `<sub>${n}</sub>` : ''}H<sub>${2 * n + 2}</sub>`;
 const fig = (m, op) => `<div class="nom-fig">${ORGA.dessinHTML(m, op || {})}</div>`;
 const opts = n => melanger([n, ...melanger([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].filter(x => x !== n)).slice(0, 3)]).map(x => o(String(x), NOMS[x - 1]));
@@ -51,7 +52,7 @@ const G = {
   },
   lineaireBrute() {
     const n = entre(3, 10);
-    return { mol: NOMS[n - 1], theme: 'Alcanes linéaires', parties: [partieBrute(NOM.mol('C'.repeat(n)), { ecriture: 'semi', partie: { q: `Écris la formule brute du ${NOMS[n - 1]}.`, diag: v => `${NOMS[n - 1]} : ${n} C ; C<sub>n</sub>H<sub>2n+2</sub>.` } })] };
+    return { mol: NOMS[n - 1], theme: 'Alcanes linéaires', parties: [partieBrute(NOM.mol('C'.repeat(n)), { ecriture: 'semi', partie: { q: `Écris la formule brute ${duNom(NOMS[n - 1])}.`, diag: v => `${NOMS[n - 1]} : ${n} C ; C<sub>n</sub>H<sub>2n+2</sub>.` } })] };
   },
   chaine(s, ec) {
     s = s || hasard(CHAINES);

@@ -39,6 +39,7 @@ const { hasard, melanger, exemple } = COURS;
 const { o, molHTML, partieBrute } = NOM;
 
 const NOMS = ['méthane', 'éthane', 'propane', 'butane', 'pentane', 'hexane', 'heptane', 'octane', 'nonane', 'décane'];
+const duNom = nom => (/^[éoh]/.test(nom) ? 'de l\'' : 'du ') + nom;   // du méthane, de l'éthane, de l'octane
 const brute = n => `C${n > 1 ? `<sub>${n}</sub>` : ''}H<sub>${2 * n + 2}</sub>`;
 const lineaire = n => 'C'.repeat(n);
 
@@ -74,7 +75,7 @@ function etape2(c) {
   const opts = n => melanger([n, ...melanger([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].filter(x => x !== n)).slice(0, 3)]).map(x => o(String(x), NOMS[x - 1]));
   c.aToi(carte, [
     { titre: 'Du nombre de C au nom', parties: [{ type: 'choix', q: `Comment s'appelle l'alcane linéaire à ${a} C ?`, options: opts(a), bonne: String(a), melanger: false, indice: 'méth 1, éth 2, prop 3, but 4, pent 5, hex 6, hept 7, oct 8, non 9, déc 10.', solution: `<p>${a} C : <b>${NOMS[a - 1]}</b>, ${brute(a)}.</p>` }] },
-    { titre: 'Du nom à la formule', parties: [partieBrute(NOM.mol(lineaire(b)), { ecriture: 'semi', partie: { q: `Écris la formule brute du ${NOMS[b - 1]}.` } })] },
+    { titre: 'Du nom à la formule', parties: [partieBrute(NOM.mol(lineaire(b)), { ecriture: 'semi', partie: { q: `Écris la formule brute ${duNom(NOMS[b - 1])}.` } })] },
     { titre: 'De la formule au nom', parties: [{ type: 'choix', q: `Quel alcane a pour formule brute ${brute(d)} ?`, options: opts(d), bonne: String(d), melanger: false, indice: 'Le nombre de C donne le nom : méth 1, éth 2, prop 3, but 4, pent 5…', solution: `<p>${d} C : <b>${NOMS[d - 1]}</b>.</p>` }] },
     { titre: 'Sans aide', parties: [NOM.partieNom(lineaire(e), { sansAide: true, q: 'Écris directement le nom de cet alcane.' })] },
   ]);
