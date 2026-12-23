@@ -114,6 +114,8 @@ sub, sup { font-size: .7em; line-height: 0; }
 
 /* ---------- Tableau d'avancement ---------- */
 .av-tab-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 4px; }
+/* le tableau reste visible pendant la saisie : collé en haut de l'écran (téléphone : sous le bandeau) */
+@media (max-width: 899px) { .av-ex > .av-tab-wrap { position: sticky; top: 54px; z-index: 6; background: var(--sheet); padding: 6px 0 2px; box-shadow: 0 6px 8px -8px var(--ink-3); } .av-ex .av-tab-unite { display: none; } .av-etape { scroll-margin-top: 260px; } }
 .av-tab { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 1rem; }
 .av-tab th, .av-tab td { border-right: 1.5px solid var(--paper-3); border-bottom: 1.5px solid var(--paper-3); padding: 8px 10px; text-align: center; white-space: nowrap; }
 .av-tab tr > :first-child { border-left: 1.5px solid var(--paper-3); }
@@ -198,6 +200,16 @@ sub, sup { font-size: .7em; line-height: 0; }
 .av-signes button:disabled, .av-choix button:disabled { cursor: default; }
 .av-expr .er-sel button { width: 42px; height: 34px; border-radius: 10px; background: var(--sheet); }
 .av-expr .er-sel-val { font-size: 1.3rem; min-width: 40px; }
+/* téléphone : signe, nombre et x sur une seule ligne */
+@media (max-width: 560px) {
+  .av-signes, .av-expr .er-sel { flex-direction: row; }
+  .av-expr .er-sel-moins { order: -1; }
+  .av-expr { gap: 5px; }
+  .av-signes button { min-width: 40px; }
+  .av-expr .er-sel button { width: 34px; height: 40px; }
+  .av-expr .er-sel-val { min-width: 26px; font-size: 1.2rem; }
+  .av-saisie .av-lab { min-width: 2.2em; }
+}
 .av-choix { display: inline-flex; flex-wrap: wrap; gap: 6px; border-radius: 14px; padding: 2px; border: 2px solid transparent; }
 .av-choix button { font-size: 1.05rem; padding: 0 14px; }
 
