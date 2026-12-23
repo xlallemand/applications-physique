@@ -135,7 +135,7 @@ function masseDansVolume() {
   return { theme: 'Masse dans un volume de solution', enonce: `<p>Solution commerciale ${RC.de(s.nom)} : ${fmt(s.p)} %, d = ${fmt(s.d)}. On en prélève ${VmL} mL.</p>`,
     parties: [{ type: 'nombre', q: `Quelle masse de ${s.h} contient ce prélèvement ?`, label: `${i('m', s.h)} =`, valeur: m, cs: 3, unite: `g ${CALC}`, rel: .015,
       diag: v => diag(v, [[mSol, `C'est la masse de la <b>solution</b> prélevée ; celle de ${s.h} est t × ${mS}.`], [s.p * mSol, `${fmt(s.p)} % s'écrit t = ${ecrT(s)}.`], [t * VmL, `Il faut d'abord la masse de la solution : ${mS} = ${rS} × V, avec ${rS} = ${fmt(s.d)} g/mL.`], [t * s.d * VmL * 1000, `${rS} = ${fmt(s.d)} g/mL et V = ${VmL} mL : pas de conversion.`]]),
-      solution: demo([`> d = ${fmt(s.d)}, donc ${rS} = ${fmt(s.d)} g/mL`, `${mS} = ${rS} × V`, `= ${fmt(s.d)} × ${VmL}`, `= ${cs(mSol, 3)} g`, `${i('m', s.h)} = t × ${mS}`, `= ${ecrT(s)} × ${cs(mSol, 3)}`, `≈ <span class="c">${cs(m, 3)} g</span>`, d2(s, m, 'g')]) }] };
+      solution: demo([`> d = ${fmt(s.d)}, donc ${rS} = ${fmt(s.d)} g/mL`, `${mS} = ${rS} × V`, `= ${fmt(s.d)} × ${VmL}`, `${RC.egal(mSol, 3)} ${cs(mSol, 3)} g`, `${i('m', s.h)} = t × ${mS}`, `= ${ecrT(s)} × ${cs(mSol, 3)}`, `≈ <span class="c">${cs(m, 3)} g</span>`, d2(s, m, 'g')]) }] };
 }
 
 /* ---------- 8. Volume de solution commerciale à prélever ---------- */
@@ -144,8 +144,8 @@ function volumeAPrelever() {
   return { theme: 'Volume à prélever', enonce: `<p>Solution commerciale ${RC.de(s.nom)} : ${fmt(s.p)} %, d = ${fmt(s.d)} ; M<sub>${s.h}</sub> = ${fmt(s.M, 1)} g/mol. On veut prélever ${cs(n, 2)} mol de ${s.h}.</p>`,
     parties: [{ type: 'nombre', q: 'Quel volume de solution commerciale faut-il prélever ?', label: 'V =', valeur: V, cs: 3, unite: `mL ${CALC}`, rel: .02,
       diag: v => diag(v, [[m / s.d, `Ce volume contiendrait ${cs(m, 3)} g de <b>solution</b> : la masse de solution est ${mE} / t.`], [m * t / s.d, `${mE} = t × ${mS}, donc ${mS} = ${mE} / t (on divise par t).`], [mSol, `C'est la masse de la solution (en g) : V = ${mS} / ${rS}.`], [V / 1000, `Avec ${rS} = ${fmt(s.d)} g/mL, le volume est en mL.`]]),
-      solution: demo([`${i('m', s.h)} = n × M = ${cs(n, 2)} × ${fmt(s.M, 1)} ≈ ${cs(m, 3)} g`, `${i('m', s.h)} = t × ${mS}`, `⟺ ${mS} = ${fr(i('m', s.h), 't')}`, `= ${fr(cs(m, 3), ecrT(s))}`, `≈ ${cs(mSol, 3)} g`,
-        `> d = ${fmt(s.d)}, donc ${rS} = ${fmt(s.d)} g/mL :`, `V = ${fr(mS, rS)}`, `= ${fr(cs(mSol, 3), fmt(s.d))}`, `≈ <span class="c">${cs(V, 3)} mL</span>`, RC.deuxCS(V, 'mL')]) }] };
+      solution: demo([`${i('m', s.h)} = n × M = ${cs(n, 2)} × ${fmt(s.M, 1)} ≈ ${cs(m, 3)} g`, `${i('m', s.h)} = t × ${mS}`, `⟺ ${mS} = ${fr(i('m', s.h), 't')}`, `= ${fr(cs(m, 3), ecrT(s))}`, `≈ ${cs(mSol, 4)} g`,
+        `> d = ${fmt(s.d)}, donc ${rS} = ${fmt(s.d)} g/mL :`, `V = ${fr(mS, rS)}`, `= ${fr(cs(mSol, 4), fmt(s.d))}`, `≈ <span class="c">${cs(V, 3)} mL</span>`, RC.deuxCS(V, 'mL')]) }] };
 }
 
 /* ---------- 9. La méthode « 1 L de solution » ---------- */

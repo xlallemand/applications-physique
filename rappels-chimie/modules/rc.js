@@ -186,8 +186,8 @@
     }
     return l_.concat(t.slice(debut));
   }
-  // ligne écrite en toutes lettres (trois mots ou plus) : elle peut aller à la ligne, un calcul non
-  const phrase = t => (t.replace(/<su[bp]>.*?<\/su[bp]>/g, '').replace(/<[^>]+>/g, ' ').match(/[a-zà-ÿœ]{4,}/gi) || []).length > 2;
+  // ligne écrite en toutes lettres (trois mots ou plus) ou égalité très longue : elle peut aller à la ligne, un calcul non
+  const phrase = t => t.replace(/<[^>]+>/g, '').length > 36 || (t.replace(/<su[bp]>.*?<\/su[bp]>/g, '').replace(/<[^>]+>/g, ' ').match(/[a-zà-ÿœ]{4,}/gi) || []).length > 2;
   const demo = lignes => `<div class="rc-demo">${[].concat(...lignes.filter(Boolean).map(etapes)).map(l => {
     const t = String(l).trim().replace(/^(=|≈|⟺) /, `$1${NB}`);
     if (t[0] === '>') return `<p class="rc-demo-com">${t.slice(1).trim()}</p>`;

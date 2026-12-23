@@ -127,7 +127,7 @@ function gaz() {
   if (cas === 'V') return { theme: 'Volume d\'un gaz', enonce: `<p>Une réaction produit ${cs(n, 2)} mol de ${G[1]} ${f(G[0])}. ${vm}.</p>`,
     parties: [{ type: 'nombre', q: 'Quel volume de gaz est produit ?', label: `${i('V', f(G[0]))} =`, valeur: V, cs: 2, unite: `L ${CALC}`, rel: .015,
       diag: v => diag(v, [[n / Vm, `V<sub>m</sub> = V / n ⟺ V = n × V<sub>m</sub> : on multiplie.`], [Vm / n, 'V = n × V<sub>m</sub> (mol × L/mol = L).']]),
-      solution: demo([`${i('n', f(G[0]))} = ${fr(E(i('V', f(G[0]))), 'V<sub>m</sub>')}`, `⟺ ${E(i('V', f(G[0])))} = ${i('n', f(G[0]))} × V<sub>m</sub>`, `= ${cs(n, 2)} × ${fmt(Vm)}`, `${RC.egal(V, 2)} <span class="c">${cs(V, 2)} L</span>`, RC.deuxCS(V, 'L')]) }] };
+      solution: demo([`${i('n', f(G[0]))} = ${fr(E(i('V', f(G[0]))), 'V<sub>m</sub>')}`, `⟺ ${E(i('V', f(G[0])))} = ${i('n', f(G[0]))} × V<sub>m</sub>`, `= ${cs(n, 2)} × ${fmt(Vm)}`, `${RC.egal(V, 2)} <span class="c">${cs(V, 2)} L</span> (2 chiffres significatifs)`]) }] };
   const VmL = V * 1000;
   return { theme: 'Volume d\'un gaz', enonce: `<p>On recueille ${fmt(r(VmL, 3))} mL de ${G[1]} ${f(G[0])}. ${vm}.</p>`,
     parties: [{ type: 'nombre', q: 'Quelle quantité de matière de gaz a été recueillie ?', label: `${i('n', f(G[0]))} =`, valeur: n, cs: 2, unite: `mol ${CALC}`, rel: .015,
@@ -175,7 +175,7 @@ function densite() {
   return { theme: 'Masse volumique', enonce: `<p>La densité ${duL} est d = ${fmt(d)}. On en prélève ${VmL} mL.</p>`,
     parties: [{ type: 'nombre', q: 'Quelle masse a-t-on prélevée ?', label: `m<sub>${L[0]}</sub> =`, valeur: m, cs: 3, unite: `g ${CALC}`, rel: .015,
       diag: v => diag(v, [[VmL / d, 'ρ = m / V ⟺ m = ρ × V.'], [d * VmL / 1000, `ρ = ${fmt(d)} g/mL et V = ${VmL} mL : pas de conversion, m = ${fmt(d)} × ${VmL}.`], [d * VmL * 1000, `ρ = ${fmt(d)} g/mL et V en mL.`]]),
-      solution: demo([`> d = ${fmt(d)}, donc ρ<sub>${L[0]}</sub> = ${fmt(d)} g/mL`, `ρ<sub>${L[0]}</sub> = ${fr(E(`m<sub>${L[0]}</sub>`), `V<sub>${L[0]}</sub>`)}`, `⟺ ${E(`m<sub>${L[0]}</sub>`)} = ρ<sub>${L[0]}</sub> × V<sub>${L[0]}</sub>`, `= ${fmt(d)} × ${VmL}`, `= <span class="c">${cs(m, 3)} g</span>`, d < 1 || VmL < 100 ? RC.deuxCS(m, 'g') : null]) }] };
+      solution: demo([`> d = ${fmt(d)}, donc ρ<sub>${L[0]}</sub> = ${fmt(d)} g/mL`, `ρ<sub>${L[0]}</sub> = ${fr(E(`m<sub>${L[0]}</sub>`), `V<sub>${L[0]}</sub>`)}`, `⟺ ${E(`m<sub>${L[0]}</sub>`)} = ρ<sub>${L[0]}</sub> × V<sub>${L[0]}</sub>`, `= ${fmt(d)} × ${VmL}`, `${RC.egal(m, 3)} <span class="c">${cs(m, 3)} g</span>`, d < 1 || VmL < 100 ? RC.deuxCS(m, 'g') : null]) }] };
 }
 
 /* ---------- 9. Masse à peser pour préparer une solution ---------- */
@@ -185,8 +185,8 @@ function peser() {
   return { theme: 'Masse à peser', enonce: `<p>On veut préparer ${VmL},0 mL d'une solution ${RC.de(e.nom)} ${e.h} à c = ${cs(c, 2)} mol/L.</p><p>${atomiques(e)}.</p>`,
     parties: [partieM(e), { type: 'nombre', q: 'Quelle masse de solide faut-il peser ?', label: `${i('m', e.h)} =`, valeur: m, cs: 3, unite: `g ${CALC}`, rel: .015,
       diag: v => diag(v, [[c * VmL * e.M, `Le volume doit être en L : ${VmL},0 mL = ${fmt(VmL / 1000, 4)} L.`], [c * VmL / 1000 / e.M, 'n = c × V, puis m = n × M (on multiplie par M).'], [c * VmL / 1000, 'c × V donne la quantité de matière n (en mol) : il reste à calculer m = n × M.']]),
-      solution: demo([`${i('n', e.h)} = ${i('c', e.h)} × ${i('V', 'solution')} = ${cs(c, 2)} × ${fmt(VmL / 1000, 4)} = ${RC.sci(c * VmL / 1000, 2)} mol`,
-        `${i('m', e.h)} = ${i('n', e.h)} × ${i('M', e.h)}`, `= ${RC.sci(c * VmL / 1000, 2)} × ${fmt(e.M, 1)}`, `≈ <span class="c">${cs(m, 3)} g</span>`, RC.deuxCS(m, 'g')]) }] };
+      solution: demo([`${i('n', e.h)} = ${i('c', e.h)} × ${i('V', 'solution')} = ${cs(c, 2)} × ${fmt(VmL / 1000, 4)} ${RC.egal(c * VmL / 1000, 3)} ${RC.sci(c * VmL / 1000, 3)} mol`,
+        `${i('m', e.h)} = ${i('n', e.h)} × ${i('M', e.h)}`, `= ${RC.sci(c * VmL / 1000, 3)} × ${fmt(e.M, 1)}`, `≈ <span class="c">${cs(m, 3)} g</span>`, RC.deuxCS(m, 'g')]) }] };
 }
 
 RC.serie({
