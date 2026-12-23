@@ -179,10 +179,19 @@
   // valeur affichée par « Afficher la réponse »
   function affichage(p) {
     if (p.affiche) return p.affiche;
+    if (p.entier || p.dec != null) return fmt(p.valeur, p.entier ? 0 : p.dec);
     if (p.cs) return cs(p.valeur, p.cs);
-    if (p.dec != null) return fmt(p.valeur, p.dec);
-    if (p.tol != null && p.tol >= 1e-4) return fmt(p.valeur, Math.max(0, Math.ceil(-Math.log10(2 * p.tol) - 1e-9)));
-    return fmt(p.valeur);
+    const v = p.valeur, n = (/(\d|deux|trois) chiffres significatifs(?! au plus)/.exec(p.q || '') || [])[1];
+    if (n && v) {                                              // « 2 chiffres significatifs » : 3,0 et pas 3
+      const k = { deux: 2, trois: 3 }[n] || +n, r = +v.toPrecision(k), d = k - 1 - Math.floor(Math.log10(Math.abs(r)) + 1e-9);
+      return d > 0 ? fmt(r, d) : fmt(r);
+    }
+    if (p.tol != null && p.tol >= 1e-4) {                      // zéros inutiles retirés (14 et pas 14,00), sauf arrondi demandé
+      const d = Math.max(0, Math.ceil(-Math.log10(2 * p.tol) - 1e-9));
+      return !/dixième|centième|décimale/.test(p.q || '') && Math.abs(+v.toFixed(d) - v) < 1e-9 ? fmt(v) : fmt(v, d);
+    }
+    // sinon : la valeur exacte si elle est courte, 3 chiffres significatifs si elle ne l'est pas
+    return Number.isInteger(v) || p.tol != null || p.rel < .005 || Math.abs(v - +v.toPrecision(4)) < 1e-9 * Math.abs(v) ? fmt(v) : fmt(+v.toPrecision(3));
   }
 
   // Valeur numérique : p.label, p.valeur, p.tol (écart absolu) ou p.rel (écart relatif), p.unite, p.diag(v), p.indice,
@@ -1070,18 +1079,20 @@
   // o = { W, n (nombre de longueurs d'onde dessinées), D (distance totale), unite ('m'), pas (graduation), lambda (true : accolade λ) }
   function svgLambda(o) {
     o = o || {};
-    const W = Math.max(260, Math.round(o.W || 560)), H = 150, n = o.n || 3, D = o.D, x0 = 26, x1 = W - 70, y0 = 78, A = 34;
+    const W = Math.max(260, Math.round(o.W || 560)), H = 170, n = o.n || 3, D = o.D, x0 = 26, x1 = W - 34, y0 = 78, A = 34;
     const X = x => x0 + x / D * (x1 - x0), lam = D / n;
     let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="oem-svg" role="img" aria-label="${o.aria || `Onde dessinée en fonction de la distance : ${n} longueurs d'onde sur ${fmt(D)} ${o.unite || 'm'}`}">`;
     if (o.pas) {
-      for (let x = 0; x <= D + 1e-9; x += o.pas) {
+      // un nombre écrit sur 1, 2 ou 5 graduations : au moins 34 px entre deux nombres
+      const dx = o.pas / D * (x1 - x0), saut = [1, 2, 5, 10].find(k => k * dx >= 34) || 10;
+      for (let i = 0, x = 0; x <= D + 1e-9; i++, x = i * o.pas) {
         s += `<line class="mod-grille" x1="${r1(X(x))}" y1="${y0 - A - 6}" x2="${r1(X(x))}" y2="${y0 + A + 6}"/>`;
-        s += `<text class="mod-txt" x="${r1(X(x))}" y="${y0 + A + 22}" text-anchor="middle">${fmt(+x.toFixed(6))}</text>`;
+        if (i % saut === 0) s += `<text class="mod-txt" x="${r1(X(x))}" y="${y0 + A + 22}" text-anchor="middle">${fmt(+x.toFixed(6))}</text>`;
       }
     }
     s += `<line class="mod-axe" x1="${x0}" y1="${y0}" x2="${x1 + 14}" y2="${y0}"/><path class="mod-pointe" d="M${x1 + 19},${y0} l-7,-3.5 v7 z"/>`;
     s += `<line class="mod-axe" x1="${x0}" y1="${y0 + A + 10}" x2="${x0}" y2="${y0 - A - 12}"/>`;
-    s += `<text class="mod-txt mod-titre-axe" x="${x1 + 20}" y="${y0 + 18}" text-anchor="end">distance (${o.unite || 'm'})</text>`;
+    s += `<text class="mod-txt mod-titre-axe" x="${x1 + 20}" y="${y0 + A + 42}" text-anchor="end">distance (${o.unite || 'm'})</text>`;
     let p = '';
     for (let k = 0; k <= 400; k++) { const x = D * k / 400; p += (k ? 'L' : 'M') + r1(X(x)) + ',' + r1(y0 - A * Math.sin(2 * Math.PI * x / lam)); }
     s += `<path class="mod-courbe" d="${p}"/>`;
