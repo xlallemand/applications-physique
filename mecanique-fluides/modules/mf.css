@@ -507,3 +507,9 @@ sub, sup { font-size: .7em; line-height: 0; }
 .mf-ordre-choisies li::marker { font-weight: 800; color: var(--accent-ink); }
 .mf-ordre-reste { display: flex; flex-direction: column; gap: 6px; }
 .mf-ordre-b { text-align: left; border-radius: 16px; min-height: 46px; padding: 8px 14px; white-space: normal; line-height: 1.35; }
+
+/* tableaux de texte (fiches, cours) sur téléphone : le texte passe à la ligne, plus de défilement */
+@media (max-width: 480px) {
+  table.som-tab, table.mf-tab-g { width: 100%; }
+  table.som-tab th, table.som-tab td, table.mf-tab-g th, table.mf-tab-g td { white-space: normal; padding: 6px 8px; }
+}
