@@ -28,7 +28,7 @@
 <script>
 /* ============================================================
    Cours par étapes (assets/cours.js) : notion → exemple → « À toi ».
-   Sous-module 1 du module 3 : pourquoi transposer (portée, taille de
+   Sous-module 1 du module 3 : pourquoi transposer (brouillage, taille de
    l'antenne, brouillage) ; vocabulaire modulant, porteuse, modulé
    (figure du moteur MOD) ; modulation d'amplitude et de fréquence
    (figures AM et FM côte à côte, comme le manuel).
@@ -49,11 +49,12 @@ const E = { fm: .5, F: 12, Um: .7, forme: 'sinus' };
 function etape1(c_) {
   const carte = c_.carte('1. Pourquoi transposer les fréquences ?');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <p>La voix et la musique ont des fréquences de 20 Hz à 20 kHz : ce sont des <b>basses fréquences</b>.</p>
+      <p>La voix et la musique ont des fréquences de 20 Hz à 20 kHz : elles sont beaucoup plus basses que celles des ondes radio (30 kHz et plus).</p>
       <div class="cle"><p><b class="cle-titre">Transposition de fréquence.</b> On décale les fréquences du signal à transmettre vers de plus hautes fréquences, car :</p>
-        <ul class="er-liste"><li>les basses fréquences se transmettent mal : leur portée est très limitée (et il faudrait des antennes immenses) ;</li>
+        <ul class="er-liste"><li>les fréquences de la voix (20 Hz à 20 kHz) sont trop basses pour être émises : il faudrait des antennes de plusieurs kilomètres ;</li>
           <li>pour que les signaux ne se brouillent pas, il faut les émettre sur des fréquences différentes, qui ne se superposent pas.</li></ul>
         <p>Cela se fait par <b>modulation</b> (d'amplitude ou de fréquence).</p></div>
+      <p>À ne pas confondre avec le module 2 : <b>parmi les ondes radio</b>, ce sont les plus basses qui portent le plus loin.</p>
       <div class="ph-lien-app"><p>Découvre la modulation avec le simulateur</p><a class="btn-small" href="module_3_simulation.html">Simulateur AM / FM</a></div>
     </div>
     ${exemple(`<p>Un son de 1 kHz, émis directement par une antenne, donnerait une onde de longueur d'onde :</p>
@@ -67,7 +68,7 @@ function etape1(c_) {
     { titre: 'Transposer', parties: [
       { type: 'choix', colonne: true, q: 'Transposer les fréquences d\'un signal, c\'est :',
         options: [o('ok', 'décaler ses fréquences vers de plus hautes fréquences'), o('bas', 'décaler ses fréquences vers de plus basses fréquences'), o('amp', 'augmenter son amplitude')], bonne: 'ok',
-        indices: { bas: 'Les basses fréquences portent mal et demandent des antennes immenses.', amp: 'La transposition agit sur les fréquences, pas sur l\'amplitude.' },
+        indices: { bas: 'Les fréquences de la voix sont déjà trop basses : il faudrait des antennes de plusieurs kilomètres.', amp: 'La transposition agit sur les fréquences, pas sur l\'amplitude.' },
         solution: '<p>On décale les fréquences du signal vers les hautes fréquences, grâce à une porteuse.</p>' }] },
   ]);
   return carte;
@@ -126,7 +127,7 @@ function etape3(c_) {
 /* ---------- À retenir ---------- */
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p><b>Transposition de fréquence</b> : on décale les fréquences du signal (20 Hz à 20 kHz pour la voix) vers les hautes fréquences, pour la portée et pour que les émissions ne se brouillent pas.</p></div>
+  c_.ajouter(carte, `<div class="cle"><p><b>Transposition de fréquence</b> : on décale les fréquences du signal (20 Hz à 20 kHz pour la voix) vers les hautes fréquences, pour avoir des antennes de taille raisonnable et pour que les émissions ne se brouillent pas.</p></div>
     <div class="cle"><p><b>Modulant</b> : l'information ; <b>porteuse</b> : onde de haute fréquence F ; <b>signal modulé</b> : la porteuse modifiée par le modulant.</p></div>
     <div class="cle"><p><b>AM</b> : l'amplitude de la porteuse varie. <b>FM</b> : la fréquence de la porteuse varie.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3b_cours.html">Cours : spectre et bande passante →</a>

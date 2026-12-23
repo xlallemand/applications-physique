@@ -76,7 +76,7 @@
     <span class="er-badge">BILAN</span>
     <h3 class="er-titre">Bilan</h3>
     <div class="cle"><p><b class="cle-titre">Transposition de fréquence.</b> On décale les fréquences du signal à transmettre (la voix : de 20 Hz à 20 kHz) vers de plus hautes fréquences, car :</p>
-      <ul class="er-liste"><li>les basses fréquences se transmettent mal (portée très limitée, antenne immense) ;</li>
+      <ul class="er-liste"><li>les fréquences de la voix (20 Hz à 20 kHz) sont trop basses pour être émises : il faudrait des antennes de plusieurs kilomètres ;</li>
         <li>des signaux émis sur des fréquences différentes ne se brouillent pas.</li></ul>
       <p>Cela se fait par <b>modulation</b>.</p></div>
     <div class="cle"><p><b class="cle-titre">Vocabulaire.</b> Le <b>signal modulant</b> est l'information à transmettre ; la <b>porteuse</b> est une onde de haute fréquence F ; le <b>signal modulé</b> est la porteuse dont on a modifié une caractéristique.</p></div>
@@ -221,7 +221,7 @@ const parties1 = () => [
     diag: v => (proche(v, 3, .01) ? 'L = λ / <b>2</b>.' : 'L = λ / 2 = 3,00 m / 2.'),
     solution: calc(`L = ${fr('3,00 m', '2')} = ${c('1,50 m')}`) + '<p>Une antenne de 1,5 m : facile à construire.</p>' },
   { type: 'choix', colonne: true, q: 'Pourquoi n\'émet-on pas directement le signal sonore (basse fréquence) ?',
-    options: [o('ok', 'Il faudrait une antenne immense, la portée serait très faible, et toutes les émissions utiliseraient les mêmes fréquences : elles se brouilleraient'),
+    options: [o('ok', 'Il faudrait une antenne de plusieurs kilomètres, et toutes les émissions utiliseraient les mêmes fréquences : elles se brouilleraient'),
       o('vide', 'Une onde électromagnétique de basse fréquence ne se propage pas dans le vide'), o('vite', 'Le signal électrique irait trop vite pour être capté')], bonne: 'ok',
     indices: { vide: 'Toutes les ondes électromagnétiques se propagent dans le vide, quelle que soit leur fréquence. Pense à la taille de l\'antenne.', vite: 'Toutes les ondes électromagnétiques vont à la même vitesse c. Pense à la taille de l\'antenne et aux autres émetteurs.' },
     solution: '<p>On fait une <b>transposition de fréquence</b> : on inscrit le signal basse fréquence dans une onde de haute fréquence, la porteuse. C\'est la <b>modulation</b>.</p>' },

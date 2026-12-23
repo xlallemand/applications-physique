@@ -40,10 +40,10 @@ function signalAuHasard(mode) {
 
 function qTransposer() {
   return { theme: 'Transposition de fréquence', parties: [fq.choix('Pourquoi transpose-t-on la voix (20 Hz à 20 kHz) vers de hautes fréquences avant de l\'émettre ?',
-    [o('ok', 'Les basses fréquences portent mal, et des émissions sur des fréquences différentes ne se brouillent pas'), o('vide', 'Les basses fréquences ne se propagent pas dans le vide'),
+    [o('ok', 'Ses fréquences sont trop basses : il faudrait des antennes de plusieurs kilomètres ; et des émissions sur des fréquences différentes ne se brouillent pas'), o('vide', 'Les basses fréquences ne se propagent pas dans le vide'),
       o('vite', 'Les hautes fréquences vont plus vite'), o('son', 'Pour rendre le son plus aigu à l\'arrivée')], 'ok',
     { colonne: true, indices: { vide: 'Toutes les ondes électromagnétiques se propagent dans le vide.', vite: 'Toutes les ondes électromagnétiques ont la même célérité c.', son: 'Le récepteur retrouve le signal modulant : le son n\'est pas modifié.' },
-      solution: '<p>Les basses fréquences ont une portée très limitée (et demanderaient des antennes immenses) ; avec des porteuses différentes, les émissions ne se brouillent pas.</p>' })] };
+      solution: '<p>Les fréquences de la voix sont trop basses pour être émises : il faudrait des antennes de plusieurs kilomètres. Avec des porteuses différentes, les émissions ne se brouillent pas.</p>' })] };
 }
 function qVocabulaire() {
   const [q, bonne, sol] = hasard([
