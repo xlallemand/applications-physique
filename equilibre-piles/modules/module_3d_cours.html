@@ -114,6 +114,9 @@ function etape3(c_) {
   const carte = c_.carte('3. Charge et durée de fonctionnement');
   c_.ajouter(carte, `<div class="cours-bloc">
       <div class="cle"><p><b>Étape 3</b> : Q<sub>max</sub> = n(${E}) × F, puis Δt = Q<sub>max</sub> / I.</p></div>
+      <div class="cle"><p><b class="cle-titre">Pile usée.</b> Quand la pile débite, le système évolue dans le sens direct : Q<sub>r</sub> se rapproche de K.</p>
+        <p>La pile est usée quand Q<sub>r</sub> = K : le système est à l'équilibre, le courant est nul.</p>
+        <p>Si K est très grand, l'équilibre est atteint quand le réactif limitant est épuisé : x<sub>f</sub> = x<sub>max</sub>.</p></div>
     </div>
     ${exemple(`<p>Suite de l'exemple : la pile cuivre-argent débite I = 200 mA.</p>
       ${demo([`Q<sub>max</sub> = n(${E}) × F`, '= 0,050 × 9,65 × 10<sup>4</sup>', '= 4 825 C', `≈ ${c('4,8 × 10<sup>3</sup> C')}`,

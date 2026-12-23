@@ -118,11 +118,20 @@ function capacite() {
         solution: demo(['Δt = Q<sub>max</sub> / I', `= ${fr(sci(Q, 2), fmt(I))}`, `≈ ${sci(dt, 2)} s`, `≈ ${cs(dt / 3600, 2)} h`]) })] };
 }
 
+function usee() {
+  // pile qui débite, puis pile usée : lien entre Q_r et K
+  const P = hasard(PILES);
+  return { theme: 'Pile usée', enonce: `<p>Une pile ${P.a}-${P.b} a débité longtemps. Elle ne débite plus : I = 0.</p>`,
+    parties: [fq.choix('Que vaut Q<sub>r</sub> ?', [o('k', 'Q<sub>r</sub> = K'), o('0', 'Q<sub>r</sub> = 0'), o('m', 'Q<sub>r</sub> < K'), o('i', 'la même valeur qu\'au départ, Q<sub>r,i</sub>')], 'k', {
+      indices: { 0: 'Q<sub>r</sub> = 0 voudrait dire qu\'aucun produit ne s\'est formé.', m: 'Si Q<sub>r</sub> < K, le système évolue encore : la pile débite.', i: 'Quand la pile débite, les concentrations changent : Q<sub>r</sub> aussi.' },
+      solution: '<p>Plus d\'évolution : le système est à l\'équilibre, donc Q<sub>r</sub> = K. La pile est usée.</p>' })] };
+}
+
 EP.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 3 · QUESTIONS', titre: 'Piles',
-  intro: '<p class="er-contexte">Anode et cathode, sens des électrons et des ions, polarité mesurée, équation de fonctionnement, capacité et durée de fonctionnement. Les piles et les valeurs changent à chaque série.</p>',
-  questions: () => [anode(), borne(), electrons(), pont(), voltmetre(), amperemetre(), equation(), charge(), electronsEchanges(), capacite()],
+  intro: '<p class="er-contexte">Anode et cathode, sens des électrons et des ions, polarité mesurée, équation de fonctionnement, capacité et durée de fonctionnement, pile usée. Les piles et les valeurs changent à chaque série.</p>',
+  questions: () => [anode(), borne(), electrons(), pont(), voltmetre(), amperemetre(), equation(), charge(), electronsEchanges(), capacite(), usee()],
   revoir: { href: 'module_3a_cours.html', label: 'Revoir le cours' },
   suite: { href: 'module_4.html', label: 'Exercices 1 à 10 →' },
 });
