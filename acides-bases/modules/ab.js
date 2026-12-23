@@ -1039,13 +1039,14 @@
 
   /* ---------- Échelle de survie des espèces aquatiques (exercice 9 p. 201) ----------
      barres jusqu'au pH où l'espèce disparaît ; axe de 7,5 (à gauche) à 3,5 (à droite), comme dans le manuel */
+  // qui : espèce lue sur la barre ; f : nom féminin (« disparaissent-elles »)
   const SURVIE = [
-    { t: 'Mort des crustacés, des gastéropodes et d\'autres mollusques', fin: 5.9, qui: 'les crevettes (crustacés)' },
+    { t: 'Mort des crustacés, des gastéropodes et d\'autres mollusques', fin: 5.9, qui: 'les crevettes (crustacés)', f: true },
     { t: 'Mort des saumons, des ombles chevaliers et des gardons', fin: 5.7, qui: 'les saumons' },
     { t: 'Mort des insectes et du plancton sensibles', fin: 5.7, qui: 'les insectes sensibles' },
     { t: 'Mort des corégones et des lavarets', fin: 5.5, qui: 'les corégones' },
     { t: 'Mort des perches et des brochets', fin: 5.0, qui: 'les brochets' },
-    { t: 'Mort des anguilles et des ombles de fontaine', fin: 4.4, qui: 'les anguilles' },
+    { t: 'Mort des anguilles et des ombles de fontaine', fin: 4.4, qui: 'les anguilles', f: true },
   ];
   function figSurvie(o) {
     o = o || {};
@@ -1082,6 +1083,8 @@
   /* ============================================================
      QUANTITÉS DE MATIÈRE : diagnostics des erreurs classiques
      ============================================================ */
+  // « de carbonate de calcium », « d'acide nitrique », « d'ions oxonium »
+  const de = nom => (/^[aeéèêiouyh]/i.test(nom) ? 'd\'' : 'de ') + nom;
   const ecrire = v => (Math.abs(v) < 0.01 || Math.abs(v) >= 1e5 ? sci(v, 2) : fmt(v));
   // n = m / M
   function diagNm(v, m, M) {
@@ -1153,8 +1156,8 @@
     let nLab = 'n = m / M';
     if (typeD === 'm') {
       donneesD.push([`m(${A.f})`, '#m'], [`M(${A.f})`, '#M']);
-      etiq('m', `${d.mTxt || fmt(d.m)} g`, `La masse de ${nom(A)} se place en haut de la colonne de ${A.f}.`);
-      etiq('M', `${fmt(d.M)} ${UNITE.M}`, `${fmt(d.M)} ${UNITE.M} est la masse molaire de ${nom(A)} : colonne de ${A.f}, avec sa masse.`);
+      etiq('m', `${d.mTxt || fmt(d.m)} g`, `La masse ${de(nom(A))} se place en haut de la colonne de ${A.f}.`);
+      etiq('M', `${fmt(d.M)} ${UNITE.M}`, `${fmt(d.M)} ${UNITE.M} est la masse molaire ${de(nom(A))} : colonne de ${A.f}, avec sa masse.`);
     } else if (typeD === 'c') {
       donneesD.push([`c(${A.f})`, '#c'], ['V', '#V']);
       etiq('c', `${ecrire(d.c)} ${UNITE.c}`, `La concentration est celle de ${A.f} : colonne de ${A.f}.`);
@@ -1180,7 +1183,7 @@
     if (c && c.quoi === 'm') {
       sch.cible.grandeur = ['m = n × M', '?'];
       sch.cible.donnees = [[`M(${B.f})`, '#MB']];
-      etiq('MB', `${fmt(c.M)} ${UNITE.M}`, `${fmt(c.M)} ${UNITE.M} est la masse molaire de ${nom(B)} : elle sert à la fin, dans la colonne de ${B.f}.`);
+      etiq('MB', `${fmt(c.M)} ${UNITE.M}`, `${fmt(c.M)} ${UNITE.M} est la masse molaire ${de(nom(B))} : elle sert à la fin, dans la colonne de ${B.f}.`);
     } else if (c && c.quoi === 'V') {
       sch.cible.grandeur = ['V = n / c', '?'];
       sch.cible.donnees = [[`c(${B.f})`, '#cB']];
@@ -1231,7 +1234,7 @@
     }
     if (c && c.quoi !== 'n' && !sans.includes('res')) {
       if (c.quoi === 'm') {
-        parties.push(num(res, `m(${B.f}) =`, 'g', qs.res || `Calcule la masse de ${nom(B)} ${verbe(c.k)}.`,
+        parties.push(num(res, `m(${B.f}) =`, 'g', qs.res || `Calcule la masse ${de(nom(B))} ${verbe(c.k)}.`,
           v => diagMasse(v, nB, c.M),
           `<p class="ph-calc">m(${B.f}) = n(${B.f}) × M(${B.f}) = ${ecr(nB)} mol × ${fmt(c.M)} ${UNITE.M} ≈ <span class="c">${ecr(res)} g</span></p>`));
       } else {
@@ -1291,7 +1294,7 @@
     ESP, H, H3O, EAU, HO, CH, UNITE, COUL, texte, egal, esp, f, conj, meme, CP, nomDe, couple, demi, demiInv, somme, equation,
     partieConjugue, monterConjugue, partieGamma, monterGamma, gammaFig, grilleGamma,
     pHde, Hde, diagPH, diagH, nature, svgTxt, figEchelle, figSurvie, SURVIE,
-    ecrire, diagNm, diagNcV, diagRel, diagMasse, diagV, methode, EQS, eqTexte, CACO3, CO2, CA2, HCO3,
+    ecrire, de, diagNm, diagNcV, diagRel, diagMasse, diagV, methode, EQS, eqTexte, CACO3, CO2, CA2, HCO3,
     PLAN, menu, accueil, marquer,
   });
 })();

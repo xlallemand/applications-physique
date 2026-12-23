@@ -39,7 +39,7 @@
    2,5 × 10⁻⁶ × 60 000 = 0,15 mol ; 1,0 × 10⁻² / 2 = 5,0 × 10⁻³ mol ; × 100 = 0,50 g.
    ============================================================ */
 const { hasard, melanger, exemple } = COURS;
-const { fmt, sci, cs, fr, CH, H3O, UNITE, CP, Hde, diagH, diagNm, diagNcV, diagRel, diagV, methode, EQS, eqTexte, ecrire } = AB;
+const { fmt, sci, cs, fr, CH, H3O, UNITE, CP, Hde, diagH, diagNm, diagNcV, diagRel, diagV, methode, EQS, eqTexte, ecrire, de } = AB;
 const R2 = v => +(+v).toPrecision(2);
 
 /* ---------- 1. Calculer une quantité de matière ---------- */
@@ -74,7 +74,7 @@ function etape1(c) {
           solution: `<p>V = ${Vm3} m<sup>3</sup> = ${fmt(Vm3 * 1000)} L.</p><p class="crs-calc">n = ${CH} × V = ${sci(H, 2)} × ${fmt(Vm3 * 1000)} = <span class="c">${ecrire(n)} mol</span></p>` },
       ] },
     { titre: 'Une masse d\'acide',
-      enonce: `<p>On dissout m = ${fmt(m)} g de ${acide.c.nomA} ${AB.f(acide.c.a)} (M = ${acide.M} ${UNITE.M}).</p>`,
+      enonce: `<p>On dissout m = ${fmt(m)} g ${de(acide.c.nomA)} ${AB.f(acide.c.a)} (M = ${acide.M} ${UNITE.M}).</p>`,
       parties: [{ type: 'sci', q: `Calcule la quantité de matière de ${AB.f(acide.c.a)} (deux chiffres significatifs).`, label: 'n =', unite: 'mol', valeur: m / acide.M, cs: 2,
         diag: v => diagNm(v, m, acide.M),
         solution: `<p class="crs-calc">n = ${fr('m', 'M')} = ${fr(`${fmt(m)} g`, `${acide.M} ${UNITE.M}`)} ≈ <span class="c">${sci(m / acide.M, 2)} mol</span></p>` }] },

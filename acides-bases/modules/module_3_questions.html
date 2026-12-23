@@ -89,7 +89,7 @@ function qSurvie() {
   const qui = b.qui;
   return { theme: 'Échelle de survie', consigne: '<p>Le graphique indique jusqu\'à quel pH des espèces aquatiques survivent.</p>', figure: z => { z.innerHTML = figSurvie(); },
     parties: [
-      { type: 'nombre', q: `À quel pH ${qui} disparaissent-ils ?`, label: 'pH =', valeur: b.fin, tol: .051, dec: 1,
+      { type: 'nombre', q: `À quel pH ${qui} disparaissent-${b.f ? 'elles' : 'ils'} ?`, label: 'pH =', valeur: b.fin, tol: .051, dec: 1,
         indice: 'Lis la fin de la barre sur l\'axe du haut (attention, il va de 7,5 à gauche vers 3,5 à droite ; une graduation = 0,1).',
         solution: `<p>La barre s'arrête à pH = <b>${fmt(b.fin, 1)}</b>.</p>` },
       { type: 'sci', q: `Calcule la concentration en ions ${H3O} correspondante (deux chiffres significatifs).`, label: `${CH} =`, unite: UNITE.c, valeur: Hde(b.fin), cs: 2,

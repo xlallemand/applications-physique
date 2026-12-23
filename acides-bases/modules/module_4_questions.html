@@ -29,7 +29,7 @@
    de multiplication, nombres stœchiométriques inversés ou oubliés, signe −
    oublié dans 10⁻ᵖᴴ.
    ============================================================ */
-const { o, hasard, melanger, fmt, sci, cs, fr, f, CH, H3O, UNITE, CP, Hde, diagH, diagNm, diagNcV, diagMasse, diagV, methode, EQS, eqTexte, ecrire } = AB;
+const { o, hasard, melanger, fmt, sci, cs, fr, f, CH, H3O, UNITE, CP, Hde, diagH, diagNm, diagNcV, diagMasse, diagV, methode, EQS, eqTexte, ecrire, de } = AB;
 const num = (v, opts) => Object.assign(v < 0.01 || v >= 1e5 ? { type: 'sci', valeur: v, cs: 2, rel: .03 } : { type: 'nombre', valeur: v, rel: .03, signe: false, affiche: cs(v, 2) }, opts);
 
 // formule de n(H3O+)
@@ -67,7 +67,7 @@ function qNH3O() {
 // n = m / M
 function qNm() {
   const x = hasard([{ c: CP.SULF, M: 97 }, { c: CP.ACE, M: 60 }, { c: CP.MET, M: 46 }, { c: CP.HNO3, M: 63 }]), m = hasard([0.50, 1.0, 2.5, 4.0]);
-  return { theme: 'Quantité de matière', enonce: `<p>On pèse m = ${fmt(m)} g de ${x.c.nomA} ${f(x.c.a)}, de masse molaire M = ${x.M} ${UNITE.M}.</p>`,
+  return { theme: 'Quantité de matière', enonce: `<p>On pèse m = ${fmt(m)} g ${de(x.c.nomA)} ${f(x.c.a)}, de masse molaire M = ${x.M} ${UNITE.M}.</p>`,
     parties: [num(m / x.M, { q: `Calcule la quantité de matière de ${f(x.c.a)}.`, label: 'n =', unite: 'mol', diag: v => diagNm(v, m, x.M),
       solution: `<p class="ph-calc">n = ${fr('m', 'M')} = ${fr(`${fmt(m)} g`, `${x.M} ${UNITE.M}`)} ≈ <span class="c">${m / x.M < .01 ? sci(m / x.M, 2) : cs(m / x.M, 2)} mol</span></p>` })] };
 }
@@ -85,7 +85,7 @@ function qAcideEau() {
   const x = hasard([{ c: CP.SULF, M: 97 }, { c: CP.HNO3, M: 63 }, { c: CP.HCL, M: 36.5 }]), m = hasard([0.50, 1.0, 2.0]);
   const E = EQS.acideEau(x.c);
   const M = methode({ especes: E, produits: 2, autres: [1, 2], depart: { k: 0, m, M: x.M }, cible: { k: 3, quoi: 'n' }, sans: ['relation'] });
-  return { theme: `Ions ${H3O} formés`, enonce: `<p class="ph-calc">${eqTexte(E, 2)}</p><p>On dissout m = ${fmt(m)} g de ${x.c.nomA} dans l'eau (M = ${fmt(x.M)} ${UNITE.M}). Quelle quantité d'ions ${H3O} se forme-t-il ?</p>`,
+  return { theme: `Ions ${H3O} formés`, enonce: `<p class="ph-calc">${eqTexte(E, 2)}</p><p>On dissout m = ${fmt(m)} g ${de(x.c.nomA)} dans l'eau (M = ${fmt(x.M)} ${UNITE.M}). Quelle quantité d'ions ${H3O} se forme-t-il ?</p>`,
     parties: M.parties };
 }
 // masse de CaCO3 éliminée par n(H3O+) donné
