@@ -34,7 +34,6 @@
       <label class="tn-ligne"><span class="tn-lab">Aller à l'élément</span>
         <select class="tn-select" data-a="aller" aria-label="Aller à l'élément"><option value="">…</option>${Array.from({ length: 92 }, (_, i) => i + 1).map(Z => `<option value="${Z}">${Z} · ${symboleDe(Z)} · ${nomDe(Z)}</option>`).join('')}</select></label>
       <div class="tn-ligne"><span class="tn-lab">Zoom</span><span class="tn-pm"><button type="button" class="btn-secondary" data-a="zm" aria-label="Zoom arrière">−</button><b data-a="zv"></b><button type="button" class="btn-secondary" data-a="zp" aria-label="Zoom avant">+</button></span></div>
-      ${TN.legendeNZ({ inconnu: true })}
       <p class="tn-p tn-note">Données simplifiées : quelques noyaux radioactifs de part et d'autre de la vallée, avec leur type principal. Quelques noyaux en orange (fer 55, vanadium 49, iode 125…) n'émettent pas de positon : ils se transforment par capture électronique, hors programme.</p>`;
     const bilan = `<div class="tn-bilan">
       <div class="cle"><p>Les noyaux stables (en noir) forment la <b>vallée de la stabilité</b> : près de N = Z pour les noyaux légers, au-dessous pour les lourds (plus de neutrons que de protons).</p></div>
@@ -44,7 +43,7 @@
     const C = TN.cadre(zone, {
       badge: 'ATELIER', titre: 'Diagramme de Segré', cls: 'tn-segre', lien: VIDEO,
       bande: VIDEO + '<span data-a="bande"></span>',
-      bas: `<div class="tn-segre-nav"><span class="tn-segre-fl"><button type="button" class="btn-secondary" data-d="g" aria-label="Vers la gauche (moins de neutrons)">◀</button><button type="button" class="btn-secondary" data-d="h" aria-label="Vers le haut (plus de protons)">▲</button><button type="button" class="btn-secondary" data-d="b" aria-label="Vers le bas (moins de protons)">▼</button><button type="button" class="btn-secondary" data-d="d" aria-label="Vers la droite (plus de neutrons)">▶</button></span>
+      bas: `<div class="segre-legende" data-a="legende"></div><div class="tn-segre-nav"><span class="tn-segre-fl"><button type="button" class="btn-secondary" data-d="g" aria-label="Vers la gauche (moins de neutrons)">◀</button><button type="button" class="btn-secondary" data-d="h" aria-label="Vers le haut (plus de protons)">▲</button><button type="button" class="btn-secondary" data-d="b" aria-label="Vers le bas (moins de protons)">▼</button><button type="button" class="btn-secondary" data-d="d" aria-label="Vers la droite (plus de neutrons)">▶</button></span>
         <span class="tn-segre-act" data-a="act"></span>
         <span class="tn-p tn-segre-aide">Glisse le diagramme ou utilise les flèches ; touche une case.</span></div>`,
       onglets: [{ id: 'noyau', nom: 'Noyau', sections: ['noyau'] }, { id: 'defis', nom: 'Défis', sections: ['defis'] },
@@ -118,6 +117,7 @@
       g += `<text x="4" y="12" font-size="12" font-weight="800" fill="${ENCRE}" font-family="${POLICE}">Z</text><text x="${W - 4}" y="${H - 4}" font-size="12" font-weight="800" fill="${ENCRE}" text-anchor="end" font-family="${POLICE}">N</text>`;
       svg.innerHTML = g;
       dessinerCarte();
+      C.$('legende').innerHTML = TN.legendeNZ({ inconnu: !st.types });      // toujours visible sous le diagramme
       C.$('zv').textContent = ['×1', '×2', '×3', '×4'][st.zoom];
       C.$('bande').innerHTML = st.sel ? `Noyau choisi : <b>${nomDe(st.sel.Z)} ${st.sel.A}</b> (Z${NB}=${NB}${st.sel.Z}, N${NB}=${NB}${st.sel.N})` : 'Touche une case du diagramme.';
     }
@@ -299,6 +299,9 @@
     function poserQ(i, zt) {
       const { q, geste } = LISTE[i];
       if (!q || st.reps[q.id] || (geste && !geste(st)) || zt.querySelector('.tn-segre-q')) return;
+      // le geste est fait : le bouton « Essayer » laisse la place aux réponses
+      const go = zt.querySelector('[data-go]');
+      if (go && geste) go.remove();
       const box = document.createElement('div');
       box.className = 'tn-seg tn-segre-q';
       box.innerHTML = q.opts.map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="false">${l}</button>`).join('');
