@@ -51,11 +51,11 @@ function etape1(c_) {
   const [k, tau] = hasard([[5, 2], [12, 4], [8, 0.5], [3, 0.1]]);
   c_.aToi(carte, [
     { titre: 'Dérive', parties: [
-      { type: 'choix', q: `La dérivée de u(t) = ${fmt(k)} e<sup class="crc-exp">−t/${fmt(tau)}</sup> est :`, melanger: false, colonne: true,
+      { type: 'choix', q: `La dérivée de u(t) = ${fmt(k)} e<sup class="crc-exp">−t/${fmt(tau)}</sup> est :`, colonne: true,
         options: [o('ok', `−${fmt(k / tau)} e<sup class="crc-exp">−t/${fmt(tau)}</sup>`), o('pos', `${fmt(k / tau)} e<sup class="crc-exp">−t/${fmt(tau)}</sup>`), o('meme', `${fmt(k)} e<sup class="crc-exp">−t/${fmt(tau)}</sup>`), o('fois', `−${fmt(k * tau)} e<sup class="crc-exp">−t/${fmt(tau)}</sup>`)], bonne: 'ok',
         indices: { pos: `a = −1/${fmt(tau)} est négatif : la dérivée aussi.`, meme: 'La dérivée de e<sup>at</sup> est a e<sup>at</sup> : il faut multiplier par a.', fois: `a = −1/${fmt(tau)} : on divise par ${fmt(tau)}.` },
         solution: demo([`${fr('du', 'dt')} = ${fmt(k)} × (−${fr('1', fmt(tau))}) e<sup class="crc-exp">−t/${fmt(tau)}</sup>`, `= −${fmt(k / tau)} e<sup class="crc-exp">−t/${fmt(tau)}</sup>`]) },
-      { type: 'choix', q: `La dérivée de ${uC} = E ${E_T} est :`, melanger: false, colonne: true,
+      { type: 'choix', q: `La dérivée de ${uC} = E ${E_T} est :`, colonne: true,
         options: [o('ok', `−${fr('E', 'τ')} ${E_T}`), o('pos', `${fr('E', 'τ')} ${E_T}`), o('tau', `−E τ ${E_T}`)], bonne: 'ok',
         indices: { pos: 'a = −1/τ : la dérivée est négative (la tension diminue).', tau: 'On multiplie par a = −1/τ : on divise par τ.' },
         solution: `<p>${dd(uC)} = E × (−${fr('1', 'τ')}) ${E_T} = −${fr('E', 'τ')} ${E_T}.</p>` }] },
@@ -77,7 +77,7 @@ function etape2(c_) {
   c_.aToi(carte, [
     { titre: 'À toi : la décharge', enonce: `<p>Décharge : ${dd(uC)} + ${fr(uC, 'τ')} = 0, avec ${uC}(0) = E = ${fmt(E, 1)} V. On propose ${uC} = A ${E_T} + B.</p>`,
       parties: [
-        { type: 'choix', q: 'On remplace dans l\'équation. On obtient :', melanger: false, colonne: true,
+        { type: 'choix', q: 'On remplace dans l\'équation. On obtient :', colonne: true,
           options: [o('ok', `${fr('B', 'τ')} = 0`), o('E', `${fr('B', 'τ')} = ${fr('E', 'τ')}`), o('A', `${fr('A', 'τ')} = 0`)], bonne: 'ok',
           indices: { E: 'Le second membre de l\'équation de la décharge est 0.', A: `Les termes en A ${E_T} s'annulent : −A/τ e<sup>−t/τ</sup> + A/τ e<sup>−t/τ</sup> = 0.` },
           solution: demo([`−${fr('A', 'τ')} ${E_T} + ${fr(`A ${E_T} + B`, 'τ')} = 0`, `⟺ ${fr('B', 'τ')} = 0`]) },

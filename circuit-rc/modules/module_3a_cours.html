@@ -64,15 +64,15 @@ function etape1(c_) {
       ${demo(['τ = RC', '= 10 × 10<sup>3</sup> × 100 × 10<sup>−6</sup>', '= 1,0 s', '> l\'équation s\'écrit :', `${dd(uC)} + ${fr(uC, '1,0')} = 0`, `> soit ${dd(uC)} + ${uC} = 0 (en unités SI).`])}`)}`);
   c_.aToi(carte, [
     { titre: 'Refais la démonstration', parties: [
-      { type: 'choix', q: 'Dans le circuit de décharge, on fait le tour de la maille orientée. La loi des mailles s\'écrit :', melanger: false, colonne: true,
+      { type: 'choix', q: 'Dans le circuit de décharge, on fait le tour de la maille orientée. La loi des mailles s\'écrit :', colonne: true,
         options: [o('ok', `−${uR} − ${uC} = 0`), o('E', `E − ${uR} − ${uC} = 0`), o('moins', `−${uR} + ${uC} = 0`)], bonne: 'ok',
         indices: { E: 'Pendant la décharge, il n\'y a pas de générateur dans le circuit.', moins: `La flèche de ${uC} est dans le sens inverse de la boucle : elle est comptée avec un signe −.` },
         solution: `<p>${uR} et ${uC} sont dans le sens inverse de la boucle : −${uR} − ${uC} = 0, soit ${uC} + ${uR} = 0.</p>` },
-      { type: 'choix', q: `Avec ${uR} = R i et i = C ${dd(uC)}, on obtient :`, melanger: false, colonne: true,
+      { type: 'choix', q: `Avec ${uR} = R i et i = C ${dd(uC)}, on obtient :`, colonne: true,
         options: [o('ok', `${dd(uC)} + ${fr(uC, 'RC')} = 0`), o('RC', `${dd(uC)} + RC ${uC} = 0`), o('sur', `${dd(uC)} + ${fr('R', 'C')} ${uC} = 0`)], bonne: 'ok',
         indices: { RC: `${uC} + RC ${dd(uC)} = 0 : on divise par RC, donc ${uC} est divisée par RC.`, sur: `${uR} = R i = RC ${dd(uC)} : c'est le produit RC qui apparaît.` },
         solution: demo([`${uC} + RC ${dd(uC)} = 0`, `⟺ ${dd(uC)} + ${fr(uC, 'RC')} = 0`]) },
-      { type: 'choix', q: 'τ = RC s\'exprime en :', melanger: false, options: [o('s', 'secondes'), o('ohm', 'ohms'), o('F', 'farads'), o('sans', 'sans unité')], bonne: 's',
+      { type: 'choix', q: 'τ = RC s\'exprime en :', options: [o('s', 'secondes'), o('ohm', 'ohms'), o('F', 'farads'), o('sans', 'sans unité')], bonne: 's',
         indice: `${dd(uC)} est en V·s<sup>−1</sup> ; ${fr(uC, 'RC')} a la même unité, et ${uC} est en V.`,
         solution: demo([`> ${fr(uC, 'RC')} est en V·s<sup>−1</sup> ;`, `> ${uC} est en V ;`, `> donc RC est en s.`]) }] },
   ]);

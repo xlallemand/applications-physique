@@ -126,25 +126,25 @@ function etape3(c_) {
   const decharge = hasard([true, false]);
   c_.aToi(carte, [
     { titre: 'Pendant la charge ou la décharge', parties: [
-      { type: 'choix', q: `Pendant la ${decharge ? 'décharge' : 'charge'} du condensateur, ${uC} ${decharge ? 'diminue' : 'augmente'}. L'intensité i du courant qui arrive sur le condensateur est :`, melanger: false,
+      { type: 'choix', q: `Pendant la ${decharge ? 'décharge' : 'charge'} du condensateur, ${uC} ${decharge ? 'diminue' : 'augmente'}. L'intensité i du courant qui arrive sur le condensateur est :`,
         options: [o('non', 'non nulle'), o('nul', 'nulle')], bonne: 'non',
         indices: { nul: `i = C ${dd(uC)} : ${uC} varie, sa dérivée n'est pas nulle.` },
         solution: `<p>${uC} varie : ${dd(uC)} ≠ 0, donc i = C ${dd(uC)} ≠ 0. Un courant circule pendant la ${decharge ? 'décharge' : 'charge'}.</p>` }] },
     { titre: 'Décharge terminée', enonce: `${CRC.schema(CRC.circuit('decharge', { i: true, uR: true, uC: true, ferme: true, maille: true }), { aria: 'Circuit de décharge fléché, maille orientée dans le sens horaire' })}
         <p>Longtemps après la fermeture de K, le condensateur est déchargé : régime permanent.</p>`,
       parties: [
-        { type: 'choix', q: 'Sur le schéma, on peut remplacer le condensateur par :', melanger: false, colonne: true,
+        { type: 'choix', q: 'Sur le schéma, on peut remplacer le condensateur par :', colonne: true,
           options: [o('ouv', 'un interrupteur ouvert'), o('fil', 'un fil (interrupteur fermé)'), o('R', 'une résistance')], bonne: 'ouv',
           indices: { fil: `En régime permanent, ${uC} est constante : i = C ${dd(uC)} = 0. Aucun courant ne traverse le condensateur.`, R: `En régime permanent, i = 0 : aucun courant ne traverse le condensateur.` },
           solution: `<p>${uC} constante : i = 0, le condensateur se comporte comme un interrupteur ouvert.</p>` },
-        { type: 'choix', q: `Avec la loi d'Ohm (${uR} = R i) et la loi des mailles, ${uC} vaut alors :`, melanger: false,
+        { type: 'choix', q: `Avec la loi d'Ohm (${uR} = R i) et la loi des mailles, ${uC} vaut alors :`,
           options: [o('0', '0'), o('E', 'E (tension de charge initiale)')], bonne: '0',
           indices: { E: `i = 0, donc ${uR} = 0 ; la loi des mailles −${uR} − ${uC} = 0 donne ${uC} = 0.` },
           solution: demo([`${uR} = R i`, '= 0', '> loi des mailles :', `−${uR} − ${uC} = 0`, `⟺ ${uC} = −${uR}`, '= 0', '> le condensateur est déchargé.']) }] },
     { titre: 'Un circuit à deux mailles', enonce: `${CRC.schema(CRC.circuit('echelle', { E: true, i: true, u: true, C3: true, mailles: true, R1: 'R₁', R2: 'R₂' }), { aria: 'Circuit à deux mailles : source E, R1 en série, puis R2 et le condensateur C en parallèle ; mailles orientées dans le sens horaire' })}
         <p>E = ${fmt(E)} V ; R<sub>1</sub> = ${kO(R1)} ; R<sub>2</sub> = ${kO(R2)}. Le condensateur est chargé : régime permanent.</p>`,
       parties: [
-        { type: 'choix', q: 'Que vaut l\'intensité i<sub>2</sub> dans la branche du condensateur ?', melanger: false,
+        { type: 'choix', q: 'Que vaut l\'intensité i<sub>2</sub> dans la branche du condensateur ?',
           options: [o('0', '0'), o('i', 'i'), o('i1', 'i<sub>1</sub>')], bonne: '0',
           indices: { i: 'En régime permanent, le condensateur se comporte comme un interrupteur ouvert.', i1: 'En régime permanent, le condensateur se comporte comme un interrupteur ouvert.' },
           solution: `<p>Régime permanent : le condensateur est un interrupteur ouvert, i<sub>2</sub> = 0. D'après la loi des nœuds, i = i<sub>1</sub> : R<sub>1</sub> et R<sub>2</sub> sont traversées par le même courant.</p>

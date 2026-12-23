@@ -80,7 +80,7 @@ function permanent() {
   const circ = CRC.circuit(charge ? 'charge' : 'decharge', { E: true, i: true, uR: true, uC: true, ferme: true, maille: true });
   return { theme: 'Régime permanent', enonce: `${CRC.schema(circ, { aria: (charge ? 'Circuit de charge' : 'Circuit de décharge') + ' fléché, maille orientée dans le sens horaire' })}
       <p>${charge ? `Le générateur a une tension E = ${cs(E, 2)} V ; le condensateur était déchargé` : `Le condensateur était chargé sous E = ${cs(E, 2)} V`}. Longtemps après la fermeture de K, on atteint le régime permanent.</p>`,
-    parties: [fq.choix(`En régime permanent, ${uC} est constante. L'intensité i vaut :`, [o('0', '0 : le condensateur se comporte comme un interrupteur ouvert'), o('max', 'sa valeur maximale'), o('E', 'E / R')], '0', { melanger: false, colonne: true,
+    parties: [fq.choix(`En régime permanent, ${uC} est constante. L'intensité i vaut :`, [o('0', '0 : le condensateur se comporte comme un interrupteur ouvert'), o('max', 'sa valeur maximale'), o('E', 'E / R')], '0', { colonne: true,
         indice: `i = C ${dd(uC)} et ${uC} est constante.`, solution: `<p>${uC} constante : ${dd(uC)} = 0, donc i = 0. Le condensateur se comporte comme un interrupteur ouvert.</p>` }),
       nb(`Avec la loi d'Ohm et la loi des mailles, calcule ${uC} en régime permanent.`, `${uC} =`, charge ? E : 0, 'V', { rel: null, tol: .01, calc: false, cs: null,
         diag: v => (charge ? `i = 0 donc ${uR} = 0 ; la loi des mailles E − ${uR} − ${uC} = 0 donne ${uC}.` : `i = 0 donc ${uR} = 0 ; la loi des mailles −${uR} − ${uC} = 0 donne ${uC}.`),
@@ -88,7 +88,7 @@ function permanent() {
 }
 function signeI() {
   const [cas, b] = hasard([[`${uC} augmente`, 'pos'], [`${uC} diminue`, 'neg'], [`${uC} reste constante`, 'nul']]);
-  return { theme: 'Signe de i', parties: [fq.choix(`i est fléchée vers l'armature q, ${uC} en convention récepteur. Si ${cas}, l'intensité i est :`, [o('pos', 'positive'), o('neg', 'négative'), o('nul', 'nulle')], b, { melanger: false,
+  return { theme: 'Signe de i', parties: [fq.choix(`i est fléchée vers l'armature q, ${uC} en convention récepteur. Si ${cas}, l'intensité i est :`, [o('pos', 'positive'), o('neg', 'négative'), o('nul', 'nulle')], b, { 
     indice: `i = C ${dd(uC)} a le signe de la dérivée de ${uC}.`,
     solution: `<p>i = C ${dd(uC)} : ${b === 'pos' ? 'dérivée positive, i > 0 (charge)' : b === 'neg' ? 'dérivée négative, i < 0 (décharge)' : 'dérivée nulle, i = 0 (interrupteur ouvert)'}.</p>` })] };
 }
@@ -99,7 +99,7 @@ function effet() {
     ['On remplace l\'air (ε<sub>0</sub>) par un isolant de permittivité 3 ε<sub>0</sub>. La capacité est :', '3', 'C est proportionnelle à ε.'],
     ['On rapproche les armatures : ℓ est divisée par 3. La capacité est :', '3', 'ℓ est au dénominateur : si ℓ est divisée par 3, C est multipliée par 3.'],
     ['On double S et on double ℓ. La capacité est :', '1', 'S double (C × 2), ℓ double (C ÷ 2) : les deux effets se compensent.']]);
-  return { theme: 'C = εS/ℓ', parties: [fq.choix(txt + ' (C = εS/ℓ)', [o('2', '× 2'), o('0.5', '÷ 2'), o('3', '× 3'), o('1', 'inchangée')], b, { melanger: false, indice: ind, solution: `<p>${ind}</p>` })] };
+  return { theme: 'C = εS/ℓ', parties: [fq.choix(txt + ' (C = εS/ℓ)', [o('2', '× 2'), o('0.5', '÷ 2'), o('3', '× 3'), o('1', 'inchangée')], b, { indice: ind, solution: `<p>${ind}</p>` })] };
 }
 function calculC() {
   const [Scm, lmm, k, iso] = hasard([[50, 0.10, 1, 'd\'air'], [10, 0.020, 3, 'd\'un plastique de permittivité 3 ε<sub>0</sub>'], [400, 1.0, 80, 'd\'eau (ε = 80 ε<sub>0</sub>)'], [2, 0.010, 1, 'd\'air']]);

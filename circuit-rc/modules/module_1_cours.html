@@ -191,7 +191,7 @@ function etape4(c_) {
         { type: 'nombre', q: `Maille 2 : calcule ${R3}.`, label: `${R3} =`, valeur: E2 - u1, tol: .01, unite: 'V', signe: false,
           diag: () => `Fais le tour de la maille 2 : ${R2} est dans le sens de la boucle (+), ${R3} dans le sens inverse (−).`,
           solution: demo([`> ${R2} dans le sens de la boucle (+) ; ${R3} dans le sens inverse (−) :`, `${R2} − ${R3} = 0`, `⟺ ${R3} = ${R2}`, `= ${c(fmt(E2 - u1, 1) + ' V')}`, '> Deux dipôles en dérivation ont la même tension.']) }] },
-    { titre: 'Visualiser l\'intensité', parties: [{ type: 'choix', q: 'Pour visualiser l\'intensité i à l\'oscilloscope, on branche la voie CH1 aux bornes :', melanger: false,
+    { titre: 'Visualiser l\'intensité', parties: [{ type: 'choix', q: 'Pour visualiser l\'intensité i à l\'oscilloscope, on branche la voie CH1 aux bornes :',
       options: [o('R', 'de la résistance'), o('C', 'du condensateur'), o('G', 'du générateur')], bonne: 'R',
       indices: { C: `La tension aux bornes du condensateur n'est pas proportionnelle à i.`, G: 'La tension E du générateur est constante : elle ne suit pas i.' },
       solution: `<p>${uR} = R i : la tension aux bornes de la résistance est proportionnelle à i.</p>` }] },

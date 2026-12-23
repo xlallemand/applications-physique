@@ -63,11 +63,11 @@ function etape1(c_) {
       ${demo(['τ = RC', '= 1,0 × 10<sup>3</sup> × 220 × 10<sup>−6</sup>', '= 0,22 s', '> l\'équation s\'écrit :', `${dd(uC)} + ${fr(uC, '0,22')} = ${fr('12', '0,22')}`, `> soit ${dd(uC)} + 4,5 ${uC} = 55 (en unités SI).`])}`)}`);
   c_.aToi(carte, [
     { titre: 'Refais la démonstration', parties: [
-      { type: 'choix', q: 'Dans le circuit de charge, on fait le tour de la maille orientée. La loi des mailles s\'écrit :', melanger: false, colonne: true,
+      { type: 'choix', q: 'Dans le circuit de charge, on fait le tour de la maille orientée. La loi des mailles s\'écrit :', colonne: true,
         options: [o('ok', `E − ${uR} − ${uC} = 0`), o('0', `−${uR} − ${uC} = 0`), o('moins', `E − ${uR} + ${uC} = 0`)], bonne: 'ok',
         indices: { 0: 'Le générateur est dans la maille : n\'oublie pas sa tension E.', moins: `La flèche de ${uC} est dans le sens inverse de la boucle : elle est comptée avec un signe −.` },
         solution: `<p>E est dans le sens de la boucle, ${uR} et ${uC} dans le sens inverse : E − ${uR} − ${uC} = 0, soit ${uC} + ${uR} = E.</p>` },
-      { type: 'choix', q: `Avec ${uR} = R i et i = C ${dd(uC)}, on obtient l'équation différentielle :`, melanger: false, colonne: true,
+      { type: 'choix', q: `Avec ${uR} = R i et i = C ${dd(uC)}, on obtient l'équation différentielle :`, colonne: true,
         options: [o('ok', `${dd(uC)} + ${fr(uC, 'RC')} = ${fr('E', 'RC')}`), o('E', `${dd(uC)} + ${fr(uC, 'RC')} = E`), o('0', `${dd(uC)} + ${fr(uC, 'RC')} = 0`)], bonne: 'ok',
         indices: { E: 'On divise <b>les deux membres</b> par RC : E aussi.', 0: 'C\'est l\'équation de la décharge : ici, il y a le générateur.' },
         solution: demo([`${uC} + RC ${dd(uC)} = E`, `⟺ ${dd(uC)} + ${fr(uC, 'RC')} = ${fr('E', 'RC')}`]) }] },
@@ -139,10 +139,10 @@ function etape3(c_) {
       ${demo(['> demi-période :', fr('T', '2') + ' = 0,50 s', '> et 5τ = 0,50 s :', `${c('le condensateur se charge et se décharge complètement à chaque demi-période')}`])}`)}`);
   c_.aToi(carte, [
     { titre: 'L\'interrupteur trois voies', parties: [
-      { type: 'choix', q: 'Pour décharger le condensateur, on bascule l\'interrupteur en position :', melanger: false,
+      { type: 'choix', q: 'Pour décharger le condensateur, on bascule l\'interrupteur en position :',
         options: [o('2', '2'), o('1', '1')], bonne: '2', indices: { 1: 'En position 1, le générateur est dans la maille : il charge le condensateur.' },
         solution: '<p>Position 2 : le générateur est hors du circuit, le condensateur se décharge dans R.</p>' },
-      { type: 'choix', q: `En créneaux, juste avant que e(t) repasse à 0, le condensateur est complètement chargé (${uC} = E). Ensuite :`, melanger: false, colonne: true,
+      { type: 'choix', q: `En créneaux, juste avant que e(t) repasse à 0, le condensateur est complètement chargé (${uC} = E). Ensuite :`, colonne: true,
         options: [o('dec', `${uC} décroît de E vers 0`), o('chute', `${uC} tombe tout de suite à 0`), o('reste', `${uC} reste égale à E`)], bonne: 'dec',
         indices: { chute: 'La tension aux bornes d\'un condensateur ne varie pas brusquement (i = C du/dt resterait infinie).', reste: 'Avec e = 0, le condensateur se décharge dans R, comme en position 2.' },
         solution: `<p>e = 0 : décharge, ${uC} = E e<sup class="crc-exp">−t/τ</sup> décroît de E vers 0.</p>` }] },

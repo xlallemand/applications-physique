@@ -66,7 +66,7 @@ function etape1(c_) {
   const bonne = Math.abs(k - 1) < 1e-9 ? '1' : Math.abs(k - 1 / 3) < 1e-6 ? '0.333' : String(k);
   const fois = n => (n === 1 ? 'inchangée' : `multipliée par ${n}`);
   c_.aToi(carte, [
-    { titre: 'Effet de S et de ℓ', parties: [{ type: 'choix', q: `On ${kS === 1 ? 'garde la même surface S' : `multiplie la surface S par ${kS}`} et on ${kL === 1 ? 'garde la même distance ℓ' : `multiplie la distance ℓ par ${kL}`}. La capacité est :`, melanger: false,
+    { titre: 'Effet de S et de ℓ', parties: [{ type: 'choix', q: `On ${kS === 1 ? 'garde la même surface S' : `multiplie la surface S par ${kS}`} et on ${kL === 1 ? 'garde la même distance ℓ' : `multiplie la distance ℓ par ${kL}`}. La capacité est :`,
       options: opts, bonne,
       indice: `C = εS/ℓ : C est proportionnelle à S et inversement proportionnelle à ℓ ; C est multipliée par ${kS} / ${kL}.`,
       solution: `<p>C est ${fois(kS)} par S, et divisée par ${kL} par ℓ : au total, ${bonne === '1' ? 'inchangée' : 'multipliée par ' + fmt(+k.toFixed(3))}.</p>` }] },

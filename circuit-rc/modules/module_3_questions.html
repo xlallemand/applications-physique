@@ -40,10 +40,10 @@ const r = (a, b) => a + Math.random() * (b - a);
 function mailles() {
   const charge = hasard([true, false]);
   return { theme: 'Loi des mailles et équation différentielle', enonce: CRC.schema(CRC.circuit(charge ? 'charge' : 'decharge', { E: true, i: true, uR: true, uC: true, charges: true, ferme: true, maille: true }), { aria: (charge ? 'Circuit de charge fléché' : 'Circuit de décharge fléché') + ', maille orientée dans le sens horaire' }),
-    parties: [fq.choix('1. On fait le tour de la maille orientée. La loi des mailles s\'écrit :', [o('E', `E − ${uR} − ${uC} = 0`), o('0', `−${uR} − ${uC} = 0`), o('m', `${charge ? 'E ' : ''}− ${uR} + ${uC} = 0`)], charge ? 'E' : '0', { melanger: false,
+    parties: [fq.choix('1. On fait le tour de la maille orientée. La loi des mailles s\'écrit :', [o('E', `E − ${uR} − ${uC} = 0`), o('0', `−${uR} − ${uC} = 0`), o('m', `${charge ? 'E ' : ''}− ${uR} + ${uC} = 0`)], charge ? 'E' : '0', { 
       indice: charge ? 'Le générateur est dans la maille : E est dans le sens de la boucle (+), u<sub>R</sub> et u<sub>C</sub> dans le sens inverse (−).' : 'Il n\'y a pas de générateur : u<sub>R</sub> et u<sub>C</sub> sont dans le sens inverse de la boucle (−).',
       solution: `<p>${charge ? `E − ${uR} − ${uC} = 0, soit ${uC} + ${uR} = E` : `−${uR} − ${uC} = 0, soit ${uC} + ${uR} = 0`}.</p>` }),
-    fq.choix(`2. Avec la loi d'Ohm ${uR} = R i et i = C ${dd(uC)}, puis en divisant par RC = τ, on obtient :`, [o('E', `${dd(uC)} + ${fr(uC, 'τ')} = ${fr('E', 'τ')}`), o('0', `${dd(uC)} + ${fr(uC, 'τ')} = 0`), o('f', `${dd(uC)} + τ ${uC} = ${charge ? 'E τ' : '0'}`), o('e', `${dd(uC)} + ${fr(uC, 'τ')} = E`)], charge ? 'E' : '0', { melanger: false, colonne: true,
+    fq.choix(`2. Avec la loi d'Ohm ${uR} = R i et i = C ${dd(uC)}, puis en divisant par RC = τ, on obtient :`, [o('E', `${dd(uC)} + ${fr(uC, 'τ')} = ${fr('E', 'τ')}`), o('0', `${dd(uC)} + ${fr(uC, 'τ')} = 0`), o('f', `${dd(uC)} + τ ${uC} = ${charge ? 'E τ' : '0'}`), o('e', `${dd(uC)} + ${fr(uC, 'τ')} = E`)], charge ? 'E' : '0', { colonne: true,
       indice: `${uR} = R i = RC ${dd(uC)} ; on divise les deux membres par RC = τ : ${uC} est divisée par τ, et le second membre aussi.`,
       solution: demo([`${uC} + RC ${dd(uC)} = ${charge ? 'E' : '0'}`, `⟺ ${dd(uC)} + ${fr(uC, 'τ')} = ${charge ? fr('E', 'τ') : '0'}`]) })] };
 }
@@ -140,7 +140,7 @@ function effet() {
     ['On double la tension E du générateur. La durée de la charge est :', '1', 'τ = RC ne dépend pas de E : la charge dure aussi longtemps (u<sub>C</sub> monte jusqu\'à 2E).'],
     ['On double R et on divise C par 2. La durée de la charge est :', '1', 'τ = RC : (2R) × (C/2) = RC, inchangé.']]);
   const [Rk, Cmu] = hasard([[10, 47], [2.2, 1000], [100, 4.7]]), tau = Rk * Cmu * 1e-3;
-  return { theme: 'Durée de la charge', parties: [fq.choix(txt, [o('2', 'multipliée par 2'), o('0.5', 'divisée par 2'), o('1', 'inchangée')], b, { melanger: false, indice: ind, solution: `<p>${ind}</p>` }),
+  return { theme: 'Durée de la charge', parties: [fq.choix(txt, [o('2', 'multipliée par 2'), o('0.5', 'divisée par 2'), o('1', 'inchangée')], b, { indice: ind, solution: `<p>${ind}</p>` }),
     nb(`Avec R = ${fmt(Rk)} kΩ et C = ${fmt(Cmu)} µF, au bout de combien de temps la charge est-elle terminée (à plus de 99 %) ? (en secondes)`, 'Δt =', 5 * tau, 's', {
       diag: v => (proche(v, tau, .03) ? 'Au bout de τ, la charge n\'est faite qu\'à 63 % : il faut 5τ.' : 'Δt = 5τ = 5RC.'),
       solution: demo(['τ = RC', `= ${fmt(Rk)} × 10<sup>3</sup> × ${fmt(Cmu)} × 10<sup>−6</sup>`, `≈ ${cs(tau, 2)} s`, '> donc :', `5τ ≈ ${cs(5 * tau, 2)} s`]) })] };
