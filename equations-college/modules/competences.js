@@ -72,7 +72,7 @@
      ===================================================================== */
   const liste = [
     /* ---------------- Termes additifs ---------------- */
-    { id: 'TA1', famille: 'TA', niveau: 1, prerequis: [], titre: 'Résoudre x + a = b',
+    { id: 'TA1', famille: 'TA', niveau: 1, prerequis: [], titre: 'Résoudre x + a = b',
       regle: 'Une équation est une égalité. Elle reste vraie si on fait <b>la même opération à gauche et à droite du signe =</b>.',
       // principe illustré (fiche et rappel) : la même opération des deux côtés, puis le raccourci
       principe: [
@@ -133,7 +133,7 @@
       } },
 
     /* ---------------- Termes multiplicatifs ---------------- */
-    { id: 'MU1', famille: 'MU', niveau: 1, prerequis: [], titre: 'Résoudre ax = b',
+    { id: 'MU1', famille: 'MU', niveau: 1, prerequis: [], titre: 'Résoudre ax = b',
       regle: 'Une équation reste vraie si on <b>multiplie ou divise les deux membres par le même nombre</b> (non nul).',
       principe: [
         { etape: '1. On fait la même opération des deux côtés' },
@@ -195,7 +195,7 @@
       } },
 
     /* ---------------- Deux étapes ---------------- */
-    { id: 'DE1', famille: 'DE', niveau: 2, prerequis: ['TA1', 'MU1', 'MU2'], titre: 'Résoudre ax + b = c',
+    { id: 'DE1', famille: 'DE', niveau: 2, prerequis: ['TA1', 'MU1', 'MU2'], titre: 'Résoudre ax + b = c',
       regle: 'On isole x en <b>deux étapes</b> : d’abord on fait passer le nombre dans l’autre membre (il change de signe), ensuite on divise par le coefficient de x.',
       methode: '{ax + b = c} donne {ax = c − b}. Calcule {c − b}, puis divise les deux membres par a.',
       exemple: { consigne: 'Résous', depart: '3x + 5 = 20', lignes: ['3x = 20 − 5', '3x = 15', 'x = [15|3]', 'x = 5'] },
@@ -268,7 +268,7 @@
       } },
 
     /* ---------------- Parenthèses ---------------- */
-    { id: 'PA1', famille: 'PA', niveau: 3, prerequis: ['DE1'], titre: 'Développer : k(x + a) = b',
+    { id: 'PA1', famille: 'PA', niveau: 3, prerequis: ['DE1'], titre: 'Développer : k(x + a) = b',
       regle: 'Pour <b>développer</b> {k(a + b)}, on multiplie <b>chaque terme</b> de la parenthèse par k : {k(a + b) = ka + kb}.',
       methode: 'Développe le membre qui contient la parenthèse, puis résous comme d’habitude.',
       exemple: { consigne: 'Résous', depart: '3(x + 2) = 21', lignes: ['3x + 6 = 21', '3x = 21 − 6', '3x = 15', 'x = [15|3]', 'x = 5'] },
