@@ -400,7 +400,7 @@
                 recommencer : texte du bouton après la dernière tâche (retour à la première) ;
        tirer  : () → élément au hasard (fabrique) ; id(élément) : pour ne pas refaire le même ;
        tache(élément) → { titre, enonce, parties }, construite avec les réglages du moment ;
-       seuil  : tâches faites pour que l'atelier compte comme fait (page marquée faite, bilan affiché s'il y en a un) ;
+       seuil  : tâches réussies (réponse non affichée) pour que l'atelier compte comme fait (page marquée faite, bilan affiché s'il y en a un) ;
                 par défaut : toute la liste, ou 10 pour une fabrique ;
        suivant : texte du bouton (« Molécule suivante → »).
      Renvoie { refaire() (même élément, nouveaux réglages), nouvelle() (un autre élément) }.
@@ -495,16 +495,20 @@
         ${t.enonce ? `<div class="ph-enonce" style="margin-top:12px">${t.enonce}</div>` : ''}<div data-a="parties"></div><div class="er-actions" data-a="suite"></div>`;
       if (defiler) zone.scrollIntoView({ behavior: 'smooth', block: 'start' });
       question(zone.querySelector('[data-a="parties"]'), t, {
-        fin() {
+        fin(_, etat) {
           const st = etatAtelier(opts.cle), id = idDe(element);
-          if (!st.faits.includes(id)) st.faits.push(id);
-          if (!items && st.faits.length > 200) st.faits = st.faits.slice(-200);
-          st.total++;
-          ecrireAteliers(opts.cle, st);
-          if (st.total >= seuil) afficherBilan();
+          // seules les tâches réussies comptent (avec ou sans erreur), pas celles dont la réponse a été affichée
+          if (!etat.vue) {
+            if (!st.faits.includes(id)) st.faits.push(id);
+            if (!items && st.faits.length > 200) st.faits = st.faits.slice(-200);
+            st.total++;
+            ecrireAteliers(opts.cle, st);
+            if (st.total >= seuil) afficherBilan();
+          }
           const s = zone.querySelector('[data-a="suite"]');
           const dernier = opts.ordre && items.indexOf(element) === items.length - 1;
           s.innerHTML = `<button type="button" class="${dernier ? 'btn-secondary' : 'btn-primary'}">${dernier ? opts.recommencer || '↺ Recommencer depuis le début' : opts.suivant || 'Molécule suivante →'}</button>`;
+          if (etat.vue) s.insertAdjacentHTML('afterbegin', '<p class="er-petit" style="flex-basis:100%">Réponse affichée : cette tâche ne compte pas pour finir l\'atelier.</p>');
           s.querySelector('button').onclick = () => nouvelle(true);
           setTimeout(() => s.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
         },
