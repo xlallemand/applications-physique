@@ -171,7 +171,8 @@
       if (dir) {
         return question('PU1', niv, 'PU1:d' + n, 'Écris ' + p10(n) + ' en écriture décimale.', [
           nbP(p10(n) + ' =', v, { forme: 'dec', diag: r => {
-            if (r.v < 0) return 'Un exposant négatif ne donne pas un nombre négatif : ' + p10(n) + ' est positif, ' + (n < 0 ? 'plus petit que 1.' : '.');
+            if (r.v < 0) return n < 0 ? 'Un exposant négatif ne donne pas un nombre négatif : ' + p10(n) + ' est positif, plus petit que 1.'
+              : p10(n) + ' est un nombre positif : ' + (n ? nb(v) + ' a ' + n + ' zéro' + (n > 1 ? 's' : '') + '.' : 'il est égal à 1.');
             const R = Math.round(Math.log10(Math.abs(r.v)));
             if (r.v === 10 * n) return p10(n) + ' n’est pas 10 × ' + n + ' : ' + (n ? 'c’est le produit de ' + n + ' facteurs 10 : ' + Array(n).fill('10').join(' × ') + '.' : p10(0) + ' = 1.');
             if (R === -n && n) return 'Attention au signe de l’exposant : ' + (n > 0 ? 'positif, le nombre est grand.' : 'négatif, le nombre est plus petit que 1.');
