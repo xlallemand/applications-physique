@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "transferts-thermiques",
  "titre": "Audit : transferts thermiques",
  "date": "23/12/2026, branche TSpe",
- "resume": "<p>Cours solide : lien constant avec P = E / Δt, schéma de paroi à compléter, signe du flux bien expliqué, une explication par erreur presque partout. L'essentiel à reprendre : des résultats irréalistes présentés comme vrais et un dessin abîmé.</p><p><b>8 propositions</b> (TR-01 à TR-08). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>8 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>Contrôles : 15 pages sans erreur à 390 et 1280 px, 320 questions tirées dans chacune des 4 séries sans anomalie, typographie. Non testé : Safari sur iPhone.</p>",
  "verifie": [
   "Lecture du texte affiché par les 4 cours, les 4 séries, les 10 exercices et les 4 fiches, réponses et corrections comprises.",
   "Séries tirées 60 fois (600 questions par série) : la réponse affichée par la correction est toujours acceptée.",
@@ -21,11 +21,12 @@ window.AUDIT = {
    "prop": "Garder le calcul demandé par le manuel, puis ajouter à la correction : « Ce résultat est irréaliste : il suppose les deux faces du verre à 20 °C et −2 °C. En vrai, une couche d'air immobile de chaque côté limite le flux à environ 250 W. »",
    "ou": "modules/exercices.js, exercices 8 et 19",
    "page": "modules/module_5.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "0ed7d8b",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Exercices 8 et 19 : le calcul du manuel est gardé, suivi d'un « Attention » qui donne le flux réel (150 W et 250 W environ) et sa raison."
   },
   {
    "id": "TR-02",
@@ -37,11 +38,12 @@ window.AUDIT = {
    "prop": "Donner à l'ellipse la même couleur que la main.",
    "ou": "modules/tt.css (tt-md-main), tt.js",
    "page": "modules/module_1_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "eaf0bdb",
+   "avant": "captures/02.jpg",
+   "apres": "captures/02-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Le pouce a la même couleur que la main."
   },
   {
    "id": "TR-03",
@@ -53,11 +55,12 @@ window.AUDIT = {
    "prop": "Un encadré avec un exemple et un « À toi » dans le cours 4 (lire l'étiquette, diviser par S), une question dans la série 4, une ligne dans la fiche 4.",
    "ou": "module_4_cours.html, module_4_questions.html, fiche_4.html",
    "page": "modules/module_4_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "c46bb0e",
+   "avant": "captures/03.jpg",
+   "apres": "captures/03-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Cours 4, étape 5 « Lire l'étiquette d'un isolant » (étiquette dessinée, exemple, « À toi »), une question dans la série 4 et une ligne dans la fiche 4. La série garde 10 questions : les deux additions de résistances déjà données alternent."
   },
   {
    "id": "TR-04",
@@ -69,11 +72,12 @@ window.AUDIT = {
    "prop": "« Le rayonnement », « d'acier », « la tasse de café », « PMMA », « −248 K ».",
    "ou": "tt.js, module_1_questions.html, module_3_questions.html, exercices.js",
    "page": "modules/module_1_questions.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "5c44145",
+   "avant": "captures/04.jpg",
+   "apres": "captures/04-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« Le rayonnement », « d'acier », « la tasse de café », « PMMA », « −248 K »."
   },
   {
    "id": "TR-05",
@@ -85,11 +89,12 @@ window.AUDIT = {
    "prop": "14 K, 25 K et 3,0 W.",
    "ou": "tt.js (affichage), exercices.js",
    "page": "modules/module_1_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "ff345f4",
+   "avant": "captures/05.jpg",
+   "apres": "captures/05-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« 14 », « 25 » et « 3,0 » dans « Afficher la réponse », y compris dans les cours (moteur commun)."
   },
   {
    "id": "TR-06",
@@ -101,11 +106,12 @@ window.AUDIT = {
    "prop": "Mélanger les choix, sauf les listes ordonnées.",
    "ou": "modules/exercices.js",
    "page": "modules/module_5.html",
-   "commit": "",
+   "commit": "eb0df3f",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Choix mélangés, sauf les listes ordonnées."
   },
   {
    "id": "TR-07",
@@ -117,11 +123,12 @@ window.AUDIT = {
    "prop": "Garder les questions déjà faites dans le navigateur et proposer « Reprendre à la question n », comme dans « Mouvement dans un champ uniforme ».",
    "ou": "modules/module_5.html, moteur de questions",
    "page": "modules/module_5.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "9a46f88",
+   "avant": "captures/07.jpg",
+   "apres": "captures/07-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Un exercice commencé se reprend à la question où l'élève s'est arrêté."
   },
   {
    "id": "TR-08",
@@ -133,11 +140,13 @@ window.AUDIT = {
    "prop": "Correction automatique avec l'outil du dépôt, puis nouveau contrôle des pages affichées.",
    "ou": "tt.js, pages des modules, exercices.js",
    "page": "index.html",
-   "commit": "",
+   "commit": "71c0670",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Espaces insécables corrigées, contrôle des pages affichées."
   }
- ]
+ ],
+ "phase": "resultat"
 };
