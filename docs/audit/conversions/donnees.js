@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "conversions",
  "titre": "Audit : conversions",
  "date": "23/12/2026, branche TSpe",
- "resume": "<p>Les cours sont très bons : chaque erreur typique est reconnue et expliquée. Les séries, plus anciennes, sont en retard : elles donnent la même correction quelle que soit l'erreur, et tirent des unités qui n'existent pas dans la pratique.</p><p><b>8 propositions</b> (CV-01 à CV-08). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>8 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>Dans les séries, chaque erreur est expliquée comme dans le cours, avec des unités courantes et tous les préfixes.</p>",
  "verifie": [
   "Code des sept séries et des trois cours lu ; formules de conversion vérifiées (préfixes, carré, cube, litres, unités composées) : justes.",
   "Séries des préfixes, du niveau 3 et du carré et cube jouées à 390 px avec une réponse fausse, correction lue.",
@@ -23,10 +23,11 @@ window.AUDIT = {
    "ou": "index.html (verifyEx, verifyExSq, verifyExComp ; diagConv existe déjà)",
    "page": "index.html#niveau-1",
    "commit": "",
-   "avant": "",
-   "apres": "",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Même diagnostic que dans les cours, dans les six séries (à l'envers, oubli du × 2 ou × 3, signe, puissance du nombre oubliée, litres confondus avec les m³)."
   },
   {
    "id": "CV-02",
@@ -38,11 +39,12 @@ window.AUDIT = {
    "prop": "Tirer dans la liste d'unités courantes déjà écrite pour le cours (km, µA, MHz, hPa, cL…).",
    "ou": "index.html (genQ5, genQ6, genQ8 ; listes COURANTS et PAIRES)",
    "page": "index.html#niveau-4",
-   "commit": "",
+   "commit": "45ce87b",
    "avant": "",
    "apres": "",
    "choix": "modifier",
-   "commentaire": "il faut quand même être sûr de couvrir tous les préfixes"
+   "commentaire": "il faut quand même être sûr de couvrir tous les préfixes",
+   "fait": "Unités courantes pour chaque préfixe. Niveaux 1 à 3 : dix préfixes différents par série, le onzième passe en tête de la série suivante. Niveau 4 : les 11 préfixes sont dans chaque série."
   },
   {
    "id": "CV-03",
@@ -58,7 +60,8 @@ window.AUDIT = {
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "L'étape d'addition des puissances de 10 est affichée à tous les niveaux."
   },
   {
    "id": "CV-04",
@@ -70,11 +73,12 @@ window.AUDIT = {
    "prop": "Bouton grisé tant que les cinq cases ne sont pas remplies.",
    "ou": "index.html (checkDrag3)",
    "page": "index.html#prefixes",
-   "commit": "",
+   "commit": "9750b40",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Bouton grisé et phrase « Place les cinq préfixes pour vérifier. »"
   },
   {
    "id": "CV-05",
@@ -87,10 +91,11 @@ window.AUDIT = {
    "ou": "index.html (p10, showExFeedback, showExSqFeedback, showExCompFeedback)",
    "page": "index.html#ex-sq",
    "commit": "",
-   "avant": "",
-   "apres": "",
+   "avant": "captures/05.jpg",
+   "apres": "captures/05-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Correction du cours : (−2) entre parenthèses, vrai signe moins, une égalité par ligne, police du site."
   },
   {
    "id": "CV-06",
@@ -102,11 +107,12 @@ window.AUDIT = {
    "prop": "Défilement automatique jusqu'à la correction ; pavé masqué une fois la réponse validée ; interrupteur réduit à une petite ligne.",
    "ou": "index.html, assets (pavé numérique)",
    "page": "index.html#niveau-1",
-   "commit": "",
+   "commit": "292d4e3",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Défilement jusqu'à la correction, pavé retiré après la réponse, interrupteur sur une petite ligne."
   },
   {
    "id": "CV-07",
@@ -122,7 +128,8 @@ window.AUDIT = {
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« 1 200 » est lu 1200 ; « 3,7 » en exposant et les cases vides donnent un message sous les cases, la question n'est pas comptée."
   },
   {
    "id": "CV-08",
@@ -134,11 +141,13 @@ window.AUDIT = {
    "prop": "Guillemets « », lettres clés mises en couleur sans espace dans le mot, et correction automatique des espaces.",
    "ou": "index.html (astuces)",
    "page": "index.html#astuces",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "9057d2d fd8bf07 569900d",
+   "avant": "captures/08.jpg",
+   "apres": "captures/08-apres.jpg",
    "choix": "modifier",
-   "commentaire": "Pour la phrase Mon Micro N'a Pas froid, mettre les bons guillemets, sans modifier la phrase."
+   "commentaire": "Pour la phrase Mon Micro N'a Pas froid, mettre les bons guillemets, sans modifier la phrase.",
+   "fait": "« Mon Micro N'a Pas Froid » entre guillemets français, initiales en couleur, phrase inchangée ; 391 espaces corrigées."
   }
- ]
+ ],
+ "phase": "resultat"
 };
