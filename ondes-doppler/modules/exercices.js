@@ -17,8 +17,9 @@
        (432 Hz, 373 Hz) : on garde 340 m·s⁻¹, la valeur de l'énoncé ;
      ex. 13 : instants t = 0, t₁ (1er bip reçu), t₂ = T_E (2e bip émis),
        t₃ (2e bip reçu), comme le cours 3b (la correction note t₂ l'arrivée du
-       2e bip) ; 2. : comme la correction, on remplace t₃ − t₁ par T_E dans le
-       terme v_R (t₃ − t₁) / c (approximation, signalée) ;
+       2e bip) ; 2. : résultat exact, f_R = f_E (c + v_R) / (c − v_E), en accord
+       avec la relation générale de l'ex. 11 (la correction remplace t₃ − t₁ par
+       T_E, ce qui donne une autre formule) ;
      ex. 12 2. : la feuille donne v_E = V_S (1 − f_E / f_R) ; on donne f_R = f_E V_S / (V_S − v_E),
        comme partout dans l'application (formule du décalage fournie, v_E à isoler) ;
      ex. 15 3. : la correction écrit 4 340,27 Å au dénominateur au lieu de
@@ -292,12 +293,15 @@
             `= ${TE} − ${fr(vE + ' ' + TE, 'c')}`, `= ${TE} × ${fr('c − ' + vE, 'c')}`, `${fR} = ${fr('1', TR)}`, `= ${fE} × ${fr('c', 'c − ' + vE)}`])),
         choix('Quelle est l\'expression du décalage Doppler Δf = f<sub>R</sub> − f<sub>E</sub> ?', [['ok', `Δf = ${fE} × ${vE} / (c − ${vE})`], ['c', `Δf = ${fE} × c / (c − ${vE})`], ['m', `Δf = ${fE} × ${vE} / c`]], 'ok',
           demo([`Δf = ${fR} − ${fE}`, `= ${fE} × (${fr('c', 'c − ' + vE)} − 1)`, `= ${c_(fE + ' × ' + vE + ' / (c − ' + vE + ')')}`])),
-        choix(`2. Le récepteur avance aussi vers l'émetteur, à v<sub>R</sub>. Quel est alors le décalage Doppler ?`, [['ok', `Δf = ${fE} × (v<sub>R</sub> + ${vE}) / (c − v<sub>R</sub> − ${vE})`], ['m', `Δf = ${fE} × (${vE} − v<sub>R</sub>) / (c − ${vE})`], ['s', `Δf = ${fE} × ${vE} / (c − ${vE})`]], 'ok',
-          demo([`> R a avancé de v<sub>R</sub> ${t(1)} à la rencontre du 1<sup>er</sup> bip :`, `${t(1)} = ${fr('D − v<sub>R</sub> ' + t(1), 'c')}`,
-            `> 2<sup>e</sup> bip émis à ${t(2)} = ${TE} ; R a avancé de v<sub>R</sub> ${t(3)} :`, `${t(3)} = ${TE} + ${fr('D − v<sub>R</sub> ' + t(3) + ' − ' + vE + ' ' + TE, 'c')}`,
-            `${TR} = ${t(3)} − ${t(1)}`, `= ${TE} + ${fr('− v<sub>R</sub> (' + t(3) + ' − ' + t(1) + ') − ' + vE + ' ' + TE, 'c')}`, `> comme dans la correction, on remplace ${t(3)} − ${t(1)} par ${TE} dans le terme en v<sub>R</sub> (approximation, v<sub>R</sub> petite devant c) :`,
-            `${TR} ≈ ${TE} × ${fr('c − v<sub>R</sub> − ' + vE, 'c')}`, `${fR} = ${fE} × ${fr('c', 'c − v<sub>R</sub> − ' + vE)}`, `Δf = ${c_(fE + ' × (v<sub>R</sub> + ' + vE + ') / (c − v<sub>R</sub> − ' + vE + ')')}`,
-            `> Remarque : dans le référentiel du récepteur, l'émetteur s'approche à ${vE} + v<sub>R</sub> : on remplace ${vE} par ${vE} + v<sub>R</sub> dans la formule du 1.`])),
+        choix(`2. Le récepteur avance aussi vers l'émetteur, à v<sub>R</sub>. Quel est alors le décalage Doppler ?`, [['ok', `Δf = ${fE} × (v<sub>R</sub> + ${vE}) / (c − ${vE})`], ['m', `Δf = ${fE} × (${vE} − v<sub>R</sub>) / (c − ${vE})`], ['s', `Δf = ${fE} × ${vE} / (c − ${vE})`]], 'ok',
+          demo([`> quand R reçoit le 1<sup>er</sup> bip, il a avancé de v<sub>R</sub> ${t(1)} :`, `${t(1)} = ${fr('D − v<sub>R</sub> ' + t(1), 'c')}`,
+            `> le 2<sup>e</sup> bip est émis à ${TE} ; quand R le reçoit, il a avancé de v<sub>R</sub> ${t(3)} :`, `${t(3)} = ${TE} + ${fr('D − ' + vE + ' ' + TE + ' − v<sub>R</sub> ' + t(3), 'c')}`,
+            `> période reçue : ${TR} = ${t(3)} − ${t(1)}`, `${TR} = ${TE} − ${fr(vE + ' ' + TE, 'c')} − ${fr('v<sub>R</sub> ' + TR, 'c')}`,
+            `${TR} × (1 + ${fr('v<sub>R</sub>', 'c')}) = ${TE} × (1 − ${fr(vE, 'c')})`,
+            `${TR} = ${TE} × ${fr('c − ' + vE, 'c + v<sub>R</sub>')}`,
+            `${fR} = ${fE} × ${fr('c + v<sub>R</sub>', 'c − ' + vE)}`, `Δf = ${fR} − ${fE}`, `= ${fE} × ${fr('c + v<sub>R</sub> − c + ' + vE, 'c − ' + vE)}`,
+            `= ${c_(fE + ' × ' + fr('v<sub>R</sub> + ' + vE, 'c − ' + vE))}`,
+            `> c'est la relation générale de l'exercice 11 : R avance vers E, donc sa vitesse y est comptée négativement.`])),
       ] },
 
     /* ================= Effet Doppler-Fizeau ================= */
