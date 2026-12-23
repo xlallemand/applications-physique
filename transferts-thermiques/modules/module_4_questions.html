@@ -18,14 +18,15 @@
 <script>
 /* ============================================================
    10 questions tirées au hasard : résistance totale de 2 ou 3 couches
-   (5), flux à travers un mur isolé (2), épaisseur d'isolant à ajouter
-   pour atteindre une résistance donnée (2), double vitrage (1).
+   (4), flux à travers un mur isolé (2), épaisseur d'isolant à ajouter
+   pour atteindre une résistance donnée (2), étiquette d'un isolant (1),
+   double vitrage (1).
    Les énoncés montrent le schéma de la paroi en couches (TT.paroi).
    Erreurs diagnostiquées : épaisseurs non converties en m, résistances
    multipliées, résistance d'une seule couche utilisée pour le flux,
    résistance du mur oubliée dans l'épaisseur d'isolant.
    ============================================================ */
-const { o, fq, fmt, fr, sci, cs, hasard, melanger, proche, paroiRemplie, noteFluxNeg } = TT;
+const { o, fq, fmt, fr, sci, cs, hasard, melanger, proche, paroiRemplie, noteFluxNeg, etiquette } = TT;
 const calc = h => `<p class="ph-calc">${h}</p>`;
 const c = h => `<span class="c">${h}</span>`;
 const r3 = v => +v.toPrecision(3);
@@ -134,6 +135,15 @@ const G4 = [
   },
 ];
 
+// étiquette d'un isolant : résistance surfacique (pour 1 m²), à diviser par S
+function etiq() {
+  const [nom, e, l, Re, S] = hasard([['Laine de verre', 200, .04, 5, 40], ['Laine de bois', 140, .035, 4, 10], ['Laine de roche', 100, .04, 2.5, 5], ['Polystyrène', 90, .03, 3, 12], ['Laine de verre', 120, .04, 3, 20]]);
+  return { theme: 'Étiquette d\'un isolant', enonce: `<p>On recouvre un mur de ${S} m<sup>2</sup> avec cet isolant :</p>${etiquette(nom, e, l, Re)}`,
+    parties: [fq.nombre('Quelle est la résistance thermique de cette couche d\'isolant ?', 'R =', Re / S, KW, { signe: false, rel: .01,
+      diag: v => proche(v, Re, .02) ? 'L\'étiquette est en m<sup>2</sup>·K·W<sup>−1</sup> : c\'est la valeur pour 1 m<sup>2</sup>. Tiens compte de la surface.' : proche(v, Re * S, .02) ? 'On <b>divise</b> par la surface.' : 'R = R<sub>étiquette</sub> / S, ou R = e / (λ × S).',
+      solution: calc(`R = ${fr('R<sub>étiquette</sub>', 'S')} = ${fr(fmt(Re), S)} = ${c(fmt(Re / S) + ' ' + KW)}`) + `<p>Même résultat avec R = e / (λ × S).</p>` })] };
+}
+
 /* ---------- Groupe 5 : double vitrage ---------- */
 const G5 = [
   function vitrage() {
@@ -147,13 +157,13 @@ const G5 = [
 
 // les 10 questions, dans l'ordre des thèmes (chacune tire ses propres valeurs)
 function tirage() {
-  return [G1[0](), G1[1](), G1[2](), G2[0](), G2[1](), G3[0](), G3[1](), G4[0](), G4[1](), G5[0]()];
+  return [hasard([G1[0], G2[1]])(), G1[1](), G1[2](), G2[0](), G3[0](), G3[1](), G4[0](), G4[1](), etiq(), G5[0]()];
 }
 
 TT.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 4 · QUESTIONS', titre: 'Parois composées',
-  intro: '<p class="er-contexte">10 questions tirées au hasard : résistance totale de 2 ou 3 couches, flux à travers un mur isolé, épaisseur d\'isolant à ajouter, double vitrage.</p>',
+  intro: '<p class="er-contexte">10 questions tirées au hasard : résistance totale de 2 ou 3 couches, flux à travers un mur isolé, épaisseur d\'isolant à ajouter, étiquette d\'un isolant, double vitrage.</p>',
   questions: tirage,
   revoir: { href: 'module_4_cours.html', label: 'Revoir le cours' },
   suite: { href: 'module_5.html', label: 'Module 5 : exercices du manuel →' },

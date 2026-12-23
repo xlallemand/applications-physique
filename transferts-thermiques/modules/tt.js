@@ -1019,9 +1019,14 @@
   const accueil = zone => window.SOM.accueil(zone);
   const marquer = info => window.SOM.marquer(info);
 
+  // étiquette d'un isolant : épaisseur e (mm), conductivité λ, résistance surfacique R (null : valeur effacée)
+  const etiquette = (nom, e, l, R) => `<div class="tt-etiq"><b>${nom}</b><span>Épaisseur <i>e = ${e} mm</i></span>` +
+    `<span>Conductivité <i>λ = ${fmt(l, 3)} W·m<sup>−1</sup>·K<sup>−1</sup></i></span>` +
+    `<span>Résistance <i>R = ${R == null ? '…' : fmt(R, 1)} m<sup>2</sup>·K·W<sup>−1</sup></i></span></div>`;
+
   window.TT = Object.assign(window.TT || {}, {
     MOINS, fmt, cs, sci, lire, proche, fr, unite, o, fq, el, secouer, melanger, hasard, entre, champ, PARTIES,
-    question, serie, confettis, fig, monter, outil, echelles, modes, MATERIAUX, slot, val, inc, paroi, partieSens, noteFluxNeg, noteDTNeg, schemaParoi, paroiRemplie,
+    question, serie, confettis, fig, monter, outil, echelles, modes, MATERIAUX, slot, val, inc, paroi, partieSens, noteFluxNeg, noteDTNeg, schemaParoi, paroiRemplie, etiquette,
     paroiExplo, partieParoi, outilParoi, PLAN, menu, accueil, marquer,
   });
 })();

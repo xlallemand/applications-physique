@@ -31,13 +31,14 @@
    R = R1 + R2 + R3 (couches accolées, même surface S) ; méthode avec
    le schéma de paroi en couches (TT.schemaParoi : l'élève place e, λ,
    les températures et S par glisser-déposer, puis choisit le sens du
-   flux) ; double vitrage ; épaisseur d'isolant à ajouter.
+   flux) ; double vitrage ; épaisseur d'isolant à ajouter ; étiquette d'un isolant
+   (résistance surfacique e / λ, à diviser par S).
    Erreurs diagnostiquées : épaisseurs non converties en m, résistances
    multipliées au lieu d'être additionnées, R visée non diminuée des
    résistances déjà présentes.
    ============================================================ */
 const { fmt, sci, hasard, exemple } = COURS;
-const { fr, proche, o, cs, paroi, paroiRemplie, schemaParoi, partieSens, val, noteFluxNeg } = TT;
+const { fr, proche, o, cs, paroi, paroiRemplie, schemaParoi, partieSens, val, noteFluxNeg, etiquette } = TT;
 // « de l'intérieur », « vers le grenier »… (remarque d'un flux négatif)
 const de_ = n => (n === 'pièce' ? 'de la pièce' : n === 'grenier' ? 'du grenier' : 'de l\'' + n);
 const vers_ = n => (n === 'pièce' ? 'vers la pièce' : n === 'grenier' ? 'vers le grenier' : 'vers l\'' + n);
@@ -165,19 +166,45 @@ function etape4(c_) {
   return carte;
 }
 
+/* ---------- 5. L'étiquette d'un isolant ---------- */
+function etape5(c_) {
+  const carte = c_.carte('5. Lire l\'étiquette d\'un isolant');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Le fabricant ne connaît pas la surface de ton mur. Il indique donc une résistance <b>pour 1 m<sup>2</sup></b>, la résistance thermique <b>surfacique</b> : elle s'exprime en m<sup>2</sup>·K·W<sup>−1</sup> (souvent écrit m<sup>2</sup>·K/W).</p>
+      <div class="cle"><p class="crs-formule">R<sub>étiquette</sub> = ${fr('e', 'λ')} &nbsp;·&nbsp; R = ${fr('R<sub>étiquette</sub>', 'S')}</p>
+        <p>L'<b>unité</b> dit laquelle des deux tu lis : m<sup>2</sup>·K·W<sup>−1</sup> sur l'étiquette, K·W<sup>−1</sup> pour la paroi. Plus R<sub>étiquette</sub> est grande, plus la couche isole.</p></div>
+    </div>
+    ${exemple(`<p>On pose cet isolant sur un mur de 20 m<sup>2</sup> :</p>
+      ${etiquette('Laine de verre', 120, .04, 3)}
+      <p class="crs-calc">R<sub>étiquette</sub> = ${fr('0,120', '0,040')} = 3,0 m<sup>2</sup>·K·W<sup>−1</sup> : c'est bien la valeur imprimée.<br>
+      R = ${fr('R<sub>étiquette</sub>', 'S')} = ${fr('3,0', '20')} = <span class="c">0,15 K·W<sup>−1</sup></span></p>`)}`);
+  const [nom, e, l, Re, S] = hasard([['Laine de verre', 200, .04, 5, 40], ['Laine de bois', 140, .035, 4, 10], ['Laine de roche', 100, .04, 2.5, 5], ['Polystyrène', 90, .03, 3, 12]]);
+  c_.aToi(carte, [
+    { titre: 'Une étiquette', enonce: `<p>On isole un mur de ${S} m<sup>2</sup> avec ce produit :</p>${etiquette(nom, e, l, null)}`,
+      parties: [{ type: 'nombre', q: 'La valeur de R est effacée. Retrouve-la avec e et λ.', label: 'R<sub>étiquette</sub> =', valeur: Re, unite: 'm<sup>2</sup>·K·W<sup>−1</sup>', signe: false, rel: .01,
+          diag: v => proche(v, Re * 1000, .02) ? `L'épaisseur doit être en mètres : ${e} mm = ${fmt(e / 1000)} m.` : proche(v, Re / S, .02) ? 'La surface du mur n\'intervient pas encore : R<sub>étiquette</sub> = e / λ.' : proche(v, 1 / Re, .02) ? 'Rapport inversé : R<sub>étiquette</sub> = e / λ.' : 'R<sub>étiquette</sub> = e / λ, avec e en m.',
+          solution: `<p class="crs-calc">R<sub>étiquette</sub> = ${fr('e', 'λ')} = ${fr(fmt(e / 1000), fmt(l))} = ${c(fmt(Re) + ' m<sup>2</sup>·K·W<sup>−1</sup>')}</p>` },
+        { type: 'nombre', q: `Calcule la résistance thermique de la couche posée sur les ${S} m<sup>2</sup>.`, label: 'R =', valeur: Re / S, unite: KW, signe: false, rel: .01,
+          diag: v => proche(v, Re * S, .02) ? 'On <b>divise</b> par la surface : un grand mur laisse passer plus d\'énergie, sa résistance est plus petite.' : proche(v, Re, .02) ? 'C\'est la valeur pour 1 m<sup>2</sup> : tiens compte de la surface du mur.' : 'R = R<sub>étiquette</sub> / S.',
+          solution: `<p class="crs-calc">R = ${fr('R<sub>étiquette</sub>', 'S')} = ${fr(fmt(Re), S)} = ${c(fmt(Re / S) + ' ' + KW)}</p>` }] },
+  ]);
+  return carte;
+}
+
 /* ---------- À retenir ---------- */
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
   c_.ajouter(carte, `<div class="cle"><p class="crs-formule">R = R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub> &nbsp;·&nbsp; R<sub>i</sub> = ${fr('e<sub>i</sub>', 'λ<sub>i</sub> × S')}</p><p>Couches accolées : même surface S ; on additionne les résistances, puis Φ = ΔT / R.</p></div>
     <div class="cle"><p>Méthode : schéma de la paroi (e et λ de chaque couche, températures, S) → chaque R<sub>i</sub> → R totale → Φ, du chaud vers le froid.</p></div>
-    <div class="cle"><p>Double vitrage : c'est la lame d'<b>air immobile</b> qui isole. Isolant à ajouter : R<sub>isolant</sub> = R visée − R des autres couches ; e = R<sub>isolant</sub> × λ × S.</p></div>
+    <div class="cle"><p>Double vitrage : c'est la lame d'<b>air immobile</b> qui isole. Isolant à ajouter : R<sub>isolant</sub> = R visée − R des autres couches ; e = R<sub>isolant</sub> × λ × S.</p></div>
+    <div class="cle"><p>Étiquette d'un isolant : R<sub>étiquette</sub> = e / λ en m<sup>2</sup>·K·W<sup>−1</sup> (pour 1 m<sup>2</sup>) ; pour la paroi, R = R<sub>étiquette</sub> / S en K·W<sup>−1</sup>.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_4_questions.html">Questions sur les parois composées →</a>
       <a class="btn-secondary" style="text-decoration:none" href="module_5.html">Module 5 : exercices du manuel</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_4.html">Fiche récapitulative</a></div>`);
   return carte;
 }
 
-new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, etape4, aRetenir]);
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, etape4, etape5, aRetenir]);
 TT.menu('module_4_cours');
 </script>
 </body>
