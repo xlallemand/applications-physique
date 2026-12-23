@@ -329,7 +329,7 @@
         equilibrer('C3H8', 'b) Écris l\'équation de combustion du propane : équilibre-la.', `<p class="co-eq">${equation('C3H8')}</p>`),
         valeur('c) Calcule la quantité de matière de propane ayant réagi.', `${n('C3H8')} =`, 200 / 44, 'mol', U_N,
           calc(`${n('C3H8')} = ${frac(m('C3H8'), Mf('C3H8'))} = ${frac('200 g', '(3 × 12 + 8) g/mol')} = ${frac('200', '44')} = ${c('4,55 mol')}`), { diag: diagN(200, 44) }),
-        valeur('d) En déduis la quantité de matière de dioxyde de carbone formé.', `${n('CO2')} =`, 3 * 200 / 44, 'mol', U_N,
+        valeur('d) Déduis-en la quantité de matière de dioxyde de carbone formé.', `${n('CO2')} =`, 3 * 200 / 44, 'mol', U_N,
           `<p>D'après la réaction : ${frac(n('CO2'), 3)} = ${frac(n('C3H8'), 1)}, donc</p>${calc(`${n('CO2')} = 3 × ${n('C3H8')} = 3 × 4,55 = ${c('13,6 mol')}`)}`,
           { diag: v => (egal(v, 200 / 44) ? 'Une molécule de propane donne 3 molécules de CO<sub>2</sub> : multiplie par 3.' : egal(v, 200 / 44 / 3) ? 'Il se forme 3 fois <b>plus</b> de CO<sub>2</sub> que de propane consommé.' : '') }),
         valeur('e) Détermine le pouvoir calorifique du propane.', 'PC =', 9.16 / 0.2, 'MJkg', ['MJkg', 'MJ', 'kg'],
