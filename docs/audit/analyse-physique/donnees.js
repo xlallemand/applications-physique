@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "analyse-physique",
  "titre": "Audit : méthodes physiques d'analyse",
  "date": "22/12/2026, branche TSpe",
- "resume": "<p>Les cours, les données et les corrections des 21 exercices sont justes, et chaque mauvaise réponse à choix a son explication. Trois défauts comptent : une question de la série 1 a deux réponses possibles et n'en accepte qu'une, plusieurs calculs refusent la valeur que l'application affiche elle-même comme bonne réponse, et une méthode juste est comptée fausse dans la série 4.</p><p><b>18 propositions</b> (AP-01 à AP-18). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>16 modifications réalisées</b>. Refusées, donc non appliquées : AP-12, AP-17. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture complète des 10 cours, des 4 séries, des 21 exercices, des 4 fiches, de l'atelier IR et du simulateur.",
   "22 pages ouvertes à 1280 px et 390 px : aucune erreur JavaScript, aucun débordement de la page.",
@@ -23,11 +23,12 @@ window.AUDIT = {
    "prop": "Prendre la propanone liquide (1 715 cm<sup>−1</sup>) à la place de la propanone gazeuse et retirer « C=O d'un acide » des choix dans ce cas, ou donner la formule de la molécule dans l'énoncé.",
    "ou": "série 1, question « Attribuer une bande »",
    "page": "modules/module_1_questions.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "157650f",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Série 1 : propanone liquide (1 715 cm⁻¹) sans « C=O d’un acide » dans les choix ; ester annoncé à 1 745."
   },
   {
    "id": "AP-02",
@@ -39,11 +40,12 @@ window.AUDIT = {
    "prop": "Accepter toujours la valeur arrondie au nombre de chiffres significatifs affiché, en plus de l'écart relatif. À corriger dans le moteur, pour tous les calculs à la fois.",
    "ou": "modules/ap.js (pNombre, pSci), cours 3b et 3c, série 3",
    "page": "modules/module_3c_cours.html",
-   "commit": "",
+   "commit": "7b2c90d",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Tout arrondi correct (2 chiffres significatifs au moins) est accepté, dans l’application et dans tous les cours du portail (moteur commun)."
   },
   {
    "id": "AP-03",
@@ -55,11 +57,12 @@ window.AUDIT = {
    "prop": "Remplacer ce choix par une vraie erreur (« Comparer directement A à 50 »), et présenter la comparaison des absorbances dans la solution, comme deuxième méthode.",
    "ou": "série 4 (Eau de puits), cours 4 (« À toi »)",
    "page": "modules/module_4_questions.html",
-   "commit": "",
+   "commit": "0aed9d2",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Série 4 et cours 4 : comparer les absorbances est montré comme une deuxième méthode juste."
   },
   {
    "id": "AP-04",
@@ -71,11 +74,12 @@ window.AUDIT = {
    "prop": "Garder la partie a) dans le premier problème seulement ; ajouter après le calcul une question « Conforme ? » avec l'écart relatif, et ajouter un tirage de sérum non conforme.",
    "ou": "série 4",
    "page": "modules/module_4_questions.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "367facd",
+   "avant": "captures/04.jpg",
+   "apres": "captures/04-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Série 4 : calcul, écart relatif, puis « conforme ou non ? » choisi par l’élève. Un sérum non conforme peut être tiré."
   },
   {
    "id": "AP-05",
@@ -87,11 +91,12 @@ window.AUDIT = {
    "prop": "Remplacer A = 0,63 par 0,60 (1,7 g·L<sup>−1</sup>, écart de 15 %), sans ambiguïté.",
    "ou": "série 4, problème 5",
    "page": "modules/module_4_questions.html",
-   "commit": "",
+   "commit": "6cfb8c5",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Diiode : A = 0,60 au lieu de 0,63."
   },
   {
    "id": "AP-06",
@@ -103,11 +108,12 @@ window.AUDIT = {
    "prop": "Compter 0 point si une étape a été corrigée, et écrire « Correction » au lieu de « C'est juste ».",
    "ou": "modules/exercices.js (complexe)",
    "page": "modules/module_5.html",
-   "commit": "",
+   "commit": "7d16825",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Exercices 16, 19 et 20 : 0 point et « Correction » dès qu’une étape a été affichée."
   },
   {
    "id": "AP-07",
@@ -119,11 +125,12 @@ window.AUDIT = {
    "prop": "Mélanger les choix à chaque essai. Garder l'ordre de ta feuille seulement pour les exercices 1 et 4 (phrases à deux choix) et le QCM de l'exercice 11.",
    "ou": "modules/exercices.js, série 1",
    "page": "modules/module_5.html",
-   "commit": "",
+   "commit": "444932a",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Choix mélangés dans les exercices et la série 1. Ordre gardé pour les phrases à deux choix et le QCM de l’exercice 11."
   },
   {
    "id": "AP-08",
@@ -135,11 +142,12 @@ window.AUDIT = {
    "prop": "Cocher la page quand au moins 4 défis sur 7 sont réussis. Pour la droite à la main, exiger que « Modéliser » n'ait pas été utilisé avant. Pour les inconnues, demander d'abord d'attribuer une bande utile.",
    "ou": "modules/atelier-ir.js, modules/sim-etalon.js",
    "page": "modules/module_1_simulation.html",
-   "commit": "",
+   "commit": "39d4ad8",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Page cochée à partir de 4 défis réussis. Droite à la main refusée si « Modéliser » a servi (il faut effacer les points). Inconnues : une bande utile à attribuer avant de choisir."
   },
   {
    "id": "AP-09",
@@ -151,11 +159,12 @@ window.AUDIT = {
    "prop": "Ouvrir la bulle sans jamais recouvrir les onglets, et la fermer quand on la touche.",
    "ou": "modules/atelier-ir.js (bulleLigne)",
    "page": "modules/module_1_simulation.html",
-   "commit": "",
+   "commit": "cfb7ffe",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "La bulle ne recouvre plus les onglets et se ferme quand on la touche."
   },
   {
    "id": "AP-10",
@@ -167,11 +176,12 @@ window.AUDIT = {
    "prop": "Ajouter une amine, un amide et un alcène à l'atelier (inconnue C), et les faire entrer dans les tirages « Attribuer une bande » et « Prévoir un spectre ».",
    "ou": "modules/ir.js, atelier IR, série 1",
    "page": "modules/module_1_simulation.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "7b84f00",
+   "avant": "captures/10.jpg",
+   "apres": "captures/10-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Inconnue C (propan-1-amine, propanamide, hex-1-ène) et huitième défi ; mêmes molécules dans la série 1. Bilan complété (N–H, C=C)."
   },
   {
    "id": "AP-11",
@@ -183,11 +193,12 @@ window.AUDIT = {
    "prop": "Ajouter au cours 2b une courte étape : lire λ<sub>max</sub>, comparer à un tableau de trois ou quatre espèces, conclure ; et une question du même type dans la série 2, à la place de « Pourquoi λ<sub>max</sub> ? », qui répète la question précédente.",
    "ou": "cours 2b, série 2, fiche 2",
    "page": "modules/module_2b_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "b251989",
+   "avant": "captures/11.jpg",
+   "apres": "captures/11-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Cours 2b, étape 1 : λmax comparée à un tableau de quatre colorants. Question du même type dans la série 2, ligne ajoutée à la fiche 2."
   },
   {
    "id": "AP-12",
@@ -215,11 +226,12 @@ window.AUDIT = {
    "prop": "Couper ces phrases en deux lignes (constat, puis conclusion), un calcul par ligne dans le cours 1a, et laisser les textes des tableaux passer à la ligne.",
    "ou": "cours 1a, 1b, 2b, 3b, fiche 4",
    "page": "modules/module_1b_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "deb5b27",
+   "avant": "captures/13.jpg",
+   "apres": "captures/13-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Cours 1a, 1b, 2b, 3b, 3c et fiches 1 à 4 : une étape par ligne, tableaux qui passent à la ligne. Seule la table IR complète, à cinq colonnes, défile encore."
   },
   {
    "id": "AP-14",
@@ -231,11 +243,12 @@ window.AUDIT = {
    "prop": "Écrire l'article avec chaque nom : « de l'éthanol », « de l'acide éthanoïque », « de la butanone », « du 3-hydroxybutanal ».",
    "ou": "série 1, question 10",
    "page": "modules/module_1_questions.html",
-   "commit": "",
+   "commit": "6f4730e",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« le spectre IR de l’éthanol », « de la butanone »…"
   },
   {
    "id": "AP-15",
@@ -247,11 +260,12 @@ window.AUDIT = {
    "prop": "Placer le titre au-dessus du cadre, à droite de la flèche de l'axe.",
    "ou": "modules/ir.js (svgIR)",
    "page": "modules/module_1b_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "8b3001a",
+   "avant": "captures/15.jpg",
+   "apres": "captures/15-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Titre de l’axe au-dessus du cadre, sur tous les spectres IR."
   },
   {
    "id": "AP-16",
@@ -263,11 +277,12 @@ window.AUDIT = {
    "prop": "Garder les questions déjà faites dans le navigateur et proposer « Reprendre à la question n ».",
    "ou": "module 5, modules/ap.js (serie)",
    "page": "modules/module_5.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "6403bbb",
+   "avant": "captures/16.jpg",
+   "apres": "captures/16-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Exercices et séries : « Reprendre à la question n » après un rechargement."
   },
   {
    "id": "AP-17",
@@ -295,11 +310,13 @@ window.AUDIT = {
    "prop": "Lancer la correction automatique, mettre une espace insécable dans la fonction qui écrit les nombres (AP.fmt), puis revérifier les pages affichées.",
    "ou": "toute l'application, modules/ap.js (fmt)",
    "page": "modules/module_1_questions.html",
-   "commit": "",
+   "commit": "4fd6412",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Espaces insécables corrigées, y compris dans les nombres à milliers."
   }
- ]
+ ],
+ "phase": "resultat"
 };

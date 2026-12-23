@@ -62,10 +62,10 @@ window.SUIVI = {
    "dossier": "analyse-physique",
    "titre": "Méthodes physiques d'analyse",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "AP",
-   "note": "Premier tour : 16 validées, 0 à modifier, 2 refusées",
-   "depart": "3a014a6"
+   "depart": "3a014a6",
+   "note": "16 modifications faites"
   },
   {
    "dossier": "transformations-acide-base",
