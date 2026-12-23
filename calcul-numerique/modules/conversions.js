@@ -209,7 +209,7 @@
   const denom = a => 'Ici, ' + a + ' n’a pas d’exposant négatif : il reste au numérateur.';
   const neg = (u, n) => u + ' est au dénominateur : il prend l’exposant ' + ent(n) + '.';
   const expo = (u, h, n) => 'L’exposant de ' + u + ' est ' + (-n) + ' dans ' + h + ' : il devient ' + ent(n) + '.';
-  const doubleInv = (u, h, n) => 'Deux inverses de trop : diviser par ' + s_(u, n) + ', c’est multiplier par ' + h + '. ' + s_(u, n) + ' s’écrit ' + h + ' au dénominateur.';
+  const doubleInv = (u, h, n) => 'Un inverse de trop : diviser par ' + s_(u, n) + ', c’est multiplier par ' + h + '. ' + s_(u, n) + ' s’écrit ' + h + ' au dénominateur.';
   const simple = (a, b) => [a + '/' + b, a + '·' + s_(b, -1), [[a + ' × ' + b, produit(a, b, -1)], [b + '/' + a, INV], ['1/(' + a + '·' + b + ')', denom(a)]],
     [[a + '·' + b, neg(b, -1)], [b + '·' + s_(a, -1), INV], [s_(a, -1) + '·' + b, INV]]];
   const ECR = [
@@ -337,10 +337,10 @@
       };
       // méthode 1 : la distance (1 m = 10⁻³ km) et la durée (1 s = 1/3 600 h), sans écriture décimale des conversions
       const m1 = versKmh
-        ? '<p><b>Méthode 1.</b> En 1 h = 3&nbsp;600 s, on parcourt ' + nb(x) + ' × 3&nbsp;600 m = ' + nb(x) + ' × 3&nbsp;600 × 10<sup>−3</sup> km = ' + nb(x) + ' × 3,6 km. Donc v ' + (exact ? '= ' : '≈ ') + nb(cible) + '&nbsp;' + kmh + '.</p>'
-        : '<p><b>Méthode 1.</b> ' + nb(x) + ' km = ' + nb(x) + ' × 10<sup>3</sup> m, parcourus en 1 h = 3&nbsp;600 s : v = ' + nb(x) + ' × 10<sup>3</sup> / 3&nbsp;600 m/s = ' + nb(x) + ' / 3,6 m/s ' + (exact ? '= ' : '≈ ') + nb(cible) + '&nbsp;' + ms + '.</p>';
-      const m2 = '<p><b>Méthode 2.</b> La valeur en km/h est la plus grande (marche : 1 m/s ≈ 4 km/h) : on ' + (versKmh ? 'multiplie' : 'divise') + ' par 3,6.</p>' +
-        calc(nb(x) + (versKmh ? ' × ' : ' / ') + '3,6 ' + (exact ? '= ' : '≈ ') + c(nb(cible) + '&nbsp;' + vers));
+        ? '<p><b>Méthode 1.</b> En 1 h = 3&nbsp;600 s, on parcourt ' + nb(x) + ' × 3&nbsp;600 m = ' + nb(x) + ' × 3&nbsp;600 × 10<sup>−3</sup> km = ' + nb(x) + ' × 3,6 km. Donc v ' + (exact ? '= ' : '≈ ') + nb(cible) + '&nbsp;' + kmh + '.</p>'
+        : '<p><b>Méthode 1.</b> ' + nb(x) + ' km = ' + nb(x) + ' × 10<sup>3</sup> m, parcourus en 1 h = 3&nbsp;600 s : v = ' + nb(x) + ' × 10<sup>3</sup> / 3&nbsp;600 m/s = ' + nb(x) + ' / 3,6 m/s ' + (exact ? '= ' : '≈ ') + nb(cible) + '&nbsp;' + ms + '.</p>';
+      const m2 = '<p><b>Méthode 2.</b> La valeur en km/h est la plus grande (marche : 1 m/s ≈ 4 km/h) : on ' + (versKmh ? 'multiplie' : 'divise') + ' par 3,6.</p>' +
+        calc(nb(x) + (versKmh ? ' × ' : ' / ') + '3,6 ' + (exact ? '= ' : '≈ ') + c(nb(cible) + '&nbsp;' + vers));
       return question('CV10', niv, 'CV10:' + x + versKmh, 'Convertis ' + nb(x) + '&nbsp;' + de + ' en ' + vers + (exact ? '.' : ', arrondi à 3 chiffres significatifs.'), [
         nbP(nb(x) + '&nbsp;' + de + ' =', cible, { apres: vers, rel: exact ? 1e-9 : 0.004, calc: niv > 1, diag })],
         m1 + m2,

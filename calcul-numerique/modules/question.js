@@ -211,7 +211,7 @@
         const g = el('div', 'cn-choix');
         g.setAttribute('role', 'group');
         p.options.forEach(o => {
-          const b = bouton('btn-secondary', o.label, () => {
+          const b = bouton('btn-secondary', '<span>' + o.label + '</span>', () => {   // un seul élément dans le bouton : exposants à leur place
             if (fini || b.disabled) return;
             if (o.id === p.bonne) { b.classList.add('cn-bon'); finir(true); return; }
             b.classList.add('cn-mauvais');
