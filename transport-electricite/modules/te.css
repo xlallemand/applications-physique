@@ -573,6 +573,9 @@ html.te-nav { scroll-padding-top: 66px; }
 
 /* tableau électrique : défile de côté sur un petit écran */
 .sch-tableau { display: block; width: 100%; min-width: 560px; height: auto; margin: 6px 0; }
+/* sur téléphone, le tableau est plus large que l'écran : l'annoncer */
+.sch-glisse { display: none; }
+@media (max-width: 660px) { .sch-glisse { display: block; margin: 8px 0 0 !important; font-size: .9rem; font-weight: 700; color: var(--accent-ink); } }
 .sch-tableau text { font-family: var(--font-sans); }
 
 /* rapport de transformation : fractions, celle des intensités (« à l'envers ») mise en valeur */

@@ -220,7 +220,7 @@
     o = o || {};
     const C = { encre: '#16181d', encre2: '#55585f', gris: '#e9e6df', bord: '#bdb6a8', blanc: '#ffffff', accent: '#5a3fc4', fond: '#f3f1ec' };
     const X0 = 34, MW = 63;                                   // début des rangées, largeur d'un module
-    let s = `<div class="te-defile"><svg class="sch-tableau" viewBox="0 0 700 ${o.reperes ? 404 : 364}" role="img" aria-label="Tableau électrique : chaque rangée commence par un interrupteur différentiel 30 mA, suivi des disjoncteurs des circuits">`;
+    let s = `<p class="sch-glisse">↔ Fais glisser le tableau pour voir tous les circuits.</p><div class="te-defile"><svg class="sch-tableau" viewBox="0 0 700 ${o.reperes ? 404 : 364}" role="img" aria-label="Tableau électrique : chaque rangée commence par un interrupteur différentiel 30 mA, suivi des disjoncteurs des circuits">`;
     s += `<rect x="8" y="8" width="684" height="348" rx="14" fill="${C.fond}" stroke="${C.bord}" stroke-width="2"/>`;
     // une rangée : différentiel (2 modules) puis disjoncteurs (1 module chacun)
     const rangee = (y, diff, disj) => {
