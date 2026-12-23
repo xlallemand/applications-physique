@@ -523,7 +523,9 @@ window.SUIVI = {
    "dossier": "calcul-numerique",
    "titre": "Calcul numérique",
    "groupe": "Autres applications",
-   "etape": "a-auditer"
+   "etape": "choix",
+   "prefixe": "CN",
+   "note": "9 propositions"
   },
   {
    "dossier": "classification-periodique",
