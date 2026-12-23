@@ -755,10 +755,10 @@ window.SUIVI = {
    "dossier": "incertitudes-1re",
    "titre": "Incertitudes de mesure (1re spé)",
    "groupe": "Autres applications",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "IP",
-   "note": "Premier tour : 3 validées, 0 à modifier, 0 refusées",
-   "depart": "929a1ba"
+   "depart": "929a1ba",
+   "note": "3 modifications"
   },
   {
    "dossier": "incertitudes-2de",
