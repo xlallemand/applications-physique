@@ -2,7 +2,7 @@
    Exercices du module 4 (application « Circuit RC ») : les exercices 1 à 17
    de la feuille, même ordre, même numérotation, puis le sujet de bac
    « L'airbag » (Amérique du Sud 2022, jour 2, exercice 1), lettre A, guidé
-   partie par partie avec la correction officielle.
+   partie par partie (sous) avec la correction officielle.
 
    Chaque exercice : { id, groupe, titre, desc, contexte (HTML), parties: [p] } ;
    chaque partie suit le format de CRC.PARTIES (modules/crc.js) avec p.q (question)
@@ -621,9 +621,10 @@
       contexte: `<p>Un airbag, ou coussin gonflable de sécurité, est une membrane ou enveloppe flexible dans laquelle un gaz est très rapidement injecté par une transformation chimique explosive pour gonfler l'enveloppe et ainsi amortir un choc.</p>
         <p>Les airbags sont principalement utilisés dans les automobiles pour protéger les passagers lors d'une collision et ainsi leur éviter une décélération excessive en percutant certains accessoires de la voiture.</p>
         <p><b>Donnée :</b> dans les expériences de laboratoire, l'accélération est souvent exprimée en g, correspondant à la valeur g = 9,81 m·s<sup>−2</sup>.</p>`,
-      parties: [
-        nombre(`<h3 class="cours-titre">Partie 1. Étude d'un circuit RC et application à un détecteur de choc</h3>
-          <p>Les airbags sont déclenchés par une chaîne électronique utilisant un capteur d'accélération, tel que l'accéléromètre MEMS (Micro-Electro-Mechanical-System). Le but de cette partie est de montrer qu'un MEMS se comporte comme un circuit RC.</p>
+      // trois parties indépendantes, ouvertes séparément
+      sous: [
+        { k: '1', titre: 'Étude d\'un circuit RC et application à un détecteur de choc', desc: 'Tension en créneaux, constante de temps, accéléromètre MEMS', parties: [
+        nombre(`<p>Les airbags sont déclenchés par une chaîne électronique utilisant un capteur d'accélération, tel que l'accéléromètre MEMS (Micro-Electro-Mechanical-System). Le but de cette partie est de montrer qu'un MEMS se comporte comme un circuit RC.</p>
           <p>On s'intéresse à la réponse d'un circuit RC soumis à un signal d'entrée u<sub>G</sub>(t) ayant la forme d'une tension en créneaux. Cette tension prend alternativement les valeurs E et 0 V, sa période est notée T.</p>
           <div class="crc-schemas"><div>${figCreneau()}</div><div>${schema(circuitAirbag(), 'Circuit RC soumis à la tension en créneaux u_G(t)')}</div></div><p class="crc-legende" style="text-align:center">Figure 1. Signal d'entrée u<sub>G</sub>(t) et schéma électrique du circuit</p>
           ${FIGA2()}<p class="crc-legende" style="text-align:center">Figure 2. Représentation temporelle simulée des tensions u<sub>G</sub>(t), u<sub>C</sub>(t) et u<sub>R</sub>(t)</p>
@@ -656,8 +657,9 @@
         nombre('2.3. (suite) Pour un accéléromètre dédié à la détection d\'un accident frontal, S = 27 mV/g. Calculer la variation de la tension de sortie pour une accélération de 40 g.', 'ΔV<sub>out</sub> =', EA.dV, 'V',
           demo(['ΔV<sub>out</sub> = S × a<sub>x</sub>', '= 27 mV/g × 40 g', '= 1 080 mV', '= 1,08 V']) + '<p>Pour une accélération de l\'ordre de g, la variation n\'est que de quelques dizaines de mV ; lors d\'un choc (40 g), elle est de l\'ordre du volt : le système peut déclencher l\'airbag.</p>',
           { rel: .03, cs: 3, diag: v => (proche(v, 1080, .03) ? 'Exprime la variation en volts.' : '') }),
-        nombre(`<h3 class="cours-titre">Partie 2. Étude d'un crash-test</h3>
-          <p>Un essai de choc (crash-test) consiste à projeter le véhicule testé à une vitesse donnée sur un obstacle massif, pour reconstituer les conditions d'un choc et mesurer les déformations du véhicule et les dommages causés aux passagers (remplacés par des mannequins).</p>
+        ] },
+        { k: '2', titre: 'Étude d\'un crash-test', desc: 'Vitesse à l\'impact, accélération de la tête', parties: [
+        nombre(`<p>Un essai de choc (crash-test) consiste à projeter le véhicule testé à une vitesse donnée sur un obstacle massif, pour reconstituer les conditions d'un choc et mesurer les déformations du véhicule et les dommages causés aux passagers (remplacés par des mannequins).</p>
           <p>Trois images issues de la vidéo d'un crash-test sont prises aux dates −24 ms, 0 et 96 ms ; l'impact a lieu à t = 0 et toutes les photos sont à la même échelle. Deux mires consécutives de la portière sont distantes de 25 cm. Les mesures faites sur les photos sont reportées ci-dessous.</p>${figCrash()}
           <p>1. Évaluer la vitesse de la voiture à son arrivée sur l'obstacle. Calcule d'abord la distance réelle d parcourue par l'avant de la voiture entre −24 ms et 0.</p>`, 'd =', EA.d, 'm',
           demo(['> échelle : 9,7 cm sur la photo ↔ 10 × 25 cm = 2,50 m', 'd = 1,6 × 2,50 / 9,7', `≈ ${fmt(EA.d, 2)} m`]), { rel: .04 }),
@@ -677,8 +679,9 @@
           <p>2.4. La probabilité d'apparition d'une commotion cérébrale est-elle importante pour un conducteur lors d'un choc similaire ?</p>`,
           [['oui', 'Oui : environ 52 g pendant environ 35 ms, c\'est dans la zone de forte probabilité.'], ['non', 'Non : 52 g pendant 35 ms est sous la courbe.']], 'oui',
           '<p>La forte accélération (≈ 52 g) dure de 80 à 115 ms, soit 35 ms. D\'après la figure 6, 52 g pendant 35 ms (le seuil est d\'environ 50 g pour cette durée) est dans la zone de forte probabilité de commotion cérébrale.</p>', { indices: { non: 'Pour une durée de 35 ms, le seuil lu sur la courbe est d\'environ 50 g : compare à 52 g.' }, colonne: true }),
-        grille(`<h3 class="cours-titre">Partie 3. Charge explosive</h3>
-          <p><b>Données :</b> M(NaN<sub>3</sub>) = 65,0 g·mol<sup>−1</sup> ; M(KNO<sub>3</sub>) = 101,1 g·mol<sup>−1</sup> ; P<sub>0</sub> = 101 kPa ; R = 8,31 J·mol<sup>−1</sup>·K<sup>−1</sup> ; T(K) = θ(°C) + 273.</p>
+        ] },
+        { k: '3', titre: 'Charge explosive', desc: 'Équations, quantités de matière et masses des réactifs', parties: [
+        grille(`<p><b>Données :</b> M(NaN<sub>3</sub>) = 65,0 g·mol<sup>−1</sup> ; M(KNO<sub>3</sub>) = 101,1 g·mol<sup>−1</sup> ; P<sub>0</sub> = 101 kPa ; R = 8,31 J·mol<sup>−1</sup>·K<sup>−1</sup> ; T(K) = θ(°C) + 273.</p>
           <p>Lorsqu'une accélération excessive est détectée, un mélange d'azoture de sodium (NaN<sub>3</sub>) et de nitrate de potassium (KNO<sub>3</sub>) contenu dans une cartouche est mis à feu. Il produit du diazote, gaz nécessaire au gonflage de l'airbag. La transformation, supposée totale, est modélisée par :</p>
           <p style="text-align:center">10 NaN<sub>3</sub>(s) + 2 KNO<sub>3</sub>(s) → 16 N<sub>2</sub>(g) + K<sub>2</sub>O(s) + 5 Na<sub>2</sub>O(s)</p>
           <p>1. L'équation d'état du gaz parfait s'écrit P V = n R T. Préciser l'unité de chaque grandeur.</p>`,
@@ -695,6 +698,7 @@
         nombre('4. Le volume des réactifs solides est 70 cm³. Calcule le volume qu\'occuperait le diazote stocké à 20 °C sous une pression 100 P<sub>0</sub>.', 'V =', EA.V100 * 1e6, 'cm³',
           demo(['V = n R T / (100 P<sub>0</sub>)', `= ${fmt(EA.n, 2)} × 8,31 × 293 / (100 × 101 × 10<sup>3</sup>)`, `≈ ${sci(EA.V100, 1)} m³`, `≈ ${fmt(Math.round(EA.V100 * 1e6 / 10) * 10)} cm³`]) +
           '<p>Même à 100 fois la pression atmosphérique, le diazote occuperait environ 600 cm³, près de 10 fois plus que les 70 cm³ de réactifs solides : la cartouche de solides tient dans le volant, un réservoir sous pression serait bien plus encombrant.</p>', { rel: .05, cs: 2 }),
+        ] },
       ] },
   ];
   function MS_() { return 'm·s<sup>−1</sup>'; }
