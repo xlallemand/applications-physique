@@ -840,19 +840,21 @@
     const cases = [];
     let symbole = null;                       // noyau dont le symbole est à trouver
     const ligne = el('div', 'tn-eqd-l');
+    // réactifs, puis flèche et produits : le second côté passe à la ligne si la place manque ; un « + » reste avec le terme qui le suit
     const morceaux = [];
     ['g', 'd'].forEach(c => {
+      morceaux.push('<span class="tn-cote">');
       cotes[c].forEach((x, i) => {
-        if (i) morceaux.push('<span class="tn-plus">+</span>');
-        if (x === 'γ') { morceaux.push('<span class="tn-s">γ</span>'); return; }
+        morceaux.push(`<span class="tn-terme">${i ? '<span class="tn-plus">+</span>' : c === 'd' ? '<span class="tn-fl">→</span>' : ''}`);
+        if (x === 'γ') { morceaux.push('<span class="tn-s">γ</span></span>'); return; }
         const inc = x.inc || '';
         if (inc.includes('k')) morceaux.push(`<span data-c="${c}${i}k"></span>`); else morceaux.push(coef(x));
         const A = inc.includes('A') ? `<span data-c="${c}${i}A"></span>` : x.A;
         const Z = inc.includes('Z') ? `<span data-c="${c}${i}Z"></span>` : signe(x.Z);
         if (inc.includes('s')) symbole = x;
-        morceaux.push(nuc(A, Z, inc.includes('s') ? '<span class="tn-trou">?</span>' : x.s));
+        morceaux.push(nuc(A, Z, inc.includes('s') ? '<span class="tn-trou">?</span>' : x.s), '</span>');
       });
-      if (c === 'g') morceaux.push('<span class="tn-fl">→</span>');
+      morceaux.push('</span>');
     });
     ligne.innerHTML = `<span class="tn-eq">${morceaux.join('')}</span>`;
     box.appendChild(ligne);

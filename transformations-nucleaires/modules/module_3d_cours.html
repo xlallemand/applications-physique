@@ -88,7 +88,7 @@ function etape2(c_) {
     { titre: 'Nombre non entier de demi-vies', enonce: `<p>t<sub>1/2</sub> = ${fmt(th2)} ${u2} ; N<sub>0</sub> = ${sci(N02, 2)} noyaux.</p>`,
       parties: [{ type: 'sci', q: `Combien reste-t-il de noyaux au bout de ${fmt(t2)} ${u2} ?`, label: 'N =', valeur: N2, unite: 'noyaux' + CALC,
         diag: v => (proche(v, N02 / Math.pow(2, Math.round(t2 / th2)), .03) ? `${fmt(t2)} / ${fmt(th2)} n'est pas un nombre entier : utilise N = N<sub>0</sub>e<sup>−λt</sup>, avec λ = ln 2 / t<sub>1/2</sub>.` : proche(v, N02 * t2 / th2 / 2, .05) ? 'Ce n\'est pas une proportionnalité : utilise N = N<sub>0</sub>e<sup>−λt</sup>.' : 'λ = ln 2 / t<sub>1/2</sub>, puis N = N<sub>0</sub>e<sup>−λt</sup>.'),
-        solution: demo([`${fmt(t2)} / ${fmt(th2)} = ${fmt(+(t2 / th2).toFixed(2))} : pas un nombre entier de demi-vies`, `λ = ln 2 / t<sub>1/2</sub> = ln 2 / ${fmt(th2)}`, `N = N<sub>0</sub> ${ex('−λt')}`, `= ${sci(N02, 2)} × e<sup>−(ln 2 / ${fmt(th2)}) × ${fmt(t2)}</sup>`, `≈ ${c(sci(N2, 2) + ' noyaux')}`]) }] },
+        solution: demo([`${fmt(t2)} / ${fmt(th2)} = ${fmt(+(t2 / th2).toFixed(2))}`, '> pas un nombre entier de demi-vies : on utilise λ.', `λ = ln 2 / t<sub>1/2</sub> = ln 2 / ${fmt(th2)}`, `N = N<sub>0</sub> ${ex('−λt')}`, `= ${sci(N02, 2)} × e<sup>−(ln 2 / ${fmt(th2)}) × ${fmt(t2)}</sup>`, `≈ ${c(sci(N2, 2) + ' noyaux')}`]) }] },
   ], 'Ce qu\'il faut retenir →');
   return carte;
 }

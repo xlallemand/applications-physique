@@ -27,12 +27,12 @@ document.getElementById('fiche').innerHTML = `
   <section class="er-card" id="types">
     <h3 class="cours-titre">Radioactivité α, β<sup>−</sup>, β<sup>+</sup> et γ</h3>
     <div class="cle"><p>Radioactivité : réaction nucléaire <b>spontanée</b> ; noyau père → noyau fils + particule.</p>
-      <div class="som-defile"><table class="som-tab tn-tab-types">
+      <div class="som-defile"><table class="som-tab tn-tab-types tn-cartes">
         <thead><tr><th>Radioactivité</th><th>Particule émise</th><th>Dans le noyau</th><th>Protons<br>du noyau fils</th><th>Neutrons<br>du noyau fils</th><th>Exemple</th></tr></thead>
         <tbody>
-          <tr><td><b>α</b><br>alpha</td><td>noyau d'hélium<br>${L(nuc(4, 2, 'He'))}</td><td>perte de 2 protons<br>et 2 neutrons</td><td><b>Z − 2</b></td><td><b>N − 2</b></td><td>${L(equation([n(235, 92)], [n(4, 2, 'He'), n(231, 90)]))}</td></tr>
-          <tr><td><b>β<sup>−</sup></b><br>bêta moins</td><td>électron<br>${L(nuc(0, -1, 'e'))}</td><td>1 neutron → 1 proton<br>(trop de neutrons)</td><td><b>Z + 1</b></td><td><b>N − 1</b></td><td>${L(equation([n(14, 6)], [n(0, -1, 'e'), n(14, 7)]))}</td></tr>
-          <tr><td><b>β<sup>+</sup></b><br>bêta plus</td><td>positon<br>${L(nuc(0, 1, 'e'))}</td><td>1 proton → 1 neutron<br>(trop de protons)</td><td><b>Z − 1</b></td><td><b>N + 1</b></td><td>${L(equation([n(15, 8)], [n(0, 1, 'e'), n(15, 7)]))}</td></tr>
+          <tr><td><b>α</b> <br>alpha</td><td data-l="Particule émise"><span>noyau d'hélium<br>${L(nuc(4, 2, 'He'))}</span></td><td data-l="Dans le noyau"><span>perte de 2 protons<br>et 2 neutrons</span></td><td data-l="Protons du noyau fils"><b>Z − 2</b></td><td data-l="Neutrons du noyau fils"><b>N − 2</b></td><td data-l="Exemple">${L(equation([n(235, 92)], [n(4, 2, 'He'), n(231, 90)]))}</td></tr>
+          <tr><td><b>β<sup>−</sup></b> <br>bêta moins</td><td data-l="Particule émise"><span>électron<br>${L(nuc(0, -1, 'e'))}</span></td><td data-l="Dans le noyau"><span>1 neutron → 1 proton<br>(trop de neutrons)</span></td><td data-l="Protons du noyau fils"><b>Z + 1</b></td><td data-l="Neutrons du noyau fils"><b>N − 1</b></td><td data-l="Exemple">${L(equation([n(14, 6)], [n(0, -1, 'e'), n(14, 7)]))}</td></tr>
+          <tr><td><b>β<sup>+</sup></b> <br>bêta plus</td><td data-l="Particule émise"><span>positon<br>${L(nuc(0, 1, 'e'))}</span></td><td data-l="Dans le noyau"><span>1 proton → 1 neutron<br>(trop de protons)</span></td><td data-l="Protons du noyau fils"><b>Z − 1</b></td><td data-l="Neutrons du noyau fils"><b>N + 1</b></td><td data-l="Exemple">${L(equation([n(15, 8)], [n(0, 1, 'e'), n(15, 7)]))}</td></tr>
         </tbody></table></div>
       <p>Z, N : nombres de protons et de neutrons du noyau père. Le positon est l'antiparticule de l'électron.</p></div>
     ${TN.fig(W => TN.figDeplacements(W))}

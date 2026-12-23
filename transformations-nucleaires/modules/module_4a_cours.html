@@ -110,12 +110,12 @@ function etape3(c_) {
   c_.ajouter(carte, `<div class="cours-bloc">
       <p>Au-delà d'environ <b>50 000 ans</b> (près de 9 demi-vies), il reste moins de 0,3 % du carbone 14 initial : l'activité est trop faible pour être mesurée de façon fiable.</p>
       <div class="cle"><p><b class="cle-titre">Choisir l'horloge.</b> La demi-vie doit être du même ordre de grandeur que l'âge à mesurer :</p>
-        <div class="crs-defile"><table class="crs-tab tn-tab">
-          <tr><th>Méthode</th><th>Demi-vie</th><th>On date…</th></tr>
-          <tr><td>plomb 210</td><td>22 ans</td><td>sédiments, glaces, vins récents (jusqu'à ≈ 150 ans)</td></tr>
-          <tr><td>carbone 14</td><td>5 730 ans</td><td>restes d'êtres vivants (jusqu'à ≈ 50 000 ans)</td></tr>
-          <tr><td>potassium-argon</td><td>1,25 × 10<sup>9</sup> ans</td><td>roches volcaniques</td></tr>
-          <tr><td>rubidium-strontium</td><td>4,9 × 10<sup>10</sup> ans</td><td>roches très anciennes, météorites</td></tr></table></div></div>
+        <div class="crs-defile"><table class="crs-tab tn-tab tn-cartes">
+          <tr class="tn-tete"><th>Méthode</th><th>Demi-vie</th><th>On date…</th></tr>
+          <tr><td><b>plomb 210</b></td><td data-l="Demi-vie">22 ans</td><td data-l="On date…">sédiments, glaces, vins récents (jusqu'à ≈ 150 ans)</td></tr>
+          <tr><td><b>carbone 14</b></td><td data-l="Demi-vie">5 730 ans</td><td data-l="On date…">restes d'êtres vivants (jusqu'à ≈ 50 000 ans)</td></tr>
+          <tr><td><b>potassium-argon</b></td><td data-l="Demi-vie"><span>1,25 × 10<sup>9</sup> ans</span></td><td data-l="On date…">roches volcaniques</td></tr>
+          <tr><td><b>rubidium-strontium</b></td><td data-l="Demi-vie"><span>4,9 × 10<sup>10</sup> ans</span></td><td data-l="On date…">roches très anciennes, météorites</td></tr></table></div></div>
     </div>
     ${exemple('<p>Un vin de 1960 : la demi-vie du carbone 14 est bien trop longue (quelques dizaines d\'années sont négligeables devant 5 730 ans) ; on utilise le plomb 210.</p><p>Une roche de 2 milliards d\'années : il ne reste plus de carbone 14 mesurable ; on utilise le potassium-argon ou le rubidium-strontium.</p>')}`);
   const cas = (q, b, sol, titre) => ({ titre, parties: [{ type: 'choix', q, melanger: false,
