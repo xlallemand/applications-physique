@@ -18,7 +18,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 1 · COURS 1 / 2</span>
+    <span class="er-badge">MODULE 1 · COURS 1 / 2</span>
     <h2 class="er-titre">Ondes et célérité</h2>
     <p class="er-contexte">Une <b>onde progressive</b> transporte de l'énergie sans transporter de matière. Elle se propage à une vitesse, sa <b>célérité</b> : une perturbation arrive plus tard en un point plus éloigné, c'est le <b>retard</b>.</p>
   </div>
@@ -73,22 +73,22 @@ function etape2(c_) {
       <p>Une perturbation passe en un point M, puis en un point M′ plus loin, un temps <b>τ</b> plus tard : τ est le <b>retard</b> de M′ sur M.</p>
       ${figRetard()}
       <div class="cle"><p><b class="cle-titre">Célérité.</b> La célérité v d'une onde est la vitesse de propagation de la perturbation :</p>
-        <p class="crs-formule">v = ${fr('MM′', 'τ')}</p><p>v en m·s<sup>−1</sup> ; MM′ en m ; τ en s.</p></div>
+        <p class="crs-formule">v = ${fr('MM′', 'τ')}</p><p>v en m·s<sup>−1</sup> ; MM′ en m ; τ en s.</p></div>
       <p>Dans l'air, à 20 °C, le son se propage à environ 340 m·s<sup>−1</sup> ; dans l'eau, à environ 1 500 m·s<sup>−1</sup> ; dans l'acier, à environ 5 000 m·s<sup>−1</sup>. La célérité dépend du milieu.</p>
     </div>
-    ${exemple(`<p>Un avion vole à 9,92 km d'altitude, à la verticale d'un observateur. Le son se propage à c = 320 m·s<sup>−1</sup> (l'air est froid en altitude). Au bout de combien de temps le son émis par l'avion arrive-t-il à l'observateur ?</p>
-      ${demo(['c = ' + fr('d', 'τ'), '⟺ τ = ' + fr('d', 'c'), '= ' + fr('9,92 × 10<sup>3</sup>', '320'), `= ${c('31 s')}`, '> la distance en mètres : 9,92 km = 9,92 × 10<sup>3</sup> m.'])}`)}`);
+    ${exemple(`<p>Un avion vole à 9,92 km d'altitude, à la verticale d'un observateur. Le son se propage à c = 320 m·s<sup>−1</sup> (l'air est froid en altitude). Au bout de combien de temps le son émis par l'avion arrive-t-il à l'observateur ?</p>
+      ${demo(['c = ' + fr('d', 'τ'), '⟺ τ = ' + fr('d', 'c'), '= ' + fr('9,92 × 10<sup>3</sup>', '320'), `= ${c('31 s')}`, '> la distance en mètres : 9,92 km = 9,92 × 10<sup>3</sup> m.'])}`)}`);
   const d = hasard([680, 1020, 1700]), tau = d / 340;
   const [L, t2] = hasard([[1.2, 0.24], [1.5, 0.25], [3.0, 0.60], [2.4, 0.40]]);
   c_.aToi(carte, [
     { titre: 'L\'orage', enonce: `<p>Un éclair frappe à ${fmt(d)} m d'un promeneur. Le son du tonnerre se propage dans l'air à 340 m·s<sup>−1</sup> (la lumière de l'éclair arrive presque instantanément).</p>`,
-      parties: [{ type: 'nombre', q: 'Au bout de combien de temps le promeneur entend-il le tonnerre ?', label: 'τ =', valeur: tau, rel: .01, signe: false, unite: 's',
-        diag: x => (proche(x, 340 / d, .02) ? 'τ = d / v : la distance divisée par la célérité.' : proche(x, d * 340, .02) ? 'On divise la distance par la célérité : τ = d / v.' : 'v = d / τ ⟺ τ = d / v.'),
-        solution: demo(['τ = ' + fr('d', 'v'), '= ' + fr(fmt(d), '340'), `= ${c(fmt(tau) + ' s')}`]) }] },
+      parties: [{ type: 'nombre', q: 'Au bout de combien de temps le promeneur entend-il le tonnerre ?', label: 'τ =', valeur: tau, rel: .01, signe: false, unite: 's',
+        diag: x => (proche(x, 340 / d, .02) ? 'τ = d / v : la distance divisée par la célérité.' : proche(x, d * 340, .02) ? 'On divise la distance par la célérité : τ = d / v.' : 'v = d / τ ⟺ τ = d / v.'),
+        solution: demo(['τ = ' + fr('d', 'v'), '= ' + fr(fmt(d), '340'), `= ${c(fmt(tau) + ' s')}`]) }] },
     { titre: 'Dans un rail', enonce: `<p>Un coup de marteau est donné au bout d'un rail en acier de ${fmt(L)} km de long. Un capteur placé à l'autre bout détecte la perturbation ${fmt(t2)} s plus tard.</p>`,
-      parties: [{ type: 'nombre', q: 'Calcule la célérité de l\'onde dans l\'acier (2 chiffres significatifs).', label: 'v =', valeur: L * 1000 / t2, rel: .02, signe: false, unite: MS + CALC,
-        diag: x => (proche(x, L / t2, .03) ? `La distance en mètres : ${fmt(L)} km = ${fmt(L * 1000)} m.` : proche(x, t2 / (L * 1000), .03) ? 'v = d / τ : la distance divisée par la durée.' : 'v = d / τ.'),
-        solution: demo(['v = ' + fr('d', 'τ'), '= ' + fr(fmt(L * 1000), fmt(t2)), `≈ ${c(fmt(+(L * 1000 / t2).toPrecision(2)) + ' ' + MS)}`]) }] },
+      parties: [{ type: 'nombre', q: 'Calcule la célérité de l\'onde dans l\'acier (2 chiffres significatifs).', label: 'v =', valeur: L * 1000 / t2, rel: .02, signe: false, unite: MS + CALC,
+        diag: x => (proche(x, L / t2, .03) ? `La distance en mètres : ${fmt(L)} km = ${fmt(L * 1000)} m.` : proche(x, t2 / (L * 1000), .03) ? 'v = d / τ : la distance divisée par la durée.' : 'v = d / τ.'),
+        solution: demo(['v = ' + fr('d', 'τ'), '= ' + fr(fmt(L * 1000), fmt(t2)), `≈ ${c(fmt(+(L * 1000 / t2).toPrecision(2)) + ' ' + MS)}`]) }] },
   ]);
   return carte;
 }
@@ -97,7 +97,7 @@ function aRetenir(c_) {
   const carte = c_.carte('À retenir');
   c_.ajouter(carte, `<div class="cle"><p><b>Onde progressive</b> : propagation d'une perturbation, sans transport de matière, avec transport d'énergie.</p>
       <p>Ondes <b>mécaniques</b> (houle, son, ondes sismiques) : dans la matière seulement. Ondes <b>électromagnétiques</b> (lumière) : dans le vide et dans la matière.</p></div>
-    <div class="cle"><p class="crs-formule">v = ${fr('MM′', 'τ')}</p><p>célérité v en m·s<sup>−1</sup>, distance MM′ en m, retard τ en s.</p></div>
+    <div class="cle"><p class="crs-formule">v = ${fr('MM′', 'τ')}</p><p>célérité v en m·s<sup>−1</sup>, distance MM′ en m, retard τ en s.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1b_cours.html">Cours suivant : ondes sinusoïdales →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#celerite">Fiche récapitulative</a></div>`);
   return carte;

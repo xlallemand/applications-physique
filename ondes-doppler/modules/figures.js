@@ -112,7 +112,7 @@
     s += `<circle cx="${xs}" cy="${ys}" r="8" fill="${COUL.E}"/>` + txt(xs, ys + 24, 'source', { a: 'middle', t: 11 });
     s += fl(xs, ys, xs + 62, ys, ENCRE, { ep: 1.6, lt: 7 }) + txt(xs + 31, ys - 6, 'd', { a: 'middle', t: 14, g: 800, c: ENCRE });
     s += fl(xs, ys, xs + 88, ys - 88, ENCRE2, { ep: 1.4, lt: 7 }) + txt(xs + 54, ys - 64, '2d', { a: 'middle', t: 14, g: 800, c: ENCRE2 });
-    s += txt(250, 40, 'Surface d’une sphère', { t: 12, c: ENCRE }) + txt(250, 58, `S = 4π d²`, { t: 13, g: 700, c: ENCRE });
+    s += txt(250, 40, 'Surface d’une sphère', { t: 12, c: ENCRE }) + txt(250, 58, `S = 4π d²`, { t: 13, g: 700, c: ENCRE });
     s += txt(250, 92, `distance × 2`, { t: 12, c: ENCRE }) + txt(250, 110, `→ surface × 4`, { t: 12, c: ENCRE }) + txt(250, 128, `→ intensité ÷ 4`, { t: 12, g: 800, c: COUL.son });
     return `<div class="od-fig-cadre"><svg viewBox="0 0 ${W} ${H}" class="od-figure od-fig-moyenne" style="max-width:${W * 1.3}px" role="img" aria-label="La même puissance se répartit sur une sphère${NB}: à une distance double, la surface est 4 fois plus grande et l’intensité 4 fois plus petite."><clipPath id="od-clip-sph"><rect x="0" y="0" width="${W}" height="${H}"/></clipPath><g clip-path="url(#od-clip-sph)">${s}</g></svg></div>`;
   }
@@ -153,7 +153,7 @@
     if (k) s += fl(xe, yc, xe + sens * 44, yc, COUL.E, { ep: 2.4, lt: 9 }) + halo(nomI(xe + sens * 30, yc - 10, 'v', 'E', { c: COUL.E, t: 13 }));
     s += `<circle cx="${xe}" cy="${yc}" r="5" fill="${COUL.E}" stroke="#fff" stroke-width="1.5"/>` + halo(txt(xe - sens * 4, yc + 21, 'E', { a: 'middle', t: 14, g: 800, c: COUL.E }));
     s += `<circle cx="${xr}" cy="${yc}" r="5" fill="${COUL.R}"/>` + halo(txt(xr, yc + 21, 'R', { a: 'middle', t: 14, g: 800, c: COUL.R }));
-    const leg = { immobile: `E immobile${NB}: f<tspan dy="3" font-size="9">R</tspan><tspan dy="-3"> = f</tspan><tspan dy="3" font-size="9">E</tspan>`,
+    const leg = { immobile: `E immobile${NB}: f<tspan dy="3" font-size="9">R</tspan><tspan dy="-3"> = f</tspan><tspan dy="3" font-size="9">E</tspan>`,
       approche: `E se rapproche de R${NB}: f<tspan dy="3" font-size="9">R</tspan><tspan dy="-3"> &gt; f</tspan><tspan dy="3" font-size="9">E</tspan>`,
       eloigne: `E s’éloigne de R${NB}: f<tspan dy="3" font-size="9">R</tspan><tspan dy="-3"> &lt; f</tspan><tspan dy="3" font-size="9">E</tspan>` }[cas];
     s += txt(W / 2, 244, leg.replace(/ = /g, `${NB}=${NB}`).replace(/ &gt; /g, `${NB}&gt;${NB}`).replace(/ &lt; /g, `${NB}&lt;${NB}`), { a: 'middle', t: 13, g: 700, c: ENCRE });
@@ -186,23 +186,23 @@
     const T = (x, y, t, o) => txt(x, y, ecr(t), o);
     let s = '';
     // t = 0 : premier bip
-    s += T(8, y1 - 4, 't = 0', { t: 13, g: 800, c: ENCRE });
+    s += T(8, y1 - 4, 't = 0', { t: 13, g: 800, c: ENCRE });
     s += `<line x1="40" y1="${y1}" x2="${W - 10}" y2="${y1}" stroke="${ENCRE2}" stroke-width="1.4"/>` + boite(xe0, y1, COUL.E, 'E') + boite(xr, y1, COUL.R, 'R');
     s += fl(xe0 + 12, y1 - 38, xr - 12, y1 - 38, COUL.onde, { double: true, ep: 1.6, lt: 8 }) + T((xe0 + xr) / 2, y1 - 44, 'd', { a: 'middle', t: 14, g: 800, c: COUL.onde });
     s += T(xe0 + 16, y1 + 20, 'E émet le 1^{er} bip', { t: 12, c: ENCRE2 });
-    s += T(xr + 10, y1 + 20, '1^{er} bip reçu en R à t_1 = d / v', { a: 'end', t: 12, g: 700, c: COUL.R });
+    s += T(xr + 10, y1 + 20, '1^{er} bip reçu en R à t_1 = d / v', { a: 'end', t: 12, g: 700, c: COUL.R });
     if (etape >= 1) {
       // t = t₂ = T_E : second bip, une période plus tard
-      s += T(8, y2 - 4, 't = t_2 = T_E', { t: 13, g: 800, c: ENCRE });
+      s += T(8, y2 - 4, 't = t_2 = T_E', { t: 13, g: 800, c: ENCRE });
       s += `<line x1="40" y1="${y2}" x2="${W - 10}" y2="${y2}" stroke="${ENCRE2}" stroke-width="1.4"/>` + boite(xe2, y2, COUL.E, 'E') + boite(xr, y2, COUL.R, 'R');
       s += `<line x1="${xe0}" y1="${y1}" x2="${xe0}" y2="${y2 + 30}" stroke="${ENCRE3}" stroke-dasharray="4 4"/><line x1="${xe2}" y1="${y2}" x2="${xe2}" y2="${y2 + 30}" stroke="${ENCRE3}" stroke-dasharray="4 4"/>`;
       s += T(xe2 + 16, y2 + 20, 'E émet le 2^{e} bip', { t: 12, c: ENCRE2 });
       if (etape >= 2) {
         s += fl(xe0, y2 + 28, xe2, y2 + 28, COUL.E, { double: true, ep: 1.8, lt: 7 }) + T((xe0 + xe2) / 2, y2 + 46, 'v_E × T_E', { a: 'middle', t: 13, g: 700, c: COUL.E });
         s += fl(xe2 + 12, y2 - 38, xr - 12, y2 - 38, COUL.dist, { double: true, ep: 1.8, lt: 8 }) + T((xe2 + xr) / 2, y2 - 44, 'd − v_E × T_E', { a: 'middle', t: 14, g: 800, c: COUL.dist });
-        s += T(xr + 10, y2 + 46, '2^{e} bip reçu en R à t_3 = T_E + (d − v_E × T_E) / v', { a: 'end', t: 12, g: 700, c: COUL.R });
+        s += T(xr + 10, y2 + 46, '2^{e} bip reçu en R à t_3 = T_E + (d − v_E × T_E) / v', { a: 'end', t: 12, g: 700, c: COUL.R });
         s += T(xr + 10, y2 + 64, 'moment d’émission + durée du trajet', { a: 'end', t: 11, c: ENCRE2 });
-        s += `<rect x="${W / 2 - 150}" y="${y2 + 80}" width="300" height="30" rx="8" fill="#f3f0fa"/>` + T(W / 2, y2 + 100, 'période reçue : T_R = t_3 − t_1', { a: 'middle', t: 14, g: 800, c: ENCRE });
+        s += `<rect x="${W / 2 - 150}" y="${y2 + 80}" width="300" height="30" rx="8" fill="#f3f0fa"/>` + T(W / 2, y2 + 100, 'période reçue : T_R = t_3 − t_1', { a: 'middle', t: 14, g: 800, c: ENCRE });
       }
     }
     return svg(W, H, s, etape ? `Schéma de la démonstration${NB}: à t${NB}=${NB}0, E émet le premier bip, à la distance d de R, reçu à t₁${NB}=${NB}d${NB}/${NB}v${NB}; à t₂${NB}=${NB}T_E, E a avancé de v_E × T_E et émet le second bip, qui parcourt d − v_E × T_E et arrive à t₃${NB}=${NB}T_E + (d − v_E × T_E)${NB}/${NB}v${NB}; période reçue T_R${NB}=${NB}t₃ − t₁.` : `À t${NB}=${NB}0, E émet le premier bip, à la distance d de R${NB}; il arrive en R à t₁${NB}=${NB}d${NB}/${NB}v.`, 'od-fig-large');
@@ -216,23 +216,23 @@
     const axe = y => `<line x1="8" y1="${y}" x2="${W - 8}" y2="${y}" stroke="${ENCRE2}" stroke-width="1.4"/>`;
     const titre = (y, a) => T(8, y, a, { t: 13, g: 800, c: ENCRE });
     // t = 0 : premier bip
-    let s = titre(18, 't = 0 : E émet le 1^{er} bip') + axe(y1) + boite(xe0, y1, COUL.E, 'E') + boite(xr, y1, COUL.R, 'R');
+    let s = titre(18, 't = 0 : E émet le 1^{er} bip') + axe(y1) + boite(xe0, y1, COUL.E, 'E') + boite(xr, y1, COUL.R, 'R');
     s += fl(xe0 + 14, y1 - 12, xr - 14, y1 - 12, COUL.onde, { double: true, ep: 1.6, lt: 8 }) + T((xe0 + xr) / 2, y1 - 20, 'd', { a: 'middle', t: 14, g: 800, c: COUL.onde });
-    s += T(W - 8, y1 + 20, '1^{er} bip reçu en R à t_1 = d / v', { a: 'end', t: 13, g: 700, c: COUL.R });
+    s += T(W - 8, y1 + 20, '1^{er} bip reçu en R à t_1 = d / v', { a: 'end', t: 13, g: 700, c: COUL.R });
     if (etape >= 1) {
       // t = t₂ = T_E : second bip, une période plus tard
-      s += titre(y2 - 74, 't = t_2 = T_E : E émet le 2^{e} bip') + axe(y2) + boite(xe2, y2, COUL.E, 'E') + boite(xr, y2, COUL.R, 'R');
+      s += titre(y2 - 74, 't = t_2 = T_E : E émet le 2^{e} bip') + axe(y2) + boite(xe2, y2, COUL.E, 'E') + boite(xr, y2, COUL.R, 'R');
       s += `<line x1="${xe0}" y1="${y2 - 26}" x2="${xe0}" y2="${y2 + 18}" stroke="${ENCRE3}" stroke-dasharray="4 4"/>`;
       if (etape >= 2) {
         s += `<line x1="${xe2}" y1="${y2}" x2="${xe2}" y2="${y2 + 18}" stroke="${ENCRE3}" stroke-dasharray="4 4"/>`;
         s += fl(xe0, y2 + 14, xe2, y2 + 14, COUL.E, { double: true, ep: 1.8, lt: 7 }) + T(xe0, y2 + 33, 'v_E × T_E', { t: 13, g: 700, c: COUL.E });
         s += fl(xe2 + 14, y2 - 12, xr - 14, y2 - 12, COUL.dist, { double: true, ep: 1.8, lt: 8 }) + T((xe2 + xr) / 2, y2 - 20, 'd − v_E × T_E', { a: 'middle', t: 14, g: 800, c: COUL.dist });
         // t = t₃ : le second bip a parcouru d − v_E T_E
-        s += titre(y3 - 84, 't = t_3 : R reçoit le 2^{e} bip') + axe(y3) + boite(xr, y3, COUL.R, 'R');
+        s += titre(y3 - 84, 't = t_3 : R reçoit le 2^{e} bip') + axe(y3) + boite(xr, y3, COUL.R, 'R');
         s += `<line x1="${xe2}" y1="${y3 - 26}" x2="${xe2}" y2="${y3}" stroke="${ENCRE3}" stroke-dasharray="4 4"/>` + fl(xe2, y3 - 12, xr - 12, y3 - 12, COUL.onde, { ep: 1.8, lt: 8 }) + T((xe2 + xr) / 2 - 6, y3 - 20, 'trajet du 2^{e} bip', { a: 'middle', t: 13, c: COUL.onde });
-        s += T(W - 8, y3 + 20, 't_3 = T_E + (d − v_E × T_E) / v', { a: 'end', t: 13, g: 700, c: COUL.R });
+        s += T(W - 8, y3 + 20, 't_3 = T_E + (d − v_E × T_E) / v', { a: 'end', t: 13, g: 700, c: COUL.R });
         s += T(W - 8, y3 + 37, 'moment d’émission + durée du trajet', { a: 'end', t: 13, c: ENCRE2 });
-        s += `<rect x="26" y="${y3 + 46}" width="260" height="30" rx="8" fill="#f3f0fa"/>` + T(W / 2, y3 + 66, 'période reçue : T_R = t_3 − t_1', { a: 'middle', t: 14, g: 800, c: ENCRE });
+        s += `<rect x="26" y="${y3 + 46}" width="260" height="30" rx="8" fill="#f3f0fa"/>` + T(W / 2, y3 + 66, 'période reçue : T_R = t_3 − t_1', { a: 'middle', t: 14, g: 800, c: ENCRE });
       }
     }
     return svg(W, H, s, `Schéma de la démonstration${NB}: ${etape ? `à t${NB}=${NB}0, E émet le premier bip, reçu à t₁${NB}=${NB}d${NB}/${NB}v${NB}; à t₂${NB}=${NB}T_E, E a avancé de v_E × T_E et émet le second bip, reçu à t₃${NB}=${NB}T_E + (d − v_E × T_E)${NB}/${NB}v${NB}; période reçue T_R${NB}=${NB}t₃ − t₁.` : `E émet le premier bip à la distance d de R${NB}; il arrive en R à t₁${NB}=${NB}d${NB}/${NB}v.`}`, 'od-fig-large');

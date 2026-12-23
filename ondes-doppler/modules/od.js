@@ -457,7 +457,7 @@
     // exercice repris en route (q.reprise : détails des questions déjà faites) : elles sont repliées, avec leur correction
     const deja = (q.reprise || []).slice(0, n - 1);
     if (deja.length) {
-      const d = el('details', 'ph-faites', `<summary>${deja.length > 1 ? `Questions 1 ${deja.length > 2 ? 'à' : 'et'} ${deja.length}` : 'Question 1'} : déjà fait (revoir)</summary>`);
+      const d = el('details', 'ph-faites', `<summary>${deja.length > 1 ? `Questions 1 ${deja.length > 2 ? 'à' : 'et'} ${deja.length}` : 'Question 1'} : déjà fait (revoir)</summary>`);
       zone.appendChild(d);
       deja.forEach(x => {
         const p = q.parties[rendues++], bon = p.options && p.options.find(y => y.id === p.bonne);
@@ -541,7 +541,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : relis le cours, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>${niv ? `<p class="er-meta">Niveau ${nomNiv()}</p>` : ''}
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${niv ? '<button type="button" class="btn-secondary" data-a="niv">Changer de niveau</button>' : ''}
@@ -736,7 +736,7 @@
      PLAN DE L'APPLICATION ET NAVIGATION (voir assets/sommaire.js)
      ============================================================ */
   const PLAN = [
-    { n: 1, titre: 'Ondes progressives', desc: 'À savoir faire : mesurer la période T sur le signal reçu et la longueur d\'onde λ sur l\'onde, puis relier c, λ, T et f (λ = c / f et f = c / λ) ; célérité et retard d\'une onde', fiche: 'fiche_1',
+    { n: 1, titre: 'Ondes progressives', desc: 'À savoir faire : mesurer la période T sur le signal reçu et la longueur d\'onde λ sur l\'onde, puis relier c, λ, T et f (λ = c / f et f = c / λ) ; célérité et retard d\'une onde', fiche: 'fiche_1',
       // deux sous-modules de cours, le simulateur de l'application « Double périodicité d'une onde » (page ↗), puis les questions et la fiche
       sousModules: true,
       parties: [
@@ -744,7 +744,7 @@
         { nom: 'Ondes sinusoïdales', slug: 'sinusoidales', cours: 'module_1b_cours', noms: { cours: 'Cours : ondes sinusoïdales' } },
         { nom: 'Double périodicité', externe: { app: 'double-periodicite', page: 'index', nom: 'Simulateur : double périodicité', appNom: 'Double périodicité d\'une onde' } },
         { nom: 'Ondes progressives', questions: 'module_1_questions' }] },
-    { n: 2, titre: 'Intensité et niveau sonores', desc: 'Intensité sonore I = P / S, niveau sonore L = 10 log(I / I<sub>0</sub>), plusieurs sources (les intensités s\'additionnent), atténuations géométrique et par absorption', fiche: 'fiche_2',
+    { n: 2, titre: 'Intensité et niveau sonores', desc: 'Intensité sonore I = P / S, niveau sonore L = 10 log(I / I<sub>0</sub>), plusieurs sources (les intensités s\'additionnent), atténuations géométrique et par absorption', fiche: 'fiche_2',
       sousModules: true,
       parties: [
         { nom: 'Intensité sonore', slug: 'intensite', cours: 'module_2a_cours', noms: { cours: 'Cours : intensité sonore' } },

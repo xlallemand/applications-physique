@@ -14,9 +14,9 @@
   const NB = ' ';
   const I0 = 1e-12, I_DOULEUR = 25;              // seuil de douleur ≈ 25 W·m⁻² (≈ 134 dB)
   const SOURCES = {
-    voix: { nom: 'Voix', P: 1e-5, aide: 'voix parlée, P ≈ 1 × 10⁻⁵ W' },
-    hp: { nom: 'Haut-parleur', P: 0.1, aide: 'haut-parleur, P = 0,1 W' },
-    sirene: { nom: 'Sirène', P: 10, aide: 'sirène, P = 10 W' },
+    voix: { nom: 'Voix', P: 1e-5, aide: 'voix parlée, P ≈ 1 × 10⁻⁵ W' },
+    hp: { nom: 'Haut-parleur', P: 0.1, aide: 'haut-parleur, P = 0,1 W' },
+    sirene: { nom: 'Sirène', P: 10, aide: 'sirène, P = 10 W' },
   };
   const DIST = [0.25, 0.5, 1, 1.5, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20];
   const PAROIS = [[0, 'Aucune'], [30, '− 30 dB'], [45, '− 45 dB']];
@@ -46,7 +46,7 @@
               <span class="od-seg" role="group" aria-label="Multiplier le nombre de sources"><button type="button" data-a="nX2">× 2</button><button type="button" data-a="nX10">× 10</button><button type="button" data-a="n1" aria-label="Une seule source">1</button></span></div>
             <div class="od-lab">Distance d</div>
             <div class="od-son-l"><span class="od-pm"><button type="button" class="btn-secondary" data-a="dMoins" aria-label="Rapprocher le sonomètre">−</button><b data-a="dVal" aria-live="polite"></b><button type="button" class="btn-secondary" data-a="dPlus" aria-label="Éloigner le sonomètre">+</button></span>
-              <span class="od-seg" role="group" aria-label="Doubler ou diviser la distance"><button type="button" data-a="dX2">× 2</button><button type="button" data-a="dS2">/ 2</button></span></div>
+              <span class="od-seg" role="group" aria-label="Doubler ou diviser la distance"><button type="button" data-a="dX2">× 2</button><button type="button" data-a="dS2">/ 2</button></span></div>
             <div class="od-lab">Paroi absorbante</div>
             <div class="od-seg" role="group" aria-label="Paroi absorbante">${PAROIS.map(([a, n]) => `<button type="button" data-paroi="${a}" aria-pressed="false">${n}</button>`).join('')}</div>` },
         { id: 'val', html: '<div class="od-valeurs" data-a="val" aria-live="polite"></div>' },
@@ -144,7 +144,7 @@
           + txt(x, yb - 6, court, { t: t - 2, a: i === 0 ? 'start' : i === 3 ? 'end' : 'middle', c: OD.ENCRE2 })
           + txt(x, yb + hb + 14, nom, { t: t - 2, a: i === 0 ? 'start' : i === 3 ? 'end' : 'middle', c: OD.ENCRE3 });
       });
-      fig.innerHTML = `<svg class="od-sim-svg" viewBox="0 0 ${f1(W)} ${f1(H)}" role="img" aria-label="${E.N} source(s), sonomètre à ${fmt(m.d)} m : L = ${fmt(m.L, 1)} dB">${s}</svg>`;
+      fig.innerHTML = `<svg class="od-sim-svg" viewBox="0 0 ${f1(W)} ${f1(H)}" role="img" aria-label="${E.N} source(s), sonomètre à ${fmt(m.d)} m : L = ${fmt(m.L, 1)} dB">${s}</svg>`;
     }
 
     /* ---------- Valeurs affichées ---------- */
