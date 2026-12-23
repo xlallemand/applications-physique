@@ -25,7 +25,8 @@
   /* ---------- bulle d'une ligne de la table IR (la table compacte n'affiche pas les remarques) ---------- */
   let bulle = null;
   const fermerBulle = () => { if (bulle) { bulle.remove(); bulle = null; } };
-  document.addEventListener('pointerdown', ev => { if (bulle && !bulle.contains(ev.target)) fermerBulle(); }, true);
+  // un appui n'importe où la ferme, y compris sur la bulle elle-même
+  document.addEventListener('pointerdown', fermerBulle, true);
   document.addEventListener('keydown', ev => { if (ev.key === 'Escape') fermerBulle(); });
   function bulleLigne(tr, r) {
     fermerBulle();
@@ -36,10 +37,12 @@
     el.innerHTML = `<b>${r.liaison.replace(/<br>.*$/, '')}</b> : ${AP.intervalle(r)} cm<sup>−1</sup><br>${r.remarque}`;
     document.body.appendChild(el);
     const b = tr.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight;
-    // sous la ligne, ou au-dessus si la place manque en bas de l'écran
-    const y = b.bottom + 6 + h > innerHeight - 8 ? b.top - h - 6 : b.bottom + 6;
+    // sous la ligne, ou au-dessus si la place manque en bas de l'écran, sans jamais recouvrir les onglets
+    const ong = document.querySelector('.ap-sim-onglets'), haut = ong ? ong.getBoundingClientRect().bottom + 6 : 8;
+    let y = b.bottom + 6;
+    if (y + h > innerHeight - 8) y = b.top - h - 6 >= haut ? b.top - h - 6 : Math.max(haut, innerHeight - h - 8);
     el.style.left = (Math.max(8, Math.min(document.documentElement.clientWidth - w - 8, b.left + b.width / 2 - w / 2)) + scrollX) + 'px';
-    el.style.top = (Math.max(8, y) + scrollY) + 'px';
+    el.style.top = (y + scrollY) + 'px';
     bulle = el;
   }
   const AIDE_LIEN = { CO: 'Touche l\'atome C et l\'atome O reliés par la double liaison.', OH: 'Touche le groupe OH.', CH: 'Touche un groupe CH<sub>3</sub> ou CH<sub>2</sub>.', CHO: 'Touche l\'atome C du groupe CHO (celui qui porte le H et la double liaison C=O).' };
