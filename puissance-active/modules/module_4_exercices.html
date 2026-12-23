@@ -100,13 +100,13 @@ const G1 = [
     const L = [
       ['le facteur de puissance k', 'sans unité', ['W', 'rad', 'V']],
       ['le rendement η', 'sans unité (souvent donné en %)', ['W', 'rad', 'A']],
-      ['la puissance apparente S', 'en W (ou en VA)', ['en V', 'en A', 'sans unité']],
+      ['la puissance apparente S', 'en VA', ['en V', 'en A', 'sans unité']],
       ['le déphasage φ', 'en rad', ['en W', 'en s', 'sans unité']],
     ];
     const [g, ok, f] = hasard(L);
     return { theme: 'Les unités', parties: [{ type: 'choix', q: `Dans les relations du cours, ${g} s'exprime :`,
       options: [{ id: 'ok', label: ok }].concat(f.map((x, k) => ({ id: 'f' + k, label: x }))), bonne: 'ok',
-      indice: 'k et η sont des rapports de deux puissances ; φ est un angle.', solution: `${g[0].toUpperCase() + g.slice(1)} s'exprime ${ok}.` }] };
+      indice: 'k et η sont des rapports de deux puissances ; φ est un angle.', solution: `${g[0].toUpperCase() + g.slice(1)} s'exprime ${ok}.${ok === 'en VA' ? ' Certains énoncés l\'écrivent en W : 1 VA correspond à 1 W, mais le voltampère montre qu\'il s\'agit de S.' : ''}` }] };
   },
 ];
 
@@ -130,9 +130,9 @@ const E_Pp = m => ({ id: 'pp', label: `${fmt(m.Pp)} W`, cible: 'Pp', indice: 'Le
 
 // calculs : { q, label, valeur, unite, tol | rel, indice, solution, diag }
 const C = {
-  S: m => ({ q: 'Calcule la puissance apparente S.', label: 'S =', valeur: m.S, unite: 'W', rel: .01, indice: `S = ${UEFF} × ${IEFF}.`, solution: `S = ${m.U} × ${fmt(m.I, 1)} = ${n3(m.S)} W` }),
-  SdeP: m => ({ q: 'Calcule la puissance apparente S.', label: 'S =', valeur: m.P / m.k, unite: 'W', rel: .01, indice: 'P = S × k, donc S = P / k.',
-    diag: v => Math.abs(v - m.P * m.k) < 1 ? 'P = S × k, donc S = P / k : il faut diviser par k.' : null, solution: `S = P / k = ${fmt(m.P)} / ${fmt(m.k, 2)} ≈ ${n3(m.P / m.k)} W` }),
+  S: m => ({ q: 'Calcule la puissance apparente S.', label: 'S =', valeur: m.S, unite: 'VA', rel: .01, indice: `S = ${UEFF} × ${IEFF}.`, solution: `S = ${m.U} × ${fmt(m.I, 1)} = ${n3(m.S)} VA` }),
+  SdeP: m => ({ q: 'Calcule la puissance apparente S.', label: 'S =', valeur: m.P / m.k, unite: 'VA', rel: .01, indice: 'P = S × k, donc S = P / k.',
+    diag: v => Math.abs(v - m.P * m.k) < 1 ? 'P = S × k, donc S = P / k : il faut diviser par k.' : null, solution: `S = P / k = ${fmt(m.P)} / ${fmt(m.k, 2)} ≈ ${n3(m.P / m.k)} VA` }),
   k: m => ({ q: 'Calcule le facteur de puissance k.', label: 'k =', valeur: m.P / m.S, tol: .006, indice: 'k = P / S.',
     diag: v => Math.abs(v - m.S / m.P) < .01 ? 'Tu as calculé S / P : k = P / S (il est inférieur à 1).' : null, solution: `k = P / S = ${fmt(m.P)} / ${n3(m.S)} ≈ ${fmt(m.P / m.S, 2)}` }),
   Pu: m => ({ q: `Calcule la puissance utile ${PU}.`, label: `${PU} =`, valeur: m.P * m.eta / 100, unite: 'W', rel: .01, indice: `${PU} = η × P, avec η = ${fmt(m.eta / 100, 2)}.`,
@@ -188,8 +188,8 @@ const G3 = [
   function calcS() {
     const I = hasard([1.5, 2.5, 3.2, 4.5, 6.5, 8]), S = 230 * I;
     return { theme: 'Calcul', parties: [{ type: 'choix', q: `Un appareil est alimenté sous 230 V et absorbe ${fmt(I)} A. Sa puissance apparente vaut :`,
-      options: optionsNum(n3(S), [n3(230 + I), n3(S * Math.SQRT2), n3(S / Math.SQRT2)], 'W'), bonne: 'ok',
-      indice: `S = ${UEFF} × ${IEFF}.`, solution: `S = 230 × ${fmt(I)} = ${n3(S)} W (ou VA)` }] };
+      options: optionsNum(n3(S), [n3(230 + I), n3(S * Math.SQRT2), n3(S / Math.SQRT2)], 'VA'), bonne: 'ok',
+      indice: `S = ${UEFF} × ${IEFF}.`, solution: `S = 230 × ${fmt(I)} = ${n3(S)} VA` }] };
   },
   function calcP() {
     const m = moteur(), P = m.S * m.k;
@@ -199,7 +199,7 @@ const G3 = [
   },
   function calcK() {
     const m = moteur();
-    return { theme: 'Calcul', parties: [{ type: 'choix', q: `Un appareil a une puissance apparente S = ${fmt(m.S)} W et une puissance active P = ${fmt(m.P)} W. Son facteur de puissance vaut :`,
+    return { theme: 'Calcul', parties: [{ type: 'choix', q: `Un appareil a une puissance apparente S = ${fmt(m.S)} VA et une puissance active P = ${fmt(m.P)} W. Son facteur de puissance vaut :`,
       options: optionsNum(fmt(m.P / m.S, 2), [fmt(m.S / m.P, 2), fmt(1 - m.P / m.S, 2)], ''), bonne: 'ok',
       indice: 'k = P / S (il est inférieur à 1).', solution: `k = P / S = ${fmt(m.P)} / ${fmt(m.S)} ≈ ${fmt(m.P / m.S, 2)}` }] };
   },
