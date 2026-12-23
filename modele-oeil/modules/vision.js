@@ -14,7 +14,7 @@
      cristallin en x = 0, rétine en x = L (17 mm × 1,05 ou 1,10 pour un œil myope, × 0,95 ou 0,90
      pour un œil hypermétrope) ; vergence de l'œil au repos V0 = 1000 / 17 ; accommodation a ∈ [0, A(âge)] ;
      verre de lunettes à 16 mm devant le cristallin. Image nette si |écart de vergence| ≤ 0,25 δ.
-   « À essayer » : quatre défis cochés automatiquement ; tous réussis → page faite (SOM.marquer).
+   « À essayer » : quatre défis cochés automatiquement, gardés dans le navigateur (« modele-oeil-essais ») ; tous réussis → page faite (SOM.marquer).
    ============================================================ */
 (function () {
   'use strict';
@@ -387,10 +387,15 @@
       { t: 'Œil normal de 60 ans : trouve des lunettes pour lire à 25 cm.',
         ok: o => etat.defaut === 'normal' && etat.age === 60 && etat.lun && Math.abs(o.D - 0.25) < 1e-9 && o.nette },
     ];
-    const faits = DEFIS.map(() => false);
+    // essais réussis gardés dans le navigateur (retrouvés à la visite suivante)
+    const CLE = 'modele-oeil-essais';
+    let gardes = [];
+    try { gardes = JSON.parse(localStorage.getItem(CLE)) || []; } catch (e) { /* pas de stockage */ }
+    const faits = DEFIS.map((d, i) => Array.isArray(gardes) && gardes[i] === true);
     $('defis').innerHTML = DEFIS.map(d => `<li><span class="mo-vis-coche" aria-hidden="true"></span><span>${d.t}</span></li>`).join('');
     const lis = Array.from($('defis').children);
     let marque = false;
+    function garder() { try { localStorage.setItem(CLE, JSON.stringify(faits)); } catch (e) { /* pas de stockage */ } }
 
     /* ---------- Mise à jour ---------- */
     function maj() {
@@ -437,7 +442,7 @@
       flou.setAttribute('stdDeviation', String(Math.round(s * 100) / 100));
       dessiner(o);
       // défis
-      DEFIS.forEach((d, i) => { if (!faits[i] && d.ok(o)) faits[i] = true; lis[i].classList.toggle('mo-vis-fait', faits[i]); });
+      DEFIS.forEach((d, i) => { if (!faits[i] && d.ok(o)) { faits[i] = true; garder(); } lis[i].classList.toggle('mo-vis-fait', faits[i]); });
       if (!marque && faits.every(Boolean)) { marque = true; SOM.marquer({ fait: true }); }
     }
     // « À essayer » : sous l'œil sur ordinateur, dans un onglet sur téléphone
