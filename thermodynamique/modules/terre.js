@@ -48,6 +48,10 @@
       ],
     });
     const $ = C_.$;
+    const legende = document.createElement('div');
+    legende.className = 'th-terre-leg';
+    legende.hidden = true;
+    C_.fig.insertAdjacentElement('afterend', legende);
     const st = { a: .3, g: 0, ps: 1360, mode: 'montre', glace: false, fonte: false, calc: false };
     const R = TH.lierReglages(zone, { a: { aff: v => fmt(v, 2) }, g: { aff: v => fmt(v, 2) }, ps: { aff: v => `${fmt(v)}${NB}${UNITES.p}` } }, v => { Object.assign(st, v); surf(); maj(); });
     const presser = (bloc, k) => $(bloc).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k ? 'true' : 'false'));
@@ -61,6 +65,7 @@
       const T = Ts(st.ps, st.a, st.g), pT = st.ps / 4, pem = SIGMA * T ** 4;
       const k = Math.min(W, H * 1.6) / 600;                      // échelle des épaisseurs
       const ep = p => Math.max(1.5, p / 340 * 26 * k);
+      const etroit = W < 520;                                    // téléphone : numéros sur le dessin, valeurs dans la légende dessous
       const wTh = Math.min(110, Math.max(80, W * .2)), Wf = W - wTh;          // place du thermomètre à droite
       const ySol = H - Math.max(30, H * .14), yAtm = H * .38;
       let s = `<rect x="0" y="0" width="${W}" height="${H}" fill="#eef1f7"/>`;
@@ -69,24 +74,32 @@
       // sol : de l'océan sombre (α faible) à la glace blanche (α fort)
       s += `<rect x="0" y="${f1(ySol)}" width="${f1(Wf)}" height="${f1(H - ySol)}" fill="${mel('#2a5d7a', '#f4f7fb', Math.min(1, st.a / .8))}" stroke="${ENCRE3}"/>`;
       s += tg(Wf / 2, H - 8, `sol (α = ${fmt(st.a, 2)})`, { a: 'middle', t: 12, c: ENCRE, fond: '#eef1f7' });
+      // pastille numérotée (téléphone) ; texte (écran large)
+      const num = (x, y, n) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="9.5" fill="#fff" stroke="${ENCRE}" stroke-width="1.4"/>` + tg(x, y + 4.5, n, { a: 'middle', t: 13, g: 800, c: ENCRE });
       // Soleil et rayonnement solaire (jaune) : reçu, réfléchi, absorbé
-      s += `<circle cx="34" cy="30" r="20" fill="#f6dc8a" stroke="${COUL.soleil}" stroke-width="2"/>`;
-      const xi = Wf * .3;
-      s += fl(56, 44, xi, ySol, COUL.soleil, { ep: ep(pT), lt: 10 + ep(pT) * .6 }) + tg(62, 26, `reçu : ${fmt(Math.round(pT))} W·m⁻²`, { t: 12, c: ENCRE, fond: '#eef1f7' });
-      if (st.a > .005) s += fl(xi + 6, ySol - 10, xi + Wf * .2, 20, COUL.soleil, { ep: ep(st.a * pT), lt: 10 + ep(st.a * pT) * .6 }) + tg(xi + Wf * .2 - 8, 48, 'réfléchi', { a: 'end', t: 11.5, c: ENCRE, fond: '#eef1f7' }) + tg(xi + Wf * .2 - 8, 62, fmt(Math.round(st.a * pT)), { a: 'end', t: 11.5, c: ENCRE, fond: '#eef1f7' });
-      s += tg(xi - 8, ySol - 8, `absorbé : ${fmt(Math.round((1 - st.a) * pT))}`, { a: 'end', t: 11.5, c: ENCRE, fond: '#eef1f7' });
+      const xs = etroit ? Wf * .3 : 34;
+      s += `<circle cx="${f1(xs)}" cy="30" r="20" fill="#f6dc8a" stroke="${COUL.soleil}" stroke-width="2"/>`;
+      const xi = Wf * (etroit ? .42 : .3), xf = xi + Wf * (etroit ? .16 : .2);
+      s += fl(etroit ? xs + 6 : 56, etroit ? 50 : 44, xi, ySol, COUL.soleil, { ep: ep(pT), lt: 10 + ep(pT) * .6 }) + (etroit ? num(xs - 14, 66, 1) : tg(62, 26, `reçu : ${fmt(Math.round(pT))} W·m⁻²`, { t: 12, c: ENCRE, fond: '#eef1f7' }));
+      if (st.a > .005) s += fl(xi + 6, ySol - 10, xf, 20, COUL.soleil, { ep: ep(st.a * pT), lt: 10 + ep(st.a * pT) * .6 }) + (etroit ? num(xf + 14, 34, 2) : tg(xf - 8, 48, 'réfléchi', { a: 'end', t: 11.5, c: ENCRE, fond: '#eef1f7' }) + tg(xf - 8, 62, fmt(Math.round(st.a * pT)), { a: 'end', t: 11.5, c: ENCRE, fond: '#eef1f7' }));
+      s += etroit ? num(xi - ep(pT) / 2 - 16, ySol - 13, 3) : tg(xi - 8, ySol - 8, `absorbé : ${fmt(Math.round((1 - st.a) * pT))}`, { a: 'end', t: 11.5, c: ENCRE, fond: '#eef1f7' });
       // infrarouge (brun) : émis par le sol σT⁴, une part g renvoyée vers le sol, le reste part vers l'espace
-      const xr = Wf * .68;
+      const xr = Wf * (etroit ? .74 : .68);
       s += fl(xr, ySol, xr, yAtm, COUL.ir, { ep: ep(pem), lt: 10 + ep(pem) * .6 });
-      s += fl(xr, yAtm - 2, xr, 16, COUL.ir, { ep: ep((1 - st.g) * pem), lt: 10 + ep((1 - st.g) * pem) * .6 }) + tg(xr + ep((1 - st.g) * pem) / 2 + 8, 40, 'vers l\'espace', { t: 11.5, c: ENCRE, fond: '#eef1f7' }) + tg(xr + ep((1 - st.g) * pem) / 2 + 8, 54, fmt(Math.round((1 - st.g) * pem)), { t: 11.5, c: ENCRE, fond: '#eef1f7' });
-      s += tg(xr - ep(pem) / 2 - 6, (ySol + yAtm) / 2, `émis σT⁴ : ${fmt(Math.round(pem))}`, { a: 'end', t: 11.5, c: ENCRE, fond: '#eef1f7' });
-      if (st.g > .005) { const xg = xr + ep(pem) / 2 + 18 + ep(st.g * pem) / 2; s += fl(xg, yAtm + 4, xg, ySol - 2, COUL.ir, { ep: ep(st.g * pem), lt: 10 + ep(st.g * pem) * .6 }) + tg(xg + ep(st.g * pem) / 2 + 6, (ySol + yAtm) / 2 + 14, `renvoyé : ${fmt(Math.round(st.g * pem))}`, { t: 11.5, c: ENCRE, fond: '#eef1f7' }); }
+      s += fl(xr, yAtm - 2, xr, 16, COUL.ir, { ep: ep((1 - st.g) * pem), lt: 10 + ep((1 - st.g) * pem) * .6 }) + (etroit ? num(xr + ep((1 - st.g) * pem) / 2 + 16, 48, 5) : tg(xr + ep((1 - st.g) * pem) / 2 + 8, 40, 'vers l\'espace', { t: 11.5, c: ENCRE, fond: '#eef1f7' }) + tg(xr + ep((1 - st.g) * pem) / 2 + 8, 54, fmt(Math.round((1 - st.g) * pem)), { t: 11.5, c: ENCRE, fond: '#eef1f7' }));
+      s += etroit ? num(xr - ep(pem) / 2 - 14, (ySol + yAtm) / 2, 4) : tg(xr - ep(pem) / 2 - 6, (ySol + yAtm) / 2, `émis σT⁴ : ${fmt(Math.round(pem))}`, { a: 'end', t: 11.5, c: ENCRE, fond: '#eef1f7' });
+      if (st.g > .005) { const xg = xr + ep(pem) / 2 + (etroit ? 14 : 18) + ep(st.g * pem) / 2; s += fl(xg, yAtm + 4, xg, ySol - 2, COUL.ir, { ep: ep(st.g * pem), lt: 10 + ep(st.g * pem) * .6 }) + (etroit ? num(xg + ep(st.g * pem) / 2 + 14, (ySol + yAtm) / 2, 6) : tg(xg + ep(st.g * pem) / 2 + 6, (ySol + yAtm) / 2 + 14, `renvoyé : ${fmt(Math.round(st.g * pem))}`, { t: 11.5, c: ENCRE, fond: '#eef1f7' })); }
       // thermomètre de 200 K à 320 K, repères −18 °C et 15 °C
       const xt = Wf + wTh / 2, yh = 30, yb = H - 40, Y = v => yb - (v - 200) / 120 * (yb - yh), cache = st.mode === 'trouver';
       s += `<rect x="${f1(xt - 7)}" y="${yh - 6}" width="14" height="${f1(yb - yh + 6)}" rx="7" fill="#fff" stroke="${ENCRE}" stroke-width="1.6"/><circle cx="${f1(xt)}" cy="${f1(yb + 10)}" r="12" fill="${COUL.T}" stroke="${ENCRE}" stroke-width="1.6"/>`;
       if (!cache) s += `<rect x="${f1(xt - 4)}" y="${f1(Y(Math.min(320, T)))}" width="8" height="${f1(yb + 4 - Y(Math.min(320, T)))}" fill="${COUL.T}"/>`;
       [[255.15, '−18'], [288.15, '15'], [273.15, '0']].forEach(([v, n]) => { s += `<line x1="${f1(xt - 16)}" y1="${f1(Y(v))}" x2="${f1(xt - 8)}" y2="${f1(Y(v))}" stroke="${ENCRE}"/>` + tg(xt - 19, Y(v) + 4, `${n} °C`, { a: 'end', t: 10.5, fond: '#eef1f7' }); });
       s += tg(xt, 16, cache ? 'T = ?' : `${fmt(Math.round(T))} K`, { a: 'middle', t: 14, c: COUL.T, g: 800, fond: '#eef1f7' });
+      // légende numérotée sous le dessin (téléphone) ; en mode « T à trouver », les valeurs restent données
+      const v = x => `<b>${fmt(Math.round(x))}</b>`;
+      legende.hidden = !etroit;
+      legende.innerHTML = !etroit ? '' : [`reçu : ${v(pT)}`, `réfléchi : ${v(st.a * pT)}`, `absorbé : ${v((1 - st.a) * pT)}`, `émis (σT<sup>4</sup>) : ${v(pem)}`, `vers l'espace : ${v((1 - st.g) * pem)}`, `renvoyé vers le sol : ${v(st.g * pem)}`]
+        .map((x, i) => `<span><i>${i + 1}</i><em>${x}</em></span>`).join('') + `<small>Puissances en ${UNITES.p}</small>`;
       fig.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="th-sim-svg" role="img" aria-label="Bilan radiatif : puissances solaires reçue, réfléchie et absorbée ; infrarouge émis par le sol, renvoyé par l'atmosphère et perdu vers l'espace ; thermomètre">${s}</svg>`;
     }
     function maj() {
