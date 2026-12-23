@@ -53,10 +53,10 @@ window.SUIVI = {
    "dossier": "nomenclature",
    "titre": "Nomenclature",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "NO",
-   "note": "Premier tour : 15 validées, 0 à modifier, 1 refusées",
-   "depart": "3a014a6"
+   "depart": "3a014a6",
+   "note": "Exercice 8 : énoncé écrit pour l'application, à relire"
   },
   {
    "dossier": "analyse-physique",

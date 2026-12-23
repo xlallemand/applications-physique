@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "nomenclature",
  "titre": "Audit : nomenclature",
  "date": "22/12/2026, branche TSpe",
- "resume": "<p>L'application est très solide : 464 noms fabriqués par le moteur ont été confirmés par un logiciel de nomenclature indépendant, et aucune réponse juste n'a été refusée. Les défauts qui comptent : dans les séries notées, les outils donnent la réponse avant la validation (nom en direct, groupes entourés tout seuls), les séries de 20 questions sont perdues au rechargement et l'isomérie de constitution n'est traitée nulle part sur le site.</p><p><b>16 propositions</b> (NO-01 à NO-16). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>15 modifications réalisées</b>. Refusée, donc non appliquée : NO-11. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>À relire en priorité : l'énoncé de l'exercice 8 (isomères). Celui de ta feuille n'est pas dans le dépôt : j'en ai écrit un.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture complète des 12 cours, des 3 séries, des 8 ateliers, des 9 exercices, des 3 fiches et des flashcards.",
   "29 pages ouvertes à 1280 px et 390 px : aucune erreur JavaScript, aucun débordement de la page.",
@@ -25,11 +25,12 @@ window.AUDIT = {
    "prop": "Masquer le nom en direct dans les séries. Le garder dans le cours et dans l'atelier (où il se règle déjà). Dans les exercices 6 et 7, le masquer aussi et ne l'afficher qu'après une première erreur.",
    "ou": "séries 2 et 3, exercices 6 et 7",
    "page": "modules/module_2_questions.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "2f6ac76",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. Dans les séries 2 et 3 et les exercices 6 et 7, le nom de la molécule dessinée ne s'affiche qu'après une première erreur. Rien ne change dans le cours et l'atelier."
   },
   {
    "id": "NO-02",
@@ -41,11 +42,12 @@ window.AUDIT = {
    "prop": "Dans les séries et les exercices, ne marquer que les atomes touchés et n'entourer les groupes qu'après « Valider ». Garder le cadre immédiat dans le cours, comme aide.",
    "ou": "outil « entourer » (assets/orga-dessin.js, partagé avec Nomenclature 1re : option à ajouter, sans changer cette application)",
    "page": "modules/module_3_entourer.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "915f547",
+   "avant": "captures/02.jpg",
+   "apres": "captures/02-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. En série et en exercice, le cadre n'apparaît qu'après « Valider ». Dans le cours, il reste immédiat. Nomenclature 1re n'est pas modifiée."
   },
   {
    "id": "NO-03",
@@ -57,11 +59,12 @@ window.AUDIT = {
    "prop": "Passer à 10 questions par série, en gardant la variété (une seule question par type, 3 dessins au plus), et proposer « Reprendre à la question n » après un rechargement.",
    "ou": "séries 1 à 3, modules/nom.js (serie)",
    "page": "modules/module_1_questions.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "058b788",
+   "avant": "captures/03.jpg",
+   "apres": "captures/03-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. Chaque série compte 10 questions, une par type. Une série interrompue reprend à la question où l'élève s'est arrêté."
   },
   {
    "id": "NO-04",
@@ -73,11 +76,12 @@ window.AUDIT = {
    "prop": "Ajouter un cours court « Isomères de constitution » (définition, méthode pour les trouver tous à partir d'une formule brute), un atelier où l'élève dessine tous les isomères de C₄H₁₀, C₅H₁₂, C₃H₈O… (l'éditeur sait déjà comparer deux molécules), deux questions de série et l'exercice 8.",
    "ou": "nouveau sous-module, série 1 ou 3, module 4",
    "page": "modules/module_4.html",
-   "commit": "",
+   "commit": "6941cf3",
    "avant": "",
-   "apres": "",
+   "apres": "captures/04-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée : cours 1d « Isomères de constitution », atelier de neuf formules brutes, deux questions dans la série 1, une section de fiche et l'exercice 8. L'énoncé de l'exercice 8 de ta feuille n'est pas dans le dépôt : j'en ai écrit un (C₅H₁₂, C₃H₇Cl, C₄H₁₀O avec –OH, C₄H₈O avec C=O). Envoie-moi le tien si tu préfères. Pour rester à 10 questions, « formule impossible » alterne avec les questions sur les liaisons."
   },
   {
    "id": "NO-05",
@@ -89,11 +93,12 @@ window.AUDIT = {
    "prop": "Ranger ce cas avec « la numérotation part du mauvais bout » : utiliser le type d'erreur déjà fourni par nomsFaux au lieu de le deviner dans le texte de l'explication.",
    "ou": "série 2, question « Trouver l'erreur »",
    "page": "modules/module_2_questions.html",
-   "commit": "",
+   "commit": "2804069",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. Le cas « alphabétique » dont les numéros sont aussi faux est rangé en erreur de numérotation."
   },
   {
    "id": "NO-06",
@@ -105,11 +110,12 @@ window.AUDIT = {
    "prop": "L'ajouter à l'étape 1 du cours 2b avec un exemple dessiné (les deux chaînes de 5 C côte à côte) et une ligne dans la fiche 2.",
    "ou": "cours 2b, fiche 2",
    "page": "modules/module_2b_cours.html",
-   "commit": "",
+   "commit": "3176ba8",
    "avant": "",
-   "apres": "",
+   "apres": "captures/06-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. La règle (à longueur égale, la chaîne qui porte le plus de ramifications) est dans le cours 2b, avec un exemple, et dans la fiche 2."
   },
   {
    "id": "NO-07",
@@ -121,11 +127,12 @@ window.AUDIT = {
    "prop": "Ne compter que les molécules réussies (avec ou sans erreur), pas celles dont la réponse a été affichée.",
    "ou": "modules/nom.js (atelier)",
    "page": "modules/module_3_entourer.html",
-   "commit": "",
+   "commit": "72793a2",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. Une tâche dont la réponse est affichée ne compte plus pour terminer un atelier."
   },
   {
    "id": "NO-08",
@@ -137,11 +144,12 @@ window.AUDIT = {
    "prop": "Retirer au sort tant que le nom ou la question est déjà dans la série.",
    "ou": "séries 1 et 2 (tirage)",
    "page": "modules/module_2_questions.html",
-   "commit": "",
+   "commit": "f96136a",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. 400 tirages de chaque série : aucune molécule en double."
   },
   {
    "id": "NO-09",
@@ -153,11 +161,12 @@ window.AUDIT = {
    "prop": "Écrire : « Développée : tous les atomes et toutes les liaisons. Avec les doublets non liants en plus, c'est le schéma de Lewis. » Garder les dessins avec doublets, légendés « schéma de Lewis ». À refuser si c'est le vocabulaire que tu as choisi en classe.",
    "ou": "cours 1b, fiche 1, flashcard « Les trois écritures »",
    "page": "modules/module_1b_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "575f23e",
+   "avant": "captures/09.jpg",
+   "apres": "captures/09-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. « Développée (schéma de Lewis) » dans le cours 1b, la fiche 1 et la flashcard."
   },
   {
    "id": "NO-10",
@@ -169,11 +178,12 @@ window.AUDIT = {
    "prop": "Cours 2a : préciser « à chaîne ouverte ». Cours 2d et fiche 2 : ajouter « 2 H de moins, C<sub>n</sub>H<sub>2n</sub> » avec l'exemple du cyclohexane, et un « À toi » : écrire la formule brute du cyclopentane.",
    "ou": "cours 2a et 2d, fiche 2",
    "page": "modules/module_2d_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "c04a44a",
+   "avant": "captures/10.jpg",
+   "apres": "captures/10-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. La formule CₙH₂ₙ des alcanes cycliques est dans le cours 2d, avec un exemple et une question, et dans la fiche 2."
   },
   {
    "id": "NO-11",
@@ -201,11 +211,12 @@ window.AUDIT = {
    "prop": "Garder chaque lettre terminée dans le navigateur et reprendre à la première lettre non faite ; replier les lettres terminées.",
    "ou": "module 4",
    "page": "modules/module_4.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "1939ae5",
+   "avant": "captures/12.jpg",
+   "apres": "captures/12-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. Un exercice interrompu reprend à la même lettre et les lettres terminées se replient."
   },
   {
    "id": "NO-13",
@@ -217,11 +228,12 @@ window.AUDIT = {
    "prop": "Proposer quatre familles, dont celle qui est confondue, chacune avec son explication.",
    "ou": "série 3",
    "page": "modules/module_3_questions.html",
-   "commit": "",
+   "commit": "6cb2b88",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. Quatre choix au lieu de deux."
   },
   {
    "id": "NO-14",
@@ -233,11 +245,12 @@ window.AUDIT = {
    "prop": "Écrire « À quelle famille appartient cette molécule : acide pentanoïque ? » et « l'un après l'autre » pour les alcanes.",
    "ou": "série 3, ateliers du module 2",
    "page": "modules/module_3_questions.html",
-   "commit": "",
+   "commit": "12ec929 18a61b1",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée dans la série 3, les ateliers et l'exercice 9 (« nom donné »)."
   },
   {
    "id": "NO-15",
@@ -249,11 +262,12 @@ window.AUDIT = {
    "prop": "Fixer une taille minimale de 11 px à l'écran pour les numéros ; laisser défiler les plus longues molécules dans leur cadre.",
    "ou": "assets/orga-dessin.js (dessinHTML), cours 2b, 2c, 3d, 3e",
    "page": "modules/module_2b_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "7500a5f",
+   "avant": "captures/15.jpg",
+   "apres": "captures/15-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. Les numéros font au moins 11 px ; les longues molécules défilent dans leur cadre. Nomenclature 1re en profite aussi."
   },
   {
    "id": "NO-16",
@@ -265,11 +279,13 @@ window.AUDIT = {
    "prop": "Lancer la correction automatique, puis revérifier les pages affichées.",
    "ou": "toute l'application",
    "page": "modules/fiche_1.html",
-   "commit": "",
+   "commit": "57a13c6",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Réalisée. Le contrôle des 31 pages affichées ne signale plus rien."
   }
- ]
+ ],
+ "phase": "resultat"
 };
