@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "calcul-numerique",
  "titre": "Audit : calcul numérique",
  "date": "23/12/2026, branche TSpe",
- "resume": "<p>Application très soignée : questions renouvelées sans fin, aides à chaque étape, messages d'erreur ciblés, pavé confortable sur téléphone. Deux erreurs à corriger d'abord : quatre écritures dites égales qui ne le sont pas, et des explications fausses sur les unités.</p><p><b>9 propositions</b> (CN-01 à CN-09). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>8 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>Une séance ou un test interrompu se reprend, et chaque mauvaise écriture d'unité a sa propre explication.</p>",
  "verifie": [
   "Lecture de tout le code des compétences PU, ES, CS, PR et CV7, et d'un tirage des 20 compétences aux trois niveaux.",
   "Questions fabriquées 300 fois par compétence et par niveau (environ 18 000) : solution comparée à la valeur attendue, options en double, valeurs manquantes.",
@@ -22,11 +22,12 @@ window.AUDIT = {
    "prop": "Remplacer la quatrième écriture par a × 100 et n − 2, comme au niveau 1 ; pour 1,0, garder « 10,0 × 10<sup>n−1</sup> » et « 100 × 10<sup>n−2</sup> ».",
    "ou": "competences.js, ES1 (gen, option « di »)",
    "page": "modules/seance.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "37ce266",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Quatrième écriture : a × 100 et n − 2 ; pour 1,0, « 10,0 × » et « 100 × »."
   },
   {
    "id": "CN-02",
@@ -38,11 +39,12 @@ window.AUDIT = {
    "prop": "Écrire l'explication à côté de chaque mauvaise réponse du tableau : « L'exposant de m est 3 dans m³ : il devient −3 ».",
    "ou": "conversions.js, tableau ECR et CV7",
    "page": "modules/seance.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "e432b66",
+   "avant": "captures/02.jpg",
+   "apres": "captures/02-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Une explication écrite pour chacune des 60 mauvaises réponses."
   },
   {
    "id": "CN-03",
@@ -54,11 +56,12 @@ window.AUDIT = {
    "prop": "« c'est le produit de 3 facteurs 10 : 10 × 10 × 10 ».",
    "ou": "competences.js, PU1",
    "page": "modules/seance.html",
-   "commit": "",
+   "commit": "7cdb6e1",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« c'est le produit de 3 facteurs 10 : 10 × 10 × 10 »."
   },
   {
    "id": "CN-04",
@@ -70,11 +73,12 @@ window.AUDIT = {
    "prop": "Afficher 25 000 000 quand l'énoncé demande l'écriture décimale.",
    "ou": "question.js (attendue)",
    "page": "modules/seance.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "2759d5e",
+   "avant": "captures/04.jpg",
+   "apres": "captures/04-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Écriture décimale affichée quand elle est demandée (PU1, PU2, ES3)."
   },
   {
    "id": "CN-05",
@@ -86,11 +90,12 @@ window.AUDIT = {
    "prop": "Garder la séance en cours et proposer « Reprendre à la question 3 ». Le défi chrono, lui, peut repartir de zéro.",
    "ou": "seance.js",
    "page": "modules/seance.html",
-   "commit": "",
+   "commit": "b52c696",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« Reprendre à la question 3 » pour la séance et pour le test de positionnement ; la question reprise a de nouveaux nombres. Le défi repart de zéro."
   },
   {
    "id": "CN-06",
@@ -118,11 +123,12 @@ window.AUDIT = {
    "prop": "Arrondir d'abord le temps total à la seconde, puis séparer minutes et secondes.",
    "ou": "defi.js (duree)",
    "page": "modules/defi.html",
-   "commit": "",
+   "commit": "8c0a225",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Temps arrondi à la seconde avant de séparer les minutes."
   },
   {
    "id": "CN-08",
@@ -134,11 +140,12 @@ window.AUDIT = {
    "prop": "Pour n positif : « 10<sup>4</sup> est un nombre positif : 10 000 a 4 zéros ».",
    "ou": "competences.js, PU1",
    "page": "modules/seance.html",
-   "commit": "",
+   "commit": "73791ae",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« 10⁴ est un nombre positif : 10 000 a 4 zéros »."
   },
   {
    "id": "CN-09",
@@ -150,11 +157,13 @@ window.AUDIT = {
    "prop": "Correction automatique avec l'outil du dépôt, puis nouveau contrôle pendant une séance.",
    "ou": "competences.js, conversions.js, cn.js",
    "page": "modules/seance.html",
-   "commit": "",
+   "commit": "95179cf 1eeebf7",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Espaces corrigées et contrôlées sur 10 800 questions tirées. En plus : les exposants des boutons de choix, écrits sur la ligne (« m 3 »), sont remis à leur place."
   }
- ]
+ ],
+ "phase": "resultat"
 };
