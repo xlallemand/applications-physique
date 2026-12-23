@@ -67,7 +67,10 @@
   .tag-unit { display: inline-block; background: var(--accent); color: white; border-radius: 8px; padding: 2px 11px; font-weight: 800; font-size: 0.95rem; }
   .tag-prefix { display: inline-block; background: var(--paper-2); border: 1px solid var(--line-strong); border-radius: 6px; padding: 1px 8px; color: var(--accent-ink); font-weight: 800; }
 
-  /* Memorization cards */
+  /* message sous les cases, corrections des séries (même écriture que les cours) */
+  .cv-message:not(:empty) { margin: 8px 0; }
+  .cv-correction p { margin: 0 0 6px; line-height: 1.6; }
+  .cv-correction .crs-calc { line-height: 1.9; }
 
   /* ===== Cours des modules 1, 3 et 4 (moteur commun assets/cours.js) ===== */
   .er-etape .cv-regle { text-align: center; font-size: 1.05rem; font-weight: 800; margin: 10px 0; line-height: 1.5; color: var(--ink); }
@@ -480,13 +483,12 @@ const COUPLES = [['T', 'G', ['o', 'W']], ['G', 'M', ['o', 'W', 'Hz']], ['M', 'k'
 function rnd(arr) { return arr[Math.floor(Math.random()*arr.length)]; }
 function rndInt(a,b) { return Math.floor(Math.random()*(b-a+1))+a; }
 function shuffle(arr) { return [...arr].sort(()=>Math.random()-0.5); }
-function sup(n) { return '<sup>'+n+'</sup>'; }
+function sup(n) { return '<sup>'+String(n).replace('-', '−')+'</sup>'; }   // vrai signe moins
 function p10(n) { return '10'+sup(n); }
 function fmtCoeff(v) {
   if(Number.isInteger(v) || v===Math.round(v)) return String(Math.round(v));
   return v.toFixed(1).replace('.',',');
 }
-function expToStr(e) { return e>0?'+'+e:String(e); }
 
 // ===== NAVIGATION =====
 let currentScreen = 'home';
@@ -847,9 +849,36 @@ function puissance(unit) { return unit === 'o' ? rndInt(1,9) : rndInt(-9,9); }
 
 function unitLabel(pre, unit) { return (pre.sym||'')+unit; }
 
-function computeAns(q) {
-  const expConv = q.from.exp-q.to.exp;
-  return {coeff:q.coeff, exp:q.powIn+expConv};
+// ===== VÉRIFICATION ET CORRECTION (communes aux trois séries) =====
+// lecture des deux cases ; null (et un message sous les cases) si une case est vide ou mal écrite : la question n'est pas comptée
+function lireReponse(cont, idC, idE) {
+  const zone = cont.querySelector('.cv-message'), c = document.getElementById(idC), e = document.getElementById(idE);
+  const vC = COURS.lire(c.value), vE = COURS.lire(e.value);
+  const probleme = !c.value.trim() || !e.value.trim() ? 'Remplis les deux cases : le coefficient et l\'exposant (0 s\'il n\'y a pas de puissance de 10).'
+    : isNaN(vC) ? 'Le coefficient est mal écrit : tape un nombre, par exemple 3,5.'
+    : isNaN(vE) || !Number.isInteger(vE) ? 'L\'exposant est un nombre entier, positif ou négatif.' : '';
+  zone.innerHTML = probleme ? `<div class="callout">${probleme}</div>` : '';
+  if (probleme) { zone.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); return null; }
+  return vC * Math.pow(10, vE);
+}
+// conv : question du cours (CV.simple, CV.puissance, CV.volume, CV.composee) avec valeur, diag(v) et solution
+// renvoie true / false (juste ou faux), ou null si la réponse n'est pas lisible
+function corriger(cont, idC, idE, idBouton, conv, bouton) {
+  const v = lireReponse(cont, idC, idE);
+  if (v === null) return null;
+  const ok = Math.abs(v - conv.valeur) < Math.abs(conv.valeur) * 1e-9 + 1e-30;
+  [idC, idE].forEach(id => { const x = document.getElementById(id); x.disabled = true; x.classList.add(ok ? 'input-correct' : 'input-incorrect'); });
+  document.getElementById(idBouton).disabled = true;
+  const fb = document.createElement('div');
+  fb.className = (ok ? 'callout-success' : 'callout-danger') + ' mt-4';
+  fb.innerHTML = `<p class="font-black text-lg mb-2">${ok ? 'Bonne réponse !' : 'Pas tout à fait…'}</p>${ok ? '' : `<p class="mb-3">${conv.diag(v)}</p>`}
+    <div class="cv-correction"><p class="font-bold">Correction :</p>${conv.solution}</div>`;
+  cont.appendChild(fb);
+  const btnDiv = document.createElement('div');
+  btnDiv.className = 'mt-5 text-center';
+  btnDiv.innerHTML = bouton;
+  cont.appendChild(btnDiv);
+  return ok;
 }
 
 function renderEx() {
@@ -891,21 +920,22 @@ function renderEx() {
     <div class="flex flex-wrap items-center gap-4 mb-2">
       <div class="flex flex-col items-center gap-1">
         <label class="text-xs text-gray-400 font-bold uppercase">Coefficient</label>
-        <input type="text" id="inp-coeff" class="answer-input" placeholder="ex: 3,5" inputmode="decimal" autocomplete="off" onfocus="numpadFocus(this.id)" ontouchstart="numpadFocus(this.id)">
+        <input type="text" id="inp-coeff" class="answer-input" placeholder="ex. : 3,5" inputmode="decimal" autocomplete="off" onfocus="numpadFocus(this.id)" ontouchstart="numpadFocus(this.id)">
       </div>
       <span class="text-2xl font-black text-gray-400 mt-4">× 10</span>
       <div class="flex flex-col items-center gap-1">
         <label class="text-xs text-gray-400 font-bold uppercase">Exposant</label>
-        <input type="text" id="inp-exp" class="power-input" placeholder="ex: −3" inputmode="numeric" autocomplete="off" onfocus="numpadFocus(this.id)" ontouchstart="numpadFocus(this.id)">
+        <input type="text" id="inp-exp" class="power-input" placeholder="ex. : −3" inputmode="numeric" autocomplete="off" onfocus="numpadFocus(this.id)" ontouchstart="numpadFocus(this.id)">
       </div>
       <div class="flex flex-col items-center gap-1">
         <label class="text-xs text-gray-400 font-bold uppercase">Unité</label>
         <span class="tag-unit text-xl mt-1">${toU}</span>
       </div>
     </div>
+    <div class="cv-message" role="status"></div>
     ${numpadWidget()}
     <div class="text-xs text-gray-500 mb-6 mt-4 bg-cyan-100 rounded-lg p-3">
-      <strong>Rappel :</strong> Si le résultat est simplement "5" (sans puissance de 10 visible), écris <strong>5</strong> dans le coefficient et <strong>0</strong> dans l'exposant.
+      <strong>Rappel :</strong> Si le résultat est simplement « 5 » (sans puissance de 10 visible), écris <strong>5</strong> dans le coefficient et <strong>0</strong> dans l'exposant.
     </div>
     <button class="btn-primary" id="verify-btn" onclick="verifyEx()">Vérifier ma réponse</button>
   </div>`;
@@ -921,65 +951,9 @@ function renderEx() {
 
 function verifyEx() {
   const q = exM.qs[exM.q];
-  const ans = computeAns(q);
-  const rawC = document.getElementById('inp-coeff').value.trim().replace(',','.').replace('−','-');
-  const rawE = document.getElementById('inp-exp').value.trim().replace(',','.').replace('−','-');
-  if(!rawC || rawE==='') { alert('Merci de remplir les deux cases !'); return; }
-  const uC = parseFloat(rawC);
-  const uE = parseInt(rawE);
-  if(isNaN(uC)||isNaN(uE)) { alert('Valeurs invalides.'); return; }
-  const uVal = uC*Math.pow(10,uE);
-  const cVal = ans.coeff*Math.pow(10,ans.exp);
-  const ok = Math.abs(uVal-cVal)<Math.abs(cVal)*1e-9+1e-30;
-  if(ok) exM.score++;
-  document.getElementById('verify-btn').disabled = true;
-  document.getElementById('inp-coeff').disabled = true;
-  document.getElementById('inp-exp').disabled = true;
-  const coeffEl = document.getElementById('inp-coeff');
-  const expEl = document.getElementById('inp-exp');
-  if(ok) { coeffEl.classList.add('input-correct'); expEl.classList.add('input-correct'); }
-  else { coeffEl.classList.add('input-incorrect'); expEl.classList.add('input-incorrect'); }
-  const fromU = unitLabel(q.from, q.unit);
-  const toU = unitLabel(q.to, q.unit);
-  const expConv = q.from.exp-q.to.exp;
-  showExFeedback(q, ans, ok, fromU, toU, expConv);
-}
-
-function showExFeedback(q, ans, ok, fromU, toU, expConv) {
-  const cont = document.querySelector('#ex-container .bg-cyan-50');
-  const fb = document.createElement('div');
-  fb.className = ok?'callout-success mt-4':'callout-danger mt-4';
-  let steps = '';
-  steps += `<div class="font-black text-lg mb-4">${ok?'Bonne réponse !':'Pas tout à fait…'}</div>`;
-  steps += `<div class="font-bold text-gray-700 mb-3 text-base">Correction :</div>`;
-  steps += `<div class="bg-white rounded-xl p-4 mb-3 border border-gray-100 text-sm">
-    <span class="font-bold text-cyan-700">① Exposant de conversion</span><br>
-    Départ − Arrivée = ${q.from.exp} − (${q.to.exp}) = <strong class="text-cyan-700">${expConv}</strong>
-  </div>`;
-  const hasPow = q.powIn!==0;
-  if(hasPow && (exM.n===6||exM.n===8)) {
-    steps += `<div class="bg-white rounded-xl p-4 mb-3 border border-gray-100 text-sm">
-      <span class="font-bold text-cyan-700">② Addition des puissances de 10</span><br>
-      La puissance du nombre (${p10(q.powIn)}) + exposant de conversion (${p10(expConv)}) = ${p10(q.powIn+expConv)}
-    </div>`;
-  }
-  let numPart = hasPow?`${fmtCoeff(q.coeff)} × ${p10(q.powIn)}`:`${fmtCoeff(q.coeff)}`;
-  let midPart = hasPow
-    ?`${fmtCoeff(q.coeff)} × ${p10(q.powIn)} × ${p10(expConv)} = ${fmtCoeff(q.coeff)} × ${p10(q.powIn+expConv)}`
-    :`${fmtCoeff(q.coeff)} × ${p10(expConv)}`;
-  steps += `<div class="bg-cyan-100 rounded-xl p-4 border border-cyan-200 font-mono text-sm leading-relaxed">
-    <strong>${numPart} ${fromU}</strong>
-    = ${midPart} ${toU}
-    = <strong class="text-cyan-700 text-base">${fmtCoeff(q.coeff)} × ${p10(ans.exp)} ${toU}</strong>
-  </div>`;
-  fb.innerHTML = steps;
-  cont.appendChild(fb);
-  const btnDiv = document.createElement('div');
-  btnDiv.className = 'mt-5 text-center';
-  btnDiv.innerHTML = exM.q<exM.total-1
-    ?`<button class="btn-primary" onclick="exNext()">Question suivante →</button>`
-    :`<button class="btn-primary" onclick="exEnd()">Voir mes résultats</button>`;
-  cont.appendChild(btnDiv);
+  const ok = corriger(document.querySelector('#ex-container .bg-cyan-50'), 'inp-coeff', 'inp-exp', 'verify-btn', CV.simple(q),
+    exM.q<exM.total-1 ? '<button class="btn-primary" onclick="exNext()">Question suivante →</button>' : '<button class="btn-primary" onclick="exEnd()">Voir mes résultats</button>');
+  if (ok) exM.score++;
 }
 
 function exNext() { exM.q++; renderEx(); window.scrollTo(0,0); }
@@ -1019,7 +993,7 @@ const SQ_UNITS_M3 = [
 ];
 const ALL_SQ_UNITS = [...SQ_UNITS_M2, ...SQ_UNITS_M3];
 
-const VOL_M3_TO_L = { 'm³':1000, 'dm³':1, 'cm³':0.001 };
+const VOL_EXP_L = { 'm³': 3, 'dm³': 0, 'cm³': -3 };   // 1 m³ = 10³ L ; 1 dm³ = 1 L ; 1 cm³ = 10⁻³ L
 const L_PREFIXES = [
   { sym:'k', name:'kilo', exp:3 },
   { sym:'',  name:'',     exp:0 },
@@ -1053,11 +1027,8 @@ function genQSqVol() {
   const fromM3Unit = rnd(m3Units);
   const toLUnit = rnd(L_PREFIXES);
   const toLLabel = toLUnit.sym + 'L';
-  const factorToL = VOL_M3_TO_L[fromM3Unit];
   const coeff = rndInt(1,99)/10;
-  const valL = coeff * factorToL;
-  const totalExp = Math.round(Math.log10(factorToL)) - toLUnit.exp;
-  return { type:'vol', fromUnit:fromM3Unit, toUnit:toLLabel, coeff, ansCoeff:coeff, ansExp:totalExp, toLExp:toLUnit.exp, factorToL, valL };
+  return { type:'vol', fromUnit:fromM3Unit, toUnit:toLLabel, coeff, expL:VOL_EXP_L[fromM3Unit], toLExp:toLUnit.exp };
 }
 
 function renderExSq() {
@@ -1106,21 +1077,22 @@ function renderExSq() {
     <div class="flex flex-wrap items-center gap-4 mb-2">
       <div class="flex flex-col items-center gap-1">
         <label class="text-xs text-gray-400 font-bold uppercase">Coefficient</label>
-        <input type="text" id="sq-coeff" class="answer-input" placeholder="ex: 3,5" inputmode="decimal" autocomplete="off" onfocus="numpadFocus(this.id)" ontouchstart="numpadFocus(this.id)">
+        <input type="text" id="sq-coeff" class="answer-input" placeholder="ex. : 3,5" inputmode="decimal" autocomplete="off" onfocus="numpadFocus(this.id)" ontouchstart="numpadFocus(this.id)">
       </div>
       <span class="text-2xl font-black text-gray-400 mt-4">× 10</span>
       <div class="flex flex-col items-center gap-1">
         <label class="text-xs text-gray-400 font-bold uppercase">Exposant</label>
-        <input type="text" id="sq-exp" class="power-input" placeholder="ex: −4" inputmode="numeric" autocomplete="off" onfocus="numpadFocus(this.id)" ontouchstart="numpadFocus(this.id)">
+        <input type="text" id="sq-exp" class="power-input" placeholder="ex. : −4" inputmode="numeric" autocomplete="off" onfocus="numpadFocus(this.id)" ontouchstart="numpadFocus(this.id)">
       </div>
       <div class="flex flex-col items-center gap-1">
         <label class="text-xs text-gray-400 font-bold uppercase">Unité</label>
         <span class="tag-unit text-xl mt-1" style="background:${q.type==='pow'?'var(--accent)':'var(--accent)'}">${toLabel}</span>
       </div>
     </div>
+    <div class="cv-message" role="status"></div>
     ${numpadWidget()}
     <div class="text-xs text-gray-500 mb-6 mt-4 bg-cyan-100 rounded-lg p-3">
-      <strong>Rappel :</strong> Si le résultat est un nombre entier ou décimal simple (ex: "5"), écris <strong>5</strong> dans le coefficient et <strong>0</strong> dans l'exposant.
+      <strong>Rappel :</strong> Si le résultat est un nombre entier ou décimal simple (ex. : « 5 »), écris <strong>5</strong> dans le coefficient et <strong>0</strong> dans l'exposant.
     </div>
     <button class="btn-primary" id="sq-verify-btn" onclick="verifyExSq()">Vérifier ma réponse</button>
   </div>`;
@@ -1136,115 +1108,9 @@ function renderExSq() {
 
 function verifyExSq() {
   const q = exSq.qs[exSq.q];
-  const rawC = document.getElementById('sq-coeff').value.trim().replace(',','.').replace('−','-');
-  const rawE = document.getElementById('sq-exp').value.trim().replace(',','.').replace('−','-');
-  if(!rawC || rawE==='') { alert('Merci de remplir les deux cases !'); return; }
-  const uC = parseFloat(rawC);
-  const uE = parseInt(rawE);
-  if(isNaN(uC)||isNaN(uE)) { alert('Valeurs invalides.'); return; }
-
-  let cVal, uVal;
-  if(q.type==='pow') {
-    const ansExp = q.powIn + q.expConv;
-    cVal = q.coeff * Math.pow(10, ansExp);
-    uVal = uC * Math.pow(10, uE);
-  } else {
-    cVal = q.ansCoeff * Math.pow(10, q.ansExp);
-    uVal = uC * Math.pow(10, uE);
-  }
-
-  const ok = Math.abs(uVal - cVal) < Math.abs(cVal)*1e-9 + 1e-30;
-  if(ok) exSq.score++;
-
-  document.getElementById('sq-verify-btn').disabled = true;
-  document.getElementById('sq-coeff').disabled = true;
-  document.getElementById('sq-exp').disabled = true;
-
-  if(ok) {
-    document.getElementById('sq-coeff').classList.add('input-correct');
-    document.getElementById('sq-exp').classList.add('input-correct');
-  } else {
-    document.getElementById('sq-coeff').classList.add('input-incorrect');
-    document.getElementById('sq-exp').classList.add('input-incorrect');
-  }
-
-  showExSqFeedback(q, ok, cVal, uVal);
-}
-
-function showExSqFeedback(q, ok, cVal, uVal) {
-  const cont = document.querySelector('#exsq-container .bg-cyan-50');
-  const fb = document.createElement('div');
-  fb.className = ok?'callout-success mt-4':'callout-danger mt-4';
-  let steps = '';
-  steps += `<div class="font-black text-lg mb-4">${ok?'Bonne réponse !':'Pas tout à fait…'}</div>`;
-  steps += `<div class="font-bold text-gray-700 mb-3 text-base">Correction :</div>`;
-
-  if(q.type==='pow') {
-    const expBase = q.from.exp - q.to.exp;
-    const expConv = expBase * q.from.pow;
-    const ansExp = q.powIn + expConv;
-    steps += `<div class="bg-white rounded-xl p-4 mb-3 border border-gray-100 text-sm">
-      <span class="font-bold text-cyan-700">① Différence des exposants (préfixe)</span><br>
-      Départ (${q.from.label} → préfixe exp = ${q.from.exp}) − Arrivée (${q.to.label} → préfixe exp = ${q.to.exp}) = ${expBase}
-    </div>`;
-    steps += `<div class="bg-white rounded-xl p-4 mb-3 border border-gray-100 text-sm">
-      <span class="font-bold text-cyan-700">② Multiplier par la puissance de l'unité (${q.from.pow})</span><br>
-      Exposant de conversion = ${expBase} × ${q.from.pow} = <strong class="text-cyan-700">${expConv}</strong>
-      <br><span class="text-gray-400 text-xs">(car (10<sup>${expBase}</sup>)<sup>${q.from.pow}</sup> = 10<sup>${expConv}</sup>)</span>
-    </div>`;
-    if(q.powIn!==0) {
-      steps += `<div class="bg-white rounded-xl p-4 mb-3 border border-gray-100 text-sm">
-        <span class="font-bold text-cyan-700">③ Addition des exposants</span><br>
-        Puissance initiale (${q.powIn}) + exposant de conversion (${expConv}) = <strong class="text-cyan-700">${ansExp}</strong>
-      </div>`;
-    }
-    let numPart = q.powIn!==0 ? `${fmtCoeff(q.coeff)} × ${p10(q.powIn)}` : `${fmtCoeff(q.coeff)}`;
-    steps += `<div class="bg-cyan-100 rounded-xl p-4 border border-cyan-200 font-mono text-sm leading-relaxed">
-      <strong>${numPart} ${q.from.label}</strong> = ${fmtCoeff(q.coeff)} × ${p10(ansExp)} ${q.to.label}
-    </div>`;
-  } else {
-    const factExp = Math.round(Math.log10(q.factorToL));
-    const factP10 = p10(factExp);
-    let equivStr;
-    if(factExp === 0) equivStr = '1 L';
-    else equivStr = factP10 + ' L';
-    steps += `<div class="bg-white rounded-xl p-4 mb-3 border border-gray-100 text-sm">
-      <span class="font-bold text-amber-700">① Équivalence mémorisée</span><br>
-      1 ${q.fromUnit} = ${equivStr}
-    </div>`;
-    let valLStr;
-    if(factExp === 0) {
-      valLStr = `${fmtCoeff(q.coeff)} L`;
-    } else {
-      valLStr = `${fmtCoeff(q.coeff)} × ${factP10} L`;
-    }
-    steps += `<div class="bg-white rounded-xl p-4 mb-3 border border-gray-100 text-sm">
-      <span class="font-bold text-amber-700">② Valeur en litres</span><br>
-      ${fmtCoeff(q.coeff)} ${q.fromUnit} = ${fmtCoeff(q.coeff)} × ${equivStr} = <strong>${valLStr}</strong>
-    </div>`;
-    if(q.toLExp !== 0) {
-      const convExp = -q.toLExp;
-      const finalExp = factExp + convExp;
-      steps += `<div class="bg-white rounded-xl p-4 mb-3 border border-gray-100 text-sm">
-        <span class="font-bold text-amber-700">③ Conversion L → ${q.toUnit}</span><br>
-        1 L = ${p10(convExp)} ${q.toUnit} (exposant de conversion : 0 − ${q.toLExp} = ${convExp})<br>
-        ${valLStr} = ${fmtCoeff(q.coeff)} × ${p10(factExp)} × ${p10(convExp)} ${q.toUnit} = <strong>${fmtCoeff(q.coeff)} × ${p10(factExp + convExp)} ${q.toUnit}</strong>
-      </div>`;
-    }
-    steps += `<div class="bg-amber-100 rounded-xl p-4 border border-amber-200 font-mono text-sm leading-relaxed">
-      <strong>${fmtCoeff(q.coeff)} ${q.fromUnit}</strong> = <strong class="text-amber-700">${fmtCoeff(q.ansCoeff)} × ${p10(q.ansExp)} ${q.toUnit}</strong>
-    </div>`;
-  }
-
-  fb.innerHTML = steps;
-  cont.appendChild(fb);
-
-  const btnDiv = document.createElement('div');
-  btnDiv.className = 'mt-5 text-center';
-  btnDiv.innerHTML = exSq.q<exSq.total-1
-    ?`<button class="btn-primary" onclick="exSqNext()">Question suivante →</button>`
-    :`<button class="btn-primary" onclick="exSqEnd()">Voir mes résultats</button>`;
-  cont.appendChild(btnDiv);
+  const ok = corriger(document.querySelector('#exsq-container .bg-cyan-50'), 'sq-coeff', 'sq-exp', 'sq-verify-btn', q.type==='pow' ? CV.puissance(q) : CV.volume(q),
+    exSq.q<exSq.total-1 ? '<button class="btn-primary" onclick="exSqNext()">Question suivante →</button>' : '<button class="btn-primary" onclick="exSqEnd()">Voir mes résultats</button>');
+  if (ok) exSq.score++;
 }
 
 function exSqNext() { exSq.q++; renderExSq(); window.scrollTo(0,0); }
@@ -1368,21 +1234,22 @@ function renderExComp() {
     <div class="flex flex-wrap items-center gap-4 mb-2">
       <div class="flex flex-col items-center gap-1">
         <label class="text-xs text-gray-400 font-bold uppercase">Coefficient</label>
-        <input type="text" id="comp-coeff" class="answer-input" placeholder="ex: 3,5" inputmode="decimal" autocomplete="off" onfocus="numpadFocus(this.id)" ontouchstart="numpadFocus(this.id)">
+        <input type="text" id="comp-coeff" class="answer-input" placeholder="ex. : 3,5" inputmode="decimal" autocomplete="off" onfocus="numpadFocus(this.id)" ontouchstart="numpadFocus(this.id)">
       </div>
       <span class="text-2xl font-black text-gray-400 mt-4">× 10</span>
       <div class="flex flex-col items-center gap-1">
         <label class="text-xs text-gray-400 font-bold uppercase">Exposant</label>
-        <input type="text" id="comp-exp" class="power-input" placeholder="ex: −3" inputmode="numeric" autocomplete="off" onfocus="numpadFocus(this.id)" ontouchstart="numpadFocus(this.id)">
+        <input type="text" id="comp-exp" class="power-input" placeholder="ex. : −3" inputmode="numeric" autocomplete="off" onfocus="numpadFocus(this.id)" ontouchstart="numpadFocus(this.id)">
       </div>
       <div class="flex flex-col items-center gap-1">
         <label class="text-xs text-gray-400 font-bold uppercase">Unité</label>
         <span class="tag-unit text-xl mt-1">${toLabel}</span>
       </div>
     </div>
+    <div class="cv-message" role="status"></div>
     ${numpadWidget()}
     <div class="text-xs text-gray-500 mb-6 mt-4 bg-cyan-100 rounded-lg p-3">
-      <strong>Rappel :</strong> Si le résultat est un nombre entier ou décimal simple (ex: "5"), écris <strong>5</strong> dans le coefficient et <strong>0</strong> dans l'exposant.
+      <strong>Rappel :</strong> Si le résultat est un nombre entier ou décimal simple (ex. : « 5 »), écris <strong>5</strong> dans le coefficient et <strong>0</strong> dans l'exposant.
     </div>
     <button class="btn-primary" id="comp-verify-btn" onclick="verifyExComp()">Vérifier ma réponse</button>
   </div>`;
@@ -1398,65 +1265,9 @@ function renderExComp() {
 
 function verifyExComp() {
   const q = exComp.qs[exComp.q];
-  const rawC = document.getElementById('comp-coeff').value.trim().replace(',','.').replace('−','-');
-  const rawE = document.getElementById('comp-exp').value.trim().replace(',','.').replace('−','-');
-  if(!rawC || rawE==='') { alert('Merci de remplir les deux cases !'); return; }
-  const uC = parseFloat(rawC);
-  const uE = parseInt(rawE);
-  if(isNaN(uC)||isNaN(uE)) { alert('Valeurs invalides.'); return; }
-
-  const ansExp = q.powIn + q.expConv;
-  const cVal = q.coeff * Math.pow(10, ansExp);
-  const uVal = uC * Math.pow(10, uE);
-  const ok = Math.abs(uVal - cVal) < Math.abs(cVal)*1e-9 + 1e-30;
-  if(ok) exComp.score++;
-
-  document.getElementById('comp-verify-btn').disabled = true;
-  document.getElementById('comp-coeff').disabled = true;
-  document.getElementById('comp-exp').disabled = true;
-  if(ok) {
-    document.getElementById('comp-coeff').classList.add('input-correct');
-    document.getElementById('comp-exp').classList.add('input-correct');
-  } else {
-    document.getElementById('comp-coeff').classList.add('input-incorrect');
-    document.getElementById('comp-exp').classList.add('input-incorrect');
-  }
-  showExCompFeedback(q, ok, ansExp);
-}
-
-function showExCompFeedback(q, ok, ansExp) {
-  const cont = document.querySelector('#excomp-container .bg-cyan-50');
-  const fb = document.createElement('div');
-  fb.className = ok?'callout-success mt-4':'callout-danger mt-4';
-  const fromLabel = compLabelHTML(q.numFrom, q.numUnit, q.denFrom, q.denUnit, q.denPow);
-  const toLabel = compLabelHTML(q.numTo, q.numUnit, q.denTo, q.denUnit, q.denPow);
-  let steps = '';
-  steps += `<div class="font-black text-lg mb-4">${ok?'Bonne réponse !':'Pas tout à fait…'}</div>`;
-  steps += `<div class="font-bold text-gray-700 mb-3 text-base">Correction :</div>`;
-  steps += `<div class="bg-white rounded-xl p-4 mb-3 border border-gray-100 text-sm">
-    <span class="font-bold text-cyan-700">① Unité au numérateur (${q.numUnit})</span><br>
-    Départ − Arrivée = ${q.numFrom.exp} − (${q.numTo.exp}) = <strong class="text-cyan-700">${q.expNumPart}</strong>
-  </div>`;
-  steps += `<div class="bg-white rounded-xl p-4 mb-3 border border-gray-100 text-sm">
-    <span class="font-bold text-cyan-700">② Unité au dénominateur (${q.denUnit}${sup(q.denPow)})</span><br>
-    (Départ − Arrivée) × ${q.denPow} = (${q.denFrom.exp} − (${q.denTo.exp})) × ${q.denPow} = <strong class="text-cyan-700">${q.expDenPart}</strong>
-  </div>`;
-  steps += `<div class="bg-white rounded-xl p-4 mb-3 border border-gray-100 text-sm">
-    <span class="font-bold text-cyan-700">③ Exposant total</span><br>
-    ${q.expNumPart} + (${q.expDenPart}) = <strong class="text-cyan-700">${q.expConv}</strong>${q.powIn!==0?` ; puis + puissance initiale (${q.powIn}) = <strong class="text-cyan-700">${ansExp}</strong>`:''}
-  </div>`;
-  let numPart = q.powIn!==0 ? `${fmtCoeff(q.coeff)} × ${p10(q.powIn)}` : `${fmtCoeff(q.coeff)}`;
-  steps += `<div class="bg-cyan-100 rounded-xl p-4 border border-cyan-200 font-mono text-sm leading-relaxed">
-    <strong>${numPart} ${fromLabel}</strong> = ${fmtCoeff(q.coeff)} × ${p10(ansExp)} ${toLabel}
-  </div>`;
-  fb.innerHTML = steps;
-  cont.appendChild(fb);
-  const btnDiv = document.createElement('div');
-  btnDiv.className = 'mt-5 text-center';
-  btnDiv.innerHTML = exComp.q<exComp.total-1
-    ?`<button class="btn-primary" onclick="exCompNext()">Question suivante →</button>`
-    :`<button class="btn-primary" onclick="exCompEnd()">Voir mes résultats</button>`;
-  cont.appendChild(btnDiv);
+  const ok = corriger(document.querySelector('#excomp-container .bg-cyan-50'), 'comp-coeff', 'comp-exp', 'comp-verify-btn', CV.composee(q),
+    exComp.q<exComp.total-1 ? '<button class="btn-primary" onclick="exCompNext()">Question suivante →</button>' : '<button class="btn-primary" onclick="exCompEnd()">Voir mes résultats</button>');
+  if (ok) exComp.score++;
 }
 
 function exCompNext() { exComp.q++; renderExComp(); window.scrollTo(0,0); }
@@ -1503,7 +1314,7 @@ const CV = (function () {
   // nombre de chiffres significatifs du coefficient (réponse affichée)
   const chiffres = x => Math.max(1, String(x).replace('.', '').replace(/^0+/, '').replace(/0+$/, '').length);
   // valeur décimale quand elle reste lisible : « = 0,45 mA »
-  const simple = (v, vers) => (v >= 1e-3 && v < 1e7 ? ` = ${nb(+v.toPrecision(6))}&nbsp;${vers}` : '');
+  const simple = (v, vers) => (v >= 1e-3 && v < 1e7 ? `<br>= ${nb(+v.toPrecision(6))}&nbsp;${vers}` : '');
   const COEFS = [1.5, 2, 2.5, 3, 3.2, 4, 4.5, 5, 6, 6.4, 7, 7.5, 8, 9];
   // boutons de fin de cours : le premier est le bouton principal ;
   // [url, texte, true] : lien vers une autre application, ouvert dans une nouvelle fenêtre
@@ -1547,7 +1358,7 @@ const CV = (function () {
       ${k > 1 ? `<p>Différence des exposants : ${ent(pa.exp)} − ${par(pb.exp)} = ${ent(d)} ; unité au ${k === 2 ? 'carré' : 'cube'} : ${par(d)} × ${k} = <b>${ent(E)}</b></p>`
               : `<p>Exposant de conversion : ${ent(pa.exp)} − ${par(pb.exp)} = <b>${ent(E)}</b></p>`}
       ${p ? `<p>On ajoute cet exposant à la puissance de 10 du nombre : ${ent(p)} + ${par(E)} = <b>${ent(p + E)}</b></p>` : ''}
-      <p class="crs-calc">${ecr(x, p)}&nbsp;${de} = ${p ? `${nb(x)} × 10<sup>${ent(p)} + ${par(E)}</sup>&nbsp;${vers} = ` : ''}<span class="c">${ecr(x, p + E)}&nbsp;${vers}</span>${p + E ? simple(x * Math.pow(10, p + E), vers) : ''}</p>`;
+      <p class="crs-calc">${ecr(x, p)}&nbsp;${de}${p ? `<br>= ${nb(x)} × 10<sup>${ent(p)} + ${par(E)}</sup>&nbsp;${vers}<br>` : ' '}= <span class="c">${ecr(x, p + E)}&nbsp;${vers}</span>${p + E ? simple(x * Math.pow(10, p + E), vers) : ''}</p>`;
   }
 
   /* ================= MODULE 1 : les préfixes et la méthode ================= */
@@ -2012,7 +1823,29 @@ const CV = (function () {
     zone.innerHTML = '';
     new COURS.Cours(zone, def.etapes, { cle });
   }
-  return { lancer };
+
+  /* ================= SÉRIES : même diagnostic et même correction que dans les cours ================= */
+  const partie = q => q.parties[0];                                   // { valeur, diag(v), solution }
+  const prefixeDe = s => PR(s.slice(0, -1));                          // 'cm' → c
+  // volume en m³, dm³ ou cm³ à écrire en L, dL, cL… : q.expL (1 unité = 10^expL L), q.toLExp (préfixe d'arrivée)
+  function volume(q) {
+    const f = q.expL, e = q.toLExp, x = q.coeff, E = f - e;
+    const equiv = `1&nbsp;${q.fromUnit} = ${f ? pw(f) : '1'}&nbsp;L`;
+    const erreurs = [];
+    if (f) erreurs.push([-e, `1&nbsp;${q.fromUnit} ne vaut pas 1&nbsp;L : ${equiv}.`]);
+    if (e) erreurs.push([f, `${equiv} : ton résultat est en litres. Il reste à convertir les L en ${q.toUnit}.`], [f + e, msgSigne(0, e)]);
+    erreurs.push([E - 3, 'Le litre n\'est pas le m³ : 1&nbsp;L = 1&nbsp;dm³.']);
+    return conversion({ x, de: q.fromUnit, vers: q.toUnit, termes: [{ a: f, b: e, k: 1 }], erreurs,
+      aide: `Écris d'abord le volume en litres (${equiv}), puis convertis les L en ${q.toUnit}.`,
+      solution: () => `<p>Correspondance : ${equiv}.</p>
+        ${e ? `<p>Des L aux ${q.toUnit} : 0 − ${par(e)} = ${ent(-e)}</p><p>Exposant de conversion : ${ent(f)} + ${par(-e)} = <b>${ent(E)}</b></p>` : ''}
+        <p class="crs-calc">${nb(x)}&nbsp;${q.fromUnit}${e && f ? `<br>= ${ecr(x, f)}&nbsp;L<br>` : ' '}= <span class="c">${ecr(x, E)}&nbsp;${q.toUnit}</span>${E ? simple(x * Math.pow(10, E), q.toUnit) : ''}</p>` });
+  }
+  return { lancer,
+    simple: q => partie(conv1(q.coeff, q.powIn, q.from, q.to, q.unit)),
+    puissance: q => partie(conv3(q.coeff, q.powIn, prefixeDe(q.from.sym), prefixeDe(q.to.sym), q.from.pow)),
+    volume: q => partie(volume(q)),
+    composee: q => partie(conv4({ x: q.coeff, nu: q.numUnit, na: q.numFrom, nb: q.numTo, du: q.denUnit, da: q.denFrom, db: q.denTo, kd: q.denPow })) };
 })();
 
 // Init
