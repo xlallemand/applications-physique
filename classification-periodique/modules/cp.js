@@ -25,7 +25,7 @@
   /* ---------- Plan de l'application (sommaire, accueil, progression) ---------- */
   const PLAN = [
     { n: 1, titre: 'Explorer le tableau', desc: 'Ligne et couche externe, colonne et électrons de valence, ion et nombre de liaisons lus sur le tableau, familles',
-      parties: [{ nom: 'Explorer le tableau', simulation: 'module_1_simulation', noms: { simulation: 'Simulateur : explorer le tableau' } }], fiche: 'fiche_1' },
+      parties: [{ nom: 'Explorer le tableau', simulation: 'module_1_simulation', noms: { simulation: 'Simulateur : explorer le tableau' } }], fiche: 'fiche_1' },
     { n: 2, titre: 'Retrouver les liens', desc: 'Placer un élément d\'après sa configuration, configuration et électrons de valence d\'après la case, ion en comptant les cases',
       parties: [{ nom: 'Retrouver les liens', entrainement: 'module_2_manip', noms: { entrainement: 'Manipulation : retrouver les liens' } }] },
     { n: 3, titre: 'Défis', desc: 'Série notée sur 20 : placer un élément, prévoir un ion, prévoir le nombre de liaisons, reconnaître une famille',
@@ -234,7 +234,7 @@
     let rendues = 0, finies = 0;
     function partie() {
       const p = q.parties[rendues++];
-      const num = n > 1 && mode === 'serie' ? `<p class="ph-partie-num">Question ${rendues} / ${n}</p>` : '';
+      const num = n > 1 && mode === 'serie' ? `<p class="ph-partie-num">Question ${rendues} / ${n}</p>` : '';
       const d = el('div', 'ph-partie', `${num}${p.q ? `<div class="ph-partie-q">${p.q}</div>` : ''}<div class="ph-partie-fig"></div><div class="ph-partie-zone"></div><div class="ph-partie-retour" aria-live="polite"></div>
         <div class="ph-partie-aide"${mode === 'manip' ? ' hidden' : ''}><button type="button" class="btn-small">Afficher la réponse</button></div>`);
       zone.appendChild(d);
@@ -343,7 +343,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : recommence, les questions changent à chaque fois.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${opts.revoir ? `<a class="btn-secondary" style="text-decoration:none" href="${opts.revoir.href}">${opts.revoir.label}</a>` : ''}

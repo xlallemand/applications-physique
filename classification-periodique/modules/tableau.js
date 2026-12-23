@@ -162,7 +162,7 @@
     COLS.forEach(c => { h += `<span class="cp-tab-num" data-col="${c}" style="grid-row:1;grid-column:${gCol(c)}">${c}</span>`; });
     h += '<span class="cp-tab-gap" style="grid-row:2 / span 4;grid-column:4"><span>10 colonnes cachées</span></span>';
     for (let l = 1; l <= 4; l++) {
-      h += `<span class="cp-tab-lig" data-ligne="${l}" style="grid-row:${l + 1};grid-column:1"><b>${l}</b><small>n = ${l}</small></span>`;
+      h += `<span class="cp-tab-lig" data-ligne="${l}" style="grid-row:${l + 1};grid-column:1"><b>${l}</b><small>n = ${l}</small></span>`;
       COLS.forEach(c => {
         const z = aLaPlace(l, c), pos = `grid-row:${l + 1};grid-column:${gCol(c)}`;
         if (z) h += `<button type="button" class="cp-c" data-z="${z}" data-ligne="${l}" data-col="${c}" style="${pos}"></button>`;
@@ -187,7 +187,7 @@
         else txt = `<small class="cp-z">${z}</small><b class="cp-sym">${e.sym}</b><span class="cp-val">${valHTML(z)}</span>`;
         b.innerHTML = txt;
         const lu = st.contenu === 'vide' && st.ecrit[z] == null ? `case vide, ligne ${p.ligne}, colonne ${p.col}`
-          : `${nom(z)}${st.contenu === 'complet' ? `, Z = ${z}` : ''}, ligne ${p.ligne}, colonne ${p.col}`;
+          : `${nom(z)}${st.contenu === 'complet' ? `, Z = ${z}` : ''}, ligne ${p.ligne}, colonne ${p.col}`;
         b.setAttribute('aria-label', lu);
       });
     }
