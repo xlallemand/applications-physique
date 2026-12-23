@@ -100,9 +100,9 @@
     { id: '2', groupe: 'noyaux', titre: 'Transitions dans le diagramme (N, Z)', desc: 'Type de radioactivité, déplacement du plomb 184',
       contexte: `<p>On donne un extrait du diagramme (N, Z). On représente par des flèches des transitions d'un noyau vers un autre.</p>${FIG2}<p class="ph-donnees">Données : mercure Hg (Z = 80) ; thallium Tl (Z = 81) ; plomb Pb (Z = 82).</p>`,
       parties: [
-        choix('1. Type de radioactivité du plomb :', [['a', 'α'], ['m', 'β<sup>−</sup>'], ['p', 'β<sup>+</sup>']], 'a', '<p>Plomb : α (98 %, 100 %, 80 %).</p>', { melanger: false }),
-        choix('1. (suite) Du thallium :', [['a', 'α'], ['m', 'β<sup>−</sup>'], ['p', 'β<sup>+</sup>']], 'p', '<p>Thallium : β<sup>+</sup>.</p>', { melanger: false }),
-        choix('1. (suite) Du mercure :', [['a', 'α'], ['m', 'β<sup>−</sup>'], ['p', 'β<sup>+</sup>']], 'p', '<p>Mercure : β<sup>+</sup> (52 %, 73 %, 86,2 %).</p>', { melanger: false }),
+        choix('1. Type de radioactivité du plomb :', [['a', 'α'], ['m', 'β<sup>−</sup>'], ['p', 'β<sup>+</sup>']], 'a', '<p>Plomb : α (98 %, 100 %, 80 %).</p>', { indices: { m: 'Pour β<sup>−</sup>, Z augmente de 1. Dans les trois cases du plomb, on lit α.', p: 'Pour β<sup>+</sup>, Z diminue de 1. Dans les trois cases du plomb, on lit α.' }, melanger: false }),
+        choix('1. (suite) Du thallium :', [['a', 'α'], ['m', 'β<sup>−</sup>'], ['p', 'β<sup>+</sup>']], 'p', '<p>Thallium : β<sup>+</sup>.</p>', { indices: { a: 'Pour α, Z diminue de 2 et A de 4. Dans les cases du thallium, on lit un autre symbole.', m: 'Attention au signe : dans les cases du thallium, on lit β<sup>+</sup>. Z diminue de 1.' }, melanger: false }),
+        choix('1. (suite) Du mercure :', [['a', 'α'], ['m', 'β<sup>−</sup>'], ['p', 'β<sup>+</sup>']], 'p', '<p>Mercure : β<sup>+</sup> (52 %, 73 %, 86,2 %).</p>', { indices: { a: 'Pour α, Z diminue de 2 et A de 4. Dans les cases du mercure, on lit un autre symbole.', m: 'Attention au signe : dans les cases du mercure, on lit β<sup>+</sup>. Z diminue de 1.' }, melanger: false }),
         choix('2. Quelle flèche correspond à la désintégration du plomb 184 ?', [['r', 'la rouge (vers ¹⁸²Pb)'], ['v', 'la violette (vers ¹⁸⁰Hg)'], ['b', 'la bleue (vers ¹⁸²Hg)']], 'v',
           demo(['> Le plomb 184 est radioactif α : Z − 2 et N − 2 (A − 4).', 'Flèche violette :', 'Z = 82 − 2 = 80', 'A = 184 − 4 = 180 : ¹⁸⁰Hg', '> rouge : N − 2 seulement ; bleue : Z − 2 seulement : impossibles.']),
           { melanger: false, indices: { r: 'Vers ¹⁸²Pb : Z ne change pas, seuls 2 neutrons partent. Une particule α emporte 2 protons et 2 neutrons.', b: 'Vers ¹⁸²Hg : 2 protons partent mais N ne change pas. Une particule α emporte aussi 2 neutrons.' } }),
@@ -123,15 +123,15 @@
       contexte: '<p>Le phosphore 32 est radioactif et sa désintégration produit un noyau de soufre 32.</p><p class="ph-donnees">Données : phosphore P (Z = 15) ; soufre S (Z = 16).</p>',
       parties: [
         equa('1. Établis l\'équation : trouve A et Z de la particule émise, puis la particule.', [n(32, 15)], [n(32, 16), trou(n(0, -1, 'e'), 'AZs')], '<p>A = 32 − 32 = 0 ;</p><p>Z = 15 − 16 = −1 : un électron.</p>'),
-        choix('2. Type de radioactivité :', [['a', 'α'], ['m', 'β<sup>−</sup>'], ['p', 'β<sup>+</sup>']], 'm', '<p>Émission d\'un électron : β<sup>−</sup>.</p>', { melanger: false }),
+        choix('2. Type de radioactivité :', [['a', 'α'], ['m', 'β<sup>−</sup>'], ['p', 'β<sup>+</sup>']], 'm', '<p>Émission d\'un électron : β<sup>−</sup>.</p>', { indices: { a: 'Pour α, A diminue de 4. Ici, A ne change pas : la particule émise est un électron.', p: 'Pour β<sup>+</sup>, un positon est émis et Z diminue de 1. Ici, c\'est un électron et Z augmente de 1.' }, melanger: false }),
       ] },
     /* ---------- 5 ---------- */
     { id: '5', groupe: 'noyaux', titre: 'Étiquettes de désintégrations', desc: 'Type de radioactivité d\'après A et Z',
       contexte: '<p>Pour chacune des désintégrations suivantes, précise le type de radioactivité correspondant.</p><p class="ph-calc">²¹⁸Po → ²¹⁴Pb &nbsp; ¹²³I → ¹²³Te &nbsp; ⁴⁰K → ⁴⁰Ca</p><p class="ph-donnees">Données : potassium K (Z = 19) ; calcium Ca (Z = 20) ; tellure Te (Z = 52) ; iode I (Z = 53) ; plomb Pb (Z = 82) ; polonium Po (Z = 84).</p>',
       parties: [
-        choix('²¹⁸Po → ²¹⁴Pb :', [['a', 'α'], ['m', 'β<sup>−</sup>'], ['p', 'β<sup>+</sup>']], 'a', '<p>A − 4 et Z : 84 → 82, Z − 2 : perte de 2 protons et 2 neutrons, radioactivité α.</p>', { melanger: false }),
-        choix('¹²³I → ¹²³Te :', [['a', 'α'], ['m', 'β<sup>−</sup>'], ['p', 'β<sup>+</sup>']], 'p', '<p>A inchangé, Z : 53 → 52 : perte d\'un proton, émission d\'un positon ⁰₁e : β<sup>+</sup>.</p>', { melanger: false }),
-        choix('⁴⁰K → ⁴⁰Ca :', [['a', 'α'], ['m', 'β<sup>−</sup>'], ['p', 'β<sup>+</sup>']], 'm', '<p>A inchangé, Z : 19 → 20 : gain d\'un proton, émission d\'un électron ⁰₋₁e : β<sup>−</sup>.</p>', { melanger: false }),
+        choix('²¹⁸Po → ²¹⁴Pb :', [['a', 'α'], ['m', 'β<sup>−</sup>'], ['p', 'β<sup>+</sup>']], 'a', '<p>A − 4 et Z : 84 → 82, Z − 2 : perte de 2 protons et 2 neutrons, radioactivité α.</p>', { indices: { m: 'Pour β<sup>−</sup>, Z augmente de 1 et A ne change pas. Ici, A passe de 218 à 214.', p: 'Pour β<sup>+</sup>, Z diminue de 1 et A ne change pas. Ici, A passe de 218 à 214.' }, melanger: false }),
+        choix('¹²³I → ¹²³Te :', [['a', 'α'], ['m', 'β<sup>−</sup>'], ['p', 'β<sup>+</sup>']], 'p', '<p>A inchangé, Z : 53 → 52 : perte d\'un proton, émission d\'un positon ⁰₁e : β<sup>+</sup>.</p>', { indices: { a: 'Pour α, A diminue de 4 et Z de 2. Ici, A ne change pas.', m: 'Pour β<sup>−</sup>, Z augmente de 1. Ici, Z passe de 53 à 52.' }, melanger: false }),
+        choix('⁴⁰K → ⁴⁰Ca :', [['a', 'α'], ['m', 'β<sup>−</sup>'], ['p', 'β<sup>+</sup>']], 'm', '<p>A inchangé, Z : 19 → 20 : gain d\'un proton, émission d\'un électron ⁰₋₁e : β<sup>−</sup>.</p>', { indices: { a: 'Pour α, A diminue de 4 et Z de 2. Ici, A ne change pas.', p: 'Pour β<sup>+</sup>, Z diminue de 1. Ici, Z passe de 19 à 20.' }, melanger: false }),
       ] },
     /* ---------- 6 ---------- */
     { id: '6', groupe: 'loi', titre: 'Champignons de Fukushima', desc: 'Constante radioactive, noyaux restants',
