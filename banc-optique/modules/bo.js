@@ -829,6 +829,7 @@
      MANIPULATIONS : banc libre et TP guidés (panneau du bas)
      ============================================================ */
   const libreSauve = { comps: null, L: 100 };
+  let ouvreEtape = false;                 // vrai pendant la construction d'une étape
   let tpEtape = 0, tpFaites = new Set(), tpReplie = false, ecouteursEtape = [];
 
   function choisirMode(mode, parUtilisateur) {
@@ -875,7 +876,9 @@
     const g = D.tpZone.querySelector('[data-a3="g"]'), d = D.tpZone.querySelector('[data-a3="d"]');
     const et = def.etapes[tpEtape];
     g.innerHTML = `<h3 class="bo-tp-h">${tpEtape + 1}. ${et.titre}</h3>`;
-    et.rendre(apiEtape(g, d));
+    // à l'ouverture d'une étape, le panneau reste en haut : il ne défile qu'après une réponse
+    ouvreEtape = true;
+    try { et.rendre(apiEtape(g, d)); } finally { ouvreEtape = false; }
   }
   function tpRendreTete() {
     const def = BO.TP[etat.mode];
@@ -994,6 +997,7 @@
 
   // amener à l'écran ce qui vient d'apparaître dans le panneau (sans faire défiler la page)
   function defiler(e) {
+    if (ouvreEtape) return;
     setTimeout(() => {
       const col = e.closest('.bo-tp-col');
       if (!col) return;
