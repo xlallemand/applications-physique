@@ -66,13 +66,13 @@ function demonstration() {
   // démonstration pas à pas de ℓ = 2λD / a : tan θ, petit angle, égalité des deux expressions de θ
   return { theme: 'Démonstration : ℓ = 2λD / a', enonce: `<p>Une fente de largeur a est éclairée par un laser de longueur d'onde λ${' '}; la tache centrale a une largeur ℓ sur un écran à la distance D.</p>${figMontage({ ell: true })}`,
     parties: [
-      fq.choix('Dans le triangle rectangle, tan θ vaut :', [o('ok', '(ℓ / 2) / D'), o('b', 'ℓ / D'), o('c', 'D / (ℓ / 2)')], 'ok', { ,
+      fq.choix('Dans le triangle rectangle, tan θ vaut :', [o('ok', '(ℓ / 2) / D'), o('b', 'ℓ / D'), o('c', 'D / (ℓ / 2)')], 'ok', {
         indices: { b: 'Le côté opposé à θ est la demi-largeur ℓ / 2.', c: 'tan θ = côté opposé / côté adjacent.' },
         solution: figTriangle({ ell: true }) + demo(['tan θ = ' + fr('côté opposé', 'côté adjacent'), '= ' + fr('ℓ / 2', 'D')]) }),
       fq.choix('L\'angle θ est petit et exprimé en radian. On peut donc écrire :', [o('ok', 'θ = tan θ = ℓ / (2D)'), o('b', 'θ = 2 tan θ = ℓ / D'), o('c', 'θ = 1 / tan θ = 2D / ℓ')], 'ok', { colonne: true,
         indice: 'Pour un petit angle en radian, θ et tan θ ont la même valeur.',
         solution: demo(['> petit angle en radian :', 'θ = tan θ', '= ' + fr('ℓ', '2D')]) }),
-      fq.choix('Avec θ = λ / a, on en déduit :', [o('ok', 'ℓ = 2λD / a'), o('b', 'ℓ = λD / a'), o('c', 'ℓ = 2aD / λ')], 'ok', { ,
+      fq.choix('Avec θ = λ / a, on en déduit :', [o('ok', 'ℓ = 2λD / a'), o('b', 'ℓ = λD / a'), o('c', 'ℓ = 2aD / λ')], 'ok', {
         indice: 'Égale les deux expressions de θ, puis isole ℓ.',
         solution: demo([fr('λ', 'a') + ' = ' + fr('ℓ', '2D'), '⟺ ℓ = ' + fr('2λD', 'a')]) })] };
 }
