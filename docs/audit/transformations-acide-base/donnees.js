@@ -159,7 +159,7 @@ window.AUDIT = {
    "prop": "Utiliser la présentation du cours (une étape par ligne) pour ces corrections et pour la fiche 6.",
    "ou": "modules/exercices.js, séries 5 et 6, fiche 6",
    "page": "modules/fiche_6.html",
-   "commit": "17e8d93",
+   "commit": "17e8d93 4b4f7ea",
    "avant": "captures/09.jpg",
    "apres": "captures/09-apres.jpg",
    "choix": "valider",
