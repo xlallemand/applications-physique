@@ -34,10 +34,10 @@ document.getElementById('fiche').innerHTML = `
     <h3 class="cours-titre">Acides forts et bases fortes</h3>
     <div class="cle"><p><b class="cle-titre">Acide fort.</b> Réaction <b>totale</b> avec l'eau ; pas de base conjuguée dans l'eau (A<sup>${M}</sup> spectateur).</p>
       <p class="som-formule">AH + H<sub>2</sub>O → A<sup>${M}</sup> + ${H3Op}</p>
-      <p class="som-formule">acide fort dans l'eau = ${H3Op}</p></div>
+      <p class="som-formule">acide fort dans l'eau = ${H3Op}</p></div>
     <div class="cle"><p><b class="cle-titre">Base forte.</b> Réaction <b>totale</b> avec l'eau ; pas d'acide conjugué dans l'eau.</p>
       <p class="som-formule">B<sup>${M}</sup> + H<sub>2</sub>O → BH + ${HOm}</p>
-      <p class="som-formule">base forte dans l'eau = ${HOm}</p></div>
+      <p class="som-formule">base forte dans l'eau = ${HOm}</p></div>
     <div class="som-defile"><table class="som-tab">
       <thead><tr><th>Espèce</th><th>Avant dissolution</th><th>En solution</th></tr></thead>
       <tbody><tr><td>acide chlorhydrique</td><td>HCl (gaz)</td><td>(${H3Op}, Cl<sup>${M}</sup>)</td></tr>
@@ -50,14 +50,14 @@ document.getElementById('fiche').innerHTML = `
   <section class="er-card" id="equilibre">
     <h3 class="cours-titre">Équilibre chimique et taux d'avancement</h3>
     <div class="cle"><p><b class="cle-titre">Réaction non totale.</b> ${xf} < ${xm} : à l'état final, réactifs et produits coexistent, leurs quantités ne varient plus : <b>état d'équilibre</b>, réaction équilibrée, symbole <b>⇄</b>.</p></div>
-    <div class="cle"><p class="som-formule">τ = <span class="som-fr"><span>${xf}</span><span>${xm}</span></span> (sans unité)</p>
-      <p>τ < 1 : réaction équilibrée (⇄) ; τ = 1 : totale ou quasi totale (→) ; τ ≪ 1 : très peu avancée.</p></div>
-    <p><b>Acide + eau</b> : tableau à trois lignes (initial, final (équilibre), final si totale) ; ${xm} = n<sub>0</sub> ; <b>${xf} = ${H3O} × V = 10<sup>${M}pH</sup> × V</b>.</p>
+    <div class="cle"><p class="som-formule">τ = <span class="som-fr"><span>${xf}</span><span>${xm}</span></span> (sans unité)</p>
+      <p>τ < 1 : réaction équilibrée (⇄) ; τ = 1 : totale ou quasi totale (→) ; τ ≪ 1 : très peu avancée.</p></div>
+    <p><b>Acide + eau</b> : tableau à trois lignes (initial, final (équilibre), final si totale) ; ${xm} = n<sub>0</sub> ; <b>${xf} = ${H3O} × V = 10<sup>${M}pH</sup> × V</b>.</p>
     ${FAB.tableau({ r: ['CH<sub>3</sub>COOH', 'H<sub>2</sub>O'], p: [`CH<sub>3</sub>COO<sup>${M}</sup>`, H3Op], fleche: '⇄', lignes: [
       { etat: 'initial', x: '0', cases: ['5,0 × 10<sup>−4</sup>', 'excès', '0', '0'] },
       { etat: 'final (équilibre)', x: xf, cases: [`5,0 × 10<sup>−4</sup> ${M} ${xf}`, 'excès', xf, xf] },
       { etat: 'final si totale', x: xm, cases: [`5,0 × 10<sup>−4</sup> ${M} ${xm}`, 'excès', xm, xm] }] })}
-    <p>Exemple (V = 50 mL, pH = 3,4) : ${xf} = 10<sup>${M}3,4</sup> × 0,050 = 2,0 × 10<sup>${M}5</sup> mol ; τ = 2,0 × 10<sup>${M}5</sup> / 5,0 × 10<sup>${M}4</sup> = 0,040 < 1 : CH<sub>3</sub>COOH + H<sub>2</sub>O ⇄ CH<sub>3</sub>COO<sup>${M}</sup> + ${H3Op}.</p>
+    <p>Exemple (V = 50 mL, pH = 3,4) : ${xf} = 10<sup>${M}3,4</sup> × 0,050 = 2,0 × 10<sup>${M}5</sup> mol ; τ = 2,0 × 10<sup>${M}5</sup> / 5,0 × 10<sup>${M}4</sup> = 0,040 < 1 : CH<sub>3</sub>COOH + H<sub>2</sub>O ⇄ CH<sub>3</sub>COO<sup>${M}</sup> + ${H3Op}.</p>
   </section>
 
   <div class="er-actions som-fiche-liens">

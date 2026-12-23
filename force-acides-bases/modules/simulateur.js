@@ -51,15 +51,15 @@
             <div class="fab-valeurs" data-a="valeurs"></div>` },
         { id: 'couple', html: `<span class="fab-reglage-l"><span>Couple</span></span><div class="fab-couples">${COUPLES.map((k, i) => `<button type="button" data-c="${i}" aria-pressed="false">${k.nom}</button>`).join('')}</div>` },
         { id: 'defis', html: '<div data-a="defis"></div>' },
-        { id: 'tampon', html: `<p class="fab-valeurs">Solution tampon : 10 mmol de CH<sub>3</sub>COOH et 10 mmol de CH<sub>3</sub>COO<sup>${M}</sup> dans 100 mL (${PKA} = 4,8). À côté, 100 mL d'eau pure.</p>
+        { id: 'tampon', html: `<p class="fab-valeurs">Solution tampon : 10 mmol de CH<sub>3</sub>COOH et 10 mmol de CH<sub>3</sub>COO<sup>${M}</sup> dans 100 mL (${PKA} = 4,8). À côté, 100 mL d'eau pure.</p>
             <div class="fab-tampon"><div>Tampon<br><b data-a="pht"></b><br><span data-a="dt"></span></div><div>Eau pure<br><b data-a="phe"></b><br><span data-a="de"></span></div></div>
             <div class="fab-boutons"><button type="button" class="btn-secondary" data-t="acide">+ 1 mL d'acide chlorhydrique</button><button type="button" class="btn-secondary" data-t="base">+ 1 mL de soude</button>
               <button type="button" class="btn-secondary" data-t="dil">Diluer 2 fois</button><button type="button" class="btn-small" data-t="raz">↺ Recommencer</button></div>
             <p class="er-petit">Acide chlorhydrique et soude à 0,10 mol·L<sup>${M}1</sup> : chaque ajout apporte 0,10 mmol de H<sub>3</sub>O<sup>+</sup> ou de HO<sup>${M}</sup>. La figure montre le couple du tampon.</p>` },
         { id: 'bilan', html: `<div class="fab-bilan">
-            <div class="cle"><p><b>pH < ${PKA}</b> : la forme acide prédomine ; <b>pH > ${PKA}</b> : la forme basique ; <b>pH = ${PKA}</b> : 50 % de chaque, intersection des courbes de distribution.</p></div>
+            <div class="cle"><p><b>pH < ${PKA}</b> : la forme acide prédomine ; <b>pH > ${PKA}</b> : la forme basique ; <b>pH = ${PKA}</b> : 50 % de chaque, intersection des courbes de distribution.</p></div>
             <div class="cle"><p>Diacide : deux ${PKA}, trois domaines ; acide α-aminé : cation, <b>zwitterion</b>, anion.</p></div>
-            <div class="cle"><p>Indicateur coloré : teinte sensible dans sa zone de virage (≈ ${PKA} ± 1).</p></div>
+            <div class="cle"><p>Indicateur coloré : teinte sensible dans sa zone de virage (≈ ${PKA} ± 1).</p></div>
             <div class="cle"><p>Solution tampon : acide faible + base conjuguée en quantités voisines ; son pH varie peu par ajout d'acide, de base ou par dilution.</p></div></div>` },
       ],
       surOnglet: id => {
@@ -80,7 +80,7 @@
       const k = E.couple, f = FAB.fractions(E.pH, k.pKa), maj = f.indexOf(Math.max(...f));
       curseur.value = E.pH;
       zone.querySelector('[data-v="ph"]').textContent = fmt(E.pH, 1);
-      zone.querySelector('[data-a="phv"]').textContent = 'pH = ' + fmt(E.pH, 1);
+      zone.querySelector('[data-a="phv"]').textContent = 'pH = ' + fmt(E.pH, 1);
       // forme prédominante ; le H⁺ part ou arrive quand on change de domaine
       $f('mol').innerHTML = k.id === 'alanine' ? `${FAB.alanine(2 - maj)}<div class="fab-sd-forme"><small>forme prédominante</small>${k.noms[maj]}</div>`
         : `<div class="fab-sd-forme"><small>forme prédominante</small>${k.fH[maj]}</div>`;
@@ -106,7 +106,7 @@
       $f('predo').innerHTML = FAB.predo({ pKa: k.pKa, esp: k.esp, pH: E.pH, noms: E.montrer ? null : k.pKa.map(() => '?'), aligne: w / kp });
       const hh = (g.clientHeight || 120) / kp;
       g.innerHTML = FAB.distrib({ pKa: k.pKa, xmin: 0, xmax: 14, pH: E.pH, w: w / kp, h: hh, aligne: true, pasY: hh < 170 ? 25 : 10, aria: 'Diagramme de distribution du couple choisi' });
-      zone.querySelector('[data-a="valeurs"]').innerHTML = E.montrer ? k.pKa.map((p, i) => `${PKA}${k.pKa.length > 1 ? '<sub>' + (i + 1) + '</sub>' : ''} = <b>${fmt(p, 1)}</b>`).join(' ; ')
+      zone.querySelector('[data-a="valeurs"]').innerHTML = E.montrer ? k.pKa.map((p, i) => `${PKA}${k.pKa.length > 1 ? '<sub>' + (i + 1) + '</sub>' : ''} = <b>${fmt(p, 1)}</b>`).join(' ; ')
         : `${PKA} à trouver : lis-le sur le diagramme de distribution (intersection des courbes).`;
       zone.querySelectorAll('[data-c]').forEach(b => b.setAttribute('aria-pressed', COUPLES[+b.dataset.c] === k ? 'true' : 'false'));
       dessinerTampon();
@@ -123,8 +123,8 @@
     }
     function dessinerTampon() {
       const pt = phTampon(), pe = phEau();
-      zone.querySelector('[data-a="pht"]').textContent = 'pH = ' + fmt(pt, 2);
-      zone.querySelector('[data-a="phe"]').textContent = 'pH = ' + fmt(pe, 2);
+      zone.querySelector('[data-a="pht"]').textContent = 'pH = ' + fmt(pt, 2);
+      zone.querySelector('[data-a="phe"]').textContent = 'pH = ' + fmt(pe, 2);
       zone.querySelector('[data-a="dt"]').textContent = 'variation : ' + fmt(pt - 4.8, 2);
       zone.querySelector('[data-a="de"]').textContent = 'variation : ' + fmt(pe - 7, 2);
     }
@@ -180,7 +180,7 @@
           b.onclick = () => {
             if (!(E.couple.id === 'carbonique' && Math.abs(E.pH - 7.4) < .051)) { C.message('Règle d\'abord le pH sur 7,4 avec le couple du CO<sub>2</sub> dissous.', 'refus'); return; }
             if (b.dataset.q === '1') { E.sangOk = true; C.message(`Juste : 6,4 < 7,4 < 10,3, ${HCO3} prédomine dans le sang.`, 'ok'); D.verifier(E); }
-            else C.message(`Ce n'est pas ça : place 7,4 sur le diagramme, entre ${PKA}<sub>1</sub> = 6,4 et ${PKA}<sub>2</sub> = 10,3.`, 'refus');
+            else C.message(`Ce n'est pas ça : place 7,4 sur le diagramme, entre ${PKA}<sub>1</sub> = 6,4 et ${PKA}<sub>2</sub> = 10,3.`, 'refus');
           };
         });
       },

@@ -48,14 +48,14 @@ function formes() {
     const a = hasard(ACIDES);
     return { theme: 'Acide fort dans l\'eau', parties: [{ type: 'choix', colonne: true, q: `${a.nom[0].toUpperCase() + a.nom.slice(1)} est une solution d'acide fort ${a.f}. Quelles espèces contient-elle (en plus de l'eau) ?`,
       options: [o('ok', `${H3Op} et ${a.b}`), o('mol', `des molécules ${a.f}`), o('tout', `${a.f}, ${H3Op} et ${a.b}`), o('ho', `${HOm} et ${a.b}`)], bonne: 'ok',
-      indices: { mol: 'Un acide fort réagit totalement avec l\'eau : il n\'en reste plus.', tout: 'Réaction totale : l\'acide fort ne coexiste pas avec ses produits.', ho: `Acide fort dans l'eau = ${H3Op}.` },
-      solution: `Acide fort dans l'eau = ${H3Op} : la solution contient ${H3Op} et ${a.b} (spectateur).` }] };
+      indices: { mol: 'Un acide fort réagit totalement avec l\'eau : il n\'en reste plus.', tout: 'Réaction totale : l\'acide fort ne coexiste pas avec ses produits.', ho: `Acide fort dans l'eau = ${H3Op}.` },
+      solution: `Acide fort dans l'eau = ${H3Op} : la solution contient ${H3Op} et ${a.b} (spectateur).` }] };
   }
   const b = hasard(BASES);
   return { theme: 'Base forte dans l\'eau', parties: [{ type: 'choix', colonne: true, q: `On dissout ${b.f} dans l'eau : on obtient ${b.nom}, une base forte. Quelles espèces contient la solution (en plus de l'eau) ?`,
     options: [o('ok', `${b.c} et ${HOm}`), o('mol', `des molécules ${b.f}`), o('h3o', `${b.c} et ${H3Op}`)], bonne: 'ok',
-    indices: { mol: `${b.f} n'existe pas dans l'eau : écris ${HOm}.`, h3o: `Base forte dans l'eau = ${HOm}.` },
-    solution: `Base forte dans l'eau = ${HOm} : la solution contient ${b.c} et ${HOm}.` }] };
+    indices: { mol: `${b.f} n'existe pas dans l'eau : écris ${HOm}.`, h3o: `Base forte dans l'eau = ${HOm}.` },
+    solution: `Base forte dans l'eau = ${HOm} : la solution contient ${b.c} et ${HOm}.` }] };
 }
 function equationEau() {
   const a = hasard(ACIDES);
@@ -93,15 +93,15 @@ function tauSimple() {
   const xmax = hasard([2, 4, 5, 8]) , t = hasard([.05, .1, .2, .25, .5]);
   const x = +(xmax * t).toFixed(3);
   return { theme: 'Taux d\'avancement', parties: [
-    { type: 'nombre', q: `${xm} = ${fmt(xmax)} mmol et ${xf} = ${fmt(x)} mmol. Calcule τ.`, label: 'τ =', valeur: t, rel: .01,
-      diag: v => (TAB.proche(v, 1 / t, .02) ? `C'est l'inverse : τ = ${xf} / ${xm} ≤ 1.` : null), solution: `τ = ${fmt(x)} / ${fmt(xmax)} = ${fmt(t)}` },
+    { type: 'nombre', q: `${xm} = ${fmt(xmax)} mmol et ${xf} = ${fmt(x)} mmol. Calcule τ.`, label: 'τ =', valeur: t, rel: .01,
+      diag: v => (TAB.proche(v, 1 / t, .02) ? `C'est l'inverse : τ = ${xf} / ${xm} ≤ 1.` : null), solution: `τ = ${fmt(x)} / ${fmt(xmax)} = ${fmt(t)}` },
     { type: 'choix', q: 'La réaction est-elle totale ?', melanger: false, options: [o('non', 'non : τ < 1, réaction équilibrée (⇄)'), o('oui', 'oui : réaction totale (→)')], bonne: 'non',
-      indices: { oui: 'Totale si τ = 1 seulement.' }, solution: 'τ < 1 : la réaction est équilibrée, on écrit ⇄.' }] };
+      indices: { oui: 'Totale si τ = 1 seulement.' }, solution: 'τ < 1 : la réaction est équilibrée, on écrit ⇄.' }] };
 }
 function coexistence() {
-  return { theme: 'Équilibre chimique', parties: [{ type: 'choix', colonne: true, q: 'Une réaction a un taux d\'avancement final τ = 0,03. Que peut-on dire de l\'état final ?',
+  return { theme: 'Équilibre chimique', parties: [{ type: 'choix', colonne: true, q: 'Une réaction a un taux d\'avancement final τ = 0,03. Que peut-on dire de l\'état final ?',
     options: [o('ok', 'les réactifs et les produits coexistent ; la réaction est très peu avancée'), o('tot', 'il ne reste que les produits'), o('rien', 'la réaction n\'a pas eu lieu')], bonne: 'ok',
-    indices: { tot: 'C\'est le cas d\'une réaction totale (τ = 1).', rien: 'τ > 0 : des produits ont été formés, un peu.' },
+    indices: { tot: 'C\'est le cas d\'une réaction totale (τ = 1).', rien: 'τ > 0 : des produits ont été formés, un peu.' },
     solution: 'τ ≪ 1 : état d\'équilibre où réactifs et produits coexistent ; très peu de produit est formé.' }] };
 }
 // x_f à partir du pH, puis τ
@@ -114,20 +114,20 @@ function avecPH(fort) {
   const x = Math.pow(10, -phAff) * V / 1000, tau = fort ? 1 : x / n0;
   const acide = fort ? 'd\'acide nitrique' : 'd\'acide méthanoïque HCOOH';
   const parties = [
-    { type: 'sci', q: `Calcule ${xf} (2 chiffres significatifs).`, label: `${xf} =`, unite: 'mol', valeur: x, cs: 2,
-      diag: v => (TAB.proche(v, Math.pow(10, -phAff), .03) ? `Tu as calculé ${H3O} : multiplie par V (en L) pour avoir une quantité de matière.` : TAB.proche(v, Math.pow(10, -phAff) * V, .03) ? `V doit être en litres : ${V} mL = ${fmt(V / 1000)} L.` : null),
-      indice: `${xf} = ${H3O} × V, avec ${H3O} = 10<sup>${M}pH</sup>.`,
-      solution: demo([`${xf} = ${H3O} × V = 10<sup>${M}${fmt(phAff)}</sup> × ${fmt(V / 1000)}`, `= <span class="c">${sci(x, 2)} mol</span>`]) },
-    { type: 'nombre', q: `Avec ${xm} = n<sub>0</sub>, calcule τ.`, label: 'τ =', valeur: tau, rel: .04, unite: CALC, affiche: cs(tau, 2),
-      diag: v => (TAB.proche(v * tau, 1, .05) && tau < .95 ? `C'est l'inverse : τ = ${xf} / ${xm}.` : null), solution: `τ = ${sci(x, 2)} / ${sci(n0, 2)} = ${cs(tau, 2)}` },
+    { type: 'sci', q: `Calcule ${xf} (2 chiffres significatifs).`, label: `${xf} =`, unite: 'mol', valeur: x, cs: 2,
+      diag: v => (TAB.proche(v, Math.pow(10, -phAff), .03) ? `Tu as calculé ${H3O} : multiplie par V (en L) pour avoir une quantité de matière.` : TAB.proche(v, Math.pow(10, -phAff) * V, .03) ? `V doit être en litres : ${V} mL = ${fmt(V / 1000)} L.` : null),
+      indice: `${xf} = ${H3O} × V, avec ${H3O} = 10<sup>${M}pH</sup>.`,
+      solution: demo([`${xf} = ${H3O} × V = 10<sup>${M}${fmt(phAff)}</sup> × ${fmt(V / 1000)}`, `= <span class="c">${sci(x, 2)} mol</span>`]) },
+    { type: 'nombre', q: `Avec ${xm} = n<sub>0</sub>, calcule τ.`, label: 'τ =', valeur: tau, rel: .04, unite: CALC, affiche: cs(tau, 2),
+      diag: v => (TAB.proche(v * tau, 1, .05) && tau < .95 ? `C'est l'inverse : τ = ${xf} / ${xm}.` : null), solution: `τ = ${sci(x, 2)} / ${sci(n0, 2)} = ${cs(tau, 2)}` },
     { type: 'choix', q: 'Conclusion :', colonne: true, options: [o('f', 'l\'acide est fort : réaction totale avec l\'eau'), o('fa', 'l\'acide est faible : réaction équilibrée avec l\'eau')], bonne: fort ? 'f' : 'fa', melanger: false,
-      indices: { f: 'τ < 1 : la réaction n\'est pas totale.', fa: 'τ = 1 : la réaction est totale.' }, solution: fort ? 'τ = 1 : réaction totale, acide fort.' : 'τ < 1 : réaction équilibrée, acide faible.' }];
-  return { theme: 'Taux d\'avancement à partir du pH', enonce: `<p>On introduit n<sub>0</sub> = ${sci(n0, 2)} mol ${acide} dans V = ${V} mL d'eau. Le pH mesuré vaut ${fmt(phAff, 1)}.</p>`, parties };
+      indices: { f: 'τ < 1 : la réaction n\'est pas totale.', fa: 'τ = 1 : la réaction est totale.' }, solution: fort ? 'τ = 1 : réaction totale, acide fort.' : 'τ < 1 : réaction équilibrée, acide faible.' }];
+  return { theme: 'Taux d\'avancement à partir du pH', enonce: `<p>On introduit n<sub>0</sub> = ${sci(n0, 2)} mol ${acide} dans V = ${V} mL d'eau. Le pH mesuré vaut ${fmt(phAff, 1)}.</p>`, parties };
 }
 
 TAB.serie({
   app: document.getElementById('app'), badge: 'MODULE 1 · QUESTIONS', titre: 'Acides forts, bases fortes, équilibre chimique',
-  intro: '<p class="er-contexte">Acide fort dans l\'eau = H<sub>3</sub>O<sup>+</sup>, base forte = HO<sup>−</sup>, équations, taux d\'avancement. Garde ta calculatrice à portée de main.</p>',
+  intro: '<p class="er-contexte">Acide fort dans l\'eau = H<sub>3</sub>O<sup>+</sup>, base forte = HO<sup>−</sup>, équations, taux d\'avancement. Garde ta calculatrice à portée de main.</p>',
   questions: () => {
     const r = melanger(REACTIONS);
     const premiere = formes();
