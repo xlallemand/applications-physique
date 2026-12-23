@@ -65,6 +65,15 @@ const DR = (function () {
     for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
     return a;
   }
+  // défis (numéros) et questions (identifiants) réussis, gardés dans le navigateur
+  const CLE = 'decroissance-radioactive-reussites';
+  const memoire = { defis: [], reps: [] };
+  try { const o = JSON.parse(localStorage.getItem(CLE) || '{}'); ['defis', 'reps'].forEach(k => { if (Array.isArray(o[k])) memoire[k] = o[k]; }); } catch (e) { /* pas de stockage */ }
+  function garder(k, v) {
+    if (memoire[k].includes(v)) return;
+    memoire[k].push(v);
+    try { localStorage.setItem(CLE, JSON.stringify(memoire)); } catch (e) { /* pas de stockage */ }
+  }
   const nouvelleGraine = () => (Math.random() * 4294967296) >>> 0;
 
   /* ============================================================
@@ -120,7 +129,7 @@ const DR = (function () {
     opts = opts || {};
     zone.innerHTML = `<div class="dr-defis-puces" role="tablist" aria-label="Défis">${liste.map((d, i) => `<button type="button" role="tab" class="dr-puce" data-p="${i}" aria-selected="false" aria-label="Défi ${i + 1}">${i + 1}</button>`).join('')}</div>
       <div class="dr-defi-t" data-a="defiTexte"></div><div class="dr-defis-bilan" data-a="bilanDefis" aria-live="polite"></div>`;
-    const faits = liste.map(() => false), puces = Array.from(zone.querySelectorAll('.dr-puce'));
+    const faits = liste.map((d, i) => memoire.defis.includes(i)), puces = Array.from(zone.querySelectorAll('.dr-puce'));
     let choisi = 0, marque = false;
     function choisir(i) {
       choisi = i;
@@ -133,11 +142,11 @@ const DR = (function () {
       if (opts.apres) opts.apres(i, zt, faits[i]);
     }
     puces.forEach((p, i) => { p.onclick = () => choisir(i); });
-    choisir(0);
+    choisir(Math.max(0, faits.indexOf(false)));
     function verifier(etat) {
       const nouveaux = [];
       liste.forEach((d, i) => {
-        if (!faits[i] && d.ok(etat)) { faits[i] = true; nouveaux.push(i); }
+        if (!faits[i] && d.ok(etat)) { faits[i] = true; garder('defis', i); nouveaux.push(i); }
         puces[i].classList.toggle('fait', faits[i]);
         puces[i].setAttribute('aria-label', `Défi ${i + 1}${faits[i] ? ', réussi' : ''}`);
       });
@@ -164,7 +173,8 @@ const DR = (function () {
     graine: nouvelleGraine(), t: 0, vivant: null, face: null, juste: [], N: [], A: [], sig1: null,
     tirages: [], sel: null, lecture: false,
     // mémoire des défis
-    t12mes: {}, ecarts: {}, attente4: null, deuxTirages: false, vuA: false, lu: false, dix: false, reps: {},
+    t12mes: {}, ecarts: {}, attente4: null, deuxTirages: false, vuA: false, lu: false, dix: false,
+    reps: Object.fromEntries(memoire.reps.map(id => [id, true])),      // questions réussies
   };
   let rng = hasard(st.graine);
   const LAM_DE = 1 / 6;                                 // mode « dés » : une face colorée sur six
@@ -206,7 +216,8 @@ const DR = (function () {
       st.t12mes[k] = st.t12mes[k] || {};
       st.t12mes[k][st.N0] = st.t12exp;
     }
-    if (st.t >= 10 * t12() && st.N0 >= 400) st.dix = true;
+    // défi 6 : 10 demi-vies atteintes, ou plus aucun noyau avant (il n'en restera pas davantage après)
+    if ((st.t >= 10 * t12() || st.N[st.t] === 0) && st.N0 >= 400) st.dix = true;
     if (st.vue === 'A' && st.t >= 10) st.vuA = true;
     return true;
   }
@@ -723,7 +734,7 @@ const DR = (function () {
           zt.appendChild(box);
           box.querySelectorAll('button').forEach(b => {
             b.onclick = () => {
-              if (b.dataset.v === d.q.bonne) { st.reps.qa = true; C.message(st.vuA ? 'Juste.' : 'Juste. Affiche maintenant l\'activité pendant au moins 10 itérations.', 'ok'); D.verifier(st); }
+              if (b.dataset.v === d.q.bonne) { st.reps.qa = true; garder('reps', 'qa'); C.message(st.vuA ? 'Juste.' : 'Juste. Affiche maintenant l\'activité pendant au moins 10 itérations.', 'ok'); D.verifier(st); }
               else { b.disabled = true; C.message(`Ce n'est pas ça. ${d.q.d[b.dataset.v]}`, 'refus'); }
             };
           });
@@ -789,7 +800,7 @@ const DR = (function () {
           if (x.nombre) {
             return `<div class="dr-question" data-q="${x.id}"><p><span class="dr-q-titre">${i + 1}.</span> Avec le réglage actuel, λ${NB}=${NB}${fmt(lam, 3)}${NB}s<sup>−1</sup>. Calcule la demi-vie t<sub>1/2</sub>${NB}=${NB}ln${NB}2${NB}/${NB}λ.</p>
               <div class="dr-champ"><label>t<sub>1/2</sub>${NB}= <input type="text" inputmode="decimal" autocomplete="off" aria-label="Demi-vie calculée, en secondes"></label> s <span class="calc-icone" role="img" aria-label="À calculer à la calculatrice" title="À calculer à la calculatrice"></span>
-              <button type="button" class="btn-small">Valider</button></div><div class="dr-reponse" data-r></div></div>`;
+              <button type="button" class="btn-small">Valider</button></div><div class="dr-reponse" data-r>${st.reps.q6 ? '<b class="dr-ok">✓</b> Question réussie : refais-la avec ce réglage si tu veux.' : ''}</div></div>`;
           }
           const fait = st.reps[x.id];
           return `<div class="dr-question" data-q="${x.id}"><p><span class="dr-q-titre">${i + 1}.</span> ${x.q}</p>
@@ -804,7 +815,7 @@ const DR = (function () {
               const v = Number(inp.value.replace(',', '.').replace(/\s/g, ''));
               if (!inp.value.trim() || !isFinite(v)) { rep.innerHTML = 'Écris un nombre.'; return; }
               const th = t12();
-              if (Math.abs(v - th) <= 0.02 * th) { st.reps.q6 = true; rep.innerHTML = `<b class="dr-ok">✓ Juste :</b> t<sub>1/2</sub>${NB}=${NB}0,693${NB}/${NB}${fmt(lamEff(), 3)}${NB}=${NB}${fmt(th, 3)}${NB}s.`; }
+              if (Math.abs(v - th) <= 0.02 * th) { st.reps.q6 = true; garder('reps', 'q6'); rep.innerHTML = `<b class="dr-ok">✓ Juste :</b> t<sub>1/2</sub>${NB}=${NB}0,693${NB}/${NB}${fmt(lamEff(), 3)}${NB}=${NB}${fmt(th, 3)}${NB}s.`; }
               else if (Math.abs(v - lamEff() / LN2) <= 0.02 * lamEff() / LN2) rep.innerHTML = 'Tu as calculé λ / ln 2 : c\'est ln 2 qu\'on divise par λ.';
               else if (Math.abs(v - LN2 * lamEff()) <= 0.02) rep.innerHTML = 'Tu as multiplié : t½ = ln 2 / λ est un quotient.';
               else rep.innerHTML = `Ce n'est pas ça : calcule ln${NB}2${NB}/${NB}λ avec ln${NB}2${NB}≈${NB}0,693.`;
@@ -816,7 +827,7 @@ const DR = (function () {
           bloc.querySelectorAll('.dr-seg button').forEach(b => {
             b.onclick = () => {
               if (st.reps[x.id]) return;
-              if (b.dataset.v === x.bonne) { st.reps[x.id] = true; b.classList.add('dr-juste'); rep.innerHTML = `<b class="dr-ok">✓</b> ${x.exp}`; }
+              if (b.dataset.v === x.bonne) { st.reps[x.id] = true; garder('reps', x.id); b.classList.add('dr-juste'); rep.innerHTML = `<b class="dr-ok">✓</b> ${x.exp}`; }
               else { b.disabled = true; rep.innerHTML = `<b>Ce n'est pas ça.</b> ${x.d[b.dataset.v]}`; }
             };
           });
