@@ -80,7 +80,7 @@
    le bilan « Bilan » marque l'activité comme faite.
    ============================================================ */
 const { o, partieChaine } = EL;
-document.getElementById('doc1').innerHTML = EL.dessin('maison');
+document.getElementById('doc1').innerHTML = `<div class="el-large">${EL.dessin('maison')}</div><div class="el-etroit">${EL.dessin('maisonV')}</div>`;
 const noms = { entree: 'Énergie reçue', sortie: 'Énergie fournie' };
 const nomsH = { entree: 'Énergie reçue', sortie: 'Énergies fournies' };
 

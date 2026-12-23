@@ -738,9 +738,9 @@
       ['UV', 'L\'ultraviolet', 1e-8, 4e-7, '10 nm', '400 nm'], ['visible', 'Le visible', 4e-7, 8e-7, '400 nm', '800 nm'],
       ['IR', 'L\'infrarouge', 8e-7, 1e-3, '800 nm', '1 mm'], ['hertz', 'Les ondes hertziennes', 1e-3, Infinity, '1 mm', '']], r = {};
     L.forEach(([id, nom, min, max, tMin, tMax]) => {
-      const s = /^Les/.test(nom) ? 'nt' : 'e';
-      if (lam < min) r[id] = `${nom} commence${s === 'nt' ? 'nt' : ''} à ${tMin} : ${lamTxt}, c'est plus petit.`;
-      else if (lam >= max) r[id] = `${nom} s'arrête${s === 'nt' ? 'nt' : ''} à ${tMax} : ${lamTxt}, c'est plus grand.`;
+      const s = /^Les/.test(nom) ? 'nt' : '';
+      if (lam < min) r[id] = `${nom} commence${s} à ${tMin} : ${lamTxt}, c'est plus petit.`;
+      else if (lam >= max) r[id] = `${nom} s'arrête${s} à ${tMax} : ${lamTxt}, c'est plus grand.`;
     });
     return r;
   }
@@ -787,6 +787,27 @@
      SPECTRE ÉLECTROMAGNÉTIQUE (cases de même largeur, bornes écrites)
      ============================================================ */
   let nSpectre = 0;
+  // version des téléphones : le même spectre, de haut en bas (λ augmente), affiché en entier
+  function spectreV() {
+    const id = 'el-arc-' + (++nSpectre), x0 = 92, w = 124, y0 = 30, h = 42;
+    const cases = ['rayons γ', 'rayons X', 'UV', 'visible', 'IR', 'micro-ondes', 'radio'];
+    const lam = [p10(-11) + ' m', p10(-8) + ' m', '400 nm', '800 nm', '1 mm', '1 m'];
+    const fr_ = ['3 × ' + p10(19), '3 × ' + p10(16), '7,5 × ' + p10(14), '3,75 × ' + p10(14), '3 × ' + p10(11), '3 × ' + p10(8)];
+    let s = `<defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1">` +
+      [400, 450, 490, 530, 570, 600, 640, 700, 800].map(nm => `<stop offset="${((nm - 400) / 400).toFixed(3)}" stop-color="${couleurLambda(nm)}"/>`).join('') + '</linearGradient></defs>';
+    s += txt(x0 - 12, 18, 'λ', 'el-t-b', 'end') + txt(x0 + w + 12, 18, 'f (Hz)', 'el-t-b');
+    cases.forEach((c, k) => {
+      const y = y0 + k * h;
+      s += `<rect x="${x0}" y="${y}" width="${w}" height="${h}" class="${k === 3 ? '' : k % 2 ? 'el-sp-c2' : 'el-sp-c'}"${k === 3 ? ` fill="url(#${id})"` : ''}/>` + txt(x0 + w / 2, y + h / 2 + 5, c, k === 3 ? 'el-t-vis' : 'el-t-sp', 'middle');
+    });
+    s += `<rect x="${x0}" y="${y0}" width="${w}" height="${7 * h}" class="el-sp-cadre"/>`;
+    lam.forEach((t, k) => { const y = y0 + (k + 1) * h; s += ligne(x0 - 7, y, x0 + w + 7, y, 'el-sp-borne') + txt(x0 - 12, y + 5, t, 'el-t-b', 'end') + txt(x0 + w + 12, y + 5, fr_[k], 'el-t-b'); });
+    // λ augmente vers le bas ; f et E augmentent vers le haut ; micro-ondes et radio : ondes hertziennes
+    const yF = y0 + 7 * h;
+    s += fl(10, y0 + 6, 10, yF - 6, 'el-f-fin', 9) + fl(316, yF - 6, 316, y0 + 6, 'el-f-fin', 9);
+    s += txt(4, yF + 22, 'λ augmente ↓', 'el-t-a') + txt(326, yF + 22, 'f et E augmentent ↑', 'el-t-a', 'end') + txt(165, yF + 46, 'micro-ondes et radio : ondes hertziennes', 'el-t-a', 'middle');
+    return `<svg viewBox="0 0 330 ${yF + 56}" class="el-spectre-v" role="img" aria-label="Spectre électromagnétique, de haut en bas, des longueurs d'onde les plus courtes aux plus longues : rayons gamma, rayons X, ultraviolet, visible (400 à 800 nm), infrarouge, micro-ondes, ondes radio">${s}</svg>`;
+  }
   function spectre() {
     const id = 'el-arc-' + (++nSpectre);
     const W = 700, x0 = 64, w = 87, yB = 62, hB = 46;
@@ -811,7 +832,7 @@
     const xa = x0 + 5 * w + 6, xb = x0 + 7 * w - 6, yH = yB + hB + 38;
     s += `<path d="M${xa},${yH - 6} V${yH} H${xb} V${yH - 6}" class="el-accolade"/>` + txt((xa + xb) / 2, yH + 17, 'ondes hertziennes', 'el-t-a', 'middle');
     s += fl(x0 + 470, yH + 38, x0 + 140, yH + 38, 'el-f-fin', 9) + txt(x0 + 305, yH + 58, 'f et l\'énergie E des photons augmentent', 'el-t-a', 'middle');
-    return `<div class="el-defile"><svg viewBox="0 0 ${W} ${yH + 66}" class="el-spectre" role="img" aria-label="Spectre électromagnétique, des longueurs d'onde les plus courtes aux plus longues : rayons gamma (moins de 10 puissance −11 m), rayons X (jusqu'à 10 puissance −8 m), ultraviolet (jusqu'à 400 nm), visible (400 à 800 nm), infrarouge (jusqu'à 1 mm), micro-ondes (jusqu'à 1 m), ondes radio. Micro-ondes et radio forment les ondes hertziennes. La fréquence et l'énergie des photons augmentent quand la longueur d'onde diminue.">${s}</svg></div>`;
+    return spectreV() + `<div class="el-defile el-large"><svg viewBox="0 0 ${W} ${yH + 66}" class="el-spectre" role="img" aria-label="Spectre électromagnétique, des longueurs d'onde les plus courtes aux plus longues : rayons gamma (moins de 10 puissance −11 m), rayons X (jusqu'à 10 puissance −8 m), ultraviolet (jusqu'à 400 nm), visible (400 à 800 nm), infrarouge (jusqu'à 1 mm), micro-ondes (jusqu'à 1 m), ondes radio. Micro-ondes et radio forment les ondes hertziennes. La fréquence et l'énergie des photons augmentent quand la longueur d'onde diminue.">${s}</svg></div>`;
   }
 
   /* ============================================================
@@ -1110,8 +1131,8 @@
       const u = o.point, i = def.f(u), x = G.X(u), y = G.Y(i);
       if (o.rect) s += `<rect x="${G.g}" y="${f1(y)}" width="${f1(x - G.g)}" height="${f1(G.h + G.Hh - y)}" class="el-rect"/>`;
       s += `<path d="M${f1(x)},${G.h + G.Hh} V${f1(y)} H${G.g}" class="ph-lecture" fill="none"/><circle cx="${f1(x)}" cy="${f1(y)}" r="5.5" class="ph-point"/>`;
-      // étiquette à droite du point, ou à gauche s'il est près du bord droit
-      if (o.etiq) s += x > G.W - 180 ? txt(x - 10, y - 12, o.etiq, 'el-t-lect', 'end') : txt(x + 8, y - 10, o.etiq, 'el-t-lect');
+      // étiquette à droite du point, ou à gauche et sous la courbe s'il est près du bord droit
+      if (o.etiq) s += x > G.W - 180 ? txt(x - 10, y + 20, o.etiq, 'el-t-lect', 'end') : txt(x + 8, y - 10, o.etiq, 'el-t-lect');
     }
     if (o.vide) s += `<circle cx="${f1(G.X(def.uv))}" cy="${f1(G.Y(0))}" r="5.5" class="ph-point"/>` + txt(Math.min(G.X(def.uv), G.W - 52), G.Y(0) - 12, 'tension à vide', 'el-t-lect', 'middle');
     return s;
@@ -1126,7 +1147,7 @@
     let s = axes(axPU(def), G, ['U (V)', 'P (W)']) + trace(u => u * def.f(u), 0, def.uv, G, def.p.max, 'el-c-p');
     if (o.sommet) {
       const m = def.mpp, x = G.X(m.u), y = G.Y(m.p);
-      s += `<path d="M${f1(x)},${G.h + G.Hh} V${f1(y)} H${G.g}" class="ph-lecture" fill="none"/><circle cx="${f1(x)}" cy="${f1(y)}" r="5.5" class="ph-point"/>` + txt(G.g + 6, y - 7, 'P<tspan dy="4" font-size="10">max</tspan>', 'el-t-lect');
+      s += `<path d="M${f1(x)},${G.h + G.Hh} V${f1(y)} H${G.g}" class="ph-lecture" fill="none"/><circle cx="${f1(x)}" cy="${f1(y)}" r="5.5" class="ph-point"/>` + txt(G.g + 6, y + 15, 'P<tspan dy="4" font-size="10">max</tspan>', 'el-t-lect');
     }
     if (o.point != null) {
       const u = o.point, p = u * def.f(u), x = G.X(u), y = G.Y(p);
@@ -1337,6 +1358,30 @@
       s += `<g transform="translate(14,14)">${ligne(0, 6, 34, 6, 'el-e-sol')}${txt(42, 11, 'énergie solaire', 'el-t')}${ligne(0, 28, 34, 28, 'el-e-elec')}${txt(42, 33, 'énergie électrique', 'el-t')}${ligne(0, 50, 34, 50, 'el-e-th')}${txt(42, 55, 'énergie thermique', 'el-t')}</g>`;
       s += txt(588, 20, 'énergies en GJ', 'el-t-a', 'end') + txt(588, 38, '(10⁹ J) par an', 'el-t-a', 'end');
       return { W, H, svg: s, aria: 'Bilan énergétique annuel d\'une maison à très faible consommation, en gigajoules : les panneaux photovoltaïques (40 m²) reçoivent 217 GJ d\'énergie solaire, le capteur hybride (8 m²) 36 GJ ; ensemble, ils fournissent 14 GJ d\'énergie électrique (7 vers le réseau, 7 pour les lumières et appareils) ; le capteur hybride fournit aussi 11 GJ d\'énergie thermique pour l\'eau chaude ; le capteur géothermique enterré fournit 19 GJ d\'énergie thermique à la pompe à chaleur (PAC), alimentée aussi par 8 GJ d\'électricité du réseau ; la PAC fournit 25 GJ pour le chauffage ; le réseau fournit encore 9 GJ aux lumières et appareils' };
+    },
+    // Même bilan que maison(), en hauteur : version des téléphones (textes lisibles, rien au bord)
+    maisonV() {
+      const W = 390, H = 540, sol = 330;
+      let s = `<rect x="0" y="${sol}" width="${W}" height="136" class="el-terre"/>${ligne(0, sol, W, sol, 'el-sol')}`;
+      s += `<circle cx="190" cy="30" r="15" class="el-soleil"/>`;
+      for (let k = 0; k < 10; k++) { const a = k * Math.PI / 5; s += ligne(190 + 20 * Math.cos(a), 30 + 20 * Math.sin(a), 190 + 27 * Math.cos(a), 30 + 27 * Math.sin(a), 'el-rayon'); }
+      s += `<rect x="38" y="170" width="304" height="${sol - 170}" class="el-mur"/><path d="M18,170 L190,90 L362,170 Z" class="el-toit"/>`;
+      s += ligne(62, 145, 150, 104, 'el-pv') + ligne(238, 108, 306, 140, 'el-pv');
+      s += txt(4, 92, 'photovoltaïque', 'el-t') + txt(4, 112, '40 m²', 'el-t') + txt(386, 92, 'capteur hybride', 'el-t', 'end') + txt(386, 112, '8 m²', 'el-t', 'end');
+      s += fl(178, 54, 124, 110, 'el-f-sol', 11) + txt(142, 72, '217', 'el-t-n', 'end') + fl(202, 54, 252, 108, 'el-f-sol', 11) + txt(236, 72, '36', 'el-t-n');
+      const boite = (x, y, w, t) => `<rect x="${x}" y="${y}" width="${w}" height="30" rx="8" class="el-boite"/>` + txt(x + w / 2, y + 20, t, 'el-t-b2', 'middle');
+      // énergie électrique : panneaux → 14 GJ, dont 7 pour la maison et 7 vers le réseau ; réseau → lumières (9) et PAC (8)
+      s += `<path d="M110,126 V180 H262 V122 M156,180 V256 H216 V340 M156,214 H176 M234,350 V242 M218,366 H92 V322" class="el-e-elec" fill="none"/>`;
+      s += fl(168, 214, 186, 214, 'el-f-elec', 10) + fl(216, 334, 216, 350, 'el-f-elec', 10) + fl(234, 248, 234, 231, 'el-f-elec', 10) + fl(92, 328, 92, 311, 'el-f-elec', 10);
+      s += txt(166, 173, '14', 'el-t-n') + txt(144, 240, '7', 'el-t-n', 'middle') + txt(171, 206, '7', 'el-t-n', 'middle') + txt(242, 264, '9', 'el-t-n') + txt(150, 359, '8', 'el-t-n', 'middle');
+      // énergie thermique : hybride → eau chaude (11), géothermie → PAC (19), PAC → chauffage (25)
+      s += `<path d="M308,140 H352 V295 H344 M64,392 V322" class="el-e-th" fill="none"/>` + fl(350, 295, 335, 295, 'el-f-th', 10) + fl(64, 328, 64, 311, 'el-f-th', 10) + fl(101, 295, 120, 295, 'el-f-th', 9);
+      s += txt(358, 230, '11', 'el-t-n') + txt(56, 358, '19', 'el-t-n', 'end') + txt(110, 274, '25', 'el-t-n', 'middle');
+      s += boite(187, 200, 148, 'lumières, appareils') + boite(48, 280, 52, 'PAC') + boite(121, 280, 86, 'chauffage') + boite(244, 280, 90, 'eau chaude') + boite(206, 351, 140, 'réseau électrique');
+      s += `<path d="M20,392 H150 C162,392 162,404 150,404 H20 C8,404 8,416 20,416 H150 C162,416 162,428 150,428 H20" class="el-geo" fill="none"/>` + txt(20, 454, 'capteur géothermique', 'el-t');
+      s += `<g transform="translate(8,478)">${ligne(0, 6, 34, 6, 'el-e-sol')}${txt(42, 11, 'énergie solaire', 'el-t')}${ligne(0, 30, 34, 30, 'el-e-elec')}${txt(42, 35, 'énergie électrique', 'el-t')}${ligne(0, 54, 34, 54, 'el-e-th')}${txt(42, 59, 'énergie thermique', 'el-t')}</g>`;
+      s += txt(386, 489, 'énergies en GJ', 'el-t-a', 'end') + txt(386, 511, '(10⁹ J) par an', 'el-t-a', 'end');
+      return { W, H, svg: s, aria: this.maison().aria };
     },
     // Effet photoélectrique : photons qui arrivent sur un matériau, électrons arrachés
     photoelectrique() {

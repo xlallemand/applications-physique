@@ -460,3 +460,11 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ph-faites { background: var(--paper); border-radius: 14px; padding: 10px 14px; margin-bottom: 14px; }
 .ph-faites summary { cursor: pointer; font-weight: 700; color: var(--ink-2); min-height: 28px; }
 .ph-faites[open] summary { margin-bottom: 8px; }
+
+/* deux versions d'une même figure : large (ordinateur, tablette) ou en hauteur (téléphone) */
+.el-etroit, .el-spectre-v { display: none; }
+@media (max-width: 480px) {
+  .el-large { display: none; }
+  .el-etroit { display: block; }
+  .el-spectre-v { display: block; width: 100%; max-width: 360px; height: auto; margin: 6px auto; font-family: var(--font-sans); }
+}
