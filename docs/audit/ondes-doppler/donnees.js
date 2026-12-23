@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "ondes-doppler",
  "titre": "Audit : ondes et effet Doppler",
  "date": "22/12/2026, branche TSpe",
- "resume": "<p>Cours clairs, démonstrations bien découpées, simulateurs justes. Trois erreurs de physique à corriger, dont la correction de l'exercice 13 (émetteur et récepteur mobiles), qui contredit la formule donnée dans l'exercice 11. Les 29 questions à choix des exercices ont toutes la bonne réponse en premier.</p><p><b>7 propositions</b> (OD-01 à OD-07). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>7 modifications réalisées</b>. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : 20 pages sans erreur, typographie, 15 exercices joués et repris à 390 px, arrondis. Non testé : vrai téléphone.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture du texte affiché par les 10 cours, les 3 séries, les 15 exercices et les 3 fiches, réponses et corrections comprises.",
   "20 pages ouvertes à 1280 px et 390 px : aucune erreur JavaScript, aucun débordement de la page.",
@@ -23,11 +23,12 @@ window.AUDIT = {
    "prop": "Réponse attendue : Δf = f<sub>E</sub> × (v<sub>R</sub> + v<sub>E</sub>) / (c − v<sub>E</sub>), sans approximation, une étape par ligne ; retirer la remarque, renvoyer à la relation de l'exercice 11.",
    "ou": "modules/exercices.js:301-308",
    "page": "modules/module_4.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "f2943c4",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Exercice 13 : la réponse attendue est Δf = f<sub>E</sub> × (v<sub>R</sub> + v<sub>E</sub>) / (c − v<sub>E</sub>), démontrée sans approximation, une étape par ligne ; la remarque fausse est retirée et la correction renvoie à la relation de l'exercice 11. Attention : la correction papier donne encore l'ancienne formule."
   },
   {
    "id": "OD-02",
@@ -39,11 +40,12 @@ window.AUDIT = {
    "prop": "Mélanger les choix à chaque ouverture, sauf les listes ordonnées et oui / non.",
    "ou": "modules/exercices.js, cours",
    "page": "modules/module_4.html",
-   "commit": "",
+   "commit": "1cf6b61",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Les choix sont mélangés à chaque ouverture dans les exercices et les cours, sauf oui / non et infrason / audible / ultrason."
   },
   {
    "id": "OD-03",
@@ -55,11 +57,12 @@ window.AUDIT = {
    "prop": "Une phrase par mauvais choix. Exemple : « Le 2<sup>e</sup> bip ne parcourt plus D : E s'est rapproché de v<sub>E</sub> T<sub>E</sub>. »",
    "ou": "modules/exercices.js",
    "page": "modules/module_4.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "5347472",
+   "avant": "captures/03.jpg",
+   "apres": "captures/03-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Chaque mauvais choix des exercices affiche une explication courte."
   },
   {
    "id": "OD-04",
@@ -71,11 +74,12 @@ window.AUDIT = {
    "prop": "T = 2,0 µs (500 kHz) : λ = 1 500 × 2,0 × 10<sup>−6</sup> = 3,0 × 10<sup>−3</sup> m, soit 3,0 mm. Ou garder 2,0 ms et écrire « une onde sonore ».",
    "ou": "module_1b_cours.html",
    "page": "modules/module_1b_cours.html",
-   "commit": "",
+   "commit": "4507938",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Cours 1b : T = 2,0 µs, donc λ = 3,0 × 10<sup>−3</sup> m, soit 3,0 mm."
   },
   {
    "id": "OD-05",
@@ -87,11 +91,12 @@ window.AUDIT = {
    "prop": "Garder les questions déjà faites dans le navigateur et proposer « Reprendre à la question n ».",
    "ou": "modules/module_4.html",
    "page": "modules/module_4.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "ff8dcca",
+   "avant": "captures/05.jpg",
+   "apres": "captures/05-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Un exercice commencé propose « Reprendre à la question … » ; les questions déjà faites sont repliées avec leur correction."
   },
   {
    "id": "OD-06",
@@ -103,11 +108,12 @@ window.AUDIT = {
    "prop": "Une version plus haute du schéma sur téléphone (les trois instants l'un sous l'autre), textes à 12 px au moins.",
    "ou": "modules/figures.js, fiches 1 et 3",
    "page": "modules/module_3b_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "d10cd54",
+   "avant": "captures/06.jpg",
+   "apres": "captures/06-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Sur téléphone, le schéma de la démonstration montre t = 0, t<sub>2</sub> et t<sub>3</sub> l'un sous l'autre ; les spectres et la figure λ ont aussi une version étroite. Textes à 12 px au moins (les indices sont plus petits). Rien ne change sur ordinateur."
   },
   {
    "id": "OD-07",
@@ -119,11 +125,13 @@ window.AUDIT = {
    "prop": "Lancer la correction automatique, puis revérifier les pages affichées.",
    "ou": "od.js, sonometre.js, module_4.html",
    "page": "modules/module_3c_cours.html",
-   "commit": "",
+   "commit": "70ddc20",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Espaces insécables corrigées, 0 manquante à l'affichage."
   }
- ]
+ ],
+ "phase": "resultat"
 };

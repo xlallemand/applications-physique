@@ -107,10 +107,10 @@ window.SUIVI = {
    "dossier": "ondes-doppler",
    "titre": "Ondes sonores et effet Doppler",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
-   "note": "Premier tour : 7 validées, 0 à modifier, 0 refusées",
+   "etape": "a-verifier",
    "prefixe": "OD",
-   "depart": "3a014a6"
+   "depart": "3a014a6",
+   "note": "7 modifications"
   },
   {
    "dossier": "diffraction-interferences",
