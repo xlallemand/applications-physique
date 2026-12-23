@@ -363,8 +363,9 @@ window.SUIVI = {
    "dossier": "puissance-active",
    "titre": "Chapitre 3 : Puissances active et apparente",
    "groupe": "Terminale STI2D",
-   "etape": "audit-en-cours",
-   "prefixe": "PT"
+   "etape": "choix",
+   "prefixe": "PT",
+   "note": "7 propositions"
   },
   {
    "dossier": "transport-electricite",
