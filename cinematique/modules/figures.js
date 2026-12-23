@@ -335,7 +335,10 @@
   // exercice 15 : vitesse de chute d'un parachutiste
   function parachute() {
     const G = window.CIN.graphe({ xmin: 0, xmax: 400, ymin: 0, ymax: 60, w: 600, h: 300, pasX: 50, pasY: 10, nomX: 't (s)', nomY: 'v (m·s⁻¹)', m: { g: 40, d: 30, h: 26, b: 30 }, taille: 12 });
-    const pts = [[0, 0], [4, 50], [50, 50], [55, 6], [345, 6], [356, 0]];
+    // phase 1 : la pente vaut g = 9,8 m·s⁻² au départ, puis diminue (frottements de l'air) ; 50 m·s⁻¹ atteints vers 15 s
+    const pts = [];
+    for (let t = 0; t <= 24; t += .5) pts.push([t, 50 * Math.tanh(9.8 * t / 50)]);
+    pts.push([50, 50], [55, 6], [345, 6], [356, 0]);
     const d = pts.map((p, i) => (i ? 'L' : 'M') + G.px(p[0]).toFixed(1) + ',' + G.py(p[1]).toFixed(1)).join('');
     return G.svg(`<path d="${d}" fill="none" stroke="#e8b923" stroke-width="3" stroke-linejoin="round"/>`, 'Vitesse du parachutiste en fonction du temps');
   }
