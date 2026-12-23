@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 5 : Équations avec des ions — Équilibrer une réaction</title>
+<title>Module 5 : Équations avec des ions — Équilibrer une réaction</title>
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="../../assets/molecules.css">
 <link rel="stylesheet" href="er.css">
@@ -41,24 +41,24 @@ const choix = (q, options, bonne, indices, solution, colonne) => ({ type: 'choix
 function charge(c) {
   const carte = c.carte('1. Compter la charge');
   c.ajouter(carte, `<div class="cours-bloc">
-      <p>La charge d'un ion est écrite <b>en haut à droite</b> de sa formule. Une espèce sans charge écrite (un solide, une molécule) est neutre : sa charge est 0.</p>
-      <div class="cle"><p><b class="cle-titre">Charge de plusieurs ions.</b> Le nombre stœchiométrique multiplie aussi la charge :</p>
-        <p class="er-formule-cle">charge = nombre stœchiométrique × charge de l'ion</p></div>
+      <p>La charge d'un ion est écrite <b>en haut à droite</b> de sa formule. Une espèce sans charge écrite (un solide, une molécule) est neutre : sa charge est 0.</p>
+      <div class="cle"><p><b class="cle-titre">Charge de plusieurs ions.</b> Le nombre stœchiométrique multiplie aussi la charge :</p>
+        <p class="er-formule-cle">charge = nombre stœchiométrique × charge de l'ion</p></div>
     </div>
     ${exemple(`<ul class="er-liste">
-        <li>${F('Cu^2+')} : charge +2.</li>
-        <li>2 ${F('HO-')} : 2 × (−1) = −2.</li>
-        <li>3 ${F('SO4^2-')} : 3 × (−2) = −6.</li>
-        <li>4 ${F('H2O')} : charge 0.</li></ul>`)}`);
+        <li>${F('Cu^2+')} : charge +2.</li>
+        <li>2 ${F('HO-')} : 2 × (−1) = −2.</li>
+        <li>3 ${F('SO4^2-')} : 3 × (−2) = −6.</li>
+        <li>4 ${F('H2O')} : charge 0.</li></ul>`)}`);
   const [f, n] = hasard([['SO4^2-', 2], ['PO4^3-', 2], ['Al^3+', 2], ['Fe^3+', 3], ['CO3^2-', 3], ['Ca^2+', 3]]);
   const q = ER.chargeDe(f), s = ER.signee, tot = n * q;
   const op = [[tot, 'ok'], [-tot, 'inv'], [q, 'un'], [q > 0 ? q + n : q - n, 'add']].filter((x, i, t) => t.findIndex(y => y[0] === x[0]) === i);
   c.aToi(carte, [
-    { titre: 'Charge totale', parties: [choix(`Quelle est la charge totale de ${n} ${F(f)} ?`, op.map(([v, id]) => ({ id, label: s(v) })), 'ok', {
-      inv: `${F(f)} porte une charge ${q > 0 ? 'positive' : 'négative'} : vérifie le signe.`,
-      un: `C'est la charge d'un seul ion : multiplie-la par le nombre stœchiométrique ${n}.`,
+    { titre: 'Charge totale', parties: [choix(`Quelle est la charge totale de ${n} ${F(f)} ?`, op.map(([v, id]) => ({ id, label: s(v) })), 'ok', {
+      inv: `${F(f)} porte une charge ${q > 0 ? 'positive' : 'négative'} : vérifie le signe.`,
+      un: `C'est la charge d'un seul ion : multiplie-la par le nombre stœchiométrique ${n}.`,
       add: 'On multiplie la charge par le nombre stœchiométrique, on ne les additionne pas.',
-    }, `<p>${n} × (${s(q)}) = ${s(tot)}</p>`)] },
+    }, `<p>${n} × (${s(q)}) = ${s(tot)}</p>`)] },
   ]);
   return carte;
 }
@@ -67,22 +67,22 @@ function charge(c) {
 function conservation(c) {
   const carte = c.carte('2. Conserver les atomes et la charge');
   c.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p><b class="cle-titre">Équation équilibrée.</b> Avec des ions, il y a deux conditions :</p>
-        <ul class="er-liste"><li>autant d'<b>atomes</b> de chaque élément dans les réactifs et dans les produits ;</li>
+      <div class="cle"><p><b class="cle-titre">Équation équilibrée.</b> Avec des ions, il y a deux conditions :</p>
+        <ul class="er-liste"><li>autant d'<b>atomes</b> de chaque élément dans les réactifs et dans les produits ;</li>
         <li>la même <b>charge totale</b> dans les réactifs et dans les produits.</li></ul></div>
     </div>
-    ${exemple(`<p>On verse de la soude (ions ${F('HO-')}) dans une solution contenant des ions ${F('Cu^2+')}. Un solide bleu, l'hydroxyde de cuivre(II) ${F('Cu(OH)2')}, se forme : c'est un <b>précipité</b>.</p>
+    ${exemple(`<p>On verse de la soude (ions ${F('HO-')}) dans une solution contenant des ions ${F('Cu^2+')}. Un solide bleu, l'hydroxyde de cuivre(II) ${F('Cu(OH)2')}, se forme : c'est un <b>précipité</b>.</p>
       <ol class="er-liste">
-        <li><b>Cu</b> : 1 de chaque côté.</li>
-        <li><b>O</b> et <b>H</b> : 2 dans ${F('Cu(OH)2')}, il faut donc 2 ${F('HO-')}.</li>
-        <li><b>Charge</b> des réactifs : +2 + 2 × (−1) = 0.<br>Charge des produits : 0, le solide est neutre.</li></ol>
+        <li><b>Cu</b> : 1 de chaque côté.</li>
+        <li><b>O</b> et <b>H</b> : 2 dans ${F('Cu(OH)2')}, il faut donc 2 ${F('HO-')}.</li>
+        <li><b>Charge</b> des réactifs : +2 + 2 × (−1) = 0.<br>Charge des produits : 0, le solide est neutre.</li></ol>
       ${eq(['Cu^2+', 'HO-'], ['Cu(OH)2'], [1, 2, 1])}
       ${bilan(['Cu^2+', 'HO-'], ['Cu(OH)2'], [1, 2, 1])}`)}`);
   c.aToi(carte, [
-    { titre: 'Test des ions fer(III)', enonce: `<p>Les ions ${F('Fe^3+')} réagissent avec les ions ${F('HO-')} : un précipité rouille d'hydroxyde de fer(III) ${F('Fe(OH)3')} se forme.</p>`,
+    { titre: 'Test des ions fer(III)', enonce: `<p>Les ions ${F('Fe^3+')} réagissent avec les ions ${F('HO-')} : un précipité rouille d'hydroxyde de fer(III) ${F('Fe(OH)3')} se forme.</p>`,
       parties: [ER.partieEquilibrer({ r: ['Fe^3+', 'HO-'], p: ['Fe(OH)3'], solution: [1, 3, 1], ordre: ['Fe', 'O', 'H', 'charge'], direct: true,
-        q: 'Règle les nombres stœchiométriques : le tableau compte les atomes et la charge.',
-        bravo: `Charge des réactifs : +3 + 3 × (−1) = 0, comme celle du solide.` })] },
+        q: 'Règle les nombres stœchiométriques : le tableau compte les atomes et la charge.',
+        bravo: `Charge des réactifs : +3 + 3 × (−1) = 0, comme celle du solide.` })] },
   ]);
   return carte;
 }
@@ -92,24 +92,24 @@ function methode(c) {
   const carte = c.carte('3. La méthode');
   c.ajouter(carte, `<div class="cours-bloc">
       <div class="cle"><ol class="er-liste" style="margin:0">
-        <li>Équilibrer les <b>atomes</b>, en commençant par la formule la plus longue ;</li>
-        <li>compter la <b>charge</b> de chaque côté pour vérifier ;</li>
+        <li>Équilibrer les <b>atomes</b>, en commençant par la formule la plus longue ;</li>
+        <li>compter la <b>charge</b> de chaque côté pour vérifier ;</li>
         <li>choisir les <b>plus petits nombres entiers</b>.</li></ol></div>
       <p>Un groupe d'atomes qui ne change pas, comme ${F('SO4^2-')} ou ${F('PO4^3-')}, se compte <b>en bloc</b>.</p>
     </div>
     ${exemple(`<p>Le sulfate d'aluminium ${F('Al2(SO4)3')}, solide, se dissout dans l'eau en libérant des ions ${F('Al^3+')} et ${F('SO4^2-')}.</p>
       <ol class="er-liste">
-        <li><b>Al</b> : 2 dans le solide, il faut 2 ${F('Al^3+')}.</li>
-        <li>Groupe <b>SO<sub>4</sub></b> : 3 dans le solide, il faut 3 ${F('SO4^2-')}.</li>
-        <li><b>Charge</b> des produits : 2 × (+3) + 3 × (−2) = 0, comme le solide.</li></ol>
+        <li><b>Al</b> : 2 dans le solide, il faut 2 ${F('Al^3+')}.</li>
+        <li>Groupe <b>SO<sub>4</sub></b> : 3 dans le solide, il faut 3 ${F('SO4^2-')}.</li>
+        <li><b>Charge</b> des produits : 2 × (+3) + 3 × (−2) = 0, comme le solide.</li></ol>
       ${eq(['Al2(SO4)3'], ['Al^3+', 'SO4^2-'], [1, 2, 3])}`)}`);
   c.aToi(carte, [
     { titre: 'Un précipité', enonce: `<p>Les ions ${F('Ag+')} et ${F('PO4^3-')} forment un précipité jaune de phosphate d'argent ${F('Ag3PO4')}.</p>`,
       parties: [ER.partieEquilibrer({ r: ['Ag+', 'PO4^3-'], p: ['Ag3PO4'], solution: [3, 1, 1], ordre: ['Ag', 'P', 'O', 'charge'], direct: false, comptes: false,
-        q: 'Équilibre la réaction, puis valide.', bravo: 'Charge des réactifs : 3 × (+1) + (−3) = 0, comme celle du solide.' })] },
-    { titre: 'Un métal et un acide', enonce: `<p>Le zinc Zn réagit avec les ions ${F('H+')} d'un acide : il se forme des ions ${F('Zn^2+')} et du dihydrogène ${F('H2')}.</p>`,
+        q: 'Équilibre la réaction, puis valide.', bravo: 'Charge des réactifs : 3 × (+1) + (−3) = 0, comme celle du solide.' })] },
+    { titre: 'Un métal et un acide', enonce: `<p>Le zinc Zn réagit avec les ions ${F('H+')} d'un acide : il se forme des ions ${F('Zn^2+')} et du dihydrogène ${F('H2')}.</p>`,
       parties: [ER.partieEquilibrer({ r: ['Zn', 'H+'], p: ['Zn^2+', 'H2'], solution: [1, 2, 1, 1], ordre: ['Zn', 'H', 'charge'], direct: false, comptes: false,
-        q: 'Équilibre la réaction, puis valide.', bravo: 'Charge des réactifs : 2 × (+1) = +2. Charge des produits : +2. La charge totale est la même, elle n\'est pas forcément nulle.' })] },
+        q: 'Équilibre la réaction, puis valide.', bravo: 'Charge des réactifs : 2 × (+1) = +2. Charge des produits : +2. La charge totale est la même, elle n\'est pas forcément nulle.' })] },
   ]);
   return carte;
 }
@@ -118,10 +118,10 @@ function methode(c) {
 function aRetenir(c) {
   const carte = c.carte('À retenir');
   c.ajouter(carte, `<div class="cle"><p><b class="cle-titre">Deux conditions.</b> Autant d'atomes de chaque élément, et la même charge totale, dans les réactifs et dans les produits.</p></div>
-    <div class="cle"><p class="er-formule-cle">charge = nombre stœchiométrique × charge de l'ion</p>
+    <div class="cle"><p class="er-formule-cle">charge = nombre stœchiométrique × charge de l'ion</p>
       <p>Un solide ou une molécule a une charge nulle.</p></div>
     <div class="er-actions">
-      <a class="btn-primary" style="text-decoration:none" href="module_5_questions.html">S'entraîner : 10 réactions →</a>
+      <a class="btn-primary" style="text-decoration:none" href="module_5_questions.html">S'entraîner : 10 réactions →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_5.html">Fiche récapitulative</a></div>`);
   return carte;
 }

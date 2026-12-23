@@ -104,7 +104,7 @@
       // équation avec des ions : la charge portée par l'espèce
       if (avecIons(this.especes)) {
         const q = chargeDe(f);
-        cpt.innerHTML += `<div class="er-compte er-compte-q">charge ${c.detail && q ? `<span class="er-calc">${coef} × (${signee(q)}) = </span>` : ''}<b>${signee(coef * q)}</b></div>`;
+        cpt.innerHTML += `<div class="er-compte er-compte-q">charge ${c.detail && q ? `<span class="er-calc">${coef} × (${signee(q)}) = </span>` : ''}<b>${signee(coef * q)}</b></div>`;
       }
     }
     des.classList.toggle('hidden', !c.dessins);
@@ -475,7 +475,7 @@
     }
     const el = (ordre || v.faux).find(e => v.faux.includes(e)) || v.faux[0];
     const b = v.bilan.find(x => x.el === el);
-    if (el === 'charge') return { ok: false, html: `Les atomes sont conservés, mais pas la charge : ${signee(b.r)} dans les réactifs, ${signee(b.p)} dans les produits.` };
+    if (el === 'charge') return { ok: false, html: `Les atomes sont conservés, mais pas la charge : ${signee(b.r)} dans les réactifs, ${signee(b.p)} dans les produits.` };
     const cote = b.r > b.p ? produits : reactifs;
     const especes = cote.filter(f => nb(f, el) > 0).map(f => `<b>${formuleHTML(f)}</b>`).join(' ou ');
     return {
@@ -749,7 +749,7 @@
       parties: [{ nom: 'Réactions faciles', entrainement: 'module_3' }] },
     { n: 4, titre: 'Entraînement : réactions moins faciles', desc: 'Combustions, grands nombres stœchiométriques, parenthèses, notées sur 20',
       parties: [{ nom: 'Réactions moins faciles', entrainement: 'module_4' }] },
-    { n: 5, titre: 'Équations avec des ions', desc: 'Conservation des atomes et de la charge électrique : précipitations, dissolutions, réactions avec un acide, 10 réactions notées sur 20', fiche: 'fiche_5',
+    { n: 5, titre: 'Équations avec des ions', desc: 'Conservation des atomes et de la charge électrique : précipitations, dissolutions, réactions avec un acide, 10 réactions notées sur 20', fiche: 'fiche_5',
       parties: [{ nom: 'Équations avec des ions', cours: 'module_5', entrainement: 'module_5_questions' }] },
   ];
   // (er.js est aussi chargé par « Combustions », dont le moteur remplace ensuite cette configuration)
