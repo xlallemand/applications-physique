@@ -69,10 +69,10 @@ function etape1(c_) {
   const [n, VL, th] = hasard([[0.10, 2.0, 20], [0.50, 10, 25], [0.040, 1.5, 37], [0.20, 5.0, 0]]);
   const P = n * R * (th + K0) / (VL * 1e-3);
   c_.aToi(carte, [
-    { titre: 'Calcule la pression', enonce: `<p>Un récipient de ${fmt(VL)} L contient ${fmt(n)} mol de gaz à ${fmt(th)} °C.</p>`,
+    { titre: 'Calcule la pression', enonce: `<p>Un récipient de ${TH.donnee(VL)} L contient ${TH.donnee(n)} mol de gaz à ${fmt(th)} °C.</p>`,
       parties: [{ type: 'sci', q: 'Calcule la pression P du gaz.', label: 'P =', valeur: P, unite: 'Pa' + CALC, rel: .02,
         diag: v => (proche(v, P / 1e3, .03) ? 'Le volume doit être en m<sup>3</sup> : 1 L = 10<sup>−3</sup> m<sup>3</sup>.' : proche(v, n * R * th / (VL * 1e-3), .03) ? 'La température doit être en kelvins : T = θ + 273,15.' : th === 0 && Math.abs(v) < 1 ? 'La température doit être en kelvins : 0 °C = 273 K.' : `P = ${fr('nRT', 'V')}, en unités SI.`),
-        solution: demo([`V = ${fmt(VL)} × 10<sup>−3</sup> m<sup>3</sup> ; T = ${fmt(th + K0)} K`, `P = ${fr('nRT', 'V')}`, `= ${fr(`${fmt(n)} × 8,31 × ${fmt(th + K0)}`, `${fmt(VL)} × 10<sup>−3</sup>`)}`, `≈ ${sci(P, 2)} Pa`]) }] },
+        solution: demo([`V = ${TH.donnee(VL)} × 10<sup>−3</sup> m<sup>3</sup> ; T = ${fmt(th + K0)} K`, `P = ${fr('nRT', 'V')}`, `= ${fr(`${TH.donnee(n)} × 8,31 × ${fmt(th + K0)}`, `${TH.donnee(VL)} × 10<sup>−3</sup>`)}`, `≈ ${sci(P, 2)} Pa`]) }] },
   ]);
   return carte;
 }
@@ -93,10 +93,10 @@ function etape2(c_) {
       const T = P * VL * 1e-3 / (n * R);
       c_.aToi(carte, [
         { titre: `Isole ${cible}`, enonce: `<p class="er-consigne">Isole ${cible} dans P V = n R T.</p>${MODE_EMPLOI}`, parties: [editeur(cible)] },
-        { titre: 'Calcule la température', enonce: `<p>${fmt(n)} mol de gaz occupent ${fmt(VL)} L sous une pression de ${sci(P, 2)} Pa.</p>`,
+        { titre: 'Calcule la température', enonce: `<p>${TH.donnee(n)} mol de gaz occupent ${TH.donnee(VL)} L sous une pression de ${sci(P, 2)} Pa.</p>`,
           parties: [{ type: 'nombre', q: 'Calcule la température T du gaz, en kelvins.', label: 'T =', valeur: T, rel: .02, unite: 'K' + CALC, signe: false,
             diag: v => (proche(v, T * 1e3, .03) ? 'Le volume doit être en m<sup>3</sup>.' : proche(v, T - K0, .03) ? 'Tu as donné θ en °C : la question demande T en K.' : `T = ${fr('PV', 'nR')}, en unités SI.`),
-            solution: demo([`T = ${fr('PV', 'nR')}`, `= ${fr(`${sci(P, 2)} × ${fmt(VL)} × 10<sup>−3</sup>`, `${fmt(n)} × 8,31`)}`, `≈ ${cs(T, 3)} K`]) }] },
+            solution: demo([`T = ${fr('PV', 'nR')}`, `= ${fr(`${sci(P, 2)} × ${TH.donnee(VL)} × 10<sup>−3</sup>`, `${TH.donnee(n)} × 8,31`)}`, `≈ ${cs(T, 2)} K`]) }] },
       ]);
     },
   });

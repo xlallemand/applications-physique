@@ -38,25 +38,25 @@ function sens() {
 function flux() {
   const [R, ti, te] = hasard([[0.177, 20, 5], [0.050, 19, -1], [0.30, 21, 6], [9.4e-2, 20, 0]]);
   const phi = (ti - te) / R;
-  return { theme: 'Φ = (T<sub>c</sub> − T<sub>f</sub>) / R<sub>th</sub>', enonce: `<p>Paroi de résistance thermique ${Rth} = ${fmt(R)} ${UNITES.Rth} ; ${fmt(ti)} °C d'un côté, ${fmt(te)} °C de l'autre.</p>`,
-    parties: [nb('Calcule le flux thermique Φ.', 'Φ =', phi, 'W', { cs: 3,
+  return { theme: 'Φ = (T<sub>c</sub> − T<sub>f</sub>) / R<sub>th</sub>', enonce: `<p>Paroi de résistance thermique ${Rth} = ${TH.donnee(R)} ${UNITES.Rth} ; ${fmt(ti)} °C d'un côté, ${fmt(te)} °C de l'autre.</p>`,
+    parties: [nb('Calcule le flux thermique Φ.', 'Φ =', phi, 'W', { cs: 2,
       diag: v => (proche(v, (ti - te) * R, .02) ? `On divise par ${Rth}.` : proche(v, (ti + te) / R, .02) ? 'Utilise l\'écart de température.' : `Φ = (${DT}) / ${Rth}.`),
-      solution: demo([`Φ = ${fr(DT, Rth)}`, `= ${fr(`${fmt(ti)} − (${fmt(te)})`, fmt(R))}`, `≈ ${cs(phi, 3)} W`]) })] };
+      solution: demo([`Φ = ${fr(DT, Rth)}`, `= ${fr(`${fmt(ti)} − (${fmt(te)})`, TH.donnee(R))}`, `≈ ${cs(phi, 2)} W`]) })] };
 }
 function resistance() {
   const [phi, ti, te] = hasard([[30, 19, 10], [200, 20, 5], [85, 21, 4]]);
   const R = (ti - te) / phi;
-  return { theme: 'Résistance thermique', enonce: `<p>Un mur laisse passer Φ = ${fmt(phi)} W quand l'intérieur est à ${fmt(ti)} °C et l'extérieur à ${fmt(te)} °C.</p>`,
+  return { theme: 'Résistance thermique', enonce: `<p>Un mur laisse passer Φ = ${TH.donnee(phi)} W quand l'intérieur est à ${fmt(ti)} °C et l'extérieur à ${fmt(te)} °C.</p>`,
     parties: [nb(`Calcule sa résistance thermique ${Rth}.`, `${Rth} =`, R, UNITES.Rth, {
-      diag: v => (proche(v, phi / (ti - te), .02) ? 'C\'est l\'inverse.' : `${Rth} = (${DT}) / Φ.`), solution: demo([`${Rth} = ${fr(DT, 'Φ')}`, `= ${fr(fmt(ti - te), fmt(phi))}`, `≈ ${cs(R, 2)} ${UNITES.Rth}`]) })] };
+      diag: v => (proche(v, phi / (ti - te), .02) ? 'C\'est l\'inverse.' : `${Rth} = (${DT}) / Φ.`), solution: demo([`${Rth} = ${fr(DT, 'Φ')}`, `= ${fr(fmt(ti - te), TH.donnee(phi))}`, `≈ ${cs(R, 2)} ${UNITES.Rth}`]) })] };
 }
 function eLS() {
   const [m, e, S] = hasard([['brique', 0.20, 15], ['bois', 0.040, 2.0], ['laine', 0.12, 30], ['beton', 0.18, 20]]);
   const lam = MATERIAUX[m].lam, R = e / (lam * S);
-  return { theme: 'R<sub>th</sub> = e / (λS)', enonce: `<p>Paroi de ${MATERIAUX[m].nom} (λ = ${fmt(lam)} ${UNITES.lam}) : épaisseur ${fmt(e * 100)} cm, surface ${fmt(S)} m<sup>2</sup>.</p>`,
+  return { theme: 'R<sub>th</sub> = e / (λS)', enonce: `<p>Paroi de ${MATERIAUX[m].nom} (λ = ${fmt(lam)} ${UNITES.lam}) : épaisseur ${TH.donnee(+(e * 100).toFixed(1))} cm, surface ${TH.donnee(S)} m<sup>2</sup>.</p>`,
     parties: [nb(`Calcule ${Rth}.`, `${Rth} =`, R, UNITES.Rth, {
       diag: v => (proche(v, e * 100 / (lam * S), .03) ? 'L\'épaisseur doit être en mètres.' : proche(v, lam * S / e, .03) ? 'C\'est l\'inverse.' : `${Rth} = ${fr('e', 'λS')}.`),
-      solution: demo([`${Rth} = ${fr('e', 'λ S')}`, `= ${fr(fmt(e), `${fmt(lam)} × ${fmt(S)}`)}`, `≈ ${sci(R, 2)} ${UNITES.Rth}`]) })] };
+      solution: demo([`${Rth} = ${fr('e', 'λ S')}`, `= ${fr(TH.donnee(e), `${fmt(lam)} × ${TH.donnee(S)}`)}`, `≈ ${sci(R, 2)} ${UNITES.Rth}`]) })] };
 }
 function isolant() {
   return { theme: 'Choisir un isolant', parties: [fq.choix('Parmi ces matériaux, lequel isole le mieux, à épaisseur égale ?', [o('l', 'liège expansé (λ = 0,042)'), o('c', 'cellulose (λ = 0,039)'), o('p', 'polystyrène extrudé (λ = 0,033)'), o('r', 'laine de roche (λ = 0,035)')], 'p', { colonne: true,
@@ -72,16 +72,16 @@ function effet() {
 function couches() {
   const [r, ti, te] = hasard([[[0.039, 0.125, 0.013], 20, 5], [[0.020, 0.30, 0.010], 19, -5], [[0.050, 0.20], 21, 1]]);
   const Rt = r.reduce((a, b) => a + b, 0), phi = (ti - te) / Rt;
-  return { theme: 'Paroi en couches', enonce: `<p>Une paroi est formée de ${r.length} couches accolées de résistances ${r.map(x => fmt(x)).join(' ; ')} ${UNITES.Rth}. Intérieur : ${fmt(ti)} °C ; extérieur : ${fmt(te)} °C.</p>`,
-    parties: [nb(`Calcule la résistance totale ${Rth}.`, `${Rth} =`, Rt, UNITES.Rth, { calc: false, rel: .005, cs: 3, diag: () => 'Couches accolées : les résistances s\'ajoutent.', solution: `<p>${Rth} = ${r.map(x => fmt(x)).join(' + ')} = ${fmt(+Rt.toFixed(4))} ${UNITES.Rth}.</p>` }),
-      nb('Calcule le flux Φ.', 'Φ =', phi, 'W', { cs: 3, diag: () => `Φ = (${DT}) / ${Rth}, avec la résistance totale.`, solution: demo([`Φ = ${fr(DT, Rth)}`, `= ${fr(fmt(ti - te), fmt(+Rt.toFixed(4)))}`, `≈ ${cs(phi, 3)} W`]) })] };
+  return { theme: 'Paroi en couches', enonce: `<p>Une paroi est formée de ${r.length} couches accolées de résistances ${r.map(x => TH.donnee(x)).join(' ; ')} ${UNITES.Rth}. Intérieur : ${fmt(ti)} °C ; extérieur : ${fmt(te)} °C.</p>`,
+    parties: [nb(`Calcule la résistance totale ${Rth}.`, `${Rth} =`, Rt, UNITES.Rth, { calc: false, rel: .005, cs: 3, diag: () => 'Couches accolées : les résistances s\'ajoutent.', solution: `<p>${Rth} = ${r.map(x => TH.donnee(x)).join(' + ')} = ${TH.donnee(+Rt.toFixed(4))} ${UNITES.Rth}.</p>` }),
+      nb('Calcule le flux Φ.', 'Φ =', phi, 'W', { cs: 2, diag: () => `Φ = (${DT}) / ${Rth}, avec la résistance totale.`, solution: demo([`Φ = ${fr(DT, Rth)}`, `= ${fr(fmt(ti - te), TH.donnee(+Rt.toFixed(4)))}`, `≈ ${cs(phi, 2)} W`]) })] };
 }
 function epaisseur() {
   const [lam, S, R, nom] = hasard([[0.033, 80, 6.75e-2, 'polystyrène extrudé'], [0.035, 20, 0.20, 'laine de roche'], [0.042, 50, 0.12, 'liège expansé']]);
   const e = R * lam * S;
-  return { theme: 'Épaisseur d\'isolant', enonce: `<p>On veut une couche de ${nom} (λ = ${fmt(lam)} ${UNITES.lam}) de surface ${fmt(S)} m<sup>2</sup> et de résistance ${Rth} = ${sci(R, 3)} ${UNITES.Rth}.</p>`,
+  return { theme: 'Épaisseur d\'isolant', enonce: `<p>On veut une couche de ${nom} (λ = ${fmt(lam)} ${UNITES.lam}) de surface ${TH.donnee(S)} m<sup>2</sup> et de résistance ${Rth} = ${sci(R, 3)} ${UNITES.Rth}.</p>`,
     parties: [nb('Calcule l\'épaisseur nécessaire, en cm.', 'e =', e * 100, 'cm', {
-      diag: v => (proche(v, e, .03) ? 'Tu as la réponse en m : convertis en cm.' : `e = ${Rth} × λ × S.`), solution: demo([`e = ${Rth} λ S`, `= ${sci(R, 3)} × ${fmt(lam)} × ${fmt(S)}`, `≈ ${cs(e, 2)} m = ${cs(e * 100, 2)} cm`]) })] };
+      diag: v => (proche(v, e, .03) ? 'Tu as la réponse en m : convertis en cm.' : `e = ${Rth} × λ × S.`), solution: demo([`e = ${Rth} λ S`, `= ${sci(R, 3)} × ${fmt(lam)} × ${TH.donnee(S)}`, `≈ ${cs(e, 2)} m = ${cs(e * 100, 2)} cm`]) })] };
 }
 function diviser() {
   const [R, k] = hasard([[7.5e-3, 10], [0.050, 4], [0.020, 5]]);

@@ -65,7 +65,7 @@
   // n chiffres significatifs, zéros finaux gardés : 4,70 ; −0,107
   function cs(v, n) {
     const e = Math.floor(Math.log10(Math.abs(v) || 1));
-    if (e >= n) return fmt(Math.round(v));
+    if (e >= n) return sci(v, n);      // jamais plus de n chiffres significatifs : 385 → 3,9 × 10²
     return (v * (1 + 1e-12)).toPrecision(n).replace('-', MOINS).replace('.', ',');
   }
   function sci(v, c) {
@@ -74,6 +74,10 @@
     if (Math.abs(m) >= 10) { m /= 10; e++; }
     return `${fmt(m, (c || 2) - 1)} × 10<sup>${String(e).replace('-', MOINS)}</sup>`;
   }
+  // donnée écrite avec 2 chiffres significatifs au moins : 0.05 → 0,050 ; 2 → 2,0 ; 1.013 → 1,013 ; 200 → 200
+  const donnee = v => (v !== 0 && Math.abs(v) < 100 && +v.toPrecision(2) === v ? cs(v, 2) : fmt(v));
+  // nombre négatif entre parenthèses après une opération : « 21 − (−1) » ; terme ajouté : « + 20 » ou « − 18 »
+  const par = v => (v < 0 ? `(${fmt(v)})` : fmt(v)), plus = v => (v < 0 ? `− ${fmt(-v)}` : `+ ${fmt(v)}`);
   // lecture d'une saisie : « 2,3 », « −0,5 »
   function lire(s) {
     const t = String(s == null ? '' : s).trim().replace(/[\s  ]/g, '').replace(',', '.').replace(/[−–]/g, '-');
@@ -207,7 +211,7 @@
   // valeur affichée par « Afficher la réponse »
   function affichage(p) {
     if (p.affiche) return p.affiche;
-    if (p.cs) return cs(p.valeur, p.cs);
+    if (p.cs) return Math.abs(p.valeur) >= Math.pow(10, p.cs) ? fmt(+p.valeur.toPrecision(p.cs)) : cs(p.valeur, p.cs);
     if (p.dec != null) return fmt(p.valeur, p.dec);
     if (p.tol != null && p.tol >= 1e-4) return fmt(p.valeur, Math.max(0, Math.ceil(-Math.log10(2 * p.tol) - 1e-9)));
     return fmt(p.valeur);
@@ -872,7 +876,7 @@
   const accueil = zone => window.SOM.accueil(zone);
 
   window.TH = Object.assign(window.TH || {}, {
-    MOINS, fmt, cs, sci, lire, proche, fr, rac, rac4, V, demo, unite, o, fq, el, secouer, melanger, hasard, entre, champ, PARTIES, versCours, boutonValider, CALC,
+    MOINS, fmt, cs, sci, donnee, par, plus, lire, proche, fr, rac, rac4, V, demo, unite, o, fq, el, secouer, melanger, hasard, entre, champ, PARTIES, versCours, boutonValider, CALC,
     question, serie, confettis, fig, monter, outil, cap, fenetre, MS, MS2, Tth, T0, Rth, DU, DT, dd, ex, UNITES,
     R, SIGMA, K0, newton, tTerre,
     ENCRE, ENCRE2, ENCRE3, COUL, POLICE, f1, fl, txt, svg, graphe,
