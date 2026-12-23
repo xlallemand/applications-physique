@@ -55,7 +55,11 @@ function etape1(c_) {
         <ul class="er-liste"><li>Les deux armatures portent des charges opposées : <b>q</b> et <b>−q</b>.</li>
           <li><b>+q est sur l'armature où arrive i</b> (le courant y apporte des charges positives).</li>
           <li>u<sub>C</sub> est fléchée en convention récepteur : <b>i et u<sub>C</sub> de sens opposés</b>, la flèche de u<sub>C</sub> pointe vers l'armature +q.</li></ul>
-        ${CRC.schema(CRC.circuit('charge', { E: true, iC: true, uC: true, charges: true, ferme: true }), { aria: 'Condensateur en charge : i, fléchée juste avant le condensateur, arrive sur l\'armature du haut, qui porte +q ; u_C pointe vers elle' })}</div>
+        ${CRC.schema(CRC.circuit('charge', { E: true, iC: true, uC: true, charges: true, ferme: true }), { aria: 'Condensateur en charge : i, fléchée juste avant le condensateur, arrive sur l\'armature du haut, qui porte +q ; u_C pointe vers elle' })}</div>
+      <div class="cle"><p><b class="cle-titre">Comportement capacitif.</b> Dès que deux conducteurs séparés par un isolant se font face, des charges opposées peuvent s'accumuler sur leurs surfaces en regard. L'ensemble se comporte alors comme un condensateur :</p>
+        <ul class="er-liste"><li><b>nuage d'orage et sol</b>, séparés par l'air ;</li>
+          <li><b>câble coaxial</b> : l'âme et la tresse en cuivre, séparées par une gaine isolante ;</li>
+          <li><b>cellule vivante</b> : les liquides intérieur et extérieur (ils contiennent des ions, donc ils conduisent), séparés par la membrane isolante.</li></ul></div>
       ${VIDEO}
     </div>
     ${exemple(`<p>Sur le schéma, i est fléchée juste avant le condensateur, vers le bas : elle arrive sur l'armature du haut.</p>

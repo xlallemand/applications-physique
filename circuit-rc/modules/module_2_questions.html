@@ -20,13 +20,13 @@
 
 <script>
 /* ============================================================
-   Série du module 2 : 10 questions (valeurs tirées au hasard).
+   Série du module 2 : 11 questions (valeurs tirées au hasard).
    1. q = C u                       2. C = q / u
    3. conversions nF, µF, F         4. signe des charges sur le schéma (sens de i)
    5. sens de la flèche u_C         6. régime permanent : interrupteur ouvert, i et u_C (loi des mailles)
    7. signe de i selon la variation de u_C
    8. effet de S, ℓ ou ε sur C      9. C = εS/ℓ (calcul)
-   10. capteur de niveau : hauteur de liquide à partir de C
+   10. capteur de niveau : hauteur de liquide à partir de C      11. comportement capacitif : condensateur ou pas
    ============================================================ */
 const { o, fq, fmt, cs, sci, proche, fr, demo, hasard, uC, uR, dd } = CRC;
 const nb = (q, label, valeur, unite, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, rel: .015, calc: true, signe: false, cs: 2 }, opts);
@@ -53,6 +53,19 @@ function conversion() {
     parties: [nb(`Convertis C = ${fmt(v)} ${de} en ${vers}.`, 'C =', res, vers, { calc: false, rel: .001,
       diag: x => (proche(x, v * v / res, .01) ? 'Tu as converti dans le mauvais sens.' : `Il y a un facteur 1 000 entre deux préfixes voisins (m, µ, n).`),
       solution: `<p>C = ${fmt(v)} ${de} = ${fmt(res)} ${vers}.</p>` })] };
+}
+// comportement capacitif : deux conducteurs en regard, séparés par un isolant
+function capacitif() {
+  const oui = [['un nuage d\'orage et le sol', 'Séparés par l\'air, isolant.'], ['l\'âme et la tresse d\'un câble coaxial', 'Deux conducteurs en cuivre, séparés par une gaine isolante.'],
+    ['l\'intérieur et l\'extérieur d\'une cellule', 'Deux liquides conducteurs, séparés par la membrane isolante.'], ['deux feuilles d\'aluminium séparées par une feuille de papier', 'Deux conducteurs, séparés par le papier, isolant.'],
+    ['un doigt et l\'électrode sous le verre d\'un écran tactile', 'Deux conducteurs, séparés par le verre, isolant.']];
+  const non = [['un fil de cuivre seul', 'Un seul conducteur : pas de surfaces en regard.'], ['deux plaques de métal qui se touchent', 'Pas d\'isolant : les charges passent d\'une plaque à l\'autre.'],
+    ['deux feuilles de plastique superposées', 'Deux isolants : les charges ne peuvent pas y circuler.']];
+  const lignes = CRC.melanger([...CRC.melanger(oui).slice(0, 2).map(x => ['oui', ...x]), ...CRC.melanger(non).slice(0, 2).map(x => ['non', ...x])])
+    .map(([bonne, label, apres], k) => ({ id: 'l' + k, label, bonne, apres }));
+  return { theme: 'Condensateur ou pas ?', parties: [{ type: 'grille', q: 'Cette situation a-t-elle un comportement capacitif (celui d\'un condensateur) ?', lignes, options: [o('oui', 'oui'), o('non', 'non')],
+    diag: () => 'Cherche deux conducteurs en regard, séparés par un isolant.',
+    solution: '<p>Comportement capacitif : deux <b>conducteurs</b> en regard, séparés par un <b>isolant</b>. Des charges opposées s\'accumulent sur les surfaces en regard.</p>' }] };
 }
 // schéma de charge où i arrive sur l'armature du haut (sens normal) ou du bas (i fléchée vers la gauche)
 function schemaI(bas) {
@@ -122,7 +135,7 @@ CRC.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 2 · QUESTIONS', titre: 'Le condensateur',
   intro: '<p class="er-contexte">q = C u<sub>C</sub>, i = C du<sub>C</sub>/dt, signe des charges et sens des flèches, unités, C = εS/ℓ et capteurs capacitifs. Les valeurs changent à chaque série.</p>',
-  questions: () => [qCu(), capacite(), conversion(), charges(), flecheU(), permanent(), signeI(), effet(), calculC(), niveau()],
+  questions: () => [qCu(), capacite(), conversion(), capacitif(), charges(), flecheU(), permanent(), signeI(), effet(), calculC(), niveau()],
   revoir: { href: 'module_2a_cours.html', label: 'Revoir les cours' },
   suite: { href: 'module_3_maths_cours.html', label: 'Module 3 : charge et décharge →' },
 });
