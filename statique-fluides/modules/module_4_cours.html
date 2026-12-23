@@ -61,7 +61,10 @@ function etape1(c_) {
       ${calc(`P = ${fr('F<sub>1</sub>', 'S<sub>1</sub>')} = ${fr('200 N', '3,14 × 10<sup>−4</sup> m²')} ≈ 6,37 × 10<sup>5</sup> Pa`)}
       ${calc('S<sub>2</sub> = π × (10 × 10<sup>−2</sup> m)² ≈ 3,14 × 10<sup>−2</sup> m²')}
       ${calc(`F<sub>2</sub> = P × S<sub>2</sub> = 6,37 × 10<sup>5</sup> × 3,14 × 10<sup>−2</sup> ≈ ${c('2,0 × 10<sup>4</sup> N')}`)}
-      <p>F<sub>2</sub> = 100 × F<sub>1</sub> : le rayon est 10 fois plus grand, donc la surface 10² = 100 fois plus grande.</p>`)}`);
+      <p>F<sub>2</sub> = 100 × F<sub>1</sub> : le rayon est 10 fois plus grand, donc la surface 10² = 100 fois plus grande.</p>`)}
+    <div class="cle"><p><b class="cle-titre">La force est multipliée, pas l'énergie.</b> Le liquide chassé par le petit piston remplit le grand cylindre, 100 fois plus large : pour lever le grand piston de d<sub>2</sub> = 1 cm, le petit doit descendre de d<sub>1</sub> = 100 cm. Le travail reste le même :</p>
+      <p class="crs-formule">F<sub>1</sub> × d<sub>1</sub> = F<sub>2</sub> × d<sub>2</sub></p>
+      ${calc('F<sub>1</sub> × d<sub>1</sub> = 200 × 1,00 = 200 J')}${calc('F<sub>2</sub> × d<sub>2</sub> = 2,0 × 10<sup>4</sup> × 0,010 = 200 J')}</div>`);
   const S1 = Math.PI * 0.015 ** 2, P = 100 / S1, F2 = P * Math.PI * 0.12 ** 2;
   c_.aToi(carte, [
     { titre: 'Un autre cric', enonce: '<p>Petit piston : R<sub>1</sub> = 1,5 cm ; grand piston : R<sub>2</sub> = 12 cm ; force sur le petit piston : F<sub>1</sub> = 100 N.</p>',
