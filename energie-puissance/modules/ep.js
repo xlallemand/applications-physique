@@ -178,7 +178,9 @@
     if (p.cs) return cs(p.valeur, p.cs);
     if (p.dec != null) return fmt(p.valeur, p.dec);
     if (p.tol != null && p.tol >= 1e-4) return fmt(p.valeur, Math.max(0, Math.ceil(-Math.log10(2 * p.tol) - 1e-9)));
-    return fmt(p.valeur);
+    // la valeur exacte si elle est courte, 3 chiffres significatifs sinon (93,3 et pas 93,3333)
+    const v = p.valeur;
+    return Number.isInteger(v) || p.tol != null || p.rel < .005 || Math.abs(v - +v.toPrecision(4)) < 1e-9 * Math.abs(v) ? fmt(v) : fmt(+v.toPrecision(3));
   }
 
   // Valeur numérique : p.label, p.valeur, p.tol (écart absolu) ou p.rel (écart relatif), p.unite, p.diag(v), p.indice

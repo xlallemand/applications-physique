@@ -154,10 +154,10 @@ function etape3(c_) {
   c_.aToi(carte, [
     { titre: 'Même unité', enonce: `<p>Un appareil reçoit P<sub>a</sub> = ${Pa1} W et fournit P<sub>u</sub> = ${Pu1} W.</p>`,
       parties: [{ type: 'nombre', q: 'Calcule son rendement (2 chiffres significatifs).', label: 'η =', valeur: Pu1 / Pa1, rel: .02, signe: false,
-        diag: v => diagEta(v, Pu1, Pa1), solution: `<p class="crs-calc">η = ${fr(Pu1 + ' W', Pa1 + ' W')} = ${c(fmt(+(Pu1 / Pa1).toPrecision(2)))}</p>` }] },
+        diag: v => diagEta(v, Pu1, Pa1), solution: `<p class="crs-calc">η = ${fr(Pu1 + ' W', Pa1 + ' W')} = ${c(EP.cs(Pu1 / Pa1, 2))}</p>` }] },
     { titre: 'Des unités différentes', enonce: `<p>Un petit moteur reçoit P<sub>a</sub> = ${fmt(Wa)} W et fournit P<sub>u</sub> = ${mu} mW.</p>`,
       parties: [{ type: 'nombre', q: 'Calcule son rendement (2 chiffres significatifs).', label: 'η =', valeur: mu / 1000 / Wa, rel: .02, signe: false,
-        diag: v => diagEta(v, mu / 1000, Wa, mu, Wa), solution: `<p class="crs-calc">P<sub>u</sub> = ${mu} mW = ${fmt(mu / 1000)} W<br>η = ${fr(fmt(mu / 1000) + ' W', fmt(Wa) + ' W')} = ${c(fmt(+(mu / 1000 / Wa).toPrecision(2)))}</p>` }] },
+        diag: v => diagEta(v, mu / 1000, Wa, mu, Wa), solution: `<p class="crs-calc">P<sub>u</sub> = ${mu} mW = ${fmt(mu / 1000)} W<br>η = ${fr(fmt(mu / 1000) + ' W', fmt(Wa) + ' W')} = ${c(EP.cs(mu / 1000 / Wa, 2))}</p>` }] },
     { titre: 'En pourcentage', enonce: `<p>Un convertisseur reçoit P<sub>a</sub> = ${fmt(Wa3)} W et fournit P<sub>u</sub> = ${fmt(ku)} kW.</p>`,
       parties: [{ type: 'nombre', q: 'Calcule son rendement, en pourcentage.', label: 'η =', valeur: 100 * ku * 1000 / Wa3, rel: .01, unite: '%', signe: false,
         diag: v => proche(v, ku * 1000 / Wa3, .02) ? 'C\'est le rendement en écriture décimale : multiplie par 100 pour l\'avoir en %.' : diagEta(v / 100, ku * 1000, Wa3, ku, Wa3),

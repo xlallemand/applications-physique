@@ -28,7 +28,7 @@
 const { o, fq, fmt, fr, hasard, melanger, proche, conv, slot, diagramme } = EP;
 const calc = h => `<p class="ph-calc">${h}</p>`;
 const c = h => `<span class="c">${h}</span>`;
-const r2 = v => +v.toPrecision(2), r3 = v => +v.toPrecision(3);
+const r2 = v => EP.cs(v, 2), r3 = v => +v.toPrecision(3);
 const etiq = (id, label, cible, indice) => ({ id, label, cible, indice });
 
 // diagnostics communs
@@ -47,8 +47,8 @@ const G1 = [
   function memeUnite() {
     const [Pu, Pa] = hasard([[15, 45], [30, 50], [24, 40], [63, 70], [180, 200], [350, 500]]);
     return { theme: 'Calculer un rendement', enonce: `<p>Un appareil reçoit une puissance P<sub>a</sub> = ${Pa} W et fournit une puissance utile P<sub>u</sub> = ${Pu} W.</p>`,
-      parties: [fq.nombre('Calcule son rendement (2 chiffres significatifs).', 'η =', Pu / Pa, '', { rel: .02, signe: false, affiche: fmt(r2(Pu / Pa)), diag: v => diagEta(v, Pu, Pa),
-        solution: calc(`η = ${fr('P<sub>u</sub>', 'P<sub>a</sub>')} = ${fr(Pu + ' W', Pa + ' W')} = ${c(fmt(r2(Pu / Pa)))}`) })] };
+      parties: [fq.nombre('Calcule son rendement (2 chiffres significatifs).', 'η =', Pu / Pa, '', { rel: .02, signe: false, affiche: r2(Pu / Pa), diag: v => diagEta(v, Pu, Pa),
+        solution: calc(`η = ${fr('P<sub>u</sub>', 'P<sub>a</sub>')} = ${fr(Pu + ' W', Pa + ' W')} = ${c(r2(Pu / Pa))}`) })] };
   },
   function unitesMelangees() {
     const cas = hasard([
@@ -58,8 +58,8 @@ const G1 = [
     const Pu = cas.u[0] * cas.fu, Pa = cas.a[0] * cas.fa, eta = Pu / Pa;
     const conversion = cas.fu !== 1 ? `P<sub>u</sub> = ${fmt(cas.u[0])} ${cas.u[1]} = ${fmt(Pu)} W` : `P<sub>a</sub> = ${fmt(cas.a[0])} ${cas.a[1]} = ${fmt(Pa)} W`;
     return { theme: 'Calculer un rendement', enonce: `<p>Un convertisseur reçoit P<sub>a</sub> = ${fmt(cas.a[0])} ${cas.a[1]} et fournit P<sub>u</sub> = ${fmt(cas.u[0])} ${cas.u[1]}.</p>`,
-      parties: [fq.nombre('Calcule son rendement (2 chiffres significatifs).', 'η =', eta, '', { rel: .02, signe: false, affiche: fmt(r2(eta)), diag: v => diagEta(v, Pu, Pa, cas.u[0], cas.a[0]),
-        solution: calc(`${conversion}<br>η = ${fr(fmt(Pu) + ' W', fmt(Pa) + ' W')} ≈ ${c(fmt(r2(eta)))}`) })] };
+      parties: [fq.nombre('Calcule son rendement (2 chiffres significatifs).', 'η =', eta, '', { rel: .02, signe: false, affiche: r2(eta), diag: v => diagEta(v, Pu, Pa, cas.u[0], cas.a[0]),
+        solution: calc(`${conversion}<br>η = ${fr(fmt(Pu) + ' W', fmt(Pa) + ' W')} ≈ ${c(r2(eta))}`) })] };
   },
   function energies() {
     const [Eu, Ea] = hasard([[1.2, 1.5], [36, 45], [0.9, 1.2], [5.4, 6], [27, 36]]);
@@ -175,9 +175,9 @@ const G4 = [
         fq.nombre('a. Quelle énergie est perdue sous forme thermique ?', 'E<sub>perdue</sub> =', Ep, 'J', { rel: .01, signe: false,
           diag: v => proche(v, Ea + Eu) ? 'L\'énergie apportée se partage entre énergie utile et énergie perdue : soustrais.' : 'E<sub>perdue</sub> = E<sub>a</sub> − E<sub>u</sub>.',
           solution: calc(`E<sub>perdue</sub> = E<sub>a</sub> − E<sub>u</sub> = ${fmt(Ea)} − ${fmt(Eu)} = ${c(fmt(Ep) + ' J')}`) }),
-        fq.nombre('b. Calcule le rendement de l\'appareil (2 chiffres significatifs).', 'η =', Eu / Ea, '', { rel: .02, signe: false, affiche: fmt(r2(Eu / Ea)),
+        fq.nombre('b. Calcule le rendement de l\'appareil (2 chiffres significatifs).', 'η =', Eu / Ea, '', { rel: .02, signe: false, affiche: r2(Eu / Ea),
           diag: v => proche(v, Ep / Ea, .02) ? 'Tu as utilisé l\'énergie perdue. Le rendement compare l\'énergie <b>utile</b> à l\'énergie apportée.' : proche(v, Ea / Eu, .02) ? 'Rapport inversé : η = E<sub>u</sub> / E<sub>a</sub>.' : 'η = E<sub>u</sub> / E<sub>a</sub>.',
-          solution: calc(`η = ${fr('E<sub>u</sub>', 'E<sub>a</sub>')} = ${fr(fmt(Eu) + ' J', fmt(Ea) + ' J')} ≈ ${c(fmt(r2(Eu / Ea)))}`) }),
+          solution: calc(`η = ${fr('E<sub>u</sub>', 'E<sub>a</sub>')} = ${fr(fmt(Eu) + ' J', fmt(Ea) + ' J')} ≈ ${c(r2(Eu / Ea))}`) }),
       ] };
   },
   function plusEconome() {
@@ -188,7 +188,7 @@ const G4 = [
     return { theme: 'Comparer deux rendements', enonce: `<p>Diagrammes énergétiques de deux appareils A et B qui font le même travail :</p>${dia('A', a1, u1)}${dia('B', a2, u2)}`,
       parties: [fq.choix('Quel appareil est le plus économe en énergie ?', [o('A', 'l\'appareil A'), o('B', 'l\'appareil B')], bon,
         { melanger: false, indice: `Compare les rendements : η = E<sub>u</sub> / E<sub>a</sub> pour chacun.`,
-          solution: `<p>η<sub>A</sub> = ${u1} / ${a1} ≈ ${fmt(r2(e1))} ; η<sub>B</sub> = ${u2} / ${a2} ≈ ${fmt(r2(e2))}. L'appareil ${bon}, qui a le meilleur rendement, est le plus économe.</p>` })] };
+          solution: `<p>η<sub>A</sub> = ${u1} / ${a1} ≈ ${r2(e1)} ; η<sub>B</sub> = ${u2} / ${a2} ≈ ${r2(e2)}. L'appareil ${bon}, qui a le meilleur rendement, est le plus économe.</p>` })] };
   },
 ];
 
