@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "energie-lumiere",
  "titre": "Audit : énergie lumineuse et photons",
  "date": "23/12/2026, branche TSpe",
- "resume": "<p>Chapitre complet, avec de bons outils (rectangle de puissance à déplacer, atome d'hydrogène à explorer, circuit à refaire). Calculs justes. Une erreur historique dans un document, des chiffres de marché dépassés, et le spectre peu lisible sur téléphone.</p><p><b>9 propositions</b> (LU-01 à LU-09). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>9 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>9 propositions appliquées. 17 pages, les séries 1 à 3 et les exercices rejoués sans erreur.</p>",
  "verifie": [
   "Lecture du texte affiché par les 5 pages de cours, les 2 activités, les 4 séries, les 5 exercices et les 4 fiches, réponses et corrections comprises.",
   "Séries tirées 60 fois (600 questions par série) : la réponse affichée par la correction est toujours acceptée.",
@@ -21,11 +21,12 @@ window.AUDIT = {
    "prop": "Réécrire le document : Becquerel et l'effet photovoltaïque (1839), Hertz et l'effet photoélectrique (1887), Einstein et son explication (1905, prix Nobel 1921). Si c'est le texte du manuel, ajouter la rectification sous le document.",
    "ou": "module_3b_simulation.html",
    "page": "modules/module_3b_simulation.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "34a9d93",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Doc. 1 réécrit : Becquerel et l'effet photovoltaïque (1839), Hertz et l'effet photoélectrique (1887), Einstein (1905, prix Nobel 1921)."
   },
   {
    "id": "LU-02",
@@ -37,11 +38,12 @@ window.AUDIT = {
    "prop": "Dater le document (« données anciennes »), retirer ces chiffres de la fiche, et ajouter au bilan une ligne sur la situation actuelle.",
    "ou": "module_1_simulation.html, module_1_questions.html, fiche_1.html",
    "page": "modules/module_1_simulation.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "5af25db",
+   "avant": "captures/02.jpg",
+   "apres": "captures/02-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Document daté « données anciennes (années 2010) », chiffres retirés de la fiche, situation actuelle dans le bilan (monocristallin, plus de 20 %)."
   },
   {
    "id": "LU-03",
@@ -54,10 +56,11 @@ window.AUDIT = {
    "ou": "el.js (figure du spectre), module_3a_cours.html, fiche_3.html",
    "page": "modules/module_3a_cours.html",
    "commit": "",
-   "avant": "",
-   "apres": "",
+   "avant": "captures/03.jpg",
+   "apres": "captures/03-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Spectre vertical sous 480 px, affiché en entier (cours 3 et fiche 3)."
   },
   {
    "id": "LU-04",
@@ -69,11 +72,12 @@ window.AUDIT = {
    "prop": "Pour chaque mauvais choix, rappeler ses limites : « L'infrarouge commence à 800 nm : 250 nm est plus petit ».",
    "ou": "el.js, module_3a_cours.html, module_3b_cours.html, module_3_questions.html, exercices.js",
    "page": "modules/module_3_questions.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "d71ec00",
+   "avant": "captures/04.jpg",
+   "apres": "captures/04-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Chaque mauvais domaine rappelle ses limites et les compare à la longueur d'onde (cours, série 3, exercice 8)."
   },
   {
    "id": "LU-05",
@@ -85,11 +89,12 @@ window.AUDIT = {
    "prop": "Garder les questions déjà faites dans le navigateur et proposer « Reprendre à la question n », comme dans « Mouvement dans un champ uniforme ».",
    "ou": "modules/module_5.html, moteur de questions",
    "page": "modules/module_5.html",
-   "commit": "",
+   "commit": "533d68a",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "L'exercice commencé est gardé : « Reprendre à la question n »."
   },
   {
    "id": "LU-06",
@@ -101,11 +106,12 @@ window.AUDIT = {
    "prop": "Mélanger les choix (sauf les listes de domaines, dans l'ordre du spectre).",
    "ou": "modules/exercices.js",
    "page": "modules/module_5.html",
-   "commit": "",
+   "commit": "690a8fb",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Les choix sont mélangés, sauf les listes de domaines."
   },
   {
    "id": "LU-07",
@@ -121,7 +127,8 @@ window.AUDIT = {
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "La case affiche la valeur de la correction (35 K, 12 m³, 10,2 eV)."
   },
   {
    "id": "LU-08",
@@ -134,10 +141,11 @@ window.AUDIT = {
    "ou": "module_1_simulation.html, module_4_cours.html, fiche_4.html",
    "page": "modules/module_1_simulation.html",
    "commit": "",
-   "avant": "",
-   "apres": "",
+   "avant": "captures/08.jpg",
+   "apres": "captures/08-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Bilan de la maison redessiné en hauteur pour le téléphone ; « point de fonctionnement » et « Pmax » ne sont plus sur les courbes ni sur l'axe."
   },
   {
    "id": "LU-09",
@@ -149,11 +157,13 @@ window.AUDIT = {
    "prop": "Correction automatique avec l'outil du dépôt, puis nouveau contrôle des pages affichées.",
    "ou": "el.js, pages des modules",
    "page": "index.html",
-   "commit": "",
+   "commit": "cb0ff4e",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Espaces insécables corrigées, contrôle sans reste."
   }
- ]
+ ],
+ "phase": "resultat"
 };

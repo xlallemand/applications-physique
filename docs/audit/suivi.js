@@ -467,10 +467,10 @@ window.SUIVI = {
    "dossier": "energie-lumiere",
    "titre": "Chapitre 10 : Énergie transportée par la lumière",
    "groupe": "Terminale STI2D",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "LU",
-   "note": "Premier tour : 9 validées, 0 à modifier, 0 refusées",
-   "depart": "929a1ba"
+   "depart": "929a1ba",
+   "note": "9 modifications"
   },
   {
    "dossier": "changements-etat",
