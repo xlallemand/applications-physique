@@ -57,8 +57,8 @@ function etape1(c_) {
       parties: [{ type: 'nombre', q: 'Calcule son poids (g = 9,81 N/kg, 3 chiffres significatifs).', label: 'P =', valeur: mg / 1000 * 9.81, unite: 'N' + CALC, signe: false, rel: .01, affiche: fmt(r3(mg / 1000 * 9.81)),
         diag: v => proche(v, mg * 9.81, .02) ? `Convertis la masse en kg : ${mg} g = ${fmt(mg / 1000)} kg.` : 'P = m × g, avec m en kg.', solution: `<p class="crs-calc">m = ${mg} g = ${fmt(mg / 1000)} kg ; P = ${fmt(mg / 1000)} × 9,81 ≈ ${c(fmt(r3(mg / 1000 * 9.81)) + ' N')}</p>` }] },
     { titre: 'Retrouver la masse', enonce: `<p>Un objet a un poids de ${fmt(P3)} N (g = 9,81 N/kg).</p>`,
-      parties: [{ type: 'nombre', q: 'Quelle est sa masse ?', label: 'm =', valeur: P3 / 9.81, unite: 'kg' + CALC, signe: false, rel: .01,
-        diag: v => proche(v, P3 * 9.81, .02) ? 'P = m × g donc m = P / g : on divise.' : 'm = P / g.', solution: `<p class="crs-calc">P = m × g donc m = ${fr('P', 'g')} = ${fr(fmt(P3), '9,81')} = ${c(fmt(r3(P3 / 9.81)) + ' kg')}</p>` }] },
+      parties: [{ type: 'nombre', q: 'Quelle est sa masse ?', label: 'm =', valeur: P3 / 9.81, unite: 'kg' + CALC, signe: false, rel: .01, affiche: BF.cs(P3 / 9.81, 3),
+        diag: v => proche(v, P3 * 9.81, .02) ? 'P = m × g donc m = P / g : on divise.' : 'm = P / g.', solution: `<p class="crs-calc">P = m × g donc m = ${fr('P', 'g')} = ${fr(fmt(P3), '9,81')} = ${c(BF.cs(P3 / 9.81, 3) + ' kg')}</p>` }] },
   ]);
   return carte;
 }

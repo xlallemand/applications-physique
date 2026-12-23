@@ -74,7 +74,7 @@ const COURTES = [
     const s = hasard(TOUTES), f = hasard(s.forces);
     const bon = texteDir(s, f.angs[0]);
     const autres = melanger(Object.values(DIR_TXT).concat((s.speciales || []).map(x => x.label)).filter(t => t !== bon && !f.angs.some(a => texteDir(s, a) === t))).slice(0, 3);
-    return { theme: 'Direction et sens', enonce: `<p>${s.enonce}</p>${fig(s)}`, parties: [fq.choix(`Quelle est la direction et le sens de la ${f.lib} ?`, [o('ok', bon)].concat(autres.map((t, k) => o('x' + k, t))), 'ok',
+    return { theme: 'Direction et sens', enonce: `<p>${s.enonce}</p>${fig(s)}`, parties: [fq.choix(`Quels sont la direction et le sens de la ${f.lib} ?`, [o('ok', bon)].concat(autres.map((t, k) => o('x' + k, t))), 'ok',
       { colonne: true, indice: cap(f.diagDir), solution: `<p>${cap(f.diagDir)}</p>` })] };
   },
   // nom du vecteur

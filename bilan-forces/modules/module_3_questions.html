@@ -45,7 +45,7 @@ const QUESTIONS = [
   function masse() {
     const P = hasard([490.5, 735.75, 19.62, 2943]);
     return { theme: 'Le poids', enonce: `<p>Le poids d'un objet vaut ${fmt(P)} N (g = 9,81 N/kg).</p>`,
-      parties: [fq.nombre('Quelle est sa masse ?', 'm =', P / 9.81, 'kg', { signe: false, calc: true, rel: .01, diag: v => (proche(v, P * 9.81, .02) ? 'P = m × g donc m = P / g : on divise.' : 'm = P / g.'), solution: calc(`m = P / g = ${fmt(P)} / 9,81 = ${c(fmt(r3(P / 9.81)) + ' kg')}`) })] };
+      parties: [fq.nombre('Quelle est sa masse ?', 'm =', P / 9.81, 'kg', { signe: false, calc: true, rel: .01, affiche: BF.cs(P / 9.81, 3), diag: v => (proche(v, P * 9.81, .02) ? 'P = m × g donc m = P / g : on divise.' : 'm = P / g.'), solution: calc(`m = P / g = ${fmt(P)} / 9,81 = ${c(BF.cs(P / 9.81, 3) + ' kg')}`) })] };
   },
   function lune() {
     const m = hasard([80, 60, 150, 25]);
