@@ -65,7 +65,7 @@ function etape1(c_) {
         <p>P : pression en <b>Pa</b> ; V : volume en <b>m<sup>3</sup></b> ; n : quantité de matière en mol ; T : température en <b>K</b> ;<br>R = 8,31 J·K<sup>−1</sup>·mol<sup>−1</sup> : constante des gaz parfaits.</p></div>
       <p>Toujours en unités SI : 1 L = 10<sup>−3</sup> m<sup>3</sup> ; T = θ + 273,15 ; 1 bar = 10<sup>5</sup> Pa.</p>
     </div>
-    ${exemple(`<p>Un ballon de 4,8 L contient 0,26 mol d'air à 17 °C. Quelle est la pression de l'air ?</p>${demo(['V = 4,8 L = 4,8 × 10<sup>−3</sup> m<sup>3</sup> ; T = 17 + 273 = 290 K', '> donc :', `P = ${fr('nRT', 'V')}`, `= ${fr('0,26 × 8,31 × 290', '4,8 × 10<sup>−3</sup>')}`, `≈ ${c('1,3 × 10<sup>5</sup> Pa')}`])}`)}`);
+    ${exemple(`<p>Un ballon de 4,8 L contient 0,26 mol d'air à 17 °C. Quelle est la pression de l'air ?</p>${demo(['V = 4,8 L = 4,8 × 10<sup>−3</sup> m<sup>3</sup>', 'T = 17 + 273 = 290 K', '> donc :', `P = ${fr('nRT', 'V')}`, `= ${fr('0,26 × 8,31 × 290', '4,8 × 10<sup>−3</sup>')}`, `≈ ${c('1,3 × 10<sup>5</sup> Pa')}`])}`)}`);
   const [n, VL, th] = hasard([[0.10, 2.0, 20], [0.50, 10, 25], [0.040, 1.5, 37], [0.20, 5.0, 0]]);
   const P = n * R * (th + K0) / (VL * 1e-3);
   c_.aToi(carte, [

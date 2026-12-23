@@ -104,8 +104,18 @@
   /* Démonstration ou résolution d'équation : une étape par ligne.
      lignes : tableau de chaînes HTML ; une ligne qui commence par « = », « ⟺ » ou « ⟹ » est décalée
      (suite du calcul) ; une ligne qui commence par « > » est un commentaire (« donc », « avec … ») */
+  // une phrase (au moins 4 mots) passe à la ligne ; une équation ne se coupe qu'avant sa flèche → ; une égalité reste entière
+  const phrase = t => ((t.replace(/<[^>]+>/g, '').match(/[a-zàâéèêîôûç]{2,}/gi) || []).length >= 4);
   const demo = lignes => `<div class="th-demo">${lignes.filter(Boolean).map(l => {
-    const t = String(l).trim();
+    let t = String(l).trim();
+    const f = t.indexOf(' → ');
+    if (t[0] !== '>' && f > 0) {
+      // la mise en valeur éventuelle (<span class="c">…</span>) est refermée puis rouverte autour de la coupure
+      const m = /^<span class="c">/.test(t) ? ['</span>', '<span class="c">'] : ['', ''];
+      t = `<span class="th-moitie">${t.slice(0, f)}${m[0]}</span> <span class="th-moitie">${m[1]}${t.slice(f + 1)}</span>`;
+      return `<p class="th-demo-eq">${t}</p>`;
+    }
+    if (t[0] !== '>' && phrase(t)) return `<p class="th-demo-ph">${t}</p>`;
     if (t[0] === '>') return `<p class="th-demo-com">${t.slice(1).trim()}</p>`;
     return /^(=|⟺|⟹|≈)/.test(t) ? `<p class="th-demo-suite">${t}</p>` : `<p>${t}</p>`;
   }).join('')}</div>`;

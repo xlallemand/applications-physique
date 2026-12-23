@@ -462,7 +462,8 @@ sub, sup { font-size: .7em; line-height: 0; }
 .cours-exemple .th-demo, .crs-solution .th-demo, .som-fiche .th-demo { background: var(--paper); }
 .er-etape .th-demo p, .th-demo p { margin: 0; padding: 4px 0; }
 .th-demo .th-demo-suite { padding-left: 1.8em; }
-.th-demo p:not(.th-demo-com) { white-space: nowrap; }   /* une égalité ne se coupe pas : le bloc défile s'il le faut */
+.th-demo p:not(.th-demo-com):not(.th-demo-ph):not(.th-demo-eq) { white-space: nowrap; }   /* une égalité ne se coupe pas : le bloc défile s'il le faut */
+.th-moitie { display: inline-block; white-space: nowrap; }   /* équation : réactifs, puis flèche et produits */
 .th-demo .th-demo-com { color: var(--ink-2); font-size: .95rem; padding-top: 8px; }
 .th-demo .c { color: var(--accent-ink); font-weight: 800; }
 .th-demo .fr { font-size: .95em; }

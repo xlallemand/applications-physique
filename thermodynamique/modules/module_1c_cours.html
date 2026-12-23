@@ -85,7 +85,7 @@ function etape3(c_) {
       <p>On chauffe l'air d'une montgolfière ; l'enveloppe est ouverte en bas, donc la pression de l'air intérieur reste celle de l'air extérieur. Avec ρ = PM / (RT) : quand T augmente à P constante, <b>ρ diminue</b> : une partie de l'air sort de l'enveloppe.</p>
       <div class="cle"><p>L'air chaud est <b>moins dense</b> que l'air froid : le ballon et son air deviennent plus légers que l'air extérieur qu'ils déplacent ; la poussée d'Archimède l'emporte sur le poids.</p></div>
     </div>
-    ${exemple(demo([`ρ<sub>20 °C</sub> = ${fr('1,0 × 10<sup>5</sup> × 29 × 10<sup>−3</sup>', '8,31 × 293')} ≈ 1,19 kg·m<sup>−3</sup>`, `ρ<sub>90 °C</sub> = ${fr('1,0 × 10<sup>5</sup> × 29 × 10<sup>−3</sup>', '8,31 × 363')} ≈ ${c('0,96 kg·m<sup>−3</sup>')}`]))}`);
+    ${exemple(demo([`ρ<sub>20 °C</sub> = ${fr('1,0 × 10<sup>5</sup> × 29 × 10<sup>−3</sup>', '8,31 × 293')}`, `≈ 1,19 kg·m<sup>−3</sup>`, `ρ<sub>90 °C</sub> = ${fr('1,0 × 10<sup>5</sup> × 29 × 10<sup>−3</sup>', '8,31 × 363')}`, `≈ ${c('0,96 kg·m<sup>−3</sup>')}`]))}`);
   const th = hasard([70, 80, 100, 110]);
   const k = (20 + K0) / (th + K0);
   c_.aToi(carte, [
