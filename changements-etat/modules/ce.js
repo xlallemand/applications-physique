@@ -1570,9 +1570,10 @@
       const indices = {};
       ids.forEach(x => {
         if (x === et.n) return;
-        indices[x] = et.n === 'temp' ? `${nomQ(pb, et.k)} : l'état ne change pas (${pb.noms[et.a.e]}), seule la température varie.`
+        indices[x] = et.n === 'temp' ? `${nomQ(pb, et.k)} : les deux bulles ont le même état (${pb.noms[et.a.e]}) : c'est la <b>température</b> qui change.`
           : x === 'temp' ? `${nomQ(pb, et.k)} : l'état change (${pb.noms[et.a.e]} → ${pb.noms[et.b.e]}) à température fixe.`
-            : `${nomQ(pb, et.k)} : ${NOM_ETAT[et.a.e]} → ${NOM_ETAT[et.b.e]}, c'est une ${NOMS_TRANS[et.n]}.`;
+            : { fus: 'sol', sol: 'fus', vap: 'liq', liq: 'vap' }[et.n] === x ? `${nomQ(pb, et.k)} : de ${NOM_ETAT[et.a.e]} à ${NOM_ETAT[et.b.e]}, c'est le <b>sens inverse</b> de la ${NOMS_TRANS[x]}.`
+              : `${nomQ(pb, et.k)} : la ${NOMS_TRANS[x]}, c'est ${{ fus: 'solide → liquide', sol: 'liquide → solide', vap: 'liquide → gaz', liq: 'gaz → liquide' }[x]}. Ici, le corps passe de ${NOM_ETAT[et.a.e]} à ${NOM_ETAT[et.b.e]}.`;
       });
       return { id: 'f' + et.k, label: `${nomQ(pb, et.k)} : ${bulleTxt(pb, et.a)} → ${bulleTxt(pb, et.b)}`, bonne: et.n, indices };
     });
