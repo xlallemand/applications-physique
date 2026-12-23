@@ -59,6 +59,16 @@ function qAvecSans() {
       solution: oui ? `<p>Oui : le groupe OH contient un atome d'oxygène.</p>${corrigee(m)}` : '<p>Non : il n\'y a que des atomes de carbone et d\'hydrogène.</p>' })],
     bilan: 'Un groupe caractéristique contient au moins un atome qui n\'est ni C ni H.' };
 }
+// piège : un =O ne suffit pas, il faut aussi un OH sur le même carbone
+function qPiege() {
+  const m = hasard([MOL.acetone, MOL.acetone, MOL.propanoique]), oui = m !== MOL.acetone;
+  return { theme: leNom(m, true), enonce: formule(m),
+    parties: [fq.choix('Cette molécule possède-t-elle un groupe carboxyle ?', [o('oui', 'oui : le même carbone porte =O et OH'), o('non', 'non : le carbone qui porte =O ne porte pas de OH')], oui ? 'oui' : 'non', {
+      colonne: true, melanger: false,
+      indices: oui ? { non: 'Regarde l\'atome lié au carbone qui porte le =O, juste à côté.' } : { oui: 'Il y a bien un =O, mais cherche le OH : ce carbone n\'en porte pas.' },
+      solution: oui ? `<p>Le même carbone porte =O et OH : groupe carboxyle.</p>${corrigee(m)}` : '<p>Le carbone porte un =O mais pas de OH : ce n\'est pas un groupe carboxyle.</p>' })],
+    bilan: 'Groupe carboxyle : =O <b>et</b> OH sur le même carbone.' };
+}
 // formule d'un groupe
 function qFormule() {
   const carbo = formule(MOL.carboxyle);
@@ -100,7 +110,7 @@ function qNombre() {
 
 function tirage() {
   const al = melanger(ALCOOLS), ac = melanger(ACIDES);
-  return [qDef(), qAvecSans(), qFormule(), qFamille(al[0], 'hydroxyle'), qFamille(ac[0], 'carboxyle'),
+  return [qDef(), hasard([qAvecSans, qFormule])(), qPiege(), qFamille(al[0], 'hydroxyle'), qFamille(ac[0], 'carboxyle'),
     qEntourer(al[1]), qEntourer(ac[1]), qEntourer(hasard([MOL.ethanediol, MOL.glycerol])), qEntourer(hasard([MOL.lactique, MOL.glycolique])), qNombre()];
 }
 

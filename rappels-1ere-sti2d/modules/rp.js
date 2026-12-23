@@ -297,6 +297,8 @@
     butanoique: { nom: 'acide butanoïque', chaine: [{ t: 'H3C' }, { t: 'CH2' }, { t: 'CH2' }, { t: 'C', haut: O2 }, { t: 'OH' }] },
     lactique: { nom: 'acide lactique', chaine: [{ t: 'H3C' }, { t: 'CH', haut: { t: 'OH' } }, { t: 'C', haut: O2 }, { t: 'OH' }] },
     glycolique: { nom: 'acide glycolique', chaine: [{ t: 'HO' }, { t: 'CH2' }, { t: 'C', haut: O2 }, { t: 'OH' }] },
+    // piège : un =O sans OH, ce n'est pas un groupe carboxyle
+    acetone: { nom: 'acétone', chaine: [{ t: 'H3C' }, { t: 'C', haut: O2 }, { t: 'CH3' }] },
     propane: { nom: 'propane', chaine: [{ t: 'H3C' }, { t: 'CH2' }, { t: 'CH3' }] },
     // le groupe carboxyle seul (tableau des groupes) : le premier élément vide laisse la liaison —C
     carboxyle: { nom: 'groupe carboxyle', chaine: [{ t: '' }, { t: 'C', haut: O2 }, { t: 'OH' }] },
