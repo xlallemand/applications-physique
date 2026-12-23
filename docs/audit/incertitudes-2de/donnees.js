@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "incertitudes-2de",
  "titre": "Audit : incertitudes de mesure (2de)",
  "date": "23/12/2026, branche TSpe",
- "resume": "<p>Très bonne entrée dans le sujet : on part de la variabilité, on construit l'histogramme, on compare sans z-score. Niveau et vocabulaire bien choisis pour la 2de. La même formulation qu'en 1re est à corriger.</p><p><b>2 propositions</b> (IS-01 à IS-02). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>2 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>Même formulation qu'en 1re pour la barre ; quatre questions ont des variantes.</p>",
  "verifie": [
   "Tous les textes lus ; exemples et corrections des 6 exercices recalculés : justes.",
   "Les quatre séries jouées deux ou trois fois, avec les bonnes réponses puis toutes les mauvaises : aucune anomalie.",
@@ -21,11 +21,12 @@ window.AUDIT = {
    "prop": "« La barre a environ 95 % de chances de contenir la vraie valeur. » Fais le même choix qu'en 1re : le texte des barres est commun aux deux niveaux.",
    "ou": "incertitudes/modules/bases.js, banque.js ; module_3_cours.html, module_4_cours.html, fiche_3.html, fiche_4.html",
    "page": "modules/module_3_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "0ea4a23",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« La barre a environ 95 % de chances de contenir la vraie valeur » dans les cours 3 et 4, les fiches 3 et 4, les questions et les corrections ; « environ 95 % de chances » sur les barres."
   },
   {
    "id": "IS-02",
@@ -37,11 +38,13 @@ window.AUDIT = {
    "prop": "Deux ou trois variantes de chacune dans la banque commune, avec IP-02 ; pour le vrai ou faux, tirer 3 phrases parmi 8.",
    "ou": "incertitudes/modules/banque.js (vraiFaux, nombre, pourquoi, elargir)",
    "page": "modules/module_1_questions.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "0ea4a23",
+   "avant": "captures/02.jpg",
+   "apres": "captures/02-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Variantes communes avec la 1re, et vrai ou faux tiré parmi 8 phrases (jamais trois fois la même réponse), avec l'explication de chaque phrase dans la réponse."
   }
- ]
+ ],
+ "phase": "resultat"
 };

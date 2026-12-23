@@ -764,10 +764,10 @@ window.SUIVI = {
    "dossier": "incertitudes-2de",
    "titre": "Incertitudes de mesure (2de)",
    "groupe": "Autres applications",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "IS",
-   "note": "Premier tour : 2 validées, 0 à modifier, 0 refusées",
-   "depart": "929a1ba"
+   "depart": "929a1ba",
+   "note": "2 modifications"
   }
  ],
  "jauge": [
