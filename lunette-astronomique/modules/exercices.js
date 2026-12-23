@@ -304,7 +304,8 @@
           demo(['θ ≈ tan θ = ' + fr('A₁B₁', 'f′₁'), '= ' + fr('0,4 cm', '50 cm'), `= ${cs(E9.th, 2)} rad`]),
           { cs: 2, affiche: cs(E9.th, 2), diag: v => (proche(v, 4 / 50, .03) ? 'Mets A₁B₁ et f′₁ dans la même unité (0,4 cm).' : 'θ ≈ A₁B₁ / f′₁, dans la même unité.') }),
         scient('3. Calcule la distance Terre-Lune D<sub>TL</sub>.', 'D<sub>TL</sub> =', E9.DTL, 'km',
-          demo(['> La Lune (diamètre D) est vue sous l\'angle θ : θ ≈ ' + fr('D', 'D<sub>TL</sub>'), 'D<sub>TL</sub> = ' + fr('D', 'θ'), '= ' + fr('3,47 × 10<sup>3</sup>', cs(E9.th, 2)), `≈ ${sci(E9.DTL, 2)} km`]),
+          demo(['> La Lune (diamètre D) est vue sous l\'angle θ : θ ≈ ' + fr('D', 'D<sub>TL</sub>'), 'D<sub>TL</sub> = ' + fr('D', 'θ'), '= ' + fr('3,47 × 10<sup>3</sup>', cs(E9.th, 2)), `≈ ${sci(E9.DTL, 2)} km`]) +
+            '<p>La distance moyenne Terre-Lune est 3,84 × 10<sup>5</sup> km. L\'écart, environ 13 %, vient de la lecture de A₁B₁ sur le schéma : 2 carreaux seulement.</p>',
           { diag: v => (proche(v, E9.D * E9.th, .03) ? 'D<sub>TL</sub> = D / θ (et pas D × θ).' : 'θ ≈ D / D<sub>TL</sub>.') }),
         nombre('4. Lis la distance focale de l\'oculaire, puis calcule le grossissement de la maquette.', 'G =', E9.G, '',
           demo(['f′₂ = A₁O₂ = 2,5 carreaux × 5 cm', `= ${cs(E9.f2, 3)} cm`, 'G = ' + fr('f′₁', 'f′₂'), '= ' + fr('50', '12,5'), `= ${E9.G}`]),
