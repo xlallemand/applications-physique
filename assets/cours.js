@@ -173,7 +173,10 @@
   function affichage(p) {
     if (p.affiche) return p.affiche;
     if (p.entier || p.dec != null) return fmt(p.valeur, p.entier ? 0 : p.dec);
-    if (p.tol != null && p.tol >= 1e-4) return fmt(p.valeur, Math.max(0, Math.ceil(-Math.log10(2 * p.tol) - 1e-9)));
+    if (p.tol != null && p.tol >= 1e-4) {                      // zéros inutiles retirés (14 et pas 14,00), sauf arrondi demandé
+      const d = Math.max(0, Math.ceil(-Math.log10(2 * p.tol) - 1e-9));
+      return !/dixième|centième|décimale/.test(p.q || '') && Math.abs(+p.valeur.toFixed(d) - p.valeur) < 1e-9 ? fmt(p.valeur) : fmt(p.valeur, d);
+    }
     const v = p.valeur, n = (/(\d|deux|trois) chiffres significatifs(?! au plus)/.exec(p.q || '') || [])[1];
     if (n && v) {                                              // « 2 chiffres significatifs » : 0,60 et pas 0,6
       const k = { deux: 2, trois: 3 }[n] || +n, r = +v.toPrecision(k), d = k - 1 - Math.floor(Math.log10(Math.abs(r)) + 1e-9);
