@@ -647,8 +647,8 @@
     }
     const etiq = S.mode === 'V' ? '🔒 bloqué' : S.mode === 'P' ? 'P constante : piston libre' : 'glisse ↕';
     txt(etiq, xm, yp - 2.5, { align: 'center', taille: Math.min(10, ep - 2), gras: true, coul: S.mode === 'V' ? C['ink-2'] : C['accent-ink'] });
-    // nom du gaz, sous le piston
-    txt(`${texte(GAZ[S.gaz].fT || GAZ[S.gaz].nom)}`, x1 - 6, yp + 14, { align: 'right', taille: L.txt - 1, coul: C['ink-3'], gras: true });
+    // nom du gaz, hors de l'enceinte (en haut à gauche)
+    txt(`Gaz${NB}: ${GAZ[S.gaz].fT || GAZ[S.gaz].nom.toLowerCase()}`, 2, L.txt - 1, { taille: L.txt, coul: C['ink-2'], gras: true });
   }
   function dessinerPompe() {
     const { pompe: p, bas, x0 } = L;
@@ -697,16 +697,19 @@
     ctx.fillStyle = C.sheet; ctx.strokeStyle = C.ink; ctx.lineWidth = 2.5;
     ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
     const a0 = Math.PI * 0.75, a1 = Math.PI * 2.25, ang = v => a0 + (a1 - a0) * v / ech;
+    // rayon des graduations et des nombres (plus au centre sur un petit cadran, où l'écriture prend plus de place)
+    const kg = m.r < 40 ? 0.52 : 0.66, kn = m.r < 40 ? 0.74 : 0.81;
     for (let i = 0; i <= 10; i++) {
       const v = ech * i / 10, a = ang(v), gros = i % 2 === 0;
       ctx.strokeStyle = C.ink; ctx.lineWidth = gros ? 2 : 1;
-      ctx.beginPath(); ctx.moveTo(m.x + Math.cos(a) * m.r * 0.92, m.y + Math.sin(a) * m.r * 0.92); ctx.lineTo(m.x + Math.cos(a) * m.r * (gros ? 0.78 : 0.84), m.y + Math.sin(a) * m.r * (gros ? 0.78 : 0.84)); ctx.stroke();
-      if (gros) txt(v === 0 ? '0' : fmt(v, ech === 2 ? 1 : 0), m.x + Math.cos(a) * m.r * 0.62, m.y + Math.sin(a) * m.r * 0.62 + 4, { align: 'center', taille: Math.max(9, m.r * 0.16), coul: C.ink });
+      ctx.beginPath(); ctx.moveTo(m.x + Math.cos(a) * m.r * kg, m.y + Math.sin(a) * m.r * kg); ctx.lineTo(m.x + Math.cos(a) * m.r * (kg - (gros ? 0.12 : 0.06)), m.y + Math.sin(a) * m.r * (kg - (gros ? 0.12 : 0.06))); ctx.stroke();
+      // nombres à l'extérieur des graduations : l'aiguille ne les barre jamais
+      if (gros) txt(v === 0 ? '0' : fmt(v, ech === 2 ? 1 : 0), m.x + Math.cos(a) * m.r * kn, m.y + Math.sin(a) * m.r * kn + 0.35 * Math.max(9, m.r * 0.16), { align: 'center', taille: Math.max(m.r < 40 ? 8 : 9, m.r * 0.16), coul: C.ink });
     }
     txt('bar', m.x, m.y + m.r * 0.42, { align: 'center', taille: Math.max(9, m.r * 0.16), gras: true });
     const a = ang(Math.min(pb, ech));
     ctx.strokeStyle = C.accent; ctx.lineWidth = 3; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(m.x + Math.cos(a) * m.r * 0.8, m.y + Math.sin(a) * m.r * 0.8); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(m.x + Math.cos(a) * m.r * (kg - 0.06), m.y + Math.sin(a) * m.r * (kg - 0.06)); ctx.stroke();
     ctx.fillStyle = C.ink; ctx.beginPath(); ctx.arc(m.x, m.y, 4, 0, 2 * Math.PI); ctx.fill();
     // valeur lue, sous le cadran (dans la largeur de la figure)
     const l1 = `P = ${texte(bar(S.P))}`, l2 = `= ${texte(cs(S.P, 3))}${NB}Pa`;
@@ -729,7 +732,7 @@
   }
   function dessinerThermometre() {
     const { th } = L, xMin = -273.15, xMax = 700;
-    const xb = th.x0 + 10, xg0 = xb + 16, xg1 = th.x1 - 8;
+    const xb = th.x0 + 10, xg0 = xb + 28, xg1 = th.x1 - 8;
     const X = t => xg0 + (t - xMin) / (xMax - xMin) * (xg1 - xg0);
     const y = th.y;
     // tube et réservoir (le réservoir plonge dans le gaz)
