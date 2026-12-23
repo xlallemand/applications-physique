@@ -304,9 +304,9 @@
       const n = hasard([2, 3, 4, -2, -3, 5, -5]);
       const a = parseFloat(ta.replace(',', '.'));
       const op = [{ id: 'ok', label: ecrT(ta, n) },
-        { id: 'gr', label: ecrT(nb(fix(a * 10)), n - 1) },
+        { id: 'gr', label: ecrT(ta === '1,0' ? '10,0' : nb(fix(a * 10)), n - 1) },
         { id: 'pe', label: ecrT(nb(fix(a / 10)), n + 1) },
-        { id: 'di', label: niv === 3 ? ecrT('10', n - 1).replace('10 ×', '10,0 ×') : ecrT(nb(fix(a * 100)), n - 2) }];
+        { id: 'di', label: ecrT(nb(fix(a * 100)), n - 2) }];
       return question('ES1', niv, 'ES1:' + ta + n, 'Ces quatre écritures sont égales. Choisis celle qui est en écriture scientifique.', [
         choixP('Laquelle est en écriture scientifique ?', melanger(op), 'ok', { gr: 'Le nombre devant la puissance de 10 est plus grand que 10.', pe: 'Le nombre devant la puissance de 10 est plus petit que 1.', di: 'Le nombre devant la puissance de 10 n’est pas plus petit que 10.' })],
         '<p>Il faut 1 ≤ a &lt; 10 : ' + c(ecrT(ta, n)) + '.</p>', ['Regarde seulement le nombre devant la puissance de 10.', 'Il doit avoir un seul chiffre, non nul, avant la virgule.']);
