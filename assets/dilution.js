@@ -239,16 +239,20 @@
       cM = +(hasard([1.0, 2.0, 5.0, 1.5, 4.0, 2.5, 3.0, 6.0, 8.0]) * Math.pow(10, massique ? hasard([-1, 0, 1]) : hasard([-3, -2, -1]))).toPrecision(2);
       cF = cM / f;
     } while (Math.abs(+cF.toPrecision(2) - cF) > 1e-9 * cF && ++essai < 200);
-    const cherche = hasard(['cF', 'cF', 'VM', 'cM']);
+    // 'f' : diluer f fois ; 'c' : obtenir une concentration donnée ; dans ces deux cas pipette et fiole sont à choisir
+    const cas = hasard(['cF', 'VM', 'cM', 'f', 'c']), choix = cas === 'f' || cas === 'c';
+    const cherche = cas === 'f' ? 'cF' : cas === 'c' ? 'VM' : cas;
     const sit = {
-      nom: `Au hasard ${k + 1}`, aleatoire: true, unite, f, cherche,
-      mere: { c: cherche === 'cM' ? null : cM, V: cherche === 'VM' ? null : VM, noms: { c: N.cM, V: N.VM }, vrai: { c: cM, V: VM } },
-      fille: { c: cherche === 'cF' ? null : cF, V: VF, noms: { c: N.cF, V: N.VF }, vrai: { c: cF, V: VF } },
+      nom: `Au hasard ${k + 1}`, aleatoire: true, unite, f, cherche, fDonne: cas === 'f',
+      mere: { c: cherche === 'cM' ? null : cM, V: choix || cherche === 'VM' ? null : VM, noms: { c: N.cM, V: N.VM }, vrai: { c: cM, V: VM } },
+      fille: { c: cherche === 'cF' ? null : cF, V: choix ? null : VF, noms: { c: N.cF, V: N.VF }, vrai: { c: cF, V: VF } },
     };
     const C = v => `${texteC(v)}${NB}${unite}`;
-    if (cherche === 'cF') sit.enonce = `<p>On prélève ${N.VM} = ${texteV(VM)} mL d'une solution ${N.sM} de concentration ${N.cM} = ${C(cM)}. On la verse dans une fiole jaugée de ${N.VF} = ${texteV(VF)} mL, que l'on complète avec de l'eau distillée.</p><p><b>Quelle est la concentration ${N.cF} de la solution ${N.sF} obtenue ?</b></p>`;
-    if (cherche === 'VM') sit.enonce = `<p>On dispose d'une solution ${N.sM} de concentration ${N.cM} = ${C(cM)}. On veut préparer ${N.VF} = ${texteV(VF)} mL d'une solution ${N.sF} de concentration ${N.cF} = ${C(cF)}.</p><p><b>Quel volume ${N.VM} de ${N.sM} faut-il prélever ?</b></p>`;
-    if (cherche === 'cM') sit.enonce = `<p>On a obtenu ${N.VF} = ${texteV(VF)} mL d'une solution ${N.sF} de concentration ${N.cF} = ${C(cF)} en diluant ${N.VM} = ${texteV(VM)} mL d'une solution ${N.sM}.</p><p><b>Quelle était la concentration ${N.cM} de ${N.sM} ?</b></p>`;
+    if (cas === 'f') sit.enonce = `<p>On veut <b>diluer ${fmt(f)} fois</b> une solution ${N.sM} de concentration ${N.cM} = ${C(cM)}, pour obtenir une solution ${N.sF}.</p><p><b>Quelle pipette jaugée et quelle fiole jaugée choisir ? Quelle sera la concentration ${N.cF} ?</b></p>`;
+    if (cas === 'c') sit.enonce = `<p>On dispose d'une solution ${N.sM} de concentration ${N.cM} = ${C(cM)}. On veut préparer une solution ${N.sF} de concentration ${N.cF} = ${C(cF)}.</p><p><b>Quel matériel choisir ? Quel volume ${N.VM} prélever ?</b></p>`;
+    if (cas === 'cF') sit.enonce = `<p>On prélève ${N.VM} = ${texteV(VM)} mL d'une solution ${N.sM} de concentration ${N.cM} = ${C(cM)}. On la verse dans une fiole jaugée de ${N.VF} = ${texteV(VF)} mL, que l'on complète avec de l'eau distillée.</p><p><b>Quelle est la concentration ${N.cF} de la solution ${N.sF} obtenue ?</b></p>`;
+    if (cas === 'VM') sit.enonce = `<p>On dispose d'une solution ${N.sM} de concentration ${N.cM} = ${C(cM)}. On veut préparer ${N.VF} = ${texteV(VF)} mL d'une solution ${N.sF} de concentration ${N.cF} = ${C(cF)}.</p><p><b>Quel volume ${N.VM} de ${N.sM} faut-il prélever ?</b></p>`;
+    if (cas === 'cM') sit.enonce = `<p>On a obtenu ${N.VF} = ${texteV(VF)} mL d'une solution ${N.sF} de concentration ${N.cF} = ${C(cF)} en diluant ${N.VM} = ${texteV(VM)} mL d'une solution ${N.sM}.</p><p><b>Quelle était la concentration ${N.cM} de ${N.sM} ?</b></p>`;
     return sit;
   }
 
