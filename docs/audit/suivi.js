@@ -654,6 +654,32 @@ window.SUIVI = {
    "etape": "choix",
    "prefixe": "SE",
    "note": "6 propositions"
+  },
+  {
+   "dossier": "incertitudes",
+   "titre": "Incertitudes de mesure",
+   "groupe": "Autres applications",
+   "etape": "choix",
+   "prefixe": "IN",
+   "note": "3 propositions"
+  },
+  {
+   "dossier": "incertitudes-sti2d",
+   "titre": "Incertitudes de mesure (STI2D)",
+   "groupe": "Autres applications",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "incertitudes-1re",
+   "titre": "Incertitudes de mesure (1re spé)",
+   "groupe": "Autres applications",
+   "etape": "a-auditer"
+  },
+  {
+   "dossier": "incertitudes-2de",
+   "titre": "Incertitudes de mesure (2de)",
+   "groupe": "Autres applications",
+   "etape": "a-auditer"
   }
  ],
  "jauge": [
