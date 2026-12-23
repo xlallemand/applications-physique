@@ -65,7 +65,8 @@ function qBornes() {
   const voisines = [i - 1, i + 1, i + 3, i - 3].filter(k => k >= 0 && k < 7).slice(0, 3);
   return { theme: 'Bornes d\'une bande', parties: [fq.choix(`Entre quelles fréquences s'étend la bande ${b.id} ?`,
     [o('ok', b.bornes)].concat(voisines.map(k => o('b' + k, OEM.BANDES[k].bornes))), 'ok',
-    { indice: 'Bandes, de la plus haute fréquence à la plus basse : EHF, SHF, UHF, VHF, HF, MF, BF ; chacune couvre un facteur 10, avec des bornes « 3 × 10<sup>n</sup> ».',
+    { indices: Object.fromEntries(voisines.map(k => ['b' + k, `De ${OEM.BANDES[k].bornes}, c'est la bande <b>${OEM.BANDES[k].id}</b> : ses fréquences sont plus ${k < i ? 'hautes' : 'basses'} que celles de la bande ${b.id}.`])),
+      indice: 'Bandes, de la plus haute fréquence à la plus basse : EHF, SHF, UHF, VHF, HF, MF, BF ; chacune couvre un facteur 10, avec des bornes « 3 × 10<sup>n</sup> ».',
       solution: `<p>La bande ${b.id} va de ${b.bornes}.</p>` })] };
 }
 function qLambdaMin() {

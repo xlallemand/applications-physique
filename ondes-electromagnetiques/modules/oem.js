@@ -694,12 +694,20 @@
 
   // « domaine du visible », « des infrarouges » ; et le domaine avec ses bornes, en phrase
   const DU_DOM = { gamma: 'des rayons γ', X: 'des rayons X', UV: 'des ultraviolets', visible: 'du visible', IR: 'des infrarouges', micro: 'des micro-ondes', radio: 'des ondes radio' };
+  const PHRASE_DOM = { gamma: 'Les rayons γ ont une longueur d\'onde inférieure à 10<sup>−11</sup> m', X: 'Les rayons X vont de 10<sup>−11</sup> m à 10<sup>−8</sup> m', UV: 'Les ultraviolets vont de 10 nm à 400 nm',
+    visible: 'Le visible va de 400 nm à 800 nm', IR: 'Les infrarouges vont de 800 nm à 1 mm', micro: 'Les micro-ondes vont de 1 mm à 30 cm', radio: 'Les ondes radio ont une longueur d\'onde supérieure à 30 cm' };
+  // message propre à chaque domaine faux : ses bornes, et la comparaison avec λ
+  function indicesDomaine(d, texte) {
+    const j = DOMAINES.indexOf(d), I = {};
+    DOMAINES.forEach((x, i) => { if (x !== d) I[x.id] = `${PHRASE_DOM[x.id]} : ${texte} est plus ${i < j ? 'grand' : 'petit'}.`; });
+    if (d.id === 'micro') I.radio = 'Les micro-ondes vont de 1 mm à 30 cm : c\'est le domaine précis de cette onde.';
+    return I;
+  }
   // partie de question : domaine d'une onde de longueur d'onde l (en m), écrite « texte »
   function partieDomaine(l, texte, q) {
     const d = domaine(l);
     return { type: 'choix', q: q || `Dans quel domaine est une onde de longueur d'onde λ = ${texte} ?`, options: optionsDomaine(), bonne: d.id, melanger: false,
-      indices: { radio: d.id === 'micro' ? 'Les micro-ondes vont de 1 mm à 30 cm : c\'est le domaine précis de cette onde.' : 'Les ondes radio ont des longueurs d\'onde supérieures à 30 cm.',
-        micro: 'Les micro-ondes ont des longueurs d\'onde de 1 mm à 30 cm.' },
+      indices: indicesDomaine(d, texte),
       indice: 'Écris λ en mètres (avec une puissance de 10), puis compare aux bornes des domaines.',
       solution: `<p>λ = ${texte} : domaine <b>${DU_DOM[d.id]}</b> (${BORNES_DOM[d.id]}).</p>` };
   }

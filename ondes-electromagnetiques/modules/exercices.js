@@ -294,7 +294,7 @@
         { rel: .03, affiche: '1 060', diag: v => (proche(v, 6.6 / 7, .05) || proche(v, 1 / 6.6 * 1000, .05) ? 'f = 1 / T, avec T = (7 T) / 7, en secondes.' : proche(v, 1.06, .05) ? 'En Hz : T est en ms, convertis en s (1 ms = 10<sup>−3</sup> s).' : 'T = (durée de 7 périodes) / 7, puis f = 1 / T avec T en s.') }),
       Object.assign(choix('À l\'aide de l\'enregistrement et du tableau, quelle note de musique est jouée ?', NOTES.map(([n, f]) => o(n, `${n} (${fmt(f)} Hz)`)), 'do<sub>5</sub>',
         '<p>La note la plus proche de 1 060 Hz est le <b>do<sub>5</sub></b> (1 046 Hz).</p>',
-        { colonne: false, indices: { 'ré<sub>5</sub>': '1 175 Hz est plus loin de 1 060 Hz que 1 046 Hz.', 'si<sub>4</sub>': '987,8 Hz est plus loin de 1 060 Hz que 1 046 Hz.' }, indice: 'Cherche la fréquence du tableau la plus proche de celle que tu as calculée.' }),
+        { colonne: false, indices: Object.fromEntries(NOTES.filter(([n]) => n !== 'do<sub>5</sub>').map(([n, f]) => [n, `${fmt(f)} Hz est plus loin de 1 060 Hz que 1 046 Hz (écart de ${fmt(Math.abs(f - 1060), 0)} Hz, contre 14 Hz).`])), indice: 'Cherche la fréquence du tableau la plus proche de celle que tu as calculée.' }),
         { figure: z => { z.innerHTML = tabNotes; } }),
       choix(`On trace le spectre d'amplitude du signal enregistré, afin de pouvoir visualiser sa composition.
         <div class="oem-doc"><p class="oem-doc-t">Spectre d'amplitude du signal enregistré</p>${figSpectreSon()}</div>
