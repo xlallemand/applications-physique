@@ -261,16 +261,20 @@
   ];
   const NUM = ['①', '②', '③', '④'];
   function distrib(o) {
-    o = Object.assign({ xmin: 0, xmax: 14, k: 1, w: 640, h: 300 }, o);
+    // téléphone : le graphique est dessiné à la largeur de l'écran (textes à leur vraie taille, marges resserrées)
+    const petit = !o.w && window.innerWidth < 640, large = Math.max(260, window.innerWidth - 84);
+    o = Object.assign({ xmin: 0, xmax: 14, k: 1, w: petit ? large : 640, h: petit ? 290 : 300 }, o);
     const conc = o.conc != null, ymax = o.ymax || (conc ? o.conc * 1.1 : 100);
     // o.aligne : marge droite élargie pour la flèche et le nom « pH » du diagramme de prédominance du dessus
-    const m = { g: MARGES.g, d: o.aligne ? MARGES.d : 16, h: 18, b: 34 }, L = o.w - m.g - m.d, H = o.h - m.h - m.b;
+    const m = { g: petit ? 32 : MARGES.g, d: o.aligne ? MARGES.d : petit ? 10 : 16, h: 18, b: petit ? 26 : 34 }, L = o.w - m.g - m.d, H = o.h - m.h - m.b;
     const px = x => m.g + (x - o.xmin) / (o.xmax - o.xmin) * L, py = y => m.h + (ymax - y) / ymax * H;
     let g = '';
     // quadrillage et graduations
     const pasX = o.pasX || 1, pasY = o.pasY || (conc ? o.conc / 5 : 10);
     for (let x = Math.ceil(o.xmin / pasX) * pasX; x <= o.xmax + 1e-9; x += pasX) {
       g += `<line x1="${px(x)}" y1="${py(0)}" x2="${px(x)}" y2="${py(ymax)}" class="ph-grille"/>`;
+      // graduations trop serrées : un nombre sur deux, le quadrillage reste complet
+      if (L * pasX / (o.xmax - o.xmin) < 23 && Math.round(x / pasX) % 2) continue;
       g += `<text x="${px(x)}" y="${py(0) + 17}" class="ph-graduation" text-anchor="middle">${fmt(+x.toFixed(4))}</text>`;
     }
     for (let y = 0; y <= ymax + 1e-12; y += pasY) {
