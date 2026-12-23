@@ -746,10 +746,10 @@ window.SUIVI = {
    "dossier": "incertitudes-sti2d",
    "titre": "Incertitudes de mesure (STI2D)",
    "groupe": "Autres applications",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "IT",
-   "note": "Premier tour : 4 validées, 0 à modifier, 0 refusées",
-   "depart": "929a1ba"
+   "depart": "929a1ba",
+   "note": "4 modifications"
   },
   {
    "dossier": "incertitudes-1re",
