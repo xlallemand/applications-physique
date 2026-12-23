@@ -19,7 +19,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 2 · COURS 1 / 2</span>
+    <span class="er-badge">MODULE 2 · COURS 1 / 2</span>
     <h2 class="er-titre">Radioactivité α, β<sup>−</sup>, β<sup>+</sup> et rayonnement γ</h2>
     <p class="er-contexte">Un noyau radioactif se transforme <b>spontanément</b> : le noyau <b>père</b> donne un noyau <b>fils</b> en émettant une particule. Selon la particule émise, la radioactivité est α (alpha), β<sup>−</sup> (bêta moins) ou β<sup>+</sup> (bêta plus) ; le noyau fils, excité, émet souvent un rayonnement γ (gamma).</p>
   </div>
@@ -104,20 +104,20 @@ function etape2(c) {
       ${TN.fig(W => TN.figDeplacements(W))}
     </div>
     ${exemple(`<p class="crs-calc tn-lisible">${EX.moins}</p>
-      <p>Carbone 14 : Z = 6, N = 8 ;</p><p>azote 14 : Z = 7, N = 7 :</p><p>Z + 1, N − 1 : un neutron est devenu un proton, le noyau se rapproche de la vallée de stabilité.</p>`)}`);
+      <p>Carbone 14 : Z = 6, N = 8 ;</p><p>azote 14 : Z = 7, N = 7 :</p><p>Z + 1, N − 1 : un neutron est devenu un proton, le noyau se rapproche de la vallée de stabilité.</p>`)}`);
   c.aToi(carte, [
     { titre: 'Où va le noyau ?', parties: [{ type: 'choix', q: 'Lors d\'une désintégration α, le noyau fils a, par rapport au père :', colonne: true,
       options: [o('ok', '2 protons et 2 neutrons de moins'), o('a4', '4 protons de moins'), o('b', '1 proton de plus et 1 neutron de moins')], bonne: 'ok',
-      indices: { a4: 'Le noyau d\'hélium emporte 2 protons et 2 neutrons (A = 4, Z = 2).', b: 'Ça, c\'est la radioactivité β<sup>−</sup>.' },
+      indices: { a4: 'Le noyau d\'hélium emporte 2 protons et 2 neutrons (A = 4, Z = 2).', b: 'Ça, c\'est la radioactivité β<sup>−</sup>.' },
       solution: 'Le noyau d\'hélium emporte 2 protons et 2 neutrons : Z − 2, N − 2.' }] },
     { parties: [{ type: 'choix', q: 'Un noyau radioactif a trop de neutrons pour être stable. Quelle radioactivité attend-on ?', melanger: false,
       options: TYPES, bonne: 'moins',
       indices: { plus: 'β<sup>+</sup> ajoute un neutron (N + 1) : ça aggrave l\'excès.', alpha: 'α concerne surtout les noyaux lourds, qui ont trop de nucléons.' },
       solution: 'β<sup>−</sup> : un neutron devient un proton (Z + 1, N − 1).' }] },
-    { parties: [{ type: 'choix', q: `Le noyau ${L(nuc(15, 8, 'O'))} (Z = 8, N = 7) est radioactif β<sup>+</sup>. Dans quelle case est son noyau fils ?`, melanger: false,
-      options: [o('ok', 'Z = 7, N = 8'), o('m', 'Z = 9, N = 6'), o('a', 'Z = 6, N = 5')], bonne: 'ok',
+    { parties: [{ type: 'choix', q: `Le noyau ${L(nuc(15, 8, 'O'))} (Z = 8, N = 7) est radioactif β<sup>+</sup>. Dans quelle case est son noyau fils ?`, melanger: false,
+      options: [o('ok', 'Z = 7, N = 8'), o('m', 'Z = 9, N = 6'), o('a', 'Z = 6, N = 5')], bonne: 'ok',
       indices: { m: 'Z + 1, N − 1, c\'est β<sup>−</sup>.', a: 'Z − 2, N − 2, c\'est α.' },
-      solution: `β<sup>+</sup> : Z − 1 = 7, N + 1 = 8 : c'est ${L(nuc(15, 7, 'N'))}.` }] },
+      solution: `β<sup>+</sup> : Z − 1 = 7, N + 1 = 8 : c'est ${L(nuc(15, 7, 'N'))}.` }] },
   ]);
   return carte;
 }

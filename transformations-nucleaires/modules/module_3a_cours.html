@@ -17,7 +17,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 3 · COURS 1 / 4</span>
+    <span class="er-badge">MODULE 3 · COURS 1 / 4</span>
     <h2 class="er-titre">Désintégration aléatoire, constante radioactive et activité</h2>
     <p class="er-contexte">On ne peut pas prévoir quand un noyau donné va se désintégrer ; mais sur un très grand nombre de noyaux, la loi est parfaitement régulière. Le simulateur (page précédente) le montre.</p>
   </div>
@@ -63,31 +63,31 @@ function etape2(c_) {
   const carte = c_.carte('2. Constante radioactive λ et activité A');
   c_.ajouter(carte, `<div class="cours-bloc">
       <div class="cle"><p><b class="cle-titre">Constante radioactive λ</b> : probabilité de désintégration d'un noyau par unité de temps. Elle ne dépend que de l'isotope ; unité : <b>s<sup>−1</sup></b> (ou an<sup>−1</sup>, j<sup>−1</sup>…).</p></div>
-      <div class="cle"><p><b class="cle-titre">Activité A</b> d'un échantillon : nombre moyen de désintégrations par seconde. Unité : le <b>becquerel</b> (Bq) : 1 Bq = 1 désintégration par seconde.</p>
+      <div class="cle"><p><b class="cle-titre">Activité A</b> d'un échantillon : nombre moyen de désintégrations par seconde. Unité : le <b>becquerel</b> (Bq) : 1 Bq = 1 désintégration par seconde.</p>
         <p>Plus il y a de noyaux, plus il y a de désintégrations : l'activité est proportionnelle au nombre N de noyaux radioactifs :</p>
-        <p class="crs-formule">A = λ N</p>
+        <p class="crs-formule">A = λ N</p>
         <p>A en Bq, λ en s<sup>−1</sup>, N sans unité.</p></div>
     </div>
-    ${exemple(`<p>Un échantillon contient N = 2,0 × 10<sup>15</sup> noyaux d'iode 131, de constante radioactive λ = 1,0 × 10<sup>−6</sup> s<sup>−1</sup>.</p>
-      ${demo(['A = λ N', '= 1,0 × 10<sup>−6</sup> × 2,0 × 10<sup>15</sup>', `= ${c('2,0 × 10<sup>9</sup> Bq')}`, '> deux milliards de désintégrations par seconde.'])}`)}`);
+    ${exemple(`<p>Un échantillon contient N = 2,0 × 10<sup>15</sup> noyaux d'iode 131, de constante radioactive λ = 1,0 × 10<sup>−6</sup> s<sup>−1</sup>.</p>
+      ${demo(['A = λ N', '= 1,0 × 10<sup>−6</sup> × 2,0 × 10<sup>15</sup>', `= ${c('2,0 × 10<sup>9</sup> Bq')}`, '> deux milliards de désintégrations par seconde.'])}`)}`);
   // A = λN avec des valeurs tirées au hasard
   const [l, N] = hasard([[3.8e-12, 5.0e15], [1.0e-6, 4.0e14], [2.1e-6, 3.0e13], [9.6e-10, 6.0e17]]);
   const A = l * N;
   const [A2, l2] = hasard([[5.0e4, 1.21e-4 / 3.156e7], [1.2e6, 1.0e-6], [3.7e10, 1.37e-11]]);
   const N2 = A2 / l2;
   c_.aToi(carte, [
-    { titre: 'Calcule l\'activité', enonce: `<p>λ = ${sci(l, 2)} s<sup>−1</sup> ; N = ${sci(N, 2)} noyaux.</p>`,
-      parties: [{ type: 'sci', q: 'Calcule l\'activité A de l\'échantillon.', label: 'A =', valeur: A, unite: 'Bq' + CALC,
-        diag: v => (proche(v, N / l, .05) ? 'A = λ × N : on multiplie, on ne divise pas.' : 'A = λ N.'),
-        solution: demo(['A = λ N', `= ${sci(l, 2)} × ${sci(N, 2)}`, `≈ ${c(sci(A, 2) + ' Bq')}`]) }] },
-    { titre: 'Combien de noyaux ?', enonce: `<p>Un échantillon a une activité A = ${sci(A2, 2)} Bq ; λ = ${sci(l2, 3)} s<sup>−1</sup>.</p>`,
-      parties: [{ type: 'sci', q: 'Combien contient-il de noyaux radioactifs ?', label: 'N =', valeur: N2, unite: 'noyaux' + CALC,
-        diag: v => (proche(v, A2 * l2, .05) ? 'A = λ N, donc N = A / λ : on divise.' : 'N = A / λ.'),
-        solution: demo(['A = λ N', `⟺ N = A / λ`, `= ${sci(A2, 2)} / ${sci(l2, 3)}`, `≈ ${c(sci(N2, 2) + ' noyaux')}`]) }] },
+    { titre: 'Calcule l\'activité', enonce: `<p>λ = ${sci(l, 2)} s<sup>−1</sup> ; N = ${sci(N, 2)} noyaux.</p>`,
+      parties: [{ type: 'sci', q: 'Calcule l\'activité A de l\'échantillon.', label: 'A =', valeur: A, unite: 'Bq' + CALC,
+        diag: v => (proche(v, N / l, .05) ? 'A = λ × N : on multiplie, on ne divise pas.' : 'A = λ N.'),
+        solution: demo(['A = λ N', `= ${sci(l, 2)} × ${sci(N, 2)}`, `≈ ${c(sci(A, 2) + ' Bq')}`]) }] },
+    { titre: 'Combien de noyaux ?', enonce: `<p>Un échantillon a une activité A = ${sci(A2, 2)} Bq ; λ = ${sci(l2, 3)} s<sup>−1</sup>.</p>`,
+      parties: [{ type: 'sci', q: 'Combien contient-il de noyaux radioactifs ?', label: 'N =', valeur: N2, unite: 'noyaux' + CALC,
+        diag: v => (proche(v, A2 * l2, .05) ? 'A = λ N, donc N = A / λ : on divise.' : 'N = A / λ.'),
+        solution: demo(['A = λ N', `⟺ N = A / λ`, `= ${sci(A2, 2)} / ${sci(l2, 3)}`, `≈ ${c(sci(N2, 2) + ' noyaux')}`]) }] },
     { titre: 'Unité', parties: [{ type: 'choix', q: 'Une activité de 1 Bq correspond à :', colonne: true,
       options: [o('ok', 'une désintégration par seconde, en moyenne'), o('noyau', 'un noyau radioactif dans l\'échantillon'), o('prob', 'une probabilité de 1 de se désintégrer')], bonne: 'ok',
       indices: { noyau: 'L\'activité compte des désintégrations par seconde, pas des noyaux.', prob: 'La probabilité par unité de temps, c\'est λ (en s<sup>−1</sup>).' },
-      solution: '1 Bq = 1 désintégration par seconde, en moyenne.' }] },
+      solution: '1 Bq = 1 désintégration par seconde, en moyenne.' }] },
   ], 'Ce qu\'il faut retenir →');
   return carte;
 }
@@ -96,7 +96,7 @@ function aRetenir(c_) {
   const carte = c_.carte('À retenir');
   c_.ajouter(carte, `<div class="cle"><p>Une désintégration est <b>spontanée</b> et <b>aléatoire</b> ; un noyau ne vieillit pas.</p></div>
     <div class="cle"><p><b>λ</b> (s<sup>−1</sup>) : probabilité de désintégration d'un noyau par unité de temps. <b>A</b> (Bq) : nombre moyen de désintégrations par seconde.</p>
-      <p class="crs-formule">A = λ N</p></div>
+      <p class="crs-formule">A = λ N</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3b_cours.html">Cours : équation différentielle et solution →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#activite">Fiche récapitulative</a></div>`);
   return carte;

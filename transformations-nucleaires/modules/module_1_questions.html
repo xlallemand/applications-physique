@@ -38,8 +38,8 @@ function qCompo(x) {
   const N = x.A - x.Z;
   return { theme: 'Composition d\'un noyau', enonce: `<p class="ph-calc">${L(nuc(x.A, x.Z, x.s))} (${nomDe(x.Z)} ${x.A})</p>`,
     parties: [{ type: 'gabarit', q: 'Combien ce noyau contient-il de protons et de neutrons ?', morceaux: ['protons :', { v: x.Z, aria: 'Nombre de protons' }, ' neutrons :', { v: N, aria: 'Nombre de neutrons' }],
-      diag: v => (v[0] === x.A ? 'Le nombre de protons est Z, le nombre du bas.' : v[1] === x.A ? 'A compte tous les nucléons : pour les neutrons, calcule A − Z.' : v[1] === x.A + x.Z ? 'Neutrons = A − Z, pas A + Z.' : 'Protons : Z ; neutrons : A − Z.'),
-      solution: `<p>${x.Z} protons ;</p><p>${x.A} − ${x.Z} = <b>${N} neutrons</b>.</p>` }] };
+      diag: v => (v[0] === x.A ? 'Le nombre de protons est Z, le nombre du bas.' : v[1] === x.A ? 'A compte tous les nucléons : pour les neutrons, calcule A − Z.' : v[1] === x.A + x.Z ? 'Neutrons = A − Z, pas A + Z.' : 'Protons : Z ; neutrons : A − Z.'),
+      solution: `<p>${x.Z} protons ;</p><p>${x.A} − ${x.Z} = <b>${N} neutrons</b>.</p>` }] };
 }
 // symbole à partir de la composition
 function qSymbole() {
@@ -49,8 +49,8 @@ function qSymbole() {
   return { theme: 'Symbole d\'un noyau', enonce: `<p>Un noyau ${TN.de(nomDe(x.Z))} (${x.s}) contient ${x.Z} protons et ${N} neutrons.</p>`,
     parties: [choix('Quel est son symbole ?',
       [o('ok', L(nuc(x.A, x.Z, x.s))), o('inv', L(nuc(x.Z, x.A, x.s))), o('n', L(nuc(N, x.Z, x.s))), piege], 'ok',
-      { indices: { inv: 'A (les nucléons) s\'écrit en haut, Z (les protons) en bas.', n: `En haut, on écrit A, le nombre de nucléons : ${x.Z} + ${N}.`, nz: 'En bas, on écrit Z, le nombre de protons.', az: `En haut, on écrit A, le nombre de nucléons : ${x.Z} + ${N}. Les protons ne se comptent qu'une fois.` },
-        solution: `<p>A = ${x.Z} + ${N} = ${x.A} en haut, Z = ${x.Z} en bas :</p><p>${L(nuc(x.A, x.Z, x.s))}</p>` })] };
+      { indices: { inv: 'A (les nucléons) s\'écrit en haut, Z (les protons) en bas.', n: `En haut, on écrit A, le nombre de nucléons : ${x.Z} + ${N}.`, nz: 'En bas, on écrit Z, le nombre de protons.', az: `En haut, on écrit A, le nombre de nucléons : ${x.Z} + ${N}. Les protons ne se comptent qu'une fois.` },
+        solution: `<p>A = ${x.Z} + ${N} = ${x.A} en haut, Z = ${x.Z} en bas :</p><p>${L(nuc(x.A, x.Z, x.s))}</p>` })] };
 }
 // isotopes ou non
 const PAIRES = [[n(12, 6), n(14, 6), true], [n(235, 92), n(238, 92), true], [n(1, 1), n(3, 1), true], [n(16, 8), n(18, 8), true], [n(35, 17), n(37, 17), true], [n(54, 26), n(56, 26), true],
@@ -60,7 +60,7 @@ function qIsotopes() {
   return { theme: 'Isotopes', enonce: `<p class="ph-calc">${L(nuc(a.A, a.Z, a.s))} et ${L(nuc(b.A, b.Z, b.s))}</p>`,
     parties: [choix('Ces deux noyaux sont-ils isotopes ?', [o('oui', 'Oui'), o('non', 'Non')], oui ? 'oui' : 'non',
       { melanger: false, indices: { oui: 'Des isotopes ont le même Z (le nombre du bas) : ici, les Z sont différents, ce n\'est pas le même élément.', non: 'Même Z, donc même élément, et A différents : ce sont des isotopes.' },
-        solution: oui ? `<p>Même Z = ${a.Z}, A différents (${a.A} et ${b.A}) : ce sont des isotopes.</p>` : `<p>Même A, mais Z différents (${a.Z} et ${b.Z}) : deux éléments différents, pas des isotopes.</p>` })] };
+        solution: oui ? `<p>Même Z = ${a.Z}, A différents (${a.A} et ${b.A}) : ce sont des isotopes.</p>` : `<p>Même A, mais Z différents (${a.Z} et ${b.Z}) : deux éléments différents, pas des isotopes.</p>` })] };
 }
 // isotope d'un noyau donné, parmi d'autres noyaux
 function qIsotopeDe() {
@@ -69,7 +69,7 @@ function qIsotopeDe() {
   return { theme: 'Isotopes', enonce: `<p>Parmi ces noyaux, lequel est un isotope de ${L(nuc(a.A, a.Z, a.s))} ?</p>`,
     parties: [choix('', [o('ok', L(nuc(b.A, b.Z, b.s))), o('memeA', L(nuc(x1.A, x1.Z, x1.s))), o('autre', L(nuc(x2.A, x2.Z, x2.s)))], 'ok',
       { indices: { memeA: 'Même A ne suffit pas : des isotopes ont le même Z.', autre: 'Z est différent : ce n\'est pas le même élément.' },
-        solution: `<p>${L(nuc(b.A, b.Z, b.s))} : même Z = ${a.Z}, A différent.</p>` })] };
+        solution: `<p>${L(nuc(b.A, b.Z, b.s))} : même Z = ${a.Z}, A différent.</p>` })] };
 }
 // une ou deux lignes de tableau
 const LIGNES = [{ A: 12, Z: 6 }, { A: 14, Z: 6 }, { A: 16, Z: 8 }, { A: 17, Z: 8 }, { A: 35, Z: 17 }, { A: 37, Z: 17 }, { A: 235, Z: 92 }, { A: 238, Z: 92 }, { A: 2, Z: 1, surnom: 'deutérium' }, { A: 3, Z: 1, surnom: 'tritium' }, { A: 59, Z: 27 }, { A: 60, Z: 27 }];
@@ -77,7 +77,7 @@ function qTableau() {
   const [l1, l2] = melanger(LIGNES);
   const lignes = [Object.assign({ inc: hasard(['sZAN', 'nZN', 'nsN']) }, l1), Object.assign({ inc: hasard(['nAN', 'sZA', 'nsA']) }, l2)];
   const elts = Array.from(new Set([symboleDe(l1.Z), symboleDe(l2.Z), 'C', 'O', 'Cl', 'U', 'H', 'Co'])).sort();
-  const donnees = elts.map(s => `${s} : Z = ${TN.zDe(s)}`).join(' ; ');
+  const donnees = elts.map(s => `${s} : Z = ${TN.zDe(s)}`).join(' ; ');
   return { theme: 'Tableau des isotopes', consigne: 'Complète les deux lignes du tableau, l\'une après l\'autre.', enonce: `<p class="ph-donnees">Données : ${donnees}.</p>`,
     parties: [partieTableau(lignes, { elements: elts, donnees: true })] };
 }
@@ -99,9 +99,9 @@ const figExtrait = (f, masque) => TN.fig(W => TN.extraitNZ(W, { zs: f.zs, ns: f.
 function qPlacer() {
   const f = fenetre(), k = hasard(f.cases);
   return { theme: 'Placer un noyau dans le diagramme', enonce: `<p class="ph-calc">Noyau ${L(nuc(k.A, k.Z, k.s))}</p>`,
-    parties: [{ type: 'gabarit', q: 'Dans quelle ligne (Z) et quelle colonne (N) du diagramme (N, Z) est-il ?', morceaux: ['ligne Z =', { v: k.Z, aria: 'Ligne Z' }, ' colonne N =', { v: k.N, aria: 'Colonne N' }],
-      diag: v => (v[1] === k.A ? 'La colonne est le nombre de neutrons N = A − Z, pas A.' : v[0] === k.N && v[1] === k.Z ? 'Tu as inversé : la ligne est Z, la colonne est N.' : 'Ligne : Z ; colonne : N = A − Z.'),
-      solution: `<p>Ligne Z = ${k.Z} ;</p><p>colonne N = ${k.A} − ${k.Z} = ${k.N}.</p>` }] };
+    parties: [{ type: 'gabarit', q: 'Dans quelle ligne (Z) et quelle colonne (N) du diagramme (N, Z) est-il ?', morceaux: ['ligne Z =', { v: k.Z, aria: 'Ligne Z' }, ' colonne N =', { v: k.N, aria: 'Colonne N' }],
+      diag: v => (v[1] === k.A ? 'La colonne est le nombre de neutrons N = A − Z, pas A.' : v[0] === k.N && v[1] === k.Z ? 'Tu as inversé : la ligne est Z, la colonne est N.' : 'Ligne : Z ; colonne : N = A − Z.'),
+      solution: `<p>Ligne Z = ${k.Z} ;</p><p>colonne N = ${k.A} − ${k.Z} = ${k.N}.</p>` }] };
 }
 // noyau d'une case masquée de l'extrait, et sa stabilité
 function qCase() {
@@ -110,8 +110,8 @@ function qCase() {
   return { theme: 'Lire une case du diagramme', enonce: `<p>Dans cet extrait du diagramme (N, Z), une case est masquée par « ? ».</p>${figExtrait(f, x => x === k)}`,
     parties: [choix('Quel est le noyau de la case « ? » ?',
       [o('ok', L(nuc(k.A, k.Z, k.s))), o('aN', L(nuc(k.N, k.Z, k.s))), k.N !== k.Z ? o('inv', L(nuc(k.A, k.N, symboleDe(k.N)))) : o('inv', L(nuc(k.A + 1, k.Z, k.s)))], 'ok',
-      { indices: { aN: 'La colonne donne N ; en haut du symbole, on écrit A = Z + N.', inv: 'La ligne donne Z (protons), donc l\'élément ; la colonne donne N.' },
-        solution: `<p>Ligne Z = ${k.Z} : ${nomDe(k.Z)} ;</p><p>A = Z + N = ${k.Z} + ${k.N} = ${k.A} : ${L(nuc(k.A, k.Z, k.s))}.</p>` }),
+      { indices: { aN: 'La colonne donne N ; en haut du symbole, on écrit A = Z + N.', inv: 'La ligne donne Z (protons), donc l\'élément ; la colonne donne N.' },
+        solution: `<p>Ligne Z = ${k.Z} : ${nomDe(k.Z)} ;</p><p>A = Z + N = ${k.Z} + ${k.N} = ${k.A} : ${L(nuc(k.A, k.Z, k.s))}.</p>` }),
     choix('Ce noyau est-il stable ?', [o('s', 'stable'), o('r', 'radioactif')], stable ? 's' : 'r',
       { melanger: false, indices: { s: 'Seules les cases noires (la vallée de stabilité) sont des noyaux stables.', r: 'Une case noire est un noyau stable.' },
         solution: stable ? '<p>Case noire : stable.</p>' : '<p>Case colorée, hors de la vallée de stabilité : radioactif.</p>' })] };
@@ -128,10 +128,10 @@ function qIsoRad() {
   } while (!rad.length || !st.length || col.length < 3);
   const liste = t => t.map(k => L(nuc(k.A, k.Z, k.s))).join(', ');
   return { theme: 'Isotopes radioactifs', enonce: `${figExtrait(f)}`,
-    parties: [choix(`D'après l'extrait, quels sont les isotopes radioactifs ${TN.du(nomDe(Z))} (Z = ${Z}) ?`,
+    parties: [choix(`D'après l'extrait, quels sont les isotopes radioactifs ${TN.du(nomDe(Z))} (Z = ${Z}) ?`,
       [o('ok', liste(rad)), o('st', liste(st)), o('col', liste(col))], 'ok',
       { colonne: true, indices: { st: 'Ces cases sont noires : ce sont les isotopes stables.', col: 'Ces noyaux sont dans une même colonne (même N) : ce ne sont pas des isotopes.' },
-        solution: `<p>Ligne Z = ${Z}, cases qui ne sont pas noires :</p><p>${liste(rad)}.</p>` })] };
+        solution: `<p>Ligne Z = ${Z}, cases qui ne sont pas noires :</p><p>${liste(rad)}.</p>` })] };
 }
 // stabilité : interactions, vallée
 function qStab() {
@@ -140,11 +140,11 @@ function qStab() {
       [o('forte', 'l\'interaction forte'), o('elec', 'l\'interaction électrostatique'), o('grav', 'l\'interaction gravitationnelle')], 'forte',
       { colonne: true, indices: { elec: 'Entre protons, elle est répulsive.', grav: 'Elle est négligeable à l\'échelle du noyau.' }, solution: '<p>L\'interaction forte, plus forte que la répulsion électrique entre protons.</p>' })] },
     { theme: 'Stabilité des noyaux', parties: [choix('Sur le diagramme (N, Z), où sont les noyaux stables ?',
-      [o('v', 'dans la vallée de stabilité (cases noires)'), o('h', 'de part et d\'autre de la vallée de stabilité'), o('d', 'tous exactement sur la droite N = Z')], 'v',
-      { colonne: true, indices: { h: 'De part et d\'autre de la vallée, ce sont les noyaux radioactifs.', d: 'Les noyaux lourds stables ont plus de neutrons que de protons : ils sont sous la droite N = Z.' }, solution: '<p>Les noyaux stables forment la vallée de stabilité.</p>' })] },
+      [o('v', 'dans la vallée de stabilité (cases noires)'), o('h', 'de part et d\'autre de la vallée de stabilité'), o('d', 'tous exactement sur la droite N = Z')], 'v',
+      { colonne: true, indices: { h: 'De part et d\'autre de la vallée, ce sont les noyaux radioactifs.', d: 'Les noyaux lourds stables ont plus de neutrons que de protons : ils sont sous la droite N = Z.' }, solution: '<p>Les noyaux stables forment la vallée de stabilité.</p>' })] },
     { theme: 'Stabilité des noyaux', parties: [choix('Pour les noyaux lourds stables (comme le plomb 206), on a :',
-      [o('n', 'plus de neutrons que de protons (N > Z)'), o('eg', 'autant de neutrons que de protons (N = Z)'), o('z', 'plus de protons que de neutrons (N < Z)')], 'n',
-      { colonne: true, indices: { eg: 'N = Z ne vaut que pour les noyaux légers.', z: '²⁰⁶Pb : 82 protons et 124 neutrons.' }, solution: '<p>²⁰⁶Pb : 82 protons et 124 neutrons : N > Z. La vallée passe sous la droite N = Z.</p>' })] },
+      [o('n', 'plus de neutrons que de protons (N > Z)'), o('eg', 'autant de neutrons que de protons (N = Z)'), o('z', 'plus de protons que de neutrons (N < Z)')], 'n',
+      { colonne: true, indices: { eg: 'N = Z ne vaut que pour les noyaux légers.', z: '²⁰⁶Pb : 82 protons et 124 neutrons.' }, solution: '<p>²⁰⁶Pb : 82 protons et 124 neutrons : N > Z. La vallée passe sous la droite N = Z.</p>' })] },
     { theme: 'Stabilité des noyaux', parties: [choix('Parmi les quelque 325 noyaux naturels, combien sont stables ?',
       [o('274', 'environ 274'), o('51', 'environ 51'), o('3000', 'environ 3 000')], '274',
       { melanger: false, indices: { 51: 'Les 51 autres sont instables (radioactifs).', 3000: '3 000, c\'est le nombre de noyaux connus, naturels ou artificiels.' }, solution: '<p>274 stables et 51 instables, sur environ 325 noyaux naturels.</p>' })] },

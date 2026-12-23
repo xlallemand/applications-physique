@@ -33,8 +33,8 @@ const decroit = (y0, T) => t => y0 * Math.pow(2, -t / T);
 
 function qPrincipe() {
   return hasard([
-    { theme: 'Datation au carbone 14', parties: [choix('Dans un organisme vivant, le rapport <sup>14</sup>C / <sup>12</sup>C :', [o('ok', 'reste constant, environ 10<sup>−12</sup>'), o('dim', 'diminue avec l\'âge de l\'organisme'), o('aug', 'augmente avec l\'âge de l\'organisme')], 'ok',
-      { colonne: true, indices: { dim: 'Le carbone est renouvelé en permanence tant que l\'organisme vit.', aug: 'Le carbone 14 se désintègre, il ne peut pas s\'accumuler.' }, solution: '<p>Il reste constant (≈ 10<sup>−12</sup>) tant que l\'organisme échange du carbone avec le milieu ; il ne décroît qu\'après la mort.</p>' })] },
+    { theme: 'Datation au carbone 14', parties: [choix('Dans un organisme vivant, le rapport <sup>14</sup>C / <sup>12</sup>C :', [o('ok', 'reste constant, environ 10<sup>−12</sup>'), o('dim', 'diminue avec l\'âge de l\'organisme'), o('aug', 'augmente avec l\'âge de l\'organisme')], 'ok',
+      { colonne: true, indices: { dim: 'Le carbone est renouvelé en permanence tant que l\'organisme vit.', aug: 'Le carbone 14 se désintègre, il ne peut pas s\'accumuler.' }, solution: '<p>Il reste constant (≈ 10<sup>−12</sup>) tant que l\'organisme échange du carbone avec le milieu ; il ne décroît qu\'après la mort.</p>' })] },
     { theme: 'Datation au carbone 14', parties: [choix('Pour dater un os, on compare son activité à celle :', [o('ok', 'd\'un os actuel de même masse'), o('roche', 'd\'une roche volcanique'), o('rien', 'de rien : l\'activité seule donne l\'âge')], 'ok',
       { colonne: true, indices: { roche: 'Il faut une référence où le carbone 14 n\'a pas encore décru : un organisme vivant ou mort récemment.', rien: 'Il faut connaître A<sub>0</sub>, l\'activité au moment de la mort.' }, solution: '<p>A<sub>0</sub> est donnée par un échantillon actuel de même masse ; on compare A(t) à A<sub>0</sub>.</p>' })] },
   ]);
@@ -43,10 +43,10 @@ function qAgeC14() {
   const A0 = hasard([13.6, 15.3, 840, 250]), rap = hasard([.12, .2, .35, .5, .62, .8]), A = +(A0 * rap).toPrecision(3);
   const t = 5730 / Math.log(2) * Math.log(A0 / A);
   const u = A0 > 100 ? 'désintégrations par heure' : 'désintégrations par minute';
-  return { theme: 'Dater un échantillon', enonce: `<p>Un échantillon de bois ancien a une activité A = ${fmt(A)} ${u} ; un échantillon actuel de même masse, A<sub>0</sub> = ${fmt(A0)} ${u}. ${T12}(<sup>14</sup>C) = 5 730 ans.</p><p>On donne : t = ${fr(T12, 'ln 2')} ln(${fr('A<sub>0</sub>', 'A')})</p>`,
-    parties: [{ type: 'nombre', q: 'Calcule son âge (en ans).', label: 't =', valeur: t, rel: .02, unite: 'ans', calc: true, signe: false,
-      diag: v => (proche(v, 5730 * Math.log(A0 / A), .03) ? 'N\'oublie pas de diviser par ln 2.' : proche(v, 5730 / Math.log(2) * Math.log10(A0 / A), .03) ? 'Utilise ln, pas log.' : proche(v, 5730 * (A0 / A) / 2, .05) ? 'Ce n\'est pas une proportionnalité : t = (t<sub>1/2</sub> / ln 2) ln(A<sub>0</sub>/A).' : 't = (t<sub>1/2</sub> / ln 2) × ln(A<sub>0</sub>/A).'),
-      solution: demo([`t = ${fr(T12, 'ln 2')} ln(${fr('A<sub>0</sub>', 'A')})`, `= ${fr('5 730', 'ln 2')} × ln(${fr(fmt(A0), fmt(A))})`, `≈ ${c_(cs(t, 3) + ' ans')}`]) }] };
+  return { theme: 'Dater un échantillon', enonce: `<p>Un échantillon de bois ancien a une activité A = ${fmt(A)} ${u} ; un échantillon actuel de même masse, A<sub>0</sub> = ${fmt(A0)} ${u}. ${T12}(<sup>14</sup>C) = 5 730 ans.</p><p>On donne : t = ${fr(T12, 'ln 2')} ln(${fr('A<sub>0</sub>', 'A')})</p>`,
+    parties: [{ type: 'nombre', q: 'Calcule son âge (en ans).', label: 't =', valeur: t, rel: .02, unite: 'ans', calc: true, signe: false,
+      diag: v => (proche(v, 5730 * Math.log(A0 / A), .03) ? 'N\'oublie pas de diviser par ln 2.' : proche(v, 5730 / Math.log(2) * Math.log10(A0 / A), .03) ? 'Utilise ln, pas log.' : proche(v, 5730 * (A0 / A) / 2, .05) ? 'Ce n\'est pas une proportionnalité : t = (t<sub>1/2</sub> / ln 2) ln(A<sub>0</sub>/A).' : 't = (t<sub>1/2</sub> / ln 2) × ln(A<sub>0</sub>/A).'),
+      solution: demo([`t = ${fr(T12, 'ln 2')} ln(${fr('A<sub>0</sub>', 'A')})`, `= ${fr('5 730', 'ln 2')} × ln(${fr(fmt(A0), fmt(A))})`, `≈ ${c_(cs(t, 3) + ' ans')}`]) }] };
 }
 const TEMPS = [
   { T: 55, u: 's', titre: 't (en s)', max: 250, pas: 50, fin: 5 },
@@ -75,11 +75,11 @@ function qAge() {
   const tp = hasard(TEMPS.filter(t => !t.tol)), gr = hasard(GRANDEURS.filter(g => g.y0 / 8 % g.fin === 0 || g.y0 / 4 % g.fin === 0));
   const k = gr.y0 / 8 % gr.fin === 0 && 3 * tp.T <= tp.max ? hasard([2, 3]) : 2;
   const cible = gr.y0 / Math.pow(2, k);
-  const def = Object.assign(courbe(tp, gr), { mode: 'valeur', cible, cibleTxt: `${gr.sym} = ${fmt(cible)} ${gr.u}` });
-  def.rep = { label: 't =', unite: tp.u };
-  return { theme: 'Âge d\'un échantillon', consigne: `Au départ, ${gr.sym}<sub>0</sub> = ${fmt(gr.y0)} ${gr.u}. Maintenant, ${gr.sym} = ${fmt(cible)} ${gr.u}. Depuis combien de temps l'échantillon se désintègre-t-il ?`,
+  const def = Object.assign(courbe(tp, gr), { mode: 'valeur', cible, cibleTxt: `${gr.sym} = ${fmt(cible)} ${gr.u}` });
+  def.rep = { label: 't =', unite: tp.u };
+  return { theme: 'Âge d\'un échantillon', consigne: `Au départ, ${gr.sym}<sub>0</sub> = ${fmt(gr.y0)} ${gr.u}. Maintenant, ${gr.sym} = ${fmt(cible)} ${gr.u}. Depuis combien de temps l'échantillon se désintègre-t-il ?`,
     parties: [partieLecture(def, {
-      solution: `<p>On place ${fmt(cible)} sur l'axe vertical, on reporte sur la courbe puis sur l'axe des temps : t = ${fmt(k * tp.T)} ${tp.u}. Vérification : ${fmt(gr.y0)} divisé ${k} fois par 2 donne ${fmt(cible)}, soit ${k} demi-vies.</p>` })] };
+      solution: `<p>On place ${fmt(cible)} sur l'axe vertical, on reporte sur la courbe puis sur l'axe des temps : t = ${fmt(k * tp.T)} ${tp.u}. Vérification : ${fmt(gr.y0)} divisé ${k} fois par 2 donne ${fmt(cible)}, soit ${k} demi-vies.</p>` })] };
 }
 function qMethode() {
   const [obj, b, s] = hasard([
@@ -90,32 +90,32 @@ function qMethode() {
     ['un os de mammouth de 25 000 ans', 'c', 'Moins de 50 000 ans, reste d\'être vivant : carbone 14.'],
   ]);
   return { theme: 'Choisir une méthode de datation', enonce: `<p>On veut dater ${obj}.</p>`,
-    parties: [choix('Quelle méthode convient ?', [o('pb', 'plomb 210 (t<sub>1/2</sub> = 22 ans)'), o('c', 'carbone 14 (t<sub>1/2</sub> = 5 730 ans)'), o('k', 'potassium-argon (t<sub>1/2</sub> = 1,25 × 10<sup>9</sup> ans)'), o('rb', 'rubidium-strontium (t<sub>1/2</sub> = 4,9 × 10<sup>10</sup> ans)')], b,
+    parties: [choix('Quelle méthode convient ?', [o('pb', 'plomb 210 (t<sub>1/2</sub> = 22 ans)'), o('c', 'carbone 14 (t<sub>1/2</sub> = 5 730 ans)'), o('k', 'potassium-argon (t<sub>1/2</sub> = 1,25 × 10<sup>9</sup> ans)'), o('rb', 'rubidium-strontium (t<sub>1/2</sub> = 4,9 × 10<sup>10</sup> ans)')], b,
       { colonne: true, melanger: false, indice: 'La demi-vie doit être du même ordre de grandeur que l\'âge à mesurer ; le carbone 14 ne date que des restes d\'êtres vivants.', solution: `<p>${s}</p>` })] };
 }
 // contexte de bac : rubidium 87 → strontium 87 (β⁻) ; N₀(Rb) = N(Rb) + N(Sr formé)
 function qRbSr() {
   const rap = hasard([.012, .025, .04, .065, .07]), th = 4.9e10, t = th / Math.log(2) * Math.log(1 + rap);
-  return { theme: 'Datation rubidium-strontium', consigne: 'Le rubidium 87 se désintègre en strontium 87 (t<sub>1/2</sub> = 4,9 × 10<sup>10</sup> ans). Dans une roche, tout le strontium 87 mesuré provient de cette désintégration.',
-    enonce: `<p>On mesure dans la roche : N(<sup>87</sup>Sr) / N(<sup>87</sup>Rb) = ${fmt(rap)}.</p><p>On donne : t = ${fr(T12, 'ln 2')} ln(${fr('N<sub>0</sub>', 'N')})</p>`,
+  return { theme: 'Datation rubidium-strontium', consigne: 'Le rubidium 87 se désintègre en strontium 87 (t<sub>1/2</sub> = 4,9 × 10<sup>10</sup> ans). Dans une roche, tout le strontium 87 mesuré provient de cette désintégration.',
+    enonce: `<p>On mesure dans la roche : N(<sup>87</sup>Sr) / N(<sup>87</sup>Rb) = ${fmt(rap)}.</p><p>On donne : t = ${fr(T12, 'ln 2')} ln(${fr('N<sub>0</sub>', 'N')})</p>`,
     parties: [
       TN.partieEquation({ g: [n(87, 37)], d: [n(87, 38), Object.assign(n(0, -1, 'e'), { inc: 'AZs' })] }, {
         q: 'Complète l\'équation de la désintégration du rubidium 87 (A et Z par conservation, puis la particule).',
-        solution: '<p>A : 87 − 87 = 0 ;</p><p>Z : 37 − 38 = −1 : un électron, radioactivité β<sup>−</sup>.</p>' }),
-      choix('Chaque noyau de strontium 87 vient d\'un noyau de rubidium 87 désintégré. Le nombre initial de noyaux de rubidium est donc :', [o('ok', 'N<sub>0</sub> = N(Rb) + N(Sr)'), o('m', 'N<sub>0</sub> = N(Rb) − N(Sr)'), o('r', 'N<sub>0</sub> = N(Rb)')], 'ok',
-        { colonne: true, indices: { m: 'Les noyaux de Rb désintégrés sont devenus des Sr : il faut les ajouter.', r: 'Il faut compter aussi les noyaux de Rb déjà désintégrés.' }, solution: '<p>N<sub>0</sub> = N(Rb) + N(Sr).</p>' }),
-      { type: 'sci', q: 'Calcule l\'âge de la roche.', label: 't =', valeur: t, unite: 'ans', calc: true,
-        diag: v => (proche(v, th / Math.log(2) * Math.log(1 / rap), .05) ? 'N<sub>0</sub>/N = (N(Rb) + N(Sr)) / N(Rb) = 1 + N(Sr)/N(Rb).' : proche(v, th / Math.log(2) * rap, .05) ? 'Il faut ln(1 + N(Sr)/N(Rb)).' : 't = (t<sub>1/2</sub> / ln 2) × ln(N<sub>0</sub>/N), avec N<sub>0</sub>/N = 1 + N(Sr)/N(Rb).'),
-        solution: demo([`t = ${fr(T12, 'ln 2')} ln(${fr('N<sub>0</sub>', 'N')})`, `= ${fr(T12, 'ln 2')} ln(1 + ${fr('N(Sr)', 'N(Rb)')})`, `= ${fr('4,9 × 10<sup>10</sup>', 'ln 2')} × ln(1 + ${fmt(rap)})`, `≈ ${c_(sci(t, 2) + ' ans')}`]) }] };
+        solution: '<p>A : 87 − 87 = 0 ;</p><p>Z : 37 − 38 = −1 : un électron, radioactivité β<sup>−</sup>.</p>' }),
+      choix('Chaque noyau de strontium 87 vient d\'un noyau de rubidium 87 désintégré. Le nombre initial de noyaux de rubidium est donc :', [o('ok', 'N<sub>0</sub> = N(Rb) + N(Sr)'), o('m', 'N<sub>0</sub> = N(Rb) − N(Sr)'), o('r', 'N<sub>0</sub> = N(Rb)')], 'ok',
+        { colonne: true, indices: { m: 'Les noyaux de Rb désintégrés sont devenus des Sr : il faut les ajouter.', r: 'Il faut compter aussi les noyaux de Rb déjà désintégrés.' }, solution: '<p>N<sub>0</sub> = N(Rb) + N(Sr).</p>' }),
+      { type: 'sci', q: 'Calcule l\'âge de la roche.', label: 't =', valeur: t, unite: 'ans', calc: true,
+        diag: v => (proche(v, th / Math.log(2) * Math.log(1 / rap), .05) ? 'N<sub>0</sub>/N = (N(Rb) + N(Sr)) / N(Rb) = 1 + N(Sr)/N(Rb).' : proche(v, th / Math.log(2) * rap, .05) ? 'Il faut ln(1 + N(Sr)/N(Rb)).' : 't = (t<sub>1/2</sub> / ln 2) × ln(N<sub>0</sub>/N), avec N<sub>0</sub>/N = 1 + N(Sr)/N(Rb).'),
+        solution: demo([`t = ${fr(T12, 'ln 2')} ln(${fr('N<sub>0</sub>', 'N')})`, `= ${fr(T12, 'ln 2')} ln(1 + ${fr('N(Sr)', 'N(Rb)')})`, `= ${fr('4,9 × 10<sup>10</sup>', 'ln 2')} × ln(1 + ${fmt(rap)})`, `≈ ${c_(sci(t, 2) + ' ans')}`]) }] };
 }
 // contexte de bac : plomb 210 dans un sédiment
 function qPb210() {
   const A0 = hasard([400, 250, 180]), rap = hasard([.2, .35, .5, .25]), A = +(A0 * rap).toPrecision(2), th = 22.3, t = th / Math.log(2) * Math.log(A0 / A);
-  return { theme: 'Datation au plomb 210', consigne: 'Le plomb 210 (t<sub>1/2</sub> = 22,3 ans), apporté par l\'atmosphère, se dépose avec les sédiments au fond d\'un lac ; enfoui, il n\'est plus renouvelé et décroît.',
-    enonce: `<p>Activité massique du plomb 210 dans les sédiments de surface : A<sub>0</sub> = ${fmt(A0)} Bq·kg<sup>−1</sup> ; dans une couche profonde : A = ${fmt(A)} Bq·kg<sup>−1</sup>.</p><p>On donne : t = ${fr(T12, 'ln 2')} ln(${fr('A<sub>0</sub>', 'A')})</p>`,
-    parties: [{ type: 'nombre', q: 'Depuis combien d\'années cette couche est-elle enfouie ?', label: 't =', valeur: t, rel: .02, unite: 'ans', calc: true, signe: false,
-      diag: v => (proche(v, th * Math.log(A0 / A), .03) ? 'N\'oublie pas de diviser par ln 2.' : 't = (t<sub>1/2</sub> / ln 2) × ln(A<sub>0</sub>/A).'),
-      solution: demo([`t = ${fr(T12, 'ln 2')} ln(${fr('A<sub>0</sub>', 'A')})`, `= ${fr('22,3', 'ln 2')} × ln(${fr(fmt(A0), fmt(A))})`, `≈ ${c_(cs(t, 3) + ' ans')}`]) }] };
+  return { theme: 'Datation au plomb 210', consigne: 'Le plomb 210 (t<sub>1/2</sub> = 22,3 ans), apporté par l\'atmosphère, se dépose avec les sédiments au fond d\'un lac ; enfoui, il n\'est plus renouvelé et décroît.',
+    enonce: `<p>Activité massique du plomb 210 dans les sédiments de surface : A<sub>0</sub> = ${fmt(A0)} Bq·kg<sup>−1</sup> ; dans une couche profonde : A = ${fmt(A)} Bq·kg<sup>−1</sup>.</p><p>On donne : t = ${fr(T12, 'ln 2')} ln(${fr('A<sub>0</sub>', 'A')})</p>`,
+    parties: [{ type: 'nombre', q: 'Depuis combien d\'années cette couche est-elle enfouie ?', label: 't =', valeur: t, rel: .02, unite: 'ans', calc: true, signe: false,
+      diag: v => (proche(v, th * Math.log(A0 / A), .03) ? 'N\'oublie pas de diviser par ln 2.' : 't = (t<sub>1/2</sub> / ln 2) × ln(A<sub>0</sub>/A).'),
+      solution: demo([`t = ${fr(T12, 'ln 2')} ln(${fr('A<sub>0</sub>', 'A')})`, `= ${fr('22,3', 'ln 2')} × ln(${fr(fmt(A0), fmt(A))})`, `≈ ${c_(cs(t, 3) + ' ans')}`]) }] };
 }
 function qMedecine() {
   return hasard([
