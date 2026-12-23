@@ -187,6 +187,9 @@ sub, sup { font-size: .7em; line-height: 0; }
 
 /* figures (schéma d'une pile) */
 .ox-figure { margin: 10px auto; max-width: 640px; }
+/* schéma d'une pile : dessin étroit (textes lisibles) à la place du dessin large sur téléphone */
+.ox-fp-etroit { display: none; max-width: 400px; }
+@media (max-width: 560px) { .ox-fp-large { display: none; } .ox-fp-etroit { display: block; } }
 .ox-svg { display: block; width: 100%; height: auto; font-family: var(--font-sans); }
 
 /* infographie : sens de circulation des charges dans une pile (OX.infoCharges)

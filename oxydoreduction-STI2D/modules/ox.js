@@ -652,13 +652,25 @@
                    red = ox + n e⁻ » (anode) et « consommation d'électrons : ox + n e⁻ = red » (cathode)
      o.reperes     repères numérotés 1 à 4 (fils, ions du pont salin, pont salin, électrodes) : fiche */
   function figPile(o) {
+    // deux dessins : le schéma large, et un schéma étroit affiché à sa place sur téléphone (ox.css)
+    const larg = dessinPile(o, FP_LARGE), etr = dessinPile(o, FP_ETROIT);
+    return `<div class="ox-figure ox-fp-large">${larg}</div><div class="ox-figure ox-fp-etroit">${etr}</div>`;
+  }
+  // géométrie des deux dessins (en unités du viewBox) : W largeur ; bx, bw béchers ; xg, xd électrodes ; xl légendes sous les béchers
+  const FP_LARGE = { W: 640, bx: [70, 410], bw: 160, by: [150, 186, 282], xg: 150, xd: 490, cx: 320, R: 24, tube: [212, 428], yT: 128, yT2: 236, ye: [96, 246], pont: 158,
+    esp: { dm: 18, ym: 128, di: 30, yi: 266, centre: false }, com: [30, 17], pol: [30, 86], I: { a: [[408, 378], [238, 208]], c: [[232, 262], [402, 432]] },
+    ions: { y: 106, yt: 98, d: [10, 80], x: 45 }, xl: [150, 490], yl: [304, 330, 352], H: [372, 318, 300], t: { l: 13, d: 12, g: 13 }, rep: [[262, 28], [320, 84], [320, 184], [320, 340]] };
+  const FP_ETROIT = { W: 320, bx: [6, 190], bw: 124, by: [166, 200, 306], xg: 62, xd: 258, cx: 160, R: 20, tube: [116, 204], yT: 145, yT2: 244, ye: [104, 250], pont: 172,
+    esp: { dm: 15, ym: 146, di: 0, yi: 284, centre: true }, com: [24, 17], pol: [32, 90], I: { a: [[232, 202], [118, 88]], c: [[88, 118], [202, 232]] },
+    ions: { y: 124, yt: 114, d: [8, 60], x: 46 }, xl: [76, 243], yl: [328, 350, 368], H: [380, 340, 316], t: { l: 13, d: 12, g: 11.5 }, rep: [[74, 26], [160, 104], [160, 194], [160, 324]] };
+  function dessinPile(o, g) {
     const id = 'oxp' + (++nFigPile);
     const v = Object.assign({ pol: true, e: true, I: true, ions: true, roles: true, demi: true, com: true }, o.voir || {});
     const G = CP[o.g], D = CP[o.d], anG = o.anode === 'g';
     const A = anG ? G : D, C = anG ? D : G;
-    const H = v.demi ? 372 : (v.roles ? 318 : 300);
+    const H = v.demi ? g.H[0] : (v.roles ? g.H[1] : g.H[2]);
     const INK = '#16181d', INK2 = '#55585f', ACC = '#0a7d57', ACCI = '#075c40', GRIS = '#8d8f94';
-    const xg = 150, xd = 490, yFil = 46;
+    const { xg, xd, cx } = g, yFil = 46;
     const t = (x, y, h, opt) => `<text x="${x}" y="${y}" text-anchor="${(opt && opt.a) || 'middle'}" font-size="${(opt && opt.s) || 14}" font-weight="${(opt && opt.w) || 700}" fill="${(opt && opt.c) || INK}">${svgTxt(h, (opt && opt.s) || 14)}</text>`;
     const fl = (x1, y1, x2, y2, col, m) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="2.5" marker-end="url(#${id}-${m})"/>`;
     const signe = (x, y, s) => `<circle cx="${x}" cy="${y}" r="11" fill="#fff" stroke="${INK}" stroke-width="1.5"/>${t(x, y + 5, s, { s: 16, w: 800 })}`;
@@ -667,24 +679,25 @@
       <marker id="${id}-i" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 L11 5 L0 10 z" fill="${INK}"/></marker>
       <marker id="${id}-p" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 L11 5 L0 10 z" fill="${INK2}"/></marker></defs>`;
     // béchers et solutions
-    [[70, G], [410, D]].forEach(([x]) => {
-      s += `<rect x="${x}" y="186" width="160" height="96" fill="#e2f1ea"/>`;
-      s += `<path d="M${x} 150 V282 H${x + 160} V150" fill="none" stroke="${INK}" stroke-width="2"/>`;
+    g.bx.forEach(x => {
+      s += `<rect x="${x}" y="${g.by[1]}" width="${g.bw}" height="${g.by[2] - g.by[1]}" fill="#e2f1ea"/>`;
+      s += `<path d="M${x} ${g.by[0]} V${g.by[2]} H${x + g.bw} V${g.by[0]}" fill="none" stroke="${INK}" stroke-width="2"/>`;
     });
     // pont salin
-    s += `<path d="M212 236 V128 H428 V236" fill="none" stroke="#dfdbd2" stroke-width="14"/>
-      <path d="M205 236 V121 H435 V236 M219 236 V135 H421 V236" fill="none" stroke="${GRIS}" stroke-width="1.5"/>`;
-    s += t(320, 158, 'pont salin', { s: 12, w: 600, c: INK2 });
+    const [p1, p2] = g.tube;
+    s += `<path d="M${p1} ${g.yT2} V${g.yT} H${p2} V${g.yT2}" fill="none" stroke="#dfdbd2" stroke-width="14"/>
+      <path d="M${p1 - 7} ${g.yT2} V${g.yT - 7} H${p2 + 7} V${g.yT2} M${p1 + 7} ${g.yT2} V${g.yT + 7} H${p2 - 7} V${g.yT2}" fill="none" stroke="${GRIS}" stroke-width="1.5"/>`;
+    s += t(cx, g.pont, 'pont salin', { s: 12, w: 600, c: INK2 });
     // électrodes et fils
-    [xg, xd].forEach(x => { s += `<rect x="${x - 9}" y="96" width="18" height="150" rx="2" fill="#c9c4b9" stroke="${INK}" stroke-width="1.5"/>`; });
-    s += `<path d="M${xg} 96 V${yFil} H296 M344 ${yFil} H${xd} V96" fill="none" stroke="${INK}" stroke-width="2"/>`;
-    s += `<circle cx="320" cy="${yFil}" r="24" fill="#fff" stroke="${INK}" stroke-width="2"/>${t(320, yFil + 6, o.appareil || 'V', { s: 18, w: 800 })}`;
-    if (v.com) s += t(anG ? 290 : 350, yFil + 17, 'COM', { s: 11, w: 700, c: INK2, a: anG ? 'end' : 'start' });
+    [xg, xd].forEach(x => { s += `<rect x="${x - 9}" y="${g.ye[0]}" width="18" height="${g.ye[1] - g.ye[0]}" rx="2" fill="#c9c4b9" stroke="${INK}" stroke-width="1.5"/>`; });
+    s += `<path d="M${xg} ${g.ye[0]} V${yFil} H${cx - g.R} M${cx + g.R} ${yFil} H${xd} V${g.ye[0]}" fill="none" stroke="${INK}" stroke-width="2"/>`;
+    s += `<circle cx="${cx}" cy="${yFil}" r="${g.R}" fill="#fff" stroke="${INK}" stroke-width="2"/>${t(cx, yFil + 6, o.appareil || 'V', { s: 18, w: 800 })}`;
+    if (v.com) s += t(anG ? cx - g.com[0] : cx + g.com[0], yFil + g.com[1], 'COM', { s: 11, w: 700, c: INK2, a: anG ? 'end' : 'start' });
     // espèces : métal (électrode) et ion (solution)
-    s += t(xg - 18, 128, G.red, { a: 'end' }) + t(xd + 18, 128, D.red, { a: 'start' });
-    s += t(xg - 30, 266, G.ox, { a: 'end' }) + t(xd + 30, 266, D.ox, { a: 'start' });
+    s += t(xg - g.esp.dm, g.esp.ym, G.red, { a: 'end' }) + t(xd + g.esp.dm, g.esp.ym, D.red, { a: 'start' });
+    s += t(xg - g.esp.di, g.esp.yi, G.ox, { a: g.esp.centre ? 'middle' : 'end' }) + t(xd + g.esp.di, g.esp.yi, D.ox, { a: g.esp.centre ? 'middle' : 'start' });
     // polarités : le − à l'anode (le métal y est oxydé)
-    if (v.pol) s += signe(xg - 30, 86, anG ? '−' : '+') + signe(xd + 30, 86, anG ? '+' : '−');
+    if (v.pol) s += signe(xg - g.pol[0], g.pol[1], anG ? '−' : '+') + signe(xd + g.pol[0], g.pol[1], anG ? '+' : '−');
     // électrons : ils partent de l'anode (−) et arrivent à la cathode (+)
     if (v.e) {
       const xa = anG ? xg : xd, xc = anG ? xd : xg;
@@ -694,39 +707,40 @@
     // courant : du + vers le − dans le circuit extérieur
     if (v.I) {
       // de la borne + vers la borne −, sur les deux fils du haut
-      const seg = anG ? [[408, 378], [238, 208]] : [[232, 262], [402, 432]];
+      const seg = anG ? g.I.a : g.I.c, mI = ([a, b]) => (a + b) / 2;
       seg.forEach(([a, b]) => { s += fl(a, yFil, b, yFil, INK, 'i'); });
-      s += t(anG ? 393 : 247, yFil - 10, 'I', { s: 14, w: 800 }) + t(anG ? 223 : 417, yFil - 10, 'I', { s: 14, w: 800 });
+      s += t(mI(seg[0]), yFil - 10, 'I', { s: 14, w: 800 }) + t(mI(seg[1]), yFil - 10, 'I', { s: 14, w: 800 });
     }
     // ions du pont salin : anions vers l'anode (même sens que les e⁻), cations vers la cathode (même sens que I)
     if (v.ions) {
-      const vers = (x1, x2) => fl(x1, 106, x2, 106, INK2, 'p');
-      if (anG) { s += vers(310, 240) + vers(330, 400); s += t(275, 98, 'anions', { s: 12, c: INK2 }) + t(365, 98, 'cations', { s: 12, c: INK2 }); }
-      else { s += vers(310, 240) + vers(330, 400); s += t(275, 98, 'cations', { s: 12, c: INK2 }) + t(365, 98, 'anions', { s: 12, c: INK2 }); }
+      const n = g.ions, vers = (x1, x2) => fl(x1, n.y, x2, n.y, INK2, 'p');
+      s += vers(cx - n.d[0], cx - n.d[1]) + vers(cx + n.d[0], cx + n.d[1]);
+      s += t(cx - n.x, n.yt, anG ? 'anions' : 'cations', { s: 12, c: INK2 }) + t(cx + n.x, n.yt, anG ? 'cations' : 'anions', { s: 12, c: INK2 });
     }
     // anode et cathode, demi-équations dans le sens de fonctionnement
+    const [xl1, xl2] = g.xl;
     if (v.roles) {
-      s += t(xg, 304, anG ? 'anode (−)' : 'cathode (+)', { s: 13, c: ACCI }) + t(xd, 304, anG ? 'cathode (+)' : 'anode (−)', { s: 13, c: ACCI });
+      s += t(xl1, g.yl[0], anG ? 'anode (−)' : 'cathode (+)', { s: 13, c: ACCI }) + t(xl2, g.yl[0], anG ? 'cathode (+)' : 'anode (−)', { s: 13, c: ACCI });
     }
     if (v.demi && o.demiGen) {
       // écriture générale : les électrons sont produits à l'anode, consommés à la cathode
       const prod = ['production d\'électrons :', `red = ox + n ${ELEC}`], cons = ['consommation d\'électrons :', `ox + n ${ELEC} = red`];
       const [g1, g2] = anG ? [prod, cons] : [cons, prod];
-      s += t(xg, 330, g1[0], { s: 13, w: 700, c: ACCI }) + t(xd, 330, g2[0], { s: 13, w: 700, c: ACCI });
-      s += t(xg, 352, g1[1], { s: 13, w: 600 }) + t(xd, 352, g2[1], { s: 13, w: 600 });
+      s += t(xl1, g.yl[1], g1[0], { s: g.t.g, w: 700, c: ACCI }) + t(xl2, g.yl[1], g2[0], { s: g.t.g, w: 700, c: ACCI });
+      s += t(xl1, g.yl[2], g1[1], { s: 13, w: 600 }) + t(xl2, g.yl[2], g2[1], { s: 13, w: 600 });
     } else if (v.demi) {
       const eqA = `${A.red} = ${A.ox} + ${nE(A.n)}`, eqC = `${C.ox} + ${nE(C.n)} = ${C.red}`;
-      s += t(xg, 330, anG ? eqA : eqC, { s: 13, w: 600 }) + t(xd, 330, anG ? eqC : eqA, { s: 13, w: 600 });
-      s += t(xg, 352, anG ? 'oxydation' : 'réduction', { s: 12, w: 500, c: INK2 }) + t(xd, 352, anG ? 'réduction' : 'oxydation', { s: 12, w: 500, c: INK2 });
+      s += t(xl1, g.yl[1], anG ? eqA : eqC, { s: 13, w: 600 }) + t(xl2, g.yl[1], anG ? eqC : eqA, { s: 13, w: 600 });
+      s += t(xl1, g.yl[2], anG ? 'oxydation' : 'réduction', { s: 12, w: 500, c: INK2 }) + t(xl2, g.yl[2], anG ? 'réduction' : 'oxydation', { s: 12, w: 500, c: INK2 });
     }
     // repères des explications de la fiche : 1 fils, 2 ions du pont salin, 3 pont salin, 4 électrodes
     if (o.reperes) {
-      [[262, 28, 1], [320, 84, 2], [320, 184, 3], [320, 340, 4]].forEach(([x, y, n]) => {
-        s += `<circle cx="${x}" cy="${y}" r="11" fill="#e2f1ea" stroke="${ACC}" stroke-width="2"/>` + t(x, y + 5, String(n), { s: 13, w: 800, c: ACCI });
+      g.rep.forEach(([x, y], k) => {
+        s += `<circle cx="${x}" cy="${y}" r="11" fill="#e2f1ea" stroke="${ACC}" stroke-width="2"/>` + t(x, y + 5, String(k + 1), { s: 13, w: 800, c: ACCI });
       });
     }
     const aria = o.aria || `Schéma de la pile ${texte(A.red)} / ${texte(C.red)} : l'électrode de ${A.nom} est l'anode (borne −), celle de ${C.nom} la cathode (borne +) ; les électrons vont de ${A.nom} vers ${C.nom} dans les fils, le courant en sens inverse ; dans le pont salin, les anions vont vers l'anode et les cations vers la cathode.`;
-    return `<div class="ox-figure"><svg viewBox="0 0 640 ${H}" class="ox-svg" role="img" aria-label="${aria.replace(/"/g, '&quot;')}">${s}</svg></div>`;
+    return `<svg viewBox="0 0 ${g.W} ${H}" class="ox-svg" role="img" aria-label="${aria.replace(/"/g, '&quot;')}">${s}</svg>`;
   }
 
   let nCharges = 0;
