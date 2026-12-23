@@ -287,10 +287,10 @@ window.SUIVI = {
    "dossier": "audiogramme",
    "titre": "Passer un audiogramme",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "AU",
-   "note": "Premier tour : 2 validées, 0 à modifier, 1 refusées",
-   "depart": "3a014a6"
+   "depart": "3a014a6",
+   "note": "2 modifications"
   },
   {
    "dossier": "oscilloscope",

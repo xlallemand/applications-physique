@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "audiogramme",
  "titre": "Audit : passer un audiogramme",
  "date": "22/12/2026, branche TSpe",
- "resume": "<p>Bonne mise en situation, simple à faire en classe avec des écouteurs. Il manque la suite : lire la courbe obtenue.</p><p><b>3 propositions</b> (AU-01 à AU-03). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>2 modifications réalisées</b>. Refusée, donc non appliquée : AU-02. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : test passé en entier à 390 et 1280 px, puis les trois questions avec toutes les mauvaises réponses ; page sans erreur, typographie. AU-02 refusé : rien n'a été changé pour le son de 50 Hz. Non testé : téléphone réel, Safari sur iPhone, son écouté.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture de la page et de tout le code : réglage, montée du niveau, détection des appuis trop tôt, tracé.",
   "Page ouverte à 390 px et 1280 px : aucune erreur JavaScript, aucun débordement.",
@@ -20,11 +20,12 @@ window.AUDIT = {
    "prop": "Après le test : la courbe habituelle en gris, puis 3 questions avec correction (à quelle fréquence l'oreille est-elle la plus sensible ? un son de 20 dB à 50 Hz est-il entendu ? que montre une remontée du seuil vers 4 000 Hz ?).",
    "ou": "au.js, index.html",
    "page": "index.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "51f9b8f",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Après le test, le seuil habituel est tracé en gris pointillé et une partie « 4. Lire la courbe » apparaît : trois questions, un message par mauvaise réponse, puis la correction."
   },
   {
    "id": "AU-02",
@@ -52,11 +53,13 @@ window.AUDIT = {
    "prop": "Ajouter : « Le résultat dépend de ton appareil et du bruit autour de toi : il ne dit rien de fiable sur ton audition ».",
    "ou": "index.html",
    "page": "index.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "a0b18a1",
+   "avant": "captures/03.jpg",
+   "apres": "captures/03-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Ajouté dans l'encadré « Ici, c'est une simulation »."
   }
- ]
+ ],
+ "phase": "resultat"
 };
