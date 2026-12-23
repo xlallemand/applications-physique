@@ -626,7 +626,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : relis le cours, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${opts.revoir ? `<a class="btn-secondary" style="text-decoration:none" href="${opts.revoir.href}">${opts.revoir.label}</a>` : ''}
@@ -730,7 +730,7 @@
   const SENS_NOM = {
     P: `${nomV('P')} est le <b>poids</b> : la force exercée par la Terre.`,
     RN: `${nomV('RN')} est la <b>réaction normale</b> du support, perpendiculaire au support (N comme normale).`,
-    R: `${nomV('R')} est la <b>réaction</b> du support (<span class="vec-nom">R</span> = <span class="vec-nom">R</span><sub>N</sub> + <span class="vec-nom">f</span>).`,
+    R: `${nomV('R')} est la <b>réaction</b> du support (<span class="vec-nom">R</span> = <span class="vec-nom">R</span><sub>N</sub> + <span class="vec-nom">f</span>).`,
     f: `${nomV('f')} désigne les <b>frottements</b>.`,
     T: `${nomV('T')} est la <b>tension</b> d'un fil, d'un ressort ou d'une corde.`,
     Farchi: `${nomV('Farchi')} est la <b>poussée d'Archimède</b> exercée par un fluide (eau, huile, air…), verticale vers le haut.`,
@@ -1630,18 +1630,18 @@
     { n: 2, titre: 'Faire un bilan des forces', desc: 'À savoir faire : le diagramme objet-action (actions à distance, objets qui touchent le système, force de l\'air négligeable ou non), puis chaque force sur le schéma (point de départ, direction, sens, nom : poids, réaction du support, frottements…), enfin : les forces se compensent-elles ?',
       // page externe ↗ : l'atelier de l'application « Bilan des forces » (qui reprend et complète l'ancien module 2)
       parties: [{ nom: 'Bilan des forces', externe: { app: 'bilan-forces', page: 'module_6_simulation', nom: 'Atelier : bilan des forces', appNom: 'Bilan des forces' } }] },
-    { n: 3, titre: 'Accélération', desc: 'a = dv/dt ; a = Δv / Δt en m·s<sup>−2</sup>', fiche: 'fiche_3',
+    { n: 3, titre: 'Accélération', desc: 'a = dv/dt ; a = Δv / Δt en m·s<sup>−2</sup>', fiche: 'fiche_3',
       // six sous-modules de cours, puis les questions et la fiche
       sousModules: true,
       parties: [
         { nom: 'Définition de l\'accélération', slug: 'definition', cours: 'module_3a_cours', noms: { cours: 'Cours : définition de l\'accélération' } },
         { nom: 'Dériver la vitesse', slug: 'derivee', cours: 'module_3b_cours', noms: { cours: 'Cours : dériver la vitesse' } },
-        { nom: 'Mouvement rectiligne uniforme', slug: 'constante', cours: 'module_3c_cours', noms: { cours: 'Cours : mouvement rectiligne uniforme' } },
+        { nom: 'Mouvement rectiligne uniforme', slug: 'constante', cours: 'module_3c_cours', noms: { cours: 'Cours : mouvement rectiligne uniforme' } },
         { nom: 'Accélération constante', slug: 'delta', cours: 'module_3d_cours', noms: { cours: 'Cours : accélération constante' } },
-        { nom: 'Lire l\'accélération sur un graphique', slug: 'graphique', cours: 'module_3f_cours', noms: { cours: 'Cours : lire a sur un graphique' } },
+        { nom: 'Lire l\'accélération sur un graphique', slug: 'graphique', cours: 'module_3f_cours', noms: { cours: 'Cours : lire a sur un graphique' } },
         { nom: 'Accélération et forces', slug: 'forces', cours: 'module_3e_cours', noms: { cours: 'Cours : accélération et forces' } },
         { nom: 'Accélération', questions: 'module_3_questions' }] },
-    { n: 4, titre: 'Principe fondamental de la dynamique', desc: 'Σ <span class="vec-nom">F</span> = m <span class="vec-nom">a</span>, principe d\'inertie, résultante des forces', fiche: 'fiche_4',
+    { n: 4, titre: 'Principe fondamental de la dynamique', desc: 'Σ <span class="vec-nom">F</span> = m <span class="vec-nom">a</span>, principe d\'inertie, résultante des forces', fiche: 'fiche_4',
       // quatre sous-modules de cours, puis l'atelier, les questions et la fiche
       sousModules: true,
       parties: [

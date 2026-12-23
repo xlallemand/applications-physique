@@ -85,7 +85,7 @@ const G4 = [
     const t = hasard(['uniforme', 'accelere', 'decelere']), d0 = hasard([2, 3, 5]);
     const ecarts = t === 'uniforme' ? [d0, d0, d0, d0] : t === 'accelere' ? [d0, d0 + 1, d0 + 2, d0 + 3] : [d0 + 3, d0 + 2, d0 + 1, d0];
     const x = ecarts.reduce((l, e) => l.concat([l[l.length - 1] + e]), [0]);
-    return { theme: 'Décrire un mouvement', enonce: `<p>Toutes les 0,1 s, on repère la position d'un mobile qui se déplace sur une droite : x = ${x.map(v => fmt(v)).join(' cm ; ')} cm.</p>`,
+    return { theme: 'Décrire un mouvement', enonce: `<p>Toutes les 0,1 s, on repère la position d'un mobile qui se déplace sur une droite : x = ${x.map(v => fmt(v)).join(' cm ; ')} cm.</p>`,
       parties: [partieMouvement({ traj: 'rectiligne', vit: t, ind: { traj: 'Le mobile se déplace sur une droite.', vit: `Calcule la distance parcourue entre deux positions successives : ${ecarts.join(' ; ')} cm.` },
         solution: `<p>Le mobile se déplace sur une droite : trajectoire rectiligne. Distances parcourues pendant chaque intervalle : ${ecarts.join(' ; ')} cm, donc mouvement <b>rectiligne ${PFD.motVit(t)}</b>.</p>` })] };
   },
@@ -95,7 +95,7 @@ const G4 = [
   },
   function piege() {
     return { theme: 'Décrire un mouvement', parties: [fq.choix('La trajectoire d\'une voiture est une droite. Peut-on dire que son mouvement est uniforme ?', [o('non', 'non : il faut aussi que la vitesse soit constante'), o('oui', 'oui : une trajectoire droite suffit')], 'non',
-      { melanger: false, indices: { oui: '« Rectiligne » parle de la trajectoire ; « uniforme » parle de la vitesse.' }, solution: '<p>Rectiligne = trajectoire droite (1<sup>er</sup> mot) ; uniforme = vitesse constante (2<sup>e</sup> mot). La voiture peut accélérer en ligne droite.</p>' })] };
+      { melanger: false, indices: { oui: '« Rectiligne » parle de la trajectoire ; « uniforme » parle de la vitesse.' }, solution: '<p>Rectiligne = trajectoire droite (1<sup>er</sup> mot) ; uniforme = vitesse constante (2<sup>e</sup> mot). La voiture peut accélérer en ligne droite.</p>' })] };
   },
 ];
 
