@@ -47,8 +47,12 @@ function etape1(c_) {
     </div>
     ${exemple(`<p>${esp('ions éthanoate', { texte: 'Ions éthanoate' })} (bécher) titrés par l'${esp('acide chlorhydrique')} (burette)${NB}:</p>
       ${demo(['> l\'acide est H<sub>3</sub>O<sup>+</sup>${NB}: il donne H<sup>+</sup> et devient H<sub>2</sub>O'.replace('${NB}', NB), '> la base CH<sub>3</sub>COO<sup>−</sup> reçoit H<sup>+</sup> et devient CH<sub>3</sub>COOH', equation([[1, 'H3O^+'], [1, 'CH3COO^-']], [[1, 'H2O'], [1, 'CH3COOH']]), '> atomes${NB}: C 2, H 6, O 3 de chaque côté${NB}; charges${NB}: 0 = 0'.replace(/\$\{NB\}/g, NB)])}`)}`);
-  const s1 = situ('ab'), s2 = situ('ab');
-  c_.aToi(carte, [s1, s2].map((s, i) => ({ titre: `Équation ${i + 1}`, enonce: `<p>Burette${NB}: ${esp(s.bur.sol)}${NB}; bécher${NB}: ${esp(s.bec.sol)}.</p>`,
+  // deux situations différentes : l'espèce titrée est une fois un acide, une fois une base
+  const titreAcide = s => s.bur.esp === 'HO^-';
+  let s1, s2;
+  do { s1 = situ('ab'); } while (!titreAcide(s1));
+  do { s2 = situ('ab'); } while (titreAcide(s2));
+  c_.aToi(carte, TI.melanger([s1, s2]).map((s, i) => ({ titre: `Équation ${i + 1}`, enonce: `<p>Burette${NB}: ${esp(s.bur.sol)}${NB}; bécher${NB}: ${esp(s.bec.sol)}.</p>`,
     parties: TI.atelier.parties(s, ['equation']).map(TI.versCours) })));
   return carte;
 }
