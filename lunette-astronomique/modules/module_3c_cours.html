@@ -23,7 +23,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 3 · COURS 3 / 4</span>
+    <span class="er-badge">MODULE 3 · COURS 3 / 4</span>
     <h2 class="er-titre">Grossissement et lunette commerciale</h2>
     <p class="er-contexte">La lunette ne rapproche pas l'astre : elle augmente l'angle sous lequel on le voit. Le grossissement compare cet angle à celui sous lequel on le voit à l'œil nu.</p>
   </div>
@@ -47,24 +47,24 @@ function etape1(c_) {
   const carte = c_.carte('1. Grossissement d\'une lunette afocale');
   c_.ajouter(carte, `<div class="cours-bloc">
       <div class="cle"><p><b class="cle-titre">Grossissement.</b> α : diamètre apparent de l'astre à l'œil nu ; α′ : angle sous lequel on voit son image à travers la lunette.</p>
-        <p class="crs-formule">G = ${fr('α′', 'α')}</p>
+        <p class="crs-formule">G = ${fr('α′', 'α')}</p>
         <p>G n'a pas d'unité.</p></div>
       ${LA.figLunette({ angles: true })}
       <p>α est l'angle entre l'axe et le rayon qui passe par O<sub>1</sub> (non dévié) ; α′ est l'angle entre l'axe et le faisceau qui sort de l'oculaire, parallèle à B<sub>1</sub>O<sub>2</sub>.</p>
     </div>
-    ${exemple(`<p>À l'œil nu, la Lune est vue sous α = 9,0 × 10<sup>−3</sup> rad. À travers une lunette, on la voit sous α′ = 0,25 rad.</p>
-      ${demo([`G = ${fr('α′', 'α')}`, `= ${fr('0,25', '9,0 × 10<sup>−3</sup>')}`, `≈ ${c('28')}`])}`)}`);
+    ${exemple(`<p>À l'œil nu, la Lune est vue sous α = 9,0 × 10<sup>−3</sup> rad. À travers une lunette, on la voit sous α′ = 0,25 rad.</p>
+      ${demo([`G = ${fr('α′', 'α')}`, `= ${fr('0,25', '9,0 × 10<sup>−3</sup>')}`, `≈ ${c('28')}`])}`)}`);
   c_.aToi(carte, [
-    { titre: 'Démontre que G = f′<sub>1</sub> / f′<sub>2</sub>', enonce: `<p>Sur la figure, l'image intermédiaire ${A1B1} est dans le plan focal image de l'objectif, A<sub>1</sub> = F′<sub>1</sub> = F<sub>2</sub>. Les angles sont petits.</p>`, parties: [
-      versCours({ type: 'choix', q: `Dans le triangle O<sub>1</sub>A<sub>1</sub>B<sub>1</sub>, rectangle en A<sub>1</sub> :`, options: [o('a', `tan α = ${fr(A1B1, 'f′<sub>1</sub>')}`), o('b', `tan α = ${fr('f′<sub>1</sub>', A1B1)}`), o('c', `tan α = ${fr(A1B1, 'f′<sub>2</sub>')}`)], bonne: 'a',
-        indices: { b: 'tan = côté opposé / côté adjacent.', c: 'Dans ce triangle, le côté adjacent à α est O<sub>1</sub>A<sub>1</sub> = f′<sub>1</sub>.' },
-        solution: `<p>Côté opposé ${A1B1}, côté adjacent O<sub>1</sub>A<sub>1</sub> = O<sub>1</sub>F′<sub>1</sub> = f′<sub>1</sub>.</p>` }),
-      versCours({ type: 'choix', q: `Dans le triangle O<sub>2</sub>A<sub>1</sub>B<sub>1</sub>, rectangle en A<sub>1</sub> (le faisceau sort parallèle à B<sub>1</sub>O<sub>2</sub>) :`, options: [o('a', `tan α′ = ${fr(A1B1, 'f′<sub>2</sub>')}`), o('b', `tan α′ = ${fr(A1B1, 'f′<sub>1</sub>')}`), o('c', `tan α′ = ${fr('f′<sub>2</sub>', A1B1)}`)], bonne: 'a',
-        indices: { b: 'A<sub>1</sub> = F<sub>2</sub> : O<sub>2</sub>A<sub>1</sub> = f′<sub>2</sub>.', c: 'tan = côté opposé / côté adjacent.' },
-        solution: `<p>A<sub>1</sub> = F<sub>2</sub> : côté adjacent O<sub>2</sub>A<sub>1</sub> = f′<sub>2</sub>.</p>` }),
-      versCours({ type: 'choix', q: 'Les angles sont petits : tan α ≈ α et tan α′ ≈ α′. Donc G = α′ / α ≈', options: [o('a', fr('f′<sub>1</sub>', 'f′<sub>2</sub>')), o('b', fr('f′<sub>2</sub>', 'f′<sub>1</sub>')), o('c', 'f′<sub>1</sub> × f′<sub>2</sub>')], bonne: 'a',
+    { titre: 'Démontre que G = f′<sub>1</sub> / f′<sub>2</sub>', enonce: `<p>Sur la figure, l'image intermédiaire ${A1B1} est dans le plan focal image de l'objectif, A<sub>1</sub> = F′<sub>1</sub> = F<sub>2</sub>. Les angles sont petits.</p>`, parties: [
+      versCours({ type: 'choix', q: `Dans le triangle O<sub>1</sub>A<sub>1</sub>B<sub>1</sub>, rectangle en A<sub>1</sub> :`, options: [o('a', `tan α = ${fr(A1B1, 'f′<sub>1</sub>')}`), o('b', `tan α = ${fr('f′<sub>1</sub>', A1B1)}`), o('c', `tan α = ${fr(A1B1, 'f′<sub>2</sub>')}`)], bonne: 'a',
+        indices: { b: 'tan = côté opposé / côté adjacent.', c: 'Dans ce triangle, le côté adjacent à α est O<sub>1</sub>A<sub>1</sub> = f′<sub>1</sub>.' },
+        solution: `<p>Côté opposé ${A1B1}, côté adjacent O<sub>1</sub>A<sub>1</sub> = O<sub>1</sub>F′<sub>1</sub> = f′<sub>1</sub>.</p>` }),
+      versCours({ type: 'choix', q: `Dans le triangle O<sub>2</sub>A<sub>1</sub>B<sub>1</sub>, rectangle en A<sub>1</sub> (le faisceau sort parallèle à B<sub>1</sub>O<sub>2</sub>) :`, options: [o('a', `tan α′ = ${fr(A1B1, 'f′<sub>2</sub>')}`), o('b', `tan α′ = ${fr(A1B1, 'f′<sub>1</sub>')}`), o('c', `tan α′ = ${fr('f′<sub>2</sub>', A1B1)}`)], bonne: 'a',
+        indices: { b: 'A<sub>1</sub> = F<sub>2</sub> : O<sub>2</sub>A<sub>1</sub> = f′<sub>2</sub>.', c: 'tan = côté opposé / côté adjacent.' },
+        solution: `<p>A<sub>1</sub> = F<sub>2</sub> : côté adjacent O<sub>2</sub>A<sub>1</sub> = f′<sub>2</sub>.</p>` }),
+      versCours({ type: 'choix', q: 'Les angles sont petits : tan α ≈ α et tan α′ ≈ α′. Donc G = α′ / α ≈', options: [o('a', fr('f′<sub>1</sub>', 'f′<sub>2</sub>')), o('b', fr('f′<sub>2</sub>', 'f′<sub>1</sub>')), o('c', 'f′<sub>1</sub> × f′<sub>2</sub>')], bonne: 'a',
         indices: { b: `Divise ${fr(A1B1, 'f′<sub>2</sub>')} par ${fr(A1B1, 'f′<sub>1</sub>')} : ${A1B1} se simplifie.`, c: `Divise ${fr(A1B1, 'f′<sub>2</sub>')} par ${fr(A1B1, 'f′<sub>1</sub>')}.` },
-        solution: demo([`G = ${fr('α′', 'α')}`, `≈ ${fr('tan α′', 'tan α')}`, `= ${fr(A1B1, 'f′<sub>2</sub>')} × ${fr('f′<sub>1</sub>', A1B1)}`, `= ${c(fr('f′<sub>1</sub>', 'f′<sub>2</sub>'))}`]) })] },
+        solution: demo([`G = ${fr('α′', 'α')}`, `≈ ${fr('tan α′', 'tan α')}`, `= ${fr(A1B1, 'f′<sub>2</sub>')} × ${fr('f′<sub>1</sub>', A1B1)}`, `= ${c(fr('f′<sub>1</sub>', 'f′<sub>2</sub>'))}`]) })] },
   ]);
   return carte;
 }
@@ -75,33 +75,33 @@ const OCULAIRES = [10, 20, 35];
 function etape2(c_) {
   const carte = c_.carte('2. Une lunette commerciale : la 70/700');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p><b class="cle-titre">Lunette « 70/700 ».</b> Objectif de diamètre D = 70 mm et de distance focale f′<sub>1</sub> = 700 mm ; elle est livrée avec plusieurs oculaires interchangeables (par exemple f′<sub>2</sub> = 25 mm et 40 mm).</p>
-        <p class="crs-formule">G = ${fr('f′<sub>1</sub>', 'f′<sub>2</sub>')}</p>
+      <div class="cle"><p><b class="cle-titre">Lunette « 70/700 ».</b> Objectif de diamètre D = 70 mm et de distance focale f′<sub>1</sub> = 700 mm ; elle est livrée avec plusieurs oculaires interchangeables (par exemple f′<sub>2</sub> = 25 mm et 40 mm).</p>
+        <p class="crs-formule">G = ${fr('f′<sub>1</sub>', 'f′<sub>2</sub>')}</p>
         <p>Plus l'oculaire a une petite distance focale, plus le grossissement est grand : on voit plus de <b>détails</b>.</p>
         <p>Plus le diamètre D de l'objectif est grand, plus il recueille de lumière : l'image est plus <b>lumineuse</b>.</p></div>
     </div>
-    ${exemple(`${demo(['Oculaire de 25 mm :', `G = ${fr('f′<sub>1</sub>', 'f′<sub>2</sub>')}`, `= ${fr('700', '25')}`, `= ${c('28')}`, 'Oculaire de 40 mm :', `G = ${fr('700', '40')}`, `= ${c('17,5')}`])}`)}`);
+    ${exemple(`${demo(['Oculaire de 25 mm :', `G = ${fr('f′<sub>1</sub>', 'f′<sub>2</sub>')}`, `= ${fr('700', '25')}`, `= ${c('28')}`, 'Oculaire de 40 mm :', `G = ${fr('700', '40')}`, `= ${c('17,5')}`])}`)}`);
   const f2 = hasard(OCULAIRES), G = 700 / f2, a = 2.3e-4, ap = G * a;
   c_.aToi(carte, [
-    { titre: 'Observer Jupiter', enonce: `<p>On place un oculaire de f′<sub>2</sub> = ${f2} mm sur la lunette 70/700. À l'œil nu, Jupiter est vue sous α = 2,3 × 10<sup>−4</sup> rad.</p>`, parties: [
-      versCours({ type: 'nombre', q: 'Calcule le grossissement G.', label: 'G =', valeur: G, rel: .01, calc: true, signe: false, affiche: fmt(+G.toFixed(1)),
-        diag: v => (proche(v, 1 / G, .02) ? 'C\'est l\'inverse : G = f′<sub>1</sub> / f′<sub>2</sub> > 1.' : 'G = f′<sub>1</sub> / f′<sub>2</sub>, les deux en mm.'),
-        solution: demo([`G = ${fr('f′<sub>1</sub>', 'f′<sub>2</sub>')}`, `= ${fr('700', String(f2))}`, `= ${fmt(+G.toFixed(1))}`]) }),
-      versCours({ type: 'sci', q: 'Calcule l\'angle α′ sous lequel on voit Jupiter dans la lunette.', label: 'α′ =', valeur: ap, unite: 'rad', calc: true, cs: 2,
-        diag: v => (proche(v, a / G, .03) ? 'G = α′ / α, donc α′ = G × α.' : 'α′ = G × α.'),
-        solution: demo([`α′ = G × α`, `= ${fmt(+G.toFixed(1))} × 2,3 × 10<sup>−4</sup>`, `≈ ${sci(ap, 2)} rad`]) }),
+    { titre: 'Observer Jupiter', enonce: `<p>On place un oculaire de f′<sub>2</sub> = ${f2} mm sur la lunette 70/700. À l'œil nu, Jupiter est vue sous α = 2,3 × 10<sup>−4</sup> rad.</p>`, parties: [
+      versCours({ type: 'nombre', q: 'Calcule le grossissement G.', label: 'G =', valeur: G, rel: .01, calc: true, signe: false, affiche: fmt(+G.toFixed(1)),
+        diag: v => (proche(v, 1 / G, .02) ? 'C\'est l\'inverse : G = f′<sub>1</sub> / f′<sub>2</sub> > 1.' : 'G = f′<sub>1</sub> / f′<sub>2</sub>, les deux en mm.'),
+        solution: demo([`G = ${fr('f′<sub>1</sub>', 'f′<sub>2</sub>')}`, `= ${fr('700', String(f2))}`, `= ${fmt(+G.toFixed(1))}`]) }),
+      versCours({ type: 'sci', q: 'Calcule l\'angle α′ sous lequel on voit Jupiter dans la lunette.', label: 'α′ =', valeur: ap, unite: 'rad', calc: true, cs: 2,
+        diag: v => (proche(v, a / G, .03) ? 'G = α′ / α, donc α′ = G × α.' : 'α′ = G × α.'),
+        solution: demo([`α′ = G × α`, `= ${fmt(+G.toFixed(1))} × 2,3 × 10<sup>−4</sup>`, `≈ ${sci(ap, 2)} rad`]) }),
       versCours({ type: 'choix', q: 'Dans la lunette, voit-on le disque de Jupiter ?', options: [o('o', 'oui'), o('n', 'non')], bonne: 'o', melanger: false,
         indice: 'Compare α′ au pouvoir séparateur de l\'œil, 3 × 10<sup>−4</sup> rad.',
-        solution: `<p>α′ ≈ ${sci(ap, 2)} rad > 3 × 10<sup>−4</sup> rad : on voit le disque (à l'œil nu, α < 3 × 10<sup>−4</sup> rad : un point).</p>` })] },
+        solution: `<p>α′ ≈ ${sci(ap, 2)} rad > 3 × 10<sup>−4</sup> rad : on voit le disque (à l'œil nu, α < 3 × 10<sup>−4</sup> rad : un point).</p>` })] },
   ], 'Ce qu\'il faut retenir →');
   return carte;
 }
 
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p class="crs-formule">G = ${fr('α′', 'α')} = ${fr('f′<sub>1</sub>', 'f′<sub>2</sub>')}</p>
-      <p>Démonstration : tan α = ${A1B1} / f′<sub>1</sub>, tan α′ = ${A1B1} / f′<sub>2</sub>, angles petits.</p></div>
-    <div class="cle"><p>Lunette 70/700 : D = 70 mm (luminosité), f′<sub>1</sub> = 700 mm ; un oculaire de petite distance focale donne un grand grossissement (détails).</p></div>
+  c_.ajouter(carte, `<div class="cle"><p class="crs-formule">G = ${fr('α′', 'α')} = ${fr('f′<sub>1</sub>', 'f′<sub>2</sub>')}</p>
+      <p>Démonstration : tan α = ${A1B1} / f′<sub>1</sub>, tan α′ = ${A1B1} / f′<sub>2</sub>, angles petits.</p></div>
+    <div class="cle"><p>Lunette 70/700 : D = 70 mm (luminosité), f′<sub>1</sub> = 700 mm ; un oculaire de petite distance focale donne un grand grossissement (détails).</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3d_cours.html">Cours : cercle oculaire →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#grossissement">Fiche récapitulative</a></div>`);
   return carte;

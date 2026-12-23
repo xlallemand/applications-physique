@@ -39,13 +39,13 @@
 
   function simLunette(zone) {
     const etat = { F1: 700, F2: 25, delta: 12, a: 1.0e-3, oeil: 3.2, gTrouver: false, renv: false, gTrouve: false };
-    const bilan = `<div class="cle"><p><b>Lunette afocale</b> : F′<sub>1</sub> = F<sub>2</sub>, O<sub>1</sub>O<sub>2</sub> = f′<sub>1</sub> + f′<sub>2</sub> ; les rayons issus d'un point de l'astre sortent parallèles (image à l'infini).</p></div>
-      <div class="cle"><p><b>Image intermédiaire</b> A<sub>1</sub>B<sub>1</sub> dans le plan focal image de l'objectif : A<sub>1</sub>B<sub>1</sub> = f′<sub>1</sub> × tan α.</p></div>
-      <div class="cle"><p><b>Grossissement</b> : G = α′ / α = f′<sub>1</sub> / f′<sub>2</sub> ; l'image est renversée.</p></div>
-      <div class="cle"><p><b>Cercle oculaire</b> : image de l'objectif par l'oculaire, diamètre D′ = D / G ; on y place l'œil.</p></div>`;
+    const bilan = `<div class="cle"><p><b>Lunette afocale</b> : F′<sub>1</sub> = F<sub>2</sub>, O<sub>1</sub>O<sub>2</sub> = f′<sub>1</sub> + f′<sub>2</sub> ; les rayons issus d'un point de l'astre sortent parallèles (image à l'infini).</p></div>
+      <div class="cle"><p><b>Image intermédiaire</b> A<sub>1</sub>B<sub>1</sub> dans le plan focal image de l'objectif : A<sub>1</sub>B<sub>1</sub> = f′<sub>1</sub> × tan α.</p></div>
+      <div class="cle"><p><b>Grossissement</b> : G = α′ / α = f′<sub>1</sub> / f′<sub>2</sub> ; l'image est renversée.</p></div>
+      <div class="cle"><p><b>Cercle oculaire</b> : image de l'objectif par l'oculaire, diamètre D′ = D / G ; on y place l'œil.</p></div>`;
     const C = LA.cadre(zone, {
       badge: 'MODULE 3 · SIMULATEUR', titre: 'Lunette afocale', cls: 'la-simlu',
-      bande: 'Figure <b>pas à l\'échelle</b> (longueurs et angles dilatés) ; les valeurs sont celles de la vraie lunette, objectif de diamètre D = 70 mm. Glisse l\'œil sur l\'axe.',
+      bande: 'Figure <b>pas à l\'échelle</b> (longueurs et angles dilatés) ; les valeurs sont celles de la vraie lunette, objectif de diamètre D = 70 mm. Glisse l\'œil sur l\'axe.',
       bas: '<div class="la-valeurs" data-a="valeurs"></div>',
       onglets: [{ id: 'reg', nom: 'Réglages', sections: ['reg'] }, { id: 'defis', nom: 'À essayer', sections: ['defis'] }, { id: 'bilan', nom: 'Bilan', sections: ['bilan'] }],
       sections: [
@@ -129,7 +129,7 @@
       // foyers F′₁, F₂, F′₂
       const foy = (x, nom, dessous) => `<line x1="${X(x)}" y1="${Y(0) - 6}" x2="${X(x)}" y2="${Y(0) + 6}" stroke="${ENCRE}" stroke-width="2"/>` + tg(X(x), Y(0) + (dessous ? 20 : -10), nom, { c: ENCRE, t: 12 });
       const xF2 = g.e - g.f2;
-      if (etat.delta === 0) s += foy(g.f1, 'F′<sub>1</sub> = F<sub>2</sub>', false);
+      if (etat.delta === 0) s += foy(g.f1, 'F′<sub>1</sub> = F<sub>2</sub>', false);
       else s += foy(g.f1, 'F′<sub>1</sub>', false) + foy(xF2, 'F<sub>2</sub>', true);
       s += foy(g.e + g.f2, 'F′<sub>2</sub>', true);
       // image intermédiaire A₁B₁
@@ -163,11 +163,11 @@
     /* ---------- valeurs ---------- */
     function valeurs() {
       const m = calculer(), aTxt = `${fmt(etat.a * 1000, 1)} × 10<sup>−3</sup>${NB}rad`;
-      let h = `<p>α = ${aTxt} · A<sub>1</sub>B<sub>1</sub> = f′<sub>1</sub> × tan α = <b>${cs(m.A1B1, 2)}${NB}mm</b> · O<sub>1</sub>O<sub>2</sub> = ${m.e}${NB}mm</p>`;
+      let h = `<p>α = ${aTxt} · A<sub>1</sub>B<sub>1</sub> = f′<sub>1</sub> × tan α = <b>${cs(m.A1B1, 2)}${NB}mm</b> · O<sub>1</sub>O<sub>2</sub> = ${m.e}${NB}mm</p>`;
       if (m.afocal) {
-        h += `<p>Rayons émergents parallèles : <b>lunette afocale</b>, image à l'infini · α′ = <b>${sci(m.ap, 2)}${NB}rad</b>`;
-        h += etat.gTrouver ? ' · G = ?</p>' : ` · G = α′ / α = <b>${cs(m.G, 2)}</b> · f′<sub>1</sub> / f′<sub>2</sub> = ${fmt(+m.Gth.toFixed(1))}</p>`;
-        h += `<p>Cercle oculaire : à ${cs(m.xc, 3)}${NB}mm après l'oculaire, D′ = ${cs(m.Dp, 2)}${NB}mm · œil : à ${cs(oeilMm(m), 2)}${NB}mm de l'oculaire</p>`;
+        h += `<p>Rayons émergents parallèles : <b>lunette afocale</b>, image à l'infini · α′ = <b>${sci(m.ap, 2)}${NB}rad</b>`;
+        h += etat.gTrouver ? ' · G = ?</p>' : ` · G = α′ / α = <b>${cs(m.G, 2)}</b> · f′<sub>1</sub> / f′<sub>2</sub> = ${fmt(+m.Gth.toFixed(1))}</p>`;
+        h += `<p>Cercle oculaire : à ${cs(m.xc, 3)}${NB}mm après l'oculaire, D′ = ${cs(m.Dp, 2)}${NB}mm · œil : à ${cs(oeilMm(m), 2)}${NB}mm de l'oculaire</p>`;
       } else {
         h += `<p>Les rayons ne sortent pas parallèles : <b>pas afocale</b> (F′<sub>1</sub> et F<sub>2</sub> séparés de ${Math.abs(etat.delta)}${NB}mm), l'image n'est pas à l'infini.</p>`;
       }
@@ -204,18 +204,18 @@
     /* ---------- défis ---------- */
     let zoneDefi = null, defiCourant = -1;
     const DF = LA.defis(C.$('defis'), [
-      { t: 'Règle la position de l\'oculaire pour que les rayons sortent <b>parallèles</b> : la lunette est alors afocale (F′<sub>1</sub> = F<sub>2</sub>).',
+      { t: 'Règle la position de l\'oculaire pour que les rayons sortent <b>parallèles</b> : la lunette est alors afocale (F′<sub>1</sub> = F<sub>2</sub>).',
         ok: e => e.delta === 0, preparer() { regs.mettre('delta', 14); etat.delta = 14; maj(); C.onglet('reg'); } },
-      { t: 'Lunette 70/700 (f′<sub>1</sub> = 700 mm) : obtiens un grossissement <b>G = 20</b>. Choisis l\'oculaire, et la lunette doit être afocale.',
+      { t: 'Lunette 70/700 (f′<sub>1</sub> = 700 mm) : obtiens un grossissement <b>G = 20</b>. Choisis l\'oculaire, et la lunette doit être afocale.',
         ok: e => e.F1 === 700 && e.F2 === 35 && e.delta === 0, preparer() { etat.F1 = 700; regs.mettre('F1', 700); etat.F2 = 10; majOcu(); maj(); C.onglet('reg'); } },
       { t: 'Lunette afocale : place l\'œil sur le <b>cercle oculaire</b>, là où passent tous les rayons qui sortent de la lunette.',
         ok: () => oeilOk(), preparer() { regs.mettre('delta', 0); etat.delta = 0; etat.oeil = 3.2; maj(); } },
       { t: 'Le point B de l\'astre est <b>au-dessus</b> de l\'axe (le faisceau descend). À travers la lunette, l\'image est-elle droite ou renversée ? Regarde B<sub>1</sub> et le sens des rayons qui sortent.',
         ok: e => e.renv },
-      { t: 'Coche « G à trouver », lunette afocale : calcule G = α′ / α avec les valeurs affichées, puis écris-le.',
+      { t: 'Coche « G à trouver », lunette afocale : calcule G = α′ / α avec les valeurs affichées, puis écris-le.',
         ok: e => e.gTrouve },
     ], {
-      bilan: '<b>Tous les défis sont réussis.</b> Lunette afocale : F′<sub>1</sub> = F<sub>2</sub> ; G = α′ / α = f′<sub>1</sub> / f′<sub>2</sub> ; image renversée ; l\'œil se place sur le cercle oculaire.',
+      bilan: '<b>Tous les défis sont réussis.</b> Lunette afocale : F′<sub>1</sub> = F<sub>2</sub> ; G = α′ / α = f′<sub>1</sub> / f′<sub>2</sub> ; image renversée ; l\'œil se place sur le cercle oculaire.',
       apres(i, z) {
         zoneDefi = z; defiCourant = i;
         if (i === 3 && !etat.renv) {
@@ -237,7 +237,7 @@
       const d = LA.el('div', 'la-ligne');
       d.dataset.a = 'gChamp';
       const ch = LA.champ({ petit: true, signe: false, aria: 'Grossissement G' });
-      d.innerHTML = '<span class="la-lab">G =</span>';
+      d.innerHTML = '<span class="la-lab">G =</span>';
       d.appendChild(ch.el);
       d.insertAdjacentHTML('beforeend', `${LA.CALC}<button type="button" class="btn-small">Vérifier</button><span class="la-petit" data-a="gMsg"></span>`);
       zoneDefi.appendChild(d);
@@ -246,7 +246,7 @@
         if (!m.afocal) { msg.textContent = 'Rends d\'abord la lunette afocale : α′ n\'est défini que si les rayons sortent parallèles.'; return; }
         if (isNaN(v)) { msg.textContent = 'Écris un nombre.'; return; }
         if (proche(v, m.G, 0.03)) { etat.gTrouve = true; verifier(); }
-        else msg.innerHTML = proche(v, 1 / m.G, 0.05) ? 'C\'est l\'inverse : G = α′ / α > 1.' : 'G = α′ / α : divise α′ par α (même unité, le radian).';
+        else msg.innerHTML = proche(v, 1 / m.G, 0.05) ? 'C\'est l\'inverse : G = α′ / α > 1.' : 'G = α′ / α : divise α′ par α (même unité, le radian).';
       };
     }
 

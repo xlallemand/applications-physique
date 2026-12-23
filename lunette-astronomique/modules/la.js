@@ -90,8 +90,18 @@
   /* Démonstration ou résolution d'équation : une étape par ligne.
      lignes : tableau de chaînes HTML ; une ligne qui commence par « = », « ⟺ » ou « ⟹ » est décalée
      (suite du calcul) ; une ligne qui commence par « > » est un commentaire (« donc », « avec … ») */
+  // une phrase (au moins 4 mots) passe à la ligne ; une équation ne se coupe qu'avant sa flèche → ; une égalité reste entière
+  const phrase = t => ((t.replace(/<[^>]+>/g, '').match(/[a-zàâéèêîôûç]{2,}/gi) || []).length >= 4);
   const demo = lignes => `<div class="la-demo">${lignes.filter(Boolean).map(l => {
-    const t = String(l).trim();
+    let t = String(l).trim();
+    const f = t.indexOf(' → ');
+    if (t[0] !== '>' && f > 0) {
+      // la mise en valeur éventuelle (<span class="c">…</span>) est refermée puis rouverte autour de la coupure
+      const m = /^<span class="c">/.test(t) ? ['</span>', '<span class="c">'] : ['', ''];
+      t = `<span class="la-moitie">${t.slice(0, f)}${m[0]}</span> <span class="la-moitie">${m[1]}${t.slice(f + 1)}</span>`;
+      return `<p class="la-demo-eq">${t}</p>`;
+    }
+    if (t[0] !== '>' && phrase(t)) return `<p class="la-demo-ph">${t}</p>`;
     if (t[0] === '>') return `<p class="la-demo-com">${t.slice(1).trim()}</p>`;
     return /^(=|⟺|⟹|≈)/.test(t) ? `<p class="la-demo-suite">${t}</p>` : `<p>${t}</p>`;
   }).join('')}</div>`;
@@ -465,7 +475,7 @@
     // exercice repris en route (q.reprise : détails des questions déjà faites) : elles sont repliées, avec leur correction
     const deja = (q.reprise || []).slice(0, n - 1);
     if (deja.length) {
-      const d = el('details', 'ph-faites', `<summary>${deja.length > 1 ? `Questions 1 ${deja.length > 2 ? 'à' : 'et'} ${deja.length}` : 'Question 1'} : déjà fait (revoir)</summary>`);
+      const d = el('details', 'ph-faites', `<summary>${deja.length > 1 ? `Questions 1 ${deja.length > 2 ? 'à' : 'et'} ${deja.length}` : 'Question 1'} : déjà fait (revoir)</summary>`);
       zone.appendChild(d);
       deja.forEach(x => {
         const p = q.parties[rendues++], bon = p.options && p.options.find(y => y.id === p.bonne);
@@ -549,7 +559,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : relis le cours, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>${niv ? `<p class="er-meta">Niveau ${nomNiv()}</p>` : ''}
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${niv ? '<button type="button" class="btn-secondary" data-a="niv">Changer de niveau</button>' : ''}
@@ -748,10 +758,10 @@
   const PLAN = [
     { n: 1, titre: 'Lentille convergente : rappels', desc: 'Distance focale f′ et vergence, construction de l\'image, relations de conjugaison et de grandissement (forme algébrique)', fiche: 'fiche_1',
       parties: [{ nom: 'Lentille convergente : rappels', cours: 'module_1_cours', questions: 'module_1_questions' }] },
-    { n: 2, titre: 'L\'infini et le plan focal sont conjugués', desc: 'Infini = rayons parallèles ; image d\'un point du plan focal objet, image d\'un faisceau parallèle ; beaucoup d\'entraînement', fiche: 'fiche_2',
+    { n: 2, titre: 'L\'infini et le plan focal sont conjugués', desc: 'Infini = rayons parallèles ; image d\'un point du plan focal objet, image d\'un faisceau parallèle ; beaucoup d\'entraînement', fiche: 'fiche_2',
       parties: [{ nom: 'L\'infini et le plan focal', simulation: 'module_2_simulation', cours: 'module_2_cours', questions: 'module_2_questions',
         noms: { simulation: 'Atelier : foyers et infini' } }] },
-    { n: 3, titre: 'La lunette astronomique', desc: 'À savoir faire : sur le banc d\'optique, placer l\'objectif et l\'oculaire pour que la lunette soit afocale, observer l\'image intermédiaire sur un écran, mesurer le grossissement et trouver le cercle oculaire. Puis : diamètre apparent, construction, grossissement G = f′<sub>1</sub> / f′<sub>2</sub>, lunette commerciale', fiche: 'fiche_3',
+    { n: 3, titre: 'La lunette astronomique', desc: 'À savoir faire : sur le banc d\'optique, placer l\'objectif et l\'oculaire pour que la lunette soit afocale, observer l\'image intermédiaire sur un écran, mesurer le grossissement et trouver le cercle oculaire. Puis : diamètre apparent, construction, grossissement G = f′<sub>1</sub> / f′<sub>2</sub>, lunette commerciale', fiche: 'fiche_3',
       sousModules: true,
       parties: [
         { nom: 'Observer sans fatigue', slug: 'diametre', cours: 'module_3a_cours', noms: { cours: 'Cours : observation sans fatigue et diamètre apparent' } },

@@ -29,13 +29,13 @@ document.getElementById('fiche').innerHTML = `
   <section class="er-card" id="diametre">
     <h3 class="cours-titre">Observation sans fatigue, diamètre apparent</h3>
     <div class="cle"><p>L'œil normal au repos voit net à l'infini : la lunette donne une image à l'infini.</p>
-      <p>Diamètre apparent : α ≈ tan α = h / d (rad). L'œil sépare deux points si α > 3 × 10<sup>−4</sup> rad.</p></div>
+      <p>Diamètre apparent : α ≈ tan α = h / d (rad). L'œil sépare deux points si α > 3 × 10<sup>−4</sup> rad.</p></div>
   </section>
 
   <section class="er-card" id="construction">
     <h3 class="cours-titre">Constitution et construction</h3>
     <div class="cle"><p>Objectif L<sub>1</sub> : grande distance focale ${f1}, tourné vers l'astre. Oculaire L<sub>2</sub> : petite distance focale ${f2}, contre l'œil.</p>
-      <p>Lunette afocale : F′<sub>1</sub> = F<sub>2</sub> ; O<sub>1</sub>O<sub>2</sub> = ${f1} + ${f2}.</p>
+      <p>Lunette afocale : F′<sub>1</sub> = F<sub>2</sub> ; O<sub>1</sub>O<sub>2</sub> = ${f1} + ${f2}.</p>
       <p>B<sub>1</sub> dans le plan focal image de l'objectif, sur le rayon par O<sub>1</sub> ; faisceau émergent parallèle à B<sub>1</sub>O<sub>2</sub>. Image renversée.</p></div>
     ${LA.figLunette()}
   </section>
@@ -43,17 +43,17 @@ document.getElementById('fiche').innerHTML = `
   <section class="er-card" id="grossissement">
     <h3 class="cours-titre">Grossissement</h3>
     ${LA.figLunette({ angles: true })}
-    <div class="cle"><p class="som-formule">G = ${fr('α′', 'α')} = ${fr(f1, f2)}</p>
-      <p>tan α = A<sub>1</sub>B<sub>1</sub> / ${f1} ; tan α′ = A<sub>1</sub>B<sub>1</sub> / ${f2} ; angles petits.</p>
-      <p>Lunette 70/700 : D = 70 mm, ${f1} = 700 mm ; oculaire 25 mm : G = 28 ; oculaire 40 mm : G = 17,5. Grand G : détails ; grand D : luminosité.</p></div>
+    <div class="cle"><p class="som-formule">G = ${fr('α′', 'α')} = ${fr(f1, f2)}</p>
+      <p>tan α = A<sub>1</sub>B<sub>1</sub> / ${f1} ; tan α′ = A<sub>1</sub>B<sub>1</sub> / ${f2} ; angles petits.</p>
+      <p>Lunette 70/700 : D = 70 mm, ${f1} = 700 mm ; oculaire 25 mm : G = 28 ; oculaire 40 mm : G = 17,5. Grand G : détails ; grand D : luminosité.</p></div>
   </section>
 
   <section class="er-card" id="cercle">
     <h3 class="cours-titre">Cercle oculaire</h3>
     ${LA.figCercle()}
     <div class="cle"><p>Image de l'objectif par l'oculaire : on y place l'œil.</p>
-      <p>Position : ${fr('1', bar('O<sub>2</sub>C′'))} = ${fr('1', f2)} + ${fr('1', bar('O<sub>2</sub>O<sub>1</sub>'))}, avec ${bar('O<sub>2</sub>O<sub>1</sub>')} = −(${f1} + ${f2}).</p>
-      <p>Diamètre : D′ = |γ| × D = D / G.</p></div>
+      <p>Position : ${fr('1', bar('O<sub>2</sub>C′'))} = ${fr('1', f2)} + ${fr('1', bar('O<sub>2</sub>O<sub>1</sub>'))}, avec ${bar('O<sub>2</sub>O<sub>1</sub>')} = −(${f1} + ${f2}).</p>
+      <p>Diamètre : D′ = |γ| × D = D / G.</p></div>
   </section>
 
   <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_3a_cours.html">Revoir le cours</a>

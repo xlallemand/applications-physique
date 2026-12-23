@@ -56,7 +56,7 @@ function etape1(c_) {
       <div class="la-deux">${LA.figInfini('objet')}${LA.figInfini('image')}</div>
     </div>
     ${exemple(`<p>Un point A de l'axe s'éloigne très loin devant la lentille : ${OA} → −∞, donc ${fr('1', OA)} → 0.</p>
-      ${demo([`${fr('1', OAp)} = ${fr('1', 'f′')} + ${fr('1', OA)}`, `≈ ${fr('1', 'f′')}`, `${OAp} = ${c('f′')}`, '> L\'image d\'un point à l\'infini sur l\'axe est le foyer image F′.'])}`)}`);
+      ${demo([`${fr('1', OAp)} = ${fr('1', 'f′')} + ${fr('1', OA)}`, `≈ ${fr('1', 'f′')}`, `${OAp} = ${c('f′')}`, '> L\'image d\'un point à l\'infini sur l\'axe est le foyer image F′.'])}`)}`);
   c_.aToi(carte, [
     { titre: 'Reconnaître l\'infini', parties: [
       versCours({ type: 'choix', q: 'On observe la Lune. Les rayons issus d\'un même point du bord de la Lune arrivent sur la lentille :', options: [o('p', 'parallèles entre eux'), o('c', 'en convergeant vers un point'), o('d', 'en divergeant d\'un point proche')], bonne: 'p', melanger: false,
@@ -78,8 +78,8 @@ function etape2(c_) {
         <p>Le <b>plan focal objet</b> (perpendiculaire à l'axe en F) contient les points dont l'image est à l'infini.</p></div>
       <p class="crs-formule">infini ⟷ plan focal image&nbsp;&nbsp;·&nbsp;&nbsp;plan focal objet ⟷ infini</p>
     </div>
-    ${exemple(`<p>On vérifie avec la relation de conjugaison : un objet A au foyer objet F, ${OA} = −f′.</p>
-      ${demo([`${fr('1', OAp)} = ${fr('1', 'f′')} + ${fr('1', OA)}`, `= ${fr('1', 'f′')} − ${fr('1', 'f′')}`, '= 0', `${OAp} → ${c('∞')}`, '> L\'image du foyer objet est à l\'infini.'])}`)}`);
+    ${exemple(`<p>On vérifie avec la relation de conjugaison : un objet A au foyer objet F, ${OA} = −f′.</p>
+      ${demo([`${fr('1', OAp)} = ${fr('1', 'f′')} + ${fr('1', OA)}`, `= ${fr('1', 'f′')} − ${fr('1', 'f′')}`, '= 0', `${OAp} → ${c('∞')}`, '> L\'image du foyer objet est à l\'infini.'])}`)}`);
   c_.aToi(carte, [
     construire('axe', 'Faisceau parallèle à l\'axe', 'Un faisceau parallèle à l\'axe optique arrive sur la lentille.'),
     construire('foyer', 'Point au foyer objet', 'Des rayons issus du point A, placé au foyer objet, arrivent sur la lentille.'),

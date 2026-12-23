@@ -47,7 +47,7 @@ function rayon(sorte) {
   const dessinerFin = () => Fg.rayon('rayons', I, Fg.bord(I, V.norm(juste)));
   return {
     theme: sorte === 'par' ? 'Rayon parallèle à l\'axe' : 'Rayon qui passe par le foyer objet',
-    enonce: `<p>${sorte === 'par' ? 'Un rayon issu de B arrive sur la lentille parallèlement à l\'axe optique.' : 'Un rayon issu de B passe par le foyer objet F avant d\'arriver sur la lentille.'} 1 carreau = 1 cm ; f′ = ${f} cm.</p>`,
+    enonce: `<p>${sorte === 'par' ? 'Un rayon issu de B arrive sur la lentille parallèlement à l\'axe optique.' : 'Un rayon issu de B passe par le foyer objet F avant d\'arriver sur la lentille.'} 1 carreau = 1 cm ; f′ = ${f} cm.</p>`,
     figure(zone) {
       const d = LA.el('div', 'la-cons-fig');
       zone.appendChild(d);
@@ -105,44 +105,44 @@ function figureJuste() {
 /* ---------- 4 à 6 : conjugaison, grandissement, taille ---------- */
 const CAS = [[2.0, -6.0, 1.0], [4.0, -12, 2.0], [5.0, -10, 1.5], [5.0, -20, 2.0], [10, -15, 3.0], [10, -30, 2.0], [4.0, -6.0, 1.0], [2.0, -10, 2.0], [8.0, -24, 1.0], [6.0, -9.0, 2.0]];
 const cas = () => { const [f, a, h] = hasard(CAS), ap = 1 / (1 / f + 1 / a); return { f, a, h, ap, g: ap / a }; };
-const donnees = k => `Lentille convergente de distance focale f′ = ${cs(k.f, 2)} cm ; objet AB de ${cs(k.h, 2)} cm, avec ${OA} = ${cs(k.a, 2)} cm.`;
+const donnees = k => `Lentille convergente de distance focale f′ = ${cs(k.f, 2)} cm ; objet AB de ${cs(k.h, 2)} cm, avec ${OA} = ${cs(k.a, 2)} cm.`;
 function conjugaison() {
   const k = cas();
-  return { theme: 'Relation de conjugaison', enonce: `<p>${donnees(k)}</p>`, parties: [nb(`Calcule ${OAp}.`, `${OAp} =`, k.ap, 'cm', { affiche: cs(k.ap, 2),
-    diag: v => (proche(v, 1 / (1 / k.f - 1 / k.a), .02) ? `Attention au signe de ${OA} : ${fr('1', OAp)} = ${fr('1', 'f′')} + ${fr('1', OA)}.` : proche(v, -k.ap, .02) ? 'L\'image est après la lentille : distance positive.' : `${fr('1', OAp)} = ${fr('1', 'f′')} + ${fr('1', OA)}.`),
-    solution: demo([`${fr('1', OAp)} = ${fr('1', 'f′')} + ${fr('1', OA)}`, `= ${fr('1', cs(k.f, 2))} + ${fr('1', cs(k.a, 2))}`, `${OAp} ≈ ${cs(k.ap, 2)} cm`]) })] };
+  return { theme: 'Relation de conjugaison', enonce: `<p>${donnees(k)}</p>`, parties: [nb(`Calcule ${OAp}.`, `${OAp} =`, k.ap, 'cm', { affiche: cs(k.ap, 2),
+    diag: v => (proche(v, 1 / (1 / k.f - 1 / k.a), .02) ? `Attention au signe de ${OA} : ${fr('1', OAp)} = ${fr('1', 'f′')} + ${fr('1', OA)}.` : proche(v, -k.ap, .02) ? 'L\'image est après la lentille : distance positive.' : `${fr('1', OAp)} = ${fr('1', 'f′')} + ${fr('1', OA)}.`),
+    solution: demo([`${fr('1', OAp)} = ${fr('1', 'f′')} + ${fr('1', OA)}`, `= ${fr('1', cs(k.f, 2))} + ${fr('1', cs(k.a, 2))}`, `${OAp} ≈ ${cs(k.ap, 2)} cm`]) })] };
 }
 function grandissement() {
   const k = cas();
-  return { theme: 'Grandissement', enonce: `<p>${donnees(k)}</p><p>L'image est à ${OAp} = ${cs(k.ap, 2)} cm.</p>`, parties: [nb('Calcule le grandissement γ.', 'γ =', k.g, '', { rel: .03, affiche: cs(k.g, 2),
-    diag: v => (proche(v, -k.g, .03) ? `${OA} < 0 : γ est négatif.` : proche(v, 1 / k.g, .03) ? `γ = ${fr(OAp, OA)}, pas l'inverse.` : `γ = ${fr(OAp, OA)}.`),
-    solution: demo([`γ = ${fr(OAp, OA)}`, `= ${fr(cs(k.ap, 2), cs(k.a, 2))}`, `≈ ${cs(k.g, 2)}`]) })] };
+  return { theme: 'Grandissement', enonce: `<p>${donnees(k)}</p><p>L'image est à ${OAp} = ${cs(k.ap, 2)} cm.</p>`, parties: [nb('Calcule le grandissement γ.', 'γ =', k.g, '', { rel: .03, affiche: cs(k.g, 2),
+    diag: v => (proche(v, -k.g, .03) ? `${OA} < 0 : γ est négatif.` : proche(v, 1 / k.g, .03) ? `γ = ${fr(OAp, OA)}, pas l'inverse.` : `γ = ${fr(OAp, OA)}.`),
+    solution: demo([`γ = ${fr(OAp, OA)}`, `= ${fr(cs(k.ap, 2), cs(k.a, 2))}`, `≈ ${cs(k.g, 2)}`]) })] };
 }
 function taille() {
   const k = cas(), t = k.g * k.h;
-  return { theme: 'Taille de l\'image', enonce: `<p>${donnees(k)}</p><p>Le grandissement vaut γ = ${cs(k.g, 2)}.</p>`, parties: [nb(`Calcule ${ApBp}.`, `${ApBp} =`, t, 'cm', { rel: .03, affiche: cs(t, 2),
-    diag: v => (proche(v, -t, .03) ? 'γ < 0 : l\'image est renversée, A′B′ est négatif.' : proche(v, k.h / k.g, .03) ? `${ApBp} = γ × ${AB}.` : `γ = ${fr(ApBp, AB)}, donc ${ApBp} = γ × ${AB}.`),
-    solution: demo([`${ApBp} = γ × ${AB}`, `= ${cs(k.g, 2)} × ${cs(k.h, 2)}`, `≈ ${cs(t, 2)} cm`]) })] };
+  return { theme: 'Taille de l\'image', enonce: `<p>${donnees(k)}</p><p>Le grandissement vaut γ = ${cs(k.g, 2)}.</p>`, parties: [nb(`Calcule ${ApBp}.`, `${ApBp} =`, t, 'cm', { rel: .03, affiche: cs(t, 2),
+    diag: v => (proche(v, -t, .03) ? 'γ < 0 : l\'image est renversée, A′B′ est négatif.' : proche(v, k.h / k.g, .03) ? `${ApBp} = γ × ${AB}.` : `γ = ${fr(ApBp, AB)}, donc ${ApBp} = γ × ${AB}.`),
+    solution: demo([`${ApBp} = γ × ${AB}`, `= ${cs(k.g, 2)} × ${cs(k.h, 2)}`, `≈ ${cs(t, 2)} cm`]) })] };
 }
 
 /* ---------- 7 et 8 : vergence ---------- */
 function vergence() {
   const f = hasard([2.0, 4.0, 5.0, 8.0, 10, 20, 25, 50]), C = 100 / f;
-  return { theme: 'Vergence', enonce: `<p>Une lentille convergente a une distance focale f′ = ${cs(f, 2)} cm.</p>`, parties: [nb('Calcule sa vergence C.', 'C =', C, 'δ', { signe: false, affiche: cs(C, 2),
-    diag: v => (proche(v, 1 / f, .02) ? 'f′ doit être en mètres.' : proche(v, f / 100, .02) ? 'C = 1 / f′.' : 'C = 1 / f′, avec f′ en m.'),
-    solution: demo(['C = ' + fr('1', 'f′'), `= ${fr('1', fmt(f / 100) + ' m')}`, `= ${cs(C, 2)} δ`]) })] };
+  return { theme: 'Vergence', enonce: `<p>Une lentille convergente a une distance focale f′ = ${cs(f, 2)} cm.</p>`, parties: [nb('Calcule sa vergence C.', 'C =', C, 'δ', { signe: false, affiche: cs(C, 2),
+    diag: v => (proche(v, 1 / f, .02) ? 'f′ doit être en mètres.' : proche(v, f / 100, .02) ? 'C = 1 / f′.' : 'C = 1 / f′, avec f′ en m.'),
+    solution: demo(['C = ' + fr('1', 'f′'), `= ${fr('1', fmt(f / 100) + ' m')}`, `= ${cs(C, 2)} δ`]) })] };
 }
 function focale() {
   const C = hasard([2.0, 4.0, 5.0, 8.0, 10, 20, 40]), f = 100 / C;
-  return { theme: 'Distance focale', enonce: `<p>Une lentille a une vergence C = ${cs(C, 2)} δ.</p>`, parties: [nb('Calcule sa distance focale f′ en centimètres.', 'f′ =', f, 'cm', { signe: false, affiche: cs(f, 3),
-    diag: v => (proche(v, f / 100, .02) ? 'Tu as la valeur en mètres : convertis en centimètres.' : proche(v, C, .02) ? 'f′ = 1 / C.' : 'f′ = 1 / C (en m), puis convertis en cm.'),
-    solution: demo(['f′ = ' + fr('1', 'C'), `= ${fr('1', cs(C, 2))}`, `= ${fmt(+(f / 100).toFixed(4))} m`, `= ${cs(f, 3)} cm`]) })] };
+  return { theme: 'Distance focale', enonce: `<p>Une lentille a une vergence C = ${cs(C, 2)} δ.</p>`, parties: [nb('Calcule sa distance focale f′ en centimètres.', 'f′ =', f, 'cm', { signe: false, affiche: cs(f, 3),
+    diag: v => (proche(v, f / 100, .02) ? 'Tu as la valeur en mètres : convertis en centimètres.' : proche(v, C, .02) ? 'f′ = 1 / C.' : 'f′ = 1 / C (en m), puis convertis en cm.'),
+    solution: demo(['f′ = ' + fr('1', 'C'), `= ${fr('1', cs(C, 2))}`, `= ${fmt(+(f / 100).toFixed(4))} m`, `= ${cs(f, 3)} cm`]) })] };
 }
 
 /* ---------- 9 : nature de l'image ---------- */
 function nature() {
   const k = cas(), plus = Math.abs(k.g) > 1;
-  return { theme: 'Nature de l\'image', enonce: `<p>${donnees(k)}</p><p>On calcule γ ≈ ${cs(k.g, 2)}.</p>`,
+  return { theme: 'Nature de l\'image', enonce: `<p>${donnees(k)}</p><p>On calcule γ ≈ ${cs(k.g, 2)}.</p>`,
     parties: [fq.choix('L\'image A′B′ est :', [o('rp', 'renversée, plus petite que AB'), o('rg', 'renversée, plus grande que AB'), o('dp', 'droite, plus petite que AB'), o('dg', 'droite, plus grande que AB')], plus ? 'rg' : 'rp',
       { indice: 'γ < 0 : renversée ; |γ| > 1 : plus grande ; |γ| < 1 : plus petite.', solution: `<p>γ < 0 : renversée ; |γ| ${plus ? '> 1 : plus grande' : '< 1 : plus petite'}.</p>` })] };
 }
@@ -150,11 +150,11 @@ function nature() {
 /* ---------- 10 : objet au foyer objet ---------- */
 function auFoyer() {
   const f = hasard([2.0, 4.0, 5.0, 10]);
-  return { theme: 'Objet au foyer objet', enonce: `<p>Lentille de distance focale f′ = ${cs(f, 2)} cm ; l'objet AB est placé à ${cs(f, 2)} cm devant la lentille : ${OA} = −${cs(f, 2)} cm.</p>`,
+  return { theme: 'Objet au foyer objet', enonce: `<p>Lentille de distance focale f′ = ${cs(f, 2)} cm ; l'objet AB est placé à ${cs(f, 2)} cm devant la lentille : ${OA} = −${cs(f, 2)} cm.</p>`,
     parties: [fq.choix(`Que donne la relation de conjugaison pour ${fr('1', OAp)} ?`, [o('0', '0'), o('2', fr('2', 'f′')), o('1', fr('1', 'f′'))], '0', { 
-        indice: `${fr('1', OAp)} = ${fr('1', 'f′')} + ${fr('1', OA)}, avec ${OA} = −f′.`, solution: demo([`${fr('1', OAp)} = ${fr('1', 'f′')} − ${fr('1', 'f′')}`, '= 0']) }),
+        indice: `${fr('1', OAp)} = ${fr('1', 'f′')} + ${fr('1', OA)}, avec ${OA} = −f′.`, solution: demo([`${fr('1', OAp)} = ${fr('1', 'f′')} − ${fr('1', 'f′')}`, '= 0']) }),
       fq.choix('L\'image A′B′ est donc :', [o('i', 'à l\'infini'), o('f', 'au foyer image F′'), o('o', 'sur la lentille')], 'i', { 
-        indice: `${fr('1', OAp)} = 0 : ${OAp} est infiniment grand.`, solution: '<p>L\'objet est au foyer objet F : son image est à l\'infini (rayons émergents parallèles).</p>' })] };
+        indice: `${fr('1', OAp)} = 0 : ${OAp} est infiniment grand.`, solution: '<p>L\'objet est au foyer objet F : son image est à l\'infini (rayons émergents parallèles).</p>' })] };
 }
 
 LA.serie({

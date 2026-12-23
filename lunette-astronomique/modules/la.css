@@ -461,7 +461,8 @@ sub, sup { font-size: .7em; line-height: 0; }
 .cours-exemple .la-demo, .crs-solution .la-demo, .som-fiche .la-demo { background: var(--paper); }
 .er-etape .la-demo p, .la-demo p { margin: 0; padding: 4px 0; }
 .la-demo .la-demo-suite { padding-left: 1.8em; }
-.la-demo p:not(.la-demo-com) { white-space: nowrap; }   /* une égalité ne se coupe pas : le bloc défile s'il le faut */
+.la-demo p:not(.la-demo-com):not(.la-demo-ph):not(.la-demo-eq) { white-space: nowrap; }   /* une égalité ne se coupe pas : le bloc défile s'il le faut */
+.la-moitie { display: inline-block; white-space: nowrap; }   /* équation : réactifs, puis flèche et produits */
 .la-demo .la-demo-com { color: var(--ink-2); font-size: .95rem; padding-top: 8px; }
 .la-demo .c { color: var(--accent-ink); font-weight: 800; }
 .la-demo .fr { font-size: .95em; }

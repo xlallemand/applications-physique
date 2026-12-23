@@ -47,7 +47,7 @@ function etape1(c_) {
   const carte = c_.carte('1. Foyers et rayons particuliers');
   c_.ajouter(carte, `<div class="cours-bloc">
       <p>Une lentille convergente a un <b>centre optique</b> O, un <b>foyer objet</b> F et un <b>foyer image</b> F′, symétriques par rapport à O sur l'axe optique.</p>
-      <div class="cle"><p><b class="cle-titre">Distance focale.</b> f′ = ${OFp} > 0, en m (ou en cm).</p></div>
+      <div class="cle"><p><b class="cle-titre">Distance focale.</b> f′ = ${OFp} > 0, en m (ou en cm).</p></div>
       <div class="cle"><p><b class="cle-titre">Trois rayons particuliers</b> (la lumière va de gauche à droite) :</p>
         <ul class="er-liste"><li>un rayon qui passe par <b>O</b> n'est pas dévié ;</li>
           <li>un rayon <b>parallèle à l'axe</b> ressort en passant par <b>F′</b> ;</li>
@@ -55,7 +55,7 @@ function etape1(c_) {
         <p>Deux de ces rayons, issus de B, suffisent : ils se croisent en B′, image de B. A′ est sur l'axe, à la verticale de B′.</p></div>
       <div class="ph-lien-app"><p>Revois : image par une lentille convergente (construction pas à pas).</p><a class="btn-small" href="../../lentilles/modules/module_1_questions.html" target="_blank" rel="noopener">Image par une lentille convergente ↗</a></div>
     </div>
-    ${exemple(`<p>Lentille de distance focale f′ = 3,0 cm ; objet AB de 2,0 cm placé à 8,0 cm devant la lentille (1 carreau = 1 cm).</p>
+    ${exemple(`<p>Lentille de distance focale f′ = 3,0 cm ; objet AB de 2,0 cm placé à 8,0 cm devant la lentille (1 carreau = 1 cm).</p>
       ${LA.figImageLentille()}
       <p>On lit sur la figure : A′ est à 4,8 cm après la lentille et A′B′ mesure 1,2 cm, vers le bas : l'image est <b>renversée</b>.</p>`)}`);
   c_.aToi(carte, [
@@ -81,29 +81,29 @@ function etape2(c_) {
   c_.ajouter(carte, `<div class="cours-bloc">
       <p>Les distances sont <b>algébriques</b> (surmontées d'une barre), comptées à partir de O, positives dans le sens de la lumière.</p>
       <div class="cle"><p><b class="cle-titre">Relation de conjugaison.</b></p>
-        <p class="crs-formule">${fr('1', OAp)} − ${fr('1', OA)} = ${fr('1', 'f′')}</p></div>
+        <p class="crs-formule">${fr('1', OAp)} − ${fr('1', OA)} = ${fr('1', 'f′')}</p></div>
       <div class="cle"><p><b class="cle-titre">Grandissement.</b></p>
-        <p class="crs-formule">γ = ${fr(ApBp, AB)} = ${fr(OAp, OA)}</p>
+        <p class="crs-formule">γ = ${fr(ApBp, AB)} = ${fr(OAp, OA)}</p>
         <p>γ < 0 : image renversée ; |γ| < 1 : image plus petite que l'objet.</p></div>
-      <div class="cle"><p><b class="cle-titre">Vergence.</b> C = ${fr('1', 'f′')}, en dioptries (δ) avec f′ en m ; C > 0 pour une lentille convergente.</p></div>
+      <div class="cle"><p><b class="cle-titre">Vergence.</b> C = ${fr('1', 'f′')}, en dioptries (δ) avec f′ en m ; C > 0 pour une lentille convergente.</p></div>
     </div>
-    ${exemple(`<p>Même lentille : f′ = 3,0 cm ; ${OA} = −8,0 cm ; ${AB} = 2,0 cm.</p>
-      ${demo([`${fr('1', OAp)} = ${fr('1', 'f′')} + ${fr('1', OA)}`, `= ${fr('1', '3,0')} + ${fr('1', '−8,0')}`, `${OAp} = ${c('4,8 cm')}`,
-        `γ = ${fr(OAp, OA)}`, `= ${fr('4,8', '−8,0')}`, `= ${c('−0,60')}`,
-        `${ApBp} = γ × ${AB}`, `= −0,60 × 2,0`, `= ${c('−1,2 cm')}`, '> On retrouve les valeurs lues sur la figure.',
-        `C = ${fr('1', 'f′')}`, `= ${fr('1', '0,030 m')}`, `≈ ${c('33 δ')}`])}`)}`);
+    ${exemple(`<p>Même lentille : f′ = 3,0 cm ; ${OA} = −8,0 cm ; ${AB} = 2,0 cm.</p>
+      ${demo([`${fr('1', OAp)} = ${fr('1', 'f′')} + ${fr('1', OA)}`, `= ${fr('1', '3,0')} + ${fr('1', '−8,0')}`, `${OAp} = ${c('4,8 cm')}`,
+        `γ = ${fr(OAp, OA)}`, `= ${fr('4,8', '−8,0')}`, `= ${c('−0,60')}`,
+        `${ApBp} = γ × ${AB}`, `= −0,60 × 2,0`, `= ${c('−1,2 cm')}`, '> On retrouve les valeurs lues sur la figure.',
+        `C = ${fr('1', 'f′')}`, `= ${fr('1', '0,030 m')}`, `≈ ${c('33 δ')}`])}`)}`);
   const [f, a] = hasard(CAS), ap = 1 / (1 / f + 1 / a), g = ap / a, V = 100 / f;
   c_.aToi(carte, [
-    { titre: 'Calcule la position et la taille de l\'image', enonce: `<p>Lentille convergente de distance focale f′ = ${cs(f, 2)} cm ; objet AB de 1,0 cm avec ${OA} = ${cs(a, 2)} cm.</p>`, parties: [
-      versCours({ type: 'nombre', q: `Calcule ${OAp}.`, label: `${OAp} =`, valeur: ap, unite: 'cm', rel: .02, calc: true, affiche: cs(ap, 2),
-        diag: v => (proche(v, 1 / (1 / f - 1 / a), .02) ? `Attention au signe : ${fr('1', OAp)} = ${fr('1', 'f′')} + ${fr('1', OA)}, avec ${OA} < 0.` : proche(v, -ap, .02) ? 'L\'image est après la lentille : distance positive.' : `${fr('1', OAp)} = ${fr('1', 'f′')} + ${fr('1', OA)}, puis prends l'inverse.`),
-        solution: demo([`${fr('1', OAp)} = ${fr('1', 'f′')} + ${fr('1', OA)}`, `= ${fr('1', cs(f, 2))} + ${fr('1', cs(a, 2))}`, `${OAp} ≈ ${cs(ap, 2)} cm`]) }),
-      versCours({ type: 'nombre', q: 'Calcule le grandissement γ.', label: 'γ =', valeur: g, rel: .03, calc: true, affiche: cs(g, 2),
-        diag: v => (proche(v, -g, .03) ? `${OA} est négatif : γ est négatif (image renversée).` : proche(v, 1 / g, .03) ? `γ = ${fr(OAp, OA)}, pas l'inverse.` : `γ = ${fr(OAp, OA)}.`),
-        solution: demo([`γ = ${fr(OAp, OA)}`, `= ${fr(cs(ap, 2), cs(a, 2))}`, `≈ ${cs(g, 2)}`, '> γ < 0 : l\'image est renversée.']) }),
-      versCours({ type: 'nombre', q: 'Calcule la vergence C de la lentille.', label: 'C =', valeur: V, unite: 'δ', rel: .02, calc: true, signe: false, affiche: cs(V, 2),
-        diag: v => (proche(v, 1 / f, .03) ? 'f′ doit être en mètres.' : 'C = 1 / f′, avec f′ en m.'),
-        solution: demo([`C = ${fr('1', 'f′')}`, `= ${fr('1', fmt(f / 100) + ' m')}`, `= ${cs(V, 2)} δ`]) })] },
+    { titre: 'Calcule la position et la taille de l\'image', enonce: `<p>Lentille convergente de distance focale f′ = ${cs(f, 2)} cm ; objet AB de 1,0 cm avec ${OA} = ${cs(a, 2)} cm.</p>`, parties: [
+      versCours({ type: 'nombre', q: `Calcule ${OAp}.`, label: `${OAp} =`, valeur: ap, unite: 'cm', rel: .02, calc: true, affiche: cs(ap, 2),
+        diag: v => (proche(v, 1 / (1 / f - 1 / a), .02) ? `Attention au signe : ${fr('1', OAp)} = ${fr('1', 'f′')} + ${fr('1', OA)}, avec ${OA} < 0.` : proche(v, -ap, .02) ? 'L\'image est après la lentille : distance positive.' : `${fr('1', OAp)} = ${fr('1', 'f′')} + ${fr('1', OA)}, puis prends l'inverse.`),
+        solution: demo([`${fr('1', OAp)} = ${fr('1', 'f′')} + ${fr('1', OA)}`, `= ${fr('1', cs(f, 2))} + ${fr('1', cs(a, 2))}`, `${OAp} ≈ ${cs(ap, 2)} cm`]) }),
+      versCours({ type: 'nombre', q: 'Calcule le grandissement γ.', label: 'γ =', valeur: g, rel: .03, calc: true, affiche: cs(g, 2),
+        diag: v => (proche(v, -g, .03) ? `${OA} est négatif : γ est négatif (image renversée).` : proche(v, 1 / g, .03) ? `γ = ${fr(OAp, OA)}, pas l'inverse.` : `γ = ${fr(OAp, OA)}.`),
+        solution: demo([`γ = ${fr(OAp, OA)}`, `= ${fr(cs(ap, 2), cs(a, 2))}`, `≈ ${cs(g, 2)}`, '> γ < 0 : l\'image est renversée.']) }),
+      versCours({ type: 'nombre', q: 'Calcule la vergence C de la lentille.', label: 'C =', valeur: V, unite: 'δ', rel: .02, calc: true, signe: false, affiche: cs(V, 2),
+        diag: v => (proche(v, 1 / f, .03) ? 'f′ doit être en mètres.' : 'C = 1 / f′, avec f′ en m.'),
+        solution: demo([`C = ${fr('1', 'f′')}`, `= ${fr('1', fmt(f / 100) + ' m')}`, `= ${cs(V, 2)} δ`]) })] },
   ], 'Ce qu\'il faut retenir →');
   return carte;
 }
@@ -111,9 +111,9 @@ function etape2(c_) {
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
   c_.ajouter(carte, `<div class="cle"><p>Rayon par O : non dévié. Rayon parallèle à l'axe : ressort par F′. Rayon par F : ressort parallèle à l'axe.</p></div>
-    <div class="cle"><p class="crs-formule">${fr('1', OAp)} − ${fr('1', OA)} = ${fr('1', 'f′')}</p>
-      <p class="crs-formule">γ = ${fr(ApBp, AB)} = ${fr(OAp, OA)}</p>
-      <p>C = 1 / f′ (δ, f′ en m).</p></div>
+    <div class="cle"><p class="crs-formule">${fr('1', OAp)} − ${fr('1', OA)} = ${fr('1', 'f′')}</p>
+      <p class="crs-formule">γ = ${fr(ApBp, AB)} = ${fr(OAp, OA)}</p>
+      <p>C = 1 / f′ (δ, f′ en m).</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1_questions.html">Questions du module 1 →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html">Fiche récapitulative</a></div>`);
   return carte;

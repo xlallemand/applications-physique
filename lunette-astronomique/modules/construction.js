@@ -486,7 +486,7 @@
         q: axe ? `Touche la figure à l'endroit de l'image ${nom} : le point où se croisent les rayons qui sortent de la lentille.`
           : `② Touche la figure à l'endroit de l'image ${nom} du point à l'infini.`,
         solution: axe ? `<p>Un faisceau parallèle à l'axe optique converge au foyer image ${nFp} : ${nom} est en ${nFp}.</p>`
-          : `<p>Image de l'infini = foyer : ${nom} est dans le plan focal image (à la verticale de ${nFp}), sur le rayon qui passe par ${nO}. Les autres rayons du faisceau convergent aussi en ${nom}.</p>`,
+          : `<p>Image de l'infini = foyer : ${nom} est dans le plan focal image (à la verticale de ${nFp}), sur le rayon qui passe par ${nO}. Les autres rayons du faisceau convergent aussi en ${nom}.</p>`,
         reponse: () => dessinerImage(k),
         monter(zone, api, Fg) {
           let actif = true;
@@ -505,7 +505,7 @@
             else {
               const dist = Math.abs(V.cross(V.sub(P, [L.x, 0]), V.norm([1, p.t])));
               diag = dist <= 0.5 ? `${nom} est sur le rayon qui passe par ${nO}, mais dans le plan focal image : à la verticale de ${nFp}.`
-                : `Image de l'infini = foyer : ${nom} est dans le plan focal image (à la verticale de ${nFp}), sur le rayon qui passe par ${nO}.`;
+                : `Image de l'infini = foyer : ${nom} est dans le plan focal image (à la verticale de ${nFp}), sur le rayon qui passe par ${nO}.`;
             }
             api.erreur(diag);
           };

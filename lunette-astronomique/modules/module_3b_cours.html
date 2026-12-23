@@ -23,7 +23,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 3 · COURS 2 / 4</span>
+    <span class="er-badge">MODULE 3 · COURS 2 / 4</span>
     <h2 class="er-titre">Constitution et construction de la lunette</h2>
     <p class="er-contexte">Deux lentilles convergentes : l'objectif, tourné vers l'astre, et l'oculaire, contre l'œil. Réglée pour que l'image soit à l'infini, la lunette est afocale.</p>
   </div>
@@ -52,23 +52,23 @@ function etape1(c_) {
           <li>l'<b>oculaire</b> L<sub>2</sub>, contre l'œil : lentille convergente de <b>petite</b> distance focale f′<sub>2</sub>.</li></ul>
         <p>Ils ont le même axe optique.</p></div>
       <div class="cle"><p><b class="cle-titre">Lunette afocale.</b> Elle donne d'un objet à l'infini une image à l'infini : le <b>foyer image F′<sub>1</sub></b> de l'objectif est confondu avec le <b>foyer objet F<sub>2</sub></b> de l'oculaire.</p>
-        <p class="crs-formule">O<sub>1</sub>O<sub>2</sub> = f′<sub>1</sub> + f′<sub>2</sub></p></div>
+        <p class="crs-formule">O<sub>1</sub>O<sub>2</sub> = f′<sub>1</sub> + f′<sub>2</sub></p></div>
       ${LA.figAfocal()}
     </div>
-    ${exemple(`<p>Pourquoi F′<sub>1</sub> = F<sub>2</sub> ?</p>
+    ${exemple(`<p>Pourquoi F′<sub>1</sub> = F<sub>2</sub> ?</p>
       ${demo(['L\'astre AB est à l\'infini.', '⟹ son image A<sub>1</sub>B<sub>1</sub> par l\'objectif est dans le plan focal image de L<sub>1</sub>.',
         'L\'image finale A′B′ doit être à l\'infini (observation sans fatigue).', '⟹ A<sub>1</sub>B<sub>1</sub> doit être dans le plan focal objet de L<sub>2</sub>.',
-        `Les deux plans sont confondus : ${c('F′<sub>1</sub> = F<sub>2</sub>')}.`])}
-      <p>Lunette de f′<sub>1</sub> = 700 mm avec un oculaire de f′<sub>2</sub> = 25 mm :</p>
-      ${demo(['O<sub>1</sub>O<sub>2</sub> = f′<sub>1</sub> + f′<sub>2</sub>', '= 700 + 25', `= ${c('725 mm')}`])}`)}`);
+        `Les deux plans sont confondus : ${c('F′<sub>1</sub> = F<sub>2</sub>')}.`])}
+      <p>Lunette de f′<sub>1</sub> = 700 mm avec un oculaire de f′<sub>2</sub> = 25 mm :</p>
+      ${demo(['O<sub>1</sub>O<sub>2</sub> = f′<sub>1</sub> + f′<sub>2</sub>', '= 700 + 25', `= ${c('725 mm')}`])}`)}`);
   const [f1, f2] = hasard(COUPLES);
   c_.aToi(carte, [
     { titre: 'Monte une lunette afocale', enonce: `<p>On dispose de deux lentilles convergentes : L<sub>a</sub> de distance focale ${f2} mm et L<sub>b</sub> de distance focale ${f1} mm.</p>`, parties: [
       versCours({ type: 'choix', q: 'Laquelle sert d\'objectif ?', options: [o('b', `L<sub>b</sub> (${f1} mm)`), o('a', `L<sub>a</sub> (${f2} mm)`)], bonne: 'b', melanger: false,
-        indices: { a: 'L\'objectif a la plus grande distance focale.' }, solution: `<p>L'objectif a la plus grande distance focale : L<sub>b</sub>, f′<sub>1</sub> = ${f1} mm.</p>` }),
-      versCours({ type: 'nombre', q: 'À quelle distance l\'une de l\'autre faut-il placer les lentilles pour que la lunette soit afocale ?', label: 'O<sub>1</sub>O<sub>2</sub> =', valeur: f1 + f2, unite: 'mm', tol: .5, signe: false,
-        diag: v => (proche(v, f1 - f2, .01) ? 'Les foyers F′<sub>1</sub> et F<sub>2</sub> sont entre les deux lentilles : on ajoute les distances focales.' : proche(v, f1, .01) ? 'L\'oculaire est placé à f′<sub>2</sub> après F′<sub>1</sub>.' : 'F′<sub>1</sub> = F<sub>2</sub> : O<sub>1</sub>O<sub>2</sub> = f′<sub>1</sub> + f′<sub>2</sub>.'),
-        solution: demo(['O<sub>1</sub>O<sub>2</sub> = f′<sub>1</sub> + f′<sub>2</sub>', `= ${f1} + ${f2}`, `= ${f1 + f2} mm`]) })] },
+        indices: { a: 'L\'objectif a la plus grande distance focale.' }, solution: `<p>L'objectif a la plus grande distance focale : L<sub>b</sub>, f′<sub>1</sub> = ${f1} mm.</p>` }),
+      versCours({ type: 'nombre', q: 'À quelle distance l\'une de l\'autre faut-il placer les lentilles pour que la lunette soit afocale ?', label: 'O<sub>1</sub>O<sub>2</sub> =', valeur: f1 + f2, unite: 'mm', tol: .5, signe: false,
+        diag: v => (proche(v, f1 - f2, .01) ? 'Les foyers F′<sub>1</sub> et F<sub>2</sub> sont entre les deux lentilles : on ajoute les distances focales.' : proche(v, f1, .01) ? 'L\'oculaire est placé à f′<sub>2</sub> après F′<sub>1</sub>.' : 'F′<sub>1</sub> = F<sub>2</sub> : O<sub>1</sub>O<sub>2</sub> = f′<sub>1</sub> + f′<sub>2</sub>.'),
+        solution: demo(['O<sub>1</sub>O<sub>2</sub> = f′<sub>1</sub> + f′<sub>2</sub>', `= ${f1} + ${f2}`, `= ${f1 + f2} mm`]) })] },
   ]);
   return carte;
 }
@@ -94,7 +94,7 @@ function etape2(c_) {
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
   c_.ajouter(carte, `<div class="cle"><p>Objectif : grande distance focale f′<sub>1</sub>. Oculaire : petite distance focale f′<sub>2</sub>.</p>
-      <p>Lunette afocale : F′<sub>1</sub> = F<sub>2</sub>, O<sub>1</sub>O<sub>2</sub> = f′<sub>1</sub> + f′<sub>2</sub>.</p></div>
+      <p>Lunette afocale : F′<sub>1</sub> = F<sub>2</sub>, O<sub>1</sub>O<sub>2</sub> = f′<sub>1</sub> + f′<sub>2</sub>.</p></div>
     <div class="cle"><p>Construction : B<sub>1</sub> dans le plan focal image de l'objectif, sur le rayon par O<sub>1</sub> ; le faisceau sort de l'oculaire parallèle à B<sub>1</sub>O<sub>2</sub>.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3c_cours.html">Cours : grossissement et lunette commerciale →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#construction">Fiche récapitulative</a></div>`);
