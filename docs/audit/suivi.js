@@ -627,7 +627,9 @@ window.SUIVI = {
    "dossier": "proportionnalite",
    "titre": "Proportionnalité",
    "groupe": "Autres applications",
-   "etape": "a-auditer"
+   "etape": "choix",
+   "prefixe": "PN",
+   "note": "7 propositions"
   },
   {
    "dossier": "puissances-10",
