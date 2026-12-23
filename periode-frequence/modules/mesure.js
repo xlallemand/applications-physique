@@ -85,7 +85,7 @@
       const lg = LG.poserQuestion($('lg'), def, {
         choixMethode: true, methode: sit.methode, methodes: sit.methodes,
         lienRegle: PF.revois(['lecture']),
-        boutonSuivant: false, boutonPasser: false, sansPoints: true,
+        boutonSuivant: false, boutonSolution: false, sansPoints: true,
         onErreur() { if (++nErr >= 2 && !mesuree) $('aide').hidden = false; },
         onFini(tot, max, info) {
           if (mesuree) return;

@@ -38,7 +38,7 @@
       monter(zone, api) {
         const lg = LG.poserQuestion(zone, def, {
           choixMethode: true, methode: o.methode, frequence: true, lienRegle: PF.revois(['lecture']),
-          boutonSuivant: false, boutonPasser: false, sansPoints: true,
+          boutonSuivant: false, boutonSolution: false, sansPoints: true,
           onErreur() { api.compter(); },
           onFini(tot, max, info) { Tval = info.valeur; remplirFrequence(info.valeur); api.reussi(true); },
         });
