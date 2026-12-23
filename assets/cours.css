@@ -96,6 +96,7 @@
 .crs-sci { display: inline-flex; align-items: flex-start; flex-wrap: nowrap; gap: 3px; max-width: 100%; }
 .crs-sci .crs-champ-box.petit .crs-champ { width: 74px; }
 .crs-x10 { font-size: 1.15rem; font-weight: 800; align-self: center; white-space: nowrap; }
+.crs-valeur-sci { padding-top: 14px; }   /* place de l'exposant surélevé, sous la question */
 .crs-exposant { margin-top: -16px; }
 .crs-exposant .crs-champ { width: 58px; font-size: 16px; padding: 6px 4px; }
 .crs-exposant .crs-pm { width: 30px; height: 34px; font-size: .95rem; }

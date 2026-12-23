@@ -87,6 +87,10 @@ body { font-family: var(--font-sans); }
 .verif-msg { margin-top: 8px; font-weight: 700; }
 
 /* ---------- Schéma illustratif (cours) ---------- */
+/* égalité avec une fraction : jamais coupée en fin de ligne */
+.pt-insec { white-space: nowrap; }
+/* tableau « grandeur, unité, relation » : les textes passent à la ligne sur téléphone */
+@media (max-width: 480px) { .crs-tab.pt-tab-unites th, .crs-tab.pt-tab-unites td { white-space: normal; } }
 .pt-diagram { width: 100%; max-width: 300px; height: auto; display: block; margin: 14px auto; }
 
 /* ---------- Tableau de proportionnalité (même présentation que .crs-tab, voir la charte) ---------- */

@@ -735,7 +735,7 @@
             return { diag: `Calcule ${prodTxt}, calculatrice en degrés.` };
           },
           remplir(i) { i.value = sig(P, 3).replace(/\s/g, ''); prodEleve = +P.toPrecision(3); },
-          solution: () => `${prodTxt} ${P === 0 ? '=' : '≈'} <b>${sig(P, 3)}</b>`,
+          solution: () => `${prodTxt} ${P === 0 ? '=' : '≈'} <b>${sig(P, 3)}</b>`,
         });
       }
       const prodVu = () => sig(prodEleve != null ? prodEleve : P, 3);
@@ -772,7 +772,7 @@
           return { diag: `Calcule ${f2(nA)} × sin(${angTxt(aC, c.dec)}°) ÷ ${f2(nB)}, calculatrice en degrés.` };
         },
         remplir(i) { i.value = sig(sinX, 3).replace(/\s/g, ''); sinEleve = +sinX.toPrecision(3); },
-        solution: `sin(${iHTML(symX)}) = ${fracNum} ${sinX === 0 ? '=' : '≈'} <b>${sig(sinX, 3)}</b>`,
+        solution: `sin(${iHTML(symX)}) = ${fracNum} ${sinX === 0 ? '=' : '≈'} <b>${sig(sinX, 3)}</b>`,
       });
       const tol = csA >= 3 ? 0.06 : 0.6;
       parties.push({
@@ -797,7 +797,7 @@
           return { diag: `Calcule Arcsin(${sig(sinX, 3)}) : touche sin<sup>−1</sup> de la calculatrice, en degrés.` };
         },
         remplir(i) { i.value = ang(X, csA).replace(/\s/g, ''); },
-        solution: `${iHTML(symX)} = Arcsin(${sig(sinX, 3)}) ${X === 0 ? '=' : '≈'} <b>${ang(X, csA)}°</b>`,
+        solution: `${iHTML(symX)} = Arcsin(${sig(sinX, 3)}) ${X === 0 ? '=' : '≈'} <b>${ang(X, csA)}°</b>`,
       });
       return parties;
     }

@@ -152,15 +152,17 @@
      murs = [{ v, nom, couleur }] ; x = position actuelle du curseur
      ============================================================ */
   function frise(el, murs, x, mode) {
-    const W = 560, H = 150, g = 26, d = 30, y = 86;
+    // largeur du dessin : celle de la page (textes lisibles sur téléphone)
+    const W = Math.max(290, Math.min(560, el.clientWidth || 560)), etroit = W < 460, H = 150, g = 26, d = 30, y = 86;
     const vmax = Math.max(...murs.map(m => m.v));
     const pas = pasAxe(vmax * 1.25);
     const XM = Math.ceil(vmax * 1.2 / pas) * pas;
     const X = v => g + v / XM * (W - g - d);
     let s = `<line x1="${g}" x2="${W - d + 10}" y1="${y}" y2="${y}" stroke="#16181d" stroke-width="2"/><path d="M${W - d + 16},${y} l-9,-5 v10 z" fill="#16181d"/>`;
-    for (let v = 0; v <= XM + 1e-9; v += pas) {
+    for (let v = 0, i = 0; v <= XM + 1e-9; v += pas, i++) {
       s += `<line x1="${X(v)}" x2="${X(v)}" y1="${y - 5}" y2="${y + 5}" stroke="#16181d" stroke-width="2"/>` +
-        `<text x="${X(v)}" y="${y + 22}" font-size="13" text-anchor="middle">${texteSVG(v, mode)}</text>`;
+        // écran étroit et puissances de 10 : une valeur sur deux
+        (etroit && mode === 'puissance' && i % 2 ? '' : `<text x="${X(v)}" y="${y + 22}" font-size="${etroit && mode === 'puissance' ? 11 : 13}" text-anchor="middle">${texteSVG(v, mode)}</text>`);
     }
     s += `<text x="${W - d + 14}" y="${y + 42}" font-size="13" font-weight="700" text-anchor="end">avancement x</text>`;
     // murs : la plus petite valeur en premier pour que les étiquettes ne se chevauchent pas
@@ -415,7 +417,7 @@
       juste: (ex, k, w) => { const v = w.valeur(); return v.signe === ex.k.signe(k) && v.coef === ex.cfg.c[k]; },
       solution: (ex, k, w) => w.fixer({ signe: ex.k.signe(k), coef: ex.cfg.c[k] }),
       texte: (ex, k, w) => { const v = w.valeur(); return `${fmt(ex.cfg.n0[k], ex.cfg.mode)} ${v.signe || '?'} ${coefX(v.coef)}x`; },
-      aide: () => "Pour un réactif : n initial <b>−</b> nombre stœchiométrique × x. Pour un produit : n initial <b>+</b> nombre stœchiométrique × x.",
+      aide: () => "Pour un réactif : n initial <b>−</b> nombre stœchiométrique × x. Pour un produit : n initial <b>+</b> nombre stœchiométrique × x.",
     },
     hyp: {
       titre: 'Les deux hypothèses',
@@ -425,12 +427,12 @@
       },
       juste: (ex, k, w) => egal(w.valeur(), ex.k.xm[k]),
       solution: (ex, k, w) => w.fixer(ex.k.xm[k]),
-      aide: () => "Si ce réactif est limitant, il est épuisé : n initial − nombre stœchiométrique × x<sub>max</sub> = 0, donc x<sub>max</sub> = n initial ÷ nombre stœchiométrique.",
+      aide: () => "Si ce réactif est limitant, il est épuisé : n initial − nombre stœchiométrique × x<sub>max</sub> = 0, donc x<sub>max</sub> = n initial ÷ nombre stœchiométrique.",
     },
     ratio: {
       // sansFormule : la formule n'est plus rappelée (fin de l'entraînement du module 7)
-      titre: ex => (ex.cfg.sansFormule ? 'Pour chaque réactif : valeur de x pour laquelle il serait épuisé' : 'Pour chaque réactif : n<sub>i</sub> ÷ nombre stœchiométrique'),
-      consigne: g => g ? 'Calcule, pour chaque réactif, sa quantité initiale divisée par son nombre stœchiométrique.' : 'Rapports n<sub>i</sub> ÷ nombre stœchiométrique',
+      titre: ex => (ex.cfg.sansFormule ? 'Pour chaque réactif : valeur de x pour laquelle il serait épuisé' : 'Pour chaque réactif : n<sub>i</sub> ÷ nombre stœchiométrique'),
+      consigne: g => g ? 'Calcule, pour chaque réactif, sa quantité initiale divisée par son nombre stœchiométrique.' : 'Rapports n<sub>i</sub> ÷ nombre stœchiométrique',
       saisies(ex) {
         return ex.cfg.r.map((f, k) => ({ lab: fH(f), w: champ(ex.cfg.mode, { label: 'rapport pour ' + f }), ratio: true }));
       },
@@ -459,7 +461,7 @@
       juste: (ex, k, w) => egal(w.valeur(), ex.k.nf[k]),
       solution: (ex, k, w) => w.fixer(ex.k.nf[k]),
       texte: (ex, k, w) => (w.vide && w.vide() ? '…' : isFinite(w.valeur()) ? fmt(w.valeur(), ex.cfg.mode) : '?'),
-      aide: () => "Réactif : n final = n initial − nombre stœchiométrique × x<sub>max</sub>. Produit : n final = n initial + nombre stœchiométrique × x<sub>max</sub>. Le réactif limitant finit à 0.",
+      aide: () => "Réactif : n final = n initial − nombre stœchiométrique × x<sub>max</sub>. Produit : n final = n initial + nombre stœchiométrique × x<sub>max</sub>. Le réactif limitant finit à 0.",
     },
   };
 
@@ -522,13 +524,13 @@
         const f = c.r[k], n0 = fmt(c.n0[k], c.mode);
         l.innerHTML = `<p class="av-hyp-t">Hypothèse ${k + 1}</p><p class="av-hyp-q">Si ${s.lab} est le réactif limitant :</p>` +
           (c.guide ? `<p class="av-hyp-calc">${n0} − ${coefX(c.c[k])}x<sub>max</sub> = 0</p>` : '') +
-          `<p class="av-hyp-r"><span>x<sub>max</sub> =</span><span data-x="w"></span>${c.unite === 'mol' ? '<span>mol</span>' : ''}</p>`;
+          `<p class="av-hyp-r"><span>x<sub>max</sub> =</span><span class="av-avec-unite"><span data-x="w"></span>${c.unite === 'mol' ? '<span>mol</span>' : ''}</span></p>`;
       } else if (s.ratio) {
-        l.innerHTML = `<p class="av-hyp-q">${s.lab}</p><p class="av-hyp-r"><span>${c.sansFormule ? 'x =' : `n<sub>i</sub> ÷ ${c.c[k]} = ` +
-          (c.guide ? `${fmt(c.n0[k], c.mode)} ÷ ${c.c[k]} = ` : '')}</span><span data-x="w"></span>${c.unite === 'mol' ? '<span>mol</span>' : ''}</p>`;
+        l.innerHTML = `<p class="av-hyp-q">${s.lab}</p><p class="av-hyp-r"><span>${c.sansFormule ? 'x =' : `n<sub>i</sub> ÷ ${c.c[k]} = ` +
+          (c.guide ? `${fmt(c.n0[k], c.mode)} ÷ ${c.c[k]} = ` : '')}</span><span class="av-avec-unite"><span data-x="w"></span>${c.unite === 'mol' ? '<span>mol</span>' : ''}</span></p>`;
       } else if (s.final && c.guide) {
         const k2 = k, sg = this.k.signe(k2);
-        l.innerHTML = `<span class="av-lab">${s.lab}</span><span class="av-calc">${fmt(c.n0[k2], c.mode)} ${sg} ${c.c[k2] > 1 ? c.c[k2] + ' × ' : ''}${fmt(this.k.xmax, c.mode)} =</span><span data-x="w"></span>`;
+        l.innerHTML = `<span class="av-lab">${s.lab}</span><span class="av-calc">${fmt(c.n0[k2], c.mode)} ${sg} ${c.c[k2] > 1 ? c.c[k2] + ' × ' : ''}${fmt(this.k.xmax, c.mode)} =</span><span data-x="w"></span>`;
       } else {
         l.innerHTML = `<span class="av-lab">${s.lab}</span><span data-x="w"></span>`;
       }
@@ -602,7 +604,7 @@
 
   // Phrase d'explication après une étape réussie
   Exercice.prototype.messageReussite = function (id) {
-    const c = this.cfg, k = this.k, u = c.unite === 'mol' ? ' mol' : '';
+    const c = this.cfg, k = this.k, u = c.unite === 'mol' ? ' mol' : '';
     // mélange stœchiométrique : les hypothèses donnent la même valeur
     if (c.r.length > 1 && k.xm.every(x => egal(x, k.xmax))) {
       if (id === 'concl') return ` Les hypothèses donnent la même valeur, x<sub>max</sub> = ${fmt(k.xmax, c.mode)}${u} : <b>${c.r.map(fH).join(' et ')}</b> sont tous les deux limitants, le mélange est stœchiométrique.`;
@@ -695,7 +697,7 @@
       this.saisies[id].forEach((s, j) => {
         let t = E.texte(this, j, s.w);
         if (fige && id === 'final' && c.mode !== 'puissance') {
-          t = (c.n0[j] || k.signe(j) === '−' ? `${fmt(c.n0[j], c.mode)} ${k.signe(j)} ` : '') + `${c.c[j] > 1 ? c.c[j] + ' × ' : ''}${fmt(k.xmax, c.mode)} = <b>${fmt(k.nf[j], c.mode)}</b>`;
+          t = (c.n0[j] || k.signe(j) === '−' ? `${fmt(c.n0[j], c.mode)} ${k.signe(j)} ` : '') + `${c.c[j] > 1 ? c.c[j] + ' × ' : ''}${fmt(k.xmax, c.mode)}<span class="av-egal"> = <b>${fmt(k.nf[j], c.mode)}</b></span>`;
           if (!c.n0[j] && c.c[j] === 1 && k.signe(j) === '+') t = `<b>${fmt(k.nf[j], c.mode)}</b>`;
         }
         this.cases[ligne + '-' + j] = { t, fige: !!fige };
@@ -798,8 +800,8 @@
           const p = compter(erreurs, vue);
           const K = calculer(q);
           ret.innerHTML = vue
-            ? `<div class="callout er-retour"><p><b>Réponse affichée :</b> 0 point. Réactif limitant : ${fH(q.r[K.L])}, x<sub>max</sub> = ${fmt(K.xmax, q.mode)} mol.</p></div>`
-            : `<div class="callout-success er-retour"><p><b class="er-ok">${erreurs ? 'C\'est juste !' : 'Bravo, tout est juste du premier coup !'}</b> +${p} point${p > 1 ? 's' : ''}</p><p>Réactif limitant : ${fH(q.r[K.L])}, x<sub>max</sub> = ${fmt(K.xmax, q.mode)} mol.</p></div>`;
+            ? `<div class="callout er-retour"><p><b>Réponse affichée :</b> 0 point. Réactif limitant : ${fH(q.r[K.L])}, x<sub>max</sub> = ${fmt(K.xmax, q.mode)} mol.</p></div>`
+            : `<div class="callout-success er-retour"><p><b class="er-ok">${erreurs ? 'C\'est juste !' : 'Bravo, tout est juste du premier coup !'}</b> +${p} point${p > 1 ? 's' : ''}</p><p>Réactif limitant : ${fH(q.r[K.L])}, x<sub>max</sub> = ${fmt(K.xmax, q.mode)} mol.</p></div>`;
           suite();
         },
       }));
@@ -822,17 +824,17 @@
     }
     /* ----- Proportions stœchiométriques : quantité du deuxième réactif ----- */
     function enonceProportions(q) {
-      return `On dispose de ${fmt(q.n0[q.g], q.mode)} mol de ${fH(q.r[q.g])}. Quelle quantité de ${fH(q.r[1 - q.g])} faut-il pour que les deux réactifs soient <b>épuisés en même temps</b> ?`;
+      return `On dispose de ${fmt(q.n0[q.g], q.mode)} mol de ${fH(q.r[q.g])}. Quelle quantité de ${fH(q.r[1 - q.g])} faut-il pour que les deux réactifs soient <b>épuisés en même temps</b> ?`;
     }
     function questionProportions(zone, q) {
       const g = q.g, o = 1 - g, F = v => fmt(v, q.mode), v0 = q.n0[g], v = q.n0[o], cg = q.c[g], co = q.c[o];
       const w = champ(q.mode, { label: 'quantité de ' + q.r[o], onChange: () => { ret.innerHTML = ''; } });
-      zone.innerHTML = `<div class="av-saisies"><div class="av-saisie"><span class="av-lab">n(${fH(q.r[o])}) =</span><span data-x="w"></span><span>mol</span></div></div><div data-x="retour"></div>
+      zone.innerHTML = `<div class="av-saisies"><div class="av-saisie"><span class="av-lab">n(${fH(q.r[o])}) =</span><span class="av-avec-unite"><span data-x="w"></span><span>mol</span></span></div></div><div data-x="retour"></div>
         <div class="er-actions" data-x="actions"><button type="button" class="btn-primary" data-x="valider">Valider</button><button type="button" class="btn-secondary" data-x="voir">Afficher la réponse</button></div>`;
       zone.querySelector('[data-x="w"]').replaceWith(w.el);
       const ret = zone.querySelector('[data-x="retour"]');
       let erreurs = 0;
-      const solution = `<p class="crs-calc">${fH(q.r[g])} : ${F(v0)}${cg > 1 ? ` ÷ ${cg} = ${F(v0 / cg)}` : ''} mol<br>${fH(q.r[o])} : ${co > 1 ? `${co} × ${F(v0 / cg)} = ` : ''}<b>${F(v)} mol</b></p><p>Les deux réactifs sont dans les proportions stœchiométriques.</p>`;
+      const solution = `<p class="crs-calc">${fH(q.r[g])} : ${F(v0)}${cg > 1 ? ` ÷ ${cg} = ${F(v0 / cg)}` : ''} mol<br>${fH(q.r[o])} : ${co > 1 ? `${co} × ${F(v0 / cg)} = ` : ''}<b>${F(v)} mol</b></p><p>Les deux réactifs sont dans les proportions stœchiométriques.</p>`;
       const diag = x => (egal(x, v0) ? `Les nombres stœchiométriques sont différents (${cg} et ${co}) : il ne faut pas la même quantité des deux réactifs.`
         : egal(x, v0 * cg / co) ? 'Tu as inversé les nombres stœchiométriques.'
           : `Divise ${F(v0)} par le nombre stœchiométrique de ${fH(q.r[g])} (${cg}), puis multiplie par celui de ${fH(q.r[o])} (${co}).`);
@@ -855,7 +857,7 @@
       };
     }
     function enonce(q) {
-      return `On mélange ${liste(q.r.map((f, k) => `${fmt(q.n0[k], q.mode)} mol de ${fH(f)}`))}. Complète le tableau d'avancement.`;
+      return `On mélange ${liste(q.r.map((f, k) => `${fmt(q.n0[k], q.mode)} mol de ${fH(f)}`))}. Complète le tableau d'avancement.`;
     }
     function fin() {
       const max = qs.length * 2, pct = Math.round(score / max * 100);
@@ -899,7 +901,7 @@
     if (mode === 'puissance') return `<b>${fmt(K.nf[j], mode)}</b>`;
     if (!q.n0[j] && q.c[j] === 1 && K.signe(j) === '+') return `<b>${fmt(K.nf[j], mode)}</b>`;
     return (q.n0[j] || K.signe(j) === '−' ? `${fmt(q.n0[j], mode)} ${K.signe(j)} ` : '') +
-      `${q.c[j] > 1 ? q.c[j] + ' × ' : ''}${fmt(K.xmax, mode)} = <b>${fmt(K.nf[j], mode)}</b>`;
+      `${q.c[j] > 1 ? q.c[j] + ' × ' : ''}${fmt(K.xmax, mode)}<span class="av-egal"> = <b>${fmt(K.nf[j], mode)}</b></span>`;
   }
 
   // Tableau d'avancement complet, déjà rempli (exemple traité)
@@ -911,14 +913,14 @@
     let corps = `<tr><td class="etat">initial</td><td class="x">0</td>${K.esp.map((_, j) => `<td>${f(q.n0[j])}</td>`).join('')}</tr>`;
     if (o.pont) corps += `<tr class="pont"><td class="etat">à chaque fois</td><td class="x">+1</td>${K.esp.map((s, j) => `<td>${K.signe(j)}${q.c[j]} ${fH(s)}</td>`).join('')}</tr>`;
     corps += `<tr><td class="etat">en cours</td><td class="x">x</td>${K.esp.map((_, j) => `<td>${f(q.n0[j])} ${K.signe(j)} ${coefX(q.c[j])}x</td>`).join('')}</tr>`;
-    corps += `<tr class="final"><td class="etat">final</td><td class="x">x<sub>max</sub> = ${f(K.xmax)}</td>${K.esp.map((_, j) => `<td>${caseFinale(q, K, j, mode)}</td>`).join('')}</tr>`;
+    corps += `<tr class="final"><td class="etat">final</td><td class="x">x<sub>max</sub><span class="av-egal"> = ${f(K.xmax)}</span></td>${K.esp.map((_, j) => `<td>${caseFinale(q, K, j, mode)}</td>`).join('')}</tr>`;
     return `<div class="av-tab-wrap"><table class="av-tab"><thead>${tete}</thead><tbody>${corps}</tbody></table>` +
       `<p class="av-tab-unite">en ${o.unite === 'mol' ? 'mol' : 'nombre de molécules'}</p></div>`;
   }
 
   // Bilan d'un tableau : réactif limitant, x_max et état final (solution d'un « À toi »)
   function bilanHTML(q, mode, unite) {
-    const K = calculer(q), u = unite === 'mol' ? ' mol' : '';
+    const K = calculer(q), u = unite === 'mol' ? ' mol' : '';
     return `<p>Réactif limitant : <b>${fH(q.r[K.L])}</b> ; x<sub>max</sub> = ${fmt(K.xmax, mode)}${u}.</p>` +
       `<p>État final : ${K.esp.map((s, j) => `${fH(s)} : ${fmt(K.nf[j], mode)}`).join(' ; ')}${unite === 'mol' ? ' (en mol)' : ' (en molécules)'}.</p>`;
   }
@@ -956,7 +958,7 @@
         const ws = cfg.champs.map(ch => {
           const l = document.createElement('div');
           l.className = 'av-saisie';
-          l.innerHTML = `${ch.lab ? `<span class="av-lab">${ch.lab}</span>` : ''}<span data-x="w"></span>${ch.unite ? `<span class="av-unite">${ch.unite}</span>` : ''}`;
+          l.innerHTML = `${ch.lab ? `<span class="av-lab">${ch.lab}</span>` : ''}<span class="av-avec-unite"><span data-x="w"></span>${ch.unite ? `<span class="av-unite">${ch.unite}</span>` : ''}</span>`;
           const w = champ(cfg.mode, { label: ch.aria || 'valeur', onChange: () => api.effacer() });
           l.querySelector('[data-x="w"]').replaceWith(w.el);
           box.appendChild(l);
@@ -994,19 +996,19 @@
   /* ---------- Diagnostics des erreurs fréquentes (cours en mol) ----------
      mode : 'decimal' ou 'puissance' (écriture des nombres) */
   const puiss10 = r => isFinite(r) && r > 0 && Math.abs(Math.log10(r) - Math.round(Math.log10(r))) < 1e-6 && Math.round(Math.log10(r)) !== 0;
-  const fois = c => (c > 1 ? c + ' × ' : '');
+  const fois = c => (c > 1 ? c + ' × ' : '');
   // Rapport n_initial ÷ nombre stœchiométrique (x_max si ce réactif est limitant)
   function diagRapport(v, n, c, f, mode) {
     const N = fmt(n, mode);
-    if (c > 1 && egal(v, n)) return `Tu as oublié de diviser par le nombre stœchiométrique de ${fH(f)} : ${N} ÷ ${c}.`;
-    if (c > 1 && egal(v, n * c)) return `Tu as multiplié par ${c} au lieu de diviser : ${N} ÷ ${c}.`;
-    if (egal(v, c / n)) return `Tu as calculé ${c} ÷ ${N}. C'est la quantité qu'on divise par le nombre stœchiométrique : ${N} ÷ ${c}.`;
-    if (mode === 'puissance' && puiss10(v / (n / c))) return 'Le nombre devant est juste, mais pas la puissance de 10. Si le nombre devant devient plus petit que 1, l\'exposant diminue de 1 : 0,50 × 10<sup>−2</sup> = 5,0 × 10<sup>−3</sup>.';
-    return `Pour ${fH(f)} : ${N} ÷ ${c}.`;
+    if (c > 1 && egal(v, n)) return `Tu as oublié de diviser par le nombre stœchiométrique de ${fH(f)} : ${N} ÷ ${c}.`;
+    if (c > 1 && egal(v, n * c)) return `Tu as multiplié par ${c} au lieu de diviser : ${N} ÷ ${c}.`;
+    if (egal(v, c / n)) return `Tu as calculé ${c} ÷ ${N}. C'est la quantité qu'on divise par le nombre stœchiométrique : ${N} ÷ ${c}.`;
+    if (mode === 'puissance' && puiss10(v / (n / c))) return 'Le nombre devant est juste, mais pas la puissance de 10. Si le nombre devant devient plus petit que 1, l\'exposant diminue de 1 : 0,50 × 10<sup>−2</sup> = 5,0 × 10<sup>−3</sup>.';
+    return `Pour ${fH(f)} : ${N} ÷ ${c}.`;
   }
   // Mauvais choix du réactif limitant k : la plus petite valeur de n ÷ c, pas la plus petite quantité
   function diagChoixLimitant(q, k, mode) {
-    const K = calculer(q), L = K.L, r = j => `${fH(q.r[j])} : ${fmt(q.n0[j], mode)} ÷ ${q.c[j]} = ${fmt(K.xm[j], mode)}`;
+    const K = calculer(q), L = K.L, r = j => `${fH(q.r[j])} : ${fmt(q.n0[j], mode)} ÷ ${q.c[j]} = ${fmt(K.xm[j], mode)}`;
     return (q.n0[k] < q.n0[L] ? `${fH(q.r[k])} est le moins abondant au départ, mais il faut tenir compte des nombres stœchiométriques. ` : '') +
       `${r(k)} ; ${r(L)}. La réaction s'arrête au premier réactif épuisé : c'est la plus petite valeur qui compte.`;
   }
@@ -1018,12 +1020,12 @@
     if (i < 0) return '';
     const k = ks[i], v = vs[i], s = K.esp[k], c = q.c[k];
     if (k >= nR) {
-      if (c > 1 && egal(v, K.xmax)) return `${fH(s)} : tu as oublié le nombre stœchiométrique, ${c} × ${X}.`;
+      if (c > 1 && egal(v, K.xmax)) return `${fH(s)} : tu as oublié le nombre stœchiométrique, ${c} × ${X}.`;
       if (egal(v, -c * K.xmax)) return `${fH(s)} est un produit : sa quantité augmente, 0 + ${fois(c)}${X}.`;
       return `${fH(s)} est un produit : n<sub>final</sub> = 0 + ${fois(c)}${X}.`;
     }
     if (k === K.L) return `${fH(s)} est le réactif limitant : il est entièrement consommé, ${f(q.n0[k])} − ${fois(c)}${X} = 0.`;
-    if (c > 1 && egal(v, q.n0[k] - K.xmax)) return `${fH(s)} : tu as oublié le nombre stœchiométrique. Il en disparaît ${c} × ${X} = ${f(c * K.xmax)}.`;
+    if (c > 1 && egal(v, q.n0[k] - K.xmax)) return `${fH(s)} : tu as oublié le nombre stœchiométrique. Il en disparaît ${c} × ${X} = ${f(c * K.xmax)}.`;
     if (egal(v, q.n0[k] + c * K.xmax)) return `${fH(s)} est un réactif : sa quantité diminue. On retire ${fois(c)}${X}.`;
     if (egal(v, 0)) return `${fH(s)} est en excès : il en reste à la fin.`;
     return `${fH(s)} : ${f(q.n0[k])} − ${fois(c)}${X}${mode === 'puissance' ? ' (écris les deux nombres avec le même exposant pour soustraire)' : ''}.`;
@@ -1031,12 +1033,12 @@
   // Calculs détaillés (solutions) : rapports n ÷ c, puis état final
   function calculsRapports(q, mode) {
     const K = calculer(q);
-    return `<p class="crs-calc">${q.r.map((s, k) => `${fH(s)} : ${fmt(q.n0[k], mode)} ÷ ${q.c[k]} = <span class="c">${fmt(K.xm[k], mode)} mol</span>`).join('<br>')}</p>`;
+    return `<p class="crs-calc">${q.r.map((s, k) => `${fH(s)} : ${fmt(q.n0[k], mode)} ÷ ${q.c[k]} = <span class="c">${fmt(K.xm[k], mode)} mol</span>`).join('<br>')}</p>`;
   }
   function calculsFinal(q, mode, ks) {
     const K = calculer(q), nR = q.r.length, X = fmt(K.xmax, mode);
     ks = ks || K.esp.map((_, j) => j);
-    return `<p class="crs-calc">${ks.map(k => `${fH(K.esp[k])} : ${k < nR ? fmt(q.n0[k], mode) + ' − ' : '0 + '}${fois(q.c[k])}${X} = <span class="c">${fmt(K.nf[k], mode)} mol</span>`).join('<br>')}</p>`;
+    return `<p class="crs-calc">${ks.map(k => `${fH(K.esp[k])} : ${k < nR ? fmt(q.n0[k], mode) + ' − ' : '0 + '}${fois(q.c[k])}${X}${mode === 'puissance' ? '<br>' : ' '}= <span class="c">${fmt(K.nf[k], mode)} mol</span>`).join('<br>')}</p>`;
   }
 
   /* ---------- Parties d'« À toi » toutes faites (cours en mol) ---------- */
@@ -1057,7 +1059,7 @@
     q.r.forEach((_, k) => { if (k !== K.L) indices[k] = diagChoixLimitant(q, k, mode); });
     return { type: 'choix', q: 'Quel est le réactif limitant ?', melanger: false,
       options: q.r.map((s, k) => ({ id: k, label: fH(s) })), bonne: K.L, indices,
-      solution: `<p>La plus petite valeur est x<sub>max</sub> = ${fmt(K.xmax, mode)} mol : <b>${fH(q.r[K.L])}</b> est le réactif limitant.</p>` };
+      solution: `<p>La plus petite valeur est x<sub>max</sub> = ${fmt(K.xmax, mode)} mol : <b>${fH(q.r[K.L])}</b> est le réactif limitant.</p>` };
   }
   // Quantités à l'état final (ks : espèces demandées, toutes par défaut)
   function partieFinal(q, mode, question, ks) {
@@ -1079,13 +1081,13 @@
       parties: [{ nom: 'Des molécules aux moles', cours: 'module_3' }] },
     { n: 4, titre: 'Entraînement : tableaux en mol', desc: 'Seconde · 10 questions notées sur 20 : tableaux d\'avancement, proportions stœchiométriques',
       parties: [{ nom: 'Entraînement : tableaux en mol', entrainement: 'module_4' }] },
-    { n: 5, titre: 'Avec des puissances de 10', desc: 'Première · quantités comme 6,0 × 10<sup>−3</sup> mol, réactions entre ions', fiche: 'fiche_5',
+    { n: 5, titre: 'Avec des puissances de 10', desc: 'Première · quantités comme 6,0 × 10<sup>−3</sup> mol, réactions entre ions', fiche: 'fiche_5',
       parties: [{ nom: 'Avec des puissances de 10', cours: 'module_5' }] },
     { n: 6, titre: 'Entraînement : puissances de 10', desc: 'Première · 10 questions notées sur 20 : tableaux avec des puissances de 10',
       parties: [{ nom: 'Entraînement : puissances de 10', entrainement: 'module_6' }] },
-    { n: 7, titre: 'Aller plus loin : sans tableau', desc: 'Première · n<sub>initial</sub> ÷ nombre stœchiométrique, puis l\'état final', fiche: 'fiche_7',
+    { n: 7, titre: 'Aller plus loin : sans tableau', desc: 'Première · n<sub>initial</sub> ÷ nombre stœchiométrique, puis l\'état final', fiche: 'fiche_7',
       parties: [{ nom: 'Sans tableau', cours: 'module_7', entrainement: 'module_7_entrainement' }] },
-    { n: 8, titre: 'Exercices : masses et solutions', desc: 'Première · quantités initiales à calculer (n = m / M, n = C × V), puis masse ou concentration finale',
+    { n: 8, titre: 'Exercices : masses et solutions', desc: 'Première · quantités initiales à calculer (n = m / M, n = C × V), puis masse ou concentration finale',
       exercices: 'module_8', exNom: 'Exercices : masses et solutions', nbEx: 5 },
   ];
   window.SOM.init({ nom: 'Avancement d\'une réaction', id: 'avancement-reaction', cleEx: 'avancement-reaction-exercices', plan: PLAN });

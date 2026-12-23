@@ -61,9 +61,9 @@ function etape1(c) {
   c.aToi(carte, [
     qcmGraphe('La course de VTC', `<p>Voici le graphique du prix d'une course de VTC en fonction de la distance parcourue (prise en charge + prix au km) :</p>
         ${ptGraphSvg({ xMax: 10, yMax: 9, xLabel: 'd (km)', yLabel: 'prix (€)', k: 0.6, intercept: 2.5, showPoints: false })}`, 'aff',
-      { oui: 'C\'est bien une droite, mais elle ne passe pas par l\'origine : à 0 km, le prix vaut déjà 2,50 € (la prise en charge).',
+      { oui: 'C\'est bien une droite, mais elle ne passe pas par l\'origine : à 0 km, le prix vaut déjà 2,50 € (la prise en charge).',
         aut: 'C\'est une droite qui ne passe pas par l\'origine : c\'est justement une situation affine.' },
-      '<p>Droite qui ne passe pas par l\'origine : situation <b>affine</b> (prix = prise en charge + prix au km × distance).</p>'),
+      '<p>Droite qui ne passe pas par l\'origine : situation <b>affine</b> (prix = prise en charge + prix au km × distance).</p>'),
     qcmGraphe('Le ressort', `<p>Allongement ℓ d'un ressort en fonction de la masse m suspendue :</p>
         ${ptGraphSvg({ xMax: 200, yMax: 8, nx: 4, ny: 4, xLabel: 'm (g)', yLabel: 'ℓ (cm)', k: kR, intercept: 0, showPoints: false })}`, 'oui',
       { aff: 'La droite passe par l\'origine (0 ; 0) : il n\'y a pas de valeur de départ, ce n\'est pas une situation affine.',
@@ -89,13 +89,13 @@ function etape2(c) {
     ${exemple(`<p>Masse m (kg) d'une huile en fonction du volume V (L) :</p>
       ${ptGraphSvg({ xMax: 8, yMax: 8, nx: 4, ny: 4, xLabel: 'V (L)', yLabel: 'm (kg)', k: 0.75, intercept: 0, showPoints: true, pointA: [0, 0], pointB: [8, 6] })}
       <p>Le point B a pour coordonnées (8 ; 6).</p>
-      <p class="crs-calc">ρ = ${fr('6', '8')} = <span class="c">0,75 kg/L</span></p>`)}`);
+      <p class="crs-calc">ρ = ${fr('6', '8')} = <span class="c">0,75 kg/L</span></p>`)}`);
   // le mouvement de l'ancien cours : B (6 s ; 15 m)
   const E = [
-    { id: 'numG', label: '15 m', valeur: 15, unite: 'm' },
-    { id: 'denG', label: '6 s', valeur: 6, unite: 's' },
-    { id: 'x1', label: '8 s', valeur: 8, unite: 's', indice: '« 8 s » est la plus grande valeur de l\'axe des temps, pas l\'abscisse du point B : lis-la sur le quadrillage, juste sous B.' },
-    { id: 'x2', label: '20 m', valeur: 20, unite: 'm', indice: '« 20 m » est la plus grande valeur de l\'axe des distances, pas l\'ordonnée du point B : lis-la sur le quadrillage, à gauche de B.' },
+    { id: 'numG', label: '15 m', valeur: 15, unite: 'm' },
+    { id: 'denG', label: '6 s', valeur: 6, unite: 's' },
+    { id: 'x1', label: '8 s', valeur: 8, unite: 's', indice: '« 8 s » est la plus grande valeur de l\'axe des temps, pas l\'abscisse du point B : lis-la sur le quadrillage, juste sous B.' },
+    { id: 'x2', label: '20 m', valeur: 20, unite: 'm', indice: '« 20 m » est la plus grande valeur de l\'axe des distances, pas l\'ordonnée du point B : lis-la sur le quadrillage, à gauche de B.' },
   ];
   // conducteur ohmique : R tirée au hasard, B sur le quadrillage
   const R = hasard([20, 25, 40, 50]), IB = 0.3, UB = Math.round(R * IB * 10) / 10;
@@ -113,10 +113,10 @@ function etape2(c) {
             if (p) return p.indice;
             return 'La vitesse est v = d / t : l\'ordonnée de B (la distance) au numérateur, son abscisse (la durée) au dénominateur.';
           },
-          solution: `<p>B a pour coordonnées (6 s ; 15 m) : v = ${fr('15 m', '6 s')}.</p>` }),
+          solution: `<p>B a pour coordonnées (6 s ; 15 m) : <span class="pt-insec">v = ${fr('15 m', '6 s')}</span>.</p>` }),
         { type: 'nombre', q: 'Quelle est la vitesse ?', label: 'v =', unite: 'm/s', valeur: 2.5, signe: false,
           diag: v => (proche(v, 6 / 15) ? 'Tu as calculé t / d. La vitesse est v = d / t.' : proche(v, 15 / 8) || proche(v, 20 / 6) || proche(v, 20 / 8) ? 'Lis bien les coordonnées du point B (pas les valeurs au bout des axes) : B (6 ; 15).' : 'v = 15 / 6.'),
-          solution: `<p class="crs-calc">v = ${fr('15', '6')} = <span class="c">2,5 m/s</span></p>` },
+          solution: `<p class="crs-calc">v = ${fr('15', '6')} = <span class="c">2,5 m/s</span></p>` },
       ] },
     { titre: 'La résistance',
       enonce: `<p>Tension U aux bornes d'un conducteur ohmique en fonction de l'intensité I du courant qui le traverse :</p>
@@ -126,12 +126,12 @@ function etape2(c) {
           champs: [{ label: 'I<sub>B</sub> =', valeur: IB, unite: 'A', signe: false }, { label: 'U<sub>B</sub> =', valeur: UB, unite: 'V', signe: false }],
           diag: vs => (proche(vs[0], UB) && proche(vs[1], IB) ? 'Tu as inversé les coordonnées : l\'abscisse I<sub>B</sub> se lit sur l\'axe horizontal, l\'ordonnée U<sub>B</sub> sur l\'axe vertical.'
             : 'Depuis B, descends verticalement jusqu\'à l\'axe des I, puis va horizontalement jusqu\'à l\'axe des U (les pointillés t\'aident).'),
-          solution: `<p>B (${fmt(IB)} A ; ${fmt(UB)} V).</p>` },
+          solution: `<p>B (${fmt(IB)} A ; ${fmt(UB)} V).</p>` },
         { type: 'nombre', q: 'Calcule le coefficient : la résistance R.', label: 'R =', unite: 'Ω', valeur: R, signe: false,
           diag: v => (proche(v, IB / UB) ? 'Tu as calculé I / U. Le coefficient est R = U / I (en V/A = Ω) : l\'ordonnée divisée par l\'abscisse.'
             : proche(v, IB * UB) ? 'Le coefficient est un <b>quotient</b> : R = U<sub>B</sub> / I<sub>B</sub>.'
             : `R = U<sub>B</sub> / I<sub>B</sub> = ${fmt(UB)} / ${fmt(IB)}.`),
-          solution: `<p class="crs-calc">R = ${fr(fmt(UB), fmt(IB))} = <span class="c">${R} Ω</span></p>` },
+          solution: `<p class="crs-calc">R = ${fr(fmt(UB), fmt(IB))} = <span class="c">${R} Ω</span></p>` },
       ] },
   ]);
   return carte;
@@ -147,7 +147,7 @@ function etape3(c) {
     </div>
     ${exemple(`<p>Sur la même droite que l'huile, avec A (2 ; 1,5) et B (8 ; 6) :</p>
       ${ptGraphSvg({ xMax: 8, yMax: 8, nx: 4, ny: 4, xLabel: 'V (L)', yLabel: 'm (kg)', k: 0.75, intercept: 0, showPoints: true, pointA: [2, 1.5], pointB: [8, 6] })}
-      <p class="crs-calc">k = ${fr('6 − 1,5', '8 − 2')} = ${fr('4,5', '6')} = <span class="c">0,75 kg/L</span></p>
+      <p class="crs-calc">k = ${fr('6 − 1,5', '8 − 2')} = ${fr('4,5', '6')} = <span class="c">0,75 kg/L</span></p>
       <p>On retrouve le même résultat qu'avec l'origine.</p>`)}`);
   // un liquide : ρ tirée au hasard, A et B sur le quadrillage
   const rho = hasard([0.8, 1.2, 1.5]), xA = 20, xB = 80, yA = Math.round(rho * xA * 10) / 10, yB = Math.round(rho * xB * 10) / 10;
@@ -163,11 +163,11 @@ function etape3(c) {
           diag: vs => (proche(vs[0], yB - yA) && proche(vs[1], xB - xA) ? 'Tu as inversé : la variation du volume se lit sur l\'axe horizontal, celle de la masse sur l\'axe vertical.'
             : proche(vs[0], xB) || proche(vs[1], yB) ? 'Ce sont les coordonnées de B. La variation, c\'est la différence entre B et A : on enlève les coordonnées de A.'
             : 'Lis les coordonnées de A et de B sur le quadrillage, puis fais les différences B − A.'),
-          solution: `<p>A (${xA} ; ${fmt(yA)}) et B (${xB} ; ${fmt(yB)}) : ${xB} − ${xA} = ${xB - xA} mL et ${fmt(yB)} − ${fmt(yA)} = ${fmt(yB - yA)} g.</p>` },
+          solution: `<p>A (${xA} ; ${fmt(yA)}) et B (${xB} ; ${fmt(yB)}) : ${xB} − ${xA} = ${xB - xA} mL et ${fmt(yB)} − ${fmt(yA)} = ${fmt(yB - yA)} g.</p>` },
         { type: 'nombre', q: 'Calcule le coefficient : la masse volumique ρ.', label: 'ρ =', unite: 'g/mL', valeur: rho, signe: false,
           diag: x => (proche(x, (xB - xA) / (yB - yA)) ? 'Tu as inversé : k = (variation de m) / (variation de V), l\'ordonnée au numérateur.'
-            : `ρ = ${fr(`m<sub>B</sub> − m<sub>A</sub>`, `V<sub>B</sub> − V<sub>A</sub>`)} = ${fmt(yB - yA)} / ${xB - xA}.`),
-          solution: `<p class="crs-calc">ρ = ${fr(fmt(yB - yA), xB - xA)} = <span class="c">${fmt(rho)} g/mL</span></p>` },
+            : `<span class="pt-insec">ρ = ${fr(`m<sub>B</sub> − m<sub>A</sub>`, `V<sub>B</sub> − V<sub>A</sub>`)}</span> = ${fmt(yB - yA)} / ${xB - xA}.`),
+          solution: `<p class="crs-calc">ρ = ${fr(fmt(yB - yA), xB - xA)} = <span class="c">${fmt(rho)} g/mL</span></p>` },
       ] },
     { titre: 'Sans l\'origine',
       enonce: `<p>Distance d parcourue par un mobile en fonction de la durée t ; l'origine n'est pas visible sur ce graphique :</p>
@@ -176,7 +176,7 @@ function etape3(c) {
         diag: x => (proche(x, (tB - tA) / (dB - dA)) ? 'Tu as inversé : v = (d<sub>B</sub> − d<sub>A</sub>) / (t<sub>B</sub> − t<sub>A</sub>), la variation de la distance au numérateur.'
           : proche(x, dB - dA) ? `C'est la variation de la distance : divise-la par la variation de la durée (t<sub>B</sub> − t<sub>A</sub>).`
           : 'Lis A et B sur le quadrillage, puis v = (d<sub>B</sub> − d<sub>A</sub>) / (t<sub>B</sub> − t<sub>A</sub>).'),
-        solution: `<p>A (${tA} s ; ${dA} m) et B (${tB} s ; ${dB} m) :</p><p class="crs-calc">v = ${fr(`${dB} − ${dA}`, `${tB} − ${tA}`)} = ${fr(dB - dA, tB - tA)} = <span class="c">${v} m/s</span></p>` }] },
+        solution: `<p>A (${tA} s ; ${dA} m) et B (${tB} s ; ${dB} m) :</p><p class="crs-calc">v = ${fr(`${dB} − ${dA}`, `${tB} − ${tA}`)} = ${fr(dB - dA, tB - tA)} = <span class="c">${v} m/s</span></p>` }] },
   ]);
   return carte;
 }
@@ -185,7 +185,7 @@ function etape3(c) {
 function aRetenir(c) {
   const carte = c.carte('À retenir');
   c.ajouter(carte, `<div class="cle"><p><b class="cle-titre">Reconnaître.</b> Proportionnalité directe ⇔ le graphique est une <b>droite qui passe par l'origine</b>. Droite qui n'y passe pas : situation affine ; courbe : pas de proportionnalité.</p></div>
-    <div class="cle"><p><b class="cle-titre">Le coefficient.</b> Avec l'origine et un point B : k = ${fr('y<sub>B</sub>', 'x<sub>B</sub>')}. Avec deux points A et B : k = ${fr('y<sub>B</sub> − y<sub>A</sub>', 'x<sub>B</sub> − x<sub>A</sub>')} (coefficient directeur).</p></div>
+    <div class="cle"><p><b class="cle-titre">Le coefficient.</b> Avec l'origine et un point B : <span class="pt-insec">k = ${fr('y<sub>B</sub>', 'x<sub>B</sub>')}</span>. Avec deux points A et B : <span class="pt-insec">k = ${fr('y<sub>B</sub> − y<sub>A</sub>', 'x<sub>B</sub> − x<sub>A</sub>')}</span> (coefficient directeur).</p></div>
     <div class="cle"><p><b class="cle-titre">Son unité</b> (unité de y / unité de x) indique la grandeur physique : masse volumique, vitesse, résistance, masse molaire…</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_8.html">Vérification des connaissances →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html">Fiche récapitulative</a></div>`);

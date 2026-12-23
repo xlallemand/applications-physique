@@ -162,7 +162,7 @@
   const P0 = 200, P1 = 1500;                         // domaine du profil (nm)
   const milliers = t => String(t).replace(/(\d)(\d{3})$/, '$1\u202f$2');
   function dessinerProfil(cv, o, w) {
-    const dpr = window.devicePixelRatio || 1, hc = 150, hb = o.echelle === false ? 34 : 78, H = hc + hb;
+    const dpr = window.devicePixelRatio || 1, hc = 150, hb = o.echelle === false ? 34 : 84, H = hc + hb;
     cv.width = Math.round(w * dpr); cv.height = Math.round(H * dpr); cv.style.height = H + 'px';
     const ctx = cv.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -184,7 +184,7 @@
 
     // courbe normalisée
     const TK = o.T + K, lm = WIEN / TK, pm = planck(Math.max(lm, P0), TK);
-    const Y = v => hc - 4 - v * (hc - 30);
+    const Y = v => hc - 4 - v * (hc - 38);
     ctx.beginPath();
     for (let i = 0; i <= lw; i++) {
       const l = P0 + i / lw * (P1 - P0), y = Y(planck(l, TK) / pm);
@@ -213,7 +213,7 @@
     if (o.echelle !== false) {
       const ye = hc + 44;
       ctx.fillStyle = '#3f2a93'; ctx.font = `800 10px ${f}`; ctx.textAlign = 'left';
-      ctx.fillText('TEMPÉRATURE (°C) SI LE MAXIMUM EST ICI', g, ye - 13);
+      ctx.fillText('TEMPÉRATURE (°C) SI LE MAXIMUM EST ICI', g, ye + 25);   // sous les valeurs : le repère du maximum ne le traverse pas
       ctx.strokeStyle = '#5a3fc4'; ctx.lineWidth = 2;
       const grad = etroit ? [2000, 2500, 3000, 4000, 6000] : [2000, 2500, 3000, 4000, 5000, 6000, 8000, 10000];
       ctx.beginPath(); ctx.moveTo(X(WIEN / (grad[grad.length - 1] + K)), ye); ctx.lineTo(g + lw, ye); ctx.stroke();

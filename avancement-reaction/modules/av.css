@@ -151,6 +151,7 @@ sub, sup { font-size: .7em; line-height: 0; }
   .av-tete-mol { --er-k: .7; }
   .av-long { display: none; }
   .av-court { display: inline; }
+  .av-egal { display: block; white-space: nowrap; }   /* résultat du calcul sur sa propre ligne */
 }
 
 /* ---------- Étapes de l'exercice ---------- */
@@ -161,6 +162,8 @@ sub, sup { font-size: .7em; line-height: 0; }
 .av-saisies { display: flex; flex-wrap: wrap; gap: 10px; }
 .av-saisie { display: flex; align-items: center; gap: 10px; background: var(--paper); border-radius: 16px; padding: 6px 12px 6px 14px; flex-wrap: wrap; }
 .av-lab { font-weight: 800; font-size: 1.1rem; min-width: 2.6em; }
+/* case de réponse et son unité : jamais séparées par un retour à la ligne */
+.av-avec-unite { display: inline-flex; align-items: center; gap: 8px; }
 .av-calc { font-size: 1rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .av-saisie-carte { flex: 1 1 240px; flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px 14px; }
 .av-hyp-t { font-size: .75rem; font-weight: 800; color: var(--ink-3); text-transform: uppercase; letter-spacing: .05em; }
@@ -216,6 +219,8 @@ sub, sup { font-size: .7em; line-height: 0; }
 
 /* ---------- Frise de l'avancement ---------- */
 .av-frise { margin-top: 10px; }
+/* a × 10ⁿ sur téléphone : l'étiquette au-dessus, les cases et l'unité sur une seule ligne */
+@media (max-width: 480px) { .crs-valeur-sci > .crs-lab { flex-basis: 100%; } .crs-valeur-sci { row-gap: 14px; padding-top: 0; } }
 .av-frise svg, [data-x="frise"] svg { width: 100%; height: auto; display: block; font-family: var(--font-sans); max-width: 620px; margin: 0 auto; }
 .av-frise-legende { font-size: .9rem; color: var(--ink-2); text-align: center; margin: 10px 0 0 !important; }
 

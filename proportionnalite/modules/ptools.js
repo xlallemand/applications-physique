@@ -208,6 +208,12 @@
   }
 
   /* ---------- Schémas illustratifs du cours (tableau direct / inverse) ---------- */
+  // pointe de flèche en (x, y), alignée avec le trait venant de (x0, y0)
+  function pointe(x0, y0, x, y) {
+    const L = Math.hypot(x - x0, y - y0), ux = (x - x0) / L, uy = (y - y0) / L, bx = x - 10 * ux, by = y - 10 * uy;
+    const p = (a, b) => `${a.toFixed(1)},${b.toFixed(1)}`;
+    return `<polygon points="${p(x, y)} ${p(bx - 5 * uy, by + 5 * ux)} ${p(bx + 5 * uy, by - 5 * ux)}" fill="#f59e0b"/>`;
+  }
   function ptCrossDiagramSvg() {
     return `<svg viewBox="0 0 260 150" class="pt-diagram">
       <rect x="10" y="10" width="120" height="35" fill="var(--paper)" stroke="var(--paper-3)" stroke-width="1.5"/>
@@ -222,8 +228,8 @@
       <rect x="130" y="90" width="120" height="45" fill="var(--sheet)" stroke="var(--paper-3)" stroke-width="1.5"/>
       <text x="70" y="118" text-anchor="middle" fill="var(--accent-ink)" font-weight="800" font-size="16">c</text>
       <text x="190" y="118" text-anchor="middle" fill="var(--accent-ink)" font-weight="800" font-size="16">?</text>
-      <path d="M 190,87 L 70,104 L 70,87 L 176,104 L 182,109" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ptArrow)"/>
-      <defs><marker id="ptArrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#f59e0b"/></marker></defs>
+      <path d="M 190,87 L 70,104 L 70,87 L 169,103.5" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      ${pointe(70, 87, 178, 105)}
     </svg>`;
   }
   function ptCrossDiagramInverseSvg() {
@@ -240,11 +246,12 @@
       <rect x="130" y="90" width="120" height="45" fill="var(--sheet)" stroke="var(--paper-3)" stroke-width="1.5"/>
       <text x="70" y="118" text-anchor="middle" fill="var(--accent-ink)" font-weight="800" font-size="16">c</text>
       <text x="190" y="118" text-anchor="middle" fill="var(--accent-ink)" font-weight="800" font-size="16">?</text>
-      <path d="M 88 68 L 174 68" fill="none" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#ptArrow2)"/>
+      <path d="M 84 68 L 170 68" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+      ${pointe(84, 68, 179, 68)}
       <text x="130" y="60" text-anchor="middle" fill="#b45309" font-weight="800" font-size="13">&times;</text>
-      <path d="M 205 90 C 245 105, 165 118, 205 112" fill="none" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#ptArrow2)"/>
-      <text x="240" y="103" text-anchor="start" fill="#b45309" font-weight="800" font-size="13">&divide; c</text>
-      <defs><marker id="ptArrow2" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#f59e0b"/></marker></defs>
+      <path d="M 190 80 L 190 95" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+      ${pointe(190, 80, 190, 104)}
+      <text x="204" y="105" text-anchor="start" fill="#b45309" font-weight="800" font-size="13">&divide; c</text>
     </svg>`;
   }
 

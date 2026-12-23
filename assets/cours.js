@@ -50,6 +50,8 @@
      NOMBRES
      ============================================================ */
   const MOINS = '−';
+  // milliers séparés par une espace insécable : 24 000 (jamais coupé en fin de ligne)
+  const milliers = e => e.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
   // nombre écrit à la française : 2,3 ; −0,30 ; 1 000
   function fmt(v, dec) {
     if (dec == null) {
@@ -59,7 +61,7 @@
       const neg = s[0] === '-';
       if (neg) s = s.slice(1);
       let [e, d] = s.split('.');
-      e = e.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      e = milliers(e);
       return (neg ? MOINS : '') + (d ? e + ',' + d : e);
     }
     const s = (Math.abs(v) < Math.pow(10, -dec) / 2 ? 0 : v).toFixed(dec);
@@ -76,7 +78,7 @@
   // écriture scientifique : 6,3 × 10⁻⁶ (HTML)
   function sci(v, cs) {
     const d = decomposer(v, cs || 2);
-    return `${fmt(d.m, (cs || 2) - 1)} × 10<sup>${String(d.e).replace('-', MOINS)}</sup>`;
+    return `${fmt(d.m, (cs || 2) - 1)} × 10<sup>${String(d.e).replace('-', MOINS)}</sup>`;
   }
   // lecture d'une saisie : « 2,3 », « −0,5 », « 1 000 », « 2.5e-3 »
   function lire(s) {
@@ -172,7 +174,7 @@
   // Réponse affichée dans le champ (« Afficher la réponse ») : arrondie comme la réponse attendue
   function affichage(p) {
     if (p.affiche) return p.affiche;
-    if (p.entier || p.dec != null) return fmt(p.valeur, p.entier ? 0 : p.dec);
+    if (p.entier || p.dec != null) return p.entier ? milliers(fmt(p.valeur, 0)) : fmt(p.valeur, p.dec);
     if (p.tol != null && p.tol >= 1e-4) {                      // zéros inutiles retirés (14 et pas 14,00), sauf arrondi demandé
       const d = Math.max(0, Math.ceil(-Math.log10(2 * p.tol) - 1e-9));
       return !/dixième|centième|décimale/.test(p.q || '') && Math.abs(+p.valeur.toFixed(d) - p.valeur) < 1e-9 ? fmt(p.valeur) : fmt(p.valeur, d);
@@ -265,7 +267,7 @@
 
   // Écriture scientifique a × 10ⁿ
   function pSci(zone, p, api) {
-    const d = el('div', 'crs-valeur');
+    const d = el('div', 'crs-valeur crs-valeur-sci');
     if (p.label) d.appendChild(el('span', 'crs-lab', p.label));
     const s = el('span', 'crs-sci');
     const a = champ({ aria: 'Nombre devant la puissance de 10', petit: true });
