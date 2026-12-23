@@ -44,10 +44,10 @@ document.getElementById('fiche').innerHTML = `
     <div class="cle"><p class="ph-formule">k = cos φ = ${fr('P', 'S')}</p>
       <ul class="er-liste">
         <li>P : puissance active, réellement consommée par l'appareil (W) ;</li>
-        <li>S = U × I : puissance apparente, fournie par EDF (VA).</li>
+        <li>S = U × I : puissance apparente, fournie par le réseau (VA).</li>
       </ul>
       <p>Pour une puissance P donnée : S = ${fr('P', 'k')} et I = ${fr('S', 'U')} = ${fr('P', 'U × k')}.</p></div>
-    <div class="cle"><p>Plus cos φ est petit, plus I est grand dans les lignes de distribution, plus les pertes sont grandes. EDF impose aux installations industrielles <b>cos φ ≥ 0,93</b>.</p></div>
+    <div class="cle"><p>Plus cos φ est petit, plus I est grand dans les lignes de distribution, plus les pertes sont grandes. Le gestionnaire du réseau impose aux installations industrielles <b>cos φ ≥ 0,93</b>.</p></div>
   </section>
 
   <div class="er-actions te-fiche-liens">

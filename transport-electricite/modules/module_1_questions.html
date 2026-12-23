@@ -119,18 +119,18 @@ const G4 = [
       ['l\'intensité diminue et les pertes aussi', 'l\'intensité augmente mais les pertes diminuent', 'rien ne change'],
       'I = P / (U × cos φ) : quand cos φ diminue, I augmente, et les pertes R × I<sup>2</sup> augmentent.', 'I = P / (U × cos φ).');
   },
-  function edf() {
-    return QCM('Facteur de puissance', 'EDF impose aux installations industrielles un facteur de puissance :', 'cos φ ≥ 0,93', ['cos φ ≤ 0,93', 'cos φ ≥ 1,5', 'cos φ = 0'],
+  function reseau() {
+    return QCM('Facteur de puissance', 'Le gestionnaire du réseau impose aux installations industrielles un facteur de puissance :', 'cos φ ≥ 0,93', ['cos φ ≤ 0,93', 'cos φ ≥ 1,5', 'cos φ = 0'],
       'cos φ ≥ 0,93 : proche de 1, pour limiter l\'intensité et donc les pertes dans les lignes.', 'Le facteur de puissance doit être proche de 1.');
   },
 ];
 
 /* ---------- Groupe 5 : notions ---------- */
 const G5 = [
-  () => QCM('Notions', 'Dans k = cos φ = P / S, la puissance P est :', 'la puissance active, réellement consommée par l\'appareil', ['la puissance apparente, fournie par EDF', 'la puissance perdue dans les câbles', 'la puissance maximale'],
+  () => QCM('Notions', 'Dans k = cos φ = P / S, la puissance P est :', 'la puissance active, réellement consommée par l\'appareil', ['la puissance apparente, fournie par le réseau', 'la puissance perdue dans les câbles', 'la puissance maximale'],
     'P est la puissance active (consommée) ; S = U × I est la puissance apparente (fournie par le réseau).', 'Laquelle est facturée à l\'utilisateur ?'),
   () => QCM('Notions', 'Dans k = cos φ = P / S, la puissance S est :', 'la puissance apparente S = U × I, fournie par le réseau', ['la puissance active, consommée', 'la puissance perdue par effet Joule', 'la puissance utile'],
-    'S = U × I est la puissance apparente, fournie par EDF ; elle détermine l\'intensité dans les lignes.', 'S = U × I.'),
+    'S = U × I est la puissance apparente, fournie par le réseau ; elle détermine l\'intensité dans les lignes.', 'S = U × I.'),
   () => QCM('Notions', 'Les pertes par effet Joule dans une ligne électrique transforment de l\'énergie électrique en :', 'énergie thermique', ['énergie lumineuse', 'énergie mécanique', 'énergie chimique'],
     'Les câbles chauffent : énergie thermique, perdue.', 'Que fait un câble parcouru par un courant ?'),
 ];

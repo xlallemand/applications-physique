@@ -134,7 +134,7 @@ new TE.Cours(document.getElementById('etapes'), [
           <p class="ph-formule grand">k = cos φ = ${TE.fr('P', 'S')}</p>
           <ul class="er-liste">
             <li>P : puissance active, réellement consommée par l'appareil, en watts (W) ;</li>
-            <li>S = U × I : puissance apparente, fournie par le réseau (EDF), en voltampères (VA).</li>
+            <li>S = U × I : puissance apparente, fournie par le réseau, en voltampères (VA).</li>
           </ul>
           <p>Pour une puissance P donnée : S = ${TE.fr('P', 'k')} et I = ${TE.fr('S', 'U')}.</p>
         </div>
@@ -167,7 +167,7 @@ new TE.Cours(document.getElementById('etapes'), [
     cours.ajouter(k, `<div class="cle"><p><b class="cle-titre">Effet Joule.</b> Un câble de résistance R parcouru par un courant d'intensité I chauffe. Puissance perdue : <b>P<sub>J</sub> = R × I<sup>2</sup></b> (R en ${ohm}, I en A, P<sub>J</sub> en W).</p></div>
       <div class="cle"><p><b class="cle-titre">Intensité au carré.</b> Intensité × n → pertes × n<sup>2</sup>. Intensité ÷ n → pertes ÷ n<sup>2</sup>.</p></div>
       <div class="cle"><p><b class="cle-titre">Réduire les pertes.</b> Il faut diminuer I. Pour une même puissance, on y arrive en <b>augmentant la tension U</b> : transport sous très haute tension.</p></div>
-      <div class="cle"><p><b class="cle-titre">Facteur de puissance.</b> k = cos φ = P / S, avec P la puissance active (consommée) et S = U × I la puissance apparente (fournie par EDF). Plus cos φ est petit, plus I est grand dans les lignes, plus les pertes sont grandes. EDF impose aux industriels cos φ ≥ 0,93.</p></div>
+      <div class="cle"><p><b class="cle-titre">Facteur de puissance.</b> k = cos φ = P / S, avec P la puissance active (consommée) et S = U × I la puissance apparente (fournie par le réseau). Plus cos φ est petit, plus I est grand dans les lignes, plus les pertes sont grandes. EDF impose aux industriels cos φ ≥ 0,93.</p></div>
       <div class="er-actions">
         <a class="btn-primary" style="text-decoration:none" href="module_1_questions.html">Questions sur les pertes par effet Joule →</a>
         <a class="btn-secondary" style="text-decoration:none" href="module_2_simulation.html">Module 2 : le transformateur</a>
