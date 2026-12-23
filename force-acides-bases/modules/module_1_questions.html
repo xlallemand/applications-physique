@@ -130,7 +130,11 @@ TAB.serie({
   intro: '<p class="er-contexte">Acide fort dans l\'eau = H<sub>3</sub>O<sup>+</sup>, base forte = HO<sup>−</sup>, équations, taux d\'avancement. Garde ta calculatrice à portée de main.</p>',
   questions: () => {
     const r = melanger(REACTIONS);
-    return [formes(), equationEau(), baseConj(), reaction(r[0]), reaction(r[1]), tauSimple(), coexistence(), avecPH(false), avecPH(true), formes()];
+    const premiere = formes();
+    let derniere = formes();
+    // la dernière question reprend le thème de la première : jamais le même énoncé
+    while (derniere.parties[0].q === premiere.parties[0].q) derniere = formes();
+    return [premiere, equationEau(), baseConj(), reaction(r[0]), reaction(r[1]), tauSimple(), coexistence(), avecPH(false), avecPH(true), derniere];
   },
   revoir: { href: 'module_1a_cours.html', label: 'Revoir le cours' },
   suite: { href: 'fiche_1.html', label: 'Fiche récapitulative →' },
