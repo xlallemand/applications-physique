@@ -80,7 +80,7 @@ function etape1(c_) {
         <p>Le signal modulé occupe une bande plus large que le modulant : la transposition encombre le spectre électromagnétique.</p></div>
       <p>En modulation de fréquence, la bande est bien plus large : environ 200 kHz pour une station de radio FM.</p>
     </div>
-    ${exemple(`<p>Une radio grandes ondes émet avec une porteuse F = 162 kHz ; la voix transmise va jusqu'à ${fh} = 4,5 kHz.</p>
+    ${exemple(`<p>France Inter émettait en grandes ondes, jusqu'à fin 2016, avec une porteuse F = 162 kHz ; la voix transmise allait jusqu'à ${fh} = 4,5 kHz.</p>
       ${calc(`F − ${fh} = 162 − 4,5 = 157,5 kHz ; F + ${fh} = 162 + 4,5 = 166,5 kHz`)}
       ${calc(`bande occupée = 2 ${fh} = 2 × 4,5 = ${c('9 kHz')}`)}`)}`);
   const [F, h] = BANDE;

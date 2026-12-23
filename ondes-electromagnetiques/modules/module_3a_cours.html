@@ -109,8 +109,9 @@ function etape3(c_) {
       <div class="cle"><p><b>Modulation d'amplitude (AM)</b>, typique des radios grandes ondes : l'<b>amplitude</b> de la porteuse varie au rythme du signal modulant.</p>
         <p><b>Modulation de fréquence (FM)</b>, typique des radios FM : la <b>fréquence</b> de la porteuse varie au rythme du signal modulant (son amplitude reste constante).</p></div>
       <p>En bande FM, les porteuses de deux stations voisines sont séparées de 0,1 MHz pour ne pas se gêner.</p>
+      <p>En France, les radios grandes ondes ont arrêté d'émettre : France Inter fin 2016, RTL début 2023. L'AM sert encore, par exemple pour les communications des avions.</p>
     </div>
-    ${exemple(`<p>Le même signal modulant, en AM et en FM :</p>
+    ${exemple(`<p>Le même signal modulant, en AM et en FM :</p>
       <div class="oem-figs deux"><div>${figure('am', E2, { titre: 'Modulation d\'amplitude (AM)', enveloppe: true, H: 170 })}</div><div>${figure('fm', E2, { titre: 'Modulation de fréquence (FM)', reperes: true, H: 170 })}</div></div>
       <p>En AM, les sommets montent et descendent ; en FM, les oscillations se resserrent quand le modulant est haut et s'écartent quand il est bas.</p>`)}`);
   const modes = melanger(['am', 'fm']);
