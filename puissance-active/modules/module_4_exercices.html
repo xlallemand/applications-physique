@@ -32,6 +32,8 @@
 const { fmt, hasard, melanger } = PH;
 // valeur arrondie à 3 chiffres significatifs, écrite à la française
 const n3 = v => fmt(+v.toPrecision(3));
+// produit exact U × I (« 1 035 VA »), intensité à 3 chiffres significatifs (« 4,00 A »)
+const ex = v => fmt(Math.round(v)), n3i = v => fmt(v, v < 10 ? 2 : 1);
 // options de QCM numériques : la bonne réponse et des erreurs fréquentes, toutes différentes
 function optionsNum(bonne, fausses, unite) {
   const vues = new Set([bonne]);
@@ -130,23 +132,23 @@ const E_Pp = m => ({ id: 'pp', label: `${fmt(m.Pp)} W`, cible: 'Pp', indice: 'Le
 
 // calculs : { q, label, valeur, unite, tol | rel, indice, solution, diag }
 const C = {
-  S: m => ({ q: 'Calcule la puissance apparente S.', label: 'S =', valeur: m.S, unite: 'VA', rel: .01, indice: `S = ${UEFF} × ${IEFF}.`, solution: `S = ${m.U} × ${fmt(m.I, 1)} = ${n3(m.S)} VA` }),
+  S: m => ({ q: 'Calcule la puissance apparente S.', label: 'S =', valeur: m.S, unite: 'VA', rel: .01, indice: `S = ${UEFF} × ${IEFF}.`, solution: `S = ${m.U} × ${fmt(m.I, 1)} = ${ex(m.S)} VA` }),
   SdeP: m => ({ q: 'Calcule la puissance apparente S.', label: 'S =', valeur: m.P / m.k, unite: 'VA', rel: .01, indice: 'P = S × k, donc S = P / k.',
     diag: v => Math.abs(v - m.P * m.k) < 1 ? 'P = S × k, donc S = P / k : il faut diviser par k.' : null, solution: `S = P / k = ${fmt(m.P)} / ${fmt(m.k, 2)} ≈ ${n3(m.P / m.k)} VA` }),
-  k: m => ({ q: 'Calcule le facteur de puissance k.', label: 'k =', valeur: m.P / m.S, tol: .006, indice: 'k = P / S.',
-    diag: v => Math.abs(v - m.S / m.P) < .01 ? 'Tu as calculé S / P : k = P / S (il est inférieur à 1).' : null, solution: `k = P / S = ${fmt(m.P)} / ${n3(m.S)} ≈ ${fmt(m.P / m.S, 2)}` }),
+  k: m => ({ q: 'Calcule le facteur de puissance k (2 chiffres significatifs).', label: 'k =', valeur: m.P / m.S, tol: .006, indice: 'k = P / S.',
+    diag: v => Math.abs(v - m.S / m.P) < .01 ? 'Tu as calculé S / P : k = P / S (il est inférieur à 1).' : null, solution: `k = P / S = ${fmt(m.P)} / ${ex(m.S)} ≈ ${fmt(m.P / m.S, 2)}` }),
   Pu: m => ({ q: `Calcule la puissance utile ${PU}.`, label: `${PU} =`, valeur: m.P * m.eta / 100, unite: 'W', rel: .01, indice: `${PU} = η × P, avec η = ${fmt(m.eta / 100, 2)}.`,
     diag: v => Math.abs(v - m.P * m.eta) < 1 ? `Le rendement ${m.eta} % s'écrit ${fmt(m.eta / 100, 2)} dans le calcul.` : null, solution: `${PU} = η × P = ${fmt(m.eta / 100, 2)} × ${fmt(m.P)} ≈ ${n3(m.P * m.eta / 100)} W` }),
   Pp: m => ({ q: `Calcule la puissance perdue ${PP}.`, label: `${PP} =`, valeur: m.P - m.P * m.eta / 100, unite: 'W', rel: .01, indice: `${PP} = P − ${PU}.`,
     solution: `${PP} = P − ${PU} ≈ ${fmt(m.P)} − ${n3(m.P * m.eta / 100)} ≈ ${n3(m.P - m.P * m.eta / 100)} W` }),
-  eta: m => ({ q: 'Calcule le rendement η (sous forme décimale).', label: 'η =', valeur: m.Pu / m.P, tol: .006, indice: `${PU} = η × P, donc η = ${PU} / P.`,
+  eta: m => ({ q: 'Calcule le rendement η (sous forme décimale, 2 chiffres significatifs).', label: 'η =', valeur: m.Pu / m.P, tol: .006, indice: `${PU} = η × P, donc η = ${PU} / P.`,
     diag: v => Math.abs(v - 100 * m.Pu / m.P) < 1 ? `Donne η sous forme décimale : par exemple 0,75 (et non 75).` : Math.abs(v - m.P / m.Pu) < .01 ? `Tu as calculé P / ${PU} : η = ${PU} / P (il est inférieur à 1).` : null,
     solution: `η = ${PU} / P = ${fmt(m.Pu)} / ${fmt(m.P)} ≈ ${fmt(m.Pu / m.P, 2)}` }),
   PuDePp: m => ({ q: `Calcule la puissance utile ${PU}.`, label: `${PU} =`, valeur: m.Pu, unite: 'W', rel: .01, indice: `${PP} = P − ${PU}, donc ${PU} = P − ${PP}.`,
     diag: v => Math.abs(v - (m.P + m.Pp)) < 1 ? `Les pertes se retranchent : ${PU} = P − ${PP}.` : null, solution: `${PU} = P − ${PP} = ${fmt(m.P)} − ${fmt(m.Pp)} = ${fmt(m.Pu)} W` }),
   PpDirect: m => ({ q: `Calcule la puissance perdue ${PP}.`, label: `${PP} =`, valeur: m.Pp, unite: 'W', rel: .01, indice: `${PP} = P − ${PU}.`, solution: `${PP} = ${fmt(m.P)} − ${fmt(m.Pu)} = ${fmt(m.Pp)} W` }),
-  I: m => ({ q: `Calcule l'intensité efficace ${IEFF}.`, label: `${IEFF} =`, valeur: m.P / m.k / m.U, unite: 'A', rel: .01, indice: `S = ${UEFF} × ${IEFF}, donc ${IEFF} = S / ${UEFF}.`,
-    solution: `${IEFF} = S / ${UEFF} = ${n3(m.P / m.k)} / ${m.U} ≈ ${n3(m.P / m.k / m.U)} A` }),
+  I: m => ({ q: `Calcule l'intensité efficace ${IEFF}.`, label: `${IEFF} =`, valeur: m.P / m.k / m.U, unite: 'A', rel: .01, cs: 3, indice: `S = ${UEFF} × ${IEFF}, donc ${IEFF} = S / ${UEFF}.`,
+    solution: `${IEFF} = S / ${UEFF} = ${n3(m.P / m.k)} / ${m.U} ≈ ${n3i(m.P / m.k / m.U)} A` }),
 };
 const ENONCES = [
   m => ({ texte: `${m.nom} porte les indications : <b>${m.U} V ; ${fmt(m.I, 1)} A ; ${fmt(m.P)} W absorbés</b>. Son rendement est de <b>${m.eta} %</b>.`,
@@ -177,7 +179,7 @@ function donnees(n) {
 // exercice complet : données sur le schéma, puis deux calculs
 function exercice(n) {
   const m = moteur(), e = ENONCES[n](m);
-  return { theme: 'Exercice', enonce: `<div class="pa-enonce">${insecable(e.texte)}</div>`, consigne: 'Place d\'abord les données sur le schéma, puis fais les calculs (résultats à trois chiffres significatifs).', parties: [
+  return { theme: 'Exercice', enonce: `<div class="pa-enonce">${insecable(e.texte)}</div>`, consigne: 'Place d\'abord les données sur le schéma, puis fais les calculs (puissances et intensités à 3 chiffres significatifs).', parties: [
     { type: 'schema', q: 'Place les données de l\'énoncé sur le schéma.', contenus: PA.SCHEMA_DONNEES, etiquettes: e.etiquettes, titrePalette: 'Données de l\'énoncé',
       solution: placement(e) },
   ].concat(e.calculs.map(c => Object.assign({ type: 'nombre' }, C[c](m)))) };
@@ -188,8 +190,8 @@ const G3 = [
   function calcS() {
     const I = hasard([1.5, 2.5, 3.2, 4.5, 6.5, 8]), S = 230 * I;
     return { theme: 'Calcul', parties: [{ type: 'choix', q: `Un appareil est alimenté sous 230 V et absorbe ${fmt(I)} A. Sa puissance apparente vaut :`,
-      options: optionsNum(n3(S), [n3(230 + I), n3(S * Math.SQRT2), n3(S / Math.SQRT2)], 'VA'), bonne: 'ok',
-      indice: `S = ${UEFF} × ${IEFF}.`, solution: `S = 230 × ${fmt(I)} = ${n3(S)} VA` }] };
+      options: optionsNum(ex(S), [n3(230 + I), n3(S * Math.SQRT2), n3(S / Math.SQRT2)], 'VA'), bonne: 'ok',
+      indice: `S = ${UEFF} × ${IEFF}.`, solution: `S = 230 × ${fmt(I)} = ${ex(S)} VA` }] };
   },
   function calcP() {
     const m = moteur(), P = m.S * m.k;
@@ -218,8 +220,8 @@ const G3 = [
   function calcI() {
     const m = moteur(), I = m.P / (m.U * m.k);
     return { theme: 'Calcul', parties: [{ type: 'choix', q: `Un moteur qui absorbe une puissance de ${fmt(m.P)} W est alimenté sous 230 V, avec un facteur de puissance de ${fmt(m.k, 2)}. L'intensité efficace du courant vaut :`,
-      options: optionsNum(n3(I), [n3(m.P / m.U), n3(m.P * m.k / m.U), n3(I * Math.SQRT2)], 'A'), bonne: 'ok',
-      indice: `P = ${UEFF} × ${IEFF} × cos φ, donc ${IEFF} = P / (${UEFF} × cos φ).`, solution: `${IEFF} = P / (${UEFF} × cos φ) = ${fmt(m.P)} / (230 × ${fmt(m.k, 2)}) ≈ ${n3(I)} A` }] };
+      options: optionsNum(n3i(I), [n3i(m.P / m.U), n3i(m.P * m.k / m.U), n3i(I * Math.SQRT2)], 'A'), bonne: 'ok',
+      indice: `P = ${UEFF} × ${IEFF} × cos φ, donc ${IEFF} = P / (${UEFF} × cos φ).`, solution: `${IEFF} = P / (${UEFF} × cos φ) = ${fmt(m.P)} / (230 × ${fmt(m.k, 2)}) ≈ ${n3i(I)} A` }] };
   },
 ];
 
