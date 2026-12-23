@@ -667,7 +667,9 @@ window.SUIVI = {
    "dossier": "incertitudes-sti2d",
    "titre": "Incertitudes de mesure (STI2D)",
    "groupe": "Autres applications",
-   "etape": "a-auditer"
+   "etape": "choix",
+   "prefixe": "IT",
+   "note": "4 propositions"
   },
   {
    "dossier": "incertitudes-1re",
