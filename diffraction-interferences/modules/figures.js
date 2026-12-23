@@ -55,7 +55,7 @@
      VERSIONS TÉLÉPHONE : mêmes figures sur 300 unités de large environ,
      pour des textes à 12 px au moins sur un écran de 390 px.
      ------------------------------------------------------------ */
-  const petit = () => window.innerWidth < 640;
+  const petit = () => window.innerWidth < 520;
   const LE = 300;
   // montage : laser, fente ou fil, écran
   function figMontageEtroite(o, aria) {

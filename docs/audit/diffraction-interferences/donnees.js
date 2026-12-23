@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "diffraction-interferences",
  "titre": "Audit : diffraction et interférences",
  "date": "22/12/2026, branche TSpe",
- "resume": "<p>Physique juste, démonstrations soignées, et la confusion entre la largeur d'une fente et la distance entre les fentes est très bien travaillée. Le vrai problème est dans les questions à choix : la bonne réponse est presque toujours la première, même dans les séries notées, et les exercices n'expliquent aucune erreur.</p><p><b>8 propositions</b> (DI-01 à DI-08). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>8 modifications réalisées</b>. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : 21 pages sans erreur à 390 et 1280 px, 16 exercices ouverts, repris et terminés à 390 px, réponses affichées acceptées (4 000 valeurs environ), aucun choix en double, typographie. Non testé : téléphone réel, Safari sur iPhone.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture du texte affiché par les 10 cours, les 3 séries, les 16 exercices et les 3 fiches, réponses et corrections comprises.",
   "21 pages ouvertes à 1280 px et 390 px : aucune erreur JavaScript, aucun débordement de la page.",
@@ -23,11 +23,12 @@ window.AUDIT = {
    "prop": "Mélanger les choix à chaque ouverture ; garder un ordre fixe seulement pour les listes ordonnées, sans que la bonne réponse soit toujours en tête.",
    "ou": "séries 1 à 3, exercices.js, cours",
    "page": "modules/module_1_questions.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "1d4d78d 5ddbecd",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Choix mélangés à chaque ouverture dans les exercices, les séries et les cours, sauf oui / non et les paires (constructives / destructives, brillante / sombre)."
   },
   {
    "id": "DI-02",
@@ -39,11 +40,12 @@ window.AUDIT = {
    "prop": "Une phrase par mauvais choix. Exemple : « ℓ est la largeur entière : le côté opposé à θ est ℓ / 2, d'où le facteur 2. »",
    "ou": "modules/exercices.js",
    "page": "modules/module_4.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "e2b690f",
+   "avant": "captures/02.jpg",
+   "apres": "captures/02-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Une explication écrite pour chaque mauvais choix des 53 questions des exercices."
   },
   {
    "id": "DI-03",
@@ -55,11 +57,12 @@ window.AUDIT = {
    "prop": "Garder les questions déjà faites dans le navigateur et proposer « Reprendre à la question n ».",
    "ou": "modules/module_4.html",
    "page": "modules/module_4.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "7bf479f",
+   "avant": "captures/03.jpg",
+   "apres": "captures/03-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Un exercice commencé reprend à la première question non faite ; les questions déjà faites restent consultables, repliées."
   },
   {
    "id": "DI-04",
@@ -71,11 +74,12 @@ window.AUDIT = {
    "prop": "Écrire 0,20 mm, 2,0 m, 2,0 mm, et des données au même nombre de décimales (8,0 cm et 10,4 cm).",
    "ou": "module_3_questions.html, module_2_questions.html, module_3a_cours.html",
    "page": "modules/module_3_questions.html",
-   "commit": "",
+   "commit": "310960a",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Zéros gardés : 0,20 mm, 2,0 m, 2,0 mm, 8,0 cm, dans les séries 2 et 3 et les cours 2a et 3a."
   },
   {
    "id": "DI-05",
@@ -87,11 +91,12 @@ window.AUDIT = {
    "prop": "Des versions téléphone moins larges, avec des textes à 12 px au moins ; pour la figure du cours 3b, l'axe x tracé de haut en bas.",
    "ou": "figures de l'application, fiches 2 et 3",
    "page": "modules/module_3b_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "b8b7b82 e39d49a 5ab767f",
+   "avant": "captures/05.jpg",
+   "apres": "captures/05-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Versions téléphone des figures, textes à 12 px au moins : montage, triangle, ondes en M, cuve, fentes d'Young, plaque, vue de côté, franges, bulle, antireflet. L'axe x du cours 3b est tracé de haut en bas. Sur ordinateur, rien ne change."
   },
   {
    "id": "DI-06",
@@ -103,11 +108,12 @@ window.AUDIT = {
    "prop": "Un bouton « Agrandir » qui affiche la figure en paysage plein écran, ou deux curseurs qui donnent leur position.",
    "ou": "module_3d_cours.html, module_3_questions.html",
    "page": "modules/module_3d_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "7cc2616",
+   "avant": "captures/06.jpg",
+   "apres": "captures/06-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Bouton « Agrandir la figure » sous la règle (téléphone seulement) : figure entière en plein écran, tournée en paysage."
   },
   {
    "id": "DI-07",
@@ -119,11 +125,12 @@ window.AUDIT = {
    "prop": "Renuméroter, retirer la note, écrire « quand la différence de marche varie de λ / 2, on passe d'une frange brillante à une frange sombre ; en mesurant une petite fraction de cette variation, on atteint le nanomètre ».",
    "ou": "modules/exercices.js, module_3c_cours.html",
    "page": "modules/module_4.html",
-   "commit": "",
+   "commit": "19b585b",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Exercice 2 numéroté 1, 2, 3 ; remarque sur la lecture de k retirée de l'exercice 6 ; phrase du cours 3c réécrite avec la différence de marche."
   },
   {
    "id": "DI-08",
@@ -135,11 +142,13 @@ window.AUDIT = {
    "prop": "Lancer la correction automatique, corriger les titres du sommaire, puis revérifier les pages affichées.",
    "ou": "module_3c_cours.html, module_3d_cours.html, sommaire",
    "page": "modules/module_3d_cours.html",
-   "commit": "",
+   "commit": "f3b3017",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Espaces insécables ajoutées partout, titres du sommaire compris ; 0 manque sur les pages affichées."
   }
- ]
+ ],
+ "phase": "resultat"
 };

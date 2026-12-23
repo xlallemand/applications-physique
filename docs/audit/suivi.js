@@ -116,10 +116,10 @@ window.SUIVI = {
    "dossier": "diffraction-interferences",
    "titre": "Diffraction et interférences",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "DI",
-   "note": "Premier tour : 8 validées, 0 à modifier, 0 refusées",
-   "depart": "3a014a6"
+   "depart": "3a014a6",
+   "note": "8 modifications"
   },
   {
    "dossier": "circuit-rc",
