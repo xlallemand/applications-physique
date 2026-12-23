@@ -1,0 +1,128 @@
+// Audit de acides-bases : constats et propositions (format : docs/audit/audit.js)
+window.AUDIT = {
+ "dossier": "acides-bases",
+ "titre": "Audit : acides et bases",
+ "date": "23/12/2026, branche TSpe",
+ "resume": "<p>Application claire et bien outillée (règle du gamma à manipuler, construction de l'espèce conjuguée, démonstration 10<sup>−pH</sup> pas à pas). Deux séries affichent de la chimie fausse : une équation écrite à l'envers et des bases qui ne réagissent pas.</p><p><b>8 propositions</b> (AC-01 à AC-08). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "verifie": [
+  "Lecture du texte affiché par les 6 pages de cours, les 4 séries, les 10 exercices et les 4 fiches, réponses et corrections comprises.",
+  "Séries tirées 60 fois (600 questions par série) : la réponse affichée par la correction est toujours acceptée.",
+  "Couples, demi-équations, pH et concentrations recalculés : justes, sauf les constats AC1 à AC3.",
+  "Pages ouvertes à 1280 px et 390 px : aucune erreur JavaScript, aucun débordement de page, aucun texte trop petit.",
+  "Non testé : règle du gamma et isolement au doigt, Safari sur iPhone."
+ ],
+ "props": [
+  {
+   "id": "AC-01",
+   "t": "Série 4 : « H<sub>3</sub>O<sup>+</sup> → HO<sup>−</sup> + 2 H<sub>2</sub>O »",
+   "type": "Erreur",
+   "prio": "haute",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "Une des trois équations de la question « Relation stœchiométrique » est mal affichée : HO<sup>−</sup> passe du côté des produits. Il devrait être écrit H<sub>3</sub>O<sup>+</sup> + HO<sup>−</sup> → 2 H<sub>2</sub>O. Le programme compte un seul réactif quand l'équation a trois espèces.",
+   "prop": "Deux réactifs dans les trois cas.",
+   "ou": "module_4_questions.html (qRelation)",
+   "page": "modules/module_4_questions.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "AC-02",
+   "t": "Série 2 : des bases qui ne réagissent pas",
+   "type": "Erreur",
+   "prio": "haute",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "« Avec quelle espèce l'acide CH<sub>3</sub>COOH peut-il réagir ? » Réponse comptée juste : Cl<sup>−</sup>. En réalité, Cl<sup>−</sup> et NO<sub>3</sub><sup>−</sup> ne captent pas de proton dans l'eau : le vinaigre ne réagit pas avec le sel. La série 1 fait aussi dire « Cl<sup>−</sup> est une base ».",
+   "prop": "Ne tirer la bonne réponse que parmi de vraies bases : NH<sub>3</sub>, CH<sub>3</sub>NH<sub>2</sub>, HO<sup>−</sup>, CO<sub>3</sub><sup>2−</sup>, CH<sub>3</sub>COO<sup>−</sup> avec un acide fort. Dans la série 1, retirer Cl<sup>−</sup> et NO<sub>3</sub><sup>−</sup> de « acide ou base ? ».",
+   "ou": "module_2_questions.html (qAvecQui), module_1_questions.html",
+   "page": "modules/module_2_questions.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "AC-03",
+   "t": "Aquarium (exercice 20) : 6,3 mL, dix fois trop peu",
+   "type": "Erreur",
+   "prio": "moyenne",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "À pH 8,5, l'eau contient aussi des ions HO<sup>−</sup> : environ 6,3 × 10<sup>−4</sup> mol dans 200 L. L'acide ajouté réagit d'abord avec eux. Il faut donc environ 70 mL, et non 6,3 mL. Le raisonnement du manuel ne compte que les ions H<sub>3</sub>O<sup>+</sup>.",
+   "prop": "Garder l'exercice et ajouter une remarque à la fin : « ce calcul néglige les ions HO<sup>−</sup> qui consomment une partie de l'acide : en réalité, on ajoute l'acide petit à petit en surveillant le pH-mètre ».",
+   "ou": "modules/exercices.js (exercice 20)",
+   "page": "modules/module_5.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "AC-04",
+   "t": "Exercice en cours perdu au rechargement",
+   "type": "Pédagogie",
+   "prio": "moyenne",
+   "cout": "moyen (50 000 à 100 000 tokens)",
+   "constat": "Seul le score final est gardé. Recharger ou quitter la page au milieu d'un exercice ramène à la liste et tout est à refaire. Le sujet A compte 14 questions, l'exercice 9 en compte 10, les exercices 17 et 20 en comptent 9.",
+   "prop": "Garder les questions déjà faites dans le navigateur et proposer « Reprendre à la question n », comme dans « Mouvement dans un champ uniforme ».",
+   "ou": "modules/module_5.html, moteur de questions",
+   "page": "modules/module_5.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "AC-05",
+   "t": "« ≈ 0,0543478 mol » dans la correction",
+   "type": "Erreur",
+   "prio": "moyenne",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "Série 4, « Quantité de matière » : la case attend 2 chiffres (0,054), mais la correction affiche 0,0543478 mol ou 0,015873 mol.",
+   "prop": "Afficher la valeur arrondie : ≈ 0,054 mol.",
+   "ou": "module_4_questions.html (qQuantite)",
+   "page": "modules/module_4_questions.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "AC-06",
+   "t": "Acide fort, acide faible : rien n'est dit",
+   "type": "Pédagogie",
+   "prio": "basse",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "Tous les acides sont écrits avec une flèche → dans l'eau, y compris HF et NH<sub>4</sub><sup>+</sup>. L'élève peut croire que [H<sub>3</sub>O<sup>+</sup>] se calcule toujours à partir de la masse d'acide dissoute (série 4).",
+   "prop": "Une remarque dans le cours 4 : « ce calcul vaut pour les acides qui réagissent entièrement avec l'eau : acide nitrique, chlorhydrique, sulfamique ».",
+   "ou": "module_4_cours.html, fiche_4.html",
+   "page": "modules/module_4_cours.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "AC-07",
+   "t": "Phrases mal accordées",
+   "type": "Présentation",
+   "prio": "basse",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "« 2,5 g de acide méthanoïque », « de acide nitrique », « À quel pH les anguilles disparaissent-<b>ils</b> ? », « les crevettes (crustacés) disparaissent-ils ».",
+   "prop": "« d'acide… » et « disparaissent-elles ».",
+   "ou": "module_3_questions.html, module_4_questions.html, module_4_cours.html",
+   "page": "modules/module_3_questions.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "AC-08",
+   "t": "Espaces insécables",
+   "type": "Présentation",
+   "prio": "basse",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "Le contrôle automatique relève 99 espaces ordinaires autour de « = » et « / » ou devant une ponctuation double, dans les pages affichées.",
+   "prop": "Correction automatique avec l'outil du dépôt, puis nouveau contrôle des pages affichées.",
+   "ou": "ab.js, exercices.js, pages des modules",
+   "page": "index.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  }
+ ]
+};

@@ -475,8 +475,9 @@ window.SUIVI = {
    "dossier": "acides-bases",
    "titre": "Chapitre 16 : Acides et bases",
    "groupe": "Terminale STI2D",
-   "etape": "audit-en-cours",
-   "prefixe": "AC"
+   "etape": "choix",
+   "prefixe": "AC",
+   "note": "8 propositions"
   },
   {
    "dossier": "spectre-signal",
