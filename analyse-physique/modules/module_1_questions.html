@@ -64,9 +64,10 @@ function lireSigma() {
 // 4. attribuer une bande avec la table IR
 function attribuer() {
   const [m, s, bon, desc] = hasard([
-    ['propanone-g', 1738, 'co-carbonyle', 'fine et forte'], ['ester', 1743, 'co-ester', 'fine et forte'],
+    ['propanone-l', 1715, 'co-carbonyle', 'fine et forte'], ['ester', 1743, 'co-ester', 'fine et forte'],
     ['acide', 2980, 'oh-acide', 'très large, de 2 500 à 3 300 cm<sup>−1</sup>'], ['butanol-l', 3330, 'oh-cond', 'large et forte'], ['butanol-g', 3640, 'oh-gaz', 'fine, moyenne']]);
-  const choix = ['oh-gaz', 'oh-cond', 'oh-acide', 'ch', 'co-ester', 'co-carbonyle', 'co-acide'];
+  // vers 1 715 cm⁻¹, les intervalles « carbonyle » et « acide » conviennent tous les deux : l'acide n'est pas proposé
+  const choix = ['oh-gaz', 'oh-cond', 'oh-acide', 'ch', 'co-ester', 'co-carbonyle', 'co-acide'].filter(id => !(bon === 'co-carbonyle' && id === 'co-acide'));
   const options = choix.map(id => o(id, `${ligneIR(id).liaison} (${intervalle(ligneIR(id))})`));
   const ind = {};
   choix.forEach(id => {
@@ -79,7 +80,7 @@ function attribuer() {
     else if (id === 'oh-gaz') ind[id] = 'L\'O–H libre (gaz) donne une bande fine vers 3 600 – 3 650 cm<sup>−1</sup>.';
     else ind[id] = `La bande n'est pas dans l'intervalle ${intervalle(r)} ${CM1}.`;
   });
-  return { theme: 'Attribuer une bande', enonce: `<p>La bande repérée par « ? » est ${desc}, vers ${fmt(Math.round(s / 10) * 10)} ${CM1}.</p>`,
+  return { theme: 'Attribuer une bande', enonce: `<p>La bande repérée par « ? » est ${desc}, vers ${fmt(Math.round(s / 5) * 5)} ${CM1}.</p>`,
     figure: z => { z.innerHTML = figIR([{ bandes: MOLS[m].bandes }], { titre: 'Spectre IR', etiq: [{ s, t: '?' }] }) + AP.boutonTableIR(); },
     parties: [fq.choix('À quelle liaison l\'attribues-tu (table IR) ?', options, bon, { colonne: true, indices: ind,
       solution: `<p>${ligneIR(bon).liaison} : ${intervalle(ligneIR(bon))} ${CM1}, ${ligneIR(bon).largeur}, ${ligneIR(bon).intensite}.</p>` })] };
