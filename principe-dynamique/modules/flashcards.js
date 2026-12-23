@@ -163,9 +163,9 @@
           { id: 'pfd-3a-acceleration', type: 'definition', competence: 'Définir l\'accélération : a = dv/dt, la dérivée de la vitesse par rapport au temps (variation de la vitesse au cours du temps), en m·s−2', faces: [
             { q: '<p>Qu\'est-ce que l\'accélération a ? Sa formule, son unité ?</p>',
               r: formule('a = ' + fr('dv', 'dt') + ' = v′') + `<p>La <b>dérivée de la vitesse</b> par rapport au temps : la variation de la vitesse au cours du temps, en <b>${MS2}</b>.</p>` }] },
-          { id: 'pfd-3a-facons', type: 'methode', competence: 'Choisir comment calculer a selon ce que l\'on connaît : v(t) → a = v′ ; vitesse constante → a = 0 ; vitesses de départ et d\'arrivée → a = Δv / Δt ; forces → a = Σ F / m', faces: [
+          { id: 'pfd-3a-facons', type: 'methode', competence: 'Choisir comment calculer a selon ce que l\'on connaît : v(t) → a = v′ ; mouvement rectiligne uniforme → a = 0 ; vitesses de départ et d\'arrivée → a = Δv / Δt ; forces → a = Σ F / m', faces: [
             { q: '<p>Comment calculer l\'accélération a selon ce que tu connais ?</p><small>Quatre cas</small>',
-              r: '<ul><li>L\'expression de v(t) : <b>a = v′</b>.</li><li>Une vitesse constante : <b>a = 0</b>.</li><li>Une vitesse de départ et d\'arrivée : <b>a = Δv / Δt</b>.</li><li>Les forces et la masse : <b>a = Σ F / m</b>.</li></ul>' }] },
+              r: '<ul><li>L\'expression de v(t) : <b>a = v′</b>.</li><li>Un mouvement rectiligne uniforme : <b>a = 0</b>.</li><li>Une vitesse de départ et d\'arrivée : <b>a = Δv / Δt</b>.</li><li>Les forces et la masse : <b>a = Σ F / m</b>.</li></ul>' }] },
       ] },
     /* ---------- Module 3 · Dériver la vitesse ---------- */
     { id: 'm3b', module: 3, titre: 'Dériver la vitesse', apres: ['module_3b_cours'], cartes: [
@@ -175,11 +175,13 @@
       ] },
     /* ---------- Module 3 · Vitesse constante ---------- */
     { id: 'm3c', module: 3, titre: 'Vitesse constante', apres: ['module_3c_cours'], cartes: [
-          { id: 'pfd-3c-constante', type: 'savoir', competence: 'Savoir qu\'une vitesse constante donne a = 0 (la vitesse ne varie pas)', faces: [
-            { q: '<p>La vitesse d\'un système est constante. Que vaut son accélération ? Pourquoi ?</p>',
+          { id: 'pfd-3c-constante', type: 'savoir', competence: 'Savoir qu\'un mouvement rectiligne uniforme donne a = 0 (la vitesse ne varie pas)', faces: [
+            { q: '<p>Un système est en mouvement rectiligne uniforme. Que vaut son accélération ? Pourquoi ?</p>',
               r: '<p><b>a = 0</b>.</p><p>La vitesse ne varie pas : la dérivée d\'une constante est nulle.</p>' },
-            { q: '<p>L\'accélération d\'un système est nulle. Que peux-tu dire de sa vitesse ?</p>',
-              r: '<p>Sa vitesse est <b>constante</b> : elle ne varie pas.</p>' }] },
+            { q: '<p>Une voiture prend un virage à vitesse constante. Son accélération est-elle nulle ?</p>',
+              r: '<p><b>Non</b>.</p><p>La <b>direction</b> de la vitesse change : a n\'est pas nulle.</p>' },
+            { q: '<p>L\'accélération d\'un système est nulle. Que peux-tu dire de sa vitesse ?</p>',
+              r: '<p>Sa vitesse est <b>constante</b>, en valeur et en direction : il est immobile ou en mouvement rectiligne uniforme.</p>' }] },
       ] },
     /* ---------- Module 3 · Accélération constante ---------- */
     { id: 'm3d', module: 3, titre: 'Accélération constante', apres: ['module_3d_cours'], cartes: [

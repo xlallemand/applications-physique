@@ -92,6 +92,15 @@ const G3 = [
   },
 ];
 
+// question piège : uniforme mais pas rectiligne
+function virage() {
+  const [txt, qui] = hasard([['Une moto prend un virage à 60 km/h constants.', 'la moto'], ['Un satellite tourne autour de la Terre, sur un cercle, à vitesse constante.', 'le satellite'], ['La nacelle d\'une grande roue tourne à vitesse constante.', 'la nacelle'], ['Une voiture roule en ligne droite à 80 km/h constants.', '']]);
+  return { theme: 'Vitesse constante', enonce: `<p>${txt}</p>`,
+    parties: [fq.choix('Que vaut son accélération ?', [o('nulle', 'elle est nulle'), o('non', 'elle n\'est pas nulle')], qui ? 'non' : 'nulle',
+      { melanger: false, indices: { nulle: 'La valeur de la vitesse est constante, mais sa direction change.', non: 'Ligne droite et vitesse constante : la vitesse ne varie pas du tout.' },
+        solution: qui ? `<p>La direction de la vitesse change : l'accélération de ${qui} n'est <b>pas nulle</b>, même à vitesse constante.</p>` : '<p>Mouvement rectiligne uniforme : a = 0.</p>' })] };
+}
+
 /* ---------- Groupe 4 : unité ---------- */
 const G4 = [
   function unite() {
@@ -100,15 +109,15 @@ const G4 = [
   },
 ];
 
-// tirage : 4 + 3 + 2 + 1 questions
+// tirage : 4 + 2 + 2 + 1 + 1 questions
 function tirage() {
-  return G1.map(f => f()).concat(G2.map(f => f()), G3.map(f => f()), G4.map(f => f()));
+  return G1.map(f => f()).concat(melanger(G2).slice(0, 2).map(f => f()), [virage()], G3.map(f => f()), G4.map(f => f()));
 }
 
 PFD.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 3 · QUESTIONS', titre: 'Accélération',
-  intro: '<p class="er-contexte">10 questions tirées au hasard : a = Δv / Δt avec conversions de km/h en m/s, dérivées de la vitesse, signe et valeur de l\'accélération.</p>',
+  intro: '<p class="er-contexte">10 questions tirées au hasard : a = Δv / Δt avec conversions de km/h en m/s, dérivées de la vitesse, vitesse constante, signe et valeur de l\'accélération.</p>',
   questions: tirage,
   revoir: { href: 'module_3a_cours.html', label: 'Revoir les cours' },
   suite: { href: 'module_4a_cours.html', label: 'Module 4 : principe fondamental de la dynamique →' },

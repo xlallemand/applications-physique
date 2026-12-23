@@ -265,7 +265,7 @@
           '<p>Cela signifie que l\'intensité du poids est 620 fois supérieure à celle de la poussée d\'Archimède : on peut donc négliger cette dernière devant le poids.</p>',
           { rel: .02, affiche: '620', diag: v => proche(v, FA19 / P19, .03) ? 'Rapport inversé : P / F<sub>archi</sub>.' : 'P / F<sub>archi</sub>.' }),
         choix('3. La vitesse est constante (et le mouvement rectiligne). Que peut-on en déduire ?', [o('ok', 'l\'accélération est nulle'), o('a', 'l\'accélération est égale à g'), o('b', 'l\'accélération est constante mais non nulle')], 'ok',
-          '<p>Si la vitesse est constante, alors son accélération est nulle.</p>', { indices: { a: 'L\'accélération est la variation de la vitesse.', b: 'La vitesse ne varie pas.' } }),
+          '<p>Le mouvement est rectiligne uniforme (chute verticale, vitesse constante) : l\'accélération est nulle.</p>', { indices: { a: 'L\'accélération est la variation de la vitesse.', b: 'La vitesse ne varie pas.' } }),
         nombre('4. Détermine la valeur de la force de frottement (3 chiffres significatifs).', 'f =', P19, 'N', calc(`D'après les questions précédentes, Σ <span class="vec-nom">F</span> = <span class="vec-nom">0</span> (<span class="vec-nom">F</span><sub>archi</sub> négligée), donc f − P = 0, c'est-à-dire : f = P = ${c('3,92 N')}`),
           { rel: .01, affiche: '3,92', diag: v => proche(v, P19 - FA19, .002) ? 'La poussée d\'Archimède est négligeable : f = P.' : proche(v, 0) ? 'Le poids, lui, n\'est pas nul : f compense P.' : 'Σ <span class="vec-nom">F</span> = <span class="vec-nom">0</span> donc f = P.' }),
       ] },
