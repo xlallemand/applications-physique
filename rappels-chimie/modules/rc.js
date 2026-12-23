@@ -78,6 +78,8 @@
     const dec = Math.max(0, n - 1 - e);
     return fmt(+v.toPrecision(n), dec);
   }
+  // même arrondi, toujours en écriture décimale (réponse écrite dans un champ : 0,0050)
+  const decimal = (v, n) => (v === 0 ? '0' : fmt(+v.toPrecision(n), Math.max(0, n - 1 - Math.floor(Math.log10(Math.abs(+v.toPrecision(n))) + 1e-12))));
   // lecture d'une saisie : « 2,3 », « −0,5 », « 2.5e-3 »
   function lire(s) {
     const t = String(s == null ? '' : s).trim().replace(/[\s  ]/g, '').replace(',', '.').replace(/[−–]/g, '-');
@@ -303,10 +305,11 @@
     bVal.onclick = valider;
     return { montrer() { ch.input.value = affichage(p); ch.desactiver(true); bVal.fermer(); } };
   }
-  // Réponse affichée dans le champ (« Afficher la réponse ») : arrondie comme la réponse attendue
+  // Réponse affichée dans le champ (« Afficher la réponse ») : arrondie comme dans la correction :
+  // p.cs (chiffres significatifs) ou p.dec (décimales)
   function affichage(p) {
     if (p.affiche) return p.affiche;
-    if (p.cs) return cs(p.valeur, p.cs).replace(/<[^>]+>/g, '');
+    if (p.cs) return decimal(p.valeur, p.cs);
     if (p.dec != null) return fmt(p.valeur, p.dec);
     return fmt(p.valeur);
   }
@@ -664,7 +667,7 @@
     <p class="rc-mnemo-t">À gauche, « <b>c m</b> » ; à droite, « <b>c M</b> » : les mêmes lettres de chaque côté, m minuscule (masse) à gauche, M majuscule (masse molaire) à droite.</p></div>`;
 
   window.RC = Object.assign(window.RC || {}, {
-    NB, MOINS, fmt, cs, sci, decomposer, lire, proche, MA, f, atomes, M, Mdetail, charge, SOLIDES, fr, CALC, demo, deuxCS, egal, U,
+    NB, MOINS, fmt, cs, decimal, sci, decomposer, lire, proche, MA, f, atomes, M, Mdetail, charge, SOLIDES, fr, CALC, demo, deuxCS, egal, U,
     el, secouer, melanger, hasard, entre, tirer, de, du, champ, champsSci, PARTIES, question, serie, confettis,
     menu, accueil, PLAN, flecheCourbe, mnemo,
   });

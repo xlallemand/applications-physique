@@ -64,7 +64,7 @@ function schema() {
         return { montrer: () => d.montrer() };
       },
       solution: `<p>Formule avec les noms de l'énoncé : ${cM} × ${VM} = ${cF} × ${VF}.</p>` },
-    { type: 'nombre', q: `Calcule ${cF}.`, label: `${cF} =`, valeur: s.cF, unite: `mol/L ${CALC}`, rel: .02,
+    { type: 'nombre', q: `Calcule ${cF}.`, label: `${cF} =`, valeur: s.cF, cs: 2, unite: `mol/L ${CALC}`, rel: .02,
       diag: v => diag(v, [[s.cM * s.f, `Diluer, c'est diminuer la concentration : ${cF} = ${cM} / f.`], [s.cM * s.VM * s.VF, `${cF} = ${cM} × ${VM} / ${VF} : ${VF} est au dénominateur.`]]),
       solution: demo([`${cM} × ${VM} = ${cF} × ${VF}`, `⟺ ${cF} = ${fr(`${cM} × ${VM}`, VF)}`, `= ${fr(`${C(s.cM)} × ${fmt(s.VM, 1)}`, fmt(s.VF, 1))}`, `= <span class="c">${C(s.cF)} mol/L</span>`]) }] };
 }
@@ -95,7 +95,7 @@ function fille() {
 function prelever() {
   const s = situation(), [cM, VM, cF, VF] = s.n;
   return { theme: 'Volume à prélever', enonce: `<p>On dispose d'une solution de concentration ${cM} = ${C(s.cM)} mol/L. On veut préparer ${VF} = ${fmt(s.VF, 1)} mL de solution à ${cF} = ${C(s.cF)} mol/L.</p>`,
-    parties: [{ type: 'nombre', q: `Quel volume ${VM} faut-il prélever ?`, label: `${VM} =`, valeur: s.VM, unite: `mL ${CALC}`, rel: .01,
+    parties: [{ type: 'nombre', q: `Quel volume ${VM} faut-il prélever ?`, label: `${VM} =`, valeur: s.VM, dec: 1, unite: `mL ${CALC}`, rel: .01,
       diag: v => diag(v, [[s.VF * s.f, `Le volume prélevé est plus petit que celui de la fiole : ${VM} = ${VF} / f.`], [s.VF, `${fmt(s.VF, 1)} mL est le volume de la fiole : on n'en prélève qu'une partie.`]]),
       solution: demo([`${cM} × ${VM} = ${cF} × ${VF}`, `⟺ ${VM} = ${fr(`${cF} × ${VF}`, cM)}`, `= ${fr(`${C(s.cF)} × ${fmt(s.VF, 1)}`, C(s.cM))}`, `= <span class="c">${fmt(s.VM, 1)} mL</span>`, `> OU : f = ${fr(cM, cF)} = ${fmt(s.f)}, puis ${VM} = ${VF} / f.`]) }] };
 }
@@ -130,10 +130,10 @@ function protocole() {
 function massique() {
   const E = hasard([['C12H22O11', 'saccharose'], ['C6H12O6', 'glucose'], ['NaCl', 'chlorure de sodium'], ['CuSO4', 'sulfate de cuivre']]);
   const M = +RC.M(E[0]).toPrecision(4), c2 = hasard([5.0e-4, 2.0e-3, 1.0e-3, 4.0e-3, 2.5e-3]), cm = c2 * M;
-  return { theme: 'Concentration massique après dilution', enonce: `<p>Après dilution, une solution de ${E[1]} ${RC.f(E[0])} a une concentration c<sub>2</sub> = ${sci(c2, 2)} mol/L. M<sub>${RC.f(E[0])}</sub> = ${RC.Mdetail(E[0])} = ${fmt(M)} g/mol.</p>`,
-    parties: [{ type: 'nombre', q: 'Quelle est sa concentration massique ?', label: 'c<sub>m2</sub> =', valeur: cm, unite: `g/L ${CALC}`, rel: .02,
+  return { theme: 'Concentration massique après dilution', enonce: `<p>Après dilution, une solution de ${E[1]} ${RC.f(E[0])} a une concentration c<sub>2</sub> = ${sci(c2, 2)} mol/L. M<sub>${RC.f(E[0])}</sub> = ${RC.Mdetail(E[0])} = ${fmt(M, 1)} g/mol.</p>`,
+    parties: [{ type: 'nombre', q: 'Quelle est sa concentration massique ?', label: 'c<sub>m2</sub> =', valeur: cm, cs: 3, unite: `g/L ${CALC}`, rel: .02,
       diag: v => diag(v, [[c2 / M, 'c<sub>m</sub> = c × M (mol/L × g/mol = g/L).']]),
-      solution: demo([`c<sub>m2</sub> = c<sub>2</sub> × M<sub>${RC.f(E[0])}</sub>`, `= ${sci(c2, 2)} × ${fmt(M)}`, `≈ <span class="c">${cs(cm, 3)} g/L</span>`, RC.deuxCS(cm, 'g/L')]) }] };
+      solution: demo([`c<sub>m2</sub> = c<sub>2</sub> × M<sub>${RC.f(E[0])}</sub>`, `= ${sci(c2, 2)} × ${fmt(M, 1)}`, `≈ <span class="c">${cs(cm, 3)} g/L</span>`, RC.deuxCS(cm, 'g/L')]) }] };
 }
 
 /* ---------- solution du laboratoire diluée : concentration puis volume à prélever ----------
@@ -147,7 +147,7 @@ function laboratoire() {
       { type: 'sci', q: 'Concentration de la solution diluée :', label: 'c<sub>1</sub> =', valeur: c1, unite: 'mol/L', cs: 2,
         diag: v => diag(v, [[S[1] * f, 'Diluer, c\'est diminuer la concentration : c<sub>1</sub> = c<sub>0</sub> / f.'], [S[1], 'La concentration change : divise par f.']]),
         solution: demo([`c<sub>1</sub> = ${fr('c<sub>0</sub>', 'f')}`, `= ${fr(C(S[1]), f)}`, `= <span class="c">${sci(c1, 2)} mol/L</span>`]) },
-      { type: 'nombre', q: 'Volume de solution à prélever :', label: 'V<sub>0</sub> =', valeur: Vp, unite: 'mL', rel: .01,
+      { type: 'nombre', q: 'Volume de solution à prélever :', label: 'V<sub>0</sub> =', valeur: Vp, dec: 1, unite: 'mL', rel: .01,
         diag: v => diag(v, [[V * f, 'V<sub>0</sub> = V<sub>1</sub> / f : on prélève un petit volume.'], [V, `${fmt(V)} mL est le volume à préparer : on n'en prélève qu'une partie.`]]),
         solution: demo([`V<sub>0</sub> = ${fr('V<sub>1</sub>', 'f')}`, `= ${fr(fmt(V), f)}`, `= <span class="c">${fmt(Vp, 1)} mL</span>`]) }] };
 }

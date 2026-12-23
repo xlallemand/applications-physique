@@ -51,7 +51,7 @@ const avecIons = R => (R.r.includes('HCl') ? BANQUE.REACTIONS.ions1.find(x => x.
 const REACTIONS = BANQUE.REACTIONS.simples.concat(BANQUE.REACTIONS.quatre).map(avecIons);
 const fR = MOL.formuleHTML;            // formules écrites comme dans la banque : 'Fe2+', 'H+'
 const reaction = () => BANQUE.quantites(hasard(REACTIONS), BANQUE.NIVEAUX.dixieme);
-const enonceR = q => `<p class="av-equation">${AV.equationHTML(q)}</p><p>Quantités initiales : ${q.r.map((s, k) => `${fmt(q.n0[k])} mol de ${fR(s)}`).join(' et ')} ; pas de produit au départ.</p>`;
+const enonceR = q => `<p class="av-equation">${AV.equationHTML(q)}</p><p>Quantités initiales : ${q.r.map((s, k) => `${fmt(q.n0[k], 1)} mol de ${fR(s)}`).join(' et ')} ; pas de produit au départ.</p>`;
 
 function tableau() {
   const q = reaction();
@@ -65,7 +65,7 @@ function limitant() {
 }
 function final() {
   const q = reaction(), K = AV.calculer(q);
-  return { theme: 'État final', enonce: enonceR(q) + `<p>Le réactif limitant est ${fR(q.r[K.L])} et x<sub>max</sub> = ${fmt(K.xmax)} mol.</p>`,
+  return { theme: 'État final', enonce: enonceR(q) + `<p>Le réactif limitant est ${fR(q.r[K.L])} et x<sub>max</sub> = ${fmt(K.xmax, 1)} mol.</p>`,
     parties: [AV.partieFinal(q, 'decimal', 'Calcule les quantités de matière à l\'état final.')] };
 }
 // masse ou volume de produit (V = n × Vm)
@@ -77,17 +77,17 @@ function produit() {
     { r: ['CuO', 'C'], c: [2, 1], p: 'Cu', cp: 2, nom: 'cuivre', eq: '2 CuO(s) + C(s) → 2 Cu(s) + CO<sub>2</sub>(g)', gaz: false },
     { r: ['Fe', 'O2'], c: [3, 2], p: 'Fe3O4', cp: 1, nom: 'oxyde de fer', eq: '3 Fe + 2 O<sub>2</sub> → Fe<sub>3</sub>O<sub>4</sub>', gaz: false }]);
   const xmax = hasard([0.010, 0.020, 0.025, 0.050, 0.10, 0.15]), n = cas.cp * xmax, Vm = 24;
-  if (cas.gaz) return { theme: 'Volume de gaz produit', enonce: `<p class="av-equation">${cas.eq}</p><p>À l'état final, x<sub>max</sub> = ${fmt(xmax)} mol. V<sub>m</sub> = 24 L/mol.</p>`,
+  if (cas.gaz) return { theme: 'Volume de gaz produit', enonce: `<p class="av-equation">${cas.eq}</p><p>À l'état final, x<sub>max</sub> = ${cs(xmax, 2)} mol. V<sub>m</sub> = 24 L/mol.</p>`,
     parties: [
-      { type: 'nombre', q: `Quantité de ${cas.nom} formé :`, label: `n<sub>${f(cas.p)}</sub> =`, valeur: n, unite: 'mol', rel: .01, solution: `<p>n<sub>${f(cas.p)}</sub> = ${cas.cp > 1 ? cas.cp + ' × ' : ''}x<sub>max</sub> = ${fmt(n)} mol.</p>` },
-      { type: 'nombre', q: `Volume de ${cas.nom} formé :`, label: `V<sub>${f(cas.p)}</sub> =`, valeur: n * Vm, unite: `L ${CALC}`, rel: .01,
+      { type: 'nombre', q: `Quantité de ${cas.nom} formé :`, label: `n<sub>${f(cas.p)}</sub> =`, valeur: n, cs: 2, unite: 'mol', rel: .01, solution: `<p>n<sub>${f(cas.p)}</sub> = ${cas.cp > 1 ? cas.cp + ' × ' : ''}x<sub>max</sub> = ${cs(n, 2)} mol.</p>` },
+      { type: 'nombre', q: `Volume de ${cas.nom} formé :`, label: `V<sub>${f(cas.p)}</sub> =`, valeur: n * Vm, cs: 2, unite: `L ${CALC}`, rel: .01,
         diag: v => diag(v, [[n / Vm, 'V = n × V<sub>m</sub> : on multiplie.'], [n * Vm * 1000, 'V<sub>m</sub> est en L/mol : le volume est en L.']]),
-        solution: demo([`V<sub>${f(cas.p)}</sub> = n<sub>${f(cas.p)}</sub> × V<sub>m</sub> = ${fmt(n)} × 24 = <span class="c">${cs(n * Vm, 2)} L</span>`]) }] };
+        solution: demo([`V<sub>${f(cas.p)}</sub> = n<sub>${f(cas.p)}</sub> × V<sub>m</sub> = ${cs(n, 2)} × 24 = <span class="c">${cs(n * Vm, 2)} L</span>`]) }] };
   const M = +RC.M(cas.p).toPrecision(4);
-  return { theme: 'Masse de produit', enonce: `<p class="av-equation">${cas.eq}</p><p>À l'état final, x<sub>max</sub> = ${fmt(xmax)} mol. M<sub>${f(cas.p)}</sub> = ${fmt(M)} g/mol.</p>`,
-    parties: [{ type: 'nombre', q: `Masse de ${cas.nom} formé :`, label: `m<sub>${f(cas.p)}</sub> =`, valeur: n * M, unite: `g ${CALC}`, rel: .015,
+  return { theme: 'Masse de produit', enonce: `<p class="av-equation">${cas.eq}</p><p>À l'état final, x<sub>max</sub> = ${cs(xmax, 2)} mol. M<sub>${f(cas.p)}</sub> = ${fmt(M, 1)} g/mol.</p>`,
+    parties: [{ type: 'nombre', q: `Masse de ${cas.nom} formé :`, label: `m<sub>${f(cas.p)}</sub> =`, valeur: n * M, cs: 3, unite: `g ${CALC}`, rel: .015,
       diag: v => diag(v, [[xmax * M, `n<sub>${f(cas.p)}</sub> = ${cas.cp} × x<sub>max</sub> : le nombre stœchiométrique compte.`], [n / M, 'm = n × M : on multiplie.']]),
-      solution: demo([`n<sub>${f(cas.p)}</sub> = ${cas.cp > 1 ? cas.cp + ' × ' : ''}x<sub>max</sub> = ${fmt(n)} mol`, `m<sub>${f(cas.p)}</sub> = n × M = ${fmt(n)} × ${fmt(M)} ≈ <span class="c">${cs(n * M, 3)} g</span>`]) }] };
+      solution: demo([`n<sub>${f(cas.p)}</sub> = ${cas.cp > 1 ? cas.cp + ' × ' : ''}x<sub>max</sub> = ${cs(n, 2)} mol`, `m<sub>${f(cas.p)}</sub> = n × M = ${cs(n, 2)} × ${fmt(M, 1)} ≈ <span class="c">${cs(n * M, 3)} g</span>`]) }] };
 }
 // proportions stœchiométriques
 function stoechio() {
@@ -96,9 +96,9 @@ function stoechio() {
     ['C<sub>3</sub>H<sub>8</sub> + 5 O<sub>2</sub> → 3 CO<sub>2</sub> + 4 H<sub>2</sub>O', 'C<sub>3</sub>H<sub>8</sub>', 1, 'O<sub>2</sub>', 5]]);
   const [eq, A, a, B, b] = cas, nA = hasard([0.30, 0.60, 0.90, 1.2, 0.15]), nB = nA * b / a;
   return { theme: 'Mélange stœchiométrique', enonce: `<p class="av-equation">${eq}</p>`,
-    parties: [{ type: 'nombre', q: `Quelle quantité de ${B} faut-il pour ${fmt(nA)} mol de ${A}, dans les proportions stœchiométriques ?`, label: `n(${B}) =`, valeur: nB, unite: 'mol', rel: .01,
+    parties: [{ type: 'nombre', q: `Quelle quantité de ${B} faut-il pour ${cs(nA, 2)} mol de ${A}, dans les proportions stœchiométriques ?`, label: `n(${B}) =`, valeur: nB, cs: 2, unite: 'mol', rel: .01,
       diag: v => diag(v, [[nA * a / b, `Rapport inversé : ${fr(`n(${B})`, b)} = ${fr(`n(${A})`, a)}.`], [nA, 'Les nombres stœchiométriques comptent.']]),
-      solution: demo([`${fr(`n(${B})`, b)} = ${fr(`n(${A})`, a)}`, `⟺ n(${B}) = ${fr(`${b} × ${fmt(nA)}`, a)} = <span class="c">${fmt(+nB.toPrecision(3))} mol</span>`]) }] };
+      solution: demo([`${fr(`n(${B})`, b)} = ${fr(`n(${A})`, a)}`, `⟺ n(${B}) = ${fr(`${b} × ${cs(nA, 2)}`, a)} = <span class="c">${cs(nB, 2)} mol</span>`]) }] };
 }
 // vocabulaire : transformation totale ou non totale, avancement final et avancement maximal
 function vocabulaire() {
