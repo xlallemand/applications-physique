@@ -471,7 +471,7 @@
     // exercice repris en route (q.reprise : détails des questions déjà faites) : elles sont repliées, avec leur correction
     const deja = (q.reprise || []).slice(0, n - 1);
     if (deja.length) {
-      const d = el('details', 'ph-faites', `<summary>${deja.length > 1 ? `Questions 1 ${deja.length > 2 ? 'à' : 'et'} ${deja.length}` : 'Question 1'} : déjà fait (revoir)</summary>`);
+      const d = el('details', 'ph-faites', `<summary>${deja.length > 1 ? `Questions 1 ${deja.length > 2 ? 'à' : 'et'} ${deja.length}` : 'Question 1'} : déjà fait (revoir)</summary>`);
       zone.appendChild(d);
       deja.forEach(x => {
         const p = q.parties[rendues++], bon = p.options && p.options.find(y => y.id === p.bonne);
@@ -555,7 +555,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : relis le cours, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>${niv ? `<p class="er-meta">Niveau ${nomNiv()}</p>` : ''}
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${niv ? '<button type="button" class="btn-secondary" data-a="niv">Changer de niveau</button>' : ''}
@@ -763,16 +763,16 @@
      PLAN DE L'APPLICATION ET NAVIGATION (voir assets/sommaire.js)
      ============================================================ */
   const PLAN = [
-    { n: 1, titre: 'Lois des circuits (rappels)', desc: 'Intensité i = dq/dt, conventions récepteur et générateur, loi d\'Ohm, loi des nœuds, loi des mailles, ordre à suivre, appareils de mesure', fiche: 'fiche_1',
+    { n: 1, titre: 'Lois des circuits (rappels)', desc: 'Intensité i = dq/dt, conventions récepteur et générateur, loi d\'Ohm, loi des nœuds, loi des mailles, ordre à suivre, appareils de mesure', fiche: 'fiche_1',
       parties: [{ nom: 'Lois des circuits', cours: 'module_1_cours', questions: 'module_1_questions' }] },
-    { n: 2, titre: 'Le condensateur et les capteurs capacitifs', desc: 'Armatures et isolant, charges q et −q, q = C u<sub>C</sub>, i = C du<sub>C</sub>/dt, capacité en farads, C = εS/ℓ, capteurs capacitifs (remplissage, écran tactile, clavier, humidité, accéléromètre)', fiche: 'fiche_2',
+    { n: 2, titre: 'Le condensateur et les capteurs capacitifs', desc: 'Armatures et isolant, charges q et −q, q = C u<sub>C</sub>, i = C du<sub>C</sub>/dt, capacité en farads, C = εS/ℓ, capteurs capacitifs (remplissage, écran tactile, clavier, humidité, accéléromètre)', fiche: 'fiche_2',
       sousModules: true,
       parties: [
         { nom: 'Le condensateur', slug: 'condensateur', cours: 'module_2a_cours', noms: { cours: 'Cours : le condensateur' } },
         { nom: 'Capteurs capacitifs', slug: 'capteurs', cours: 'module_2b_cours', noms: { cours: 'Cours : capteurs capacitifs' } },
         { nom: 'Animation', simulation: 'module_2_simulation', noms: { simulation: 'Animation : capteurs capacitifs' } },
         { nom: 'Le condensateur', questions: 'module_2_questions' }] },
-    { n: 3, titre: 'Charge et décharge d\'un condensateur', desc: 'Circuit RC série : équation différentielle, solution exponentielle, vérifier une solution, temps caractéristique τ = RC (tangente à l\'origine, 63 %, 37 %, 5τ), date pour atteindre une tension (ln)', fiche: 'fiche_3',
+    { n: 3, titre: 'Charge et décharge d\'un condensateur', desc: 'Circuit RC série : équation différentielle, solution exponentielle, vérifier une solution, temps caractéristique τ = RC (tangente à l\'origine, 63 %, 37 %, 5τ), date pour atteindre une tension (ln)', fiche: 'fiche_3',
       sousModules: true,
       parties: [
         { nom: 'Outils mathématiques', slug: 'maths', cours: 'module_3_maths_cours', noms: { cours: 'Cours : outils mathématiques (équation différentielle, exponentielle)' } },

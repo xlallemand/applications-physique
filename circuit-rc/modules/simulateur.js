@@ -184,7 +184,7 @@
           const v2 = CRC.lire(ch.input.value), vrai = k === 'R' ? st.cacheV / 1e3 : st.cacheV * 1e6;
           if (isNaN(v2)) { C_.message('Écris un nombre.', 'refus'); return; }
           if (Math.abs(v2 - vrai) <= .05 * vrai) { trouve[k] = true; C_.message(`Juste : ${k}${NB}=${NB}${k === 'R' ? resTxt(st.cacheV) : capTxt(st.cacheV)}.`, 'ok'); verifier(); }
-          else C_.message(`Ce n'est pas ça. ${k === 'R' ? 'R = τ / C' : 'C = τ / R'}, τ en s, ${k === 'R' ? 'C en F' : 'R en Ω'}.`, 'refus');
+          else C_.message(`Ce n'est pas ça. ${k === 'R' ? 'R = τ / C' : 'C = τ / R'}, τ en s, ${k === 'R' ? 'C en F' : 'R en Ω'}.`, 'refus');
         };
       }
       R_.lire();
@@ -194,7 +194,7 @@
     /* ---------- schéma : MONTAGE, puis charges et courant par-dessus ---------- */
     let circ = null;
     function schema() {
-      const tR = st.cache === 'R' ? 'R = ?' : `R = ${resTxt(st.R)}`, tC = st.cache === 'C' ? 'C = ?' : capTxt(st.C);
+      const tR = st.cache === 'R' ? 'R = ?' : `R = ${resTxt(st.R)}`, tC = st.cache === 'C' ? 'C = ?' : capTxt(st.C);
       circ = st.mode === 'cren' ? CRC.circuit('creneau', { E: true, i: true, uC: true, C: tC }) : CRC.circuit('inverseur', { E: true, i: true, uC: true, voie: true, position: st.pos, C: tC, points: false });
       // valeur de R sous la résistance (dans le rectangle, elle serait illisible)
       circ.textes.push(st.mode === 'cren' ? { x: 130, y: 48, t: tR, a: 'middle' } : { x: 158, y: 60, t: tR, a: 'middle' });
@@ -319,7 +319,7 @@
         s += `<circle cx="${f1(X(tP))}" cy="${f1(Y(uP))}" r="9" fill="#fff" stroke="${COUL.tangente}" stroke-width="2"/>`;
         if (tI > 0 && tI <= fen) {
           s += `<circle cx="${f1(X(tI))}" cy="${f1(Y(a.uf))}" r="4" fill="${COUL.tangente}"/><line x1="${f1(X(tI))}" y1="${f1(Y(a.uf))}" x2="${f1(X(tI))}" y2="${f1(Y(0))}" stroke="${ENCRE2}" stroke-dasharray="3 3"/>`;
-          lect.push(`La tangente coupe ${a.uf === 0 ? 'l\'axe des temps' : 'la droite u = ' + fmt(a.uf, 1) + ' V'} à t${NB}=${NB}<b>${tTxt(tI)}</b>`);
+          lect.push(`La tangente coupe ${a.uf === 0 ? 'l\'axe des temps' : 'la droite u = ' + fmt(a.uf, 1) + ' V'} à t${NB}=${NB}<b>${tTxt(tI)}</b>`);
         }
       }
       if (o.hl) {
@@ -367,8 +367,8 @@
     const liste = [
       { t: 'Trouve τ avec la <b>tangente à l\'origine</b> (onglet Outils) : fais-la coïncider avec la courbe au départ (à 3 % près).',
         ok: () => !acq.cren && st.outils.tan && Math.abs(acq.uf - acq.u0) > .3 * acq.E && Math.abs((acq.uf - acq.u0) / st.pente / acq.tau - 1) <= .03 },
-      { t: 'Charge à partir de 0 : trouve τ par la <b>méthode des 63 %</b> (droite u = constante placée à 0,63 E).', ok: () => charge0(acq) && st.outils.hl && Math.abs(st.hl / acq.E - .632) <= .01 },
-      { t: 'Vérifie que τ = RC : calcule RC pour les réglages actuels.', ok: () => rcSaisi != null && !st.cache && Math.abs(rcSaisi - tau() * 1e3) <= .02 * tau() * 1e3 },
+      { t: 'Charge à partir de 0 : trouve τ par la <b>méthode des 63 %</b> (droite u = constante placée à 0,63 E).', ok: () => charge0(acq) && st.outils.hl && Math.abs(st.hl / acq.E - .632) <= .01 },
+      { t: 'Vérifie que τ = RC : calcule RC pour les réglages actuels.', ok: () => rcSaisi != null && !st.cache && Math.abs(rcSaisi - tau() * 1e3) <= .02 * tau() * 1e3 },
       { t: 'Double R et compare les deux charges (la précédente reste en tirets).', ok: () => fantome && !fantome.cren && !acq.cren && fantome.pos === acq.pos && Math.abs(acq.R / fantome.R - 2) < .01 && acq.C === fantome.C },
       { t: 'Mode « À trouver » (onglet Réglages) : retrouve une capacité C inconnue.', ok: () => trouve.C },
       { t: 'Charge à partir de 0 : laisse la charge aller jusqu\'au régime permanent (au moins 5τ).', ok: () => charge0(acq) && acq.t >= 5 * acq.tau },
@@ -377,7 +377,7 @@
     const D = CRC.defis($('zoneDefis'), liste, {
       bilan: 'Tous les défis sont réussis. Relis le <b>Bilan</b>.',
       surReussite: l => {
-        const m = { 0: `Bravo : τ${NB}≈${NB}${tTxt(acq.tau, 2)}, et RC${NB}=${NB}${tTxt(tau(), 2)}.`, 1: `À 0,63${NB}E, t${NB}=${NB}τ${NB}=${NB}${tTxt(acq.tau, 2)}.`, 2: 'τ = RC : c\'est bien la durée lue sur la courbe.',
+        const m = { 0: `Bravo : τ${NB}≈${NB}${tTxt(acq.tau, 2)}, et RC${NB}=${NB}${tTxt(tau(), 2)}.`, 1: `À 0,63${NB}E, t${NB}=${NB}τ${NB}=${NB}${tTxt(acq.tau, 2)}.`, 2: 'τ = RC : c\'est bien la durée lue sur la courbe.',
           3: 'R double : τ double, la charge est deux fois plus lente.', 4: 'Bravo !', 5: `À 5τ, u<sub>C</sub>${NB}=${NB}99,3${NB}% de E : régime permanent.`, 6: `À 0,37${NB}E, t${NB}=${NB}τ${NB}=${NB}${tTxt(acq.tau, 2)}.` };
         C_.message(m[l[l.length - 1]], 'ok');
       },

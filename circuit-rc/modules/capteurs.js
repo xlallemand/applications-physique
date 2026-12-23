@@ -252,20 +252,20 @@
     }
     function aria(g) {
       if (st.capt === 'mems') return `Téléphone incliné de ${st.al} degrés, affichage ${g.portrait ? 'portrait' : 'paysage'} ; accéléromètres des axes x et y`;
-      return `Capteur ${{ cuve: 'de niveau', tact: 'tactile', clav: 'de clavier', hum: 'd\'humidité' }[st.capt]} : C = ${capa(g.C).replace(NB, ' ')}`;
+      return `Capteur ${{ cuve: 'de niveau', tact: 'tactile', clav: 'de clavier', hum: 'd\'humidité' }[st.capt]} : C = ${capa(g.C).replace(NB, ' ')}`;
     }
     function grapheC(x, y, w, h, g) {
       if (st.capt === 'cuve') {
         // même échelle pour les trois liquides : celle de l'eau, la plus grande capacité
         const er = LIQ[st.liq][1], f = v => E0 * CUVE.w * (er * v + (CUVE.H - v)) / CUVE.l * 1e9, y1 = E0 * CUVE.w * LIQ.eau[1] * CUVE.H / CUVE.l * 1e9 * 1.08;
-        return mini(x, y, w, h, { titre: `C = f(x) (${LIQ[st.liq][0]})`, x0: 0, x1: 1, y1, xn: 'x (m)', yn: 'C (nF)', fy: v => cs(v, 2), courbes: [{ f, coul: COUL.uC }], pt: [st.x, f(st.x)] });
+        return mini(x, y, w, h, { titre: `C = f(x) (${LIQ[st.liq][0]})`, x0: 0, x1: 1, y1, xn: 'x (m)', yn: 'C (nF)', fy: v => cs(v, 2), courbes: [{ f, coul: COUL.uC }], pt: [st.x, f(st.x)] });
       }
       if (st.capt === 'clav') {
         const f = l => E0 * st.sc * 1e-4 / (l * 1e-3) * 1e12, y1 = E0 * 2e-4 / .5e-3 * 1e12 * 1.05;
-        return mini(x, y, w, h, { titre: 'C = f(ℓ)', x0: .5, x1: 3, y1, xn: 'ℓ (mm)', yn: 'C (pF)', fy: v => cs(v, 2), courbes: [{ f, coul: COUL.uC }], pt: [3 - st.d, f(3 - st.d)] });
+        return mini(x, y, w, h, { titre: 'C = f(ℓ)', x0: .5, x1: 3, y1, xn: 'ℓ (mm)', yn: 'C (pF)', fy: v => cs(v, 2), courbes: [{ f, coul: COUL.uC }], pt: [3 - st.d, f(3 - st.d)] });
       }
       const f = th => E0 * (3 + .55 * th) * HUM.S / HUM.l * 1e12, y1 = f(40) * 1.08;
-      return mini(x, y, w, h, { titre: 'C = f(θ)', x0: 0, x1: 40, y1, xn: 'θ (%)', yn: 'C (pF)', fy: v => cs(v, 2), courbes: [{ f, coul: COUL.uC }], pt: [st.th, f(st.th)] });
+      return mini(x, y, w, h, { titre: 'C = f(θ)', x0: 0, x1: 40, y1, xn: 'θ (%)', yn: 'C (pF)', fy: v => cs(v, 2), courbes: [{ f, coul: COUL.uC }], pt: [st.th, f(st.th)] });
     }
     // cuve : deux plaques verticales, liquide sur la hauteur x
     function dessinCuve(z, g) {
@@ -474,7 +474,7 @@
         ok: e => ref.defi === 2 && double(e.g, ['S', 'l']) },
       { t: 'Remplissage : le capteur d\'une cuve d\'eau mesure la capacité indiquée. Trouve la hauteur de liquide x.', ok: () => reponseX != null && cibleX != null && Math.abs(reponseX - cibleX) <= .03 * cibleX },
       { t: 'Écran tactile : fais détecter un appui au nœud indiqué.', ok: e => cibleNoeud && e.det && e.det.i === cibleNoeud[0] && e.det.j === cibleNoeud[1] && !st.gant },
-      { t: 'Écran tactile : mets un gant épais et touche l\'écran. L\'appui est-il détecté ? Explique-le avec C = εS/ℓ.', preparer: () => { choisirCapteur('tact'); },
+      { t: 'Écran tactile : mets un gant épais et touche l\'écran. L\'appui est-il détecté ? Explique-le avec C = εS/ℓ.', preparer: () => { choisirCapteur('tact'); },
         ok: e => st.capt === 'tact' && st.gant && st.doigt && !e.det },
     ];
     const D = CRC.defis($('zoneDefis'), liste, {
@@ -498,7 +498,7 @@
             const v = CRC.lire(ch.input.value);
             if (isNaN(v)) { C_.message('Écris un nombre.', 'refus'); return; }
             reponseX = v; verifier();
-            if (!D.faits[3]) C_.message(v > cibleX ? 'Trop haut : compare ta valeur au graphique C = f(x).' : 'Trop bas : compare ta valeur au graphique C = f(x).', 'refus');
+            if (!D.faits[3]) C_.message(v > cibleX ? 'Trop haut : compare ta valeur au graphique C = f(x).' : 'Trop bas : compare ta valeur au graphique C = f(x).', 'refus');
           };
           if (st.capt !== 'cuve') { choisirCapteur('cuve'); presser('liq', 'eau'); st.liq = 'eau'; maj(); }
         }
