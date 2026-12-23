@@ -67,6 +67,11 @@
   .tag-unit { display: inline-block; background: var(--accent); color: white; border-radius: 8px; padding: 2px 11px; font-weight: 800; font-size: 0.95rem; }
   .tag-prefix { display: inline-block; background: var(--paper-2); border: 1px solid var(--line-strong); border-radius: 6px; padding: 1px 8px; color: var(--accent-ink); font-weight: 800; }
 
+  /* interrupteur du pavé : une petite ligne */
+  .np-pref-bar { padding: 4px 12px; margin-bottom: 12px; border-radius: 12px; }
+  .np-pref-label { font-size: .85rem; }
+  .np-pref-hint { display: none; }
+  .np-switch { transform: scale(.8); transform-origin: right center; }
   /* message sous les cases, corrections des séries (même écriture que les cours) */
   .cv-message:not(:empty) { margin: 8px 0; }
   .cv-correction p { margin: 0 0 6px; line-height: 1.6; }
@@ -782,6 +787,7 @@ function appendM3Feedback(ok, correctHtml, isDrag=false) {
     ?`<button class="btn-primary" onclick="m3Next()">Question suivante →</button>`
     :`<button class="btn-primary" onclick="m3End()">Voir mes résultats</button>`;
   cont.appendChild(btnDiv);
+  montrer(box, btnDiv);
 }
 
 function m3Next() { m3.q++; renderM3(); window.scrollTo(0,0); }
@@ -861,6 +867,14 @@ function lireReponse(cont, idC, idE) {
   if (probleme) { zone.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); return null; }
   return vC * Math.pow(10, vE);
 }
+// amène à l'écran la correction (debut) et le bouton suivant (fin)
+function montrer(debut, fin) {
+  setTimeout(() => {
+    const h = fin.getBoundingClientRect().bottom - debut.getBoundingClientRect().top;
+    if (h > innerHeight - 90) debut.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    else fin.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, 60);
+}
 // conv : question du cours (CV.simple, CV.puissance, CV.volume, CV.composee) avec valeur, diag(v) et solution
 // renvoie true / false (juste ou faux), ou null si la réponse n'est pas lisible
 function corriger(cont, idC, idE, idBouton, conv, bouton) {
@@ -878,6 +892,9 @@ function corriger(cont, idC, idE, idBouton, conv, bouton) {
   btnDiv.className = 'mt-5 text-center';
   btnDiv.innerHTML = bouton;
   cont.appendChild(btnDiv);
+  // pavé retiré, correction amenée à l'écran (son début en haut si elle est plus haute que l'écran)
+  cont.querySelectorAll('.np-section').forEach(x => x.remove());
+  montrer(fb, btnDiv);
   return ok;
 }
 
