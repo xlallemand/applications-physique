@@ -411,8 +411,9 @@ window.SUIVI = {
    "dossier": "statique-fluides",
    "titre": "Chapitre 9 : Statique des fluides",
    "groupe": "Terminale STI2D",
-   "etape": "audit-en-cours",
-   "prefixe": "FL"
+   "etape": "choix",
+   "prefixe": "FL",
+   "note": "7 propositions"
   },
   {
    "dossier": "energie-lumiere",
