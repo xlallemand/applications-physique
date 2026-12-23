@@ -339,6 +339,10 @@ html.pm-tiroir-ouvert { overflow: hidden; }
 .pmc-res-l { display: flex; align-items: center; gap: 10px; width: 100%; box-sizing: border-box; text-align: left; font: inherit; color: var(--ink); background: var(--paper); border: 0; border-radius: 12px; padding: 6px 10px; margin: 0 0 6px; cursor: pointer; overflow-x: auto; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .pmc-res-l.ici { box-shadow: inset 0 0 0 1.5px var(--accent); background: var(--cle-bg); }
 .pmc-res-l.pmc-rep { color: var(--ink-2); background: var(--sheet); box-shadow: inset 0 0 0 1.5px var(--paper-3); border-style: dashed; }
+/* équation reportée : si la place manque, la mention « ✓ reportée… » passe sous l'équation au lieu de la couper */
+.pmc-res-l.pmc-rep { flex-wrap: wrap; row-gap: 2px; }
+.pmc-rep .pmc-res-eq { flex: 1 1 auto; max-width: calc(100% - 3.2rem); }
+.pmc-rep .pmc-etat { margin-left: auto; }
 .pmc-res-l.pmc-rep.ici { box-shadow: inset 0 0 0 1.5px var(--accent); }
 .pmc-res-l:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .pmc-num { flex: none; font-size: .72rem; font-weight: 800; color: var(--ink-2); text-transform: uppercase; white-space: nowrap; }
