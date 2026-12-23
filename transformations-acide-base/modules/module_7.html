@@ -37,7 +37,7 @@ FEUILLE.init({
   num: e => e.numero || e.id.replace(/^E(\d+).*$/, '$1'),
   badgeEx: e => (e.numero || /^E\d/.test(e.id) ? 'EXERCICE ' + (e.numero || e.id.replace(/^E(\d+).*$/, '$1')) : 'EXERCICE SUPPLÉMENTAIRE'),
   avant: () => { if (window.DragDrop) DragDrop.cleanupGhosts(); },
-  intro: '<b>Les exercices 1 à 18 de la feuille</b>, avec la même numérotation, puis des exercices supplémentaires sur le logarithme. Les exercices 11 à 18 sont à faire : leur correction est fournie dans les documents partagés de l\'ENT ; tu peux aussi les faire ici.<br>Certaines questions demandent un résultat numérique (garde ta calculatrice à portée de main), d\'autres une formule (clavier de formules), un geste sur un schéma ou une équation à manipuler avec l\'éditeur d\'équations. La <b>correction détaillée</b> de chaque question est toujours disponible.',
+  intro: '<b>Les exercices 1 à 18 de la feuille</b>, avec la même numérotation, puis des exercices supplémentaires sur le logarithme. Les exercices 11 à 18 sont à faire : leur correction est fournie dans les documents partagés de l\'ENT ; tu peux aussi les faire ici.<br>Certaines questions demandent un résultat numérique (garde ta calculatrice à portée de main), d\'autres une formule (clavier de formules), un geste sur un schéma ou une équation à manipuler avec l\'éditeur d\'équations. La <b>correction détaillée</b> de chaque question est toujours disponible.',
 });
 TAB.menu('module_7');
 </script>

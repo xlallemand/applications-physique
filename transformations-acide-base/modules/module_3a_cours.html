@@ -79,7 +79,7 @@ function etape2(c) {
       <p class="crs-calc">χ(O) = 3,44 &gt; χ(H) = 2,20</p>
       <p>O attire davantage les électrons de la liaison que H.</p>
       <p>Liaison C–H :</p>
-      <p class="crs-calc">χ(C) = 2,55 ≈ χ(H) = 2,20</p>
+      <p class="crs-calc">χ(C) = 2,55 ≈ χ(H) = 2,20</p>
       <p>C et H les attirent presque autant.</p>`)}`);
   c.aToi(carte, [
     { parties: [{ type: 'choix', q: 'Le plus électronégatif des deux atomes N et C est :', melanger: false, options: [o('N', 'N'), o('C', 'C')], bonne: 'N',
@@ -106,7 +106,7 @@ function etape3(c) {
       <p class="crs-calc">Br<sup>δ−</sup>–Mg<sup>δ+</sup></p>
       <p class="crs-calc">Mg<sup>δ+</sup>–C<sup>δ−</sup></p>
       <p><b>Chlorure d'hydrogène</b> : H<sup>δ+</sup>–Cl<sup>δ−</sup>.</p>`, 'Exemples du cours')}`);
-  const liaison = (a, b, xa, xb, ok) => ({ parties: [{ type: 'choix', q: `Liaison ${a}–${b} (χ(${a}) = ${xa} ; χ(${b}) = ${xb}) :`, melanger: false,
+  const liaison = (a, b, xa, xb, ok) => ({ parties: [{ type: 'choix', q: `Liaison ${a}–${b} (χ(${a}) = ${xa} ; χ(${b}) = ${xb}) :`, melanger: false,
     options: [o('ab', `${a}<sup>δ+</sup>–${b}<sup>δ−</sup>`), o('ba', `${a}<sup>δ−</sup>–${b}<sup>δ+</sup>`), o('np', 'non polarisée')], bonne: ok,
     indice: 'L\'atome le plus électronégatif attire le doublet de la liaison : il porte δ<sup>−</sup>. C–H est non polarisée.',
     solution: ok === 'np' ? '<p>C et H ont des électronégativités proches : la liaison C–H est non polarisée.</p>' : `<p>${ok === 'ab' ? b : a} est le plus électronégatif : il porte δ<sup>−</sup>.</p>` }] });

@@ -236,17 +236,17 @@
           for (let i = 0; i < etat.length; i++) {
             const t = M.atomes[i].t, a = etat[i].d, b = nd[i];
             if (a === b) continue;
-            if (/^H$/.test(t)) return 'H n\'a que deux électrons, ceux de sa liaison : il ne porte jamais de doublet non liant.';
-            if (/^C/.test(t)) return 'C forme déjà quatre liaisons : il ne porte pas de doublet non liant.';
-            return `Compte les doublets autour de ${t} : ${nl(i)} liaison${nl(i) > 1 ? 's' : ''} et ${a} doublet${a > 1 ? 's' : ''} non liant${a > 1 ? 's' : ''}, soit ${nl(i) + a} doublets. Il en faut quatre en tout.`;
+            if (/^H$/.test(t)) return 'H n\'a que deux électrons, ceux de sa liaison : il ne porte jamais de doublet non liant.';
+            if (/^C/.test(t)) return 'C forme déjà quatre liaisons : il ne porte pas de doublet non liant.';
+            return `Compte les doublets autour de ${t} : ${nl(i)} liaison${nl(i) > 1 ? 's' : ''} et ${a} doublet${a > 1 ? 's' : ''} non liant${a > 1 ? 's' : ''}, soit ${nl(i) + a} doublets. Il en faut quatre en tout.`;
           }
           const mal = etat.findIndex((e, i) => (e.q || null) !== (M.atomes[i].q || null));
           if (mal < 0) return '';
           const bon = M.atomes.find(a => a.q);
-          if (!bon) return 'C\'est une molécule : elle ne porte pas de charge.';
-          if (etat.every(e => !e.q)) return 'Les doublets sont justes, mais c\'est un ion : place aussi sa charge.';
-          if (etat.filter(e => e.q).length > 1) return 'Une seule charge : l\'ion porte une charge élémentaire.';
-          return etat.find(e => e.q).q !== bon.q ? 'Le signe de la charge ne correspond pas à l\'ion.' : `La charge n'est pas sur le bon atome : ${bon.q === '−' ? 'c\'est l\'atome qui a gardé le doublet de la liaison rompue.' : 'c\'est l\'atome qui a partagé son doublet avec H<sup>+</sup>.'}`;
+          if (!bon) return 'C\'est une molécule : elle ne porte pas de charge.';
+          if (etat.every(e => !e.q)) return 'Les doublets sont justes, mais c\'est un ion : place aussi sa charge.';
+          if (etat.filter(e => e.q).length > 1) return 'Une seule charge : l\'ion porte une charge élémentaire.';
+          return etat.find(e => e.q).q !== bon.q ? 'Le signe de la charge ne correspond pas à l\'ion.' : `La charge n'est pas sur le bon atome : ${bon.q === '−' ? 'c\'est l\'atome qui a gardé le doublet de la liaison rompue.' : 'c\'est l\'atome qui a partagé son doublet avec H<sup>+</sup>.'}`;
         };
         const terminer = () => { fini = true; bloc.querySelector('.tab-lw-outils').remove(); bloc.querySelector('.er-petit').remove(); bloc.querySelector('.er-actions').remove(); dessiner(); };
         bloc.querySelector('[data-a="ok"]').onclick = () => { const d = defaut(); if (d) api.erreur(d); else { terminer(); api.reussi(); } };

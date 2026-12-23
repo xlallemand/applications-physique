@@ -49,7 +49,7 @@
   'use strict';
   const TAB = window.TAB;
   const M = '−';
-  const NB = ' ';
+  const NB = '\u00a0';
 
   /* ============================================================
      1. BANQUE D'ESPÈCES
@@ -499,7 +499,7 @@
     const fD = F(depart.id, depart.n), fA = F(attendu.id, attendu.n);
     const sens = attendu.n < depart.n ? -1 : 1;      // −1 : vers la base (on enlève H⁺) ; +1 : vers l'acide
     const dH = (s.el.H || 0) - (cd.H || 0), dq = s.q - qd;
-    const calcul = `${fD} (charge ${qTexte(qd)}) devient ${fA} (charge ${qTexte(qd)} ${sens < 0 ? M : '+'} 1 = ${qTexte(qa)}).`;
+    const calcul = `${fD} (charge ${qTexte(qd)}) devient ${fA} (charge ${qTexte(qd)} ${sens < 0 ? M : '+'} 1 = ${qTexte(qa)}).`;
     // confusion classique : l'acide conjugué de HO⁻ est H₂O (pas H₃O⁺)
     if (depart.id === 'eau' && depart.n === 1 && sens > 0 && (s.el.H || 0) === 3 && s.q === 1)
       return `H<sub>3</sub>O<sup>+</sup> est l'acide conjugué de H<sub>2</sub>O, pas de HO<sup>−</sup> : HO<sup>−</sup> + H<sup>+</sup> → H<sub>2</sub>O. Un seul H<sup>+</sup> s'ajoute.`;

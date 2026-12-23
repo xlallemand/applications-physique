@@ -34,15 +34,15 @@ function plusElectro() {
   // paires que l'élève doit savoir comparer sans les valeurs de χ : O, N ou halogène avec C, H ou un métal ; C ou H avec un métal
   const [a, b] = melanger(hasard([[hasard(['O', 'N', 'F', 'Cl', 'Br']), hasard(['C', 'H', 'Mg', 'Na'])], [hasard(['O', 'N', 'F', 'Cl']), hasard(['C', 'H'])], [hasard(['C', 'H']), hasard(['Mg', 'Na'])]]));
   const bon = CHI[a] > CHI[b] ? a : b;
-  return { theme: 'Électronégativité', parties: [{ type: 'choix', q: `Quel atome est le plus électronégatif : ${a} ou ${b} ?`, melanger: false, options: [o(a, a), o(b, b)], bonne: bon,
-    indice: 'À savoir : O, N et les halogènes (F, Cl…) sont plus électronégatifs que C et H ; les métaux le sont moins.', solution: `<p>${bon} est le plus électronégatif :</p><p>χ(${a}) = ${chi(a)}</p><p>χ(${b}) = ${chi(b)}</p>` }] };
+  return { theme: 'Électronégativité', parties: [{ type: 'choix', q: `Quel atome est le plus électronégatif : ${a} ou ${b} ?`, melanger: false, options: [o(a, a), o(b, b)], bonne: bon,
+    indice: 'À savoir : O, N et les halogènes (F, Cl…) sont plus électronégatifs que C et H ; les métaux le sont moins.', solution: `<p>${bon} est le plus électronégatif :</p><p>χ(${a}) = ${chi(a)}</p><p>χ(${b}) = ${chi(b)}</p>` }] };
 }
 function polarite() {
   const L = [['O', 'H'], ['C', 'O'], ['N', 'H'], ['C', 'Cl'], ['C', 'H'], ['Mg', 'C'], ['H', 'Cl'], ['C', 'N'], ['H', 'F'], ['Mg', 'Br'], ['C', 'Br'], ['Na', 'O']];
   const [a, b] = hasard(L);
   const np = (a === 'C' && b === 'H');
   const ok = np ? 'np' : CHI[b] > CHI[a] ? 'ab' : 'ba';
-  return { theme: 'Liaison polarisée', parties: [{ type: 'choix', q: `Liaison ${a}–${b} (χ(${a}) = ${chi(a)} ; χ(${b}) = ${chi(b)}) :`, melanger: false,
+  return { theme: 'Liaison polarisée', parties: [{ type: 'choix', q: `Liaison ${a}–${b} (χ(${a}) = ${chi(a)} ; χ(${b}) = ${chi(b)}) :`, melanger: false,
     options: [o('ab', `${a}<sup>δ+</sup>–${b}<sup>δ−</sup>`), o('ba', `${a}<sup>δ−</sup>–${b}<sup>δ+</sup>`), o('np', 'non polarisée')], bonne: ok,
     indices: { ab: np ? 'C et H ont des électronégativités proches : C–H est considérée comme non polarisée.' : 'C\'est l\'atome le <b>plus</b> électronégatif qui porte δ<sup>−</sup>.',
       ba: np ? 'C et H ont des électronégativités proches : C–H est considérée comme non polarisée.' : 'C\'est l\'atome le <b>plus</b> électronégatif qui porte δ<sup>−</sup>.',
@@ -61,7 +61,7 @@ function justifAcide() {
   return { theme: 'Justifier le caractère acide', parties: [{ type: 'choix', q: `Pourquoi ${x[0]} est-il un acide ?`, colonne: true,
     options: [o('ok', `${x[2]} est plus électronégatif que H : la liaison ${x[1]} est polarisée, elle peut se rompre en libérant H<sup>+</sup>.`),
       o('a', `${x[0]} contient des atomes H.`), o('b', `H est plus électronégatif que ${x[2]} : il garde le doublet de la liaison.`), o('c', 'Il possède un doublet non liant qui capte H<sup>+</sup>.')], bonne: 'ok',
-    indices: { a: 'Une molécule peut contenir des H sans être acide (CH<sub>4</sub>) : il faut un H lié à un atome plus électronégatif.', b: `χ(H) = 2,20, plus petit que χ(${x[2]}) : c'est ${x[2]} qui garde le doublet.`, c: 'Capter H<sup>+</sup> avec un doublet non liant, c\'est le caractère basique.' },
+    indices: { a: 'Une molécule peut contenir des H sans être acide (CH<sub>4</sub>) : il faut un H lié à un atome plus électronégatif.', b: `χ(H) = 2,20, plus petit que χ(${x[2]}) : c'est ${x[2]} qui garde le doublet.`, c: 'Capter H<sup>+</sup> avec un doublet non liant, c\'est le caractère basique.' },
     solution: `<p>${x[2]}<sup>δ−</sup>–H<sup>δ+</sup> : à la rupture, ${x[2]} garde le doublet (⊖) et H part sous forme de H<sup>+</sup>.</p>` }] };
 }
 function justifBase() {
@@ -98,7 +98,7 @@ function semiDev() {
     amine: 'Le groupe –NH<sub>2</sub> est celui d\'une amine.', ammo: 'Le groupe –NH<sub>3</sub><sup>+</sup> est celui d\'un ion ammonium (–NH<sub>2</sub> qui a capté H<sup>+</sup>).' };
   const bon = hasard(Object.keys(f)), indices = {};
   Object.keys(f).forEach(k => { if (k !== bon) indices[k] = fam[k]; });
-  return { theme: 'Formule semi-développée', parties: [{ type: 'choix', q: `Quelle est la formule semi-développée de ${noms[bon]} ?`,
+  return { theme: 'Formule semi-développée', parties: [{ type: 'choix', q: `Quelle est la formule semi-développée de ${noms[bon]} ?`,
     options: Object.keys(f).map(k => o(k, f[k])), bonne: bon, indices, solution: `<p>${f[bon]}</p><p>${fam[bon]}</p>` }] };
 }
 function doubletsAtome() {
