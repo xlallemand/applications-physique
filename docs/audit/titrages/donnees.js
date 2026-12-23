@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "titrages",
  "titre": "Audit : titrages",
  "date": "22/12/2026, branche TSpe",
- "resume": "<p>L'application est complète et bien construite : la rédaction à l'équivalence est travaillée partout de la même façon, et chaque mauvais choix reçoit une explication. Un défaut touche beaucoup d'élèves : dans un tiers des séries 1 et dans deux exercices de ta feuille, la concentration affichée comme bonne réponse est refusée quand on la tape.</p><p><b>10 propositions</b> (TI-01 à TI-10). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>10 modifications réalisées</b>. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : 22 pages sans erreur à 390 et 1280 px, 12 exercices ouverts, repris et terminés, réponses affichées acceptées (1 350 valeurs), droites placées à la souris à 390 px, typographie. Non testé : droites au doigt sur un vrai téléphone.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture du texte affiché par les 9 cours, les 3 séries, les 12 exercices et les 3 fiches, réponses et corrections comprises.",
   "19 pages ouvertes à 1280 px et 390 px : aucune erreur JavaScript, aucun débordement de la page.",
@@ -26,7 +26,8 @@ window.AUDIT = {
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "La valeur arrondie affichée est toujours acceptée, dans les cours, les séries et les exercices."
   },
   {
    "id": "TI-02",
@@ -42,7 +43,8 @@ window.AUDIT = {
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« 5 × 2,0 × 10⁻² × 17,4 » et « 2 × 20,0 » : signe × devant tout nombre. Même correction dans la composition du système (série 3), où le défaut existait aussi."
   },
   {
    "id": "TI-03",
@@ -58,7 +60,8 @@ window.AUDIT = {
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Exercice 12 : la conversion des mmol a sa ligne, puis (2,0 × 10⁻² × 11,4) / 20,0."
   },
   {
    "id": "TI-04",
@@ -74,7 +77,8 @@ window.AUDIT = {
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Un exercice commencé se reprend à la question où l’élève s’est arrêté."
   },
   {
    "id": "TI-05",
@@ -90,7 +94,8 @@ window.AUDIT = {
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Cours 1c : un acide titré et une base titrée, dans un ordre au hasard."
   },
   {
    "id": "TI-06",
@@ -106,7 +111,8 @@ window.AUDIT = {
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Les phrases des exemples passent à la ligne ; indicateurs en bandes colorées (cours 2a et fiche 2)."
   },
   {
    "id": "TI-07",
@@ -122,7 +128,8 @@ window.AUDIT = {
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Le graphique des droites est dessiné à la taille de l’écran : textes de 12 px sur téléphone (cours 2c, série 2, exercices 11 et 12)."
   },
   {
    "id": "TI-08",
@@ -138,7 +145,8 @@ window.AUDIT = {
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "4,05 s’arrondit à 4,1 dans toute l’application."
   },
   {
    "id": "TI-09",
@@ -154,7 +162,8 @@ window.AUDIT = {
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« un comprimé d’aspirine », « La soude est une base forte », « L’acide nitrique est un acide fort » ; mauvais choix HNO₃ et NO₃⁻ pour l’acide nitrique."
   },
   {
    "id": "TI-10",
@@ -170,7 +179,8 @@ window.AUDIT = {
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Espaces insécables corrigées dans toute l’application."
   }
  ]
 };

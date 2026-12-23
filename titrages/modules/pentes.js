@@ -28,7 +28,7 @@
   const lambdas = t => TC.ionsTableau(t).map(e => `λ<sub>${h(e)}</sub> = ${E[e].l}`).join(`${NB}; `) + ` mS·m<sup>2</sup>·mol<sup>−1</sup>`;
 
   // case « évolution » et case « λ » (λ barré si la concentration est constante ou nulle)
-  const caseEvo = (t, e, ph) => { const v = TC.evolution(t, e, ph).v; return `<span class="tc-evo-s tc-evo-${v}">${TC.EVOS[v].sym}</span> <span class="tc-evo-n">${TC.EVOS[v].nom}</span>`; };
+  const caseEvo = (t, e, ph) => { const v = TC.evolution(t, e, ph).v; return `<span class="tc-evo-s tc-evo-${v}">${TC.EVOS[v].sym}</span>${NB}<span class="tc-evo-n">${TC.EVOS[v].nom}</span>`; };
   const caseL = (t, e, ph) => { const v = TC.evolution(t, e, ph).v; return `<span class="${TC.signe(v) ? '' : 'tc-barre'}">${E[e].l}</span>`; };
   function tableau(t, o) {
     o = o || {};
@@ -44,7 +44,7 @@
   }
 
   // parties de question : le tableau case par case
-  const OPTS = ['plus', 'moins', 'cste', 'nulle'].map(v => ({ id: v, label: `${TC.EVOS[v].sym} ${TC.EVOS[v].nom}` }));
+  const OPTS = ['plus', 'moins', 'cste', 'nulle'].map(v => ({ id: v, label: `${TC.EVOS[v].sym}${NB}${TC.EVOS[v].nom}` }));
   function colonne(t, ph) {
     return { type: 'grille', q: `${PH[ph]}${NB}: comment évolue la concentration de chaque ion dans le bécher${NB}?`, options: OPTS,
       lignes: TC.ionsTableau(t).map(e => {

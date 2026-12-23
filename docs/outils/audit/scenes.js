@@ -32,6 +32,7 @@ async function serie(p, motif, { fin = false, essais = 6 } = {}) {
       await pause(p);
       await reponses(p);
       const c = p.locator('.ph-question');
+      if (!await c.count()) break;                              // écran de fin : série suivante
       if (!fin && motif.test(await c.innerText())) return c;
       const s = p.locator('[data-a="suite"] button');
       if (!await s.count()) break;
