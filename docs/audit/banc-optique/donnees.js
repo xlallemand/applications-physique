@@ -55,7 +55,7 @@ window.AUDIT = {
    "prop": "Panneau du TP sur la moitié droite de l'écran, banc à gauche ; cases Faisceau et Rayons remontées à côté du choix du TP.",
    "ou": "bo.js, bo.css",
    "page": "index.html",
-   "commit": "05ee77f",
+   "commit": "05ee77f c97ede8",
    "avant": "captures/03.jpg",
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
@@ -72,12 +72,12 @@ window.AUDIT = {
    "prop": "Remettre le mélange, sauf pour Oui / Non.",
    "ou": "tp.js (melanger: false)",
    "page": "index.html",
-   "commit": "ea882ee",
+   "commit": "ea882ee 8e738a9",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "5 questions mélangées ; Oui / Non reste dans l'ordre. Les trois autres TP ont le même défaut (bonne réponse en premier) : je n'y ai pas touché, la proposition ne parlait que de celui-ci."
+   "fait": "Réponses mélangées dans les quatre TP (12 questions), à ta demande pour les trois autres. Les 4 questions à réponse Oui / Non restent dans l'ordre."
   }
  ],
  "phase": "resultat"
