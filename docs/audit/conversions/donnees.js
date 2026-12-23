@@ -1,0 +1,128 @@
+// Audit de conversions : constats et propositions (format : docs/audit/audit.js)
+window.AUDIT = {
+ "dossier": "conversions",
+ "titre": "Audit : conversions",
+ "date": "23/12/2026, branche TSpe",
+ "resume": "<p>Les cours sont très bons : chaque erreur typique est reconnue et expliquée. Les séries, plus anciennes, sont en retard : elles donnent la même correction quelle que soit l'erreur, et tirent des unités qui n'existent pas dans la pratique.</p><p><b>8 propositions</b> (CV-01 à CV-08). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "verifie": [
+  "Code des sept séries et des trois cours lu ; formules de conversion vérifiées (préfixes, carré, cube, litres, unités composées) : justes.",
+  "Séries des préfixes, du niveau 3 et du carré et cube jouées à 390 px avec une réponse fausse, correction lue.",
+  "Page ouverte à 1280 px et 390 px : aucune erreur JavaScript, aucun débordement.",
+  "Compte des espaces insécables gonflé par le texte du code dans la page : seuls les 45 cas visibles à l'écran sont retenus.",
+  "Non testé : glisser les préfixes au doigt, série complète des unités composées à l'écran (code seulement)."
+ ],
+ "props": [
+  {
+   "id": "CV-01",
+   "t": "Séries : l'erreur de l'élève n'est pas expliquée",
+   "type": "Pédagogie",
+   "prio": "haute",
+   "cout": "moyen (50 000 à 100 000 tokens)",
+   "constat": "Dans les niveaux 1 à 4, au carré et cube et aux unités composées, toute réponse fausse reçoit « Pas tout à fait… » et la même correction. Le cours, lui, reconnaît la conversion à l'envers, l'oubli du × 2 ou du × 3, l'oubli de la puissance du nombre, l'erreur de signe.",
+   "prop": "Réutiliser le diagnostic du cours dans les séries, en une phrase avant la correction.",
+   "ou": "index.html (verifyEx, verifyExSq, verifyExComp ; diagConv existe déjà)",
+   "page": "index.html#niveau-1",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "CV-02",
+   "t": "Unités qui n'existent pas dans la pratique",
+   "type": "Pédagogie",
+   "prio": "moyenne",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "Préfixe et unité sont tirés séparément parmi 11 préfixes et 10 unités : on peut avoir des cJ, des hs, des daA ou des TL. L'élève n'en verra jamais, et ne peut pas juger si son résultat est vraisemblable.",
+   "prop": "Tirer dans la liste d'unités courantes déjà écrite pour le cours (km, µA, MHz, hPa, cL…).",
+   "ou": "index.html (genQ5, genQ6, genQ8 ; listes COURANTS et PAIRES)",
+   "page": "index.html#niveau-4",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "CV-03",
+   "t": "Niveau 3 : il manque une étape dans la correction",
+   "type": "Erreur",
+   "prio": "moyenne",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "Au niveau 3, le nombre a une puissance de 10, mais la correction passe de « Exposant de conversion » au résultat. L'étape « Addition des puissances de 10 » n'est affichée qu'aux niveaux 2 et 4.",
+   "prop": "Afficher l'étape aussi au niveau 3.",
+   "ou": "index.html (showExFeedback, condition n===6||n===8)",
+   "page": "index.html#niveau-3",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "CV-04",
+   "t": "Classement validé avec des cases vides",
+   "type": "Erreur",
+   "prio": "moyenne",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "« Classe ces préfixes » : un appui sur « Vérifier l'ordre » sans rien avoir placé compte la question fausse et montre la réponse. Rien ne dit non plus que tout doit être placé.",
+   "prop": "Bouton grisé tant que les cinq cases ne sont pas remplies.",
+   "ou": "index.html (checkDrag3)",
+   "page": "index.html#prefixes",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "CV-05",
+   "t": "Écriture des corrections",
+   "type": "Présentation",
+   "prio": "moyenne",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "Dans la correction des volumes, on lit « 0 − -2 = 2 » : il manque les parenthèses. Les exposants négatifs sont écrits avec un tiret court (10⁻⁹ apparaît « 10-9 » surélevé). Le calcul final tient en trois égalités sur une ligne, dans une police de machine à écrire qui n'est pas celle du site.",
+   "prop": "Reprendre l'écriture du cours : (−2) entre parenthèses, vrai signe moins, une égalité par ligne, police du site.",
+   "ou": "index.html (p10, showExFeedback, showExSqFeedback, showExCompFeedback)",
+   "page": "index.html#ex-sq",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "CV-06",
+   "t": "Sur téléphone, la correction est loin sous le pavé",
+   "type": "Présentation",
+   "prio": "moyenne",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "Après « Vérifier ma réponse », la correction et « Question suivante » arrivent sous l'écran : la page fait environ 1 600 px de haut et ne défile pas toute seule. L'interrupteur du pavé et son explication prennent 100 px en haut à chaque question.",
+   "prop": "Défilement automatique jusqu'à la correction ; pavé masqué une fois la réponse validée ; interrupteur réduit à une petite ligne.",
+   "ou": "index.html, assets (pavé numérique)",
+   "page": "index.html#niveau-1",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "CV-07",
+   "t": "Saisie : exposant décimal et espaces mal lus",
+   "type": "Erreur",
+   "prio": "basse",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "Un exposant « 3,7 » est lu comme 3 ; un coefficient écrit « 1 200 » est lu comme 1 et compté faux, sans avertissement. Les cases vides ouvrent une fenêtre du navigateur (alert) au lieu d'un message dans la page.",
+   "prop": "Utiliser la lecture de nombre du cours et un message sous les cases, sans compter la question.",
+   "ou": "index.html (verifyEx, verifyExSq, verifyExComp)",
+   "page": "index.html#niveau-2",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "CV-08",
+   "t": "Astuces : phrase maladroite et espaces insécables",
+   "type": "Présentation",
+   "prio": "basse",
+   "cout": "faible (20 000 à 40 000 tokens)",
+   "constat": "« M on M icro N'a P as F roid (car il a une bonnette en fourrure) » est difficile à suivre, avec des guillemets droits. 45 espaces ordinaires autour de « = » et « / » sont visibles.",
+   "prop": "Guillemets « », lettres clés mises en couleur sans espace dans le mot, et correction automatique des espaces.",
+   "ou": "index.html (astuces)",
+   "page": "index.html#astuces",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  }
+ ]
+};

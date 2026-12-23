@@ -539,7 +539,9 @@ window.SUIVI = {
    "dossier": "conversions",
    "titre": "Conversions",
    "groupe": "Autres applications",
-   "etape": "a-auditer"
+   "etape": "choix",
+   "prefixe": "CV",
+   "note": "8 propositions"
   },
   {
    "dossier": "dilution",
