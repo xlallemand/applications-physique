@@ -19,7 +19,7 @@
   'use strict';
   const TN = window.TN;
   const { nuc, equation, desintegration, droiteDe, noyauNZ, isotopes, fils, CASE, COUL, POLICE, ENCRE, ENCRE2, f1, nomDe, symboleDe, cap, n: noy } = TN;
-  const NB = ' ';
+  const NB = ' ';
   const NOM_TYPE = { stable: 'stable', alpha: 'radioactif α', moins: 'radioactif β<sup>−</sup>', plus: 'radioactif β<sup>+</sup>' };
   const TYPE_TXT = { alpha: 'α', moins: 'β<sup>−</sup>', plus: 'β<sup>+</sup>' };
   const cle = (Z, N) => `${Z}-${N}`;
@@ -34,9 +34,9 @@
       <label class="tn-ligne"><span class="tn-lab">Aller à l'élément</span>
         <select class="tn-select" data-a="aller" aria-label="Aller à l'élément"><option value="">…</option>${Array.from({ length: 92 }, (_, i) => i + 1).map(Z => `<option value="${Z}">${Z} · ${symboleDe(Z)} · ${nomDe(Z)}</option>`).join('')}</select></label>
       <div class="tn-ligne"><span class="tn-lab">Zoom</span><span class="tn-pm"><button type="button" class="btn-secondary" data-a="zm" aria-label="Zoom arrière">−</button><b data-a="zv"></b><button type="button" class="btn-secondary" data-a="zp" aria-label="Zoom avant">+</button></span></div>
-      <p class="tn-p tn-note">Données simplifiées : quelques noyaux radioactifs de part et d'autre de la vallée, avec leur type principal. Quelques noyaux en orange (fer 55, vanadium 49, iode 125…) n'émettent pas de positon : ils se transforment par capture électronique, hors programme.</p>`;
+      <p class="tn-p tn-note">Données simplifiées : quelques noyaux radioactifs de part et d'autre de la vallée, avec leur type principal. Quelques noyaux en orange (fer 55, vanadium 49, iode 125…) n'émettent pas de positon : ils se transforment par capture électronique, hors programme.</p>`;
     const bilan = `<div class="tn-bilan">
-      <div class="cle"><p>Les noyaux stables (en noir) forment la <b>vallée de la stabilité</b> : près de N = Z pour les noyaux légers, au-dessous pour les lourds (plus de neutrons que de protons).</p></div>
+      <div class="cle"><p>Les noyaux stables (en noir) forment la <b>vallée de la stabilité</b> : près de N = Z pour les noyaux légers, au-dessous pour les lourds (plus de neutrons que de protons).</p></div>
       <div class="cle"><p>Trop de neutrons (à droite de la vallée) : <b>β<sup>−</sup></b>, le noyau va en Z + 1, N − 1.</p><p>Trop de protons (à gauche) : <b>β<sup>+</sup></b>, en Z − 1, N + 1.</p><p>Noyaux lourds : <b>α</b>, en Z − 2, N − 2.</p></div>
       <div class="cle"><p>Les isotopes d'un élément sont sur une même ligne ; ses isotopes radioactifs sont les cases qui ne sont pas noires.</p></div>
       <div class="cle"><p>De désintégration en désintégration, un noyau rejoint la vallée : l'uranium 238 devient du plomb 206 stable après 8 désintégrations α et 6 désintégrations β<sup>−</sup>.</p></div></div>`;
@@ -256,24 +256,25 @@
 
     /* ---------- défis « À essayer » ---------- */
     const NA = isotopes(11).filter(x => x.type !== 'stable');
-    const choixQ = (id, q, opts, bonne, diag) => ({ id, q, opts, bonne, diag });
+    // réponses mélangées à chaque ouverture de la page
+    const choixQ = (id, q, opts, bonne, diag) => ({ id, q, opts: id === 'q1' ? opts : TN.melanger(opts), bonne, diag });
     const Q7 = choixQ('q7', 'Dans la famille de l\'uranium 238 jusqu\'au plomb 206, combien y a-t-il de désintégrations α et de désintégrations β<sup>−</sup> ?',
       [['86', '8 α et 6 β<sup>−</sup>'], ['68', '6 α et 8 β<sup>−</sup>'], ['14', '14 α']], '86', 'Compte les flèches jaunes (α) et bleues (β⁻) du chemin, ou fais le défi 6.');
     const Q8 = choixQ('q8', 'Les noyaux radioactifs β<sup>−</sup> (en bleu) ont, par rapport aux noyaux stables du même élément :',
       [['n', 'trop de neutrons'], ['p', 'trop de protons'], ['l', 'trop de nucléons pour être stables, comme les α']], 'n', 'Regarde une ligne : les cases bleues sont à droite des noires, avec plus de neutrons.');
     // questions posées après le geste (défis 1 et 3)
     const Q1 = choixQ('q1', '', [['oui', 'Oui, il est stable'], ['non', 'Non, il est radioactif']], 'non',
-      'Regarde sa couleur : les noyaux stables sont en noir, pas le carbone 14.');
-    Q1.juste = 'Le carbone 14 n\'est pas stable : il est radioactif β<sup>−</sup>.';
+      'Regarde sa couleur : les noyaux stables sont en noir, pas le carbone 14.');
+    Q1.juste = 'Le carbone 14 n\'est pas stable : il est radioactif β<sup>−</sup>.';
     const Q3 = choixQ('q3', '', [['hg', 'Une ligne plus haut, une colonne à gauche'], ['bd', 'Une ligne plus bas, une colonne à droite'], ['h', 'Une ligne plus haut, même colonne']], 'hg',
-      'Suis la flèche bleue : un neutron devient un proton, donc Z augmente de 1 et N diminue de 1.');
-    Q3.juste = 'Le noyau fils est une ligne plus haut et une colonne à gauche : Z + 1 et N − 1.';
+      'Suis la flèche bleue : un neutron devient un proton, donc Z augmente de 1 et N diminue de 1.');
+    Q3.juste = 'Le noyau fils est une ligne plus haut et une colonne à gauche : Z + 1 et N − 1.';
     const moins = e => e.chemin.some(d => d.type === 'moins');
     // geste : ce qu'il faut faire avant que la question soit posée (q) ; sans geste, la question est posée tout de suite
     const LISTE = [
-      { t: 'Touche le <b>carbone 14</b>. Est-il stable ?', q: Q1, geste: e => e.touches.has(cle(6, 8)), ok: e => e.reps.q1, preparer: () => allerA(6) },
+      { t: 'Touche le <b>carbone 14</b>. Est-il stable ?', q: Q1, geste: e => e.touches.has(cle(6, 8)), ok: e => e.reps.q1, preparer: () => allerA(6) },
       { t: `Touche un à un les <b>isotopes radioactifs du sodium</b> (Z${NB}=${NB}11) : <b data-a="nNa"></b>`, ok: e => NA.every(x => e.touches.has(cle(x.Z, x.N))), preparer: () => allerA(11) },
-      { t: 'Fais une <b>désintégration β<sup>−</sup></b> (essaie le carbone 14). Où va le noyau fils ?', q: Q3, geste: moins, ok: e => e.reps.q3, preparer: () => { allerA(6); choisir(noyauNZ(6, 8)); } },
+      { t: 'Fais une <b>désintégration β<sup>−</sup></b> (essaie le carbone 14). Où va le noyau fils ?', q: Q3, geste: moins, ok: e => e.reps.q3, preparer: () => { allerA(6); choisir(noyauNZ(6, 8)); } },
       { t: 'Fais une <b>désintégration β<sup>+</sup></b> (essaie l\'oxygène 15).', ok: e => e.chemin.some(d => d.type === 'plus'), preparer: () => { allerA(8); choisir(noyauNZ(8, 7)); } },
       { t: 'Fais une <b>désintégration α</b> (essaie le radium 226).', ok: e => e.chemin.some(d => d.type === 'alpha'), preparer: () => { allerA(88); choisir(noyauNZ(88, 138)); } },
       { t: 'Suis la <b>famille de l\'uranium 238</b> : désintègre-le, puis chaque fils, jusqu\'à un noyau stable.', ok: e => famille(e.chemin), preparer: () => { st.chemin = []; st.zoom = Math.min(st.zoom, 1); allerA(92); choisir(noyauNZ(92, 146)); } },
@@ -308,7 +309,7 @@
       zt.appendChild(box);
       box.querySelectorAll('button').forEach(b => {
         b.onclick = () => {
-          if (b.dataset.v === q.bonne) { st.reps[q.id] = true; C.message(`Juste ! ${q.juste || q.opts.find(x => x[0] === q.bonne)[1] + '.'}`, 'ok'); verifier(); }
+          if (b.dataset.v === q.bonne) { st.reps[q.id] = true; C.message(`Juste ! ${q.juste || q.opts.find(x => x[0] === q.bonne)[1] + '.'}`, 'ok'); verifier(); }
           else { b.disabled = true; C.message(`Ce n'est pas ça. ${q.diag}`, 'refus'); }
         };
       });
