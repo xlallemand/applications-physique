@@ -72,7 +72,6 @@
             <div class="cle"><p>Hors du domaine des étalons (palier) : diluer d'un facteur f, mesurer, puis c = f × c<sub>diluée</sub>.</p></div>
             <div class="cle"><p>Kohlrausch, solution de NaCl : k = λ<sub>Na⁺</sub> + λ<sub>Cl⁻</sub> (c en mmol·L<sup>−1</sup> = mol·m<sup>−3</sup>).</p></div></div>` },
       ],
-      surOnglet: id => { if (id === 'bilan') window.SOM.marquer({ fait: true }); },
     });
     const fig = C.fig;
 
@@ -167,7 +166,7 @@
     zone.querySelector('[data-a="modele"]').onclick = () => {
       const m = M(), D_ = d(), k = ajuste(D_, m);
       if (k == null) { C.message('Mesure au moins deux solutions étalons (onglet Mesures) avant de modéliser.'); C.onglet('mes'); return; }
-      regler(k, true);
+      regler(k, true); D_.modelisee = true;
       const hors = D_.pts.some(q => q.c > m.lin * 1.05);
       C.message(`Modélisation (comme un tableur) : droite passant par l'origine, au plus près des points${hors ? ' du domaine de linéarité (les points du palier sont écartés)' : ''}. ${ck('k = ' + cs(k, 3) + ' ' + m.kU)}.`, 'ok');
       verifier();
@@ -192,7 +191,7 @@
         };
       });
     }
-    zone.querySelector('[data-a="effacer"]').onclick = () => { d().pts = []; majEtalons(); dessiner(); C.message(''); };
+    zone.querySelector('[data-a="effacer"]').onclick = () => { const D_ = d(); D_.pts = []; D_.k = M().k0; D_.parModele = D_.modelisee = false; majEtalons(); dessiner(); C.message(''); };
 
     /* ---------- inconnues ---------- */
     function incY() {
@@ -278,7 +277,7 @@
     /* ---------- défis ---------- */
     const kOk = D_ => { const m = METHODES[Object.keys(D).find(x => D[x] === D_)], k = ajuste(D_, m); return k != null && D_.pts.filter(q => q.c <= m.lin * 1.05).length >= 4 && Math.abs(D_.k - k) / k < .03; };
     const Dfs = AP.defis(zone.querySelector('[data-a="defis"]'), [
-      { t: '<b>Tracer la droite à la main :</b> mesure au moins 4 étalons du domaine de linéarité, puis glisse la droite (◀ ▶ pour affiner) pour qu\'elle passe au plus près des points. Regarde k changer dans l\'équation.', ok: () => (kOk(D.spectro) && !D.spectro.parModele) || (kOk(D.conducti) && !D.conducti.parModele), preparer: () => C.onglet('mes') },
+      { t: '<b>Tracer la droite à la main :</b> mesure au moins 4 étalons du domaine de linéarité, puis, sans toucher Modéliser, glisse la droite (◀ ▶ pour affiner) pour qu\'elle passe au plus près des points. Regarde k changer dans l\'équation. (Déjà modélisée ? Efface les points et recommence.)', ok: () => (kOk(D.spectro) && !D.spectro.modelisee) || (kOk(D.conducti) && !D.conducti.modelisee), preparer: () => C.onglet('mes') },
       { t: '<b>Unité de k :</b> pour A = k × c, avec c en mol·L<sup>−1</sup>, quelle est l\'unité de k ?', ok: () => st.uniteOk },
       { t: '<b>Par le graphique :</b> mesure l\'inconnue S1 et lis sa concentration avec le report en pointillés (onglet Inconnues).', ok: () => st.lectureOk, preparer: () => { st.incSel = 1; C.onglet('inc'); majInc(); dessiner(); } },
       { t: '<b>Par le calcul :</b> calcule la concentration de S1 avec c = A / k (ou σ / k). Compare à ta lecture graphique.', ok: () => st.calculOk, preparer: () => { st.incSel = 1; C.onglet('inc'); majInc(); dessiner(); } },

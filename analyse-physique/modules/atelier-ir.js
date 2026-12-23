@@ -109,7 +109,6 @@
             <div class="cle"><p><b>O–H</b> : fine vers 3 600 (gaz, libre), large et forte vers 3 300 (liquide, liaisons hydrogène), très large de 2 500 à 3 200 pour un acide carboxylique.</p></div>
             <div class="cle"><p>Sous 1 500 cm<sup>−1</sup> : <b>empreinte</b>, on ne l'exploite pas.</p></div></div>` },
       ],
-      surOnglet: id => { if (id === 'bilan') window.SOM.marquer({ fait: true }); },
     });
     const fig = C.fig;
 
@@ -234,6 +233,8 @@
       if (st.sel != null && ks.includes(st.sel)) return e.gs[st.sel].lien;
       return ks.length ? e.gs[ks[ks.length - 1]].lien : null;
     }
+    // inconnue : une bande qui renseigne sur les groupes caractéristiques est-elle attribuée ?
+    const utile = () => { const e = E(); return Object.keys(e.attribs).some(k => !['ch', 'empreinte'].includes(e.gs[+k].row)); };
     function majMol() {
       const e = E(), m = MOLS[st.sit.mol];
       if (st.sit.candidates && e.choix !== st.sit.mol) {
@@ -241,6 +242,7 @@
           <div class="ap-cands">${st.sit.candidates.map(k => `<button type="button" class="ap-cand" data-cand="${k}">${O.dessinHTML(O.lire(MOLS[k].smiles), { ecriture: 'semi', sansAide: true, label: NOMS[k] })}<span>${NOMS[k]}</span></button>`).join('')}</div>`;
         zMol.querySelectorAll('[data-cand]').forEach(b => {
           b.onclick = () => {
+            if (!utile()) { C.message('Pas au hasard : attribue d\'abord une bande utile du spectre (O–H, C=O… pas les C–H ni l\'empreinte) dans la table IR, puis choisis la molécule.', 'refus'); return; }
             const k = b.dataset.cand;
             if (k === st.sit.mol) {
               e.choix = k;
@@ -306,8 +308,8 @@
       { t: '<b>Propanone :</b> touche la bande de la liaison C=O, attribue-la dans la table IR, puis entoure C=O dans la molécule.', ok: () => attrib('propanone', 'co-carbonyle') && !!st.etats.propanone.entoures.CO, preparer: () => { choisirSit('propanone'); C.onglet('table'); } },
       { t: '<b>O–H libre ou lié :</b> attribue la bande O–H du butan-1-ol gazeux, puis celle du butan-1-ol liquide. Pourquoi sont-elles si différentes ?', ok: () => attrib('butanol-g', 'oh-gaz') && attrib('butanol-l', 'oh-cond'), preparer: () => { choisirSit('butanol-g'); zone.querySelector('[data-a="supc"]').checked = true; st.superposer = true; dessiner(); } },
       { t: '<b>Acide carboxylique :</b> attribue la très large bande O–H et la bande C=O de l\'acide propanoïque.', ok: () => attrib('acide', 'oh-acide') && attrib('acide', 'co-acide'), preparer: () => choisirSit('acide') },
-      { t: '<b>Aldéhyde ou cétone ?</b> Dans le spectre de l\'inconnue A, cherche les C–H vers 2 700 – 2 850 cm<sup>−1</sup> (ligne « C–H d\'un aldéhyde » de la table IR, touche-la pour lire sa remarque), puis choisis la molécule (onglet Molécule).', ok: () => st.etats.ald.choix != null, preparer: () => { choisirSit('ald'); } },
-      { t: '<b>Inconnue B :</b> choisis la bonne molécule parmi les trois candidates, d\'après les bandes O–H et C=O.', ok: () => st.etats.myst.choix != null, preparer: () => { choisirSit('myst'); } },
+      { t: '<b>Aldéhyde ou cétone ?</b> Dans le spectre de l\'inconnue A, cherche les C–H vers 2 700 – 2 850 cm<sup>−1</sup> (ligne « C–H d\'un aldéhyde » de la table IR, touche-la pour lire sa remarque), attribue une bande utile, puis choisis la molécule (onglet Molécule).', ok: () => st.etats.ald.choix != null, preparer: () => { choisirSit('ald'); } },
+      { t: '<b>Inconnue B :</b> attribue une bande utile, puis choisis la bonne molécule parmi les trois candidates, d\'après les bandes O–H et C=O.', ok: () => st.etats.myst.choix != null, preparer: () => { choisirSit('myst'); } },
       { t: '<b>Empreinte :</b> touche une bande sous 1 500 cm<sup>−1</sup> et attribue-la. Peut-on s\'en servir ?', ok: () => st.empreinte, preparer: () => { C.onglet('table'); } },
       { t: '<b>Lire l\'axe :</b> choisis « σ à lire », touche une bande et lis son nombre d\'onde sur l\'axe (à 60 cm<sup>−1</sup> près).', ok: () => st.lectureOk, preparer: () => { zone.querySelector('[data-mode="lire"]').click(); } },
     ], { bilan: '<b>Tous les défis sont réussis.</b> Relis le Bilan : il résume ce qu\'il faut retenir.' });
