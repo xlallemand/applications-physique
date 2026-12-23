@@ -78,7 +78,9 @@ const G = {
     const f = hasard(nomsFaux(x.mol));
     const OPTS = [o('chaine', 'la chaîne principale n\'est pas la plus longue'), o('numero', 'la numérotation part du mauvais bout'), o('regroupe', 'les ramifications identiques ne sont pas regroupées (di, tri…)'), o('alpha', 'l\'ordre alphabétique n\'est pas respecté'), o('ecriture', 'les tirets ou les virgules sont mal placés')];
     const d = f.diag;
-    const bonne = /chaîne a|prolonge/.test(d) ? 'chaine' : /autre bout/.test(d) ? 'numero' : /regroupent|on écrit|veut dire|préfixe/.test(d) ? 'regroupe' : /alphabétique/.test(d) ? 'alpha' : 'ecriture';
+    // type de l'erreur fabriquée par nomsFaux ; des chiffres simplement échangés entre deux ramifications (3-éthyl-4-méthyl… → 4-éthyl-3-méthyl…)
+    // laissent l'ordre alphabétique juste : c'est la numérotation qui est fausse
+    const bonne = { chaine: 'chaine', numeros: 'numero', multi: 'regroupe', alpha: 'alpha', format: 'ecriture' }[f.type];
     return { theme: 'Trouver l\'erreur', enonce: `${fig(x.mol)}<p>Un élève a nommé cette molécule <b>${f.nom}</b>.</p>`,
       parties: [{ type: 'choix', q: 'Quelle est son erreur ?', options: OPTS, bonne, colonne: true, melanger: false, indice: d, solution: `<p>${d} Le nom juste : ${ORGA.nomHTML(x.res.parties)}.</p>` }] };
   },
