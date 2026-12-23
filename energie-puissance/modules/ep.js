@@ -170,6 +170,8 @@
   }
   function juste(v, p) {
     if (p.tol != null) return Math.abs(v - p.valeur) <= p.tol + 1e-12;
+    // données à 2 chiffres significatifs : l'arrondi à 2 chiffres est juste aussi (130 mW pour 129)
+    if (p.cs2 && proche(v, +p.valeur.toPrecision(2), 1e-9)) return true;
     return proche(v, p.valeur, p.rel == null ? .005 : p.rel);
   }
   // valeur affichée par « Afficher la réponse »
@@ -183,7 +185,7 @@
     return Number.isInteger(v) || p.tol != null || p.rel < .005 || Math.abs(v - +v.toPrecision(4)) < 1e-9 * Math.abs(v) ? fmt(v) : fmt(+v.toPrecision(3));
   }
 
-  // Valeur numérique : p.label, p.valeur, p.tol (écart absolu) ou p.rel (écart relatif), p.unite, p.diag(v), p.indice
+  // Valeur numérique : p.label, p.valeur, p.tol (écart absolu) ou p.rel (écart relatif), p.cs2 (arrondi à 2 chiffres accepté), p.unite, p.diag(v), p.indice
   function pNombre(zone, p, api) {
     const d = el('div', 'ph-valeur');
     if (p.label) d.appendChild(el('span', 'ph-lab', p.label));

@@ -117,8 +117,8 @@ const G4 = [
     const g = { xmax, ymax: 3, pasX: 10, pasY: .5, nomX: 't (s)', nomY: 'I (A)', mg: 44, courbes: [[[0, 0], [10, 0], [10, I], [10 + d, I], [10 + d, 0], [xmax, 0]]], aria: `Intensité de ${fmt(I)} A entre 10 et ${10 + d} s` };
     return { theme: 'Graphique I(t)', enonce: `<p>Un moteur est alimenté sous une tension constante U = ${fmt(U)} V.</p>${graphe(g)}`,
       parties: [
-        fq.nombre(`a. Quelle puissance reçoit-il entre 10 s et ${10 + d} s ?`, 'P =', U * I, 'W', { signe: false, rel: .01, diag: v => proche(v, U / I) ? 'P = U × I : on multiplie.' : 'P = U × I.', solution: calc(`P = U × I = ${fmt(U)} V × ${fmt(I)} A = ${fmt(U * I)} W`) }),
-        fq.nombre('b. Quelle énergie reçoit-il en tout ?', 'E =', U * I * d, 'J', { signe: false, rel: .01,
+        fq.nombre(`a. Quelle puissance reçoit-il entre 10 s et ${10 + d} s ?`, 'P =', U * I, 'W', { cs2: true, signe: false, rel: .01, diag: v => proche(v, U / I) ? 'P = U × I : on multiplie.' : 'P = U × I.', solution: calc(`P = U × I = ${fmt(U)} V × ${fmt(I)} A = ${fmt(U * I)} W`) }),
+        fq.nombre('b. Quelle énergie reçoit-il en tout ?', 'E =', U * I * d, 'J', { cs2: true, signe: false, rel: .01,
           diag: v => proche(v, I * d) ? 'L\'aire sous I(t) n\'est pas une énergie : utilise P = U × I.' : proche(v, U * I * (10 + d)) ? `Le moteur ne fonctionne que pendant ${d} s.` : 'E = P × Δt.', solution: calc(`E = ${fmt(U * I)} W × ${d} s = ${c(fmt(U * I * d) + ' J')}`) }),
       ] };
   },

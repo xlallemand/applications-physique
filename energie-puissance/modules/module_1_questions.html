@@ -81,13 +81,13 @@ const G2 = [
   function puissanceUtile() {
     const [eta, Pa, u] = hasard([[.85, 45, 'W'], [.05, 1.0, 'kW'], [.33, 10, 'mW'], [.9, 2.5, 'kW'], [.75, 120, 'W'], [.6, 40, 'mW']]);
     return { theme: 'Calculer une puissance utile', enonce: `<p>Un appareil de rendement η = ${fmt(eta)} reçoit une puissance P<sub>a</sub> = ${fmt(Pa)} ${u}.</p>`,
-      parties: [fq.nombre(`Calcule la puissance utile, en ${u}.`, 'P<sub>u</sub> =', eta * Pa, u, { rel: .01, signe: false, affiche: fmt(r3(eta * Pa)), diag: v => diagPu(v, eta, Pa),
+      parties: [fq.nombre(`Calcule la puissance utile, en ${u}.`, 'P<sub>u</sub> =', eta * Pa, u, { cs2: true, rel: .01, signe: false, affiche: fmt(r3(eta * Pa)), diag: v => diagPu(v, eta, Pa),
         solution: calc(`η = ${fr('P<sub>u</sub>', 'P<sub>a</sub>')} donc P<sub>u</sub> = η × P<sub>a</sub><br>P<sub>u</sub> = ${fmt(eta)} × ${fmt(Pa)} ${u} = ${c(fmt(r3(eta * Pa)) + ' ' + u)}`) })] };
   },
   function puissanceApportee() {
     const [eta, Pu, u] = hasard([[.13, 500, 'W'], [.42, 54, 'mW'], [.6, 5.2, 'kW'], [.8, 36, 'W'], [.25, 15, 'W'], [.9, 4.5, 'kW']]);
     return { theme: 'Calculer une puissance apportée', enonce: `<p>Un appareil de rendement η = ${fmt(eta)} fournit une puissance utile P<sub>u</sub> = ${fmt(Pu)} ${u}.</p>`,
-      parties: [fq.nombre(`Calcule la puissance qu'il reçoit, en ${u}.`, 'P<sub>a</sub> =', Pu / eta, u, { rel: .01, signe: false, affiche: fmt(r3(Pu / eta)), diag: v => diagPa(v, eta, Pu),
+      parties: [fq.nombre(`Calcule la puissance qu'il reçoit, en ${u}.`, 'P<sub>a</sub> =', Pu / eta, u, { cs2: true, rel: .01, signe: false, affiche: fmt(r3(Pu / eta)), diag: v => diagPa(v, eta, Pu),
         solution: calc(`η = ${fr('P<sub>u</sub>', 'P<sub>a</sub>')} donc P<sub>a</sub> = ${fr('P<sub>u</sub>', 'η')}<br>P<sub>a</sub> = ${fr(fmt(Pu) + ' ' + u, fmt(eta))} ≈ ${c(fmt(r3(Pu / eta)) + ' ' + u)}`) })] };
   },
   function pourcentage() {
