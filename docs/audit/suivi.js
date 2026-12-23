@@ -619,7 +619,9 @@ window.SUIVI = {
    "dossier": "periode-frequence",
    "titre": "Période et fréquence d'un signal",
    "groupe": "Autres applications",
-   "etape": "a-auditer"
+   "etape": "choix",
+   "prefixe": "PF",
+   "note": "5 propositions"
   },
   {
    "dossier": "proportionnalite",
