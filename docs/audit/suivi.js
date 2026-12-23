@@ -305,10 +305,10 @@ window.SUIVI = {
    "dossier": "montage-electrique",
    "titre": "Réaliser un montage électrique",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "ME",
-   "note": "Premier tour : 3 validées, 0 à modifier, 0 refusées",
-   "depart": "3a014a6"
+   "depart": "3a014a6",
+   "note": "3 propositions appliquées ; fils au doigt non testés"
   },
   {
    "dossier": "diagramme-segre",

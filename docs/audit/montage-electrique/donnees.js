@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "montage-electrique",
  "titre": "Audit : réaliser un montage électrique",
  "date": "22/12/2026, branche TSpe",
- "resume": "<p>Application aboutie, méthode claire et messages d'erreur utiles ; aucune erreur de physique relevée. Il manque surtout un lien avec le programme de terminale et la sauvegarde des situations réussies.</p><p><b>3 propositions</b> (ME-01 à ME-03). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>3 modifications réalisées</b>. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : 5 pages et les 12 pages de « Circuit RC » (même dessin de schémas) sans erreur à 390 et 1280 px, typographie, montage RC câblé en entier avec 9 erreurs de branchement, 6 schémas du module 2 et 4 branchements d'oscilloscope faits jusqu'au bout. Non testé : fils tirés au doigt sur un vrai téléphone.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture de tous les textes, questions et messages d'erreur du code.",
   "Les 5 pages ouvertes à 390 px et à 1280 px : aucune erreur JavaScript, aucun débordement.",
@@ -21,11 +21,12 @@ window.AUDIT = {
    "prop": "Ajouter le condensateur et l'inverseur sur la table, puis un treizième montage : circuit RC avec un oscilloscope aux bornes du condensateur.",
    "ou": "me.js, assets/montage.js",
    "page": "modules/module_1b_simulateur.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "7db8966 7337afb",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Treizième montage : générateur 6 V, inverseur, résistance de 10 kΩ, condensateur de 100 µF (RC = 1 s) et oscilloscope. L'élève câble la boucle, relie le plot 2, branche la voie CH1, puis bascule l'inverseur : la charge et la décharge se tracent en temps réel à l'écran (1 s par division). Le montage est validé après une charge et une décharge complètes."
   },
   {
    "id": "ME-02",
@@ -37,11 +38,12 @@ window.AUDIT = {
    "prop": "Enregistrer les situations réussies comme dans le simulateur et rouvrir la page sur la première situation à faire.",
    "ou": "me.js (module 2 et module 3)",
    "page": "modules/module_2_manip.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "d6df7fb",
+   "avant": "captures/02.jpg",
+   "apres": "captures/02-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Modules 2 et 3 : les situations réussies sont gardées et la page se rouvre sur la première à faire. Une rangée de pastilles numérotées permet de revenir à une situation déjà réussie."
   },
   {
    "id": "ME-03",
@@ -53,11 +55,13 @@ window.AUDIT = {
    "prop": "Sur téléphone, une seule vignette par ligne, ou des lettres plus grandes dans les vignettes.",
    "ou": "me.js, me.css",
    "page": "modules/module_1b_simulateur.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "559b681",
+   "avant": "captures/03.jpg",
+   "apres": "captures/03-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Sur téléphone, une vignette par ligne : les textes des schémas font 8 à 11 px au lieu de 4 à 5 px. Sur ordinateur, rien ne change."
   }
- ]
+ ],
+ "phase": "resultat"
 };
