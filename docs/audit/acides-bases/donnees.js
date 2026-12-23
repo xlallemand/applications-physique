@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "acides-bases",
  "titre": "Audit : acides et bases",
  "date": "23/12/2026, branche TSpe",
- "resume": "<p>Application claire et bien outillée (règle du gamma à manipuler, construction de l'espèce conjuguée, démonstration 10<sup>−pH</sup> pas à pas). Deux séries affichent de la chimie fausse : une équation écrite à l'envers et des bases qui ne réagissent pas.</p><p><b>8 propositions</b> (AC-01 à AC-08). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>7 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>L'équation mal affichée est corrigée, Cl⁻ et NO₃⁻ ne sont plus présentés comme des bases qui réagissent, et l'exercice de l'aquarium dit ce que le calcul néglige.</p>",
  "verifie": [
   "Lecture du texte affiché par les 6 pages de cours, les 4 séries, les 10 exercices et les 4 fiches, réponses et corrections comprises.",
   "Séries tirées 60 fois (600 questions par série) : la réponse affichée par la correction est toujours acceptée.",
@@ -22,11 +22,12 @@ window.AUDIT = {
    "prop": "Deux réactifs dans les trois cas.",
    "ou": "module_4_questions.html (qRelation)",
    "page": "modules/module_4_questions.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "ec16813",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "H₃O⁺ + HO⁻ → 2 H₂O s'affiche avec ses deux réactifs."
   },
   {
    "id": "AC-02",
@@ -38,11 +39,12 @@ window.AUDIT = {
    "prop": "Ne tirer la bonne réponse que parmi de vraies bases : NH<sub>3</sub>, CH<sub>3</sub>NH<sub>2</sub>, HO<sup>−</sup>, CO<sub>3</sub><sup>2−</sup>, CH<sub>3</sub>COO<sup>−</sup> avec un acide fort. Dans la série 1, retirer Cl<sup>−</sup> et NO<sub>3</sub><sup>−</sup> de « acide ou base ? ».",
    "ou": "module_2_questions.html (qAvecQui), module_1_questions.html",
    "page": "modules/module_2_questions.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "85ae6a1",
+   "avant": "captures/02.jpg",
+   "apres": "captures/02-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« Avec quelle espèce… » : bonne réponse tirée parmi NH₃, CH₃NH₂, HO⁻, CO₃²⁻, et CH₃COO⁻ avec un acide fort. Cl⁻ et NO₃⁻ retirés de « acide ou base ? »."
   },
   {
    "id": "AC-03",
@@ -54,11 +56,12 @@ window.AUDIT = {
    "prop": "Garder l'exercice et ajouter une remarque à la fin : « ce calcul néglige les ions HO<sup>−</sup> qui consomment une partie de l'acide : en réalité, on ajoute l'acide petit à petit en surveillant le pH-mètre ».",
    "ou": "modules/exercices.js (exercice 20)",
    "page": "modules/module_5.html",
-   "commit": "",
+   "commit": "9b96490",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Remarque ajoutée à la fin de la correction de l'exercice 20 ; les 6,3 mL attendus ne changent pas."
   },
   {
    "id": "AC-04",
@@ -70,11 +73,12 @@ window.AUDIT = {
    "prop": "Garder les questions déjà faites dans le navigateur et proposer « Reprendre à la question n », comme dans « Mouvement dans un champ uniforme ».",
    "ou": "modules/module_5.html, moteur de questions",
    "page": "modules/module_5.html",
-   "commit": "",
+   "commit": "46f6339",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Exercice repris à la question où il avait été laissé."
   },
   {
    "id": "AC-05",
@@ -86,11 +90,12 @@ window.AUDIT = {
    "prop": "Afficher la valeur arrondie : ≈ 0,054 mol.",
    "ou": "module_4_questions.html (qQuantite)",
    "page": "modules/module_4_questions.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "7729240",
+   "avant": "captures/05.jpg",
+   "apres": "captures/05-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Résultats arrondis à 2 chiffres : 0,054 mol."
   },
   {
    "id": "AC-06",
@@ -118,11 +123,12 @@ window.AUDIT = {
    "prop": "« d'acide… » et « disparaissent-elles ».",
    "ou": "module_3_questions.html, module_4_questions.html, module_4_cours.html",
    "page": "modules/module_3_questions.html",
-   "commit": "",
+   "commit": "6be3c4b",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« d'acide méthanoïque », « disparaissent-elles » pour les anguilles et les crevettes."
   },
   {
    "id": "AC-08",
@@ -134,11 +140,13 @@ window.AUDIT = {
    "prop": "Correction automatique avec l'outil du dépôt, puis nouveau contrôle des pages affichées.",
    "ou": "ab.js, exercices.js, pages des modules",
    "page": "index.html",
-   "commit": "",
+   "commit": "5753174",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Espaces insécables corrigées, pages affichées recontrôlées."
   }
- ]
+ ],
+ "phase": "resultat"
 };
