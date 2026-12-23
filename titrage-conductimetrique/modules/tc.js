@@ -495,7 +495,7 @@
         <text class="tc-mini-t" x="8" y="14">σ</text><text class="tc-mini-t" x="150" y="164" text-anchor="end">V</text>
         <polyline class="tc-mini-l" points="${pts.map(p => p.map(c => c.toFixed(1)).join(',')).join(' ')}"/>
         ${pts.map((p, i) => `<circle class="tc-mini-p${i === pts.length - 1 ? ' ici' : ''}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${i === pts.length - 1 ? 5 : 2.6}"/>`).join('')}
-        <text class="tc-mini-v" x="75" y="190" text-anchor="middle">σ = ${val} ${T.unite.replace('·m⁻¹', '/m')}</text></svg>`;
+        <text class="tc-mini-v" x="75" y="190" text-anchor="middle">σ = ${val} ${T.unite.replace('·m⁻¹', '/m')}</text></svg>`;
       R('fig').classList.toggle('tc-verse', S.V > 0);
       requestAnimationFrame(liens);
     }

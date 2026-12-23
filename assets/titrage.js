@@ -660,7 +660,7 @@
       sol.setAttribute('fill', `rgba(${c.r},${c.g},${c.b},${c.a})`);
       if (R('sol-reflet')) R('sol-reflet').setAttribute('d', d);
       const tV = R('V');
-      if (tV) tV.textContent = 'V = ' + fmt(etat.V, 1) + ' mL';
+      if (tV) tV.textContent = 'V' + NB + '=' + NB + fmt(etat.V, 1) + NB + 'mL';
       const aff = R('aff');
       if (aff) aff.textContent = etat.affichage || '';
       R('barreau').classList.toggle('ttr-tourne', etat.agitation !== false);
@@ -972,7 +972,7 @@
     function afficher(goutte) {
       const v = vAct(), dern = avecMesure ? pr.mesures.find(x => x[0] === v) : null;
       M.maj({ V: v / 10, affichage: dern ? fmt(dern[1], suivi === 'ph' ? 2 : 1) : '', couleur: modele.couleur(v / 10), goutte });
-      R('lecV').textContent = 'V = ' + fmt(v / 10, 1) + ' mL';
+      R('lecV').textContent = 'V' + NB + '=' + NB + fmt(v / 10, 1) + NB + 'mL';
       if (Cb) { Cb.maj(pr.mesures); Tb.maj(pr.mesures); }
       const msg = R('msg');
       let ko = false;
