@@ -263,7 +263,7 @@
       s += `<line class="fo-mes-fl" x1="${xa + 2}" y1="${y}" x2="${xb - 2}" y2="${y}"/>` +
         `<path class="fo-mes-pt" d="M${xa + 1},${y}L${xa + 9},${y - 4}L${xa + 9},${y + 4}Z"/><path class="fo-mes-pt" d="M${xb - 1},${y}L${xb - 9},${y - 4}L${xb - 9},${y + 4}Z"/>`;
     }
-    const lab = m.label != null ? m.label : `Δt = ${fmt(Math.abs(m.t2 - m.t1), m.dec)} ms`;
+    const lab = m.label != null ? m.label : `Δt = ${fmt(Math.abs(m.t2 - m.t1), m.dec)} ms`;
     if (lab) s += `<text class="fo-mes-txt" x="${(xa + xb) / 2}" y="${y - 6}" text-anchor="middle">${lab}</text>`;
     if (m.poignees) {
       [1, 2].forEach(k => {
@@ -394,7 +394,7 @@
         ${o.commandes ? `<div class="fo-fin">
           <span class="fo-fin-t">Réglage précis</span>
           <span class="fo-fin-l"><button type="button" class="fo-mini" data-a="prec" aria-label="Raie précédente">◀</button>
-          <label class="fo-fin-champ"><span data-a="finNom"></span> =
+          <label class="fo-fin-champ"><span data-a="finNom"></span> =
             <input type="text" class="fo-champ" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" data-a="finVal" aria-label="Amplitude de la raie choisie">
             <span>${o.unite}</span></label>
           <button type="button" class="fo-mini" data-a="suiv" aria-label="Raie suivante">▶</button></span>
@@ -446,7 +446,7 @@
         lm.hidden = !etat.mesure;
         if (etat.mesure) {
           const d = decMes(ax.tmax);
-          lm.innerHTML = `Curseurs : t<sub>1</sub> = ${fmt(Math.min(etat.t1, etat.t2), d)} ms ; t<sub>2</sub> = ${fmt(Math.max(etat.t1, etat.t2), d)} ms ; durée entre les curseurs <b>Δt = ${fmt(Math.abs(etat.t2 - etat.t1), d)} ms</b>`;
+          lm.innerHTML = `Curseurs : t<sub>1</sub> = ${fmt(Math.min(etat.t1, etat.t2), d)} ms ; t<sub>2</sub> = ${fmt(Math.max(etat.t1, etat.t2), d)} ms ; durée entre les curseurs <b>Δt = ${fmt(Math.abs(etat.t2 - etat.t1), d)} ms</b>`;
         }
       }
       // légende : une pastille par composante non nulle (la toucher met la composante en valeur)
@@ -454,7 +454,7 @@
       if (leg) {
         const l = raies(spec());
         leg.innerHTML = l.length ? l.map(r => `<button type="button" class="fo-leg${etat.surligne && etat.sel === r.n ? ' actif' : ''}" data-n="${r.n}" aria-pressed="${etat.surligne && etat.sel === r.n}">
-            <svg width="18" height="10" aria-hidden="true"><line x1="1" y1="5" x2="17" y2="5" stroke="${coulDe(r.n)}" stroke-width="3"/></svg><span>${nomH(r.n)} · ${etiq(r.f)} Hz</span></button>`).join('')
+            <svg width="18" height="10" aria-hidden="true"><line x1="1" y1="5" x2="17" y2="5" stroke="${coulDe(r.n)}" stroke-width="3"/></svg><span>${nomH(r.n)} · ${etiq(r.f)} Hz</span></button>`).join('')
           : '<span class="fo-leg-vide">Toutes les amplitudes sont nulles : le signal est nul.</span>';
       }
     }
@@ -488,10 +488,10 @@
     }
     // texte de lecture d'une raie : f₃ = 3 × f₁ = 450 Hz ; a₃ = 0,67 V
     function texteRaie(n) {
-      if (n === 0) return `f = 0 Hz : <b>composante continue</b> ${nomH(0)} = ${fmt(etat.a0)} ${o.unite} (valeur moyenne du signal)`;
+      if (n === 0) return `f = 0 Hz : <b>composante continue</b> ${nomH(0)} = ${fmt(etat.a0)} ${o.unite} (valeur moyenne du signal)`;
       const a = etat.a[n - 1];
-      if (n === 1) return `f<sub>1</sub> = ${fmt(etat.f1)} Hz : <b>fondamental</b> ; ${nomH(1)} = ${fmt(a)} ${o.unite}`;
-      return `f<sub>${n}</sub> = ${n} × f<sub>1</sub> = ${n} × ${fmt(etat.f1)} = ${fmt(n * etat.f1)} Hz : <b>harmonique de rang ${n}</b> ; ${nomH(n)} = ${fmt(a)} ${o.unite}`;
+      if (n === 1) return `f<sub>1</sub> = ${fmt(etat.f1)} Hz : <b>fondamental</b> ; ${nomH(1)} = ${fmt(a)} ${o.unite}`;
+      return `f<sub>${n}</sub> = ${n} × f<sub>1</sub> = ${n} × ${fmt(etat.f1)} = ${fmt(n * etat.f1)} Hz : <b>harmonique de rang ${n}</b> ; ${nomH(n)} = ${fmt(a)} ${o.unite}`;
     }
     function majTextes() {
       const lec = $('lec');
