@@ -24,7 +24,7 @@ const { o, fq, fmt, hasard, melanger, entre, proche } = TE;
 const calc = h => `<p class="ph-calc">${h}</p>`;
 const c = h => `<span class="c">${h}</span>`;
 // QCM : faux = [mauvais choix ou [mauvais choix, explication de l'erreur]…] ; indice : message des autres erreurs
-const QCM = (theme, q, bonne, faux, solution, indice) => ({ theme, parties: [fq.choix(q, [o('ok', bonne)].concat(faux.map((f, i) => o('f' + i, [].concat(f)[0]))), 'ok', { solution, indice, indices: Object.fromEntries(faux.map((f, i) => ['f' + i, [].concat(f)[1]]).filter(x => x[1])) })] });
+const QCM = (theme, q, bonne, tous, solution, indice, faux = tous.filter(f => [].concat(f)[0] !== bonne)) => ({ theme, parties: [fq.choix(q, [o('ok', bonne)].concat(faux.map((f, i) => o('f' + i, [].concat(f)[0]))), 'ok', { solution, indice, indices: Object.fromEntries(faux.map((f, i) => ['f' + i, [].concat(f)[1]]).filter(x => x[1])) })] });
 
 /* ---------- Groupe 1 : calcul des pertes ---------- */
 const G1 = [
@@ -54,7 +54,7 @@ const G2 = [
   function multiplie() {
     const n = hasard([2, 3, 4, 5, 10]);
     return QCM('Intensité et pertes', `L'intensité dans une ligne est multipliée par ${n}. Les pertes par effet Joule sont :`, `multipliées par ${n * n}`,
-      [`multipliées par ${n}`, `multipliées par ${2 * n}`, `divisées par ${n}`], `Intensité × ${n} → pertes × ${n}<sup>2</sup> = × ${n * n}.`, 'P<sub>J</sub> = R × I<sup>2</sup> : l\'intensité est au carré.');
+      [[`multipliées par ${n}`, `Tu as oublié le carré : P<sub>J</sub> = R × I<sup>2</sup>. Si I est multipliée par ${n}, I<sup>2</sup> est multiplié par ${n}<sup>2</sup>.`], [`multipliées par ${2 * n}`, `Élever au carré, ce n'est pas multiplier par 2 : ${n}<sup>2</sup> = ${n} × ${n}.`], [`divisées par ${n}`, `Sens inversé : l'intensité augmente, donc les pertes R × I<sup>2</sup> augmentent aussi.`]], `Intensité × ${n} → pertes × ${n}<sup>2</sup> = × ${n * n}.`, 'P<sub>J</sub> = R × I<sup>2</sup> : l\'intensité est au carré.');
   },
   function divise() {
     const n = hasard([2, 3, 5, 10, 20]);
