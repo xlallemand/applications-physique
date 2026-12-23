@@ -90,14 +90,14 @@
         nombre('3. Quelle est la résistance thermique R<sub>2</sub> si l\'on double l\'épaisseur de glace ?', 'R<sub>2</sub> =', .044, KW, calc(`R = ${fr('e', 'λ × S')} est proportionnelle à e : si on double e, on double R.<br>R<sub>2</sub> = 2 × R<sub>1</sub> = 2 × 0,022 = ${c('0,044 ' + KW)}`),
           { rel: .01, diag: v => proche(v, .011) ? 'R = e / (λ S) : e est au numérateur, donc R augmente avec e.' : 'R est proportionnelle à e.' }),
         choix('4. Comment varie alors le flux thermique ?', [o('ok', 'il diminue : R augmente, on est mieux isolé'), o('a', 'il augmente : la paroi est plus épaisse'), o('b', 'il ne change pas : les températures sont les mêmes')], 'ok',
-          '<p>Si R augmente, on est mieux isolé : Φ = ΔT / R diminue (il est divisé par 2).</p>', { melanger: false, indices: { a: 'Plus la paroi est épaisse, plus elle résiste au transfert.', b: 'Φ = ΔT / R : R a changé.' } }),
+          '<p>Si R augmente, on est mieux isolé : Φ = ΔT / R diminue (il est divisé par 2).</p>', { indices: { a: 'Plus la paroi est épaisse, plus elle résiste au transfert.', b: 'Φ = ΔT / R : R a changé.' } }),
         nombre('5. Calcule la résistance thermique du mur de neige seul.', 'R<sub>neige</sub> =', .5, KW, calc(`R<sub>neige</sub> = ${fr('e<sub>neige</sub>', 'λ<sub>neige</sub> × S')} = ${fr('50 × 10<sup>−2</sup>', '0,100 × 10')} = ${c('0,5 ' + KW)}`),
           { rel: .01, diag: v => dR(v, .5, .1, 10, 'cm') }),
         nombre('5. En déduire R<sub>3</sub> (glace + neige).', 'R<sub>3</sub> =', .522, KW, calc(`R<sub>3</sub> = R<sub>1</sub> + R<sub>neige</sub> = 0,022 + 0,5 = ${c('0,522 ' + KW)}`),
           { rel: .005, diag: v => proche(v, .5) ? 'Le mur de glace est toujours là : ajoute R<sub>1</sub>.' : proche(v, .011) ? 'Les résistances s\'additionnent.' : 'R<sub>3</sub> = R<sub>1</sub> + R<sub>neige</sub>.' }),
         choix('6. Quel est le mur le plus isolant ?', [o('ok', 'le mur de glace et neige'), o('a', 'le mur de glace seul'), o('b', 'ils isolent autant')], 'ok',
           '<p>R<sub>3</sub> = 0,522 K·W<sup>−1</sup> &gt; R<sub>1</sub> = 0,022 K·W<sup>−1</sup> : le mur glace + neige est plus isolant que le mur de glace.</p>',
-          { melanger: false, indices: { a: 'Compare R<sub>1</sub> et R<sub>3</sub> : la plus grande résistance isole le mieux.', b: 'Les deux résistances sont très différentes.' } }),
+          { indices: { a: 'Compare R<sub>1</sub> et R<sub>3</sub> : la plus grande résistance isole le mieux.', b: 'Les deux résistances sont très différentes.' } }),
       ] },
 
     /* ============================ EXERCICE 7 ============================ */
@@ -155,7 +155,7 @@
         partieSens({ q: 'a) Dans quel sens se fait le transfert de chaleur ?', cotes: ['l\'intérieur (19 °C)', 'l\'extérieur (5 °C)'], bon: 1,
           solution: '<p>Le transfert thermique se fait de l\'intérieur vers l\'extérieur (du chaud vers le froid).</p>' }),
         choix('b) Selon quel mode la chaleur se propage-t-elle à travers le mur ?', [o('cond', 'conduction'), o('conv', 'convection'), o('ray', 'rayonnement')], 'cond',
-          '<p>La chaleur se propage dans le mur (un solide), de proche en proche : par <b>conduction</b>.</p>', { melanger: false, indices: { conv: 'La convection demande un fluide qui se déplace ; le mur est solide.', ray: 'Le rayonnement se propage sans support matériel ; ici, l\'énergie traverse un solide.' } }),
+          '<p>La chaleur se propage dans le mur (un solide), de proche en proche : par <b>conduction</b>.</p>', { indices: { conv: 'La convection demande un fluide qui se déplace ; le mur est solide.', ray: 'Le rayonnement se propage sans support matériel ; ici, l\'énergie traverse un solide.' } }),
         scient('c) Calcule la résistance thermique R<sub>poly</sub> de la plaque de polystyrène.', 'R<sub>poly</sub> =', R13p, KW, calc(`R<sub>poly</sub> = ${fr('e', 'λ × S')} = ${fr('2 × 10<sup>−2</sup>', '0,039 × 10')} ≈ ${c('5,1 × 10<sup>−2</sup> ' + KW)}`),
           { diag: v => dR(v, .02, .039, 10, 'cm') }),
         scient('d) Calcule la résistance thermique R<sub>mur</sub> du mur de béton.', 'R<sub>mur</sub> =', R13m, KW, calc(`R<sub>mur</sub> = ${fr('e<sub>mur</sub>', 'λ<sub>béton</sub> × S')} = ${fr('10 × 10<sup>−2</sup>', '1,28 × 10')} ≈ ${c('7,8 × 10<sup>−3</sup> ' + KW)}`),
@@ -201,13 +201,13 @@
       parties: [
         choix('1. Quel est le matériau le plus isolant ?', [o('pin', 'pin maritime'), o('liege', 'liège expansé'), o('cp', 'contre-plaqué'), o('bois', 'bois naturels')], 'liege',
           '<p>Le plus isolant est le <b>liège expansé</b> car il a la conductivité thermique la plus faible (0,043 W·m<sup>−1</sup>·K<sup>−1</sup>).</p>',
-          { melanger: false, indices: { bois: 'C\'est la plus grande conductivité : le moins isolant.', cp: 'Le plus isolant a la plus petite conductivité λ.', pin: 'Il y a une conductivité plus petite dans le tableau.' } }),
+          { indices: { bois: 'C\'est la plus grande conductivité : le moins isolant.', cp: 'Le plus isolant a la plus petite conductivité λ.', pin: 'Il y a une conductivité plus petite dans le tableau.' } }),
         nombre('2. a) Calcule d\'abord la résistance thermique de la porte (3 chiffres significatifs).', 'R<sub>th</sub> =', 3 / 27.6, KW, calc(`Φ = ${fr('ΔT', 'R<sub>th</sub>')} donc R<sub>th</sub> = ${fr('ΔT', 'Φ')} = ${fr('22 − 19', '27,6')} ≈ ${c('0,109 ' + KW)}`),
           { rel: .01, affiche: '0,109', diag: v => proche(v, 27.6 / 3, .02) ? 'Rapport inversé : R = ΔT / Φ.' : proche(v, 41 / 27.6, .02) ? 'ΔT est une différence : 22 − 19 = 3 K.' : 'R = ΔT / Φ.' }),
         nombre('2. a) Calcule la conductivité thermique λ du matériau de la porte (2 chiffres significatifs).', 'λ =', .04 / (3 / 27.6 * 1.6), LAM, calc(`R<sub>th</sub> = ${fr('e', 'λ × S')} donc λ = ${fr('e', 'R<sub>th</sub> × S')} = ${fr('4,0 × 10<sup>−2</sup>', '0,109 × 1,6')} ≈ ${c('0,23 ' + LAM)}`),
           { rel: .02, affiche: '0,23', diag: v => proche(v, 4 / (3 / 27.6 * 1.6), .03) ? 'L\'épaisseur doit être en mètres : 4,0 cm = 4,0 × 10<sup>−2</sup> m.' : proche(v, 3 / 27.6 * 1.6 / .04, .03) ? 'Rapport inversé : λ = e / (R × S).' : 'λ = e / (R<sub>th</sub> × S).' }),
         choix('2. b) Quel est ce matériau ?', [o('pin', 'pin maritime'), o('liege', 'liège expansé'), o('cp', 'contre-plaqué'), o('bois', 'bois naturels (chêne, hêtre)')], 'bois',
-          '<p>La porte est en <b>bois naturel</b> : il a la même conductivité thermique (0,230 W·m<sup>−1</sup>·K<sup>−1</sup>).</p>', { melanger: false, indice: 'Cherche dans le tableau la conductivité égale à 0,23.' }),
+          '<p>La porte est en <b>bois naturel</b> : il a la même conductivité thermique (0,230 W·m<sup>−1</sup>·K<sup>−1</sup>).</p>', { indice: 'Cherche dans le tableau la conductivité égale à 0,23.' }),
         nombre('2. c) Quelle serait l\'épaisseur d\'une porte en pin maritime pour la même isolation (au mm près) ?', 'e<sub>pm</sub> =', 3 / 27.6 * .15 * 1.6 * 1000, 'mm', calc(`On veut le même R<sub>th</sub> avec λ<sub>pm</sub> = 0,150 W·m<sup>−1</sup>·K<sup>−1</sup> :<br>R<sub>th</sub> = ${fr('e<sub>pm</sub>', 'λ<sub>pm</sub> × S')} ⇔ e<sub>pm</sub> = R<sub>th</sub> × λ<sub>pm</sub> × S = 0,109 × 0,150 × 1,6 ≈ 0,026 m = ${c('26 mm')}`),
           { tol: .6, affiche: '26', diag: v => proche(v, 26 / 1000, .05) ? 'C\'est en mètres : convertis en mm.' : proche(v, 2.6, .05) ? 'C\'est en cm : l\'énoncé demande des mm.' : proche(v, 40 * .15 / .23, .05) ? 'Bonne idée (e proportionnelle à λ pour la même R) : vérifie le calcul, e = R × λ × S.' : 'R = e / (λ S) donc e = R × λ × S, avec λ du pin.' }),
       ] },
@@ -229,7 +229,7 @@
           { rel: .01, diag: v => proche(v, 10) ? 'Convertis : 2 kW = 2 000 W.' : proche(v, 100) ? 'Rapport inversé : R = ΔT / Φ.' : 'R = ΔT / Φ.' }),
         choix('d) Quel matériau transfère le plus rapidement la chaleur ?', [o('cu', 'le cuivre'), o('al', 'l\'aluminium'), o('ac', 'l\'acier')], 'cu',
           '<p>Le matériau qui transfère le plus rapidement la chaleur est celui qui a le flux thermique le plus élevé : le <b>cuivre</b> (4 900 W, contre 2 000 W pour l\'acier et 952 W pour l\'aluminium). D\'où le choix des grands chefs : il chauffe plus rapidement les aliments.</p>',
-          { melanger: false, indices: { al: 'Compare les trois flux : 4 900 W, 952 W et 2 000 W.', ac: 'Compare les trois flux : le plus grand flux transfère le plus vite.' } }),
+          { indices: { al: 'Compare les trois flux : 4 900 W, 952 W et 2 000 W.', ac: 'Compare les trois flux : le plus grand flux transfère le plus vite.' } }),
       ] },
 
     /* ============================ EXERCICE 17 ============================ */
@@ -242,14 +242,14 @@
       parties: [
         choix('a) À épaisseur égale, quelle plaque a la plus grande résistance thermique ?', [o('alt', 'l\'Altuglas'), o('verre', 'le verre'), o('eg', 'elles ont la même résistance')], 'alt',
           '<p>λ<sub>Altuglas</sub> &lt; λ<sub>verre</sub> donc R<sub>Altuglas</sub> &gt; R<sub>verre</sub> (R = e / (λ S) : λ est au dénominateur).</p>',
-          { melanger: false, indices: { verre: 'R = e / (λ S) : le plus petit λ donne la plus grande résistance.', eg: 'Les deux matériaux n\'ont pas la même conductivité.' } }),
+          { indices: { verre: 'R = e / (λ S) : le plus petit λ donne la plus grande résistance.', eg: 'Les deux matériaux n\'ont pas la même conductivité.' } }),
         scient('b) Calcule R<sub>verre</sub> pour une plaque de 12 mm.', 'R<sub>verre</sub> =', Rth(.012, 1, 1.8), KW, calc(`R<sub>verre</sub> = ${fr('e<sub>verre</sub>', 'λ<sub>verre</sub> × S')} = ${fr('12 × 10<sup>−3</sup>', '1 × 1,8')} ≈ ${c('6,7 × 10<sup>−3</sup> ' + KW)}`),
           { diag: v => dR(v, .012, 1, 1.8, 'mm') }),
         scient('c) Calcule R<sub>Altuglas</sub> pour une plaque de 4 mm.', 'R<sub>Altuglas</sub> =', Rth(.004, .17, 1.8), KW, calc(`R<sub>Altuglas</sub> = ${fr('e<sub>Altuglas</sub>', 'λ<sub>Altuglas</sub> × S')} = ${fr('4 × 10<sup>−3</sup>', '0,17 × 1,8')} ≈ ${c('1,3 × 10<sup>−2</sup> ' + KW)}`),
           { diag: v => dR(v, .004, .17, 1.8, 'mm') }),
         choix('d) Quel est le meilleur isolant thermique ?', [o('alt', 'la plaque d\'Altuglas de 4 mm'), o('verre', 'la plaque de verre de 12 mm')], 'alt',
           '<p>Le meilleur isolant thermique est la plaque d\'Altuglas, car sa résistance thermique est plus élevée (1,3 × 10<sup>−2</sup> &gt; 6,7 × 10<sup>−3</sup> K·W<sup>−1</sup>), même si elle est trois fois plus mince.</p>',
-          { melanger: false, indices: { verre: 'Compare les résistances : 1,3 × 10<sup>−2</sup> = 0,013 et 6,7 × 10<sup>−3</sup> = 0,0067.' } }),
+          { indices: { verre: 'Compare les résistances : 1,3 × 10<sup>−2</sup> = 0,013 et 6,7 × 10<sup>−3</sup> = 0,0067.' } }),
       ] },
 
     /* ============================ EXERCICE 18 ============================ */
@@ -275,7 +275,7 @@
           `<p>Il y a un problème dans les données de l'énoncé.</p>
           <p class="tt-note"><b>Remarque.</b> La valeur R = 2,2 de l'énoncé est en réalité une <b>résistance thermique surfacique</b> R = e / λ, en m<sup>2</sup>·K·W<sup>−1</sup> : c'est celle des étiquettes d'isolants (elle ne dépend pas de la surface du mur). Avec elle :<br>
           e<sub>fibre</sub> = λ<sub>fibre</sub> × (2,2 − e<sub>BA13</sub> / λ<sub>BA13</sub> − e<sub>brique</sub> / λ<sub>brique</sub>) = 0,050 × (2,2 − 0,040 − 0,174) ≈ ${fmt(+e18s.toFixed(2))} m, soit environ 10 cm : une épaisseur réaliste.</p>`,
-          { melanger: false, indices: { a: 'La fibre de bois est un bon isolant (λ = 0,050) : le problème vient d\'ailleurs.', b: 'Un mur courant fait 30 à 40 cm d\'épaisseur en tout.' } }),
+          { indices: { a: 'La fibre de bois est un bon isolant (λ = 0,050) : le problème vient d\'ailleurs.', b: 'Un mur courant fait 30 à 40 cm d\'épaisseur en tout.' } }),
       ] },
 
     /* ============================ EXERCICE 19 ============================ */
@@ -296,7 +296,7 @@
           { rel: .02, affiche: '0,32', diag: v => proche(v, .32, .005) ? 'Ajoute les deux verres.' : 'R<sub>B</sub> = 2 × R<sub>verre</sub> + R<sub>air</sub>, avec 16 mm d\'air.' }),
         choix('b) Quel vitrage isole le mieux ?', [o('B', 'le vitrage B'), o('A', 'le vitrage A, qui a trois verres')], 'B',
           '<p>Le vitrage B est un meilleur isolant car sa résistance thermique est plus élevée : c\'est la lame d\'air, plus épaisse, qui isole (le verre conduit bien l\'énergie).</p>',
-          { melanger: false, indices: { A: 'Compare R<sub>A</sub> ≈ 0,25 et R<sub>B</sub> ≈ 0,32 K·W<sup>−1</sup>.' } }),
+          { indices: { A: 'Compare R<sub>A</sub> ≈ 0,25 et R<sub>B</sub> ≈ 0,32 K·W<sup>−1</sup>.' } }),
         nombre('c) Calcule le flux thermique à travers le vitrage A (2 chiffres significatifs).', 'Φ<sub>A</sub> =', phiA, 'W', calc(`Φ<sub>A</sub> = ${fr('ΔT', 'R<sub>A</sub>')} = ${fr('20 − (−2)', 'R<sub>A</sub>')} = ${fr('22', '0,247')} ≈ ${c('89 W')}`) +
           '<p class="tt-note">Avec R<sub>A</sub> arrondie à 0,25, on trouve 88 W.</p>',
           { signe: true, aussi: neg(phiA, EXT_INT, INT_EXT), rel: .03, affiche: '89', diag: v => proche(v, 18 / RA, .03) ? 'ΔT = 20 − (−2) = 22 K.' : dPhi(v, 22, RA) }),
@@ -314,7 +314,7 @@
           { rel: .01, affiche: '214', diag: v => proche(v, phiS * 24, .02) ? 'Ce sont des Wh : divise par 1 000.' : proche(v, phiS * 86400 / 1000, .02) ? 'Avec Δt en h, Φ × Δt est en Wh.' : 'E = Φ × Δt, Δt = 24 h, puis en kWh.' }),
         choix('e) Conclure.', [o('ok', 'l\'isolation avec un simple vitrage est beaucoup plus mauvaise : environ 100 fois plus d\'énergie perdue'), o('a', 'le simple vitrage isole presque aussi bien'), o('b', 'le simple vitrage isole mieux, car il a moins de verre')], 'ok',
           '<p>214 kWh par jour contre 2,1 et 1,6 kWh : l\'isolation avec un simple vitrage est beaucoup plus mauvaise. C\'est la lame d\'air immobile qui isole.</p>',
-          { melanger: false, indices: { a: 'Compare 214 kWh avec 2,1 kWh.', b: 'Le verre conduit bien l\'énergie : c\'est l\'air qui isole.' } }),
+          { indices: { a: 'Compare 214 kWh avec 2,1 kWh.', b: 'Le verre conduit bien l\'énergie : c\'est l\'air qui isole.' } }),
       ] },
   ];
 
