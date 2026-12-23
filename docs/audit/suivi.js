@@ -557,10 +557,10 @@ window.SUIVI = {
    "dossier": "ondes-electromagnetiques",
    "titre": "Chapitre 19 : Ondes électromagnétiques",
    "groupe": "Terminale STI2D",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "EM",
-   "note": "Premier tour : 11 validées, 0 à modifier, 0 refusées",
-   "depart": "929a1ba"
+   "depart": "929a1ba",
+   "note": "11 modifications"
   },
   {
    "dossier": "atome-ions",

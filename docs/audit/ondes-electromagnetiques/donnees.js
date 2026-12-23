@@ -3,7 +3,7 @@ window.AUDIT = {
  "dossier": "ondes-electromagnetiques",
  "titre": "Audit : ondes électromagnétiques",
  "date": "23/12/2026, branche TSpe",
- "resume": "<p>Application très complète : échelle à manipuler, usages à ranger, simulateur AM / FM remarquable. Deux points à corriger d'abord : une conversion fausse dans un corrigé du cours, et deux modules qui se contredisent sur la portée des basses fréquences.</p><p><b>11 propositions</b> (EM-01 à EM-11). Choisis Valider, Modifier (avec un commentaire) ou Refuser, puis « Copier mes choix » et colle le texte dans la conversation. Rien n'a été modifié dans l'application.</p>",
+ "resume": "<p><b>11 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>La contradiction sur la portée des basses fréquences est levée, la règle 2 f_h est limitée à la modulation d'amplitude, et les bandes de fréquences se lisent en entier sur téléphone.</p>",
  "verifie": [
   "Lecture du texte affiché par les 7 pages de cours, la simulation, les 4 séries, les 7 exercices et les 4 fiches, réponses et corrections comprises.",
   "Séries tirées 60 fois (600 questions par série) : aucune réponse juste refusée.",
@@ -22,11 +22,12 @@ window.AUDIT = {
    "prop": "Écrire 2,5 × 10<sup>−1</sup> m (2 chiffres significatifs).",
    "ou": "module_1a_cours.html, ligne 112",
    "page": "modules/module_1a_cours.html",
-   "commit": "",
+   "commit": "a56a293",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "25 cm = 2,5 × 10⁻¹ m."
   },
   {
    "id": "EM-02",
@@ -38,11 +39,12 @@ window.AUDIT = {
    "prop": "Dans le module 3, écrire « les fréquences de la voix (20 Hz à 20 kHz) sont trop basses pour être émises : il faudrait des antennes de plusieurs kilomètres ». Ajouter une phrase de liaison : « parmi les ondes radio, ce sont les plus basses qui portent le plus loin ».",
    "ou": "module_3a_cours.html, module_3_questions.html, module_3_simulation.html, fiche_3.html",
    "page": "modules/module_3a_cours.html",
-   "commit": "",
+   "commit": "94d6458",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Module 3 : les fréquences de la voix sont trop basses pour être émises (antennes de plusieurs kilomètres). Phrase de liaison dans le cours et la fiche : parmi les ondes radio, les plus basses portent le plus loin."
   },
   {
    "id": "EM-03",
@@ -54,11 +56,12 @@ window.AUDIT = {
    "prop": "Garder les questions déjà faites dans le navigateur et proposer « Reprendre à la question n », comme dans « Mouvement dans un champ uniforme ».",
    "ou": "modules/module_5.html, moteur de questions",
    "page": "modules/module_5.html",
-   "commit": "",
+   "commit": "3caab48",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Exercice repris à la question où il avait été laissé."
   },
   {
    "id": "EM-04",
@@ -70,11 +73,12 @@ window.AUDIT = {
    "prop": "Mettre 12,5 kHz en réponse principale, en accord avec le cours. Garder 25 kHz accepté si c'est la réponse de ta correction.",
    "ou": "exercices.js, ligne 310",
    "page": "modules/module_5.html",
-   "commit": "",
+   "commit": "3adc0dc",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "12,5 kHz en réponse principale ; 25 kHz reste accepté, avec une explication."
   },
   {
    "id": "EM-05",
@@ -86,11 +90,12 @@ window.AUDIT = {
    "prop": "Ajouter « en modulation d'amplitude » dans la règle et dans l'énoncé de la question.",
    "ou": "module_3b_cours.html, module_3_questions.html, fiche_3.html",
    "page": "modules/module_3b_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "17ccb82",
+   "avant": "captures/05.jpg",
+   "apres": "captures/05-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« En modulation d'amplitude » dans le cours, la fiche, le simulateur et la série ; le cours donne environ 200 kHz pour une station FM."
   },
   {
    "id": "EM-06",
@@ -102,11 +107,12 @@ window.AUDIT = {
    "prop": "Version verticale sur téléphone (une bande par ligne, avec ses deux bornes et son nom), comme dans l'activité « Placer des usages » qui le fait déjà.",
    "ou": "oem.js (figBandes)",
    "page": "modules/module_2a_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "6edc1e1 0b3b896",
+   "avant": "captures/06.jpg",
+   "apres": "captures/06-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Sur téléphone, une bande par ligne avec ses bornes et son nom ; plus de défilement."
   },
   {
    "id": "EM-07",
@@ -118,11 +124,12 @@ window.AUDIT = {
    "prop": "« Les infrarouges vont de 800 nm à 1 mm : 2 cm est plus grand. »",
    "ou": "oem.js, module_1_questions.html, module_2_questions.html",
    "page": "modules/module_1_questions.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "f757437",
+   "avant": "captures/07.jpg",
+   "apres": "captures/07-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Une explication propre à chaque domaine, à chaque bande voisine et à chaque note du talkie-walkie."
   },
   {
    "id": "EM-08",
@@ -134,11 +141,12 @@ window.AUDIT = {
    "prop": "« du visible », « des infrarouges », « des ultraviolets ».",
    "ou": "oem.js, module_1b_cours.html, module_1_questions.html",
    "page": "modules/module_1b_cours.html",
-   "commit": "",
+   "commit": "0f1da67",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« du visible », « des infrarouges », « des ultraviolets »."
   },
   {
    "id": "EM-09",
@@ -150,11 +158,12 @@ window.AUDIT = {
    "prop": "Une remarque dans le cours : « en France, ces émissions se sont arrêtées ; l'AM sert encore dans l'aviation ». Dates à confirmer avant de les écrire.",
    "ou": "module_3a_cours.html, module_3b_cours.html",
    "page": "modules/module_3b_cours.html",
-   "commit": "",
+   "commit": "81fe45c",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Remarque dans le cours : France Inter a arrêté fin 2016, RTL début 2023 (dates vérifiées) ; l'AM sert encore dans l'aviation. L'énoncé de l'exercice 17 reste celui du manuel."
   },
   {
    "id": "EM-10",
@@ -166,11 +175,12 @@ window.AUDIT = {
    "prop": "Légende sous l'axe, une graduation écrite sur deux ou cinq, et 205 canaux.",
    "ou": "oem.js, module_1a_cours.html",
    "page": "modules/module_1a_cours.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "8929ff6",
+   "avant": "captures/10.jpg",
+   "apres": "captures/10-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Légende sous l'axe, graduations écrites tous les 1, 2, 5 ou 10 traits selon la place, 205 canaux sans zéros."
   },
   {
    "id": "EM-11",
@@ -182,11 +192,13 @@ window.AUDIT = {
    "prop": "Correction automatique avec l'outil du dépôt, puis nouveau contrôle des pages affichées.",
    "ou": "oem.js, exercices.js, pages des modules",
    "page": "index.html",
-   "commit": "",
+   "commit": "c0ddfc4",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Espaces insécables corrigées, pages affichées recontrôlées."
   }
- ]
+ ],
+ "phase": "resultat"
 };
