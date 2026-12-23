@@ -20,12 +20,12 @@
 
 <script>
 /* ============================================================
-   20 questions tirées au hasard : liaisons et doublets d'un atome,
+   10 questions tirées au hasard, une par type : liaisons d'un atome ou
    position dans la classification, H manquants d'une semi-développée,
    reconnaître une écriture, formule brute d'une topologique et d'une
    semi-développée avec une écriture abrégée (C₂H₅, bulle ⓘ), formule
-   impossible, conversions guidées, et 8 molécules à dessiner directement
-   dans l'éditeur en développée, semi-développée ou topologique, avec les
+   impossible, une conversion guidée, et 3 molécules à dessiner directement
+   dans l'éditeur en développée, semi-développée et topologique, avec les
    H automatiques ou à écrire soi-même.
    Erreurs diagnostiquées : en topologique, oublier les C des bouts de
    traits, oublier les H implicites ; effacer le H d'un OH ; ajouter un C
@@ -119,24 +119,18 @@ function tirage() {
   const conv = melanger(CONV), petites = melanger(PETITES), topos = melanger(TOPOS);
   let c = 0;
   const sC = () => conv[c++ % conv.length];
-  return [G.liaisons(), G.classif(), G.h(), G.ecriture(), G.bruteTopo(topos[0]), G.bruteCondensee(), G.impossible(), G.ecriture(),
-    G.conversion(sC()), G.conversion(sC()),
-    G.dessin(sC(), 'semi', 'topo'),
-    G.dessin(sC(), 'topo', 'semi', 'auto'),
-    G.dessin(petites[0], 'semi', 'developpee', 'auto'),
-    G.dessin(sC(), 'topo', 'semi', 'eleve'),
-    G.dessin(sC(), 'developpee', 'topo'),
-    G.dessin(petites[1], 'topo', 'developpee', 'eleve'),
-    G.dessin(sC(), 'developpee', 'semi', 'eleve'),
-    G.dessin(sC(), 'semi', 'topo'),
-    G.bruteTopo(topos[1]), hasard([G.liaisons, G.classif])()];
+  // une question par type, 3 dessins au plus
+  return [hasard([G.liaisons, G.classif])(), G.h(), G.ecriture(), G.bruteTopo(topos[0]), G.bruteCondensee(), G.impossible(),
+    G.conversion(sC()),
+    G.dessin(sC(), hasard(['semi', 'developpee']), 'topo'),
+    G.dessin(petites[0], hasard(['semi', 'topo']), 'developpee', hasard(['auto', 'eleve'])),
+    G.dessin(sC(), hasard(['topo', 'developpee']), 'semi', 'eleve')];
 }
 
 NOM.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 1 · QUESTIONS', titre: 'Représenter les molécules',
-  intro: '<p class="er-contexte">20 questions tirées au hasard : liaisons et doublets d\'un atome, compléter les H, reconnaître une écriture, formule brute, formule impossible, des <b>conversions</b> d\'une écriture à l\'autre et des molécules à <b>dessiner</b> directement, avec ou sans H automatiques.</p>',
-  nombre: 20,
+  intro: '<p class="er-contexte">10 questions tirées au hasard : liaisons d\'un atome, compléter les H, reconnaître une écriture, formule brute, formule impossible, une <b>conversion</b> d\'une écriture à l\'autre et trois molécules à <b>dessiner</b> directement, avec ou sans H automatiques.</p>',
   questions: tirage,
   revoir: { href: 'module_1b_cours.html', label: 'Revoir le cours' },
   suite: { href: 'module_2a_cours.html', label: 'Module 2 : nommer les alcanes →' },
