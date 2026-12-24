@@ -91,7 +91,7 @@
       sc(`Déduis-en ${HO}.`, `${HO} =`, 1e-3, UNITE, 2,
         demo(['> la réaction est totale : la quantité de HO<sup>−</sup> formée est n', `${HO} = <span class="som-fr"><span>n</span><span>V</span></span> = <span class="som-fr"><span>1,0 × 10<sup>−4</sup></span><span>100 × 10<sup>−3</sup></span></span>`, `= <span class="c">1,0 × 10<sup>${M}3</sup> ${UNITE}</span>`]),
         { diag: v => (TAB.proche(v, 1e-6, .03) ? 'Le volume doit être en litres : 100 mL = 0,100 L.' : null) }),
-      nb('3. Déduis-en le pH de la solution.', 'pH =', 11, .051, demo([`pH = ${M}log ${H3O} = ${M}log(${KE} / ${HO})`, `= ${M}log(10<sup>${M}14</sup> / 1,0 × 10<sup>${M}3</sup>)`, '= <span class="c">11</span>']),
+      nb('3. Déduis-en le pH de la solution.', 'pH =', 11, .051, demo([`pH = ${M}log ${H3O} = ${M}log(${KE} / ${HO})`, `= ${M}log(10<sup>${M}14</sup> / (1,0 × 10<sup>${M}3</sup>))`, '= <span class="c">11</span>']),
         { diag: v => (Math.abs(v - 3) < .06 ? `Tu as calculé ${M}log ${HO}. Il faut ${H3O} = ${KE} / ${HO}.` : null) }),
     ] });
 
@@ -310,7 +310,7 @@
         demo([`${KA} = <span class="som-fr"><span>[NH<sub>3</sub>]' × ${H3O}'</span><span>[NH<sub>4</sub><sup>+</sup>]'</span></span>`, `⟺ log ${KA} = log ${H3O}' + log([NH<sub>3</sub>]' / [NH<sub>4</sub><sup>+</sup>]')`, `⟺ pH = ${PKA} + log([NH<sub>3</sub>]' / [NH<sub>4</sub><sup>+</sup>]')`, `= 9,23 + log(0,0595 / 0,0605)`, '= 9,23 − 7 × 10<sup>−3</sup>', '= <span class="c">9,22</span>', '> le pH diminue très peu (variation de 0,007)']),
         { diag: v => (Math.abs(v - (9.23 - Math.log10(nh3 / nh4))) < .006 ? 'Le rapport est [NH<sub>3</sub>] / [NH<sub>4</sub><sup>+</sup>] (base / acide).' : null) }),
       nb('b. Quel aurait été le pH final si cet ajout avait été fait dans 200 mL d\'eau (deux décimales) ?', 'pH\' =', -Math.log10(1e-4 / .2), .006,
-        demo([`pH' = ${M}log ${H3O} = ${M}log(n / V)`, `= ${M}log(1,0 × 10<sup>${M}4</sup> / 200 × 10<sup>${M}3</sup>)`, '= <span class="c">3,30</span>']),
+        demo([`pH' = ${M}log ${H3O} = ${M}log(n / V)`, `= ${M}log(1,0 × 10<sup>${M}4</sup> / (200 × 10<sup>${M}3</sup>))`, '= <span class="c">3,30</span>']),
         { diag: v => (Math.abs(v - 4) < .01 ? 'Calcule la concentration : n / V, avec V = 0,200 L.' : null) }),
       ch('Conclusion :', [['ok', 'dans l\'eau (pH 7 avant l\'ajout), le pH varie de 3,7 ; dans la solution tampon de 0,007 : son pH varie effectivement très peu'], ['n', 'les deux pH varient autant']], 'ok',
         '<p>Avant l\'ajout, l\'eau était neutre (pH = 7) : la variation de pH est de 3,7. Pour la solution tampon, elle est de 0,007 : son pH varie effectivement très peu.</p>', { indices: { n: 'Dans l\'eau, le pH passe de 7 à 3,30 ; dans la solution tampon, de 9,23 à 9,22.' } }),
