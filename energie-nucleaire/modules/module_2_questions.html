@@ -78,7 +78,7 @@ function qMeV() {
   const r = hasard(KG)(), E = Math.abs(dmDe(r)) * C * C, EJ = +E.toPrecision(3), EM = +(EJ / MEV).toPrecision(3);
   if (Math.random() < .6) {
     return { theme: 'Des joules aux MeV', enonce: `<p>Une réaction nucléaire libère E = ${sciTxt(EJ, 3)} J. Donnée : 1 MeV = 1,60 × 10<sup>−13</sup> J.</p>`,
-      parties: [nombre('Convertis cette énergie en MeV (3 chiffres significatifs).', 'E =', EJ / MEV, 'MeV', v => diagMeV(v, EJ), `<p class="ph-calc">E = ${sciTxt(EJ, 3)} / 1,60 × 10<sup>−13</sup> = ${fmt(+(EJ / MEV).toPrecision(3))} MeV</p>`, { cs: 3 })] };
+      parties: [nombre('Convertis cette énergie en MeV (3 chiffres significatifs).', 'E =', EJ / MEV, 'MeV', v => diagMeV(v, EJ), `<p class="ph-calc">E = ${sciTxt(EJ, 3)} / (1,60 × 10<sup>−13</sup>) = ${fmt(+(EJ / MEV).toPrecision(3))} MeV</p>`, { cs: 3 })] };
   }
   return { theme: 'Des MeV aux joules', enonce: `<p>Une réaction nucléaire libère E = ${fmt(EM)} MeV. Donnée : 1 MeV = 1,60 × 10<sup>−13</sup> J.</p>`,
     parties: [sci('Convertis cette énergie en joules.', 'E =', EM * MEV, 'J', v => diagJ(v, EM), `<p class="ph-calc">E = ${fmt(EM)} × 1,60 × 10<sup>−13</sup> = ${sciTxt(EM * MEV, 3)} J</p>`)] };
@@ -114,7 +114,7 @@ function qNotion() {
     { theme: 'Conversion en MeV', parties: [{ type: 'choix', q: 'Pour convertir une énergie de joules en MeV :', colonne: true,
       options: [o('ok', 'on divise par 1,60 × 10<sup>−13</sup>'), o('mul', 'on multiplie par 1,60 × 10<sup>−13</sup>'), o('ev', 'on divise par 1,60 × 10<sup>−19</sup>')], bonne: 'ok',
       indices: { mul: '1 MeV = 1,60 × 10<sup>−13</sup> J : un MeV est une très petite énergie, le nombre de MeV est donc plus grand que le nombre de joules. On divise.', ev: 'Diviser par 1,60 × 10<sup>−19</sup> donne des eV, pas des MeV (1 MeV = 10<sup>6</sup> eV).' },
-      solution: '<p>1 MeV = 1,60 × 10<sup>−13</sup> J : E (MeV) = E (J) / 1,60 × 10<sup>−13</sup>.</p>' }] },
+      solution: '<p>1 MeV = 1,60 × 10<sup>−13</sup> J : E (MeV) = E (J) / (1,60 × 10<sup>−13</sup>).</p>' }] },
   ]);
 }
 // Δm donné → E en J → E en MeV
@@ -122,7 +122,7 @@ function qChaine() {
   const r = hasard(KG)(), dm = dmDe(r), c = cDonne(), E = Math.abs(dm) * c.v * c.v;
   return { theme: 'Énergie en J puis en MeV', enonce: `<p class="ph-calc">${eqDe(r)}</p><p>Δm = ${sciCourt(dm, 5)} kg. ${c.t} 1 MeV = 1,60 × 10<sup>−13</sup> J.</p>`,
     parties: [sci(`a) L'énergie libérée en joules (${nCs(r)}).`, 'E =', E, 'J', v => diagE(v, dm, c.v), `<p class="ph-calc">E = ${sciCourt(Math.abs(dm), 5)} × ${c.v === C ? '(3,00 × 10<sup>8</sup>)²' : '299 792 458²'} = ${sciTxt(E, csDe(r))} J</p>`, { cs: csDe(r) }),
-      nombre(`b) La même énergie en MeV (${nCs(r)}).`, 'E =', E / MEV, 'MeV', v => diagMeV(v, E), `<p class="ph-calc">E = ${sciTxt(E, 3)} / 1,60 × 10<sup>−13</sup> = ${fmt(+(E / MEV).toPrecision(csDe(r)))} MeV</p>`, { cs: csDe(r), rel: csDe(r) === 2 ? .02 : .01 })] };
+      nombre(`b) La même énergie en MeV (${nCs(r)}).`, 'E =', E / MEV, 'MeV', v => diagMeV(v, E), `<p class="ph-calc">E = ${sciTxt(E, 3)} / (1,60 × 10<sup>−13</sup>) = ${fmt(+(E / MEV).toPrecision(csDe(r)))} MeV</p>`, { cs: csDe(r), rel: csDe(r) === 2 ? .02 : .01 })] };
 }
 
 function tirage() {

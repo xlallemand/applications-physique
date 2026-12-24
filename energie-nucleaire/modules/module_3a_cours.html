@@ -52,17 +52,17 @@ function etape1(c) {
     </div>
     ${exemple(`<p>Nombre de noyaux d'hélium 4 dans 10 g d'hélium, avec m(⁴He) = 6,6447 × 10<sup>−27</sup> kg.</p>
       <p class="crs-calc">m = 10 g = 10 × 10<sup>−3</sup> kg</p>
-      <p class="crs-calc">N = 10 × 10<sup>−3</sup> / 6,6447 × 10<sup>−27</sup> = <span class="c">1,505 × 10<sup>24</sup> noyaux</span></p>
+      <p class="crs-calc">N = 10 × 10<sup>−3</sup> / (6,6447 × 10<sup>−27</sup>) = <span class="c">1,505 × 10<sup>24</sup> noyaux</span></p>
       <p><span class="nuc-ou">OU</span></p>${prop(['N (noyaux)', 'm (kg)'], [['1', '6,6447 × 10<sup>−27</sup>'], ['N', '10 × 10<sup>−3</sup>']])}
-      <p class="crs-calc">N = 1 × 10 × 10<sup>−3</sup> / 6,6447 × 10<sup>−27</sup> = 1,505 × 10<sup>24</sup></p>`, 'Exemple du cours')}`);
+      <p class="crs-calc">N = 1 × 10 × 10<sup>−3</sup> / (6,6447 × 10<sup>−27</sup>) = 1,505 × 10<sup>24</sup></p>`, 'Exemple du cours')}`);
   c.aToi(carte, [
     { titre: 'Convertir en kg', parties: [
       sci('10 g, c\'est combien de kg ?', 'm =', 1e-2, 'kg', v => (Math.abs(v - 1e4) < 1 ? '1 kg = 1 000 g : pour passer des grammes aux kg, on divise par 1 000.' : 'm (kg) = m (g) / 1 000 = m (g) × 10<sup>−3</sup>.'),
         '<p class="ph-calc">10 g = 10 × 10<sup>−3</sup> kg = 1,0 × 10<sup>−2</sup> kg</p>', { cs: 2 })] },
     { titre: 'Compter les noyaux', enonce: '<p>Un échantillon de 1,00 g d\'uranium 235 ; m(²³⁵U) = 3,902170 × 10<sup>−25</sup> kg.</p>', parties: [
-      sci('Combien contient-il de noyaux ?', 'N =', 1e-3 / mU, 'noyaux', v => diagN(v, 1, mU), '<p class="ph-calc">N = 1,00 × 10<sup>−3</sup> / 3,902170 × 10<sup>−25</sup> = 2,56 × 10<sup>21</sup> noyaux</p>')] },
+      sci('Combien contient-il de noyaux ?', 'N =', 1e-3 / mU, 'noyaux', v => diagN(v, 1, mU), '<p class="ph-calc">N = 1,00 × 10<sup>−3</sup> / (3,902170 × 10<sup>−25</sup>) = 2,56 × 10<sup>21</sup> noyaux</p>')] },
     { enonce: '<p>Un échantillon de 2,0 g de deutérium ; m(²H) = 3,3436 × 10<sup>−27</sup> kg.</p>', parties: [
-      sci('Combien contient-il de noyaux ?', 'N =', 2e-3 / mD, 'noyaux', v => diagN(v, 2, mD), '<p class="ph-calc">N = 2,0 × 10<sup>−3</sup> / 3,3436 × 10<sup>−27</sup> = 5,98 × 10<sup>23</sup> noyaux</p>')] },
+      sci('Combien contient-il de noyaux ?', 'N =', 2e-3 / mD, 'noyaux', v => diagN(v, 2, mD), '<p class="ph-calc">N = 2,0 × 10<sup>−3</sup> / (3,3436 × 10<sup>−27</sup>) = 5,98 × 10<sup>23</sup> noyaux</p>')] },
   ]);
   return carte;
 }

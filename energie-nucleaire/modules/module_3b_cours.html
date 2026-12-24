@@ -54,14 +54,14 @@ function etape1(c) {
     </div>
     ${exemple(`<p>La formation de 10 g d'hélium 4 libère 5,93 × 10<sup>12</sup> J (cours précédent).</p>
       ${prop(['m (kg)', 'E (J)'], [['1', '42 × 10<sup>6</sup>'], ['m', '5,93 × 10<sup>12</sup>']])}
-      <p class="crs-calc">m = 1 × 5,93 × 10<sup>12</sup> / 42 × 10<sup>6</sup> = <span class="c">1,41 × 10<sup>5</sup> kg</span>, soit 141 tonnes de pétrole !</p>`)}`);
+      <p class="crs-calc">m = 1 × 5,93 × 10<sup>12</sup> / (42 × 10<sup>6</sup>) = <span class="c">1,41 × 10<sup>5</sup> kg</span>, soit 141 tonnes de pétrole !</p>`)}`);
   const E = 7.61e10;
   c.aToi(carte, [
     { titre: 'Le pouvoir calorifique en joules', parties: [
       sci('PC = 42 MJ·kg<sup>−1</sup>. Combien de joules par kilogramme ?', 'PC =', 42e6, 'J·kg<sup>−1</sup>', v => (Math.abs(v / 42e3 - 1) < .01 ? '1 MJ = 10<sup>6</sup> J (méga), pas 10<sup>3</sup> J (kilo).' : '1 MJ = 10<sup>6</sup> J.'),
         '<p class="ph-calc">42 MJ·kg<sup>−1</sup> = 42 × 10<sup>6</sup> J·kg<sup>−1</sup> = 4,2 × 10<sup>7</sup> J·kg<sup>−1</sup></p>', { cs: 2 })] },
     { titre: 'Un gramme d\'uranium contre le pétrole', enonce: '<p>La fission de tous les noyaux de 1,00 g d\'uranium 235 libère 7,61 × 10<sup>10</sup> J.</p>', parties: [
-      nombre('Quelle masse de pétrole libère la même énergie ?', 'm =', E / PC, 'kg', v => diagPetrole(v, E), '<p class="ph-calc">m = 7,61 × 10<sup>10</sup> / 42 × 10<sup>6</sup> = 1 812 kg</p>', { cs: 3 }),
+      nombre('Quelle masse de pétrole libère la même énergie ?', 'm =', E / PC, 'kg', v => diagPetrole(v, E), '<p class="ph-calc">m = 7,61 × 10<sup>10</sup> / (42 × 10<sup>6</sup>) = 1 812 kg</p>', { cs: 3 }),
       nombre('Et en tonnes ?', 'm =', E / PC / 1000, 't', v => (Math.abs(v / (E / PC) - 1) < .01 ? '1 t = 1 000 kg : divise par 1 000.' : 'm (t) = m (kg) / 1 000.'), '<p>1 812 kg ≈ 1,81 t : près de deux tonnes de pétrole pour un seul gramme d\'uranium !</p>', { cs: 3 })] },
   ]);
   return carte;
@@ -78,7 +78,7 @@ function etape2(c) {
       <div class="ph-lien-app"><p>Revoir l'activité</p><a class="btn-small" href="../../radioactivite/modules/module_3_cours.html" target="_blank" rel="noopener">Chapitre 12 : activité ↗</a></div>
     </div>
     ${exemple(`<p>Une source de polonium 210 libère une puissance P = 1,0 W ; chaque désintégration libère 8,64 × 10<sup>−13</sup> J.</p>
-      <p class="crs-calc">A = 1,0 / 8,64 × 10<sup>−13</sup> = <span class="c">1,2 × 10<sup>12</sup> Bq</span></p>
+      <p class="crs-calc">A = 1,0 / (8,64 × 10<sup>−13</sup>) = <span class="c">1,2 × 10<sup>12</sup> Bq</span></p>
       <p>Il faut 1,2 × 10<sup>12</sup> désintégrations par seconde pour fournir 1 J par seconde.</p>`)}`);
   c.aToi(carte, [
     { titre: 'Le watt', parties: [{ type: 'choix', q: 'Une source de puissance 1 W libère :', colonne: true,
@@ -86,7 +86,7 @@ function etape2(c) {
       indices: { bq: '1 désintégration par seconde, c\'est 1 becquerel (l\'activité).', tot: 'La puissance est une énergie par seconde.' },
       solution: '1 W = 1 J·s<sup>−1</sup> : un joule chaque seconde.' }] },
     { titre: 'L\'activité d\'une source', enonce: '<p>Une source radioactive fournit une puissance P = 50 W ; chaque désintégration libère 8,8 × 10<sup>−13</sup> J.</p>', parties: [
-      sci('Calcule son activité (2 chiffres significatifs).', 'A =', 50 / 8.8e-13, 'Bq', v => diagActivite(v, 50, 8.8e-13), '<p class="ph-calc">A = 50 / 8,8 × 10<sup>−13</sup> = 5,7 × 10<sup>13</sup> Bq</p>', { cs: 2 })] },
+      sci('Calcule son activité (2 chiffres significatifs).', 'A =', 50 / 8.8e-13, 'Bq', v => diagActivite(v, 50, 8.8e-13), '<p class="ph-calc">A = 50 / (8,8 × 10<sup>−13</sup>) = 5,7 × 10<sup>13</sup> Bq</p>', { cs: 2 })] },
   ]);
   return carte;
 }

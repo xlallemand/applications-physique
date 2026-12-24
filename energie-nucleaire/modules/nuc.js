@@ -1229,7 +1229,7 @@
     if (egal(v, EJ / EV) || egal(v, EJ / MEV * 1e6)) return 'Ça, c\'est l\'énergie en eV. 1 MeV = 10<sup>6</sup> eV : divise encore par 10<sup>6</sup>.';
     if (egal(v, EJ * MEV) || egal(v, EJ * EV)) return 'Pour passer des joules aux MeV, on divise par 1,60 × 10<sup>−13</sup> J (1 MeV = 1,60 × 10<sup>−13</sup> J) : on ne multiplie pas.';
     if (decale(v, EJ / MEV)) return 'Vérifie la puissance de 10 : 1 MeV = 1,60 × 10<sup>−13</sup> J.';
-    return 'E (en MeV) = E (en J) / 1,60 × 10<sup>−13</sup>.';
+    return 'E (en MeV) = E (en J) / (1,60 × 10<sup>−13</sup>).';
   }
   // MeV → J
   function diagJ(v, EM) {
