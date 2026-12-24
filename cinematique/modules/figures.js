@@ -58,7 +58,7 @@
     // cadre élargi si « départ » (38 px environ) ou la flèche dépassent d'un côté
     const fin = b[0] + ux * 38, bout = Math.abs(vx) > .5 ? lx - Math.sign(vx) * 38 : lx;
     const g = Math.floor(Math.min(0, bout - 4, fin - 4)), dr = Math.ceil(Math.max(310, bout + 4, fin + 4));
-    return svg(dr - g, HAUTEUR[o.forme], `<g transform="translate(${-g},0)">${s}</g>`, 'Chronophotographie : positions successives à intervalles de temps égaux', o.cls);
+    return svg(dr - g, HAUTEUR[o.forme], `<g transform="translate(${-g},0)">${s}</g>`, 'Chronophotographie : positions successives à intervalles de temps égaux', o.cls);
   }
 
   /* ---------- Mouvement rectiligne : positions, v (rouge, sur la trajectoire) et a (vert, au-dessous) ----------
