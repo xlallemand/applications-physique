@@ -260,7 +260,7 @@
     raies: SON.a.map((a, i) => ({ f: (i + 1) * SON.f1, a: [.17, .06, .22, .022, .009][i] })), titreF: 'Fréquence (en kHz)', titreA: 'Amplitude',
     aria: 'Spectre d\'amplitude du signal enregistré : raies à 1,06, 2,12, 3,18, 4,24 et 5,3 kHz, d\'amplitudes 0,17, 0,06, 0,22, 0,022 et 0,009' }), 640);
   const CANAUX = [446.00625, 446.01875, 446.03125, 446.04375, 446.05625, 446.06875, 446.08125, 446.09375];
-  const NOTES = [['fa<sub>4</sub>', 689.5], ['sol<sub>4</sub>', 784], ['la<sub>4</sub>', 880], ['si<sub>4</sub>', 987.8], ['do<sub>5</sub>', 1046], ['ré<sub>5</sub>', 1175], ['mi<sub>5</sub>', 1319], ['fa<sub>5</sub>', 1397]];
+  const NOTES = [['fa<sub>4</sub>', 698.5], ['sol<sub>4</sub>', 784], ['la<sub>4</sub>', 880], ['si<sub>4</sub>', 987.8], ['do<sub>5</sub>', 1046], ['ré<sub>5</sub>', 1175], ['mi<sub>5</sub>', 1319], ['fa<sub>5</sub>', 1397]];
   const tabNotes = `<div class="ph-defile"><table class="ph-tableau"><tbody><tr><th>Note de musique</th>${NOTES.map(n => `<td>${n[0]}</td>`).join('')}</tr><tr><th>Fréquence (en Hz)</th>${NOTES.map(n => `<td>${fmt(n[1])}</td>`).join('')}</tr></tbody></table></div>`;
   const lambda3 = C / (CANAUX[2] * 1e6);
   const bac2 = {
