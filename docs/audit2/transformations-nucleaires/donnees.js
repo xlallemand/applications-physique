@@ -13,6 +13,7 @@ window.AUDIT = {
   "Mise en page à 390 px : textes de figures coupés, superposés ou trop petits.",
   "<b>Audit complémentaire</b> (24 décembre 2026), sur toutes les pages : largeurs de 320 à 1920 px, téléphone à l'horizontale, stockage refusé ou plein, progression abîmée, boutons et réglages actionnés au hasard.",
   "Séries : jusqu'à 200 tirages pour chercher les questions en double (sauf une quinzaine de séries d'un format à part, simplement rejouées) ; 40 tirages pour comparer la réponse affichée et la correction ; après chaque validation, la question suivante ne se trouve jamais plus haut dans la page.",
+  "Cours, séries et exercices relus ligne à ligne (24 décembre 2026), textes et calculs. Le code des simulateurs n'a pas été relu.",
   "<b>Pas contrôlé :</b> cours et exercices non relus ligne à ligne ; téléphone réel, Safari sur iPhone, son et micro, gestes de glisser-déposer un par un."
  ],
  "props": [
@@ -80,6 +81,42 @@ window.AUDIT = {
    "commit": "",
    "avant": "",
    "apres": ""
+  },
+  {
+   "id": "TN2-05",
+   "t": "Exercice 6 : calcul avec λ non arrondi",
+   "type": "Erreur",
+   "prio": "basse",
+   "cout": "faible, déjà fait",
+   "constat": "La correction de la question 2 (100 ans) remplace λ par 2,3 × 10⁻² mais donne 9,9 × 10¹⁶ : avec cette valeur, la calculatrice affiche 1,0 × 10¹⁷.",
+   "prop": "Erreur trouvée à la relecture ligne à ligne et corrigée tout de suite.",
+   "ou": "Exercice 6, question 2",
+   "page": "modules/module_5.html",
+   "commit": "4868f52",
+   "avant": "",
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Le calcul est écrit avec λ = ln 2 / 30, comme à la question suivante (1 000 ans) : on trouve bien 9,9 × 10¹⁶ noyaux.",
+   "relecture": true
+  },
+  {
+   "id": "TN2-06",
+   "t": "Datation : message d'aide qui ne s'affichait jamais",
+   "type": "Pédagogie",
+   "prio": "basse",
+   "cout": "faible, déjà fait",
+   "constat": "Dans « Calcule la date », le message « On divise par λ. » était comparé à une valeur négative : un élève qui multiplie par λ au lieu de diviser recevait le message général.",
+   "prop": "Erreur trouvée à la relecture ligne à ligne et corrigée tout de suite.",
+   "ou": "Module 3, cours sur la datation, étape 3, « Calcule la date »",
+   "page": "modules/module_3c_cours.html",
+   "commit": "08bd2f8",
+   "avant": "",
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "L'élève qui multiplie par λ reçoit maintenant le message « On divise par λ. ».",
+   "relecture": true
   }
  ]
 };

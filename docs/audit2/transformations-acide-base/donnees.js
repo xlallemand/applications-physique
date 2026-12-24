@@ -13,6 +13,7 @@ window.AUDIT = {
   "Mise en page à 390 px : textes de figures coupés, superposés ou trop petits.",
   "<b>Audit complémentaire</b> (24 décembre 2026), sur toutes les pages : largeurs de 320 à 1920 px, téléphone à l'horizontale, stockage refusé ou plein, progression abîmée, boutons et réglages actionnés au hasard.",
   "Séries : jusqu'à 200 tirages pour chercher les questions en double (sauf une quinzaine de séries d'un format à part, simplement rejouées) ; 40 tirages pour comparer la réponse affichée et la correction ; après chaque validation, la question suivante ne se trouve jamais plus haut dans la page.",
+  "Cours, séries et exercices relus ligne à ligne (24 décembre 2026), textes et calculs. Le code des simulateurs n'a pas été relu.",
   "<b>Pas contrôlé :</b> cours et exercices non relus ligne à ligne ; téléphone réel, Safari sur iPhone, son et micro, gestes de glisser-déposer un par un."
  ],
  "props": [
@@ -46,6 +47,42 @@ window.AUDIT = {
    "commit": "",
    "avant": "",
    "apres": ""
+  },
+  {
+   "id": "AB2-03",
+   "t": "Aide : « log 3 + −5 » remplacé par « log 3 − 5 »",
+   "type": "Présentation",
+   "prio": "basse",
+   "cout": "faible, déjà fait",
+   "constat": "Module 5, questions, « Calculatrice » : quand la puissance de 10 est négative, l'aide affichait deux signes de suite (« log 3 + −5 »).",
+   "prop": "Erreur trouvée à la relecture ligne à ligne et corrigée tout de suite.",
+   "ou": "Module 5, questions",
+   "page": "modules/module_5_questions.html",
+   "commit": "f367b93",
+   "avant": "",
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Le signe est maintenant écrit une seule fois (« log 3 − 5 »).",
+   "relecture": true
+  },
+  {
+   "id": "AB2-04",
+   "t": "Dilution : « pH + 1 » réservé aux acides forts",
+   "type": "Erreur",
+   "prio": "moyenne",
+   "cout": "faible, déjà fait",
+   "constat": "Module 6, cours 3 : « Diluer 10 fois une solution acide augmente son pH d'une unité » est faux pour un acide faible (l'éthanoïque ne gagne qu'une demi-unité environ).",
+   "prop": "Erreur trouvée à la relecture ligne à ligne et corrigée tout de suite.",
+   "ou": "Module 6, cours 3",
+   "page": "modules/module_6c_cours.html",
+   "commit": "f367b93 cc76176",
+   "avant": "",
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Les deux phrases à retenir et la question sur la dilution par 100 précisent « acide fort ». Même précision dans la fiche 6.",
+   "relecture": true
   }
  ]
 };

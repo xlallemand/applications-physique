@@ -13,6 +13,7 @@ window.AUDIT = {
   "Mise en page à 390 px : textes de figures coupés, superposés ou trop petits.",
   "<b>Audit complémentaire</b> (24 décembre 2026), sur toutes les pages : largeurs de 320 à 1920 px, téléphone à l'horizontale, stockage refusé ou plein, progression abîmée, boutons et réglages actionnés au hasard.",
   "Séries : jusqu'à 200 tirages pour chercher les questions en double (sauf une quinzaine de séries d'un format à part, simplement rejouées) ; 40 tirages pour comparer la réponse affichée et la correction ; après chaque validation, la question suivante ne se trouve jamais plus haut dans la page.",
+  "Cours, séries et exercices relus ligne à ligne (24 décembre 2026), textes et calculs. Le code des simulateurs n'a pas été relu.",
   "<b>Pas contrôlé :</b> cours et exercices non relus ligne à ligne ; téléphone réel, Safari sur iPhone, son et micro, gestes de glisser-déposer un par un."
  ],
  "props": [
@@ -49,6 +50,42 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Légende placée sous le diagramme : toutes les graduations se lisent."
+  },
+  {
+   "id": "OD2-03",
+   "t": "Exercice 12 : 19,0 × 3,6 = 68,4",
+   "type": "Erreur",
+   "prio": "basse",
+   "cout": "faible, déjà fait",
+   "constat": "La correction écrit « soit 19,0 × 3,6 ≈ 68,3 km·h⁻¹ » ; ce produit vaut 68,4.",
+   "prop": "Erreur trouvée à la relecture ligne à ligne et corrigée tout de suite.",
+   "ou": "Exercice 12, question 2, correction",
+   "page": "modules/module_4.html",
+   "commit": "e0bf889",
+   "avant": "",
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "« soit 19,0 × 3,6 ≈ 68,4 km·h⁻¹ ».",
+   "relecture": true
+  },
+  {
+   "id": "OD2-04",
+   "t": "Série du module 3 : message d'erreur de signe jamais affiché",
+   "type": "Pédagogie",
+   "prio": "moyenne",
+   "cout": "faible, déjà fait",
+   "constat": "Fréquence reçue : l'élève qui se trompe de signe au dénominateur (v + v_E au lieu de v − v_E) ne reçoit pas le message prévu ; le test compare sa réponse à la bonne réponse au lieu de l'erreur.",
+   "prop": "Erreur trouvée à la relecture ligne à ligne et corrigée tout de suite.",
+   "ou": "Module 3, questions, « Fréquence reçue » et « Source qui s'éloigne »",
+   "page": "modules/module_3_questions.html",
+   "commit": "e0bf889",
+   "avant": "",
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Le test reconnaît l'erreur de signe et affiche le bon message (« La source se rapproche : v − v_E au dénominateur » ou « La source s'éloigne : v + v_E au dénominateur »).",
+   "relecture": true
   }
  ],
  "phase": "resultat"

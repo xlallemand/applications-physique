@@ -13,6 +13,7 @@ window.AUDIT = {
   "Mise en page à 390 px : textes de figures coupés, superposés ou trop petits.",
   "<b>Audit complémentaire</b> (24 décembre 2026), sur toutes les pages : largeurs de 320 à 1920 px, téléphone à l'horizontale, stockage refusé ou plein, progression abîmée, boutons et réglages actionnés au hasard.",
   "Séries : jusqu'à 200 tirages pour chercher les questions en double (sauf une quinzaine de séries d'un format à part, simplement rejouées) ; 40 tirages pour comparer la réponse affichée et la correction ; après chaque validation, la question suivante ne se trouve jamais plus haut dans la page.",
+  "Cours, séries et exercices relus ligne à ligne (24 décembre 2026), textes et calculs. Le code des simulateurs n'a pas été relu.",
   "<b>Pas contrôlé :</b> cours et exercices non relus ligne à ligne ; téléphone réel, Safari sur iPhone, son et micro, gestes de glisser-déposer un par un."
  ],
  "props": [
@@ -29,6 +30,42 @@ window.AUDIT = {
    "commit": "",
    "avant": "",
    "apres": ""
+  },
+  {
+   "id": "IN2-02",
+   "t": "Exercices 6 et 7 : arrondis qui ne redonnent pas le résultat affiché",
+   "type": "Erreur",
+   "prio": "basse",
+   "cout": "faible, déjà fait",
+   "constat": "Exercice 6 : la correction écrit 0,017 / 20,0 = 0,00085 plus haut, puis 0,017 / 20,0 = 0,087 %. Exercice 7 : la racine de 0,0039² + 0,018² est écrite 0,0183, mais la calculatrice affiche 0,0184.",
+   "prop": "Erreur trouvée à la relecture ligne à ligne et corrigée tout de suite.",
+   "ou": "exercices.js (l. 99, 100 et 115)",
+   "page": "modules/module_5.html",
+   "commit": "c1ff8e3",
+   "avant": "",
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Exercice 6 : 0,085 % partout, comme le 0,00085 calculé plus haut. Exercice 7 : 0,081 / 4,52 = 0,0179, et la racine de 0,0039² + 0,0179² donne bien 0,0183.",
+   "relecture": true
+  },
+  {
+   "id": "IN2-03",
+   "t": "Simulateur Monte-Carlo : écart-type annoncé avec l'éprouvette",
+   "type": "Erreur",
+   "prio": "basse",
+   "cout": "faible, déjà fait",
+   "constat": "Défi « Pipette ou éprouvette » : le message de réussite annonce un écart-type de 0,00071, alors que la simulation affiche 0,00070 (0,0500 × 0,01410 = 0,000705).",
+   "prop": "Erreur trouvée à la relecture ligne à ligne et corrigée tout de suite.",
+   "ou": "montecarlo.js (l. 62)",
+   "page": "modules/module_3_simulation.html",
+   "commit": "c1ff8e3",
+   "avant": "",
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Le message annonce maintenant 0,00070, comme la simulation.",
+   "relecture": true
   }
  ]
 };

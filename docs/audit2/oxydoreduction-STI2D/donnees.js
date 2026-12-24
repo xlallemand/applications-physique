@@ -13,6 +13,7 @@ window.AUDIT = {
   "Mise en page à 390 px : textes de figures coupés, superposés ou trop petits.",
   "<b>Audit complémentaire</b> (24 décembre 2026), sur toutes les pages : largeurs de 320 à 1920 px, téléphone à l'horizontale, stockage refusé ou plein, progression abîmée, boutons et réglages actionnés au hasard.",
   "Séries : jusqu'à 200 tirages pour chercher les questions en double (sauf une quinzaine de séries d'un format à part, simplement rejouées) ; 40 tirages pour comparer la réponse affichée et la correction ; après chaque validation, la question suivante ne se trouve jamais plus haut dans la page.",
+  "Cours, séries et exercices relus ligne à ligne (24 décembre 2026), textes et calculs. Le code des simulateurs n'a pas été relu.",
   "<b>Pas contrôlé :</b> cours et exercices non relus ligne à ligne ; téléphone réel, Safari sur iPhone, son et micro, gestes de glisser-déposer un par un."
  ],
  "props": [
@@ -29,6 +30,24 @@ window.AUDIT = {
    "commit": "",
    "avant": "",
    "apres": ""
+  },
+  {
+   "id": "OR2-02",
+   "t": "Deux réactions de l'entraînement du module 2 écrites dans le sens impossible",
+   "type": "Erreur",
+   "prio": "moyenne",
+   "cout": "faible, déjà fait",
+   "constat": "Dans « Écrire les réactions », la question 14 fait réagir I⁻ avec Sn⁴⁺ et la question 18 fait réagir Br⁻ avec Fe³⁺. Ces deux réactions ne se font pas : E°(I₂/I⁻) = 0,54 V est plus grand que E°(Sn⁴⁺/Sn²⁺) = 0,15 V, et E°(Br₂/Br⁻) = 1,09 V plus grand que E°(Fe³⁺/Fe²⁺) = 0,77 V. C'est la réaction inverse qui a lieu.",
+   "prop": "Erreur trouvée à la relecture ligne à ligne et corrigée tout de suite.",
+   "ou": "module_2_reactions.html",
+   "page": "modules/module_2_reactions.html",
+   "commit": "1447d3f",
+   "avant": "",
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "La question 14 fait réagir Sn²⁺ avec I₂ et la question 18 fait réagir Fe²⁺ avec Br₂. Les demi-équations données, la difficulté et le barème ne changent pas ; la solution et les indices sont calculés à partir des réactifs.",
+   "relecture": true
   }
  ]
 };

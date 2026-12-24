@@ -19,10 +19,10 @@ window.SUIVI = {
    "dossier": "lois-newton",
    "titre": "Forces et mouvement : lois de Newton",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "LN2",
-   "note": "Aucun défaut relevé",
-   "rapport": false
+   "note": "1 appliquée, à vérifier",
+   "depart": "c083779"
   },
   {
    "dossier": "champ-uniforme",
@@ -31,16 +31,16 @@ window.SUIVI = {
    "etape": "choix",
    "prefixe": "CU2",
    "depart": "0846f70",
-   "note": "Hautes et moyennes appliquées (2) ; 2 basses sans choix"
+   "note": "5 appliquées, à vérifier ; 2 basses à choisir"
   },
   {
    "dossier": "energie-travail",
    "titre": "Énergie et travail",
    "groupe": "Terminale spécialité",
-   "etape": "a-verifier",
+   "etape": "choix",
    "prefixe": "ET2",
    "depart": "0846f70",
-   "note": "2 propositions appliquées, à vérifier"
+   "note": "2 appliquées, à vérifier ; 1 à choisir"
   },
   {
    "dossier": "satellites-planetes",
@@ -49,7 +49,7 @@ window.SUIVI = {
    "etape": "a-verifier",
    "prefixe": "SP2",
    "depart": "a035fee",
-   "note": "1 proposition appliquée, à vérifier"
+   "note": "1 appliquée, à vérifier"
   },
   {
    "dossier": "rappels-chimie",
@@ -57,16 +57,16 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "choix",
    "prefixe": "RC2",
-   "note": "1 proposition"
+   "note": "1 à choisir"
   },
   {
    "dossier": "nomenclature",
    "titre": "Nomenclature",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "NO2",
-   "note": "Rien de propre à cette application ; citée dans « Points communs »",
-   "rapport": false
+   "note": "1 appliquée, à vérifier",
+   "depart": "c083779"
   },
   {
    "dossier": "analyse-physique",
@@ -75,7 +75,7 @@ window.SUIVI = {
    "etape": "a-verifier",
    "prefixe": "AP2",
    "depart": "a035fee",
-   "note": "1 proposition appliquée, à vérifier"
+   "note": "1 appliquée, à vérifier"
   },
   {
    "dossier": "transformations-acide-base",
@@ -83,7 +83,7 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "choix",
    "prefixe": "AB2",
-   "note": "Priorité haute appliquée ; 1 proposition en attente de ton choix",
+   "note": "3 appliquées, à vérifier ; 1 basse à choisir",
    "depart": "0846f70"
   },
   {
@@ -93,7 +93,7 @@ window.SUIVI = {
    "etape": "a-verifier",
    "prefixe": "CI2",
    "depart": "a035fee",
-   "note": "1 proposition appliquée, à vérifier"
+   "note": "1 appliquée, à vérifier"
   },
   {
    "dossier": "titrages",
@@ -102,7 +102,7 @@ window.SUIVI = {
    "etape": "choix",
    "prefixe": "TI2",
    "depart": "a035fee",
-   "note": "Hautes et moyennes appliquées (2) ; 1 basse sans choix"
+   "note": "2 appliquées, à vérifier ; 1 basse à choisir"
   },
   {
    "dossier": "force-acides-bases",
@@ -111,7 +111,7 @@ window.SUIVI = {
    "etape": "a-verifier",
    "prefixe": "FA2",
    "depart": "a035fee",
-   "note": "2 propositions appliquées, à vérifier"
+   "note": "4 appliquées, à vérifier"
   },
   {
    "dossier": "ondes-doppler",
@@ -120,7 +120,7 @@ window.SUIVI = {
    "etape": "a-verifier",
    "prefixe": "OD2",
    "depart": "a035fee",
-   "note": "2 propositions appliquées, à vérifier"
+   "note": "4 appliquées, à vérifier"
   },
   {
    "dossier": "diffraction-interferences",
@@ -129,7 +129,7 @@ window.SUIVI = {
    "etape": "choix",
    "prefixe": "DI2",
    "depart": "a035fee",
-   "note": "Hautes et moyennes appliquées (1) ; 1 basse sans choix"
+   "note": "2 appliquées, à vérifier ; 1 basse à choisir"
   },
   {
    "dossier": "circuit-rc",
@@ -138,7 +138,7 @@ window.SUIVI = {
    "etape": "a-verifier",
    "prefixe": "RCC2",
    "depart": "a035fee",
-   "note": "3 propositions appliquées, à vérifier"
+   "note": "4 appliquées, à vérifier"
   },
   {
    "dossier": "cinetique-chimique",
@@ -147,7 +147,7 @@ window.SUIVI = {
    "etape": "choix",
    "prefixe": "CC2",
    "depart": "a035fee",
-   "note": "Hautes et moyennes appliquées (1) ; 2 basses sans choix"
+   "note": "2 appliquées, à vérifier ; 2 basses à choisir"
   },
   {
    "dossier": "transformations-nucleaires",
@@ -156,7 +156,7 @@ window.SUIVI = {
    "etape": "choix",
    "prefixe": "TN2",
    "depart": "a035fee",
-   "note": "Hautes et moyennes appliquées (3) ; 1 basse sans choix"
+   "note": "5 appliquées, à vérifier ; 1 basse à choisir"
   },
   {
    "dossier": "thermodynamique",
@@ -165,7 +165,7 @@ window.SUIVI = {
    "etape": "choix",
    "prefixe": "TH2",
    "depart": "a035fee",
-   "note": "Hautes et moyennes appliquées (4) ; 3 basses sans choix"
+   "note": "4 appliquées, à vérifier ; 3 basses à choisir"
   },
   {
    "dossier": "equilibre-piles",
@@ -173,7 +173,7 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "choix",
    "prefixe": "EP2",
-   "note": "3 propositions"
+   "note": "4 à choisir"
   },
   {
    "dossier": "lunette-astronomique",
@@ -182,7 +182,7 @@ window.SUIVI = {
    "etape": "a-verifier",
    "prefixe": "LA2",
    "depart": "a035fee",
-   "note": "2 propositions appliquées, à vérifier"
+   "note": "2 appliquées, à vérifier"
   },
   {
    "dossier": "mecanique-fluides",
@@ -191,16 +191,15 @@ window.SUIVI = {
    "etape": "a-verifier",
    "prefixe": "MF2",
    "depart": "0846f70",
-   "note": "2 propositions appliquées, à vérifier"
+   "note": "3 appliquées, à vérifier"
   },
   {
    "dossier": "synthese-organique",
    "titre": "Synthèse organique",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "choix",
    "prefixe": "SO2",
-   "note": "Rien de propre à cette application ; citée dans « Points communs »",
-   "rapport": false
+   "note": "1 à choisir"
   },
   {
    "dossier": "photons",
@@ -209,7 +208,7 @@ window.SUIVI = {
    "etape": "choix",
    "prefixe": "PH2",
    "depart": "a035fee",
-   "note": "Hautes et moyennes appliquées (4) ; 1 basse sans choix"
+   "note": "4 appliquées, à vérifier ; 1 basse à choisir"
   },
   {
    "dossier": "electrolyse",
@@ -218,7 +217,7 @@ window.SUIVI = {
    "etape": "choix",
    "prefixe": "EL2",
    "depart": "0846f70",
-   "note": "Hautes et moyennes appliquées (5) ; 1 basse sans choix"
+   "note": "6 appliquées, à vérifier ; 1 basse à choisir"
   },
   {
    "dossier": "lewis",
@@ -226,7 +225,7 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "termine",
    "prefixe": "LE2",
-   "note": "Aucun défaut relevé",
+   "note": "Relu ligne à ligne, aucun défaut",
    "rapport": false
   },
   {
@@ -235,7 +234,7 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "termine",
    "prefixe": "ER2",
-   "note": "Aucun défaut relevé",
+   "note": "Relu ligne à ligne, aucun défaut",
    "rapport": false
   },
   {
@@ -244,7 +243,7 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "termine",
    "prefixe": "DS2",
-   "note": "Aucun défaut relevé (questions non rejouées automatiquement)",
+   "note": "Relu ligne à ligne, aucun défaut",
    "rapport": false
   },
   {
@@ -253,7 +252,7 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "choix",
    "prefixe": "TP2",
-   "note": "1 proposition (audit complémentaire)"
+   "note": "1 à choisir"
   },
   {
    "dossier": "titrage-conductimetrique",
@@ -261,7 +260,7 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "termine",
    "prefixe": "TC2",
-   "note": "Aucun défaut relevé (questions non rejouées automatiquement)",
+   "note": "Relu ligne à ligne, aucun défaut",
    "rapport": false
   },
   {
@@ -271,7 +270,7 @@ window.SUIVI = {
    "etape": "choix",
    "prefixe": "BF2",
    "depart": "a035fee",
-   "note": "Hautes et moyennes appliquées (1) ; 1 basse sans choix"
+   "note": "1 appliquée, à vérifier ; 2 à choisir"
   },
   {
    "dossier": "travail-force",
@@ -279,7 +278,7 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "termine",
    "prefixe": "TF2",
-   "note": "Aucun défaut relevé (questions non rejouées automatiquement)",
+   "note": "Relu ligne à ligne, aucun défaut",
    "rapport": false
   },
   {
@@ -288,7 +287,7 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "termine",
    "prefixe": "DP2",
-   "note": "Aucun défaut relevé (questions non rejouées automatiquement)",
+   "note": "Relu ligne à ligne, aucun défaut",
    "rapport": false
   },
   {
@@ -297,7 +296,7 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "termine",
    "prefixe": "AU2",
-   "note": "Aucun défaut relevé (questions non rejouées automatiquement)",
+   "note": "Relu ligne à ligne, aucun défaut",
    "rapport": false
   },
   {
@@ -324,7 +323,7 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "termine",
    "prefixe": "SG2",
-   "note": "Aucun défaut relevé (questions non rejouées automatiquement)",
+   "note": "Relu ligne à ligne, aucun défaut",
    "rapport": false
   },
   {
@@ -333,7 +332,7 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "termine",
    "prefixe": "DR2",
-   "note": "Aucun défaut relevé (questions non rejouées automatiquement)",
+   "note": "Relu ligne à ligne, aucun défaut",
    "rapport": false
   },
   {
@@ -342,7 +341,7 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "termine",
    "prefixe": "GP2",
-   "note": "Aucun défaut relevé (questions non rejouées automatiquement)",
+   "note": "Relu ligne à ligne, aucun défaut",
    "rapport": false
   },
   {
@@ -360,7 +359,7 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "termine",
    "prefixe": "PI2",
-   "note": "Aucun défaut relevé",
+   "note": "Relu ligne à ligne, aucun défaut",
    "rapport": false
   },
   {
@@ -369,7 +368,7 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "termine",
    "prefixe": "BO2",
-   "note": "Aucun défaut relevé (questions non rejouées automatiquement)",
+   "note": "Relu ligne à ligne, aucun défaut",
    "rapport": false
   },
   {
@@ -378,17 +377,17 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "termine",
    "prefixe": "MO2",
-   "note": "Aucun défaut relevé",
+   "note": "Relu ligne à ligne, aucun défaut",
    "rapport": false
   },
   {
    "dossier": "chromatographie",
    "titre": "Chromatographie sur couche mince",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "CM2",
-   "note": "Aucun défaut relevé",
-   "rapport": false
+   "note": "1 appliquée, à vérifier",
+   "depart": "c083779"
   },
   {
    "dossier": "energie-puissance",
@@ -397,16 +396,16 @@ window.SUIVI = {
    "etape": "choix",
    "prefixe": "PU2",
    "depart": "a035fee",
-   "note": "Hautes et moyennes appliquées (1) ; 2 basses sans choix"
+   "note": "2 appliquées, à vérifier ; 2 basses à choisir"
   },
   {
    "dossier": "piles-accumulateurs",
    "titre": "Chapitre 2 : Piles et accumulateurs",
    "groupe": "Terminale STI2D",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "PA2",
-   "note": "Aucun défaut relevé",
-   "rapport": false
+   "note": "1 appliquée, à vérifier",
+   "depart": "c083779"
   },
   {
    "dossier": "puissance-active",
@@ -414,16 +413,15 @@ window.SUIVI = {
    "groupe": "Terminale STI2D",
    "etape": "choix",
    "prefixe": "PT2",
-   "note": "1 proposition"
+   "note": "1 à choisir"
   },
   {
    "dossier": "transport-electricite",
    "titre": "Chapitre 4 : Transport et distribution de l'électricité",
    "groupe": "Terminale STI2D",
-   "etape": "termine",
+   "etape": "choix",
    "prefixe": "TE2",
-   "note": "Rien de propre à cette application ; citée dans « Points communs »",
-   "rapport": false
+   "note": "1 à choisir"
   },
   {
    "dossier": "transferts-thermiques",
@@ -432,7 +430,7 @@ window.SUIVI = {
    "etape": "a-verifier",
    "prefixe": "TR2",
    "depart": "a035fee",
-   "note": "2 propositions appliquées, à vérifier"
+   "note": "2 appliquées, à vérifier"
   },
   {
    "dossier": "principe-dynamique",
@@ -441,7 +439,7 @@ window.SUIVI = {
    "etape": "a-verifier",
    "prefixe": "PD2",
    "depart": "a035fee",
-   "note": "2 propositions appliquées, à vérifier"
+   "note": "2 appliquées, à vérifier"
   },
   {
    "dossier": "energie-cinetique",
@@ -449,7 +447,7 @@ window.SUIVI = {
    "groupe": "Terminale STI2D",
    "etape": "choix",
    "prefixe": "EC2",
-   "note": "1 proposition"
+   "note": "1 à choisir"
   },
   {
    "dossier": "mouvements-rotation",
@@ -467,7 +465,7 @@ window.SUIVI = {
    "etape": "a-verifier",
    "prefixe": "FL2",
    "depart": "a035fee",
-   "note": "2 propositions appliquées, à vérifier"
+   "note": "2 appliquées, à vérifier"
   },
   {
    "dossier": "energie-lumiere",
@@ -476,7 +474,7 @@ window.SUIVI = {
    "etape": "choix",
    "prefixe": "LU2",
    "depart": "a035fee",
-   "note": "Hautes et moyennes appliquées (2) ; 1 basse sans choix"
+   "note": "2 appliquées, à vérifier ; 1 basse à choisir"
   },
   {
    "dossier": "changements-etat",
@@ -485,7 +483,7 @@ window.SUIVI = {
    "etape": "choix",
    "prefixe": "CE2",
    "depart": "a035fee",
-   "note": "Hautes et moyennes appliquées (1) ; 1 basse sans choix"
+   "note": "1 appliquée, à vérifier ; 1 basse à choisir"
   },
   {
    "dossier": "radioactivite",
@@ -494,7 +492,7 @@ window.SUIVI = {
    "etape": "a-verifier",
    "prefixe": "RA2",
    "depart": "a035fee",
-   "note": "4 propositions appliquées, à vérifier"
+   "note": "4 appliquées, à vérifier"
   },
   {
    "dossier": "energie-nucleaire",
@@ -503,7 +501,7 @@ window.SUIVI = {
    "etape": "choix",
    "prefixe": "NU2",
    "depart": "a035fee",
-   "note": "Hautes et moyennes appliquées (1) ; 2 basses sans choix"
+   "note": "2 appliquées, à vérifier ; 2 basses à choisir"
   },
   {
    "dossier": "rappels-1ere-sti2d",
@@ -511,7 +509,7 @@ window.SUIVI = {
    "groupe": "Terminale STI2D",
    "etape": "termine",
    "prefixe": "RP2",
-   "note": "Aucun défaut relevé",
+   "note": "Relu ligne à ligne, aucun défaut",
    "rapport": false
   },
   {
@@ -520,7 +518,7 @@ window.SUIVI = {
    "groupe": "Terminale STI2D",
    "etape": "termine",
    "prefixe": "CO2",
-   "note": "Aucun défaut relevé",
+   "note": "Relu ligne à ligne, aucun défaut",
    "rapport": false
   },
   {
@@ -529,7 +527,8 @@ window.SUIVI = {
    "groupe": "Terminale STI2D",
    "etape": "choix",
    "prefixe": "OR2",
-   "note": "1 proposition"
+   "note": "1 appliquée, à vérifier ; 1 basse à choisir",
+   "depart": "c083779"
   },
   {
    "dossier": "acides-bases",
@@ -537,7 +536,7 @@ window.SUIVI = {
    "groupe": "Terminale STI2D",
    "etape": "choix",
    "prefixe": "AC2",
-   "note": "1 proposition"
+   "note": "1 à choisir"
   },
   {
    "dossier": "spectre-signal",
@@ -546,7 +545,7 @@ window.SUIVI = {
    "etape": "a-verifier",
    "prefixe": "SS2",
    "depart": "a035fee",
-   "note": "2 propositions appliquées, à vérifier"
+   "note": "2 appliquées, à vérifier"
   },
   {
    "dossier": "ondes-sonores",
@@ -555,7 +554,7 @@ window.SUIVI = {
    "etape": "a-verifier",
    "prefixe": "SN2",
    "depart": "0846f70",
-   "note": "2 propositions appliquées, à vérifier"
+   "note": "4 appliquées, à vérifier"
   },
   {
    "dossier": "ondes-electromagnetiques",
@@ -564,7 +563,7 @@ window.SUIVI = {
    "etape": "a-verifier",
    "prefixe": "EM2",
    "depart": "a035fee",
-   "note": "2 propositions appliquées, à vérifier"
+   "note": "3 appliquées, à vérifier"
   },
   {
    "dossier": "atome-ions",
@@ -572,7 +571,7 @@ window.SUIVI = {
    "groupe": "Autres applications",
    "etape": "termine",
    "prefixe": "AI2",
-   "note": "Aucun défaut relevé",
+   "note": "Relu ligne à ligne, aucun défaut",
    "rapport": false
   },
   {
@@ -581,7 +580,7 @@ window.SUIVI = {
    "groupe": "Autres applications",
    "etape": "termine",
    "prefixe": "AV2",
-   "note": "Aucun défaut relevé",
+   "note": "Relu ligne à ligne, aucun défaut",
    "rapport": false
   },
   {
@@ -590,7 +589,7 @@ window.SUIVI = {
    "groupe": "Autres applications",
    "etape": "termine",
    "prefixe": "CN2",
-   "note": "Aucun défaut relevé",
+   "note": "Relu ligne à ligne, aucun défaut",
    "rapport": false
   },
   {
@@ -599,7 +598,7 @@ window.SUIVI = {
    "groupe": "Autres applications",
    "etape": "termine",
    "prefixe": "CL2",
-   "note": "Aucun défaut relevé",
+   "note": "Relu ligne à ligne, aucun défaut",
    "rapport": false
   },
   {
@@ -608,7 +607,7 @@ window.SUIVI = {
    "groupe": "Autres applications",
    "etape": "termine",
    "prefixe": "CV2",
-   "note": "Aucun défaut relevé (questions non rejouées automatiquement)",
+   "note": "Relu ligne à ligne, aucun défaut",
    "rapport": false
   },
   {
@@ -617,7 +616,7 @@ window.SUIVI = {
    "groupe": "Autres applications",
    "etape": "termine",
    "prefixe": "DL2",
-   "note": "Aucun défaut relevé (questions non rejouées automatiquement)",
+   "note": "Relu ligne à ligne, aucun défaut",
    "rapport": false
   },
   {
@@ -626,17 +625,17 @@ window.SUIVI = {
    "groupe": "Autres applications",
    "etape": "termine",
    "prefixe": "EG2",
-   "note": "Aucun défaut relevé",
+   "note": "Relu ligne à ligne, aucun défaut",
    "rapport": false
   },
   {
    "dossier": "equations-en-physique",
    "titre": "Équations en physique",
    "groupe": "Autres applications",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "EQ2",
-   "note": "Aucun défaut relevé",
-   "rapport": false
+   "note": "2 appliquées, à vérifier",
+   "depart": "c083779"
   },
   {
    "dossier": "equations-physique-mobile",
@@ -653,7 +652,7 @@ window.SUIVI = {
    "groupe": "Autres applications",
    "etape": "termine",
    "prefixe": "FV2",
-   "note": "Aucun défaut relevé",
+   "note": "Relu ligne à ligne, aucun défaut",
    "rapport": false
   },
   {
@@ -662,7 +661,7 @@ window.SUIVI = {
    "groupe": "Autres applications",
    "etape": "termine",
    "prefixe": "FR2",
-   "note": "Aucun défaut relevé",
+   "note": "Relu ligne à ligne, aucun défaut",
    "rapport": false
   },
   {
@@ -689,7 +688,7 @@ window.SUIVI = {
    "groupe": "Autres applications",
    "etape": "choix",
    "prefixe": "NP2",
-   "note": "1 proposition"
+   "note": "1 à choisir"
   },
   {
    "dossier": "periode-frequence",
@@ -706,7 +705,7 @@ window.SUIVI = {
    "groupe": "Autres applications",
    "etape": "choix",
    "prefixe": "PN2",
-   "note": "1 proposition"
+   "note": "1 à choisir"
   },
   {
    "dossier": "puissances-10",
@@ -714,7 +713,7 @@ window.SUIVI = {
    "groupe": "Autres applications",
    "etape": "termine",
    "prefixe": "PX2",
-   "note": "Aucun défaut relevé (questions non rejouées automatiquement)",
+   "note": "Relu ligne à ligne, aucun défaut",
    "rapport": false
   },
   {
@@ -732,7 +731,7 @@ window.SUIVI = {
    "groupe": "Autres applications",
    "etape": "termine",
    "prefixe": "SE2",
-   "note": "Aucun défaut relevé",
+   "note": "Relu ligne à ligne, aucun défaut",
    "rapport": false
   },
   {
@@ -741,7 +740,8 @@ window.SUIVI = {
    "groupe": "Autres applications",
    "etape": "choix",
    "prefixe": "IN2",
-   "note": "1 proposition"
+   "note": "2 appliquées, à vérifier ; 1 basse à choisir",
+   "depart": "c083779"
   },
   {
    "dossier": "incertitudes-sti2d",
@@ -749,7 +749,7 @@ window.SUIVI = {
    "groupe": "Autres applications",
    "etape": "termine",
    "prefixe": "IT2",
-   "note": "Aucun défaut relevé",
+   "note": "Relu ligne à ligne, aucun défaut",
    "rapport": false
   },
   {
@@ -759,7 +759,7 @@ window.SUIVI = {
    "etape": "a-verifier",
    "prefixe": "IP2",
    "depart": "0846f70",
-   "note": "2 propositions appliquées, à vérifier"
+   "note": "2 appliquées, à vérifier"
   },
   {
    "dossier": "incertitudes-2de",

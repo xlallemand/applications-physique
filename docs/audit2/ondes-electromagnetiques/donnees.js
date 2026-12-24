@@ -13,6 +13,7 @@ window.AUDIT = {
   "Mise en page à 390 px : textes de figures coupés, superposés ou trop petits.",
   "<b>Audit complémentaire</b> (24 décembre 2026), sur toutes les pages : largeurs de 320 à 1920 px, téléphone à l'horizontale, stockage refusé ou plein, progression abîmée, boutons et réglages actionnés au hasard.",
   "Séries : jusqu'à 200 tirages pour chercher les questions en double (sauf une quinzaine de séries d'un format à part, simplement rejouées) ; 40 tirages pour comparer la réponse affichée et la correction ; après chaque validation, la question suivante ne se trouve jamais plus haut dans la page.",
+  "Cours, séries et exercices relus ligne à ligne (24 décembre 2026), textes et calculs. Le code des simulateurs n'a pas été relu.",
   "<b>Pas contrôlé :</b> cours et exercices non relus ligne à ligne ; téléphone réel, Safari sur iPhone, son et micro, gestes de glisser-déposer un par un."
  ],
  "props": [
@@ -49,6 +50,24 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Ordre des choix mélangé à chaque affichage ; un ordre logique est gardé quand il est utile, sans commencer toujours par la bonne réponse. Séries comprises."
+  },
+  {
+   "id": "EM2-03",
+   "t": "Bac « talkie-walkie » : fréquence du fa4",
+   "type": "Erreur",
+   "prio": "basse",
+   "cout": "faible, déjà fait",
+   "constat": "Le tableau des notes donne fa4 = 689,5 Hz : chiffres inversés, la fréquence du fa4 est 698,5 Hz (moitié de fa5, 1 397 Hz).",
+   "prop": "Erreur trouvée à la relecture ligne à ligne et corrigée tout de suite.",
+   "ou": "exercices.js, exercice de bac 2, question 2.2",
+   "page": "modules/module_5.html",
+   "commit": "9969880",
+   "avant": "",
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "fa4 = 698,5 Hz.",
+   "relecture": true
   }
  ],
  "phase": "resultat"

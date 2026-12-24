@@ -13,6 +13,7 @@ window.AUDIT = {
   "Mise en page à 390 px : textes de figures coupés, superposés ou trop petits.",
   "<b>Audit complémentaire</b> (24 décembre 2026), sur toutes les pages : largeurs de 320 à 1920 px, téléphone à l'horizontale, stockage refusé ou plein, progression abîmée, boutons et réglages actionnés au hasard.",
   "Séries : jusqu'à 200 tirages pour chercher les questions en double (sauf une quinzaine de séries d'un format à part, simplement rejouées) ; 40 tirages pour comparer la réponse affichée et la correction ; après chaque validation, la question suivante ne se trouve jamais plus haut dans la page.",
+  "Cours, séries et exercices relus ligne à ligne (24 décembre 2026), textes et calculs. Le code des simulateurs n'a pas été relu.",
   "<b>Pas contrôlé :</b> cours et exercices non relus ligne à ligne ; téléphone réel, Safari sur iPhone, son et micro, gestes de glisser-déposer un par un."
  ],
  "props": [
@@ -49,6 +50,24 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Question 2.c : 2,2 × 10<sup>3</sup> N (2,1 × 10<sup>3</sup> N reste accepté). Question 2.d : 2,2 × 10<sup>3</sup> / 9,81 ≈ 2,2 × 10<sup>2</sup> kg, case « 220 »."
+  },
+  {
+   "id": "MF2-03",
+   "t": "Exercice 2 : date du premier vol en montgolfière",
+   "type": "Erreur",
+   "prio": "basse",
+   "cout": "faible, déjà fait",
+   "constat": "L'énoncé date le premier vol habité captif (Pilâtre de Rozier, faubourg Saint-Antoine) du 19 octobre 1793. C'était en 1783 : Pilâtre de Rozier est mort en 1785.",
+   "prop": "Erreur trouvée à la relecture ligne à ligne et corrigée tout de suite.",
+   "ou": "Exercice 2, énoncé",
+   "page": "modules/module_4.html",
+   "commit": "eb3ef10",
+   "avant": "",
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "L'énoncé indique le 19 octobre 1783.",
+   "relecture": true
   }
  ],
  "phase": "resultat"

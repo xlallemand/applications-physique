@@ -13,6 +13,7 @@ window.AUDIT = {
   "Mise en page à 390 px : textes de figures coupés, superposés ou trop petits.",
   "<b>Audit complémentaire</b> (24 décembre 2026), sur toutes les pages : largeurs de 320 à 1920 px, téléphone à l'horizontale, stockage refusé ou plein, progression abîmée, boutons et réglages actionnés au hasard.",
   "Séries : jusqu'à 200 tirages pour chercher les questions en double (sauf une quinzaine de séries d'un format à part, simplement rejouées) ; 40 tirages pour comparer la réponse affichée et la correction ; après chaque validation, la question suivante ne se trouve jamais plus haut dans la page.",
+  "Cours, séries et exercices relus ligne à ligne (24 décembre 2026), textes et calculs. Le code des simulateurs n'a pas été relu.",
   "<b>Pas contrôlé :</b> cours et exercices non relus ligne à ligne ; téléphone réel, Safari sur iPhone, son et micro, gestes de glisser-déposer un par un."
  ],
  "props": [
@@ -49,6 +50,42 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Ordre des choix mélangé à chaque affichage ; un ordre logique est gardé quand il est utile, sans commencer toujours par la bonne réponse. Séries comprises."
+  },
+  {
+   "id": "SN2-03",
+   "t": "Échelle logarithmique : position de 4 000 Hz",
+   "type": "Erreur",
+   "prio": "moyenne",
+   "cout": "faible, déjà fait",
+   "constat": "L'exemple disait que 4 000 Hz est plus près de 10 000 que de 1 000 en valeur, mais pas en longueur : c'est l'inverse.",
+   "prop": "Erreur trouvée à la relecture ligne à ligne et corrigée tout de suite.",
+   "ou": "module_4a_cours.html, étape 2",
+   "page": "modules/module_4a_cours.html",
+   "commit": "43149ee",
+   "avant": "",
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Phrase corrigée : en valeur, 4 000 est plus près de 1 000 ; en longueur, son trait est plus près de celui de 10 000.",
+   "relecture": true
+  },
+  {
+   "id": "SN2-04",
+   "t": "Défi 5 : amplitudes du violon et du microcontrôleur",
+   "type": "Erreur",
+   "prio": "basse",
+   "cout": "faible, déjà fait",
+   "constat": "L'indice disait que les deux spectres ont trois raies d'amplitudes voisines ; les amplitudes sont environ 100 fois plus petites pour le microcontrôleur (la correction de l'exercice de bac le dit), et il y a d'autres petites raies.",
+   "prop": "Erreur trouvée à la relecture ligne à ligne et corrigée tout de suite.",
+   "ou": "module_2_simulation.html, étape 5",
+   "page": "modules/module_2_simulation.html",
+   "commit": "43149ee",
+   "avant": "",
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "L'indice ne parle plus que des fréquences des grandes raies.",
+   "relecture": true
   }
  ],
  "phase": "resultat"

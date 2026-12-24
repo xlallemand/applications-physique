@@ -13,6 +13,7 @@ window.AUDIT = {
   "Mise en page à 390 px : textes de figures coupés, superposés ou trop petits.",
   "<b>Audit complémentaire</b> (24 décembre 2026), sur toutes les pages : largeurs de 320 à 1920 px, téléphone à l'horizontale, stockage refusé ou plein, progression abîmée, boutons et réglages actionnés au hasard.",
   "Séries : jusqu'à 200 tirages pour chercher les questions en double (sauf une quinzaine de séries d'un format à part, simplement rejouées) ; 40 tirages pour comparer la réponse affichée et la correction ; après chaque validation, la question suivante ne se trouve jamais plus haut dans la page.",
+  "Cours, séries et exercices relus ligne à ligne (24 décembre 2026), textes et calculs. Le code des simulateurs n'a pas été relu.",
   "<b>Pas contrôlé :</b> cours et exercices non relus ligne à ligne ; téléphone réel, Safari sur iPhone, son et micro, gestes de glisser-déposer un par un."
  ],
  "props": [
@@ -46,6 +47,21 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Le diagramme montre toutes les bulles cochées, même si l'élève coche tout : au-delà de trois par rangée, elles sont réparties sur la largeur."
+  },
+  {
+   "id": "BF2-03",
+   "t": "« objets-actions » ou « objet-action » ?",
+   "type": "Présentation",
+   "prio": "basse",
+   "cout": "faible (5 000 à 15 000 tokens)",
+   "constat": "Le titre du module écrit « diagramme objets-actions », tous les autres textes « diagramme objet-action ».",
+   "prop": "Écrire « objets-actions » partout. Si tu préfères « objet-action », choisis « Modifier » et écris-le.",
+   "ou": "titre du module et textes",
+   "page": "index.html",
+   "commit": "",
+   "avant": "",
+   "apres": "",
+   "relecture": true
   }
  ]
 };

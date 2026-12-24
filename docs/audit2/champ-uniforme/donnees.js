@@ -13,6 +13,7 @@ window.AUDIT = {
   "Mise en page à 390 px : textes de figures coupés, superposés ou trop petits.",
   "<b>Audit complémentaire</b> (24 décembre 2026), sur toutes les pages : largeurs de 320 à 1920 px, téléphone à l'horizontale, stockage refusé ou plein, progression abîmée, boutons et réglages actionnés au hasard.",
   "Séries : jusqu'à 200 tirages pour chercher les questions en double (sauf une quinzaine de séries d'un format à part, simplement rejouées) ; 40 tirages pour comparer la réponse affichée et la correction ; après chaque validation, la question suivante ne se trouve jamais plus haut dans la page.",
+  "Cours, séries et exercices relus ligne à ligne (24 décembre 2026), textes et calculs. Le code des simulateurs n'a pas été relu.",
   "<b>Pas contrôlé :</b> cours et exercices non relus ligne à ligne ; téléphone réel, Safari sur iPhone, son et micro, gestes de glisser-déposer un par un."
  ],
  "props": [
@@ -77,6 +78,60 @@ window.AUDIT = {
    "commit": "",
    "avant": "",
    "apres": ""
+  },
+  {
+   "id": "CU2-05",
+   "t": "Exercice 11 : « près de 10¹⁵ fois plus faible » contredit la correction (1,8 × 10¹⁴)",
+   "type": "Erreur",
+   "prio": "moyenne",
+   "cout": "faible, déjà fait",
+   "constat": "Question b (suite) : la bonne réponse dit que le poids est « près de 10¹⁵ fois plus faible » ; la correction calcule F_e / P ≈ 1,8 × 10¹⁴.",
+   "prop": "Erreur trouvée à la relecture ligne à ligne et corrigée tout de suite.",
+   "ou": "exercices.js, exercice 11, question b",
+   "page": "modules/module_6.html",
+   "commit": "51c9213",
+   "avant": "",
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "« plus de 10¹⁴ fois plus faible ».",
+   "relecture": true
+  },
+  {
+   "id": "CU2-06",
+   "t": "Exercice 14 : écart relatif sur la masse de l'électron",
+   "type": "Erreur",
+   "prio": "moyenne",
+   "cout": "faible, déjà fait",
+   "constat": "(9,14 − 9,11) / 9,11 donne 0,33 %, la correction écrit 0,4 %.",
+   "prop": "Erreur trouvée à la relecture ligne à ligne et corrigée tout de suite.",
+   "ou": "exercices.js, exercice 14, question c",
+   "page": "modules/module_6.html",
+   "commit": "51c9213",
+   "avant": "",
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "« ≈ 0,3 % ».",
+   "relecture": true
+  },
+  {
+   "id": "CU2-07",
+   "t": "Cours 4a : le tube de télévision dévie les électrons avec un champ magnétique",
+   "type": "Erreur",
+   "prio": "moyenne",
+   "cout": "faible, déjà fait",
+   "constat": "Partie 3, exemple : « Dans un tube de télévision à écran cathodique, les électrons sont déviés vers l'armature chargée positivement. » Dans un téléviseur, la déviation est magnétique (bobines) ; ce sont les oscilloscopes à tube cathodique qui utilisent des armatures.",
+   "prop": "Erreur trouvée à la relecture ligne à ligne et corrigée tout de suite.",
+   "ou": "module_4a_cours.html, partie 3",
+   "page": "modules/module_4a_cours.html",
+   "commit": "51c9213",
+   "avant": "",
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "« Dans un ancien oscilloscope (à tube cathodique), les électrons sont déviés vers l'armature chargée positivement. »",
+   "relecture": true
   }
  ]
 };

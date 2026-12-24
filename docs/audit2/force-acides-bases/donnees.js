@@ -13,6 +13,7 @@ window.AUDIT = {
   "Mise en page à 390 px : textes de figures coupés, superposés ou trop petits.",
   "<b>Audit complémentaire</b> (24 décembre 2026), sur toutes les pages : largeurs de 320 à 1920 px, téléphone à l'horizontale, stockage refusé ou plein, progression abîmée, boutons et réglages actionnés au hasard.",
   "Séries : jusqu'à 200 tirages pour chercher les questions en double (sauf une quinzaine de séries d'un format à part, simplement rejouées) ; 40 tirages pour comparer la réponse affichée et la correction ; après chaque validation, la question suivante ne se trouve jamais plus haut dans la page.",
+  "Cours, séries et exercices relus ligne à ligne (24 décembre 2026), textes et calculs. Le code des simulateurs n'a pas été relu.",
   "<b>Pas contrôlé :</b> cours et exercices non relus ligne à ligne ; téléphone réel, Safari sur iPhone, son et micro, gestes de glisser-déposer un par un."
  ],
  "props": [
@@ -49,6 +50,42 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Dénominateurs entre parenthèses ou en fraction partout où l'écriture prêtait à confusion. Deux logarithmes des exercices compris."
+  },
+  {
+   "id": "FA2-03",
+   "t": "Exercice 1 : « diluer 10 fois » limité à l'acide fort",
+   "type": "Erreur",
+   "prio": "basse",
+   "cout": "faible, déjà fait",
+   "constat": "Question sur la dilution : la réponse attendue dit que diluer 10 fois une solution acide augmente le pH de 1, ce qui n'est vrai que pour un acide fort (celui de l'exercice).",
+   "prop": "Erreur trouvée à la relecture ligne à ligne et corrigée tout de suite.",
+   "ou": "Exercice 1, question sur l'effet de la dilution",
+   "page": "modules/module_5.html",
+   "commit": "46faa92",
+   "avant": "",
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "La réponse précise « diluer 10 fois cette solution d'acide fort augmente le pH de 1 ».",
+   "relecture": true
+  },
+  {
+   "id": "FA2-04",
+   "t": "Soude de pH 8,5 : le quotient affiché ne donne pas le résultat affiché",
+   "type": "Erreur",
+   "prio": "basse",
+   "cout": "faible, déjà fait",
+   "constat": "Module 4, cours 1 : « 1,0 × 10⁻¹⁴ / (3,2 × 10⁻⁹) = 3,2 × 10⁻⁶ », alors que ce quotient donne 3,1 × 10⁻⁶ (3,2 × 10⁻⁶ vient de la valeur non arrondie 10⁻⁸·⁵).",
+   "prop": "Erreur trouvée à la relecture ligne à ligne et corrigée tout de suite.",
+   "ou": "Module 4, cours 1, exemple « Concentration d'une soude de pH = 8,5 »",
+   "page": "modules/module_4a_cours.html",
+   "commit": "46faa92",
+   "avant": "",
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Le quotient est écrit avec 10⁻⁸·⁵ au dénominateur.",
+   "relecture": true
   }
  ],
  "phase": "resultat"

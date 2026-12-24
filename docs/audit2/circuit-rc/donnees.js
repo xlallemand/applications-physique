@@ -13,6 +13,7 @@ window.AUDIT = {
   "Mise en page à 390 px : textes de figures coupés, superposés ou trop petits.",
   "<b>Audit complémentaire</b> (24 décembre 2026), sur toutes les pages : largeurs de 320 à 1920 px, téléphone à l'horizontale, stockage refusé ou plein, progression abîmée, boutons et réglages actionnés au hasard.",
   "Séries : jusqu'à 200 tirages pour chercher les questions en double (sauf une quinzaine de séries d'un format à part, simplement rejouées) ; 40 tirages pour comparer la réponse affichée et la correction ; après chaque validation, la question suivante ne se trouve jamais plus haut dans la page.",
+  "Cours, séries et exercices relus ligne à ligne (24 décembre 2026), textes et calculs. Le code des simulateurs n'a pas été relu.",
   "<b>Pas contrôlé :</b> cours et exercices non relus ligne à ligne ; téléphone réel, Safari sur iPhone, son et micro, gestes de glisser-déposer un par un."
  ],
  "props": [
@@ -66,6 +67,24 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Parenthèses autour des 6 dénominateurs (exercices 4, 6, 13, 17 et sujet de bac)."
+  },
+  {
+   "id": "RCC2-04",
+   "t": "Sujet de bac « L'airbag » : vitesse en km/h",
+   "type": "Erreur",
+   "prio": "basse",
+   "cout": "faible, déjà fait",
+   "constat": "La correction écrit « v = 17 × 3,6 ≈ 62 km·h⁻¹ » ; 17 × 3,6 = 61,2.",
+   "prop": "Erreur trouvée à la relecture ligne à ligne et corrigée tout de suite.",
+   "ou": "Sujet de bac A, partie 2, question 1",
+   "page": "modules/module_4.html",
+   "commit": "bc19bd2",
+   "avant": "",
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Le calcul garde un chiffre de plus : d ≈ 0,412 m, v ≈ 17,2 m·s⁻¹, puis 17,2 × 3,6 ≈ 62 km·h⁻¹.",
+   "relecture": true
   }
  ],
  "phase": "resultat"

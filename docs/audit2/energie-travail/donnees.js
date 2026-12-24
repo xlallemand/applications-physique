@@ -13,6 +13,7 @@ window.AUDIT = {
   "Mise en page à 390 px : textes de figures coupés, superposés ou trop petits.",
   "<b>Audit complémentaire</b> (24 décembre 2026), sur toutes les pages : largeurs de 320 à 1920 px, téléphone à l'horizontale, stockage refusé ou plein, progression abîmée, boutons et réglages actionnés au hasard.",
   "Séries : jusqu'à 200 tirages pour chercher les questions en double (sauf une quinzaine de séries d'un format à part, simplement rejouées) ; 40 tirages pour comparer la réponse affichée et la correction ; après chaque validation, la question suivante ne se trouve jamais plus haut dans la page.",
+  "Cours, séries et exercices relus ligne à ligne (24 décembre 2026), textes et calculs. Le code des simulateurs n'a pas été relu.",
   "<b>Pas contrôlé :</b> cours et exercices non relus ligne à ligne ; téléphone réel, Safari sur iPhone, son et micro, gestes de glisser-déposer un par un."
  ],
  "props": [
@@ -49,6 +50,21 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Zone de dessin agrandie : « α = 180° » et le nom du poids sont entiers."
+  },
+  {
+   "id": "ET2-03",
+   "t": "Série 2 : électron trop rapide pour le calcul classique",
+   "type": "Pédagogie",
+   "prio": "basse",
+   "cout": "faible (5 000 à 15 000 tokens)",
+   "constat": "Le tirage peut donner un électron accéléré sous 5 000 V : v ≈ 4,2 × 10<sup>7</sup> m·s<sup>−1</sup>, soit 14 % de c. L'erreur du calcul classique reste d'environ 1 %.",
+   "prop": "Limiter la tension à 2 500 V pour l'électron, afin de rester sous 10 % de c.",
+   "ou": "module_2_questions.html",
+   "page": "modules/module_2_questions.html",
+   "commit": "",
+   "avant": "",
+   "apres": "",
+   "relecture": true
   }
  ],
  "phase": "resultat"

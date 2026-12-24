@@ -13,6 +13,7 @@ window.AUDIT = {
   "Mise en page à 390 px : textes de figures coupés, superposés ou trop petits.",
   "<b>Audit complémentaire</b> (24 décembre 2026), sur toutes les pages : largeurs de 320 à 1920 px, téléphone à l'horizontale, stockage refusé ou plein, progression abîmée, boutons et réglages actionnés au hasard.",
   "Séries : jusqu'à 200 tirages pour chercher les questions en double (sauf une quinzaine de séries d'un format à part, simplement rejouées) ; 40 tirages pour comparer la réponse affichée et la correction ; après chaque validation, la question suivante ne se trouve jamais plus haut dans la page.",
+  "Cours, séries et exercices relus ligne à ligne (24 décembre 2026), textes et calculs. Le code des simulateurs n'a pas été relu.",
   "<b>Pas contrôlé :</b> cours et exercices non relus ligne à ligne ; téléphone réel, Safari sur iPhone, son et micro, gestes de glisser-déposer un par un."
  ],
  "props": [
@@ -60,6 +61,24 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "« onglet « Courbes » » et « aide : » s'affichent normalement."
+  },
+  {
+   "id": "CC2-04",
+   "t": "Exercice 1 : indice sur une espèce C qui n'existe pas",
+   "type": "Erreur",
+   "prio": "basse",
+   "cout": "faible, déjà fait",
+   "constat": "L'indice de la réponse « mesurer le pH » dit « Ni A, ni B, ni C n'est un acide ou une base » : il n'y a pas d'espèce C dans l'équation, et ClO⁻ est une base.",
+   "prop": "Erreur trouvée à la relecture ligne à ligne et corrigée tout de suite.",
+   "ou": "Exercice 1, question a, indice",
+   "page": "modules/module_4.html",
+   "commit": "a9c70df",
+   "avant": "",
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "« Aucun ion H⁺ ou HO⁻ dans l'équation : le pH ne permet pas de suivre la réaction. »",
+   "relecture": true
   }
  ]
 };
