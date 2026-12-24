@@ -3,7 +3,7 @@ window.AUDIT = {
  "serie": "audit2",
  "titre": "Second audit : Transformations nucléaires",
  "date": "23 décembre 2026, branche TSpe",
- "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>3 propositions</b>, aucune de priorité haute.</p>",
+ "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>3 propositions</b>, aucune de priorité haute.</p><p><b>Audit complémentaire du 24 décembre 2026 : 1 proposition de plus</b> (TN2-04), aucune de priorité haute.</p>",
  "verifie": [
   "Toutes les pages ouvertes à 1280 px et 390 px : pas d'erreur JavaScript, de fichier absent ni de débordement.",
   "Fiches relues en entier ; textes des pages passés au correcteur orthographique.",
@@ -11,6 +11,8 @@ window.AUDIT = {
   "Séries : 150 tirages par question à calcul, réponse arrondie au nombre de chiffres demandé ; note de 0 / 20 quand on affiche toutes les réponses.",
   "Calculs écrits dans les corrections refaits par programme, puis vérifiés à la main quand le résultat différait.",
   "Mise en page à 390 px : textes de figures coupés, superposés ou trop petits.",
+  "<b>Audit complémentaire</b> (24 décembre 2026), sur toutes les pages : largeurs de 320 à 1920 px, téléphone à l'horizontale, stockage refusé ou plein, progression abîmée, boutons et réglages actionnés au hasard.",
+  "Séries : jusqu'à 200 tirages pour chercher les questions en double (sauf une quinzaine de séries d'un format à part, simplement rejouées) ; 40 tirages pour comparer la réponse affichée et la correction ; après chaque validation, la question suivante ne se trouve jamais plus haut dans la page.",
   "<b>Pas contrôlé :</b> cours et exercices non relus ligne à ligne ; téléphone réel, Safari sur iPhone, son et micro, gestes de glisser-déposer un par un."
  ],
  "props": [
@@ -52,6 +54,20 @@ window.AUDIT = {
    "prop": "Écrire la valeur intermédiaire avec un chiffre de plus, ou calculer le résultat à partir de la valeur écrite. Les réponses acceptées ne changent pas.",
    "ou": "module_5.html, exercice 8",
    "page": "modules/module_5.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "TN2-04",
+   "t": "« Segré » au lieu de « Segrè »",
+   "type": "Présentation",
+   "prio": "basse",
+   "cout": "faible (5 000 à 15 000 tokens)",
+   "constat": "Le physicien s'appelle Emilio Segrè, avec un accent grave. « Segré » est écrit dans l'atelier « Diagramme de Segré », le cours 1b, le sommaire et le portail.",
+   "prop": "« Diagramme de Segrè ». Garder « Segré » dans les mots-clés de la recherche.",
+   "ou": "diagramme-segre (index.html, segre.js, sim.js), tn.js, module_1b_cours.html, index.html du portail",
+   "page": "modules/module_1b_cours.html",
    "commit": "",
    "avant": "",
    "apres": ""

@@ -12,7 +12,7 @@ window.SUIVI = {
    "groupe": "Points communs",
    "etape": "choix",
    "prefixe": "GE2",
-   "note": "4 propositions"
+   "note": "14 propositions, dont 10 de l'audit complémentaire"
   },
   {
    "dossier": "lois-newton",
@@ -29,7 +29,7 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "choix",
    "prefixe": "CU2",
-   "note": "Priorité haute appliquée ; 2 propositions en attente de ton choix",
+   "note": "3 propositions en attente de ton choix, dont 1 de l'audit complémentaire",
    "depart": "0846f70"
   },
   {
@@ -70,10 +70,9 @@ window.SUIVI = {
    "dossier": "analyse-physique",
    "titre": "Méthodes physiques d'analyse",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "choix",
    "prefixe": "AP2",
-   "note": "Aucun défaut relevé",
-   "rapport": false
+   "note": "1 proposition (audit complémentaire)"
   },
   {
    "dossier": "transformations-acide-base",
@@ -98,7 +97,7 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "choix",
    "prefixe": "TI2",
-   "note": "2 propositions"
+   "note": "3 propositions, dont 1 de l'audit complémentaire"
   },
   {
    "dossier": "force-acides-bases",
@@ -138,7 +137,7 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "choix",
    "prefixe": "CC2",
-   "note": "2 propositions"
+   "note": "3 propositions, dont 1 de l'audit complémentaire"
   },
   {
    "dossier": "transformations-nucleaires",
@@ -146,7 +145,7 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "choix",
    "prefixe": "TN2",
-   "note": "3 propositions"
+   "note": "4 propositions, dont 1 de l'audit complémentaire"
   },
   {
    "dossier": "thermodynamique",
@@ -154,7 +153,7 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "choix",
    "prefixe": "TH2",
-   "note": "5 propositions"
+   "note": "7 propositions, dont 2 de l'audit complémentaire"
   },
   {
    "dossier": "equilibre-piles",
@@ -196,7 +195,7 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "choix",
    "prefixe": "PH2",
-   "note": "4 propositions"
+   "note": "5 propositions, dont 1 de l'audit complémentaire"
   },
   {
    "dossier": "electrolyse",
@@ -238,10 +237,9 @@ window.SUIVI = {
    "dossier": "titrage-ph",
    "titre": "TP : titrage pH-métrique du Destop",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "choix",
    "prefixe": "TP2",
-   "note": "Rien de propre à cette application ; citée dans « Points communs »",
-   "rapport": false
+   "note": "1 proposition (audit complémentaire)"
   },
   {
    "dossier": "titrage-conductimetrique",
@@ -258,7 +256,7 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "choix",
    "prefixe": "BF2",
-   "note": "1 proposition"
+   "note": "2 propositions, dont 1 de l'audit complémentaire"
   },
   {
    "dossier": "travail-force",
@@ -383,7 +381,7 @@ window.SUIVI = {
    "groupe": "Terminale STI2D",
    "etape": "choix",
    "prefixe": "PU2",
-   "note": "2 propositions"
+   "note": "3 propositions, dont 1 de l'audit complémentaire"
   },
   {
    "dossier": "piles-accumulateurs",
@@ -458,7 +456,7 @@ window.SUIVI = {
    "groupe": "Terminale STI2D",
    "etape": "choix",
    "prefixe": "LU2",
-   "note": "2 propositions"
+   "note": "3 propositions, dont 1 de l'audit complémentaire"
   },
   {
    "dossier": "changements-etat",
@@ -474,7 +472,7 @@ window.SUIVI = {
    "groupe": "Terminale STI2D",
    "etape": "choix",
    "prefixe": "RA2",
-   "note": "2 propositions"
+   "note": "4 propositions, dont 2 de l'audit complémentaire"
   },
   {
    "dossier": "energie-nucleaire",

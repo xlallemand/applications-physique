@@ -1,0 +1,28 @@
+window.AUDIT = {
+ "dossier": "analyse-physique",
+ "serie": "audit2",
+ "titre": "Second audit : Méthodes physiques d'analyse",
+ "date": "24 décembre 2026, branche TSpe",
+ "resume": "<p><b>Audit complémentaire du 24 décembre 2026 : 1 proposition de plus</b> (AP2-01), aucune de priorité haute.</p>",
+ "verifie": [
+  "<b>Audit complémentaire</b> (24 décembre 2026), sur toutes les pages : largeurs de 320 à 1920 px, téléphone à l'horizontale, stockage refusé ou plein, progression abîmée, boutons et réglages actionnés au hasard.",
+  "Séries : jusqu'à 200 tirages pour chercher les questions en double (sauf une quinzaine de séries d'un format à part, simplement rejouées) ; 40 tirages pour comparer la réponse affichée et la correction ; après chaque validation, la question suivante ne se trouve jamais plus haut dans la page.",
+  "<b>Pas contrôlé :</b> cours et exercices non relus ligne à ligne ; téléphone réel, Safari sur iPhone."
+ ],
+ "props": [
+  {
+   "id": "AP2-01",
+   "t": "Sérum physiologique : l'écart relatif accepte 0",
+   "type": "Erreur",
+   "prio": "moyenne",
+   "cout": "faible (5 000 à 15 000 tokens)",
+   "constat": "Série 4 : quand l'écart attendu vaut 0,11 %, la tolérance est de 0,61. Répondre 0, ou 0,011 (erreur de facteur 10), est compté juste.",
+   "prop": "Réduire la tolérance pour les petits écarts : accepter les arrondis corrects seulement.",
+   "ou": "module_4_questions.html (conforme, série « Sérum physiologique »)",
+   "page": "modules/module_4_questions.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  }
+ ]
+};

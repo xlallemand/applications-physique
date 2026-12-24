@@ -3,7 +3,7 @@ window.AUDIT = {
  "serie": "audit2",
  "titre": "Second audit : Thermodynamique",
  "date": "23 décembre 2026, branche TSpe",
- "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>5 propositions</b>, aucune de priorité haute.</p>",
+ "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>5 propositions</b>, aucune de priorité haute.</p><p><b>Audit complémentaire du 24 décembre 2026 : 2 propositions de plus</b> (TH2-06 à TH2-07), aucune de priorité haute.</p>",
  "verifie": [
   "Toutes les pages ouvertes à 1280 px et 390 px : pas d'erreur JavaScript, de fichier absent ni de débordement.",
   "Fiches relues en entier ; textes des pages passés au correcteur orthographique.",
@@ -11,7 +11,10 @@ window.AUDIT = {
   "Séries : 150 tirages par question à calcul, réponse arrondie au nombre de chiffres demandé ; note de 0 / 20 quand on affiche toutes les réponses.",
   "Calculs écrits dans les corrections refaits par programme, puis vérifiés à la main quand le résultat différait.",
   "Mise en page à 390 px : textes de figures coupés, superposés ou trop petits.",
-  "<b>Pas contrôlé :</b> cours et exercices non relus ligne à ligne ; téléphone réel, Safari sur iPhone, son et micro, gestes de glisser-déposer un par un."
+  "<b>Audit complémentaire</b> (24 décembre 2026), sur toutes les pages : largeurs de 320 à 1920 px, téléphone à l'horizontale, stockage refusé ou plein, progression abîmée, boutons et réglages actionnés au hasard.",
+  "Séries : jusqu'à 200 tirages pour chercher les questions en double (sauf une quinzaine de séries d'un format à part, simplement rejouées) ; 40 tirages pour comparer la réponse affichée et la correction ; après chaque validation, la question suivante ne se trouve jamais plus haut dans la page.",
+  "Cours et exercices relus ligne à ligne.",
+  "<b>Pas contrôlé :</b> téléphone réel, Safari sur iPhone."
  ],
  "props": [
   {
@@ -80,6 +83,34 @@ window.AUDIT = {
    "prop": "Ajouter <code>target=\"_blank\" rel=\"noopener\"</code>.",
    "ou": "modules/module_1b_cours.html",
    "page": "modules/module_1b_cours.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "TH2-06",
+   "t": "Exercices : introduction copiée et deux détails",
+   "type": "Erreur",
+   "prio": "moyenne",
+   "cout": "faible (5 000 à 15 000 tokens)",
+   "constat": "Module 6 : l'introduction annonce « Les exercices 1 à 17 … puis le sujet de bac « L'airbag » (A) ». Il y en a 14, et pas d'airbag. Exercice 4, question 1.c : la correction dit « Réponse a. » alors que les choix ne sont pas lettrés. Exercice 14, question 5 : « 14438 / 40 » sans espace des milliers.",
+   "prop": "« Les exercices 1 à 14 de la feuille » ; supprimer « Réponse a. » ; « 14 438 / 40 ».",
+   "ou": "module_6.html, ligne 32 ; exercices.js, ligne 241",
+   "page": "modules/module_6.html",
+   "commit": "",
+   "avant": "",
+   "apres": ""
+  },
+  {
+   "id": "TH2-07",
+   "t": "Température sans effet de serre : −19 affiché, −18 corrigé",
+   "type": "Présentation",
+   "prio": "basse",
+   "cout": "faible (5 000 à 15 000 tokens)",
+   "constat": "Cours 4b : pour la conversion en °C, « Afficher la réponse » écrit −19 et la correction juste en dessous −18 (255 − 273).",
+   "prop": "Afficher −18 (et continuer à accepter −19).",
+   "ou": "module_4b_cours.html, ligne 76",
+   "page": "modules/module_4b_cours.html",
    "commit": "",
    "avant": "",
    "apres": ""
