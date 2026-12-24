@@ -184,7 +184,7 @@
       if (!lis || !lis.length) return;
       const nb = traces.filter(t => t.impact).length;
       if (k === 0 && sous === 0 && etat.source === 'blanche' && nb >= 40) {
-        sous = 1;
+        sous = 1; zoneK().innerHTML = '';
         choix('Sur l\'écran, on observe :', [{ id: 'c', label: 'un spectre continu, du rouge au violet' }, { id: 't', label: 'une tache blanche' }, { id: 'r', label: 'quelques raies colorées sur un fond noir' }], 'c',
           { t: 'Regarde l\'écran : la lumière blanche est décomposée en couleurs.', r: 'Les couleurs se suivent sans interruption, du rouge au violet : le spectre est continu.' },
           () => passer('La lumière blanche est décomposée par le prisme : on obtient son spectre, continu de 400 nm à 800 nm. C\'est la dispersion.'));
@@ -193,7 +193,7 @@
       } else if (k === 2 && sous === 0 && etat.source === 'rvb') {
         zoneK().innerHTML = '<p class="rf-li-aide">Les trois radiations ensemble ne forment pas une lumière monochromatique : choisis une seule couleur.</p>';
       } else if (k === 2 && sous === 0 && mono(etat.source)) {
-        sous = 1;
+        sous = 1; zoneK().innerHTML = '';          // la consigne « choisis une seule couleur » s'efface
         choix('La lumière monochromatique est-elle décomposée par le prisme ?', [{ id: 'n', label: 'Non : une seule tache, de la couleur de la source' }, { id: 'o', label: 'Oui : un spectre se forme sur l\'écran' }], 'n',
           { o: 'Regarde l\'écran : il n\'y a qu\'une tache, de la couleur de la source.' },
           () => passer(`Une lumière monochromatique ne peut pas être décomposée : elle est caractérisée par sa longueur d'onde λ dans le vide ou dans l'air (en m, souvent en nm : 1 nm = 10<sup>−9</sup> m). La lumière blanche est polychromatique.`));
