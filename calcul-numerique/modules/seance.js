@@ -68,10 +68,18 @@
       c.appendChild(r);
       return c;
     }
-    CN.noteReglages = 'Les changements de compétences s’appliquent à la prochaine séance.';
+    const NOTE_SUITE = 'Les changements de compétences s’appliquent à la prochaine séance.';
+    // séance pas encore commencée (sauf compétences demandées par l'adresse) : un changement de compétences refait aussitôt la proposition
+    let proposee = false;
+    const bReglages = bouton('btn-small', '⚙ Changer les compétences', CN.ouvrirReglages);   // le même bouton à chaque fois : il reprend la main quand les réglages se ferment
+    const commencer = () => { proposee = false; CN.noteReglages = NOTE_SUITE; };
+    CN.noteReglages = NOTE_SUITE;
+    CN.surReglages(cle => { if (proposee && ['auto', 'comps'].indexOf(cle) >= 0) intro(); });
 
     /* ===================== Séance ===================== */
     function intro() {
+      proposee = !demande;
+      if (proposee) CN.noteReglages = 'Les changements de compétences s’appliquent tout de suite à la séance proposée.';
       const auto = !demande && CN.reglages().auto;
       const theme = CN.reglages().theme;
       plan = CN.planSeance(demande ? demande.split(',') : null, theme);
@@ -125,7 +133,7 @@
       c.appendChild(el('p', 'cn-petit', 'Écris tes réponses avec le pavé : la touche ×10<sup>n</sup> passe à l’exposant de la puissance de 10 (pour 10<sup>−3</sup> seul, touche directement ×10<sup>n</sup>). Toute écriture juste d’un nombre est acceptée, sauf quand la question demande une écriture précise. Les premières questions d’une compétence sont guidées en plusieurs étapes.'));
       const r = el('div', 'er-actions');
       r.appendChild(bouton(s ? 'btn-secondary' : 'btn-primary', 'Commencer →', () => { oublier(); question(); }));
-      r.appendChild(bouton('btn-small', '⚙ Changer les compétences', CN.ouvrirReglages));
+      r.appendChild(bReglages);
       c.appendChild(r);
       zone.appendChild(c);
     }
@@ -148,6 +156,7 @@
     }
 
     function question() {
+      commencer();
       const p = plan[k], niv = niveau(p.comp);
       const q = tirer(p.comp, niv, res.map(x => x.cle));
       zone.innerHTML = '';

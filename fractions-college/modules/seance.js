@@ -117,10 +117,18 @@
   function seance(zone) {
     const demande = (/#comp=([A-Z0-9,]+)/.exec(location.hash) || [])[1];
     let plan, k, points, res;
-    FRA.noteReglages = 'Les changements de compétences et de nombres s’appliquent à la prochaine séance.';
+    const NOTE_SUITE = 'Les changements de compétences et de nombres s’appliquent à la prochaine séance.';
+    // séance pas encore commencée (sauf compétences demandées par l'adresse) : un changement de compétences refait aussitôt la proposition
+    let proposee = false;
+    const bReglages = bouton('btn-small', '⚙ Changer les compétences', FRA.ouvrirReglages);   // le même bouton à chaque fois : il reprend la main quand les réglages se ferment
+    const commencer = () => { proposee = false; FRA.noteReglages = NOTE_SUITE; };
+    FRA.noteReglages = NOTE_SUITE;
+    FRA.surReglages(cle => { if (proposee && ['auto', 'comps'].indexOf(cle) >= 0) intro(); });
     const pave = () => !(FRA.reglages().pave === 'non' && matchMedia('(hover: hover) and (pointer: fine)').matches);
 
     function intro() {
+      proposee = !demande;
+      if (proposee) FRA.noteReglages = 'Les changements de compétences s’appliquent tout de suite à la séance proposée.';
       plan = FRA.planSeance(demande ? demande.split(',') : null);
       k = 0; points = 0; res = [];
       zone.innerHTML = '';
@@ -142,7 +150,7 @@
       const r = el('div', 'er-actions');
       const go = bouton('btn-primary', 'Commencer →', () => question());
       r.appendChild(go);
-      r.appendChild(bouton('btn-small', '⚙ Changer les compétences', FRA.ouvrirReglages));
+      r.appendChild(bReglages);
       c.appendChild(r);
       zone.appendChild(c);
     }
@@ -159,6 +167,7 @@
     }
 
     function question() {
+      commencer();
       const p = plan[k], q = C.question(p.comp, niveau(p.comp)), comp = C.R[p.comp];
       FRA.questionEnCours = q;                     // question affichée (tests automatiques)
       let erreurs = 0, fini = false, precedent = q.ref ? X.lire(q.ref) : null, nInd = 0;

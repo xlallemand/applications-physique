@@ -29,9 +29,17 @@
   function seance(zone) {
     const demande = (/#comp=([A-Z0-9,]+)/.exec(location.hash) || [])[1];
     let plan, k, points, res;
-    EPM.noteReglages = 'Les changements de classe et de compétences s’appliquent à la prochaine séance.';
+    const NOTE_SUITE = 'Les changements de classe et de compétences s’appliquent à la prochaine séance.';
+    // séance pas encore commencée (sauf compétences demandées par l'adresse) : un changement de compétences refait aussitôt la proposition
+    let proposee = false;
+    const bReglages = bouton('btn-small', '⚙ Changer les compétences', EPM.ouvrirReglages);   // le même bouton à chaque fois : il reprend la main quand les réglages se ferment
+    const commencer = () => { proposee = false; EPM.noteReglages = NOTE_SUITE; };
+    EPM.noteReglages = NOTE_SUITE;
+    EPM.surReglages(cle => { if (proposee && ['auto', 'comps', 'classe'].indexOf(cle) >= 0) intro(); });
 
     function intro() {
+      proposee = !demande;
+      if (proposee) EPM.noteReglages = 'Les changements de classe et de compétences s’appliquent tout de suite à la séance proposée.';
       plan = EPM.planSeance(demande ? demande.split(',') : null);
       k = 0; points = 0; res = [];
       zone.innerHTML = '';
@@ -56,7 +64,7 @@
       c.appendChild(el('p', 'pm-petit', 'Déplace les grandeurs dans l’équation et utilise les outils de la réserve, puis touche « Vérifier l’étape ». La question est finie quand la grandeur demandée est seule, à gauche du signe =.'));
       const r = el('div', 'er-actions');
       r.appendChild(bouton('btn-primary', 'Commencer →', () => question()));
-      r.appendChild(bouton('btn-small', '⚙ Changer les compétences', EPM.ouvrirReglages));
+      r.appendChild(bReglages);
       r.appendChild(bouton('btn-small pm-a-droite', '📄 Version papier', () => papier()));
       c.appendChild(r);
       zone.appendChild(c);
@@ -74,6 +82,7 @@
     }
 
     function question() {
+      commencer();
       const p = plan[k], niv = niveau(p.comp);
       // combiner des équations (famille CO) : question à plusieurs équations (modules/question-co.js)
       const co = EPM.CO && EPM.CO.estCO(p.comp);
@@ -112,6 +121,7 @@
 
     /* ---------- version papier : réponse sur une feuille, autocorrection ---------- */
     function papier() {
+      commencer();
       k = 0; points = 0; res = [];
       // la question doit tenir sur un écran : l'en-tête de la page est masqué
       const ent = document.getElementById('entete');
