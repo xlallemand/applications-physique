@@ -147,7 +147,7 @@ new COURS.Cours(document.getElementById('etapes'), [
         <p>${KA} se calcule à partir du ${PKA} : ${KA} = 10<sup>${M}${PKA}</sup>.</p>
       </div>
       ${COURS.exemple(`<p>Acide éthanoïque, c = 3,0 × 10<sup>${M}4</sup> ${UNITE}, ${KA} = 10<sup>${M}4,8</sup> = 1,6 × 10<sup>${M}5</sup> :</p>
-        ${demo([`Δ = ${KA}<sup>2</sup> + 4 ${KA} c`, `= (10<sup>${M}4,8</sup>)<sup>2</sup> +<br>4 × 10<sup>${M}4,8</sup> × 3,0 × 10<sup>${M}4</sup>`, `= <span class="c">1,92 × 10<sup>${M}8</sup></span>`,
+        ${demo([`Δ = ${KA}<sup>2</sup> + 4 ${KA} c`, `= (10<sup>${M}4,8</sup>)<sup>2</sup> +<br>4 × 10<sup>${M}4,8</sup> × 3,0 × 10<sup>${M}4</sup>`, `= <span class="c">1,93 × 10<sup>${M}8</sup></span>`,
           `h = ${FAB.fr(`${M}${KA} + ${rac('Δ')}`, `2`)}`, `= <span class="c">${sci(h1, 2)} ${UNITE}</span>`, '> la racine négative est impossible pour une concentration',
           `[CH<sub>3</sub>COOH] = c ${M} h`, `= 3,0 × 10<sup>${M}4</sup> ${M} 6,1 × 10<sup>${M}5</sup>`, `= <span class="c">2,4 × 10<sup>${M}4</sup> ${UNITE}</span>`,
           `pH = ${M}log(${sci(h1, 2)})`, `= <span class="c">${fmt(-Math.log10(h1), 1)}</span>`])}`)}`);
@@ -163,7 +163,7 @@ new COURS.Cours(document.getElementById('etapes'), [
         parties: [{ type: 'sci', q: `Calcule ${KA}.`, label: `${KA} =`, unite: CALC, valeur: Ka2, cs: 2, diag: v => FAB.diagKa(v, Ka2, 3.8), solution: `${KA} = 10<sup>${M}3,8</sup> = ${sci(Ka2, 2)}` },
           { type: 'sci', q: `Calcule Δ = ${KA}<sup>2</sup> + 4 ${KA} c.`, label: 'Δ =', unite: CALC, valeur: D2, cs: 3,
             diag: v => (TAB.proche(v, Ka2 * Ka2 - 4 * Ka2 * c2, .03) || v < 0 ? 'Attention au signe : c\' = −K<sub>a</sub> c, donc −4ac\' = +4 K<sub>a</sub> c.' : TAB.proche(v, 4 * Ka2 * c2, .01) ? null : null),
-            rel: .02, solution: demo([`Δ = ${KA}<sup>2</sup> + 4 ${KA} c`, `= (${sci(Ka2, 2)})<sup>2</sup> +<br>4 × ${sci(Ka2, 2)} × 1,0 × 10<sup>${M}2</sup>`, `= <span class="c">${sci(D2, 3)}</span>`]) },
+            rel: .02, solution: demo([`Δ = ${KA}<sup>2</sup> + 4 ${KA} c`, `= (10<sup>${M}3,8</sup>)<sup>2</sup> +<br>4 × 10<sup>${M}3,8</sup> × 1,0 × 10<sup>${M}2</sup>`, `= <span class="c">${sci(D2, 3)}</span>`]) },
           { type: 'sci', q: 'Calcule la racine positive h.', label: 'h =', unite: `${UNITE} ${CALC}`, valeur: h2, cs: 2, diag: diagH,
             solution: demo([`h = ${FAB.fr(`${M}${KA} + ${rac('Δ')}`, `2`)}`, `= ${FAB.fr(`${M}${sci(Ka2, 2)} + ${sci(Math.sqrt(D2), 2)}`, `2`)}`, `= <span class="c">${sci(h2, 2)} ${UNITE}</span>`, `> l'autre racine, ${sci(hNeg, 2)}, est négative : impossible.`]) },
           { type: 'nombre', q: 'Calcule le pH (une décimale).', label: 'pH =', unite: CALC, valeur: -Math.log10(h2), tol: .051,

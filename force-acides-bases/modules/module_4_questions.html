@@ -89,7 +89,7 @@ function kaPH() {
   const { A, c, ph, h } = faibleAvecPH(), Ka = h * h / (c - h);
   return { theme: 'Constante d\'acidité à partir du pH', parties: [{ type: 'sci', q: `Solution d'${A.nom} de concentration c = ${sci(c, 2)} ${UNITE}, pH = ${fmt(ph, 1)}. Calcule ${KA} = ${H3O}<sup>2</sup> / (c ${M} ${H3O}).`,
     label: `${KA} =`, unite: CALC, valeur: Ka, cs: 2, rel: .04, diag: v => (TAB.proche(v, h * h / c, .02) ? `Tu as remplacé c ${M} ${H3O} par c : garde c ${M} ${H3O}.` : TAB.proche(v, h / (c - h), .03) ? `Au numérateur : ${H3O} × [A<sup>${M}</sup>] = ${H3O}<sup>2</sup>.` : null),
-    solution: demo([`${KA} = <span class="som-fr"><span>${H3O}<sup>2</sup></span><span>c ${M} ${H3O}</span></span>`, `= (${sci(h, 2)})<sup>2</sup> / (${sci(c, 2)} ${M} ${sci(h, 2)})`, `= <span class="c">${sci(Ka, 2)}</span>`]) }] };
+    solution: demo([`${KA} = <span class="som-fr"><span>${H3O}<sup>2</sup></span><span>c ${M} ${H3O}</span></span>`, `= ${FAB.fr(`(${sci(h, 3)})<sup>2</sup>`, `${sci(c, 2)} ${M} ${sci(h, 3)}`)}`, `= <span class="c">${sci(Ka, 2)}</span>`]) }] };
 }
 function secondDegre() {
   const A = hasard(ACIDES), c = hasard([1.0, 2.0, 5.0]) * Math.pow(10, -entre(2, 3)), Ka = Math.pow(10, -A.pKa), h = hFaible(c, Ka), neg = (-Ka - Math.sqrt(Ka * Ka + 4 * Ka * c)) / 2;
