@@ -704,9 +704,9 @@
         if (cTrouve) L.push(`= ${i.n} × ${cs(c, chiffres)} ${egal(i.n * c, chiffres)} ${res(cs(i.n * c, chiffres))}`);
       }
     });
-    // le lien avec l'animation : dans 1 L, des moles d'entités
+    // le lien avec l'animation : dans 1 L, des moles d'entités (ion donné au départ : sa valeur, pas celle recalculée avec c arrondie)
     if (tout)
-      L.push(`> Dans 1${NB}L de solution${NB}: ${cs(c, chiffres)}${NB}mol de ${f(s.F)} dissous libèrent ${s.ions.map(i => `${cs(i.n * c, chiffres)}${NB}mol d'ions ${f(i.x)}`).join(' et ')}.`);
+      L.push(`> Dans 1${NB}L de solution${NB}: ${cs(c, chiffres)}${NB}mol de ${f(s.F)} dissous libèrent ${s.ions.map((i, k) => `${cs(donnee.mode === 'i' + k ? C_VALS[donnee.ion] : i.n * c, chiffres)}${NB}mol d'ions ${f(i.x)}`).join(' et ')}.`);
     $('calcul').innerHTML = demo(L);
     // à retenir : un seul solide libère tous ses ions (caché quand la classe cherche les formules)
     const plus = s.ions.find(i => i.n > 1);
