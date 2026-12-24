@@ -188,7 +188,7 @@
           demo(['> n et P constants : V est proportionnel à T (en K).', 'T = 298 × 3,0 / 2,0', `= ${fmt(E2.T2)} K`]), { rel: .01, cs: 3,
             diag: v => (proche(v, 25 * 1.5, .05) ? 'La proportionnalité vaut pour T en kelvins.' : '') }),
         nombre('2. c. Quelle masse d\'hélium faut-il ajouter, à 25 °C et 1,1 bar, pour atteindre ce volume ?', 'm =', E2.dm, 'g',
-          demo([`n' = ${fr('PV', 'RT')}`, `= ${fr('1,1 × 10<sup>5</sup> × 3,0 × 10<sup>−3</sup>', '8,31 × 298')}`, `= ${fmt(E2.n2, 3)} mol`, '> n avec un chiffre de plus :', `Δn = ${fmt(E2.n2, 3)} − ${sci(E2.n, 3)}`, `= ${sci(E2.dn, 2)} mol`,
+          demo([`n' = ${fr('PV', 'RT')}`, `= ${fr('1,1 × 10<sup>5</sup> × 3,0 × 10<sup>−3</sup>', '8,31 × 298')}`, `= ${fmt(E2.n2, 3)} mol`, '> n avec un chiffre de plus :', `Δn = ${fmt(E2.n2, 3)} − ${sci(E2.n, 3)}`, `= ${sci(E2.dn, 2)} mol`,
             'm = Δn × M', `= ${sci(E2.dn, 2)} × 4,0`, `= ${fmt(E2.dm, 2)} g`]), { rel: .05,
             diag: v => (proche(v, E2.n2 * E2.M, .05) ? 'C\'est la masse totale : retire l\'hélium déjà présent.' : '') }),
       ] },
@@ -206,7 +206,7 @@
         scient('1. b. Calcule sa quantité de matière n (gaz parfait).', 'n =', E3.n, 'mol',
           demo([`n = ${fr('PV', 'RT')}`, `= ${fr(`1,013 × 10<sup>5</sup> × ${sci(E3.V, 1)}`, '8,31 × 293')}`, `= ${sci(E3.n, 2)} mol`])),
         scient('1. c. Calcule son volume molaire V<sub>m</sub>.', 'V<sub>m</sub> =', E3.Vm, MOLM,
-          demo(['V<sub>m</sub> = V / n', `= ${sci(E3.V, 1)} / (${sci(E3.n, 2)})`, `= ${sci(E3.Vm, 2)} ${MOLM} (24 L·mol<sup>−1</sup>)`]) +
+          demo(['V<sub>m</sub> = V / n', `= ${sci(E3.V, 1)} / (${sci(E3.n, 2)})`, `= ${sci(E3.Vm, 2)} ${MOLM} (24 L·mol<sup>−1</sup>)`]) +
           '<p>L\'unité est bien des m³·mol<sup>−1</sup> (un volume par mole).</p>'),
         scient('1. d. Le volume molaire du propane est-il le même à −10 °C ? Calcule-le.', 'V<sub>m</sub> =', E3.Vm2, MOLM,
           demo(['V<sub>m</sub> = V / n = RT / P', '= 8,31 × 263 / (1,013 × 10<sup>5</sup>)', `= ${sci(E3.Vm2, 2)} ${MOLM}`]) + '<p>Il dépend de la température : il est plus faible à −10 °C.</p>'),
@@ -217,7 +217,7 @@
         choix('2. c. Comparer le volume molaire du butane à 20 °C à celui du propane.',
           [['a', `Il est le même, ${sci(E3.VmB, 2)} ${MOLM} : le volume molaire d'un gaz parfait ne dépend pas de sa nature.`],
             ['b', 'Il est plus grand, car la masse volumique du butane est plus grande.'], ['c', 'Il est plus petit, car le butane est plus lourd.']], 'a',
-          demo(['V<sub>m</sub> = V / n', `= ${sci(E3.VB, 2)} / (${sci(E3.nB, 2)})`, `= ${sci(E3.VmB, 2)} ${MOLM}`]) + '<p>V<sub>m</sub> = RT / P ne dépend que de T et P, pas du gaz.</p>', { indices: { b: 'Le volume molaire RT / P ne dépend que de T et de P.', c: 'La masse des molécules n\'intervient pas : V<sub>m</sub> = RT / P.' } }),
+          demo(['V<sub>m</sub> = V / n', `= ${sci(E3.VB, 2)} / (${sci(E3.nB, 2)})`, `= ${sci(E3.VmB, 2)} ${MOLM}`]) + '<p>V<sub>m</sub> = RT / P ne dépend que de T et P, pas du gaz.</p>', { indices: { b: 'Le volume molaire RT / P ne dépend que de T et de P.', c: 'La masse des molécules n\'intervient pas : V<sub>m</sub> = RT / P.' } }),
         choix('2. d. Peut-on utiliser ce volume molaire pour le butane à −10 °C, sous la pression normale ?',
           [['a', 'Non : le butane bout à −1 °C ; à −10 °C, il est liquide.'], ['b', `Oui : V<sub>m</sub> = ${sci(E3.Vm2, 2)} ${MOLM}, comme le propane.`]], 'a',
           '<p>Sous la pression normale, le butane est liquide en dessous de −1 °C : ce n\'est plus un gaz, le volume molaire des gaz ne s\'applique pas. C\'est pour cela qu\'on n\'utilise pas de butane l\'hiver dehors.</p>', { indices: { b: 'À −10 °C, le butane est sous sa température d\'ébullition : il est liquide. Ce volume molaire est celui d\'un gaz.' } }),

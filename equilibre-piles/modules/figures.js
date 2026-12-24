@@ -83,7 +83,7 @@
       }
     }
     // légende : rôle de chaque électrode et demi-équation
-    const cote = (nom, c, an, demi) => ((connu && v.roles) || demi ? `<b>${nom} (${c.electrode})</b>${connu && v.roles ? ` : ${an ? 'anode, borne −, oxydation' : 'cathode, borne +, réduction'}` : ''}${demi ? `<span class="ep-leg-demi">${demi}</span>` : ''}` : '');
+    const cote = (nom, c, an, demi) => ((connu && v.roles) || demi ? `<b>${nom} (${c.electrode})</b>${connu && v.roles ? ` : ${an ? 'anode, borne −, oxydation' : 'cathode, borne +, réduction'}` : ''}${demi ? `<span class="ep-leg-demi">${demi}</span>` : ''}` : '');
     leg.push(cote('À gauche', G, anG, o.demiG), cote('À droite', D, !anG, o.demiD));
     return cadre(320, 256, s, o.aria || ariaPile(o), 420) + (leg.some(Boolean) ? legende(leg) : '');
   }
@@ -164,8 +164,8 @@
     return s;
   }
   function figExperiences() {
-    const titre = 'Expérience : une lame de cuivre et une lame de zinc plongent dans un mélange de solutions d\'ions cuivre(II) et zinc(II).';
-    if (petit()) return cadre(260, 208, figExperience(false), titre + ' État initial.', 300) + cadre(260, 208, figExperience(true, true), titre + ' État final : rien sur le cuivre, un dépôt rouge de cuivre sur la lame de zinc.', 300) + legende(['Dans l\'état final : dépôt de cuivre sur la lame de zinc.']);
+    const titre = 'Expérience : une lame de cuivre et une lame de zinc plongent dans un mélange de solutions d\'ions cuivre(II) et zinc(II).';
+    if (petit()) return cadre(260, 208, figExperience(false), titre + ' État initial.', 300) + cadre(260, 208, figExperience(true, true), titre + ' État final : rien sur le cuivre, un dépôt rouge de cuivre sur la lame de zinc.', 300) + legende(['Dans l\'état final : dépôt de cuivre sur la lame de zinc.']);
     const s = figExperience(false) + `<g transform="translate(330 0)">${figExperience(true)}</g>`;
     return cadre(680, 212, s, 'Expérience : une lame de cuivre et une lame de zinc plongent dans un mélange de solutions d\'ions cuivre(II) et zinc(II). État final : rien sur le cuivre, un dépôt rouge de cuivre sur la lame de zinc.', 640);
   }

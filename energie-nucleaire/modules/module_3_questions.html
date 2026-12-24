@@ -44,7 +44,7 @@ const nombre = (q, label, valeur, unite, diag, correction, opts) => Object.assig
 const enKg = mg => (mg >= 1000 ? `${fmt(mg / 1000)} kg` : `${fmt(mg)} × 10<sup>−3</sup> kg`);
 // partie : nombre de noyaux
 const partieN = (x, mg, mt, q) => sci(q || 'Combien de noyaux contient cet échantillon ?', 'N =', mg * 1e-3 / x.m, 'noyaux', v => diagN(v, mg, x.m, mt),
-  `<p class="ph-calc">m = ${mt} = ${enKg(mg)}</p><p class="ph-calc">N = m / m(1 noyau) = ${enKg(mg)} / (${x.mt}) = ${sciTxt(mg * 1e-3 / x.m, 3)} noyaux</p>`, { calc: true });
+  `<p class="ph-calc">m = ${mt} = ${enKg(mg)}</p><p class="ph-calc">N = m / m(1 noyau) = ${enKg(mg)} / (${x.mt}) = ${sciTxt(mg * 1e-3 / x.m, 3)} noyaux</p>`, { calc: true });
 
 function qN() {
   const x = hasard(NOYAUX), [mg, mt] = hasard(MASSES);
@@ -64,7 +64,7 @@ function qPetrole() {
 function qActivite() {
   const P = hasard([1, 2, 5, 20, 50, 100, 240, 4400]), x = hasard(NOYAUX.filter(y => y.reac === 'désintégration α').concat([{ E: 8.64e-13 }, { E: 6.4e-13 }]));
   return { theme: 'Puissance et activité', enonce: `<p>Une source radioactive fournit une puissance thermique P = ${fmt(P)} W. Chaque désintégration libère ${sciTxt(x.E, 3)} J.</p>`,
-    parties: [sci('Combien de désintégrations par seconde ? C\'est l\'activité de la source.', 'A =', P / x.E, 'Bq', v => diagActivite(v, P, x.E), `<p class="ph-calc">A = P / E(1 désintégration) = ${fmt(P)} / (${sciTxt(x.E, 3)}) = ${sciTxt(P / x.E, 3)} Bq</p>`, { calc: true })] };
+    parties: [sci('Combien de désintégrations par seconde ? C\'est l\'activité de la source.', 'A =', P / x.E, 'Bq', v => diagActivite(v, P, x.E), `<p class="ph-calc">A = P / E(1 désintégration) = ${fmt(P)} / (${sciTxt(x.E, 3)}) = ${sciTxt(P / x.E, 3)} Bq</p>`, { calc: true })] };
 }
 function qNotion() {
   return hasard([

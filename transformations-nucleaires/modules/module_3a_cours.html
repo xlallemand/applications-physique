@@ -83,7 +83,7 @@ function etape2(c_) {
     { titre: 'Combien de noyaux ?', enonce: `<p>Un échantillon a une activité A = ${sci(A2, 2)} Bq ; λ = ${sci(l2, 3)} s<sup>−1</sup>.</p>`,
       parties: [{ type: 'sci', q: 'Combien contient-il de noyaux radioactifs ?', label: 'N =', valeur: N2, unite: 'noyaux' + CALC,
         diag: v => (proche(v, A2 * l2, .05) ? 'A = λ N, donc N = A / λ : on divise.' : 'N = A / λ.'),
-        solution: demo(['A = λ N', `⟺ N = A / λ`, `= ${sci(A2, 2)} / (${sci(l2, 3)})`, `≈ ${c(sci(N2, 2) + ' noyaux')}`]) }] },
+        solution: demo(['A = λ N', `⟺ N = A / λ`, `= ${sci(A2, 2)} / (${sci(l2, 3)})`, `≈ ${c(sci(N2, 2) + ' noyaux')}`]) }] },
     { titre: 'Unité', parties: [{ type: 'choix', q: 'Une activité de 1 Bq correspond à :', colonne: true,
       options: [o('ok', 'une désintégration par seconde, en moyenne'), o('noyau', 'un noyau radioactif dans l\'échantillon'), o('prob', 'une probabilité de 1 de se désintégrer')], bonne: 'ok',
       indices: { noyau: 'L\'activité compte des désintégrations par seconde, pas des noyaux.', prob: 'La probabilité par unité de temps, c\'est λ (en s<sup>−1</sup>).' },

@@ -107,7 +107,7 @@
       // les trois médicaments : une conclusion, puis ceux qui ne contiennent pas d'aspirine
       const q1 = hasard(candidates(sit, true));
       return questionChromato('Médicaments', enonce, sit, [q1], [{
-        type: 'choix', q: 'D\'après le chromatogramme, quel(s) médicament(s) ne contiennent pas d\'aspirine ?', colonne: true, bonne: 'bd',
+        type: 'choix', q: 'D\'après le chromatogramme, quel(s) médicament(s) ne contiennent pas d\'aspirine ?', colonne: true, bonne: 'bd',
         options: [{ id: 'bd', label: 'Le Brufen 400 et le Doliprane 500' }, { id: 'd', label: 'Le Doliprane 500 seulement' },
           { id: 'a', label: 'L\'Aspirine UPSA seulement' }, { id: 't', label: 'Les trois médicaments' }],
         indices: {
@@ -115,7 +115,7 @@
           a: 'L\'Aspirine UPSA donne une tache à la même hauteur que l\'aspirine : elle en contient.',
           t: 'L\'Aspirine UPSA donne une tache à la même hauteur que l\'aspirine : elle en contient.',
         },
-        solution: 'Seule l\'Aspirine UPSA donne une tache à la même hauteur que l\'aspirine. Le Brufen 400 et le Doliprane 500 n\'en contiennent pas.<br>Attention : une personne allergique à l\'aspirine doit aussi éviter l\'ibuprofène, de la même famille de médicaments. Elle demande l\'avis d\'un médecin ou d\'un pharmacien.',
+        solution: 'Seule l\'Aspirine UPSA donne une tache à la même hauteur que l\'aspirine. Le Brufen 400 et le Doliprane 500 n\'en contiennent pas.<br>Attention : une personne allergique à l\'aspirine doit aussi éviter l\'ibuprofène, de la même famille de médicaments. Elle demande l\'avis d\'un médecin ou d\'un pharmacien.',
       }]);
     },
   };

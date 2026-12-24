@@ -207,7 +207,7 @@ function etape5(c_) {
       parties: [{ type: 'choix', q: 'Que penses-tu de son résultat ?', colonne: true,
         options: [{ id: 'ok', label: `Il est faux : un rendement ne dépasse pas 1, il a inversé le rapport (η = ${fmt(+(Pu / Pa).toPrecision(3))})` },
           { id: 'a', label: 'Il est juste : l\'appareil fournit plus d\'énergie qu\'il n\'en reçoit' },
-          { id: 'b', label: `Il est juste, mais il faut l'écrire en % : ${fmt(+(100 * Pa / Pu).toPrecision(3))} %` }], bonne: 'ok',
+          { id: 'b', label: `Il est juste, mais il faut l'écrire en % : ${fmt(+(100 * Pa / Pu).toPrecision(3))} %` }], bonne: 'ok',
         indices: { a: 'Impossible : l\'énergie utile est toujours plus petite que l\'énergie apportée (il y a des pertes).', b: 'Un rendement supérieur à 100 % n\'existe pas.' },
         solution: `<p>η = P<sub>u</sub> / P<sub>a</sub> = ${Pu} / ${Pa} = ${fmt(+(Pu / Pa).toPrecision(3))}.</p>` }] },
     { titre: 'Des kW et des W', enonce: '<p>Un convertisseur reçoit P<sub>a</sub> = 3 000 W et fournit P<sub>u</sub> = 2,8 kW.</p>',

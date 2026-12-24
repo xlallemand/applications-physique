@@ -38,7 +38,7 @@ const DONNEE = '<p class="od-petit">Célérité du son dans l\'air : v = 340 
 const FORMULE = `<p class="od-petit">Donnée : ${fR} = ${fE} × ${fr('v', 'v − ' + vE)} (émetteur qui se rapproche d'un récepteur immobile).</p>`;
 const FORMULE_ELOIGNE = `<p class="od-petit">Donnée : ${fR} = ${fE} × ${fr('v', 'v + ' + vE)} (émetteur qui s'éloigne d'un récepteur immobile).</p>`;
 // diagnostics des erreurs classiques sur f_R = f_E × v / (v ∓ v_E)
-const diagF = (x, f, ve, signe) => (proche(x, f * V / (V - signe * ve), .004) ? (signe < 0 ? 'La source se rapproche : v − v<sub>E</sub> au dénominateur.' : 'La source s\'éloigne : v + v<sub>E</sub> au dénominateur.')
+const diagF = (x, f, ve, signe) => (proche(x, f * V / (V - signe * ve), .004) ? (signe < 0 ? 'La source se rapproche : v − v<sub>E</sub> au dénominateur.' : 'La source s\'éloigne : v + v<sub>E</sub> au dénominateur.')
   : proche(x, f * (V - signe * ve) / V, .004) || proche(x, f * (V + signe * ve) / V, .004) ? 'La fraction est à l\'envers : f<sub>R</sub> = f<sub>E</sub> × v / (v ∓ v<sub>E</sub>).' : `${fR} = ${fE} × v / (v ${signe < 0 ? '−' : '+'} ${vE})`);
 
 function sens() {

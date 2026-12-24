@@ -199,7 +199,7 @@
         calc(`P = V<sub>pm</sub> × I<sub>pm</sub> = 29,7 × 7,5 = ${c('2,2 × 10<sup>2</sup> W')}`),
         { calc: true, rel: .03, diag: v => (pr(v, 29.7 / 7.5) || pr(v, 7.5 / 29.7) ? 'P = U × I : on multiplie.' : 'P = 29,7 × 7,5.') }),
       nombre('Puis la puissance électrique maximale de l\'ensemble des 342 modules, en kW.', 'P<sub>T</sub> =', PT / 1000, 'kW',
-        calc(`P<sub>T</sub> = 342 × P = 342 × 223 ≈ 7,6 × 10<sup>4</sup> W = ${c('76 kW')}`),
+        calc(`P<sub>T</sub> = 342 × P = 342 × 223 ≈ 7,6 × 10<sup>4</sup> W = ${c('76 kW')}`),
         { calc: true, rel: .02, affiche: '76', diag: v => (pr(v, PT) ? 'Ton résultat est en W : 1 kW = 1 000 W.' : pr(v, PT * 60 / 1000) ? 'La puissance d\'un <b>module</b> (pas d\'une cellule) est 2,2 × 10<sup>2</sup> W : multiplie seulement par 342.' : pr(v, P15 / 1000) ? 'Multiplie par le nombre de modules : 342.' : 'P<sub>T</sub> = 342 × 2,2 × 10<sup>2</sup> W, puis en kW.') }),
       scient('d) Calcule la surface d\'une cellule, en m² (3 chiffres significatifs).', 'S =', SC, 'm²',
         calc(`S = (156 × 10<sup>−3</sup> m)² = ${c('2,43 × 10<sup>−2</sup> m²')}`),

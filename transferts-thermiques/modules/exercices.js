@@ -307,7 +307,7 @@
           solution: '<p>Le transfert thermique se fait de l\'intérieur vers l\'extérieur.</p>' }),
         scient('d) Calcule l\'énergie transférée en un jour à travers le vitrage A.', 'Q<sub>A</sub> =', phiA * 86400, 'J', calc(`En 24 h = 24 × 3 600 s : Q<sub>A</sub> = Φ<sub>A</sub> × Δt = 89 × 24 × 3 600 ≈ ${c('7,7 × 10<sup>6</sup> J')}<br>(ou 89 × 24 ≈ 2,1 × 10<sup>3</sup> Wh = 2,1 kWh)`),
           { calc: true, diag: v => proche(v, phiA * 24, .03) ? 'Ce sont des Wh : en joules, Δt = 24 × 3 600 s.' : 'Q = Φ × Δt avec Δt = 24 × 3 600 s.' }),
-        scient('d) Et à travers le vitrage B ?', 'Q<sub>B</sub> =', phiB * 86400, 'J', calc(`Q<sub>B</sub> = 67,7 × 24 × 3 600 ≈ ${c('5,8 × 10<sup>6</sup> J')}<br>(avec Φ<sub>B</sub> ≈ 67,7 W, un chiffre de plus ; ou 67,7 × 24 ≈ 1,6 × 10<sup>3</sup> Wh = 1,6 kWh)`),
+        scient('d) Et à travers le vitrage B ?', 'Q<sub>B</sub> =', phiB * 86400, 'J', calc(`Q<sub>B</sub> = 67,7 × 24 × 3 600 ≈ ${c('5,8 × 10<sup>6</sup> J')}<br>(avec Φ<sub>B</sub> ≈ 67,7 W, un chiffre de plus ; ou 67,7 × 24 ≈ 1,6 × 10<sup>3</sup> Wh = 1,6 kWh)`),
           { calc: true, diag: v => proche(v, phiB * 24, .03) ? 'Ce sont des Wh : en joules, Δt = 24 × 3 600 s.' : 'Q = Φ × Δt avec Δt = 24 × 3 600 s.' }),
         scient('e) Calcule le flux à travers un simple vitrage de 4 mm.', 'Φ =', phiS, 'W', calc(`R = R<sub>verre</sub> = 2,47 × 10<sup>−3</sup> ${KW}<br>Φ = ${fr('22', '2,47 × 10<sup>−3</sup>')} ≈ ${c('8,9 × 10<sup>3</sup> W')} : il est beaucoup plus grand.`),
           { calc: true, signe: true, aussi: neg(phiS, EXT_INT, INT_EXT), diag: v => dPhi(v, 22, Rv) }),

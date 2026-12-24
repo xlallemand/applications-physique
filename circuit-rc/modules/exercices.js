@@ -640,7 +640,7 @@
         grille('1.4. Associer les courbes 1 et 2 de la figure 2 aux tensions u<sub>C</sub>(t) et u<sub>R</sub>(t).', [{ id: '1', label: 'Courbe 1', bonne: 'R' }, { id: '2', label: 'Courbe 2', bonne: 'C' }], [['C', 'u<sub>C</sub>(t)'], ['R', 'u<sub>R</sub>(t)']],
           '<p>La courbe 1 décroît de 5 V à 0 : u<sub>R</sub>(0) = E et u<sub>R</sub>(∞) = 0, c\'est <b>u<sub>R</sub></b>. La courbe 2 croît de 0 à 5 V : u<sub>C</sub>(0) = 0 et u<sub>C</sub>(∞) = E, c\'est <b>u<sub>C</sub></b>.</p>'),
         nombre('1.5. Les tensions ont été simulées avec C = 1 µF. Estimer la valeur de la résistance R. Calcule d\'abord la tension u<sub>C</sub>(τ).', 'u<sub>C</sub>(τ) =', EA.u63, 'V',
-          demo(['u<sub>C</sub>(τ) = E (1 − e<sup>−1</sup>)', '= 0,632 × 5,0', `≈ ${fmt(EA.u63, 2)} V`]), { rel: .02, cs: 3 }),
+          demo(['u<sub>C</sub>(τ) = E (1 − e<sup>−1</sup>)', '= 0,632 × 5,0', `≈ ${fmt(EA.u63, 2)} V`]), { rel: .02, cs: 3 }),
         nombre('1.5. (suite) La droite horizontale d\'ordonnée 3,15 V coupe la courbe u<sub>C</sub>(t) à la date τ : lis τ.', 'τ =', EA.tau, 's', '<p>La courbe 2 atteint 3,15 V vers <b>τ = 0,1 s</b>.</p>', { rel: .15, calc: false, cs: 1 }),
         scient('1.5. (fin) En déduire R.', 'R =', EA.R, 'Ω', demo(['τ = R C', 'donc R = τ / C', '= 0,1 / (1 × 10<sup>−6</sup>)', '= 1 × 10<sup>5</sup> Ω', '= 100 kΩ']), { rel: .15, cs: 1 }),
         choix(`2. L'accéléromètre MEMS est constitué d'une partie mobile qui, soumise à une accélération, entraîne le déplacement de l'armature commune aux deux condensateurs. En l'absence d'accélération, chaque condensateur a une capacité C. Soumis à une accélération suivant Ox, leurs capacités prennent les valeurs C<sub>1</sub> et C<sub>2</sub> (figure 3).
@@ -660,9 +660,9 @@
         nombre(`<p>Un essai de choc (crash-test) consiste à projeter le véhicule testé à une vitesse donnée sur un obstacle massif, pour reconstituer les conditions d'un choc et mesurer les déformations du véhicule et les dommages causés aux passagers (remplacés par des mannequins).</p>
           <p>Trois images issues de la vidéo d'un crash-test sont prises aux dates −24 ms, 0 et 96 ms ; l'impact a lieu à t = 0 et toutes les photos sont à la même échelle. Deux mires consécutives de la portière sont distantes de 25 cm. Les mesures faites sur les photos sont reportées ci-dessous.</p>${figCrash()}
           <p>1. Évaluer la vitesse de la voiture à son arrivée sur l'obstacle. Calcule d'abord la distance réelle d parcourue par l'avant de la voiture entre −24 ms et 0.</p>`, 'd =', EA.d, 'm',
-          demo(['> échelle : 9,7 cm sur la photo ↔ 10 × 25 cm = 2,50 m', 'd = 1,6 × 2,50 / 9,7', `≈ ${fmt(EA.d, 3)} m`]), { rel: .04 }),
-        nombre('1. (suite) Vitesse de la voiture :', 'v =', EA.v, MS_(), demo(['v = d / Δt', `= ${fmt(EA.d, 3)} / (24 × 10<sup>−3</sup>)`, `≈ ${fmt(EA.v, 1)} m·s<sup>−1</sup>`]) + '<p>Cohérent avec la figure 5 (entre 17 et 18 m·s<sup>−1</sup> avant t = 0).</p>', { rel: .05 }),
-        nombre('1. (fin) Vitesse en km·h<sup>−1</sup> :', 'v =', EA.kmh, 'km·h<sup>−1</sup>', demo([`v = ${fmt(EA.v, 1)} × 3,6`, `≈ ${fmt(EA.kmh, 0)} km·h<sup>−1</sup>`]), { rel: .05 }),
+          demo(['> échelle : 9,7 cm sur la photo ↔ 10 × 25 cm = 2,50 m', 'd = 1,6 × 2,50 / 9,7', `≈ ${fmt(EA.d, 3)} m`]), { rel: .04 }),
+        nombre('1. (suite) Vitesse de la voiture :', 'v =', EA.v, MS_(), demo(['v = d / Δt', `= ${fmt(EA.d, 3)} / (24 × 10<sup>−3</sup>)`, `≈ ${fmt(EA.v, 1)} m·s<sup>−1</sup>`]) + '<p>Cohérent avec la figure 5 (entre 17 et 18 m·s<sup>−1</sup> avant t = 0).</p>', { rel: .05 }),
+        nombre('1. (fin) Vitesse en km·h<sup>−1</sup> :', 'v =', EA.kmh, 'km·h<sup>−1</sup>', demo([`v = ${fmt(EA.v, 1)} × 3,6`, `≈ ${fmt(EA.kmh, 0)} km·h<sup>−1</sup>`]), { rel: .05 }),
         choix(`2. L'analyse de la vidéo donne les vitesses d'une mire de la portière arrière de la voiture et de la tête du mannequin simulant le conducteur.
           ${FIGA5()}<p class="crc-legende" style="text-align:center">Figure 5. Évolutions au cours du temps des vitesses de la voiture et de la tête</p>
           <p>2.1. Caractériser le mouvement de la tête pendant les 25 ms suivant l'impact.</p>`, [['a', 'rectiligne uniforme'], ['b', 'rectiligne ralenti'], ['c', 'rectiligne accéléré']], 'a',

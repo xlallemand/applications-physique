@@ -83,7 +83,7 @@ function hoDeH() {
   const h = hasard([1.5, 2.0, 2.5, 4.0, 5.0, 8.0]) * Math.pow(10, -entre(3, 11)), ho = 1e-14 / h;
   return { theme: 'Produit ionique de l\'eau', parties: [{ type: 'sci', q: `${H3O} = ${sci(h, 2)} ${UNITE}. Calcule ${HO}.`, label: `${HO} =`, unite: UNITE, valeur: ho, cs: 2,
     diag: v => (TAB.proche(v, h, .03) ? `${HO} = ${KE} / ${H3O}, pas ${H3O}.` : TAB.proche(v, 1e-14 * h, .03) ? 'On divise K<sub>e</sub> par [H<sub>3</sub>O<sup>+</sup>], on ne multiplie pas.' : null),
-    solution: `${HO} = 1,0 × 10<sup>${M}14</sup> / (${sci(h, 2)}) = ${sci(ho, 2)} ${UNITE}` }] };
+    solution: `${HO} = 1,0 × 10<sup>${M}14</sup> / (${sci(h, 2)}) = ${sci(ho, 2)} ${UNITE}` }] };
 }
 function hoDePH() {
   const ph = entre(15, 125) / 10, h = Math.pow(10, -ph), ho = 1e-14 / h;
@@ -95,7 +95,7 @@ function phDeHO() {
   const ho = hasard([1.0, 2.0, 2.5, 4.0, 5.0]) * Math.pow(10, -entre(2, 6)), h = 1e-14 / ho, ph = -Math.log10(h);
   return { theme: 'pH d\'une solution basique', parties: [{ type: 'nombre', q: `${HO} = ${sci(ho, 2)} ${UNITE}. Calcule le pH (une décimale).`, label: 'pH =', valeur: ph, tol: .051, unite: CALC,
     diag: v => (Math.abs(v + Math.log10(ho)) < .06 ? `Tu as calculé ${M}log ${HO} : calcule d'abord ${H3O} = ${KE} / ${HO}.` : diagPH(v, ph, h)),
-    solution: demo([`${H3O} = 10<sup>${M}14</sup> / (${sci(ho, 2)}) = ${sci(h, 2)} ${UNITE}`, `pH = ${M}log(${sci(h, 2)}) = <span class="c">${fmt(ph, 1)}</span>`]) }] };
+    solution: demo([`${H3O} = 10<sup>${M}14</sup> / (${sci(ho, 2)}) = ${sci(h, 2)} ${UNITE}`, `pH = ${M}log(${sci(h, 2)}) = <span class="c">${fmt(ph, 1)}</span>`]) }] };
 }
 // manipulation avec l'éditeur d'équations
 function manipulation() {

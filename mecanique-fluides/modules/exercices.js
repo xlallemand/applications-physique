@@ -155,10 +155,10 @@
           '<p>P<sub>A</sub> > P<sub>B</sub>, donc F<sub>air int</sub> > F<sub>air ext</sub> : chaque force est perpendiculaire à la vitre, dirigée de l\'air vers la vitre ; la vitre est poussée vers l\'extérieur (la place).</p>',
           { indices: { ext: 'Dehors, l\'air va vite : sa pression P<sub>B</sub> est plus faible que P<sub>A</sub>.', eg: 'P<sub>A</sub> ≠ P<sub>B</sub> : F = P × S est différente des deux côtés.' } }),
         scient('2.c. Calcule la différence entre les valeurs des forces pressantes qui s\'exercent de part et d\'autre d\'une vitre de surface S = 6,0 m² de l\'immeuble 4.', 'F<sub>int</sub> − F<sub>ext</sub> =', E5.dF, 'N',
-          demo(['F<sub>air int</sub> − F<sub>air ext</sub> = P<sub>A</sub> S − P<sub>B</sub> S', '= (P<sub>A</sub> − P<sub>B</sub>) × S', '= 3,6 × 10<sup>2</sup> × 6,0', `≈ ${c_('2,2 × 10<sup>3</sup> N')}`, '> (2,1 ou 2,2 × 10<sup>3</sup> N selon l\'arrondi de P<sub>A</sub> − P<sub>B</sub>)']),
+          demo(['F<sub>air int</sub> − F<sub>air ext</sub> = P<sub>A</sub> S − P<sub>B</sub> S', '= (P<sub>A</sub> − P<sub>B</sub>) × S', '= 3,6 × 10<sup>2</sup> × 6,0', `≈ ${c_('2,2 × 10<sup>3</sup> N')}`, '> (2,1 ou 2,2 × 10<sup>3</sup> N selon l\'arrondi de P<sub>A</sub> − P<sub>B</sub>)']),
           { rel: .05, diag: x => (proche(x, E5.dP / 6, .05) ? 'F = ΔP × S : on multiplie.' : 'ΔF = (P<sub>A</sub> − P<sub>B</sub>) × S.') }),
         nombre('2.d. Détermine la masse d\'un objet dont le poids aurait la même valeur que cette différence de forces pressantes (2 chiffres significatifs).', 'm =', E5.m, 'kg',
-          demo(['P = m g = ΔF', `⟺ m = ${fr('ΔF', 'g')}`, `= ${fr('2,2 × 10<sup>3</sup>', '9,81')}`, `≈ ${c_('2,2 × 10<sup>2</sup> kg')}`, '> Ce n\'est pas négligeable ; un vitrage fragile pourrait ne pas résister (un vitrage moderne résisterait sans problème).']),
+          demo(['P = m g = ΔF', `⟺ m = ${fr('ΔF', 'g')}`, `= ${fr('2,2 × 10<sup>3</sup>', '9,81')}`, `≈ ${c_('2,2 × 10<sup>2</sup> kg')}`, '> Ce n\'est pas négligeable ; un vitrage fragile pourrait ne pas résister (un vitrage moderne résisterait sans problème).']),
           { rel: .05, affiche: '220', diag: x => (proche(x, E5.dF * g, .05) ? 'm = ΔF / g : on divise.' : 'P = m g ⟺ m = ΔF / g.') }),
       ] },
 
