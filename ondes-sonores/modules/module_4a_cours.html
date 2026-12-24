@@ -105,7 +105,7 @@ function etape2(c_) {
       <p>Entre 100 et 1 000 Hz, les traits valent 200, 300, 400… 900 Hz : ils se <b>resserrent</b> vers la droite. Entre 1 000 et 10 000 Hz, ils valent 2 000, 3 000… 9 000 Hz.</p>
       ${OS.fig(W => axeLog(Math.min(W, 620)))}
     </div>
-    ${exemple(`<p>Pour lire 4 000 Hz : on part de 1 000 Hz et on compte les traits, 2 000 (1<sup>er</sup>), 3 000 (2<sup>e</sup>), 4 000 (3<sup>e</sup>). Le trait de 4 000 Hz est plus près de 10 000 que de 1 000 en valeur, mais pas en longueur : il est presque au milieu.</p>`)}`);
+    ${exemple(`<p>Pour lire 4 000 Hz : on part de 1 000 Hz et on compte les traits, 2 000 (1<sup>er</sup>), 3 000 (2<sup>e</sup>), 4 000 (3<sup>e</sup>). En valeur, 4 000 est plus près de 1 000 que de 10 000 ; mais en longueur, son trait est un peu après le milieu, plus près de celui de 10 000.</p>`)}`);
   c_.aToi(carte, [
     { titre: 'Lire un point', parties: [OS.partieAudiogramme({ mode: 'lire', f: PL.f, L: PL.L })] },
     { titre: 'Au milieu', parties: [

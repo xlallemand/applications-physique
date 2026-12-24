@@ -320,7 +320,7 @@ const parties5 = () => [
     solution: '<p>Fondamentaux à ≈ 390 Hz tous les deux : <b>même hauteur</b>.</p>' },
   { type: 'choix', colonne: true, q: 'Et leurs timbres ?',
     options: [o('ok', 'Très proches : les harmoniques sont presque aux mêmes fréquences (770 et 810 Hz ; 1 160 et 1 200 Hz)'), o('diff', 'Très différents'), o('id', 'Exactement identiques')], bonne: 'ok',
-    indices: { diff: 'Les deux spectres ont trois raies, à des fréquences et des amplitudes voisines.', id: 'Les harmoniques ne sont pas exactement aux mêmes fréquences.' },
+    indices: { diff: 'Les harmoniques des deux spectres sont à des fréquences voisines.', id: 'Les harmoniques ne sont pas exactement aux mêmes fréquences.' },
     solution: '<p>Mêmes harmoniques, à peu près (≈ 810 Hz et 1 200 Hz) : les timbres sont <b>très proches</b>. C\'est la question 8 du sujet de bac (exercices du module 5).</p>' },
 ];
 ETAPES.e5 = () => OS.question(document.getElementById('q5'), { parties: parties5() }, {
