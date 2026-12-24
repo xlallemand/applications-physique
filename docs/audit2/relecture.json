@@ -53,7 +53,10 @@
   "statique-fluides",
   "energie-lumiere",
   "changements-etat",
-  "radioactivite"
+  "radioactivite",
+  "energie-nucleaire",
+  "rappels-1ere-sti2d",
+  "combustions"
  ],
  "corrections": [
   {
@@ -561,6 +564,29 @@
     "piles-accumulateurs/modules/module_2_cours.html"
    ],
    "n": 21
+  },
+  {
+   "app": "energie-nucleaire",
+   "t": "« À toi » deutérium : valeur intermédiaire mal arrondie",
+   "type": "erreur",
+   "prio": "basse",
+   "constat": "Dans « À toi : énergie de 2 g de deutérium », la solution écrit 1,053 × 10²⁵ MeV alors que 5,98 × 10²³ × 17,6 = 1,0525 × 10²⁵.",
+   "fait": "La solution écrit 1,052 × 10²⁵ ; le résultat (1,68 × 10¹² J) ne change pas.",
+   "ou": "energie-nucleaire/modules/module_3a_cours.html",
+   "page": "module_3a_cours.html",
+   "papier": false,
+   "id": "NU2-04",
+   "edits": [
+    [
+     "modules/module_3a_cours.html",
+     "E = 1,053 × 10",
+     "E = 1,052 × 10"
+    ]
+   ],
+   "fichiers": [
+    "energie-nucleaire/modules/module_3a_cours.html"
+   ],
+   "n": 22
   }
  ],
  "remarques": [
