@@ -323,9 +323,14 @@
       let ta, n;
       if (niv === 1) { ta = hasard(['4,5', '3,2', '6,8', '1,25', '7', '2,04', '9,1']); n = entre(2, 6); }
       else if (niv === 2) { ta = hasard(['3,2', '4,5', '1,8', '6,05', '2', '7,25']); n = -entre(1, 5); }
-      else { ta = hasard(['4,050', '7,02', '2,30', '1,008', '6,00', '3,40']); n = hasard([-4, -5, -3, 5, 7, 6]); }
+      else {
+        n = hasard([-4, -5, -3, 5, 7, 6]);
+        // zéros finaux qui comptent : seulement pour un nombre à virgule (ceux d'un entier, 405 000, sont ambigus)
+        ta = hasard(n < 0 ? ['4,050', '7,02', '2,30', '1,008', '6,00', '3,40'] : ['4,05', '7,02', '2,3', '1,008', '6', '3,4']);
+      }
+      const garder = niv === 3 && n < 0;      // tous les chiffres significatifs sont demandés
       const a = parseFloat(ta.replace(',', '.')), cs = N.compteCS(ta), x = fix(a * P10(n));
-      const tx = niv === 3 && n < 0 ? N.txtCS(x, cs) : nb(x);
+      const tx = garder ? N.txtCS(x, cs) : nb(x);
       const diagSci = r => {
         const rr = lg(r.v, x);
         if (r.v > 0 && entierPres(rr)) {
@@ -339,8 +344,8 @@
       if (niv === 1) {
         parts.push(nbP(tx + ' = a × 10<sup>n</sup>. Le nombre a (1 ≤ a &lt; 10) :', a, { diag: () => 'a s’écrit avec les chiffres de ' + tx + ' et la virgule juste après le premier chiffre : un seul chiffre avant la virgule.' }));
         parts.push(partieExp(tx + ' = ' + ta + ' × 10', n, [[-n, 'Le nombre est plus grand que 10 : l’exposant est positif.'], [n + 1, 'Recompte les rangs : de la place de la virgule (après le dernier chiffre) jusqu’après le premier chiffre.'], [n - 1, 'Recompte les rangs : de la place de la virgule (après le dernier chiffre) jusqu’après le premier chiffre.']], 'Compte les rangs dont la virgule s’est déplacée.'));
-      } else parts.push(nbP(tx + ' =', x, { forme: 'sci', cs: niv === 3 ? cs : null, csLibre: niv !== 3, diag: diagSci }));
-      return question('ES2', niv, 'ES2:' + ta + n, 'Écris <b>' + tx + '</b> en écriture scientifique' + (niv === 3 ? ', en gardant tous ses chiffres significatifs.' : '.'), parts,
+      } else parts.push(nbP(tx + ' =', x, { forme: 'sci', cs: garder ? cs : null, csLibre: !garder, diag: diagSci }));
+      return question('ES2', niv, 'ES2:' + ta + n, 'Écris <b>' + tx + '</b> en écriture scientifique' + (garder ? ', en gardant tous ses chiffres significatifs.' : '.'), parts,
         '<p>Virgule après le premier chiffre non nul : a = ' + ta + ' ; elle s’est déplacée de ' + Math.abs(n) + ' rang' + (Math.abs(n) > 1 ? 's' : '') + ' vers la ' + (n > 0 ? 'gauche (nombre plus grand que 10 : exposant positif).' : 'droite (nombre plus petit que 1 : exposant négatif).') + '</p>' + calc(tx + ' = ' + c(ecrT(ta, n))),
         ['La virgule va juste après le premier chiffre non nul : a = ' + ta + '.', n > 0 ? 'Le nombre est plus grand que 10 : l’exposant est positif.' : 'Le nombre est plus petit que 1 : l’exposant est négatif.', 'Compte les rangs : ' + Math.abs(n) + '.']);
     } });
