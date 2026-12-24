@@ -61,7 +61,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Section ajoutée à la fiche 1 ; une question par entraînement (modules 4, 6 et 7) remplace un tableau.",
-   "depuis": "Le second audit a retouché les mêmes lignes : la même question deux fois dans une série (GE2-06). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable."
   },
   {
    "id": "AV-04",
@@ -79,7 +79,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "« Reprendre à la question n » ou « Recommencer » sur la page de départ ; vaut aussi pour le module 7.",
-   "depuis": "Le second audit a retouché les mêmes lignes : la même question deux fois dans une série (GE2-06). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable."
   },
   {
    "id": "AV-05",

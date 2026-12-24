@@ -114,7 +114,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Cours 3b : l’élève complète lui-même les schémas de Lewis de l’ion éthanoate et de l’ion méthylammonium (doublets et charge). Série 3 : une question sur la formule semi-développée, à la place d’une des deux questions « H acide ». Exercice 17 : question 1 ajoutée (schéma de Lewis de HI).",
-   "depuis": "Le second audit a retouché les mêmes lignes : la même question deux fois dans une série (GE2-06). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable."
   },
   {
    "id": "AB-07",
@@ -268,7 +268,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Espaces insécables corrigées dans toute l’application ; AB-01 revérifiée ensuite.",
-   "depuis": "Le second audit a retouché les mêmes lignes : aide : « log 3 + −5 » remplacé par « log 3 − 5 » (AB2-03) ; dilution : « pH + 1 » réservé aux acides forts (AB2-04). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Aide : log 3 + −5 remplacé par log 3 − 5 » (AB2-03) ; « Dilution : pH + 1 réservé aux acides forts » (AB2-04). Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

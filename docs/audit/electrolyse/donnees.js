@@ -131,7 +131,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Les questions à choix des exercices sont toutes mélangées.",
-   "depuis": "Le second audit a retouché les mêmes lignes : mauvaise réponse : « Ce n'est pas ça. », sans explication (EL2-04). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Mauvaise réponse : « Ce n'est pas ça. », sans explication » (EL2-04). Ce résultat reste valable."
   },
   {
    "id": "EL-08",
@@ -183,7 +183,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Espaces ajoutées dans toute l'application.",
-   "depuis": "Le second audit a retouché les mêmes lignes : exercice 10 : la réponse affichée contient du code (EL2-02) ; des calculs écrits qui ne donnent pas le résultat affiché (EL2-03) ; mauvaise réponse : « Ce n'est pas ça. », sans explication (EL2-04). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Exercice 10 : la réponse affichée contient du code » (EL2-02) ; « Des calculs écrits qui ne donnent pas le résultat affiché » (EL2-03) ; « Mauvaise réponse : « Ce n'est pas ça. », sans explication » (EL2-04). Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

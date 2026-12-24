@@ -129,7 +129,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Espaces insécables corrigées.",
-   "depuis": "Le second audit a retouché les mêmes lignes : icône calculatrice absente de 23 applications (GE2-07) ; énergie de la pile bouton : 587 J (PA2-01). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Icône calculatrice absente de 23 applications » (GE2-07) ; « Énergie de la pile bouton : 587 J » (PA2-01). Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

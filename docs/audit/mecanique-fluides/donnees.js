@@ -131,7 +131,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Espaces insécables ajoutées, y compris dans les textes de la simulation du tube de Venturi.",
-   "depuis": "Le second audit a retouché les mêmes lignes : une réponse bien arrondie est refusée (MF2-01) ; des calculs écrits qui ne donnent pas le résultat affiché (MF2-02). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Une réponse bien arrondie est refusée » (MF2-01) ; « Des calculs écrits qui ne donnent pas le résultat affiché » (MF2-02). Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

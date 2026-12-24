@@ -203,7 +203,7 @@ window.AVALIDER = {
      "page": "modules/module_2_questions.html",
      "commit": "6201966",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : la même question deux fois dans une série (GE2-06). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat",
      "avant": "../audit/rappels-chimie/captures/01.jpg",
@@ -528,7 +528,7 @@ window.AVALIDER = {
      "page": "modules/fiche_1.html",
      "commit": "c635fd0",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : « Afficher la réponse » donne trop de chiffres (GE2-05). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « « Afficher la réponse » donne trop de chiffres » (GE2-05). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat"
     },
@@ -597,7 +597,7 @@ window.AVALIDER = {
      "page": "modules/module_1_questions.html",
      "commit": "058b788",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : la même question deux fois dans une série (GE2-06). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat",
      "avant": "../audit/nomenclature/captures/03.jpg",
@@ -790,7 +790,7 @@ window.AVALIDER = {
      "page": "modules/fiche_1.html",
      "commit": "57a13c6",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : cours 2a : préciser « à chaîne ouverte » (NO2-01). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Cours 2a : préciser à chaîne ouverte » (NO2-01). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat"
     },
@@ -1051,7 +1051,7 @@ window.AVALIDER = {
      "page": "modules/module_5.html",
      "commit": "6403bbb",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : la même question deux fois dans une série (GE2-06). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat",
      "avant": "../audit/analyse-physique/captures/16.jpg",
@@ -1069,7 +1069,7 @@ window.AVALIDER = {
      "page": "modules/module_1_questions.html",
      "commit": "4fd6412",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : sérum physiologique : l'écart relatif accepte 0 (AP2-01). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Sérum physiologique : l'écart relatif accepte 0 » (AP2-01). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat"
     },
@@ -1196,7 +1196,7 @@ window.AVALIDER = {
      "page": "modules/module_3b_cours.html",
      "commit": "96fbb9f",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : la même question deux fois dans une série (GE2-06). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat",
      "avant": "../audit/transformations-acide-base/captures/06.jpg",
@@ -1345,7 +1345,7 @@ window.AVALIDER = {
      "page": "modules/module_6c_cours.html",
      "commit": "ebaddec",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : aide : « log 3 + −5 » remplacé par « log 3 − 5 » (AB2-03) ; dilution : « pH + 1 » réservé aux acides forts (AB2-04). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Aide : log 3 + −5 remplacé par log 3 − 5 » (AB2-03) ; « Dilution : pH + 1 réservé aux acides forts » (AB2-04). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat"
     },
@@ -1612,7 +1612,7 @@ window.AVALIDER = {
      "page": "modules/module_6.html",
      "commit": "fc29111",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : icône calculatrice absente de 23 applications (GE2-07). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat"
     },
@@ -1746,7 +1746,7 @@ window.AVALIDER = {
      "page": "modules/module_2a_cours.html",
      "commit": "d435144",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : phrases mal construites avec les indicateurs colorés (TI2-01). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Phrases mal construites avec les indicateurs colorés » (TI2-01). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat",
      "avant": "../audit/titrages/captures/06.jpg",
@@ -1811,7 +1811,7 @@ window.AVALIDER = {
      "page": "modules/module_3c_cours.html",
      "commit": "9f1c7a3 cea38ca",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : phrases mal construites avec les indicateurs colorés (TI2-01). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Phrases mal construites avec les indicateurs colorés » (TI2-01). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat"
     },
@@ -2005,7 +2005,7 @@ window.AVALIDER = {
      "page": "modules/module_4b_cours.html",
      "commit": "c90a158",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : des calculs écrits qui ne donnent pas le résultat affiché (FA2-01) ; quotients de puissances de 10 écrits sans parenthèses (FA2-02). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Des calculs écrits qui ne donnent pas le résultat affiché » (FA2-01) ; « Quotients de puissances de 10 écrits sans parenthèses » (FA2-02). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat"
     },
@@ -2171,7 +2171,7 @@ window.AVALIDER = {
      "page": "modules/module_3b_cours.html",
      "commit": "d10cd54",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : textes coupés dans deux figures (OD2-01). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Textes coupés dans deux figures » (OD2-01). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat",
      "avant": "../audit/ondes-doppler/captures/06.jpg",
@@ -2189,7 +2189,7 @@ window.AVALIDER = {
      "page": "modules/module_3c_cours.html",
      "commit": "70ddc20",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : exercice 12 : 19,0 × 3,6 = 68,4 (OD2-03) ; série du module 3 : message d'erreur de signe jamais affiché (OD2-04). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Exercice 12 : 19,0 × 3,6 = 68,4 » (OD2-03) ; « Série du module 3 : message d'erreur de signe jamais affiché » (OD2-04). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat"
     },
@@ -2393,7 +2393,7 @@ window.AVALIDER = {
      "page": "modules/module_3d_cours.html",
      "commit": "f3b3017",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : des calculs écrits qui ne donnent pas le résultat affiché (DI2-02) ; « Afficher la réponse » donne trop de chiffres (GE2-05). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Des calculs écrits qui ne donnent pas le résultat affiché » (DI2-02) ; « « Afficher la réponse » donne trop de chiffres » (GE2-05). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat"
     },
@@ -2607,7 +2607,7 @@ window.AVALIDER = {
      "page": "modules/module_3e_cours.html",
      "commit": "5ed5b78",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : une réponse bien arrondie est refusée (RCC2-01) ; quotients de puissances de 10 écrits sans parenthèses (RCC2-03). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Une réponse bien arrondie est refusée » (RCC2-01) ; « Quotients de puissances de 10 écrits sans parenthèses » (RCC2-03). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat"
     },
@@ -3030,7 +3030,7 @@ window.AVALIDER = {
      "page": "modules/module_2_questions.html",
      "commit": "89d57cb",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : la bonne réponse est toujours en premier (TN2-01) ; des calculs écrits qui ne donnent pas le résultat affiché (TN2-03) ; datation : message d'aide qui ne s'affichait jamais (TN2-06). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « La bonne réponse est toujours en premier » (TN2-01) ; « Des calculs écrits qui ne donnent pas le résultat affiché » (TN2-03) ; « Datation : message d'aide qui ne s'affichait jamais » (TN2-06). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat"
     },
@@ -3191,7 +3191,7 @@ window.AVALIDER = {
      "page": "modules/module_6.html",
      "commit": "9fc7001",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : exercices : introduction copiée et deux détails (TH2-06). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Exercices : introduction copiée et deux détails » (TH2-06). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat"
     },
@@ -3271,7 +3271,7 @@ window.AVALIDER = {
      "page": "modules/module_6.html",
      "commit": "7ff442b",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : quotients de puissances de 10 écrits sans parenthèses (TH2-03) ; exercices : introduction copiée et deux détails (TH2-06). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Quotients de puissances de 10 écrits sans parenthèses » (TH2-03) ; « Exercices : introduction copiée et deux détails » (TH2-06). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat"
     },
@@ -3665,7 +3665,7 @@ window.AVALIDER = {
      "page": "modules/module_3b_cours.html",
      "commit": "d6be369",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : des calculs écrits qui ne donnent pas le résultat affiché (LA2-02). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Des calculs écrits qui ne donnent pas le résultat affiché » (LA2-02). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat",
      "avant": "../audit/lunette-astronomique/captures/06.jpg",
@@ -3814,7 +3814,7 @@ window.AVALIDER = {
      "page": "modules/module_3a_cours.html",
      "commit": "c634c9c",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : une réponse bien arrondie est refusée (MF2-01) ; des calculs écrits qui ne donnent pas le résultat affiché (MF2-02). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Une réponse bien arrondie est refusée » (MF2-01) ; « Des calculs écrits qui ne donnent pas le résultat affiché » (MF2-02). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat"
     },
@@ -4104,7 +4104,7 @@ window.AVALIDER = {
      "page": "modules/module_3.html",
      "commit": "18d6f7e",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : introduction des exercices : nombre et ordre faux (PH2-05). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Introduction des exercices : nombre et ordre faux » (PH2-05). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat"
     },
@@ -4165,7 +4165,7 @@ window.AVALIDER = {
      "page": "modules/fiche_1.html",
      "commit": "24eaf88",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : des calculs écrits qui ne donnent pas le résultat affiché (PH2-02). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Des calculs écrits qui ne donnent pas le résultat affiché » (PH2-02). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat",
      "avant": "../audit/photons/captures/09.jpg",
@@ -4358,7 +4358,7 @@ window.AVALIDER = {
      "page": "modules/module_5.html",
      "commit": "b401133",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : mauvaise réponse : « Ce n'est pas ça. », sans explication (EL2-04). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Mauvaise réponse : « Ce n'est pas ça. », sans explication » (EL2-04). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat"
     },
@@ -4404,7 +4404,7 @@ window.AVALIDER = {
      "page": "modules/module_3_cours.html",
      "commit": "5a06406",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : exercice 10 : la réponse affichée contient du code (EL2-02) ; des calculs écrits qui ne donnent pas le résultat affiché (EL2-03) ; mauvaise réponse : « Ce n'est pas ça. », sans explication (EL2-04). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Exercice 10 : la réponse affichée contient du code » (EL2-02) ; « Des calculs écrits qui ne donnent pas le résultat affiché » (EL2-03) ; « Mauvaise réponse : « Ce n'est pas ça. », sans explication » (EL2-04). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat"
     },
@@ -5620,7 +5620,7 @@ window.AVALIDER = {
      "page": "modules/module_1_pile.html",
      "commit": "d2b7138",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : icône calculatrice absente de 23 applications (GE2-07). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat"
     }
@@ -5853,7 +5853,7 @@ window.AVALIDER = {
      "page": "modules/module_1_questions.html",
      "commit": "d027e58",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : icône calculatrice absente de 23 applications (GE2-07). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat",
      "avant": "../audit/energie-puissance/captures/01.jpg",
@@ -5954,7 +5954,7 @@ window.AVALIDER = {
      "page": "modules/module_1_questions.html",
      "commit": "dd08066",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : icône calculatrice absente de 23 applications (GE2-07). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat"
     },
@@ -6132,7 +6132,7 @@ window.AVALIDER = {
      "page": "modules/module_1_cours.html",
      "commit": "81e15af",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : icône calculatrice absente de 23 applications (GE2-07) ; énergie de la pile bouton : 587 J (PA2-01). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Icône calculatrice absente de 23 applications » (GE2-07) ; « Énergie de la pile bouton : 587 J » (PA2-01). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat"
     },
@@ -6273,7 +6273,7 @@ window.AVALIDER = {
      "page": "modules/module_3_questions.html",
      "commit": "e5f96b3",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : icône calculatrice absente de 23 applications (GE2-07). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat"
     },
@@ -6462,7 +6462,7 @@ window.AVALIDER = {
      "page": "index.html",
      "commit": "b3c9bd8",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : icône calculatrice absente de 23 applications (GE2-07). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat"
     },
@@ -6615,7 +6615,7 @@ window.AVALIDER = {
      "page": "index.html",
      "commit": "71c0670",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : icône calculatrice absente de 23 applications (GE2-07). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat"
     },
@@ -6796,7 +6796,7 @@ window.AVALIDER = {
      "page": "index.html",
      "commit": "52124ab",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : icône calculatrice absente de 23 applications (GE2-07) ; « l'accélération de le satellite », « sans soucis d'échelle » (PD2-01). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Icône calculatrice absente de 23 applications » (GE2-07) ; « « l'accélération de le satellite », « sans soucis d'échelle » » (PD2-01). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat"
     },
@@ -6885,7 +6885,7 @@ window.AVALIDER = {
      "page": "modules/module_5.html",
      "commit": "7f81171",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : icône calculatrice absente de 23 applications (GE2-07). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat",
      "apres": "../audit/energie-cinetique/captures/03-apres.jpg"
@@ -6979,7 +6979,7 @@ window.AVALIDER = {
      "page": "index.html",
      "commit": "00316e6",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : icône calculatrice absente de 23 applications (GE2-07). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat"
     },
@@ -7092,7 +7092,7 @@ window.AVALIDER = {
      "page": "modules/module_3b_cours.html",
      "commit": "cf7f70c",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : icône calculatrice absente de 23 applications (GE2-07). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat",
      "avant": "../audit/mouvements-rotation/captures/07.jpg",
@@ -7110,7 +7110,7 @@ window.AVALIDER = {
      "page": "index.html",
      "commit": "cf7f70c",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : icône calculatrice absente de 23 applications (GE2-07). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat"
     }
@@ -7231,7 +7231,7 @@ window.AVALIDER = {
      "page": "index.html",
      "commit": "d3d876c",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : la bonne réponse est toujours en premier (FL2-02) ; icône calculatrice absente de 23 applications (GE2-07). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « La bonne réponse est toujours en premier » (FL2-02) ; « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat"
     },
@@ -7414,7 +7414,7 @@ window.AVALIDER = {
      "page": "index.html",
      "commit": "cb0ff4e 25ee609",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : chronophotographie : « départ » coupé (CI2-01) ; icône calculatrice absente de 23 applications (GE2-07) ; des calculs écrits qui ne donnent pas le résultat affiché (LU2-01) ; la bonne réponse est toujours en premier (LU2-02). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Chronophotographie : « départ » coupé » (CI2-01) ; « Icône calculatrice absente de 23 applications » (GE2-07) ; « Des calculs écrits qui ne donnent pas le résultat affiché » (LU2-01) ; « La bonne réponse est toujours en premier » (LU2-02). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat"
     },
@@ -7625,7 +7625,7 @@ window.AVALIDER = {
      "page": "index.html",
      "commit": "e8e191d 25ee609",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : la bonne réponse est toujours en premier (CE2-01) ; icône calculatrice absente de 23 applications (GE2-07). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « La bonne réponse est toujours en premier » (CE2-01) ; « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat"
     },
@@ -7790,7 +7790,7 @@ window.AVALIDER = {
      "page": "index.html",
      "commit": "b66beb9 7409042",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : icône calculatrice absente de 23 applications (GE2-07). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat"
     },
@@ -7924,7 +7924,7 @@ window.AVALIDER = {
      "page": "modules/module_4.html",
      "commit": "98c860a",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : icône calculatrice absente de 23 applications (GE2-07) ; quotients de puissances de 10 écrits sans parenthèses (NU2-01). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Icône calculatrice absente de 23 applications » (GE2-07) ; « Quotients de puissances de 10 écrits sans parenthèses » (NU2-01). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat"
     },
@@ -7972,7 +7972,7 @@ window.AVALIDER = {
      "page": "index.html",
      "commit": "3b7f7cb 25ee609",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : icône calculatrice absente de 23 applications (GE2-07) ; quotients de puissances de 10 écrits sans parenthèses (NU2-01). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Icône calculatrice absente de 23 applications » (GE2-07) ; « Quotients de puissances de 10 écrits sans parenthèses » (NU2-01). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat"
     },
@@ -8249,7 +8249,7 @@ window.AVALIDER = {
      "page": "index.html",
      "commit": "1580384",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : icône calculatrice absente de 23 applications (GE2-07). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat"
     }
@@ -8321,7 +8321,7 @@ window.AVALIDER = {
      "page": "modules/module_3_questions.html",
      "commit": "6246d36",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : icône calculatrice absente de 23 applications (GE2-07). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat"
     },
@@ -8385,7 +8385,7 @@ window.AVALIDER = {
      "page": "index.html",
      "commit": "1af0570",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : icône calculatrice absente de 23 applications (GE2-07). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat"
     },
@@ -8532,7 +8532,7 @@ window.AVALIDER = {
      "page": "index.html",
      "commit": "5753174",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : icône calculatrice absente de 23 applications (GE2-07). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat"
     },
@@ -8647,7 +8647,7 @@ window.AVALIDER = {
      "page": "index.html",
      "commit": "af77163 be2abc0 9a165d0",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : icône calculatrice absente de 23 applications (GE2-07) ; la bonne réponse est toujours en premier (SS2-02). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Icône calculatrice absente de 23 applications » (GE2-07) ; « La bonne réponse est toujours en premier » (SS2-02). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat"
     },
@@ -8813,7 +8813,7 @@ window.AVALIDER = {
      "page": "index.html",
      "commit": "d574f50 9a165d0 09a9fd0",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : icône calculatrice absente de 23 applications (GE2-07). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat"
     },
@@ -9071,7 +9071,7 @@ window.AVALIDER = {
      "page": "index.html",
      "commit": "c0ddfc4",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : la bonne réponse est toujours en premier (EM2-02) ; icône calculatrice absente de 23 applications (GE2-07). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « La bonne réponse est toujours en premier » (EM2-02) ; « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat"
     },
@@ -9276,7 +9276,7 @@ window.AVALIDER = {
      "page": "modules/fiche_1.html",
      "commit": "7889f3f",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : la même question deux fois dans une série (GE2-06). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat",
      "avant": "../audit/avancement-reaction/captures/03.jpg",
@@ -9294,7 +9294,7 @@ window.AVALIDER = {
      "page": "modules/module_4.html",
      "commit": "7889f3f",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : la même question deux fois dans une série (GE2-06). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat"
     },
@@ -10342,7 +10342,7 @@ window.AVALIDER = {
      "page": "modules/module_2_questions.html",
      "commit": "849785a",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : la même question deux fois dans une série (GE2-06). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat",
      "avant": "../audit/nomenclature-1re/captures/01.jpg",
@@ -10360,7 +10360,7 @@ window.AVALIDER = {
      "page": "modules/module_2_questions.html",
      "commit": "849785a",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : la même question deux fois dans une série (GE2-06). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat"
     },
@@ -10376,7 +10376,7 @@ window.AVALIDER = {
      "page": "modules/module_1b_cours.html",
      "commit": "849785a",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : la même question deux fois dans une série (GE2-06). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat",
      "avant": "../audit/nomenclature-1re/captures/03.jpg",
@@ -10394,7 +10394,7 @@ window.AVALIDER = {
      "page": "modules/module_2a_cours.html",
      "commit": "849785a",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : la même question deux fois dans une série (GE2-06). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat"
     },
@@ -10410,7 +10410,7 @@ window.AVALIDER = {
      "page": "modules/module_2_dessiner.html",
      "commit": "849785a",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : la même question deux fois dans une série (GE2-06). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat",
      "avant": "../audit/nomenclature-1re/captures/05.jpg",
@@ -10532,7 +10532,7 @@ window.AVALIDER = {
      "page": "modules/module_5.html",
      "commit": "43d7c97",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : la même question deux fois dans une série (GE2-06). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat",
      "apres": "../audit/proportionnalite/captures/01-apres.jpg"
@@ -10549,7 +10549,7 @@ window.AVALIDER = {
      "page": "modules/module_3.html",
      "commit": "43d7c97",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : la même question deux fois dans une série (GE2-06). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat"
     },
@@ -10565,7 +10565,7 @@ window.AVALIDER = {
      "page": "modules/module_2.html",
      "commit": "43d7c97",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : la même question deux fois dans une série (GE2-06). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat",
      "apres": "../audit/proportionnalite/captures/03-apres.jpg"
@@ -10582,7 +10582,7 @@ window.AVALIDER = {
      "page": "modules/module_6.html",
      "commit": "43d7c97",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : la même question deux fois dans une série (GE2-06). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat"
     },
@@ -10598,7 +10598,7 @@ window.AVALIDER = {
      "page": "modules/module_6.html",
      "commit": "43d7c97",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : la même question deux fois dans une série (GE2-06). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat",
      "apres": "../audit/proportionnalite/captures/05-apres.jpg"
@@ -10615,7 +10615,7 @@ window.AVALIDER = {
      "page": "modules/module_5.html",
      "commit": "43d7c97",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : la même question deux fois dans une série (GE2-06). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat"
     },
@@ -10631,7 +10631,7 @@ window.AVALIDER = {
      "page": "modules/fiche_2.html",
      "commit": "43d7c97",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes : la même question deux fois dans une série (GE2-06). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat",
      "avant": "../audit/proportionnalite/captures/07.jpg",

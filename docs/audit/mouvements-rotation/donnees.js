@@ -128,7 +128,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "« D = 30 cm » ne sort plus du cadre, P ne recouvre plus « départ », le « 10 » n'est plus sur la courbe ; « 1 100 tr/min » avec l'espace.",
-   "depuis": "Le second audit a retouché les mêmes lignes : icône calculatrice absente de 23 applications (GE2-07). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable."
   },
   {
    "id": "MR-08",
@@ -146,7 +146,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Espaces insécables corrigées, contrôle sans reste.",
-   "depuis": "Le second audit a retouché les mêmes lignes : icône calculatrice absente de 23 applications (GE2-07). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

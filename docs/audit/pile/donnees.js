@@ -95,7 +95,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "86 espaces corrigées dans l'application, et 193 dans le fichier de figures partagé avec STI2D ; contrôle des pages affichées : 0 manque.",
-   "depuis": "Le second audit a retouché les mêmes lignes : icône calculatrice absente de 23 applications (GE2-07). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

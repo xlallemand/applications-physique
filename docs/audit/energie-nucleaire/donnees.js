@@ -79,7 +79,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "2,1 × 10⁴ kg accepté et affiché (21 000 kg) ; exercice 4 : 9 000 kg.",
-   "depuis": "Le second audit a retouché les mêmes lignes : icône calculatrice absente de 23 applications (GE2-07) ; quotients de puissances de 10 écrits sans parenthèses (NU2-01). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Icône calculatrice absente de 23 applications » (GE2-07) ; « Quotients de puissances de 10 écrits sans parenthèses » (NU2-01). Ce résultat reste valable."
   },
   {
    "id": "NU-05",
@@ -131,7 +131,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Espaces insécables corrigées, contrôle sans reste.",
-   "depuis": "Le second audit a retouché les mêmes lignes : icône calculatrice absente de 23 applications (GE2-07) ; quotients de puissances de 10 écrits sans parenthèses (NU2-01). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Icône calculatrice absente de 23 applications » (GE2-07) ; « Quotients de puissances de 10 écrits sans parenthèses » (NU2-01). Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

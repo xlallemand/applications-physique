@@ -283,7 +283,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Exercices et séries : « Reprendre à la question n » après un rechargement.",
-   "depuis": "Le second audit a retouché les mêmes lignes : la même question deux fois dans une série (GE2-06). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable."
   },
   {
    "id": "AP-17",
@@ -317,7 +317,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Espaces insécables corrigées, y compris dans les nombres à milliers.",
-   "depuis": "Le second audit a retouché les mêmes lignes : sérum physiologique : l'écart relatif accepte 0 (AP2-01). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Sérum physiologique : l'écart relatif accepte 0 » (AP2-01). Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

@@ -164,7 +164,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Espaces insécables corrigées dans toute l'application, 0 manquante à l'affichage.",
-   "depuis": "Le second audit a retouché les mêmes lignes : des calculs écrits qui ne donnent pas le résultat affiché (FA2-01) ; quotients de puissances de 10 écrits sans parenthèses (FA2-02). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Des calculs écrits qui ne donnent pas le résultat affiché » (FA2-01) ; « Quotients de puissances de 10 écrits sans parenthèses » (FA2-02). Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

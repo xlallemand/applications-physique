@@ -80,7 +80,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Un exercice commencé reprend à la question où l'on s'est arrêté.",
-   "depuis": "Le second audit a retouché les mêmes lignes : exercices : introduction copiée et deux détails (TH2-06). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Exercices : introduction copiée et deux détails » (TH2-06). Ce résultat reste valable."
   },
   {
    "id": "TH-05",
@@ -166,7 +166,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Espaces insécables ajoutées, titres du sommaire compris.",
-   "depuis": "Le second audit a retouché les mêmes lignes : quotients de puissances de 10 écrits sans parenthèses (TH2-03) ; exercices : introduction copiée et deux détails (TH2-06). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Quotients de puissances de 10 écrits sans parenthèses » (TH2-03) ; « Exercices : introduction copiée et deux détails » (TH2-06). Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

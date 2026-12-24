@@ -28,7 +28,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Les choix sont mélangés à chaque question, sauf la liste fixe directe / inverse / aucune des deux.",
-   "depuis": "Le second audit a retouché les mêmes lignes : la même question deux fois dans une série (GE2-06). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable."
   },
   {
    "id": "PN-02",
@@ -46,7 +46,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Réserves : 18 et 22 situations écrites, tableaux de valeurs tirés au hasard, 20 situations de calcul (8 avec une valeur pour 1 unité, 7 sans, 5 inverses), 8 questions sur les méthodes, 12 contextes de graphiques. Chaque essai en tire 10.",
-   "depuis": "Le second audit a retouché les mêmes lignes : la même question deux fois dans une série (GE2-06). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable."
   },
   {
    "id": "PN-03",
@@ -64,7 +64,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Chaque situation a sa phrase : le rapport ou le produit constant, ou un contre-exemple chiffré (côté de 2 cm : 4 cm² ; côté de 4 cm : 16 cm²).",
-   "depuis": "Le second audit a retouché les mêmes lignes : la même question deux fois dans une série (GE2-06). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable."
   },
   {
    "id": "PN-04",
@@ -82,7 +82,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "2 points du premier coup, 1 point après au moins une erreur, 0 si la réponse est affichée ; note sur 20.",
-   "depuis": "Le second audit a retouché les mêmes lignes : la même question deux fois dans une série (GE2-06). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable."
   },
   {
    "id": "PN-05",
@@ -100,7 +100,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "L'entraînement du module 2 contient à chaque essai deux proportionnalités inverses (gaz, trajet, pompes, batterie, longueur d'onde) et trois situations directes sans le 1.",
-   "depuis": "Le second audit a retouché les mêmes lignes : la même question deux fois dans une série (GE2-06). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable."
   },
   {
    "id": "PN-06",
@@ -118,7 +118,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Les six pages n'utilisent plus que les styles du portail : elles fonctionnent sans connexion.",
-   "depuis": "Le second audit a retouché les mêmes lignes : la même question deux fois dans une série (GE2-06). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable."
   },
   {
    "id": "PN-07",
@@ -136,7 +136,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Fiches 1, 2 et 3 : vraies fractions, un calcul par ligne, espaces insécables. Le nom de l'axe vertical des graphiques ne recouvre plus la graduation du haut.",
-   "depuis": "Le second audit a retouché les mêmes lignes : la même question deux fois dans une série (GE2-06). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

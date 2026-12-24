@@ -129,7 +129,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Espaces insécables corrigées, y compris dans le simulateur commun avec « Ondes sonores ».",
-   "depuis": "Le second audit a retouché les mêmes lignes : icône calculatrice absente de 23 applications (GE2-07) ; la bonne réponse est toujours en premier (SS2-02). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Icône calculatrice absente de 23 applications » (GE2-07) ; « La bonne réponse est toujours en premier » (SS2-02). Ce résultat reste valable."
   }
  ],
  "phase": "resultat"
