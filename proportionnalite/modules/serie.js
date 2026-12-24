@@ -102,7 +102,7 @@
 
   /* ---------- Une question et ses parties ----------
      q.methodes : [{ id, label, parties }] : l'élève choisit d'abord sa méthode ; il peut en changer
-     tant que la question n'est pas finie (les erreurs déjà faites comptent). */
+     tant que la question n'est pas finie (les erreurs déjà faites et les réponses déjà affichées comptent). */
   function question(zone, q, cb) {
     const etat = { erreurs: 0, vue: false, fini: false };
     const n = q.parties.length;
@@ -161,7 +161,7 @@
   // choix de la méthode, puis parties de cette méthode
   function questionMethodes(zone, q, cb) {
     if (!q.methodes) { question(zone, q, cb); return; }
-    let erreurs = 0;
+    let erreurs = 0, vue = false;             // gardées même si l'élève change ensuite de méthode
     const barre = el('div', 'pt-methodes', `<p class="ph-partie-q">Choisis ta méthode.</p><div class="pt-methodes-b">${q.methodes.map(m => `<button type="button" class="btn-secondary" data-m="${m.id}" aria-pressed="false">${m.label}</button>`).join('')}</div>`);
     const corps = el('div');
     zone.appendChild(barre); zone.appendChild(corps);
@@ -173,7 +173,8 @@
         corps.innerHTML = '';
         question(corps, Object.assign({}, q, { parties: m.parties() }), {
           erreur() { erreurs++; },
-          fin(p) { if (moi !== tour) return; barre.remove(); cb.fin(p === 2 && erreurs ? 1 : p); },
+          partie(k, v) { if (v) vue = true; },
+          fin(p) { if (moi !== tour) return; barre.remove(); cb.fin(vue ? 0 : p === 2 && erreurs ? 1 : p); },
         });
         defiler(corps);
       };
