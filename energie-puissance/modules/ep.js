@@ -779,7 +779,9 @@
     s += o.ymin < 0 ? `<text x="${X0 - 6}" y="${Y0 + 4}" text-anchor="end" class="ep-g-grad">0</text>` : `<text x="${X0 - 6}" y="${Y0 + 17}" text-anchor="end" class="ep-g-grad">0</text>`;
     // noms des axes
     s += `<text x="${px(o.xmax) + 16}" y="${Y0 - 9}" text-anchor="end" class="ep-g-nom">${o.nomX || 't (s)'}</text>`;
-    s += `<text x="${X0 - (o.decalNomY || 8)}" y="${py(o.ymax) - 16}" text-anchor="end" class="ep-g-nom">${o.nomY || ''}</text>`;
+    // nom de l'axe vertical à gauche de la flèche, ou aligné sur le bord gauche s'il est trop long (≈ 8 px par caractère)
+    const nY = o.nomY || '', xY = X0 - (o.decalNomY || 8), longY = nY.length * 8 > xY;
+    s += `<text x="${longY ? 2 : xY}" y="${py(o.ymax) - (longY ? 24 : 16)}" text-anchor="${longY ? 'start' : 'end'}" class="ep-g-nom">${nY}</text>`;
     // pointillés
     (o.traits || []).forEach(([x1, y1, x2, y2]) => { s += `<line x1="${px(x1)}" y1="${py(y1)}" x2="${px(x2)}" y2="${py(y2)}" class="ep-g-trait"/>`; });
     // courbes
