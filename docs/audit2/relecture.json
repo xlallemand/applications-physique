@@ -10,7 +10,9 @@
   "analyse-physique",
   "transformations-acide-base",
   "cinematique",
-  "titrages"
+  "titrages",
+  "force-acides-bases",
+  "ondes-doppler"
  ],
  "corrections": [
   {
@@ -180,6 +182,94 @@
     "transformations-acide-base/modules/module_6c_cours.html"
    ],
    "n": 7
+  },
+  {
+   "app": "force-acides-bases",
+   "t": "Exercice 1 : « diluer 10 fois » limité à l'acide fort",
+   "type": "imprecision",
+   "prio": "basse",
+   "constat": "Question sur la dilution : la réponse attendue dit que diluer 10 fois une solution acide augmente le pH de 1, ce qui n'est vrai que pour un acide fort (celui de l'exercice).",
+   "fait": "La réponse précise « diluer 10 fois cette solution d'acide fort augmente le pH de 1 ».",
+   "ou": "Exercice 1, question sur l'effet de la dilution",
+   "page": "modules/module_5.html",
+   "papier": false,
+   "edits": [
+    [
+     "modules/exercices.js",
+     "il tend vers 7 ; diluer 10 fois augmente le pH de 1",
+     "il tend vers 7 ; diluer 10 fois cette solution d\\'acide fort augmente le pH de 1"
+    ]
+   ],
+   "fichiers": [
+    "force-acides-bases/modules/exercices.js"
+   ],
+   "n": 8
+  },
+  {
+   "app": "force-acides-bases",
+   "t": "Soude de pH 8,5 : le quotient affiché ne donne pas le résultat affiché",
+   "type": "erreur",
+   "prio": "basse",
+   "constat": "Module 4, cours 1 : « 1,0 × 10⁻¹⁴ / (3,2 × 10⁻⁹) = 3,2 × 10⁻⁶ », alors que ce quotient donne 3,1 × 10⁻⁶ (3,2 × 10⁻⁶ vient de la valeur non arrondie 10⁻⁸·⁵).",
+   "fait": "Le quotient est écrit avec 10⁻⁸·⁵ au dénominateur.",
+   "ou": "Module 4, cours 1, exemple « Concentration d'une soude de pH = 8,5 »",
+   "page": "modules/module_4a_cours.html",
+   "papier": false,
+   "edits": [
+    [
+     "modules/module_4a_cours.html",
+     "`3,2 × 10<sup>${M}9</sup>`)}`, `= <span class=\"c\">3,2 × 10<sup>${M}6",
+     "`10<sup>${M}8,5</sup>`)}`, `= <span class=\"c\">3,2 × 10<sup>${M}6"
+    ]
+   ],
+   "fichiers": [
+    "force-acides-bases/modules/module_4a_cours.html"
+   ],
+   "n": 9
+  },
+  {
+   "app": "ondes-doppler",
+   "t": "Exercice 12 : 19,0 × 3,6 = 68,4",
+   "type": "erreur",
+   "prio": "basse",
+   "constat": "La correction écrit « soit 19,0 × 3,6 ≈ 68,3 km·h⁻¹ » ; ce produit vaut 68,4.",
+   "fait": "« soit 19,0 × 3,6 ≈ 68,4 km·h⁻¹ ».",
+   "ou": "Exercice 12, question 2, correction",
+   "page": "modules/module_4.html",
+   "papier": true,
+   "edits": [
+    [
+     "modules/exercices.js",
+     "68,3 km",
+     "68,4 km"
+    ]
+   ],
+   "fichiers": [
+    "ondes-doppler/modules/exercices.js"
+   ],
+   "n": 10
+  },
+  {
+   "app": "ondes-doppler",
+   "t": "Série du module 3 : message d'erreur de signe jamais affiché",
+   "type": "bug",
+   "prio": "moyenne",
+   "constat": "Fréquence reçue : l'élève qui se trompe de signe au dénominateur (v + v_E au lieu de v − v_E) ne reçoit pas le message prévu ; le test compare sa réponse à la bonne réponse au lieu de l'erreur.",
+   "fait": "Le test reconnaît l'erreur de signe et affiche le bon message (« La source se rapproche : v − v_E au dénominateur » ou « La source s'éloigne : v + v_E au dénominateur »).",
+   "ou": "Module 3, questions, « Fréquence reçue » et « Source qui s'éloigne »",
+   "page": "modules/module_3_questions.html",
+   "papier": false,
+   "edits": [
+    [
+     "modules/module_3_questions.html",
+     "f * V / (V + signe * ve), .004) ? (signe < 0 ? 'La source s\\'éloigne : v + v<sub>E</sub> au dénominateur.' : 'La source se rapproche : v − v<sub>E</sub> au dénominateur.')",
+     "f * V / (V - signe * ve), .004) ? (signe < 0 ? 'La source se rapproche : v − v<sub>E</sub> au dénominateur.' : 'La source s\\'éloigne : v + v<sub>E</sub> au dénominateur.')"
+    ]
+   ],
+   "fichiers": [
+    "ondes-doppler/modules/module_3_questions.html"
+   ],
+   "n": 11
   }
  ],
  "remarques": [
@@ -190,6 +280,10 @@
   {
    "app": "analyse-physique",
    "t": "Exercice 12 (diiode) : la régression par l'origine donne k = 8,95 × 10⁻⁴ L·µmol⁻¹, écrit 9,0 × 10⁻⁴ partout (cours, fiche, module 4) ; c = 571 au lieu de 574 µmol·L⁻¹. Écart de 0,6 %, laissé tel quel."
+  },
+  {
+   "app": "cinematique",
+   "t": "Exercice 15 (parachute) : le graphique (50 m/s atteints, jusqu'à 50 s) correspond à environ 2 200 m de chute, alors que l'énoncé fait chuter de 4 000 m à 1 000 m. Données de la feuille, laissées telles quelles."
   }
  ]
 }
