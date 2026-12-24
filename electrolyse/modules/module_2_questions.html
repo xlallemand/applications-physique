@@ -30,7 +30,7 @@ const { o, fq, demo, hasard, melanger, E, SITUATIONS, partieSchema, solutionSche
 const H2O = 'H<sub>2</sub>O', HP = 'H<sup>+</sup>', O2 = 'O<sub>2</sub>', H2 = 'H<sub>2</sub>';
 const OXRED = [o('ox', 'une oxydation'), o('red', 'une réduction')];
 // métaux déposés : ion, nombre d'électrons
-const deX = X => (X.nom === 'or' ? 'd\'or' : 'de ' + X.nom);   // « de nickel », « d'or »
+const deX = X => (/^[aeo]/.test(X.nom) ? 'd\'' + X.nom : 'de ' + X.nom);   // « de nickel », « d'or », « d'argent »
 const METAUX = [
   { m: 'Ag', nom: 'argent', ion: 'Ag<sup>+</sup>', z: 1 }, { m: 'Cu', nom: 'cuivre', ion: 'Cu<sup>2+</sup>', z: 2 }, { m: 'Ni', nom: 'nickel', ion: 'Ni<sup>2+</sup>', z: 2 },
   { m: 'Cr', nom: 'chrome', ion: 'Cr<sup>3+</sup>', z: 3 }, { m: 'Au', nom: 'or', ion: 'Au<sup>3+</sup>', z: 3 }, { m: 'Zn', nom: 'zinc', ion: 'Zn<sup>2+</sup>', z: 2 },
