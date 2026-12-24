@@ -18,6 +18,8 @@
      CN.N.sci(x, cs)       écriture scientifique de x (cs chiffres significatifs, facultatif)
      CN.N.arrondi(x, cs)   x arrondi à cs chiffres significatifs (nombre)
      CN.N.txtCS(x, cs)     x écrit avec exactement cs chiffres significatifs (décimal, zéros gardés)
+     CN.N.ecrCS(x, cs, max) x arrondi à cs chiffres significatifs, sans zéro ambigu : écriture scientifique si
+                           l'écriture décimale ajoute des zéros (350 à 2 c.s. → 3,5 × 10²) ou si |exposant| > max (4)
      CN.N.decompose(x)     { a, n } avec 1 ≤ a < 10
      CN.N.egal(a, b, rel)  égalité à la tolérance relative rel près (1e-9 par défaut)
      CN.N.compteCS(texte)  chiffres significatifs d'un nombre écrit (« 0,0450 » → 3)
@@ -103,6 +105,11 @@
     const { a, n } = decompose(v);
     const ta = cs ? (() => { const t = Math.abs(a).toFixed(Math.max(0, cs - 1)); return (a < 0 ? MOINS : '') + t.replace('.', ','); })() : nb(a);
     return ta + ' × ' + p10(n);
+  }
+  // arrondi écrit sans ambiguïté : les zéros ajoutés à un entier (350 pour 2 chiffres significatifs) compteraient
+  function ecrCS(x, cs, max) {
+    const { n } = decompose(arrondi(x, cs));
+    return n >= cs || Math.abs(n) > (max || 4) ? sci(x, cs) : txtCS(x, cs);
   }
   const egal = (a, b, rel) => {
     rel = rel == null ? 1e-9 : rel;
@@ -313,5 +320,5 @@
     return p;
   }
 
-  CN.N = { hasard, entre, melanger, nb, ent, p10, ecr, sci, arrondi, txtCS, decompose, egal, compteCS, Champ, pave, NB, MOINS };
+  CN.N = { hasard, entre, melanger, nb, ent, p10, ecr, sci, arrondi, txtCS, ecrCS, decompose, egal, compteCS, Champ, pave, NB, MOINS };
 })();

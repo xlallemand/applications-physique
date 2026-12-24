@@ -326,6 +326,7 @@
       const v = fix(versKmh ? x * 3.6 : x / 3.6);
       const exact = N.egal(N.arrondi(v, 3), v, 1e-9) && String(v).replace(/[.-]/g, '').replace(/^0+/, '').length <= 4;
       const cible = exact ? v : N.arrondi(v, 3);
+      const ecrit = exact ? nb(cible) : N.ecrCS(cible, 3);      // 1 224 à 3 chiffres significatifs : 1,22 × 10³
       const de = versKmh ? ms : kmh, vers = versKmh ? kmh : ms;
       const diag = r => {
         const w = r.v, pres = (a, b) => N.egal(a, b, 0.01);
@@ -337,12 +338,12 @@
       };
       // méthode 1 : la distance (1 m = 10⁻³ km) et la durée (1 s = 1/3 600 h), sans écriture décimale des conversions
       const m1 = versKmh
-        ? '<p><b>Méthode 1.</b> En 1 h = 3&nbsp;600 s, on parcourt ' + nb(x) + ' × 3&nbsp;600 m = ' + nb(x) + ' × 3&nbsp;600 × 10<sup>−3</sup> km = ' + nb(x) + ' × 3,6 km. Donc v ' + (exact ? '= ' : '≈ ') + nb(cible) + '&nbsp;' + kmh + '.</p>'
-        : '<p><b>Méthode 1.</b> ' + nb(x) + ' km = ' + nb(x) + ' × 10<sup>3</sup> m, parcourus en 1 h = 3&nbsp;600 s : v = ' + nb(x) + ' × 10<sup>3</sup> / 3&nbsp;600 m/s = ' + nb(x) + ' / 3,6 m/s ' + (exact ? '= ' : '≈ ') + nb(cible) + '&nbsp;' + ms + '.</p>';
+        ? '<p><b>Méthode 1.</b> En 1 h = 3&nbsp;600 s, on parcourt ' + nb(x) + ' × 3&nbsp;600 m = ' + nb(x) + ' × 3&nbsp;600 × 10<sup>−3</sup> km = ' + nb(x) + ' × 3,6 km. Donc v ' + (exact ? '= ' : '≈ ') + ecrit + '&nbsp;' + kmh + '.</p>'
+        : '<p><b>Méthode 1.</b> ' + nb(x) + ' km = ' + nb(x) + ' × 10<sup>3</sup> m, parcourus en 1 h = 3&nbsp;600 s : v = ' + nb(x) + ' × 10<sup>3</sup> / 3&nbsp;600 m/s = ' + nb(x) + ' / 3,6 m/s ' + (exact ? '= ' : '≈ ') + ecrit + '&nbsp;' + ms + '.</p>';
       const m2 = '<p><b>Méthode 2.</b> La valeur en km/h est la plus grande (marche : 1 m/s ≈ 4 km/h) : on ' + (versKmh ? 'multiplie' : 'divise') + ' par 3,6.</p>' +
-        calc(nb(x) + (versKmh ? ' × ' : ' / ') + '3,6 ' + (exact ? '= ' : '≈ ') + c(nb(cible) + '&nbsp;' + vers));
+        calc(nb(x) + (versKmh ? ' × ' : ' / ') + '3,6 ' + (exact ? '= ' : '≈ ') + c(ecrit + '&nbsp;' + vers));
       return question('CV10', niv, 'CV10:' + x + versKmh, 'Convertis ' + nb(x) + '&nbsp;' + de + ' en ' + vers + (exact ? '.' : ', arrondi à 3 chiffres significatifs.'), [
-        nbP(nb(x) + '&nbsp;' + de + ' =', cible, { apres: vers, rel: exact ? 1e-9 : 0.004, calc: niv > 1, diag })],
+        nbP(nb(x) + '&nbsp;' + de + ' =', cible, { apres: vers, aff: ecrit, rel: exact ? 1e-9 : 0.004, calc: niv > 1, diag })],
         m1 + m2,
         ['Pense à la marche : environ 1 m/s, c’est environ 4 km/h. La valeur en km/h est la plus grande.', versKmh ? 'De m/s à km/h, on multiplie par 3,6.' : 'De km/h à m/s, on divise par 3,6.']);
     } });

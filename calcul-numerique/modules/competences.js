@@ -448,8 +448,8 @@
         x = auHasard(n + entre(2, 3), niv === 1 ? entre(0, 2) : niv === 2 ? -entre(2, 4) : hasard([4, 5, -5]));
         if (fix(N.arrondi(x, n)) === tronque(x, n) && Math.random() < 0.6) x = fix(x + 6 * P10(N.decompose(x).n - n));   // le plus souvent, l'arrondi fait monter un chiffre
       }
-      const v = N.arrondi(x, n), tv = Math.abs(N.decompose(v).n) > 5 ? N.sci(v, n) : N.txtCS(v, n);
-      return question('CS2', niv, 'CS2:' + x + ':' + n, 'Arrondis ' + nb(x) + ' à ' + n + ' chiffres significatifs.' + (Math.abs(N.decompose(x).n) > 4 ? ' Tu peux utiliser l’écriture scientifique.' : ''), [
+      const v = N.arrondi(x, n), tv = N.ecrCS(v, n);
+      return question('CS2', niv, 'CS2:' + x + ':' + n, 'Arrondis ' + nb(x) + ' à ' + n + ' chiffres significatifs.' + (Math.abs(N.decompose(v).n) > 4 || N.decompose(v).n >= n ? ' Tu peux utiliser l’écriture scientifique.' : ''), [
         nbP('<b>' + nb(x) + '</b> arrondi à <b>' + n + '</b> chiffres significatifs :', v, { cs: n, brut: x, diag: r => {
           if (N.egal(r.v, tronque(x, n))) return 'Arrondir n’est pas couper : regarde le chiffre qui suit le ' + n + '<sup>e</sup> chiffre significatif. S’il vaut 5 ou plus, on augmente le dernier chiffre gardé.';
           for (const k of [n - 1, n + 1]) if (k > 0 && N.egal(r.v, N.arrondi(x, k))) return 'Tu as gardé ' + k + ' chiffres significatifs, il en faut ' + n + '. Compte à partir du premier chiffre non nul.';
@@ -542,7 +542,7 @@
         return 'Pars de l’affichage ' + ecran + ' et arrondis-le à ' + D.cs + ' chiffres significatifs.';
       } }));
       return question('CS4', niv, 'CS4:' + phraseDonnees(D), 'On calcule <b>' + D.f[0] + ' = ' + D.f[1] + '</b> avec ' + phraseDonnees(D) + '. La calculatrice affiche :<span class="cn-ecran">' + ecran + '</span>Écris le résultat' + (niv === 3 ? ' en écriture scientifique' : '') + ' avec le bon nombre de chiffres significatifs.', parts,
-        '<p>' + D.ds.map(d => d.t + ' : ' + d.cs + ' c.s.').join(' ; ') + ' → ' + D.cs + ' chiffres significatifs.</p>' + calc(D.f[0] + ' = ' + c((niv === 3 || Math.abs(N.decompose(v).n) > 4 ? N.sci(v, D.cs) : N.txtCS(v, D.cs)) + '&nbsp;' + D.f[3])),
+        '<p>' + D.ds.map(d => d.t + ' : ' + d.cs + ' c.s.').join(' ; ') + ' → ' + D.cs + ' chiffres significatifs.</p>' + calc(D.f[0] + ' = ' + c((niv === 3 ? N.sci(v, D.cs) : N.ecrCS(v, D.cs)) + '&nbsp;' + D.f[3])),
         ['Compte les chiffres significatifs des données ; garde le plus petit nombre : ' + D.cs + '.', 'Arrondis l’affichage ' + ecran + ' à ' + D.cs + ' chiffres significatifs.']);
     } });
 
