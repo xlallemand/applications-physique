@@ -6,7 +6,8 @@
   "energie-travail",
   "satellites-planetes",
   "rappels-chimie",
-  "nomenclature"
+  "nomenclature",
+  "analyse-physique"
  ],
  "corrections": [
   {
@@ -122,6 +123,16 @@
     "nomenclature/modules/module_2a_cours.html"
    ],
    "n": 5
+  }
+ ],
+ "remarques": [
+  {
+   "app": "energie-travail",
+   "t": "Série du module 2 : le tirage peut donner un électron accéléré sous 5 000 V (v ≈ 14 % de c) ; l'erreur du calcul classique reste d'environ 1 %."
+  },
+  {
+   "app": "analyse-physique",
+   "t": "Exercice 12 (diiode) : la régression par l'origine donne k = 8,95 × 10⁻⁴ L·µmol⁻¹, écrit 9,0 × 10⁻⁴ partout (cours, fiche, module 4) ; c = 571 au lieu de 574 µmol·L⁻¹. Écart de 0,6 %, laissé tel quel."
   }
  ]
 }

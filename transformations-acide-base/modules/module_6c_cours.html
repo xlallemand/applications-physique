@@ -50,7 +50,7 @@ new COURS.Cours(document.getElementById('etapes'), [
           `= ${M}[log(${H3O} / c°) ${M} log 10]`,
           `= ${M}log(${H3O} / c°) + 1`,
           `= <span class="c">pH + 1</span>`])}
-        <div class="cle"><p><b class="cle-titre">À retenir.</b> Diluer 10 fois une solution acide augmente son pH d'<b>une unité</b> (100 fois : de deux unités…). En diluant de plus en plus, le pH augmente et <b>tend vers 7</b>, le pH de l'eau pure : la solution reste acide.</p></div>
+        <div class="cle"><p><b class="cle-titre">À retenir.</b> Diluer 10 fois une solution d'acide fort augmente son pH d'<b>une unité</b> (100 fois : de deux unités…). En diluant de plus en plus, le pH augmente et <b>tend vers 7</b>, le pH de l'eau pure : la solution reste acide.</p></div>
       </div>
       <div class="cours-exemple">
         <p class="cours-exemple-t">Exemple (exercice 14)</p>
@@ -63,7 +63,7 @@ new COURS.Cours(document.getElementById('etapes'), [
       { parties: [{ type: 'nombre', q: 'Une solution d\'acide chlorhydrique a un pH de 2,3. On la dilue 10 fois.', label: 'nouveau pH =', valeur: 3.3, tol: .051,
         diag: v => (Math.abs(v - 1.3) < .06 ? 'Diluer rend la solution <b>moins</b> acide : le pH augmente.' : Math.abs(v - 23) < .1 ? 'Le pH n\'est pas multiplié par 10 : il augmente d\'une unité.' : null),
         indice: 'Diluer 10 fois : pH + 1.', solution: '<p>pH\' = 2,3 + 1 = 3,3</p>' }] },
-      { parties: [{ type: 'nombre', q: 'Une solution acide de pH 1,8 est diluée 100 fois.', label: 'nouveau pH =', valeur: 3.8, tol: .051,
+      { parties: [{ type: 'nombre', q: 'Une solution d’acide fort de pH 1,8 est diluée 100 fois.', label: 'nouveau pH =', valeur: 3.8, tol: .051,
         diag: v => (Math.abs(v - 2.8) < .06 ? '100 = 10 × 10 : deux dilutions par 10 à la suite, donc deux unités.' : null),
         indice: '100 fois = 10<sup>2</sup> : log(100) = 2.', solution: '<p>pH\' = pH + log(100) = 1,8 + 2 = 3,8</p>' }] },
       choix('On dilue une solution acide de plus en plus. Son pH :', [
@@ -116,7 +116,7 @@ new COURS.Cours(document.getElementById('etapes'), [
   // ---------- À retenir ----------
   (cours) => {
     const c = cours.carte('À retenir');
-    cours.ajouter(c, `<div class="cle"><p><b class="cle-titre">Dilution.</b> Diluer 10 fois une solution acide : pH + 1 ; le pH tend vers 7 quand on dilue de plus en plus.</p></div>
+    cours.ajouter(c, `<div class="cle"><p><b class="cle-titre">Dilution.</b> Diluer 10 fois une solution d'acide fort : pH + 1 ; le pH tend vers 7 quand on dilue de plus en plus.</p></div>
       <div class="cle"><p><b class="cle-titre">Validité.</b> La relation n'est pas valable pour des concentrations trop élevées ou trop faibles ; dans les exercices, on la considère toujours valable.</p></div>
       <div class="er-actions">
         <a class="btn-primary" style="text-decoration:none" href="module_6_questions.html">Questions sur le pH →</a>
