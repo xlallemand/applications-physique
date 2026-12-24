@@ -87,7 +87,7 @@ function qTransmis() {
 /* ---------- Largeur d'une bande passante ---------- */
 function qLargeur() {
   const [txt, a, b, ua, ub] = hasard([['l\'oreille humaine', 20, 20000, '20 Hz', '20 kHz'], ['une ligne téléphonique', 300, 3400, '300 Hz', '3,4 kHz'], ['un petit haut-parleur', 150, 15000, '150 Hz', '15 kHz'], ['un système de transmission', 0, 2000, '0 Hz', '2 kHz']]);
-  return { theme: 'Largeur d\'une bande passante', enonce: `<p>La bande passante de ${txt} va de ${ua} à ${ub}.</p>`,
+  return { theme: 'Largeur d\'une bande passante', enonce: `<p>La bande passante ${`de ${txt}`.replace('de un', 'd\'un')} va de ${ua} à ${ub}.</p>`,
     parties: [fq.nombre('Quelle est sa largeur, en Hz ?', 'Δf =', b - a, 'Hz', { signe: false,
       diag: v => (proche(v, b + a) ? 'On soustrait les bornes.' : proche(v, b / 1000 - a, .01) ? `Convertis d'abord ${ub} en Hz.` : 'Δf = borne haute − borne basse, toutes deux en Hz.'),
       solution: calc(`Δf = ${fmt(b)} − ${fmt(a)} = ${c(fmt(b - a) + ' Hz')}`) })] };
