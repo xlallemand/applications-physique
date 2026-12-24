@@ -41,17 +41,18 @@
 
   // forces : [nom, indice, coordonnées (carreaux = N)] ; m en kg
   // (mêmes situations que l'atelier de « Lois de Newton » ; s11 et s12 ont remplacé s3 et s9)
+  // quand le poids est une des forces, la masse vaut P / g avec g ≈ 10 N·kg⁻¹ (P = 4 N : m = 0,40 kg)
   const SITUATIONS = [
     { id: 'somme-s1', titre: 'Deux forces perpendiculaires', m: 1, mTxt: '1,0 kg', forces: [['F', '1', [3, 0]], ['F', '2', [0, 2]]] },
     { id: 'somme-s2', titre: 'Trois forces', m: 2, mTxt: '2,0 kg', forces: [['F', '1', [4, 0]], ['F', '2', [-2, 0]], ['F', '3', [0, 2]]] },
     { id: 'somme-s11', titre: 'Quatre forces, dont deux qui se compensent', m: 2, mTxt: '2,0 kg', forces: [['F', '1', [0, 3]], ['F', '2', [5, 0]], ['F', '3', [0, -3]], ['F', '4', [-1, 0]]] },
-    { id: 'somme-s4', titre: 'Caisse tirée sur le sol, avec frottements', m: 2, mTxt: '2,0 kg', forces: [['P', '', [0, -4]], ['R', 'N', [0, 4]], ['F', '', [4, 0]], ['f', '', [-2, 0]]] },
+    { id: 'somme-s4', titre: 'Petite caisse tirée sur le sol, avec frottements', m: .4, mTxt: '0,40 kg', forces: [['P', '', [0, -4]], ['R', 'N', [0, 4]], ['F', '', [4, 0]], ['f', '', [-2, 0]]] },
     { id: 'somme-s5', titre: 'Deux forces obliques', m: 1, mTxt: '1,0 kg', forces: [['F', '1', [2, 3]], ['F', '2', [-4, 1]]] },
     { id: 'somme-s6', titre: 'Des forces qui se compensent', m: 4, mTxt: '4,0 kg', forces: [['F', '1', [4, 4]], ['F', '2', [0, -4]], ['F', '3', [-4, 0]]] },
-    { id: 'somme-s7', titre: 'Chute avec les frottements de l\'air', m: 1, mTxt: '1,0 kg', forces: [['P', '', [0, -5]], ['f', '', [0, 2]]] },
-    { id: 'somme-s8', titre: 'Luge tirée par une corde inclinée', m: 1, mTxt: '1,0 kg', forces: [['P', '', [0, -4]], ['R', 'N', [0, 2]], ['T', '', [4, 2]], ['f', '', [-2, 0]]] },
+    { id: 'somme-s7', titre: 'Chute avec les frottements de l\'air', m: .5, mTxt: '0,50 kg', forces: [['P', '', [0, -5]], ['f', '', [0, 2]]] },
+    { id: 'somme-s8', titre: 'Petite luge tirée par une corde inclinée', m: .4, mTxt: '0,40 kg', forces: [['P', '', [0, -4]], ['R', 'N', [0, 2]], ['T', '', [4, 2]], ['f', '', [-2, 0]]] },
     { id: 'somme-s12', titre: 'Quatre forces sur un système léger', m: .5, mTxt: '0,50 kg', forces: [['F', '1', [2, 0]], ['F', '2', [0, -5]], ['F', '3', [-2, 0]], ['F', '4', [0, 2]]] },
-    { id: 'somme-s10', titre: 'Fusée au décollage', m: 2, mTxt: '2,0 kg', forces: [['P', '', [0, -2]], ['F', '', [0, 6]]] },
+    { id: 'somme-s10', titre: 'Petite fusée au décollage', m: .2, mTxt: '0,20 kg', forces: [['P', '', [0, -2]], ['F', '', [0, 6]]] },
   ];
   // couleurs : celles des forces de l'application (poids, réaction, frottements, tension), sinon F⃗₁, F⃗₂…
   const COULS = { P: PFD.COUL.P, R: PFD.COUL.RN, f: PFD.COUL.f, T: PFD.COUL.T };
@@ -285,8 +286,8 @@
       const p = st.tip[sel], bon = sel === 'S' ? st.S : st.A, n = sel === 'S' ? SF : V('a');
       if (st.ok[sel]) { c.message(`${n} est juste.`, 'ok'); return; }
       if (!bon[0] && !bon[1]) {
-        c.message(`Les forces se compensent : ${SF} = ${V('0')}, donc ${V('a')} = ${V('0')}. Il n'y a rien à tracer : ${sel === 'S' ? 'la flèche revient au point G' : 'principe d\'inertie'}.`, 'ok');
-        reussir(sel); if (sel === 'S' && !st.ok.a) sel = 'a'; dessiner(); return;
+        // vecteur nul : ni direction ni sens, le message habituel ne convient pas
+        reussir(sel, '', `Les forces se compensent : ${SF} = ${V('0')}, donc ${V('a')} = ${V('0')}. Il n'y a rien à tracer : ${sel === 'S' ? 'la flèche revient au point G' : 'principe d\'inertie'}.`); if (sel === 'S' && !st.ok.a) sel = 'a'; dessiner(); return;
       }
       if (!p || (!p[0] && !p[1])) { c.message(`Trace d'abord ${n} depuis G.`, 'refus'); return; }
       const colin = p[0] * bon[1] - p[1] * bon[0] === 0, memeSens = colin && p[0] * bon[0] + p[1] * bon[1] > 0;
@@ -326,12 +327,13 @@
     });
 
     // suite : texte ajouté au message (avertissement sur la longueur de a⃗)
-    function reussir(k, suite) {
+    // texte : remplace le message habituel (vecteur nul)
+    function reussir(k, suite, texte) {
       if (st.ok[k]) return;
       suite = suite || '';
       st.ok[k] = true;
       const tous = Object.keys(st.ok).every(x => st.ok[x]);
-      const txt = { S: `${SF} est juste.`, a: `${V('a')} est juste : même direction et même sens que ${SF}.`,
+      const txt = texte || { S: `${SF} est juste.`, a: `${V('a')} est juste : même direction et même sens que ${SF}.`,
         vS: `Σ F = ${fmt(st.vS)} N.`, va: `a = Σ F / m = ${fmt(st.vS)} / ${fmt(sit.m)} = ${fmt(st.vS / sit.m)} ${MS2}.` }[k];
       if (tous) {
         faitsSits[sit.id] = true; noter(sit.id); pastilles();
