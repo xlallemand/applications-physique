@@ -190,7 +190,7 @@
       $('astres').innerHTML = S.astres.map(([n]) => `<button type="button" data-n="${n}" aria-pressed="${ajoutes[sys].has(n)}">${n}</button>`).join('');
       $('astres').querySelectorAll('button').forEach(b => { b.onclick = () => { ajoutes[sys].add(b.dataset.n); delete modeles[sys]; majAstres(); dessiner(); verifier(); }; });
       const m = modeles[sys];
-      $('modTxt').innerHTML = m ? `<div class="callout-accent sp-trouver"><p class="sp-p">Droite passant par l'origine${NB}: <b>T<sup>2</sup>${NB}=${NB}k${NB}×${NB}a<sup>3</sup></b> avec <b>k${NB}=${NB}${sci(m.k, 3)}${NB}s<sup>2</sup>·m<sup>−3</sup></b>.</p><p class="sp-p">${fr('T<sup>2</sup>', 'a<sup>3</sup>')} varie de moins de ${fmt(Math.max(0.1, m.ecart), 1)}${NB}% d'un astre à l'autre${NB}: troisième loi de Kepler.</p></div>`
+      $('modTxt').innerHTML = m ? `<div class="callout-accent sp-trouver"><p class="sp-p">Droite passant par l'origine${NB}: <b>T<sup>2</sup>${NB}=${NB}k${NB}×${NB}a<sup>3</sup></b> avec <b>k${NB}=${NB}${sci(m.k, 3)}${NB}s<sup>2</sup>·m<sup>−3</sup></b>.</p><p class="sp-p">${fr('T<sup>2</sup>', 'a<sup>3</sup>')} varie de moins de ${fmt(Math.ceil(m.ecart * 10) / 10, 1)}${NB}% d'un astre à l'autre${NB}: troisième loi de Kepler.</p></div>`
         : `<p class="sp-p sp-petit">Ajoute au moins trois astres, puis «${NB}Modéliser${NB}».</p>`;
     }
     $('sys').querySelectorAll('button').forEach(b => { b.onclick = () => { sys = b.dataset.k; presser('sys', sys); majAstres(); dessiner(); }; });
