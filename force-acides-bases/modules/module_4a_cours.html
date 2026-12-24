@@ -77,7 +77,7 @@ new COURS.Cours(document.getElementById('etapes'), [
       ${COURS.exemple(`<p>Soude, c = 1,0 × 10<sup>${M}3</sup> ${UNITE} :</p>
         ${demo([`${HO} = c`, `= 1,0 × 10<sup>${M}3</sup> ${UNITE}`, `pH = ${M}log ${FAB.fr(`${KE}`, `${HO}`)}`, `= ${M}log ${FAB.fr(`1,0 × 10<sup>${M}14</sup>`, `1,0 × 10<sup>${M}3</sup>`)}`, '= <span class="c">11</span>'])}
         <p>Concentration d'une soude de pH = 8,5 :</p>
-        ${demo([`${H3O} = 10<sup>${M}8,5</sup>`, `= 3,2 × 10<sup>${M}9</sup> ${UNITE}`, `c = ${HO}`, `= ${FAB.fr(`${KE}`, `${H3O}`)}`, `= ${FAB.fr(`1,0 × 10<sup>${M}14</sup>`, `3,2 × 10<sup>${M}9</sup>`)}`, `= <span class="c">3,2 × 10<sup>${M}6</sup> ${UNITE}</span>`])}`)}`);
+        ${demo([`${H3O} = 10<sup>${M}8,5</sup>`, `= 3,2 × 10<sup>${M}9</sup> ${UNITE}`, `c = ${HO}`, `= ${FAB.fr(`${KE}`, `${H3O}`)}`, `= ${FAB.fr(`1,0 × 10<sup>${M}14</sup>`, `10<sup>${M}8,5</sup>`)}`, `= <span class="c">3,2 × 10<sup>${M}6</sup> ${UNITE}</span>`])}`)}`);
     cours.aToi(c, [
       { parties: [{ type: 'nombre', q: `Soude de concentration c = 2,0 × 10<sup>${M}2</sup> ${UNITE}. Calcule le pH (une décimale).`, label: 'pH =', valeur: 14 + Math.log10(2e-2), tol: .051, unite: CALC,
         diag: v => (Math.abs(v - pHde(2e-2)) < .06 ? `Tu as calculé ${M}log c, comme pour un acide. Ici c = ${HO} : calcule d'abord ${H3O} = ${KE} / ${HO}.` : null),

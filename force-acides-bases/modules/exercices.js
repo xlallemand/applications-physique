@@ -56,7 +56,7 @@
       sc('2. Calcule la concentration c\' des ions après une dilution au dixième.', 'c\' =', 2.8e-3, UNITE, 2, demo(['c\' = c / 10', `= <span class="c">2,8 × 10<sup>${M}3</sup> ${UNITE}</span>`]),
         { sansCalculatrice: true, diag: v => (TAB.proche(v, 2.8e-1, .03) ? 'Diluer divise la concentration par 10.' : null) }),
       nb('3. Déduis-en le pH de la solution diluée (deux décimales).', 'pH\' =', pHde(2.8e-3), .006, demo([`pH' = ${M}log c'`, '= <span class="c">2,55</span>'])),
-      ch('Quel est l\'effet de la dilution sur le pH d\'une solution acide ?', [['ok', 'le pH augmente : il tend vers 7 ; diluer 10 fois augmente le pH de 1'], ['d', 'le pH diminue'], ['r', 'le pH ne change pas']], 'ok',
+      ch('Quel est l\'effet de la dilution sur le pH d\'une solution acide ?', [['ok', 'le pH augmente : il tend vers 7 ; diluer 10 fois cette solution d\'acide fort augmente le pH de 1'], ['d', 'le pH diminue'], ['r', 'le pH ne change pas']], 'ok',
         '<p>Diluer une solution acide fait augmenter son pH (plus précisément, le fait tendre vers 7).</p><p>Remarque : diviser [H<sub>3</sub>O<sup>+</sup>] par 10 ajoute 1 au pH.</p>',
         { indices: { d: 'Compare 1,55 et 2,55.', r: 'Compare 1,55 et 2,55.' } }),
     ] });
