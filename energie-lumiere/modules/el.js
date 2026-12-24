@@ -918,9 +918,10 @@
     const t = et.t;
     if (t) {
       const y1 = G.y(niv[t.i].e), y2 = G.y(niv[t.j].e), ym = (y1 + y2) / 2;
+      const yh = Math.abs(y1 - y2) < 50 ? Math.min(y1, y2) - 7 : ym - 13;      // « h f » : au-dessus du trait du haut si les deux niveaux sont proches
       s += fl(xe, y1, xe, y2 + (t.sens === 'absorption' ? 7 : -7), 'el-f-trans', 10);
-      s += t.sens === 'absorption' ? onde(78, 152, ym, t.coul, 'el-onde el-onde-in') + txt(112, ym - 13, 'h f', 'el-t-hf', 'middle')
-        : onde(178, 256, ym, t.coul, 'el-onde el-onde-out') + txt(214, ym - 13, 'h f', 'el-t-hf', 'middle');
+      s += t.sens === 'absorption' ? onde(78, 152, ym, t.coul, 'el-onde el-onde-in') + txt(112, yh, 'h f', 'el-t-hf', 'middle')
+        : onde(178, 256, ym, t.coul, 'el-onde el-onde-out') + txt(214, yh, 'h f', 'el-t-hf', 'middle');
     }
     if (et.el != null) s += `<circle cx="${xe}" cy="${f1(G.y(niv[et.el].e))}" r="7" class="el-electron" data-a="electron"/>`;
     return s;
