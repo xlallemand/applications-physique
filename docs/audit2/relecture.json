@@ -82,7 +82,9 @@
   "spectres-etoiles",
   "nomenclature-1re",
   "incertitudes-2de",
-  "incertitudes-1re"
+  "incertitudes-1re",
+  "incertitudes",
+  "incertitudes-sti2d"
  ],
  "corrections": [
   {
@@ -756,6 +758,67 @@
     "equations-en-physique/modules/module_9.html"
    ],
    "n": 28
+  },
+  {
+   "id": "IN2-02",
+   "app": "incertitudes",
+   "t": "Exercices 6 et 7 : arrondis qui ne redonnent pas le résultat affiché",
+   "type": "exercice",
+   "prio": "basse",
+   "constat": "Exercice 6 : la correction écrit 0,017 / 20,0 = 0,00085 plus haut, puis 0,017 / 20,0 = 0,087 %. Exercice 7 : la racine de 0,0039² + 0,018² est écrite 0,0183, mais la calculatrice affiche 0,0184.",
+   "fait": "Exercice 6 : 0,085 % partout, comme le 0,00085 calculé plus haut. Exercice 7 : 0,081 / 4,52 = 0,0179, et la racine de 0,0039² + 0,0179² donne bien 0,0183.",
+   "ou": "incertitudes/modules/exercices.js (l. 99, 100 et 115)",
+   "page": "incertitudes/modules/module_5.html",
+   "papier": false,
+   "edits": [
+    [
+     "modules/exercices.js",
+     "`${fr('0,017', '20,0')} = 0,087 %`",
+     "`${fr('0,017', '20,0')} = 0,085 %`"
+    ],
+    [
+     "modules/exercices.js",
+     "seulement 0,087 %",
+     "seulement 0,085 %"
+    ],
+    [
+     "modules/exercices.js",
+     "`${fr('0,081', '4,52')} = 0,018`",
+     "`${fr('0,081', '4,52')} = 0,0179`"
+    ],
+    [
+     "modules/exercices.js",
+     "0,0039<sup>2</sup> + 0,018<sup>2</sup>",
+     "0,0039<sup>2</sup> + 0,0179<sup>2</sup>"
+    ]
+   ],
+   "fichiers": [
+    "incertitudes/modules/exercices.js"
+   ],
+   "n": 29
+  },
+  {
+   "id": "IN2-03",
+   "app": "incertitudes",
+   "t": "Simulateur Monte-Carlo : écart-type annoncé avec l'éprouvette",
+   "type": "cours",
+   "prio": "basse",
+   "constat": "Défi « Pipette ou éprouvette » : le message de réussite annonce un écart-type de 0,00071, alors que la simulation affiche 0,00070 (0,0500 × 0,01410 = 0,000705).",
+   "fait": "Le message annonce maintenant 0,00070, comme la simulation.",
+   "ou": "incertitudes/modules/montecarlo.js (l. 62)",
+   "page": "incertitudes/modules/module_3_simulation.html",
+   "papier": false,
+   "edits": [
+    [
+     "modules/montecarlo.js",
+     "0,00042 à 0,00071",
+     "0,00042 à 0,00070"
+    ]
+   ],
+   "fichiers": [
+    "incertitudes/modules/montecarlo.js"
+   ],
+   "n": 30
   }
  ],
  "remarques": [
