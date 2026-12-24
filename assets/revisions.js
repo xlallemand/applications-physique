@@ -1057,6 +1057,16 @@
      PAGE FLASHCARDS D'UNE APPLICATION (modules/flashcards.html)
      écrans : la liste (ancres #m1, #m2a… : un paquet, #m2 : le premier paquet du module 2), #imprimer
      ============================================================ */
+  // écran d'impression des cartes : marges de page nulles, à cet écran seulement (les fiches gardent les leurs, assets/theme.css)
+  function pageCartes(oui) {
+    document.documentElement.classList.toggle('rev-imprimer', oui);
+    let st = document.getElementById('rev-page');
+    if (oui && !st) {
+      st = document.createElement('style'); st.id = 'rev-page'; st.textContent = '@media print { @page { size: A4; margin: 0; } }';
+      document.head.appendChild(st);
+    } else if (!oui && st) st.remove();
+  }
+
   function pageApplication(zone) {
     const ctx = ctxApp(), app = DONNEES[ctx.id];
     if (!app) { zone.innerHTML = '<div class="er-card"><p class="er-contexte">Les flashcards de ce chapitre n\'ont pas pu être chargées.</p></div>'; return; }
@@ -1077,7 +1087,7 @@
     addEventListener('popstate', router);
 
     function liste() {
-      document.documentElement.classList.remove('rev-imprimer');
+      pageCartes(false);
       zone.innerHTML = `
         <div class="er-card">
           <span class="er-badge">FLASHCARDS</span>
@@ -1217,8 +1227,7 @@
 
     /* ---------- Impression : A4 recto verso, 8 cartes par feuille, versos en miroir ---------- */
     function impression() {
-      const html = document.documentElement;
-      html.classList.add('rev-imprimer');
+      pageCartes(true);
       const choix = app.paquets.map(p => `<label class="btn-small"><input type="checkbox" value="${p.id}" checked> Module ${p.module} · ${p.titre}</label>`).join('');
       zone.innerHTML = `
         <div class="er-card">
