@@ -179,7 +179,7 @@
     zone.querySelectorAll('[data-v0]').forEach(b => { b.onclick = () => { etat.v0 = Math.max(0, Math.min(4, etat.v0 + +b.dataset.v0)); reglage(); }; });
 
     /* ---------- Animation ---------- */
-    let dernier = 0;
+    let dernier = 0, raf = 0;
     // nombre de positions dans le cadre pour toute la durée de l'animation
     const nTot = () => Math.max(1, nbImages((NMAX - 1) * DT));
     function boucle(ts) {
@@ -189,14 +189,15 @@
       // fin : dernière position dans le cadre atteinte
       if (etat.t >= (nTot() - 1) * DT + .3) { etat.t = (nTot() - 1) * DT; pause(); }
       dessiner();
-      if (etat.joue) requestAnimationFrame(boucle);
+      if (etat.joue) raf = requestAnimationFrame(boucle);
     }
     function lire() {
       if (reduit()) { pas(); return; }
       if (etat.t >= (nTot() - 1) * DT) etat.t = 0;
       etat.joue = true; dernier = 0;
       $('lire').textContent = '❚❚ Pause';
-      requestAnimationFrame(boucle);
+      cancelAnimationFrame(raf);                 // une seule boucle, même si on relance pendant la lecture
+      raf = requestAnimationFrame(boucle);
     }
     function pause() { etat.joue = false; $('lire').textContent = '▶ Lecture'; }
     // une position de plus (et retour au début après la dernière)

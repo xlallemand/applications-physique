@@ -193,8 +193,8 @@
           c.message(`<b>Ce n'est pas ça.</b> ${sel === 'S' ? 'Ces forces se compensent-elles ? Additionne leurs coordonnées sur x, puis sur y.' : `Si ${SF} = ${V('0')}, que vaut ${V('a')} ?`} Ramène la pointe en G si le vecteur est nul.`, 'refus');
           return;
         }
-        c.message(`Les forces se compensent : ${SF} = ${V('0')}, donc ${V('a')} = ${V('0')}. Il n'y a rien à tracer : ${sel === 'S' ? 'la flèche revient au point G' : 'principe d\'inertie'}.`, 'ok');
-        reussir(sel); if (sel === 'S' && !st.ok.a) sel = 'a'; dessiner(); return;
+        // vecteur nul : ni direction ni sens, le message habituel ne convient pas
+        reussir(sel, '', `Les forces se compensent : ${SF} = ${V('0')}, donc ${V('a')} = ${V('0')}. Il n'y a rien à tracer : ${sel === 'S' ? 'la flèche revient au point G' : 'principe d\'inertie'}.`); if (sel === 'S' && !st.ok.a) sel = 'a'; dessiner(); return;
       }
       if (!p || (!p[0] && !p[1])) { c.message(`Trace d'abord ${n} depuis G.`, 'refus'); return; }
       const colin = p[0] * bon[1] - p[1] * bon[0] === 0, memeSens = colin && p[0] * bon[0] + p[1] * bon[1] > 0;
@@ -233,12 +233,13 @@
     });
 
     // suite : texte ajouté au message (avertissement sur la longueur de a⃗)
-    function reussir(k, suite) {
+    // texte : remplace le message habituel (vecteur nul)
+    function reussir(k, suite, texte) {
       if (st.ok[k]) return;
       suite = suite || '';
       st.ok[k] = true;
       const tous = Object.keys(st.ok).every(x => st.ok[x]);
-      const txt = { S: `${SF} est juste.`, a: `${V('a')} est juste : même direction et même sens que ${SF}.`, cS: `Coordonnées de ${SF} justes.`, ca: `Coordonnées de ${V('a')} justes.` }[k];
+      const txt = texte || { S: `${SF} est juste.`, a: `${V('a')} est juste : même direction et même sens que ${SF}.`, cS: `Coordonnées de ${SF} justes.`, ca: `Coordonnées de ${V('a')} justes.` }[k];
       if (tous) {
         faitsSits[sit.id] = true; noter(sit.id); pastilles();
         const suiv = SITUATIONS.findIndex(s => !faitsSits[s.id]);
