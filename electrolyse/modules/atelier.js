@@ -105,8 +105,8 @@
       if (D) D.verifier({ ok: SITUATIONS.map(x => !!(st.schemaOk[x.id] && st.eqOk[x.id])) });
     }
 
-    // « Essayer » charge la situation dans le schéma
-    const DEFIS = SITUATIONS.map((S, i) => ({ t: `<b>${S.nom}</b>${S.enonce}`, ok: e => e.ok[i], preparer: () => { charger(i); if (C_.tel()) C_.onglet('sch'); } }));
+    // « Essayer » charge la situation dans le schéma (à refaire si la solution avait été affichée)
+    const DEFIS = SITUATIONS.map((S, i) => ({ t: `<b>${S.nom}</b>${S.enonce}`, ok: e => e.ok[i], preparer: () => { st.vue[S.id] = false; charger(i); if (C_.tel()) C_.onglet('sch'); } }));
     let D = null;
     D = ELY.defis($('zoneDefis'), DEFIS, {
       bilan: 'Les cinq électrolyseurs sont schématisés : anode (oxydation) reliée à la borne +, cathode (réduction) reliée à la borne −.',

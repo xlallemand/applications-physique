@@ -66,7 +66,7 @@
     });
     const $ = C_.$;
     // état : d (voir en-tête), mode, lecture, vitesse, décalage des électrons, souvenirs pour les défis
-    const st = { d: D0, mode: 'deb', enMarche: false, vit: 1, s: 0, noms: true, usee: false, aEteUsee: false, sensQ: 0, rep: {}, anim: null, t: null };
+    const st = { d: D0, mode: 'deb', enMarche: false, vit: 1, s: 0, noms: true, usee: false, aEteUsee: false, useeLampe: false, sensQ: 0, rep: {}, anim: null, t: null };
     const lq = () => (st.d <= D_USEE * 1.0000001 ? LK : lqDe(st.d));
     const intensite = () => (st.mode === 'rech' ? (st.d < DMAX ? I_RECH : 0) : Math.max(0, 0.0295 * (LK - lq()) / R_LAMPE));
 
@@ -76,7 +76,7 @@
         if (st.usee) return;
         const l = lq();
         let l2 = l + dt * (0.22 * (LK - l) + 0.3);
-        if (LK - l2 < 0.02) { l2 = LK; st.usee = true; st.aEteUsee = true; }
+        if (LK - l2 < 0.02) { l2 = LK; st.usee = true; st.aEteUsee = true; st.useeLampe = true; }
         st.d = st.usee ? D_USEE : dDe(Math.pow(10, l2));
         st.sensQ = 1;
         if (st.usee) { arreter(); C_.message(`${QR} = K : la pile ne débite plus (I = 0), elle est <b>usée</b>. Branche le générateur pour la recharger.`, 'ok'); }
@@ -231,7 +231,7 @@
       $('valeurs').innerHTML = `<span class="ely-etat">${etat}</span><span>[Ag<sup>+</sup>] = <b>${sci(2 * st.d, 2)}</b> ${MOLL}</span><span>[Cu<sup>2+</sup>] = <b>${sci(0.015 - st.d, 2)}</b> ${MOLL}</span>` +
         `<span>${QR} = <b style="color:${COUL.Q}">${st.usee ? KTXT : sci(q, 2)}</b></span><span>K = <b style="color:${COUL.K}">${KTXT}</b></span><span>I ≈ <b>${fmt(Math.round(I * 1000))}</b> mA</span>`;
       dessin();
-      D.verifier({ usee: st.usee, aEteUsee: st.aEteUsee, mode: st.mode, lq: lq(), rep: st.rep });
+      D.verifier({ usee: st.useeLampe, aEteUsee: st.aEteUsee, mode: st.mode, lq: lq(), rep: st.rep });
     }
 
     /* ---------- défis ---------- */
