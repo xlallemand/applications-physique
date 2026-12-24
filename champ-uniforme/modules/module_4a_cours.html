@@ -91,7 +91,7 @@ function etape3(c) {
       <div class="cle"><p>Une charge <b>positive</b> subit une force dans le sens de ${V('E')} : elle est attirée par l'armature <b>−</b>. Une charge <b>négative</b> est attirée par l'armature <b>+</b>.</p></div>
       <div class="cu-figs2">${condo({ haut: '+', q: 1, traj: false, a: 'F', aria: 'Proton entre les armatures : la force électrique est dirigée vers l\'armature négative' })}${condo({ haut: '+', q: -1, traj: false, a: 'F', aria: 'Électron entre les armatures : la force électrique est dirigée vers l\'armature positive' })}</div>
     </div>
-    ${exemple('<p>Dans un tube de télévision à écran cathodique, les électrons sont déviés vers l\'armature chargée positivement.</p>')}`);
+    ${exemple('<p>Dans un ancien oscilloscope (à tube cathodique), les électrons sont déviés vers l\'armature chargée positivement.</p>')}`);
   const q = hasard([['un proton', 1], ['un électron', -1], ['un ion Cl<sup>−</sup>', -1], ['une particule α (He<sup>2+</sup>)', 1]]);
   c.aToi(carte, [
     { parties: [{ type: 'choix', q: `Vers quelle armature ${q[0]} est-il attiré ?`, colonne: false, melanger: false, options: [o('p', 'l\'armature +'), o('m', 'l\'armature −')], bonne: q[1] > 0 ? 'm' : 'p',
