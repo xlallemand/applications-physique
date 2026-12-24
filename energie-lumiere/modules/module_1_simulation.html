@@ -103,11 +103,11 @@ const parties = [
     indices: { nuit: 'Sans lumière, un capteur solaire ne reçoit pas d\'énergie.', geo: 'Le capteur hybride est sur le toit : il reçoit l\'énergie solaire, pas l\'énergie du sous-sol.', elec: 'Sa part électrique ne dépasse pas celle d\'un panneau photovoltaïque : ce qu\'il gagne, c\'est l\'énergie thermique <b>en plus</b>.' },
     solution: '<p>Sur la même surface, le capteur hybride fournit de l\'énergie électrique <b>et</b> de l\'énergie thermique : il récupère une plus grande part de l\'énergie solaire reçue, son <b>rendement est meilleur</b>.</p>' },
   { type: 'choix', colonne: true, q: '5. Quelle est la technologie de cellules photovoltaïques la plus répandue ? (doc. 2)',
-    options: [o('multi', 'Le silicium multicristallin'), o('mono', 'Le silicium monocristallin'), o('amo', 'Le silicium amorphe')], bonne: 'multi', melanger: false,
+    options: [o('multi', 'Le silicium multicristallin'), o('mono', 'Le silicium monocristallin'), o('amo', 'Le silicium amorphe')], bonne: 'multi',
     indices: { mono: 'Compare les parts de marché : 40 % pour le monocristallin, et pour le multicristallin ?', amo: 'Le silicium amorphe n\'a que 2 % du marché.' },
     solution: '<p>Le silicium multicristallin, avec environ 45 % du marché.</p>' },
   { type: 'choix', colonne: true, q: 'Est-ce la technologie la moins chère, ou la plus efficace ?',
-    options: [o('ok', 'Ni l\'une ni l\'autre : c\'est le meilleur compromis entre prix et rendement'), o('cher', 'C\'est la moins chère'), o('eff', 'C\'est la plus efficace (meilleur rendement)')], bonne: 'ok', melanger: false,
+    options: [o('ok', 'Ni l\'une ni l\'autre : c\'est le meilleur compromis entre prix et rendement'), o('cher', 'C\'est la moins chère'), o('eff', 'C\'est la plus efficace (meilleur rendement)')], bonne: 'ok',
     indices: { cher: 'Le silicium amorphe coûte moins cher à fabriquer (+ contre ++).', eff: 'Le silicium monocristallin a un meilleur rendement (14 à 16 % contre 12 à 14 %).' },
     solution: '<p>Le multicristallin n\'est ni le moins cher (c\'est l\'amorphe) ni le plus efficace (c\'est le monocristallin) : il offre le <b>meilleur compromis prix / rendement</b>.</p>' },
 ];
