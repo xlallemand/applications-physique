@@ -7,7 +7,10 @@
   "satellites-planetes",
   "rappels-chimie",
   "nomenclature",
-  "analyse-physique"
+  "analyse-physique",
+  "transformations-acide-base",
+  "cinematique",
+  "titrages"
  ],
  "corrections": [
   {
@@ -123,6 +126,60 @@
     "nomenclature/modules/module_2a_cours.html"
    ],
    "n": 5
+  },
+  {
+   "app": "transformations-acide-base",
+   "t": "Aide : « log 3 + −5 » remplacé par « log 3 − 5 »",
+   "type": "erreur",
+   "prio": "basse",
+   "constat": "Module 5, questions, « Calculatrice » : quand la puissance de 10 est négative, l'aide affichait deux signes de suite (« log 3 + −5 »).",
+   "fait": "Le signe est maintenant écrit une seule fois (« log 3 − 5 »).",
+   "ou": "Module 5, questions",
+   "page": "modules/module_5_questions.html",
+   "papier": false,
+   "edits": [
+    [
+     "modules/module_5_questions.html",
+     "= log ${fmt(k)} + ${fmt(n)}.`",
+     "= log ${fmt(k)} ${n < 0 ? '−' : '+'} ${Math.abs(n)}.`"
+    ]
+   ],
+   "fichiers": [
+    "transformations-acide-base/modules/module_5_questions.html"
+   ],
+   "n": 6
+  },
+  {
+   "app": "transformations-acide-base",
+   "t": "Dilution : « pH + 1 » réservé aux acides forts",
+   "type": "erreur",
+   "prio": "moyenne",
+   "constat": "Module 6, cours 3 : « Diluer 10 fois une solution acide augmente son pH d'une unité » est faux pour un acide faible (l'éthanoïque ne gagne qu'une demi-unité environ).",
+   "fait": "Les deux phrases à retenir et la question sur la dilution par 100 précisent « acide fort ».",
+   "ou": "Module 6, cours 3",
+   "page": "modules/module_6c_cours.html",
+   "papier": false,
+   "edits": [
+    [
+     "modules/module_6c_cours.html",
+     "Diluer 10 fois une solution acide augmente son pH",
+     "Diluer 10 fois une solution d'acide fort augmente son pH"
+    ],
+    [
+     "modules/module_6c_cours.html",
+     "Diluer 10 fois une solution acide : pH + 1",
+     "Diluer 10 fois une solution d'acide fort : pH + 1"
+    ],
+    [
+     "modules/module_6c_cours.html",
+     "Une solution acide de pH 1,8 est diluée 100 fois.",
+     "Une solution d’acide fort de pH 1,8 est diluée 100 fois."
+    ]
+   ],
+   "fichiers": [
+    "transformations-acide-base/modules/module_6c_cours.html"
+   ],
+   "n": 7
   }
  ],
  "remarques": [
