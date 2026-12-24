@@ -163,7 +163,7 @@
     g += `<line x1="10" y1="110" x2="200" y2="110" stroke="${ENCRE2}" stroke-width="1.6"/><rect x="70" y="72" width="50" height="38" rx="3" fill="#ebe8e1" stroke="${ENCRE2}"/>`;
     g += force('RN', 95, 91, 90, 54) + force('P', 95, 91, 270, 54);
     g += fl(130, 64, 186, 64, COUL.v, { ep: 2.2 }) + nom(176, 56, 'v', '', COUL.v, { t: 12 });
-    return svg(210, 160, g, 'Mobile sur coussin d\'air, mouvement horizontal : la réaction de la table et le poids sont verticaux, perpendiculaires au mouvement');
+    return svg(210, 174, g, 'Mobile sur coussin d\'air, mouvement horizontal : la réaction de la table et le poids sont verticaux, perpendiculaires au mouvement');
   }
 
   /* ---------- Balle sur un balcon : deux choix d'origine des altitudes ---------- */
