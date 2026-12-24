@@ -61,7 +61,14 @@
   "acides-bases",
   "spectre-signal",
   "ondes-sonores",
-  "ondes-electromagnetiques"
+  "ondes-electromagnetiques",
+  "atome-ions",
+  "avancement-reaction",
+  "classification-periodique",
+  "calcul-numerique",
+  "conversions",
+  "dilution",
+  "forces-vitesse"
  ],
  "corrections": [
   {
