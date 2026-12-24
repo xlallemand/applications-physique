@@ -355,7 +355,8 @@
     return s.taux < 0.8 || s.n < MIN_OCC ? 2 : 3;
   }
   /* Plan d'une séance de 5 questions : [{ comp, raison }]
-     - ids donnés (adresse #comp=…) ou réglage « Je choisis » : ces compétences, à tour de rôle ;
+     - ids donnés (adresse #comp=…) ou réglage « Je choisis » : ces compétences, à tour de rôle
+       (plus de 5 : les 5 vues le moins récemment, les autres viennent aux séances suivantes) ;
      - automatique : compétences de la classe dont les prérequis sont maîtrisés. D'abord celles à
        retravailler, sinon une nouvelle compétence (la plus basse dans la progression) ; 3 ou 4 questions
        dessus, une autre compétence à travailler ou nouvelle, et une compétence maîtrisée à réviser. */
@@ -364,7 +365,7 @@
     const choisis = ids && ids.length ? ids.filter(id => R[id]) : (!S.auto ? compsChoisies() : []);
     const plan = [];
     if (choisis.length) {
-      const l = choisis.slice().sort((a, b) => R[a].niveau - R[b].niveau);
+      const l = choisis.slice().sort((a, b) => (choisis.length > 5 ? stats(a).der - stats(b).der : 0) || R[a].niveau - R[b].niveau);
       for (let i = 0; plan.length < 5; i++) plan.push({ comp: l[i % l.length], raison: 'choisie' });
       return plan.sort((a, b) => R[a.comp].niveau - R[b.comp].niveau);
     }
