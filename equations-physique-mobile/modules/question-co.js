@@ -197,6 +197,7 @@
 
     const eds = [];               // un éditeur par équation (k : rang de l'équation) : { ed, zone, k, rang }
     const reportee = {};          // équation k reportée dans l'équation j : reportee[k] = j
+    const parQui = {};            // grandeur remplacée par ce report : parQui[k] = id
     let active = -1;
     const ordre = [];             // rangs des équations, dans l'ordre où elles ont été prises
     const actifs = () => ordre.map(k => eds[k]);
@@ -232,12 +233,21 @@
         surRemplacement: id => {
           // l'équation où la grandeur était seule est reportée dans celle-ci (elle se replie dans le résumé)
           const src = actifs().find(x => x.k !== k && isolee(dernier(x)) === id);
-          if (src && !(src.k in reportee)) reportee[src.k] = k;
+          if (src && !(src.k in reportee)) { reportee[src.k] = k; parQui[src.k] = id; }
           majTout();
         },
         surResolu: () => reussi(k),
       });
       eds[k] = { ed, zone, k };
+      // report annulé (« Annuler » : la grandeur remplacée est revenue ; « Recommencer » : tous les reports) :
+      // l'équation d'où il venait n'est plus « reportée », le résumé suit
+      zone.addEventListener('click', e => {
+        const b = e.target.closest && e.target.closest('.ep-annuler, .ed-recommencer');
+        if (!b || fini) return;
+        const tout = b.classList.contains('ed-recommencer'), ici = idsDe(ed.ops.etat());
+        Object.keys(reportee).forEach(s => { if (reportee[s] === k && (tout || ici.has(parQui[s]))) { delete reportee[s]; delete parQui[s]; } });
+        majTout();
+      });
       ordre.push(k);
       const t = ed.racine.querySelector('.ed-titre');
       if (t) t.textContent = 'Équation ' + numero(k);
