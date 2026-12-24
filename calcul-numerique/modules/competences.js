@@ -180,7 +180,7 @@
             if (n >= 0 && R !== n) return 'Compte les zéros : 10<sup>n</sup> s’écrit 1 suivi de n zéros.';
             return null;
           } })], sol + calc(p10(n) + ' = ' + c(nb(v))),
-          [n >= 0 ? 'L’exposant ' + n + ' donne le nombre de zéros après le 1.' : 'L’exposant est négatif : le nombre est plus petit que 1.', n < 0 ? 'Écris ' + (-n) + ' zéro' + (-n > 1 ? 's' : '') + ' en comptant celui avant la virgule, puis le 1.' : 'Écris 1 puis ' + n + ' zéros.']);
+          [n >= 0 ? 'L’exposant ' + n + ' donne le nombre de zéros après le 1.' : 'L’exposant est négatif : le nombre est plus petit que 1.', n < 0 ? 'Écris ' + (-n) + ' zéro' + (-n > 1 ? 's' : '') + ' en comptant celui avant la virgule, puis le 1.' : 'Écris 1 puis ' + n + ' zéro' + (n > 1 ? 's' : '') + '.']);
       }
       return question('PU1', niv, 'PU1:r' + n, 'Écris ' + nb(v) + ' comme une puissance de 10.', [
         partieExp(nb(v) + ' = 10', n, [[-n, 'Attention au signe : ' + (n < 0 ? 'un nombre plus petit que 1 a un exposant négatif.' : 'un nombre plus grand que 1 a un exposant positif.')], [n + 1, 'Compte encore : ' + (n >= 0 ? 'le nombre de zéros après le 1.' : 'tous les zéros, y compris celui avant la virgule.')], [n - 1, 'Compte encore : ' + (n >= 0 ? 'le nombre de zéros après le 1.' : 'tous les zéros, y compris celui avant la virgule.')]],
