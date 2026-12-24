@@ -14,7 +14,7 @@
      ex. 7 : la question demande le nombre de noyaux DÉSINTÉGRÉS : 10²⁰ − 1,15 × 10¹⁹ ≈ 8,85 × 10¹⁹ (la correction
        s'arrête aux noyaux restants) ; sa remarque « ce n'est pas égal à 10²⁰ / 2^3,1 » vient de l'arrondi
        5 000 / 1 602 = 3,12 ≈ 3,1 : N₀ / 2^(t/t½) reste exact pour toute durée (on garde N₀e^(−λt), comme le cours) ;
-     ex. 8 : l'énoncé demande 5 ans puis 30 ans, la correction calcule 15 ans : ici 30 ans (0,27 kg, 6,8 × 10²³ noyaux) ;
+     ex. 8 : l'énoncé demande 5 ans puis 30 ans, la correction calcule 15 ans : ici 30 ans (0,27 kg, 6,7 × 10²³ noyaux) ;
        M(²⁴¹Pu) = 241 g·mol⁻¹ et N_A (utilisés par la correction) sont ajoutés aux données ;
      ex. 10 : m(1 an) = 0,160 g (la correction : 0,156) ;
      ex. 12.3 : A(16 j) = 8,0 × 10⁶ / 2⁴ = 5,0 × 10⁵ Bq (la correction écrit 1,0 × 10⁶, valeur à 12 jours).
@@ -38,7 +38,7 @@
   const E6 = { N0: 1e18, th: 30 }; E6.l = LN2 / E6.th; E6.N100 = E6.N0 * Math.exp(-E6.l * 100); E6.N1000 = E6.N0 * Math.exp(-E6.l * 1000);
   const E7 = { N0: 1e20, th: 1602, t: 5000 }; E7.N = E7.N0 * Math.exp(-LN2 * E7.t / E7.th); E7.des = E7.N0 - E7.N;
   const E8 = { m0: 1.2, th: 14, M: 241, NA: 6.02e23 }; E8.f = t => E8.m0 * Math.pow(2, -t / E8.th);
-  E8.N0 = E8.m0 * 1e3 / E8.M * E8.NA; E8.N5 = E8.N0 * Math.pow(2, -5 / E8.th); E8.N30 = E8.N0 * Math.pow(2, -30 / E8.th); E8.t10 = E8.th * Math.log(10) / LN2;
+  E8.N0 = E8.m0 * 1e3 / E8.M * E8.NA; E8.N5 = E8.N0 * Math.pow(2, -5 / E8.th); E8.N30 = .27e3 / E8.M * E8.NA; E8.t10 = E8.th * Math.log(10) / LN2;
   const E9 = { A0: 840, A: 520, th: 5730 }; E9.l = LN2 / E9.th; E9.t = Math.log(E9.A0 / E9.A) / E9.l;
   const E10 = { th: 138, m0: 1.00 }; E10.l = LN2 / E10.th; E10.m = j => E10.m0 * Math.exp(-E10.l * j);
   const E11 = { th: 5.27, A0: 1.0e10 }; E11.l = LN2 / (E11.th * 365.25 * 24 * 3600); E11.N0 = E11.A0 / E11.l;
@@ -160,7 +160,7 @@
         scient('2. Calcule le nombre initial de noyaux de plutonium 241.', 'N<sub>0</sub> =', E8.N0, 'noyaux', demo(['n = m / M', '= 1,2 × 10<sup>3</sup> / 241 mol', 'N<sub>0</sub> = n × N<sub>A</sub>', '= (1,2 × 10<sup>3</sup> / 241) × 6,02 × 10<sup>23</sup>', '≈ 3,0 × 10<sup>24</sup> noyaux']),
           { diag: v => (TN.proche(v, 1.2 / 241 * 6.02e23, .03) ? 'La masse doit être en grammes : 1,2 kg = 1,2 × 10<sup>3</sup> g.' : 'N<sub>0</sub> = (m / M) × N<sub>A</sub>.') }),
         scient('3. Nombre de noyaux restants au bout de 5 ans :', 'N =', E8.N5, 'noyaux', demo(['> Graphiquement, il reste environ 0,93 kg.', 'N = m × N<sub>A</sub> / M', '= (0,93 × 10<sup>3</sup> / 241) × 6,02 × 10<sup>23</sup>', '≈ 2,3 × 10<sup>24</sup> noyaux']), { rel: .04 }),
-        scient('3. (suite) Au bout de 30 ans :', 'N =', E8.N30, 'noyaux', demo(['> Graphiquement, il reste environ 0,27 kg.', 'N = m × N<sub>A</sub> / M', '= (0,27 × 10<sup>3</sup> / 241) × 6,02 × 10<sup>23</sup>', '≈ 6,8 × 10<sup>23</sup> noyaux']), { rel: .06 }),
+        scient('3. (suite) Au bout de 30 ans :', 'N =', E8.N30, 'noyaux', demo(['> Graphiquement, il reste environ 0,27 kg.', 'N = m × N<sub>A</sub> / M', '= (0,27 × 10<sup>3</sup> / 241) × 6,02 × 10<sup>23</sup>', '≈ 6,7 × 10<sup>23</sup> noyaux']), { rel: .06 }),
         nombre('4. Avec la loi de décroissance, au bout de combien de temps restera-t-il 10 % des noyaux ?', 't<sub>10 %</sub> =', E8.t10, 'ans',
           demo([`N(t<sub>10 %</sub>) = ${fr('N<sub>0</sub>', '10')} = N<sub>0</sub> e<sup>−(ln 2 / ${T12}) t<sub>10 %</sub></sup>`, `⟺ ln(${fr('1', '10')}) = −${fr('ln 2 × t<sub>10 %</sub>', T12)}`, `⟺ t<sub>10 %</sub> = ${fr('ln 10 × ' + T12, 'ln 2')} = ${fr('ln 10 × 14', 'ln 2')}`, '≈ 46,5 ans', '> graphiquement, à 46,5 ans, m ≈ 0,12 kg = 10 % de 1,2 kg.']),
           { diag: v => (TN.proche(v, 14 * 10 / 2, .03) ? 'Ce n\'est pas une proportionnalité : passe par ln.' : 'N<sub>0</sub>/10 = N<sub>0</sub>e<sup>−λt</sup>, puis ln.') }),
@@ -195,7 +195,7 @@
         scient('1. Calcule la constante radioactive en s<sup>−1</sup>.', 'λ =', E11.l, 's<sup>−1</sup>', demo(['λ = ln 2 / t<sub>1/2</sub>', '= ln 2 / (5,27 × 365 × 24 × 3 600)', '≈ 4,17 × 10<sup>−9</sup> s<sup>−1</sup>']), { cs: 3,
           diag: v => (TN.proche(v, LN2 / 5.27, .03) ? 'Ça, c\'est λ en an<sup>−1</sup> : convertis t<sub>1/2</sub> en secondes.' : 'λ = ln 2 / t<sub>1/2</sub>, avec t<sub>1/2</sub> en s.') }),
         scient(`2. ${dd('N(t)')} = −λ × N(t). Calcule N<sub>0</sub>, sachant qu'à t = 0 il se produit 1,0 × 10<sup>10</sup> désintégrations par seconde.`, 'N<sub>0</sub> =', E11.N0, 'noyaux',
-          demo([`À t = 0 : 1,0 × 10<sup>10</sup> = |${dd('N')}(0)| = λ N<sub>0</sub>`, 'N<sub>0</sub> = 1,0 × 10<sup>10</sup> / 4,17 × 10<sup>−9</sup>', '≈ 2,4 × 10<sup>18</sup> noyaux'])),
+          demo([`À t = 0 : 1,0 × 10<sup>10</sup> = |${dd('N')}(0)| = λ N<sub>0</sub>`, `N<sub>0</sub> = ${fr('1,0 × 10<sup>10</sup>', '4,17 × 10<sup>−9</sup>')}`, '≈ 2,4 × 10<sup>18</sup> noyaux'])),
         choix('3. Résous l\'équation différentielle de la question 2.', [['ok', `N(t) = N<sub>0</sub> ${ex('−λt')}`], ['p', `N(t) = N<sub>0</sub> ${ex('λt')}`], ['k', `N(t) = ${ex('−λt')}`]], 'ok',
           demo([`> Les solutions de ${dd('N')} + λ N = 0 s’écrivent :`, `N(t) = K ${ex('−λt')} (K constante)`, `N(0) = N<sub>0</sub> = K e<sup>0</sup> = K`, `⟹ N(t) = N<sub>0</sub> ${ex('−λt')}`]),
           { indices: { p: `Sa dérivée vaut +λN, pas −λN.`, k: 'Elle vérifie l\'équation, mais vaut 1 à t = 0, pas N<sub>0</sub>.' } }),
