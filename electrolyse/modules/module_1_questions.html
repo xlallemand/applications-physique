@@ -55,7 +55,7 @@ function quotient() {
 function sens() {
   const [qr, K] = hasard([['1,0 × 10<sup>2</sup>', '2,1 × 10<sup>15</sup>'], ['3,5', '1,9 × 10<sup>37</sup>'], ['5,0 × 10<sup>−3</sup>', '2,1 × 10<sup>15</sup>']]);
   return { theme: 'Sens d\'évolution', enonce: `<p>Une pile est fabriquée avec ${QR}<sub>,i</sub> = ${qr} et K = ${K}.</p>`,
-    parties: [fq.choix('La pile :', [o('d', 'débite : le système évolue dans le sens direct'), o('i', 'débite : le système évolue dans le sens inverse'), o('n', 'ne débite pas')], 'd', { colonne: true, melanger: false,
+    parties: [fq.choix('La pile :', [o('i', 'débite : le système évolue dans le sens inverse'), o('d', 'débite : le système évolue dans le sens direct'), o('n', 'ne débite pas')], 'd', { colonne: true, melanger: false,
       indices: { i: `${QR} < K : ${QR} doit augmenter pour atteindre K, donc sens direct.`, n: `${QR} ≠ K : le système n'est pas à l'équilibre, il évolue.` },
       solution: `<p>${QR} < K : évolution spontanée dans le sens direct, la pile débite.</p>` })] };
 }
@@ -64,11 +64,11 @@ function usee() {
     ['Une pile est usée quand :', 'k', [o('k', `${QR} = K`), o('z', `${QR} = 0`), o('c', 'les concentrations sont égales')], 'Usée = à l\'équilibre : Q<sub>r</sub> = K, le système n\'évolue plus.'],
     ['L\'intensité du courant débité par une pile usée vaut :', '0', [o('0', 'I = 0'), o('m', 'I maximale'), o('k', 'I = K')], 'À l\'équilibre, plus aucun électron n\'est échangé : I = 0.'],
   ]);
-  return { theme: 'Pile usée', parties: [fq.choix(q, opts, b, { colonne: true, melanger: false, indice: ind, solution: `<p>${ind}</p>` })] };
+  return { theme: 'Pile usée', parties: [fq.choix(q, opts, b, { colonne: true, indice: ind, solution: `<p>${ind}</p>` })] };
 }
 function recharge() {
   return { theme: 'Recharge', enonce: `<p>On recharge une pile usée (${QR} = K) avec un générateur.</p>`,
-    parties: [fq.choix(`Pendant la recharge, ${QR} :`, [o('e', 's\'éloigne de K'), o('r', 'se rapproche de K'), o('k', 'reste égal à K')], 'e', { colonne: true, melanger: false,
+    parties: [fq.choix(`Pendant la recharge, ${QR} :`, [o('e', 's\'éloigne de K'), o('r', 'se rapproche de K'), o('k', 'reste égal à K')], 'e', { colonne: true,
       indices: { r: 'Se rapprocher de K, c\'est l\'évolution spontanée (la pile qui débite).', k: 'Le générateur force la réaction : les concentrations changent, donc Q<sub>r</sub> aussi.' },
       solution: `<p>La transformation est forcée : ${QR} s'éloigne de K.</p>` })] };
 }
