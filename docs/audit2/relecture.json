@@ -48,7 +48,12 @@
   "transport-electricite",
   "transferts-thermiques",
   "principe-dynamique",
-  "energie-cinetique"
+  "energie-cinetique",
+  "mouvements-rotation",
+  "statique-fluides",
+  "energie-lumiere",
+  "changements-etat",
+  "radioactivite"
  ],
  "corrections": [
   {
