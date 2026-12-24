@@ -370,7 +370,7 @@
     function valeurs() {
       const v = $('valeurs');
       if (etat.scene === 'hallwachs') {
-        const effet = etat.lampe !== 'vis' && !(etat.verre && etat.lampe === 'hg');
+        const effet = etat.lampe !== 'vis' && !etat.verre;
         v.innerHTML = `<p>Photons qui atteignent le zinc : <b>${etat.lampe === 'vis' ? 'visibles seulement' : etat.lampe === 'uvc' ? (etat.verre ? 'aucun (le verre arrête les UV)' : 'UV, λ = 254 nm : hν = 4,89 eV') : etat.verre ? 'visibles et UV proches (λ ≥ 365 nm)' : 'UV (dont λ = 254 nm : hν = 4,89 eV) et visibles'}</b></p>
           <p>W<sub>ext</sub>(zinc) = ${fmt(W_ZN)} eV : ${effet ? '<b>des photons ont une énergie supérieure : ils arrachent des électrons</b>' : 'aucun photon n\'a une énergie suffisante'} · charge de l'électroscope : <b>${Math.round(etat.charge * 100)} %</b></p>`;
         return;
