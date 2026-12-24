@@ -223,9 +223,10 @@
           if (outil === 'd') e.d = e.d < Math.min(4, libres[i].length) ? e.d + 1 : 0;
           else if (outil === 'x') { e.d = 0; e.q = null; } else e.q = e.q === outil ? null : outil;
           api.effacer();
+          const auClavier = g === document.activeElement;      // à lire avant de redessiner : l'atome touché est remplacé
           dessiner();
           const s = zs.querySelector(`[data-at="${i}"]`);
-          if (s && g === document.activeElement) s.focus();
+          if (s && auClavier) s.focus();
         };
         zs.addEventListener('click', ev => { const g = ev.target.closest('[data-at]'); if (g) appliquer(g); });
         zs.addEventListener('keydown', ev => { const g = ev.target.closest('[data-at]'); if (g && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); appliquer(g); } });
