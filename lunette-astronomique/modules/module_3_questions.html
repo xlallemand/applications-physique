@@ -56,9 +56,9 @@ function afocale() {
 const ASTRES = [['la Lune', 3.47e3, 3.84e5], ['le Soleil', 1.39e6, 1.50e8], ['Jupiter', 1.43e5, 6.3e8], ['Mars', 6.8e3, 7.8e7], ['Saturne', 1.20e5, 1.3e9]];
 function diametre() {
   const [nom, h, d] = hasard(ASTRES), a = h / d;
-  return { theme: 'Diamètre apparent', enonce: `<p>${nom[0].toUpperCase() + nom.slice(1)} : diamètre ${sci(h, 3)} km, distance ${sci(d, 2)} km.</p>`,
+  return { theme: 'Diamètre apparent', enonce: `<p>${nom[0].toUpperCase() + nom.slice(1)} : diamètre ${sci(h, 3)} km, distance ${sci(d, 3)} km.</p>`,
     parties: [sc('Calcule son diamètre apparent α à l\'œil nu.', 'α =', a, 'rad', { diag: v => (proche(v, d / h, .03) ? 'C\'est l\'inverse : α = h / d.' : 'α ≈ h / d (rad).'),
-      solution: demo([`α = ${fr('h', 'd')}`, `= ${fr(sci(h, 3), sci(d, 2))}`, `≈ ${sci(a, 2)} rad`]) }),
+      solution: demo([`α = ${fr('h', 'd')}`, `= ${fr(sci(h, 3), sci(d, 3))}`, `≈ ${sci(a, 2)} rad`]) }),
       fq.choix('À l\'œil nu, voit-on un disque ?', [o('o', 'oui'), o('n', 'non, un point')], a > 3e-4 ? 'o' : 'n', { melanger: false, indice: 'Compare α à 3 × 10<sup>−4</sup> rad.',
         solution: `<p>α ${a > 3e-4 ? '>' : '<'} 3 × 10<sup>−4</sup> rad.</p>` })] };
 }
