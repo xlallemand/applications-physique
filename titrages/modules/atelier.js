@@ -513,7 +513,8 @@
         fin() {
           faits[id] = true; copie(); verifierFin();
           const suite = { equation: 'relation', relation: 'calcul' }[id];
-          if (suite && !faits[suite]) setTimeout(() => K.onglet(suite), 900);
+          const S0 = S;                 // rien si une autre situation a été choisie entre-temps
+        if (suite && !faits[suite]) setTimeout(() => { if (S === S0) K.onglet(suite); }, 900);
         },
       }, 'cours');
     }
