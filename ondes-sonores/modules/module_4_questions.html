@@ -79,7 +79,7 @@ function perteZone() {
   const pertes = [hasard([0, 5]), 5, 5, 10, hasard([20, 25]), hasard([40, 45]), hasard([50, 55])];
   return { theme: 'Perte auditive', enonce: `<p>Voici l'audiogramme médical d'une personne âgée (0 dB : audition normale).</p>${figPerte(pertes)}`,
     parties: [fq.choix('Quels sons cette personne entend-elle le moins bien ?', [o('ok', 'Les sons aigus'), o('grave', 'Les sons graves'), o('tous', 'Tous les sons de la même façon')], 'ok',
-      { melanger: false, indices: { grave: 'À gauche (sons graves, petites fréquences), la perte est faible.', tous: 'La perte n\'est pas la même à toutes les fréquences.' },
+      { indices: { grave: 'À gauche (sons graves, petites fréquences), la perte est faible.', tous: 'La perte n\'est pas la même à toutes les fréquences.' },
         solution: '<p>La perte est la plus grande aux hautes fréquences : les sons aigus sont les moins bien entendus.</p>' })] };
 }
 
