@@ -58,6 +58,8 @@
     return fmt(+v.toPrecision(n), Math.max(0, n - 1 - e));
   }
 
+  // signe à écrire devant v arrondi à n chiffres significatifs : « ≈ » si l'arrondi change la valeur
+  const egal = (v, n) => (Math.abs(+v.toPrecision(n) - v) > 1e-9 * Math.abs(v) ? '≈' : '=');
   /* ============================================================
      FORMULES CHIMIQUES
      ============================================================ */
@@ -680,7 +682,7 @@
         L.push(`${cF} = ${ch.html}`, ch.msg && diag(ch.msg));
       } else {
         L.push(`${crochet(i)} = ${nb(i)} × ${cF}`);
-        if (i.n > 1) L.push(`⟺ ${cF} = ${fr(crochet(i), i.n)}`, `= ${fr(cs(v, 2), i.n)}`, `= ${res(cs(c, 2))}`);
+        if (i.n > 1) L.push(`⟺ ${cF} = ${fr(crochet(i), i.n)}`, `= ${fr(cs(v, 2), i.n)}`, `${egal(v / i.n, 2)} ${res(cs(c, 2))}`);
         else L.push(`⟺ ${cF} = ${crochet(i)}`, `= ${res(cs(c, 2))}`);
       }
     }
@@ -699,7 +701,7 @@
       } else {
         L.push(`${crochet(i)} = ${nb(i)} × ${cF}`);
         // le calcul numérique se fait dès que la formule et la valeur de c sont connues
-        if (cTrouve) L.push(`= ${i.n} × ${cs(c, chiffres)} = ${res(cs(i.n * c, chiffres))}`);
+        if (cTrouve) L.push(`= ${i.n} × ${cs(c, chiffres)} ${egal(i.n * c, chiffres)} ${res(cs(i.n * c, chiffres))}`);
       }
     });
     // le lien avec l'animation : dans 1 L, des moles d'entités
