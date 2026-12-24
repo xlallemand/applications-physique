@@ -326,7 +326,7 @@
   // diminution du niveau (dB) selon l'angle θ (degrés) : 15° → −2 dB, 30° → −6 dB, 45° → −12 dB, 60° → −20 dB
   const lobe = th => { const a = Math.abs(th); return -(a * a / 225 + a / 15); };
   function figEx8a() {
-    const W = 420, H = 300, cx = 170, cy = 150, R = 130, Rd = dB => R * (dB + 20) / 20;
+    const W = 420, H = 366, cx = 170, cy = 150, R = 130, Rd = dB => R * (dB + 20) / 20;
     let s = '';
     for (let dB = 0; dB >= -18; dB -= 2) s += `<circle cx="${cx}" cy="${cy}" r="${f1(Rd(dB))}" fill="none" stroke="${dB % 4 ? '#e3dff0' : '#c8c1e0'}" stroke-width="1"/>`;
     for (let a = -90; a <= 90; a += 15) { const t = a * Math.PI / 180; s += `<line x1="${cx}" y1="${cy}" x2="${f1(cx + R * Math.cos(t))}" y2="${f1(cy - R * Math.sin(t))}" stroke="#e3dff0"/>`; }
@@ -339,7 +339,8 @@
     for (let a = -60; a <= 60; a += 1) { const t = a * Math.PI / 180, r = Rd(lobe(a)); p.push([cx + r * Math.cos(t), cy - r * Math.sin(t)]); }
     s += path(p.concat([p[0]]), { c: COUL.onde, ep: 2.6 });
     s += fl(cx + R + 30, cy, cx + R + 70, cy, ENCRE2, { ep: 1.2, lt: 6 }) + txt(cx + R + 30, cy + 20, 'axe principal', { t: 11, c: ENCRE2 });
-    s += txt(300, 40, 'Variation du niveau', { t: 11, c: COUL.onde, g: 700 }) + txt(300, 54, 'd’intensité sonore', { t: 11, c: COUL.onde, g: 700 }) + txt(300, 68, 'selon l’orientation,', { t: 11, c: COUL.onde, g: 700 }) + txt(300, 82, 'à distance constante', { t: 11, c: COUL.onde, g: 700 });
+    // légende sous le diagramme, pour ne cacher aucune graduation
+    s += txt(cx, 340, 'Variation du niveau d’intensité sonore', { a: 'middle', t: 11, c: COUL.onde, g: 700 }) + txt(cx, 355, 'selon l’orientation, à distance constante', { a: 'middle', t: 11, c: COUL.onde, g: 700 });
     return svg(W, H, s, `Diagramme d’émission du haut-parleur${NB}: 0 dB sur l’axe principal, −2 dB à 15°, −6 dB à 30°.`, 'od-fig-moyenne');
   }
   /* ---------- Exercice 8 : salle de concert (doc. B), à l'échelle ---------- */
