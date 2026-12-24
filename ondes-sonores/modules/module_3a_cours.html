@@ -64,15 +64,15 @@ function etape1(c_) {
   c_.aToi(carte, [
     { titre: 'L\'intensité et la distance', parties: [
       { type: 'choix', colonne: true, q: 'On s\'éloigne d\'une enceinte. L\'intensité sonore reçue :',
-        options: [o('ok', 'diminue'), o('aug', 'augmente'), o('meme', 'ne change pas')], bonne: 'ok', melanger: false,
+        options: [o('aug', 'augmente'), o('ok', 'diminue'), o('meme', 'ne change pas')], bonne: 'ok', melanger: false,
         indices: { aug: 'Plus loin, le son est moins intense.', meme: 'La puissance se répartit sur une surface de plus en plus grande.' },
         solution: '<p>Plus on est loin, plus la puissance est répartie sur une grande surface : l\'intensité sonore diminue.</p>' },
       { type: 'choix', colonne: true, q: 'D\'après la figure, à la distance 2r, sur quelle surface la puissance de la source se répartit-elle ?',
-        options: [o('ok', '4A'), o('2', '2A'), o('1', 'A')], bonne: 'ok', melanger: false,
+        options: [o('ok', '4A'), o('2', '2A'), o('1', 'A')], bonne: 'ok',
         indices: { 2: 'Lis la figure : la surface à 2r est formée de 4 carreaux A, pas 2.', 1: 'À 2r, la surface est plus grande qu\'à r : compte les carreaux A.' },
         solution: '<p>À 2r, la puissance traverse une surface 4A : elle est plus répartie, l\'intensité sonore est plus faible qu\'à r.</p>' },
       { type: 'choix', colonne: true, q: 'Pourquoi l\'intensité sonore diminue-t-elle quand on s\'éloigne de la source ?',
-        options: [o('ok', 'La même puissance se répartit sur une surface plus grande'), o('lent', 'Le son ralentit en s\'éloignant'), o('vide', 'L\'air arrête le son au bout de quelques mètres')], bonne: 'ok', melanger: false,
+        options: [o('ok', 'La même puissance se répartit sur une surface plus grande'), o('lent', 'Le son ralentit en s\'éloignant'), o('vide', 'L\'air arrête le son au bout de quelques mètres')], bonne: 'ok',
         indices: { lent: 'La vitesse du son dans l\'air ne change pas : 340 m·s<sup>−1</sup>.', vide: 'On entend des sons lointains : le son se propage loin dans l\'air.' },
         solution: '<p>I est une puissance par unité de surface : la même puissance répartie sur une plus grande surface donne une intensité plus faible.</p>' },
     ] },

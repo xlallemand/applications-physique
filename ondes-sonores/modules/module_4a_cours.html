@@ -109,7 +109,7 @@ function etape2(c_) {
   c_.aToi(carte, [
     { titre: 'Lire un point', parties: [OS.partieAudiogramme({ mode: 'lire', f: PL.f, L: PL.L })] },
     { titre: 'Au milieu', parties: [
-      { type: 'choix', q: 'Sur l\'axe, le milieu (en longueur) entre 100 Hz et 1 000 Hz correspond à environ :', options: [o('ok', '300 Hz'), o('550', '550 Hz'), o('500', '500 Hz')], bonne: 'ok', melanger: false,
+      { type: 'choix', q: 'Sur l\'axe, le milieu (en longueur) entre 100 Hz et 1 000 Hz correspond à environ :', options: [o('ok', '300 Hz'), o('550', '550 Hz'), o('500', '500 Hz')], bonne: 'ok',
         indices: { 550: '550 Hz serait le milieu sur une échelle <b>régulière</b>. Ici l\'échelle est logarithmique : regarde où est le trait de 500 Hz sur l\'axe ci-dessus.', 500: 'Le trait de 500 Hz est nettement après le milieu : les traits se resserrent vers la droite.' },
         solution: '<p>Le milieu correspond à environ 316 Hz (√(100 × 1 000)), soit à peu près le trait de 300 Hz.</p>' }] },
   ]);
@@ -154,7 +154,7 @@ function etape4(c_) {
       { type: 'nombre', q: `Quelle est sa perte d'auditivité à ${fmtHz(OS.OCTAVES[K4])} ?`, label: 'perte =', valeur: P4[K4], unite: 'dB', tol: 2.5, signe: false,
         diag: v => (P4.some((x, j) => j !== K4 && Math.abs(x - v) < 1 && Math.abs(P4[K4] - v) > 2.5) ? `C'est la perte à une autre fréquence : repère le trait de ${fmtHz(OS.OCTAVES[K4])}.` : 'L\'axe vertical est orienté vers le bas : 0 dB en haut, un trait tous les 10 dB.'),
         solution: `<p>À ${fmtHz(OS.OCTAVES[K4])}, le point est à <b>${P4[K4]} dB</b> : un son de cette fréquence doit être ${P4[K4]} dB plus fort que pour une oreille normale.</p>` },
-      { type: 'choix', q: 'Quels sons cette personne entend-elle le moins bien ?', options: [o('aigus', 'Les sons aigus'), o('graves', 'Les sons graves'), o('tous', 'Tous les sons de la même façon')], bonne: 'aigus', melanger: false,
+      { type: 'choix', q: 'Quels sons cette personne entend-elle le moins bien ?', options: [o('graves', 'Les sons graves'), o('aigus', 'Les sons aigus'), o('tous', 'Tous les sons de la même façon')], bonne: 'aigus', melanger: false,
         indices: { graves: 'À gauche (sons graves, petites fréquences), la perte est faible.', tous: 'La perte n\'est pas la même à toutes les fréquences.' },
         solution: '<p>La perte est la plus grande aux hautes fréquences : les <b>sons aigus</b> sont les moins bien entendus.</p>' },
     ] },
