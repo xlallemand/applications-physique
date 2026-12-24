@@ -59,7 +59,9 @@
   "combustions",
   "oxydoreduction-STI2D",
   "acides-bases",
-  "spectre-signal"
+  "spectre-signal",
+  "ondes-sonores",
+  "ondes-electromagnetiques"
  ],
  "corrections": [
   {
@@ -618,6 +620,75 @@
     "oxydoreduction-STI2D/modules/module_2_reactions.html"
    ],
    "n": 23
+  },
+  {
+   "id": "SN2-03",
+   "app": "ondes-sonores",
+   "t": "Échelle logarithmique : position de 4 000 Hz",
+   "type": "erreur",
+   "prio": "moyenne",
+   "constat": "L'exemple disait que 4 000 Hz est plus près de 10 000 que de 1 000 en valeur, mais pas en longueur : c'est l'inverse.",
+   "fait": "Phrase corrigée : en valeur, 4 000 est plus près de 1 000 ; en longueur, son trait est plus près de celui de 10 000.",
+   "ou": "modules/module_4a_cours.html, étape 2",
+   "page": "modules/module_4a_cours.html",
+   "papier": false,
+   "edits": [
+    [
+     "modules/module_4a_cours.html",
+     "Le trait de 4 000 Hz est plus près de 10 000 que de 1 000 en valeur, mais pas en longueur : il est presque au milieu.",
+     "En valeur, 4 000 est plus près de 1 000 que de 10 000 ; mais en longueur, son trait est un peu après le milieu, plus près de celui de 10 000."
+    ]
+   ],
+   "fichiers": [
+    "ondes-sonores/modules/module_4a_cours.html"
+   ],
+   "n": 24
+  },
+  {
+   "id": "SN2-04",
+   "app": "ondes-sonores",
+   "t": "Défi 5 : amplitudes du violon et du microcontrôleur",
+   "type": "erreur",
+   "prio": "basse",
+   "constat": "L'indice disait que les deux spectres ont trois raies d'amplitudes voisines ; les amplitudes sont environ 100 fois plus petites pour le microcontrôleur (la correction de l'exercice de bac le dit), et il y a d'autres petites raies.",
+   "fait": "L'indice ne parle plus que des fréquences des grandes raies.",
+   "ou": "modules/module_2_simulation.html, étape 5",
+   "page": "modules/module_2_simulation.html",
+   "papier": false,
+   "edits": [
+    [
+     "modules/module_2_simulation.html",
+     "Les deux spectres ont trois raies, à des fréquences et des amplitudes voisines.",
+     "Les harmoniques des deux spectres sont à des fréquences voisines."
+    ]
+   ],
+   "fichiers": [
+    "ondes-sonores/modules/module_2_simulation.html"
+   ],
+   "n": 25
+  },
+  {
+   "id": "EM2-03",
+   "app": "ondes-electromagnetiques",
+   "t": "Bac « talkie-walkie » : fréquence du fa4",
+   "type": "erreur",
+   "prio": "basse",
+   "constat": "Le tableau des notes donne fa4 = 689,5 Hz : chiffres inversés, la fréquence du fa4 est 698,5 Hz (moitié de fa5, 1 397 Hz).",
+   "fait": "fa4 = 698,5 Hz.",
+   "ou": "modules/exercices.js, exercice de bac 2, question 2.2",
+   "page": "modules/module_5.html",
+   "papier": true,
+   "edits": [
+    [
+     "modules/exercices.js",
+     "689.5",
+     "698.5"
+    ]
+   ],
+   "fichiers": [
+    "ondes-electromagnetiques/modules/exercices.js"
+   ],
+   "n": 26
   }
  ],
  "remarques": [
@@ -648,6 +719,10 @@
   {
    "app": "transferts-thermiques",
    "t": "Exercice 16 (casserole des chefs) : les données du manuel ne sont pas réalistes. Avec R = 2,1 × 10⁻² K/W, l'aluminium conduirait moins bien que l'acier (952 W contre 2 000 W), alors que c'est l'inverse en réalité (λ ≈ 200 contre 50 W/m/K). Le résultat de l'application est juste avec ces données ; je n'ai rien changé."
+  },
+  {
+   "app": "ondes-sonores",
+   "t": "Exercice de bac, question 2 : f = 1 / (2,6 × 10⁻³) est affiché ≈ 384 Hz (valeur du corrigé, obtenue avec T non arrondie) ; avec T = 2,6 ms, la calculatrice donne 385 Hz (accepté)."
   }
  ]
 }
