@@ -33,7 +33,7 @@ const TYPES = [o('alpha', 'α (alpha)'), o('moins', 'β<sup>−</sup> (bêta moi
 const IND = { alpha: 'Pour α (alpha), on trouve He (noyau d\'hélium) dans l\'équation.', moins: 'Pour β<sup>−</sup> (bêta moins), on trouve e avec −1 en bas : un électron.', plus: 'Pour β<sup>+</sup> (bêta plus), on trouve e avec +1 en bas : un positron.' };
 const tirerType = () => hasard(['alpha', 'moins', 'plus']);
 const tirer = type => desintegration(hasard(NOYAUX[type]), type);
-const nomNoyau = x => `${nomDe(x.Z)} ${x.A}`;
+const leNoyau = x => `${RAD.cap(leNom(x.Z))} ${x.A}`;   // « L'uranium 235 », « Le carbone 14 »
 
 // type de radioactivité d'une équation
 function qType() {
@@ -57,7 +57,7 @@ function qFils() {
   const fils = Object.assign(n(f.A, f.Z), { inc: 'AZs' });
   const dr = d.ordre ? [d.part, fils] : [fils, d.part];
   const opA = `${d.pere.A} − ${d.part.A}`, opZ = d.part.Z < 0 ? `${d.pere.Z} + 1` : `${d.pere.Z} − ${d.part.Z}`;
-  return { theme: 'Noyau fils', consigne: `Le ${nomNoyau(d.pere)} est radioactif ${P[t].type}. Complète l'équation de sa désintégration.`,
+  return { theme: 'Noyau fils', consigne: `${leNoyau(d.pere)} est radioactif ${P[t].type}. Complète l'équation de sa désintégration.`,
     parties: [partieEquation({ g: [d.pere], d: dr }, { q: 'Trouve A et Z par conservation (Valider), puis l\'élément d\'après Z.',
       solution: `<p>A = ${opA} = ${f.A} ; Z = ${opZ} = ${f.Z} : Z = ${f.Z}, c'est ${leNom(f.Z)}.</p><p class="ph-calc">${L(equation([d.pere], droiteDe(d)))}</p>` })] };
 }
