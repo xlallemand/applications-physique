@@ -157,7 +157,7 @@ const parties1 = () => [
   attendre(`Touche le bouton « Sinusoïde pure » (ou règle ${an(1)} = 1 V, toutes les autres amplitudes à 0 et ${an(0)} = 0).`,
     e => [[`${an(1)} non nulle`, e.a[0] > 0], ['autres amplitudes nulles', autresNulles(e, [1])], [`${an(0)} = 0`, e.a0 === 0]],
     { predef: 'sinus' }, '<p>Le signal est une sinusoïde.</p>'),
-  { type: 'choix', q: 'Combien de raies le spectre a-t-il ?', options: [o('1', '1'), o('2', '2'), o('10', '10')], bonne: '1', melanger: false,
+  { type: 'choix', q: 'Combien de raies le spectre a-t-il ?', options: [o('1', '1'), o('2', '2'), o('10', '10')], bonne: '1',
     indices: { 2: 'Compte les raies dessinées (les petits cercles en pointillés au pied de l\'axe sont des amplitudes nulles).', 10: 'Les cercles en pointillés sont des raies d\'amplitude nulle : elles ne comptent pas.' },
     solution: `<p>Une seule raie, à la fréquence f<sub>1</sub> de la sinusoïde. Sa hauteur est l'amplitude ${an(1)}.</p>` },
   attendre('Fais varier f<sub>1</sub> avec son curseur : observe la raie et le signal. Termine sur f<sub>1</sub> = 400 Hz.',
@@ -195,7 +195,7 @@ const parties2 = () => [
     solution: '<p>Une tension constante ne varie pas : sa fréquence est nulle. a<sub>0</sub> est la raie à <b>0 Hz</b>.</p>' },
   attendre('Coche « Afficher la valeur moyenne ».', e => [['valeur moyenne affichée', e.moyenne]], { moyenne: true }, ''),
   { type: 'choix', q: 'La droite en pointillés est la valeur moyenne du signal. Que vaut-elle ?',
-    options: [o('ok', `${an(0)} = 1 V`), o('a1', `${an(1)} = 1,5 V`), o('max', '2,5 V'), o('zero', '0 V')], bonne: 'ok', melanger: false,
+    options: [o('ok', `${an(0)} = 1 V`), o('a1', `${an(1)} = 1,5 V`), o('max', '2,5 V'), o('zero', '0 V')], bonne: 'ok',
     indices: { a1: '1,5 V est l\'amplitude de la sinusoïde. Regarde où est la droite en pointillés.', max: '2,5 V est le maximum du signal, pas sa moyenne.', zero: 'La sinusoïde a été décalée : sa moyenne n\'est plus nulle.' },
     solution: `<p>La sinusoïde est autant au-dessus qu'en dessous de la droite : la valeur moyenne est ${an(0)} = 1 V.</p><p class="sp-complete"><b>Bilan :</b> la composante continue ${an(0)} est la valeur moyenne du signal.</p>` },
 ];
