@@ -27,4 +27,6 @@ module.exports = [{ n: '01', page: 'modules/module_2_questions.html', l: 560, h:
     await partie.locator('button', { hasText: /^Valider/ }).click(); await p.waitForTimeout(200);
     return partie;
   }
-} }];
+} }, { n: '02', page: 'modules/module_2c_cours.html', l: 560, h: 900, faire: async p => {
+  await p.getByRole('button', { name: 'Afficher tout le cours' }).first().click(); await p.waitForTimeout(300);
+  return p.locator('.et-sch', { hasText: 'α = 180°' }).first(); } }];
