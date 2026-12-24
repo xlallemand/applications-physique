@@ -160,6 +160,7 @@
     let h = C.yBas + 14;
     if (v.roles && connu) h = C.yBas + 38;
     if (G.tube || D.tube) h = Math.max(h, C.yBas + 24);
+    if (o.casesRoles) h = Math.max(h, C.yBas + 50);      // schéma à compléter : demi-équations sous les cases anode / cathode
     if (o.demiG || o.demiD) {
       h += 28;
       if (o.demiG) s += T(C.xg, h - 8, o.demiG, { t: 13, g: 600 });

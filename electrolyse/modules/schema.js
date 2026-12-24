@@ -104,7 +104,7 @@
     const dm = id => (sit.demi.find(x => x.id === id) || {}).h;
     // fond du schéma : ce qui n'est pas demandé est montré complet
     const r = ELY.cuveSVG({ g: sit.g, d: sit.d, sol: sit.sol, couleur: sit.couleur, anode: sit.anode,
-      voir: { pol: !demande('pol'), e: !demande('e'), roles: !demande('roles') },
+      voir: { pol: !demande('pol'), e: !demande('e'), roles: !demande('roles') }, casesRoles: demande('roles'),
       demiG: demande('demi') ? null : dm(sit.bon.g), demiD: demande('demi') ? null : dm(sit.bon.d) });
     let h = r.h;
     if (demande('roles')) h = Math.max(h, C.yBas + 50);
