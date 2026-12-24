@@ -188,7 +188,7 @@
           demo(['> n et P constants : V est proportionnel à T (en K).', 'T = 298 × 3,0 / 2,0', `= ${fmt(E2.T2)} K`]), { rel: .01, cs: 3,
             diag: v => (proche(v, 25 * 1.5, .05) ? 'La proportionnalité vaut pour T en kelvins.' : '') }),
         nombre('2. c. Quelle masse d\'hélium faut-il ajouter, à 25 °C et 1,1 bar, pour atteindre ce volume ?', 'm =', E2.dm, 'g',
-          demo([`n' = ${fr('PV', 'RT')}`, `= ${fr('1,1 × 10<sup>5</sup> × 3,0 × 10<sup>−3</sup>', '8,31 × 298')}`, `= ${fmt(E2.n2, 2)} mol`, `Δn = ${fmt(E2.n2, 2)} − ${sci(E2.n, 2)}`, `= ${sci(E2.dn, 2)} mol`,
+          demo([`n' = ${fr('PV', 'RT')}`, `= ${fr('1,1 × 10<sup>5</sup> × 3,0 × 10<sup>−3</sup>', '8,31 × 298')}`, `= ${fmt(E2.n2, 3)} mol`, '> n avec un chiffre de plus :', `Δn = ${fmt(E2.n2, 3)} − ${sci(E2.n, 3)}`, `= ${sci(E2.dn, 2)} mol`,
             'm = Δn × M', `= ${sci(E2.dn, 2)} × 4,0`, `= ${fmt(E2.dm, 2)} g`]), { rel: .05,
             diag: v => (proche(v, E2.n2 * E2.M, .05) ? 'C\'est la masse totale : retire l\'hélium déjà présent.' : '') }),
       ] },
