@@ -103,13 +103,13 @@ new COURS.Cours(document.getElementById('etapes'), [
         ${demo([`${H3O} = <span class="som-fr"><span>1,0 × 10<sup>${M}14</sup></span><span>1,0 × 10<sup>${M}4</sup></span></span> = <span class="c">1,0 × 10<sup>${M}10</sup> ${UNITE}</span>`, `pH = ${M}log(1,0 × 10<sup>${M}10</sup>) = <span class="c">10</span>`])}`)}`);
     cours.aToi(c, [
       { parties: [{ type: 'sci', q: `${H3O} = 2,0 × 10<sup>${M}4</sup> ${UNITE}. Calcule ${HO}.`, label: `${HO} =`, unite: UNITE, valeur: 5e-11, cs: 2, diag: v => diagHO(v, 5e-11, 2e-4),
-        solution: `${HO} = 1,0 × 10<sup>${M}14</sup> / 2,0 × 10<sup>${M}4</sup> = 5,0 × 10<sup>${M}11</sup> ${UNITE}` }] },
+        solution: `${HO} = 1,0 × 10<sup>${M}14</sup> / (2,0 × 10<sup>${M}4</sup>) = 5,0 × 10<sup>${M}11</sup> ${UNITE}` }] },
       { parties: [{ type: 'sci', q: `pH = 9,5. Calcule ${HO}.`, label: `${HO} =`, unite: UNITE, valeur: 1e-14 / Math.pow(10, -9.5), cs: 2,
         diag: v => (TAB.proche(v, Math.pow(10, -9.5), .03) ? `Tu as calculé ${H3O} = 10<sup>${M}9,5</sup> : il reste à diviser ${KE} par cette valeur.` : diagHO(v, 1e-14 / Math.pow(10, -9.5), Math.pow(10, -9.5))),
         solution: demo([`${H3O} = 10<sup>${M}9,5</sup>`, `${HO} = <span class="som-fr"><span>10<sup>${M}14</sup></span><span>10<sup>${M}9,5</sup></span></span> = <span class="c">3,2 × 10<sup>${M}5</sup> ${UNITE}</span>`]) }] },
       { parties: [{ type: 'nombre', q: `${HO} = 2,5 × 10<sup>${M}3</sup> ${UNITE}. Calcule le pH (une décimale).`, label: 'pH =', valeur: -Math.log10(1e-14 / 2.5e-3), tol: .051, unite: CALC,
         diag: v => (Math.abs(v - 2.6) < .06 ? `Tu as calculé ${M}log ${HO} : il faut d'abord ${H3O} = ${KE} / ${HO}.` : diagPH(v, -Math.log10(4e-12), 4e-12)),
-        solution: demo([`${H3O} = 1,0 × 10<sup>${M}14</sup> / 2,5 × 10<sup>${M}3</sup> = 4,0 × 10<sup>${M}12</sup> ${UNITE}`, `pH = ${M}log(4,0 × 10<sup>${M}12</sup>) = <span class="c">11,4</span>`]) }] },
+        solution: demo([`${H3O} = 1,0 × 10<sup>${M}14</sup> / (2,5 × 10<sup>${M}3</sup>) = 4,0 × 10<sup>${M}12</sup> ${UNITE}`, `pH = ${M}log(4,0 × 10<sup>${M}12</sup>) = <span class="c">11,4</span>`]) }] },
     ]);
     return c;
   },

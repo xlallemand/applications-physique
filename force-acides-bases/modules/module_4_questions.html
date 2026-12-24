@@ -58,13 +58,13 @@ function baseForte() {
   return { theme: 'pH d\'une base forte', parties: [{ type: 'nombre', q: `Solution de soude de concentration c = ${sci(c, 2)} ${UNITE}. Calcule son pH (une décimale).`,
     label: 'pH =', valeur: ph, tol: .051, unite: CALC,
     diag: v => (Math.abs(v + Math.log10(c)) < .06 ? `Tu as calculé ${M}log c, comme pour un acide. Ici ${HO} = c, puis ${H3O} = ${KE} / ${HO}.` : diagPH(v, ph, h)),
-    solution: demo([`${HO} = c = ${sci(c, 2)} ${UNITE}`, `${H3O} = 1,0 × 10<sup>${M}14</sup> / ${sci(c, 2)} = ${sci(h, 2)} ${UNITE}`, `pH = <span class="c">${fmt(ph, 1)}</span>`]) }] };
+    solution: demo([`${HO} = c = ${sci(c, 2)} ${UNITE}`, `${H3O} = 1,0 × 10<sup>${M}14</sup> / (${sci(c, 2)}) = ${sci(h, 2)} ${UNITE}`, `pH = <span class="c">${fmt(ph, 1)}</span>`]) }] };
 }
 function soudeC() {
   const ph = entre(95, 125) / 10, h = Math.pow(10, -ph), c = 1e-14 / h;
   return { theme: 'Concentration d\'une base forte', parties: [{ type: 'sci', q: `Une solution de soude a un pH de ${fmt(ph, 1)}. Calcule sa concentration c.`, label: 'c =', unite: UNITE + ' ' + CALC, valeur: c, cs: 2,
     diag: v => (TAB.proche(v, h, .03) ? `C'est ${H3O}. Pour une base forte, c = ${HO} = ${KE} / ${H3O}.` : null),
-    solution: demo([`${H3O} = 10<sup>${M}${fmt(ph, 1)}</sup> = ${sci(h, 2)} ${UNITE}`, `c = ${HO} = 10<sup>${M}14</sup> / ${sci(h, 2)} = <span class="c">${sci(c, 2)} ${UNITE}</span>`]) }] };
+    solution: demo([`${H3O} = 10<sup>${M}${fmt(ph, 1)}</sup> = ${sci(h, 2)} ${UNITE}`, `c = ${HO} = 10<sup>${M}14</sup> / (${sci(h, 2)}) = <span class="c">${sci(c, 2)} ${UNITE}</span>`]) }] };
 }
 // acide faible dont on connaît c et le pH (arrondi au dixième) : concentrations, τ, Ka
 function faibleAvecPH() {
@@ -83,7 +83,7 @@ function tauPH() {
   const { A, c, ph, h } = faibleAvecPH(), tau = h / c;
   return { theme: 'Taux d\'avancement à partir du pH', parties: [{ type: 'nombre', q: `Solution d'${A.nom} de concentration c = ${sci(c, 2)} ${UNITE}, pH = ${fmt(ph, 1)}. Calcule τ = ${H3O} / c (deux chiffres significatifs).`,
     label: 'τ =', valeur: tau, rel: .04, unite: CALC, affiche: cs(tau, 2), diag: v => (TAB.proche(v, 1 / tau, .05) ? 'C\'est l\'inverse : τ = x<sub>f</sub> / x<sub>max</sub> = [H<sub>3</sub>O<sup>+</sup>] / c.' : null),
-    solution: demo([`τ = <span class="som-fr"><span>x<sub>f</sub></span><span>x<sub>max</sub></span></span> = <span class="som-fr"><span>${H3O} × V</span><span>c × V</span></span>`, `= ${sci(h, 2)} / ${sci(c, 2)}`, `= <span class="c">${cs(tau, 2)}</span>`, '> τ < 1 : acide faible']) }] };
+    solution: demo([`τ = <span class="som-fr"><span>x<sub>f</sub></span><span>x<sub>max</sub></span></span> = <span class="som-fr"><span>${H3O} × V</span><span>c × V</span></span>`, `= ${sci(h, 2)} / (${sci(c, 2)})`, `= <span class="c">${cs(tau, 2)}</span>`, '> τ < 1 : acide faible']) }] };
 }
 function kaPH() {
   const { A, c, ph, h } = faibleAvecPH(), Ka = h * h / (c - h);

@@ -119,7 +119,7 @@ function avecPH(fort) {
       indice: `${xf} = ${H3O} × V, avec ${H3O} = 10<sup>${M}pH</sup>.`,
       solution: demo([`${xf} = ${H3O} × V = 10<sup>${M}${fmt(phAff)}</sup> × ${fmt(V / 1000)}`, `= <span class="c">${sci(x, 2)} mol</span>`]) },
     { type: 'nombre', q: `Avec ${xm} = n<sub>0</sub>, calcule τ.`, label: 'τ =', valeur: tau, rel: .04, unite: CALC, affiche: cs(tau, 2),
-      diag: v => (TAB.proche(v * tau, 1, .05) && tau < .95 ? `C'est l'inverse : τ = ${xf} / ${xm}.` : null), solution: `τ = ${sci(x, 2)} / ${sci(n0, 2)} = ${cs(tau, 2)}` },
+      diag: v => (TAB.proche(v * tau, 1, .05) && tau < .95 ? `C'est l'inverse : τ = ${xf} / ${xm}.` : null), solution: `τ = ${sci(x, 2)} / (${sci(n0, 2)}) = ${cs(tau, 2)}` },
     { type: 'choix', q: 'Conclusion :', colonne: true, options: [o('f', 'l\'acide est fort : réaction totale avec l\'eau'), o('fa', 'l\'acide est faible : réaction équilibrée avec l\'eau')], bonne: fort ? 'f' : 'fa', melanger: false,
       indices: { f: 'τ < 1 : la réaction n\'est pas totale.', fa: 'τ = 1 : la réaction est totale.' }, solution: fort ? 'τ = 1 : réaction totale, acide fort.' : 'τ < 1 : réaction équilibrée, acide faible.' }];
   return { theme: 'Taux d\'avancement à partir du pH', enonce: `<p>On introduit n<sub>0</sub> = ${sci(n0, 2)} mol ${acide} dans V = ${V} mL d'eau. Le pH mesuré vaut ${fmt(phAff, 1)}.</p>`, parties };
